@@ -16564,4 +16564,725 @@ end CompactRangeNormalized
 #print axioms compact_local_normalized
 #print axioms thm_compact_normalized
 
+/-! ## Section 4 End-to-End Closure (`thm:t54`) on `NormalizedCounterexample` — Part 1
+
+    Establishes the four normalized small-offset (`r₁ ≤ 1/2000`) prerequisites on
+    `NormalizedCounterexample`:
+    1. `small_offset_geom_and_proj` (`lem:small-proj` & `geometric_feasibility_small`),
+    2. `small_offset_t53` (`lem:t53`, exact `eq:t53` bound),
+    3. `small_offset_21g` (`lem:21g`, pointwise chord product bound),
+    4. `small_offset_W_bounds` (derivative and Taylor/Lipschitz bounds for `F` and `W`). -/
+
+section SmallOffsetNormalized
+
+/-- **Paper Lemma `lem:small-proj` + Geometric Feasibility (`r₁ ≤ 1/2000`)**:
+    For any `NormalizedCounterexample m` with `r₁ = ‖z 0 - b‖ ≤ 1/2000`, setting
+    `α = ((z 0 - b) * z 0).re / r₁`, we obtain:
+    - `0 < α`,
+    - `r₁ - ‖b‖ ≤ α`,
+    - `1 - s ≤ 2 * r₁ * α / (1 - r₁)`,
+    - `‖μ - z 0‖ ≤ 2 * r₁ * α / (1 - r₁)`,
+    - `(9989 / 10000) * m * r₁ * α ≤ Z.re`. -/\ntheorem small_offset_geom_and_proj {m : ℕ} (nc : NormalizedCounterexample m)
+    (hr_hi : ‖nc.z 0 - nc.b‖ ≤ (1 / 2000 : ℝ)) :
+    let a : ℂ := nc.z 0
+    let c : ℂ := nc.z 0 - nc.b
+    let r : ℝ := ‖c‖
+    let α : ℝ := (c * a).re / r
+    let q : Fin m → ℂ := fun k => (a - nc.ζ k)⁻¹
+    let s : ℝ := (∑ k : Fin m, ‖q k‖ ^ 2) / (m : ℝ)
+    let μ : ℂ := (∑ k : Fin m, q k) / (m : ℂ)
+    let Z : ℂ := ∑ k : Fin m, c * q k
+    0 < α ∧
+      r - ‖nc.b‖ ≤ α ∧
+      1 - s ≤ 2 * r * α / (1 - r) ∧
+      ‖μ - a‖ ≤ 2 * r * α / (1 - r) ∧
+      (9989 / 10000 : ℝ) * (m : ℝ) * r * α ≤ Z.re := by
+  dsimp only
+  set a : ℂ := nc.z 0
+  set c : ℂ := nc.z 0 - nc.b
+  set r : ℝ := ‖c‖
+  set α : ℝ := (c * a).re / r
+  set q : Fin m → ℂ := fun k => (a - nc.ζ k)⁻¹
+  set s : ℝ := (∑ k : Fin m, ‖q k‖ ^ 2) / (m : ℝ)
+  set μ : ℂ := (∑ k : Fin m, q k) / (m : ℂ)
+  set Z : ℂ := ∑ k : Fin m, c * q k
+  have hr_pos : 0 < r := nc.r_pos
+  have hr_lt1 : r < 1 := by linarith only [hr_hi]
+  have h1mr_pos : 0 < 1 - r := by linarith only [hr_lt1]
+  have hm_pos : (0 : ℝ) < (m : ℝ) := Nat.cast_pos.mpr nc.hm
+  have hm_ne : (m : ℂ) ≠ 0 := by exact_mod_cast hm_pos.ne'
+  set chat : ℂ := c / (r : ℂ)
+  have hchat_norm : ‖chat‖ = 1 := by
+    dsimp [chat]
+    rw [norm_div, Complex.norm_real, Real.norm_of_nonneg hr_pos.le, div_self hr_pos.ne']
+  have hchat_ne : chat ≠ 0 := by
+    intro h0; rw [h0, norm_zero] at hchat_norm; norm_num at hchat_norm
+  have hchat_inv_norm : ‖chat⁻¹‖ = 1 := by rw [norm_inv, hchat_norm, inv_one]
+  have hchat_inv_eq : chat⁻¹ = (starRingEnd ℂ c) / (r : ℂ) := by
+    have hmul : chat * ((starRingEnd ℂ c) / (r : ℂ)) = 1 := by
+      dsimp [chat]
+      have hcc : c * starRingEnd ℂ c = ((r : ℂ) ^ 2) := by
+        rw [Complex.mul_conj, Complex.normSq_eq_norm_sq]
+        norm_cast
+      have hr_ne_c : (r : ℂ) ≠ 0 := by exact_mod_cast hr_pos.ne'
+      calc (c / (r : ℂ)) * (starRingEnd ℂ c / (r : ℂ))
+          = (c * starRingEnd ℂ c) / ((r : ℂ) ^ 2) := by ring
+        _ = ((r : ℂ) ^ 2) / ((r : ℂ) ^ 2) := by rw [hcc]
+        _ = 1 := div_self (pow_ne_zero 2 hr_ne_c)
+    exact inv_eq_of_mul_eq_one_right hmul
+  let u : Fin m → ℂ := fun k => chat⁻¹ * (nc.ζ k - a)
+  have hu_norm : ∀ k ∈ (Finset.univ : Finset (Fin m)), 1 < ‖u k‖ := by
+    intro k _
+    dsimp [u]
+    rw [norm_mul, hchat_inv_norm, one_mul, norm_sub_rev]
+    exact nc.hcrit k
+  have hu_shift : ∀ k : Fin m, ‖u k + (r : ℂ)‖ = ‖nc.ζ k - nc.b‖ := by
+    intro k
+    have heq : u k + (r : ℂ) = chat⁻¹ * (nc.ζ k - nc.b) := by
+      dsimp [u]
+      have hc_eq : chat * (r : ℂ) = c := by
+        dsimp [chat]
+        exact div_mul_cancel₀ c (by exact_mod_cast hr_pos.ne')
+      have hchat_r : chat⁻¹ * c = (r : ℂ) := by
+        rw [← hc_eq, inv_mul_cancel_left₀ hchat_ne]
+      have hdiff : nc.ζ k - nc.b = (nc.ζ k - a) + c := by dsimp [a, c]; ring
+      rw [hdiff, mul_add, hchat_r]
+    rw [heq, norm_mul, hchat_inv_norm, one_mul]
+  have hmaj : (∑ k ∈ (Finset.univ : Finset (Fin m)), ‖u k + (r : ℂ)‖) ≤
+      ((Finset.univ : Finset (Fin m)).card : ℝ) := by
+    simp_rw [hu_shift]
+    simpa only [Finset.card_univ, Fintype.card_fin] using nc.majorization
+  have hgeo := geometric_feasibility_small (Finset.univ : Finset (Fin m)) u r
+    ⟨⟨0, nc.hm⟩, Finset.mem_univ _⟩ hr_pos hr_lt1 hu_norm hmaj
+  have hα_eq : -(∑ k ∈ (Finset.univ : Finset (Fin m)), (u k).re) /
+      ((Finset.univ : Finset (Fin m)).card : ℝ) = α := by
+    have hsum_u : ∑ k : Fin m, u k = -((m : ℂ) * (chat⁻¹ * a)) := by
+      dsimp [u]
+      rw [← Finset.mul_sum, Finset.sum_sub_distrib, nc.hζ_sum, zero_sub, Finset.sum_const,
+        Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+      ring
+    have hsum_re : ∑ k : Fin m, (u k).re = -(m : ℝ) * (chat⁻¹ * a).re := by
+      have h1 : (∑ k : Fin m, u k).re = ∑ k : Fin m, (u k).re := by simp
+      rw [← h1, hsum_u]
+      simp [Complex.mul_re]
+    have hca_re : (chat⁻¹ * a).re = α := by
+      rw [hchat_inv_eq]
+      dsimp [α]
+      have hre1 : ((starRingEnd ℂ c / (r : ℂ)) * a).re =
+          ((starRingEnd ℂ c * a) / (r : ℂ)).re := by ring_nf
+      rw [hre1, Complex.div_ofReal_re]
+      congr 1
+      simp [Complex.mul_re, nc.ha_im]
+    simp only [Finset.card_univ, Fintype.card_fin]
+    rw [hsum_re, hca_re]
+    field_simp [hm_pos.ne']
+  rw [hα_eq] at hgeo
+  obtain ⟨hα_pos, hsum_d1, hs_bd⟩ := hgeo
+  -- (2) r - ‖b‖ ≤ α
+  have hrb_le : r - ‖nc.b‖ ≤ α := by
+    by_cases hbr : r ≤ ‖nc.b‖
+    · linarith only [hbr, hα_pos]
+    · push Not at hbr
+      have htri : r - ‖nc.b‖ ≤ ‖a‖ := by
+        have h1 : r ≤ ‖a‖ + ‖nc.b‖ := by
+          calc r = ‖a - nc.b‖ := rfl
+            _ ≤ ‖a‖ + ‖nc.b‖ := norm_sub_le a nc.b
+        linarith only [h1]
+      have hnorm_b_sq : ‖nc.b‖ ^ 2 = ‖a‖ ^ 2 - 2 * r * α + r ^ 2 := by
+        have hb_eq : nc.b = a - c := by dsimp [a, c]; ring
+        have hca_mul : r * α = c.re * a.re := by
+          dsimp [α]
+          rw [mul_div_cancel₀ _ hr_pos.ne']
+          simp [Complex.mul_re, nc.ha_im]
+        rw [hb_eq]
+        simp only [Complex.sq_norm, Complex.normSq_apply, Complex.sub_re, Complex.sub_im,
+          nc.ha_im]
+        have hr2 : r ^ 2 = c.re * c.re + c.im * c.im := by
+          dsimp [r]; rw [Complex.sq_norm, Complex.normSq_apply]
+        linarith only [hca_mul, hr2]
+      have ha_sq : (r - ‖nc.b‖) ^ 2 ≤ ‖a‖ ^ 2 := by
+        nlinarith only [htri, hbr]
+      have h2r : 2 * r * (r - ‖nc.b‖) ≤ 2 * r * α := by
+        nlinarith only [hnorm_b_sq, ha_sq]
+      nlinarith only [h2r, hr_pos]
+  -- (3) 1 - s ≤ 2 * r * α / (1 - r)
+  have hs_eq : (∑ k ∈ (Finset.univ : Finset (Fin m)), ‖u k‖⁻¹ ^ 2) /
+      ((Finset.univ : Finset (Fin m)).card : ℝ) = s := by
+    dsimp [s, q, u]
+    simp only [Finset.card_univ, Fintype.card_fin]
+    congr 1
+    refine Finset.sum_congr rfl fun k _ => ?_
+    rw [norm_mul, hchat_inv_norm, one_mul, norm_sub_rev, norm_inv]
+  rw [hs_eq] at hs_bd
+  -- (4) ‖μ - a‖ ≤ 2 * r * α / (1 - r)
+  have hμ_bd : ‖μ - a‖ ≤ 2 * r * α / (1 - r) := by
+    have ha_star : starRingEnd ℂ a = a := by
+      apply Complex.ext
+      · simp
+      · simp [nc.ha_im]
+    have hsum_star : ∑ k : Fin m, starRingEnd ℂ (a - nc.ζ k) = (m : ℂ) * a := by
+      rw [← map_sum, Finset.sum_sub_distrib, nc.hζ_sum, sub_zero, Finset.sum_const,
+        Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, map_mul, map_natCast, ha_star]
+    have hμ_diff : μ - a =
+        (∑ k : Fin m, (q k - starRingEnd ℂ (a - nc.ζ k))) / (m : ℂ) := by
+      dsimp [μ]
+      rw [Finset.sum_sub_distrib, hsum_star, sub_div, mul_div_cancel_left₀ a hm_ne]
+    rw [hμ_diff, norm_div, Complex.norm_natCast]
+    have hpt_term : ∀ k : Fin m, ‖q k - starRingEnd ℂ (a - nc.ζ k)‖ ≤
+        2 * (‖a - nc.ζ k‖ - 1) := by
+      intro k
+      set w : ℂ := a - nc.ζ k
+      have hw : 1 < ‖w‖ := nc.hcrit k
+      have hw_pos : 0 < ‖w‖ := lt_trans zero_lt_one hw
+      have hw_ne : w ≠ 0 := norm_pos_iff.mp hw_pos
+      have hinv : w⁻¹ = starRingEnd ℂ w / ((‖w‖ : ℂ) ^ 2) := by
+        have hwc : w * starRingEnd ℂ w = (‖w‖ : ℂ) ^ 2 := by
+          rw [Complex.mul_conj, Complex.normSq_eq_norm_sq]; norm_cast
+        have hden : ((‖w‖ : ℂ) ^ 2) ≠ 0 := pow_ne_zero 2 (by exact_mod_cast hw_pos.ne')
+        exact inv_eq_of_mul_eq_one_right (by rw [mul_div_assoc', hwc, div_self hden])
+      have hfac : q k - starRingEnd ℂ w =
+          starRingEnd ℂ w * (((‖w‖ : ℂ) ^ 2)⁻¹ - 1) := by
+        dsimp [q]
+        rw [hinv]
+        ring
+      rw [hfac, norm_mul, Complex.norm_conj]
+      have hreal_diff : (((‖w‖ : ℂ) ^ 2)⁻¹ - 1) = (((‖w‖ ^ 2)⁻¹ - 1 : ℝ) : ℂ) := by
+        push_cast; ring
+      rw [hreal_diff, Complex.norm_real, Real.norm_eq_abs]
+      have hneg : (‖w‖ ^ 2)⁻¹ - 1 ≤ 0 := by
+        have h1 : (1 : ℝ) ≤ ‖w‖ ^ 2 := by nlinarith only [hw]
+        have h2 : (‖w‖ ^ 2)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ h1
+        linarith only [h2]
+      rw [abs_of_nonpos hneg]
+      have hmul_eq : ‖w‖ * -((‖w‖ ^ 2)⁻¹ - 1) = ‖w‖ - ‖w‖⁻¹ := by
+        field_simp [hw_pos.ne']
+      rw [hmul_eq]
+      have hsq_nn : 0 ≤ (‖w‖ - 1) ^ 2 / ‖w‖ := by positivity
+      have halg : 2 * (‖w‖ - 1) - (‖w‖ - ‖w‖⁻¹) = (‖w‖ - 1) ^ 2 / ‖w‖ := by
+        field_simp [hw_pos.ne']; ring
+      linarith only [hsq_nn, halg]
+    have hsum_bd : ‖∑ k : Fin m, (q k - starRingEnd ℂ (a - nc.ζ k))‖ ≤
+        2 * ∑ k : Fin m, (‖a - nc.ζ k‖ - 1) := by
+      calc ‖∑ k : Fin m, (q k - starRingEnd ℂ (a - nc.ζ k))‖
+          ≤ ∑ k : Fin m, ‖q k - starRingEnd ℂ (a - nc.ζ k)‖ := norm_sum_le _ _
+        _ ≤ ∑ k : Fin m, (2 * (‖a - nc.ζ k‖ - 1)) := Finset.sum_le_sum fun k _ => hpt_term k
+        _ = 2 * ∑ k : Fin m, (‖a - nc.ζ k‖ - 1) := by rw [← Finset.mul_sum]
+    have hsum_d1' : (1 - r) * (∑ k : Fin m, (‖a - nc.ζ k‖ - 1)) / (m : ℝ) ≤ r * α := by
+      have heq : ∑ k ∈ (Finset.univ : Finset (Fin m)), (‖u k‖ - 1) =
+          ∑ k : Fin m, (‖a - nc.ζ k‖ - 1) := by
+        refine Finset.sum_congr rfl fun k _ => ?_
+        dsimp [u]
+        rw [norm_mul, hchat_inv_norm, one_mul, norm_sub_rev]
+      simpa only [Finset.card_univ, Fintype.card_fin, heq] using hsum_d1
+    have hdiv_d1 : (∑ k : Fin m, (‖a - nc.ζ k‖ - 1)) / (m : ℝ) ≤ r * α / (1 - r) := by
+      rw [le_div_iff₀ h1mr_pos]
+      have h1 : (∑ k : Fin m, (‖a - nc.ζ k‖ - 1)) / (m : ℝ) * (1 - r) =
+          (1 - r) * (∑ k : Fin m, (‖a - nc.ζ k‖ - 1)) / (m : ℝ) := by ring
+      linarith only [h1, hsum_d1']
+    calc ‖∑ k : Fin m, (q k - starRingEnd ℂ (a - nc.ζ k))‖ / (m : ℝ)
+        ≤ (2 * ∑ k : Fin m, (‖a - nc.ζ k‖ - 1)) / (m : ℝ) :=
+          div_le_div_of_nonneg_right hsum_bd hm_pos.le
+      _ = 2 * ((∑ k : Fin m, (‖a - nc.ζ k‖ - 1)) / (m : ℝ)) := by ring
+      _ ≤ 2 * (r * α / (1 - r)) := by linarith only [hdiv_d1]
+      _ = 2 * r * α / (1 - r) := by ring
+  -- (5) (9989/10000) * m * r * α ≤ Z.re
+  have hZ_re : (9989 / 10000 : ℝ) * (m : ℝ) * r * α ≤ Z.re := by
+    have hZ_eq : Z = (m : ℂ) * (c * μ) := by
+      dsimp [Z, μ]
+      rw [← Finset.mul_sum]
+      field_simp [hm_ne]
+    have hZ_diff : Z - (m : ℂ) * (c * a) = (m : ℂ) * (c * (μ - a)) := by
+      rw [hZ_eq]; ring
+    have hZ_norm : ‖Z - (m : ℂ) * (c * a)‖ ≤ 2 * (m : ℝ) * r ^ 2 * α / (1 - r) := by
+      rw [hZ_diff, norm_mul, Complex.norm_natCast, norm_mul]
+      have h1 : (m : ℝ) * r * ‖μ - a‖ ≤ (m : ℝ) * r * (2 * r * α / (1 - r)) :=
+        mul_le_mul_of_nonneg_left hμ_bd (by positivity)
+      linarith only [h1]
+    have hbase_re : ((m : ℂ) * (c * a)).re = (m : ℝ) * r * α := by
+      have hca : (c * a).re = r * α := by
+        dsimp [α]; rw [mul_div_cancel₀ _ hr_pos.ne']
+      simp [Complex.mul_re, hca]
+      ring
+    have hre_diff : (m : ℝ) * r * α - Z.re ≤ ‖Z - (m : ℂ) * (c * a)‖ := by
+      have h1 : ((m : ℂ) * (c * a) - Z).re ≤ ‖(m : ℂ) * (c * a) - Z‖ :=
+        (le_abs_self _).trans (Complex.abs_re_le_norm _)
+      rw [Complex.sub_re, hbase_re, norm_sub_rev] at h1
+      exact h1
+    have hfrac : 2 * r / (1 - r) ≤ (11 / 10000 : ℝ) := by
+      rw [div_le_iff₀ h1mr_pos]
+      linarith only [hr_hi]
+    have hmrα_pos : 0 < (m : ℝ) * r * α := by positivity
+    have hmul_frac : 2 * (m : ℝ) * r ^ 2 * α / (1 - r) ≤ (11 / 10000 : ℝ) * ((m : ℝ) * r * α) := by
+      have h1 : 2 * (m : ℝ) * r ^ 2 * α / (1 - r) = (2 * r / (1 - r)) * ((m : ℝ) * r * α) := by
+        ring
+      rw [h1]
+      exact mul_le_mul_of_nonneg_right hfrac hmrα_pos.le
+    linarith only [hre_diff, hZ_norm, hmul_frac]
+  exact ⟨hα_pos, hrb_le, hs_bd, hμ_bd, hZ_re⟩
+
+/-- **Paper Lemma `lem:t53` (`eq:t53`)**:
+    For any `NormalizedCounterexample m` with `r₁ = ‖z 0 - b‖ ≤ 1/2000`,
+    `log (m + 1) ≤ 1 - r₁ + (m + 1) * r₁ * α + 0.51 * m * r₁^2`. -/
+theorem small_offset_t53 {m : ℕ} (nc : NormalizedCounterexample m)
+    (hr_hi : ‖nc.z 0 - nc.b‖ ≤ (1 / 2000 : ℝ)) :
+    let r : ℝ := ‖nc.z 0 - nc.b‖
+    let α : ℝ := ((nc.z 0 - nc.b) * nc.z 0).re / r
+    Real.log ((m + 1 : ℕ) : ℝ) ≤
+      1 - r + ((m + 1 : ℕ) : ℝ) * r * α + (51 / 100 : ℝ) * (m : ℝ) * r ^ 2 := by
+  dsimp only
+  set a : ℂ := nc.z 0
+  set c : ℂ := nc.z 0 - nc.b
+  set r : ℝ := ‖c‖
+  set α : ℝ := (c * a).re / r
+  have hr_pos : 0 < r := nc.r_pos
+  have hr_lt1 : r < 1 := by linarith only [hr_hi]
+  have h1mr_pos : 0 < 1 - r := by linarith only [hr_lt1]
+  have hm1_pos : (0 : ℝ) < ((m + 1 : ℕ) : ℝ) := by positivity
+  -- Step 1: `P'(a) = ∏_{j ≠ 0} (a - z j) = (m + 1) * ∏ k, (a - ζ k)`
+  let P : Polynomial ℂ := ∏ j : Fin (m + 1), (Polynomial.X - Polynomial.C (nc.z j))
+  let Q : Polynomial ℂ := ∏ j ∈ Finset.univ.erase (0 : Fin (m + 1)),
+      (Polynomial.X - Polynomial.C (nc.z j))
+  have hP_split : P = (Polynomial.X - Polynomial.C a) * Q := by
+    dsimp [P, Q, a]
+    exact (Finset.mul_prod_erase Finset.univ
+      (fun j : Fin (m + 1) => Polynomial.X - Polynomial.C (nc.z j)) (Finset.mem_univ 0)).symm
+  have hPd_eval_Q : P.derivative.eval a = Q.eval a := by
+    rw [hP_split, Polynomial.derivative_mul, Polynomial.derivative_sub, Polynomial.derivative_X,
+      Polynomial.derivative_C, sub_zero, one_mul, Polynomial.eval_add, Polynomial.eval_mul,
+      Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_C, sub_self, zero_mul, add_zero]
+  have hPd_eval_crit : P.derivative.eval a =
+      ((m + 1 : ℕ) : ℂ) * ∏ k : Fin m, (a - nc.ζ k) := by
+    dsimp [P]
+    rw [nc.hP_deriv, Polynomial.eval_mul, Polynomial.eval_C, eval_root_product]
+  have hQ_eval : Q.eval a = ∏ j ∈ Finset.univ.erase (0 : Fin (m + 1)), (a - nc.z j) :=
+    eval_root_product _ _ _
+  have hnorm_eq : ((m + 1 : ℕ) : ℝ) * ∏ k : Fin m, ‖a - nc.ζ k‖ =
+      ∏ j ∈ Finset.univ.erase (0 : Fin (m + 1)), ‖a - nc.z j‖ := by
+    have h1 := congrArg norm (hPd_eval_crit.symm.trans (hPd_eval_Q.trans hQ_eval))
+    simpa only [norm_mul, Complex.norm_natCast, Complex.norm_prod] using h1
+  have hcrit_prod_ge1 : (1 : ℝ) ≤ ∏ k : Fin m, ‖a - nc.ζ k‖ :=
+    Finset.one_le_prod' fun k _ => (nc.hcrit k).le
+  have hm1_le_prod : ((m + 1 : ℕ) : ℝ) ≤
+      ∏ j ∈ Finset.univ.erase (0 : Fin (m + 1)), ‖a - nc.z j‖ := by
+    calc ((m + 1 : ℕ) : ℝ) = ((m + 1 : ℕ) : ℝ) * 1 := (mul_one _).symm
+      _ ≤ ((m + 1 : ℕ) : ℝ) * ∏ k : Fin m, ‖a - nc.ζ k‖ :=
+        mul_le_mul_of_nonneg_left hcrit_prod_ge1 hm1_pos.le
+      _ = ∏ j ∈ Finset.univ.erase (0 : Fin (m + 1)), ‖a - nc.z j‖ := hnorm_eq
+  have hy_pos : ∀ j ∈ Finset.univ.erase (0 : Fin (m + 1)), 0 < ‖a - nc.z j‖ := by
+    intro j hj
+    by_contra hle
+    have h0 : ‖a - nc.z j‖ = 0 := le_antisymm (not_lt.mp hle) (norm_nonneg _)
+    have hprod0 : ∏ i ∈ Finset.univ.erase (0 : Fin (m + 1)), ‖a - nc.z i‖ = 0 :=
+      Finset.prod_eq_zero hj h0
+    linarith only [hm1_pos, hm1_le_prod, hprod0]
+  have hlog_le : Real.log ((m + 1 : ℕ) : ℝ) ≤
+      ∑ j ∈ Finset.univ.erase (0 : Fin (m + 1)), Real.log ‖a - nc.z j‖ := by
+    calc Real.log ((m + 1 : ℕ) : ℝ)
+        ≤ Real.log (∏ j ∈ Finset.univ.erase (0 : Fin (m + 1)), ‖a - nc.z j‖) :=
+          Real.log_le_log hm1_pos hm1_le_prod
+      _ = ∑ j ∈ Finset.univ.erase (0 : Fin (m + 1)), Real.log ‖a - nc.z j‖ :=
+          Real.log_prod fun j hj => (hy_pos j hj).ne'
+  -- Step 2: Pointwise `scalar_log_bound_exact` for each `j ≠ 0`
+  set chat : ℂ := c / (r : ℂ)
+  have hchat_norm : ‖chat‖ = 1 := by
+    dsimp [chat]
+    rw [norm_div, Complex.norm_real, Real.norm_of_nonneg hr_pos.le, div_self hr_pos.ne']
+  have hchat_mul : (r : ℂ) * chat = c := by
+    dsimp [chat]; exact mul_div_cancel₀ c (by exact_mod_cast hr_pos.ne')
+  have hchat_conj_norm : ‖starRingEnd ℂ chat‖ = 1 := by rw [Complex.norm_conj, hchat_norm]
+  let x : Fin (m + 1) → ℝ := fun j => (starRingEnd ℂ chat * (nc.z j - nc.b)).re
+  have hconst_bd : -Real.log (1 - r) - r * (1 - r) ≤ (151 / 100 : ℝ) * r ^ 2 := by
+    set u : ℝ := r + (51 / 100 : ℝ) * r ^ 2
+    have hu_nn : 0 ≤ u := by positivity
+    have hexp := Real.sum_le_exp_of_nonneg hu_nn 3
+    simp only [Finset.sum_range_succ, Finset.range_zero, Finset.sum_empty, Nat.factorial,
+      pow_zero, pow_one, Nat.cast_one, Nat.cast_ofNat, div_one, zero_add] at hexp
+    have hpoly : (1 : ℝ) ≤ (1 - r) * (1 + u + u ^ 2 / 2) := by
+      dsimp [u]
+      have hfac : (1 - r) * (1 + (r + (51 / 100 : ℝ) * r ^ 2) +
+          (r + (51 / 100 : ℝ) * r ^ 2) ^ 2 / 2) - 1 =
+          r ^ 2 * ((1 / 100 : ℝ) - (1 / 2 : ℝ) * r - (37995 / 100000 : ℝ) * r ^ 2 -
+            (13005 / 100000 : ℝ) * r ^ 3) := by ring
+      have hinner : (0 : ℝ) ≤ (1 / 100 : ℝ) - (1 / 2 : ℝ) * r -
+          (37995 / 100000 : ℝ) * r ^ 2 - (13005 / 100000 : ℝ) * r ^ 3 := by
+        have hr2 : r ^ 2 ≤ (1 / 2000 : ℝ) ^ 2 := by nlinarith only [hr_pos, hr_hi]
+        have hr3 : r ^ 3 ≤ (1 / 2000 : ℝ) ^ 3 := by nlinarith only [hr_pos, hr_hi, hr2]
+        linarith only [hr_hi, hr2, hr3]
+      have hprod_nn : 0 ≤ r ^ 2 * ((1 / 100 : ℝ) - (1 / 2 : ℝ) * r -
+          (37995 / 100000 : ℝ) * r ^ 2 - (13005 / 100000 : ℝ) * r ^ 3) :=
+        mul_nonneg (sq_nonneg r) hinner
+      linarith only [hfac, hprod_nn]
+    have h1_le : (1 : ℝ) ≤ (1 - r) * Real.exp u :=
+      hpoly.trans (mul_le_mul_of_nonneg_left hexp h1mr_pos.le)
+    have hdiv_le : 1 / (1 - r) ≤ Real.exp u := by
+      rw [div_le_iff₀ h1mr_pos]; linarith only [h1_le]
+    have hlog_u : -Real.log (1 - r) ≤ u := by
+      have h1 : Real.log (1 / (1 - r)) ≤ Real.log (Real.exp u) :=
+        Real.log_le_log (by positivity) hdiv_le
+      rw [Real.log_div one_ne_zero h1mr_pos.ne', Real.log_one, zero_sub, Real.log_exp] at h1
+      exact h1
+    dsimp [u] at hlog_u
+    nlinarith only [hlog_u]
+  have hpt : ∀ j ∈ Finset.univ.erase (0 : Fin (m + 1)),
+      Real.log ‖a - nc.z j‖ ≤ (‖nc.z j - nc.b‖ - 1) - r * x j + (151 / 100 : ℝ) * r ^ 2 := by
+    intro j hj
+    set d : ℝ := ‖nc.z j - nc.b‖
+    set y : ℝ := ‖a - nc.z j‖
+    have hlo : d - r ≤ y := by
+      have h1 : d ≤ y + r := by
+        calc d = ‖(nc.z j - a) + (a - nc.b)‖ := by congr 1; ring
+          _ ≤ ‖nc.z j - a‖ + ‖a - nc.b‖ := norm_add_le _ _
+          _ = y + r := by rw [norm_sub_rev]
+      linarith only [h1]
+    have hhi : y ≤ d + r := by
+      calc y = ‖(a - nc.b) - (nc.z j - nc.b)‖ := by congr 1; ring
+        _ ≤ ‖a - nc.b‖ + ‖nc.z j - nc.b‖ := norm_sub_le _ _
+        _ = r + d := rfl
+        _ = d + r := add_comm r d
+    have hgeom : 2 * r * x j = d ^ 2 + r ^ 2 - y ^ 2 := by
+      set w : ℂ := starRingEnd ℂ chat * (nc.z j - nc.b)
+      have hw_norm : ‖w‖ = d := by
+        dsimp [w, d]; rw [norm_mul, hchat_conj_norm, one_mul]
+      have hy_eq : y = ‖(r : ℂ) - w‖ := by
+        have hcc : starRingEnd ℂ chat * chat = 1 := by
+          rw [mul_comm, Complex.mul_conj, Complex.normSq_eq_norm_sq, hchat_norm]
+          norm_num
+        have hmul : starRingEnd ℂ chat * (a - nc.z j) = (r : ℂ) - w := by
+          have h1 : a - nc.z j = c - (nc.z j - nc.b) := by dsimp [a, c]; ring
+          rw [h1, mul_sub, ← hchat_mul]
+          calc starRingEnd ℂ chat * ((r : ℂ) * chat) - starRingEnd ℂ chat * (nc.z j - nc.b)
+              = (r : ℂ) * (starRingEnd ℂ chat * chat) - w := by dsimp [w]; ring
+            _ = (r : ℂ) - w := by rw [hcc, mul_one]
+        calc y = ‖starRingEnd ℂ chat‖ * ‖a - nc.z j‖ := by rw [hchat_conj_norm, one_mul]
+          _ = ‖starRingEnd ℂ chat * (a - nc.z j)‖ := (norm_mul _ _).symm
+          _ = ‖(r : ℂ) - w‖ := by rw [hmul]
+      have hy2 : y ^ 2 = r ^ 2 - 2 * r * w.re + d ^ 2 := by
+        rw [hy_eq]
+        have hd2 : d ^ 2 = w.re * w.re + w.im * w.im := by
+          rw [← hw_norm, Complex.sq_norm, Complex.normSq_apply]
+        simp only [Complex.sq_norm, Complex.normSq_apply, Complex.sub_re, Complex.sub_im,
+          Complex.ofReal_re, Complex.ofReal_im]
+        linarith only [hd2]
+      change 2 * r * w.re = d ^ 2 + r ^ 2 - y ^ 2
+      linarith only [hy2]
+    have hsc := scalar_log_bound_exact hr_pos hr_lt1 (norm_nonneg _) (hy_pos j hj) hlo hhi hgeom
+    linarith only [hsc, hconst_bd]
+  -- Step 3: Sum pointwise bounds over `j ≠ 0`
+  have hsum_d : ∑ j ∈ Finset.univ.erase (0 : Fin (m + 1)), (‖nc.z j - nc.b‖ - 1) = 1 - r := by
+    have hcard : (Finset.univ.erase (0 : Fin (m + 1))).card = m := by
+      rw [Finset.card_erase_of_mem (Finset.mem_univ 0), Finset.card_univ, Fintype.card_fin]
+      omega
+    rw [Finset.sum_sub_distrib, Finset.sum_const, hcard, nsmul_eq_mul, mul_one]
+    have hsplit : ‖nc.z 0 - nc.b‖ + ∑ j ∈ Finset.univ.erase (0 : Fin (m + 1)), ‖nc.z j - nc.b‖ =
+        ((m + 1 : ℕ) : ℝ) := by
+      rw [Finset.add_sum_erase Finset.univ (fun j => ‖nc.z j - nc.b‖) (Finset.mem_univ 0)]
+      exact nc.hnorm
+    have hm1_cast : ((m + 1 : ℕ) : ℝ) = (m : ℝ) + 1 := by push_cast; ring
+    linarith only [hsplit, hm1_cast]
+  have hsum_x : ∑ j ∈ Finset.univ.erase (0 : Fin (m + 1)), x j =
+      (m : ℝ) * r - ((m + 1 : ℕ) : ℝ) * α := by
+    have hx0 : x 0 = r := by
+      dsimp [x]
+      have hcc : starRingEnd ℂ chat * chat = 1 := by
+        rw [mul_comm, Complex.mul_conj, Complex.normSq_eq_norm_sq, hchat_norm]; norm_num
+      have h1 : starRingEnd ℂ chat * (nc.z 0 - nc.b) = (r : ℂ) := by
+        change starRingEnd ℂ chat * c = (r : ℂ)
+        rw [← hchat_mul]
+        calc starRingEnd ℂ chat * ((r : ℂ) * chat) = (r : ℂ) * (starRingEnd ℂ chat * chat) := by
+              ring
+          _ = (r : ℂ) := by rw [hcc, mul_one]
+      rw [h1, Complex.ofReal_re]
+    have hx_all : ∑ j : Fin (m + 1), x j = ((m + 1 : ℕ) : ℝ) * (r - α) := by
+      have h1 : ∑ j : Fin (m + 1), x j =
+          (starRingEnd ℂ chat * ∑ j : Fin (m + 1), (nc.z j - nc.b)).re := by
+        dsimp [x]
+        rw [Finset.mul_sum]
+        simp
+      rw [h1, Finset.sum_sub_distrib, nc.hz_sum, zero_sub, Finset.sum_const, Finset.card_univ,
+        Fintype.card_fin, nsmul_eq_mul]
+      have hb_eq : nc.b = a - (r : ℂ) * chat := by rw [hchat_mul]; dsimp [a, c]; ring
+      have hcc : starRingEnd ℂ chat * chat = 1 := by
+        rw [mul_comm, Complex.mul_conj, Complex.normSq_eq_norm_sq, hchat_norm]; norm_num
+      have hprod : starRingEnd ℂ chat * -(((m + 1 : ℕ) : ℂ) * nc.b) =
+          ((m + 1 : ℕ) : ℂ) * ((r : ℂ) - starRingEnd ℂ chat * a) := by
+        rw [hb_eq]
+        calc starRingEnd ℂ chat * -(((m + 1 : ℕ) : ℂ) * (a - (r : ℂ) * chat))
+            = ((m + 1 : ℕ) : ℂ) * ((r : ℂ) * (starRingEnd ℂ chat * chat) -
+                starRingEnd ℂ chat * a) := by ring
+          _ = ((m + 1 : ℕ) : ℂ) * ((r : ℂ) - starRingEnd ℂ chat * a) := by rw [hcc, mul_one]
+      rw [hprod]
+      have hchat_a : (starRingEnd ℂ chat * a).re = α := by
+        dsimp [chat, α]
+        rw [map_div₀, Complex.conj_ofReal]
+        have h2 : (starRingEnd ℂ c / (r : ℂ) * a).re = ((starRingEnd ℂ c * a) / (r : ℂ)).re := by
+          ring_nf
+        rw [h2, Complex.div_ofReal_re]
+        congr 1
+        simp [Complex.mul_re, nc.ha_im]
+      simp [Complex.mul_re, hchat_a]
+    have hsplit := Finset.add_sum_erase Finset.univ x (Finset.mem_univ 0)
+    have hm1_cast : ((m + 1 : ℕ) : ℝ) = (m : ℝ) + 1 := by push_cast; ring
+    linarith only [hsplit, hx0, hx_all, hm1_cast]
+  have hcard : ((Finset.univ.erase (0 : Fin (m + 1))).card : ℝ) = (m : ℝ) := by
+    have h1 : (Finset.univ.erase (0 : Fin (m + 1))).card = m := by
+      rw [Finset.card_erase_of_mem (Finset.mem_univ 0), Finset.card_univ, Fintype.card_fin]
+      omega
+    exact_mod_cast h1
+  calc Real.log ((m + 1 : ℕ) : ℝ)
+      ≤ ∑ j ∈ Finset.univ.erase (0 : Fin (m + 1)), Real.log ‖a - nc.z j‖ := hlog_le
+    _ ≤ ∑ j ∈ Finset.univ.erase (0 : Fin (m + 1)),
+          ((‖nc.z j - nc.b‖ - 1) - r * x j + (151 / 100 : ℝ) * r ^ 2) :=
+        Finset.sum_le_sum hpt
+    _ = (∑ j ∈ Finset.univ.erase (0 : Fin (m + 1)), (‖nc.z j - nc.b‖ - 1)) -
+          r * (∑ j ∈ Finset.univ.erase (0 : Fin (m + 1)), x j) +
+          (m : ℝ) * ((151 / 100 : ℝ) * r ^ 2) := by
+        rw [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum, Finset.sum_const,
+          nsmul_eq_mul, hcard]
+    _ = 1 - r + ((m + 1 : ℕ) : ℝ) * r * α + (51 / 100 : ℝ) * (m : ℝ) * r ^ 2 := by
+        rw [hsum_d, hsum_x]; ring
+
+/-- **Paper Lemma `lem:21g`**:
+    For any `NormalizedCounterexample m` with `r₁ = ‖z 0 - b‖ ≤ 1/2000` and `t ∈ [0, 1]`,
+    `‖∏ k, (1 - t * (z 0 - b) / (z 0 - ζ k))‖ ≤ exp (-0.49 * m * r₁^2 * min (t^2) (t * (1 - t)))`. -/
+theorem small_offset_21g {m : ℕ} (nc : NormalizedCounterexample m)
+    (hr_hi : ‖nc.z 0 - nc.b‖ ≤ (1 / 2000 : ℝ))
+    {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
+    ‖∏ k : Fin m, ((1 : ℂ) - (t : ℂ) * ((nc.z 0 - nc.b) / (nc.z 0 - nc.ζ k)))‖ ≤
+      Real.exp (-(49 / 100 : ℝ) * ((m : ℝ) * ‖nc.z 0 - nc.b‖ ^ 2) *
+        min (t ^ 2) (t * (1 - t))) := by
+  set a : ℂ := nc.z 0
+  set c : ℂ := nc.z 0 - nc.b
+  set r : ℝ := ‖c‖
+  have hr_pos : 0 < r := nc.r_pos
+  have hfactor : ∀ k : Fin m,
+      ‖(1 : ℂ) - (t : ℂ) * (c / (a - nc.ζ k))‖ =
+        ‖(a - nc.ζ k) - (t : ℂ) * c‖ / ‖a - nc.ζ k‖ := by
+    intro k
+    have hne : a - nc.ζ k ≠ 0 := norm_pos_iff.mp (lt_trans zero_lt_one (nc.hcrit k))
+    have h1 : (1 : ℂ) - (t : ℂ) * (c / (a - nc.ζ k)) =
+        ((a - nc.ζ k) - (t : ℂ) * c) / (a - nc.ζ k) := by
+      field_simp [hne]
+    rw [h1, norm_div]
+  have hQ_pos : ∀ k : Fin m, 0 < ‖(a - nc.ζ k) - (t : ℂ) * c‖ := by
+    intro k
+    have htri : ‖a - nc.ζ k‖ ≤ ‖(a - nc.ζ k) - (t : ℂ) * c‖ + ‖(t : ℂ) * c‖ :=
+      norm_le_norm_sub_add _ _
+    have htc : ‖(t : ℂ) * c‖ ≤ r := by
+      rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg ht0]
+      nlinarith only [ht1, hr_pos]
+    linarith only [htri, htc, nc.hcrit k, hr_hi]
+  have hpt : ∀ k : Fin m,
+      Real.log (‖(a - nc.ζ k) - (t : ℂ) * c‖ / ‖a - nc.ζ k‖) ≤
+        t * (‖nc.ζ k - nc.b‖ - 1) - (49 / 100 : ℝ) * r ^ 2 * min (t ^ 2) (t * (1 - t)) := by
+    intro k
+    set d : ℝ := ‖a - nc.ζ k‖
+    set e : ℝ := ‖nc.ζ k - nc.b‖
+    set Q : ℝ := ‖(a - nc.ζ k) - (t : ℂ) * c‖
+    have hd : 1 < d := nc.hcrit k
+    have hlo : d - r ≤ e := by
+      have h1 : d ≤ e + r := by
+        calc d = ‖(a - nc.b) - (nc.ζ k - nc.b)‖ := by congr 1; ring
+          _ ≤ ‖a - nc.b‖ + ‖nc.ζ k - nc.b‖ := norm_sub_le _ _
+          _ = r + e := rfl
+          _ = e + r := add_comm r e
+      linarith only [h1]
+    have hhi : e ≤ d + r := by
+      calc e = ‖(nc.ζ k - a) + (a - nc.b)‖ := by congr 1; ring
+        _ ≤ ‖nc.ζ k - a‖ + ‖a - nc.b‖ := norm_add_le _ _
+        _ = d + r := by rw [norm_sub_rev]
+    have hgeom : Q ^ 2 = (1 - t) * d ^ 2 + t * e ^ 2 - t * (1 - t) * r ^ 2 := by
+      have he_eq : e = ‖(a - nc.ζ k) - c‖ := by
+        dsimp [e, a, c]
+        rw [norm_sub_rev]
+        congr 1; ring
+      dsimp [Q, d]
+      rw [he_eq]
+      simp only [Complex.sq_norm, Complex.normSq_apply, Complex.sub_re, Complex.sub_im,
+        Complex.mul_re, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im]
+      ring
+    exact small_offset_log_chord hr_pos hr_hi hd (norm_nonneg _) (hQ_pos k) ht0 ht1 hlo hhi hgeom
+  rw [Complex.norm_prod]
+  simp_rw [hfactor]
+  have hprod_pos : ∀ k : Fin m, 0 < ‖(a - nc.ζ k) - (t : ℂ) * c‖ / ‖a - nc.ζ k‖ := fun k =>
+    div_pos (hQ_pos k) (lt_trans zero_lt_one (nc.hcrit k))
+  have hlog_prod : Real.log (∏ k : Fin m, (‖(a - nc.ζ k) - (t : ℂ) * c‖ / ‖a - nc.ζ k‖)) ≤
+      -(49 / 100 : ℝ) * ((m : ℝ) * r ^ 2) * min (t ^ 2) (t * (1 - t)) := by
+    rw [Real.log_prod fun k _ => (hprod_pos k).ne']
+    calc ∑ k : Fin m, Real.log (‖(a - nc.ζ k) - (t : ℂ) * c‖ / ‖a - nc.ζ k‖)
+        ≤ ∑ k : Fin m, (t * (‖nc.ζ k - nc.b‖ - 1) -
+            (49 / 100 : ℝ) * r ^ 2 * min (t ^ 2) (t * (1 - t))) :=
+          Finset.sum_le_sum fun k _ => hpt k
+      _ = t * ((∑ k : Fin m, ‖nc.ζ k - nc.b‖) - (m : ℝ)) -
+            (49 / 100 : ℝ) * ((m : ℝ) * r ^ 2) * min (t ^ 2) (t * (1 - t)) := by
+          rw [Finset.sum_sub_distrib, ← Finset.mul_sum, Finset.sum_sub_distrib, Finset.sum_const,
+            Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, nsmul_eq_mul,
+            mul_one]
+          ring
+      _ ≤ -(49 / 100 : ℝ) * ((m : ℝ) * r ^ 2) * min (t ^ 2) (t * (1 - t)) := by
+          have h1 : t * ((∑ k : Fin m, ‖nc.ζ k - nc.b‖) - (m : ℝ)) ≤ 0 :=
+            mul_nonpos_of_nonneg_of_nonpos ht0 (sub_nonpos.mpr nc.majorization)
+          linarith only [h1]
+  have hprod_tot_pos : 0 < ∏ k : Fin m, (‖(a - nc.ζ k) - (t : ℂ) * c‖ / ‖a - nc.ζ k‖) :=
+    Finset.prod_pos fun k _ => hprod_pos k
+  calc ∏ k : Fin m, (‖(a - nc.ζ k) - (t : ℂ) * c‖ / ‖a - nc.ζ k‖)
+      = Real.exp (Real.log (∏ k : Fin m, (‖(a - nc.ζ k) - (t : ℂ) * c‖ / ‖a - nc.ζ k‖))) :=
+        (Real.exp_log hprod_tot_pos).symm
+    _ ≤ Real.exp (-(49 / 100 : ℝ) * ((m : ℝ) * r ^ 2) * min (t ^ 2) (t * (1 - t))) :=
+        Real.exp_le_exp.mpr hlog_prod
+
+/-- Derivative, Lipschitz, and quadratic Taylor bounds for the rational logarithmic
+    derivative `W(t)` and product `F(t)` on `[0, 1]` when `r₁ ≤ 1/2000`. -/
+theorem small_offset_W_bounds {m : ℕ} (nc : NormalizedCounterexample m)
+    (hr_hi : ‖nc.z 0 - nc.b‖ ≤ (1 / 2000 : ℝ)) :
+    let v : Fin m → ℂ := fun k => (nc.z 0 - nc.b) / (nc.z 0 - nc.ζ k)
+    let F : ℝ → ℂ := fun t => ∏ k : Fin m, ((1 : ℂ) - (t : ℂ) * v k)
+    let W : ℝ → ℂ := fun t => ∑ k : Fin m, v k / ((1 : ℂ) - (t : ℂ) * v k)
+    let W' : ℝ → ℂ := fun t => ∑ k : Fin m, v k ^ 2 / ((1 : ℂ) - (t : ℂ) * v k) ^ 2
+    let Z : ℂ := ∑ k : Fin m, v k
+    let Γ : ℂ := ∑ k : Fin m, v k ^ 2
+    let R2 : ℝ := ∑ k : Fin m, ‖v k‖ ^ 2
+    (∀ t : ℝ, 0 ≤ t → t ≤ 1 →
+      HasDerivAt F (-W t * F t) t ∧
+      HasDerivAt W (W' t) t ∧
+      ‖W t - Z‖ ≤ (1001 / 1000 : ℝ) * R2 * t ∧
+      ‖W' t‖ ≤ (1002 / 1000 : ℝ) * R2 ∧
+      ‖W 1 - W t‖ ≤ (1002 / 1000 : ℝ) * R2 * (1 - t)) ∧
+    ‖W 1 - Z - Γ‖ ≤ (501 / 1000000 : ℝ) * R2 := by
+  dsimp only
+  set v : Fin m → ℂ := fun k => (nc.z 0 - nc.b) / (nc.z 0 - nc.ζ k)
+  set F : ℝ → ℂ := fun t => ∏ k : Fin m, ((1 : ℂ) - (t : ℂ) * v k)
+  set W : ℝ → ℂ := fun t => ∑ k : Fin m, v k / ((1 : ℂ) - (t : ℂ) * v k)
+  set W' : ℝ → ℂ := fun t => ∑ k : Fin m, v k ^ 2 / ((1 : ℂ) - (t : ℂ) * v k) ^ 2
+  set Z : ℂ := ∑ k : Fin m, v k
+  set Γ : ℂ := ∑ k : Fin m, v k ^ 2
+  set R2 : ℝ := ∑ k : Fin m, ‖v k‖ ^ 2
+  have hr_pos : 0 < ‖nc.z 0 - nc.b‖ := nc.r_pos
+  have hv_le : ∀ k : Fin m, ‖v k‖ ≤ ‖nc.z 0 - nc.b‖ := by
+    intro k
+    dsimp [v]
+    rw [norm_div]
+    exact div_le_self hr_pos.le (nc.hcrit k).le
+  have hv_small : ∀ k : Fin m, ‖v k‖ ≤ (1 / 2000 : ℝ) := fun k => (hv_le k).trans hr_hi
+  have hden_ge : ∀ (t : ℝ), 0 ≤ t → t ≤ 1 → ∀ k : Fin m,
+      (1999 / 2000 : ℝ) ≤ ‖(1 : ℂ) - (t : ℂ) * v k‖ := by
+    intro t ht0 ht1 k
+    have htv : ‖(t : ℂ) * v k‖ ≤ (1 / 2000 : ℝ) := by
+      rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg ht0]
+      nlinarith only [ht1, hv_small k, norm_nonneg (v k)]
+    have htri : ‖(1 : ℂ)‖ ≤ ‖(1 : ℂ) - (t : ℂ) * v k‖ + ‖(t : ℂ) * v k‖ :=
+      norm_le_norm_sub_add _ _
+    rw [norm_one] at htri
+    linarith only [htri, htv]
+  have hden_ne : ∀ (t : ℝ), 0 ≤ t → t ≤ 1 → ∀ k : Fin m,
+      (1 : ℂ) - (t : ℂ) * v k ≠ 0 := by
+    intro t ht0 ht1 k h0
+    have h := hden_ge t ht0 ht1 k
+    rw [h0, norm_zero] at h
+    norm_num at h
+  have hden1_ge : ∀ k : Fin m, (1999 / 2000 : ℝ) ≤ ‖(1 : ℂ) - v k‖ := by
+    intro k
+    simpa only [Complex.ofReal_one, one_mul] using hden_ge 1 zero_le_one le_rfl k
+  have hden1_ne : ∀ k : Fin m, (1 : ℂ) - v k ≠ 0 := by
+    intro k
+    simpa only [Complex.ofReal_one, one_mul] using hden_ne 1 zero_le_one le_rfl k
+  refine ⟨fun t ht0 ht1 => ?_, ?_⟩
+  · have hF_deriv : HasDerivAt F (-W t * F t) t :=
+      hasDerivAt_prod_one_sub Finset.univ v t (fun k _ => hden_ne t ht0 ht1 k)
+    have hrt : ‖nc.z 0 - nc.b‖ * t ≤ (1 / 2 : ℝ) := by nlinarith only [hr_pos, hr_hi, ht0, ht1]
+    have hW_deriv : HasDerivAt W (W' t) t :=
+      (rational_log_deriv_bounds Finset.univ v ‖nc.z 0 - nc.b‖ t hr_pos.le ht0 hrt
+        (fun k _ => hv_le k)).1
+    have hWtZ : ‖W t - Z‖ ≤ (1001 / 1000 : ℝ) * R2 * t := by
+      have hdiff : W t - Z = ∑ k : Fin m, (t : ℂ) * v k ^ 2 / ((1 : ℂ) - (t : ℂ) * v k) := by
+        dsimp [W, Z]
+        rw [← Finset.sum_sub_distrib]
+        refine Finset.sum_congr rfl fun k _ => ?_
+        have hne := hden_ne t ht0 ht1 k
+        field_simp [hne]; ring
+      rw [hdiff]
+      calc ‖∑ k : Fin m, (t : ℂ) * v k ^ 2 / ((1 : ℂ) - (t : ℂ) * v k)‖
+          ≤ ∑ k : Fin m, ‖(t : ℂ) * v k ^ 2 / ((1 : ℂ) - (t : ℂ) * v k)‖ := norm_sum_le _ _
+        _ ≤ ∑ k : Fin m, ((1001 / 1000 : ℝ) * ‖v k‖ ^ 2 * t) := by
+            refine Finset.sum_le_sum fun k _ => ?_
+            rw [norm_div, norm_mul, Complex.norm_real, Real.norm_of_nonneg ht0, norm_pow]
+            have hdg := hden_ge t ht0 ht1 k
+            rw [div_le_iff₀ (by linarith only [hdg])]
+            have hnn : 0 ≤ ‖v k‖ ^ 2 * t := by positivity
+            nlinarith only [hdg, hnn]
+        _ = (1001 / 1000 : ℝ) * R2 * t := by
+            dsimp [R2]
+            rw [← Finset.sum_mul, ← Finset.mul_sum]
+    have hW'_bd : ‖W' t‖ ≤ (1002 / 1000 : ℝ) * R2 := by
+      dsimp [W']
+      calc ‖∑ k : Fin m, v k ^ 2 / ((1 : ℂ) - (t : ℂ) * v k) ^ 2‖
+          ≤ ∑ k : Fin m, ‖v k ^ 2 / ((1 : ℂ) - (t : ℂ) * v k) ^ 2‖ := norm_sum_le _ _
+        _ ≤ ∑ k : Fin m, ((1002 / 1000 : ℝ) * ‖v k‖ ^ 2) := by
+            refine Finset.sum_le_sum fun k _ => ?_
+            rw [norm_div, norm_pow, norm_pow]
+            have hdg := hden_ge t ht0 ht1 k
+            have hdg2 : (1999 / 2000 : ℝ) ^ 2 ≤ ‖(1 : ℂ) - (t : ℂ) * v k‖ ^ 2 := by
+              nlinarith only [hdg]
+            rw [div_le_iff₀ (by linarith only [hdg2])]
+            nlinarith only [hdg2, sq_nonneg ‖v k‖]
+        _ = (1002 / 1000 : ℝ) * R2 := by dsimp [R2]; rw [← Finset.mul_sum]
+    have hW1t : ‖W 1 - W t‖ ≤ (1002 / 1000 : ℝ) * R2 * (1 - t) := by
+      have hdiff : W 1 - W t = ∑ k : Fin m,
+          ((1 - t : ℝ) : ℂ) * v k ^ 2 / (((1 : ℂ) - v k) * ((1 : ℂ) - (t : ℂ) * v k)) := by
+        dsimp [W]
+        rw [← Finset.sum_sub_distrib]
+        refine Finset.sum_congr rfl fun k _ => ?_
+        have hne1 := hden1_ne k
+        have hnet := hden_ne t ht0 ht1 k
+        simp only [Complex.ofReal_one, one_mul, Complex.ofReal_sub]
+        field_simp [hne1, hnet]; ring
+      rw [hdiff]
+      calc ‖∑ k : Fin m,
+              ((1 - t : ℝ) : ℂ) * v k ^ 2 / (((1 : ℂ) - v k) * ((1 : ℂ) - (t : ℂ) * v k))‖
+          ≤ ∑ k : Fin m,
+              ‖((1 - t : ℝ) : ℂ) * v k ^ 2 / (((1 : ℂ) - v k) * ((1 : ℂ) - (t : ℂ) * v k))‖ :=
+            norm_sum_le _ _
+        _ ≤ ∑ k : Fin m, ((1002 / 1000 : ℝ) * ‖v k‖ ^ 2 * (1 - t)) := by
+            refine Finset.sum_le_sum fun k _ => ?_
+            rw [norm_div, norm_mul, norm_mul, Complex.norm_real,
+              Real.norm_of_nonneg (sub_nonneg.mpr ht1), norm_pow]
+            have hdg1 := hden1_ge k
+            have hdgt := hden_ge t ht0 ht1 k
+            have hprod_ge : (1999 / 2000 : ℝ) ^ 2 ≤
+                ‖(1 : ℂ) - v k‖ * ‖(1 : ℂ) - (t : ℂ) * v k‖ := by
+              nlinarith only [hdg1, hdgt]
+            rw [div_le_iff₀ (by linarith only [hprod_ge])]
+            have hnn : 0 ≤ ‖v k‖ ^ 2 * (1 - t) := mul_nonneg (sq_nonneg _) (sub_nonneg.mpr ht1)
+            nlinarith only [hprod_ge, hnn]
+        _ = (1002 / 1000 : ℝ) * R2 * (1 - t) := by
+            dsimp [R2]; rw [← Finset.sum_mul, ← Finset.mul_sum]
+    exact ⟨hF_deriv, hW_deriv, hWtZ, hW'_bd, hW1t⟩
+  · have hdiff : W 1 - Z - Γ = ∑ k : Fin m, v k ^ 3 / ((1 : ℂ) - v k) := by
+      dsimp [W, Z, Γ]
+      rw [← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib]
+      refine Finset.sum_congr rfl fun k _ => ?_
+      have hne1 := hden1_ne k
+      simp only [Complex.ofReal_one, one_mul]
+      field_simp [hne1]; ring
+    rw [hdiff]
+    calc ‖∑ k : Fin m, v k ^ 3 / ((1 : ℂ) - v k)‖
+        ≤ ∑ k : Fin m, ‖v k ^ 3 / ((1 : ℂ) - v k)‖ := norm_sum_le _ _
+      _ ≤ ∑ k : Fin m, ((501 / 1000000 : ℝ) * ‖v k‖ ^ 2) := by
+          refine Finset.sum_le_sum fun k _ => ?_
+          rw [norm_div, norm_pow]
+          have hdg1 := hden1_ge k
+          rw [div_le_iff₀ (by linarith only [hdg1])]
+          have hv3 : ‖v k‖ ^ 3 ≤ (1 / 2000 : ℝ) * ‖v k‖ ^ 2 := by
+            have h1 : ‖v k‖ ^ 3 = ‖v k‖ * ‖v k‖ ^ 2 := by ring
+            rw [h1]
+            exact mul_le_mul_of_nonneg_right (hv_small k) (sq_nonneg _)
+          nlinarith only [hdg1, hv3, sq_nonneg ‖v k‖]
+      _ = (501 / 1000000 : ℝ) * R2 := by dsimp [R2]; rw [← Finset.mul_sum]
+
+end SmallOffsetNormalized
+
+#print axioms small_offset_geom_and_proj
+#print axioms small_offset_t53
+#print axioms small_offset_21g
+#print axioms small_offset_W_bounds
+
 end BorceaP1

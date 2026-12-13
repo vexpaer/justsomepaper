@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**252 research paper directories · 50 independent formalizations · 302 indexed projects**
+**253 research paper directories · 50 independent formalizations · 303 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -16,7 +16,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 | 🐇 **P** | 45–64 | **Poor** — Incremental progress or partial bound | 158 |
 | 🐕 **D** | 25–44 | **Dreadful** — Minor note or narrow observation | 55 |
 | 🧌 **T** | 0–24 | **Troll** — Routine exercise or elementary note | 11 |
-| 🥚 Pending | — | **Pending** — Awaiting O.W.L. assessment | 24 |
+| 🥚 Pending | — | **Pending** — Awaiting O.W.L. assessment | 25 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional; points are open-ended, with no total or component ceiling. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json) · [2026-12-12 independent O reassessment](docs/owl-rerating-2026-12-12.md) · [2026-12-13 follow-up](docs/owl-rerating-2026-12-13.md)
 
@@ -41,10 +41,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [MO 511568 — Iterated free extensions by adjunction residues](papers/mo511568-adjunction-residues/) | Provisional first Q2 binary stabilization dichotomy and Q3 torsion-free unit counterexample; Q1 edge-locality and prior-art discussion. | [v1.0.1](https://github.com/vexpaer/justsomepaper/releases/tag/mo511568-adjunction-residues-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo511568-adjunction-residues-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo511568-adjunction-residues-lean.yml) One-step obstruction and explicit counterexample; full tower induction not encoded. | 🐇 **P** |
 | [MO 514527 — Int-construction biproducts](papers/mo514527-int-construction-biproducts/) | Provisional original no-shift graded-vector-space counterexample (prime dimension 5); general nonpreservation prior (Hoshino–Katsumata 2009). Not a complete characterization; original denominator hypothesis has a quantifier defect. | [v1.0.1](https://github.com/vexpaer/justsomepaper/releases/tag/mo514527-int-construction-biproducts-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo514527-int-construction-biproducts-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo514527-int-construction-biproducts-lean.yml) Concrete graded matrix model only; categorical bridge unformalized. | 🐕 **D** |
 
-### Group theory (11)
+### Group theory (12)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [Euclidean-spectral barriers for Cohn–Umans SDPP, STPP, and Strong USPs](papers/cohn-umans-sdpp-stpp-euclidean-spectral-barriers/) | 🟡 Provisional first unconditional refutation of CKSU (FOCS 2005) Conjecture 4.7 across all finite abelian groups ($9\alpha\le 12\beta-8$, forcing $\alpha\le 16/9$ at $\beta=2$, removing bounded-exponent hypotheses), exact single-copy spectrahedral STPP / QFT SLOCC barriers, skewed strong USP / $H$-chart bounds beating cap-set barriers for $p_1>0.348577$, and non-abelian TPP bounds beating Neumann & Sawin on $p^{1+2k}$ ($p\ge 509$). Depends on OpenAI Preprint 379 & Zhou (`arXiv:2611.38525v3`). | — | 未形式化; SymPy + 55-digit `mpmath` 5/5 PASS; `pdflatex` 11 pp. 0 errors | 🥚 Pending |
 | [Hulku–Gulliver–Deveci Conjecture 2.9 — Polyhedral Fibonacci periods](papers/hulku-polyhedral-fibonacci/) | Provisional first complete resolution of (i) prime-power lifting, (ii) CRT decomposition and (iii) divisibility by 8; Table 1 correction at (2,2,27): 336 → 2592. | [v1.0.1](https://github.com/vexpaer/justsomepaper/releases/tag/ponraj-seoud-parity-combination-cordiality-v1.0.0) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/hulku-polyhedral-fibonacci-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/hulku-polyhedral-fibonacci-lean.yml) Gemini-reported complete Lean 4.36.0 build; independent CI pending. | 🐇 **P** |
 | [Grinberg–Mao — Group necklaces](papers/grinberg-mao-group-necklaces/) | Provisional general K twisted quotient and bracelet formulas; coprime bijective explanation. K={1} bracelet count prior (TrureTuring). | [v1.0.1](https://github.com/vexpaer/justsomepaper/releases/tag/grinberg-mao-group-necklaces-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/grinberg-mao-group-necklaces-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/grinberg-mao-group-necklaces-lean.yml) Gemini reported build passed; CI pending. | 🐇 **P** |
 | [MO 515405 — Abelian p-group subgroup orbit posets](papers/mo515405-abelian-pgroup-orbit-poset/) | Provisional first complete distributive-lattice classification: exponent gap ≤ 1; Young-lattice product and minimal counterexamples. | v1.0.0 (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo515405-abelian-pgroup-orbit-poset-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo515405-abelian-pgroup-orbit-poset-lean.yml) Supplied Lean 4.36.0 build passed; CI verifies. | 🐇 **P** |

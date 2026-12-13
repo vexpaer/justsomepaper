@@ -24,9 +24,34 @@
     "P": 158,
     "D": 55,
     "T": 11,
-    "Pending": 21
+    "Pending": 22
   },
   "projects": {
+    "papers/cohn-umans-sdpp-stpp-euclidean-spectral-barriers": {
+      "grade": null,
+      "assessment": "pending",
+      "total": null,
+      "scores": {
+        "difficulty": null,
+        "originality": null,
+        "importance": null,
+        "reach": null,
+        "history_attention": null,
+        "method_innovation": null
+      },
+      "basis": "Provisional first unconditional refutation of CKSU (FOCS 2005) Conjecture 4.7 (abelian SDPP / two-families conjecture) across all finite abelian groups of arbitrary exponent and rank (9*alpha <= 12*beta - 8, forcing alpha <= 16/9 < 2 at beta = 2), exact single-copy spectrahedral STPP / non-abelian QFT SLOCC inequalities over P_{3,F}, composition-dependent strong USP and H-chart rectangular bounds strictly dominating Blasiak et al. (2017) tricolored cap-set/slice-rank bounds for all skewed profiles with p_1 > 0.348577, and non-abelian TPP capacity bounds beating Neumann (2011) and Sawin (2022) on all extraspecial p-groups p^{1+2k} (including H_3(F_p)) for primes p >= 509. Depends explicitly on OpenAI Preprint 379 and Zhou (arXiv:2611.38525v3). Entered as Pending awaiting independent O-gate proof, scope, and priority audit under RATING_POLICY.md v1.3.",
+      "evidence": [
+        "papers/cohn-umans-sdpp-stpp-euclidean-spectral-barriers/paper.tex",
+        "papers/cohn-umans-sdpp-stpp-euclidean-spectral-barriers/verify_round13.py",
+        "papers/cohn-umans-sdpp-stpp-euclidean-spectral-barriers/README.md"
+      ],
+      "assessment_scope": "Unformalized (未形式化); awaiting independent O-gate scope, proof, and priority audit.",
+      "gate_checks": {
+        "A": null,
+        "E": null,
+        "O": null
+      }
+    },
     "papers/dicke-aharonov-small-cw-asymptotic-rank": {
       "grade": null,
       "assessment": "pending",

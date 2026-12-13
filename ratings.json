@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "policy_version": "1.3",
-  "assessment_date": "2026-12-12",
-  "assessment_note": "281 rating entries; 5 Pending. 24 previous O entries independently reassessed on 2026-12-12, with provisional scope-based evidence and priority corrections. See docs/owl-rerating-2026-12-12.md.",
+  "assessment_date": "2026-12-13",
+  "assessment_note": "282 rating entries; 5 Pending. 24 previous O entries independently reassessed on 2026-12-12, with provisional scope-based evidence and priority corrections. See docs/owl-rerating-2026-12-12.md.",
   "score_scale": {
     "type": "open_ended",
     "total_max": null,
@@ -18,7 +18,7 @@
     "method_innovation": 5
   },
   "counts": {
-    "O": 5,
+    "O": 6,
     "E": 24,
     "A": 24,
     "P": 158,
@@ -27,6 +27,33 @@
     "Pending": 5
   },
   "projects": {
+    "papers/elliptic-schanuel-algebraic-curves": {
+      "grade": "O",
+      "assessment": "provisional",
+      "dimensions": {
+        "difficulty": 24,
+        "originality": 23,
+        "importance": 20,
+        "reach": 13,
+        "history_attention": 8,
+        "method_innovation": 5
+      },
+      "total": 93,
+      "gate_checks": {
+        "A": true,
+        "E": true,
+        "O": true
+      },
+      "basis": "Provisional first proof (modulo OpenAI's Dec. 11, 2026 Monodromy framework: Lemmas 4.1-4.2, Theorem 5.5, Theorem 6.1, Proposition 7.1, Corollary 7.2) of the Elliptic Schanuel Conjecture (Bertolin 2002; Andre 2004; Bertolin-Waldschmidt 2025/2026) for every elliptic curve E/Qbar (non-CM r_red=4 and CM r_red=2) and all s >= 1 with arbitrary complex k-linearly independent arguments, giving trdeg_Qbar Qbar(omega_1,omega_2,eta_1,eta_2,p_i,wp(p_i),zeta(p_i)) >= r_red(E) + 2s and trdeg >= 2s for (p_i,wp(p_i),zeta(p_i)) (in particular algebraic independence of wp(alpha),zeta(alpha) for algebraic alpha not in Omega, explicitly open in Proc. Edinb. Math. Soc. 2026), plus trdeg_Qbar Qbar(g_2,g_3,omega_1,omega_2,eta_1,eta_2) >= 4 for every complex E/C with transcendental j(E). Overcomes three genuine obstructions beyond OpenAI's exponential G_m^s proof: 2-torsion basepoint shift Q_0, closed-loop Albanese obstruction replacing zero elliptic residues, and elliptic Kummer image over function fields with pure weight-1 sub-MHS W_lambda and general Deligne bigradings I^{p,q}. Varying E/C with s >= 1 and semi-elliptic/higher-dimensional cases remain open; not Lean-formalized (未形式化).",
+      "evidence": [
+        "https://doi.org/10.1016/S0022-314X(02)00002-1",
+        "https://arxiv.org/abs/2504.14048",
+        "https://github.com/openai/math/tree/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026",
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/elliptic-schanuel-algebraic-curves"
+      ],
+      "assessment_date": "2026-12-13",
+      "assessment_scope": "Provisional complete proof for all algebraic elliptic curves E/Qbar (non-CM and CM, arbitrary s >= 1 and complex arguments) and all complex E/C with transcendental j(E) (s = 0), explicitly conditional on OpenAI's Dec. 11, 2026 Monodromy preprint (whose independent Lean 4 verification is tracked at https://math.mit.edu/~drew/schanuel/). Independently checked by verify_elliptic_schanuel.py (6/6 suites PASS) and clean pdflatex compilation (12 pages, 0 warnings/errors). Not Lean-formalized (未形式化); provisional pending external peer review."
+    },
     "papers/duchi-m4-frobenius-all-dimensions": {
       "grade": "O",
       "assessment": "provisional",

@@ -71,6 +71,13 @@ Our proof operates modulo the arithmetic-monodromy framework of OpenAI's Decembe
 
 \maketitle
 
+\paragraph{Scope of the fixed-endpoint repair.}
+The fixed-endpoint corollary below has a separate proof from the
+upstream period orbit theorem. The varying-endpoint Schanuel assertions
+are still under review. The final passage from biextension coordinates
+to raw theta values needs an additional field comparison; see
+\texttt{THETA-SCOPE.md}.
+
 \section{Introduction and Main Results}
 
 In 1966, Grothendieck~\cite{Grothendieck1966} conjectured that for any smooth projective variety (or motive) $M$ defined over $\Qbar$, the transcendence degree of its period field $\Qbar(\mathrm{periods}(M))$ equals the dimension of its motivic Galois group $G_{\mathrm{mot}}(M)$. Deligne~\cite{DeligneHodgeIII} introduced the category of $1$-motives $M = [u : X \to G]$—two-term complexes consisting of a free abelian group $X \cong \Z^s$ mapping into a semi-abelian variety $0 \to T \to G \to A \to 0$—as the fundamental building block of mixed motives of level $\le 1$. By Andr\'e's theorem~\cite{Andre2019}, the Hodge realization on $1$-motives is fully faithful and $G_{\mathrm{mot}}(M) = \MT(M)$ unconditionally. While Huber and W\"ustholz~\cite{HuberWustholz2022} determined all \emph{linear} relations among $1$-periods via the analytic subgroup theorem, Grothendieck's Period Conjecture for \emph{arbitrary algebraic relations} among periods of general $1$-motives—equivalently, Bertolin's and Andr\'e's \emph{General Non-Split Semi-Abelian Schanuel Conjecture}~\cite{Bertolin2002,Bertolin2002AIF,Andre2004,BPSS2022}—remained open for every non-split $1$-motive of abelian dimension $g \ge 2$.
@@ -125,7 +132,7 @@ and omitting the base periods $\Pi_{A_0}$,
 \end{theorem}
 
 \begin{corollary}[Grothendieck's 1966 Period Conjecture for All Deligne $1$-Motives over $\Qbar$]\label{cor:grothendieck}
-Under the assumptions of Theorem~\ref{thm:main}, let $M = [u : X_M \to G]$ be \emph{any} Deligne $1$-motive defined over $\Qbar$, with semi-abelian extension $0 \to T \to G \to A \to 0$ of arbitrary dimension $g = \dim A \ge 0$ and torus rank $r = \dim T \ge 0$, and arbitrary lattice morphism $u : X_M \to G(\Qbar)$. Then
+Assume the fixed-point period-orbit theorem~\cite[Theorem~7.3 and \S8.1]{Est} and the $2$-adic Mumford--Tate conjecture for the abelian quotient $A$ (with the zero-quotient Tate case automatic). Let $M = [u : X_M \to G]$ be \emph{any} Deligne $1$-motive defined over $\Qbar$, with semi-abelian extension $0 \to T \to G \to A \to 0$ of arbitrary dimension $g = \dim A \ge 0$ and torus rank $r = \dim T \ge 0$, and arbitrary lattice morphism $u : X_M \to G(\Qbar)$. Then
 \[
   \trdeg_{\Qbar}\,\Qbar(\mathrm{periods}(M)) \;=\; \dim_\Q G_{\mathrm{mot}}(M) \;=\; \dim_\Q \MT(M).
 \]
@@ -299,13 +306,63 @@ Applying Lemma~\ref{lem:poincare-general} to $(\widetilde{G}, \pi, R_1,\dots,R_N
 Both cases yield a contradiction, proving $\omega_x(T_x W) = \Lie(\mathcal{M}_{\gp,\C})$ and~\eqref{eq:main-trdeg}--\eqref{eq:main-trdeg-no-pi}.
 \end{proof}
 
-\begin{proof}[Proof of Corollary~\ref{cor:grothendieck} (Grothendieck's Period Conjecture for all Deligne $1$-motives over $\Qbar$)]
-Let $M = [u : X_M \to G]$ be any Deligne $1$-motive over $\Qbar$ with $0 \to T \to G \to A \to 0$, $T \cong \Gm^r$, $X_M \cong \Z^s$. If $A = 0$, $M$ is a Kummer $1$-motive (the $B = 0$ case of Theorem~\ref{thm:main}, equivalently Schanuel's conjecture for algebraic points via~\cite{Est}). Assume $\dim A \ge 1$ and set $A_0 := A$. Let $P_1,\dots,P_s \in A(\Qbar)$ be the projected images of a basis of $X_M$ and $q_1,\dots,q_r \in A^\vee(\Qbar)$ be the extension classes of $G$. Set $\widetilde{X} := (P_1,\dots,P_s, q_1,\dots,q_r) \in (A^s \times (A^\vee)^r)(\Qbar)$ and $B := \overline{\Z\widetilde{X}}^{\mathrm{Zar},\circ} \subset A^s \times (A^\vee)^r$. Replacing $M$ by an isogenous $1$-motive (multiplying $u, u^\vee$ by the finite index $[\overline{\Z\widetilde{X}}^{\mathrm{Zar}} : B]$ leaves both $\Qbar(\mathrm{periods}(M))$ and $\MT(M)$ unchanged), we may assume $X \in B(\Qbar)$ satisfies $\overline{\Z X}^{\mathrm{Zar}} = B$. Every simple isogeny factor of $B$ occurs in $A_0 = A$ because $A^\vee$ is isogenous to $A$.
+\begin{proof}[Independent proof of Corollary~\ref{cor:grothendieck} at algebraic endpoints]
+All the data descend to a number field, which may be enlarged to split
+the lattice and torus. Choose a basis $e_i$ of the lattice, and set
+$g_i=u(e_i)$. Write $H=H_1(G,\mathbb Q)$ in its system of realizations.
+For $g_i\ne 0$, the realization of $[\mathbb Z\to G,1\mapsto g_i]$
+is $H_1(G,\{0,g_i\};\mathbb Q)$: the relative boundary is the
+generator $[g_i]-[0]$. Its Betti lattice agrees with the description by
+lifts of $g_i$ to the exponential cover, and its de Rham and étale
+realizations are the corresponding relative realizations with the
+usual comparisons. For a zero image the realization is
+$H\oplus\mathbb Q(0)$. The realization of $M$ is the quotient of
+the sum of these one-generator extensions by identifying their
+copies of $H$. Indeed, the maps of lattices $\mathbb Q\to X_M\otimes
+\mathbb Q$ give the direct sum of basis lines on the quotient, and
+the common kernel map is addition on the copies of $H$.
+For rank zero use $H$ alone. This description treats repeated
+nonzero $g_i$ as separate relative pairs and does not assume
+independence among them.
 
-The $rs$ liftings of $u$ define symmetric rigidified line bundles $\mathcal{L}_{ij} := (\mathrm{pr}_{P_i}, \mathrm{pr}_{q_j})^*\mathcal{P}_A|_B$ on $B$ with fiber points $R_{ij} \in \mathcal{L}_{ij,X}^\times(\Qbar)$ (since $[-1]^*\mathcal{P}_A \cong \mathcal{P}_A$). Let $\Lambda_{\mathrm{deg}} \subset \Z^{rs}$ be the subgroup of all $c = (c_{ij})$ such that $\sum c_{ij} H_{ij} = 0$ in $\NS(B)_\Q$ and $R_c^2 \in \Qbar^\times$ is a root of unity, and let $\Lambda_{\mathrm{deg}}^{\sat}$ be its saturation in $\Z^{rs}$. Choosing a basis of $\Z^{rs}/\Lambda_{\mathrm{deg}}^{\sat}$ produces $N := rs - \rank\Lambda_{\mathrm{deg}}$ symmetric line bundles $\mathcal{L}_1,\dots,\mathcal{L}_N$ on $B$ and points $R_1,\dots,R_N$ forming a non-degenerate datum (Definition~\ref{def:nondeg}) with the exact same period field $\Qbar(\mathrm{periods}(M))$ (as every omitted relation contributes only $2\pi i\Q \subset \Qbar(\Pi_{A_0})$).
+For a relative pair with marking $S=\{0,g_i\}$, blow up the disjoint
+points of $S$ when $\dim G\ge2$, writing $Y=\operatorname{Bl}_S G$
+and $D=\pi^{-1}(S)_{\mathrm{red}}$. The divisor $D$ is a disjoint
+union of projective spaces. The pullback of pairs gives
+$H^1(G,S)\cong H^1(Y,D)$: the pullback on absolute $H^1$ is an
+isomorphism by the blow-up formula, and the pullback on $H^0(S)$ is
+an isomorphism because every exceptional component is connected.
+The long exact sequences of the pairs give the relative isomorphism.
+All arrows are geometric, so the isomorphism is compatible in the
+three realizations. In dimension one the marked points already form
+a smooth divisor; the dimension-zero case is Tate.
+Duals and the compatible quotient construction above now give a
+presentation as in~\cite[\S8.1]{Est}, which explicitly allows
+disconnected smooth divisors. This is not the variable-point
+compatible-presentation/descent argument in Theorem~\ref{thm:main}.
 
-By Bertolin~\cite[Theorem~0.1]{Bertolin2002AIF} and the commutator calculation in Proposition~\ref{prop:kummer-base}, $\dim_\Q \MT(M) = \dim_\Q \MT(A_0) + 2\dim B + N$. Theorem~\ref{thm:main} yields $\trdeg_{\Qbar}\Qbar(\mathrm{periods}(M)) \ge \dim_\Q\MT(M)$, while Andr\'e~\cite[Theorem~1.1]{Andre2019} gives the reverse inequality $\trdeg_{\Qbar}\Qbar(\mathrm{periods}(M)) \le \dim_\Q G_{\mathrm{mot}}(M) = \dim_\Q \MT(M)$. Hence equality holds.
+Apply the period orbit bound~\cite[Theorem~7.3]{Est} to the resulting
+system at the number-field point. Its connected $2$-adic Galois
+group has the dimension of $\MT(M)$ by Jossen's
+Theorem~1~\cite{Jossen2014} and Mumford--Tate for $A$. Hence the
+period field has transcendence degree at least $\dim\MT(M)$.
+Andr\'e's identification of the Nori motivic Galois group with the
+Mumford--Tate group~\cite[Theorem~1.2.1]{Andre2019} and the
+motivic period torsor give the reverse bound. Its connected group
+also gives the genericity statement on the torsor.
+The general fixed-endpoint conclusion overlaps the independent,
+broader theorem of Long and Le Blanc~\cite{LongLeBlanc2026}; the
+argument here is the direct specialization to a number-field point.
 \end{proof}
+
+\begin{remark}[Relative fixed-endpoint consequence]
+For two $1$-motives $M,N$ over $\overline{\mathbb Q}$ satisfying the
+same hypotheses for their direct sum, the period field of $M\oplus N$
+is the compositum of their period fields. Subtraction of the two
+equalities gives the exact relative transcendence degree
+$\dim\MT(M\oplus N)-\dim\MT(N)$ over the period field of $N$.
+This statement does not cover transcendental endpoints.
+\end{remark}
 
 \begin{proof}[Proof of Corollaries~\ref{cor:general-schanuel} and~\ref{cor:riemann-theta}]
 Corollary~\ref{cor:general-schanuel} applies the exact same saturation reduction to arbitrary complex points $P_i \in A(\C)$, $q_j \in A^\vee(\Qbar)$, and $R_{ij}$. For Corollary~\ref{cor:riemann-theta}, take $A_0 = A$, $B = A^s$, and $X = (P_1,\dots,P_s) \in A^s(\C)$; the $\binom{s+1}{2}$ symmetric line bundles $\mathrm{pr}_i^*\mathcal{O}_A(\Theta)$ and $(\mathrm{pr}_i,\mathrm{pr}_j)^*\Lambda(\mathcal{O}_A(\Theta))$ have $\Q$-linearly independent N\'eron--Severi classes in $\NS(A^s)_\Q$ (as their restrictions to the coordinate factors $A_i$ and pairwise products $A_i\times A_j$ are linearly independent), so Definition~\ref{def:nondeg} holds vacuously. By Proposition~\ref{prop:theta-cancel}(4), the fiber coordinates $R_{ii}$ and $R_{ij}$ recover $\theta(p_i;\tau)$ and $\theta(p_i+p_j;\tau)$ up to algebraic functions of $P_i$, $\theta(0;\tau) \in \Qbar(\Pi_A)$, and $\exp(-p_i^T\zeta_A(p_j))$, giving the stated bounds.
@@ -342,6 +399,11 @@ A.~Grothendieck, \emph{On the de Rham cohomology of algebraic varieties}, Publ. 
 
 \bibitem{HuberWustholz2022}
 A.~Huber and G.~W\"ustholz, \emph{Transcendence and Linear Relations of $1$-Periods}, Cambridge Tracts in Math. \textbf{227}, Cambridge Univ. Press, 2022.
+
+\bibitem{LongLeBlanc2026}
+C.~D.~Long and A.-A.~Le Blanc, \emph{The Grothendieck--Andr\'e period
+conjecture for arbitrary $1$-motives}, Dec.~13, 2026,
+\url{https://hexagonmath.org/2612.01652v1}.
 
 \bibitem{Jossen2014}
 P.~Jossen, \emph{On the Mumford--Tate conjecture for $1$-motives}, Invent. Math. \textbf{195} (2014), no.~2, 393--439, \texttt{arXiv:1107.5259}.

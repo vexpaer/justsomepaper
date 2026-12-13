@@ -5,7 +5,11 @@
 - **Status**: Draft (`main`) · **O.W.L. Rating:** 🥚 Pending (O suspended pending audit) — see [RATING.md](RATING.md).
 - **Lean / Verification**: **未形式化** (Unformalized in Lean; 6-suite symbolic + 50-digit genus-2 Riemann theta Python verification `6/6 PASS`, precision `< 1e-48`; 9 pp. LaTeX compiled with 0 errors)
 
-## Main Results
+## Result scope
+
+The fixed algebraic-endpoint period equality now has a separate proof using OpenAI’s fixed-point period-orbit theorem (Theorem 7.3), a compatible relative-pair realization, Jossen and André. It is conditional on the upstream period-orbit and abelian Mumford–Tate inputs and overlaps Long–Le Blanc’s [broader result](https://hexagonmath.org/2612.01652v1); no first-priority claim is made. The varying-endpoint and raw-theta statements below remain draft claims. [Theta normalization and exact missing field comparison](THETA-SCOPE.md).
+
+## Statements in the draft
 
 1. **Grothendieck's (1966) Period Conjecture for Every Deligne 1-Motive over $\overline{\mathbb{Q}}$** (Corollary 1.3): For *any* Deligne 1-motive $M = [u : X_M \to G]$ defined over $\overline{\mathbb{Q}}$ ($0 \to \mathbb{G}_m^r \to G \to A \to 0$ of arbitrary abelian dimension $g = \dim A \ge 0$, arbitrary torus rank $r \ge 0$, arbitrary non-split extension class, and arbitrary lattice morphism $u : \mathbb{Z}^s \to G(\overline{\mathbb{Q}})$),
    $$\operatorname{trdeg}_{\overline{\mathbb{Q}}}\,\overline{\mathbb{Q}}(\mathrm{periods}(M)) \;=\; \dim_{\mathbb{Q}} G_{\mathrm{mot}}(M) \;=\; \dim_{\mathbb{Q}} \operatorname{MT}(M).$$

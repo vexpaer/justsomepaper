@@ -146,13 +146,35 @@ private def imTraceRaw (i j k : ℕ) : ℤ :=
     (br i a b*br j b c-bi i a b*bi j b c)*bi k c a+
     (br i a b*bi j b c+bi i a b*br j b c)*br k c a)))
 
+private def reTraceTableOk : Bool :=
+  (List.range 8).all fun i =>
+    (List.range 8).all fun j =>
+      (List.range 8).all fun k =>
+        decide (reTraceTable i j k = reTraceRaw i j k)
+
+private def imTraceTableOk : Bool :=
+  (List.range 8).all fun i =>
+    (List.range 8).all fun j =>
+      (List.range 8).all fun k =>
+        decide (imTraceTable i j k = imTraceRaw i j k)
+
+private theorem reTraceTableOk_eq_true : reTraceTableOk = true := by decide
+
+private theorem imTraceTableOk_eq_true : imTraceTableOk = true := by decide
+
 private theorem reTraceTable_eq_raw (i j k : Fin 8) :
     reTraceTable i.val j.val k.val=reTraceRaw i.val j.val k.val := by
-  fin_cases i <;> fin_cases j <;> fin_cases k <;> decide
+  have h1 := List.all_eq_true.mp reTraceTableOk_eq_true i.val (List.mem_range.mpr i.isLt)
+  have h2 := List.all_eq_true.mp h1 j.val (List.mem_range.mpr j.isLt)
+  have h3 := List.all_eq_true.mp h2 k.val (List.mem_range.mpr k.isLt)
+  exact of_decide_eq_true h3
 
 private theorem imTraceTable_eq_raw (i j k : Fin 8) :
     imTraceTable i.val j.val k.val=imTraceRaw i.val j.val k.val := by
-  fin_cases i <;> fin_cases j <;> fin_cases k <;> decide
+  have h1 := List.all_eq_true.mp imTraceTableOk_eq_true i.val (List.mem_range.mpr i.isLt)
+  have h2 := List.all_eq_true.mp h1 j.val (List.mem_range.mpr j.isLt)
+  have h3 := List.all_eq_true.mp h2 k.val (List.mem_range.mpr k.isLt)
+  exact of_decide_eq_true h3
 
 private theorem hTraceReZ_eq_table (i j k : Fin 8) :
     hTraceReZ i j k=reTraceTable i.val j.val k.val := by
@@ -184,15 +206,37 @@ private theorem imCrossRaw_eq_fast (a b : Fin 8) :
   unfold imCrossRaw imCrossFast
   simp_rw [hTraceImZ_eq_table,sumN_eq_sum_fin]
 
+private def reCrossOffdiagOk : Bool :=
+  (List.range 8).all fun a =>
+    (List.range 8).all fun b =>
+      if a = b then true else decide (reCrossFast a b = 0)
+
+private def imCrossOffdiagOk : Bool :=
+  (List.range 8).all fun a =>
+    (List.range 8).all fun b =>
+      if a = b then true else decide (imCrossFast a b = 0)
+
+private theorem reCrossOffdiagOk_eq_true : reCrossOffdiagOk = true := by decide
+
+private theorem imCrossOffdiagOk_eq_true : imCrossOffdiagOk = true := by decide
+
 theorem reCrossRaw_offdiag (a b : Fin 8) (h : a≠b) :
     reCrossRaw a b=0 := by
   rw [reCrossRaw_eq_fast]
-  fin_cases a <;> fin_cases b <;> first | contradiction | decide
+  have h1 := List.all_eq_true.mp reCrossOffdiagOk_eq_true a.val (List.mem_range.mpr a.isLt)
+  have h2 := List.all_eq_true.mp h1 b.val (List.mem_range.mpr b.isLt)
+  have hne : a.val ≠ b.val := fun heq => h (Fin.ext heq)
+  simp only [hne, ↓reduceIte] at h2
+  exact of_decide_eq_true h2
 
 theorem imCrossRaw_offdiag (a b : Fin 8) (h : a≠b) :
     imCrossRaw a b=0 := by
   rw [imCrossRaw_eq_fast]
-  fin_cases a <;> fin_cases b <;> first | contradiction | decide
+  have h1 := List.all_eq_true.mp imCrossOffdiagOk_eq_true a.val (List.mem_range.mpr a.isLt)
+  have h2 := List.all_eq_true.mp h1 b.val (List.mem_range.mpr b.isLt)
+  have hne : a.val ≠ b.val := fun heq => h (Fin.ext heq)
+  simp only [hne, ↓reduceIte] at h2
+  exact of_decide_eq_true h2
 
 theorem cross_weight_real (j : Fin 8) :
     ((6/g j.val:ℤ):ℝ)=6/(g j.val:ℝ) := by

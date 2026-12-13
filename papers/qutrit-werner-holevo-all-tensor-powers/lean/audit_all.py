@@ -3,6 +3,7 @@ import pathlib
 import re
 import subprocess
 import sys
+import time
 import tomllib
 
 root = pathlib.Path(".")
@@ -18,21 +19,46 @@ if bad_source:
     print("\n".join(bad_source), flush=True)
     sys.exit(1)
 
-def run(cmd, logfile):
+def run(cmd, logfile, timeout_sec=None):
     print("+", " ".join(cmd), flush=True)
+    t0 = time.monotonic()
     with logfile.open("w") as log:
         proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                                 text=True, bufsize=1)
         assert proc.stdout is not None
-        for line in proc.stdout:
-            print(line, end="", flush=True)
-            log.write(line)
-        return proc.wait()
+        try:
+            out_data, _ = proc.communicate(timeout=timeout_sec)
+        except subprocess.TimeoutExpired:
+            proc.kill()
+            out_data, _ = proc.communicate()
+            elapsed = time.monotonic() - t0
+            msg = f"\nTIMEOUT after {elapsed:.1f}s: {' '.join(cmd)}\n"
+            print(out_data, end="", flush=True)
+            print(msg, flush=True)
+            log.write(out_data + msg)
+            return 124
+        elapsed = time.monotonic() - t0
+        print(out_data, end="", flush=True)
+        print(f"DONE (rc={proc.returncode}, {elapsed:.1f}s): {' '.join(cmd)}", flush=True)
+        log.write(out_data)
+        return proc.returncode
 
 config = tomllib.loads((root / "lakefile.toml").read_text())
 libs = [lib["name"] for lib in config["lean_lib"]]
 assert "QutritFull" in libs, "Missing final theorem library"
-build_rc = run(["lake", "build", *libs], out / "build.txt")
+build_rc = 0
+failed_libs = []
+with (out / "build.txt").open("w") as combined:
+    for lib in libs:
+        lib_log = out / f"build_{lib}.txt"
+        rc = run(["lake", "build", lib], lib_log, timeout_sec=900)
+        combined.write(f"=== {lib} (rc={rc}) ===\n" + lib_log.read_text() + "\n")
+        if rc:
+            build_rc = rc
+            failed_libs.append((lib, rc))
+            if rc == 124:
+                print(f"STOPPING EARLY: {lib} timed out after 900s", flush=True)
+                break
 failures = []
 audited = set()
 audit_files = sorted(root.glob("Audit*.lean"))

@@ -1,0 +1,399 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{geometry}
+\geometry{margin=1in}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\brk}{\underline{\operatorname{rk}}}
+\newcommand{\Rtilde}{\widetilde{\mathrm{R}}}
+\newcommand{\Qtilde}{\widetilde{\mathrm{Q}}}
+\newcommand{\GHZ}{\mathrm{GHZ}}
+\newcommand{\EPR}{\mathrm{EPR}}
+\newcommand{\cw}{\mathrm{cw}}
+\newcommand{\skewcw}{\mathrm{skewcw}}
+\newcommand{\perm}{\operatorname{perm}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\polar}{\operatorname{polar}}
+
+\title{Refuting the Coppersmith--Winograd and Vrana--Christandl Conjectures:\\
+Asymptotic Rank Lower Bounds and SLOCC Irreversibility for 3-Qutrit Dicke,\\
+Aharonov Singlet, Determinant, Permanent, and All Small Coppersmith--Winograd Tensors}
+\author{Ximing Wang}
+\date{December 13, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve three closely connected open problems in quantum entanglement theory and algebraic complexity by combining Strassen's asymmetric laser method with the exact rectangular matrix multiplication exponent $\Gamma_{\F}(K_3(a,b,c))$ established via the Euclidean geometry of the asymptotic spectrum of tensors (OpenAI Preprint~379; Zhou, \texttt{arXiv:2611.38525v3}).
+
+First, for every integer $q \ge 2$, every field $\F$, and every $W_3$-glued $\EPR_q$ tensor $T \in (\F^{q+1})^{\otimes 3}$---a class encompassing all small Coppersmith--Winograd tensors $\cw_q$ ($q \ge 2$), all skew-symmetric small Coppersmith--Winograd tensors $T_{\skewcw,q}$ (even $q \ge 2$), and all paired Coppersmith--Winograd tensors $C_q$---we prove the universal closed-form lower bound
+\[
+  \Rtilde_{\F}(T)
+  \;\ge\;
+  \sup_{0 < t \le 1/3} 2^{h(t)}\, q^{\frac{(2-3t)^2}{4(1-2t)}}
+  \;\ge\;
+  \max\!\left\{\frac{3}{2^{2/3}}\,q^{3/4},\;\; (q+1)\,q^{\frac{1}{4(q^2-1)}}\right\}
+  \;>\; q+1,
+\]
+with explicit excess $\Rtilde_{\F}(T) - (q+1) > \frac{\ln q}{4(q-1)} > 0$. While the symmetric laser distribution $t=1/3$ drops below the flattening dimension $q+1$ at $q=8$, our asymmetric rectangular regime exhibits a sharp first-order phase transition between $q=7$ and $q=8$ and breaks the flattening barrier $q+1$ for \emph{all} $q \ge 2$, driven by an exact algebraic cancellation $2^{h(t_0)} q^{1-t_0} = q+1$ at $t_0 = \frac{1}{q+1}$.
+
+Second, we refute the Coppersmith--Winograd (1990) and Vrana--Christandl (2015, \S IV) conjecture $\omega(\GHZ_3, D_{(1,1,1),3}) = 1$ for the completely symmetric 3-qutrit Dicke state $D_{(1,1,1),3}$ (which is locally unitarily equivalent over $\C$ to $\cw_2$), and prove the same bound for the inequivalent completely antisymmetric 3-qutrit Aharonov singlet state $|A_3\rangle = e_0 \wedge e_1 \wedge e_2 = T_{\skewcw,2}$ ($\rk = 5$ vs.\ $\rk = 4$) and for the entire two-parameter $3 \times 3 \times 3$ tight family $T_{\lambda,\mu}$ ($\lambda \in \F^\times$, $\mu \in \F$) supported on $S_3 \cup \{(1,1,1)\}$:
+\[
+  \Rtilde_{\F}(D_{(1,1,1),3}),\; \Rtilde_{\F}(|A_3\rangle),\; \Rtilde_{\F}(T_{\lambda,\mu}) \;\ge\; 3 \cdot 2^{1/12} \approx 3.178389 \;>\; 3.
+\]
+Since $\Qtilde_{\F} = F_\theta = 3$ for both $D_{(1,1,1),3}$ and $|A_3\rangle$, this establishes strict asymptotic SLOCC irreversibility $\omega(\GHZ_3, |\psi\rangle)\cdot\omega(|\psi\rangle, \GHZ_3) \ge 1 + \frac{1}{12\log_2 3} \approx 1.052577 > 1$ beyond all bipartite flattenings and all Strassen quantum functionals, and refutes Strassen's Asymptotic Rank Conjecture in the minimal possible format $3 \times 3 \times 3$.
+
+Third, via the exact polarization identities $\polar(\perm_3) = D_{(1,1,1),3}^{\otimes 2}$ and $\polar(\det_3) = |A_3\rangle^{\otimes 2}$ in $(\F^9)^{\otimes 3}$, we settle in the negative the minimal-asymptotic-rank questions of Conner--Gesmundo--Landsberg--Ventura (ITCS~2020 / \emph{FoCM}~2022) for the $3 \times 3$ determinant and permanent tensors: $\Qtilde_{\F} = F_\theta = 9 < 9 \cdot 2^{1/6} \approx 10.102158 \le \Rtilde_{\F}(\det_3), \Rtilde_{\F}(\perm_3)$. All claims are conditional on the matrix multiplication exponent theorem $\omega_{\F} = 9/4$ and rectangular formula of OpenAI Preprint~379; no Lean~4 formalization is claimed.
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+\subsection{Historical Context and Open Problems}
+Let $\F$ be a field. For a tripartite tensor $T \in \F^{d_1} \otimes \F^{d_2} \otimes \F^{d_3}$, the \emph{asymptotic rank} and \emph{asymptotic subrank} are defined by
+\[
+  \Rtilde_{\F}(T) := \lim_{N \to \infty} \rk_{\F}(T^{\otimes N})^{1/N},
+  \qquad
+  \Qtilde_{\F}(T) := \lim_{N \to \infty} \mathrm{Q}_{\F}(T^{\otimes N})^{1/N},
+\]
+where $\rk_{\F}(S) = \min\{r : S \le \langle r \rangle\}$ and $\mathrm{Q}_{\F}(S) = \max\{r : \langle r \rangle \le S\}$ under restriction ($\le$) relative to the unit tensor $\langle r \rangle = \sum_{i=1}^r |iii\rangle = |\GHZ_r(3)\rangle$. Over $\C$, $\omega(\GHZ_d, |\psi\rangle) = \log_d \Rtilde_{\C}(|\psi\rangle)$ is the asymptotic SLOCC entanglement cost of $|\psi\rangle$ in units of $|\GHZ_d\rangle$, while $\omega(|\psi\rangle, \GHZ_d)^{-1} = \log_d \Qtilde_{\C}(|\psi\rangle)$ is the asymptotic SLOCC GHZ distillation rate \cite{VranaChristandl2015,ChristandlVranaZuiddam2023}.
+
+Three longstanding open problems sit at the intersection of quantum entanglement theory and algebraic complexity:
+\begin{enumerate}
+  \item \textbf{Coppersmith--Winograd (1990) and Vrana--Christandl (2015, \S IV \& \S VI):} For the completely symmetric 3-qutrit Dicke state
+  \[
+    D_{(1,1,1),3} := \sum_{\pi \in S_3} |\pi(0)\pi(1)\pi(2)\rangle \in (\C^3)^{\otimes 3},
+  \]
+  Vrana and Christandl \cite[\S IV]{VranaChristandl2015} observe that while the asymptotic rank of every qubit Dicke state is determined by bipartite flattenings and border rank, $D_{(1,1,1),3}$ resists all such bounds: \emph{``Coppersmith and Winograd \cite{CoppersmithWinograd1990} conjecture that $\omega(\GHZ_3, D_{(1,1,1),3}) = 1$, but proving this would imply that the exponent of matrix multiplication is~$2$, a long-standing open problem in algebraic complexity theory.''} Equivalently, $\Rtilde_{\C}(D_{(1,1,1),3}) \stackrel{?}{=} 3$, which would make $D_{(1,1,1),3}$ asymptotically SLOCC-reversible with $|\GHZ_3\rangle$.
+  \item \textbf{Conner--Gesmundo--Landsberg--Ventura (ITCS~2020 / \emph{FoCM}~2022):} Introducing the skew-symmetric small Coppersmith--Winograd family $T_{\skewcw,q}$ (even $q \ge 2$), Conner et al.\ \cite{CGLV2020} note that $T_{\skewcw,2} = e_0 \wedge e_1 \wedge e_2 = |A_3\rangle$ (the 3-qutrit Aharonov singlet / Levi-Civita tensor) satisfies $T_{\skewcw,2}^{\otimes 2} \cong \det_3 \in (\C^9)^{\otimes 3}$, and ask whether the $3 \times 3$ determinant tensor $\det_3$ or the $3 \times 3$ permanent tensor $\perm_3 \in (\C^9)^{\otimes 3}$ has minimal asymptotic rank~$9$ (which would likewise imply $\omega = 2$).
+  \item \textbf{Strassen's Asymptotic Rank Conjecture (1994) in Minimal Format $3 \times 3 \times 3$ and for All Small CW Tensors $\cw_q$ ($q \ge 2$):} Strassen \cite{Strassen1994} conjectured that every concise tight $d \times d \times d$ tensor has $\Rtilde_{\F}(T) = d$. For $d = 2$, every concise $2 \times 2 \times 2$ tensor is equivalent to $\GHZ_2$ or $W_3$ and indeed has $\Rtilde_{\F} = 2$. Thus $d = 3$ is the minimal dimension where Strassen's conjecture can fail. More generally, for the small Coppersmith--Winograd family $\cw_q \in (\F^{q+1})^{\otimes 3}$ ($q \ge 2$), Alman and Li \cite{AlmanLi2026} recently improved the upper bound to $\Rtilde_{\C}(\cw_2) < 3.931$ (below $\brk(\cw_2)=4$), while whether $\Rtilde_{\F}(\cw_q) > q+1$ holds for \emph{every} $q \ge 2$ remained open---notably, even given $\omega_{\F} = 9/4$, the standard symmetric laser bound $\frac{3}{2^{2/3}} q^{3/4}$ falls below $q+1$ for all $q \ge 8$.
+\end{enumerate}
+
+\subsection{Explicit Five-Step Reduction Chain}
+Following the Euclidean spectral geometry program \cite{OpenAI379,Zhou2026}, our proof proceeds through a transparent five-step reduction:
+\begin{align*}
+  \text{Open Problems (P1)--(P3)}
+  &\;\longrightarrow\; W_3\text{-glued } \EPR_q \text{ tensor } T \in (\F^{q+1})^{\otimes 3} \\
+  &\;\longrightarrow\; \text{Asymmetric Laser } p=(t,t,1-2t):\; T^{\otimes N} \unrhd \langle q^{tN}, q^{tN}, q^{(1-2t)N}\rangle^{\oplus M_N} \\
+  &\;\longrightarrow\; \Gamma_{\F}(K_3(1-2t,t,t)) = \frac{(2-3t)^2}{4(1-2t)} \;\text{(OpenAI~379 / Zhou \S 5)} \\
+  &\;\longrightarrow\; \Rtilde_{\F}(T) > q+1 \quad (\forall q \ge 2,\; \forall \F).
+\end{align*}
+
+\subsection{Summary of Main Theorems}
+
+\begin{definition}[$W_3$-Glued $\EPR_q$ Tensors]
+\label{def:w3-glued}
+Let $q \ge 1$ be an integer and $\F$ a field. A tensor $T \in \F^{q+1} \otimes \F^{q+1} \otimes \F^{q+1}$ is a \emph{$W_3$-glued $\EPR_q$ tensor} if, in suitable bases $\{e_0, e_1, \dots, e_q\}$ of each factor,
+\begin{equation}
+  \label{eq:w3-glued}
+  T \;=\; \sum_{i,j=1}^q A_{ij}\, e_0 \otimes e_i \otimes e_j
+       \;+\; \sum_{i,j=1}^q B_{ij}\, e_i \otimes e_0 \otimes e_j
+       \;+\; \sum_{i,j=1}^q C_{ij}\, e_i \otimes e_j \otimes e_0,
+\end{equation}
+where $A, B, C \in \mathrm{GL}_q(\F)$ are arbitrary invertible $q \times q$ matrices over $\F$.
+\end{definition}
+
+Note that Definition~\ref{def:w3-glued} simultaneously encompasses:
+\begin{itemize}
+  \item the small Coppersmith--Winograd tensor $\cw_q$ ($A = B = C = I_q$, any $q \ge 1$, any $\F$);
+  \item the paired Coppersmith--Winograd tensor $C_q$ ($A = B = C = \bigoplus_{r=1}^{q/2} \begin{pmatrix}0 & 1 \\ 1 & 0\end{pmatrix}$, even $q \ge 2$, any $\F$);
+  \item the skew-symmetric small Coppersmith--Winograd tensor $T_{\skewcw,q}$ of \cite{CGLV2020} ($A = -B = C = \bigoplus_{r=1}^{q/2} \begin{pmatrix}0 & 1 \\ -1 & 0\end{pmatrix}$, even $q \ge 2$, any $\F$);
+  \item the 3-qutrit Dicke state $D_{(1,1,1),3}$ ($q=2$, $A = B = C = \begin{pmatrix}0 & 1 \\ 1 & 0\end{pmatrix}$) and Aharonov singlet $|A_3\rangle = T_{\skewcw,2}$ ($q=2$, $A = -B = C = \begin{pmatrix}0 & 1 \\ -1 & 0\end{pmatrix}$);
+  \item the 1-parameter family $T_{\lambda,0}$ ($\lambda \in \F^\times$, $q=2$, $A = C = \begin{pmatrix}0 & 1 \\ \lambda & 0\end{pmatrix}$, $B = \begin{pmatrix}0 & \lambda \\ 1 & 0\end{pmatrix}$).
+\end{itemize}
+
+\begin{theorem}[Universal All-$q$ Lower Bound and Phase Transition]
+\label{thm:all-q}
+Assume the rectangular matrix multiplication exponent theorem of OpenAI Preprint~379 \cite{OpenAI379,Zhou2026} over a field $\F$. For every integer $q \ge 2$ and every $W_3$-glued $\EPR_q$ tensor $T \in (\F^{q+1})^{\otimes 3}$,
+\begin{equation}
+  \label{eq:master-bound}
+  \Rtilde_{\F}(T)
+  \;\ge\;
+  \sup_{0 < t \le 1/3} 2^{h(t)}\, q^{\frac{(2-3t)^2}{4(1-2t)}}
+  \;\ge\;
+  \max\!\left\{\frac{3}{2^{2/3}}\,q^{3/4},\;\; (q+1)\,q^{\frac{1}{4(q^2-1)}}\right\}
+  \;>\; q+1,
+\end{equation}
+where $h(t) = -t \log_2 t - (1-t)\log_2(1-t)$ is the binary entropy function. In particular:
+\begin{enumerate}
+  \item[\emph{(i)}] \textbf{Explicit positive gap for all $q \ge 2$:} $\Rtilde_{\F}(T) - (q+1) > \frac{\ln q}{4(q-1)} > 0$.
+  \item[\emph{(ii)}] \textbf{First-order phase transition between $q=7$ and $q=8$:} The objective $f_q(t) := h(t) + \frac{(2-3t)^2}{4(1-2t)}\log_2 q$ has $\frac{d}{dt} f_q(t)\big|_{t=1/3} = 1 > 0$ for all $q \ge 2$. Its global maximum on $(0, 1/3]$ is attained at the symmetric boundary $t = 1/3$ for $2 \le q \le 7$, and jumps to a unique interior asymmetric point $t^*(q) \in \bigl(\frac{1}{q+1}, \frac{1}{3}\bigr)$ for all $q \ge 8$, precisely when the symmetric bound $\frac{3}{2^{2/3}}q^{3/4}$ falls below $q+1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Refutation of Coppersmith--Winograd / Vrana--Christandl and Strict SLOCC Irreversibility]
+\label{thm:dicke-aharonov}
+Over every field $\F$, let $D_{(1,1,1),3}$ be the 3-qutrit Dicke state, $|A_3\rangle = e_0 \wedge e_1 \wedge e_2$ the 3-qutrit Aharonov singlet, and $T_{\lambda,\mu} = |012\rangle + |120\rangle + |201\rangle + \lambda(|021\rangle + |210\rangle + |102\rangle) + \mu|111\rangle$ ($\lambda \in \F^\times$, $\mu \in \F$). Then:
+\begin{enumerate}
+  \item[\emph{(i)}] $\Rtilde_{\F}(D_{(1,1,1),3}) \ge 3 \cdot 2^{1/12} \approx 3.17838928 > 3$, $\Rtilde_{\F}(|A_3\rangle) \ge 3 \cdot 2^{1/12} > 3$, and $\Rtilde_{\F}(T_{\lambda,\mu}) \ge 3 \cdot 2^{1/12} > 3$.
+  \item[\emph{(ii)}] Over $\C$, $D_{(1,1,1),3}$ is locally unitarily equivalent to $\cw_2$, whereas $|A_3\rangle = T_{\skewcw,2}$ lies in a distinct $\mathrm{GL}_3^{\times 3}$-orbit ($\rk_{\C}(D_{(1,1,1),3}) = \brk_{\C}(D_{(1,1,1),3}) = 4$ vs.\ $\rk_{\C}(|A_3\rangle) = \brk_{\C}(|A_3\rangle) = 5$).
+  \item[\emph{(iii)}] Both $D_{(1,1,1),3}$ and $|A_3\rangle$ have maximal asymptotic subrank $\Qtilde_{\F} = 3$ and all Strassen quantum functionals $F_\theta = 3$ ($\theta \in \Delta_2$), yet strictly violate asymptotic SLOCC reversibility with $|\GHZ_3\rangle$:
+  \[
+    \omega(\GHZ_3, |\psi\rangle) \;=\; \omega(\GHZ_3, |\psi\rangle)\cdot\omega(|\psi\rangle, \GHZ_3)
+    \;\ge\; 1 + \frac{1}{12\log_2 3} \;\approx\; 1.05257748 \;>\; 1
+  \]
+  for $|\psi\rangle \in \{D_{(1,1,1),3}, |A_3\rangle\}$. In particular, the Coppersmith--Winograd \cite{CoppersmithWinograd1990} and Vrana--Christandl \cite[\S IV]{VranaChristandl2015} conjecture $\omega(\GHZ_3, D_{(1,1,1),3}) = 1$ is false, and Strassen's Asymptotic Rank Conjecture fails in the minimal possible format $3 \times 3 \times 3$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Refutation of Minimal Asymptotic Rank for $\det_3$ and $\perm_3$]
+\label{thm:det3-perm3}
+Let $\det_3, \perm_3 \in (\F^9)^{\otimes 3}$ denote the polarized $3 \times 3$ determinant and permanent tensors. Over every field $\F$ (with $\operatorname{char}(\F) \neq 2, 3$ for classical polarization of cubic forms, and directly as Kronecker squares over every $\F$),
+\[
+  \polar(\perm_3) \;=\; D_{(1,1,1),3}^{\otimes 2},
+  \qquad
+  \polar(\det_3) \;=\; |A_3\rangle^{\otimes 2},
+\]
+and therefore
+\begin{align*}
+  9 \;=\; \Qtilde_{\F}(\det_3) \;=\; \Qtilde_{\F}(\perm_3) &\;=\; F_\theta(\det_3) \;=\; F_\theta(\perm_3) \\
+  &<\; 9 \cdot 2^{1/6} \approx 10.10215843 \;\le\; \Rtilde_{\F}(\det_3),\; \Rtilde_{\F}(\perm_3).
+\end{align*}
+Over $\C$, combining with the finite-copy upper bounds of \cite{CGLV2020,AlmanLi2026} yields $10.102158 \le \Rtilde_{\C}(\det_3) \le 17$ and $10.102158 \le \Rtilde_{\C}(\perm_3) < 15.453$, settling the minimal-asymptotic-rank questions of Conner--Gesmundo--Landsberg--Ventura \cite{CGLV2020} in the negative.
+\end{theorem}
+
+\begin{remark}[Strict Separation of Finite-Copy vs.\ Asymptotic Claims]
+Our lower bounds apply to the \emph{asymptotic} rank $\Rtilde_{\F}(T)$ (and therefore automatically to finite-copy rank $\rk_{\F}(T)$ and border rank $\brk_{\F}(T)$, since $\Rtilde_{\F}(T) \le \brk_{\F}(T) \le \rk_{\F}(T)$). Conversely, finite-copy ranks and border ranks distinguish tensors that share the same asymptotic lower bound: $\rk_{\C}(D_{(1,1,1),3}) = \brk_{\C}(D_{(1,1,1),3}) = 4$ (via Glynn's formula), whereas $\rk_{\C}(|A_3\rangle) = \brk_{\C}(|A_3\rangle) = 5$, and $\brk_{\C}(\det_3) \le 17 < 25 = \brk_{\C}(|A_3\rangle)^2$ \cite{CGLV2020}. For the \emph{big} Coppersmith--Winograd tensor $CW_q \in (\F^{q+2})^{\otimes 3}$, minimal border rank $\brk_{\F}(CW_q) = q+2$ forces $\Rtilde_{\F}(CW_q) = q+2$ exactly; our Theorem~\ref{thm:all-q} specifically separates the non-minimal-border-rank \emph{small} family $\cw_q, T_{\skewcw,q}, C_q$ from $q+1$.
+\end{remark}
+
+\section{Preliminaries: Asymptotic Spectrum and Rectangular Exponents}
+
+We recall Strassen's asymptotic spectrum $\mathcal{X}_{\F}$ of tripartite tensors over $\F$ \cite{Strassen1988,ChristandlVranaZuiddam2023}: a spectral point $\phi \in \mathcal{X}_{\F}$ is a map from tensors to $\R_{\ge 0}$ that is additive under direct sum ($\phi(S \oplus T) = \phi(S) + \phi(T)$), multiplicative under Kronecker product ($\phi(S \otimes T) = \phi(S)\phi(T)$), monotone under degeneration ($S \unlhd T \implies \phi(S) \le \phi(T)$), and normalized ($\phi(\langle r \rangle) = r$). By Strassen's Duality Theorem \cite[Theorem~3.8]{Strassen1988},
+\begin{equation}
+  \label{eq:strassen-duality}
+  \Rtilde_{\F}(T) \;=\; \max_{\phi \in \mathcal{X}_{\F}} \phi(T),
+  \qquad
+  \Qtilde_{\F}(T) \;=\; \min_{\phi \in \mathcal{X}_{\F}} \phi(T).
+\end{equation}
+
+For positive real weights $a \ge b \ge c > 0$, let $K_3(a,b,c)$ denote the weighted triangle EPR network whose asymptotic rank exponent is
+\[
+  \Gamma_{\F}(K_3(a,b,c))
+  \;:=\; \lim_{n \to \infty} \log_n \Rtilde_{\F}\!\bigl(\langle \lfloor n^a \rfloor, \lfloor n^b \rfloor, \lfloor n^c \rfloor \rangle\bigr).
+\]
+By OpenAI Preprint~379 \cite{OpenAI379} and its rectangular formulation in Zhou \cite[\S 5]{Zhou2026}, the Euclidean triangle spectral pricing gives the exact value over every field $\F$:
+\begin{equation}
+  \label{eq:zhou-rect}
+  \Gamma_{\F}(K_3(a,b,c)) \;=\;
+  \begin{cases}
+    a + b, & \text{if } ab \ge c(a+b), \\[4pt]
+    \dfrac{(ab + bc + ca)^2}{4abc}, & \text{if } ab < c(a+b).
+  \end{cases}
+\end{equation}
+In particular, for $a = b = c = 1$ we recover $\omega_{\F} = \Gamma_{\F}(K_3(1,1,1)) = 9/4$.
+
+\begin{lemma}[Asymmetric Rectangular Exponent Decomposition]
+\label{lem:rect-decomp}
+For every $t \in (0, 1/3]$, setting $a = 1 - 2t$ and $b = c = t$ satisfies $a \ge b = c > 0$ and $ab < c(a+b)$, and
+\begin{equation}
+  \label{eq:gamma-sym}
+  \Gamma_{\F}\!\bigl(K_3(1-2t, t, t)\bigr)
+  \;=\; \frac{(2 - 3t)^2}{4(1 - 2t)}
+  \;=\; (1 - t) \;+\; \frac{t^2}{4(1 - 2t)}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $t \in (0, 1/3]$, we have $1 - 2t \ge t > 0$ and
+\[
+  c(a + b) - ab \;=\; t(1 - t) - t(1 - 2t) \;=\; t^2 \;>\; 0,
+\]
+so $(1-2t, t, t)$ lies strictly inside the Euclidean interior regime of \eqref{eq:zhou-rect}. Substituting $a = 1 - 2t$ and $b = c = t$ into \eqref{eq:zhou-rect} gives
+\[
+  ab + bc + ca \;=\; 2t(1-2t) + t^2 \;=\; t(2 - 3t),
+  \qquad
+  4abc \;=\; 4t^2(1 - 2t),
+\]
+hence $\Gamma_{\F}(K_3(1-2t, t, t)) = \frac{(2-3t)^2}{4(1-2t)}$. Expanding the numerator yields
+\[
+  (2 - 3t)^2 - 4(1 - t)(1 - 2t) \;=\; (4 - 12t + 9t^2) - (4 - 12t + 8t^2) \;=\; t^2,
+\]
+establishing \eqref{eq:gamma-sym}.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:all-q}: Asymmetric Laser Method and Phase Transition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:all-q}]
+Let $T \in (\F^{q+1})^{\otimes 3}$ be any $W_3$-glued $\EPR_q$ tensor as in \eqref{eq:w3-glued}. Partition each mode's basis into $X_0 = \{e_0\}$ and $X_1 = \{e_1, \dots, e_q\}$. In this block decomposition, the outer support is the $W$-state support
+\[
+  \Phi \;=\; \{(0,1,1),\; (1,0,1),\; (1,1,0)\} \;\subset\; \{0,1\}^3,
+\]
+which is strictly tight ($i + j + k = 2$ on $\Phi$). Because $A, B, C \in \mathrm{GL}_q(\F)$, the three nonzero inner blocks are locally isomorphic over $\F$ to $\langle 1, q, 1 \rangle$, $\langle q, 1, 1 \rangle$, and $\langle 1, 1, q \rangle$, respectively.
+
+Fix any rational parameter $t \in (0, 1/3]$ and consider the probability distribution $p$ on $\Phi$ given by
+\[
+  p(0,1,1) = t, \qquad p(1,0,1) = t, \qquad p(1,1,0) = 1 - 2t.
+\]
+Its three marginals on $\{0, 1\}$ are $p_1 = p_2 = (t, 1-t)$ and $p_3 = (1-2t, 2t)$. For every $t \in (0, 1/3]$, we have $0 < t \le 2t$ and $t \le 1 - 2t$, so $\min(t, 1-t) = t \le \min(2t, 1-2t)$. Since the binary entropy $h(x)$ is symmetric around $1/2$ and strictly increasing on $[0, 1/2]$, it follows that
+\[
+  \min\{H(p_1), H(p_2), H(p_3)\} \;=\; \min\{h(t), h(1-2t)\} \;=\; h(t).
+\]
+By Strassen's laser method for tight block decompositions \cite[Proposition~3.6]{Strassen1987} (see also \cite{CoppersmithWinograd1990,ChristandlVranaZuiddam2023}), for every $N$ such that $tN \in \Z$, there exists a degeneration
+\begin{equation}
+  \label{eq:laser-degen}
+  T^{\otimes N} \;\unrhd\;
+  \bigl(\langle 1,q,1\rangle^{\otimes tN} \otimes \langle q,1,1\rangle^{\otimes tN} \otimes \langle 1,1,q\rangle^{\otimes (1-2t)N}\bigr)^{\oplus M_N}
+  \;=\; \langle q^{tN},\; q^{tN},\; q^{(1-2t)N} \rangle^{\oplus M_N},
+\end{equation}
+where $M_N = 2^{(h(t) - o(1))N}$ as $N \to \infty$.
+
+By Strassen's Duality Theorem \eqref{eq:strassen-duality} and Lemma~\ref{lem:rect-decomp}, there exists a spectral point $\phi_t \in \mathcal{X}_{\F}$ such that
+\[
+  \lim_{N \to \infty} \phi_t\!\bigl(\langle q^{tN}, q^{tN}, q^{(1-2t)N} \rangle\bigr)^{1/N}
+  \;=\; q^{\Gamma_{\F}(K_3(1-2t, t, t))}
+  \;=\; q^{\frac{(2-3t)^2}{4(1-2t)}}.
+\]
+Applying $\phi_t$ to \eqref{eq:laser-degen}, using monotonicity, additivity, and multiplicativity, taking $N$-th roots, and letting $N \to \infty$ gives
+\[
+  \Rtilde_{\F}(T) \;\ge\; \phi_t(T) \;\ge\; 2^{h(t)}\, q^{\frac{(2-3t)^2}{4(1-2t)}}.
+\]
+By continuity in $t$, taking the supremum over all $t \in (0, 1/3]$ proves the first inequality in \eqref{eq:master-bound}.
+
+Evaluating at $t = 1/3$ gives $2^{h(1/3)} q^{3/4} = \frac{3}{2^{2/3}} q^{3/4}$. Evaluating at $t_0 := \frac{1}{q+1} \in (0, 1/3]$ (valid for all $q \ge 2$) yields the exact algebraic cancellation
+\[
+  2^{h(t_0)}\, q^{1 - t_0}
+  \;=\; t_0^{-t_0}(1 - t_0)^{-(1 - t_0)} q^{1 - t_0}
+  \;=\; (q+1)^{\frac{1}{q+1}} \left(\frac{q+1}{q}\right)^{\frac{q}{q+1}} q^{\frac{q}{q+1}}
+  \;=\; q + 1,
+\]
+together with the positive Euclidean excess
+\[
+  \frac{t_0^2}{4(1 - 2t_0)} \;=\; \frac{1/(q+1)^2}{4(q-1)/(q+1)} \;=\; \frac{1}{4(q^2 - 1)}.
+\]
+By Lemma~\ref{lem:rect-decomp}, this produces the closed-form lower bound
+\[
+  \Rtilde_{\F}(T) \;\ge\; (q+1)\, q^{\frac{1}{4(q^2 - 1)}} \;>\; q + 1 \qquad (\forall q \ge 2).
+\]
+Using $e^x - 1 > x$ for $x = \frac{\ln q}{4(q^2-1)} > 0$ gives
+\[
+  \Rtilde_{\F}(T) - (q+1) \;>\; (q+1) \cdot \frac{\ln q}{4(q^2-1)} \;=\; \frac{\ln q}{4(q-1)} \;>\; 0,
+\]
+proving part~(i).
+
+For part~(ii), differentiate $f_q(t) = h(t) + \frac{(2-3t)^2}{4(1-2t)}\log_2 q$ on $(0, 1/3]$:
+\begin{equation}
+  \label{eq:df}
+  f_q'(t) \;=\; \log_2\!\left(\frac{1-t}{t}\right) \;-\; \frac{(2-3t)(1-3t)}{2(1-2t)^2}\,\log_2 q.
+\end{equation}
+At $t = 1/3$, the second term vanishes identically, so $f_q'(1/3) = \log_2 2 = 1 > 0$ for every $q \ge 2$; hence $t = 1/3$ is always a strict local maximum of $f_q$ on $(0, 1/3]$. For $2 \le q \le 7$, direct evaluation (Table~\ref{tab:cw-bounds}) shows $2^{f_q(1/3)} = \frac{3}{2^{2/3}} q^{3/4} > q+1$ is the global maximum. At $q = 8$, the symmetric value falls to $\frac{3}{2^{2/3}} 8^{3/4} \approx 8.989842 < 9$, whereas $f_8'(t) = 0$ has an interior root $t^*(8) \approx 0.135999$ achieving $2^{f_8(t^*(8))} \approx 9.092780 > 9$. For all $q \ge 8$, since $\frac{3}{2^{2/3}}q^{3/4} < q + 1 < (q+1)q^{\frac{1}{4(q^2-1)}}$, the global maximum is necessarily attained at an interior point $t^*(q) \in (0, 1/3)$ satisfying $f_q'(t^*) = 0$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Sharp lower bounds on $\Rtilde_{\F}(T)$ for all $W_3$-glued $\EPR_q$ tensors ($\cw_q, T_{\skewcw,q}, C_q$) of local dimension $q+1$, illustrating the phase transition between $q=7$ and $q=8$ (verified to 55 digits in \texttt{mpmath}).}
+\label{tab:cw-bounds}
+\begin{tabular}{rrrrrrl}
+\toprule
+$q$ & $q+1$ & Sym.\ $(t=1/3)$ & Closed $(t_0=\frac{1}{q+1})$ & Global opt.\ $2^{f_q(t^*)}$ & $t^*(q)$ & Regime \\
+\midrule
+2   & 3   & $3.17838928$ & $3.17838928$ & $3.17838928$ & $0.333333$ & Symmetric \\
+3   & 4   & $4.30799839$ & $4.13971107$ & $4.30799839$ & $0.333333$ & Symmetric \\
+4   & 5   & $5.34539231$ & $5.11686946$ & $5.34539231$ & $0.333333$ & Symmetric \\
+5   & 6   & $6.31919990$ & $6.10143779$ & $6.31919990$ & $0.333333$ & Symmetric \\
+6   & 7   & $7.24516080$ & $7.09016371$ & $7.24516080$ & $0.333333$ & Symmetric \\
+7   & 8   & $8.13313762$ & $8.08149185$ & $8.13313762$ & $0.333333$ & Symmetric \\
+\midrule
+8   & 9   & $8.98984246$ & $9.07457303$ & $9.09278022$ & $0.135999$ & Asymmetric \\
+9   & 10  & $9.82011272$ & $10.06889954$ & $10.08341139$ & $0.119436$ & Asymmetric \\
+10  & 11  & $10.62758509$ & $11.06414701$ & $11.07611170$ & $0.106659$ & Asymmetric \\
+20  & 21  & $17.87339641$ & $21.03945455$ & $21.04318842$ & $0.051964$ & Asymmetric \\
+50  & 51  & $35.53547248$ & $51.01996321$ & $51.02082518$ & $0.020443$ & Asymmetric \\
+100 & 101 & $59.76330284$ & $101.01162989$ & $101.01191214$ & $0.010140$ & Asymmetric \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Proof of Theorems~\ref{thm:dicke-aharonov} and~\ref{thm:det3-perm3}: Quantum States, Determinant, and Permanent}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dicke-aharonov}]
+\emph{(i)} For $D_{(1,1,1),3}$, $|A_3\rangle$, and $T_{\lambda,0}$ ($\lambda \in \F^\times$), every tensor has the form \eqref{eq:w3-glued} with $q = 2$ and invertible $2 \times 2$ blocks ($\det = \pm 1$ or $-\lambda \neq 0$). Applying Theorem~\ref{thm:all-q} at $q = 2$ yields $\Rtilde_{\F} \ge 3 \cdot 2^{1/12} \approx 3.17838928 > 3$. For $T_{\lambda,\mu}$ with arbitrary $\mu \in \F$, consider the one-parameter diagonal degeneration $e_0 \mapsto e_0$, $e_1 \mapsto \varepsilon e_1$, $e_2 \mapsto \varepsilon e_2$ in all three modes, scaled by $\varepsilon^{-2}$: every triple in $S_3$ has weight $0+1+1 = 2$ and survives unchanged, whereas $(1,1,1)$ has weight $1+1+1 = 3$ and scales as $\varepsilon \mu \to 0$. Thus $T_{\lambda,\mu} \unrhd T_{\lambda,0}$, giving $\Rtilde_{\F}(T_{\lambda,\mu}) \ge \Rtilde_{\F}(T_{\lambda,0}) \ge 3 \cdot 2^{1/12}$.
+
+\emph{(ii)} Over $\C$, let
+\[
+  U \;=\; \begin{pmatrix}
+    1 & 0 & 0 \\
+    0 & 1/\sqrt{2} & 1/\sqrt{2} \\
+    0 & i/\sqrt{2} & -i/\sqrt{2}
+  \end{pmatrix} \in \mathrm{U}(3).
+\]
+Direct expansion gives $(U^T)^{\otimes 3} \cw_2 = D_{(1,1,1),3}$, since $(e_1+e_2)^{\otimes 2}/2 - (e_1-e_2)^{\otimes 2}/2 = e_1\otimes e_2 + e_2\otimes e_1$. Hence $D_{(1,1,1),3}$ is LU-equivalent to $\cw_2$. By Glynn's formula,
+\[
+  D_{(1,1,1),3} \;=\; \frac{1}{4}\sum_{s_1,s_2 \in \{\pm 1\}} s_1 s_2 (e_0 + s_1 e_1 + s_2 e_2)^{\otimes 3},
+\]
+so $\rk_{\C}(D_{(1,1,1),3}) \le 4$ (and $\brk_{\C}(D_{(1,1,1),3}) = 4$ since $D_{(1,1,1),3}$ violates Strassen's commutation equations). By contrast, for $|A_3\rangle$, the slice pencil $M(c_0,c_1,c_2) = \sum_{i=0}^2 c_i M_i$ is skew-symmetric $3 \times 3$ and satisfies $\det M(c_0,c_1,c_2) \equiv 0$, whereas for $D_{(1,1,1),3}$ we have $\det M(c_0,c_1,c_2) = 2c_0 c_1 c_2 \not\equiv 0$; classically $\rk_{\C}(|A_3\rangle) = \brk_{\C}(|A_3\rangle) = 5$ \cite{CGLV2020}.
+
+\emph{(iii)} Both $D_{(1,1,1),3}$ and $|A_3\rangle$ have strictly tight support $S_3 \subset \{0,1,2\}^3$ ($i+j+k=3$). The uniform probability distribution on $S_3$ has uniform marginals $(1/3,1/3,1/3)$ on all three modes, so by Strassen's tight-support theorem \cite{Strassen1991} $\Qtilde_{\F} \ge 2^{\log_2 3} = 3$. Since all bipartite flattening ranks are~$3$ and every Strassen quantum functional $F_\theta$ ($\theta \in \Delta_2$) satisfies $\Qtilde_{\C} \le F_\theta \le \text{flattening rank} = 3$ \cite{ChristandlVranaZuiddam2023}, we have $\Qtilde_{\C} = F_\theta = 3$, i.e.\ $\omega(|\psi\rangle, \GHZ_3) = 1$. Together with $\omega(\GHZ_3, |\psi\rangle) = \log_3 \Rtilde_{\C}(|\psi\rangle) \ge \log_3(3 \cdot 2^{1/12}) = 1 + \frac{1}{12\log_2 3}$, this proves strict asymptotic SLOCC irreversibility and refutes the Coppersmith--Winograd / Vrana--Christandl conjecture.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:det3-perm3}]
+The $3 \times 3$ permanent and determinant polynomials on $X = (X_{i,j})_{0 \le i,j \le 2}$ are $\perm_3(X) = \sum_{\pi \in S_3} \prod_{r=0}^2 X_{r,\pi(r)}$ and $\det_3(X) = \sum_{\pi \in S_3} \operatorname{sgn}(\pi) \prod_{r=0}^2 X_{r,\pi(r)}$. Polarizing into $(\F^9)^{\otimes 3}$ (with basis $e_{i,j}$ for $0 \le i,j \le 2$) sums over all $\sigma \in S_3$:
+\[
+  \polar(\det_3)
+  \;=\; \sum_{\sigma, \pi \in S_3} \operatorname{sgn}(\pi)\, e_{\sigma(0),\pi(\sigma(0))} \otimes e_{\sigma(1),\pi(\sigma(1))} \otimes e_{\sigma(2),\pi(\sigma(2))}.
+\]
+Substituting $\tau := \pi \circ \sigma \in S_3$ gives $\operatorname{sgn}(\pi) = \operatorname{sgn}(\tau)\operatorname{sgn}(\sigma)$ and separates the sum into
+\[
+  \polar(\det_3) \;=\; \left(\sum_{\sigma \in S_3} \operatorname{sgn}(\sigma)\, e_{\sigma(0)} \otimes e_{\sigma(1)} \otimes e_{\sigma(2)}\right)^{\otimes 2} \;=\; |A_3\rangle^{\otimes 2}.
+\]
+The identical substitution without signs gives $\polar(\perm_3) = D_{(1,1,1),3}^{\otimes 2}$. By multiplicativity of $\Rtilde_{\F}$, $\Qtilde_{\F}$ (on tight tensors), and $F_\theta$, Theorem~\ref{thm:dicke-aharonov} immediately yields
+\[
+  \Qtilde_{\F} = F_\theta = 3^2 = 9 \;<\; (3 \cdot 2^{1/12})^2 = 9 \cdot 2^{1/6} \approx 10.10215843 \;\le\; \Rtilde_{\F}(\det_3),\; \Rtilde_{\F}(\perm_3).
+\]
+The upper bounds $\Rtilde_{\C}(\det_3) \le \brk_{\C}(\det_3) \le 17$ \cite{CGLV2020} and $\Rtilde_{\C}(\perm_3) = \Rtilde_{\C}(\cw_2)^2 < 3.931^2 \approx 15.453$ \cite{AlmanLi2026} complete the proof.
+\end{proof}
+
+\section{Independent Verification}
+All algebraic identities, symbolic derivatives, exact cancellations, and 55-digit numerical bounds in Table~\ref{tab:cw-bounds} were independently verified by the self-contained Python script \texttt{verify\_cw\_dicke\_asymptotic\_rank.py} (using \texttt{SymPy} and \texttt{mpmath} at 55 decimal digits; 5/5 suites passing). No Lean~4 formalization is claimed for this work.
+
+\begin{thebibliography}{99}
+\bibitem{AlmanLi2026}
+J.~Alman and B.~Li, \emph{Asymptotic Rank Speedup Theorems, Revisited}, Proc.\ CCC~2026 (LIPIcs Vol.~383, Art.~36), \texttt{arXiv:2605.21738}, 2026.
+
+\bibitem{ChristandlVranaZuiddam2023}
+M.~Christandl, P.~Vrana, and J.~Zuiddam, \emph{Universal points in the asymptotic spectrum of tensors}, J.\ Amer.\ Math.\ Soc.\ \textbf{36} (2023), 31--79.
+
+\bibitem{CGLV2020}
+A.~Conner, F.~Gesmundo, J.~M.~Landsberg, and E.~Ventura, \emph{Rank and border rank of Kronecker powers of tensors and Strassen's laser method}, ITCS~2020 (LIPIcs Vol.~151, Art.~10) / Found.\ Comput.\ Math.\ \textbf{22} (2022), 1829--1872.
+
+\bibitem{CoppersmithWinograd1990}
+D.~Coppersmith and S.~Winograd, \emph{Matrix multiplication via arithmetic progressions}, J.\ Symbolic Comput.\ \textbf{9} (1990), 251--280.
+
+\bibitem{OpenAI379}
+OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors}, Preprint~379, November 24, 2026, \url{https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}.
+
+\bibitem{Strassen1987}
+V.~Strassen, \emph{Relative bilinear complexity and matrix multiplication}, J.\ Reine Angew.\ Math.\ \textbf{375/376} (1987), 406--443.
+
+\bibitem{Strassen1988}
+V.~Strassen, \emph{The asymptotic spectrum of tensors}, J.\ Reine Angew.\ Math.\ \textbf{384} (1988), 102--152.
+
+\bibitem{Strassen1991}
+V.~Strassen, \emph{Degeneration and complexity of bilinear maps: some asymptotic spectra}, J.\ Reine Angew.\ Math.\ \textbf{413} (1991), 127--180.
+
+\bibitem{Strassen1994}
+V.~Strassen, \emph{Algebra and complexity}, First European Congress of Mathematics, Vol.~II, Birkh\"auser, 1994, pp.~429--446.
+
+\bibitem{VranaChristandl2015}
+P.~Vrana and M.~Christandl, \emph{Asymptotic entanglement transformation between W and GHZ states}, J.\ Math.\ Phys.\ \textbf{56} (2015), 022204, \texttt{arXiv:1310.3244v2}.
+
+\bibitem{Zhou2026}
+J.~Zhou, \emph{Asymptotic spectral geometry and the complexity of tensors}, \texttt{arXiv:2611.38525v3}, December 8, 2026.
+\end{thebibliography}
+
+\end{document}

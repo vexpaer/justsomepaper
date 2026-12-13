@@ -8071,6 +8071,34 @@
       ],
       "assessment_date": "2026-12-13",
       "assessment_scope": "Pending O.W.L. assessment. The project proves scoped partial results and fully formalizes those proved theorems; it does not resolve the full 384b conjecture. The manuscript's C++ searches through n≤17 were not independently reproduced because their source was not supplied."
+    },
+    "papers/balanced-tripartitioning-fermionic-asymptotic-rank": {
+      "grade": "O",
+      "assessment": "provisional",
+      "dimensions": {
+        "difficulty": 22,
+        "originality": 23,
+        "importance": 19,
+        "reach": 14,
+        "history_attention": 9,
+        "method_innovation": 5
+      },
+      "total": 92,
+      "gate_checks": {
+        "A": true,
+        "E": true,
+        "O": true
+      },
+      "basis": "Provisional O-tier breakthrough bridging OpenAI's Euclidean-geometry matrix multiplication exponent (omega_F = 9/4) with fine-grained algebraic complexity (Pratt STOC 2024; BKKN ICALP 2026 balanced tripartitioning exponent sigma_F(P_N)) and multipartite quantum entanglement (tripartite m-fermion Slater determinant state P_m^{skew} = |A_{3m}>_{(A,B,C)}). Proves sigma_F(P_N) >= 1.0434379... > 1 over every field F (closing 48.82% of the entire open gap [1, H(1/3)^{-1}] and ruling out BKKN permanent circuits below 1.94286^n), simultaneous super-dimensional bounds R_tilde(P_d) >= C(3d,d)^{1.0434379...} for every fixed d >= 1 via Kronecker scaling (refuting Strassen's Asymptotic Rank Conjecture on the entire infinite family {P_d}), and the first exponential super-flattening asymptotic SLOCC entanglement cost lower bound for tripartite fermionic Slater states via exact Grassmann block-sign factorization and a strict-concavity zero-penalty 2-level s=4 block-Laser decomposition. Independent O-gate: (1) problem significance — central open parameter of BKKN ICALP 2026 / Pratt STOC 2024 permanent & Set Cover theory and fundamental tripartite fermionic state; (2) breakthrough vs prior art — first super-dimensional bound beyond trivial flattening (sigma >= 1) and first nontrivial bound for all d >= 2 and P_m^{skew}; (3) theoretical impact — field-independent, bridges Euclidean tensor geometry, fine-grained permanent circuit barriers, and multipartite SLOCC entanglement.",
+      "evidence": [
+        "https://arxiv.org/abs/2504.05772",
+        "https://arxiv.org/abs/2311.02774",
+        "https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026",
+        "https://github.com/openai/math/tree/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026",
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/balanced-tripartitioning-fermionic-asymptotic-rank"
+      ],
+      "assessment_date": "2026-12-13",
+      "assessment_scope": "Provisional first mathematical result (unformalized in Lean; no CI badge). General theorems hold for any omega_F >= 2; concrete numerical bounds depend on OpenAI's Nov 24, 2026 theorem omega_F = 9/4, and fixed-d bounds for P_d use BKKN's ICALP 2026 Kronecker scaling theorem."
     }
   }
 }

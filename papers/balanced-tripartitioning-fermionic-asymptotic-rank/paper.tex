@@ -1,0 +1,468 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage[margin=1in]{geometry}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=green!45!black,
+  urlcolor=blue!70!black
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Rrank}{\mathrm{R}}
+\newcommand{\Rbr}{\underline{\mathrm{R}}}
+\newcommand{\Rtilde}{\widetilde{\mathrm{R}}}
+\newcommand{\CW}{\mathrm{CW}}
+\newcommand{\sgn}{\mathrm{sgn}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\HH}{H}
+
+\title{Unconditional Super-Dimensional Asymptotic Rank of Balanced Tripartitioning Tensors and Tripartite Fermionic Slater States}
+\author{Ximing Wang\thanks{With AI-assisted mathematical discovery and independent 50-digit symbolic/numerical verification.}}
+\date{December 13, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove the first unconditional super-dimensional lower bounds on the asymptotic tensor rank of two central families of $S_{3m}$-symmetric order-$3$ tensors of shape $D_m \times D_m \times D_m$, where $D_m = \binom{3m}{m}$:
+(i) the \emph{balanced tripartitioning tensors} $P_m(x,y,z) = \sum_{A\sqcup B\sqcup C = [3m],\, |A|=|B|=|C|=m} x_A y_B z_C$ governing uniform arithmetic circuits for the matrix permanent and exponential-time algorithms via Kronecker scaling (Pratt, STOC 2024; Bj\"orklund--Kaski--Koana--Nederlof, ICALP 2026), and
+(ii) the \emph{tripartite $m$-fermion Slater determinant states} (exterior multiplication tensors) $P_m^{\mathrm{skew}} = \ket{\mathcal{A}_{3m}}_{(A,B,C)} \in \Lambda^m(\F^{3m})^{\otimes 3}$ in multipartite quantum entanglement theory.
+
+Over every field $\F$, using the matrix multiplication exponent $\omega_\F = 9/4$ established via Euclidean geometry in the asymptotic spectrum of tensors (OpenAI, November 2026), we show via a two-level zero-penalty block-Laser decomposition that
+\[
+  \Rtilde_\F(P_m),\; \Rtilde_\F(P_m^{\mathrm{skew}}) \;\ge\; 2^{(c_4 - o(1))\cdot 3m} \;=\; \binom{3m}{m}^{\sigma_4 - o(1)},
+\]
+with $c_4 = 0.9581846771\ldots$ ($2^{c_4} = 1.9428636781\ldots$) and $\sigma_4 = c_4 / \HH(1/3) = 1.0434379005\ldots > 1$.
+In particular, the balanced tripartitioning exponent $\sigma_\F(P_\N) \in [1,\, \HH(1/3)^{-1} \approx 1.088974]$ satisfies $\sigma_\F(P_\N) \ge 1.0434379\ldots$ over every field $\F$, closing $48.82\%$ of the entire open gap between the trivial flattening bound and Ryser's $2^n$ upper bound, and ruling out Kronecker-scaling permanent circuits below $2^{0.9581846\,n} \approx 1.94286^n$.
+Combined with the Kronecker scaling theorem of Bj\"orklund--Kaski--Koana--Nederlof, this simultaneously yields $\Rtilde_\F(P_d) \ge \binom{3d}{d}^{1.0434379\ldots}$ for \emph{every fixed} $d \ge 1$, refuting Strassen's Asymptotic Rank Conjecture across the entire infinite family $\{P_d\}_{d\ge 1}$.
+For $P_m^{\mathrm{skew}}$, it yields the first exponential super-flattening lower bound ($\ge 1.0280^{3m}\cdot D_m$) on the asymptotic SLOCC entanglement cost of tripartite fermionic Slater states.
+Finally, we prove that our one-level ($s=2$) bound equals $\binom{3m}{m}^{1-o(1)}$ identically at $\omega = 2$, explaining why super-dimensional lower bounds for $P_m$ and $P_m^{\mathrm{skew}}$ were inaccessible prior to $\omega_\F > 2$.
+\end{abstract}
+
+\section{Introduction}
+
+Let $\F$ be an arbitrary field, and let $T \in \F^{d_1}\otimes \F^{d_2}\otimes \F^{d_3}$ be an order-$3$ tensor.
+Its \emph{tensor rank} $\Rrank_\F(T)$ is the minimum $r$ such that $T$ is a sum of $r$ simple tensors, and its \emph{asymptotic rank} is
+\[
+  \Rtilde_\F(T) \;:=\; \lim_{N\to\infty} \Rrank_\F(T^{\otimes N})^{1/N} \;=\; \inf_{N\ge 1} \Rrank_\F(T^{\otimes N})^{1/N}.
+\]
+We study two closely related, maximally symmetric order-$3$ tensor families of shape $D_m \times D_m \times D_m$, where $D_m = \binom{3m}{m} = \Theta(m^{-1/2} (27/4)^m) = 2^{(3\HH(1/3) - o(1))m}$ and $\HH(\lambda) = -\lambda\log_2\lambda - (1-\lambda)\log_2(1-\lambda)$ denotes binary entropy ($\HH(1/3) = \log_2 3 - \frac{2}{3} = 0.9182958340\ldots$):
+
+\begin{enumerate}
+  \item \textbf{Balanced tripartitioning tensors.} For each $m \ge 1$,
+  \[
+    P_m(x,y,z) \;:=\; \sum_{\substack{A\sqcup B\sqcup C = [3m] \\ |A|=|B|=|C|=m}} x_A \, y_B \, z_C \;\in\; \F^{D_m} \otimes \F^{D_m} \otimes \F^{D_m},
+  \]
+  where $[3m] := \{1,2,\dots,3m\}$ and basis vectors are indexed by $m$-element subsets of $[3m]$.
+  Introduced in fine-grained complexity by Pratt~\cite{Pratt2024} (STOC 2024) and analyzed systematically by Bj\"orklund, Kaski, Koana, and Nederlof~\cite{BKKN2026} (ICALP 2026), the sequence $P_\N = (P_m)_{m\ge 1}$ has exponent
+  \[
+    \sigma_\F(P_\N) \;:=\; \inf\Bigl\{\sigma > 0 : \Rrank_\F(P_m) \le D_m^{\sigma + o(1)}\Bigr\} \;=\; \lim_{m\to\infty} \frac{\log_2 \Rtilde_\F(P_m)}{\log_2 D_m}.
+  \]
+  By matrix flattening and inclusion--exclusion (Ryser's formula), $\sigma_\F(P_\N)$ was previously known only to lie in the interval
+  \[
+    1 \;\le\; \sigma_\F(P_\N) \;\le\; \HH(1/3)^{-1} \;=\; \frac{1}{\log_2 3 - 2/3} \;=\; 1.0889736868\ldots
+  \]
+  Theorem~1.3 of~\cite{BKKN2026} shows that for every $\varepsilon > 0$, the $n\times n$ matrix permanent admits uniform arithmetic circuits of size $O(2^{\HH(1/3)(\sigma_\F(P_\N)+\varepsilon)n})$, beating Ryser's $2^n$ whenever $\sigma_\F(P_\N) < \HH(1/3)^{-1}$.
+  Moreover, by the \emph{Kronecker scaling theorem} (Theorems~1.1 and~3.3 of~\cite{BKKN2026}), $\sigma_\F(P_\N) = \inf_{d\ge 1} \sigma_\F(P_d)$ where $\sigma_\F(P_d) := \log_{D_d}\Rtilde_\F(P_d)$.
+
+  \item \textbf{Tripartite $m$-fermion Slater determinant states (exterior multiplication tensors).}
+  Consider the $3m$-party antisymmetric quantum state (normalized Slater determinant of $3m$ fermions in $3m$ modes)
+  \[
+    \ket{\mathcal{A}_{3m}} \;=\; \frac{1}{\sqrt{(3m)!}} \sum_{\pi \in S_{3m}} \sgn(\pi)\, \ket{\pi(1)}\otimes \cdots \otimes \ket{\pi(3m)} \;\in\; (\C^{3m})^{\otimes 3m}.
+  \]
+  Grouping the $3m$ qudits into three equal parties $A, B, C$ of $m$ qudits each yields (up to nonzero normalization) the skew-symmetric balanced tripartitioning tensor
+  \[
+    P_m^{\mathrm{skew}}(x,y,z) \;:=\; \sum_{\substack{A\sqcup B\sqcup C = [3m] \\ |A|=|B|=|C|=m}} \sgn(A,B,C)\, x_A \, y_B \, z_C \;\in\; \Lambda^m(\F^{3m})^{\otimes 3},
+  \]
+  where $\sgn(A,B,C) \in \{\pm 1\}$ is the sign of the permutation obtained by concatenating the sorted elements of $A$, $B$, and $C$.
+  Equivalently, $P_m^{\mathrm{skew}}$ is the canonical trilinear exterior multiplication form $\Lambda^m(\F^{3m}) \times \Lambda^m(\F^{3m}) \times \Lambda^m(\F^{3m}) \to \Lambda^{3m}(\F^{3m}) \cong \F$.
+  In asymptotic SLOCC entanglement theory~\cite{CVZ2023}, $\Rtilde_\C(P_m^{\mathrm{skew}})$ equals the asymptotic SLOCC entanglement cost (GHZ states per copy) of the tripartite state $\ket{\mathcal{A}_{3m}}_{(A,B,C)}$.
+  Prior to this work, the best lower bound on $\Rtilde_\C(P_m^{\mathrm{skew}})$ was the trivial flattening rank $D_m = \binom{3m}{m}$.
+\end{enumerate}
+
+\subsection{Main results}
+
+Our results leverage the recent unconditional determination of the matrix multiplication exponent $\omega_\F = 9/4$ over every field $\F$ via Euclidean geometry in the asymptotic spectrum of tensors~\cite{OpenAI379,OpenAI94}.
+To keep every dependency explicit, we state our general bounds as functions of $\omega_\F \ge 2$ and then specialize to $\omega_\F = 9/4$.
+
+\begin{theorem}[One-level $s=2$ analytic bound and exact $\omega=2$ threshold]\label{thm:s2}
+Let $\F$ be any field with matrix multiplication exponent $\omega = \omega_\F \ge 2$.
+Define
+\[
+  c_2(\omega) \;:=\; \frac{1}{2} \max_{x \in (0,1)} \left[ \HH\!\left(\frac{1-x}{3},\, \frac{2x}{3},\, \frac{2-x}{3}\right) + \frac{\omega}{3} x \right], \qquad \sigma_2(\omega) \;:=\; \frac{c_2(\omega)}{\HH(1/3)}.
+\]
+Then for every $m \ge 1$, both $T_m = P_m$ and $T_m = P_m^{\mathrm{skew}}$ satisfy
+\[
+  \Rtilde_\F(T_m) \;\ge\; 2^{(c_2(\omega) - o(1))\cdot 3m} \;=\; \binom{3m}{m}^{\sigma_2(\omega) - o(1)}.
+\]
+Furthermore:
+\begin{enumerate}
+  \item For $\omega > 2$, the maximum is uniquely attained at
+  \[
+    x^*(\omega) \;=\; \frac{3 - \sqrt{1 + 8\cdot 2^{2-\omega}}}{2(1 - 2^{2-\omega})} \;\in\; (2/3, 1),
+  \]
+  and $\sigma_2(\omega) > 1$ strictly, whereas at $\omega = 2$ one has $x^*(2) = 2/3$, $2^{3c_2(2)} = 27/4$, and $\sigma_2(2) = 1$ identically.
+  \item Substituting $\omega_\F = 9/4$~\cite{OpenAI94} yields
+  \[
+    c_2(9/4) = 0.9466047683\ldots, \qquad 2^{c_2(9/4)} = 1.9273315434\ldots, \qquad \sigma_2(9/4) = 1.0308276844\ldots > 1.
+  \]
+\end{enumerate}
+\end{theorem}
+
+By lifting the block decomposition from $s=2$ to $s=4$ and exploiting a strict-concavity uniqueness property that eliminates the Laser-method maximum-entropy penalty, we obtain our main quantitative bound.
+
+\begin{theorem}[Two-level $s=4$ zero-penalty bound]\label{thm:s4}
+Let $\alpha^* = 0.2270921952\ldots$ be the unique root in $(0,1/2)$ of $\HH(\alpha/2, \alpha/2, 1-\alpha) = 1$, and set
+\[
+  v_{211}(\omega) \;:=\; 1 + \frac{\omega}{3}(2 - \alpha^*).
+\]
+For any field $\F$ with matrix multiplication exponent $\omega = \omega_\F \ge 2$, define
+\[
+  c_4(\omega) \;:=\; \frac{1}{4}\max_{(p_4, p_{31}, p_{22}, p_{211}) \in \Delta_4}
+  \left[ \HH(P_a) + 2\omega \cdot 2p_{31} + \omega\log_2(6)\cdot p_{22} + 3p_{211}\, v_{211}(\omega) \right],
+\]
+where $\Delta_4 = \{(p_4, p_{31}, p_{22}, p_{211}) \in \mathbb{R}_{>0}^4 : 3p_4 + 6p_{31} + 3p_{22} + 3p_{211} = 1\}$ and $P_a = (2p_4 + 2p_{31} + p_{22},\; 2p_{31} + 2p_{211},\; 2p_{22} + p_{211},\; 2p_{31},\; p_4)$.
+Then for every $m \ge 1$, both $T_m = P_m$ and $T_m = P_m^{\mathrm{skew}}$ satisfy
+\[
+  \Rtilde_\F(T_m) \;\ge\; 2^{(c_4(\omega) - o(1))\cdot 3m} \;=\; \binom{3m}{m}^{\sigma_4(\omega) - o(1)}, \qquad \sigma_4(\omega) := \frac{c_4(\omega)}{\HH(1/3)}.
+\]
+In particular, substituting $\omega_\F = 9/4$~\cite{OpenAI94} yields unconditionally over every field $\F$:
+\[
+  c_4(9/4) = 0.9581846771\ldots, \qquad 2^{c_4(9/4)} = 1.9428636781\ldots, \qquad \sigma_4(9/4) = 1.0434379005\ldots > 1.
+\]
+\end{theorem}
+
+\begin{corollary}[Consequences for complexity, Strassen's conjecture, and quantum entanglement]\label{cor:main}
+Over every field $\F$ (using $\omega_\F = 9/4$~\cite{OpenAI94}):
+\begin{enumerate}
+  \item \textbf{Balanced tripartitioning exponent and permanent circuit barrier.}
+  $\sigma_\F(P_\N) \ge 1.0434379005\ldots > 1$, closing $48.82\%$ of the open interval $[1,\, \HH(1/3)^{-1}]$.
+  Consequently, the uniform permanent circuits of~\cite[Theorem~1.3]{BKKN2026} cannot achieve size below $2^{0.95818467\,n} \approx 1.94286^n$.
+  \item \textbf{Simultaneous fixed-$d$ lower bounds.}
+  By the Kronecker scaling theorem~\cite[Theorems~1.1 and~3.3]{BKKN2026}, for \emph{every fixed integer} $d \ge 1$,
+  \[
+    \Rtilde_\F(P_d) \;\ge\; \binom{3d}{d}^{1.0434379005\ldots},
+  \]
+  giving the first unconditional super-dimensional asymptotic rank lower bound for every $P_d$ ($d \ge 2$) and refuting Strassen's Asymptotic Rank Conjecture on the entire infinite $S_{3d}$-invariant family $\{P_d\}_{d\ge 1}$.
+  \item \textbf{Tripartite fermionic Slater states.}
+  For $\F = \C$, the asymptotic SLOCC entanglement cost of the tripartite $m$-fermion Slater state $\ket{\mathcal{A}_{3m}}_{(A,B,C)} = P_m^{\mathrm{skew}}$ satisfies
+  \[
+    \Rtilde_\C\!\left(\ket{\mathcal{A}_{3m}}_{(A,B,C)}\right) \;\ge\; \binom{3m}{m}^{1.0434379005\ldots - o(1)} \;\ge\; (1.02803 - o(1))^{3m} \cdot D_m.
+  \]
+\end{enumerate}
+\end{corollary}
+
+\begin{remark}[Scope note on full $3m$-party $\ket{\mathcal{A}_{3m}}$ vs.\ tripartite $\ket{\mathcal{A}_{3m}}_{(A,B,C)}$]
+For the ungrouped $3m$-party tensor $\det_{3m} = \ket{\mathcal{A}_{3m}} \in (\C^{3m})^{\otimes 3m}$, a balanced \emph{bipartition} into $(3m/2, 3m/2)$ already has Schmidt rank $\binom{3m}{\lfloor 3m/2\rfloor} = \Theta(m^{-1/2} 2^{3m})$, which exceeds $1.94286^{3m}$.
+Our super-flattening breakthrough applies specifically to the \emph{tripartite} state $\ket{\mathcal{A}_{3m}}_{(A,B,C)} = P_m^{\mathrm{skew}} \in \Lambda^m(\C^{3m})^{\otimes 3}$, whose three local spaces are indivisible and whose maximum flattening rank is $D_m = \binom{3m}{m} \approx 1.88988^{3m}$.
+\end{remark}
+
+\section{Preliminaries and Structural Lemmas}
+
+We write $S \le T$ if $S$ is a \emph{restriction} of $T$, i.e., $S = (A\otimes B\otimes C) T$ for linear maps $A, B, C$.
+Restriction preserves tensor rank and asymptotic rank: $S \le T \implies \Rtilde_\F(S) \le \Rtilde_\F(T)$.
+We denote the matrix multiplication tensor of format $n\times m\times p$ by $\langle n, m, p\rangle := \sum_{i=1}^n \sum_{j=1}^m \sum_{k=1}^p x_{ij} y_{jk} z_{ki}$.
+
+\begin{lemma}[Sch\"onhage's asymptotic sum inequality for asymptotic rank]\label{lem:schonhage}
+Over any field $\F$ with matrix multiplication exponent $\omega = \omega_\F$, if $T \ge \bigoplus_{i=1}^K \langle M, M, M\rangle$, then
+\[
+  \Rtilde_\F(T) \;\ge\; K \cdot M^\omega.
+\]
+\end{lemma}
+\begin{proof}
+For any $\varepsilon > 0$, choose $N$ such that $\Rrank_\F(T^{\otimes N}) \le (\Rtilde_\F(T) + \varepsilon)^N$.
+Since $T^{\otimes N} \ge \bigoplus_{j=1}^{K^N} \langle M^N, M^N, M^N\rangle$, Sch\"onhage's asymptotic sum inequality~\cite{Schonhage1981} gives
+\[
+  K^N \cdot (M^N)^\omega \;\le\; \Rrank_\F\!\left(\bigoplus_{j=1}^{K^N} \langle M^N, M^N, M^N\rangle\right) \;\le\; \Rrank_\F(T^{\otimes N}) \;\le\; (\Rtilde_\F(T) + \varepsilon)^N.
+\]
+Taking $N$-th roots and letting $\varepsilon \to 0$ yields $\Rtilde_\F(T) \ge K \cdot M^\omega$.
+\end{proof}
+
+\begin{lemma}[Finite-$m$ restriction monotonicity]\label{lem:mono}
+For every $m \ge 1$ and $r \ge 0$, $P_m \le P_{m+r}$ and $P_m^{\mathrm{skew}} \le P_{m+r}^{\mathrm{skew}}$.
+\end{lemma}
+\begin{proof}
+Partition $[3m+3r] = [3m] \sqcup U_A \sqcup U_B \sqcup U_C$ with $|U_A|=|U_B|=|U_C|=r$.
+Zero out all $x_A$ with $U_A \not\subseteq A$ or $A \cap (U_B\cup U_C) \ne \emptyset$, and analogously for $y_B$ (requiring $U_B \subseteq B$) and $z_C$ (requiring $U_C \subseteq C$).
+For $P_{m+r}$, the surviving restriction is identically $P_m$.
+For $P_{m+r}^{\mathrm{skew}}$, moving $e_{U_A}, e_{U_B}, e_{U_C}$ past $e_{A'}, e_{B'}, e_{C'}$ (each of fixed degree $m$) multiplies every surviving term by the same global sign $(-1)^{r(2m+r)}$, yielding $\pm P_m^{\mathrm{skew}} \cong P_m^{\mathrm{skew}}$.
+\end{proof}
+
+\subsection{Block decomposition and Grassmann sign factorization}
+
+Fix an integer block size $s \ge 2$, and let $m$ be a multiple of $s$, so $3m = sq$ with $q = 3m/s \in \N$.
+Partition $[3m] = E_1 \sqcup E_2 \sqcup \cdots \sqcup E_q$ into $q$ contiguous blocks $E_r = \{(r-1)s + 1, \dots, rs\}$ of size $s$.
+For any subset $A \subseteq [3m]$, let $A_r := A \cap E_r$ and $a_r := |A_r| \in \{0, 1, \dots, s\}$, forming the \emph{block profile} $a = (a_1, \dots, a_q) \in \{0,\dots,s\}^q$.
+A tripartition $A \sqcup B \sqcup C = [3m]$ with $|A|=|B|=|C|=m$ satisfies
+\[
+  a_r + b_r + c_r = s \quad (\forall r \in [q]), \qquad \sum_{r=1}^q a_r = \sum_{r=1}^q b_r = \sum_{r=1}^q c_r = \frac{s}{3} q = m.
+\]
+Hence the profile triple $(a,b,c)$ lies in $S_s^q$, where $S_s := \{(\alpha,\beta,\gamma) \in \{0,\dots,s\}^3 : \alpha+\beta+\gamma = s\}$.
+
+\begin{lemma}[Exact Grassmann block-sign factorization]\label{lem:sign}
+For any tripartition $A \sqcup B \sqcup C = [3m]$ with block intersections $(A_r, B_r, C_r)$ and profile $(a,b,c) \in S_s^q$,
+\[
+  \sgn(A, B, C) \;=\; (-1)^{\sum_{1 \le r < t \le q} \bigl(b_r a_t + c_r(a_t + b_t)\bigr)} \prod_{r=1}^q \sgn(A_r, B_r, C_r).
+\]
+Consequently, for any fixed profile triple $(a,b,c) \in S_s^q$, the restricted block tensor $(P_m^{\mathrm{skew}})_{a,b,c}$ equals (up to a single global $\pm 1$ scalar depending only on $(a,b,c)$) the Kronecker product
+\[
+  \bigotimes_{r=1}^q T_{a_r, b_r, c_r}^{\mathrm{skew}}, \qquad \text{where } T_{\alpha,\beta,\gamma}^{\mathrm{skew}} := \sum_{\substack{U\sqcup V\sqcup W = [s] \\ |U|=\alpha,\,|V|=\beta,\,|W|=\gamma}} \sgn(U,V,W)\, x_U y_V z_W.
+\]
+\end{lemma}
+\begin{proof}
+In the exterior algebra $\Lambda(\F^{3m})$ with standard basis $e_1,\dots,e_{3m}$, write $e_S := e_{i_1}\wedge \cdots \wedge e_{i_k}$ for $S = \{i_1 < \cdots < i_k\}$.
+Because the blocks $E_1 < E_2 < \cdots < E_q$ are contiguous and ordered, $e_A = e_{A_1} \wedge \cdots \wedge e_{A_q}$ with no sign change, and likewise for $e_B$ and $e_C$.
+By graded commutativity ($u \wedge v = (-1)^{\deg u \deg v} v \wedge u$), reordering
+\[
+  (e_{A_1}\wedge\cdots\wedge e_{A_q}) \wedge (e_{B_1}\wedge\cdots\wedge e_{B_q}) \wedge (e_{C_1}\wedge\cdots\wedge e_{C_q})
+\]
+into $(e_{A_1}\wedge e_{B_1}\wedge e_{C_1}) \wedge \cdots \wedge (e_{A_q}\wedge e_{B_q}\wedge e_{C_q})$ moves each $e_{B_r}$ past $e_{A_t}$ for $t > r$ (sign $(-1)^{b_r a_t}$) and each $e_{C_r}$ past $e_{A_t}$ and $e_{B_t}$ for $t > r$ (sign $(-1)^{c_r(a_t + b_t)}$).
+Inside each block $E_r$, $e_{A_r}\wedge e_{B_r}\wedge e_{C_r} = \sgn(A_r, B_r, C_r)\, e_{E_r}$, and $\bigwedge_{r=1}^q e_{E_r} = e_{[3m]}$.
+Comparing coefficients of $e_{[3m]}$ gives the identity.
+\end{proof}
+
+\begin{lemma}[$\mathrm{GL}$-equivalence of two-party blocks]\label{lem:gl}
+Whenever $\min(\alpha,\beta,\gamma) = 0$ and $\alpha+\beta+\gamma = s$, both $T_{\alpha,\beta,\gamma}$ and $T_{\alpha,\beta,\gamma}^{\mathrm{skew}}$ are $\mathrm{GL}$-equivalent to the matrix multiplication tensor of size $M = \binom{s}{\alpha}$ on the two nonzero modes (e.g., $\langle \binom{s}{\alpha}, 1, 1\rangle$ if $\gamma = 0$).
+\end{lemma}
+\begin{proof}
+If $\gamma = 0$, then $W = \emptyset$ and $V = [s]\setminus U$ is uniquely determined by $U$.
+In $T_{\alpha,\beta,0}^{\mathrm{skew}}$, replacing $x_U \mapsto \sgn(U, [s]\setminus U)\, x_U$ eliminates all signs, yielding $\sum_{|U|=\alpha} x_U y_{[s]\setminus U} z_\emptyset \cong \langle \binom{s}{\alpha}, 1, 1\rangle$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:s2}: One-Level $s=2$ Bound}
+
+Let $s = 2$, $m = 2k$, and $q = 3k$.
+The tight set $S_2 = \{(\alpha,\beta,\gamma)\in\{0,1,2\}^3 : \alpha+\beta+\gamma = 2\}$ consists of six triples: three \emph{corner} triples $(2,0,0), (0,2,0), (0,0,2)$ (each with block tensor $\langle 1,1,1\rangle$) and three \emph{edge} triples $(1,1,0), (0,1,1), (1,0,1)$ (with block tensors $\langle 2,1,1\rangle$, $\langle 1,2,1\rangle$, $\langle 1,1,2\rangle$ by Lemma~\ref{lem:gl}, for both $P_{2k}$ and $P_{2k}^{\mathrm{skew}}$).
+Note that $P_{2k}$ is the exact degree-$(2k,2k,2k)$ homogeneous slice of $\CW_2^{\otimes 3k}$, where $\CW_2$ is the Coppersmith--Winograd tensor of parameter $2$.
+
+Fix any rational $x \in (0,1)$ and let $p_2 = x/3$, $p_1 = (1-x)/3$ so that $3p_1 + 3p_2 = 1$.
+For $q$ divisible by the common denominator of $p_1, p_2$, restrict $P_{2k}$ (or $P_{2k}^{\mathrm{skew}}$) by zeroing out all basis variables $x_A, y_B, z_C$ whose block profiles $a, b, c \in \{0,1,2\}^q$ do not have empirical distribution
+\[
+  P_a(2) = p_1, \qquad P_a(1) = 2p_2, \qquad P_a(0) = 2p_1 + p_2 = \frac{2-x}{3}.
+\]
+Every surviving subset $A$ automatically satisfies $|A| = \sum_{r=1}^q a_r = (2p_1 + 2p_2)q = \frac{2}{3}q = 2k$, so it is a valid basis index of $P_{2k}$.
+
+\paragraph{Zero non-typical leakage.}
+Suppose $(a,b,c) \in S_2^q$ has marginals $(P_a, P_a, P_a)$, and let $n_{\alpha\beta\gamma}$ be the count of coordinates $r\in[q]$ with $(a_r,b_r,c_r) = (\alpha,\beta,\gamma)$.
+Then $n_{200} = \#\{r: a_r=2\} = p_1 q$, $n_{020} = p_1 q$, and $n_{002} = p_1 q$ are uniquely forced, while the remaining counts satisfy
+\[
+  n_{110} + n_{101} = 2p_2 q, \qquad n_{110} + n_{011} = 2p_2 q, \qquad n_{011} + n_{101} = 2p_2 q,
+\]
+whose unique solution is $n_{110} = n_{011} = n_{101} = p_2 q$.
+Hence \emph{every} surviving profile triple $(a,b,c)$ has the exact same joint counts $(p_1 q, p_1 q, p_1 q, p_2 q, p_2 q, p_2 q)$, and its block tensor is $\langle 2^{p_2 q}, 2^{p_2 q}, 2^{p_2 q}\rangle$ (up to $\pm 1$ for $P_{2k}^{\mathrm{skew}}$ by Lemma~\ref{lem:sign}).
+
+\paragraph{Behrend hashing into a direct sum.}
+Let $N_A = \binom{q}{p_1 q,\, 2p_2 q,\, (2p_1+p_2)q} = 2^{q \HH(P_a) - O(\log q)}$ be the number of surviving $a$-profiles, and $N_{ABC} = \binom{q}{p_1 q, p_1 q, p_1 q, p_2 q, p_2 q, p_2 q}$ the number of surviving triples $(a,b,c)$.
+Each surviving $a$ belongs to exactly $D := N_{ABC}/N_A$ triples.
+Pick a prime $M \in [4D, 8D]$ and a Behrend $3$-AP-free subset $B \subseteq \Z_M$ of size $|B| = M \cdot 2^{-O(\sqrt{\log M})}$~\cite{Behrend1946}.
+For uniformly random $w_0, w_0', w_1, \dots, w_q \in \Z_M$, define
+\[
+  \begin{aligned}
+  h_A(a) &= w_0 + \sum_{r=1}^q w_r a_r, \qquad h_B(b) = w_0' + \sum_{r=1}^q w_r b_r, \\
+  h_C(c) &= 2^{-1}\!\left(w_0 + w_0' + 2\sum_{r=1}^q w_r - \sum_{r=1}^q w_r c_r\right) \pmod M.
+  \end{aligned}
+\]
+Since $a_r + b_r + c_r = 2$, every valid triple satisfies $h_A(a) + h_B(b) \equiv 2h_C(c) \pmod M$.
+Zeroing out all profiles hashing outside $B$ forces $h_A(a) = h_B(b) = h_C(c) \in B$ because $B$ is $3$-AP-free.
+By pairwise independence of $(h_A(a), h_B(b))$, the expected number of surviving triples is $N_{ABC}|B|/M^2 = \frac{N_A}{M/D}\cdot 2^{-O(\sqrt{q})} = 2^{q\HH(P_a) - O(\sqrt{q})}$, while for each surviving triple $(a,b,c)$ the expected number of other surviving triples sharing $a$, $b$, or $c$ is at most $3D/M \le 3/4$.
+Deleting all colliding profiles leaves $K = 2^{q\HH(P_a) - O(\sqrt{q})}$ pairwise vertex-disjoint triples, giving the restriction
+\[
+  T_{2k} \;\ge\; \bigoplus_{i=1}^K \langle 2^{p_2 q},\, 2^{p_2 q},\, 2^{p_2 q}\rangle.
+\]
+Applying Lemma~\ref{lem:schonhage} yields
+\[
+  \Rtilde_\F(T_{2k}) \;\ge\; K \cdot (2^{p_2 q})^\omega \;=\; 2^{q\bigl(\HH(P_a) + \frac{\omega}{3}x\bigr) - O(\sqrt{q})}.
+\]
+Since $q = 3m/2$, taking $\log_2(\cdot)/(3m)$ gives $c_2(\omega) - o(1)$, and Lemma~\ref{lem:mono} extends the bound from multiples of $2$ (and denominators of $p_1, p_2$) to all $m \ge 1$ by standard continuity in $x$.
+
+\paragraph{Exact maximization and $\omega = 2$ threshold.}
+Differentiating $f(x) := \HH(\frac{1-x}{3}, \frac{2x}{3}, \frac{2-x}{3}) + \frac{\omega}{3}x$ with respect to $x \in (0,1)$ gives
+\[
+  f'(x) \;=\; \frac{1}{3}\log_2\!\frac{(1-x)(2-x)}{4x^2} + \frac{\omega}{3} \;=\; 0
+  \;\Longleftrightarrow\; (1-x)(2-x) = 2^{2-\omega} x^2
+  \;\Longleftrightarrow\; (1 - 2^{2-\omega})x^2 - 3x + 2 = 0.
+\]
+For $\omega = 2$, this reduces to $-3x + 2 = 0$, i.e., $x^*(2) = 2/3$, giving $P_a = (4/9, 4/9, 1/9)$ and
+\[
+  f(2/3) \;=\; \HH(1/9, 4/9, 4/9) + \frac{4}{9} \;=\; 2\log_2 3 - \frac{4}{3} \;=\; 2\HH(1/3),
+\]
+so $c_2(2) = \HH(1/3)$, $2^{3c_2(2)} = 27/4$, and $\sigma_2(2) = 1$ identically.
+By the envelope theorem, $\frac{d}{d\omega} c_2(\omega)\big|_{\omega=2} = \frac{x^*(2)}{6} = \frac{1}{9} > 0$, so $\sigma_2(\omega) > 1$ for every $\omega > 2$.
+For $\omega = 9/4$, $x^*(9/4) = \frac{3 - \sqrt{1 + 8\cdot 2^{-1/4}}}{2(1 - 2^{-1/4})} = 0.692067983199\ldots$, yielding $c_2(9/4) = 0.946604768304\ldots$ and $\sigma_2(9/4) = 1.030827684499\ldots$. \hfill $\square$
+
+\section{Proof of Theorem~\ref{thm:s4}: Two-Level $s=4$ Zero-Penalty Bound}
+
+Now let $s = 4$, $m = 4k$, and $q = 3k$.
+The tight set $S_4 = \{(\alpha,\beta,\gamma)\in\{0,\dots,4\}^3 : \alpha+\beta+\gamma = 4\}$ has $15$ triples partitioned into four $S_3$-orbits:
+\begin{itemize}
+  \item $(4,0,0)$ and permutations ($3$ triples): scalar $\langle 1,1,1\rangle$.
+  \item $(3,1,0)$ and permutations ($6$ triples): $\langle 4,1,1\rangle$ and permutations (by Lemma~\ref{lem:gl}).
+  \item $(2,2,0)$ and permutations ($3$ triples): $\langle 6,1,1\rangle$ and permutations (by Lemma~\ref{lem:gl}).
+  \item $(2,1,1)$ and permutations ($3$ triples): the $6\times 4\times 4$ tensor $T_{2,1,1}$ (resp.\ $T_{2,1,1}^{\mathrm{skew}}$) and its cyclic permutations $T_{1,2,1}, T_{1,1,2}$.
+\end{itemize}
+
+\subsection{Zero maximum-entropy penalty on $S_4$}
+
+Unlike $S_2$, the empirical distribution of $(a,b,c) \in S_4^q$ is not uniquely determined by $(P_a, P_a, P_a)$ if non-symmetric joint types are allowed.
+Nevertheless, we prove that the \emph{unique} maximum-entropy joint distribution with symmetric marginals $(P_a, P_a, P_a)$ is the symmetric distribution $P$ itself.
+
+\begin{lemma}[Strict-concavity zero-penalty lemma for $S_4$]\label{lem:zeropenalty}
+Let $P$ be any symmetric probability distribution on $S_4$ with orbit probabilities $(p_4, p_{31}, p_{22}, p_{211}) \in \Delta_4$ and common marginal $P_a = (P_0, P_1, P_2, P_3, P_4)$.
+Then for \emph{every} probability distribution $Q$ on $S_4$ (not necessarily symmetric) whose three marginals all equal $P_a$, one has $\HH(Q) \le \HH(P)$, with equality if and only if $Q = P$.
+\end{lemma}
+\begin{proof}
+Let $Q_{\mathrm{sym}} := \frac{1}{6}\sum_{\pi \in S_3} \pi(Q)$ be the $S_3$-symmetrization of $Q$.
+Since all three marginals of $Q$ equal $P_a$, every permutation $\pi(Q)$ also has marginals $(P_a, P_a, P_a)$, and hence so does $Q_{\mathrm{sym}}$.
+Let $(q_4, q_{31}, q_{22}, q_{211})$ be the orbit probabilities of $Q_{\mathrm{sym}}$.
+Matching its marginal with $P_a$ yields the system
+\[
+  P_4 = q_4, \qquad P_3 = 2q_{31}, \qquad P_2 = 2q_{22} + q_{211}, \qquad P_1 = 2q_{31} + 2q_{211}, \qquad P_0 = 2q_4 + 2q_{31} + q_{22}.
+\]
+The first four equations uniquely invert to
+\[
+  q_4 = P_4, \qquad q_{31} = \frac{P_3}{2}, \qquad q_{211} = \frac{P_1 - P_3}{2}, \qquad q_{22} = \frac{P_2 - q_{211}}{2},
+\]
+which forces $Q_{\mathrm{sym}} = P$.
+By strict concavity of Shannon entropy, $\HH(Q) = \frac{1}{6}\sum_{\pi\in S_3}\HH(\pi(Q)) \le \HH(Q_{\mathrm{sym}}) = \HH(P)$, with equality if and only if $Q = P$.
+\end{proof}
+
+\subsection{Inner Laser decomposition of $T_{2,1,1}$ and $T_{2,1,1}^{\mathrm{skew}}$}
+
+\begin{lemma}[Inner Laser bound for $T_{2,1,1}$ and $T_{2,1,1}^{\mathrm{skew}}$]\label{lem:t211}
+Let $\alpha^* = 0.2270921952\ldots$ be the unique root in $(0,1/2)$ of $\HH(\alpha/2, \alpha/2, 1-\alpha) = 1$, and let $\alpha \in [\alpha^*, 1)$ be rational.
+For $N$ divisible by the denominator of $\alpha/2$, both $U_N = (T_{2,1,1}\otimes T_{1,2,1}\otimes T_{1,1,2})^{\otimes N}$ and its skew counterpart $U_N^{\mathrm{skew}}$ admit a restriction
+\[
+  U_N \;\ge\; \bigoplus_{j=1}^{K_{\mathrm{in}}^3} \langle 2^{(2-\alpha)N},\, 2^{(2-\alpha)N},\, 2^{(2-\alpha)N}\rangle, \qquad K_{\mathrm{in}} = 2^{N - O(\sqrt{N})}.
+\]
+\end{lemma}
+\begin{proof}
+Partition $[4] = \{1,2\} \sqcup \{3,4\}$ into two pairs.
+For any tripartition $A \sqcup B \sqcup C = [4]$ with $|A|=2, |B|=|C|=1$, the pair-profile $(a_1, b_1, c_1) := (|A\cap\{1,2\}|, |B\cap\{1,2\}|, |C\cap\{1,2\}|)$ lies in the tight set
+\[
+  S_{211} \;=\; \bigl\{(2,0,0),\; (0,1,1),\; (1,1,0),\; (1,0,1)\bigr\} \;\subset\; S_2.
+\]
+By Lemmas~\ref{lem:sign} and~\ref{lem:gl}, both $T_{2,1,1}$ and $T_{2,1,1}^{\mathrm{skew}}$ decompose over $S_{211}$ into four sub-blocks:
+$(2,0,0)$ and $(0,1,1)$ are each $\mathrm{GL}$-equivalent to $\langle 1,2,1\rangle$, while $(1,1,0)$ and $(1,0,1)$ are each $\mathrm{GL}$-equivalent to $\langle 2,1,1\rangle \otimes \langle 1,1,2\rangle = \langle 2,1,2\rangle$.
+
+Assign weights $(\alpha/2, \alpha/2, (1-\alpha)/2, (1-\alpha)/2)$ to the four elements of $S_{211}$.
+The three marginals are $P_{a_1} = (\alpha/2, 1-\alpha, \alpha/2)$ on $\{0,1,2\}$ and $P_{b_1} = P_{c_1} = (1/2, 1/2)$ on $\{0,1\}$.
+Crucially, these marginals uniquely determine the joint counts in $T_{2,1,1}^{\otimes N}$: $n_{200} = \#\{a_1=2\} = \frac{\alpha}{2}N$, $n_{011} = \#\{a_1=0\} = \frac{\alpha}{2}N$, $n_{110} = \#\{b_1=1\} - n_{011} = \frac{1-\alpha}{2}N$, and $n_{101} = \#\{c_1=1\} - n_{011} = \frac{1-\alpha}{2}N$ (zero non-typical leakage).
+Applying Behrend $3$-AP-free hashing on $S_{211}^N$ (with $M \approx 4 \max(D_{BC|A}, D_{AC|B}, D_{AB|C})$) yields $K_{\mathrm{in}} = 2^{N\min(\HH(P_{a_1}), 1) - O(\sqrt{N})} = 2^{N - O(\sqrt{N})}$ disjoint copies of $\langle 2^{(1-\alpha)N}, 2^{\alpha N}, 2^{(1-\alpha)N}\rangle$ (since $\alpha \ge \alpha^*$ ensures $\HH(P_{a_1}) \ge 1$).
+Taking the Kronecker product of the three cyclic permutations $T_{2,1,1}^{\otimes N} \otimes T_{1,2,1}^{\otimes N} \otimes T_{1,1,2}^{\otimes N}$ yields $K_{\mathrm{in}}^3$ disjoint copies of
+\[
+  \begin{aligned}
+  &\langle 2^{(1-\alpha)N}, 2^{\alpha N}, 2^{(1-\alpha)N}\rangle \otimes \langle 2^{(1-\alpha)N}, 2^{(1-\alpha)N}, 2^{\alpha N}\rangle \otimes \langle 2^{\alpha N}, 2^{(1-\alpha)N}, 2^{(1-\alpha)N}\rangle \\
+  &\qquad =\; \langle 2^{(2-\alpha)N}, 2^{(2-\alpha)N}, 2^{(2-\alpha)N}\rangle. \qedhere
+  \end{aligned}
+\]
+\end{proof}
+
+\subsection{Completing the proof of Theorem~\ref{thm:s4}}
+
+Fix any rational $(p_4, p_{31}, p_{22}, p_{211}) \in \Delta_4$ and rational $\alpha \in [\alpha^*, 1)$.
+For $q = 3k$ divisible by the common denominator, restrict $T_{4k} \in \{P_{4k}, P_{4k}^{\mathrm{skew}}\}$ to basis indices $A, B, C$ whose block profiles $a, b, c \in \{0,\dots,4\}^q$ have empirical distribution $P_a$.
+By symmetry, $\sum_{r=1}^q a_r = \frac{4}{3}q = 4k = m$, so every surviving index belongs to $T_{4k}$.
+
+Let $\mathcal{T}_{\mathrm{all}} \subset S_4^q$ be the set of all triples $(a,b,c)$ with marginals $(P_a, P_a, P_a)$, and $\mathcal{T}_P \subseteq \mathcal{T}_{\mathrm{all}}$ those with exact joint empirical distribution $P$.
+Since there are at most $(q+1)^{15}$ possible joint empirical distributions $Q$ on $S_4$, Lemma~\ref{lem:zeropenalty} implies
+\[
+  |\mathcal{T}_P| \;\le\; |\mathcal{T}_{\mathrm{all}}| \;\le\; (q+1)^{15}\, 2^{q \HH(P)} \;=\; \mathrm{poly}(q)\, |\mathcal{T}_P|.
+\]
+For any surviving $a$, the total degree $D_{\mathrm{all}} := |\mathcal{T}_{\mathrm{all}}|/N_A$ satisfies $D_{\mathrm{all}} \le \mathrm{poly}(q)\, |\mathcal{T}_P|/N_A$.
+Choosing a prime $M \in [4D_{\mathrm{all}}, 8D_{\mathrm{all}}]$ and applying Behrend $3$-AP-free hashing on $a_r + b_r + c_r = 4$ (with $h_C(c) = 2^{-1}(w_0 + w_0' + 4\sum w_r - \sum w_r c_r) \bmod M$), the expected number of surviving triples in $\mathcal{T}_P$ is $|\mathcal{T}_P|\,|B|/M^2 = 2^{q\HH(P_a) - O(\sqrt{q})}$, while each surviving triple in $\mathcal{T}_P$ collides with at most $3D_{\mathrm{all}}/M \le 3/4$ other surviving triples in $\mathcal{T}_{\mathrm{all}}$ (including non-$P$ triples) in expectation.
+Deleting all colliding profiles and all non-$\mathcal{T}_P$ triples leaves $K_{\mathrm{out}} = 2^{q\HH(P_a) - O(\sqrt{q})}$ vertex-disjoint blocks, each isomorphic (by Lemmas~\ref{lem:sign} and~\ref{lem:gl}) to
+\[
+  \langle 4^{2p_{31}q} 6^{p_{22}q},\; 4^{2p_{31}q} 6^{p_{22}q},\; 4^{2p_{31}q} 6^{p_{22}q}\rangle \;\otimes\; \left(T_{2,1,1} \otimes T_{1,2,1} \otimes T_{1,1,2}\right)^{\otimes (p_{211} q)}
+\]
+(or its skew counterpart).
+Applying Lemma~\ref{lem:t211} with $N = p_{211}q$ inside each block and composing restrictions yields
+\[
+  T_{4k} \;\ge\; \bigoplus_{i=1}^{K_{\mathrm{out}} K_{\mathrm{in}}^3} \langle M_{\mathrm{tot}}, M_{\mathrm{tot}}, M_{\mathrm{tot}}\rangle,
+  \qquad M_{\mathrm{tot}} = 4^{2p_{31}q} \cdot 6^{p_{22}q} \cdot 2^{(2-\alpha)p_{211}q}.
+\]
+By Lemma~\ref{lem:schonhage},
+\[
+  \frac{\log_2 \Rtilde_\F(T_{4k})}{3m} \;=\; \frac{\log_2 \Rtilde_\F(T_{4k})}{4q} \;\ge\;
+  \frac{1}{4}\!\left[\HH(P_a) + 3p_{211} + \omega\bigl(4p_{31} + \log_2(6)\,p_{22} + (2-\alpha)p_{211}\bigr)\right] - o(1).
+\]
+Letting $\alpha \downarrow \alpha^*$, optimizing over $(p_4, p_{31}, p_{22}, p_{211}) \in \Delta_4$, and extending to all $m \ge 1$ via Lemma~\ref{lem:mono} proves Theorem~\ref{thm:s4}.
+
+At $\omega = 9/4$, solving the three first-order stationarity equations to $50$-digit precision (residuals $< 10^{-49}$) gives
+\begin{align*}
+  p_4^* &= 0.008306636142907\ldots, & p_{31}^* &= 0.050855342739062\ldots, \\
+  p_{22}^* &= 0.085677575223033\ldots, & p_{211}^* &= 0.137638436489269\ldots,
+\end{align*}
+yielding $v_{211}(9/4) = 2.329680853585\ldots$, $c_4(9/4) = 0.958184677189\ldots$, and $\sigma_4(9/4) = 1.043437900571\ldots > 1$.
+For an explicit rational certificate independent of root-finding, $(p_4, p_{31}, p_{22}) = (\frac{83}{10000}, \frac{509}{10000}, \frac{857}{10000})$ with $\alpha = \frac{2271}{10000} > \alpha^*$ (satisfying $\HH(\alpha/2, \alpha/2, 1-\alpha) > 1$) yields $c_4 > 0.9581840$ and $\sigma_4 > 1.0434372$. \hfill $\square$
+
+\begin{table}[ht]
+\centering
+\caption{Summary of unconditional lower bounds over every field $\F$ (using $\omega_\F = 9/4$~\cite{OpenAI94}) compared against the flattening bound and Ryser's upper bound.}
+\label{tab:summary}
+\small\begin{tabular}{lcccc}
+\toprule
+Method / Reference & Per-element $c$ & Base $2^c$ & Exponent $\sigma = c/\HH(1/3)$ & Gap closed \\
+\midrule
+Flattening rank $D_m = \binom{3m}{m}$ & $0.918296$ & $1.889882$ & $1.000000$ & $0.00\%$ \\
+Theorem~\ref{thm:s2} ($s=2$, $\omega=2$ sanity check) & $0.918296$ & $1.889882$ & $1.000000$ & $0.00\%$ \\
+Theorem~\ref{thm:s2} ($s=2$, $\omega=9/4$) & $0.946605$ & $1.927332$ & $1.030828$ & $34.65\%$ \\
+\textbf{Theorem~\ref{thm:s4} ($s=4$, $\omega=9/4$)} & $\mathbf{0.958185}$ & $\mathbf{1.942864}$ & $\mathbf{1.043438}$ & $\mathbf{48.82\%}$ \\
+Ryser / inclusion--exclusion upper bound & $1.000000$ & $2.000000$ & $1.088974$ & $100.00\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Verification and Open Directions}
+
+The companion script \texttt{verify\_bounds.py} independently verifies: (1) the Grassmann block-sign identity of Lemma~\ref{lem:sign} exhaustively on all $90$ tripartitions of $P_2^{\mathrm{skew}}$, all $12$ tripartitions of $T_{2,1,1}^{\mathrm{skew}}$, and $120$ deterministic samples of $P_4^{\mathrm{skew}}$; (2) the exact $\omega=2$ threshold $2^{3c_2(2)} = 27/4$ and $50$-digit $s=2$ optimum; (3) the $50$-digit $s=4$ stationarity system (residual $< 10^{-49}$), unique marginal recovery, explicit rational witness $\sigma_4 > 1.0434372$, and $\omega=2$ consistency ($\sigma_4(2) < 1$).
+No Lean~4 formalization is claimed in this version (status: unformalized).
+
+Two natural open directions remain: (a) extending the zero-penalty analysis to higher block sizes $s \ge 6$ or directly evaluating the Euclidean-geometry spectral functionals of~\cite{OpenAI379} on $P_m$ and $P_m^{\mathrm{skew}}$ to determine whether $\sigma_\F(P_\N) = \HH(1/3)^{-1}$ (which would rule out any Kronecker-scaling improvement over Ryser's $2^n$); and (b) establishing whether Steinitz balancing~\cite{BKKN2026} extends to the signed exterior family $P_d^{\mathrm{skew}}$ to yield simultaneous fixed-$d$ lower bounds for $\Rtilde_\C(P_d^{\mathrm{skew}})$.
+
+\begin{thebibliography}{9}
+\bibitem{Behrend1946}
+F.~A.~Behrend, \emph{On sets of integers which contain no three terms in arithmetical progression}, Proc.\ Nat.\ Acad.\ Sci.\ USA \textbf{32} (1946), 331--332.
+
+\bibitem{BKKN2026}
+A.~Bj\"orklund, P.~Kaski, T.~Koana, and J.~Nederlof, \emph{Kronecker scaling of tensors with applications to arithmetic circuits and algorithms}, in Proc.\ 53rd ICALP (2026), LIPIcs \textbf{374}, pp.~36:1--36:24; \href{https://arxiv.org/abs/2504.05772}{arXiv:2504.05772}.
+
+\bibitem{CVZ2023}
+M.~Christandl, P.~Vrana, and J.~Zuiddam, \emph{Universal points in the asymptotic spectrum of tensors}, J.\ Amer.\ Math.\ Soc.\ \textbf{36} (2023), 31--79.
+
+\bibitem{CW1990}
+D.~Coppersmith and S.~Winograd, \emph{Matrix multiplication via arithmetic progressions}, J.\ Symbolic Comput.\ \textbf{9} (1990), 251--280.
+
+\bibitem{OpenAI379}
+OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors}, preprint, November 24, 2026, \url{https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}.
+
+\bibitem{OpenAI94}
+OpenAI, \emph{The matrix multiplication exponent is nine-fourths}, preprint, November 24, 2026, \url{https://github.com/openai/math/tree/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026}.
+
+\bibitem{Pratt2024}
+K.~Pratt, \emph{A stronger connection between the asymptotic rank conjecture and the set cover conjecture}, in Proc.\ 56th STOC (2024); \href{https://arxiv.org/abs/2311.02774}{arXiv:2311.02774}.
+
+\bibitem{Schonhage1981}
+A.~Sch\"onhage, \emph{Partial and total matrix multiplication}, SIAM J.\ Comput.\ \textbf{10} (1981), 434--455.
+\end{thebibliography}
+
+\end{document}

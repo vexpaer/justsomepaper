@@ -109,10 +109,10 @@ private lemma sum_sectorB20 (k : Fin 3) (i j : Fin 3) (a b : Fin 64) :
     omega
   rcases hcase with hc | hc | hc | hc <;> simp [hc] <;> split_ifs <;> omega
 
+set_option maxHeartbeats 800000 in
 /-- Entrywise sector assembly checked algebraically across all eight orthogonal
 support sectors, before taking square roots of any weights. No separability or
 positivity premise is needed. -/
-set_option maxHeartbeats 800000 in
 theorem threeCopy_sector_assembly (i j : Fin 3) :
     ∀ a b : Fin 64,
       threeCopyH20 i j a b =

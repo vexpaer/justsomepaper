@@ -10,26 +10,14 @@ namespace PN6ThreeCopySLD.Model
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-private theorem matrix_op_top_eq_pi :
-    (Matrix.linftyOpNormedRing.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace :
-      TopologicalSpace (Matrix n n ℂ)) = instTopologicalSpaceMatrix := by
-  apply le_antisymm
-  · exact continuous_id_iff_le.mp
-      (LinearMap.continuous_of_finiteDimensional
-        (LinearMap.id : Matrix n n ℂ →ₗ[ℝ] (n → n → ℂ)))
-  · letI : TopologicalSpace (Matrix n n ℂ) :=
-      Matrix.linftyOpNormedRing.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
-    exact continuous_id_iff_le.mp
-      (LinearMap.continuous_of_finiteDimensional
-        (LinearMap.id : (n → n → ℂ) →ₗ[ℝ] Matrix n n ℂ))
-
 theorem exp_directional_derivative_at_zero (A : Matrix n n ℂ) :
     HasDerivAt (fun t : ℝ => exp (t • A)) A 0 := by
-  have h : @HasDerivAt ℝ _ (Matrix n n ℂ) _ _
-      Matrix.linftyOpNormedRing.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace _
-      (fun t : ℝ => exp (t • A)) A 0 := by
-    simpa using (hasDerivAt_exp_smul_const A (0 : ℝ))
-  rwa [matrix_op_top_eq_pi (n := n)] at h
+  let e := LinearMap.toContinuousLinearMap
+    ({ toFun := id, map_add' := fun _ _ => rfl, map_smul' := fun _ _ => rfl } :
+      @LinearMap ℝ ℝ _ _ (RingHom.id ℝ) (Matrix n n ℂ) (n → n → ℂ)
+        Matrix.linftyOpNormedRing.toAddCommGroup.toAddCommMonoid _
+        (NormedAlgebra.toNormedSpace (Matrix n n ℂ)).toModule _)
+  simpa using e.hasFDerivAt.comp_hasDerivAt 0 (hasDerivAt_exp_smul_const A (0 : ℝ))
 
 theorem exp_fderiv_at_zero :
     HasFDerivAt (exp : Matrix n n ℂ → Matrix n n ℂ)
@@ -41,19 +29,14 @@ commutator derivative at zero. -/
 theorem conjugation_derivative_at_zero (A rho : Matrix n n ℂ) :
     HasDerivAt (fun t : ℝ => exp (t • A) * rho * exp (t • (-A)))
       (A * rho - rho * A) 0 := by
-  have hA : @HasDerivAt ℝ _ (Matrix n n ℂ) _ _
-      Matrix.linftyOpNormedRing.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace _
-      (fun t : ℝ => exp (t • A)) A 0 := by
-    simpa using (hasDerivAt_exp_smul_const A (0 : ℝ))
-  have hN : @HasDerivAt ℝ _ (Matrix n n ℂ) _ _
-      Matrix.linftyOpNormedRing.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace _
-      (fun t : ℝ => exp (t • (-A))) (-A) 0 := by
-    simpa using (hasDerivAt_exp_smul_const (-A) (0 : ℝ))
-  have h : @HasDerivAt ℝ _ (Matrix n n ℂ) _ _
-      Matrix.linftyOpNormedRing.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace _
-      (fun t : ℝ => exp (t • A) * rho * exp (t • (-A))) (A * rho - rho * A) 0 := by
-    simpa [sub_eq_add_neg] using (hA.mul_const rho).mul hN
-  rwa [matrix_op_top_eq_pi (n := n)] at h
+  have h := ((hasDerivAt_exp_smul_const A (0 : ℝ)).mul_const rho).mul
+    (hasDerivAt_exp_smul_const (-A) (0 : ℝ))
+  let e := LinearMap.toContinuousLinearMap
+    ({ toFun := id, map_add' := fun _ _ => rfl, map_smul' := fun _ _ => rfl } :
+      @LinearMap ℝ ℝ _ _ (RingHom.id ℝ) (Matrix n n ℂ) (n → n → ℂ)
+        Matrix.linftyOpNormedRing.toAddCommGroup.toAddCommMonoid _
+        (NormedAlgebra.toNormedSpace (Matrix n n ℂ)).toModule _)
+  simpa [sub_eq_add_neg] using e.hasFDerivAt.comp_hasDerivAt 0 h
 
 /-- Conjugation by the matrix exponential and its inverse preserves rank. -/
 theorem conjugation_preserves_rank (A rho : Matrix n n ℂ) :
@@ -130,8 +113,8 @@ theorem mul_supportState (d : ℝ) (X : Matrix (s ⊕ c) (s ⊕ c) ℂ)
   rcases b with b | b <;>
     simp [Matrix.mul_apply, Fintype.sum_sum_type, supportState, mul_ite]
 
-/-- The SLD equation is an identity of actual complex matrices. -/
 omit [DecidableEq c] in
+/-- The SLD equation is an identity of actual complex matrices. -/
 theorem blockGenerator_commutator_eq_SLD (d : ℝ)
     (B : Matrix (p × s) c ℂ) (i : p) :
     blockGenerator B i * supportState d -
@@ -154,9 +137,9 @@ theorem blockModel_hasSLD_derivative (d : ℝ)
   rw [← blockGenerator_commutator_eq_SLD d B i]
   exact conjugation_derivative_at_zero (blockGenerator B i) (supportState d)
 
+omit [DecidableEq c] in
 /-- Born probability for the uniform support state is precisely the raw
 probability divided by the support dimension. -/
-omit [DecidableEq c] in
 theorem supportState_bornProbability (d : ℝ)
     (E : Matrix (s ⊕ c) (s ⊕ c) ℂ) :
     ((supportState d * E).trace).re = Refinement.rawProbability E / d := by
@@ -167,11 +150,12 @@ theorem supportState_bornProbability (d : ℝ)
       Complex.ofReal_inv]
   have hInr (l : c) :
       (supportState (s := s) (c := c) d * E) (Sum.inr l) (Sum.inr l) = 0 := by
-    simp [Matrix.mul_apply, Fintype.sum_sum_type, supportState]
+    simp [Matrix.mul_apply, supportState]
   simp only [Matrix.trace, Matrix.diag_apply, Fintype.sum_sum_type,
     hInl, hInr, Finset.sum_const_zero, add_zero, Complex.re_sum]
-  simp [Refinement.rawProbability, Complex.mul_re, div_eq_mul_inv,
-    Finset.mul_sum, mul_comm]
+  simp only [Refinement.rawProbability, Complex.mul_re, Complex.ofReal_re,
+    Complex.ofReal_im, zero_mul, sub_zero, div_eq_mul_inv, Finset.mul_sum,
+    mul_comm]
 
 
 /-! ## Born derivative and Fisher information of the actual matrices -/
@@ -206,6 +190,7 @@ theorem supportState_trace_one (hs : 0 < Fintype.card s) :
   have h : ((Fintype.card s : ℕ) : ℂ) ≠ 0 := by exact_mod_cast Nat.ne_of_gt hs
   simp [Matrix.trace, Fintype.sum_sum_type, Complex.ofReal_inv, h]
 
+omit [DecidableEq c] in
 /-- The SLD Fisher information is the normalized partial trace of the
 support-to-complement Gram, with no abstract statistical assumptions. -/
 theorem blockSLD_fisher_eq_partialTrace (d : ℝ)
@@ -260,6 +245,7 @@ theorem ofReal_mul_re (x : ℝ) (z : ℂ) :
     ((x : ℂ) * z).re = x * z.re := by
   simp [Complex.mul_re]
 
+omit [DecidableEq c] in
 /-- The trace of the actual SLD tangent against any Hermitian effect is
 the normalized raw derivative used by the finite POVM obstruction. -/
 theorem sldTangent_bornDerivative (d : ℝ)

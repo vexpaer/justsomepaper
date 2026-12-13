@@ -300,7 +300,7 @@ theorem trace_saturation_forces_product_gram_of_contraction
           2 * crossEnergy u' v Y := residual_energy_identity u' v Y
       _ = matrixEnergy Y - d * lam * (Fintype.card p : ℝ) := by
         rw [estimatorEnergy_scale, crossEnergy_scale, hCov, hLocal]
-        field_simp [ne_of_gt hlam]
+        field_simp [ne_of_gt _hlam]
         ring
   have hEnergyGe :
       d * lam * (Fintype.card p : ℝ) ≤ matrixEnergy Y := by

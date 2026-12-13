@@ -3,6 +3,9 @@
 **Status:** Complete LaTeX manuscript (6 pages, compiles cleanly with `pdflatex`) · **未形式化** (no Lean formalization; no CI badge claimed) · **6/6 SymPy/mpmath verification suites PASS** (`< 1e-30` numerical precision, `< 1e-50` on point-integral cancellation)  
 **O.W.L. Rating:** 🥚 Pending (O suspended pending audit) — see [RATING.md](RATING.md).
 
+
+**Verified normalization correction.** The manuscript now retains the scale of the invariant differential when passing to a Legendre model. Its exact field-transfer lemma shows that the modeled field has the normalized transcendence degree plus zero or one, and transports any verified algebraic-model result to arbitrary complex models with algebraic $j$. It does not repair the moving-point monodromy step or certify the claimed theorem for transcendental $j$; the rating remains Pending.
+
 ## Main Results
 
 1. **Theorem 1.1 (Varying-Moduli Elliptic and Split Semi-Elliptic Schanuel Theorem):** For *every* complex elliptic curve $E/\mathbb{C}$ with transcendental modular invariant $j(E) \notin \overline{\mathbb{Q}}$ (Weierstrass invariants $g_2, g_3 \in \mathbb{C}$), any $\mathbb{Q}$-linearly independent $t_1,\dots,t_r \in \mathbb{C}$ (mod $2\pi i\mathbb{Q}$), and any $\mathbb{Q}$-linearly independent $p_1,\dots,p_s \in \mathbb{C}\setminus\Omega$ (mod $\Omega\otimes\mathbb{Q}$),

@@ -11,6 +11,24 @@ def calVec (U : U3Matrix) (p : Coord) : ℂ := U p.1 p.2
 noncomputable def calEval (T : CubicCoeffs) (U : U3Matrix) : ℂ :=
   ∑ r : Coord,∑ s : Coord,∑ t : Coord,T r s t*calVec U r*calVec U s*calVec U t
 
+private lemma calEval_add (A B : CubicCoeffs) (U : U3Matrix) :
+    calEval (fun r s t => A r s t + B r s t) U = calEval A U + calEval B U := by
+  simp only [calEval, add_mul, Finset.sum_add_distrib]
+
+private lemma calEval_sub (A B : CubicCoeffs) (U : U3Matrix) :
+    calEval (fun r s t => A r s t - B r s t) U = calEval A U - calEval B U := by
+  simp only [calEval, sub_mul, Finset.sum_sub_distrib]
+
+private lemma calEval_smul (c : ℂ) (A : CubicCoeffs) (U : U3Matrix) :
+    calEval (fun r s t => c * A r s t) U = c * calEval A U := by
+  simp only [calEval, Finset.mul_sum, mul_assoc]
+
+private lemma calEval_div_const (A : CubicCoeffs) (c : ℂ) (U : U3Matrix) :
+    calEval (fun r s t => A r s t / c) U = calEval A U / c := by
+  have h : (fun r s t => A r s t / c) = (fun r s t => c⁻¹ * A r s t) := by
+    funext r s t; ring
+  rw [h, calEval_smul, div_eq_inv_mul]
+
 private lemma sum_eps_fin3 (f : Fin 3 → Fin 3 → Fin 3 → ℂ) :
     (∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, (eps i.val j.val k.val : ℂ) * f i j k) =
       f 0 1 2 - f 0 2 1 - f 1 0 2 + f 1 2 0 + f 2 0 1 - f 2 1 0 := by
@@ -193,22 +211,12 @@ theorem calEval_derivative_three (H : CoordMatrix) (U : U3Matrix) :
         (∑ a : Coord,(ePair r a t:ℂ)*H a s)*calVec U r*calVec U s*calVec U t)+
       (∑ r : Coord,∑ s : Coord,∑ t : Coord,
         (∑ a : Coord,(ePair r s a:ℂ)*H a t)*calVec U r*calVec U s*calVec U t))/6 := by
-    unfold F calDerivativeFirst calEval detDerivativeCoeffs
-    simp only [div_eq_mul_inv, add_mul, Finset.sum_add_distrib, Finset.sum_mul]
-    congr 1
-    · congr 1
-      · apply Finset.sum_congr rfl; intro r _
-        apply Finset.sum_congr rfl; intro s _
-        apply Finset.sum_congr rfl; intro t _
-        ring
-      · apply Finset.sum_congr rfl; intro r _
-        apply Finset.sum_congr rfl; intro s _
-        apply Finset.sum_congr rfl; intro t _
-        ring
-    · apply Finset.sum_congr rfl; intro r _
-      apply Finset.sum_congr rfl; intro s _
-      apply Finset.sum_congr rfl; intro t _
-      ring
+    change calEval (fun r s t =>
+      ((∑ a : Coord, (ePair a s t : ℂ) * H a r) +
+       (∑ a : Coord, (ePair r a t : ℂ) * H a s) +
+       (∑ a : Coord, (ePair r s a : ℂ) * H a t)) / 6) U = _
+    rw [calEval_div_const, calEval_add, calEval_add]
+    rfl
   rw [he,h2,h3]
   ring
 
@@ -274,24 +282,7 @@ theorem calEval_residual (T : CubicCoeffs) (P : ℂ) (H : CoordMatrix) (U : U3) 
       star (U:U3Matrix).det*calEval T U-P*(1+2*calQuadratic H U) := by
   have h : calEval (fun r s t => T r s t-P*detCoeffs r s t-2*P*detDerivativeCoeffs H r s t) U =
       calEval T U-P*calEval detCoeffs U-2*P*calEval (detDerivativeCoeffs H) U := by
-    unfold calEval
-    simp only [sub_mul,Finset.sum_sub_distrib,Finset.mul_sum]
-    congr 1
-    · congr 1
-      apply Finset.sum_congr rfl
-      intro r _
-      apply Finset.sum_congr rfl
-      intro s _
-      apply Finset.sum_congr rfl
-      intro t _
-      ring
-    · apply Finset.sum_congr rfl
-      intro r _
-      apply Finset.sum_congr rfl
-      intro s _
-      apply Finset.sum_congr rfl
-      intro t _
-      ring
+    rw [calEval_sub, calEval_sub, calEval_smul, calEval_smul]
   rw [h,calEval_det,calEval_derivative_unitary]
   have hd := calDet_unitary U
   calc

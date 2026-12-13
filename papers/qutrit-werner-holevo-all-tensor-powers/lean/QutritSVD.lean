@@ -96,11 +96,9 @@ theorem real_svd_eight (H : R8Matrix) :
       change H *ᵥ v i=s i • ((s i)⁻¹ • (H *ᵥ v i))
       rw [smul_smul,mul_inv_cancel₀ (ne_of_gt (Real.sqrt_pos.2 h)),one_smul]
     · have hz : evals i=0 := le_antisymm (le_of_not_gt h) (hl i)
-      have heq := hdot i i
-      simp [hz] at heq
-      have hzero := real_dot_eq_zero _ heq
+      have heq : H *ᵥ v i = 0 := by simpa [hz] using hdot i i
       have hsi : s i=0 := by simp [s,hz]
-      rw [hzero,hsi,zero_smul]
+      rw [heq,hsi,zero_smul]
   have hHR : H*R=L*Matrix.diagonal s := by
     ext a i
     have h := congrFun (hcol i) a

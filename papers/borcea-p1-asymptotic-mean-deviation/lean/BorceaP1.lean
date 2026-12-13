@@ -17460,9 +17460,9 @@ theorem small_offset_gamma_re_lower {m : ℕ} (nc : NormalizedCounterexample m)
       simp only [Complex.sub_re, Complex.sub_im, Complex.one_re, Complex.one_im]
       ring
     have him2 : (v k).im ^ 2 ≤ 2 * (1 + r) * (L - 1 + (v k).re) := by
-      have hfac : (v k).im ^ 2 = (L - 1 + (v k).re) * (L + 1 - (v k).re) := by linarith only [hL_sq]
-      rw [hfac]
-      exact mul_le_mul_of_nonneg_left (by linarith only [hL_le_1r, hre_ge]) (by linarith only [hL_ge_re])
+      calc (v k).im ^ 2 = (L + 1 - (v k).re) * (L - 1 + (v k).re) := by linarith only [hL_sq]
+        _ ≤ (2 * (1 + r)) * (L - 1 + (v k).re) :=
+          mul_le_mul_of_nonneg_right (by linarith only [hL_le_1r, hre_ge]) (by linarith only [hL_ge_re])
     have hv2_re : (v k ^ 2).re = ‖v k‖ ^ 2 - 2 * (v k).im ^ 2 := by
       rw [pow_two, Complex.mul_re, Complex.sq_norm, Complex.normSq_apply]; ring
     linarith only [him2, hv2_re]
@@ -17486,7 +17486,7 @@ theorem small_offset_gamma_re_lower {m : ℕ} (nc : NormalizedCounterexample m)
     have hpos : 0 ≤ (9989 / 10000 : ℝ) * (m : ℝ) * r * ((c * nc.z 0).re / r) := by
       have hm_nn : (0 : ℝ) ≤ (m : ℝ) := Nat.cast_nonneg m
       have hα_nn : 0 ≤ (c * nc.z 0).re / r := hproj.1.le
-      nlinarith only [hm_nn, hr_pos, hα_nn]
+      positivity
     linarith only [hproj.2.2.2.2, hpos]
   have hLterm : 4 * (1 + r) * ((∑ k : Fin m, ‖(1 : ℂ) - v k‖) - (m : ℝ)) ≤ 0 :=
     mul_nonpos_of_nonneg_of_nonpos (by linarith only [hr_pos]) (sub_nonpos.mpr hsum_L)
@@ -17496,6 +17496,7 @@ theorem small_offset_gamma_re_lower {m : ℕ} (nc : NormalizedCounterexample m)
 
 /-- **Paper Theorem `thm:t54` (Complete Small-Offset Regime)**:
     No `NormalizedCounterexample m` exists with `0 < r₁ ≤ 1/2000` and `n = m + 1 ≥ 10^{3500}`. -/
+set_option maxHeartbeats 1600000 in
 theorem thm_small_normalized {m : ℕ} (nc : NormalizedCounterexample m)
     (hm_ge : (10 : ℝ) ^ 3500 ≤ ((m + 1 : ℕ) : ℝ))
     (hr_hi : ‖nc.z 0 - nc.b‖ ≤ (1 / 2000 : ℝ)) :
@@ -17564,9 +17565,20 @@ theorem thm_small_normalized {m : ℕ} (nc : NormalizedCounterexample m)
   obtain ⟨hW_t, hW1_tay⟩ := hW_all
   have hF0 : F 0 = 1 := by simp [F]
   have hW0 : W 0 = Z := by simp [W, Z]
-  have hF_cont : Continuous F :=
-    continuous_finset_prod _ fun k _ =>
-      continuous_const.sub (Complex.continuous_ofReal.mul continuous_const)
+  have hF_cont : Continuous F := by
+    have hcont : ∀ T : Finset (Fin m),
+        Continuous (fun t : ℝ => ∏ k ∈ T, ((1 : ℂ) - (t : ℂ) * v k)) := by
+      intro T
+      induction T using Finset.induction_on with
+      | empty => simp [continuous_const]
+      | @insert k s hk ih =>
+        have hfun : (fun t : ℝ => ∏ j ∈ insert k s, ((1 : ℂ) - (t : ℂ) * v j)) =
+            fun t : ℝ => ((1 : ℂ) - (t : ℂ) * v k) *
+              ∏ j ∈ s, ((1 : ℂ) - (t : ℂ) * v j) := by
+          ext t; exact Finset.prod_insert hk
+        rw [hfun]
+        exact (continuous_const.sub (Complex.continuous_ofReal.mul continuous_const)).mul ih
+    exact hcont Finset.univ
   have hden_ne : ∀ t ∈ Set.Icc (0 : ℝ) 1, ∀ k : Fin m, (1 : ℂ) - (t : ℂ) * v k ≠ 0 := by
     intro t ht k h0
     have htv : ‖(t : ℂ) * v k‖ ≤ (1 / 2000 : ℝ) := by
@@ -17577,16 +17589,25 @@ theorem thm_small_normalized {m : ℕ} (nc : NormalizedCounterexample m)
     rw [norm_one, h0, norm_zero] at htri
     linarith only [htri, htv]
   have hW_cont : ContinuousOn W (Set.Icc (0 : ℝ) 1) :=
-    continuousOn_finset_sum _ fun k _ =>
-      continuousOn_const.div
-        (continuousOn_const.sub (Complex.continuous_ofReal.continuousOn.mul continuousOn_const))
-        (fun t ht => hden_ne t ht k)
-  have hW'_cont : ContinuousOn W' (Set.Icc (0 : ℝ) 1) :=
-    continuousOn_finset_sum _ fun k _ =>
-      continuousOn_const.div
-        ((continuousOn_const.sub
-          (Complex.continuous_ofReal.continuousOn.mul continuousOn_const)).pow 2)
-        (fun t ht => pow_ne_zero 2 (hden_ne t ht k))
+    fun t ht => (hW_t t ht.1 ht.2).2.1.continuousAt.continuousWithinAt
+  have hW'_cont : ContinuousOn W' (Set.Icc (0 : ℝ) 1) := by
+    have hcont : ∀ T : Finset (Fin m),
+        ContinuousOn (fun t : ℝ => ∑ k ∈ T, v k ^ 2 / ((1 : ℂ) - (t : ℂ) * v k) ^ 2)
+          (Set.Icc (0 : ℝ) 1) := by
+      intro T
+      induction T using Finset.induction_on with
+      | empty => simp [continuousOn_const]
+      | @insert k s hk ih =>
+        have hfun : (fun t : ℝ => ∑ j ∈ insert k s, v j ^ 2 / ((1 : ℂ) - (t : ℂ) * v j) ^ 2) =
+            fun t : ℝ => v k ^ 2 / ((1 : ℂ) - (t : ℂ) * v k) ^ 2 +
+              ∑ j ∈ s, v j ^ 2 / ((1 : ℂ) - (t : ℂ) * v j) ^ 2 := by
+          ext t; exact Finset.sum_insert hk
+        rw [hfun]
+        exact (continuousOn_const.div
+          ((continuousOn_const.sub
+            (Complex.continuous_ofReal.continuousOn.mul continuousOn_const)).pow 2)
+          (fun t ht => pow_ne_zero 2 (hden_ne t ht k))).add ih
+    exact hcont Finset.univ
   have hF_quad : ∀ t ∈ Set.Icc (0 : ℝ) 1, ‖F t‖ ≤ Real.exp (-Z.re * t + R ^ 2 * t ^ 2 / 2) := by
     intro t ht
     have h := small_offset_log_quad_bound nc hr_hi ht.1 ht.2
@@ -17599,11 +17620,10 @@ theorem thm_small_normalized {m : ℕ} (nc : NormalizedCounterexample m)
     rwa [← hR_sq] at h
   have hΓ_norm : ‖Γ‖ ≤ R ^ 2 := by
     calc ‖Γ‖ ≤ ∑ k : Fin m, ‖v k ^ 2‖ := norm_sum_le _ _
-      _ = R2 := by simp_rw [norm_pow]
+      _ = R2 := by simp_rw [norm_pow]; rfl
       _ ≤ R ^ 2 := hR2_le
   have hΓ_re_ge : s * R ^ 2 - (4002 / 1000 : ℝ) * Z.re ≤ Γ.re := by
-    have h := small_offset_gamma_re_lower nc hr_hi
-    dsimp only at h
+    have h : R2 - (4002 / 1000 : ℝ) * Z.re ≤ Γ.re := small_offset_gamma_re_lower nc hr_hi
     rwa [hR2_eq] at h
   have hs_ge_999 : (999 / 1000 : ℝ) ≤ s := small_offset_s_lower nc hr_hi
   -- Bounds on `‖I‖`, `‖Z * I‖`, and `R * ‖I‖` from `nc.e7_integral_bound`
@@ -17622,8 +17642,11 @@ theorem thm_small_normalized {m : ℕ} (nc : NormalizedCounterexample m)
       nlinarith only [hexp_le, hs_rpow, h0]
     have hinv_nn : 0 ≤ ((m + 1 : ℕ) : ℝ)⁻¹ := inv_nonneg.mpr hm1_pos.le
     have hstep := mul_le_mul_of_nonneg_left hprod hinv_nn
-    rw [inv_mul_eq_div] at hstep
-    exact he7.trans hstep
+    have hstep' : ((m + 1 : ℕ) : ℝ)⁻¹ * Real.exp (1 - r - ((m + 1 : ℕ) : ℝ) * ‖nc.b‖ ^ 2 / 8) *
+        s ^ ((m : ℝ) / 2) ≤ (272 / 100 : ℝ) / ((m + 1 : ℕ) : ℝ) := by
+      rw [mul_assoc, ← div_eq_inv_mul]
+      rwa [← div_eq_inv_mul] at hstep
+    exact he7.trans hstep'
   have hZ_norm_le : ‖Z‖ ≤ (m : ℝ) * r := by
     calc ‖Z‖ ≤ ∑ k : Fin m, ‖v k‖ := norm_sum_le _ _
       _ ≤ ∑ _k : Fin m, r := Finset.sum_le_sum fun k _ => hv_le k
@@ -17666,7 +17689,7 @@ theorem thm_small_normalized {m : ℕ} (nc : NormalizedCounterexample m)
   have hexp_cub : ∀ x : ℝ, 0 ≤ x → x ^ 3 / 6 ≤ Real.exp x := fun x hx => by
     have hsum := Real.sum_le_exp_of_nonneg hx 4
     simp only [Finset.sum_range_succ, Finset.sum_range_zero, Nat.factorial, Nat.cast_one,
-      Nat.cast_ofNat, pow_zero, pow_one, div_one, zero_add] at hsum
+      pow_zero, pow_one, div_one, zero_add] at hsum
     have hsq : 0 ≤ x ^ 2 / 2 := by positivity
     linarith only [hsum, hx, hsq]
   -- Split into Case 3 (`R < 80`), Case 1 (`R ≥ 80, A ≥ 0.1 R²`), Case 2 (`R ≥ 80, A < 0.1 R²`)
@@ -17683,7 +17706,7 @@ theorem thm_small_normalized {m : ℕ} (nc : NormalizedCounterexample m)
       have hexp8050 : Real.exp (8050 : ℝ) < (10 : ℝ) ^ 3500 := by
         have h1 : Real.exp (8050 : ℝ) = (Real.exp (23 : ℝ)) ^ 350 := by
           rw [← Real.exp_nat_mul]; norm_num
-        have h2 : (10 : ℝ) ^ 3500 = ((10 : ℝ) ^ 10) ^ 350 := by norm_num
+        have h2 : (10 : ℝ) ^ 3500 = ((10 : ℝ) ^ 10) ^ 350 := by rw [← pow_mul]
         rw [h1, h2]
         exact pow_lt_pow_left₀ hexp23 (Real.exp_pos 23).le (by norm_num)
       rw [Real.lt_log_iff_exp_lt hm1_pos]
@@ -18253,16 +18276,17 @@ theorem no_normalized_counterexample {m : ℕ}
     (nc : NormalizedCounterexample m) : False := by
   have hm3400 : (10 : ℝ) ^ 3400 ≤ (m : ℝ) := by
     have hpow : (10 : ℝ) ^ 3400 + 1 ≤ (10 : ℝ) ^ 3500 := by
-      have h1 : (10 : ℝ) ^ 3400 * 2 ≤ (10 : ℝ) ^ 3400 * (10 : ℝ) ^ 100 :=
-        mul_le_mul_of_nonneg_left (by
-          have h2 : (2 : ℝ) ≤ 10 := by norm_num
-          exact h2.trans (le_self_pow₀ (by norm_num : (1 : ℝ) ≤ 10) (by norm_num))) (by positivity)
-      have h3 : (1 : ℝ) ≤ (10 : ℝ) ^ 3400 := one_le_pow₀ (by norm_num)
-      have h4 : (10 : ℝ) ^ 3400 * (10 : ℝ) ^ 100 = (10 : ℝ) ^ 3500 := by
-        rw [← pow_add]
-      linarith only [h1, h3, h4]
+      set A : ℝ := (10 : ℝ) ^ 3400
+      have hA1 : 1 ≤ A := one_le_pow₀ (by norm_num)
+      have h100 : (2 : ℝ) ≤ (10 : ℝ) ^ 100 :=
+        (by norm_num : (2 : ℝ) ≤ 10).trans (le_self_pow₀ (by norm_num : (1 : ℝ) ≤ 10) (by norm_num))
+      have hmul : A * 2 ≤ A * (10 : ℝ) ^ 100 :=
+        mul_le_mul_of_nonneg_left h100 (by linarith only [hA1])
+      have heq : A * (10 : ℝ) ^ 100 = (10 : ℝ) ^ 3500 := by dsimp [A]; rw [← pow_add]
+      rw [← heq]
+      linarith only [hA1, hmul]
     have hcast : ((m + 1 : ℕ) : ℝ) = (m : ℝ) + 1 := by push_cast; ring
-    linarith only [hpow, hm_ge, hcast]
+    exact le_of_add_le_add_right (hpow.trans (hm_ge.trans_eq hcast))
   by_cases h1 : ‖nc.z 0 - nc.b‖ ≤ (1 / 2000 : ℝ)
   · exact thm_small_normalized nc hm_ge h1
   · push Not at h1
@@ -18292,8 +18316,9 @@ theorem borcea_p1_asymptotic_mean_deviation {m : ℕ}
     have h1 : (2 : ℝ) ≤ (10 : ℝ) ^ 3500 :=
       le_trans (by norm_num : (2 : ℝ) ≤ 10)
         (le_self_pow₀ (by norm_num : (1 : ℝ) ≤ 10) (by norm_num))
-    norm_num at hm_ge
-    linarith only [h1, hm_ge]
+    have h2 : ((0 + 1 : ℕ) : ℝ) = 1 := by norm_num
+    rw [h2] at hm_ge
+    exact not_lt_of_ge (h1.trans hm_ge) (by norm_num : (1 : ℝ) < 2)
   obtain ⟨nc⟩ := exists_normalized_counterexample hm_pos P z hP_ne hP_fac i₀ hno
   exact no_normalized_counterexample hm_ge nc
 

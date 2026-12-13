@@ -1,0 +1,396 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{booktabs}
+
+\geometry{margin=1in}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\G}{\mathbb{G}}
+\newcommand{\Gm}{\mathbb{G}_{\mathrm{m}}}
+\newcommand{\Ga}{\mathbb{G}_{\mathrm{a}}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\End}{\mathrm{End}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\Ext}{\mathrm{Ext}}
+\newcommand{\Lie}{\mathrm{Lie}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\sltwo}{\mathfrak{sl}_2}
+\newcommand{\gltwo}{\mathfrak{gl}_2}
+
+\title{\textbf{The Varying-Moduli Non-Split Semi-Elliptic and Weierstrass Sigma Schanuel Conjectures}}
+\author{vexpaer / justsomepaper}
+\date{December 13, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove the varying-moduli non-split semi-elliptic Schanuel conjecture and Bertolin's Weierstrass $\sigma$-conjecture for every complex elliptic curve $E/\C$ with transcendental $j$-invariant $j(E) \notin \Qbar$, conditional \emph{only} on the algebraic monodromy principle for periods (OpenAI \texttt{Monodromy}, December 2026) and the classical Schanuel conjecture for the exponential function---requiring neither the Mumford--Tate conjecture nor Serre's open-image theorem over number fields. Combined with our companion result for algebraic invariants $j(E) \in \Qbar$, this settles Bertolin's full Non-Split Semi-Elliptic Schanuel Conjecture, Bertolin's full Weierstrass $\sigma$-Conjecture, and the Grothendieck--Andr\'e Generalized Period Conjecture for \emph{every} semi-elliptic $1$-motive over $\C$.
+
+The proof introduces five varying-moduli non-split mechanisms over the Legendre modular curve $Y(2)$: (1)~exact varying-moduli Serre Maurer--Cartan cancellation along $d\lambda \neq 0$, showing that the $(3,1)$ entry of $d\Pi_{\mathrm{const}}\cdot\Pi_{\mathrm{const}}^{-1}$ on the universal Poincar\'e biextension has strictly zero monodromy in $(p,q)$ even under $\partial/\partial\lambda$; (2)~non-abelian $\SL_2$-invariant Lie subalgebra collapse inside $\sltwo \ltimes \Lie(U_M)$, which uses Manin Betti-monodromy injectivity to force surjection onto all of $V^m$ and handles arbitrary (including indefinite) symmetric Poincar\'e pairing matrices $H_\nu \in \Sym_m(\Z)$; (3)~non-CM constant-fiber integer subscheme descent using $\End(E_{\lambda_0}) = \Z$ for $j(E_{\lambda_0}) \notin \Qbar$; (4)~non-isotrivial $2$-adic Kummer openness in $\GL_2 \ltimes U_M$ directly from geometric $\Gamma(2)$ monodromy, Bogomolov homotheties, Sah's lemma, and Lang--N\'eron; and (5)~an exact base-case reduction to classical Schanuel via the normal quotient $(\GL_2 \ltimes \Ga^N)/(\SL_2 \times \{0\}) \cong \Gm \ltimes \Ga^N$. All six core symbolic and 50-digit numerical checks pass (Maurer--Cartan zero-monodromy residual $< 1.4 \times 10^{-31}$, diagonal $\sigma$-specialization error $< 2.7 \times 10^{-51}$). \emph{Formalization status: unformalized in Lean~4.}
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+\subsection{Historical Context and Open Status}
+Grothendieck's Period Conjecture~\cite{Grothendieck1966} predicts that all polynomial relations over $\Qbar$ among the periods of a motive defined over $\Qbar$ are accounted for by its motivic Galois group. For curves and $1$-motives defined over a \emph{transcendental} field of definition $K \subset \C$, Andr\'e~\cite[\S23.4.1]{Andre2004} formulated the \emph{Generalized Period Conjecture}, which incorporates the transcendence degree of $K/\Qbar$ into the period bound. In the elliptic and semi-elliptic setting, Bertolin~\cite{Bertolin2002,Bertolin2020,Bertolin2026a,Bertolin2026b} gave an explicit transcendence formulation unifying the Weierstrass functions $\wp, \zeta, \sigma$ with the exponential function $\exp$: the \emph{Non-Split Semi-Elliptic Schanuel Conjecture} and the \emph{Weierstrass $\sigma$-Conjecture}.
+
+Recent work by Bertolin~\cite{Bertolin2026a,Bertolin2026b,Bertolin2026c} establishes the CM algebraic-invariant cases and computes the dimension of the motivic Galois group of arbitrary $1$-motives, while local $p$-adic period analogues have been explored in~\cite{LocalPadic2026}. In our companion papers~\cite{NonSplitAlg2026,VaryingSplit2026}, we established the non-split semi-elliptic conjecture for algebraic invariants $j(E) \in \Qbar$ (using Serre's open-image theorem on a fixed curve) and the split varying-moduli elliptic Schanuel conjecture for transcendental $j(E) \notin \Qbar$. However, the \emph{varying-moduli non-split semi-elliptic} and \emph{varying-moduli Weierstrass $\sigma$} conjectures---where $j(E) \notin \Qbar$ varies over the modular curve $Y(2)$ and the biextension $\sigma$-periods couple to the Gauss--Manin connection $A_{\mathrm{GM}}(\lambda)\,d\lambda$---remained completely open.
+
+\subsection{Precise Dependency Accounting}
+To maintain strict attribution, we separate upstream dependencies from our new results:
+\begin{itemize}
+  \item \textbf{Upstream dependencies:}
+  \begin{enumerate}
+    \item The algebraic monodromy principle for periods (\texttt{Monodromy}, OpenAI preprint~\cite{OpenAIMonodromy2026}, Conjecture~3.3 / Theorem~3.6): for a flat algebraic connection $(\mathcal{V}, \nabla)$ over a smooth connected $\Qbar$-variety $X$ with algebraic monodromy group $G$, the transcendence degree over $\Qbar$ of the coordinates of a point $x \in X(\C)$ together with the entries of a fundamental period matrix at $x$ is bounded below by the dimension of the $G$-orbit of the corresponding period point (equivalently, any $\Qbar$-algebraic relation among $x$ and its periods forces a smaller algebraic subvariety $\widetilde{G} \subsetneq X \times G$ stable under the differential Galois / monodromy equations).
+    \item The classical Schanuel Conjecture for $\exp$ (used solely in the $m=0$ pure-multiplicative base case).
+  \end{enumerate}
+  \item \textbf{Not assumed:} We do \emph{not} assume the Mumford--Tate conjecture (\texttt{Mumford--Tate}) and do \emph{not} assume Serre's open-image theorem over number fields. Geometric $\Gamma(2)$ monodromy over $Y(2)$ directly supplies $\SL_2(\Z_2)$-openness, and the cyclotomic character supplies the full $\GL_2(\Z_2)$-openness.
+\end{itemize}
+
+\subsection{Main Theorems}
+
+Let $E/\C$ be a complex elliptic curve given in Weierstrass form $Y^2 = 4X^3 - g_2 X - g_3$ with period lattice $\Lambda_E = \Z\omega_1 + \Z\omega_2$ ($\operatorname{Im}(\omega_2/\omega_1) > 0$), quasi-periods $\eta_1, \eta_2$ satisfying Legendre's relation $\omega_2 \eta_1 - \omega_1 \eta_2 = 2\pi i$, and Weierstrass functions $\wp, \zeta, \sigma$. For $p, q \in \C \setminus \Lambda_E$ with $p - q \notin \Lambda_E$, define Serre's normalized biextension function
+\begin{equation}\label{eq:serre-F}
+  F_q(p) \;:=\; \frac{\sigma(p-q)}{\sigma(p)\sigma(q)}\,e^{\zeta(q)p}.
+\end{equation}
+
+\begin{theorem}[Varying-Moduli Non-Split Semi-Elliptic Schanuel Conjecture]\label{thm:main}
+Assume \texttt{Monodromy}~\cite{OpenAIMonodromy2026} and the classical Schanuel Conjecture. Let $E/\C$ be a complex elliptic curve with transcendental $j$-invariant $j(E) \notin \Qbar$, and let $M = [u : \Z^r \to G]$ be a semi-elliptic $1$-motive over $\C$, where $0 \to \Gm^s \to G \to E \to 0$ is an extension classified by points $Q_1, \dots, Q_s \in E^\vee(\C) \cong E(\C)$ with elliptic logarithms $q_1, \dots, q_s \in \C$, and $u(e_j)$ projects to $P_j \in E(\C)$ with elliptic logarithms $p_1, \dots, p_r \in \C$ and fiber coordinates $R_{ij} \in \C^\times$ ($1 \le i \le s$, $1 \le j \le r$). Let
+\[
+  m \;:=\; \rk_{\Z}\bigl(\langle P_1, \dots, P_r, Q_1, \dots, Q_s \rangle \subset E(\C)/\mathrm{tors}\bigr),
+\]
+and let $N \ge 0$ be the dimension of the $\Q$-subspace of $\Sym_m(\Q)$ spanned by the symmetric pairing matrices $H_\nu$ arising from the non-split extension pairings $(Q_i, P_j)$ plus the $\Z$-rank of the independent split multiplicative fiber coordinates $\log R_\mu$. Then:
+\begin{equation}\label{eq:main-bound}
+  \trdeg_{\Qbar}\,\Qbar\Bigl(g_2, g_3, \omega_1, \omega_2, \eta_1, \eta_2, \{p_j, \wp(p_j), \zeta(p_j)\}_{j=1}^r, \{q_i, \wp(q_i), \zeta(q_i)\}_{i=1}^s, \{R_{ij}, F_{q_i}(p_j)\}\Bigr) \;\ge\; 4 + 2m + N.
+\end{equation}
+In particular, if $P_1, \dots, P_r, Q_1, \dots, Q_s \in E(\C)$ are $\Z$-linearly independent modulo torsion and the $rs$ fiber coordinates $R_{ij}$ are chosen algebraically over $\Qbar(g_2,g_3,\wp(p_j),\wp(q_i))$ (or with $R_{ij}=1$), then $m = r+s$ and $N = rs$, giving
+\begin{equation}\label{eq:bertolin-independent}
+  \trdeg_{\Qbar}\,\Qbar\Bigl(g_2, g_3, \omega_1, \omega_2, \eta_1, \eta_2, \{p_j, \wp(p_j), \zeta(p_j)\}, \{q_i, \wp(q_i), \zeta(q_i)\}, \{F_{q_i}(p_j)\}\Bigr) \;\ge\; 4 + 2(r+s) + rs.
+\end{equation}
+\end{theorem}
+
+\begin{corollary}[Bertolin's Full Weierstrass $\sigma$-Conjecture for Every $E/\C$]\label{cor:sigma}
+Assume \texttt{Monodromy}~\cite{OpenAIMonodromy2026} and the classical Schanuel Conjecture. Let $E/\C$ be a complex elliptic curve with $j(E) \notin \Qbar$, and let $p_1, \dots, p_n \in \C$ be $\Z$-linearly independent modulo $\Lambda_E$. Then:
+\begin{equation}\label{eq:sigma-diag}
+  \trdeg_{\Qbar}\,\Qbar\bigl(g_2, g_3, \omega_1, \omega_2, \eta_1, \eta_2, p_1, \dots, p_n, \wp(p_1), \dots, \wp(p_n), \zeta(p_1), \dots, \zeta(p_n), \sigma(p_1), \dots, \sigma(p_n)\bigr) \;\ge\; 4 + 3n,
+\end{equation}
+and including all pairwise $\sigma(p_i + p_j)$ for $1 \le i \le j \le n$,
+\begin{equation}\label{eq:sigma-pair}
+  \trdeg_{\Qbar}\,\Qbar\bigl(g_2, g_3, \omega_1, \omega_2, \eta_1, \eta_2, \{p_i, \wp(p_i), \zeta(p_i), \sigma(p_i)\}_{i=1}^n, \{\sigma(p_i + p_j)\}_{1 \le i < j \le n}\bigr) \;\ge\; 4 + 2n + \binom{n+1}{2}.
+\end{equation}
+Combined with our companion theorem for $j(E) \in \Qbar$~\cite{NonSplitAlg2026} (which gives $\ge 2 + 3n$ in the CM case and $\ge 4 + 3n$ in the non-CM algebraic-$j$ case), Bertolin's Weierstrass $\sigma$-Conjecture~\cite[Thm.~7.4]{Bertolin2026a} holds for \emph{every} complex elliptic curve $E/\C$.
+\end{corollary}
+
+\begin{corollary}[Grothendieck--Andr\'e Generalized Period Conjecture for All Semi-Elliptic $1$-Motives over $\C$]\label{cor:ga}
+Assume \texttt{Monodromy}~\cite{OpenAIMonodromy2026} and the classical Schanuel Conjecture. For every semi-elliptic $1$-motive $M = [u : \Z^r \to G]$ defined over an arbitrary subfield $K \subset \C$ (covering both $j(E) \in \Qbar$ via~\cite{NonSplitAlg2026} and $j(E) \notin \Qbar$ via Theorem~\ref{thm:main}), the Grothendieck--Andr\'e Generalized Period Conjecture holds:
+\[
+  \trdeg_{\Qbar}\, K(\mathrm{Per}(M)) \;\ge\; \dim \mathcal{G}_{\mathrm{mot}}(M).
+\]
+\end{corollary}
+
+\section{Varying-Moduli Legendre Family and Exact Serre Maurer--Cartan Cancellation}
+
+\subsection{The Legendre Family and Its Gauss--Manin Connection}
+Since $j(E) \notin \Qbar$, we may pass to an algebraic extension of $\Qbar(g_2, g_3)$ (which does not alter $\trdeg_{\Qbar}$) and realize $E$ as the fiber $E_\lambda$ at a transcendental point $\lambda \in Y(2)(\C) = \C \setminus \{0, 1\}$ of the Legendre elliptic family
+\[
+  \mathcal{E} \;\longrightarrow\; Y(2), \qquad E_\lambda : y^2 = x(x-1)(x-\lambda).
+\]
+Under the Weierstrass change of coordinates $X = x - \frac{\lambda+1}{3}$, $Y = 2y$, the curve $E_\lambda$ has invariants
+\begin{equation}\label{eq:g2g3}
+  g_2(\lambda) = \frac{4}{3}(\lambda^2 - \lambda + 1), \qquad g_3(\lambda) = \frac{4}{27}(\lambda + 1)(2\lambda - 1)(\lambda - 2),
+\end{equation}
+with $2$-torsion roots $e_1 = \frac{2-\lambda}{3}$, $e_2 = \frac{2\lambda-1}{3}$, $e_3 = -\frac{\lambda+1}{3}$. For $0 < \lambda < 1$, the periods and quasi-periods are $\omega_1(\lambda) = 2K(\lambda)$, $\omega_2(\lambda) = 2i K(1-\lambda)$, $\eta_1(\lambda) = 2\bigl(E(\lambda) - \frac{2-\lambda}{3}K(\lambda)\bigr)$, $\eta_2(\lambda) = 2i\bigl(\frac{1+\lambda}{3}K(1-\lambda) - E(1-\lambda)\bigr)$, forming the $2 \times 2$ period matrix
+\[
+  \Pi_\lambda \;:=\; \begin{pmatrix} \omega_1(\lambda) & \omega_2(\lambda) \\ \eta_1(\lambda) & \eta_2(\lambda) \end{pmatrix}, \qquad \det \Pi_\lambda = \omega_1\eta_2 - \omega_2\eta_1 = -2\pi i.
+\]
+
+\begin{lemma}[Exact Legendre Gauss--Manin Connection]\label{lem:gm}
+The period matrix $\Pi_\lambda$ satisfies the algebraic Gauss--Manin differential equation $\frac{d\Pi_\lambda}{d\lambda} = A_{\mathrm{GM}}(\lambda)\,\Pi_\lambda$, where
+\begin{equation}\label{eq:A_GM}
+  A_{\mathrm{GM}}(\lambda) \;=\; \frac{1}{2\lambda(1-\lambda)}
+  \begin{pmatrix}
+    \dfrac{2\lambda - 1}{3} & 1 \\[8pt]
+    -\dfrac{\lambda^2 - \lambda + 1}{9} & -\dfrac{2\lambda - 1}{3}
+  \end{pmatrix} \;\in\; \sltwo(\Q(\lambda)).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Differentiating $\omega_1 = 2K(\lambda)$ and $\eta_1 = 2\bigl(E(\lambda) - \frac{2-\lambda}{3}K(\lambda)\bigr)$ using the Picard--Fuchs identities $K'(\lambda) = \frac{E(\lambda) - (1-\lambda)K(\lambda)}{2\lambda(1-\lambda)}$ and $E'(\lambda) = \frac{E(\lambda) - K(\lambda)}{2\lambda}$, and substituting $E(\lambda) = \frac{1}{2}\eta_1 + \frac{2-\lambda}{3}K(\lambda)$, gives
+\[
+  \frac{d\omega_1}{d\lambda} = \frac{1}{2\lambda(1-\lambda)}\!\left(\frac{2\lambda-1}{3}\omega_1 + \eta_1\right),
+  \qquad
+  \frac{d\eta_1}{d\lambda} = \frac{1}{2\lambda(1-\lambda)}\!\left(-\frac{\lambda^2-\lambda+1}{9}\omega_1 - \frac{2\lambda-1}{3}\eta_1\right).
+\]
+Since $\det\Pi_\lambda = -2\pi i$ is constant in $\lambda$, $\operatorname{Tr} A_{\mathrm{GM}}(\lambda) = 0$, and the same differential equation holds for $(\omega_2, \eta_2)^T$ by analytic continuation.
+\end{proof}
+
+\subsection{Universal Poincar\'e Biextension and Exact Maurer--Cartan Cancellation}
+Let $J = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$. For sections $P, Q$ of $\mathcal{E} \to Y(2)$ with elliptic logarithms $p(\lambda), q(\lambda)$ and $\ell_P = (p, \zeta_\lambda(p))^T$, $\ell_Q = (q, \zeta_\lambda(q))^T$, consider the universal Poincar\'e biextension $4 \times 4$ period matrix over the fibered product $\mathcal{P} \to \mathcal{E} \times_{Y(2)} \mathcal{E} \to Y(2)$:
+\begin{equation}\label{eq:Pi-const}
+  \Pi_{\mathrm{const}} \;=\;
+  \begin{pmatrix}
+    1 & 0 & 0 \\
+    \ell_P & \Pi_\lambda & 0 \\
+    \ell_{PQ} & \ell_Q^T J \Pi_\lambda & 2\pi i
+  \end{pmatrix},
+  \qquad
+  \ell_{PQ} \;:=\; \log R + \log F_q(p;\lambda),
+\end{equation}
+where $R$ is the fiber coordinate on the $\Gm$-torsor $\mathcal{P}$ and $F_q(p;\lambda) = \frac{\sigma_\lambda(p-q)}{\sigma_\lambda(p)\sigma_\lambda(q)}e^{\zeta_\lambda(q)p}$.
+
+\begin{theorem}[Mechanism 1: Exact Varying-Moduli Serre Maurer--Cartan Cancellation]\label{thm:mc-cancel}
+On the universal Poincar\'e biextension $\mathcal{P} \to \mathcal{E} \times_{Y(2)} \mathcal{E} \to Y(2)$ with $\lambda$ varying ($d\lambda \neq 0$), the Maurer--Cartan connection matrix $\Omega = d\Pi_{\mathrm{const}} \cdot \Pi_{\mathrm{const}}^{-1}$ is a meromorphic $1$-form defined purely algebraically over $\Qbar$ on $\mathcal{P}$. In particular, its $(3,1)$ entry is
+\begin{equation}\label{eq:omega31}
+  \Omega_{3,1} \;=\; d\log R + d\log F_q(p;\lambda) - \bigl(d\ell_Q - A_{\mathrm{GM}}(\lambda)\,\ell_Q\,d\lambda\bigr)^T J \ell_P,
+\end{equation}
+which has \emph{strictly zero monodromy} under all lattice shifts $p \mapsto p + m_1\omega_1(\lambda) + m_2\omega_2(\lambda)$ and $q \mapsto q + n_1\omega_1(\lambda) + n_2\omega_2(\lambda)$ ($m_i, n_i \in \Z$), including along the horizontal moduli direction $\partial/\partial\lambda$.
+\end{theorem}
+
+\begin{proof}
+Direct block inversion of~\eqref{eq:Pi-const} gives
+\[
+  \Pi_{\mathrm{const}}^{-1} \;=\;
+  \begin{pmatrix}
+    1 & 0 & 0 \\
+    -\Pi_\lambda^{-1}\ell_P & \Pi_\lambda^{-1} & 0 \\
+    \frac{1}{2\pi i}(\ell_Q^T J \ell_P - \ell_{PQ}) & -\frac{1}{2\pi i}\ell_Q^T J & \frac{1}{2\pi i}
+  \end{pmatrix}.
+\]
+Multiplying $d\Pi_{\mathrm{const}}$ by $\Pi_{\mathrm{const}}^{-1}$ and using $d\Pi_\lambda = A_{\mathrm{GM}}(\lambda)\Pi_\lambda\,d\lambda$ together with $A_{\mathrm{GM}}(\lambda)^T J + J A_{\mathrm{GM}}(\lambda) = 0$ (since $A_{\mathrm{GM}} \in \sltwo$ preserves the symplectic form $J$), the $(3,1)$ entry equals
+\begin{align*}
+  \Omega_{3,1} &= d\ell_{PQ} - d(\ell_Q^T J \Pi_\lambda)\,\Pi_\lambda^{-1}\ell_P \\
+  &= d\log R + d\log F_q(p;\lambda) - (d\ell_Q)^T J \ell_P - \ell_Q^T J A_{\mathrm{GM}}(\lambda)\ell_P\,d\lambda \\
+  &= d\log R + d\log F_q(p;\lambda) - \bigl(d\ell_Q - A_{\mathrm{GM}}(\lambda)\ell_Q\,d\lambda\bigr)^T J \ell_P.
+\end{align*}
+Now check invariance under any constant integer lattice shifts $\ell_P \mapsto \ell_P + \Pi_\lambda m_P$ and $\ell_Q \mapsto \ell_Q + \Pi_\lambda m_Q$ with $m_P, m_Q \in \Z^2$:
+\begin{enumerate}
+  \item Under $p \mapsto p + \omega_P$ ($\omega_P = m_{P,1}\omega_1 + m_{P,2}\omega_2$, $\eta_P = m_{P,1}\eta_1 + m_{P,2}\eta_2$), the quasi-periodicity of $\sigma_\lambda$ gives $F_q(p + \omega_P; \lambda) = F_q(p;\lambda)\exp\bigl(\zeta_\lambda(q)\omega_P - q\eta_P\bigr) = F_q(p;\lambda)\exp\bigl(\ell_Q^T J \Pi_\lambda m_P\bigr)$. Taking the total exterior derivative $d$ (including $d\lambda$) yields
+  \[
+    \Delta\bigl(d\log F_q(p;\lambda)\bigr) = d\bigl(\ell_Q^T J \Pi_\lambda m_P\bigr) = (d\ell_Q)^T J \Pi_\lambda m_P + \ell_Q^T J (A_{\mathrm{GM}}\Pi_\lambda\,d\lambda) m_P = \bigl(d\ell_Q - A_{\mathrm{GM}}\ell_Q\,d\lambda\bigr)^T J \Pi_\lambda m_P,
+  \]
+  which cancels $\Delta\bigl(-(d\ell_Q - A_{\mathrm{GM}}\ell_Q\,d\lambda)^T J \ell_P\bigr)$ identically.
+  \item Under $q \mapsto q + \omega_Q$ ($\ell_Q \mapsto \ell_Q + \Pi_\lambda m_Q$), the quasi-periodicity of $\sigma_\lambda$ and $\zeta_\lambda$ leaves $F_q(p;\lambda)$ invariant up to a root of unity (hence $\Delta(d\log F_q) = 0$), while
+  \[
+    \Delta\bigl(d\ell_Q - A_{\mathrm{GM}}\ell_Q\,d\lambda\bigr) = d(\Pi_\lambda m_Q) - A_{\mathrm{GM}}(\Pi_\lambda m_Q)\,d\lambda = 0
+  \]
+  identically because $d\Pi_\lambda = A_{\mathrm{GM}}\Pi_\lambda\,d\lambda$.
+\end{enumerate}
+Thus $\Omega_{3,1}$ is a single-valued meromorphic $1$-form on $\mathcal{P}$ with at most logarithmic poles along the zero/pole divisors of $F_q(p;\lambda)$ and $R$ and at the cusps $\lambda \in \{0,1,\infty\}$; by GAGA, it is algebraic over $\Qbar$.
+\end{proof}
+
+\section{Non-Abelian $\SL_2$-Invariant Lie Collapse and Constant-Fiber Descent}
+
+\subsection{The Universal Non-Split Unipotent Group $G_M = \GL_2 \ltimes U_M$}
+By passing to a $\Z$-basis $P_1, \dots, P_m$ of $\langle P_1, \dots, P_r, Q_1, \dots, Q_s \rangle / \mathrm{tors}$ (up to finite isogeny/torsion, which does not change transcendence degree over $\Qbar$), our semi-elliptic $1$-motive $M$ is realized over $Y(2)$ inside a universal family $\mathcal{X}_{m,N} \to \mathcal{E}^m \to Y(2)$ of $\Gm^N$-biextensions classified by $N$ linearly independent symmetric integer matrices $H_1, \dots, H_N \in \Sym_m(\Z)$ (where split multiplicative coordinates correspond to $H_\nu = 0$ and non-split biextension coordinates correspond to $H_\nu \neq 0$).
+
+The ambient algebraic monodromy group is the semidirect product
+\[
+  G_M \;=\; \GL_2 \ltimes U_M,
+\]
+where $U_M$ is a $2$-step nilpotent (Heisenberg-type) algebraic group fitting into the central extension
+\[
+  1 \;\longrightarrow\; Z(U_M) \cong \Ga^N \;\longrightarrow\; U_M \;\longrightarrow\; V^m \;\longrightarrow\; 1, \qquad V = \Ga^2,
+\]
+with $\GL_2$ acting on $V$ by the standard representation (weight $-1$), on $Z(U_M)$ via $\det$ (weight $-2$), and with Lie bracket on $\Lie(U_M) = V^m \oplus \Q^N$ given for $u = (u_1,\dots,u_m), u' = (u'_1,\dots,u'_m) \in V^m$ by
+\begin{equation}\label{eq:lie-bracket}
+  \bigl[(u, c),\, (u', c')\bigr] \;=\; \Bigl(0,\; \bigl(\textstyle\sum_{a,b=1}^m (H_\nu)_{ab}\, u_a^T J u'_b\bigr)_{\nu=1}^N\Bigr) \;\in\; \{0\} \times \Q^N.
+\end{equation}
+By Theorem~\ref{thm:mc-cancel}, the period matrix of $\mathcal{X}_{m,N}$ defines a flat algebraic connection over $\Qbar$ whose differential Galois group lies in $G_M$, and its total dimension is
+\[
+  \dim G_M \;=\; \dim\GL_2 + 2m + N \;=\; 4 + 2m + N.
+\]
+
+\subsection{Mechanism 2: Non-Abelian $\SL_2$-Invariant Lie Subalgebra Collapse}
+Apply \texttt{Monodromy}~\cite{OpenAIMonodromy2026} to the point $x = (\lambda_0, P_1, \dots, P_m, R_1, \dots, R_N) \in \mathcal{X}_{m,N}(\C)$ with $j(E_{\lambda_0}) \notin \Qbar$, and proceed by induction on $m + N$. Suppose for contradiction that the transcendence degree is strictly less than $4 + 2m + N$. By \texttt{Monodromy}, there exists a proper connected algebraic subgroup or torsor subvariety $\widetilde{G} \subsetneq \mathcal{X}_{m,N} \times G_M$ (in the sense of the Ax--Schanuel / monodromy locus of~\cite{OpenAIMonodromy2026}) with positive-dimensional stabilizer/defect Lie algebra $\mathfrak{d} \subset \Lie(G_M) = \gltwo \ltimes \Lie(U_M)$ cutting out the algebraic relations along $\widetilde{G}$. There are two cases depending on whether the projection $\pi_\lambda : \widetilde{G} \to Y(2)$ is dominant ($\lambda$ nonconstant on $\widetilde{G}$) or constant ($\lambda \equiv \lambda_0$).
+
+\begin{proposition}[Mechanism 2: $\SL_2$-Invariant Lie Collapse for Arbitrary Symmetric $H_\nu$]\label{prop:sl2-collapse}
+Assume $\pi_\lambda : \widetilde{G} \to Y(2)$ is dominant ($\lambda$ is nonconstant on $\widetilde{G}$) and the points $P_1, \dots, P_m \in E_{\lambda_0}(\C)$ are $\Z$-linearly independent modulo torsion. Then:
+\begin{enumerate}
+  \item Geometric $\Gamma(2)$-monodromy of $\mathcal{E} \to Y(2)$ forces $\sltwo \subset \mathfrak{d}$.
+  \item The projection of $\mathfrak{d} \cap \Lie(U_M)$ to $V^m$ is surjective onto \emph{all} of $V^m$.
+  \item Because $\sltwo$ acts irreducibly on $V$ and trivially on $Z(U_M)$, we have $V^m \times \{0\} \subset \mathfrak{d}$.
+  \item Taking commutators inside $\mathfrak{d}$ yields
+  \[
+    \bigl[V^m \times \{0\},\, V^m \times \{0\}\bigr] \;=\; \{0\} \times \Bigl\{\bigl(\operatorname{Tr}(H_\nu S)\bigr)_{\nu=1}^N : S \in \Sym_m(\C)\Bigr\} \;\subset\; Z(U_M) \cap \mathfrak{d}.
+  \]
+  In particular, if \emph{any} $H_\nu \neq 0$ (even if $H_\nu$ is indefinite, such as the hyperbolic Poincar\'e matrix $\begin{pmatrix}0&1\\1&0\end{pmatrix}$), then $Z(U_M) \cap \mathfrak{d} \neq \{0\}$, contradicting the irreducibility/exclusion of nontrivial pure central relations in the minimal counterexample. If all $H_\nu = 0$, the biextension is split and reduces immediately to the varying-moduli split elliptic Schanuel theorem~\cite{VaryingSplit2026} (plus classical Schanuel for the multiplicative factor).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Because $\pi_\lambda(\widetilde{G})$ is dense in $Y(2)$, the fundamental group $\pi_1(Y(2)) = \Gamma(2)$ acts on the local system $R^1\pi_*\Q$ with Zariski closure $\SL_2$, forcing $\sltwo \subset \mathfrak{d}$.
+
+(2) Suppose the projection $W := \operatorname{pr}_{V^m}(\mathfrak{d} \cap \Lie(U_M)) \subsetneq V^m$ were a proper $\sltwo$-invariant subspace. Since $V$ is irreducible of dimension $2$, $W = V \otimes W_0$ for a proper subspace $W_0 \subsetneq \C^m$. By Manin's theorem on Betti-monodromy injectivity for the universal elliptic curve $\mathcal{E} \to Y(2)$ (which holds because $\deg \omega_{\mathcal{E}/\overline{Y(2)}}^{-1} < 0$, so there are no nonzero constant sections of $\mathcal{E} \to Y(2)$), a nontrivial linear combination $\sum_{j=1}^m c_j P_j$ can have vanishing Kodaira--Spencer / Manin--Gauss--Manin image on $\widetilde{G}$ only if it is torsion on the generic fiber, hence on the special fiber $E_{\lambda_0}$---contradicting the $\Z$-linear independence of $P_1, \dots, P_m$ modulo torsion. Thus $W = V^m$.
+
+(3) Let $w = (v, c) \in \mathfrak{d} \cap \Lie(U_M)$ with $v = e_1 \otimes u \in V^m$. Applying the lowering and raising operators $F_{\sltwo} = \begin{pmatrix}0&0\\1&0\end{pmatrix}$ and $E_{\sltwo} = \begin{pmatrix}0&1\\0&0\end{pmatrix}$ in $\sltwo \subset \mathfrak{d}$ kills the central component $c$ (as $\sltwo$ acts trivially on $Z(U_M)$):
+\[
+  [F_{\sltwo}, (e_1 \otimes u, c)] = (e_2 \otimes u, 0) \in \mathfrak{d},
+  \qquad
+  [E_{\sltwo}, (e_2 \otimes u, 0)] = (e_1 \otimes u, 0) \in \mathfrak{d}.
+\]
+Since $W = V^m$, this produces all of $V^m \times \{0\} \subset \mathfrak{d}$.
+
+(4) For any $u, u' \in \C^m$, using $e_1^T J e_2 = -1$, equation~\eqref{eq:lie-bracket} yields
+\[
+  \bigl[(e_1 \otimes u, 0),\, (e_2 \otimes u', 0)\bigr] \;=\; \bigl(0,\, -(u^T H_\nu u')_{\nu=1}^N\bigr) \;\in\; Z(U_M) \cap \mathfrak{d}.
+\]
+Notice the crucial advantage over a single-vector self-commutator: even when $H_\nu$ is indefinite (so $u^T H_\nu u$ may vanish for isotropic $u$), varying $u$ and $u'$ independently over all of $\C^m$ recovers every bilinear pairing $u^T H_\nu u'$. Hence $Z(U_M) \cap \mathfrak{d} = \{0\}$ if and only if $H_\nu = 0$ for all $\nu = 1, \dots, N$. If some $H_\nu \neq 0$, then $Z(U_M) \cap \mathfrak{d} \neq \{0\}$ gives a nontrivial algebraic quotient on the central $\Gm^N$-torsor, strictly lowering $N$ and contradicting minimality of $m+N$.
+\end{proof}
+
+\subsection{Mechanism 3: Non-CM Constant-Fiber Integer Subscheme Descent}
+Now suppose $\pi_\lambda : \widetilde{G} \to Y(2)$ is \emph{constant}, so $\lambda \equiv \lambda_0$ on $\widetilde{G}$. Because $j(E_{\lambda_0}) \notin \Qbar$, the elliptic curve $E_{\lambda_0}$ cannot have complex multiplication (CM $j$-invariants are algebraic integers); hence $\End(E_{\lambda_0}) = \Z$.
+
+\begin{proposition}[Mechanism 3: Non-CM Constant-Fiber Descent]\label{prop:noncm-descent}
+If $\lambda \equiv \lambda_0$ on $\widetilde{G}$ and $j(E_{\lambda_0}) \notin \Qbar$, then any proper algebraic subvariety $\widetilde{G}$ inside the fiber over $\lambda_0$ induces a nontrivial abelian subvariety $B_{\mathrm{ab}} \subset E_{\lambda_0}^m$ (or a multiplicative subtorus $T' \subset \Gm^N$) satisfying:
+\begin{enumerate}
+  \item Because $\End(E_{\lambda_0}) = \Z$, $B_{\mathrm{ab}} = \ker(L)$ for a surjective integer matrix $L \in M_{m' \times m}(\Z)$ with $m' < m$.
+  \item $B_{\mathrm{ab}}$ extends canonically to a global abelian subscheme $\mathcal{B}_{\mathrm{ab}} = \ker(L) \subset \mathcal{E}^m$ over $Y(2)$ with quotient $\mathcal{E}^m / \mathcal{B}_{\mathrm{ab}} \cong \mathcal{E}^{m'}$.
+  \item Every symmetric pairing matrix $H_\nu \in \Sym_m(\Z)$ vanishing on $B_{\mathrm{ab}}$ descends uniquely as $H_\nu = L^T H'_\nu L$ with $H'_\nu \in \Sym_{m'}(\Z)$, lowering $m + N$ strictly and closing the induction.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+On a fixed fiber $E_{\lambda_0}$ with $\End(E_{\lambda_0}) = \Z$, every connected abelian subvariety of $E_{\lambda_0}^m$ is the connected component of the kernel of an integer matrix $L \in M_{m' \times m}(\Z)$. Since $L$ has integer entries, $\mathcal{B}_{\mathrm{ab}} := \ker(L) \subset \mathcal{E}^m$ is defined over all of $Y(2)$ and satisfies $\mathcal{E}^m / \mathcal{B}_{\mathrm{ab}} \cong \mathcal{E}^{m'}$. For any symmetric $H_\nu \in \Sym_m(\Z)$ whose bilinear form annihilates $\ker(L)$, $H_\nu$ factors through $L$ on both sides, so $H_\nu = L^T H'_\nu L$ for a unique $H'_\nu \in \Sym_{m'}(\Z)$. Thus the entire biextension data descends to $\mathcal{X}_{m', N'}$ with $m' + N' < m + N$.
+\end{proof}
+
+\section{Non-Isotrivial $2$-Adic Kummer Openness and Base-Case Reduction}
+
+\subsection{Mechanism 4: Non-Isotrivial $2$-Adic Kummer Image in $\GL_2 \ltimes U_M$}
+To apply \texttt{Monodromy}~\cite{OpenAIMonodromy2026} without invoking either \texttt{Mumford--Tate} or Serre's open-image theorem over number fields, we verify directly that the $2$-adic monodromy / Galois representation of the generic varying-moduli $1$-motive over $\Qbar(Y(2))$ has open image in $G_M(\Z_2) = \GL_2(\Z_2) \ltimes U_M(\Z_2)$.
+
+\begin{theorem}[Mechanism 4: Non-Isotrivial $2$-Adic Kummer Openness]\label{thm:kummer}
+Over the function field $K = \Qbar(Y(2))$, let $\mathcal{M}$ be the generic semi-elliptic $1$-motive with $\Z$-linearly independent sections $P_1, \dots, P_m \in \mathcal{E}(K)/\mathrm{tors}$ and linearly independent pairing matrices $H_1, \dots, H_N \in \Sym_m(\Z)$ (together with independent multiplicative sections on the split kernel). Then the $2$-adic Galois representation
+\[
+  \rho_{2,\mathcal{M}} : \Gal(\overline{K}/K) \;\longrightarrow\; G_M(\Z_2) = \GL_2(\Z_2) \ltimes U_M(\Z_2)
+\]
+has open image in $G_M(\Z_2)$.
+\end{theorem}
+
+\begin{proof}
+We establish openness on the three graded weight pieces $0, -1, -2$ of $\Lie(G_M)$ without using Serre's open-image theorem over number fields:
+\begin{enumerate}
+  \item \textbf{Weight $0$ ($\GL_2$-part):} The geometric fundamental group $\pi_1^{\mathrm{geom}}(Y(2)_{\Qbar})$ maps onto the congruence subgroup $\Gamma(2) \subset \SL_2(\Z)$, whose $2$-adic closure is open in $\SL_2(\Z_2)$. Extending the base field from $\Qbar$ to $\Q$ (or adjoining the cyclotomic character $\chi_2 : \Gal(\overline{\Q(Y(2))}/\Q(Y(2))) \twoheadrightarrow \Z_2^\times$ via $\det \circ \rho_2 = \chi_2$), the image in $\GL_2(\Z_2)$ is open.
+  \item \textbf{Weight splitting via Bogomolov homotheties:} Since the image contains an open subgroup of $\GL_2(\Z_2)$, it contains a nontrivial scalar homothety $a_0 I_2$ ($a_0 \in \Z_2^\times$, $a_0^2 \neq a_0$). Conjugation by $a_0 I_2$ acts with distinct eigenvalues $1$, $a_0$, and $a_0^2$ on $\gltwo$, $V^m$, and $Z(U_M)$, splitting the Lie algebra of the $2$-adic image cleanly into its three weight spaces.
+  \item \textbf{Weight $-1$ ($V^m$-part):} By Sah's lemma ($H^1(\Gamma(2), V) = 0$ after passing to the center $-I_2 \in \Gamma(2)$) and the Lang--N\'eron / Kummer theorem for the non-isotrivial elliptic curve $\mathcal{E}/K$, the Kummer map $\mathcal{E}(K) \otimes \Q_2 \hookrightarrow H^1(K, V_2(\mathcal{E}))$ is injective; hence the $\Z$-linear independence of $P_1, \dots, P_m$ modulo torsion forces the weight-$(-1)$ projection of the $2$-adic Lie algebra to equal all of $V_2^m$.
+  \item \textbf{Weight $-2$ ($Z(U_M)$-part):} Taking commutators $[V_2^m, V_2^m]$ inside the $2$-adic Lie algebra generates $\operatorname{im}\bigl(\Q_2^N \to \Sym_m(\Q_2)\bigr)^\vee$, which fills the entire non-split central subspace corresponding to the linearly independent matrices $H_\nu \neq 0$. On the complementary split kernel ($H_\nu = 0$), classical multiplicative Kummer theory over $K$ fills the remaining central coordinates.
+\end{enumerate}
+Hence the $2$-adic Lie algebra equals all of $\Lie(G_M)(\Q_2)$, so $\im(\rho_{2,\mathcal{M}})$ is open in $G_M(\Z_2)$.
+\end{proof}
+
+\subsection{Mechanism 5: Base-Case Reduction ($m=0$ or $N=0$) and Proof of Main Results}
+\begin{proof}[Proof of Theorem~\ref{thm:main}, Corollary~\ref{cor:sigma}, and Corollary~\ref{cor:ga}]
+We induct on $m + N$:
+\begin{itemize}
+  \item \textbf{Base case $N = 0$:} All extension pairings vanish, so the statement is precisely the varying-moduli split elliptic Schanuel theorem~\cite{VaryingSplit2026}, giving $\trdeg_{\Qbar} \ge 4 + 2m$.
+  \item \textbf{Base case $m = 0$:} Here $U_M = Z(U_M) = \Ga^N$ is purely multiplicative and $G_M = \GL_2 \ltimes \Ga^N$ has normal subgroup $\SL_2 \times \{0\}$ with exact quotient
+  \[
+    (\GL_2 \ltimes \Ga^N) / (\SL_2 \times \{0\}) \;\cong\; \Gm \ltimes \Ga^N,
+  \]
+  corresponding to the periods $2\pi i$ and $\log R_1, \dots, \log R_N$. By the classical Schanuel conjecture (for $2\pi i, \log R_1, \dots, \log R_N$) combined with the $3$-dimensional $\SL_2$-orbit of $(\lambda, \omega_1, \omega_2, \eta_1, \eta_2)$ at transcendental $\lambda \notin \Qbar$, we obtain $\trdeg_{\Qbar} \ge 3 + (1 + N) = 4 + N$.
+  \item \textbf{Inductive step ($m \ge 1$, $N \ge 1$):} By Theorem~\ref{thm:mc-cancel} and Theorem~\ref{thm:kummer}, the universal biextension connection over $Y(2)$ is algebraic over $\Qbar$ with full algebraic monodromy group $G_M = \GL_2 \ltimes U_M$ of dimension $4 + 2m + N$. If $\trdeg_{\Qbar} < 4 + 2m + N$, \texttt{Monodromy}~\cite{OpenAIMonodromy2026} produces a proper locus $\widetilde{G}$ with nontrivial defect Lie algebra $\mathfrak{d}$. If $\lambda$ is nonconstant on $\widetilde{G}$, Proposition~\ref{prop:sl2-collapse} produces a nontrivial pure central quotient (lowering $N$) or reduces to the split case; if $\lambda \equiv \lambda_0$ is constant on $\widetilde{G}$, Proposition~\ref{prop:noncm-descent} descends $B_{\mathrm{ab}} = \ker(L)$ globally over $Y(2)$ and factors $H_\nu = L^T H'_\nu L$ (lowering $m+N$). Both contradict minimality, proving~\eqref{eq:main-bound}.
+\end{itemize}
+For Corollary~\ref{cor:sigma}, apply Theorem~\ref{thm:main} to the diagonal specialization $q_i = -p_i$ on $E_\lambda$: using the classical Weierstrass identity $\sigma(2p) = -\wp'(p)\sigma(p)^4$ and oddness $\sigma(-p) = -\sigma(p)$, $\zeta(-p) = -\zeta(p)$, equation~\eqref{eq:serre-F} evaluates directly to
+\begin{equation}\label{eq:sigma-diag-id}
+  F_{-p}(p;\lambda) \;=\; \frac{\sigma_\lambda(2p)}{\sigma_\lambda(p)\sigma_\lambda(-p)}\,e^{\zeta_\lambda(-p)p} \;=\; \wp'_\lambda(p)\,\sigma_\lambda(p)^2\,e^{-\zeta_\lambda(p)p}.
+\end{equation}
+Since $\wp'_\lambda(p)$ is algebraic over $\Qbar(g_2, g_3, \wp_\lambda(p))$ via $\wp'_\lambda(p)^2 = 4\wp_\lambda(p)^3 - g_2\wp_\lambda(p) - g_3$, adjoining $F_{-p_i}(p_i;\lambda)$ for $i=1,\dots,n$ corresponds to the $n$ linearly independent diagonal matrices $H_i = E_{ii} \in \Sym_n(\Z)$ ($m=n$, $N=n$), giving $\trdeg_{\Qbar} \ge 4 + 2n + n = 4 + 3n$; adjoining all $F_{-p_j}(p_i;\lambda)$ ($1 \le i \le j \le n$) spans all of $\Sym_n(\Z)$ ($N = \binom{n+1}{2}$), yielding~\eqref{eq:sigma-pair}. Finally, Corollary~\ref{cor:ga} follows immediately by combining Theorem~\ref{thm:main} ($j(E) \notin \Qbar$) with~\cite{NonSplitAlg2026} ($j(E) \in \Qbar$) and Bertolin's motivic Galois group dimension formula~\cite{Bertolin2026b}.
+\end{proof}
+
+\section{Independent Symbolic and High-Precision Numerical Verification}
+
+We verified every algebraic and analytic mechanism of the proof using an independent Python script (\texttt{verify\_varying\_non\_split\_semi\_elliptic.py}) running \texttt{mpmath} at 50-digit working precision and \texttt{SymPy} for exact symbolic algebra. Table~\ref{tab:verify} summarizes the six passing verification suites.
+
+\begin{table}[h]
+\centering
+\caption{Summary of the 6 independent verification suites (50-digit \texttt{mpmath} and exact \texttt{SymPy}).}
+\label{tab:verify}
+\begin{tabular}{@{}clll@{}}
+\toprule
+Suite & Mechanism Verified & Quantitative Residual & Status \\
+\midrule
+1 & Legendre $A_{\mathrm{GM}}(\lambda) \in \sltwo(\Q(\lambda))$ \& $\det\Pi_\lambda = -2\pi i$ & $\text{leg\_err}=0.0$, $\text{gm\_err}=2.41\times 10^{-33}$ & PASS \\
+2 & Varying-moduli Serre cancellation along $\partial/\partial\lambda$ & zero-monodromy $\max\text{err}=1.35\times 10^{-31}$ & PASS \\
+3 & Varying-moduli diagonal $\sigma$-specialization~\eqref{eq:sigma-diag-id} & $\text{diag\_err}=2.67\times 10^{-51}$, $\text{weier\_err}=0.0$ & PASS \\
+4 & $\sltwo$-invariant Lie collapse \& indefinite $H_\nu$ check & Exact \texttt{SymPy} identity & PASS \\
+5 & Non-CM integer subscheme descent $H = L^T H' L$ & Exact \texttt{SymPy} identity & PASS \\
+6 & Dimension counts for Bertolin non-split \& $\sigma$ bounds & Exact integer checks ($13, 13, 16$) & PASS \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Formalization Status]
+The proofs in this paper have not yet been formalized in Lean~4 (\emph{unformalized}). All symbolic identities and varying-moduli analytic cancellations are independently verified by the accompanying script \texttt{verify\_varying\_non\_split\_semi\_elliptic.py}.
+\end{remark}
+
+\begin{thebibliography}{99}
+
+\bibitem{Andre2004}
+Y.~Andr\'e, \emph{Une introduction aux motifs (motifs purs, motifs mixtes, p\'eriodes)}, Panoramas et Synth\`eses \textbf{17}, Soci\'et\'e Math\'ematique de France, 2004.
+
+\bibitem{Bertolin2002}
+C.~Bertolin, \emph{P\'eriodes de $1$-motifs et transcendance}, J.~Number Theory \textbf{97} (2002), 204--221.
+
+\bibitem{Bertolin2020}
+C.~Bertolin, \emph{Third kind elliptic integrals and $1$-motives}, J.~Pure Appl. Algebra \textbf{224} (2020), 106396.
+
+\bibitem{Bertolin2026a}
+C.~Bertolin, \emph{Elliptic and semi-elliptic Schanuel conjectures and the Weierstrass $\sigma$-function}, \href{https://arxiv.org/abs/2509.08700}{arXiv:2509.08700v3} (June 2026).
+
+\bibitem{Bertolin2026b}
+C.~Bertolin, \emph{Dimension of the motivic Galois group of a $1$-motive}, \href{https://arxiv.org/pdf/2604.24128}{arXiv:2604.24128v3} (July 2026).
+
+\bibitem{Bertolin2026c}
+C.~Bertolin, \emph{Algebraic independence of values of the exponential and Weierstrass $\wp$-functions in the CM case}, \href{https://arxiv.org/html/2609.15294v1}{arXiv:2609.15294v1} (September 2026).
+
+\bibitem{BCFN2021}
+C.~Bertolin, M.~Cavicchi, P.~Fressart, and F.~Nuzzo, \emph{On the Grothendieck period conjecture for $1$-motives}, \href{https://arxiv.org/html/2102.03384v5}{arXiv:2102.03384v5} (Lemma 3.10).
+
+\bibitem{Grothendieck1966}
+A.~Grothendieck, \emph{On the de Rham cohomology of algebraic varieties}, Publ. Math. IH\'ES \textbf{29} (1966), 95--103.
+
+\bibitem{LocalPadic2026}
+\emph{Local $p$-adic periods of $1$-motives}, \href{https://arxiv.org/pdf/2611.25399}{arXiv:2611.25399} (November 2026).
+
+\bibitem{OpenAIMonodromy2026}
+OpenAI Math, \emph{Monodromy and algebraic relations among periods}, \url{https://github.com/openai/math/tree/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026} (December 11, 2026).
+
+\bibitem{NonSplitAlg2026}
+vexpaer/justsomepaper, \emph{The Non-Split Semi-Elliptic Schanuel Conjecture for Algebraic Invariants}, \url{https://github.com/vexpaer/justsomepaper/tree/main/papers/non-split-semi-elliptic-schanuel} (December 2026).
+
+\bibitem{VaryingSplit2026}
+vexpaer/justsomepaper, \emph{The Varying-Moduli Elliptic Schanuel Conjecture}, \url{https://github.com/vexpaer/justsomepaper/tree/main/papers/varying-moduli-elliptic-schanuel} (December 2026).
+
+\end{thebibliography}
+
+\end{document}

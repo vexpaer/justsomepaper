@@ -64,7 +64,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          TAG='mo38992-coxeter-identity-v1.0.0'
+          TAG='mo38992-coxeter-identity-v1.0.1'
           if ! gh release view "$TAG" >/dev/null 2>&1; then
             cat > /tmp/release-notes.md <<'EOF'
           Provisional first case-free conceptual proof of MathOverflow 38992, with a stronger componentwise projection-norm identity and exact-rational verification across 31 root systems.
@@ -72,7 +72,7 @@ jobs:
           Priority boundary: the original MathOverflow page has no posted answer in the checked snapshot. Left to Solve PR #200738 (merged 2026-12-06) is prior classification-coded Lean work; its statement-to-source correspondence is still under review. The supplied Lean package formalizes the conditional algebraic core and is not an end-to-end root-system formalization. No Lean-first claim is made.
           EOF
             gh release create "$TAG" --target "$GITHUB_SHA" \
-              --title 'MO 38992 — Coxeter-number identity on extended Dynkin diagrams v1.0.0' \
+              --title 'MO 38992 — Coxeter-number identity on extended Dynkin diagrams v1.0.1' \
               --notes-file /tmp/release-notes.md \
               papers/mo38992-coxeter-identity/MO_38992_Coxeter_Identity.pdf \
               papers/mo38992-coxeter-identity/MO_38992_Coxeter_Identity.tex \

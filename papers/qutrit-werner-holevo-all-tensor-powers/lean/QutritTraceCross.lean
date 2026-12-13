@@ -15,12 +15,183 @@ def imCrossRaw (a b : Fin 8) : ℤ :=
   ∑ j : Fin 8,∑ k : Fin 8,
     (6/g j.val)*(6/g k.val)*hTraceImZ a j k*hTraceImZ b j k
 
+/-- Sparse integer lookup tables for the real and imaginary trace tensors,
+certified against `hTraceReZ` / `hTraceImZ` via `sumN` so off-diagonal
+cross-slice certificates reduce in milliseconds instead of nested `Finset.sum`. -/
+private def reTraceTable : ℕ → ℕ → ℕ → ℤ
+  | 0, 0, 7 => 2
+  | 0, 2, 4 => 1
+  | 0, 3, 5 => 1
+  | 0, 4, 2 => 1
+  | 0, 5, 3 => 1
+  | 0, 7, 0 => 2
+  | 1, 1, 7 => 2
+  | 1, 2, 5 => (-1)
+  | 1, 3, 4 => 1
+  | 1, 4, 3 => 1
+  | 1, 5, 2 => (-1)
+  | 1, 7, 1 => 2
+  | 2, 0, 4 => 1
+  | 2, 1, 5 => (-1)
+  | 2, 2, 6 => 1
+  | 2, 2, 7 => (-1)
+  | 2, 4, 0 => 1
+  | 2, 5, 1 => (-1)
+  | 2, 6, 2 => 1
+  | 2, 7, 2 => (-1)
+  | 3, 0, 5 => 1
+  | 3, 1, 4 => 1
+  | 3, 3, 6 => 1
+  | 3, 3, 7 => (-1)
+  | 3, 4, 1 => 1
+  | 3, 5, 0 => 1
+  | 3, 6, 3 => 1
+  | 3, 7, 3 => (-1)
+  | 4, 0, 2 => 1
+  | 4, 1, 3 => 1
+  | 4, 2, 0 => 1
+  | 4, 3, 1 => 1
+  | 4, 4, 6 => (-1)
+  | 4, 4, 7 => (-1)
+  | 4, 6, 4 => (-1)
+  | 4, 7, 4 => (-1)
+  | 5, 0, 3 => 1
+  | 5, 1, 2 => (-1)
+  | 5, 2, 1 => (-1)
+  | 5, 3, 0 => 1
+  | 5, 5, 6 => (-1)
+  | 5, 5, 7 => (-1)
+  | 5, 6, 5 => (-1)
+  | 5, 7, 5 => (-1)
+  | 6, 2, 2 => 1
+  | 6, 3, 3 => 1
+  | 6, 4, 4 => (-1)
+  | 6, 5, 5 => (-1)
+  | 6, 6, 7 => 2
+  | 6, 7, 6 => 2
+  | 7, 0, 0 => 2
+  | 7, 1, 1 => 2
+  | 7, 2, 2 => (-1)
+  | 7, 3, 3 => (-1)
+  | 7, 4, 4 => (-1)
+  | 7, 5, 5 => (-1)
+  | 7, 6, 6 => 2
+  | 7, 7, 7 => (-6)
+  | _, _, _ => 0
+
+private def imTraceTable : ℕ → ℕ → ℕ → ℤ
+  | 0, 1, 6 => (-2)
+  | 0, 2, 5 => (-1)
+  | 0, 3, 4 => 1
+  | 0, 4, 3 => (-1)
+  | 0, 5, 2 => 1
+  | 0, 6, 1 => 2
+  | 1, 0, 6 => 2
+  | 1, 2, 4 => (-1)
+  | 1, 3, 5 => (-1)
+  | 1, 4, 2 => 1
+  | 1, 5, 3 => 1
+  | 1, 6, 0 => (-2)
+  | 2, 0, 5 => 1
+  | 2, 1, 4 => 1
+  | 2, 3, 6 => (-1)
+  | 2, 3, 7 => (-3)
+  | 2, 4, 1 => (-1)
+  | 2, 5, 0 => (-1)
+  | 2, 6, 3 => 1
+  | 2, 7, 3 => 3
+  | 3, 0, 4 => (-1)
+  | 3, 1, 5 => 1
+  | 3, 2, 6 => 1
+  | 3, 2, 7 => 3
+  | 3, 4, 0 => 1
+  | 3, 5, 1 => (-1)
+  | 3, 6, 2 => (-1)
+  | 3, 7, 2 => (-3)
+  | 4, 0, 3 => 1
+  | 4, 1, 2 => (-1)
+  | 4, 2, 1 => 1
+  | 4, 3, 0 => (-1)
+  | 4, 5, 6 => 1
+  | 4, 5, 7 => (-3)
+  | 4, 6, 5 => (-1)
+  | 4, 7, 5 => 3
+  | 5, 0, 2 => (-1)
+  | 5, 1, 3 => (-1)
+  | 5, 2, 0 => 1
+  | 5, 3, 1 => 1
+  | 5, 4, 6 => (-1)
+  | 5, 4, 7 => 3
+  | 5, 6, 4 => 1
+  | 5, 7, 4 => (-3)
+  | 6, 0, 1 => (-2)
+  | 6, 1, 0 => 2
+  | 6, 2, 3 => (-1)
+  | 6, 3, 2 => 1
+  | 6, 4, 5 => 1
+  | 6, 5, 4 => (-1)
+  | 7, 2, 3 => (-3)
+  | 7, 3, 2 => 3
+  | 7, 4, 5 => (-3)
+  | 7, 5, 4 => 3
+  | _, _, _ => 0
+
+private def reTraceRaw (i j k : ℕ) : ℤ :=
+  sumN 3 (fun a => sumN 3 (fun b => sumN 3 (fun c =>
+    (br i a b*br j b c-bi i a b*bi j b c)*br k c a-
+    (br i a b*bi j b c+bi i a b*br j b c)*bi k c a)))
+
+private def imTraceRaw (i j k : ℕ) : ℤ :=
+  sumN 3 (fun a => sumN 3 (fun b => sumN 3 (fun c =>
+    (br i a b*br j b c-bi i a b*bi j b c)*bi k c a+
+    (br i a b*bi j b c+bi i a b*br j b c)*br k c a)))
+
+private theorem reTraceTable_eq_raw (i j k : Fin 8) :
+    reTraceTable i.val j.val k.val=reTraceRaw i.val j.val k.val := by
+  fin_cases i <;> fin_cases j <;> fin_cases k <;> decide
+
+private theorem imTraceTable_eq_raw (i j k : Fin 8) :
+    imTraceTable i.val j.val k.val=imTraceRaw i.val j.val k.val := by
+  fin_cases i <;> fin_cases j <;> fin_cases k <;> decide
+
+private theorem hTraceReZ_eq_table (i j k : Fin 8) :
+    hTraceReZ i j k=reTraceTable i.val j.val k.val := by
+  rw [reTraceTable_eq_raw]
+  unfold reTraceRaw hTraceReZ
+  simp_rw [sumN_eq_sum_fin]
+
+private theorem hTraceImZ_eq_table (i j k : Fin 8) :
+    hTraceImZ i j k=imTraceTable i.val j.val k.val := by
+  rw [imTraceTable_eq_raw]
+  unfold imTraceRaw hTraceImZ
+  simp_rw [sumN_eq_sum_fin]
+
+private def reCrossFast (a b : ℕ) : ℤ :=
+  sumN 8 (fun j => sumN 8 (fun k =>
+    (6/g j)*(6/g k)*reTraceTable a j k*reTraceTable b j k))
+
+private def imCrossFast (a b : ℕ) : ℤ :=
+  sumN 8 (fun j => sumN 8 (fun k =>
+    (6/g j)*(6/g k)*imTraceTable a j k*imTraceTable b j k))
+
+private theorem reCrossRaw_eq_fast (a b : Fin 8) :
+    reCrossRaw a b=reCrossFast a.val b.val := by
+  unfold reCrossRaw reCrossFast
+  simp_rw [hTraceReZ_eq_table,sumN_eq_sum_fin]
+
+private theorem imCrossRaw_eq_fast (a b : Fin 8) :
+    imCrossRaw a b=imCrossFast a.val b.val := by
+  unfold imCrossRaw imCrossFast
+  simp_rw [hTraceImZ_eq_table,sumN_eq_sum_fin]
+
 theorem reCrossRaw_offdiag (a b : Fin 8) (h : a≠b) :
     reCrossRaw a b=0 := by
+  rw [reCrossRaw_eq_fast]
   fin_cases a <;> fin_cases b <;> first | contradiction | decide
 
 theorem imCrossRaw_offdiag (a b : Fin 8) (h : a≠b) :
     imCrossRaw a b=0 := by
+  rw [imCrossRaw_eq_fast]
   fin_cases a <;> fin_cases b <;> first | contradiction | decide
 
 theorem cross_weight_real (j : Fin 8) :

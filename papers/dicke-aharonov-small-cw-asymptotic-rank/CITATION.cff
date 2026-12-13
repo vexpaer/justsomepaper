@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
-title: "Refuting the Coppersmith-Winograd and Vrana-Christandl Conjectures: Asymptotic Rank Lower Bounds and SLOCC Irreversibility for 3-Qutrit Dicke, Aharonov Singlet, Determinant, Permanent, and All Small Coppersmith-Winograd Tensors"
+title: "Asymmetric Laser Lower Bounds for Small Coppersmith-Winograd Tensors, Dicke States, and the Aharonov Singlet"
 authors:
   - family-names: "Wang"
     given-names: "Ximing"

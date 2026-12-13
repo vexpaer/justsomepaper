@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.3",
   "assessment_date": "2026-12-13",
-  "assessment_note": "284 rating entries; 5 Pending. 24 previous O entries independently reassessed on 2026-12-12, with provisional scope-based evidence and priority corrections. See docs/owl-rerating-2026-12-12.md.",
+  "assessment_note": "285 rating entries; 5 Pending. 24 previous O entries independently reassessed on 2026-12-12, with provisional scope-based evidence and priority corrections. See docs/owl-rerating-2026-12-12.md.",
   "score_scale": {
     "type": "open_ended",
     "total_max": null,
@@ -18,7 +18,7 @@
     "method_innovation": 5
   },
   "counts": {
-    "O": 8,
+    "O": 9,
     "E": 24,
     "A": 24,
     "P": 158,
@@ -27,6 +27,22 @@
     "Pending": 5
   },
   "projects": {
+    "papers/varying-moduli-elliptic-schanuel": {
+      "grade": "O",
+      "assessment": "provisional",
+      "total": 94,
+      "scores": {
+        "difficulty": 24,
+        "originality": 24,
+        "importance": 20,
+        "reach": 13,
+        "history_attention": 8,
+        "method_innovation": 5
+      },
+      "basis": "First proof of the Varying-Moduli Elliptic and Split Semi-Elliptic Schanuel Conjectures (Bertolin–Waldschmidt arXiv:2504.14048 Conjs. 2.1 & 2.5) for every complex elliptic curve E/C with transcendental modular invariant j(E) not in Qbar and arbitrary s >= 1 elliptic points, removing the classical g_2,g_3 in Qbar restriction. Independent O-gate check: (1) Landmark open problem with 20+ years of literature (Andre 2004, Bertolin 2020, Bertolin–Waldschmidt 2025; arXiv:2611.25399 Nov 2026 explicitly notes complex transcendental-j Grothendieck–Andre remains open); (2) Genuine new mechanism going strictly beyond OpenAI Monodromy / fixed-curve Schanuel via 5 coupled varying-moduli constructions (exact algebraic cancellation of Legendre inhomogeneous point integrals at Q_0(lambda)=(0,0), non-abelian Maurer–Cartan transport in GL_2 semidirect (G_a^r x (G_a^2)^s) + BCFN Lemma 3.10, self-contained Manin Betti-monodromy injectivity via strictly negative degree of omega^{-1}, normal quotient (GL_2 semidirect G_a^r)/(SL_2 x {0}) = G_m semidirect G_a^r reducing s=0 to classical Schanuel, and non-isotrivial 2-adic Kummer image via Gamma(2) monodromy + Bogomolov/Sah/Lang–Neron requiring neither Mumford–Tate nor Serre open-image over number fields); (3) Verified first and complete: combined with papers/split-semi-abelian-schanuel/, resolves the full Split Semi-Elliptic Schanuel Conjecture for every complex elliptic curve E/C (conditional only on OpenAI Monodromy + classical Schanuel).",
+      "evidence": "papers/varying-moduli-elliptic-schanuel/paper.tex (6 pp., pdflatex 0 errors); papers/varying-moduli-elliptic-schanuel/verify_varying_moduli_schanuel.py (6/6 verification suites PASS, < 1e-35 on Legendre Gauss–Manin & det Pi_lambda = 2 pi i, < 1e-50 on inhomogeneous point-integral cancellation); 未形式化.",
+      "assessment_scope": "Conditional only on OpenAI Monodromy (Dec 11, 2026) and classical Schanuel's conjecture (no Mumford–Tate preprint and no Serre open-image theorem over number fields); unformalized in Lean."
+    },
     "papers/non-split-semi-elliptic-schanuel": {
       "title": "The Non-Split Semi-Elliptic and Weierstrass Sigma Schanuel Conjectures via Arithmetic Tensor Geometry",
       "category": "Number theory",

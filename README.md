@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**242 research paper directories · 50 independent formalizations · 292 indexed projects**
+**243 research paper directories · 50 independent formalizations · 293 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -10,7 +10,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 
 | Grade | Score | Meaning | Projects |
 | --- | ---: | --- | ---: |
-| 🐦‍🔥 **O** | 90+ | **Outstanding** — Landmark open problem or deep breakthrough | 8 |
+| 🐦‍🔥 **O** | 90+ | **Outstanding** — Landmark open problem or deep breakthrough | 9 |
 | 🐈 **E** | 75–89 | **Exceeds Expectations** — Sharp new theorem or substantial resolution | 24 |
 | 🦌 **A** | 65–74 | **Acceptable** — Solid advance or verified formalization | 24 |
 | 🐇 **P** | 45–64 | **Poor** — Incremental progress or partial bound | 158 |
@@ -227,10 +227,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [OEIS A382837 — Constellations](papers/oeis-a382837-constellations/) | Strengthened finite-constellation results; earlier original conjecture proof credited | [v1.0.1](https://github.com/vexpaer/justsomepaper/releases/tag/oeis-a382837-constellations-v1.0.0) | [![A382837](https://img.shields.io/badge/Lean%20audit-passed-brightgreen?label=A382837)](https://github.com/vexpaer/justsomepaper/actions/runs/46419165175/job/141849550648) | 🐕 **D** |
 | [A321941 — Casoratian companion integrality](papers/bgg-a321941-ermakov-companion/) | New companion-series coefficient integrality, evenness and mod-32 congruence; the original BGG Conjecture 10 proof and parity are credited to prior work | [v1.0.1](https://github.com/vexpaer/justsomepaper/releases/tag/bgg-a321941-ermakov-companion-v1.0.0) | [![A321941](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/bgg-a321941-lean.yml?branch=main&label=A321941)](https://github.com/vexpaer/justsomepaper/actions/workflows/bgg-a321941-lean.yml) | 🐇 **P** |
 
-### Number theory (23)
+### Number theory (24)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [Varying-Moduli Elliptic & Split Semi-Elliptic Schanuel Conjectures (`j(E)` Transcendental)](papers/varying-moduli-elliptic-schanuel/) | Proves the varying-moduli Elliptic and Split Semi-Elliptic Schanuel Conjectures (Bertolin–Waldschmidt Conjs. 2.1 & 2.5) for every complex elliptic curve $E/\mathbb{C}$ with transcendental $j(E)\notin\overline{\mathbb{Q}}$ ($s\ge 1$): $\operatorname{trdeg}_{\overline{\mathbb{Q}}}\overline{\mathbb{Q}}(g_2,g_3,\omega_1,\omega_2,\eta_1,\eta_2,t_l,e^{t_l},p_i,\wp(p_i),\zeta(p_i))\ge 4+r+2s$ modulo OpenAI `Monodromy` + classical Schanuel; combined with `papers/split-semi-abelian-schanuel/`, resolves the full Split Semi-Elliptic Schanuel Conjecture for all $E/\mathbb{C}$ | Draft (`main`) | 未形式化 (6-suite SymPy/mpmath verification PASS `< 1e-35`, 6 pp. LaTeX) | 🐦‍🔥 **O** |
 | [The Non-Split Semi-Elliptic and Weierstrass $\sigma$ Schanuel Conjectures](papers/non-split-semi-elliptic-schanuel/) | Proves Bertolin's Non-Split Semi-Elliptic Schanuel Conjecture (`arXiv:2509.08700v3` Conjs. 0.2/0.5/0.6), Weierstrass $\sigma$-Conjecture (Thm. 7.4: $\operatorname{trdeg}(p_i,\wp(p_i),\zeta(p_i),\sigma(p_i)) \ge 3n$ and algebraic independence of $\wp(\alpha),\zeta(\alpha),\sigma(\alpha)$), and Grothendieck--Andr\'e for all semi-elliptic 1-motives over $\overline{\mathbb{Q}}$ (CM & non-CM; conditional only on OpenAI `Monodromy`, no `Mumford--Tate` needed) | — | 未形式化 · SymPy/mpmath 6/6 PASS (10 pp. LaTeX) | 🐦‍🔥 **O** |
 | [The Split Semi-Abelian and Abelian Schanuel Conjectures](papers/split-semi-abelian-schanuel/) | Proves the Split Semi-Abelian Schanuel Conjecture for every $\mathbb{G}_m^r \times A/\overline{\mathbb{Q}}$ ($g \ge 1$), subsuming Abelian Schanuel and Split Semi-Elliptic Schanuel (Bertolin–Waldschmidt Conj. 2.5), yielding algebraic independence of $\pi, e, \Gamma(1/4)$ and $e^\alpha, \wp(\beta), \zeta(\beta)$ (conditional on OpenAI `Monodromy` for $g_0 \le 3$/CM/products of elliptic curves, plus `Mumford–Tate` for $g_0 \ge 4$) | — | 未形式化 · SymPy/mpmath 6/6 PASS (12 pp. LaTeX) | 🐦‍🔥 **O** |
 | [The Elliptic Schanuel Conjecture for algebraic elliptic curves and period transcendence via arithmetic monodromy](papers/elliptic-schanuel-algebraic-curves/) | 🟡 Provisional first proof (modulo OpenAI's Dec. 11, 2026 `Monodromy` framework) of the Elliptic Schanuel Conjecture (Bertolin 2002; André 2004; Bertolin–Waldschmidt 2025/2026) for every $E/\overline{\mathbb{Q}}$ (non-CM $4+2s$ and CM $2+2s$) and all $s \ge 1$ with arbitrary complex $k$-independent arguments, yielding $\operatorname{trdeg}_{\overline{\mathbb{Q}}}\overline{\mathbb{Q}}(p_i,\wp(p_i),\zeta(p_i)) \ge 2s$ (in particular $\wp(\alpha),\zeta(\alpha)$ algebraically independent for algebraic $\alpha \notin \Omega$), plus $\operatorname{trdeg}_{\overline{\mathbb{Q}}}\overline{\mathbb{Q}}(g_2,g_3,\omega_1,\omega_2,\eta_1,\eta_2) \ge 4$ for every complex $E/\mathbb{C}$ with transcendental $j(E)$. Varying $E/\mathbb{C}$ with $s \ge 1$ and semi-elliptic/higher-dimensional cases remain open. | Manuscript (`main`) | 未形式化 (Not Lean-formalized; no CI badge); standalone SymPy/mpmath suite `verify_elliptic_schanuel.py` (6/6 PASS) & clean `pdflatex` (12 pp.). | 🐦‍🔥 **O** |

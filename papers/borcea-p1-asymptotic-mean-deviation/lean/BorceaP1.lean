@@ -17302,7 +17302,8 @@ end SmallOffsetNormalized
 section SmallOffsetClosureAndMain
 
 /-- Elementary quadratic log-product bound for `F(t) = ∏ (1 - t v_k)` on `[0, 1]`
-    when `r₁ ≤ 1/2000`: `‖F(t)‖ ≤ exp(-Re(Z) * t + R² * t² / 2)` where `R² = m * r₁²`. -/\ntheorem small_offset_log_quad_bound {m : ℕ} (nc : NormalizedCounterexample m)
+    when `r₁ ≤ 1/2000`: `‖F(t)‖ ≤ exp(-Re(Z) * t + R² * t² / 2)` where `R² = m * r₁²`. -/
+theorem small_offset_log_quad_bound {m : ℕ} (nc : NormalizedCounterexample m)
     (hr_hi : ‖nc.z 0 - nc.b‖ ≤ (1 / 2000 : ℝ)) {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
     let v : Fin m → ℂ := fun k => (nc.z 0 - nc.b) / (nc.z 0 - nc.ζ k)
     let Z : ℂ := ∑ k : Fin m, v k
@@ -17360,7 +17361,8 @@ section SmallOffsetClosureAndMain
         have hnn : 0 ≤ t ^ 2 / 2 := by positivity
         nlinarith only [hR2_le, hnn]
 
-/-- Jensen lower bound `s ≥ (1 + r₁)⁻² ≥ 0.999` for `r₁ ≤ 1/2000`. -/\ntheorem small_offset_s_lower {m : ℕ} (nc : NormalizedCounterexample m)
+/-- Jensen lower bound `s ≥ (1 + r₁)⁻² ≥ 0.999` for `r₁ ≤ 1/2000`. -/
+theorem small_offset_s_lower {m : ℕ} (nc : NormalizedCounterexample m)
     (hr_hi : ‖nc.z 0 - nc.b‖ ≤ (1 / 2000 : ℝ)) :
     (999 / 1000 : ℝ) ≤ (∑ k : Fin m, ‖(nc.z 0 - nc.ζ k)⁻¹‖ ^ 2) / (m : ℝ) := by
   set r : ℝ := ‖nc.z 0 - nc.b‖
@@ -17417,7 +17419,8 @@ section SmallOffsetClosureAndMain
   exact hnum.trans hs_ge
 
 /-- Lower bound on `Re(Γ) = Re(∑ v_k²)` for `r₁ ≤ 1/2000`:
-    `∑ ‖v_k‖² - 4.002 * Re(Z) ≤ Re(Γ)`. -/\ntheorem small_offset_gamma_re_lower {m : ℕ} (nc : NormalizedCounterexample m)
+    `∑ ‖v_k‖² - 4.002 * Re(Z) ≤ Re(Γ)`. -/
+theorem small_offset_gamma_re_lower {m : ℕ} (nc : NormalizedCounterexample m)
     (hr_hi : ‖nc.z 0 - nc.b‖ ≤ (1 / 2000 : ℝ)) :
     let v : Fin m → ℂ := fun k => (nc.z 0 - nc.b) / (nc.z 0 - nc.ζ k)
     (∑ k : Fin m, ‖v k‖ ^ 2) - (4002 / 1000 : ℝ) * (∑ k : Fin m, v k).re ≤
@@ -17492,7 +17495,8 @@ section SmallOffsetClosureAndMain
   linarith only [hsum_v, hLterm, h4r]
 
 /-- **Paper Theorem `thm:t54` (Complete Small-Offset Regime)**:
-    No `NormalizedCounterexample m` exists with `0 < r₁ ≤ 1/2000` and `n = m + 1 ≥ 10^{3500}`. -/\ntheorem thm_small_normalized {m : ℕ} (nc : NormalizedCounterexample m)
+    No `NormalizedCounterexample m` exists with `0 < r₁ ≤ 1/2000` and `n = m + 1 ≥ 10^{3500}`. -/
+theorem thm_small_normalized {m : ℕ} (nc : NormalizedCounterexample m)
     (hm_ge : (10 : ℝ) ^ 3500 ≤ ((m + 1 : ℕ) : ℝ))
     (hr_hi : ‖nc.z 0 - nc.b‖ ≤ (1 / 2000 : ℝ)) :
     False := by
@@ -18239,12 +18243,12 @@ section SmallOffsetClosureAndMain
           rw [heq]
           exact norm_sub_le _ _
         rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg hR_pos.le] at htri2
-        rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg hR_pos.le] at htri2
         linarith only [hgauss, htri1, htri2, hmain2b, htail2b, hRI_lt]
 
 /-- **Complete Exclusion of Normalized Counterexamples (`n = m + 1 ≥ 10^{3500}`)**:
     Combines `thm_small_normalized` (`r₁ ≤ 1/2000`), `thm_compact_normalized` (`1/2000 ≤ r₁ ≤ 10^{20}`),
-    and `thm_large_normalized` (`10^{20} ≤ r₁`). -/\ntheorem no_normalized_counterexample {m : ℕ}
+    and `thm_large_normalized` (`10^{20} ≤ r₁`). -/
+theorem no_normalized_counterexample {m : ℕ}
     (hm_ge : (10 : ℝ) ^ 3500 ≤ ((m + 1 : ℕ) : ℝ))
     (nc : NormalizedCounterexample m) : False := by
   have hm3400 : (10 : ℝ) ^ 3400 ≤ (m : ℝ) := by
@@ -18271,7 +18275,8 @@ section SmallOffsetClosureAndMain
     Mean Deviation Conjecture**.
     For every complex polynomial `P` of degree `n = m + 1 ≥ 10^{3500}` with root tuple
     `z : Fin (m + 1) → ℂ`, and for every zero `z i₀` of `P`, there exists a critical point
-    `ζ ∈ ℂ` (`P.derivative.eval ζ = 0`) satisfying `‖z i₀ - ζ‖ ≤ meanDeviation z`. -/\ntheorem borcea_p1_asymptotic_mean_deviation {m : ℕ}
+    `ζ ∈ ℂ` (`P.derivative.eval ζ = 0`) satisfying `‖z i₀ - ζ‖ ≤ meanDeviation z`. -/
+theorem borcea_p1_asymptotic_mean_deviation {m : ℕ}
     (hm_ge : (10 : ℝ) ^ 3500 ≤ ((m + 1 : ℕ) : ℝ))
     (P : Polynomial ℂ) (z : Fin (m + 1) → ℂ) (hP_ne : P ≠ 0)
     (hP_fac : P = Polynomial.C P.leadingCoeff *
@@ -18295,7 +18300,8 @@ section SmallOffsetClosureAndMain
 /-- **Paper Corollary (All Borcea `p`-Variance Conjectures for `1 ≤ p ≤ ∞` and `n ≥ 10^{3500}`)**:
     For every complex polynomial `P` of degree `n = m + 1 ≥ 10^{3500}` and every zero `z i₀`,
     there exists a critical point `ζ` whose distance `‖z i₀ - ζ‖` is at most every `p`-variance
-    (`1 ≤ p < ∞`) and every `L^∞` covering radius (`p = ∞`, Sendov). -/\ntheorem borcea_p_variance_asymptotic {m : ℕ}
+    (`1 ≤ p < ∞`) and every `L^∞` covering radius (`p = ∞`, Sendov). -/
+theorem borcea_p_variance_asymptotic {m : ℕ}
     (hm_ge : (10 : ℝ) ^ 3500 ≤ ((m + 1 : ℕ) : ℝ))
     (P : Polynomial ℂ) (z : Fin (m + 1) → ℂ) (hP_ne : P ≠ 0)
     (hP_fac : P = Polynomial.C P.leadingCoeff *

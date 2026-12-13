@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.3",
   "assessment_date": "2026-12-13",
-  "assessment_note": "283 rating entries; 5 Pending. 24 previous O entries independently reassessed on 2026-12-12, with provisional scope-based evidence and priority corrections. See docs/owl-rerating-2026-12-12.md.",
+  "assessment_note": "284 rating entries; 5 Pending. 24 previous O entries independently reassessed on 2026-12-12, with provisional scope-based evidence and priority corrections. See docs/owl-rerating-2026-12-12.md.",
   "score_scale": {
     "type": "open_ended",
     "total_max": null,
@@ -18,7 +18,7 @@
     "method_innovation": 5
   },
   "counts": {
-    "O": 7,
+    "O": 8,
     "E": 24,
     "A": 24,
     "P": 158,
@@ -27,6 +27,28 @@
     "Pending": 5
   },
   "projects": {
+    "papers/non-split-semi-elliptic-schanuel": {
+      "title": "The Non-Split Semi-Elliptic and Weierstrass Sigma Schanuel Conjectures via Arithmetic Tensor Geometry",
+      "category": "Number theory",
+      "grade": "O",
+      "assessment": "provisional",
+      "scores": {
+        "difficulty": 24,
+        "originality": 24,
+        "importance": 21,
+        "reach": 13,
+        "history_attention": 8,
+        "method_innovation": 5
+      },
+      "total": 95,
+      "basis": "Independent O-gate review (2026-12-13): (1) Landmark open problem — proves Bertolin's Non-Split Semi-Elliptic Schanuel Conjecture (Bertolin 2002; arXiv:2509.08700v3 Conjs. 0.2, 0.5, 0.6), the Weierstrass sigma-Conjecture (Thm. 7.4: trdeg(p_i, wp(p_i), zeta(p_i), sigma(p_i)) >= 3n, algebraic independence of wp(alpha), zeta(alpha), sigma(alpha) for algebraic alpha, and the n(n+1)/2 symmetric refinement), and the Grothendieck-Andre period conjecture for all semi-elliptic 1-motives over Qbar (both CM and non-CM). (2) Original mechanisms — overcomes the genuinely non-abelian 2-step nilpotent Heisenberg-type unipotent radical via exact algebraic cancellation in d(Pi_const)*Pi_const^{-1} for Serre's function F_q(p), 2-step nilpotent Maurer-Cartan transport with BCFN Lemma 3.10, a unified Hermitian Poincare Divisor Monodromy & Central Descent Lemma, smooth affine relative cohomology presentation H^1(U_G,{1_G,R}) (using H^2(U_E)=0) + non-split 1-motive Kummer image (Ribet commutator + Bogomolov homothety + Serre + Sah + Lang-Neron), and Tannakian sub-MHS ideal stability. (3) Scope & verification — unformalized in Lean (未形式化); 10-page LaTeX manuscript compiles cleanly (0 errors) and 6/6 SymPy/mpmath suites pass (< 1e-30 precision); conditional ONLY on OpenAI Monodromy (no Mumford-Tate preprint required).",
+      "evidence": [
+        "papers/non-split-semi-elliptic-schanuel/paper.tex (10 pp., pdflatex 0 errors)",
+        "papers/non-split-semi-elliptic-schanuel/verify_non_split_semi_elliptic.py (6/6 PASS, < 1e-30 precision)",
+        "papers/non-split-semi-elliptic-schanuel/PRIORITY.md (multi-channel prior-art audit)"
+      ],
+      "assessment_scope": "Provisional O-tier (95/100); unformalized in Lean (未形式化); depends explicitly only on OpenAI Monodromy (Dec 2026), with no Mumford-Tate conjecture input required."
+    },
     "papers/split-semi-abelian-schanuel": {
       "title": "The Split Semi-Abelian and Abelian Schanuel Conjectures via Arithmetic Tensor Geometry",
       "category": "Number theory",

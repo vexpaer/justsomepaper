@@ -1,3 +1,5 @@
+**Current audit overrides the earlier priority assessment.** The printed field bound fails on an explicit half-period example. See [field audit](FIELD-AUDIT.md). The older searches below document the history of the draft and do not establish mathematical priority.
+
 # Priority and Prior Work — Varying-Moduli Non-Split Semi-Elliptic and Weierstrass $\sigma$ Schanuel Conjectures
 
 - **Status:** 🟡 Provisional first proof for transcendental $j(E) \notin \overline{\mathbb{Q}}$ (conditional only on OpenAI `Monodromy` Dec. 11, 2026 + classical Schanuel; no `Mumford–Tate` preprint and no Serre open-image theorem over number fields).

@@ -74,8 +74,8 @@ jobs:
             gh release create "$TAG" --target "$GITHUB_SHA" \
               --title 'MO 38992 — Coxeter-number identity on extended Dynkin diagrams v1.0.0' \
               --notes-file /tmp/release-notes.md \
-              MO_38992_Coxeter_Identity.pdf \
-              MO_38992_Coxeter_Identity.tex \
-              mo38992_lean.zip \
-              verify_mo38992.py
+              papers/mo38992-coxeter-identity/MO_38992_Coxeter_Identity.pdf \
+              papers/mo38992-coxeter-identity/MO_38992_Coxeter_Identity.tex \
+              papers/mo38992-coxeter-identity/mo38992_lean.zip \
+              papers/mo38992-coxeter-identity/verify_mo38992.py
           fi

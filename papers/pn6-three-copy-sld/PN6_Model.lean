@@ -87,7 +87,6 @@ theorem supportState_mul (d : ℝ) (X : Matrix (s ⊕ c) (s ⊕ c) ℂ)
       match a with
       | Sum.inl _ => (d : ℂ)⁻¹ * X a b
       | Sum.inr _ => 0 := by
-  classical
   rcases a with a | a <;>
     simp [Matrix.mul_apply, Fintype.sum_sum_type, supportState, ite_mul]
 
@@ -97,7 +96,6 @@ theorem mul_supportState (d : ℝ) (X : Matrix (s ⊕ c) (s ⊕ c) ℂ)
       match b with
       | Sum.inl _ => X a b * (d : ℂ)⁻¹
       | Sum.inr _ => 0 := by
-  classical
   rcases b with b | b <;>
     simp [Matrix.mul_apply, Fintype.sum_sum_type, supportState, mul_ite]
 
@@ -109,10 +107,9 @@ theorem blockGenerator_commutator_eq_SLD (d : ℝ)
       (1 / 2 : ℂ) •
         (supportState d * blockSLD B i + blockSLD B i * supportState d) := by
   ext a b
-  simp only [Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul, Matrix.add_apply,
-    mul_supportState, supportState_mul]
   rcases a with a | a <;> rcases b with b | b <;>
-    simp [blockGenerator, blockSLD] <;> ring
+    simp [Matrix.mul_apply, Fintype.sum_sum_type, supportState,
+      blockGenerator, blockSLD, ite_mul, mul_ite] <;> ring
 
 /-- The actual unitary density-matrix ray has the SLD tangent at zero. -/
 theorem blockModel_hasSLD_derivative (d : ℝ)
@@ -130,16 +127,25 @@ probability divided by the support dimension. -/
 theorem supportState_bornProbability (d : ℝ)
     (E : Matrix (s ⊕ c) (s ⊕ c) ℂ) :
     ((supportState d * E).trace).re = Refinement.rawProbability E / d := by
-  classical
-  simp only [Matrix.trace, Complex.re_sum, Fintype.sum_sum_type, supportState_mul]
-  simp [Refinement.rawProbability, ← Complex.ofReal_inv, Complex.mul_re,
-    div_eq_mul_inv, Finset.mul_sum, mul_comm]
+  have hInl (a : s) :
+      (supportState d * E) (Sum.inl a) (Sum.inl a) =
+        ((d⁻¹ : ℝ) : ℂ) * E (Sum.inl a) (Sum.inl a) := by
+    simp [Matrix.mul_apply, Fintype.sum_sum_type, supportState, ite_mul,
+      Complex.ofReal_inv]
+  have hInr (l : c) :
+      (supportState d * E) (Sum.inr l) (Sum.inr l) = 0 := by
+    simp [Matrix.mul_apply, Fintype.sum_sum_type, supportState]
+  simp only [Matrix.trace, Matrix.diag_apply, Fintype.sum_sum_type,
+    hInl, hInr, Finset.sum_const_zero, add_zero, Complex.re_sum]
+  simp [Refinement.rawProbability, Complex.mul_re, div_eq_mul_inv,
+    Finset.mul_sum, mul_comm]
 
 
 /-! ## Born derivative and Fisher information of the actual matrices -/
 
 open scoped ComplexOrder MatrixOrder
 
+omit [Fintype s] [Fintype c] in
 theorem supportState_eq_diagonal (d : ℝ) :
     (supportState d : Matrix (s ⊕ c) (s ⊕ c) ℂ) =
       Matrix.diagonal (fun x : s ⊕ c =>
@@ -188,26 +194,30 @@ def sldTangent (d : ℝ) (B : Matrix (p × s) c ℂ) (i : p) :
 theorem sldTangent_inl_inl (d : ℝ) (B : Matrix (p × s) c ℂ)
     (i : p) (a b : s) :
     sldTangent d B i (Sum.inl a) (Sum.inl b) = 0 := by
-  simp [sldTangent, supportState_mul, mul_supportState, blockSLD]
+  simp [sldTangent, Matrix.mul_apply, Fintype.sum_sum_type, supportState,
+    blockSLD, ite_mul, mul_ite]
 
 theorem sldTangent_inr_inr (d : ℝ) (B : Matrix (p × s) c ℂ)
     (i : p) (a b : c) :
     sldTangent d B i (Sum.inr a) (Sum.inr b) = 0 := by
-  simp [sldTangent, supportState_mul, mul_supportState, blockSLD]
+  simp [sldTangent, Matrix.mul_apply, Fintype.sum_sum_type, supportState,
+    blockSLD]
 
 theorem sldTangent_inl_inr (d : ℝ) (B : Matrix (p × s) c ℂ)
     (i : p) (a : s) (l : c) :
     sldTangent d B i (Sum.inl a) (Sum.inr l) =
       ((d⁻¹ / 2 : ℝ) : ℂ) * B (i,a) l := by
-  simp [sldTangent, supportState_mul, mul_supportState, blockSLD,
-    Complex.ofReal_inv, Complex.ofReal_div] <;> ring
+  simp [sldTangent, Matrix.mul_apply, Fintype.sum_sum_type, supportState,
+    blockSLD, ite_mul, Complex.ofReal_inv, Complex.ofReal_div]
+  ring
 
 theorem sldTangent_inr_inl (d : ℝ) (B : Matrix (p × s) c ℂ)
     (i : p) (l : c) (a : s) :
     sldTangent d B i (Sum.inr l) (Sum.inl a) =
       ((d⁻¹ / 2 : ℝ) : ℂ) * star (B (i,a) l) := by
-  simp [sldTangent, supportState_mul, mul_supportState, blockSLD,
-    Complex.ofReal_inv, Complex.ofReal_div] <;> ring
+  simp [sldTangent, Matrix.mul_apply, Fintype.sum_sum_type, supportState,
+    blockSLD, mul_ite, Complex.ofReal_inv, Complex.ofReal_div]
+  ring
 
 theorem ofReal_mul_re (x : ℝ) (z : ℂ) :
     ((x : ℂ) * z).re = x * z.re := by
@@ -245,9 +255,11 @@ theorem sldTangent_bornDerivative (d : ℝ)
     rw [mul_assoc, ofReal_mul_re, hEntry a l]
     have h : (star (B (i,a) l) * star (E (Sum.inr l) (Sum.inl a))).re =
         (B (i,a) l * E (Sum.inr l) (Sum.inl a)).re := by
-      simp [Complex.mul_re, Complex.star_def] <;> ring
+      simp [Complex.mul_re]
+      ring
     rw [h]
-  simp only [Matrix.trace, Fintype.sum_sum_type, Complex.re_sum, hLeft, hRight]
+  simp only [Matrix.trace, Matrix.diag_apply, Fintype.sum_sum_type,
+    Complex.add_re, Complex.re_sum, hLeft, hRight]
   have hSwap :
       (∑ l : c, ∑ a : s, t * (B (i,a) l * E (Sum.inr l) (Sum.inl a)).re) =
       ∑ a : s, ∑ l : c, t * (B (i,a) l * E (Sum.inr l) (Sum.inl a)).re :=

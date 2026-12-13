@@ -145,14 +145,14 @@ theorem threeCopy_sector_assembly (i j : Fin 3) :
              copyRest 0 b / 4 = b1 ∧ copyRest 0 b % 4 = b2 ∧
              copyRest 1 b / 4 = b0 ∧ copyRest 1 b % 4 = b2 ∧
              copyRest 2 b / 4 = b0 ∧ copyRest 2 b % 4 = b1 := by
-    simp only [copyRest]; omega
+    simp only [copyRest, Fin.val_zero, Fin.val_one, Fin.val_two]; omega
   have hcr15 : (copyRest 0 a = 15 ↔ a1 = 3 ∧ a2 = 3) ∧
                (copyRest 1 a = 15 ↔ a0 = 3 ∧ a2 = 3) ∧
                (copyRest 2 a = 15 ↔ a0 = 3 ∧ a1 = 3) ∧
                (copyRest 0 b = 15 ↔ b1 = 3 ∧ b2 = 3) ∧
                (copyRest 1 b = 15 ↔ b0 = 3 ∧ b2 = 3) ∧
                (copyRest 2 b = 15 ↔ b0 = 3 ∧ b1 = 3) := by
-    simp only [copyRest]; omega
+    simp only [copyRest, Fin.val_zero, Fin.val_one, Fin.val_two]; omega
   have h63 : a.val = 63 ↔ a0 = 3 ∧ a1 = 3 ∧ a2 = 3 := by omega
   simp only [threeCopyH20, sectorZero20, diagonalWeight20, sectorA20, inSingle, inPair,
     aLocal, bLocal, hcd, hcr, hcr15, h63, hab_iff]
@@ -174,11 +174,9 @@ theorem threeCopy_sector_assembly (i j : Fin 3) :
         Nat.mod_eq_of_lt hb0, Nat.mod_eq_of_lt hb1, Nat.mod_eq_of_lt hb2,
         ha0, ha1, ha2, hb0, hb1, hb2,
         show a0 ≠ 3 by omega, show a1 ≠ 3 by omega, show a2 ≠ 3 by omega,
-        ite_true, ite_false, and_true, true_and, and_false, false_and, or_self,
-        add_zero, zero_add, one_mul]
+        ite_false, and_true, true_and, and_false, false_and, add_zero, one_mul]
       by_cases e0 : a0 = b0 <;> by_cases e1 : a1 = b1 <;> by_cases e2 : a2 = b2 <;>
-        simp only [e0, e1, e2, ite_true, ite_false, and_self, and_false, false_and,
-          true_and, and_true] at h0 h1 h2 ⊢ <;> omega
+        simp only [e0, e1, e2, ite_true, ite_false, and_self, and_false, and_true] at h0 h1 h2 ⊢ <;> omega
     · -- Sector (012, 012, 3)
       have hb0 : b0 < 3 := hpat.1.mp ha0
       have hb1 : b1 < 3 := hpat.2.1.mp ha1
@@ -189,11 +187,10 @@ theorem threeCopy_sector_assembly (i j : Fin 3) :
         Nat.mod_eq_of_lt hb0, Nat.mod_eq_of_lt hb1,
         ha0, ha1, hb0, hb1, show ¬(3 < 3) by omega,
         show a0 ≠ 3 by omega, show a1 ≠ 3 by omega,
-        ite_true, ite_false, and_true, true_and, and_false, false_and, or_true, or_false,
+        ite_true, ite_false, and_true, true_and, and_false, false_and,
         add_zero, zero_add, h3]
       by_cases hij : i = j <;> by_cases e0 : a0 = b0 <;> by_cases e1 : a1 = b1 <;>
-        simp only [hij, e0, e1, ite_true, ite_false, and_self, and_false, false_and,
-          true_and, and_true] at h2 ⊢ <;> omega
+        simp only [hij, e0, e1, ite_true, ite_false, and_self, and_false, and_true] at h2 ⊢ <;> omega
     · -- Sector (012, 3, 012)
       have hb0 : b0 < 3 := hpat.1.mp ha0
       have hb1 : b1 = 3 := by omega
@@ -204,11 +201,10 @@ theorem threeCopy_sector_assembly (i j : Fin 3) :
         Nat.mod_eq_of_lt hb0, Nat.mod_eq_of_lt hb2,
         ha0, ha2, hb0, hb2, show ¬(3 < 3) by omega,
         show a0 ≠ 3 by omega, show a2 ≠ 3 by omega,
-        ite_true, ite_false, and_true, true_and, and_false, false_and, or_true, or_false,
+        ite_true, ite_false, and_true, true_and, and_false, false_and, or_false,
         add_zero, zero_add, h3]
       by_cases hij : i = j <;> by_cases e0 : a0 = b0 <;> by_cases e2 : a2 = b2 <;>
-        simp only [hij, e0, e2, ite_true, ite_false, and_self, and_false, false_and,
-          true_and, and_true] at h1 ⊢ <;> omega
+        simp only [hij, e0, e2, ite_true, ite_false, and_self, and_false, and_true] at h1 ⊢ <;> omega
     · -- Sector (012, 3, 3)
       have hb0 : b0 < 3 := hpat.1.mp ha0
       have hb1 : b1 = 3 := by omega
@@ -217,8 +213,8 @@ theorem threeCopy_sector_assembly (i j : Fin 3) :
       have h3 := h20_inactive_both i j
       simp only [ha1, ha2, hb1, hb2, Nat.mod_eq_of_lt ha0, Nat.mod_eq_of_lt hb0,
         ha0, hb0, show ¬(3 < 3) by omega, show a0 ≠ 3 by omega,
-        ite_true, ite_false, and_true, true_and, and_false, false_and, or_self,
-        add_zero, zero_add, h3, hA]
+        ite_true, ite_false, and_true, and_false, false_and, or_self,
+        add_zero, h3, hA]
       by_cases hij : i = j <;> by_cases e0 : a0 = b0 <;>
         simp only [hij, e0, ite_true, ite_false, and_self, and_false, false_and] <;> omega
     · -- Sector (3, 012, 012)
@@ -231,11 +227,10 @@ theorem threeCopy_sector_assembly (i j : Fin 3) :
         Nat.mod_eq_of_lt hb1, Nat.mod_eq_of_lt hb2,
         ha1, ha2, hb1, hb2, show ¬(3 < 3) by omega,
         show a1 ≠ 3 by omega, show a2 ≠ 3 by omega,
-        ite_true, ite_false, and_true, true_and, and_false, false_and, or_true, or_false,
-        add_zero, zero_add, h3]
+        ite_true, ite_false, and_true, true_and, and_false, false_and, or_false,
+        add_zero, h3]
       by_cases hij : i = j <;> by_cases e1 : a1 = b1 <;> by_cases e2 : a2 = b2 <;>
-        simp only [hij, e1, e2, ite_true, ite_false, and_self, and_false, false_and,
-          true_and, and_true] at h0 ⊢ <;> omega
+        simp only [hij, e1, e2, ite_true, ite_false, and_self, and_false, and_true] at h0 ⊢ <;> omega
     · -- Sector (3, 012, 3)
       have hb0 : b0 = 3 := by omega
       have hb1 : b1 < 3 := hpat.2.1.mp ha1
@@ -266,30 +261,31 @@ theorem threeCopy_sector_assembly (i j : Fin 3) :
       have hb2 : b2 = 3 := by omega
       have h3 := h20_inactive_both i j
       simp only [ha0, ha1, ha2, hb0, hb1, hb2, show ¬(3 < 3) by omega,
-        ite_true, ite_false, and_true, true_and, and_false, false_and, or_self,
-        add_zero, zero_add, h3]
+        ite_true, ite_false, and_true, and_false, or_self, add_zero, h3]
       by_cases hij : i = j <;> simp [hij]
   · -- Off-diagonal sector: a and b lie in different sectors, so both sides vanish
+    clear hcd hcr hcr15 h63 hab_iff
     have hL0 : (if a1 = b1 ∧ a2 = b2 then H20 (4 * i.val + a0) (4 * j.val + b0) else 0) = 0 := by
       split_ifs with h
-      · rcases (show (a0 = 3 ∧ b0 < 3) ∨ (a0 < 3 ∧ b0 = 3) by omega) with ⟨rfl, hb⟩ | ⟨ha, rfl⟩
-        · exact h20_inactive_left hb
-        · exact h20_inactive_right ha
+      · rcases (show (a0 = 3 ∧ b0 < 3) ∨ (a0 < 3 ∧ b0 = 3) by omega) with ⟨ha3, hb⟩ | ⟨ha, hb3⟩
+        · rw [ha3]; exact h20_inactive_left hb
+        · rw [hb3]; exact h20_inactive_right ha
       · rfl
     have hL1 : (if a0 = b0 ∧ a2 = b2 then H20 (4 * i.val + a1) (4 * j.val + b1) else 0) = 0 := by
       split_ifs with h
-      · rcases (show (a1 = 3 ∧ b1 < 3) ∨ (a1 < 3 ∧ b1 = 3) by omega) with ⟨rfl, hb⟩ | ⟨ha, rfl⟩
-        · exact h20_inactive_left hb
-        · exact h20_inactive_right ha
+      · rcases (show (a1 = 3 ∧ b1 < 3) ∨ (a1 < 3 ∧ b1 = 3) by omega) with ⟨ha3, hb⟩ | ⟨ha, hb3⟩
+        · rw [ha3]; exact h20_inactive_left hb
+        · rw [hb3]; exact h20_inactive_right ha
       · rfl
     have hL2 : (if a0 = b0 ∧ a1 = b1 then H20 (4 * i.val + a2) (4 * j.val + b2) else 0) = 0 := by
       split_ifs with h
-      · rcases (show (a2 = 3 ∧ b2 < 3) ∨ (a2 < 3 ∧ b2 = 3) by omega) with ⟨rfl, hb⟩ | ⟨ha, rfl⟩
-        · exact h20_inactive_left hb
-        · exact h20_inactive_right ha
+      · rcases (show (a2 = 3 ∧ b2 < 3) ∨ (a2 < 3 ∧ b2 = 3) by omega) with ⟨ha3, hb⟩ | ⟨ha, hb3⟩
+        · rw [ha3]; exact h20_inactive_left hb
+        · rw [hb3]; exact h20_inactive_right ha
       · rfl
     rw [hL0, hL1, hL2]
-    have hZ : ¬(i = j ∧ a0 = b0 ∧ a1 = b1 ∧ a2 = b2) := by omega
+    have hneq : ¬(a0 = b0 ∧ a1 = b1 ∧ a2 = b2) := by omega
+    have hZ : ¬(i = j ∧ a0 = b0 ∧ a1 = b1 ∧ a2 = b2) := fun h => hneq h.2
     have hA0 : ¬((a0 < 3 ∧ a1 = 3 ∧ a2 = 3) ∧ (b0 < 3 ∧ b1 = 3 ∧ b2 = 3)) := by omega
     have hA1 : ¬((a1 < 3 ∧ a0 = 3 ∧ a2 = 3) ∧ (b1 < 3 ∧ b0 = 3 ∧ b2 = 3)) := by omega
     have hA2 : ¬((a2 < 3 ∧ a0 = 3 ∧ a1 = 3) ∧ (b2 < 3 ∧ b0 = 3 ∧ b1 = 3)) := by omega
@@ -341,7 +337,7 @@ theorem zeroSectorFactorization (i j : Fin 3) (a b : Fin 64) :
     · subst j
       by_cases hab : a = b
       · subst b
-        simp only [zeroU, zeroV, sectorZero20, if_pos rfl, one_mul, mul_one]
+        simp only [zeroU, zeroV, sectorZero20, ite_true, and_self, mul_one]
         rw [← pow_two, Real.sq_sqrt hw]
       · simp [zeroU, zeroV, sectorZero20, hab]
     · simp [zeroU, zeroV, sectorZero20, hij]
@@ -380,7 +376,7 @@ theorem embeddedBFactorization (k : Fin 3) (s : Fin 4)
         (embeddedBU s g j * embeddedBV k s g b) =
         pairWeight s * ((bRealU g i * bRealV g (bLocal k a)) *
           (bRealU g j * bRealV g (bLocal k b))) := by
-      simp only [embeddedBU, embeddedBV, ha, hb, if_true]
+      simp only [embeddedBU, embeddedBV, ha, hb, ite_true]
       calc
         _ = (Real.sqrt (pairWeight s))^2 *
           ((bRealU g i * bRealV g (bLocal k a)) *

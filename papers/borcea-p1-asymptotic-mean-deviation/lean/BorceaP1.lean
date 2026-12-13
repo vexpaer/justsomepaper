@@ -16582,7 +16582,8 @@ section SmallOffsetNormalized
     - `r₁ - ‖b‖ ≤ α`,
     - `1 - s ≤ 2 * r₁ * α / (1 - r₁)`,
     - `‖μ - z 0‖ ≤ 2 * r₁ * α / (1 - r₁)`,
-    - `(9989 / 10000) * m * r₁ * α ≤ Z.re`. -/\ntheorem small_offset_geom_and_proj {m : ℕ} (nc : NormalizedCounterexample m)
+    - `(9989 / 10000) * m * r₁ * α ≤ Z.re`. -/
+theorem small_offset_geom_and_proj {m : ℕ} (nc : NormalizedCounterexample m)
     (hr_hi : ‖nc.z 0 - nc.b‖ ≤ (1 / 2000 : ℝ)) :
     let a : ℂ := nc.z 0
     let c : ℂ := nc.z 0 - nc.b
@@ -16860,8 +16861,10 @@ theorem small_offset_t53 {m : ℕ} (nc : NormalizedCounterexample m)
       ∏ j ∈ Finset.univ.erase (0 : Fin (m + 1)), ‖a - nc.z j‖ := by
     have h1 := congrArg norm (hPd_eval_crit.symm.trans (hPd_eval_Q.trans hQ_eval))
     simpa only [norm_mul, Complex.norm_natCast, Complex.norm_prod] using h1
-  have hcrit_prod_ge1 : (1 : ℝ) ≤ ∏ k : Fin m, ‖a - nc.ζ k‖ :=
-    Finset.one_le_prod' fun k _ => (nc.hcrit k).le
+  have hcrit_prod_ge1 : (1 : ℝ) ≤ ∏ k : Fin m, ‖a - nc.ζ k‖ := by
+    have h1 : (1 : ℝ) = ∏ _k : Fin m, (1 : ℝ) := by simp
+    rw [h1]
+    exact Finset.prod_le_prod (fun _ _ => zero_le_one) fun k _ => (nc.hcrit k).le
   have hm1_le_prod : ((m + 1 : ℕ) : ℝ) ≤
       ∏ j ∈ Finset.univ.erase (0 : Fin (m + 1)), ‖a - nc.z j‖ := by
     calc ((m + 1 : ℕ) : ℝ) = ((m + 1 : ℕ) : ℝ) * 1 := (mul_one _).symm
@@ -16896,7 +16899,8 @@ theorem small_offset_t53 {m : ℕ} (nc : NormalizedCounterexample m)
     have hu_nn : 0 ≤ u := by positivity
     have hexp := Real.sum_le_exp_of_nonneg hu_nn 3
     simp only [Finset.sum_range_succ, Finset.range_zero, Finset.sum_empty, Nat.factorial,
-      pow_zero, pow_one, Nat.cast_one, Nat.cast_ofNat, div_one, zero_add] at hexp
+      pow_zero, pow_one, Nat.cast_one, div_one, zero_add] at hexp
+    norm_num at hexp
     have hpoly : (1 : ℝ) ≤ (1 - r) * (1 + u + u ^ 2 / 2) := by
       dsimp [u]
       have hfac : (1 - r) * (1 + (r + (51 / 100 : ℝ) * r ^ 2) +
@@ -16930,12 +16934,12 @@ theorem small_offset_t53 {m : ℕ} (nc : NormalizedCounterexample m)
     set y : ℝ := ‖a - nc.z j‖
     have hlo : d - r ≤ y := by
       have h1 : d ≤ y + r := by
-        calc d = ‖(nc.z j - a) + (a - nc.b)‖ := by congr 1; ring
+        calc d = ‖(nc.z j - a) + (a - nc.b)‖ := by dsimp [d]; congr 1; ring
           _ ≤ ‖nc.z j - a‖ + ‖a - nc.b‖ := norm_add_le _ _
           _ = y + r := by rw [norm_sub_rev]
       linarith only [h1]
     have hhi : y ≤ d + r := by
-      calc y = ‖(a - nc.b) - (nc.z j - nc.b)‖ := by congr 1; ring
+      calc y = ‖(a - nc.b) - (nc.z j - nc.b)‖ := by dsimp [y]; congr 1; ring
         _ ≤ ‖a - nc.b‖ + ‖nc.z j - nc.b‖ := norm_sub_le _ _
         _ = r + d := rfl
         _ = d + r := add_comm r d
@@ -17018,11 +17022,12 @@ theorem small_offset_t53 {m : ℕ} (nc : NormalizedCounterexample m)
           ring_nf
         rw [h2, Complex.div_ofReal_re]
         congr 1
+        dsimp [a]
         simp [Complex.mul_re, nc.ha_im]
       simp [Complex.mul_re, hchat_a]
     have hsplit := Finset.add_sum_erase Finset.univ x (Finset.mem_univ 0)
     have hm1_cast : ((m + 1 : ℕ) : ℝ) = (m : ℝ) + 1 := by push_cast; ring
-    linarith only [hsplit, hx0, hx_all, hm1_cast]
+    nlinarith only [hsplit, hx0, hx_all, hm1_cast]
   have hcard : ((Finset.univ.erase (0 : Fin (m + 1))).card : ℝ) = (m : ℝ) := by
     have h1 : (Finset.univ.erase (0 : Fin (m + 1))).card = m := by
       rw [Finset.card_erase_of_mem (Finset.mem_univ 0), Finset.card_univ, Fintype.card_fin]
@@ -17081,13 +17086,13 @@ theorem small_offset_21g {m : ℕ} (nc : NormalizedCounterexample m)
     have hd : 1 < d := nc.hcrit k
     have hlo : d - r ≤ e := by
       have h1 : d ≤ e + r := by
-        calc d = ‖(a - nc.b) - (nc.ζ k - nc.b)‖ := by congr 1; ring
+        calc d = ‖(a - nc.b) - (nc.ζ k - nc.b)‖ := by dsimp [d]; congr 1; ring
           _ ≤ ‖a - nc.b‖ + ‖nc.ζ k - nc.b‖ := norm_sub_le _ _
           _ = r + e := rfl
           _ = e + r := add_comm r e
       linarith only [h1]
     have hhi : e ≤ d + r := by
-      calc e = ‖(nc.ζ k - a) + (a - nc.b)‖ := by congr 1; ring
+      calc e = ‖(nc.ζ k - a) + (a - nc.b)‖ := by dsimp [e]; congr 1; ring
         _ ≤ ‖nc.ζ k - a‖ + ‖a - nc.b‖ := norm_add_le _ _
         _ = d + r := by rw [norm_sub_rev]
     have hgeom : Q ^ 2 = (1 - t) * d ^ 2 + t * e ^ 2 - t * (1 - t) * r ^ 2 := by
@@ -17095,7 +17100,7 @@ theorem small_offset_21g {m : ℕ} (nc : NormalizedCounterexample m)
         dsimp [e, a, c]
         rw [norm_sub_rev]
         congr 1; ring
-      dsimp [Q, d]
+      dsimp [Q, d, r]
       rw [he_eq]
       simp only [Complex.sq_norm, Complex.normSq_apply, Complex.sub_re, Complex.sub_im,
         Complex.mul_re, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im]
@@ -17198,7 +17203,7 @@ theorem small_offset_W_bounds {m : ℕ} (nc : NormalizedCounterexample m)
         rw [← Finset.sum_sub_distrib]
         refine Finset.sum_congr rfl fun k _ => ?_
         have hne := hden_ne t ht0 ht1 k
-        field_simp [hne]; ring
+        rw [eq_div_iff hne, sub_mul, div_mul_cancel₀ _ hne]; ring
       rw [hdiff]
       calc ‖∑ k : Fin m, (t : ℂ) * v k ^ 2 / ((1 : ℂ) - (t : ℂ) * v k)‖
           ≤ ∑ k : Fin m, ‖(t : ℂ) * v k ^ 2 / ((1 : ℂ) - (t : ℂ) * v k)‖ := norm_sum_le _ _
@@ -17234,7 +17239,8 @@ theorem small_offset_W_bounds {m : ℕ} (nc : NormalizedCounterexample m)
         have hne1 := hden1_ne k
         have hnet := hden_ne t ht0 ht1 k
         simp only [Complex.ofReal_one, one_mul, Complex.ofReal_sub]
-        field_simp [hne1, hnet]; ring
+        rw [div_sub_div _ _ hne1 hnet]
+        congr 1; ring
       rw [hdiff]
       calc ‖∑ k : Fin m,
               ((1 - t : ℝ) : ℂ) * v k ^ 2 / (((1 : ℂ) - v k) * ((1 : ℂ) - (t : ℂ) * v k))‖
@@ -17261,8 +17267,8 @@ theorem small_offset_W_bounds {m : ℕ} (nc : NormalizedCounterexample m)
       rw [← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib]
       refine Finset.sum_congr rfl fun k _ => ?_
       have hne1 := hden1_ne k
-      simp only [Complex.ofReal_one, one_mul]
-      field_simp [hne1]; ring
+      simp only [one_mul]
+      rw [eq_div_iff hne1, sub_mul, sub_mul, div_mul_cancel₀ _ hne1]; ring
     rw [hdiff]
     calc ‖∑ k : Fin m, v k ^ 3 / ((1 : ℂ) - v k)‖
         ≤ ∑ k : Fin m, ‖v k ^ 3 / ((1 : ℂ) - v k)‖ := norm_sum_le _ _

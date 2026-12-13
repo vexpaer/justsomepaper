@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.3",
   "assessment_date": "2026-12-12",
-  "assessment_note": "279 rating entries; 4 Pending. 24 previous O entries independently reassessed on 2026-12-12, with provisional scope-based evidence and priority corrections. See docs/owl-rerating-2026-12-12.md.",
+  "assessment_note": "281 rating entries; 5 Pending. 24 previous O entries independently reassessed on 2026-12-12, with provisional scope-based evidence and priority corrections. See docs/owl-rerating-2026-12-12.md.",
   "score_scale": {
     "type": "open_ended",
     "total_max": null,
@@ -24,7 +24,7 @@
     "P": 158,
     "D": 54,
     "T": 11,
-    "Pending": 4
+    "Pending": 5
   },
   "projects": {
     "papers/duchi-m4-frobenius-all-dimensions": {
@@ -7963,6 +7963,27 @@
       ],
       "assessment_date": "2026-12-12",
       "assessment_scope": "Pending O.W.L. assessment. Mathematical priority and Lean priority are each 🟡 provisional first; the manuscript scope is limited to the two counterexample families and the mK_{2,2} lower-bound obstruction."
+    },
+    "papers/wowii-graph-conjecture-384b-maxcut": {
+      "grade": null,
+      "assessment": "pending",
+      "dimensions": {
+        "difficulty": null,
+        "originality": null,
+        "importance": null,
+        "reach": null,
+        "history_attention": null,
+        "method_innovation": null
+      },
+      "basis": "Newly indexed on 2026-12-13. Mathematics 🟡 provisional first partial Max-Cut 2-domination bound and 384b parameter regimes; full conjecture remains open. Lean 🟡 provisional first formalization of the exact partial theorem package. No O.W.L. score has been assigned.",
+      "evidence": [
+        "https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/WrittenOnTheWallII/GraphConjecture384b/",
+        "https://github.com/google-deepmind/formal-conjectures/pull/9281",
+        "https://github.com/vexpaer/justsomepaper/tree/main/papers/wowii-graph-conjecture-384b-maxcut",
+        "https://github.com/vexpaer/justsomepaper/actions/workflows/wowii-graph-conjecture-384b-maxcut-lean.yml"
+      ],
+      "assessment_date": "2026-12-13",
+      "assessment_scope": "Pending O.W.L. assessment. The project proves scoped partial results and fully formalizes those proved theorems; it does not resolve the full 384b conjecture. The manuscript's C++ searches through n≤17 were not independently reproduced because their source was not supplied."
     }
   }
 }

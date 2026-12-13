@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this scoped partial result or its Lean formalization, please cite the manuscript."
+title: "Structural Bounds, Max-Cut 2-Domination, and Lean 4 Formalization for Written on the Wall II Graph Conjecture 384b"
+authors:
+  - family-names: Wang
+    given-names: Ximing
+date-released: 2026-12-13
+type: article
+repository-code: "https://github.com/vexpaer/justsomepaper"
+abstract: >-
+  Partial results for Written on the Wall II Graph Conjecture 384b: a Max-Cut
+  2-domination bound on vertices of degree at least three, a triangle-count
+  cardinality bound, several proved parameter regimes, and a Lean 4.36.0
+  formalization of the proved partial theorems. The full conjecture remains open.

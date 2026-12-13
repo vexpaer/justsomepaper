@@ -1,0 +1,136 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}{Remark}
+
+\title{\textbf{Complete Existence, Bifurcation, and Stability Classification of Alternating-Sign Point-Vortex Horizontal-Circle Equilibria on an Infinite Cylinder}}
+\author{Ximing Wang}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve the open existence, uniqueness, bifurcation, and full two-dimensional linear stability problems for alternating-sign point-vortex relative equilibria on horizontal circles of the infinite cylinder $\mathbb{C}/2\pi\mathbb{Z}$, raised by Montaldi, Souli\`ere, and Tokieda (\emph{SIAM J. Appl. Dyn. Syst.} 2(3), 417--430, 2003, \S3). Using stereographic coordinates $s_k = -\cot(x_k/2)$ ($x_0 = 0$), we prove four main results: (1) for $N=4$ with asymmetric alternating strengths $\Gamma(a) = (1, -a, 1, -(1-a))$, no ordered horizontal-circle equilibrium exists for any $a \neq \tfrac{1}{2}$, accompanied by an exact triple-collision discriminant dichotomy $\max_{i<j<k}\Delta_{ijk} > 0 \iff a \neq \tfrac{1}{2}$; (2) for symmetric strengths $\Gamma = (1, -a, 1, -a)$ ($a > 0$), exact one-parameter continua exist at $a = \tfrac{1}{2}$ and $a = 2$, while the regular square $s = (0, -1, 0, 1)$ is unique for all $a \in (0,\infty)\setminus\{\tfrac{1}{2}, 2\}$; (3) for $N=6$ with $\Gamma = (1,-a,1,-a,1,-a)$, besides the regular hexagon existing for all $a$, a closed-form non-regular reflection-symmetric equilibrium branch $(u(a), v(a))$ bifurcates on $a \in (\tfrac{1}{2}, 3-\sqrt{6})\setminus\{a_*\}$, establishing discrete non-uniqueness; and (4) from the raw 2D cylinder Hamiltonian $H(x,y)$, $D^2 H|_{y=0} = \operatorname{diag}(A,-A)$ yields $L^2 = \operatorname{diag}((\Gamma^{-1}A)^2, (\Gamma^{-1}A)^2)$, proving universal exponential linear instability for $N\ge 2$ same-sign circles, the $N=4$ square for all $a \neq 0$, and the $N=6$ hexagon for all $a \neq 0$ via explicit alternating eigenmodes. All four theorems and the raw Hamiltonian reduction are formally verified end-to-end in pure \texttt{Init}-only Lean~4.36.0 (9 files, 4,501 lines, 99 theorems/lemmas, 0 \texttt{sorry}, core axioms only) and independently cross-checked in Python/SymPy.
+\end{abstract}
+
+\section{Governing Equations and Stereographic Reduction}
+Consider $N$ point vortices with circulations $\Gamma_0, \dots, \Gamma_{N-1} \in \mathbb{R}\setminus\{0\}$ on the infinite cylinder $\mathbb{C}/2\pi\mathbb{Z}$ with coordinates $(x_k, y_k) \in (\mathbb{R}/2\pi\mathbb{Z}) \times \mathbb{R}$. The raw Hamiltonian is
+\begin{equation}\label{eq:raw-ham}
+H(x,y) = -\frac{1}{4\pi} \sum_{0 \le k < l < N} \Gamma_k \Gamma_l \ln\!\big(2\cosh(y_k - y_l) - 2\cos(x_k - x_l)\big),
+\end{equation}
+with canonical equations $\Gamma_k \dot{x}_k = \partial H/\partial y_k$ and $\Gamma_k \dot{y}_k = -\partial H/\partial x_k$. On a horizontal circle $y_k = 0$ ($k=0,\dots,N-1$), $\sinh(y_k - y_l) = 0$ gives $\dot{x}_k = 0$ identically, while $\dot{y}_k = 0$ reduces to
+\begin{equation}\label{eq:circle-force}
+F_k^{\mathrm{trig}} := \sum_{l \neq k} \Gamma_l \cot\!\left(\frac{x_k - x_l}{2}\right) = 0, \qquad k = 0, \dots, N-1.
+\end{equation}
+Fixing $x_0 = 0$ by rotational invariance and introducing stereographic coordinates $s_k = -\cot(x_k/2)$ for $k \ge 1$ (with $s_0 = 0$ as a formal slot), the cotangent addition formula transforms \eqref{eq:circle-force} into the exact rational system
+\begin{equation}\label{eq:stereo-force}
+F_0(s) = \sum_{l=1}^{N-1} \Gamma_l s_l, \qquad
+F_k(s) = -\Gamma_0 s_k + \sum_{\substack{l=1 \\ l \neq k}}^{N-1} \Gamma_l \frac{s_k s_l + 1}{s_k - s_l} \quad (k \ge 1).
+\end{equation}
+Ordered positions $0 = x_0 < x_1 < \dots < x_{N-1} < 2\pi$ correspond bijectively to $s_1 < s_2 < \dots < s_{N-1}$.
+
+\section{Main Results}
+
+\begin{theorem}[$N=4$ Asymmetric Nonexistence and Triple-Collision Dichotomy]\label{thm:1}
+Let $\Gamma(a) = (1, -a, 1, -(1-a))$. For every $a \neq \tfrac{1}{2}$ and every ordered tuple $s = (0, s_1, s_2, s_3)$ with $s_1 < s_2 < s_3$, $s$ cannot satisfy $F_k(s) = 0$ for all $k \in \{0,1,2,3\}$. Specifically, clearing denominators in $F_2(s)$ yields the exact algebraic identity
+\begin{equation}\label{eq:thm1-elim}
+(-a)(s_2 - s_1)(s_2 - s_3) F_2(s) + (a - 1)(s_2^2 + 1) F_0(s) = (2a - 1)(s_2 - s_3)(s_2^2 + 1) \neq 0.
+\end{equation}
+In particular, at the rational witness $a = \tfrac{9}{20}$, no ordered horizontal-circle equilibrium exists. Moreover, the triple-collision discriminants $\Delta_{ijk} := \Gamma_i\Gamma_j + \Gamma_j\Gamma_k + \Gamma_k\Gamma_i$ satisfy $\Delta_{012} = 1 - 2a$, $\Delta_{023} = 2a - 1$, and $\Delta_{013} = \Delta_{123} = -a^2 + a - 1 < 0$, so
+\[
+\max_{0 \le i < j < k < 4} \Delta_{ijk} > 0 \iff a \neq \tfrac{1}{2}.
+\]
+\end{theorem}
+
+\begin{theorem}[$N=4$ Symmetric Classification]\label{thm:2}
+Let $\Gamma = (1, -a, 1, -a)$ with $a > 0$, and let $s = (0, s_1, s_2, s_3)$ with $s_1 < s_2 < s_3$.
+\begin{enumerate}
+\item At $a = \tfrac{1}{2}$, there is an exact one-parameter continuum of ordered equilibria
+\[
+s(t) = \left(0, -\frac{1}{t}, \frac{t^2 - 1}{2t}, t\right), \qquad t > 0.
+\]
+\item At $a = 2$, there is an exact one-parameter continuum of ordered equilibria
+\[
+s(t) = (0, -t, 0, t), \qquad t > 0.
+\]
+\item For every $a \in (0,\infty) \setminus \{\tfrac{1}{2}, 2\}$, the regular square $s = (0, -1, 0, 1)$ is the unique ordered horizontal-circle equilibrium.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+From $F_0 = 0$ we get $s_2 = a(s_1 + s_3)$. Eliminating $s_2$ from $F_2 = 0$ factors out $a(s_1 + s_3)(s_1 s_3 + 1) = 0$. When $s_1 + s_3 = 0$, $s_2 = 0$ and $F_1 = \tfrac{(2-a)(1-s_1^2)}{2s_1} = 0$, giving $s_1 = -1, s_3 = 1$ for $a \neq 2$ and the continuum $s_3 = t > 0$ at $a = 2$. When $s_1 s_3 = -1$, clearing denominators in $F_2 = 0$ yields $(2a - 1)(s_1 + s_3) \cdot (\text{strictly positive factor}) = 0$, forcing $s_1 + s_3 = 0$ (hence the square) for $a \neq \tfrac{1}{2}$, and the continuum $s(t)$ at $a = \tfrac{1}{2}$.
+\end{proof}
+
+\begin{theorem}[$N=6$ Alternating Hexagon and Non-Regular Bifurcation Branch]\label{thm:3}
+Consider $\Gamma = (1, -a, 1, -a, 1, -a)$ with reflection-symmetric stereographic coordinates $s = (0, -s_2, -s_3, 0, s_3, s_2)$ with $s_2 > s_3 > 0$.
+\begin{enumerate}
+\item \textbf{Regular hexagon:} For every $a \in \mathbb{R}$, setting $s_2 = 3s_3$ with $3s_3^2 = 1$ gives an ordered equilibrium for all $a$.
+\item \textbf{Non-regular bifurcation branch:} Let $u = s_2^2$ and $v = s_3^2$. The equilibrium equations $F_1 = -F_5 = 0$ and $F_2 = -F_4 = 0$ reduce to $P_1(a,u,v) = 0$ and $P_2(a,u,v) = 0$, which admit the closed-form rational branch
+\begin{equation}\label{eq:thm3-branch}
+u(a) = \frac{a(3a^2 - 6a + 1)}{(a - 2)(a^2 - 6a + 3)}, \qquad
+v(a) = \frac{-(2a - 1)(3a^2 - 6a + 1)}{a^2 - 6a + 3}.
+\end{equation}
+On the open interval $a \in (\tfrac{1}{2}, 3 - \sqrt{6}) \setminus \{a_*\}$, where $a_* = \tfrac{11 - 2\sqrt{10}}{9} \approx 0.51949$ is the root of $9a^2 - 22a + 9 = 0$, we have the exact separation identities
+\begin{align*}
+u - v &= \frac{2(a-1)^2(3a^2-6a+1)}{(a-2)(a^2-6a+3)} > 0, \\
+u - 3 &= \frac{2(9a^2-22a+9)}{(a-2)(a^2-6a+3)} \neq 0, \qquad
+3v - 1 = \frac{-2a(9a^2-22a+9)}{a^2-6a+3} \neq 0,
+\end{align*}
+ensuring $u(a) > v(a) > 0$ and strict distinctness from the regular hexagon $(u=3, v=\tfrac{1}{3})$.
+\item \textbf{Rational witnesses:} At $a = \tfrac{13}{25}$ and $a = \tfrac{11}{20}$, we obtain exact rational equilibrium coordinates $(u,v) = (\tfrac{5317}{1739}, \tfrac{409}{1175})$ and $(\tfrac{6127}{29}, \tfrac{557}{10})$, respectively.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Full 2D Cylinder Linear Instability]\label{thm:4}
+Differentiating \eqref{eq:raw-ham} twice at $y = 0$ gives the block-diagonal Hessian $D^2 H|_{y=0} = \operatorname{diag}(A, -A)$, where $A_{kl} = -\Gamma_k\Gamma_l c_{kl}$ ($l \neq k$), $A_{kk} = \sum_{l \neq k} \Gamma_k\Gamma_l c_{kl}$, and $c_{kl} = \big(2\sin^2\!\big(\tfrac{x_k - x_l}{2}\big)\big)^{-1} > 0$. Consequently, the linearized system $(\dot{u}, \dot{v}) = L(u,v) = (-\Gamma^{-1}A v, -\Gamma^{-1}A u)$ satisfies $L^2 = \operatorname{diag}((\Gamma^{-1}A)^2, (\Gamma^{-1}A)^2)$, so every nonzero real eigenvalue $\mu \in \mathbb{R}\setminus\{0\}$ of $G := \Gamma^{-1}A$ produces an exponential eigenpair $(v, -v)$ with growth rate $+\mu$ and $(v, v)$ with $-\mu$. In particular:
+\begin{enumerate}
+\item \textbf{Same-sign circles ($N \ge 2$):} For $\Gamma_k > 0$, $G_{kk} = \sum_{l \neq k} \Gamma_l c_{kl} > 0$, and for $N=2$ with $\Gamma = (1,1)$ at $(0,\pi)$, $G(1,-1)^\top = 1\cdot (1,-1)^\top$ gives $\mu = 1$.
+\item \textbf{$N=4$ square:} For $\Gamma = (1,-a,1,-a)$ ($a \neq 0$), $G$ has exact spectrum $\{0, 1-2a, 2-a, 2(1-a)\}$ with eigenvectors $(1,1,1,1)^\top$, $(-1,0,1,0)^\top$, $(0,-1,0,1)^\top$, and $(a,1,a,1)^\top$, so at least one eigenvalue is nonzero for every $a \neq 0$.
+\item \textbf{$N=6$ hexagon:} For $\Gamma = (1,-a,1,-a,1,-a)$ ($a \neq 0$), if $a \neq 1$ then $v_{\mathrm{alt}} = (a,1,a,1,a,1)^\top$ is an exact eigenvector with $\mu = \tfrac{9}{2}(1-a) \neq 0$; if $a = 1$ then $v_{a=1} = (-1,-3,0,3,1,0)^\top$ is an exact eigenvector with $\mu = 2 \neq 0$. Thus the alternating hexagon is universally exponentially unstable for all $a \neq 0$.
+\end{enumerate}
+\end{theorem}
+
+\section{Formal Verification and Independent Cross-Checks}
+All four theorems and the raw Hamiltonian reduction were formalized from first principles in pure \texttt{Init}-only Lean~4.36.0 (no Mathlib, no \texttt{sorry}, no \texttt{native\_decide}, and core axioms \texttt{[propext, Classical.choice, Quot.sound]} only). Table~\ref{tab:lean-summary} summarizes the Lean project structure alongside the independent Python/SymPy script \texttt{verify\_cylinder\_alternating.py} (4/4 theorem suites passing).
+
+\begin{table}[h]
+\centering
+\caption{Summary of the pure \texttt{Init}-only Lean~4.36.0 formalization (\texttt{lake build}: 20/20 jobs, 0 warnings).}
+\label{tab:lean-summary}
+{\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{llrr}
+\toprule
+Module & Content & Lines & Thms \\
+\midrule
+\texttt{OrderedField.lean} & Generic ordered-field abstraction & 245 & 43 \\
+\texttt{Ring.lean} & Reflective multivariate polynomial normalizer & 347 & 14 \\
+\texttt{RawHamiltonian.lean} & Cylinder $H(x,y)$, $F_k$, $D^2 H|_{y=0}=\operatorname{diag}(A,-A)$ & 300 & 12 \\
+\texttt{FourVortexNonexistence.lean} & Theorem~\ref{thm:1} ($a \neq \tfrac{1}{2}$, witness $\tfrac{9}{20}$, $\Delta_{ijk}$) & 294 & 5 \\
+\texttt{FourVortexClassification.lean} & Theorem~\ref{thm:2} (continua $a=\tfrac{1}{2},2$; unique square) & 662 & 6 \\
+\texttt{SixVortexBifurcation.lean} & Theorem~\ref{thm:3} (hexagon, branch $u(a),v(a)$, witnesses) & 1,413 & 10 \\
+\texttt{CylinderStability.lean} & Theorem~\ref{thm:4} (universal instability, $N=2,4,6$) & 1,197 & 9 \\
+\texttt{AxiomAudit.lean} \& root & Axiom audits (\texttt{\#print axioms}) & 43 & 0 \\
+\midrule
+\textbf{Total} & \textbf{9 files, 0 \texttt{sorry}, core axioms only} & \textbf{4,501} & \textbf{99} \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{MST2003}
+J.~Montaldi, A.~Souli\`ere, and T.~Tokieda,
+\emph{Vortex dynamics on a cylinder},
+SIAM J. Appl. Dyn. Syst. \textbf{2}(3) (2003), 417--430.
+\href{https://arxiv.org/abs/math/0210028}{arXiv:math/0210028}.
+\end{thebibliography}
+
+\end{document}

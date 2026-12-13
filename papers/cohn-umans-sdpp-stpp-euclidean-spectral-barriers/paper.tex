@@ -42,16 +42,16 @@
 \newcommand{\rk}{\operatorname{rk}}
 \newcommand{\Rtilde}{\widetilde{R}}
 
-\title{\textbf{Unconditional Euclidean-Spectral Barriers for the Cohn--Umans Group-Theoretic Matrix Multiplication Framework: Refutation of the Abelian SDPP Conjecture and Exact Rectangular STPP/USP Bounds}}
+\title{\textbf{Euclidean-Spectral Bounds for the Cohn--Umans Framework}}
 
-\author{Independent Research Note \\ \texttt{vexpaer/justsomepaper}}
+\author{Ximing Wang}
 \date{December 13, 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We establish unconditional, quantitative upper bounds across the Cohn--Umans (FOCS 2003) and Cohn--Kleinberg--Szegedy--Umans (CKSU, FOCS 2005) group-theoretic framework for fast matrix multiplication by combining group-algebra tensor restrictions with the Euclidean geometry of Strassen's asymptotic spectrum of tensors ($\omega_{\F} = 9/4$ and the exact third-order spectrahedral edge-weight region $\mathcal{P}_{3,\F}$ established in November--December 2026). Our results hold with \emph{no bounded-exponent or bounded-rank hypothesis} on the underlying finite groups and separate single-copy exact finite-group inequalities from asymptotic capacity barriers:
+We derive quantitative upper bounds from the cited spectral theorems across the Cohn--Umans (FOCS 2003) and Cohn--Kleinberg--Szegedy--Umans (CKSU, FOCS 2005) group-theoretic framework for fast matrix multiplication by combining group-algebra tensor restrictions with the Euclidean geometry of Strassen's asymptotic spectrum of tensors ($\omega_{\F} = 9/4$ and the exact third-order spectrahedral edge-weight region $\mathcal{P}_{3,\F}$ established in November--December 2026). Our results hold with \emph{no bounded-exponent or bounded-rank hypothesis} on the underlying finite groups and separate single-copy exact finite-group inequalities from asymptotic capacity barriers:
 \begin{enumerate}
   \item \textbf{Exact Spectrahedral STPP \& Non-Abelian QFT SLOCC Barrier (Theorem~\ref{thm:stpp-spectrahedron}):} For every finite group $G$ and every field $\F$ with $\operatorname{char}(\F)\nmid |G|$ over which $\F[G] \cong \bigoplus_{\rho \in \widehat{G}} M_{d_\rho}(\F)$ splits (in particular $\F=\C$, where the group-algebra tensor $T_{\C[G]}$ is the tripartite quantum state decomposed by the non-abelian Quantum Fourier Transform), any simultaneous triple product property (STPP) realization of $\langle a_1,b_1,c_1\rangle,\dots,\langle a_n,b_n,c_n\rangle$ in $G$ satisfies the exact single-copy inequality
   \[\sum_{i=1}^n a_i^{\theta_1} b_i^{\theta_2} c_i^{\theta_3} \le \sum_{\rho\in\widehat{G}} d_\rho^{\theta_1+\theta_2+\theta_3} \qquad \text{for all } (\theta_1,\theta_2,\theta_3) \in \mathcal{P}_{3,\F}.\]
@@ -107,13 +107,13 @@ For positive integers $a,b,c$, let $\langle a,b,c\rangle \in \F^{ab} \otimes \F^
 \label{lem:group-restriction}
 Let $G$ be a finite group and let $\F$ be a field with $\operatorname{char}(\F)\nmid |G|$ over which the group algebra splits as $\F[G] \cong \bigoplus_{\rho \in \widehat{G}} M_{d_\rho}(\F)$ (in particular, $\F = \C$ with character degrees $\{d_\rho\}_{\rho\in\widehat{G}}$ satisfying $\sum_\rho d_\rho^2 = |G|$).
 \begin{enumerate}
-  \item The structure tensor $T_{\F[G]}$ is isomorphic (over $\C$, locally unitarily equivalent via the non-abelian QFT) to $\bigoplus_{\rho \in \widehat{G}} \langle d_\rho, d_\rho, d_\rho\rangle$.
+  \item The structure tensor $T_{\F[G]}$ is isomorphic under invertible local maps to $\bigoplus_{\rho \in \widehat{G}} \langle d_\rho, d_\rho, d_\rho\rangle$.
   \item If $(S_i,T_i,U_i)_{i=1}^n$ satisfy the STPP in $G$ with $(a_i,b_i,c_i) = (|S_i|,|T_i|,|U_i|)$, then we have the exact single-copy restriction
   \[\bigoplus_{i=1}^n \langle a_i, b_i, c_i\rangle \le T_{\F[G]} \cong \bigoplus_{\rho \in \widehat{G}} \langle d_\rho, d_\rho, d_\rho\rangle.\]
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-Part~(1) is Maschke's theorem and the Wedderburn--Artin isomorphism, which over $\C$ is implemented by the unitary non-abelian Fourier transform on $\C[G]$. Part~(2) is the tensor reformulation of CKSU~\cite[Theorem~5.3]{CKSU05}: embedding the $i$-th pair of matrices $(M^{(i)}, N^{(i)})$ via $\sum_{i=1}^n \sum_{s\in S_i, t\in T_i} M^{(i)}_{s,t} s^{-1}t$ and $\sum_{i=1}^n \sum_{t'\in T_i, u\in U_i} N^{(i)}_{t',u} (t')^{-1}u$ in $\F[G]$ and reading off the coefficients of $s^{-1}u$ ($s\in S_i, u\in U_i$) defines explicit linear maps on the three tensor factors realizing $\bigoplus_{i=1}^n \langle a_i,b_i,c_i\rangle$ as a single-copy restriction of $T_{\F[G]}$.
+Part~(1) is the Wedderburn--Artin algebra isomorphism. For clarity, the complex \emph{unitary} Fourier transform, with the counting inner product and the Frobenius metric on each block, gives the weighted block tensor $\bigoplus_\rho\sqrt{|G|/d_\rho}\,\langle d_\rho,d_\rho,d_\rho\rangle$. In fact $\widehat{f*h}_\rho=\sqrt{|G|/d_\rho}\,\widehat f_\rho\widehat h_\rho$. Removing the block scalars is invertible local rescaling, not generally a local unitary. For example, for $S_3$ the normalized unweighted block tensor has one-leg eigenvalues $1/10$ twice and $1/5$ four times, whereas the group tensor has six copies of $1/6$. Part~(2) is the tensor reformulation of CKSU~\cite[Theorem~5.3]{CKSU05}: embedding the $i$-th pair of matrices $(M^{(i)}, N^{(i)})$ via $\sum_{i=1}^n \sum_{s\in S_i, t\in T_i} M^{(i)}_{s,t} s^{-1}t$ and $\sum_{i=1}^n \sum_{t'\in T_i, u\in U_i} N^{(i)}_{t',u} (t')^{-1}u$ in $\F[G]$ and reading off the coefficients of $s^{-1}u$ ($s\in S_i, u\in U_i$) defines explicit linear maps on the three tensor factors realizing $\bigoplus_{i=1}^n \langle a_i,b_i,c_i\rangle$ as a single-copy restriction of $T_{\F[G]}$.
 \end{proof}
 
 \subsection{The Exact Third-Order Spectral Edge-Weight Spectrahedron}
@@ -141,14 +141,14 @@ where $J$ is the $3\times 3$ all-ones matrix. Then:
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-Part~(1) is Theorem~1.6 of~\cite{Zhou2026} (building on the Euclidean Hilbert-space placement construction of~\cite{OpenAI379}). For Part~(2), let $\mathbf{1} = (1,1,1)^\top$. Since $J - 2P \succeq 0$, we have $0 \le \mathbf{1}^\top (J - 2P) \mathbf{1} = 9 - 4(\theta_1+\theta_2+\theta_3)$, giving $\theta_1+\theta_2+\theta_3 \le 9/4$; equality holds iff $(J - 2P)\mathbf{1} = 0$, which forces $1 - 2\theta_1 - 2\theta_3 = 1 - 2\theta_1 - 2\theta_2 = 1 - 2\theta_2 - 2\theta_3 = -1/2$, i.e., $\theta_1=\theta_2=\theta_3=3/4$.
+Part~(1) is Theorem~1.6 of~\cite{Zhou2026} (building on the Euclidean Hilbert-space placement construction of~\cite{OpenAI379}). For Part~(2), let $\mathbf{1} = (1,1,1)^\top$. Since $J - 2P \succeq 0$, we have $0 \le \mathbf{1}^\top (J - 2P) \mathbf{1} = 9 - 4(\theta_1+\theta_2+\theta_3)$, giving $\theta_1+\theta_2+\theta_3 \le 9/4$; equality holds iff $(J - 2P)\mathbf{1} = 0$, which forces $3 - 2\theta_1 - 2\theta_3 = 3 - 2\theta_1 - 2\theta_2 = 3 - 2\theta_2 - 2\theta_3 = 0$, i.e., $\theta_1=\theta_2=\theta_3=3/4$.
 
 For Part~(3), when $(r_1+r_2)r_3 \le r_1 r_2$, the vertex $\theta = (1,1,0) \in \mathcal{P}_{3,\F}$ (where $J - 2P$ has rows $(1,-1,1),(-1,1,-1),(1,-1,1)$, rank $1$, PSD) achieves $r_1 + r_2$, matching~\eqref{eq:Psi}. In the active regime $(r_1+r_2)r_3 > r_1 r_2$, direct differentiation of $\Psi$ yields
 \[\theta_1^* = \frac{(r_1 r_2 + r_1 r_3 - r_2 r_3)(r_1 r_2 + r_1 r_3 + r_2 r_3)}{4 r_1^2 r_2 r_3}, \quad \theta_2^* = \frac{(r_1 r_2 - r_1 r_3 + r_2 r_3)(r_1 r_2 + r_1 r_3 + r_2 r_3)}{4 r_1 r_2^2 r_3},\]
 \[\theta_3^* = \frac{((r_1+r_2)r_3 - r_1 r_2)(r_1 r_2 + r_1 r_3 + r_2 r_3)}{4 r_1 r_2 r_3^2}.\]
 By Euler's identity for positively $1$-homogeneous functions, $r_1\theta_1^* + r_2\theta_2^* + r_3\theta_3^* = \Psi(r_1,r_2,r_3)$, and a direct symbolic calculation (verified in \texttt{verify\_round13.py}, Suite~1) shows $\det(J - 2P^*) = 0$ with all $2\times 2$ principal minors nonnegative, so $\theta^* \in \partial \mathcal{P}_{3,\F}$.
 
-For Part~(4), if $(r_1+r_2)r_3 \le r_1 r_2$, then $r_3 \le \frac{r_1 r_2}{r_1+r_2} \le \frac{r_1+r_2}{4}$, so $\frac{3}{4}(r_1+r_2+r_3) \le \frac{15}{16}(r_1+r_2) < r_1+r_2 = \Psi(r_1,r_2,r_3)$. In the active regime, substituting $r_3 = w > 0$, $r_2 = w+v$, $r_1 = w+v+u$ ($u,v \ge 0$) into $4 r_1 r_2 r_3(\Psi(r_1,r_2,r_3) - \frac{3}{4}(r_1+r_2+r_3))$ produces a polynomial in $(u,v,w)$ with strictly positive coefficients on every monomial involving $u$ or $v$ and zero constant term at $u=v=0$ (verified symbolically in \texttt{verify\_round13.py}, Suite~1). Thus $\Psi(r_1,r_2,r_3) \ge \frac{3}{4}(r_1+r_2+r_3)$ with equality iff $u=v=0$, i.e., $r_1=r_2=r_3$.
+For Part~(4), if $(r_1+r_2)r_3 \le r_1 r_2$, then $r_3 \le \frac{r_1 r_2}{r_1+r_2} \le \frac{r_1+r_2}{4}$, so $\frac{3}{4}(r_1+r_2+r_3) \le \frac{15}{16}(r_1+r_2) < r_1+r_2 = \Psi(r_1,r_2,r_3)$. In the active regime, $4r_1r_2r_3(\Psi-\tfrac34\sum_i r_i)$ is one half of the sum of squared pairwise differences of $r_1r_2,r_1r_3,r_2r_3$, which is nonnegative with equality exactly when all three $r_i$ coincide.
 \end{proof}
 
 \section{Exact Spectrahedral STPP Inequalities and QFT SLOCC Barriers}
@@ -177,13 +177,19 @@ By Lemma~\ref{lem:group-restriction}(2), $\bigoplus_{i=1}^n \langle a_i,b_i,c_i\
 When $G = H$ is abelian, $d_\rho = 1$ for all $\rho \in \widehat{H}$ and $|\widehat{H}| = |H|$, so the right-hand side equals $|H|$ identically for every $\theta \in \mathcal{P}_{3,\F}$. Taking the supremum over $\theta \in \mathcal{P}_{3,\F}$ gives~\eqref{eq:abelian-stpp-spec}, and in the uniform case Proposition~\ref{prop:spectrahedron}(3) yields~\eqref{eq:abelian-uniform-stpp}.
 \end{proof}
 
+
+\paragraph{Nonuniform families.} In the abelian case the full spectral inequality is equivalently
+\[
+ \log_2 |H|\ge \max_{p\in\Delta_n}\left[H_2(p)+\Psi\!\left(\sum_i p_i(\log_2 a_i,\log_2 b_i,\log_2 c_i)\right)\right].
+\]
+This follows from the Gibbs variational identity for $\log_2\sum_i2^{u_i}$ and interchanging the two maxima. In the nonabelian case the same expression is bounded above by $\log_2\sum_\rho d_\rho^{9/4}$. This is not an extra hypothesis on the compositions.
 \begin{remark}[Quantum Information Interpretation and Modular Characteristic]
-Over $\F = \C$, Theorem~\ref{thm:stpp-spectrahedron} is an exact single-copy SLOCC entanglement-routing ceiling: no combinatorial projection of the tripartite group-algebra state $|\Psi_G\rangle$ (equivalently, its QFT decomposition $\bigoplus_{\rho\in\widehat{G}} \langle d_\rho,d_\rho,d_\rho\rangle$) can distill $n$ independent tripartite EPR-triangle states $\langle a_i,b_i,c_i\rangle$ violating~\eqref{eq:stpp-spec}. Moreover, even when $\operatorname{char}(\F) = p \mid |G|$ (modular representation theory, where $\F[G]$ is not semisimple), Lemma~\ref{lem:group-restriction}(2) still yields the single-copy restriction $\bigoplus_{i=1}^n \langle a_i,b_i,c_i\rangle \le T_{\F[G]}$, and hence $\sum_{i=1}^n a_i^{\theta_1} b_i^{\theta_2} c_i^{\theta_3} \le \phi_\theta(T_{\F[G]})$ for all $\theta \in \mathcal{P}_{3,\F}$.
+Over $\F = \C$, Theorem~\ref{thm:stpp-spectrahedron} is an exact single-copy SLOCC entanglement-routing ceiling: no combinatorial projection of the tripartite group-algebra state $|\Psi_G\rangle$ (or its locally invertible, unweighted block representation) can distill $n$ independent tripartite EPR-triangle states $\langle a_i,b_i,c_i\rangle$ violating~\eqref{eq:stpp-spec}. Moreover, even when $\operatorname{char}(\F) = p \mid |G|$ (modular representation theory, where $\F[G]$ is not semisimple), Lemma~\ref{lem:group-restriction}(2) still yields the single-copy restriction $\bigoplus_{i=1}^n \langle a_i,b_i,c_i\rangle \le T_{\F[G]}$, and hence $\sum_{i=1}^n a_i^{\theta_1} b_i^{\theta_2} c_i^{\theta_3} \le \phi_\theta(T_{\F[G]})$ for all $\theta \in \mathcal{P}_{3,\F}$.
 \end{remark}
 
-\section{Unconditional Refutation of CKSU (FOCS 2005) Conjecture 4.7}
+\section{Quantitative Consequences for CKSU (FOCS 2005) Conjecture 4.7}
 
-We now apply the Euclidean spectral point $\theta = (3/4, 3/4, 3/4) \in \mathcal{P}_{3,\C}$ to the simultaneous double product property (SDPP) of CKSU~\cite[Section~4]{CKSU05}.
+The refutation follows from CKSU's original theorem and the published matrix exponent, not from a new independent refutation. We record the explicit exponent gap. We now apply the Euclidean spectral point $\theta = (3/4, 3/4, 3/4) \in \mathcal{P}_{3,\C}$ to the simultaneous double product property (SDPP) of CKSU~\cite[Section~4]{CKSU05}.
 
 \begin{theorem}[Universal SDPP Barrier and Refutation of CKSU Conjecture 4.7]
 \label{thm:sdpp-refutation}
@@ -278,7 +284,7 @@ For Part~(2), given a local strong USP $U \subseteq \{1,2,3\}^k$ of composition 
 \[|U| \cdot 2^{\Psi(p_1 k \log_2(m-1),\, p_2 k \log_2(m-1),\, p_3 k \log_2(m-1))} \le m^k.\]
 Since $\Psi$ is positively $1$-homogeneous, the exponent equals $k\log_2(m-1)\cdot\Psi(p_1,p_2,p_3)$, proving~\eqref{eq:skew-susp}. Differentiating $g(x) = x/(x-1)^\psi$ gives $g'(x) = 0 \iff x = 1/(1-\psi)$.
 
-For Part~(3), applying Blasiak et al.~\cite[Theorems~3.3 and~4.14]{BCC+17} to the same STPP construction in $\Z_q^k$ ($q$ a prime power) yields a border tricolored sum-free set of size at least $|U|\cdot \frac{(q-1)^k}{(q-1)^{p_1 k}+(q-1)^{p_2 k}+(q-1)^{p_3 k}} = \Theta(|U|(q-1)^{(1-p_1)k})$, which is bounded above by $(q J(q))^k$ after tensor-power amplification (Lemma~3.4 of~\cite{BCC+17}), giving $C_{\sUSP}(p) \le \inf_q q J(q)/(q-1)^{1-p_1}$. As $p_1$ increases from $1/3$, $1-p_1$ decreases (weakening the cap-set bound), while $\Psi(p_1, \frac{1-p_1}{2}, \frac{1-p_1}{2})$ strictly increases (strengthening~\eqref{eq:skew-susp}). Evaluating both bounds to 55-digit precision in \texttt{verify\_round13.py} (Suite~3) yields the unique crossover $p_1^* = 0.348576723840895\ldots$ (see Table~\ref{tab:usp}).
+For Part~(3), applying Blasiak et al.~\cite[Theorems~3.3 and~4.14]{BCC+17} to the same STPP construction in $\Z_q^k$ ($q$ a prime power) yields a border tricolored sum-free set of size at least $|U|\cdot \frac{(q-1)^k}{(q-1)^{p_1 k}+(q-1)^{p_2 k}+(q-1)^{p_3 k}} = \Theta(|U|(q-1)^{(1-p_1)k})$, which is bounded above by $(q J(q))^k$ after tensor-power amplification (Lemma~3.4 of~\cite{BCC+17}), giving $C_{\sUSP}(p) \le \inf_q q J(q)/(q-1)^{1-p_1}$. As $p_1$ increases from $1/3$, $1-p_1$ decreases (weakening the cap-set bound), while $\Psi(p_1, \frac{1-p_1}{2}, \frac{1-p_1}{2})$ strictly increases (strengthening~\eqref{eq:skew-susp}). The integer and rational certificates in \texttt{SPECTRAL-AUDIT.md} establish that $q=3$ minimizes the cap-set expression over all prime powers throughout the symmetric-tail interval, and certify opposite comparison signs at $p_1=.348$ and $.349$. Strict monotonicity then proves a unique crossover; numerical evaluation gives $p_1^*\approx 0.348576723840895$.
 
 For Part~(4), CKSU~\cite[Theorem~6.6]{CKSU05} associates to any local $\mathcal{C}$-USP $U \subseteq \Gamma^k$ an STPP family in $H^k$ with $|A_u| = \prod_{i=1}^k |A(u_i)| = 2^{k\alpha_A(p)}$ (and similarly for $B_u, C_u$). Applying~\eqref{eq:abelian-uniform-stpp} in $H^k$ immediately yields~\eqref{eq:h-chart}.
 \end{proof}
@@ -329,7 +335,7 @@ Let $G$ be any finite group with complex character degrees $\{d_\rho\}_{\rho\in\
 \begin{proof}
 For Part~(1), by Proposition~\ref{prop:spectrahedron}(2) every $\theta \in \mathcal{P}_{3,\C}$ has $\theta_1+\theta_2+\theta_3 \le 9/4$, and since $d_\rho \ge 1$, $\sum_\rho d_\rho^{\theta_1+\theta_2+\theta_3} \le \sum_\rho d_\rho^{9/4}$. Taking $\sup_{\theta\in\mathcal{P}_{3,\C}}$ on the left-hand side of~\eqref{eq:stpp-spec} at $n=1$ gives~\eqref{eq:nonabelian-rect}, while $\sum_\rho d_\rho^{9/4} \le D(G)^{1/4}\sum_\rho d_\rho^2 = D(G)^{1/4}|G|$. Evaluating at $\theta = (3/4,3/4,3/4)$ yields $(|S||T||U|)^{3/4} \le \sum_\rho d_\rho^{9/4}$, proving~\eqref{eq:nonabelian-beta}.
 
-Part~(2) follows directly from comparing $D(G)^{1/3}|G|^{4/3}$ against $2^{-3/2}|G|^{3/2}$ and $m^2|G|$. For Part~(3), an extraspecial $p$-group $p^{1+2k}$ has $p^{2k}$ linear characters ($d_\rho=1$) and $p-1$ faithful irreducible characters of degree $d_\rho = p^k$ (so $p^{2k}\cdot 1^2 + (p-1)p^{2k} = p^{2k+1} = |G|$). Substituting into~\eqref{eq:nonabelian-beta} gives $\beta(p^{1+2k}) \le (p^{2k} + (p-1)p^{9k/4})^{4/3}$. The ratio to Neumann's bound is bounded above by $2\sqrt{2}(p-1)^{4/3}/p^{3/2} \cdot (1 + O(p^{-k/4}))$; direct 55-digit verification in \texttt{verify\_round13.py} (Suite~4) confirms strict improvement for every prime $p \ge 509$ and $k \ge 1$ (while $p=503, k=1$ has ratio $1.00077$).
+Part~(2) follows directly from comparing $D(G)^{1/3}|G|^{4/3}$ against $2^{-3/2}|G|^{3/2}$ and $m^2|G|$. For Part~(3), an extraspecial $p$-group $p^{1+2k}$ has $p^{2k}$ linear characters ($d_\rho=1$) and $p-1$ faithful irreducible characters of degree $d_\rho = p^k$ (so $p^{2k}\cdot 1^2 + (p-1)p^{2k} = p^{2k+1} = |G|$). Substituting into~\eqref{eq:nonabelian-beta} gives $\beta(p^{1+2k}) \le (p^{2k} + (p-1)p^{9k/4})^{4/3}$. The ratio to Neumann's bound is bounded above by $2\sqrt{2}(p-1)^{4/3}/p^{3/2} \cdot (1 + O(p^{-k/4}))$; the exact, uniform comparison in \texttt{SPECTRAL-AUDIT.md} proves strict improvement if and only if $p\ge509$ for every $k\ge1$. For the positive direction divide the spectral estimate by $N_0=|G|^{3/2}/2^{3/2}$: the ratio is $2^{3/2}p^{-1/6}(1-1/p+p^{-1-k/4})^{4/3}$, below one for $p\ge512$. At $p=509$, using $p^{-k/4}<1/4$ reduces it to the exact integer comparison $512(4p-3)^8<p(4p)^8$. Since Neumann's exact estimate is greater than $N_0$, this suffices for all primes at least $509$.
 \end{proof}
 
 \begin{remark}[Honest Comparison on Quasirandom Simple Groups]

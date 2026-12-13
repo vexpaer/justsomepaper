@@ -54,7 +54,8 @@ theorem rotateHerm_reconstruct (O : R8Matrix) (hO : O*Oᵀ=1)
   have h := congrArg (fun M : H3 => M r s) (orthoHerm_reconstruct A hA)
   simp only [Matrix.sum_apply,Matrix.smul_apply,smul_eq_mul] at h
   rw [h]
-  simp only [Matrix.sum_apply,Matrix.smul_apply,smul_eq_mul,rotateHerm_trace_coord,rotateHerm]
+  rw [rotateHerm_trace_coord]
+  simp only [Matrix.sum_apply,Matrix.smul_apply,smul_eq_mul,rotateHerm]
   let F := fun i a b : Fin 8 =>
     (O a i:ℂ)*Matrix.trace (orthoHerm a*A)*((O b i:ℂ)*orthoHerm b r s)
   symm
@@ -122,19 +123,19 @@ theorem rotateHerm_D (O : R8Matrix) (hO : Oᵀ*O=1) (hO' : O*Oᵀ=1) (i j k : Fi
     frameD (rotatedHermFrame O hO hO') i j k=
       ∑ a : Fin 8,∑ b : Fin 8,∑ c : Fin 8,
         O a i*O b j*O c k*normTraceRe a b c := by
-  have h := congrArg Complex.re (rotateHerm_trace_triple O i j k)
+  dsimp only [frameD, rotatedHermFrame]
+  rw [rotateHerm_trace_triple]
   simp only [Complex.re_sum,Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,
-    zero_mul,mul_zero,sub_zero,add_zero] at h
-  exact h
+    zero_mul,mul_zero,sub_zero,add_zero,normTraceRe]
 
 theorem rotateHerm_F (O : R8Matrix) (hO : Oᵀ*O=1) (hO' : O*Oᵀ=1) (i j k : Fin 8) :
     frameF (rotatedHermFrame O hO hO') i j k=
       ∑ a : Fin 8,∑ b : Fin 8,∑ c : Fin 8,
         O a i*O b j*O c k*normTraceIm a b c := by
-  have h := congrArg Complex.im (rotateHerm_trace_triple O i j k)
+  dsimp only [frameF, rotatedHermFrame]
+  rw [rotateHerm_trace_triple]
   simp only [Complex.im_sum,Complex.mul_im,Complex.ofReal_re,Complex.ofReal_im,
-    zero_mul,mul_zero,sub_zero,add_zero,zero_add] at h
-  exact h
+    zero_mul,mul_zero,sub_zero,add_zero,zero_add,normTraceIm]
 
 /-- Kronecker lifts of a real orthogonal matrix preserve the Euclidean
 norm, on the tensor square and the tensor cube. -/

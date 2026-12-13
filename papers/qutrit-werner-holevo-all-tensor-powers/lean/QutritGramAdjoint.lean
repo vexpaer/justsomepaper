@@ -121,11 +121,14 @@ theorem gramAdj_trace_sq (H : CoordMatrix) (hH : Hᴴ=H)
   have hterm (p q : Fin 8 × Fin 8) :
       ((c p.1 p.2 : ℂ) * ((c q.1 q.2 : ℂ) * (if p = q then (1 : ℂ) else 0))).re =
         c p.1 p.2 * c q.1 q.2 * (if p = q then 1 else 0) := by
-    by_cases h : p = q <;> simp [h, mul_assoc]
+    by_cases h : p = q <;> simp [h]
   simp_rw [hterm]
   have hsum (p : Fin 8 × Fin 8) :
       (∑ q : Fin 8 × Fin 8, c p.1 p.2 * c q.1 q.2 * (if p = q then 1 else 0)) = c p.1 p.2 ^ 2 := by
-    simp [mul_ite, pow_two]
+    rw [Finset.sum_eq_single p]
+    · simp [pow_two]
+    · intro q _ hne; simp [Ne.symm hne]
+    · intro h; exact absurd (Finset.mem_univ p) h
   simp_rw [hsum, Fintype.sum_prod_type]
 
 theorem calQuadratic_kronecker (A B V : H3) :

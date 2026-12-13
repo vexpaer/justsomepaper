@@ -167,7 +167,7 @@ theorem calQuadratic_one (V : U3) :
     simpa only [mul_comm] using h
   unfold calQuadratic calVec
   simp only [Matrix.smul_apply,smul_eq_mul,Matrix.one_apply,mul_ite,ite_mul,mul_one,mul_zero,zero_mul]
-  simp only [Finset.sum_ite_eq',Finset.mem_univ,if_true,Fintype.sum_prod_type]
+  simp only [Finset.sum_ite_eq,Finset.mem_univ,ite_true,Fintype.sum_prod_type]
   have hrow (i : Fin 3) : (∑ a : Fin 3,star ((V:U3Matrix) i a)*((1:ℂ)/3)*(V:U3Matrix) i a)=1/3 := by
     calc
       _ = (1/3:ℂ)*∑ a : Fin 3,star ((V:U3Matrix) i a)*(V:U3Matrix) i a := by
@@ -201,7 +201,7 @@ theorem actual_calibration_X (m : ℕ) (x y z : QWord (2*m+1) → ℂ)
     rcases a with ⟨i,p⟩
     rcases b with ⟨k,q⟩
     simp only [liftSecond,Matrix.one_apply,Prod.mk.injEq]
-    by_cases hi : i=k <;> by_cases hp : p=q <;> simp [hi,hp]
+    by_cases hi : i=k <;> by_cases hp : p=q <;> simp [hi,hp,Matrix.one_apply]
   have hG : G=centeredGram G+((1:ℂ)/3) • (1:CoordMatrix) := by
     unfold centeredGram
     rw [hs,he]

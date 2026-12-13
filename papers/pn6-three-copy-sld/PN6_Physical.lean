@@ -46,7 +46,10 @@ def physicalBlockEntry (C : Matrix (Fin 12) (Fin 12) ℝ)
   | Sum.inr _ => 0
 
 def complementIndexEquiv : Fin 4032 ≃ ComplementIndex :=
-  (Fintype.equivFinOfCardEq (show Fintype.card ComplementIndex = 4032 by decide)).symm
+  (Fintype.equivFinOfCardEq (show Fintype.card ComplementIndex = 4032 by
+    simp only [ComplementIndex, ExcitationIndex, Fintype.card_sum, Fintype.card_prod,
+      Fintype.card_fin]
+    norm_num)).symm
 
 def threeCopySLDBlock (C : Matrix (Fin 12) (Fin 12) ℝ) :
     Fin 3 → Fin 64 → Fin 4032 → ℝ :=
@@ -79,7 +82,6 @@ theorem excitation_copy_gram (C : Matrix (Fin 12) (Fin 12) ℝ)
   simp [copyBlock, Matrix.submatrix, Matrix.kronecker_apply, Matrix.one_apply]
   <;> ring
 
-set_option trace.profiler true in
 /-- The physical three-copy block uses one-complement excitations of the
 same one-copy block C. Its Gram is exactly the already-certified operator. -/
 theorem threeCopySLDBlock_gram (C : Matrix (Fin 12) (Fin 12) ℝ)
@@ -106,7 +108,6 @@ theorem threeCopySLDBlock_gram (C : Matrix (Fin 12) (Fin 12) ℝ)
   <;> ring
 
 
-set_option trace.profiler true in
 /-- Unconditional existence of the real finite-dimensional three-copy
 construction with a common one-copy SLD factor. This states the positive
 normalized measurement and the exact local derivative/covariance identities.
@@ -170,7 +171,9 @@ abbrev TwoCopySupport := Fin 4 × Fin 4
 abbrev TwoCopyComplement :=
   (Fin 12 × Fin 4) ⊕ ((Fin 12 × Fin 4) ⊕ Fin 144)
 
-theorem twoCopyComplement_card : Fintype.card TwoCopyComplement = 240 := by decide
+theorem twoCopyComplement_card : Fintype.card TwoCopyComplement = 240 := by
+  simp only [TwoCopyComplement, Fintype.card_sum, Fintype.card_prod, Fintype.card_fin]
+  norm_num
 
 def twoCopyBlock (C : Matrix (Fin 12) (Fin 12) ℝ) :
     Matrix (Fin 3 × TwoCopySupport) TwoCopyComplement ℂ :=

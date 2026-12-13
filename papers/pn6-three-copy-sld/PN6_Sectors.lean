@@ -112,6 +112,7 @@ private lemma sum_sectorB20 (k : Fin 3) (i j : Fin 3) (a b : Fin 64) :
 /-- Entrywise sector assembly checked algebraically across all eight orthogonal
 support sectors, before taking square roots of any weights. No separability or
 positivity premise is needed. -/
+set_option maxHeartbeats 800000 in
 theorem threeCopy_sector_assembly (i j : Fin 3) :
     ∀ a b : Fin 64,
       threeCopyH20 i j a b =
@@ -286,12 +287,18 @@ theorem threeCopy_sector_assembly (i j : Fin 3) :
     rw [hL0, hL1, hL2]
     have hneq : ¬(a0 = b0 ∧ a1 = b1 ∧ a2 = b2) := by omega
     have hZ : ¬(i = j ∧ a0 = b0 ∧ a1 = b1 ∧ a2 = b2) := fun h => hneq h.2
-    have hA0 : ¬((a0 < 3 ∧ a1 = 3 ∧ a2 = 3) ∧ (b0 < 3 ∧ b1 = 3 ∧ b2 = 3)) := by omega
-    have hA1 : ¬((a1 < 3 ∧ a0 = 3 ∧ a2 = 3) ∧ (b1 < 3 ∧ b0 = 3 ∧ b2 = 3)) := by omega
-    have hA2 : ¬((a2 < 3 ∧ a0 = 3 ∧ a1 = 3) ∧ (b2 < 3 ∧ b0 = 3 ∧ b1 = 3)) := by omega
-    have hB0 : ¬(a0 = b0 ∧ a1 < 3 ∧ a2 < 3 ∧ b1 < 3 ∧ b2 < 3) := by omega
-    have hB1 : ¬(a1 = b1 ∧ a0 < 3 ∧ a2 < 3 ∧ b0 < 3 ∧ b2 < 3) := by omega
-    have hB2 : ¬(a2 = b2 ∧ a0 < 3 ∧ a1 < 3 ∧ b0 < 3 ∧ b1 < 3) := by omega
+    have hA0 : ¬((a0 < 3 ∧ a1 = 3 ∧ a2 = 3) ∧ (b0 < 3 ∧ b1 = 3 ∧ b2 = 3)) :=
+      fun ⟨⟨ha0, ha1, ha2⟩, ⟨hb0, hb1, hb2⟩⟩ => hpat ⟨by omega, by omega, by omega⟩
+    have hA1 : ¬((a1 < 3 ∧ a0 = 3 ∧ a2 = 3) ∧ (b1 < 3 ∧ b0 = 3 ∧ b2 = 3)) :=
+      fun ⟨⟨ha1, ha0, ha2⟩, ⟨hb1, hb0, hb2⟩⟩ => hpat ⟨by omega, by omega, by omega⟩
+    have hA2 : ¬((a2 < 3 ∧ a0 = 3 ∧ a1 = 3) ∧ (b2 < 3 ∧ b0 = 3 ∧ b1 = 3)) :=
+      fun ⟨⟨ha2, ha0, ha1⟩, ⟨hb2, hb0, hb1⟩⟩ => hpat ⟨by omega, by omega, by omega⟩
+    have hB0 : ¬(a0 = b0 ∧ a1 < 3 ∧ a2 < 3 ∧ b1 < 3 ∧ b2 < 3) :=
+      fun ⟨h0, ha1, ha2, hb1, hb2⟩ => hpat ⟨by omega, by omega, by omega⟩
+    have hB1 : ¬(a1 = b1 ∧ a0 < 3 ∧ a2 < 3 ∧ b0 < 3 ∧ b2 < 3) :=
+      fun ⟨h1, ha0, ha2, hb0, hb2⟩ => hpat ⟨by omega, by omega, by omega⟩
+    have hB2 : ¬(a2 = b2 ∧ a0 < 3 ∧ a1 < 3 ∧ b0 < 3 ∧ b1 < 3) :=
+      fun ⟨h2, ha0, ha1, hb0, hb1⟩ => hpat ⟨by omega, by omega, by omega⟩
     simp only [hZ, hA0, hA1, hA2, hB0, hB1, hB2, ite_false, add_zero]
 
 abbrev FullOrbitIndex :=

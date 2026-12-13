@@ -10,9 +10,26 @@ namespace PN6ThreeCopySLD.Model
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
+private theorem matrix_op_top_eq_pi :
+    (Matrix.linftyOpNormedRing.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace :
+      TopologicalSpace (Matrix n n ℂ)) = instTopologicalSpaceMatrix := by
+  apply le_antisymm
+  · exact continuous_id_iff_le.mp
+      (LinearMap.continuous_of_finiteDimensional
+        (LinearMap.id : Matrix n n ℂ →ₗ[ℝ] (n → n → ℂ)))
+  · letI : TopologicalSpace (Matrix n n ℂ) :=
+      Matrix.linftyOpNormedRing.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    exact continuous_id_iff_le.mp
+      (LinearMap.continuous_of_finiteDimensional
+        (LinearMap.id : (n → n → ℂ) →ₗ[ℝ] Matrix n n ℂ))
+
 theorem exp_directional_derivative_at_zero (A : Matrix n n ℂ) :
     HasDerivAt (fun t : ℝ => exp (t • A)) A 0 := by
-  simpa using (hasDerivAt_exp_smul_const A (0 : ℝ))
+  have h : @HasDerivAt ℝ _ (Matrix n n ℂ) _ _
+      Matrix.linftyOpNormedRing.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace _
+      (fun t : ℝ => exp (t • A)) A 0 := by
+    simpa using (hasDerivAt_exp_smul_const A (0 : ℝ))
+  rwa [matrix_op_top_eq_pi (n := n)] at h
 
 theorem exp_fderiv_at_zero :
     HasFDerivAt (exp : Matrix n n ℂ → Matrix n n ℂ)
@@ -24,9 +41,19 @@ commutator derivative at zero. -/
 theorem conjugation_derivative_at_zero (A rho : Matrix n n ℂ) :
     HasDerivAt (fun t : ℝ => exp (t • A) * rho * exp (t • (-A)))
       (A * rho - rho * A) 0 := by
-  have h := ((exp_directional_derivative_at_zero A).mul_const rho).mul
-    (exp_directional_derivative_at_zero (-A))
-  simpa [sub_eq_add_neg] using h
+  have hA : @HasDerivAt ℝ _ (Matrix n n ℂ) _ _
+      Matrix.linftyOpNormedRing.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace _
+      (fun t : ℝ => exp (t • A)) A 0 := by
+    simpa using (hasDerivAt_exp_smul_const A (0 : ℝ))
+  have hN : @HasDerivAt ℝ _ (Matrix n n ℂ) _ _
+      Matrix.linftyOpNormedRing.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace _
+      (fun t : ℝ => exp (t • (-A))) (-A) 0 := by
+    simpa using (hasDerivAt_exp_smul_const (-A) (0 : ℝ))
+  have h : @HasDerivAt ℝ _ (Matrix n n ℂ) _ _
+      Matrix.linftyOpNormedRing.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace _
+      (fun t : ℝ => exp (t • A) * rho * exp (t • (-A))) (A * rho - rho * A) 0 := by
+    simpa [sub_eq_add_neg] using (hA.mul_const rho).mul hN
+  rwa [matrix_op_top_eq_pi (n := n)] at h
 
 /-- Conjugation by the matrix exponential and its inverse preserves rank. -/
 theorem conjugation_preserves_rank (A rho : Matrix n n ℂ) :
@@ -69,30 +96,34 @@ def blockGenerator (B : Matrix (p × s) c ℂ) (i : p) :
   | Sum.inr l, Sum.inl a => star (B (i,a) l) / 2
   | _, _ => 0
 
+omit [Fintype s] [Fintype c] [DecidableEq s] [DecidableEq c] in
 theorem blockSLD_hermitian (B : Matrix (p × s) c ℂ) (i : p) :
     (blockSLD B i)ᴴ = blockSLD B i := by
   ext a b
   rcases a with a | a <;> rcases b with b | b <;>
     simp [blockSLD, Matrix.conjTranspose_apply]
 
+omit [Fintype s] [Fintype c] [DecidableEq s] [DecidableEq c] in
 theorem blockGenerator_skewHermitian (B : Matrix (p × s) c ℂ) (i : p) :
     (blockGenerator B i)ᴴ = -blockGenerator B i := by
   ext a b
   rcases a with a | a <;> rcases b with b | b <;>
-    simp [blockGenerator, Matrix.conjTranspose_apply]
+    simp [blockGenerator, Matrix.conjTranspose_apply] <;> ring
 
+omit [DecidableEq c] in
 theorem supportState_mul (d : ℝ) (X : Matrix (s ⊕ c) (s ⊕ c) ℂ)
     (a b : s ⊕ c) :
-    (supportState d * X) a b =
+    (supportState (s := s) (c := c) d * X) a b =
       match a with
       | Sum.inl _ => (d : ℂ)⁻¹ * X a b
       | Sum.inr _ => 0 := by
   rcases a with a | a <;>
     simp [Matrix.mul_apply, Fintype.sum_sum_type, supportState, ite_mul]
 
+omit [DecidableEq c] in
 theorem mul_supportState (d : ℝ) (X : Matrix (s ⊕ c) (s ⊕ c) ℂ)
     (a b : s ⊕ c) :
-    (X * supportState d) a b =
+    (X * supportState (s := s) (c := c) d) a b =
       match b with
       | Sum.inl _ => X a b * (d : ℂ)⁻¹
       | Sum.inr _ => 0 := by
@@ -100,6 +131,7 @@ theorem mul_supportState (d : ℝ) (X : Matrix (s ⊕ c) (s ⊕ c) ℂ)
     simp [Matrix.mul_apply, Fintype.sum_sum_type, supportState, mul_ite]
 
 /-- The SLD equation is an identity of actual complex matrices. -/
+omit [DecidableEq c] in
 theorem blockGenerator_commutator_eq_SLD (d : ℝ)
     (B : Matrix (p × s) c ℂ) (i : p) :
     blockGenerator B i * supportState d -
@@ -124,16 +156,17 @@ theorem blockModel_hasSLD_derivative (d : ℝ)
 
 /-- Born probability for the uniform support state is precisely the raw
 probability divided by the support dimension. -/
+omit [DecidableEq c] in
 theorem supportState_bornProbability (d : ℝ)
     (E : Matrix (s ⊕ c) (s ⊕ c) ℂ) :
     ((supportState d * E).trace).re = Refinement.rawProbability E / d := by
   have hInl (a : s) :
-      (supportState d * E) (Sum.inl a) (Sum.inl a) =
+      (supportState (s := s) (c := c) d * E) (Sum.inl a) (Sum.inl a) =
         ((d⁻¹ : ℝ) : ℂ) * E (Sum.inl a) (Sum.inl a) := by
     simp [Matrix.mul_apply, Fintype.sum_sum_type, supportState, ite_mul,
       Complex.ofReal_inv]
   have hInr (l : c) :
-      (supportState d * E) (Sum.inr l) (Sum.inr l) = 0 := by
+      (supportState (s := s) (c := c) d * E) (Sum.inr l) (Sum.inr l) = 0 := by
     simp [Matrix.mul_apply, Fintype.sum_sum_type, supportState]
   simp only [Matrix.trace, Matrix.diag_apply, Fintype.sum_sum_type,
     hInl, hInr, Finset.sum_const_zero, add_zero, Complex.re_sum]
@@ -156,6 +189,7 @@ theorem supportState_eq_diagonal (d : ℝ) :
   rcases a with a | a <;> rcases b with b | b <;>
     simp [supportState, Matrix.diagonal, Complex.ofReal_inv]
 
+omit [Fintype s] [Fintype c] in
 theorem supportState_positive (d : ℝ) (hd : 0 < d) :
     (supportState d : Matrix (s ⊕ c) (s ⊕ c) ℂ).PosSemidef := by
   rw [supportState_eq_diagonal]
@@ -191,18 +225,20 @@ def sldTangent (d : ℝ) (B : Matrix (p × s) c ℂ) (i : p) :
     Matrix (s ⊕ c) (s ⊕ c) ℂ :=
   (1 / 2 : ℂ) • (supportState d * blockSLD B i + blockSLD B i * supportState d)
 
+omit [DecidableEq c] in
 theorem sldTangent_inl_inl (d : ℝ) (B : Matrix (p × s) c ℂ)
     (i : p) (a b : s) :
     sldTangent d B i (Sum.inl a) (Sum.inl b) = 0 := by
   simp [sldTangent, Matrix.mul_apply, Fintype.sum_sum_type, supportState,
-    blockSLD, ite_mul, mul_ite]
+    blockSLD, mul_ite]
 
+omit [DecidableEq c] in
 theorem sldTangent_inr_inr (d : ℝ) (B : Matrix (p × s) c ℂ)
     (i : p) (a b : c) :
     sldTangent d B i (Sum.inr a) (Sum.inr b) = 0 := by
-  simp [sldTangent, Matrix.mul_apply, Fintype.sum_sum_type, supportState,
-    blockSLD]
+  simp [sldTangent, Matrix.mul_apply, supportState, blockSLD]
 
+omit [DecidableEq c] in
 theorem sldTangent_inl_inr (d : ℝ) (B : Matrix (p × s) c ℂ)
     (i : p) (a : s) (l : c) :
     sldTangent d B i (Sum.inl a) (Sum.inr l) =
@@ -211,6 +247,7 @@ theorem sldTangent_inl_inr (d : ℝ) (B : Matrix (p × s) c ℂ)
     blockSLD, ite_mul, Complex.ofReal_inv, Complex.ofReal_div]
   ring
 
+omit [DecidableEq c] in
 theorem sldTangent_inr_inl (d : ℝ) (B : Matrix (p × s) c ℂ)
     (i : p) (l : c) (a : s) :
     sldTangent d B i (Sum.inr l) (Sum.inl a) =
@@ -256,7 +293,6 @@ theorem sldTangent_bornDerivative (d : ℝ)
     have h : (star (B (i,a) l) * star (E (Sum.inr l) (Sum.inl a))).re =
         (B (i,a) l * E (Sum.inr l) (Sum.inl a)).re := by
       simp [Complex.mul_re]
-      ring
     rw [h]
   simp only [Matrix.trace, Matrix.diag_apply, Fintype.sum_sum_type,
     Complex.add_re, Complex.re_sum, hLeft, hRight]

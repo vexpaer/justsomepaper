@@ -15609,9 +15609,9 @@ private theorem compact_local_p_bound {m : ℕ} (nc : NormalizedCounterexample m
   let Bset : Finset (Fin m) := Finset.univ.filter (fun k => ¬ (‖q k - μ‖ ≤ (1 / 10 : ℝ)))
   have hcard_sum : (G.card : ℝ) + (Bset.card : ℝ) = (m : ℝ) := by
     have hnat : G.card + Bset.card = m := by
-      simpa [G, Bset] using
-        Finset.filter_card_add_filter_neg_card_eq_card (s := (Finset.univ : Finset (Fin m)))
-          (p := fun k => ‖q k - μ‖ ≤ (1 / 10 : ℝ))
+      have h := Finset.sum_filter_add_sum_filter_not (Finset.univ : Finset (Fin m))
+        (fun k => ‖q k - μ‖ ≤ (1 / 10 : ℝ)) (fun _ => (1 : ℕ))
+      simpa [G, Bset] using h
     exact_mod_cast hnat
   have hB_card : (Bset.card : ℝ) ≤ (m : ℝ) / 100 := by
     have h1 : (Bset.card : ℝ) * (1 / 100 : ℝ) ≤ ∑ k ∈ Bset, ‖q k - μ‖ ^ 2 := by
@@ -15824,14 +15824,14 @@ private theorem compact_local_centered_bound {m : ℕ} (nc : NormalizedCounterex
     have hderiv : ∀ t ∈ Set.uIcc (0 : ℝ) 1, HasDerivAt g (g' t) t := by
       intro t _
       have h1 : HasDerivAt (fun u : ℂ => (1 : ℂ) - u * p) (-p) (t : ℂ) := by
-        simpa using (hasDerivAt_const (t : ℂ) (1 : ℂ)).sub ((hasDerivAt_id' (t : ℂ)).mul_const p)
+        have h := ((hasDerivAt_id' (t : ℂ)).mul_const p).const_sub (1 : ℂ)
+        exact h.congr_deriv (by ring)
       have h2 : HasDerivAt (fun u : ℂ => ((1 : ℂ) - u * p) ^ (m + 1))
           (((m + 1 : ℕ) : ℂ) * ((1 : ℂ) - (t : ℂ) * p) ^ m * (-p)) (t : ℂ) := by
-        simpa [Nat.add_sub_cancel] using h1.pow (m + 1)
+        have hpow := hasDerivAt_pow (m + 1) ((1 : ℂ) - (t : ℂ) * p)
+        simpa [Function.comp_def, Nat.add_sub_cancel] using hpow.comp (t : ℂ) h1
       have h3 := h2.neg.comp_ofReal
-      convert h3 using 1
-      dsimp [g']
-      ring
+      exact h3.congr_deriv (by dsimp [g']; ring)
     have hcont : Continuous g' := by
       dsimp [g']
       exact continuous_const.mul
@@ -15851,9 +15851,20 @@ private theorem compact_local_centered_bound {m : ℕ} (nc : NormalizedCounterex
   -- Express difference as `(m+1) * p * ∫₀¹ diff(t) dt` and split at `1/20`
   let diff : ℝ → ℂ := fun t =>
     (∏ k : Fin m, ((1 : ℂ) - (t : ℂ) * v k)) - ((1 : ℂ) - (t : ℂ) * p) ^ m
-  have hcont_prod : Continuous (fun t : ℝ => ∏ k : Fin m, ((1 : ℂ) - (t : ℂ) * v k)) :=
-    continuous_finset_prod _ fun k _ =>
-      continuous_const.sub (Complex.continuous_ofReal.mul continuous_const)
+  have hcont_prod : Continuous (fun t : ℝ => ∏ k : Fin m, ((1 : ℂ) - (t : ℂ) * v k)) := by
+    have hcont : ∀ T : Finset (Fin m),
+        Continuous (fun t : ℝ => ∏ k ∈ T, ((1 : ℂ) - (t : ℂ) * v k)) := by
+      intro T
+      induction T using Finset.induction_on with
+      | empty => simp [continuous_const]
+      | @insert a s ha ih =>
+        have hfun : (fun t : ℝ => ∏ k ∈ insert a s, ((1 : ℂ) - (t : ℂ) * v k)) =
+            fun t : ℝ => ((1 : ℂ) - (t : ℂ) * v a) *
+              ∏ k ∈ s, ((1 : ℂ) - (t : ℂ) * v k) := by
+          ext t; exact Finset.prod_insert ha
+        rw [hfun]
+        exact (continuous_const.sub (Complex.continuous_ofReal.mul continuous_const)).mul ih
+    exact hcont Finset.univ
   have hcont_pow : Continuous (fun t : ℝ => ((1 : ℂ) - (t : ℂ) * p) ^ m) :=
     (continuous_const.sub (Complex.continuous_ofReal.mul continuous_const)).pow m
   have hcont_diff : Continuous diff := hcont_prod.sub hcont_pow
@@ -15929,8 +15940,12 @@ private theorem compact_local_centered_bound {m : ℕ} (nc : NormalizedCounterex
           nlinarith only [hden, hnum, hmnvt2]
         exact hE_le.trans hdiv
       have hE_lin : ‖E‖ ≤ (8 / 100 : ℝ) * (m : ℝ) * t := by
-        have h1 : ν * t ≤ (1 / 200000 : ℝ) := by nlinarith only [hν0, hν_hi, ht0, ht20]
-        nlinarith only [hE_bound, h1, hm_pos, ht0]
+        have h1 : ν * t ≤ (8 / 100 : ℝ) := by nlinarith only [hν0, hν_hi, ht0, ht20]
+        calc ‖E‖ ≤ (m : ℝ) * ν * t ^ 2 := hE_bound
+          _ = ((m : ℝ) * t) * (ν * t) := by ring
+          _ ≤ ((m : ℝ) * t) * (8 / 100 : ℝ) :=
+              mul_le_mul_of_nonneg_left h1 (mul_nonneg hm_pos.le ht0)
+          _ = (8 / 100 : ℝ) * (m : ℝ) * t := by ring
       have hpow_le : ‖((1 : ℂ) - (t : ℂ) * p) ^ m‖ ≤ Real.exp (-(48 / 100 : ℝ) * (m : ℝ) * t) := by
         rw [norm_pow]
         have h1 : ‖(1 : ℂ) - (t : ℂ) * p‖ ≤ Real.exp (-(48 / 100 : ℝ) * t) := by
@@ -15973,19 +15988,11 @@ private theorem compact_local_centered_bound {m : ℕ} (nc : NormalizedCounterex
       have hF_deriv : ∀ t ∈ Set.uIcc (0 : ℝ) (1 / 20 : ℝ),
           HasDerivAt F (t ^ 2 * Real.exp (-α * t)) t := by
         intro t _
-        have h1 : HasDerivAt (fun u : ℝ => -(u ^ 2 / α + 2 * u / α ^ 2 + 2 / α ^ 3))
-            (-(2 * t / α + 2 / α ^ 2)) t := by
-          have ha : HasDerivAt (fun u : ℝ => u ^ 2 / α) (2 * t / α) t := by
-            simpa [pow_one] using (hasDerivAt_pow 2 t).div_const α
-          have hb : HasDerivAt (fun u : ℝ => 2 * u / α ^ 2) (2 / α ^ 2) t := by
-            simpa using ((hasDerivAt_id t).const_mul (2 : ℝ)).div_const (α ^ 2)
-          have hc : HasDerivAt (fun _ : ℝ => 2 / α ^ 3) 0 t := hasDerivAt_const t _
-          simpa using ((ha.add hb).add hc).neg
-        have h2 : HasDerivAt (fun u : ℝ => Real.exp (-α * u)) (Real.exp (-α * t) * (-α)) t := by
-          simpa using ((hasDerivAt_id t).const_mul (-α)).exp
-        convert h1.mul h2 using 1
-        field_simp [hα_pos.ne']
-        ring
+        have ha := (hasDerivAt_pow 2 t).div_const α
+        have hb := ((hasDerivAt_id t).const_mul (2 : ℝ)).div_const (α ^ 2)
+        have h1 := ((ha.add hb).add_const (2 / α ^ 3)).neg
+        have h2 := ((hasDerivAt_id t).const_mul (-α)).exp
+        exact (h1.mul h2).congr_deriv (by field_simp [hα_pos.ne']; ring)
       have hcont_t2 : Continuous (fun t : ℝ => t ^ 2 * Real.exp (-α * t)) :=
         (continuous_pow 2).mul (Real.continuous_exp.comp (continuous_const.mul continuous_id))
       have hftc := intervalIntegral.integral_eq_sub_of_hasDerivAt hF_deriv
@@ -16044,7 +16051,7 @@ private theorem compact_local_centered_bound {m : ℕ} (nc : NormalizedCounterex
                       rw [norm_mul, norm_mul, Complex.norm_real, Complex.norm_real,
                         Real.norm_eq_abs, Real.norm_eq_abs,
                         abs_of_nonneg hθ.1, abs_of_nonneg ht0]
-                      nlinarith only [hθ.2, ht0, norm_nonneg (δ k)]
+                      exact mul_le_of_le_one_left (mul_nonneg ht0 (norm_nonneg (δ k))) hθ.2
                     linarith only [h1tp_le t ht0 ht1, hθt]
           _ = (m : ℝ) * (1 - (48 / 100 : ℝ) * t) + t * ∑ k : Fin m, ‖δ k‖ := by
               rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
@@ -16436,7 +16443,7 @@ private theorem compact_local_small_B_bound {m : ℕ} (nc : NormalizedCounterexa
     have htri2 := norm_sub_le ((1 - r ^ 2 : ℝ) : ℂ) (c * a - ((r ^ 2 : ℝ) : ℂ))
     have h1r2 : ‖((1 - r ^ 2 : ℝ) : ℂ)‖ ≤ 3 * |r - 1| := by
       rw [Complex.norm_real, Real.norm_eq_abs, show 1 - r ^ 2 = -(r - 1) * (r + 1) by ring,
-        abs_mul, abs_neg, abs_of_nonneg (by linarith only [norm_nonneg c])]
+        abs_mul, abs_neg, abs_of_nonneg (a := r + 1) (by linarith only [norm_nonneg c])]
       nlinarith only [hr_hi, abs_nonneg (r - 1)]
     have hcm : ‖c * (μ - a)‖ ≤ 3 * δ := by
       rw [norm_mul]
@@ -16524,7 +16531,7 @@ theorem compact_local_normalized {m : ℕ} (nc : NormalizedCounterexample m)
     (I := ∫ t : ℝ in (0 : ℝ)..1,
       ∏ k : Fin m, ((1 : ℂ) - (t : ℂ) * ((nc.z 0 - nc.b) / (nc.z 0 - nc.ζ k))))
     (B := B) (ν := ν) hn_ge hBpos hν0 hν_hi hν_B
-    (by simpa [hsub1] using hcentered) hupper hp hp_small
+    (by rw [hsub1]; exact hcentered) hupper hp hp_small
 
 /-- **Paper Theorem `thm:compact` (Analytic Closure of the Intermediate Range)**:
     No `NormalizedCounterexample` exists with `0.0005 ≤ r ≤ 10^20` and `m ≥ 10^3400`. -/

@@ -17651,7 +17651,7 @@ private theorem thm_small_case2b {m : ℕ} {v : Fin m → ℂ} {r R R2 : ℝ}
       rw [hsplit_I]; ring
     rw [heq]
     exact norm_sub_le _ _
-  simp only [norm_mul, Complex.norm_real, Real.norm_of_nonneg hR_pos.le] at htri2
+  simp only [norm_mul, Complex.norm_real, Real.norm_of_nonneg hR_pos.le] at htri1 htri2
   linarith only [hgauss, htri1, htri2, hmain2b, htail2b, hRI_lt]
 
 set_option maxHeartbeats 1600000 in
@@ -17805,8 +17805,7 @@ theorem thm_small_normalized {m : ℕ} (nc : NormalizedCounterexample m)
     have hstep := mul_le_mul_of_nonneg_left hprod hinv_nn
     have hstep' : ((m + 1 : ℕ) : ℝ)⁻¹ * Real.exp (1 - r - ((m + 1 : ℕ) : ℝ) * ‖nc.b‖ ^ 2 / 8) *
         s ^ ((m : ℝ) / 2) ≤ (272 / 100 : ℝ) / ((m + 1 : ℕ) : ℝ) := by
-      rw [mul_assoc, ← div_eq_inv_mul]
-      rw [mul_comm ((m + 1 : ℕ) : ℝ)⁻¹, ← div_eq_mul_inv] at hstep
+      rw [mul_assoc, div_eq_inv_mul]
       exact hstep
     exact he7.trans hstep'
   have hZ_norm_le : ‖Z‖ ≤ (m : ℝ) * r := by
@@ -17868,7 +17867,8 @@ theorem thm_small_normalized {m : ℕ} (nc : NormalizedCounterexample m)
       have hexp8050 : Real.exp (8050 : ℝ) < (10 : ℝ) ^ 3500 := by
         have h1 : Real.exp (8050 : ℝ) = (Real.exp (23 : ℝ)) ^ 350 := by
           rw [← Real.exp_nat_mul]; norm_num
-        have h2 : (10 : ℝ) ^ 3500 = ((10 : ℝ) ^ 10) ^ 350 := by rw [← pow_mul]
+        have h2 : (10 : ℝ) ^ 3500 = ((10 : ℝ) ^ 10) ^ 350 :=
+          (congrArg ((10 : ℝ) ^ ·) (by norm_num : 3500 = 10 * 350)).trans (pow_mul (10 : ℝ) 10 350)
         rw [h1, h2]
         exact pow_lt_pow_left₀ hexp23 (Real.exp_pos 23).le (by norm_num)
       rw [Real.lt_log_iff_exp_lt hm1_pos]
@@ -17988,8 +17988,11 @@ theorem thm_small_normalized {m : ℕ} (nc : NormalizedCounterexample m)
         (fun t ht => (hF_quad t ⟨ht.1, by linarith only [ht.2]⟩).trans (Real.exp_le_exp.mpr (by
           have ht0 : 0 ≤ t := ht.1
           have ht1 : t ≤ 1 / 10 := ht.2
+          have ht2 : t ^ 2 ≤ (1 / 10 : ℝ) * t := by nlinarith only [ht0, ht1]
           have h1 : R ^ 2 * t ^ 2 ≤ (1 / 10 : ℝ) * R ^ 2 * t := by
-            nlinarith only [ht0, ht1, sq_nonneg R]
+            calc R ^ 2 * t ^ 2 ≤ R ^ 2 * ((1 / 10 : ℝ) * t) :=
+                  mul_le_mul_of_nonneg_left ht2 (sq_nonneg R)
+              _ = (1 / 10 : ℝ) * R ^ 2 * t := by ring
           nlinarith only [hA_ge, ht0, h1])))
         (fun t ht => hF_bd_05 t ⟨by linarith only [ht.1], ht.2⟩)
         hF_bd_58
@@ -18338,8 +18341,9 @@ theorem no_normalized_counterexample {m : ℕ}
         mul_le_mul_of_nonneg_left h100 (le_trans zero_le_one hA1)
       have hA_add : A + 1 ≤ A * 2 := by
         rw [mul_two]; exact add_le_add_left hA1 A
-      have heq : A * (10 : ℝ) ^ 100 = (10 : ℝ) ^ 3500 := by
-        dsimp [A]; rw [← pow_add]; norm_num
+      have heq : A * (10 : ℝ) ^ 100 = (10 : ℝ) ^ 3500 :=
+        (pow_add (10 : ℝ) 3400 100).symm.trans
+          (congrArg ((10 : ℝ) ^ ·) (by norm_num : 3400 + 100 = 3500))
       exact (hA_add.trans hmul).trans_eq heq
     have hcast : ((m + 1 : ℕ) : ℝ) = (m : ℝ) + 1 := by push_cast; ring
     exact le_of_add_le_add_right (hpow.trans (hm_ge.trans_eq hcast))

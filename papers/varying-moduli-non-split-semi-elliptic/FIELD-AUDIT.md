@@ -30,3 +30,39 @@ For the size of the raw field, [Stange's elliptic net theorem](https://arxiv.org
  \prod_{i<j}S_{ij}^{\,v_iv_j}.
 \]
 These evaluations are well-defined when the denominators are nonzero; the normalized quotient identity handles negative exponents as well. The rational factor lies in $K$ because the algebraic coordinates of the points and the model lie in $K$. Thus adjoining the $n(n+1)/2$ individual and off-diagonal raw sigma values already generates **all** raw sigma values at nonzero integral combinations. This is an upper/generation statement, not the missing algebraic-independence lower bound. The [classical addition and doubling identities](https://dlmf.nist.gov/23.10) agree with it at $(1,-1)$ and $2e_i$.
+
+## What the corrected field reduces to when the extension classes are torsion
+
+The following is an exact algebraic field reduction, valid at arbitrary modulus; it uses no monodromy claim. It also identifies a remaining exponential factor even after the extension splits up to isogeny. Compare Bertolin's [§2, in particular Proposition 2.5 and Corollary 2.6](https://arxiv.org/html/2509.08700v3), in the convention with parameter \(-q\).
+
+Let \(B=\overline{\mathbb Q}(g_2,g_3)\), let \(q\notin\Lambda\) have order \(n\) modulo \(\Lambda\), write \(v=nq\in\Lambda\), and write \(\eta_v=\zeta(z+v)-\zeta(z)\). Define
+\[
+ b_q=\zeta(q)-\eta_v/n,\qquad G_q(z)=e^{-b_q z}F_q(z).
+\]
+Then \(b_q\) is algebraic over \(B\), and \(G_q^n\) is an elliptic rational function defined over the algebraic closure of \(B\). Its divisor is \(n([q])-n([0])\), and its leading coefficient in the uniformizing coordinate at zero is \((-1)^n\).
+
+To see the first assertion, the addition and duplication formulas for \(\zeta\), together with the algebraic multiplication-by-\(k\) maps on \(E\), show inductively that \(h_n(z)=\zeta(nz)-n\zeta(z)\) is rational in \(\wp(z),\wp'(z)\) over \(B\). At \(z=q+w\), its constant Laurent coefficient is \(\eta_v-n\zeta(q)\), because \(\zeta(nw)=1/(nw)+O(w)\). All coefficients of this rational function's Laurent expansion at \(q\), in the local analytic parameter \(w\), are algebraic over \(B\): the initial values \(\wp(q),\wp'(q)\) are algebraic torsion coordinates and all Taylor coefficients follow recursively from \(\wp''=6\wp^2-g_2/2\).
+
+For any period \(w\), \(G_q(z+w)/G_q(z)=\exp((\eta_v w-v\eta_w)/n)\), an \(n\)-th root of unity by Legendre's relation. Thus its \(n\)-th power is elliptic with the stated divisor and normalization. Riemann–Roch gives a line over the algebraic closure of \(B\) for this principal divisor; normalizing the leading coefficient fixes the unique function on that line. The local parameter \(-2\wp/\wp'\) is defined over \(B\) and has first term \(z\), so the normalization is algebraic as well.
+
+Consequently, if all the extension classes \(q_i\) are torsion, over the algebraic closure of the field containing \(g_2,g_3\), periods and quasi-periods, and the base inputs \(p_j,\wp(p_j),\zeta(p_j)\), adjoining the nonzero \(F_{q_i}(p_j)\) is exactly equivalent to adjoining the \(e^{b_{q_i}p_j}\) **up to algebraic extension**. One may also freely adjoin \(\wp'(p_j)\), by the cubic equation. Coincident or zero arguments must be omitted here, as their normalized Serre expressions can have a zero or pole. For all nonzero half-periods \(b_q=0\), recovering the earlier test. In contrast, for a point of order three the duplication identity gives \(b_q=-\wp''(q)/(6\wp'(q))\); on \(y^2=4x^3-1\) the point \((1,\sqrt 3)\) has order three (the third tangent intersection is the point itself), and \(b_q=-1/\sqrt 3\ne 0\). Thus dropping the exponential normalization is not a justified field comparison in general.
+
+If the corrected field also retains actual toric logarithms \(t_\mu\) **and** their exponentials, the ordinary Schanuel inequality gives the explicit partial bound
+\[
+ \operatorname{trdeg}_{\overline{\mathbb Q}} K_{\rm corr}
+ \ \ge\ \dim_{\mathbb Q}\langle 2\pi i,\ t_\mu,\ b_{q_i}p_j\rangle.
+\]
+Indeed all the displayed arguments and their exponentials belong to the algebraic closure of \(K_{\rm corr}\), by the exact comparison and Legendre's relation. This is a single joint rank, not an extra summand that can be added to a separately estimated elliptic transcendence degree. Even an algebraic toric endpoint does not guarantee a relative increment: rescale any lattice of transcendental \(j\) so that \(\omega_1=\log 2\); the independent toric logarithm \(\log 2\) is then already in the elliptic period field. This example blocks the additivity argument, not by itself the corrected \(4+2m+N\) inequality.
+
+## Two exact boundaries of the proposed proof
+
+**Vertical differential.** At fixed modulus and on the chart where \(R\) is the chosen algebraic fiber coordinate, write \((x_p,y_p)=(\wp(p),\wp'(p))\), and similarly for \(q\). The draft's central cancellation is genuinely algebraic in the vertical directions:
+\[
+ \Omega_{31}\big|_{d\lambda=0}
+ =\frac{dR}{R}
+ +\frac{y_p+y_q}{2(x_p-x_q)}
+   \left(\frac{dx_p}{y_p}-\frac{dx_q}{y_q}\right).
+\]
+Indeed, with \(C=(y_p+y_q)/(2(x_p-x_q))\), the zeta addition rule gives \(d\log F_q(p)=C(dp-dq)-(\zeta(p)+p\wp(q))\,dq\), and the last term is exactly \((d\ell_Q)^TJ\ell_P\). The formula is an identity of rational differentials on the indicated chart, initially checked on a dense open. It does not justify algebraicity in the \(d\lambda\) direction. Single-valued meromorphic on a nonproper variety is not enough to invoke GAGA; boundary control and a valid compactification argument are separate.
+
+**Descent and arithmetic base.** Let \(L:\mathbb Z^m\twoheadrightarrow\mathbb Z^{m'}\) be a lattice quotient, \(W=\ker L\), and \(H\) an integral symmetric pairing. There is a unique integral \(H'\) with \(H=L^TH'L\) exactly when \(H(W,\mathbb Z^m)=0\), not merely \(H(W,W)=0\). In a split integral basis the latter only gives a zero lower diagonal block; the mixed block can still survive. For \(L=(1,0)\), the matrix with rows \((0,1)\) and \((1,0)\) is the minimal counterexample. This corrects the descent criterion, but the induction would still have to prove the stronger radical condition. Likewise, over the displayed base \(\overline{\mathbb Q}(Y(2))\) the Tate module determinant is identically \(1\), by the Weil pairing and the presence of all roots of unity. A full-\(\mathrm{GL}_2\) openness assertion there is false; one must change the constant field and control the arithmetic image. Finally, OpenAI's [period orbit bound, Theorem 7.3](https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#nameddest=period-orbit) is stated at a number-field point in algebraic de Rham bases. It is not the draft's claimed arbitrary-fiber orbit statement for a flat connection. Its family estimates do not, without a separate argument, turn geometric monodromy into the desired transcendental-fiber bound.

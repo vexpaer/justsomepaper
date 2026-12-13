@@ -16608,6 +16608,7 @@ theorem small_offset_geom_and_proj {m : ℕ} (nc : NormalizedCounterexample m)
   set μ : ℂ := (∑ k : Fin m, q k) / (m : ℂ)
   set Z : ℂ := ∑ k : Fin m, c * q k
   have hr_pos : 0 < r := nc.r_pos
+  have ha_im : a.im = 0 := nc.ha_im
   have hr_lt1 : r < 1 := by linarith only [hr_hi]
   have h1mr_pos : 0 < 1 - r := by linarith only [hr_lt1]
   have hm_pos : (0 : ℝ) < (m : ℝ) := Nat.cast_pos.mpr nc.hm
@@ -16673,7 +16674,7 @@ theorem small_offset_geom_and_proj {m : ℕ} (nc : NormalizedCounterexample m)
           ((starRingEnd ℂ c * a) / (r : ℂ)).re := by ring_nf
       rw [hre1, Complex.div_ofReal_re]
       congr 1
-      simp [Complex.mul_re, nc.ha_im]
+      simp [Complex.mul_re, ha_im]
     simp only [Finset.card_univ, Fintype.card_fin]
     rw [hsum_re, hca_re]
     field_simp [hm_pos.ne']
@@ -16694,13 +16695,12 @@ theorem small_offset_geom_and_proj {m : ℕ} (nc : NormalizedCounterexample m)
         have hca_mul : r * α = c.re * a.re := by
           dsimp [α]
           rw [mul_div_cancel₀ _ hr_pos.ne']
-          simp [Complex.mul_re, nc.ha_im]
+          simp [Complex.mul_re, ha_im]
         rw [hb_eq]
-        simp only [Complex.sq_norm, Complex.normSq_apply, Complex.sub_re, Complex.sub_im,
-          nc.ha_im]
+        simp only [Complex.sq_norm, Complex.normSq_apply, Complex.sub_re, Complex.sub_im, ha_im]
         have hr2 : r ^ 2 = c.re * c.re + c.im * c.im := by
           dsimp [r]; rw [Complex.sq_norm, Complex.normSq_apply]
-        linarith only [hca_mul, hr2]
+        nlinarith only [hca_mul, hr2]
       have ha_sq : (r - ‖nc.b‖) ^ 2 ≤ ‖a‖ ^ 2 := by
         nlinarith only [htri, hbr]
       have h2r : 2 * r * (r - ‖nc.b‖) ≤ 2 * r * α := by
@@ -16710,7 +16710,7 @@ theorem small_offset_geom_and_proj {m : ℕ} (nc : NormalizedCounterexample m)
   have hs_eq : (∑ k ∈ (Finset.univ : Finset (Fin m)), ‖u k‖⁻¹ ^ 2) /
       ((Finset.univ : Finset (Fin m)).card : ℝ) = s := by
     dsimp [s, q, u]
-    simp only [Finset.card_univ, Fintype.card_fin]
+    simp only [Fintype.card_fin]
     congr 1
     refine Finset.sum_congr rfl fun k _ => ?_
     rw [norm_mul, hchat_inv_norm, one_mul, norm_sub_rev, norm_inv]
@@ -16720,7 +16720,7 @@ theorem small_offset_geom_and_proj {m : ℕ} (nc : NormalizedCounterexample m)
     have ha_star : starRingEnd ℂ a = a := by
       apply Complex.ext
       · simp
-      · simp [nc.ha_im]
+      · simp [ha_im]
     have hsum_star : ∑ k : Fin m, starRingEnd ℂ (a - nc.ζ k) = (m : ℂ) * a := by
       rw [← map_sum, Finset.sum_sub_distrib, nc.hζ_sum, sub_zero, Finset.sum_const,
         Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, map_mul, map_natCast, ha_star]
@@ -16756,7 +16756,7 @@ theorem small_offset_geom_and_proj {m : ℕ} (nc : NormalizedCounterexample m)
         linarith only [h2]
       rw [abs_of_nonpos hneg]
       have hmul_eq : ‖w‖ * -((‖w‖ ^ 2)⁻¹ - 1) = ‖w‖ - ‖w‖⁻¹ := by
-        field_simp [hw_pos.ne']
+        field_simp [hw_pos.ne']; ring
       rw [hmul_eq]
       have hsq_nn : 0 ≤ (‖w‖ - 1) ^ 2 / ‖w‖ := by positivity
       have halg : 2 * (‖w‖ - 1) - (‖w‖ - ‖w‖⁻¹) = (‖w‖ - 1) ^ 2 / ‖w‖ := by
@@ -16798,7 +16798,10 @@ theorem small_offset_geom_and_proj {m : ℕ} (nc : NormalizedCounterexample m)
       rw [hZ_diff, norm_mul, Complex.norm_natCast, norm_mul]
       have h1 : (m : ℝ) * r * ‖μ - a‖ ≤ (m : ℝ) * r * (2 * r * α / (1 - r)) :=
         mul_le_mul_of_nonneg_left hμ_bd (by positivity)
-      linarith only [h1]
+      calc (m : ℝ) * (‖c‖ * ‖μ - a‖)
+          = (m : ℝ) * r * ‖μ - a‖ := by dsimp [r]; ring
+        _ ≤ (m : ℝ) * r * (2 * r * α / (1 - r)) := h1
+        _ = 2 * (m : ℝ) * r ^ 2 * α / (1 - r) := by ring
     have hbase_re : ((m : ℂ) * (c * a)).re = (m : ℝ) * r * α := by
       have hca : (c * a).re = r * α := by
         dsimp [α]; rw [mul_div_cancel₀ _ hr_pos.ne']
@@ -16864,7 +16867,8 @@ theorem small_offset_t53 {m : ℕ} (nc : NormalizedCounterexample m)
   have hcrit_prod_ge1 : (1 : ℝ) ≤ ∏ k : Fin m, ‖a - nc.ζ k‖ := by
     have h1 : (1 : ℝ) = ∏ _k : Fin m, (1 : ℝ) := by simp
     rw [h1]
-    exact Finset.prod_le_prod (fun _ _ => zero_le_one) fun k _ => (nc.hcrit k).le
+    exact Finset.prod_le_prod (f := fun _ : Fin m => (1 : ℝ)) (g := fun k : Fin m => ‖a - nc.ζ k‖)
+      (fun _ _ => zero_le_one) (fun k _ => (nc.hcrit k).le)
   have hm1_le_prod : ((m + 1 : ℕ) : ℝ) ≤
       ∏ j ∈ Finset.univ.erase (0 : Fin (m + 1)), ‖a - nc.z j‖ := by
     calc ((m + 1 : ℕ) : ℝ) = ((m + 1 : ℕ) : ℝ) * 1 := (mul_one _).symm
@@ -17027,7 +17031,11 @@ theorem small_offset_t53 {m : ℕ} (nc : NormalizedCounterexample m)
       simp [Complex.mul_re, hchat_a]
     have hsplit := Finset.add_sum_erase Finset.univ x (Finset.mem_univ 0)
     have hm1_cast : ((m + 1 : ℕ) : ℝ) = (m : ℝ) + 1 := by push_cast; ring
-    nlinarith only [hsplit, hx0, hx_all, hm1_cast]
+    have hsub : ∑ j ∈ Finset.univ.erase (0 : Fin (m + 1)), x j =
+        ((m + 1 : ℕ) : ℝ) * (r - α) - r := by
+      linarith only [hsplit, hx0, hx_all]
+    rw [hsub, hm1_cast]
+    ring
   have hcard : ((Finset.univ.erase (0 : Fin (m + 1))).card : ℝ) = (m : ℝ) := by
     have h1 : (Finset.univ.erase (0 : Fin (m + 1))).card = m := by
       rw [Finset.card_erase_of_mem (Finset.mem_univ 0), Finset.card_univ, Fintype.card_fin]

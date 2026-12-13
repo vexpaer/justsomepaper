@@ -52,21 +52,251 @@ def sectorB20 (k : Fin 3) (s : Fin 4) (i j : Fin 3) (a b : Fin 64) : Int :=
 and each two-active sector has an additional weight 3. -/
 def diagonalWeight20 (a : Fin 64) : Int :=
   if a.val = 63 then 9
-  else if (∃ k : Fin 3, inPair k 3 a) then 3 else 0
+  else if inPair 0 3 a ∨ inPair 1 3 a ∨ inPair 2 3 a then 3 else 0
 
 def sectorZero20 (i j : Fin 3) (a b : Fin 64) : Int :=
   if i = j ∧ a = b then diagonalWeight20 a else 0
 
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 12000000 in
-/-- Entrywise sector assembly checked over integers, before taking square
-roots of any weights. No separability or positivity premise is needed. -/
+private lemma h20_inactive_left {i j : Fin 3} {b : Nat} (hb : b < 3) :
+    H20 (4 * i.val + 3) (4 * j.val + b) = 0 :=
+  (show ∀ i j b : Fin 3, H20 (4 * i.val + 3) (4 * j.val + b.val) = 0 by decide) i j ⟨b, hb⟩
+
+private lemma h20_inactive_right {i j : Fin 3} {a : Nat} (ha : a < 3) :
+    H20 (4 * i.val + a) (4 * j.val + 3) = 0 :=
+  (show ∀ i j a : Fin 3, H20 (4 * i.val + a.val) (4 * j.val + 3) = 0 by decide) i j ⟨a, ha⟩
+
+private lemma h20_inactive_both (i j : Fin 3) :
+    H20 (4 * i.val + 3) (4 * j.val + 3) = if i = j then 3 else 0 := by
+  revert i j; decide
+
+private lemma targetA_eq_h20 {i j : Fin 3} {a b : Nat} (ha : a < 3) (hb : b < 3) :
+    targetA (3 * i.val + a) (3 * j.val + b) =
+      H20 (4 * i.val + a) (4 * j.val + b) + (if i = j ∧ a = b then 6 else 0) :=
+  (show ∀ i j a b : Fin 3,
+    targetA (3 * i.val + a.val) (3 * j.val + b.val) =
+      H20 (4 * i.val + a.val) (4 * j.val + b.val) + (if i = j ∧ a.val = b.val then 6 else 0) by
+    decide) i j ⟨a, ha⟩ ⟨b, hb⟩
+
+private lemma two_mul_targetB_eq_h20 {i j : Fin 3} {a0 a1 b0 b1 : Nat}
+    (ha0 : a0 < 3) (ha1 : a1 < 3) (hb0 : b0 < 3) (hb1 : b1 < 3) :
+    2 * targetB (9 * i.val + (3 * a0 + a1)) (9 * j.val + (3 * b0 + b1)) =
+      (if a1 = b1 then H20 (4 * i.val + a0) (4 * j.val + b0) else 0) +
+      (if a0 = b0 then H20 (4 * i.val + a1) (4 * j.val + b1) else 0) :=
+  (show ∀ i j a0 a1 b0 b1 : Fin 3,
+    2 * targetB (9 * i.val + (3 * a0.val + a1.val)) (9 * j.val + (3 * b0.val + b1.val)) =
+      (if a1.val = b1.val then H20 (4 * i.val + a0.val) (4 * j.val + b0.val) else 0) +
+      (if a0.val = b0.val then H20 (4 * i.val + a1.val) (4 * j.val + b1.val) else 0) by
+    decide) i j ⟨a0, ha0⟩ ⟨a1, ha1⟩ ⟨b0, hb0⟩ ⟨b1, hb1⟩
+
+private lemma sum_sectorB20 (k : Fin 3) (i j : Fin 3) (a b : Fin 64) :
+    (∑ s : Fin 4, sectorB20 k s i j a b) =
+    if copyDigit k a = copyDigit k b ∧
+       copyRest k a / 4 < 3 ∧ copyRest k a % 4 < 3 ∧
+       copyRest k b / 4 < 3 ∧ copyRest k b % 4 < 3 then
+      (if copyDigit k a = 3 then 2 else 1) *
+        targetB (9 * i.val + (bLocal k a).val) (9 * j.val + (bLocal k b).val)
+    else 0 := by
+  have hda : copyDigit k a < 4 := by
+    have := a.isLt; fin_cases k <;> simp [copyDigit] <;> omega
+  rw [Fin.sum_univ_four]
+  unfold sectorB20 inPair
+  have h0 : (0 : Fin 4).val = 0 := rfl
+  have h1 : (1 : Fin 4).val = 1 := rfl
+  have h2 : (2 : Fin 4).val = 2 := rfl
+  have h3 : (3 : Fin 4).val = 3 := rfl
+  simp only [h0, h1, h2, h3]
+  have hcase : copyDigit k a = 0 ∨ copyDigit k a = 1 ∨ copyDigit k a = 2 ∨ copyDigit k a = 3 := by
+    omega
+  rcases hcase with hc | hc | hc | hc <;> simp [hc] <;> split_ifs <;> omega
+
+/-- Entrywise sector assembly checked algebraically across all eight orthogonal
+support sectors, before taking square roots of any weights. No separability or
+positivity premise is needed. -/
 theorem threeCopy_sector_assembly (i j : Fin 3) :
     ∀ a b : Fin 64,
       threeCopyH20 i j a b =
       sectorZero20 i j a b + (∑ k : Fin 3, sectorA20 k i j a b) +
         ∑ k : Fin 3, ∑ s : Fin 4, sectorB20 k s i j a b := by
-  fin_cases i <;> fin_cases j <;> decide
+  intro a b
+  rw [Fin.sum_univ_three, Fin.sum_univ_three]
+  simp_rw [sum_sectorB20]
+  have haLt := a.isLt
+  have hbLt := b.isLt
+  set a0 := a.val / 16
+  set a1 := a.val / 4 % 4
+  set a2 := a.val % 4
+  set b0 := b.val / 16
+  set b1 := b.val / 4 % 4
+  set b2 := b.val % 4
+  have ha04 : a0 < 4 := by omega
+  have ha14 : a1 < 4 := by omega
+  have ha24 : a2 < 4 := by omega
+  have hb04 : b0 < 4 := by omega
+  have hb14 : b1 < 4 := by omega
+  have hb24 : b2 < 4 := by omega
+  have hab_iff : a = b ↔ a0 = b0 ∧ a1 = b1 ∧ a2 = b2 := by
+    rw [Fin.ext_iff]; omega
+  have hcd : copyDigit 0 a = a0 ∧ copyDigit 1 a = a1 ∧ copyDigit 2 a = a2 ∧
+             copyDigit 0 b = b0 ∧ copyDigit 1 b = b1 ∧ copyDigit 2 b = b2 := by
+    simp [copyDigit, a0, a1, a2, b0, b1, b2]
+  have hcr : copyRest 0 a / 4 = a1 ∧ copyRest 0 a % 4 = a2 ∧
+             copyRest 1 a / 4 = a0 ∧ copyRest 1 a % 4 = a2 ∧
+             copyRest 2 a / 4 = a0 ∧ copyRest 2 a % 4 = a1 ∧
+             copyRest 0 b / 4 = b1 ∧ copyRest 0 b % 4 = b2 ∧
+             copyRest 1 b / 4 = b0 ∧ copyRest 1 b % 4 = b2 ∧
+             copyRest 2 b / 4 = b0 ∧ copyRest 2 b % 4 = b1 := by
+    simp only [copyRest]; omega
+  have hcr15 : (copyRest 0 a = 15 ↔ a1 = 3 ∧ a2 = 3) ∧
+               (copyRest 1 a = 15 ↔ a0 = 3 ∧ a2 = 3) ∧
+               (copyRest 2 a = 15 ↔ a0 = 3 ∧ a1 = 3) ∧
+               (copyRest 0 b = 15 ↔ b1 = 3 ∧ b2 = 3) ∧
+               (copyRest 1 b = 15 ↔ b0 = 3 ∧ b2 = 3) ∧
+               (copyRest 2 b = 15 ↔ b0 = 3 ∧ b1 = 3) := by
+    simp only [copyRest]; omega
+  have h63 : a.val = 63 ↔ a0 = 3 ∧ a1 = 3 ∧ a2 = 3 := by omega
+  simp only [threeCopyH20, sectorZero20, diagonalWeight20, sectorA20, inSingle, inPair,
+    aLocal, bLocal, hcd, hcr, hcr15, h63, hab_iff]
+  change (if a1 = b1 ∧ a2 = b2 then H20 (4 * i.val + a0) (4 * j.val + b0) else 0) +
+         (if a0 = b0 ∧ a2 = b2 then H20 (4 * i.val + a1) (4 * j.val + b1) else 0) +
+         (if a0 = b0 ∧ a1 = b1 then H20 (4 * i.val + a2) (4 * j.val + b2) else 0) = _
+  by_cases hpat : (a0 < 3 ↔ b0 < 3) ∧ (a1 < 3 ↔ b1 < 3) ∧ (a2 < 3 ↔ b2 < 3)
+  · rcases (show a0 < 3 ∨ a0 = 3 by omega) with ha0 | ha0 <;>
+    rcases (show a1 < 3 ∨ a1 = 3 by omega) with ha1 | ha1 <;>
+    rcases (show a2 < 3 ∨ a2 = 3 by omega) with ha2 | ha2
+    · -- Sector (012, 012, 012)
+      have hb0 : b0 < 3 := hpat.1.mp ha0
+      have hb1 : b1 < 3 := hpat.2.1.mp ha1
+      have hb2 : b2 < 3 := hpat.2.2.mp ha2
+      have h0 := two_mul_targetB_eq_h20 (i := i) (j := j) ha1 ha2 hb1 hb2
+      have h1 := two_mul_targetB_eq_h20 (i := i) (j := j) ha0 ha2 hb0 hb2
+      have h2 := two_mul_targetB_eq_h20 (i := i) (j := j) ha0 ha1 hb0 hb1
+      simp only [Nat.mod_eq_of_lt ha0, Nat.mod_eq_of_lt ha1, Nat.mod_eq_of_lt ha2,
+        Nat.mod_eq_of_lt hb0, Nat.mod_eq_of_lt hb1, Nat.mod_eq_of_lt hb2,
+        ha0, ha1, ha2, hb0, hb1, hb2,
+        show a0 ≠ 3 by omega, show a1 ≠ 3 by omega, show a2 ≠ 3 by omega,
+        ite_true, ite_false, and_true, true_and, and_false, false_and, or_self,
+        add_zero, zero_add, one_mul]
+      by_cases e0 : a0 = b0 <;> by_cases e1 : a1 = b1 <;> by_cases e2 : a2 = b2 <;>
+        simp only [e0, e1, e2, ite_true, ite_false, and_self, and_false, false_and,
+          true_and, and_true] at h0 h1 h2 ⊢ <;> omega
+    · -- Sector (012, 012, 3)
+      have hb0 : b0 < 3 := hpat.1.mp ha0
+      have hb1 : b1 < 3 := hpat.2.1.mp ha1
+      have hb2 : b2 = 3 := by omega
+      have h2 := two_mul_targetB_eq_h20 (i := i) (j := j) ha0 ha1 hb0 hb1
+      have h3 := h20_inactive_both i j
+      simp only [ha2, hb2, Nat.mod_eq_of_lt ha0, Nat.mod_eq_of_lt ha1,
+        Nat.mod_eq_of_lt hb0, Nat.mod_eq_of_lt hb1,
+        ha0, ha1, hb0, hb1, show ¬(3 < 3) by omega,
+        show a0 ≠ 3 by omega, show a1 ≠ 3 by omega,
+        ite_true, ite_false, and_true, true_and, and_false, false_and, or_true, or_false,
+        add_zero, zero_add, h3]
+      by_cases hij : i = j <;> by_cases e0 : a0 = b0 <;> by_cases e1 : a1 = b1 <;>
+        simp only [hij, e0, e1, ite_true, ite_false, and_self, and_false, false_and,
+          true_and, and_true] at h2 ⊢ <;> omega
+    · -- Sector (012, 3, 012)
+      have hb0 : b0 < 3 := hpat.1.mp ha0
+      have hb1 : b1 = 3 := by omega
+      have hb2 : b2 < 3 := hpat.2.2.mp ha2
+      have h1 := two_mul_targetB_eq_h20 (i := i) (j := j) ha0 ha2 hb0 hb2
+      have h3 := h20_inactive_both i j
+      simp only [ha1, hb1, Nat.mod_eq_of_lt ha0, Nat.mod_eq_of_lt ha2,
+        Nat.mod_eq_of_lt hb0, Nat.mod_eq_of_lt hb2,
+        ha0, ha2, hb0, hb2, show ¬(3 < 3) by omega,
+        show a0 ≠ 3 by omega, show a2 ≠ 3 by omega,
+        ite_true, ite_false, and_true, true_and, and_false, false_and, or_true, or_false,
+        add_zero, zero_add, h3]
+      by_cases hij : i = j <;> by_cases e0 : a0 = b0 <;> by_cases e2 : a2 = b2 <;>
+        simp only [hij, e0, e2, ite_true, ite_false, and_self, and_false, false_and,
+          true_and, and_true] at h1 ⊢ <;> omega
+    · -- Sector (012, 3, 3)
+      have hb0 : b0 < 3 := hpat.1.mp ha0
+      have hb1 : b1 = 3 := by omega
+      have hb2 : b2 = 3 := by omega
+      have hA := targetA_eq_h20 (i := i) (j := j) ha0 hb0
+      have h3 := h20_inactive_both i j
+      simp only [ha1, ha2, hb1, hb2, Nat.mod_eq_of_lt ha0, Nat.mod_eq_of_lt hb0,
+        ha0, hb0, show ¬(3 < 3) by omega, show a0 ≠ 3 by omega,
+        ite_true, ite_false, and_true, true_and, and_false, false_and, or_self,
+        add_zero, zero_add, h3, hA]
+      by_cases hij : i = j <;> by_cases e0 : a0 = b0 <;>
+        simp only [hij, e0, ite_true, ite_false, and_self, and_false, false_and] <;> omega
+    · -- Sector (3, 012, 012)
+      have hb0 : b0 = 3 := by omega
+      have hb1 : b1 < 3 := hpat.2.1.mp ha1
+      have hb2 : b2 < 3 := hpat.2.2.mp ha2
+      have h0 := two_mul_targetB_eq_h20 (i := i) (j := j) ha1 ha2 hb1 hb2
+      have h3 := h20_inactive_both i j
+      simp only [ha0, hb0, Nat.mod_eq_of_lt ha1, Nat.mod_eq_of_lt ha2,
+        Nat.mod_eq_of_lt hb1, Nat.mod_eq_of_lt hb2,
+        ha1, ha2, hb1, hb2, show ¬(3 < 3) by omega,
+        show a1 ≠ 3 by omega, show a2 ≠ 3 by omega,
+        ite_true, ite_false, and_true, true_and, and_false, false_and, or_true, or_false,
+        add_zero, zero_add, h3]
+      by_cases hij : i = j <;> by_cases e1 : a1 = b1 <;> by_cases e2 : a2 = b2 <;>
+        simp only [hij, e1, e2, ite_true, ite_false, and_self, and_false, false_and,
+          true_and, and_true] at h0 ⊢ <;> omega
+    · -- Sector (3, 012, 3)
+      have hb0 : b0 = 3 := by omega
+      have hb1 : b1 < 3 := hpat.2.1.mp ha1
+      have hb2 : b2 = 3 := by omega
+      have hA := targetA_eq_h20 (i := i) (j := j) ha1 hb1
+      have h3 := h20_inactive_both i j
+      simp only [ha0, ha2, hb0, hb2, Nat.mod_eq_of_lt ha1, Nat.mod_eq_of_lt hb1,
+        ha1, hb1, show ¬(3 < 3) by omega, show a1 ≠ 3 by omega,
+        ite_true, ite_false, and_true, true_and, and_false, false_and, or_self,
+        add_zero, zero_add, h3, hA]
+      by_cases hij : i = j <;> by_cases e1 : a1 = b1 <;>
+        simp only [hij, e1, ite_true, ite_false, and_self, and_false, false_and] <;> omega
+    · -- Sector (3, 3, 012)
+      have hb0 : b0 = 3 := by omega
+      have hb1 : b1 = 3 := by omega
+      have hb2 : b2 < 3 := hpat.2.2.mp ha2
+      have hA := targetA_eq_h20 (i := i) (j := j) ha2 hb2
+      have h3 := h20_inactive_both i j
+      simp only [ha0, ha1, hb0, hb1, Nat.mod_eq_of_lt ha2, Nat.mod_eq_of_lt hb2,
+        ha2, hb2, show ¬(3 < 3) by omega, show a2 ≠ 3 by omega,
+        ite_true, ite_false, and_true, true_and, and_false, false_and, or_self,
+        add_zero, zero_add, h3, hA]
+      by_cases hij : i = j <;> by_cases e2 : a2 = b2 <;>
+        simp only [hij, e2, ite_true, ite_false, and_self, and_false, false_and] <;> omega
+    · -- Sector (3, 3, 3)
+      have hb0 : b0 = 3 := by omega
+      have hb1 : b1 = 3 := by omega
+      have hb2 : b2 = 3 := by omega
+      have h3 := h20_inactive_both i j
+      simp only [ha0, ha1, ha2, hb0, hb1, hb2, show ¬(3 < 3) by omega,
+        ite_true, ite_false, and_true, true_and, and_false, false_and, or_self,
+        add_zero, zero_add, h3]
+      by_cases hij : i = j <;> simp [hij]
+  · -- Off-diagonal sector: a and b lie in different sectors, so both sides vanish
+    have hL0 : (if a1 = b1 ∧ a2 = b2 then H20 (4 * i.val + a0) (4 * j.val + b0) else 0) = 0 := by
+      split_ifs with h
+      · rcases (show (a0 = 3 ∧ b0 < 3) ∨ (a0 < 3 ∧ b0 = 3) by omega) with ⟨rfl, hb⟩ | ⟨ha, rfl⟩
+        · exact h20_inactive_left hb
+        · exact h20_inactive_right ha
+      · rfl
+    have hL1 : (if a0 = b0 ∧ a2 = b2 then H20 (4 * i.val + a1) (4 * j.val + b1) else 0) = 0 := by
+      split_ifs with h
+      · rcases (show (a1 = 3 ∧ b1 < 3) ∨ (a1 < 3 ∧ b1 = 3) by omega) with ⟨rfl, hb⟩ | ⟨ha, rfl⟩
+        · exact h20_inactive_left hb
+        · exact h20_inactive_right ha
+      · rfl
+    have hL2 : (if a0 = b0 ∧ a1 = b1 then H20 (4 * i.val + a2) (4 * j.val + b2) else 0) = 0 := by
+      split_ifs with h
+      · rcases (show (a2 = 3 ∧ b2 < 3) ∨ (a2 < 3 ∧ b2 = 3) by omega) with ⟨rfl, hb⟩ | ⟨ha, rfl⟩
+        · exact h20_inactive_left hb
+        · exact h20_inactive_right ha
+      · rfl
+    rw [hL0, hL1, hL2]
+    have hZ : ¬(i = j ∧ a0 = b0 ∧ a1 = b1 ∧ a2 = b2) := by omega
+    have hA0 : ¬((a0 < 3 ∧ a1 = 3 ∧ a2 = 3) ∧ (b0 < 3 ∧ b1 = 3 ∧ b2 = 3)) := by omega
+    have hA1 : ¬((a1 < 3 ∧ a0 = 3 ∧ a2 = 3) ∧ (b1 < 3 ∧ b0 = 3 ∧ b2 = 3)) := by omega
+    have hA2 : ¬((a2 < 3 ∧ a0 = 3 ∧ a1 = 3) ∧ (b2 < 3 ∧ b0 = 3 ∧ b1 = 3)) := by omega
+    have hB0 : ¬(a0 = b0 ∧ a1 < 3 ∧ a2 < 3 ∧ b1 < 3 ∧ b2 < 3) := by omega
+    have hB1 : ¬(a1 = b1 ∧ a0 < 3 ∧ a2 < 3 ∧ b0 < 3 ∧ b2 < 3) := by omega
+    have hB2 : ¬(a2 = b2 ∧ a0 < 3 ∧ a1 < 3 ∧ b0 < 3 ∧ b1 < 3) := by omega
+    simp only [hZ, hA0, hA1, hA2, hB0, hB1, hB2, ite_false, add_zero]
 
 abbrev FullOrbitIndex :=
   (Fin 3 × Fin 64) ⊕ ((Fin 3 × AOrbitIndex) ⊕ (Fin 3 × Fin 4 × BOrbitIndex))

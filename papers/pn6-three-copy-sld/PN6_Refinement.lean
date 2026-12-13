@@ -14,6 +14,7 @@ variable {n m : Type*} [Fintype n] [Fintype m] [DecidableEq n]
 def effect (v : n → ℂ) : Matrix n n ℂ :=
   Matrix.vecMulVec v (star v)
 
+omit [Fintype n] [DecidableEq n] in
 theorem effect_posSemidef (v : n → ℂ) : (effect v).PosSemidef :=
   Matrix.posSemidef_vecMulVec_self_star v
 
@@ -25,6 +26,7 @@ theorem exists_effect_factor (E : Matrix n n ℂ) (hE : E.PosSemidef) :
   refine ⟨Yᴴ, ?_⟩
   simpa [star_eq_conjTranspose] using hY
 
+omit [DecidableEq n] in
 theorem factor_eq_sum_effects (X : Matrix n n ℂ) :
     X * Xᴴ = ∑ l : n, effect (fun i => X i l) := by
   ext i j
@@ -51,6 +53,7 @@ theorem exists_rankOne_refinement (E : m → Matrix n n ℂ)
   simp_rw [← hRef]
   exact hComplete
 
+omit [DecidableEq n] in
 /-- Refinement preserves every estimator-weighted real-linear functional
 of the effects, including probabilities and their local derivatives. -/
 theorem refinement_preserves_statistic (E : m → Matrix n n ℂ)
@@ -75,13 +78,13 @@ theorem complement_frame_complete
     let W : Matrix c m ℂ := fun l k => z k (Sum.inr l)
     W * Wᴴ = 1 := by
   classical
-  dsimp
+  intro W
   ext i j
   have h := congrArg
     (fun A : Matrix (s ⊕ c) (s ⊕ c) ℂ => A (Sum.inr i) (Sum.inr j))
     hComplete
-  simpa [effect, Matrix.vecMulVec, Matrix.sum_apply, Matrix.mul_apply,
-    Matrix.conjTranspose_apply, Matrix.one_apply] using h
+  simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, Matrix.one_apply]
+  simpa [W, effect, Matrix.vecMulVec, Matrix.sum_apply, Matrix.one_apply] using h
 
 
 /-! ## From arbitrary finite POVMs to the equality obstruction
@@ -129,23 +132,23 @@ theorem rawProbability_effect {s c : Type*} [Fintype s]
   unfold rawProbability
   apply Finset.sum_congr rfl
   intro a _
-  simp [effect, Matrix.vecMulVec, Necessity.absSq, Complex.mul_re,
-    Complex.star_def, pow_two] <;> ring
+  simp [effect, Matrix.vecMulVec, Necessity.absSq, Complex.mul_re, pow_two]
 
 theorem rawDerivative_effect {p s c q : Type*}
     [Fintype s] [Fintype c]
     (B : Matrix (p × s) c ℂ) (i : p) (z : q → (s ⊕ c) → ℂ) (k : q) :
     rawDerivative B i (effect (z k)) =
       ∑ a : s, (star (z k (Sum.inl a)) *
-        (B * (fun l j => z j (Sum.inr l) : Matrix c q ℂ)) (i,a) k).re := by
+        (B * Matrix.of (fun l j => z j (Sum.inr l))) (i,a) k).re := by
   unfold rawDerivative
   apply Finset.sum_congr rfl
   intro a _
-  simp only [Matrix.mul_apply, Finset.mul_sum, Complex.re_sum]
+  simp only [Matrix.mul_apply, Matrix.of_apply, Finset.mul_sum, Complex.re_sum]
   apply Finset.sum_congr rfl
   intro l _
   simp [effect, Matrix.vecMulVec, mul_assoc, mul_left_comm, mul_comm]
 
+omit [DecidableEq n] in
 /-- Refinement preserves the sums over outcomes and parameters, with
 arbitrary estimator weights and any additive effect statistic. -/
 theorem refinement_preserves_parameter_statistic
@@ -192,20 +195,20 @@ theorem crossEnergy_eq_rawDerivative {p s c q : Type*}
     (B : Matrix (p × s) c ℂ) (theta : q → p → ℝ)
     (z : q → (s ⊕ c) → ℂ) :
     Necessity.crossEnergy theta (fun k a => z k (Sum.inl a))
-      (B * (fun l k => z k (Sum.inr l) : Matrix c q ℂ)) =
+      (B * Matrix.of (fun l k => z k (Sum.inr l))) =
       ∑ k : q, ∑ i : p, theta k i * rawDerivative B i (effect (z k)) := by
   unfold Necessity.crossEnergy
   rw [Fintype.sum_prod_type]
   calc
     _ = ∑ i : p, ∑ k : q, ∑ a : s, theta k i *
         (star (z k (Sum.inl a)) *
-          (B * (fun l j => z j (Sum.inr l) : Matrix c q ℂ)) (i,a) k).re := by
+          (B * Matrix.of (fun l j => z j (Sum.inr l))) (i,a) k).re := by
       apply Finset.sum_congr rfl
       intro i _
       exact Finset.sum_comm
     _ = ∑ k : q, ∑ i : p, ∑ a : s, theta k i *
         (star (z k (Sum.inl a)) *
-          (B * (fun l j => z j (Sum.inr l) : Matrix c q ℂ)) (i,a) k).re :=
+          (B * Matrix.of (fun l j => z j (Sum.inr l))) (i,a) k).re :=
       Finset.sum_comm
     _ = _ := by simp_rw [rawDerivative_effect, Finset.mul_sum]
 
@@ -234,7 +237,7 @@ theorem finitePOVM_trace_saturation_excluded_by_witness
   classical
   intro hCov
   obtain ⟨z, hRef, _, hZComplete⟩ := exists_rankOne_refinement E hE hComplete
-  let W : Matrix c (m × (s ⊕ c)) ℂ := fun l k => z k (Sum.inr l)
+  let W : Matrix c (m × (s ⊕ c)) ℂ := Matrix.of (fun l k => z k (Sum.inr l))
   let v : m × (s ⊕ c) → s → ℂ := fun k a => z k (Sum.inl a)
   let theta' : m × (s ⊕ c) → p → ℝ := fun k => theta k.1
   have hW : W * Wᴴ = 1 := complement_frame_complete z hZComplete

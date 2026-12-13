@@ -17806,7 +17806,8 @@ theorem thm_small_normalized {m : ℕ} (nc : NormalizedCounterexample m)
     have hstep' : ((m + 1 : ℕ) : ℝ)⁻¹ * Real.exp (1 - r - ((m + 1 : ℕ) : ℝ) * ‖nc.b‖ ^ 2 / 8) *
         s ^ ((m : ℝ) / 2) ≤ (272 / 100 : ℝ) / ((m + 1 : ℕ) : ℝ) := by
       rw [mul_assoc, ← div_eq_inv_mul]
-      rwa [← div_eq_inv_mul] at hstep
+      rw [mul_comm ((m + 1 : ℕ) : ℝ)⁻¹, ← div_eq_mul_inv] at hstep
+      exact hstep
     exact he7.trans hstep'
   have hZ_norm_le : ‖Z‖ ≤ (m : ℝ) * r := by
     calc ‖Z‖ ≤ ∑ k : Fin m, ‖v k‖ := norm_sum_le _ _
@@ -17882,7 +17883,7 @@ theorem thm_small_normalized {m : ℕ} (nc : NormalizedCounterexample m)
       have hcast : ((m + 1 : ℕ) : ℝ) = (m : ℝ) + 1 := by push_cast; ring
       have hratio : (999 / 1000 : ℝ) * ((m + 1 : ℕ) : ℝ) ≤ (m : ℝ) := by
         linarith only [hcast, hm_ge_1000]
-      have hnn : 0 ≤ r * α := by positivity
+      have hnn : 0 ≤ r * α := mul_nonneg hr_pos.le hα_pos.le
       have hmul : (999 / 1000 : ℝ) * (((m + 1 : ℕ) : ℝ) * r * α) ≤ (m : ℝ) * r * α := by
         nlinarith only [hratio, hnn]
       linarith only [hnrα, hmul]
@@ -17895,7 +17896,7 @@ theorem thm_small_normalized {m : ℕ} (nc : NormalizedCounterexample m)
       (hF_cont.continuousOn)
       (by rwa [Set.uIcc_of_le zero_le_one])
       (fun t ht => le_trans (hW_t t ht.1 ht.2).2.2.1 (by
-        have hnn : 0 ≤ (1001 / 1000 : ℝ) * t := by positivity
+        have hnn : 0 ≤ (1001 / 1000 : ℝ) * t := mul_nonneg (by norm_num) ht.1
         nlinarith only [hR2_le, hnn]))
       (fun t ht => by
         have ht1 : t ≤ 1 := le_trans ht.2 (min_le_left _ _)
@@ -17905,11 +17906,14 @@ theorem thm_small_normalized {m : ℕ} (nc : NormalizedCounterexample m)
         exact (hF_quad t ⟨ht.1, ht1⟩).trans (Real.exp_le_exp.mpr (by
           nlinarith only [hRt, ht.1])))
       (fun t ht => by
-        have ht0 : 0 ≤ t := le_trans (le_min zero_le_one (by positivity)) ht.1
+        have ht0 : 0 ≤ t := le_trans (le_min zero_le_one (div_nonneg hZre_nn (sq_nonneg R))) ht.1
         have hR2_lt6400 : R ^ 2 < 6400 := by nlinarith only [hR_pos, hR80]
         exact (hF_quad t ⟨ht0, ht.2⟩).trans (Real.exp_le_exp.mpr (by
           have h74 : (74 / 100 : ℝ) * R ^ 2 ≤ Z.re := by linarith only [hA_gt, hR2_lt6400]
-          nlinarith only [h74, ht0, ht.2, sq_nonneg R])))
+          have ht2 : t ^ 2 ≤ t := by nlinarith only [ht0, ht.2]
+          have h1 : R ^ 2 * t ^ 2 / 2 ≤ R ^ 2 * t / 2 := by nlinarith only [ht2, sq_nonneg R]
+          have h2 : -Z.re * t ≤ -(74 / 100 : ℝ) * R ^ 2 * t := by nlinarith only [h74, ht0]
+          linarith only [h1, h2])))
     have htri : (1 : ℝ) ≤ ‖Z * I‖ + ‖Z * I - 1‖ := by
       have h := norm_sub_le (Z * I) (Z * I - 1)
       simpa only [sub_sub_cancel, norm_one] using h
@@ -17944,8 +17948,10 @@ theorem thm_small_normalized {m : ℕ} (nc : NormalizedCounterexample m)
       have h2 := hexp_cub ((784 / 10000 : ℝ) * R ^ 2) (by positivity)
       have hx : (500 : ℝ) ≤ (784 / 10000 : ℝ) * R ^ 2 := by linarith only [hR2_ge]
       have h3 : (1000000 : ℝ) ≤ Real.exp ((784 / 10000 : ℝ) * R ^ 2) := by
-        have hcub : (1000000 : ℝ) ≤ ((784 / 10000 : ℝ) * R ^ 2) ^ 3 / 6 := by nlinarith only [hx]
-        linarith only [h2, hcub]
+        have h500 : (1000000 : ℝ) ≤ (500 : ℝ) ^ 3 / 6 := by norm_num
+        have hpow : (500 : ℝ) ^ 3 ≤ ((784 / 10000 : ℝ) * R ^ 2) ^ 3 :=
+          pow_le_pow_left₀ (by norm_num) hx 3
+        linarith only [h2, h500, hpow]
       have hneg : -(784 / 10000 : ℝ) * R ^ 2 = -((784 / 10000 : ℝ) * R ^ 2) := by ring
       rw [hneg, Real.exp_neg] at h1
       have hinv : (Real.exp ((784 / 10000 : ℝ) * R ^ 2))⁻¹ ≤ (1 / 1000000 : ℝ) := by
@@ -17977,10 +17983,14 @@ theorem thm_small_normalized {m : ℕ} (nc : NormalizedCounterexample m)
           rw [Set.uIcc_of_le (by norm_num : (0 : ℝ) ≤ 4 / 5)]
           intro t ht; exact ⟨ht.1, by linarith only [ht.2]⟩))
         (fun t ht => le_trans (hW_t t ht.1 (by linarith only [ht.2])).2.2.1 (by
-          have hnn : 0 ≤ (1001 / 1000 : ℝ) * t := by positivity
+          have hnn : 0 ≤ (1001 / 1000 : ℝ) * t := mul_nonneg (by norm_num) ht.1
           nlinarith only [hR2_le, hnn]))
         (fun t ht => (hF_quad t ⟨ht.1, by linarith only [ht.2]⟩).trans (Real.exp_le_exp.mpr (by
-          nlinarith only [hA_ge, ht.1, ht.2])))
+          have ht0 : 0 ≤ t := ht.1
+          have ht1 : t ≤ 1 / 10 := ht.2
+          have h1 : R ^ 2 * t ^ 2 ≤ (1 / 10 : ℝ) * R ^ 2 * t := by
+            nlinarith only [ht0, ht1, sq_nonneg R]
+          nlinarith only [hA_ge, ht0, h1])))
         (fun t ht => hF_bd_05 t ⟨by linarith only [ht.1], ht.2⟩)
         hF_bd_58
       have htail1_lt : ‖Z * (∫ t : ℝ in (4 / 5 : ℝ)..1, F t)‖ < (1 / 10 : ℝ) := by
@@ -18143,7 +18153,7 @@ theorem thm_small_normalized {m : ℕ} (nc : NormalizedCounterexample m)
                   have h := norm_add_le (μ - a) a
                   simpa only [sub_add_cancel] using h
                 have hmr : ‖μ - a‖ ≤ 2 * r := nc.mean_reciprocal
-                linarith only [htri, hmr, ha_le, hρ_r]
+                linarith only [htri, hmr, ha_le, hρ_r, hr_pos]
               rw [hZ_eq_m, norm_mul, norm_mul, Complex.norm_natCast, hR_sq]
               have hnn : 0 ≤ (m : ℝ) * r := by positivity
               nlinarith only [hμ_le, hnn]
@@ -18328,7 +18338,8 @@ theorem no_normalized_counterexample {m : ℕ}
         mul_le_mul_of_nonneg_left h100 (le_trans zero_le_one hA1)
       have hA_add : A + 1 ≤ A * 2 := by
         rw [mul_two]; exact add_le_add_left hA1 A
-      have heq : A * (10 : ℝ) ^ 100 = (10 : ℝ) ^ 3500 := by dsimp [A]; rw [← pow_add]
+      have heq : A * (10 : ℝ) ^ 100 = (10 : ℝ) ^ 3500 := by
+        dsimp [A]; rw [← pow_add]; norm_num
       exact (hA_add.trans hmul).trans_eq heq
     have hcast : ((m + 1 : ℕ) : ℝ) = (m : ℝ) + 1 := by push_cast; ring
     exact le_of_add_le_add_right (hpow.trans (hm_ge.trans_eq hcast))

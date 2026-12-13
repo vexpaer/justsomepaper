@@ -47,7 +47,7 @@ The supplied Lean archive's top-level Main.lean docstring also contains the stal
 - Lean 4.36.0, Init-only; 8 project files, 5,388 source lines, 224 declarations.
 - Supplied Lean report: 18/18 Lake build jobs; 0 sorry, 0 native_decide, standard axioms only. CI replays the build and prints an axiom audit.
 - verify_mo203695.py: five exact-arithmetic suites over Q(q), including both conjectures, the generating-function recurrence, terminating hypergeometric identities, and companion identities.
-- Python tests cover 0 ≤ k ≤ n ≤ 14 for both main identities.
+- Python tests cover 0 ≤ k ≤ n ≤ 14 for both main identities. The corrected TeX manuscript was compiled locally to a six-page PDF; CI checks the source structure while concentrating on the Lean build and exact-rational tests.
 
 ## Files
 

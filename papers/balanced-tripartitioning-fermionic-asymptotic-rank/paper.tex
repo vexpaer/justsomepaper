@@ -36,7 +36,7 @@
 \newcommand{\ket}[1]{\lvert #1\rangle}
 \newcommand{\HH}{H}
 
-\title{Unconditional Super-Dimensional Asymptotic Rank of Balanced Tripartitioning Tensors and Tripartite Fermionic Slater States}
+\title{Super-Flattening Asymptotic Rank of Balanced Tripartitioning Tensors and Tripartite Fermionic Slater States}
 \author{Ximing Wang\thanks{With AI-assisted mathematical discovery and independent 50-digit symbolic/numerical verification.}}
 \date{December 13, 2026}
 
@@ -44,19 +44,17 @@
 \maketitle
 
 \begin{abstract}
-We prove the first unconditional super-dimensional lower bounds on the asymptotic tensor rank of two central families of $S_{3m}$-symmetric order-$3$ tensors of shape $D_m \times D_m \times D_m$, where $D_m = \binom{3m}{m}$:
-(i) the \emph{balanced tripartitioning tensors} $P_m(x,y,z) = \sum_{A\sqcup B\sqcup C = [3m],\, |A|=|B|=|C|=m} x_A y_B z_C$ governing uniform arithmetic circuits for the matrix permanent and exponential-time algorithms via Kronecker scaling (Pratt, STOC 2024; Bj\"orklund--Kaski--Koana--Nederlof, ICALP 2026), and
-(ii) the \emph{tripartite $m$-fermion Slater determinant states} (exterior multiplication tensors) $P_m^{\mathrm{skew}} = \ket{\mathcal{A}_{3m}}_{(A,B,C)} \in \Lambda^m(\F^{3m})^{\otimes 3}$ in multipartite quantum entanglement theory.
-
-Over every field $\F$, using the matrix multiplication exponent $\omega_\F = 9/4$ established via Euclidean geometry in the asymptotic spectrum of tensors (OpenAI, November 2026), we show via a two-level zero-penalty block-Laser decomposition that
-\[
-  \Rtilde_\F(P_m),\; \Rtilde_\F(P_m^{\mathrm{skew}}) \;\ge\; 2^{(c_4 - o(1))\cdot 3m} \;=\; \binom{3m}{m}^{\sigma_4 - o(1)},
-\]
-with $c_4 = 0.9581846771\ldots$ ($2^{c_4} = 1.9428636781\ldots$) and $\sigma_4 = c_4 / \HH(1/3) = 1.0434379005\ldots > 1$.
-In particular, the balanced tripartitioning exponent $\sigma_\F(P_\N) \in [1,\, \HH(1/3)^{-1} \approx 1.088974]$ satisfies $\sigma_\F(P_\N) \ge 1.0434379\ldots$ over every field $\F$, closing $48.82\%$ of the entire open gap between the trivial flattening bound and Ryser's $2^n$ upper bound, and ruling out Kronecker-scaling permanent circuits below $2^{0.9581846\,n} \approx 1.94286^n$.
-Combined with the Kronecker scaling theorem of Bj\"orklund--Kaski--Koana--Nederlof, this simultaneously yields $\Rtilde_\F(P_d) \ge \binom{3d}{d}^{1.0434379\ldots}$ for \emph{every fixed} $d \ge 1$, refuting Strassen's Asymptotic Rank Conjecture across the entire infinite family $\{P_d\}_{d\ge 1}$.
-For $P_m^{\mathrm{skew}}$, it yields the first exponential super-flattening lower bound ($\ge 1.0280^{3m}\cdot D_m$) on the asymptotic SLOCC entanglement cost of tripartite fermionic Slater states.
-Finally, we prove that our one-level ($s=2$) bound equals $\binom{3m}{m}^{1-o(1)}$ identically at $\omega = 2$, explaining why super-dimensional lower bounds for $P_m$ and $P_m^{\mathrm{skew}}$ were inaccessible prior to $\omega_\F > 2$.
+We give explicit lower bounds above flattening rank for the balanced
+tripartitioning tensor $P_d$ and its signed exterior-multiplication
+version. For every fixed $d\geq1$ the bound is $\binom{3d}{d}$ times
+$2^{(\omega_\F-2)2d\lfloor3d/2\rfloor/(3(3d-1))}$. It follows
+directly from powers of the tensor of size $d$, not from a
+sequence-exponent identity. Separately, a joint laser construction
+across cyclic modes gives a sequence rate greater than
+$0.95878206-o(1)$ per underlying element, hence a dimension exponent
+greater than $1.04408843-o(1)$, on specializing to the reported
+OpenAI result $\omega_\F=9/4$. This concerns the rank parameter used by
+Kronecker-scaling algorithms, not general permanent circuit complexity.
 \end{abstract}
 
 \section{Introduction}
@@ -76,14 +74,14 @@ We study two closely related, maximally symmetric order-$3$ tensor families of s
   where $[3m] := \{1,2,\dots,3m\}$ and basis vectors are indexed by $m$-element subsets of $[3m]$.
   Introduced in fine-grained complexity by Pratt~\cite{Pratt2024} (STOC 2024) and analyzed systematically by Bj\"orklund, Kaski, Koana, and Nederlof~\cite{BKKN2026} (ICALP 2026), the sequence $P_\N = (P_m)_{m\ge 1}$ has exponent
   \[
-    \sigma_\F(P_\N) \;:=\; \inf\Bigl\{\sigma > 0 : \Rrank_\F(P_m) \le D_m^{\sigma + o(1)}\Bigr\} \;=\; \lim_{m\to\infty} \frac{\log_2 \Rtilde_\F(P_m)}{\log_2 D_m}.
+    \sigma_\F(P_\N) \;:=\; \inf\Bigl\{\sigma > 0 : \Rrank_\F(P_m) \le D_m^{\sigma + o(1)}\Bigr\} \;=\; \limsup_{m\to\infty} \frac{\log_2 \Rtilde_\F(P_m)}{\log_2 D_m}.
   \]
   By matrix flattening and inclusion--exclusion (Ryser's formula), $\sigma_\F(P_\N)$ was previously known only to lie in the interval
   \[
     1 \;\le\; \sigma_\F(P_\N) \;\le\; \HH(1/3)^{-1} \;=\; \frac{1}{\log_2 3 - 2/3} \;=\; 1.0889736868\ldots
   \]
   Theorem~1.3 of~\cite{BKKN2026} shows that for every $\varepsilon > 0$, the $n\times n$ matrix permanent admits uniform arithmetic circuits of size $O(2^{\HH(1/3)(\sigma_\F(P_\N)+\varepsilon)n})$, beating Ryser's $2^n$ whenever $\sigma_\F(P_\N) < \HH(1/3)^{-1}$.
-  Moreover, by the \emph{Kronecker scaling theorem} (Theorems~1.1 and~3.3 of~\cite{BKKN2026}), $\sigma_\F(P_\N) = \inf_{d\ge 1} \sigma_\F(P_d)$ where $\sigma_\F(P_d) := \log_{D_d}\Rtilde_\F(P_d)$.
+  BKKN Theorem~3.3 identifies the two sequence exponents. It does not give an infimum identity over every fixed size.
 
   \item \textbf{Tripartite $m$-fermion Slater determinant states (exterior multiplication tensors).}
   Consider the $3m$-party antisymmetric quantum state (normalized Slater determinant of $3m$ fermions in $3m$ modes)
@@ -96,14 +94,27 @@ We study two closely related, maximally symmetric order-$3$ tensor families of s
   \]
   where $\sgn(A,B,C) \in \{\pm 1\}$ is the sign of the permutation obtained by concatenating the sorted elements of $A$, $B$, and $C$.
   Equivalently, $P_m^{\mathrm{skew}}$ is the canonical trilinear exterior multiplication form $\Lambda^m(\F^{3m}) \times \Lambda^m(\F^{3m}) \times \Lambda^m(\F^{3m}) \to \Lambda^{3m}(\F^{3m}) \cong \F$.
-  In asymptotic SLOCC entanglement theory~\cite{CVZ2023}, $\Rtilde_\C(P_m^{\mathrm{skew}})$ equals the asymptotic SLOCC entanglement cost (GHZ states per copy) of the tripartite state $\ket{\mathcal{A}_{3m}}_{(A,B,C)}$.
-  Prior to this work, the best lower bound on $\Rtilde_\C(P_m^{\mathrm{skew}})$ was the trivial flattening rank $D_m = \binom{3m}{m}$.
+  Over $\mathbb C$, the logarithm base two of $\Rtilde_\C(P_m^{\mathrm{skew}})$ gives the exact asymptotic GHZ-bit preparation rate under SLOCC.
+  The flattening lower bound is $D_m=\binom{3m}{m}$.
 \end{enumerate}
 
 \subsection{Main results}
 
-Our results leverage the recent unconditional determination of the matrix multiplication exponent $\omega_\F = 9/4$ over every field $\F$ via Euclidean geometry in the asymptotic spectrum of tensors~\cite{OpenAI379,OpenAI94}.
+Our results leverage the reported determination of the matrix multiplication exponent $\omega_\F = 9/4$ over every field $\F$ via Euclidean geometry in the asymptotic spectrum of tensors~\cite{OpenAI379,OpenAI94}.
 To keep every dependency explicit, we state our general bounds as functions of $\omega_\F \ge 2$ and then specialize to $\omega_\F = 9/4$.
+
+\begin{theorem}[Direct bound for every fixed size]\label{thm:fixed}
+For any fixed integer $d\geq 1$, write $D_d=\binom{3d}{d}$ and
+$b_d=\lfloor 3d/2\rfloor$. Over any field, both the unsigned and the signed
+tensor $T_d$ satisfy
+\[
+  \Rtilde_\F(T_d)\ \geq\
+  D_d\, 2^{(\omega_\F-2)\,\frac{2d b_d}{3(3d-1)}}.
+\]
+In particular, $\omega_\F=9/4$ gives strict super-flattening for every
+individual $d$, including the signed tensor. This argument does not use
+Kronecker scaling between different values of $d$.
+\end{theorem}
 
 \begin{theorem}[One-level $s=2$ analytic bound and exact $\omega=2$ threshold]\label{thm:s2}
 Let $\F$ be any field with matrix multiplication exponent $\omega = \omega_\F \ge 2$.
@@ -132,9 +143,9 @@ Furthermore:
 By lifting the block decomposition from $s=2$ to $s=4$ and exploiting a strict-concavity uniqueness property that eliminates the Laser-method maximum-entropy penalty, we obtain our main quantitative bound.
 
 \begin{theorem}[Two-level $s=4$ zero-penalty bound]\label{thm:s4}
-Let $\alpha^* = 0.2270921952\ldots$ be the unique root in $(0,1/2)$ of $\HH(\alpha/2, \alpha/2, 1-\alpha) = 1$, and set
+Set
 \[
-  v_{211}(\omega) \;:=\; 1 + \frac{\omega}{3}(2 - \alpha^*).
+ v_{211}(\omega)=\frac{2+2\omega+\log_2(1+2^{1-\omega})}{3}.
 \]
 For any field $\F$ with matrix multiplication exponent $\omega = \omega_\F \ge 2$, define
 \[
@@ -146,35 +157,25 @@ Then for every $m \ge 1$, both $T_m = P_m$ and $T_m = P_m^{\mathrm{skew}}$ satis
 \[
   \Rtilde_\F(T_m) \;\ge\; 2^{(c_4(\omega) - o(1))\cdot 3m} \;=\; \binom{3m}{m}^{\sigma_4(\omega) - o(1)}, \qquad \sigma_4(\omega) := \frac{c_4(\omega)}{\HH(1/3)}.
 \]
-In particular, substituting $\omega_\F = 9/4$~\cite{OpenAI94} yields unconditionally over every field $\F$:
+In particular, substituting $\omega_\F = 9/4$~\cite{OpenAI94} gives the following lower bounds over every field $\F$:
 \[
-  c_4(9/4) = 0.9581846771\ldots, \qquad 2^{c_4(9/4)} = 1.9428636781\ldots, \qquad \sigma_4(9/4) = 1.0434379005\ldots > 1.
+  c_4(9/4) > 0.95878206, \qquad 2^{c_4(9/4)} > 1.94366833, \qquad \sigma_4(9/4) > 1.04408843 > 1.
 \]
 \end{theorem}
 
-\begin{corollary}[Consequences for complexity, Strassen's conjecture, and quantum entanglement]\label{cor:main}
-Over every field $\F$ (using $\omega_\F = 9/4$~\cite{OpenAI94}):
-\begin{enumerate}
-  \item \textbf{Balanced tripartitioning exponent and permanent circuit barrier.}
-  $\sigma_\F(P_\N) \ge 1.0434379005\ldots > 1$, closing $48.82\%$ of the open interval $[1,\, \HH(1/3)^{-1}]$.
-  Consequently, the uniform permanent circuits of~\cite[Theorem~1.3]{BKKN2026} cannot achieve size below $2^{0.95818467\,n} \approx 1.94286^n$.
-  \item \textbf{Simultaneous fixed-$d$ lower bounds.}
-  By the Kronecker scaling theorem~\cite[Theorems~1.1 and~3.3]{BKKN2026}, for \emph{every fixed integer} $d \ge 1$,
-  \[
-    \Rtilde_\F(P_d) \;\ge\; \binom{3d}{d}^{1.0434379005\ldots},
-  \]
-  giving the first unconditional super-dimensional asymptotic rank lower bound for every $P_d$ ($d \ge 2$) and refuting Strassen's Asymptotic Rank Conjecture on the entire infinite $S_{3d}$-invariant family $\{P_d\}_{d\ge 1}$.
-  \item \textbf{Tripartite fermionic Slater states.}
-  For $\F = \C$, the asymptotic SLOCC entanglement cost of the tripartite $m$-fermion Slater state $\ket{\mathcal{A}_{3m}}_{(A,B,C)} = P_m^{\mathrm{skew}}$ satisfies
-  \[
-    \Rtilde_\C\!\left(\ket{\mathcal{A}_{3m}}_{(A,B,C)}\right) \;\ge\; \binom{3m}{m}^{1.0434379005\ldots - o(1)} \;\ge\; (1.02803 - o(1))^{3m} \cdot D_m.
-  \]
-\end{enumerate}
+\begin{corollary}[Sequence and fixed-size consequences]\label{cor:main}
+At $\omega_\F=9/4$, the unsigned sequence exponent is at least
+$1.04408843$. This bounds the input exponent to the BKKN circuit
+guarantee, not the complexity of arbitrary permanent algorithms.
+Every fixed signed or unsigned tensor satisfies the explicit bound
+of Theorem~\ref{thm:fixed}. For the complex tripartite Slater state,
+the growing-family lower bound exceeds $D_m$ by a factor
+$2^{(0.95878206-H(1/3)-o(1))3m}$.
 \end{corollary}
 
 \begin{remark}[Scope note on full $3m$-party $\ket{\mathcal{A}_{3m}}$ vs.\ tripartite $\ket{\mathcal{A}_{3m}}_{(A,B,C)}$]
 For the ungrouped $3m$-party tensor $\det_{3m} = \ket{\mathcal{A}_{3m}} \in (\C^{3m})^{\otimes 3m}$, a balanced \emph{bipartition} into $(3m/2, 3m/2)$ already has Schmidt rank $\binom{3m}{\lfloor 3m/2\rfloor} = \Theta(m^{-1/2} 2^{3m})$, which exceeds $1.94286^{3m}$.
-Our super-flattening breakthrough applies specifically to the \emph{tripartite} state $\ket{\mathcal{A}_{3m}}_{(A,B,C)} = P_m^{\mathrm{skew}} \in \Lambda^m(\C^{3m})^{\otimes 3}$, whose three local spaces are indivisible and whose maximum flattening rank is $D_m = \binom{3m}{m} \approx 1.88988^{3m}$.
+Our super-flattening bound applies specifically to the \emph{tripartite} state $\ket{\mathcal{A}_{3m}}_{(A,B,C)} = P_m^{\mathrm{skew}} \in \Lambda^m(\C^{3m})^{\otimes 3}$, whose three local spaces are indivisible and whose maximum flattening rank is $D_m = \binom{3m}{m} \approx 1.88988^{3m}$.
 \end{remark}
 
 \section{Preliminaries and Structural Lemmas}
@@ -202,10 +203,10 @@ Taking $N$-th roots and letting $\varepsilon \to 0$ yields $\Rtilde_\F(T) \ge K 
 For every $m \ge 1$ and $r \ge 0$, $P_m \le P_{m+r}$ and $P_m^{\mathrm{skew}} \le P_{m+r}^{\mathrm{skew}}$.
 \end{lemma}
 \begin{proof}
-Partition $[3m+3r] = [3m] \sqcup U_A \sqcup U_B \sqcup U_C$ with $|U_A|=|U_B|=|U_C|=r$.
+Partition $[3m+3r]$ into consecutive blocks $[3m], U_A,U_B,U_C$ in that order with $|U_A|=|U_B|=|U_C|=r$.
 Zero out all $x_A$ with $U_A \not\subseteq A$ or $A \cap (U_B\cup U_C) \ne \emptyset$, and analogously for $y_B$ (requiring $U_B \subseteq B$) and $z_C$ (requiring $U_C \subseteq C$).
 For $P_{m+r}$, the surviving restriction is identically $P_m$.
-For $P_{m+r}^{\mathrm{skew}}$, moving $e_{U_A}, e_{U_B}, e_{U_C}$ past $e_{A'}, e_{B'}, e_{C'}$ (each of fixed degree $m$) multiplies every surviving term by the same global sign $(-1)^{r(2m+r)}$, yielding $\pm P_m^{\mathrm{skew}} \cong P_m^{\mathrm{skew}}$.
+For $P_{m+r}^{\mathrm{skew}}$, moving $e_{U_A}, e_{U_B}, e_{U_C}$ past $e_{A'}, e_{B'}, e_{C'}$ (each of fixed degree $m$) multiplies every surviving term by the same global sign $(-1)^{3mr}$, yielding $\pm P_m^{\mathrm{skew}} \cong P_m^{\mathrm{skew}}$.
 \end{proof}
 
 \subsection{Block decomposition and Grassmann sign factorization}
@@ -248,6 +249,143 @@ Whenever $\min(\alpha,\beta,\gamma) = 0$ and $\alpha+\beta+\gamma = s$, both $T_
 If $\gamma = 0$, then $W = \emptyset$ and $V = [s]\setminus U$ is uniquely determined by $U$.
 In $T_{\alpha,\beta,0}^{\mathrm{skew}}$, replacing $x_U \mapsto \sgn(U, [s]\setminus U)\, x_U$ eliminates all signs, yielding $\sum_{|U|=\alpha} x_U y_{[s]\setminus U} z_\emptyset \cong \langle \binom{s}{\alpha}, 1, 1\rangle$.
 \end{proof}
+
+\section{A direct proof for each fixed size}\label{sec:fixed-proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fixed}]
+Fix $d$ before taking tensor powers. Partition $[3d]$ into $b_d$ pairs and
+at most one singleton. For each party its profile is the vector of
+occupancies in these blocks. A valid joint profile has the prescribed
+coordinatewise sum (two in a pair, one in a singleton) and each marginal
+profile has total occupancy $d$. For a valid joint profile $e$ let $s(e)$
+count its split pairs. There are $2^{s(e)}$ labelled tripartitions with
+that profile. Each unsplit pair or singleton contributes a scalar;
+a split pair gives the two-dimensional wire between its two parties.
+For the signed version the shuffle sign across ordered blocks depends
+only on the three occupancy profiles, and each split-pair sign is
+removed by a diagonal basis change on one of its active parties.
+Thus the block for either tensor is, up to a nonzero scalar,
+a product of these wires.
+
+Give joint profiles the law $\mu$ induced by a uniform labelled balanced
+tripartition. The law is rational and party-symmetric. If $n_1(a)$
+counts the pair positions where a profile $a$ has occupancy one, then
+$2s(e)=n_1(a)+n_1(b)+n_1(c)$. In particular
+\[
+ \log_2\mu(a,b,c)
+ =\tfrac12[n_1(a)+n_1(b)+n_1(c)]
+  -\log_2\!\frac{(3d)!}{(d!)^3}.
+\]
+Consequently, among all feasible laws with the same three marginal
+laws, $\mu$ is the entropy maximizer: the cross-entropy with $\mu$
+is fixed by the marginals, and nonnegativity of relative entropy gives
+the assertion. Write $\nu$ for the common marginal law and
+$S=\mathbb E_\mu s(e)$.
+
+For powers $N$ divisible by the denominators of $\mu$, restrict each
+party to the profile words of type $\nu$. There are
+$V=2^{NH(\nu)-O_d(\log N)}$ vertices in each mode and
+$E_\mu=2^{NH(\mu)-O_d(\log N)}$ edges of joint type $\mu$.
+There are at most polynomially many joint types (with $d$ fixed), each
+with entropy at most $H(\mu)$; hence the number $E_{\rm all}$ of edges
+of all compatible types is at most $E_\mu\,N^{O_d(1)}$. Permuting the
+$N$ copies acts transitively on the vertices of each fixed marginal
+type, so every vertex has degree $D=E_{\rm all}/V$.
+
+For completeness, the isolation step can use the same arithmetic
+progression hash as in the $s=2$ proof, but flatten all pair and
+singleton coordinates of the $N$ copies as one occupancy vector.
+Take a prime $M\geq \max(5,4D)$ with $M=O(D+1)$, uniform coordinate
+weights $w$ over $\mathbb Z_M$ and two independent uniform offsets
+$u,v$. Hash $a$ to $u+w\cdot a$, $b$ to $v+w\cdot b$, and $c$ to
+$(u+v+w\cdot(k-c))/2$, where $k$ is the vector of block capacities.
+Keep hash values only in a progression-free set of relative size
+$2^{-O(\sqrt{\log M})}$. A valid retained triple must have all three
+hashes equal. A particular edge survives with probability $|B|/M^2$,
+where $B$ is this progression-free set. Conditional on its survival,
+$w$ is still uniform (every $w$ gives the same number of good offset
+pairs). For any distinct edge sharing a vertex, a second survival
+imposes a nonzero linear equation on $w$: the difference of the two
+distinct occupancy words in a nonshared mode has a nonzero coordinate
+in $\{-2,-1,1,2\}$, and the surviving common hashes must agree at the
+shared vertex. Thus the conditional collision probability is $1/M$.
+A union bound bounds the chance of any collision by $3D/M\leq 3/4$.
+Retaining only isolated type-$\mu$ edges among \emph{all} surviving
+types gives an induced matching of size $2^{NH(\nu)-o(N)}$ by
+expectation. Isolation makes the basis changes in the signed blocks
+independent.
+
+In each retained type-$\mu$ block the three wire counts are equal to
+$NS/3$ by symmetry, so the block is the square matrix multiplication
+tensor of side $2^{NS/3}$. The asymptotic sum inequality and
+$\Rtilde_\F(T_d^{\otimes N})=\Rtilde_\F(T_d)^N$ give
+$\log_2\Rtilde_\F(T_d)\ge H(\nu)+\omega_\F S/3$ upon taking the limit
+along the indicated multiples. Conditional on its profile $a$, a
+uniform $d$-subset has $2^{n_1(a)}$ equiprobable choices. Thus its
+entropy $\log_2D_d$ is $H(\nu)+\mathbb E_\nu n_1(a)=H(\nu)+2S/3$.
+For a fixed pair the probability of a split is
+$1-(d-1)/(3d-1)=2d/(3d-1)$. Therefore
+$S=2d b_d/(3d-1)$, proving the stated bound.
+\end{proof}
+
+\paragraph{What Kronecker scaling does transfer.}
+For the unsigned family, BKKN Theorems 1.1 and 3.3 do not identify the
+sequence exponent with an infimum over \emph{all} fixed sizes.
+In contrast, a quantitative sufficiently-large-size conclusion
+follows from BKKN Theorem 3.2. For positive integers $b,g$, it
+decomposes $P_{bgs}$ into at most $(3b+1)^{3gs}$ restrictions of
+$P_{b(g+36)}^{\otimes s}$. Taking ordinary ranks and sending $s$ to
+infinity while $b,g$ are fixed yields
+\[
+ \frac{\log_2\Rtilde_\F(P_{b(g+36)})}{3b(g+36)}
+ \ \geq\ \frac{g}{g+36}
+ \left(c_4(\omega_\F)-\frac{\log_2(3b+1)}{b}\right).
+\]
+Here the rank lower bound for the sequence follows from the
+asymptotic-rank bound, and the asymptotic rank on the left comes from
+the defining limit for powers of the one fixed block.
+For all large $d$ one may take $b=g=\lfloor\sqrt d\rfloor-36$ and
+then pad from $b(g+36)$ to $d$ by Lemma~\ref{lem:mono}; hence the
+leading coefficient approaches $c_4(\omega_\F)$ as $d$ grows.
+The direct proof above is what gives an explicit strict result at
+\emph{each} fixed $d$ without any signed scaling hypothesis.
+
+\paragraph{A sharper fixed-size bound by a split-pair tilt.}
+The same proof works with the joint profile law
+$\mu_\lambda(e)=\lambda^{s(e)}/Z_d(\lambda)$, $\lambda>0$. Its logarithm
+is again additive in the three profiles, so the entropy-maximizer and
+hashing arguments still apply. Rational choices of $\lambda$ suffice
+by continuity. Let $S_\lambda$ and $\nu_\lambda$ be the split expectation
+and common marginal for this law. The resulting lower bound is
+$H(\nu_\lambda)+\omega_\F S_\lambda/3$. The normalization is explicitly
+\[
+ Z_d(\lambda)=[x^d y^d z^d]\,
+  (x^2+y^2+z^2+\lambda(xy+xz+yz))^{b_d}
+  (x+y+z)^{3d-2b_d}.
+\]
+Let $D_{\rm KL}$ be the base-two relative entropy. The uniform-labelled
+marginal satisfies $\nu_2(a)=2^{n_1(a)}/D_d$, so
+\[
+ H(\nu_\lambda)+\omega_\F S_\lambda/3
+ =\log_2D_d+\frac{\omega_\F-2}{3}S_\lambda
+    -D_{\rm KL}(\nu_\lambda\Vert\nu_2).
+\]
+Data processing bounds the last term above by
+$D_{\rm KL}(\mu_\lambda\Vert\mu_2)=S_\lambda\log_2(\lambda/2)
+ -\log_2(Z_d(\lambda)/Z_d(2))$.
+Thus, at $\lambda=2^{1+(\omega_\F-2)/3}$, in either sign convention,
+\[
+ \Rtilde_\F(T_d)\geq D_d\,\frac{Z_d(\lambda)}{Z_d(2)}.
+\]
+Jensen's inequality recovers the elementary bound of
+Theorem~\ref{thm:fixed}. The tilt is optional; optimizing the direct
+profile expression can give a further improvement. For example,
+at $d=2$ and $\omega_\F=9/4$, the rational choice $\lambda=16/7$
+gives $\log_{15}\Rtilde_\F(T_2)>1.05204$ in both sign conventions.
+Here the total weights of joint profiles with zero, two and three
+split pairs are $6$, $9\lambda^2$ and $6\lambda^3$ respectively,
+and the marginal law has three entries of each of its two
+probabilities. The exact witness is checked by the companion script.
 
 \section{Proof of Theorem~\ref{thm:s2}: One-Level $s=2$ Bound}
 
@@ -349,11 +487,11 @@ By strict concavity of Shannon entropy, $\HH(Q) = \frac{1}{6}\sum_{\pi\in S_3}\H
 \subsection{Inner Laser decomposition of $T_{2,1,1}$ and $T_{2,1,1}^{\mathrm{skew}}$}
 
 \begin{lemma}[Inner Laser bound for $T_{2,1,1}$ and $T_{2,1,1}^{\mathrm{skew}}$]\label{lem:t211}
-Let $\alpha^* = 0.2270921952\ldots$ be the unique root in $(0,1/2)$ of $\HH(\alpha/2, \alpha/2, 1-\alpha) = 1$, and let $\alpha \in [\alpha^*, 1)$ be rational.
-For $N$ divisible by the denominator of $\alpha/2$, both $U_N = (T_{2,1,1}\otimes T_{1,2,1}\otimes T_{1,1,2})^{\otimes N}$ and its skew counterpart $U_N^{\mathrm{skew}}$ admit a restriction
-\[
-  U_N \;\ge\; \bigoplus_{j=1}^{K_{\mathrm{in}}^3} \langle 2^{(2-\alpha)N},\, 2^{(2-\alpha)N},\, 2^{(2-\alpha)N}\rangle, \qquad K_{\mathrm{in}} = 2^{N - O(\sqrt{N})}.
-\]
+Let $0<\alpha<1$ be rational. For suitable multiples $N$, the cyclic
+product $U_N=(T_{2,1,1}\otimes T_{1,2,1}\otimes T_{1,1,2})^{\otimes N}$
+and its signed counterpart restrict to an induced direct sum of
+$2^{N(H(\alpha/2,1-\alpha,\alpha/2)+2)-o(N)}$ square matrix multiplication
+tensors, each of side $2^{(2-\alpha)N}$.
 \end{lemma}
 \begin{proof}
 Partition $[4] = \{1,2\} \sqcup \{3,4\}$ into two pairs.
@@ -367,19 +505,22 @@ $(2,0,0)$ and $(0,1,1)$ are each $\mathrm{GL}$-equivalent to $\langle 1,2,1\rang
 Assign weights $(\alpha/2, \alpha/2, (1-\alpha)/2, (1-\alpha)/2)$ to the four elements of $S_{211}$.
 The three marginals are $P_{a_1} = (\alpha/2, 1-\alpha, \alpha/2)$ on $\{0,1,2\}$ and $P_{b_1} = P_{c_1} = (1/2, 1/2)$ on $\{0,1\}$.
 Crucially, these marginals uniquely determine the joint counts in $T_{2,1,1}^{\otimes N}$: $n_{200} = \#\{a_1=2\} = \frac{\alpha}{2}N$, $n_{011} = \#\{a_1=0\} = \frac{\alpha}{2}N$, $n_{110} = \#\{b_1=1\} - n_{011} = \frac{1-\alpha}{2}N$, and $n_{101} = \#\{c_1=1\} - n_{011} = \frac{1-\alpha}{2}N$ (zero non-typical leakage).
-Applying Behrend $3$-AP-free hashing on $S_{211}^N$ (with $M \approx 4 \max(D_{BC|A}, D_{AC|B}, D_{AB|C})$) yields $K_{\mathrm{in}} = 2^{N\min(\HH(P_{a_1}), 1) - O(\sqrt{N})} = 2^{N - O(\sqrt{N})}$ disjoint copies of $\langle 2^{(1-\alpha)N}, 2^{\alpha N}, 2^{(1-\alpha)N}\rangle$ (since $\alpha \ge \alpha^*$ ensures $\HH(P_{a_1}) \ge 1$).
-Taking the Kronecker product of the three cyclic permutations $T_{2,1,1}^{\otimes N} \otimes T_{1,2,1}^{\otimes N} \otimes T_{1,1,2}^{\otimes N}$ yields $K_{\mathrm{in}}^3$ disjoint copies of
-\[
-  \begin{aligned}
-  &\langle 2^{(1-\alpha)N}, 2^{\alpha N}, 2^{(1-\alpha)N}\rangle \otimes \langle 2^{(1-\alpha)N}, 2^{(1-\alpha)N}, 2^{\alpha N}\rangle \otimes \langle 2^{\alpha N}, 2^{(1-\alpha)N}, 2^{(1-\alpha)N}\rangle \\
-  &\qquad =\; \langle 2^{(2-\alpha)N}, 2^{(2-\alpha)N}, 2^{(2-\alpha)N}\rangle. \qedhere
-  \end{aligned}
-\]
+Instead of hashing the three cyclic families separately, impose the
+appropriate marginal type in each of three groups of $N$ factors
+and hash once on their concatenation. The forced joint counts apply
+in each group, so no other type can leak into the direct sum. The
+three global vertex counts are equal by cyclic symmetry and are
+$2^{N(H(P_{a_1})+2)-O(\log N)}$. The isolation argument in
+Section~\ref{sec:fixed-proof} applies on the concatenated words.
+Each surviving block has equal total wire exponents, since its
+three group types are cyclically permuted. Each exponent is
+$N(\alpha+(1-\alpha)+(1-\alpha))=(2-\alpha)N$. The argument
+does not impose $H(P_{a_1})\geq 1$.
 \end{proof}
 
 \subsection{Completing the proof of Theorem~\ref{thm:s4}}
 
-Fix any rational $(p_4, p_{31}, p_{22}, p_{211}) \in \Delta_4$ and rational $\alpha \in [\alpha^*, 1)$.
+Fix any rational $(p_4, p_{31}, p_{22}, p_{211}) \in \Delta_4$ and rational $0<\alpha<1$.
 For $q = 3k$ divisible by the common denominator, restrict $T_{4k} \in \{P_{4k}, P_{4k}^{\mathrm{skew}}\}$ to basis indices $A, B, C$ whose block profiles $a, b, c \in \{0,\dots,4\}^q$ have empirical distribution $P_a$.
 By symmetry, $\sum_{r=1}^q a_r = \frac{4}{3}q = 4k = m$, so every surviving index belongs to $T_{4k}$.
 
@@ -397,27 +538,32 @@ Deleting all colliding profiles and all non-$\mathcal{T}_P$ triples leaves $K_{\
 (or its skew counterpart).
 Applying Lemma~\ref{lem:t211} with $N = p_{211}q$ inside each block and composing restrictions yields
 \[
-  T_{4k} \;\ge\; \bigoplus_{i=1}^{K_{\mathrm{out}} K_{\mathrm{in}}^3} \langle M_{\mathrm{tot}}, M_{\mathrm{tot}}, M_{\mathrm{tot}}\rangle,
+  T_{4k} \;\ge\; \bigoplus_{i=1}^{K_{\mathrm{out}}\cdot 2^{p_{211}q (H(\alpha/2,1-\alpha,\alpha/2)+2)-o(q)}} \langle M_{\mathrm{tot}}, M_{\mathrm{tot}}, M_{\mathrm{tot}}\rangle,
   \qquad M_{\mathrm{tot}} = 4^{2p_{31}q} \cdot 6^{p_{22}q} \cdot 2^{(2-\alpha)p_{211}q}.
 \]
 By Lemma~\ref{lem:schonhage},
 \[
   \frac{\log_2 \Rtilde_\F(T_{4k})}{3m} \;=\; \frac{\log_2 \Rtilde_\F(T_{4k})}{4q} \;\ge\;
-  \frac{1}{4}\!\left[\HH(P_a) + 3p_{211} + \omega\bigl(4p_{31} + \log_2(6)\,p_{22} + (2-\alpha)p_{211}\bigr)\right] - o(1).
+  \frac{1}{4}\!\left[\HH(P_a) + p_{211}\bigl(H(\alpha/2,1-\alpha,\alpha/2)+2\bigr) + \omega\bigl(4p_{31} + \log_2(6)\,p_{22} + (2-\alpha)p_{211}\bigr)\right] - o(1).
 \]
-Letting $\alpha \downarrow \alpha^*$, optimizing over $(p_4, p_{31}, p_{22}, p_{211}) \in \Delta_4$, and extending to all $m \ge 1$ via Lemma~\ref{lem:mono} proves Theorem~\ref{thm:s4}.
-
-At $\omega = 9/4$, solving the three first-order stationarity equations to $50$-digit precision (residuals $< 10^{-49}$) gives
-\begin{align*}
-  p_4^* &= 0.008306636142907\ldots, & p_{31}^* &= 0.050855342739062\ldots, \\
-  p_{22}^* &= 0.085677575223033\ldots, & p_{211}^* &= 0.137638436489269\ldots,
-\end{align*}
-yielding $v_{211}(9/4) = 2.329680853585\ldots$, $c_4(9/4) = 0.958184677189\ldots$, and $\sigma_4(9/4) = 1.043437900571\ldots > 1$.
-For an explicit rational certificate independent of root-finding, $(p_4, p_{31}, p_{22}) = (\frac{83}{10000}, \frac{509}{10000}, \frac{857}{10000})$ with $\alpha = \frac{2271}{10000} > \alpha^*$ (satisfying $\HH(\alpha/2, \alpha/2, 1-\alpha) > 1$) yields $c_4 > 0.9581840$ and $\sigma_4 > 1.0434372$. \hfill $\square$
+The best inner coefficient in this construction is
+$v_{211}(\omega)=(2+2\omega+\log_2(1+2^{1-\omega}))/3$:
+$H(\alpha/2,1-\alpha,\alpha/2)=H(\alpha)+\alpha$, and maximizing
+$H(\alpha)+(1-\omega)\alpha$ gives $\alpha=1/(1+2^{\omega-1})$.
+Rational types approaching the chosen parameters and padding
+by Lemma~\ref{lem:mono} give the sequence bound.
+At $\omega=9/4$ a fully specified rational witness is
+\[
+ (p_4,p_{31},p_{22})=(834,5064,8517)/100000,\qquad
+ p_{211}=(1-3p_4-6p_{31}-3p_{22})/3,\qquad \alpha=37/125 .
+\]
+It gives a rate strictly greater than $0.95878206$, i.e.\ a dimension
+exponent strictly greater than $1.04408843$. The accompanying script
+bounds the logarithms by rational intervals.
 
 \begin{table}[ht]
 \centering
-\caption{Summary of unconditional lower bounds over every field $\F$ (using $\omega_\F = 9/4$~\cite{OpenAI94}) compared against the flattening bound and Ryser's upper bound.}
+\caption{Summary of lower bounds over every field $\F$ (using $\omega_\F = 9/4$~\cite{OpenAI94}) compared against the flattening bound and Ryser's upper bound.}
 \label{tab:summary}
 \small\begin{tabular}{lcccc}
 \toprule
@@ -426,7 +572,7 @@ Method / Reference & Per-element $c$ & Base $2^c$ & Exponent $\sigma = c/\HH(1/3
 Flattening rank $D_m = \binom{3m}{m}$ & $0.918296$ & $1.889882$ & $1.000000$ & $0.00\%$ \\
 Theorem~\ref{thm:s2} ($s=2$, $\omega=2$ sanity check) & $0.918296$ & $1.889882$ & $1.000000$ & $0.00\%$ \\
 Theorem~\ref{thm:s2} ($s=2$, $\omega=9/4$) & $0.946605$ & $1.927332$ & $1.030828$ & $34.65\%$ \\
-\textbf{Theorem~\ref{thm:s4} ($s=4$, $\omega=9/4$)} & $\mathbf{0.958185}$ & $\mathbf{1.942864}$ & $\mathbf{1.043438}$ & $\mathbf{48.82\%}$ \\
+\textbf{Theorem~\ref{thm:s4} ($s=4$, $\omega=9/4$)} & $\mathbf{0.958782}$ & $\mathbf{1.943668}$ & $\mathbf{1.044088}$ & $\mathbf{49.55\%}$ \\
 Ryser / inclusion--exclusion upper bound & $1.000000$ & $2.000000$ & $1.088974$ & $100.00\%$ \\
 \bottomrule
 \end{tabular}
@@ -434,10 +580,13 @@ Ryser / inclusion--exclusion upper bound & $1.000000$ & $2.000000$ & $1.088974$ 
 
 \section{Verification and Open Directions}
 
-The companion script \texttt{verify\_bounds.py} independently verifies: (1) the Grassmann block-sign identity of Lemma~\ref{lem:sign} exhaustively on all $90$ tripartitions of $P_2^{\mathrm{skew}}$, all $12$ tripartitions of $T_{2,1,1}^{\mathrm{skew}}$, and $120$ deterministic samples of $P_4^{\mathrm{skew}}$; (2) the exact $\omega=2$ threshold $2^{3c_2(2)} = 27/4$ and $50$-digit $s=2$ optimum; (3) the $50$-digit $s=4$ stationarity system (residual $< 10^{-49}$), unique marginal recovery, explicit rational witness $\sigma_4 > 1.0434372$, and $\omega=2$ consistency ($\sigma_4(2) < 1$).
-No Lean~4 formalization is claimed in this version (status: unformalized).
-
-Two natural open directions remain: (a) extending the zero-penalty analysis to higher block sizes $s \ge 6$ or directly evaluating the Euclidean-geometry spectral functionals of~\cite{OpenAI379} on $P_m$ and $P_m^{\mathrm{skew}}$ to determine whether $\sigma_\F(P_\N) = \HH(1/3)^{-1}$ (which would rule out any Kronecker-scaling improvement over Ryser's $2^n$); and (b) establishing whether Steinitz balancing~\cite{BKKN2026} extends to the signed exterior family $P_d^{\mathrm{skew}}$ to yield simultaneous fixed-$d$ lower bounds for $\Rtilde_\C(P_d^{\mathrm{skew}})$.
+The companion scripts check explicit signs and numerical constants.
+In particular, \texttt{verify\_fixed\_and\_cyclic.py} enumerates profile
+multiplicities, marginal fibers and split-pair expectations for
+small fixed sizes and uses exact rational bounds for the new $s=4$
+witness. These checks supplement the analytic proofs; no Lean 4
+formalization is claimed. A larger-block improvement and the exact
+asymptotic ranks remain open.
 
 \begin{thebibliography}{9}
 \bibitem{Behrend1946}

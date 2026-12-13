@@ -1,31 +1,20 @@
-# Unconditional Super-Dimensional Asymptotic Rank of Balanced Tripartitioning Tensors and Tripartite Fermionic Slater States
+# Super-Flattening Asymptotic Rank of Balanced Tripartitioning and Fermionic Slater Tensors
 
-- **Author**: Ximing Wang (with AI assistance)
-- **Date**: 2026-12-13
-- **Status**: Complete analytic proof (`paper.tex`, `pdflatex` 9 pages, 0 errors) + independent 50-digit & exact combinatorial verification (`verify_bounds.py`, 5/5 checks PASS)
-- **Lean 4 formalization**: **未形式化** (Unformalized; no Lean CI badge)
-**O.W.L. Rating:** 🥚 Pending (O suspended pending audit) — see [RATING.md](RATING.md).
+- Author: Ximing Wang (AI assistance acknowledged in the manuscript).
+- Status: revised mathematical draft, not Lean-formalized. O.W.L.: 🥚 Pending; no new grade or global priority claim.
 
-## Main Results
+## Two separate improvements
 
-Over **every** field $\mathbb{F}$, using the matrix multiplication exponent $\omega_{\mathbb{F}} = 9/4$ established via Euclidean geometry in the asymptotic spectrum of tensors (OpenAI, November 24, 2026), we prove via a two-level zero-penalty block-Laser decomposition that both:
+1. **Every fixed size, both signs.** Put $D_d=\binom{3d}{d}$ and $b_d=\lfloor3d/2\rfloor$. Over a field with matrix multiplication exponent $\omega_\mathbb F$, the new direct argument gives
+   $$\widetilde{\mathrm R}_{\mathbb F}(T_d)\ge D_d\,2^{(\omega_{\mathbb F}-2)2db_d/[3(3d-1)]},\quad T_d\in\{P_d,P_d^{\mathrm{skew}}\}.$$
+   This proves strict super-flattening separately for every $d$ once $\omega_\mathbb F>2$, without BKKN scaling. A split-pair tilt improves the explicit bound; for example, at $\omega_\mathbb F=9/4$, the **fixed $d=2$** dimension exponent is strictly greater than **1.05204** in both sign conventions.
+2. **Stronger growing-family bound.** Hashing the three cyclic inner families jointly, rather than separately, raises the proved per-element coefficient from **0.9581840** to **0.95878206**, and the dimension exponent from **1.0434372** to **1.04408843**, by rational witnesses at $\omega_\mathbb F=9/4$. This applies to both sequences.
 
-1. the **balanced tripartitioning tensors** $P_m(x,y,z) = \sum_{A\sqcup B\sqcup C=[3m],\,|A|=|B|=|C|=m} x_A y_B z_C$ of shape $D_m \times D_m \times D_m$ ($D_m = \binom{3m}{m}$; Pratt, STOC 2024; Björklund–Kaski–Koana–Nederlof, ICALP 2026), and
-2. the **tripartite $m$-fermion Slater determinant states** (exterior multiplication tensors) $P_m^{\mathrm{skew}} = |\mathcal{A}_{3m}\rangle_{(A,B,C)} \in \Lambda^m(\mathbb{F}^{3m})^{\otimes 3}$
-
-satisfy:
-$$\widetilde{\mathrm{R}}_{\mathbb{F}}(P_m),\; \widetilde{\mathrm{R}}_{\mathbb{F}}(P_m^{\mathrm{skew}}) \;\ge\; 2^{(c_4 - o(1))\cdot 3m} \;=\; \binom{3m}{m}^{\sigma_4 - o(1)},$$
-with $c_4 = 0.9581846771\ldots$ ($2^{c_4} = 1.9428636781\ldots$) and $\sigma_4 = c_4 / H(1/3) = \mathbf{1.0434379005\ldots} > 1$.
-
-### Consequences
-- **Balanced tripartitioning exponent & permanent circuit barrier**: $\sigma_{\mathbb{F}}(P_{\mathbb{N}}) \ge 1.0434379\ldots > 1$ over every field $\mathbb{F}$, closing **48.82%** of the open gap $[1,\; H(1/3)^{-1} \approx 1.088974]$ between flattening and Ryser's $2^n$ upper bound, and ruling out BKKN Kronecker-scaling uniform permanent circuits below $2^{0.9581846\,n} \approx 1.94286^n$.
-- **Simultaneous fixed-$d$ refutation of Strassen's Asymptotic Rank Conjecture**: Combined with BKKN's Kronecker scaling theorem (ICALP 2026, Theorems 1.1 & 3.3), $\widetilde{\mathrm{R}}_{\mathbb{F}}(P_d) \ge \binom{3d}{d}^{1.0434379\ldots}$ for **every fixed** $d \ge 1$.
-- **Quantum entanglement**: For $\mathbb{F} = \mathbb{C}$, the asymptotic SLOCC entanglement cost of the tripartite $m$-fermion Slater state $|\mathcal{A}_{3m}\rangle_{(A,B,C)} = P_m^{\mathrm{skew}}$ exceeds its flattening rank $D_m = \binom{3m}{m}$ by an exponential factor $\ge (1.02803 - o(1))^{3m}$.
-- **Exact $\omega=2$ threshold**: Our one-level ($s=2$) bound satisfies $\sigma_2(2) = 1$ identically ($2^{3c_2(2)} = 27/4$) and $\sigma_2(\omega) > 1$ iff $\omega > 2$, explaining why super-dimensional lower bounds were inaccessible prior to $\omega_{\mathbb{F}} = 9/4$.
+The numerical specialization uses the reported [OpenAI matrix multiplication exponent](https://github.com/openai/math/tree/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026); the proofs are given in terms of $\omega_\mathbb F$. [BKKN](https://doi.org/10.4230/LIPIcs.ICALP.2026.36) yields a separate transfer for the unsigned family as the fixed block size grows. Its sequence theorem does not give an infimum over every fixed block size, and none of these bounds is a general permanent circuit lower bound.
 
 ## Reproduction
 
-```bash
-python3 verify_bounds.py
-pdflatex paper.tex && pdflatex paper.tex
-```
+- [Manuscript](paper.tex).
+- [Exact rational and finite combinatorial checks](verify_fixed_and_cyclic.py), standard library only: `python3 verify_fixed_and_cyclic.py`.
+- [Legacy numerical checks and sign tests](verify_bounds.py) reproduce the earlier bound and the sample sign computations: `python3 verify_bounds.py` (requires `mpmath`).
+- [Rating scope](RATING.md).

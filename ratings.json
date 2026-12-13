@@ -8128,7 +8128,7 @@
         "E": null,
         "O": false
       },
-      "basis": "BKKN Theorem 3.3 equates sequence exponents for rank and asymptotic rank; Theorem 1.1 supplies scaling for infinitely many suitable large block sizes, not the asserted infimum over every fixed d>=1. Uniform fixed-d conclusion is unsupported by cited theorems as stated. Sequence and Slater-state arguments remain to be audited, conditional on the claimed omega=9/4 upstream result.",
+      "basis": "The direct pair-profile laser proof establishes a strict fixed-size bound for all d in both sign conventions when omega>2; the joint cyclic hash improves the sequence exponent beyond 1.04408843 at omega=9/4. Numerical constants independently enclosed by rational arithmetic. Specialist and priority review remain pending.",
       "evidence": [
         "papers/balanced-tripartitioning-fermionic-asymptotic-rank/paper.tex",
         "docs/owl-rerating-2026-12-13.md"

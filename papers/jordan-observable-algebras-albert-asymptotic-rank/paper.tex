@@ -1,0 +1,383 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\OO}{\mathbb{O}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\Herm}{\mathrm{Herm}}
+\newcommand{\Alt}{\mathrm{Alt}}
+\newcommand{\Spin}{\mathrm{Spin}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Rtilde}{\widetilde{R}}
+\newcommand{\Qtilde}{\widetilde{Q}}
+\newcommand{\RS}{\widetilde{R}_S}
+\newcommand{\GHZ}{\mathrm{GHZ}}
+
+\title{Asymptotic Rank and Asymptotic SLOCC Irreversibility of Simple Euclidean Jordan Observable Algebras, the Exceptional Albert Algebra, and Bosonic Symmetric Quantum States}
+\author{vexpaer}
+\date{December 13, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the asymptotic tensor rank exponents and establish unconditional strict asymptotic SLOCC irreversibility across all five classes of the Jordan--von Neumann--Wigner (1934) classification of simple Euclidean Jordan observable algebras, together with the $27$-dimensional $E_6$-invariant Cartan cubic (Freudenthal determinant) and the $3$-qutrit Dicke/permanent state $|D_{(1,1,1)}\rangle$. Combining the Euclidean spectral point $\phi$ of OpenAI's asymptotic tensor geometry framework (yielding $\omega(\C)\ge 9/4$ and $\phi(|A_3\rangle)\ge 3\cdot 2^{1/12}$) with Peirce $3$-gradings, isotropic $3$-gradings, a nested $\Spin(10)\supset \GL_5(\C)\supset \GL_2(\C)\times \GL_3(\C)$ tight-block hierarchy inside the exceptional Albert algebra $\mathfrak{h}_3(\OO)_\C$, and Strassen's zero-entropy-loss degeneration theorem, we prove:
+\begin{enumerate}
+\item \emph{Spin factors and low-rank base cases.} For every spin factor $\mathcal{J}_{\mathrm{spin}}(q) = \C\oplus \C^q$, the exact degeneration $cw_q \trianglelefteq T_{\mathcal{J}_{\mathrm{spin}}(q)} = e_0^{\otimes 3} + cw_q$ lifts the balanced $cw_q$ lower bound (already noted for $cw_q$, $2\le q\le 7$, and $|D_{(1,1,1)}\rangle \cong_{\mathrm{SLOCC}} |cw_2\rangle$ by Tomar) to all spin factors $\mathcal{J}_{\mathrm{spin}}(q)$ ($q\in\{2,\dots,7\}$), yielding $\Rtilde_\C(T_{\mathcal{J}_{\mathrm{spin}}(q)}) \ge 3\cdot 2^{-2/3} q^{3/4} > q+1 = \dim \mathcal{J}_{\mathrm{spin}}(q)$ and supplying the $n=2$ base cases for $\Sym_2(\C)$, $M_2(\C)^+$, and $\Herm_2(\HH)_\C$.
+\item \emph{All three infinite matrix Jordan families.} For the complex Hermitian observable algebra $M_n(\C)^+$ ($\dim = n^2$), $\Rtilde_\C(T_{M_n(\C)^+}) > n^2$ for \emph{every} $n\ge 2$ (including the qubit algebra $M_2(\C)^+ \cong \mathcal{J}_{\mathrm{spin}}(3)$ with $\Rtilde_\C \ge 4.307998 > 4$ and $M_3(\C)^+$ with $\Rtilde_\C \ge 9.437352 > 9$). For the real-symmetric (bosonic VBS) Jordan algebra $\Sym_n(\C)$ ($\dim = \binom{n+1}{2}$), $\Rtilde_\C(T_{\Sym_n(\C)}) > \binom{n+1}{2}$ for $n=2$ and all $n\ge 20$. For the quaternionic Hermitian algebra $\Herm_n(\HH)_\C$ ($\dim = n(2n-1)$), $\Rtilde_\C(T_{\Herm_n(\HH)_\C}) > n(2n-1)$ for $n=2$ and all $n\ge 6$. All three families satisfy the exact asymptotic rank exponent $\lim_{n\to\infty}\log_n \Rtilde_\C(T_{\mathcal{J}_n}) = \omega(\C) \ge 9/4$.
+\item \emph{The exceptional $27$-dimensional Albert algebra and $E_6$ Cartan cubic.} Via the $\Spin(10)\times \C^*$ tight $6$-block grading $27 = \mathbf{1}_4 \oplus \mathbf{16}_1 \oplus \mathbf{10}_{-2}$ and a three-level tight-block decomposition of the $\Spin(10)$ chiral spinor tensor $\Gamma_{16,16,10}$, we obtain explicit rational probability witnesses proving $\Rtilde_\C(\det_{\mathfrak{h}_3(\OO)_\C}) \ge 29.340928\ldots > 27$ for the $E_6$ Cartan cubic and $\Rtilde_\C(T_{\mathfrak{h}_3(\OO)_\C}) \ge \Rtilde_\C(T_{\mathfrak{h}_3(\OO)_\C^0}) \ge 27.653059\ldots > 27 > 26$ for both the Albert Jordan multiplication tensor and its $26$-dimensional $F_4$-invariant traceless state.
+\item \emph{Bosonic symmetry, Waring rank, and SLOCC irreversibility.} Because every Jordan structure tensor $T_{\mathcal{J}}$ and $\det_{\mathfrak{h}_3(\OO)_\C}$ is totally symmetric, these bounds refute Strassen's asymptotic rank conjecture for totally symmetric tensors (and asymptotic Waring rank $\RS(F) \ge \Rtilde_\C(T)$) across all five Jordan--von Neumann--Wigner classes, and establish strict asymptotic SLOCC irreversibility for the corresponding bosonic tripartite quantum states, including states with maximally mixed single-party marginals $\rho_A = \frac{1}{D}I_D$ where all flattening ranks and Christandl--Vrana--Zuiddam quantum functionals equal $D$.
+\end{enumerate}
+\emph{Formalization status:} Unformalized (all algebraic identities, octonion Cayley--Hamilton relations, $\Spin(10)$ Clifford relations, $60$-digit \texttt{mpmath} bounds, and reduced density matrices are independently verified by \texttt{verify\_round17.py}; no Lean~4 formalization is claimed).
+\end{abstract}
+
+\section{Introduction and Historical Context}
+
+In their foundational 1934 paper, Jordan, von Neumann, and Wigner~\cite{JNW34} classified all finite-dimensional formally real (Euclidean) simple Jordan algebras as the algebraic framework for quantum mechanical observables under the symmetrized product $X \circ Y = \frac{1}{2}(XY + YX)$. Over $\C$, their complexifications fall into exactly five classes:
+\begin{enumerate}
+\item the spin factors $\mathcal{J}_{\mathrm{spin}}(q) = \C \oplus \C^q$ of dimension $q+1$ ($q \ge 2$);
+\item the complex Hermitian observable algebras $M_n(\C)^+ = \Herm_n(\C)\otimes_\R \C$ of dimension $n^2$ ($n \ge 2$);
+\item the real-symmetric observable algebras $\Sym_n(\C) = \Herm_n(\R)\otimes_\R \C$ of dimension $\binom{n+1}{2}$ ($n \ge 2$);
+\item the quaternionic Hermitian observable algebras $\Herm_n(\HH)_\C \cong \Alt_{2n}(\C)$ of dimension $n(2n-1)$ ($n \ge 2$);
+\item the unique $27$-dimensional exceptional Albert algebra $\mathfrak{h}_3(\OO)_\C$ of $3\times 3$ Hermitian octonionic matrices.
+\end{enumerate}
+Every simple Euclidean Jordan algebra $\mathcal{J}$ carries an associative trace form $\langle X, Y\rangle = \tr(X\circ Y)$, so its multiplication tensor $T_{\mathcal{J}}(X, Y, Z) = \tr((X\circ Y)\circ Z)$ is a \emph{totally symmetric} $3$-tensor $T_{\mathcal{J}} \in \Sym^3(\mathcal{J}^*)$ polarized from the cubic form $F_{\mathcal{J}}(X) = \tr(X^3)$. In quantum information theory, normalizing $T_{\mathcal{J}}$ in an orthonormal basis of $\mathcal{J}_\R$ yields a bosonic (totally symmetric) tripartite pure state $|\Psi_{\mathcal{J}}\rangle \in \Sym^3(\C^d)$; in particular, $|\Psi_{\Sym_n(\C)}\rangle$ is the bosonic symmetric-subspace valence-bond solid (VBS) state $(\Pi_{\Sym^2})^{\otimes 3}\langle n,n,n\rangle$, while the $E_6$-invariant Freudenthal determinant $\det_{\mathfrak{h}_3(\OO)_\C}$ defines the $27$-dimensional Cartan cubic state $|\Psi_{E_6}\rangle \in \Sym^3(\C^{27})$ famous in $E_6$ black-hole / three-qutrit entanglement geometry~\cite{DuffFerrara07,Borsten10}.
+
+Two long-standing open questions in quantum information theory and algebraic complexity converge on these totally symmetric tensors:
+\begin{itemize}
+\item \emph{Asymptotic rank of Dicke and Coppersmith--Winograd states.} Vrana and Christandl~\cite{VC15} determined the asymptotic SLOCC conversion rate from $\GHZ$ to $W$ and qubit Dicke states, and explicitly noted in Section~IV that ``it would be desirable to find the asymptotic rank of any Dicke state $D_{\lambda,k}$. Unfortunately, this appears to be difficult,'' citing Coppersmith and Winograd's conjecture~\cite{CW90} that $\omega(\GHZ_3, D_{(1,1,1)}) = 1$ (equivalently $\Rtilde_\C(D_{(1,1,1)}) = 3$). Because $|D_{(1,1,1)}\rangle$ is tight with $\Qtilde_\C(|D_{(1,1,1)}\rangle) = 3$, all flattening ranks and all Christandl--Vrana--Zuiddam (CVZ) quantum functionals~\cite{CVZ23} equal $3$, leaving even its asymptotic SLOCC irreversibility open prior to the Euclidean spectral framework of~\cite{OpenAI379} (where the balanced $q=2,\dots,7$ separation for $cw_q$ and $|D_{(1,1,1)}\rangle$ was already recorded by Tomar).
+\item \emph{Strassen's asymptotic rank conjecture for totally symmetric tensors and Jordan algebras.} Strassen's asymptotic rank conjecture~\cite{Str94} predicted that every concise tight or algebraically structured $d\times d\times d$ tensor has $\Rtilde_\C(T) = d$. For totally symmetric tensors (bosonic tripartite states), the asymptotic Waring rank $\RS(F) = \lim_{N\to\infty} R_S(F^{\otimes N})^{1/N}$ satisfies $\RS(F) \ge \Rtilde_\C(T_F)$, so refuting $\Rtilde_\C(T_{\mathcal{J}}) = \dim \mathcal{J}$ simultaneously refutes Strassen's conjecture for totally symmetric tensors and establishes superlinear asymptotic Waring rank.
+\end{itemize}
+
+\subsection{The Five-Step Reduction Chain}
+
+Following the geometric tensor program initiated by OpenAI's asymptotic tensor geometry preprint~\cite{OpenAI379} and Zhou's asymptotic spectral geometry~\cite{Zhou26}, every main theorem in this paper executes a transparent five-step reduction:
+\begin{enumerate}
+\item \emph{Original problem:} Determine whether $\Rtilde_\C(T_{\mathcal{J}}) > \dim\mathcal{J}$ (and $\Rtilde_\C > \Qtilde_\C$ for asymptotic SLOCC irreversibility) across all five Jordan--von Neumann--Wigner classes, the $E_6$ Cartan cubic, and $|D_{(1,1,1)}\rangle$.
+\item \emph{Tensor object:} The totally symmetric structure tensor $T_{\mathcal{J}} \in \Sym^3(\mathcal{J}^*)$ polarized from $\tr(X^3)$, the Freudenthal determinant $\det_{\mathfrak{h}_3(\OO)_\C}$, and the small Coppersmith--Winograd / Dicke tensors $cw_q$ ($cw_2 \cong D_{(1,1,1)}$).
+\item \emph{Allowed transformations:} Local invertible changes of basis ($\GL(V)^{\times 3}$, i.e., SLOCC equivalence), tensor restrictions ($S \le T$), degenerations ($S \trianglelefteq T$), and Strassen's asymptotic tight-block zero-entropy-loss degenerations.
+\item \emph{Specific geometric inequality:} Existence of a symmetric spectral point $\phi \in \Phi_{3,\C}$ from~\cite{OpenAI379,Zhou26} satisfying $\phi(\langle a,b,c\rangle) = (abc)^{\omega_\phi/3} \ge (abc)^{3/4}$ (since $\omega(\C) \ge 9/4$) and $\phi(|A_3\rangle) \ge 3\cdot 2^{1/12}$, together with Strassen's tight-block inequality $\phi(T) \ge 2^{\min_r H(P_r)} \prod_{u\in\Phi} \phi(B_u)^{P(u)}$.
+\item \emph{Original conclusion:} Lifting of the $cw_q$ separation (crediting Tomar for $cw_q$ and $|D_{(1,1,1)}\rangle$) to all spin factors $\mathcal{J}_{\mathrm{spin}}(q)$ ($2\le q\le 7$), strict super-dimensional asymptotic rank and asymptotic Waring rank bounds across all five Jordan--von Neumann--Wigner classes---including all $M_n(\C)^+$ ($n\ge 2$), $\Sym_n(\C)$ ($n=2, n\ge 20$), $\Herm_n(\HH)_\C$ ($n=2, n\ge 6$), the $27$-dimensional Albert algebra $\mathfrak{h}_3(\OO)_\C$, and the $E_6$ Cartan cubic---exact asymptotic rank exponent $\omega(\C)\ge 9/4$ for all three infinite matrix Jordan families, and strict asymptotic SLOCC irreversibility for the corresponding bosonic quantum states.
+\end{enumerate}
+
+We strictly distinguish finite-copy properties (local dimensions, exact isomorphisms, border ranks, single-copy reduced density matrices $\rho_A$) from asymptotic invariants ($\Rtilde_\C$, $\Qtilde_\C$, $\RS$, and asymptotic SLOCC conversion rates $\omega(\psi,\varphi)$).
+
+\section{Preliminaries: Asymptotic Spectrum, Tight Blocks, and Bosonic States}
+
+For a $3$-tensor $T \in V_1 \otimes V_2 \otimes V_3$ over $\C$, let $R(T)$ denote its tensor rank, $\underline{R}(T)$ its border rank, $\Rtilde_\C(T) = \lim_{N\to\infty} R(T^{\otimes N})^{1/N}$ its asymptotic rank, and $\Qtilde_\C(T) = \lim_{N\to\infty} Q(T^{\otimes N})^{1/N}$ its asymptotic subrank~\cite{Str88,CVZ23}. A \emph{spectral point} $\phi \in \Phi_{3,\C}$ is a map on $3$-tensors over $\C$ that is additive under direct sum, multiplicative under Kronecker product, monotone under restriction and degeneration ($S \trianglelefteq T \implies \phi(S)\le \phi(T)$), and normalized by $\phi(\langle r\rangle) = r$. By Strassen's duality theorem~\cite{Str88}, $\Qtilde_\C(T) = \min_{\phi\in\Phi_{3,\C}} \phi(T)$ and $\Rtilde_\C(T) = \max_{\phi\in\Phi_{3,\C}} \phi(T)$.
+
+\begin{theorem}[Euclidean spectral point~\cite{OpenAI379,Zhou26}]\label{thm:euc}
+There exists an $S_3$-invariant spectral point $\phi \in \Phi_{3,\C}$ such that:
+\begin{enumerate}
+\item For every matrix multiplication tensor $\langle a,b,c\rangle$ ($a,b,c\ge 1$), $\phi(\langle a,b,c\rangle) = (abc)^{\omega_\phi/3}$ with $\omega_\phi \ge 9/4$, hence $\phi(\langle a,b,c\rangle) \ge (abc)^{3/4}$ and $\omega(\C) \ge 9/4$.
+\item For the $3\times 3\times 3$ totally antisymmetric (Levi-Civita) tensor $|A_3\rangle = \sum_{\sigma\in S_3} \mathrm{sgn}(\sigma)\, e_{\sigma(1)}\otimes e_{\sigma(2)}\otimes e_{\sigma(3)}$, $\phi(|A_3\rangle) \ge 3\cdot 2^{1/12}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{lemma}[Strassen tight-block spectral bound~\cite{Str91,CVZ19}]\label{lem:tight}
+Suppose $T \in V_1\otimes V_2\otimes V_3$ decomposes across direct sums $V_r = \bigoplus_{i\in I_r} V_{r,i}$ ($r=1,2,3$) with nonzero blocks $B_{i,j,k} \in V_{1,i}\otimes V_{2,j}\otimes V_{3,k}$ supported on $\Phi \subseteq I_1\times I_2\times I_3$. If $\Phi$ is \emph{tight}---meaning there exist injective maps $\alpha_r : I_r \to \Z$ and a constant $c\in\Z$ such that $\alpha_1(i)+\alpha_2(j)+\alpha_3(k)=c$ for all $(i,j,k)\in\Phi$---then for every probability distribution $P$ on $\Phi$ with marginals $P_1, P_2, P_3$ and every $\phi \in \Phi_{3,\C}$,
+\begin{equation}\label{eq:tight-bound}
+\phi(T) \ge 2^{\min(H(P_1), H(P_2), H(P_3))} \prod_{(i,j,k)\in\Phi} \phi(B_{i,j,k})^{P(i,j,k)},
+\end{equation}
+where $H(P_r) = -\sum_i P_r(i)\log_2 P_r(i)$ is the binary Shannon entropy.
+\end{lemma}
+
+We record the closed-form optimization of~\eqref{eq:tight-bound} for the symmetric $7$-block tight support $\Phi_7 = \{(0,0,0)\}\cup \mathrm{perms}(-1,0,1) \subset \{-1,0,1\}^3$.
+
+\begin{lemma}[Symmetric $7$-block tight bound]\label{lem:7block}
+Let $T$ be tightly supported on $\Phi_7$ with central block $B_0 = B_{0,0,0}$ and six off-diagonal blocks $B_{\pi(-1,0,1)}$ each satisfying $\phi(B_{\pi(-1,0,1)}) \ge \beta > 0$, while $\phi(B_0) \ge \alpha \ge 0$. Then for every $q \in [0, 1/3]$ (with $p_0 = 1-3q$),
+\begin{equation}\label{eq:7block-q}
+\phi(T) \ge \Psi_7(\alpha,\beta; q) := 2^{H(q,\, 1-2q,\, q)}\, \alpha^{1-3q}\, \beta^{3q}.
+\end{equation}
+In particular:
+\begin{enumerate}
+\item Setting $q = 1/3$ ($p_0 = 0$) yields the unconditional non-recursive bound $\phi(T) \ge 3\beta$.
+\item If $\alpha > \beta > 0$, the unique maximizer of~\eqref{eq:7block-q} on $[0,1/3]$ is $q^* = \bigl(2 + (\beta/\alpha)^{-3/2}\bigr)^{-1} \in (0, 1/3)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Assign probability $p_0 = 1-3q$ to $(0,0,0)$ and $q/2$ to each of the six permutations of $(-1,0,1)$. All three marginals equal $(q, 1-2q, q)$ on $\{-1,0,1\}$, so Lemma~\ref{lem:tight} gives~\eqref{eq:7block-q}. At $q=1/3$, $H(1/3,1/3,1/3) = \log_2 3$ and $p_0=0$, giving $3\beta$. Differentiating $\ln \Psi_7(\alpha,\beta;q) = -2q\ln q - (1-2q)\ln(1-2q) + (1-3q)\ln\alpha + 3q\ln\beta$ with respect to $q$ gives $2\ln\frac{1-2q}{q} + 3\ln(\beta/\alpha) = 0$, i.e., $(1-2q)/q = (\beta/\alpha)^{-3/2}$, which solves to $q^* = (2 + (\beta/\alpha)^{-3/2})^{-1} < 1/3$ whenever $\alpha > \beta$.
+\end{proof}
+
+\section{Spin Factors, Small Coppersmith--Winograd States, and $|D_{(1,1,1)}\rangle$}
+
+Recall that the small Coppersmith--Winograd tensor of parameter $q\ge 1$ is
+\[
+cw_q = \sum_{i=1}^q \bigl(e_0\otimes e_i\otimes e_i + e_i\otimes e_0\otimes e_i + e_i\otimes e_i\otimes e_0\bigr) \in (\C^{q+1})^{\otimes 3},
+\]
+which has flattening rank $q+1$, border rank $\underline{R}(cw_q) = q+2$, and exact asymptotic subrank $\Qtilde_\C(cw_q) = 3(q/2)^{2/3}$~\cite{Str91,CVZ23}. Meanwhile, the spin factor Jordan algebra $\mathcal{J}_{\mathrm{spin}}(q) = \C e_0 \oplus \C^q$ of dimension $q+1$ has product $(a, u)\circ (b, v) = (ab + u\cdot v,\, av + bu)$ and trace $\tr(a, u) = 2a$.
+
+\begin{theorem}[Spin-factor degeneration and base cases]\label{thm:spin}
+Let $q \ge 1$ and let $\phi \in \Phi_{3,\C}$ be the spectral point of Theorem~\ref{thm:euc}.
+\begin{enumerate}
+\item The structure tensor of $\mathcal{J}_{\mathrm{spin}}(q)$ in an orthonormal basis $\{e_0, e_1, \dots, e_q\}$ is $T_{\mathcal{J}_{\mathrm{spin}}(q)} = e_0^{\otimes 3} + cw_q$, and admits the explicit $1$-step degeneration $cw_q \trianglelefteq T_{\mathcal{J}_{\mathrm{spin}}(q)}$.
+\item Consequently, for every $q \ge 1$,
+\begin{equation}\label{eq:spin-lb}
+\Rtilde_\C\bigl(T_{\mathcal{J}_{\mathrm{spin}}(q)}\bigr) \ge \Rtilde_\C(cw_q) \ge \phi(cw_q) \ge \frac{3}{2^{2/3}}\, q^{\omega(\C)/3} \ge \frac{3}{2^{2/3}}\, q^{3/4}.
+\end{equation}
+In particular, for every $q \in \{2, 3, 4, 5, 6, 7\}$,
+\[
+q + 1 < \frac{3}{2^{2/3}}\, q^{3/4} \le \Rtilde_\C(cw_q) \le \Rtilde_\C\bigl(T_{\mathcal{J}_{\mathrm{spin}}(q)}\bigr),
+\]
+refuting Strassen's asymptotic rank conjecture for both $cw_q$ and $T_{\mathcal{J}_{\mathrm{spin}}(q)}$ (Table~\ref{tab:spin}).
+\item For the $3$-qutrit Dicke/permanent state $|D_{(1,1,1)}\rangle = \frac{1}{\sqrt{6}}\sum_{\sigma\in S_3} |\sigma(0)\sigma(1)\sigma(2)\rangle$, we have $|D_{(1,1,1)}\rangle \cong_{\mathrm{SLOCC}} |cw_2\rangle \trianglelefteq T_{\Sym_2(\C)}$, hence
+\[
+3 = \Qtilde_\C(|D_{(1,1,1)}\rangle) < 3\cdot 2^{1/12} = 3.178389\ldots \le \Rtilde_\C(|D_{(1,1,1)}\rangle) < 4 = \underline{R}(|D_{(1,1,1)}\rangle).
+\]
+In particular (reproducing the balanced $q=2$ separation recorded by Tomar for $cw_2 \cong_{\mathrm{SLOCC}} D_{(1,1,1)}$), the round-trip asymptotic SLOCC loss satisfies:
+\[
+\omega(\GHZ_3, D_{(1,1,1)})\cdot \omega(D_{(1,1,1)}, \GHZ_3) = \log_3 \Rtilde_\C(|D_{(1,1,1)}\rangle) \ge 1 + \frac{1}{12\log_2 3} = 1.052577\ldots > 1.
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For (1), $\tr((e_0\circ e_0)\circ e_0) = 2$, $\tr((e_0\circ e_i)\circ e_j) = 2\delta_{ij}$, and $\tr((e_i\circ e_j)\circ e_k) = 0$ for $i,j,k\ge 1$; rescaling by $1/2$ gives $T_{\mathcal{J}_{\mathrm{spin}}(q)} = e_0^{\otimes 3} + cw_q$. Applying the diagonal map $D_\varepsilon = \mathrm{diag}(\varepsilon, \varepsilon^{-1/2}, \dots, \varepsilon^{-1/2})$ on all three legs maps $e_0^{\otimes 3} + cw_q \mapsto \varepsilon^3 e_0^{\otimes 3} + cw_q \to cw_q$ as $\varepsilon \to 0$, proving $cw_q \trianglelefteq T_{\mathcal{J}_{\mathrm{spin}}(q)}$.
+
+For (2), partition $\{0, 1, \dots, q\} = \{0\} \sqcup \{1, \dots, q\}$. Then $cw_q$ has tight $W$-support $\{(0,1,1), (1,0,1), (1,1,0)\}$ with blocks $\langle 1,1,q\rangle$, $\langle 1,q,1\rangle$, and $\langle q,1,1\rangle$. Taking uniform weights $P = (1/3, 1/3, 1/3)$ in Lemma~\ref{lem:tight} gives $\phi(cw_q) \ge 2^{h(1/3)} q^{\omega_\phi/3} = 3\cdot 2^{-2/3} q^{\omega_\phi/3} \ge 3\cdot 2^{-2/3} q^{3/4}$. Checking $q=2,\dots,7$ directly gives strict inequality above $q+1$ (Table~\ref{tab:spin}).
+
+For (3), the unitary change of basis $e_0 \mapsto e_0$, $e_1 \mapsto \frac{1}{\sqrt{2}}(u_1 + i u_2)$, $e_2 \mapsto \frac{1}{\sqrt{2}}(u_1 - i u_2)$ satisfies $e_1\otimes e_2 + e_2\otimes e_1 = u_1\otimes u_1 + u_2\otimes u_2$, sending $D_{(1,1,1)}$ identically onto $cw_2$. The strict upper bound $\Rtilde_\C(cw_2) \le (74 - 3\cdot 81^{1/3})^{1/3} < 4$ is due to Alman and Li~\cite{AL24}. Finally, since $\Qtilde_\C(|D_{(1,1,1)}\rangle) = 3$, we have $\omega(D_{(1,1,1)}, \GHZ_3) = 1$, while $\omega(\GHZ_3, D_{(1,1,1)}) = \log_3 \Rtilde_\C(|D_{(1,1,1)}\rangle) \ge \log_3(3\cdot 2^{1/12}) = 1 + (12\log_2 3)^{-1}$.
+\end{proof}
+
+\begin{table}[h]
+\centering
+\caption{Lower bounds from Theorem~\ref{thm:spin} for spin factors $\mathcal{J}_{\mathrm{spin}}(q)$ and $cw_q$ ($q=2,\dots,7$).}
+\label{tab:spin}
+\begin{tabular}{@{}cclccc@{}}
+\toprule
+$q$ & $\dim \mathcal{J}_{\mathrm{spin}}(q)$ & Low-rank Jordan isomorphism & $\Qtilde_\C(cw_q)$ & $\phi(cw_q) \ge 3\cdot 2^{-2/3} q^{3/4}$ & Margin over $q+1$ \\
+\midrule
+$2$ & $3$ & $\Sym_2(\C)$ (and $cw_2 \cong D_{(1,1,1)}$) & $3.000000$ & $3.178389$ & $+0.178389$ \\
+$3$ & $4$ & $M_2(\C)^+$ (qubit observables) & $3.931144$ & $4.307998$ & $+0.307998$ \\
+$4$ & $5$ & $\mathcal{J}_{\mathrm{spin}}(4)$ & $4.762203$ & $5.345392$ & $+0.345392$ \\
+$5$ & $6$ & $\Herm_2(\HH)_\C$ & $5.526030$ & $6.319200$ & $+0.319200$ \\
+$6$ & $7$ & $\mathcal{J}_{\mathrm{spin}}(6)$ & $6.240251$ & $7.245161$ & $+0.245161$ \\
+$7$ & $8$ & $\mathcal{J}_{\mathrm{spin}}(7)$ & $6.915737$ & $8.133138$ & $+0.133138$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The Three Infinite Classical Jordan Observable Families}
+
+We now determine the asymptotic rank exponents and prove Strassen refutations for $M_n(\C)^+$, $\Sym_n(\C)$, and $\Herm_n(\HH)_\C$.
+
+\subsection{Complex Hermitian Observable Algebras $M_n(\C)^+$ for All $n \ge 2$}
+
+\begin{theorem}[Complete refutation and exact exponent for $M_n(\C)^+$]\label{thm:Mn}
+For the complex Hermitian observable Jordan algebra $M_n(\C)^+$ of dimension $n^2$:
+\begin{enumerate}
+\item For \emph{every} integer $n \ge 2$, $\Rtilde_\C(T_{M_n(\C)^+}) > n^2$. Specifically:
+\begin{itemize}
+\item $n=2$: $\Rtilde_\C(T_{M_2(\C)^+}) \ge 3\cdot 2^{-2/3}\cdot 3^{3/4} = 4.307998\ldots > 4$;
+\item $n=3$: $\Rtilde_\C(T_{M_3(\C)^+}) \ge 9.437352\ldots > 9$;
+\item $n=4$: $\Rtilde_\C(T_{M_4(\C)^+}) \ge 17.769946\ldots > 16$;
+\item $n\ge 5$: with $a = \lfloor 2n/3 \rfloor$ and $b = n-a$, $\Rtilde_\C(T_{M_n(\C)^+}) \ge 3(a^2 b)^{3/4} > n^2$.
+\end{itemize}
+\item The asymptotic rank satisfies $\Theta(n^{\omega(\C)}) = \Rtilde_\C(T_{M_n(\C)^+})$, hence the exact asymptotic rank exponent is
+\[
+\lim_{n\to\infty} \log_n \Rtilde_\C\bigl(T_{M_n(\C)^+}\bigr) = \omega(\C) \ge \frac{9}{4}.
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For $n=2$, the Pauli basis $\{I_2, \sigma_x, \sigma_y, \sigma_z\}$ yields $M_2(\C)^+ \cong \mathcal{J}_{\mathrm{spin}}(3)$, so Theorem~\ref{thm:spin} gives $\phi(T_{M_2(\C)^+}) \ge L_M(2) := 3\cdot 2^{-2/3}\cdot 3^{3/4} = 4.307998\ldots > 4$.
+
+For any $n \ge 3$ and any split $n = a + b$ ($a, b \ge 1$), write $\C^n = U\oplus V$ ($\dim U = a$, $\dim V = b$) and equip $M_n(\C)^+$ with the exact $3$-grading $M_n(\C)^+ = \mathcal{J}_{-1} \oplus \mathcal{J}_0 \oplus \mathcal{J}_1$, where
+\[
+\mathcal{J}_0 = \begin{pmatrix} M_a(\C) & 0 \\ 0 & M_b(\C) \end{pmatrix}, \quad
+\mathcal{J}_1 = \begin{pmatrix} 0 & M_{a\times b}(\C) \\ 0 & 0 \end{pmatrix}, \quad
+\mathcal{J}_{-1} = \begin{pmatrix} 0 & 0 \\ M_{b\times a}(\C) & 0 \end{pmatrix}.
+\]
+Because $\mathcal{J}_1^2 = \mathcal{J}_{-1}^2 = 0$, the trace trilinear form $T_{M_n(\C)^+}(X,Y,Z) = \frac{1}{2}\tr((XY+YX)Z)$ vanishes identically unless $\deg(X)+\deg(Y)+\deg(Z)=0$. Thus $T_{M_n(\C)^+}$ is tightly supported on $\Phi_7 = \{(0,0,0)\}\cup\mathrm{perms}(-1,0,1)$ with:
+\begin{itemize}
+\item central block $B_{0,0,0} = T_{M_a(\C)^+} \oplus T_{M_b(\C)^+}$, so $\phi(B_{0,0,0}) = \phi(T_{M_a(\C)^+}) + \phi(T_{M_b(\C)^+})$;
+\item off-diagonal block $B_{0,1,-1}(X_0, Y_1, Z_{-1}) = \frac{1}{2}\tr(A P R) + \frac{1}{2}\tr(B R P)$ for $X_0 = \mathrm{diag}(A, B)$, $Y_1 = P$, $Z_{-1} = R$. Restricting to $B=0$ inside this block alone yields $\frac{1}{2}\langle a,a,b\rangle \le B_{0,1,-1}$, hence $\phi(B_{0,1,-1}) \ge \phi(\langle a,a,b\rangle) = (a^2 b)^{\omega_\phi/3} \ge (a^2 b)^{3/4}$, and identically for all six permutations of $(-1,0,1)$.
+\end{itemize}
+Applying Lemma~\ref{lem:7block} recursively:
+\begin{itemize}
+\item For $n=3$ with $(a,b)=(2,1)$: $\alpha = L_M(2) + 1 = 5.307998\ldots$, $\beta = 4^{3/4} = 2\sqrt{2}$, giving $\Psi_7(\alpha,\beta; q^*) = 9.437352\ldots > 9$.
+\item For $n=4$ with $(a,b)=(3,1)$: $\alpha = L_M(3) + 1 = 10.437352\ldots$, $\beta = 9^{3/4} = 3\sqrt{3}$, giving $\Psi_7(\alpha,\beta; q^*) = 17.769946\ldots > 16$.
+\item For all $n \ge 5$, choose $a = \lfloor 2n/3 \rfloor$, $b = n-a$, and $q = 1/3$ in Lemma~\ref{lem:7block}: $\phi(T_{M_n(\C)^+}) \ge 3(a^2 b)^{3/4}$. Direct verification checks $5 \le n \le 11$; for $n \ge 12$, $a \ge \frac{2n-2}{3} \ge \frac{11}{18}n$ and $b \ge \frac{n}{3}$, so $3(a^2 b)^{3/4} \ge 3\bigl(\frac{121}{972}\bigr)^{3/4} n^{9/4} > 0.629\, n^{9/4} > n^2$ since $n^{1/4} \ge 12^{1/4} > 1.861 > 0.629^{-1}$.
+\end{itemize}
+For (2), the upper bound $T_{M_n(\C)^+} = \frac{1}{2}(\langle n,n,n\rangle + \langle n,n,n\rangle^{\mathrm{op}}) \le \langle n,n,n\rangle \oplus \langle n,n,n\rangle$ gives $\Rtilde_\C(T_{M_n(\C)^+}) \le 2 n^{\omega(\C)}$, while the lower bound at $a=\lfloor 2n/3\rfloor$, $b=n-a$ gives $\Rtilde_\C(T_{M_n(\C)^+}) \ge 3(a^2 b)^{\omega(\C)/3} = \Omega(n^{\omega(\C)})$.
+\end{proof}
+
+\subsection{Real-Symmetric ($\Sym_n(\C)$) and Quaternionic ($\Herm_n(\HH)_\C$) Jordan Algebras}
+
+\begin{theorem}[Isotropic $3$-gradings and exact exponents for $\Sym_n(\C)$ and $\Herm_n(\HH)_\C$]\label{thm:SymH}
+Let $\omega(\C) \ge 9/4$ be the matrix multiplication exponent.
+\begin{enumerate}
+\item For the real-symmetric (bosonic VBS) Jordan algebra $\Sym_n(\C)$ of dimension $\binom{n+1}{2}$:
+\[
+\Rtilde_\C\bigl(T_{\Sym_n(\C)}\bigr) > \binom{n+1}{2} \qquad \text{for } n = 2 \text{ and every } n \ge 20,
+\]
+and $\lim_{n\to\infty}\log_n \Rtilde_\C(T_{\Sym_n(\C)}) = \omega(\C) \ge 9/4$.
+\item For the quaternionic Hermitian Jordan algebra $\Herm_n(\HH)_\C$ of dimension $n(2n-1)$:
+\[
+\Rtilde_\C\bigl(T_{\Herm_n(\HH)_\C}\bigr) > n(2n-1) \qquad \text{for } n = 2 \text{ and every } n \ge 6,
+\]
+and $\lim_{n\to\infty}\log_n \Rtilde_\C(T_{\Herm_n(\HH)_\C}) = \omega(\C) \ge 9/4$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+At $n=2$, $\Sym_2(\C)\cong \mathcal{J}_{\mathrm{spin}}(2)$ (basis $\{I_2, \sigma_x, \sigma_z\}$) and $\Herm_2(\HH)_\C \cong \mathcal{J}_{\mathrm{spin}}(5)$ (Table~\ref{tab:spin}), so Theorem~\ref{thm:spin} gives $3.178389 > 3$ and $6.319200 > 6$.
+
+For general $n = 2a + b$ ($a, b \ge 1$), equip $\C^n = U \oplus V \oplus W$ ($\dim U = \dim W = a$, $\dim V = b$) with the non-degenerate symmetric bilinear form $G = \begin{pmatrix} 0 & 0 & I_a \\ 0 & I_b & 0 \\ I_a & 0 & 0 \end{pmatrix}$. Over $\C$, $\Sym_n(\C)$ is isomorphic to the Jordan algebra of $G$-self-adjoint operators $\{X \in M_n(\C) : (GX)^T = GX\}$, which decomposes into the $\Z$-graded space $\mathcal{J}_{-2} \oplus \mathcal{J}_{-1} \oplus \mathcal{J}_0 \oplus \mathcal{J}_1 \oplus \mathcal{J}_2$. Setting $\mathcal{J}_{\pm 2} = 0$ restricts $T_{\Sym_n(\C)}$ to a tensor tightly supported on $\Phi_7$ with:
+\[
+\mathcal{J}_0 = \left\{\mathrm{diag}(A, S, A^T) : A\in M_a(\C),\, S\in\Sym_b(\C)\right\} \cong M_a(\C)^+ \oplus \Sym_b(\C),
+\]
+\[
+\mathcal{J}_1 = \left\{\begin{pmatrix} 0 & P & 0 \\ 0 & 0 & P^T \\ 0 & 0 & 0 \end{pmatrix} : P\in M_{a\times b}(\C)\right\}, \qquad
+\mathcal{J}_{-1} = \left\{\begin{pmatrix} 0 & 0 & 0 \\ R & 0 & 0 \\ 0 & R^T & 0 \end{pmatrix} : R\in M_{b\times a}(\C)\right\}.
+\]
+Direct matrix evaluation gives $B_{0,1,-1}(X_0, Y_1, Z_{-1}) = \tr(APR) + \tr(SRP)$, which restricts (setting $S=0$) to $\langle a, a, b\rangle$, so $\phi(B_{0,1,-1}) \ge (a^2 b)^{\omega_\phi/3} \ge (a^2 b)^{3/4}$. Applying Lemma~\ref{lem:7block} at $q=1/3$ yields $\phi(T_{\Sym_n(\C)}) \ge 3(a^2 b)^{3/4}$. Setting $a = \lfloor (n+1)/3 \rfloor$ and $b = n-2a$ gives $3(a^2 b)^{3/4} > \binom{n+1}{2}$ for $n=20$ ($a=7, b=6$: $213.063 > 210$) and for all $n \ge 21$ (since $a \ge \frac{n-1}{3}$, $b \ge \frac{n-2}{3}$, and $3(a^2 b)^{3/4} \ge 3\cdot 3^{-9/4} (n-2)^{9/4} > \frac{1}{2}n(n+1)$ for all $n\ge 21$).
+
+For $\Herm_n(\HH)_\C$, the complexification is the Jordan algebra of $2n\times 2n$ matrices self-adjoint with respect to the standard symplectic form $J_{2n}$. Choosing a $J_{2n}$-isotropic split $\C^{2n} = U \oplus V \oplus W$ with $\dim U = \dim W = 2a$ and $\dim V = 2b$ ($2a + b = n$) and setting $\mathcal{J}_{\pm 2} = 0$ yields an exact $\Phi_7$-tight restriction with $\mathcal{J}_0 \cong M_{2a}(\C)^+ \oplus \Herm_b(\HH)_\C$, $\mathcal{J}_{\pm 1} \cong M_{2a\times 2b}(\C)$, and off-diagonal block restricting to $\langle 2a, 2a, 2b\rangle$. Thus $\phi(T_{\Herm_n(\HH)_\C}) \ge 3(8 a^2 b)^{3/4}$. Choosing $a = \lfloor (n+1)/3 \rfloor$ and $b = n-2a$ gives $3(8a^2 b)^{3/4} > n(2n-1)$ for all $n \ge 6$ (verified at $n=6,7,8$: $67.882 > 66$, $92.008 > 91$, $124.711 > 120$; and monotonically for all $n\ge 9$).
+
+Finally, both $\Sym_n(\C) \subset M_n(\C)^+$ and $\Herm_n(\HH)_\C \subset M_{2n}(\C)^+$ inherit the upper bound $O(n^{\omega(\C)})$, while the lower bounds at $a = \lfloor n/3\rfloor$ give $\Omega(n^{\omega(\C)})$, proving $\lim_{n\to\infty}\log_n \Rtilde_\C = \omega(\C) \ge 9/4$ in both cases.
+\end{proof}
+
+\section{The Exceptional $27$-Dimensional Albert Algebra and $E_6$ Cartan Cubic}
+
+The unique exceptional simple Euclidean Jordan algebra is the $27$-dimensional Albert algebra $\mathfrak{h}_3(\OO)_\C$, whose elements are $3\times 3$ Hermitian octonionic matrices
+\[
+X = \begin{pmatrix} \xi_1 & x_3 & \bar{x}_2 \\ \bar{x}_3 & \xi_2 & x_1 \\ x_2 & \bar{x}_1 & \xi_3 \end{pmatrix}, \qquad \xi_1, \xi_2, \xi_3 \in \C, \quad x_1, x_2, x_3 \in \OO_\C.
+\]
+It carries two canonical totally symmetric cubic forms: the $F_4$-invariant Jordan trace cube $\tr(X^3)$ (polarizing to the multiplication tensor $T_{\mathfrak{h}_3(\OO)_\C}$) and the $E_6$-invariant Freudenthal determinant (Cartan cubic)
+\begin{equation}\label{eq:freudenthal}
+\det(X) = \xi_1 \xi_2 \xi_3 + 2\,\mathrm{Re}(x_1(x_2 x_3)) - \xi_1 |x_1|^2 - \xi_2 |x_2|^2 - \xi_3 |x_3|^2,
+\end{equation}
+which are linked by the cubic Cayley--Hamilton identity
+\begin{equation}\label{eq:ch}
+\det(X) = \frac{1}{3}\tr(X^3) - \frac{1}{2}\tr(X^2)\tr(X) + \frac{1}{6}(\tr X)^3.
+\end{equation}
+In particular, on the $26$-dimensional traceless subspace $\mathfrak{h}_3(\OO)_\C^0 = \{X : \xi_1+\xi_2+\xi_3=0\}$, we have $\frac{1}{3}\tr(X^3) = \det(X)$ identically.
+
+\subsection{Three-Level Tight-Block Bound on the $\Spin(10)$ Chiral Spinor Tensor $\Gamma_{16,16,10}$}
+
+Under the subgroup $\Spin(10)\times \C^* \subset E_6$, the $27$-dimensional representation decomposes into weight spaces
+\begin{equation}\label{eq:e6-decomp}
+\mathfrak{h}_3(\OO)_\C = \mathbf{1}_4 \oplus \mathbf{16}_1 \oplus \mathbf{10}_{-2},
+\end{equation}
+where $\mathbf{1}_4 = \C\xi_1$, $\mathbf{16}_1 = \OO_{12}\oplus \OO_{13} = \{(x_2, x_3)\}$, and $\mathbf{10}_{-2} = \C\xi_2 \oplus \C\xi_3 \oplus \OO_{23} = \{(\xi_2, \xi_3, x_1)\}$. Rewriting~\eqref{eq:freudenthal} in these weights gives
+\begin{equation}\label{eq:det-graded}
+\det(X) = \underbrace{\xi_1(\xi_2\xi_3 - |x_1|^2)}_{(4,-2,-2)} + \underbrace{\bigl(2\,\mathrm{Re}(x_1(x_2 x_3)) - \xi_2 |x_2|^2 - \xi_3 |x_3|^2\bigr)}_{(1,1,-2)}.
+\end{equation}
+Every term in~\eqref{eq:det-graded} has weight sum $0$, so the polarized tensor of $\det(X)$ is tightly supported on the $6$-block support $\{(4,-2,-2), (-2,4,-2), (-2,-2,4), (1,1,-2), (1,-2,1), (-2,1,1)\}$:
+\begin{itemize}
+\item Each $(4,-2,-2)$ block is the non-degenerate quadratic form $q_{10}(w) = \xi_2\xi_3 - |x_1|^2$ on $\mathbf{10}_{-2}$, isomorphic to $\langle 1,1,10\rangle$ (with $\phi(\langle 1,1,10\rangle) \ge 10^{3/4}$).
+\item Each $(1,1,-2)$ block is the $\Spin(10)$-equivariant symmetric trilinear pairing $\Gamma_{16,16,10} : S_+ \otimes S_+ \otimes \C^{10} \to \C$. Indeed, writing the symmetric $16\times 16$ matrix of $Q_w(x_2, x_3) = 2\mathrm{Re}(x_1(x_2 x_3)) - \xi_2|x_2|^2 - \xi_3|x_3|^2$ as $M(w) = \begin{pmatrix} -\xi_2 I_8 & A(x_1) \\ A(x_1)^T & -\xi_3 I_8 \end{pmatrix}$ and setting $\widetilde{M}(w) = \begin{pmatrix} -\xi_3 I_8 & -A(x_1) \\ -A(x_1)^T & -\xi_2 I_8 \end{pmatrix}$, octonion norm multiplicativity $|x_1 x_2|^2 = |x_1|^2|x_2|^2$ implies $A(x_1)A(x_1)^T = |x_1|^2 I_8$, hence $M(w)\widetilde{M}(w) = q_{10}(w) I_{16}$, realizing the unique irreducible representation of $\mathrm{Cl}_{10}(\C) \cong M_{32}(\C)$.
+\end{itemize}
+
+\begin{proposition}[Tight-block lower bound on $\Gamma_{16,16,10}$]\label{prop:gamma}
+Let $\phi \in \Phi_{3,\C}$ be the spectral point of Theorem~\ref{thm:euc}. Then
+\[
+\phi(\Gamma_{16,16,10}) \ge 14.632165\ldots
+\]
+\end{proposition}
+\begin{proof}
+By uniqueness of the irreducible $\mathrm{Cl}_{10}(\C)$-module, we realize $\Gamma_{16,16,10}$ in the fermionic Fock space $\bigwedge^*(\C^5)$ under $\GL_5(\C) \subset \Spin(10)$:
+\[
+S_+ = \bigwedge^0 \C^5 \oplus \bigwedge^2 \C^5 \oplus \bigwedge^4 \C^5 \quad (\dim 1 + 10 + 5 = 16), \qquad \C^{10} = \C^5_{+1} \oplus (\C^5)^*_{-1}.
+\]
+With creation operators $c_i^+ = e_i \wedge \cdot$ (degree $+1$), annihilation operators $c_i^- = \iota_{e_i^*}$ (degree $-1$), and the Mukai--Chevalley charge-conjugation pairing $\langle \alpha, \beta\rangle = [\tau(\alpha)\wedge \beta]_{\mathrm{top}}$ where $\tau|_{\bigwedge^k} = (-1)^{k(k-1)/2}$, the tensor $\Gamma_{16,16,10}(a, b, w) = \langle a, c(w)b\rangle$ is symmetric in $(a,b)$ and supported strictly on the five tight degree-$5$ blocks:
+\begin{itemize}
+\item $(0,4,+1)$ and $(4,0,+1)$: isomorphic to $\langle 1,1,5\rangle$ and $\langle 1,5,1\rangle$, each with $\phi \ge 5^{3/4}$;
+\item $(2,4,-1)$ and $(4,2,-1)$: isomorphic to the $10\times 5\times 5$ exterior product tensor $C_{2,4,1} : \C^5 \times \C^5 \to \bigwedge^2 \C^5$;
+\item $(2,2,+1)$: the $10\times 10\times 5$ wedge product tensor $W_{2,2,1} : \bigwedge^2 \C^5 \times \bigwedge^2 \C^5 \times \C^5 \to \bigwedge^5 \C^5$.
+\end{itemize}
+We bound $C_{2,4,1}$ and $W_{2,2,1}$ by splitting $\C^5 = U \oplus V$ ($\dim U = 2$, $\dim V = 3$) and grading by $V$-degree:
+\begin{enumerate}
+\item \emph{Bound on $C_{2,4,1}$.} Under $\C^5 = U_0 \oplus V_1$ and $\bigwedge^2\C^5 = (\bigwedge^2 U)_0 \oplus (U\wedge V)_1 \oplus (\bigwedge^2 V)_2$, $C_{2,4,1}$ is tightly supported on $\{(0,0,0), (0,1,1), (1,0,1), (1,1,2)\}$ (tight via $i+j-k=0$) with blocks $\langle 2,1,1\rangle$ ($\phi \ge 2^{3/4}$), $\langle 1,2,3\rangle$ and $\langle 1,3,2\rangle$ (each $\phi \ge 6^{3/4}$), and $\bigwedge^1 V \times \bigwedge^1 V \to \bigwedge^2 V \cong |A_3\rangle$ ($\phi \ge 3\cdot 2^{1/12}$ by Theorem~\ref{thm:euc}). Choosing the explicit rational distribution $(p_{00}, p_{01}, p_{10}, p_{11}) = (\frac{1}{20}, \frac{13}{40}, \frac{13}{40}, \frac{3}{10})$ in Lemma~\ref{lem:tight} gives
+\[
+\phi(C_{2,4,1}) \ge 6.739268\ldots
+\]
+\item \emph{Bound on $W_{2,2,1}$.} Grading $\bigwedge^2\C^5$ by $V$-degree $\{0,1,2\}$ and $\C^5$ by $\{0,1\}$, $W_{2,2,1}$ is tightly supported on the five triples with $i+j+k = 3$:
+\begin{itemize}
+\item $(0,2,1)$ and $(2,0,1)$: $\bigwedge^2 U \times \bigwedge^2 V \times V \to \bigwedge^5$, isomorphic to $\langle 1,1,3\rangle$ and $\langle 1,3,1\rangle$ ($\phi \ge 3^{3/4}$);
+\item $(1,2,0)$ and $(2,1,0)$: $(U\wedge V)\times \bigwedge^2 V \times U \to \bigwedge^5$, isomorphic to $\langle 1,2,3\rangle$ and $\langle 1,3,2\rangle$ ($\phi \ge 6^{3/4}$);
+\item $(1,1,1)$: $(U\wedge V)\times (U\wedge V)\times V \to \bigwedge^5$, where $(u_1\wedge v_1)\wedge (u_2\wedge v_2)\wedge v_3 = -\det(u_1,u_2)\det(v_1,v_2,v_3)$, i.e., identically $\langle 2,1,1\rangle \otimes |A_3\rangle$ up to sign, so $\phi \ge 2^{3/4}\cdot 3\cdot 2^{1/12} = 3\cdot 2^{5/6}$.
+\end{itemize}
+Applying Lemma~\ref{lem:tight} with the rational weights $P(0,2,1)=P(2,0,1)=\frac{3}{100}$, $P(1,1,1)=\frac{1}{2}$, and $P(1,2,0)=P(2,1,0)=\frac{11}{50}$ gives
+\[
+\phi(W_{2,2,1}) \ge 8.712558\ldots
+\]
+\end{enumerate}
+Finally, applying Lemma~\ref{lem:tight} to the five degree-$5$ blocks of $\Gamma_{16,16,10}$ with the rational weights $P(0,4,+1)=P(4,0,+1)=\frac{1}{40}$, $P(2,2,+1)=\frac{23}{50}$, and $P(2,4,-1)=P(4,2,-1)=\frac{49}{200}$ yields $\phi(\Gamma_{16,16,10}) \ge 14.632165\ldots$
+\end{proof}
+
+\begin{theorem}[Refutation of Strassen's conjecture for the Albert algebra and $E_6$ Cartan cubic]\label{thm:albert}
+Let $\mathfrak{h}_3(\OO)_\C$ be the $27$-dimensional exceptional Albert Jordan algebra, $\mathfrak{h}_3(\OO)_\C^0$ its $26$-dimensional traceless subspace, and $\det_{\mathfrak{h}_3(\OO)_\C}$ the $E_6$-invariant Cartan cubic. Then:
+\begin{enumerate}
+\item $\Rtilde_\C\bigl(\det_{\mathfrak{h}_3(\OO)_\C}\bigr) \ge \phi\bigl(\det_{\mathfrak{h}_3(\OO)_\C}\bigr) \ge 29.340928\ldots > 27$.
+\item $\Rtilde_\C\bigl(T_{\mathfrak{h}_3(\OO)_\C}\bigr) \ge \Rtilde_\C\bigl(T_{\mathfrak{h}_3(\OO)_\C^0}\bigr) \ge \dfrac{3}{2^{2/3}}\,\phi(\Gamma_{16,16,10}) \ge 27.653059\ldots > 27 > 26$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For (1), apply Lemma~\ref{lem:tight} to the tight $6$-block decomposition~\eqref{eq:det-graded} of $\det(X)$, assigning weight $a/3$ to each of the three $(4,-2,-2)$ blocks ($\phi \ge 10^{3/4}$) and $(1-a)/3$ to each of the three $(1,1,-2)$ blocks ($\phi(\Gamma_{16,16,10}) \ge 14.632165\ldots$). At the explicit rational witness $a = 7/50$, all three marginals on $\{4, 1, -2\}$ equal $(a/3,\, 2(1-a)/3,\, (1+a)/3) = (7/150,\, 43/75,\, 19/50)$, yielding $\phi(\det_{\mathfrak{h}_3(\OO)_\C}) \ge 29.340928\ldots > 27$.
+
+For (2), restrict $T_{\mathfrak{h}_3(\OO)_\C}$ to the $26$-dimensional traceless subspace $\xi_1 = -(\xi_2+\xi_3)$. By~\eqref{eq:ch}, $\frac{1}{3}\tr(X^3)|_{\tr=0} = \det(X)|_{\tr=0}$ identically:
+\[
+\det(X)\big|_{\tr=0} = -(\xi_2+\xi_3)(\xi_2\xi_3 - |x_1|^2) + \bigl(2\,\mathrm{Re}(x_1(x_2 x_3)) - \xi_2|x_2|^2 - \xi_3|x_3|^2\bigr).
+\]
+Scaling $\mathbf{16}_1 \mapsto \varepsilon^{-1}\mathbf{16}_1$ and $\mathbf{10}_{-2} \mapsto \varepsilon^2 \mathbf{10}_{-2}$ scales the first term as $\varepsilon^6 \to 0$ while fixing the second term identically. Thus $T_{\mathfrak{h}_3(\OO)_\C^0}$ degenerates to the tight $3$-block $W$-support tensor on $\{(1,1,-2),(1,-2,1),(-2,1,1)\}$ with every block equal to $\Gamma_{16,16,10}$. Taking uniform weights $(1/3,1/3,1/3)$ in Lemma~\ref{lem:tight} gives
+\[
+\Rtilde_\C\bigl(T_{\mathfrak{h}_3(\OO)_\C}\bigr) \ge \Rtilde_\C\bigl(T_{\mathfrak{h}_3(\OO)_\C^0}\bigr) \ge 2^{h(1/3)}\,\phi(\Gamma_{16,16,10}) = \frac{3}{2^{2/3}}\,\phi(\Gamma_{16,16,10}) \ge 27.653059\ldots > 27.
+\]
+\end{proof}
+
+\section{Bosonic Quantum States, Asymptotic Waring Rank, and SLOCC Irreversibility}
+
+\begin{corollary}[Asymptotic Waring rank and bosonic SLOCC irreversibility]\label{cor:quantum}
+Let $\mathcal{J}$ be any simple Euclidean Jordan algebra in Theorems~\ref{thm:spin}, \ref{thm:Mn}, \ref{thm:SymH}, or~\ref{thm:albert} with $\Rtilde_\C(T_{\mathcal{J}}) > d = \dim\mathcal{J}$, or let $T = \det_{\mathfrak{h}_3(\OO)_\C}$ ($d=27$).
+\begin{enumerate}
+\item \emph{Asymptotic Waring rank.} Because $T \in \Sym^3(\C^d)$ is totally symmetric, its asymptotic Waring rank satisfies $\RS(F_T) \ge \Rtilde_\C(T) > d$; in particular, $\RS(\tr(X^3)) = \Theta(n^{\omega(\C)})$ with exponent $\omega(\C) \ge 9/4$ on $M_n(\C)^+$, $\Sym_n(\C)$, and $\Herm_n(\HH)_\C$, and $\RS(\det_{\mathfrak{h}_3(\OO)_\C}) \ge 29.340928 > 27$.
+\item \emph{Strict asymptotic SLOCC irreversibility.} Let $|\Psi_T\rangle \in \Sym^3(\C^d)$ be the normalized bosonic tripartite pure state defined by $T$. Because $\Qtilde_\C(|\Psi_T\rangle) \le F_{(1/3,1/3,1/3)}(|\Psi_T\rangle) \le d < \Rtilde_\C(|\Psi_T\rangle)$, every such bosonic state is strictly asymptotically SLOCC-irreversible:
+\[
+\omega(\GHZ_2, |\Psi_T\rangle)\cdot \omega(|\Psi_T\rangle, \GHZ_2) = \frac{\log_2 \Rtilde_\C(|\Psi_T\rangle)}{\log_2 \Qtilde_\C(|\Psi_T\rangle)} > 1.
+\]
+For $|\Psi_{M_n(\C)^+}\rangle$, $|\Psi_{\Sym_n(\C)}\rangle$, and $|\Psi_{\Herm_n(\HH)_\C}\rangle$, the rank-to-subrank ratio grows polynomially as $\Rtilde_\C / \Qtilde_\C = \Omega(n^{\omega(\C)-2}) = \Omega(d^{(\omega(\C)-2)/2}) \ge \Omega(d^{1/8})$.
+\item \emph{Blindness of all quantum functionals.} By Schur's lemma, the compact symmetry groups $S_3$ on $|D_{(1,1,1)}\rangle$, $\mathrm{Aut}(\mathcal{J}_\R)$ on the irreducible traceless subspace $\mathcal{J}^0$ (such as $\SU(n)$ on the $d$-symbol state $|\Psi_{M_n^+,0}\rangle$ and $F_4$ on $|\Psi_{\mathfrak{h}_3(\OO)^0}\rangle$), and compact $E_6$ on $|\Psi_{E_6}\rangle \in \Sym^3(\C^{27})$ force all three single-party reduced density matrices to be exactly maximally mixed: $\rho_A = \rho_B = \rho_C = \frac{1}{D} I_D$. Consequently, every flattening rank and every CVZ quantum functional $F_\theta$ equals $D$, whereas our Euclidean bounds prove $\Rtilde_\C > D$.
+\end{enumerate}
+\end{corollary}
+
+\section{Independent Verification}
+
+All algebraic identities, explicit isomorphisms, $27\times 27\times 27$ octonion Cayley--Hamilton and $\Spin(10)$ Clifford relations, $60$-digit \texttt{mpmath} lower bounds, and single-party reduced density matrices are independently verified by the accompanying Python script \texttt{verify\_round17.py} (5/5 test suites passing with residual errors $\le 1.1\times 10^{-14}$). No Lean~4 formalization is claimed in this release.
+
+\begin{thebibliography}{99}
+\bibitem{AL24} J.~Alman and B.~Li, \emph{Asymptotic rank speedup theorems, revisited}, Computational Complexity Conference (CCC 2026).
+\bibitem{Borsten10} L.~Borsten, D.~Dahanayake, M.~J.~Duff, W.~Rubens, and H.~Ebrahim, \emph{Freudenthal triple classification of three-qubit entanglement}, Phys.\ Rev.\ A \textbf{80} (2009), 032326.
+\bibitem{CVZ19} M.~Christandl, P.~Vrana, and J.~Zuiddam, \emph{Asymptotic tensor rank of graph tensors: beyond matrix multiplication}, Comput.\ Complex.\ \textbf{28} (2019), 57--81.
+\bibitem{CVZ23} M.~Christandl, P.~Vrana, and J.~Zuiddam, \emph{Universal points in the asymptotic spectrum of tensors}, J.\ Amer.\ Math.\ Soc.\ \textbf{36} (2023), 31--79.
+\bibitem{CW90} D.~Coppersmith and S.~Winograd, \emph{Matrix multiplication via arithmetic progressions}, J.\ Symbolic Comput.\ \textbf{9} (1990), 251--280.
+\bibitem{DuffFerrara07} M.~J.~Duff and S.~Ferrara, \emph{$E_6$ and the bipartite entanglement of three qutrits}, Phys.\ Rev.\ D \textbf{76} (2007), 124023.
+\bibitem{JNW34} P.~Jordan, J.~von Neumann, and E.~Wigner, \emph{On an algebraic generalization of the quantum mechanical formalism}, Ann.\ of Math.\ \textbf{35} (1934), 29--64.
+\bibitem{OpenAI379} OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors}, Preprint (Nov.\ 24, 2026), \url{https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}.
+\bibitem{Str88} V.~Strassen, \emph{The asymptotic spectrum of tensors}, J.\ Reine Angew.\ Math.\ \textbf{384} (1988), 102--152.
+\bibitem{Str91} V.~Strassen, \emph{Degeneration and complexity of bilinear maps: some asymptotic spectra}, J.\ Reine Angew.\ Math.\ \textbf{413} (1991), 127--180.
+\bibitem{Str94} V.~Strassen, \emph{Algebra and complexity}, First European Congress of Mathematics (1994), 429--446.
+\bibitem{VC15} P.~Vrana and M.~Christandl, \emph{Asymptotic entanglement transformation between W and GHZ states}, J.\ Math.\ Phys.\ \textbf{56} (2015), 022204.
+\bibitem{Zhou26} X.~Zhou, \emph{Asymptotic spectral geometry and the complexity of tensors}, arXiv:2611.38525v3 (Dec.\ 8, 2026).
+\end{thebibliography}
+
+\end{document}

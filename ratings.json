@@ -24,7 +24,7 @@
     "P": 158,
     "D": 55,
     "T": 11,
-    "Pending": 25
+    "Pending": 26
   },
   "projects": {
     "papers/lie-algebra-structure-tensors-asymptotic-rank": {
@@ -8495,6 +8495,21 @@
         "method_innovation": null
       },
       "basis": "Newly added Round 10 Euclidean tensor geometry paper; awaiting independent O.W.L. assessment per RATING_POLICY.md.",
+      "assessment_date": "2026-12-13"
+    },
+    "papers/jordan-observable-algebras-albert-asymptotic-rank": {
+      "grade": null,
+      "assessment": "pending",
+      "total": null,
+      "scores": {
+        "difficulty": null,
+        "originality": null,
+        "importance": null,
+        "reach": null,
+        "history_attention": null,
+        "method_innovation": null
+      },
+      "basis": "Newly added Round 17 Euclidean tensor geometry paper on simple Euclidean Jordan observable algebras, the 27-dimensional Albert algebra / E_6 Cartan cubic, and bosonic SLOCC irreversibility; unformalized; awaiting independent O.W.L. assessment per RATING_POLICY.md.",
       "assessment_date": "2026-12-13"
     }
   }

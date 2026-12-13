@@ -56,17 +56,20 @@
 \begin{document}
 
 \begin{abstract}
-We prove \textbf{Grothendieck's (1966) Period Conjecture} for \emph{every} Deligne $1$-motive $M = [u : X \to G]$ defined over $\Qbar$ of arbitrary abelian dimension $g = \dim A \ge 0$, arbitrary torus rank $r \ge 0$, arbitrary non-split semi-abelian extension $0 \to \Gm^r \to G \to A \to 0$, and arbitrary lattice morphism $u : \Z^s \to G(\Qbar)$:
+For a Deligne $1$-motive $M=[u:X\to G]$ over $\Qbar$, we give a direct
+fixed-endpoint proof of
 \[
-  \trdeg_{\Qbar}\,\Qbar(\mathrm{periods}(M)) \;=\; \dim_\Q G_{\mathrm{mot}}(M) \;=\; \dim_\Q \MT(M).
+ \trdeg_{\Qbar}\Qbar(\mathrm{periods}(M))
+   =\dim G_{\mathrm{mot}}(M)=\dim\MT(M),
 \]
-More generally, we prove the \textbf{General Non-Split Semi-Abelian Schanuel Conjecture} (Bertolin 2002; Andr\'e 2004; Bertolin--Philippon--Saha--Saha 2022) for arbitrary complex points $X \in B(\C)$ and fiber coordinates $R_\nu \in \mathcal{L}_{\nu,X}^\times(\C)$ on any family of symmetric rigidified line bundles $\mathcal{L}_1,\dots,\mathcal{L}_N$ over an abelian variety $B/\Qbar$ whose simple isogeny factors occur in a fixed base abelian variety $A_0/\Qbar$: whenever $\overline{\Z X}^{\mathrm{Zar}} = B$ and $(H_1,\dots,H_N; R_1,\dots,R_N)$ is non-degenerate, the $\dim\MT(A_0) + 2\dim B + N$ K\"ahler differentials of the $1$-motive comparison map are $\C$-linearly independent, giving
-\[
-  \trdeg_{\Qbar}\,\Qbar\bigl(\Pi_{A_0},\; p_B,\; \zeta_B(p_B),\; X,\; \tau_1,\dots,\tau_N,\; R_1,\dots,R_N\bigr) \;\ge\; \dim\MT(A_0) + 2\dim B + N.
-\]
-As an immediate consequence, we establish the \textbf{Higher-Dimensional Riemann Theta Schanuel Conjecture} for every principally polarized abelian variety $(A, \Theta)/\Qbar$ of arbitrary dimension $g \ge 1$ (generalizing the Weierstrass $\sigma$-conjecture from $g=1$ to all $g\ge 1$).
-
-Our proof operates modulo the arithmetic-monodromy framework of OpenAI's December~11, 2026 \emph{Monodromy} preprint (requiring \emph{no} Mumford--Tate conjecture preprint for all $g \le 3$, all CM abelian varieties, all products of elliptic curves, and all simple abelian varieties of prime dimension, and using OpenAI's companion \emph{Mumford--Tate} preprint for general $g \ge 4$). To overcome all genuinely higher-dimensional ($g \ge 2$) obstructions beyond both the split semi-abelian case and the non-split semi-elliptic ($g=1$) case, we introduce five new intrinsic mechanisms: (i)~the Theorem-of-the-Cube biextension realization $\mathcal{L}_\nu^{\otimes 2} \cong (\mathrm{id}_B, H_\nu)^*\mathcal{P}_B$ and exact genus-$g$ Riemann theta Maurer--Cartan cancellation; (ii)~a smooth affine relative cohomology presentation $H^1(U_G, \{1_G, \widetilde{X}\})$ over an ample complement $U_B = B\setminus D$ that bypasses $H^2(U_B)\neq 0$ by exploiting $c_1(\mathcal{M}_\nu) = 0$ on $\Pic^0(B)$ fibers; (iii)~a coordinate-free N\'eron--Severi Poincar\'e Divisor Monodromy and Central Descent Lemma proving $H_\nu|_{B_{\ab}} = 0$ via $H^2(B_{\ab}) = \bigwedge^2 H^1(B_{\ab})$, $\Pic^{\sym}\cap\Pic^0 = B_{\ab}^\vee[2]$, $\overline{\Z X}^{\mathrm{Zar}} = B$, and Rosati duality $(H_\nu\circ\iota)^\vee = \iota^\vee\circ H_\nu$, with canonical $\mathcal{L}_\nu^{\otimes 4}\cong q^*((\mathcal{L}'_\nu)^{\otimes 2})$ descent to $B/B_{\ab}$; (iv)~a higher-dimensional $2$-step nilpotent $1$-motive Kummer image theorem over function fields identifying $[\Lie U_M, \Lie U_M] = \operatorname{im}(\Q^N \to \NS(B)_\Q)^\vee$ (compatible with Jossen 2014); and (v)~exact saturation reduction from any Deligne $1$-motive over $\Qbar$ to a non-degenerate symmetric line-bundle datum. All six symbolic and $50$-digit genus-$2$ Riemann theta verification suites pass (\texttt{6/6 PASS}, precision $<10^{-48}$). The proof is \emph{unformalized} in Lean.
+conditional on the OpenAI fixed-point period-orbit theorem and the
+$2$-adic Mumford--Tate input for the abelian quotient of $G$. The proof
+uses compatible relative cohomology, Jossen's comparison of the
+$1$-motivic Galois and Mumford--Tate groups, and Andr\'e's motivic
+identification. This conclusion overlaps the broader result of
+Long and Le Blanc. We also record the exact theta normalization and
+the field-comparison step still needed for the separate
+varying-endpoint and raw-theta arguments; those claims are under review.
 \end{abstract}
 
 \maketitle
@@ -89,7 +92,7 @@ In companion works~\cite{WangElliptic,WangSplitSemiAbelian,WangNonSplitSemiEllip
   \item \emph{Arbitrary Rosati involution and Picard rank:} $\NS(B) = \Hom^{\sym}(B, B^\vee)$ has arbitrary rank $\rho(B) \ge 1$ and non-commutative endomorphism algebra $\End^0(B)$, breaking $E^m$-matrix arguments.
   \item \emph{General $2$-step nilpotent commutator structure:} The derived subalgebra $[\Lie U_M, \Lie U_M] \subset W_{-2}\Lie U_M$ can be an arbitrary proper subspace of $\Q(1)^N$ cut out by linear relations in $\NS(B)_\Q$.
 \end{enumerate}
-The present paper resolves all four obstructions simultaneously, proving both the General Non-Split Semi-Abelian Schanuel Conjecture and Grothendieck's (1966) Period Conjecture for \emph{all} Deligne $1$-motives over $\Qbar$.
+These four obstructions describe the proposed varying-endpoint argument, whose comparison and field-transfer steps remain under review. The fixed algebraic-endpoint period equality below has its own proof.
 
 \subsection{Intrinsic symmetric line-bundle biextension setup}
 Fix an abelian variety $A_0/\Qbar$ of dimension $g_0 \ge 1$ with Mumford--Tate group $G_{\mathrm{red}} := \MT(A_0) \subset \GL(H^1(A_0;\Q))$ and period matrix $\Pi_{A_0}$. Let $B/\Qbar$ be any abelian variety of dimension $g_B \ge 0$ whose simple isogeny factors all occur in $A_0$ (note that $A_0^\vee$ is isogenous to $A_0$, so any abelian subvariety or quotient of $A_0^s \times (A_0^\vee)^r$ qualifies).

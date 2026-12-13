@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this manuscript or verification code, please cite it as below."
+title: "Asymptotic Rank Lower Bounds, Quantum Functionals, and SLOCC Irreversibility of Excitation-Capped W-States and the Björklund–Kaski Set-Partitioning Tensors"
+authors:
+  - family-names: Wang
+    given-names: Ximing
+date-released: 2026-12-13
+repository-code: "https://github.com/vexpaer/justsomepaper/tree/main/papers/excitation-capped-w-state-bjorklund-kaski-asymptotic-rank"
+license: MIT

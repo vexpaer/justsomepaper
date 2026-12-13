@@ -1,0 +1,534 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Rtilde}{\widetilde{R}}
+\newcommand{\Qtilde}{\widetilde{Q}}
+\newcommand{\EPR}{\mathrm{EPR}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+
+\title{\textbf{Asymptotic Rank Lower Bounds, Quantum Functionals, and SLOCC Irreversibility of Excitation-Capped $W$-States and the Bj\"orklund--Kaski Set-Partitioning Tensors}}
+\author{Vexpaer Research}
+\date{December 13, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $|W_3\rangle = |100\rangle + |010\rangle + |001\rangle \in (\F^2)^{\otimes 3}$ be the tripartite $W$-state tensor over an arbitrary field $\F$. For integers $k \ge 3$ and $\lceil k/3\rceil \le t \le k-1$, define the \emph{$t$-excitation-capped $k$-copy $W$-state} (equivalently, the \emph{$t$-capped $3$-way set-partitioning tensor})
+\[
+  Q_{k,t} \;=\; \Pi_{\le t}^{\otimes 3}\,|W_3\rangle^{\otimes k}
+  \;=\; \sum_{\substack{X \sqcup Y \sqcup Z = [k] \\ |X|,|Y|,|Z| \le t}} |X\rangle |Y\rangle |Z\rangle
+  \;\in\; (\F^{d_{k,t}})^{\otimes 3},
+  \qquad d_{k,t} \;=\; \sum_{a=\max(0,k-2t)}^{t} \binom{k}{a}.
+\]
+The flagship case $Q_3 := Q_{3,2}$ ($7 \times 7 \times 7$) was introduced by Bj\"orklund and Kaski (STOC~2024) to link Strassen's Asymptotic Rank Conjecture (ARC) to the Set Cover Conjecture, and underlies subsequent ARC-conditional algorithms for chromatic number and set partitioning (Pratt, STOC~2024; Bj\"orklund--Curticapean--Husfeldt--Kaski--Pratt, SODA~2025; Alman--Li, CCC~2026).
+
+Using the equilateral Euclidean spectral point $\phi \in \Delta(\mathcal{T}_3)$ with profile $P(\phi) = (\tfrac{3}{4},\tfrac{3}{4},\tfrac{3}{4}) \in \mathcal{E}_3$ established by the OpenAI Mathematics preprint (November~24, 2026), together with nested zero-entropy-penalty laser decompositions certified by a Kullback--Leibler uniqueness lemma, we prove unconditional asymptotic rank lower bounds, exact Strassen quantum functionals $F_{(1/3,1/3,1/3)}$, and strict asymptotic SLOCC irreversibility over \emph{every} field $\F$:
+\begin{enumerate}
+  \item \textbf{Refutation of ARC for Bj\"orklund--Kaski's $7\times 7\times 7$ tensor $Q_3$ (Theorem~\ref{thm:Q3}):}
+  \[
+    \Qtilde_{\F}(Q_3) \;\le\; F_{(1/3,1/3,1/3)}(Q_3) \;=\; 3 + 2\sqrt{3} \;\approx\; 6.464102
+    \;<\; 7 \;<\; 3\cdot 2^{1/12} + 2^{23/24}\cdot 3^{5/8} \;\approx\; 7.039283
+    \;\le\; \Rtilde_{\F}(Q_3) \;\le\; 8.
+  \]
+  In particular, the tensor exponent satisfies $\sigma(Q_3) = \log_7 \Rtilde_{\F}(Q_3) \ge 1.00287587 > 1$ over every field $\F$, unconditionally ruling out the ARC-conditional $O((7+\varepsilon)^{n/3}) = O(1.91293^n)$ algorithm via $Q_3$ itself, and establishing strict asymptotic SLOCC irreversibility $\eta(Q_3) = \frac{\log_2 \Rtilde_{\F}(Q_3)}{\log_2 \Qtilde_{\F}(Q_3)} \ge 1.04567537 > 1$.
+  \item \textbf{Exact algebraic bounds for $Q_{4,2}$ ($11\times 11\times 11$) and $Q_{5,2}$ ($15\times 15\times 15$) (Theorem~\ref{thm:Q42_Q52}):}
+  Via a $\{1,2\}\,|\,\{3,4\}$ pairing bound $\phi(T(4;1,1,2)) \ge 2^{7/4}(1+2^{5/4})^{1/3} \approx 5.047079$ and a $\{1,2,3\}\,|\,\{4,5\}$ partition of $T(5;1,2,2)$, we prove
+  \[
+    \Qtilde_{\F}(Q_{4,2}) \le F_{(1/3,1/3,1/3)}(Q_{4,2}) \approx 10.821568 < 11 < 12.182650 \le \Rtilde_{\F}(Q_{4,2}) \le 16,
+  \]
+  \[
+    \Qtilde_{\F}(Q_{5,2}) \le F_{(1/3,1/3,1/3)}(Q_{5,2}) = 15 < 16.993830 \le \Rtilde_{\F}(Q_{5,2}) \le 32.
+  \]
+  We also prove the exact identity $F_{(1/3,1/3,1/3)}(Q_{3m-1,m}) = \binom{3m}{m} = d_{3m-1,m}$ for all $m \ge 1$.
+  \item \textbf{Infinite-family phase transition and exponential three-way separation (Theorem~\ref{thm:phase}):}
+  From an explicit rational witness on $|W_3\rangle^{\otimes 4}$ we derive $\phi(W_3) \ge 1.94366832 = 2^{r_*}$ with $r_* \ge 0.95878205 > h(1/3) \approx 0.91829583$, and prove via exact marginal-type projections of balanced set-partitioning tensors that for every cap ratio $\alpha \in (\tfrac{1}{3}, \alpha_*)$ with $\alpha_* = h^{-1}(r_*) \ge 0.38105260$ and all sufficiently large $k$,
+  \[
+    \Qtilde_{\F}(Q_{k,\lfloor \alpha k\rfloor}) \;\le\; 2^{h(1/3)\,k}
+    \;\ll\; d_{k,\lfloor \alpha k\rfloor} \;=\; 2^{h(\alpha)\,k + o(k)}
+    \;\ll\; 2^{r_*\,k - o(k)} \;\le\; \Rtilde_{\F}(Q_{k,\lfloor \alpha k\rfloor}) \;\le\; 2^k,
+  \]
+  giving $\liminf_{k\to\infty}\sigma(Q_{k,\lfloor\alpha k\rfloor}) \ge r_*/h(\alpha) > 1$ and $\liminf_{k\to\infty}\eta(Q_{k,\lfloor\alpha k\rfloor}) \ge r_*/h(1/3) \ge 1.044088 > 1$, in sharp contrast to the upper phase $\alpha \in [\tfrac{1}{2}, 1]$ where $\lim_{k\to\infty}\sigma(Q_{k,\lfloor\alpha k\rfloor}) = 1$.
+\end{enumerate}
+\end{abstract}
+
+\noindent\textbf{Formalization Status:} Unformalized in Lean~4; all algebraic identities, symbolic stationarity and convexity conditions, zero-entropy-penalty rank/Lagrange certificates, and $60$-digit numerical bounds are independently verified by the companion script \texttt{verify\_round15.py} (5/5 suites passing).
+
+\section{Introduction and Historical Context}
+
+\subsection{Background and Scope}
+For a $3$-tensor $T \in \F^{d_1}\otimes \F^{d_2}\otimes \F^{d_3}$ over a field $\F$, its \emph{asymptotic rank} and \emph{asymptotic subrank} are defined by
+\[
+  \Rtilde_{\F}(T) \;=\; \lim_{n\to\infty} R_{\F}(T^{\otimes n})^{1/n},
+  \qquad
+  \Qtilde_{\F}(T) \;=\; \lim_{n\to\infty} Q_{\F}(T^{\otimes n})^{1/n},
+\]
+where $R_{\F}(T) = \min\{r : T \le \langle r \rangle\}$ and $Q_{\F}(T) = \max\{q : \langle q \rangle \le T\}$ with respect to tensor restriction $\le$, and $\langle r \rangle = \sum_{i=1}^r |i\rangle|i\rangle|i\rangle$ denotes the unit tensor (the $r$-level GHZ state in quantum information). Strassen's Asymptotic Rank Conjecture (ARC, 1994) predicted that every tight, concise $d\times d\times d$ tensor $T$ satisfies $\Rtilde_{\F}(T) = d$.
+
+In quantum information theory, $\log_2 \Rtilde_{\C}(|\psi\rangle)$ and $\log_2 \Qtilde_{\C}(|\psi\rangle)$ are respectively the asymptotic SLOCC dilution cost (GHZ states required per copy of $|\psi\rangle$) and the asymptotic SLOCC distillation rate (GHZ states extractable per copy of $|\psi\rangle$), and their ratio
+\[
+  \eta(|\psi\rangle) \;=\; \frac{\log_2 \Rtilde_{\C}(|\psi\rangle)}{\log_2 \Qtilde_{\C}(|\psi\rangle)} \;\ge\; 1
+\]
+measures \emph{asymptotic SLOCC irreversibility}~\cite{VC15,CVZ23}. The tripartite $W$-state $|W_3\rangle = |100\rangle + |010\rangle + |001\rangle$ is the canonical example of a tight tripartite state whose asymptotic subrank $\Qtilde_{\F}(W_3) = 2^{h(1/3)} = 3/2^{2/3} \approx 1.889882$ lies strictly below its border rank $\underline{R}(W_3) = 2$~\cite{Str91,VC15,CVZ23}, where $h(p) = -p\log_2 p - (1-p)\log_2(1-p)$ is binary Shannon entropy.
+
+In algebraic complexity, Bj\"orklund and Kaski~\cite{BK24} (STOC~2024) discovered a remarkable connection between ARC and fine-grained complexity by introducing the $7\times 7\times 7$ tight concise subtensor
+\[
+  Q_3 \;=\; Q_{3,2} \;=\; \Pi_{\le 2}^{\otimes 3}\,|W_3\rangle^{\otimes 3}
+  \;=\; \sum_{\substack{X \sqcup Y \sqcup Z = [3] \\ |X|,|Y|,|Z| \le 2}} |X\rangle|Y\rangle|Z\rangle,
+\]
+obtained from $|W_3\rangle^{\otimes 3}$ by projecting out the three ``all-ones'' basis vectors $|111\rangle$ (equivalently, removing the three blocks of weight $(0,0,3)$, $(0,3,0)$, $(3,0,0)$). They proved that if $\Rtilde_{\C}(Q_3) = 7$ (i.e., if ARC held for $Q_3$), then Set Cover could be solved in $O((7+\varepsilon)^{n/3}) = O(1.91293^n)$ time, refuting the Set Cover Conjecture. Subsequent works by Pratt~\cite{Pra24} (STOC~2024), Bj\"orklund, Curticapean, Husfeldt, Kaski, and Pratt~\cite{BCHKP25} (SODA~2025), and Alman and Li~\cite{AL26} (CCC~2026) developed this tensor-rank framework for deterministic chromatic number, graph coloring, and set partitioning.
+
+\subsection{Relationship to 2026 Breakthroughs and Attribution}
+Two major independent developments occurred in late 2026:
+\begin{enumerate}
+  \item On November~24, 2026, the OpenAI Mathematics preprint~\cite{OpenAI379} constructed a continuous family of Euclidean spectral points $\phi \in \Delta(\mathcal{T}_3)$ parameterized by the Euclidean simplex $\mathcal{E}_3$ (in particular containing the equilateral point $P(\phi) = (\tfrac{3}{4},\tfrac{3}{4},\tfrac{3}{4})$), thereby unconditionally refuting Strassen's general Asymptotic Rank Conjecture over every field $\F$ (see also Zhou~\cite{Zho26} for an alternative proof of the underlying lower-bound construction).
+  \item On December~3, 2026, Chen, Mao, and Zhang~\cite{CMZ26} independently refuted the Set Cover Conjecture via decision sparsification.
+\end{enumerate}
+We explicitly emphasize that the present paper does \emph{not} claim the first refutation of the general Asymptotic Rank Conjecture or of the Set Cover Conjecture. Rather, our contribution is to resolve the \emph{specific} open questions for Bj\"orklund--Kaski's flagship $7\times 7\times 7$ tensor $Q_3$ and the full family of excitation-capped $k$-copy $W$-states $Q_{k,t}$:
+\begin{itemize}
+  \item We prove the first unconditional refutation of ARC for $Q_3 = Q_{3,2}$ itself over every field $\F$, with an exact algebraic closed-form lower bound $\Rtilde_{\F}(Q_3) \ge 3\cdot 2^{1/12} + 2^{23/24}\cdot 3^{5/8} > 7$.
+  \item We compute the exact Strassen quantum functional $F_{(1/3,1/3,1/3)}(Q_3) = 3 + 2\sqrt{3} < 7$, proving a strict two-sided separation $\Qtilde_{\F}(Q_3) < 7 < \Rtilde_{\F}(Q_3) \le 8$ and strict asymptotic SLOCC irreversibility $\eta(Q_3) > 1.0456$.
+  \item We extend these exact bounds to $Q_{4,2}$ ($11\times 11\times 11$) and $Q_{5,2}$ ($15\times 15\times 15$), prove $F_{(1/3,1/3,1/3)}(Q_{3m-1,m}) = d_{3m-1,m}$ for all $m \ge 1$, and establish an infinite-family phase transition for $Q_{k,\lfloor \alpha k\rfloor}$ across $\alpha \in (\tfrac{1}{3}, \alpha_*)$ with $\alpha_* \ge 0.381052$.
+\end{itemize}
+All asymptotic rank lower bounds in this paper apply to the asymptotic invariant $\Rtilde_{\F}$ (not to single-copy rank $R_{\F}$ alone, though $R_{\F}(T) \ge \Rtilde_{\F}(T)$ holds automatically).
+
+\section{Preliminaries and the Five-Step Reduction Chain}
+
+\subsection{Euclidean Spectral Points and Strassen's Asymptotic Spectrum}
+Let $\Delta(\mathcal{T}_3)$ denote Strassen's asymptotic spectrum of $3$-tensors over $\F$~\cite{Str88,CVZ23}: the compact space of functions $\phi : \mathcal{T}_3 \to \R_{\ge 0}$ that are additive under direct sum ($\phi(T\oplus S) = \phi(T)+\phi(S)$), multiplicative under Kronecker product ($\phi(T\otimes S) = \phi(T)\phi(S)$), monotone under tensor restriction ($S \le T \implies \phi(S) \le \phi(T)$), and normalized by $\phi(\langle r \rangle) = r$. Every $\phi \in \Delta(\mathcal{T}_3)$ satisfies
+\[
+  \Qtilde_{\F}(T) \;\le\; \phi(T) \;\le\; \Rtilde_{\F}(T)
+\]
+for every $3$-tensor $T$ over $\F$.
+
+\begin{theorem}[Equilateral Euclidean Spectral Point~\cite{OpenAI379}, Theorem~1.1]
+\label{thm:euclidean}
+Over every field $\F$, there exists a spectral point $\phi \in \Delta(\mathcal{T}_3)$ whose matrix-multiplication exponents $P(\phi) = (p_1, p_2, p_3)$ satisfy $p_1 = p_2 = p_3 = \tfrac{3}{4}$, i.e., for all positive integers $a, b, c$:
+\[
+  \phi(\langle a, b, c \rangle) \;=\; (abc)^{3/4}.
+\]
+In particular, for the bipartite maximally entangled tensors $\EPR_m \cong \langle m, 1, 1\rangle \cong \langle 1, m, 1\rangle \cong \langle 1, 1, m\rangle$, one has $\phi(\EPR_m) = m^{3/4}$.
+\end{theorem}
+
+\subsection{Tight Tensors, Strassen's Quantum Functional, and Zero-Penalty Laser Bounds}
+A $3$-tensor $T = \sum_{(i,j,k)\in \supp(T)} T_{ijk} |i\rangle|j\rangle|k\rangle$ is \emph{tight} if there exist injective maps $\alpha, \beta, \gamma$ into $\Z$ such that $\alpha(i) + \beta(j) + \gamma(k) = 0$ for all $(i,j,k)\in \supp(T)$. By Christandl--Vrana--Zuiddam~\cite{CVZ23} (Theorem~4.18) and Strassen~\cite{Str91}, for every tight tensor $T$ over any field $\F$, the uniform quantum/support functional $F_{(1/3,1/3,1/3)} \in \Delta(\mathcal{T}_3)$ satisfies
+\begin{equation}
+\label{eq:F_def}
+  \Qtilde_{\F}(T) \;\le\; F_{(1/3,1/3,1/3)}(T)
+  \;=\; \max_{P \in \mathcal{P}(\supp(T))} 2^{\frac{1}{3}(H(P_A) + H(P_B) + H(P_C))},
+\end{equation}
+where $P_A, P_B, P_C$ are the three marginals of $P$ and $H(\cdot)$ is base-$2$ Shannon entropy.
+
+For block-graded tight tensors $T = \sum_{(a,b,c)\in \mathcal{S}} T_{a,b,c}$ (where $\mathcal{S} \subset \Z^3$ lies in an affine hyperplane $a+b+c = \text{const}$), Strassen's laser method~\cite{Str87} (Theorem~3.8) yields an asymptotic lower bound on any spectral point $\phi \in \Delta(\mathcal{T}_3)$. The following elementary Kullback--Leibler lemma gives a clean, exact certificate for \emph{zero entropy penalty}.
+
+\begin{lemma}[Zero-Entropy-Penalty Uniqueness via KL Divergence]
+\label{lem:zero_penalty}
+Let $\mathcal{S} \subset \mathcal{A} \times \mathcal{B} \times \mathcal{C}$ be a finite support and let $P^* \in \mathcal{P}(\mathcal{S})$ be a probability distribution with marginals $(P_A^*, P_B^*, P_C^*)$. Suppose either:
+\begin{enumerate}
+  \item[\emph{(a)}] $P^*$ is the unique distribution in $\mathcal{P}(\mathcal{S})$ having marginals $(P_A^*, P_B^*, P_C^*)$; or
+  \item[\emph{(b)}] $P^*(a,b,c) > 0$ for all $(a,b,c)\in \mathcal{S}$ and there exist real multipliers $\lambda_A(a), \lambda_B(b), \lambda_C(c)$ such that $\ln P^*(a,b,c) = \lambda_A(a) + \lambda_B(b) + \lambda_C(c)$ for every $(a,b,c)\in \mathcal{S}$.
+\end{enumerate}
+Then $P^*$ is the unique maximizer of $H(P)$ over $\{P \in \mathcal{P}(\mathcal{S}) : (P_A,P_B,P_C) = (P_A^*,P_B^*,P_C^*)\}$. Consequently, if $T = \sum_{(a,b,c)\in \mathcal{S}} T_{a,b,c}$ is a tight block decomposition, then for every $\phi \in \Delta(\mathcal{T}_3)$:
+\begin{equation}
+\label{eq:laser_zero_penalty}
+  \phi(T) \;\ge\; 2^{\frac{1}{3}(H(P_A^*) + H(P_B^*) + H(P_C^*))}
+  \prod_{(a,b,c)\in \mathcal{S}} \phi(T_{a,b,c})^{P^*(a,b,c)}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Case (a) is immediate. In case (b), let $P \in \mathcal{P}(\mathcal{S})$ share the marginals $(P_A^*, P_B^*, P_C^*)$. By non-negativity of Kullback--Leibler divergence (in nats),
+\begin{align*}
+  0 \;\le\; D_{\mathrm{KL}}(P \,\|\, P^*)
+  &= \sum_{(a,b,c)\in \mathcal{S}} P(a,b,c) \ln \frac{P(a,b,c)}{P^*(a,b,c)} \\
+  &= -H_{\mathrm{nat}}(P) - \sum_{(a,b,c)\in \mathcal{S}} P(a,b,c)\bigl(\lambda_A(a) + \lambda_B(b) + \lambda_C(c)\bigr).
+\end{align*}
+Because $P$ and $P^*$ have identical marginals, the linear sum equals $\sum P^*(a,b,c)\ln P^*(a,b,c) = -H_{\mathrm{nat}}(P^*)$, whence $H_{\mathrm{nat}}(P^*) - H_{\mathrm{nat}}(P) = D_{\mathrm{KL}}(P \,\|\, P^*) \ge 0$, with equality if and only if $P = P^*$. In Strassen's laser method~\cite{Str87}, the entropy penalty $\max_{P \sim P^*} H(P) - H(P^*)$ therefore vanishes identically, yielding~\eqref{eq:laser_zero_penalty}.
+\end{proof}
+
+\subsection{Explicit Five-Step Reduction Chain}
+Every main theorem in this paper follows the same transparent five-step reduction chain:
+\begin{enumerate}
+  \item \textbf{Tight Hamming-Weight Block Grading:} Decompose $Q_{k,t}$ (or a coordinate partition of $T(k;a,b,c)$) into disjoint weight blocks $T(k;a,b,c)$ indexed by $a+b+c = k$, verifying tightness and exact local dimension $d_{k,t}$.
+  \item \textbf{Nested Interior-Block Spectral Bounds:} Bound non-bipartite interior blocks ($P_3 = T(3;1,1,1)$, $T(4;1,1,2)$, $T(5;1,2,2)$) using sub-coordinate partitions into matrix-multiplication / $\EPR_m$ blocks and evaluating at the equilateral Euclidean point $\phi$ of Theorem~\ref{thm:euclidean}.
+  \item \textbf{Zero-Entropy-Penalty Certificate:} Prove via Lemma~\ref{lem:zero_penalty} (either full-rank marginal uniqueness or explicit symmetric Lagrange multipliers) that the chosen outer block distribution $P^*$ incurs zero entropy penalty.
+  \item \textbf{Exact Closed-Form / Rational Optimization:} Maximize~\eqref{eq:laser_zero_penalty} (algebraically in Theorems~\ref{thm:Q3}--\ref{thm:Q42_Q52}, and via an explicit rational witness in Theorem~\ref{thm:phase}) to obtain an unconditional lower bound on $\Rtilde_{\F}(Q_{k,t})$.
+  \item \textbf{Exact Quantum Functional \& Irreversibility:} Compute $F_{(1/3,1/3,1/3)}(Q_{k,t})$ via~\eqref{eq:F_def} and $S_3 \times S_k$-invariance to obtain the upper bound on $\Qtilde_{\F}(Q_{k,t})$, two-sided separation across $d_{k,t}$, and strict asymptotic SLOCC irreversibility $\eta(Q_{k,t}) > 1$.
+\end{enumerate}
+
+\section{Bj\"orklund--Kaski's $7\times 7\times 7$ Tensor $Q_3 = Q_{3,2}$}
+
+For integers $a,b,c \ge 0$ with $a+b+c = k$, let
+\[
+  T(k; a, b, c) \;=\; \sum_{\substack{X \sqcup Y \sqcup Z = [k] \\ |X|=a,\,|Y|=b,\,|Z|=c}} |X\rangle |Y\rangle |Z\rangle
+\]
+denote the $(a,b,c)$-weight block of $|W_3\rangle^{\otimes k}$. Notice that whenever one of $a,b,c$ is $0$ (say $a=0$), $X = \emptyset$ is unique and $Y \sqcup Z = [k]$ ranges over all $\binom{k}{b}$ pairs $(Y, [k]\setminus Y)$, so $T(k; 0, b, k-b) \cong \EPR_{\binom{k}{b}}$ on Bob--Charlie.
+
+\begin{lemma}[Nested Euclidean Bound on $P_3 = T(3;1,1,1)$]
+\label{lem:P3}
+At any equilateral Euclidean spectral point $\phi \in \Delta(\mathcal{T}_3)$ with $P(\phi) = (\tfrac{3}{4},\tfrac{3}{4},\tfrac{3}{4})$,
+\[
+  \phi(P_3) \;\ge\; 2^{h(1/3)}\cdot 2^{3/4} \;=\; 3\cdot 2^{1/12} \;\approx\; 3.178389283078.
+\]
+\end{lemma}
+
+\begin{proof}
+Partition the ground set $[3] = \{1\} \sqcup \{2,3\}$. Every triple $(X,Y,Z)$ in $P_3 = T(3;1,1,1)$ assigns element $1$ to exactly one of $X, Y, Z$, and partitions $\{2,3\}$ between the other two parties. Thus $P_3$ decomposes into $3$ blocks indexed by the weight split on $\{1\}$:
+\[
+  ((1,0,0),(0,1,1)), \quad ((0,1,0),(1,0,1)), \quad ((0,0,1),(1,1,0)),
+\]
+each isomorphic to $\EPR_2$ (with $\phi(\EPR_2) = 2^{3/4}$). This outer support is the $W_3$-support; the uniform distribution $(\tfrac{1}{3},\tfrac{1}{3},\tfrac{1}{3})$ is the unique distribution on this support with marginals $(\tfrac{1}{3},\tfrac{2}{3})$ on each party (Lemma~\ref{lem:zero_penalty}(a)). Hence
+\[
+  \phi(P_3) \;\ge\; 2^{h(1/3)} \cdot \phi(\EPR_2)
+  \;=\; \frac{3}{2^{2/3}}\cdot 2^{3/4} \;=\; 3\cdot 2^{1/12}. \qedhere
+\]
+\end{proof}
+
+\begin{theorem}[Exact Refutation of ARC and Two-Sided Separation for $Q_3$]
+\label{thm:Q3}
+Let $Q_3 = Q_{3,2} = \Pi_{\le 2}^{\otimes 3}|W_3\rangle^{\otimes 3} \in (\F^7)^{\otimes 3}$ be the $7\times 7\times 7$ Bj\"orklund--Kaski tensor over an arbitrary field $\F$. Then:
+\begin{enumerate}
+  \item[\emph{(i)}] \textbf{Exact quantum functional:}
+  \[
+    \Qtilde_{\F}(Q_3) \;\le\; F_{(1/3,1/3,1/3)}(Q_3) \;=\; 3 + 2\sqrt{3} \;\approx\; 6.464101615138 \;<\; 7.
+  \]
+  \item[\emph{(ii)}] \textbf{Closed-form asymptotic rank lower bound:}
+  \[
+    \Rtilde_{\F}(Q_3) \;\ge\; 3\cdot 2^{1/12} + 2^{23/24}\cdot 3^{5/8}
+    \;\approx\; 7.039283150172 \;>\; 7.
+  \]
+  Consequently, $\Rtilde_{\F}(Q_3) \in [7.03928315, 8]$ over every field $\F$, the tensor exponent satisfies
+  \[
+    \sigma(Q_3) \;=\; \log_7 \Rtilde_{\F}(Q_3) \;\ge\; 1.002875873109 \;>\; 1,
+  \]
+  and the asymptotic SLOCC irreversibility satisfies
+  \[
+    \eta(Q_3) \;=\; \frac{\log_2 \Rtilde_{\F}(Q_3)}{\log_2 \Qtilde_{\F}(Q_3)} \;\ge\; 1.045675368856 \;>\; 1.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+$Q_3$ is tight ($|X|+|Y|+|Z| = 3$), concise of format $7\times 7\times 7$ (since $d_{3,2} = \binom{3}{0}+\binom{3}{1}+\binom{3}{2} = 7$), and $S_3 \times S_3$-symmetric. Its Hamming-weight grading consists of $7$ blocks: one interior block $P_3 = T(3;1,1,1)$ and $6$ boundary blocks corresponding to the $6$ permutations of $(0,1,2)$, each isomorphic to $\EPR_3$ (with $\phi(\EPR_3) = 3^{3/4}$).
+
+\emph{Proof of (i).} By~\eqref{eq:F_def}, $S_3 \times S_3$-symmetry, and concavity of Shannon entropy, the maximizer of $\frac{1}{3}(H(P_A)+H(P_B)+H(P_C))$ assigns probability $p_0 = 1-6q$ to $P_3$ and $q \in [0,\tfrac{1}{6}]$ to each of the $6$ blocks of type $(0,1,2)$, distributed uniformly within each block. The resulting weight marginals on each party are $m_0 = 2q$, $m_1 = 1-4q$, $m_2 = 2q$, with subset multiplicities $\binom{3}{0}=1$, $\binom{3}{1}=3$, $\binom{3}{2}=3$. Hence
+\[
+  H(P_A) \;=\; H(2q, 1-4q, 2q) + (1-4q)\log_2 3 + 2q\log_2 3 \;=\; H(2q, 1-4q, 2q) + (1-2q)\log_2 3.
+\]
+Setting $\frac{d}{dq}\bigl[H(2q,1-4q,2q) + (1-2q)\log_2 3\bigr] = 4\log_2\frac{1-4q}{2q} - 2\log_2 3 = 0$ yields $\frac{1-4q}{2q} = \sqrt{3}$, i.e., $2q = 2 - \sqrt{3} \in (0,\tfrac{1}{3})$. Evaluating $2^{H(2q,1-4q,2q)}\cdot 3^{1-2q}$ at $2q = 2-\sqrt{3}$ gives
+\[
+  F_{(1/3,1/3,1/3)}(Q_3) \;=\; \frac{3}{1-4q} \;=\; \frac{3}{2\sqrt{3}-3} \;=\; 3 + 2\sqrt{3}.
+\]
+
+\emph{Proof of (ii).} For any $q \in (0,\tfrac{1}{6})$ and $p_0 = 1-6q > 0$, the symmetric distribution $P^*(1,1,1) = p_0$, $P^*(\pi(0,1,2)) = q$ satisfies $\ln P^*(a,b,c) = \lambda(a) + \lambda(b) + \lambda(c)$ with $\lambda(1) = \tfrac{1}{3}\ln p_0$, $\lambda(0) = 0$, and $\lambda(2) = \ln q - \tfrac{1}{3}\ln p_0$. By Lemma~\ref{lem:zero_penalty}(b) and Lemma~\ref{lem:P3},
+\[
+  \phi(Q_3) \;\ge\; f(q) \;:=\; 2^{H(2q, 1-4q, 2q)} \cdot (3\cdot 2^{1/12})^{1-6q} \cdot (3^{3/4})^{6q}
+  \;=\; 2^{H(2q,1-4q,2q)} \cdot 3^{1 - 3q/2} \cdot 2^{(1-6q)/12}.
+\]
+The function $\ln f(q)$ is strictly concave on $(0,\tfrac{1}{6})$, with $\frac{d^2}{dq^2}\ln f(q) = -\frac{4}{q(1-4q)} < 0$, and its unique stationary point satisfies
+\[
+  \left(\frac{1-4q}{2q}\right)^4 \;=\; \frac{(3\cdot 2^{1/12})^6}{3^{9/2}} \;=\; 3^{3/2}\cdot 2^{1/2} \;=\; 54^{1/2}
+  \;\implies\; \frac{1-4q^*}{2q^*} \;=\; 54^{1/8},
+\]
+so $q^* = \frac{1}{4 + 2\cdot 54^{1/8}} \approx 0.13711957 \in (0,\tfrac{1}{6})$ and $p_0^* = 1 - 6q^* \approx 0.17728259 > 0$. Substituting $1 - 4q^* = 2q^*\cdot 54^{1/8}$ into $f(q^*)$ simplifies the entropy factor cleanly:
+\[
+  2^{H(2q^*, 1-4q^*, 2q^*)} \;=\; \frac{1}{1-4q^*}\cdot \left(\frac{1-4q^*}{2q^*}\right)^{4q^*} \;=\; \frac{54^{q^*/2}}{1-4q^*},
+\]
+and since $54^{q^*/2}\cdot 3^{-3q^*/2}\cdot 2^{-q^*/2} = (3^3\cdot 2)^{q^*/2}\cdot 3^{-3q^*/2}\cdot 2^{-q^*/2} = 1$, all $q^*$-exponents cancel identically! We are left with
+\[
+  f(q^*) \;=\; \frac{3\cdot 2^{1/12}}{1 - 4q^*}
+  \;=\; 3\cdot 2^{1/12}\left(1 + \frac{2}{54^{1/8}}\right)
+  \;=\; 3\cdot 2^{1/12} + 2^{23/24}\cdot 3^{5/8}
+  \;\approx\; 7.039283150172 \;>\; 7.
+\]
+Since $Q_3 \le |W_3\rangle^{\otimes 3}$ and $\underline{R}(W_3) = 2$, we also have $\Rtilde_{\F}(Q_3) \le 2^3 = 8$.
+\end{proof}
+
+\begin{remark}[Necessity of the Nested Interior Block]
+If one discards the interior block $P_3$ (setting $p_0 = 0$, $q = \tfrac{1}{6}$), the remaining $6$ boundary blocks yield only $2^{H(1/3,1/3,1/3)}\cdot 3^{3/4} = 3^{7/4} \approx 6.8385 < 7$. Thus the nested Euclidean spectral bound $\phi(P_3) \ge 3\cdot 2^{1/12}$ is strictly essential to cross the local-dimension barrier $d_{3,2} = 7$.
+\end{remark}
+
+\section{Higher Excitation-Capped $W$-States: $Q_{4,2}$, $Q_{5,2}$, and $Q_{3m-1,m}$}
+
+We next analyze the higher small-cap tensors $Q_{4,2}$ ($11\times 11\times 11$) and $Q_{5,2}$ ($15\times 15\times 15$), which exhibit substantially larger gaps above their local dimensions.
+
+\begin{lemma}[Pairing Bound on $T(4;1,1,2)$]
+\label{lem:T4}
+At any equilateral Euclidean spectral point $\phi \in \Delta(\mathcal{T}_3)$ with $P(\phi) = (\tfrac{3}{4},\tfrac{3}{4},\tfrac{3}{4})$,
+\[
+  \phi(T(4;1,1,2)) \;\ge\; 2^{7/4}\bigl(1 + 2^{5/4}\bigr)^{1/3} \;\approx\; 5.047079259633.
+\]
+\end{lemma}
+
+\begin{proof}
+Partition $[4] = \{1,2\} \sqcup \{3,4\}$. In $T(4;1,1,2)$, Alice and Bob each receive $1$ element and Charlie receives $2$ elements. Grouping by weight splits on $\{1,2\}$ and $\{3,4\}$ yields exactly $4$ blocks:
+\begin{itemize}
+  \item $((1,1,0),(0,0,2))$ and $((0,0,2),(1,1,0))$, each isomorphic to $\EPR_2 = \langle 2,1,1\rangle$ ($\phi = 2^{3/4}$);
+  \item $((1,0,1),(0,1,1))$ and $((0,1,1),(1,0,1))$, each isomorphic to $\langle 1,2,2\rangle$ ($\phi = 4^{3/4} = 2^{3/2}$).
+\end{itemize}
+Assign probability $u/2$ to each of the two $\langle 2,1,1\rangle$ blocks and $(1-u)/2$ to each of the two $\langle 1,2,2\rangle$ blocks ($u \in (0,1)$). The marginals are $P_A = (\tfrac{1}{2},\tfrac{1}{2})$, $P_B = (\tfrac{1}{2},\tfrac{1}{2})$, and $P_C = (\tfrac{u}{2}, \tfrac{u}{2}, 1-u)$ on Charlie's splits $(0,2), (2,0), (1,1)$. These marginals uniquely determine all $4$ block probabilities (the $4\times 4$ incidence matrix has rank $4$), so Lemma~\ref{lem:zero_penalty}(a) gives zero entropy penalty and
+\[
+  \phi(T(4;1,1,2)) \;\ge\; 2^{\frac{1}{3}(1 + 1 + h(u) + u)} \cdot (2^{3/4})^u \cdot (2^{3/2})^{1-u}
+  \;=\; 2^{\frac{13}{6} + \frac{1}{3}h(u) - \frac{5}{12}u}.
+\]
+Setting $\frac{d}{du}\bigl[\frac{1}{3}h(u) - \frac{5}{12}u\bigr] = 0$ gives $\frac{1-u^*}{u^*} = 2^{5/4}$, i.e., $u^* = (1 + 2^{5/4})^{-1} \approx 0.29599686$, where $\frac{1}{3}h(u^*) - \frac{5}{12}u^* = -\frac{1}{3}\log_2(1-u^*) = -\frac{5}{12} + \frac{1}{3}\log_2(1+2^{5/4})$. Thus
+\[
+  \phi(T(4;1,1,2)) \;\ge\; 2^{\frac{13}{6}-\frac{5}{12}}(1 + 2^{5/4})^{1/3} \;=\; 2^{7/4}(1 + 2^{5/4})^{1/3}. \qedhere
+\]
+\end{proof}
+
+\begin{theorem}[Exact Bounds and Separation for $Q_{4,2}$, $Q_{5,2}$, and $Q_{3m-1,m}$]
+\label{thm:Q42_Q52}
+Over every field $\F$:
+\begin{enumerate}
+  \item[\emph{(i)}] For $Q_{4,2} \in (\F^{11})^{\otimes 3}$:
+  \[
+    \Qtilde_{\F}(Q_{4,2}) \;\le\; F_{(1/3,1/3,1/3)}(Q_{4,2}) \;\approx\; 10.821568263190 \;<\; 11
+    \;<\; 12.182650246853 \;\le\; \Rtilde_{\F}(Q_{4,2}) \;\le\; 16,
+  \]
+  giving $\sigma(Q_{4,2}) \ge 1.04258633 > 1$ and $\eta(Q_{4,2}) \ge 1.04974578 > 1$.
+  \item[\emph{(ii)}] For $Q_{5,2} \in (\F^{15})^{\otimes 3}$:
+  \[
+    \Qtilde_{\F}(Q_{5,2}) \;\le\; F_{(1/3,1/3,1/3)}(Q_{5,2}) \;=\; 15
+    \;<\; 16.993830294790 \;\le\; \Rtilde_{\F}(Q_{5,2}) \;\le\; 32,
+  \]
+  giving $\sigma(Q_{5,2}) \ge 1.04608487 > 1$ and $\eta(Q_{5,2}) \ge 1.04608487 > 1$.
+  \item[\emph{(iii)}] For every integer $m \ge 1$, the minimal-cap tensor $Q_{3m-1,m}$ has local dimension $d_{3m-1,m} = \binom{3m}{m}$ and exact quantum functional
+  \[
+    F_{(1/3,1/3,1/3)}(Q_{3m-1,m}) \;=\; \binom{3m}{m} \;=\; d_{3m-1,m}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (i): $Q_{4,2}$.} The tensor $Q_{4,2}$ has $d_{4,2} = \binom{4}{0}+\binom{4}{1}+\binom{4}{2} = 11$ and $6$ weight blocks: $3$ permutations of $(0,2,2)$ (each $\EPR_6$, with $\phi(\EPR_6) = 6^{3/4}$) and $3$ permutations of $(1,1,2)$ (each $T(4;1,1,2)$). Assigning probability $r \in (0,\tfrac{1}{3})$ to each $(0,2,2)$-block and $s = \tfrac{1}{3}-r$ to each $(1,1,2)$-block yields marginals $(r, 2s, 2r+s)$ on weights $(0,1,2)$. These marginals uniquely determine all $6$ block probabilities (weight $0$ fixes the three $(0,2,2)$-blocks, and weight $2$ then fixes the three $(1,1,2)$-blocks; the $6\times 6$ incidence matrix has rank $6$). By Lemma~\ref{lem:zero_penalty}(a) and Lemma~\ref{lem:T4}, writing $\Phi_4 := 2^{7/4}(1+2^{5/4})^{1/3}$ and $A := \Phi_4^3 / 6^{9/4}$, we obtain
+\[
+  \phi(Q_{4,2}) \;\ge\; 2^{H(r, \frac{2}{3}-2r, \frac{1}{3}+r)} \cdot 6^{9r/4} \cdot \Phi_4^{1-3r}.
+\]
+Setting the derivative with respect to $x = 3r \in (0,1)$ to zero yields the quadratic equation $(A-4)x^2 + (A+8)x - 4 = 0$, whose unique root in $(0,1)$ gives $r^* = x^*/3 \approx 0.13942418$ and $\phi(Q_{4,2}) \ge 12.182650246853 > 11$. For $F_{(1/3,1/3,1/3)}(Q_{4,2})$, maximizing $2^{H(r,2s,2r+s)}\cdot 1^r\cdot 4^{2s}\cdot 6^{2r+s}$ over $r\in[0,\tfrac{1}{3}]$ gives $4(1-x)^2/(x(1+x)) = \tfrac{8}{3}$, i.e., $x^2 - 8x + 3 = 0$, with unique root $x = 4 - \sqrt{13} \in (0,1)$, yielding $F_{(1/3,1/3,1/3)}(Q_{4,2}) \approx 10.821568263190 < 11$.
+
+\emph{Part (ii): $Q_{5,2}$.} The tensor $Q_{5,2}$ has $d_{5,2} = \binom{5}{1}+\binom{5}{2} = 15$ and only $3$ weight blocks: the $3$ permutations of $(1,2,2)$, each isomorphic to $T(5;1,2,2)$, on a $W_3$-support. Hence $\phi(Q_{5,2}) \ge 2^{h(1/3)}\phi(T(5;1,2,2)) = (3/2^{2/3})\phi(T(5;1,2,2))$. To bound $\phi(T(5;1,2,2))$, partition $[5] = \{1,2,3\} \sqcup \{4,5\}$. There are $5$ valid weight splits:
+\begin{itemize}
+  \item $(1,2,0)+(0,0,2)$ and $(1,0,2)+(0,2,0)$ (each $\EPR_3$, $\phi = 3^{3/4}$), assigned probability $x$ each;
+  \item $(1,1,1)+(0,1,1)$ ($P_3 \otimes \EPR_2$, $\phi \ge 3\cdot 2^{1/12}\cdot 2^{3/4} = 3\cdot 2^{5/6}$), assigned probability $y$;
+  \item $(0,2,1)+(1,0,1)$ and $(0,1,2)+(1,1,0)$ (each $\EPR_3 \otimes \EPR_2$, $\phi = 6^{3/4}$), assigned probability $z$ each,
+\end{itemize}
+with $2x + y + 2z = 1$. The marginals are $P_A = (2x+y, 2z)$ and $P_B = P_C = (x+z, y+z, x)$, which uniquely determine all $5$ block probabilities (the $5\times 5$ incidence matrix has rank $5$). Evaluating Lemma~\ref{lem:zero_penalty}(a) at the explicit rational point $(x, y, z) = (\tfrac{93}{1000}, \tfrac{392}{1000}, \tfrac{211}{1000})$ gives $\phi(T(5;1,2,2)) \ge 8.992008028973$, whence $\phi(Q_{5,2}) \ge 16.993830294790 > 15$.
+
+\emph{Part (iii): Exact $F_{(1/3,1/3,1/3)}(Q_{3m-1,m})$.} For $k = 3m-1$ and $t = m$, the only weight triples with $a+b+c = 3m-1$ and $a,b,c \le m$ are the $3$ permutations of $(m-1, m, m)$. Thus $d_{3m-1,m} = \binom{3m-1}{m-1} + \binom{3m-1}{m} = \binom{3m}{m}$. By $S_3 \times S_{3m-1}$-symmetry, the unique maximizer in~\eqref{eq:F_def} places weight $\tfrac{1}{3}$ on each of the $3$ blocks, yielding weight marginals $m_{m-1} = \tfrac{1}{3}$ and $m_m = \tfrac{2}{3}$. Since $\binom{3m-1}{m-1} = \tfrac{1}{3}\binom{3m}{m}$ and $\binom{3m-1}{m} = \tfrac{2}{3}\binom{3m}{m}$, the induced marginal on every local basis vector is identically $1/\binom{3m}{m}$, so $H(P_A) = \log_2 \binom{3m}{m}$ and $F_{(1/3,1/3,1/3)}(Q_{3m-1,m}) = \binom{3m}{m} = d_{3m-1,m}$.
+\end{proof}
+
+\section{Infinite-Family Phase Transition for Excitation-Capped $W$-States}
+
+We now prove that the breakdown of ARC and the three-way separation $\Qtilde_{\F} \ll d_{k,t} \ll \Rtilde_{\F}$ persist across an entire continuous phase of excitation cap ratios $\alpha \in (\tfrac{1}{3}, \alpha_*)$.
+
+\begin{proposition}[Sharpened Euclidean Spectral Lower Bound on $|W_3\rangle$]
+\label{prop:W3_bound}
+At any equilateral Euclidean spectral point $\phi \in \Delta(\mathcal{T}_3)$ with $P(\phi) = (\tfrac{3}{4},\tfrac{3}{4},\tfrac{3}{4})$,
+\[
+  \phi(|W_3\rangle^{\otimes 4}) \;\ge\; 14.272124541425,
+  \qquad
+  \phi(|W_3\rangle) \;\ge\; 1.943668322569 \;=\; 2^{r_*},
+\]
+where $r_* \ge 0.958782051140 > h(1/3) = \log_2 3 - \tfrac{2}{3} \approx 0.918295834054$.
+\end{proposition}
+
+\begin{proof}
+The Hamming-weight grading of $|W_3\rangle^{\otimes 4}$ consists of $15$ blocks partitioned into $4$ $S_3$-orbits:
+\begin{itemize}
+  \item $(0,0,4)$ ($3$ blocks, each $\langle 1,1,1\rangle$, $\phi = 1$), probability $p_{004}$ each;
+  \item $(0,1,3)$ ($6$ blocks, each $\EPR_4$, $\phi = 4^{3/4}$), probability $p_{013}$ each;
+  \item $(0,2,2)$ ($3$ blocks, each $\EPR_6$, $\phi = 6^{3/4}$), probability $p_{022}$ each;
+  \item $(1,1,2)$ ($3$ blocks, each $T(4;1,1,2)$, $\phi \ge \Phi_4 = 2^{7/4}(1+2^{5/4})^{1/3}$), probability $p_{112}$ each,
+\end{itemize}
+with $3p_{004} + 6p_{013} + 3p_{022} + 3p_{112} = 1$. For \emph{every} strictly positive choice of $(p_{004}, p_{013}, p_{022}, p_{112})$, the system $\ln P^*(a,b,c) = \lambda(a) + \lambda(b) + \lambda(c)$ has an exact explicit solution:
+\[
+  \lambda(0) = 0, \quad
+  \lambda(4) = \ln p_{004}, \quad
+  \lambda(2) = \tfrac{1}{2}\ln p_{022}, \quad
+  \lambda(1) = \tfrac{1}{2}\bigl(\ln p_{112} - \lambda(2)\bigr), \quad
+  \lambda(3) = \ln p_{013} - \lambda(1).
+\]
+By Lemma~\ref{lem:zero_penalty}(b), there is zero entropy penalty. The common marginal distribution on $\{0,1,2,3,4\}$ is
+\[
+  m_0 = 2p_{004}+2p_{013}+p_{022}, \quad
+  m_1 = 2p_{013}+2p_{112}, \quad
+  m_2 = 2p_{022}+p_{112}, \quad
+  m_3 = 2p_{013}, \quad
+  m_4 = p_{004}.
+\]
+Evaluating~\eqref{eq:laser_zero_penalty} at the explicit rational witness
+\[
+  p_{004} = \frac{100}{12000} = \frac{1}{120}, \quad
+  p_{013} = \frac{608}{12000} = \frac{19}{375}, \quad
+  p_{022} = \frac{1022}{12000} = \frac{511}{6000}, \quad
+  p_{112} = \frac{1662}{12000} = \frac{277}{2000},
+\]
+gives $\phi(|W_3\rangle^{\otimes 4}) \ge 2^{H(m)}\cdot 4^{9p_{013}/2}\cdot 6^{9p_{022}/4}\cdot \Phi_4^{3p_{112}} \ge 14.272124541425$. Taking fourth roots (by multiplicativity of $\phi$) yields $\phi(|W_3\rangle) \ge 1.943668322569 = 2^{r_*}$ with $r_* \ge 0.958782051140$.
+\end{proof}
+
+\begin{theorem}[Infinite-Family Phase Transition and Exponential Three-Way Separation]
+\label{thm:phase}
+Let $r_* \ge 0.958782051140$ be the rate of Proposition~\ref{prop:W3_bound}, and let $\alpha_* \in (\tfrac{1}{3}, \tfrac{1}{2})$ be the unique solution to $h(\alpha_*) = r_*$, so that $\alpha_* \ge 0.381052602118$. Over every field $\F$:
+\begin{enumerate}
+  \item[\emph{(i)}] \textbf{Lower phase $\alpha \in [\tfrac{1}{3}, \alpha_*)$ (exponential ARC breakdown):} For every fixed $\alpha \in [\tfrac{1}{3}, \alpha_*)$,
+  \[
+    \Qtilde_{\F}(Q_{k,\lfloor \alpha k\rfloor}) \;\le\; 2^{h(1/3)\,k},
+    \qquad
+    d_{k,\lfloor \alpha k\rfloor} \;=\; 2^{h(\alpha)\,k + o(k)},
+    \qquad
+    \Rtilde_{\F}(Q_{k,\lfloor \alpha k\rfloor}) \;\ge\; 2^{r_*\,k - o(k)}.
+  \]
+  In particular, for every $\alpha \in (\tfrac{1}{3}, \alpha_*)$ and all sufficiently large $k$, all three invariants are exponentially separated ($\Qtilde_{\F} \ll d_{k,\lfloor\alpha k\rfloor} \ll \Rtilde_{\F} \le 2^k$), with
+  \[
+    \liminf_{k\to\infty} \sigma(Q_{k,\lfloor \alpha k\rfloor}) \;\ge\; \frac{r_*}{h(\alpha)} \;>\; 1,
+    \qquad
+    \liminf_{k\to\infty} \eta(Q_{k,\lfloor \alpha k\rfloor}) \;\ge\; \frac{r_*}{h(1/3)} \;\ge\; 1.04408842 \;>\; 1.
+  \]
+  \item[\emph{(ii)}] \textbf{Upper phase $\alpha \in [\tfrac{1}{2}, 1]$ (asymptotic exponent collapse):} For every fixed $\alpha \in [\tfrac{1}{2}, 1]$, one has $\tfrac{1}{2}\cdot 2^k \le d_{k,\lfloor \alpha k\rfloor} \le \Rtilde_{\F}(Q_{k,\lfloor \alpha k\rfloor}) \le 2^k$, and hence $\lim_{k\to\infty} \sigma(Q_{k,\lfloor \alpha k\rfloor}) = 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (i).} The upper bound on $\Qtilde_{\F}(Q_{k,\lfloor\alpha k\rfloor})$ follows immediately from $Q_{k,t} \le |W_3\rangle^{\otimes k}$ and multiplicativity of $F_{(1/3,1/3,1/3)}$:
+\[
+  \Qtilde_{\F}(Q_{k,\lfloor \alpha k\rfloor})
+  \;\le\; F_{(1/3,1/3,1/3)}(Q_{k,\lfloor \alpha k\rfloor})
+  \;\le\; F_{(1/3,1/3,1/3)}(W_3)^k \;=\; 2^{h(1/3)\,k}.
+\]
+The local dimension $d_{k,\lfloor\alpha k\rfloor} = \sum_{a=\max(0,k-2\lfloor\alpha k\rfloor)}^{\lfloor\alpha k\rfloor}\binom{k}{a}$ satisfies $d_{k,\lfloor\alpha k\rfloor} = 2^{h(\alpha)\,k + o(k)}$ for $\alpha \in [\tfrac{1}{3}, \tfrac{1}{2})$ by Stirling's formula.
+
+For the lower bound on $\Rtilde_{\F}(Q_{k,\lfloor\alpha k\rfloor})$, let $P^*$ be the explicit rational witness of Proposition~\ref{prop:W3_bound} with denominator $D = 12000$ and marginals $(m_0, m_1, m_2, m_3, m_4)$. Observe that the expected Alice weight per $4$-block is exact:
+\[
+  \sum_{a=0}^4 a\, m_a \;=\; 4p_{004} + 8p_{013} + 4p_{022} + 4p_{112}
+  \;=\; \frac{4}{3}(3p_{004}+6p_{013}+3p_{022}+3p_{112}) \;=\; \frac{4}{3}.
+\]
+For any integer $N$ divisible by $3D$, partition $[4N] = B_1 \sqcup \dots \sqcup B_N$ into $N$ blocks of size $4$. Any subset $X \subseteq [4N]$ whose block-weight vector $(|X\cap B_1|, \dots, |X\cap B_N|)$ has empirical distribution $(m_0,\dots,m_4)$ automatically has total Hamming weight $|X| = N \sum_{a=0}^4 a\,m_a = \frac{4}{3}N \in \Z$. Consequently, projecting the balanced set-partitioning tensor $P_{4N} = T(4N; \tfrac{4}{3}N, \tfrac{4}{3}N, \tfrac{4}{3}N)$ onto the coordinate subspaces of subsets $X, Y, Z \subseteq [4N]$ of empirical block-weight type $(m_0,\dots,m_4)$ produces a tensor \emph{identical} to the marginal-type projection of $(|W_3\rangle^{\otimes 4})^{\otimes N}$. By Strassen's laser method~\cite{Str87} and the zero-entropy-penalty certificate of Proposition~\ref{prop:W3_bound},
+\[
+  \phi(P_{4N}) \;\ge\; 2^{4N r_* - o(N)}.
+\]
+Now for arbitrary $k$, write $k = 4N + r$ with $N = 3D\lfloor \frac{k}{12D}\rfloor$ and $0 \le r < 12D$. Fixing a single balanced partition $(A_0, B_0, C_0)$ of the remaining $r$ coordinates with $|A_0|, |B_0|, |C_0| \le \lceil r/3\rceil \le 4D$ embeds $P_{4N}$ as a coordinate subtensor of $Q_{k, \frac{4}{3}N + 4D}$. For $\alpha > \tfrac{1}{3}$ and all $k \ge \frac{4D}{\alpha - 1/3}$, we have $\frac{4}{3}N + 4D \le \frac{k}{3} + 4D \le \lfloor \alpha k\rfloor$, so $P_{4N} \le Q_{k,\lfloor \alpha k\rfloor}$ and hence
+\[
+  \Rtilde_{\F}(Q_{k,\lfloor \alpha k\rfloor}) \;\ge\; \phi(P_{4N}) \;\ge\; 2^{4N r_* - o(N)} \;=\; 2^{r_*\,k - o(k)}.
+\]
+(At the endpoint $\alpha = \tfrac{1}{3}$ along $k = 12Dm$, $P_{4N} = Q_{k, k/3}$ directly; the balanced-tripartitioning endpoint exponent $r_*/h(1/3) \approx 1.04408843$ recovers our prior companion bound on $P_d$ in \texttt{balanced-tripartitioning-fermionic-asymptotic-rank}, while the present theorem extends it to the entire continuous cap-ratio phase $\alpha \in (\tfrac{1}{3}, \alpha_*)$ with exponential three-way separation $\Qtilde_{\F} \ll d_{k,\lfloor\alpha k\rfloor} \ll \Rtilde_{\F}$ and contrasts it with the upper phase $\alpha \in [\tfrac{1}{2}, 1]$.)
+
+\emph{Part (ii).} For $\alpha \ge \tfrac{1}{2}$, $\sum_{a=0}^{\lfloor\alpha k\rfloor}\binom{k}{a} \ge \tfrac{1}{2}\cdot 2^k$, while $Q_{k,\lfloor\alpha k\rfloor} \le |W_3\rangle^{\otimes k}$ implies $\Rtilde_{\F}(Q_{k,\lfloor\alpha k\rfloor}) \le 2^k$. Hence $1 \le \sigma(Q_{k,\lfloor\alpha k\rfloor}) \le \frac{k}{k-1} \to 1$.
+\end{proof}
+
+\begin{table}[h]
+\centering
+\caption{Summary of verified invariants for excitation-capped $W$-states $Q_{k,t}$ over every field $\F$.}
+\label{tab:summary}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Tensor & $d_{k,t}$ & $F_{(1/3,1/3,1/3)}$ & $\phi_{(3/4,3/4,3/4)}$ LB & $\Rtilde_{\F}$ UB & $\sigma$ LB & $\eta$ LB \\
+\midrule
+$Q_{3,2}$ (Bj\"orklund--Kaski) & $7$ & $3+2\sqrt{3} \approx 6.4641$ & $7.039283$ & $8$ & $1.002876$ & $1.045675$ \\
+$Q_{4,2}$ & $11$ & $10.821568$ & $12.182650$ & $16$ & $1.042586$ & $1.049746$ \\
+$Q_{5,2}$ & $15$ & $15$ (exact) & $16.993830$ & $32$ & $1.046085$ & $1.046085$ \\
+$Q_{k,\lfloor\alpha k\rfloor}$ ($\alpha\in(\tfrac{1}{3},\alpha_*)$) & $2^{h(\alpha)k+o(k)}$ & $\le 2^{0.918296k}$ & $2^{0.958782k-o(k)}$ & $2^k$ & $\frac{0.958782}{h(\alpha)}$ & $1.044088$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion and Open Problems}
+
+\begin{enumerate}
+  \item \textbf{Algorithmic consequence for $Q_3$:} Theorem~\ref{thm:Q3} shows that the specific $7\times 7\times 7$ tensor $Q_3$ of Bj\"orklund and Kaski~\cite{BK24} cannot achieve the ARC exponent $\sigma(Q_3) = 1$; any algorithm built directly from laser/asymptotic-rank decompositions of $Q_3$ over any field $\F$ must incur a factor at least $7.039283^{n/3} \approx 1.916503^n$ rather than $7^{n/3} \approx 1.912931^n$.
+  \item \textbf{Finite-$k$ vs.\ asymptotic phase boundary:} While Theorem~\ref{thm:phase}(ii) proves $\lim_{k\to\infty}\sigma(Q_{k,\lfloor\alpha k\rfloor}) = 1$ for all $\alpha \ge \tfrac{1}{2}$, Theorem~\ref{thm:Q3} shows that at finite $k=3$ even $\alpha = \tfrac{2}{3} > \tfrac{1}{2}$ violates ARC strictly ($\Rtilde_{\F}(Q_{3,2}) > 7$). Determining the exact critical threshold $\alpha_{\mathrm{crit}} = h^{-1}(\log_2 \Rtilde_{\F}(W_3))$ (which lies in $[\alpha_*, \tfrac{1}{2}] \subset [0.381052, 0.5]$, and equals $\tfrac{1}{2}$ if and only if $\Rtilde_{\F}(W_3) = 2$) remains a central open problem.
+  \item \textbf{Tightening $\phi(|W_3\rangle)$:} Proposition~\ref{prop:W3_bound} establishes $\phi(|W_3\rangle) \ge 1.943668$ at $P(\phi) = (\tfrac{3}{4},\tfrac{3}{4},\tfrac{3}{4})$. Whether $\phi(|W_3\rangle)$ approaches $2$ or stays strictly below $2$ for the equilateral Euclidean spectral point is an intriguing open question in the Euclidean geometry of $\Delta(\mathcal{T}_3)$.
+\end{enumerate}
+
+\begin{thebibliography}{99}
+
+\bibitem{AL26}
+J.~Alman and X.~Li,
+\emph{Asymptotic Rank and Set Partitioning},
+Proc.\ CCC~2026, \href{https://arxiv.org/abs/2605.21738}{arXiv:2605.21738}.
+
+\bibitem{BCHKP25}
+A.~Bj\"orklund, R.~Curticapean, T.~Husfeldt, P.~Kaski, and K.~Pratt,
+\emph{Fast Deterministic Chromatic Number under the Asymptotic Rank Conjecture},
+Proc.\ SODA~2025, \href{https://doi.org/10.1137/1.9781611978322.91}{doi:10.1137/1.9781611978322.91}.
+
+\bibitem{BK24}
+A.~Bj\"orklund and P.~Kaski,
+\emph{The Asymptotic Rank Conjecture and the Set Cover Conjecture Are Not Both True},
+Proc.\ STOC~2024, \href{https://doi.org/10.1145/3618260.3649656}{doi:10.1145/3618260.3649656} (arXiv:2310.11926).
+
+\bibitem{CMZ26}
+L.~Chen, J.~Mao, and J.~Zhang,
+\emph{Refuting the Set Cover Conjecture via Decision Sparsification},
+December~3, 2026, \href{https://arxiv.org/html/2612.05587v1}{arXiv:2612.05587v1}.
+
+\bibitem{CVZ23}
+M.~Christandl, P.~Vrana, and J.~Zuiddam,
+\emph{Universal Points in the Asymptotic Spectrum of Tensors},
+J.\ Amer.\ Math.\ Soc.\ \textbf{36} (2023), 31--79.
+
+\bibitem{OpenAI379}
+OpenAI Mathematics,
+\emph{Euclidean Geometry in the Asymptotic Spectrum of Tensors},
+Preprint, November~24, 2026,
+\url{https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}.
+
+\bibitem{Pra24}
+K.~Pratt,
+\emph{A Stronger Baranyai's Theorem and Applications to Matrix Multiplication and Set Cover},
+Proc.\ STOC~2024, \href{https://doi.org/10.1145/3618260.3649620}{doi:10.1145/3618260.3649620} (arXiv:2311.02774).
+
+\bibitem{Str87}
+V.~Strassen,
+\emph{Relative Bilinear Complexity and Matrix Multiplication},
+J.\ Reine Angew.\ Math.\ \textbf{375/376} (1987), 406--443.
+
+\bibitem{Str88}
+V.~Strassen,
+\emph{The Asymptotic Spectrum of Tensors},
+J.\ Reine Angew.\ Math.\ \textbf{384} (1988), 102--152.
+
+\bibitem{Str91}
+V.~Strassen,
+\emph{Degeneration and Complexity of Bilinear Maps: Some Asymptotic Spectra},
+J.\ Reine Angew.\ Math.\ \textbf{413} (1991), 127--180.
+
+\bibitem{VC15}
+P.~Vrana and M.~Christandl,
+\emph{Asymptotic Entanglement Transformation between $W$ and GHZ States},
+J.\ Math.\ Phys.\ \textbf{56} (2015), 022204, \href{https://arxiv.org/html/1310.3244v2}{arXiv:1310.3244v2}.
+
+\bibitem{Zho26}
+Y.~Zhou,
+\emph{On Euclidean Spectral Points in the Asymptotic Spectrum of Tensors},
+December~2026, \href{https://arxiv.org/html/2611.38525v3}{arXiv:2611.38525v3}.
+
+\end{thebibliography}
+
+\end{document}

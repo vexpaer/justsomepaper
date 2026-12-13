@@ -28,11 +28,15 @@ def restWordEquiv {n : ℕ} (j : Fin (n+1)) : BellRest j ≃ QWord n where
 theorem restTensor_reindex {n : ℕ} (j : Fin (n+1)) (a b c : BellRest j) :
     restTensor j a b c=eTensor (restWordEquiv j a) (restWordEquiv j b) (restWordEquiv j c) := by
   unfold restTensor eTensor
-  rw [← Finset.prod_subtype (Finset.univ.erase j) (p:=fun i : Fin (n+1) => i≠j) (by simp)]
   symm
-  apply Fintype.prod_equiv (finSuccAboveEquiv j)
-  intro i
-  rfl
+  refine Finset.prod_nbij (fun i => j.succAbove i) ?_ ?_ ?_ ?_
+  · intro i _; exact Finset.mem_erase.mpr ⟨j.succAbove_ne i, Finset.mem_univ _⟩
+  · intro i₁ _ i₂ _ h; exact j.succAbove_right_injective h
+  · intro k hk
+    have hne : k ≠ j := (Finset.mem_erase.mp hk).1
+    exact ⟨(finSuccAboveEquiv j).symm ⟨k, hne⟩, Finset.mem_univ _,
+      congrArg Subtype.val ((finSuccAboveEquiv j).apply_symm_apply ⟨k, hne⟩)⟩
+  · intro i _; rfl
 
 theorem restTri_reindex {n : ℕ} (j : Fin (n+1)) (x y z : BellRest j → ℂ) :
     restTri j x y z=determinantTri n
@@ -90,10 +94,14 @@ theorem siteCubic_eval {n : ℕ} (U : Matrix (Fin 3) (QWord n) ℂ)
       intro c _
       rfl
     _ = ∑ a : BellRest j,∑ b : BellRest j,∑ c : BellRest j,∑ r : Coord,∑ s : Coord,∑ t : Coord,F r s t a b c := by
-      change (∑ p : Coord × Coord × Coord,∑ q : BellRest j × BellRest j × BellRest j,
-        F p.1 p.2.1 p.2.2 q.1 q.2.1 q.2.2)=_
-      rw [Finset.sum_comm]
-      simp only [Fintype.sum_prod_type]
+      calc
+        _ = ∑ p : Coord × Coord × Coord, ∑ q : BellRest j × BellRest j × BellRest j,
+              F p.1 p.2.1 p.2.2 q.1 q.2.1 q.2.2 := by
+          simp only [Fintype.sum_prod_type]
+        _ = ∑ q : BellRest j × BellRest j × BellRest j, ∑ p : Coord × Coord × Coord,
+              F p.1 p.2.1 p.2.2 q.1 q.2.1 q.2.2 := Finset.sum_comm
+        _ = _ := by
+          simp only [Fintype.sum_prod_type]
     _ = _ := by
       apply Finset.sum_congr rfl
       intro a _
@@ -115,7 +123,7 @@ theorem siteCombination_quad {n : ℕ} (U : Matrix (Fin 3) (QWord n) ℂ)
     calQuadratic (actualSiteGram U j) V=(vecSq (siteCombination U j V):ℂ) := by
   rw [← vecSq_dot_complex]
   unfold calQuadratic actualSiteGram dotProduct siteCombination
-  simp only [Pi.star_apply,star_sum,star_mul,Finset.mul_sum,Finset.sum_mul]
+  simp only [Pi.star_apply,star_sum,star_mul]
   let F := fun (p q : Coord) (a : BellRest j) =>
     star (calVec V p)*star (siteMap U j p a)*siteMap U j q a*calVec V q
   calc
@@ -124,9 +132,11 @@ theorem siteCombination_quad {n : ℕ} (U : Matrix (Fin 3) (QWord n) ℂ)
       intro p _
       apply Finset.sum_congr rfl
       intro q _
+      simp only [Finset.mul_sum,Finset.sum_mul]
       apply Finset.sum_congr rfl
       intro a _
-      rfl
+      dsimp [F]
+      ring
     _ = ∑ a : BellRest j,∑ p : Coord,∑ q : Coord,F p q a := by
       calc
         _ = ∑ p : Coord,∑ a : BellRest j,∑ q : Coord,F p q a := by
@@ -137,15 +147,17 @@ theorem siteCombination_quad {n : ℕ} (U : Matrix (Fin 3) (QWord n) ℂ)
     _ = _ := by
       apply Finset.sum_congr rfl
       intro a _
+      rw [Finset.sum_mul]
       apply Finset.sum_congr rfl
       intro p _
+      rw [Finset.mul_sum]
       apply Finset.sum_congr rfl
       intro q _
       dsimp [F]
       ring
 
 theorem calQuadratic_one (V : U3) :
-    calQuadratic ((1:ℂ)/3 • (1:CoordMatrix)) V=1 := by
+    calQuadratic (((1:ℂ)/3) • (1:CoordMatrix)) V=1 := by
   have hU := u3_left_unitary V
   have hnorm (i : Fin 3) :
       (∑ a : Fin 3,star ((V:U3Matrix) i a)*(V:U3Matrix) i a)=1 := by
@@ -154,7 +166,7 @@ theorem calQuadratic_one (V : U3) :
     rw [Matrix.one_apply_eq] at h
     simpa only [mul_comm] using h
   unfold calQuadratic calVec
-  simp only [Matrix.smul_apply,smul_eq_mul,Matrix.one_apply,mul_ite,ite_mul,mul_one,mul_zero]
+  simp only [Matrix.smul_apply,smul_eq_mul,Matrix.one_apply,mul_ite,ite_mul,mul_one,mul_zero,zero_mul]
   simp only [Finset.sum_ite_eq',Finset.mem_univ,if_true,Fintype.sum_prod_type]
   have hrow (i : Fin 3) : (∑ a : Fin 3,star ((V:U3Matrix) i a)*((1:ℂ)/3)*(V:U3Matrix) i a)=1/3 := by
     calc
@@ -194,6 +206,7 @@ theorem actual_calibration_X (m : ℕ) (x y z : QWord (2*m+1) → ℂ)
     unfold centeredGram
     rw [hs,he]
     abel
+  dsimp only [G] at hG
   rw [← siteCombination_quad,hG,calQuadratic_add,calQuadratic_one]
   ring
 

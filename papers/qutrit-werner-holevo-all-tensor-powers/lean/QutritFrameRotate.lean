@@ -7,7 +7,7 @@ import Mathlib.LinearAlgebra.Matrix.Kronecker
 open scoped BigOperators Matrix Kronecker
 namespace QutritWernerHolevo
 set_option maxRecDepth 8192
-set_option maxHeartbeats 0
+set_option maxHeartbeats 2000000
 
 noncomputable def rotateHerm (O : R8Matrix) (i : Fin 8) : H3 :=
   ∑ a : Fin 8,(O a i:ℂ) • orthoHerm a

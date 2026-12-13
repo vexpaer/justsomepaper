@@ -11,7 +11,7 @@ set_option maxHeartbeats 0
 def gramBlock (H : CoordMatrix) (i j : Fin 3) : H3 :=
   fun a b => H (i,a) (j,b)
 
-def gramBlockCoeff (H : CoordMatrix) (k : Fin 8) : H3 :=
+noncomputable def gramBlockCoeff (H : CoordMatrix) (k : Fin 8) : H3 :=
   fun i j => Matrix.trace (orthoHerm k*(gramBlock H i j)ᵀ)
 
 theorem gramBlock_traceless (H : CoordMatrix) (h : firstMarginal H=0) (i j : Fin 3) :
@@ -51,7 +51,7 @@ theorem gramAdjCoeff_complex (H : CoordMatrix) (hH : Hᴴ=H) (i j : Fin 8) :
     (orthoHerm_hermitian i) (gramBlockCoeff_hermitian H hH j)
   change star z=z at h
   have hi := congrArg Complex.im h
-  simp [Complex.star_def] at hi
+  rw [Complex.star_def, Complex.conj_im] at hi
   change (z.re:ℂ)=z
   apply Complex.ext <;> simp <;> linarith
 
@@ -116,17 +116,17 @@ theorem gramAdj_trace_sq (H : CoordMatrix) (hH : Hᴴ=H)
   -- Expand only the two matrices, not the coefficients.
   rw [Matrix.sum_mul, Matrix.trace_sum, Complex.re_sum]
   simp_rw [Matrix.mul_sum, Matrix.trace_sum, Complex.re_sum]
-  simp only [Matrix.smul_mul,Matrix.mul_smul,
-    Matrix.trace_smul,smul_eq_mul,gramTensorBasis_pair,Complex.mul_re,
-    Complex.ofReal_re,Complex.ofReal_im,zero_mul,sub_zero,add_zero]
+  simp only [Matrix.smul_mul, Matrix.mul_smul, Matrix.trace_smul, smul_eq_mul,
+    gramTensorBasis_pair]
+  have hterm (p q : Fin 8 × Fin 8) :
+      ((c p.1 p.2 : ℂ) * ((c q.1 q.2 : ℂ) * (if p = q then (1 : ℂ) else 0))).re =
+        c p.1 p.2 * c q.1 q.2 * (if p = q then 1 else 0) := by
+    by_cases h : p = q <;> simp [h, mul_assoc]
+  simp_rw [hterm]
   have hsum (p : Fin 8 × Fin 8) :
-      (∑ q : Fin 8 × Fin 8, c p.1 p.2*c q.1 q.2*(if p=q then 1 else 0))=c p.1 p.2^2 := by
-    simp [mul_ite,pow_two]
-  simp only [Complex.ite_re,Complex.one_re,Complex.zero_re,Complex.ite_im,
-    Complex.one_im,Complex.zero_im, mul_zero,sub_zero,zero_add,add_zero]
-  change (∑ p : Fin 8 × Fin 8,∑ q : Fin 8 × Fin 8,
-    c p.1 p.2*(c q.1 q.2*(if p=q then 1 else 0)))=_
-  simp_rw [← mul_assoc,hsum,Fintype.sum_prod_type]
+      (∑ q : Fin 8 × Fin 8, c p.1 p.2 * c q.1 q.2 * (if p = q then 1 else 0)) = c p.1 p.2 ^ 2 := by
+    simp [mul_ite, pow_two]
+  simp_rw [hsum, Fintype.sum_prod_type]
 
 theorem calQuadratic_kronecker (A B V : H3) :
     calQuadratic (A ⊗ₖ Bᵀ) V=Matrix.trace (A*V*B*Vᴴ) := by
@@ -187,6 +187,6 @@ theorem gramAdj_quadratic (H : CoordMatrix) (hH : Hᴴ=H)
   intro j _
   rw [adjRep_apply,adjEntry_complex]
   unfold u3Conj
-  rw [Matrix.mul_assoc,Matrix.mul_assoc]
+  simp only [Matrix.mul_assoc]
 
 end QutritWernerHolevo

@@ -1,0 +1,130 @@
+name: Round 121 mC3 super edge-magic deficiency — Lean CI and release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/mc3-super-edge-magic-deficiency/**'
+      - '.github/workflows/mc3-super-edge-magic-deficiency-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/mc3-super-edge-magic-deficiency/**'
+      - '.github/workflows/mc3-super-edge-magic-deficiency-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Extract source and install audited files
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/round121"
+          unzip -q papers/mc3-super-edge-magic-deficiency/source/round121_original_submission.zip -d "$RUNNER_TEMP/round121"
+          echo "PROJECT_ROOT=$RUNNER_TEMP/round121/mC3_super_edge_magic" >> "$GITHUB_ENV"
+          cp papers/mc3-super-edge-magic-deficiency/paper/mC3_super_edge_magic.tex "$RUNNER_TEMP/round121/mC3_super_edge_magic/mC3_super_edge_magic.tex"
+          cp papers/mc3-super-edge-magic-deficiency/verification/verify_mC3_super_edge_magic.py "$RUNNER_TEMP/round121/mC3_super_edge_magic/verify_mC3_super_edge_magic.py"
+          cp papers/mc3-super-edge-magic-deficiency/lean/AxiomAudit.lean "$RUNNER_TEMP/round121/mC3_super_edge_magic/AxiomAudit.lean"
+      - name: Reject placeholders and custom axioms
+        run: |
+          set -euo pipefail
+          if grep -R -nE '(^|[^[:alnum:]_])(sorry|admit|axiom|native_decide)([^[:alnum:]_]|$)' "$PROJECT_ROOT" --include='*.lean'; then
+            echo "Forbidden proof placeholder or custom axiom found."
+            exit 1
+          fi
+      - name: Build Lean project
+        working-directory: ${{ runner.temp }}/round121/mC3_super_edge_magic
+        run: |
+          set -euo pipefail
+          lean --version
+          lake clean
+          lake build
+      - name: Audit theorem axiom dependencies
+        working-directory: ${{ runner.temp }}/round121/mC3_super_edge_magic
+        run: |
+          set -euo pipefail
+          lake env lean AxiomAudit.lean 2>&1 | tee "$RUNNER_TEMP/round121/axiom-audit.txt"
+          python3 - "$RUNNER_TEMP/round121/axiom-audit.txt" <<'PY'
+          import pathlib, sys
+          log = pathlib.Path(sys.argv[1]).read_text()
+          expected = ["even_mC3_no_SEMT", "muSInfinite_even_mC3", "refutation_4r_C3",
+                      "muSZero_odd_mC3", "mC3_complete_characterization", "mC3_muSZero_iff_odd",
+                      "muSInfinite_mod4_eq_2", "even_edges_not_muSZero",
+                      "witness_4C4_K1_muSOne", "witness_4C5_K1_muSOne"]
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          rows = [line for line in log.splitlines() if "depends on axioms:" in line or "does not depend on any axioms" in line]
+          assert len(rows) >= len(expected), f"Expected {len(expected)} axiom reports, got {len(rows)}"
+          for name in expected:
+              assert any(name in line for line in log.splitlines()), f"Missing target {name}"
+          for line in rows:
+              if "does not depend on any axioms" in line:
+                  continue
+              raw = line.split("depends on axioms:", 1)[1].strip()
+              assert raw.startswith("[") and raw.endswith("]"), line
+              actual = {x.strip() for x in raw[1:-1].split(",") if x.strip()}
+              assert actual <= allowed, f"Unexpected axioms {actual - allowed}"
+          print("All main theorem axiom audits passed.")
+          PY
+      - name: Run independent Python verifier
+        run: python3 papers/mc3-super-edge-magic-deficiency/verification/verify_mC3_super_edge_magic.py
+      - name: Compile revised manuscript
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: mC3_super_edge_magic.tex
+          working_directory: papers/mc3-super-edge-magic-deficiency/paper
+          args: -pdf -file-line-error -halt-on-error -interaction=nonstopmode
+      - name: Upload revised PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: mc3-super-edge-magic-pdf
+          path: papers/mc3-super-edge-magic-deficiency/paper/mC3_super_edge_magic.pdf
+          if-no-files-found: error
+  release:
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download revised PDF
+        uses: actions/download-artifact@v4
+        with:
+          name: mc3-super-edge-magic-pdf
+          path: dist/pdf
+      - name: Assemble source archive
+        run: |
+          set -euo pipefail
+          mkdir -p dist/round121-mC3-source
+          unzip -q papers/mc3-super-edge-magic-deficiency/source/round121_original_submission.zip -d "$RUNNER_TEMP/round121-release"
+          cp -a "$RUNNER_TEMP/round121-release/mC3_super_edge_magic/." dist/round121-mC3-source/
+          cp papers/mc3-super-edge-magic-deficiency/paper/mC3_super_edge_magic.tex dist/round121-mC3-source/mC3_super_edge_magic.tex
+          cp papers/mc3-super-edge-magic-deficiency/verification/verify_mC3_super_edge_magic.py dist/round121-mC3-source/verify_mC3_super_edge_magic.py
+          cp papers/mc3-super-edge-magic-deficiency/lean/AxiomAudit.lean dist/round121-mC3-source/AxiomAudit.lean
+          cp papers/mc3-super-edge-magic-deficiency/README.md dist/round121-mC3-source/README.md
+          cp dist/pdf/mC3_super_edge_magic.pdf dist/round121-mC3-source/mC3_super_edge_magic.pdf
+          (cd dist && zip -qr round121-mC3-super-edge-magic-source.zip round121-mC3-source)
+      - name: Publish release after successful verification
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="mc3-super-edge-magic-deficiency-v1.0.0"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag already exists; leaving it unchanged."
+          else
+            gh release create "$tag" --target "$GITHUB_SHA" \
+              --title "Super edge-magic deficiency of multiple triangles — v1.0.0" \
+              --notes-file papers/mc3-super-edge-magic-deficiency/README.md \
+              dist/pdf/mC3_super_edge_magic.pdf \
+              papers/mc3-super-edge-magic-deficiency/paper/mC3_super_edge_magic.tex \
+              papers/mc3-super-edge-magic-deficiency/source/round121_original_submission.zip \
+              papers/mc3-super-edge-magic-deficiency/verification/verify_mC3_super_edge_magic.py \
+              dist/round121-mC3-super-edge-magic-source.zip
+          fi

@@ -45,7 +45,6 @@ def aU (g : AOrbitIndex) (i : Fin 3) : Int :=
 def aV (g : AOrbitIndex) (a : Fin 3) : Int :=
   aSign g.2.2 a * aBaseV g.1 ((a.val + 3 - g.2.1.val) % 3)
 
-set_option trace.profiler true in
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
 theorem aOrbitExpanded :

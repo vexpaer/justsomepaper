@@ -421,7 +421,6 @@ def threeCopyH20 (i j : Fin 3) (a b : Fin 64) : Int :=
 def threeCopyGram : Matrix (Fin 3 × Fin 64) (Fin 3 × Fin 64) ℝ :=
   fun r c => (threeCopyH20 r.1 c.1 r.2 c.2 : ℝ) / 20
 
-set_option trace.profiler true in
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem threeCopyH20_partialTrace :

@@ -91,7 +91,6 @@ def bV (g : BOrbitIndex) (a : Fin 9) : Int :=
 -- Split the finite computation by the two parameter indices; this keeps
 -- the individual kernel certificates substantially smaller than a single
 -- decision over all 729 entries.
-set_option trace.profiler true in
 set_option maxHeartbeats 12000000 in
 set_option maxRecDepth 100000 in
 theorem bOrbitExpanded (i j : Fin 3) :

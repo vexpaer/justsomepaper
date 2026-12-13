@@ -57,7 +57,6 @@ def diagonalWeight20 (a : Fin 64) : Int :=
 def sectorZero20 (i j : Fin 3) (a b : Fin 64) : Int :=
   if i = j ∧ a = b then diagonalWeight20 a else 0
 
-set_option trace.profiler true in
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 12000000 in
 /-- Entrywise sector assembly checked over integers, before taking square

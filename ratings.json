@@ -8300,6 +8300,21 @@
       },
       "basis": "Existing README index label, reconciled without new scoring.",
       "assessment_date": "2026-12-13"
+    },
+    "papers/odd-order-asymptotic-rank-cat0-spn-barrier": {
+      "grade": null,
+      "assessment": "pending",
+      "total": null,
+      "scores": {
+        "difficulty": null,
+        "originality": null,
+        "importance": null,
+        "reach": null,
+        "history_attention": null,
+        "method_innovation": null
+      },
+      "basis": "Newly added Round 10 Euclidean tensor geometry paper; awaiting independent O.W.L. assessment per RATING_POLICY.md.",
+      "assessment_date": "2026-12-13"
     }
   }
 }

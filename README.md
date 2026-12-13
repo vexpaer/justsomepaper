@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**247 research paper directories · 50 independent formalizations · 297 indexed projects**
+**248 research paper directories · 50 independent formalizations · 298 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -16,7 +16,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 | 🐇 **P** | 45–64 | **Poor** — Incremental progress or partial bound | 158 |
 | 🐕 **D** | 25–44 | **Dreadful** — Minor note or narrow observation | 55 |
 | 🧌 **T** | 0–24 | **Troll** — Routine exercise or elementary note | 11 |
-| 🥚 Pending | — | **Pending** — Awaiting O.W.L. assessment | 19 |
+| 🥚 Pending | — | **Pending** — Awaiting O.W.L. assessment | 20 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional; points are open-ended, with no total or component ceiling. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json) · [2026-12-12 independent O reassessment](docs/owl-rerating-2026-12-12.md) · [2026-12-13 follow-up](docs/owl-rerating-2026-12-13.md)
 
@@ -281,10 +281,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 
 </details>
 
-### Quantum information and mathematical physics (32)
+### Quantum information and mathematical physics (33)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [Exact evaluation of the CAT(0)–SPN geometric-median relaxation, sharp odd-order asymptotic rank bounds, and a geodesic-hull barrier for Problem 8.3](papers/odd-order-asymptotic-rank-cat0-spn-barrier/) | 🟡 Provisional first exact evaluation of the grouped CAT(0)–SPN geometric-median relaxation for Zhou Problem 8.3 (`arXiv:2611.38525v3`) and Alman–Li CCC 2026 Problem 41: exact symmetrization $M_m(a,b,c)\le M_m(\frac{a+b}{2},\frac{a+b}{2},c)$, sharp unconditional odd-order bound $\sigma_{2m+1}(\mathbb{F})\le M_m^* < m + \frac{3\cdot 2^{2/3}}{16}m^{-1/3}$ ($\forall m\ge 2$; strictly improving Liu's $m+3/7$, e.g. $M_2^*\approx 2.22938$) with exact series $M_m^* = m + \frac{3\cdot 2^{2/3}}{16}m^{-1/3} - \frac{1}{32}m^{-1} + O(m^{-5/3})$, universal $(2m+1)$-partite quantum SLOCC GHZ-entanglement cost $E_{\mathrm{GHZ}}^\infty(|\psi\rangle)\le M_m^*\log_2 d$, and constructive geodesic-hull SPN barrier $\sigma_{2m+1}^{(3),\mathrm{CAT}}(\mathbb{F})=M_m^*$ and $\sigma_{2m+1}^{\mathrm{CAT,SPN\text{-}hull}}\ge M_m^*$. | — | 未形式化 (not Lean-formalized; no CI badge); `pdflatex` 11 pp. 0 errors + SymPy/50-digit `mpmath`/elliptope/SPN verifier [`verify_odd_order_cat0_barrier.py`](papers/odd-order-asymptotic-rank-cat0-spn-barrier/verify_odd_order_cat0_barrier.py) (6/6 PASS) | 🥚 Pending |
 | [Composite-dimension qudit exact stabilizer rank lower bounds](papers/composite-qudit-exact-stabilizer-rank/) | 🟡 Provisional first exponential exact stabilizer rank lower bounds in arbitrary composite dimensions $d \ge 2$ via Wong–Jiang (`arXiv:2507.09416`) + OpenAI planar Euclidean spectral points ($\chi_d(\lvert\Psi_8^{(d)}\rangle^{\otimes n}) \ge d^{\Delta(d,8)n}$ with $\Delta(d,8)\ge 0.1401\to 1/3$, and $\chi_d(\lvert\Phi_{U_0^{(d)}}\rangle^{\otimes n}) \ge d^{\frac{\Delta(d,8)}{8d}n}$ for all $d \ge 2$); Clifford-transitivity-free Pauli-coset lifting ($2\le d\le 11$, sharp $d=12$ threshold); and unconditional arbitrary-product bounds for qutrits ($d=3$: $\ge 3^{0.03841n}$), ququarts ($d=4$: $\ge 2^{0.06562n}$ via $e^{i\pi/4}$-twist reduction), and $6$-dits ($d=6$: $\ge 3^{0.03841n}$ via CRT reduction + unified spectral point). | — | 未形式化 (not Lean-formalized; no CI badge); `pdflatex` 11 pp. 0 errors + 50-digit `mpmath`/statevector Python verifier (`4/4` PASS) | 🥚 Pending |
 | [Balanced tripartitioning and fermionic Slater tensors: asymptotic rank](papers/balanced-tripartitioning-fermionic-asymptotic-rank/) | Direct super-flattening bounds for every fixed size, signed and unsigned. A joint cyclic laser step increases the sequence exponent lower bound to 1.04408843 using OpenAI's reported matrix multiplication exponent; fixed size 2 exceeds 1.05204. No general permanent circuit lower bound. | — | 未形式化; exact rational and finite profile checks | 🐈 **E** |
 | [Non-monotonicity and sharp operational boundaries of Hilbert–Schmidt entanglement under LOCC](papers/hilbert-schmidt-entanglement-locc-monotonicity/) | 🟡 Provisional first complete resolution of the 27-year-old Witte–Trucks (1999) / Ozawa (2000) / Guo (`arXiv:2512.21992`) / Pandya (`arXiv:2308.06245v3`) LOCC-monotonicity problem for $D_{\mathrm{HS}}$ and $E_{\mathrm{HS}}=D_{\mathrm{HS}}^2$: unbounded weak deterministic failure on $\mathbb{C}^{2d}\otimes\mathbb{C}^2$ (exact $\sqrt{d}$ and $d$), minimal-dimension $\mathbb{C}^3\otimes\mathbb{C}^2$ deterministic & selective projective failure (exact $4/\sqrt{15}$ and $16/15$ via decomposable KKT witnesses), unbounded two-qubit $\mathbb{C}^2\otimes\mathbb{C}^2$ selective failure of $E_{\mathrm{HS}}$ ($\gtrsim 1/(12p)\to\infty$), plus positive monotonicity under all unital separable channels and strong selective-LOCC monotonicity on all pure states of Schmidt rank $\le 2$ | — | 未形式化 (not Lean-formalized; no CI badge); complete analytic proof (`paper.tex`, `pdflatex` 0 errors) + independent SymPy/Dykstra verification (`verify_all.py`, 4/4 suites PASS) | 🐈 **E** |

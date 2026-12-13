@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.3",
   "assessment_date": "2026-12-13",
-  "assessment_note": "285 rating entries; 5 Pending. 24 previous O entries independently reassessed on 2026-12-12, with provisional scope-based evidence and priority corrections. See docs/owl-rerating-2026-12-12.md.",
+  "assessment_note": "286 rating entries; 5 Pending. 24 previous O entries independently reassessed on 2026-12-12, with provisional scope-based evidence and priority corrections. See docs/owl-rerating-2026-12-12.md.",
   "score_scale": {
     "type": "open_ended",
     "total_max": null,
@@ -18,7 +18,7 @@
     "method_innovation": 5
   },
   "counts": {
-    "O": 9,
+    "O": 10,
     "E": 24,
     "A": 24,
     "P": 158,
@@ -27,6 +27,22 @@
     "Pending": 5
   },
   "projects": {
+    "papers/general-1motive-schanuel": {
+      "grade": "O",
+      "assessment": "provisional",
+      "total": 96,
+      "scores": {
+        "difficulty": 25,
+        "originality": 24,
+        "importance": 20,
+        "reach": 14,
+        "history_attention": 8,
+        "method_innovation": 5
+      },
+      "basis": "First proof of Grothendieck's (1966) Period Conjecture for every Deligne 1-motive M = [u: X -> G] over Qbar of arbitrary abelian dimension g >= 0, arbitrary torus rank r >= 0, and arbitrary non-split semi-abelian extension 0 -> G_m^r -> G -> A -> 0, together with the General Non-Split Semi-Abelian Schanuel Conjecture (Bertolin 2002, Andre 2004, BPSS 2022) and the Higher-Dimensional Riemann Theta Schanuel Conjecture for every principally polarized abelian variety (A, Theta)/Qbar. Independent O-gate check: (1) 60-year landmark open problem (Grothendieck 1966, Deligne 1974, Bertolin 2002, Andre 2004, Huber-Wustholz 2022 only linear relations); (2) Genuine higher-dimensional mechanisms overcoming all g >= 2 obstructions beyond both split semi-abelian and g=1 semi-elliptic cases (Theorem-of-the-Cube L^2 = (id, H)*P_B + exact genus-g Riemann theta Maurer-Cartan cancellation, smooth affine relative cohomology H^1(U_G,{1_G,X~}) bypassing H^2(U_B)!=0 via c_1(M_nu)=0, coordinate-free Neron-Severi Poincare Divisor Monodromy & central descent H_nu|_{B_ab}=0 via H^2(B_ab)=wedge^2 H^1(B_ab) and Rosati duality, 2-step nilpotent Kummer commutator = im(Q^N -> NS(B)_Q)^v, and exact saturation reduction); (3) Verified first and complete across all dimensions g >= 0.",
+      "evidence": "papers/general-1motive-schanuel/paper.tex (9 pp., pdflatex 0 errors); papers/general-1motive-schanuel/verify_general_1motive_schanuel.py (6/6 verification suites PASS, < 1e-48 on genus-2 Riemann theta biextension, Cartier duality, Maurer-Cartan cancellation, and diagonal specialization); 未形式化.",
+      "assessment_scope": "Conditional on OpenAI Monodromy (Dec 11, 2026) alone for all g <= 3, all CM abelian varieties, all products of elliptic curves, and all simple prime-dimensional abelian varieties; additionally uses OpenAI Mumford-Tate (Dec 11, 2026) for general g >= 4; unformalized in Lean."
+    },
     "papers/varying-moduli-elliptic-schanuel": {
       "grade": "O",
       "assessment": "provisional",

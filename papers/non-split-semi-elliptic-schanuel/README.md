@@ -1,7 +1,7 @@
 # The Non-Split Semi-Elliptic and Weierstrass $\sigma$ Schanuel Conjectures via Arithmetic Tensor Geometry
 
 **Status:** Complete LaTeX manuscript (10 pages, compiles cleanly with `pdflatex`) · **未形式化** (no Lean formalization; no CI badge claimed) · **6/6 SymPy/mpmath verification suites PASS** (`< 1e-30` numerical precision)  
-**O.W.L. Rating (Provisional):** 🐦‍🔥 **O** (95 / 100)
+**O.W.L. Rating:** 🥚 Pending (O suspended pending audit) — see [RATING.md](RATING.md).
 
 ## Main Results
 

@@ -2,7 +2,7 @@
 
 - **Directory**: `papers/general-1motive-schanuel/`
 - **Author**: Ximing Wang (December 13, 2026)
-- **Status**: Draft (`main`) · **O.W.L.**: 🐦‍🔥 **O** (provisional `96`)
+- **Status**: Draft (`main`) · **O.W.L. Rating:** 🥚 Pending (O suspended pending audit) — see [RATING.md](RATING.md).
 - **Lean / Verification**: **未形式化** (Unformalized in Lean; 6-suite symbolic + 50-digit genus-2 Riemann theta Python verification `6/6 PASS`, precision `< 1e-48`; 9 pp. LaTeX compiled with 0 errors)
 
 ## Main Results

@@ -4,7 +4,7 @@
 - **Date**: 2026-12-13
 - **Status**: Complete analytic proof (`paper.tex`, `pdflatex` 9 pages, 0 errors) + independent 50-digit & exact combinatorial verification (`verify_bounds.py`, 5/5 checks PASS)
 - **Lean 4 formalization**: **未形式化** (Unformalized; no Lean CI badge)
-- **Provisional O.W.L. Rating**: 🐦‍🔥 **O** (provisional 92 pts; independent O-gate review recorded in `ratings.json`)
+**O.W.L. Rating:** 🥚 Pending (O suspended pending audit) — see [RATING.md](RATING.md).
 
 ## Main Results
 

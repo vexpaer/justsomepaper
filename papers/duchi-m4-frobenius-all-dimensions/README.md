@@ -2,7 +2,7 @@
 
 **Author:** Ximing Wang  
 **Status:** Provisional original research preprint (`paper.tex`, `pdflatex` 0 errors); **未形式化 (not formalized in Lean 4; no CI badge)**.  
-**O.W.L. Rating (v1.3, provisional):** 🐦‍🔥 **O** (92) — see [RATING.md](RATING.md) and [PRIORITY.md](PRIORITY.md).
+**O.W.L. Rating:** 🐈 **E** (provisional 85) — see [RATING.md](RATING.md).
 
 ## Main Results
 

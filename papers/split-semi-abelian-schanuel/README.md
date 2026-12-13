@@ -2,7 +2,7 @@
 
 **Author:** Ximing Wang  
 **Status:** Provisional original manuscript (2026-12-13); **未形式化 (Not Lean-formalized; no CI badge)**  
-**O.W.L. Rating:** 🐦‍🔥 **O** (provisional, 94 pts; see [`ratings.json`](../../ratings.json) and [`PRIORITY.md`](PRIORITY.md))
+**O.W.L. Rating:** 🥚 Pending (O suspended pending audit) — see [RATING.md](RATING.md).
 
 ## Main Results
 

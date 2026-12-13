@@ -24,9 +24,34 @@
     "P": 158,
     "D": 55,
     "T": 11,
-    "Pending": 22
+    "Pending": 23
   },
   "projects": {
+    "papers/tensor-network-euclidean-spectral-barriers": {
+      "grade": null,
+      "assessment": "pending",
+      "total": null,
+      "scores": {
+        "difficulty": null,
+        "originality": null,
+        "importance": null,
+        "reach": null,
+        "history_attention": null,
+        "method_innovation": null
+      },
+      "basis": "Provisional first Euclidean spectrahedral obstructions for tensor network conversions (Christandl et al. Quantum 2024 arXiv:2307.07394v3): exact closed-surface cut blindness e(A,B)=f(A,B), Four-Color Defect Law r >= D^(9(1-delta)/(8-6delta)) >= D^(15/14), and exhaustive 4-chromatic icosahedron I_12 witness r >= D^(81/74) (crediting hypergraph-slocc-irreversibility-cat0 for random-3-coloring 26/27 shadow-hypergraph averaging); frustrated-lattice exact forward anisotropic rate (b+c)^(-1), sharp spectrahedral phase transition at c*=ab/(a+b), and finite-copy + asymptotic dominance of r >= D^(9/4) over Theorem 11 Koszul flattenings (D>=5 kagome, D>=3 triangular); RVB spin-liquid degeneration |lambda> |> |A_3> ruling out |GHZ_3(3)>_G >=~ |lambda>_G (r>=4, irreversibility >= 1 + 1/(12 log2 3)); and general Max3Cut/MaxCut > 4/3 transition plus Crofton mean-width blindness. Depends explicitly on OpenAI Preprint 379 and Zhou (arXiv:2611.38525v3). Entered as Pending awaiting independent O-gate proof, scope, and priority audit under RATING_POLICY.md v1.3.",
+      "evidence": [
+        "papers/tensor-network-euclidean-spectral-barriers/paper.tex",
+        "papers/tensor-network-euclidean-spectral-barriers/verify_round14.py",
+        "papers/tensor-network-euclidean-spectral-barriers/README.md"
+      ],
+      "assessment_scope": "Unformalized (未形式化); awaiting independent O-gate scope, proof, and priority audit.",
+      "gate_checks": {
+        "A": null,
+        "E": null,
+        "O": null
+      }
+    },
     "papers/cohn-umans-sdpp-stpp-euclidean-spectral-barriers": {
       "grade": null,
       "assessment": "pending",

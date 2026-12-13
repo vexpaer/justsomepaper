@@ -1,0 +1,410 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Rtilde}{\widetilde{R}}
+\newcommand{\Qtilde}{\widetilde{Q}}
+\newcommand{\EPR}{\mathrm{EPR}}
+\newcommand{\GHZ}{\mathrm{GHZ}}
+\newcommand{\SLOCC}{\mathrm{SLOCC}}
+\newcommand{\MaxCut}{\operatorname{MaxCut}}
+\newcommand{\MaxThreeCut}{\operatorname{Max3Cut}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\diag}{\operatorname{diag}}
+
+\title{\textbf{Euclidean Spectral Barriers in the Resource Theory of Tensor Networks}}
+\author{vexpaer / justsomepaper Research Program}
+\date{December 13, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish new asymptotic, border, and finite-copy conversion obstructions in the resource theory of tensor networks introduced by Christandl, Lucia, Vrana, and Werner (\emph{SciPost Phys.}\ 9, 042, 2020) and Christandl, Lysikov, Steffan, Werner, and Witteveen (\emph{Quantum} 8, 1560, 2024, \texttt{arXiv:2307.07394v3}), by importing the Euclidean tensor-network spectrahedron $\mathcal{P}_{3,\F}$ and closed-form rectangular matrix-multiplication lower bound $\Psi(a,b,c)$ of the Euclidean geometry program for the asymptotic spectrum of tensors (OpenAI Preprint 379, Nov.~24, 2026) together with the universal lower bound $\Rtilde_{\F}(|A_3\rangle) \ge 3\cdot 2^{1/12}$ (Zhou, \texttt{arXiv:2611.38525v3}, Dec.~2026).
+
+Our results comprise four main theorems and an integral-geometry no-go proposition:
+\begin{enumerate}
+  \item \textbf{Closed-Surface Topological Blindness and the Four-Color Defect Law (Theorem~\ref{thm:surface-defect}).} On every closed surface triangulation $T=(V,E,F)$ ($2|E|=3|F|$), every bipartition $A\sqcup B$ satisfies the exact topological identity $e(A,B) \equiv f(A,B)$, so all $2^{|V|-1}-1$ entanglement cuts and all Strassen quantum functionals $F_\theta$ ($\theta\in\Delta_{|V|-1}$) yield only the trivial bound $r \ge D$ for $|\GHZ_r(3)\rangle_F \gtrsim |\EPR_D\rangle_E$. While random $3$-coloring averaging (crediting our companion shadow-hypergraph $26/27$ bound) yields $r \ge D^{27/26}$ on arbitrary-genus triangulations, for every $4$-colorable closed surface triangulation---in particular, every planar triangulation by the Four-Color Theorem---merging the lightest pair of color classes produces defect edge fraction $\delta \le 1/6$ and the exact defect law
+  \[
+    \frac{\log_2 r}{\log_2 D} \;\ge\; \frac{9(1-\delta)}{8-6\delta} \;=\; 1 + \frac{1-3\delta}{8-6\delta} \;\ge\; \frac{15}{14}.
+  \]
+  On the non-foldable $4$-chromatic icosahedron $I_{12}$ ($\chi(I_{12})=4$), exhaustive verification over all $2047$ cuts and all $3^{11}$ tripartitions gives $\MaxCut(I_{12})=20$, $\MaxThreeCut(I_{12})=27$, $\delta=1/10$, $\log_D\Rtilde_{\F}(|\EPR_D\rangle_{I_{12}})\ge 81/4$, and $r \ge D^{81/74}$.
+  \item \textbf{Frustrated 2D Lattices, Anisotropic Phase Transition, and Dominance over Koszul Flattenings (Theorem~\ref{thm:frustrated}).} On any $3$-colorable edge-disjoint triangle hypergraph $G$ (including the kagome lattice), for anisotropic bond dimensions $(D^a, D^b, D^c)$ with $a \ge b \ge c > 0$, we establish the exact forward asymptotic rate $\omega(|\EPR_{\mathbf{D}}\rangle_{\triangle,G}, |\GHZ_D(3)\rangle_G) = (b+c)^{-1}$ and the reverse Euclidean spectrahedral lower bound $\omega(|\GHZ_D(3)\rangle_G, |\EPR_{\mathbf{D}}\rangle_{\triangle,G}) = \omega(\F;a,b,c) \ge \Psi(a,b,c)$, revealing a sharp second-order phase transition in the spectrahedral barrier at $c^* = ab/(a+b)$ ($t^*=1/2$ for $(1,1,t)$) and round-trip irreversibility $\eta_{\mathrm{TN}} \ge \Psi(a,b,c)/(b+c)$ ($\ge 9/8$ isotropic). In the isotropic case, $r \ge D^{9/4}$ (valid simultaneously for finite-copy, border, and asymptotic conversions) strictly dominates the Koszul flattening bounds of Christandl et al.\ (\emph{Quantum} 2024, Theorem~11) for every $D \ge 5$ on the kagome lattice and every $D \ge 3$ on the triangular lattice at the integer-ceiling level, and for all $D \ge 2$ asymptotically.
+  \item \textbf{Resonating Valence Bond (RVB) Spin-Liquid Obstruction (Theorem~\ref{thm:rvb}).} The frustrated-lattice RVB tensor $|\lambda\rangle = \sum_{i,j,k=0}^2 \epsilon_{ijk}|ijk\rangle + |222\rangle$ admits the exact diagonal border degeneration $|\lambda\rangle \trianglerighteq |A_3\rangle$. Consequently, $3 = \Qtilde_{\F}(|\lambda\rangle) = F_\theta(|\lambda\rangle) < 3\cdot 2^{1/12} \le \Rtilde_{\F}(|\lambda\rangle) \le 5$, ruling out $|\GHZ_3(3)\rangle_G \gtrsim |\lambda\rangle_G$ on kagome and triangular lattices even asymptotically (forcing $r \ge 4$) and establishing strict asymptotic irreversibility $\eta(|\lambda\rangle) \ge 1 + \frac{1}{12\log_2 3} \approx 1.052577$.
+  \item \textbf{General $\MaxThreeCut/\MaxCut > 4/3$ Phase Transition and Crofton Blindness (Theorem~\ref{thm:max3cut} and Proposition~\ref{prop:crofton}).} For any finite graph $G$, $\log_D\Rtilde_{\F}(|\EPR_D\rangle_G) \ge \frac{3}{4}\MaxThreeCut(G)$, strictly beating $\MaxCut(G)$ and all quantum functionals whenever $\MaxThreeCut(G)/\MaxCut(G) > 4/3$. Conversely, by Crofton's integral-geometry formula, linear $k$-site Euclidean mean-width prices alone can never surpass the best bipartition cut on pure $\GHZ/\EPR$ hypergraphs, proving that nonlinear spectrahedral tripartitions are essential.
+\end{enumerate}
+\emph{Verification status:} All symbolic identities, exact rational inequalities, exhaustive icosahedral cut/tripartition audits, and 55-digit arbitrary-precision evaluations are independently verified by \texttt{verify\_round14.py} (5/5 test suites passed). Lean~4 formalization status: \textbf{unformalized} (no Lean artifacts or CI badges).
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction and Historical Context}
+
+The resource theory of tensor networks, formalized by Christandl, Lucia, Vrana, and Werner~\cite{CLVW20} and expanded into a general framework for multipartite entanglement structures by Christandl, Lysikov, Steffan, Werner, and Witteveen~\cite{CLSWW24}, studies when one tensor network state---such as a projected entangled pair state (PEPS) $|\EPR_D\rangle_G$ or projected entangled simplex state (PESS) $|\GHZ_r(3)\rangle_F$---can be converted into another under stochastic local operations and classical communication ($\SLOCC$), border degeneration ($\trianglerighteq$), or asymptotic $\SLOCC$ ($\gtrsim$). Two central problems left open in~\cite{CLSWW24} (Sections~5.2--5.4) are:
+\begin{itemize}
+  \item \textbf{Problem A (Breaking the Cut and Quantum-Functional Barrier on Non-Foldable Networks).} On bipartite lattices, bipartition entanglement cuts and Strassen's quantum functionals $F_\theta$~\cite{CVZ23} often match the true conversion threshold. On frustrated and non-bipartite geometries (kagome, triangular, and non-foldable planar triangulations), entanglement cuts and $F_\theta$ saturate at weak lower bounds. In~\cite{CLSWW24} (Theorem~11), Koszul flattenings yield finite-copy bounds $\sqrt{2D^4-D^2}$ (kagome) and $(2D^{12}-D^6)^{1/6}$ (triangular) that grow only as $O(D^2)$ and do not survive asymptotic amortization.
+  \item \textbf{Problem B (Asymptotic Irreversibility of Spin-Liquid and Frustrated Tensor Networks).} Whether the resonating valence bond (RVB) spin-liquid PESS tensor $|\lambda\rangle$ on frustrated lattices can be asymptotically prepared from $|\GHZ_3(3)\rangle$ (matching its subrank $\Qtilde_{\F}(|\lambda\rangle)=3$ and all quantum functionals $F_\theta(|\lambda\rangle)=3$), and how anisotropic bond dimensions $(D^a,D^b,D^c)$ behave under two-way PEPS--PESS conversion, remained open.
+\end{itemize}
+
+In November 2026, the Euclidean geometry program for the asymptotic spectrum of tensors~\cite{OpenAI379} revealed that the asymptotic spectrum $\Delta(\mathcal{T}_3)$ of $3$-tensors contains a family of spectral points parametrized by the $3$-site Euclidean spectrahedron $\mathcal{E}_3 \subset \mathcal{P}_{3,\F}$, yielding a closed-form lower bound $\Psi(a,b,c)$ for the rectangular matrix-multiplication exponent $\omega(\F;a,b,c)$ (Lean-verified in~\cite{OpenAI379Lean}). Shortly thereafter, Zhou~\cite{Zhou26} proved the unconditional lower bound $\Rtilde_{\F}(|A_3\rangle) \ge 3\cdot 2^{1/12}$ for the $3\times 3\times 3$ antisymmetric tensor $|A_3\rangle$.
+
+\paragraph{Relation to Companion Work.}
+In our companion paper~\cite{Round11}, we introduced random $3$-coloring averaging for $3$-uniform hypergraph $\GHZ$ networks against their multi-edge shadow graphs ($|E(H^{\mathrm{sh}})|=3|F|$), obtaining the universal $26/27$ shadow-hypergraph bound. The present paper explicitly credits~\cite{Round11} for that random-$3$-coloring shadow-hypergraph averaging step, and establishes four new results in the resource theory of tensor networks: (i) the exact closed-surface cut blindness identity $e(A,B)\equiv f(A,B)$, the Four-Color Defect Law $r \ge D^{9(1-\delta)/(8-6\delta)} \ge D^{15/14}$, and the exhaustive non-foldable icosahedron witness $r \ge D^{81/74}$; (ii) two-way anisotropic conversion rates, the sharp spectrahedral phase transition at $c^* = ab/(a+b)$, and finite-copy plus asymptotic dominance over~\cite{CLSWW24} Theorem~11 Koszul flattenings; (iii) the RVB spin-liquid degeneration $|\lambda\rangle \trianglerighteq |A_3\rangle$ forcing $r\ge 4$ and asymptotic irreversibility $\ge 1+\frac{1}{12\log_2 3}$; and (iv) the general $\MaxThreeCut(G)/\MaxCut(G) > 4/3$ phase transition together with the Crofton integral-geometry blindness theorem.
+
+\paragraph{Five-Step Reduction Architecture.}
+Every theorem in this paper follows a unified five-step reduction chain:
+\begin{enumerate}
+  \item \textbf{Tensor Network Contraction:} Contract any $n$-party network state $|\psi\rangle_V$ along a vertex tripartition $\pi:V\to\{1,2,3\}$ to a $3$-tensor $|\psi\rangle_\pi$, preserving $\SLOCC$ ($\ge$), border ($\trianglerighteq$), and asymptotic ($\gtrsim$) preorder monotonically.
+  \item \textbf{Spectrahedral Valuation:} Apply the log-valuation $\log_2 \phi$ of spectral points $\phi\in\Delta(\mathcal{T}_3)$ parametrized by the Euclidean spectrahedron $\mathcal{E}_3 \subset \mathcal{P}_{3,\F}$~\cite{OpenAI379}, yielding the closed-form lower bound $\Psi(a,b,c)$ on edge multiplicities.
+  \item \textbf{Topological Cut Blindness and Defect Decomposition:} Prove $e(A,B)\equiv f(A,B)$ on closed surface triangulations (ruling out all bipartitions and all $F_\theta$), then apply Four-Color defect merging ($\delta \le 1/6$) to beat random averaging unconditionally.
+  \item \textbf{Diagonal Degeneration to $|A_3\rangle$:} Exhibit an explicit one-parameter diagonal degeneration $|\lambda\rangle \trianglerighteq |A_3\rangle$ on frustrated lattices and pull back Zhou's bound $\Rtilde_{\F}(|A_3\rangle) \ge 3\cdot 2^{1/12}$~\cite{Zhou26}.
+  \item \textbf{Combinatorial Threshold vs.\ Integral Geometry:} Compare the nonlinear spectrahedral threshold $\frac{3}{4}\MaxThreeCut(G)$ against $\MaxCut(G)$ and prove via Crofton's formula that linear $k$-site mean-width functionals are strictly dominated by bipartition cuts on pure $\GHZ/\EPR$ networks.
+\end{enumerate}
+
+\section{Preliminaries and Spectrahedral Framework}
+
+Let $\F$ be an algebraically closed field (in quantum information, $\F=\C$). For $3$-tensors $T,S$ over $\F$, we write:
+\begin{itemize}
+  \item $T \ge S$ (finite-copy $\SLOCC$ restriction) if $S = (A_1\otimes A_2\otimes A_3)T$ for linear maps $A_i$;
+  \item $T \trianglerighteq S$ (border degeneration) if $S \in \overline{\mathrm{GL}\cdot T}$ in the Zariski (equivalently Euclidean over $\C$) closure;
+  \item $T \gtrsim S$ (asymptotic restriction) if there exists a subexponential sequence $r_n = 2^{o(n)}$ such that $\langle r_n \rangle \otimes T^{\otimes n} \ge S^{\otimes n}$ for all $n\ge 1$.
+\end{itemize}
+The asymptotic conversion rate is $\omega(T,S) \coloneqq \inf\{\alpha>0 : T^{\otimes \lceil \alpha n \rceil} \gtrsim S^{\otimes n}\}$. For a $3$-tensor $T$, its asymptotic rank is $\Rtilde_{\F}(T) = \inf_n R(T^{\otimes n})^{1/n} = 2^{\omega(\GHZ_2(3), T)}$, and its asymptotic subrank is $\Qtilde_{\F}(T) = \sup_n Q(T^{\otimes n})^{1/n}$. Clearly $T \ge S \implies T \trianglerighteq S \implies T \gtrsim S$, so every lower bound proved for $\gtrsim$ holds a fortiori for border and finite-copy $\SLOCC$ conversions.
+
+\begin{definition}[Tensor Network States on Graphs and Hypergraphs]
+Let $V$ be a finite set of parties. For a weighted graph $G=(V,E,\mathbf{D})$ with edge bond dimensions $D_e \in \N_{\ge 2}$, the PEPS/EPR network state is $|\EPR_{\mathbf{D}}\rangle_G = \bigotimes_{e=\{u,v\}\in E} |\EPR_{D_e}\rangle_{uv}$. For a $3$-uniform hypergraph $H=(V,F,\mathbf{r})$ with hyperedge ranks $r_h \in \N_{\ge 2}$, the PESS/GHZ network state is $|\GHZ_{\mathbf{r}}(3)\rangle_H = \bigotimes_{h=\{u,v,w\}\in F} |\GHZ_{r_h}(3)\rangle_{uvw}$.
+\end{definition}
+
+For any tripartition $\pi:V\to\{1,2,3\}$ of $V$:
+\begin{itemize}
+  \item Each edge $e=\{u,v\}\in E$ with $\pi(u)=i\neq j=\pi(v)$ contributes $\log_2 D_e$ to the pair weight $W_{ij}(\pi)$; monochromatic edges ($\pi(u)=\pi(v)$) become local scalars and vanish under $\SLOCC$.
+  \item Each $3$-hyperedge $h=\{u,v,w\}\in F$ becomes: (i) a $3$-party $|\GHZ_{r_h}(3)\rangle$ if $|\pi(h)|=3$ (contributing $\log_2 r_h$ to $M_3(\pi)$); (ii) a $2$-party $|\EPR_{r_h}\rangle_{ij}$ if $\pi(h)=\{i,j\}$ (contributing $\log_2 r_h$ to $M_{ij}(\pi)$); or (iii) a local scalar if $|\pi(h)|=1$.
+\end{itemize}
+
+\begin{theorem}[Euclidean Spectrahedral Exponent Lower Bound~\cite{OpenAI379,OpenAI379Lean}]
+\label{thm:openai379}
+Let $\mathcal{P}_{3,\F} \subset [0,1]^3$ denote the set of triples $(P_{12}, P_{23}, P_{31}) = (\log_2 \phi(\langle 2,1,1\rangle), \log_2 \phi(\langle 1,2,1\rangle), \log_2 \phi(\langle 1,1,2\rangle))$ as $\phi$ ranges over the asymptotic spectrum $\Delta(\mathcal{T}_3)$ of $3$-tensors over $\F$. Then $\mathcal{P}_{3,\F}$ contains the Euclidean spectrahedron
+\[
+  \mathcal{E}_3 \coloneqq \Bigl\{(p_{12},p_{23},p_{31}) \in [0,1]^3 : \exists\, x_1,x_2,x_3\in\R^d \text{ with } \|x_i\|=1,\; p_{ij} \le \tfrac{1}{2}\|x_i-x_j\|^2\Bigr\}
+\]
+(equivalently, all triples with $p_{ij} = 1 - \langle x_i, x_j\rangle$ for a $3\times 3$ correlation matrix $G = (\langle x_i,x_j\rangle) \succeq 0$ with unit diagonal). Consequently, for all $a,b,c \ge 0$ sorted as $x \ge y \ge z \ge 0$, the exact supremum over $\mathcal{E}_3$ is
+\begin{equation}
+  \label{eq:psi}
+  \Psi(a,b,c) \;\coloneqq\; \sup_{P\in\mathcal{E}_3} \bigl(a P_{12} + b P_{23} + c P_{31}\bigr)
+  \;=\; \begin{cases}
+    x + y + \dfrac{[(x+y)z - xy]^2}{4xyz}, & \text{if } (x+y)z > xy,\\[8pt]
+    x + y, & \text{if } (x+y)z \le xy.
+  \end{cases}
+\end{equation}
+In particular, for every $a,b,c > 0$, the rectangular matrix-multiplication exponent $\omega(\F;a,b,c) \coloneqq \log_2 \Rtilde_{\F}(\langle 2^a, 2^b, 2^c\rangle)$ satisfies $\omega(\F;a,b,c) \ge \Psi(a,b,c)$, and in the isotropic case $\Psi(a,a,a) = \frac{9}{4}a$ (attained at the equilateral point $P = (\frac{3}{4},\frac{3}{4},\frac{3}{4})$).
+\end{theorem}
+
+\begin{proof}[Verification Note]
+The closed form~\eqref{eq:psi} is obtained by maximizing $a(1-g_{12})+b(1-g_{23})+c(1-g_{31})$ over $3\times 3$ PSD correlation matrices $G\succeq 0$, which reduces to minimizing $a g_{12}+b g_{23}+c g_{31}$ over unit vectors $x_1,x_2,x_3\in S^2$ (rank-$1$ dual certificate $\lambda_1 x_1 + \lambda_2 x_2 + \lambda_3 x_3 = 0$ when $z > \frac{xy}{x+y}$, and collinear boundary $x_1 = -x_2 = \pm x_3$ when $z \le \frac{xy}{x+y}$). This exact identity is Lean-verified in~\cite{OpenAI379Lean} and independently cross-checked symbolically in \texttt{verify\_round14.py} (Suites~1--2).
+\end{proof}
+
+\begin{lemma}[Universal Spectrahedral Tripartition Inequality]
+\label{lem:tripartition}
+Suppose $|\GHZ_{\mathbf{r}}(3)\rangle_H \gtrsim |\EPR_{\mathbf{D}}\rangle_G$ asymptotically (or $\trianglerighteq$, or $\ge$). Then for every tripartition $\pi:V\to\{1,2,3\}$ and every $P=(P_{12},P_{23},P_{31})\in\mathcal{P}_{3,\F}$ (in particular every $P\in\mathcal{E}_3$),
+\begin{equation}
+  \label{eq:tripart-ineq}
+  M_3(\pi) + \sum_{\{i,j\}\subset\{1,2,3\}} P_{ij}\, M_{ij}(\pi) \;\ge\; \sum_{\{i,j\}\subset\{1,2,3\}} P_{ij}\, W_{ij}(\pi).
+\end{equation}
+In particular, evaluating at the equilateral point $P=(\frac{3}{4},\frac{3}{4},\frac{3}{4})\in\mathcal{E}_3$ yields
+\begin{equation}
+  \label{eq:equilateral}
+  M_3(\pi) + \frac{3}{4} M_2(\pi) \;\ge\; \frac{3}{4} W(\pi),
+\end{equation}
+where $M_2(\pi) = M_{12}(\pi)+M_{23}(\pi)+M_{31}(\pi)$ is the total weight of bichromatic hyperedges and $W(\pi) = W_{12}(\pi)+W_{23}(\pi)+W_{31}(\pi)$ is the total weight of non-monochromatic edges.
+\end{lemma}
+
+\begin{proof}
+Grouping parties according to $\pi:V\to\{1,2,3\}$ is a local operation, so $|\GHZ_{\mathbf{r}}(3)\rangle_{H,\pi} \gtrsim |\EPR_{\mathbf{D}}\rangle_{G,\pi}$ as $3$-tensors. Applying the log-valuation $\log_2 \phi$ of any spectral point $\phi\in\Delta(\mathcal{T}_3)$ (multiplicative under $\otimes$, monotone under $\gtrsim$, with $\log_2\phi(|\GHZ_r(3)\rangle) = \log_2 r$ and $\log_2\phi(|\EPR_D\rangle_{ij}) = P_{ij}\log_2 D$) gives~\eqref{eq:tripart-ineq}. Setting $P_{ij}=3/4$ gives~\eqref{eq:equilateral}.
+\end{proof}
+
+\section{Closed-Surface Topological Blindness and the Four-Color Defect Law}
+
+Let $T=(V,E,F)$ be any closed surface triangulation (a simplicial $2$-manifold without boundary of arbitrary genus $g\ge 0$, so every edge belongs to exactly two triangular faces and $2|E| = 3|F|$). We compare the face-PESS state $|\GHZ_r(3)\rangle_F$ against the edge-PEPS state $|\EPR_D\rangle_E$.
+
+\begin{theorem}[Closed-Surface Blindness, Four-Color Defect Law, and Icosahedral Witness]
+\label{thm:surface-defect}
+Let $T=(V,E,F)$ be any closed surface triangulation.
+\begin{enumerate}
+  \item \textbf{Exact Cut and Quantum-Functional Blindness.} For every nontrivial bipartition $V = A\sqcup B$ (all $2^{|V|-1}-1$ cuts), let $e(A,B)$ be the number of edges crossing $(A,B)$ and $f(A,B)$ be the number of triangular faces meeting both $A$ and $B$. Then identically
+  \begin{equation}
+    \label{eq:cut-identity}
+    e(A,B) \;\equiv\; f(A,B).
+  \end{equation}
+  Moreover, for every Strassen quantum functional $F_\theta$ ($\theta\in\Delta_{|V|-1}$),
+  \begin{align*}
+    \log_2 F_\theta(|\EPR_D\rangle_E) &= \Bigl(\sum_{v\in V} \theta_v \deg(v)\Bigr)\log_2 D,\\
+    \log_2 F_\theta(|\GHZ_r(3)\rangle_F) &= \Bigl(\sum_{v\in V} \theta_v \deg(v)\Bigr)\log_2 r.
+  \end{align*}
+  Hence every entanglement cut and every quantum functional $F_\theta$ yields only the trivial bound $r \ge D$ for $|\GHZ_r(3)\rangle_F \gtrsim |\EPR_D\rangle_E$.
+  \item \textbf{Arbitrary-Genus Random-Coloring Bound (crediting~\cite{Round11}).} Averaging~\eqref{eq:equilateral} over uniformly random $\pi:V\to\{1,2,3\}$ (as introduced in~\cite{Round11} for shadow hypergraphs) yields $\sum_{h\in F}\log_2 r_h \ge \frac{9}{13}\sum_{e\in E}\log_2 D_e$, hence on every closed surface triangulation of any genus $g\ge 0$ (no planarity or foldability required),
+  \[
+    |\GHZ_r(3)\rangle_F \gtrsim |\EPR_D\rangle_E \;\implies\; r \ge D^{27/26} \approx D^{1.038462}.
+  \]
+  On any edge-disjoint triangle hypergraph ($|E|=3|F|$), the same inequality yields $r \ge D^{27/13} > D^2$.
+  \item \textbf{Four-Color Defect Law for Planar and $4$-Colorable Triangulations.} Suppose $T=(V,E,F)$ is properly $4$-colorable (in particular, every planar triangulation by the Four-Color Theorem). Merging the pair of color classes spanned by the fewest edges produces a $3$-coloring $\pi:V\to\{1,2,3\}$ with defect edge fraction $\delta \coloneqq m_{\mathrm{def}}/|E| \le 1/6$, zero monochromatic faces ($m_1=0$), $m_2 = 2m_{\mathrm{def}}$ bichromatic faces, and $m_3 = |F| - 2m_{\mathrm{def}}$ trichromatic faces. Applying~\eqref{eq:equilateral} yields the exact defect law:
+  \begin{equation}
+    \label{eq:defect-law}
+    |\GHZ_r(3)\rangle_F \gtrsim |\EPR_D\rangle_E \;\implies\;
+    \frac{\log_2 r}{\log_2 D} \;\ge\; \frac{9(1-\delta)}{8-6\delta} \;=\; 1 + \frac{1-3\delta}{8-6\delta} \;\ge\; \frac{15}{14} \approx 1.071429.
+  \end{equation}
+  \item \textbf{Explicit Non-Foldable $4$-Chromatic Witness ($I_{12}$).} For the regular icosahedron $I_{12}$ ($|V|=12$, $|E|=30$, $|F|=20$, chromatic number $\chi(I_{12})=4$, hence non-foldable in the sense of~\cite{CLSWW24}), exhaustive search over all $2^{11}-1 = 2047$ cuts confirms $e(A,B)=f(A,B)$ for all cuts and $\MaxCut(I_{12})=20$. Exhaustive search over all $3^{11}=177{,}147$ tripartitions confirms $\MaxThreeCut(I_{12})=27$ ($\delta = 3/30 = 1/10$), attained by $\pi^* = (0,0,1,2,1,2,1,2,0,1,0,2)$ with balanced edge counts $(e_{12},e_{23},e_{31})=(9,9,9)$, $m_3=14$, $m_2=6$, $m_1=0$. Consequently,
+  \[
+    \log_D \Rtilde_{\F}(|\EPR_D\rangle_{I_{12}}) \;\ge\; \Psi(9,9,9) = \frac{81}{4} = 20.25 > 20 = \MaxCut(I_{12}),
+  \]
+  and
+  \[
+    |\GHZ_r(3)\rangle_{F(I_{12})} \gtrsim |\EPR_D\rangle_{E(I_{12})} \;\implies\; r \;\ge\; D^{81/74} \approx D^{1.094595}.
+  \]
+  In particular, the unit-bond-dimension conversion $|\GHZ_2(3)\rangle_{F(I_{12})} \gtrsim |\EPR_2\rangle_{E(I_{12})}$ is asymptotically impossible.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part 1.} In any closed surface triangulation, every edge $e\in E$ is incident to exactly $2$ triangular faces. Conversely, any triangular face $f=\{u,v,w\}$ that intersects both $A$ and $B$ has either $1$ vertex in $A$ and $2$ in $B$, or $2$ in $A$ and $1$ in $B$; in either case, $f$ contains \emph{exactly $2$ edges} crossing $(A,B)$. Double-counting incidences between crossing edges and crossing faces gives $2 e(A,B) = 2 f(A,B)$, hence $e(A,B) \equiv f(A,B)$ identically. For Strassen's quantum functional $F_\theta$, each edge $e=\{u,v\}$ contributes $(\theta_u+\theta_v)\log_2 D$ and each face $f=\{u,v,w\}$ contributes $(\theta_u+\theta_v+\theta_w)\log_2 r$, since every single-party marginal of $|\GHZ_r(3)\rangle$ (resp.\ $|\EPR_D\rangle$) is maximally mixed of rank $r$ (resp.\ $D$). Summing over $e\in E$ gives $\sum_v \theta_v \deg_E(v)\log_2 D$, while summing over $f\in F$ gives $\sum_v \theta_v \deg_F(v)\log_2 r$. Because $T$ is a closed surface triangulation, the link of every vertex $v$ is a cycle, so $\deg_F(v) = \deg_E(v)$ for every $v\in V$. Thus every $F_\theta$ reduces to $r \ge D$.
+
+\emph{Part 2.} For a uniformly random $\pi:V\to\{1,2,3\}$, $\Pr[\pi(u)\neq\pi(v)] = 2/3$, $\Pr[|\pi(h)|=3] = 2/9$, and $\Pr[|\pi(h)|=2] = 6/9$. Taking expectations in~\eqref{eq:equilateral} gives $\left(\frac{2}{9} + \frac{3}{4}\cdot\frac{6}{9}\right)\sum_{h\in F}\log_2 r_h \ge \frac{3}{4}\cdot\frac{2}{3}\sum_{e\in E}\log_2 D_e$, i.e., $\frac{13}{18}\sum_{h\in F}\log_2 r_h \ge \frac{1}{2}\sum_{e\in E}\log_2 D_e$, or $\sum_h\log_2 r_h \ge \frac{9}{13}\sum_e\log_2 D_e$. Substituting $|E|=\frac{3}{2}|F|$ yields $r \ge D^{27/26}$; substituting $|E|=3|F|$ yields $r \ge D^{27/13}$.
+
+\emph{Part 3.} Let $c:V\to\{1,2,3,4\}$ be a proper $4$-coloring of $T$. There are $\binom{4}{2}=6$ unordered pairs of color classes, partitioning $E$. By pigeonhole, some pair $\{c_1,c_2\}$ spans $m_{\mathrm{def}} \le |E|/6$ edges, so $\delta = m_{\mathrm{def}}/|E| \le 1/6$. Merging $c_1$ and $c_2$ into a single color yields a $3$-coloring $\pi:V\to\{1,2,3\}$ whose monochromatic edges are precisely those $m_{\mathrm{def}}$ edges. Because $c$ was a proper $4$-coloring, no triangle has all three vertices in $\{c_1,c_2\}$ (any triangle in $T$ is a $K_3$ and requires $3$ distinct colors under $c$), so $m_1 = 0$ (no monochromatic faces). Every monochromatic edge lies in exactly $2$ faces, and no face can contain two monochromatic edges (else all $3$ of its vertices would have the same color under $\pi$, contradicting $m_1=0$). Thus the number of bichromatic faces is exactly $m_2 = 2 m_{\mathrm{def}}$, and the remaining $m_3 = |F| - 2 m_{\mathrm{def}}$ faces are trichromatic. Substituting $|F| = \frac{2}{3}|E|$ and $W(\pi) = |E| - m_{\mathrm{def}} = (1-\delta)|E|$ into~\eqref{eq:equilateral}:
+\[
+  \Bigl(|F| - 2m_{\mathrm{def}} + \frac{3}{4}\cdot 2m_{\mathrm{def}}\Bigr)\log_2 r \;\ge\; \frac{3}{4}(1-\delta)|E|\log_2 D.
+\]
+The left-hand coefficient is $\left(\frac{2}{3} - \frac{1}{2}\delta\right)|E| = \frac{4-3\delta}{6}|E|$. Dividing yields
+\[
+  \frac{\log_2 r}{\log_2 D} \;\ge\; \frac{\frac{3}{4}(1-\delta)}{\frac{4-3\delta}{6}} \;=\; \frac{9(1-\delta)}{8-6\delta} \;=\; 1 + \frac{1-3\delta}{8-6\delta}.
+\]
+The function $\delta \mapsto \frac{9(1-\delta)}{8-6\delta}$ has derivative $\frac{-18}{(8-6\delta)^2} < 0$, so it is strictly decreasing on $[0,1/6]$ and minimized at $\delta=1/6$, where it equals $\frac{9\cdot(5/6)}{7} = \frac{15}{14}$.
+
+\emph{Part 4.} On $I_{12}$, substituting $\delta=1/10$ into~\eqref{eq:defect-law} gives $\frac{9\cdot(9/10)}{8-6/10} = \frac{81}{74}$. The exactness of $\chi(I_{12})=4$, $e(A,B)=f(A,B)$, $\MaxCut(I_{12})=20$, $\MaxThreeCut(I_{12})=27$, and $\pi^*$ is verified exhaustively in \texttt{verify\_round14.py} (Suite~3).
+\end{proof}
+
+\section{Frustrated 2D Lattices: Anisotropic Phase Transition and Dominance over Koszul Flattenings}
+
+Consider any $3$-colorable $3$-uniform hypergraph $G=(V,F)$ whose hyperedges are edge-disjoint triangles (such as the finite kagome lattice on a torus of $N$ triangles) or a $3$-colorable closed surface triangulation (such as the finite triangular lattice on a torus of $2N$ triangles, where each edge is shared by $2$ triangles). In the $3$-colorable case ($\delta=0$), a proper $3$-coloring $\pi:V\to\{1,2,3\}$ makes every triangle trichromatic and partitions every triangle's three edges into the three color-pair classes $\{1,2\}$, $\{2,3\}$, $\{3,1\}$.
+
+\begin{theorem}[Anisotropic Two-Way Conversion Rates, Phase Transition, and Koszul Dominance]
+\label{thm:frustrated}
+Let $G=(V,F)$ be any $3$-colorable edge-disjoint triangle hypergraph (e.g., kagome lattice) with $|F|$ triangles, and assign anisotropic bond dimensions $(D^a, D^b, D^c)$ ($a\ge b\ge c > 0$) to the three color-pair edge classes $\{1,2\},\{2,3\},\{3,1\}$ in each triangle, forming $|\EPR_{\mathbf{D}}\rangle_{\triangle,G}$.
+\begin{enumerate}
+  \item \textbf{Two-Way Asymptotic Conversion Rates and Irreversibility.} The forward conversion rate is exact, and the reverse conversion rate equals the rectangular matrix-multiplication exponent $\omega(\F;a,b,c)$ bounded below by $\Psi(a,b,c)$:
+  \begin{align}
+    \omega\bigl(|\EPR_{\mathbf{D}}\rangle_{\triangle,G},\, |\GHZ_D(3)\rangle_G\bigr) &= \frac{1}{b+c}, \label{eq:rate-fwd}\\
+    \omega\bigl(|\GHZ_D(3)\rangle_G,\, |\EPR_{\mathbf{D}}\rangle_{\triangle,G}\bigr) &= \omega(\F;a,b,c) \;\ge\; \Psi(a,b,c). \label{eq:rate-rev}
+  \end{align}
+  Consequently, the round-trip asymptotic irreversibility ratio satisfies
+  \[
+    \eta_{\mathrm{TN}}(a,b,c) \;\coloneqq\; \omega\bigl(|\EPR_{\mathbf{D}}\rangle_{\triangle,G}, |\GHZ_D(3)\rangle_G\bigr)\cdot\omega\bigl(|\GHZ_D(3)\rangle_G, |\EPR_{\mathbf{D}}\rangle_{\triangle,G}\bigr) \;=\; \frac{\omega(\F;a,b,c)}{b+c} \;\ge\; \frac{\Psi(a,b,c)}{b+c},
+  \]
+  which is at least $\frac{9}{8}$ in the isotropic case ($a=b=c=1$).
+  \item \textbf{Sharp Phase Transition at $c^* = \frac{ab}{a+b}$.} Fixing $a,b>0$ and varying $c\in(0,b]$, the spectrahedral barrier $\Psi(a,b,c)$ undergoes a sharp second-order phase transition at $c^* = \frac{ab}{a+b}$:
+  \begin{itemize}
+    \item For $c \le \frac{ab}{a+b}$, $\Psi(a,b,c) = a+b$ is \emph{independent of $c$} and matches the bipartition cut separating color $3$ from $\{1,2\}$.
+    \item For $c > \frac{ab}{a+b}$, $\Psi(a,b,c) = a+b + \frac{[(a+b)c - ab]^2}{4abc} > a+b$ strictly exceeds all bipartition cuts and all quantum functionals $F_\theta$. For the one-parameter slice $(1,1,t)$ ($0<t\le 1$), the critical point is $t^* = 1/2$, with $\Psi(1,1,t) = 2$ for $t\le 1/2$ and $\Psi(1,1,t) = 2 + \frac{(2t-1)^2}{4t}$ for $t > 1/2$.
+  \end{itemize}
+  \item \textbf{Finite-Copy, Border, and Asymptotic Dominance over Koszul Flattenings (\cite{CLSWW24}, Theorem~11).} In the isotropic setting ($a=b=c=1$), any conversion $|\GHZ_r(3)\rangle_G \gtrsim |\EPR_D\rangle_{\triangle,G}$ (hence also border $\trianglerighteq$ and finite-copy $\ge$) forces
+  \begin{align*}
+    r &\ge D^{9/4} \qquad (\text{kagome / edge-disjoint triangles}),\\
+    r &\ge D^{9/8} \qquad (\text{unit-bond-dimension triangular lattice}).
+  \end{align*}
+  Compared to the Koszul flattening bounds of Christandl et al.~\cite{CLSWW24} (Theorem~11):
+  \begin{itemize}
+    \item \emph{Kagome lattice:} $D^{9/4} > \sqrt{2D^4 - D^2}$ in real value for all $D \ge 4$, and at the integer-ceiling level $\lceil D^{9/4}\rceil > \lceil\sqrt{2D^4-D^2}\rceil$ for \textbf{every} $D \ge 5$ (at $D=5$: $38$ vs.\ $35$; at $D=10$: $178$ vs.\ $141$).
+    \item \emph{Triangular lattice (doubled-edge formulation of~\cite{CLSWW24} Theorem~11):} $D^{9/4} > (2D^{12}-D^6)^{1/6}$ in real value for all $D \ge 2$, and $\lceil D^{9/4}\rceil > \lceil (2D^{12}-D^6)^{1/6}\rceil$ for \textbf{every} $D \ge 3$ (at $D=3$: $12$ vs.\ $11$; at $D=4$: $23$ vs.\ $18$).
+    \item \emph{Asymptotic regime:} The Koszul bounds are finite-copy only (not multiplicative under tensor powers in the exponent), whereas $r \ge D^{9/4}$ (and $r \ge D^{9/8}$ on the unit-bond-dimension triangular lattice, ruling out $D=r=2$) holds for all $D \ge 2$ asymptotically.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Under a proper $3$-coloring $\pi:V\to\{1,2,3\}$ of $G$, $|\GHZ_D(3)\rangle_G$ contracts to $|\GHZ_D(3)\rangle^{\otimes |F|}$ and $|\EPR_{\mathbf{D}}\rangle_{\triangle,G}$ contracts to $\langle D^a, D^b, D^c\rangle^{\otimes |F|}$. Since each triangle can be converted independently (upper bounds) and the contracted $3$-tensor yields matching lower bounds:
+\begin{itemize}
+  \item For~\eqref{eq:rate-fwd}, Strassen's subrank theorem gives $\Qtilde_{\F}(\langle D^a,D^b,D^c\rangle) = D^{b+c}$ (attained by blocking into $b+c$ independent GHZ triples and bounded above by the minimum flattening rank $D^{b+c}$ across the cut isolating color $1$ from $\{2,3\}$). Thus $\omega(|\EPR_{\mathbf{D}}\rangle_{\triangle,G}, |\GHZ_D(3)\rangle_G) = (b+c)^{-1}$.
+  \item For~\eqref{eq:rate-rev}, independent per-triangle conversion yields $\omega(|\GHZ_D(3)\rangle_G, |\EPR_{\mathbf{D}}\rangle_{\triangle,G}) \le \omega(\F;a,b,c)$, while contracting along $\pi$ gives the matching lower bound $\omega(|\GHZ_D(3)\rangle_G, |\EPR_{\mathbf{D}}\rangle_{\triangle,G}) \ge \omega(\F;a,b,c)$. Theorem~\ref{thm:openai379} then gives $\omega(\F;a,b,c) \ge \Psi(a,b,c)$.
+\end{itemize}
+The phase transition at $c^* = ab/(a+b)$ follows directly from~\eqref{eq:psi}, since $(a+b)c > ab \iff c > \frac{ab}{a+b}$. For the Koszul comparison, $(D^{9/4})^2 = D^{9/2} > 2D^4 - D^2 \iff D^{1/2} + D^{-3/2} > 2$, which holds for all $D \ge 4$ (at $D=4$, $2 + 1/8 = 2.125 > 2$), while $(D^{9/4})^6 = D^{27/2} > 2D^{12} - D^6 \iff D^{3/2} + D^{-9/2} > 2$, which holds for all $D \ge 2$ (at $D=2$, $2\sqrt{2} + 2^{-9/2} > 2.87 > 2$). Integer-ceiling dominance for $D\ge 5$ (kagome) and $D\ge 3$ (triangular) is verified for $D=2,\dots,100$ in \texttt{verify\_round14.py} (Suite~2), and holds for all larger $D$ since $D^{9/4} - \sqrt{2}D^2 \ge 1$ for $D\ge 5$ and $D^{9/4} - 2^{1/6}D^2 \ge 1$ for $D\ge 3$. Finally, on the unit-bond-dimension triangular lattice, $2|E|=3|F|$ and $\delta=0$ in~\eqref{eq:defect-law} immediately yields $r \ge D^{9/8}$.
+\end{proof}
+
+\section{Resonating Valence Bond (RVB) Spin-Liquid Obstruction}
+
+A flagship open example in the resource theory of tensor networks~\cite{CLVW20,CLSWW24} is the $3$-party resonating valence bond (RVB) tensor $|\lambda\rangle \in (\C^3)^{\otimes 3}$ defining the kagome and triangular spin-liquid PESS states:
+\begin{equation}
+  \label{eq:lambda}
+  |\lambda\rangle \;=\; \sum_{i,j,k=0}^{2} \epsilon_{ijk}\,|ijk\rangle + |222\rangle,
+\end{equation}
+where $\epsilon_{ijk}$ is the $3\times 3\times 3$ Levi-Civita symbol. It was known that $\Qtilde_{\F}(|\lambda\rangle) = 3$ and $F_\theta(|\lambda\rangle) = 3$ for all $\theta\in\Delta_2$, leaving open whether $|\GHZ_3(3)\rangle_G \gtrsim |\lambda\rangle_G$ asymptotically on frustrated lattices.
+
+\begin{theorem}[RVB Spin-Liquid Asymptotic Obstruction and Strict Irreversibility]
+\label{thm:rvb}
+Let $|\lambda\rangle \in (\C^3)^{\otimes 3}$ be the RVB tensor~\eqref{eq:lambda} and let $|A_3\rangle = \sum_{i,j,k=0}^2 \epsilon_{ijk}|ijk\rangle$ be the $3\times 3\times 3$ antisymmetric tensor.
+\begin{enumerate}
+  \item \textbf{Exact Diagonal Border Degeneration.} Define $D(\varepsilon) \coloneqq \diag(1,1,\varepsilon)$ for $\varepsilon\neq 0$. Then
+  \begin{equation}
+    \label{eq:rvb-degen}
+    \lim_{\varepsilon\to 0} \varepsilon^{-1}\bigl(D(\varepsilon)\otimes D(\varepsilon)\otimes D(\varepsilon)\bigr)|\lambda\rangle \;=\; |A_3\rangle,
+  \end{equation}
+  so $|\lambda\rangle \trianglerighteq |A_3\rangle$ (and hence $|\lambda\rangle \gtrsim |A_3\rangle$).
+  \item \textbf{Strict Asymptotic Separation from Subrank and All Quantum Functionals.} Combining~\eqref{eq:rvb-degen} with Zhou's bound $\Rtilde_{\F}(|A_3\rangle) \ge 3\cdot 2^{1/12}$~\cite{Zhou26} yields
+  \[
+    3 \;=\; \Qtilde_{\F}(|\lambda\rangle) \;=\; F_\theta(|\lambda\rangle) \;<\; 3\cdot 2^{1/12} \approx 3.178389283078 \;\le\; \Rtilde_{\F}(|\lambda\rangle) \;\le\; 5.
+  \]
+  \item \textbf{Frustrated-Lattice RVB Preparation Obstruction and Irreversibility.} On any $3$-colorable edge-disjoint triangle hypergraph $G=(V,F)$ (including the kagome lattice), the conversion $|\GHZ_3(3)\rangle_G \gtrsim |\lambda\rangle_G$ is \textbf{impossible even asymptotically} (and hence impossible under border and finite-copy $\SLOCC$): any $|\GHZ_r(3)\rangle_G \gtrsim |\lambda\rangle_G$ requires $r \ge \lceil 3\cdot 2^{1/12}\rceil = 4$. Moreover, the round-trip asymptotic irreversibility between $|\lambda\rangle_G$ and $|\GHZ_3(3)\rangle_G$ satisfies
+  \[
+    \eta(|\lambda\rangle) \;\coloneqq\; \frac{\log_2 \Rtilde_{\F}(|\lambda\rangle)}{\log_2 \Qtilde_{\F}(|\lambda\rangle)} \;\ge\; 1 + \frac{1}{12\log_2 3} \;\approx\; 1.052577479464 \;>\; 1.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For each basis term $|ijk\rangle$ in $|A_3\rangle$, $\{i,j,k\} = \{0,1,2\}$, so the index $2$ appears \emph{exactly once}; hence $D(\varepsilon)^{\otimes 3}|ijk\rangle = \varepsilon\,|ijk\rangle$. On the remaining term $|222\rangle$, the index $2$ appears three times, so $D(\varepsilon)^{\otimes 3}|222\rangle = \varepsilon^3\,|222\rangle$. Dividing by $\varepsilon$ gives
+\[
+  \varepsilon^{-1} D(\varepsilon)^{\otimes 3} |\lambda\rangle \;=\; |A_3\rangle + \varepsilon^2 |222\rangle \;\xrightarrow{\;\varepsilon\to 0\;}\; |A_3\rangle,
+\]
+proving $|\lambda\rangle \trianglerighteq |A_3\rangle$. Since asymptotic rank is monotone under border degeneration ($\trianglerighteq \implies \gtrsim$), we obtain $\Rtilde_{\F}(|\lambda\rangle) \ge \Rtilde_{\F}(|A_3\rangle) \ge 3\cdot 2^{1/12}$ by~\cite{Zhou26}. For the upper bound, every tensor in $\C^3\otimes\C^3\otimes\C^3$ has maximal border rank at most $5$ (indeed, generic rank in $\C^3\otimes\C^3\otimes\C^3$ is $5$), so $\Rtilde_{\F}(|\lambda\rangle) \le 5$. Moreover, because $\Qtilde_{\F}$ is monotone under border degeneration and bounded above by local dimension, $3 = \Qtilde_{\F}(|A_3\rangle) \le \Qtilde_{\F}(|\lambda\rangle) \le \dim(\C^3) = 3$ (where $\Qtilde_{\F}(|A_3\rangle)=3$ by~\cite{CLVW20,CVZ23}).
+
+Finally, on any $3$-colorable edge-disjoint triangle hypergraph $G=(V,F)$, contracting along a proper $3$-coloring maps $|\GHZ_r(3)\rangle_G \mapsto |\GHZ_r(3)\rangle^{\otimes |F|}$ and $|\lambda\rangle_G \mapsto |\lambda\rangle^{\otimes |F|}$. Thus $|\GHZ_r(3)\rangle_G \gtrsim |\lambda\rangle_G$ implies $r^{|F|} \ge \Rtilde_{\F}(|\lambda\rangle)^{|F|}$, so $r \ge \Rtilde_{\F}(|\lambda\rangle) \ge 3\cdot 2^{1/12} > 3$, forcing $r \ge 4$ for integer $r$. The round-trip irreversibility ratio then satisfies $\eta(|\lambda\rangle) = \frac{\log_2 \Rtilde_{\F}(|\lambda\rangle)}{\log_2 3} \ge \frac{\log_2(3\cdot 2^{1/12})}{\log_2 3} = 1 + \frac{1}{12\log_2 3}$.
+\end{proof}
+
+\section{General Phase Transition and Crofton Blindness}
+
+We now determine when the $3$-site Euclidean spectrahedron beats all bipartition entanglement cuts on an arbitrary unweighted PEPS graph $G=(V,E)$, and explain why linear $k$-site mean-width functionals alone cannot achieve this separation.
+
+\begin{theorem}[General Quantum Network Phase Transition]
+\label{thm:max3cut}
+Let $G=(V,E)$ be any finite graph and $D \ge 2$. Then
+\begin{equation}
+  \label{eq:max3cut-bound}
+  \log_D \Rtilde_{\F}(|\EPR_D\rangle_G) \;\ge\; \max_{\pi:V\to\{1,2,3\}} \Psi\bigl(e_{12}(\pi), e_{23}(\pi), e_{31}(\pi)\bigr) \;\ge\; \frac{3}{4}\,\MaxThreeCut(G).
+\end{equation}
+Consequently, whenever
+\begin{equation}
+  \label{eq:ratio-threshold}
+  \frac{\MaxThreeCut(G)}{\MaxCut(G)} \;>\; \frac{4}{3},
+\end{equation}
+the Euclidean spectrahedral bound strictly beats $\MaxCut(G)$ (every bipartition entanglement cut) and every Strassen quantum functional $F_\theta$ ($\theta\in\Delta_{|V|-1}$). Infinite families satisfying~\eqref{eq:ratio-threshold} include:
+\begin{enumerate}
+  \item \emph{Kagome lattices} ($|V|=3N$, $|E|=6N$): $\MaxCut = 4N$, $\MaxThreeCut = 6N$, giving a linear gap $\frac{3}{4}(6N) - 4N = \frac{1}{2}N = \frac{1}{6}|V|$.
+  \item \emph{Triangular torus lattices} ($|V|=N$, $|E|=3N$): $\MaxCut = 2N$, $\MaxThreeCut = 3N$, giving a linear gap $\frac{3}{4}(3N) - 2N = \frac{1}{4}|V|$.
+  \item \emph{Odd complete graphs $K_{3q}$} ($q \ge 1$ odd, $n=3q$): $\MaxCut(K_{3q}) = \frac{n^2-1}{4}$, $\MaxThreeCut(K_{3q}) = \frac{n^2}{3}$, giving $\frac{3}{4}\MaxThreeCut(K_{3q}) = \frac{n^2}{4} > \frac{n^2-1}{4} = \MaxCut(K_{3q})$ (ratio $\frac{4}{3}\cdot\frac{n^2}{n^2-1} > \frac{4}{3}$).
+  \item \emph{Non-foldable $4$-chromatic triangulations} such as $I_{12}$: $\frac{27}{20} = 1.35 > \frac{4}{3}$, giving $20.25 > 20$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For any tripartition $\pi:V\to\{1,2,3\}$, contracting $|\EPR_D\rangle_G$ along $\pi$ produces $\langle D^{e_{12}(\pi)}, D^{e_{23}(\pi)}, D^{e_{31}(\pi)}\rangle$. By Theorem~\ref{thm:openai379} evaluated at $P=(\frac{3}{4},\frac{3}{4},\frac{3}{4})$, its log-base-$D$ asymptotic rank is at least $\Psi(e_{12}(\pi), e_{23}(\pi), e_{31}(\pi)) \ge \frac{3}{4}(e_{12}(\pi)+e_{23}(\pi)+e_{31}(\pi))$. Maximizing over $\pi$ gives~\eqref{eq:max3cut-bound}. On the other hand, for any bipartition $A\sqcup B$, the entanglement entropy is $e(A,B)\log_2 D \le \MaxCut(G)\log_2 D$. For any Strassen quantum functional $F_\theta$ ($\theta\in\Delta_{|V|-1}$)~\cite{CVZ23}, each single-party marginal at $v\in V$ is maximally mixed of rank $D^{\deg(v)}$, so $\log_D F_\theta(|\EPR_D\rangle_G) = \sum_{v\in V} \theta_v \deg(v) \le \Delta_{\max}(G)$. Taking the singleton cut $A=\{v_{\max}\}$ shows $\Delta_{\max}(G) \le \MaxCut(G)$. Therefore $\frac{3}{4}\MaxThreeCut(G) > \MaxCut(G)$ strictly dominates both all bipartition cuts and all quantum functionals $F_\theta$. The four family evaluations are exact arithmetic identities verified in \texttt{verify\_round14.py} (Suite~5).
+\end{proof}
+
+Finally, one might ask whether passing from $3$-site spectrahedral tripartitions to $k$-site Euclidean mean-width functionals (also established in~\cite{OpenAI379,OpenAI379Lean}) could yield even stronger bounds on pure $\GHZ/\EPR$ hypergraphs (for instance, on $4$-party plaquette-$\GHZ$ vs.\ edge-$\EPR$ networks on the square lattice). The following integral-geometry obstruction proves that linear $k$-site mean-width functionals alone can \emph{never} beat the best bipartition cut on pure $\GHZ/\EPR$ hypergraphs.
+
+\begin{proposition}[Crofton Blindness of Linear $k$-Site Mean-Width Functionals]
+\label{prop:crofton}
+Let $H=(V,F)$ be any hypergraph of $\GHZ$ states and $G=(V,E)$ any graph of $\EPR$ edges. For any embedding $x:V\to\R^d$ ($d\ge 1$), let $w(K) = \E_{u\in S^{d-1}}\bigl[\max_{y\in K}\langle u,y\rangle - \min_{y\in K}\langle u,y\rangle\bigr]$ denote the Euclidean mean width of a polytope $K\subset\R^d$. Then the ratio of total edge mean widths to total hyperedge mean widths is bounded above by the best bipartition cut ratio:
+\begin{equation}
+  \label{eq:crofton}
+  \frac{\sum_{e\in E} w(\conv(x(e)))}{\sum_{h\in F} w(\conv(x(h)))}
+  \;\le\; \max_{\emptyset\neq A\subsetneq V} \frac{e(A, V\setminus A)}{f(A, V\setminus A)}.
+\end{equation}
+In particular, for the regular tetrahedron embedding of $K_4$ ($|E|=6$, $|F|=1$ global $4$-party $\GHZ$), $w(\Delta_3)/w(\mathrm{edge}) = \frac{3}{\pi}\arccos(-1/3) \approx 1.8245203439$, giving $\frac{6}{w(\Delta_3)/w(\mathrm{edge})} \approx 3.288536 < 4 = \MaxCut(K_4)$.
+\end{proposition}
+
+\begin{proof}
+For any direction $u\in S^{d-1}$ and any threshold $t\in\R$, let $A_{u,t} \coloneqq \{v\in V : \langle u, x(v)\rangle \le t\}$ and $B_{u,t} \coloneqq V\setminus A_{u,t}$. By the fundamental theorem of calculus (Crofton's formula for $1$-dimensional projections), for every nonempty finite subset $S\subset V$,
+\[
+  \max_{v\in S}\langle u,x(v)\rangle - \min_{v\in S}\langle u,x(v)\rangle
+  \;=\; \int_{-\infty}^{\infty} \mathbf{1}\!\bigl[S\cap A_{u,t}\neq\emptyset \text{ and } S\cap B_{u,t}\neq\emptyset\bigr]\,dt.
+\]
+Integrating over $u\in S^{d-1}$ with normalized Haar measure $d\sigma(u)$ expresses both numerator and denominator of~\eqref{eq:crofton} as exact positive integrals over the same measure $\mu$ on bipartitions $(A_{u,t}, B_{u,t})$:
+\[
+  \sum_{e\in E} w(\conv(x(e))) = \int e(A_{u,t}, B_{u,t})\,d\mu(u,t), \qquad
+  \sum_{h\in F} w(\conv(x(h))) = \int f(A_{u,t}, B_{u,t})\,d\mu(u,t).
+\]
+Since every integrand satisfies $e(A_{u,t}, B_{u,t}) \le \left(\max_{A} \frac{e(A,V\setminus A)}{f(A,V\setminus A)}\right) f(A_{u,t}, B_{u,t})$ pointwise, integrating both sides yields~\eqref{eq:crofton}. For the regular tetrahedron $\Delta_3$ of unit edge length, the dihedral angle is $\theta = \arccos(1/3)$, so the exterior dihedral angle is $\pi - \theta = \arccos(-1/3)$. Relative to a unit segment ($w(\mathrm{edge}) = \frac{1}{2}$ in $\R^3$, while $w(\Delta_3) = \frac{6}{4\pi}\cdot 1\cdot(\pi-\theta) = \frac{3}{2\pi}\arccos(-1/3)$), the ratio is $w(\Delta_3)/w(\mathrm{edge}) = \frac{3}{\pi}\arccos(-1/3) \approx 1.8245203439$, hence $6/1.8245203439 \approx 3.288536 < 4 = \MaxCut(K_4)$.
+\end{proof}
+
+\section{Computational Verification and Open Questions}
+
+All numerical, symbolic, and combinatorial claims in Theorems~\ref{thm:surface-defect}--\ref{thm:max3cut} and Proposition~\ref{prop:crofton} are independently verified by the self-contained Python script \texttt{verify\_round14.py} using exact rational arithmetic (\texttt{fractions.Fraction}, \texttt{sympy}) and 55-digit arbitrary-precision arithmetic (\texttt{mpmath}). All five verification suites pass without error:
+\begin{itemize}
+  \item \textbf{Suite~1:} Spectrahedron $\mathcal{E}_3$ optimality, random $3$-coloring fractions $9/13, 27/26, 27/13$, Four-Color defect law $15/14$, icosahedron $81/74$, and $9/8$.
+  \item \textbf{Suite~2:} Exact $9/8$ irreversibility lower bound, $t^*=1/2$ phase transition, and Koszul dominance for $D=2,\dots,100$ (kagome $D\ge 5$, triangular $D\ge 3$).
+  \item \textbf{Suite~3:} Exhaustive audit of $I_{12}$ across all $2047$ cuts ($e(A,B)\equiv f(A,B)$, $\MaxCut=20$) and all $3^{11}$ tripartitions ($\chi(I_{12})=4$, $\MaxThreeCut=27$, $\Psi=81/4$, explicit $\pi^*$).
+  \item \textbf{Suite~4:} Exact symbolic verification of $\varepsilon^{-1}D(\varepsilon)^{\otimes 3}|\lambda\rangle = |A_3\rangle + \varepsilon^2|222\rangle$ and 55-digit evaluation of $3\cdot 2^{1/12}$ and $1+\frac{1}{12\log_2 3}$.
+  \item \textbf{Suite~5:} $\MaxThreeCut/\MaxCut > 4/3$ families and Crofton integral-geometry ratio on $\Delta_3$.
+\end{itemize}
+
+\paragraph{Open Questions.}
+Two natural directions remain open: (1) tightening the RVB asymptotic rank interval $[3\cdot 2^{1/12}, 5]$ (in particular, determining whether $\Rtilde_{\F}(|\lambda\rangle)$ equals $\Rtilde_{\F}(|A_3\rangle)$); and (2) characterizing the exact asymptotic threshold for $|\GHZ_r(3)\rangle_{F(I_{12})} \gtrsim |\EPR_D\rangle_{E(I_{12})}$, which Theorem~\ref{thm:surface-defect} bounds from below by $D^{81/74}$.
+
+\begin{thebibliography}{9}
+
+\bibitem{CLVW20}
+M.~Christandl, A.~Lucia, P.~Vrana, and A.~H.~Werner,
+\emph{Tensor network representations from the geometry of entangled states},
+SciPost Phys.\ \textbf{9} (2020), 042.
+\url{https://scipost.org/10.21468/SciPostPhys.9.3.042}
+
+\bibitem{CLSWW24}
+M.~Christandl, V.~Lysikov, V.~Steffan, A.~H.~Werner, and F.~Witteveen,
+\emph{The resource theory of tensor networks},
+Quantum \textbf{8} (2024), 1560.
+\url{https://arxiv.org/html/2307.07394v3}
+
+\bibitem{CVZ23}
+M.~Christandl, P.~Vrana, and J.~Zuiddam,
+\emph{Universal points in the asymptotic spectrum of tensors},
+J.\ Amer.\ Math.\ Soc.\ \textbf{36} (2023), 31--79.
+
+\bibitem{OpenAI379}
+OpenAI Math,
+\emph{Euclidean geometry in the asymptotic spectrum of tensors},
+Preprint (November 24, 2026).
+\url{https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}
+
+\bibitem{OpenAI379Lean}
+OpenAI Math,
+\emph{Lean formalization scope for Preprint 379},
+\url{https://github.com/openai/math/blob/main/lean/docs/379.md}
+
+\bibitem{Zhou26}
+Y.~Zhou,
+\emph{Asymptotic rank lower bounds for antisymmetric tensors via Euclidean spectral geometry},
+\texttt{arXiv:2611.38525v3} (December 2026).
+\url{https://arxiv.org/html/2611.38525v3}
+
+\bibitem{Round11}
+vexpaer / justsomepaper,
+\emph{Hypergraph SLOCC irreversibility via $\mathrm{CAT}(0)$ and random $3$-coloring shadow-hypergraph averaging},
+\texttt{papers/hypergraph-slocc-irreversibility-cat0/} (2026).
+
+\end{thebibliography}
+
+\end{document}

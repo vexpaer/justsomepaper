@@ -24,9 +24,35 @@
     "P": 158,
     "D": 55,
     "T": 11,
-    "Pending": 18
+    "Pending": 19
   },
   "projects": {
+    "papers/odd-cycle-graph-tensors-asymptotic-rank": {
+      "grade": null,
+      "assessment": "pending",
+      "total": null,
+      "scores": {
+        "difficulty": null,
+        "originality": null,
+        "importance": null,
+        "reach": null,
+        "history_attention": null,
+        "method_innovation": null
+      },
+      "basis": "Provisional first exact asymptotic rank R_tilde_F(GT_n(C_{2k+1})) = n^{2k + 1/(4(2k-1))} for all odd cycles C_{2k+1} (k >= 3: C_7, C_9, C_11, ...) and Reshetnyak-free two-Ptolemy proof for all m = 2k+1 >= 5, resolving both Section 7 open problems of Anand (arXiv:2611.36285v1) conditional on OpenAI Preprint 379 and Zhou (arXiv:2610.34273). Entered as Pending awaiting independent O-gate proof, scope, and priority audit under RATING_POLICY.md v1.3.",
+      "evidence": [
+        "papers/odd-cycle-graph-tensors-asymptotic-rank/paper.tex",
+        "papers/odd-cycle-graph-tensors-asymptotic-rank/verify_odd_cycles.py",
+        "papers/odd-cycle-graph-tensors-asymptotic-rank/README.md"
+      ],
+      "assessment_scope": "Unformalized (未形式化); awaiting independent O-gate scope, proof, and priority audit.",
+      "gate_checks": {
+        "A": null,
+        "E": null,
+        "O": null
+      },
+      "assessment_date": "2026-12-13"
+    },
     "papers/varying-moduli-non-split-semi-elliptic": {
       "grade": null,
       "assessment": "pending",

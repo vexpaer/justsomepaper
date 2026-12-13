@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**248 research paper directories · 50 independent formalizations · 298 indexed projects**
+**249 research paper directories · 50 independent formalizations · 299 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -16,7 +16,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 | 🐇 **P** | 45–64 | **Poor** — Incremental progress or partial bound | 158 |
 | 🐕 **D** | 25–44 | **Dreadful** — Minor note or narrow observation | 55 |
 | 🧌 **T** | 0–24 | **Troll** — Routine exercise or elementary note | 11 |
-| 🥚 Pending | — | **Pending** — Awaiting O.W.L. assessment | 20 |
+| 🥚 Pending | — | **Pending** — Awaiting O.W.L. assessment | 21 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional; points are open-ended, with no total or component ceiling. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json) · [2026-12-12 independent O reassessment](docs/owl-rerating-2026-12-12.md) · [2026-12-13 follow-up](docs/owl-rerating-2026-12-13.md)
 
@@ -105,10 +105,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 
 | [MO 366759 — symmetric Cartan matrices and odd homological dimensions](papers/mo366759-symmetric-cartan/) | 🟡 Provisional first Q2 counterexamples: a 9-dimensional algebra with domdim=Gdim=1 and a 14-dimensional algebra with gldim=Gdim=3; Q1's congruence argument is credited to Rickard. | [v1.0.1](https://github.com/vexpaer/justsomepaper/releases/tag/mo366759-symmetric-cartan-v1.0.0) | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/mo366759-symmetric-cartan-lean.yml) — partial coordinate-level Lean only; A2 associativity/module axioms are not formalized. Python finite checks included. | 🐕 **D** |
 
-### Graph theory (62)
+### Graph theory (63)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [Exact asymptotic rank of all odd-cycle graph tensors $C_{2k+1}$ via a two-Ptolemy path-averaged selection inequality](papers/odd-cycle-graph-tensors-asymptotic-rank/) | 🟡 Provisional first complete determination of $\widetilde{\operatorname{R}}_{\mathbb{F}}(\mathsf{GT}_n(C_{2k+1})) = n^{2k + \frac{1}{4(2k-1)}}$ for all odd cycles $C_{2k+1}$ ($k \ge 3$: $C_7, C_9, C_{11}, \dots$) and a Reshetnyak-free two-Ptolemy proof covering all $m = 2k+1 \ge 5$, resolving both §7 open problems of Anand (`arXiv:2611.36285v1`, which settled $C_5$) conditional on OpenAI Preprint 379 ($\mathrm{CAT}(0)$ spectral geometry & rectangular MM) and Zhou (`arXiv:2610.34273`). Extends to separated set-multilinear complexity of $\operatorname{tr}(A_0\cdots A_{2k})$ and odd-cycle GHZ-to-EPR conversion rates. | Preprint on `main` | 未形式化 (not Lean-formalized; no CI badge); exact algebraic proof (`paper.tex`, `pdflatex` 9 pp., 0 errors) + 4-suite SymPy / 50-digit `mpmath` / adversarial NumPy verification [`verify_odd_cycles.py`](papers/odd-cycle-graph-tensors-asymptotic-rank/verify_odd_cycles.py) (4/4 PASS) | 🥚 Pending |
 | [WOWII Conjecture 384b — Max-Cut 2-domination partial bounds](papers/wowii-graph-conjecture-384b-maxcut/) | 🟡 Provisional first partial proof: a Max-Cut 2-domination bound on vertices of degree at least three, the triangle-count bound, and several unconditional 384b regimes; the full conjecture remains open. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/wowii-graph-conjecture-384b-maxcut-v1.0.0) | [Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/wowii-graph-conjecture-384b-maxcut-lean.yml) — Lean 4.36.0, Init-only; six core modules / 1,631 lines, zero sorry; CI replays build and axiom audit; Python 4/4 suites passed. | 🥚 Pending |
 | [Gallian–Schoenhard Conjecture 4.12 — strongly even harmonious star forests](papers/gallian-schoenhard-strongly-even-harmonious-stars/) | Refutes the 2014 conjecture: for every n ≥ 3, S_n ∪ kP₂ is impossible when k ≥ n, via a universal quadratic excess inequality; exact thresholds through n = 10. | [v1.0.1](https://github.com/vexpaer/justsomepaper/releases/tag/gallian-schoenhard-strongly-even-harmonious-stars-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/gallian-schoenhard-strongly-even-harmonious-stars-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/gallian-schoenhard-strongly-even-harmonious-stars-lean.yml) Lean 4.36.0, Init-only; general inequality, infinite refutation family, positive construction and exact n = 3, 4, 5 cases; Python: 2,548 constructions + 8 witnesses. | 🥚 Pending |
 | [Erickson et al. — odd-modulus friendship cordiality](papers/erickson-odd-zm-cordial/) | 🟡 Provisional first proof of the odd-modulus branch of Conjecture 7.2: every F_n is Z_m-cordial for odd m ≥ 1 and n ≥ 1. Credits prior 3 ∣ m, m=5,7 and m ≡ 1 (mod 8) cases; the even-modulus branch remains open. | [v1.0.1](https://github.com/vexpaer/justsomepaper/releases/tag/erickson-odd-zm-cordial-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/erickson-odd-zm-cordial-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/erickson-odd-zm-cordial-lean.yml) Lean 4.36.0, Init-only; 13 modules + root; 6,631 lines / 334 declarations; zero sorry/admit/native_decide/custom axioms; CI build and axiom audit; Python 5,886/5,886. | 🐇 **P** |

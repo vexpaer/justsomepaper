@@ -127,7 +127,7 @@ theorem pairedTotal_eq (a c : m → q → ℝ) :
   intro i _
   exact pairedEffect_sum a c i
 
-omit [DecidableEq m] in
+omit [Fintype q] [DecidableEq m] in
 theorem pairedPOVM_complete (a c : m → q → ℝ)
     (h : (1 - ∑ i, (Matrix.vecMulVec (a i) (a i) +
        Matrix.vecMulVec (c i) (c i)) : Matrix q q ℝ).PosSemidef) :
@@ -302,6 +302,7 @@ theorem posSemidef_fromBlocks_diag
   rw [← hEq]
   exact hL.add hR
 
+omit [DecidableEq m] in
 /-- A contraction on the complement, together with a sufficiently small
 support scaling, gives a genuine finite POVM on the full direct-sum space.
 The plus/minus effects are positive and the residual effect is positive. -/

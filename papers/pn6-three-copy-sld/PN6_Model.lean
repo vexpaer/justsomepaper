@@ -23,7 +23,8 @@ theorem exp_directional_derivative_at_zero (A : Matrix n n ℂ) :
       @LinearMap ℝ ℝ _ _ (RingHom.id ℝ) (Matrix n n ℂ) ℂ
         Matrix.linftyOpNormedRing.toAddCommGroup.toAddCommMonoid _
         (NormedAlgebra.toNormedSpace (Matrix n n ℂ)).toModule _)
-  simpa [ev] using ev.hasFDerivAt.comp_hasDerivAt 0 (hasDerivAt_exp_smul_const A (0 : ℝ))
+  simpa [ev, Function.comp_def, LinearMap.coe_toContinuousLinearMap'] using
+    ev.hasFDerivAt.comp_hasDerivAt 0 (hasDerivAt_exp_smul_const A (0 : ℝ))
 
 theorem exp_fderiv_at_zero :
     HasFDerivAt (exp : Matrix n n ℂ → Matrix n n ℂ)
@@ -48,7 +49,9 @@ theorem conjugation_derivative_at_zero (A rho : Matrix n n ℂ) :
       @LinearMap ℝ ℝ _ _ (RingHom.id ℝ) (Matrix n n ℂ) ℂ
         Matrix.linftyOpNormedRing.toAddCommGroup.toAddCommMonoid _
         (NormedAlgebra.toNormedSpace (Matrix n n ℂ)).toModule _)
-  simpa [ev, sub_eq_add_neg] using ev.hasFDerivAt.comp_hasDerivAt 0 h
+  simpa [ev, Function.comp_def, LinearMap.coe_toContinuousLinearMap',
+    Pi.mul_apply, Matrix.add_apply, Matrix.neg_apply, sub_eq_add_neg] using
+    ev.hasFDerivAt.comp_hasDerivAt 0 h
 
 /-- Conjugation by the matrix exponential and its inverse preserves rank. -/
 theorem conjugation_preserves_rank (A rho : Matrix n n ℂ) :

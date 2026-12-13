@@ -17501,7 +17501,7 @@ private theorem thm_small_case2b {m : ℕ} {v : Fin m → ℂ} {r R R2 : ℝ}
     (hR_pos : 0 < R) (hR80 : (80 : ℝ) ≤ R)
     (hR2_eq_sum : R2 = ∑ k : Fin m, ‖v k‖ ^ 2) (hR2_le : R2 ≤ R ^ 2)
     (hv_le : ∀ k : Fin m, ‖v k‖ ≤ r)
-    (hF_def : F = fun t => ∏ k : Fin m, ((1 : ℂ) - (t : ℂ) * v k))
+    (hF_def : F = fun t : ℝ => ∏ k : Fin m, ((1 : ℂ) - (t : ℂ) * v k))
     (hZ_def : Z = ∑ k : Fin m, v k) (hΓ_def : Γ = ∑ k : Fin m, v k ^ 2)
     (hγ_def : γ = Γ / (R : ℂ) ^ 2)
     (hZre_nn : 0 ≤ Z.re) (hZ10 : ‖Z‖ < 10 * R)
@@ -17540,7 +17540,7 @@ private theorem thm_small_case2b {m : ℕ} {v : Fin m → ℂ} {r R R2 : ℝ}
           exact ht.2.trans h6
         rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg ht.1]
         nlinarith only [ht1, hv_le k, hr_hi, norm_nonneg (v k)]
-      exact (complex_log_one_sub_cubic htv).1
+      simpa only [neg_mul] using (complex_log_one_sub_cubic htv).1
     rw [hF_def, hZ_def, hΓ_def]
     dsimp [E]
     calc ∏ k : Fin m, ((1 : ℂ) - (t : ℂ) * v k)
@@ -17576,7 +17576,7 @@ private theorem thm_small_case2b {m : ℕ} {v : Fin m → ℂ} {r R R2 : ℝ}
         (209 / 100000000 : ℝ) * R * t ^ 3 * ‖v k‖ ^ 2 := fun k => by
       have htv : ‖(t : ℂ) * v k‖ ≤ r * t := by
         rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg ht.1]
-        exact mul_le_mul_of_nonneg_left (hv_le k) ht.1
+        simpa only [mul_comm r t] using mul_le_mul_of_nonneg_left (hv_le k) ht.1
       have htv_lt : ‖(t : ℂ) * v k‖ < 1 := by nlinarith only [htv, ht1, hr_hi, hr_pos]
       have hc3 := (complex_log_one_sub_cubic htv_lt).2
       have hden : (1999 / 2000 : ℝ) ≤ 1 - ‖(t : ℂ) * v k‖ := by
@@ -17589,22 +17589,30 @@ private theorem thm_small_case2b {m : ℕ} {v : Fin m → ℂ} {r R R2 : ℝ}
         have ht3_nn : 0 ≤ t ^ 3 := pow_nonneg ht.1 3
         nlinarith only [hvk3, ht3_nn]
       have hcoef : r / (3 * (1999 / 2000 : ℝ)) ≤ (209 / 100000000 : ℝ) * R := by
+        rw [div_le_iff₀ (by norm_num)]
         nlinarith only [hr_hi, hR80]
+      have ht0 : 0 ≤ t := ht.1
+      have hnum_nn : 0 ≤ r * t ^ 3 * ‖v k‖ ^ 2 :=
+        mul_nonneg (mul_nonneg hr_pos.le (pow_nonneg ht0 3)) (sq_nonneg _)
+      have hprod_nn : 0 ≤ t ^ 3 * ‖v k‖ ^ 2 :=
+        mul_nonneg (pow_nonneg ht0 3) (sq_nonneg _)
       calc ‖Complex.log ((1 : ℂ) - (t : ℂ) * v k) + (t : ℂ) * v k +
               ((t : ℂ) * v k) ^ 2 / 2‖
           ≤ ‖(t : ℂ) * v k‖ ^ 3 / (3 * (1 - ‖(t : ℂ) * v k‖)) := hc3
         _ ≤ (r * t ^ 3 * ‖v k‖ ^ 2) / (3 * (1999 / 2000 : ℝ)) :=
-            div_le_div₀ (by positivity) hcub (by norm_num) (by linarith only [hden])
+            div_le_div₀ hnum_nn hcub (by norm_num) (by linarith only [hden])
         _ = (r / (3 * (1999 / 2000 : ℝ))) * (t ^ 3 * ‖v k‖ ^ 2) := by ring
         _ ≤ ((209 / 100000000 : ℝ) * R) * (t ^ 3 * ‖v k‖ ^ 2) :=
-            mul_le_mul_of_nonneg_right hcoef (by positivity)
+            mul_le_mul_of_nonneg_right hcoef hprod_nn
         _ = (209 / 100000000 : ℝ) * R * t ^ 3 * ‖v k‖ ^ 2 := by ring
+    have hcoeff_nn : 0 ≤ (209 / 100000000 : ℝ) * R * t ^ 3 :=
+      mul_nonneg (mul_nonneg (by norm_num) hR_pos.le) (pow_nonneg ht.1 3)
     calc ‖E t‖
         ≤ ∑ k : Fin m, ((209 / 100000000 : ℝ) * R * t ^ 3 * ‖v k‖ ^ 2) :=
           h1.trans (Finset.sum_le_sum fun k _ => hpt k)
       _ = (209 / 100000000 : ℝ) * R * t ^ 3 * R2 := by rw [hR2_eq_sum, ← Finset.mul_sum]
       _ ≤ (209 / 100000000 : ℝ) * R * t ^ 3 * R ^ 2 :=
-          mul_le_mul_of_nonneg_left hR2_le (by positivity)
+          mul_le_mul_of_nonneg_left hR2_le hcoeff_nn
       _ = (209 / 100000000 : ℝ) * (R * t) ^ 3 := by ring
   have hmain2b := t54_case2_bounded_z_main (F := F) (E := E) (Z := Z) (γ := γ) (R := R)
     hR80 hZre_nn hγ_re hF_cont.continuousOn hF_form hE_bd
@@ -17643,12 +17651,13 @@ private theorem thm_small_case2b {m : ℕ} {v : Fin m → ℂ} {r R R2 : ℝ}
       rw [hsplit_I]; ring
     rw [heq]
     exact norm_sub_le _ _
-  rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg hR_pos.le] at htri2
+  simp only [norm_mul, Complex.norm_real, Real.norm_of_nonneg hR_pos.le] at htri2
   linarith only [hgauss, htri1, htri2, hmain2b, htail2b, hRI_lt]
 
+set_option maxHeartbeats 1600000 in
+set_option linter.constructorNameAsVariable false in
 /-- **Paper Theorem `thm:t54` (Complete Small-Offset Regime)**:
     No `NormalizedCounterexample m` exists with `0 < r₁ ≤ 1/2000` and `n = m + 1 ≥ 10^{3500}`. -/
-set_option maxHeartbeats 1600000 in
 theorem thm_small_normalized {m : ℕ} (nc : NormalizedCounterexample m)
     (hm_ge : (10 : ℝ) ^ 3500 ≤ ((m + 1 : ℕ) : ℝ))
     (hr_hi : ‖nc.z 0 - nc.b‖ ≤ (1 / 2000 : ℝ)) :

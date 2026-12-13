@@ -23,7 +23,7 @@ Summing over the orthogonal components gives Jeff's original identity by Pythago
 3. The condition n_k > 1 forces the relevant root-coroot pairings into {0,1}.
 4. The componentwise identity follows, and Pythagoras gives the requested sum.
 
-The manuscript also explains the 1 - 1/h(D) discrepancy when n_k=1, and corrects the G2 Example 5a typo in the original question.
+The manuscript also explains the 1 - 1/h(D) discrepancy when n_k=1, and clarifies that the current MathOverflow text lists n_1=3 correctly, while the displayed final label should be n_2=2 rather than n_1^vee=1.
 
 ## Priority audit
 

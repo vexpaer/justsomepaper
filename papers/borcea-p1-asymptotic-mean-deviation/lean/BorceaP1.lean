@@ -15427,7 +15427,7 @@ theorem compact_outside_local_normalized {m : ℕ} (nc : NormalizedCounterexampl
           ≤ ∑ _k : Fin m, (1 : ℝ) := by
             refine Finset.sum_le_sum fun k _ => ?_
             dsimp [q]; rw [norm_inv, inv_pow]
-            exact inv_le_one_of_one_le₀ (by nlinarith [nc.hcrit k])
+            exact inv_le_one_of_one_le₀ (by nlinarith only [nc.hcrit k])
         _ = (m : ℝ) := by
             rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one]
     have hν0 : 0 ≤ ν := by
@@ -15480,7 +15480,7 @@ theorem compact_outside_local_normalized {m : ℕ} (nc : NormalizedCounterexampl
       rw [norm_mul, hZ_norm]
       have hexp_split : Real.exp (1 - r - ((m + 1 : ℕ) : ℝ) * ρ ^ 2 / 8) =
           Real.exp (1 - r) * Real.exp (-(((m + 1 : ℕ) : ℝ) * ρ ^ 2 / 8)) := by
-        rw [← Real.exp_add]; congr 1; ring
+        rw [← Real.exp_add, sub_eq_add_neg]
       have h1 : ((m : ℝ) * r * (Real.sqrt s * Real.sqrt (1 - ν / s))) * ‖I‖ ≤
           ((m : ℝ) * r * (Real.sqrt s * Real.sqrt (1 - ν / s))) *
             ((((m + 1 : ℕ) : ℝ)⁻¹) *

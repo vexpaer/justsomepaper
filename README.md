@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**237 research paper directories · 50 independent formalizations · 287 indexed projects**
+**238 research paper directories · 50 independent formalizations · 288 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -16,7 +16,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 | 🐇 **P** | 45–64 | **Poor** — Incremental progress or partial bound | 158 |
 | 🐕 **D** | 25–44 | **Dreadful** — Minor note or narrow observation | 54 |
 | 🧌 **T** | 0–24 | **Troll** — Routine exercise or elementary note | 11 |
-| 🥚 Pending | — | **Pending** — Awaiting O.W.L. assessment | 5 |
+| 🥚 Pending | — | **Pending** — Awaiting O.W.L. assessment | 6 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional; points are open-ended, with no total or component ceiling. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json) · [2026-12-12 independent O reassessment](docs/owl-rerating-2026-12-12.md)
 
@@ -35,6 +35,7 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [MO 203695 — q-binomial alternating-sum conjectures](papers/mo203695-qbinomial-identities/) | 🟡 Provisional first proofs of both 2015 alternating-sum evaluations; the known Cigler base identity and related involution are credited as prior work. The incoming draft's Conjecture 2 RHS and q-Pfaff balance typos were corrected against the original MO post and Lean theorem. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mo203695-qbinomial-identities-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo203695-qbinomial-identities-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo203695-qbinomial-identities-lean.yml) Lean 4.36.0, Init-only; 8 files, 5,388 lines, 224 declarations, 0 sorry; CI build, axiom audit and exact-rational Python 5/5. | 🥚 Pending |
 | [Montaldi–Soulière–Tokieda — alternating cylinder vortices](papers/cylinder-alternating-vortex-equilibria/) | 🟡 Provisional first: asymmetric four-vortex nonexistence and a six-vortex non-regular branch; symmetric four-vortex classification is prior (Safonova–Demina–Kudryashov 2018). The broad MST 2003 alternating-sign existence statement requires reconciliation. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/cylinder-alternating-vortex-equilibria-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/cylinder-alternating-vortex-equilibria-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/cylinder-alternating-vortex-equilibria-lean.yml) Pure Lean 4.36.0; 9 files, 4,501 lines, 99 declarations, 0 sorry; CI build, axiom audit and SymPy checks. | 🥚 Pending |
 | [The sharp quarter threshold for highly flagged quantum measurements](papers/flagged-povm-quarter-threshold/) | Exact highly flagged limit 1/4 and full Gaussian visibility curve; unrestricted native guarantee 1/15. Finite N22 remains open. | [v1.2.0](https://github.com/vexpaer/justsomepaper/releases/tag/flagged-povm-quarter-threshold-v1.2.0) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/flagged-povm-quarter-threshold.yml?branch=main&label=Lean%20%2B%20CI)](https://github.com/vexpaer/justsomepaper/actions/workflows/flagged-povm-quarter-threshold.yml) [Lean 4.33.1 verified v1.2.0 (11 files, 236 theorems, 64 axiom-audited, 0 sorry: pooled repair, 2,977-case & d≥50 1/15 certificates, 17500/259863, flagged calibration, `gaussian-aspect.tex` variational/repair/asymptotic core)](papers/flagged-povm-quarter-threshold/lean/README.md); MSS paving & continuous RMT/probability estimates in manuscript/Python. | 🐈 **E** |
 | [MO 511568 — Iterated free extensions by adjunction residues](papers/mo511568-adjunction-residues/) | Provisional first Q2 binary stabilization dichotomy and Q3 torsion-free unit counterexample; Q1 edge-locality and prior-art discussion. | [v1.0.1](https://github.com/vexpaer/justsomepaper/releases/tag/mo511568-adjunction-residues-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mo511568-adjunction-residues-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mo511568-adjunction-residues-lean.yml) One-step obstruction and explicit counterexample; full tower induction not encoded. | 🐇 **P** |
@@ -173,7 +174,7 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [Barrientos–Hevia (1996) — 2-equitable wheel conjecture](papers/barrientos-hevia-wheel-2-equitable/) | 🟡 Provisional first complete resolution: for n ≡ 3 (mod 4), W_n is 2-equitable iff n ≠ 3; closed-form labeling for every n ≥ 7 and impossibility for W₃ = K₄. | [v1.0.1](https://github.com/vexpaer/justsomepaper/releases/tag/barrientos-hevia-wheel-2-equitable-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/barrientos-hevia-wheel-2-equitable.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/barrientos-hevia-wheel-2-equitable.yml) Lean 4.36.0, Init-only; six Lean files, 0 sorry; CI replays build, axiom audit, Python checks, and manuscript compilation. | 🐇 **P** |
 | [Somashekara–Veena (2012) — pentagonal sum labeling of cycles](papers/somashekara-veena-pentagonal-sum-cycles/) | 🟡 Provisional first complete classification: $C_n$ admits a pentagonal sum labeling iff $n\not\equiv1\pmod4$ and $n\notin\{3,4,6,10\}$; resolves the cycle open problem recorded in Gallian 28th ed. (2025), §7.30. | [v1.0.1](https://github.com/vexpaer/justsomepaper/releases/tag/pentagonal-sum-cycles-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/pentagonal-sum-cycles-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/pentagonal-sum-cycles-lean.yml) Lean 4.36.0, Init-only; 7 modules / 2,264 lines, 138 declarations; 0 sorry/native_decide/custom axioms; supplied 16/16 build; Python 1,495 checks through $n\le2000$. | 🦌 **A** |
 
-### Combinatorics and discrete mathematics (29)
+### Combinatorics and discrete mathematics (30)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |

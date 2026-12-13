@@ -24,9 +24,29 @@
     "P": 158,
     "D": 55,
     "T": 11,
-    "Pending": 24
+    "Pending": 25
   },
   "projects": {
+    "papers/lie-algebra-structure-tensors-asymptotic-rank": {
+      "grade": null,
+      "assessment": "pending",
+      "total": null,
+      "scores": {
+        "difficulty": null,
+        "originality": null,
+        "importance": null,
+        "reach": null,
+        "history_attention": null,
+        "method_innovation": null
+      },
+      "basis": "Provisional first all-n asymptotic rank lower bounds for classical simple Lie algebra structure tensors T_{sl_n} (L(n) > max(n^2-1, (2/3)n^{9/4}) for every n>=2; exact sl_3 bound 3*2^(1/12)+2^(77/24)/sqrt(3) = 8.5147348... > 8; asymptotic c* = 0.7714064821...), closed-form isotropic 3-grading refutations for T_{so_n} (n in {3,4,6} and n>=12) and T_{sp_{2m}} (m=1 and m>=10), exact asymptotic rank exponent lim log_N R~(T_g) = omega(C) >= 9/4, and Schur's-lemma exact quantum functional F_{(1/3,1/3,1/3)}(|Phi_k>) = d >= Q~ proving strict asymptotic SLOCC irreversibility for all |Phi_{su(n)}> (n>=2) with ratio Omega(d^{1/8}) and exponent liminf >= omega(C)/2 >= 9/8 (crediting OpenAI Preprint 379 and Zhou arXiv:2611.38525v3 for n=2). Unformalized (5/5 verification PASS). Entered as Pending awaiting independent O-gate audit under RATING_POLICY.md v1.3.",
+      "evidence": [
+        "papers/lie-algebra-structure-tensors-asymptotic-rank/paper.tex",
+        "papers/lie-algebra-structure-tensors-asymptotic-rank/verify_round16.py",
+        "papers/lie-algebra-structure-tensors-asymptotic-rank/README.md"
+      ],
+      "assessment_date": "2026-12-13"
+    },
     "papers/excitation-capped-w-state-bjorklund-kaski-asymptotic-rank": {
       "grade": null,
       "assessment": "pending",

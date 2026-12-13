@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this research note or verification script, please cite it as below."
-title: "Unconditional Euclidean-Spectral Barriers for the Cohn-Umans Group-Theoretic Matrix Multiplication Framework: Refutation of the Abelian SDPP Conjecture and Exact Rectangular STPP/USP Bounds"
+title: "Euclidean-Spectral Bounds for the Cohn-Umans Framework"
 authors:
   - family-names: "Wang"
     given-names: "Ximing"

@@ -35,10 +35,12 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           elan toolchain install leanprover/lean4:v4.36.0
       - name: Build supplied Lean project and audit axioms
-        working-directory: papers/mo518328-bipartite-d-stability/original-source
+        working-directory: papers/mo518328-bipartite-d-stability
         run: |
           set -euo pipefail
-          unzip -q ../original_submission_bundle.zip -d .
+          mkdir -p original-source
+          unzip -q original_submission_bundle.zip -d original-source
+          cd original-source
           lean --version
           lake build
           cat > AxiomAudit.lean <<'LEAN'

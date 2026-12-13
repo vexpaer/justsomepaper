@@ -32,8 +32,7 @@ theorem witnessFunctional_realProduct (u v : Fin 3 → ℝ) :
     witnessFunctional (realProduct u v) =
       choiFormReal (u 0) (u 1) (u 2) (v 0) (v 1) (v 2) := by
   unfold witnessFunctional realProduct
-  simp only [Fintype.sum_prod_type, Fin.sum_univ_succ, Fin.sum_univ_zero,
-    Finset.sum_empty]
+  simp only [Fintype.sum_prod_type, Fin.sum_univ_succ, Fin.sum_univ_zero]
   norm_num [compressedW, choiW, choiFormReal]
   ring
 
@@ -67,7 +66,7 @@ theorem complexProductRealPart_eq (u : Fin 3 → ℝ) (v : Fin 3 → ℂ) :
     complexProductRealPart u v =
       realProduct u (fun a => (v a).re) + realProduct u (fun a => (v a).im) := by
   ext r c
-  simp [complexProductRealPart, realProduct, Complex.mul_re, Complex.star_def]
+  simp [complexProductRealPart, realProduct, Complex.mul_re]
   ring
 
 theorem witnessFunctional_complexProduct_nonneg (u : Fin 3 → ℝ) (v : Fin 3 → ℂ) :
@@ -240,7 +239,7 @@ theorem smallerCopy_finitePOVM_trace_saturation_impossible
   simp_rw [← mul_div_assoc, ← Finset.sum_div] at hCov
   have h := (div_eq_iff hd').mp hCov
   rw [h]
-  norm_num <;> ring
+  norm_num; ring
 
 
 end MeasurementBridge

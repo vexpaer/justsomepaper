@@ -118,7 +118,7 @@ def pairedTotal (a c : m → q → ℝ) : Matrix q q ℝ :=
 def residualEffect (a c : m → q → ℝ) : Matrix q q ℝ :=
   1 - pairedTotal a c
 
-omit [DecidableEq q] [DecidableEq m] in
+omit [Fintype q] [DecidableEq q] [DecidableEq m] in
 theorem pairedTotal_eq (a c : m → q → ℝ) :
     pairedTotal a c =
       ∑ i, (Matrix.vecMulVec (a i) (a i) + Matrix.vecMulVec (c i) (c i)) := by
@@ -127,6 +127,7 @@ theorem pairedTotal_eq (a c : m → q → ℝ) :
   intro i _
   exact pairedEffect_sum a c i
 
+omit [DecidableEq m] in
 theorem pairedPOVM_complete (a c : m → q → ℝ)
     (h : (1 - ∑ i, (Matrix.vecMulVec (a i) (a i) +
        Matrix.vecMulVec (c i) (c i)) : Matrix q q ℝ).PosSemidef) :
@@ -161,7 +162,6 @@ theorem exists_positive_support_scale (v : m → q → ℝ) :
   have hEq : t^2 * C = C / (1 + C)^2 := by
     dsimp [t]
     field_simp [ne_of_gt hden]
-    <;> ring
   have hcoef : t^2 * C < 1 := by rw [hEq]; exact hratio
   refine ⟨t, ht, ?_, ?_⟩
   · simpa [C] using hcoef
@@ -198,6 +198,7 @@ theorem exists_positive_support_scale (v : m → q → ℝ) :
       _ = (t^2 * (∑ i, ∑ j, (v i j)^2)) * (∑ j, (z j)^2) := by
         simp [C, Z]
 
+omit [DecidableEq m] in
 /-- A finite family can be scaled so that its rank-one effects leave a
 strictly positive residual operator on the support space. -/
 theorem exists_scaled_support_residual (v : m → q → ℝ) :
@@ -223,7 +224,7 @@ theorem exists_scaled_support_residual (v : m → q → ℝ) :
         _ = ∑ x, ∑ y, ∑ i,
             ((t * v i x) * z x) * ((t * v i y) * z y) := by
           simp [dotProduct, Matrix.mulVec, Matrix.of_apply, Matrix.vecMulVec,
-            Finset.sum_mul, Finset.mul_sum, mul_assoc, mul_left_comm, mul_comm]
+            Finset.mul_sum, mul_left_comm, mul_comm]
         _ = ∑ x, ∑ i, ∑ y,
             ((t * v i x) * z x) * ((t * v i y) * z y) := by
           apply Finset.sum_congr rfl
@@ -295,7 +296,7 @@ theorem posSemidef_fromBlocks_diag
     ext x y
     cases x <;> cases y <;>
       simp [L, R, leftInclusion, rightInclusion, Matrix.mul_apply,
-        Matrix.conjTranspose_apply, Matrix.fromBlocks_apply₁₁,
+        Matrix.fromBlocks_apply₁₁,
         Matrix.fromBlocks_apply₁₂, Matrix.fromBlocks_apply₂₁,
         Matrix.fromBlocks_apply₂₂]
   rw [← hEq]

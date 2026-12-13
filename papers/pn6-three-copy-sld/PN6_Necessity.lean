@@ -39,7 +39,7 @@ theorem absSq_zero (z : ℂ) (h : absSq z = 0) : z = 0 := by
 theorem absSq_sub_real_mul (z v : ℂ) (u : ℝ) :
     absSq (z - (u : ℂ) * v) =
       absSq z + u^2 * absSq v - 2 * u * (star v * z).re := by
-  simp [absSq, Complex.mul_re, Complex.mul_im, Complex.star_def]
+  simp [absSq, Complex.mul_re, Complex.mul_im]
   ring
 
 def productMatrix (u : m → p → ℝ) (v : m → s → ℂ) :
@@ -82,6 +82,7 @@ theorem zero_residual_energy_forces_product (u : m → p → ℝ)
       (hrow r (Finset.mem_univ r)) k (Finset.mem_univ k)
   exact sub_eq_zero.mp (absSq_zero _ hk)
 
+omit [Fintype p] [Fintype s] in
 /-- Completeness of the complement frame preserves the stacked SLD Gram. -/
 theorem frame_gram (B : Matrix (p × s) c ℂ) (W : Matrix c m ℂ)
     [DecidableEq c] (hW : W * Wᴴ = 1) :
@@ -99,7 +100,7 @@ theorem matrixEnergy_eq_gramTrace (Y : Matrix (p × s) m ℂ) :
   apply Finset.sum_congr rfl
   intro r _
   simp [Matrix.mul_apply, Matrix.conjTranspose_apply, Complex.mul_re,
-    Complex.star_def, absSq, pow_two]
+    absSq, pow_two]
 
 theorem estimatorEnergy_scale (t : ℝ) (u : m → p → ℝ)
     (v : m → s → ℂ) :
@@ -137,12 +138,13 @@ theorem trace_saturation_forces_product_gram
         2 * crossEnergy (fun k i => lam * theta k i) v (B * W) := by
     rw [hEnergy, estimatorEnergy_scale, crossEnergy_scale, hCov, hLocal]
     field_simp [ne_of_gt hlam]
-    <;> ring
+    ring
   have hProduct := zero_residual_energy_forces_product
     (fun k i => lam * theta k i) v (B * W) hEq
   rw [← hGram, hProduct]
 
 
+omit [Fintype p] [Fintype s] in
 /-- Local compression of a product Gram preserves its real-parameter,
 complex-support product decomposition. The map f need not be surjective. -/
 theorem compressed_product_gram_realPart
@@ -154,7 +156,7 @@ theorem compressed_product_gram_realPart
     productMatrix]
   apply Finset.sum_congr rfl
   intro k _
-  simp [Complex.mul_re, Complex.mul_im, Complex.star_def]
+  simp [Complex.mul_re, Complex.mul_im]
   ring
 
 /-- A witness negative on a compressed SLD Gram excludes rank-one trace
@@ -203,6 +205,7 @@ theorem trace_saturation_excluded_by_witness
       hWitness (fun i => lam * theta k i) (fun a => v k (f a))
   linarith
 
+omit [Fintype p] [Fintype s] in
 /-- The complement-frame contraction implies positivity of the Gram loss. -/
 theorem gramDifference_posSemidef [DecidableEq c]
     (B : Matrix (p × s) c ℂ) (W : Matrix c m ℂ)
@@ -247,7 +250,7 @@ of the full SLD Gram. The proof uses positivity of the discarded Gram and
 the sum-of-squares equality case. -/
 theorem trace_saturation_forces_product_gram_of_contraction
     [DecidableEq c] (B : Matrix (p × s) c ℂ) (W : Matrix c m ℂ)
-    (theta : m → p → ℝ) (v : m → s → ℂ) (d lam : ℝ) (hlam : 0 < lam)
+    (theta : m → p → ℝ) (v : m → s → ℂ) (d lam : ℝ) (_hlam : 0 < lam)
     (hContract : (1 - W * Wᴴ).PosSemidef)
     (hTrace : (∑ r : p × s, ((B * Bᴴ) r r).re) =
       d * lam * (Fintype.card p : ℝ))

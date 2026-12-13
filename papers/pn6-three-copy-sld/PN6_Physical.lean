@@ -48,8 +48,7 @@ def physicalBlockEntry (C : Matrix (Fin 12) (Fin 12) ℝ)
 def complementIndexEquiv : Fin 4032 ≃ ComplementIndex :=
   (Fintype.equivFinOfCardEq (show Fintype.card ComplementIndex = 4032 by
     simp only [ComplementIndex, ExcitationIndex, Fintype.card_sum, Fintype.card_prod,
-      Fintype.card_fin]
-    norm_num)).symm
+      Fintype.card_fin])).symm
 
 def threeCopySLDBlock (C : Matrix (Fin 12) (Fin 12) ℝ) :
     Fin 3 → Fin 64 → Fin 4032 → ℝ :=
@@ -79,8 +78,7 @@ theorem excitation_copy_gram (C : Matrix (Fin 12) (Fin 12) ℝ)
   simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, star_trivial,
     Matrix.smul_apply, smul_eq_mul] at h
   rw [h]
-  simp [copyBlock, Matrix.submatrix, Matrix.kronecker_apply, Matrix.one_apply]
-  <;> ring
+  simp [copyBlock, Matrix.submatrix, Matrix.one_apply]
 
 /-- The physical three-copy block uses one-complement excitations of the
 same one-copy block C. Its Gram is exactly the already-certified operator. -/
@@ -91,21 +89,24 @@ theorem threeCopySLDBlock_gram (C : Matrix (Fin 12) (Fin 12) ℝ)
   ext r c
   rw [threeCopyGram_eq_sum_copyBlocks]
   simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, star_trivial,
-    stackedSLDBlock, threeCopySLDBlock]
-  rw [Equiv.sum_comp complementIndexEquiv, Fintype.sum_sum_type]
+    stackedSLDBlock, threeCopySLDBlock, Matrix.smul_apply, smul_eq_mul,
+    Matrix.add_apply]
+  rw [Equiv.sum_comp complementIndexEquiv
+    (fun l => physicalBlockEntry C (r.1, r.2) l * physicalBlockEntry C (c.1, c.2) l),
+    Fintype.sum_sum_type]
   simp only [physicalBlockEntry, zero_mul, Finset.sum_const_zero, add_zero]
   rw [Fintype.sum_prod_type]
   have hsum : (∑ k : Fin 3, ∑ qd : Fin 12 × Fin 16,
-      excitationEntry C k r qd.1 qd.2 *
-      excitationEntry C k c qd.1 qd.2) =
+      excitationEntry C k (r.1, r.2) qd.1 qd.2 *
+      excitationEntry C k (c.1, c.2) qd.1 qd.2) =
       ∑ k : Fin 3, (1 / 20 : ℝ) * copyBlock k r c := by
     apply Finset.sum_congr rfl
     intro k _
     rw [Fintype.sum_prod_type]
     exact excitation_copy_gram C hC k r c
   rw [hsum]
-  norm_num [Fin.sum_univ_succ, Matrix.smul_apply, smul_eq_mul, Matrix.add_apply]
-  <;> ring
+  simp only [Fin.sum_univ_three]
+  ring
 
 
 /-- Unconditional existence of the real finite-dimensional three-copy
@@ -173,7 +174,6 @@ abbrev TwoCopyComplement :=
 
 theorem twoCopyComplement_card : Fintype.card TwoCopyComplement = 240 := by
   simp only [TwoCopyComplement, Fintype.card_sum, Fintype.card_prod, Fintype.card_fin]
-  norm_num
 
 def twoCopyBlock (C : Matrix (Fin 12) (Fin 12) ℝ) :
     Matrix (Fin 3 × TwoCopySupport) TwoCopyComplement ℂ :=
@@ -261,7 +261,7 @@ theorem twoCopyGram_partialTrace (i j : Fin 3) :
     (∑ a : TwoCopySupport, twoCopyGram i j a a) =
       (152 / 5 : ℝ) * (if i = j then 1 else 0) := by
   rw [Fintype.sum_prod_type]
-  simp only [twoCopyGram, if_pos rfl]
+  simp only [twoCopyGram, ↓reduceIte]
   have h₁ : (∑ a : Fin 4, ∑ b : Fin 4, oneCopyGram i j a a) =
       4 * (∑ a : Fin 4, oneCopyGram i j a a) := by
     simp [Finset.sum_const, ← Finset.mul_sum]
@@ -309,20 +309,14 @@ theorem twoCopyBlock_compression (C : Matrix (Fin 12) (Fin 12) ℝ)
         Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) ℝ) = compressedH2 := by
   ext r a
   rw [twoCopyBlock_gram_re C hC]
-  have he : activeEmbed r.2 = activeEmbed a.2 ↔ r.2 = a.2 := by
-    constructor
-    · intro h
-      apply Fin.ext
-      exact congrArg Fin.val h
-    · intro h
-      rw [h]
   by_cases h : r.2 = a.2
   · simp [twoCopyGram, oneCopyGram, compressedH2, compressedH2Int,
-      compressedH1Int, activeWithSpectator, activeEmbed, he, h,
+      compressedH1Int, activeWithSpectator, activeEmbed, h,
       Int.cast_add]
-    <;> ring
+    ring
   · simp [twoCopyGram, oneCopyGram, compressedH2, compressedH2Int,
-      compressedH1Int, activeWithSpectator, activeEmbed, he, h]
+      compressedH1Int, activeWithSpectator, activeEmbed, h,
+      Fin.val_ne_of_ne h]
 
 /-- For the same C that supplies the three-copy construction, every finite
 one-copy POVM with diagonal local unbiasedness fails to attain trace 60/19.
@@ -343,7 +337,7 @@ theorem oneCopy_finitePOVM_not_saturating
     (oneCopyBlock C) E theta 4 (19/20) (by norm_num) (by norm_num)
     hE hComplete (oneCopyBlock_trace C hC) hLocal activeEmbed
     (Or.inl (oneCopyBlock_compression C hC))
-  convert h using 1 <;> norm_num
+  convert h using 1; norm_num
 
 /-- For the same base factor, all finite two-copy POVMs fail to attain
 trace 30/19 under diagonal local unbiasedness. -/
@@ -364,7 +358,7 @@ theorem twoCopy_finitePOVM_not_saturating
     (twoCopyBlock C) E theta 16 (19/10) (by norm_num) (by norm_num)
     hE hComplete (twoCopyBlock_trace C hC) hLocal activeWithSpectator
     (Or.inr (twoCopyBlock_compression C hC))
-  convert h using 1 <;> norm_num
+  convert h using 1; norm_num
 
 end
 

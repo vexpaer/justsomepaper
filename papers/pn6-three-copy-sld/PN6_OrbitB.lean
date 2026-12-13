@@ -129,7 +129,7 @@ theorem bRealFactorization (i j : Fin 3) (a b : Fin 9) :
       _ = _ := by rw [Real.sq_sqrt hw]; ring
   rw [Finset.sum_congr rfl (fun g _ => hterm g), ← Finset.sum_div, hc]
   norm_num [denomB]
-  <;> ring
+  ring
 
 end MeasurementBridge
 

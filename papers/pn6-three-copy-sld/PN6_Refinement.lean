@@ -146,7 +146,7 @@ theorem rawDerivative_effect {p s c q : Type*}
   simp only [Matrix.mul_apply, Matrix.of_apply, Finset.mul_sum, Complex.re_sum]
   apply Finset.sum_congr rfl
   intro l _
-  simp [effect, Matrix.vecMulVec, mul_assoc, mul_left_comm, mul_comm]
+  simp [effect, Matrix.vecMulVec, mul_assoc, mul_comm]
 
 omit [DecidableEq n] in
 /-- Refinement preserves the sums over outcomes and parameters, with

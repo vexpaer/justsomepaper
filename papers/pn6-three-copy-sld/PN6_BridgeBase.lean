@@ -294,7 +294,7 @@ theorem locally_unbiased {M : ℕ}
     intro m
     rw [rawPositiveDerivative_eq B u v k hLift m j,
         rawNegativeDerivative_eq B u v k hLift m j]
-    simp [estimatorPositive, estimatorNegative] <;> ring
+    simp [estimatorPositive, estimatorNegative]; ring
   change ∀ i j, (∑ m : Fin M, u m i * u m j * supportNormSq v m) =
     (3 * 64 * (19 / 20 : ℝ)) * (if i = j then 1 else 0) at hGram
   rw [Finset.sum_congr rfl (fun m hm => hterm m), ← Finset.mul_sum]
@@ -445,7 +445,7 @@ theorem threeCopyGram_partialTrace (i j : Fin 3) :
   · simp [hij] at h ⊢
     have hc : (∑ a : Fin 64, (threeCopyH20 i j a a : ℝ)) = 0 := by
       exact_mod_cast h
-    rw [hc] <;> norm_num
+    rw [hc]
 
 
 /-- Select one tensor digit and encode the other two as a Fin 16 index. -/
@@ -525,7 +525,7 @@ theorem threeCopyGram_eq_sum_copyBlocks :
   rcases r with ⟨i,a⟩
   rcases c with ⟨j,b⟩
   simp [threeCopyGram, threeCopyH20, copyBlock, Matrix.submatrix,
-    Matrix.kronecker_apply, copyIndex, copyDigit, copyRest, h20Explicit,
+    copyIndex, copyDigit, copyRest, h20Explicit,
     Matrix.one_apply, Fin.ext_iff, copyRest_zero_eq, copyRest_one_eq,
     copyRest_two_eq]
   split_ifs <;> ring
@@ -583,7 +583,7 @@ theorem exists_saturating_paired_measurement_of_gram {M : ℕ}
   have hLift : IsDouglasLift B u v k := hcoord
   have hKK : (∑ m : Fin M, Matrix.vecMulVec (k m) (k m)) = K * Kᴴ := by
     ext x y
-    simp [k, Matrix.mul_apply, Matrix.conjTranspose_apply, Matrix.vecMulVec]
+    simp [k, Matrix.mul_apply, Matrix.vecMulVec]
   have hContract : (1 - ∑ m : Fin M, Matrix.vecMulVec (k m) (k m) :
       Matrix (Fin 4032) (Fin 4032) ℝ).PosSemidef := by
     rw [hKK]

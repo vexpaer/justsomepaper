@@ -12,12 +12,18 @@ variable {n : Type*} [Fintype n] [DecidableEq n]
 
 theorem exp_directional_derivative_at_zero (A : Matrix n n ℂ) :
     HasDerivAt (fun t : ℝ => exp (t • A)) A 0 := by
-  let e := LinearMap.toContinuousLinearMap
-    ({ toFun := id, map_add' := fun _ _ => rfl, map_smul' := fun _ _ => rfl } :
-      @LinearMap ℝ ℝ _ _ (RingHom.id ℝ) (Matrix n n ℂ) (n → n → ℂ)
+  apply hasDerivAt_pi.mpr
+  intro i
+  apply hasDerivAt_pi.mpr
+  intro j
+  let ev := LinearMap.toContinuousLinearMap
+    ({ toFun := fun M : Matrix n n ℂ => M i j,
+       map_add' := fun _ _ => rfl,
+       map_smul' := fun _ _ => rfl } :
+      @LinearMap ℝ ℝ _ _ (RingHom.id ℝ) (Matrix n n ℂ) ℂ
         Matrix.linftyOpNormedRing.toAddCommGroup.toAddCommMonoid _
         (NormedAlgebra.toNormedSpace (Matrix n n ℂ)).toModule _)
-  simpa using e.hasFDerivAt.comp_hasDerivAt 0 (hasDerivAt_exp_smul_const A (0 : ℝ))
+  simpa [ev] using ev.hasFDerivAt.comp_hasDerivAt 0 (hasDerivAt_exp_smul_const A (0 : ℝ))
 
 theorem exp_fderiv_at_zero :
     HasFDerivAt (exp : Matrix n n ℂ → Matrix n n ℂ)
@@ -31,12 +37,18 @@ theorem conjugation_derivative_at_zero (A rho : Matrix n n ℂ) :
       (A * rho - rho * A) 0 := by
   have h := ((hasDerivAt_exp_smul_const A (0 : ℝ)).mul_const rho).mul
     (hasDerivAt_exp_smul_const (-A) (0 : ℝ))
-  let e := LinearMap.toContinuousLinearMap
-    ({ toFun := id, map_add' := fun _ _ => rfl, map_smul' := fun _ _ => rfl } :
-      @LinearMap ℝ ℝ _ _ (RingHom.id ℝ) (Matrix n n ℂ) (n → n → ℂ)
+  apply hasDerivAt_pi.mpr
+  intro i
+  apply hasDerivAt_pi.mpr
+  intro j
+  let ev := LinearMap.toContinuousLinearMap
+    ({ toFun := fun M : Matrix n n ℂ => M i j,
+       map_add' := fun _ _ => rfl,
+       map_smul' := fun _ _ => rfl } :
+      @LinearMap ℝ ℝ _ _ (RingHom.id ℝ) (Matrix n n ℂ) ℂ
         Matrix.linftyOpNormedRing.toAddCommGroup.toAddCommMonoid _
         (NormedAlgebra.toNormedSpace (Matrix n n ℂ)).toModule _)
-  simpa [sub_eq_add_neg] using e.hasFDerivAt.comp_hasDerivAt 0 h
+  simpa [ev, sub_eq_add_neg] using ev.hasFDerivAt.comp_hasDerivAt 0 h
 
 /-- Conjugation by the matrix exponential and its inverse preserves rank. -/
 theorem conjugation_preserves_rank (A rho : Matrix n n ℂ) :

@@ -74,7 +74,7 @@ jobs:
           if ! gh release view "$TAG" >/dev/null 2>&1; then
             gh release create "$TAG" --target "$GITHUB_SHA" \
               --title 'MO 203695 q-binomial identities v1.0.0' \
-              --notes 'Provisional first proofs and first Lean formalization of the two q-binomial alternating-sum evaluations in MathOverflow 203695. The known Cigler base identity and related involution cancellation are credited as prior work. The manuscript and Lean Main.lean documentation correct the supplied draft's Conjecture 2 RHS and q-Pfaff balance condition.' \
+              --notes "Provisional first proofs and first Lean formalization of the two q-binomial alternating-sum evaluations in MathOverflow 203695. The known Cigler base identity and related involution cancellation are credited as prior work. The manuscript and Lean Main.lean documentation correct the supplied draft Conjecture 2 RHS and q-Pfaff balance condition." \
               papers/mo203695-qbinomial-identities/paper.pdf \
               papers/mo203695-qbinomial-identities/paper.tex \
               papers/mo203695-qbinomial-identities/verify_mo203695.py \

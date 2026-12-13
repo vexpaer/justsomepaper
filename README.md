@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**246 research paper directories · 50 independent formalizations · 296 indexed projects**
+**247 research paper directories · 50 independent formalizations · 297 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -16,7 +16,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 | 🐇 **P** | 45–64 | **Poor** — Incremental progress or partial bound | 158 |
 | 🐕 **D** | 25–44 | **Dreadful** — Minor note or narrow observation | 55 |
 | 🧌 **T** | 0–24 | **Troll** — Routine exercise or elementary note | 11 |
-| 🥚 Pending | — | **Pending** — Awaiting O.W.L. assessment | 18 |
+| 🥚 Pending | — | **Pending** — Awaiting O.W.L. assessment | 19 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional; points are open-ended, with no total or component ceiling. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json) · [2026-12-12 independent O reassessment](docs/owl-rerating-2026-12-12.md) · [2026-12-13 follow-up](docs/owl-rerating-2026-12-13.md)
 
@@ -227,10 +227,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [OEIS A382837 — Constellations](papers/oeis-a382837-constellations/) | Strengthened finite-constellation results; earlier original conjecture proof credited | [v1.0.1](https://github.com/vexpaer/justsomepaper/releases/tag/oeis-a382837-constellations-v1.0.0) | [![A382837](https://img.shields.io/badge/Lean%20audit-passed-brightgreen?label=A382837)](https://github.com/vexpaer/justsomepaper/actions/runs/46419165175/job/141849550648) | 🐕 **D** |
 | [A321941 — Casoratian companion integrality](papers/bgg-a321941-ermakov-companion/) | New companion-series coefficient integrality, evenness and mod-32 congruence; the original BGG Conjecture 10 proof and parity are credited to prior work | [v1.0.1](https://github.com/vexpaer/justsomepaper/releases/tag/bgg-a321941-ermakov-companion-v1.0.0) | [![A321941](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/bgg-a321941-lean.yml?branch=main&label=A321941)](https://github.com/vexpaer/justsomepaper/actions/workflows/bgg-a321941-lean.yml) | 🐇 **P** |
 
-### Number theory (25)
+### Number theory (26)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [The Varying-Moduli Non-Split Semi-Elliptic and Weierstrass $\sigma$ Schanuel Conjectures (`j(E)` Transcendental)](papers/varying-moduli-non-split-semi-elliptic/) | 🟡 Provisional first proof for every complex elliptic curve $E/\mathbb{C}$ with transcendental $j(E)\notin\overline{\mathbb{Q}}$ of Bertolin's Non-Split Semi-Elliptic Schanuel Conjecture (`arXiv:2509.08700v3` Conjs. 0.2/0.5/0.6) and Weierstrass $\sigma$-Conjecture (Thm. 7.4: $\operatorname{trdeg}\ge 4+3n$ and $\ge 4+2n+\binom{n+1}{2}$) via exact varying-moduli Serre Maurer–Cartan cancellation along $d\lambda\neq 0$, $\mathrm{SL}_2$-invariant Lie collapse for arbitrary symmetric $H_\nu$, non-CM integer subscheme descent over $Y(2)$, and non-isotrivial $2$-adic Kummer openness in $\mathrm{GL}_2\ltimes U_M$ (conditional only on OpenAI `Monodromy` + classical Schanuel; no `Mumford–Tate` or Serre open-image over number fields). Combined with `papers/non-split-semi-elliptic-schanuel/`, settles Bertolin's full $\sigma$-conjecture and Grothendieck–André for all semi-elliptic 1-motives over $\mathbb{C}$. | Draft (`main`) | 未形式化; 6-suite symbolic + 50-digit `mpmath` verification PASS (`< 1.4e-31`, 9 pp. LaTeX; numerical checks do not verify arithmetic `Monodromy` hypothesis) | 🥚 Pending |
 | [Periods of Deligne 1-motives and non-split Schanuel](papers/general-1motive-schanuel/) | Separate fixed algebraic-endpoint proof via the OpenAI period-orbit and Mumford–Tate inputs; overlaps Long–Le Blanc. Varying-endpoint and raw-theta claims remain under review. | Draft (`main`) | 未形式化; symbolic checks do not verify the arithmetic claims | 🥚 Pending |
 | [Varying-Moduli Elliptic & Split Semi-Elliptic Schanuel Conjectures (`j(E)` Transcendental)](papers/varying-moduli-elliptic-schanuel/) | Proves the varying-moduli Elliptic and Split Semi-Elliptic Schanuel Conjectures (Bertolin–Waldschmidt Conjs. 2.1 & 2.5) for every complex elliptic curve $E/\mathbb{C}$ with transcendental $j(E)\notin\overline{\mathbb{Q}}$ ($s\ge 1$): $\operatorname{trdeg}_{\overline{\mathbb{Q}}}\overline{\mathbb{Q}}(g_2,g_3,\omega_1,\omega_2,\eta_1,\eta_2,t_l,e^{t_l},p_i,\wp(p_i),\zeta(p_i))\ge 4+r+2s$ modulo OpenAI `Monodromy` + classical Schanuel; combined with `papers/split-semi-abelian-schanuel/`, resolves the full Split Semi-Elliptic Schanuel Conjecture for all $E/\mathbb{C}$ | Draft (`main`) | 未形式化 (6-suite SymPy/mpmath verification PASS `< 1e-35`, 6 pp. LaTeX) | 🥚 Pending |
 | [The Non-Split Semi-Elliptic and Weierstrass $\sigma$ Schanuel Conjectures](papers/non-split-semi-elliptic-schanuel/) | Proves Bertolin's Non-Split Semi-Elliptic Schanuel Conjecture (`arXiv:2509.08700v3` Conjs. 0.2/0.5/0.6), Weierstrass $\sigma$-Conjecture (Thm. 7.4: $\operatorname{trdeg}(p_i,\wp(p_i),\zeta(p_i),\sigma(p_i)) \ge 3n$ and algebraic independence of $\wp(\alpha),\zeta(\alpha),\sigma(\alpha)$), and Grothendieck--Andr\'e for all semi-elliptic 1-motives over $\overline{\mathbb{Q}}$ (CM & non-CM; conditional only on OpenAI `Monodromy`, no `Mumford--Tate` needed) | — | 未形式化 · SymPy/mpmath 6/6 PASS (10 pp. LaTeX) | 🥚 Pending |

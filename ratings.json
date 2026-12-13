@@ -24,9 +24,35 @@
     "P": 158,
     "D": 55,
     "T": 11,
-    "Pending": 17
+    "Pending": 18
   },
   "projects": {
+    "papers/varying-moduli-non-split-semi-elliptic": {
+      "grade": null,
+      "assessment": "pending",
+      "total": null,
+      "scores": {
+        "difficulty": null,
+        "originality": null,
+        "importance": null,
+        "reach": null,
+        "history_attention": null,
+        "method_innovation": null
+      },
+      "basis": "Provisional first proof for transcendental j(E) not in Qbar of Bertolin's Non-Split Semi-Elliptic Schanuel Conjecture and Weierstrass sigma-Conjecture (trdeg >= 4+3n and 4+2n+n(n+1)/2), conditional only on OpenAI Monodromy + classical Schanuel (no Mumford-Tate or Serre open-image over number fields). Entered as Pending awaiting independent O-gate proof, scope, and priority audit under RATING_POLICY.md v1.3.",
+      "evidence": [
+        "papers/varying-moduli-non-split-semi-elliptic/paper.tex",
+        "papers/varying-moduli-non-split-semi-elliptic/verify_varying_non_split_semi_elliptic.py",
+        "papers/varying-moduli-non-split-semi-elliptic/PRIORITY.md"
+      ],
+      "assessment_scope": "Unformalized (未形式化); awaiting independent O-gate scope, proof, and priority audit.",
+      "gate_checks": {
+        "A": null,
+        "E": null,
+        "O": null
+      },
+      "assessment_date": "2026-12-13"
+    },
     "papers/general-1motive-schanuel": {
       "grade": null,
       "assessment": "pending",

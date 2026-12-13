@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**249 research paper directories · 50 independent formalizations · 299 indexed projects**
+**250 research paper directories · 50 independent formalizations · 300 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -16,7 +16,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 | 🐇 **P** | 45–64 | **Poor** — Incremental progress or partial bound | 158 |
 | 🐕 **D** | 25–44 | **Dreadful** — Minor note or narrow observation | 55 |
 | 🧌 **T** | 0–24 | **Troll** — Routine exercise or elementary note | 11 |
-| 🥚 Pending | — | **Pending** — Awaiting O.W.L. assessment | 21 |
+| 🥚 Pending | — | **Pending** — Awaiting O.W.L. assessment | 22 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional; points are open-ended, with no total or component ceiling. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json) · [2026-12-12 independent O reassessment](docs/owl-rerating-2026-12-12.md) · [2026-12-13 follow-up](docs/owl-rerating-2026-12-13.md)
 
@@ -282,10 +282,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 
 </details>
 
-### Quantum information and mathematical physics (33)
+### Quantum information and mathematical physics (34)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [Universal asymptotic SLOCC irreversibility of multipartite hypergraph networks via non-Euclidean $\mathrm{CAT}(0)$ spectral geometry](papers/hypergraph-slocc-irreversibility-cat0/) | 🟡 Provisional first universal asymptotic SLOCC irreversibility theorem for weighted $3$-uniform hypergraph $\mathrm{GHZ}$ networks $\mathrm{GHZ}_H$ vs.\ bipartite shadow $\mathrm{EPR}$ networks $\Phi_{H^{\mathrm{sh}}}$ (Linden–Popescu–Schumacher–Westmoreland 1999; Acín–Vidal–Cirac 2003; Vrana–Christandl 2015, 2017; Christandl–Vrana–Zuiddam JAMS 2023): proves universal blindness of all cuts, singleton/laminar quantum functionals, and Euclidean mean-width points (Thm. 3.1); lossless forward rate $R_{\mathrm{SLOCC}}(\Phi_{H^{\mathrm{sh}}}\to\mathrm{GHZ}_H)=1$ and universal strict reverse irreversibility $\frac{8}{9}\le R_{\mathrm{SLOCC}}(\mathrm{GHZ}_H\to\Phi_{H^{\mathrm{sh}}})\le\min(1-\frac{W_3}{6W_2+9W_3})\le\frac{26}{27}<1$ for every nonempty $H$, exact $8/9$ on all $3$-partite $H$, and $F_7\le 11/12$ (Thm. 4.1); exact global optimality of $13/9$ ($26/27$ of cut ceiling) over $\Delta_2\times\mathcal{P}_{3,\mathbb{F}}$ via Gerretsen–Schur–Euler inequalities (Thm. 5.1); and strict separation from the cut/Euclidean/laminar ceiling for $K_k^{(r)}\to K_k^{(2)}$ for all $r\ge 3$ asymptotically and finite $k\ge 3$ ($r=3$), $k\ge 5$ ($r=4$), $k\ge 7$ ($r=5$) (Thm. 6.1). | — | 未形式化 (not Lean-formalized; no CI badge); `pdflatex` 11 pp. 0 errors + SymPy/60-digit `mpmath` verifier [`verify_slocc_irreversibility.py`](papers/hypergraph-slocc-irreversibility-cat0/verify_slocc_irreversibility.py) (6/6 PASS) | 🥚 Pending |
 | [Exact evaluation of the CAT(0)–SPN geometric-median relaxation, sharp odd-order asymptotic rank bounds, and a geodesic-hull barrier for Problem 8.3](papers/odd-order-asymptotic-rank-cat0-spn-barrier/) | 🟡 Provisional first exact evaluation of the grouped CAT(0)–SPN geometric-median relaxation for Zhou Problem 8.3 (`arXiv:2611.38525v3`) and Alman–Li CCC 2026 Problem 41: exact symmetrization $M_m(a,b,c)\le M_m(\frac{a+b}{2},\frac{a+b}{2},c)$, sharp unconditional odd-order bound $\sigma_{2m+1}(\mathbb{F})\le M_m^* < m + \frac{3\cdot 2^{2/3}}{16}m^{-1/3}$ ($\forall m\ge 2$; strictly improving Liu's $m+3/7$, e.g. $M_2^*\approx 2.22938$) with exact series $M_m^* = m + \frac{3\cdot 2^{2/3}}{16}m^{-1/3} - \frac{1}{32}m^{-1} + O(m^{-5/3})$, universal $(2m+1)$-partite quantum SLOCC GHZ-entanglement cost $E_{\mathrm{GHZ}}^\infty(|\psi\rangle)\le M_m^*\log_2 d$, and constructive geodesic-hull SPN barrier $\sigma_{2m+1}^{(3),\mathrm{CAT}}(\mathbb{F})=M_m^*$ and $\sigma_{2m+1}^{\mathrm{CAT,SPN\text{-}hull}}\ge M_m^*$. | — | 未形式化 (not Lean-formalized; no CI badge); `pdflatex` 11 pp. 0 errors + SymPy/50-digit `mpmath`/elliptope/SPN verifier [`verify_odd_order_cat0_barrier.py`](papers/odd-order-asymptotic-rank-cat0-spn-barrier/verify_odd_order_cat0_barrier.py) (6/6 PASS) | 🥚 Pending |
 | [Composite-dimension qudit exact stabilizer rank lower bounds](papers/composite-qudit-exact-stabilizer-rank/) | 🟡 Provisional first exponential exact stabilizer rank lower bounds in arbitrary composite dimensions $d \ge 2$ via Wong–Jiang (`arXiv:2507.09416`) + OpenAI planar Euclidean spectral points ($\chi_d(\lvert\Psi_8^{(d)}\rangle^{\otimes n}) \ge d^{\Delta(d,8)n}$ with $\Delta(d,8)\ge 0.1401\to 1/3$, and $\chi_d(\lvert\Phi_{U_0^{(d)}}\rangle^{\otimes n}) \ge d^{\frac{\Delta(d,8)}{8d}n}$ for all $d \ge 2$); Clifford-transitivity-free Pauli-coset lifting ($2\le d\le 11$, sharp $d=12$ threshold); and unconditional arbitrary-product bounds for qutrits ($d=3$: $\ge 3^{0.03841n}$), ququarts ($d=4$: $\ge 2^{0.06562n}$ via $e^{i\pi/4}$-twist reduction), and $6$-dits ($d=6$: $\ge 3^{0.03841n}$ via CRT reduction + unified spectral point). | — | 未形式化 (not Lean-formalized; no CI badge); `pdflatex` 11 pp. 0 errors + 50-digit `mpmath`/statevector Python verifier (`4/4` PASS) | 🥚 Pending |
 | [Balanced tripartitioning and fermionic Slater tensors: asymptotic rank](papers/balanced-tripartitioning-fermionic-asymptotic-rank/) | Direct super-flattening bounds for every fixed size, signed and unsigned. A joint cyclic laser step increases the sequence exponent lower bound to 1.04408843 using OpenAI's reported matrix multiplication exponent; fixed size 2 exceeds 1.05204. No general permanent circuit lower bound. | — | 未形式化; exact rational and finite profile checks | 🐈 **E** |

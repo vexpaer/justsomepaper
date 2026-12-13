@@ -24,9 +24,35 @@
     "P": 158,
     "D": 55,
     "T": 11,
-    "Pending": 19
+    "Pending": 20
   },
   "projects": {
+    "papers/hypergraph-slocc-irreversibility-cat0": {
+      "grade": null,
+      "assessment": "pending",
+      "total": null,
+      "scores": {
+        "difficulty": null,
+        "originality": null,
+        "importance": null,
+        "reach": null,
+        "history_attention": null,
+        "method_innovation": null
+      },
+      "basis": "Provisional first universal asymptotic SLOCC irreversibility theorem for weighted 3-uniform hypergraph GHZ networks GHZ_H vs. bipartite shadow EPR networks Phi_{H^sh}: proves universal cut/Euclidean/laminar blindness (Thm. 3.1), lossless forward rate 1 and universal strict reverse irreversibility 8/9 <= R_SLOCC(GHZ_H -> Phi_{H^sh}) <= 26/27 < 1 with exact 8/9 on all 3-partite networks and 11/12 on Fano plane F_7 (Thm. 4.1), exact global optimality of 13/9 over Delta_2 x P_{3,F} via Gerretsen-Schur-Euler triangle inequalities (Thm. 5.1), and strict higher-uniformity separation for K_k^(r) -> K_k^(2) for all r >= 3 (Thm. 6.1). Entered as Pending awaiting independent O-gate proof, scope, and priority audit under RATING_POLICY.md v1.3.",
+      "evidence": [
+        "papers/hypergraph-slocc-irreversibility-cat0/paper.tex",
+        "papers/hypergraph-slocc-irreversibility-cat0/verify_slocc_irreversibility.py",
+        "papers/hypergraph-slocc-irreversibility-cat0/README.md"
+      ],
+      "assessment_scope": "Unformalized (未形式化); awaiting independent O-gate scope, proof, and priority audit.",
+      "gate_checks": {
+        "A": null,
+        "E": null,
+        "O": null
+      },
+      "assessment_date": "2026-12-13"
+    },
     "papers/odd-cycle-graph-tensors-asymptotic-rank": {
       "grade": null,
       "assessment": "pending",

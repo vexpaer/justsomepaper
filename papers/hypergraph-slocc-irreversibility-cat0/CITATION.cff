@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Universal Asymptotic SLOCC Irreversibility of Multipartite Hypergraph Networks via Non-Euclidean CAT(0) Spectral Geometry"
+authors:
+  - family-names: "Wang"
+    given-names: "Ximing"
+date-released: "2026-12-13"
+url: "https://github.com/vexpaer/justsomepaper/tree/main/papers/hypergraph-slocc-irreversibility-cat0"
+keywords:
+  - quantum information
+  - asymptotic SLOCC
+  - multipartite entanglement
+  - asymptotic spectrum of tensors
+  - CAT(0) geometry
+  - hypergraph networks

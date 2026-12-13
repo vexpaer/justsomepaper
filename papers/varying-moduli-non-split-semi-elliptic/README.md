@@ -2,22 +2,22 @@
 
 **Author:** Ximing Wang.
 
-**Status: Pending; the displayed main bound needs correction.** [The field audit](FIELD-AUDIT.md) gives an explicit half-period counterexample: the bound counts three independent split logarithms while omitting them from the field. It also proves the exact Serre-to-sigma comparison after adjoining the missing exponentials and identifies a generating set for all integer-combination sigma values using Stange's elliptic nets. These statements do not prove the proposed transcendence-degree lower bounds or the period conjecture.
+**Status: Pending; the displayed main bound needs correction.** [The field audit](FIELD-AUDIT.md) gives an explicit half-period counterexample: the bound counts three independent split logarithms while omitting them from the field. It also proves the exact Serre-to-sigma comparison after adjoining the missing exponentials and identifies a generating set for all integer-combination sigma values using Stange's elliptic nets. The audit also reduces every torsion-extension Serre factor to an algebraic term times an explicit exponential. This yields a joint Schanuel rank bound in the corrected field, not the proposed general period bound.
 
 The source draft is kept for further mathematical repair. Its methods and symbolic checks below are research material, not proof of the full conjectures.
 
 ## Dependency Boundary
 
-- **Framework proposed in the draft:** OpenAI's `Monodromy` principle (`Monodromy-and-algebraic-relations-among-periods-December-11-2026`, Conjecture 3.3 / Theorem 3.6) and the classical Schanuel Conjecture (for the $m=0$ multiplicative base case).
+- **Framework proposed in the draft:** OpenAI's fixed-point period orbit theorem applies at number-field points; the draft's extension to arbitrary transcendental fibers is not established. The corrected torsion-extension rank bound uses the classical Schanuel inequality explicitly.
 - **NOT assumed:** Neither OpenAI's `Mumford–Tate` preprint nor Serre's open-image theorem over number fields.
 
 ## Five Proposed Varying-Moduli Non-Split Mechanisms
 
-1. **Exact varying-moduli Serre Maurer–Cartan cancellation along $d\lambda \neq 0$** on the universal Poincaré biextension over $Y(2)$: $\Omega_{3,1} = d\log R + d\log F_q(p;\lambda) - (d\ell_Q - A_{\mathrm{GM}}(\lambda)\ell_Q\,d\lambda)^T J \ell_P$ has strictly zero monodromy in $(p,q)$ even under $\partial/\partial\lambda$.
+1. **Exact varying-moduli Serre Maurer–Cartan cancellation along $d\lambda \neq 0$** on the universal Poincaré biextension over $Y(2)$: $\Omega_{3,1} = d\log R + d\log F_q(p;\lambda) - (d\ell_Q - A_{\mathrm{GM}}(\lambda)\ell_Q\,d\lambda)^T J \ell_P$ is algebraic at fixed modulus by the explicit formula in the audit; the horizontal algebraicity argument is not certified.
 2. **Non-abelian $\mathrm{SL}_2$-invariant Lie subalgebra collapse** inside $\mathfrak{sl}_2 \ltimes \mathrm{Lie}(U_M)$: Manin Betti-monodromy injectivity forces surjection onto all of $V^m$, so $V^m \times \{0\} \subset \mathfrak{d}$ and $[V^m, V^m]$ detects every nonzero symmetric pairing matrix $H_\nu \in \mathrm{Sym}_m(\mathbb{Z})$, including indefinite hyperbolic matrices.
-3. **Non-CM constant-fiber integer subscheme descent**: $j(E_{\lambda_0}) \notin \overline{\mathbb{Q}}$ forces $\mathrm{End}(E_{\lambda_0}) = \mathbb{Z}$, so every abelian subvariety $B_{\mathrm{ab}} = \ker(L)$ extends globally over $Y(2)$ and every $H_\nu|_{B_{\mathrm{ab}}} = 0$ descends as $H_\nu = L^T H'_\nu L$.
-4. **Non-isotrivial $2$-adic Kummer openness in $\mathrm{GL}_2 \ltimes U_M$**: geometric $\Gamma(2)$ monodromy + cyclotomic determinant + Bogomolov homothety weight splitting + Sah's lemma + Lang–Néron + $[V_2^m, V_2^m]$ commutator generation.
-5. **Exact base-case reduction ($m=0$ or $N=0$)**: $N=0$ reduces to varying-moduli split elliptic Schanuel (`papers/varying-moduli-elliptic-schanuel/`); $m=0$ uses $(\mathrm{GL}_2 \ltimes \mathbb{G}_a^N)/(\mathrm{SL}_2 \times \{0\}) \cong \mathbb{G}_m \ltimes \mathbb{G}_a^N$ to reduce to classical Schanuel.
+3. **Non-CM constant-fiber integer subscheme descent**: $j(E_{\lambda_0}) \notin \overline{\mathbb{Q}}$ forces $\mathrm{End}(E_{\lambda_0}) = \mathbb{Z}$, so every abelian subvariety $B_{\mathrm{ab}} = \ker(L)$ extends globally over $Y(2)$ and descent of $H_\nu$ requires the radical condition (including mixed pairings), not just vanishing on $B_{\mathrm{ab}}\times B_{\mathrm{ab}}$.
+4. **Non-isotrivial $2$-adic Kummer openness in $\mathrm{GL}_2 \ltimes U_M$**: geometric monodromy alone has determinant one over the displayed base with algebraically closed constants; the claimed full arithmetic image and the later Kummer argument are not established.
+5. **Proposed base-case reduction ($m=0$ or $N=0$)**: $N=0$ reduces to varying-moduli split elliptic Schanuel (`papers/varying-moduli-elliptic-schanuel/`); $m=0$ uses $(\mathrm{GL}_2 \ltimes \mathbb{G}_a^N)/(\mathrm{SL}_2 \times \{0\}) \cong \mathbb{G}_m \ltimes \mathbb{G}_a^N$ to reduce to classical Schanuel.
 
 ## Verification & Formalization Status
 

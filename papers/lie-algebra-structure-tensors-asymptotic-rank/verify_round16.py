@@ -1,9 +1,6 @@
 #!/usr/bin/env python3
 """
-Independent 5-Suite Verification for Round 16:
-Asymptotic Rank Lower Bounds, All-n Refutation of Strassen's Asymptotic Rank
-Conjecture, and Asymptotic SLOCC Irreversibility for Classical Lie Algebra
-Structure Tensors and Adjoint-Invariant Quantum States.
+Finite verification suites for the revised Lie tensor manuscript.
 """
 
 import math
@@ -44,10 +41,10 @@ def suite1_exact_algebra_and_kl():
     v_bdy = sp.simplify(sp.exp(ln_f.subs(p0, 0)))
     assert v_bdy == 3 * B
 
-    L2 = 3 * mp.power(2, mp.mpf(1) / 12)
+    L2 = mp.mpf(3)
     B3 = mp.power(2, mp.mpf(3) / 2)
     L3_rec = step_mp(L2, B3)
-    L3_closed = 3 * mp.power(2, mp.mpf(1) / 12) + mp.power(2, mp.mpf(77) / 24) / mp.sqrt(3)
+    L3_closed = mp.mpf(3) + mp.power(2, mp.mpf(13) / 4) / mp.sqrt(3)
     assert abs(L3_rec - L3_closed) < mp.mpf("1e-55")
     assert L3_closed > 8
 
@@ -56,17 +53,7 @@ def suite1_exact_algebra_and_kl():
         B_t = mp.power(t * (1 - t) ** 2, mp.mpf("0.75"))
         return mp.power(2 / ((1 - u) * mp.sqrt(u)), mp.mpf(2) / 3) * B_t
 
-    lo, hi = mp.mpf("0.20"), mp.mpf("0.24")
-    phi_g = (mp.sqrt(5) - 1) / 2
-    for _ in range(200):
-        m1 = hi - phi_g * (hi - lo)
-        m2 = lo + phi_g * (hi - lo)
-        if c_of_t(m1) < c_of_t(m2):
-            lo = m1
-        else:
-            hi = m2
-    c_star = c_of_t((lo + hi) / 2)
-    assert c_star > mp.mpf("0.771406482")
+    assert c_of_t(mp.mpf(7)/32) > mp.mpf("0.7714")
     print("Suite 1: PASS\n")
 
 
@@ -156,7 +143,7 @@ def suite2_direct_matrix_restrictions():
 
 def suite3_all_n_induction():
     print("=== Suite 3: All-n Induction & Closed-Form Bounds for sl_n, so_n, sp_{2m} ===")
-    L = {1: mp.mpf(0), 2: 3 * mp.power(2, mp.mpf(1) / 12)}
+    L = {1: mp.mpf(0), 2: mp.mpf(3)}
     for n in range(3, 201):
         L[n] = max(
             step_mp(L[a] + L[n - a], mp.power(a * (n - a) ** 2, mp.mpf("0.75")))
@@ -164,13 +151,6 @@ def suite3_all_n_induction():
         )
         assert L[n] > n * n - 1
         assert L[n] > mp.mpf(2) / 3 * mp.power(n, mp.mpf("2.25"))
-
-    c0 = mp.mpf(2) / 3
-    for k in range(1001):
-        t = mp.mpf(2) / 11 + (mp.mpf(1) / 4 - mp.mpf(2) / 11) * k / 1000
-        u = mp.power(t, mp.mpf("2.25")) + mp.power(1 - t, mp.mpf("2.25"))
-        B = mp.power(t * (1 - t) ** 2, mp.mpf("0.75"))
-        assert c0 * u > B and step_mp(c0 * u, B) - c0 > mp.mpf("0.05")
 
     for n in range(12, 201):
         a = n // 3

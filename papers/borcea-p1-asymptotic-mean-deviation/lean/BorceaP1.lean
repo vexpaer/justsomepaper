@@ -15980,7 +15980,8 @@ private theorem compact_local_centered_bound {m : ℕ} (nc : NormalizedCounterex
     have hint_le : ‖∫ t : ℝ in (0 : ℝ)..(1 / 20 : ℝ), diff t‖ ≤
         (m : ℝ) * ν * ∫ t : ℝ in (0 : ℝ)..(1 / 20 : ℝ), t ^ 2 * Real.exp (-α * t) := by
       have h := intervalIntegral.norm_integral_le_of_norm_le (by norm_num : (0 : ℝ) ≤ 1 / 20)
-        (Filter.Eventually.of_forall hpt) (hcont_g.intervalIntegrable 0 (1 / 20))
+        (Filter.Eventually.of_forall hpt)
+        (hcont_g.intervalIntegrable (μ := MeasureTheory.volume) 0 (1 / 20))
       rwa [intervalIntegral.integral_const_mul] at h
     -- Evaluate `∫₀^(1/20) t² exp(-αt) dt ≤ 2 / α³` via FTC
     have hint_exp : (∫ t : ℝ in (0 : ℝ)..(1 / 20 : ℝ), t ^ 2 * Real.exp (-α * t)) ≤ 2 / α ^ 3 := by
@@ -15992,7 +15993,8 @@ private theorem compact_local_centered_bound {m : ℕ} (nc : NormalizedCounterex
         have hb := ((hasDerivAt_id t).const_mul (2 : ℝ)).div_const (α ^ 2)
         have h1 := ((ha.add hb).add_const (2 / α ^ 3)).neg
         have h2 := ((hasDerivAt_id t).const_mul (-α)).exp
-        exact (h1.mul h2).congr_deriv (by field_simp [hα_pos.ne']; ring)
+        exact (h1.mul h2).congr_deriv
+          (by simp only [Pi.neg_apply, Pi.add_apply, id_eq]; field_simp [hα_pos.ne']; ring)
       have hcont_t2 : Continuous (fun t : ℝ => t ^ 2 * Real.exp (-α * t)) :=
         (continuous_pow 2).mul (Real.continuous_exp.comp (continuous_const.mul continuous_id))
       have hftc := intervalIntegral.integral_eq_sub_of_hasDerivAt hF_deriv

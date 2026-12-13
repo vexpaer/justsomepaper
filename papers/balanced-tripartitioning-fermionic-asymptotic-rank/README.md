@@ -1,7 +1,7 @@
 # Super-Flattening Asymptotic Rank of Balanced Tripartitioning and Fermionic Slater Tensors
 
 - Author: Ximing Wang (AI assistance acknowledged in the manuscript).
-- Status: revised mathematical draft, not Lean-formalized. O.W.L.: 🥚 Pending; no new grade or global priority claim.
+- Status: revised mathematical draft, not Lean-formalized. O.W.L.: 🐈 E / 80 (provisional); see [the reassessment](RATING.md).
 
 ## Two separate improvements
 

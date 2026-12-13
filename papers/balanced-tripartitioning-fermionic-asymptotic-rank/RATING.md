@@ -1,8 +1,16 @@
 # O.W.L. reassessment — 2026-12-13
 
-**Current:** 🥚 Pending (unscored)  
-**Previous:** O / 92, preserved in [prior ratings](https://github.com/vexpaer/justsomepaper/blob/b60e36a8a1ba1f7c804b40eb4677d824600dfaf5/ratings.json).
+**🐈 E / 80, provisional.** Scope: [revised proof and certificate](https://github.com/vexpaer/justsomepaper/tree/47991a3bfb0c1ddb4b9a6f6e3b990d04353c10e2/papers/balanced-tripartitioning-fermionic-asymptotic-rank). Prior assessments: Pending in the [scope audit](../../docs/owl-rerating-2026-12-13.md); before that, O / 92 in [the original snapshot](https://github.com/vexpaer/justsomepaper/blob/b60e36a8a1ba1f7c804b40eb4677d824600dfaf5/ratings.json).
 
-The inappropriate all-fixed-size inference from BKKN Theorems 1.1 and 3.3 is replaced by a direct pair-profile proof for each fixed size, covering both sign conventions. The joint cyclic inner hash also strengthens the earlier sequence bounds, with an exact rational certificate. The numerical specialization uses the upstream `omega=9/4` result. The new theorem is not a general permanent circuit lower bound. Priority review and independent specialist review remain open; no score is reinstated by this proof revision.
+| Dimension | Score | Evidence |
+|---|---:|---|
+| Difficulty | 21 | Fixed tensor powers, entropy-maximizing exact types, leakage-free cyclic hash, and signed block isolation require a nontrivial proof chain. |
+| Originality | 20 | Direct fixed-size bounds for both signs and the joint cyclic hash are not consequences of the cited sequence scaling theorem; no equivalent proof was found in targeted checks. |
+| Importance | 17 | Strengthens a concrete tensor family used in set-cover and permanent algorithms; the claim is about a rank family, not an unrestricted circuit lower bound. |
+| Reach | 12 | All sizes, both sign conventions, arbitrary fields with the stated exponent dependence, and an explicit computable tilted bound. |
+| History and research attention | 6 | Pratt (STOC 2024) and BKKN (ICALP 2026) establish an active line of work; the full older conjecture's history is not assigned to this family. |
+| Method innovation | 4 | Product-weight types and one joint cyclic isolation transfer to related block constructions, within established laser methods. |
 
-See the [original scope audit](../../docs/owl-rerating-2026-12-13.md) and [revised proof](paper.tex).
+**Gate:** E met. O not established: these are stronger bounds for two specified families, not a determination of their exact rank exponents, a general resolution of Strassen’s conjecture, or a permanent circuit lower bound. The numerical specialization depends on [OpenAI’s reported matrix multiplication exponent](https://github.com/openai/math/blob/main/history.md#november-24-2026).
+
+[Pratt](https://arxiv.org/abs/2311.02774) gives a stronger conditional barrier via the Set Cover Conjecture; [BKKN](https://doi.org/10.4230/LIPIcs.ICALP.2026.36) gives scaling and algorithmic implications. Neither supplies the fixed-size proof or the new signed lower bound. Prior-art search is limited, not a certification of global priority. The independent exact script reproduces the stated rational constants and small cases, not a Lean proof.

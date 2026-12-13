@@ -16865,7 +16865,7 @@ theorem small_offset_t53 {m : ℕ} (nc : NormalizedCounterexample m)
     have h1 := congrArg norm (hPd_eval_crit.symm.trans (hPd_eval_Q.trans hQ_eval))
     simpa only [norm_mul, Complex.norm_natCast, Complex.norm_prod] using h1
   have hcrit_prod_ge1 : (1 : ℝ) ≤ ∏ k : Fin m, ‖a - nc.ζ k‖ :=
-    Finset.prod_induction (fun x : ℝ => (1 : ℝ) ≤ x)
+    Finset.prod_induction (fun k : Fin m => ‖a - nc.ζ k‖) (fun x : ℝ => (1 : ℝ) ≤ x)
       (fun x y hx hy => by nlinarith only [hx, hy]) le_rfl (fun k _ => (nc.hcrit k).le)
   have hm1_le_prod : ((m + 1 : ℕ) : ℝ) ≤
       ∏ j ∈ Finset.univ.erase (0 : Fin (m + 1)), ‖a - nc.z j‖ := by

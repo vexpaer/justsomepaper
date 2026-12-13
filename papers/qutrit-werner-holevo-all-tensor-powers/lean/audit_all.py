@@ -92,7 +92,7 @@ for audit in audit_files:
         print(f"AUDIT PASSED: {audit.name} ({len(names)} named theorems)", flush=True)
 
 final = "QutritWernerHolevo.qutrit_werner_holevo_all_tensor_powers"
-summary = {"build_exit": build_rc, "libraries": len(libs),
+summary = {"build_exit": build_rc, "failed_libs": failed_libs, "libraries": len(libs),
            "audit_files": len(audit_files), "audited_unique_theorems": len(audited),
            "final_theorem_audited": final in audited, "failures": failures}
 import json

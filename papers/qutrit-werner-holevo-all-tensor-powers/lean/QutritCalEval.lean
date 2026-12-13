@@ -118,8 +118,9 @@ private lemma calAdjugate_apply_sum (U : U3Matrix) (a i : Fin 3) :
 theorem calAdjugate_mul (U : U3Matrix) :
     calAdjugate U*U=U.det • (1:U3Matrix) := by
   ext a b
-  simp only [Matrix.mul_apply, Fin.sum_univ_three, calAdjugate_apply_sum, sum_eps_pair_fin3,
+  simp only [Matrix.mul_apply, Fin.sum_univ_three,
     Matrix.smul_apply, smul_eq_mul, Matrix.one_apply, Matrix.det_fin_three]
+  simp only [calAdjugate_apply_sum, sum_eps_pair_fin3]
   fin_cases a <;> fin_cases b <;> norm_num <;> ring
 
 theorem calAdjugate_unitary (U : U3) :
@@ -219,7 +220,11 @@ theorem calDerivativeFirst_adjugate (H : CoordMatrix) (U : U3Matrix) :
   calc
     _ = ∑ r : Coord,∑ s : Coord,∑ t : Coord,∑ a : Coord,
       ((ePair a s t:ℂ)*H a r*calVec U r*calVec U s*calVec U t)*(2:ℂ)⁻¹ := by
-        rfl
+        apply Finset.sum_congr rfl; intro r _
+        apply Finset.sum_congr rfl; intro s _
+        apply Finset.sum_congr rfl; intro t _
+        apply Finset.sum_congr rfl; intro a _
+        ring
     _ = ∑ r : Coord,∑ s : Coord,∑ a : Coord,∑ t : Coord,
       ((ePair a s t:ℂ)*H a r*calVec U r*calVec U s*calVec U t)*(2:ℂ)⁻¹ := by
         apply Finset.sum_congr rfl

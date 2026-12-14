@@ -24,7 +24,7 @@
     "P": 158,
     "D": 55,
     "T": 11,
-    "Pending": 26
+    "Pending": 27
   },
   "projects": {
     "papers/lie-algebra-structure-tensors-asymptotic-rank": {
@@ -8527,6 +8527,21 @@
         "method_innovation": null
       },
       "basis": "Newly added Round 18 Euclidean tensor geometry paper proving unconditional super-flattening asymptotic rank lower bounds and strict asymptotic SLOCC irreversibility for all five exceptional complex simple Lie algebras (G2, F4, E6, E7, E8) via long-root parabolic tight-block geometry; unformalized; awaiting independent O.W.L. assessment per RATING_POLICY.md.",
+      "assessment_date": "2026-12-13"
+    },
+    "papers/fermionic-exterior-balanced-tripartitioning-asymptotic-rank": {
+      "grade": null,
+      "assessment": "pending",
+      "total": null,
+      "scores": {
+        "difficulty": null,
+        "originality": null,
+        "importance": null,
+        "reach": null,
+        "history_attention": null,
+        "method_innovation": null
+      },
+      "basis": "Newly added Round 19 Euclidean tensor geometry paper proving exact finite-n closed-form asymptotic rank separations, certified dyadic Kronecker-scaling exponent lower bounds (sigma >= 1.046544, closing 52.31% of the ARC-to-Ryser gap for Bjorklund-Kaski-Koana-Nederlof ICALP 2026), and exponential asymptotic SLOCC irreversibility for fermionic exterior-multiplication and balanced tripartitioning tensors; unformalized; awaiting independent O.W.L. assessment per RATING_POLICY.md.",
       "assessment_date": "2026-12-13"
     }
   }

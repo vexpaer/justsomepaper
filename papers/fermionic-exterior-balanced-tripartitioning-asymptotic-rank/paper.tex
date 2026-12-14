@@ -1,0 +1,314 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{margin=1in}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Rtilde}{\widetilde{R}}
+\newcommand{\Qtilde}{\widetilde{Q}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\SU}{\operatorname{SU}}
+
+\title{\textbf{Asymptotic Rank, Kronecker Scaling Exponents, and Exponential Asymptotic SLOCC Irreversibility of Fermionic Exterior-Multiplication and Balanced Tripartitioning Tensors}}
+\author{vexpaer/justsomepaper Research Program}
+\date{December 13, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For any positive integers $a,b,c \ge 1$ with $n = a+b+c$ and any field $\F$, consider the signed (fermionic) exterior-multiplication tensor $\Lambda_{a,b,c} : \bigwedge^a \F^n \otimes \bigwedge^b \F^n \otimes \bigwedge^c \F^n \to \bigwedge^n \F^n \cong \F$ and the unsigned (bosonic) tripartitioning tensor $P_{a,b,c}(x,y,z) = \sum_{A \sqcup B \sqcup C = [n]} x_A y_B z_C$. In quantum information, their normalizations over $\C$ are the $\SL_n(\C)$-invariant tripartite fermionic Slater-determinant singlet states $|\Lambda_{a,b,c}\rangle$ (including the $3\times 3\times 3$ determinant $|A_3\rangle$ at $(1,1,1)$ and the $15\times 15\times 15$ cubic Pfaffian at $(2,2,2)$) and the $S_n$-invariant balanced partition states $|P_{a,b,c}\rangle$, all of which have maximally mixed single-party marginals $\rho_A = \binom{n}{a}^{-1} I_{\binom{n}{a}}$, $\rho_B = \binom{n}{b}^{-1} I_{\binom{n}{b}}$, $\rho_C = \binom{n}{c}^{-1} I_{\binom{n}{c}}$. In algebraic complexity, Bj\"orklund, Kaski, Koana, and Nederlof (ICALP 2026, \texttt{arXiv:2504.05772}) established Kronecker scaling for the balanced sequence $P_{\N} = (P_{m,m,m})_{m\ge 1}$ and showed that its asymptotic rank exponent $\sigma_{\F}(P_{\N})$ governs exponential-size uniform arithmetic circuits for the permanent ($O^*(2^{H(1/3)\sigma_{\F}(P_{\N})n})$) and exact set-partition counting, with $1 \le \sigma_{\F}(P_{\N}) \le 1/H(1/3) = 1.088973\ldots$ where $H(1/3) = \frac{1}{3}\log_2(27/4) \approx 0.918296$.
+
+Using only the Euclidean-geometry spectral point $\phi_* \in \Delta(\mathcal{T}_3(\F))$ of OpenAI (November 24, 2026) satisfying $\omega_{\phi_*} = \log_2 \phi_*(\langle 2,2,2\rangle) \ge 9/4$ together with Strassen's tight-block spectral inequality on coordinate partitions of $[n]$, we prove four unconditional results valid over \emph{every} field $\F$:
+\begin{enumerate}
+\item \textbf{Exact finite-$n$ closed-form separation}: For all $a,b,c \ge 1$ ($n=a+b+c$), the $S_3$-averaged spectral value satisfies $\bar{\phi}_*(P_{a,b,c}), \bar{\phi}_*(\Lambda_{a,b,c}) \ge \bigl(\binom{n}{a}\binom{n}{b}\binom{n}{c}\bigr)^{1/3} \cdot 2^{\frac{\lfloor n/2 \rfloor (ab+bc+ca)}{6n(n-1)}}$. For every balanced $m \ge 1$, triple-blocking yields the exact closed-form lower bound
+\[
+\Rtilde_{\F}(P_m),\; \Rtilde_{\F}(\Lambda_{m,m,m}) \;\ge\; \binom{3m}{m} \cdot 3^{\frac{m^2(m-1)}{2(3m-1)(3m-2)}} \cdot 2^{\frac{m^3}{6(3m-1)(3m-2)}} \;>\; \binom{3m}{m} \;=\; \Qtilde_{\F}(P_m) \;=\; \Qtilde_{\F}(\Lambda_{m,m,m}),
+\]
+recovering $\phi_*(\mathrm{perm}_3), \phi_*(\det_3) \ge 3\cdot 2^{1/12} > 3$ at $m=1$ via a two-line proof and giving $\Rtilde_{\F} \ge 17.555408\ldots > 15$ for the $15\times 15\times 15$ cubic Pfaffian $\Lambda_{2,2,2}$ and $P_2$.
+\item \textbf{Sharp Kronecker-scaling exponent lower bound}: Via a dyadic tight-block hierarchy with explicit rational witnesses verified to $60$-digit precision,
+\[
+\liminf_{m\to\infty} \Rtilde_{\F}(P_m)^{1/m},\; \liminf_{m\to\infty} \Rtilde_{\F}(\Lambda_{m,m,m})^{1/m} \;\ge\; 7.377399\ldots \;>\; \frac{27}{4} = 6.75,
+\]
+\[
+\sigma_{\F}(P_{\N}),\; \sigma_{\F}(\Lambda_{\N}) \;\ge\; 1.046544\ldots, \qquad H(1/3)\,\sigma_{\F}(P_{\N}) \;\ge\; 0.961037\ldots,
+\]
+closing over $52.3\%$ of the entire gap between Strassen's asymptotic rank conjecture ($H(1/3) \approx 0.918296$) and the Ryser permanent / $W_3^{\otimes 3m}$ ceiling ($1.000000$).
+\item \textbf{Exponentially growing asymptotic SLOCC irreversibility}: Over $\C$, both $|\Lambda_{m,m,m}\rangle$ and $|P_m\rangle$ have exact asymptotic subrank and all Christandl--Vrana--Zuiddam quantum functionals equal to $\binom{3m}{m}$, yet exhibit a strictly positive asymptotic SLOCC irreversibility rate of at least $0.042741$ bits per site as $m \to \infty$.
+\end{enumerate}
+This manuscript is unformalized (no Lean~4 proof).
+\end{abstract}
+
+\section{Introduction}
+
+Let $\F$ be an arbitrary field, and let $a, b, c \ge 1$ be positive integers with $n = a + b + c$. Two canonical $3$-tensors of format $\binom{n}{a} \times \binom{n}{b} \times \binom{n}{c}$ sit at the intersection of quantum many-body entanglement, multilinear algebra, and fine-grained algebraic complexity:
+\begin{align}
+P_{a,b,c} &\;=\; \sum_{\substack{A \sqcup B \sqcup C = [n] \\ |A|=a,\, |B|=b,\, |C|=c}} e_A \otimes e_B \otimes e_C \;\in\; \F^{\binom{n}{a}} \otimes \F^{\binom{n}{b}} \otimes \F^{\binom{n}{c}}, \label{eq:def-P}\\
+\Lambda_{a,b,c} &\;=\; \sum_{\substack{A \sqcup B \sqcup C = [n] \\ |A|=a,\, |B|=b,\, |C|=c}} \operatorname{sgn}(A, B, C)\, e_A \otimes e_B \otimes e_C \;\in\; \bigwedge^a \F^n \otimes \bigwedge^b \F^n \otimes \bigwedge^c \F^n, \label{eq:def-Lambda}
+\end{align}
+where $\operatorname{sgn}(A,B,C) \in \{\pm 1\}$ is the signature of the permutation concatenating the sorted tuples $A, B, C$ into $(1, 2, \dots, n)$. For the balanced case $a = b = c = m$ ($n = 3m$), we write $P_m := P_{m,m,m}$ and $\Lambda_m := \Lambda_{m,m,m}$, both of square format $d_m \times d_m \times d_m$ with $d_m = \binom{3m}{m}$.
+
+\paragraph{Quantum information motivation.}
+Over $\C$, normalizing $\Lambda_{a,b,c}$ gives the unique $\SL_n(\C)$-invariant \emph{tripartite fermionic Slater-determinant singlet state} $|\Lambda_{a,b,c}\rangle \in \bigwedge^a \C^n \otimes \bigwedge^b \C^n \otimes \bigwedge^c \C^n$, obtained by partitioning $n$ spinless fermions occupying $n$ modes into three parties holding $a$, $b$, and $c$ particles. At $m=1$, $|\Lambda_1\rangle = |A_3\rangle = \frac{1}{\sqrt{6}} \sum_{\sigma \in S_3} \operatorname{sgn}(\sigma) |\sigma(1)\sigma(2)\sigma(3)\rangle$ is the three-qutrit Aharonov/determinant singlet state; at $m=2$, $|\Lambda_2\rangle \in (\C^{15})^{\otimes 3}$ is the $\SL_6(\C)$-invariant \emph{cubic Pfaffian state} on $\bigwedge^2 \C^6$. Similarly, normalizing $P_{a,b,c}$ yields the $S_n$-invariant \emph{balanced tripartitioning state} $|P_{a,b,c}\rangle$. Because $A = [n] \setminus (B \cup C)$ is uniquely determined by $(B,C)$ on the support of both tensors, the rows of every bipartite flattening have pairwise disjoint supports, forcing \emph{all three single-party reduced density matrices to be exactly maximally mixed}:
+\[
+\rho_A = \frac{1}{\binom{n}{a}} I_{\binom{n}{a}}, \qquad
+\rho_B = \frac{1}{\binom{n}{b}} I_{\binom{n}{b}}, \qquad
+\rho_C = \frac{1}{\binom{n}{c}} I_{\binom{n}{c}}.
+\]
+Moreover, both $P_m$ and $\Lambda_m$ are \emph{tight} tensors (with injective label $\lambda(A) = \sum_{i\in A} 2^i$), so by Strassen's tight-subrank theorem \cite{Strassen1991} and the Christandl--Vrana--Zuiddam (CVZ) quantum functionals \cite{CVZ2023},
+\[
+\Qtilde_{\F}(P_m) \;=\; \Qtilde_{\F}(\Lambda_m) \;=\; F_\theta(|P_m\rangle) \;=\; F_\theta(|\Lambda_m\rangle) \;=\; \binom{3m}{m} \qquad (\forall m \ge 1,\ \forall \theta \in \Delta_2).
+\]
+Consequently, prior to Euclidean tensor geometry \cite{OpenAI379}, no spectral lower bound strictly exceeding $\binom{3m}{m}$ was known for $P_m$ or $\Lambda_m$ for any $m \ge 1$.
+
+\paragraph{Algebraic complexity motivation (Bj\"orklund--Kaski--Koana--Nederlof, ICALP 2026).}
+In \cite{BKKN2026}, Bj\"orklund, Kaski, Koana, and Nederlof proved \emph{Kronecker scaling} for the sequence $P_{\N} = (P_m)_{m\ge 1}$ via Steinitz balancing, demonstrating that the asymptotic rank exponent
+\[
+\sigma_{\F}(P_{\N}) \;:=\; \inf\left\{\sigma > 0 : R_{\F}(P_m) \le \binom{3m}{m}^{\sigma + o(1)}\right\} \;=\; \lim_{m\to\infty} \frac{\log \Rtilde_{\F}(P_m)}{\log \binom{3m}{m}}
+\]
+controls both uniform arithmetic circuits for the $n\times n$ permanent of size $O^*(2^{(H(1/3)\sigma_{\F}(P_{\N})+\varepsilon)n})$ and exact set-partition counting in $O^*(2^{(H(1/3)\sigma_{\F}(P_{\N})+\varepsilon)n})$ time, where $H(1/3) = \frac{1}{3}\log_2(27/4) = 0.918295834\ldots$ is the binary entropy of $1/3$. Since $P_m$ is a restriction of $W_3^{\otimes 3m}$ (where $W_3 = e_{100} + e_{010} + e_{001}$ has border rank $2$, so $\Rtilde_{\F}(P_m) \le 2^{3m} = 8^m$), one has the a priori window
+\[
+1 \;\le\; \sigma_{\F}(P_{\N}) \;\le\; \frac{1}{H(1/3)} \;=\; \frac{3}{\log_2(27/4)} \;=\; 1.0889736868\ldots,
+\]
+with Strassen's asymptotic rank conjecture predicting $\sigma_{\F}(P_{\N}) = 1$ (giving $2^{0.9183n}$ permanent circuits) and the $W_3^{\otimes 3m}$ ceiling corresponding to Ryser's $2^n$ benchmark. The authors of \cite{BKKN2026} explicitly highlighted determining $\sigma_{\F}(P_{\N})$ as a central open problem.
+
+\subsection{Five-Step Reduction Chain and Main Theorems}
+Our proof follows a five-step reduction valid over every field $\F$:
+\begin{enumerate}
+\item \textbf{Original problem}: Separate $\Rtilde_{\F}(P_m)$ and $\Rtilde_{\F}(\Lambda_m)$ from $\binom{3m}{m} = \Qtilde_{\F}$ for all $m \ge 1$, lower-bound $\sigma_{\F}(P_{\N})$ and $\sigma_{\F}(\Lambda_{\N})$, and prove exponential asymptotic SLOCC irreversibility for $|\Lambda_m\rangle$ and $|P_m\rangle$.
+\item \textbf{Tensor object}: The $S_n$-symmetric (or $\SL_n$-invariant) $3$-tensors $P_{a,b,c}$ and $\Lambda_{a,b,c}$ equipped with coordinate-block $\Z^r$-gradings induced by partitioning $[n] = B_1 \sqcup \dots \sqcup B_r$.
+\item \textbf{Allowed transformations}: Tight-block decomposition on $\mathbf{k}^{(1)}+\mathbf{k}^{(2)}+\mathbf{k}^{(3)} = (|B_1|, \dots, |B_r|)$, where every block is a Kronecker product $\bigotimes_{i=1}^r T_{k_i^{(1)}, k_i^{(2)}, k_i^{(3)}}$ (up to local diagonal signs in $\Lambda_{a,b,c}$), and every boundary block $T_{u,v,0}$ is an exact wire $\langle \binom{u+v}{u}, 1, 1\rangle$.
+\item \textbf{Geometric inequality}: $S_3$-averaged Strassen tight-block spectral inequality applied to OpenAI's Euclidean-geometry spectral point $\phi_* \in \Delta(\mathcal{T}_3(\F))$ \cite{OpenAI379} with $\omega_{\phi_*} = \log_2 \phi_*(\langle 2,2,2\rangle) \ge 9/4$ (no separate $|A_3\rangle$ assumption is needed).
+\item \textbf{Conclusion}: Exact closed-form exponential separations for all finite $(a,b,c)$ and $m \ge 1$, a certified dyadic bound $\sigma_{\F}(P_{\N}), \sigma_{\F}(\Lambda_{\N}) \ge 1.046544\ldots$ ($H(1/3)\sigma_{\F} \ge 0.961037\ldots$), and strictly positive asymptotic SLOCC irreversibility rate $\ge 0.042741$ bits/site.
+\end{enumerate}
+
+\begin{theorem}[Exact Closed-Form Finite-$n$ Separation]\label{thm:finite}
+Let $\F$ be any field and let $\phi_* \in \Delta(\mathcal{T}_3(\F))$ be any Strassen spectral point with $\phi_*(\langle 2,2,2\rangle) \ge 2^{9/4}$ \cite{OpenAI379}. Denote by $\bar{\phi}_*(T) = \bigl(\prod_{\pi \in S_3} \phi_*(\pi\cdot T)\bigr)^{1/6}$ the $S_3$-geometric mean of $\phi_*$ over leg permutations.
+\begin{enumerate}
+\item[(a)] \textbf{Arbitrary $(a,b,c)$}: For all integers $a, b, c \ge 1$ with $n = a+b+c$ and $p = \lfloor n/2 \rfloor$,
+\[
+\bar{\phi}_*(P_{a,b,c}),\; \bar{\phi}_*(\Lambda_{a,b,c}) \;\ge\; \left(\binom{n}{a}\binom{n}{b}\binom{n}{c}\right)^{1/3} \cdot 2^{\frac{p(ab+bc+ca)}{6n(n-1)}} \;>\; \left(\binom{n}{a}\binom{n}{b}\binom{n}{c}\right)^{1/3}.
+\]
+\item[(b)] \textbf{Balanced $(m,m,m)$}: For every integer $m \ge 1$,
+\[
+\Rtilde_{\F}(P_m),\; \Rtilde_{\F}(\Lambda_m) \;\ge\; \phi_*(P_m),\; \phi_*(\Lambda_m) \;\ge\; \binom{3m}{m} \cdot 3^{\frac{m^2(m-1)}{2(3m-1)(3m-2)}} \cdot 2^{\frac{m^3}{6(3m-1)(3m-2)}} \;>\; \binom{3m}{m}.
+\]
+In particular, at $m=1$ both $P_1 = \mathrm{perm}_3$ and $\Lambda_1 = \det_3 = |A_3\rangle$ satisfy $\phi_* \ge 3\cdot 2^{1/12} = 3.178389\ldots > 3$; at $m=2$ (the $15\times 15\times 15$ $\SL_6$ cubic Pfaffian $\Lambda_2$ and $P_2$), the dyadic split $6 = 3+3$ further improves this to $\Rtilde_{\F}(P_2), \Rtilde_{\F}(\Lambda_2) \ge 17.555408\ldots > 15$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Kronecker Scaling Exponent Lower Bound]\label{thm:exponent}
+Over every field $\F$, the balanced tripartitioning sequence $P_{\N} = (P_m)_{m\ge 1}$ of \cite{BKKN2026} and the fermionic exterior-multiplication sequence $\Lambda_{\N} = (\Lambda_m)_{m\ge 1}$ satisfy:
+\begin{enumerate}
+\item[(a)] \textbf{Closed-form pair-block bound ($s=2$)}:
+\[
+\liminf_{m\to\infty} \Rtilde_{\F}(P_m)^{1/m},\; \liminf_{m\to\infty} \Rtilde_{\F}(\Lambda_m)^{1/m} \;\ge\; 7.1592790084\ldots, \qquad \sigma_{\F} \;\ge\; 1.0308276844\ldots
+\]
+\item[(b)] \textbf{Certified $s=4$ dyadic bound} (using $\bar{\phi}_*(P_{2,1,1}) \ge 2^{7/4}(1+2^{5/4})^{1/3} = 5.047079\ldots$):
+\[
+\liminf_{m\to\infty} \Rtilde_{\F}(P_m)^{1/m},\; \liminf_{m\to\infty} \Rtilde_{\F}(\Lambda_m)^{1/m} \;\ge\; 7.3428808255\ldots, \qquad \sigma_{\F} \;\ge\; 1.0440884366\ldots
+\]
+\item[(c)] \textbf{Certified $s=8$ dyadic hierarchy} (explicit rational probability witness with denominator $10^4$, verified to $60$ digits):
+\[
+\liminf_{m\to\infty} \Rtilde_{\F}(P_m)^{1/m},\; \liminf_{m\to\infty} \Rtilde_{\F}(\Lambda_m)^{1/m} \;\ge\; 7.3773998593\ldots \;>\; \frac{27}{4} = 6.75,
+\]
+\[
+\sigma_{\F}(P_{\N}),\; \sigma_{\F}(\Lambda_{\N}) \;\ge\; 1.0465445251\ldots, \qquad H(1/3)\,\sigma_{\F}(P_{\N}) \;\ge\; 0.9610374775\ldots
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Exponential Asymptotic SLOCC Irreversibility]\label{cor:slocc}
+For every $m \ge 1$, both the $\SL_{3m}(\C)$-invariant fermionic Slater-determinant singlet state $|\Lambda_m\rangle \in (\bigwedge^m \C^{3m})^{\otimes 3}$ and the $S_{3m}$-invariant balanced partition state $|P_m\rangle \in (\C^{\binom{3m}{m}})^{\otimes 3}$ have maximally mixed single-party marginals $\rho_A = \rho_B = \rho_C = \binom{3m}{m}^{-1} I_{\binom{3m}{m}}$, exact asymptotic subrank and CVZ quantum functionals equal to $\binom{3m}{m}$, and satisfy
+\[
+\frac{\Rtilde_{\C}(|\Lambda_m\rangle)}{\Qtilde_{\C}(|\Lambda_m\rangle)},\;
+\frac{\Rtilde_{\C}(|P_m\rangle)}{\Qtilde_{\C}(|P_m\rangle)} \;\ge\; 3^{\frac{m^2(m-1)}{2(3m-1)(3m-2)}} \cdot 2^{\frac{m^3}{6(3m-1)(3m-2)}} \qquad (\forall m \ge 1),
+\]
+with asymptotic SLOCC irreversibility rate per site
+\[
+\liminf_{m\to\infty} \frac{1}{3m} \log_2 \frac{\Rtilde_{\C}(|\Lambda_m\rangle)}{\Qtilde_{\C}(|\Lambda_m\rangle)} \;\ge\; 0.0427416435\ldots \;\text{bits/site}
+\]
+(and identically for $|P_m\rangle$).
+\end{corollary}
+
+\begin{remark}[Scope, Finite vs.\ Asymptotic Claims, and Formalization Status]
+Theorem~\ref{thm:finite} implies finite-copy border-rank lower bounds $\underline{R}_{\F}(P_m), \underline{R}_{\F}(\Lambda_m) \ge \lceil \phi_*(P_m) \rceil$ (e.g., $\ge 4$ for $m=1$ and $\ge 18$ for $m=2$), while Corollary~\ref{cor:slocc} is a genuinely asymptotic many-copy SLOCC irreversibility statement. Regarding \cite{BKKN2026}, Theorem~\ref{thm:exponent}(c) rules out $\sigma_{\F}(P_{\N}) < 1.046544$ (and hence rules out achieving Bj\"orklund--Kaski--Koana--Nederlof permanent circuits below $2^{0.961037 n}$ via $P_{\N}$ alone), closing $52.31\%$ of the gap between Strassen's ARC ($0.918296$) and Ryser's $1.000000$, while leaving open whether $\sigma_{\F}(P_{\N}) < 1/H(1/3) \approx 1.088974$. This paper is unformalized in Lean~4; all finite enumerations, closed forms, 60-digit rational certificates, and $15\times 15\times 15$ density-matrix checks are independently verified by \texttt{verify\_round19.py}.
+\end{remark}
+
+\section{Preliminaries: Coordinate-Block Tightness and $S_3$-Averaging}
+
+Let $\mathcal{T}_3(\F)$ be the semiring of $3$-tensors over $\F$ under $\oplus$ and $\otimes$, preordered by restriction $\le$, and let $\Delta(\mathcal{T}_3(\F))$ be Strassen's asymptotic spectrum \cite{Strassen1988}. For any $\phi \in \Delta(\mathcal{T}_3(\F))$, write $\gamma_1 = \log_2 \phi(\langle 2,1,1\rangle)$, $\gamma_2 = \log_2 \phi(\langle 1,2,1\rangle)$, $\gamma_3 = \log_2 \phi(\langle 1,1,2\rangle)$, so that $\gamma_1 + \gamma_2 + \gamma_3 = \log_2 \phi(\langle 2,2,2\rangle) =: \omega_\phi$. By \cite{OpenAI379}, there exists $\phi_* \in \Delta(\mathcal{T}_3(\F))$ with $\omega_{\phi_*} \ge 9/4$ over every field $\F$. For any wire $\langle r, 1, 1\rangle$ ($r \ge 1$), its $S_3$-geometric mean satisfies
+\[
+\bar{\phi}_*(\langle r, 1, 1\rangle) \;=\; \left(\phi_*(\langle r,1,1\rangle)\phi_*(\langle 1,r,1\rangle)\phi_*(\langle 1,1,r\rangle)\right)^{1/3} \;=\; r^{\omega_{\phi_*}/3} \;\ge\; r^{3/4}.
+\]
+
+\begin{lemma}[Coordinate-Block Tight-Block Inequality]\label{lem:coord-tight}
+Fix a partition $[n] = B_1 \sqcup \dots \sqcup B_r$ with block sizes $s_i = |B_i|$, and let $T_{a,b,c}$ denote either $P_{a,b,c}$ or $\Lambda_{a,b,c}$ ($a+b+c = n$). Index each subset $S \subset [n]$ by its block-count vector $\mathbf{k}(S) = (|S \cap B_1|, \dots, |S \cap B_r|) \in \prod_{i=1}^r \{0,\dots,s_i\}$.
+\begin{enumerate}
+\item The block support $\Phi = \{(\mathbf{k}^{(1)}, \mathbf{k}^{(2)}, \mathbf{k}^{(3)}) : \mathbf{k}^{(1)}+\mathbf{k}^{(2)}+\mathbf{k}^{(3)} = \mathbf{s},\ \sum_i k_i^{(1)} = a,\ \sum_i k_i^{(2)} = b,\ \sum_i k_i^{(3)} = c\}$ is tight, and for every $(\mathbf{k}^{(1)}, \mathbf{k}^{(2)}, \mathbf{k}^{(3)}) \in \Phi$ the corresponding block of $T_{a,b,c}$ is isomorphic (up to invertible diagonal sign matrices on each leg in the fermionic case $\Lambda_{a,b,c}$) to the Kronecker product
+\[
+\bigotimes_{i=1}^r T_{k_i^{(1)}, k_i^{(2)}, k_i^{(3)}}.
+\]
+\item For any probability distribution $P$ on $\Phi$ with leg marginals $P_1, P_2, P_3$,
+\begin{equation}\label{eq:s3-tight}
+\bar{\phi}_*(T_{a,b,c}) \;\ge\; \exp\!\left(\frac{H(P_1)+H(P_2)+H(P_3)}{3}\right) \prod_{(\mathbf{k}^{(1)},\mathbf{k}^{(2)},\mathbf{k}^{(3)})\in \Phi} \left(\prod_{i=1}^r \bar{\phi}_*\!\left(T_{k_i^{(1)}, k_i^{(2)}, k_i^{(3)}}\right)\right)^{P(\mathbf{k}^{(1)},\mathbf{k}^{(2)},\mathbf{k}^{(3)})}.
+\end{equation}
+In particular, when $a = b = c = m$, $\bar{\phi}_*(T_{m,m,m}) = \phi_*(T_{m,m,m})$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Tightness of $\mathbf{k}^{(1)}+\mathbf{k}^{(2)}+\mathbf{k}^{(3)} = \mathbf{s}$ follows by base-$(n+1)$ encoding $\lambda(\mathbf{k}) = \sum_{i=1}^r k_i (n+1)^{i-1}$. For $P_{a,b,c}$, the factorization $A = \bigsqcup_{i=1}^r A_i$ with $A_i = A \cap B_i$ immediately identifies each block with $\bigotimes_{i=1}^r P_{k_i^{(1)}, k_i^{(2)}, k_i^{(3)}}$. For $\Lambda_{a,b,c}$, fixing the block-count triple $(\mathbf{k}^{(1)},\mathbf{k}^{(2)},\mathbf{k}^{(3)})$, moving all elements of $A_i, B_i, C_i$ into contiguous block order $(A_1,B_1,C_1,\dots,A_r,B_r,C_r)$ changes the permutation sign by $(-1)^{\sum_{i<j}(k_i^{(2)}k_j^{(1)} + k_i^{(3)}k_j^{(1)} + k_i^{(3)}k_j^{(2)})}$, which depends \emph{only} on the fixed block-count triple $(\mathbf{k}^{(1)},\mathbf{k}^{(2)},\mathbf{k}^{(3)})$ and \emph{not} on the individual subsets $(A_i, B_i, C_i)$. Hence each block is literally $\pm \bigotimes_{i=1}^r \Lambda_{k_i^{(1)}, k_i^{(2)}, k_i^{(3)}}$.
+
+(2) Applying Strassen's tight-block spectral inequality \cite[Theorem~3.6]{Strassen1991} (cf.\ \cite[Lemma~4.8]{CVZ2023}) to each of the six leg permutations $\pi \cdot T_{a,b,c}$ with the permuted distribution $\pi \cdot P$, multiplying the six inequalities, and taking the $1/6$-th power yields \eqref{eq:s3-tight} by multiplicativity of $\bar{\phi}_*$ under $\otimes$. When $a=b=c$, $T_{m,m,m}$ is $S_3$-invariant up to sign, so $\bar{\phi}_*(T_{m,m,m}) = \phi_*(T_{m,m,m})$.
+\end{proof}
+
+\begin{lemma}[Base Case $m=1$ for Both $\mathrm{perm}_3$ and $\det_3 = |A_3\rangle$]\label{lem:base-m1}
+Over every field $\F$, $\phi_*(P_1) \ge 3\cdot 2^{1/12}$ and $\phi_*(\Lambda_1) \ge 3\cdot 2^{1/12}$.
+\end{lemma}
+
+\begin{proof}
+Partition $[3] = \{3\} \sqcup \{1,2\}$ ($r=2$, $s_1=1, s_2=2$). The only nonzero block-count triples are the three permutations of $((1,0),(0,1),(0,1))$, each isomorphic to $T_{1,0,0}\otimes T_{0,1,1} \cong \langle 1,2,1\rangle$ (up to permutation of legs). Placing uniform weight $1/3$ on each of the three triples gives $P_1((1,0)) = 1/3$, $P_1((0,1)) = 2/3$, and Lemma~\ref{lem:coord-tight} yields
+\[
+\phi_*(T_{1,1,1}) \;\ge\; \exp\!\left(H(1/3, 2/3)\right) \cdot \bar{\phi}_*(\langle 1,2,1\rangle) \;\ge\; \frac{3}{2^{2/3}} \cdot 2^{3/4} \;=\; 3\cdot 2^{1/12}. \qedhere
+\]
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:finite} (Exact Finite-$n$ Closed Forms)}
+
+\subsection{Proof of Theorem~\ref{thm:finite}(a): Pair-Blocking for General $(a,b,c)$}
+Let $a,b,c \ge 1$, $n = a+b+c$, and $p = \lfloor n/2 \rfloor$. Partition $[n]$ into $p$ pairs $B_1,\dots,B_p$ (of size $2$) plus one singleton $B_{p+1}$ if $n$ is odd. Let $P$ be the exact distribution on $\Phi$ induced by choosing a tripartition $(A,B,C)$ of $[n]$ with $|A|=a, |B|=b, |C|=c$ \emph{uniformly at random}.
+
+For the first leg $A$ (uniform in $\binom{[n]}{a}$), each block-count vector $\mathbf{k} = (k_1,\dots,k_r)$ has probability $P_1(\mathbf{k}) = \binom{n}{a}^{-1} \prod_{i=1}^p \binom{2}{k_i}$, so
+\[
+H(P_1) \;=\; -\sum_{\mathbf{k}} P_1(\mathbf{k}) \ln P_1(\mathbf{k}) \;=\; \ln\binom{n}{a} - \sum_{i=1}^p \mathbb{P}(k_i^{(1)} = 1)\ln 2 \;=\; \ln\binom{n}{a} - p\,\frac{2a(n-a)}{n(n-1)}\ln 2.
+\]
+Averaging over the three legs and using $a(n-a)+b(n-b)+c(n-c) = 2(ab+bc+ca)$ gives
+\[
+\frac{H(P_1)+H(P_2)+H(P_3)}{3} \;=\; \frac{1}{3}\ln\!\left(\binom{n}{a}\binom{n}{b}\binom{n}{c}\right) - \frac{4p(ab+bc+ca)}{3n(n-1)}\ln 2.
+\]
+On each pair $B_i$, the block $(k_i^{(1)},k_i^{(2)},k_i^{(3)})$ is a permutation of $(1,1,0)$ (giving $\bar{\phi}_* \ge 2^{3/4}$) with probability $\frac{2(ab+bc+ca)}{n(n-1)}$, and a permutation of $(2,0,0)$ ($\bar{\phi}_* = 1$) otherwise. By linearity of expectation across the $p$ pairs, the spectral log-factor is at least $p \cdot \frac{2(ab+bc+ca)}{n(n-1)} \cdot \frac{3}{4}\ln 2 = \frac{3p(ab+bc+ca)}{2n(n-1)}\ln 2$. Adding the two terms yields net exponent $\bigl(\frac{3}{2} - \frac{4}{3}\bigr)\frac{p(ab+bc+ca)}{n(n-1)} = \frac{p(ab+bc+ca)}{6n(n-1)}$ on $2$, proving Theorem~\ref{thm:finite}(a).
+
+\subsection{Proof of Theorem~\ref{thm:finite}(b): Triple-Blocking for Balanced $(m,m,m)$}
+Partition $[3m]$ into $m$ triples $B_1, \dots, B_m$, and let $P$ be the exact distribution on $\Phi$ induced by choosing a balanced tripartition $(A,B,C)$ of $[3m]$ uniformly at random. For each leg, $P_1(\mathbf{k}) = \binom{3m}{m}^{-1} \prod_{i=1}^m \binom{3}{k_i}$, so
+\[
+H(P_1) \;=\; \ln\binom{3m}{m} - m\,\mathbb{P}(k_1^{(1)} \in \{1,2\})\ln 3.
+\]
+Direct hypergeometric counting gives
+\[
+\mathbb{P}(k_1^{(1)} \in \{1,2\}) \;=\; \frac{3m\cdot 2m(2m-1) + 3m(m-1)\cdot 2m}{3m(3m-1)(3m-2)} \;=\; \frac{2m}{3m-1} \;=\; \frac{6m^2 - 4m}{(3m-1)(3m-2)}.
+\]
+Meanwhile, on each triple $B_i$, the block type is:
+\begin{itemize}
+\item $\{1,1,1\}$ with probability $\frac{6m^3}{3m(3m-1)(3m-2)} = \frac{2m^2}{(3m-1)(3m-2)}$, contributing $\ln(3\cdot 2^{1/12})$ by Lemma~\ref{lem:base-m1};
+\item $\{2,1,0\}$ with probability $\frac{18m^2(m-1)}{3m(3m-1)(3m-2)} = \frac{6m(m-1)}{(3m-1)(3m-2)}$, contributing $\frac{3}{4}\ln 3$ (from $\langle 3,1,1\rangle$);
+\item $\{3,0,0\}$ with probability $\frac{(m-1)(m-2)}{(3m-1)(3m-2)}$, contributing $0$.
+\end{itemize}
+Combining the coefficients of $\ln 3$ and $\ln 2$ across all $m$ triples gives
+\[
+\text{coeff}(\ln 3) \;=\; m\cdot\frac{2m^2 + \frac{9}{2}m(m-1) - (6m^2 - 4m)}{(3m-1)(3m-2)} \;=\; \frac{m^2(m-1)}{2(3m-1)(3m-2)},
+\]
+\[
+\text{coeff}(\ln 2) \;=\; m\cdot\frac{2m^2}{12(3m-1)(3m-2)} \;=\; \frac{m^3}{6(3m-1)(3m-2)}.
+\]
+Exponentiating via Lemma~\ref{lem:coord-tight} proves Theorem~\ref{thm:finite}(b). For $m=2$ ($n=6$), applying Lemma~\ref{lem:coord-tight} to the dyadic split $6 = 3+3$ with the explicit rational witness verified in \texttt{verify\_round19.py} sharpens the bound from $17.533638\ldots$ to $17.555408\ldots > 15$.
+
+\section{Proof of Theorem~\ref{thm:exponent} (Dyadic Hierarchy and $\sigma_{\F}$)}
+
+Fix a block size $s \ge 2$, and let $\mathcal{O}_s$ be the set of unordered triples $o = (a,b,c)$ with $a \ge b \ge c \ge 0$ and $a+b+c = s$. Let $\{w_o\}_{o\in\mathcal{O}_s}$ be any \emph{rational} probability distribution on $\mathcal{O}_s$ with common denominator $D \in \Z_{\ge 1}$, and let $P_1(k) = \frac{1}{3} \sum_{o=(a,b,c)\in\mathcal{O}_s} (\mathbf{1}_{k=a}+\mathbf{1}_{k=b}+\mathbf{1}_{k=c}) w_o$ be its induced single-leg marginal on $\{0,\dots,s\}$. Note that automatically $\sum_{k=0}^s k P_1(k) = \frac{1}{3}\sum_o (a+b+c) w_o = s/3$.
+
+\begin{lemma}[Asymptotic Block-Type Lower Bound]\label{lem:asymp-block}
+For any rational probability distribution $\{w_o\}_{o\in\mathcal{O}_s}$ on $\mathcal{O}_s$,
+\begin{equation}\label{eq:asymp-s}
+\liminf_{m\to\infty} \phi_*(T_m)^{1/m} \;\ge\; \exp\!\left(\frac{3}{s}\left(H(P_1) + \sum_{o \in \mathcal{O}_s} w_o \ln \bar{\phi}_*(T_o)\right)\right),
+\end{equation}
+where $T_m$ is either $P_m$ or $\Lambda_m$.
+\end{lemma}
+
+\begin{proof}
+For any integer $t \ge 1$, set $m = 2 s D t$ (so $3m = 6 s D t$ partitions into $M = 6 D t$ blocks of size $s$). Assign to every ordered $S_3$-permutation of each orbit $o \in \mathcal{O}_s$ exact count $M w_o / |o| \in \Z_{\ge 0}$ (using $|o| \in \{1, 3, 6\}$ and $6 \mid M$), and take $P$ to be the uniform distribution over all $M$-tuples of ordered triples having this exact empirical histogram. Because each orbit $o$ appears equally in all $|o|$ leg-permutations, every tuple in the support of $P$ has exact leg sums $\sum_{i=1}^M k_i^{(1)} = \sum_{i=1}^M k_i^{(2)} = \sum_{i=1}^M k_i^{(3)} = M(s/3) = m$. By Stirling's approximation for multinomial type classes, $H(P_1^{(M)}) = M H(P_1) - O(\ln M)$, while the spectral factor is identically $\prod_o \bar{\phi}_*(T_o)^{M w_o}$. Applying Lemma~\ref{lem:coord-tight}, taking the $m$-th root (with $M/m = 3/s$), and letting $t \to \infty$ yields \eqref{eq:asymp-s} for $m \in 2sD\N$; monotonicity of $m \mapsto \Rtilde_{\F}(T_m)$ under restricting $T_{m+1} \ge T_m$ (fixing three elements, one in each part) extends the $\liminf$ to all $m \to \infty$.
+\end{proof}
+
+\subsection{Closed-Form $s=2$ Bound and $s=4, 8$ Certified Dyadic Witnesses}
+\begin{itemize}
+\item \textbf{Case $s=2$ (Theorem~\ref{thm:exponent}(a))}: $\mathcal{O}_2 = \{(2,0,0), (1,1,0)\}$ with weights $(x, 1-x)$, marginals $P_1 = \bigl(\frac{1+x}{3}, \frac{2(1-x)}{3}, \frac{x}{3}\bigr)$, and $\bar{\phi}_*(1,1,0) \ge 2^{3/4}$. Differentiating $H(P_1) + (1-x)\frac{3}{4}\ln 2$ with respect to $x$ yields the quadratic equation $(2^{9/4}-4)x^2 + (2^{9/4}+8)x - 4 = 0$, whose unique root $x^* \in (0,1)$ is $x^* = 0.3079320168\ldots$, giving $\liminf \phi_*(T_m)^{1/m} \ge 7.1592790084\ldots$ and $\sigma_{\F} \ge 1.0308276844\ldots$ (via rational approximations to $x^*$).
+\item \textbf{Case $s=4$ (Theorem~\ref{thm:exponent}(b))}: $\mathcal{O}_4$ has three wire orbits $\bar{\phi}_*(4,0,0)=1$, $\bar{\phi}_*(3,1,0)\ge 4^{3/4}$, $\bar{\phi}_*(2,2,0)\ge 6^{3/4}$, and a single inner orbit $(2,1,1)$. Applying Lemma~\ref{lem:coord-tight} to the dyadic split $4 = 2+2$ on $T_{2,1,1}$ puts weight $u/2$ on $(2,0,0)$ and $(0,1,1)$ (each $\bar{\phi}_* \ge 2^{3/4}$) and weight $(1-u)/2$ on $(1,1,0)$ and $(1,0,1)$ (each $\bar{\phi}_* \ge 2^{3/2}$), giving $\frac{1}{3}H(u/2, 1-u, u/2) + \frac{2}{3}\ln 2 + (\frac{3}{4}u + \frac{3}{2}(1-u))\ln 2$. Maximizing at $u^* = (1+2^{5/4})^{-1}$ yields the exact closed form
+\[
+\bar{\phi}_*(P_{2,1,1}),\; \bar{\phi}_*(\Lambda_{2,1,1}) \;\ge\; 2^{7/4}\!\left(1 + 2^{5/4}\right)^{1/3} \;=\; 5.0470792596\ldots
+\]
+Evaluating Lemma~\ref{lem:asymp-block} at the rational witness $(w_{(4,0,0)}, w_{(3,1,0)}, w_{(2,2,0)}, w_{(2,1,1)}) = (\frac{250}{10^4}, \frac{3038}{10^4}, \frac{2555}{10^4}, \frac{4157}{10^4})$ yields $\liminf \phi_*(T_m)^{1/m} \ge 7.3428808255\ldots$ and $\sigma_{\F} \ge 1.0440884366\ldots$.
+\item \textbf{Case $s=8$ (Theorem~\ref{thm:exponent}(c))}: Every inner orbit $(a,b,c) \in \mathcal{O}_8$ ($c \ge 1$) is bounded by Lemma~\ref{lem:coord-tight} on the symmetric dyadic split $8 = 4+4$ using exact rational probability witnesses (denominator $10^4$) built recursively from $n \le 4$. Table~\ref{tab:s8} records the certified lower bounds and rational weights on all $10$ orbits of $\mathcal{O}_8$, yielding $\liminf \phi_*(T_m)^{1/m} \ge 7.3773998593\ldots$, $\sigma_{\F} \ge 1.0465445251\ldots$, and $H(1/3)\,\sigma_{\F} \ge 0.9610374775\ldots$.
+\end{itemize}
+
+\begin{table}[h]
+\centering
+\caption{Certified rational $s=8$ orbit witness ($D = 10^4$) and $60$-digit verified $\bar{\phi}_*$ bounds from \texttt{verify\_round19.py}.}
+\label{tab:s8}
+\begin{tabular}{@{}lrr@{\qquad}lrr@{}}
+\toprule
+Orbit $(a,b,c)$ & $10^4 w_o$ & Certified $\bar{\phi}_*$ & Orbit $(a,b,c)$ & $10^4 w_o$ & Certified $\bar{\phi}_*$ \\
+\midrule
+$(8,0,0)$ & $1$ & $1.0000000000$ & $(5,2,1)$ & $1968$ & $28.8599850093$ \\
+$(7,1,0)$ & $49$ & $4.7568284600$ & $(4,4,0)$ & $1312$ & $24.2004549249$ \\
+$(6,2,0)$ & $0$ & $12.1721844145$ & $(4,3,1)$ & $1422$ & $39.7172863996$ \\
+$(6,1,1)$ & $487$ & $14.5440819590$ & $(4,2,2)$ & $1293$ & $47.4768780131$ \\
+$(5,3,0)$ & $164$ & $20.4710924799$ & $(3,3,2)$ & $3304$ & $55.5675419787$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Proof of Corollary~\ref{cor:slocc} (Quantum Marginals and SLOCC Irreversibility)}
+
+Let $T_{a,b,c}$ denote either $P_{a,b,c}$ or $\Lambda_{a,b,c}$ over $\C$, and let $|\Psi\rangle = \|T_{a,b,c}\|_2^{-1} T_{a,b,c}$ be its normalized tripartite state, where $\|T_{a,b,c}\|_2^2 = \frac{n!}{a!b!c!}$. For any two subsets $A, A' \in \binom{[n]}{a}$,
+\[
+\langle A | \rho_A | A' \rangle \;=\; \frac{a!b!c!}{n!} \sum_{\substack{B \in \binom{[n]}{b},\, C \in \binom{[n]}{c} \\ A \sqcup B \sqcup C = [n],\; A' \sqcup B \sqcup C = [n]}} T_{A,B,C}\overline{T_{A',B,C}}.
+\]
+Because $A \sqcup B \sqcup C = [n]$ uniquely determines $A = [n] \setminus (B \cup C)$, the sum vanishes whenever $A \ne A'$, while for $A = A'$ each of the $\binom{n-a}{b} = \frac{(n-a)!}{b!c!}$ partitions of $[n]\setminus A$ into $(B,C)$ contributes $|T_{A,B,C}|^2 = 1$. Hence
+\[
+\rho_A \;=\; \frac{a!b!c!}{n!}\cdot\frac{(n-a)!}{b!c!} I_{\binom{n}{a}} \;=\; \frac{1}{\binom{n}{a}} I_{\binom{n}{a}},
+\]
+and identically $\rho_B = \binom{n}{b}^{-1} I_{\binom{n}{b}}$, $\rho_C = \binom{n}{c}^{-1} I_{\binom{n}{c}}$.
+
+In the balanced case $a=b=c=m$, all three marginals are $\binom{3m}{m}^{-1} I_{\binom{3m}{m}}$, so every CVZ quantum functional satisfies $F_\theta(|\Psi\rangle) = \binom{3m}{m}$ \cite{CVZ2023}. Moreover, assigning the injective label $\lambda(A) = \sum_{i\in A} 2^i$ to every $A \in \binom{[3m]}{m}$ gives $\lambda(A)+\lambda(B)+\lambda(C) = 2^{3m+1}-2$ identically on the support of $P_m$ and $\Lambda_m$, so both tensors are tight with uniform single-leg marginal on $\binom{[3m]}{m}$ elements. By Strassen's tight-subrank theorem \cite[Theorem~5.3]{Strassen1991}, $\Qtilde_{\C}(|P_m\rangle) = \Qtilde_{\C}(|\Lambda_m\rangle) = \binom{3m}{m}$. Combining this exact equality with Theorems~\ref{thm:finite}(b) and \ref{thm:exponent}(c) immediately yields Corollary~\ref{cor:slocc}, with asymptotic SLOCC irreversibility rate per site at least $\frac{1}{3}\log_2\bigl(7.3773998593 / 6.75\bigr) = 0.0427416435\ldots$ bits/site.
+
+\begin{thebibliography}{9}
+
+\bibitem{BKKN2026}
+A.~Bj\"orklund, P.~Kaski, T.~Koana, and J.~Nederlof, \emph{Kronecker scaling of tensors with applications to arithmetic circuits and algorithms}, Proc.\ 53rd ICALP (2026), LIPIcs \textbf{374}, 36:1--36:24; full version \texttt{arXiv:2504.05772}.
+
+\bibitem{BCS1997}
+P.~B\"urgisser, M.~Clausen, and M.~A.~Shokrollahi, \emph{Algebraic Complexity Theory}, Grundlehren der mathematischen Wissenschaften \textbf{315}, Springer, 1997.
+
+\bibitem{CVZ2023}
+M.~Christandl, P.~Vrana, and J.~Zuiddam, \emph{Universal points in the asymptotic spectrum of tensors}, J.\ Amer.\ Math.\ Soc.\ \textbf{36} (2023), 31--79.
+
+\bibitem{OpenAI379}
+OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors}, OpenAI Math Release Preprint 379, November 24, 2026, \url{https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}.
+
+\bibitem{Strassen1988}
+V.~Strassen, \emph{The asymptotic spectrum of tensors}, J.\ Reine Angew.\ Math.\ \textbf{384} (1988), 102--152.
+
+\bibitem{Strassen1991}
+V.~Strassen, \emph{Degeneration and complexity of bilinear maps: some asymptotic spectra}, J.\ Reine Angew.\ Math.\ \textbf{413} (1991), 127--180.
+
+\end{thebibliography}
+
+\end{document}

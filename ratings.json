@@ -24,9 +24,15 @@
     "P": 158,
     "D": 55,
     "T": 11,
-    "Pending": 25
+    "Pending": 26
   },
   "projects": {
+    "papers/toroidal-prism-mobius-quantum-networks-asymptotic-rank": {
+      "grade": null,
+      "assessment": "pending",
+      "total": null,
+      "basis": "Pending independent O.W.L. assessment. Exact asymptotic GHZ entanglement cost / asymptotic rank exponents for odd prisms and bipartite-matched products C_m □ H, complete parity phase transition for all 2D toroidal lattices C_m □ C_n, all Möbius ladders M_{2k} and bipartite products, square antiprism A_4, odd antiprisms A_m, and icosahedron I_{12}; unformalized in Lean 4, exact rational verification 4/4 PASS."
+    },
     "papers/lie-algebra-structure-tensors-asymptotic-rank": {
       "grade": "A",
       "assessment": "provisional",

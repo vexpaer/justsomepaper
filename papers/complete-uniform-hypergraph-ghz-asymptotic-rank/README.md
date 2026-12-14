@@ -20,9 +20,11 @@ Using a growing number of pure blocks strengthens the logarithmic saving certifi
 
 **Complement-correlated batches.** Targeted complement bijections for two columns, and a matching decomposition for odd vertex counts, give $\sigma_r(k)\ge c\sqrt r\,10^{-r}$ for an absolute $c>0$ over every field and $k\ge2r-1$. This raises the previous lower exponential rate from $1/16$ to $1/10$. Exact asymptotic rank remains open.
 
-**Rate at least 1/8.** Calibrating each complementary batch by the largest remaining class gives $\sigma_r(k)\ge c_Q\sqrt r\,(4Q)^{-r}$ for every fixed $Q>2$. This does not claim a fixed prefactor at $Q=2$.
+**At the 1/8 exponential endpoint.** For absolute constants $c,C>0$ the certified fractional saving is at least $c\sqrt r\,8^{-r}e^{-C\sqrt{r\ln r}}$ for every field, $r\ge4$, and $k\ge2r-1$. The subexponential loss is explicit; exact rank and a constant endpoint prefactor are not claimed.
 
-[Paper source](paper.tex) · [O.W.L. E/81, provisional](RATING.md). Strictly asymptotic; no finite-copy, Lean or world-first claim. The verifier's integer/rational inequalities prove the finite certificates (some legacy trial parameters are selected numerically, then verified exactly).
+**Earlier strict-base estimate.** Calibrating each complementary batch by the largest remaining class gives $\sigma_r(k)\ge c_Q\sqrt r\,(4Q)^{-r}$ for every fixed $Q>2$. This does not claim a fixed prefactor at $Q=2$.
+
+[Paper source](paper.tex) · [O.W.L. E/82, provisional](RATING.md). Strictly asymptotic; no finite-copy, Lean or world-first claim. The verifier's integer/rational inequalities prove the finite certificates (some legacy trial parameters are selected numerically, then verified exactly).
 
 ```bash
 python3 verify_round24.py
@@ -31,4 +33,5 @@ node verify_multiblock.js
 node verify_sparse_multiblock.js
 node verify_whole_batch.js
 node verify_correlated_batches.js
+node verify_eighth_endpoint.js
 ```

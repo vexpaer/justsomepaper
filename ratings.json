@@ -70,16 +70,16 @@
     "papers/complete-uniform-hypergraph-ghz-asymptotic-rank": {
       "grade": "E",
       "assessment": "provisional",
-      "total": 81,
+      "total": 82,
       "dimensions": {
-        "difficulty": 22,
+        "difficulty": 23,
         "originality": 21,
         "importance": 14,
         "reach": 13,
         "history_attention": 6,
         "method_innovation": 5
       },
-      "basis": "Calibrated complement-correlated batches give c_Q sqrt(r)(4Q)^(-r) all-field fractional saving for every Q>2. Raises the lower exponential rate from 1/16 to 1/8 relative to the intervening certificate and Zhou's factorial-scale baseline. Does not determine exact rank or prove a fixed prefactor at Q=2. Written proof and exact finite checks; no Lean or globally certified priority.",
+      "basis": "Time-varying complement-correlated batches and a scale-dependent induction give all-field fractional saving at least c sqrt(r) 8^(-r) exp(-C sqrt(r ln r)). This strengthens the prior strict-base estimate and Zhou's factorial baseline, without proving exact rank or a constant endpoint prefactor. Written proof and exact finite checks; no Lean or globally certified priority.",
       "gate_checks": {
         "A": true,
         "E": true,

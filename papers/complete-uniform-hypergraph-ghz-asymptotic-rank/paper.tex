@@ -40,7 +40,7 @@ We prove a super-exponential improvement on the upper bound for the asymptotic r
 \[
   \sigma_r(k) \;\ge\; \sigma_r(2r-1) \;\ge\; \frac{4}{11\,r\,\binom{2r-1}{r}\prod_{j=5}^{r}\log_2(32j)} \;\ge\; \frac{8}{11\,r\cdot 4^r\prod_{j=5}^{r}\log_2(32j)}.
 \]
-Asymptotically, this improves the guaranteed saving from $\exp(-2r\ln r + O(r))$ to $\exp(-r\ln\ln r - (\ln(4/\ln 2) + o(1))r)$, a super-exponential gain of order $\exp(2r\ln r - r\ln\ln r - O(r))$. In low uniformities, exact integer-$q$ certificates yield $\sigma_4(k) \ge \frac{1}{385}$ ($13.09\times$ Zhou's $1/7!$), $\sigma_5(k) \ge \frac{1}{7560}$ ($48\times$ Zhou's $1/9!$), and gains exceeding $3.5 \times 10^6\times$ at $r=10$ and $1.4 \times 10^9\times$ at $r=12$. We also analyze the exact complement pairing ($m=1$) on $K_{2r}^{(r)}$ and prove that its mid-cut $|S|=r$ has $\Gamma_{\F}(H_S) = \binom{2r}{r} - 1$ exactly, explaining structurally why the odd-vertex involution eliminates the mid-cut bottleneck. Over $\F=\C$, our bound yields a corresponding super-exponential improvement on the guaranteed asymptotic $\GHZ_k$ entanglement compression of complete $r$-body $\GHZ$ quantum network states under asymptotic SLOCC (with no claim about finite-copy tensor rank or single-copy LOCC). A strengthened recurrence below improves the linear exponent to $\ln(2/\ln 2)$, and a zero-sum label weighting eliminates the balanced mixed terms of the even complement pairing, giving $\sigma_4(k)>1/200$ for $k\ge8$ over every field. Finite certificates are checked with exact integer/rational inequalities via \texttt{verify\_round24.py}; Lean~4 formalization is not yet performed (\emph{Unformalized}). A complement-correlated batch construction with exact marginals gives $\sigma_r(k)\ge c_Q\sqrt r\,(4Q)^{-r}$ for every fixed $Q>2$, uniformly over all fields and $k\ge2r-1$.
+Asymptotically, this improves the guaranteed saving from $\exp(-2r\ln r + O(r))$ to $\exp(-r\ln\ln r - (\ln(4/\ln 2) + o(1))r)$, a super-exponential gain of order $\exp(2r\ln r - r\ln\ln r - O(r))$. In low uniformities, exact integer-$q$ certificates yield $\sigma_4(k) \ge \frac{1}{385}$ ($13.09\times$ Zhou's $1/7!$), $\sigma_5(k) \ge \frac{1}{7560}$ ($48\times$ Zhou's $1/9!$), and gains exceeding $3.5 \times 10^6\times$ at $r=10$ and $1.4 \times 10^9\times$ at $r=12$. We also analyze the exact complement pairing ($m=1$) on $K_{2r}^{(r)}$ and prove that its mid-cut $|S|=r$ has $\Gamma_{\F}(H_S) = \binom{2r}{r} - 1$ exactly, explaining structurally why the odd-vertex involution eliminates the mid-cut bottleneck. Over $\F=\C$, our bound yields a corresponding super-exponential improvement on the guaranteed asymptotic $\GHZ_k$ entanglement compression of complete $r$-body $\GHZ$ quantum network states under asymptotic SLOCC (with no claim about finite-copy tensor rank or single-copy LOCC). A strengthened recurrence below improves the linear exponent to $\ln(2/\ln 2)$, and a zero-sum label weighting eliminates the balanced mixed terms of the even complement pairing, giving $\sigma_4(k)>1/200$ for $k\ge8$ over every field. Finite certificates are checked with exact integer/rational inequalities via \texttt{verify\_round24.py}; Lean~4 formalization is not yet performed (\emph{Unformalized}). Complement-correlated batches with exact marginals give $\sigma_r(k)\ge c\sqrt r\,8^{-r}\exp(-C\sqrt{r\ln r})$ for absolute $c,C>0$, uniformly over all fields and $k\ge2r-1$.
 \end{abstract}
 
 \section{Introduction}
@@ -995,6 +995,99 @@ The lower coefficient of \(A_{r-1}\) in (*) tends to
 it tends to half that for odd order, giving
 \(\delta_r(2r-1)\ge A_{r-1}/8\).
 The finitely many bases and normalization give the result.
+
+\subsection{A subexponential prefactor at the rate \(1/8\)}
+\label{sec:eighth-endpoint}
+There are absolute constants \(c,C>0\) such that, over every field,
+\[
+ \sigma_r(k)\ \ge c\sqrt r\,8^{-r}\exp\bigl(-C\sqrt{r\ln r}\bigr)
+ \qquad(r\ge4,\ k\ge2r-1).
+\]
+This strengthens the collection of strict \(Q>2\) bounds to one
+uniform estimate at base \(8\), with an explicit subexponential loss.
+It does not give a constant prefactor or determine exact rank.
+
+Put \(g=\sqrt{r\ln r}\), \(K=\lceil e^g\rceil\),
+\(m_0=\lceil2^r e^{50g}\rceil\), and
+\(m_1=\lceil m_0/(r^3K^2)\rceil\). Use the same independent and
+correlated batches as in Section~\ref{sec:rate-one-eighth}, so
+\(m/m_0=1+O(r^{-2})\). Use \(32g\) as the large-class threshold.
+Write \(k_0=2e^{40g/r}\); for sufficiently large \(r\) each class
+of size \(b\le32g\) obeys \(\alpha(b)\ge k_0^{-b}\), by the inverse
+ratio bound there and \(\ln(1+x)\le x\).
+The tangent of the concave function \(p\mapsto p\ln(1+r/p)\)
+at \(p=r\) gives the stronger inequality
+\[
+ \kappa_b^{r-b}\le 2^r(5/6)^b .
+\]
+Indeed the tangent slope is \(\ln 2-1/2>\ln(6/5)\), since
+\(\ln(5/3)=2\sum_{j\ge0}(1/4)^{2j+1}/(2j+1)>1/2\).
+This also holds at \(b=r\) by continuity of the uncapped bound.
+
+The balanced-cover probabilities from the preceding subsection are
+at least \(k_0^{-r}/[4(2r+1)]\) in the independent case and
+\(2^{-r}/[2r(2r+1)]\) in the correlated case. Multiplication by the
+respective batch numbers gives exponents growing as \(e^{\Omega(g)}\).
+For unbalanced tests the per-batch probabilities in their respective
+groups are at least \(k_0^{-t}\) and \(2^{-r}\); with
+\(\theta=1-g/r\), the Chernoff exponents again grow as \(e^{\Omega(g)}\).
+These dominate \(\ln(K^n4^r)=O(rg)\). Thus one list erases all balanced
+mixed terms and retains at least a \(\theta\)-fraction of each required
+expectation for all unbalanced tests.
+
+Write \(g(j)=\sqrt{j\ln j}\) and induct with
+\(A_j=C_0 2^{-j}e^{-400g(j)}\) for the even cores, \(j\ge2\).
+Use the preceding first-layer certificate \(D\), with the new
+\(\theta\). Uniformly for \(C_0\le1\), \(D\le m_0 A_{r-1}\to0\).
+We claim every other layer satisfies
+\(\Delta_c/D\ge(t+1)/2+1/10\) eventually.
+For \(u=r-t\ge2\) retain the normalized residual factor
+\(G=\binom{n-t}{u}/\binom{2u}{u}\).
+For fixed \(t\) the independent ratio has lower certificate tending
+to \(2^{t-1}\) in either parity, as before.
+If \(t\to\infty\) with \(t\le r/2\), then
+\(G\ge(3/2)^{t-1}\) by its product of \(t\) or \(t-1\) factors
+\((2u+j)/(u+j)\ge3/2\).
+Using \(D\le\theta m_0 A_{r-1}\), the ratio is at least
+\(\tfrac12 e^{-40tg/r}(3/2)^{t-1}\), which dominates the claimed
+linear bound. For \(t>r/2\), use \(G\ge1\) and
+\(g(r-1)-g(u)\ge g/4\) eventually; its exponential contribution
+more than compensates \(e^{-40tg/r}\). At \(u=1\) a single named
+retained singleton supplies at least the same estimate with \(G\)
+replaced by one and \(A_1=C_0/2\le1\).
+
+For the correlated case denote the largest small class by \(a>32g\).
+Because \(\kappa_a\ge2\) and \(t\le r\),
+\[
+ 2^t\kappa_a^{-(t-a)}
+ \ge 2^r\kappa_a^{-(r-a)}\ge(6/5)^a.
+\]
+Hence, even discarding \(G\) and the \(g(r-1)-g(u)\) gain, including
+the singleton case, the ratio is at least
+\((6/5)^{32g}/(2r^3K^2)\), which dominates \(r\).
+These estimates use fixed versus diverging \(t\) only to establish
+one common starting index independent of \(C_0\).
+
+Take \(x=2\ln K+3\ln(2r)\) and
+\(q=2^{\lceil x/(D\ln 2)\rceil}\). In (*) the first layer costs
+at most \(2r K^2e^{-x}=(2r)^{-2}\). The other layers cost at most
+\(K e^{-3x/5}w^2/(1-w)\), with \(w=2rK e^{-x/2}=(2r)^{-1/2}\).
+In particular \(E=o(1)\). Since \(\ln r/g=g/r\),
+\[
+ \frac{\ln K-\ln(1+E)}{x+1}\frac{D}{m A_{r-1}}
+ \ \ge\ \tfrac12(1-5g/r)
+\]
+eventually in even order: the quotient contributes
+\(\tfrac12(1-\tfrac32g/r+o(g/r))\), and
+\(D/(m A_{r-1})=1-g/r+o(g/r)\) there.
+Also \(g(r)-g(r-1)\ge g/(3r)\) eventually by differentiation,
+so \(A_r/A_{r-1}\le\tfrac12(1-5g/r)\).
+This closes the even induction. In odd order the left side tends
+to \(1/4\), so \(\delta_r(2r-1)\ge A_{r-1}/8\) eventually.
+Choose \(C_0\) to include the finite earlier bases, divide the odd
+bound by \(\binom{2r-1}{r}\le4^r/\sqrt{r+1}\), and apply the same
+normalized monotonicity to larger \(k\).
+
 \section{Quantum Information Consequence and Verification Status}
 \label{sec:qi}
 
@@ -1007,7 +1100,7 @@ Over $\F = \C$, let $q \ge 2$, $r \ge 4$, and $k \ge 2r-1$. The $k$-partite comp
 improving the previously known guaranteed asymptotic compression fraction $\frac{1}{(2r-1)!}$ by a super-exponential factor for all $r \ge 4$ and $k \ge 2r-1$.
 \end{corollary}
 
-Section~\ref{sec:rate-one-eighth} gives a fractional saving of at
+Section~\ref{sec:eighth-endpoint} gives a uniform fractional saving of order at least \(\sqrt r\,8^{-r}e^{-C\sqrt{r\ln r}}\) for the same cost. Section~\ref{sec:rate-one-eighth} gives a fractional saving of at
 least \(c_Q\sqrt r\,(4Q)^{-r}\) for every \(Q>2\) for the same
 asymptotic quantum-network cost.
 

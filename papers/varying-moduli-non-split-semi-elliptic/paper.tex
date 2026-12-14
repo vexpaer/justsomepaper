@@ -48,7 +48,7 @@
 \newcommand{\gltwo}{\mathfrak{gl}_2}
 
 \title{\textbf{The Varying-Moduli Non-Split Semi-Elliptic and Weierstrass Sigma Schanuel Conjectures}}
-\author{vexpaer / justsomepaper}
+\author{Ximing Wang}
 \date{December 13, 2026}
 
 \begin{document}
@@ -205,7 +205,15 @@ Now check invariance under any constant integer lattice shifts $\ell_P \mapsto \
   \]
   identically because $d\Pi_\lambda = A_{\mathrm{GM}}\Pi_\lambda\,d\lambda$.
 \end{enumerate}
-Thus $\Omega_{3,1}$ is a single-valued meromorphic $1$-form on $\mathcal{P}$ with at most logarithmic poles along the zero/pole divisors of $F_q(p;\lambda)$ and $R$ and at the cusps $\lambda \in \{0,1,\infty\}$; by GAGA, it is algebraic over $\Qbar$.
+The lattice computation proves meromorphic descent. Algebraicity in the horizontal direction follows from an explicit rational formula, rather than from GAGA on the open base. Write \(x_p=\wp(p),y_p=\wp'(p)\), and likewise for \(q\). In the coordinates \(x_p,x_q,\lambda\) on the generic chart let \(H\) denote the coefficient of \(d\lambda\) in \(\Omega_{3,1}-d\log R\). Then
+\[
+ H=\frac{N(x_p)}{y_p},\qquad
+ N(X)=\sum_{k=1}^3
+ \frac{-e_k' y_q}{2(e_k-x_q)}
+ \prod_{j\ne k}\frac{X-e_j}{e_k-e_j},
+ \qquad e_k'=\frac{de_k}{d\lambda}.
+\]
+Indeed fix a smooth fiber and generic \(q\). The lattice computation makes \(H\) meromorphic in \(p\) on the compact elliptic curve. At the ramification point \(w_k\) with \(x_p=e_k\), differentiation with \(x_p\) fixed has \(y_p\,\partial_\lambda p\to-e_k'\), as follows by differentiating \(x_p=e_k+a_k(p-w_k)^2+O((p-w_k)^4)\), \(a_k\ne0\). The only singular contribution there comes from \(\partial_p\log F_q(p)=(y_p+y_q)/(2(x_p-x_q))\), giving \(y_p H\to-e_k' y_q/(2(e_k-x_q))\). Near \(p=q\) the moving simple zero supplies no horizontal pole because \(p-q\) is \(x_p-x_q\) times a holomorphic unit. At the origin \(F_q(p)=-p^{-1}(1+O(p^2))\), and at fixed large \(x_p\) on the chosen sheet, \(p=\pm x_p^{-1/2}+O(x_p^{-5/2})\). Hence the horizontal derivative of \(\log F_q(p)\) has no pole or constant term there; the correction term has at most a simple pole and no constant term by \(\zeta(p)=p^{-1}+O(p^3)\). The function \(N(x_p)/y_p\) has the matching branch principal parts and at most a simple pole with no constant term at the origin, by oddness. Their difference is meromorphic with at most one simple pole, impossible on a genus-one curve (multiply by \(dp\) and use the residue theorem). Its constant is zero by the Laurent expansions at the origin. The formula on the generic chart proves rationality over \(\Qbar\). The remaining varying entries are the base Gauss--Manin matrix and the covariant logarithmic derivatives \(d\ell_P-A_{\rm GM}\ell_P\,d\lambda\) and \(d\ell_Q-A_{\rm GM}\ell_Q\,d\lambda\), with the latter transposed and paired by \(J\). Their vertical entries are algebraic. For the horizontal pair at \(P\), the same principal-part argument gives \(M_1(x_p)/y_p,M_2(x_p)/y_p\) with quadratic interpolants \(M_1(e_k)=-e_k'\), \(M_2(e_k)=e_k e_k'\): at ramification use \(\partial_p\ell_P=(1,-x_p)^T\), and at infinity the odd Laurent expansions have at most a simple pole and no constant term. The pair at \(Q\) is identical with \(p\) replaced by \(q\). It does not assert logarithmic extension across the cusps or give a period-orbit theorem at transcendental moduli.
 \end{proof}
 
 \section{Non-Abelian $\SL_2$-Invariant Lie Collapse and Constant-Fiber Descent}

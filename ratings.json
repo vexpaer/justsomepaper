@@ -70,14 +70,14 @@
     "papers/complete-uniform-hypergraph-ghz-asymptotic-rank": {
       "grade": "A",
       "assessment": "provisional",
-      "total": 75,
+      "total": 74,
       "dimensions": {
         "difficulty": 19,
         "originality": 18,
         "importance": 13,
         "reach": 13,
         "history_attention": 6,
-        "method_innovation": 6
+        "method_innovation": 5
       },
       "basis": "Couples odd and even zero-sum rank bounds for a second-order asymptotic gain; proves stronger all-field base cases and handles odd label dimensions outside F2. Exact certificates accompany the proof; asymptotic rank only. Credits Zhou.",
       "gate_checks": {

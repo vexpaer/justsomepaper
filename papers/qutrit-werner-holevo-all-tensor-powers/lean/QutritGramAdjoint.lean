@@ -110,7 +110,6 @@ theorem gramTensorBasis_pair (p q : Fin 8 × Fin 8) :
 theorem gramAdj_trace_sq (H : CoordMatrix) (hH : Hᴴ=H)
     (h1 : firstMarginal H=0) (h2 : secondMarginal H=0) :
     (Matrix.trace (H*H)).re=∑ i : Fin 8,∑ j : Fin 8,gramAdjCoeff H i j^2 := by
-  let c := gramAdjCoeff H
   have he := gramAdj_reconstruct H hH h1 h2
   conv_lhs => rw [he]
   -- Expand only the two matrices, not the coefficients.
@@ -119,24 +118,26 @@ theorem gramAdj_trace_sq (H : CoordMatrix) (hH : Hᴴ=H)
   simp only [Matrix.smul_mul, Matrix.mul_smul, Matrix.trace_smul, smul_eq_mul,
     gramTensorBasis_pair]
   have hterm (p q : Fin 8 × Fin 8) :
-      ((c p.1 p.2 : ℂ) * ((c q.1 q.2 : ℂ) * (if p = q then (1 : ℂ) else 0))).re =
-        c p.1 p.2 * c q.1 q.2 * (if p = q then 1 else 0) := by
+      ((gramAdjCoeff H p.1 p.2 : ℂ) * ((gramAdjCoeff H q.1 q.2 : ℂ) * (if p = q then (1 : ℂ) else 0))).re =
+        gramAdjCoeff H p.1 p.2 * gramAdjCoeff H q.1 q.2 * (if p = q then 1 else 0) := by
     by_cases h : p = q <;> simp [h]
   simp_rw [hterm]
   have hsum (p : Fin 8 × Fin 8) :
-      (∑ q : Fin 8 × Fin 8, c p.1 p.2 * c q.1 q.2 * (if p = q then 1 else 0)) = c p.1 p.2 ^ 2 := by
+      (∑ q : Fin 8 × Fin 8, gramAdjCoeff H p.1 p.2 * gramAdjCoeff H q.1 q.2 * (if p = q then 1 else 0)) =
+        gramAdjCoeff H p.1 p.2 ^ 2 := by
     rw [Finset.sum_eq_single p]
     · simp [pow_two]
     · intro q _ hne; simp [Ne.symm hne]
     · intro h; exact absurd (Finset.mem_univ p) h
-  simp_rw [hsum, Fintype.sum_prod_type]
+  simp_rw [hsum]
+  rw [Fintype.sum_prod_type]
 
 theorem calQuadratic_kronecker (A B V : H3) :
     calQuadratic (A ⊗ₖ Bᵀ) V=Matrix.trace (A*V*B*Vᴴ) := by
   simp only [calQuadratic,calVec,Matrix.kronecker_apply,Matrix.transpose_apply,
     Matrix.trace,Matrix.diag,Matrix.mul_apply,Matrix.conjTranspose_apply,
     Fintype.sum_prod_type]
-  simp only [Finset.sum_mul,Finset.mul_sum]
+  simp only [Finset.sum_mul]
   apply Finset.sum_congr rfl
   intro i _
   apply Finset.sum_congr rfl

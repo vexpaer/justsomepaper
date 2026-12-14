@@ -73,7 +73,6 @@ theorem siteCubic_eval {n : ℕ} (U : Matrix (Fin 3) (QWord n) ℂ)
     calEval (siteCubic U j) V=
       restTri j (siteCombination U j V) (siteCombination U j V) (siteCombination U j V) := by
   unfold calEval siteCubic restTri siteCombination
-  simp only [Finset.sum_mul,Finset.mul_sum]
   -- Interleaved independent coordinates can be exchanged by Fubini.
   let F := fun (r s t : Coord) (a b c : BellRest j) =>
     (restTensor j a b c:ℂ)*siteMap U j r a*siteMap U j s b*siteMap U j t c*
@@ -86,12 +85,7 @@ theorem siteCubic_eval {n : ℕ} (U : Matrix (Fin 3) (QWord n) ℂ)
       intro s _
       apply Finset.sum_congr rfl
       intro t _
-      apply Finset.sum_congr rfl
-      intro a _
-      apply Finset.sum_congr rfl
-      intro b _
-      apply Finset.sum_congr rfl
-      intro c _
+      simp only [Finset.sum_mul]
       rfl
     _ = ∑ a : BellRest j,∑ b : BellRest j,∑ c : BellRest j,∑ r : Coord,∑ s : Coord,∑ t : Coord,F r s t a b c := by
       calc
@@ -109,14 +103,29 @@ theorem siteCubic_eval {n : ℕ} (U : Matrix (Fin 3) (QWord n) ℂ)
       intro b _
       apply Finset.sum_congr rfl
       intro c _
-      apply Finset.sum_congr rfl
-      intro r _
-      apply Finset.sum_congr rfl
-      intro s _
-      apply Finset.sum_congr rfl
-      intro t _
-      dsimp [F]
-      ring
+      calc
+        ∑ r : Coord,∑ s : Coord,∑ t : Coord,F r s t a b c
+          = ∑ r : Coord,∑ s : Coord,
+              ((restTensor j a b c:ℂ)*(calVec V r*siteMap U j r a)*(calVec V s*siteMap U j s b))*
+              (∑ t : Coord,calVec V t*siteMap U j t c) := by
+            apply Finset.sum_congr rfl
+            intro r _
+            apply Finset.sum_congr rfl
+            intro s _
+            rw [Finset.mul_sum]
+            apply Finset.sum_congr rfl
+            intro t _
+            dsimp [F]
+            ring
+        _ = ∑ r : Coord,
+              ((restTensor j a b c:ℂ)*(calVec V r*siteMap U j r a))*
+              (∑ s : Coord,calVec V s*siteMap U j s b)*
+              (∑ t : Coord,calVec V t*siteMap U j t c) := by
+            apply Finset.sum_congr rfl
+            intro r _
+            rw [← Finset.sum_mul,← Finset.mul_sum]
+        _ = _ := by
+            rw [← Finset.sum_mul,← Finset.sum_mul,← Finset.mul_sum]
 
 theorem siteCombination_quad {n : ℕ} (U : Matrix (Fin 3) (QWord n) ℂ)
     (j : Fin n) (V : U3Matrix) :
@@ -206,9 +215,8 @@ theorem actual_calibration_X (m : ℕ) (x y z : QWord (2*m+1) → ℂ)
     unfold centeredGram
     rw [hs,he]
     abel
-  dsimp only [G] at hG
-  rw [← siteCombination_quad,hG,calQuadratic_add,calQuadratic_one]
-  ring
+  dsimp only [U, G] at hG
+  rw [← siteCombination_quad,hG,calQuadratic_add,calQuadratic_one,add_comm]
 
 /-- Unconditional pointwise cubic estimate for a genuine odd-copy
 norming triple. No Haar moment assumptions enter this theorem. -/

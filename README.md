@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**260 research paper directories · 50 independent formalizations · 310 indexed projects**
+**261 research paper directories · 50 independent formalizations · 311 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -16,7 +16,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 | 🐇 **P** | 45–64 | **Poor** — Incremental progress or partial bound | 158 |
 | 🐕 **D** | 25–44 | **Dreadful** — Minor note or narrow observation | 55 |
 | 🧌 **T** | 0–24 | **Troll** — Routine exercise or elementary note | 11 |
-| 🥚 Pending | — | **Pending** — Awaiting O.W.L. assessment | 31 |
+| 🥚 Pending | — | **Pending** — Awaiting O.W.L. assessment | 32 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional; points are open-ended, with no total or component ceiling. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json) · [2026-12-12 independent O reassessment](docs/owl-rerating-2026-12-12.md) · [2026-12-13 follow-up](docs/owl-rerating-2026-12-13.md)
 
@@ -106,7 +106,7 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 
 | [MO 366759 — symmetric Cartan matrices and odd homological dimensions](papers/mo366759-symmetric-cartan/) | 🟡 Provisional first Q2 counterexamples: a 9-dimensional algebra with domdim=Gdim=1 and a 14-dimensional algebra with gldim=Gdim=3; Q1's congruence argument is credited to Rickard. | [v1.0.1](https://github.com/vexpaer/justsomepaper/releases/tag/mo366759-symmetric-cartan-v1.0.0) | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/mo366759-symmetric-cartan-lean.yml) — partial coordinate-level Lean only; A2 associativity/module axioms are not formalized. Python finite checks included. | 🐕 **D** |
 
-### Graph theory (65)
+### Graph theory (66)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
@@ -180,6 +180,8 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [Somashekara–Veena (2012) — pentagonal sum labeling of cycles](papers/somashekara-veena-pentagonal-sum-cycles/) | 🟡 Provisional first complete classification: $C_n$ admits a pentagonal sum labeling iff $n\not\equiv1\pmod4$ and $n\notin\{3,4,6,10\}$; resolves the cycle open problem recorded in Gallian 28th ed. (2025), §7.30. | [v1.0.1](https://github.com/vexpaer/justsomepaper/releases/tag/pentagonal-sum-cycles-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/pentagonal-sum-cycles-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/pentagonal-sum-cycles-lean.yml) Lean 4.36.0, Init-only; 7 modules / 2,264 lines, 138 declarations; 0 sorry/native_decide/custom axioms; supplied 16/16 build; Python 1,495 checks through $n\le2000$. | 🦌 **A** |
 
 | [Shiu–Lam (2005) — odd-rim wheels and odd-path fans](papers/shiu-lam-odd-fans-wheels/) | 🟡 Provisional first proof of Gallian 29th ed. §7.3, ref. [3527]: the odd-rim wheels $W_{2n+1}=K_1\vee C_{2n+1}$ and odd-path fans $F_{2n+1}=K_1\vee P_{2n+1}$ are SEG iff $n\ge2$; each graph has $2n+2$ vertices. The known $W_3,F_3$ obstructions are credited. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/shiu-lam-odd-fans-wheels-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/shiu-lam-odd-fans-wheels-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/shiu-lam-odd-fans-wheels-lean.yml) Lean 4.36.0, Init-only; 9 source files / 2,549 lines; 0 sorry/admit/custom axioms/native_decide; Gemini-reported full build accepted; CI rebuild and axiom audit; Python ALL_PASS for $n\le500$. | 🥚 Pending |
+
+| [Zhang–Wang (2015) Conjecture 5.1 — cubic Harary Möbius ladders](papers/harary-h3n-esvmt/) | 🟡 Provisional first explicit construction for the remaining single-graph family $H_{3,n}$, $n=8k+4$, $k\ge2$ ($n\ge20$); $n=12$, $n\equiv0\pmod8$, and the $K_4$ obstruction are prior. Wang (2025) Conjecture 1 concerns $tH_{3,n}$, $t\ge2$, and remains open. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/harary-h3n-esvmt-v1.0.0) (CI-gated) | [Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/harary-h3n-esvmt.yml) — Lean 4.36.0, Init-only; 5 files / 638 lines; zero sorry/admit/native_decide/custom axioms; supplied 12/12 build report; Python 200-parameter checks and 720 K4 permutations; CI compiles PDF and audits axioms. | 🥚 Pending |
 
 ### Combinatorics and discrete mathematics (30)
 

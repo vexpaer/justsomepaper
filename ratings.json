@@ -24,7 +24,7 @@
     "P": 158,
     "D": 55,
     "T": 11,
-    "Pending": 25
+    "Pending": 26
   },
   "projects": {
     "papers/lie-algebra-structure-tensors-asymptotic-rank": {
@@ -8540,6 +8540,21 @@
         "method_innovation": null
       },
       "basis": "Newly added Round 19 Euclidean tensor geometry paper proving exact finite-n closed-form asymptotic rank separations, certified dyadic Kronecker-scaling exponent lower bounds (sigma >= 1.046544, closing 52.31% of the ARC-to-Ryser gap for Bjorklund-Kaski-Koana-Nederlof ICALP 2026), and exponential asymptotic SLOCC irreversibility for fermionic exterior-multiplication and balanced tripartitioning tensors; unformalized; awaiting independent O.W.L. assessment per RATING_POLICY.md.",
+      "assessment_date": "2026-12-13"
+    },
+    "papers/three-fermion-slocc-orbits-asymptotic-rank": {
+      "grade": null,
+      "assessment": "pending",
+      "total": null,
+      "scores": {
+        "difficulty": null,
+        "originality": null,
+        "importance": null,
+        "reach": null,
+        "history_attention": null,
+        "method_innovation": null
+      },
+      "basis": "Newly added Round 20 Euclidean tensor geometry paper proving unconditional super-flattening asymptotic rank lower bounds and strict asymptotic SLOCC irreversibility across the three-fermion entanglement classification (universal Pfaffian-slice and skew-symmetrization lifting giving 3^(-1/8) d^(9/8), all 9 concise orbits in d<=7 incl. G2 Fano state, 11/13 concise orbits in d=8 via universal integer weights, and all 6 non-nilpotent E8-graded Vinberg-Elashvili families in d=9 with exact AG(2,3) maximally mixed marginals); unformalized; awaiting independent O.W.L. assessment per RATING_POLICY.md.",
       "assessment_date": "2026-12-13"
     }
   }

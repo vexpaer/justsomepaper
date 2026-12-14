@@ -210,13 +210,13 @@ theorem actual_calibration_X (m : ℕ) (x y z : QWord (2*m+1) → ℂ)
     rcases a with ⟨i,p⟩
     rcases b with ⟨k,q⟩
     simp only [liftSecond,Matrix.one_apply,Prod.mk.injEq]
-    by_cases hi : i=k <;> by_cases hp : p=q <;> simp [hi,hp,Matrix.one_apply]
+    by_cases hi : i=k <;> by_cases hp : p=q <;> simp [hi,hp]
   have hG : G=centeredGram G+((1:ℂ)/3) • (1:CoordMatrix) := by
     unfold centeredGram
     rw [hs,he]
     abel
   dsimp only [U, G] at hG
-  rw [← siteCombination_quad,hG,calQuadratic_add,calQuadratic_one,add_comm]
+  conv_lhs => rw [← siteCombination_quad,hG,calQuadratic_add,calQuadratic_one,add_comm]
 
 /-- Unconditional pointwise cubic estimate for a genuine odd-copy
 norming triple. No Haar moment assumptions enter this theorem. -/

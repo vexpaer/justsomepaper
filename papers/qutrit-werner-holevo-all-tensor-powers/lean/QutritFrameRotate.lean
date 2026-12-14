@@ -29,9 +29,12 @@ theorem rotateHerm_trace_pair (O : R8Matrix) (hO : Oᵀ*O=1) (i j : Fin 8) :
   have h := congrArg (fun M : R8Matrix => M i j) hO
   change (∑ a : Fin 8,O a i*O a j)=(1:R8Matrix) i j at h
   by_cases he : i=j
-  · simp [he,Matrix.one_apply] at h ⊢
+  · subst he
+    rw [Matrix.one_apply_eq] at h
+    simp only [↓reduceIte]
     exact_mod_cast h
-  · simp [he,Matrix.one_apply] at h ⊢
+  · rw [Matrix.one_apply_ne he] at h
+    simp only [if_neg he]
     exact_mod_cast h
 
 theorem rotateHerm_trace_coord (O : R8Matrix) (i : Fin 8) (A : H3) :
@@ -46,9 +49,12 @@ theorem rotateHerm_reconstruct (O : R8Matrix) (hO : O*Oᵀ=1)
     have h := congrArg (fun M : R8Matrix => M a b) hO
     change (∑ i : Fin 8,O a i*O b i)=(1:R8Matrix) a b at h
     by_cases he : a=b
-    · simp [he] at h ⊢
+    · subst he
+      rw [Matrix.one_apply_eq] at h
+      simp only [↓reduceIte]
       exact_mod_cast h
-    · simp [he,Matrix.one_apply] at h ⊢
+    · rw [Matrix.one_apply_ne he] at h
+      simp only [if_neg he]
       exact_mod_cast h
   ext r s
   have h := congrArg (fun M : H3 => M r s) (orthoHerm_reconstruct A hA)
@@ -162,6 +168,10 @@ theorem orthogonal_transpose_norm {ι : Type*} [Fintype ι] [DecidableEq ι]
   have h1 : Oᵀ *ᵥ v = v ᵥ* O := by
     ext i
     simp [Matrix.mulVec, Matrix.vecMul, dotProduct, mul_comm]
-  rw [h1, Matrix.dotProduct_mulVec, Matrix.mulVec_mulVec, hO, Matrix.one_mulVec]
+  calc
+    (Oᵀ *ᵥ v) ⬝ᵥ (Oᵀ *ᵥ v) = (v ᵥ* O) ⬝ᵥ (Oᵀ *ᵥ v) := by rw [h1]
+    _ = v ⬝ᵥ (O *ᵥ (Oᵀ *ᵥ v)) := (Matrix.dotProduct_mulVec v O (Oᵀ *ᵥ v)).symm
+    _ = v ⬝ᵥ ((O * Oᵀ) *ᵥ v) := by rw [Matrix.mulVec_mulVec]
+    _ = v ⬝ᵥ v := by rw [hO, Matrix.one_mulVec]
 
 end QutritWernerHolevo

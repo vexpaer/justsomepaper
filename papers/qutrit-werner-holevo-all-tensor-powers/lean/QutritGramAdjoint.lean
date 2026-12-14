@@ -122,7 +122,7 @@ theorem gramAdj_trace_sq (H : CoordMatrix) (hH : Hᴴ=H)
         gramAdjCoeff H p.1 p.2 * gramAdjCoeff H q.1 q.2 * (if p = q then 1 else 0) := by
     by_cases h : p = q
     · simp only [h, ↓reduceIte, mul_one, ← Complex.ofReal_mul, Complex.ofReal_re]
-    · simp only [h, ↓reduceIte, mul_zero, Complex.zero_re]
+    · simp only [if_neg h, mul_zero, Complex.zero_re]
   simp_rw [hterm]
   have hsum (p : Fin 8 × Fin 8) :
       (∑ q : Fin 8 × Fin 8, gramAdjCoeff H p.1 p.2 * gramAdjCoeff H q.1 q.2 * (if p = q then 1 else 0)) =

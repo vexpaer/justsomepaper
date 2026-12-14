@@ -40,7 +40,7 @@ We prove a super-exponential improvement on the upper bound for the asymptotic r
 \[
   \sigma_r(k) \;\ge\; \sigma_r(2r-1) \;\ge\; \frac{4}{11\,r\,\binom{2r-1}{r}\prod_{j=5}^{r}\log_2(32j)} \;\ge\; \frac{8}{11\,r\cdot 4^r\prod_{j=5}^{r}\log_2(32j)}.
 \]
-Asymptotically, this improves the guaranteed saving from $\exp(-2r\ln r + O(r))$ to $\exp(-r\ln\ln r - (\ln(4/\ln 2) + o(1))r)$, a super-exponential gain of order $\exp(2r\ln r - r\ln\ln r - O(r))$. In low uniformities, exact integer-$q$ certificates yield $\sigma_4(k) \ge \frac{1}{385}$ ($13.09\times$ Zhou's $1/7!$), $\sigma_5(k) \ge \frac{1}{7560}$ ($48\times$ Zhou's $1/9!$), and gains exceeding $3.5 \times 10^6\times$ at $r=10$ and $1.4 \times 10^9\times$ at $r=12$. We also analyze the exact complement pairing ($m=1$) on $K_{2r}^{(r)}$ and prove that its mid-cut $|S|=r$ has $\Gamma_{\F}(H_S) = \binom{2r}{r} - 1$ exactly, explaining structurally why the odd-vertex involution eliminates the mid-cut bottleneck. Over $\F=\C$, our bound yields a corresponding super-exponential improvement on the guaranteed asymptotic $\GHZ_k$ entanglement compression of complete $r$-body $\GHZ$ quantum network states under asymptotic SLOCC (with no claim about finite-copy tensor rank or single-copy LOCC). A strengthened recurrence below improves the linear exponent to $\ln(2/\ln 2)$, and a zero-sum label weighting eliminates the balanced mixed terms of the even complement pairing, giving $\sigma_4(k)>1/200$ for $k\ge8$ over every field. Finite certificates are checked with exact integer/rational inequalities via \texttt{verify\_round24.py}; Lean~4 formalization is not yet performed (\emph{Unformalized}).
+Asymptotically, this improves the guaranteed saving from $\exp(-2r\ln r + O(r))$ to $\exp(-r\ln\ln r - (\ln(4/\ln 2) + o(1))r)$, a super-exponential gain of order $\exp(2r\ln r - r\ln\ln r - O(r))$. In low uniformities, exact integer-$q$ certificates yield $\sigma_4(k) \ge \frac{1}{385}$ ($13.09\times$ Zhou's $1/7!$), $\sigma_5(k) \ge \frac{1}{7560}$ ($48\times$ Zhou's $1/9!$), and gains exceeding $3.5 \times 10^6\times$ at $r=10$ and $1.4 \times 10^9\times$ at $r=12$. We also analyze the exact complement pairing ($m=1$) on $K_{2r}^{(r)}$ and prove that its mid-cut $|S|=r$ has $\Gamma_{\F}(H_S) = \binom{2r}{r} - 1$ exactly, explaining structurally why the odd-vertex involution eliminates the mid-cut bottleneck. Over $\F=\C$, our bound yields a corresponding super-exponential improvement on the guaranteed asymptotic $\GHZ_k$ entanglement compression of complete $r$-body $\GHZ$ quantum network states under asymptotic SLOCC (with no claim about finite-copy tensor rank or single-copy LOCC). A strengthened recurrence below improves the linear exponent to $\ln(2/\ln 2)$, and a zero-sum label weighting eliminates the balanced mixed terms of the even complement pairing, giving $\sigma_4(k)>1/200$ for $k\ge8$ over every field. Finite certificates are checked with exact integer/rational inequalities via \texttt{verify\_round24.py}; Lean~4 formalization is not yet performed (\emph{Unformalized}). A sparse permutation-batch refinement now gives the purely exponential bound $\sigma_r(k)\ge C_Q(4Q)^{-r}$ for every fixed $Q>16$, uniformly over all fields and $k\ge2r-1$.
 \end{abstract}
 
 \section{Introduction}
@@ -527,6 +527,100 @@ This argument extends the two-block shared-label subtraction of
 Zhou; it uses the growing number of pure terms and the full
 independent tuple list together, not a better constant for an
 individual two-block mixed term.
+
+\subsection{Sparse balanced lists give a purely exponential saving}
+\label{sec:sparse-multiblock}
+
+For each fixed real \(Q>16\) there is an absolute \(C_Q>0\), independent
+of the field, such that
+\[
+ \sigma_r(k)\ \ge\ C_Q (4Q)^{-r} \qquad (k\ge2r-1).
+\]
+In particular the lower limit of \(r^{-1}\ln\sigma_r(k)\) is at least
+\(-\ln64\), uniformly for \(k\ge2r-1\) and over all fields. The constant
+in the first bound is allowed to depend on \(Q\); we do not claim a
+uniform prefactor at \(Q=16\).
+
+\paragraph{Sampling with exact coordinate marginals.}
+Use \(K=2^r\), and form \(m=100r^2 16^r\) independent batches.
+In a batch, each of the \(K\) coordinates independently permutes all
+\(B=\binom nr\) subsets. Match the permutations position by position,
+giving \(B\) tuples, and concatenate batches. Thus every \(r\)-set
+occurs exactly \(m\) times in every coordinate, with no conditioning.
+We show that there exists such a list with the following simultaneous
+properties.
+
+For a coloring in which every class has size at most \(n-r\), the
+probability that the first position of a given batch misses all its
+own classes is at least \(4^{-n}\). This follows by independence
+across columns and the exclusion bound in
+Section~\ref{sec:multi-block}. The probability that some such coloring
+has no hidden coordinate is at most \(K^n e^{-m4^{-n}}\).
+
+For each other mixed coloring, keep the notation \(t,s,U,P\) from
+Section~\ref{sec:multi-block}. In each batch there is exactly one
+position where the large-class column equals \(U\cup S\).
+At that position the other column permutations are independent of
+this choice and of each other. Thus the number of batches contributing
+a label supported precisely on \(U\) by this test is
+\({\rm Binomial}(m,P)\). The multiplicative Chernoff bound gives
+failure probability at most \(e^{-mP/8}\) for obtaining at least
+\(mP/2\) such labels. Since \(P\ge4^{-(r-1)}\) and there are at most
+\(K^n 4^r\) choices of a coloring and a retained set, the two failure
+bounds have sum less than one:
+\(n\le2r\), \(m4^{-n}\ge100r^2\), and
+\(m4^{-(r-1)}/8=50r^2 4^r\). Fix a successful list.
+This is a proof of existence by independent finite permutations,
+not a claim to have searched over the complete list.
+
+\paragraph{Layer savings and induction.}
+Use this sparse list in the weighted restriction and in (*).
+Every balanced mixed term again vanishes. Every other term has
+saving at least \(mP\,\delta_s(n-t)/2\), with the same singleton
+interpretation. Splice the previous even certificate at a sufficiently
+large fixed index to an even certificate \(B_r=B_{r-1}/Q\).
+We will prove \(\delta_r(n)\ge B_r\) for both \(n=2r,2r-1\) after the
+splice. The first-layer bound is
+\[
+ D=\frac m2\,\frac{n-r}{n}\,B_{r-1}
+ \begin{cases}
+   2-1/r,& n=2r,\\
+   1,& n=2r-1.
+ \end{cases}
+\]
+In particular \(B_{r-1}/5\le D/m\le B_{r-1}/2\) for \(r\ge3\).
+
+We give the estimates uniformly across the splice. Below it the
+growing-block certificate has consecutive ratios
+\(B_{j-1}/B_j\to\infty\), and after it the ratio is \(Q\).
+In particular from some fixed index all ratios are at least \(Q\),
+independently of the final splice. For any fixed \(f<1\) with
+\(Q^f>16\), the last \(fr+O(1)\) factors therefore give
+\(mB_{r-1}\to0\) uniformly. Hence \(D\le1\) for sufficiently large
+\(r\). For \(t\ge2\) the layer saving divided by \(D\) is at least
+\(P B_{s}/B_{r-1}\), where \(B_4\) can replace \(B_s\) for
+\(s=1,2,3\). For fixed \(t=2,3\), the independent-set expression gives
+\(P\to2^{-t}\) uniformly over the finitely many nonzero class-size
+profiles, so this ratio eventually exceeds \(2t\) since \(Q>16\).
+For \(4\le t\le r/2\) it is at least \(4^{-t}Q^{t-1}\ge2t\).
+For \(t>r/2\) it is at least
+\(4^{-r}Q^{\lfloor r/2\rfloor-2}\), which exceeds \(2r\) eventually.
+Thus all these estimates hold once a single sufficiently large splice
+index is chosen.
+
+Put \(x=3\ln K+2\ln(2r)\) and
+\(q=2^{\lceil x/(D\ln2)\rceil}\), so \(x\le D\ln q\le x+1\).
+The first layer contributes at most \(2r K(K-1)e^{-x}\);
+the remaining layers contribute at most \(Kz^2/(1-z)\), with
+\(z=2rK e^{-2x}\). In particular \(E=o(1)\) and
+\((\ln K-\ln(1+E))/(x+1)\to1/3\), so this quotient is at least \(5/16\)
+for all sufficiently large \(r\). Equation (*) gives
+\(\delta_r(n)\ge (5/16)D/m\ge B_{r-1}/16\ge B_r\), establishing
+the induction. Divide the odd bound by \(\binom{2r-1}{r}\le4^r\)
+and apply normalized monotonicity for larger \(k\).
+Every step uses an even label dimension; the proof is independent
+of the characteristic. It certifies an asymptotic saving, not exact
+rank or a finite-copy decomposition with the same exponent.
 
 \section{Quantum Information Consequence and Verification Status}
 \label{sec:qi}

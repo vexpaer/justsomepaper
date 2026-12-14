@@ -68,24 +68,24 @@
       }
     },
     "papers/complete-uniform-hypergraph-ghz-asymptotic-rank": {
-      "grade": "A",
+      "grade": "E",
       "assessment": "provisional",
-      "total": 72,
+      "total": 75,
       "dimensions": {
         "difficulty": 20,
-        "originality": 16,
+        "originality": 18,
         "importance": 13,
-        "reach": 12,
+        "reach": 13,
         "history_attention": 6,
         "method_innovation": 5
       },
-      "basis": "Growing-block zero-sum subtraction gives an all-field lower certificate for the fractional asymptotic rank saving with a new r log^(4)(r) term in its logarithm. Combines a many-block restriction, exact marginal counts and an integral-label induction. Credits Zhou; not exact rank, Lean, or globally certified priority.",
+      "basis": "Sparse permutation batches preserve exact marginals and support exponentially many blocks, improving the uniform saving from factorial/iterated-log loss to a purely exponential all-field lower bound. This is a major quantitative advance over Zhou's Corollary 5.11, not exact rank. Written proof, audit code, no Lean or globally certified priority.",
       "gate_checks": {
         "A": true,
-        "E": false,
+        "E": true,
         "O": false
       },
-      "assessment_date": "2026-12-14"
+      "assessment_date": "2026-12-15"
     },
     "papers/hypergraph-ghz-steiner-triple-systems-asymptotic-rank": {
       "grade": "A",

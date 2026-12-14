@@ -14,10 +14,13 @@ Calibrating the label dimension gives a further factor at least $\exp((\ln32-1-o
 
 Using a growing number of pure blocks strengthens the logarithmic saving certificate to $-r\log^{(2)}r+r\log^{(4)}r-r\ln4+o(r)$, where $\log^{(j)}$ is the $j$-fold natural logarithm. The gain over the two-block certificate exceeds every fixed exponential factor in $r$. The argument works over every field and does not determine the exact exponent.
 
-[Paper source](paper.tex) · [O.W.L. A/72, provisional](RATING.md). Strictly asymptotic; no finite-copy, Lean or world-first claim. The verifier's integer/rational inequalities prove the finite certificates (some legacy trial parameters are selected numerically, then verified exactly).
+**Purely exponential saving.** Sparse permutation batches maintain exact coordinate marginals while allowing exponentially many pure blocks. For every fixed $Q>16$, the certified fractional saving is at least $C_Q(4Q)^{-r}$ for all $k\ge2r-1$ and over every field. In exponential-rate notation the lower rate is at least $1/64$, with no claim about a fixed prefactor at the endpoint.
+
+[Paper source](paper.tex) · [O.W.L. E/75, provisional](RATING.md). Strictly asymptotic; no finite-copy, Lean or world-first claim. The verifier's integer/rational inequalities prove the finite certificates (some legacy trial parameters are selected numerically, then verified exactly).
 
 ```bash
 python3 verify_round24.py
 node verify_coupled.js
 node verify_multiblock.js
+node verify_sparse_multiblock.js
 ```

@@ -20,7 +20,9 @@ Using a growing number of pure blocks strengthens the logarithmic saving certifi
 
 **Complement-correlated batches.** Targeted complement bijections for two columns, and a matching decomposition for odd vertex counts, give $\sigma_r(k)\ge c\sqrt r\,10^{-r}$ for an absolute $c>0$ over every field and $k\ge2r-1$. This raises the previous lower exponential rate from $1/16$ to $1/10$. Exact asymptotic rank remains open.
 
-[Paper source](paper.tex) · [O.W.L. E/79, provisional](RATING.md). Strictly asymptotic; no finite-copy, Lean or world-first claim. The verifier's integer/rational inequalities prove the finite certificates (some legacy trial parameters are selected numerically, then verified exactly).
+**Rate at least 1/8.** Calibrating each complementary batch by the largest remaining class gives $\sigma_r(k)\ge c_Q\sqrt r\,(4Q)^{-r}$ for every fixed $Q>2$. This does not claim a fixed prefactor at $Q=2$.
+
+[Paper source](paper.tex) · [O.W.L. E/81, provisional](RATING.md). Strictly asymptotic; no finite-copy, Lean or world-first claim. The verifier's integer/rational inequalities prove the finite certificates (some legacy trial parameters are selected numerically, then verified exactly).
 
 ```bash
 python3 verify_round24.py

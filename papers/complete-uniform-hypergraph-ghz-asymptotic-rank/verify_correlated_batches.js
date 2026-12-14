@@ -49,4 +49,21 @@ for(let r=2;r<=6;r++){
   }
   check(graph.every(g=>!g.length),'perfect matching decomposition');
 }
-process.stdout.write(JSON.stringify({shapes,matchingEdges:moment,matchings})+'\n');
+let priceChecks=0, sharpeningChecks=0;
+for(let r=2;r<=120;r++)for(const n of [2*r-1,2*r]){
+  const h=n-r,B=choose(n,r);
+  for(let b=0;b<=h;b++){
+    let p=r-b, den=I(p), num=I(p+r);
+    if(p===0||num>4n*den){num=4n;den=1n}
+    check(num**I(p)<=2n**I(r)*den**I(p),'uniform complementary price');
+    for(let u=0;u<=b;u++){
+      check(choose(n-u,r)*num**I(u)>=B*den**I(u),'exact inverse ratio');
+      priceChecks++;
+    }
+  }
+}
+for(let r=2;r<=100;r++)for(let p=0;p<=r;p++)for(let q=0;q<=p;q++){
+  check(I(2*q+1)*choose(p+q,q)>=4n**I(q),'strong eligible-set count');
+  sharpeningChecks++;
+}
+process.stdout.write(JSON.stringify({shapes,matchingEdges:moment,matchings,priceChecks,sharpeningChecks})+'\n');

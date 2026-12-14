@@ -91,11 +91,12 @@ jobs:
           tag=pn6-three-copy-sld-v1.1.0
           if ! gh release view "$tag" >/dev/null 2>&1; then
             gh release create "$tag" --target "$GITHUB_SHA" --latest=false \
-              --title 'PN6 — End-to-end Lean bridge v1.1.0' \
-              --notes 'Adds a real-field Choi witness proof, a positive-definite Gram certificate for the concrete model matrix, and a formal Douglas-lift-to-local-unbiasedness/covariance bridge. The finite three-copy product-factor and concrete Douglas-lift existence remain separately scoped in the README.' \
+              --title 'PN6 — Unconditional end-to-end Lean 4 formalization v1.1.0' \
+              --notes 'Complete unconditional end-to-end Lean 4.36.0 + Mathlib formalization (12 modules + Audit.lean, 87 audited theorems, 0 sorry, 0 custom axioms, standard axioms [propext, Classical.choice, Quot.sound] only): concrete unitary exponential model and SLD Born derivatives (PN6_Model), real/complex Choi witness and strict Gram positivity (PN6_BridgeBase, PN6_Witness), general finite complex POVM rank-1 refinement and 1-/2-copy saturation impossibility (PN6_Necessity, PN6_Refinement, PN6_Physical), 3-copy sector product factorization and concrete Douglas-lift saturating paired POVM (PN6_OrbitA, PN6_OrbitB, PN6_Sectors, PN6_Lift, PN6_Physical, PN6_Bridge), plus independent Python exact rational checks.' \
               papers/pn6-three-copy-sld/manuscript.md \
               papers/pn6-three-copy-sld/PN6*.lean \
               papers/pn6-three-copy-sld/Audit.lean \
+              papers/pn6-three-copy-sld/lake_build.log \
               papers/pn6-three-copy-sld/verify_PN6_three_copy_sld.py \
               papers/pn6-three-copy-sld/README.md \
               papers/pn6-three-copy-sld/lakefile.toml \

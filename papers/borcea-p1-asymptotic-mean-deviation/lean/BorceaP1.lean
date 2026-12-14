@@ -17654,7 +17654,8 @@ private theorem thm_small_case2b {m : ℕ} {v : Fin m → ℂ} {r R R2 : ℝ}
   simp only [norm_mul, Complex.norm_real, Real.norm_of_nonneg hR_pos.le] at htri1 htri2
   linarith only [hgauss, htri1, htri2, hmain2b, htail2b, hRI_lt]
 
-set_option maxHeartbeats 1600000 in
+set_option maxHeartbeats 6000000 in
+set_option maxRecDepth 8192 in
 set_option linter.constructorNameAsVariable false in
 /-- **Paper Theorem `thm:t54` (Complete Small-Offset Regime)**:
     No `NormalizedCounterexample m` exists with `0 < r₁ ≤ 1/2000` and `n = m + 1 ≥ 10^{3500}`. -/
@@ -17805,7 +17806,9 @@ theorem thm_small_normalized {m : ℕ} (nc : NormalizedCounterexample m)
     have hstep := mul_le_mul_of_nonneg_left hprod hinv_nn
     have hstep' : ((m + 1 : ℕ) : ℝ)⁻¹ * Real.exp (1 - r - ((m + 1 : ℕ) : ℝ) * ‖nc.b‖ ^ 2 / 8) *
         s ^ ((m : ℝ) / 2) ≤ (272 / 100 : ℝ) / ((m + 1 : ℕ) : ℝ) := by
-      rw [mul_assoc, div_eq_inv_mul]
+      have harg : (1 : ℝ) - r - ((m + 1 : ℕ) : ℝ) * ‖nc.b‖ ^ 2 / 8 =
+          1 - r - 8⁻¹ * (((m + 1 : ℕ) : ℝ) * ‖nc.b‖ ^ 2) := by ring
+      rw [mul_assoc, div_eq_inv_mul, ← harg]
       exact hstep
     exact he7.trans hstep'
   have hZ_norm_le : ‖Z‖ ≤ (m : ℝ) * r := by
@@ -17868,7 +17871,7 @@ theorem thm_small_normalized {m : ℕ} (nc : NormalizedCounterexample m)
         have h1 : Real.exp (8050 : ℝ) = (Real.exp (23 : ℝ)) ^ 350 := by
           rw [← Real.exp_nat_mul]; norm_num
         have h2 : (10 : ℝ) ^ 3500 = ((10 : ℝ) ^ 10) ^ 350 :=
-          (congrArg ((10 : ℝ) ^ ·) (by norm_num : 3500 = 10 * 350)).trans (pow_mul (10 : ℝ) 10 350)
+          (congrArg ((10 : ℝ) ^ ·) (by omega : 3500 = 10 * 350)).trans (pow_mul (10 : ℝ) 10 350)
         rw [h1, h2]
         exact pow_lt_pow_left₀ hexp23 (Real.exp_pos 23).le (by norm_num)
       rw [Real.lt_log_iff_exp_lt hm1_pos]
@@ -18325,6 +18328,7 @@ theorem thm_small_normalized {m : ℕ} (nc : NormalizedCounterexample m)
           hZre_nn hZ10 hγ_re hγ_norm hW1_ge_R2 hF_cont hF_bd_05 hF_bd_58
           htail_ibp hF45_lt hF1_lt h653 hsplit_I hRI_lt
 
+set_option maxRecDepth 8192 in
 /-- **Complete Exclusion of Normalized Counterexamples (`n = m + 1 ≥ 10^{3500}`)**:
     Combines `thm_small_normalized` (`r₁ ≤ 1/2000`), `thm_compact_normalized` (`1/2000 ≤ r₁ ≤ 10^{20}`),
     and `thm_large_normalized` (`10^{20} ≤ r₁`). -/
@@ -18343,7 +18347,7 @@ theorem no_normalized_counterexample {m : ℕ}
         rw [mul_two]; exact add_le_add_left hA1 A
       have heq : A * (10 : ℝ) ^ 100 = (10 : ℝ) ^ 3500 :=
         (pow_add (10 : ℝ) 3400 100).symm.trans
-          (congrArg ((10 : ℝ) ^ ·) (by norm_num : 3400 + 100 = 3500))
+          (congrArg ((10 : ℝ) ^ ·) (by omega : 3400 + 100 = 3500))
       exact (hA_add.trans hmul).trans_eq heq
     have hcast : ((m + 1 : ℕ) : ℝ) = (m : ℝ) + 1 := by push_cast; ring
     exact le_of_add_le_add_right (hpow.trans (hm_ge.trans_eq hcast))

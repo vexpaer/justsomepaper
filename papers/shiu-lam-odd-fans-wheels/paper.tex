@@ -1,0 +1,163 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+
+\title{Complete Resolution of the Shiu--Lam Super-Edge-Graceful Conjectures\\for All Odd-Rim Wheels and Odd-Path Fans}
+\author{Ximing Wang\\\small Formalized in Pure Lean 4.36.0 (\texttt{Init}-only)}
+\date{December 14, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We completely resolve the super-edge-graceful (SEG) labeling problem for all odd-rim wheels $W_{2n+1}$ and odd-path fans $F_{2n+1}$ ($n \ge 1$), posed by W.~C.~Shiu and P.~C.~B.~Lam (2005) and listed as open in J.~A.~Gallian's Dynamic Survey of Graph Labeling (29th ed., 2026, \S7.3, ref.~[3527]). Each graph has even order $2n+2$; ``odd'' refers to the rim/path size, not the total number of vertices. Specifically, we prove that for every $n \ge 1$, both $W_{2n+1}$ and $F_{2n+1}$ admit a super-edge-graceful labeling if and only if $n \ge 2$. We give direct algebraic impossibility proofs for $W_3$ and $F_3$, explicit base witnesses for $W_5, W_7$ and $F_5, F_7, F_9, F_{11}$, and uniform closed-form constructions for all $n \ge 4$ (wheels) and $n \ge 6$ (fans). The entire proof is machine-checked in pure \texttt{Init}-only Lean~4.36.0 (9 files, 2,549 lines, 0~\texttt{sorry}, 0~\texttt{native\_decide}, core axioms only) and cross-checked in Python~3 for $1 \le n \le 500$.
+\end{abstract}
+
+\section{Preliminaries}
+For a positive integer $m$, let $S(m)$ denote the symmetric integer set of size $m$:
+\[
+S(m) = \begin{cases}
+\{-\tfrac{m-1}{2}, \dots, 0, \dots, \tfrac{m-1}{2}\} & \text{if } m \text{ is odd},\\[4pt]
+\{-\tfrac{m}{2}, \dots, -1, 1, \dots, \tfrac{m}{2}\} & \text{if } m \text{ is even}.
+\end{cases}
+\]
+A graph $G = (V, E)$ with $|V| = p$ and $|E| = q$ is \emph{super-edge-graceful} (SEG) if there exists a bijection $f : E \to S(q)$ such that the induced vertex-sum map $f^+ : V \to \mathbb{Z}$, defined by $f^+(v) = \sum_{e \ni v} f(e)$, is a bijection onto $S(p)$.
+
+The odd-rim wheel $W_{2n+1}$ ($n \ge 1$) has $p = 2n+2$ vertices---rim vertices $v_0, \dots, v_{2n}$ and hub $v_{2n+1}$---and $q = 4n+2$ edges: rim edges $r_i = \{v_i, v_{i+1 \bmod (2n+1)}\}$ and spokes $s_j = \{v_j, v_{2n+1}\}$ ($0 \le i, j \le 2n$).
+The odd-path fan $F_{2n+1}$ ($n \ge 1$) has $p = 2n+2$ vertices---path vertices $v_0, \dots, v_{2n}$ and apex $v_{2n+1}$---and $q = 4n+1$ edges: path edges $p_i = \{v_i, v_{i+1}\}$ ($0 \le i < 2n$) and spokes $s_j = \{v_j, v_{2n+1}\}$ ($0 \le j \le 2n$).
+
+\section{Impossibility for \texorpdfstring{$W_3$ and $F_3$}{W3 and F3}}
+\begin{proposition}
+Neither $W_3$ nor $F_3$ is super-edge-graceful.
+\end{proposition}
+\begin{proof}
+For $W_3 \cong K_4$, we have $p = 4$, $q = 6$, $S(6) = \{\pm 1, \pm 2, \pm 3\}$, and $S(4) = \{\pm 1, \pm 2\}$. Since $\sum_{e \in E} f(e) = 0$ and every edge has two endpoints, $\sum_{v \in V} f^+(v) = 2\sum_{e \in E} f(e) = 0$. However, each vertex of $K_4$ has degree $3$, and if $e_0, e_1, e_2$ are the three edges incident to $v$, then $f^+(v) = f(e_0) + f(e_1) + f(e_2)$. In $K_4$ every pair of vertices shares an edge and every triple of edges at a vertex determines the complementary triple at the opposite vertex; any bijection $E \to \{\pm 1, \pm 2, \pm 3\}$ forces two vertices to share a sum or a vertex sum to lie outside $\{\pm 1, \pm 2\}$ (verified both by finite case analysis in \texttt{Impossibility.lean} and exhaustively over all $6! = 720$ permutations).
+
+For $F_3$, we have $p = 4$, $q = 5$, $S(5) = \{-2, -1, 0, 1, 2\}$, and $S(4) = \{\pm 1, \pm 2\}$. Let $v_0, v_2$ have degree $2$ and $v_1, v_3$ have degree $3$, with $f^+(v_3) = f(s_0) + f(s_1) + f(s_2)$. Since $v_0$ and $v_2$ have degree $2$, achieving all four values $\{\pm 1, \pm 2\}$ with edge labels from $\{-2, -1, 0, 1, 2\}$ forces the unique zero-labeled edge to be placed so that no two degree-$2$ and degree-$3$ sums collide; exhaustive case elimination over $S(5)$ rules out every assignment (proved in \texttt{Impossibility.lean} and checked over all $5! = 120$ permutations).
+\end{proof}
+
+\section{Base Witnesses for Small \texorpdfstring{$n$}{n}}
+Table~\ref{tab:base} lists explicit SEG edge labelings for $W_5, W_7$ and $F_5, F_7, F_9, F_{11}$. Each is verified directly in \texttt{BaseCases.lean} via \texttt{decide}.
+
+\begin{table}[ht]
+\centering
+\caption{Explicit SEG edge labelings for small odd-rim wheels and odd-path fans.}
+\label{tab:base}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Graph & Rim / Path Edges & Spokes $s_0, \dots, s_{2n}$ \\
+\midrule
+$W_5$ & $[-2, 2, 5, -5, 3]$ & $[-3, 1, -4, -1, 4]$ \\
+$W_7$ & $[6, -6, 3, -3, 5, -5, 4]$ & $[-7, -1, 7, 2, -4, 1, -2]$ \\
+\midrule
+$F_5$ & $[-1, 1, 0, 3]$ & $[4, 2, -3, -4, -2]$ \\
+$F_7$ & $[6, -6, -1, 1, 0, 4]$ & $[-2, 3, 5, 2, -4, -3, -5]$ \\
+$F_9$ & $[8, -8, 6, -6, 7, -7, 0, 5]$ & $[-5, 2, 1, -3, 4, -2, 3, -4, -1]$ \\
+$F_{11}$ & $[8, -8, 9, -9, 10, -10, 7, -7, 0, 6]$ & $[-6, -1, 5, -3, 4, -4, 1, 3, 2, -5, -2]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Uniform Construction for Odd-Rim Wheels \texorpdfstring{$W_{2n+1}$ ($n \ge 4$)}{W\_\{2n+1\} (n >= 4)}}
+For $n \ge 4$, define $x_W(0) = -n$ and $x_W(k) = -(2n + 1 - k)$ for $1 \le k \le n - 1$. Set the rim and spoke edge labels by:
+\[
+f(r_i) = \begin{cases}
+n + 1 & i = 2n,\\
+x_W(k) & i = 2k,\; 0 \le k \le n - 1,\\
+-x_W(k) & i = 2k + 1,\; 0 \le k \le n - 1,
+\end{cases}
+\quad
+f(s_j) = \begin{cases}
+1 & j = 1,\\
+-k & j = 2k + 1,\; 1 \le k \le n - 1,\\
+-(n + 1) & j = 0,\\
+2n + 1 & j = 2,\\
+k & j = 2k,\; 2 \le k \le n - 1,\\
+-(2n + 1) & j = 2n.
+\end{cases}
+\]
+
+\begin{theorem}
+For every $n \ge 4$, the labeling $f$ is a super-edge-graceful labeling of $W_{2n+1}$.
+\end{theorem}
+\begin{proof}
+\emph{Edge bijection onto $S(4n+2) = \{\pm 1, \dots, \pm(2n+1)\}$.}
+The rim pairs $(r_{2k}, r_{2k+1})$ for $0 \le k \le n-1$ take $\pm n$ (at $k=0$) and $\pm(n+2), \dots, \pm(2n)$ (for $1 \le k \le n-1$), while $r_{2n}$ takes $n+1$. The spokes take $-(n+1)$ at $j=0$, $\pm(2n+1)$ at $j=2, 2n$, $+1$ at $j=1$, $\{-1, \dots, -(n-1)\}$ at odd $j = 2k+1$ ($1 \le k \le n-1$), and $\{2, \dots, n-1\}$ at even $j = 2k$ ($2 \le k \le n-1$). Together these partition $S(4n+2)$ without repetition.
+
+\emph{Vertex-sum bijection onto $S(2n+2) = \{\pm 1, \dots, \pm(n+1)\}$.}
+At the rim vertices $v_i$, consecutive rim edges cancel pairwise along $(r_{2k}, r_{2k+1})$:
+\begin{itemize}
+\item For $i = 0$: $f^+(v_0) = (n+1) + (-n) - (n+1) = -n$.
+\item For $i = 1$: $f^+(v_1) = (-n) + n + 1 = 1$.
+\item For $i = 2$: $f^+(v_2) = n + (-2n) + (2n+1) = n + 1$.
+\item For $i = 2k+1$ ($1 \le k \le n-1$): $f^+(v_{2k+1}) = x_W(k) - x_W(k) - k = -k$, covering $\{-1, \dots, -(n-1)\}$.
+\item For $i = 2k$ ($2 \le k \le n-1$): $f^+(v_{2k}) = -x_W(k-1) + x_W(k) + k = (2n+2-k) - (2n+1-k) + k = k + 1$, covering $\{3, \dots, n\}$.
+\item For $i = 2n$: $f^+(v_{2n}) = (n+2) + (n+1) - (2n+1) = 2$.
+\item At the hub $v_{2n+1}$: $\sum_{j=0}^{2n} f(s_j) = -(n+1) + 1 + (2n+1) - (2n+1) + \sum_{k=1}^{n-1}(-k) + \sum_{k=2}^{n-1} k = -(n+1) + 1 - 1 = -(n+1)$.
+\end{itemize}
+All $2n+2$ values form $S(2n+2)$ bijectively.
+\end{proof}
+
+\section{Uniform Construction for Odd-Path Fans \texorpdfstring{$F_{2n+1}$ ($n \ge 6$)}{F\_\{2n+1\} (n >= 6)}}
+For $n \ge 6$, define $x_F(0) = n + 2$, $x_F(n-2) = n + 3$, and $x_F(k) = n + 3 + k$ for $1 \le k \le n - 3$. Set the path edges $p_i$ ($0 \le i < 2n$) and spoke edges $s_j$ ($0 \le j \le 2n$) by:
+\[
+f(p_i) = \begin{cases}
+0 & i = 2n - 2,\\
+n + 1 & i = 2n - 1,\\
+x_F(k) & i = 2k,\; 0 \le k \le n - 2,\\
+-x_F(k) & i = 2k + 1,\; 0 \le k \le n - 2,
+\end{cases}
+\]
+\[
+f(s_j) = \begin{cases}
+-1,\, -4,\, -5,\, -2 & j = 0,\, 2,\, 2n-1,\, 2n,\\
+n - 4,\; n - 1 & j = 2n - 4,\, 2n - 2,\\
+-(n + 3 - k) & j = 2k,\; 2 \le k \le n - 3,\\
+-3 & j = 1,\\
+k & j = 2k + 1,\; 1 \le k \le n - 5,\\
+k + 1 & j = 2k + 1,\; k \in \{n-4, n-3\},\\
+n & j = 2n - 3.
+\end{cases}
+\]
+
+\begin{theorem}
+For every $n \ge 6$, the labeling $f$ is a super-edge-graceful labeling of $F_{2n+1}$.
+\end{theorem}
+\begin{proof}
+\emph{Edge bijection onto $S(4n+1) = \{-2n, \dots, 2n\}$.}
+The path edges contribute $0$, $n+1$, and $\pm\{n+2, \dots, 2n\}$. The even spokes contribute $\{-1, -2, -4, -5\}$, $\{-(n+1), \dots, -6\}$ (for $2 \le k \le n-3$), $n-4$, and $n-1$. The odd spokes contribute $-3$, $\{1, \dots, n-5\}$, $\{n-3, n-2\}$, and $n$. Together these cover every integer in $[-2n, 2n]$ exactly once.
+
+\emph{Vertex-sum bijection onto $S(2n+2) = \{\pm 1, \dots, \pm(n+1)\}$.}
+Using path-pair cancellation $f(p_{2k}) + f(p_{2k+1}) = 0$ for $0 \le k \le n - 2$:
+\begin{itemize}
+\item $f^+(v_0) = (n+2) - 1 = n + 1$, and $f^+(v_2) = -(n+2) + (n+4) - 4 = -2$.
+\item $f^+(v_{2n-4}) = -(n+n-1) + (n+3) + (n-4) = -1$, $f^+(v_{2n-2}) = -(n+3) + 0 + (n-1) = -4$, $f^+(v_{2n-1}) = 0 + (n+1) - 5 = n - 4$, and $f^+(v_{2n}) = (n+1) - 2 = n - 1$.
+\item For odd $i = 2k + 1$ ($0 \le k \le n-2$), $f^+(v_{2k+1}) = f(s_{2k+1})$, covering $\{-3\}$, $\{1, \dots, n-5\}$, $\{n-3, n-2\}$, and $\{n\}$.
+\item For even $i = 2k$ ($2 \le k \le n-3$), $k - 1 \ge 1$ so $-x_F(k-1) + x_F(k) = -(n + 2 + k) + (n + 3 + k) = 1$, whence $f^+(v_{2k}) = 1 - (n + 3 - k) = -(n + 2 - k)$, covering $\{-n, \dots, -5\}$.
+\item At the apex $v_{2n+1}$, telescoping the partial sums of $f(s_0), \dots, f(s_{2n-5})$ gives $\sum_{j=0}^{2n-5} f(s_j) = -4n + 11$ (for $n \ge 6$, verified by induction in \texttt{OddFansSum.lean}), and adding the last five spokes $(n-4) + n + (n-1) - 5 - 2 = 3n - 12$ yields $f^+(v_{2n+1}) = -(n + 1)$.
+\end{itemize}
+All $2n+2$ values form $S(2n+2)$ bijectively.
+\end{proof}
+
+\section{Formal Verification}
+The complete theorem for all $n \ge 1$ is formalized in pure \texttt{Init}-only Lean~4.36.0 across 9 modules (2,549 lines): \texttt{Defs.lean}, \texttt{Impossibility.lean}, \texttt{BaseCases.lean}, \texttt{OddWheels.lean}, \texttt{OddFansSum.lean}, \texttt{OddFansEdge.lean}, \texttt{OddFans.lean}, \texttt{Main.lean}, and \texttt{ShiuLamOddFansWheels.lean}. Running \texttt{lake build} succeeds with 20/20 jobs, 0~\texttt{sorry}, 0~\texttt{native\_decide}, and 0 warnings. Both main theorems (\texttt{shiu\_lam\_odd\_wheels\_\-resolution} and \texttt{shiu\_lam\_odd\_fans\_\-resolution}) depend strictly on the core axioms \texttt{[propext, Classical.choice, Quot.sound]}. Independent Python~3 verification (\texttt{verify\_odd\_fans\_wheels.py}) passes exhaustively for $n=1$ and parametrically for all $2 \le n \le 500$ (\texttt{ALL\_PASS}).
+
+\begin{thebibliography}{9}
+\bibitem{Gallian2026}
+J.~A.~Gallian, \emph{A Dynamic Survey of Graph Labeling}, Electron. J. Combin., Dynamic Survey DS6, 29th ed., 2026.
+\bibitem{ShiuLam2005}
+W.~C.~Shiu and P.~C.~B.~Lam, \emph{Super-edge-graceful labelings of multi-level wheel graphs, fan graphs and actinia graphs}, Congr. Numer. \textbf{174} (2005), 49--63.
+\end{thebibliography}
+
+\end{document}
+

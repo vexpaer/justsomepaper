@@ -17806,10 +17806,8 @@ theorem thm_small_normalized {m : ℕ} (nc : NormalizedCounterexample m)
     have hstep := mul_le_mul_of_nonneg_left hprod hinv_nn
     have hstep' : ((m + 1 : ℕ) : ℝ)⁻¹ * Real.exp (1 - r - ((m + 1 : ℕ) : ℝ) * ‖nc.b‖ ^ 2 / 8) *
         s ^ ((m : ℝ) / 2) ≤ (272 / 100 : ℝ) / ((m + 1 : ℕ) : ℝ) := by
-      have harg : (1 : ℝ) - r - ((m + 1 : ℕ) : ℝ) * ‖nc.b‖ ^ 2 / 8 =
-          1 - r - 8⁻¹ * (((m + 1 : ℕ) : ℝ) * ‖nc.b‖ ^ 2) := by ring
-      rw [mul_assoc, div_eq_inv_mul, ← harg]
-      exact hstep
+      rw [mul_assoc]
+      exact hstep.trans_eq (by ring)
     exact he7.trans hstep'
   have hZ_norm_le : ‖Z‖ ≤ (m : ℝ) * r := by
     calc ‖Z‖ ≤ ∑ k : Fin m, ‖v k‖ := norm_sum_le _ _
@@ -17867,15 +17865,17 @@ theorem thm_small_normalized {m : ℕ} (nc : NormalizedCounterexample m)
           rw [← Real.exp_nat_mul]; norm_num
         rw [h1]
         exact lt_trans (pow_lt_pow_left₀ he1 (Real.exp_pos 1).le (by norm_num)) hpow23
-      have hexp8050 : Real.exp (8050 : ℝ) < (10 : ℝ) ^ 3500 := by
-        have h1 : Real.exp (8050 : ℝ) = (Real.exp (23 : ℝ)) ^ 350 := by
-          rw [← Real.exp_nat_mul]; norm_num
-        have h2 : (10 : ℝ) ^ 3500 = ((10 : ℝ) ^ 10) ^ 350 :=
-          (congrArg ((10 : ℝ) ^ ·) (by omega : 3500 = 10 * 350)).trans (pow_mul (10 : ℝ) 10 350)
-        rw [h1, h2]
-        exact pow_lt_pow_left₀ hexp23 (Real.exp_pos 23).le (by norm_num)
-      rw [Real.lt_log_iff_exp_lt hm1_pos]
-      exact lt_of_lt_of_le hexp8050 hm_ge
+      have hlog_mono : Real.log ((10 : ℝ) ^ 3500) ≤ Real.log ((m + 1 : ℕ) : ℝ) :=
+        Real.log_le_log (pow_pos (by norm_num : (0 : ℝ) < 10) 3500) hm_ge
+      rw [Real.log_pow] at hlog_mono
+      push_cast at hlog_mono
+      have hlog10 : (23 : ℝ) < 10 * Real.log 10 := by
+        have h10 : ((10 : ℕ) : ℝ) * Real.log 10 = Real.log ((10 : ℝ) ^ 10) :=
+          (Real.log_pow 10 10).symm
+        push_cast at h10
+        rw [h10, Real.lt_log_iff_exp_lt (pow_pos (by norm_num : (0 : ℝ) < 10) 10)]
+        exact hexp23
+      linarith only [hlog_mono, hlog10]
     have ht53 := small_offset_t53 nc hr_hi
     dsimp only at ht53
     have hR2_lt : (m : ℝ) * r ^ 2 < 6400 := by
@@ -18337,20 +18337,17 @@ theorem no_normalized_counterexample {m : ℕ}
     (nc : NormalizedCounterexample m) : False := by
   have hm3400 : (10 : ℝ) ^ 3400 ≤ (m : ℝ) := by
     have hpow : (10 : ℝ) ^ 3400 + 1 ≤ (10 : ℝ) ^ 3500 := by
-      set A : ℝ := (10 : ℝ) ^ 3400
-      have hA1 : 1 ≤ A := one_le_pow₀ (by norm_num)
+      have hA1 : (1 : ℝ) ≤ (10 : ℝ) ^ 3400 := one_le_pow₀ (by norm_num)
       have h100 : (2 : ℝ) ≤ (10 : ℝ) ^ 100 :=
         (by norm_num : (2 : ℝ) ≤ 10).trans (le_self_pow₀ (by norm_num : (1 : ℝ) ≤ 10) (by norm_num))
-      have hmul : A * 2 ≤ A * (10 : ℝ) ^ 100 :=
+      have hmul : (10 : ℝ) ^ 3400 * 2 ≤ (10 : ℝ) ^ 3400 * (10 : ℝ) ^ 100 :=
         mul_le_mul_of_nonneg_left h100 (le_trans zero_le_one hA1)
-      have hA_add : A + 1 ≤ A * 2 := by
-        rw [mul_two]; exact add_le_add_left hA1 A
-      have heq : A * (10 : ℝ) ^ 100 = (10 : ℝ) ^ 3500 :=
+      have heq : (10 : ℝ) ^ 3400 * (10 : ℝ) ^ 100 = (10 : ℝ) ^ 3500 :=
         (pow_add (10 : ℝ) 3400 100).symm.trans
           (congrArg ((10 : ℝ) ^ ·) (by omega : 3400 + 100 = 3500))
-      exact (hA_add.trans hmul).trans_eq heq
+      linarith only [hA1, hmul, heq]
     have hcast : ((m + 1 : ℕ) : ℝ) = (m : ℝ) + 1 := by push_cast; ring
-    exact le_of_add_le_add_right (hpow.trans (hm_ge.trans_eq hcast))
+    linarith only [hpow, hm_ge, hcast]
   by_cases h1 : ‖nc.z 0 - nc.b‖ ≤ (1 / 2000 : ℝ)
   · exact thm_small_normalized nc hm_ge h1
   · push Not at h1

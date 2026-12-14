@@ -16,11 +16,14 @@ Using a growing number of pure blocks strengthens the logarithmic saving certifi
 
 **Purely exponential saving.** Sparse permutation batches maintain exact coordinate marginals while allowing exponentially many pure blocks. For every fixed $Q>16$, the certified fractional saving is at least $C_Q(4Q)^{-r}$ for all $k\ge2r-1$ and over every field. In exponential-rate notation the lower rate is at least $1/64$, with no claim about a fixed prefactor at the endpoint.
 
-[Paper source](paper.tex) · [O.W.L. E/75, provisional](RATING.md). Strictly asymptotic; no finite-copy, Lean or world-first claim. The verifier's integer/rational inequalities prove the finite certificates (some legacy trial parameters are selected numerically, then verified exactly).
+**Whole-batch coverage.** A second-moment estimate uses all positions in each permutation batch, and normalized residual-core bounds close the induction at the improved exponential rate. This gives $\sigma_r(k)\ge c/(16^r\ln r)$ for an absolute $c>0$, uniformly over every field and $k\ge2r-1$. The lower exponential rate is now $1/16$ instead of $1/64$; exact rank is still open.
+
+[Paper source](paper.tex) · [O.W.L. E/77, provisional](RATING.md). Strictly asymptotic; no finite-copy, Lean or world-first claim. The verifier's integer/rational inequalities prove the finite certificates (some legacy trial parameters are selected numerically, then verified exactly).
 
 ```bash
 python3 verify_round24.py
 node verify_coupled.js
 node verify_multiblock.js
 node verify_sparse_multiblock.js
+node verify_whole_batch.js
 ```

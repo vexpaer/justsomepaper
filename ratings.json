@@ -19,8 +19,8 @@
   },
   "counts": {
     "O": 4,
-    "E": 29,
-    "A": 41,
+    "E": 30,
+    "A": 40,
     "P": 170,
     "D": 57,
     "T": 11,
@@ -70,16 +70,16 @@
     "papers/complete-uniform-hypergraph-ghz-asymptotic-rank": {
       "grade": "E",
       "assessment": "provisional",
-      "total": 75,
+      "total": 77,
       "dimensions": {
-        "difficulty": 20,
-        "originality": 18,
+        "difficulty": 21,
+        "originality": 19,
         "importance": 13,
         "reach": 13,
         "history_attention": 6,
         "method_innovation": 5
       },
-      "basis": "Sparse permutation batches preserve exact marginals and support exponentially many blocks, improving the uniform saving from factorial/iterated-log loss to a purely exponential all-field lower bound. This is a major quantitative advance over Zhou's Corollary 5.11, not exact rank. Written proof, audit code, no Lean or globally certified priority.",
+      "basis": "Whole-batch negative correlation and normalized residual-core induction give c/(16^r ln r) fractional saving over all fields, improving the earlier exponential rate from 1/64 to 1/16. This is a major quantitative advance over Zhou's Corollary 5.11, not exact rank. Written proof and independently replayable exact checks; no Lean or globally certified priority.",
       "gate_checks": {
         "A": true,
         "E": true,

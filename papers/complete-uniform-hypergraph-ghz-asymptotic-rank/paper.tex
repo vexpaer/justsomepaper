@@ -40,7 +40,7 @@ We prove a super-exponential improvement on the upper bound for the asymptotic r
 \[
   \sigma_r(k) \;\ge\; \sigma_r(2r-1) \;\ge\; \frac{4}{11\,r\,\binom{2r-1}{r}\prod_{j=5}^{r}\log_2(32j)} \;\ge\; \frac{8}{11\,r\cdot 4^r\prod_{j=5}^{r}\log_2(32j)}.
 \]
-Asymptotically, this improves the guaranteed saving from $\exp(-2r\ln r + O(r))$ to $\exp(-r\ln\ln r - (\ln(4/\ln 2) + o(1))r)$, a super-exponential gain of order $\exp(2r\ln r - r\ln\ln r - O(r))$. In low uniformities, exact integer-$q$ certificates yield $\sigma_4(k) \ge \frac{1}{385}$ ($13.09\times$ Zhou's $1/7!$), $\sigma_5(k) \ge \frac{1}{7560}$ ($48\times$ Zhou's $1/9!$), and gains exceeding $3.5 \times 10^6\times$ at $r=10$ and $1.4 \times 10^9\times$ at $r=12$. We also analyze the exact complement pairing ($m=1$) on $K_{2r}^{(r)}$ and prove that its mid-cut $|S|=r$ has $\Gamma_{\F}(H_S) = \binom{2r}{r} - 1$ exactly, explaining structurally why the odd-vertex involution eliminates the mid-cut bottleneck. Over $\F=\C$, our bound yields a corresponding super-exponential improvement on the guaranteed asymptotic $\GHZ_k$ entanglement compression of complete $r$-body $\GHZ$ quantum network states under asymptotic SLOCC (with no claim about finite-copy tensor rank or single-copy LOCC). A strengthened recurrence below improves the linear exponent to $\ln(2/\ln 2)$, and a zero-sum label weighting eliminates the balanced mixed terms of the even complement pairing, giving $\sigma_4(k)>1/200$ for $k\ge8$ over every field. Finite certificates are checked with exact integer/rational inequalities via \texttt{verify\_round24.py}; Lean~4 formalization is not yet performed (\emph{Unformalized}). A sparse permutation-batch refinement now gives the purely exponential bound $\sigma_r(k)\ge C_Q(4Q)^{-r}$ for every fixed $Q>16$, uniformly over all fields and $k\ge2r-1$.
+Asymptotically, this improves the guaranteed saving from $\exp(-2r\ln r + O(r))$ to $\exp(-r\ln\ln r - (\ln(4/\ln 2) + o(1))r)$, a super-exponential gain of order $\exp(2r\ln r - r\ln\ln r - O(r))$. In low uniformities, exact integer-$q$ certificates yield $\sigma_4(k) \ge \frac{1}{385}$ ($13.09\times$ Zhou's $1/7!$), $\sigma_5(k) \ge \frac{1}{7560}$ ($48\times$ Zhou's $1/9!$), and gains exceeding $3.5 \times 10^6\times$ at $r=10$ and $1.4 \times 10^9\times$ at $r=12$. We also analyze the exact complement pairing ($m=1$) on $K_{2r}^{(r)}$ and prove that its mid-cut $|S|=r$ has $\Gamma_{\F}(H_S) = \binom{2r}{r} - 1$ exactly, explaining structurally why the odd-vertex involution eliminates the mid-cut bottleneck. Over $\F=\C$, our bound yields a corresponding super-exponential improvement on the guaranteed asymptotic $\GHZ_k$ entanglement compression of complete $r$-body $\GHZ$ quantum network states under asymptotic SLOCC (with no claim about finite-copy tensor rank or single-copy LOCC). A strengthened recurrence below improves the linear exponent to $\ln(2/\ln 2)$, and a zero-sum label weighting eliminates the balanced mixed terms of the even complement pairing, giving $\sigma_4(k)>1/200$ for $k\ge8$ over every field. Finite certificates are checked with exact integer/rational inequalities via \texttt{verify\_round24.py}; Lean~4 formalization is not yet performed (\emph{Unformalized}). A whole-batch second-moment argument and a normalized residual-core induction give $\sigma_r(k)\ge c/(16^r\ln r)$ for an absolute $c>0$, uniformly over all fields and $k\ge2r-1$.
 \end{abstract}
 
 \section{Introduction}
@@ -622,6 +622,120 @@ Every step uses an even label dimension; the proof is independent
 of the characteristic. It certifies an asymptotic saving, not exact
 rank or a finite-copy decomposition with the same exponent.
 
+
+\subsection{Whole-batch coverage reaches the rate \(1/16\)}
+\label{sec:whole-batch}
+
+There is an absolute \(c>0\) such that, for every field and all
+\(r\ge4,\ k\ge2r-1\),
+\[
+  \sigma_r(k)\ \ge\ \frac{c}{16^r\ln r}.
+\]
+Thus \(\liminf_{r\to\infty}\sigma_r(k)^{1/r}\ge1/16\), uniformly in the
+field and in \(k\ge2r-1\). This improves the earlier rate \(1/64\);
+the exact exponent and a fixed prefactor at \(1/16\) are not asserted.
+
+\paragraph{Cover a coloring with an entire batch.}
+Use the same exact-marginal permutation batches, now with \(K=r^4\) and
+\(m=1000r\lceil\log_2 r\rceil B\), where \(B=\binom nr\) and
+\(n\in\{2r-1,2r\}\). Write \(h=n-r\) and
+\(\alpha(a)=\binom{n-a}{r}/B\). Its consecutive ratios are decreasing,
+so \(\alpha(a)\ge B^{-a/h}\) for \(0\le a\le h\).
+For a fixed balanced coloring with sizes \(a_j\), let \(X\) count
+successful positions in a batch, meaning that each column set avoids
+its own class. Then
+\[
+  \mu=\mathbb E X=B\prod_j\alpha(a_j)\ge B^{1-n/h}\ge 1/(4B).
+\]
+For the last inequality, \(n/h=2\) in the even case and
+\(n/h=2+1/(r-1)\) in the odd case, where \(B\le4^{r-1}\).
+At any two different positions in one column, the probability of two
+successes is \(M(M-1)/(B(B-1))\le(M/B)^2\), where \(M\) is the number
+of avoiding sets. Columns are independent. Hence
+\(\mathbb E X^2\le\mu+\mu^2\), and Cauchy--Schwarz gives
+\(\mathbb P[X>0]\ge\mu/(1+\mu)\ge1/(5B)\).
+This accounts for all positions without assuming their independence.
+
+For any unbalanced coloring and retained set \(U\), the count selected
+by the test in Section~\ref{sec:multi-block} is still binomial with
+parameters \(m,P\), and \(P\ge B^{-t/h}\ge1/B\).
+The probability that it falls below \(3mP/4\) is at most
+\(\exp(-mP/32)\). A union bound over at most \(K^n\) balanced colorings
+and \(K^n4^r\) unbalanced tests gives total failure probability
+\[
+ K^n\exp(-m/(5B)) + K^n4^r\exp(-m/(32B))<1.
+\]
+Indeed \(n\ln K\le8r\ln r\), and \(m/(32B)\ge(1000/32)r\ln r\);
+also \(r\ln4\le r\ln r\) for \(r\ge4\).
+Fix a successful list. The argument requires existence, not an exhaustive
+search for such a list.
+
+\paragraph{Induction at the exponential endpoint.}
+Put \(A_j=C4^{-j}/(\sqrt j\ln j)\) for \(j\ge2\), with an absolute
+constant \(C>0\) chosen small below. Induct on the even-core statement
+\(\delta_j(2j)\ge A_j\). At the same time the construction will give
+\(\delta_r(2r-1)\ge A_{r-1}/8\) for all sufficiently large \(r\).
+With the same notation and residual-label accounting as
+Section~\ref{sec:multi-block}, use first-layer certificate
+\[
+  D=\frac{3m}{4}\frac{n-r}{n} A_{r-1}
+      \begin{cases}2-1/r,&n=2r,\\1,&n=2r-1.\end{cases}
+\]
+The \(2-1/r\) factor is normalized monotonicity from the even
+\((r-1)\)-core. Since
+\(\binom{2r}{r}\le4^r/\sqrt{r+1}\), we have \(m A_{r-1}=O(C)\)
+uniformly. The central binomial estimate follows by induction, using
+\((2r+1)^2(r+2)\le4(r+1)^3\).
+In particular \(D\le1\) by making \(C\) small independently of \(r\).
+
+For \(2\le t\le r-1\) and \(s=r-t\ge2\), normalized monotonicity gives
+\[
+  \Delta_{c}\ \ge\
+  \frac{3m}{4}\,P\,A_s\,G,\qquad
+  G=\frac{\binom{n-t}{s}}{\binom{2s}{s}},
+\]
+since \(n-t\ge2s\). For each fixed \(t\), \(P\to2^{-t}\) uniformly
+over its finitely many profiles, and \(G\to2^t\) in the even case or
+\(2^{t-1}\) in the odd case. Therefore \(\Delta_{c}/D\) has a lower
+certificate tending to \(4^{t-1}>t+1\).
+For the remaining layers use \(P\ge4^{-t}\),
+\(A_s/A_{r-1}\ge4^{t-1}\), and
+\[
+ G\ \ge\
+ \left(1+\frac{t-1}{2s}\right)^s
+ \ \ge\ \frac{(t-1)^2}{16}\qquad(s\ge2).
+\]
+The first inequality follows by expanding the ratio of binomial
+coefficients for \(n-t\ge2s+t-1\), and the second by keeping the
+quadratic coefficient. Since \(D\le3mA_{r-1}/4\), this gives
+\(\Delta_{c}/D\ge(t-1)^2/64\ge t+1\) for \(t\ge128\).
+For \(s=1\) count all \(n-t\) distinct retained singleton supports.
+They cost no asymptotic rank on their own; hence
+\(\Delta_{c}/D\ge (n-t)4^{-(r-1)}/A_{r-1}\), which grows faster than
+\(r\), uniformly when \(C\le1\). This establishes the common bound
+\(\Delta_{c}\ge(t+1)D\) for \(t\ge2\) after a fixed starting
+index independent of the final small choice of \(C\).
+The finitely many smaller even-core inequalities hold by choosing \(C\)
+no larger than the preceding positive certificates (for \(j=2,3\), use
+the exact known even-core values).
+
+Finally take \(x=2\ln K+3\ln(2r)\) and
+\(q=2^{\lceil x/(D\ln2)\rceil}\). Then \(D\ln q\in[x,x+1]\).
+In (*) the first layer contributes at most \(2rK^2e^{-x}\), and layers
+\(t\ge2\) contribute at most \(K e^{-x}w^2/(1-w)\), with
+\(w=2rK e^{-x}\). Thus \(E=o(1)\) and
+\[
+   \frac{\ln K-\ln(1+E)}{x+1}\longrightarrow\frac4{11}.
+\]
+Since \(D/(mA_{r-1})\to3/4\) in the even case and \(3/8\) in the odd
+case, the lower coefficients in (*) approach \(3/11>1/4\) and
+\(3/22>1/8\), respectively. This closes the even induction and proves
+the stated odd conclusion. Dividing the latter by
+\(\binom{2r-1}{r}\le4^r/\sqrt{r+1}\) and using normalized
+monotonicity gives \(c/(16^r\ln r)\). Shrink \(c\) finitely to cover
+the remaining odd cores. The dimension \(q\) is even throughout, so
+the same proof works over every characteristic.
+
 \section{Quantum Information Consequence and Verification Status}
 \label{sec:qi}
 
@@ -633,6 +747,9 @@ Over $\F = \C$, let $q \ge 2$, $r \ge 4$, and $k \ge 2r-1$. The $k$-partite comp
 \]
 improving the previously known guaranteed asymptotic compression fraction $\frac{1}{(2r-1)!}$ by a super-exponential factor for all $r \ge 4$ and $k \ge 2r-1$.
 \end{corollary}
+
+Section~\ref{sec:whole-batch} also gives a fractional saving of at least
+\(c/(16^r\ln r)\) for the same asymptotic quantum-network cost.
 
 \begin{remark}[Strict separation of asymptotic and finite-copy claims]
 Corollary~\ref{cor:ghz} and Theorem~\ref{thm:main} govern strictly the \emph{asymptotic} tensor rank exponent $\Gamma_{\F}(K_k^{(r)}) = \log_q \lim_{n \to \infty} R_{\F}(\HT_q(K_k^{(r)})^{\otimes n})^{1/n}$ (equivalently, asymptotic SLOCC conversion rates over $\C$ as $n \to \infty$). They make \emph{no} claim regarding finite-copy tensor rank $R_{\F}(\HT_q(K_k^{(r)}))$ or single-copy deterministic LOCC protocols.

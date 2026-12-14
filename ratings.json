@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.3",
   "assessment_date": "2026-12-14",
-  "assessment_note": "Updated the Lie tensor project from Pending to provisional A / 68 after independent proof correction and root-line strengthening. The previous balanced tripartition assessment is retained in Git history and earlier dated audit records. Tensor-network spectral barriers reassessed from Pending to provisional A / 70 after proof correction and strengthening. Excitation-capped W tensors reassessed from Pending to provisional A / 70 after proof repair and new deficit certificates. Jordan/Albert reassessed to provisional A / 71 after exact entropy and dimension certificates. Small CW/Dicke reassessed to provisional A / 73 after direct proof audit and exact subrank and tightness extensions.",
+  "assessment_note": "2026-12-14 pending assessment: scored 25 of the 34 projects previously marked Pending in the README; retained 9 as Pending where proof completeness, priority overlap, or theorem scope prevents a defensible score. Added the seven README-indexed projects missing from ratings.json so the inventory now covers all 321 indexed projects. All new grades are provisional scope-based assessments, not line-by-line proof certification or fresh Lean builds. The Cohn–Umans score excludes the CKSU Conjecture 4.7 refutation claim (CKSU Theorem 4.4 already supplies the inequality); the cylinder-vortex score excludes the disputed four-vortex nonexistence claim; the toroidal-network project remains Pending pending a theorem-by-theorem overlap audit against OpenAI Preprint 379.",
   "score_scale": {
     "type": "open_ended",
     "total_max": null,
@@ -19,12 +19,12 @@
   },
   "counts": {
     "O": 4,
-    "E": 26,
-    "A": 34,
-    "P": 157,
-    "D": 55,
+    "E": 29,
+    "A": 41,
+    "P": 170,
+    "D": 57,
     "T": 11,
-    "Pending": 27
+    "Pending": 9
   },
   "projects": {
     "papers/johnson-j73-negative-type-ptolemy-separation": {
@@ -88,22 +88,65 @@
       "assessment_date": "2026-12-14"
     },
     "papers/hypergraph-ghz-steiner-triple-systems-asymptotic-rank": {
-      "grade": null,
-      "assessment": "pending",
-      "total": null,
-      "basis": "Pending independent O.W.L. assessment. Exact asymptotic GHZ entanglement cost (asymptotic tensor rank exponent Gamma_F) and non-classical CAT(0) overhead for 3-uniform hypergraph quantum networks over every field F: Euclidean mean-width blindness & universal shadow sandwich yielding exact Gamma_F = MaxCut = lambda*m^2/2 for all even-order 2-(2m,3,lambda) BIBDs and K_{2m}^(3); exact closed form Gamma_F(STS(v)) = v^2/8 = MaxCut + 1/8 for every Steiner triple system with v = 1,9 mod 12 and strict super-MaxCut for all v = 3,7 mod 12 (Fano plane F_7 in [97/16, 49/8]); complete parity phase transition for K_N^(3) and K_{m,...,m}^(3); higher-uniformity separation on K_{2r-1}^(r) for all r >= 3; and exact asymptotic SLOCC irreversibility ratios; unformalized in Lean 4, exact rational/SymPy verification 5/5 PASS."
+      "grade": "A",
+      "assessment": "provisional",
+      "dimensions": {
+        "difficulty": 19,
+        "originality": 19,
+        "importance": 14,
+        "reach": 13,
+        "history_attention": 5,
+        "method_innovation": 4
+      },
+      "total": 74,
+      "gate_checks": {
+        "A": true,
+        "E": false,
+        "O": false
+      },
+      "basis": "Gives exact asymptotic GHZ costs for broad Steiner triple-system and BIBD families, parity transitions for complete 3-uniform hypergraphs, and strict higher-uniformity CAT(0) separations over every field. The work is asymptotic and unformalized; its exact rational verification supports a high-value specialist advance, below the E threshold.",
+      "evidence": [
+        "papers/hypergraph-ghz-steiner-triple-systems-asymptotic-rank/README.md",
+        "papers/hypergraph-ghz-steiner-triple-systems-asymptotic-rank/paper.tex",
+        "papers/hypergraph-ghz-steiner-triple-systems-asymptotic-rank/verify_round23.py",
+        "docs/owl-pending-assessment-2026-12-14.md"
+      ],
+      "assessment_date": "2026-12-14",
+      "assessment_scope": "Provisional scope-based assessment from the repository manuscript, README, prior-art/scope notes, and supplied verification artifacts. This is not a line-by-line proof review, a new exhaustive priority search, or a fresh Lean build."
     },
     "papers/quantum-slocc-entanglement-routing-cat0-gaps": {
-      "grade": null,
-      "assessment": "pending",
-      "total": null,
-      "basis": "Pending independent O.W.L. assessment. Asymptotic multipartite SLOCC entanglement routing strictly beats bipartite entanglement swapping on the minimal 5-vertex planar Seymour obstruction K_{2,3} (<= 7/6 vs 4/3), on all K_{2,s} (exact sharp Ptolemy rate (s-1)/2 + 1/(2s)), on every complete bipartite K_{r,s} (2<=r<=s, s>=3) and complete k-partite K_{m,...,m} (4/3x asymptotic speedup), via recursive K_{2,3} amplification tower (ratio -> 6/5), plus strict CAT(0) open-book separation sqrt(10)/3 > 1 = rho_cut; unformalized in Lean 4, exact rational/SymPy/LP verification 5/5 PASS."
+      "grade": "A",
+      "assessment": "provisional",
+      "dimensions": {
+        "difficulty": 19,
+        "originality": 20,
+        "importance": 14,
+        "reach": 12,
+        "history_attention": 5,
+        "method_innovation": 4
+      },
+      "total": 74,
+      "gate_checks": {
+        "A": true,
+        "E": false,
+        "O": false
+      },
+      "basis": "Establishes a CAT(0)/Ptolemy routing hierarchy and strict asymptotic SLOCC advantages over bipartite swapping on K_{2,3}, all K_{2,s}, complete bipartite networks, and complete multipartite networks. The theorem is broad and original, but strictly asymptotic and unformalized.",
+      "evidence": [
+        "papers/quantum-slocc-entanglement-routing-cat0-gaps/README.md",
+        "papers/quantum-slocc-entanglement-routing-cat0-gaps/paper.tex",
+        "papers/quantum-slocc-entanglement-routing-cat0-gaps/verify_round22.py",
+        "docs/owl-pending-assessment-2026-12-14.md"
+      ],
+      "assessment_date": "2026-12-14",
+      "assessment_scope": "Provisional scope-based assessment from the repository manuscript, README, prior-art/scope notes, and supplied verification artifacts. This is not a line-by-line proof review, a new exhaustive priority search, or a fresh Lean build."
     },
     "papers/toroidal-prism-mobius-quantum-networks-asymptotic-rank": {
       "grade": null,
       "assessment": "pending",
       "total": null,
-      "basis": "Pending independent O.W.L. assessment. Exact asymptotic GHZ entanglement cost / asymptotic rank exponents for odd prisms and bipartite-matched products C_m □ H, complete parity phase transition for all 2D toroidal lattices C_m □ C_n, all Möbius ladders M_{2k} and bipartite products, square antiprism A_4, odd antiprisms A_m, and icosahedron I_{12}; unformalized in Lean 4, exact rational verification 4/4 PASS."
+      "basis": "Pending: the manuscript's principal families (cycles/prisms, toroidal grids, and Möbius ladders) overlap with families already resolved in OpenAI Preprint 379. The potentially incremental contributions—general bipartite-matched products, antiprism bounds, and the icosahedron interval—need a theorem-by-theorem prior-art comparison before a defensible score can be assigned.",
+      "assessment_scope": "Pending until the overlap with OpenAI Preprint 379 is separated from genuinely new bipartite-product, antiprism, and icosahedron results."
     },
     "papers/lie-algebra-structure-tensors-asymptotic-rank": {
       "grade": "A",
@@ -184,29 +227,31 @@
       "assessment_date": "2026-12-14"
     },
     "papers/cohn-umans-sdpp-stpp-euclidean-spectral-barriers": {
-      "grade": null,
-      "assessment": "pending",
-      "total": null,
-      "scores": {
-        "difficulty": null,
-        "originality": null,
-        "importance": null,
-        "reach": null,
-        "history_attention": null,
-        "method_innovation": null
+      "grade": "P",
+      "assessment": "provisional",
+      "dimensions": {
+        "difficulty": 16,
+        "originality": 15,
+        "importance": 10,
+        "reach": 10,
+        "history_attention": 4,
+        "method_innovation": 3
       },
-      "basis": "Provisional first unconditional refutation of CKSU (FOCS 2005) Conjecture 4.7 (abelian SDPP / two-families conjecture) across all finite abelian groups of arbitrary exponent and rank (9*alpha <= 12*beta - 8, forcing alpha <= 16/9 < 2 at beta = 2), exact single-copy spectrahedral STPP / non-abelian QFT SLOCC inequalities over P_{3,F}, composition-dependent strong USP and H-chart rectangular bounds strictly dominating Blasiak et al. (2017) tricolored cap-set/slice-rank bounds for all skewed profiles with p_1 > 0.348577, and non-abelian TPP capacity bounds beating Neumann (2011) and Sawin (2022) on all extraspecial p-groups p^{1+2k} (including H_3(F_p)) for primes p >= 509. Depends explicitly on OpenAI Preprint 379 and Zhou (arXiv:2611.38525v3). Entered as Pending awaiting independent O-gate proof, scope, and priority audit under RATING_POLICY.md v1.3.",
-      "evidence": [
-        "papers/cohn-umans-sdpp-stpp-euclidean-spectral-barriers/paper.tex",
-        "papers/cohn-umans-sdpp-stpp-euclidean-spectral-barriers/verify_round13.py",
-        "papers/cohn-umans-sdpp-stpp-euclidean-spectral-barriers/README.md"
-      ],
-      "assessment_scope": "Unformalized (未形式化); awaiting independent O-gate scope, proof, and priority audit.",
+      "total": 58,
       "gate_checks": {
-        "A": null,
-        "E": null,
-        "O": null
-      }
+        "A": false,
+        "E": false,
+        "O": false
+      },
+      "basis": "The advertised first refutation of CKSU Conjecture 4.7 is not credited: CKSU Theorem 4.4 already gives the SDPP power-sum inequality, whose substitution at ω=9/4 yields the stated 16/9 exponent. Credit is limited to the exact Fourier-normalization correction, the nonuniform STPP entropy formulation, the all-prime-power strong-USP crossover proof, and the exact extraspecial-prime comparison threshold.",
+      "evidence": [
+        "papers/cohn-umans-sdpp-stpp-euclidean-spectral-barriers/README.md",
+        "papers/cohn-umans-sdpp-stpp-euclidean-spectral-barriers/SPECTRAL-AUDIT.md",
+        "papers/cohn-umans-sdpp-stpp-euclidean-spectral-barriers/paper.tex",
+        "docs/owl-pending-assessment-2026-12-14.md"
+      ],
+      "assessment_date": "2026-12-14",
+      "assessment_scope": "Independent scope assessment of the audited supported subclaims only; no credit for a CKSU Conjecture 4.7 refutation."
     },
     "papers/dicke-aharonov-small-cw-asymptotic-rank": {
       "grade": "A",
@@ -229,56 +274,58 @@
       ]
     },
     "papers/hypergraph-slocc-irreversibility-cat0": {
-      "grade": null,
-      "assessment": "pending",
-      "total": null,
-      "scores": {
-        "difficulty": null,
-        "originality": null,
-        "importance": null,
-        "reach": null,
-        "history_attention": null,
-        "method_innovation": null
+      "grade": "E",
+      "assessment": "provisional",
+      "dimensions": {
+        "difficulty": 20,
+        "originality": 20,
+        "importance": 14,
+        "reach": 13,
+        "history_attention": 5,
+        "method_innovation": 4
       },
-      "basis": "Provisional first universal asymptotic SLOCC irreversibility theorem for weighted 3-uniform hypergraph GHZ networks GHZ_H vs. bipartite shadow EPR networks Phi_{H^sh}: proves universal cut/Euclidean/laminar blindness (Thm. 3.1), lossless forward rate 1 and universal strict reverse irreversibility 8/9 <= R_SLOCC(GHZ_H -> Phi_{H^sh}) <= 26/27 < 1 with exact 8/9 on all 3-partite networks and 11/12 on Fano plane F_7 (Thm. 4.1), exact global optimality of 13/9 over Delta_2 x P_{3,F} via Gerretsen-Schur-Euler triangle inequalities (Thm. 5.1), and strict higher-uniformity separation for K_k^(r) -> K_k^(2) for all r >= 3 (Thm. 6.1). Entered as Pending awaiting independent O-gate proof, scope, and priority audit under RATING_POLICY.md v1.3.",
+      "total": 76,
+      "gate_checks": {
+        "A": true,
+        "E": true,
+        "O": false
+      },
+      "basis": "Proves universal strict reverse asymptotic SLOCC irreversibility between weighted 3-uniform GHZ networks and their bipartite shadows, with an exact 8/9 rate on rainbow 3-colorable networks, a universal 26/27 ceiling, and a global spectrahedral optimum. The result has broad theoretical reach but no Lean formalization.",
       "evidence": [
+        "papers/hypergraph-slocc-irreversibility-cat0/README.md",
         "papers/hypergraph-slocc-irreversibility-cat0/paper.tex",
         "papers/hypergraph-slocc-irreversibility-cat0/verify_slocc_irreversibility.py",
-        "papers/hypergraph-slocc-irreversibility-cat0/README.md"
+        "docs/owl-pending-assessment-2026-12-14.md"
       ],
-      "assessment_scope": "Unformalized (未形式化); awaiting independent O-gate scope, proof, and priority audit.",
-      "gate_checks": {
-        "A": null,
-        "E": null,
-        "O": null
-      },
-      "assessment_date": "2026-12-13"
+      "assessment_date": "2026-12-14",
+      "assessment_scope": "Provisional scope-based assessment from the repository manuscript, README, prior-art/scope notes, and supplied verification artifacts. This is not a line-by-line proof review, a new exhaustive priority search, or a fresh Lean build."
     },
     "papers/odd-cycle-graph-tensors-asymptotic-rank": {
-      "grade": null,
-      "assessment": "pending",
-      "total": null,
-      "scores": {
-        "difficulty": null,
-        "originality": null,
-        "importance": null,
-        "reach": null,
-        "history_attention": null,
-        "method_innovation": null
+      "grade": "E",
+      "assessment": "provisional",
+      "dimensions": {
+        "difficulty": 20,
+        "originality": 20,
+        "importance": 14,
+        "reach": 13,
+        "history_attention": 4,
+        "method_innovation": 4
       },
-      "basis": "Provisional first exact asymptotic rank R_tilde_F(GT_n(C_{2k+1})) = n^{2k + 1/(4(2k-1))} for all odd cycles C_{2k+1} (k >= 3: C_7, C_9, C_11, ...) and Reshetnyak-free two-Ptolemy proof for all m = 2k+1 >= 5, resolving both Section 7 open problems of Anand (arXiv:2611.36285v1) conditional on OpenAI Preprint 379 and Zhou (arXiv:2610.34273). Entered as Pending awaiting independent O-gate proof, scope, and priority audit under RATING_POLICY.md v1.3.",
+      "total": 75,
+      "gate_checks": {
+        "A": true,
+        "E": true,
+        "O": false
+      },
+      "basis": "Determines the exact asymptotic rank exponent for every odd cycle C_{2k+1} with k≥3 and supplies a Reshetnyak-free two-Ptolemy proof. Anand's C5 result is prior; the new scope is C7 and all larger odd cycles plus the reusable path-averaging inequality. The conclusion is conditional on the cited upstream CAT(0) spectral results.",
       "evidence": [
+        "papers/odd-cycle-graph-tensors-asymptotic-rank/README.md",
         "papers/odd-cycle-graph-tensors-asymptotic-rank/paper.tex",
         "papers/odd-cycle-graph-tensors-asymptotic-rank/verify_odd_cycles.py",
-        "papers/odd-cycle-graph-tensors-asymptotic-rank/README.md"
+        "docs/owl-pending-assessment-2026-12-14.md"
       ],
-      "assessment_scope": "Unformalized (未形式化); awaiting independent O-gate scope, proof, and priority audit.",
-      "gate_checks": {
-        "A": null,
-        "E": null,
-        "O": null
-      },
-      "assessment_date": "2026-12-13"
+      "assessment_date": "2026-12-14",
+      "assessment_scope": "Provisional scope-based assessment from the repository manuscript, README, prior-art/scope notes, and supplied verification artifacts. This is not a line-by-line proof review, a new exhaustive priority search, or a fresh Lean build."
     },
     "papers/varying-moduli-non-split-semi-elliptic": {
       "grade": null,
@@ -292,13 +339,13 @@
         "history_attention": null,
         "method_innovation": null
       },
-      "basis": "Provisional first proof for transcendental j(E) not in Qbar of Bertolin's Non-Split Semi-Elliptic Schanuel Conjecture and Weierstrass sigma-Conjecture (trdeg >= 4+3n and 4+2n+n(n+1)/2), conditional only on OpenAI Monodromy + classical Schanuel (no Mumford-Tate or Serre open-image over number fields). Entered as Pending awaiting independent O-gate proof, scope, and priority audit under RATING_POLICY.md v1.3.",
+      "basis": "Pending: the printed field bound fails on a half-period example because it omits split toric logarithms. The field audit gives a counterexample and an exact Serre-to-sigma comparison after adjoining the missing exponential factors; no general resolution or first-proof claim is currently supported.",
       "evidence": [
         "papers/varying-moduli-non-split-semi-elliptic/paper.tex",
         "papers/varying-moduli-non-split-semi-elliptic/verify_varying_non_split_semi_elliptic.py",
         "papers/varying-moduli-non-split-semi-elliptic/PRIORITY.md"
       ],
-      "assessment_scope": "Unformalized (未形式化); awaiting independent O-gate scope, proof, and priority audit.",
+      "assessment_scope": "Pending because the headline field bound as printed is false; assess any corrected narrower theorem separately after its hypotheses and proof are fixed.",
       "gate_checks": {
         "A": null,
         "E": null,
@@ -8284,50 +8331,57 @@
       "assessment_scope": "Complete classification for cycle graphs and reported end-to-end Lean theorem; the priority claim is provisional and does not extend to general graphs."
     },
     "papers/gallian-schoenhard-strongly-even-harmonious-stars": {
-      "grade": null,
-      "assessment": "pending",
+      "grade": "P",
+      "assessment": "provisional",
       "dimensions": {
-        "difficulty": null,
-        "originality": null,
-        "importance": null,
-        "reach": null,
-        "history_attention": null,
-        "method_innovation": null
+        "difficulty": 17,
+        "originality": 17,
+        "importance": 11,
+        "reach": 9,
+        "history_attention": 5,
+        "method_innovation": 3
       },
-      "basis": "Newly indexed on 2026-12-12. Mathematics 🟡 provisional first refutation of Gallian–Schoenhard (2014), Conjecture 4.12, via a universal quadratic excess inequality and the counterexample family S_n ∪ kP₂ for n ≥ 3, k ≥ n. Lean 🟡 provisional first end-to-end formalization of the general inequality, refutation family, positive construction and exact small cases. No O.W.L. score has been assigned.",
+      "total": 62,
+      "gate_checks": {
+        "A": false,
+        "E": false,
+        "O": false
+      },
+      "basis": "A universal quadratic excess inequality refutes Gallian–Schoenhard's 2014 conjecture on the infinite family S_n ∪ kP₂ for n≥3 and k≥n, with explicit positive constructions and exact small thresholds. The result is meaningful in graph labeling but does not classify all star forests.",
       "evidence": [
-        "https://www.tandfonline.com/doi/pdf/10.1080/09728600.2014.12088761",
-        "https://www.combinatorics.org/files/Surveys/ds6/ds6v29-2026.pdf",
-        "https://ejgta.org/index.php/ejgta/article/view/1375",
-        "https://github.com/vexpaer/justsomepaper/tree/main/papers/gallian-schoenhard-strongly-even-harmonious-stars",
-        "https://github.com/vexpaer/justsomepaper/actions/workflows/gallian-schoenhard-strongly-even-harmonious-stars-lean.yml"
+        "papers/gallian-schoenhard-strongly-even-harmonious-stars/README.md",
+        "papers/gallian-schoenhard-strongly-even-harmonious-stars/gallian_schoenhard_star_forests.tex",
+        "papers/gallian-schoenhard-strongly-even-harmonious-stars/SCOPE_AUDIT.md",
+        "docs/owl-pending-assessment-2026-12-14.md"
       ],
-      "assessment_date": "2026-12-12",
-      "assessment_scope": "Pending O.W.L. assessment. Mathematical priority and Lean priority are each marked 🟡 provisional first; the quadratic bound is necessary in general, with exact threshold established through n = 10."
+      "assessment_date": "2026-12-14",
+      "assessment_scope": "Provisional scope-based assessment from the repository manuscript, README, prior-art/scope notes, and supplied verification artifacts. This is not a line-by-line proof review, a new exhaustive priority search, or a fresh Lean build."
     },
     "formalizations/two-stars-super-edge-magic": {
-      "grade": null,
-      "assessment": "pending",
+      "grade": "D",
+      "assessment": "provisional",
       "dimensions": {
-        "difficulty": null,
-        "originality": null,
-        "importance": null,
-        "reach": null,
-        "history_attention": null,
-        "method_innovation": null
+        "difficulty": 12,
+        "originality": 10,
+        "importance": 7,
+        "reach": 6,
+        "history_attention": 4,
+        "method_innovation": 2
       },
-      "basis": "Mathematical result not first: Ivančo–Lučkaničová (2002), Theorem 3, proves the exact two-star super-edge-magic iff; Figueroa-Centeno et al. (2005), Theorem 5, proves the deficiency formula and hence the equal-star case. Lean priority 🟡 provisional first equivalent complete formalization; targeted exact-identifier GitHub searches found no matching artifact. Google's formal-papers star-plus-isolates formalization is related but non-equivalent. No O.W.L. score assigned.",
+      "total": 41,
+      "gate_checks": {
+        "A": false,
+        "E": false,
+        "O": false
+      },
+      "basis": "The two-star super-edge-magic iff theorem and equal-star deficiency formula are established in Ivančo–Lučkaničová (2002) and Figueroa-Centeno et al. (2005). This is scored only as a provisional first equivalent complete Lean formalization; no new mathematical proof credit is assigned.",
       "evidence": [
-        "https://doi.org/10.55937/sut/1057898710",
-        "https://projecteuclid.org/journals/sut-journal-of-mathematics/volume-38/issue-2/On-edgemagic-disconnected-graphs/10.55937/sut/1057898710.pdf",
-        "https://combinatorialpress.com/article/jcmcc/Volume%20055/vol-055-paper%202.pdf",
-        "https://github.com/google-deepmind/formal-papers-2023/blob/main/arxiv/2306.15986/Papers/arxiv_2306_15986/StarsSuper.lean",
-        "https://github.com/vexpaer/justsomepaper/tree/main/formalizations/two-stars-super-edge-magic",
-        "https://github.com/vexpaer/justsomepaper/actions/workflows/two-stars-super-edge-magic-lean.yml",
-        "https://github.com/vexpaer/justsomepaper/actions/runs/48975188974"
+        "formalizations/two-stars-super-edge-magic/README.md",
+        "formalizations/two-stars-super-edge-magic/paper/two_stars_super_edge_magic.tex",
+        "docs/owl-pending-assessment-2026-12-14.md"
       ],
-      "assessment_date": "2026-12-12",
-      "assessment_scope": "Pending O.W.L. assessment. The Lean package covers the all-m,n iff characterization and μ_s(2K_{1,n})=1. Mathematical priority is not first; Lean priority remains provisional. GitHub Actions run #48975188974 passed; release v1.0.0 published."
+      "assessment_date": "2026-12-14",
+      "assessment_scope": "Provisional scope-based assessment from the repository manuscript, README, prior-art/scope notes, and supplied verification artifacts. This is not a line-by-line proof review, a new exhaustive priority search, or a fresh Lean build."
     },
     "papers/bellotti-lbm-stable-mode-extension": {
       "grade": "P",
@@ -8358,49 +8412,56 @@
       "assessment_scope": "Provisional mathematical priority for the conserved-density-normalized componentwise stable-mode pole only; the projective stable eigenline extends. Lean is a partial first formalization of the exact algebraic core and does not encode the analytic branch, meromorphic limit, projective-line topology, or full boundary response."
     },
     "papers/ichishima-oshima-mkst-deficiency": {
-      "grade": null,
-      "assessment": "pending",
+      "grade": "P",
+      "assessment": "provisional",
       "dimensions": {
-        "difficulty": null,
-        "originality": null,
-        "importance": null,
-        "reach": null,
-        "history_attention": null,
-        "method_innovation": null
+        "difficulty": 15,
+        "originality": 16,
+        "importance": 9,
+        "reach": 8,
+        "history_attention": 4,
+        "method_innovation": 3
       },
-      "basis": "Newly indexed on 2026-12-12. Mathematics 🟡 provisional first public refutation of the Ichishima–Oshima (2011) universal conjecture through two infinite counterexample families. Lean 🟡 provisional first public formalization of both families and the mK_{2,2} parity lower-bound obstruction. The exact m=1 and (s,t)=(2,2) boundary results are prior; exact deficiencies for general parameters remain open. No O.W.L. score has been assigned.",
+      "total": 55,
+      "gate_checks": {
+        "A": false,
+        "E": false,
+        "O": false
+      },
+      "basis": "Two infinite counterexample families refute the universal mK_{s,t} deficiency conjecture. The exact m=1 and (s,t)=(2,2) boundary cases are prior, and exact deficiencies for general parameters remain open.",
       "evidence": [
-        "https://jims-a.org/index.php/jimsa/article/download/19/pdf_1",
-        "https://www.combinatorics.org/files/Surveys/ds6/ds6v29-2026.pdf",
-        "https://doi.org/10.20429/tag.2024.110101",
-        "https://github.com/google-deepmind/formal-papers/tree/main/PaperLib/Combinatorics/SimpleGraph/EdgeMagic",
-        "https://github.com/google-deepmind/formal-conjectures",
-        "https://github.com/vexpaer/justsomepaper/tree/main/papers/ichishima-oshima-mkst-deficiency",
-        "https://github.com/vexpaer/justsomepaper/actions/workflows/ichishima-oshima-mkst-deficiency.yml"
+        "papers/ichishima-oshima-mkst-deficiency/README.md",
+        "papers/ichishima-oshima-mkst-deficiency/paper/round118_mkst_deficiency.tex",
+        "docs/owl-pending-assessment-2026-12-14.md"
       ],
-      "assessment_date": "2026-12-12",
-      "assessment_scope": "Pending O.W.L. assessment. Mathematical priority and Lean priority are each 🟡 provisional first; the manuscript scope is limited to the two counterexample families and the mK_{2,2} lower-bound obstruction."
+      "assessment_date": "2026-12-14",
+      "assessment_scope": "Provisional scope-based assessment from the repository manuscript, README, prior-art/scope notes, and supplied verification artifacts. This is not a line-by-line proof review, a new exhaustive priority search, or a fresh Lean build."
     },
     "papers/wowii-graph-conjecture-384b-maxcut": {
-      "grade": null,
-      "assessment": "pending",
+      "grade": "P",
+      "assessment": "provisional",
       "dimensions": {
-        "difficulty": null,
-        "originality": null,
-        "importance": null,
-        "reach": null,
-        "history_attention": null,
-        "method_innovation": null
+        "difficulty": 14,
+        "originality": 14,
+        "importance": 9,
+        "reach": 8,
+        "history_attention": 3,
+        "method_innovation": 3
       },
-      "basis": "Newly indexed on 2026-12-13. Mathematics 🟡 provisional first partial Max-Cut 2-domination bound and 384b parameter regimes; full conjecture remains open. Lean 🟡 provisional first formalization of the exact partial theorem package. No O.W.L. score has been assigned.",
+      "total": 51,
+      "gate_checks": {
+        "A": false,
+        "E": false,
+        "O": false
+      },
+      "basis": "The Max-Cut theorem on the degree-at-least-three vertex set, triangle-count bound, and resulting parameter regimes are substantive partial results. The full WOWII 384b conjecture remains open; the manuscript's larger C++ search is not independently reproduced.",
       "evidence": [
-        "https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/WrittenOnTheWallII/GraphConjecture384b/",
-        "https://github.com/google-deepmind/formal-conjectures/pull/9281",
-        "https://github.com/vexpaer/justsomepaper/tree/main/papers/wowii-graph-conjecture-384b-maxcut",
-        "https://github.com/vexpaer/justsomepaper/actions/workflows/wowii-graph-conjecture-384b-maxcut-lean.yml"
+        "papers/wowii-graph-conjecture-384b-maxcut/README.md",
+        "papers/wowii-graph-conjecture-384b-maxcut/paper.tex",
+        "docs/owl-pending-assessment-2026-12-14.md"
       ],
-      "assessment_date": "2026-12-13",
-      "assessment_scope": "Pending O.W.L. assessment. The project proves scoped partial results and fully formalizes those proved theorems; it does not resolve the full 384b conjecture. The manuscript's C++ searches through n≤17 were not independently reproduced because their source was not supplied."
+      "assessment_date": "2026-12-14",
+      "assessment_scope": "Provisional scope-based assessment from the repository manuscript, README, prior-art/scope notes, and supplied verification artifacts. This is not a line-by-line proof review, a new exhaustive priority search, or a fresh Lean build."
     },
     "papers/balanced-tripartitioning-fermionic-asymptotic-rank": {
       "grade": "E",
@@ -8439,79 +8500,134 @@
       }
     },
     "papers/mo203695-qbinomial-identities": {
-      "grade": null,
-      "assessment": "pending",
-      "total": null,
-      "scores": {
-        "difficulty": null,
-        "originality": null,
-        "importance": null,
-        "reach": null,
-        "history_attention": null,
-        "method_innovation": null
+      "grade": "P",
+      "assessment": "provisional",
+      "dimensions": {
+        "difficulty": 15,
+        "originality": 15,
+        "importance": 9,
+        "reach": 8,
+        "history_attention": 4,
+        "method_innovation": 3
       },
-      "basis": "Existing README index label, reconciled without new scoring.",
-      "assessment_date": "2026-12-13"
+      "total": 54,
+      "gate_checks": {
+        "A": false,
+        "E": false,
+        "O": false
+      },
+      "basis": "Two nontrivial q-binomial alternating-sum evaluations are proved and formally checked. The Cigler base identity and related involution are prior; the contribution is the two specific open evaluations, not a new general q-series framework.",
+      "evidence": [
+        "papers/mo203695-qbinomial-identities/README.md",
+        "papers/mo203695-qbinomial-identities/paper.tex",
+        "docs/owl-pending-assessment-2026-12-14.md"
+      ],
+      "assessment_date": "2026-12-14",
+      "assessment_scope": "Provisional scope-based assessment from the repository manuscript, README, prior-art/scope notes, and supplied verification artifacts. This is not a line-by-line proof review, a new exhaustive priority search, or a fresh Lean build."
     },
     "papers/cylinder-alternating-vortex-equilibria": {
-      "grade": null,
-      "assessment": "pending",
-      "total": null,
-      "scores": {
-        "difficulty": null,
-        "originality": null,
-        "importance": null,
-        "reach": null,
-        "history_attention": null,
-        "method_innovation": null
+      "grade": "P",
+      "assessment": "provisional",
+      "dimensions": {
+        "difficulty": 15,
+        "originality": 14,
+        "importance": 9,
+        "reach": 8,
+        "history_attention": 4,
+        "method_innovation": 3
       },
-      "basis": "Existing README index label, reconciled without new scoring.",
-      "assessment_date": "2026-12-13"
+      "total": 53,
+      "gate_checks": {
+        "A": false,
+        "E": false,
+        "O": false
+      },
+      "basis": "Credit is limited to the six-vortex non-regular branch and supported algebraic certificates. The symmetric four-vortex classification is prior, and the claimed asymmetric four-vortex nonexistence conflicts with the broad Montaldi–Soulière–Tokieda (2003) existence statement; that disputed claim is excluded from the score.",
+      "evidence": [
+        "papers/cylinder-alternating-vortex-equilibria/README.md",
+        "papers/cylinder-alternating-vortex-equilibria/paper.tex",
+        "docs/owl-pending-assessment-2026-12-14.md"
+      ],
+      "assessment_date": "2026-12-14",
+      "assessment_scope": "Scope-limited score for the independently supportable six-vortex contribution only; the disputed four-vortex claim is not credited."
     },
     "papers/mo38992-coxeter-identity": {
-      "grade": null,
-      "assessment": "pending",
-      "total": null,
-      "scores": {
-        "difficulty": null,
-        "originality": null,
-        "importance": null,
-        "reach": null,
-        "history_attention": null,
-        "method_innovation": null
+      "grade": "P",
+      "assessment": "provisional",
+      "dimensions": {
+        "difficulty": 16,
+        "originality": 16,
+        "importance": 9,
+        "reach": 8,
+        "history_attention": 4,
+        "method_innovation": 3
       },
-      "basis": "Existing README index label, reconciled without new scoring.",
-      "assessment_date": "2026-12-13"
+      "total": 56,
+      "gate_checks": {
+        "A": false,
+        "E": false,
+        "O": false
+      },
+      "basis": "The case-free conceptual proof and stronger componentwise projection-norm identity are the mathematical contribution. The earlier Left to Solve classification-based Lean proof is prior; this package formalizes only the conditional algebraic core, so no first-Lean credit is added.",
+      "evidence": [
+        "papers/mo38992-coxeter-identity/README.md",
+        "papers/mo38992-coxeter-identity/MO_38992_Coxeter_Identity.tex",
+        "docs/owl-pending-assessment-2026-12-14.md"
+      ],
+      "assessment_date": "2026-12-14",
+      "assessment_scope": "Provisional scope-based assessment from the repository manuscript, README, prior-art/scope notes, and supplied verification artifacts. This is not a line-by-line proof review, a new exhaustive priority search, or a fresh Lean build."
     },
     "papers/mo133736-brunault-matrix": {
-      "grade": null,
-      "assessment": "pending",
-      "total": null,
-      "scores": {
-        "difficulty": null,
-        "originality": null,
-        "importance": null,
-        "reach": null,
-        "history_attention": null,
-        "method_innovation": null
+      "grade": "P",
+      "assessment": "provisional",
+      "dimensions": {
+        "difficulty": 15,
+        "originality": 15,
+        "importance": 9,
+        "reach": 9,
+        "history_attention": 4,
+        "method_innovation": 3
       },
-      "basis": "Existing README index label, reconciled without new scoring.",
-      "assessment_date": "2026-12-13"
+      "total": 55,
+      "gate_checks": {
+        "A": false,
+        "E": false,
+        "O": false
+      },
+      "basis": "Provides a structural arithmetic explanation of the observed matrix patterns through distance/LCM divisibility, p-adic stabilization, zero criteria, prime-power subdiagonals, and mod-q restrictions. Brunault's generalized-polynomial/CRT construction is prior; a complete sign classification is not claimed and Lean coverage is partial.",
+      "evidence": [
+        "papers/mo133736-brunault-matrix/README.md",
+        "papers/mo133736-brunault-matrix/paper_mo133736.tex",
+        "docs/owl-pending-assessment-2026-12-14.md"
+      ],
+      "assessment_date": "2026-12-14",
+      "assessment_scope": "Provisional scope-based assessment from the repository manuscript, README, prior-art/scope notes, and supplied verification artifacts. This is not a line-by-line proof review, a new exhaustive priority search, or a fresh Lean build."
     },
     "papers/lmr2011-cnv2p-stability": {
-      "grade": null,
-      "assessment": "pending",
-      "total": null,
-      "scores": {
-        "difficulty": null,
-        "originality": null,
-        "importance": null,
-        "reach": null,
-        "history_attention": null,
-        "method_innovation": null
+      "grade": "A",
+      "assessment": "provisional",
+      "dimensions": {
+        "difficulty": 19,
+        "originality": 19,
+        "importance": 13,
+        "reach": 10,
+        "history_attention": 6,
+        "method_innovation": 4
       },
-      "basis": "Existing README index label, reconciled without new scoring.",
-      "assessment_date": "2026-12-13"
+      "total": 71,
+      "gate_checks": {
+        "A": true,
+        "E": false,
+        "O": false
+      },
+      "basis": "The exact ℓ=1 symplectic-slice reduction addresses a mode left to numerical study in LMR (2011), with analytic stability regimes, a positive-circulation kite counterexample, and an Arnold–Moser twist certificate. The score excludes any unqualified full-system Lyapunov claim; the stated result is scoped to the ℓ=1 slice and kite cases.",
+      "evidence": [
+        "papers/lmr2011-cnv2p-stability/README.md",
+        "papers/lmr2011-cnv2p-stability/paper.tex",
+        "docs/owl-pending-assessment-2026-12-14.md"
+      ],
+      "assessment_date": "2026-12-14",
+      "assessment_scope": "Provisional scope-based assessment from the repository manuscript, README, prior-art/scope notes, and supplied verification artifacts. This is not a line-by-line proof review, a new exhaustive priority search, or a fresh Lean build."
     },
     "formalizations/pst-kite-hessian-local-certificates": {
       "grade": "D",
@@ -8529,49 +8645,82 @@
       "assessment_date": "2026-12-13"
     },
     "formalizations/wowii-434e-partial-lean": {
-      "grade": null,
-      "assessment": "pending",
-      "total": null,
-      "scores": {
-        "difficulty": null,
-        "originality": null,
-        "importance": null,
-        "reach": null,
-        "history_attention": null,
-        "method_innovation": null
+      "grade": "P",
+      "assessment": "provisional",
+      "dimensions": {
+        "difficulty": 12,
+        "originality": 12,
+        "importance": 8,
+        "reach": 7,
+        "history_attention": 4,
+        "method_innovation": 2
       },
-      "basis": "Existing README index label, reconciled without new scoring.",
-      "assessment_date": "2026-12-13"
+      "total": 45,
+      "gate_checks": {
+        "A": false,
+        "E": false,
+        "O": false
+      },
+      "basis": "The score is for a scoped first Lean formalization of the greedy independent-domination bound, the α(G)≤2 regime, and disjoint-edge saving lemmas. The full 434e conjecture remains open; a prior full-proof preprint claim is unchecked, and the manuscript's Theorem 4 gap is excluded.",
+      "evidence": [
+        "formalizations/wowii-434e-partial-lean/README.md",
+        "docs/owl-pending-assessment-2026-12-14.md"
+      ],
+      "assessment_date": "2026-12-14",
+      "assessment_scope": "Provisional scope-based assessment from the repository manuscript, README, prior-art/scope notes, and supplied verification artifacts. This is not a line-by-line proof review, a new exhaustive priority search, or a fresh Lean build."
     },
     "formalizations/txgraffiti-conjecture-3-auxiliary-bounds": {
-      "grade": null,
-      "assessment": "pending",
-      "total": null,
-      "scores": {
-        "difficulty": null,
-        "originality": null,
-        "importance": null,
-        "reach": null,
-        "history_attention": null,
-        "method_innovation": null
+      "grade": "D",
+      "assessment": "provisional",
+      "dimensions": {
+        "difficulty": 10,
+        "originality": 9,
+        "importance": 6,
+        "reach": 6,
+        "history_attention": 3,
+        "method_innovation": 2
       },
-      "basis": "Existing README index label, reconciled without new scoring.",
-      "assessment_date": "2026-12-13"
+      "total": 36,
+      "gate_checks": {
+        "A": false,
+        "E": false,
+        "O": false
+      },
+      "basis": "This is a scoped Lean-only formalization of auxiliary saturation and independent-domination bounds. The displayed regular-graph inequality is a specialization of Caro–Davila–Henning–Pepper (2021), the independent-domination bound is standard, and the original conjecture has already been refuted elsewhere; no new mathematical proof credit is assigned.",
+      "evidence": [
+        "formalizations/txgraffiti-conjecture-3-auxiliary-bounds/README.md",
+        "formalizations/txgraffiti-conjecture-3-auxiliary-bounds/paper/txgraffiti_conjecture3.tex",
+        "docs/owl-pending-assessment-2026-12-14.md"
+      ],
+      "assessment_date": "2026-12-14",
+      "assessment_scope": "Provisional scope-based assessment from the repository manuscript, README, prior-art/scope notes, and supplied verification artifacts. This is not a line-by-line proof review, a new exhaustive priority search, or a fresh Lean build."
     },
     "papers/odd-order-asymptotic-rank-cat0-spn-barrier": {
-      "grade": null,
-      "assessment": "pending",
-      "total": null,
-      "scores": {
-        "difficulty": null,
-        "originality": null,
-        "importance": null,
-        "reach": null,
-        "history_attention": null,
-        "method_innovation": null
+      "grade": "A",
+      "assessment": "provisional",
+      "dimensions": {
+        "difficulty": 19,
+        "originality": 19,
+        "importance": 14,
+        "reach": 13,
+        "history_attention": 4,
+        "method_innovation": 4
       },
-      "basis": "Newly added Round 10 Euclidean tensor geometry paper; awaiting independent O.W.L. assessment per RATING_POLICY.md.",
-      "assessment_date": "2026-12-13"
+      "total": 73,
+      "gate_checks": {
+        "A": true,
+        "E": false,
+        "O": false
+      },
+      "basis": "Derives an exact symmetrization inequality for the weighted geometric median, sharpens the universal odd-order asymptotic-rank ceiling beyond Liu's explicit bound, and proves a geodesic-hull SPN barrier for Zhou Problem 8.3. It is an important new specialist bound, not a resolution of the full asymptotic-rank problem.",
+      "evidence": [
+        "papers/odd-order-asymptotic-rank-cat0-spn-barrier/README.md",
+        "papers/odd-order-asymptotic-rank-cat0-spn-barrier/paper.tex",
+        "papers/odd-order-asymptotic-rank-cat0-spn-barrier/verify_odd_order_cat0_barrier.py",
+        "docs/owl-pending-assessment-2026-12-14.md"
+      ],
+      "assessment_date": "2026-12-14",
+      "assessment_scope": "Provisional scope-based assessment from the repository manuscript, README, prior-art/scope notes, and supplied verification artifacts. This is not a line-by-line proof review, a new exhaustive priority search, or a fresh Lean build."
     },
     "papers/jordan-observable-algebras-albert-asymptotic-rank": {
       "grade": "A",
@@ -8604,25 +8753,228 @@
       "assessment_date": "2026-12-14"
     },
     "papers/fermionic-exterior-balanced-tripartitioning-asymptotic-rank": {
-      "grade": null,
-      "assessment": "pending",
-      "total": null,
-      "scores": {
-        "difficulty": null,
-        "originality": null,
-        "importance": null,
-        "reach": null,
-        "history_attention": null,
-        "method_innovation": null
+      "grade": "A",
+      "assessment": "provisional",
+      "dimensions": {
+        "difficulty": 17,
+        "originality": 17,
+        "importance": 12,
+        "reach": 11,
+        "history_attention": 5,
+        "method_innovation": 4
       },
-      "basis": "Newly added Round 19 Euclidean tensor geometry paper proving exact finite-n closed-form asymptotic rank separations, certified dyadic Kronecker-scaling exponent lower bounds (sigma >= 1.046544, closing 52.31% of the ARC-to-Ryser gap for Bjorklund-Kaski-Koana-Nederlof ICALP 2026), and exponential asymptotic SLOCC irreversibility for fermionic exterior-multiplication and balanced tripartitioning tensors; unformalized; awaiting independent O.W.L. assessment per RATING_POLICY.md.",
-      "assessment_date": "2026-12-13"
+      "total": 66,
+      "gate_checks": {
+        "A": true,
+        "E": false,
+        "O": false
+      },
+      "basis": "The score credits the exterior-multiplication tensor extension and the improved certified Kronecker-scaling exponent (1.046544), plus the resulting irreversibility bound. The balanced-tripartitioning component overlaps the separately rated earlier project and is not counted twice.",
+      "evidence": [
+        "papers/fermionic-exterior-balanced-tripartitioning-asymptotic-rank/README.md",
+        "papers/fermionic-exterior-balanced-tripartitioning-asymptotic-rank/paper.tex",
+        "papers/fermionic-exterior-balanced-tripartitioning-asymptotic-rank/verify_round19.py",
+        "papers/balanced-tripartitioning-fermionic-asymptotic-rank/README.md",
+        "docs/owl-pending-assessment-2026-12-14.md"
+      ],
+      "assessment_date": "2026-12-14",
+      "assessment_scope": "Incremental-scope assessment; duplicated balanced-tripartitioning results are excluded from the score."
     },
     "papers/three-fermion-slocc-orbits-asymptotic-rank": {
+      "grade": "E",
+      "assessment": "provisional",
+      "dimensions": {
+        "difficulty": 21,
+        "originality": 21,
+        "importance": 15,
+        "reach": 13,
+        "history_attention": 6,
+        "method_innovation": 4
+      },
+      "total": 80,
+      "gate_checks": {
+        "A": true,
+        "E": true,
+        "O": false
+      },
+      "basis": "Provides universal Pfaffian-slice and skew-symmetrization lower bounds, resolves all concise three-fermion SLOCC orbits through d≤7, 11 of 13 concise d=8 orbits, and all non-nilpotent d=9 families. The classification has deep invariant-theoretic reach; the two remaining d=8 nilpotent orbits are explicitly left open.",
+      "evidence": [
+        "papers/three-fermion-slocc-orbits-asymptotic-rank/README.md",
+        "papers/three-fermion-slocc-orbits-asymptotic-rank/paper.tex",
+        "papers/three-fermion-slocc-orbits-asymptotic-rank/verify_round20.py",
+        "docs/owl-pending-assessment-2026-12-14.md"
+      ],
+      "assessment_date": "2026-12-14",
+      "assessment_scope": "Provisional scope-based assessment from the repository manuscript, README, prior-art/scope notes, and supplied verification artifacts. This is not a line-by-line proof review, a new exhaustive priority search, or a fresh Lean build."
+    },
+    "papers/mc3-super-edge-magic-deficiency": {
+      "grade": "P",
+      "assessment": "provisional",
+      "dimensions": {
+        "difficulty": 16,
+        "originality": 16,
+        "importance": 10,
+        "reach": 9,
+        "history_attention": 4,
+        "method_innovation": 3
+      },
+      "total": 58,
+      "gate_checks": {
+        "A": false,
+        "E": false,
+        "O": false
+      },
+      "basis": "A variance-rigidity argument proves the previously open m≡0 mod 4 branch of the multiple-triangle super-edge-magic deficiency conjecture, yielding an infinite obstruction family. Odd m and m≡2 mod 4 are prior; the new theorem is the residual branch, formally verified.",
+      "evidence": [
+        "papers/mc3-super-edge-magic-deficiency/README.md",
+        "papers/mc3-super-edge-magic-deficiency/paper/mC3_super_edge_magic.tex",
+        "papers/mc3-super-edge-magic-deficiency/verification/verify_mC3_super_edge_magic.py",
+        "docs/owl-pending-assessment-2026-12-14.md"
+      ],
+      "assessment_date": "2026-12-14",
+      "assessment_scope": "Provisional scope-based assessment from the repository manuscript, README, prior-art/scope notes, and supplied verification artifacts. This is not a line-by-line proof review, a new exhaustive priority search, or a fresh Lean build."
+    },
+    "papers/shiu-lam-odd-fans-wheels": {
+      "grade": "P",
+      "assessment": "provisional",
+      "dimensions": {
+        "difficulty": 16,
+        "originality": 17,
+        "importance": 10,
+        "reach": 10,
+        "history_attention": 4,
+        "method_innovation": 3
+      },
+      "total": 60,
+      "gate_checks": {
+        "A": false,
+        "E": false,
+        "O": false
+      },
+      "basis": "Gives uniform constructions and exact odd-rim wheel/odd-path fan classifications for the residual cases listed as open in Gallian's 2026 survey. The small nonexistence cases are prior; priority remains provisional and the result is a specialist graph-labeling advance.",
+      "evidence": [
+        "papers/shiu-lam-odd-fans-wheels/README.md",
+        "papers/shiu-lam-odd-fans-wheels/paper.tex",
+        "papers/shiu-lam-odd-fans-wheels/source.zip.b64",
+        "docs/owl-pending-assessment-2026-12-14.md"
+      ],
+      "assessment_date": "2026-12-14",
+      "assessment_scope": "Provisional scope-based assessment from the repository manuscript, README, prior-art/scope notes, and supplied verification artifacts. This is not a line-by-line proof review, a new exhaustive priority search, or a fresh Lean build."
+    },
+    "papers/harary-h3n-esvmt": {
+      "grade": "P",
+      "assessment": "provisional",
+      "dimensions": {
+        "difficulty": 15,
+        "originality": 16,
+        "importance": 9,
+        "reach": 8,
+        "history_attention": 4,
+        "method_innovation": 3
+      },
+      "total": 55,
+      "gate_checks": {
+        "A": false,
+        "E": false,
+        "O": false
+      },
+      "basis": "Provides a closed-form E-SVMT construction for the residual single-graph cubic Harary family H_{3,4m}, m≥2. The n=12 example, n≡0 mod 8 cases, and the separate multi-copy conjecture are prior or remain open; the new infinite family is substantive but specialized.",
+      "evidence": [
+        "papers/harary-h3n-esvmt/README.md",
+        "papers/harary-h3n-esvmt/paper.tex",
+        "papers/harary-h3n-esvmt/verify_harary_esvm.py",
+        "docs/owl-pending-assessment-2026-12-14.md"
+      ],
+      "assessment_date": "2026-12-14",
+      "assessment_scope": "Provisional scope-based assessment from the repository manuscript, README, prior-art/scope notes, and supplied verification artifacts. This is not a line-by-line proof review, a new exhaustive priority search, or a fresh Lean build."
+    },
+    "papers/composite-qudit-exact-stabilizer-rank": {
+      "grade": "A",
+      "assessment": "provisional",
+      "dimensions": {
+        "difficulty": 18,
+        "originality": 19,
+        "importance": 13,
+        "reach": 13,
+        "history_attention": 4,
+        "method_innovation": 4
+      },
+      "total": 71,
+      "gate_checks": {
+        "A": true,
+        "E": false,
+        "O": false
+      },
+      "basis": "Extends stabilizer-rank lower bounds to arbitrary composite dimensions, with explicit qutrit, ququart, and 6-dit arbitrary-product bounds and a Clifford-transitivity-free Pauli-coset lifting argument. It builds on prior prime-dimension and spectral results, and remains unformalized.",
+      "evidence": [
+        "papers/composite-qudit-exact-stabilizer-rank/README.md",
+        "papers/composite-qudit-exact-stabilizer-rank/paper.tex",
+        "papers/composite-qudit-exact-stabilizer-rank/verify_composite_qudit_stabrank.py",
+        "docs/owl-pending-assessment-2026-12-14.md"
+      ],
+      "assessment_date": "2026-12-14",
+      "assessment_scope": "Provisional scope-based assessment from the repository manuscript, README, prior-art/scope notes, and supplied verification artifacts. This is not a line-by-line proof review, a new exhaustive priority search, or a fresh Lean build."
+    },
+    "papers/mo518328-bipartite-d-stability": {
+      "grade": "P",
+      "assessment": "provisional",
+      "dimensions": {
+        "difficulty": 16,
+        "originality": 16,
+        "importance": 10,
+        "reach": 9,
+        "history_attention": 4,
+        "method_innovation": 3
+      },
+      "total": 58,
+      "gate_checks": {
+        "A": false,
+        "E": false,
+        "O": false
+      },
+      "basis": "The new scope is an exact rational 4×4 D-stable/non-Lyapunov-diagonally-stable witness inside the specified incidence family and the scoped Y=I₂ identity. General D-stability versus diagonal-stability separation is prior; the Lean artifact is partial and the paper's broader characterization claims are excluded.",
+      "evidence": [
+        "papers/mo518328-bipartite-d-stability/README.md",
+        "papers/mo518328-bipartite-d-stability/paper.tex",
+        "papers/mo518328-bipartite-d-stability/FORMALIZATION_AUDIT.md",
+        "papers/mo518328-bipartite-d-stability/PRIORITY.md",
+        "docs/owl-pending-assessment-2026-12-14.md"
+      ],
+      "assessment_date": "2026-12-14",
+      "assessment_scope": "Provisional scope-based assessment from the repository manuscript, README, prior-art/scope notes, and supplied verification artifacts. This is not a line-by-line proof review, a new exhaustive priority search, or a fresh Lean build."
+    },
+    "papers/mo163104-level-set-height": {
+      "grade": "A",
+      "assessment": "provisional",
+      "dimensions": {
+        "difficulty": 17,
+        "originality": 17,
+        "importance": 12,
+        "reach": 12,
+        "history_attention": 5,
+        "method_innovation": 4
+      },
+      "total": 67,
+      "gate_checks": {
+        "A": true,
+        "E": false,
+        "O": false
+      },
+      "basis": "Gives a quantitative level-set height bound for the unanswered 2014 MathOverflow problem, improving the original 10K^10 target to 9K² while retaining a 2/15 norm lower bound. Tao's earlier level-set hint is credited; the Lean theorem assumes a dominant eigenpair and does not formalize the real spectral theorem.",
+      "evidence": [
+        "papers/mo163104-level-set-height/README.md",
+        "papers/mo163104-level-set-height/paper.md",
+        "papers/mo163104-level-set-height/PRIORITY.md",
+        "papers/mo163104-level-set-height/verify_mo163104.py",
+        "docs/owl-pending-assessment-2026-12-14.md"
+      ],
+      "assessment_date": "2026-12-14",
+      "assessment_scope": "Provisional scope-based assessment from the repository manuscript, README, prior-art/scope notes, and supplied verification artifacts. This is not a line-by-line proof review, a new exhaustive priority search, or a fresh Lean build."
+    },
+    "papers/asymmetric-convex-four-vortex-stability": {
       "grade": null,
       "assessment": "pending",
-      "total": null,
-      "scores": {
+      "dimensions": {
         "difficulty": null,
         "originality": null,
         "importance": null,
@@ -8630,8 +8982,16 @@
         "history_attention": null,
         "method_innovation": null
       },
-      "basis": "Newly added Round 20 Euclidean tensor geometry paper proving unconditional super-flattening asymptotic rank lower bounds and strict asymptotic SLOCC irreversibility across the three-fermion entanglement classification (universal Pfaffian-slice and skew-symmetrization lifting giving 3^(-1/8) d^(9/8), all 9 concise orbits in d<=7 incl. G2 Fano state, 11/13 concise orbits in d=8 via universal integer weights, and all 6 non-nilpotent E8-graded Vinberg-Elashvili families in d=9 with exact AG(2,3) maximally mixed marginals); unformalized; awaiting independent O.W.L. assessment per RATING_POLICY.md.",
-      "assessment_date": "2026-12-13"
+      "total": null,
+      "basis": "Pending: the manuscript's universal instability conclusion still needs a complete real/complex proof chain. The supplied Lean project uses abstract OrderedField/HasSqrt interfaces and does not instantiate concrete ℝ/ℂ, prove the characteristic-polynomial witness is an eigenvalue of the 8×8 matrix, formalize the IVT step for the unique critical parameter, or prove the parameter map is onto (-1,0). The Python verifier also contains one vacuous `or True` assertion. The algebraic reduction and exact sign certificates are useful partial artifacts, but the headline theorem is not yet assessable as a completed contribution.",
+      "evidence": [
+        "papers/asymmetric-convex-four-vortex-stability/README.md",
+        "papers/asymmetric-convex-four-vortex-stability/verify_asymmetric_convex.py",
+        "papers/asymmetric-convex-four-vortex-stability/lean/round70_asymmetric_convex_lean.zip",
+        "docs/owl-pending-assessment-2026-12-14.md"
+      ],
+      "assessment_date": "2026-12-14",
+      "assessment_scope": "Retain Pending until the concrete real-matrix spectral bridge, IVT existence step, and parameter-surjectivity argument are established in the manuscript or formalized."
     }
   }
 }

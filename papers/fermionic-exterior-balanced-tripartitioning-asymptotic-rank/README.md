@@ -1,6 +1,6 @@
 # Asymptotic Rank, Kronecker Scaling Exponents, and Exponential Asymptotic SLOCC Irreversibility of Fermionic Exterior-Multiplication and Balanced Tripartitioning Tensors
 
-**Status**: Preprint (`main`) · **Formalization**: 未形式化 (Unformalized; no Lean 4 proof or CI badge) · **O.W.L.**: 🥚 Pending
+**Status**: Preprint (`main`) · **Formalization**: 未形式化 (Unformalized; no Lean 4 proof or CI badge) · **O.W.L.**: 🦌 A — 66/100 (provisional; incremental exterior-tensor scope only)
 
 ## Main Results
 

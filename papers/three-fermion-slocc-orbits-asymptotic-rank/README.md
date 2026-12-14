@@ -1,7 +1,7 @@
 # Asymptotic Rank and Asymptotic SLOCC Irreversibility Across the Three-Fermion Entanglement Classification
 
 **Author:** Ximing Wang  
-**Status:** Provisional original manuscript · **未形式化 (Unformalized — no Lean 4 formalization)** · O.W.L. **🥚 Pending**
+**Status:** Provisional original manuscript · **未形式化 (Unformalized — no Lean 4 formalization)** · O.W.L. **🐈 E — 80/100 (provisional)**
 
 ## Overview
 

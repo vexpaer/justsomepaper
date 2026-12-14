@@ -3,7 +3,7 @@
 **Author:** Ximing Wang (with AI-assisted mathematical discovery and symbolic verification)  
 **Date:** December 13, 2026  
 **Lean 4 formalization:** 未形式化 (unformalized in Lean 4; no CI badge)  
-**O.W.L. rating:** 🥚 Pending (awaiting independent O.W.L. assessment)
+**O.W.L. rating:** 🐈 **E — 75/100** (provisional scope-based assessment; see [dated audit](../../docs/owl-pending-assessment-2026-12-14.md))
 
 ## Main Results
 

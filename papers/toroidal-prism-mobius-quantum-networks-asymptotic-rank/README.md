@@ -1,7 +1,7 @@
 # Exact Asymptotic GHZ Entanglement Cost of Toroidal, Prism, and Möbius Quantum Networks: Sharp Parity Transitions via Euclidean Spectral Geometry
 
 > **Formalization status**: Unformalized (`未形式化`, no Lean 4 proof in this directory; independent exact rational verification script included in `verify_round21.py`).
-> **OWL Rating**: 🥚 Pending independent O-tier evaluation.
+> **OWL Rating**: 🥚 Pending. The main cycle/prism, toroidal-grid, and Möbius-ladder families overlap with OpenAI Preprint 379; isolate the genuinely incremental bipartite-product, antiprism, and icosahedron results before scoring.
 
 ## Problem & Main Results
 

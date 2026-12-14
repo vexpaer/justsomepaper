@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as follows."
+title: "Level-set height bounds for symmetric matrices"
+authors:
+  - family-names: Wang
+    given-names: Ximing
+version: 1.0.0
+date-released: 2026-12-14
+type: article
+abstract: >-
+  A geometric level-set decomposition of a dominant eigenvector gives a
+  quantitative image-norm lower bound and a polynomial coordinate-height
+  bound for real symmetric matrices with controlled row-sum norm.
+keywords:
+  - symmetric matrices
+  - spectral radius
+  - eigenvectors
+  - level sets
+  - Lean
+license: MIT

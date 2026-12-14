@@ -12,9 +12,12 @@ The coupled odd–even recurrence gives a further factor $\exp((1+o(1))r\ln\ln r
 
 Calibrating the label dimension gives a further factor at least $\exp((\ln32-1-o(1))r/\ln r)$ over the preceding coupled certificate. For a first-layer even mixed block, the largest vertex-cut flattening exponent is exactly $\binom{2r}{r}-(r+1)$; this is not a claimed rank equality.
 
-[Paper source](paper.tex) · [O.W.L. A/69, provisional](RATING.md). Strictly asymptotic; no finite-copy, Lean or world-first claim. The verifier's integer/rational inequalities prove the finite certificates (some legacy trial parameters are selected numerically, then verified exactly).
+Using a growing number of pure blocks strengthens the logarithmic saving certificate to $-r\log^{(2)}r+r\log^{(4)}r-r\ln4+o(r)$, where $\log^{(j)}$ is the $j$-fold natural logarithm. The gain over the two-block certificate exceeds every fixed exponential factor in $r$. The argument works over every field and does not determine the exact exponent.
+
+[Paper source](paper.tex) · [O.W.L. A/72, provisional](RATING.md). Strictly asymptotic; no finite-copy, Lean or world-first claim. The verifier's integer/rational inequalities prove the finite certificates (some legacy trial parameters are selected numerically, then verified exactly).
 
 ```bash
 python3 verify_round24.py
 node verify_coupled.js
+node verify_multiblock.js
 ```

@@ -399,6 +399,135 @@ For a complement-pairing cut \(S\) with \(1\le |S|<r\), every retained support m
 \]
 labels unsplit. The last two terms are minimized at the two middle values by discrete convexity of binomial coefficients, and their minimum is \(r+1\). At \(c=r-1\) the first term vanishes. Thus the exact maximum flattening exponent over vertex cuts is \(\binom{2r}{r}-(r+1)\). This is a lower bound on the mixed-block rank exponent, not an equality to that exponent.
 
+\subsection{A growing number of pure blocks}
+\label{sec:multi-block}
+
+Write \(\log^{(j)}\) for the \(j\)-fold natural logarithm. Over every
+field the complete uniform tensor has, uniformly for \(k\ge 2r-1\), a
+fractional rank-saving certificate \(\sigma_r(k)\) with
+\[
+ \ln \sigma_r(k)\ \ge\
+ -r\log^{(2)}r + r\log^{(4)}r -r\ln4 +o(r).
+\]
+In comparison, the logarithm of the preceding two-block certificate is
+\(-r\log^{(2)}r+O(r)\). Thus this is more than a fixed exponential factor
+improvement in the certified saving. It does not determine exact rank.
+
+\paragraph{Weighted restriction with many blocks.}
+Let \(n\in\{2r-1,2r\}\), \(B=\binom nr\), and let \(K\ge3\). Use all
+ordered \(K\)-tuples of \(r\)-subsets as the label list, of length
+\(L=B^K\), with marginal multiplicity \(m=B^{K-1}\). In the shared-index
+construction of Zhou's Lemma~5.9, each leg is now mapped to the sum of
+its \(K\) coordinate-block projections; the projection for block \(j\)
+retains exactly those tuple coordinates whose \(j\)-th set contains the
+leg. Use the product of nonzero zero-sum label weights as in
+Lemma~\ref{lem:zerosum}, possible over every field for even \(q\).
+The sum over all colorings is a restriction of the shared diagonal of
+size \(q^L\). Each pure term is locally equivalent to \(m\) copies of
+the original tensor: all coordinates are visible and the weights can
+be removed locally. The pure terms lie in disjoint coordinate blocks
+on every leg, so asymptotic rank additivity gives \(K q^{m\Gamma}\) for
+their sum. If a mixed term has every color class of size at most
+\(n-r\), one tuple places every set in the complement of its class;
+that coordinate is hidden and the entire mixed term vanishes. If
+\(\Delta_c\) is a lower certificate for the exponent saving of any
+other mixed term \(c\), subtracting mixed terms gives
+\[
+ \delta_r(n)\ \ge\
+ \frac{\ln K-\ln(1+E)}{m\ln q},\qquad
+ E=\sum_{\text{non-erased mixed }c}q^{-\Delta_c}.
+ \tag{*}
+\]
+This uses asymptotic rank subadditivity only for the subtraction, not
+an assertion about finite tensor ranks.
+
+\paragraph{Exact marginal and tail layer counts.}
+A non-erased mixed coloring has one large class, of size \(n-t\ge r\);
+it is unique because \(n\le2r\) and in the even case the non-erased
+condition strengthens its size to \(>r\). Here \(1\le t\le r-1\).
+Let the other class sizes be \(t_j\), let \(S\) be their union, and
+put \(s=r-t\). For every \(s\)-subset \(U\) of the large class,
+take its set in the large coordinate to be \(U\cup S\), and require
+every other coordinate set to avoid its own class. Exactly
+\[
+ m P,\qquad P=\prod_j \frac{\binom{n-t_j}{r}}{\binom nr}
+\]
+tuples retain precisely \(U\) this way. For \(s\ge2\) this gives
+\(\Delta_c\ge mP\,\delta_s(n-t)\); the residual labels cost at most
+their count by enumeration. If \(s=1\), each named singleton itself
+saves one. For \(t=1\), \(P=(n-r)/n\). For arbitrary \(t\), \(P\ge
+4^{-t}\): the consecutive ratios in
+\(\binom{n-a}{r}/\binom nr\) are decreasing, so its geometric mean
+per unit of \(a\) for \(0<a\le n-r\) is bounded below by its value
+at \(a=n-r\). The estimate \(\binom nr\le4^{n-r}\) follows from
+\(\binom{2r}{r}\le4^r\) and, for the odd case,
+\(\binom{2r-1}{r}\le4^{r-1}\) (successive ratios are less than four,
+starting at \(r=1\)). The number of colorings in layer \(t\) is at
+most \(K\binom nt(K-1)^t\).
+
+\paragraph{Induction, including the integer label constraint.}
+For sufficiently large \(r\) put
+\[
+ K=K_r=\max\!\left(3,\left\lfloor \frac{\ln\ln r}{100}\right\rfloor\right),
+ \quad x_r=\ln r+5\ln\ln r,\quad J_r=x_r+3,
+\]
+and replace the preceding even and odd certificates by
+\[
+ b^*_r=\frac{(1-1/(2r))\ln K_r}{J_r}\,b^*_{r-1},\qquad
+ c^*_r=\frac{(r-1)\ln K_r}{(2r-1)J_r}\,b^*_{r-1}.
+\]
+Below a fixed sufficiently large starting index retain the preceding
+coupled, calibrated certificates. In the even case the first-layer
+certificate is \(D=m(1-1/(2r))b^*_{r-1}\): applying normalized
+monotonicity from \(2r-2\) to \(2r-1\) multiplies \(b^*_{r-1}\)
+by \(2-1/r\). In the odd case it is
+\(D=m(r-1)b^*_{r-1}/(2r-1)\), directly at \(2r-2\).
+
+Here are the uniform estimates needed to justify the induction. In
+both the old and proposed even recurrences, the consecutive downward
+ratio \(b^*_j/b^*_{j-1}\) is at most \((\ln j)^{-1/2}\) for all
+sufficiently large \(j\), independently of the starting index.
+Consequently \(m b^*_{r-1}\to0\) uniformly in that splice:
+the last half of the factors give
+\(\ln b^*_{r-1}\le-(1/4+o(1))r\ln\ln r\), whereas
+\(\ln m\le (K_r-1)r\ln4\).
+In particular \(D\le1\). For \(t\ge2\), normalized monotonicity
+and \(n-t\ge2s\) give
+\(\Delta_c/D\ge b^*_s/(2\cdot4^t b^*_{r-1})\).
+For \(s=1,2,3\) one may use the lower bound \(b^*_4\) in the
+numerator instead, using the singleton count or the fixed small
+uniformities. For \(2\le t\le r/2\), the ratio of the even
+certificates in this estimate is at least \(256^{t-1}\) once \(r\)
+is large. For \(t>r/2\) it is at least \(256^{\lfloor r/2\rfloor-2}\)
+by keeping just the last half of the ratios and using monotonicity of
+the certificates from \(4\) onward. Both estimates give
+\(\Delta_c\ge2tD\) for all sufficiently large \(r\), and also
+justify choosing one fixed splice for both parities.
+
+Take \(q=2^{\lceil x_r/(D\ln2)\rceil}\), so \(D\ln q\in[x_r,x_r+1]\).
+The first layer contributes at most \(2rK_r(K_r-1)e^{-x_r}\).
+The remaining layers contribute at most \(K_r z^2/(1-z)\), with
+\(z=2rK_r e^{-2x_r}\). Hence
+\(\ln(1+E)/\ln K_r=o(1/\ln r)\), and for all sufficiently large
+\(r\) the effective denominator
+\(D\ln q/(1-\ln(1+E)/\ln K_r)\) is at most \(J_r\).
+Substitution in (*) proves the two certificates.
+
+Finally, the logarithm of the even recurrence factor is
+\[
+ -\log^{(2)}r+\log^{(4)}r+o(1),
+\]
+because \(\ln\ln K_r=\log^{(4)}r+o(1)\). Sums of these slowly varying
+terms differ from \(r\) times their final values by \(o(r)\), for
+example by splitting off indices \(j<r/(\ln r)^2\). The final odd
+step changes the logarithm only by a bounded constant. Divide by
+\(\binom{2r-1}{r}\), whose natural logarithm is \(r\ln4+o(r)\),
+and use normalized monotonicity to obtain the claimed uniform bound.
+This argument extends the two-block shared-label subtraction of
+Zhou; it uses the growing number of pure terms and the full
+independent tuple list together, not a better constant for an
+individual two-block mixed term.
+
 \section{Quantum Information Consequence and Verification Status}
 \label{sec:qi}
 

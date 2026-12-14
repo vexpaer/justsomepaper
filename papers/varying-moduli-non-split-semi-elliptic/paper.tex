@@ -245,7 +245,35 @@ There is also a logarithmic extension across the resolved node of a \emph{single
 \]
 Here primes denote modulus derivatives. The numerator of the second coefficient is regular and vanishes at \(X=\pm\tau\) by the interpolation values of \(M_j\). As a polynomial in \(X\) it is divisible by \(X^2-\tau^2=(u-v)^2/4\), and so that coefficient is regular even at the node. In the two resolution charts \((u,\tau)=(u,us)\), \(v=us^2\), and \((\tau,u)=(rv,r^2v)\), \(d\log u,d\log v\) pull back to logarithmic forms along the reduced cusp divisor. The identity for \(\Omega_{3,1}\) above now proves the same extension for this entry, since \(x_p-x_q\) is a unit in the stated chart and the divided difference has only a simple modulus pole.
 
-At infinity use \(\lambda=\mu^{-2}\) and \(x'=\mu^2 x,y'=\mu^3 y\); the rescaled roots are the Legendre roots at \(\mu^2\) with the first two interchanged. In this algebraic gauge, \(\ell'=\operatorname{diag}(\mu^{-1},\mu)\ell\), \(F'=\mu F\), and \(R'=R/\mu\), so the period matrix transforms by left multiplication by the corresponding block-diagonal matrix. The finite-cusp logarithmic charts pull back under this base change. These local assertions do not handle simultaneous node/diagonal intersections in a global compactification and do not imply the conjectured transcendence bound. For general algebraic Poincar\'e-bundle methods compare Sprang, \emph{Eisenstein--Kronecker series via the Poincar\'e bundle} (\url{https://arxiv.org/abs/1801.05677}).
+\paragraph{Two marked nodes and the diagonal.}
+Near the simultaneous nodes choose the same branch of the \'etale square root at both points, so \(w_P+w_Q\) is a unit. The product of the two nodal charts has \(u_Pv_P=u_Qv_Q=\tau^2\). Blow up the ideal \((u_P,u_Q)\). In the chart with \(h=u_Q/u_P\), the equations on the strict transform are
+\[
+ u_P=u,\quad u_Q=hu,\quad v_P=hb,\quad v_Q=b,\qquad uhb=\tau^2.
+\]
+The other chart is obtained by interchanging \(P,Q\). A toric resolution of the binomial chart makes the cusp divisor normal crossings. Near \(h=1\) one can absorb the unit \(h\) into \(u\), so this is the product of the nodal surface and a smooth \(h\)-line; the same toric resolution can thus keep \(h=1\) transverse to the cusp boundary.
+
+The apparent denominator from the conjugate-point locus cancels before taking any residue. In fact
+\[
+ x_p-x_q=(1-h)(u-b)/2,\qquad
+ \frac{y_p+y_q}{2(x_p-x_q)}
+ =\frac{w_P(1+h)}{1-h}-\frac{hu-b}{2(w_P+w_Q)}.
+\]
+For the second identity, use \(w_P-w_Q=(x_p-x_q)/(w_P+w_Q)\). Write \(C_P,C_Q\) for the regular second coefficients of \(\theta_{P,1},\theta_{Q,1}\) in the single-mark formula. Then
+\[
+ \theta_{P,1}-\theta_{Q,1}
+ =
+ \left(\frac1{4w_P}-\frac1{4w_Q}\right)(d\log u-d\log b)
+ +(C_P-C_Q)(d\log u+d\log b+d\log h)
+ -\left(\frac1{4w_P}+\frac1{4w_Q}\right)d\log h .
+\]
+Both coefficient differences vanish on \(h=1\) and are divisible by \(1-h\) near that divisor. Modulo forms logarithmic only along the cusp, the product of the last displayed expression with \((y_p+y_q)/(2(x_p-x_q))\) is therefore
+\[
+ -\frac{1+h}{2(1-h)}d\log h
+ =d\log(1-h)-\tfrac12 d\log h.
+\]
+The divided-difference term in \(\Omega_{3,1}\) is logarithmic along the cusp as before. Consequently, in these charts the central entry, after subtracting \(d\log R\), has diagonal residue \(+1\) and is otherwise logarithmic along the cusp. Using the local meromorphic coordinate \(R_{\Delta}=R(1-h)\) absorbs the diagonal term, leaving the remaining central one-form logarithmic only along the cusp. In particular the apparent pole at \(u=b\) does not produce an extra horizontal divisor, even at its intersection with \(h=1\). On the reciprocal chart the two local coordinates \(R_{\Delta}\) differ by the factor \(-1/h\), a unit on the overlap. This is a local statement about the connection forms; no global extension of the torsor is asserted.
+
+At infinity use \(\lambda=\mu^{-2}\) and \(x'=\mu^2 x,y'=\mu^3 y\); the rescaled roots are the Legendre roots at \(\mu^2\) with the first two interchanged. In this algebraic gauge, \(\ell'=\operatorname{diag}(\mu^{-1},\mu)\ell\), \(F'=\mu F\), and \(R'=R/\mu\), so the period matrix transforms by left multiplication by the corresponding block-diagonal matrix. The finite-cusp logarithmic charts pull back under this base change. These local assertions do not supply a global compactification or imply the conjectured transcendence bound. For general algebraic Poincar\'e-bundle methods compare Sprang, \emph{Eisenstein--Kronecker series via the Poincar\'e bundle} (\url{https://arxiv.org/abs/1801.05677}).
 
 \section{Non-Abelian $\SL_2$-Invariant Lie Collapse and Constant-Fiber Descent}
 

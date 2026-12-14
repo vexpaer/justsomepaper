@@ -1,0 +1,120 @@
+# PN6 Lean 4.36.0 + Mathlib Build & Axiom Audit Log
+# Source: GitHub Actions Run 49194750748 (job 151337967162), commit 821c11a51fb09f6a7bb3c9796ceaa1ecad96bcc6
+# Toolchain: leanprover/lean4:v4.36.0, Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+# Date: 2026-12-14T02:03:36Z
+
+$ lake build PN6
+[1/774] Replayed PN6_Three_Copy_SLD
+[18252/18276] Built PN6_Necessity (5.0s)
+[18254/18276] Built PN6_Lift (5.7s)
+[18256/18276] Built PN6_Refinement (3.0s)
+[18258/18276] Built PN6_Model (8.9s)
+[18260/18276] Built PN6_BridgeBase (72s)
+[18262/18276] Built PN6_Witness (6.1s)
+[18264/18276] Built PN6_OrbitA (7.6s)
+[18266/18276] Built PN6_OrbitB (319s)
+[18268/18276] Built PN6_Sectors (43s)
+[18270/18276] Built PN6_Physical (7.1s)
+[18272/18276] Built PN6_Bridge (3.2s)
+[18274/18276] Built PN6 (3.3s)
+Build completed successfully (18276 jobs).
+
+$ lake env lean Audit.lean
+'PN6ThreeCopySLD.choi_four_square_identity' depends on axioms: [propext, Quot.sound]
+'PN6ThreeCopySLD.choi_biquadratic_nonneg' depends on axioms: [propext, Quot.sound]
+'PN6ThreeCopySLD.H20_strict_pos_def' depends on axioms: [propext, Quot.sound]
+'PN6ThreeCopySLD.pn6_model_and_n1_n2_obstructions' does not depend on any axioms
+'PN6ThreeCopySLD.cert_pn6_sector_012_3_3' does not depend on any axioms
+'PN6ThreeCopySLD.cert_pn6_sector_012_012_3' does not depend on any axioms
+'PN6ThreeCopySLD.pn6_three_copy_sector_identity' depends on axioms: [propext, Quot.sound]
+'PN6ThreeCopySLD.cert_pn6_sld_precision_saturation' does not depend on any axioms
+'PN6ThreeCopySLD.choi_four_square_identity_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.choi_biquadratic_nonneg_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.h20Explicit_eq_identity_add_gapGram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.h20GapGram_posSemidef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.h20Explicit_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.MeasurementBridge.rawPositiveDerivative_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.MeasurementBridge.locally_unbiased' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.MeasurementBridge.covariance_eq_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.MeasurementBridge.rescaling_preserves_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.MeasurementBridge.rescaling_preserves_gram_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.FiniteMeasurement.lift_eq_and_contracts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.FiniteMeasurement.lift_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.FiniteMeasurement.pairedEffect_posSemidef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.FiniteMeasurement.pairedEffect_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.FiniteMeasurement.pairedPOVM_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.FiniteMeasurement.exists_positive_support_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.FiniteMeasurement.exists_scaled_support_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.FiniteMeasurement.exists_paired_POVM_from_complement_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.MeasurementBridge.hasPN6GramTrace_of_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.MeasurementBridge.threeCopyH20_partialTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.MeasurementBridge.threeCopyGram_partialTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.MeasurementBridge.exists_saturating_paired_measurement_of_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.MeasurementBridge.aOrbitExpanded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.MeasurementBridge.aRealFactorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.MeasurementBridge.bOrbitExpanded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.MeasurementBridge.bRealFactorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.MeasurementBridge.copyIndex_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.MeasurementBridge.threeCopyGram_eq_sum_copyBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.MeasurementBridge.threeCopyGram_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.MeasurementBridge.threeCopy_sector_assembly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.MeasurementBridge.zeroSectorFactorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.MeasurementBridge.embeddedAFactorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.MeasurementBridge.embeddedBFactorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.MeasurementBridge.fullSectorFactorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.MeasurementBridge.exists_threeCopy_productFactorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.MeasurementBridge.exists_baseSLDFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.MeasurementBridge.excitation_copy_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.MeasurementBridge.threeCopySLDBlock_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.MeasurementBridge.exists_concrete_threeCopy_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.MeasurementBridge.witnessFunctional_realProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.MeasurementBridge.witnessFunctional_complexProduct_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.MeasurementBridge.compressed_witness_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.MeasurementBridge.compressed_smaller_copy_not_separable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.Necessity.residual_energy_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.Necessity.zero_residual_energy_forces_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.Necessity.frame_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.Necessity.matrixEnergy_eq_gramTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.Necessity.trace_saturation_forces_product_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.Necessity.gramDifference_posSemidef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.Necessity.trace_saturation_forces_product_gram_of_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.Necessity.trace_saturation_excluded_by_witness_of_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.Necessity.compressed_product_gram_realPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.Necessity.trace_saturation_excluded_by_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.MeasurementBridge.smallerCopy_rankOne_trace_saturation_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.Model.exp_directional_derivative_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.Model.exp_fderiv_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.Model.conjugation_derivative_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.Model.conjugation_preserves_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.Model.exp_skewHermitian_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.Refinement.exists_effect_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.Refinement.exists_rankOne_refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.Refinement.refinement_preserves_statistic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.Refinement.complement_frame_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.Refinement.finitePOVM_trace_saturation_excluded_by_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.MeasurementBridge.smallerCopy_finitePOVM_trace_saturation_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.Model.blockSLD_hermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.Model.blockGenerator_skewHermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.Model.blockGenerator_commutator_eq_SLD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.Model.blockModel_hasSLD_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.Model.supportState_bornProbability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.MeasurementBridge.oneCopyBlock_gram_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.MeasurementBridge.twoCopyBlock_gram_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.MeasurementBridge.oneCopyBlock_compression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.MeasurementBridge.twoCopyBlock_compression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.MeasurementBridge.oneCopy_finitePOVM_not_saturating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.MeasurementBridge.twoCopy_finitePOVM_not_saturating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.MeasurementBridge.all_copy_finite_measurement_assertions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.MeasurementBridge.pn6_common_factor_finite_measurement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.Model.supportState_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.Model.supportState_trace_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.Model.blockSLD_fisher_eq_partialTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN6ThreeCopySLD.Model.sldTangent_bornDerivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+$ python3 verify_PN6_three_copy_sld.py
+[PASS] 1. Exact 4-square polynomial identity for Choi 3x3 entanglement witness W
+[PASS] 2. Model H > 0 (min eig 0.0500), J = (19/20) I_3, n=1 Tr(W H1)=-6/5, n=2 Tr(W H2)=-3/10
+[PASS] 3a. Exact rational Certificate A verified identically on all 81 entries of 20*(H_0 + 7/20 I_9)
+[PASS] 3b. Exact rational Certificate B verified identically on all 729 entries of 10*(H_0^(2) + 1/10 I_27)
+[PASS] 4. Explicit 3-copy POVM + locally unbiased estimator attains V_3 = (20/57) I_3, tr(V_3) = 20/19 = tr(J^-1)/3
+ALL PN6 COMPLETE-RESOLUTION VERIFICATION CHECKS PASSED.

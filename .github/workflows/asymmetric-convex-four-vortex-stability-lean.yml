@@ -102,8 +102,6 @@ jobs:
         run: |
           set -euo pipefail
           TAG='asymmetric-convex-four-vortex-stability-v1.0.0'
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            echo "Release $TAG already exists; leaving it unchanged."
           if ! gh release view "$TAG" >/dev/null 2>&1; then
             cat > "$RUNNER_TEMP/release-notes.md" <<'EOF'
           Provisional first proof of the exact characteristic-polynomial reduction, five-regime spectral classification, and universal instability of the asymmetric convex four-vortex relative-equilibrium branch with circulations (1,1,m,m), -1 < m < 0.

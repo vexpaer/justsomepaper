@@ -1,0 +1,141 @@
+name: Shiu–Lam odd-rim wheels and odd-path fans — Lean verification
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/shiu-lam-odd-fans-wheels/**'
+      - '.github/workflows/shiu-lam-odd-fans-wheels-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/shiu-lam-odd-fans-wheels/**'
+      - '.github/workflows/shiu-lam-odd-fans-wheels-lean.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-and-release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Decode preserved source archive
+        run: |
+          set -euo pipefail
+          base64 --decode papers/shiu-lam-odd-fans-wheels/source.zip.b64 > "$RUNNER_TEMP/shiu-lam-source.zip"
+          mkdir -p "$RUNNER_TEMP/shiu-lam-source"
+          unzip -q "$RUNNER_TEMP/shiu-lam-source.zip" -d "$RUNNER_TEMP/shiu-lam-source"
+
+      - name: Install elan
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Check source for forbidden placeholders and custom axioms
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/shiu-lam-source"
+          if grep -RInE '(^|[^[:alnum:]_])(sorry|admit|axiom|native_decide)([^[:alnum:]_]|$)' . --include='*.lean'; then
+            echo "Forbidden placeholder or custom axiom token found."
+            exit 1
+          fi
+
+      - name: Build complete Lean project
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/shiu-lam-source"
+          lean --version
+          lake clean
+          lake build
+
+      - name: Audit the two main theorem axiom dependencies
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/shiu-lam-source"
+          cat > Audit.lean <<'EOF'
+          import ShiuLamOddFansWheels.Main
+          #print axioms ShiuLam.shiu_lam_odd_wheels_resolution
+          #print axioms ShiuLam.shiu_lam_odd_fans_resolution
+          EOF
+          lake env lean Audit.lean | tee lean-axioms.txt
+          python3 - <<'PY'
+          import pathlib
+          s = pathlib.Path("lean-axioms.txt").read_text()
+          names = [
+              "ShiuLam.shiu_lam_odd_wheels_resolution",
+              "ShiuLam.shiu_lam_odd_fans_resolution",
+          ]
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for name in names:
+              lines = [line for line in s.splitlines() if f"'{name}'" in line]
+              assert len(lines) == 1, f"Missing or duplicate axiom audit for {name}:\n{s}"
+              line = lines[0]
+              if "does not depend on any axioms" in line:
+                  deps = set()
+              else:
+                  marker = "depends on axioms:"
+                  assert marker in line, line
+                  raw = line.split(marker, 1)[1].strip()
+                  assert raw.startswith("[") and raw.endswith("]"), line
+                  deps = {x.strip() for x in raw[1:-1].split(",") if x.strip()}
+              assert deps <= allowed, f"Unexpected axioms for {name}: {deps}"
+          PY
+
+      - name: Run finite Python verifier
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/shiu-lam-source"
+          python3 verify_odd_fans_wheels.py
+
+      - name: Install LaTeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y texlive-latex-extra
+
+      - name: Compile corrected manuscript
+        run: |
+          set -euo pipefail
+          pdflatex -interaction=nonstopmode -halt-on-error papers/shiu-lam-odd-fans-wheels/paper.tex
+          pdflatex -interaction=nonstopmode -halt-on-error papers/shiu-lam-odd-fans-wheels/paper.tex
+          test -s papers/shiu-lam-odd-fans-wheels/paper.pdf
+
+      - name: Publish v1.0.0 after successful Lean, Python, and TeX checks
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="shiu-lam-odd-fans-wheels-v1.0.0"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag already exists; leaving it unchanged."
+          else
+            cat > "$RUNNER_TEMP/release-notes.md" <<'EOF'
+          This release records the provisional first proof and first public Lean formalization of the odd-rim wheel and odd-path fan cases in Gallian's *Dynamic Survey of Graph Labeling*, 29th edition (2026), §7.3, ref. [3527].
+
+          The theorem is for W_(2n+1) = K1 ∨ C_(2n+1) and F_(2n+1) = K1 ∨ P_(2n+1), each of order 2n+2. “Odd” refers to rim/path size, not total graph order. The known W3/F3 non-SEG exceptions are credited to prior work.
+
+          Shiu and Lam (2005) established the even rim/path cases. The survey still records the odd rim/path families as open. See the repository README and PRIORITY.md for the indexing comparison and priority audit.
+
+          CI rebuilds the Lean 4.36.0 Init-only project, audits both main theorems, runs the Python verifier through n ≤ 500, and compiles the corrected TeX manuscript.
+          EOF
+            gh release create "$tag" \
+              --target "$GITHUB_SHA" \
+              --title "Shiu–Lam odd-rim wheels and odd-path fans — v1.0.0" \
+              --notes-file "$RUNNER_TEMP/release-notes.md" \
+              "$RUNNER_TEMP/shiu-lam-source.zip" \
+              papers/shiu-lam-odd-fans-wheels/paper.tex \
+              papers/shiu-lam-odd-fans-wheels/paper.pdf
+          fi
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shiu-lam-odd-fans-wheels-paper
+          path: papers/shiu-lam-odd-fans-wheels/paper.pdf
+          if-no-files-found: warn

@@ -1,0 +1,356 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{margin=1in}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\g}{\mathfrak{g}}
+\newcommand{\h}{\mathfrak{h}}
+\newcommand{\sltwo}{\mathfrak{sl}_2}
+\newcommand{\gltwo}{\mathfrak{gl}_2}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Rtilde}{\widetilde{R}}
+\newcommand{\Qtilde}{\widetilde{Q}}
+\newcommand{\diag}{\operatorname{diag}}
+
+\title{\textbf{Asymptotic Rank and Asymptotic SLOCC Irreversibility for All Exceptional Simple Lie Algebras via Long-Root Parabolic Tight-Block Geometry}}
+\author{vexpaer/justsomepaper Research Program}
+\date{December 13, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every complex simple Lie algebra $\g$ of dimension $d = \dim \g$, the Killing--Cartan trilinear form $T_{\g}(X,Y,Z) = \kappa([X,Y],Z) \in \bigwedge^3 \g^* \subset (\C^d)^{\otimes 3}$ defines both the Lie-bracket structure tensor of $\g$ and the canonical $\Aut(\g)$-invariant adjoint fermionic tripartite singlet state $|\Psi_{\g}\rangle \in (\C^d)^{\otimes 3}$. By Schur's lemma on the irreducible adjoint representation, all single-party reduced density matrices of $|\Psi_{\g}\rangle$ are maximally mixed ($\rho_A = \rho_B = \rho_C = d^{-1} I_d$), so every flattening rank, Strassen support functional, and Christandl--Vrana--Zuiddam quantum functional equals $d$. While the classical type-$A$ series $\mathfrak{sl}_n$ ($n\ge 5$) was recently separated from its tight root-line dimension in \cite{Round16ClassicalLie}, none of the five exceptional simple Lie algebras $\g_2, \mathfrak{f}_4, \mathfrak{e}_6, \mathfrak{e}_7, \mathfrak{e}_8$ contains a classical subalgebra whose own asymptotic rank exceeds $d$.
+
+We resolve all five exceptional types simultaneously via a single uniform construction: the parabolic $\Z^{r-1}$-grading $\g = \bigoplus_{\mathbf{m} \in M} \g_{\mathbf{m}}$ induced by any single long simple root $\alpha \in \Delta$. Because $\alpha$ is long, every nonzero graded piece has dimension $1$ (singlet, $N_1 = d - r - 4h^\vee + 6$ grades) or $2$ (doublet, $N_2 = 2(h^\vee - 2)$ grades), every $(0,\mathbf{m},-\mathbf{m})$ doublet block restricts to the $2\times 2$ matrix-vector tensor $\langle 2,2,1\rangle$, every nonzero $(1,2,2)$ block is an exact rank-$2$ wire $\langle 2,1,1\rangle$, and zero $(2,2,2)$ blocks exist by $\mathrm{SL}_2$-parity. Combining Strassen's tight-block spectral inequality with the Euclidean-geometry spectral point $\phi_*$ of OpenAI (November 24, 2026) satisfying $\omega_{\phi_*} \ge 9/4$ yields the closed-form Gibbs lower bound
+\[
+\Rtilde_{\C}(T_{\g}) \;\ge\; \phi_*(T_{\g}) \;\ge\; 2^{9/4} + N_1 + 2^{9/8} N_2 \;=\; \dim\g + (2^{9/4}-2) - r + 2(2^{9/8}-2)(h^\vee - 2)
+\]
+for $\mathfrak{f}_4, \mathfrak{e}_6, \mathfrak{e}_7, \mathfrak{e}_8$ (with explicit orbit-balancing for non-simply-laced $\mathfrak{f}_4$), and $\Rtilde_{\C}(T_{\g_2}) \ge 3\cdot 2^{7/4}(1+2^{5/4})^{1/3} > 14$ for $\g_2$. Concretely,
+\[
+\Rtilde_{\C}(T_{\g_2}) \ge 15.141237 > 14,\quad
+\Rtilde_{\C}(T_{\mathfrak{f}_4}) \ge 53.291044 > 52,\quad
+\Rtilde_{\C}(T_{\mathfrak{e}_6}) \ge 78.377137 > 78,
+\]
+\[
+\Rtilde_{\C}(T_{\mathfrak{e}_7}) \ge 134.549323 > 133,\quad
+\Rtilde_{\C}(T_{\mathfrak{e}_8}) \ge 252.893694 > 248.
+\]
+By additivity of $\phi_*$ under direct sums, every nonzero complex semisimple Lie algebra whose simple summands are of exceptional type (as well as every direct sum with already-separated classical summands) satisfies $\Rtilde_{\C}(T_{\g}) > \dim\g$, refuting Strassen's asymptotic rank conjecture for all five exceptional simple Lie algebras and proving strict asymptotic SLOCC irreversibility for every exceptional adjoint singlet state $|\Psi_{\g}\rangle$. This manuscript is unformalized (no Lean~4 proof).
+\end{abstract}
+
+\section{Introduction}
+
+Let $\g$ be a finite-dimensional complex simple Lie algebra of rank $r$, dimension $d = \dim_{\C}\g$, and dual Coxeter number $h^\vee$. Since $\g$ is simple, its Killing form $\kappa(X,Y) = \Tr(\ad X \circ \ad Y)$ is non-degenerate and $\Aut(\g)$-invariant, identifying $\g \cong \g^*$ and turning the Lie bracket $[\cdot,\cdot]: \g \otimes \g \to \g$ into a totally antisymmetric trilinear tensor
+\[
+T_{\g}(X,Y,Z) \;=\; \kappa([X,Y],Z) \;\in\; \bigwedge^3 \g^* \;\subset\; (\C^d)^{\otimes 3}.
+\]
+In algebraic complexity theory, the asymptotic tensor rank $\Rtilde_{\C}(T_{\g}) = \lim_{N\to\infty} R_{\C}(T_{\g}^{\otimes N})^{1/N}$ measures the amortized bilinear complexity of evaluating simultaneous Lie brackets in $\g$ \cite{Strassen1988,Strassen1991,BCS1997}. In quantum information and mathematical physics, normalizing $T_{\g}$ in a $\kappa$-orthonormal basis $\{E_a\}_{a=1}^d$ of the compact real form of $\g$ produces the canonical $\Aut(\g)$-invariant \emph{adjoint fermionic tripartite singlet state}
+\[
+|\Psi_{\g}\rangle \;=\; \frac{1}{\sqrt{\sum_{a,b,c} |f_{abc}|^2}} \sum_{a,b,c=1}^d f_{abc}\, |a\rangle \otimes |b\rangle \otimes |c\rangle \;\in\; (\C^d)^{\otimes 3},
+\]
+which encodes the gauge-invariant three-boson vertex of Yang--Mills theory with gauge algebra $\g$. Because $\g$ is an irreducible $\Aut(\g)$-module, Schur's lemma forces every single-party reduced density matrix of $|\Psi_{\g}\rangle$ to be maximally mixed:
+\[
+\rho_A \;=\; \rho_B \;=\; \rho_C \;=\; \frac{1}{d} I_d.
+\]
+Consequently, all three flattening ranks, all Strassen support functionals \cite{Strassen1991}, and all Christandl--Vrana--Zuiddam (CVZ) quantum functionals $F_\theta$ \cite{CVZ2023} evaluate to exactly $d$ on $T_{\g}$. In particular, the asymptotic subrank satisfies $\Qtilde_{\C}(|\Psi_{\g}\rangle) \le d$, and before the advent of Euclidean geometry in the asymptotic spectrum of tensors \cite{OpenAI379}, no lower bound strictly exceeding $d$ was known for any simple Lie algebra $\g$.
+
+\subsection{Status of the Classical vs.\ Exceptional Cases}
+In a companion work \cite{Round16ClassicalLie}, a single Cartan root-line restriction was shown to yield a tight tensor of full asymptotic subrank $d - r + 1$ in every complex simple type, with strict asymptotic-rank separation proved for the tight $\mathfrak{sl}_n$ restriction ($n \ge 5$) via the spectral lower bound $\phi_*(\langle a,b,c\rangle) \ge (abc)^{3/4}$ from \cite{OpenAI379} (while $\sltwo \cong |A_3\rangle$ is separated via $\phi_*(|A_3\rangle) \ge 3\cdot 2^{1/12}$, cf.\ \cite{Zhou2026}).
+
+By contrast, \emph{none} of the five exceptional simple Lie algebras $\g_2$ ($d=14$), $\mathfrak{f}_4$ ($d=52$), $\mathfrak{e}_6$ ($d=78$), $\mathfrak{e}_7$ ($d=133$), or $\mathfrak{e}_8$ ($d=248$) can be resolved by restricting to a classical Lie subalgebra: the maximal classical subalgebras ($\mathfrak{sl}_3$ of dim $8$ in $\g_2$; $\mathfrak{so}_9$ of dim $36$ in $\mathfrak{f}_4$; $\mathfrak{so}_{10}\oplus \C$ of dim $46$ in $\mathfrak{e}_6$; $\mathfrak{so}_{12}\oplus \sltwo$ of dim $69$ in $\mathfrak{e}_7$; $\mathfrak{so}_{16}$ of dim $120$ in $\mathfrak{e}_8$) have dimensions less than half of $\dim\g$, and their own asymptotic ranks fall well short of $\dim\g$.
+
+\subsection{Main Results and Five-Step Reduction Chain}
+Our proof follows a five-step reduction:
+\begin{enumerate}
+\item \textbf{Original problem}: Separate $\Rtilde_{\C}(T_{\g})$ from $\dim\g$ (and prove asymptotic SLOCC irreversibility $\Qtilde_{\C}(|\Psi_{\g}\rangle) \le \dim\g < \Rtilde_{\C}(|\Psi_{\g}\rangle)$) for all five exceptional simple Lie algebras $\g \in \{\g_2, \mathfrak{f}_4, \mathfrak{e}_6, \mathfrak{e}_7, \mathfrak{e}_8\}$.
+\item \textbf{Tensor object}: The $S_3$-invariant trilinear tensor $T_{\g} \in (\C^d)^{\otimes 3}$ equipped with the parabolic $\Z^{r-1}$-grading $\g = \bigoplus_{\mathbf{m} \in M} \g_{\mathbf{m}}$ obtained by deleting a single long simple root $\alpha \in \Delta$.
+\item \textbf{Allowed transformations}: Tight-block decomposition on $\Phi = \{(\mathbf{m}_1,\mathbf{m}_2,\mathbf{m}_3)\in M^3 : \mathbf{m}_1+\mathbf{m}_2+\mathbf{m}_3 = \mathbf{0},\ T_{\mathbf{m}_1,\mathbf{m}_2,\mathbf{m}_3}\ne 0\}$, local linear restriction of every $(0,\mathbf{m},-\mathbf{m})$ doublet block to $\langle 2,2,1\rangle$, and exact identification of every nonzero $(1,2,2)$ block as a rank-$2$ wire $\langle 2,1,1\rangle$.
+\item \textbf{Geometric inequality}: Strassen's tight-block spectral inequality applied to the Euclidean-geometry spectral point $\phi_* \in \Delta(\mathcal{T}_3(\C))$ of \cite{OpenAI379} with $\omega_{\phi_*} = \log_2 \phi_*(\langle 2,2,2\rangle) \ge 9/4$, averaged over $S_3$-orbits so that asymmetric wire exponents $(\alpha_1,\alpha_2,\alpha_3)$ always enter only through $\alpha_1+\alpha_2+\alpha_3 = \omega_{\phi_*} \ge 9/4$.
+\item \textbf{Conclusion}: Closed-form strictly super-flattening bounds $\Rtilde_{\C}(T_{\g}) \ge \phi_*(T_{\g}) > \dim\g$ for all five exceptional simple Lie algebras, resolving all five exceptional types in the Killing--Cartan classification and yielding strict asymptotic SLOCC irreversibility for all five exceptional adjoint singlet states.
+\end{enumerate}
+
+\begin{theorem}[Exceptional Simple Lie Algebras]\label{thm:exceptional}
+Let $\phi_* \in \Delta(\mathcal{T}_3(\C))$ be any Strassen spectral point satisfying $\phi_*(\langle 2,2,2\rangle) \ge 2^{9/4}$ (which exists over every field by \cite{OpenAI379}). Then the Lie-bracket tensors $T_{\g}$ of the five exceptional complex simple Lie algebras satisfy:
+\begin{align*}
+\Rtilde_{\C}(T_{\g_2}) &\;\ge\; \phi_*(T_{\g_2}) \;\ge\; 3\cdot 2^{7/4}\!\left(1 + 2^{5/4}\right)^{1/3} \;=\; 15.1412377789\ldots \;>\; 14 \;=\; \dim\g_2, \\
+\Rtilde_{\C}(T_{\mathfrak{f}_4}) &\;\ge\; \phi_*(T_{\mathfrak{f}_4}) \;\ge\; 2^{9/4} + 18 + 14\cdot 2^{9/8} \;=\; 53.2910449746\ldots \;>\; 52 \;=\; \dim\mathfrak{f}_4, \\
+\Rtilde_{\C}(T_{\mathfrak{e}_6}) &\;\ge\; \phi_*(T_{\mathfrak{e}_6}) \;\ge\; 2^{9/4} + 30 + 20\cdot 2^{9/8} \;=\; 78.3771377666\ldots \;>\; 78 \;=\; \dim\mathfrak{e}_6, \\
+\Rtilde_{\C}(T_{\mathfrak{e}_7}) &\;\ge\; \phi_*(T_{\mathfrak{e}_7}) \;\ge\; 2^{9/4} + 60 + 32\cdot 2^{9/8} \;=\; 134.5493233505\ldots \;>\; 133 \;=\; \dim\mathfrak{e}_7, \\
+\Rtilde_{\C}(T_{\mathfrak{e}_8}) &\;\ge\; \phi_*(T_{\mathfrak{e}_8}) \;\ge\; 2^{9/4} + 126 + 56\cdot 2^{9/8} \;=\; 252.8936945185\ldots \;>\; 248 \;=\; \dim\mathfrak{e}_8.
+\end{align*}
+\end{theorem}
+
+\begin{corollary}[Exceptional Semisimple Direct Sums]\label{cor:killing-cartan}
+For every nonzero complex semisimple Lie algebra $\g = \bigoplus_{i=1}^k \g_i$ whose simple ideals $\g_i$ belong to $\{\g_2, \mathfrak{f}_4, \mathfrak{e}_6, \mathfrak{e}_7, \mathfrak{e}_8\}$ (or more generally, to any family of simple Lie algebras already satisfying $\phi_*(T_{\g_i}) > \dim\g_i$),
+\[
+\Rtilde_{\C}(T_{\g}) \;\ge\; \phi_*(T_{\g}) \;=\; \sum_{i=1}^k \phi_*(T_{\g_i}) \;>\; \sum_{i=1}^k \dim\g_i \;=\; \dim\g.
+\]
+In particular, all five exceptional simple Lie algebras and all their direct sums fail Strassen's asymptotic rank conjecture.
+\end{corollary}
+
+\begin{corollary}[Asymptotic SLOCC Irreversibility of Exceptional Adjoint Singlet States]\label{cor:slocc}
+For every exceptional complex simple Lie algebra $\g \in \{\g_2, \mathfrak{f}_4, \mathfrak{e}_6, \mathfrak{e}_7, \mathfrak{e}_8\}$ of dimension $d = \dim\g$, the adjoint fermionic singlet state $|\Psi_{\g}\rangle \in (\C^d)^{\otimes 3}$ has maximally mixed single-party marginals $\rho_A = \rho_B = \rho_C = d^{-1} I_d$, all flattening ranks and CVZ quantum functionals equal to $d$, and satisfies
+\[
+\Qtilde_{\C}(|\Psi_{\g}\rangle) \;\le\; d \;<\; \phi_*(|\Psi_{\g}\rangle) \;\le\; \Rtilde_{\C}(|\Psi_{\g}\rangle).
+\]
+Hence $|\Psi_{\g}\rangle$ is strictly asymptotically SLOCC-irreversible: the asymptotic GHZ entanglement cost strictly exceeds the asymptotic GHZ distillable entanglement.
+\end{corollary}
+
+\begin{remark}[Finite-Copy vs.\ Asymptotic Claims and Formalization Status]
+Because $\Rtilde_{\C}(T) \le \underline{R}_{\C}(T) \le R_{\C}(T)$ for every tensor $T$, Theorem~\ref{thm:exceptional} immediately implies the corresponding finite-copy border-rank and rank lower bounds $\underline{R}_{\C}(T_{\g}) \ge \lceil \phi_*(T_{\g}) \rceil$ (namely $16, 54, 79, 135, 253$), while the asymptotic SLOCC irreversibility statement in Corollary~\ref{cor:slocc} is genuinely asymptotic (it holds in the many-copy limit $N \to \infty$ and cannot be deduced from finite-copy rank alone). All bounds depend only on $\phi_*(\langle 2,2,2\rangle) \ge 2^{9/4}$ from \cite{OpenAI379} and do not require $\phi_*(|A_3\rangle) \ge 3\cdot 2^{1/12}$. This paper is unformalized in Lean~4; every root-system count, hypergraph degree, orbit-balancing identity, and 60-digit numerical inequality is independently verified by the accompanying Python script \texttt{verify\_round18.py}.
+\end{remark}
+
+\section{Preliminaries: Asymptotic Spectrum and Tight-Block Inequality}
+
+Let $\mathcal{T}_3(\C)$ denote the semiring of isomorphism classes of finite-dimensional complex $3$-tensors under direct sum $\oplus$ and Kronecker product $\otimes$, preordered by restriction ($\le$): $S \le T$ if $S = (A \otimes B \otimes C) T$ for linear maps $A,B,C$. The \emph{asymptotic spectrum} $\Delta(\mathcal{T}_3(\C))$ \cite{Strassen1988} consists of all maps $\phi: \mathcal{T}_3(\C) \to \R_{\ge 0}$ that are additive under $\oplus$, multiplicative under $\otimes$, monotone under $\le$, and normalized by $\phi(\langle r \rangle) = r$, where $\langle r \rangle = \sum_{i=1}^r e_i \otimes e_i \otimes e_i$ is the rank-$r$ unit (GHZ) tensor. Every $\phi \in \Delta(\mathcal{T}_3(\C))$ satisfies $\Qtilde_{\C}(T) \le \phi(T) \le \Rtilde_{\C}(T)$ for all $T$.
+
+Let $\langle a,b,c \rangle \in \C^{ab} \otimes \C^{bc} \otimes \C^{ca}$ denote the matrix multiplication tensor of format $a \times b$ by $b \times c$. For any spectral point $\phi \in \Delta(\mathcal{T}_3(\C))$, define the three binary wire exponents
+\[
+\gamma_1 = \log_2 \phi(\langle 2,1,1\rangle),\qquad
+\gamma_2 = \log_2 \phi(\langle 1,2,1\rangle),\qquad
+\gamma_3 = \log_2 \phi(\langle 1,1,2\rangle).
+\]
+By multiplicativity on $\langle a,b,c\rangle = \langle a,1,1\rangle \otimes \langle 1,b,1\rangle \otimes \langle 1,1,c\rangle$, we have $\phi(\langle a,b,c\rangle) = a^{\gamma_1} b^{\gamma_2} c^{\gamma_3}$ and $\gamma_1 + \gamma_2 + \gamma_3 = \log_2 \phi(\langle 2,2,2\rangle) =: \omega_\phi$. By \cite{OpenAI379}, there exists a spectral point $\phi_* \in \Delta(\mathcal{T}_3(\C))$ satisfying $\omega_{\phi_*} \ge 9/4$.
+
+\begin{lemma}[$S_3$-Averaged Tight-Block Spectral Inequality \cite{Strassen1991,CVZ2023}]\label{lem:tight}
+Let $T = \sum_{(\mathbf{m}_1,\mathbf{m}_2,\mathbf{m}_3) \in \Phi} T_{\mathbf{m}_1,\mathbf{m}_2,\mathbf{m}_3} \in \bigl(\bigoplus_{\mathbf{m}\in M} U_{\mathbf{m}}\bigr)^{\otimes 3}$ be a $3$-tensor with finite grade set $M \subset \Z^s$ whose block support satisfies $\mathbf{m}_1 + \mathbf{m}_2 + \mathbf{m}_3 = \mathbf{0}$ for all $(\mathbf{m}_1,\mathbf{m}_2,\mathbf{m}_3) \in \Phi$. Assume $T$ is $S_3$-invariant up to local invertible maps (in particular, totally antisymmetric). Let $\mathcal{O}$ be the set of unordered $S_3$-orbits of $\Phi$, and let $\{w_o\}_{o\in\mathcal{O}}$ be a probability distribution on $\mathcal{O}$ ($\sum_{o\in\mathcal{O}} w_o = 1$, $w_o \ge 0$). For each orbit $o = \{\mathbf{m}_1,\mathbf{m}_2,\mathbf{m}_3\}$, denote by
+\[
+\bar{\phi}_*(o) \;:=\; \left(\prod_{\pi \in S_3} \phi_*\!\left(T_{\mathbf{m}_{\pi(1)}, \mathbf{m}_{\pi(2)}, \mathbf{m}_{\pi(3)}}\right)\right)^{1/6}
+\]
+its $S_3$-geometric mean spectral value. Let $P_1(\mathbf{m}) = \frac{1}{3} \sum_{o \in \mathcal{O}} \mathrm{mult}(\mathbf{m}, o)\, w_o$ be the induced single-leg marginal on $M$, where $\mathrm{mult}(\mathbf{m},o) \in \{0,1,2,3\}$ is the multiplicity of $\mathbf{m}$ in the multiset $o$. Then
+\[
+\phi_*(T) \;\ge\; \exp\!\left(H(P_1)\right) \prod_{o \in \mathcal{O}} \bar{\phi}_*(o)^{w_o},
+\qquad H(P_1) = -\sum_{\mathbf{m} \in M} P_1(\mathbf{m}) \ln P_1(\mathbf{m}).
+\]
+\end{lemma}
+
+\begin{proof}
+Choose an integer $B > 2 \max_{\mathbf{m}\in M} \|\mathbf{m}\|_\infty$ and define $\lambda: \Z^s \to \Z$ by $\lambda(m_1,\dots,m_s) = \sum_{t=1}^s m_t B^{t-1}$. Then $\lambda$ is injective on $M$ and $\lambda(\mathbf{m}_1)+\lambda(\mathbf{m}_2)+\lambda(\mathbf{m}_3) = 0$ on $\Phi$, so $\Phi$ is tight in the sense of Strassen \cite[Section~3]{Strassen1991}. Define the $S_3$-symmetric probability distribution $P$ on $\Phi$ by assigning equal weight $w_o / |o|$ to each distinct ordered triple in the orbit $o$ (where $|o| \in \{1,3,6\}$). By $S_3$-symmetry of $P$, all three marginals coincide with $P_1(\mathbf{m}) = \frac{1}{3}\sum_{o\in\mathcal{O}} \mathrm{mult}(\mathbf{m},o) w_o$, and the product over ordered triples in $o$ equals $\bar{\phi}_*(o)^{w_o}$ (even when $|o|=3$, each of the three distinct permutations places the unique element of multiplicity $1$ in each of the three tensor slots once, so the geometric mean over the $3$ distinct ordered triples equals the geometric mean over all $6$ elements of $S_3$). Applying Strassen's tight-block lower bound \cite[Theorem~3.6]{Strassen1991} (cf.\ \cite[Lemma~4.8]{CVZ2023}) to $P$ yields the claim.
+\end{proof}
+
+\section{Long-Root Parabolic $\Z^{r-1}$-Grading of Simple Lie Algebras}
+
+Let $\g$ be a complex simple Lie algebra of rank $r$, dimension $d$, root system $\Phi_{\g}$, simple roots $\Delta = \{\alpha_1,\dots,\alpha_r\}$, and dual Coxeter number $h^\vee$. Fix a \emph{long} simple root $\alpha = \alpha_{i_0} \in \Delta$, and let $J = \{1,\dots,r\} \setminus \{i_0\}$ ($|J| = r-1$). Every root $\beta = \sum_{i=1}^r c_i(\beta)\alpha_i \in \Phi_{\g}$ projects to a grade $\mathbf{m}(\beta) = (c_j(\beta))_{j\in J} \in \Z^{r-1}$. Setting
+\[
+\g_{\mathbf{0}} \;=\; \h \oplus \g_{\alpha} \oplus \g_{-\alpha},
+\qquad
+\g_{\mathbf{m}} \;=\; \bigoplus_{\substack{\beta \in \Phi_{\g} \\ \mathbf{m}(\beta) = \mathbf{m}}} \g_{\beta} \quad (\mathbf{m} \ne \mathbf{0}),
+\]
+gives a $\Z^{r-1}$-grading $\g = \bigoplus_{\mathbf{m} \in M} \g_{\mathbf{m}}$. Since $\kappa(\g_{\mathbf{m}}, \g_{\mathbf{m}'}) = 0$ unless $\mathbf{m}+\mathbf{m}' = \mathbf{0}$ and $[\g_{\mathbf{m}_1}, \g_{\mathbf{m}_2}] \subseteq \g_{\mathbf{m}_1+\mathbf{m}_2}$, the Killing--Cartan tensor $T_{\g}$ is supported on $\{(\mathbf{m}_1,\mathbf{m}_2,\mathbf{m}_3)\in M^3 : \mathbf{m}_1+\mathbf{m}_2+\mathbf{m}_3 = \mathbf{0}\}$.
+
+\begin{proposition}[Universal Structure of the Long-Root Grading]\label{prop:long-root}
+Let $\alpha \in \Delta$ be any long simple root of a complex simple Lie algebra $\g$, and let $\sltwo(\alpha) = \g_\alpha \oplus \C h_\alpha \oplus \g_{-\alpha} \subset \g_{\mathbf{0}}$. Then:
+\begin{enumerate}
+\item \textbf{Only singlets and doublets}: Every nonzero graded piece $\g_{\mathbf{m}}$ ($\mathbf{m} \ne \mathbf{0}$) is an irreducible $\sltwo(\alpha)$-module of dimension either $1$ (\emph{singlet}, corresponding to a root $\gamma \perp \alpha$) or $2$ (\emph{doublet}, corresponding to a length-$2$ $\alpha$-string $\{\beta, \beta+\alpha\}$). No grade of dimension $\ge 3$ occurs.
+\item \textbf{Exact counts}: The number of doublet grades is $N_2 = 2(h^\vee - 2)$ and the number of singlet grades is $N_1 = d - r - 4h^\vee + 6$.
+\item \textbf{$(0,2,2)$ doublet blocks}: For every doublet grade $\mathbf{m}$, the block $T_{\mathbf{0}, \mathbf{m}, -\mathbf{m}}$ restricts to $\langle 2,2,1\rangle$ (up to permutation of legs), so its $S_3$-averaged spectral value satisfies
+\[
+\bar{\phi}_*(\{\mathbf{0},\mathbf{m},-\mathbf{m}\}) \;\ge\; (2\cdot 2\cdot 1)^{\omega_{\phi_*}/3} \;=\; 2^{2\omega_{\phi_*}/3} \;\ge\; 2^{3/2}.
+\]
+\item \textbf{$(1,2,2)$ wire blocks}: Every nonzero block $T_{\mathbf{m}_1,\mathbf{m}_2,\mathbf{m}_3}$ with $(\dim\g_{\mathbf{m}_1}, \dim\g_{\mathbf{m}_2}, \dim\g_{\mathbf{m}_3}) = (1,2,2)$ is isomorphic to a rank-$2$ wire $\langle 1,2,1\rangle$ (up to permutation of legs), so
+\[
+\bar{\phi}_*(\{\mathbf{m}_1,\mathbf{m}_2,\mathbf{m}_3\}) \;\ge\; 2^{\omega_{\phi_*}/3} \;\ge\; 2^{3/4}.
+\]
+\item \textbf{$(1,1,1)$ scalar blocks and absence of $(2,2,2)$ blocks}: Every nonzero $(1,1,1)$ block has $\bar{\phi}_* = 1$, and there are \emph{zero} nonzero $(2,2,2)$ blocks.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Since $\alpha$ is a long root in a reduced root system, for every root $\beta \ne \pm\alpha$ the Cartan integer $\langle \beta, \alpha^\vee \rangle = 2(\beta,\alpha)/(\alpha,\alpha)$ lies in $\{-1, 0, 1\}$. Hence every $\alpha$-string of roots other than $\{-\alpha, 0, \alpha\}$ has length either $1$ (when $\beta \perp \alpha$) or $2$ (when $\langle \beta, \alpha^\vee \rangle = -1$, giving $\{\beta, \beta+\alpha\}$). Because all roots in $\g_{\mathbf{m}}$ share the same coefficients on $\Delta \setminus \{\alpha\}$, $\g_{\mathbf{m}}$ is a single $\alpha$-string, hence an irreducible $\sltwo(\alpha)$-module of dimension $1$ or $2$.
+
+(2) Under the Weyl group $W(\g)$, all long roots are conjugate; in particular $\alpha$ is conjugate to the highest root $\theta$. In the contact/Heisenberg $5$-grading $\g = \g_{-2}^{(\theta)} \oplus \g_{-1}^{(\theta)} \oplus \g_0^{(\theta)} \oplus \g_1^{(\theta)} \oplus \g_2^{(\theta)}$ defined by $\theta^\vee$, it is a classical identity (see e.g.\ \cite{BourbakiLie46}) that $\dim \g_1^{(\theta)} = 2(h^\vee - 2)$. The roots in $\g_1^{(\theta)}$ are precisely the roots $\beta$ with $\langle \beta, \theta^\vee \rangle = 1$, while $\g_{-1}^{(\theta)}$ consists of roots with $\langle \beta, \theta^\vee \rangle = -1$. Each doublet $\alpha$-string $\{\beta, \beta+\alpha\}$ contains exactly one root with $\langle \cdot, \alpha^\vee\rangle = -1$ and one with $+1$, so the total number of doublet grades is $N_2 = \dim \g_1^{(\theta)} = 2(h^\vee - 2)$ (half with $\mathbf{m} > 0$, half with $\mathbf{m} < 0$). Since $|\Phi_{\g}| = d - r = 2 + N_1 + 2N_2$, we obtain $N_1 = d - r - 2 - 4(h^\vee - 2) = d - r - 4h^\vee + 6$.
+
+(3) Let $\mathbf{m}$ be a doublet grade with roots $\{\beta, \beta+\alpha\}$. Because $\mathbf{m} \ne \mathbf{0}$, $\beta$ is not a scalar multiple of $\alpha$, so $\beta|_{\ker\alpha} \ne 0$. Choose $h_{\mathbf{m}} \in \ker(\alpha) \subset \h$ with $\beta(h_{\mathbf{m}}) = 1$; then $(\beta+\alpha)(h_{\mathbf{m}}) = 1$ as well. Hence $\gltwo(\alpha, \mathbf{m}) := \sltwo(\alpha) \oplus \C h_{\mathbf{m}} \subset \g_{\mathbf{0}}$ acts on $\g_{\mathbf{m}} \cong \C^2$ as the standard $2\times 2$ matrix-vector representation $\gltwo(\C) \otimes \C^2 \to \C^2$. Paired with $\g_{-\mathbf{m}} \cong (\g_{\mathbf{m}})^*$ via the non-degenerate Killing form $\kappa$, the restriction of $T_{\mathbf{0}, \mathbf{m}, -\mathbf{m}}$ to $\gltwo(\alpha, \mathbf{m}) \otimes \g_{\mathbf{m}} \otimes \g_{-\mathbf{m}}$ is isomorphic to $\langle 2,2,1\rangle$. Averaging over $S_3$ gives $\bar{\phi}_* \ge (2^{\gamma_1} 2^{\gamma_2} 1^{\gamma_3} \cdot \text{perms})^{1/6} = 2^{2(\gamma_1+\gamma_2+\gamma_3)/3} = 2^{2\omega_{\phi_*}/3} \ge 2^{3/2}$.
+
+(4) Let $(\mathbf{m}_1, \mathbf{m}_2, \mathbf{m}_3)$ be a nonzero $(1,2,2)$ block with $\dim\g_{\mathbf{m}_1} = 1$ (root $\gamma \perp \alpha$) and $\dim\g_{\mathbf{m}_2} = \dim\g_{\mathbf{m}_3} = 2$. Since $\gamma \perp \alpha$, $\g_\gamma$ commutes with $\sltwo(\alpha)$. If $\mathbf{m}_2 \ne \mathbf{m}_3$, then $\ad(e_\gamma): \g_{\mathbf{m}_2} \to \g_{-\mathbf{m}_3}$ is a nonzero $\sltwo(\alpha)$-module homomorphism between irreducible $2$-dimensional $\sltwo(\alpha)$-modules, hence an isomorphism by Schur's lemma, giving an exact rank-$2$ wire $\langle 1,2,1\rangle$. If $\mathbf{m}_2 = \mathbf{m}_3$ (so $\mathbf{m}_1 = -2\mathbf{m}_2$), then $[\cdot,\cdot]: \g_{\mathbf{m}_2} \times \g_{\mathbf{m}_2} \to \g_{-\mathbf{m}_1} \cong \C$ is a nonzero $\sltwo(\alpha)$-invariant alternating bilinear form on $\C^2$, which is unique up to scalar and non-degenerate, again giving an exact rank-$2$ wire $\langle 1,2,1\rangle$. Averaging over $S_3$ yields $\bar{\phi}_* \ge 2^{(\gamma_1+\gamma_2+\gamma_3)/3} = 2^{\omega_{\phi_*}/3} \ge 2^{3/4}$.
+
+(5) Any nonzero $1\times 1\times 1$ tensor is $\langle 1 \rangle$ with $\phi_*(\langle 1 \rangle) = 1$. Finally, if $(\mathbf{m}_1,\mathbf{m}_2,\mathbf{m}_3)$ were a $(2,2,2)$ block, then $T_{\mathbf{m}_1,\mathbf{m}_2,\mathbf{m}_3}$ would be an $\sltwo(\alpha)$-invariant trilinear form on $(\C^2)^{\otimes 3}$. Since $\C^2 \otimes \C^2 \cong \mathbf{1} \oplus \mathbf{3}$ contains no $\C^2$ summand, $\operatorname{Hom}_{\sltwo}((\C^2)^{\otimes 3}, \C) = 0$, so every $(2,2,2)$ block vanishes identically.
+\end{proof}
+
+\section{The Closed-Form Gibbs Lower Bound and Proof of Theorem~\ref{thm:exceptional}}
+
+\subsection{General Gibbs Optimization Formula}
+Suppose we place total probability $b \ge 0$ on $(0,2,2)$ orbits ($\bar{\phi}_* \ge 2^{3/2}$), $c \ge 0$ on $(1,1,1)$ orbits ($\bar{\phi}_* = 1$), and $e \ge 0$ on $(1,2,2)$ orbits ($\bar{\phi}_* \ge 2^{3/4}$), with $b + c + e = 1$ (and zero weight on $(0,0,0)$ and $(0,1,1)$). Assume further that the induced single-leg marginal $P_1$ is \emph{uniform} on all $N_1$ singlets and \emph{uniform} on all $N_2$ doublets:
+\[
+P_1(\mathbf{0}) = p_0 := \frac{b}{3}, \qquad
+P_1(\mathbf{m}) = \frac{p_1}{N_1} \text{ (singlet)}, \qquad
+P_1(\mathbf{m}) = \frac{p_2}{N_2} \text{ (doublet)},
+\]
+where $p_1 := c + \frac{e}{3}$ and $p_2 := \frac{2}{3}(b+e)$ satisfy $p_0 + p_1 + p_2 = 1$.
+
+\begin{lemma}[Linearity of the Spectral Exponent and Gibbs Optimum]\label{lem:gibbs}
+Under the uniform-marginal assumption above,
+\begin{equation}\label{eq:gibbs-obj}
+\exp(H(P_1)) \cdot 2^{\frac{3}{2}b + \frac{3}{4}e}
+\;=\; \left(\frac{2^{9/4}}{p_0}\right)^{p_0} \left(\frac{N_1}{p_1}\right)^{p_1} \left(\frac{2^{9/8} N_2}{p_2}\right)^{p_2}.
+\end{equation}
+In particular, if the Gibbs-optimal marginals
+\[
+p_0^* = \frac{2^{9/4}}{Z},\qquad p_1^* = \frac{N_1}{Z},\qquad p_2^* = \frac{2^{9/8} N_2}{Z},
+\qquad Z \;:=\; 2^{9/4} + N_1 + 2^{9/8} N_2
+\]
+satisfy the feasibility conditions $b^* = 3p_0^* \ge 0$, $e^* = \frac{3}{2}p_2^* - 3p_0^* \ge 0$, and $c^* = p_1^* - \frac{1}{2}p_2^* + p_0^* \ge 0$, and are realized by a valid nonnegative orbit distribution $\{w_o\}$ with uniform singlet and doublet marginals, then
+\[
+\phi_*(T_{\g}) \;\ge\; Z \;=\; 2^{9/4} + N_1 + 2^{9/8} N_2 \;=\; \dim\g + (2^{9/4} - 2) - r + 2(2^{9/8} - 2)(h^\vee - 2).
+\]
+\end{lemma}
+
+\begin{proof}
+Solving $p_0 = b/3$, $p_1 = c + e/3$, $p_2 = 2(b+e)/3$ for $(b,c,e)$ gives
+\[
+b = 3p_0, \qquad e = \frac{3}{2}p_2 - 3p_0, \qquad c = p_1 - \frac{1}{2}p_2 + p_0.
+\]
+Hence the exponent of $2$ simplifies linearly in $(p_0, p_1, p_2)$:
+\[
+\frac{3}{2} b + \frac{3}{4} e \;=\; \frac{9}{2} p_0 + \frac{9}{8} p_2 - \frac{9}{4} p_0 \;=\; \frac{9}{4} p_0 + \frac{9}{8} p_2.
+\]
+Meanwhile, $H(P_1) = -p_0 \ln p_0 - p_1 \ln(p_1/N_1) - p_2 \ln(p_2/N_2)$, which yields \eqref{eq:gibbs-obj}. Substituting $(p_0^*, p_1^*, p_2^*)$ into \eqref{eq:gibbs-obj} gives $Z^{p_0^* + p_1^* + p_2^*} = Z$. Finally, substituting $N_1 + 2N_2 = \dim\g - r - 2$ and $N_2 = 2(h^\vee - 2)$ from Proposition~\ref{prop:long-root}(2) yields the closed-form excess over $\dim\g$.
+\end{proof}
+
+\subsection{Case 1: The Simply-Laced Exceptional Algebras $\mathfrak{e}_6, \mathfrak{e}_7, \mathfrak{e}_8$}
+Let $\g \in \{\mathfrak{e}_6, \mathfrak{e}_7, \mathfrak{e}_8\}$. The orthogonal complement $\Phi_{\g} \cap \alpha^\perp$ is an irreducible simply-laced root system (of type $A_5$, $D_6$, $E_7$, respectively), and the Weyl group $W(\Phi_{\g} \cap \alpha^\perp)$ acts transitively on the $N_1$ singlets and transitively on the $N_2$ doublets (the latter forming the two halves of the irreducible minuscule/symplectic Heisenberg representation $\g_1^{(\alpha)} \oplus \g_{-1}^{(\alpha)}$). Consequently, the hypergraph of nonzero $(1,1,1)$ and $(1,2,2)$ orbits is \emph{strictly regular} on singlets and on doublets:
+\begin{itemize}
+\item $\mathfrak{e}_6$ ($r=6, d=78, h^\vee=12, N_1=30, N_2=20$): $40$ orbits of type $(1,1,1)$ (each singlet has degree $4$) and $90$ orbits of type $(1,2,2)$ (each singlet has degree $3$, each doublet has degree $9$).
+\item $\mathfrak{e}_7$ ($r=7, d=133, h^\vee=18, N_1=60, N_2=32$): $160$ orbits of type $(1,1,1)$ (each singlet has degree $8$) and $240$ orbits of type $(1,2,2)$ (each singlet has degree $4$, each doublet has degree $15$).
+\item $\mathfrak{e}_8$ ($r=8, d=248, h^\vee=30, N_1=126, N_2=56$): $672$ orbits of type $(1,1,1)$ (each singlet has degree $16$) and $756$ orbits of type $(1,2,2)$ (each singlet has degree $6$, each doublet has degree $27$).
+\end{itemize}
+By Chevalley's theorem \cite{BourbakiLie46}, $[e_\beta, e_\gamma] = N_{\beta,\gamma} e_{\beta+\gamma} \ne 0$ whenever $\beta+\gamma \in \Phi_{\g}$, so every triple in these counts is genuinely nonzero.
+
+Distributing $b^*$ uniformly over the $N_2/2$ orbits of type $(0,2,2)$, $c^*$ uniformly over all $(1,1,1)$ orbits, and $e^*$ uniformly over all $(1,2,2)$ orbits produces \emph{exact} uniform marginals $p_1^*/N_1$ on singlets and $p_2^*/N_2$ on doublets. Let us check strict positivity of $(b^*, c^*, e^*)$:
+\begin{itemize}
+\item $\mathfrak{e}_6$: $Z = 78.37713776\ldots$, $b^* \approx 0.182075 > 0$, $c^* \approx 0.165184 > 0$, $e^* \approx 0.652741 > 0$.
+\item $\mathfrak{e}_7$: $Z = 134.54932335\ldots$, $b^* \approx 0.106061 > 0$, $c^* \approx 0.221930 > 0$, $e^* \approx 0.672008 > 0$.
+\item $\mathfrak{e}_8$: $Z = 252.89369451\ldots$, $b^* \approx 0.056429 > 0$, $c^* \approx 0.275564 > 0$, $e^* \approx 0.668007 > 0$.
+\end{itemize}
+Thus Lemma~\ref{lem:gibbs} immediately proves the $\mathfrak{e}_6, \mathfrak{e}_7, \mathfrak{e}_8$ inequalities of Theorem~\ref{thm:exceptional}.
+
+\subsection{Case 2: Exact Orbit-Balancing for $\mathfrak{f}_4$}
+For $\mathfrak{f}_4$ ($r=4, d=52, h^\vee=9, N_1=18, N_2=14$), fix a long simple root $\alpha = \alpha_1$. The orthogonal root system $\Phi_{\mathfrak{f}_4} \cap \alpha_1^\perp$ has type $C_3$ ($18$ roots: $6$ long singlets and $12$ short singlets). Direct enumeration (verified in \texttt{verify\_round18.py}) gives:
+\begin{itemize}
+\item $54$ nonzero orbits of type $(1,2,2)$: every one of the $18$ singlets has degree $3$ (already uniform!), while the $14$ doublets partition into $6$ \emph{high-degree} doublets (degree $10$, forming $3$ conjugate pairs) and $8$ \emph{low-degree} doublets (degree $6$, forming $4$ conjugate pairs).
+\item $20$ nonzero orbits of type $(1,1,1)$: these partition into $12$ orbits of type $(\text{short},\text{short},\text{long})$ and $8$ orbits of type $(\text{short},\text{short},\text{short})$.
+\end{itemize}
+Set $Z = 2^{9/4} + 18 + 14\cdot 2^{9/8} = 53.2910449746\ldots > 52$, with Gibbs-optimal totals
+\[
+b^* = \frac{3\cdot 2^{9/4}}{Z} \approx 0.267783, \qquad
+c^* = \frac{18 - 7\cdot 2^{9/8} + 2^{9/4}}{Z} \approx 0.140544, \qquad
+e^* = \frac{21\cdot 2^{9/8} - 3\cdot 2^{9/4}}{Z} \approx 0.591672.
+\]
+We realize the \emph{exact} uniform marginals $(p_0^*, p_1^*/18, p_2^*/14)$ as follows:
+\begin{enumerate}
+\item \textbf{Singlets}: Assign weight $c^*/12$ to each of the $12$ $(\text{short},\text{short},\text{long})$ orbits of type $(1,1,1)$, and weight $0$ to the $8$ $(\text{short},\text{short},\text{short})$ orbits. In the $12$ $(\text{short},\text{short},\text{long})$ orbits, each of the $6$ long singlets appears $2$ times and each of the $12$ short singlets appears $2$ times, so every singlet receives marginal $(c^*/12)(2/3) = c^*/18$ from $(1,1,1)$ and $(e^*/54)(3/3) = e^*/54$ from $(1,2,2)$, totaling $(c^* + e^*/3)/18 = p_1^*/18$.
+\item \textbf{Doublets}: Assign uniform weight $e^*/54$ to all $54$ $(1,2,2)$ orbits, weight $b_{\mathrm{high}}/3$ to each of the $3$ high-degree $(0,2,2)$ pairs, and weight $b_{\mathrm{low}}/4$ to each of the $4$ low-degree $(0,2,2)$ pairs, where
+\[
+b_{\mathrm{high}} \;=\; \frac{3}{7} b^* - \frac{8}{63} e^* \;\approx\; 0.0396315 \;>\; 0, \qquad
+b_{\mathrm{low}} \;=\; \frac{4}{7} b^* + \frac{8}{63} e^* \;\approx\; 0.228152 \;>\; 0.
+\]
+Then $b_{\mathrm{high}} + b_{\mathrm{low}} = b^*$, each high-degree doublet receives marginal $\frac{b_{\mathrm{high}}}{9} + \frac{10 e^*}{162} = \frac{b^*+e^*}{21} = \frac{p_2^*}{14}$, and each low-degree doublet receives $\frac{b_{\mathrm{low}}}{12} + \frac{6 e^*}{162} = \frac{b^*+e^*}{21} = \frac{p_2^*}{14}$.
+\end{enumerate}
+Since all orbit weights are strictly positive, Lemma~\ref{lem:gibbs} yields $\phi_*(T_{\mathfrak{f}_4}) \ge Z = 53.2910449746\ldots > 52$.
+
+\subsection{Case 3: Exact Closed-Form Solution for $\g_2$}
+For $\g_2$ ($r=2, d=14, h^\vee=4, N_1=2, N_2=4$), deleting the long simple root $\alpha_2$ yields a $1$-dimensional $\Z$-grading $\g_2 = \bigoplus_{m=-3}^{3} \g_m$ with dimensions $(2,1,2,4,2,1,2)$:
+\begin{itemize}
+\item Grade $0$: $\h \oplus \g_{\pm\alpha_2}$ (dim $4$).
+\item Singlets ($N_1 = 2$): grades $\pm 2$ (roots $\pm(2\alpha_1 + \alpha_2)$).
+\item Doublets ($N_2 = 4$): inner doublets $\pm 1$ ($\{\alpha_1, \alpha_1+\alpha_2\}$ and negatives) and outer doublets $\pm 3$ ($\{3\alpha_1+\alpha_2, 3\alpha_1+2\alpha_2\}$ and negatives).
+\end{itemize}
+There are no $(1,1,1)$ orbits ($c = 0$), two $(0,2,2)$ orbits $\{0,1,-1\}$ and $\{0,3,-3\}$, and four nonzero $(1,2,2)$ orbits: $\{-2,1,1\}$, $\{-1,-1,2\}$, $\{-3,1,2\}$, $\{-2,-1,3\}$. Note that $\{-2,1,1\}$ and $\{-1,-1,2\}$ have multiplicity $2$ on $\pm 1$ (which are non-degenerate symplectic rank-$2$ wires by Proposition~\ref{prop:long-root}(4)).
+
+For any $b \in (\frac{1}{3}, 1)$ and $e = 1 - b$, put weight $e/4$ on each of the four $(1,2,2)$ orbits, weight $b_{\mathrm{in}} = \frac{b}{2} - \frac{e}{4} = \frac{3b-1}{4} > 0$ on $\{0,1,-1\}$, and weight $b_{\mathrm{out}} = \frac{b}{2} + \frac{e}{4} = \frac{b+1}{4} > 0$ on $\{0,3,-3\}$. The induced marginals are:
+\[
+P_1(0) = \frac{b}{3}, \qquad
+P_1(\pm 2) = \frac{e}{6} = \frac{1-b}{6}, \qquad
+P_1(\pm 1) = \frac{b_{\mathrm{in}}}{3} + \frac{e}{4} = \frac{1}{6}, \qquad
+P_1(\pm 3) = \frac{b_{\mathrm{out}}}{3} + \frac{e}{12} = \frac{1}{6}.
+\]
+Thus $p_0 = b/3$, $p_1 = (1-b)/3$, $p_2 = 2/3$, and Lemma~\ref{lem:tight} gives
+\[
+\phi_*(T_{\g_2}) \;\ge\; \left(\frac{3}{b}\right)^{b/3} \left(\frac{6}{1-b}\right)^{(1-b)/3} 6^{2/3} \cdot 2^{\frac{3}{4} + \frac{3}{4}b}
+\;=\; 3\cdot 2^{7/4} \left[\left(\frac{2^{5/4}}{b}\right)^{b} \left(\frac{1}{1-b}\right)^{1-b}\right]^{1/3}.
+\]
+Maximizing over $b \in (\frac{1}{3}, 1)$ via Gibbs' inequality gives the unique optimum
+\[
+b^* = \frac{2^{5/4}}{1 + 2^{5/4}} \approx 0.704003 \in \left(\frac{1}{3}, 1\right),
+\]
+for which $b_{\mathrm{in}} \approx 0.278002 > 0$, $b_{\mathrm{out}} \approx 0.426001 > 0$, and
+\[
+\phi_*(T_{\g_2}) \;\ge\; 3\cdot 2^{7/4}\!\left(1 + 2^{5/4}\right)^{1/3} \;=\; 15.1412377789\ldots \;>\; 14.
+\]
+This completes the proof of Theorem~\ref{thm:exceptional}.
+
+\subsection{Proof of Corollaries~\ref{cor:killing-cartan} and \ref{cor:slocc}}
+For Corollary~\ref{cor:killing-cartan}, every nonzero complex semisimple Lie algebra decomposes as a direct sum of simple ideals $\g = \bigoplus_{i=1}^k \g_i$, so its Killing--Cartan tensor decomposes as a direct sum $T_{\g} = \bigoplus_{i=1}^k T_{\g_i}$. By additivity of $\phi_*$ under $\oplus$, $\phi_*(T_{\g}) = \sum_{i=1}^k \phi_*(T_{\g_i})$. By Theorem~\ref{thm:exceptional}, $\phi_*(T_{\g_i}) > \dim\g_i$ for every exceptional simple summand $\g_i$, whence $\Rtilde_{\C}(T_{\g}) \ge \phi_*(T_{\g}) > \dim\g$.
+
+For Corollary~\ref{cor:slocc}, let $\g$ be a complex simple Lie algebra with compact real form $\g_{\R}$ and compact adjoint group $K = \Aut(\g_{\R})^\circ$. The state $|\Psi_{\g}\rangle$ is $K$-invariant (in a Killing-orthonormal basis of $\g_{\R}$), so its single-party reduced density matrix $\rho_A = \Tr_{BC}(|\Psi_{\g}\rangle\langle\Psi_{\g}|)$ commutes with the irreducible adjoint representation of $K$ on $\g \cong \C^d$. By Schur's lemma, $\rho_A = d^{-1} I_d$ (and identically $\rho_B = \rho_C = d^{-1} I_d$). Hence every bipartite flattening rank and every CVZ quantum functional $F_\theta(|\Psi_{\g}\rangle)$ equals $d$, giving $\Qtilde_{\C}(|\Psi_{\g}\rangle) \le d$. By Theorem~\ref{thm:exceptional}, $\Rtilde_{\C}(|\Psi_{\g}\rangle) \ge \phi_*(|\Psi_{\g}\rangle) > d \ge \Qtilde_{\C}(|\Psi_{\g}\rangle)$, proving strict asymptotic SLOCC irreversibility.
+
+\section{Summary Table and Independent Verification}
+
+Table~\ref{tab:summary} summarizes the exact invariants and lower bounds for all five exceptional simple Lie algebras. The companion script \texttt{verify\_round18.py} independently constructs all five root systems from scratch, verifies Proposition~\ref{prop:long-root}, enumerates all $(1,1,1)$ and $(1,2,2)$ orbits, checks every exact orbit-balancing identity and bound to $60$-digit precision in \texttt{mpmath}, and explicitly builds the $14\times 14\times 14$ structure tensor of $\g_2 = \operatorname{Der}(\mathbb{O})$ from the Fano $3$-form to confirm $\|\rho_A - \frac{1}{14}I_{14}\|_\infty = 2.78 \times 10^{-17}$.
+
+\begin{table}[h]
+\centering
+\caption{Exact invariants and unconditional asymptotic rank lower bounds for all five exceptional simple Lie algebras via the single-long-root parabolic $\Z^{r-1}$-grading.}
+\label{tab:summary}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+$\g$ & $r$ & $h^\vee$ & $\dim\g$ & $N_1$ & $N_2$ & $\phi_*(T_{\g})$ lower bound & Margin $+\Delta$ \\
+\midrule
+$\g_2$ & $2$ & $4$ & $14$ & $2$ & $4$ & $15.1412377789\ldots$ & $+1.141238$ \\
+$\mathfrak{f}_4$ & $4$ & $9$ & $52$ & $18$ & $14$ & $53.2910449746\ldots$ & $+1.291045$ \\
+$\mathfrak{e}_6$ & $6$ & $12$ & $78$ & $30$ & $20$ & $78.3771377666\ldots$ & $+0.377138$ \\
+$\mathfrak{e}_7$ & $7$ & $18$ & $133$ & $60$ & $32$ & $134.5493233505\ldots$ & $+1.549323$ \\
+$\mathfrak{e}_8$ & $8$ & $30$ & $248$ & $126$ & $56$ & $252.8936945185\ldots$ & $+4.893695$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{9}
+
+\bibitem{BourbakiLie46}
+N.~Bourbaki, \emph{Lie Groups and Lie Algebras, Chapters 4--6}, Springer, 2002.
+
+\bibitem{BCS1997}
+P.~B\"urgisser, M.~Clausen, and M.~A.~Shokrollahi, \emph{Algebraic Complexity Theory}, Grundlehren der mathematischen Wissenschaften \textbf{315}, Springer, 1997.
+
+\bibitem{CVZ2023}
+M.~Christandl, P.~Vrana, and J.~Zuiddam, \emph{Universal points in the asymptotic spectrum of tensors}, J.\ Amer.\ Math.\ Soc.\ \textbf{36} (2023), 31--79.
+
+\bibitem{OpenAI379}
+OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors}, OpenAI Math Release Preprint 379, November 24, 2026, \url{https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}.
+
+\bibitem{Strassen1988}
+V.~Strassen, \emph{The asymptotic spectrum of tensors}, J.\ Reine Angew.\ Math.\ \textbf{384} (1988), 102--152.
+
+\bibitem{Strassen1991}
+V.~Strassen, \emph{Degeneration and complexity of bilinear maps: some asymptotic spectra}, J.\ Reine Angew.\ Math.\ \textbf{413} (1991), 127--180.
+
+\bibitem{Zhou2026}
+H.~Zhou, \emph{Asymptotic spectral geometry and the complexity of tensors}, arXiv:2611.38525v3, December 2026.
+
+\bibitem{Round16ClassicalLie}
+vexpaer/justsomepaper Research Program, \emph{Root-line restrictions, asymptotic rank, and SLOCC irreversibility of Lie tensors}, \texttt{papers/lie-algebra-structure-tensors-asymptotic-rank/}, December 2026.
+
+\end{thebibliography}
+
+\end{document}

@@ -24,9 +24,15 @@
     "P": 158,
     "D": 55,
     "T": 11,
-    "Pending": 27
+    "Pending": 28
   },
   "projects": {
+    "papers/complete-uniform-hypergraph-ghz-asymptotic-rank": {
+      "grade": null,
+      "assessment": "pending",
+      "total": null,
+      "basis": "Pending independent O.W.L. assessment. Super-exponential improvement on Zhou (arXiv:2611.38525v3, Corollary 5.11, Dec. 2026) for the asymptotic rank exponent Gamma_F(K_k^(r)) of complete r-uniform hypergraphs and multipartite GHZ network tensors over every field F, for all r >= 4 and k >= 2r - 1: proves normalized saving sigma_r(k) >= 4 / (11 * r * C(2r-1, r) * prod_{j=5}^r log2(32j)) = exp(-r ln ln r - (ln 4 + o(1)) r), replacing Zhou's 1/(2r-1)! = exp(-2r ln r + O(r)); exact integer-q certificates give 13.09x at r=4, 48x at r=5, 3.53e6x at r=10, 1.44e9x at r=12; also proves exact mid-cut barrier Delta(r,r)=1 on complement-paired K_{2r}^(r); unformalized in Lean 4, exact integer/Fraction verification 4/4 PASS."
+    },
     "papers/hypergraph-ghz-steiner-triple-systems-asymptotic-rank": {
       "grade": null,
       "assessment": "pending",

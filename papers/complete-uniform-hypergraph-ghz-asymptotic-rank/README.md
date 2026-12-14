@@ -18,7 +18,9 @@ Using a growing number of pure blocks strengthens the logarithmic saving certifi
 
 **Whole-batch coverage.** A second-moment estimate uses all positions in each permutation batch, and normalized residual-core bounds close the induction at the improved exponential rate. This gives $\sigma_r(k)\ge c/(16^r\ln r)$ for an absolute $c>0$, uniformly over every field and $k\ge2r-1$. The lower exponential rate is now $1/16$ instead of $1/64$; exact rank is still open.
 
-[Paper source](paper.tex) · [O.W.L. E/77, provisional](RATING.md). Strictly asymptotic; no finite-copy, Lean or world-first claim. The verifier's integer/rational inequalities prove the finite certificates (some legacy trial parameters are selected numerically, then verified exactly).
+**Complement-correlated batches.** Targeted complement bijections for two columns, and a matching decomposition for odd vertex counts, give $\sigma_r(k)\ge c\sqrt r\,10^{-r}$ for an absolute $c>0$ over every field and $k\ge2r-1$. This raises the previous lower exponential rate from $1/16$ to $1/10$. Exact asymptotic rank remains open.
+
+[Paper source](paper.tex) · [O.W.L. E/79, provisional](RATING.md). Strictly asymptotic; no finite-copy, Lean or world-first claim. The verifier's integer/rational inequalities prove the finite certificates (some legacy trial parameters are selected numerically, then verified exactly).
 
 ```bash
 python3 verify_round24.py
@@ -26,4 +28,5 @@ node verify_coupled.js
 node verify_multiblock.js
 node verify_sparse_multiblock.js
 node verify_whole_batch.js
+node verify_correlated_batches.js
 ```

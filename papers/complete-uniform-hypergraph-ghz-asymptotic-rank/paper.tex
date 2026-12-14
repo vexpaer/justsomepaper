@@ -40,7 +40,7 @@ We prove a super-exponential improvement on the upper bound for the asymptotic r
 \[
   \sigma_r(k) \;\ge\; \sigma_r(2r-1) \;\ge\; \frac{4}{11\,r\,\binom{2r-1}{r}\prod_{j=5}^{r}\log_2(32j)} \;\ge\; \frac{8}{11\,r\cdot 4^r\prod_{j=5}^{r}\log_2(32j)}.
 \]
-Asymptotically, this improves the guaranteed saving from $\exp(-2r\ln r + O(r))$ to $\exp(-r\ln\ln r - (\ln(4/\ln 2) + o(1))r)$, a super-exponential gain of order $\exp(2r\ln r - r\ln\ln r - O(r))$. In low uniformities, exact integer-$q$ certificates yield $\sigma_4(k) \ge \frac{1}{385}$ ($13.09\times$ Zhou's $1/7!$), $\sigma_5(k) \ge \frac{1}{7560}$ ($48\times$ Zhou's $1/9!$), and gains exceeding $3.5 \times 10^6\times$ at $r=10$ and $1.4 \times 10^9\times$ at $r=12$. We also analyze the exact complement pairing ($m=1$) on $K_{2r}^{(r)}$ and prove that its mid-cut $|S|=r$ has $\Gamma_{\F}(H_S) = \binom{2r}{r} - 1$ exactly, explaining structurally why the odd-vertex involution eliminates the mid-cut bottleneck. Over $\F=\C$, our bound yields a corresponding super-exponential improvement on the guaranteed asymptotic $\GHZ_k$ entanglement compression of complete $r$-body $\GHZ$ quantum network states under asymptotic SLOCC (with no claim about finite-copy tensor rank or single-copy LOCC). A strengthened recurrence below improves the linear exponent to $\ln(2/\ln 2)$, and a zero-sum label weighting eliminates the balanced mixed terms of the even complement pairing, giving $\sigma_4(k)>1/200$ for $k\ge8$ over every field. Finite certificates are checked with exact integer/rational inequalities via \texttt{verify\_round24.py}; Lean~4 formalization is not yet performed (\emph{Unformalized}). A whole-batch second-moment argument and a normalized residual-core induction give $\sigma_r(k)\ge c/(16^r\ln r)$ for an absolute $c>0$, uniformly over all fields and $k\ge2r-1$.
+Asymptotically, this improves the guaranteed saving from $\exp(-2r\ln r + O(r))$ to $\exp(-r\ln\ln r - (\ln(4/\ln 2) + o(1))r)$, a super-exponential gain of order $\exp(2r\ln r - r\ln\ln r - O(r))$. In low uniformities, exact integer-$q$ certificates yield $\sigma_4(k) \ge \frac{1}{385}$ ($13.09\times$ Zhou's $1/7!$), $\sigma_5(k) \ge \frac{1}{7560}$ ($48\times$ Zhou's $1/9!$), and gains exceeding $3.5 \times 10^6\times$ at $r=10$ and $1.4 \times 10^9\times$ at $r=12$. We also analyze the exact complement pairing ($m=1$) on $K_{2r}^{(r)}$ and prove that its mid-cut $|S|=r$ has $\Gamma_{\F}(H_S) = \binom{2r}{r} - 1$ exactly, explaining structurally why the odd-vertex involution eliminates the mid-cut bottleneck. Over $\F=\C$, our bound yields a corresponding super-exponential improvement on the guaranteed asymptotic $\GHZ_k$ entanglement compression of complete $r$-body $\GHZ$ quantum network states under asymptotic SLOCC (with no claim about finite-copy tensor rank or single-copy LOCC). A strengthened recurrence below improves the linear exponent to $\ln(2/\ln 2)$, and a zero-sum label weighting eliminates the balanced mixed terms of the even complement pairing, giving $\sigma_4(k)>1/200$ for $k\ge8$ over every field. Finite certificates are checked with exact integer/rational inequalities via \texttt{verify\_round24.py}; Lean~4 formalization is not yet performed (\emph{Unformalized}). A complement-correlated batch construction with exact marginals gives $\sigma_r(k)\ge c\sqrt r\,10^{-r}$ for an absolute $c>0$, uniformly over all fields and $k\ge2r-1$.
 \end{abstract}
 
 \section{Introduction}
@@ -736,6 +736,156 @@ monotonicity gives \(c/(16^r\ln r)\). Shrink \(c\) finitely to cover
 the remaining odd cores. The dimension \(q\) is even throughout, so
 the same proof works over every characteristic.
 
+
+\subsection{Complement-correlated batches reach the rate \(1/10\)}
+\label{sec:correlated-batches}
+
+There is an absolute \(c>0\) such that over every field,
+\[
+    \sigma_r(k)\ \ge\ c\sqrt r\,10^{-r}
+      \qquad(r\ge4,\ k\ge2r-1).
+\]
+The new ingredient is to correlate two columns only for those colorings
+that need it, without changing any column's exact marginal.
+
+\paragraph{Exclusion bounds and the two kinds of batches.}
+Let \(n\in\{2r-1,2r\}\), \(h=n-r\), \(B=\binom nr\),
+\(K=r^{16}\), \(k_0=99/40\), and
+\(\alpha(u)=\binom{n-u}{r}/B\).
+As above, \(\alpha(u)\ge4^{-u}\) for \(0\le u\le h\).
+For all sufficiently large \(r\), uniformly in both parities, we also have
+\[
+     \alpha(u)\ge k_0^{-u}\qquad(0\le u\le\lfloor4r/7\rfloor).
+\]
+The consecutive ratios of \(\alpha\) decrease, so it suffices to use
+the last value in this range and take its root. Stirling's formula
+gives the limit of \(\alpha(\lfloor4r/7\rfloor)^{-1/\lfloor4r/7\rfloor}\)
+as \((4^7 3^3 7^7/10^{10})^{1/4}<99/40\).
+Call a color class large for this subsection if its size exceeds \(4r/7\);
+this term is separate from the unique overfull class in an unbalanced
+coloring (of size \(>h\)).
+
+Use \(m_0=\lceil(249/100)^r\rceil\) independent permutation batches.
+For each ordered pair of distinct columns, also use
+\(m_1=\lceil(49/20)^r\rceil\) complementary batches per matching
+described below. In even order the second chosen column is the
+complement of the first at every position, with the first column a
+uniform random permutation. In odd order the bipartite graph of two
+copies of the \(r\)-subsets, joined exactly when intersection has size
+one, is \(r\)-regular: a neighbor is the complement plus one chosen
+point. It is therefore decomposable into \(r\) perfect matchings by
+Hall's theorem and successive removal. Use each matching as the
+bijection between the two ordered columns in its own \(m_1\) batches.
+All other columns are independent uniform permutations, and all batches
+are independent. Every batch, including each correlated one, has
+exact marginal one in every column. The total marginal multiplicity
+\(m\) satisfies \(m/m_0\to1\), since the extra \(K(K-1)r m_1\) is \(o(m_0)\).
+
+\paragraph{Balanced colorings vanish.}
+Consider first a balanced coloring with at most one large class, of
+size \(a\le r\) if present. The mean number of hidden positions
+in an independent batch is at least
+\(B4^{-a}k_0^{-(n-a)}\ge k_0^{-r}/[2(2r+1)]\).
+Use \(a=0\) if none is large; the estimate follows from
+\(B\ge4^r/[2(2r+1)]\), \(n\le2r\), and \(k_0<4\).
+The whole-batch second moment of Section~\ref{sec:whole-batch} then
+bounds the chance of a hidden position from below by
+\(k_0^{-r}/[4(2r+1)]\).
+
+If two classes of sizes \(a,b>4r/7\) are present, choose their ordered
+columns. Write \(s=n-a-b\), \(p=r-b\), and \(q_0=h-a\), so
+\(p+q_0=s\) and both \(p,q_0\le 3r/7\). There are
+\(\binom{s}{p}\) choices of the first set avoiding its \(a\)-class and
+containing the \(b\)-class. In even order its complement avoids the
+\(b\)-class. In odd order at least one of the \(r\) matchings sends each
+such set to a set avoiding the \(b\)-class, since the extra shared point
+can be chosen outside that class. Thus some one matching has at least
+\(\binom{s}{p}/r\) eligible first-column sets (the same lower bound
+also works for even order).
+Conditional on the first two permutations in such a batch, the set
+of eligible positions has that cardinality or larger, and the remaining
+columns are still independent permutations. The second-moment argument
+applies on these positions, with the mean bounded below by
+\[
+  r^{-1}\binom{s}{p}4^{-s}
+  \ \ge\ r^{-1}2^{-2\max(p,q_0)-\min(p,q_0)}
+  \ \ge\ r^{-1}8^{-3r/7}.
+\]
+Here \(\binom{p+q_0}{p}\ge2^{\min(p,q_0)}\), by the binomial product
+formula. The argument only needs a chosen pair if three classes happen
+to meet the size threshold. The probability of a hidden position is
+at least \(8^{-3r/7}/(2r)\), by the same second moment. Since
+\(49/20>8^{3/7}\), and \(249/100>k_0\), both failure probabilities, after
+their respective batches, are smaller than \(K^{-n}\) by a factor
+tending to zero.
+
+\paragraph{Unbalanced colorings retain the necessary residual cores.}
+Use \(t,S,u=r-t\) and each named retained \(u\)-set \(U\) as in
+Section~\ref{sec:multi-block}. If no small class (outside the overfull
+class) exceeds \(4r/7\), independent batches retain \(U\) with
+probability \(P=\prod_j\alpha(t_j)\ge k_0^{-t}\ge k_0^{-r}\).
+Otherwise choose the overfull column and the largest small column
+(of size \(a>4r/7\)) as the correlated pair. At the position with
+first set \(U\cup S\), its complement avoids the largest small class;
+in odd order a matching with this property exists since the shared
+point can be chosen in \(U\). Fix such a matching for this test.
+The other small classes have total size \(t-a<3r/7\), so the chosen
+group of \(m_1\) batches retains \(U\) with probability
+\(P'\ge k_0^{-(t-a)}\ge k_0^{-3r/7}\).
+With the appropriate group, a Chernoff estimate makes the failure
+probability for retaining at least nine tenths of the expected number
+at most \(\exp(-m_0 P/200)\) or \(\exp(-m_1 P'/200)\), respectively.
+These exponents grow exponentially in \(r\). A union bound over at
+most \(K^n\) balanced tests and \(K^n4^r\) unbalanced tests has
+failure probability tending to zero. Fix one successful list.
+
+\paragraph{Induction with the correlated list.}
+Put \(Q=5/2\), \(A_j=C_0Q^{-j}\) for \(j\ge2\).
+Induct on \(\delta_j(2j)\ge A_j\); \(C_0>0\) will be made small to
+include the finitely many earlier cores. The first layer is always
+counted in independent batches. Its certified saving \(D\) is
+\[
+   D=\frac{9m_0}{10}\frac{n-r}{n} A_{r-1}
+              \begin{cases}2-1/r,&n=2r,\\1,&n=2r-1.\end{cases}
+\]
+In particular \(D\le1\) eventually uniformly for \(C_0\le1\), since
+\(249/100<Q\). For \(t\ge2,\ u\ge2\), each independently retained core
+has saving bounded as above by \(A_u\binom{n-t}{u}/\binom{2u}{u}\).
+For fixed \(t\), the product probability tends to \(2^{-t}\) and the
+binomial ratio tends to \(2^t\) or \(2^{t-1}\) according to parity.
+Consequently \(\Delta_c/D\) has a lower certificate tending to
+\(Q^{t-1}>t+1/4\). For growing \(t\) in the independent case, drop
+the binomial ratio to one to get
+\(\Delta_c/D\ge k_0^{-t} Q^{t-1}\), which eventually exceeds
+\(t+1/4\) since \(Q>k_0\).
+For the correlated case, \(t>4r/7\), and the uniform lower certificate
+is at least
+\[
+ \frac{m_1}{m_0}\, k_0^{-3r/7} Q^{t-1}
+ \ \ge\ \frac{1}{2Q}
+ \left[\frac{49/20}{249/100}\,k_0^{-3/7}Q^{4/7}\right]^r .
+\]
+The quantity in brackets exceeds one. This also exceeds \(t+1/4\)
+eventually. If \(u=1\), even one named retained singleton replaces
+\(A_u\) by one and the same tail estimates hold for \(C_0\le1\).
+Thus all layers \(t\ge2\) admit \(\Delta_c\ge(t+1/4)D\) after a common
+starting index, independent of the final choice of \(C_0\).
+
+Take \(x=2\ln K+3\ln(2r)\) and
+\(q=2^{\lceil x/(D\ln2)\rceil}\), so \(D\ln q\in[x,x+1]\).
+The first layer contributes at most \(2rK^2 e^{-x}=o(1)\) to (*);
+the other layers sum to at most \(K e^{-x/4}w^2/(1-w)=o(1)\),
+where \(w=2rK e^{-x}\). Since \(m/m_0\to1\) and
+\(\ln K/(x+1)\to16/35\), the lower coefficients of \(A_{r-1}\)
+in (*) tend to \( (9/10)(16/35)>1/Q\) in even order and
+\((9/20)(16/35)>1/8\) in odd order. This closes the even induction and
+gives \(\delta_r(2r-1)\ge A_{r-1}/8\) for sufficiently large \(r\).
+Choose the constant \(C_0\) using the previous positive finite-core
+bounds below the starting index. Divide by
+\(\binom{2r-1}{r}\le4^r/\sqrt{r+1}\), then use normalized monotonicity
+and shrink \(c\) for the remaining finite odd cores.
+The argument uses even label dimensions and hence works over every field.
+
 \section{Quantum Information Consequence and Verification Status}
 \label{sec:qi}
 
@@ -748,8 +898,8 @@ Over $\F = \C$, let $q \ge 2$, $r \ge 4$, and $k \ge 2r-1$. The $k$-partite comp
 improving the previously known guaranteed asymptotic compression fraction $\frac{1}{(2r-1)!}$ by a super-exponential factor for all $r \ge 4$ and $k \ge 2r-1$.
 \end{corollary}
 
-Section~\ref{sec:whole-batch} also gives a fractional saving of at least
-\(c/(16^r\ln r)\) for the same asymptotic quantum-network cost.
+Section~\ref{sec:correlated-batches} gives a fractional saving of at
+least \(c\sqrt r\,10^{-r}\) for the same asymptotic quantum-network cost.
 
 \begin{remark}[Strict separation of asymptotic and finite-copy claims]
 Corollary~\ref{cor:ghz} and Theorem~\ref{thm:main} govern strictly the \emph{asymptotic} tensor rank exponent $\Gamma_{\F}(K_k^{(r)}) = \log_q \lim_{n \to \infty} R_{\F}(\HT_q(K_k^{(r)})^{\otimes n})^{1/n}$ (equivalently, asymptotic SLOCC conversion rates over $\C$ as $n \to \infty$). They make \emph{no} claim regarding finite-copy tensor rank $R_{\F}(\HT_q(K_k^{(r)}))$ or single-copy deterministic LOCC protocols.

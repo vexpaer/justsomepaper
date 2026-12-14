@@ -13,7 +13,7 @@ Suites:
   4. Sharp obstructions for J(7, 3), J(8, 3), J(8, 4), J(9, 4):
      exact exhaustive proof of non-existence of (1, 2, 2) partition of K_7^(3)
      and K_8^(4), plus divisibility obstructions for J(8, 3) and J(9, 4).
-  5. Prime-divisor admissibility lemma for all J(v, k) (k = 2..8, v > k! + k - 1).
+  5. Exact least admissible index and halving criterion for all J(v,k).
 """
 
 import math
@@ -515,43 +515,21 @@ print(f"  J(9, 4) admissible lambda in [1..5]: {valid_9_4} -> L_3 < 756.")
 print("PASS Suite 4: all sharp obstructions verified.")
 
 
-print("\n=== SUITE 5: Prime-divisor admissibility lemma for J(v, k) ===")
-def prime_factors(n):
-    facs = {}
-    d = 2
-    while d * d <= n:
-        while n % d == 0:
-            facs[d] = facs.get(d, 0) + 1
-            n //= d
-        d += 1
-    if n > 1:
-        facs[n] = facs.get(n, 0) + 1
-    return facs
-
-def vp(n, p):
-    e = 0
-    while n % p == 0:
-        n //= p
-        e += 1
-    return e
-
-checked_vk = 0
-for k in range(2, 9):
-    kf = math.factorial(k)
-    v_start = kf + k
-    for v in range(v_start, v_start + 200):
-        M = v - k + 1
-        assert M > kf
-        p_found = None
-        for p, e in prime_factors(M).items():
-            if e > vp(kf, p):
-                p_found = p
-                break
-        assert p_found is not None, f"Failed for k={k}, v={v}"
-        lam = M // p_found
-        assert M % lam == 0 and M // lam == p_found >= 2
-        for i in range(k - 1):
-            assert (lam * math.comb(v - i, k - 1 - i)) % (k - i) == 0
-        checked_vk += 1
-print(f"PASS Suite 5: verified prime-divisor admissibility for {checked_vk} pairs (k=2..8, v > k!+k-1).")
+print("\n=== SUITE 5: Exact least index and halving criterion ===")
+checked = 0
+for k in range(2,33):
+    dk = math.lcm(*range(1,k+1))
+    for m in range(1,401):
+        v = m+k-1
+        divisors = [j // math.gcd(j,math.comb(m+j-1,j-1)) for j in range(2,k+1)]
+        least = math.lcm(*divisors)
+        assert least == math.gcd(m,dk) and m % least == 0
+        assert (m % (2*least) == 0) == (m % (1 << k.bit_length()) == 0)
+        if m <= 22:
+            direct = [a for a in range(1,m+1) if all((a*math.comb(v-i,k-1-i))%(k-i)==0 for i in range(k-1))]
+            assert direct == list(range(least,m+1,least))
+        checked += 1
+assert math.gcd(12,math.lcm(1,2,3,4)) == 12
+assert math.comb(15,3)*12**2//4 == 16380
+print(f"PASS Suite 5: exact least index and halving for {checked} pairs; J(15,4) strict obstruction.")
 print("\nALL 5 EXACT VERIFICATION SUITES PASSED!")

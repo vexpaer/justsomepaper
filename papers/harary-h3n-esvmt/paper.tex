@@ -1,0 +1,196 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={E-Super Vertex-Magic Total Labelings of Cubic Harary Graphs H_{3,4m}},
+  pdfauthor={Ximing Wang}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+
+\title{Explicit \texorpdfstring{$E$}{E}-Super Vertex-Magic Total Labelings of Cubic Harary Graphs \texorpdfstring{$H_{3,4m}$}{H(3,4m)}}
+\author{Ximing Wang}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A total labeling $f : V(G) \cup E(G) \to \{1, 2, \dots, |V| + |E|\}$ of a finite simple graph $G$ is \emph{$E$-super vertex magic} ($E$-SVMT) if $f(E(G)) = \{1, 2, \dots, |E| \}$ and every vertex has the same total weight $f(v) + \sum_{u \sim v} f(uv)$. We give a uniform explicit construction showing that the cubic Harary graph $H_{3,4m}$ admits an $E$-SVMT labeling for every $m \ge 2$, with magic constant $17m+2$, and prove that $H_{3,4} \cong K_4$ is the unique obstruction in this family. In particular, every single Möbius ladder $H_{3,n}$ with $n>4$ and $n \equiv 4 \pmod 8$ admits an $E$-SVMT labeling. This settles the single-graph open problem posed as Conjecture~5.1 by Zhang and Wang (2015), and restated in Section~4 by Wang (2025). The case $n=12$ was already exhibited by Wang (2025, Figure~9); the new uniform construction covers the remaining infinite family $n=8k+4$ for $k \ge 2$. Wang (2025), Conjecture~1 is a distinct multi-copy problem about $tH_{3,n}$ for $t \ge 2$ and is not claimed here. The construction is formally mechanized in pure \texttt{Init}-only Lean~4.36.0 (five files, 638 lines, zero \texttt{sorry}/\texttt{admit}) and independently checked by a zero-dependency Python~3 verifier for $2 \le m \le 200$.
+\end{abstract}
+
+\section{Introduction and Preliminaries}
+
+Let $G = (V, E)$ be a finite simple graph with $p = |V|$ vertices and $q = |E|$ edges. An \emph{$E$-super vertex magic total labeling} ($E$-SVMT) of $G$ is a bijection $f : V \cup E \to \{1, 2, \dots, p + q\}$ such that $f(E) = \{1, 2, \dots, q\}$ (equivalently, $f(V) = \{q + 1, \dots, p + q\}$) and there exists a magic constant $h \in \mathbb{Z}$ satisfying
+\[
+  f(v) + \sum_{u \in N(v)} f(uv) = h \qquad \text{for all } v \in V.
+\]
+Swaminathan and Jeyanthi (2003) observed that an edge bijection $f_E : E \to \{1, \dots, q\}$ extends to an $E$-SVMT labeling with constant $h$ if and only if the induced vertex edge-sums $S(v) = \sum_{u \in N(v)} f_E(uv)$ are pairwise distinct and satisfy $\{h - S(v) : v \in V\} = \{q + 1, \dots, p + q\}$.
+
+For $n = 4m$ ($m \ge 1$), the cubic Harary graph $H_{3, 4m}$ is the Möbius ladder on $4m$ vertices, equivalently the circulant graph $\mathrm{Cay}(\mathbb{Z}_{4m}, \{\pm 1, 2m\})$, with vertex set $V = \mathbb{Z}_{4m} = \{0, 1, \dots, 4m - 1\}$ with $6m$ edges partitioned into:
+\begin{itemize}
+  \item $4m$ \emph{rim edges} $e_i = \{i, (i + 1) \bmod 4m\}$ for $0 \le i \le 4m - 1$, and
+  \item $2m$ \emph{rung edges} $d_i = \{i, i + 2m\}$ for $0 \le i \le 2m - 1$.
+\end{itemize}
+Summing the magic weight condition over all $4m$ vertices gives
+\[
+  4m h = \sum_{v \in V} f(v) + 2 \sum_{e \in E} f(e)
+  = \sum_{x = 6m+1}^{10m} x + 2 \sum_{y = 1}^{6m} y
+  = 2m(16m + 1) + 6m(6m + 1)
+  = 68m^2 + 8m,
+\]
+so any $E$-SVMT labeling of $H_{3, 4m}$ necessarily has magic constant $h = 17m + 2$. In particular, for $n = 8k + 4$ ($m = 2k + 1$), $h = 34k + 19$.
+
+Marimuthu and Balakrishnan (2012) conjectured that $H_{r,n}$ admits an $E$-SVMT labeling when $r$ is odd, $n>4$, and $n\equiv0\pmod4$. For the cubic case $r=3$, Zhang and Wang (2015, Conjecture~5.1) identified the Möbius ladders with $n>4$ and $n\equiv4\pmod8$ as the remaining single-graph case after proving the $n\equiv0\pmod8$ family. Wang (2025, Section~4) again records this single-graph question and gives an explicit example for $H_{3,12}$ (Figure~9). Wang (2025, Conjecture~1) is a separate statement about disjoint unions $tH_{3,n}$ with $t\ge2$; it is not the single-graph conjecture proved here.
+
+\section{Impossibility for \texorpdfstring{$m = 1$ ($H_{3, 4} \cong K_4$)}{m = 1 (H(3,4) = K4)}}
+
+\begin{theorem}\label{thm:k4}
+The graph $H_{3, 4} \cong K_4$ does not admit an $E$-SVMT labeling.
+\end{theorem}
+
+\begin{proof}
+Suppose for contradiction that $f : V \cup E \to \{1, \dots, 10\}$ is an $E$-SVMT labeling of $H_{3, 4}$. By the counting identity above, $h = 17(1) + 2 = 19$, and $f(V) = \{7, 8, 9, 10\}$. Since $7 + 10 = 8 + 9 = 17$, we may partition $V$ into two disjoint pairs $\{a, b\}$ and $\{c, d\}$ such that
+\[
+  f(a) + f(b) = 17 = f(c) + f(d).
+\]
+Because $H_{3, 4} \cong K_4$ is complete, summing the weight equations at $a$ and $b$ yields
+\[
+  f(a) + f(b) + 2f(ab) + f(ac) + f(ad) + f(bc) + f(bd) = 2h = 38.
+\]
+Similarly, summing the weight equations at $c$ and $d$ yields
+\[
+  f(c) + f(d) + 2f(cd) + f(ca) + f(cb) + f(da) + f(db) = 2h = 38.
+\]
+Subtracting these two equations and using $f(a) + f(b) = f(c) + f(d)$ cancels the four cross-edges $\{ac, ad, bc, bd\}$, leaving $2f(ab) = 2f(cd)$, i.e., $f(ab) = f(cd)$. Since $ab \neq cd$ are distinct edges, this contradicts the injectivity of $f$ on $E$.
+\end{proof}
+
+\section{Explicit Construction for All \texorpdfstring{$m \ge 2$}{m >= 2}}
+
+For any $m \ge 2$, define the edge labeling $f_E : E(H_{3, 4m}) \to \{1, \dots, 6m\}$ on rim edges $e_i$ ($0 \le i < 4m$) and rung edges $d_i$ ($0 \le i < 2m$) by:
+\begin{align*}
+  f_E(e_{2j+1}) &= 4m + 1 + j && (0 \le j \le 2m - 1), \\
+  f_E(e_{2j})   &= m - j      && (0 \le j \le m - 1), \\
+  f_E(e_{2m})   &= 3m, \\
+  f_E(e_{2m+2j}) &= 2m - j    && (1 \le j \le m - 1), \\
+  f_E(d_0)      &= 2m, \\
+  f_E(d_{2m-1}) &= 4m, \\
+  f_E(d_{2j})   &= 3m + j     && (1 \le j \le m - 1), \\
+  f_E(d_{2j+1}) &= 3m - 1 - j && (0 \le j \le m - 2).
+\end{align*}
+
+\begin{lemma}\label{lem:edge_bij}
+For every $m \ge 2$, the map $f_E$ is a bijection from $E(H_{3, 4m})$ onto $\{1, 2, \dots, 6m\}$.
+\end{lemma}
+
+\begin{proof}
+The eight formulas partition $\{1, 2, \dots, 6m\}$ into eight pairwise disjoint intervals/singletons on which each formula is strictly monotone:
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Edge family & Index range & Image in $\{1, \dots, 6m\}$ \\
+\midrule
+$e_{2j}$ & $0 \le j \le m-1$ & $\{1, \dots, m\}$ \\
+$e_{2m+2j}$ & $1 \le j \le m-1$ & $\{m+1, \dots, 2m-1\}$ \\
+$d_0$ & $0$ & $\{2m\}$ \\
+$d_{2j+1}$ & $0 \le j \le m-2$ & $\{2m+1, \dots, 3m-1\}$ \\
+$e_{2m}$ & $2m$ & $\{3m\}$ \\
+$d_{2j}$ & $1 \le j \le m-1$ & $\{3m+1, \dots, 4m-1\}$ \\
+$d_{2m-1}$ & $2m-1$ & $\{4m\}$ \\
+$e_{2j+1}$ & $0 \le j \le 2m-1$ & $\{4m+1, \dots, 6m\}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus $f_E$ has an explicit left-inverse from $\{1, \dots, 6m\}$ to $E(H_{3, 4m})$, proving injectivity, and since $|E(H_{3, 4m})| = 6m$, it is a bijection onto $\{1, \dots, 6m\}$.
+\end{proof}
+
+\begin{lemma}\label{lem:vertex_sums}
+For every $m \ge 2$ and every vertex $i \in \mathbb{Z}_{4m}$, the edge-sum $S(i) = f_E(e_{(i-1)\bmod 4m}) + f_E(e_i) + f_E(d_{i \bmod 2m})$ equals the $9$-piece closed form:
+\begin{align*}
+  S(0) &= 9m, \\
+  S(2j+1) &= 8m - j && (0 \le j \le m-2), \\
+  S(2j) &= 8m + j && (1 \le j \le m-1), \\
+  S(2m-1) &= 9m + 1, \\
+  S(2m) &= 10m, \\
+  S(2m+1) &= 11m, \\
+  S(2m+2j+1) &= 10m - j && (1 \le j \le m-2), \\
+  S(2m+2j) &= 10m + j && (1 \le j \le m-1), \\
+  S(4m-1) &= 11m + 1.
+\end{align*}
+Moreover, $S$ is a bijection from $\mathbb{Z}_{4m}$ onto $\{7m+2, 7m+3, \dots, 11m+1\}$.
+\end{lemma}
+
+\begin{proof}
+Each of the nine cases follows by direct substitution into $f_E(e_{(i-1)\bmod 4m}) + f_E(e_i) + f_E(d_{i \bmod 2m})$:
+\begin{itemize}
+  \item $i = 0$: $f_E(e_{4m-1}) + f_E(e_0) + f_E(d_0) = (6m) + m + 2m = 9m$.
+  \item $i = 2j+1$ ($0 \le j \le m-2$): $(m - j) + (4m + 1 + j) + (3m - 1 - j) = 8m - j$.
+  \item $i = 2j$ ($1 \le j \le m-1$): $(4m + j) + (m - j) + (3m + j) = 8m + j$.
+  \item $i = 2m-1$: $(m - (m-1)) + (5m) + 4m = 9m + 1$.
+  \item $i = 2m$: $(5m) + 3m + 2m = 10m$.
+  \item $i = 2m+1$: $3m + (5m + 1) + (3m - 1) = 11m$.
+  \item $i = 2m+2j+1$ ($1 \le j \le m-2$): $(2m - j) + (5m + 1 + j) + (3m - 1 - j) = 10m - j$.
+  \item $i = 2m+2j$ ($1 \le j \le m-1$): $(5m + j) + (2m - j) + (3m + j) = 10m + j$.
+  \item $i = 4m-1$: $(m+1) + 6m + 4m = 11m + 1$.
+\end{itemize}
+The nine pieces map $\mathbb{Z}_{4m}$ injectively onto nine pairwise disjoint subintervals partitioning $\{7m+2, \dots, 11m+1\}$:
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Vertex family & Index range & Image in $\{7m+2, \dots, 11m+1\}$ \\
+\midrule
+$i = 2j+1$ & $0 \le j \le m-2$ & $\{7m+2, \dots, 8m\}$ \\
+$i = 2j$ & $1 \le j \le m-1$ & $\{8m+1, \dots, 9m-1\}$ \\
+$i = 0$ & $0$ & $\{9m\}$ \\
+$i = 2m-1$ & $2m-1$ & $\{9m+1\}$ \\
+$i = 2m+2j+1$ & $1 \le j \le m-2$ & $\{9m+2, \dots, 10m-1\}$ \\
+$i = 2m$ & $2m$ & $\{10m\}$ \\
+$i = 2m+2j$ & $1 \le j \le m-1$ & $\{10m+1, \dots, 11m-1\}$ \\
+$i = 2m+1$ & $2m+1$ & $\{11m\}$ \\
+$i = 4m-1$ & $4m-1$ & $\{11m+1\}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Hence $S$ is a bijection onto $\{7m+2, \dots, 11m+1\}$.
+\end{proof}
+
+\begin{theorem}\label{thm:main}
+For every $m \ge 1$, the Harary graph $H_{3, 4m}$ admits an $E$-SVMT labeling if and only if $m \ge 2$, in which case the magic constant is $h = 17m + 2$. In particular, for every $k \ge 1$, $H_{3, 8k+4}$ admits an $E$-SVMT labeling with magic constant $h = 34k + 19$, resolving the single-graph problem in Zhang--Wang (2015, Conjecture~5.1). Wang (2025, Conjecture~1), concerning $tH_{3,n}$ for $t\ge2$, remains outside the scope of this theorem.
+\end{theorem}
+
+\begin{proof}
+The $m = 1$ case is Theorem~\ref{thm:k4}. For $m \ge 2$, take $f_E$ from Lemma~\ref{lem:edge_bij} and define $f_V(i) = 17m + 2 - S(i)$ for $i \in \mathbb{Z}_{4m}$. By Lemma~\ref{lem:vertex_sums}, $S$ maps $\mathbb{Z}_{4m}$ bijectively onto $\{7m+2, \dots, 11m+1\}$, so $f_V$ maps $\mathbb{Z}_{4m}$ bijectively onto $\{6m+1, \dots, 10m\}$ and satisfies $f_V(i) + S(i) = 17m + 2$ for every $i \in \mathbb{Z}_{4m}$. Setting $m = 2k + 1$ ($k \ge 1$) yields $H_{3, 8k+4}$ with $h = 17(2k+1) + 2 = 34k + 19$.
+\end{proof}
+
+\section{Computational and Formal Verification}
+
+\begin{itemize}
+  \item \textbf{Python 3 Verification (\texttt{verify\_harary\_esvm.py})}: Exhaustively checked all $6! = 720$ edge permutations of $H_{3,4} \cong K_4$, confirming zero $E$-SVMT labelings, and verified the closed-form labeling $f_E$, $f_V$, and $9$-piece identity for every $2 \le m \le 200$ (covering $H_{3, 8k+4}$ for $1 \le k \le 99$ and $H_{3, 8k}$ for $1 \le k \le 100$), returning \texttt{ALL\_PASS}.
+  \item \textbf{Pure \texttt{Init}-Only Lean 4.36.0 Formalization}: Formalized across 5 files ($638$ lines) with zero Mathlib dependencies, zero \texttt{sorry}, zero \texttt{admit}, and zero \texttt{native\_decide}. The supplied build report records 12/12 Lake jobs. The main theorems in namespace \texttt{HararyESVM} are \texttt{harary\_H3\_4m\_esvmt}, \texttt{zhang\_wang\_2015\_conjecture\_5\_1}, and \texttt{harary\_H3\_4m\_iff}. The formalization encodes injective label maps with exact finite range bounds; the finite domains and target intervals have equal cardinalities, so these maps are bijections. Axiom audits report only the core Lean axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{MB2012}
+G.~Marimuthu and M.~Balakrishnan, \emph{$E$-super vertex magic labelings of graphs}, Discrete Applied Mathematics \textbf{160} (2012), 1766--1774.
+
+\bibitem{SJ2003}
+V.~Swaminathan and P.~Jeyanthi, \emph{Super vertex-magic labeling}, Indian Journal of Pure and Applied Mathematics \textbf{34}(6) (2003), 935--939.
+
+\bibitem{ZW2015}
+G.-H.~Zhang and T.-M.~Wang, \emph{E-Super Vertex Magic Regular Graphs of Odd Degree}, Electronic Notes in Discrete Mathematics \textbf{48} (2015), 49--56. DOI: \url{https://doi.org/10.1016/j.endm.2015.05.008}. Conjecture~5.1.
+
+\bibitem{Wang2025}
+T.-M.~Wang, \emph{On Vertex Magic $3$-Regular Graphs with a Perfect Matching}, Mathematics \textbf{13}(24) (2025), 3969. \url{https://www.mdpi.com/2227-7390/13/24/3969}
+\end{thebibliography}
+
+\end{document}

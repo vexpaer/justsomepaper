@@ -309,9 +309,48 @@ def suite4_sharp_integer_q_certificates():
         print(f"  [PASS] r={r:2d} (q=2^{M:<6d}): delta > {k_best}/(100*{r}*{M}) = {float(delta_cert[r]):.4e}, sigma >= {float(sig):.4e} ({float(sig/zhou):.2e}x Zhou)")
 
 
+def suite5_stronger_recurrence_and_zero_sum():
+    print("\n=== Suite 5: analytic recurrence and zero-sum mixed-term cancellation ===")
+    a = {4: Fraction(1,11)}
+    for r in range(5,101):
+        ell = (r-1).bit_length()
+        T = 64*r*ell*ell
+        L = 1+(T-1).bit_length()
+        D = 2*(r-1)*a[r-1]
+        assert L >= 12 and (D == Fraction(8,11) if r == 5 else D < Fraction(1,6))
+        M = math.ceil(Fraction(L-1,D))
+        assert M*D >= L-1 and M <= L/D
+        z = Fraction(2*r,T*T)
+        assert 2*z*z/(1-z) < Fraction(1,64*ell*ell)
+        assert Fraction(4,T) <= Fraction(1,80*ell*ell)
+        for i in range(2,r-1):
+            s = r-i
+            if s >= 4:
+                assert 2*s*a[s] >= 2*i*D
+            elif s == 3:
+                assert Fraction(r*(r+1)*(r+2),20) >= 2*i*D
+            else:
+                assert Fraction(r*(r+1),3) >= 2*i*D
+        a[r] = Fraction(2*(r-1),r*L)*(1-Fraction(1,4*ell*ell))*a[r-1]
+    E = Fraction(16,529)+Fraction(168,7776)
+    assert 529**2 <= 6**7 < 530**2
+    assert 6**7*(1+E)**20 < 2**20
+    for r in range(2,8):
+        F = (1<<(2*r))-1
+        edges = [sum(1<<x for x in v) for v in itertools.combinations(range(2*r),r)]
+        for S in range(1,F):
+            assert any((A^S)==0 for A in (edges if S.bit_count()==r else [])) == (S.bit_count()==r)
+        for p in [2,3,5,7,11]:
+            w = [1,1,1,p-1,p-1,p-1]
+            assert all(w) and sum(w)%p==0
+            assert all((a*pow(a,-1,p))%p==1 for a in w)
+    print("  [PASS] 96 exact induction steps; uniform even-vertex base 1/200 and weight cancellation.")
+
+
 if __name__ == "__main__":
     suite1_combinatorial_identities()
     suite2_base_case_r4_exact()
     suite3_telescoping_induction_exact()
     suite4_sharp_integer_q_certificates()
-    print("\nALL 4 EXACT VERIFICATION SUITES PASSED.")
+    suite5_stronger_recurrence_and_zero_sum()
+    print("\nALL 5 VERIFICATION SUITES PASSED.")

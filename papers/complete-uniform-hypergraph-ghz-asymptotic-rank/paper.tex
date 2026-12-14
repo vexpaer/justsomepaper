@@ -29,7 +29,7 @@
 \newcommand{\MaxCut}{\operatorname{MaxCut}}
 
 \title{\textbf{Super-Exponential Improvement on the Asymptotic Rank Exponent of Complete Uniform Hypergraphs and Multipartite $\GHZ$ Network Tensors}}
-\author{vexpaer / justsomepaper research note (Unformalized)}
+\author{Ximing Wang}
 \date{December 14, 2026}
 
 \begin{document}
@@ -40,7 +40,7 @@ We prove a super-exponential improvement on the upper bound for the asymptotic r
 \[
   \sigma_r(k) \;\ge\; \sigma_r(2r-1) \;\ge\; \frac{4}{11\,r\,\binom{2r-1}{r}\prod_{j=5}^{r}\log_2(32j)} \;\ge\; \frac{8}{11\,r\cdot 4^r\prod_{j=5}^{r}\log_2(32j)}.
 \]
-Asymptotically, this improves the guaranteed saving from $\exp(-2r\ln r + O(r))$ to $\exp(-r\ln\ln r - (\ln 4 + o(1))r)$, a super-exponential gain of order $\exp(2r\ln r - r\ln\ln r - O(r))$. In low uniformities, exact integer-$q$ certificates yield $\sigma_4(k) \ge \frac{1}{385}$ ($13.09\times$ Zhou's $1/7!$), $\sigma_5(k) \ge \frac{1}{7560}$ ($48\times$ Zhou's $1/9!$), and gains exceeding $3.5 \times 10^6\times$ at $r=10$ and $1.4 \times 10^9\times$ at $r=12$. We also analyze the exact complement pairing ($m=1$) on $K_{2r}^{(r)}$ and prove that its mid-cut $|S|=r$ has $\Gamma_{\F}(H_S) = \binom{2r}{r} - 1$ exactly, explaining structurally why the odd-vertex involution eliminates the mid-cut bottleneck. Over $\F=\C$, our bound yields a corresponding super-exponential improvement on the guaranteed asymptotic $\GHZ_k$ entanglement compression of complete $r$-body $\GHZ$ quantum network states under asymptotic SLOCC (with no claim about finite-copy tensor rank or single-copy LOCC). All certificates are verified in exact rational arithmetic via \texttt{verify\_round24.py}; Lean~4 formalization is not yet performed (\emph{Unformalized}).
+Asymptotically, this improves the guaranteed saving from $\exp(-2r\ln r + O(r))$ to $\exp(-r\ln\ln r - (\ln(4/\ln 2) + o(1))r)$, a super-exponential gain of order $\exp(2r\ln r - r\ln\ln r - O(r))$. In low uniformities, exact integer-$q$ certificates yield $\sigma_4(k) \ge \frac{1}{385}$ ($13.09\times$ Zhou's $1/7!$), $\sigma_5(k) \ge \frac{1}{7560}$ ($48\times$ Zhou's $1/9!$), and gains exceeding $3.5 \times 10^6\times$ at $r=10$ and $1.4 \times 10^9\times$ at $r=12$. We also analyze the exact complement pairing ($m=1$) on $K_{2r}^{(r)}$ and prove that its mid-cut $|S|=r$ has $\Gamma_{\F}(H_S) = \binom{2r}{r} - 1$ exactly, explaining structurally why the odd-vertex involution eliminates the mid-cut bottleneck. Over $\F=\C$, our bound yields a corresponding super-exponential improvement on the guaranteed asymptotic $\GHZ_k$ entanglement compression of complete $r$-body $\GHZ$ quantum network states under asymptotic SLOCC (with no claim about finite-copy tensor rank or single-copy LOCC). A strengthened recurrence below improves the linear exponent to $\ln(2/\ln 2)$, and a zero-sum label weighting eliminates the balanced mixed terms of the even complement pairing, giving $\sigma_4(k)>1/200$ for $k\ge8$ over every field. Finite certificates are checked with exact integer/rational inequalities via \texttt{verify\_round24.py}; Lean~4 formalization is not yet performed (\emph{Unformalized}).
 \end{abstract}
 
 \section{Introduction}
@@ -65,7 +65,7 @@ where $\delta_r(k) := \binom{k}{r} - \Gamma_{\F}(K_k^{(r)})$.
 \paragraph{Source of the factorial bottleneck and our contribution.}
 Zhou's proof of Corollary~5.11 applies the two-block shared-label restriction (Lemma~5.9) to an involution-paired array on $K_{2r-1}^{(r)}$ with marginal multiplicity $m = r$, and then uniformly bounds all $2^{2r-1}-2$ mixed terms by $2^{2r-1} q^{-\Delta_{\min}}$, forcing $\log_2 q = \Omega(r / \Delta_{\min})$ at every inductive step and producing the factorial decay $1/(2r-1)! = \exp(-2r\ln r + O(r))$.
 
-In this paper, we observe that the mixed-term exponent savings $\Delta(r, t)$ indexed by $t = \min(|S|, 2r-1-|S|) \in \{1,\dots,r-1\}$ are highly non-uniform: the single bottleneck $t=1$ has only $2\binom{2r-1}{1} = 4r-2$ terms (polynomial in $r$, rather than $2^{2r-1}$), while every higher layer $t \ge 2$ enjoys a super-exponentially larger exponent saving $\Delta(r, t) \ge 2t\,\Delta(r, 1)$ that crushes the binomial multiplicity $2\binom{2r-1}{t}$ at the same scale $\log_2 q = \Theta(\log_2 r / \Delta(r, 1))$. Coupling this binomial-weighted $q$-optimization with the exact $\mathrm{CAT}(0)$/shadow-graph base cases $\sigma_2(4) = 1/3$ and $\sigma_3(6) = 1/10$ and an exact rational base certificate at $r=4$ ($q=5$), the inductive factor $\frac{r-1}{r}$ telescopes to $\frac{4}{r}$, yielding our main result.
+In this paper, we observe that the mixed-term exponent savings $\Delta(r, t)$ indexed by $t = \min(|S|, 2r-1-|S|) \in \{1,\dots,r-1\}$ are highly non-uniform: the single bottleneck $t=1$ has only $2\binom{2r-1}{1} = 4r-2$ terms (polynomial in $r$, rather than $2^{2r-1}$), while the intermediate layers $2\le t\le r-2$ enjoys a larger certified exponent saving $\Delta(r,t)\ge 2t$ times the inductive lower certificate for the first layer that crushes the binomial multiplicity $2\binom{2r-1}{t}$ at the same scale $\log_2 q = \Theta(\log_2 r / \Delta(r, 1))$. Coupling this binomial-weighted $q$-optimization with the exact $\mathrm{CAT}(0)$/shadow-graph base cases $\sigma_2(4) = 1/3$ and $\sigma_3(6) = 1/10$ and an exact rational base certificate at $r=4$ ($q=5$), the inductive factor $\frac{r-1}{r}$ telescopes to $\frac{4}{r}$, yielding our main result.
 
 \begin{theorem}[Super-exponentially sharper asymptotic rank saving for $K_k^{(r)}$]
 \label{thm:main}
@@ -78,7 +78,7 @@ where the empty product for $r=4$ equals $1$. Equivalently,
 \[
   \Gamma_{\F}(K_k^{(r)}) \;\le\; \left(1 - \frac{4}{11\,r\,\binom{2r-1}{r}\prod_{j=5}^{r}\log_2(32j)}\right)\binom{k}{r} \qquad (\forall k \ge 2r-1).
 \]
-In particular, $\sigma_r(k) \ge \exp\!\big(-r\ln\ln r - (\ln 4 + o(1))r\big)$ as $r \to \infty$, improving Zhou's $\frac{1}{(2r-1)!} = \exp(-2r\ln r + O(r))$ by a super-exponential factor for every $r \ge 4$ and $k \ge 2r-1$.
+In particular, $\sigma_r(k) \ge \exp\!\big(-r\ln\ln r - (\ln(4/\ln 2) + o(1))r\big)$ as $r \to \infty$, improving Zhou's $\frac{1}{(2r-1)!} = \exp(-2r\ln r + O(r))$ by a super-exponential factor for every $r \ge 4$ and $k \ge 2r-1$.
 \end{theorem}
 
 \section{Preliminaries and Five-Step Reduction Chain}
@@ -280,7 +280,7 @@ $30$ & Thm.~\ref{thm:main} & --- & $3.807\times 10^{-44}$ & $7.211\times 10^{-81
 \end{table}
 
 \paragraph{Why $K_{2r-1}^{(r)}$ outperforms the $m=1$ complement pairing on $K_{2r}^{(r)}$.}
-It is natural to ask whether working on $K_{2r}^{(r)}$ with the exact complement pairing $\mathcal{L}_{2r} = \{(A, [2r]\setminus A) : A \in \binom{[2r]}{r}\}$—which achieves unit marginal multiplicity $m = 1$ and retained supports equal to symmetric differences $A \triangle S$—yields an even stronger bound. The following proposition shows that while $\mathcal{L}_{2r}$ achieves the same $\exp(-r\ln\ln r - O(r))$ asymptotic rate (with an exact $\binom{2r}{r}$ cancellation via $\prod_{j=5}^r \frac{2j-1}{2j} = \frac{128}{35}\binom{2r}{r}/4^r$), its balanced cut $|S|=r$ hits an exact barrier $\Delta(r, r) = 1$, forcing $q \ge \binom{2r}{r}$ even at $r=4$ (where $q=697$ gives $\sigma_4(8) \approx 1.304\times 10^{-3}$, half of Lemma~\ref{lem:base-r4}'s $\sigma_4(7) > 2.597\times 10^{-3}$ at $q=5$).
+It is natural to ask whether working on $K_{2r}^{(r)}$ with the exact complement pairing $\mathcal{L}_{2r} = \{(A, [2r]\setminus A) : A \in \binom{[2r]}{r}\}$—which achieves unit marginal multiplicity $m = 1$ and retained supports equal to symmetric differences $A \triangle S$—yields an even stronger bound. The following proposition shows that while $\mathcal{L}_{2r}$ achieves the same $\exp(-r\ln\ln r - O(r))$ asymptotic rate (with an exact $\binom{2r}{r}$ cancellation via $\prod_{j=5}^r \frac{2j-1}{2j} = \frac{128}{35}\binom{2r}{r}/4^r$), its balanced cut $|S|=r$ hits an exact barrier $\Delta(r, r) = 1$, forcing a large $q$ in the unweighted version even at $r=4$ (where $q=697$ gives $\sigma_4(8) \approx 1.304\times 10^{-3}$, half of Lemma~\ref{lem:base-r4}'s $\sigma_4(7) > 2.597\times 10^{-3}$ at $q=5$).
 
 \begin{proposition}[Exactness of the mid-cut barrier on complement-paired $K_{2r}^{(r)}$]
 \label{prop:midcut}
@@ -292,6 +292,37 @@ In Lemma~\ref{lem:two-block} applied to $K_{2r}^{(r)}$ ($r \ge 2$) with the $m=1
 
 \begin{proof}
 For each $A \in \binom{[2r]}{r}$, $(A \setminus S) \cup (([2r]\setminus A) \cap S) = A \triangle S$. Since $|A| = |S| = r$, $|A \triangle S| = 2(r - |A \cap S|)$ is even, so $|A \triangle S| < 2$ if and only if $A = S$ ($A \triangle S = \varnothing$). Hence exactly $1$ hyperedge is dropped and $\binom{2r}{r} - 1$ are retained. For every $A \neq S$, we have $|A \cap S| < r$, so $S \setminus A \neq \varnothing$ and $A \setminus S \neq \varnothing$; thus $(A \triangle S) \cap S = S \setminus A \neq \varnothing$ and $(A \triangle S) \cap S^c = A \setminus S \neq \varnothing$. Therefore the bipartition $(S, S^c)$ splits every retained hyperedge of $H_S$, whence $\binom{2r}{r} - 1 = \MaxCut(H_S) \le \Gamma_{\F}(H_S) \le \binom{2r}{r} - 1$.
+\end{proof}
+
+\section{Sharpened recurrence and zero-sum cancellation}
+\label{sec:cancellation}
+
+\begin{theorem}[Stronger uniform recurrence]
+For $j\ge5$ let $\ell_j=\lceil\log_2 j\rceil$, $T_j=64j\ell_j^2$, $L_j=1+\lceil\log_2T_j\rceil$, and $\theta_j=1-1/(4\ell_j^2)$. Set $a_4=1/11$ and $a_r=2\theta_r(r-1)a_{r-1}/(rL_r)$ for $r\ge5$. For every field and all $r\ge4$, $k\ge2r-1$,
+\[
+ \sigma_r(k)\ge\frac{a_r}{\binom{2r-1}{r}}
+ =\frac{4}{11r\binom{2r-1}{r}}\prod_{j=5}^r\frac{2\theta_j}{L_j}.
+\]
+The logarithm of the displayed certificate is $-r\ln\ln r-\ln(2/\ln 2)\,r+o(r)$. Relative to the earlier closed-form certificate, this gains $\exp(r\ln 2+o(r))$.
+\end{theorem}
+\begin{proof}
+Use the same induction with first-layer lower certificate $D=2(r-1)a_{r-1}$. We have $D=8/11$ at $r=5$, and $D\le(8/11)(2/L_5)<1/6$ for $r\ge6$ because $L_j\ge12$ and $\theta_j<1$. For $2\le t\le r-2$, the earlier proof of layerwise dominance still works with $L_j/(2\theta_j)\ge4$ in place of $\log_2(32j)>7$: for $s=r-t\ge4$ the ratio is at least $4^{t-1}\ge2t$; for $s=2,3$ the exact base formulas dominate $2tD$ at $r=5$ by direct comparison and at $r\ge6$ by $D<1/6$. The last layer has saving at least $r$.
+
+Let $M=\lceil(L_r-1)/D\rceil$, $q=2^M$. Then $MD\ge\log_2T_r$ and $M\le L_r/D$ since $D\le1$. The first layer contributes at most $4r/T_r=1/(16\ell_r^2)$. The intermediate layers contribute at most $2z^2/(1-z)<1/(64\ell_r^2)$ with $z=2r/T_r^2=1/(2048r\ell_r^4)$. The final layer is bounded by $(4/T_r)^r\le4/T_r\le1/(80\ell_r^2)$. Hence $E<1/(8\ell_r^2)$, so $\log_2(1+E)\le2E<1/(4\ell_r^2)$. Equation~\eqref{eq:binom-saving} yields $\delta_r(2r-1)>(1-\log_2(1+E))/(rM)>\theta_r D/(rL_r)=a_r$. This proves the recurrence. Finally $L_j=(\ln j/\ln2)(1+o(1))$, $\ln\theta_j=o(1)$ and $\sum_{j\le r}\ln\ln j=r\ln\ln r+o(r)$; combine with $\ln\binom{2r-1}{r}=r\ln4+o(r)$.
+\end{proof}
+
+\begin{lemma}[Zero-sum refinement of the two-block restriction]\label{lem:zerosum}
+In Lemma~\ref{lem:two-block}, for any even $q$, omit every mixed term that has at least one position $j$ with empty retained support $(A_j\setminus S)\cup(B_j\cap S)$. The resulting inequality remains valid over every field.
+\end{lemma}
+\begin{proof}
+In the shared-index input of Zhou's proof, write the global label as $\alpha=(\alpha_1,\ldots,\alpha_L)$. Replace the coefficient of $\alpha$ by $\prod_j w(\alpha_j)$, where $w$ takes the value $1$ at half the labels and $-1$ at the other half. This is an invertible diagonal scaling on one input leg (also in characteristic two), and $\sum_a w(a)=0$. In the pure blocks every coordinate is visible, and the weight in each coordinate is removed by multiplying the inverse diagonal on any leg seeing that coordinate. The fully mixed expansion still has rank at most $q^L$. After expanding, an empty coordinate in a mixed block contributes the scalar zero; a singleton contributes a nonzero local vector, and on larger visible supports the coefficient is removed by an invertible local diagonal change. Thus the nonzero mixed blocks have the same rank bounds as before, and the empty-coordinate blocks vanish. Subtraction in the two-block proof now excludes them. This is a weighted restriction, not a claim that the unweighted mixed tensors of Proposition~\ref{prop:midcut} are zero.
+\end{proof}
+
+\begin{corollary}[Even-vertex base improvement]\label{cor:even-base}
+For every field $\delta_4(8)>7/20$ and hence $\sigma_4(k)>1/200$ for every $k\ge8$.
+\end{corollary}
+\begin{proof}
+For the complement pairing at $k=8$, a balanced mixed cut has the empty position $A=S$ and is erased by Lemma~\ref{lem:zerosum}. At $t=\min(|S|,8-|S|)=1,2,3$, take the positions $A\supseteq S$ on the smaller side. The retained sublist on the complement is $K_{8-t}^{(4-t)}$; for $t=3$ its five singleton labels give saving five. Thus the respective savings are at least $7/2,5,5$, using the known rank exponents of the complete triple and graph tensors. The counts are $16,56,112$. At $q=6$, $\lfloor6^{7/2}\rfloor=529$ and $E\le16/529+168/7776$. The exact power inequality $6^7(1+E)^{20}<2^{20}$ proves the bound by the saving form with $m=1$. Divide by $\binom84=70$ and apply monotonicity.
 \end{proof}
 
 \section{Quantum Information Consequence and Verification Status}

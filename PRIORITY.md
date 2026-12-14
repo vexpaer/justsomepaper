@@ -211,6 +211,9 @@ This register preserves the repository's recorded priority assessments and attri
 | [Sethuraman–Elumalai Conjecture — cycles with parallel Pₖ-chords](papers/sethuraman-elumalai-parallel-chords/PRIORITY.md) | Mathematics: 🟡 provisional first complete proof for all n ≥ 6 and even k ≥ 4; Gallian’s 29th-edition survey (2026-11-06, §2.2) still records the all-even-k statement as a conjecture and lists only k = 3, 4, 6, 8, 10 as proved. Lean: 🟡 provisional first public end-to-end formalization; targeted exact-name GitHub searches found no earlier implementation. |
 | [Ichishima–Oshima (2011) — mK_{s,t} super edge-magic deficiency conjecture](papers/ichishima-oshima-mkst-deficiency/PRIORITY.md) | Mathematics: 🟡 provisional first public refutation via two infinite counterexample families; exact values for general parameters remain open, and the m=1 and (2,2) cases are prior. Lean: 🟡 provisional first formalization of both infinite families and the mK22 parity lower bound; generic SEM foundations and book/two-star work are prior. |
 
+
+| [Shiu–Lam odd-rim wheels and odd-path fans](papers/shiu-lam-odd-fans-wheels/PRIORITY.md) | Mathematics: 🟡 provisional first proof for the odd rim/path families $W_{2n+1}=K_1\vee C_{2n+1}$ and $F_{2n+1}=K_1\vee P_{2n+1}$; Gallian 29th ed. (2026), §7.3, ref. [3527], still lists them as open; Shiu–Lam (2005) covers even rim/path sizes. Lean: 🟡 provisional first public formalization; targeted exact-name GitHub/web searches found no equivalent. Each graph has order $2n+2$; “odd” refers to rim/path size. |
+
 ### Discrete optimization
 
 | Paper | Recorded priority and prior work |

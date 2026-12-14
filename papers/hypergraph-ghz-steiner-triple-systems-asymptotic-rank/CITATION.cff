@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: "Exact Asymptotic GHZ Entanglement Cost and Non-Classical CAT(0) Overhead of 3-Uniform Hypergraph Quantum Networks, Steiner Triple Systems, and Complete Hypergraphs"
+message: "If you use this work, please cite it using the metadata below."
+type: article
+authors:
+  - name: "vexpaer / justsomepaper Research Track"
+date-released: "2026-12-13"
+repository-code: "https://github.com/vexpaer/justsomepaper"
+keywords:
+  - quantum information
+  - hypergraph quantum networks
+  - GHZ entanglement cost
+  - Steiner triple systems
+  - asymptotic tensor rank
+  - asymptotic spectrum of tensors
+  - CAT(0) geometry
+  - SLOCC irreversibility

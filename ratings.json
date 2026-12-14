@@ -24,9 +24,15 @@
     "P": 158,
     "D": 55,
     "T": 11,
-    "Pending": 26
+    "Pending": 27
   },
   "projects": {
+    "papers/hypergraph-ghz-steiner-triple-systems-asymptotic-rank": {
+      "grade": null,
+      "assessment": "pending",
+      "total": null,
+      "basis": "Pending independent O.W.L. assessment. Exact asymptotic GHZ entanglement cost (asymptotic tensor rank exponent Gamma_F) and non-classical CAT(0) overhead for 3-uniform hypergraph quantum networks over every field F: Euclidean mean-width blindness & universal shadow sandwich yielding exact Gamma_F = MaxCut = lambda*m^2/2 for all even-order 2-(2m,3,lambda) BIBDs and K_{2m}^(3); exact closed form Gamma_F(STS(v)) = v^2/8 = MaxCut + 1/8 for every Steiner triple system with v = 1,9 mod 12 and strict super-MaxCut for all v = 3,7 mod 12 (Fano plane F_7 in [97/16, 49/8]); complete parity phase transition for K_N^(3) and K_{m,...,m}^(3); higher-uniformity separation on K_{2r-1}^(r) for all r >= 3; and exact asymptotic SLOCC irreversibility ratios; unformalized in Lean 4, exact rational/SymPy verification 5/5 PASS."
+    },
     "papers/quantum-slocc-entanglement-routing-cat0-gaps": {
       "grade": null,
       "assessment": "pending",

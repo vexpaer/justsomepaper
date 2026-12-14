@@ -1,14 +1,11 @@
-# O.W.L. reassessment, 2026-12-14
+# O.W.L. reassessment: provisional A / 72
 
-**🦌 A / 70, provisional** under O.W.L. v1.3. This applies to the corrected written results, not the earlier unsupported strict asymptotic RVB claim.
+Assessment date: 2026-12-14. Policy: v1.3.
 
-| Component | Score | Basis |
-| --- | ---: | --- |
-| Difficulty | 18 | Exact nonlinear spectral optimization and an all-power Koszul injectivity argument. |
-| Originality | 17 | Six-merge anisotropic bound, exact profile audit, and explicit RVB commutator lift; the rectangular spectrum, folding method, and Euclidean cut mixture are prior inputs. |
-| Importance | 12 | Addresses concrete plaquette-resource rates and finite obstructions. It does not determine unrestricted conversions or the RVB asymptotic rank. |
-| Reach | 12 | Covers every four-colorable closed surface and every tensor power of the nonzero RVB perturbation. |
-| History / attention | 7 | Connects to the published resource-theory and PEPS literature; not scored as a resolution of the broader spin-liquid problem. |
-| Method innovation | 4 | Combines nonlinear three-site pricing with color averaging and an explicit power-stable commutator test. |
+| Difficulty | Originality | Importance | Reach | History and attention | Method |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 18 | 18 | 13 | 13 | 6 | 4 |
 
-A's component and total gates are met; E's total and O's impact gates are not. Evidence: [manuscript](paper.tex), [exact finite checker](verify_round14.py), [Christandl et al. 2024](https://arxiv.org/abs/2307.07394v3), and [Zhou's third-order spectrum](https://arxiv.org/abs/2611.38525v3). Priority of the specific new refinements remains provisional; no Lean proof.
+The checked surface rate and all-power Koszul obstruction remain in force. The revision adds a local, strict asymptotic irreversibility certificate and extends the alternating-tensor bound to perturbations supported on a plane and rank-one perturbations away from a determinantal cancellation locus. The balanced small-CW bound and the local EPR preparation upper bound are credited to their respective sources. The cancellation locus is excluded from the strict theorem, and neither optimality of the unrestricted surface rate nor an exact lattice asymptotic conversion threshold is claimed. The contribution passes A, not the E threshold or the independent O impact gate.
+
+Evidence: [paper](paper.tex), [surface/Koszul checks](verify_round14.py), [alternating determinant and support checks](verify_rank_one.py), and the [independent capped-tensor block proof](https://github.com/vexpaer/justsomepaper/tree/a5bc92a32de5dc8d1a2beba00947c277a6f57c30/papers/excitation-capped-w-state-bjorklund-kaski-asymptotic-rank). No Lean formalization.

@@ -82,16 +82,16 @@
     "papers/tensor-network-euclidean-spectral-barriers": {
       "grade": "A",
       "assessment": "provisional",
-      "total": 70,
+      "total": 72,
       "dimensions": {
         "difficulty": 18,
-        "originality": 17,
-        "importance": 12,
-        "reach": 12,
-        "history_attention": 7,
+        "originality": 18,
+        "importance": 13,
+        "reach": 13,
+        "history_attention": 6,
         "method_innovation": 4
       },
-      "basis": "Anisotropic six-merge bound 8−4√3 for all four-colorable closed surfaces, best grouped icosahedron certificate 81/74, and an all-power RVB Koszul flattening giving border rank at least 3^n+2. Does not claim a strict asymptotic RVB obstruction or an unrestricted conversion threshold. Exact finite checks, Lean-unformalized.",
+      "basis": "Maintains the six-merge rate, exact three-block icosahedron certificate and grouped Koszul obstruction. Independently proves a strict asymptotic rank gap for the local RVB plaquette and the specified plane-supported and generic rank-one perturbations of the alternating tensor. No statement about exact unrestricted lattice asymptotic rates or the cancellation hypersurface's strict rank gap.",
       "gate_checks": {
         "A": true,
         "E": false,
@@ -101,8 +101,7 @@
         "papers/tensor-network-euclidean-spectral-barriers/RATING.md",
         "papers/tensor-network-euclidean-spectral-barriers/paper.tex",
         "papers/tensor-network-euclidean-spectral-barriers/verify_round14.py",
-        "https://arxiv.org/abs/2307.07394v3",
-        "https://arxiv.org/abs/2611.38525v3"
+        "papers/tensor-network-euclidean-spectral-barriers/verify_rank_one.py"
       ],
       "assessment_date": "2026-12-14"
     },

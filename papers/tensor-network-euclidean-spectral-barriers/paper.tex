@@ -16,7 +16,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-For every properly four-colorable closed surface triangulation, converting face GHZ resources into edge EPR resources requires $\log_D r\ge8-4\sqrt3$. This improves the worst-case equilateral three-block certificate $15/14$ by averaging anisotropic spectral witnesses over the six color merges. We give an exact one-variable optimization for each fixed tripartition and certify that the best three-block obstruction on the icosahedron remains $81/74$. Separately, the standard RVB plaquette tensor has a full-column-rank Koszul flattening in every grouped tensor power, giving border rank at least $3^n+2$ in every power $n\ge1$. The latter provides finite and border obstructions on foldable kagome and triangular networks, but does not yield a strict asymptotic rank gap. We distinguish the original isomorphism and folding results from the new certificates. No end-to-end Lean formalization is claimed.
+For every properly four-colorable closed surface triangulation, converting face GHZ resources into edge EPR resources requires $\log_D r\ge8-4\sqrt3$. This improves the worst-case equilateral three-block certificate $15/14$ by averaging anisotropic spectral witnesses over the six color merges. We give an exact one-variable optimization for each fixed tripartition and certify that the best three-block obstruction on the icosahedron remains $81/74$. Separately, the standard RVB plaquette tensor has a full-column-rank Koszul flattening in every grouped tensor power, giving border rank at least $3^n+2$ in every power $n\ge1$. The grouped Koszul calculation provides finite and border obstructions on foldable kagome and triangular networks. A separate equilateral block argument gives a strict asymptotic rank gap for the local plaquette and for rank-one perturbations of the alternating tensor away from an explicit cancellation hypersurface. We distinguish the original isomorphism and folding results from the new certificates. No end-to-end Lean formalization is claimed.
 \end{abstract}
 
 \section{Tensor-network and spectral conventions}
@@ -85,7 +85,72 @@ Over $\C$ put $\lambda_t=\sum_{i,j,k=0}^2\epsilon_{ijk}|ijk\rangle+t|222\rangle$
   \varepsilon^{-1}D(\varepsilon)^{\otimes3}\lambda_t
        = A_3+t\varepsilon^2|222\rangle.
 \]
-Thus $\lambda_t$ degenerates to the alternating tensor $A_3$ and $\QQ(\lambda_t)=3$ by the tight-support subrank formula for $A_3$ and the dimension upper bound. The cited single-plaquette $\EPR_2$ triangle degeneration to $\lambda$~\cite[Section 5.3]{CLSWW} gives $\RR(\lambda)\le2^{9/4}$. The same bound applies to $\lambda_t$ over $\C$: by a common diagonal rescaling in the three modes and overall rescaling, any nonzero $t$ can be changed to $1$. This leaves the strict asymptotic comparison with $3$ open; we use no unverified strict bound for $A_3$.
+Thus $\lambda_t$ degenerates to the alternating tensor $A_3$ and $\QQ(\lambda_t)=3$ by the tight-support subrank formula for $A_3$ and the dimension upper bound. The cited single-plaquette $\EPR_2$ triangle degeneration to $\lambda$~\cite[Section 5.3]{CLSWW} gives $\RR(\lambda)\le2^{9/4}$. The same bound applies to $\lambda_t$ over $\C$: by a common diagonal rescaling in the three modes and overall rescaling, any nonzero $t$ can be changed to $1$.
+
+\begin{theorem}[Perturbation bounds]
+\label{thm:rank-one}
+Let $V=\F^3$ and let $A_3$ be the alternating tensor on $V$,
+where the coefficients are reduced in $\F$.
+For $S=A_3+u\otimes v\otimes w$ one has $\QQ(S)=3$ over every field.
+If $1+\det[u\ v\ w]\ne0$, then
+\[
+     \RR(S)\ge 3\cdot2^{1/12}>3.
+\]
+The same rank and subrank conclusions hold for $A_3+P$ with
+any $P\in U^{\otimes3}$ and any two-dimensional $U\subset V$.
+The strict rank comparison is not asserted on the cancellation
+hypersurface $1+\det[u\ v\ w]=0$.
+\end{theorem}
+\begin{proof}
+First consider any tensor with nonzero coefficients on all six
+permutation entries of $(0,1,2)$, and no other entries.
+Split each mode into $\langle e_0\rangle$ and
+$\langle e_1,e_2\rangle$. The outer support contains precisely
+the three permutations of $(0,1,1)$. The inner blocks are
+$2\times2$ anti-diagonal matrices with both entries nonzero,
+hence all are rank-two bipartite resources on their respective
+pairs. The equilateral spectral point values each at $2^{3/4}$.
+Use uniform outer block frequencies. The marginal types uniquely
+determine those frequencies, and the scalar tight monomial
+subrank argument, lifted blockwise as in~\cite{WCapped,CVZ},
+yields $2^{h_2(1/3)}2^{3/4}=3\cdot2^{1/12}$.
+This balanced laser calculation for the corresponding symmetric
+small-CW tensor is prior~\cite[Remark~7.2]{Tomar}; the same
+argument just given does not depend on the six nonzero coefficients.
+The permutation support is itself tight since $i+j+k=3$
+with injective weights, and uniform measure on either parity
+class attains subrank three.
+
+If $P$ is supported on a plane, apply a common invertible basis
+change in all three modes, so that $U=\langle e_0,e_1\rangle$.
+The alternating part is multiplied by the nonzero determinant
+of the change of basis. Scale both plane vectors by $\varepsilon$
+and keep the complement unchanged. The alternating part has degree
+two in $\varepsilon$ and every term in $P$ has degree three.
+Division by $\varepsilon^2$ and degeneration give $A_3$ up to
+scalar. This includes the rank-one case with dependent $u,v,w$.
+
+For independent $u,v,w$, apply the common basis change carrying
+them respectively to $e_0,e_1,e_2$ and normalize the alternating
+coefficient. The tensor becomes
+$A_3+\det[u\ v\ w]|012\rangle$. It has all six nonzero permutation
+entries except when $1+\det[u\ v\ w]=0$. In that case it still
+contains the intact odd parity class, and the tight theorem gives
+subrank three even though the rank bound using all three invertible
+blocks no longer applies. The ambient dimension bounds subrank
+by three in all cases.
+\end{proof}
+
+For the complex local RVB plaquette $\lambda_t$, this gives
+\[
+ 3=\QQ(\lambda_t)<3\cdot2^{1/12}\le\RR(\lambda_t)\le 2^{9/4}.
+\]
+It is therefore strictly asymptotically irreversible as a
+\emph{single plaquette}; in the usual GHZ rate convention the
+product of the two rates is at least $1+1/(12\log_2 3)$.
+This is separate from the finite lattice-fold obstruction below.
+
+
 
 \begin{theorem}\label{thm:rvb}
 For every $n\ge1$, the $p=1$ Koszul flattening of the grouped tensor $\lambda_t^{\otimes n}$ is injective. Therefore
@@ -99,16 +164,16 @@ For slice maps $M_i:B^*\to C$, the kernel of this flattening is the collection o
 \end{proof}
 
 \begin{corollary}
-On the kagome and triangular folding families of~\cite[Lemma 10 and Theorem 11]{CLSWW}, the rank-three GHZ plaquette network does not degenerate to the RVB plaquette network. The generalized flattenings give $r^2\ge11$ and $r^6\ge731$ respectively; in both cases $r\ge4$ for integer $r$. No strict $r=3$ asymptotic exclusion follows.
+On the kagome and triangular folding families of~\cite[Lemma 10 and Theorem 11]{CLSWW}, the rank-three GHZ plaquette network does not degenerate to the RVB plaquette network. The generalized flattenings give $r^2\ge11$ and $r^6\ge731$ respectively; in both cases $r\ge4$ for integer $r$. These lattice conclusions use finite folding. We do not infer the unrestricted lattice asymptotic rate from the separate local result.
 \end{corollary}
 \begin{proof}
-The cited fold replaces the target plaquette tensor by its grouped second or sixth power. The generalized flattening bound with the above map is $r^k\ge (3^k)^2/(3^k-1)$ for $k=2$ or $6$. Since $r^k$ is an integer, it is at least $3^k+2$. The all-power lower bound has $n$th root tending to $3$, so it cannot establish a strict asymptotic rank gap.
+The cited fold replaces the target plaquette tensor by its grouped second or sixth power. The generalized flattening bound with the above map is $r^k\ge (3^k)^2/(3^k-1)$ for $k=2$ or $6$. Since $r^k$ is an integer, it is at least $3^k+2$. The all-power lower bound has $n$th root tending to $3$, so this Koszul bound by itself cannot establish a strict asymptotic rank gap.
 \end{proof}
 
 \section{Euclidean mean-width and verification scope}
 The genuine Euclidean normalized price system is distinct from the three-site non-Euclidean extremal spectral points. Gaussian projection and the layer-cake formula express its normalized shared-label values as a probability mixture of bipartition cuts~\cite[Section 4.3]{Zhou}. For any weights on EPR edges and GHZ hyperedges the ratio of their total Euclidean prices is therefore no larger than the best ratio of crossing weights on one cut (if a zero denominator cut has positive numerator, the bound is infinite). This follows by integrating both crossing functions against the same positive threshold measure. In particular it cannot close the obstruction gap on a closed surface, where the cut ratios equal one whenever the denominator is nonzero. We credit this observation to the mean-width and cut-mixture results already in the cited sources.
 
-The verification scripts replay every icosahedral partition, exact scalar comparisons for the six-merge formula, and the Koszul slice matrices. They do not assert Lean verification, optimality outside the prescribed three-site tests, or the unknown unrestricted RVB exponent. AI assistance was used in proof exploration and checks.
+The verification scripts replay every icosahedral partition, exact scalar comparisons for the six-merge formula, the Koszul slice matrices, and the alternating-support coefficient checks. They do not assert Lean verification, optimality outside the prescribed three-site tests, or the unknown unrestricted RVB exponent. AI assistance was used in proof exploration and checks.
 
 \begin{thebibliography}{9}
 \bibitem{CLVW} M.~Christandl, A.~Lucia, P.~Vrana and A.~H.~Werner, \emph{Tensor network representations from the geometry of entangled states}, SciPost Phys. 9, 042 (2020), \href{https://doi.org/10.21468/SciPostPhys.9.3.042}{DOI}.
@@ -120,5 +185,10 @@ The verification scripts replay every icosahedral partition, exact scalar compar
 \bibitem{OpenAIomega} OpenAI, \emph{The matrix multiplication exponent is nine fourths}, Nov. 24, 2026, \href{https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf}{manuscript}.
 \bibitem{Rectangular} P.~Uzna\'nski, \emph{Rectangular matrix multiplication from shared-leg entropy}, \href{https://arxiv.org/abs/2610.10494}{arXiv:2610.10494}; A.~Amanov, M.~van den Berg and J.~Zuiddam, \emph{Multiplying matrices via polynomials: exposition and barriers}, \href{https://arxiv.org/abs/2610.30054}{arXiv:2610.30054}.
 \bibitem{Companion} X.~Wang, \emph{Hypergraph SLOCC irreversibility and CAT(0) spectral geometry}, \url{https://github.com/vexpaer/justsomepaper/tree/main/papers/hypergraph-slocc-irreversibility-cat0}.
+\bibitem{WCapped} X.~Wang, \emph{Rank and subrank of excitation-capped W tensors},
+Lemma~1.1 and Section~2,
+\url{https://github.com/vexpaer/justsomepaper/tree/a5bc92a32de5dc8d1a2beba00947c277a6f57c30/papers/excitation-capped-w-state-bjorklund-kaski-asymptotic-rank}.
+\bibitem{Tomar} T.~S.~Tomar, \emph{Euclidean prices for tensors and graphs}, v4,
+\href{https://hexagonmath.org/2612.00226v4}{Hexagon 2612.00226v4}.
 \end{thebibliography}
 \end{document}

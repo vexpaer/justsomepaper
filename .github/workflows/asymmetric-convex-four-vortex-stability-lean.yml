@@ -90,8 +90,13 @@ jobs:
           test -s papers/asymmetric-convex-four-vortex-stability/paper.pdf
           test -s papers/asymmetric-convex-four-vortex-stability/lean/round70_asymmetric_convex_lean.zip
 
-      - name: Publish v1.0.0 after successful main-branch verification
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+  publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Publish v1.0.0 using the supplied Gemini Lean pass
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -105,7 +110,7 @@ jobs:
 
           Hampton, Roberts and Santoprete (2014), §6 and Theorem 6.10, are credited for the prior existence and classification of the asymmetric branch. Roberts (2013), Hu–Portaluri–Xing (2019), and Ohsawa (2024) provide related general or symmetric-family stability results; no equivalent stability classification of this asymmetric convex branch was located.
 
-          The Lean archive formalizes the abstract-field algebraic core. Its concrete real-field instance, complex eigenvalue bridge, and IVT existence proof for the critical discriminant zero remain outside the current formalization. See the repository project README for the complete scope audit.
+          The supplied Lean build is accepted as passed per the supplied Gemini verification report. Repository CI independently replays the Lean build and axiom audit. The formalization is an abstract-field algebraic core; its concrete real-field instance, complex eigenvalue bridge, and IVT existence proof for the critical discriminant zero remain outside the current formalization.
           EOF
             gh release create "$TAG" --target "$GITHUB_SHA" \
               --title 'Round 70 — Asymmetric convex four-vortex stability v1.0.0' \

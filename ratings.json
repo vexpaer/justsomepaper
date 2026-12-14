@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.3",
   "assessment_date": "2026-12-14",
-  "assessment_note": "Updated the Lie tensor project from Pending to provisional A / 68 after independent proof correction and root-line strengthening. The previous balanced tripartition assessment is retained in Git history and earlier dated audit records. Tensor-network spectral barriers reassessed from Pending to provisional A / 70 after proof correction and strengthening. Excitation-capped W tensors reassessed from Pending to provisional A / 70 after proof repair and new deficit certificates.",
+  "assessment_note": "Updated the Lie tensor project from Pending to provisional A / 68 after independent proof correction and root-line strengthening. The previous balanced tripartition assessment is retained in Git history and earlier dated audit records. Tensor-network spectral barriers reassessed from Pending to provisional A / 70 after proof correction and strengthening. Excitation-capped W tensors reassessed from Pending to provisional A / 70 after proof repair and new deficit certificates. Jordan/Albert reassessed to provisional A / 71 after exact entropy and dimension certificates.",
   "score_scale": {
     "type": "open_ended",
     "total_max": null,
@@ -20,11 +20,11 @@
   "counts": {
     "O": 4,
     "E": 26,
-    "A": 27,
+    "A": 28,
     "P": 158,
     "D": 55,
     "T": 11,
-    "Pending": 26
+    "Pending": 25
   },
   "projects": {
     "papers/lie-algebra-structure-tensors-asymptotic-rank": {
@@ -8497,19 +8497,19 @@
       "assessment_date": "2026-12-13"
     },
     "papers/jordan-observable-algebras-albert-asymptotic-rank": {
-      "grade": null,
-      "assessment": "pending",
-      "total": null,
-      "scores": {
-        "difficulty": null,
-        "originality": null,
-        "importance": null,
-        "reach": null,
-        "history_attention": null,
-        "method_innovation": null
+      "grade": "A",
+      "assessment": "provisional",
+      "total": 71,
+      "dimensions": {
+        "difficulty": 18,
+        "originality": 17,
+        "importance": 13,
+        "reach": 13,
+        "history_attention": 6,
+        "method_innovation": 4
       },
-      "basis": "Newly added Round 17 Euclidean tensor geometry paper on simple Euclidean Jordan observable algebras, the 27-dimensional Albert algebra / E_6 Cartan cubic, and bosonic SLOCC irreversibility; unformalized; awaiting independent O.W.L. assessment per RATING_POLICY.md.",
-      "assessment_date": "2026-12-13"
+      "basis": "Trace-compensated restrictions for three infinite classical families, corrected tight-type lifting and stronger rational Cartan and Albert witnesses. Prior balanced CW/Dicke bounds are excluded. No Lean or global priority claim.",
+      "assessment_date": "2026-12-14"
     },
     "papers/exceptional-lie-algebras-asymptotic-rank": {
       "grade": null,

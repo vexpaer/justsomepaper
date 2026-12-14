@@ -134,7 +134,8 @@ private lemma rowEpsTri_cyc (T : CubicCoeffs) (hT : CubicSymmetric T) (r1 s1 j :
       rw [eps_cyc_fin r2 s2 a, ← hT.2 (s1, s2) (r1, r2) (j, a), ← hT.1 (r1, r2) (s1, s2) (j, a)]
 
 /-- Every double-epsilon contraction of a symmetric cubic has scalar
-first partial trace. This is a finite algebraic identity. -/\ntheorem cubicContract_row_scalar (T : CubicCoeffs) (hT : CubicSymmetric T)
+first partial trace. This is a finite algebraic identity. -/
+theorem cubicContract_row_scalar (T : CubicCoeffs) (hT : CubicSymmetric T)
     (i j : Fin 3) :
     (∑ a : Fin 3, cubicContract T (i,a) (j,a)) =
       if i=j then ∑ a : Fin 3, cubicContract T (0,a) (0,a) else 0 := by
@@ -164,7 +165,8 @@ private lemma cubicContract_swapCoord (T : CubicCoeffs) (k l : Coord) :
   rcases r with ⟨r1, r2⟩
   rcases s with ⟨s1, s2⟩
   simp only [Equiv.prodComm_apply, Prod.swap_prod_mk, ePair]
-  rw [mul_comm]
+  push_cast
+  ring
 
 theorem cubicContract_col_scalar (T : CubicCoeffs) (hT : CubicSymmetric T)
     (a b : Fin 3) :

@@ -125,8 +125,11 @@ theorem rotateHerm_D (O : R8Matrix) (hO : Oᵀ*O=1) (hO' : O*Oᵀ=1) (i j k : Fi
         O a i*O b j*O c k*normTraceRe a b c := by
   dsimp only [frameD, rotatedHermFrame]
   rw [rotateHerm_trace_triple]
-  simp only [Complex.re_sum,Complex.mul_re,Complex.mul_im,Complex.ofReal_re,Complex.ofReal_im,
-    zero_mul,mul_zero,sub_zero,add_zero,normTraceRe]
+  simp only [Complex.re_sum]
+  apply Finset.sum_congr rfl; intro a _
+  apply Finset.sum_congr rfl; intro b _
+  apply Finset.sum_congr rfl; intro c _
+  simp [Complex.mul_re, Complex.mul_im, normTraceRe]
 
 theorem rotateHerm_F (O : R8Matrix) (hO : Oᵀ*O=1) (hO' : O*Oᵀ=1) (i j k : Fin 8) :
     frameF (rotatedHermFrame O hO hO') i j k=
@@ -134,8 +137,11 @@ theorem rotateHerm_F (O : R8Matrix) (hO : Oᵀ*O=1) (hO' : O*Oᵀ=1) (i j k : Fi
         O a i*O b j*O c k*normTraceIm a b c := by
   dsimp only [frameF, rotatedHermFrame]
   rw [rotateHerm_trace_triple]
-  simp only [Complex.im_sum,Complex.mul_im,Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,
-    zero_mul,mul_zero,sub_zero,add_zero,normTraceIm]
+  simp only [Complex.im_sum]
+  apply Finset.sum_congr rfl; intro a _
+  apply Finset.sum_congr rfl; intro b _
+  apply Finset.sum_congr rfl; intro c _
+  simp [Complex.mul_re, Complex.mul_im, normTraceIm]
 
 /-- Kronecker lifts of a real orthogonal matrix preserve the Euclidean
 norm, on the tensor square and the tensor cube. -/
@@ -153,7 +159,9 @@ theorem kronecker_row_orthogonal {ι κ : Type*} [Fintype ι] [Fintype κ]
 theorem orthogonal_transpose_norm {ι : Type*} [Fintype ι] [DecidableEq ι]
     (O : Matrix ι ι ℝ) (hO : O*Oᵀ=1) (v : ι → ℝ) :
     (Oᵀ *ᵥ v) ⬝ᵥ (Oᵀ *ᵥ v)=v ⬝ᵥ v := by
-  rw [dotProduct_comm,← Matrix.dotProduct_transpose_mulVec,
-    Matrix.transpose_transpose,Matrix.mulVec_mulVec,hO,Matrix.one_mulVec]
+  have h1 : Oᵀ *ᵥ v = v ᵥ* O := by
+    ext i
+    simp [Matrix.mulVec, Matrix.vecMul, dotProduct, mul_comm]
+  rw [h1, Matrix.dotProduct_mulVec, Matrix.mulVec_mulVec, hO, Matrix.one_mulVec]
 
 end QutritWernerHolevo

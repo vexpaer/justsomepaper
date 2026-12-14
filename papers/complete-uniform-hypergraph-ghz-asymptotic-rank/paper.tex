@@ -353,6 +353,52 @@ Choose \(M=\lceil(L-1)/D\rceil\), \(q=2^M\), so \(M\le L/D\) and \(q^{-D}\le1/T\
 Finally, per step the old logarithmic denominator divided by the new one has natural logarithm \((\ln\ln r+O(1))/\ln r\): their unrounded main terms are respectively \((\ln r+2\ln\ln r+O(1))/\ln2\) and \((\ln r+\ln\ln r+O(1))/\ln2\). Ratios from \(2-1/r\) versus \(2(r-1)/r\) contribute \(O(1/r)\) per step; the \(\theta\) corrections contribute \(O(1/\ln r)\). The final odd step changes only a bounded factor. Summing, using \(\sum_{j\le r} \ln\ln j/\ln j\sim r\ln\ln r/\ln r\), gives the stated gain without changing the leading and linear terms.
 \end{proof}
 
+\subsection{Calibrating the logarithmic denominator}
+
+The coupled recurrence also admits a smaller logarithmic denominator. Put
+\[
+ A_r=\ln(4r),\qquad J_r=A_r+\ln A_r+1-\ln(\ln2)+10\frac{\ln A_r}{A_r}.
+\]
+Let \(R\) be the least integer with \(A_R\ge10\). Keep the preceding \(b_r,c_r\) below \(R\); from \(R\) onward define
+\[
+ \widehat b_r=\frac{\ln2\,(2-1/r)\widehat b_{r-1}}{J_r},
+ \qquad
+ \widehat c_r=\frac{\ln2\,(r-1)\widehat b_{r-1}}{rJ_r}.
+\]
+Then \(\delta_r(2r)\ge\widehat b_r\) and \(\delta_r(2r-1)\ge\widehat c_r\) over every field. In particular the new odd-vertex certificate improves the one of Theorem~\ref{thm:coupled} by a factor at least
+\[
+ \exp\!\left((\ln32-1-o(1))\,\frac{r}{\ln r}\right).
+\]
+This is an improvement in a proved bound, not an exact rank law.
+
+\begin{proof}
+Use the same first-layer certificate \(D\), with \(\widehat b\) in place of \(b\). The successive downward ratios of \(\widehat b\) are still at least five, including across \(R\), because \(J_r\ge A_r\ge10\). The estimates of Theorem~\ref{thm:coupled} therefore give at least \(2tD\) on intermediate layers, and \(r\ge rD\) on the last layer. In addition \(D\le 2(5/14)5^{-(r-5)}\le1/A_r\) for \(r\ge R\), by the same downward-ratio bound. For the last inequality one may use \(A_r\le r\) and \(2(5/14)5^{-(r-5)}\le 1/r\) for \(r\ge7\).
+
+Write \(A=A_r\), \(x_0=A+\ln A-\ln(\ln2)\) and take \(M=\lceil x_0/(D\ln2)\rceil\), \(q=2^M\). Then \(x=M D\ln2\) satisfies \(x_0\le x\le x_0+1/A\). The at most \(4r\) first-layer terms sum to at most \(4r e^{-x_0}=\ln2/A\). The intermediate terms sum to at most \(2z^2/(1-z)\le e^{-2A}\), where \(z=2r e^{-2x}\le e^{-A}/2\); the last layer sums to at most \((4e^{-x})^r\le e^{-2A}\). Hence
+\[
+ E\le \ln2/A+1/A^2,\qquad
+ 1-\log_2(1+E)\ge 1-1/A-2/A^2 .
+\]
+For \(A\ge10\), \(J_r\le 2A\) and \(J_r/A\le 1+(2\ln A+1-\ln(\ln2))/A\). These imply
+\[
+ J_r(1-1/A-2/A^2)-(x_0+1/A)
+ \ \ge\ \frac{8\ln A-6+\ln(\ln2)}{A}>0.
+\]
+Substituting into the saving form of Zhou's two-block bound proves the asserted recurrences, with multiplicity one in the even case and \(r\) in the odd case. The preceding effective denominator in natural units satisfies
+\[
+ \frac{L_r\ln2}{\theta_r}\ \ge\
+ \ln r+\ln\ln r+\ln(128/\ln2).
+\]
+In contrast, \(J_r=\ln r+\ln\ln r+\ln(4/\ln2)+1+o(1)\). The logarithmic improvement per step is therefore at least \((\ln32-1-o(1))/\ln r\), since the numerators agree in natural units. Sum over the even recurrence and the final odd step.
+\end{proof}
+
+\paragraph{Where an improvement must couple residual labels.}
+For a complement-pairing cut \(S\) with \(1\le |S|<r\), every retained support meeting \(S\) also meets its complement: its outside part has size at least \(r-|S|\). Therefore the factor of just those labels has full enumeration rank by the flattening across \(S\) and its complement. This precludes gaining from that factor in isolation, not from a joint rank argument. In the first layer \(S=\{v\}\), the retained supports are all \((r-1)\)-sets outside \(v\), and all sets consisting of \(v\) and an \(r\)-set outside it. When \(r\ge4\), a cut putting \(c\) outside vertices with \(v\) leaves exactly
+\[
+ \binom{c}{r}+\binom{c}{r-1}+\binom{2r-1-c}{r-1}
+\]
+labels unsplit. The last two terms are minimized at the two middle values by discrete convexity of binomial coefficients, and their minimum is \(r+1\). At \(c=r-1\) the first term vanishes. Thus the exact maximum flattening exponent over vertex cuts is \(\binom{2r}{r}-(r+1)\). This is a lower bound on the mixed-block rank exponent, not an equality to that exponent.
+
 \section{Quantum Information Consequence and Verification Status}
 \label{sec:qi}
 

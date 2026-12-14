@@ -10,7 +10,9 @@ An invertible zero-sum weighting kills mixed blocks with a hidden label without 
 
 The coupled odd–even recurrence gives a further factor $\exp((1+o(1))r\ln\ln r/\ln r)$ over that certificate. The even four-uniform absolute saving exceeds $5/14$ over every field and $4/11$ outside $\mathbb F_2$. The all-field five-uniform absolute savings exceed $1/31$ on nine vertices and $1/14$ on ten.
 
-[Paper source](paper.tex) · [O.W.L. A/74, provisional](RATING.md). Strictly asymptotic; no finite-copy, Lean or world-first claim. The verifier's integer/rational inequalities prove the finite certificates (some legacy trial parameters are selected numerically, then verified exactly).
+Calibrating the label dimension gives a further factor at least $\exp((\ln32-1-o(1))r/\ln r)$ over the preceding coupled certificate. For a first-layer even mixed block, the largest vertex-cut flattening exponent is exactly $\binom{2r}{r}-(r+1)$; this is not a claimed rank equality.
+
+[Paper source](paper.tex) · [O.W.L. A/69, provisional](RATING.md). Strictly asymptotic; no finite-copy, Lean or world-first claim. The verifier's integer/rational inequalities prove the finite certificates (some legacy trial parameters are selected numerically, then verified exactly).
 
 ```bash
 python3 verify_round24.py

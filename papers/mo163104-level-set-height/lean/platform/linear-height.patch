@@ -1,0 +1,77 @@
+--- a/MO163104Lean/LevelSetDecomp.lean
++++ b/MO163104Lean/LevelSetDecomp.lean
+@@ -467,6 +467,23 @@
+   have hfin := ArchimedeanOrderedField.le_trans _ _ _ h1 (ArchimedeanOrderedField.le_trans _ _ _ h3 h4)
+   rwa [ArchimedeanOrderedField.mul_comm (norm2Sq (slice v lam k)) (lam * lam)] at hfin
+ 
++theorem height_slice_linear_le {n : Nat} (v : Fin n → F) {lam : F} (hlam : 1 ≤ lam) (k : Int) :
++    norm1 (slice v lam k) * normInf (slice v lam k) ≤ lam * norm2Sq (slice v lam k) := by
++  have hlam_pos : 0 < lam := OF.lt_of_lt_of_le OF.zero_lt_one hlam
++  have hlam0 : lam ≠ 0 := (OF.ne_of_lt hlam_pos).symm
++  have h1 : norm1 (slice v lam k) * normInf (slice v lam k) ≤
++      norm1 (slice v lam k) * zpowF lam (k + 1) :=
++    OF.mul_le_mul_of_nonneg_left (normInf_slice_le v hlam_pos k)
++      (sumFin_nonneg (fun i => absF_nonneg _))
++  have h2 : norm1 (slice v lam k) * zpowF lam (k + 1) =
++      (norm1 (slice v lam k) * zpowF lam k) * lam := by
++    rw [zpowF_succ hlam0 k, ArchimedeanOrderedField.mul_assoc]
++  have h3 : (norm1 (slice v lam k) * zpowF lam k) * lam ≤ norm2Sq (slice v lam k) * lam :=
++    OF.mul_le_mul_of_nonneg_right (norm1_slice_mul_zpow_le v lam k) (OF.le_of_lt hlam_pos)
++  rw [h2] at h1
++  have hfin := ArchimedeanOrderedField.le_trans _ _ _ h1 h3
++  rwa [ArchimedeanOrderedField.mul_comm (norm2Sq (slice v lam k)) lam] at hfin
++
+ theorem dot_matVec_slice_sum {n : Nat} (A : Fin n → Fin n → F) (v : Fin n → F)
+     {lam : F} (hlam : 1 < lam) (kMin : Int) (M : Nat)
+     (hbounds : ∀ i : Fin n, v i ≠ 0 → zpowF lam kMin ≤ absF (v i) ∧ absF (v i) < zpowF lam (kMin + (M : Int))) :
+--- a/MO163104Lean/MainTheorem.lean
++++ b/MO163104Lean/MainTheorem.lean
+@@ -5,7 +5,7 @@
+     Archimedean ordered field F with eigenpair (v, mu), |mu| = rho > 0,
+     and row-sum bound sigma(A) <= K * rho (K >= 1) admits a nonzero vector x
+     with 225 * ||Ax||_2^2 >= 4 * rho^2 * ||x||_2^2 (so ||Ax||_2 >= (2/15) rho ||x||_2 > 0.1 rho ||x||_2)
+-    and norm1(x) * normInf(x) <= 9 * K^2 * ||x||_2^2 (so h(x) <= 9 * K^2 <= 10 * K^10).
++    and norm1(x) * normInf(x) <= 3 * K * ||x||_2^2 (and h(x) <= 10 * K^10).
+   - Height-restatement corollary (`mo163104_height_restatement`):
+     If S^2 <= K * rho^2 (i.e. h(A) <= K), the same conclusion holds.
+   - Exact bipartite level-decay witness (`bipartite_level_decay_witness`):
+@@ -539,7 +539,7 @@
+     ∃ x : Fin n → F, (x ≠ fun _ => 0) ∧
+       ofNat 225 * norm2Sq (matVec A x) ≥ ofNat 4 * (ρ * ρ) * norm2Sq x ∧
+       ofNat 100 * norm2Sq (matVec A x) ≥ (ρ * ρ) * norm2Sq x ∧
+-      norm1 x * normInf x ≤ (ofNat 9 * (K * K)) * norm2Sq x ∧
++      norm1 x * normInf x ≤ (ofNat 3 * K) * norm2Sq x ∧
+       norm1 x * normInf x ≤ (ofNat 10 * npowF K 10) * norm2Sq x := by
+   let lam : F := ofNat 3 * K
+   have h3pos : (0 : F) < ofNat 3 := ofNat_pos (by omega)
+@@ -592,20 +592,7 @@
+           ArchimedeanOrderedField.mul_inv_cancel (ofNat 4) (OF.ne_of_lt h4pos).symm,
+           ArchimedeanOrderedField.one_mul, ArchimedeanOrderedField.one_mul] at hdiv
+       exact hdiv
+-    · -- norm1 x * normInf x <= 9 * K^2 * norm2Sq x
+-      have h9 : (lam * lam) = ofNat 9 * (K * K) := by
+-        dsimp [lam]
+-        have h33 : (ofNat 3 : F) * ofNat 3 = ofNat 9 := by rw [← ofNat_mul 3 3]
+-        calc (ofNat 3 * K) * (ofNat 3 * K)
+-            = (ofNat 3 * ofNat 3) * (K * K) := by
+-                rw [ArchimedeanOrderedField.mul_assoc,
+-                    ← ArchimedeanOrderedField.mul_assoc K (ofNat 3) K,
+-                    ArchimedeanOrderedField.mul_comm K (ofNat 3),
+-                    ArchimedeanOrderedField.mul_assoc (ofNat 3) K K,
+-                    ← ArchimedeanOrderedField.mul_assoc]
+-          _ = ofNat 9 * (K * K) := by rw [h33]
+-      have hh := height_slice_le v hlam1 (kMin + (a0 : Int))
+-      rwa [h9] at hh
++    · exact height_slice_linear_le v hlam1 (kMin + (a0 : Int))
+     · -- 9 * K^2 <= 10 * K^10
+       have hh := height_slice_le v hlam1 (kMin + (a0 : Int))
+       have h9 : (lam * lam) = ofNat 9 * (K * K) := by
+@@ -1037,7 +1024,7 @@
+     ∃ x : Fin n → F, (x ≠ fun _ => 0) ∧
+       ofNat 225 * norm2Sq (matVec A x) ≥ ofNat 4 * (ρ * ρ) * norm2Sq x ∧
+       ofNat 100 * norm2Sq (matVec A x) ≥ (ρ * ρ) * norm2Sq x ∧
+-      norm1 x * normInf x ≤ (ofNat 9 * (K * K)) * norm2Sq x ∧
++      norm1 x * normInf x ≤ (ofNat 3 * K) * norm2Sq x ∧
+       norm1 x * normInf x ≤ (ofNat 10 * npowF K 10) * norm2Sq x := by
+   have hS0 : 0 ≤ S := by
+     cases n with

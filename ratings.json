@@ -24,9 +24,15 @@
     "P": 158,
     "D": 55,
     "T": 11,
-    "Pending": 25
+    "Pending": 26
   },
   "projects": {
+    "papers/quantum-slocc-entanglement-routing-cat0-gaps": {
+      "grade": null,
+      "assessment": "pending",
+      "total": null,
+      "basis": "Pending independent O.W.L. assessment. Asymptotic multipartite SLOCC entanglement routing strictly beats bipartite entanglement swapping on the minimal 5-vertex planar Seymour obstruction K_{2,3} (<= 7/6 vs 4/3), on all K_{2,s} (exact sharp Ptolemy rate (s-1)/2 + 1/(2s)), on every complete bipartite K_{r,s} (2<=r<=s, s>=3) and complete k-partite K_{m,...,m} (4/3x asymptotic speedup), via recursive K_{2,3} amplification tower (ratio -> 6/5), plus strict CAT(0) open-book separation sqrt(10)/3 > 1 = rho_cut; unformalized in Lean 4, exact rational/SymPy/LP verification 5/5 PASS."
+    },
     "papers/toroidal-prism-mobius-quantum-networks-asymptotic-rank": {
       "grade": null,
       "assessment": "pending",

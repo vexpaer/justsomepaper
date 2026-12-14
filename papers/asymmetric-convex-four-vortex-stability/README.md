@@ -51,6 +51,7 @@ with endpoint limits \(0\) and \(-1\), so the claimed range follows.
 - Python verifier: 4/4 tests pass in the supplied run.
 - The Python script includes one vacuous assertion ending in the literal condition "or True"; that assertion contributes no evidence. The numerical characteristic-polynomial checks and exact rational sign certificates are separate checks, not a proof of the universal statement.
 - The supplied manuscript is a PDF; no TeX source was included.
+- The manuscript also states nonlinear instability; the supplied Lean package does not formalize the unstable-manifold implication from a positive-real-part eigenvalue to nonlinear instability.
 - CI builds the supplied Lean project, runs the axiom audit, and executes the Python verifier.
 
 ## Files

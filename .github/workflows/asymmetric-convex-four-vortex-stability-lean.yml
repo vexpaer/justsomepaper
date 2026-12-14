@@ -104,18 +104,17 @@ jobs:
           TAG='asymmetric-convex-four-vortex-stability-v1.0.0'
           if gh release view "$TAG" >/dev/null 2>&1; then
             echo "Release $TAG already exists; leaving it unchanged."
-          else
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
             cat > "$RUNNER_TEMP/release-notes.md" <<'EOF'
           Provisional first proof of the exact characteristic-polynomial reduction, five-regime spectral classification, and universal instability of the asymmetric convex four-vortex relative-equilibrium branch with circulations (1,1,m,m), -1 < m < 0.
 
           Hampton, Roberts and Santoprete (2014), §6 and Theorem 6.10, are credited for the prior existence and classification of the asymmetric branch. Roberts (2013), Hu–Portaluri–Xing (2019), and Ohsawa (2024) provide related general or symmetric-family stability results; no equivalent stability classification of this asymmetric convex branch was located.
 
-          The supplied Lean build is accepted as passed per the supplied Gemini verification report. Repository CI independently replays the Lean build and axiom audit. The formalization is an abstract-field algebraic core; its concrete real-field instance, complex eigenvalue bridge, and IVT existence proof for the critical discriminant zero remain outside the current formalization.
+          The supplied Lean build is accepted as passed per the supplied Gemini verification report. Repository CI independently replays the Lean build and axiom audit. The formalization is an abstract-field algebraic core; its concrete real-field instance, complex eigenvalue bridge, and IVT existence proof for the critical discriminant zero remain outside the current formalization. The Python verifier is included in the repository alongside the paper and source archive.
           EOF
             gh release create "$TAG" --target "$GITHUB_SHA" \
               --title 'Round 70 — Asymmetric convex four-vortex stability v1.0.0' \
-              --notes-file "$RUNNER_TEMP/release-notes.md" \
-              papers/asymmetric-convex-four-vortex-stability/paper.pdf \
-              papers/asymmetric-convex-four-vortex-stability/verify_asymmetric_convex.py \
-              papers/asymmetric-convex-four-vortex-stability/lean/round70_asymmetric_convex_lean.zip
+              --notes-file "$RUNNER_TEMP/release-notes.md"
           fi
+          gh release upload "$TAG" papers/asymmetric-convex-four-vortex-stability/paper.pdf --clobber
+          gh release upload "$TAG" papers/asymmetric-convex-four-vortex-stability/lean/round70_asymmetric_convex_lean.zip --clobber

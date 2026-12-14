@@ -115,24 +115,15 @@ theorem gramAdj_trace_sq (H : CoordMatrix) (hH : Hᴴ=H)
   -- Expand only the two matrices, not the coefficients.
   rw [Matrix.sum_mul, Matrix.trace_sum, Complex.re_sum]
   simp_rw [Matrix.mul_sum, Matrix.trace_sum, Complex.re_sum]
-  simp only [Matrix.smul_mul, Matrix.mul_smul, Matrix.trace_smul, smul_eq_mul,
-    gramTensorBasis_pair]
-  have hterm (p q : Fin 8 × Fin 8) :
-      ((gramAdjCoeff H p.1 p.2 : ℂ) * ((gramAdjCoeff H q.1 q.2 : ℂ) * (if p = q then (1 : ℂ) else 0))).re =
-        gramAdjCoeff H p.1 p.2 * gramAdjCoeff H q.1 q.2 * (if p = q then 1 else 0) := by
-    by_cases h : p = q
-    · simp only [h, ↓reduceIte, mul_one, ← Complex.ofReal_mul, Complex.ofReal_re]
-    · simp only [if_neg h, mul_zero, Complex.zero_re]
-  simp_rw [hterm]
-  have hsum (p : Fin 8 × Fin 8) :
-      (∑ q : Fin 8 × Fin 8, gramAdjCoeff H p.1 p.2 * gramAdjCoeff H q.1 q.2 * (if p = q then 1 else 0)) =
-        gramAdjCoeff H p.1 p.2 ^ 2 := by
-    rw [Finset.sum_eq_single p]
-    · simp [pow_two]
-    · intro q _ hne; simp [Ne.symm hne]
-    · intro h; exact absurd (Finset.mem_univ p) h
-  simp_rw [hsum]
+  simp only [Matrix.smul_mul, Matrix.mul_smul, Matrix.trace_smul, smul_eq_mul]
   rw [Fintype.sum_prod_type]
+  apply Finset.sum_congr rfl; intro i _
+  apply Finset.sum_congr rfl; intro j _
+  rw [Finset.sum_eq_single (i, j)]
+  · rw [gramTensorBasis_pair, if_pos rfl, mul_one, ← Complex.ofReal_mul, Complex.ofReal_re, pow_two]
+  · intro q _ hne
+    rw [gramTensorBasis_pair, if_neg (Ne.symm hne), mul_zero, mul_zero, Complex.zero_re]
+  · intro h; exact absurd (Finset.mem_univ (i, j)) h
 
 theorem calQuadratic_kronecker (A B V : H3) :
     calQuadratic (A ⊗ₖ Bᵀ) V=Matrix.trace (A*V*B*Vᴴ) := by

@@ -85,7 +85,7 @@ theorem rotateTensor_slice (O : R8Matrix) (hO : Oᵀ*O=1) (hO' : O*Oᵀ=1)
     intro c _
     ring
   simp_rw [hentry,pow_two]
-  rw [← Fintype.sum_prod_type]
+  rw [← Fintype.sum_prod_type (f := fun p : Fin 8 × Fin 8 => (Pᵀ *ᵥ z) p * (Pᵀ *ᵥ z) p)]
   change (Pᵀ *ᵥ z) ⬝ᵥ (Pᵀ *ᵥ z)=C
   rw [orthogonal_transpose_norm P hP]
   change (M *ᵥ v) ⬝ᵥ (M *ᵥ v)=C

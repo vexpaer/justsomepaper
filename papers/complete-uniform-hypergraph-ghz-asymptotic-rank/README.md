@@ -8,8 +8,11 @@ as $r\to\infty$. This improves the preceding uniform certificate by $2^{r+o(r)}$
 
 An invertible zero-sum weighting kills mixed blocks with a hidden label without changing either pure block. For even complement pairing it erases the balanced terms over **every field**, giving a fractional saving strictly above **1/200** for the complete four-uniform tensor on any $k\ge8$. The unweighted balanced-block rank statement remains true; it is a different construction.
 
-[Paper source](paper.tex) · [O.W.L. A/74, provisional](RATING.md). Strictly asymptotic; no finite-copy, Lean or world-first claim. The verifier's integer/rational inequalities prove the finite certificates (some legacy trial parameters are selected numerically, then verified exactly).
+The coupled odd–even recurrence gives a further factor $\exp((1+o(1))r\ln\ln r/\ln r)$ over that certificate. The even four-uniform absolute saving exceeds $5/14$ over every field and $4/11$ outside $\mathbb F_2$. The all-field five-uniform absolute savings exceed $1/31$ on nine vertices and $1/14$ on ten.
+
+[Paper source](paper.tex) · [O.W.L. A/75, provisional](RATING.md). Strictly asymptotic; no finite-copy, Lean or world-first claim. The verifier's integer/rational inequalities prove the finite certificates (some legacy trial parameters are selected numerically, then verified exactly).
 
 ```bash
 python3 verify_round24.py
+node verify_coupled.js
 ```

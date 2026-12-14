@@ -325,6 +325,34 @@ For every field $\delta_4(8)>7/20$ and hence $\sigma_4(k)>1/200$ for every $k\ge
 For the complement pairing at $k=8$, a balanced mixed cut has the empty position $A=S$ and is erased by Lemma~\ref{lem:zerosum}. At $t=\min(|S|,8-|S|)=1,2,3$, take the positions $A\supseteq S$ on the smaller side. The retained sublist on the complement is $K_{8-t}^{(4-t)}$; for $t=3$ its five singleton labels give saving five. Thus the respective savings are at least $7/2,5,5$, using the known rank exponents of the complete triple and graph tensors. The counts are $16,56,112$. At $q=6$, $\lfloor6^{7/2}\rfloor=529$ and $E\le16/529+168/7776$. The exact power inequality $6^7(1+E)^{20}<2^{20}$ proves the bound by the saving form with $m=1$. Divide by $\binom84=70$ and apply monotonicity.
 \end{proof}
 
+\subsection{A coupled odd--even recurrence and a second-order gain}
+
+The zero-sum refinement works whenever all \(q\) labels admit nonzero weights summing to zero. For odd \(q\ge3\) over any field other than \(\mathbb F_2\), choose three weights \(1,u,-1-u\) with \(u\notin\{0,-1\}\) and fill the remaining slots with \(1,-1\) pairs. Over \(\mathbb F_2\) odd \(q\) cannot work by this scalar weighting, because all nonzero weights equal one.
+
+\begin{theorem}[Coupled recurrence]\label{thm:coupled}
+Set \(b_4=5/14\), \(b_5=1/14\), \(c_5=1/31\). For \(r\ge6\), write \(\ell=\lceil\log_2 r\rceil\), \(T=64r\ell\), \(L=1+\lceil\log_2 T\rceil\), and \(\theta=1-1/(4\ell)\), and set
+\[
+ b_r=\frac{\theta(2-1/r)b_{r-1}}{L},\qquad
+ c_r=\frac{\theta(r-1)b_{r-1}}{rL}.
+\]
+Over every field, \(\delta_r(2r)\ge b_r\) for \(r\ge4\) and \(\delta_r(2r-1)\ge c_r\) for \(r\ge5\). The fractional certificate \(c_r/\binom{2r-1}{r}\) improves the preceding \(a_r/\binom{2r-1}{r}\) by a factor
+\[
+ \exp\!\left((1+o(1))\frac{r\ln\ln r}{\ln r}\right).
+\]
+Over fields other than \(\mathbb F_2\), \(\delta_4(8)>4/11\).
+\end{theorem}
+\begin{proof}
+For \(b_4\), reuse the \(q=6\) bound \(E\le16/529+168/7776\); the exact inequality \(6^5(1+E)^{14}<2^{14}\) strengthens the base. With \(q=5\) and nonzero zero-sum labels the same argument uses \(E\le16/279+168/3125\) and \(5^4(1+E)^{11}<2^{11}\).
+
+On \(2r\) vertices, erase the middle layer and use \(S\subseteq A\) to retain a copy of \(K_{2r-t}^{(r-t)}\); at \(t=r-1\) this saves \(r+1\) singletons. The first-layer saving is at least \((2-1/r)b_{r-1}\) by normalized monotonicity from \(2r-2\) to \(2r-1\). On \(2r-1\) vertices, Lemma~\ref{lem:layer-saving} gives first-layer saving \((r-1)b_{r-1}\) directly. For \(r=5\), the even first-layer exponent is \(9/14\), and the remaining exponents for \(t=2,3,4\) are at least \(8,8,6\): \(K_8^{(3)}\) saves eight, \(K_7\) saves at least \(21/3\) by monotonicity and in fact \(35/4\) by the \(k^2/4\) complete-graph formula. Thus at \(q=2048\), use \(E\le20/134+330/q^8+420/q^6\) and \(q(1+E)^{14}<2^{14}\). For the odd base, the first exponent is \(10/7\), the next two are at least \(10\), and the last is five. At \(q=32\), use \(E\le18/141+240/q^{10}+252/q^5\) and \(q^5(1+E)^{31}<2^{31}\). All these power comparisons are exact; see \texttt{verify\_coupled.js}.
+
+For \(r\ge6\) let \(D\) be the respective first-layer bound. Both satisfy \(D\le5/14\), since \(r b_r\) decreases for \(r\ge5\). For \(2\le t\le r-2\), write \(s=r-t\). If \(s\ge4\), then \(b_s/b_{r-1}\ge5^{t-1}\), including \(b_4/b_5=5\). The odd layer is at least \(s b_s\), giving ratio to \(D\) at least \(4\cdot5^{t-1}/(t+3)\ge2t\). The even layer has the extra binomial ratio \(\binom{2s+t}{s}/\binom{2s}{s}\ge9/5\); dividing by \(D\le2b_{r-1}\) gives ratio at least \(9\cdot5^{t-1}/10\ge2t\). For \(s=2,3\) the known base fractions \(1/3,1/10\) give even-layer bounds \(\binom{r+2}{2}/3,\binom{r+3}{3}/10\) and odd-layer bounds \(r(r+1)/3,r(r+1)(r+2)/20\), all exceeding \(5r/7\ge2tD\) for \(r\ge6\).
+
+Choose \(M=\lceil(L-1)/D\rceil\), \(q=2^M\), so \(M\le L/D\) and \(q^{-D}\le1/T\). The first layer contributes at most \(4r/T=1/(16\ell)\); the intermediate layers at most \(2z^2/(1-z)<1/(64\ell)\), \(z=2r/T^2\); and the last at most \((4/T)^r\le4/T<1/(80\ell)\). Thus \(E<1/(8\ell)\), and \(\log_2(1+E)<1/(4\ell)\). The saving form with marginal multiplicity one or \(r\), respectively, proves \(b_r\) and \(c_r\).
+
+Finally, per step the old logarithmic denominator divided by the new one has natural logarithm \((\ln\ln r+O(1))/\ln r\): their unrounded main terms are respectively \((\ln r+2\ln\ln r+O(1))/\ln2\) and \((\ln r+\ln\ln r+O(1))/\ln2\). Ratios from \(2-1/r\) versus \(2(r-1)/r\) contribute \(O(1/r)\) per step; the \(\theta\) corrections contribute \(O(1/\ln r)\). The final odd step changes only a bounded factor. Summing, using \(\sum_{j\le r} \ln\ln j/\ln j\sim r\ln\ln r/\ln r\), gives the stated gain without changing the leading and linear terms.
+\end{proof}
+
 \section{Quantum Information Consequence and Verification Status}
 \label{sec:qi}
 

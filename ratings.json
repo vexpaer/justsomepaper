@@ -2,7 +2,7 @@
   "schema_version": 1,
   "policy_version": "1.3",
   "assessment_date": "2026-12-14",
-  "assessment_note": "Updated the Lie tensor project from Pending to provisional A / 68 after independent proof correction and root-line strengthening. The previous balanced tripartition assessment is retained in Git history and earlier dated audit records. Tensor-network spectral barriers reassessed from Pending to provisional A / 70 after proof correction and strengthening.",
+  "assessment_note": "Updated the Lie tensor project from Pending to provisional A / 68 after independent proof correction and root-line strengthening. The previous balanced tripartition assessment is retained in Git history and earlier dated audit records. Tensor-network spectral barriers reassessed from Pending to provisional A / 70 after proof correction and strengthening. Excitation-capped W tensors reassessed from Pending to provisional A / 70 after proof repair and new deficit certificates.",
   "score_scale": {
     "type": "open_ended",
     "total_max": null,
@@ -20,11 +20,11 @@
   "counts": {
     "O": 4,
     "E": 26,
-    "A": 26,
+    "A": 27,
     "P": 158,
     "D": 55,
     "T": 11,
-    "Pending": 27
+    "Pending": 26
   },
   "projects": {
     "papers/lie-algebra-structure-tensors-asymptotic-rank": {
@@ -54,32 +54,30 @@
       "assessment_date": "2026-12-14"
     },
     "papers/excitation-capped-w-state-bjorklund-kaski-asymptotic-rank": {
-      "grade": null,
-      "assessment": "pending",
-      "total": null,
-      "scores": {
-        "difficulty": null,
-        "originality": null,
-        "importance": null,
-        "reach": null,
-        "history_attention": null,
-        "method_innovation": null
+      "grade": "A",
+      "assessment": "provisional",
+      "total": 70,
+      "dimensions": {
+        "difficulty": 18,
+        "originality": 18,
+        "importance": 12,
+        "reach": 12,
+        "history_attention": 6,
+        "method_innovation": 4
       },
-      "basis": "Provisional first unconditional refutation of Strassen's Asymptotic Rank Conjecture for Bjorklund-Kaski's flagship 7x7x7 tensor Q_3 = Q_{3,2} (STOC 2024 arXiv:2310.11926) and excitation-capped k-copy W-states Q_{k,t} over every field F via equilateral Euclidean spectral geometry (OpenAI Preprint 379) + nested zero-entropy-penalty laser bounds: exact two-sided separation Q~(Q_3) <= F(Q_3) = 3+2*sqrt(3) < 7 < 3*2^(1/12)+2^(23/24)*3^(5/8) ~= 7.039283 <= R~(Q_3) <= 8 (sigma >= 1.002876, eta >= 1.045675); exact algebraic bounds for Q_{4,2} (10.8216 < 11 < 12.1827) and Q_{5,2} (F=15 < 16.9938) plus F(Q_{3m-1,m})=d_{3m-1,m}; sharpened phi(|W_3>) >= 1.943668 (r_* >= 0.958782) and infinite-family phase transition on alpha in (1/3, alpha_*) (alpha_* >= 0.381052) with exponential three-way separation Q~ << d << R~ <= 2^k (explicitly crediting balanced-tripartitioning-fermionic-asymptotic-rank at alpha=1/3, OpenAI Nov. 24, 2026 for general ARC, and Chen-Mao-Zhang Dec. 3, 2026 for Set Cover). Entered as Pending awaiting independent O-gate proof, scope, and priority audit under RATING_POLICY.md v1.3.",
-      "evidence": [
-        "papers/excitation-capped-w-state-bjorklund-kaski-asymptotic-rank/paper.tex",
-        "papers/excitation-capped-w-state-bjorklund-kaski-asymptotic-rank/verify_round15.py",
-        "papers/excitation-capped-w-state-bjorklund-kaski-asymptotic-rank/README.md"
-      ],
-      "assessment_scope": "Unformalized (未形式化); awaiting independent O-gate scope, proof, and priority audit.",
+      "basis": "Independently corrected minimum-entropy block extraction keeps the exact (all-field) Q3,2 lower bound above 7, proves corrected Q4,2 and Q5,2 bounds above 12.15 and 16.48, and extends algebraic subrank from deficits 0–4 to 0–7. The broader rank transition and algorithmic implications are not claimed.",
       "gate_checks": {
-        "A": null,
-        "B": null,
-        "C": null,
-        "D": null,
-        "E": null,
-        "F": null
-      }
+        "A": true,
+        "E": false,
+        "O": "not demonstrated; specific capped tensor families and not the first general ARC counterexample"
+      },
+      "evidence": [
+        "papers/excitation-capped-w-state-bjorklund-kaski-asymptotic-rank/RATING.md",
+        "papers/excitation-capped-w-state-bjorklund-kaski-asymptotic-rank/paper.tex",
+        "papers/excitation-capped-w-state-bjorklund-kaski-asymptotic-rank/verify_certificates.py",
+        "papers/excitation-capped-w-state-bjorklund-kaski-asymptotic-rank/PRIORITY.md"
+      ],
+      "assessment_date": "2026-12-14"
     },
     "papers/tensor-network-euclidean-spectral-barriers": {
       "grade": "A",

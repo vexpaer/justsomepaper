@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Historical calculation only. Unequal-marginal rank claims are superseded by verify_certificates.py.
 """
 Independent Verification Suite for Round 15:
 Asymptotic Rank Lower Bounds, Quantum Functionals, and SLOCC Irreversibility

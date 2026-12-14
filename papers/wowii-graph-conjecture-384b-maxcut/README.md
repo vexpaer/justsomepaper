@@ -1,6 +1,6 @@
 # WOWII Conjecture 384b — Max-Cut 2-domination partial bounds
 
-**Status:** partial result; the full Conjecture 384b remains open. Mathematical priority: 🟡 provisional first. Lean priority: 🟡 provisional first for this exact partial package.
+**Status:** partial result; the full Conjecture 384b remains open. The December 14, 2026 extension adds Theorems 4–5; mathematical and Lean priority are 🟡 provisional for those new results only.
 
 ## Official statement
 
@@ -31,6 +31,17 @@ The manuscript's own residual description is broader than an even-\(u\)-only sho
 \left\lceil |T|/2\right\rceil=\left\lceil u/2\right\rceil+1.
 \]
 Equivalently, the manuscript identifies \(|T|=u+2\), or \(|T|=u+1\) with \(u\) even. These cases are not proved in this package. No full resolution of Conjecture 384b is claimed.
+
+## 2026-12-14 extension: vertex-removal Max-Cut and small-\(V_3\) closure
+
+The [extension README](extension-2026-12-14/README.md), [corrected PDF](extension-2026-12-14/partial-progress.pdf), and [Lean source](extension-2026-12-14/lean/) add:
+
+1. **Vertex-removal Max-Cut:** for every \(u\in V_3\), \(2\gamma_2(G)\le2n-(|V_3|-1+|N_2(u)|)\). This closes cases with \(|N_2(u)|\ge3\), or \(|N_2(u)|\ge2\) when \(|V_3|\) is even.
+2. **Small-core closure:** Conjecture 384b holds for every connected simple graph with \(|V_3|\le4\).
+
+Theorem 1–3 of the extension overlap with the December 12 package and are not claimed as new. Theorem 4–5 are the new partial contributions, with mathematical and Lean priority both assessed as 🟡 provisional first. All five statements are formalized in the supplied Lean 4.36.0 project (report: 14/14 jobs, zero sorry/admit/native_decide, zero warnings). The independent Python verifier passed all four suites.
+
+**Corrected residual:** the theorem-level open regime is \(|V_3|\ge5\), \(|T(G)\cap\{0,1\}|=2\), with \(\max |N_2(u)|\le1\) for even \(|V_3|\) and \(\max |N_2(u)|\le2\) for odd \(|V_3|\). The finite core-and-attachment checks for \(|V_3|=5,6\) are not a universal proof.
 
 ## Prior-art and priority audit
 

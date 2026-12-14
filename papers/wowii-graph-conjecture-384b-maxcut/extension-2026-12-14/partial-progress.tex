@@ -1,8 +1,10 @@
-\documentclass[11pt]{article}
+﻿\documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
 \usepackage{hyperref}
+
+
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -11,32 +13,46 @@
 \newtheorem{definition}{Definition}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
+
+
 \title{Partial Progress on Written on the Wall II Conjecture 384b:\\
 2-Domination and Distinct Vertex Triangle Counts}
 \author{Ximing Wang}
 \date{December 14, 2026}
+
+
 \begin{document}
 \maketitle
+
+
 \begin{abstract}
 We report partial theoretical, formal, and computational progress on Conjecture~384b from the \emph{Written on the Wall II} (WOWII) collection, which asserts that for every simple connected graph $G$ on $n > 2$ vertices,
 \[
 2\gamma_2(G) + |T(G)| \le 2n,
 \]
-where $\gamma_2(G)$ is the $2$-domination number of $G$ and $T(G) = \{t_G(v) : v \in V(G)\}$ is the set of distinct per-vertex triangle counts. Using a local maximum-cut partition on the degree-$\ge 3$ vertex subset $V_3$, we prove $2\gamma_2(G) \le 2n - |V_3|$ (Theorem~1) and $|T(G)| \le |T(G) \cap \{0,1\}| + |V_3| \le 2 + |V_3|$ (Theorem~2), reducing the conjecture to a $+2$ worst-case gap (and $+1$ when $|V_3|$ is odd or $|T(G)\cap\{0,1\}| \le 1$). We unconditionally close the conjecture whenever $|T(G) \cap \{0,1\}| = 0$ or $|T(G)\cap\{0,1\}| \le 1$ with $|V_3|$ odd (Theorem~3), whenever some $u \in V_3$ has at least $3$ degree-$2$ neighbors (or $2$ when $|V_3|$ is even) via vertex-removal Max-Cut (Theorem~4), and for all connected graphs with $|V_3| \le 4$ (Theorem~5). All five theorems are formally verified in pure Lean~4.36.0 (\texttt{Init}-only, $2{,}918$ lines, $0$ \texttt{sorry}, $0$ warnings, core axioms only). Independent Python~3 verification confirms the conjecture for all $994$ connected graphs on $3 \le n \le 7$ vertices, all $8{,}262$ core-and-attachment configurations with $|V_3|=5$, all $113{,}724$ configurations with $|V_3|=6$, and $667$ random connected graphs on $8 \le n \le 12$ vertices. The general case $|V_3| \ge 6$ with $|T(G)\cap\{0,1\}|=2$ and $\max_{u \in V_3}|N_2(u)| \le 1$ remains open (with a remaining $+1$ gap).
+where $\gamma_2(G)$ is the $2$-domination number of $G$ and $T(G) = \{t_G(v) : v \in V(G)\}$ is the set of distinct per-vertex triangle counts. Using a local maximum-cut partition on the degree-$\ge 3$ vertex subset $V_3$, we prove $2\gamma_2(G) \le 2n - |V_3|$ (Theorem~1) and $|T(G)| \le |T(G) \cap \{0,1\}| + |V_3| \le 2 + |V_3|$ (Theorem~2), reducing the conjecture to a $+2$ worst-case gap (and $+1$ when $|V_3|$ is odd or $|T(G)\cap\{0,1\}| \le 1$). We unconditionally close the conjecture whenever $|T(G) \cap \{0,1\}| = 0$ or $|T(G)\cap\{0,1\}| \le 1$ with $|V_3|$ odd (Theorem~3), whenever some $u \in V_3$ has at least $3$ degree-$2$ neighbors (or $2$ when $|V_3|$ is even) via vertex-removal Max-Cut (Theorem~4), and for all connected graphs with $|V_3| \le 4$ (Theorem~5). All five theorems are formally verified in pure Lean~4.36.0 (\texttt{Init}-only, $2{,}918$ lines, $0$ \texttt{sorry}, $0$ warnings, core axioms only). Independent Python~3 verification confirms the conjecture for all $994$ connected graphs on $3 \le n \le 7$ vertices, all $8{,}262$ core-and-attachment configurations with $|V_3|=5$, all $113{,}724$ configurations with $|V_3|=6$, and $667$ random connected graphs on $8 \le n \le 12$ vertices. The remaining theorem-level regime is $|V_3| \ge 5$ and $|T(G)\cap\{0,1\}|=2$, with $\max_{u \in V_3}|N_2(u)| \le 1$ when $|V_3|$ is even and $\max_{u \in V_3}|N_2(u)| \le 2$ when $|V_3|$ is odd; these cases are not resolved here.
 \end{abstract}
+
+
 \section{Problem Statement, Repository Location, and Novelty Check}
+
+
 \begin{definition}[Conjecture 384b]
 Let $G = (V, E)$ be a simple connected graph on $n = |V| > 2$ vertices. A subset $D \subseteq V$ is a \emph{$2$-dominating set} if every vertex $v \in V \setminus D$ has at least $2$ neighbors in $D$; the \emph{$2$-domination number} $\gamma_2(G)$ is the minimum cardinality of a $2$-dominating set. For each $v \in V$, let $t_G(v)$ denote the number of triangles ($K_3$ subgraphs) containing $v$, and let $T(G) = \{t_G(v) : v \in V\}$ be the set of distinct triangle counts. Conjecture~384b states that
 \[
 \gamma_2(G) \le \left\lfloor n - \frac{|T(G)|}{2} \right\rfloor \quad\Longleftrightarrow\quad 2\gamma_2(G) + |T(G)| \le 2n.
 \]
 \end{definition}
+
+
 \paragraph{Repository Location and Literature.}
 In Google DeepMind's \texttt{formal-conjectures} repository, this problem is formalized at
 \begin{center}
 \texttt{FormalConjectures/WrittenOnTheWallII/GraphConjecture384b.lean},
 \end{center}
 originating from the \emph{Written on the Wall II} (WOWII) conjecture register maintained at the University of Houston--Downtown (\url{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/}).
+
+
 \paragraph{Relationship to the Earlier Partial Result.}
 A prior note by the same author, dated December 12, 2026, is available as the \href{https://github.com/vexpaer/justsomepaper/tree/main/papers/wowii-graph-conjecture-384b-maxcut}{earlier repository entry}. It proves the local Max-Cut bound $\gamma_2(G) \le n - \lceil |V_3|/2 \rceil$, the triangle-count bound $|T(G)| \le |V_3|+2$, the corresponding low-triangle-count closure cases, the cases $|V_3| \le 1$, and leaf-deletion reductions. The present note reuses those results as Theorems~1--3 and focuses on the additional vertex-removal Max-Cut improvement (Theorem~4) and unconditional closure for $|V_3| \le 4$ (Theorem~5). Targeted searches of the mathematical literature and public code repositories found no equivalent prior statements or formalization of these two extensions; their priority is therefore provisional. The full Conjecture~384b remains open.
 
@@ -45,7 +61,11 @@ Gemini was used for proof discovery, Lean~4 formalization, Python~3 verification
 
 
 \section{Main Theoretical Results (Partial Progress)}
+
+
 Let $V_3 = \{v \in V : \deg_G(v) \ge 3\}$ and $V_{\le 2} = V \setminus V_3$.
+
+
 \begin{theorem}[Local Max-Cut $2$-Domination Bound]
 For any simple graph $G$ on $n$ vertices,
 \[
@@ -53,12 +73,16 @@ For any simple graph $G$ on $n$ vertices,
 \]
 Moreover, if $|V_3|$ is odd, then $2\gamma_2(G) \le 2n - |V_3| - 1$.
 \end{theorem}
+
+
 \begin{proof}
 Consider a $2$-coloring $S : V \to \{\mathrm{true}, \mathrm{false}\}$ maximizing the number of cut edges with both endpoints in $V_3$, i.e., edges $\{u,v\} \in E$ with $u, v \in V_3$ and $S(u) \ne S(v)$. Since the number of such edges is finite and bounded by $\binom{n}{2}$, a local maximum $S$ exists where flipping any single $v \in V_3$ does not strictly increase the cut size. By local optimality, every $v \in V_3$ has at least as many neighbors in $V_3$ of the opposite color as of the same color:
 \[
 |N(v) \cap V_3 \cap S^{-1}(\neg S(v))| \ge |N(v) \cap V_3 \cap S^{-1}(S(v))|.
 \]
 In particular, if $\deg_{V_3}(v)$ is the number of neighbors of $v$ in $V_3$, at least $\lceil \deg_{V_3}(v)/2 \rceil$ of them have color $\neg S(v)$.
+
+
 Define two candidate sets:
 \[
 D_1 = V_{\le 2} \cup \{v \in V_3 : S(v) = \mathrm{true}\}, \qquad D_2 = V_{\le 2} \cup \{v \in V_3 : S(v) = \mathrm{false}\}.
@@ -69,15 +93,21 @@ For $D_1$, any $v \notin D_1$ lies in $V_3$ with $S(v) = \mathrm{false}$. Its ne
 \]
 Hence $D_1$ is a $2$-dominating set; symmetrically, $D_2$ is a $2$-dominating set. Since $|D_1| + |D_2| = 2|V_{\le 2}| + |V_3| = 2n - |V_3|$, we have $\min(|D_1|, |D_2|) \le \lfloor (2n - |V_3|)/2 \rfloor$, yielding $2\gamma_2(G) \le 2n - |V_3|$ (and $2n - |V_3| - 1$ when $|V_3|$ is odd).
 \end{proof}
+
+
 \begin{theorem}[Distinct Triangle-Count Bound]
 For every $v \in V_{\le 2}$, $t_G(v) \le 1$. Consequently,
 \[
 |T(G)| \le |T(G) \cap \{0,1\}| + |V_3| \le 2 + |V_3|.
 \]
 \end{theorem}
+
+
 \begin{proof}
 If $\deg_G(v) \le 2$, then $v$ has at most $\binom{2}{2} = 1$ pair of neighbors, so $t_G(v) \le 1$. Therefore every value in $T(G) \setminus \{0,1\}$ is attained by at least one vertex in $V_3$, giving $|T(G) \setminus \{0,1\}| \le |V_3|$ and $|T(G)| \le |T(G) \cap \{0,1\}| + |V_3| \le 2 + |V_3|$.
 \end{proof}
+
+
 \begin{theorem}[Low-Triangle-Count Closure]
 Conjecture~384b holds unconditionally whenever:
 \begin{enumerate}
@@ -85,9 +115,13 @@ Conjecture~384b holds unconditionally whenever:
 \item $|T(G) \cap \{0,1\}| \le 1$ and $|V_3|$ is odd.
 \end{enumerate}
 \end{theorem}
+
+
 \begin{proof}
 Combining Theorems~1 and~2 gives $2\gamma_2(G) + |T(G)| \le 2n + |T(G) \cap \{0,1\}|$ in general, and $\le 2n + |T(G) \cap \{0,1\}| - 1$ when $|V_3|$ is odd.
 \end{proof}
+
+
 \begin{theorem}[Vertex-Removal Max-Cut Bound]
 Let $N_2(u) = \{w \in N(u) : \deg_G(w) = 2\}$. For every $u \in V_3$,
 \[
@@ -95,6 +129,8 @@ Let $N_2(u) = \{w \in N(u) : \deg_G(w) = 2\}$. For every $u \in V_3$,
 \]
 In particular, Conjecture~384b holds whenever there exists $u \in V_3$ with $|N_2(u)| \ge 3$, or with $|N_2(u)| \ge 2$ when $|V_3|$ is even.
 \end{theorem}
+
+
 \begin{proof}
 Fix $u \in V_3$ and set $A = (V_3 \cup N_2(u)) \setminus \{u\}$, so $|A| = |V_3| - 1 + |N_2(u)|$ (since $V_3$ and $N_2(u)$ are disjoint and $u \in V_3$). Take a $2$-coloring $S : V \to \{\mathrm{true}, \mathrm{false}\}$ maximizing the cut among edges with both endpoints in $A$, and define
 \[
@@ -107,9 +143,13 @@ Notice $u \in V \setminus A \subseteq D_1 \cap D_2$. We verify that $D_1$ (and s
 \end{itemize}
 Since $|D_1| + |D_2| = 2|V \setminus A| + |A| = 2n - |A|$, we get $2\gamma_2(G) \le 2n - (|V_3| - 1 + |N_2(u)|)$. Combining with $|T(G)| \le 2 + |V_3|$ closes $|N_2(u)| \ge 3$ and (when $|V_3|$ is even, by parity of $2\gamma_2(G)$) $|N_2(u)| \ge 2$.
 \end{proof}
+
+
 \begin{theorem}[Unconditional Closure for $|V_3| \le 4$]
 Conjecture~384b holds for all simple connected graphs $G$ on $n > 2$ vertices with $|V_3| \le 4$.
 \end{theorem}
+
+
 \begin{proof}
 We analyze each value of $|V_3| \in \{0, 1, 2, 3, 4\}$:
 \begin{itemize}
@@ -119,12 +159,20 @@ We analyze each value of $|V_3| \in \{0, 1, 2, 3, 4\}$:
 \item \textbf{$|V_3| = 4$:} If some $u \in V_3$ has $|N_2(u)| \ge 2$, Theorem~4 closes the case. Otherwise every $u \in V_3$ has $|C_u| \le |N_2(u)| \le 1$. If $G[V_3] \cong K_4$, then every $u \in V_3$ has $3$ internal triangles in $V_3$, so $t_G(u) \in \{3, 4\}$; if $G[V_3] \not\cong K_4$, every $u \in V_3$ has at most $2$ internal triangles in $V_3$, so $t_G(u) \le 3$. In both subcases $T(G) \setminus \{0,1\}$ has size at most $2$, so $|T(G)| \le 4$ and Theorem~1 gives $2\gamma_2(G) + |T(G)| \le (2n - 4) + 4 = 2n$. \qedhere
 \end{itemize}
 \end{proof}
-\begin{remark}[Remaining Gap for $|V_3| \ge 6$]
-Combining Theorems~1 and~2 leaves a worst-case $+2$ gap ($2n + 2$), which drops to $+1$ whenever $|V_3|$ is odd or $|T(G) \cap \{0,1\}| \le 1$. The remaining open regime consists of graphs with $|V_3| \ge 6$, $|T(G) \cap \{0,1\}| = 2$, and $\max_{u \in V_3} |N_2(u)| \le 1$ (specifically when $|V_3|$ is even and $|T(G)| \in \{|V_3|+1, |V_3|+2\}$, or $|V_3|$ is odd and $|T(G)| = |V_3|+2$). Note that the conjecture can be nearly tight: for the $7$-vertex graph $G_7$ (\texttt{nx.graph\_atlas\_g()[1189]}), degree sequence $(3,3,4,4,5,5,6)$ and triangle counts $(2,3,4,5,6,7,9)$ give $\gamma_2(G_7) = 3 = \lfloor 7 - 7/2 \rfloor$ and $2\gamma_2(G_7) + |T(G_7)| = 13 \le 14$.
+
+
+\begin{remark}[Remaining Gap]
+Theorem~3 closes the cases $|T(G) \cap \{0,1\}|=0$, and $|T(G) \cap \{0,1\}|\le1$ when $|V_3|$ is odd. Theorem~4 closes every case with some $u\in V_3$ satisfying $|N_2(u)|\ge3$, and also the cases $|N_2(u)|\ge2$ when $|V_3|$ is even. Theorem~5 closes all cases with $|V_3|\le4$. Thus the remaining theorem-level regime has $|V_3|\ge5$ and $|T(G)\cap\{0,1\}|=2$, with $\max_{u\in V_3}|N_2(u)|\le1$ when $|V_3|$ is even and $\max_{u\in V_3}|N_2(u)|\le2$ when $|V_3|$ is odd. In the potentially unresolved boundary cases, $|T(G)|\in\{|V_3|+1,|V_3|+2\}$ for even $|V_3|$, while $|T(G)|=|V_3|+2$ for odd $|V_3|$. The Python verifier checks the stated finite core-and-attachment families for $|V_3|=5$ and $6$; it does not prove a reduction from every graph in the remaining regimes to those families. These general cases therefore remain open in this note. Note that the conjecture can be nearly tight: for the $7$-vertex graph $G_7$ (\texttt{nx.graph\_atlas\_g()[1189]}), degree sequence $(3,3,4,4,5,5,6)$ and triangle counts $(2,3,4,5,6,7,9)$ give $\gamma_2(G_7) = 3 = \lfloor 7 - 7/2 \rfloor$ and $2\gamma_2(G_7) + |T(G_7)| = 13 \le 14$.
 \end{remark}
+
+
 \section{Lean 4 Formalization and Computational Verification}
+
+
 \paragraph{Lean 4.36.0 Formalization.}
 We formalized Theorems~1--5 in pure Lean~4.36.0 (\texttt{leanprover/\allowbreak lean4:v4.36.0}, Lake~5.0.0) using only the core \texttt{Init} library (zero Mathlib dependency). All modules build cleanly with \texttt{lake build} ($14/14$ jobs), $0$ \texttt{sorry}, $0$ \texttt{admit}, $0$ \texttt{native\_decide}, and $0$ warnings, depending only on the standard Lean core axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+
+
 \begin{table}[h]
 \centering
 \small
@@ -142,8 +190,12 @@ Module & Main Formalized Theorems & Lines & Status \\
 \end{tabular}
 \caption{Summary of the pure \texttt{Init}-only Lean~4.36.0 formalization ($2{,}918$ lines, $94$ declarations).}
 \end{table}
+
+
 \paragraph{What is Formalized vs.\ Open.}
-All five theorems above are completely formalized in Lean~4.36.0. The general case $|V_3| \ge 5$ (where $|V_3| \in \{5,6\}$ is verified computationally below, and $|V_3| \ge 6$ with $|T(G) \cap \{0,1\}| = 2$ and $\max_{u \in V_3}|N_2(u)| \le 1$ remains open mathematically) is not formalized.
+All five theorem statements above are completely formalized in Lean~4.36.0. No universal theorem for all graphs with $|V_3|\ge5$ is proved here. The Python verifier checks all $994$ connected graphs on $3\le n\le7$ and the explicitly generated core-and-attachment configurations for $|V_3|=5$ and $6$; these finite checks do not establish a general reduction for every graph in the remaining theorem-level regime.
+
+
 \paragraph{Reproducible Python 3 Verification.}
 Running \texttt{python3 verify\_384b.py} executes three independent checks (all passing in $\sim 12$\,s):
 \begin{enumerate}
@@ -151,4 +203,6 @@ Running \texttt{python3 verify\_384b.py} executes three independent checks (all 
 \item \textbf{Exhaustive $|V_3| \in \{5,6\}$ Core-and-Attachment Search:} Tests all $34$ non-isomorphic $5$-vertex cores ($8{,}262$ configurations, $80$ exact branch-and-bound evaluations) and all $156$ non-isomorphic $6$-vertex cores ($113{,}724$ configurations, $1{,}468$ exact branch-and-bound evaluations) with $V_2$-triangle attachments, finding $0$ violations.
 \item \textbf{Randomized Stress Test ($8 \le n \le 12$):} Tests $667$ random connected graphs, finding $0$ counterexamples (maximum $2\gamma_2(G)+|T(G)|-2n = -1$).
 \end{enumerate}
+
+
 \end{document}

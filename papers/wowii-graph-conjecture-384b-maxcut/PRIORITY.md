@@ -9,3 +9,14 @@
 - **Verification.** Gemini's supplied Lean report says 16/16 Lake jobs, zero warnings and no sorry; source inspection found no sorry, admit or custom axiom. Python independently passed 27,474 exhaustive connected graphs, 59 targeted samples, 445 minimum-degree-three random graphs and 1,050 leaf-attachment checks. The n≤17 C++ searches mentioned in the manuscript are not independently reproduced because their source was not supplied.
 - **Formula.** The official target is floor(n−|T|/2)=n−ceil(|T|/2), not floor((n−|T|)/2); the supplied TeX and Lean use the official expression.
 - **Repository.** [Project README](papers/wowii-graph-conjecture-384b-maxcut/README.md) · [Lean CI](.github/workflows/wowii-graph-conjecture-384b-maxcut-lean.yml) · [release](https://github.com/vexpaer/justsomepaper/releases/tag/wowii-graph-conjecture-384b-maxcut-v1.0.0).
+
+
+## 2026-12-14 extension audit
+
+- **Prior result separation:** the December 12 entry already proves the core Max-Cut bound, the distinct triangle-count bound, low-triangle-count closure cases, \(|V_3|\le1\), and leaf reductions. The December 14 manuscript reuses Theorems 1–3; only Theorem 4 (vertex-removal Max-Cut) and Theorem 5 (closure for \(|V_3|\le4\)) are treated as new.
+- **Mathematical priority:** 🟡 provisional first for Theorems 4–5 only. Exact public GitHub searches for two_gamma2_le_vertex_removal and conjecture_of_countV3_le_four, plus targeted literature searches, returned no equivalent result. The official conjecture remains open at the [DeepMind statement](https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/WrittenOnTheWallII/GraphConjecture384b/) and the [UHD WOWII register](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html).
+- **Lean priority:** 🟡 provisional first for the new Theorem 4–5 declarations. The supplied Lean 4.36.0 report says 14/14 jobs, zero sorry/admit/native_decide and zero warnings. The full conjecture is not formalized or solved.
+- **Residual correction:** after Theorems 3–5, the theorem-level open regime is \(|V_3|\ge5\), \(|T(G)\cap\{0,1\}|=2\), with \(\max |N_2(u)|\le1\) when \(|V_3|\) is even and \(\max |N_2(u)|\le2\) when odd. The finite core-and-attachment checks for \(|V_3|=5,6\) do not prove a universal reduction.
+- **Independent computation:** 994 connected graphs, 8,262 five-core configurations, 113,724 six-core configurations, and 667 random connected graphs passed; all four Python suites passed.
+- **Repository:** papers/wowii-graph-conjecture-384b-maxcut/extension-2026-12-14/; this is an update to the existing paper entry, not a duplicate paper.
+

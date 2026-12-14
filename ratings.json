@@ -24,9 +24,15 @@
     "P": 158,
     "D": 55,
     "T": 11,
-    "Pending": 28
+    "Pending": 29
   },
   "projects": {
+    "papers/regular-line-johnson-graphs-asymptotic-rank": {
+      "grade": null,
+      "assessment": "pending",
+      "total": null,
+      "basis": "Pending independent O.W.L. assessment. Sharp Balanced Three-Color Clique Criterion (explicit 3-point metric d12=c(a+b-c), d13=b(a+c-b), d23=a(b+c-a)) resolving open parity and congruence gaps in Tomar (hexagon:2612.00226v4, Section 8.6) over every field F: (1) exact Gamma_F(Lambda(X)) = L_3 = U_SDP = |V(X)| r^2/4 for every r-regular graph X with even r >= 4 via Petersen's 2-factor theorem (removing the even-|E(X)| restriction and settling all J(v,2) for v >= 4, with strict MaxCut <= |V|r^2/4 - 1 < L_3 when r = 2 mod 4 and |E(X)| odd); (2) complete classification for J(v,3): exact Gamma_F = L_3 = U_SDP = C(v,2)(v-2)^2/4 for all v in {6} U {v >= 9} across all 6 residue classes mod 6 (with strict MaxCut < L_3 for odd v >= 9 and v = 0 mod 4, v >= 12), vs strict obstruction L_3 < C(v,2)(v-2)^2/4 for exact exceptional set v in {4,5,7,8} (including exhaustive proof of no (1,2,2)-partition of K_7^(3)); (3) universal asymptotic exactness Gamma_F(J(v,k)) = C(v,k-1)(v-k+1)^2/4 for every fixed k >= 2 and every v > v_0(k) without congruence restrictions via p-adic prime-divisor admissibility + Keevash (2018), plus derived-design obstructions L_3(J(8,4)) < 350 and L_3(J(9,4)) < 756; unformalized in Lean 4, exact integer/Fraction verification 5/5 PASS."
+    },
     "papers/complete-uniform-hypergraph-ghz-asymptotic-rank": {
       "grade": null,
       "assessment": "pending",

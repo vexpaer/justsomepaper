@@ -1,0 +1,408 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage[margin=1in]{geometry}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\GHZ}{\mathsf{GHZ}}
+\newcommand{\EPR}{\mathsf{EPR}}
+\newcommand{\SLOCC}{\mathrm{SLOCC}}
+\newcommand{\MaxCut}{\mathrm{MaxCut}}
+\newcommand{\SDP}{\mathrm{SDP}}
+\newcommand{\STS}{\mathrm{STS}}
+\newcommand{\SQS}{\mathrm{SQS}}
+
+\title{Exact Asymptotic Rank and $\GHZ$ Entanglement Cost of Regular Line Graphs and Johnson Graphs via Balanced Three-Color Design Decompositions}
+\author{vexpaer/justsomepaper Research Track}
+\date{December 14, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In the Euclidean-geometry framework for the asymptotic spectrum of tensors (Zhou, \texttt{arXiv:2611.38525v3}; Tomar, \texttt{hexagon:2612.00226v4}), the asymptotic rank exponent $\Gamma_{\F}(G) = \log_2 \tilde{R}_{\F}(T_G)$ of an unweighted graph tensor $T_G$—which over $\F = \C$ equals the asymptotic $\GHZ$ entanglement cost of the multipartite $\EPR$-pair network state on $G$ under many-copy $\SLOCC$—is sandwiched between the three-point metric lower bound $L_3(G)$ and the semidefinite upper bound $U_{\SDP}(G)$. For edge-disjoint $r$-clique decompositions into $t$ cliques, $U_{\SDP}(G) \le t r^2 / 4$. Tomar recently established $\Gamma_{\F}(\Lambda(X)) = |V(X)| r^2 / 4$ for even-regular line graphs $\Lambda(X)$ only when every connected component has an even number of edges, and $\Gamma_{\F}(J(v,3)) = \binom{v}{2}(v-2)^2/4$ for Johnson graphs $J(v,3)$ only when $v \equiv 1,3 \pmod{6}$ ($v \ge 9$) via large sets of Steiner triple systems.
+
+We establish a sharp \emph{Balanced Three-Color Clique Criterion}: for any $r$-clique-decomposable graph $G$, equality $L_3(G) = t r^2 / 4$ holds if and only if $V(G)$ admits a $3$-coloring inducing a uniform balanced profile $(a,b,c)$ ($a+b+c=r$, $\max(a,b,c)\le r/2$) on every clique (or a $2$-color halving when $r$ is even), witnessed by an explicit five-line $3$-point metric $d_{12}=c(a+b-c)$, $d_{13}=b(a+c-b)$, $d_{23}=a(b+c-a)$. Applying this criterion yields three main theorems over every field $\F$:
+\begin{enumerate}
+  \item \emph{All even-regular line graphs ($r \ge 4$)}: By Petersen's $2$-factor theorem, $\Gamma_{\F}(\Lambda(X)) = L_3(\Lambda(X)) = U_{\SDP}(\Lambda(X)) = |V(X)| r^2 / 4$ for \emph{every} $r$-regular graph $X$ with even $r \ge 4$, completely removing the even-$|E(X)|$ parity restriction and settling all $J(v,2) = \Lambda(K_v)$ ($v \ge 4$). Whenever $r \equiv 2 \pmod{4}$ and $|E(X)|$ is odd (e.g.\ $K_v$ for $v \equiv 3 \pmod{4}$ or $K_{3,3,3}$), we prove $\MaxCut(\Lambda(X)) \le |V(X)| r^2/4 - 1 < L_3(\Lambda(X)) = \Gamma_{\F}(\Lambda(X))$.
+  \item \emph{Complete classification of $L_3(J(v,3))$ and exact $\Gamma_{\F}(J(v,3))$}: For every $v \in \{6\} \cup \{9, 10, 11, \dots\}$ (all six residue classes modulo $6$), $\Gamma_{\F}(J(v,3)) = L_3(J(v,3)) = U_{\SDP}(J(v,3)) = \binom{v}{2}(v-2)^2/4$, with strict separation $\MaxCut < L_3$ for all odd $v \ge 9$ and all $v \equiv 0 \pmod{4}$ ($v \ge 12$, despite even clique size $r = v-2$). Conversely, $L_3(J(v,3)) < \binom{v}{2}(v-2)^2/4$ holds for the exact exceptional set $v \in \{4,5,7,8\}$, including an exact exhaustive proof that $K_7^{(3)}$ admits no $(1,2,2)$ partition into an $\STS(7)$ and two simple $2$-$(7,3,2)$ designs.
+  \item \emph{Universal asymptotic exactness for all Johnson graphs $J(v,k)$}: Combining a prime-divisor $p$-adic admissibility lemma ($v_p(v-k+1) > v_p(k!)$ for all $v > k! + k - 1$) with Keevash's existence theorem for large sets of $t$-designs, for every fixed $k \ge 2$ there exists $v_0(k)$ such that $\Gamma_{\F}(J(v,k)) = L_3(J(v,k)) = U_{\SDP}(J(v,k)) = \binom{v}{k-1}(v-k+1)^2/4$ for \emph{every} $v > v_0(k)$ without congruence restrictions. By derived-design reduction to $K_7^{(3)}$, we also prove the sharp obstruction $L_3(J(8,4)) < 350 = U_{\SDP}(J(8,4))$ and $L_3(J(9,4)) < 756 = U_{\SDP}(J(9,4))$.
+\end{enumerate}
+All results are asymptotic (many-copy $\SLOCC$ / asymptotic tensor rank); no finite-copy tensor rank or single-copy $\mathrm{LOCC}$ claim is inferred. Lean~4 formalization status: \emph{Unformalized}.
+\end{abstract}
+
+\section{Introduction and Five-Step Reduction}
+
+A central breakthrough in algebraic complexity and multipartite quantum entanglement is the Euclidean-geometry framework for Strassen's asymptotic spectrum of tensors, developed in the November--December 2026 program initiated by OpenAI Math Preprint~379~\cite{Preprint379}, Zhou~\cite{Zhou2026}, and Tomar~\cite{Tomar2026}. For a finite simple graph $G = (V, E)$ on $n = |V|$ vertices and any field $\F$, the \emph{graph tensor} $T_G$ is the $n$-party tensor
+\[
+  T_G \;=\; \bigotimes_{\{u,v\} \in E} E_{u,v}^{(2)} \;\in\; \bigotimes_{u \in V} \F^{2^{\deg_G(u)}},
+\]
+where $E_{u,v}^{(2)} = |00\rangle_{uv} + |11\rangle_{uv}$ is a rank-$2$ identity tensor (a bipartite qubit $\EPR$ pair over $\F = \C$) shared between parties $u$ and $v$. Its \emph{asymptotic rank} is $\tilde{R}_{\F}(T_G) = \lim_{N \to \infty} R_{\F}(T_G^{\boxtimes N})^{1/N}$, and its \emph{asymptotic rank exponent} is
+\[
+  \Gamma_{\F}(G) \;=\; \log_2 \tilde{R}_{\F}(T_G).
+\]
+Over $\F = \C$, asymptotic tensor restriction $T_G^{\boxtimes N} \le \GHZ_{2^{\Gamma N + o(N)}}$ captures exact many-copy $\SLOCC$ entanglement conversion~\cite{VranaChristandl2015,ChristandlVranaZuiddam2023,Zhou2026}, so $\Gamma_{\C}(G)$ is precisely the \emph{asymptotic $\GHZ$ entanglement cost} of the $\EPR$-pair network state on $G$ (measured in $n$-party qubit $\GHZ$ states per copy of $T_G$).
+
+\paragraph{Strict asymptotic scope.}
+Every bound and identity proved in this paper pertains strictly to the \emph{asymptotic} rank exponent $\Gamma_{\F}(G) = \log_2 \tilde{R}_{\F}(T_G)$ (and over $\C$, the many-copy asymptotic $\SLOCC$ rate). Nothing in this paper asserts a finite-copy tensor rank identity $R_{\F}(T_G) = 2^{\Gamma_{\F}(G)}$ or a single-copy $\mathrm{LOCC}$ conversion theorem.
+
+\paragraph{Explicit five-step reduction chain.}
+To make the geometric mechanism transparent, every theorem in Sections~\ref{sec:line}--\ref{sec:higher} follows the same five-step chain:
+\begin{enumerate}
+  \item \textbf{Original problem}: Determine the exact asymptotic $\GHZ$ entanglement cost $\Gamma_{\C}(G)$ (and field-independent asymptotic rank exponent $\Gamma_{\F}(G)$) for regular line graphs $\Lambda(X)$ and Johnson graphs $J(v,k)$, resolving the open parity gap and missing congruence classes in Tomar~\cite[\S8.6]{Tomar2026}.
+  \item \textbf{Tensor object}: The $|V(G)|$-party $\EPR$-network tensor $T_G = \bigotimes_{e \in E(G)} E_e^{(2)}$ over an arbitrary field $\F$, whose edge set partitions into $t$ cliques of uniform size $r$ (vertex stars of $X$ for $\Lambda(X)$; $(k-1)$-subset cliques for $J(v,k)$).
+  \item \textbf{Admissible transformations}: Asymptotic tensor restriction ($\lesssim$) over $\F$ (for $\F = \C$, exact many-copy $\SLOCC$ conversion with subexponential overhead).
+  \item \textbf{Concrete geometric inequality}: Zhou's geometric sandwich~\cite[Theorem~1.9]{Zhou2026} and complete-graph exponent $\Gamma_{\F}(K_r) = r^2/4$~\cite[Theorem~1.8]{Zhou2026},
+  \[
+    \MaxCut(G) \;\le\; L_3(G) \;\le\; \Gamma_{\F}(G) \;\le\; U_{\SDP}(G) \;\le\; t \cdot \frac{r^2}{4},
+  \]
+  paired with our Balanced Three-Color Clique Criterion (Theorem~\ref{thm:criterion}) characterizing when $L_3(G) = t r^2 / 4$ via an explicit three-point metric $d$ on $\{1,2,3\}$.
+  \item \textbf{Conclusion for the original problem}: Exact field-independent evaluation $\Gamma_{\F}(G) = L_3(G) = U_{\SDP}(G) = t r^2 / 4$ for all even-regular line graphs ($r \ge 4$), all $J(v,3)$ with $v \in \{6\} \cup \{v \ge 9\}$, and all $J(v,k)$ with $v > v_0(k)$; together with sharp strict obstructions $L_3(G) < U_{\SDP}(G)$ for $J(7,3)$, $J(8,3)$, $J(8,4)$, and $J(9,4)$, and strict separations $\MaxCut(G) < L_3(G) = \Gamma_{\F}(G)$ whenever $2$-color halvings are obstructed by parity.
+\end{enumerate}
+
+\section{The Balanced Three-Color Clique Criterion}
+\label{sec:criterion}
+
+We recall the three-point geometric lower bound $L_3(G)$ from Zhou~\cite[Theorem~1.9]{Zhou2026} and Tomar~\cite[\S8]{Tomar2026}. Let $\Delta_2 = \{(\lambda_1, \lambda_2, \lambda_3) \in \R_{\ge 0}^3 : \lambda_1 + \lambda_2 + \lambda_3 = 1\}$ be the probability simplex on three points. For any pseudometric $d = (d_{12}, d_{13}, d_{23}) \in \R_{\ge 0}^3$ on $\{1,2,3\}$ (satisfying the triangle inequalities $d_{12} + d_{13} \ge d_{23}$, $d_{12} + d_{23} \ge d_{13}$, $d_{13} + d_{23} \ge d_{12}$ and not identically zero), define its quadratic capacity
+\begin{equation}
+  C(d) \;:=\; \max_{\lambda \in \Delta_2} f_d(\lambda), \qquad f_d(\lambda) \;:=\; 4\bigl(\lambda_1 \lambda_2 d_{12} + \lambda_1 \lambda_3 d_{13} + \lambda_2 \lambda_3 d_{23}\bigr).
+\end{equation}
+For any $3$-coloring $\chi : V(G) \to \{1,2,3\}$, let $d(\chi(u), \chi(v)) = d_{ij}$ if $\{\chi(u), \chi(v)\} = \{i,j\}$ and $0$ if $\chi(u) = \chi(v)$. Then
+\begin{equation}
+  L_3(G) \;:=\; \sup_{\chi : V(G) \to \{1,2,3\}} \;\sup_{d \neq 0} \;\frac{\sum_{e \in E(G)} d(\chi(e))}{C(d)} \;\le\; \Gamma_{\F}(G)
+\end{equation}
+holds unconditionally over every field $\F$~\cite[Theorem~1.9]{Zhou2026} (and coincides with $\MaxCut(G)$ when $d$ is restricted to two-point pseudometrics such as $(1,1,0)$). On the upper-bound side, if $E(G)$ partitions into $t$ edge-disjoint cliques $Q_1, \dots, Q_t$ of size $r$, then subadditivity of $\Gamma_{\F}$ and $\Gamma_{\F}(K_r) = r^2/4$~\cite[Theorem~1.8]{Zhou2026} (as well as the semidefinite bound $U_{\SDP}(G)$) yield
+\begin{equation}
+  \Gamma_{\F}(G) \;\le\; U_{\SDP}(G) \;\le\; \sum_{j=1}^t \Gamma_{\F}(K_r) \;=\; t \cdot \frac{r^2}{4}.
+\end{equation}
+
+\begin{definition}[Balanced profile]
+An ordered triple of nonnegative integers $(a, b, c) \in \Z_{\ge 0}^3$ with $a + b + c = r$ is \emph{balanced} if $\max(a, b, c) \le r/2$. For a $3$-coloring $\chi : V(G) \to \{1,2,3\}$ and a clique $Q \subseteq V(G)$ of size $r$, the \emph{profile} of $Q$ is $(|\chi^{-1}(1) \cap Q|, |\chi^{-1}(2) \cap Q|, |\chi^{-1}(3) \cap Q|)$.
+\end{definition}
+
+\begin{theorem}[Balanced Three-Color Clique Criterion]
+\label{thm:criterion}
+Let $G = (V, E)$ be a graph whose edge set partitions into $t$ cliques $Q_1, \dots, Q_t$ of uniform size $r \ge 2$.
+\begin{enumerate}
+  \item \textbf{Sufficiency.} If $V(G)$ admits a $3$-coloring $\chi$ such that every clique $Q_j$ has the \emph{same} balanced profile $(a, b, c)$ with $a + b + c = r$ and $\max(a, b, c) \le r/2$, then over every field $\F$,
+  \[
+    L_3(G) \;=\; \Gamma_{\F}(G) \;=\; U_{\SDP}(G) \;=\; t \cdot \frac{r^2}{4}.
+  \]
+  \item \textbf{Necessity.} Conversely, suppose $L_3(G) = t \cdot r^2/4$.
+  \begin{itemize}
+    \item If $r$ is \emph{odd}, then every maximizing pair $(\chi, d)$ uses a non-degenerate $3$-point metric $d$ with strict triangle inequalities, and every clique $Q_j$ must have the \emph{exact same} balanced profile $(a, b, c)$ with $a, b, c \ge 1$ and $\max(a, b, c) < r/2$.
+    \item If $r$ is \emph{even}, then either $V(G)$ admits a $2$-coloring giving every clique $Q_j$ the halving profile $(r/2, r/2)$ (in which case $\MaxCut(G) = t r^2/4$), or $V(G)$ admits a $3$-coloring giving every clique $Q_j$ the exact same balanced profile $(a, b, c)$ with $a, b, c \ge 1$ and $\max(a, b, c) < r/2$.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We first note a fundamental concavity identity for any pseudometric $d = (d_{12}, d_{13}, d_{23})$ on $\{1,2,3\}$: for any tangent vector $h = (h_1, h_2, h_3) \in \R^3$ with $h_1 + h_2 + h_3 = 0$, substituting $h_3 = -h_1 - h_2$ yields
+\begin{equation}
+\label{eq:concavity}
+  2(h_1 h_2 d_{12} + h_1 h_3 d_{13} + h_2 h_3 d_{23})
+  \;=\; -h_1^2(d_{12} + d_{13} - d_{23}) - h_2^2(d_{12} + d_{23} - d_{13}) - h_3^2(d_{13} + d_{23} - d_{12}) \;\le\; 0.
+\end{equation}
+Hence $f_d$ is concave on $\Delta_2$, and strictly concave on $\Delta_2$ whenever all three triangle inequalities are strict.
+
+\emph{Proof of (a).} If $\min(a,b,c) = 0$, then balancedness forces $r$ even and (up to relabeling) $(a,b,c) = (r/2, r/2, 0)$. Taking the two-point pseudometric $d = (1, 0, 0)$ gives $C(d) = 1$ and $\sum_{e \in E(Q_j)} d(\chi(e)) = r^2/4$ for each $j$, so $\MaxCut(G) = L_3(G) = t r^2 / 4$.
+
+Now suppose $a, b, c \ge 1$ and $\max(a,b,c) \le r/2$. Define the explicit pseudometric
+\begin{equation}
+\label{eq:explicit_metric}
+  d_{12} = c(a + b - c), \qquad d_{13} = b(a + c - b), \qquad d_{23} = a(b + c - a).
+\end{equation}
+Since $\max(a,b,c) \le r/2$, we have $d_{12}, d_{13}, d_{23} \ge 0$, and the triangle slack is
+\[
+  d_{12} + d_{13} - d_{23} \;=\; a^2 - (b - c)^2 \;=\; (a + b - c)(a + c - b) \;\ge\; 0,
+\]
+with cyclic analogues for the other two inequalities. Thus $d$ is a valid pseudometric on $\{1,2,3\}$. At the probability vector $\lambda^* = (a/r, b/r, c/r) \in \Delta_2$, all three first partial derivatives of $f_d$ agree:
+\[
+  \frac{1}{4}\frac{\partial f_d}{\partial \lambda_1}\Big|_{\lambda^*}
+  \;=\; \frac{bc(a+b-c) + cb(a+c-b)}{r} \;=\; \frac{2abc}{r},
+\]
+and identically $\frac{1}{4}\frac{\partial f_d}{\partial \lambda_2}|_{\lambda^*} = \frac{1}{4}\frac{\partial f_d}{\partial \lambda_3}|_{\lambda^*} = \frac{2abc}{r}$. By concavity~\eqref{eq:concavity}, $\lambda^*$ is a global maximizer of $f_d$ on $\Delta_2$, giving
+\[
+  C(d) \;=\; f_d(\lambda^*) \;=\; 2 \sum_{i=1}^3 \lambda_i^* \cdot \frac{2abc}{r} \;=\; \frac{4abc}{r}.
+\]
+Meanwhile, on each clique $Q_j$ of profile $(a,b,c)$, the edge-weight sum is
+\[
+  \sum_{e \in E(Q_j)} d(\chi(e)) \;=\; ab d_{12} + ac d_{13} + bc d_{23} \;=\; abc\bigl((a+b-c) + (a+c-b) + (b+c-a)\bigr) \;=\; abcr.
+\]
+Summing over all $t$ edge-disjoint cliques and dividing by $C(d)$ gives
+\[
+  L_3(G) \;\ge\; \frac{t \cdot abcr}{4abc / r} \;=\; t \cdot \frac{r^2}{4},
+\]
+matching the upper bound $U_{\SDP}(G) \le t r^2/4$.
+
+\emph{Proof of (b).} Because there are finitely many $3$-colorings and $d \mapsto \sum_e d(\chi(e))/C(d)$ is scale-invariant on the compact sphere of nonzero pseudometrics, the supremum $L_3(G) = t r^2/4$ is attained by some $(\chi, d)$. For every clique $Q_j$ with profile $(a_j, b_j, c_j)$, letting $\lambda^{(j)} = (a_j/r, b_j/r, c_j/r) \in \Delta_2$ gives
+\[
+  \sum_{e \in E(Q_j)} d(\chi(e)) \;=\; \frac{r^2}{4} f_d(\lambda^{(j)}) \;\le\; \frac{r^2}{4} C(d).
+\]
+Summing over $j = 1, \dots, t$ and using $\sum_{j=1}^t \sum_{e \in E(Q_j)} d(\chi(e)) = (t r^2 / 4) C(d)$ forces $f_d(\lambda^{(j)}) = C(d)$ for \emph{every} $j \in \{1, \dots, t\}$.
+\begin{itemize}
+  \item \emph{Case 1 (some triangle inequality is tight, e.g.\ $d_{12} + d_{13} = d_{23}$).} By~\eqref{eq:concavity}, $f_d(\lambda) = 4(\lambda_2\lambda_3 d_{23} + \lambda_1(\lambda_2 d_{12} + \lambda_3 d_{13})) \le d_{23}$ with equality only on $\{\lambda_1 = 0, \lambda_2 = \lambda_3 = 1/2\}$ (if $d_{12}, d_{13} > 0$) or $\{\lambda_2 = 1/2\}$ (if $d_{13} = 0$, $d_{12} = d_{23} > 0$, merging colors $1$ and $3$). In every subcase, every maximizer $\lambda^{(j)}$ has a coordinate equal to $1/2$, which requires $r$ to be \emph{even} and yields a $2$-coloring (merging the remaining two colors if necessary) with profile $(r/2, r/2)$ on every clique $Q_j$.
+  \item \emph{Case 2 (all three triangle inequalities are strict).} By~\eqref{eq:concavity}, $f_d$ is \emph{strictly} concave on $\Delta_2$, so $f_d$ has a \emph{unique} maximizer $\lambda^* \in \Delta_2$. Hence $\lambda^{(j)} = \lambda^*$ for every $j$, meaning every clique $Q_j$ has the exact same profile $(a,b,c) = r\lambda^*$. Moreover, if $\lambda^*$ lay on the boundary of $\Delta_2$ (say $\lambda^*_3 = 0$), then $\lambda^* = (1/2, 1/2, 0)$ (requiring $r$ even and giving a $2$-color halving); otherwise $\lambda^* \in \operatorname{int}(\Delta_2)$ satisfies $\frac{\partial f_d}{\partial \lambda_1} = \frac{\partial f_d}{\partial \lambda_2} = \frac{\partial f_d}{\partial \lambda_3}$, which by the triangle inequality forces $\max(\lambda^*_1, \lambda^*_2, \lambda^*_3) < 1/2$, i.e.\ $a, b, c \ge 1$ and $\max(a,b,c) < r/2$. \qedhere
+\end{itemize}
+\end{proof}
+
+\section{All Even-Regular Line Graphs ($r \ge 4$) and All $J(v,2)$}
+\label{sec:line}
+
+For an $r$-regular graph $X = (V(X), E(X))$, its line graph $\Lambda(X)$ has vertex set $E(X)$ and edge set partitioned into $|V(X)|$ cliques of size $r$ corresponding to the vertex stars of $X$. Tomar~\cite[\S8.6(c)]{Tomar2026} proved $\Gamma_{\F}(\Lambda(X)) = |V(X)| r^2/4$ for even $r$ under the restriction that every connected component of $X$ has an \emph{even number of edges} (alternating two colors along an Euler circuit). This missed every $r$-regular graph with $r \equiv 2 \pmod{4}$ and odd $|E(X)|$—including $K_v$ for all $v \equiv 3 \pmod{4}$ ($v \ge 7$), i.e.\ the Johnson graphs $J(v,2) = \Lambda(K_v)$, as well as $K_{3,3,3}$. We eliminate this parity restriction completely and prove that $2$-point metrics ($\MaxCut$) are strictly obstructed precisely in the missing regime.
+
+\begin{theorem}[All Even-Regular Line Graphs]
+\label{thm:line}
+Let $X$ be any $r$-regular finite simple graph with even $r = 2m \ge 4$ (with no assumption on connectedness, edge-parity, or chromatic index). Then over every field $\F$,
+\begin{equation}
+  \Gamma_{\F}(\Lambda(X)) \;=\; L_3(\Lambda(X)) \;=\; U_{\SDP}(\Lambda(X)) \;=\; |V(X)| \cdot \frac{r^2}{4}.
+\end{equation}
+Moreover, if $X$ has a connected component $X_0$ with an odd number of edges (which occurs only when $r \equiv 2 \pmod{4}$ and $|V(X_0)|$ is odd), then
+\begin{equation}
+  \MaxCut(\Lambda(X)) \;\le\; |V(X)| \cdot \frac{r^2}{4} - 1 \;<\; L_3(\Lambda(X)) \;=\; \Gamma_{\F}(\Lambda(X)).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By Petersen's $2$-factor theorem~\cite{Petersen1891}, every $2m$-regular graph $X$ decomposes into $m$ edge-disjoint $2$-factors $F_1, \dots, F_m$. Define a $3$-coloring $\chi : E(X) \to \{1,2,3\}$ by assigning color $1$ to $F_1, \dots, F_{\lfloor m/2 \rfloor}$, color $2$ to $F_{\lfloor m/2 \rfloor + 1}, \dots, F_{2\lfloor m/2 \rfloor}$, and color $3$ to the remaining $m \bmod 2$ factor (if $m$ is odd). Because each $2$-factor contributes degree $2$ at every vertex of $X$, every vertex star $Q_u$ ($u \in V(X)$) has the exact same profile
+\[
+  (a, b, c) \;=\; \bigl(2\lfloor m/2 \rfloor,\, 2\lfloor m/2 \rfloor,\, 2(m \bmod 2)\bigr).
+\]
+Since $m \ge 2$, we have $\max(a,b,c) = 2\lfloor m/2 \rfloor \le m = r/2$. Theorem~\ref{thm:criterion}(a) immediately yields $L_3(\Lambda(X)) = \Gamma_{\F}(\Lambda(X)) = U_{\SDP}(\Lambda(X)) = |V(X)| r^2/4$.
+
+For the $\MaxCut$ separation, suppose $X_0$ is a connected component with $|E(X_0)|$ odd, and let $E(X_0) = R \sqcup B$ be any $2$-coloring of $V(\Lambda(X_0))$. Let $d_R(u)$ be the number of $R$-edges incident to $u \in V(X_0)$. By the Handshaking Lemma, $\sum_{u \in V(X_0)} d_R(u) = 2|R|$ is even, whereas $\sum_{u \in V(X_0)} (r/2) = |V(X_0)| (r/2) = |E(X_0)|$ is odd. Hence at least one vertex $u \in V(X_0)$ satisfies $d_R(u) \neq r/2$, so $d_R(u)(r - d_R(u)) \le r^2/4 - 1$. Summing over all stars of $X$ gives $\MaxCut(\Lambda(X)) \le |V(X)| r^2/4 - 1$.
+\end{proof}
+
+\begin{corollary}[Complete Determination of All $J(v,2)$]
+\label{cor:jv2}
+For every integer $v \ge 4$ and every field $\F$,
+\[
+  \Gamma_{\F}(J(v,2)) \;=\; L_3(J(v,2)) \;=\; U_{\SDP}(J(v,2)) \;=\; \frac{v(v-1)^2}{4}.
+\]
+Furthermore, $\MaxCut(J(v,2)) < \Gamma_{\F}(J(v,2))$ for every $v \equiv 3 \pmod{4}$ ($v \ge 7$) and every even $v \ge 4$ (where $r = v-1$ is odd).
+\end{corollary}
+
+\begin{proof}
+$J(v,2) \cong \Lambda(K_v)$. For even $v \ge 4$, $K_v$ is class~$1$ (admits a $1$-factorization) so Tomar~\cite[\S8.6(c)]{Tomar2026} applies; for odd $v \ge 5$, $r = v - 1 \ge 4$ is even, so Theorem~\ref{thm:line} applies directly (explicitly via Walecki's Hamiltonian cycle decomposition of $K_v$).
+\end{proof}
+
+\section{Complete Classification of $L_3(J(v,3))$ and Exact $\Gamma_{\F}(J(v,3))$}
+\label{sec:jv3}
+
+The Johnson graph $J(v,k)$ has vertex set $\binom{[v]}{k}$ and edges between $k$-subsets intersecting in $k-1$ elements. Its edge set partitions into $t = \binom{v}{k-1}$ cliques of size $r = v - k + 1$, indexed by $(k-1)$-subsets $S \in \binom{[v]}{k-1}$. Moreover, $J(v,k)$ is $k(v-k)$-regular with minimum adjacency eigenvalue $\lambda_{\min}(J(v,k)) = -k$, so its spectral/Hoffman semidefinite bound matches the clique-partition bound identically:
+\[
+  U_{\SDP}(J(v,k)) \;=\; \frac{\binom{v}{k}\bigl(k(v-k) - (-k)\bigr)}{4} \;=\; \binom{v}{k-1}\frac{(v-k+1)^2}{4}.
+\]
+By Theorem~\ref{thm:criterion}, a $3$-coloring $\chi : \binom{[v]}{k} \to \{1,2,3\}$ gives every $(k-1)$-subset clique the uniform profile $(\lambda_1, \lambda_2, \lambda_3)$ if and only if the three color classes partition $K_v^{(k)}$ into simple $(k-1)$-$(v, k, \lambda_i)$ designs ($i=1,2,3$) with $\lambda_1 + \lambda_2 + \lambda_3 = v - k + 1$.
+
+For $k = 3$, Tomar~\cite[\S8.6(d)]{Tomar2026} required a large set of $v - 2$ disjoint Steiner triple systems $\STS(v)$ ($\lambda = 1$), restricting to $v \equiv 1, 3 \pmod{6}$ ($v \ge 9$). Because Theorem~\ref{thm:criterion} requires only a \emph{balanced $3$-color partition} rather than a rainbow $(v-2)$-coloring, any large set $LS[N](2,3,v)$ of $N \ge 2$ disjoint simple $2$-$(v,3,\lambda)$ designs ($\lambda = (v-2)/N$) suffices by grouping the $N$ designs into $(\lfloor N/2 \rfloor, \lfloor N/2 \rfloor, N \bmod 2)$!
+
+\begin{theorem}[Complete Classification for $J(v,3)$]
+\label{thm:jv3}
+Let $T(v) = \binom{v}{2}\frac{(v-2)^2}{4} = U_{\SDP}(J(v,3))$.
+\begin{enumerate}
+  \item \textbf{Exact determination for all $v = 6$ and all $v \ge 9$.} For every $v \in \{6\} \cup \{9, 10, 11, \dots\}$ and every field $\F$,
+  \[
+    \Gamma_{\F}(J(v,3)) \;=\; L_3(J(v,3)) \;=\; U_{\SDP}(J(v,3)) \;=\; \binom{v}{2}\frac{(v-2)^2}{4}.
+  \]
+  \item \textbf{Strict $\MaxCut < L_3$ separation even for even clique size.} For every odd $v \ge 9$ and every $v \equiv 0 \pmod{4}$ with $v \ge 12$ (where $r = v-2 \equiv 2 \pmod{4}$ is \emph{even}), $\MaxCut(J(v,3)) < L_3(J(v,3)) = \Gamma_{\F}(J(v,3))$.
+  \item \textbf{Sharp exceptional obstructions.} Conversely, for every $v \in \{4, 5, 7, 8\}$,
+  \[
+    L_3(J(v,3)) \;<\; \binom{v}{2}\frac{(v-2)^2}{4}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Proof of (a).} A large set $LS[N](2,3,v)$ is a partition of $\binom{[v]}{3}$ into $N$ disjoint simple $2$-$(v,3,\lambda)$ designs with $\lambda = (v-2)/N$. The arithmetic admissibility conditions for $LS[N](2,3,v)$ are $N \mid (v-2)$, $2 \mid \lambda(v-1)$, and $6 \mid \lambda v(v-1)$. By the complete spectrum theorem for large sets of simple triple systems—established for $\lambda = 1$ by Lu~\cite{Lu1983,Lu1984} and Teirlinck~\cite{Teirlinck1991}, and completed for all indices $\lambda$ (equivalently all $N$) by Sharry--Street~\cite{SharryStreet1988a,SharryStreet1988b}, Khosrovshahi--Ajoodani-Namini~\cite{KhosrovshahiAjoodani1991,AjoodaniKhosrovshahi1994}, and Teirlinck~\cite{Teirlinck1992}—every admissible $LS[N](2,3,v)$ exists with the sole exception $(v, N) = (7, 5)$. Grouping the $N \ge 2$ disjoint designs into three color classes of sizes $(\lfloor N/2 \rfloor, \lfloor N/2 \rfloor, N \bmod 2)$ yields the uniform balanced profile $(\lambda\lfloor N/2 \rfloor, \lambda\lfloor N/2 \rfloor, \lambda(N \bmod 2))$ with $\max \le \lambda N / 2 = (v-2)/2$ across all four remaining congruence classes:
+\begin{itemize}
+  \item $v \equiv 1,3 \pmod{6}$, $v \ge 9$: $\lambda = 1$, $N = v-2 \ge 7$ (already in~\cite[\S8.6(d)]{Tomar2026});
+  \item $v \equiv 0,4 \pmod{6}$, $v \ge 6$: $\lambda = 2$, $N = (v-2)/2 \ge 2$;
+  \item $v \equiv 5 \pmod{6}$, $v \ge 11$: $\lambda = 3$, $N = (v-2)/3 \ge 3$;
+  \item $v \equiv 2 \pmod{6}$, $v \ge 14$: $\lambda = 6$, $N = (v-2)/6 \ge 2$.
+\end{itemize}
+Theorem~\ref{thm:criterion}(a) gives $\Gamma_{\F}(J(v,3)) = L_3(J(v,3)) = U_{\SDP}(J(v,3)) = T(v)$ in all cases.
+
+\emph{Proof of (b).} For odd $v \ge 9$, $r = v-2$ is odd so every clique loses at least $1/4$ in any $2$-cut. For $v \equiv 0 \pmod{4}$ ($v \ge 12$), $r = v-2$ is even, yet a $2$-color halving achieving $\MaxCut(J(v,3)) = T(v)$ would be a simple $2$-$(v,3,(v-2)/2)$ design. Its replication number $\frac{(v-2)(v-1)}{4}$ is not an integer because $(v-2)/2$ and $v-1$ are both odd. Hence $\MaxCut(J(v,3)) < T(v) = L_3(J(v,3))$.
+
+\emph{Proof of (c).}
+\begin{itemize}
+  \item $v = 4$: $J(4,3) \cong K_4$, so $L_3(J(4,3)) = \Gamma_{\F}(K_4) = 4 < 6 = T(4)$.
+  \item $v = 5$: $J(5,3) \cong J(5,2)$, so by Corollary~\ref{cor:jv2}, $L_3(J(5,3)) = \Gamma_{\F}(J(5,2)) = 20 < 45/2 = T(5)$.
+  \item $v = 8$: Here $r = 6$ is even. By Theorem~\ref{thm:criterion}(b), attaining $L_3(J(8,3)) = 252$ requires a simple $2$-$(8,3,\lambda)$ design with $\lambda \in \{1,2,3\}$. However, $2 \mid 7\lambda$ and $6 \mid 56\lambda$ force $6 \mid \lambda$, so no such design exists; hence $L_3(J(8,3)) < 252$.
+  \item $v = 7$: Here $r = 5$ is odd, so by Theorem~\ref{thm:criterion}(b), attaining $L_3(J(7,3)) = 525/4$ is equivalent to partitioning $K_7^{(3)}$ into a balanced triple of simple $2$-$(7,3,\lambda_i)$ designs with $\lambda_1 + \lambda_2 + \lambda_3 = 5$ and $\max \lambda_i \le 2$, i.e.\ profile $(1,2,2)$: one $\STS(7)$ and two simple $2$-$(7,3,2)$ designs. Since $\STS(7)$ (the Fano plane) is unique up to $S_7$-isomorphism, we may fix $\mathcal{F} = \{\{0,1,3\},\{1,2,4\},\{2,3,5\},\{3,4,6\},\{0,4,5\},\{1,5,6\},\{0,2,6\}\}$ and test whether the remaining $28$ triples partition into two $2$-$(7,3,2)$ designs. An exact exhaustive branch-and-bound search over the $28$ triples (visiting $2{,}211$ search nodes, independently verified in \texttt{verify\_round25.py}) proves that \emph{zero} such partitions exist. Therefore $L_3(J(7,3)) < 525/4$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{remark}[Explicit cyclic/group-invariant constructions]
+In \texttt{verify\_round25.py}, we explicitly construct and verify in exact \texttt{Fraction} arithmetic balanced $3$-colorings for the smallest instance of every newly resolved residue class: $J(6,3)$ ($\Z_5 \cup \{\infty\}$, profile $(2,2,0)$, $L_3 = 60$), $J(10,3)$ (cyclic $\Z_{10}$, profile $(4,4,0)$, $L_3 = 720$), $J(11,3)$ (cyclic $\Z_{11}$, profile $(3,3,3)$, $L_3 = 4455/4 > 1100 \ge \MaxCut$), $J(12,3)$ ($\Z_{11} \cup \{\infty\}$, profile $(2,4,4)$, $L_3 = 1650 > \MaxCut$ despite even $r=10$), and $J(14,3)$ ($\Z_{13} \cup \{\infty\}$, profile $(6,6,0)$, $L_3 = 3276$).
+\end{remark}
+
+\section{Higher Johnson Graphs $J(v,k)$: Universal Asymptotic Exactness and Derived-Design Obstructions}
+\label{sec:higher}
+
+We now show that the congruence-free exactness of Theorem~\ref{thm:jv3}(a) extends to \emph{every} fixed $k \ge 2$ for all sufficiently large $v$, using an elementary $p$-adic admissibility lemma paired with Keevash's existence theorem for large sets of $t$-designs.
+
+\begin{lemma}[Prime-Divisor Admissibility Lemma]
+\label{lem:padic}
+Let $k \ge 2$ and $v > k! + k - 1$, and set $M = v - k + 1$. Then there exists a prime $p$ dividing $M$ such that $\lambda = M/p$ satisfies all divisibility conditions for a large set $LS[p](k-1, k, v)$ of $p$ disjoint simple $(k-1)$-$(v, k, \lambda)$ designs:
+\begin{equation}
+  \binom{k - i}{k - 1 - i} \;\Big|\; \lambda \binom{v - i}{k - 1 - i} \qquad \text{for all } 0 \le i \le k - 2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $M = v - k + 1 > k!$, $M$ cannot divide $k!$. Hence there exists a prime $p$ with $p$-adic valuation $v_p(M) > v_p(k!)$. In particular $p \mid M$, so $\lambda = M/p$ is a positive integer. For each $0 \le i \le k - 2$, using the identity
+\[
+  M \binom{v - i}{k - 1 - i} \;=\; (v - k + 1) \binom{v - i}{k - 1 - i} \;=\; (k - i) \binom{v - i}{k - i},
+\]
+the divisibility condition $(k - i) \mid \lambda \binom{v - i}{k - 1 - i}$ is equivalent to $p \mid \binom{v - i}{k - i}$. Writing $\binom{v - i}{k - i} = \frac{(v - i)(v - i - 1)\cdots M}{(k - i)!}$, the numerator is divisible by $M$ while $(k - i)! \mid k!$, so
+\[
+  v_p\!\left(\binom{v - i}{k - i}\right) \;\ge\; v_p(M) - v_p((k - i)!) \;\ge\; v_p(M) - v_p(k!) \;\ge\; 1.
+\]
+Thus $p \mid \binom{v - i}{k - i}$ for all $0 \le i \le k - 2$.
+\end{proof}
+
+\begin{theorem}[Universal Asymptotic Exactness for All $J(v,k)$]
+\label{thm:jvk}
+For every fixed integer $k \ge 2$, there exists a threshold $v_0(k)$ such that for \emph{every} integer $v > v_0(k)$ (with no congruence or parity restrictions) and every field $\F$,
+\begin{equation}
+  \Gamma_{\F}(J(v,k)) \;=\; L_3(J(v,k)) \;=\; U_{\SDP}(J(v,k)) \;=\; \binom{v}{k-1}\frac{(v-k+1)^2}{4}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By Keevash's existence theorem for large sets of designs~\cite[Theorem~1.2]{Keevash2018}, for fixed $q = k \ge r = k - 1 \ge 1$ there exists $n_0(k, k-1)$ (independent of $\lambda$) such that whenever $v > n_0(k, k-1)$ and $\lambda \mid \binom{v - (k-1)}{1} = v - k + 1$ satisfies $\binom{k-i}{k-1-i} \mid \lambda \binom{v-i}{k-1-i}$ for all $0 \le i \le k - 2$, there exists a large set of $N = (v - k + 1)/\lambda$ disjoint simple $(k-1)$-$(v, k, \lambda)$ designs. Set $v_0(k) = \max(n_0(k, k-1), k! + k - 1)$. For any $v > v_0(k)$, Lemma~\ref{lem:padic} produces a prime $p \ge 2$ and $\lambda = (v - k + 1)/p$ satisfying all hypotheses of Keevash's theorem, yielding $p$ disjoint simple $(k-1)$-$(v,k,\lambda)$ designs partitioning $\binom{[v]}{k}$. Grouping them into three color classes of sizes $(\lfloor p/2 \rfloor, \lfloor p/2 \rfloor, p \bmod 2)$ produces a uniform balanced profile $(\lambda\lfloor p/2 \rfloor, \lambda\lfloor p/2 \rfloor, \lambda(p \bmod 2))$ on every $(v - k + 1)$-clique, and Theorem~\ref{thm:criterion}(a) concludes the proof.
+\end{proof}
+
+\begin{proposition}[Derived-Design Obstructions for $J(8,4)$ and $J(9,4)$]
+\label{prop:j84}
+In the canonical regime $k \le v/2$ for $k = 4$, the clique-partition threshold $U_{\SDP}(J(v,4)) = \binom{v}{3}\frac{(v-3)^2}{4}$ is strictly unattained by $L_3$ at $v = 8$ and $v = 9$:
+\[
+  L_3(J(8,4)) \;<\; 350 \;=\; U_{\SDP}(J(8,4)), \qquad L_3(J(9,4)) \;<\; 756 \;=\; U_{\SDP}(J(9,4)).
+\]
+\end{proposition}
+
+\begin{proof}
+For $J(8,4)$, the clique size is $r = 5$ (odd). By Theorem~\ref{thm:criterion}(b), attaining $L_3(J(8,4)) = 350$ is equivalent to partitioning $K_8^{(4)}$ into one $3$-$(8,4,1)$ design ($\SQS(8)$) and two simple $3$-$(8,4,2)$ designs. Taking the \emph{derived designs} at any fixed point $x \in [8]$ (collecting $\{B \setminus \{x\} : x \in B \in \mathcal{D}_i\}$) would yield a $(1,2,2)$ partition of $K_7^{(3)}$ into an $\STS(7)$ and two simple $2$-$(7,3,2)$ designs, contradicting Theorem~\ref{thm:jv3}(c). (As an independent check, \texttt{verify\_round25.py} confirms directly in $3{,}247$ search nodes that $K_8^{(4)} \setminus \mathrm{AG}(3,2)$ admits no partition into two $3$-$(8,4,2)$ designs.)
+
+For $J(9,4)$, the clique size is $r = 6$ (even). A $3$-$(9,4,\lambda)$ design requires $2 \mid 7\lambda$ and $3 \mid 28\lambda$, forcing $6 \mid \lambda$. Thus no simple $3$-$(9,4,\lambda)$ design exists for $1 \le \lambda \le 5$, so Theorem~\ref{thm:criterion}(b) yields $L_3(J(9,4)) < 756$.
+\end{proof}
+
+\section{Summary of Exact Verifications}
+\label{sec:verify}
+
+The companion script \texttt{verify\_round25.py} executes five exact integer/\texttt{Fraction} verification suites with zero floating-point arithmetic:
+\begin{enumerate}
+  \item \textbf{Suite~1}: Verifies the explicit $3$-point metric~\eqref{eq:explicit_metric} and exact identity $\sum_{e \in Q} d(e) / C(d) = r^2/4$ across all $296$ balanced profiles $(a,b,c)$ for $2 \le r \le 30$.
+  \item \textbf{Suite~2}: Constructs and verifies explicit Petersen $2$-factorization $3$-colorings for $\Lambda(K_5)$, $\Lambda(K_7)$, $\Lambda(K_9)$, $\Lambda(K_{11})$, and $\Lambda(K_{3,3,3})$ (including odd-$|E|$ Class~$2$ instances).
+  \item \textbf{Suite~3}: Constructs and verifies explicit balanced $3$-color design partitions for $J(6,3)$, $J(10,3)$, $J(11,3)$, $J(12,3)$, and $J(14,3)$, covering every newly resolved residue class modulo~$6$.
+  \item \textbf{Suite~4}: Exhaustively proves the non-existence of $(1,2,2)$ partitions of $K_7^{(3)}$ ($2{,}211$ nodes) and $K_8^{(4)}$ ($3{,}247$ nodes), and verifies the divisibility obstructions for $J(8,3)$ and $J(9,4)$.
+  \item \textbf{Suite~5}: Verifies Lemma~\ref{lem:padic} across $1{,}400$ pairs $(k, v)$ for $2 \le k \le 8$ and $k! + k \le v \le k! + k + 199$.
+\end{enumerate}
+
+\begin{thebibliography}{99}
+
+\bibitem{AjoodaniKhosrovshahi1994}
+S.~Ajoodani-Namini and G.~B. Khosrovshahi,
+\emph{More on halving the complete designs},
+Discrete Math.\ \textbf{135} (1994), 29--37.
+
+\bibitem{ChristandlVranaZuiddam2023}
+M.~Christandl, P.~Vrana, and J.~Zuiddam,
+\emph{Universal points in the asymptotic spectrum of tensors},
+J.\ Amer.\ Math.\ Soc.\ \textbf{36} (2023), 31--79.
+
+\bibitem{Keevash2018}
+P.~Keevash,
+\emph{The existence of designs~II},
+preprint \texttt{arXiv:1802.05900} (2018).
+
+\bibitem{KhosrovshahiAjoodani1991}
+G.~B. Khosrovshahi and S.~Ajoodani-Namini,
+\emph{Combining $t$-designs},
+J.\ Combin.\ Theory Ser.\ A \textbf{58} (1991), 26--34.
+
+\bibitem{Lu1983}
+J.~X. Lu,
+\emph{On large sets of disjoint Steiner triple systems, I--III},
+J.\ Combin.\ Theory Ser.\ A \textbf{34} (1983), 140--182.
+
+\bibitem{Lu1984}
+J.~X. Lu,
+\emph{On large sets of disjoint Steiner triple systems, IV--VI},
+J.\ Combin.\ Theory Ser.\ A \textbf{37} (1984), 136--192.
+
+\bibitem{Preprint379}
+OpenAI Math,
+\emph{Euclidean geometry in the asymptotic spectrum of tensors},
+preprint (November 24, 2026), \url{https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}.
+
+\bibitem{Petersen1891}
+J.~Petersen,
+\emph{Die Theorie der regul\"aren Graphs},
+Acta Math.\ \textbf{15} (1891), 193--220.
+
+\bibitem{SharryStreet1988a}
+M.~J. Sharry and A.~P. Street,
+\emph{Partitioning sets of triples into designs},
+Ars Combin.\ \textbf{26B} (1988), 51--66.
+
+\bibitem{SharryStreet1988b}
+M.~J. Sharry and A.~P. Street,
+\emph{Partitioning sets of triples into designs.~II},
+J.\ Combin.\ Math.\ Combin.\ Comput.\ \textbf{4} (1988), 53--68.
+
+\bibitem{Teirlinck1991}
+L.~Teirlinck,
+\emph{A completion of Lu's determination of the spectrum for large sets of disjoint Steiner triple systems},
+J.\ Combin.\ Theory Ser.\ A \textbf{57} (1991), 302--305.
+
+\bibitem{Teirlinck1992}
+L.~Teirlinck,
+\emph{Large sets of disjoint designs and related structures},
+in \emph{Contemporary Design Theory: A Collection of Surveys} (J.~H. Dinitz and D.~R. Stinson, eds.),
+Wiley, New York, 1992, pp.~561--592.
+
+\bibitem{Tomar2026}
+T.~S. Tomar,
+\emph{Euclidean prices for tensors and graphs},
+preprint \texttt{hexagon:2612.00226v4} (December 11, 2026).
+
+\bibitem{VranaChristandl2015}
+P.~Vrana and M.~Christandl,
+\emph{Asymptotic entanglement transformation between $W$ and $\GHZ$ states},
+J.\ Math.\ Phys.\ \textbf{56} (2015), 022204.
+
+\bibitem{Zhou2026}
+H.~Zhou,
+\emph{Asymptotic spectral geometry and the complexity of tensors},
+preprint \texttt{arXiv:2611.38525v3} (December 7, 2026).
+
+\end{thebibliography}
+
+\end{document}

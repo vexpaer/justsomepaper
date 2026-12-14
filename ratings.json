@@ -20,18 +20,32 @@
   "counts": {
     "O": 4,
     "E": 26,
-    "A": 31,
+    "A": 32,
     "P": 157,
     "D": 55,
     "T": 11,
-    "Pending": 30
+    "Pending": 29
   },
   "projects": {
     "papers/johnson-j73-negative-type-ptolemy-separation": {
-      "grade": null,
-      "assessment": "pending",
-      "total": null,
-      "basis": "Pending independent O.W.L. assessment. Unconditional strict separation kappa_{neg cap P}(J(7,3)) < 525/4 = SDP(J(7,3)) = kappa_m(J(7,3)) resolving Tomar's explicit Section 10.2 open problem (hexagon:2612.00226v4, p. 52) for all negative-type Ptolemaic pseudometrics (ruling out all Euclidean l2, hyperbolic H^m, and tree embeddings): proves the Ptolemaic Danzer-Grunbaum Theorem (m(R^2)=3, m(S^2)=4, m(R^3)=4, m(S^3)=5, all sharp) via spherical inversion and a Radon 3+2 weighted-Ptolemy inequality; proves two exact Schur-product identities Q_11 = -7 Tr(P_{V6} M^{o2}) - 12 Tr(P_{V14b} M^{o2}) and Q_13 = -14 Tr(P_{V6} M^{o2}) - 9 Tr(P_{V14b} M^{o2}) over Q across all 2485 basis pairs of the 70-dim affine slice of Sym^2(V_{14a}), forcing rank collapse r <= 4 on S^{r-1}(1/sqrt(2)) and contradicting Cayley (1850) and the exhaustive ordered-(2,2,1) obstruction across all 30 STS(7)s; conditionally on Zhou's Spectral SPN Conjecture (arXiv:2611.38525v3, Problem 8.1), establishes 2055/16 <= L_3(J(7,3)) <= Gamma_F(J(7,3)) < 525/4 over every field F; unformalized in Lean 4, exact integer/Fraction verification 6/6 PASS."
+      "grade": "A",
+      "assessment": "provisional",
+      "total": 67,
+      "dimensions": {
+        "difficulty": 18,
+        "originality": 17,
+        "importance": 12,
+        "reach": 11,
+        "history_attention": 5,
+        "method_innovation": 4
+      },
+      "basis": "Unconditional negative-type Ptolemaic separation confirmed by exact Schur identities and the low-dimensional Radon argument. New capacity-one star improves the lower bound to 648/5. Exact inverse stereographic relation, six points in R^4 and seven on S^4, and an elementary exponential construction delimit the simplex regime. The actual spectral upper bound is conditional here on Zhou's SPN; Tomar's H14 is only the mass bound. Tomar already asked the question and proved the distinct three-class ceiling obstruction. No global priority or Lean claim.",
+      "gate_checks": {
+        "A": true,
+        "E": false,
+        "O": false
+      },
+      "assessment_date": "2026-12-14"
     },
     "papers/regular-line-johnson-graphs-asymptotic-rank": {
       "grade": null,

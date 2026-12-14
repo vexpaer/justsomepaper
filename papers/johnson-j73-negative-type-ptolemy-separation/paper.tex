@@ -1,7 +1,6 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{booktabs}
+\usepackage{amsmath,amssymb,amsthm}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 
 \newtheorem{theorem}{Theorem}[section]
@@ -25,27 +24,28 @@
 \newcommand{\GHZ}{\mathsf{GHZ}}
 
 \title{Strict Separation of Negative-Type Ptolemaic Geometry from the SDP Ceiling on the Johnson Graph $J(7,3)$}
-\author{vexpaer / justsomepaper Research Track}
+\author{Ximing Wang}
 \date{December 14, 2026}
 
+\setlength{\emergencystretch}{2em}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-In the Euclidean geometry program for the asymptotic spectrum of tensors (OpenAI Preprint 379; Zhou, \texttt{arXiv:2611.38525v3}; Tomar, \texttt{hexagon:2612.00226v4}), the asymptotic multipartite $\GHZ$-entanglement cost and asymptotic rank of a $3$-tensor $T_G$ associated with a graph $G$ are governed by the asymptotic graph parameter $\tau(G) = \Gamma_{\F}(G)$, sandwiched between tree/metric lower bounds and the semidefinite relaxation $\SDP(G)$. For Johnson graphs $J(v,3)$ with $v \equiv 1,3 \pmod{6}$ and $v \ge 9$, Lu--Teirlinck large sets of Steiner triple systems give $\tau(J(v,3)) = \SDP(J(v,3)) = \binom{v}{2}(v-2)^2/4$. The unique sporadic exception $v = 7$ was posed explicitly as an open problem by Tomar (\texttt{hexagon:2612.00226v4}, Section~10.2, p.~52): is $\tau(J(7,3)) = \frac{525}{4} = \SDP(J(7,3)) = \kappa_m(J(7,3))$?
+In the Euclidean geometry program for the asymptotic spectrum of tensors (OpenAI Preprint 379; Zhou, \texttt{arXiv:2611.38525v3}; Tomar, \texttt{hexagon:2612.00226v4}), the asymptotic multipartite $\GHZ$-entanglement cost and asymptotic rank of the multipartite tensor $T_G$ associated with a graph $G$ are governed by the asymptotic graph parameter $\tau(G) = \Gamma_{\F}(G)$, sandwiched between tree/metric lower bounds and the semidefinite relaxation $\SDP(G)$. For Johnson graphs $J(v,3)$ with $v \equiv 1,3 \pmod{6}$ and $v \ge 9$, Lu--Teirlinck large sets of Steiner triple systems give, via Tomar's spectral mass and grouping inputs, $\tau(J(v,3)) = \SDP(J(v,3)) = \binom{v}{2}(v-2)^2/4$. The unique sporadic exception $v = 7$ was posed explicitly as an open problem by Tomar (\texttt{hexagon:2612.00226v4}, Section~10.2, p.~52): is $\tau(J(7,3)) = \frac{525}{4} = \SDP(J(7,3)) = \kappa_m(J(7,3))$?
 
 We resolve this problem for the entire class of negative-type Ptolemaic pseudometrics. First, we prove the \emph{Ptolemaic Danzer--Gr\"unbaum Theorem} (Theorem~\ref{thm:pdg}): the maximum number of distinct points whose squared Euclidean distance is a Ptolemaic metric is $3$ in $\R^2$, $4$ on $S^2 \subset \R^3$, $4$ in $\R^3$, and $5$ on $S^3 \subset \R^4$, all sharp via regular simplices. Second, we prove two exact Schur-product identities over $\Q$ on the $70$-dimensional affine slice $\{M \in \mathrm{Sym}^2(V_{14a}) : \diag(M) = \frac{1}{2}\mathbf{1}\}$ of the $J(7,3)$ Bose--Mesner algebra, forcing any extremal negative-type Ptolemaic pseudometric to satisfy $P_{V_6} M^{\circ 2} = P_{V_{14b}} M^{\circ 2} = 0$, which collapses its embedding dimension from $14$ to $r \le 4$ on $S^{r-1}(1/\sqrt{2})$. Combining this rank collapse with Theorem~\ref{thm:pdg}, Cayley's 1850 non-existence of three pairwise-disjoint $\STS(7)$s, and exhaustive verification over all $30$ Fano planes establishes the unconditional strict separation
 \[
 \kappa_{\mathrm{neg}\cap P}(J(7,3)) < \frac{525}{4} = \SDP(J(7,3)) = \kappa_m(J(7,3)).
 \]
-In particular, no Euclidean ($\ell_2$), hyperbolic ($\mathbb{H}^m$), or tree embedding attains $\frac{525}{4}$, and under Zhou's Spectral SPN Conjecture (\texttt{arXiv:2611.38525v3}, Problem~8.1) together with the $\mathrm{CAT}(0)$ wire-price theorem (Preprint~379), $\Gamma_{\F}(J(7,3)) < \frac{525}{4}$ over every field $\F$. All algebraic identities and combinatorial obstructions are verified in exact integer/rational arithmetic (\texttt{verify\_round26.py}). \emph{Formalization status: Unformalized.}
+In particular, no Euclidean ($\ell_2$) or tree embedding attains $\frac{525}{4}$, and under Zhou's Spectral SPN Conjecture (\texttt{arXiv:2611.38525v3}, Problem~8.1) together with the $\mathrm{CAT}(0)$ wire-price theorem (Preprint~379), $\Gamma_{\F}(J(7,3)) < \frac{525}{4}$ over every field $\F$. All algebraic identities and combinatorial obstructions are verified in exact integer/rational arithmetic (\texttt{verify\_round26.py}). \emph{Formalization status: Unformalized.}
 \end{abstract}
 
 \section{Introduction and the Five-Step Reduction Chain}
 
 A central theme of the recent ``Euclidean geometry in the asymptotic spectrum of tensors'' program---initiated by OpenAI Preprint~379 (November~24, 2026) and developed by Zhou~\cite{Zhou26} and Tomar~\cite{Tomar26}---is that every point $\phi$ in Strassen's asymptotic spectrum of tensors induces a $\mathrm{CAT}(0)$ (in particular, Ptolemaic) pseudometric $d^{(\phi)}$ on any finite vertex set $V$, linking asymptotic tensor rank and asymptotic multipartite $\GHZ$-entanglement conversion rates to metric geometry and semidefinite programming.
 
-For a finite simple graph $G = (V, E)$, let $T_G$ be the associated edge-incidence $3$-tensor (equivalently, the multipartite quantum state / entanglement network with one maximally entangled pair $\mathsf{EPR}_e$ per edge $e \in E$ shared across vertex parties, or the $3$-partite graph tensor whose Strassen asymptotic rank exponent is $\Gamma_{\F}(G)$ in Zhou~\cite{Zhou26} and $\tau(G)$ in Tomar~\cite{Tomar26}). In the normalization of Tomar~\cite{Tomar26}, the quadratic capacity of a pseudometric $d : V \times V \to \R_{\ge 0}$ is
+For a finite simple graph $G = (V, E)$, let $T_G$ be the $|V|$-party tensor with one bipartite wire $\mathsf{EPR}_e$ per edge, with all incident wire factors grouped at each vertex. Its asymptotic rank exponent is denoted by $\Gamma_{\F}(G)$ in Zhou~\cite{Zhou26} and by $\tau(G)$ in Tomar~\cite{Tomar26}. Grouping into three blocks gives a different, three-party tensor and is used only for the lower bound. In the normalization of Tomar~\cite{Tomar26}, the quadratic capacity of a pseudometric $d : V \times V \to \R_{\ge 0}$ is
 \[
 C(d) \;:=\; 2 \max_{\mu \in \Delta(V)} \sum_{x, y \in V} \mu(x)\mu(y)\,d(x, y),
 \]
@@ -53,18 +53,15 @@ where $\Delta(V)$ is the probability simplex on $V$. Let $\mathcal{M}_{\mathrm{m
 \[
 \kappa_{\mathcal{C}}(G) \;:=\; \sup\Bigl\{\sum_{\{x,y\}\in E} d(x,y) : d \in \mathcal{C},\; C(d) \le 1\Bigr\},
 \]
-with $\kappa_m(G) := \kappa_{\mathcal{M}_{\mathrm{met}}}(G)$ and $\SDP(G) := \kappa_{\mathcal{M}_{\mathrm{neg}}}(G)$. Every $\mathrm{CAT}(0)$ pseudometric is Ptolemaic~\cite{FoertschLytchakSchroeder07}, and every point in the asymptotic spectrum yields a $\mathrm{CAT}(0)$ wire-price pseudometric (Preprint~379;~\cite{Zhou26,Tomar26}), while Zhou's \emph{Spectral SPN Conjecture} (\cite{Zhou26}, Problem~8.1; equivalently hypothesis~(H14) of~\cite{Tomar26}) asks whether every spectral wire-price pseudometric is also of negative type, i.e., lies in $\mathcal{M}_{\mathrm{neg}\cap P}$.
+Write $\kappa_m(G) := \kappa_{\mathcal{M}_{\mathrm{met}}}(G)$ and use $\SDP$ in Tomar's sense (Theorem~8.18 of~\cite{Tomar26}); Section~10.2 there proves $\SDP(J(7,3))=\kappa_m(J(7,3))=525/4$. Every $\mathrm{CAT}(0)$ pseudometric is Ptolemaic~\cite{FoertschLytchakSchroeder07}, and every point in the asymptotic spectrum yields a $\mathrm{CAT}(0)$ wire-price pseudometric (Preprint~379;~\cite{Zhou26,Tomar26}), while Zhou's \emph{Spectral SPN Conjecture} (\cite{Zhou26}, Problem~8.1; not Tomar's hypothesis~(H14), which is the quadratic mass inequality) asks whether every spectral wire-price pseudometric is also of negative type, i.e., lies in $\mathcal{M}_{\mathrm{neg}\cap P}$.
 
 \paragraph{The $J(7,3)$ Open Problem.}
-For the Johnson graph $J(v, 3)$ (vertices $\binom{[v]}{3}$, adjacent when $|A \cap B| = 2$), the $3$-element subsets partition naturally into $\binom{v}{2}$ edge-disjoint cliques $Q_{ij} = \{A \in \binom{[v]}{3} : \{i,j\} \subset A\} \cong K_{v-2}$. Tomar~\cite[Section~8.6(d), p.~38]{Tomar26} showed that for all $v \equiv 1,3 \pmod{6}$ with $v \ge 9$, the existence of a large set $\mathrm{LS}(v)$ of $v-2$ pairwise-disjoint Steiner triple systems $\STS(v)$ (Lu--Teirlinck~\cite{Lu83,Teirlinck91}) yields a $(v-2)$-coloring in which every clique $Q_{ij}$ is rainbow, giving
+For the Johnson graph $J(v, 3)$ (vertices $\binom{[v]}{3}$, adjacent when $|A \cap B| = 2$), the edges on the $3$-element subsets partition naturally into $\binom{v}{2}$ edge-disjoint cliques $Q_{ij} = \{A \in \binom{[v]}{3} : \{i,j\} \subset A\} \cong K_{v-2}$. Tomar~\cite[Section~8.6(d), p.~38]{Tomar26} showed that for all $v \equiv 1,3 \pmod{6}$ with $v \ge 9$, the existence of a large set $\mathrm{LS}(v)$ of $v-2$ pairwise-disjoint Steiner triple systems $\STS(v)$ (Lu--Teirlinck~\cite{Lu83,Teirlinck91}) yields a $(v-2)$-coloring in which every clique $Q_{ij}$ is rainbow. Using Tomar's (H13) and (H14) gives
 \[
 \tau(J(v,3)) \;=\; \SDP(J(v,3)) \;=\; \binom{v}{2}\frac{(v-2)^2}{4}.
 \]
-For $v = 7$, Cayley~\cite{Cayley1850} proved in 1850 that no large set $\mathrm{LS}(7)$ exists (at most $2$ of the $30$ Fano planes on $[7]$ are pairwise disjoint). Tomar~\cite[Section~10.2, p.~52]{Tomar26} explicitly asked whether $\tau(J(7,3))$ nevertheless attains the SDP and metric ceiling:
-\begin{quote}
-\emph{``An open question of the same kind, outside the reach of Theorem~8.23 since the cliques have size~$5$, concerns $J(7,3)$: is $\tau(J(7,3)) = \frac{525}{4}$? This value equals $\SDP(J(7,3))$ and $\kappa_m(J(7,3))$.''}
-\end{quote}
-Tomar noted that the $S_7$-invariant negative-type metric $\bar{D} = \frac{5}{8}A_1 + \frac{5}{12}A_2 + \frac{5}{8}A_3$ achieves $C(\bar{D}) = 1$ and $\sum_{E(J(7,3))} \bar{D} = \frac{525}{4}$, while $3$-colorings cannot attain $\frac{525}{4}$ because no $3$-coloring assigns all $21$ cliques the ordered profile $(2,2,1)$. However, arbitrary high-dimensional negative-type Ptolemaic (including Euclidean $\ell_2^2$, hyperbolic, and infinite-dimensional Hilbert-sphere) embeddings remained open.
+For $v = 7$, Cayley~\cite{Cayley1850} proved in 1850 that no large set $\mathrm{LS}(7)$ exists (at most $2$ of the $30$ Fano planes on $[7]$ are pairwise disjoint). Tomar~\cite[Section~10.2, p.~52]{Tomar26} explicitly asked whether $\tau(J(7,3))$ nevertheless attains the SDP and metric ceiling $525/4$.
+Tomar noted that the $S_7$-invariant negative-type metric $\bar{D} = \frac{5}{8}A_1 + \frac{5}{12}A_2 + \frac{5}{8}A_3$ achieves $C(\bar{D}) = 1$ and $\sum_{E(J(7,3))} \bar{D} = \frac{525}{4}$, while $3$-colorings cannot attain $\frac{525}{4}$ because no $3$-coloring assigns all $21$ cliques the ordered profile $(2,2,1)$. However, arbitrary high-dimensional negative-type Ptolemaic (including squared Euclidean and Hilbert-sphere cases when their distances are Ptolemaic metrics) embeddings remained open.
 
 \paragraph{Explicit Five-Step Reduction Chain.}
 To keep the link between quantum information, tensor geometry, and our theorems completely transparent, we record the full reduction chain:
@@ -82,7 +79,7 @@ when $\sum_E d = \frac{525}{4}$, forcing rank collapse $r \le 4$ on $S^{r-1}(1/\
 \end{enumerate}
 
 \paragraph{Asymptotic vs.\ Finite-Copy Scope and Verification.}
-All conclusions for $\Gamma_{\F}(J(7,3))$ and $\tau(J(7,3))$ are strictly \emph{asymptotic} ($n \to \infty$ tensor powers); no finite-copy rank or single-copy SLOCC claim is made. Theorems~\ref{thm:pdg} and~\ref{thm:j73} are completely unconditional; Corollary~\ref{cor:spn} explicitly records its dependence on Zhou's Spectral SPN Conjecture. The accompanying script \texttt{verify\_round26.py} executes six self-contained verification suites in exact integer and \texttt{Fraction} arithmetic over $\Q$ with zero floating-point approximation. No Lean~4 formalization has been written (\emph{Unformalized}).
+All conclusions for $\Gamma_{\F}(J(7,3))$ and $\tau(J(7,3))$ are strictly \emph{asymptotic} ($n \to \infty$ tensor powers); no finite-copy rank or single-copy SLOCC claim is made. Theorems~\ref{thm:pdg} and~\ref{thm:j73} are completely unconditional; Corollary~\ref{cor:spn} explicitly records its dependence on Zhou's Spectral SPN Conjecture. The accompanying script \texttt{verify\_round26.py} executes seven self-contained verification suites in exact integer and \texttt{Fraction} arithmetic over $\Q$ with zero floating-point approximation. No Lean~4 formalization has been written (\emph{Unformalized}).
 
 \section{The Ptolemaic Danzer--Gr\"unbaum Theorem}
 
@@ -99,7 +96,7 @@ Let $X$ be a finite set of distinct points in a Euclidean space or sphere whose 
 \item[(b)] If $X \subset \R^3$, then $|X| \le 4$.
 \item[(c)] For every $r \ge 2$, if $X \subset S^{r-1}(R) \subset \R^r$ is a sphere of radius $R > 0$, then $|X| \le m(\R^{r-1}) + 1$, where $m(\R^d)$ is the maximum cardinality in $\R^d$. In particular, $|X| \le 4$ on $S^2 \subset \R^3$ and $|X| \le 5$ on $S^3 \subset \R^4$.
 \end{enumerate}
-All bounds are sharp, attained by the vertices of a regular simplex.
+The stated numerical bounds in dimensions at most three and on $S^2,S^3$ are sharp, attained by regular simplices. The spherical relation in (c) is an equality in all dimensions, as shown below.
 \end{theorem}
 
 \begin{proof}
@@ -117,7 +114,7 @@ For any distinct $i, j, k \ge 2$, the triangle inequality $\|y_i - y_k\|_2^2 \le
 \[
 D(x_i, x_k)\,D(x_1, x_j) \;\le\; D(x_i, x_j)\,D(x_1, x_k) + D(x_j, x_k)\,D(x_1, x_i),
 \]
-which holds by~\eqref{eq:sq-ptolemy} on $\{x_1, x_i, x_j, x_k\}$. Likewise, for any four distinct indices $i, j, k, \ell \ge 2$, the three products $\|y_i - y_j\|_2^2 \|y_k - y_\ell\|_2^2$ and its pairings share the common positive factor $\bigl(D(x_1,x_i)D(x_1,x_j)D(x_1,x_k)D(x_1,x_\ell)\bigr)^{-1}$ times the corresponding products for $x_i, x_j, x_k, x_\ell$, so~\eqref{eq:sq-ptolemy} transfers verbatim to $\{y_2, \dots, y_m\} \subset \R^{r-1}$. Hence $m - 1 \le m(\R^{r-1})$.
+which holds by~\eqref{eq:sq-ptolemy} on $\{x_1, x_i, x_j, x_k\}$. Likewise, for any four distinct indices $i, j, k, \ell \ge 2$, the three products $\|y_i - y_j\|_2^2 \|y_k - y_\ell\|_2^2$ and its pairings share the common positive factor $\prod_{h\in\{i,j,k,\ell\}} D(x_1,x_h)^{-1}$ times the corresponding products for $x_i, x_j, x_k, x_\ell$, so~\eqref{eq:sq-ptolemy} transfers verbatim to $\{y_2, \dots, y_m\} \subset \R^{r-1}$. Hence $m - 1 \le m(\R^{r-1})$.
 
 \medskip
 \noindent\textbf{Part (b) ($\R^3$).}
@@ -189,6 +186,25 @@ contradicting $\mathrm{LHS} - \mathrm{RHS} \le 0$. \qedhere
 \end{itemize}
 \end{proof}
 
+\begin{proposition}[Higher-dimensional constructions and exact inversion]\label{prop:high}
+Let $m(\R^d)$ be the supremal cardinality for squared Euclidean Ptolemaic metrics, and define $m(S^d)$ analogously for squared chord distances. Then $m(S^d)=1+m(\R^d)$. For every $d\ge4$, $m(\R^d)\ge d+2$; hence already $m(S^4)\ge7$. Moreover
+\[
+ m(S^{d-1})\ \ge\ \left\lfloor \exp(d/144)\right\rfloor .
+\]
+\end{proposition}
+\begin{proof}
+The upper inequality for the spherical relation is Theorem~\ref{thm:pdg}(c).
+For the reverse, translate any finite admissible set $X\subset\R^d$ so $0\in X$ and use the inverse stereographic map
+\[
+ u_t(x)=\frac{(2t x,t^2\|x\|^2-1)}{1+t^2\|x\|^2}, \qquad u_t(\infty)=(0,\dots,0,1).
+\]
+Write $D_{xy}=\|x-y\|^2$ and $a_x=1+t^2D_{x0}$. The new squared distances are $4t^2D_{xy}/(a_xa_y)$ and $4/a_x$ to $\infty$. For four finite points, Ptolemy has the same factor on every product; with $\infty$, it becomes a triangle inequality on $X$. For a finite triple, clearing denominators in the triangle inequality gives $D_{xy}a_z\le D_{xz}a_y+D_{yz}a_x$: the constant terms are the original triangle inequality and the $t^2$ terms are Ptolemy with $0$ (also valid when an index repeats). For a triple with $\infty$, the inequalities with a north-pole edge on the left become $D_{y0}\le D_{xy}+D_{x0}$ and its transpose. The remaining inequality $t^2D_{xy}\le a_x+a_y$ holds for all pairs if $t>0$ is sufficiently small. This gives exactly one extra point.
+
+For the $d+2$ construction, use $d$ regular-simplex vertices of squared radius $d-1$ in one hyperplane and two unit antipodes on its orthogonal line. Within the first block all squared distances are $2d$, within the pair the squared distance is $4$, and between blocks it is $d$. The triangle inequalities reduce to $2d\le2d$ and $4\le2d$. For a quadruple with two points in each block the three products are $8d,d^2,d^2$, and the only nontrivial inequality is $8d\le2d^2$, valid for $d\ge4$. All other four-point patterns have three equal products. The simplex bound thus fails in dimension four, where Theorem~\ref{thm:j73}'s rank restriction is essential to this particular proof strategy.
+
+Finally take $N=\lfloor e^{d/144}\rfloor$ independent uniform vertices of $\{-1,1\}^d$. For each pair the Hamming distance lies in $[5d/12,7d/12]$ except with probability at most $2e^{-d/72}$ by Hoeffding's inequality, so the probability of any bad pair is at most $N(N-1)e^{-d/72}<1$. There is therefore a set of $N$ distinct vertices in that band. The ratio of any two nonzero squared distances is at most $7/5<\sqrt 2$, which implies all triangle and Ptolemy inequalities: in the latter the largest product is less than twice the smallest possible product. The points lie on a sphere; rescaling to radius one preserves every inequality.
+\end{proof}
+
 \section{Exact Schur-Product Identities and Strict Separation on \texorpdfstring{$J(7,3)$}{J(7,3)}}
 
 Let $V = \binom{[7]}{3}$ ($|V| = 35$) be the vertex set of $J(7,3)$, and let $A_1, A_2, A_3$ be the adjacency matrices for intersection sizes $|A \cap B| = 2, 1, 0$, respectively ($|E| = 210$ edges in $A_1$). The Bose--Mesner algebra of the Johnson scheme $J(7,3)$ decomposes $\R^{35}$ orthogonally into four $S_7$-irreducible eigenspaces
@@ -233,7 +249,7 @@ Every negative-type Ptolemaic pseudometric $d$ on $V(J(7,3))$ with $C(d) \le 1$ 
 \[
 \kappa_{\mathrm{neg}\cap P}(J(7,3)) \;<\; \frac{525}{4} \;=\; \SDP(J(7,3)) \;=\; \kappa_m(J(7,3)).
 \]
-In particular, no Euclidean ($\ell_2$), hyperbolic ($\mathbb{H}^m$), or tree embedding attains $\frac{525}{4}$.
+In particular, no Euclidean ($\ell_2$) or tree embedding attains $\frac{525}{4}$.
 \end{theorem}
 
 \begin{proof}
@@ -291,14 +307,14 @@ Every case yields a contradiction, completing the proof.
 \end{proof}
 
 \begin{corollary}[Conditional Resolution of Tomar's $J(7,3)$ Problem]\label{cor:spn}
-Assume Zhou's Spectral SPN Conjecture (\cite[Problem~8.1]{Zhou26}; equivalently, hypothesis~(H14) of~\cite{Tomar26}: every spectral wire-price pseudometric is of negative type). Then over every field $\F$,
+Assume Zhou's Spectral SPN Conjecture (\cite[Problem~8.1]{Zhou26}: every spectral wire-price pseudometric is of negative type). Using the three-party grouping theorem and the spectral mass and Ptolemy bounds, over every field $\F$ we have
 \[
-\frac{2055}{16} \;\le\; L_3(J(7,3)) \;\le\; \Gamma_{\F}(J(7,3)) \;=\; \tau(J(7,3)) \;<\; \frac{525}{4} \;=\; \SDP(J(7,3)) \;=\; \kappa_m(J(7,3)).
+\frac{648}{5} \;\le\; L_3(J(7,3)) \;\le\; \Gamma_{\F}(J(7,3)) \;=\; \tau(J(7,3)) \;<\; \frac{525}{4} \;=\; \SDP(J(7,3)) \;=\; \kappa_m(J(7,3)).
 \]
 \end{corollary}
 
 \begin{proof}
-By Preprint~379 and~\cite{Zhou26,Tomar26}, every spectral wire-price pseudometric is $\mathrm{CAT}(0)$, hence Ptolemaic; under Zhou's Spectral SPN Conjecture it is also of negative type, so $\tau(J(7,3)) \le \kappa_{\mathrm{neg}\cap P}(J(7,3)) < \frac{525}{4}$ by Theorem~\ref{thm:j73}. The explicit lower bound $L_3(J(7,3)) \ge \frac{2055}{16} = 128.4375$ (improving on $\mathrm{MaxCut}(J(7,3)) = 126$) is witnessed in Suite~6 of \texttt{verify\_round26.py} by assigning one Fano plane to color~$2$, an explicit $13$-triple set to color~$0$, and the remaining $15$ triples to color~$1$, evaluated on the capacity-$1$ star metric $d(0,1) = \frac{15}{16}$, $d(0,2) = d(1,2) = \frac{5}{8}$.
+The upper bound uses the Ptolemy property of spectral wire prices from Preprint~379 and Tomar's quadratic mass bound (his (H14), from Zhou), together with negative type from the additional SPN hypothesis. The lower bound uses Tomar's Proposition~8.2 and its (H13) rectangular matrix multiplication input. For its geometric certificate use the three-class coloring in Suite~6 of \texttt{verify\_round26.py}, giving exact interclass edge counts $(90,36,36)$. Use star arms $(12,12,3)/25$, giving distances $(24,15,15)/25$ and objective $(90\cdot24+72\cdot15)/25=648/5$. The mass objective $4\sum_i a_i p_i(1-p_i)$ is strictly concave, and its maximizing mass is $(5/12,5/12,1/6)$ by the constant-gradient condition; the maximum is one. This star pseudometric is itself Ptolemaic and of negative type by the weighted cut decomposition. In particular the same explicit $648/5$ lower bound on $\kappa_{\mathrm{neg}\cap P}$ is unconditional, and the earlier $2055/16$ witness is retained in the verifier.
 \end{proof}
 
 \begin{remark}[Sharp contrast with $v \ge 9$ and remaining $\mathrm{CAT}(0)$ question]
@@ -307,22 +323,23 @@ Theorem~\ref{thm:j73} isolates $v = 7$ as the unique sporadic exception among al
 
 \section{Exact Computational Verification Summary}
 
-Table~\ref{tab:verify} summarizes the six exact verification suites in \texttt{verify\_round26.py}, all executed in exact integer and \texttt{Fraction} arithmetic over $\Q$ (no floating-point tolerances).
+Table~\ref{tab:verify} summarizes the seven exact verification suites in \texttt{verify\_round26.py}, all executed in exact integer and \texttt{Fraction} arithmetic over $\Q$ (no floating-point tolerances).
 
 \begin{table}[h]
 \centering
 \small
 \begin{tabular}{@{}clp{8.0cm}c@{}}
-\toprule
+\hline
 Suite & Component & Exact Property Verified & Status \\
-\midrule
+\hline
 1 & Johnson scheme $J(7,3)$ & Idempotence, traces $(1,6,14,14)$, orthogonality, eigenvalues of $A_1,A_2,A_3$, and $P_{V_{14a}}\mathbf{1}_Q = 0$ for all $21$ $K_5$ cliques. & PASS \\
 2 & Tomar extremal metric $\bar{D}$ & $\bar{D} = \frac{1}{2}J - \frac{5}{4}P_{V_{14a}}$, $C(\bar{D})=1$, $\sum_E \bar{D} = \frac{525}{4}$, explicit Ptolemy violations on $\mathcal{Q}_{11}, \mathcal{Q}_{13}$. & PASS \\
 3 & Lemma~\ref{lem:schur} over $\Q$ & Exact integer basis of $70$-dim $\mathcal{K}$; all $\binom{71}{2} = 2485$ bilinear-form entries match identically for $Q_{11}$ and $Q_{13}$. & PASS \\
 4 & Combinatorial obstructions & (a) All $30$ $\STS(7)$s enumerated, $0$ pairwise-disjoint triples (Cayley 1850); (b) $0$ ordered-$(2,2,1)$ $3$-colorings across all $30$ $\STS(7)$s ($8472$ MRV nodes). & PASS \\
 5 & Theorem~\ref{thm:pdg} identities & Exact rational checks of $\mu_1\mu_2 C_1 C_2 = S_A S_B + \mu_1\mu_2(S_A-S_B)^2$, weighted Ptolemy deficit~\eqref{eq:weighted-ptolemy}, and $D_{i1}D_{i2} = \langle a_i-b_1,a_i-b_2\rangle^2 + 4R^2 y_i^2$. & PASS \\
-6 & Explicit lower bounds & $\mathrm{MaxCut}(J(7,3)) = 126$ and $L_3(J(7,3)) \ge \frac{2055}{16} = 128.4375$ via explicit $3$-coloring and KKT-verified capacity-$1$ star metric. & PASS \\
-\bottomrule
+6 & Explicit lower bounds & a cut of size $126$ and $L_3(J(7,3)) \ge \frac{648}{5} = 129.6$ via explicit $3$-coloring and KKT-verified capacity-$1$ star metric. & PASS \\
+7 & Higher dimension & Exact rational squared distances for the four-dimensional six-point example and its inverse stereographic lift to seven points on $S^4$; larger block examples also replayed. & PASS \\
+\hline
 \end{tabular}
 \caption{Exact integer/rational verification suites in \texttt{verify\_round26.py}.}
 \label{tab:verify}
@@ -345,10 +362,10 @@ J.~X.~Lu, \emph{On large sets of disjoint Steiner triple systems, I--III}, J.\ C
 L.~Teirlinck, \emph{A completion of Lu's determination of the spectrum for large sets of disjoint Steiner triple systems}, J.\ Combin.\ Theory Ser.\ A \textbf{57} (1991), 302--305.
 
 \bibitem{Tomar26}
-T.~S.~Tomar, \emph{Asymptotic Graph Rank, Metric Capacity, and the Euclidean Geometry of Tensors}, \texttt{hexagon:2612.00226v4}, December~11, 2026.
+T.~S.~Tomar, \emph{Euclidean Prices for Tensors and Graphs}, \texttt{hexagon:2612.00226v4}, December~11, 2026.
 
 \bibitem{Zhou26}
-H.~Zhou, \emph{Euclidean Geometry in the Asymptotic Spectrum of Tensors: Dual Formulations and the Spectral SPN Conjecture}, \texttt{arXiv:2611.38525v3}, December~7, 2026.
+H.~Zhou, \emph{Asymptotic Spectral Geometry and the Complexity of Tensors}, \texttt{arXiv:2611.38525v3}, December~7, 2026.
 \end{thebibliography}
 
 \end{document}

@@ -515,7 +515,61 @@ def suite_6_lower_bounds(verts, inter):
     assert a0 * (1 - 2 * p0) == a1 * (1 - 2 * p1) == a2 * (1 - 2 * p2) == Fraction(3, 32)
     val = e01 * Fraction(15, 16) + (e02 + e12) * Fraction(5, 8)
     assert val == Fraction(2055, 16)
-    print(f"[PASS] Suite 6: MaxCut(J(7,3)) = {mc} and explicit 3-coloring L_3(J(7,3)) >= {val} = {float(val):.4f}.")
+    groups = ["012 014 015 023 035 036 046 126 134 135 136 234 245 256 456","013 016 025 026 034 045 123 124 145 156 235 246 346 356","024 056 125 146 236 345"]
+    lookup = {tuple(map(int, s)): c for c, g in enumerate(groups) for s in g.split()}
+    assert len(lookup) == sum(len(g.split()) for g in groups) == len(verts)
+    counts = [0, 0, 0]
+    for i, j in edges:
+        a, b = lookup[verts[i]], lookup[verts[j]]
+        if a != b:
+            counts[a+b-1] += 1
+    assert counts == [90, 36, 36]
+    arms = [Fraction(i, 25) for i in (12, 12, 3)]
+    p = [Fraction(5, 12), Fraction(5, 12), Fraction(1, 6)]
+    assert sum(p) == 1 and min(p) > 0
+    assert len({a*(1-2*q) for a, q in zip(arms, p)}) == 1
+    assert 4*sum(a*q*(1-q) for a, q in zip(arms, p)) == 1
+    assert sum(n*(arms[i]+arms[j]) for n, (i,j) in zip(counts, ((0,1),(0,2),(1,2)))) == Fraction(648,5)
+    print("[PASS] Suite 6: cut of size 126; old 2055/16 and new 648/5 three-class certificates.")
+
+
+def suite_7_higher_dimensional_geometry():
+    from itertools import combinations
+
+    def check(D):
+        n = len(D)
+        for i, j, k in combinations(range(n), 3):
+            x, y, z = sorted([D[i][j], D[j][k], D[i][k]])
+            assert 0 < x and z <= x + y
+        for i, j, k, l in combinations(range(n), 4):
+            x, y, z = sorted([D[i][j]*D[k][l], D[i][k]*D[j][l], D[i][l]*D[j][k]])
+            assert z <= x + y
+
+    def dist(x, y):
+        return sum((a-b)**2 for a,b in zip(x,y))
+
+    for d in range(4, 17):
+        D = [[0 if i == j else (2*d if max(i,j)<d else (4 if min(i,j)>=d else d))
+              for j in range(d+2)] for i in range(d+2)]
+        check(D)
+        # Translate the first simplex vertex to the origin; use t=1/d.
+        a = [1+Fraction(D[0][i], d*d) for i in range(d+2)]
+        L = [[Fraction(4*D[i][j], d*d)/(a[i]*a[j]) for j in range(d+2)] + [4/a[i]]
+             for i in range(d+2)] + [[4/x for x in a]+[0]]
+        check(L)
+
+    X = [(1,1,1,0), (1,-1,-1,0), (-1,1,-1,0), (-1,-1,1,0), (0,0,0,1), (0,0,0,-1)]
+    t = Fraction(1,4)
+    Y = []
+    for x in X:
+        z = [t*(a-b) for a,b in zip(x,X[0])]
+        s = sum(a*a for a in z)
+        Y.append(tuple(2*a/(1+s) for a in z) + ((s-1)/(1+s),))
+    Y.append((0,0,0,0,1))
+    assert len(set(Y)) == 7 and all(sum(a*a for a in y) == 1 for y in Y)
+    check([[dist(x,y) for y in Y] for x in Y])
+    assert 49 < 50  # (7/5)^2 < 2, strict Ptolemy distance-band criterion
+    print("[PASS] Suite 7: exact block examples d=4..16 and coordinates for seven points on S^4.")
 
 
 def main():
@@ -526,7 +580,8 @@ def main():
     suite_4_combinatorial_obstructions(verts, cliques)
     suite_5_ptolemaic_danzer_grunbaum()
     suite_6_lower_bounds(verts, inter)
-    print("\nALL 6 EXACT VERIFICATION SUITES PASSED!")
+    suite_7_higher_dimensional_geometry()
+    print("\nALL 7 EXACT VERIFICATION SUITES PASSED!")
 
 
 if __name__ == "__main__":

@@ -5777,20 +5777,21 @@
         "method_innovation": 4
       },
       "total": 69,
-      "basis": "Exact three-copy attainability certificate and one/two-copy obstruction for the same model, beyond prior two-copy example. Novel rational certificate construction within known separability criterion; corrected model/POVM derivations not end-to-end Lean. Recent proposed question, no official acceptance.",
+      "basis": "Exact three-copy attainability certificate and one/two-copy obstruction for the same model, beyond prior two-copy example. Unconditional end-to-end Lean 4.36.0 + Mathlib formalization (12 modules, 87 audited theorems, 0 sorry, standard axioms only) covering the concrete unitary exponential model and SLD derivatives, real/complex Choi witness, general finite complex POVM 1-/2-copy obstructions, and concrete 3-copy Douglas-lift saturating POVM. Recent proposed question, no official acceptance.",
       "gate_checks": {
         "E": false,
         "A": true,
         "O": "not eligible; total below 90"
       },
       "evidence": [
-        "https://github.com/vexpaer/justsomepaper/blob/3535f4391f52372d993cccc9e8f27fbf3a8cc4c2/papers/pn6-three-copy-sld/README.md",
+        "https://github.com/vexpaer/justsomepaper/blob/bc88b72c37b32e83746aaef109152abde0f5fc7a/papers/pn6-three-copy-sld/README.md",
+        "https://github.com/vexpaer/justsomepaper/blob/bc88b72c37b32e83746aaef109152abde0f5fc7a/papers/pn6-three-copy-sld/Audit.lean",
         "https://openquantumproblems.com/np/PN6",
         "https://arxiv.org/abs/2208.07386v4",
         "https://arxiv.org/abs/2609.35975v1"
       ],
-      "assessment_date": "2026-12-08",
-      "assessment_scope": "Provisional six-component v1.3 assessment of supported scoped mathematical contribution (or scoped core for proof candidate); based on repository project/priority/scope audit and linked original sources. No fresh end-to-end proof or Lean certification; broader unsupported claims excluded."
+      "assessment_date": "2026-12-14",
+      "assessment_scope": "Provisional six-component v1.3 assessment with unconditional end-to-end Lean 4.36.0 + Mathlib CI verification (87 audited theorems, 0 sorry, standard axioms only) and independent Python rational checks; broader unsupported claims excluded."
     },
     "papers/po4-battery-locality-partial-bounds": {
       "grade": "P",

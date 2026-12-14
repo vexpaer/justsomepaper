@@ -20,8 +20,8 @@
   "counts": {
     "O": 4,
     "E": 26,
-    "A": 30,
-    "P": 158,
+    "A": 31,
+    "P": 157,
     "D": 55,
     "T": 11,
     "Pending": 30
@@ -3591,32 +3591,35 @@
       "assessment_scope": "Provisional scope-based estimate from project README, available priority/audit documentation and original-source references; not independent proof or priority certification."
     },
     "papers/f19": {
-      "grade": "P",
+      "grade": "A",
       "assessment": "provisional",
-      "preliminary_total": 62,
+      "preliminary_total": 65,
       "dimensions": {
         "difficulty": 18,
-        "originality": 15,
+        "originality": 16,
         "importance": 13,
         "reach": 10,
-        "history_attention": 3,
+        "history_attention": 5,
         "method_innovation": 3
       },
-      "basis": "Sharp phase-invariant single-mode inequality for countable Fock mixtures via Laguerre moments and Gamma bounds; general F19 remains open and operator identification is outside Lean coverage. Rate only frozen manuscript contribution.",
-      "total": 62,
+      "basis": "Sharp countable Fock-diagonal result and strict analytic extension to all squeezings of one-, two-, and three-photon number states, plus an all-photon large-squeeze regime. The angular estimate and rational three-photon certificate are in the revised manuscript; only the original explicit planar diagonal series is covered by Lean. General F19 remains open. Provisional priority only.",
+      "total": 65,
       "gate_checks": {
-        "E": false,
         "A": true,
-        "O": "not assessed; total below threshold"
+        "E": false,
+        "O": "does not resolve general F19 or establish comparable impact"
       },
       "evidence": [
-        "https://github.com/vexpaer/justsomepaper/blob/main/papers/f19/README.md",
-        "https://arxiv.org/abs/2611.30969"
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/f19/paper/manuscript.tex",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/f19/verify_squeezed_n3.py",
+        "https://arxiv.org/abs/2611.30969",
+        "https://research.shunyaekam.com/papers/sparse-fock-coherence/",
+        "https://the-omega-institute.github.io/trureturing-mdbook/Library/ContinuousObservables/gagatsos2026wignerhusimi.html"
       ],
-      "assessment_date": "2026-12-04",
-      "assessment_scope": "Six-dimension provisional research-value assessment from project README and selected proof texts; not independent mathematical or priority certification.",
-      "previous_grade": "A",
-      "previous_preliminary_total": null
+      "assessment_date": "2026-12-14",
+      "assessment_scope": "Independently rederived mathematical extension on main. Ongoing scope and originality review; no full F19, no Lean validation of the squeezing theorem, and no peer-review claim.",
+      "previous_grade": "P",
+      "previous_preliminary_total": 62
     },
     "papers/fallon-warnberg-rainbow-grid-conjecture-2": {
       "grade": "P",

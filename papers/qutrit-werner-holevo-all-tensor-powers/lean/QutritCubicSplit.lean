@@ -9,221 +9,175 @@ set_option maxHeartbeats 0
 def CubicSymmetric (T : CubicCoeffs) : Prop :=
   (∀ r s l, T r s l=T s r l) ∧ (∀ r s l, T r s l=T r l s)
 
+private lemma eps_swap12_fin (a b c : Fin 3) :
+    eps b.val a.val c.val = -eps a.val b.val c.val := by
+  revert a b c; decide
+
+private lemma eps_swap13_fin (a b c : Fin 3) :
+    eps c.val b.val a.val = -eps a.val b.val c.val := by
+  revert a b c; decide
+
+private lemma eps_cyc_fin (a b c : Fin 3) :
+    eps b.val c.val a.val = eps a.val b.val c.val := by
+  revert a b c; decide
+
+private lemma sum_eps_fin3_pair (i : Fin 3) (f : Fin 3 → Fin 3 → ℂ) :
+    (∑ r : Fin 3, ∑ s : Fin 3, (eps r.val s.val i.val : ℂ) * f r s) =
+      if i = 0 then f 1 2 - f 2 1
+      else if i = 1 then f 2 0 - f 0 2
+      else f 0 1 - f 1 0 := by
+  fin_cases i <;> simp only [Fin.sum_univ_three] <;> norm_num [eps] <;> ring
+
+private noncomputable def rowEpsTri (T : CubicCoeffs) (r1 s1 j : Fin 3) : ℂ :=
+  ∑ r2 : Fin 3, ∑ s2 : Fin 3, ∑ a : Fin 3,
+    (eps r2.val s2.val a.val : ℂ) * T (r1, r2) (s1, s2) (j, a)
+
+private lemma sum_cubicContract_row (T : CubicCoeffs) (i j : Fin 3) :
+    (∑ a : Fin 3, cubicContract T (i, a) (j, a)) =
+      ∑ r1 : Fin 3, ∑ s1 : Fin 3, (eps r1.val s1.val i.val : ℂ) * rowEpsTri T r1 s1 j := by
+  unfold cubicContract rowEpsTri ePair
+  simp only [Fintype.sum_prod_type, Int.cast_mul, Finset.mul_sum]
+  calc
+    _ = ∑ a : Fin 3, ∑ r1 : Fin 3, ∑ r2 : Fin 3, ∑ s1 : Fin 3, ∑ s2 : Fin 3,
+          (eps r1.val s1.val i.val : ℂ) * ((eps r2.val s2.val a.val : ℂ) * T (r1, r2) (s1, s2) (j, a)) := by
+      apply Finset.sum_congr rfl; intro a _
+      apply Finset.sum_congr rfl; intro r1 _
+      apply Finset.sum_congr rfl; intro r2 _
+      apply Finset.sum_congr rfl; intro s1 _
+      apply Finset.sum_congr rfl; intro s2 _
+      ring
+    _ = ∑ r1 : Fin 3, ∑ a : Fin 3, ∑ r2 : Fin 3, ∑ s1 : Fin 3, ∑ s2 : Fin 3,
+          (eps r1.val s1.val i.val : ℂ) * ((eps r2.val s2.val a.val : ℂ) * T (r1, r2) (s1, s2) (j, a)) :=
+      Finset.sum_comm
+    _ = ∑ r1 : Fin 3, ∑ a : Fin 3, ∑ s1 : Fin 3, ∑ r2 : Fin 3, ∑ s2 : Fin 3,
+          (eps r1.val s1.val i.val : ℂ) * ((eps r2.val s2.val a.val : ℂ) * T (r1, r2) (s1, s2) (j, a)) := by
+      apply Finset.sum_congr rfl; intro r1 _
+      apply Finset.sum_congr rfl; intro a _
+      exact Finset.sum_comm
+    _ = ∑ r1 : Fin 3, ∑ s1 : Fin 3, ∑ a : Fin 3, ∑ r2 : Fin 3, ∑ s2 : Fin 3,
+          (eps r1.val s1.val i.val : ℂ) * ((eps r2.val s2.val a.val : ℂ) * T (r1, r2) (s1, s2) (j, a)) := by
+      apply Finset.sum_congr rfl; intro r1 _
+      exact Finset.sum_comm
+    _ = ∑ r1 : Fin 3, ∑ s1 : Fin 3, ∑ r2 : Fin 3, ∑ a : Fin 3, ∑ s2 : Fin 3,
+          (eps r1.val s1.val i.val : ℂ) * ((eps r2.val s2.val a.val : ℂ) * T (r1, r2) (s1, s2) (j, a)) := by
+      apply Finset.sum_congr rfl; intro r1 _
+      apply Finset.sum_congr rfl; intro s1 _
+      exact Finset.sum_comm
+    _ = ∑ r1 : Fin 3, ∑ s1 : Fin 3, ∑ r2 : Fin 3, ∑ s2 : Fin 3, ∑ a : Fin 3,
+          (eps r1.val s1.val i.val : ℂ) * ((eps r2.val s2.val a.val : ℂ) * T (r1, r2) (s1, s2) (j, a)) := by
+      apply Finset.sum_congr rfl; intro r1 _
+      apply Finset.sum_congr rfl; intro s1 _
+      apply Finset.sum_congr rfl; intro r2 _
+      exact Finset.sum_comm
+
+private lemma rowEpsTri_swap12 (T : CubicCoeffs) (hT : CubicSymmetric T) (r1 s1 j : Fin 3) :
+    rowEpsTri T s1 r1 j = -rowEpsTri T r1 s1 j := by
+  unfold rowEpsTri
+  rw [Finset.sum_comm]
+  simp only [← Finset.sum_neg_distrib]
+  apply Finset.sum_congr rfl; intro r2 _
+  apply Finset.sum_congr rfl; intro s2 _
+  apply Finset.sum_congr rfl; intro a _
+  rw [eps_swap12_fin, Int.cast_neg, hT.1 (s1, s2) (r1, r2) (j, a)]
+  ring
+
+private lemma rowEpsTri_zero_of_eq13 (T : CubicCoeffs) (hT : CubicSymmetric T) (j s1 : Fin 3) :
+    rowEpsTri T j s1 j = 0 := by
+  have hneg : rowEpsTri T j s1 j = -rowEpsTri T j s1 j := by
+    unfold rowEpsTri
+    calc
+      _ = ∑ r2 : Fin 3, ∑ a : Fin 3, ∑ s2 : Fin 3,
+            (eps r2.val s2.val a.val : ℂ) * T (j, r2) (s1, s2) (j, a) := by
+        apply Finset.sum_congr rfl; intro r2 _
+        exact Finset.sum_comm
+      _ = ∑ a : Fin 3, ∑ r2 : Fin 3, ∑ s2 : Fin 3,
+            (eps r2.val s2.val a.val : ℂ) * T (j, r2) (s1, s2) (j, a) := Finset.sum_comm
+      _ = ∑ a : Fin 3, ∑ s2 : Fin 3, ∑ r2 : Fin 3,
+            (eps r2.val s2.val a.val : ℂ) * T (j, r2) (s1, s2) (j, a) := by
+        apply Finset.sum_congr rfl; intro a _
+        exact Finset.sum_comm
+      _ = -∑ a : Fin 3, ∑ s2 : Fin 3, ∑ r2 : Fin 3,
+            (eps a.val s2.val r2.val : ℂ) * T (j, a) (s1, s2) (j, r2) := by
+        simp only [← Finset.sum_neg_distrib]
+        apply Finset.sum_congr rfl; intro a _
+        apply Finset.sum_congr rfl; intro s2 _
+        apply Finset.sum_congr rfl; intro r2 _
+        have hsym : T (j, r2) (s1, s2) (j, a) = T (j, a) (s1, s2) (j, r2) := by
+          rw [hT.1 (j, r2) (s1, s2) (j, a), hT.2 (s1, s2) (j, r2) (j, a),
+            hT.1 (s1, s2) (j, a) (j, r2)]
+        rw [eps_swap13_fin a s2 r2, Int.cast_neg, hsym]
+        ring
+  have h2 : (2 : ℂ) * rowEpsTri T j s1 j = 0 := by linear_combination hneg
+  exact (mul_eq_zero.mp h2).resolve_left two_ne_zero
+
+private lemma rowEpsTri_zero_of_eq23 (T : CubicCoeffs) (hT : CubicSymmetric T) (r1 j : Fin 3) :
+    rowEpsTri T r1 j j = 0 := by
+  have h := rowEpsTri_swap12 T hT j r1 j
+  rw [rowEpsTri_zero_of_eq13 T hT, neg_zero] at h
+  exact h
+
+private lemma rowEpsTri_cyc (T : CubicCoeffs) (hT : CubicSymmetric T) (r1 s1 j : Fin 3) :
+    rowEpsTri T s1 j r1 = rowEpsTri T r1 s1 j := by
+  unfold rowEpsTri
+  calc
+    _ = ∑ s2 : Fin 3, ∑ r2 : Fin 3, ∑ a : Fin 3,
+          (eps s2.val a.val r2.val : ℂ) * T (s1, s2) (j, a) (r1, r2) := by
+      apply Finset.sum_congr rfl; intro s2 _
+      exact Finset.sum_comm
+    _ = ∑ r2 : Fin 3, ∑ s2 : Fin 3, ∑ a : Fin 3,
+          (eps s2.val a.val r2.val : ℂ) * T (s1, s2) (j, a) (r1, r2) := Finset.sum_comm
+    _ = ∑ r2 : Fin 3, ∑ s2 : Fin 3, ∑ a : Fin 3,
+          (eps r2.val s2.val a.val : ℂ) * T (r1, r2) (s1, s2) (j, a) := by
+      apply Finset.sum_congr rfl; intro r2 _
+      apply Finset.sum_congr rfl; intro s2 _
+      apply Finset.sum_congr rfl; intro a _
+      rw [eps_cyc_fin r2 s2 a, ← hT.2 (s1, s2) (r1, r2) (j, a), ← hT.1 (r1, r2) (s1, s2) (j, a)]
+
 /-- Every double-epsilon contraction of a symmetric cubic has scalar
-first partial trace. This is a finite algebraic identity. -/
-theorem cubicContract_row_scalar (T : CubicCoeffs) (hT : CubicSymmetric T)
+first partial trace. This is a finite algebraic identity. -/\ntheorem cubicContract_row_scalar (T : CubicCoeffs) (hT : CubicSymmetric T)
     (i j : Fin 3) :
     (∑ a : Fin 3, cubicContract T (i,a) (j,a)) =
       if i=j then ∑ a : Fin 3, cubicContract T (0,a) (0,a) else 0 := by
-  obtain ⟨h12,h23⟩ := hT
-  fin_cases i <;> fin_cases j <;>
-    norm_num [cubicContract,Fintype.sum_prod_type,Fin.sum_univ_three,ePair,eps] <;>
-    simp only [h23 (1,1) (2,2) (1,0),
-      h12 (1,1) (1,0) (2,2),
-      h23 (1,2) (2,1) (1,0),
-      h12 (1,2) (1,0) (2,1),
-      h12 (2,1) (1,2) (1,0),
-      h12 (2,2) (1,1) (1,0),
-      h23 (1,0) (2,2) (1,1),
-      h23 (1,2) (2,0) (1,1),
-      h12 (1,2) (1,1) (2,0),
-      h12 (2,0) (1,2) (1,1),
-      h12 (2,2) (1,0) (1,1),
-      h23 (1,0) (2,1) (1,2),
-      h23 (1,1) (2,0) (1,2),
-      h12 (2,0) (1,1) (1,2),
-      h12 (2,1) (1,0) (1,2),
-      h23 (1,1) (2,2) (2,0),
-      h23 (1,2) (2,1) (2,0),
-      h12 (2,1) (1,2) (2,0),
-      h12 (2,2) (1,1) (2,0),
-      h23 (1,0) (2,2) (2,1),
-      h12 (2,0) (1,2) (2,1),
-      h12 (2,2) (1,0) (2,1),
-      h12 (2,0) (1,1) (2,2),
-      h12 (2,1) (1,0) (2,2),
-      h23 (0,1) (2,2) (0,0),
-      h12 (0,1) (0,0) (2,2),
-      h23 (0,2) (2,1) (0,0),
-      h12 (0,2) (0,0) (2,1),
-      h12 (2,1) (0,2) (0,0),
-      h12 (2,2) (0,1) (0,0),
-      h23 (0,0) (2,2) (0,1),
-      h23 (0,2) (2,0) (0,1),
-      h12 (0,2) (0,1) (2,0),
-      h12 (2,0) (0,2) (0,1),
-      h12 (2,2) (0,0) (0,1),
-      h23 (0,0) (2,1) (0,2),
-      h23 (0,1) (2,0) (0,2),
-      h12 (2,0) (0,1) (0,2),
-      h12 (2,1) (0,0) (0,2),
-      h23 (0,1) (2,2) (1,0),
-      h23 (0,2) (2,1) (1,0),
-      h23 (1,1) (2,2) (0,0),
-      h12 (1,1) (0,0) (2,2),
-      h23 (1,2) (2,1) (0,0),
-      h12 (1,2) (0,0) (2,1),
-      h12 (2,1) (0,2) (1,0),
-      h12 (2,1) (1,2) (0,0),
-      h12 (2,2) (0,1) (1,0),
-      h12 (2,2) (1,1) (0,0),
-      h23 (0,0) (2,2) (1,1),
-      h23 (0,2) (2,0) (1,1),
-      h23 (1,0) (2,2) (0,1),
-      h12 (1,0) (0,1) (2,2),
-      h23 (1,2) (2,0) (0,1),
-      h12 (1,2) (0,1) (2,0),
-      h12 (2,0) (0,2) (1,1),
-      h12 (2,0) (1,2) (0,1),
-      h12 (2,2) (0,0) (1,1),
-      h12 (2,2) (1,0) (0,1),
-      h23 (0,0) (2,1) (1,2),
-      h23 (0,1) (2,0) (1,2),
-      h23 (1,0) (2,1) (0,2),
-      h12 (1,0) (0,2) (2,1),
-      h23 (1,1) (2,0) (0,2),
-      h12 (1,1) (0,2) (2,0),
-      h12 (2,0) (0,1) (1,2),
-      h12 (2,0) (1,1) (0,2),
-      h12 (2,1) (0,0) (1,2),
-      h12 (2,1) (1,0) (0,2),
-      h23 (0,1) (2,2) (2,0),
-      h23 (0,2) (2,1) (2,0),
-      h12 (2,1) (0,2) (2,0),
-      h12 (2,2) (0,1) (2,0),
-      h23 (0,0) (2,2) (2,1),
-      h12 (2,0) (0,2) (2,1),
-      h12 (2,2) (0,0) (2,1),
-      h12 (2,0) (0,1) (2,2),
-      h12 (2,1) (0,0) (2,2),
-      h23 (0,1) (1,2) (0,0),
-      h12 (0,1) (0,0) (1,2),
-      h23 (0,2) (1,1) (0,0),
-      h12 (0,2) (0,0) (1,1),
-      h12 (1,1) (0,2) (0,0),
-      h12 (1,2) (0,1) (0,0),
-      h23 (0,0) (1,2) (0,1),
-      h23 (0,2) (1,0) (0,1),
-      h12 (0,2) (0,1) (1,0),
-      h12 (1,0) (0,2) (0,1),
-      h12 (1,2) (0,0) (0,1),
-      h23 (0,0) (1,1) (0,2),
-      h23 (0,1) (1,0) (0,2),
-      h12 (1,0) (0,1) (0,2),
-      h12 (1,1) (0,0) (0,2),
-      h23 (0,1) (1,2) (1,0),
-      h23 (0,2) (1,1) (1,0),
-      h12 (1,1) (0,2) (1,0),
-      h12 (1,2) (0,1) (1,0),
-      h23 (0,0) (1,2) (1,1),
-      h12 (1,0) (0,2) (1,1),
-      h12 (1,2) (0,0) (1,1),
-      h12 (1,0) (0,1) (1,2),
-      h12 (1,1) (0,0) (1,2)] <;> ring
+  rw [sum_cubicContract_row, sum_cubicContract_row, sum_eps_fin3_pair, sum_eps_fin3_pair]
+  fin_cases i <;> fin_cases j <;> norm_num
+  · rw [rowEpsTri_zero_of_eq13 T hT, rowEpsTri_zero_of_eq23 T hT, sub_self]
+  · rw [rowEpsTri_zero_of_eq23 T hT, rowEpsTri_zero_of_eq13 T hT, sub_self]
+  · rw [rowEpsTri_zero_of_eq23 T hT, rowEpsTri_zero_of_eq13 T hT, sub_self]
+  · rw [rowEpsTri_swap12 T hT 2 0 1, rowEpsTri_cyc T hT 1 2 0, rowEpsTri_swap12 T hT 1 2 0]
+  · rw [rowEpsTri_zero_of_eq13 T hT, rowEpsTri_zero_of_eq23 T hT, sub_self]
+  · rw [rowEpsTri_zero_of_eq13 T hT, rowEpsTri_zero_of_eq23 T hT, sub_self]
+  · rw [rowEpsTri_zero_of_eq23 T hT, rowEpsTri_zero_of_eq13 T hT, sub_self]
+  · rw [rowEpsTri_swap12 T hT 0 1 2, rowEpsTri_cyc T hT 2 0 1, rowEpsTri_cyc T hT 1 2 0,
+      rowEpsTri_swap12 T hT 1 2 0]
+
+private def swapCoord (T : CubicCoeffs) : CubicCoeffs :=
+  fun r s l => T (r.2, r.1) (s.2, s.1) (l.2, l.1)
+
+private lemma cubicContract_swapCoord (T : CubicCoeffs) (k l : Coord) :
+    cubicContract (swapCoord T) (k.2, k.1) (l.2, l.1) = cubicContract T k l := by
+  rcases k with ⟨k1, k2⟩
+  rcases l with ⟨l1, l2⟩
+  unfold cubicContract swapCoord
+  symm
+  refine Fintype.sum_equiv (Equiv.prodComm (Fin 3) (Fin 3)) _ _ (fun r => ?_)
+  refine Fintype.sum_equiv (Equiv.prodComm (Fin 3) (Fin 3)) _ _ (fun s => ?_)
+  rcases r with ⟨r1, r2⟩
+  rcases s with ⟨s1, s2⟩
+  simp only [Equiv.prodComm_apply, Prod.swap_prod_mk, ePair]
+  rw [mul_comm]
 
 theorem cubicContract_col_scalar (T : CubicCoeffs) (hT : CubicSymmetric T)
     (a b : Fin 3) :
     (∑ i : Fin 3, cubicContract T (i,a) (i,b)) =
       if a=b then ∑ i : Fin 3, cubicContract T (i,0) (i,0) else 0 := by
-  obtain ⟨h12,h23⟩ := hT
-  fin_cases a <;> fin_cases b <;>
-    norm_num [cubicContract,Fintype.sum_prod_type,Fin.sum_univ_three,ePair,eps] <;>
-    simp only [h23 (1,1) (2,2) (0,1),
-      h12 (1,1) (0,1) (2,2),
-      h23 (1,2) (2,1) (0,1),
-      h12 (1,2) (0,1) (2,1),
-      h12 (2,1) (1,2) (0,1),
-      h12 (2,2) (1,1) (0,1),
-      h23 (0,1) (2,2) (1,1),
-      h23 (0,2) (2,1) (1,1),
-      h12 (2,1) (0,2) (1,1),
-      h12 (2,2) (0,1) (1,1),
-      h12 (1,1) (0,2) (2,1),
-      h23 (1,1) (2,2) (0,2),
-      h12 (1,1) (0,2) (2,2),
-      h23 (1,2) (2,1) (0,2),
-      h12 (1,2) (0,2) (2,1),
-      h12 (2,1) (1,2) (0,2),
-      h12 (2,2) (1,1) (0,2),
-      h23 (0,1) (2,2) (1,2),
-      h23 (0,2) (2,1) (1,2),
-      h12 (2,1) (0,2) (1,2),
-      h12 (2,2) (0,1) (1,2),
-      h12 (1,2) (0,1) (2,2),
-      h23 (1,0) (2,2) (0,0),
-      h12 (1,0) (0,0) (2,2),
-      h23 (1,2) (2,0) (0,0),
-      h12 (1,2) (0,0) (2,0),
-      h12 (2,0) (1,2) (0,0),
-      h12 (2,2) (1,0) (0,0),
-      h23 (0,0) (2,2) (1,0),
-      h23 (0,2) (2,0) (1,0),
-      h12 (2,0) (0,2) (1,0),
-      h12 (2,2) (0,0) (1,0),
-      h12 (1,0) (0,2) (2,0),
-      h23 (1,0) (2,2) (0,1),
-      h12 (1,0) (0,1) (2,2),
-      h23 (1,1) (2,2) (0,0),
-      h12 (1,1) (0,0) (2,2),
-      h23 (1,2) (2,0) (0,1),
-      h12 (1,2) (0,1) (2,0),
-      h23 (1,2) (2,1) (0,0),
-      h12 (1,2) (0,0) (2,1),
-      h12 (2,0) (1,2) (0,1),
-      h12 (2,1) (1,2) (0,0),
-      h12 (2,2) (1,0) (0,1),
-      h12 (2,2) (1,1) (0,0),
-      h23 (0,0) (2,2) (1,1),
-      h23 (0,1) (2,2) (1,0),
-      h23 (0,2) (2,0) (1,1),
-      h23 (0,2) (2,1) (1,0),
-      h12 (2,0) (0,2) (1,1),
-      h12 (2,1) (0,2) (1,0),
-      h12 (2,2) (0,0) (1,1),
-      h12 (2,2) (0,1) (1,0),
-      h12 (1,0) (0,2) (2,1),
-      h12 (1,1) (0,2) (2,0),
-      h23 (1,0) (2,2) (0,2),
-      h12 (1,0) (0,2) (2,2),
-      h23 (1,2) (2,0) (0,2),
-      h12 (1,2) (0,2) (2,0),
-      h12 (2,0) (1,2) (0,2),
-      h12 (2,2) (1,0) (0,2),
-      h23 (0,0) (2,2) (1,2),
-      h23 (0,2) (2,0) (1,2),
-      h12 (2,0) (0,2) (1,2),
-      h12 (2,2) (0,0) (1,2),
-      h12 (1,2) (0,0) (2,2),
-      h23 (1,0) (2,1) (0,0),
-      h12 (1,0) (0,0) (2,1),
-      h23 (1,1) (2,0) (0,0),
-      h12 (1,1) (0,0) (2,0),
-      h12 (2,0) (1,1) (0,0),
-      h12 (2,1) (1,0) (0,0),
-      h23 (0,0) (2,1) (1,0),
-      h23 (0,1) (2,0) (1,0),
-      h12 (2,0) (0,1) (1,0),
-      h12 (2,1) (0,0) (1,0),
-      h12 (1,0) (0,1) (2,0),
-      h23 (1,0) (2,1) (0,1),
-      h12 (1,0) (0,1) (2,1),
-      h23 (1,1) (2,0) (0,1),
-      h12 (1,1) (0,1) (2,0),
-      h12 (2,0) (1,1) (0,1),
-      h12 (2,1) (1,0) (0,1),
-      h23 (0,0) (2,1) (1,1),
-      h23 (0,1) (2,0) (1,1),
-      h12 (2,0) (0,1) (1,1),
-      h12 (2,1) (0,0) (1,1),
-      h12 (1,1) (0,0) (2,1),
-      h23 (1,0) (2,1) (0,2),
-      h23 (1,1) (2,0) (0,2),
-      h12 (2,0) (1,1) (0,2),
-      h12 (2,1) (1,0) (0,2),
-      h23 (0,0) (2,1) (1,2),
-      h23 (0,1) (2,0) (1,2),
-      h12 (2,0) (0,1) (1,2),
-      h12 (2,1) (0,0) (1,2)] <;> ring
+  have hT' : CubicSymmetric (swapCoord T) :=
+    ⟨fun r s l => hT.1 _ _ _, fun r s l => hT.2 _ _ _⟩
+  have h := cubicContract_row_scalar (swapCoord T) hT' a b
+  simp_rw [show ∀ i : Fin 3, cubicContract (swapCoord T) (a, i) (b, i) = cubicContract T (i, a) (i, b) from
+      fun i => cubicContract_swapCoord T (i, a) (i, b),
+    show ∀ i : Fin 3, cubicContract (swapCoord T) (0, i) (0, i) = cubicContract T (i, 0) (i, 0) from
+      fun i => cubicContract_swapCoord T (i, 0) (i, 0)] at h
+  exact h
 
 private theorem ePair_contract_last (r s u v : Coord) :
     (∑ k : Coord, ePair r s k * ePair u v k) =

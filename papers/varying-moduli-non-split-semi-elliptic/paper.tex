@@ -55,7 +55,7 @@
 \maketitle
 
 \begin{abstract}
-This draft studies the varying-moduli non-split semi-elliptic problem and the Weierstrass $\sigma$-conjecture using the proposed arithmetic-monodromy framework. The general displayed field bound is false as printed: it counts split toric logarithms without including them in the field. The accompanying audit gives an explicit half-period counterexample and an exact comparison of the Serre and raw sigma fields after adjoining the missing exponential factors. A separate theorem gives the exact functional transcendence degree of raw sigma values at torsion sections by comparing their growth at rational cusps. It is not a pointwise result. The general arithmetic bounds remain unproved; no Lean formalization is claimed.
+This draft studies the varying-moduli non-split semi-elliptic problem and the Weierstrass $\sigma$-conjecture using the proposed arithmetic-monodromy framework. The general displayed field bound is false as printed: it counts split toric logarithms without including them in the field. The accompanying audit gives an explicit half-period counterexample and an exact comparison of the Serre and raw sigma fields after adjoining the missing exponential factors. Separate functional theorems give the exact transcendence degree of raw sigma values at torsion sections and their joint rank with normalized Serre factors, by comparing growth at cusps or along parabolic orbits. It is not a pointwise result. The general arithmetic bounds remain unproved; no Lean formalization is claimed.
 \end{abstract}
 
 \section{Introduction and Main Results}
@@ -255,6 +255,149 @@ refute Bertolin's pointwise conjecture with its own hypotheses and field.
 Neither the functional theorem nor this specialization test uses arithmetic
 Schanuel or a period-orbit theorem. Neither repairs the archived non-torsion
 $\sigma$ assertion.
+
+\subsection{Joint functional rank with torsion Serre factors}
+\label{sec:joint-torsion-functional}
+
+For a rational torsion lift $q=a+b\tau$ off the lattice, set
+\[
+ B_q(\tau)=\zeta(q)-a\eta_1-b\eta_2.
+\]
+Fix a common level $N$ for the finitely many rational coefficients. Then
+$B_q$ transforms on $\Gamma(N)$ as a weight-one function. Indeed, it is
+unchanged by changing the lift by a lattice vector. If
+$\gamma=\left(\begin{smallmatrix} A&B\\ C&D\end{smallmatrix}\right)$
+acts on $\tau$, the lattice identity
+$\Lambda_{\gamma\tau}=(C\tau+D)^{-1}\Lambda_\tau$ sends the rational pair of
+coefficients to $(aD+bB,aC+bA)$ on $\Lambda_\tau$. These agree with $(a,b)$
+modulo integers on $\Gamma(N)$, and zeta and the quasi-periods both scale
+by $C\tau+D$. In particular $B_q$ is $N$-periodic.
+
+For a pair $(p,q)$ with $p,q,p-q$ all off the lattice and both $p,q$
+torsion lifts, $F_q(p)$ is equivalent to $e^{p B_q}$ up to nonzero factors
+algebraic over $K$. In fact $e^{-z B_q}F_q(z)$ has root-of-unity shift
+multipliers with order dividing the order of $q$, by Legendre's relation.
+Its corresponding power is elliptic with divisor a multiple of
+$[q]-[0]$ and leading term a signed power of $1/z$, hence rational over
+the algebraic invariant field with torsion coordinates, by the same
+normalized-divisor argument as above. Evaluate at the torsion point $p$.
+
+\begin{proposition}[Joint functional torsion rank]\label{prop:joint-torsion-functional}
+Take raw sigma values as in Proposition~\ref{prop:torsion-functional}, and
+any finite collection $F_{q_j}(p_j)$ as just described, where the lifts
+in these pairs are $p_j=c_j+d_j\tau$. Over the same field $K$ the joint
+relative transcendence degree is the sum of the raw sigma rank in
+Proposition~\ref{prop:torsion-functional} and
+\[
+ \dim_{\Q}\operatorname{span}_{\Q}
+     \{(c_j B_{q_j},d_j B_{q_j}):j\},
+\]
+where the two entries in each pair are functions of $\tau$.
+The result remains true after algebraic base extension.
+\end{proposition}
+
+\begin{proof}
+It suffices to show linear independence over $K$ of the different
+exponentials with character data $(P,S,T)$ appearing in any finite
+polynomial relation after replacing raw and Serre factors by the
+exponentials just identified. Here $P=P_0+P_1\tau+P_2\tau^2$ has rational
+coefficients; $S,T$ are finite rational linear combinations of the
+weight-one functions $B_{q_j}$; and the corresponding exponent is
+\[
+ \frac12\eta_1 P(\tau)-\pi iP_2\tau+S(\tau)+\tau T(\tau).
+\]
+Rational dependencies reduce transcendence degree by algebraic power
+relations. It is enough to rule out a relation between distinct triples,
+which proves independence for any rationally independent set of
+character data.
+
+Choose coprime integers $u,v$, $v\ne0$, and write $w=v\tau-u$.
+Choose $u/v$ so that distinct polynomials have distinct values at $u/v$ and,
+for every difference of pairs $(S,T)$ belonging to an equal-$P$ group,
+$v\Delta S+u\Delta T$ is not identically zero. Only finitely many
+rational slopes are excluded. For positive integers $s$ divisible by
+$N$, use the parabolics
+\[
+ \gamma_s=\begin{pmatrix}1+suv&-su^2\\sv^2&1-suv\end{pmatrix}
+       \in\Gamma(N).
+\]
+With $\tau$ fixed, $C\tau+D=1+svw$ and $A\tau+B=\tau+suw$, so
+\[
+ (S+\tau T)(\gamma_s\tau)
+ =S(\tau)+\tau T(\tau)+s w\,(vS(\tau)+uT(\tau)).
+\]
+Also $\eta_1(\gamma_s\tau)=(C\tau+D)^2\eta_1(\tau)
+-2\pi i C(C\tau+D)$. The raw part of the exponent consequently has
+leading term
+\[
+ s^2 v^2 P(u/v)\bigl(w^2\eta_1(\tau)/2-\pi i v w\bigr)+O(s).
+\]
+This follows by homogenizing $P$, with arguments
+$(A\tau+B,C\tau+D)=(\tau,1)+s w(u,v)$; the term
+$-\pi iP_2\gamma_s\tau$ stays bounded.
+
+One can choose a single $\tau_0$ such that the real part of the common raw
+leading factor in parentheses is nonzero and that of each nonzero
+$w(v\Delta S+u\Delta T)$ is nonzero. The common factor is
+nonconstant by its growth on the imaginary axis; each of the latter
+functions is nonconstant by $N$-periodicity of $v\Delta S+u\Delta T$
+and $v\ne0$. Thus these finitely many conditions omit real level sets
+with empty interior. Avoid additionally the countable discrete zeros
+and poles of the nonzero coefficients at the orbit points.
+
+On $\gamma_s\tau_0$ a coefficient from $K$ becomes a meromorphic germ
+in $1/s$. Indeed $\gamma_s\tau_0$ is rational in $s$ with finite limit
+$u/v$; $g_2,g_3,\eta_1$ transform as above by polynomials in $s$,
+and $e^{2\pi i\gamma_s\tau_0}$ is holomorphic in $1/s$ at zero.
+The choice of $\tau_0$ guarantees each such germ is nonzero. Their
+logarithmic absolute sizes are thus $O(\log s)$ in both directions.
+The exponents first separate in real part on the $s^2$ scale between
+different $P$ groups, and then on the $s$ scale within the maximal
+group. One exponential term strictly dominates, contradicting any
+purported relation. The two ranks add because the two coordinate
+blocks of the character data are separate.
+\end{proof}
+
+For example, take $q=1/3$ and the two Serre factors with
+$p=1/2,\tau/2$. The weight-one function $B_{1/3}$ is nonzero:
+$\lim_{\operatorname{Im}\tau\to\infty,\ \operatorname{Re}\tau=0}
+B_{1/3}(\tau)=\pi\cot(\pi/3)$ by the cotangent expansion
+\cite[\S23.8]{DLMFWeierstrass}. The two characters are independent
+because they occur in different entries of the weight-one pair.
+Together with the three raw half-period sigma values they therefore
+give five algebraically independent functions over $K$. This is
+again a functional calculation, not a numerical specialization result.
+
+\begin{remark}[Finite exact computation of the Serre rank]
+The weight-one functions here are the classical torsion Eisenstein
+functions \cite{KhuriMakdisiEisenstein}. For clarity one can compute the
+rank in Proposition~\ref{prop:joint-torsion-functional} without evaluating
+complex numbers. Reduce $q=a+(j/N)\tau$ modulo the lattice to $0\le j<N$,
+put $Q=e^{2\pi i\tau/N}$ and $\rho=e^{2\pi i a}$. The cotangent/product
+expansion of zeta \cite[\S23.8]{DLMFWeierstrass} gives the convergent
+expansion
+\[
+ \frac{B_q}{\pi i}=\frac{2j}{N}
+ +\frac{\rho Q^j+1}{\rho Q^j-1}
+ -2\sum_{n\ge1}\frac{Q^{Nn}}{1-Q^{Nn}}
+       \left(\rho^nQ^{jn}-\rho^{-n}Q^{-jn}\right).
+\]
+For $j=0$ the denominator in the middle term is nonzero because the
+lift is off the lattice. All remaining exponents in the expansion are
+nonnegative; the full modular group permutes the torsion pairs under
+the weight-one slash operation, so the functions are holomorphic at
+every cusp. Write $I=[\SL_2(\Z):\Gamma(N)]$.
+A nonzero weight-one form on $\Gamma(N)$ has order in $Q$ at most
+$I/12$: the product over its $I$ slash translates is nonzero and
+holomorphic of level one and weight $I$, and the $N$ translates by
+integer translations alone contribute its full $Q$-order to the
+product's order in $e^{2\pi i\tau}$. The level-one valence bound
+then applies. Thus the indicated rational rank is just the rational
+matrix rank of the two truncated coefficient blocks through
+$\lfloor I/12\rfloor$, expanding coefficients in any
+$\Q$-basis of $\Q(\rho:\rho^N=1)$. At levels $1,2$ the $B_q$ terms
+are zero by oddness and quasi-periodicity.
+\end{remark}
 
 \section{Varying-Moduli Legendre Family and Exact Serre Maurer--Cartan Cancellation}
 
@@ -683,6 +826,10 @@ NIST Digital Library of Mathematical Functions,
 C. D. Long and A.-A. Le Blanc,
 \emph{The Grothendieck--Andr\'e period conjecture for arbitrary $1$-motives},
 \href{https://hexagonmath.org/2612.01652v1}{Hexagon 2612.01652v1} (2026).
+
+\bibitem{KhuriMakdisiEisenstein}
+K. Khuri-Makdisi, \emph{Moduli interpretation of Eisenstein series},
+\href{https://arxiv.org/abs/0903.1439}{arXiv:0903.1439}.
 
 \bibitem{KleinForms2008}
 A. Folsom,

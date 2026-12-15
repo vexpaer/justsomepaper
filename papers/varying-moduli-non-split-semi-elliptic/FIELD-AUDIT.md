@@ -100,3 +100,18 @@ and infinity, the corresponding three numerical values have relative
 transcendence degree at most one over the elliptic period field with
 invariants, and zero if the nome is included there. Thus the functional
 rank cannot simply be substituted into a pointwise bound.
+
+The joint functional theorem includes Serre values \(F_{q_j}(c_j+d_j\tau)\)
+with both arguments torsion lifts and no zeros or poles. The extra rank
+beyond the raw sigma rank is exactly the rational span dimension of
+\((c_j B_{q_j},d_j B_{q_j})\), where
+\(B_q=\zeta(q)-a\eta_1-b\eta_2\) for \(q=a+b\tau\).
+These weight-one functions make the additional exponents grow linearly
+along a parabolic orbit of a fixed level, while the raw exponents grow
+quadratically and the coefficients from the base have only logarithmic
+growth on the same orbit. Choosing a rational parabolic fixed point
+and a generic starting modulus separates any putative relation.
+In particular the three raw half-period functions and the two Serre
+functions with \(q=1/3\) and \(p=1/2,\tau/2\) give joint relative
+transcendence degree five as functions. This does not imply five
+independent numerical values at any prescribed modulus. The paper also gives a finite exact coefficient test for the Serre rank, using weight-one modular forms and cyclotomic Fourier coefficients.

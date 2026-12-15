@@ -55,7 +55,7 @@
 \maketitle
 
 \begin{abstract}
-This draft studies the varying-moduli non-split semi-elliptic problem and the Weierstrass $\sigma$-conjecture using the proposed arithmetic-monodromy framework. The general displayed field bound is false as printed: it counts split toric logarithms without including them in the field. The accompanying audit gives an explicit half-period counterexample and an exact comparison of the Serre and raw sigma fields after adjoining the missing exponential factors. Separate functional theorems give the exact transcendence degree of raw sigma values at torsion sections and their joint rank with normalized Serre factors, by comparing growth at cusps or along parabolic orbits. The cusp method also gives non-torsion results on fixed real Betti sections and an exact joint local rank formula for moving raw sigma and Serre factors, including arbitrarily large joint rank on algebraic Legendre multisections. A separate numerical CM benchmark recovers the modular nome from three half-period sigma values and gives exact relative rank one for the square and hexagonal cases. For a fixed numerical elliptic curve the Serre values of increasing torsion order have unbounded multiplicative rank modulo algebraic numbers. At fixed CM moduli adjoining raw torsion sigma values to a torsion Serre collection adds one multiplicative rank in the square and hexagonal cases, and two or three otherwise. Along a single inert-prime CM isogeny tower the raw torsion sigma values themselves have unbounded multiplicative rank. Without CM, a good supersingular tower instead gives joint multiplicative rank at least three per quotient level minus a uniform loss of six, with the fixed Serre rank added. A simultaneous version across finitely many CM and non-CM curves gives the sum of these per-level contributions up to a bounded global loss, without assuming independence of the base periods. A finite deletion set works for unbounded coprime Serre families. For non-CM curves, Fourier and sign separation give joint Serre and sigma growth on the same branching family over any sufficiently large prime, with a bounded loss only on the sigma side. The complete tree retains every Serre value, and the earlier sigma rows reduce to the terminal rows and three common base directions. The Serre family also admits a complete terminal row of primitive horizontal generators up to sign, or an equally large selection distributed through all depths. The general arithmetic bounds remain unproved; no Lean formalization is claimed.
+This draft studies the varying-moduli non-split semi-elliptic problem and the Weierstrass $\sigma$-conjecture using the proposed arithmetic-monodromy framework. The general displayed field bound is false as printed: it counts split toric logarithms without including them in the field. The accompanying audit gives an explicit half-period counterexample and an exact comparison of the Serre and raw sigma fields after adjoining the missing exponential factors. Separate functional theorems give the exact transcendence degree of raw sigma values at torsion sections and their joint rank with normalized Serre factors, by comparing growth at cusps or along parabolic orbits. The cusp method also gives non-torsion results on fixed real Betti sections and an exact joint local rank formula for moving raw sigma and Serre factors, including arbitrarily large joint rank on algebraic Legendre multisections. A separate numerical CM benchmark recovers the modular nome from three half-period sigma values and gives exact relative rank one for the square and hexagonal cases. For a fixed numerical elliptic curve the Serre values of increasing torsion order have unbounded multiplicative rank modulo algebraic numbers. At fixed CM moduli adjoining raw torsion sigma values to a torsion Serre collection adds one multiplicative rank in the square and hexagonal cases, and two or three otherwise. Along a single inert-prime CM isogeny tower the raw torsion sigma values themselves have unbounded multiplicative rank. Without CM, a good supersingular tower instead gives joint multiplicative rank at least three per quotient level minus a uniform loss of six, with the fixed Serre rank added. A simultaneous version across finitely many CM and non-CM curves gives the sum of these per-level contributions up to a bounded global loss, without assuming independence of the base periods. A finite deletion set works for unbounded coprime Serre families. For non-CM curves, Fourier and sign separation give joint Serre and sigma growth on the same branching family over any sufficiently large prime, with a bounded loss only on the sigma side. The complete tree retains every Serre value, and the earlier sigma rows reduce to the terminal rows and three common base directions. The Serre family also admits a complete terminal row of primitive horizontal generators up to sign, or an equally large selection distributed through all depths. At sufficiently large primes, the entire primitive torsion row modulo sign in fact gives an exact Serre basis, and the completed zeta trace recovers all lower rows. The general arithmetic bounds remain unproved; no Lean formalization is claimed.
 \end{abstract}
 
 \section{Introduction and Main Results}
@@ -2249,6 +2249,170 @@ depths telescope to \(\varphi(p^{a_p})/2\). The same local
 central sign and elliptic--toric analytic subgroup and Baker
 arguments as above give the stated ranks.
 \end{proof}
+
+
+\subsection{Complete primitive Serre rows over prime-power torsion}
+\label{sec:primitive-serre-rows}
+
+\begin{theorem}\label{thm:primitive-serre-rows}
+Keep the curve, elliptic logarithms and finitely many prime-power depths
+of Theorem~\ref{thm:full-serre-tree}. On the Serre side replace the
+finite-slope and horizontal selections by \emph{all} points of exact
+order \(p^{a_p}\), modulo \(Q\sim-Q\), for each selected prime. Put
+\[
+  N=\frac12\sum_p\left(p^{2a_p}-p^{2a_p-2}\right),
+  \qquad H=\sum_p p^{a_p}.
+\]
+For all sufficiently large primes, the Serre values have exact
+multiplicative rank \(dN\) modulo algebraic numbers. Including Serre
+values at all earlier depths does not increase this rank. An equivalent
+basis retains the full depth-one row and all but one lift of each
+signed parent at every later depth; the omitted lift can be chosen
+independently at each parent. With the \emph{original finite-slope}
+sigma triples at all depths, the joint rank lies between
+\(dN+3H-6\) and \(dN+3H+3\).
+\end{theorem}
+
+\begin{proof}
+Fix \(q=p^a\) with \(p\) odd, and let \(G_a=\operatorname{GL}_2(\mathbb Z/q\mathbb Z)\)
+act on primitive column vectors \(v\). Write \(e_v\) for the
+corresponding basis vector of the complex permutation space. Its odd
+part, on which \(-I\) acts by \(-1\), decomposes by the odd characters
+of the central units. We index a component by a character \(\chi\)
+by using the vectors \(\sum_{r\in U_q}\chi(r)e_{rv}\);
+the central action is then \(\chi^{-1}\).
+The conductor is \(f=p^b\) for some \(1\le b\le a\). The component is
+the representation induced from the upper triangular stabilizer of
+the horizontal line using the character \(\chi^{-1}\) of the first
+diagonal entry. This follows directly by taking one primitive vector
+on each line and applying the indicated scalar-character projection.
+
+We compute its endomorphism dimension by the finite Mackey
+intertwining formula: for each double coset of the upper triangular
+subgroup \(B_a\), the contribution is one exactly when the two
+restricted one-dimensional characters agree on the intersection.
+The double cosets correspond to the \(B_a\)-orbits of lines. These are
+the horizontal line, the lines with unit second coordinate, and the
+orbits of \([1:p^k]\) for \(1\le k<a\); they are distinguished by the
+valuation of the second coordinate of a primitive representative.
+For the unit-second-coordinate orbit take the interchange matrix;
+on the diagonal intersection the two characters use different
+independent entries, so the contribution is zero. For \(t=p^k\),
+take \(g=\left(\begin{smallmatrix}1&0\\t&1\end{smallmatrix}\right)\).
+For \(h=\left(\begin{smallmatrix}u&v\\0&w\end{smallmatrix}\right)\) in
+the intersection, the first diagonal entries of \(h\) and \(g^{-1}hg\)
+are \(u\) and \(u+tv\). Every ratio \(1+tv/u\) occurs, by taking
+\(w=u+tv\), a unit. Agreement is therefore equivalent to \(k\ge b\).
+The horizontal orbit contributes one. The endomorphism dimension
+is \(a-b+1\).
+
+Pullback along reduction of primitive vectors gives nested invariant
+subspaces at levels \(b,\ldots,a\) of strictly increasing dimensions
+\(p^i+p^{i-1}\), inside this same scalar-character component.
+Their successive orthogonal differences, including the bottom
+space, are nonzero invariant summands; the permutation inner
+product is invariant. By semisimplicity, the endomorphism dimension
+just computed forces precisely these \(a-b+1\) summands to be
+irreducible and pairwise nonisomorphic. Different central
+characters separate automatically.
+
+For a primitive vector \(v=(x,y)\), let
+\(\beta_q(v)=\Omega B(\Omega(x+y\tau)/q\bmod L)\).
+Consider the equivariant complex linear map whose \(g\)-coordinate
+on \(e_v\) is \(\beta_q(gv)\), with the corresponding right
+translation on the target functions on \(G_a\). We need only show
+that evaluation is nonzero on each summand above; multiplicity
+one makes the whole map injective on the odd space. When \(b=a\)
+the single summand survives by the nonzero horizontal character
+sum of Theorem~\ref{thm:horizontal-serre-characters}.
+
+When \(b<a\), consider the highest summand (kernel of reduction to
+the preceding level). It contains the scalar-character projection
+of \(e_{(1,0)}-e_{(1,p^{a-1})}\), since each of its two terms
+has the same parent, including after scaling. For the second
+vector's character sum let \(d_0=q/f\ge p\). After reducing the
+second coordinate, the normalized argument is
+\(r/q+(h/p)\tau\), where \(h=r\bmod p\) satisfies \(1\le h<p\).
+The strip Fourier expansion used above has constant term
+\(-2\pi i(1/2-h/p)\) and, at nonzero real-direction frequency \(n\),
+coefficients bounded by
+\[
+  C_L\exp\!\left(-\kappa_L |n|\min(h,p-h)/p\right)
+\]
+for constants depending only on the lattice. At a fixed \(h\),
+summing over the lifts from \(f\) to \(q\) kills frequencies not
+divisible by \(d_0\). At frequency \(d_0\ell\), the remaining
+restricted primitive Gauss sum is
+\[
+ \sum_{\substack{s\bmod f\\s\equiv h\;(p)}}\chi_0(s)e^{2\pi i\ell s/f}.
+\]
+It has modulus at most \(\sqrt f\): insert the \(p\)-term additive
+character filter, and use the usual primitive Gauss bound on
+each term. Since \(d_0/p\ge1\), summing the displayed geometric
+bounds over \(h\) and \(\ell\ne0\) costs a bounded factor.
+The nonconstant portion of the second vector's sum is thus
+\(O_L(d_0\sqrt f)\). The constant term is zero for \(b>1\),
+as \(\chi_0\) is then nontrivial on the kernel of reduction to
+units modulo \(p\). For \(b=1\), its modulus is
+\(O_L(d_0\sqrt p\log(2p))\): the nonzero additive Fourier
+coefficients of \(h/p-1/2\) modulo \(p\) are bounded by a constant
+times \(1/\min(k,p-k)\) in the normalized transform, by summing
+a finite geometric progression and its derivative. The constant
+coefficient is killed by the nontrivial character. Use the
+Gauss bound and sum the harmonic majorant.
+
+The horizontal character sum has modulus
+\(\gg_L q f^{-1/4}\) uniformly once \(p\) is sufficiently large,
+by the comparison in Theorem~\ref{thm:horizontal-serre-characters}.
+It dominates the second sum in both cases, uniformly in depth:
+\(f^{-1/2}\ll f^{-1/4}\) with a vanishing ratio as \(p\) increases,
+and the extra \(\log(2p)\) occurs only when \(f=p\).
+This proves nonvanishing on the highest summand also for
+imprimitive characters.
+
+For each lower summand, reduction pullback intertwines numerical
+evaluation up to a nonzero factor by the exact completed zeta trace
+\[
+               \sum_{P\in E[p]} B(z+P)=pB(pz).
+\]
+To see it, the antiholomorphic derivatives of the two sides
+coincide, since the completion is real linear and the right side
+has two factors of \(p\) upon differentiation. The simple poles
+and their residues coincide, so their difference is holomorphic
+on the compact torus, hence constant. Oddness of both sides makes
+this constant zero. Each lifted basis vector thus evaluates to
+\(p\) times its parent value. Induction on the depth proves
+nonvanishing on every earlier summand. This completes injectivity
+of the translated profile at every depth.
+
+For coefficients in the regular field of
+Theorem~\ref{thm:joint-serre-sigma-branching}, a relation among
+values implies all these translates by arithmetic Galois
+equivariance. In applying the complex profile no Galois action
+on complex character coefficients is asserted: the relations
+being translated have coefficients fixed by the regular-field
+action. A relation involving several primes separates by
+subtracting the local scalar \(-I\) translate at a chosen prime.
+It is odd on just that prime's Serre row and fixes all sigma kernel
+sums, so the same argument also separates the Serre exponents
+from the sigma directions.
+
+Every parent of positive depth has \(p^2\) primitive lifts under
+multiplication by \(p\), also counted modulo sign. The trace
+expresses each parent over its children, so all lower rows lie in
+the span of the terminal row. Conversely, start with the full
+depth-one row and one omission per \(p^2\)-child fiber. The trace
+recovers the omitted child from its parent and its siblings,
+inductively through all depths. Its cardinality telescopes to
+that of the terminal row, proving the alternative basis.
+The trace is homogeneous in the Serre exponents modulo algebraic
+factors as in \eqref{eq:numerical-serre-torsion-factor}.
+Finally apply the same elliptic--toric separation and Baker
+argument as in Theorem~\ref{thm:joint-serre-sigma-branching},
+and retain the sigma compression of Theorem~\ref{thm:full-serre-tree}.
+No new sigma quotients are counted.
+\end{proof}
+
 
 
 \section{Varying-Moduli Legendre Family and Exact Serre Maurer--Cartan Cancellation}

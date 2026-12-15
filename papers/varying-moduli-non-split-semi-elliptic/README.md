@@ -69,3 +69,7 @@ At each sufficiently large prime p, a block of order √(p/log p) horizontal gen
 ### Full horizontal terminal rows
 
 For every sufficiently large prime, all primitive horizontal generators up to sign can be added at the terminal depth alongside the complete finite-slope trees. Alternatively keep every depth, omitting one lift per parent up to sign. Both choices add exactly φ(p^a)/2 horizontal parameters per prime with terminal depth a. The Serre rank increases by d times their total count; the relative sigma bounds are unchanged. The proof uses odd Dirichlet character sums on the completed zeta row. See `python3 verify_horizontal_serre_characters.py` for finite checks.
+
+### All primitive torsion parameters
+
+At every sufficiently large prime, all points of exact order (p^a), modulo sign, give a Serre basis of size ((p^{2a}-p^{2a-2})/2). The completed-zeta trace expresses every earlier row in the terminal one, and alternatively allows one arbitrary omitted lift in each parent fiber to be recovered. Multiply the basis size by the fixed elliptic-logarithm rank (d) and sum over the selected primes. The original finite-slope sigma triples still contribute between (3H-6) and (3H+3) to the joint rank, with (H) the number of terminal finite-slope sigma quotients. This is a multiplicative-rank theorem, not algebraic independence. Replay with `python3 verify_primitive_serre_rows.py`.

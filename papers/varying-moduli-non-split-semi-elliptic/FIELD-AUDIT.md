@@ -233,3 +233,8 @@ The missing-child restriction is removed for Serre values. Translations first fo
 ## Horizontal generators in complete Serre trees
 
 The all-depth finite-slope family remains independent after adjoining a block of order √(p/log p) horizontal generator parameters at each depth. Local shear averaging leaves the horizontal block unchanged and turns each finite-slope row into an average invariant under diagonal units. Pairs of units equal modulo the previous depth then isolate the top horizontal block; its completed-zeta difference matrix is diagonally dominant. This increases exact multiplicative Serre rank by the number of generators times the fixed elliptic-log rank. It does not count extra sigma quotients, improve the six-direction Baker loss, or supply polynomial independence or a general Schanuel bound.
+
+
+## Full horizontal terminal rows
+
+Odd Dirichlet character sums of the completed zeta row consist of a cotangent term 2q L(1,χ) and an elliptic correction O(√q), uniformly over primitive and induced characters at every prime-power depth q. This yields all primitive horizontal generators up to sign at the terminal depth, or a through-depths family with exactly one lift deleted per parent, with no loss in previously retained finite-slope Serre values. Their exact additional rank is d times their count. The lower bound uses Siegel's theorem for real characters and need not give an effective initial prime. The rank is multiplicative modulo algebraic numbers, not a bound on the general field's transcendence degree.

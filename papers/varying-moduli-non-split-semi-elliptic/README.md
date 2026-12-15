@@ -64,3 +64,8 @@ All finite-slope branches at all depths can now be retained on the Serre side. I
 ### Horizontal generators at every depth
 
 At each sufficiently large prime p, a block of order √(p/log p) horizontal generators per depth can be adjoined to the complete finite-slope Serre tree. For J additional generators the exact Serre rank rises by dJ, with unchanged sigma bounds relative to the Serre contribution. These generators at a given depth represent one cyclic subgroup, not additional quotient curves. The proof uses local Galois averaging and diagonal dominance of the completed zeta comparison matrix. Replay with `python3 verify_horizontal_serre_generators.py`.
+
+
+### Full horizontal terminal rows
+
+For every sufficiently large prime, all primitive horizontal generators up to sign can be added at the terminal depth alongside the complete finite-slope trees. Alternatively keep every depth, omitting one lift per parent up to sign. Both choices add exactly φ(p^a)/2 horizontal parameters per prime with terminal depth a. The Serre rank increases by d times their total count; the relative sigma bounds are unchanged. The proof uses odd Dirichlet character sums on the completed zeta row. See `python3 verify_horizontal_serre_characters.py` for finite checks.

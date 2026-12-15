@@ -58,3 +58,8 @@ For comparison, Kubert and Lang's [work on modular units and distribution relati
 ### Horizontal generators in complete Serre trees (2026-12-15)
 
 The added argument is the simultaneous Serre rank for all finite-slope rows plus a block of order √(p/log p) horizontal generators per depth, using the classical completed zeta expansion and Serre's open image theorem as above. The comparison between local diagonal units and harmonic control of the off-diagonal terms is new to this draft. No priority is asserted for the zeta identities, general logarithm theorems, or independence of normalized modular units. This is a fixed-curve multiplicative theorem with provisional priority.
+
+
+### Full horizontal terminal rows (2026-12-15)
+
+The cotangent partial fractions, Gauss-sum induction and lower bounds for Dirichlet L-values are classical. For the real-character bound see [Siegel (1935)](https://doi.org/10.4064/aa-1-1-83-86); for nonquadratic characters see [Mossinghoff–Starichkova–Trudgian](https://arxiv.org/abs/2107.09230). The contribution here is the uniform dominance comparison for the completed elliptic zeta row and its Galois use with all finite-slope rows at all depths, allowing full terminal horizontal rank or precise one-child deletion per parent across the levels. Priority remains provisional; the general Schanuel bound is not proved.

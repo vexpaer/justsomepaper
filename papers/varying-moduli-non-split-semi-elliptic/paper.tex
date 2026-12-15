@@ -275,6 +275,24 @@ The divided-difference term in \(\Omega_{3,1}\) is logarithmic along the cusp as
 
 At infinity use \(\lambda=\mu^{-2}\) and \(x'=\mu^2 x,y'=\mu^3 y\); the rescaled roots are the Legendre roots at \(\mu^2\) with the first two interchanged. In this algebraic gauge, \(\ell'=\operatorname{diag}(\mu^{-1},\mu)\ell\), \(F'=\mu F\), and \(R'=R/\mu\), so the period matrix transforms by left multiplication by the corresponding block-diagonal matrix. The finite-cusp logarithmic charts pull back under this base change. These local assertions do not supply a global compactification or imply the conjectured transcendence bound. For general algebraic Poincar\'e-bundle methods compare Sprang, \emph{Eisenstein--Kronecker series via the Poincar\'e bundle} (\url{https://arxiv.org/abs/1801.05677}).
 
+\subsection{A regular gauge at the smooth zero sections}
+Work first over a smooth Legendre fiber, allowing the modulus to vary locally away from the cusps. Put \(t_P=-2x_p/y_p\) and \(t_Q=-2x_q/y_q\) near the respective zero sections. These are algebraic uniformizers, with \(t_P=p+O(p^5)\), \(t_Q=q+O(q^5)\) for the local logarithms vanishing at zero. Write \(h_P=(0,t_P^{-1})^T\), \(h_Q=(0,t_Q^{-1})^T\). On the rational chart where the entries are defined, use the algebraic change of frame
+\[
+ L=\begin{pmatrix}1&0&0\\-h_P&I_2&0\\0&-h_Q^T J&1\end{pmatrix},
+ \qquad
+ R_0=R\,\frac{t_P-t_Q}{t_Pt_Q}.
+\]
+In this chart \(L\Pi_{\rm const}\) has first-column elliptic entry \(\ell_P-h_P\), bottom-middle row \((\ell_Q-h_Q)^T J\Pi_\lambda\), and bottom-left entry
+\[
+ \log R_0+
+ \log\!\left(
+   \frac{\sigma(p-q)}{\sigma(p)\sigma(q)}
+      \frac{t_Pt_Q}{t_P-t_Q}
+ \right)+p\bigl(\zeta(q)-t_Q^{-1}\bigr).
+\]
+All the marked arguments here use the same local inverse of the algebraic parameter \(t\) around the zero. The two corrected elliptic columns are holomorphic by \(\zeta(z)=z^{-1}+O(z^3)\). The expression inside the second logarithm is a holomorphic unit jointly in the two marked points and the modulus: factor \(\sigma(z)=z\,s(z)\) with \(s(0)=1\), and use that \((p-q)/(t_P-t_Q)\) extends as a unit by the divided difference of the inverse uniformizer. Thus the central entry is holomorphic locally wherever \(R_0\) is a unit, including the triple meeting of the two zero sections and the diagonal. The determinant remains the nonvanishing constant of \(\Pi_{\rm const}\).
+Consequently \(dL\,L^{-1}+L\Omega L^{-1}\), expressed in the chart with \(R_0\) invertible, is regular there. This conclusion is algebraic: the change of frame and the new toric coordinate are rational and the resulting rational forms have no analytic pole on this smooth chart. In a one-zero chart, set the other \(h\) to zero and use \(R/t_P\) or \(R/t_Q\), respectively. The sigma factors with nonzero limiting argument are units, and in the \(Q\)-zero chart the same \(p/t_Q\) subtraction removes the exponential principal part. On the smooth nonzero diagonal, no unipotent change is needed; multiply \(R\) by a local algebraic equation for the diagonal to absorb the simple zero of \(\sigma(p-q)\). These statements concern the given local frame on the smooth Legendre base, not a global compactification or intersections with the cusp divisor.
+
 \section{Non-Abelian $\SL_2$-Invariant Lie Collapse and Constant-Fiber Descent}
 
 \subsection{The Universal Non-Split Unipotent Group $G_M = \GL_2 \ltimes U_M$}

@@ -55,7 +55,7 @@
 \maketitle
 
 \begin{abstract}
-This draft studies the varying-moduli non-split semi-elliptic problem and the Weierstrass $\sigma$-conjecture using the proposed arithmetic-monodromy framework. The general displayed field bound is false as printed: it counts split toric logarithms without including them in the field. The accompanying audit gives an explicit half-period counterexample and an exact comparison of the Serre and raw sigma fields after adjoining the missing exponential factors. Separate functional theorems give the exact transcendence degree of raw sigma values at torsion sections and their joint rank with normalized Serre factors, by comparing growth at cusps or along parabolic orbits. The cusp method also gives non-torsion results on fixed real Betti sections and an exact joint local rank formula for moving raw sigma and Serre factors, including arbitrarily large joint rank on algebraic Legendre multisections. None is a pointwise result. The general arithmetic bounds remain unproved; no Lean formalization is claimed.
+This draft studies the varying-moduli non-split semi-elliptic problem and the Weierstrass $\sigma$-conjecture using the proposed arithmetic-monodromy framework. The general displayed field bound is false as printed: it counts split toric logarithms without including them in the field. The accompanying audit gives an explicit half-period counterexample and an exact comparison of the Serre and raw sigma fields after adjoining the missing exponential factors. Separate functional theorems give the exact transcendence degree of raw sigma values at torsion sections and their joint rank with normalized Serre factors, by comparing growth at cusps or along parabolic orbits. The cusp method also gives non-torsion results on fixed real Betti sections and an exact joint local rank formula for moving raw sigma and Serre factors, including arbitrarily large joint rank on algebraic Legendre multisections. A separate numerical CM benchmark recovers the modular nome from three half-period sigma values and gives exact relative rank one for the square and hexagonal cases. The general arithmetic bounds remain unproved; no Lean formalization is claimed.
 \end{abstract}
 
 \section{Introduction and Main Results}
@@ -710,6 +710,83 @@ regularization; it gives no numerical transcendence conclusion
 after fixing the modulus.
 \end{proof}
 
+
+\subsection{A numerical benchmark at complex-multiplication moduli}
+Let \(L=\mathbb Z\Omega+\mathbb Z\Omega\tau\) have algebraic invariants and
+\(\operatorname{Im}\tau>0\); use full periods and quasi-periods
+\(\eta_1,\eta_2\) satisfying
+\(\eta_1\Omega\tau-\eta_2\Omega=2\pi i\).
+Write \(K_{\rm per}=\overline{\mathbb Q}(\Omega,\Omega\tau,\eta_1,\eta_2)\)
+and \(Q=e^{2\pi i\tau}\). Here the functions are specialized numerical
+values, unlike the preceding local function-field examples. The
+following benchmark is a consequence of the classical torsion division
+identity and Nesterenko's theorem, not a new transcendence theorem for
+modular forms.
+
+\begin{proposition}\label{prop:numerical-cm-sigma}
+If \(L\) has complex multiplication, its three nonzero standard
+half-period sigma values generate a field over which the nome \(Q\) is
+algebraic (even before adjoining \(K_{\rm per}\), if
+\(\overline{\mathbb Q}\) is included). In particular the three values
+contribute at least one transcendence degree over \(K_{\rm per}\).
+If \(L\) is homothetic to the square or hexagonal lattice, every nonzero
+torsion lift contributes exactly one degree over \(K_{\rm per}\), and
+all the torsion values together contribute exactly one. Over
+\(K_{\rm per}(Q)\) all of them are algebraic in these two cases.
+\end{proposition}
+
+\begin{proof}
+For \(u=(a+b\tau)\Omega\) with rational \(a,b\), \(u\notin L\), the torsion
+division identity gives
+\[
+ \sigma(u)\ \doteq\
+ \exp\left(\tfrac12\eta_1\Omega(a+b\tau)^2-\pi i b(a+b\tau)\right),
+\]
+where \(\doteq\) denotes equality up to a nonzero algebraic factor.
+Indeed, for \(nu\in L\), differentiating the division identity at \(u\)
+gives \(\sigma(u)^{n^2}/\exp(\eta(nu)nu/2)\in
+\overline{\mathbb Q}^{\times}\): the normalized division function and
+its argument derivative at an algebraic torsion point are algebraic,
+and the period translation sign is a root of unity. Taking an \(n^2\)-th
+root only adds an algebraic factor; the displayed exponent follows
+from the Legendre relation.
+
+For the three lifts \(\Omega/2,\Omega\tau/2,\Omega(1+\tau)/2\) put
+\(s=\Re\tau\) and \(t=|\tau|^2\), rational in the CM case. Take the
+rational linear combination of the three displayed exponents with
+coefficients \((t+s,1+s,-s)\). The first (quadratic) terms cancel
+because \(\tau^2-2s\tau+t=0\), and the sum is
+\(\pi\,\operatorname{Im}\tau/4\). Clear the rational denominators:
+a monomial in the three sigma values differs by an algebraic factor
+from a nonzero integral power of \(e^{\pi\,\operatorname{Im}\tau/4}\).
+Since \(s\) is rational, this last exponential and \(Q\) are algebraic
+over each other's generated \(\overline{\mathbb Q}\)-fields.
+Nesterenko \cite[Corollary~4]{Nesterenko1996} proves \(Q\) transcendental
+over \(K_{\rm per}\): in the CM case the second period and quasi-period
+are algebraic over the first period and quasi-period, and the latter
+two are algebraically independent with \(Q\).
+
+For the two lattices with extra rotations, choose \(\tau=i\) or
+\(\tau=e^{\pi i/3}\); multiplication by \(\tau\) preserves \(L\).
+The scaling identity for zeta gives
+\(\eta_2=\tau^{-1}\eta_1=\overline\tau\,\eta_1\). Legendre then gives
+\(\Omega\eta_1=\pi/\operatorname{Im}\tau\), so the torsion exponent
+reduces to
+\[
+ \frac{\pi}{2\operatorname{Im}\tau}|a+b\tau|^2.
+\]
+Here \(|a+b\tau|^2\) is positive rational for a nonzero lift and
+\((\operatorname{Im}\tau)^2\) is rational. Thus every such value is,
+up to a nonzero algebraic factor, a nonzero rational power of
+\(e^{2\pi\operatorname{Im}\tau}\). This proves both the exact rank
+and its disappearance on adjoining the nome.
+\end{proof}
+
+This numerical argument does not determine the residual exponentials
+on a general CM lattice and does not treat non-torsion numerical values.
+In particular it cannot be inferred from the larger functional ranks
+on varying curves.
+
 \section{Varying-Moduli Legendre Family and Exact Serre Maurer--Cartan Cancellation}
 
 \subsection{The Legendre Family and Its Gauss--Manin Connection}
@@ -1106,6 +1183,11 @@ C.~Bertolin, \emph{P\'eriodes de $1$-motifs et transcendance}, J.~Number Theory 
 
 \bibitem{Bertolin2020}
 C.~Bertolin, \emph{Third kind elliptic integrals and $1$-motives}, J.~Pure Appl. Algebra \textbf{224} (2020), 106396.
+
+\bibitem{Nesterenko1996}
+Yu. V. Nesterenko, \emph{Modular functions and transcendence questions},
+Sbornik: Mathematics 187 (1996), 1319--1348.
+\url{https://doi.org/10.1070/SM1996v187n09ABEH000158}.
 
 \bibitem{Bertolin2026a}
 C.~Bertolin, \emph{Elliptic and semi-elliptic Schanuel conjectures and the Weierstrass $\sigma$-function}, \href{https://arxiv.org/abs/2509.08700}{arXiv:2509.08700v3} (June 2026).

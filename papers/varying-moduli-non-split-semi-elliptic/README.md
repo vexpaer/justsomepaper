@@ -36,3 +36,7 @@ For m chosen levels of one good inert-prime cyclic isogeny tower, the three raw 
 - **Lean 4 formalization:** 未形式化 (unformalized; no CI badge claimed).
 - **Symbolic & numerical verification:** `python3 verify_varying_non_split_semi_elliptic.py` — **6/6 suites PASS** at 50-digit `mpmath` precision and exact `SymPy` algebra (`leg_err = 0.0`, `gm_err = 2.414e-33`, Suite 2 zero-monodromy `max_err = 1.352e-31`, Suite 3 `diag_err = 2.673e-51`, `weier_err = 0.0`). Note that the checks cover selected analytic and algebraic identities; they do not prove the arithmetic monodromy, descent, or final field bounds.
 - **O.W.L. status:** `Pending` (awaiting independent O-gate audit under `RATING_POLICY.md` v1.3).
+
+### Non-CM supersingular towers
+
+For a fixed algebraic non-CM curve over a real number field, at a good supersingular prime outside a finite exceptional set, the three raw half-period sigma values per cyclic quotient level give joint multiplicative rank at least $3m+D-6$ modulo algebraic numbers, for $m$ levels and a fixed torsion Serre collection of rank $D$. Discarding at most six levels makes the rank exactly $3m+D$ in every remaining finite selection. This is unconditional multiplicative rank, not the general pointwise transcendence-degree conjecture. Replay with `python3 verify_noncm_tower.py`.

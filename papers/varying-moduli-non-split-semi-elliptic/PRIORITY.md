@@ -27,3 +27,7 @@ This result combines the classical inputs of [Nesterenko, Corollary 4](https://d
 ## Raw sigma in a CM isogeny tower (checked 2026-12-15)
 
 Classical ingredients include the good-reduction formal group and height-two criterion (Silverman, Chapters IV–V), the cyclic kernel-sum identity used in isogeny computations, and the previously cited Baker, Wüstholz and Nesterenko results. The proof here combines the conductor-level inertia action and a strict kernel-sum trace defect to obtain unbounded multiplicative rank along one fixed tower. No priority is claimed for those ingredients, an exact polynomial-independence result, or the original Schanuel conjecture.
+
+## Non-CM supersingular extensions (checked 2026-12-15)
+
+The real-number-field existence input is [Elkies (1989)](https://www.numdam.org/item/CM_1989__72_2_165_0/), and the period-ratio input is [Schneider](https://doi.org/10.1007/BF01571618). These and the earlier local formal-group, isogeny and logarithm results are classical. The new scope here is the primitive-point-field inertia argument without CM and the uniform six-relation bound for the raw cyclic-tower sigma family. The theorem does not establish the original numerical Schanuel bound. The exact point-count examples show good supersingular reductions of a non-CM rational model, not that these particular primes avoid the finite auxiliary field exceptions.

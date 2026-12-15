@@ -31,3 +31,8 @@ Classical ingredients include the good-reduction formal group and height-two cri
 ## Non-CM supersingular extensions (checked 2026-12-15)
 
 The real-number-field existence input is [Elkies (1989)](https://www.numdam.org/item/CM_1989__72_2_165_0/), and the period-ratio input is [Schneider](https://doi.org/10.1007/BF01571618). These and the earlier local formal-group, isogeny and logarithm results are classical. The new scope here is the primitive-point-field inertia argument without CM and the uniform six-relation bound for the raw cyclic-tower sigma family. The theorem does not establish the original numerical Schanuel bound. The exact point-count examples show good supersingular reductions of a non-CM rational model, not that these particular primes avoid the finite auxiliary field exceptions.
+
+## Simultaneous CM/non-CM towers (checked 2026-12-15)
+
+Classical inputs are the same local formal-group, good reduction, and Baker/Wüstholz statements cited above. The additional scope is simultaneous isolation at disjoint supersingular primes without a nonisogeny or base-period-independence assumption, and a bounded deletion statement across all towers. The CM square-root character argument is classical. No claim is made about the unrestricted numerical period field or the general Schanuel conjecture.
+`verify_joint_towers.py` checks square-root character orthogonality and illustrates good supersingular reduction at distinct rational primes; it does not certify that these primes meet the proof's additional finite-field-of-definition exclusions.

@@ -209,3 +209,7 @@ The one possible relation is global across the entire family; removing a level i
 ## Non-CM supersingular towers
 
 Over the fixed primitive point field (rather than the full lower division field), supersingular formal-group Eisenstein transitivity moves the horizontal kernel sum while fixing lower horizontal levels. Characteristic-zero regularity makes that inertia action fix the finitely generated field of normalized period coefficients, after adjoining its finite algebraic constants to the number field of definition. Schneider's transcendence of the non-CM period ratio separates three raw directions per level. Eliminating six fixed directions in any seven putative independent monomial relations leaves the earlier logarithm separation and Baker contradiction. Hence the total loss is at most six globally. This does not repair the printed general field bound or show polynomial independence.
+
+## Simultaneous towers and common coefficient field
+
+Take finitely many base curves and assign disjoint good supersingular rational primes. Over a common finite algebraic constant field, a highest-level local inertia movement now fixes all other curves' selected levels because their torsion is prime to that inertia prime. The proof requires no independence of the base periods. The six non-CM and one CM directions per base curve bound the global possible loss; the CM nomes contribute one independent direction per distinct represented quadratic CM field, not per level. The finite Serre collection is counted by its joint rank, not by the sum of individual ranks.

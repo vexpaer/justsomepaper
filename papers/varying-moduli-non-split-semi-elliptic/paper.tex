@@ -55,7 +55,7 @@
 \maketitle
 
 \begin{abstract}
-This draft studies the varying-moduli non-split semi-elliptic problem and the Weierstrass $\sigma$-conjecture using the proposed arithmetic-monodromy framework. The general displayed field bound is false as printed: it counts split toric logarithms without including them in the field. The accompanying audit gives an explicit half-period counterexample and an exact comparison of the Serre and raw sigma fields after adjoining the missing exponential factors. Separate functional theorems give the exact transcendence degree of raw sigma values at torsion sections and their joint rank with normalized Serre factors, by comparing growth at cusps or along parabolic orbits. The cusp method also gives non-torsion results on fixed real Betti sections and an exact joint local rank formula for moving raw sigma and Serre factors, including arbitrarily large joint rank on algebraic Legendre multisections. A separate numerical CM benchmark recovers the modular nome from three half-period sigma values and gives exact relative rank one for the square and hexagonal cases. For a fixed numerical elliptic curve the Serre values of increasing torsion order have unbounded multiplicative rank modulo algebraic numbers. At fixed CM moduli adjoining raw torsion sigma values to a torsion Serre collection adds one multiplicative rank in the square and hexagonal cases, and two or three otherwise. Along a single inert-prime CM isogeny tower the raw torsion sigma values themselves have unbounded multiplicative rank. Without CM, a good supersingular tower instead gives joint multiplicative rank at least three per quotient level minus a uniform loss of six, with the fixed Serre rank added. The general arithmetic bounds remain unproved; no Lean formalization is claimed.
+This draft studies the varying-moduli non-split semi-elliptic problem and the Weierstrass $\sigma$-conjecture using the proposed arithmetic-monodromy framework. The general displayed field bound is false as printed: it counts split toric logarithms without including them in the field. The accompanying audit gives an explicit half-period counterexample and an exact comparison of the Serre and raw sigma fields after adjoining the missing exponential factors. Separate functional theorems give the exact transcendence degree of raw sigma values at torsion sections and their joint rank with normalized Serre factors, by comparing growth at cusps or along parabolic orbits. The cusp method also gives non-torsion results on fixed real Betti sections and an exact joint local rank formula for moving raw sigma and Serre factors, including arbitrarily large joint rank on algebraic Legendre multisections. A separate numerical CM benchmark recovers the modular nome from three half-period sigma values and gives exact relative rank one for the square and hexagonal cases. For a fixed numerical elliptic curve the Serre values of increasing torsion order have unbounded multiplicative rank modulo algebraic numbers. At fixed CM moduli adjoining raw torsion sigma values to a torsion Serre collection adds one multiplicative rank in the square and hexagonal cases, and two or three otherwise. Along a single inert-prime CM isogeny tower the raw torsion sigma values themselves have unbounded multiplicative rank. Without CM, a good supersingular tower instead gives joint multiplicative rank at least three per quotient level minus a uniform loss of six, with the fixed Serre rank added. A simultaneous version across finitely many CM and non-CM curves gives the sum of these per-level contributions up to a bounded global loss, without assuming independence of the base periods. The general arithmetic bounds remain unproved; no Lean formalization is claimed.
 \end{abstract}
 
 \section{Introduction and Main Results}
@@ -1380,6 +1380,128 @@ the fixed Serre basis alone). The surviving relation subspace has
 strictly smaller dimension. After at most six steps every finite
 remaining selection achieves exact rank. The argument proves no
 pointwise polynomial independence beyond this multiplicative statement.
+\end{proof}
+
+
+\subsection{Simultaneous rank across several base curves}
+\label{sec:joint-isogeny-towers}
+
+The fixed bound on the space of possible monomial relations can be
+made simultaneous across different base curves. Neither independence
+of their periods nor pairwise nonisogeny is needed.
+
+\begin{theorem}\label{thm:joint-isogeny-towers}
+Fix finitely many algebraic elliptic curves \(E_i=\mathbb C/L_i\),
+with \(r\) non-CM and \(s\) CM entries, using a reduced period
+basis on each. Suppose each non-CM curve has infinitely many
+good supersingular primes in some model (in particular, a model
+over a real number field suffices). Assign to each curve one or
+more good supersingular odd rational primes as in the proofs
+above, with disjoint prime sets for distinct curves and avoiding
+a fixed finite set. Fix a collection of torsion Serre factors
+on the base curves of joint multiplicative rank \(D\) modulo
+\(\Qbar^\times\). At \(u\) non-CM and \(v\) CM quotient levels,
+adjoin the three raw half-period sigma values from each
+corresponding horizontal quotient. If \(h\) is the number of
+distinct CM fields represented among these CM levels, the
+resulting joint rank lies between
+\[
+ D+3u+2v+h-(6r+s)\qquad\text{and}\qquad D+3u+2v+h .
+\]
+At most \(6r+s\) quotient levels can be discarded, globally across
+these towers, so every remaining finite selection attains the upper
+rank. Choosing one prime for each curve already suffices.
+\end{theorem}
+
+\begin{proof}
+For each CM curve write its reduced period ratio as \(\tau_i\)
+and keep the nome \(\exp(2\pi i\tau_i)\) as a separate generator.
+Modulo rational linear combinations of \(2\pi i\), the span of
+the CM nome logarithms has one dimension for each distinct CM
+field: each \(\tau_i\) is a rational number plus a nonzero rational
+multiple of the imaginary square root defining that field, and
+the distinct square roots and \(1\) are linearly independent over
+\(\Q\) by character orthogonality in their compositum. For a finite
+selection as in the theorem this dimension is \(h\). During the
+proof we may freely adjoin \emph{all} of these base nomes, whether or
+not a level of a given CM curve is currently selected.
+The \(D\) Serre exponents are chosen from a basis of their joint
+multiplicative span; in particular, they and \(2\pi i\) are
+linearly independent over \(\Q\).
+
+To prove rational linear independence at the raw logarithm level,
+include the \(3u\) non-CM exponents from
+Theorem~\ref{thm:noncm-isogeny-tower}, the two exponents \(C_{i,q}/2\)
+and \(q\tau_i C_{i,q}/2\) at each CM quotient, and a basis of the
+adjoined CM nome logarithms modulo \(\Q\,2\pi i\), together with
+the Serre exponents and \(2\pi i\).
+Use a single finitely generated field of transcendental coefficients:
+it contains the finitely many base periods \(\Omega_i\), the period
+ratios \(\tau_i\), the respective \(A(\tau_i)\) or \(C_i\), all the
+fixed Serre logarithms and \(2\pi i\).
+Its algebraic constants form a number field; as in the preceding
+non-CM proof, enlarge the common field of the models to contain
+these constants and exclude its ramified rational primes.
+Keep all primes of bad reduction of the finitely many base models
+out of the assigned sets. The resulting semilocal requirements
+are compatible: each curve has infinitely many possible primes,
+and one can choose distinct ones in succession (or disjoint
+infinite sets by alternating choices).
+
+Given a rational relation, choose a prime at which an active
+level is highest. The local inertia element constructed in the
+previous proofs moves that level's horizontal kernel sum \(K_{i,q}\).
+It fixes earlier levels at the same prime and all selected levels
+at the other primes: the latter are prime-to-\(\ell\) torsion on good
+models, including on the other curves. Disjointness of the prime
+assignments is what ensures there is no same-prime term on a second
+curve. The regularity argument extends the inertia action while
+fixing the entire transcendental coefficient field. On subtracting
+the original relation, the non-CM coefficient of \(K_{i,q}\)
+is a nonzero fixed multiple of an at most quadratic polynomial
+in \(\tau_i\) with rational coefficients, as in the preceding
+proof. It cannot vanish unless all three coefficients vanish.
+For CM the coefficient is instead a fixed nonzero factor times
+an affine expression \(b_0+b_1 q\tau_i\) with rational \(b_0,b_1\),
+and its vanishing similarly forces both to be zero. Reduce
+successively to a rational relation among the Serre exponents,
+the CM nome logarithms, and \(2\pi i\). The toric portion belongs
+to the algebraic span of \(2\pi i\); W\"ustholz separates it from
+the algebraic span of the elliptic logarithms of algebraic points,
+using the product of the finitely many elliptic curves and
+\(\mathbb G_m\). The Serre portion must vanish and so must the
+toric portion by the chosen bases. This proves rational independence.
+
+For the bound modulo algebraic numbers, each non-CM curve's
+exponents lie in the algebraic span of its six fixed numbers from
+Theorem~\ref{thm:noncm-isogeny-tower}, while each pair of CM raw
+exponents lies in the one-dimensional algebraic span of
+\(\Omega_i^2\) as in Theorem~\ref{thm:cm-isogeny-tower}.
+Thus more than \(6r+s\) rationally independent monomial
+relations would admit a nonzero algebraic-linear combination of
+their algebraic logarithms which cancels all these directions.
+By the same analytic-subgroup separation, the remaining Serre
+portion vanishes, and what is left is an algebraic multiple of
+\(2\pi i\). Baker's theorem applied to the independent relation
+logarithms and \(2\pi i\) rules this out. It also shows there is
+no monomial relation supported only on the Serre factors and the
+adjoined CM nomes, because then no cancellation of raw directions
+is needed and the nonzero CM nome portion would give an
+irrational algebraic coefficient of \(2\pi i\). For this last
+claim, if a single relation logarithm is already a rational
+multiple of \(2\pi i\), rational independence proved above rules
+it out directly.
+
+The ambient rational relation space with all CM nomes adjoined
+therefore has dimension at most \(6r+s\), and each nonzero
+relation involves a quotient level. Deleting one level in its
+support strictly reduces that dimension. After at most
+\(6r+s\) deletions the remaining exponents generate a free
+rational multiplicative group modulo algebraic numbers. Forgetting
+unused nomes then gives the stated upper rank on every finite
+selection. This is a multiplicative statement and does not
+assert independence of the period fields or polynomial independence
+of the numerical sigma values.
 \end{proof}
 
 \section{Varying-Moduli Legendre Family and Exact Serre Maurer--Cartan Cancellation}

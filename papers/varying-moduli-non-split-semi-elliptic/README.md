@@ -40,3 +40,7 @@ For m chosen levels of one good inert-prime cyclic isogeny tower, the three raw 
 ### Non-CM supersingular towers
 
 For a fixed algebraic non-CM curve over a real number field, at a good supersingular prime outside a finite exceptional set, the three raw half-period sigma values per cyclic quotient level give joint multiplicative rank at least $3m+D-6$ modulo algebraic numbers, for $m$ levels and a fixed torsion Serre collection of rank $D$. Discarding at most six levels makes the rank exactly $3m+D$ in every remaining finite selection. This is unconditional multiplicative rank, not the general pointwise transcendence-degree conjecture. Replay with `python3 verify_noncm_tower.py`.
+
+### Simultaneous towers on several curves
+
+Disjoint good supersingular primes let us combine finitely many CM and non-CM towers without assuming the base curves are nonisogenous or their periods independent. For $u$ non-CM levels, $v$ CM levels, $h$ represented distinct CM fields, and base Serre rank $D$, the joint multiplicative rank is at least $D+3u+2v+h-(6r+s)$, where $r$ and $s$ count the fixed non-CM and CM base curves. Removing at most $6r+s$ levels globally yields exact maximal rank on every remaining finite selection. This is not a transcendence-degree claim.

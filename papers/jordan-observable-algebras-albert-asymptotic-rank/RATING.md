@@ -1,14 +1,14 @@
 # O.W.L. reassessment · 2026-12-15
 
-**Provisional A / 74**, [policy v1.3](../../RATING_POLICY.md). No external acceptance, Lean verification, or globally exhaustive priority claim.
+**Provisional E / 76**, [policy v1.3](../../RATING_POLICY.md). The E floor and dimension gates are met by the combined Jordan tensor results and the all-power obstruction in the traceless Albert example. The exact ambient subrank and rank are not determined; this does not meet the O gate. No external recognition, Lean verification, or globally exhaustive priority claim.
 
 | Criterion | Score | Evidence |
 | --- | ---: | --- |
-| Difficulty | 19 | Exact traceless rectangular recovery in two bilinear-form models, forced five-grade fibers, and uniform torus supports |
-| Originality | 17 | Stronger classical traceless ranges and exact subrank on the stated restrictions; prior balanced CW/Dicke bounds excluded |
-| Importance | 13 | Explicit separations of local dimension and asymptotic tensor rank |
-| Reach | 15 | Three classical rank/subrank families, exact limiting SLOCC ratio, Waring rank, and an exact subrank for the full tight Cartan cubic |
-| History and attention | 6 | Jordan classification and sustained tensor-rank literature |
-| Method innovation | 4 | Reusable marginal-type lifting, trace compensation, and explicit uniform weight-support distributions |
+| Difficulty | 21 | Independent-leg stabilizers for all grouped powers, degeneration obstruction, and exact trace-compensated and five-grade rank comparisons |
+| Originality | 17 | All-power non-tightness of the full traceless Albert tensor and method barrier, exact full Cartan subrank, and stronger classical traceless ranges; separately credit prior cubic stabilizers, gradings and rank bounds |
+| Importance | 13 | Explicit separation of local dimension and asymptotic rank, with a precise limitation of an exact-subrank proof route |
+| Reach | 15 | Kronecker-product stabilizer criterion for arbitrary concise triples under pairwise intersection hypotheses; three classical families, asymptotic SLOCC and Waring comparisons |
+| History and attention | 6 | Jordan classification, stabilizer and tight-tensor literature; no long open history attributed to this local subproblem |
+| Method innovation | 4 | Multiplicative stabilizer decomposition by subsets of active legs, combined with the degeneration and support certificates |
 
-Other ambient subranks, untreated small cases, exact ranks, and the general rank conjecture are not resolved. Earlier A / 71 and A / 73 is preserved in Git history. This is not an external rating.
+Other ambient subranks, untreated small cases, exact ranks, and the general rank conjecture remain open here. The previous A / 74 assessment is retained in Git history.

@@ -42,7 +42,7 @@
 \maketitle
 
 \begin{abstract}
-We give asymptotic-rank lower bounds for simple Euclidean Jordan multiplication tensors and the exceptional Cartan cubic. All three classical matrix families, including their traceless restrictions, have rank growth $\Theta(n^{\omega(\C)})$. The traceless rank is above local dimension for all complex sizes $n\ge3$, all real-symmetric sizes $n\ge12$, and quaternionic sizes $n=3$ and $n\ge5$. Large tight torus restrictions give subrank within $O(n)$ of the local dimension in all three families. Rational entropy certificates give rank greater than $29.866$ for the $27$-dimensional Cartan cubic and greater than $28.229$ for the $26$-dimensional traceless Albert trace cubic. The Cartan cubic has tight support and exact asymptotic subrank 27; a tight traceless Albert restriction has exact subrank 25. These bounds imply asymptotic Waring-rank and SLOCC-irreversibility statements in the stated ranges. Exact ranks and unlisted small cases are not determined. No Lean formalization is claimed.
+We give asymptotic-rank lower bounds for simple Euclidean Jordan multiplication tensors and the exceptional Cartan cubic. All three classical matrix families, including their traceless restrictions, have rank growth $\Theta(n^{\omega(\C)})$. The traceless rank is above local dimension for all complex sizes $n\ge3$, all real-symmetric sizes $n\ge12$, and quaternionic sizes $n=3$ and $n\ge5$. Large tight torus restrictions give subrank within $O(n)$ of the local dimension in all three families. Rational entropy certificates give rank greater than $29.866$ for the $27$-dimensional Cartan cubic and greater than $28.229$ for the $26$-dimensional traceless Albert trace cubic. The Cartan cubic has tight support and exact asymptotic subrank 27; a tight traceless Albert restriction has exact subrank 25. We compute the independent-leg infinitesimal stabilizer in every Kronecker power, exclude tightness and full-subrank tight degenerations of those powers, and bound coordinate deletion in the finite Pauli grading. The ambient traceless subrank remains unknown. These bounds imply asymptotic Waring-rank and SLOCC-irreversibility statements in the stated ranges. Exact ranks and unlisted small cases are not determined. No Lean formalization is claimed.
 \end{abstract}
 
 \section{Introduction and Historical Context}
@@ -392,7 +392,7 @@ For (2), restrict $T_{\mathfrak{h}_3(\OO)_\C}$ to the $26$-dimensional traceless
 \[
 \det(X)\big|_{\tr=0} = -(\xi_2+\xi_3)(\xi_2\xi_3 - |x_1|^2) + \bigl(2\,\mathrm{Re}(x_1(x_2 x_3)) - \xi_2|x_2|^2 - \xi_3|x_3|^2\bigr).
 \]
-Scaling $\mathbf{16}_1 \mapsto \varepsilon^{-1}\mathbf{16}_1$ and $\mathbf{10}_{-2} \mapsto \varepsilon^2 \mathbf{10}_{-2}$ scales the first term as $\varepsilon^6 \to 0$ while fixing the second term identically. Thus $T_{\mathfrak{h}_3(\OO)_\C^0}$ degenerates to the tight $3$-block $W$-support tensor on $\{(1,1,-2),(1,-2,1),(-2,1,1)\}$ with every block equal to $\Gamma_{16,16,10}$. Taking uniform weights $(1/3,1/3,1/3)$ in Lemma~\ref{lem:tight} gives
+Scaling $\mathbf{16}_1 \mapsto \varepsilon^{-1}\mathbf{16}_1$ and $\mathbf{10}_{-2} \mapsto \varepsilon^2 \mathbf{10}_{-2}$ scales the first term as $\varepsilon^6 \to 0$ while fixing the second term identically. Thus $T_{\mathfrak{h}_3(\OO)_\C^0}$ degenerates to the tensor with integer-tight $3$-block $W$-support on $\{(1,1,-2),(1,-2,1),(-2,1,1)\}$ with every block equal to $\Gamma_{16,16,10}$. Taking uniform weights $(1/3,1/3,1/3)$ in Lemma~\ref{lem:tight} gives
 \[
 \Rtilde_\C\bigl(T_{\mathfrak{h}_3(\OO)_\C}\bigr) \ge \Rtilde_\C\bigl(T_{\mathfrak{h}_3(\OO)_\C^0}\bigr) \ge 2^{h(1/3)}\,\phi(\Gamma_{16,16,10}) = \frac{3}{2^{2/3}}\,\phi(\Gamma_{16,16,10}) \ge 28.22985 > 27.
 \]
@@ -418,6 +418,52 @@ For the traceless cubic use \(\tfrac13\tr(X^3)=\det(X)\) on the trace-zero space
 \end{proof}
 
 
+
+\subsection{An all-power obstruction to tightness on the traceless Albert module}
+
+For a concise three-tensor \(T\), let \(L_i(T)\) be the image of the infinitesimal action on leg \(i\) in the ambient tensor space. The action of \(\operatorname{End}(V_i)\) is injective by concision. All three images contain \(\C T\). We first give a general criterion for when no new infinitesimal stabilizers are introduced by grouping tensor powers.
+
+\begin{lemma}[Stabilizers of products]\label{lem:stab-product}
+Suppose concise three-tensors \(T^{(1)},\ldots,T^{(n)}\) each satisfy \(L_i(T^{(j)})\cap L_{i'}(T^{(j)})=\C T^{(j)}\) for \(i\ne i'\). Then the infinitesimal stabilizer of their Kronecker product, modulo scalar triples with sum zero, is the direct sum of their infinitesimal stabilizers modulo scalars. The action on each leg is a sum of one-factor operators. In particular the product is tight if and only if all factors are tight.
+\end{lemma}
+\begin{proof}
+For a factor \(T^{(j)}\) with ambient space \(W_j\), choose a complement \(W_j^0\) to \(\C T^{(j)}\) and let \(A_{ij}=W_j^0\cap L_i(T^{(j)})\). Distinct \(A_{ij}\) are pairwise disjoint, and \(L_i(T^{(j)})=\C T^{(j)}\oplus A_{ij}\). The image on leg \(i\) of the product is \(\bigotimes_j L_i(T^{(j)})\), because elementary tensors of endomorphisms span all endomorphisms of the grouped leg. Decompose any relation among the three leg images by the subset of coordinates in \(W_j^0\).
+For a subset containing at least two indices \(j_1,j_2\), quotient the corresponding factors by \(A_{1j_1}\) and \(A_{2j_2}\), respectively. This kills the first two leg terms and is injective on the third by pairwise disjointness; hence the third term is zero. The first two terms then vanish as well, by taking the first quotient. The empty subset gives just the scalar triples. A singleton gives exactly the corresponding one-factor relations, after shifting each leg by appropriate scalars. The resulting direct sum is also a Lie algebra description, since operators in distinct factors commute.
+A tensor is tight if and only if its infinitesimal stabilizer contains a triple whose three operators each have simple spectrum~\cite[Sect.~2]{CGLVW20}. A sum of factor operators cannot have simple spectrum if any factor has a repeated eigenvalue, by triangularizing each over \(\C\) and inspecting the diagonal sums. Conversely, integer tight weights on the factors combine into injective weights using a sufficiently large base.
+\end{proof}
+
+\begin{theorem}[Traceless Albert: no tight power or full tight degeneration]\label{thm:albert-nontight}
+Let \(T_0\) be the trace cubic on the \(26\)-dimensional complex traceless Albert module. The three-leg infinitesimal stabilizer of \(T_0^{\boxtimes n}\) is
+\(\mathfrak f_4^{\oplus n}\oplus\C^2\), with the last summand acting as scalar triples of sum zero. No positive Kronecker power is tight in any choice of three bases. Moreover, no such power degenerates to a tight tensor of asymptotic subrank \(26^n\) in the same format. This does not determine \(\Qtilde_{\C}(T_0)\).
+\end{theorem}
+\begin{proof}
+The restriction of the Albert cubic norm is proportional to the trace cube by the rank-three Newton identity on traceless elements. It is nonzero, and its one-leg contraction is injective by the irreducibility of the \(26\)-dimensional \(F_4\)-module. For any symmetric concise trilinear form, \(L_1\cap L_2\) identifies with the centroid: endomorphisms \(D\) which can be moved between any two slots. Indeed an identity \(T(Ax,y,z)=T(x,By,z)\), together with interchange of the last two slots, gives \(T(x,By,z)=T(x,y,Bz)\), and then symmetry and concision give \(A=B\). Moving two centroid elements through separate slots proves that they commute and their product is again in the centroid. Thus the centroid is a commutative subalgebra of endomorphisms, normalized by \(F_4\). The connected group fixes its finite set of primitive idempotents; irreducibility allows only a single primitive idempotent. Its nilradical has a nonzero common annihilator (by nilpotence) which is \(F_4\)-invariant, so the nilradical is zero. Over \(\C\) the centroid is therefore \(\C I\), proving the pairwise intersection hypotheses.
+
+Subtracting a three-leg infinitesimal stabilizer identity from the identity with two arguments swapped shows that the corresponding pair of operators differ by a centroid element. After removing a scalar triple of sum zero, the three operators are the same and preserve the cubic infinitesimally. The diagonal stabilizer has Lie algebra \(\mathfrak f_4\). For example, the cubic is one of the invariants covered by Garibaldi--Guralnick's \(26\)-dimensional row of Table B~\cite{GaribaldiGuralnick15}: its connected stabilizer lies in \(\operatorname{SL}_{26}\), and there is no larger connected stabilizer there. To see the determinant condition, use an invariant Hermitian form for compact \(F_4\), so the reduced single-leg matrices of the normalized cubic are \(I/26\) by Schur's lemma. Pairing the infinitesimal diagonal action with the cubic then gives a nonzero scalar times the operator's trace, which must vanish. Alternatively, the integer coefficient matrix in \texttt{verify\_stabilizer.py} has nullity \(52\) modulo each of \(101,1009\) for the common-leg action, giving the characteristic-zero upper bound \(52\) directly. The known \(\mathfrak f_4\) action gives the matching lower bound.
+
+Apply Lemma~\ref{lem:stab-product}. A semisimple \(F_4\) infinitesimal element is conjugate into a maximal torus. Its action on the \(26\)-dimensional module has at least two equal eigenvalues: the zero-weight space has dimension two from the traceless diagonal of the Albert algebra (the \(\Spin(8)\) triality torus already has rank four). An element with nonzero nilpotent part cannot have simple spectrum either. Thus no one-factor triple has simple spectrum and no grouped power is tight.
+
+For the degeneration claim, put \(d=26^n\). The three normalized marginals of the power are \(I/d\) by taking products of the one-copy marginals, so the affine \(\operatorname{SL}_{d}^3\)-orbit is closed by Kempf--Ness~\cite{BGOWW18}. If a tight target has asymptotic subrank \(d\), Strassen's tight-support formula~\cite{Str91,CVZ23} supplies a distribution on its support with uniform marginals. The target is then \(\operatorname{SL}_d^3\)-semistable: in its tight bases two supported triples cannot differ in only one coordinate, so all marginals are diagonal under diagonal rescalings. Center each support weight by the uniform vector in each leg. The origin is in their convex hull; first take a diagonal limit keeping the minimal face containing the origin. On the span of that face, the sum of squared coefficients times exponentials of twice their weight pairings is coercive, since the origin is in the relative interior. Its minimum has gradient zero and hence uniform marginals. This presents a nonzero balanced tensor in the target's affine special-linear orbit closure.
+
+Finally, a positive-degree homogeneous special-linear invariant nonzero at the semistable target is also nonzero at the source: any general-linear transform of the source is a scalar times a special-linear transform. Along a sequence approaching the target this invariant shows that those scalars tend along a subsequence to a finite nonzero value. Closedness of the source's special-linear orbit makes the target general-linearly equivalent to the source, contradicting non-tightness. Here one can take ordinary convergent sequences since a complex algebraic orbit is constructible and its Euclidean and Zariski closures agree.
+\end{proof}
+
+The rank witness in the proof of Theorem~\ref{thm:albert} uses a tight \emph{block} support, not a tight support on scalar indices; this does not contradict Theorem~\ref{thm:albert-nontight}. Every supported block triple uses two $16$-dimensional blocks and one $10$-dimensional block. Across all three legs the total mass on the smaller blocks is always $1$, whereas uniform marginals would give $30/26$. More quantitatively, symmetrize a support distribution over the three legs, and bound its conditional entropies in the two blocks by $\log_2 16$ and $\log_2 10$. The upper support functional at equal leg weights~\cite{Str91,CVZ23} bounds the rank witness's \emph{asymptotic subrank} above by
+\[
+2^{h(1/3)+(2/3)\log_2 16+(1/3)\log_2 10}
+=3\sqrt[3]{640}<26
+\qquad (27\cdot640=17280<17576=26^3).
+\]
+This upper bound applies to the degeneration used for the rank estimate, not to $T_0$.
+
+\subsection{Finite grading versus integer tight support}
+The known fine Pauli grading by \(G=(\mathbb Z/3)^3\) gives a one-dimensional homogeneous basis for the full Albert algebra and leaves the \(26\) nonzero grades in \(T_0\)~\cite{DraperMartin07}. In this fixed basis, unlike an integer-tight basis, the support is exactly the \(650\) ordered triples of nonzero grades \(a,b,c\) with \(a+b+c=0\). To check fullness, write the first Tits model as three copies of \(M_3(\C)\) with cubic norm
+\(\det X+\det Y+\det Z-\operatorname{tr}(XYZ)\) and trace \(\operatorname{tr}X\). Grade the three copies by the last coordinate of \(G\), and each by the two Pauli exponents \(P^iQ^j\), with \(QP\) a primitive cube root times \(PQ\). If the three copy indices are distinct, their ordered trace product is nonzero precisely when the two Pauli exponents sum to zero. If the copy indices coincide and the exponents coincide, the coefficient is nonzero by invertibility. Otherwise three distinct exponents summing to zero either contain the identity, giving the nonzero trace pairing of inverse Pauli lines, or are all traceless. In the latter case the trace-cube expression for the traceless matrix determinant gives a nonzero sum of two cube-root phases. The trace-zero condition removes only the identity in the first copy. This is also checked exhaustively in two exact finite fields.
+
+Consequently any diagonal restriction of \(T_0^{\boxtimes n}\) using only coordinate deletion, reindexing, and rescaling in this Pauli basis gives a tri-colored sum-free set in \((\mathbb Z/3)^{3n}\). In particular its size is at most \(3(343/16)^n\). For the explicit rational bound, use the indicator of the equation \(a+b+c=0\) over \(\mathbb F_3\), represented by a product of \(3n\) factors \(1-(a_j+b_j+c_j)^2\). Each monomial has total degree at most \(6n\), so a party has degree at most \(2n\). Group by its monomial to bound slice rank by three times the number of degree-at-most-\(2n\) monomials with each exponent at most two; use \(x=1/2\) in the generating function \((1+x+x^2)^{3n}x^{-2n}\). On a tri-colored sum-free set the indicator is diagonal, so its slice rank is the size of the set. This is the standard tri-colored polynomial method~\cite{KSS18} applied to the full support of the cubic, not a bound on arbitrary complex restrictions. In particular \(343/16<25\): even these \(26\) distinct Pauli grades do not improve the \(25\)-dimensional torus lower bound by coordinate deletion in that basis.
+
+
+
 \section{Bosonic Quantum States, Asymptotic Waring Rank, and SLOCC Irreversibility}
 
 \begin{corollary}[Asymptotic Waring rank and bosonic SLOCC irreversibility]\label{cor:quantum}
@@ -434,12 +480,18 @@ For $|\Psi_{M_n(\C)^+}\rangle$, $|\Psi_{\Sym_n(\C)}\rangle$, and $|\Psi_{\Herm_n
 \end{corollary}
 
 \section{Independent Verification}
-The exceptional uniform-marginal decompositions and the full classical dimensions are also checked by \texttt{verify\_triality.py}.
-The five-grade improvements and torus support certificates are checked separately by \texttt{verify\_five\_grade.py}, including exact integer-root comparisons and exact matrix identities for both isotropic forms.
+The script \texttt{verify\_triality.py} checks the exceptional marginals and full classical dimensions.
+The independent-leg, common-leg, and centroid rank calculations in Theorem~\ref{thm:albert-nontight}, and all Pauli support coefficients, have separate exact checks in \texttt{verify\_stabilizer.py}.
+The script \texttt{verify\_five\_grade.py} checks the five-grade results and torus supports, including integer-root comparisons and matrix identities.
 
 The script \texttt{verify\_strengthened.py} bounds logarithms by rational intervals and checks the four nested witnesses and dimensional comparisons exactly. The original octonion and Clifford numerical diagnostics are retained in \texttt{verify\_round17.py}; their previous numerical bounds are superseded. No Lean formalization is claimed.
 
 \begin{thebibliography}{99}
+\bibitem{CGLVW20} A.~Conner, F.~Gesmundo, J.~M. Landsberg, E.~Ventura, and Y.~Wang, \emph{Towards a geometric approach to Strassen's asymptotic rank conjecture}, Collect. Math. \textbf{72} (2021), 63--86, \url{https://arxiv.org/abs/1811.05511}.
+\bibitem{GaribaldiGuralnick15} S.~Garibaldi and R.~M. Guralnick, \emph{Simple groups stabilizing polynomials}, Forum Math. Pi \textbf{3} (2015), e3, \url{https://arxiv.org/abs/1309.6611}.
+\bibitem{BGOWW18} P.~B\"urgisser, A.~Garg, R.~Oliveira, M.~Walter, and A.~Wigderson, \emph{Alternating minimization, scaling algorithms, and the null-cone problem from invariant theory}, ITCS 2018, \url{https://doi.org/10.4230/LIPIcs.ITCS.2018.24}.
+\bibitem{DraperMartin07} C.~Draper Fontanals and C.~Mart\'in Gonz\'alez, \emph{Gradings on the Albert algebra and on \(\mathfrak f_4\)}, Rev. Mat. Iberoam. \textbf{25} (2009), 841--908, \url{https://arxiv.org/abs/math/0703840}.
+\bibitem{KSS18} R.~Kleinberg, W.~Sawin, and D.~E. Speyer, \emph{The growth rate of tri-colored sum-free sets}, Discrete Anal. (2018), Paper 12, \url{https://arxiv.org/abs/1607.00047}.
 \bibitem{AL24} J.~Alman and B.~Li, \emph{Asymptotic rank speedup theorems, revisited}, Computational Complexity Conference (CCC 2026).
 \bibitem{Baez02} J.~C. Baez, \emph{The octonions}, Bull. Amer. Math. Soc. \textbf{39} (2002), 145--205, especially the Spin(8) triality construction.
 \bibitem{Borsten10} L.~Borsten, D.~Dahanayake, M.~J.~Duff, W.~Rubens, and H.~Ebrahim, \emph{Freudenthal triple classification of three-qubit entanglement}, Phys.\ Rev.\ A \textbf{80} (2009), 032326.

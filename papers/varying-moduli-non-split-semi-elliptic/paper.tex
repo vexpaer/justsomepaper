@@ -1619,6 +1619,165 @@ exponent spaces for the chosen levels. The toric--elliptic
 separation identifies this with their exact multiplicative rank.
 \end{proof}
 
+\subsection{All finite-slope branches of a non-CM isogeny tree}
+\label{sec:branching-isogenies}
+
+The horizontal-tower argument can be replaced by a full Galois
+permutation argument. It gives exponentially many quotient lattices
+at one depth, without requiring supersingular reduction.
+
+\begin{theorem}\label{thm:branching-isogenies}
+Fix a non-CM elliptic curve \(E/\overline{\mathbb Q}\) and choose the lattice
+\(L=\Omega(\mathbb Z+\tau\mathbb Z)\), \(\Im\tau>0\),
+of an algebraic Weierstrass model for \(E\).
+For every sufficiently large prime \(p\) and every \(a\ge1\),
+consider the \(p^a\) lattices
+\[
+ L_{p^a,j}=L+\mathbb Z\frac{\Omega(\tau+j)}{p^a},
+ \qquad 0\le j<p^a.
+\]
+The \(3p^a\) raw sigma values at their nonzero half periods have
+multiplicative rank at least \(3p^a-6\) modulo algebraic numbers.
+The loss of at most six is simultaneous for finite collections at
+one depth per prime, with \(3p^a\) replaced by the total number of
+values. One can also make a single selection containing exactly
+\(p^a\) quotients through depth \(a\), for all \(a\) at each such
+prime: take all finite-slope children at the first depth and all but
+one child of each finite-slope parent at each subsequent depth.
+Across these branching selections at all sufficiently large primes,
+one set of at most six quotient lattices can be omitted so that the
+remaining sigma triples are multiplicatively independent on every
+finite subset. These are statements about algebraic monomial
+relations, not transcendence degree.
+\end{theorem}
+
+\begin{proof}
+For a cyclic subgroup \(C\) of order \(p^a\) put
+\(K_C=\sum_{0\ne P\in C}\wp_L(P)\). The Weierstrass model has
+algebraic invariants, so the sums are algebraic and equivariant
+under the action on the subgroups. Write \(S_a=\mathbb P^1(\mathbb
+Z/p^a\mathbb Z)\) for the set of primitive lines describing them;
+set \(S_0\) to a singleton and \(K_0=0\).
+The full multiplication formula is
+\(\sum_{pQ=P}\wp_L(Q)=p^2\wp_L(P)\) for \(P\ne0\).
+Indeed the corresponding functions of a translating point agree
+up to a constant by poles and periodicity. Their zeta primitives
+have the same increments on a period, so the constant vanishes.
+Comparing at zero also gives \(\sum_{0\ne Q\in E[p]}\wp_L(Q)=0\).
+For \(a\ge2\) let \(\overline C\) be the parent of \(C\); a
+parent \(D\in S_{a-1}\) has \(p\) cyclic lifts, with their new
+primitive points partitioning the preimages of the primitive
+points of \(D\). Hence
+\begin{equation}\label{eq:branching-trace}
+ \sum_{\overline C=D}K_C=p(p+1)K_D-p^2K_{\overline D}.
+\end{equation}
+The sum at depth one vanishes, and the trace identity shows the
+same at every depth.
+
+Let \(A_0=\Omega\eta_\Omega\) and put
+\(F=K(\tau,A_0/\Omega^2,2\pi i/\Omega^2)\), enlarging the number
+field \(K\) to include the algebraic constants of this finitely
+generated field and the coefficients of the elliptic model.
+Thus \(F/K\) is regular. Serre's open-image theorem
+\cite{SerreOpenImage1972} says that the adelic image over \(K\)
+contains the product of the full local groups
+\(\operatorname{GL}_2(\mathbb Z_p)\) outside a finite set, acting
+as the identity at the other components of that product. In
+particular the actions at the primes used below can be varied
+independently. Linear disjointness extends these automorphisms to
+\(F\overline{\mathbb Q}\) fixing \(F\).
+
+Over \(F\), write \(V_a=F^{S_a}\) with its permutation action, and
+\(W_i\) for the kernel of summing over the parent fibers at depth
+\(i\). Pullbacks give \(V_a=\mathbf1\oplus W_1\oplus\cdots\oplus W_a\).
+These \(a+1\) nonzero summands are absolutely irreducible and
+pairwise nonisomorphic: pairs of lines have exactly \(a+1\) orbits
+classified by the truncated valuation of their determinant.
+To see transitivity in each class, put the first line at
+\([1:0]\). Its stabilizer moves a second line of determinant unit
+to \([0:1]\); for determinant valuation \(0<d<a\) it scales the
+second coordinate of the line \([1:y]\) to \(p^d\); the remaining
+case is equality. Endomorphisms of a permutation module are
+constant on pair orbits. After extending scalars to an algebraic
+closure their dimension is therefore \(a+1\), and semisimplicity
+in characteristic zero forces precisely the displayed
+multiplicity-free decomposition.
+
+The map \(V_a\to F\overline{\mathbb Q}\), \(c\mapsto\sum_C c_C K_C\),
+is nonzero on \(W_a\). At \(a=1\), the average is zero and its
+horizontal value is nonzero for large \(p\).
+At higher depth take the horizontal chain
+\(H_i=\langle\Omega/p^i\rangle\). Uniformly for all \(q=p^i\),
+\begin{equation}\label{eq:branching-horizontal}
+ K_{H_i}=\frac{\pi^2}{3\Omega^2}q^2+O_L(q).
+\end{equation}
+On the real parameter interval \(0<x<1\), subtract
+\(\pi^2\Omega^{-2}\csc^2(\pi x)\) from \(\wp_L(x\Omega)\); the
+difference is bounded because the poles at the endpoints cancel.
+Now sum, using \(\sum_{j=1}^{q-1}\csc^2(\pi j/q)=(q^2-1)/3\).
+The horizontal value at depth \(a\) differs from its fiber
+average \((p+1)K_{H_{a-1}}-pK_{H_{a-2}}\) for all sufficiently
+large \(p\), uniformly in \(a\ge2\): their difference has leading
+coefficient \(1-(p+1)/p^2+1/p^3\) times
+\(\pi^2p^{2a}/(3\Omega^2)\), and error \(O_L(p^a)\).
+Thus the highest summand has nonzero image.
+
+At a fixed final depth \(a\), the map is in fact nonzero on
+every pulled-back \(W_i\), \(1\le i\le a\). Iterating
+\eqref{eq:branching-trace}, its restriction at distance \(d=a-i\)
+is a nonzero multiple of its depth-\(i\) map. The multipliers are
+\(T_0=1\), \(T_1=p(p+1)\), and
+\(T_d=p(p+1)T_{d-1}-p^3T_{d-2}\); the extra \(p\) counts the
+fibers in the grandparent term. At \(d=1\) that term vanishes
+because the coefficient vector sums to zero over each parent.
+Thus \(T_d=(p^{2(d+1)}-p^{d+1})/(p^2-p)>0\).
+It follows that the sole \(F\)-linear relation on all \(K_C\) at
+depth \(a\) is the all-ones vector. Removing the non-finite-slope
+lines in particular leaves an independent collection.
+In the alternative selection through depths, use the highest
+active level first. A coefficient vector there has a zero in
+each parent fiber, and a nonzero such vector must have nonzero
+\(W_a\) projection; the lower levels have no \(W_a\) part.
+The Galois automorphism projection therefore eliminates this
+top level. Iterate. The independent prime actions justify all
+of these arguments also in the presence of coefficients at
+other primes and an \(F\)-constant term.
+
+The quotient invariants are algebraic by the isogeny formulas.
+For a finite-slope quotient write \(q=p^a\),
+\(\tau_j=(\tau+j)/q\) and \(A_C=\Omega\eta_{\Omega,L_{q,j}}\).
+The isogeny zeta formula gives \(A_C=qA_0+\Omega^2 K_C\),
+since \(\Omega\) remains a period. The three half-period
+exponents, up to rational change of basis as above, are
+\(A_C,\ 2\tau_j A_C-2\pi i,\ \tau_j^2 A_C-2\pi i\tau_j\).
+In a rational relation including \(2\pi i\), divide by
+\(\Omega^2\); the coefficient of \(K_C\) is a rational
+polynomial in \(\tau_j\) of degree at most two. Independence
+of the selected sums modulo \(F\) and Schneider's theorem
+force all three coefficients at each quotient to vanish.
+Therefore the half-period exponent expressions are themselves
+rationally independent.
+
+Finally every half-period exponent expression belongs to the
+algebraic span of just six quantities
+\[
+ \Omega^2,\ \tau\Omega^2,\ \tau^2\Omega^2,\quad
+ A_0,\ 2\tau A_0-2\pi i,\ \tau^2 A_0-2\pi i\tau.
+\]
+Here the \(K_C\) are algebraic, and expanding
+\(\tau_j=(\tau+j)/q\) gives the claim. Each algebraic monomial
+relation supplies a rational linear combination of exponents
+that is a logarithm of an algebraic number. Seven independent
+relations would give seven rationally independent logarithms in
+this six-dimensional algebraic span, contradicting Baker's
+theorem. Thus the relation space has dimension at most six.
+For the single through-depths selection delete one quotient
+with nonzero coefficient in a surviving relation and repeat,
+at most six times. The resulting selection has no nonzero
+finite-support relation. No field-relative polynomial
+independence follows from this argument.
+\end{proof}
+
 \section{Varying-Moduli Legendre Family and Exact Serre Maurer--Cartan Cancellation}
 
 \subsection{The Legendre Family and Its Gauss--Manin Connection}
@@ -2020,6 +2179,10 @@ C.~Bertolin, \emph{Third kind elliptic integrals and $1$-motives}, J.~Pure Appl.
 N. D. Elkies, \emph{Supersingular primes for elliptic curves over real
 number fields}, Compositio Mathematica \textbf{72} (1989), 165--172.
 \url{https://www.numdam.org/item/CM_1989__72_2_165_0/}.
+
+\bibitem{SerreOpenImage1972}
+J.-P. Serre, \emph{Propri\'et\'es galoisiennes des points d'ordre fini des courbes elliptiques},
+Invent. Math. \textbf{15} (1972), 259--331.
 
 \bibitem{Schneider1937}
 T. Schneider, \emph{Arithmetische Untersuchungen elliptischer Integrale},

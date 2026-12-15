@@ -40,3 +40,7 @@ Classical inputs are the same local formal-group, good reduction, and Baker/Wüs
 ## Joint unbounded sigma and Serre towers (checked 2026-12-15)
 
 The multiplication trace uses the same classical completed zeta distribution previously cited; the added claim is a single finite deletion budget uniform over growing Serre parameter orders and an explicit disjoint-prime Serre level family. No priority is asserted for the distribution identity, formal-group machinery or logarithm theorems. `verify_unbounded_joint_towers.py` replays the trace and horizontal defect analytically, not Galois theory or the Schanuel conjecture.
+
+## Branching non-CM cyclic quotients
+
+[Serre's adelic open-image theorem](https://wstein.org/sage_summer/bsd_comp/Serre-properties_galoisiennes_des_points_dordre_fini_des_courbes_elliptiques.pdf), the classical isogeny distribution relations, Schneider and Baker are inputs. The additional argument uses the complete permutation filtration by parent depth to separate a full finite-slope set of kernel sums, and then keeps the logarithm coefficient space at dimension six. This improves the preceding single-horizontal-quotient-per-level bound; it does not claim the underlying Galois theorem, elliptic identities, unrestricted Schanuel statement, or globally exhaustive novelty.

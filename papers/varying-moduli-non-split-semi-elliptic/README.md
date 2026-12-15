@@ -18,10 +18,14 @@ Adjoining raw torsion sigma values to a torsion Serre collection of multiplicati
 
 For m chosen levels of one good inert-prime cyclic isogeny tower, the three raw half-period sigma values on each level together have multiplicative rank 2m or 2m+1 modulo algebraic numbers. After discarding at most one level the upper rank is exact on every remaining finite set of levels. The increase is unconditional and does not rely on Serre factors; it does not assert polynomial independence.
 
+## Many non-CM quotients at one isogeny depth
+
+For every sufficiently large prime p and every a≥1 on a fixed non-CM algebraic curve, the three raw half-period sigma values on each of p^a finite-slope cyclic quotient lattices have joint multiplicative rank at least **3p^a−6** modulo algebraic numbers. A compatible selection through all depths has p^a quotients through depth a. Across these branching selections, one deletion set of at most six quotients gives full multiplicative independence on every remaining finite subset. This specialization uses Serre's open-image theorem and does not solve the general Schanuel bound or prove algebraic independence. See the [exact verifier](verify_branching_sigma.py).
+
 ## Dependency Boundary
 
 - **Framework proposed in the draft:** OpenAI's fixed-point period orbit theorem applies at number-field points; the draft's extension to arbitrary transcendental fibers is not established. The corrected torsion-extension rank bound uses the classical Schanuel inequality explicitly.
-- **NOT assumed:** Neither OpenAI's `Mumford–Tate` preprint nor Serre's open-image theorem over number fields.
+- **Dependencies:** The branching-isogeny specialization uses Serre's open-image theorem over number fields. The varying-moduli argument does not assume it or OpenAI's `Mumford–Tate` preprint.
 
 ## Five Proposed Varying-Moduli Non-Split Mechanisms
 

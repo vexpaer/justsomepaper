@@ -217,3 +217,7 @@ Take finitely many base curves and assign disjoint good supersingular rational p
 ## Uniform deletion with growing Serre orders
 
 The common coefficient field includes only finitely many fixed point logarithms, not the torsion-dependent factors. Each algebraic completed zeta coefficient is fixed by inertia at a sigma prime because its torsion order is prime to that prime. Additional disjoint supersingular Serre primes yield independent levels by the full multiplication-kernel zeta trace and a strict highest-depth horizontal defect. All rank claims remain modulo algebraic numbers.
+
+## Non-CM branching quotient families
+
+At every sufficiently large prime and depth a, the p^a cyclic quotients with finite slope have rank at least 3p^a−6 for their 3p^a raw half-period sigma values. The bound is simultaneous across primes. Compatible branching selections also have one universal deletion set of at most six quotients, after which the remaining values are multiplicatively independent. This uses open image and a multiplicity-free permutation filtration of the cyclic subgroups; it is unconditional multiplicative rank modulo algebraic numbers, not algebraic independence and not the manuscript's proposed general field bound. Ordinary and supersingular primes are both permitted, subject to the stated finite exceptional set.

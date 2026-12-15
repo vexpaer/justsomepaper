@@ -19,3 +19,7 @@
 ## Fixed-curve torsion Serre factors (checked 2026-12-15)
 
 The numerical theorem concerns raw Serre values at a fixed algebraic elliptic point, along a growing scalar orbit of torsion extension parameters. [Bertolin](https://arxiv.org/html/1905.07247) treats torsion extensions in the split motivic formulation, where the toric coordinate is retained. [Sprang](https://doi.org/10.1017/fms.2019.29) gives a general Poincaré-bundle distribution theorem. The present argument uses the completed zeta distribution, [Bogomolov's homotheties](https://www.mathnet.ru/eng/im1843), and [Wüstholz's analytic subgroup theorem](https://annals.math.princeton.edu/1989/129-3/p03) to establish exact multiplicative rank on the specific scalar orbit. It does not assert priority for distribution, torsion splitting or the full Schanuel/period conjecture. The separate algebraic-independence consequence uses the complex Schanuel inequality explicitly.
+
+## Joint CM torsion multiplicative rank (checked 2026-12-15)
+
+This result combines the classical inputs of [Nesterenko, Corollary 4](https://doi.org/10.1070/SM1996v187n09ABEH000158), [Baker](https://doi.org/10.1112/S0025579300003971), and [Wüstholz](https://annals.math.princeton.edu/1989/129-3/p03) with the [CM zero classification of Sebbar–Besrour](https://arxiv.org/abs/2611.14502). No priority is claimed for those inputs or for the general Schanuel conjecture. The theorem's bounded monomial-relation space is distinct from pointwise polynomial independence.

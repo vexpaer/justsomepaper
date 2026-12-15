@@ -55,7 +55,7 @@
 \maketitle
 
 \begin{abstract}
-This draft studies the varying-moduli non-split semi-elliptic problem and the Weierstrass $\sigma$-conjecture using the proposed arithmetic-monodromy framework. The general displayed field bound is false as printed: it counts split toric logarithms without including them in the field. The accompanying audit gives an explicit half-period counterexample and an exact comparison of the Serre and raw sigma fields after adjoining the missing exponential factors. Separate functional theorems give the exact transcendence degree of raw sigma values at torsion sections and their joint rank with normalized Serre factors, by comparing growth at cusps or along parabolic orbits. The cusp method also gives non-torsion results on fixed real Betti sections and an exact joint local rank formula for moving raw sigma and Serre factors, including arbitrarily large joint rank on algebraic Legendre multisections. A separate numerical CM benchmark recovers the modular nome from three half-period sigma values and gives exact relative rank one for the square and hexagonal cases. For a fixed numerical elliptic curve the Serre values of increasing torsion order have unbounded multiplicative rank modulo algebraic numbers. The general arithmetic bounds remain unproved; no Lean formalization is claimed.
+This draft studies the varying-moduli non-split semi-elliptic problem and the Weierstrass $\sigma$-conjecture using the proposed arithmetic-monodromy framework. The general displayed field bound is false as printed: it counts split toric logarithms without including them in the field. The accompanying audit gives an explicit half-period counterexample and an exact comparison of the Serre and raw sigma fields after adjoining the missing exponential factors. Separate functional theorems give the exact transcendence degree of raw sigma values at torsion sections and their joint rank with normalized Serre factors, by comparing growth at cusps or along parabolic orbits. The cusp method also gives non-torsion results on fixed real Betti sections and an exact joint local rank formula for moving raw sigma and Serre factors, including arbitrarily large joint rank on algebraic Legendre multisections. A separate numerical CM benchmark recovers the modular nome from three half-period sigma values and gives exact relative rank one for the square and hexagonal cases. For a fixed numerical elliptic curve the Serre values of increasing torsion order have unbounded multiplicative rank modulo algebraic numbers. At fixed CM moduli adjoining raw torsion sigma values to a torsion Serre collection adds one multiplicative rank in the square and hexagonal cases, and two or three otherwise. The general arithmetic bounds remain unproved; no Lean formalization is claimed.
 \end{abstract}
 
 \section{Introduction and Main Results}
@@ -108,7 +108,7 @@ and including all pairwise $\sigma(p_i + p_j)$ for $1 \le i \le j \le n$,
 \begin{equation}\label{eq:sigma-pair}
   \trdeg_{\Qbar}\,\Qbar\bigl(g_2, g_3, \omega_1, \omega_2, \eta_1, \eta_2, \{p_i, \wp(p_i), \zeta(p_i), \sigma(p_i)\}_{i=1}^n, \{\sigma(p_i + p_j)\}_{1 \le i < j \le n}\bigr) \;\ge\; 4 + 2n + \binom{n+1}{2}.
 \end{equation}
-Combined with our companion theorem for $j(E) \in \Qbar$~\cite{NonSplitAlg2026} (which gives $\ge 2 + 3n$ in the CM case and $\ge 4 + 3n$ in the non-CM algebraic-$j$ case), Bertolin's Weierstrass $\sigma$-Conjecture~\cite[Thm.~7.4]{Bertolin2026a} holds for \emph{every} complex elliptic curve $E/\C$.
+If these bounds and the requisite algebraic-modulus cases were proved, they would address the proposed all-moduli conclusion. This draft does not establish Bertolin's Weierstrass \(\sigma\)-Conjecture~\cite[Thm.~7.4]{Bertolin2026a}.
 \end{remark}
 
 \begin{remark}[Unproved proposed Grothendieck--Andr\'e consequence]\label{cor:ga}
@@ -782,8 +782,9 @@ up to a nonzero algebraic factor, a nonzero rational power of
 and its disappearance on adjoining the nome.
 \end{proof}
 
-This numerical argument does not determine the residual exponentials
-on a general CM lattice and does not treat non-torsion numerical values.
+For a multiplicative refinement on general CM lattices, see
+Section~\ref{sec:cm-joint-multiplicative}. This does not treat
+non-torsion numerical values.
 In particular it cannot be inferred from the larger functional ranks
 on varying curves.
 
@@ -975,6 +976,126 @@ depend on this December~2026 preprint. Neither statement covers
 the draft's general non-torsion \(Q_q\) or repairs the false
 non-split field formulation.
 \end{remark}
+
+
+
+\subsection{Joint numerical multiplicative rank at CM moduli}
+\label{sec:cm-joint-multiplicative}
+
+Use \(C=\eta_1\Omega-\pi/h\), where \(r=\operatorname{Re}\tau\)
+and \(h=\operatorname{Im}\tau\). Multiplicative rank means
+dimension in \(\mathbb C^\times/\Qbar^\times\), a rational vector
+space under multiplication and extraction of roots.
+
+\begin{theorem}\label{thm:cm-joint-multiplicative}
+Let \(E/\Qbar\) have complex multiplication. Choose finitely many
+Serre factors \(F_q(p)\) with both arguments nonzero torsion lifts,
+away from their zero and pole divisors. Let \(D\) be the rational
+dimension of the span of their exponents \(pB(Q_q)\) from
+\eqref{eq:numerical-serre-torsion-factor}. Adjoining the three raw
+half-period sigma values, or all raw nonzero torsion values, gives
+joint rank \(D+1\) in the square and hexagonal cases, and \(D+2\)
+or \(D+3\) on every other CM curve. In the latter case there is at
+most one rational direction of multiplicative relations among the
+three raw generators and a Serre basis. For the two standard half
+periods and the scalar orbit of Corollary~\ref{cor:numerical-serre-grid},
+one has \(D=2\ell^{a-b}\) for almost all odd primes and sufficiently
+large \(a\). This theorem does not assert polynomial independence.
+\end{theorem}
+
+\begin{proof}
+The real-linear extension of the quasiperiod map is
+\(\eta(z)=(C/\Omega^2)z+\pi\bar z/(h|\Omega|^2)\).
+Choose a nonreal CM endomorphism \(\alpha\). If \(T\) represents its
+kernel and \(K=\sum_{t\in T\setminus\{0\}}\wp(t)\), then
+\[
+ \sum_{t\in T}\wp(z+t)=\alpha^2\wp(\alpha z)+K .
+\]
+The poles and principal parts match, both sides are elliptic, and
+their constant Laurent terms at zero agree. Integrating and comparing
+translation by a lattice period gives
+\(|\alpha|^2\eta(z)=\alpha\eta(\alpha z)-Kz\) on the lattice.
+The antiholomorphic terms cancel, yielding
+\[
+ (\alpha^2-|\alpha|^2)C/\Omega^2=K\in\Qbar .
+\]
+Here the coefficient is nonzero and the kernel points are algebraic
+torsion. Since \(\eta_1\Omega=(\pi^2/3)E_2(\tau)\), vanishing of \(C\)
+is precisely vanishing of the completed weight-two Eisenstein series.
+On CM curves this occurs exactly at the square and hexagonal
+moduli~\cite[Section~8.1]{SebbarBesrour2026}. If \(C\ne0\),
+Nesterenko~\cite[Corollary~4]{Nesterenko1996} gives algebraic
+independence of \(\Omega,\eta_1\), hence of \(\Omega,\pi\) using
+\(\eta_1\Omega=C+\pi/h\) and \(C/\Omega^2\in\Qbar^\times\).
+In particular \(C,\Omega,\pi\) are linearly independent over \(\Qbar\).
+
+The torsion exponent of Proposition~\ref{prop:numerical-cm-sigma}
+rewrites as
+\[
+ (a+b\tau)^2 C/2+|a+b\tau|^2\pi/(2h).
+\]
+Its coefficients in \((C/2,\tau C/2,\pi/(2h))\) are rational.
+When \(C\ne0\), four times the coefficient matrix of the three
+half periods is
+\[
+ \begin{pmatrix}
+  1&0&1\\-|\tau|^2&2r&|\tau|^2\\
+  1-|\tau|^2&2+2r&1+2r+|\tau|^2
+ \end{pmatrix},
+ \qquad\det=-4h^2 .
+\]
+As \(h^2,r\in\Q\), the last exponential character can equivalently
+be represented by \(Q=e^{2\pi i\tau}\) modulo algebraic factors.
+If \(C=0\), only this last nonzero character is needed. This proves
+that the half periods generate all the raw torsion characters in
+the rational multiplicative group.
+
+Write \(\mathcal L=\{z:\exp z\in\Qbar^\times\}\).
+The algebraic span of \(\mathcal L\) meets \(\Qbar\Omega\) only
+at zero. Otherwise the logarithm form of W\"ustholz's theorem
+\cite[Theorem~6.2]{HuberWustholz2022}, applied in
+\(\mathbb G_m^j\times E\) to the linear relation with a nonzero
+coefficient on the elliptic axis, gives a connected subgroup
+projecting onto \(E\) whose Lie algebra lies in that hyperplane.
+Any such subgroup contains \(\{1\}\times E\): quotient the ambient
+torus by the connected kernel of the projection; the resulting
+subgroup has finite kernel over \(E\), is proper, and has trivial
+toric projection. Its lift contains the pure elliptic axis, the
+required contradiction.
+
+The Serre exponents lie in \(\Qbar\Omega\). The span of a rational
+Serre basis and \(2\pi i\tau\) meets \(\mathcal L\) only at zero:
+the elliptic coefficient must vanish by separation, and for
+\(w\in\Q\setminus\{0\}\), \(e^{w\,2\pi i\tau}\) is transcendental by
+Gelfond--Schneider, applied to the branch \(\log(-1)=\pi i\).
+This proves the case \(C=0\).
+
+For \(C\ne0\), a relation logarithm has the form
+\(z_j=\lambda_j C+w_j\,2\pi i\tau+\beta_j\Omega\in\mathcal L\)
+with \(\lambda_j=(u_j+\tau v_j)/2\), \(u_j,v_j,w_j\in\Q\) and
+\(\beta_j\in\Qbar\). If \(\lambda_j=0\) there is no nonzero
+relation, by the preceding argument. If two directions were
+rationally independent, then \(2\pi i,z_1,z_2\) would be
+rationally independent: compare their three coefficients in
+\(C,\Omega,\pi\), using that rational \(w\) with \(w\tau\in\Q\)
+must be zero, and use the chosen Serre basis. But
+\(\lambda_2 z_1-\lambda_1 z_2\) has no \(C\) term, and separation
+forces its \(\Omega\) term to vanish as well. This is an algebraic
+linear dependence among the three logarithms, contradicting
+Baker's theorem~\cite{Baker1966}.
+\end{proof}
+
+Consequently, modulo the rational line generated by the nome,
+the respective joint ranks are \(D\) and \(D+1\) or \(D+2\).
+This is a quotient of the multiplicative group, not a claim over
+the coefficient field \(\Qbar(Q)\). If a mixed relation exists on
+a given CM curve, any other relation in an enlarged torsion Serre
+collection lies on the same rational line. In particular, two
+collections whose rational Serre exponent spaces intersect
+trivially cannot both have a mixed relation with nonzero Serre
+component: their two relations would be independent in the
+combined collection. The theorem does not decide whether an
+exceptional relation exists.
 
 
 \section{Varying-Moduli Legendre Family and Exact Serre Maurer--Cartan Cancellation}
@@ -1319,7 +1440,7 @@ pure elliptic and a toric transcendence contribution is not justified,
 and the monodromy input used in the induction is not established at a
 general transcendental modulus. It does not prove the displayed
 bound or either proposed consequence.
-\begin{proof}[Proof of Theorem~\ref{thm:main}, Corollary~\ref{cor:sigma}, and Corollary~\ref{cor:ga}]
+\begin{proof}[Archived argument for \eqref{eq:main-bound} and the proposed consequences (not a proof)]
 We induct on $m + N$:
 \begin{itemize}
   \item \textbf{Base case $N = 0$:} All extension pairings vanish, so the statement is precisely the varying-moduli split elliptic Schanuel theorem~\cite{VaryingSplit2026}, giving $\trdeg_{\Qbar} \ge 4 + 2m$.
@@ -1373,6 +1494,15 @@ C.~Bertolin, \emph{P\'eriodes de $1$-motifs et transcendance}, J.~Number Theory 
 
 \bibitem{Bertolin2020}
 C.~Bertolin, \emph{Third kind elliptic integrals and $1$-motives}, J.~Pure Appl. Algebra \textbf{224} (2020), 106396.
+
+\bibitem{Baker1966}
+A. Baker, \emph{Linear forms in the logarithms of algebraic numbers},
+Mathematika 13 (1966), 204--216.
+\url{https://doi.org/10.1112/S0025579300003971}.
+
+\bibitem{SebbarBesrour2026}
+A. Sebbar and K. Besrour, \emph{Zeros of Katz's \(p\)-adic Eisenstein series \(E_2\)},
+\url{https://arxiv.org/abs/2611.14502}.
 
 \bibitem{Nesterenko1996}
 Yu. V. Nesterenko, \emph{Modular functions and transcendence questions},

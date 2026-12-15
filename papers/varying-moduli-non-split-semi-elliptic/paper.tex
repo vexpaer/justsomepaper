@@ -55,7 +55,7 @@
 \maketitle
 
 \begin{abstract}
-This draft studies the varying-moduli non-split semi-elliptic problem and the Weierstrass $\sigma$-conjecture using the proposed arithmetic-monodromy framework. The general displayed field bound is false as printed: it counts split toric logarithms without including them in the field. The accompanying audit gives an explicit half-period counterexample and an exact comparison of the Serre and raw sigma fields after adjoining the missing exponential factors. Separate functional theorems give the exact transcendence degree of raw sigma values at torsion sections and their joint rank with normalized Serre factors, by comparing growth at cusps or along parabolic orbits. The cusp method also gives non-torsion results on fixed real Betti sections and an exact joint local rank formula for moving raw sigma and Serre factors, including arbitrarily large joint rank on algebraic Legendre multisections. A separate numerical CM benchmark recovers the modular nome from three half-period sigma values and gives exact relative rank one for the square and hexagonal cases. For a fixed numerical elliptic curve the Serre values of increasing torsion order have unbounded multiplicative rank modulo algebraic numbers. At fixed CM moduli adjoining raw torsion sigma values to a torsion Serre collection adds one multiplicative rank in the square and hexagonal cases, and two or three otherwise. Along a single inert-prime CM isogeny tower the raw torsion sigma values themselves have unbounded multiplicative rank. Without CM, a good supersingular tower instead gives joint multiplicative rank at least three per quotient level minus a uniform loss of six, with the fixed Serre rank added. A simultaneous version across finitely many CM and non-CM curves gives the sum of these per-level contributions up to a bounded global loss, without assuming independence of the base periods. The general arithmetic bounds remain unproved; no Lean formalization is claimed.
+This draft studies the varying-moduli non-split semi-elliptic problem and the Weierstrass $\sigma$-conjecture using the proposed arithmetic-monodromy framework. The general displayed field bound is false as printed: it counts split toric logarithms without including them in the field. The accompanying audit gives an explicit half-period counterexample and an exact comparison of the Serre and raw sigma fields after adjoining the missing exponential factors. Separate functional theorems give the exact transcendence degree of raw sigma values at torsion sections and their joint rank with normalized Serre factors, by comparing growth at cusps or along parabolic orbits. The cusp method also gives non-torsion results on fixed real Betti sections and an exact joint local rank formula for moving raw sigma and Serre factors, including arbitrarily large joint rank on algebraic Legendre multisections. A separate numerical CM benchmark recovers the modular nome from three half-period sigma values and gives exact relative rank one for the square and hexagonal cases. For a fixed numerical elliptic curve the Serre values of increasing torsion order have unbounded multiplicative rank modulo algebraic numbers. At fixed CM moduli adjoining raw torsion sigma values to a torsion Serre collection adds one multiplicative rank in the square and hexagonal cases, and two or three otherwise. Along a single inert-prime CM isogeny tower the raw torsion sigma values themselves have unbounded multiplicative rank. Without CM, a good supersingular tower instead gives joint multiplicative rank at least three per quotient level minus a uniform loss of six, with the fixed Serre rank added. A simultaneous version across finitely many CM and non-CM curves gives the sum of these per-level contributions up to a bounded global loss, without assuming independence of the base periods. The same finite deletion set works for unbounded coprime Serre families, whose ranks can grow independently on additional supersingular towers. The general arithmetic bounds remain unproved; no Lean formalization is claimed.
 \end{abstract}
 
 \section{Introduction and Main Results}
@@ -1502,6 +1502,121 @@ unused nomes then gives the stated upper rank on every finite
 selection. This is a multiplicative statement and does not
 assert independence of the period fields or polynomial independence
 of the numerical sigma values.
+\end{proof}
+
+
+\subsection{One deletion set for unbounded Serre and sigma towers}
+\label{sec:joint-unbounded-serre-sigma}
+
+\begin{theorem}\label{thm:joint-unbounded-serre-sigma}
+Keep the finitely many base curves and the disjoint sigma prime sets of
+Theorem~\ref{thm:joint-isogeny-towers}. On each curve fix finitely many
+elliptic logarithms \(p_{i,j}\) of algebraic points, none a lattice
+point. Allow \emph{all} torsion Serre parameters \(Q\) of order prime
+to every assigned sigma prime, with \(Q\ne0,p_{i,j}\bmod L_i\).
+There is one exceptional set of at most \(6r+s\) sigma quotient
+levels, independent of the Serre parameters and their orders, such
+that every remaining finite choice of sigma levels, jointly with
+every finite collection of the allowed Serre values, has exact
+multiplicative rank \(D+3u+2v+h\) modulo \(\Qbar^\times\), with \(D\)
+the rank of that Serre collection. Before deletion the joint rank
+is at least \(D+3u+2v+h-(6r+s)\). The extra finite exclusions on
+rational primes depend only on the fixed curves and logarithms,
+not on the growing torsion orders.
+\end{theorem}
+
+\begin{proof}
+In the common finitely generated coefficient field of the preceding
+proof, include only the finitely many \(p_{i,j}\), not the varying
+Serre exponents. For an allowed parameter \(Q\) of order \(n\),
+\eqref{eq:numerical-serre-torsion-division} and
+\eqref{eq:numerical-serre-torsion-factor} give the exponent
+\(p_{i,j}B(Q)\) with \(B(Q)\) in the field of the \(n\)-torsion on
+the algebraic model. Inertia at a sigma prime fixes this field:
+\(n\) is prime to that prime and the curve has good reduction at the
+chosen place. Thus the automorphism used to isolate the highest
+sigma level in the preceding proof also fixes \emph{every} allowed
+Serre exponent, with no dependence on how many were selected or
+their orders. The regularity argument fixes the \(p_{i,j}\) while
+realizing the indicated automorphisms on the torsion coordinates.
+
+The span over \(\Q\) of all allowed Serre exponents identifies with
+the rational multiplicative Serre group modulo \(\Qbar^\times\).
+Indeed a rational relation is algebraic after exponentiation
+exactly when its exponent is zero, by the same analytic-subgroup
+argument as in Corollary~\ref{cor:numerical-serre-grid}, on the product
+of the base elliptic curves. Choose any vector-space basis of that
+span. Even if it is infinite, each putative relation involves only
+finitely many basis vectors. Highest-level inertia therefore proves
+rational independence of all the designated raw expressions
+jointly with this whole basis, the CM nome basis, and \(2\pi i\).
+Any \(6r+s+1\) independent monomial relations would have finite
+support; canceling the fixed raw directions, then using
+W\"ustholz separation and Baker with \(2\pi i\), rules these out
+exactly as before. There is no relation on the Serre and CM nome
+basis alone. Deleting at most \(6r+s\) levels eliminates the whole
+relation space in this single ambient group. Restriction to any
+finite chosen Serre subspace and the represented nomes proves the
+formula, without new deletions.
+\end{proof}
+
+\begin{corollary}\label{cor:explicit-simultaneous-serre-depth}
+On each of a collection of the same base curves, also assign one
+or more good supersingular rational primes for Serre parameters,
+disjoint from all sigma primes, and with disjoint Serre prime sets
+for distinct curves. At these additional primes exclude ramification
+of the same auxiliary field and bad reduction of any of the models.
+For each chosen Serre prime \(\ell\) on \(E_i\), use the horizontal
+points \(Q_{\ell^a}=\Omega_i/\ell^a\bmod L_i\) for all sufficiently
+large depths \(a\), with the threshold allowed to depend on the
+curve and prime. If \(d_i\) is the rational dimension of its fixed
+logarithm list, then the Serre exponent span obtained by taking the
+whole list at \(t_i\) distinct levels on that curve, including levels
+from several of its assigned Serre primes, has exact joint rank
+\(\sum_i d_i t_i\) modulo algebraic numbers. In particular both
+the Serre and sigma contributions can grow independently without
+changing the finite deletion budget in
+Theorem~\ref{thm:joint-unbounded-serre-sigma}.
+\end{corollary}
+
+\begin{proof}
+Normalize \(\mathcal B_L(z)=\zeta_L(z)-\eta_{L,\mathbb R}(z)\) as
+in the earlier Serre trace argument. Comparing simple poles and
+using oddness exactly as there, now on the full kernel of
+multiplication by \(\ell\), gives
+\[
+  \sum_{[\ell]T=P}\mathcal B_L(z_T)
+  =\mathcal B_{(1/\ell)L}(z_P/\ell)
+  =\ell\,\mathcal B_L(z_P),
+\]
+where \(z_T,z_P\) are arbitrary lifts. Therefore at level \(a\ge2\)
+the mean \(B\)-value over the \(\ell^2\) preimages of the primitive
+horizontal \(Q_{\ell^{a-1}}\) is \(B(Q_{\ell^{a-1}})/\ell\).
+The horizontal preimage does not have that mean at sufficiently
+large depth. In fact, \(\mathcal B_L(z)=1/z+O(|z|)\) near zero by the
+zeta Laurent expansion and real-linearity, so the difference is
+\[
+ (1-\ell^{-2})\,\ell^a/\Omega_i+O(\ell^{-a})
+\]
+for fixed \(\ell\). The local supersingular primitive-point
+Eisenstein argument of Theorem~\ref{thm:noncm-isogeny-tower} is
+transitive on the preimages, over inertia fixing the previous
+primitive point. Thus inertia moves \(B(Q_{\ell^a})\) while
+fixing all earlier horizontal \(B\)-values at this prime.
+At other Serre primes it fixes the indicated torsion fields
+by good reduction and coprimality. Discard any of the finitely many
+depths where the chosen horizontal point equals one of the fixed
+algebraic points represented by the \(p_{i,j}\).
+
+In a rational relation among the chosen Serre exponents, isolate
+a highest active level at one prime and extend its inertia action
+fixing the common coefficient field. Its coefficient is a
+rational linear combination of the \(p_{i,j}\) at that one level;
+there are exactly \(d_i\) independent choices. A nonzero such
+coefficient cannot persist on subtracting the original relation.
+This gives independence of the direct sum of the \(d_i\)-dimensional
+exponent spaces for the chosen levels. The toric--elliptic
+separation identifies this with their exact multiplicative rank.
 \end{proof}
 
 \section{Varying-Moduli Legendre Family and Exact Serre Maurer--Cartan Cancellation}

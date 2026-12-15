@@ -44,3 +44,7 @@ For a fixed algebraic non-CM curve over a real number field, at a good supersing
 ### Simultaneous towers on several curves
 
 Disjoint good supersingular primes let us combine finitely many CM and non-CM towers without assuming the base curves are nonisogenous or their periods independent. For $u$ non-CM levels, $v$ CM levels, $h$ represented distinct CM fields, and base Serre rank $D$, the joint multiplicative rank is at least $D+3u+2v+h-(6r+s)$, where $r$ and $s$ count the fixed non-CM and CM base curves. Removing at most $6r+s$ levels globally yields exact maximal rank on every remaining finite selection. This is not a transcendence-degree claim.
+
+### Joint unbounded sigma and Serre levels
+
+One fixed deletion set of at most $6r+s$ sigma levels works simultaneously for every allowed Serre parameter of order prime to the sigma primes, not just one preselected finite collection. On disjoint supersingular Serre primes the horizontal parameters in distinct sufficiently deep levels contribute exactly $\sum_i d_i t_i$ to the Serre rank (fixed logarithm dimensions $d_i$, level counts $t_i$). This gives two independent unbounded multiplicative directions, not a numerical algebraic-independence theorem.

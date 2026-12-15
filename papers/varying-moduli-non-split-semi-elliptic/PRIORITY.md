@@ -36,3 +36,7 @@ The real-number-field existence input is [Elkies (1989)](https://www.numdam.org/
 
 Classical inputs are the same local formal-group, good reduction, and Baker/Wüstholz statements cited above. The additional scope is simultaneous isolation at disjoint supersingular primes without a nonisogeny or base-period-independence assumption, and a bounded deletion statement across all towers. The CM square-root character argument is classical. No claim is made about the unrestricted numerical period field or the general Schanuel conjecture.
 `verify_joint_towers.py` checks square-root character orthogonality and illustrates good supersingular reduction at distinct rational primes; it does not certify that these primes meet the proof's additional finite-field-of-definition exclusions.
+
+## Joint unbounded sigma and Serre towers (checked 2026-12-15)
+
+The multiplication trace uses the same classical completed zeta distribution previously cited; the added claim is a single finite deletion budget uniform over growing Serre parameter orders and an explicit disjoint-prime Serre level family. No priority is asserted for the distribution identity, formal-group machinery or logarithm theorems. `verify_unbounded_joint_towers.py` replays the trace and horizontal defect analytically, not Galois theory or the Schanuel conjecture.

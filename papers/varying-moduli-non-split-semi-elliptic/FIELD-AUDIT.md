@@ -213,3 +213,7 @@ Over the fixed primitive point field (rather than the full lower division field)
 ## Simultaneous towers and common coefficient field
 
 Take finitely many base curves and assign disjoint good supersingular rational primes. Over a common finite algebraic constant field, a highest-level local inertia movement now fixes all other curves' selected levels because their torsion is prime to that inertia prime. The proof requires no independence of the base periods. The six non-CM and one CM directions per base curve bound the global possible loss; the CM nomes contribute one independent direction per distinct represented quadratic CM field, not per level. The finite Serre collection is counted by its joint rank, not by the sum of individual ranks.
+
+## Uniform deletion with growing Serre orders
+
+The common coefficient field includes only finitely many fixed point logarithms, not the torsion-dependent factors. Each algebraic completed zeta coefficient is fixed by inertia at a sigma prime because its torsion order is prime to that prime. Additional disjoint supersingular Serre primes yield independent levels by the full multiplication-kernel zeta trace and a strict highest-depth horizontal defect. All rank claims remain modulo algebraic numbers.

@@ -55,7 +55,7 @@
 \maketitle
 
 \begin{abstract}
-This draft studies the varying-moduli non-split semi-elliptic problem and the Weierstrass $\sigma$-conjecture using the proposed arithmetic-monodromy framework. The general displayed field bound is false as printed: it counts split toric logarithms without including them in the field. The accompanying audit gives an explicit half-period counterexample and an exact comparison of the Serre and raw sigma fields after adjoining the missing exponential factors. The induction and the raw sigma lower bounds remain under review. No general resolution or Lean formalization is claimed.
+This draft studies the varying-moduli non-split semi-elliptic problem and the Weierstrass $\sigma$-conjecture using the proposed arithmetic-monodromy framework. The general displayed field bound is false as printed: it counts split toric logarithms without including them in the field. The accompanying audit gives an explicit half-period counterexample and an exact comparison of the Serre and raw sigma fields after adjoining the missing exponential factors. A separate theorem gives the exact functional transcendence degree of raw sigma values at torsion sections by comparing their growth at rational cusps. It is not a pointwise result. The general arithmetic bounds remain unproved; no Lean formalization is claimed.
 \end{abstract}
 
 \section{Introduction and Main Results}
@@ -63,7 +63,7 @@ This draft studies the varying-moduli non-split semi-elliptic problem and the We
 \subsection{Historical Context and Open Status}
 Grothendieck's Period Conjecture~\cite{Grothendieck1966} predicts that all polynomial relations over $\Qbar$ among the periods of a motive defined over $\Qbar$ are accounted for by its motivic Galois group. For curves and $1$-motives defined over a \emph{transcendental} field of definition $K \subset \C$, Andr\'e~\cite[\S23.4.1]{Andre2004} formulated the \emph{Generalized Period Conjecture}, which incorporates the transcendence degree of $K/\Qbar$ into the period bound. In the elliptic and semi-elliptic setting, Bertolin~\cite{Bertolin2002,Bertolin2020,Bertolin2026a,Bertolin2026b} gave an explicit transcendence formulation unifying the Weierstrass functions $\wp, \zeta, \sigma$ with the exponential function $\exp$: the \emph{Non-Split Semi-Elliptic Schanuel Conjecture} and the \emph{Weierstrass $\sigma$-Conjecture}.
 
-Recent work by Bertolin~\cite{Bertolin2026a,Bertolin2026b,Bertolin2026c} establishes the CM algebraic-invariant cases and computes the dimension of the motivic Galois group of arbitrary $1$-motives, while local $p$-adic period analogues have been explored in~\cite{LocalPadic2026}. In our companion papers~\cite{NonSplitAlg2026,VaryingSplit2026}, we proposed arguments for the non-split semi-elliptic conjecture for algebraic invariants $j(E) \in \Qbar$ (using Serre's open-image theorem on a fixed curve) and the split varying-moduli elliptic Schanuel conjecture for transcendental $j(E) \notin \Qbar$. However, the \emph{varying-moduli non-split semi-elliptic} and \emph{varying-moduli Weierstrass $\sigma$} conjectures---where $j(E) \notin \Qbar$ varies over the modular curve $Y(2)$ and the biextension $\sigma$-periods couple to the Gauss--Manin connection $A_{\mathrm{GM}}(\lambda)\,d\lambda$---remained completely open.
+Recent work by Bertolin~\cite{Bertolin2026a,Bertolin2026b,Bertolin2026c} establishes the CM algebraic-invariant cases and computes the dimension of the motivic Galois group of arbitrary $1$-motives, while local $p$-adic period analogues have been explored in~\cite{LocalPadic2026}. In our companion papers~\cite{NonSplitAlg2026,VaryingSplit2026}, we proposed arguments for the non-split semi-elliptic conjecture for algebraic invariants $j(E) \in \Qbar$ (using Serre's open-image theorem on a fixed curve) and the split varying-moduli elliptic Schanuel conjecture for transcendental $j(E) \notin \Qbar$. This draft distinguishes its unproved pointwise non-split and raw $\sigma$ bounds from the split results and from intrinsic period inequalities for $1$-motives. For example, Long and Le Blanc \cite{LongLeBlanc2026} derive an intrinsic period inequality from OpenAI's effective mixed Zilber--Pink input. That result does not identify an incomplete list of raw generators with the full period field.
 
 \subsection{Precise Dependency Accounting}
 To maintain strict attribution, we separate upstream dependencies from our new results:
@@ -117,6 +117,144 @@ Assume \texttt{Monodromy}~\cite{OpenAIMonodromy2026} and the classical Schanuel 
   \trdeg_{\Qbar}\, K(\mathrm{Per}(M)) \;\ge\; \dim \mathcal{G}_{\mathrm{mot}}(M).
 \]
 \end{remark}
+
+\section{A functional calculation for raw sigma at torsion sections}
+\label{sec:torsion-functional}
+
+This section concerns functions of the modulus, not algebraic independence of
+their values at any fixed modulus. Let $\tau$ vary over the upper half-plane,
+write $\Lambda_\tau=\Z+\Z\tau$, and use full quasi-periods
+$\eta=\eta_1(\tau)$ and $\eta_2=\tau\eta-2\pi i$. Set
+\[
+ K=\C\bigl(\tau,g_2(\tau),g_3(\tau),\eta(\tau), e^{2\pi i\tau}\bigr).
+\]
+
+\begin{proposition}[Exact functional torsion rank]\label{prop:torsion-functional}
+Let $p_j=a_j+b_j\tau$ with $(a_j,b_j)\in\Q^2\setminus\Z^2$.
+For the raw values $\sigma_{\Lambda_\tau}(p_j)$ one has
+\[
+ \trdeg_K K\bigl(\sigma_{\Lambda_\tau}(p_j):1\le j\le h\bigr)
+ =\dim_{\Q}\operatorname{span}_{\Q}
+       \{(a_j^2,2a_jb_j,b_j^2):1\le j\le h\}.
+\]
+The same answer holds after algebraic enlargement of the base, including
+adjoining the torsion coordinates and their zeta values. It also holds for the
+rescaled family $\kappa\Lambda_\tau$ with lifts $\kappa p_j$ and any nonzero
+$\kappa$ algebraic over $K$ (with the base then enlarged by $\kappa$). In
+particular the three standard nonzero half-period sections give relative
+transcendence degree three.
+\end{proposition}
+
+\begin{proof}
+First fix $p=a+b\tau$ of exact order $n$ modulo $\Lambda_\tau$, and put $v=np$.
+The multiplication quotient
+$\psi_n(z)=\sigma(nz)/\sigma(z)^{n^2}$ is elliptic, by the sigma shift law,
+with simple zeros precisely at the nonzero $n$-torsion points and leading
+term $nz^{1-n^2}$ at zero. Equivalently this is a division function
+\cite[\S1]{Bertolin2026a}. Its divisor and leading coefficient show that
+it is rational on the elliptic curve over the algebraic closure of the
+invariant field: the divisor determines a one-dimensional line and the
+leading coefficient in the algebraic parameter $-2\wp/\wp'$ fixes the
+scale. Its derivative at $p$ is therefore nonzero and algebraic over $K$,
+using $d/dz$ on the Weierstrass curve and the algebraic torsion coordinates.
+Differentiating $\sigma(nz)=\psi_n(z)\sigma(z)^{n^2}$ at $p$ gives
+\[
+ \sigma(p)^{n^2}
+ = \frac{n\,\varepsilon(v)}{\psi_n'(p)}
+     \exp\!\left(\frac{\eta_v v}{2}\right),\qquad
+ \varepsilon(v)\in\{1,-1\}.
+\]
+Here $\sigma'(v)=\varepsilon(v)\exp(\eta_v v/2)$ follows from
+$\sigma'(0)=1$ and quasi-periodicity. This is the classical exponential
+normalization of Klein forms \cite[\S1]{KleinForms2008}, not an
+algebraic-independence assertion. It identifies, up to algebraic extension,
+the field contributed by $\sigma(p)$ with that contributed by
+$\exp\bigl(p(a\eta+b\eta_2)/2\bigr)$.
+
+Define
+\[
+ U_0=e^{\eta/2},\qquad U_1=e^{\tau\eta/2},\qquad
+ U_2=e^{\tau^2\eta/2-\pi i\tau}.
+\]
+The last exponent for $\sigma(p)$ is
+$\tfrac12(a+b\tau)^2\eta-\pi i b(a+b\tau)$, so its exponential,
+up to a constant, is the rational monomial with exponent vector
+$(a^2,2ab,b^2)$ in $(U_0,U_1,U_2)$. Rational powers here denote the
+functions defined by the displayed exponents, or can be cleared by a
+common integer power. We show next that $U_0,U_1,U_2$ are algebraically
+independent over $K$.
+
+Suppose a nonzero polynomial relation gives a sum of terms
+\[
+ A_{\mathbf m}(\tau)
+ \exp\!\left(\frac{\eta(\tau)}2 P_{\mathbf m}(\tau)
+                   -\pi i m_2\tau\right),\qquad
+ P_{\mathbf m}(T)=m_0+m_1T+m_2T^2,
+\]
+with nonzero $A_{\mathbf m}\in K$ and distinct triples $\mathbf m$.
+Choose a finite rational cusp $r=a/c$ with $c>0$ where the finitely many
+$P_{\mathbf m}(r)$ are distinct. Complete $(a,c)$ to
+$\gamma=\left(\begin{smallmatrix}a&b\\ c&d\end{smallmatrix}\right)
+\in\SL_2(\Z)$. On $\tau=r+it$ as $t\to0^+$, put $z=\gamma^{-1}\tau$ and
+$Q_c=e^{2\pi iz}$, so
+\[
+ z=-d/c+i/(c^2t),\qquad cz+d=i/(ct),\qquad
+ |Q_c|=\exp(-2\pi/(c^2t)).
+\]
+The lattice identity $\Lambda_\tau=(cz+d)^{-1}\Lambda_z$ and Legendre's
+relation give
+\[
+ \eta(\tau)=(cz+d)^2\eta(z)-2\pi i c(cz+d)
+ =-\frac{\pi^2}{3c^2t^2}+\frac{2\pi}{t}
+   +O\!\left(\frac{|Q_c|}{t^2}\right).
+\]
+Here $\eta(z)=\pi^2/3+O(Q_c)$ by its convergent Fourier series
+\cite[\S23.8]{DLMFWeierstrass}. By the same scaling and the Fourier
+series of the invariants, $g_2(\tau)$ and $g_3(\tau)$ are respectively
+$t^{-4}$ and $t^{-6}$ times holomorphic germs in $Q_c$, up to constants.
+Also $\tau$ and $e^{2\pi i\tau}$ are holomorphic in $t$ at zero.
+
+Consequently each nonzero coefficient satisfies
+$\log |A_{\mathbf m}(r+it)|=O(1/t+|\log t|)$ in both directions.
+Indeed, clear powers of $t$ from a numerator and denominator in the
+generators of $K$. Each is then a holomorphic germ in $(t,Q_c)$.
+The least nonzero coefficient in its $Q_c$ expansion is a nonzero
+holomorphic germ of $t$, hence has finite vanishing order; it dominates
+the higher $Q_c$ terms on this path. Applying this to numerator and
+denominator gives the stated estimate. Nonzero functions cannot have
+identically zero such a germ.
+On the other hand, the real part of the exponent in each term is
+$-\pi^2P_{\mathbf m}(r)/(6c^2t^2)+O(1/t)$. The smallest
+$P_{\mathbf m}(r)$ gives a unique term whose magnitude dominates the
+sum of the magnitudes of all the others for small $t$, a contradiction.
+
+The transpose of the matrix of exponent vectors describes the map of
+Laurent monomials after clearing denominators. Its rank is the
+transcendence degree: independent exponent vectors give distinct
+monomials in algebraically independent $U_i$, and each remaining vector
+gives an algebraic power relation. Finally
+$\zeta(p)-(a\eta+b\eta_2)$ is algebraic at torsion by the zeta
+multiplication formula, and sigma homogeneity gives
+$\sigma_{\kappa\Lambda_\tau}(\kappa p)=\kappa\sigma_{\Lambda_\tau}(p)$.
+These prove the claims about algebraic enlargement and scaling.
+\end{proof}
+
+\begin{remark}[Why the functional result is not pointwise]
+The foregoing rank need not survive specialization. On the imaginary axis
+$\eta(iy)$ is real, tends to $\pi^2/3>0$ as $y\to\infty$, and equals
+$-\pi^2/(3y^2)+2\pi/y+O(y^{-2}e^{-2\pi/y})$ as $y\to0^+$, by the
+same cusp calculation at zero. Hence there is $y_*>0$ with
+$\eta(iy_*)=0$. At $\tau=iy_*$ the three half-period sigma values, over the
+field generated over $\Qbar$ by the specialized invariants, periods and quasi-periods, contribute
+at most one to the transcendence degree: $U_0=U_1=1$ and only the
+exponential $U_2$ can remain. If the specialized nome is also retained,
+$U_2=e^{-\pi i\tau}$ is already algebraic over that base. This does not
+refute Bertolin's pointwise conjecture with its own hypotheses and field.
+\end{remark}
+
+Neither the functional theorem nor this specialization test uses arithmetic
+Schanuel or a period-orbit theorem. Neither repairs the archived non-torsion
+$\sigma$ assertion.
 
 \section{Varying-Moduli Legendre Family and Exact Serre Maurer--Cartan Cancellation}
 
@@ -535,6 +673,22 @@ A.~Grothendieck, \emph{On the de Rham cohomology of algebraic varieties}, Publ. 
 
 \bibitem{OpenAIMonodromy2026}
 OpenAI Math, \emph{Monodromy and algebraic relations among periods}, \url{https://github.com/openai/math/tree/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026} (December 11, 2026).
+
+\bibitem{DLMFWeierstrass}
+NIST Digital Library of Mathematical Functions,
+\emph{Weierstrass Elliptic and Modular Functions},
+\href{https://dlmf.nist.gov/23.8}{\S23.8}.
+
+\bibitem{LongLeBlanc2026}
+C. D. Long and A.-A. Le Blanc,
+\emph{The Grothendieck--Andr\'e period conjecture for arbitrary $1$-motives},
+\href{https://hexagonmath.org/2612.01652v1}{Hexagon 2612.01652v1} (2026).
+
+\bibitem{KleinForms2008}
+A. Folsom,
+\emph{Class invariants and cyclotomic unit groups from special values of modular units},
+J. Th\'eor. Nombres Bordeaux \textbf{20} (2008), 289--325,
+\href{https://www.numdam.org/item/JTNB_2008__20_2_289_0/}{\S1}.
 
 \bibitem{NonSplitAlg2026}
 vexpaer/justsomepaper, \emph{The Non-Split Semi-Elliptic Schanuel Conjecture for Algebraic Invariants}, \url{https://github.com/vexpaer/justsomepaper/tree/main/papers/non-split-semi-elliptic-schanuel} (December 2026).

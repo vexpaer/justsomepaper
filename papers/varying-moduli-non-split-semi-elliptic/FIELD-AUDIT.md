@@ -73,3 +73,30 @@ Near \(P=Q=0\) on the smooth Legendre base, let \(t=-2x/y\) be the algebraic uni
 
 
 **Zero sections at the cusps.** On the resolved finite-cusp charts, the single- or double-zero gauge extends logarithmically across the intersections with the reduced cusp divisor by the height-one criterion for the locally free sheaf of logarithmic differentials. At a smooth zero mark the residue entry `z` is replaced by `z+1/t = -e/[t(x-e)]`, which vanishes at zero. At a single exceptional nodal mark its corresponding slot is zero, and the two central residue terms cancel by `z^2=x-f0` for the other mark. These are local rank-one, square-zero residues. The source now labels the superseded bound and the unproved consequences directly at their statements; the proof attempt is retained for provenance, and neither a global extension nor a transcendence claim follows.
+
+
+## Exact functional raw sigma rank at torsion
+
+For the moving lattice \(\mathbb Z+\mathbb Z\tau\) and fixed rational lifts
+\(p_j=a_j+b_j\tau\) off the lattice, the new proposition proves that the raw
+\(\sigma(p_j)\) contribute exactly the rank over \(\mathbb Q\) of the vectors
+\((a_j^2,2a_jb_j,b_j^2)\) over the function field generated over
+\(\mathbb C\) by \(\tau,g_2,g_3,\eta_1,e^{2\pi i\tau}\).
+For example, the three nonzero half-periods contribute three independent
+functions. Division functions give the exact normalization
+\(\sigma(p)^{n^2}=n\,\varepsilon(np)e^{\eta_{np}np/2}/\psi'_n(p)\),
+and the non-exponential factor is
+algebraic. In a hypothetical relation, one can pick a rational cusp at
+which the quadratic exponent polynomials have distinct real leading
+coefficients. The exponential terms separate on the \(1/t^2\) scale,
+whereas rational expressions in the base generators and their inverses
+have growth at most exponential on the \(1/t\) scale. The statement survives
+algebraic enlargement of the base and algebraic scaling of the lattice.
+It is a statement about meromorphic functions of the modulus, not about
+numerical periods after specialization and not the archived
+non-torsion sigma bound. At a zero of
+\(\eta_1(iy)\), whose existence follows from its opposite signs near zero
+and infinity, the corresponding three numerical values have relative
+transcendence degree at most one over the elliptic period field with
+invariants, and zero if the nome is included there. Thus the functional
+rank cannot simply be substituted into a pointwise bound.

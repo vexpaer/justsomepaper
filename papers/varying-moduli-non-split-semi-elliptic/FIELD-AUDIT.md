@@ -115,3 +115,15 @@ In particular the three raw half-period functions and the two Serre
 functions with \(q=1/3\) and \(p=1/2,\tau/2\) give joint relative
 transcendence degree five as functions. This does not imply five
 independent numerical values at any prescribed modulus. The paper also gives a finite exact coefficient test for the Serre rank, using weight-one modular forms and cyclotomic Fourier coefficients.
+
+The real Betti extension allows non-rational fixed lifts \(p=a+b\tau\)
+with real coordinates. After removing the quadratic exponential,
+the sigma product has convergent cusp expansions with exponents generated
+by finitely many positive real numbers; the elliptic and zeta coefficient
+functions have the same growth bound. This extends the quadratic-character
+lower bound to non-torsion Betti sections. The bound is exact over the
+elliptic input field for lifts in the rational span of two real-independent
+directions when that span meets \(\mathbb Q^2\) trivially, via Stange's
+raw sigma monomial identity. Real constants \(p_j=\sqrt[4]{\ell_j}/M\)
+for distinct primes give arbitrarily many independent sigma functions
+of the modulus, not independent numerical values at one fixed curve.

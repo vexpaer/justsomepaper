@@ -1,0 +1,156 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage[margin=1in]{geometry}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Universal Equilibrium Non-Hyperbolicity and Skewness Dichotomy\\
+for Odd-Order Extended Gramian Moment Closures}
+\author{Ximing Wang\\
+\texttt{vexpaer@gmail.com}}
+\date{December 16, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The broad failure of hyperbolicity for the original odd-order Extended Gramian closure is already known: Habscheid (March 2026, Appendix A) gives an $M=3$ bimodal counterexample, and a public Google DeepMind Lean development formalizes the $M=3$ and $M=5$ equilibrium behavior together with the all-order equilibrium characteristic-polynomial formula. This note establishes stronger statements beyond those precedents. At the centered Gaussian equilibrium, for every $n\ge3$ the nontrivial characteristic-polynomial factor cannot split over any linearly ordered field. On the full Maxwellian orbit, the Schur complement of the order-$n$ moment Gramian is explicitly computed; it is strictly negative for the unique gauge-invariant parameter $\chi_*=(n+1)/(2n)$, and also for every $\chi$ when the Maxwellian is centered. For $M=3$, a one-parameter skewness family yields exact non-real-spectrum criteria. Finally, a Hermite recurrence identifies the root pattern obtained if the closed top moment is replaced by the true Maxwellian moment; this is a possible explanation of the pattern reported in the source paper, not an attribution of a specific implementation error.
+
+The $M=3$ centered equilibrium polynomial is $z^4$, which is real-rooted but has a quadruple zero; the non-real-spectrum obstruction established here applies uniformly to all odd orders $M\ge5$. The Lean files formalize the algebraic core, while the model-to-polynomial and full shifted-orbit bridges remain partly analytic. Priority is claimed only for the all-order and orbit/family strengthenings, provisionally; no claim is made to be the first refutation of odd-order non-hyperbolicity or the first Lean formalization.
+\end{abstract}
+
+\section{Problem Statement and Literature Context}
+
+Let $M = 2n-1$ be an odd moment order ($n \ge 2$) for the one-dimensional kinetic moment hierarchy with moments $u_k = \int_{\mathbb{R}} c^k f(c)\,dc$ ($0 \le k \le 2n-1$). In Section~7.1 of Yilmaz, Oblapenko, and Torrilhon~\cite{YOT2025} (\texttt{arXiv:2407.05894v2}, \emph{SIAM J.\ Sci.\ Comput.}, DOI:~\texttt{10.1137/24M1679069}), the Extended Gramian closure defines $u_{2n}^{(\mathrm{ext})}(\chi)$ implicitly via the orthogonal-polynomial relation (Eq.~(76) of~\cite{YOT2025}):
+\begin{equation}\label{eq:closure76}
+\int_{\mathbb{R}} p_{n-1}(c) c^{n+1} f(c)\,dc \int_{\mathbb{R}} p_{n-1}(c) c^{n-1} f(c)\,dc
+= \chi \left(\int_{\mathbb{R}} p_{n-1}(c) c^n f(c)\,dc\right)^2,
+\end{equation}
+where $p_k(c)$ are the monic orthogonal polynomials associated with $u_0,\dots,u_{2k-1}$. For $M=3$ ($n=2$), Eq.~(78) of~\cite{YOT2025} reads explicitly
+\begin{equation}\label{eq:closure78}
+u_4^{(\mathrm{ext})}(u_0,u_1,u_2,u_3;\chi) = \frac{u_3 u_1}{u_0} + \chi \frac{(u_3 - u_2 u_1 / u_0)^2}{u_2 - u_1^2/u_0},
+\end{equation}
+and Theorem~7.2 of~\cite{YOT2025} shows that Galilean/scaling invariance uniquely selects $\chi = \frac{n+1}{2n}$ (so $\chi = 3/4$ for $M=3$ and $\chi = 2/3$ for $M=5$). Theorem~7.1 (Eq.~(81) of~\cite{YOT2025}) gives the characteristic polynomial $P_{2n}^{(\mathrm{ext})}(z) = z^{2n} - \sum_{j=0}^{2n-1} (\partial_{u_j} u_{2n}^{(\mathrm{ext})}) z^j$ as
+\begin{equation}\label{eq:thm71}
+P_{2n}^{(\mathrm{ext})}(z) = p_{n-1}(z)\left(\tilde{p}_{n+1}(z) - 2\chi \frac{\sigma_{n-1,n}}{\sigma_{n-1,n-1}} p_n(z)\right),
+\end{equation}
+where $\sigma_{i,j} = \int_{\mathbb{R}} p_i(c) c^j f(c)\,dc$ (evaluated at $u_{2n}^{(\mathrm{clos})}$ in $\tilde{p}_{n+1}$).
+
+In Section~7.1 of~\cite{YOT2025}, the authors assert that both factors in the odd-order characteristic polynomial have real roots for general odd $M$, and state that at equilibrium the roots are distinct for odd $n$ while only zero is double for even $n$. These are the claims tested here. Two relevant precedents predate this note. First, Habscheid's March 2026 RWTH Aachen thesis, Section~2.4.2 and Appendix~A, explicitly states that the original odd Extended Gramian closure is non-hyperbolic and gives an $M=3$ bimodal counterexample with a non-real conjugate pair. Second, the public repository \texttt{google-deepmind/formal-papers-2024}, file \texttt{OddClosures.lean} (commit \texttt{6af5c481513fba8bee15b96472b1d1a729a26fbb}, 2026-12-05), formalizes the original closure, the $M=3$ equilibrium polynomial $z^4$ and non-diagonalizability, the $M=5$ equilibrium polynomial $(z^2-1)(z^4-3)$ and failure of weak hyperbolicity, and the all-order equilibrium characteristic-polynomial formula. Accordingly, the present note does not claim the first odd-order counterexample or the first Lean formalization. Its candidate new contributions are the all-order non-splitting corollary for $n\ge3$, the corrected full-Maxwellian-orbit Schur-complement formula, and the one-parameter $M=3$ skewness family.
+
+\section{Main Results}
+
+Let $\mathrm{He}_k(z)$ denote the monic probabilist's Hermite polynomial ($\mathrm{He}_0 = 1$, $\mathrm{He}_1 = z$, $\mathrm{He}_{k+2}(z) = z\mathrm{He}_{k+1}(z) - (k+1)\mathrm{He}_k(z)$).
+
+\begin{theorem}[Gaussian Equilibrium Spectral Obstruction]\label{thm:1}
+At the centered standard Gaussian equilibrium, for every $\chi \in \mathbb{R}$, $P_4^{(\mathrm{ext})}(z)=z^4$ when $M=3$ ($n=2$), so the zero root has multiplicity four (the Jacobian's non-diagonalizability was already formalized in~\cite{DeepMindFormalPapers}). For every $n\ge3$ ($M=2n-1\ge5$),
+\[
+\widetilde p_{n+1}(z)=\mathrm{He}_{n+1}(z)+\frac{n(n+1)}2\mathrm{He}_{n-1}(z)
+\]
+does not split into linear factors over $\mathbb R$ (indeed, over any linearly ordered field). Since it is a factor of $P_{2n}^{(\mathrm{ext})}$ at the centered Maxwellian, the full characteristic polynomial has non-real roots for every $M\ge5$.
+\end{theorem}
+
+\begin{theorem}[Maxwellian-Orbit Schur-Complement Formula]\label{thm:2}
+For a Maxwellian state $(\rho,v,\theta)$ with $\rho,\theta>0$ and arbitrary $v\in\mathbb R$, the closure relation~\eqref{eq:closure76} gives
+\begin{equation}
+\sigma_{n,n}^{(\mathrm{clos})}
+=\rho n!\theta^{n-1}\left[-\frac{n-1}{2}\theta+\left(n\chi-\frac{n+1}{2}\right)v^2\right].
+\label{eq:sigma-orbit}
+\end{equation}
+Thus $\sigma_{n,n}^{(\mathrm{clos})}<0$ on the entire Maxwellian orbit whenever $\chi\le\chi_*:=(n+1)/(2n)$. In particular, for the unique gauge-invariant parameter $\chi=\chi_*$ the value is $-\frac{n!(n-1)}2\rho\theta^n<0$ for every $v$; the same negative value holds for every $\chi$ on the centered slice $v=0$. Hence the closed moment vector is not Hamburger-realizable on the full Maxwellian orbit at $\chi=\chi_*$. For $n\ge3$, gauge invariance at $\chi_*$ also transports the non-splitting result of Theorem~\ref{thm:1} to every $(\rho,v,\theta)$. The identity $\sigma_{n-1,n}=0$ holds only on the centered slice; in general $\sigma_{n-1,n}=\rho n v\theta^{n-1}(n-1)!$.
+\end{theorem}
+
+\begin{theorem}[Exact $M=3$ Skewness Dichotomy Away from Equilibrium]\label{thm:3}
+Along the skewed moment family $u(s) = (1, 0, 1, s)$ with $s \in \mathbb{R}$, the characteristic polynomial~\eqref{eq:closure78} factors as $P_4^{(\mathrm{ext})}(z; s, \chi) = z\, Q_3(z; s, \chi)$, where
+\begin{equation}
+Q_3(z; s, \chi) = z^3 - 2\chi s z^2 + \chi s^2 z + (2\chi - 1)s.
+\end{equation}
+\begin{enumerate}
+\item For the unique gauge-invariant parameter $\chi = 3/4$, the cubic discriminant is
+\begin{equation}
+\Delta_3(Q_3) = -\frac{27}{64} s^2 (s^2 + 4)^2 < 0 \qquad \forall s \ne 0,
+\end{equation}
+so $P_4^{(\mathrm{ext})}$ has a pair of non-real eigenvalues for every $s \ne 0$.
+\item For $\chi = 1/2$, $P_4^{(\mathrm{ext})}(z) = \frac{1}{2}z^2\bigl(z^2 + (z-s)^2\bigr)$, which has non-real roots $\frac{1 \pm i}{2}s$ for every $s \ne 0$.
+\item For every $\chi \ne 1/2$, $\Delta_3(Q_3) = s^2\bigl(q_4(s,\chi) - 27(2\chi-1)^2\bigr)$ with $q_4(s,\chi) = (4\chi^4-4\chi^3)s^4 + (64\chi^4-104\chi^3+36\chi^2)s^2$, so $\Delta_3 < 0$ on the punctured neighborhood $0 < |s| < s_0(\chi)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Hermite Root Pattern Under True-Moment Substitution]\label{thm:4}
+If one substitutes the true Maxwellian moment in place of the closed top moment in Eq.~(82) of~\cite{YOT2025}, then $\widetilde p_{n+1}$ becomes $\mathrm{He}_{n+1}$. The Hermite recurrence shows that $\mathrm{He}_{n-1}$ and $\mathrm{He}_{n+1}$ have no common nonzero real root; at zero they both vanish exactly when $n$ is even. Since Hermite polynomials have simple real roots, the resulting product has a double zero only for even $n$ and no repeated roots for odd $n$. This reproduces the pattern reported in Table~1, but does not establish that the authors' numerical code made this substitution.
+\end{theorem}
+
+\section{Proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:1}]
+For $M=3$, differentiating~\eqref{eq:closure78} at $(1,0,1,0)$ yields $\partial_{u_j} u_4^{(\mathrm{ext})} = 0$ for $j=0,1,2,3$ and all $\chi$, whence $P_4^{(\mathrm{ext})}(z) = z^4$.
+
+For general $n\ge3$, at the centered Gaussian, $p_k=\mathrm{He}_k$ for $k\le n-1$ and $\sigma_{n-1,n}=0$. The closure relation~\eqref{eq:closure76} sets $\sigma_{n-1,n+1}^{(\mathrm{clos})}=0$. For the true centered Gaussian, Hermite orthogonality and the expansion of $z^{n+1}$ give $\sigma_{n-1,n+1}^{(\mathrm{eq})}=\frac{(n+1)!}{2}$. Since $p_{n-1}$ is monic, changing $u_{2n}$ changes this integral with coefficient one, so
+\[
+u_{2n}^{(\mathrm{clos})}=u_{2n}^{(\mathrm{eq})}-\frac{(n+1)!}{2}.
+\]
+Substitution in Eq.~(82) yields $\widetilde p_{n+1}=\mathrm{He}_{n+1}+\frac{n(n+1)}2\mathrm{He}_{n-1}$. We compute its top coefficients using $\mathrm{He}_k(z) = z^k - \frac{k(k-1)}{2}z^{k-2} + \frac{k(k-1)(k-2)(k-3)}{8}z^{k-4} + O(z^{k-6})$:
+\begin{align*}
+[z^{n+1}]\widetilde p_{n+1} &= 1, \qquad [z^n]\widetilde p_{n+1} = 0,\\
+[z^{n-1}]\widetilde p_{n+1} &= -\frac{(n+1)n}{2} + \frac{n(n+1)}{2} = 0, \qquad [z^{n-2}]\widetilde p_{n+1} = 0,\\
+[z^{n-3}]\widetilde p_{n+1} &= \frac{(n+1)n(n-1)(n-2)}{8} - \frac{n(n+1)}{2}\cdot\frac{(n-1)(n-2)}{2}
+= -\frac{(n+1)n(n-1)(n-2)}{8} < 0.
+\end{align*}
+If $\widetilde p_{n+1}(z) = \prod_{j=1}^{n+1}(z - r_j)$ over a linearly ordered field $K$, Newton's identities give $\sum_{j=1}^{n+1} r_j = -[z^n]\widetilde p_{n+1} = 0$ and $\sum_{j=1}^{n+1} r_j^2 = ([z^n]\widetilde p_{n+1})^2 - 2[z^{n-1}]\widetilde p_{n+1} = 0$, forcing $r_1 = \dots = r_{n+1} = 0$ and hence $\widetilde p_{n+1}(z) = z^{n+1}$, contradicting $[z^{n-3}]\widetilde p_{n+1} < 0$. At $n=3$, $\widetilde p_4(z) = \mathrm{He}_4(z) + 6\mathrm{He}_2(z) = z^4 - 3$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:2}]
+For the Maxwellian $c=v+\sqrt{\theta}\xi$, the shifted Hermite polynomial $p_{n-1}(c)=\theta^{(n-1)/2}\mathrm{He}_{n-1}(\xi)$ gives
+\[
+\begin{aligned}
+\sigma_{n-1,n-1}&=\rho\theta^{n-1}(n-1)!,\qquad
+\sigma_{n-1,n}=\rho n v\theta^{n-1}(n-1)!,\\
+\sigma_{n-1,n+1}^{(\mathrm{eq})}&=\rho\theta^n\frac{(n+1)!}{2}
++\rho\theta^{n-1}\frac{n(n+1)}2(n-1)!v^2.
+\end{aligned}
+\]
+The closure equation implies $u_{2n}^{(\mathrm{clos})}-u_{2n}^{(\mathrm{eq})}=\chi\sigma_{n-1,n}^2/\sigma_{n-1,n-1}-\sigma_{n-1,n+1}^{(\mathrm{eq})}$. Since $p_n$ depends only on moments through order $2n-1$, its $\sigma_{n,n}$ changes by this same top-moment defect. Using $\sigma_{n,n}^{(\mathrm{eq})}=\rho\theta^n n!$ gives~\eqref{eq:sigma-orbit}. At $\chi=\chi_*=(n+1)/(2n)$ the $v^2$ term cancels, leaving the stated negative value. The closure is gauge invariant at $\chi_*$ by Theorem~7.2 of~\cite{YOT2025}, so the characteristic polynomial is transported from the centered Maxwellian by the affine velocity rescaling; hence its non-splitting persists on the full orbit.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:3}]
+Differentiating~\eqref{eq:closure78} at $(1,0,1,s)$ gives $\partial_{u_0} u_4 = 0$, $\partial_{u_1} u_4 = (1-2\chi)s$, $\partial_{u_2} u_4 = -\chi s^2$, $\partial_{u_3} u_4 = 2\chi s$, yielding $P_4^{(\mathrm{ext})}(z) = z\, Q_3(z;s,\chi)$. For any cubic $z^3 + b z^2 + c z + d$, its discriminant $\Delta_3 = b^2 c^2 - 4c^3 - 4b^3 d - 27d^2 + 18bcd$ equals $\prod_{0\le i<j\le 2}(r_i - r_j)^2 \ge 0$ whenever it splits over $K$. Substituting $(b,c,d) = (-2\chi s, \chi s^2, (2\chi-1)s)$ gives $\Delta_3 = s^2(q_4(s,\chi) - 27(2\chi-1)^2)$, which specializes at $\chi = 3/4$ to $-\frac{27}{64}s^2(s^2+4)^2 < 0$ for all $s \ne 0$. At $\chi = 1/2$, $Q_3(z;s,1/2) = z(z^2 - sz + \frac{1}{2}s^2)$ and $r^2 - sr + \frac{1}{2}s^2 = (r - s/2)^2 + s^2/4 > 0$ for all $r \in K$ when $s \ne 0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:4}]
+If the true Maxwellian top moment is substituted, the orthogonal-polynomial construction in Eq.~(82) is the standard Gaussian construction, so $\widetilde p_{n+1}=\mathrm{He}_{n+1}$. If $\mathrm{He}_{n-1}(r)=\mathrm{He}_{n+1}(r)=0$ with $r\ne0$, the recurrence forces $\mathrm{He}_n(r)=0$ and then, by descending recurrence, $\mathrm{He}_0(r)=0$, a contradiction. At zero, $\mathrm{He}_{k+2}(0)=-(k+1)\mathrm{He}_k(0)$ with $\mathrm{He}_0(0)=1$ and $\mathrm{He}_1(0)=0$ shows that $\mathrm{He}_k(0)=0$ exactly for odd $k$. This proves the claimed common-real-root pattern.
+\end{proof}
+
+\section{Formalization and Verification}
+
+The supplied Lean 4.36.0 package is pure \texttt{Init} (zero Mathlib, zero \texttt{sorry}, zero \texttt{native\_decide}, zero custom axioms; \texttt{\#print axioms} reports only \texttt{[propext, Classical.choice, Quot.sound]}). Gemini reports \texttt{lake build} 16/16. The package formalizes the ordered-field polynomial obstruction, Hermite coefficient identities, cubic algebra, and sign of the stated Schur-complement expression. It is an algebraic-core formalization, not an end-to-end formalization of the closure analysis: in particular, it does not derive the general $\widetilde p_{n+1}$ identity from the original Gramian matrix closure, derive the shifted Maxwellian orbit formula~\eqref{eq:sigma-orbit} from Eq.~(76), differentiate Eq.~(78) to the actual flux Jacobian, prove existence of $s_0(\chi)$ for generic $\chi$, or instantiate its custom ordered-field class with $\mathbb R$. The $M=3$ non-diagonalizability and the $M=5$ equilibrium counterexample already have prior Lean proofs in~\cite{DeepMindFormalPapers}. Thus this Lean package is partial and is not a first formalization of the original closure. The seven modules total 2,279 lines:
+\begin{itemize}
+\item \texttt{OddGramian/Field.lean} (439 lines): \texttt{LinOrderedField} and finite sums.
+\item \texttt{OddGramian/RingNorm.lean} (363 lines): kernel-reducible multivariate ring normalizer.
+\item \texttt{OddGramian/Poly.lean} (361 lines): Newton-identity and cubic-discriminant obstructions.
+\item \texttt{OddGramian/Hermite.lean} (390 lines): $\mathrm{He}_k$, top-4 coefficients, and Theorem~\ref{thm:4}.
+\item \texttt{OddGramian/RawClosure.lean} (323 lines): Eqs.~\eqref{eq:closure78}--\eqref{eq:thm71}, $\tilde{p}_{n+1}$, and $\sigma_{n,n}^{(\mathrm{clos})}$.
+\item \texttt{OddGramian/NonHyperbolicity.lean} (397 lines) \& \texttt{OddGramian.lean} (6 lines): Theorems~\ref{thm:1}--\ref{thm:4}.
+\end{itemize}
+The Python~3 / SymPy script (\texttt{verify\_odd\_gramian.py}) checks the polynomial identities and finite-order Gramian calculations for the stated formulas. Its shifted-Maxwellian test includes the $v^2$ and $\chi$ dependence in~\eqref{eq:sigma-orbit}; it is a symbolic consistency check, not a substitute for the analytic proof. AI tools used in this research: Gemini (mathematical proof synthesis, Lean~4 formalization, Python verification, and manuscript drafting).
+
+\begin{thebibliography}{9}
+\bibitem{YOT2025}
+E.~Yilmaz, G.~Oblapenko, and M.~Torrilhon,
+\emph{On Nonlinear Closures for Moment Equations Based on Orthogonal Polynomials},
+SIAM J.\ Sci.\ Comput.\ (2025), \texttt{arXiv:2407.05894v2}, DOI:~\texttt{10.1137/24M1679069}.
+\bibitem{Habscheid2026}
+J.~O.~Habscheid, \emph{Modeling and Analysis of Nonlinear Closures in Hierarchical Moment Equations Using Discontinuous Galerkin Methods},
+M.Sc. thesis, RWTH Aachen University, March 2026, Section~2.4.2 and Appendix~A; DOI:~\texttt{10.5281/zenodo.18998361} for the associated \texttt{ExtGram.jl} code; thesis PDF: \url{https://publications.rwth-aachen.de/record/1035026/files/1035026.pdf}.
+\bibitem{DeepMindFormalPapers}
+Google DeepMind, \emph{Formal Papers: arXiv:2407.05894}, \texttt{OddClosures.lean}, commit \texttt{6af5c481513fba8bee15b96472b1d1a729a26fbb} (2026-12-05),
+\url{https://github.com/google-deepmind/formal-papers-2024/blob/6af5c481513fba8bee15b96472b1d1a729a26fbb/arxiv/2407.05894/Papers/arxiv_2407_05894/OddClosures.lean}.
+\end{thebibliography>
+
+\end{document}

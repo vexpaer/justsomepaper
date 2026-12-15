@@ -55,7 +55,7 @@
 \maketitle
 
 \begin{abstract}
-This draft studies the varying-moduli non-split semi-elliptic problem and the Weierstrass $\sigma$-conjecture using the proposed arithmetic-monodromy framework. The general displayed field bound is false as printed: it counts split toric logarithms without including them in the field. The accompanying audit gives an explicit half-period counterexample and an exact comparison of the Serre and raw sigma fields after adjoining the missing exponential factors. Separate functional theorems give the exact transcendence degree of raw sigma values at torsion sections and their joint rank with normalized Serre factors, by comparing growth at cusps or along parabolic orbits. The cusp method also gives non-torsion results on fixed real Betti sections and an exact joint local rank formula for moving raw sigma and Serre factors, including arbitrarily large joint rank on algebraic Legendre multisections. A separate numerical CM benchmark recovers the modular nome from three half-period sigma values and gives exact relative rank one for the square and hexagonal cases. For a fixed numerical elliptic curve the Serre values of increasing torsion order have unbounded multiplicative rank modulo algebraic numbers. At fixed CM moduli adjoining raw torsion sigma values to a torsion Serre collection adds one multiplicative rank in the square and hexagonal cases, and two or three otherwise. The general arithmetic bounds remain unproved; no Lean formalization is claimed.
+This draft studies the varying-moduli non-split semi-elliptic problem and the Weierstrass $\sigma$-conjecture using the proposed arithmetic-monodromy framework. The general displayed field bound is false as printed: it counts split toric logarithms without including them in the field. The accompanying audit gives an explicit half-period counterexample and an exact comparison of the Serre and raw sigma fields after adjoining the missing exponential factors. Separate functional theorems give the exact transcendence degree of raw sigma values at torsion sections and their joint rank with normalized Serre factors, by comparing growth at cusps or along parabolic orbits. The cusp method also gives non-torsion results on fixed real Betti sections and an exact joint local rank formula for moving raw sigma and Serre factors, including arbitrarily large joint rank on algebraic Legendre multisections. A separate numerical CM benchmark recovers the modular nome from three half-period sigma values and gives exact relative rank one for the square and hexagonal cases. For a fixed numerical elliptic curve the Serre values of increasing torsion order have unbounded multiplicative rank modulo algebraic numbers. At fixed CM moduli adjoining raw torsion sigma values to a torsion Serre collection adds one multiplicative rank in the square and hexagonal cases, and two or three otherwise. Along a single inert-prime CM isogeny tower the raw torsion sigma values themselves have unbounded multiplicative rank. The general arithmetic bounds remain unproved; no Lean formalization is claimed.
 \end{abstract}
 
 \section{Introduction and Main Results}
@@ -1098,6 +1098,166 @@ combined collection. The theorem does not decide whether an
 exceptional relation exists.
 
 
+
+\subsection{Unbounded raw sigma rank in a single CM isogeny tower}
+\label{sec:cm-isogeny-tower}
+
+Unlike the preceding fixed-curve result, this theorem grows the rank of
+raw sigma values themselves. The argument uses ramification at a single
+inert prime, not Schanuel or independence of periods of unrelated curves.
+
+\begin{theorem}\label{thm:cm-isogeny-tower}
+Let \(E=\mathbb C/L\) have algebraic invariants and complex
+multiplication. Choose a reduced oriented period basis
+\(L=\mathbb Z\Omega+\mathbb Z\Omega\tau\), so
+\(h=\operatorname{Im}\tau\ge\sqrt3/2\).
+For every odd inert prime \(\ell\) of its CM field outside a finite
+set, put \(L_q=L+\mathbb Z(\Omega/q)\) for \(q=\ell^a\), \(a\ge1\).
+For any \(m\) distinct levels of this one tower, the \(3m\) raw
+sigma values at the nonzero half periods of the respective lattices
+generate a rational multiplicative group modulo \(\Qbar^\times\)
+of rank \(2m\) or \(2m+1\). The same is true for all nonzero torsion
+values on those lattices. More generally, use any finite collection
+of the indicated levels at different good inert primes, and adjoin
+a collection of torsion Serre factors on the original \(E\) of rank
+\(D\) as in Theorem~\ref{thm:cm-joint-multiplicative}. The joint rank
+is \(D+2m\) or \(D+2m+1\). These are multiplicative ranks, not
+claims about the transcendence degree of numerical specializations.
+\end{theorem}
+
+\begin{proof}
+Fix a number field \(K\) containing the CM field, definition data and
+endomorphisms of \(E\), and \(c_0=C/\Omega^2\) from
+Theorem~\ref{thm:cm-joint-multiplicative}. Exclude primes where \(K\)
+ramifies, the model has bad reduction, or \(\ell\) divides the conductor
+of the CM order. Write \(H_q=\langle\Omega/q\rangle\subset E[q]\),
+\(K_q=\sum_{t\in H_q\setminus\{0\}}\wp_L(t)\), with \(K_1=0\), and
+\(A(t)=(\pi^2/3)E_2(t)\). In the given algebraic coordinates \(K_q\)
+belongs to the \(q\)-division field. The quotient lattice has algebraic
+invariants (the quotient isogeny with differential unchanged).
+Comparison of principal parts and constant Laurent terms gives
+\(\sum_{t\in H_q}\wp_L(z+t)=\wp_{L_q}(z)+K_q\).
+Integrate and translate by \(\Omega\); using the first period \(\Omega/q\)
+on \(L_q\) gives
+\begin{equation}\label{eq:cm-tower-kernel}
+ K_q\Omega^2=q^2 A(q\tau)-qA(\tau),\qquad
+ C_q=A(q\tau)-\pi/(qh),\qquad
+ c_q=C_q/\Omega^2=(K_q+q c_0)/q^2 .
+\end{equation}
+
+We show that \(K_{\ell^a}\) is moved by inertia at \(\ell\) fixing the
+preceding \(\ell^{a-1}\)-division field. At a place above \(\ell\) the
+good special fiber is supersingular: otherwise its geometric
+\(\ell\)-torsion points would give a nonzero one-dimensional
+\(\mathbb F_\ell\)-space on which the CM order modulo \(\ell\), the
+field \(\mathbb F_{\ell^2}\), acts unitally. This is impossible.
+All \(\ell\)-power torsion therefore lies in the formal group.
+The multiplication series \([\ell](T)\) has linear term \(\ell T\)
+and first nonzero reduction term in degree \(\ell^2\)
+\cite[Chapter~V, Section~3]{SilvermanAEC}.
+Over the unramified local base, \([\ell](T)/T\) has Weierstrass
+polynomial Eisenstein of degree \(\ell^2-1\). A nonzero torsion
+coordinate \(t_1\) is thus a uniformizer in its field. Recursively
+\([\ell](T)-t_{a-1}\) has Weierstrass polynomial Eisenstein of degree
+\(\ell^2\) over the field of the preceding primitive coordinate:
+its constant coefficient is a uniformizer and its first surviving
+residue term still has degree \(\ell^2\). Each new coordinate is
+again a uniformizer. These arguments remain valid after any finite
+unramified base change, so the stated transitivity is by inertia.
+
+A primitive point of order \(\ell^b\) generates all of \(E[\ell^b]\)
+as a module for the CM order: modulo \(\ell^b\) this order has the
+chain of ideals of an unramified quadratic discrete valuation ring;
+a point of exact order \(\ell^b\) has zero annihilator in the quotient.
+The generated module and \(E[\ell^b]\) both have \(\ell^{2b}\)
+elements. As the endomorphisms are defined over \(K\), the field
+of that point is the entire division field. Thus inertia is transitive
+on lines at level one and, at a higher level with the previous
+division field fixed, on cyclic subgroups extending
+\(H_{\ell^{a-1}}\).
+
+At level one the total of the kernel sums over all lines is zero: it
+is the full nonzero \(\ell\)-torsion sum, which vanishes by the
+multiplication identity
+\(\sum_{[\ell]t=z}\wp_L(t)=\ell^2\wp_L(z)\).
+This identity follows from the same partial fractions calculation:
+the possible additive constant vanishes on integrating and
+comparing quasiperiods for multiplication by the real integer \(\ell\).
+At level \(a\ge2\), the \(\ell\) cyclic extensions of the previous
+line subgroup have disjoint primitive-generator sets. Those sets
+together are exactly the inverse images under \([\ell]\) of the
+generators of \(H_{\ell^{a-1}}\). Thus the mean of the kernel sums
+over these extensions is
+\[
+  (\ell+1)K_{\ell^{a-1}}-\ell K_{\ell^{a-2}} .
+\]
+The Fourier series ensures that the chosen horizontal line is
+different from its mean. Indeed, for every \(j\ge1\) integer,
+\[
+ |E_2(j\tau)-1|\le 24\epsilon/(1-\epsilon)^3<1/8,
+ \qquad \epsilon=e^{-2\pi h}<1/200.
+\]
+At level one, \eqref{eq:cm-tower-kernel} gives a nonzero
+\(K_\ell\), since \(E_2(\ell\tau)-\ell^{-1}E_2(\tau)\) has constant
+part \(1-\ell^{-1}\) exceeding its error. For \(a\ge2\), the mean
+defect, divided by \(\ell^{2a}\pi^2/(3\Omega^2)\), is
+\[
+ E_2(\ell^a\tau)
+  -(\ell+1)\ell^{-2}E_2(\ell^{a-1}\tau)
+  +\ell^{-3}E_2(\ell^{a-2}\tau).
+\]
+Its constant part \((1-\ell^{-1})(1-\ell^{-2})\) exceeds the
+error \((1+(\ell+1)\ell^{-2}+\ell^{-3})/8\) even for \(\ell=2\).
+This proves the asserted movement at every level.
+
+The \(c_q\) at any finite set of indicated levels are linearly
+independent over \(K\): in a purported relation take a prime
+with nonzero coefficient and its highest such level. The inertia
+element just constructed fixes lower levels, and fixes all
+prime-to-\(\ell\) torsion on the good model because it is finite
+\'etale there. It moves the chosen \(c_q\) by
+\eqref{eq:cm-tower-kernel}, a contradiction after subtracting the
+original relation.
+
+For each chosen level the three half periods generate the rational
+raw characters with exponents \(C_q/2\), \(q\tau C_q/2\) and
+\(q\,2\pi i\tau\), by the matrix in
+Theorem~\ref{thm:cm-joint-multiplicative}. All the nomes therefore
+contribute one common rational character. Since \(\tau\in K\) is
+nonreal quadratic, independence of the \(c_q\) over \(K\) gives
+\(2m\) rationally independent exponents in the
+\(\Qbar\)-line \(\Qbar\Omega^2\). The \(D\) Serre exponents lie in
+\(\Qbar\Omega\). Together with the nome exponent and \(2\pi i\)
+these are rationally independent, by algebraic independence of
+\(\Omega,\pi\) from Nesterenko's CM theorem as in the preceding proof.
+If there were two independent algebraic monomial relations, take
+a nonzero algebraic linear combination of their logarithms that
+kills the \(\Omega^2\) coefficient. W\"ustholz separation as in the
+preceding theorem kills the elliptic \(\Omega\) coefficient as well,
+giving an algebraic dependence of the two logarithms and \(2\pi i\).
+They are rationally independent, contradicting Baker. Hence at
+most one rational relation is lost. The raw-only argument just
+sets \(D=0\).
+\end{proof}
+
+
+\begin{corollary}
+With the base Serre collection fixed, at most one cyclic quotient level
+needs to be discarded from the whole indicated isogeny family so that
+every remaining finite \(m\)-level selection has the exact joint
+rank \(D+2m+1\).
+\end{corollary}
+\begin{proof}
+Any two independent relations in the whole family would already lie
+in some joint finite selection, which the theorem excludes. If a
+nonzero relation exists, it has a nonzero coefficient at some quotient
+level: the original-curve torsion Serre group is independently
+separated from the nome by the proof of
+Theorem~\ref{thm:cm-joint-multiplicative}. Discard that level.
+All remaining collections are free of relations, since any remaining
+relation would be independent from the original one.
+\end{proof}
+
 \section{Varying-Moduli Legendre Family and Exact Serre Maurer--Cartan Cancellation}
 
 \subsection{The Legendre Family and Its Gauss--Manin Connection}
@@ -1494,6 +1654,10 @@ C.~Bertolin, \emph{P\'eriodes de $1$-motifs et transcendance}, J.~Number Theory 
 
 \bibitem{Bertolin2020}
 C.~Bertolin, \emph{Third kind elliptic integrals and $1$-motives}, J.~Pure Appl. Algebra \textbf{224} (2020), 106396.
+
+\bibitem{SilvermanAEC}
+J.~H. Silverman, \emph{The Arithmetic of Elliptic Curves},
+second edition, Graduate Texts in Mathematics 106, Springer, 2009.
 
 \bibitem{Baker1966}
 A. Baker, \emph{Linear forms in the logarithms of algebraic numbers},

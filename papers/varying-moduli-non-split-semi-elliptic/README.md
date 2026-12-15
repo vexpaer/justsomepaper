@@ -14,6 +14,10 @@ For an elliptic curve over a number field and a fixed logarithm of a nonzero alg
 
 Adjoining raw torsion sigma values to a torsion Serre collection of multiplicative rank D gives joint rank D+1 on square and hexagonal CM curves, and D+2 or D+3 on other CM curves. This bounds possible algebraic monomial relations, not transcendence degree, and does not solve the general field bound.
 
+## Raw sigma ranks in a single CM tower
+
+For m chosen levels of one good inert-prime cyclic isogeny tower, the three raw half-period sigma values on each level together have multiplicative rank 2m or 2m+1 modulo algebraic numbers. After discarding at most one level the upper rank is exact on every remaining finite set of levels. The increase is unconditional and does not rely on Serre factors; it does not assert polynomial independence.
+
 ## Dependency Boundary
 
 - **Framework proposed in the draft:** OpenAI's fixed-point period orbit theorem applies at number-field points; the draft's extension to arbitrary transcendental fibers is not established. The corrected torsion-extension rank bound uses the classical Schanuel inequality explicitly.

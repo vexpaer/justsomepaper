@@ -23,3 +23,7 @@ The numerical theorem concerns raw Serre values at a fixed algebraic elliptic po
 ## Joint CM torsion multiplicative rank (checked 2026-12-15)
 
 This result combines the classical inputs of [Nesterenko, Corollary 4](https://doi.org/10.1070/SM1996v187n09ABEH000158), [Baker](https://doi.org/10.1112/S0025579300003971), and [Wüstholz](https://annals.math.princeton.edu/1989/129-3/p03) with the [CM zero classification of Sebbar–Besrour](https://arxiv.org/abs/2611.14502). No priority is claimed for those inputs or for the general Schanuel conjecture. The theorem's bounded monomial-relation space is distinct from pointwise polynomial independence.
+
+## Raw sigma in a CM isogeny tower (checked 2026-12-15)
+
+Classical ingredients include the good-reduction formal group and height-two criterion (Silverman, Chapters IV–V), the cyclic kernel-sum identity used in isogeny computations, and the previously cited Baker, Wüstholz and Nesterenko results. The proof here combines the conductor-level inertia action and a strict kernel-sum trace defect to obtain unbounded multiplicative rank along one fixed tower. No priority is claimed for those ingredients, an exact polynomial-independence result, or the original Schanuel conjecture.

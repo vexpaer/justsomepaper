@@ -48,3 +48,9 @@ The multiplication trace uses the same classical completed zeta distribution pre
 ### Joint branching Serre and sigma extension (2026-12-15)
 
 The contribution claimed for this subsection is the row-by-row exact Serre rank and its simultaneous use with the sigma values on the same non-CM isogeny branches, with no coprimality between their primes. The Weierstrass Fourier series and division identities, Serre open image, toric/elliptic analytic-subgroup separation and Baker's logarithm theorem remain cited inputs; none is a novelty claim. See also the [classical zeta expansion](https://dlmf.nist.gov/23.8.E2). The finite-slope rank theorem is not a resolution of the manuscript's general non-split Schanuel statement.
+
+### Complete finite-slope trees (2026-12-15)
+
+The added claims are complete-row Serre independence across all depths and a simultaneous terminal-row compression for the sigma exponents. The proof uses the classical Weierstrass Fourier expansion and the same adelic and transcendence inputs as the same-prime theorem; the fiber-shift separation and the resulting rank comparison are the new arguments in this section. Neither claim resolves the general pointwise conjecture. Priority is provisional.
+
+For comparison, Kubert and Lang's [work on modular units and distribution relations](https://doi.org/10.1007/BFb0063941) concerns relations of normalized modular functions. Here the statement instead fixes an algebraic non-CM curve, uses arithmetic Galois separation of Serre exponents at distinct depths, and retains the base exponent triple for the raw sigma comparison.

@@ -55,7 +55,7 @@
 \maketitle
 
 \begin{abstract}
-This draft studies the varying-moduli non-split semi-elliptic problem and the Weierstrass $\sigma$-conjecture using the proposed arithmetic-monodromy framework. The general displayed field bound is false as printed: it counts split toric logarithms without including them in the field. The accompanying audit gives an explicit half-period counterexample and an exact comparison of the Serre and raw sigma fields after adjoining the missing exponential factors. Separate functional theorems give the exact transcendence degree of raw sigma values at torsion sections and their joint rank with normalized Serre factors, by comparing growth at cusps or along parabolic orbits. The cusp method also gives non-torsion results on fixed real Betti sections and an exact joint local rank formula for moving raw sigma and Serre factors, including arbitrarily large joint rank on algebraic Legendre multisections. A separate numerical CM benchmark recovers the modular nome from three half-period sigma values and gives exact relative rank one for the square and hexagonal cases. For a fixed numerical elliptic curve the Serre values of increasing torsion order have unbounded multiplicative rank modulo algebraic numbers. At fixed CM moduli adjoining raw torsion sigma values to a torsion Serre collection adds one multiplicative rank in the square and hexagonal cases, and two or three otherwise. Along a single inert-prime CM isogeny tower the raw torsion sigma values themselves have unbounded multiplicative rank. Without CM, a good supersingular tower instead gives joint multiplicative rank at least three per quotient level minus a uniform loss of six, with the fixed Serre rank added. A simultaneous version across finitely many CM and non-CM curves gives the sum of these per-level contributions up to a bounded global loss, without assuming independence of the base periods. A finite deletion set works for unbounded coprime Serre families. For non-CM curves, Fourier and sign separation give joint Serre and sigma growth on the same branching family over any sufficiently large prime, with a bounded loss only on the sigma side. The general arithmetic bounds remain unproved; no Lean formalization is claimed.
+This draft studies the varying-moduli non-split semi-elliptic problem and the Weierstrass $\sigma$-conjecture using the proposed arithmetic-monodromy framework. The general displayed field bound is false as printed: it counts split toric logarithms without including them in the field. The accompanying audit gives an explicit half-period counterexample and an exact comparison of the Serre and raw sigma fields after adjoining the missing exponential factors. Separate functional theorems give the exact transcendence degree of raw sigma values at torsion sections and their joint rank with normalized Serre factors, by comparing growth at cusps or along parabolic orbits. The cusp method also gives non-torsion results on fixed real Betti sections and an exact joint local rank formula for moving raw sigma and Serre factors, including arbitrarily large joint rank on algebraic Legendre multisections. A separate numerical CM benchmark recovers the modular nome from three half-period sigma values and gives exact relative rank one for the square and hexagonal cases. For a fixed numerical elliptic curve the Serre values of increasing torsion order have unbounded multiplicative rank modulo algebraic numbers. At fixed CM moduli adjoining raw torsion sigma values to a torsion Serre collection adds one multiplicative rank in the square and hexagonal cases, and two or three otherwise. Along a single inert-prime CM isogeny tower the raw torsion sigma values themselves have unbounded multiplicative rank. Without CM, a good supersingular tower instead gives joint multiplicative rank at least three per quotient level minus a uniform loss of six, with the fixed Serre rank added. A simultaneous version across finitely many CM and non-CM curves gives the sum of these per-level contributions up to a bounded global loss, without assuming independence of the base periods. A finite deletion set works for unbounded coprime Serre families. For non-CM curves, Fourier and sign separation give joint Serre and sigma growth on the same branching family over any sufficiently large prime, with a bounded loss only on the sigma side. The complete tree retains every Serre value, and the earlier sigma rows reduce to the terminal rows and three common base directions. The general arithmetic bounds remain unproved; no Lean formalization is claimed.
 \end{abstract}
 
 \section{Introduction and Main Results}
@@ -1904,6 +1904,143 @@ There is no relation supported on Serre values alone, so deleting
 sigma triples in the support of successive relations removes the
 whole relation space in at most six steps while retaining every
 Serre value. This proves the stated multiplicative bounds only.
+\end{proof}
+
+\subsection{The complete finite-slope tree, without branch deletions}
+\label{sec:full-serre-tree}
+
+\begin{theorem}\label{thm:full-serre-tree}
+In Theorem~\ref{thm:joint-serre-sigma-branching} one can retain every
+Serre parameter \(Q_{p^i,j}\) in every finite-slope row at every depth.
+For each sufficiently large prime \(p\), choose a last depth \(a_p\ge1\),
+with only finitely many primes represented. Put
+\[
+ M=\sum_p\sum_{i=1}^{a_p}p^i,
+ \qquad H=\sum_p p^{a_p}.
+\]
+The \(dM\) Serre values from the complete trees have exact
+multiplicative rank \(dM\) modulo algebraic numbers. Adjoining
+the half-period sigma triples at \emph{all} the same levels gives
+joint rank in the interval
+\[
+                    [\,dM+3H-6,\ dM+3H+3\,].
+\]
+In particular, including earlier sigma levels can add at most three
+to the rank obtained from the same Serre values and terminal sigma
+rows. These three possible directions come from a single common base
+triple, not a new triple at each prime. If some represented tree has
+depth at least two, the all-level sigma span equals the span of the
+terminal sigma rows together with that base triple.
+\end{theorem}
+
+\begin{proof}
+We strengthen the Serre independence over the same regular field
+as before. Fix a prime \(p\), let \(a\ge2\) be the highest active
+depth, and write \(q=p^a\), \(m=p^{a-1}\). The averaging projection
+for the translations \(j\mapsto j+rm\), \(0\le r<p\), fixes all lower
+rows. Subtracting this projection from an alleged relation and using
+the full-row injectivity of Theorem~\ref{thm:joint-serre-sigma-branching}
+shows that its highest-depth coefficients are constant on each
+parent fiber. It remains to eliminate those constants.
+
+For a fixed positive integer \(s\) with \(s<p-1\), the diagonal
+Galois action with entries \(1,1+sm\) fixes all lower rows. It changes
+the highest-depth fiber average to
+\[
+ U_s(J)=\frac1p\sum_{r=0}^{p-1}
+ B\!\left(\frac{\Omega(J+rm+(1+sm)\tau)}{q}\bmod L\right),
+ \qquad 0\le J<m .
+\]
+Here \(U_0\) is the original average. Thus a relation on the top fiber
+constants yields a relation on \(U_0(J)-U_s(J)\). These differences
+are equivariant on the parent affine permutation module:
+\(\left(\begin{smallmatrix}u&v\\0&1\end{smallmatrix}\right)\)
+acts on the first coordinate modulo \(m\) by \(J\mapsto uJ+v\),
+because the second coordinate is \(1\) modulo \(m\). We show that
+every affine summand survives the difference map.
+
+Use \(T=e^{2\pi i\tau}\) as before. The Fourier expansion at
+\(z=(J+rm+(1+sm)\tau)/q\) is valid since
+\(0<\Im z<\Im\tau\). Averaging over \(r\) retains only multiples of
+\(p\) in its frequency. After multiplying by \(\Omega/(-2\pi i)\),
+taking the \(J\)-Fourier coefficient at \(1\le k\le m/2\) and
+dividing by \(T^{k/m}\), the result is
+\[
+ \sum_{\ell\ge0}
+ \frac{T^{sk+\ell(1+sm)}}{1-T^{p(k+\ell m)}}
+ -
+ \sum_{\ell\ge0}
+ \frac{T^{(p-s)(m-k)-1+\ell((p-s)m-1)}}{1-T^{p(m-k+\ell m)}} .
+\]
+Uniformly in \(m\ge p\) and \(1\le k\le m/2\), this equals
+\(T^{sk}/(1-T^{1+sm})+O_{\tau,s}(|T|^{p-1})\) for fixed \(s\)
+and large \(p\). Indeed replacing the positive denominators by
+\(1\) costs a geometric error of order \(|T|^p\), and the negative
+series starts at exponent at least \((p-s)m/2-1\). At \(s=0\) the
+main term is the nonzero constant \(1/(1-T)\).
+Choose \(s\ge1\) once so that
+\(2|T|^s < (2|1-T|)^{-1}\). The shifted main term then has modulus
+less than half the unshifted main term for all sufficiently large
+\(p\), uniformly in \(k,m\). Thus the difference is nonzero in
+all the needed nonconstant Fourier layers, taking the powers of
+\(p\) representing each valuation.
+
+For the constant coefficient, the normalized mean of \(U_s\) is
+\[
+ \frac12-\frac{s+1/m}{p}
+ +\sum_{\ell\ge1}
+ \frac{T^{\ell(1+sm)}-T^{\ell((p-s)m-1)}}{1-T^{p\ell m}} .
+\]
+Its limit, uniform in \(m\ge p\), is \(1/2+T/(1-T)\) for
+\(s=0\) and \(1/2\) for the chosen positive \(s\).
+The difference is again nonzero. The same affine
+multiplicity-free argument as before now makes
+\(\{U_0(J)-U_s(J):0\le J<m\}\) linearly independent over the
+regular field. This eliminates the highest row in full. Descend,
+using the earlier depth-one injection as the base case.
+Independent local actions at each prime and the same odd scalar
+\(-I\) separate these Serre rows both from other primes and from
+all the sigma terms. The analytic subgroup theorem therefore gives
+the exact Serre rank. The previous Baker argument with the terminal
+sigma rows still applies when the Serre collection uses every
+depth, proving the lower bound.
+
+For the upper bound we explicitly compress the sigma terms.
+Let \(A_C\) and \(A_0\) be as in
+Theorem~\ref{thm:branching-isogenies}; let the terminal depths vary
+by prime as in the statement. At each quotient \(C=(q,j)\) use
+the rationally equivalent triple of half-period exponents
+\[
+ X_C=(A_C,\ 2\tau A_C-2\pi i q,\
+                    \tau^2 A_C-2\pi i q\tau).
+\]
+Indeed apply \((E_1,E_2,E_3)\mapsto
+(E_1,qE_2-2jE_1,q^2E_3-jqE_2+j^2E_1)\) to the earlier triple.
+Use \(X_0=(A_0,2\tau A_0-2\pi i,\tau^2 A_0-2\pi i\tau)\) at
+the common base. The trace relation for the kernel sums yields,
+for a finite-slope parent \(D\) of positive depth,
+\[
+  \sum_{\overline C=D}X_C=p(p+1)X_D-p^2 X_{\overline D}.
+\]
+Here the terms proportional to \(q\) themselves obey the same
+identity, including at depth one with parent \(X_0\).
+For descendants \(r\) levels below \(D\), their mean vector is
+\[
+ X_{\overline D}
+  +\frac{p^{r+1}-1}{p-1}(X_D-X_{\overline D}).
+\]
+This solves the mean recurrence with characteristic roots \(1,p\)
+given by the one-level trace. Set \(r\) to reach the terminal row
+and solve for \(X_D\), beginning at depth one with known symbolic
+base vector \(X_0\), then proceed down the tree.
+Thus all earlier triples belong to the rational span of the
+terminal triples and the single base triple. Conversely, if some
+tree has depth at least two, use a depth-one node in the displayed
+mean identity with positive \(r\). The coefficient of \(X_0\) is
+nonzero, so its triple belongs to the all-level span. Passing to exponentials
+modulo algebraic factors changes the rank by no more than those
+three possible directions. This proves the upper bound and the
+claimed comparison with terminal sigma rows.
 \end{proof}
 
 \section{Varying-Moduli Legendre Family and Exact Serre Maurer--Cartan Cancellation}

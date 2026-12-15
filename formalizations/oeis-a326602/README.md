@@ -34,6 +34,10 @@ The mathematical argument was publicly recorded on November 1, 2026 in [truretur
 - [OEIS A323557](https://oeis.org/A323557), a related series; [AlphaProof Nexus Lean proof](https://github.com/google-deepmind/alphaproof-nexus-results/blob/main/APNOutputs/OEIS/oeis_323557_conjecture_0.lean) for its distinct pronic-index parity implication uses a related involution argument.
 - [Citation metadata](CITATION.cff). Cite the version-specific Zenodo DOI when available. The paper-specific release tag is `oeis-a326602-v1.0.0`.
 
+## Palomar registration
+
+**Palomar registration:** [`PALOMAR-2026-12-15-000031`](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000031&version=1) (registered 2026-12-15, version 1; isolated snapshot commit `7b9ebdd76af2e155e94db8c11feafbc2a23fc5be`, project path `oeis-326602`). Verification status: mechanically verified by Palomar (Comparator and the independent checkers con-ron and nanoda; [verification run](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49032076520)); the automated editorial review recorded outcome `neutral` (no blocking problem, one non-blocking provenance warning). Registration records machine-checked verification, not endorsement or novelty.
+
 ## License
 
 Lean source retains its Apache-2.0 notice; see [LICENSE](LICENSE). Original manuscript materials are available under [CC BY 4.0](LICENSE-PAPER). Third-party dependencies retain their own licenses.

@@ -35,14 +35,14 @@
 
 \title{Asymptotic Rank and Asymptotic SLOCC Irreversibility of Simple Euclidean Jordan Observable Algebras, the Exceptional Albert Algebra, and Bosonic Symmetric Quantum States}
 \author{Ximing Wang}
-\date{December 14, 2026}
+\date{December 15, 2026}
 
 \renewcommand{\labelitemi}{\ensuremath{\bullet}}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We give asymptotic-rank lower bounds for simple Euclidean Jordan multiplication tensors and the exceptional Cartan cubic. All three classical matrix families, including their traceless restrictions, have rank growth $\Theta(n^{\omega(\C)})$. New traceless sufficient thresholds for rank above local dimension are $10,32,14$ in the complex, real-symmetric and quaternionic cases, respectively. Rational entropy certificates give rank greater than $29.866$ for the $27$-dimensional Cartan cubic and greater than $28.229$ for the $26$-dimensional traceless Albert trace cubic. These bounds imply asymptotic Waring-rank and SLOCC-irreversibility statements in the stated ranges. Exact ranks and unlisted small cases are not determined. No Lean formalization is claimed.
+We give asymptotic-rank lower bounds for simple Euclidean Jordan multiplication tensors and the exceptional Cartan cubic. All three classical matrix families, including their traceless restrictions, have rank growth $\Theta(n^{\omega(\C)})$. The traceless rank is above local dimension for all complex sizes $n\ge3$, all real-symmetric sizes $n\ge12$, and quaternionic sizes $n=3$ and $n\ge5$. Large tight torus restrictions give subrank within $O(n)$ of the local dimension in all three families. Rational entropy certificates give rank greater than $29.866$ for the $27$-dimensional Cartan cubic and greater than $28.229$ for the $26$-dimensional traceless Albert trace cubic. These bounds imply asymptotic Waring-rank and SLOCC-irreversibility statements in the stated ranges. Exact ranks and unlisted small cases are not determined. No Lean formalization is claimed.
 \end{abstract}
 
 \section{Introduction and Historical Context}
@@ -60,7 +60,7 @@ Every simple Euclidean Jordan algebra $\mathcal{J}$ carries an associative trace
 Two long-standing open questions in quantum information theory and algebraic complexity converge on these totally symmetric tensors:
 \begin{itemize}
 \item \emph{Asymptotic rank of Dicke and Coppersmith--Winograd states.} Vrana and Christandl~\cite{VC15} determined the asymptotic SLOCC conversion rate from $\GHZ$ to $W$ and qubit Dicke states, and explicitly noted in Section~IV that ``it would be desirable to find the asymptotic rank of any Dicke state $D_{\lambda,k}$. Unfortunately, this appears to be difficult,'' citing Coppersmith and Winograd's conjecture~\cite{CW90} that $\omega(\GHZ_3, D_{(1,1,1)}) = 1$ (equivalently $\Rtilde_\C(D_{(1,1,1)}) = 3$). Because $|D_{(1,1,1)}\rangle$ is tight with $\Qtilde_\C(|D_{(1,1,1)}\rangle) = 3$, all flattening ranks and all Christandl--Vrana--Zuiddam (CVZ) quantum functionals~\cite{CVZ23} equal $3$, leaving even its asymptotic SLOCC irreversibility open prior to the Euclidean spectral framework of~\cite{OpenAI379} (where the balanced $q=2,\dots,7$ separation for $cw_q$ and $|D_{(1,1,1)}\rangle$ was already recorded by Tomar).
-\item \emph{Strassen's asymptotic rank conjecture for totally symmetric tensors and Jordan algebras.} Strassen's asymptotic rank conjecture~\cite{Str94} predicted that every concise tight or algebraically structured $d\times d\times d$ tensor has $\Rtilde_\C(T) = d$. For totally symmetric tensors (bosonic tripartite states), the asymptotic Waring rank $\RS(F) = \lim_{N\to\infty} R_S(F^{\otimes N})^{1/N}$ satisfies $\RS(F) \ge \Rtilde_\C(T_F)$, so refuting $\Rtilde_\C(T_{\mathcal{J}}) = \dim \mathcal{J}$ simultaneously refutes Strassen's conjecture for totally symmetric tensors and establishes superlinear asymptotic Waring rank.
+\item \emph{Strassen's asymptotic rank conjecture for totally symmetric tensors and Jordan algebras.} Strassen's tight-tensor conjecture~\cite{Str94} predicted equality with local rank for tight tensors. We compare Jordan tensors with the extended flattening-rank equality for concise tensors, and do not assume these full Jordan tensors have tight scalar support. For totally symmetric tensors (bosonic tripartite states), the asymptotic Waring rank $\RS(F) = \lim_{N\to\infty} R_S(F^{\otimes N})^{1/N}$ satisfies $\RS(F) \ge \Rtilde_\C(T_F)$, so a strict rank separation also gives a strict asymptotic Waring-rank separation for the corresponding cubic.
 \end{itemize}
 
 We distinguish Tomar's previously recorded balanced small-Coppersmith--Winograd bounds (Remark 7.2) and the known Euclidean spectral construction from the Jordan restrictions and the new rational witnesses. We do not infer tightness of the full Jordan tensors.
@@ -164,7 +164,7 @@ We now determine the asymptotic rank exponents and prove Strassen refutations fo
 
 \subsection{Complex Hermitian Observable Algebras $M_n(\C)^+$ for All $n \ge 2$}
 
-\begin{theorem}[Complete refutation and exact exponent for $M_n(\C)^+$]\label{thm:Mn}
+\begin{theorem}[Rank separation and exact growth exponent for $M_n(\C)^+$]\label{thm:Mn}
 For the complex Hermitian observable Jordan algebra $M_n(\C)^+$ of dimension $n^2$:
 \begin{enumerate}
 \item For \emph{every} integer $n \ge 2$, $\Rtilde_\C(T_{M_n(\C)^+}) > n^2$. Specifically:
@@ -243,6 +243,72 @@ Let $T^0$ denote restriction to the trace-zero subspace. In the off-diagonal blo
 
 To obtain $\omega(\C)$ rather than just $9/4$, use a spectral point $\phi_\ast$ maximizing $\langle2,2,2\rangle$. Its three pair-label exponents sum to $\omega(\C)$ by multiplicativity, and each pair-label value is a power of its dimension by integer monotonicity and multiplicativity. Permutation invariance is unnecessary: one rectangular dimension is $b$ (or $2b$) and the other two are equal. The position of that exceptional edge dimension is determined by the leg of grade zero. In the uniform off-diagonal marginals each such leg position has frequency $1/3$, and the central block has zero frequency throughout the fiber. Thus the geometric mean of the rectangular block values is at least $m^{\omega(\C)/3}$ on the full fiber. Lemma~\ref{lem:tight} gives $3m^{\omega(\C)/3}=\Omega(n^{\omega(\C)})$ for all full and traceless families. The existing matrix-product upper bound applies by restriction.
 
+
+\subsection{Trace compensation without losing a rectangular coordinate}
+\label{sec:trace-full}
+The compensator may be placed in the \emph{other} diagonal block as a scalar, rather than reserved inside \(A\). In the complex split \(n=a+b\), set \(B=-(\tr A/b) I_b\). On the \((0,1,-1)\) block the trace simplifies, up to the nonzero factor \(1/2\), to
+\[
+\tr\!\left[\left(A-\frac{\tr A}{b} I_a\right) P R\right].
+\]
+On the traceless summand of \(M_a\) the displayed linear map is the identity, and on the scalar line its multiplier is \(1-a/b\). If \(a\ne b\), this block therefore restricts to the \emph{full} \(\langle a,a,b\rangle\).
+
+For the orthogonal or symplectic isotropic split put \((u,v)=(a,b)\) or \((2a,2b)\), respectively, and let \(\epsilon=1\) or \(-1\). The form matrix is
+\[
+G=\begin{pmatrix}0&0&I_u\\0&J&0\\ \epsilon I_u&0&0\end{pmatrix},\qquad J^T=\epsilon J.
+\]
+Grade zero is \(\operatorname{diag}(A,B,A^T)\) with \(B\) self-adjoint for \(J\). The \(+1\) blocks of the operator are \(P,J^{-1}P^T\) with \(P\) of size \(u\times v\), and the \(-1\) blocks are \(R,R^T J\), respectively. Direct multiplication gives \(\tr(APR)+\tr(BRP)\) for the polarized cubic. Setting \(B=-(2\tr A/v)I_v\) makes the full operator traceless and replaces \(A\) by \(A-(2\tr A/v)I_u\). This is invertible exactly when \(v\ne2u\), equivalently \(b\ne 2a\), and then the rectangular product is \(u^2v\). This change is made separately in each block restriction used for the lower bound; it need not be a simultaneous change in all blocks.
+
+\subsection{The outer grades improve the traceless thresholds}
+For \(n=2a+b\) in the last two families, retain all five grades \(-2,-1,0,1,2\) and use the scalar compensator above in the blocks of types \(\mathrm{perm}(-1,0,1)\). The additional types \(\mathrm{perm}(-2,1,1)\) and \(\mathrm{perm}(2,-1,-1)\) contain bilinear product tensors on two copies of \(\C^u\) tensored with a rank \(v\) pairing. Indeed a grade \(-2\) matrix has only the bottom-left block \(C\), with \(C^T=\epsilon C\). Two grade \(+1\) blocks \(P,D\) give, after polarization, \(\tr(CP J^{-1}D^T)\): the term with \(P,D\) interchanged is equal by the two \(\epsilon\)-symmetries. Interchanging the two isotropic end spaces gives the other type. Thus these blocks are the symmetric-product tensor \(\mathcal B_u^+\) or exterior-product tensor \(\mathcal B_u^-\), tensored with the two-leg \(v\)-pairing in the corresponding positions.
+
+For \(u=r+s\), take \(r=\lfloor u/2\rfloor\), \(s=u-r\). The product tensor itself has four tight blocks with grade support \((0,0,0),(0,1,1),(1,0,1),(1,1,2)\); the middle two are the rectangular outer products with value \((rs)^{3/4}\). Assume \(r\ge1\) in the symmetric case or \(r\ge2\) in the exterior case. The same-side blocks have value at least \(l\), where \(l=r\) for the symmetric tensor or for exterior \(r\ge3\), and \(l=2^{3/4}\) for exterior \(r=2\). In fact the full scalar support of the symmetric/exterior product is tight: choose integer Sidon labels so that different unordered pairs, including allowed squares, have different sums. A uniform law on allowed ordered pairs has uniform input marginals and output entropy at least input entropy for the symmetric tensor (each output mass is at most \(2/r^2\), with the case \(r=1\) immediate) and for the exterior tensor with \(r\ge3\) (each output mass is \(1/\binom r2\)). For the exterior tensor on dimension 2 use its exact rank-two matrix pairing value. This proves the block values, including the larger same-side block by restriction. Assign weights \(1/8,3/8,3/8,1/8\) to the four blocks. Both input marginals are \((1/2,1/2)\) and the output marginal is \((1/8,3/4,1/8)\) of entropy \(h(1/4)+1/4>1\); the joint fiber is fixed by the extreme output grades. Hence
+\[
+\phi_0(\mathcal B_u^\epsilon)\ge 2l^{1/4}(rs)^{9/16}.
+\]
+For the exterior case \(u=2\) use \(\phi_0(\mathcal B_2^-)=2^{3/4}\) directly. All these lower bounds also hold after any permutation of the three legs, since the construction used only permutation-independent pair values and minimum marginal entropy.
+
+Let \(\beta_1=(u^2v)^{3/4}\) and let \(\beta_3\) be the above bound for \(\phi_0(\mathcal B_u^\epsilon)\) times \(v^{3/4}\). For a parameter \(q\), put total mass \(1-q\) on the first type and mass \(q\) on the two outer types, uniformly within each type and sign. In every leg the marginal is \(q/6,1/3,(1-q)/3,1/3,q/6\), in increasing grade order. Every nonzero triple contains at most two absolute grade-one entries. The marginal forces the expected count to be exactly two, so \emph{every} distribution in the marginal fiber uses only the first and outer types. The total absolute grade-two count fixes the outer frequency \(q\). Lemma~\ref{lem:tight}, with rational approximation if needed, yields after maximizing the one-variable entropy
+\begin{equation}\label{eq:jordan-five}
+\phi_0(T^0)\ge 3\max_{0\le q\le1} 2^{(h(q)+q)/3}\beta_1^{1-q}\beta_3^q
+=3(\beta_1^3+2\beta_3^3)^{1/3}.
+\end{equation}
+Here the optimizer is \(q=2\beta_3^3/(\beta_1^3+2\beta_3^3)\). In particular, no value estimate for the grade-zero cubic or for \(\mathrm{perm}(-2,0,2)\) is needed.
+
+\begin{theorem}[Sharper classical traceless ranges]\label{thm:traceless-new}
+Over \(\C\), the asymptotic rank exceeds the traceless local dimension for \(M_n^+\) at every \(n\ge3\), for \(\Sym_n\) at every \(n\ge12\), and for the quaternionic family at \(n=3\) and every \(n\ge5\). For example the last two lower bounds are \(>78.47\) at real-symmetric \(n=12\) (dimension \(77\)) and \(>45.98\) at quaternionic \(n=5\) (dimension \(44\)). These are sufficient ranges, not failures in the untreated cases.
+\end{theorem}
+\begin{proof}
+Use \(a=\lfloor 2n/3\rfloor\) in the complex case (replace it by \(3\) for \(n=4\)) and \(a=\lfloor(n+1)/3\rfloor\) in the other two cases; the compensation multipliers are nonzero in the stated ranges. The complex bound is \(3(a^2b)^{3/4}\) using the six grade-one blocks. The new checker verifies the strict inequalities against the precise traceless dimensions up to \(63\) by integer roots. For \(n\ge64\) the weaker compensated bounds already given above suffice. This proves the full stated ranges.
+\end{proof}
+
+\subsection{Exact subrank of large torus restrictions}
+Let \(d_0\) be the traceless local dimension. The following bounds use ordinary torus weights and tight support, independently of the Euclidean lower bound on rank:
+\begin{equation}\label{eq:jordan-subrank}
+\begin{array}{c|c|c}
+\text{class}&\text{range}&\text{lower bound on }\widetilde Q(T^0)\\ \hline
+M_n^+ & n\ge3 & n(n-1)+1\\
+\Sym_n & n=2m,\ m\ge3;\quad n=2m+1,\ m\ge2 &
+n(n+1)/2-\lceil n/2\rceil+1\\
+\Herm_n(\HH)_\C & n\ge3 & 2n(n-1)+1 .
+\end{array}
+\end{equation}
+For each lower bound the restriction described below has exact asymptotic subrank equal to that number; no exact claim is made for the ambient tensor.
+
+The nonzero weight spaces in these three cases are lines. Keep them all, and keep a single generic traceless zero-weight diagonal line \(H\). Trace invariance forces the sum of three weights on any supported triple to be zero, so a generic integer linear functional on the weight lattice gives injective tight labels. The triples \((H,w,-w)\) are all supported. For matrix units \(E_{ij},E_{ji}\) the coefficient is proportional to \(h_i+h_j\). For orthogonal symmetric products in a hyperbolic basis, the same coefficient is the sum of the diagonal eigenvalues on the two labels (with repetitions allowed); for symplectic exterior products of two distinct nonpaired labels it is likewise a nonzero multiple of that sum. These assertions follow by composing the rank-one operators defined by the given orthogonal or symplectic form; explicitly the two opposite root operators pair the two basis labels with their duals, with the same eigenvalue on each hyperbolic pair. Each indicated linear form is nonzero on the trace-zero diagonal hyperplane in the stated ranges, so choose \(H\) off those finitely many hyperplanes.
+
+For \(M_n^+\), all nonzero weights \(e_i-e_j\) are one permutation orbit; \(E_{ij},E_{jk},E_{ki}\) for distinct indices give a supported triple wholly in this orbit. For the symplectic case the nonzero weights are \(\pm e_i\pm e_j\) for \(i<j\), a single signed-permutation orbit. The same cycle occurs in the \(M_n^+\) block \(\operatorname{diag}(A,A^T)\) of the \(2n\)-dimensional symplectic self-adjoint model. Average within the indicated orbit and over permutations of the three legs to obtain uniform nonzero marginals.
+
+For the orthogonal case use an isotropic basis \(u_i,u_{-i}\) and, in odd dimension only, a unit vector \(u_0\) paired with itself. The symmetrized rank-one operator \(x\odot y\) acts by \(z\mapsto x B(y,z)+y B(x,z)\) for the ambient form \(B\). Nonzero weights are the long weights \(\pm2e_i\), the cross weights \(\pm e_i\pm e_j\) for distinct indices, and in odd dimension the single weights \(\pm e_i\). Each type is one signed-permutation orbit. Three supported shapes are
+\[
+(2e_i,-e_i+e_j,-e_i-e_j),\quad
+(e_i-e_j,e_j-e_k,e_k-e_i),\quad
+(-2e_i,e_i,e_i)
+\]
+(the last only in odd dimension), with distinct indices where displayed. For each triple, cyclically pair the three required adjacent labels using \(B(u_i,u_{-i})=1\) and \(B(u_0,u_0)=1\); this supplies a nonzero term in the trace, and all contributions of these chosen basis products have the same nonnegative sign. In even dimension the long fraction of nonzero weights is \(1/m\). Mix the signed-permutation orbit of the first triple with probability \(3/m\) and the second with the remainder (when its coefficient is zero it is not needed). In odd dimension the long and single fractions are each \(1/(m+1)\); give the first and third triples \(3/[2(m+1)]\) each, and the second the remainder, which is zero when \(m=2\). This makes all nonzero weights equiprobable in each leg.
+
+Finally if \(D\) is the number of retained weights including the one zero line, mix the resulting distribution with mass \(3/D\) on the uniformly distributed triples \((H,w,-w)\), also averaging leg positions. Every leg is then uniform on \(D\) lines. The tight-support theorem gives \(\widetilde Q\ge D\), and local dimensions of the restriction give equality. Counting the retained weights proves~\eqref{eq:jordan-subrank}. In particular, in all three classical families, for both full and traceless tensors, \(\widetilde Q/d=1-O(1/n)\) for their respective local dimension \(d\). Together with the rank growth this proves that their asymptotic SLOCC irreversibility, expressed as \(\log \widetilde R/\log \widetilde Q\), tends to \(\omega(\C)/2\) as \(n\) grows.
+
+
 \section{The Exceptional $27$-Dimensional Albert Algebra and $E_6$ Cartan Cubic}
 
 The unique exceptional simple Euclidean Jordan algebra is the $27$-dimensional Albert algebra $\mathfrak{h}_3(\OO)_\C$, whose elements are $3\times 3$ Hermitian octonionic matrices
@@ -312,7 +378,7 @@ Applying Lemma~\ref{lem:tight} with the rational weights $P(0,2,1)=P(2,0,1)=\fra
 The $C$ fiber is fixed by the extreme output degrees and remaining row counts; the $W$ fiber by the degree-zero row and column, then the extreme remaining degree counts; the spinor fiber by its degree-zero row and column, then degree-four counts. The outer Cartan fiber need not be unique: the total count of the $4$ weight determines its quadratic-block frequency, and each of the other blocks has the same lower bound. Thus the certificate uses the actual minimum marginal entropy, not an entropy average. Finally, applying Lemma~\ref{lem:tight} to the five degree-$5$ blocks of $\Gamma_{16,16,10}$ with the rational weights $P(0,4,+1)=P(4,0,+1)=\frac{1}{40}$, $P(2,2,+1)=\frac{229}{500}$, and $P(2,4,-1)=P(4,2,-1)=\frac{123}{500}$ yields $\phi(\Gamma_{16,16,10}) \ge 14.93736$
 \end{proof}
 
-\begin{theorem}[Refutation of Strassen's conjecture for the Albert algebra and $E_6$ Cartan cubic]\label{thm:albert}
+\begin{theorem}[Rank separation for the Albert algebra and $E_6$ Cartan cubic]\label{thm:albert}
 Let $\mathfrak{h}_3(\OO)_\C$ be the $27$-dimensional exceptional Albert Jordan algebra, $\mathfrak{h}_3(\OO)_\C^0$ its $26$-dimensional traceless subspace, and $\det_{\mathfrak{h}_3(\OO)_\C}$ the $E_6$-invariant Cartan cubic. Then:
 \begin{enumerate}
 \item $\Rtilde_\C\bigl(\det_{\mathfrak{h}_3(\OO)_\C}\bigr) \ge \phi\bigl(\det_{\mathfrak{h}_3(\OO)_\C}\bigr) \ge 29.86649 > 27$.
@@ -348,6 +414,8 @@ For $|\Psi_{M_n(\C)^+}\rangle$, $|\Psi_{\Sym_n(\C)}\rangle$, and $|\Psi_{\Herm_n
 \end{corollary}
 
 \section{Independent Verification}
+The five-grade improvements and torus support certificates are checked separately by \texttt{verify\_five\_grade.py}, including exact integer-root comparisons and exact matrix identities for both isotropic forms.
+
 The script \texttt{verify\_strengthened.py} bounds logarithms by rational intervals and checks the four nested witnesses and dimensional comparisons exactly. The original octonion and Clifford numerical diagnostics are retained in \texttt{verify\_round17.py}; their previous numerical bounds are superseded. No Lean formalization is claimed.
 
 \begin{thebibliography}{99}

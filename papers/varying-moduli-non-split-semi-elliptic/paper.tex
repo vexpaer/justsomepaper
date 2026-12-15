@@ -55,7 +55,7 @@
 \maketitle
 
 \begin{abstract}
-This draft studies the varying-moduli non-split semi-elliptic problem and the Weierstrass $\sigma$-conjecture using the proposed arithmetic-monodromy framework. The general displayed field bound is false as printed: it counts split toric logarithms without including them in the field. The accompanying audit gives an explicit half-period counterexample and an exact comparison of the Serre and raw sigma fields after adjoining the missing exponential factors. Separate functional theorems give the exact transcendence degree of raw sigma values at torsion sections and their joint rank with normalized Serre factors, by comparing growth at cusps or along parabolic orbits. The cusp method also gives non-torsion functional results on fixed real Betti sections. None is a pointwise result. The general arithmetic bounds remain unproved; no Lean formalization is claimed.
+This draft studies the varying-moduli non-split semi-elliptic problem and the Weierstrass $\sigma$-conjecture using the proposed arithmetic-monodromy framework. The general displayed field bound is false as printed: it counts split toric logarithms without including them in the field. The accompanying audit gives an explicit half-period counterexample and an exact comparison of the Serre and raw sigma fields after adjoining the missing exponential factors. Separate functional theorems give the exact transcendence degree of raw sigma values at torsion sections and their joint rank with normalized Serre factors, by comparing growth at cusps or along parabolic orbits. The cusp method also gives non-torsion results on fixed real Betti sections and an exact local rank formula for moving Tate sections, including arbitrarily many independent raw sigma values on algebraic Legendre multisections. None is a pointwise result. The general arithmetic bounds remain unproved; no Lean formalization is claimed.
 \end{abstract}
 
 \section{Introduction and Main Results}
@@ -509,6 +509,110 @@ The non-rational Betti sections need not descend as single-valued
 sections of a modular curve. All statements here are on the upper
 half-plane, for fixed real Betti coordinates, not for arbitrary
 elliptic logarithms or numerical values at a fixed modulus.
+
+
+\subsection{Exact local rank for moving Tate sections}
+Fix \(Q=e^{2\pi i\tau}\) near a split multiplicative cusp, and choose an
+even positive integer \(N\). Write \(w=Q^{1/N}\) on the upper-half-plane
+lift, let \(\mathcal M_w\) be the field of meromorphic germs at \(w=0\),
+and put \(K_{\rm Tate}=\mathcal M_w(\tau)\). Here \(\eta_1\) denotes the
+quasi-period for \(1\) on \(\mathbb Z+\mathbb Z\tau\). After enlarging \(N\)
+if necessary, consider moving lifts
+\[
+ p_j=b_j\tau+A_j(w),\qquad 0\le b_j<1,\quad Nb_j\in 2\mathbb Z,
+\]
+with \(A_j\) holomorphic at zero. Assume that no \(p_j\) is identically a
+lattice point. This form is obtained by taking a logarithm of a nonzero Tate
+coordinate \(Q^{b_j}u_j(w)\), with \(u_j\) a holomorphic unit. The calculation
+below is analytic on the lifted punctured disk; the algebraic example uses
+the Legendre family.
+
+\begin{theorem}[Moving Tate-section rank]\label{thm:moving-tate-sigma}
+The transcendence degree of \(K_{\rm Tate}(\sigma(p_1),\ldots,\sigma(p_h))\)
+over \(K_{\rm Tate}\) is the dimension of the rational span of the images
+of the following pairs:
+\[
+ \left(\tfrac12 \eta_1 b_j^2,\ \eta_1 b_j A_j(w)\right)
+ \quad\text{in}\quad
+ \mathcal M_w^2/\bigl(\{0\}\times 2\pi i\,\mathbb Q/N\bigr).
+\]
+In particular, equal nonzero slopes need not bound this rank: for every
+\(h\) one can take \(h\) algebraic Legendre multisections with a common
+slope and obtain rank \(h\).
+\end{theorem}
+
+\begin{proof}
+The theta product \cite[\S23.8]{DLMFWeierstrass} gives
+\[
+ \sigma(p_j)=H_j(w)\exp\bigl(\alpha_j(w)\tau^2+\beta_j(w)\tau\bigr),
+ \qquad
+ \alpha_j=\tfrac12\eta_1 b_j^2,\quad \beta_j=\eta_1 b_j A_j.
+\]
+Indeed, after removing \(e^{\eta_1p_j^2/2}\), the sine and theta products
+are meromorphic in \(w\): \(e^{\pi i p_j}=w^{Nb_j/2}e^{\pi i A_j}\)
+and the remaining factors converge normally for \(w\) small since
+\(0\le b_j<1\). The factor \(e^{\eta_1 A_j^2/2}\) is holomorphic and is
+included in \(H_j\), which is a nonzero meromorphic germ. Rational
+dependencies in the displayed quotient give, after clearing denominators
+and taking a power, monomial relations over \(K_{\rm Tate}\) because
+\(\exp(2\pi i\tau/N)=w\).
+
+For the converse, take finitely many exponent pairs \((\alpha,\beta)\)
+obtained by multiplying generators, no two equivalent modulo the indicated
+rational line. Suppose their exponentials satisfy a linear relation over
+\(K_{\rm Tate}\) and clear denominators to get nonzero polynomial
+coefficients in \(\tau\) over \(\mathcal M_w\). Fix \(\tau_0\) with large
+imaginary part, away from coefficient poles and zeros of the leading
+polynomial coefficients, and evaluate at \(\tau=\tau_0+kN\),
+\(k=1,2,\ldots\). The coefficients of each polynomial and of the exponents
+are frozen because \(w\) is unchanged. Each term is now a nonzero polynomial
+in \(k\) times
+\[
+ \exp\bigl(N^2\alpha k^2+N(2\tau_0\alpha+\beta)k\bigr)
+\]
+and a nonzero constant. Distinct \(\alpha\)'s are distinct real multiples
+of the nonconstant function \(\eta_1\); choose \(\tau_0\) with
+\(\Re\eta_1(\tau_0)\ne0\), so their quadratic growth rates differ. Among
+equal \(\alpha\)'s choose \(\tau_0\) also so that
+\(\exp(N(\beta-\beta'))\ne1\) for every pair. This is possible: the forbidden
+zeros are discrete unless the difference is identically in
+\(2\pi i\mathbb Z/N\), which was excluded. The relation holds throughout the
+lift by analytic continuation, hence on all these translates.
+
+Order the terms first by their real quadratic growth, then by their
+real linear growth, then by polynomial degree. Divide by the common
+exponential and power of \(k\) of the largest group (the quadratic factor
+is identical within that group). Smaller terms tend to zero. The surviving
+sum is a finite nonzero sum of distinct unit-modulus geometric sequences
+with constant coefficients. It cannot tend to zero: the Ces\`aro mean
+of its squared absolute value tends to the sum of the squared absolute
+coefficients. This contradiction proves monomial independence for a
+rational basis of the quotient, and hence the exact rank.
+
+For explicit algebraic multisections, use the Legendre parameter
+\(\lambda(\tau)=16 Q^{1/2}+O(Q)\). Put
+\(\kappa^2=e_1-e_3\), where \(e_1=\wp(1/2)\), \(e_3=\wp(\tau/2)\);
+use \(\lambda=(e_2-e_3)/(e_1-e_3)\) with \(e_2=\wp((1+\tau)/2)\).
+The Legendre coordinate is \(x=(\wp(z)-e_3)/\kappa^2\).
+At the identity the local coordinate \(x^{-1/2}\) is
+\(\kappa z+O(z^3)\) with \(\kappa\) a nonzero holomorphic unit at the
+cusp. For \(j=1,\ldots,h\), choose a branch of the algebraic Legendre
+point with \(x=\lambda^{-2j}\) so that its small logarithm has
+\(z_j=\kappa^{-1}\lambda^j+O(\lambda^{3j})\). Its \(y\) is algebraic by
+the Legendre equation. Translate each point by the same nonzero
+\(2\)-torsion point lifted by \(\tau/2\), giving
+\(p_j=\tau/2+z_j\) and \(N=4\). A rational relation in the quotient has
+first coordinate zero only when the coefficients sum to zero. Its
+second coordinate then tends to zero as \(w\to0\), so if it is constant
+it must vanish identically. Since the \(z_j\) have distinct orders of
+vanishing, all coefficients are zero. This proves rank \(h\).
+\end{proof}
+
+This is a rank over a local function field containing the Tate coordinate
+germs, not a numerical transcendence statement and not a lower bound
+after specializing \(\lambda\). It also does not assert the same exact
+formula over a smaller global algebraic field, though the independence
+lower bound descends to subfields of \(K_{\rm Tate}\).
 
 \section{Varying-Moduli Legendre Family and Exact Serre Maurer--Cartan Cancellation}
 

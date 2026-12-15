@@ -127,3 +127,10 @@ directions when that span meets \(\mathbb Q^2\) trivially, via Stange's
 raw sigma monomial identity. Real constants \(p_j=\sqrt[4]{\ell_j}/M\)
 for distinct primes give arbitrarily many independent sigma functions
 of the modulus, not independent numerical values at one fixed curve.
+
+
+## Moving algebraic multisections at a Tate cusp
+
+For lifts $p_j=b_j\tau+A_j(w)$, $w=e^{2\pi i\tau/N}$, with $A_j$ holomorphic, $0\le b_j<1$, and $Nb_j\in2\mathbb Z$, the local coefficient field is the meromorphic germs in $w$ with $\tau$ adjoined. The theta factor is a nonzero meromorphic germ, so raw sigma has the character pair $(\eta_1 b_j^2/2,\eta_1 b_j A_j)$. Its joint transcendence degree is the rational rank of these pairs modulo the line $(0,2\pi i\mathbb Q/N)$. Rational relations give monomial identities. Conversely, along $\tau+Nk$ the germs are frozen; quadratic and linear real growth isolate dominant terms, and the mean square of distinct residual unit-circle characters rules out cancellation.
+
+There are algebraic Legendre multisections of arbitrarily large rank with the same slope $b=1/2$. Take $x_j=\lambda^{-2j}$ near the identity, choose small logs of distinct vanishing orders $j$ in $Q^{1/2}$, and translate each by the same 2-torsion point. Their vanishing at the cusp rules out nonzero constant linear combinations of these small logs. This is a local joint functional rank, not numerical specialization or a proof of the pending pointwise claim.

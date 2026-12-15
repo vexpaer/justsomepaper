@@ -63,17 +63,17 @@ This draft studies the varying-moduli non-split semi-elliptic problem and the We
 \subsection{Historical Context and Open Status}
 Grothendieck's Period Conjecture~\cite{Grothendieck1966} predicts that all polynomial relations over $\Qbar$ among the periods of a motive defined over $\Qbar$ are accounted for by its motivic Galois group. For curves and $1$-motives defined over a \emph{transcendental} field of definition $K \subset \C$, Andr\'e~\cite[\S23.4.1]{Andre2004} formulated the \emph{Generalized Period Conjecture}, which incorporates the transcendence degree of $K/\Qbar$ into the period bound. In the elliptic and semi-elliptic setting, Bertolin~\cite{Bertolin2002,Bertolin2020,Bertolin2026a,Bertolin2026b} gave an explicit transcendence formulation unifying the Weierstrass functions $\wp, \zeta, \sigma$ with the exponential function $\exp$: the \emph{Non-Split Semi-Elliptic Schanuel Conjecture} and the \emph{Weierstrass $\sigma$-Conjecture}.
 
-Recent work by Bertolin~\cite{Bertolin2026a,Bertolin2026b,Bertolin2026c} establishes the CM algebraic-invariant cases and computes the dimension of the motivic Galois group of arbitrary $1$-motives, while local $p$-adic period analogues have been explored in~\cite{LocalPadic2026}. In our companion papers~\cite{NonSplitAlg2026,VaryingSplit2026}, we established the non-split semi-elliptic conjecture for algebraic invariants $j(E) \in \Qbar$ (using Serre's open-image theorem on a fixed curve) and the split varying-moduli elliptic Schanuel conjecture for transcendental $j(E) \notin \Qbar$. However, the \emph{varying-moduli non-split semi-elliptic} and \emph{varying-moduli Weierstrass $\sigma$} conjectures---where $j(E) \notin \Qbar$ varies over the modular curve $Y(2)$ and the biextension $\sigma$-periods couple to the Gauss--Manin connection $A_{\mathrm{GM}}(\lambda)\,d\lambda$---remained completely open.
+Recent work by Bertolin~\cite{Bertolin2026a,Bertolin2026b,Bertolin2026c} establishes the CM algebraic-invariant cases and computes the dimension of the motivic Galois group of arbitrary $1$-motives, while local $p$-adic period analogues have been explored in~\cite{LocalPadic2026}. In our companion papers~\cite{NonSplitAlg2026,VaryingSplit2026}, we proposed arguments for the non-split semi-elliptic conjecture for algebraic invariants $j(E) \in \Qbar$ (using Serre's open-image theorem on a fixed curve) and the split varying-moduli elliptic Schanuel conjecture for transcendental $j(E) \notin \Qbar$. However, the \emph{varying-moduli non-split semi-elliptic} and \emph{varying-moduli Weierstrass $\sigma$} conjectures---where $j(E) \notin \Qbar$ varies over the modular curve $Y(2)$ and the biextension $\sigma$-periods couple to the Gauss--Manin connection $A_{\mathrm{GM}}(\lambda)\,d\lambda$---remained completely open.
 
 \subsection{Precise Dependency Accounting}
 To maintain strict attribution, we separate upstream dependencies from our new results:
 \begin{itemize}
   \item \textbf{Upstream dependencies:}
   \begin{enumerate}
-    \item The algebraic monodromy principle for periods (\texttt{Monodromy}, OpenAI preprint~\cite{OpenAIMonodromy2026}, Conjecture~3.3 / Theorem~3.6): for a flat algebraic connection $(\mathcal{V}, \nabla)$ over a smooth connected $\Qbar$-variety $X$ with algebraic monodromy group $G$, the transcendence degree over $\Qbar$ of the coordinates of a point $x \in X(\C)$ together with the entries of a fundamental period matrix at $x$ is bounded below by the dimension of the $G$-orbit of the corresponding period point (equivalently, any $\Qbar$-algebraic relation among $x$ and its periods forces a smaller algebraic subvariety $\widetilde{G} \subsetneq X \times G$ stable under the differential Galois / monodromy equations).
-    \item The classical Schanuel Conjecture for $\exp$ (used solely in the $m=0$ pure-multiplicative base case).
+    \item The OpenAI period-orbit theorem~\cite{OpenAIMonodromy2026} treats the cohomological systems in that work over number fields: algebraic relations among the periods hold on the orbit under the indicated connected \(2\)-adic algebraic monodromy group. It does not supply the corresponding assertion at an arbitrary complex point of the Legendre family. The symbol \texttt{Monodromy} in the archived arguments denotes the proposed stronger input, not an application of the published theorem.
+    \item The archived argument uses classical Schanuel in the pure-multiplicative case. Even granting that input does not justify adding the toric bound to the elliptic bound without an independence theorem.
   \end{enumerate}
-  \item \textbf{Not assumed:} We do \emph{not} assume the Mumford--Tate conjecture (\texttt{Mumford--Tate}) and do \emph{not} assume Serre's open-image theorem over number fields. Geometric $\Gamma(2)$ monodromy over $Y(2)$ directly supplies $\SL_2(\Z_2)$-openness, and the cyclotomic character supplies the full $\GL_2(\Z_2)$-openness.
+  \item The local connection computations below do not require either the Mumford--Tate conjecture or a period-orbit statement. An openness computation for the universal geometric family, on its own, does not give the arithmetic orbit needed for the archived specialization argument.
 \end{itemize}
 
 \subsection{Proposed Bounds and Scope of the Audit}
@@ -84,7 +84,7 @@ Let $E/\C$ be a complex elliptic curve given in Weierstrass form $Y^2 = 4X^3 - g
   F_q(p) \;:=\; \frac{\sigma(p-q)}{\sigma(p)\sigma(q)}\,e^{\zeta(q)p}.
 \end{equation}
 
-\begin{theorem}[Varying-Moduli Non-Split Semi-Elliptic Schanuel Conjecture]\label{thm:main}
+\begin{remark}[Superseded statement: Varying-Moduli Non-Split Semi-Elliptic bound]\label{thm:main}
 Assume \texttt{Monodromy}~\cite{OpenAIMonodromy2026} and the classical Schanuel Conjecture. Let $E/\C$ be a complex elliptic curve with transcendental $j$-invariant $j(E) \notin \Qbar$, and let $M = [u : \Z^r \to G]$ be a semi-elliptic $1$-motive over $\C$, where $0 \to \Gm^s \to G \to E \to 0$ is an extension classified by points $Q_1, \dots, Q_s \in E^\vee(\C) \cong E(\C)$ with elliptic logarithms $q_1, \dots, q_s \in \C$, and $u(e_j)$ projects to $P_j \in E(\C)$ with elliptic logarithms $p_1, \dots, p_r \in \C$ and fiber coordinates $R_{ij} \in \C^\times$ ($1 \le i \le s$, $1 \le j \le r$). Let
 \[
   m \;:=\; \rk_{\Z}\bigl(\langle P_1, \dots, P_r, Q_1, \dots, Q_s \rangle \subset E(\C)/\mathrm{tors}\bigr),
@@ -97,9 +97,9 @@ In particular, if $P_1, \dots, P_r, Q_1, \dots, Q_s \in E(\C)$ are $\Z$-linearly
 \begin{equation}\label{eq:bertolin-independent}
   \trdeg_{\Qbar}\,\Qbar\Bigl(g_2, g_3, \omega_1, \omega_2, \eta_1, \eta_2, \{p_j, \wp(p_j), \zeta(p_j)\}, \{q_i, \wp(q_i), \zeta(q_i)\}, \{F_{q_i}(p_j)\}\Bigr) \;\ge\; 4 + 2(r+s) + rs.
 \end{equation}
-\end{theorem}
+\end{remark}
 
-\begin{corollary}[Bertolin's Full Weierstrass $\sigma$-Conjecture for Every $E/\C$]\label{cor:sigma}
+\begin{remark}[Unproved consequence proposed for the Weierstrass $\sigma$-Conjecture]\label{cor:sigma}
 Assume \texttt{Monodromy}~\cite{OpenAIMonodromy2026} and the classical Schanuel Conjecture. Let $E/\C$ be a complex elliptic curve with $j(E) \notin \Qbar$, and let $p_1, \dots, p_n \in \C$ be $\Z$-linearly independent modulo $\Lambda_E$. Then:
 \begin{equation}\label{eq:sigma-diag}
   \trdeg_{\Qbar}\,\Qbar\bigl(g_2, g_3, \omega_1, \omega_2, \eta_1, \eta_2, p_1, \dots, p_n, \wp(p_1), \dots, \wp(p_n), \zeta(p_1), \dots, \zeta(p_n), \sigma(p_1), \dots, \sigma(p_n)\bigr) \;\ge\; 4 + 3n,
@@ -109,14 +109,14 @@ and including all pairwise $\sigma(p_i + p_j)$ for $1 \le i \le j \le n$,
   \trdeg_{\Qbar}\,\Qbar\bigl(g_2, g_3, \omega_1, \omega_2, \eta_1, \eta_2, \{p_i, \wp(p_i), \zeta(p_i), \sigma(p_i)\}_{i=1}^n, \{\sigma(p_i + p_j)\}_{1 \le i < j \le n}\bigr) \;\ge\; 4 + 2n + \binom{n+1}{2}.
 \end{equation}
 Combined with our companion theorem for $j(E) \in \Qbar$~\cite{NonSplitAlg2026} (which gives $\ge 2 + 3n$ in the CM case and $\ge 4 + 3n$ in the non-CM algebraic-$j$ case), Bertolin's Weierstrass $\sigma$-Conjecture~\cite[Thm.~7.4]{Bertolin2026a} holds for \emph{every} complex elliptic curve $E/\C$.
-\end{corollary}
+\end{remark}
 
-\begin{corollary}[Grothendieck--Andr\'e Generalized Period Conjecture for All Semi-Elliptic $1$-Motives over $\C$]\label{cor:ga}
+\begin{remark}[Unproved proposed Grothendieck--Andr\'e consequence]\label{cor:ga}
 Assume \texttt{Monodromy}~\cite{OpenAIMonodromy2026} and the classical Schanuel Conjecture. For every semi-elliptic $1$-motive $M = [u : \Z^r \to G]$ defined over an arbitrary subfield $K \subset \C$ (covering both $j(E) \in \Qbar$ via~\cite{NonSplitAlg2026} and $j(E) \notin \Qbar$ via Theorem~\ref{thm:main}), the Grothendieck--Andr\'e Generalized Period Conjecture holds:
 \[
   \trdeg_{\Qbar}\, K(\mathrm{Per}(M)) \;\ge\; \dim \mathcal{G}_{\mathrm{mot}}(M).
 \]
-\end{corollary}
+\end{remark}
 
 \section{Varying-Moduli Legendre Family and Exact Serre Maurer--Cartan Cancellation}
 
@@ -293,6 +293,68 @@ In this chart \(L\Pi_{\rm const}\) has first-column elliptic entry \(\ell_P-h_P\
 All the marked arguments here use the same local inverse of the algebraic parameter \(t\) around the zero. The two corrected elliptic columns are holomorphic by \(\zeta(z)=z^{-1}+O(z^3)\). The expression inside the second logarithm is a holomorphic unit jointly in the two marked points and the modulus: factor \(\sigma(z)=z\,s(z)\) with \(s(0)=1\), and use that \((p-q)/(t_P-t_Q)\) extends as a unit by the divided difference of the inverse uniformizer. Thus the central entry is holomorphic locally wherever \(R_0\) is a unit, including the triple meeting of the two zero sections and the diagonal. The determinant remains the nonvanishing constant of \(\Pi_{\rm const}\).
 Consequently \(dL\,L^{-1}+L\Omega L^{-1}\), expressed in the chart with \(R_0\) invertible, is regular there. This conclusion is algebraic: the change of frame and the new toric coordinate are rational and the resulting rational forms have no analytic pole on this smooth chart. In a one-zero chart, set the other \(h\) to zero and use \(R/t_P\) or \(R/t_Q\), respectively. The sigma factors with nonzero limiting argument are units, and in the \(Q\)-zero chart the same \(p/t_Q\) subtraction removes the exponential principal part. On the smooth nonzero diagonal, no unipotent change is needed; multiply \(R\) by a local algebraic equation for the diagonal to absorb the simple zero of \(\sigma(p-q)\). These statements concern the given local frame on the smooth Legendre base, not a global compactification or intersections with the cusp divisor.
 
+
+\subsection{The zero-section charts over the finite cusps}
+The preceding zero-section gauges also give logarithmic frames at the
+intersection with the cusp. The argument uses a local resolution and
+does not require uniform analytic limits of elliptic logarithms in a
+degenerating family.
+
+At a finite cusp the projective Legendre model is smooth over the base
+near its identity section, and \(t=-2x/y\) is a relative parameter there.
+If one mark is at the zero section and the other at a node, use the
+single-node resolution above for the latter. Its product over the base
+with the former smooth chart is regular, with the reduced cusp divisor
+simple normal crossings. For \(P\) at zero use \(h_P=(0,t_P^{-1})^T\),
+\(h_Q=0\), \(R_0=R/t_P\); for \(Q\) at zero interchange the roles of the
+parameters and set \(h_P=0\). For both marks at zero use the two-mark
+gauge of the preceding subsection. These formulas define rational
+charts for the transformed forms with \(R_0\) invertible.
+
+To check logarithmicity, work in a regular local chart on this model,
+with reduced vertical boundary \(D\). The coefficients of
+\(dL\,L^{-1}+L\Omega L^{-1}\) are rational. At the generic point of
+each vertical component the zero parameters are invertible and, in
+the two-zero case, so is \(t_P-t_Q\); the previously established cusp
+computations apply there. At a horizontal generic point one is on the
+smooth-base charts: the zero and diagonal denominators are removed
+by the preceding gauges, and the local period matrix is holomorphic
+off those divisors and its toric zero. In the mixed node/zero chart the
+marks remain separated, so the diagonal is absent. There are no other
+horizontal poles in these neighborhoods. In coordinates it suffices
+to check the coefficients in the logarithmic basis
+\(ds_i/s_i,ds_j\) for \(D=\{\prod_i s_i=0\}\). Regularity at every
+height-one prime implies regularity of each such coefficient in the
+whole local ring (a regular local ring is normal; see the
+\href{https://stacks.math.columbia.edu/tag/0AVB}{height-one intersection criterion}).
+Hence no pole appears at the intersections. This also applies to both
+marks at zero, where the horizontal diagonal meets the two zero
+sections.
+
+The residues can be read off in the same frames. At the cusp, in a
+smooth chart through a zero section, the change of frame replaces the
+corresponding \(z=y/(2(x-e))\) in the rank-one residue above by
+\[
+ z+t^{-1}=-\frac{e}{t(x-e)}.
+\]
+Indeed conjugation adds \(t_P^{-1}\) to the first entry of the residue
+row for \(P\) and subtracts \(t_Q^{-1}\) from the last entry of the
+residue column for \(Q\). The new expression is regular and vanishes
+on the zero section, since \(t^2x\) is a unit there. On a component
+exceptional above a single marked node, the nodal mark contributes
+zero in place of its \(z\): in the chart \(v=us^2\) the term
+\(d\log u-d\log v=-2\,d\log s\) has no residue at \(u=0\), and
+the regular second coefficient of \(\theta\) vanishes at \(u=v=0\).
+For example, if \(Q\) is exceptional, the two terms of the divided
+difference formula for the central residue reduce to
+\(-z_P^2/[2(e-f_0)]\) and \(+(x_p-f_0)/[2(e-f_0)]\), which cancel.
+For exceptional \(P\) the same formula gives the cancellation with
+\(P,Q\) exchanged. In particular the mixed
+residues are still rank one and square zero, and this conclusion
+extends from the generic points to the chart. These are assertions
+about local algebraic connection forms, not about a global torsor or
+transcendence of specialized periods.
+
 \section{Non-Abelian $\SL_2$-Invariant Lie Collapse and Constant-Fiber Descent}
 
 \subsection{The Universal Non-Split Unipotent Group $G_M = \GL_2 \ltimes U_M$}
@@ -392,7 +454,12 @@ We establish openness on the three graded weight pieces $0, -1, -2$ of $\Lie(G_M
 Hence the $2$-adic Lie algebra equals all of $\Lie(G_M)(\Q_2)$, so $\im(\rho_{2,\mathcal{M}})$ is open in $G_M(\Z_2)$.
 \end{proof}
 
-\subsection{Mechanism 5: Base-Case Reduction ($m=0$ or $N=0$) and Proof of Main Results}
+\subsection{Archived Induction Attempt and Its Gaps}
+The following argument is kept for provenance. Its addition of a
+pure elliptic and a toric transcendence contribution is not justified,
+and the monodromy input used in the induction is not established at a
+general transcendental modulus. It does not prove the displayed
+bound or either proposed consequence.
 \begin{proof}[Proof of Theorem~\ref{thm:main}, Corollary~\ref{cor:sigma}, and Corollary~\ref{cor:ga}]
 We induct on $m + N$:
 \begin{itemize}
@@ -413,7 +480,7 @@ Since $\wp'_\lambda(p)$ is algebraic over $\Qbar(g_2, g_3, \wp_\lambda(p))$ via 
 
 \section{Independent Symbolic and High-Precision Numerical Verification}
 
-We verified every algebraic and analytic mechanism of the proof using an independent Python script (\texttt{verify\_varying\_non\_split\_semi\_elliptic.py}) running \texttt{mpmath} at 50-digit working precision and \texttt{SymPy} for exact symbolic algebra. Table~\ref{tab:verify} summarizes the six passing verification suites.
+The original checks tested selected local and symbolic identities, not the orbit or transcendence claims. They used an independent Python script (\texttt{verify\_varying\_non\_split\_semi\_elliptic.py}) running \texttt{mpmath} at 50-digit working precision and \texttt{SymPy} for exact symbolic algebra. Table~\ref{tab:verify} summarizes the six passing verification suites.
 
 \begin{table}[h]
 \centering
@@ -428,7 +495,7 @@ Suite & Mechanism Verified & Quantitative Residual & Status \\
 3 & Varying-moduli diagonal $\sigma$-specialization~\eqref{eq:sigma-diag-id} & $\text{diag\_err}=2.67\times 10^{-51}$, $\text{weier\_err}=0.0$ & PASS \\
 4 & $\sltwo$-invariant Lie collapse \& indefinite $H_\nu$ check & Exact \texttt{SymPy} identity & PASS \\
 5 & Non-CM integer subscheme descent $H = L^T H' L$ & Exact \texttt{SymPy} identity & PASS \\
-6 & Dimension counts for Bertolin non-split \& $\sigma$ bounds & Exact integer checks ($13, 13, 16$) & PASS \\
+6 & Formal dimension-count arithmetic for Bertolin non-split \& $\sigma$ bounds & Exact integer checks ($13, 13, 16$) & PASS \\
 \bottomrule
 \end{tabular}
 \end{table}

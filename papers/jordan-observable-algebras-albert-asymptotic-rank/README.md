@@ -1,10 +1,9 @@
 # Asymptotic Rank and SLOCC Irreversibility of Jordan Cubics
 
-**Ximing Wang** · O.W.L. [provisional A / 73](RATING.md). No Lean formalization or new external deposit is claimed.
+**Ximing Wang** · O.W.L. [provisional A / 74](RATING.md). No Lean formalization or new external deposit.
 
-- **Traceless classical families:** Rank exceeds local dimension for all complex sizes (n≥3), all real-symmetric sizes (n≥12), and quaternionic sizes (n=3) and (n≥5). The new lower bounds exceed **78.47** at real-symmetric (n=12) (dimension 77) and **45.98** at quaternionic (n=5) (dimension 44). The outstanding sizes are not proven failures.
-- **Subrank:** Explicit tight weight restrictions attain their own local dimensions, within O(n) of the ambient dimension in all three families. The classical SLOCC irreversibility tends to ω(ℂ)/2; the ambient subranks are not determined exactly.
-- **Exceptional tensors:** The Cartan cubic and traceless Albert trace cubic bounds remain **29.86649** and **28.22985**, respectively. These are bounds, not exact rank determinations.
-- **Proof and checks:** A trace-compensating scalar outside the active rectangle preserves all its coordinates, and the five-grade marginal forces the outer-block frequency throughout the fiber. See [paper.tex](paper.tex), [scope and prior art](PRIORITY.md) and run `python verify_five_grade.py` (requires SymPy). The earlier exact verifier and numerical diagnostics are retained.
+- **Cartan cubic:** Its full 27-dimensional tensor has tight support and exact asymptotic subrank **27**, while its asymptotic rank is **>29.86649**. The traceless Albert trace cubic has a tight 25-dimensional restriction of exact subrank **25**; its ambient subrank is between 25 and 26, and its rank bound remains **>28.22985**.
+- **Classical rank:** In the traceless families, asymptotic rank exceeds local dimension for complex sizes n≥3, real-symmetric sizes n≥12, and quaternionic sizes n=3 or n≥5. The same real-symmetric and quaternionic ranges now hold against the **full** local dimensions. At real-symmetric n=12 the lower bound is >78.47 against full dimension 78; at quaternionic n=5 it is >45.98 against full dimension 45.
+- **Classical subrank:** Explicit tight weight restrictions attain their own local dimensions, within O(n) of ambient. The classical SLOCC irreversibility tends to ω(ℂ)/2; the ambient subranks are not determined exactly.
 
-The balanced small-Coppersmith–Winograd/Dicke bounds were already noted by Tomar.
+See [paper.tex](paper.tex), [scope and prior art](PRIORITY.md) and run the exact checks in [verify_triality.py](verify_triality.py) and [verify_five_grade.py](verify_five_grade.py) (requires SymPy). Balanced small-Coppersmith–Winograd/Dicke bounds are credited to Tomar.

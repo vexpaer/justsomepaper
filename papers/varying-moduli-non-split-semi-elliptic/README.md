@@ -6,6 +6,10 @@
 
 The source draft is kept for further mathematical repair. Its methods and symbolic checks below are research material, not proof of the full conjectures.
 
+## Fixed-curve result
+
+For an elliptic curve over a number field and a fixed logarithm of a nonzero algebraic point, the paper proves exact multiplicative independence modulo algebraic numbers for all Serre factors in a suitable scalar orbit of growing prime-power torsion order. The rank grows without bound and can be checked against the [field audit](FIELD-AUDIT.md) and `python3 verify_torsion_serre.py`. This is not an unconditional algebraic-independence theorem or a solution of the general field bound.
+
 ## Dependency Boundary
 
 - **Framework proposed in the draft:** OpenAI's fixed-point period orbit theorem applies at number-field points; the draft's extension to arbitrary transcendental fibers is not established. The corrected torsion-extension rank bound uses the classical Schanuel inequality explicitly.

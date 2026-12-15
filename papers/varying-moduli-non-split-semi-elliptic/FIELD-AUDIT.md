@@ -148,3 +148,35 @@ For algebraic Legendre multisections with small logarithms $z_j$ of successive v
 On any elliptic lattice with algebraic invariants and complex multiplication, let $\tau$ be the ratio of the full periods and $K_{\rm per}$ the field of periods and quasi-periods over $\overline{\mathbb Q}$. The three standard half-period sigma values recover the nome $Q=e^{2\pi i\tau}$ up to algebraic extension: apply the rational coefficient vector $(|\tau|^2+\Re\tau,\,1+\Re\tau,\,-\Re\tau)$ to their torsion exponents. The quasi-period quadratic terms cancel and the remaining exponent is $\pi\Im\tau/4$. By Nesterenko, Corollary 4, $Q$ is transcendental over $K_{\rm per}$, so these raw values add at least one degree there.
 
 On the square and hexagonal lattices, the extra automorphism makes every nonzero torsion exponent equal to $(\pi/(2\Im\tau))|a+b\tau|^2$. Consequently all torsion sigma values together add exactly one over $K_{\rm per}$, but zero over $K_{\rm per}(Q)$. This is a pointwise consequence of the torsion division formula and classical transcendence; it does not settle the residual exponentials for general CM or any of the pending non-torsion arithmetic bounds.
+
+
+## Fixed numerical elliptic curves: Serre factors of growing torsion order
+
+For the paper's convention \(F_q(p)=\sigma(p-q)e^{\zeta(q)p}/(\sigma(p)\sigma(q))\),
+let \(q\bmod L\) have exact order \(n>1\) and write
+\(B(Q_q)=\zeta(q)-\eta(nq)/n\). The division-function constant term is
+\(-\psi_n''(q)/(2n^2\psi_n'(q))\), so \(B\) is algebraic and Galois-equivariant
+over the defining number field. The normalized factor \((e^{-pB(Q_q)}F_q(p))^n\)
+is a normalized rational function of the algebraic point \(p\bmod L\).
+This holds for both torsion and non-torsion algebraic \(p\bmod L\) away
+from the zero or pole, and retains the lift-dependent exponential.
+
+For any fixed such \(p\) and primitive period \(\Omega\), the orbit of
+\(q_a=\Omega/\ell^a\) under Galois homotheties \(1+\ell^b\mathbb Z_\ell\)
+(\(\ell\) odd) supplies exactly \(\ell^{a-b}\) independent multiplicative classes modulo
+\(\overline{\mathbb Q}^{\times}\) for the displayed orbit, for sufficiently
+large \(b\) and \(a>b\). Trace over each scalar subgroup gives the completed
+zeta value on the corresponding enlarged lattice. The cotangent term
+distinguishes the trace from its shift by \(1/\ell\) uniformly on all such
+lattices, so every rational cyclotomic constituent of the scalar orbit
+occurs.
+[Wüstholz's analytic subgroup theorem](https://annals.math.princeton.edu/1989/129-3/p03)
+prevents any nonzero algebraic coefficient times \(p\) from exponentiating
+to an algebraic number. [Bogomolov's theorem](https://www.mathnet.ru/eng/im1843)
+supplies the homotheties. These conclusions do not depend on the
+new Schanuel preprint; inserting its stated inequality separately yields
+unbounded transcendence degree. The general field bound and the case of
+non-torsion \(Q_q\) remain open in this manuscript. The calculation
+does not refute Bertolin's conjecture.
+
+Replay with `python verify_torsion_serre.py` (requires `mpmath`): the independent order-three division-polynomial fixture, 36 zeta distribution checks, 36 normalized Serre multiplier checks, and 150 exact scalar-subgroup/dimension fixtures. These are verification fixtures, not inputs to the proof.

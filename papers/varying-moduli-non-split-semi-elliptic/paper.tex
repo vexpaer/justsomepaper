@@ -55,7 +55,7 @@
 \maketitle
 
 \begin{abstract}
-This draft studies the varying-moduli non-split semi-elliptic problem and the Weierstrass $\sigma$-conjecture using the proposed arithmetic-monodromy framework. The general displayed field bound is false as printed: it counts split toric logarithms without including them in the field. The accompanying audit gives an explicit half-period counterexample and an exact comparison of the Serre and raw sigma fields after adjoining the missing exponential factors. Separate functional theorems give the exact transcendence degree of raw sigma values at torsion sections and their joint rank with normalized Serre factors, by comparing growth at cusps or along parabolic orbits. The cusp method also gives non-torsion results on fixed real Betti sections and an exact joint local rank formula for moving raw sigma and Serre factors, including arbitrarily large joint rank on algebraic Legendre multisections. A separate numerical CM benchmark recovers the modular nome from three half-period sigma values and gives exact relative rank one for the square and hexagonal cases. The general arithmetic bounds remain unproved; no Lean formalization is claimed.
+This draft studies the varying-moduli non-split semi-elliptic problem and the Weierstrass $\sigma$-conjecture using the proposed arithmetic-monodromy framework. The general displayed field bound is false as printed: it counts split toric logarithms without including them in the field. The accompanying audit gives an explicit half-period counterexample and an exact comparison of the Serre and raw sigma fields after adjoining the missing exponential factors. Separate functional theorems give the exact transcendence degree of raw sigma values at torsion sections and their joint rank with normalized Serre factors, by comparing growth at cusps or along parabolic orbits. The cusp method also gives non-torsion results on fixed real Betti sections and an exact joint local rank formula for moving raw sigma and Serre factors, including arbitrarily large joint rank on algebraic Legendre multisections. A separate numerical CM benchmark recovers the modular nome from three half-period sigma values and gives exact relative rank one for the square and hexagonal cases. For a fixed numerical elliptic curve the Serre values of increasing torsion order have unbounded multiplicative rank modulo algebraic numbers. The general arithmetic bounds remain unproved; no Lean formalization is claimed.
 \end{abstract}
 
 \section{Introduction and Main Results}
@@ -787,6 +787,148 @@ on a general CM lattice and does not treat non-torsion numerical values.
 In particular it cannot be inferred from the larger functional ranks
 on varying curves.
 
+
+\subsection{Numerical Serre values at torsion of growing order}
+\label{sec:numerical-serre-torsion}
+
+We now fix an elliptic curve
+\(E:y^2=4x^3-g_2x-g_3\) over a number field \(K_0\), write
+\(E(\C)=\C/L\) using the differential \(dx/y\), and keep the convention
+\(F_q(z)=\sigma(z-q)e^{\zeta(q)z}/(\sigma(z)\sigma(q))\).
+If \(Q_q=q\bmod L\) has exact order \(n>1\), set
+\(B(Q_q)=\zeta(q)-\eta(nq)/n\), where \(\eta\) is the period
+homomorphism. This expression is unchanged by changing the lift \(q\).
+For the division function \(\psi_n(z)=\sigma(nz)/\sigma(z)^{n^2}\)
+normalized as above,
+\begin{equation}\label{eq:numerical-serre-torsion-division}
+ B(Q_q)=-\frac{\psi_n''(q)}{2n^2\psi_n'(q)}\in K_0(Q_q).
+\end{equation}
+Indeed,
+\(d\log\psi_n(z)/dz=n\zeta(nz)-n^2\zeta(z)\).
+At the simple zero \(q\) of \(\psi_n\), the constant term on the left is
+\(\psi_n''(q)/(2\psi_n'(q))\); on the right it is
+\(n\eta(nq)-n^2\zeta(q)\). The derivatives are taken by the vector field
+dual to \(dx/y\), which is defined over \(K_0\). In particular
+\(B(Q_q)\) is Galois-equivariant on the points of exact order \(n\),
+not merely algebraic after choosing analytic branches.
+
+The function \(\Xi_q(z)=e^{-zB(Q_q)}F_q(z)\) has a root-of-unity shift
+multiplier of order dividing \(n\), since its multiplier at \(\lambda\in L\)
+is \(\exp(\eta(nq)\lambda/n-\eta(\lambda)q)\); apply the Legendre relation.
+Thus \(\Xi_q^n\) descends to a rational function on \(E\). Its divisor
+is \(n[Q_q]-n[0]\) and its leading coefficient in the algebraic parameter
+\(-2x/y\) at zero is \((-1)^n\), so it is defined over
+\(K_0(Q_q)\). If \(p\bmod L\) is any algebraic point other than \(0,Q_q\),
+then
+\begin{equation}\label{eq:numerical-serre-torsion-factor}
+ F_q(p)\ \doteq\ \exp(p B(Q_q)),
+\end{equation}
+where \(\doteq\) denotes equality up to a nonzero algebraic factor.
+The point \(p\bmod L\) need not be torsion.
+
+\begin{theorem}[Unbounded numerical multiplicative rank]
+\label{thm:numerical-serre-unbounded}
+Fix \(p\notin L\) with \(p\bmod L\in E(\Qbar)\), a primitive period
+\(\Omega\in L\), and an odd prime \(\ell\). There is an integer \(b\geq1\)
+such that, for all sufficiently large integers \(a>b\), the values
+\[
+ F_{u\Omega/\ell^a}(p),\qquad
+ u\in(\mathbb Z/\ell^a\mathbb Z)^\times,\quad u\equiv1\pmod{\ell^b},
+\]
+are multiplicatively independent modulo \(\Qbar^\times\), with exact
+rank \(\ell^{a-b}\) for the displayed scalar orbit. In particular their rank on a single fixed elliptic
+curve is unbounded. This is a multiplicative statement, not an
+unconditional claim about algebraic independence of the values.
+\end{theorem}
+
+\begin{proof}
+Bogomolov's homothety theorem \cite{Bogomolov1981} puts the scalars
+\(1+\ell^b\mathbb Z_\ell\), for some \(b\geq1\), in the image on the
+\(\ell\)-adic Tate module of \(E/K_0\). The induced scalar group \(H_a\)
+on the division field \(K_0(E[\ell^a])\) is cyclic of order
+\(M=\ell^{a-b}\). Set \(q_a=\Omega/\ell^a\). By
+\eqref{eq:numerical-serre-torsion-division}, the rational span of the
+\(B(Q_{u q_a})\) is the rational representation generated by the orbit
+of \(B(Q_{q_a})\) under \(H_a\).
+
+
+For a lattice \(L'\) write
+\(\mathcal B_{L'}(z)=\zeta_{L'}(z)-\eta_{L',\mathbb R}(z)\), using the
+real-linear extension of the period homomorphism.
+If \(L_r=L+\mathbb Z\Omega/\ell^r\), then
+\[
+ \sum_{t=0}^{\ell^r-1}\mathcal B_L(z+t\Omega/\ell^r)
+       =\mathcal B_{L_r}(z).
+\]
+Both sides are \(L_r\)-periodic. After subtracting, the equal simple
+poles cancel, leaving a real-linear function plus an entire function,
+hence a harmonic function on a compact torus. It is constant, and
+oddness makes it zero. This is the degree-one zeta distribution
+relation; see also the Poincar\'e-bundle formulation in
+\cite{SprangPoincare}.
+
+For \(0\leq j\leq a-b\), trace the orbit generator over the scalar
+subgroup of order \(\ell^r\), \(r=a-b-j\). Its trace vector is
+\(\mathcal B_{L_r}(q_a)\). Complete \(\Omega\) to a positively oriented
+period basis \((\Omega,\Omega\tau)\). In units of the period
+\(\Omega/\ell^r\) on \(L_r\), the trace is at
+\(x=\ell^{-(b+j)}\), and the scalar \(1+\ell^{b+j-1}\) for \(j\geq1\)
+moves it to \(x+1/\ell\). By the zeta Fourier expansion
+\cite[(23.8.2)]{DLMFWeierstrass},
+\[
+ \mathcal B_{\mathbb Z+\mathbb Z\ell^r\tau}(x)
+  =\pi\cot(\pi x)+4\pi\sum_{d\geq1}
+      \frac{Q_r^d\sin(2\pi d x)}{1-Q_r^d},
+ \qquad Q_r=e^{2\pi i\ell^r\tau},\quad x\in\mathbb R\setminus\mathbb Z.
+\]
+The series is uniformly bounded for real \(x\) and all \(r\geq0\)
+because \(|Q_r|\leq|Q_0|<1\). Increase \(b\), if necessary, so the
+diverging cotangent at \(0<x\leq\ell^{-b}\) makes the trace nonzero,
+and distinguishes it from the value at \(x+1/\ell\) uniformly in \(r\).
+Thus the full trace \(j=0\) is nonzero, and for every \(j\geq1\) the
+trace is moved by the order-\(\ell\) subgroup of the quotient of
+order \(\ell^j\). On the invariant subspace of that trace, all
+characters have order dividing \(\ell^j\). At least one must have
+exact order \(\ell^j\), since otherwise the order-\(\ell\) subgroup
+would act trivially by semisimplicity. Over \(\mathbb Q\) the resulting
+dimension is at least
+\(\sum_{j=0}^{a-b}\varphi(\ell^j)=M\). It is at most \(M\) because the
+orbit has length \(M\). The potentially excluded point
+\(p\bmod L=Q_{u q_a}\) can occur at at most one \(a\), as the latter
+points all have exact order \(\ell^a\).
+
+For any nonzero \(\beta\in\Qbar\), \(\exp(\beta p)\) cannot be
+algebraic. Otherwise the vector \((\beta p,p)\) lies in the
+\(\Qbar\)-line \(\{(\beta z,z)\}\) in the Lie algebra of
+\(\mathbb G_m\times E\) and exponentiates to an algebraic point.
+The analytic subgroup theorem \cite{Wustholz1989} would give a
+positive-dimensional connected algebraic subgroup with Lie algebra
+in that line. Both of its projections must be nonconstant, which
+is impossible: a connected subgroup of dimension one surjecting
+onto \(E\) is isogenous to \(E\) and is proper, so it has no
+nonconstant morphism to \(\mathbb G_m\). To see properness here,
+the finite-kernel surjective homomorphism onto \(E\) is an isogeny
+and hence finite. Applying this to an integer combination of the
+\(B\)-values proves from \eqref{eq:numerical-serre-torsion-factor}
+that the only products algebraic over \(\Qbar\) are precisely those
+whose coefficient sum is zero. This proves the rank bound.
+\end{proof}
+
+\begin{remark}[The exact use of numerical Schanuel]
+If the complex Schanuel inequality is used, for example as stated in
+\cite[Theorem~1.1]{OpenAI2026Schanuel}, then the same calculation gives
+unbounded transcendence degree. For \(m\) rationally independent orbit
+coefficients, the \(m\) logarithms \(pB(Q)\) are rationally independent
+and lie in \(\Qbar(p)\), so their exponentials have transcendence degree
+at least \(m-1\) over \(\Qbar\). More generally, over any fixed field of
+finite transcendence degree \(d\) over \(\Qbar\) containing \(p\), the
+bound is at least \(m-d\). The multiplicative-rank theorem does not
+depend on this December~2026 preprint. Neither statement covers
+the draft's general non-torsion \(Q_q\) or repairs the false
+non-split field formulation.
+\end{remark}
+
+
 \section{Varying-Moduli Legendre Family and Exact Serre Maurer--Cartan Cancellation}
 
 \subsection{The Legendre Family and Its Gauss--Manin Connection}
@@ -1239,6 +1381,27 @@ vexpaer/justsomepaper, \emph{The Non-Split Semi-Elliptic Schanuel Conjecture for
 
 \bibitem{VaryingSplit2026}
 vexpaer/justsomepaper, \emph{The Varying-Moduli Elliptic Schanuel Conjecture}, \url{https://github.com/vexpaer/justsomepaper/tree/main/papers/varying-moduli-elliptic-schanuel} (December 2026).
+
+
+\bibitem{Bogomolov1981}
+F. A. Bogomolov, \emph{Points of finite order on an Abelian variety},
+Math. USSR-Izv. \textbf{17} (1981), 55--72.
+\href{https://doi.org/10.1070/IM1981v017n01ABEH001329}{DOI}.
+
+\bibitem{SprangPoincare}
+J. Sprang, \emph{Eisenstein--Kronecker series via the Poincar\'e bundle},
+Forum Math. Sigma \textbf{7} (2019), e34.
+\href{https://doi.org/10.1017/fms.2019.29}{DOI}.
+
+\bibitem{Wustholz1989}
+G. W\"ustholz, \emph{Algebraische Punkte auf analytischen Untergruppen
+algebraischer Gruppen}, Ann. of Math. \textbf{129} (1989), 501--517.
+\href{https://doi.org/10.2307/1971515}{DOI}.
+
+\bibitem{OpenAI2026Schanuel}
+OpenAI, \emph{Schanuel's conjecture}, December 11, 2026 edition.
+\href{https://github.com/openai/math/tree/main/preprints/Schanuels-conjecture-December-11-2026}
+{Public preprint}.
 
 \end{thebibliography}
 

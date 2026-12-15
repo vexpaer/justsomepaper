@@ -42,7 +42,7 @@
 \maketitle
 
 \begin{abstract}
-We give asymptotic-rank lower bounds for simple Euclidean Jordan multiplication tensors and the exceptional Cartan cubic. All three classical matrix families, including their traceless restrictions, have rank growth $\Theta(n^{\omega(\C)})$. The traceless rank is above local dimension for all complex sizes $n\ge3$, all real-symmetric sizes $n\ge12$, and quaternionic sizes $n=3$ and $n\ge5$. Large tight torus restrictions give subrank within $O(n)$ of the local dimension in all three families. Rational entropy certificates give rank greater than $29.866$ for the $27$-dimensional Cartan cubic and greater than $28.229$ for the $26$-dimensional traceless Albert trace cubic. The Cartan cubic has tight support and exact asymptotic subrank 27; a tight traceless Albert restriction has exact subrank 25. We compute the independent-leg infinitesimal stabilizer in every Kronecker power, exclude tightness and full-subrank tight degenerations of those powers, and bound coordinate deletion in the finite Pauli grading. The ambient traceless subrank remains unknown. These bounds imply asymptotic Waring-rank and SLOCC-irreversibility statements in the stated ranges. Exact ranks and unlisted small cases are not determined. No Lean formalization is claimed.
+We give asymptotic-rank lower bounds for simple Euclidean Jordan multiplication tensors and the exceptional Cartan cubic. All three classical matrix families, including their traceless restrictions, have rank growth $\Theta(n^{\omega(\C)})$. The traceless rank is above local dimension for all complex sizes $n\ge3$, real-symmetric sizes $n=4$ and $n\ge12$, and all quaternionic sizes $n\ge3$. All three size-four trace cubics have exact asymptotic subrank, respectively $9$, $15$, and $27$, with rank above even the full dimensions. We also classify tightness in every classical traceless tensor power. Large tight torus restrictions give subrank within $O(n)$ of the local dimension in all three families. Rational entropy certificates give rank greater than $29.866$ for the $27$-dimensional Cartan cubic and greater than $28.229$ for the $26$-dimensional traceless Albert trace cubic. The Cartan cubic has tight support and exact asymptotic subrank 27; a tight traceless Albert restriction has exact subrank 25. We compute the independent-leg infinitesimal stabilizer in every Kronecker power, exclude tightness and full-subrank tight degenerations of those powers, and bound coordinate deletion in the finite Pauli grading. The ambient traceless subrank remains unknown. These bounds imply asymptotic Waring-rank and SLOCC-irreversibility statements in the stated ranges. Exact ranks and unlisted small cases are not determined. No Lean formalization is claimed.
 \end{abstract}
 
 \section{Introduction and Historical Context}
@@ -275,7 +275,7 @@ Let \(\beta_1=(u^2v)^{3/4}\) and let \(\beta_3\) be the above bound for \(\phi_0
 Here the optimizer is \(q=2\beta_3^3/(\beta_1^3+2\beta_3^3)\). In particular, no value estimate for the grade-zero cubic or for \(\mathrm{perm}(-2,0,2)\) is needed.
 
 \begin{theorem}[Sharper classical traceless ranges]\label{thm:traceless-new}
-Over \(\C\), the asymptotic rank exceeds the traceless local dimension for \(M_n^+\) at every \(n\ge3\), for \(\Sym_n\) at every \(n\ge12\), and for the quaternionic family at \(n=3\) and every \(n\ge5\). For example the last two lower bounds are \(>78.47\) at real-symmetric \(n=12\) (dimension \(77\)) and \(>45.98\) at quaternionic \(n=5\) (dimension \(44\)). These are sufficient ranges, not failures in the untreated cases.
+Over \(\C\), the asymptotic rank exceeds the traceless local dimension for \(M_n^+\) at every \(n\ge3\), for \(\Sym_n\) at every \(n\ge12\), and for the quaternionic family at \(n=3\) and every \(n\ge5\). For example the last two lower bounds are \(>78.47\) at real-symmetric \(n=12\) (dimension \(77\)) and \(>45.98\) at quaternionic \(n=5\) (dimension \(44\)). These are the ranges certified by the five-grade construction, not failures in the untreated cases. The rank-four normal forms below extend the real-symmetric and quaternionic ranges to include \(n=4\) (Theorem~\ref{thm:jordan-four}).
 \end{theorem}
 \begin{proof}
 Use \(a=\lfloor 2n/3\rfloor\) in the complex case (replace it by \(3\) for \(n=4\)) and \(a=\lfloor(n+1)/3\rfloor\) in the other two cases; the compensation multipliers are nonzero in the stated ranges. The complex bound is \(3(a^2b)^{3/4}\) using the six grade-one blocks. The new checker verifies the strict inequalities against the precise traceless dimensions up to \(63\) by integer roots. For \(n\ge64\) the weaker compensated bounds already given above suffice. This proves the full stated ranges. In the symmetric and quaternionic ranges the same bounds also exceed the \emph{full} local dimensions (checked exactly through \(63\), with the existing weaker estimates beyond that), so these ranges extend to the full tensors by restriction.
@@ -464,6 +464,57 @@ Consequently any diagonal restriction of \(T_0^{\boxtimes n}\) using only coordi
 
 
 
+
+\subsection{Classical traceless cubics: the rank-four exceptions and all-power tightness}
+
+Let \(T_{\mathbb D,n}^{0}\) denote the polarized trace cube on the complexification of the trace-free subspace of \(H_n(\mathbb D)\), for \(\mathbb D=\R,\C,\HH\) and \(n\ge3\). The trace in this notation is the Jordan trace (for the complexification of the quaternionic model, one half the ordinary \(2n\)-dimensional matrix trace).
+
+\begin{theorem}[The three rank-four cubics]\label{thm:jordan-four}
+The cubics \(T_{\R,4}^{0},T_{\C,4}^{0},T_{\HH,4}^{0}\) are linearly equivalent, respectively, to the determinant on \(M_3(\C)\), the Pfaffian on \(\bigwedge^2\C^6\), and the Cartan cubic on the \(27\)-dimensional Albert module. They are tight and have exact asymptotic subranks \(9,15,27\). Their asymptotic ranks exceed even the corresponding \emph{full} Jordan dimensions \(10,16,28\), respectively. Over \(\C\) the respective lower bounds are
+\[
+9\,2^{1/6}>10,\qquad
+15\,3^{1/10}2^{1/15}>17.53>16,\qquad
+29.86649>28 .
+\]
+\end{theorem}
+\begin{proof}
+In the \(1+3\) block decomposition write \(X=\left(\begin{smallmatrix}a&u^*\\u&B\end{smallmatrix}\right)\) and set \(Y=B+aI_3\). The trace constraint gives \(\tr Y=2a\), so \(Y,u\) are independent linear coordinates. Cyclicity of the scalar trace gives \(\tr X^3=a^3+\tr B^3+3u^*(B+aI_3)u\), with the real scalar part understood in the quaternionic model. Substitution and the Newton identity in \(H_3(\mathbb D)\) give the uniform normal form
+\begin{equation}\label{eq:jordan-four-normal}
+\frac{\tr X^3}{3}=\det_{\!J}Y+u^*Yu .
+\end{equation}
+In particular its equivalence is polynomial after complexification.
+
+For real-symmetric \(Y\), put \(K(u)v=u\times v\) with the standard coordinate cross product. Then
+\(\det(Y+K(u))=\det Y+u^{\mathsf T}Yu\): check it on diagonal \(Y\), then conjugate by a real determinant-one orthogonal matrix and use polynomial continuation. The map \(Y+K(u)\) to all \(3\times3\) matrices is invertible. For \(\mathbb D=\C\) the complexified Hermitian \(Y\) is an arbitrary matrix, and the extra row and column are independent; write the term as \(v^{\mathsf T}Yw\). On \(\C^3\oplus\C^3\) take a skew form with cross block \(Y\), first skew block the vector \(v\) under the identification \(\bigwedge^2\C^3\simeq(\C^3)^*\) by volume, and second skew block \(-w\) under the analogous identification. Its \emph{negative} Pfaffian is \(\det Y+v^{\mathsf T}Yw\): in the top wedge the three mixed blocks contribute \(-\det Y\), and the two skew blocks and one mixed block contribute \(-v^{\mathsf T}Yw\). These are invertible maps from the normal form variables. This uses the classical low-dimensional isogenies behind the determinant and Pfaffian models; see also~\cite{BradlowSchaposnik16}.
+
+For \(\mathbb D=\HH\), let the off-diagonal entries \(Y_{23},Y_{31},Y_{12}\) be \(x_1,x_2,x_3\) and the diagonal entries be \(\xi_1,\xi_2,\xi_3\). Choose the Cayley--Dickson convention
+\((x,y)(z,w)=(xz-\overline w y,wx+y\overline z)\).
+Use the Albert matrix with the same diagonals and octonionic off-diagonals \(x_i+(\mathrm i\,\overline u_i)\ell\), where \(\mathrm i\) is the complex scalar and the quaternionic conjugation is extended \(\C\)-linearly. Its norm (Cartan determinant) equals \(\det_{\!J}Y+u^*Yu\). In detail, without the \(\mathrm i\) multiplying the second component, the norm terms add \(-\sum_i\xi_i |u_i|^2\). The terms with two second components in the scalar part of the octonion triple product add
+\(-2\operatorname{Re}(\overline u_2 x_1 u_3+\overline u_3 x_2 u_1+\overline u_1 x_3 u_2)\).
+Multiplying all second components by the complex scalar \(\mathrm i\) reverses both signs. Thus the coordinate map is invertible and proves the Cartan identification directly. The equivalent symplectic trace realization was known in the physics literature~\cite[Sect.~3, eq.~(3.21)]{FerraraGimonKallosh06}.
+
+The determinant and Pfaffian supports are tight: use the row and column torus for the first, and the exterior-square weights of the diagonal \(\operatorname{SL}_6\) torus for the second. A generic integral functional separates the local characters, and valid monomials have total character zero. Averaging a supported monomial over the row/column or six-index permutations gives uniform marginals, so Strassen's tight-support theorem gives their full subranks. Use Proposition~\ref{prop:exceptional-q} for the Cartan case. The \(3\times3\) determinant polarization is, up to scale, \(A_3\boxtimes A_3\), where \(A_3\) is the alternating volume tensor on \(\C^3\); the Pfaffian polarization on \(\bigwedge^2\C^6\) is exterior multiplication in three copies. The previously established exterior-multiplication bounds~\cite{WangExterior26} give \(\Rtilde_\C(A_3)\ge3\,2^{1/12}\) and the displayed Pfaffian bound at \(\bigwedge^2\C^6\). Homogeneity of asymptotic rank under Kronecker powers gives the squared bound for the determinant polarization. Use Theorem~\ref{thm:albert} for the last bound. Restricting the full trace cube to the traceless part cannot increase asymptotic rank, proving all three full-dimension separations.
+\end{proof}
+
+\begin{theorem}[Infinitesimal stabilizers outside rank four]\label{thm:jordan-stabilizers}
+For \(n\ge3,\ n\ne4\), the common-leg infinitesimal stabilizer of \(T_{\mathbb D,n}^{0}\) is exactly the Jordan derivation algebra, respectively \(\mathfrak{so}_n,\mathfrak{sl}_n,\mathfrak{sp}_{2n}\). The independent-leg stabilizer of its \(k\)-th Kronecker power is the sum of \(k\) copies of that algebra and the two scalar directions. For every such complex or quaternionic size, and for every real-symmetric \(n\ge5\), no positive power is tight or degenerates to a tight tensor with full asymptotic subrank in its own format. The real-symmetric traceless size \(3\) is tight and has exact subrank \(5\).
+\end{theorem}
+\begin{proof}
+Write \(V=J_0\), \(x*y=(x\circ y)_0\). The trace pairing is nondegenerate there, and the real compact Jordan group acts irreducibly on \(V_\C\). Therefore in real orthonormal coordinates the coefficient tensor has scalar single-leg marginals. Let \(\rho(A)\) be the sum of the three slot actions of an endomorphism \(A\). If \(\rho(A)T=0\), then
+\[
+\|\rho(A^\dagger)T\|^2=\langle T,\rho([A,A^\dagger])T\rangle=0:
+\]
+the right side vanishes because each reduced matrix is scalar and the commutator has zero trace. The tensor has real coefficients, so the common-leg Lie algebra is also stable under transpose. Split into transpose-skew and transpose-symmetric pieces. For a skew action, the polarized equation is precisely the derivation equation for \(*\); it extends by zero on \(I\) to a Jordan derivation because skewness preserves the scalar trace part of the product. Conversely the usual Jordan derivations preserve the trace pairing and its cubic. For a symmetric action \(A\), the polarized equation is
+\[
+A(x*y)=-(Ax*y+x*Ay).
+\]
+For a primitive idempotent \(e\), put \(p=e-I/n\). Then \(p*p=(1-2/n)p\), forcing \(Ap\) into the eigenspace of multiplication by \(p\) with eigenvalue \(-1/2+1/n\). In Peirce blocks the possible eigenvalues are \(1-2/n\) on \(\C p\), \(1/2-1/n\) on the off-diagonal row/column relative to \(e\), and \(-1/n\) on the traceless complementary block. The required eigenvalue occurs only at \(n=4\) for \(n\ge3\). Thus \(Ap=0\) for every primitive \(e\) when \(n\ne4\); these span \(V\) after trace subtraction by the spectral theorem. This proves the common-leg claim. To see the types, use the standard inner-derivation theorem for simple Jordan algebras~\cite{Jacobson68}: in an associative matrix realization \([L_x,L_y]z=[[x,y],z]/4\). The matrix commutators are in the respective skew-adjoint Lie algebra (in the unrestricted complex matrix case they are trace zero). Their span is nonzero and invariant under conjugation by the corresponding connected classical group, hence is the full indicated simple Lie algebra. The orthogonal algebra at \(n=4\) is not needed in this argument.
+
+The scalar centroid argument from Theorem~\ref{thm:albert-nontight} applies with the connected irreducible classical Jordan group in place of \(F_4\). Swapping inputs gives the separate-leg stabilizer modulo scalars, and Lemma~\ref{lem:stab-product} gives all powers. For complex trace-zero matrices the torus has \(n-1\) zero-weight lines. In the symplectic model \(\bigwedge^2_0\C^{2n}\) it also has \(n-1\). For real-symmetric matrices put \(n=2m\) or \(2m+1\); the weights on the defining module are \(\pm e_1,\ldots,\pm e_m\), plus \(0\) in the odd case. In the traceless symmetric square the zero multiplicity is \(m-1\) or \(m\) respectively. Thus the indicated formats have repeated torus weights, and have no simple-spectrum element in the common-leg Lie algebra or in any separate-leg power. Their unitary marginals are scalar, so the same closed-orbit argument as in Theorem~\ref{thm:albert-nontight} excludes full-subrank tight degenerations. At real \(n=3\) the five weights are distinct \(-2,-1,0,1,2\) in an integral normalization. The compact torus can be diagonalized in an orthonormal basis and the squared coefficients already give uniform marginals by irreducibility. Therefore the tensor is tight with full subrank \(5\).
+\end{proof}
+
+
+
 \section{Bosonic Quantum States, Asymptotic Waring Rank, and SLOCC Irreversibility}
 
 \begin{corollary}[Asymptotic Waring rank and bosonic SLOCC irreversibility]\label{cor:quantum}
@@ -480,13 +531,17 @@ For $|\Psi_{M_n(\C)^+}\rangle$, $|\Psi_{\Sym_n(\C)}\rangle$, and $|\Psi_{\Herm_n
 \end{corollary}
 
 \section{Independent Verification}
-The script \texttt{verify\_triality.py} checks the exceptional marginals and full classical dimensions.
+The script \texttt{verify\_rank\_four.py} checks the three size-four polynomial identities on coefficient-determining integer grids. The script \texttt{verify\_triality.py} checks the exceptional marginals and full classical dimensions.
 The independent-leg, common-leg, and centroid rank calculations in Theorem~\ref{thm:albert-nontight}, and all Pauli support coefficients, have separate exact checks in \texttt{verify\_stabilizer.py}.
 The script \texttt{verify\_five\_grade.py} checks the five-grade results and torus supports, including integer-root comparisons and matrix identities.
 
 The script \texttt{verify\_strengthened.py} bounds logarithms by rational intervals and checks the four nested witnesses and dimensional comparisons exactly. The original octonion and Clifford numerical diagnostics are retained in \texttt{verify\_round17.py}; their previous numerical bounds are superseded. No Lean formalization is claimed.
 
 \begin{thebibliography}{99}
+\bibitem{BradlowSchaposnik16} S.~B. Bradlow and L.~P. Schaposnik, \emph{Higgs bundles and exceptional isogenies}, Res. Math. Sci. \textbf{3} (2016), 14, \url{https://doi.org/10.1186/s40687-016-0062-0}.
+\bibitem{FerraraGimonKallosh06} S.~Ferrara, E.~G. Gimon, and R.~Kallosh, \emph{Magic supergravities, \(N=8\), and black hole composites}, Phys. Rev. D \textbf{74} (2006), 125018, \url{https://arxiv.org/abs/hep-th/0606211}.
+\bibitem{Jacobson68} N.~Jacobson, \emph{Structure and Representations of Jordan Algebras}, American Mathematical Society Colloquium Publications \textbf{39}, 1968.
+\bibitem{WangExterior26} JustSomePaper research program, \emph{Asymptotic rank, Kronecker scaling exponents, and exponential asymptotic SLOCC irreversibility of fermionic exterior-multiplication and balanced tripartitioning tensors}, repository preprint, December 13, 2026, Theorem 3.1 (a paper in the same collection).
 \bibitem{CGLVW20} A.~Conner, F.~Gesmundo, J.~M. Landsberg, E.~Ventura, and Y.~Wang, \emph{Towards a geometric approach to Strassen's asymptotic rank conjecture}, Collect. Math. \textbf{72} (2021), 63--86, \url{https://arxiv.org/abs/1811.05511}.
 \bibitem{GaribaldiGuralnick15} S.~Garibaldi and R.~M. Guralnick, \emph{Simple groups stabilizing polynomials}, Forum Math. Pi \textbf{3} (2015), e3, \url{https://arxiv.org/abs/1309.6611}.
 \bibitem{BGOWW18} P.~B\"urgisser, A.~Garg, R.~Oliveira, M.~Walter, and A.~Wigderson, \emph{Alternating minimization, scaling algorithms, and the null-cone problem from invariant theory}, ITCS 2018, \url{https://doi.org/10.4230/LIPIcs.ITCS.2018.24}.

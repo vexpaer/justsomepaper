@@ -48,7 +48,7 @@ jobs:
       - name: Publish provisional release after successful verification
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         env:
-          GH_TOKEN: \${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           TAG='round74-odd-extended-gramian-obstruction-v1.0.0'
           if gh release view "$TAG" >/dev/null 2>&1; then exit 0; fi

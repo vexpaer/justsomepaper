@@ -8734,7 +8734,7 @@
         "history_attention": 6,
         "method_innovation": 4
       },
-      "basis": "Exact rank-four Jordan subranks and super-flattening rank transfers via three explicitly verified normal forms; all-power tightness classification for classical traceless Jordan cubics via the exact common-leg stabilizers, plus the preceding Albert results. No exact ranks, Lean, or exhaustive priority claim.",
+      "basis": "Exact rank-four subranks and all-power classical tightness classification; exact mixed-trace subrank and full-fiber rank refinements prove the real-symmetric separation at size eleven and improve size twelve. Earlier Albert results unchanged. Six component scores reassessed and unchanged; no exact ranks, Lean, or exhaustive priority claim.",
       "assessment_date": "2026-12-15"
     },
     "papers/exceptional-lie-algebras-asymptotic-rank": {

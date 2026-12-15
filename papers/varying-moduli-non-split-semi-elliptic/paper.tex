@@ -914,6 +914,54 @@ that the only products algebraic over \(\Qbar\) are precisely those
 whose coefficient sum is zero. This proves the rank bound.
 \end{proof}
 
+
+\begin{corollary}[Rank for a grid of elliptic logarithms]
+\label{cor:numerical-serre-grid}
+Fix finitely many lifts \(p_i\notin L\) of algebraic points of \(E\).
+Write \(d=\dim_{\mathbb Q}\operatorname{span}_{\mathbb Q}\{p_i\}\).
+For all but finitely many odd primes \(\ell\), one can choose \(b\)
+so that the whole grid of values \(F_{u\Omega/\ell^a}(p_i)\), with \(u\)
+as in Theorem~\ref{thm:numerical-serre-unbounded}, has exact
+multiplicative rank \(d\,\ell^{a-b}\) modulo \(\Qbar^\times\) when
+\(a\) is sufficiently large. In particular the two standard half periods
+give exact rank \(2\ell^{a-b}\), also on CM curves.
+\end{corollary}
+
+\begin{proof}
+First, for any \(\beta_i\in\Qbar\), the exponential of
+\(w=\sum_i\beta_i p_i\) is algebraic only if \(w=0\). Otherwise apply
+the logarithm form of the analytic subgroup theorem
+\cite[Theorem~6.2]{HuberWustholz2022} to
+\((w,(p_i)_i)\) in \(\mathbb G_m\times E^s\), where \(s\) is the
+number of chosen lifts. The resulting connected subgroup has Lie
+algebra in \(z_0=\sum_i\beta_i z_i\) and contains the displayed vector in
+its complex Lie algebra. Its projection to \(E^s\) has finite kernel,
+because a vector on the pure torus axis of that hyperplane is zero.
+A finite-kernel homomorphism onto an abelian subvariety is finite,
+so the subgroup is proper and its toric projection is trivial,
+contradicting \(w\ne0\). In view of
+\eqref{eq:numerical-serre-torsion-factor}, this also gives the exact
+criterion for algebraicity of any product of finitely many such Serre
+values with arbitrary torsion parameters: the sum of their signed
+exponents \(p_iB(Q_q)\), with the product's integer multiplicities,
+must vanish.
+
+Choose a number field \(K_1\supseteq K_0\) containing the coefficients
+of all \(p_i\) in a \(\Qbar\)-basis of their \(\Qbar\)-span. For \(\ell\)
+unramified in \(K_1\), use Bogomolov over \(K_1\) and repeat the
+trace argument with \(K_1\)-linear orbit span. Each
+\(\Phi_{\ell^j}(X+1)\) is Eisenstein at a prime above \(\ell\) because
+the valuation is unramified, so the required primitive eigenvalue still
+contributes \(\varphi(\ell^j)\) to the \(K_1\)-dimension. Thus all
+\(\ell^{a-b}\) orbit coefficients \(B(Q_q)\) are linearly independent
+over \(K_1\). If \(\sum_{i,q} k_{i,q}\,p_iB(Q_q)=0\) with rational
+\(k_{i,q}\), expand in the chosen \(\Qbar\)-basis. Independence of the
+\(B\)-values over \(K_1\) gives \(\sum_i k_{i,q}p_i=0\) for each \(q\)
+separately. Hence the exponent span has rational dimension
+\(d\ell^{a-b}\), which is also the multiplicative rank by the first
+paragraph.
+\end{proof}
+
 \begin{remark}[The exact use of numerical Schanuel]
 If the complex Schanuel inequality is used, for example as stated in
 \cite[Theorem~1.1]{OpenAI2026Schanuel}, then the same calculation gives
@@ -1397,6 +1445,11 @@ Forum Math. Sigma \textbf{7} (2019), e34.
 G. W\"ustholz, \emph{Algebraische Punkte auf analytischen Untergruppen
 algebraischer Gruppen}, Ann. of Math. \textbf{129} (1989), 501--517.
 \href{https://doi.org/10.2307/1971515}{DOI}.
+
+\bibitem{HuberWustholz2022}
+A. Huber and G. W\"ustholz, \emph{Transcendence and Linear Relations
+of 1-Periods}, Cambridge University Press, 2022, Chapter~6.
+\href{https://doi.org/10.1017/9781009019729.007}{DOI}.
 
 \bibitem{OpenAI2026Schanuel}
 OpenAI, \emph{Schanuel's conjecture}, December 11, 2026 edition.

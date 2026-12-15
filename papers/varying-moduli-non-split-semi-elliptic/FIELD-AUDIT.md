@@ -180,3 +180,16 @@ non-torsion \(Q_q\) remain open in this manuscript. The calculation
 does not refute Bertolin's conjecture.
 
 Replay with `python verify_torsion_serre.py` (requires `mpmath`): the independent order-three division-polynomial fixture, 36 zeta distribution checks, 36 normalized Serre multiplier checks, and 150 exact scalar-subgroup/dimension fixtures. These are verification fixtures, not inputs to the proof.
+
+For a fixed finite grid of logarithms \(p_i\), the rank multiplies by
+\(d=\dim_{\mathbb Q}\operatorname{span}_{\mathbb Q}(p_i)\) at all but
+finitely many odd primes \(\ell\). Choose a number field containing the
+coordinates of the \(p_i\) in an algebraic-linear basis of their span;
+here these are the **basis coefficients**, not the logarithms themselves.
+For unramified \(\ell\), the cyclotomic trace argument gives independence
+of the \(B\)-values even over that number field. The logarithm form of
+the analytic subgroup theorem on \(\mathbb G_m\times E^s\) then shows
+that an algebraic monomial in the grid has zero exponent. Thus the two
+standard half periods have joint multiplicative rank \(2\ell^{a-b}\).
+No algebraic-independence statement is inferred without the separate
+Schanuel input.

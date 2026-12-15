@@ -91,3 +91,14 @@ for ell in [3,5,7]:
                     assert (1+ell**(b+j-1))%ell**(b+j)!=1
                 groups+=1
 print(f"Order-three algebraic fixture: 4 assertions; {distribution} distribution checks; {multipliers} Serre multiplier checks; {groups} exact subgroup/dimension fixtures")
+
+import sympy as sp
+X=sp.symbols("X")
+eisenstein=0
+for ell in (3,5,7):
+    for j in (1,2,3):
+        coeff=sp.Poly(sp.cyclotomic_poly(ell**j,X).subs(X,X+1),X).all_coeffs()
+        assert coeff[0]==1 and coeff[-1]==ell
+        assert all(int(c)%ell==0 for c in coeff[1:])
+        eisenstein+=1
+print(f"{eisenstein} exact shifted cyclotomic Eisenstein checks")

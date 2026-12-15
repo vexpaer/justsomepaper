@@ -55,7 +55,7 @@
 \maketitle
 
 \begin{abstract}
-This draft studies the varying-moduli non-split semi-elliptic problem and the Weierstrass $\sigma$-conjecture using the proposed arithmetic-monodromy framework. The general displayed field bound is false as printed: it counts split toric logarithms without including them in the field. The accompanying audit gives an explicit half-period counterexample and an exact comparison of the Serre and raw sigma fields after adjoining the missing exponential factors. Separate functional theorems give the exact transcendence degree of raw sigma values at torsion sections and their joint rank with normalized Serre factors, by comparing growth at cusps or along parabolic orbits. The cusp method also gives non-torsion results on fixed real Betti sections and an exact joint local rank formula for moving raw sigma and Serre factors, including arbitrarily large joint rank on algebraic Legendre multisections. A separate numerical CM benchmark recovers the modular nome from three half-period sigma values and gives exact relative rank one for the square and hexagonal cases. For a fixed numerical elliptic curve the Serre values of increasing torsion order have unbounded multiplicative rank modulo algebraic numbers. At fixed CM moduli adjoining raw torsion sigma values to a torsion Serre collection adds one multiplicative rank in the square and hexagonal cases, and two or three otherwise. Along a single inert-prime CM isogeny tower the raw torsion sigma values themselves have unbounded multiplicative rank. Without CM, a good supersingular tower instead gives joint multiplicative rank at least three per quotient level minus a uniform loss of six, with the fixed Serre rank added. A simultaneous version across finitely many CM and non-CM curves gives the sum of these per-level contributions up to a bounded global loss, without assuming independence of the base periods. The same finite deletion set works for unbounded coprime Serre families, whose ranks can grow independently on additional supersingular towers. The general arithmetic bounds remain unproved; no Lean formalization is claimed.
+This draft studies the varying-moduli non-split semi-elliptic problem and the Weierstrass $\sigma$-conjecture using the proposed arithmetic-monodromy framework. The general displayed field bound is false as printed: it counts split toric logarithms without including them in the field. The accompanying audit gives an explicit half-period counterexample and an exact comparison of the Serre and raw sigma fields after adjoining the missing exponential factors. Separate functional theorems give the exact transcendence degree of raw sigma values at torsion sections and their joint rank with normalized Serre factors, by comparing growth at cusps or along parabolic orbits. The cusp method also gives non-torsion results on fixed real Betti sections and an exact joint local rank formula for moving raw sigma and Serre factors, including arbitrarily large joint rank on algebraic Legendre multisections. A separate numerical CM benchmark recovers the modular nome from three half-period sigma values and gives exact relative rank one for the square and hexagonal cases. For a fixed numerical elliptic curve the Serre values of increasing torsion order have unbounded multiplicative rank modulo algebraic numbers. At fixed CM moduli adjoining raw torsion sigma values to a torsion Serre collection adds one multiplicative rank in the square and hexagonal cases, and two or three otherwise. Along a single inert-prime CM isogeny tower the raw torsion sigma values themselves have unbounded multiplicative rank. Without CM, a good supersingular tower instead gives joint multiplicative rank at least three per quotient level minus a uniform loss of six, with the fixed Serre rank added. A simultaneous version across finitely many CM and non-CM curves gives the sum of these per-level contributions up to a bounded global loss, without assuming independence of the base periods. A finite deletion set works for unbounded coprime Serre families. For non-CM curves, Fourier and sign separation give joint Serre and sigma growth on the same branching family over any sufficiently large prime, with a bounded loss only on the sigma side. The general arithmetic bounds remain unproved; no Lean formalization is claimed.
 \end{abstract}
 
 \section{Introduction and Main Results}
@@ -1776,6 +1776,134 @@ with nonzero coefficient in a surviving relation and repeat,
 at most six times. The resulting selection has no nonzero
 finite-support relation. No field-relative polynomial
 independence follows from this argument.
+\end{proof}
+
+\subsection{Joint Serre and sigma growth on the same branches}
+\label{sec:serre-sigma-branching}
+
+\begin{theorem}\label{thm:joint-serre-sigma-branching}
+Under the hypotheses and either selection of
+Theorem~\ref{thm:branching-isogenies}, write
+\(
+Q_{q,j}=\Omega(\tau+j)/q\bmod L
+\)
+for the specified generator of the cyclic kernel of the quotient.
+Fix elliptic logarithms \(P_1,\ldots,P_d\) of algebraic points of \(E\),
+independent over \(\Q\), with none a lattice point.
+For each chosen quotient use the \(d\) Serre values
+\(F_{Q_{q,j}}(P_\nu)\) on the original curve, together with the
+three raw sigma half-period values on the quotient.
+For any finite selection of \(N\) branches at one depth per prime,
+or from the through-depth selection, the Serre values alone have
+exact multiplicative rank \(dN\) modulo \(\Qbar^\times\).
+The combined rank is at least \((d+3)N-6\).
+For the single through-depths family, one can drop the sigma triples
+of at most six branches globally \emph{without dropping any Serre
+values}, so the entire remaining collection is multiplicatively
+independent on every finite subset. All statements hold after
+finitely many additional exclusions of primes.
+\end{theorem}
+
+\begin{proof}
+Exclude the primes dividing the orders of any fixed algebraic torsion
+points represented by the \(P_\nu\). Then each Serre value is defined
+and nonzero and has exponent \(P_\nu B(Q_{q,j})\) modulo algebraic
+factors, by \eqref{eq:numerical-serre-torsion-factor}.
+Extend the regular coefficient field in the preceding theorem to
+include the fixed \(P_\nu\) and \(\Omega\), enlarging its number field
+of algebraic constants accordingly. Exclude the finitely many
+additional primes in the resulting adelic open-image assertion.
+
+We first establish independence of the \(B\)-values on one row.
+The subgroup fixing the second coordinate of \((j,1)\) and acting
+by \(j\mapsto uj+v\) with \(u\) a unit is available by the open-image
+assertion. Its pair orbits on \(\mathbb Z/p^a\mathbb Z\) are exactly
+the truncated valuations of differences. Thus, by the same
+endomorphism-algebra argument as before, the space of coefficients
+is the multiplicity-free sum of the constants and the parent-fiber
+augmentation spaces at levels \(1,\ldots,a\). Over \(\mathbb C\), the
+level-\(i\) augmentation space is spanned by the additive Fourier
+vectors at frequencies \(k\) with \(p\)-adic valuation \(a-i\).
+It suffices to find a nonzero Fourier coefficient at one such
+frequency for each \(i\) and at frequency zero.
+
+Let \(T=\exp(2\pi i\tau)\), using \(T^z=\exp(2\pi i\tau z)\) for real
+\(z\). With \(w=(\tau+j)/q\), the classical zeta Fourier expansion
+\cite[Eq.~23.8.2]{DLMFWeierstrass} and the Legendre relation give
+\[
+ \frac{\Omega B(Q_{q,j})}{-2\pi i}
+ =\frac12-\frac1q
+  +\sum_{n\ge1}\frac{e^{2\pi i n w}-T^n e^{-2\pi i n w}}{1-T^n}.
+\]
+Indeed subtract the real-linear extension of the period map, and
+expand the cotangent in the upper half-plane. The series converges
+absolutely since \(0<\Im w<\Im\tau\).
+For \(1\le k\le q/2\), multiply the samples by
+\(e^{-2\pi i k j/q}\), average, and divide by \(T^{k/q}\).
+Only the two residue classes \(n\equiv k,-k\pmod q\) occur, giving
+\[
+ \sum_{\ell\ge0}\frac{T^\ell}{1-T^{k+\ell q}}
+ -
+ \sum_{\ell\ge0}\frac{T^{q-k-1+\ell(q-1)}}{1-T^{q-k+\ell q}}
+ =\frac{1-T^{k+1}}{(1-T^k)(1-T)}
+   +O_\tau\bigl(|T|^{q/2-1}\bigr).
+\]
+For the first sum keep \(\ell=0\) exactly and replace the remaining
+denominators by \(1\); their total error is bounded by a geometric
+series with leading order at most \(|T|^q\).
+The second sum is bounded by
+\(|T|^{q-k-1}/((1-|T|)(1-|T|^{q-1}))\).
+The leading term has absolute value at least
+\((1-|T|^2)/(1+|T|)^2>0\), uniformly in \(k\).
+For frequency zero the average is
+\[
+ \frac12-\frac1q+
+ \sum_{\ell\ge1}
+ \frac{T^\ell-T^{\ell(q-1)}}{1-T^{\ell q}}
+ \longrightarrow\frac{1+T}{2(1-T)}\ne0.
+\]
+Thus all required projections are nonzero uniformly for large \(p\):
+for layer \(i\) take \(k=p^{a-i}\le q/2\).
+The \(B\)-evaluation map on the full row is injective over the
+regular coefficient field. For a selection through depths,
+a highest active row has a missing child in every parent fiber
+unless it is depth one. A nonzero coefficient vector there has a
+nonzero top projection, while every lower row is fixed by the
+kernel of reduction to the previous depth. Project onto the top
+augmentation space and descend to eliminate the row. At depth one
+use the full-row injectivity, including the nonzero constant
+projection. These arguments require no supersingular condition.
+
+Now an independent local scalar \(-I\) at a chosen prime fixes the
+sigma kernel sums \(K_C\) but negates the Serre \(B\)-values at that
+prime; it fixes the quantities from all other primes and the
+regular coefficient field. Subtract its action on a rational
+relation among the numerical sigma exponents, \(2\pi i\), and the
+Serre exponents. At each branch the coefficient of \(B(Q_{q,j})\)
+is a rational linear combination of the \(P_\nu\). The independence
+just proved makes every such coefficient zero, and independence of
+the \(P_\nu\) makes each rational coefficient zero. Then the sigma
+and \(2\pi i\) portion is independent by
+Theorem~\ref{thm:branching-isogenies}.
+
+By the analytic subgroup theorem, an algebraic linear combination
+of elliptic logarithms of algebraic points cannot be a nonzero
+algebraic linear combination of logarithms of algebraic numbers.
+This is the same elliptic--toric separation used above: connected
+algebraic subgroups of products of powers of \(E\) and \(\mathbb G_m\)
+split between the two factors. Applied to a relation on the Serre
+values alone it gives exact rank. In a combined relation each
+sigma part lies in the algebraic span of the six fixed quantities
+from Theorem~\ref{thm:branching-isogenies}; seven rationally independent
+relations would yield seven rationally independent logarithms of
+algebraic numbers, by the exponent independence just proved.
+An algebraic linear combination canceling all six sigma directions
+would leave an elliptic--toric relation. Separation forces its
+logarithm side to be zero, contrary to Baker's theorem.
+There is no relation supported on Serre values alone, so deleting
+sigma triples in the support of successive relations removes the
+whole relation space in at most six steps while retaining every
+Serre value. This proves the stated multiplicative bounds only.
 \end{proof}
 
 \section{Varying-Moduli Legendre Family and Exact Serre Maurer--Cartan Cancellation}

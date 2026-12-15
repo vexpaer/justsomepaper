@@ -52,3 +52,7 @@ Disjoint good supersingular primes let us combine finitely many CM and non-CM to
 ### Joint unbounded sigma and Serre levels
 
 One fixed deletion set of at most $6r+s$ sigma levels works simultaneously for every allowed Serre parameter of order prime to the sigma primes, not just one preselected finite collection. On disjoint supersingular Serre primes the horizontal parameters in distinct sufficiently deep levels contribute exactly $\sum_i d_i t_i$ to the Serre rank (fixed logarithm dimensions $d_i$, level counts $t_i$). This gives two independent unbounded multiplicative directions, not a numerical algebraic-independence theorem.
+
+### Joint Serre and sigma values on the same branches
+
+Each sufficiently large prime can now supply both directions on the *same* finite-slope cyclic isogeny family. For $N$ selected branches and $d$ fixed rationally independent elliptic logarithms, the Serre values alone have exact multiplicative rank $dN$, and adjoining the three half-period sigma values per quotient gives rank at least $(d+3)N-6, modulo algebraic numbers. Across the full through-depths selection, at most six sigma triples suffice to remove all relations; all Serre values may be retained. This uses Fourier nonvanishing on each primitive row and the local sign involution, not supersingular reduction, algebraic independence, or the general conjecture. Replay the finite identity checks with `python3 verify_joint_branching_serre.py`.

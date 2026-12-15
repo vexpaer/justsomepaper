@@ -44,3 +44,7 @@ The multiplication trace uses the same classical completed zeta distribution pre
 ## Branching non-CM cyclic quotients
 
 [Serre's adelic open-image theorem](https://wstein.org/sage_summer/bsd_comp/Serre-properties_galoisiennes_des_points_dordre_fini_des_courbes_elliptiques.pdf), the classical isogeny distribution relations, Schneider and Baker are inputs. The additional argument uses the complete permutation filtration by parent depth to separate a full finite-slope set of kernel sums, and then keeps the logarithm coefficient space at dimension six. This improves the preceding single-horizontal-quotient-per-level bound; it does not claim the underlying Galois theorem, elliptic identities, unrestricted Schanuel statement, or globally exhaustive novelty.
+
+### Joint branching Serre and sigma extension (2026-12-15)
+
+The contribution claimed for this subsection is the row-by-row exact Serre rank and its simultaneous use with the sigma values on the same non-CM isogeny branches, with no coprimality between their primes. The Weierstrass Fourier series and division identities, Serre open image, toric/elliptic analytic-subgroup separation and Baker's logarithm theorem remain cited inputs; none is a novelty claim. See also the [classical zeta expansion](https://dlmf.nist.gov/23.8.E2). The finite-slope rank theorem is not a resolution of the manuscript's general non-split Schanuel statement.

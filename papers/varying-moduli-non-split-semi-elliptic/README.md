@@ -60,3 +60,7 @@ Each sufficiently large prime can now supply both directions on the *same* finit
 ### Complete finite-slope trees
 
 All finite-slope branches at all depths can now be retained on the Serre side. If $M$ counts all the selected branches, $H$ counts only the terminal rows, and $d$ is the number of fixed independent elliptic logarithms, the Serre rank is exactly $dM$. The joint rank with all sigma triples lies between $dM+3H-6$ and $dM+3H+3$. The earlier sigma rows are generated, at the exponent level, by the terminal rows and one common three-term base vector. These are multiplicative ranks modulo algebraic numbers, not algebraic independence. Replay with `python3 verify_full_serre_tree.py`.
+
+### Horizontal generators at every depth
+
+At each sufficiently large prime p, a block of order √(p/log p) horizontal generators per depth can be adjoined to the complete finite-slope Serre tree. For J additional generators the exact Serre rank rises by dJ, with unchanged sigma bounds relative to the Serre contribution. These generators at a given depth represent one cyclic subgroup, not additional quotient curves. The proof uses local Galois averaging and diagonal dominance of the completed zeta comparison matrix. Replay with `python3 verify_horizontal_serre_generators.py`.

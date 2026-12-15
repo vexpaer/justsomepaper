@@ -54,3 +54,7 @@ The contribution claimed for this subsection is the row-by-row exact Serre rank 
 The added claims are complete-row Serre independence across all depths and a simultaneous terminal-row compression for the sigma exponents. The proof uses the classical Weierstrass Fourier expansion and the same adelic and transcendence inputs as the same-prime theorem; the fiber-shift separation and the resulting rank comparison are the new arguments in this section. Neither claim resolves the general pointwise conjecture. Priority is provisional.
 
 For comparison, Kubert and Lang's [work on modular units and distribution relations](https://doi.org/10.1007/BFb0063941) concerns relations of normalized modular functions. Here the statement instead fixes an algebraic non-CM curve, uses arithmetic Galois separation of Serre exponents at distinct depths, and retains the base exponent triple for the raw sigma comparison.
+
+### Horizontal generators in complete Serre trees (2026-12-15)
+
+The added argument is the simultaneous Serre rank for all finite-slope rows plus a block of order √(p/log p) horizontal generators per depth, using the classical completed zeta expansion and Serre's open image theorem as above. The comparison between local diagonal units and harmonic control of the off-diagonal terms is new to this draft. No priority is asserted for the zeta identities, general logarithm theorems, or independence of normalized modular units. This is a fixed-curve multiplicative theorem with provisional priority.

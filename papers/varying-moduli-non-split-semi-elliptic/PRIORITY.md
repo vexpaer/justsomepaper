@@ -71,3 +71,8 @@ The proof uses the classical finite Mackey formula, Dirichlet Gauss sums and the
 ### All cyclic sigma quotients (2026-12-16)
 
 The classical sigma duplication, quasiperiod and Legendre identities (DLMF §§23.2 and 23.10), algebraic quotient formulas, Schneider's period-ratio theorem and Baker's theorem are used as stated. The addition here is the all-line rational exponent comparison, including the non-finite-slope branches, its single common base triple across primes and depths, and the joint comparison with the complete primitive Serre basis. No global priority, algebraic independence, or resolution of the general field conjecture is asserted.
+
+
+### Exact joint all-cyclic rank (2026-12-16)
+
+The additional step is to apply Baker to a fixed finite logarithm coordinate space *before* varying the primes, then apply the earlier odd and cyclic Galois projections to algebraic coordinate equations. This removes the previously allowed six-direction loss in the non-CM all-cyclic comparison with the complete primitive Serre rows. Baker's linear independence theorem and the open-image theorem are classical; the scope claimed here is this application to the fixed-curve joint family, after a possibly larger finite set of exclusions. The base rank and the original Schanuel-type field bound remain outside the claim.

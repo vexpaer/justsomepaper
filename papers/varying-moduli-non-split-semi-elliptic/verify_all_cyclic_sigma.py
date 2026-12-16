@@ -143,6 +143,56 @@ def analytic_checks():
     return cnt,[mp.nstr(a,7) for a in err]
 
 
+def coordinate_checks():
+    """Replay local sign and averaging in a rational permutation model.
+    
+    The even block is a terminal row modulo its constant vector; the odd
+    block has one free coordinate per signed primitive generator. These
+    calculations do not certify the analytic or open-image theorems.
+    """
+    from random import Random
+    rng = Random(12160118)
+    sign_checks = averaging_checks = 0
+    for sizes in ((4,), (6, 12), (12, 20, 30), (30, 42)):
+        for _ in range(80):
+            # Several coordinates of the ambient fixed algebraic basis,
+            # including rational-valued logarithm coordinates.
+            column_count = 1 + rng.randrange(8)
+            for _ in range(column_count):
+                base = F(rng.randrange(-8, 9), rng.randrange(1, 11))
+                evens, odds = [], []
+                for n in sizes:
+                    row = [F(rng.randrange(-9, 10), rng.randrange(1, 8)) for _ in range(n)]
+                    row[rng.randrange(n)] = F(0)  # omitted line
+                    evens.append(row)
+                    odds.append([F(rng.randrange(-5, 6), rng.randrange(1, 8)) for _ in range(n)])
+                # Keep all unrelated primes and the rational right hand side fixed.
+                data = {("base", 0, 0): base}
+                for i, (row, odd) in enumerate(zip(evens, odds)):
+                    for j, (k, b) in enumerate(zip(row, odd)):
+                        data["even", i, j] = k
+                        data["odd", i, j] = b
+                for i, n in enumerate(sizes):
+                    translated = {key: (-c if key[:2] == ("odd", i) else c)
+                                  for key, c in data.items()}
+                    for key, c in data.items():
+                        assert (c-translated[key])/2 == (c if key[:2] == ("odd", i) else 0)
+                        sign_checks += 1
+                    # A transitive finite group average agrees with the cyclic shift
+                    # average on one permutation row modulo its constant vector.
+                    row = evens[i]
+                    mean = sum(row)/n
+                    for j in range(n):
+                        projected = row[j] - sum(row[(j+k) % n] for k in range(n))/n
+                        assert projected == row[j]-mean
+                        averaging_checks += 1
+                    recovered = [c - (row[j0]-mean) for c in (x-mean for x in row)
+                                 for j0 in [row.index(0)]]
+                    assert recovered == row
+    return sign_checks, averaging_checks
+
+
 if __name__=="__main__":
     print("All cyclic lines, parent fibers, Sym^2 identities, recurrence:",finite_checks())
     print("Eta trace, Legendre index, sigma duplication, row sums, parent trace:",analytic_checks())
+    print("Baker-coordinate local sign and terminal averaging:", coordinate_checks())

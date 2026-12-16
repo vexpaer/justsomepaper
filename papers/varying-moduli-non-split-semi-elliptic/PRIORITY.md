@@ -76,3 +76,7 @@ The classical sigma duplication, quasiperiod and Legendre identities (DLMF §§2
 ### Exact joint all-cyclic rank (2026-12-16)
 
 The additional step is to apply Baker to a fixed finite logarithm coordinate space *before* varying the primes, then apply the earlier odd and cyclic Galois projections to algebraic coordinate equations. This removes the previously allowed six-direction loss in the non-CM all-cyclic comparison with the complete primitive Serre rows. Baker's linear independence theorem and the open-image theorem are classical; the scope claimed here is this application to the fixed-curve joint family, after a possibly larger finite set of exclusions. The base rank and the original Schanuel-type field bound remain outside the claim.
+### Exact rank in prescribed odd-prime tails (2026-12-16)
+
+The new scope is relative multiplicative rank for selected child fibers at fixed odd primes on a non-CM curve, including primes not covered by the earlier full-row large-prime theorem. The proof combines the classical [open-image theorem of Serre](https://wstein.org/sage_summer/bsd_comp/Serre-properties_galoisiennes_des_points_dordre_fini_des_courbes_elliptiques.pdf), Baker coordinates, separation of the congruence characters, and a fixed-prime horizontal pole estimate. No novelty is claimed for those classical theorems individually, for polynomial independence, or for the general period inequality. The finite verifier tests the character and translation computations rather than the arithmetic transcendence claim.
+

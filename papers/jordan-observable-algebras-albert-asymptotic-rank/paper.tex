@@ -1014,6 +1014,111 @@ The scalar centroid argument from Theorem~\ref{thm:albert-nontight} applies with
 
 
 
+\subsection{All-power stabilizers of the mixed trace tensors}
+
+\begin{theorem}\label{thm:mixed-stab}
+Let $W$ be $U_a$ for $a\ge2$ or $V_a$ for $a\ge4$.
+The infinitesimal independent-leg stabilizer of $W^{\boxtimes k}$
+is $\mathfrak{sl}_a^{\oplus k}\oplus\C^2$ for every $k\ge1$.
+The same formula with a separate $\mathfrak{sl}_{a_i}$ for each
+factor holds for any nonempty finite Kronecker product chosen
+from the indicated families. None of these products is tight. Every tight tensor in the general-linear
+orbit closure in the same format is unstable for the product
+of the three special-linear groups. In particular, there is no
+tight degeneration with all three normalized marginals maximally
+mixed. The dimension-three exterior tensor $V_3$ is the tight
+rectangular-multiplication exception. The assertions do not bound
+the subrank of other degenerate tensors.
+\end{theorem}
+
+\begin{proof}
+Use $\epsilon=1$ or $-1$ for the symmetric or skew form legs.
+The second-leg slice at $S$ has rank equal to the rank of
+$T\mapsto ST$, since the arbitrary-matrix leg has the nondegenerate
+trace pairing. For $K=\ker S$ of dimension $a-r$ its kernel is
+exactly $\Sym^2 K$ or $\bigwedge^2 K$: the image must lie in
+$K$, and symmetry or skew symmetry then forces both tensor factors
+to lie there. The rank of the slice therefore identifies the
+matrix rank $r$ among its possible values, and the same argument
+applies to the third leg with $S$ and $T$ exchanged.
+Their minimal nonzero rank loci are respectively the Veronese
+variety of symmetric rank-one forms and the Pl\"ucker Grassmannian
+of decomposable skew rank-two forms. A linear map preserving the
+Veronese locus is induced up to scalar by a basis change, since its
+projective automorphism restricts to an automorphism of projective
+space under the Veronese embedding. Chow's Grassmannian
+automorphism theorem~\cite{Chow1949} gives the same conclusion in
+the identity component for the skew case; the possible duality
+at $a=4$ does not affect the Lie algebra. In either case an
+ambient projective action is determined by its restriction to
+the variety, because the variety is irreducible and spans.
+
+Thus the two form-leg actions in the identity component have
+the shape $S\mapsto P S P^T$, $T\mapsto Q T Q^T$ up to scalars.
+An independent-leg symmetry preserves the condition $ST=0$,
+so $S(P^TQ)T=0$ for every such pair. In the symmetric case take
+the rank-one pair $xx^T,yy^T$ for each $x^Ty=0$. In the skew case
+take any two-plane $L\subset y^\perp$ containing $x$, and any
+two-plane $M\subset L^\perp$ containing $y$; these planes exist
+for $a\ge4$. Their decomposable rank-two matrices have respective
+images $L,M$ and kernels $L^\perp,M^\perp$, so again
+$x^T P^TQy=0$. Hence $P^TQ$ maps every line to itself and is scalar.
+
+Products $ST$ span $M_a$ in the stated ranges by the earlier
+basis calculations. Consequently the arbitrary-matrix leg is
+determined up to the compensating scalar, and the full
+infinitesimal action in the trilinear variables is
+\[
+ ([D,A]+\alpha A,\ DS+SD^T+\beta S,\ -D^T T-TD+\gamma T),
+ \quad D\in\mathfrak{sl}_a,\quad \alpha+\beta+\gamma=0 .
+\]
+Conversely these triples annihilate the form directly.
+The three representations of $\mathfrak{sl}_a$ are nontrivial and
+faithful and have traceless infinitesimal image. Thus a stabilizer
+triple with one component zero has $D=0$; for the three one-leg
+variation spaces, $L_i(W)\cap L_j(W)=\C W$.
+All legs are concise by the same matrix ranks and spanning.
+Lemma~\ref{lem:stab-product} gives the power stabilizer.
+The arbitrary-matrix leg of a one-factor operator has a repeated
+eigenvalue: triangularize $D$ and use the eigenvalue differences
+on $M_a$, including at least $a$ copies of zero in the commutator.
+Scalar shifts and sums of factor actions on the powered leg
+cannot remove that multiplicity. Hence no power is tight.
+
+For the orbit-closure assertion, $\operatorname{SU}(a)$ acts
+unitarily on all three legs with the displayed congruences
+and conjugation. Each form leg is irreducible; the matrix leg
+decomposes as the scalar and the adjoint modules. Its marginal
+is positive definite by conciseness and invariant under this
+compact group. Explicitly, before normalization, the invariant
+Gram operator is
+\[
+  G_A=\frac{a+2\epsilon}{4} I+
+      \frac14 |\mathrm{Id}\rangle\langle \mathrm{Id}|.
+\]
+Indeed, for either form leg an orthonormal basis resolves the
+orthogonal projection onto its symmetry type, with entries
+$(\delta_{ik}\delta_{jl}+\epsilon\delta_{il}\delta_{jk})/2$.
+Contracting two such projections in the product $ST$ gives
+the displayed formula. Rescale the two summands by the inverse
+square roots of their positive Gram eigenvalues.
+The rescaling commutes with the compact action, so the other
+two marginals stay scalar by Schur's lemma. The resulting
+tensor is balanced in the sense of tensor scaling, and so is
+every Kronecker product of balanced factors. Its affine special-linear orbit is closed
+by Kempf--Ness~\cite{BGOWW18}. A semistable target is separated
+from zero by a positive-degree homogeneous special-linear
+invariant. On any sequence of general-linear transforms tending
+to that target, this invariant forces the overall scalar after
+special-linear normalization to tend along a subsequence to a
+nonzero scalar. Closedness therefore forces the target to be
+general-linearly equivalent to the source. It cannot be tight
+by the preceding multiplicity obstruction. This argument does
+not exclude unstable tight degenerations. The script
+\texttt{verify\_mixed\_stabilizer.py} checks slice ranks, stabilizer
+nullities, and whitened marginals in small formats.
+\end{proof}
+
 \section{Bosonic Quantum States, Asymptotic Waring Rank, and SLOCC Irreversibility}
 
 \begin{corollary}[Asymptotic Waring rank and bosonic SLOCC irreversibility]\label{cor:quantum}
@@ -1037,6 +1142,7 @@ The script \texttt{verify\_five\_grade.py} checks the five-grade results and tor
 The script \texttt{verify\_strengthened.py} bounds logarithms by rational intervals and checks the four nested witnesses and dimensional comparisons exactly. The original octonion and Clifford numerical diagnostics are retained in \texttt{verify\_round17.py}; their previous numerical bounds are superseded. No Lean formalization is claimed.
 
 \begin{thebibliography}{99}
+\bibitem{Chow1949} W.-L. Chow, \emph{On the geometry of algebraic homogeneous spaces}, Ann. of Math. \textbf{50} (1949), 32--67.
 \bibitem{BradlowSchaposnik16} S.~B. Bradlow and L.~P. Schaposnik, \emph{Higgs bundles and exceptional isogenies}, Res. Math. Sci. \textbf{3} (2016), 14, \url{https://doi.org/10.1186/s40687-016-0062-0}.
 \bibitem{FerraraGimonKallosh06} S.~Ferrara, E.~G. Gimon, and R.~Kallosh, \emph{Magic supergravities, \(N=8\), and black hole composites}, Phys. Rev. D \textbf{74} (2006), 125018, \url{https://arxiv.org/abs/hep-th/0606211}.
 \bibitem{Jacobson68} N.~Jacobson, \emph{Structure and Representations of Jordan Algebras}, American Mathematical Society Colloquium Publications \textbf{39}, 1968.

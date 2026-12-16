@@ -16,3 +16,5 @@ The exact ranks and the remaining ambient subranks are not determined. Previous 
 The small-size audit proves exact subrank 3 for the size-two symmetric mixed product and improves finite lower bounds for the complex size-three and real sizes six through nine traceless cubics. These corroborate the same block methods without changing the reach or the O-gate assessment. Reassessed E / 80 (22/19/14/15/6/4); counts unchanged.
 
 The nested three-part lift moves the largest-flattening separation for both signs from a≥308 to a≥78. This strengthens the evidence within the existing six scoring anchors, without determining exact ranks or solving a new benchmark. E / 80 and repository grade counts remain unchanged.
+
+The mixed-trace stabilizer theorem extends the existing all-power obstruction to two unequal formats and excludes semistable tight limits in those formats. It uses the classical projective preserver theorems and the manuscript's existing product criterion; the new zero-product step and explicit whitening add evidence within the same difficulty, originality, importance, reach and method anchors. Reassessed E / 80 (22/19/14/15/6/4), with no grade-count change.

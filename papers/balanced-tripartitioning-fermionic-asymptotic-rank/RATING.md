@@ -5,7 +5,7 @@
 | Dimension | Score | Evidence |
 |---|---:|---|
 | Difficulty | 21 | Fixed tensor powers, entropy-maximizing exact types, leakage-free cyclic hash, and signed block isolation require a nontrivial proof chain. |
-| Originality | 18 | Direct fixed-size bounds and nested 3+3 for size two in both signs; no first or best sequence-exponent credit. |
+| Originality | 18 | Direct fixed-size bounds and triple-block refinement for all sizes in both signs, with explicit size-two through size-four certificates; no first or best sequence-exponent credit. |
 | Importance | 15 | Quantitative fixed-size ranks in a computationally relevant family; Liu already supplies a stronger asymptotic sequence exponent. |
 | Reach | 11 | All sizes, both sign conventions, arbitrary fields with the stated exponent dependence, and an explicit computable tilted bound. |
 | History and research attention | 6 | Pratt (STOC 2024) and BKKN (ICALP 2026) establish an active line of work; the full older conjecture's history is not assigned to this family. |
@@ -15,4 +15,4 @@
 
 [Pratt](https://arxiv.org/abs/2311.02774) gives a stronger conditional barrier via the Set Cover Conjecture; [BKKN](https://doi.org/10.4230/LIPIcs.ICALP.2026.36) gives scaling and algorithmic implications. Neither supplies the fixed-size proof or the new signed lower bound. Prior-art search is limited, not a certification of global priority. The independent exact script reproduces the stated rational constants and small cases, not a Lean proof.
 
-December 16 reassessment: [Liu v2, Theorem 3.2](https://hexagonmath.org/2611.00994v2) supersedes the sequence-rate novelty. The remaining evidence is the direct field-parameterized finite-size certificate and the stronger explicit size-two lower bound. At that size Liu’s displayed unsigned lower bound lies below flattening. The former E/80 and its rationale remain in Git history. No change to the grade letter or project counts.
+December 16 reassessment: [Liu v2, Theorem 3.2](https://hexagonmath.org/2611.00994v2) supersedes the sequence-rate novelty. The remaining evidence is the direct field-parameterized finite-size certificate and the stronger explicit size-two lower bound. At that size Liu’s displayed unsigned lower bound lies below flattening. A subsequent triple-block refinement improves the pair bound for every fixed size $d\ge2$ at $\omega>2$ and certifies explicit size-three and size-four increases. The six components remain 21/18/15/11/6/4: the family, significance, difficulty bracket and methodology remain as previously assessed. Grades and project counts do not change. This update does not claim the strongest finite bound for every size.

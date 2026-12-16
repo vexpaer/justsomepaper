@@ -50,7 +50,10 @@ version. For every fixed $d\geq1$ the bound is $\binom{3d}{d}$ times
 $2^{(\omega_\F-2)2d\lfloor3d/2\rfloor/(3(3d-1))}$. It follows
 directly from powers of the tensor of size $d$, not from a
 sequence-exponent identity. A nested three-plus-three split improves
-the fixed-size $d=2$ dimension exponent to $>1.05809046$ at
+the fixed-size $d=2$ dimension exponent to $>1.05809046$, and
+triple blocks improve the closed pair bound for every $d\ge2$
+when $\omega_\F>2$. The fixed-size exponents for $d=3,4$ exceed
+$1.05287667,1.05005590$ respectively at
 $\omega_\F=9/4$. Separately, a joint laser construction
 across cyclic modes gives a sequence rate greater than
 $0.95878206-o(1)$ per underlying element, hence a dimension exponent
@@ -457,6 +460,70 @@ for $2\leq\omega_\F\leq3$ it is in $[1/3,1]$, since
 $\Delta\geq2/3$. The exact supremum in this construction is
 $A-\Delta/2+1+\log_2(1+2^{3\Delta/2-1})$.
 This is not an assertion about the exact rank of either tensor.
+
+\subsection{A triple-block improvement for every fixed size}
+
+Partition the $3d$ labels into $d$ triples. Let $e$ be a joint
+occupancy profile with column sums three and party totals $d$, and
+let $Y(e)$ and $Z(e)$ count its columns of types $(2,1,0)$ (up to
+permutation) and $(1,1,1)$, respectively. For positive rational
+$u,v$, use the law $\mu(e)\propto u^{Y(e)}v^{Z(e)}$; write $\nu$
+for its common marginal and $\bar Y,\bar Z$ for the two means.
+In both sign conventions,
+\begin{equation}\label{eq:all-triples}
+ \log_2\Rtilde_\F(T_d)\ge H(\nu)
+   +\frac{\omega_\F}{3}\bar Y\log_2 3
+   +\bar Z\left(H(1/3)+\frac{\omega_\F}{3}\right).
+\end{equation}
+
+Indeed, $Y$ is the total number of occupancy-two entries, and
+$3Z$ is the total number of occupancy-one entries minus $Y$.
+Thus the logarithm of the joint law is additive in the three
+marginal words; relative entropy proves it maximizes entropy at
+its marginals. The hash in Section~\ref{sec:fixed-proof} applies
+with triple capacities (all nonzero word differences have
+magnitude at most three in a coordinate). In each isolated
+outer block the $(2,1,0)$ columns contribute dimension-three
+wires with balanced directions and the $(1,1,1)$ columns
+contribute copies of $T_1$. The other columns contribute scalars.
+The sign reduction is the same as for the preceding 3+3 split.
+Apply the $d=1$ pair isolation to the batch of $T_1$ factors,
+then apply the asymptotic sum inequality to the combined
+isolation; this gives \eqref{eq:all-triples}. Taking powers along
+suitable denominator multiples makes all type counts exact.
+
+In particular, $u=3,v=6$ is the uniform labelled tripartition
+law. Its one-column probabilities are
+\[
+ p_{210}=\frac{6d(d-1)}{(3d-1)(3d-2)},\qquad
+ p_{111}=\frac{2d^2}{(3d-1)(3d-2)}.
+\]
+A uniform size-$d$ subset, conditional on its profile,
+is uniform on a fiber of size $\prod_i\binom3{a_i}$.
+Consequently $H(\nu)=\log_2 D_d-
+d(2p_{210}/3+p_{111})\log_2 3$. Using
+$H(1/3)=\log_2 3-2/3$ gives the simple closed bound
+\[
+ \Rtilde_\F(T_d)\ge
+ D_d\,2^{(\omega_\F-2)d(p_{210}\log_2 3+p_{111})/3}.
+\]
+It is strictly stronger than the closed pair bound of
+Theorem~\ref{thm:fixed} for $d\ge2$ and $\omega_\F>2$:
+even replacing $\log_2 3$ by $3/2$, the comparison after
+multiplication by $(3d-1)(3d-2)/d$ reduces to
+$11d-9>9d-6$, using $2b_d\le3d$.
+
+At $\omega_\F=9/4$, rational choices
+$(u,v)=(4140,7395)/1000$ for $d=3$ and $(4077,7194)/1000$
+for $d=4$ give
+\[
+ \log_{84}\Rtilde_\F(T_3)>1.05287667,\qquad
+ \log_{495}\Rtilde_\F(T_4)>1.05005590
+\]
+in both sign conventions. The companion script checks the finite
+profile sums and encloses the logarithms with rational arithmetic.
+These are fixed-size lower bounds, not exact ranks or an improvement
+to Liu's growing-family coefficient.
 
 \section{Proof of Theorem~\ref{thm:s2}: One-Level $s=2$ Bound}
 

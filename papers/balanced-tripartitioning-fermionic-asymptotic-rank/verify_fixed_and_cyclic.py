@@ -111,3 +111,39 @@ rate=entropy(nu)[0]+(1-alpha)*logA+alpha*logB
 assert rate/log2(15)[1]>F("1.05809046")
 assert F(64,6**3)<15
 print(f"PASS fixed 3+3: dimension exponent > {float(rate/log2(15)[1]):.12f}")
+
+# Ordered triples: direct enumeration of profiles and the induced labelled law.
+def triple_check(d, u, v, claimed):
+    P = [a for a in product(range(4), repeat=d) if sum(a) == d]
+    hist = Counter()
+    marginal = Counter()
+    Z = Ysum = Zsum = labels = L21 = L111 = 0
+    for a in P:
+        for b in P:
+            c = tuple(3-x-y for x,y in zip(a,b))
+            if min(c) < 0:
+                continue
+            y = sum(2 in t for t in zip(a,b,c))
+            z = sum(t == (1,1,1) for t in zip(a,b,c))
+            assert sum(w.count(2) for w in (a,b,c)) == y
+            assert sum(w.count(1) for w in (a,b,c)) == y+3*z
+            w = u**y*v**z
+            marginal[a] += w
+            hist[y,z] += 1
+            Z += w
+            Ysum += y*w
+            Zsum += z*w
+            lab = 3**y*6**z
+            labels += lab
+            L21 += y*lab
+            L111 += z*lab
+    assert labels == factorial(3*d)//factorial(d)**3
+    assert F(L21,labels*d) == F(6*d*(d-1),(3*d-1)*(3*d-2))
+    assert F(L111,labels*d) == F(2*d*d,(3*d-1)*(3*d-2))
+    lo = entropy(tuple(F(w,Z) for w in marginal.values()))[0]
+    lo += F(Ysum,Z)*omega*log2(3)[0]/3 + F(Zsum,Z)*(h13[0]+omega/3)
+    assert lo/log2(comb(3*d,d))[1] > F(claimed)
+    print(f"PASS triple blocks d={d}: {sum(hist.values())} profiles, "
+          f"dimension exponent > {float(lo/log2(comb(3*d,d))[1]):.12f}")
+triple_check(3,F(4140,1000),F(7395,1000),"1.05287667")
+triple_check(4,F(4077,1000),F(7194,1000),"1.05005590")

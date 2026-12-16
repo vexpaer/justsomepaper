@@ -8472,7 +8472,7 @@
         "E": true,
         "O": false
       },
-      "basis": "Fixed-size bounds for both signs, including a nested 3+3 certificate at d=2 above 1.05809046 when omega=9/4. Liu v2 supersedes sequence-rate novelty; the finite improvements and independent method are assessed separately.",
+      "basis": "Fixed-size triple-block bounds for both signs improve the closed pair bound for every d≥2 when omega>2; at omega=9/4 the size 2, 3 and 4 exponents exceed 1.05809046, 1.05287667 and 1.05005590. Liu v2 supersedes sequence-rate novelty.",
       "evidence": [
         "papers/balanced-tripartitioning-fermionic-asymptotic-rank/paper.tex",
         "papers/balanced-tripartitioning-fermionic-asymptotic-rank/verify_fixed_and_cyclic.py",
@@ -8482,7 +8482,7 @@
         "https://hexagonmath.org/2611.00994v2"
       ],
       "assessment_date": "2026-12-16",
-      "assessment_scope": "Provisional E for direct fixed-size bounds and finite witnesses. Liu v2 already gives the unsigned exact sequence exponent; no separate sequence-breakthrough or general circuit claim.",
+      "assessment_scope": "Provisional E for all-size direct bounds and finite witnesses. Liu v2 already gives the unsigned exact sequence exponent; no sequence-breakthrough or general circuit claim.",
       "scores": {
         "difficulty": 21,
         "originality": 18,
@@ -8493,11 +8493,11 @@
       },
       "previous_assessment_commit": "b60e36a8a1ba1f7c804b40eb4677d824600dfaf5",
       "review": {
-        "type": "fixed_size_proof_revision_and_priority_reassessment",
-        "proof_commit": "47991a3bfb0c1ddb4b9a6f6e3b990d04353c10e2",
-        "previous_grade": "E / 80",
+        "type": "fixed_size_triple_block_refinement",
+        "proof_commit": "a47e7b49395e85bdd90ed02dd529333e4fb0db13",
+        "previous_grade": "E / 75",
         "earlier_grade": "O / 92",
-        "priority_status": "Liu v2 supplies the stronger leading sequence exponent; no equivalent finite size-two bound located in targeted sources. Global priority unverified."
+        "priority_status": "Liu v2 supplies the stronger leading sequence exponent. No identical fixed d=2–4 witnesses located in targeted sources; global priority unverified."
       }
     },
     "papers/mo203695-qbinomial-identities": {

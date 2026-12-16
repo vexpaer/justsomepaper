@@ -613,6 +613,91 @@ claimed strict results. The exact verifier is
 \texttt{verify\_exterior\_mixed.py}.
 \end{proof}
 
+\subsection{Lower bounds in smaller classical sizes}
+\label{sec:small-classical}
+
+In the complex trace-zero size-three case, use the $(2,1)$
+diagonal split in the seven-block construction. Write the first
+diagonal block as $A=X+s I_2$ with $\tr X=0$, and the other as
+$-2s$. The grade-zero cubic is $3s\tr X^2-6s^3$: its
+degeneration obtained by replacing $s$ by $t s$ and removing
+the factor $t$ is $cw_3$ after a change of basis. The off-diagonal
+block keeps the full rectangular tensor since the trace
+compensator on the one-dimensional block gives the invertible
+map $A\mapsto A-(\tr A)I_2$. Therefore
+\begin{equation}\label{eq:small-M3}
+ \phi_0(T_{\C,3}^0)\ge
+ \Psi_7(3\,2^{-2/3}3^{3/4},4^{3/4};129/500)>8.89.
+\end{equation}
+This improves the earlier rectangular-only bound $3\cdot4^{3/4}$
+for this traceless tensor; it does not change the previously
+stated lower bound for the full size-three complex tensor.
+
+The small symmetric mixed trace tensor $U_2$ has exact asymptotic
+subrank $3$. Restrict its first leg to $E_{12},I_2,E_{21}$ and
+use the grade labels $i-1$ for index $i\in\{1,2\}$ in the
+three weight formulas of Proposition~\ref{prop:symmetric-mixed}.
+Each retained weight is a line. In the seven-block order used
+above, take uniform mass on blocks 1, 5 and 6. These nonzero
+scalar blocks have uniform three-line marginals in all modes.
+The tight-support result gives the claimed lower bound, and
+the two symmetric legs have dimension $3$.
+
+For the real-symmetric trace-zero tensor with outer dimensions
+$(a,b,a)=(2,2,2)$ or $(2,3,2)$, refine the block of type
+$\mathrm{perm}(-1,0,1)$ by decomposing the middle $b$-space in a
+hyperbolic basis: the weights are $-1,1$ for $b=2$, and
+$-1,0,1$ for $b=3$. The middle-space weights on the two
+rectangular factors have opposite sign conventions. Thus a pair
+of middle indices $i,j$ forces grade $j-i$ (using the middle
+weights as indices) in the diagonal factor, giving a tight
+block support. Equal middle indices give a block of spectral
+value at least $4^{3/4}$, since the diagonal factor can realize
+an arbitrary operator on the first two-dimensional index. For
+$b=2$ the trace compensator in the middle factor is scalar
+$-(\tr A)I_2$, and the resulting map
+$A\mapsto A-(\tr A)I_2$ is invertible. For $b=3$ compensate the
+trace on the unused self-adjoint middle block (the zero-weight
+line or the hyperbolic pair). Unequal indices instead give value
+at least $2^{3/4}$: the middle entry is a scalar and the remaining
+index is an ordinary rank-two pairing. Symmetry of the middle
+operator relates reflected entries of the \emph{same} grade; it
+does not impose independent variables for entries of opposite
+grade. The diagonal frequency is fixed by the grade-zero
+marginal, so these lower bounds hold throughout each full fiber.
+For $b=2$ take diagonal masses $7729/20000$ each and off-diagonal
+masses $2271/20000$ each. For $b=3$ in the order $-1,0,1$ take
+\[
+  P=\frac{1}{24}\begin{pmatrix}5&1&2\\1&6&1\\2&1&5\end{pmatrix}.
+\]
+The lifted values are respectively $>5.026$ and $>7.134$.
+
+In the outer grade-zero block for $a=2$, write
+$A=X+sI_2$ and $S=Y-(4s/b)I_b$, with both $X,Y$ traceless.
+For $b=2$ their trace cubes vanish and suppressing $s^3$
+leaves $s$ times a nondegenerate quadratic form on $3+2$
+variables, giving $cw_5$ and a value $>6.31$. For $b=3$
+scale $Y,s$ by $t,t^3$ respectively, leaving $X$ fixed.
+After removing $t^3$ the limit is the direct sum of
+$\tr Y^3$ and $6s\tr X^2$. Hence the value is above $5+4.30$
+using the real-symmetric size-three subrank and $cw_3$.
+For $(a,b)=(3,2)$ the same trace-compensated decomposition
+and scaling, now replacing $X,s$ by $tX,t^3s$ with $Y$
+fixed, split off $cw_2$ from the complex traceless size-three
+tensor. This gives the grade-zero bound $>12.06$.
+For $(a,b)=(3,3)$ take the two separately traceless factors,
+giving a grade-zero bound $>13.89$.
+
+Insert these numbers in the full-fiber five-grade formula,
+with the new $(-2,0,2)$ subrank for $a=2$ and the earlier
+outer symmetric-product bounds. Rational endpoint certificates
+give $\phi_0(T^0_{\R,n})>19.06,25.24,33.70,43.41$
+at $n=6,7,8,9$, respectively. These sharpen finite-size lower
+bounds without crossing the corresponding local dimensions
+$20,27,35,44$. The script \texttt{verify\_small\_classical.py}
+replays the rational comparisons and hyperbolic-block
+contractions. No exact upper bounds are asserted.
+
 \subsection{Exact subrank of large torus restrictions}
 Let \(d_0\) be the traceless local dimension. The following bounds use ordinary torus weights and tight support, independently of the Euclidean lower bound on rank:
 \begin{equation}\label{eq:jordan-subrank}

@@ -35,3 +35,7 @@ The two endpoints of the uniform seven-block marginal fiber give a rank–subran
 ## Exterior mixed trace and quaternionic sizes five and six
 
 The exterior-product spectral bounds, cross-product identity in dimension three, and classical tight-support and matrix multiplication ingredients are prior components. The new calculation uses the full seven-grade marginal fiber for a uniform skew mixed-trace separation, then uses the exterior grade-two block with trace-compensated corners in the quaternionic Jordan tensor. It improves the quaternionic size-five and size-six certificates, not an exact rank, Lean verification, or an exhaustive priority claim.
+
+## Smaller classical formats
+
+The trace-compensated size-three complex refinement and the hyperbolic middle-space calculation use the manuscript’s existing spectral point and tight block lemma. The result improves certified lower bounds, not the finite-size separation range. The size-two symmetric mixed trace calculation closes the missing subrank case with an additional diagonal line; it does not extend the off-diagonal-only assertion. [The primary Euclidean tensor geometry paper](https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026) and standard tight-support extraction remain prior ingredients; exact ranks, unrestricted novelty and Lean verification are not claimed.

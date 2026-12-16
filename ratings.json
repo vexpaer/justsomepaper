@@ -8735,7 +8735,7 @@
         "history_attention": 6,
         "method_innovation": 4
       },
-      "basis": "Exact rank-four subranks and all-power classical tightness classification; uniform symmetric and skew mixed-trace rank-subrank separation with exact matrix-multiplication growth exponent; quaternionic size-five and size-six traceless rank bounds above 49.76 and 78.21. Six scores reassessed and unchanged; no Lean, exact general rank, or exhaustive priority claim.",
+      "basis": "Exact rank-four subranks and all-power classical tightness classification; uniform symmetric and skew mixed-trace rank-subrank separation with exact matrix-multiplication growth exponent; quaternionic size-five and size-six traceless rank bounds above 49.76 and 78.21. Symmetric mixed size-two subrank exactly 3; improved complex and real small-size lower bounds. Six scores reassessed and unchanged; no Lean, exact general rank, or exhaustive priority claim.",
       "assessment_date": "2026-12-16"
     },
     "papers/exceptional-lie-algebras-asymptotic-rank": {

@@ -12,3 +12,5 @@
 | Method innovation | 4 | Trace-block normal form, Peirce exclusion of transpose-symmetric cubic symmetries, and decomposition of stabilizers across products; full-fiber grade-two refinement and a trace-compensated direct-sum degeneration |
 
 The exact ranks and the remaining ambient subranks are not determined. Previous E / 76 remains in Git history.
+
+The small-size audit proves exact subrank 3 for the size-two symmetric mixed product and improves finite lower bounds for the complex size-three and real sizes six through nine traceless cubics. These corroborate the same block methods without changing the reach or the O-gate assessment. Reassessed E / 80 (22/19/14/15/6/4); counts unchanged.

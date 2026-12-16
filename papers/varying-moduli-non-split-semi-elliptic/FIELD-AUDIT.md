@@ -270,3 +270,7 @@ Theorem 2.31 upgrades the Serre scale to $p^{2a}$ at a fixed odd prime. A middle
 ## The dyadic tails
 
 Theorems 2.29–2.31 now include two and allow finite sets mixing two with odd primes. The original half-period samples can vanish on even-index quotients, so the proof samples the quotient basis and its sum instead. The nonsingular duplication formula gives the same rational quadratic period coefficients and the same cyclic trace. The middle character and odd-*depth* separation arguments require no odd-prime hypothesis. In the final scalar extension choose the principal level at two at least two so its scalar group is cyclic and excludes minus one. At dyadic depth $a$ the increment is $9\cdot2^{a-2}$ for sigma, plus $3d\cdot2^{2a-b_2-2}$ for the selected Serre family. This is relative multiplicative rank only. The original arithmetic field bound is still false as printed.
+
+### Complete primitive Serre tails under full local image
+
+At a prescribed prime with full local image, the parent-fiber augmentation in Theorem 2.32 has exact relative Serre rank, including at two. The imprimitive conductor-p term is smaller by the exact factor 1/√p in the normalized fixed-prime limit; all higher-conductor constant terms vanish. To add the cyclic sigma row the full-image hypothesis must persist over the fixed Baker coordinate field. This does not remove the original half-period counterexample or give the full row under only principal-congruence image.

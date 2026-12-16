@@ -95,3 +95,7 @@ Theorem 2.31 uses pointwise-fixed torsion grids under a diagonal Galois element 
 ### Dyadic extension of the complete cyclic and selected joint tails (2026-12-16)
 
 Theorems 2.29–2.31 now cover fixed dyadic as well as odd-prime tails. The parity-sensitive issue is the original lattice's half-period representatives, not the local character separation. Using the quotient lattice's own half-period triple and then changing rational quadratic coordinates removes that issue; the last scalar extension uses the cyclic principal subgroup of level at least two. The classical inputs remain Serre's open image, Baker, Schneider, and the Weierstrass duplication and multiplication identities. The extension does not establish the complete dyadic primitive Serre row, polynomial independence, or global priority.
+
+### Complete primitive tails at fixed full-image primes (2026-12-16)
+
+The new argument proves relative rank for every deep layer at fixed primes with full local Galois image. It replaces large-prime dominance by a uniform large-conductor/large-lift split and an exact conductor-p sawtooth–cotangent identity. The [Weierstrass Fourier expansion](https://dlmf.nist.gov/23.8), finite Mackey theory, the Dirichlet L-value estimates, and the analytic subgroup theorem and Baker theory are existing tools. Full image over the larger Baker coordinate field is an extra condition for the joint result, not a consequence of the general principal-congruence theorem. No claim about the remaining field bound or globally exhaustive priority is made.

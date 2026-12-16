@@ -88,3 +88,7 @@ Theorem 2.30 adds an exact Serre contribution to all cyclic σ tails at any fixe
 Theorem 2.31 enlarges the grid to a full scalar congruence class above each middle line. With fixed image level $b_p$, the exact selected Serre increment is $d(p^2-1)p^{2a-b_p-2}$ at depth $a$. Thus it has the full exponential growth rate even at a fixed exceptional prime, but the omitted scalar residue classes are not counted.
 
 At two one uses the quotient's own lattice basis for its half-period triple, then changes rational quadratic coordinates back to the original lattice. Choose $b_2\ge2$ in Theorem 2.31. At depth $a$ the exact joint increment is $9\cdot2^{a-2}+3d\cdot2^{2a-b_2-2}$.
+
+## Full-image primitive tails at fixed primes
+
+Theorem 2.32 removes the large-prime restriction from the deep primitive Serre rows when the chosen local Galois image is full, including the prime 2. The exact relative increment is d(p²−1)²p^(2a−4)/2, with one omitted lift in each signed parent fiber. If the independent full factors remain available over the fixed Baker coordinate field, the joint increment adds 3(p²−1)p^(a−2) for the cyclic sigma tail. The result needs the extra full-image hypothesis, unlike the selected-grid theorem. No polynomial independence or repair of the original field inequality is claimed. [Exact finite checks](verify_fixed_full_image.py) test the sawtooth transform, Mackey ratios, and signed lift counts.

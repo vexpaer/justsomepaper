@@ -87,3 +87,7 @@ Theorem 2.29 strengthens the preceding selected-chain theorem to every cyclic ke
 ### Joint Serre and σ tails at prescribed odd primes (2026-12-16)
 
 Theorem 2.30 adds a middle-fiber Serre grid to the full σ tail of Theorem 2.29. Its new steps are the Weil-pairing cyclotomic twist of a completed-zeta Fourier row, separation by last scalar characters, and odd-depth separation of the remaining fibers. It uses the classical Weil pairing, Serre's open image, Baker and Schneider, and the earlier torsion and cyclic identities. No global priority, full small-prime primitive Serre rank, polynomial independence, or proof of the parent conjecture is asserted. The finite verifier checks the group actions and counts only.
+
+### Full-exponent fixed-prime Serre growth (2026-12-16)
+
+Theorem 2.31 uses pointwise-fixed torsion grids under a diagonal Galois element to transport nonvanishing between all central-character extensions of a primitive middle character. It enlarges the selected grid by $p^{m-b_p}$ per middle line, while preserving the exact joint rank with the cyclic sigma tails. The subgroup structure, Weil pairing and Baker theory are classical. The claim is an exact rank for this scalar class, not completeness of the entire primitive row or global priority for the method.

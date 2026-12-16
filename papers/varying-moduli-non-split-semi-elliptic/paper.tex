@@ -55,7 +55,7 @@
 \maketitle
 
 \begin{abstract}
-This draft studies the varying-moduli non-split semi-elliptic problem and the Weierstrass $\sigma$-conjecture using the proposed arithmetic-monodromy framework. The general displayed field bound is false as printed: it counts split toric logarithms without including them in the field. The accompanying audit gives an explicit half-period counterexample and an exact comparison of the Serre and raw sigma fields after adjoining the missing exponential factors. Separate functional theorems give the exact transcendence degree of raw sigma values at torsion sections and their joint rank with normalized Serre factors, by comparing growth at cusps or along parabolic orbits. The cusp method also gives non-torsion results on fixed real Betti sections and an exact joint local rank formula for moving raw sigma and Serre factors, including arbitrarily large joint rank on algebraic Legendre multisections. A separate numerical CM benchmark recovers the modular nome from three half-period sigma values and gives exact relative rank one for the square and hexagonal cases. For a fixed numerical elliptic curve the Serre values of increasing torsion order have unbounded multiplicative rank modulo algebraic numbers. At fixed CM moduli adjoining raw torsion sigma values to a torsion Serre collection adds one multiplicative rank in the square and hexagonal cases, and two or three otherwise. Along a single inert-prime CM isogeny tower the raw torsion sigma values themselves have unbounded multiplicative rank. Without CM, a good supersingular tower instead gives joint multiplicative rank at least three per quotient level minus a uniform loss of six, with the fixed Serre rank added. A simultaneous version across finitely many CM and non-CM curves gives the sum of these per-level contributions up to a bounded global loss, without assuming independence of the base periods. A finite deletion set works for unbounded coprime Serre families. For non-CM curves, Fourier and sign separation give joint Serre and sigma growth on the same branching family over any sufficiently large prime, with a bounded loss only on the sigma side. The complete tree retains every Serre value, and the earlier sigma rows reduce to the terminal rows and three common base directions. The Serre family also admits a complete terminal row of primitive horizontal generators up to sign, or an equally large selection distributed through all depths. At sufficiently large primes, the entire primitive torsion row modulo sign in fact gives an exact Serre basis, and the completed zeta trace recovers all lower rows. On the sigma side all cyclic branches compress to one common base triple and all but one terminal quotient per prime. Baker coordinates and local Galois separation give the exact joint multiplicative rank for this all-cyclic family, with no loss beyond the intrinsic rank of that base triple. At prescribed odd primes, including small or bad-reduction primes, the full deep cyclic tails have exact relative sigma rank, with one omitted child per parent. At the same prescribed primes, scalar characters also separate an explicitly selected Serre grid of order $p^{3a/2}$ per depth from all cyclic sigma values. The general arithmetic bounds remain unproved; no Lean formalization is claimed.
+This draft studies the varying-moduli non-split semi-elliptic problem and the Weierstrass $\sigma$-conjecture using the proposed arithmetic-monodromy framework. The general displayed field bound is false as printed: it counts split toric logarithms without including them in the field. The accompanying audit gives an explicit half-period counterexample and an exact comparison of the Serre and raw sigma fields after adjoining the missing exponential factors. Separate functional theorems give the exact transcendence degree of raw sigma values at torsion sections and their joint rank with normalized Serre factors, by comparing growth at cusps or along parabolic orbits. The cusp method also gives non-torsion results on fixed real Betti sections and an exact joint local rank formula for moving raw sigma and Serre factors, including arbitrarily large joint rank on algebraic Legendre multisections. A separate numerical CM benchmark recovers the modular nome from three half-period sigma values and gives exact relative rank one for the square and hexagonal cases. For a fixed numerical elliptic curve the Serre values of increasing torsion order have unbounded multiplicative rank modulo algebraic numbers. At fixed CM moduli adjoining raw torsion sigma values to a torsion Serre collection adds one multiplicative rank in the square and hexagonal cases, and two or three otherwise. Along a single inert-prime CM isogeny tower the raw torsion sigma values themselves have unbounded multiplicative rank. Without CM, a good supersingular tower instead gives joint multiplicative rank at least three per quotient level minus a uniform loss of six, with the fixed Serre rank added. A simultaneous version across finitely many CM and non-CM curves gives the sum of these per-level contributions up to a bounded global loss, without assuming independence of the base periods. A finite deletion set works for unbounded coprime Serre families. For non-CM curves, Fourier and sign separation give joint Serre and sigma growth on the same branching family over any sufficiently large prime, with a bounded loss only on the sigma side. The complete tree retains every Serre value, and the earlier sigma rows reduce to the terminal rows and three common base directions. The Serre family also admits a complete terminal row of primitive horizontal generators up to sign, or an equally large selection distributed through all depths. At sufficiently large primes, the entire primitive torsion row modulo sign in fact gives an exact Serre basis, and the completed zeta trace recovers all lower rows. On the sigma side all cyclic branches compress to one common base triple and all but one terminal quotient per prime. Baker coordinates and local Galois separation give the exact joint multiplicative rank for this all-cyclic family, with no loss beyond the intrinsic rank of that base triple. At prescribed odd primes, including small or bad-reduction primes, the full deep cyclic tails have exact relative sigma rank, with one omitted child per parent. At the same prescribed primes, central characters separate an explicitly selected Serre grid with size a fixed positive fraction of the full primitive row from all cyclic sigma values. The general arithmetic bounds remain unproved; no Lean formalization is claimed.
 \end{abstract}
 
 \section{Introduction and Main Results}
@@ -3026,6 +3026,122 @@ stated base. There are \((p+1)p^{m-1}\) middle lines and
 \(N^2(1-1/p)\) retained points per middle vector fiber, giving
 \((p^2-1)p^{a+h-2}\) Serre parameters. Together with
 the exact sigma count this proves the formula.
+\end{proof}
+
+
+
+
+\subsection{Full-exponent Serre growth in a fixed scalar congruence class}
+
+\begin{theorem}\label{thm:fixed-joint-full-exponent}
+Under the hypotheses and relative base of
+Theorem~\ref{thm:fixed-joint-serre-sigma}, choose at each prescribed
+prime \(p\) a fixed principal image level \(b_p\) over the Baker
+coordinate field. For all sufficiently deep \(a\), keep the same
+middle lines as before, but replace the single representative \(w\)
+of each such line by every representative \(tw\bmod p^m\)
+with \(t\equiv1\bmod p^{b_p}\). In all of their vector fibers
+omit one arbitrary point per last scalar orbit as before.
+Together with the full cyclic sigma tails, this larger Serre grid
+has exact relative multiplicative rank
+\[
+ \sum_{p\in\mathcal P}\sum_{a=A}^{n_p}(p^2-1)p^{a-2}
+                    \left(3+d\,p^{a-b_p}\right)
+ \quad\text{modulo }\Qbar^\times.
+\]
+Thus at each sufficiently deep level at a fixed prime the
+selected Serre contribution grows on the scale of the
+whole primitive row, rather than only on the scale \(p^{3a/2}\).
+Only one scalar residue class modulo \(p^{b_p}\) per middle
+line is used; the theorem does not count the whole primitive row.
+\end{theorem}
+
+\begin{proof}
+Write \(b=b_p\) at one prime. In addition to \(U\) of the
+preceding proof, use the central scalar subgroup
+\[
+  T_b=1+p^b\mathbb Z/p^a\mathbb Z,\qquad
+  T_m=1+p^m\mathbb Z/p^a\mathbb Z=T_b\cap U .
+\]
+These groups have orders \(p^{a-b}\) and \(N=p^h\).
+The group \(T_b\) is cyclic because \(p\) is odd:
+\(1+p^b\) has order \(p^{a-b}\), by the binomial valuation
+\(v_p((1+p^b)^{p^j}-1)=b+j\).
+On one fixed middle line all additional primitive vector
+representatives are indexed by \(T_b/T_m\).
+
+Fix a representative \(w\) and a covector \(\xi\bmod N\)
+with \(\xi(w)\not\equiv0\bmod p\). Write \(\zeta_N\) for a
+primitive \(N\)-th root of unity. For \(t\in T_b\) consider
+the arithmetic Fourier sums
+\[
+ A_t=\sum_{s\in(\mathbb Z/N\mathbb Z)^2}
+    \zeta_N^{\xi(s)}
+    B\bigl(t(w+p^m s)\bmod p^a\bigr).
+\]
+Here the argument denotes the torsion point with that lattice
+column. As in the previous proof, \(A_1\ne0\).
+If \(r=1+p^m v\in T_m\), reindexing
+\(s\mapsto s+vw\) gives \(A_{tr}=\chi_0(r)A_t\), where
+\(\chi_0(r)=\zeta_N^{-v\xi(w)}\) is a primitive character
+of \(T_m\). For a character \(\chi\) of \(T_b\) extending
+\(\chi_0\), set \(C_\chi=\sum_{t\in T_b}\chi(t)^{-1}A_t\).
+The incompatible Fourier coefficients vanish by the displayed
+covariance. At least one compatible \(C_\chi\) is nonzero,
+since \(A_1\ne0\).
+
+In fact every compatible \(C_\chi\) is nonzero. Complete
+the integral lift \(w\) to a lattice basis, and apply a Galois
+element acting as \(\operatorname{diag}(1,u)\) in that basis
+with \(u\equiv1\bmod N\). It belongs to \(K_b\), fixes
+\(\zeta_N\), and fixes \emph{pointwise} the entire torsion
+grid over \(w\): its effect on \(p^m s\) is zero modulo
+\(p^a\). As it commutes with the scalar action, it also
+fixes all the torsion points used in every \(A_t\).
+On the \(p^{a-b}\)-th roots of unity it acts by \(u\)
+through the cyclotomic determinant, and therefore
+sends \(C_\chi\) to \(C_{\chi^u}\). All extensions of
+\(\chi_0\) have order \(p^{a-b}\), and multiplication
+by units congruent to \(1\bmod N\) is transitive on
+their exponents: they are a single unit residue class
+modulo \(N\). This proves the simultaneous nonvanishing.
+
+For completeness, this isolates exactly the required
+coordinates in the relation argument. At a fixed middle
+line and \(U\)-character, identify all the covectors by
+writing the point as \(t(w+p^m s)\). The \(U\)-translation
+of \(s\) is \(s\mapsto s+Mw\), independent of \(t\),
+since \(U\) commutes with the scalars. The \(T_b\)-action
+on the \(p^{m-b}\) resulting Fourier coordinates is a
+transitive coset action with \(T_m\) acting through
+\(\chi_0\), and hence splits into one coordinate per
+compatible extension. The nonzero coefficients \(C_\chi\)
+detect every one of them. Different primitive ancestor
+lines modulo \(N\) are distinguished by the rank-one
+\(U\)-character as before. At odd depth, the unipotent
+\(D\) of the preceding proof commutes both with \(U\)
+modulo \(p^a\) and with all scalars, and separates the
+\(p\) middle lines over a common ancestor by its
+\(p\) distinct eigenvalues. Thus it separates the branches
+also after the \(T_b\)-projections. These projections
+are applied only to translated equations of algebraic
+coordinates, as before.
+
+The joint projections span all coefficient directions
+with zero sums on last scalar orbits in the enlarged grid.
+Their last-scalar characters are nontrivial, so they kill
+the cyclic sigma terms and all lower levels. One omission
+per scalar orbit makes the remaining constant coefficient
+there zero. Descend exactly as in
+Theorem~\ref{thm:fixed-joint-serre-sigma}, removing the
+top-level sigma terms after the Serre coefficients at that
+level. The number of Serre parameters is now
+\[
+ (p+1)p^{m-1}\,p^{m-b}\,N^2(1-1/p)
+   =(p^2-1)p^{2a-b-2}.
+\]
+Counting the independent logarithm basis and the sigma
+directions proves the result.
 \end{proof}
 
 

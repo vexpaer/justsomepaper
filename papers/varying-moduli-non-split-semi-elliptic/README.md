@@ -84,3 +84,5 @@ Fix any finite set of odd primes and any finitely generated group of comparison 
 ### Joint Serre and σ tails at prescribed odd primes
 
 Theorem 2.30 adds an exact Serre contribution to all cyclic σ tails at any fixed odd prime, including small or bad-reduction primes, from sufficiently deep levels onward. At level $a$, the selected grid has $(p^2-1)p^{a+\lfloor a/2\rfloor-2}$ torsion parameters; multiply by the rank $d$ of the fixed elliptic logarithms and add the exact σ increment. This is relative multiplicative rank for the selected grid, not a complete primitive Serre row, and not a proof of the Schanuel conjecture. Replay: `python3 verify_fixed_joint_serre_sigma.py`.
+
+Theorem 2.31 enlarges the grid to a full scalar congruence class above each middle line. With fixed image level $b_p$, the exact selected Serre increment is $d(p^2-1)p^{2a-b_p-2}$ at depth $a$. Thus it has the full exponential growth rate even at a fixed exceptional odd prime, but the omitted scalar residue classes are not counted.

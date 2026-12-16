@@ -113,3 +113,50 @@ for p,a in layers:
                 ntwist+=1
 print(f"{nchars:,} rank-one characters; {nshift:,} lift actions; {ndiag:,} odd-depth separations;")
 print(f"{nkill:,} nontrivial scalar restrictions; {ntwist:,} cyclotomic twists; {norbit:,} scalar orbits.")
+
+# Full scalar-congruence class (Theorem 2.31).
+central_sum=ext_checks=fixed_grids=central_counts=0
+for p,a in layers:
+    h=a//2
+    N,M,Q=p**h,p**(a-h),p**a
+    for b in range(1,h+1):
+        leader=1+p**b
+        order=p**(a-b)
+        extra=p**(a-h-b)
+        assert pow(leader,order,Q)==1
+        assert pow(leader,order//p,Q)!=1
+        gen_sub=pow(leader,extra,Q)
+        assert gen_sub%M==1 and (gen_sub-1)//M%p
+        assert pow(gen_sub,N,Q)==1
+        assert pow(gen_sub,N//p,Q)!=1
+        for j in range(1,N):
+            if j%p==0:
+                continue
+            # Units u=1+N*k act transitively on all primitive extensions.
+            es={(j*(1+N*k))%order for k in range(extra)}
+            assert es==set(range(j,order,N))
+            ext_checks+=len(es)
+        for _ in range(40):
+            # The exact t(w+p^m s) points in the basis (w,w').
+            t=pow(leader,rng.randrange(order),Q)
+            u=1+N*rng.randrange(Q//N)
+            s=(rng.randrange(N),rng.randrange(N))
+            z=reduce(mul(t,add((1,0),mul(M,s))),Q)
+            assert reduce(mat((1,0,0,u),z),Q)==z
+            # T_m Fourier covariance under s -> s+v w.
+            v=rng.randrange(N)
+            r=1+M*v
+            xi=(rng.randrange(N),rng.randrange(N))
+            a0=reduce(mul(t*r,add((1,0),mul(M,s))),Q)
+            a1=reduce(mul(t,add((1,0),mul(M,add(s,(v,0))))),Q)
+            assert a0==a1
+            assert (dot(xi,s)-dot(xi,add(s,(v,0))))%N==(-v*xi[0])%N
+            fixed_grids+=1
+            central_sum+=1
+        middle_lines=(p+1)*p**(a-h-1)
+        retained=middle_lines*extra*(N*N-N*N//p)
+        assert retained==(p*p-1)*p**(2*a-b-2)
+        assert retained*p**b==(p*p-1)*p**(2*a-2)
+        central_counts+=1
+print(f"{ext_checks:,} primitive character extensions; {fixed_grids:,} pointwise grid checks;")
+print(f"{central_sum:,} central covariance checks; {central_counts:,} full-exponent counts.")

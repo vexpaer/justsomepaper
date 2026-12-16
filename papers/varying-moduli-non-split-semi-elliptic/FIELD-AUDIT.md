@@ -262,3 +262,7 @@ Theorem 2.29 removes the selected-chain restriction at all sufficiently deep lev
 ## Joint Serre and σ tails at prescribed odd primes
 
 Theorem 2.30 uses the last scalar subgroup to isolate Serre coefficients without assuming local minus identity belongs to the Galois image. Cyclotomic twisting propagates nonvanishing of the completed zeta Fourier coefficients from a large longitudinal frequency. The relative base may include all shallower Serre and σ values and any fixed finitely generated comparison group. The selected Serre grid contributes exactly $d(p^2-1)p^{a+\lfloor a/2\rfloor-2}$ per prime and depth, additionally to the full σ-tail rank. The result does not count the complete primitive Serre row at these primes, establish algebraic independence, or repair the failed general field bound.
+
+## Fixed scalar congruence classes
+
+Theorem 2.31 upgrades the Serre scale to $p^{2a}$ at a fixed odd prime. A middle Fourier sum is nonzero, and some extension of its primitive last-scalar character is detected. A diagonal Galois element fixes all torsion samples in that scalar congruence class pointwise but acts transitively on the extensions via its cyclotomic determinant; hence all extensions are detected. The precise increment $d(p^2-1)p^{2a-b_p-2}$ is additive with the full cyclic σ increment. This neither computes the missing scalar classes nor establishes the general field bound.

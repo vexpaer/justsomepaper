@@ -285,3 +285,55 @@ octet_check(5,(8,4,3),o5,135,"1.05189512")
 octet_check(6,(8,8,2),o6,177,"1.05043629")
 octet_check(7,(8,8,4,1),o7,1245,"1.04879838")
 octet_check(8,(8,8,8),o8,1035,"1.05086648")
+
+# Conditional product tilting at a single positive octet shape.
+@lru_cache(None)
+def oct_tilt(x):
+    if min(x)==0:
+        return oct_rate[x]
+    p = profiles(x,4)
+    ms0 = [Counter() for _ in x]
+    bonus = {}
+    for u,w in p.items():
+        v = tuple(xi-ui for xi,ui in zip(x,u))
+        bonus[u] = (base_lower(u)+base_lower(v) -
+               sum(L(F(comb(4,i)*comb(4,j)))[1] for i,j in zip(u,v))/3)
+        for i in range(3):
+            ms0[i][u[i]] += w
+    outer = sum(L(F(comb(8,i)))[0] for i in x)/3
+    best = oct_rate[x]
+    for color in set(x):
+        for side in range(color//2+1):
+            for a in map(F,("2/3","3/4","4/5","9/10",
+                            "11/10","6/5","4/3","3/2","5/3")):
+                weights = {u:w*a**sum(xi==color and min(ui,xi-ui)==side
+                                     for xi,ui in zip(x,u))
+                           for u,w in p.items()}
+                Z = sum(weights.values())
+                ms = [Counter() for _ in x]
+                for u,w in weights.items():
+                    for i in range(3):
+                        ms[i][u[i]] += w/Z
+                penalty = sum(v*L(v/ms0[i][ui])[1] for i,mi in
+                              enumerate(ms) for ui,v in mi.items())/3
+                value = outer+sum(w/Z*bonus[u] for u,w in weights.items())-penalty
+                best = max(best,value)
+    return best
+
+oct_uniform = oct_rate.copy()
+oct_rate = {x:oct_tilt(tuple(sorted(x,reverse=True))) for x in oct_uniform}
+assert all(oct_rate[x]>=oct_uniform[x] for x in oct_rate)
+assert oct_rate[(6,1,1)]>oct_uniform[(6,1,1)]+F(1,600)
+assert (F(4,3)**40)<2**17
+for r in range(3,1001):
+    p = F(r,2*r-1)
+    pp = 4*p/(3+p)
+    assert F(1,2)<=p<=F(3,5) and pp-p>=F(1,15)
+    assert 2<=r*r//4
+for d,sizes,weights,n,floor in (
+    (5,(8,4,3),o5,135,"1.05201355"),
+    (6,(8,8,2),o6,177,"1.05063393"),
+    (7,(8,8,4,1),o7,1245,"1.04896617"),
+    (8,(8,8,8),o8,1035,"1.05108600"),
+):
+    octet_check(d,sizes,weights,n,floor)

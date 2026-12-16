@@ -56,7 +56,7 @@ when $\omega_\F>2$. Mixing quartets and triples improves the
 uniform triple bound for every $d\ge4$. Adaptive block merging
 then improves the uniform quartet/triple bound strictly for every
 $d\ge4$. At $\omega_\F=9/4$ the fixed-size exponents for $d=3,4,5,8$
-exceed $1.05287667,1.05434296,1.05189512,1.05086648$. Separately, a joint laser construction
+exceed $1.05287667,1.05434296,1.05201355,1.05108600$. Conditional product tilts give a strict improvement in a nontrivial occupancy shape for every even block size at least six. Separately, a joint laser construction
 across cyclic modes gives a sequence rate greater than
 $0.95878206-o(1)$ per underlying element, hence a dimension exponent
 greater than $1.04408843-o(1)$, on specializing to the reported
@@ -734,6 +734,107 @@ size-five certificate improves the previous explicit tilted value;
 the earlier specialized size-four bound is retained. These are
 fixed-tensor lower bounds, not exact ranks or an improvement to
 Liu's leading sequence coefficient.
+
+\subsection{Tilting the conditional split}
+\label{sec:conditional-tilt}
+
+The uniform split need not maximize the rank bound, even with its
+children and outer occupancy law fixed. Write $P_x$ for the above
+hypergeometric split, and $P_{x,i}$ for its mode marginals. Given a
+positive rational product tilt
+\[
+ Q_x(u)=Z_x^{-1}P_x(u)\prod_{i=1}^3 a_i(u_i)
+ \qquad(a_i>0),
+\]
+write $Q_{x,i}$ for the corresponding marginals. Choose the factors
+equivariantly under permutations of the parent occupancies. Then
+the following is a valid replacement for the positive-parent
+recursion \eqref{eq:adaptive-scale}:
+\begin{equation}\label{eq:conditional-relative-entropy}
+ V_s(x;Q_x)=c_s(x)
+ +\mathbb E_{Q_x}\left[
+    V_r(U)-c_r(U)+V_{s-r}(x-U)-c_{s-r}(x-U)\right]
+ -\frac13\sum_{i=1}^3 D_2(Q_{x,i}\Vert P_{x,i}),
+\end{equation}
+where $D_2(Q\Vert P)=\sum_y Q(y)\log_2(Q(y)/P(y))$.
+Indeed $Q_x$ is entropy maximizing at fixed marginals since
+$\log Q_x$ is a sum of the three individual occupancy log weights
+and a constant. The same conditional cyclic hash from the
+preceding proof therefore costs no exponential leakage. Its
+marginal rate is now
+$H(Q_{x,i})=-\mathbb E_{Q_x}\log_2 P_{x,i}(U_i)
+-D_2(Q_{x,i}\Vert P_{x,i})$. Inserting the hypergeometric marginal
+in this identity gives exactly \eqref{eq:conditional-relative-entropy}.
+The tilt changes neither the fixed parent multiplicities nor the
+underlying restrictions and sign factorization.
+
+This gives an explicit gain in every even block size $2r\ge6$.
+Take $x=(2r-2,1,1)$ and split into two halves of size $r$.
+The two rare labels separate with uniform probability
+$\theta=r/(2r-1)$. Conditional on separation their placement
+directions are equiprobable, as they are conditional on staying
+together. Let $G_r$ be the normalized bonus of the positive
+child $(r-2,1,1)$, so that its chosen rate is
+$c_r(r-2,1,1)+(\omega-2)G_r/3$. Use the preceding uniform
+stopping recursion for the child, allowing the triple and
+quartet rates above at its leaves. Then
+\[
+ G_r\le \log_2\left\lfloor \frac{r^2}{4}\right\rfloor.
+\]
+To see this, propagate bonuses by conditional expectation down
+the uniform split tree. Each child without a rare label has zero
+bonus. If the two rare labels end in different terminal blocks
+of sizes $b_1,b_2$, the sum of the normalized wire bonuses is
+$\log_2(b_1b_2)$, bounded by $\log_2\lfloor r^2/4\rfloor$.
+If they end together in a nonpositive-occupancy leaf, that
+leaf is a size-two wire, of normalized bonus $1$.
+A positive triple leaf has normalized bonus $1$; a positive
+quartet has normalized bonus at most $2$, since the derivative
+of $3v_{211}$ in $\omega$ is at most $2$ and
+$v_{211}(2)=c_4(2,1,1)$. A positive leaf containing both rare
+labels therefore obeys the same bound in terms of its own
+size, and a one-rare-label leaf uses a wire. These are all
+possibilities. The right side bounds the expectation as well.
+
+Tilt just the abundant mode, favoring its value $r-1$
+by a factor $a>1$. After tilt the separation probability is
+$\theta'=a\theta/(1+(a-1)\theta)$, while both rare-mode
+marginals remain Bernoulli with probability $1/2$. Separating
+gives a sum of normalized child bonuses $2\log_2 r$ instead
+of $G_r$. Put $\Delta=2\log_2 r-G_r\ge2$. Thus the exact
+increase of this rate over the same uniform split is
+\[
+ \frac{(\omega-2)\Delta(\theta'-\theta)
+       -D_2(\mathrm{Bern}(\theta')\Vert\mathrm{Bern}(\theta))}{3}.
+\]
+Its supremum over rational tilts equals
+\[
+ \frac{\log_2(1-\theta+\theta 2^{(\omega-2)\Delta})
+              -\theta(\omega-2)\Delta}{3}>0
+ \qquad(\omega>2)
+\]
+by binary relative entropy and strict concavity of the logarithm.
+At $\omega=9/4$, the single rational choice $a=4/3$
+already gives a gain greater than $1/600$ bits per occurrence.
+Indeed $\theta'-\theta=\theta(1-\theta)/(3+\theta)\ge1/15$,
+since $1/2\le\theta\le3/5$.
+Also $D_2(\mathrm{Bern}(\theta')\Vert\mathrm{Bern}(\theta))
+\le(\theta'-\theta)\log_2 a$ by concavity of the logarithm.
+The claimed margin then follows from $(4/3)^{40}<2^{17}$.
+For a specified $2r$-block in the uniform labelled $T_d$ law,
+the relevant event has positive probability precisely when
+$d\ge 2r-2$ for $r\ge3$, given a feasible block. Its probability
+is $3\binom{d}{2r-2}d^2/\binom{3d}{2r}$. Multiplying by the
+local gain gives a strict improvement of that fixed-tree bound.
+
+The companion certificate also checks product tilts in every
+positive octet shape, retaining the best proved local rate and
+leaving the earlier explicit outer weights unchanged. It gives
+dimension exponents greater than $1.05201355$, $1.05063393$,
+$1.04896617$ and $1.05108600$ for $d=5,6,7,8$, respectively.
+They apply to both signs at $\omega=9/4$. These compare fixed
+certificates, not optimizers over all possible trees, and do not
+improve Liu's leading coefficient.
 
 \section{Proof of Theorem~\ref{thm:s2}: One-Level $s=2$ Bound}
 

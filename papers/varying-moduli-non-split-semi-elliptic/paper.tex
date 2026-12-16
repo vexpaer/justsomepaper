@@ -55,7 +55,7 @@
 \maketitle
 
 \begin{abstract}
-This draft studies the varying-moduli non-split semi-elliptic problem and the Weierstrass $\sigma$-conjecture using the proposed arithmetic-monodromy framework. The general displayed field bound is false as printed: it counts split toric logarithms without including them in the field. The accompanying audit gives an explicit half-period counterexample and an exact comparison of the Serre and raw sigma fields after adjoining the missing exponential factors. Separate functional theorems give the exact transcendence degree of raw sigma values at torsion sections and their joint rank with normalized Serre factors, by comparing growth at cusps or along parabolic orbits. The cusp method also gives non-torsion results on fixed real Betti sections and an exact joint local rank formula for moving raw sigma and Serre factors, including arbitrarily large joint rank on algebraic Legendre multisections. A separate numerical CM benchmark recovers the modular nome from three half-period sigma values and gives exact relative rank one for the square and hexagonal cases. For a fixed numerical elliptic curve the Serre values of increasing torsion order have unbounded multiplicative rank modulo algebraic numbers. At fixed CM moduli adjoining raw torsion sigma values to a torsion Serre collection adds one multiplicative rank in the square and hexagonal cases, and two or three otherwise. Along a single inert-prime CM isogeny tower the raw torsion sigma values themselves have unbounded multiplicative rank. Without CM, a good supersingular tower instead gives joint multiplicative rank at least three per quotient level minus a uniform loss of six, with the fixed Serre rank added. A simultaneous version across finitely many CM and non-CM curves gives the sum of these per-level contributions up to a bounded global loss, without assuming independence of the base periods. A finite deletion set works for unbounded coprime Serre families. For non-CM curves, Fourier and sign separation give joint Serre and sigma growth on the same branching family over any sufficiently large prime, with a bounded loss only on the sigma side. The complete tree retains every Serre value, and the earlier sigma rows reduce to the terminal rows and three common base directions. The Serre family also admits a complete terminal row of primitive horizontal generators up to sign, or an equally large selection distributed through all depths. At sufficiently large primes, the entire primitive torsion row modulo sign in fact gives an exact Serre basis, and the completed zeta trace recovers all lower rows. On the sigma side all cyclic branches compress to one common base triple and all but one terminal quotient per prime. Baker coordinates and local Galois separation give the exact joint multiplicative rank for this all-cyclic family, with no loss beyond the intrinsic rank of that base triple. At prescribed primes, including two and bad-reduction primes, the full deep cyclic tails have exact relative sigma rank, with one omitted child per parent. At the same prescribed primes, central characters separate an explicitly selected Serre grid with size a fixed positive fraction of the full primitive row from all cyclic sigma values. With full local image at a prescribed prime, the complete deep primitive Serre rows have exact relative rank, also at two. At an odd prime it suffices that the image contain the determinant-square subgroup; this uses rationality to handle the split conductor-$p$ components. The general arithmetic bounds remain unproved; no Lean formalization is claimed.
+This draft studies the varying-moduli non-split semi-elliptic problem and the Weierstrass $\sigma$-conjecture using the proposed arithmetic-monodromy framework. The general displayed field bound is false as printed: it counts split toric logarithms without including them in the field. The accompanying audit gives an explicit half-period counterexample and an exact comparison of the Serre and raw sigma fields after adjoining the missing exponential factors. Separate functional theorems give the exact transcendence degree of raw sigma values at torsion sections and their joint rank with normalized Serre factors, by comparing growth at cusps or along parabolic orbits. The cusp method also gives non-torsion results on fixed real Betti sections and an exact joint local rank formula for moving raw sigma and Serre factors, including arbitrarily large joint rank on algebraic Legendre multisections. A separate numerical CM benchmark recovers the modular nome from three half-period sigma values and gives exact relative rank one for the square and hexagonal cases. For a fixed numerical elliptic curve the Serre values of increasing torsion order have unbounded multiplicative rank modulo algebraic numbers. At fixed CM moduli adjoining raw torsion sigma values to a torsion Serre collection adds one multiplicative rank in the square and hexagonal cases, and two or three otherwise. Along a single inert-prime CM isogeny tower the raw torsion sigma values themselves have unbounded multiplicative rank. Without CM, a good supersingular tower instead gives joint multiplicative rank at least three per quotient level minus a uniform loss of six, with the fixed Serre rank added. A simultaneous version across finitely many CM and non-CM curves gives the sum of these per-level contributions up to a bounded global loss, without assuming independence of the base periods. A finite deletion set works for unbounded coprime Serre families. For non-CM curves, Fourier and sign separation give joint Serre and sigma growth on the same branching family over any sufficiently large prime, with a bounded loss only on the sigma side. The complete tree retains every Serre value, and the earlier sigma rows reduce to the terminal rows and three common base directions. The Serre family also admits a complete terminal row of primitive horizontal generators up to sign, or an equally large selection distributed through all depths. At sufficiently large primes, the entire primitive torsion row modulo sign in fact gives an exact Serre basis, and the completed zeta trace recovers all lower rows. On the sigma side all cyclic branches compress to one common base triple and all but one terminal quotient per prime. Baker coordinates and local Galois separation give the exact joint multiplicative rank for this all-cyclic family, with no loss beyond the intrinsic rank of that base triple. At prescribed primes, including two and bad-reduction primes, the full deep cyclic tails have exact relative sigma rank, with one omitted child per parent. At the same prescribed primes, central characters separate an explicitly selected Serre grid with size a fixed positive fraction of the full primitive row from all cyclic sigma values. With full local image at a prescribed prime, the complete deep primitive Serre rows have exact relative rank, also at two. At an odd prime it suffices that the image contain the determinant-square subgroup; this uses rationality to handle the split conductor-$p$ components. At two the determinant-one-modulo-eight subgroup also suffices, by an analysis of the last three congruence layers. The general arithmetic bounds remain unproved; no Lean formalization is claimed.
 \end{abstract}
 
 \section{Introduction and Main Results}
@@ -3462,6 +3462,151 @@ For the joint statement $-I$ still belongs to each local
 factor and fixes the cyclic sigma sums. This proves the same
 exact relative ranks, not full complex injectivity on
 the restricted-image module.
+\end{proof}
+
+\subsection{Square determinant also suffices at two}
+\label{sec:fixed-dyadic-square-determinant}
+
+The dyadic case requires up to three congruence layers in the
+Fourier test, rather than just the last layer.
+
+\begin{theorem}\label{thm:fixed-dyadic-square-determinant}
+At the prescribed prime $2$, assume the local image over the field
+of definition contains
+\[
+ H=\{g\in\operatorname{GL}_2(\mathbb Z_2):\det(g)\equiv1\pmod8\}.
+\]
+Then Theorem~\ref{thm:fixed-full-local-image} gives the same
+exact relative Serre rank $9d\,2^{2a-5}$ in each sufficiently
+deep layer $a$ and the same arbitrary signed-child omission.
+The corresponding joint increment adds $9\,2^{a-2}$ for the
+cyclic sigma tail if the required independent local factor
+containing $H$ is available over the fixed Baker coordinate field.
+Together with Theorem~\ref{thm:fixed-square-determinant}, this
+allows the determinant-square subgroup at every prime. It does
+not replace the image condition by arbitrary openness.
+\end{theorem}
+
+\begin{proof}
+Let $I_j=|(\mathbb Z/2^j\mathbb Z)^\times/
+((\mathbb Z/2^j\mathbb Z)^\times)^2|$, so $I_1=1$, $I_2=2$
+and $I_j=4$ for $j\ge3$. As before, work in the odd scalar
+character component of conductor $2^b$ ($b\ge2$). For level
+$a\ge5$ its endomorphism dimension for $H_a$ is
+\begin{equation}\label{eq:dyadic-square-mackey}
+  1+4\,\mathbf 1_{b\le3}+
+            \sum_{k=\max(3,b)}^{a-1} I_{a-k}.
+\end{equation}
+Here the horizontal orbit contributes one. On the
+unit-second-coordinate chart the upper unipotents are transitive;
+in the diagonal intersection the two diagonal characters must
+agree on every ratio of square units, contributing precisely
+when $b\le3$. To count the other orbits let $t=2^k s$ with $s$
+odd. The upper triangular action $t\mapsto wt/(u+vt)$ preserves
+the class of $s$ modulo $2^{\min(3,k,a-k)}$, and is transitive
+on each such class: the ratio $w/u$ runs through units congruent
+to one modulo eight and $1+vt/u$ runs through units congruent to
+one modulo $2^k$, with both understood at the depth of the slope.
+There are $I_{\min(k,a-k)}$ classes. In the
+intersection the two first diagonal entries have ratio
+$1+vt/u$, and $w\equiv u+vt\bmod 2^{a-k}$. If $k=1,2$ then
+$a-k\ge3$, so the determinant condition forces the ratio to
+be one modulo eight. All such ratios occur by taking
+$w=u+vt$, and agreement of characters is equivalent to $b\le3$.
+The $k=1,2$ contributions are then one and two. If $k\ge3$,
+every ratio in $1+2^k\mathbb Z/2^a\mathbb Z$ occurs, again by
+taking $w=u+vt$, and the test becomes $k\ge b$. The finite
+Mackey formula proves \eqref{eq:dyadic-square-mackey}.
+
+For $a\ge6$ and $b<a$, put $h=\min(3,a-b)$.
+The endomorphism dimension increases by exactly $I_h$ from
+level $a-1$ to level $a$, by the displayed formula. Take the
+abelian kernel
+\[
+ K=1+2^{a-h}M_2(\mathbb Z/2^h\mathbb Z)\subset H_a ,
+\]
+which is abelian with addition as its law since $2(a-h)\ge a$.
+Characters occurring on the new-level space are represented, in
+the trace pairing, by $\bar w\,\xi$ with $\bar w$ a primitive
+column modulo $2^h$ and $\xi$ a primitive covector. Indeed
+the translations on a fiber are $M\mapsto M\bar w$; being
+nontrivial on the last level is equivalent to primitivity of
+$\xi$. The scalar character is trivial on the scalars of $K$,
+so $\xi(\bar w)=0$. All these characters occur: projecting the
+scalar-character vector of a primitive column onto such a
+character has a nonzero coordinate on its own fiber modulo
+$2^{a-h}$. The scalar translates staying on that fiber are
+precisely the scalars of $K$; the two characters agree there,
+so these terms do not cancel. All other fibers are disjoint.
+
+Any such matrix is conjugate in $\operatorname{GL}_2(\mathbb
+Z/2^h\mathbb Z)$ to $E_{12}$, by completing $\bar w$ to a
+basis whose second vector evaluates to one under $\xi$.
+Its centralizer consists of matrices $sI+tE_{12}$ and
+has determinant the square units. The reduction of $H$ modulo
+$2^h$ is exactly the determinant-square subgroup: a lift of
+a matrix with square determinant there can be adjusted by a
+diagonal factor congruent to one modulo $2^h$ to have
+determinant one modulo eight. Consequently there are exactly
+$I_h$ orbits of these matrices under $H$, represented by
+$cE_{12}$ for the unit square classes. Each orbit gives a
+nonzero invariant summand of the new-level space. By
+semisimplicity and the increment in
+\eqref{eq:dyadic-square-mackey}, each is irreducible and they
+are pairwise nonisomorphic, with no copy in the previous
+level: the endomorphism dimension of a direct sum is the sum
+of the endomorphism dimensions plus the dimensions of the
+off-diagonal Hom spaces. When $b=a$ the dimension in
+\eqref{eq:dyadic-square-mackey} is one, so the new space is
+irreducible and the horizontal test applies directly.
+
+For $b\ge4$ and $b<a$, evaluate the Fourier test for each
+representative $cE_{12}$, with $c$ a unit modulo $2^h$. It is
+the sum of the scalar $\chi$-projections at
+$(1,j2^{a-h})$, $j\bmod 2^h$, weighted by
+$\exp(2\pi i c j/2^h)$, up to normalization and sign
+conventions. Averaging in the first coordinate of the fiber
+acts trivially on the scalar-character vector, so these
+translates alone give the required character test. The $j=0$
+term is again the horizontal main term. When $j\ne0$, the
+strip depends on the nonzero residue $jr\bmod 2^h$ for unit
+scalars $r$. Its constant piece is a function modulo $2^h$,
+and thus vanishes under the primitive conductor-$2^b$ sum.
+For the remaining frequencies the same restricted Gauss
+sum argument as in Theorem~\ref{thm:fixed-full-local-image}
+applies with a residue filter modulo $2^h$ (at most eight
+terms). If $d_0=2^{a-b}$ and $f=2^b$, the nonconstant error
+is $O_L(d_0\sqrt f\,\exp(-\kappa_L d_0/2^h))$, uniformly
+in $j,c$, since $d_0/2^h\ge1$. This is smaller than the
+horizontal main term in the same large-conductor/large-lift
+comparison. Thus each of the $I_h$ summands is tested.
+
+For $b\le3$ and $a\ge6$ one has $h=3$. The
+horizontal-minus-shift vector of
+Theorem~\ref{thm:fixed-full-local-image} is a new-level
+vector and evaluates nontrivially at sufficiently deep $a$;
+hence at least one of the four summands is tested.
+Here every conductor-$2^b$ scalar character takes rational
+values, since the units modulo eight have exponent two.
+The four orbit projectors in the last three layers are
+conjugate under $\operatorname{Gal}(\mathbb Q(\zeta_8)/\mathbb Q)$:
+multiplication of the Fourier matrix by each unit permutes
+the four unit square classes transitively. The $\chi$-projector
+and the new-level projector have rational coefficients,
+so a rational relation with a nonzero projection to any
+orbit would have nonzero projection to the tested one.
+This is a statement about coefficient projectors only.
+No action is taken on the numerical periods or the completed
+zeta values.
+
+Thus the translated evaluation has no rational kernel on the
+new-level odd space; it need not be injective on the entire
+complex space. The earlier rational last-fiber averaging,
+completed-zeta trace, and arbitrary signed-child omission
+now give the same exact rank. The joint argument likewise
+works because $-I$ lies in $H$ and fixes the cyclic sigma
+sums. There is still no assertion of the general field
+inequality.
 \end{proof}
 
 \section{Varying-Moduli Legendre Family and Exact Serre Maurer--Cartan Cancellation}

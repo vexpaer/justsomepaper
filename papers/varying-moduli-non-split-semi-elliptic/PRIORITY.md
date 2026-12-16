@@ -103,3 +103,7 @@ The new argument proves relative rank for every deep layer at fixed primes with 
 ### Determinant-square odd-prime refinement (2026-12-16)
 
 The additional step is an index-two image descent for this Serre rank calculation, using the finite Mackey decomposition and cyclotomic conjugacy of nilpotent-orbit projectors on rational coefficient vectors. The nilpotent orbit structure and coefficient-field disjointness are standard tools, not priority claims. Scope remains fixed-prime, deep relative multiplicative rank; the general Schanuel-type statement is not proved. No exhaustive priority claim is made.
+
+### Dyadic determinant-square descent (2026-12-16)
+
+The contribution is the exact fixed-prime Serre relative rank under this index-four dyadic image condition, using a depth-dependent abelian congruence kernel and the restricted residue-strip calculation. The finite orbit classification and the Mackey formula are proof tools, not claims of first discovery. The joint result retains the stated larger-field independence hypothesis, and no priority claim about the original Schanuel bound is made.

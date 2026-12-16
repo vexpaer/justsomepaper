@@ -278,3 +278,7 @@ At a prescribed prime with full local image, the parent-fiber augmentation in Th
 ### Odd-prime determinant-square refinement
 
 Theorem 2.33 allows the index-two determinant-square subgroup in place of full image at odd primes. At the top level, the two nilpotent classes give distinct irreducible summands. For conductor p, at least one survives; the rational coefficient relation cannot occupy only the other one. The cyclotomic automorphisms used here act on finite coefficient projectors, not on zeta values, periods, or complex comparison coordinates. This preserves the exact relative multiplicative rank, and does not assert complex injectivity for the restricted-image module or remove the arithmetic counterexample.
+
+### Dyadic determinant-square refinement
+
+Theorem 2.34 extends the precise rank to the determinant-one-modulo-eight subgroup, which has index four in GL₂(ℤ₂). Depending on the conductor, at most three top congruence layers are needed to see all primitive nilpotent Fourier orbits. For conductor dividing eight, rationality relates all four projectors and one nonvanishing test suffices. The comparison acts only on coefficient vectors. The paper still contains an audited counterexample to the original arithmetic field bound and remains Pending.

@@ -8466,37 +8466,38 @@
     "papers/balanced-tripartitioning-fermionic-asymptotic-rank": {
       "grade": "E",
       "assessment": "provisional",
-      "total": 80,
+      "total": 75,
       "gate_checks": {
         "A": true,
         "E": true,
         "O": false
       },
-      "basis": "The direct pair-profile laser proof establishes a strict fixed-size bound for all d in both sign conventions when omega>2; the joint cyclic hash improves the sequence exponent beyond 1.04408843 at omega=9/4. Numerical constants independently enclosed by rational arithmetic. Specialist and priority review remain pending.",
+      "basis": "Fixed-size bounds for both signs, including a nested 3+3 certificate at d=2 above 1.05809046 when omega=9/4. Liu v2 supersedes sequence-rate novelty; the finite improvements and independent method are assessed separately.",
       "evidence": [
         "papers/balanced-tripartitioning-fermionic-asymptotic-rank/paper.tex",
         "papers/balanced-tripartitioning-fermionic-asymptotic-rank/verify_fixed_and_cyclic.py",
         "https://arxiv.org/abs/2311.02774",
         "https://doi.org/10.4230/LIPIcs.ICALP.2026.36",
-        "https://github.com/openai/math/blob/main/history.md#november-24-2026"
+        "https://github.com/openai/math/blob/main/history.md#november-24-2026",
+        "https://hexagonmath.org/2611.00994v2"
       ],
-      "assessment_date": "2026-12-13",
-      "assessment_scope": "Provisional E for the revised rank bounds, not a general permanent lower bound and not a new resolution of the full asymptotic rank conjecture.",
+      "assessment_date": "2026-12-16",
+      "assessment_scope": "Provisional E for direct fixed-size bounds and finite witnesses. Liu v2 already gives the unsigned exact sequence exponent; no separate sequence-breakthrough or general circuit claim.",
       "scores": {
         "difficulty": 21,
-        "originality": 20,
-        "importance": 17,
-        "reach": 12,
+        "originality": 18,
+        "importance": 15,
+        "reach": 11,
         "history_attention": 6,
         "method_innovation": 4
       },
       "previous_assessment_commit": "b60e36a8a1ba1f7c804b40eb4677d824600dfaf5",
       "review": {
-        "type": "proof_revision_rerating",
+        "type": "fixed_size_proof_revision_and_priority_reassessment",
         "proof_commit": "47991a3bfb0c1ddb4b9a6f6e3b990d04353c10e2",
-        "previous_grade": "Pending",
+        "previous_grade": "E / 80",
         "earlier_grade": "O / 92",
-        "priority_status": "No equivalent result located in targeted primary-source review; specialist review and global priority remain open."
+        "priority_status": "Liu v2 supplies the stronger leading sequence exponent; no equivalent finite size-two bound located in targeted sources. Global priority unverified."
       }
     },
     "papers/mo203695-qbinomial-identities": {

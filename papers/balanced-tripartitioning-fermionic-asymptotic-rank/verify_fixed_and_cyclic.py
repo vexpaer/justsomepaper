@@ -90,3 +90,24 @@ S = (2*weights[1]+3*weights[2])/Z
 rate2 = entropy((pa/3,)*3+((1-pa)/3,)*3)[0]+omega*S/3
 assert rate2/log2(15)[1] > F("1.05204")
 print(f"PASS tilted d=2: dimension exponent > {float(rate2/log2(15)[1]):.9f}")
+
+# Fixed d=2 via 3+3; exact enumerations independently audit both fibers.
+counts = Counter()
+lines = set(range(6))
+for aa in combinations(range(6),2):
+    A=set(aa)
+    for bb in combinations(sorted(lines-A),2):
+        B=set(bb)
+        C=lines-A-B
+        e=tuple(len(x & {0,1,2}) for x in (A,B,C))
+        counts[e]+=1
+assert counts[(1,1,1)]==36 and len(counts)==7
+assert set(v for u,v in counts.items() if u!=(1,1,1))=={9}
+alpha=F(363,1000)
+nu=((1-alpha)/3,(1+2*alpha)/3,(1-alpha)/3)
+logA=2*omega*log2(3)[0]/3
+logB=2*(h13[0]+omega/3)
+rate=entropy(nu)[0]+(1-alpha)*logA+alpha*logB
+assert rate/log2(15)[1]>F("1.05809046")
+assert F(64,6**3)<15
+print(f"PASS fixed 3+3: dimension exponent > {float(rate/log2(15)[1]):.12f}")

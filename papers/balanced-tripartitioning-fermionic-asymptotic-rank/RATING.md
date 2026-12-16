@@ -1,16 +1,18 @@
-# O.W.L. reassessment — 2026-12-13
+# O.W.L. reassessment — 2026-12-16
 
-**🐈 E / 80, provisional.** Scope: [revised proof and certificate](https://github.com/vexpaer/justsomepaper/tree/47991a3bfb0c1ddb4b9a6f6e3b990d04353c10e2/papers/balanced-tripartitioning-fermionic-asymptotic-rank). Prior assessments: Pending in the [scope audit](../../docs/owl-rerating-2026-12-13.md); before that, O / 92 in [the original snapshot](https://github.com/vexpaer/justsomepaper/blob/b60e36a8a1ba1f7c804b40eb4677d824600dfaf5/ratings.json).
+**🐈 E / 75, provisional.** Scope: [revised proof and certificate](https://github.com/vexpaer/justsomepaper/tree/47991a3bfb0c1ddb4b9a6f6e3b990d04353c10e2/papers/balanced-tripartitioning-fermionic-asymptotic-rank). Prior assessments: Pending in the [scope audit](../../docs/owl-rerating-2026-12-13.md); before that, O / 92 in [the original snapshot](https://github.com/vexpaer/justsomepaper/blob/b60e36a8a1ba1f7c804b40eb4677d824600dfaf5/ratings.json).
 
 | Dimension | Score | Evidence |
 |---|---:|---|
 | Difficulty | 21 | Fixed tensor powers, entropy-maximizing exact types, leakage-free cyclic hash, and signed block isolation require a nontrivial proof chain. |
-| Originality | 20 | Direct fixed-size bounds for both signs and the joint cyclic hash are not consequences of the cited sequence scaling theorem; no equivalent proof was found in targeted checks. |
-| Importance | 17 | Strengthens a concrete tensor family used in set-cover and permanent algorithms; the claim is about a rank family, not an unrestricted circuit lower bound. |
-| Reach | 12 | All sizes, both sign conventions, arbitrary fields with the stated exponent dependence, and an explicit computable tilted bound. |
+| Originality | 18 | Direct fixed-size bounds and nested 3+3 for size two in both signs; no first or best sequence-exponent credit. |
+| Importance | 15 | Quantitative fixed-size ranks in a computationally relevant family; Liu already supplies a stronger asymptotic sequence exponent. |
+| Reach | 11 | All sizes, both sign conventions, arbitrary fields with the stated exponent dependence, and an explicit computable tilted bound. |
 | History and research attention | 6 | Pratt (STOC 2024) and BKKN (ICALP 2026) establish an active line of work; the full older conjecture's history is not assigned to this family. |
 | Method innovation | 4 | Product-weight types and one joint cyclic isolation transfer to related block constructions, within established laser methods. |
 
 **Gate:** E met. O not established: these are stronger bounds for two specified families, not a determination of their exact rank exponents, a general resolution of Strassen’s conjecture, or a permanent circuit lower bound. The numerical specialization depends on [OpenAI’s reported matrix multiplication exponent](https://github.com/openai/math/blob/main/history.md#november-24-2026).
 
 [Pratt](https://arxiv.org/abs/2311.02774) gives a stronger conditional barrier via the Set Cover Conjecture; [BKKN](https://doi.org/10.4230/LIPIcs.ICALP.2026.36) gives scaling and algorithmic implications. Neither supplies the fixed-size proof or the new signed lower bound. Prior-art search is limited, not a certification of global priority. The independent exact script reproduces the stated rational constants and small cases, not a Lean proof.
+
+December 16 reassessment: [Liu v2, Theorem 3.2](https://hexagonmath.org/2611.00994v2) supersedes the sequence-rate novelty. The remaining evidence is the direct field-parameterized finite-size certificate and the stronger explicit size-two lower bound. At that size Liu’s displayed unsigned lower bound lies below flattening. The former E/80 and its rationale remain in Git history. No change to the grade letter or project counts.

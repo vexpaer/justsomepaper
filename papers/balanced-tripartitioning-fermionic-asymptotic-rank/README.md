@@ -1,14 +1,16 @@
 # Super-Flattening Asymptotic Rank of Balanced Tripartitioning and Fermionic Slater Tensors
 
 - Author: Ximing Wang (AI assistance acknowledged in the manuscript).
-- Status: revised mathematical draft, not Lean-formalized. O.W.L.: 🐈 E / 80 (provisional); see [the reassessment](RATING.md).
+- Status: revised mathematical draft, not Lean-formalized. O.W.L.: 🐈 E / 75 (provisional); see [the reassessment](RATING.md).
 
 ## Two separate improvements
 
 1. **Every fixed size, both signs.** Put $D_d=\binom{3d}{d}$ and $b_d=\lfloor3d/2\rfloor$. Over a field with matrix multiplication exponent $\omega_\mathbb F$, the new direct argument gives
    $$\widetilde{\mathrm R}_{\mathbb F}(T_d)\ge D_d\,2^{(\omega_{\mathbb F}-2)2db_d/[3(3d-1)]},\quad T_d\in\{P_d,P_d^{\mathrm{skew}}\}.$$
-   This proves strict super-flattening separately for every $d$ once $\omega_\mathbb F>2$, without BKKN scaling. A split-pair tilt improves the explicit bound; for example, at $\omega_\mathbb F=9/4$, the **fixed $d=2$** dimension exponent is strictly greater than **1.05204** in both sign conventions.
-2. **Stronger growing-family bound.** Hashing the three cyclic inner families jointly, rather than separately, raises the proved per-element coefficient from **0.9581840** to **0.95878206**, and the dimension exponent from **1.0434372** to **1.04408843**, by rational witnesses at $\omega_\mathbb F=9/4$. This applies to both sequences.
+   This proves strict super-flattening separately for every $d$ once $\omega_\mathbb F>2$, without BKKN scaling. A nested three-plus-three split improves the **fixed $d=2$** dimension exponent to **greater than 1.05809046** at $\omega_\mathbb F=9/4$, in both sign conventions.
+2. **Independent growing-family laser bound.** Hashing the three cyclic inner families jointly, rather than separately, raises the proved per-element coefficient from **0.9581840** to **0.95878206**, and the dimension exponent from **1.0434372** to **1.04408843**, by rational witnesses at $\omega_\mathbb F=9/4$. This applies to both sequences.
+
+[Liu, Theorem 3.2](https://hexagonmath.org/2611.00994v2) already gives the exact unsigned sequence exponent $1/H(1/3)$ and a coefficient-one signed planar-price lower bound. Our growing-family laser bound does not improve those leading coefficients. The finite size-two bound is a separate result.
 
 The numerical specialization uses the reported [OpenAI matrix multiplication exponent](https://github.com/openai/math/tree/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026); the proofs are given in terms of $\omega_\mathbb F$. [BKKN](https://doi.org/10.4230/LIPIcs.ICALP.2026.36) yields a separate transfer for the unsigned family as the fixed block size grows. Its sequence theorem does not give an infimum over every fixed block size, and none of these bounds is a general permanent circuit lower bound.
 

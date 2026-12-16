@@ -491,6 +491,128 @@ All finite comparisons can be replayed in
 \texttt{verify\_mixed\_family.py}.
 \end{proof}
 
+\subsection{Exterior mixed trace and quaternionic rank bounds}
+\label{sec:exterior-mixed}
+
+The symplectic counterpart of $U_a$ is $V_a(A,S,T)=\tr(AST)$
+on $M_a(\C)\times\bigwedge^2\C^a\times\bigwedge^2\C^a$, where
+the last two factors are represented by skew-symmetric matrices.
+
+\begin{proposition}\label{prop:exterior-mixed}
+For every $a\ge3$, $\widetilde Q_{\C}(V_a)=\binom a2$ and
+$\phi_0(V_a)>\binom a2$. More precisely,
+$\widetilde R_{\C}(V_3)=9$, $\phi_0(V_4)>8.12$, and
+$\phi_0(V_5)>13.94$. For $a\ge308$ the balanced value exceeds
+even the largest flattening rank $a^2$. Moreover
+$\widetilde R_{\C}(V_a)=\Theta(a^{\omega(\C)})$.
+\end{proposition}
+
+\begin{proof}
+Restrict $A$ to its off-diagonal part and use the distinct tight
+weights $e_k-e_i,e_i+e_j,-e_j-e_k$ as before, now with $i,j,k$
+all distinct. The law of a uniform ordered distinct triple has
+uniform marginals on the $a(a-1)$ first-leg and $\binom a2$
+other-leg labels. Strassen's tight-support theorem gives the
+upper-bound subrank $\binom a2$ already on this restriction.
+For $a=3$, writing $K(x)y=x\times y$ gives
+$K(S)K(T)=TS^{\mathsf T}-(S^{\mathsf T}T)I_3$. Thus the first
+leg changes by the invertible map $A\mapsto A-\tr(A)I_3$,
+and $V_3$ is $\langle3,3,1\rangle$ up to leg order. Its
+largest flattening and a matching explicit rank decomposition
+give exact asymptotic rank $9$, while $\phi_0=9^{3/4}$.
+
+For $a\ge4$, split into $d+e$ with $d,e\ge2$. The seven grades
+and their full marginal fiber are exactly those in
+\S\ref{sec:mixed-uniform}; the repeated-part product blocks
+now use $\mathcal B_j^-$, the exterior product on $j$ coordinates.
+For example each mixed-side skew factor contributes one
+unconstrained rectangular matrix and its signed transpose;
+the off-diagonal $A$ block then sees an exterior product
+tensored with the opposite-side index pairing. The pure
+blocks are $V_d,V_e$, and the middle block contains
+$\langle d,d,e\rangle$ by setting the other corner of $A$ to zero.
+Let $B_j^-$ denote a lower bound for the exterior product.
+We use $B_2^-=2^{3/4}$, $B_3^-=3\,2^{1/12}$ from the
+alternating volume tensor, and $B_4^-\ge2^{931/400}$.
+For the last value, the $2+2$ input decomposition has
+same-side block values $2^{3/4}$, crossing values $2^{3/2}$,
+and masses $23/200,77/200,77/200,23/200$; the two input entropies
+are $1$ bit and the output entropy exceeds $1$ bit. The
+product and entropy factor give the stated exponent.
+For $j\ge5$ use the exterior-product lower bound from the
+five-grade argument.
+
+At $a=4$ use the $2+2$ split with masses
+$(207,207,0,172,0,207,207)/1000$ in the seven-block order.
+The two opposite zero coordinates force the fiber to be a point.
+The four crossing values are $2^{3/2}$ and the middle value is
+$8^{3/4}$, giving $\phi_0(V_4)>8.12$.
+For $a=5$, the $3+2$ split and
+$(109,0,181,473,43,176,18)/1000$ give $\phi_0(V_5)>13.94$:
+the fiber parameter is nonnegative and the product of the chosen
+block bounds increases along it, since
+$(2^{3/4}3^{3/4})^2 9^{3/4}>(3\,2^{1/12}2^{3/4})^2$.
+
+For $a\ge6$ the uniform three-label marginals again give the
+two-endpoint minimum of \S\ref{sec:mixed-uniform}, with $V$
+and $B^-$ replacing $U$ and $B$. The rational-power comparison
+is strict for $6\le a\le31$ at the balanced split.
+For $a\ge32$, use $\phi_0(V_j)\ge j(j-1)/2$ and
+$B_j^-\ge2^{-3/8}(j-1)^{11/8}$ for the parts of that split.
+The resulting bound is
+\[
+ \frac{3}{2^{8/3}}(a-1)^{1/2}(a-3)^{19/12}.
+\]
+Its ratio to $\binom a2$ is greater than one at $32$ and
+increases, as seen by factoring it into a constant times
+$a^{1/12}(1-3/a)^{13/12}\sqrt{(a-3)/(a-1)}$.
+
+Products of two skew-symmetric matrices linearly span $M_a$
+for $a\ge3$: products with a third index give off-diagonal
+units, and squares give all pair sums of diagonal units.
+The rectangular restriction used for $U_a$ also works for
+$V_a$, with one harmless sign from transposition. It proves
+the same largest-flattening threshold $308$ and exact rank
+growth exponent.
+\end{proof}
+
+\begin{corollary}\label{cor:quaternionic-five-six}
+For the traceless quaternionic Jordan cubics,
+$\phi_0(T^0_{\HH,5})>49.76$ and $\phi_0(T^0_{\HH,6})>78.21$.
+These bounds apply also to the full cubics, whose local
+dimensions are $45$ and $66$ respectively.
+\end{corollary}
+
+\begin{proof}
+Use the five-grade decomposition of the symplectic model from
+the trace-compensated calculation, with $u=4$ and $v=2,4$
+respectively. In the $(0,-2,2)$ block the two skew corner
+factors pair with $A,A^{\mathsf T}$ on opposite ends. As
+$\tr(A^{\mathsf T} S T)=\tr(A T S)$ for skew $S,T$,
+the polarization is precisely $V_4$ up to a nonzero scalar
+and leg order. The middle scalar trace compensator does
+not enter this block. The four five-grade block lower values
+are consequently
+\[
+ \bigl(\alpha,(16v)^{3/4},8.12,2^{931/400}v^{3/4}\bigr).
+\]
+At $v=2$, drop the middle grade-zero block entirely and use the
+traceless size-four $M_4^+$ Pfaffian bound to get $\alpha>17.53$.
+At $v=4$, write the first and middle grade-zero corners as
+$A=X-sI_4/2$, $B=Y+sI_4$ with $\tr X=\tr Y=0$.
+The traceless symplectic self-adjoint $Y$ is the five-dimensional
+spin component, so $\tr Y^3=0$ and $\tr Y^2$ is nondegenerate.
+Scaling $X$ by $z$, $s$ by $z^3$ and dividing the trace cubic
+by $z^3$ degenerates it to the direct sum
+$2\tr X^3+3s\tr Y^2$. The two summands give strictly
+more than $17.533+6.317=23.85$ at the same balanced point.
+At the ordered grade marginals use $(w_1,w_2)=(237,87)/1000$
+and $(303,65)/1000$ respectively. The four rational-power
+comparisons at both endpoints of the full fibers yield the
+claimed strict results. The exact verifier is
+\texttt{verify\_exterior\_mixed.py}.
+\end{proof}
+
 \subsection{Exact subrank of large torus restrictions}
 Let \(d_0\) be the traceless local dimension. The following bounds use ordinary torus weights and tight support, independently of the Euclidean lower bound on rank:
 \begin{equation}\label{eq:jordan-subrank}

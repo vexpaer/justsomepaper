@@ -31,3 +31,7 @@ The new grade-zero degeneration keeps both the traceless complex size-four Pfaff
 ## Uniform mixed trace extension
 
 The two endpoints of the uniform seven-block marginal fiber give a rank–subrank separation for every mixed trace size a≥4; the size-five endpoint uses an independent rational witness. The matrix multiplication exponent and the upper and lower restrictions use ordinary block matrix contractions, not a new matrix multiplication lower bound. The larger-local-dimension threshold a≥308 is for the mixed trace family; it does not improve or replace the size-ten Jordan statement above. The exact rank is not determined.
+
+## Exterior mixed trace and quaternionic sizes five and six
+
+The exterior-product spectral bounds, cross-product identity in dimension three, and classical tight-support and matrix multiplication ingredients are prior components. The new calculation uses the full seven-grade marginal fiber for a uniform skew mixed-trace separation, then uses the exterior grade-two block with trace-compensated corners in the quaternionic Jordan tensor. It improves the quaternionic size-five and size-six certificates, not an exact rank, Lean verification, or an exhaustive priority claim.

@@ -104,3 +104,10 @@ import PN6
 #print axioms PN6ThreeCopySLD.Model.supportState_trace_one
 #print axioms PN6ThreeCopySLD.Model.blockSLD_fisher_eq_partialTrace
 #print axioms PN6ThreeCopySLD.Model.sldTangent_bornDerivative
+
+#print axioms PN6ThreeCopySLD.StatisticalBridge.family_axis_derivative
+#print axioms PN6ThreeCopySLD.StatisticalBridge.family_zero
+#print axioms PN6ThreeCopySLD.StatisticalBridge.one_copy_fisher
+#print axioms PN6ThreeCopySLD.StatisticalBridge.family_axis_entry_derivative
+#print axioms PN6ThreeCopySLD.StatisticalBridge.tensorTwo_axis_entry_derivative
+#print axioms PN6ThreeCopySLD.StatisticalBridge.tensorThree_axis_entry_derivative

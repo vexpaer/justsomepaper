@@ -1,6 +1,6 @@
 # O.W.L. reassessment — 2026-12-16
 
-**🐈 E / 75, provisional.** Scope: [revised proof and certificate](https://github.com/vexpaer/justsomepaper/tree/47991a3bfb0c1ddb4b9a6f6e3b990d04353c10e2/papers/balanced-tripartitioning-fermionic-asymptotic-rank). Prior assessments: Pending in the [scope audit](../../docs/owl-rerating-2026-12-13.md); before that, O / 92 in [the original snapshot](https://github.com/vexpaer/justsomepaper/blob/b60e36a8a1ba1f7c804b40eb4677d824600dfaf5/ratings.json).
+**🐈 E / 75, provisional.** Scope: [revised proof](paper.tex) and [uniform-tree certificate](verify_tree_limit.py). Prior assessments: Pending in the [scope audit](../../docs/owl-rerating-2026-12-13.md); before that, O / 92 in [the original snapshot](https://github.com/vexpaer/justsomepaper/blob/b60e36a8a1ba1f7c804b40eb4677d824600dfaf5/ratings.json).
 
 | Dimension | Score | Evidence |
 |---|---:|---|
@@ -20,3 +20,5 @@ December 16 reassessment: [Liu v2, Theorem 3.2](https://hexagonmath.org/2611.009
 The adaptive octet refinement gives a positive entropy term for each eligible merge, hence strictly improves the earlier uniform quartet/triple argument for every fixed size $d\ge4$. It improves the prior explicit size-five tilted certificate and supplies further fixed-size witnesses through $d=8$. These strengthen the finite bounds and extend their evidence without changing the contribution’s scope, significance bracket, or the prior-art comparison. Reassessed at the same six scores and provisional E / 75.
 
 The conditional split revision proves a uniform strictly positive local gain in every even block size at least six and strengthens all four explicit octet witnesses for sizes five through eight. It uses the same fixed-tensor isolation and sign argument, with the conditional entropy cost now expressed exactly by relative entropy. The six components remain 21/18/15/11/6/4: this is a stronger constructive fixed-size result, not a new leading exponent or an exact asymptotic-rank computation. Reassessed at provisional E / 75.
+
+The uniform wire-tree revision optimizes the specified binary stopping recursion at every size and confines its limiting reward to a certified interval of width below $10^{-13}$. This is a complete analysis of a constructive proof class, not an upper bound on actual tensor rank. Its new coefficient exceeds the earlier construction but is still weaker than Liu. The six components remain 21/18/15/11/6/4, provisional E / 75; inventory counts and gate unchanged.

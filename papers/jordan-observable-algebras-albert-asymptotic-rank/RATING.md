@@ -1,6 +1,6 @@
 # O.W.L. reassessment · 2026-12-16
 
-**Provisional E / 80**, [policy v1.3](../../RATING_POLICY.md). The E gates are met by the all-power classification and the exact subrank and super-flattening results for size four, and by the independently audited mixed-trace subrank and rank separation, and real size-ten traceless bound. The mixed-trace separation now covers all sizes a≥4, with exact rank growth exponent and a largest-flattening separation for a≥308. The exterior analogue is strict for a≥3 and gives stronger quaternionic size-five and size-six certificates. The six scores are unchanged: the additional cases and reusable block improve the evidence within the same anchors. Classical cubic models and prior spectral bounds are credited separately. No O-gate claim, external acceptance, Lean verification, or globally exhaustive priority claim.
+**Provisional E / 80**, [policy v1.3](../../RATING_POLICY.md). The E gates are met by the all-power classification and the exact subrank and super-flattening results for size four, and by the independently audited mixed-trace subrank and rank separation, and real size-ten traceless bound. The mixed-trace separation now covers all sizes a≥4, with exact rank growth exponent and a largest-flattening separation for a≥78. The exterior analogue is strict for a≥3 and gives stronger quaternionic size-five and size-six certificates. The six scores are unchanged: the additional cases and reusable block improve the evidence within the same anchors. Classical cubic models and prior spectral bounds are credited separately. No O-gate claim, external acceptance, Lean verification, or globally exhaustive priority claim.
 
 | Criterion | Score | Evidence |
 | --- | ---: | --- |
@@ -14,3 +14,5 @@
 The exact ranks and the remaining ambient subranks are not determined. Previous E / 76 remains in Git history.
 
 The small-size audit proves exact subrank 3 for the size-two symmetric mixed product and improves finite lower bounds for the complex size-three and real sizes six through nine traceless cubics. These corroborate the same block methods without changing the reach or the O-gate assessment. Reassessed E / 80 (22/19/14/15/6/4); counts unchanged.
+
+The nested three-part lift moves the largest-flattening separation for both signs from a≥308 to a≥78. This strengthens the evidence within the existing six scoring anchors, without determining exact ranks or solving a new benchmark. E / 80 and repository grade counts remain unchanged.

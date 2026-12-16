@@ -39,3 +39,7 @@ The exterior-product spectral bounds, cross-product identity in dimension three,
 ## Smaller classical formats
 
 The trace-compensated size-three complex refinement and the hyperbolic middle-space calculation use the manuscript’s existing spectral point and tight block lemma. The result improves certified lower bounds, not the finite-size separation range. The size-two symmetric mixed trace calculation closes the missing subrank case with an additional diagonal line; it does not extend the off-diagonal-only assertion. [The primary Euclidean tensor geometry paper](https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026) and standard tight-support extraction remain prior ingredients; exact ranks, unrestricted novelty and Lean verification are not claimed.
+
+## Nested three-part lift for both mixed trace tensors
+
+The preceding single-corner argument gave largest-flattening separation at a≥308. The new certificate uses a three-part tight decomposition with all-distinct and repeated-index blocks and separately derives the shared product bound with a nested three-part split. It controls the entire fiber via occurrence counts and diagonal grades, and lowers the threshold to a≥78 for both signs (>6098 versus 6084 at size 78). Standard tight-support lifting, matrix multiplication pair labels, and the symmetric/exterior product models are prior ingredients; this is a quantitative improvement, not a claim about exact rank or exhaustive global priority.

@@ -418,8 +418,9 @@ separation for every size $a\ge4$.
 
 \begin{proposition}\label{prop:mixed-uniform}
 For every $a\ge4$, $\phi_0(U_a)>a(a+1)/2=\widetilde Q_{\C}(U_a)$.
-In particular $\phi_0(U_5)>16.45$. For $a\ge308$ the balanced
-spectral value exceeds even the largest flattening dimension $a^2$.
+In particular $\phi_0(U_5)>16.45$. For $a\ge78$ the balanced
+spectral value exceeds even the largest flattening dimension $a^2$
+(Proposition~\ref{prop:three-part-mixed}).
 Moreover $\widetilde R_{\C}(U_a)=\Theta(a^{\omega(\C)})$.
 \end{proposition}
 
@@ -502,8 +503,8 @@ the last two factors are represented by skew-symmetric matrices.
 For every $a\ge3$, $\widetilde Q_{\C}(V_a)=\binom a2$ and
 $\phi_0(V_a)>\binom a2$. More precisely,
 $\widetilde R_{\C}(V_3)=9$, $\phi_0(V_4)>8.12$, and
-$\phi_0(V_5)>13.94$. For $a\ge308$ the balanced value exceeds
-even the largest flattening rank $a^2$. Moreover
+$\phi_0(V_5)>13.94$. For $a\ge78$ the balanced value exceeds
+even the largest flattening rank $a^2$ (Proposition~\ref{prop:three-part-mixed}). Moreover
 $\widetilde R_{\C}(V_a)=\Theta(a^{\omega(\C)})$.
 \end{proposition}
 
@@ -572,8 +573,89 @@ for $a\ge3$: products with a third index give off-diagonal
 units, and squares give all pair sums of diagonal units.
 The rectangular restriction used for $U_a$ also works for
 $V_a$, with one harmless sign from transposition. It proves
-the same largest-flattening threshold $308$ and exact rank
-growth exponent.
+the same preliminary largest-flattening threshold $308$ and exact rank
+growth exponent; Proposition~\ref{prop:three-part-mixed} improves the threshold.
+\end{proof}
+
+\subsection{A three-part lift above the largest mixed-trace flattening}
+\label{sec:three-part-mixed}
+
+\begin{proposition}\label{prop:three-part-mixed}
+For $a\ge78$, both mixed-trace tensors satisfy
+$\phi_0(U_a),\phi_0(V_a)>a^2$, above all three flattening ranks.
+At $a=78$ both lower bounds are greater than $6098$, against
+largest flattening rank $6084$. This does not determine their ranks.
+\end{proposition}
+
+\begin{proof}
+Use three index parts of sizes $d_1,d_2,d_3$ differing by at most one.
+For each part $i$, split it again into three balanced parts of
+sizes $e_{i1},e_{i2},e_{i3}$ and put
+$b_i=3(e_{i1}e_{i2}e_{i3})^{1/2}$. Both the symmetric and exterior
+product on part $i$ have balanced spectral value at least $b_i$.
+Indeed use the six ordered pairs of different subparts with uniform
+mass and independent tight labels: the inputs are labeled by the
+subparts and the output by their unordered pairs. A crossing block
+of sizes $e_{iu},e_{iv}$ is the tensor of two independent pair
+labels, with value $(e_{iu}e_{iv})^{3/4}$. All three marginals
+are uniform on three labels. The weighted product is fixed on
+the whole fiber because it depends only on the two input marginals.
+
+For the mixed-trace tensor, label a contraction
+$A_{ki}S_{ij}T_{jk}$ by the three part labels of its indices.
+Consequently the grades are $(w_k-w_i,w_i+w_j,-w_j-w_k)$
+for generic integer part weights $w$. The nonzero ordered
+differences and the unordered sums (including doubles) are
+injective, so this is a tight block decomposition. Remove
+the zero grade of the first leg, imposing $i\ne k$ at the part
+level. For three distinct parts the corresponding block is
+$\langle d_i,d_j,d_k\rangle$. When $i=j$ or $j=k$ it is a
+symmetric or exterior product on the repeated part, tensored
+with the independent pair label on the third part. These
+identifications follow by writing independent rectangular
+coordinates on the two opposite cross blocks of a symmetric
+or skew-symmetric matrix. The possible signed transpose does
+not change the block values, and there is no sum of competing
+orientations: the first-leg difference determines the ordered
+ends and either other grade then determines the middle part.
+
+Give total mass $1-2q$ uniformly to ordered triples of
+distinct parts, and total mass $q$ uniformly to each of $i=j$
+and $j=k$, where $0\le q\le1/2$. The first marginal is
+uniform on six labels. Each other marginal assigns
+$(1-q)/3$ to each cross label and $q/3$ to each repeated label.
+Thus the minimum marginal entropy is $\log_2 3+h(q)$.
+In any joint law in the same fiber the total occurrence
+count of each part is fixed, since each index contributes its
+part to two of the three grades' pairs. The frequencies of
+the two repetition types separately for each part are also
+fixed by the diagonal-sum grades. These observations fix the
+weighted product of the block lower bounds throughout the
+fiber. Writing $D=\prod_i d_i$ and
+$g=(\prod_i b_i/d_i^{3/2})^{1/3}$, the lower bound is
+$3D^{3/4}2^{h(q)}g^{2q}$. Optimize at
+$q=g^2/(1+g^2)$ to give
+\[
+  \min\{\phi_0(U_a),\phi_0(V_a)\}
+  \ \ge\ 3(1+g^2)D^{3/4}.
+\]
+The chosen $b_i$ satisfies $b_i/d_i^{3/2}\le1/\sqrt3$ by
+arithmetic--geometric mean, so the maximizing $q$ is admissible.
+
+For a balanced split of $x$, the product of the three sizes is at
+least $(x/3)^3 u(x)$, where $u(x)=1-3/x^2-2/x^3$; the three
+products, after multiplication by $27$, are $x^3$ and
+$x^3-3x\pm2$. Hence for $a\ge78$ we have
+$D\ge(a/3)^3u(a)$ and $g^2\ge u(26)/3$.
+The lower bound divided by $a^2$ is thus at least
+$(3+u(26))u(a)^{3/4}a^{1/4}/3^{9/4}$.
+It increases in $a$ and is greater than one at $78$ by the
+exact inequality $(3+u(26))^4u(78)^3\cdot78>3^9$.
+At $a=78$ the balanced factors are $26$ and $(9,9,8)$;
+inserting them directly gives the stated value greater than
+$6098$. The standard-library script
+\texttt{verify\_three\_parts.py} replays the finite identities
+and strict comparisons.
 \end{proof}
 
 \begin{corollary}\label{cor:quaternionic-five-six}

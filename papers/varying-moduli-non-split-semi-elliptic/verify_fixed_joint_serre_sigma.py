@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact finite geometry checks for Theorem 2.30; not a transcendence proof."""
+"""Exact finite geometry checks for Theorems 2.29–2.31; not a transcendence proof."""
 from collections import Counter
 from math import gcd
 from random import Random
@@ -28,7 +28,7 @@ def norm(v,p,q):
         return (1,y*pow(x,-1,q)%q),x%q
     return (x*pow(y,-1,q)%q,1),y%q
 
-layers=[(3,a) for a in range(2,8)]+[(5,a) for a in range(2,6)]+[(7,a) for a in range(2,5)]+[(11,2),(11,3)]
+layers=[(2,a) for a in range(2,11)]+[(3,a) for a in range(2,8)]+[(5,a) for a in range(2,6)]+[(7,a) for a in range(2,5)]+[(11,2),(11,3)]
 nchars=nshift=ndiag=nkill=ntwist=norbit=0
 for p,a in layers:
     h=a//2
@@ -119,7 +119,7 @@ central_sum=ext_checks=fixed_grids=central_counts=0
 for p,a in layers:
     h=a//2
     N,M,Q=p**h,p**(a-h),p**a
-    for b in range(1,h+1):
+    for b in range(2 if p==2 else 1,h+1):
         leader=1+p**b
         order=p**(a-b)
         extra=p**(a-h-b)
@@ -160,3 +160,42 @@ for p,a in layers:
         central_counts+=1
 print(f"{ext_checks:,} primitive character extensions; {fixed_grids:,} pointwise grid checks;")
 print(f"{central_sum:,} central covariance checks; {central_counts:,} full-exponent counts.")
+
+# The parity-sensitive quotient basis and the parity-free cyclic trace.
+from fractions import Fraction as F
+from itertools import product
+
+def quad(x,y):
+    return (x*x,x*y,y*y)
+
+def linear(c,rows):
+    return tuple(sum(t*v for t,v in zip(c,col)) for col in zip(*rows))
+
+qbasis=trace=0
+for a in range(1,10):
+    q=2**a
+    for w,wp in charts(2,q):
+        # Quotient basis u=w/q, v=w'. Exact change on binary quadratics.
+        ux,uy=(F(i,q) for i in w)
+        vx,vy=map(F,wp)
+        det=ux*vy-uy*vx
+        assert det==F(1,q)
+        rows=[quad(ux,uy),quad(vx,vy),quad(ux+vx,uy+vy)]
+        for x,y in ((1,0),(0,1),(1,1)):
+            alpha,beta=(vy*x-vx*y)/det,(-uy*x+ux*y)/det
+            assert linear((alpha*(alpha-beta),beta*(beta-alpha),alpha*beta),rows)==quad(x,y)
+        # The old half of w is zero on the quotient torus.
+        assert (q//2)*(2*ux)==w[0] and (q//2)*(2*uy)==w[1] and q%2==0
+        assert {(1,0),(0,1),(1,1)}==set(product(range(2),repeat=2))-{(0,0)}
+        qbasis+=1
+    if 2<=a<=7:
+        for w,wp in charts(2,q//2):
+            child=[reduce(add(w,mul(c*(q//2),wp)),q) for c in range(2)]
+            actual=Counter(reduce(mul(j,v),q) for v in child for j in range(1,q))
+            expected=Counter({reduce(mul(2*j,w),q):2 for j in range(1,q//2)})
+            for j in range(1,q//2,2):
+                for u,v in product(range(2),repeat=2):
+                    expected[reduce(add(mul(j,w),(u*q//2,v*q//2)),q)]+=1
+            assert actual==expected
+            trace+=1
+print(f"{qbasis:,} exact dyadic half-period basis changes; {trace:,} exact dyadic child traces.")

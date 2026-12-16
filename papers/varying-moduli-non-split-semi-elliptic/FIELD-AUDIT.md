@@ -266,3 +266,7 @@ Theorem 2.30 uses the last scalar subgroup to isolate Serre coefficients without
 ## Fixed scalar congruence classes
 
 Theorem 2.31 upgrades the Serre scale to $p^{2a}$ at a fixed odd prime. A middle Fourier sum is nonzero, and some extension of its primitive last-scalar character is detected. A diagonal Galois element fixes all torsion samples in that scalar congruence class pointwise but acts transitively on the extensions via its cyclotomic determinant; hence all extensions are detected. The precise increment $d(p^2-1)p^{2a-b_p-2}$ is additive with the full cyclic σ increment. This neither computes the missing scalar classes nor establishes the general field bound.
+
+## The dyadic tails
+
+Theorems 2.29–2.31 now include two and allow finite sets mixing two with odd primes. The original half-period samples can vanish on even-index quotients, so the proof samples the quotient basis and its sum instead. The nonsingular duplication formula gives the same rational quadratic period coefficients and the same cyclic trace. The middle character and odd-*depth* separation arguments require no odd-prime hypothesis. In the final scalar extension choose the principal level at two at least two so its scalar group is cyclic and excludes minus one. At dyadic depth $a$ the increment is $9\cdot2^{a-2}$ for sigma, plus $3d\cdot2^{2a-b_2-2}$ for the selected Serre family. This is relative multiplicative rank only. The original arithmetic field bound is still false as printed.

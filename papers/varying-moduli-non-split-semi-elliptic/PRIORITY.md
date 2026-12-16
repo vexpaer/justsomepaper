@@ -91,3 +91,7 @@ Theorem 2.30 adds a middle-fiber Serre grid to the full σ tail of Theorem 2.29.
 ### Full-exponent fixed-prime Serre growth (2026-12-16)
 
 Theorem 2.31 uses pointwise-fixed torsion grids under a diagonal Galois element to transport nonvanishing between all central-character extensions of a primitive middle character. It enlarges the selected grid by $p^{m-b_p}$ per middle line, while preserving the exact joint rank with the cyclic sigma tails. The subgroup structure, Weil pairing and Baker theory are classical. The claim is an exact rank for this scalar class, not completeness of the entire primitive row or global priority for the method.
+
+### Dyadic extension of the complete cyclic and selected joint tails (2026-12-16)
+
+Theorems 2.29–2.31 now cover fixed dyadic as well as odd-prime tails. The parity-sensitive issue is the original lattice's half-period representatives, not the local character separation. Using the quotient lattice's own half-period triple and then changing rational quadratic coordinates removes that issue; the last scalar extension uses the cyclic principal subgroup of level at least two. The classical inputs remain Serre's open image, Baker, Schneider, and the Weierstrass duplication and multiplication identities. The extension does not establish the complete dyadic primitive Serre row, polynomial independence, or global priority.

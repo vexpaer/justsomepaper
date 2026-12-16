@@ -55,7 +55,7 @@
 \maketitle
 
 \begin{abstract}
-This draft studies the varying-moduli non-split semi-elliptic problem and the Weierstrass $\sigma$-conjecture using the proposed arithmetic-monodromy framework. The general displayed field bound is false as printed: it counts split toric logarithms without including them in the field. The accompanying audit gives an explicit half-period counterexample and an exact comparison of the Serre and raw sigma fields after adjoining the missing exponential factors. Separate functional theorems give the exact transcendence degree of raw sigma values at torsion sections and their joint rank with normalized Serre factors, by comparing growth at cusps or along parabolic orbits. The cusp method also gives non-torsion results on fixed real Betti sections and an exact joint local rank formula for moving raw sigma and Serre factors, including arbitrarily large joint rank on algebraic Legendre multisections. A separate numerical CM benchmark recovers the modular nome from three half-period sigma values and gives exact relative rank one for the square and hexagonal cases. For a fixed numerical elliptic curve the Serre values of increasing torsion order have unbounded multiplicative rank modulo algebraic numbers. At fixed CM moduli adjoining raw torsion sigma values to a torsion Serre collection adds one multiplicative rank in the square and hexagonal cases, and two or three otherwise. Along a single inert-prime CM isogeny tower the raw torsion sigma values themselves have unbounded multiplicative rank. Without CM, a good supersingular tower instead gives joint multiplicative rank at least three per quotient level minus a uniform loss of six, with the fixed Serre rank added. A simultaneous version across finitely many CM and non-CM curves gives the sum of these per-level contributions up to a bounded global loss, without assuming independence of the base periods. A finite deletion set works for unbounded coprime Serre families. For non-CM curves, Fourier and sign separation give joint Serre and sigma growth on the same branching family over any sufficiently large prime, with a bounded loss only on the sigma side. The complete tree retains every Serre value, and the earlier sigma rows reduce to the terminal rows and three common base directions. The Serre family also admits a complete terminal row of primitive horizontal generators up to sign, or an equally large selection distributed through all depths. At sufficiently large primes, the entire primitive torsion row modulo sign in fact gives an exact Serre basis, and the completed zeta trace recovers all lower rows. The general arithmetic bounds remain unproved; no Lean formalization is claimed.
+This draft studies the varying-moduli non-split semi-elliptic problem and the Weierstrass $\sigma$-conjecture using the proposed arithmetic-monodromy framework. The general displayed field bound is false as printed: it counts split toric logarithms without including them in the field. The accompanying audit gives an explicit half-period counterexample and an exact comparison of the Serre and raw sigma fields after adjoining the missing exponential factors. Separate functional theorems give the exact transcendence degree of raw sigma values at torsion sections and their joint rank with normalized Serre factors, by comparing growth at cusps or along parabolic orbits. The cusp method also gives non-torsion results on fixed real Betti sections and an exact joint local rank formula for moving raw sigma and Serre factors, including arbitrarily large joint rank on algebraic Legendre multisections. A separate numerical CM benchmark recovers the modular nome from three half-period sigma values and gives exact relative rank one for the square and hexagonal cases. For a fixed numerical elliptic curve the Serre values of increasing torsion order have unbounded multiplicative rank modulo algebraic numbers. At fixed CM moduli adjoining raw torsion sigma values to a torsion Serre collection adds one multiplicative rank in the square and hexagonal cases, and two or three otherwise. Along a single inert-prime CM isogeny tower the raw torsion sigma values themselves have unbounded multiplicative rank. Without CM, a good supersingular tower instead gives joint multiplicative rank at least three per quotient level minus a uniform loss of six, with the fixed Serre rank added. A simultaneous version across finitely many CM and non-CM curves gives the sum of these per-level contributions up to a bounded global loss, without assuming independence of the base periods. A finite deletion set works for unbounded coprime Serre families. For non-CM curves, Fourier and sign separation give joint Serre and sigma growth on the same branching family over any sufficiently large prime, with a bounded loss only on the sigma side. The complete tree retains every Serre value, and the earlier sigma rows reduce to the terminal rows and three common base directions. The Serre family also admits a complete terminal row of primitive horizontal generators up to sign, or an equally large selection distributed through all depths. At sufficiently large primes, the entire primitive torsion row modulo sign in fact gives an exact Serre basis, and the completed zeta trace recovers all lower rows. On the sigma side all cyclic branches also compress to one common base triple and all but one terminal quotient per prime. The general arithmetic bounds remain unproved; no Lean formalization is claimed.
 \end{abstract}
 
 \section{Introduction and Main Results}
@@ -2411,6 +2411,137 @@ Finally apply the same elliptic--toric separation and Baker
 argument as in Theorem~\ref{thm:joint-serre-sigma-branching},
 and retain the sigma compression of Theorem~\ref{thm:full-serre-tree}.
 No new sigma quotients are counted.
+\end{proof}
+
+
+
+\subsection{All cyclic sigma quotients and one common base triple}
+\label{sec:all-cyclic-sigma}
+
+\begin{theorem}\label{thm:all-cyclic-sigma}
+In Theorem~\ref{thm:primitive-serre-rows} retain the complete
+primitive Serre family. On the sigma side take the three raw
+half-period values on \emph{all} cyclic quotients of orders
+\(p,\ldots,p^{a_p}\) at the selected primes. Put
+\[
+    S=\sum_p(p^{a_p}+p^{a_p-1}-1),
+\]
+and let \(r_0\) be the multiplicative rank modulo algebraic numbers
+of the three raw half-period values of the original lattice.
+The joint multiplicative rank lies in
+\[
+       [\,dN+3S+r_0-6,\ dN+3S+r_0\,].
+\]
+At the exponent level, all the sigma triples generate exactly
+the rational span of the original triple and any selection omitting
+one terminal cyclic quotient per prime. The \(3S\) retained terminal
+directions are rationally independent modulo the span of the
+original triple. In particular there is only one common base
+triple, not one per prime or one per depth.
+\end{theorem}
+
+\begin{proof}
+Let \(C\) be any cyclic subgroup of order \(q=p^a\) and let \(L_C\)
+be the corresponding superlattice of \(L\). Since \(q\) is odd,
+\(L/2L\to L_C/2L_C\) is an isomorphism: an element of \(L_C/L\)
+annihilated by \(2\) is zero. We can use the three nonzero half
+periods represented by \(\Omega/2,\Omega\tau/2,\Omega(1+\tau)/2\),
+without assuming that \(\Omega,\Omega\tau\) form a basis of \(L_C\).
+
+For any \(w\in L_C\setminus2L_C\), the sigma duplication and
+quasiperiod formulas \cite[\S\S23.2,23.10]{DLMFWeierstrass} give
+\[
+  \sigma_{L_C}(w/2)^4
+  =-\frac{2\epsilon_C(w)}{\wp''_{L_C}(w/2)}
+       \exp\bigl(w\eta_{w,L_C}/2\bigr),\qquad
+  \epsilon_C(w)\in\{1,-1\}.
+\]
+Indeed compare the linear terms at \(z=w/2\) in
+\(\sigma_{L_C}(2z)=-\wp'_{L_C}(z)\sigma_{L_C}(z)^4\).
+The denominator is nonzero because the half-period value is
+a simple root of the cubic of the nonsingular algebraic model.
+The prefactor is therefore algebraic and nonzero. Upon passing to
+exponents modulo algebraic factors, the three values associated
+to any two period vectors independent over \(\mathbb Q\), together
+with their sum, give the three coefficients of the rational
+quadratic expression \(w\mapsto w\eta_{w,L_C}\) on the rational
+period space. Changing the two vectors by an invertible rational
+matrix merely takes an invertible rational linear combination
+of the three coefficients. Thus the index-\(q\) period pair above
+generates the same exponent span as a basis of the quotient
+lattice. The assertion is about rational spans and multiplicative
+rank, not equality of individual raw values.
+
+Use \(A_0=\Omega\eta_{\Omega,L}\) and
+\(K_C=\sum_{0\ne P\in C}\wp_L(P)\) as before. The zeta isogeny
+formula gives \(A_C:=\Omega\eta_{\Omega,L_C}=q A_0+\Omega^2K_C\),
+because \(\Omega\) is a period of the original lattice. The
+Legendre relation on the original index-\(q\) pair has right
+side \(2\pi i q\). After an invertible rational change and
+multiplication by a common denominator the exponent triple is
+\[
+  X_C=(A_C,\ 2\tau A_C-2\pi i q,\ \tau^2 A_C-2\pi i q\tau)
+      =qX_0+K_C\Omega^2(1,2\tau,\tau^2),
+\]
+where \(X_0=(A_0,2\tau A_0-2\pi i,\tau^2 A_0-2\pi i\tau)\)
+is the original triple. The half-period identity accounts for
+the rational factor even if the representative is not primitive.
+
+At one terminal depth at each prime,
+Theorem~\ref{thm:branching-isogenies} gives only the all-ones
+relation on the kernel sums \(K_C\) at that prime. For clarity,
+the same independence holds modulo constants from the regular
+coefficient field and across distinct primes: average the Galois
+translates over the local group at a chosen prime. The sum of all
+terminal kernel sums is zero, so subtracting the averaging operator
+isolates that prime, and the other primes and the coefficient
+field are fixed. If one line per prime is omitted, a relation
+among retained triples modulo the span of \(X_0\), after dividing
+by \(\Omega^2\), has coefficients at \(K_C\) that are rational
+polynomials in \(\tau\) of degree at most two. At each prime the
+coefficients must be constant across the entire row; their value
+at the omitted line is zero. As \(\tau\) is transcendental
+for the fixed algebraic non-CM curve, every such polynomial is
+identically zero. This proves the \(3S\) relative directions.
+
+The full terminal row at a prime satisfies
+\(\sum_C X_C=(p^a+p^{a-1})p^a X_0\).
+Thus a full terminal row supplies the base triple, and adding
+the omitted terminal lines to a selection with the base triple
+adds no directions. At a parent of positive depth, the cyclic
+kernel trace \eqref{eq:branching-trace} gives
+\(\sum_{C'\ {\rm child\ of}\ C} X_{C'}
+=p(p+1)X_C-p^2 X_{\overline C}\).
+Each parent has \(p\) children. The mean over descendants at depth
+\(r\) below \(C\) is
+\[
+   X_{\overline C}
+     +\frac{p^{r+1}-1}{p-1}\,(X_C-X_{\overline C}),
+\]
+by the mean recurrence with roots \(1,p\). Choosing terminal
+descendants and beginning with the common depth-zero \(X_0\)
+expresses every earlier triple in the asserted span. This works
+equally in the branches not of finite slope.
+
+Finally choose \(r_0\) independent base directions modulo algebraic
+factors, retain those \(3S\) terminal directions, and adjoin the
+\(dN\) primitive Serre directions. At the exponent level a rational
+relation is separated by the local \(-I\) at each prime, which
+is odd on the Serre data and even on the kernel sums.
+Theorem~\ref{thm:primitive-serre-rows} kills the Serre coefficients;
+independence modulo the base kills the terminal coefficients,
+and the chosen base directions are independent even modulo
+algebraic factors. All the sigma exponents still lie in the
+algebraic span of the same six quantities in
+Theorem~\ref{thm:branching-isogenies}. If there were seven independent
+rational relations modulo algebraic numbers, their logarithms
+would be rationally independent by the preceding exponent
+independence. An algebraic combination canceling all six sigma
+directions would be an elliptic--toric relation; analytic subgroup
+separation forces the logarithm side to vanish, contrary to
+Baker's theorem. This gives the lower bound, and the indicated
+generating set gives the upper bound. No assertion is made about
+polynomial independence or the draft's general period inequality.
 \end{proof}
 
 

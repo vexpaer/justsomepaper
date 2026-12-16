@@ -73,3 +73,7 @@ For every sufficiently large prime, all primitive horizontal generators up to si
 ### All primitive torsion parameters
 
 At every sufficiently large prime, all points of exact order (p^a), modulo sign, give a Serre basis of size ((p^{2a}-p^{2a-2})/2). The completed-zeta trace expresses every earlier row in the terminal one, and alternatively allows one arbitrary omitted lift in each parent fiber to be recovered. Multiply the basis size by the fixed elliptic-logarithm rank (d) and sum over the selected primes. The original finite-slope sigma triples still contribute between (3H-6) and (3H+3) to the joint rank, with (H) the number of terminal finite-slope sigma quotients. This is a multiplicative-rank theorem, not algebraic independence. Replay with `python3 verify_primitive_serre_rows.py`.
+
+### All cyclic sigma quotients
+
+The sigma comparison now includes every cyclic quotient, not only the finite-slope ones. At each prime, omit any one terminal quotient and retain the rest. Their exponent triples are independent modulo the three base directions; adding every earlier quotient and the omitted terminal ones is equivalent to adjoining one common base triple. If (S=sum_p(p^a+p^{a-1}-1)) and (r_0) is the original sigma triple's multiplicative rank, the joint rank with the primitive Serre basis lies in ([dN+3S+r_0-6,dN+3S+r_0]). Replay with `python3 verify_all_cyclic_sigma.py`. This remains a multiplicative-rank result.

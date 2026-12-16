@@ -3,7 +3,7 @@
 - Author: Ximing Wang (AI assistance acknowledged in the manuscript).
 - Status: revised mathematical draft, not Lean-formalized. O.W.L.: 🐈 E / 75 (provisional); see [the reassessment](RATING.md).
 
-## Three separate improvements
+## Four separate improvements
 
 1. **Every fixed size, both signs.** Put $D_d=\binom{3d}{d}$ and $b_d=\lfloor3d/2\rfloor$. Over a field with matrix multiplication exponent $\omega_\mathbb F$, the new direct argument gives
    $$\widetilde{\mathrm R}_{\mathbb F}(T_d)\ge D_d\,2^{(\omega_{\mathbb F}-2)2db_d/[3(3d-1)]},\quad T_d\in\{P_d,P_d^{\mathrm{skew}}\}.$$
@@ -11,6 +11,8 @@
 2. **Independent growing-family laser bound.** Hashing the three cyclic inner families jointly, rather than separately, raises the proved per-element coefficient from **0.9581840** to **0.95878206**, and the dimension exponent from **1.0434372** to **1.04408843**, by rational witnesses at $\omega_\mathbb F=9/4$. This applies to both sequences.
 
 3. **Optimal uniform wire-stopping trees.** A dynamic program optimizes the finite bound over uniform binary trees with singleton leaves and full-wire stops when a party is absent. The limit of the normalized bonus is between **0.49972357002049** and **0.49972357002056**. At $\omega_{\mathbb F}=9/4$ this gives a lower asymptotic per-position coefficient **greater than 0.95993946488952** and a dimension exponent **greater than 1.0453488182028**, for both signs. At fixed $d=3$ it also raises the explicit bound from **1.05287667** to **greater than 1.05457674**. This beats our older cyclic construction, not Liu or the unknown true fixed-size rank.
+
+4. **Exact rare-label conditional tilt.** For occupancy $(s-2,1,1)$, the best admissible tilt at any split with symmetric fixed child rates is obtained from a one-variable equation. For quartets, a $2+2$ split maximizes the bound and has a closed form. Applying rational quartet tilts inside a 64-position tree raises our per-position bound to **greater than 0.96011415937993** and the dimension exponent to **greater than 1.04553905590608** at $\omega_{\mathbb F}=9/4$, for both signs. The former exceeds the certified ceiling of the entire uniform stopping-tree proof class; it is still weaker than Liu.
 
 [Liu, Theorem 3.2](https://hexagonmath.org/2611.00994v2) already gives the exact unsigned sequence exponent $1/H(1/3)$ and a coefficient-one signed planar-price lower bound. Our growing-family laser bound does not improve those leading coefficients. The fixed-size bounds are separate results.
 
@@ -21,5 +23,5 @@ The numerical specialization uses the reported [OpenAI matrix multiplication exp
 - [Manuscript](paper.tex).
 - [Exact rational and finite combinatorial checks](verify_fixed_and_cyclic.py), standard library only: `python3 verify_fixed_and_cyclic.py`.
 - [Legacy numerical checks and sign tests](verify_bounds.py) reproduce the earlier bound and the sample sign computations: `python3 verify_bounds.py` (requires `mpmath`).
-- [Exact uniform tree and limit verification](verify_tree_limit.py), standard library only: `python3 verify_tree_limit.py`.
+- [Exact uniform tree, limit and quartet-tilt verification](verify_tree_limit.py), standard library only: `python3 verify_tree_limit.py`.
 - [Rating scope](RATING.md).

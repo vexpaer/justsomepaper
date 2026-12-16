@@ -8472,7 +8472,7 @@
         "E": true,
         "O": false
       },
-      "basis": "Direct fixed-size bounds for both signs with conditional tilts and an optimized uniform wire-stopping tree recurrence. The certified d=3 dimension exponent exceeds 1.05457674 at omega=9/4, and the uniform-tree growing coefficient exceeds 0.95993946488952; Liu v2 supplies the stronger leading sequence coefficient.",
+      "basis": "Direct fixed-size bounds for signed and unsigned tripartitioning, exact rare-label conditional split optimization for fixed symmetric descendants, and a rational quartet witness. At omega=9/4 the certified coefficient exceeds 0.96011415937993, strictly above the optimized uniform proof class; d=3 dimension exponent exceeds 1.05457674. Liu v2 remains stronger for the leading sequence rate.",
       "evidence": [
         "papers/balanced-tripartitioning-fermionic-asymptotic-rank/paper.tex",
         "papers/balanced-tripartitioning-fermionic-asymptotic-rank/verify_fixed_and_cyclic.py",
@@ -8480,10 +8480,11 @@
         "https://arxiv.org/abs/2311.02774",
         "https://doi.org/10.4230/LIPIcs.ICALP.2026.36",
         "https://github.com/openai/math/blob/main/history.md#november-24-2026",
-        "https://hexagonmath.org/2611.00994v2"
+        "https://hexagonmath.org/2611.00994v2",
+        "papers/balanced-tripartitioning-fermionic-asymptotic-rank/RATING.md"
       ],
       "assessment_date": "2026-12-16",
-      "assessment_scope": "Provisional E for all-size direct bounds, finite witnesses and rigorous optimization of a specified binary stopping recursion. Not an upper bound on asymptotic rank, an exact rank result, or an improvement over Liu v2.",
+      "assessment_scope": "Provisional E for all-size direct bounds, finite witnesses and exact optimization of specified conditional proof steps. No claim of exact rank, leading-exponent priority, or Lean verification.",
       "scores": {
         "difficulty": 21,
         "originality": 18,
@@ -8494,10 +8495,10 @@
       },
       "previous_assessment_commit": "b60e36a8a1ba1f7c804b40eb4677d824600dfaf5",
       "review": {
-        "type": "uniform_wire_stopping_tree_optimization",
+        "type": "rare_label_conditional_split_optimization",
         "previous_grade": "E / 75",
         "earlier_grade": "O / 92",
-        "priority_status": "The recurrence optimizes the specified constructive strategy. Liu v2 is stronger for the leading sequence rate; global priority for fixed-size bounds is unverified."
+        "priority_status": "The tilt strictly exceeds the entire uniform stopping-tree proof class. Liu v2 remains stronger for the leading sequence rate; global fixed-size priority is unverified."
       }
     },
     "papers/mo203695-qbinomial-identities": {

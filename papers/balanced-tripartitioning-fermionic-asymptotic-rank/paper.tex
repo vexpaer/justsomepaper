@@ -53,9 +53,10 @@ sequence-exponent identity. A nested three-plus-three split improves
 the fixed-size $d=2$ dimension exponent to $>1.05809046$, and
 triple blocks improve the closed pair bound for every $d\ge2$
 when $\omega_\F>2$. Mixing quartets and triples improves the
-uniform triple bound for every $d\ge4$. The fixed-size exponents
-for $d=3,4,5$ exceed $1.05287667,1.05434296,1.05184045$ at
-$\omega_\F=9/4$. Separately, a joint laser construction
+uniform triple bound for every $d\ge4$. Adaptive block merging
+then improves the uniform quartet/triple bound strictly for every
+$d\ge4$. At $\omega_\F=9/4$ the fixed-size exponents for $d=3,4,5,8$
+exceed $1.05287667,1.05434296,1.05189512,1.05086648$. Separately, a joint laser construction
 across cyclic modes gives a sequence rate greater than
 $0.95878206-o(1)$ per underlying element, hence a dimension exponent
 greater than $1.04408843-o(1)$, on specializing to the reported
@@ -615,6 +616,124 @@ script independently checks the profile counts, the quartet
 probabilities and the lower bounds. These are fixed-size
 improvements over both signs, not an improvement of the
 leading sequence coefficient or an exact rank determination.
+
+\subsection{Merging blocks and stopping the split when one party is absent}
+\label{sec:adaptive-octets}
+
+There is a further fixed-size improvement from preserving the full
+two-party wire whenever a larger block misses a party. The following
+rule gives an explicit recursive bound. Let $x=(x_1,x_2,x_3)$ be the
+occupancies in a block of size $s$. Write
+\[
+ c_s(x)=\frac13\sum_{i=1}^3\log_2\binom{s}{x_i}.
+\]
+If $x$ has a zero entry, use the full wire with contribution
+$V_s(x)=(\omega/3)\log_2\binom{s}{x_j}$, where $j$ is either of the two
+remaining modes (and the scalar case has value zero). Otherwise split the
+block into specified sizes $r$ and $s-r$. For a uniformly labelled
+partition conditional on $x$, the left occupancy $U$ has distribution
+\[
+ \Pr(U=u\mid x)=\frac{\prod_{i=1}^3\binom{x_i}{u_i}}{\binom{s}{r}},
+ \qquad \sum_i u_i=r.
+\]
+Given symmetric contributions $V_r,V_{s-r}$, available recursively
+or from the triple and quartet constructions, take
+\begin{equation}\label{eq:adaptive-scale}
+ V_s(x)=c_s(x)+
+ \mathbb E\left[V_r(U)-c_r(U)+
+       V_{s-r}(x-U)-c_{s-r}(x-U)\mid x\right]
+ \qquad(\min_i x_i>0).
+\end{equation}
+In particular we use $r=4$ for an octet. To apply these rates to $T_d$,
+take a specified partition into blocks, and any rational symmetric
+joint law on the feasible occupancies whose weight is a product of
+per-mode, per-block occupancy factors. With $\nu$ its common marginal
+and $X_B$ its occupancy in block $B$, the resulting lower bound on
+$\log_2\widetilde{\mathrm R}_{\mathbb F}(T_d)$ is
+$H(\nu)+\sum_B\mathbb E V_{|B|}(X_B)$.
+
+\begin{proof}
+Inside a block with fixed $x$, the conditional law of $U$ is
+proportional to $\prod_i\binom{x_i}{u_i}$, so it maximizes joint
+entropy at fixed marginals. The marginal of $U_i$ is
+$\binom{r}{u_i}\binom{s-r}{x_i-u_i}/\binom{s}{x_i}$: a uniformly
+labelled subset in mode $i$ remains uniform given the three original
+occupancies. Its entropy is thus
+$\log_2\binom{s}{x_i}-
+ \mathbb E[\log_2\binom{r}{U_i}+\log_2\binom{s-r}{x_i-U_i}]$.
+Group equal numbers of cyclic rotations of each oriented parent shape;
+the outer symmetric law guarantees this, also at each recursive level
+since the conditional split commutes with rotation. On the product of
+these cyclic batches the three marginal entropies agree and their
+average is the sum of the displayed per-shape entropy terms.
+Use the fixed-size occupancy hash on these grouped coordinates
+with the whole parent batch as the tensor. In each coordinate the
+left occupancies sum to $r$, and the corresponding right occupancies
+are already determined by $x$. A prime exceeding the coordinate
+capacities separates every nonzero occupancy difference as before.
+The prescribed marginal word types are retained separately in each
+parent family. Their additive log weights give zero exponential
+leakage in the hash (only polynomial type losses). The induced
+direct sum therefore supplies the common marginal entropy at this
+stage, and each isolated block has the same cyclic multiplicities
+for all child shapes. Iterate on those child factors. The wire
+exponents remain balanced, so the final asymptotic sum inequality
+adds the rates over all stages. The sign factors across each ordered
+split as in Lemma~\ref{lem:sign}, and the unsplit two-party wire is
+locally unsigned by Lemma~\ref{lem:gl}. This proves
+\eqref{eq:adaptive-scale} in both conventions. The initial hash
+uses the same maximum-entropy argument with the chosen product
+weights. Rational type denominators can be met on a common
+subsequence of powers; all subexponential losses are harmless
+for a fixed tree and fixed $d$.
+\end{proof}
+
+For the uniform labelled law the gain over the flattening baseline
+is particularly simple. Conditional on any joint block occupancies,
+a mode's subset in each block is uniform; hence
+$H(\nu)+\sum_B\mathbb E c_{|B|}(X_B)=\log_2D_d$.
+If a block with a zero mode had instead split into the two prescribed
+children, the entropy formula above plus their full-wire rates
+would give
+\[
+ c_s(x)+\frac{\omega-2}{3}\,
+ \mathbb E\log_2\!\left[\binom{r}{U_j}
+                          \binom{s-r}{x_j-U_j}\right].
+\]
+Stopping at that block improves this by
+$(\omega-2)H(U_j\mid x)/3$. For positive shapes the merged
+contribution is exactly the recurrence with both children.
+Thus any binary coarsening of the uniform triple/quartet partition
+is nondecreasing when an absent mode triggers this stopping rule.
+In particular, merging two of the quartets from the preceding
+construction increases the proved logarithmic bound by at least
+\begin{equation}\label{eq:octet-gain}
+ (\omega-2)\frac{\binom d4^2}{\binom{3d}{8}}\,
+ H\left(\left(\frac{\binom4j^2}{70}\right)_{j=0}^4\right)>0
+ \qquad (d\ge4,\ \omega>2).
+\end{equation}
+Indeed the event $(4,4,0)$ up to permutation has probability
+$3\binom d4^2/\binom{3d}{8}$. Other zero-mode shapes may also improve.
+This strict comparison is with the previous \emph{uniform}
+quartet/triple proof, not its optimized tilted variants.
+
+At $\omega=9/4$, applying rational occupancy factors to octets also
+gives the following finite certificates:
+\[
+ \begin{array}{c|c|c}
+ d & \text{block sizes} & \log_{D_d}\widetilde{\mathrm R}(T_d)>\\ \hline
+ 5 & 8,4,3 & 1.05189512\\
+ 6 & 8,8,2 & 1.05043629\\
+ 7 & 8,8,4,1 & 1.04879838\\
+ 8 & 8,8,8 & 1.05086648
+ \end{array}
+\]
+The factors are listed exactly in the companion standard-library
+script, which encloses all logarithms by rational intervals. The
+size-five certificate improves the previous explicit tilted value;
+the earlier specialized size-four bound is retained. These are
+fixed-tensor lower bounds, not exact ranks or an improvement to
+Liu's leading sequence coefficient.
 
 \section{Proof of Theorem~\ref{thm:s2}: One-Level $s=2$ Bound}
 

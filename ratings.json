@@ -8472,7 +8472,7 @@
         "E": true,
         "O": false
       },
-      "basis": "Fixed-size bounds for both signs: triple blocks improve the closed pair bound for d≥2, and mixed quartet/triple blocks improve the uniform triple bound for d≥4 (omega>2). At omega=9/4 finite witnesses for sizes 2–5 yield exponents greater than 1.05809046, 1.05287667, 1.05434296 and 1.05184045. Liu v2 supersedes sequence-rate novelty.",
+      "basis": "Fixed-size bounds for both signs: triples improve pairs at d≥2 and adaptive octets strictly improve uniform quartets/triples at d≥4, for omega>2. Exact tilted finite witnesses improve d=5 to >1.05189512 and cover d=6–8 at omega=9/4. Liu v2 supersedes sequence-rate novelty.",
       "evidence": [
         "papers/balanced-tripartitioning-fermionic-asymptotic-rank/paper.tex",
         "papers/balanced-tripartitioning-fermionic-asymptotic-rank/verify_fixed_and_cyclic.py",
@@ -8493,8 +8493,8 @@
       },
       "previous_assessment_commit": "b60e36a8a1ba1f7c804b40eb4677d824600dfaf5",
       "review": {
-        "type": "fixed_size_mixed_block_refinement",
-        "proof_commit": "a9ee46a07afc04597a75bd6ee7bfd6f7f8e3a63b",
+        "type": "fixed_size_adaptive_octet_refinement",
+        "proof_commit": "b20d993810789630a4c373bbf2789a37618a7634",
         "previous_grade": "E / 75",
         "earlier_grade": "O / 92",
         "priority_status": "Liu v2 supplies the stronger leading sequence exponent. Fixed-size mixed-block certificates are distinct; global priority unverified."

@@ -198,3 +198,90 @@ mixed_check(4,(4,4,4),{4:(F(1),F(6252,1000),F(10641,1000),F(18035,1000))},
             "1.05434296",120)
 mixed_check(5,(4,4,4,3),{4:(F(1),F(6170,1000),F(10464,1000),F(17618,1000)),
             3:(F(1),F(4065,1000),F(7097,1000))},"1.05184045",993)
+
+# Adaptive octets: use the full two-mode wire if a mode is absent;
+# otherwise split into two quartets with exact conditional profiles.
+from functools import lru_cache
+from math import prod
+
+def profiles(x, r):
+    s = sum(x)
+    return {u: F(prod(comb(i,j) for i,j in zip(x,u)),comb(s,r))
+            for u in product(*(range(i+1) for i in x)) if sum(u)==r}
+
+# Round logarithm enclosures outwards to avoid unrelated huge denominators.
+scale = 10**21
+@lru_cache(None)
+def L(q):
+    lo,hi = log2(q)
+    return F(lo*scale//1,scale), F(-(-hi*scale//1),scale)
+
+def base_lower(x):
+    x = tuple(sorted(x,reverse=True))
+    s = sum(x)
+    if x[-1]==0:
+        return omega*L(F(comb(s,x[0])))[0]/3
+    return lower[s][types[s].index(x)]
+
+def oct_lo(x):
+    if min(x)==0:
+        return base_lower(x)
+    p = profiles(x,4)
+    outer = sum(L(F(comb(8,i)))[0] for i in x)/3
+    return outer+sum(w*(base_lower(u)+base_lower(v) -
+            sum(L(F(comb(4,i)*comb(4,j)))[1]
+                for i,j in zip(u,v))/3)
+            for u,w in p.items() for v in [tuple(i-j for i,j in zip(x,u))])
+
+oct_rate={}
+for i in range(9):
+    for j in range(9-i):
+        x = (i,j,8-i-j)
+        p = profiles(x,4)
+        assert sum(p.values())==1
+        for k in range(3):
+            for a in range(max(0,x[k]-4),min(4,x[k])+1):
+                assert sum(w for u,w in p.items() if u[k]==a)==F(
+                    comb(4,a)*comb(4,x[k]-a),comb(8,x[k]))
+        oct_rate[x]=oct_lo(x)
+assert len(oct_rate)==45
+assert entropy(tuple(F(comb(4,j)**2,70) for j in range(5)))[0]>F(14,10)
+assert len(set([oct_rate[(2,3,3)],oct_rate[(3,2,3)],oct_rate[(3,3,2)]]))==1
+
+def octet_check(d,sizes,factors,nprofiles,floor):
+    marg = Counter()
+    Z = V = cnt = labels = 0
+    for a in product(*(range(s+1) for s in sizes)):
+        if sum(a)!=d:
+            continue
+        for b in product(*(range(s-i+1) for s,i in zip(sizes,a))):
+            if sum(b)!=d:
+                continue
+            w = F(1)
+            lab = 1
+            v = F(0)
+            for s,i,j in zip(sizes,a,b):
+                t=(i,j,s-i-j)
+                w *= prod(F(factors[s][e],10000*factorial(e)) for e in t)
+                lab *= factorial(s)//prod(factorial(e) for e in t)
+                v += oct_rate[t] if s==8 else base_lower(t)
+            cnt += 1
+            Z += w
+            V += w*v
+            marg[a] += w
+            labels += lab
+    assert labels == factorial(3*d)//factorial(d)**3 and cnt==nprofiles
+    exact_lower=(sum(w/Z*L(Z/w)[0] for w in marg.values())+V/Z)/L(F(comb(3*d,d)))[1]
+    assert exact_lower>F(floor),(d,float(exact_lower),floor)
+    print(f"PASS adaptive octets d={d}: {cnt} profiles; exponent > {float(exact_lower):.12f}")
+
+o5 ={3:(10000,10000,11456,8448),4:(10000,10000,11894,12494,8099),
+     8:(10000,10000,14402,21486,31411,42044,10000,10000,10000)}
+o6 ={2:(10000,10000,8858),8:(10000,10000,14457,21706,31954,43171,49303,10000,10000)}
+o7 ={1:(10000,10000),4:(10000,10000,12003,12769,8314),
+     8:(10000,10000,14458,21725,32035,43450,49972,42936,10000)}
+o8 ={8:(10000,10000,14468,21775,32184,43798,50603,43778,10061)}
+octet_check(5,(8,4,3),o5,135,"1.05189512")
+octet_check(6,(8,8,2),o6,177,"1.05043629")
+octet_check(7,(8,8,4,1),o7,1245,"1.04879838")
+octet_check(8,(8,8,8),o8,1035,"1.05086648")

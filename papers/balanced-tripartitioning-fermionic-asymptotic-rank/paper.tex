@@ -52,8 +52,9 @@ directly from powers of the tensor of size $d$, not from a
 sequence-exponent identity. A nested three-plus-three split improves
 the fixed-size $d=2$ dimension exponent to $>1.05809046$, and
 triple blocks improve the closed pair bound for every $d\ge2$
-when $\omega_\F>2$. The fixed-size exponents for $d=3,4$ exceed
-$1.05287667,1.05005590$ respectively at
+when $\omega_\F>2$. Mixing quartets and triples improves the
+uniform triple bound for every $d\ge4$. The fixed-size exponents
+for $d=3,4,5$ exceed $1.05287667,1.05434296,1.05184045$ at
 $\omega_\F=9/4$. Separately, a joint laser construction
 across cyclic modes gives a sequence rate greater than
 $0.95878206-o(1)$ per underlying element, hence a dimension exponent
@@ -524,6 +525,96 @@ in both sign conventions. The companion script checks the finite
 profile sums and encloses the logarithms with rational arithmetic.
 These are fixed-size lower bounds, not exact ranks or an improvement
 to Liu's growing-family coefficient.
+
+\subsection{Mixed triples and quartets at fixed size}
+\label{sec:fixed-four-blocks}
+
+Fix $d$ and partition its $3d$ labels into blocks of size three or
+four. Each coordinate of an occupancy profile carries its own block
+size. The local orbit types on a quartet are $400,310,220,211$.
+Assign arbitrary positive rational weights $w_{400},w_{310},w_{220},w_{211}$
+to these types and, independently, positive rational weights to the
+three types on each triple. Give the feasible balanced profiles joint
+weight equal to the product of these local weights. Its common
+marginal is $\nu$. If $V$ is the expected sum of the local log-rank
+contributions, then
+\[
+ \log_2\Rtilde_\F(T_d)\ge H(\nu)+V .
+\]
+For a triple the contributions are those of
+\eqref{eq:all-triples}: $0$, $(\omega/3)\log_2 3$ and
+$H(1/3)+\omega/3$. For a quartet the respective contributions are
+\[
+ 0,\qquad \frac{2\omega}{3},\qquad
+ \frac{\omega}{3}\log_2 6,\qquad v_{211}(\omega).
+\]
+
+For clarity, an arbitrary quartet weight factors over the three
+occupancies: choose positive $q_0=1$, $q_4=w_{400}$,
+$q_2=\sqrt{w_{220}}$, $q_1=\sqrt{w_{211}/q_2}$ and
+$q_3=w_{310}/q_1$. The weight of $(a,b,c)$ is $q_aq_bq_c$.
+The analogous representation for triples follows from the counts
+in the preceding subsection. Thus the logarithm of the joint law
+is additive in the fixed marginal words, proving maximum entropy;
+the auxiliary factors $q_h$ need not be rational because the joint
+weights are rational. Perform the same fixed-size hash with
+coordinatewise capacities three or four. The hash prime is at least
+five, so a nonzero occupancy difference in one coordinate remains
+nonzero modulo the prime. In every isolated block the $310$ and
+$220$ wires are balanced across directions, and $211$ factors
+can be grouped into equal cyclic batches. Lemma~\ref{lem:t211}
+applies to the entire batch, and the triple $111$ factors undergo
+the independent $T_1$ isolation. The products of the resulting
+wires have equal side lengths. The asymptotic sum inequality
+therefore adds the listed rates and the outer isolation entropy.
+This argument uses powers of one fixed tensor, not size scaling.
+
+In particular take the uniform labelled law, with quartet type
+weights $(1,4,6,12)$ and triple weights $(1,3,6)$. Set
+$D=(3d-1)(3d-2)$ and let $g_3,g_4$ denote the gain above
+$\log_2 D_d$ per label in a triple or quartet, respectively.
+The probabilities of $310,220,211$ in a quartet are
+$8d(d-2)/(3D)$, $2d(d-1)/D$, $4d^2/D$, respectively, by
+sampling four labels without replacement. Subtracting the
+average conditional subset entropy from each fiber gives
+\[
+ \begin{split}
+ g_3&=\frac{\omega-2}{9D}
+       \bigl(6d(d-1)\log_2 3+2d^2\bigr),\\
+ g_4&=\frac{1}{D}\left(
+       \tfrac23d(d-2)\delta_{310}
+       +\tfrac12d(d-1)\delta_{220}+d^2\delta_{211}\right),
+ \end{split}
+\]
+where $\delta_{310}=2(\omega-2)/3$,
+$\delta_{220}=(\omega-2)\log_2(6)/3$ and
+$\delta_{211}=v_{211}(\omega)-(4+\log_2 6)/3$.
+Convexity of $v_{211}$ and its derivative $5/9$ at $\omega=2$
+give $\delta_{211}\ge 5(\omega-2)/9$. Consequently
+\[
+ g_4-g_3\ge \frac{(\omega-2)d}{D}\left(
+ \frac{17d-19}{18}-\frac{d-1}{2}\log_2 3\right)>0
+ \quad(d\ge2,\ \omega>2),
+\]
+using $3^3<2^5$. Taking $3\lfloor d/4\rfloor$ quartets and
+$d\bmod4$ triples thus strictly improves the uniform triple
+bound for every $d\ge4$. This comparison is only between the
+stated uniform bounds, not between all possible tilts.
+
+At $\omega=9/4$, the rational quartet weights
+$(1,6.252,10.641,18.035)$ in the $4+4+4$ partition and
+$(1,6.170,10.464,17.618)$ in the $4+4+4+3$ partition,
+with triple weights $(1,4.065,7.097)$ in the latter, give
+\[
+ \log_{495}\Rtilde_\F(T_4)>1.05434296,\qquad
+ \log_{3003}\Rtilde_\F(T_5)>1.05184045 .
+\]
+Here the $211$ rate uses the rational inner parameter $37/125$.
+All decimal weights are terminating rationals. The companion
+script independently checks the profile counts, the quartet
+probabilities and the lower bounds. These are fixed-size
+improvements over both signs, not an improvement of the
+leading sequence coefficient or an exact rank determination.
 
 \section{Proof of Theorem~\ref{thm:s2}: One-Level $s=2$ Bound}
 

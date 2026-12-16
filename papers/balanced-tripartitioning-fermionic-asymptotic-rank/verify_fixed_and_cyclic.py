@@ -147,3 +147,54 @@ def triple_check(d, u, v, claimed):
           f"dimension exponent > {float(lo/log2(comb(3*d,d))[1]):.12f}")
 triple_check(3,F(4140,1000),F(7395,1000),"1.05287667")
 triple_check(4,F(4077,1000),F(7194,1000),"1.05005590")
+
+# Mixed blocks: labelled and tilted laws, with exact entropy enclosures.
+types = {
+    3: ((3,0,0),(2,1,0),(1,1,1)),
+    4: ((4,0,0),(3,1,0),(2,2,0),(2,1,1)),
+}
+v211lo = (h_in[0]+2+omega*(2-F(37,125)))/3
+lower = {
+    3: (F(0), omega*log2(3)[0]/3, h13[0]+omega/3),
+    4: (F(0), 2*omega/3, omega*log2(6)[0]/3, v211lo),
+}
+def mixed_check(d, sizes, weights, claimed, ntypes):
+    marg = Counter()
+    count = Z = value = labels = 0
+    first_orbit = Counter()
+    for a in product(*(range(s+1) for s in sizes)):
+        if sum(a) != d:
+            continue
+        for b in product(*(range(s-x+1) for s,x in zip(sizes,a))):
+            if sum(b) != d:
+                continue
+            idx = []
+            w, lab, v = F(1), 1, F(0)
+            for s,x,y in zip(sizes,a,b):
+                t = tuple(sorted((x,y,s-x-y),reverse=True))
+                i = types[s].index(t)
+                idx.append(i)
+                lab *= factorial(s)//(factorial(t[0])*factorial(t[1])*factorial(t[2]))
+                w *= weights[s][i]
+                v += lower[s][i]
+            first_orbit[idx[0]] += lab
+            labels += lab
+            Z += w
+            value += w*v
+            marg[a] += w
+            count += 1
+    den = (3*d-1)*(3*d-2)
+    assert count == ntypes
+    assert labels == factorial(3*d)//factorial(d)**3 and sizes[0] == 4
+    assert F(first_orbit[1],labels) == F(8*d*(d-2),3*den)
+    assert F(first_orbit[2],labels) == F(2*d*(d-1),den)
+    assert F(first_orbit[3],labels) == F(4*d*d,den)
+    lb = entropy(tuple(F(w,Z) for w in marg.values()))[0] + value/Z
+    assert lb/log2(comb(3*d,d))[1] > F(claimed)
+    print(f"PASS mixed blocks d={d}: {count} profiles; exponent > "
+          f"{float(lb/log2(comb(3*d,d))[1]):.12f}")
+assert 3**3 < 2**5 and log2(3)[1] < F(5,3)
+mixed_check(4,(4,4,4),{4:(F(1),F(6252,1000),F(10641,1000),F(18035,1000))},
+            "1.05434296",120)
+mixed_check(5,(4,4,4,3),{4:(F(1),F(6170,1000),F(10464,1000),F(17618,1000)),
+            3:(F(1),F(4065,1000),F(7097,1000))},"1.05184045",993)

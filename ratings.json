@@ -8734,8 +8734,8 @@
         "history_attention": 6,
         "method_innovation": 4
       },
-      "basis": "Exact rank-four subranks and all-power classical tightness classification; exact mixed-trace subrank and full-fiber rank refinements prove the real-symmetric separation at size eleven and improve size twelve. Earlier Albert results unchanged. Six component scores reassessed and unchanged; no exact ranks, Lean, or exhaustive priority claim.",
-      "assessment_date": "2026-12-15"
+      "basis": "Exact rank-four subranks and all-power classical tightness classification; full-fiber mixed-trace rank separation and trace-compensated degeneration give real traceless size ten rank >54.55 and strengthen real sizes eleven and twelve. Earlier Albert results unchanged. Six component scores reassessed and unchanged; no exact ranks, Lean, or exhaustive priority claim.",
+      "assessment_date": "2026-12-16"
     },
     "papers/exceptional-lie-algebras-asymptotic-rank": {
       "grade": "A",

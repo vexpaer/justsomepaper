@@ -35,14 +35,14 @@
 
 \title{Asymptotic Rank and Asymptotic SLOCC Irreversibility of Simple Euclidean Jordan Observable Algebras, the Exceptional Albert Algebra, and Bosonic Symmetric Quantum States}
 \author{Ximing Wang}
-\date{December 15, 2026}
+\date{December 16, 2026}
 
 \renewcommand{\labelitemi}{\ensuremath{\bullet}}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We give asymptotic-rank lower bounds for simple Euclidean Jordan multiplication tensors and the exceptional Cartan cubic. All three classical matrix families, including their traceless restrictions, have rank growth $\Theta(n^{\omega(\C)})$. The traceless rank is above local dimension for all complex sizes $n\ge3$, real-symmetric sizes $n=4$ and $n\ge11$, and all quaternionic sizes $n\ge3$. All three size-four trace cubics have exact asymptotic subrank, respectively $9$, $15$, and $27$, with rank above even the full dimensions. We also classify tightness in every classical traceless tensor power. Large tight torus restrictions give subrank within $O(n)$ of the local dimension in all three families. Rational entropy certificates give rank greater than $29.866$ for the $27$-dimensional Cartan cubic and greater than $28.229$ for the $26$-dimensional traceless Albert trace cubic. The Cartan cubic has tight support and exact asymptotic subrank 27; a tight traceless Albert restriction has exact subrank 25. We compute the independent-leg infinitesimal stabilizer in every Kronecker power, exclude tightness and full-subrank tight degenerations of those powers, and bound coordinate deletion in the finite Pauli grading. The ambient traceless subrank remains unknown. These bounds imply asymptotic Waring-rank and SLOCC-irreversibility statements in the stated ranges. Exact ranks and unlisted small cases are not determined. No Lean formalization is claimed.
+We give asymptotic-rank lower bounds for simple Euclidean Jordan multiplication tensors and the exceptional Cartan cubic. All three classical matrix families, including their traceless restrictions, have rank growth $\Theta(n^{\omega(\C)})$. The traceless rank is above local dimension for all complex sizes $n\ge3$, real-symmetric sizes $n=4$ and $n\ge10$, and all quaternionic sizes $n\ge3$. All three size-four trace cubics have exact asymptotic subrank, respectively $9$, $15$, and $27$, with rank above even the full dimensions. We also classify tightness in every classical traceless tensor power. Large tight torus restrictions give subrank within $O(n)$ of the local dimension in all three families. Rational entropy certificates give rank greater than $29.866$ for the $27$-dimensional Cartan cubic and greater than $28.229$ for the $26$-dimensional traceless Albert trace cubic. The Cartan cubic has tight support and exact asymptotic subrank 27; a tight traceless Albert restriction has exact subrank 25. We compute the independent-leg infinitesimal stabilizer in every Kronecker power, exclude tightness and full-subrank tight degenerations of those powers, and bound coordinate deletion in the finite Pauli grading. The ambient traceless subrank remains unknown. These bounds imply asymptotic Waring-rank and SLOCC-irreversibility statements in the stated ranges. Exact ranks and unlisted small cases are not determined. No Lean formalization is claimed.
 \end{abstract}
 
 \section{Introduction and Historical Context}
@@ -306,7 +306,109 @@ At \(n=11\) take \((w_1,w_2)=(1/4,1/12)\), with \(d\in[0,1/2]\). At \(n=12\) tak
  \phi_0(T_{\R,11}^{0})>67>66,\qquad
  \phi_0(T_{\R,12}^{0})>80.89>78.
 \]
-Both bounds follow by integer-power comparison at the endpoints. The exact script is \texttt{verify\_middle\_grades.py}. In particular, the real-symmetric super-flattening statement now holds for \(n=4\) and every \(n\ge11\), for both full and traceless tensors. The untreated real sizes \(3,5,\ldots,10\) are not covered by this certificate.
+Both bounds follow by integer-power comparison at the endpoints. The exact script is \texttt{verify\_middle\_grades.py}. In particular, the real-symmetric super-flattening statement now holds for \(n=4\) and every \(n\ge11\), for both full and traceless tensors. Size ten requires the further refinement below.
+
+\subsection{Mixed-block refinement and the real size-ten case}
+
+The trace constraint need not reduce the central block at $(a,b)=(4,2)$
+to two separately traceless factors. Write
+\[
+ A=X-\frac{s}{4}I_4,\qquad S=Y+sI_2,\qquad \tr X=\tr Y=0.
+\]
+These are independent coordinates on $2\tr A+\tr S=0$. Since
+$\tr Y^3=0$ for a traceless $2$-by-$2$ matrix, the grade-zero
+trace cubic is
+\[
+ 2\tr X^3+3s\tr Y^2-\frac32s\tr X^2+\frac{15}{8}s^3 .
+\]
+Scaling $X,s,Y$ by $t,t^3,1$ respectively and dividing by $t^3$
+gives a degeneration to the direct sum of $2\tr X^3$ and
+$3s\tr Y^2$. The latter has nondegenerate quadratic part on the
+two-dimensional space of traceless symmetric $Y$, and its
+polarization is $cw_2$ up to invertible scaling.
+
+For clarity, the Pfaffian estimate used in the other summand is
+a lower bound at the \emph{same} spectral point $\phi_0$. Split
+$\C^6$ into two $3$-dimensional spaces and grade each input of
+$\bigwedge^2\C^6$ by the number of indices in the first space. The
+$(1,1,1)$ block of the Pfaffian is $A_3\boxtimes A_3$, up to a
+nonzero scalar; each other block, a permutation of $(0,1,2)$,
+has two rank-three pair labels on different edges. With each
+marginal $(1/5,3/5,1/5)$ the $(1,1,1)$ frequency is $2/5$ on the
+whole fiber, and Lemma~\ref{lem:tight} gives
+$15\,3^{1/10}2^{1/15}$. Hence the grade-zero block for $b=2$ has
+value greater than $20.71$, by adding the $cw_2$ bound
+$3\,2^{1/12}$ from Theorem~\ref{thm:spin}. For $b=3,4$ the
+separate trace-zero restriction and the bounds already proved give
+respectively $\alpha>22.53,27.63$.
+
+Next we improve the two mixed block values at $a=4$.
+For $\mathcal B_3^+$ split the input as $1+2$, give the same-side
+blocks masses $2/125,34/125$, and split the rest equally between
+the two crossing blocks. Their values are bounded below by
+$1,2,2^{3/4},2^{3/4}$. The input marginals and the output marginal
+on the three unordered blocks determine their joint masses.
+Lemma~\ref{lem:tight} gives $\phi_0(\mathcal B_3^+)>169/50$.
+For $\mathcal B_4^+$ use the balanced $2+2$ split, with
+same-side masses $23/200$ each. The entropy of the output law
+$(23/200,77/100,23/200)$ is greater than $1$, the input entropy.
+Thus $\phi_0(\mathcal B_4^+)\ge 2^{477/200}$, again also for the
+relevant leg permutations.
+
+To sharpen the $(-2,0,2)$ block, split the four indices of $U_4$
+as $3+1$. Write $\epsilon_i\in\{0,1\}$ for the part label of an
+index. The grades for a monomial $A_{ki}S_{ij}T_{jk}$ are
+$(\epsilon_k-\epsilon_i,\epsilon_i+\epsilon_j,
+ -\epsilon_j-\epsilon_k)$, a tight support. In the order
+\[
+ (-1,1,0),\ (-1,2,-1),\ (0,0,0),\ (0,1,-1),\ (0,2,-2),\
+ (1,0,-1),\ (1,1,-2)
+\]
+valid block lower bounds are
+\[
+ (169/50,\,3^{3/4},\,6,\,9^{3/4},\,1,\,169/50,\,3^{3/4}).
+\]
+Indeed the pure same-side blocks are $U_3,U_1$; the middle one
+restricts to $\langle3,3,1\rangle$ by selecting the $3$-by-$3$
+part of $A$. Each of the other blocks is a symmetric-product
+tensor on its repeated part, tensored with a pairing along the
+opposite index. The $U_3$ subrank comes from
+Proposition~\ref{prop:symmetric-mixed}. For $U_4$ the first leg
+is unrestricted, as needed here: in the outer grade block an
+arbitrary $A$ is allowed and the trace compensator may be placed
+in $S$, which does not enter $\tr(AST)$ for that block.
+
+Use masses $(165,0,393,269,36,133,4)/1000$. The kernel of
+the marginal map on those seven coordinates is generated by
+$(-1,1,1,0,-1,-1,1)$, by direct row reduction. Its coefficient
+in any feasible change from our witness is nonnegative, since
+the second mass starts at zero. Along this direction the product
+of the displayed lower bounds is multiplied per unit by
+$6\,3^{3/2}/(169/50)^2>1$, so the witness is the worst point in
+its entire fiber. The entropy lift gives $\phi_0(U_4)>10.30$.
+
+Finally in the order of block types from the preceding
+subsection use $(\alpha,(16b)^{3/4},10.30,2^{477/200}b^{3/4})$
+and the rational $(w_1,w_2)$
+\[
+ (177/1000,133/1000),\quad (121/500,23/250),\quad
+ (269/1000,83/1000)
+\]
+for $b=2,3,4$, respectively. The full-fiber interval is still
+$[\max(0,6(w_1+w_2)-2),\min(3w_1,6w_2)]$. At both endpoints,
+strict rational power comparison gives
+\[
+ \phi_0(T_{\R,10}^0)>54.55>54,\qquad
+ \phi_0(T_{\R,11}^0)>67.88>66,\qquad
+ \phi_0(T_{\R,12}^0)>81.40>78 .
+\]
+The checker \texttt{verify\_size\_ten.py} keeps all powers exact.
+Size ten is a super-flattening result for the traceless tensor;
+its bound does not exceed the full local dimension $55$. The
+real-symmetric traceless range now includes $n=4$ and every
+$n\ge10$; the range for which rank is proved above the full local
+dimension remains $n=4$ and every $n\ge11$ (as well as the
+previous full result at $n=2$).
 
 \subsection{Exact subrank of large torus restrictions}
 Let \(d_0\) be the traceless local dimension. The following bounds use ordinary torus weights and tight support, independently of the Euclidean lower bound on rank:

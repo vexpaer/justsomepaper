@@ -1,14 +1,14 @@
-# O.W.L. reassessment · 2026-12-15
+# O.W.L. reassessment · 2026-12-16
 
-**Provisional E / 80**, [policy v1.3](../../RATING_POLICY.md). The E gates are met by the all-power classification and the exact subrank and super-flattening results for size four, and by the independently audited mixed-trace subrank and real size-eleven bound. The six scores are unchanged: the additional cases and reusable block improve the evidence within the same anchors. Classical cubic models and prior spectral bounds are credited separately. No O-gate claim, external acceptance, Lean verification, or globally exhaustive priority claim.
+**Provisional E / 80**, [policy v1.3](../../RATING_POLICY.md). The E gates are met by the all-power classification and the exact subrank and super-flattening results for size four, and by the independently audited mixed-trace subrank and rank separation, and real size-ten traceless bound. The six scores are unchanged: the additional cases and reusable block improve the evidence within the same anchors. Classical cubic models and prior spectral bounds are credited separately. No O-gate claim, external acceptance, Lean verification, or globally exhaustive priority claim.
 
 | Criterion | Score | Evidence |
 | --- | ---: | --- |
 | Difficulty | 22 | Three exact rank-four identifications, complete common-leg stabilizers outside rank four, and the grouped stabilizer and degeneration obstruction |
-| Originality | 19 | All-power classification for classical traceless cubes, explicit proofs of the rank-four correspondence and new Jordan rank separations using the prior determinant/Pfaffian/Cartan results, plus the exact mixed-trace block subrank and size-eleven separation |
-| Importance | 14 | Exact asymptotic subrank at the explicit tight formats, rank above the full dimensions, and precise limitations of tight extraction in the other cases; new full-format separation at real size eleven |
+| Originality | 19 | All-power classification for classical traceless cubes, explicit proofs of the rank-four correspondence and new Jordan rank separations using the prior determinant/Pfaffian/Cartan results, plus the mixed-trace block separation and exact proof for real traceless size ten |
+| Importance | 14 | Exact asymptotic subrank at the explicit tight formats, rank above the full dimensions, and precise limitations of tight extraction in the other cases; new real size-ten traceless separation and strengthened full-format bounds at sizes eleven and twelve |
 | Reach | 15 | Uniform Peirce and Kronecker-product stabilizer criteria, three classical families and Albert, and SLOCC and Waring consequences |
 | History and attention | 6 | Jordan classification, stabilizer and tight-tensor literature, without imputing the full history of a parent conjecture |
-| Method innovation | 4 | Trace-block normal form, Peirce exclusion of transpose-symmetric cubic symmetries, and decomposition of stabilizers across products; full-fiber use of the additional grade-two blocks |
+| Method innovation | 4 | Trace-block normal form, Peirce exclusion of transpose-symmetric cubic symmetries, and decomposition of stabilizers across products; full-fiber grade-two refinement and a trace-compensated direct-sum degeneration |
 
 The exact ranks and the remaining ambient subranks are not determined. Previous E / 76 remains in Git history.

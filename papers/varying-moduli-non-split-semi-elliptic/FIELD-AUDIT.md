@@ -274,3 +274,7 @@ Theorems 2.29–2.31 now include two and allow finite sets mixing two with odd p
 ### Complete primitive Serre tails under full local image
 
 At a prescribed prime with full local image, the parent-fiber augmentation in Theorem 2.32 has exact relative Serre rank, including at two. The imprimitive conductor-p term is smaller by the exact factor 1/√p in the normalized fixed-prime limit; all higher-conductor constant terms vanish. To add the cyclic sigma row the full-image hypothesis must persist over the fixed Baker coordinate field. This does not remove the original half-period counterexample or give the full row under only principal-congruence image.
+
+### Odd-prime determinant-square refinement
+
+Theorem 2.33 allows the index-two determinant-square subgroup in place of full image at odd primes. At the top level, the two nilpotent classes give distinct irreducible summands. For conductor p, at least one survives; the rational coefficient relation cannot occupy only the other one. The cyclotomic automorphisms used here act on finite coefficient projectors, not on zeta values, periods, or complex comparison coordinates. This preserves the exact relative multiplicative rank, and does not assert complex injectivity for the restricted-image module or remove the arithmetic counterexample.

@@ -99,3 +99,7 @@ Theorems 2.29–2.31 now cover fixed dyadic as well as odd-prime tails. The pari
 ### Complete primitive tails at fixed full-image primes (2026-12-16)
 
 The new argument proves relative rank for every deep layer at fixed primes with full local Galois image. It replaces large-prime dominance by a uniform large-conductor/large-lift split and an exact conductor-p sawtooth–cotangent identity. The [Weierstrass Fourier expansion](https://dlmf.nist.gov/23.8), finite Mackey theory, the Dirichlet L-value estimates, and the analytic subgroup theorem and Baker theory are existing tools. Full image over the larger Baker coordinate field is an extra condition for the joint result, not a consequence of the general principal-congruence theorem. No claim about the remaining field bound or globally exhaustive priority is made.
+
+### Determinant-square odd-prime refinement (2026-12-16)
+
+The additional step is an index-two image descent for this Serre rank calculation, using the finite Mackey decomposition and cyclotomic conjugacy of nilpotent-orbit projectors on rational coefficient vectors. The nilpotent orbit structure and coefficient-field disjointness are standard tools, not priority claims. Scope remains fixed-prime, deep relative multiplicative rank; the general Schanuel-type statement is not proved. No exhaustive priority claim is made.

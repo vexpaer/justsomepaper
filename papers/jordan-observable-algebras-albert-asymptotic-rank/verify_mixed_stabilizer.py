@@ -100,3 +100,70 @@ def whitening(n,eps):
 for n in range(2,7):
     whitening(n,1)
     if n>=3:whitening(n,-1)
+
+# Independent full-group checks: all 576 basis trilinears, the Hodge
+# product identity, and volume covariance on elementary invertible changes.
+from itertools import combinations, permutations
+
+def m4(fn):
+    return tuple(tuple(fn(i,j) for j in range(4)) for i in range(4))
+
+def e4(i,j):
+    return m4(lambda u,v:int(i==u and j==v))
+
+def mt(a):
+    return m4(lambda i,j:a[j][i])
+
+def mm(a,b):
+    return m4(lambda i,j:sum(a[i][k]*b[k][j] for k in range(4)))
+
+def tr4(a):
+    return sum(a[i][i] for i in range(4))
+
+def sl4(a):
+    return m4(lambda i,j:F(tr4(a),2)*int(i==j)-a[j][i])
+
+def sign(seq):
+    return (-1)**sum(x>y for k,x in enumerate(seq) for y in seq[k+1:])
+
+def hodge(a):
+    def entry(i,j):
+        if i==j:return 0
+        k,l=[u for u in range(4) if u not in (i,j)]
+        return sign((i,j,k,l))*a[k][l]
+    return m4(entry)
+
+def det4(a):
+    from math import prod
+    return sum(sign(pi)*prod(a[j][pi[j]] for j in range(4)) for pi in permutations(range(4)))
+
+b4=[m4(lambda u,v:int((u,v)==(i,j))-int((u,v)==(j,i)))
+    for i,j in combinations(range(4),2)]
+checks_hodge=0
+for S,T in product(b4,repeat=2):
+    ST=mm(S,T)
+    SU=mm(hodge(S),hodge(T))
+    assert SU==sl4(ST) and hodge(hodge(S))==S
+    for i,j in product(range(4),repeat=2):
+        A=e4(i,j)
+        assert sl4(sl4(A))==A
+        assert tr4(mm(A,ST))==tr4(mm(sl4(A),SU))
+        checks_hodge+=1
+
+# Avoid rational inverses: multiply the volume covariance by P^T and P.
+gens=[m4(lambda i,j:int(i==j)+2*int((i,j)==(u,v)))
+      for u,v in product(range(4),repeat=2) if u!=v]
+for u,v in combinations(range(4),2):
+    pi=list(range(4));pi[u],pi[v]=pi[v],pi[u]
+    gens.append(m4(lambda i,j:int(i==pi[j])))
+for u in range(4):
+    gens.append(m4(lambda i,j:int(i==j)*(3 if i==u else 1)))
+for P,S in product(gens,b4):
+    lhs=mm(mm(mt(P),hodge(mm(mm(P,S),mt(P)))),P)
+    rhs=m4(lambda i,j:det4(P)*hodge(S)[i][j])
+    assert lhs==rhs
+
+assert (10**2,10*9//2,10*9//2)==(2**2*5**2,3*15,3*15)
+assert 10**2-1 != (2**2-1)+(5**2-1)
+print('Full Hodge checks:',36,'products,',checks_hodge,'trilinears,',
+      len(gens)*len(b4),'volume covariances')

@@ -80,3 +80,7 @@ This comparison includes every cyclic quotient, not only the finite-slope ones. 
 ### Full cyclic tails at prescribed odd primes
 
 Fix any finite set of odd primes and any finitely generated group of comparison values. At every sufficiently deep level $a$, **all** cyclic quotients contribute exactly $3(p^2-1)p^{a-2}$ relative multiplicative-rank directions at prime $p$, with one omitted child per parent. The base includes the original and shallow sigma triples. This includes fixed small primes and bad-reduction odd primes; it does not establish the analogous Serre rank, polynomial independence, or the general Schanuel bound. Theorem 2.29 strengthens the selected-chain result of Theorem 2.28. Replay the finite character arithmetic with `python3 verify_full_fixed_prime_sigma.py`.
+
+### Joint Serre and σ tails at prescribed odd primes
+
+Theorem 2.30 adds an exact Serre contribution to all cyclic σ tails at any fixed odd prime, including small or bad-reduction primes, from sufficiently deep levels onward. At level $a$, the selected grid has $(p^2-1)p^{a+\lfloor a/2\rfloor-2}$ torsion parameters; multiply by the rank $d$ of the fixed elliptic logarithms and add the exact σ increment. This is relative multiplicative rank for the selected grid, not a complete primitive Serre row, and not a proof of the Schanuel conjecture. Replay: `python3 verify_fixed_joint_serre_sigma.py`.

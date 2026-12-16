@@ -258,3 +258,7 @@ The finitely many Baker coordinates are fixed before choosing depth, not before 
 ## Full cyclic tails at prescribed odd primes
 
 Theorem 2.29 removes the selected-chain restriction at all sufficiently deep levels of any prescribed odd prime. The fixed comparison group and shallow sigma triples are in the relative base. At depth $a$, the exact increment is $3(p^2-1)p^{a-2}$. A middle principal congruence group gives primitive Fourier coordinates; at odd depth a diagonal element separates the $p$ fibers sharing one character. A uniform torus pole estimate proves nonvanishing of all requisite coordinates before descent. The general field bound remains false as printed, the subgroup calculation is not a Lean proof, and the corresponding fixed-prime Serre comparison remains open.
+
+## Joint Serre and σ tails at prescribed odd primes
+
+Theorem 2.30 uses the last scalar subgroup to isolate Serre coefficients without assuming local minus identity belongs to the Galois image. Cyclotomic twisting propagates nonvanishing of the completed zeta Fourier coefficients from a large longitudinal frequency. The relative base may include all shallower Serre and σ values and any fixed finitely generated comparison group. The selected Serre grid contributes exactly $d(p^2-1)p^{a+\lfloor a/2\rfloor-2}$ per prime and depth, additionally to the full σ-tail rank. The result does not count the complete primitive Serre row at these primes, establish algebraic independence, or repair the failed general field bound.

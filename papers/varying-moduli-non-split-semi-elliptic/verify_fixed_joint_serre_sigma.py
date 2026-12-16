@@ -1,0 +1,115 @@
+#!/usr/bin/env python3
+"""Exact finite geometry checks for Theorem 2.30; not a transcendence proof."""
+from collections import Counter
+from math import gcd
+from random import Random
+
+rng = Random(20261216)
+def add(v,w):
+    return tuple(a+b for a,b in zip(v,w))
+def mul(c,v):
+    return tuple(c*a for a in v)
+def dot(v,w):
+    return sum(a*b for a,b in zip(v,w))
+def mat(A,v):
+    a,b,c,d=A
+    x,y=v
+    return (a*x+b*y,c*x+d*y)
+def reduce(v,q):
+    return tuple(x%q for x in v)
+def charts(p,q):
+    for t in range(q):
+        yield (1,t),(0,1)
+    for t in range(0,q,p):
+        yield (t,1),(-1,0)
+def norm(v,p,q):
+    x,y=v
+    if x%p:
+        return (1,y*pow(x,-1,q)%q),x%q
+    return (x*pow(y,-1,q)%q,1),y%q
+
+layers=[(3,a) for a in range(2,8)]+[(5,a) for a in range(2,6)]+[(7,a) for a in range(2,5)]+[(11,2),(11,3)]
+nchars=nshift=ndiag=nkill=ntwist=norbit=0
+for p,a in layers:
+    h=a//2
+    N,M,Q=p**h,p**(a-h),p**a
+    observed=Counter()
+    explicit=Counter()
+    for w,wperp in charts(p,M):
+        # Vary primitive representative by a unit, independently per fiber.
+        lc=1+(rng.randrange(M)//p)*p
+        uw=reduce(mul(lc,w),M)
+        old,sc=norm(uw,p,N)
+        assert sc%p
+        for x in range(N):
+            for y in range(N):
+                xi=(x,y)
+                j=dot(xi,uw)%N
+                if j%p==0:
+                    continue
+                w1,w2=uw
+                char=tuple(z%N for z in (x*w1,x*w2,y*w1,y*w2))
+                xc=reduce(mul(sc,xi),N)
+                tag=(old,xc)
+                if char in explicit:
+                    assert explicit[char]==tag
+                else:
+                    explicit[char]=tag
+                observed[char]+=1
+                nchars+=1
+                # Last scalar shifts by p^(h-1)w in the s-coordinate.
+                assert (N//p)*j%N
+                nkill+=1
+        for _ in range(4):
+            s=(rng.randrange(N),rng.randrange(N))
+            A=tuple(rng.randrange(N) for _ in range(4))
+            z=add(uw,mul(M,s))
+            actual=add(z,mul(M,mat(A,z)))
+            predicted=add(uw,mul(M,add(s,mat(A,uw))))
+            assert reduce(actual,Q)==reduce(predicted,Q)
+            nshift+=1
+        if N*N<=2000:
+            sizes=Counter(min(reduce(add((x,y),mul(k*N//p,uw)),N) for k in range(p))
+                          for x in range(N) for y in range(N))
+            assert set(sizes.values())=={p}
+            assert len(sizes)*(p-1)==N*N*(p-1)//p
+            norbit+=len(sizes)
+    mult=p if a%2 else 1
+    assert set(observed.values())=={mult}
+    assert sum(observed.values())==(p*p-1)*p**(a+h-2)
+    if a%2:
+        for w,wperp in charts(p,N):
+            wv,wpv=w,wperp
+            def D(v):
+                # The rank-one nilpotent sends w' to w and w to zero.
+                det=w[0]*v[1]-w[1]*v[0]
+                return reduce(add(v,mul(N*det,w)),Q)
+            for nu in range(1,p):
+                phases=set()
+                for c in range(p):
+                    lc=1+(rng.randrange(M)//p)*p
+                    uc=mul(lc,add(w,mul(N*c,wperp)))
+                    s=(rng.randrange(N),rng.randrange(N))
+                    z=add(uc,mul(M,s))
+                    assert D(z)==reduce(add(z,mul(N*N*lc*c,w)),Q)
+                    # Character agrees after l_c rescales covector.
+                    inverse=pow(lc,-1,N)
+                    phase=(nu*inverse*(N//p)*lc*c)%N
+                    phases.add(phase)
+                    ndiag+=1
+                assert phases=={k*(N//p) for k in range(p)}
+    for b in range(1,h):
+        pb=p**b
+        for j in range(1,N):
+            if j%p==0:
+                continue
+            candidate=next(k for k in range((N+3)//4,3*N//4+1) if k%pb==j%pb)
+            unit=candidate*pow(j,-1,N)%N
+            assert unit%pb==1
+            for _ in range(5):
+                j2,x,y=(rng.randrange(N) for _ in range(3))
+                # det diag(1,u) acts on roots by u; reindex y -> uy.
+                assert (unit*(j*x+j2*y))%N==((unit*j)*x+j2*(unit*y))%N
+                ntwist+=1
+print(f"{nchars:,} rank-one characters; {nshift:,} lift actions; {ndiag:,} odd-depth separations;")
+print(f"{nkill:,} nontrivial scalar restrictions; {ntwist:,} cyclotomic twists; {norbit:,} scalar orbits.")

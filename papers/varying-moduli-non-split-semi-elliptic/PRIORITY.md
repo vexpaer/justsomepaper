@@ -83,3 +83,7 @@ The new scope is relative multiplicative rank for selected child fibers at fixed
 ### Full fixed-prime cyclic tails (2026-12-16)
 
 Theorem 2.29 strengthens the preceding selected-chain theorem to every cyclic kernel at sufficiently deep levels of any prescribed odd prime. It does not assume full mod-$p$ Galois image: the new step uses primitive characters of a middle congruence group, the extra diagonal separation at odd depth, and leading pole dominance over all other members of a lifted fiber. The argument uses the same classical Serre, Baker and Schneider inputs and the previously derived cyclic traces. The verifier checks finite identities only. No global priority, polynomial independence, or proof of the original conjecture is asserted.
+
+### Joint Serre and σ tails at prescribed odd primes (2026-12-16)
+
+Theorem 2.30 adds a middle-fiber Serre grid to the full σ tail of Theorem 2.29. Its new steps are the Weil-pairing cyclotomic twist of a completed-zeta Fourier row, separation by last scalar characters, and odd-depth separation of the remaining fibers. It uses the classical Weil pairing, Serre's open image, Baker and Schneider, and the earlier torsion and cyclic identities. No global priority, full small-prime primitive Serre rank, polynomial independence, or proof of the parent conjecture is asserted. The finite verifier checks the group actions and counts only.

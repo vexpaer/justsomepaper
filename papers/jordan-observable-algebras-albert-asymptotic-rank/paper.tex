@@ -35,6 +35,7 @@
 
 \title{Asymptotic Rank and Asymptotic SLOCC Irreversibility of Simple Euclidean Jordan Observable Algebras, the Exceptional Albert Algebra, and Bosonic Symmetric Quantum States}
 \author{Ximing Wang}
+\hypersetup{pdfauthor={Ximing Wang}}
 \date{December 16, 2026}
 
 \renewcommand{\labelitemi}{\ensuremath{\bullet}}
@@ -42,7 +43,7 @@
 \maketitle
 
 \begin{abstract}
-We give asymptotic-rank lower bounds for simple Euclidean Jordan multiplication tensors and the exceptional Cartan cubic. All three classical matrix families, including their traceless restrictions, have rank growth $\Theta(n^{\omega(\C)})$. The traceless rank is above local dimension for all complex sizes $n\ge3$, real-symmetric sizes $n=4$ and $n\ge10$, and all quaternionic sizes $n\ge3$. All three size-four trace cubics have exact asymptotic subrank, respectively $9$, $15$, and $27$, with rank above even the full dimensions. We also classify tightness in every classical traceless tensor power. Large tight torus restrictions give subrank within $O(n)$ of the local dimension in all three families. Rational entropy certificates give rank greater than $29.866$ for the $27$-dimensional Cartan cubic and greater than $28.229$ for the $26$-dimensional traceless Albert trace cubic. The Cartan cubic has tight support and exact asymptotic subrank 27; a tight traceless Albert restriction has exact subrank 25. We compute the independent-leg infinitesimal stabilizer in every Kronecker power, exclude tightness and full-subrank tight degenerations of those powers, and bound coordinate deletion in the finite Pauli grading. The ambient traceless subrank remains unknown. For the symmetric and exterior mixed-trace products we also classify the disconnected stabilizer and recover the factor multiset from the orbit. This yields equal-format, equal-subrank tensors that remain incomparable under degeneration at every common positive power. These bounds imply asymptotic Waring-rank and SLOCC-irreversibility statements in the stated ranges. Exact ranks and unlisted small cases are not determined. No Lean formalization is claimed.
+We give asymptotic-rank lower bounds for simple Euclidean Jordan multiplication tensors and the exceptional Cartan cubic. All three classical matrix families, including their traceless restrictions, have rank growth $\Theta(n^{\omega(\C)})$. The traceless rank is above local dimension for all complex sizes $n\ge3$, real-symmetric sizes $n=4$ and $n\ge10$, and all quaternionic sizes $n\ge3$. All three size-four trace cubics have exact asymptotic subrank, respectively $9$, $15$, and $27$, with rank above even the full dimensions. We also classify tightness in every classical traceless tensor power. Large tight torus restrictions give subrank within $O(n)$ of the local dimension in all three families. Rational entropy certificates give rank greater than $29.866$ for the $27$-dimensional Cartan cubic and greater than $28.229$ for the $26$-dimensional traceless Albert trace cubic. The Cartan cubic has tight support and exact asymptotic subrank 27; a tight traceless Albert restriction has exact subrank 25. We compute the independent-leg infinitesimal stabilizer in every Kronecker power, exclude tightness and full-subrank tight degenerations of those powers, and bound coordinate deletion in the finite Pauli grading. The ambient traceless subrank remains unknown. We classify all stabilizer components and the expanded factor multiset for hybrid products of traceless Jordan cubics and mixed traces. At local dimension $729^k$ we construct $k+1$ tensors with full asymptotic subrank and rank strictly above it, with no same-format degeneration between distinct members even after common powers and a class of catalysts. These bounds imply asymptotic Waring-rank and SLOCC-irreversibility statements in the stated ranges. Exact ranks and unlisted small cases are not determined. No Lean formalization is claimed.
 \end{abstract}
 
 \section{Introduction and Historical Context}
@@ -1222,6 +1223,183 @@ This gives an involution lifting the form-leg swap. In particular
 allowing these leg permutations does not weaken the multiset
 rigidity statement.
 
+\subsection{Hybrid Jordan products and same-subrank antichains}
+
+Write $D$ for the three-dimensional alternating volume tensor,
+$P$ for the polarized Pfaffian on $\bigwedge^2\C^6$, and $E$ for the
+Cartan tensor. A product below may use the classical traceless
+cubics for $n\ge3$, the traceless Albert cubic, and the mixed-trace
+factors $U_a$ for $a\ge2$ and $V_a$ for $a\ge4$. Replace the three
+rank-four cubics by $D\boxtimes D$, $P$, and $E$, respectively.
+Allow $D$, $P$, and $E$ as factors in their own right. Call the
+resulting list of factors the expanded multiset (the two volume
+factors are not kept in a distinguished pair).
+
+\begin{theorem}[Hybrid-product orbit and component classification]\label{thm:hybrid}
+Two such products in the same ordered format are equivalent, or
+one degenerates to the other, if and only if their expanded
+multisets agree. This conclusion persists at any common positive
+power and after tensoring both products by the same nonzero
+catalyst from this class.
+
+The identity component of the independent-leg stabilizer is
+generated by the two scalar directions and the connected simple
+group images of the factors. For $D,P,E$ these groups are
+$\operatorname{SL}_3,\operatorname{SL}_6,E_6$ in their
+indicated representations. Use the connected groups from
+Theorems~\ref{thm:albert-nontight}, \ref{thm:jordan-stabilizers}
+and~\ref{thm:mixed-stab} for the other factors. The component
+group consists of identical-factor permutations and independent
+involutions, one for each complex traceless classical factor
+($n\ne4$), each even real-symmetric traceless classical factor
+($n\ne4$), and each $V_4$ factor. The involutions commute across
+factors, and identical-factor permutations permute them. These
+generators split the component quotient.
+\end{theorem}
+\begin{proof}
+With matrix units indexed by pairs, the coefficient of the
+polarized $3\times3$ determinant on three units is $1/6$ times
+the product of the row and column Levi-Civita symbols. The
+symbol also forces the coefficient to be zero whenever a row
+or column repeats. This identifies the tensor with
+$D\boxtimes D$ up to a nonzero scalar. In particular one may
+exchange volume factors belonging to different former pairs.
+
+The one-leg spaces of $D,P,E$ are irreducible for their indicated
+groups. The centroid argument in
+Theorem~\ref{thm:albert-nontight} applies to both symmetric and
+alternating tensors: when two arguments are exchanged in both
+terms of an equality, the common sign cancels. Hence each
+pair of single-leg action spaces intersects in the scalar tensor
+line. The same argument shows that the three endomorphisms of
+an infinitesimal stabilizer differ only by scalars, so it remains
+to identify the common-leg stabilizer. For $D$ its Lie algebra
+is $\mathfrak{sl}_3$. For $P$ the projective singular set
+is the rank-two locus $\operatorname{Gr}(2,6)$: the partial
+derivatives are the complementary four-coordinate Pfaffians.
+By Chow's theorem~\cite{Chow1949}, and since $2\cdot2\ne6$,
+its projective linear stabilizer comes from $\operatorname{PGL}_6$.
+A projectivity which fixes every point of this irreducible
+spanning variety is the identity (its fixed set is a finite
+union of projective eigenspaces). Thus an affine Pfaffian
+preserver is induced by a change of $\C^6$ coordinates after
+absorbing a scalar into that change. The Pfaffian transforms
+by its determinant, so its exact stabilizer is the exterior-square
+image of $\operatorname{SL}_6$. The Cartan norm isometry group
+is the classical $E_6$ on the $27$-dimensional minuscule
+module~\cite[Theorem~7.3.2]{SpringerVeldkamp}. This proves the
+missing single-factor Lie algebra claims. The previous results
+for all remaining factors and Lemma~\ref{lem:stab-product}
+now yield the direct-sum Lie algebra modulo the two scalar
+directions for every hybrid product.
+
+An independent-leg equivalence identifies these derived Lie
+algebras and intertwines each leg representation. Restriction
+to an individual simple ideal gives copies of just its
+one-factor representation, with multiplicity contributed by
+the other factors. For a mixed trace factor the first-leg
+representation contains a trivial summand and a nontrivial
+adjoint summand; the other factors have nontrivial irreducible
+first-leg representation and no trivial summand. This separates
+the mixed and non-mixed types. On the mixed side the ideal and
+the dimension of the form-leg irreducible constituent distinguish
+the symmetric from the exterior type at fixed size. On the
+non-mixed side the ideal type and the one-factor dimension
+distinguish the listed factors. To check low-rank coincidences:
+$\mathfrak{so}_3\simeq\mathfrak{sl}_2$ occurs only on the
+real size-three side in this portion of the list;
+$\mathfrak{so}_5\simeq\mathfrak{sp}_4$ has no competing
+quaternionic size two; and the $\mathfrak{so}_6\simeq
+\mathfrak{sl}_4$ module has dimension $20$, with the complex
+size-four tensor already replaced by $P$. The $A_2$ defining
+volume module has dimension $3$, not the adjoint dimension
+$8$. The $A_5$ Pfaffian module has dimension $15$, not the
+adjoint dimension $35$. The exceptional Cartan and traceless
+Albert ideals are of distinct Lie types. Thus the permutation
+of ideals preserves the expanded labels.
+
+For stabilizers, it remains to determine which diagram
+automorphisms of the identified ideals are possible. The
+classical complex traceless module is adjoint, and transpose
+preserves its cubic and implements its nontrivial diagram
+action. In real even size the orthogonal reflection acts on
+the traceless symmetric-square module and implements the
+diagram involution. At $D_4$ the highest weight is twice the
+vector-node weight, so only the transposition fixing that
+node is possible, not triality. At $D_3=A_3$ the same reflection
+gives the diagram involution. Real odd size, the symplectic
+types, and $F_4$ have no nontrivial diagram action. The
+defining $A_2$ module of $D$, the exterior-square $A_5$
+module of $P$, and the minuscule $E_6$ module of $E$
+are exchanged with inequivalent duals by their respective
+nontrivial diagram involution, so these have no such action.
+For mixed factors the only allowed nontrivial action is the
+$V_4$ Hodge involution in Theorem~\ref{thm:mixed-full-stab}.
+All the allowed actions have the stated involutive
+representatives. After composing with these representatives,
+factor permutations and connected inner actions, a stabilizer
+centralizes all simple ideals. Schur's lemma on the second
+and third legs, followed by conciseness on the first, leaves
+exactly a scalar triple. This also proves that the only
+relations in the component group are the displayed
+permutation and involution relations.
+
+Each irreducible diagonal factor has uniform marginals in
+unitary bases for its compact group; $D$ does as well.
+The mixed trace factors have the explicit whitening in
+Theorem~\ref{thm:mixed-stab}. Hence all products are
+projectively polystable. By the same special-linear invariant
+argument as in Theorem~\ref{thm:mixed-stab}, a same-format
+degeneration to another such product is between equivalent
+orbits. Permuting identical factors yields an equivalence,
+and equality, cancellation and repetition of expanded
+multisets give the catalyst and power claims.
+\end{proof}
+
+\begin{corollary}[Growing antichains with maximal subrank and rank separation]\label{cor:jordan-antichain}
+Let $F$ denote the $9$-dimensional determinant tensor, so
+$F\simeq D^{\boxtimes2}$. For $k\ge1$ define
+\[
+  X_{k,j}=E^{\boxtimes 2j}\boxtimes F^{\boxtimes 3(k-j)},
+  \qquad 0\le j\le k.
+\]
+The $k+1$ tensors have the same square format of local dimension
+$729^k$, exact asymptotic subrank $729^k$, and
+\[
+   \Rtilde_\C(X_{k,j})>729^k(11/10)^{6k/5}.
+\]
+Different members admit no degeneration in either direction
+even after any common positive power and any catalyst in
+Theorem~\ref{thm:hybrid}. For this particular antichain the
+catalyst may more generally be any concise, projectively
+polystable tensor whose pairwise single-leg action-space
+intersections are scalar tensor lines.
+\end{corollary}
+\begin{proof}
+The two base cubics are tight with full asymptotic subrank by
+Theorem~\ref{thm:jordan-four}. Multiplication of subrank lower
+bounds and the common flattening upper bound give the claimed
+subrank. In Strassen's asymptotic spectrum every spectral point
+evaluates each base factor at least at its asymptotic subrank,
+and some spectral point gives the asymptotic rank (or use
+a strict-near-maximizer). The two rank-to-subrank ratios are
+strictly greater than $11/10$: for $F$ use $(11/10)^6<2$,
+and for $E$ use $29.86649>27(11/10)$. Choose the spectral
+point for whichever type occurs more often. Its value on the
+product exceeds $729^k(11/10)^{\max(2j,3(k-j))}$, and the
+exponent is at least $6k/5$. The signatures have exactly
+$2j$ Cartan factors and $6(k-j)$ alternating volume factors.
+For the more general catalyst, apply
+Lemma~\ref{lem:stab-product} to include its Lie algebra and
+pass to the semisimple quotient by the solvable radical.
+The same catalyst contributes the same finite multiset of
+simple ideals on both sides, so the different $E_6$ counts
+still rule out equivalence. Polystability again rules out
+same-format degeneration. The statement concerns these
+finite common-power and catalyst conversions, not approximation
+or conversion into a smaller format.
+\end{proof}
+
 \section{Bosonic Quantum States, Asymptotic Waring Rank, and SLOCC Irreversibility}
 
 \begin{corollary}[Asymptotic Waring rank and bosonic SLOCC irreversibility]\label{cor:quantum}
@@ -1241,11 +1419,13 @@ For $|\Psi_{M_n(\C)^+}\rangle$, $|\Psi_{\Sym_n(\C)}\rangle$, and $|\Psi_{\Herm_n
 The script \texttt{verify\_rank\_four.py} checks the three size-four polynomial identities on coefficient-determining integer grids. The script \texttt{verify\_triality.py} checks the exceptional marginals and full classical dimensions.
 The independent-leg, common-leg, and centroid rank calculations in Theorem~\ref{thm:albert-nontight}, and all Pauli support coefficients, have separate exact checks in \texttt{verify\_stabilizer.py}.
 The script \texttt{verify\_five\_grade.py} checks the five-grade results and torus supports, including integer-root comparisons and matrix identities.
+The script \texttt{verify\_hybrid\_stabilizers.py} checks the volume factorization on all matrix-unit triples, modular Lie and centroid nullities for the volume and Pfaffian primitives, and integer antichain comparisons.
 
 The script \texttt{verify\_strengthened.py} bounds logarithms by rational intervals and checks the four nested witnesses and dimensional comparisons exactly. The original octonion and Clifford numerical diagnostics are retained in \texttt{verify\_round17.py}; their previous numerical bounds are superseded. No Lean formalization is claimed.
 
 \begin{thebibliography}{99}
 \bibitem{MilneLAG} J. S. Milne, \emph{Lie algebras, algebraic groups, and Lie groups}, course notes, Chapter I, Sections 8--9, \url{https://jmilne.org/math/CourseNotes/LAG.pdf}.
+\bibitem{SpringerVeldkamp} T.~A.~Springer and F.~D.~Veldkamp, \emph{Octonions, Jordan Algebras and Exceptional Groups}, Springer, 2000, Theorem~7.3.2, \url{https://doi.org/10.1007/978-3-662-12622-6}.
 \bibitem{Chow1949} W.-L. Chow, \emph{On the geometry of algebraic homogeneous spaces}, Ann. of Math. \textbf{50} (1949), 32--67.
 \bibitem{BradlowSchaposnik16} S.~B. Bradlow and L.~P. Schaposnik, \emph{Higgs bundles and exceptional isogenies}, Res. Math. Sci. \textbf{3} (2016), 14, \url{https://doi.org/10.1186/s40687-016-0062-0}.
 \bibitem{FerraraGimonKallosh06} S.~Ferrara, E.~G. Gimon, and R.~Kallosh, \emph{Magic supergravities, \(N=8\), and black hole composites}, Phys. Rev. D \textbf{74} (2006), 125018, \url{https://arxiv.org/abs/hep-th/0606211}.

@@ -8736,13 +8736,14 @@
         "history_attention": 6,
         "method_innovation": 4
       },
-      "basis": "Exact rank-four subranks and all-power classical tightness classification; uniform symmetric and skew mixed-trace rank-subrank separation with exact matrix-multiplication growth exponent. Full mixed-trace stabilizer components, Hodge involution in skew size four, and factor-multiset rigidity give two (100,45,45) tensors of exact asymptotic subrank 45 with no degeneration in either direction at any common power. Existing finite lower bounds retained. Six scores reassessed and unchanged; no Lean, exact general rank, or exhaustive priority claim.",
+      "basis": "Exact rank-four subranks and all-power classical tightness; uniform mixed-trace rank-subrank separation. The hybrid independent-leg stabilizer and expanded-multiset orbit test include the rank-four replacements and traceless classical/Albert factors, yielding growing same-format maximal-subrank antichains with quantitative rank separation, no equal-power degeneration, and restricted catalyst cancellation. Six dimensions reassessed and unchanged; no Lean, exact general rank, or exhaustive priority claim.",
       "assessment_date": "2026-12-16",
       "evidence": [
         "papers/jordan-observable-algebras-albert-asymptotic-rank/paper.tex",
         "papers/jordan-observable-algebras-albert-asymptotic-rank/PRIORITY.md",
         "papers/jordan-observable-algebras-albert-asymptotic-rank/RATING.md",
-        "papers/jordan-observable-algebras-albert-asymptotic-rank/verify_mixed_stabilizer.py"
+        "papers/jordan-observable-algebras-albert-asymptotic-rank/verify_mixed_stabilizer.py",
+        "papers/jordan-observable-algebras-albert-asymptotic-rank/verify_hybrid_stabilizers.py"
       ]
     },
     "papers/exceptional-lie-algebras-asymptotic-rank": {

@@ -27,6 +27,3 @@ Independent Python exact rational and numerical verification (`verify_PN6_three_
 - In the Douglas lift take K=B^+ X; KK^T is the row-space projection of B (and K^T K <= I). Rescale v_m by a common sufficiently small positive t, and u_m by 1/t, **leaving k_m unchanged**, so B_j k_m=u_mj v_m and both POVM block sums are bounded by identity. The +/- outcomes then have the claimed covariance. The original manuscript's instruction to rescale k_m as well is unnecessary and would generally break this identity.
 - Python's final test checks the covariance arithmetic. Lean now additionally constructs a paired finite POVM for the matrix-block model; the remaining identification with a smooth tensor-power statistical model is not formalized. The manuscript supplies the mathematical argument using the separability characterization.
 
-
-## Work in progress: statistical bridge
-The development branch adds a common three-parameter family, its exact one-copy Fisher matrix, product-rule derivatives of the two- and three-copy tensor states, density-state properties, and explicit two-copy support/complement coordinates. These new statements are pending CI and are not evidence of a completed end-to-end proof. The three-copy coordinate/Born measurement bridge and unified theorem still need verification.

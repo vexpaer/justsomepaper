@@ -712,24 +712,27 @@ theorem threeCopy_physical_equality (C : Matrix (Fin 12) (Fin 12) ℝ)
 /-! ## Exact rank and copy-dependent SLD information -/
 
 theorem base_rank_four : (supportState 4 : BaseMatrix).rank = 4 := by
-  rw [supportState_eq_diagonal, Matrix.rank_diagonal]
-  let e : {i : BaseIndex // (match i with
-    | Sum.inl _ => (((4 : ℝ)⁻¹ : ℝ) : ℂ)
-    | Sum.inr _ => 0) ≠ 0} ≃ Fin 4 :=
-    { toFun := fun x => match x with
-        | ⟨Sum.inl a, _⟩ => a
-        | ⟨Sum.inr _, h⟩ => False.elim (h rfl)
-      invFun := fun a => ⟨Sum.inl a, by norm_num⟩
-      left_inv := by
-        rintro ⟨a, ha⟩
-        rcases a with a | a
-        · rfl
-        · exact False.elim (ha rfl)
-      right_inv := fun _ => rfl }
-  rw [← Nat.card_eq_fintype_card]
-  calc
-    Nat.card _ = Nat.card (Fin 4) := Nat.card_congr e
-    _ = 4 := by simp
+  rw [supportState_eq_diagonal, Matrix.rank_diagonal, ← Nat.card_eq_fintype_card]
+  have h : Nat.card (Fin 4) = 4 := by simp
+  refine Eq.trans ?_ h
+  apply Nat.card_congr
+  refine {
+    toFun := ?_
+    invFun := ?_
+    left_inv := ?_
+    right_inv := ?_ }
+  · rintro ⟨a,ha⟩
+    rcases a with a | a
+    · exact a
+    · exact False.elim (ha rfl)
+  · intro a
+    exact ⟨Sum.inl a, by norm_num⟩
+  · rintro ⟨a,ha⟩
+    rcases a with a | a
+    · rfl
+    · exact False.elim (ha rfl)
+  · intro a
+    rfl
 
 theorem family_rank_four (C : Matrix (Fin 12) (Fin 12) ℝ)
     (θ : Fin 3 → ℝ) : (family C θ).rank = 4 := by

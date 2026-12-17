@@ -4,6 +4,8 @@ import PN6_Physical
 open Matrix NormedSpace
 open scoped BigOperators Matrix Matrix.Norms.Operator
 
+set_option maxRecDepth 10000
+
 namespace PN6ThreeCopySLD
 namespace StatisticalBridge
 
@@ -127,12 +129,14 @@ theorem generator_skew (C : Matrix (Fin 12) (Fin 12) ℝ)
     (θ : Fin 3 → ℝ) : (generator C θ)ᴴ = -generator C θ := by
   ext a b
   simp [generator, Matrix.conjTranspose_apply, Matrix.sum_apply,
-    Matrix.smul_apply, Matrix.neg_apply, ← Finset.sum_neg_distrib,
-    blockGenerator]
+    Matrix.smul_apply, Matrix.neg_apply, ← Finset.sum_neg_distrib]
   apply Finset.sum_congr rfl
   intro k _
-  rcases a with a | a <;> rcases b with b | b <;>
-    norm_num [Complex.star_def] <;> ring
+  have h := congrArg (fun M : BaseMatrix => M a b)
+    (blockGenerator_skewHermitian (oneCopyBlock C) k)
+  simp only [Matrix.conjTranspose_apply, Matrix.neg_apply] at h
+  rw [h]
+  ring
 
 theorem family_rank_constant (C : Matrix (Fin 12) (Fin 12) ℝ)
     (θ : Fin 3 → ℝ) :
@@ -337,8 +341,26 @@ abbrev TripleBase := BaseIndex × BaseIndex × BaseIndex
 abbrev ThreeIndex := Fin 64 ⊕ Fin 4032
 abbrev ExpandedThreeIndex := Fin 64 ⊕ ComplementIndex
 
-def supportPair : Fin 16 ≃ (Fin 4 × Fin 4) :=
-  (finProdFinEquiv (m := 4) (n := 4)).symm
+def supportPair : Fin 16 ≃ (Fin 4 × Fin 4) where
+  toFun a := (⟨a.val / 4, by omega⟩, ⟨a.val % 4, by omega⟩)
+  invFun a := ⟨4 * a.1.val + a.2.val, by
+    have h₁ := a.1.isLt
+    have h₂ := a.2.isLt
+    omega⟩
+  left_inv := by
+    intro a
+    apply Fin.ext
+    change 4 * (a.val / 4) + a.val % 4 = a.val
+    omega
+  right_inv := by
+    rintro ⟨a,b⟩
+    have ha := a.isLt
+    have hb := b.isLt
+    apply Prod.ext <;> apply Fin.ext
+    · change (4 * a.val + b.val) / 4 = a.val
+      omega
+    · change (4 * a.val + b.val) % 4 = b.val
+      omega
 
 def supportTriple : Fin 64 ≃ (Fin 4 × Fin 4 × Fin 4) where
   toFun a := (⟨a.val / 16, by omega⟩,
@@ -412,9 +434,9 @@ def expandedThreeEquiv : ExpandedThreeIndex ≃ TripleBase where
     | (Sum.inr q, Sum.inl d, Sum.inr r) =>
         Sum.inr (Sum.inr (multiDecode.symm (Sum.inr (Sum.inl (q,d,r)))))
     | (Sum.inl d, Sum.inr q, Sum.inr r) =>
-        Sum.inr (Sum.inr (multiDecode.symm (Sum.inr (Sum.inr (Sum.inl (d,q,r)))))))
+        Sum.inr (Sum.inr (multiDecode.symm (Sum.inr (Sum.inr (Sum.inl (d,q,r))))))
     | (Sum.inr q, Sum.inr r, Sum.inr s) =>
-        Sum.inr (Sum.inr (multiDecode.symm (Sum.inr (Sum.inr (Sum.inr (q,r,s)))))))
+        Sum.inr (Sum.inr (multiDecode.symm (Sum.inr (Sum.inr (Sum.inr (q,r,s))))))
   left_inv := by
     rintro (a | (⟨k,q,d⟩ | l))
     · simp [tripleSupportEmbed]
@@ -462,10 +484,14 @@ theorem expandedThree_zero (a b : ExpandedThreeIndex) :
   rcases a with a | (⟨k,q,d⟩ | l) <;>
     rcases b with b | (⟨j,r,e⟩ | m)
   all_goals
-    try (obtain ⟨x,rfl⟩ := multiDecode.symm.surjective l;
-      rcases x with ⟨l₁,l₂,l₃⟩ | (⟨l₁,l₂,l₃⟩ | (⟨l₁,l₂,l₃⟩ | ⟨l₁,l₂,l₃⟩)))
-    try (obtain ⟨x,rfl⟩ := multiDecode.symm.surjective m;
-      rcases x with ⟨m₁,m₂,m₃⟩ | (⟨m₁,m₂,m₃⟩ | (⟨m₁,m₂,m₃⟩ | ⟨m₁,m₂,m₃⟩)))
+    try
+      obtain ⟨x,hx⟩ := multiDecode.symm.surjective l
+      subst l
+      rcases x with ⟨l₁,l₂,l₃⟩ | (⟨l₁,l₂,l₃⟩ | (⟨l₁,l₂,l₃⟩ | ⟨l₁,l₂,l₃⟩))
+    try
+      obtain ⟨x,hx⟩ := multiDecode.symm.surjective m
+      subst m
+      rcases x with ⟨m₁,m₂,m₃⟩ | (⟨m₁,m₂,m₃⟩ | (⟨m₁,m₂,m₃⟩ | ⟨m₁,m₂,m₃⟩))
     try fin_cases k
     try fin_cases j
     simp [tensorThree, expandedThreeEquiv, tripleSupportEmbed, tripleSingleEmbed,
@@ -480,15 +506,18 @@ theorem expandedThree_tangent (C : Matrix (Fin 12) (Fin 12) ℝ)
   rcases a with a | (⟨k,q,d⟩ | l) <;>
     rcases b with b | (⟨j,r,e⟩ | m)
   all_goals
-    try (obtain ⟨x,rfl⟩ := multiDecode.symm.surjective l;
-      rcases x with ⟨l₁,l₂,l₃⟩ | (⟨l₁,l₂,l₃⟩ | (⟨l₁,l₂,l₃⟩ | ⟨l₁,l₂,l₃⟩)))
-    try (obtain ⟨x,rfl⟩ := multiDecode.symm.surjective m;
-      rcases x with ⟨m₁,m₂,m₃⟩ | (⟨m₁,m₂,m₃⟩ | (⟨m₁,m₂,m₃⟩ | ⟨m₁,m₂,m₃⟩)))
+    try
+      obtain ⟨x,hx⟩ := multiDecode.symm.surjective l
+      subst l
+      rcases x with ⟨l₁,l₂,l₃⟩ | (⟨l₁,l₂,l₃⟩ | (⟨l₁,l₂,l₃⟩ | ⟨l₁,l₂,l₃⟩))
+    try
+      obtain ⟨x,hx⟩ := multiDecode.symm.surjective m
+      subst m
+      rcases x with ⟨m₁,m₂,m₃⟩ | (⟨m₁,m₂,m₃⟩ | (⟨m₁,m₂,m₃⟩ | ⟨m₁,m₂,m₃⟩))
     try fin_cases k
     try fin_cases j
     simp [tripleTangent, expandedThreeEquiv, tripleSupportEmbed, tripleSingleEmbed,
-      tripleMultiEmbed, supportState, supportTriple, supportPair, Fin.divNat,
-      Fin.modNat, expandedBlock, physicalBlockEntry, excitationEntry, copyIndex,
+      tripleMultiEmbed, supportState, supportTriple, supportPair, expandedBlock, physicalBlockEntry, excitationEntry, copyIndex,
       copyDigit, copyRest, oneCopyBlock, baseRow, Fin.ext_iff,
       sldTangent_inl_inl, sldTangent_inl_inr, sldTangent_inr_inl, sldTangent_inr_inr]
     <;> split_ifs <;> norm_num <;> try omega <;> ring
@@ -593,6 +622,7 @@ theorem paired_complex_complete {M : ℕ}
   simp [pairedComplex, residualComplex, complexify, Matrix.sum_apply,
     Matrix.add_apply, Matrix.one_apply, ← Complex.ofReal_add, ← Complex.ofReal_sum,
     hh]
+  split_ifs <;> norm_num
 
 theorem paired_born_probability {M : ℕ} (C : Matrix (Fin 12) (Fin 12) ℝ)
     (v : Fin M → Fin 64 → ℝ) (k : Fin M → Fin 4032 → ℝ)

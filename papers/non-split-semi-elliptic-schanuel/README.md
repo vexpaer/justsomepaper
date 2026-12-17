@@ -5,6 +5,7 @@
 The [manuscript](paper.tex) retains the original argument and the local connection calculations for inspection, with the failed claim and dependent corollaries marked as archived. It does not prove Bertolin's conjectures. The necessary split-coordinate adjustment is explicit, but a revised general field bound is not proved. The counterexample does not refute the OpenAI period-orbit theorem.
 
 - [Counterexample and necessary correction](FIELD-AUDIT.md)
+- [Exact calibration for all integer-matrix split characters](SPLIT-CHARACTERS.md) in the non-CM case. This does not prove a new lower bound.
 - [Numerical replay of the skew cancellation](verify_skew_counterexample.py); not a transcendence proof
 - [Earlier identity checks](verify_non_split_semi_elliptic.py); their scope does not verify the general field bound
 - [Related varying-moduli audit and independently supported torsion results](../varying-moduli-non-split-semi-elliptic/FIELD-AUDIT.md)

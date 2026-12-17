@@ -329,6 +329,211 @@ theorem twoCopy_physical_noEquality
     (twoCopy_born_hasDerivAt C i (E k) (hE k).isHermitian).deriv
   simpa only [hd] using h
 
+/-! ## Three-copy physical basis -/
+
+abbrev TripleBase := BaseIndex × BaseIndex × BaseIndex
+abbrev ThreeIndex := Fin 64 ⊕ Fin 4032
+abbrev ExpandedThreeIndex := Fin 64 ⊕ ComplementIndex
+
+def supportPair : Fin 16 ≃ (Fin 4 × Fin 4) :=
+  (finProdFinEquiv (m := 4) (n := 4)).symm
+
+def supportTriple : Fin 64 ≃ (Fin 4 × Fin 4 × Fin 4) where
+  toFun a := (⟨a.val / 16, by omega⟩,
+    ⟨a.val / 4 % 4, by omega⟩, ⟨a.val % 4, by omega⟩)
+  invFun a := ⟨16 * a.1.val + 4 * a.2.1.val + a.2.2.val, by
+    have h₁ := a.1.isLt
+    have h₂ := a.2.1.isLt
+    have h₃ := a.2.2.isLt
+    omega⟩
+  left_inv := by
+    intro a
+    apply Fin.ext
+    change 16 * (a.val / 16) + 4 * (a.val / 4 % 4) + a.val % 4 = a.val
+    omega
+  right_inv := by
+    rintro ⟨a,b,c⟩
+    have ha := a.isLt
+    have hb := b.isLt
+    have hc := c.isLt
+    apply Prod.ext
+    · apply Fin.ext
+      change (16 * a.val + 4 * b.val + c.val) / 16 = a.val
+      omega
+    · apply Prod.ext
+      · apply Fin.ext
+        change (16 * a.val + 4 * b.val + c.val) / 4 % 4 = b.val
+        omega
+      · apply Fin.ext
+        change (16 * a.val + 4 * b.val + c.val) % 4 = c.val
+        omega
+
+abbrev MultiExcitation :=
+  (Fin 12 × Fin 12 × Fin 4) ⊕
+  ((Fin 12 × Fin 4 × Fin 12) ⊕
+  ((Fin 4 × Fin 12 × Fin 12) ⊕ (Fin 12 × Fin 12 × Fin 12)))
+
+def multiDecode : Fin 3456 ≃ MultiExcitation :=
+  (Fintype.equivFinOfCardEq (show Fintype.card MultiExcitation = 3456 by
+    simp [MultiExcitation])).symm
+
+def tripleSupportEmbed (a : Fin 64) : TripleBase :=
+  (Sum.inl (supportTriple a).1, Sum.inl (supportTriple a).2.1,
+    Sum.inl (supportTriple a).2.2)
+
+def tripleSingleEmbed (k : Fin 3) (q : Fin 12) (d : Fin 16) : TripleBase :=
+  if k = 0 then (Sum.inr q, Sum.inl (supportPair d).1, Sum.inl (supportPair d).2)
+  else if k = 1 then (Sum.inl (supportPair d).1, Sum.inr q, Sum.inl (supportPair d).2)
+  else (Sum.inl (supportPair d).1, Sum.inl (supportPair d).2, Sum.inr q)
+
+def tripleMultiEmbed : MultiExcitation → TripleBase
+  | Sum.inl (q,r,d) => (Sum.inr q, Sum.inr r, Sum.inl d)
+  | Sum.inr (Sum.inl (q,d,r)) => (Sum.inr q, Sum.inl d, Sum.inr r)
+  | Sum.inr (Sum.inr (Sum.inl (d,q,r))) => (Sum.inl d, Sum.inr q, Sum.inr r)
+  | Sum.inr (Sum.inr (Sum.inr (q,r,s))) => (Sum.inr q, Sum.inr r, Sum.inr s)
+
+def expandedThreeEquiv : ExpandedThreeIndex ≃ TripleBase where
+  toFun
+    | Sum.inl a => tripleSupportEmbed a
+    | Sum.inr (Sum.inl (k,q,d)) => tripleSingleEmbed k q d
+    | Sum.inr (Sum.inr l) => tripleMultiEmbed (multiDecode l)
+  invFun
+    | (Sum.inl a, Sum.inl b, Sum.inl c) => Sum.inl (supportTriple.symm (a,b,c))
+    | (Sum.inr q, Sum.inl b, Sum.inl c) =>
+        Sum.inr (Sum.inl (0,q,supportPair.symm (b,c)))
+    | (Sum.inl a, Sum.inr q, Sum.inl c) =>
+        Sum.inr (Sum.inl (1,q,supportPair.symm (a,c)))
+    | (Sum.inl a, Sum.inl b, Sum.inr q) =>
+        Sum.inr (Sum.inl (2,q,supportPair.symm (a,b)))
+    | (Sum.inr q, Sum.inr r, Sum.inl d) =>
+        Sum.inr (Sum.inr (multiDecode.symm (Sum.inl (q,r,d))))
+    | (Sum.inr q, Sum.inl d, Sum.inr r) =>
+        Sum.inr (Sum.inr (multiDecode.symm (Sum.inr (Sum.inl (q,d,r)))))
+    | (Sum.inl d, Sum.inr q, Sum.inr r) =>
+        Sum.inr (Sum.inr (multiDecode.symm (Sum.inr (Sum.inr (Sum.inl (d,q,r)))))))
+    | (Sum.inr q, Sum.inr r, Sum.inr s) =>
+        Sum.inr (Sum.inr (multiDecode.symm (Sum.inr (Sum.inr (Sum.inr (q,r,s)))))))
+  left_inv := by
+    rintro (a | (⟨k,q,d⟩ | l))
+    · simp [tripleSupportEmbed]
+    · fin_cases k <;> simp [tripleSingleEmbed]
+    · obtain ⟨x,rfl⟩ := multiDecode.symm.surjective l
+      simp only [Equiv.apply_symm_apply]
+      rcases x with ⟨q,r,d⟩ | (⟨q,d,r⟩ | (⟨d,q,r⟩ | ⟨q,r,s⟩)) <;>
+        simp [tripleMultiEmbed]
+  right_inv := by
+    rintro ⟨a,b,c⟩
+    rcases a with a | a <;> rcases b with b | b <;> rcases c with c | c <;>
+      simp [tripleSupportEmbed, tripleSingleEmbed, tripleMultiEmbed]
+
+def expandThree : ThreeIndex ≃ ExpandedThreeIndex :=
+  Equiv.sumCongr (Equiv.refl _) complementIndexEquiv
+
+def threeIndexEquiv : ThreeIndex ≃ TripleBase :=
+  expandThree.trans expandedThreeEquiv
+
+def familyThree (C : Matrix (Fin 12) (Fin 12) ℝ) (θ : Fin 3 → ℝ) :
+    Matrix ThreeIndex ThreeIndex ℂ :=
+  fun a b => tensorThree (family C θ) (threeIndexEquiv a) (threeIndexEquiv b)
+
+def expandedBlock (C : Matrix (Fin 12) (Fin 12) ℝ) :
+    Matrix (Fin 3 × Fin 64) ComplementIndex ℂ :=
+  fun r l => (physicalBlockEntry C r l : ℂ)
+
+def threeBlock (C : Matrix (Fin 12) (Fin 12) ℝ) :
+    Matrix (Fin 3 × Fin 64) (Fin 4032) ℂ :=
+  fun r l => (threeCopySLDBlock C r.1 r.2 l : ℂ)
+
+def tripleTangent (C : Matrix (Fin 12) (Fin 12) ℝ) (i : Fin 3)
+    (a b : TripleBase) : ℂ :=
+  (sldTangent 4 (oneCopyBlock C) i a.1 b.1 * supportState 4 a.2.1 b.2.1 +
+    supportState 4 a.1 b.1 * sldTangent 4 (oneCopyBlock C) i a.2.1 b.2.1) *
+    supportState 4 a.2.2 b.2.2 +
+    supportState 4 a.1 b.1 * supportState 4 a.2.1 b.2.1 *
+      sldTangent 4 (oneCopyBlock C) i a.2.2 b.2.2
+
+set_option maxHeartbeats 0 in
+theorem expandedThree_zero (a b : ExpandedThreeIndex) :
+    tensorThree (supportState 4 : BaseMatrix)
+      (expandedThreeEquiv a) (expandedThreeEquiv b) =
+    supportState 64 a b := by
+  rcases a with a | (⟨k,q,d⟩ | l) <;>
+    rcases b with b | (⟨j,r,e⟩ | m)
+  all_goals
+    try (obtain ⟨x,rfl⟩ := multiDecode.symm.surjective l;
+      rcases x with ⟨l₁,l₂,l₃⟩ | (⟨l₁,l₂,l₃⟩ | (⟨l₁,l₂,l₃⟩ | ⟨l₁,l₂,l₃⟩)))
+    try (obtain ⟨x,rfl⟩ := multiDecode.symm.surjective m;
+      rcases x with ⟨m₁,m₂,m₃⟩ | (⟨m₁,m₂,m₃⟩ | (⟨m₁,m₂,m₃⟩ | ⟨m₁,m₂,m₃⟩)))
+    try fin_cases k
+    try fin_cases j
+    simp [tensorThree, expandedThreeEquiv, tripleSupportEmbed, tripleSingleEmbed,
+      tripleMultiEmbed, supportState, supportTriple, Fin.ext_iff]
+    <;> split_ifs <;> norm_num <;> omega
+
+set_option maxHeartbeats 0 in
+theorem expandedThree_tangent (C : Matrix (Fin 12) (Fin 12) ℝ)
+    (i : Fin 3) (a b : ExpandedThreeIndex) :
+    tripleTangent C i (expandedThreeEquiv a) (expandedThreeEquiv b) =
+    sldTangent 64 (expandedBlock C) i a b := by
+  rcases a with a | (⟨k,q,d⟩ | l) <;>
+    rcases b with b | (⟨j,r,e⟩ | m)
+  all_goals
+    try (obtain ⟨x,rfl⟩ := multiDecode.symm.surjective l;
+      rcases x with ⟨l₁,l₂,l₃⟩ | (⟨l₁,l₂,l₃⟩ | (⟨l₁,l₂,l₃⟩ | ⟨l₁,l₂,l₃⟩)))
+    try (obtain ⟨x,rfl⟩ := multiDecode.symm.surjective m;
+      rcases x with ⟨m₁,m₂,m₃⟩ | (⟨m₁,m₂,m₃⟩ | (⟨m₁,m₂,m₃⟩ | ⟨m₁,m₂,m₃⟩)))
+    try fin_cases k
+    try fin_cases j
+    simp [tripleTangent, expandedThreeEquiv, tripleSupportEmbed, tripleSingleEmbed,
+      tripleMultiEmbed, supportState, supportTriple, supportPair, Fin.divNat,
+      Fin.modNat, expandedBlock, physicalBlockEntry, excitationEntry, copyIndex,
+      copyDigit, copyRest, oneCopyBlock, baseRow, Fin.ext_iff,
+      sldTangent_inl_inl, sldTangent_inl_inr, sldTangent_inr_inl, sldTangent_inr_inr]
+    <;> split_ifs <;> norm_num <;> try omega <;> ring
+
+theorem familyThree_zero (C : Matrix (Fin 12) (Fin 12) ℝ) :
+    familyThree C (fun _ => 0) = supportState 64 := by
+  ext a b
+  change tensorThree (family C (fun _ => 0))
+      (expandedThreeEquiv (expandThree a)) (expandedThreeEquiv (expandThree b)) = _
+  rw [family_zero, expandedThree_zero]
+  rcases a with a | a <;> rcases b with b | b <;> rfl
+
+theorem threeCopy_tangent_identity (C : Matrix (Fin 12) (Fin 12) ℝ)
+    (i : Fin 3) (a b : ThreeIndex) :
+    tripleTangent C i (threeIndexEquiv a) (threeIndexEquiv b) =
+    sldTangent 64 (threeBlock C) i a b := by
+  change tripleTangent C i (expandedThreeEquiv (expandThree a))
+      (expandedThreeEquiv (expandThree b)) = _
+  rw [expandedThree_tangent]
+  rcases a with a | a <;> rcases b with b | b <;>
+    simp [expandThree, expandedBlock, threeBlock, threeCopySLDBlock,
+      sldTangent_inl_inl, sldTangent_inl_inr, sldTangent_inr_inl, sldTangent_inr_inr]
+
+theorem familyThree_axis_entry_derivative
+    (C : Matrix (Fin 12) (Fin 12) ℝ) (i : Fin 3) (a b : ThreeIndex) :
+    HasDerivAt (fun t : ℝ => familyThree C (axis i t) a b)
+      (sldTangent 64 (threeBlock C) i a b) 0 := by
+  rw [← threeCopy_tangent_identity C i a b]
+  exact tensorThree_axis_entry_derivative C i (threeIndexEquiv a) (threeIndexEquiv b)
+
+theorem threeCopy_born_at_zero (C : Matrix (Fin 12) (Fin 12) ℝ)
+    (E : Matrix ThreeIndex ThreeIndex ℂ) :
+    born (familyThree C (fun _ => 0)) E = Refinement.rawProbability E / 64 := by
+  rw [familyThree_zero]
+  exact supportState_bornProbability 64 E
+
+theorem threeCopy_born_hasDerivAt (C : Matrix (Fin 12) (Fin 12) ℝ)
+    (i : Fin 3) (E : Matrix ThreeIndex ThreeIndex ℂ) (hE : Eᴴ = E) :
+    HasDerivAt (fun t => born (familyThree C (axis i t)) E)
+      (Refinement.rawDerivative (threeBlock C) i E / 64) 0 := by
+  have h := born_hasDerivAt (fun t => familyThree C (axis i t))
+    (sldTangent 64 (threeBlock C) i) E (familyThree_axis_entry_derivative C i)
+  rw [show born (sldTangent 64 (threeBlock C) i) E =
+      Refinement.rawDerivative (threeBlock C) i E / 64 from
+    sldTangent_bornDerivative 64 (threeBlock C) i E hE] at h
+  exact h
+
 end
 
 end StatisticalBridge

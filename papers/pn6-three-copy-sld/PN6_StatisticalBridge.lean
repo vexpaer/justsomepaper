@@ -867,6 +867,22 @@ theorem pn6_physical_main :
         (family C θ).rank = 4) ∧
       (∀ θ, (familyTwo C θ).PosSemidef ∧ (familyTwo C θ).trace = 1) ∧
       (∀ θ, (familyThree C θ).PosSemidef ∧ (familyThree C θ).trace = 1) ∧
+      (∀ θ, familyTwo C θ =
+        (family C θ ⊗ₖ family C θ).submatrix twoIndexEquiv twoIndexEquiv) ∧
+      (∀ θ, familyThree C θ =
+        (family C θ ⊗ₖ (family C θ ⊗ₖ family C θ)).submatrix threeIndexEquiv threeIndexEquiv) ∧
+      (∀ i : Fin 3, (blockSLD (oneCopyBlock C) i)ᴴ = blockSLD (oneCopyBlock C) i ∧
+        HasDerivAt (fun t : ℝ => family C (axis i t))
+          ((1 / 2 : ℂ) • (family C (fun _ => 0) * blockSLD (oneCopyBlock C) i +
+            blockSLD (oneCopyBlock C) i * family C (fun _ => 0))) 0) ∧
+      (∀ i : Fin 3, (blockSLD (twoCopyBlock C) i)ᴴ = blockSLD (twoCopyBlock C) i ∧
+        HasDerivAt (fun t : ℝ => familyTwo C (axis i t))
+          ((1 / 2 : ℂ) • (familyTwo C (fun _ => 0) * blockSLD (twoCopyBlock C) i +
+            blockSLD (twoCopyBlock C) i * familyTwo C (fun _ => 0))) 0) ∧
+      (∀ i : Fin 3, (blockSLD (threeBlock C) i)ᴴ = blockSLD (threeBlock C) i ∧
+        HasDerivAt (fun t : ℝ => familyThree C (axis i t))
+          ((1 / 2 : ℂ) • (familyThree C (fun _ => 0) * blockSLD (threeBlock C) i +
+            blockSLD (threeBlock C) i * familyThree C (fun _ => 0))) 0) ∧
       (∀ i j : Fin 3, ((family C (fun _ => 0) *
         (blockSLD (oneCopyBlock C) i * blockSLD (oneCopyBlock C) j)).trace).re =
         (19 / 20 : ℝ) * (if i = j then 1 else 0)) ∧
@@ -892,6 +908,8 @@ theorem pn6_physical_main :
       ThreePhysicalEquality C := by
   obtain ⟨C,hC⟩ := exists_baseSLDFactor
   refine ⟨C,hC,family_smooth C, ?_, familyTwo_density C, familyThree_density C,
+    familyTwo_eq_kronecker C, familyThree_eq_kronecker C,
+    one_copy_sld_equation C, two_copy_sld_equation C, three_copy_sld_equation C,
     one_copy_fisher C hC,
     two_copy_fisher C hC, three_copy_fisher C hC, ?_, ?_,
     threeCopy_physical_equality C hC⟩

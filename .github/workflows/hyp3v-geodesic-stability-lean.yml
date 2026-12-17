@@ -1,0 +1,32 @@
+name: Round 91 — Hyperbolic three-vortex algebraic Lean audit
+on:
+  push:
+    paths:
+      - 'papers/hyp3v-geodesic-stability/**'
+      - '.github/workflows/hyp3v-geodesic-stability-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/hyp3v-geodesic-stability/**'
+      - '.github/workflows/hyp3v-geodesic-stability-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract original Lean artifact
+        run: tar -xzf papers/hyp3v-geodesic-stability/round91_hyp3v_geodesic_lean.tar.gz -C papers/hyp3v-geodesic-stability
+      - name: Install elan
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit
+        working-directory: papers/hyp3v-geodesic-stability/lean
+        run: |
+          lake build
+          lake env lean Hyp3VGeodesic/Audit.lean | tee audit.log
+          if grep -Eq 'sorryAx|ofReduceBool' audit.log; then exit 1; fi
+      - name: Python verification
+        run: python3 papers/hyp3v-geodesic-stability/verify_hyp3v_geodesic.py

@@ -1,0 +1,177 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+
+\title{\textbf{Complete Exact Stability Classification of Geodesic Three-Vortex Relative Equilibria on the Hyperbolic Plane}}
+\author{Fluid Mechanics Open Problems Formalization Project (Round 91)}
+\date{December 17, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve the exact linear stability classification of all geodesic three-vortex relative equilibria on the hyperbolic plane $\mathbb{H}^2$, answering the open problem posed by Montaldi and Nava-Gaxiola (\emph{J.\ Math.\ Phys.}\ \textbf{55}, 102702, 2014, \S3.2) and refuting two published claims in that paper: Eq.~(23) for fixed isosceles equilibria and Theorem~14 for isosceles stability. Using the exact bipartite structure of the $6\times 6$ tangent linearization of the hyperboloid equations of motion, we prove four main results: (1) the characteristic polynomial factors universally as $P(\lambda) = \lambda^2(\lambda^2+\omega^2)(\lambda^2-\Lambda)$ with $\Lambda = \operatorname{tr}(A_{xy}A_{yx})+\omega^2$; (2) for the isosceles family ($c = -a > 1$), $\Lambda_{\mathrm{iso}}(c,\Gamma_2)$ is affine in $\Gamma_2$ with unique stability threshold $\Gamma_2^*(c) = -(16c^6+c^2-2)/(4c(4c^4-1))$, reducing to $-5/4$ in the planar limit, while Eq.~(23) gives nonzero $\omega>0$ and Theorem~14 contradicts $\Lambda_{\mathrm{iso}}$ explicitly at $c=7/6,\Gamma_2=-1$; (3) every fixed three-length geodesic equilibrium ($\omega=0$, arbitrary $u,v>0$) satisfies the exact identity $\Lambda_{\mathrm{eq}}(u,v) = (\sinh u\sinh v + 3\cosh u\cosh v)^2 - (\sinh^2 u - \sinh^2 v)^2/\sinh^2(u+v) > 8\cosh^2 u\cosh^2 v > 8$, and is therefore universally exponentially unstable; and (4) every non-fixed three-length relative equilibrium ($\omega\neq 0$) lies on a unique hyperbolic center $\tanh\alpha_2 = -B/A$ with $|B|<A$ and satisfies the exact $1\mathord{:}-1$ resonance law $\Lambda_{\mathrm{gen}}(\lambda) = \Lambda_{\mathrm{eq}}(u,v)(\lambda - \lambda_0\omega)^2 - \omega^2$, yielding a nonempty open stability interval of exact width $2|\omega|/\sqrt{\Lambda_{\mathrm{eq}}(u,v)}$. All algebraic theorems and exact rational counterexamples are machine-checked in pure \texttt{Init}-only Lean~4.36.0 (\texttt{Hyp3VGeodesic}: 571 lines, 49 theorems/lemmas, 0~\texttt{sorry}, core axioms only) and cross-checked with a zero-dependency Python~3 verification script.
+\end{abstract}
+
+\section{Setup and Equations of Motion}
+
+Consider the hyperboloid model of the hyperbolic plane,
+\begin{equation}
+  \mathbb{H}^2 = \{(x,y,z) \in \mathbb{R}^3 : z^2 - x^2 - y^2 = 1,\ z > 0\},
+\end{equation}
+equipped with the Minkowski inner product $\langle X_p, X_r \rangle_H = x_p x_r + y_p y_r - z_p z_r = -\cosh d(X_p, X_r)$ and Lorentzian cross product $X_p \times_H X_r = (y_p z_r - z_p y_r,\, z_p x_r - x_p z_r,\, -x_p y_r + y_p x_r)$. Omitting the positive factor $1/\pi$, the point-vortex equations of motion (Montaldi--Nava-Gaxiola~\cite{MNG2014}, Eq.~(9)) for three vortices with nonzero circulations $(\Gamma_1,\Gamma_2,\Gamma_3)$ are
+\begin{equation}\label{eq:ode}
+  \dot{X}_r = \sum_{p \neq r} \Gamma_p \frac{X_p \times_H X_r}{L_{pr}}, \qquad
+  c_{pr} = \langle X_p, X_r \rangle_H, \qquad L_{pr} = c_{pr}^2 - 1 = \sinh^2 d(X_p, X_r).
+\end{equation}
+By Theorem~5 of~\cite{MNG2014}, every geodesic three-vortex relative equilibrium has elliptic (or zero) momentum $\mu = \sum_{r=1}^3 \Gamma_r X_r$. Applying an $SL(2,\mathbb{R})$ isometry, we place the vortices on the geodesic $y = 0$:
+\begin{equation}
+  X_r = (x_r, 0, z_r) = (\sinh\alpha_r, 0, \cosh\alpha_r), \qquad \alpha_1 > \alpha_2 > \alpha_3,
+\end{equation}
+rotating with angular velocity $\xi = (0,0,\omega)$. Writing $u = \alpha_1 - \alpha_2 > 0$, $v = \alpha_2 - \alpha_3 > 0$, $w = u+v = \alpha_1 - \alpha_3 > 0$, and $s_t = \sinh t$, $c_t = \cosh t$, the relative equilibrium equations reduce to the skew-symmetric linear system $S\Gamma = \omega x$:
+\begin{equation}\label{eq:eqsys}
+  \frac{\Gamma_2}{s_u} + \frac{\Gamma_3}{s_w} = \omega x_1, \qquad
+  -\frac{\Gamma_1}{s_u} + \frac{\Gamma_3}{s_v} = \omega x_2, \qquad
+  -\frac{\Gamma_1}{s_w} - \frac{\Gamma_2}{s_v} = \omega x_3.
+\end{equation}
+The kernel of $S$ is one-dimensional and spanned by $k = (s_u s_w,\, -s_u s_v,\, s_v s_w)$. Multiplying~\eqref{eq:eqsys} by $\Gamma$ yields $\omega(\Gamma\cdot x) = 0$, and solvability requires $k\cdot x = 0$ whenever $\omega \neq 0$.
+
+\section{Main Theorems}
+
+\begin{theorem}[Universal Bipartite Linearization]\label{thm:1}
+For any geodesic three-vortex relative equilibrium $(X_1,X_2,X_3,\Gamma_1,\Gamma_2,\Gamma_3,\omega)$ satisfying~\eqref{eq:eqsys}, the tangent linearization of~\eqref{eq:ode} in the rotating frame splits identically into bipartite form $\delta\dot{x} = A_{xy}\delta y$, $\delta\dot{y} = A_{yx}\delta x$, with entries
+\begin{align}
+  (A_{xy})_{rp} &= \frac{\Gamma_p z_r}{L_{pr}} \ (p\neq r), &
+  (A_{xy})_{rr} &= \omega - \sum_{p\neq r}\frac{\Gamma_p z_p}{L_{pr}}, \\
+  (A_{yx})_{rp} &= -\frac{\Gamma_p c_{pr}}{z_p L_{pr}} \ (p\neq r), &
+  (A_{yx})_{rr} &= -\omega + \sum_{p\neq r}\frac{\Gamma_p c_{pr}}{z_r L_{pr}}.
+\end{align}
+Let $M = A_{xy}A_{yx}$. Then $\det M = 0$, $s_2(M) + \omega^2\operatorname{tr}(M) + \omega^4 = 0$, and the full $6\times 6$ characteristic polynomial factors identically as
+\begin{equation}
+  P(\lambda) = \lambda^2(\lambda^2 + \omega^2)(\lambda^2 - \Lambda), \qquad \Lambda = \operatorname{tr}(M) + \omega^2.
+\end{equation}
+Consequently, the equilibrium is strictly linearly stable (purely imaginary nontrivial pair $\pm i\sqrt{-\Lambda}$) iff $\Lambda < 0$, degenerate iff $\Lambda = 0$, and exponentially unstable (real pair $\pm\sqrt{\Lambda}$) iff $\Lambda > 0$.
+\end{theorem}
+
+\begin{proof}[Proof outline]
+Linearizing~\eqref{eq:ode} around $y_r = 0$ using $\delta z_r = (x_r/z_r)\delta x_r$ yields $\delta\dot{x}_r$ purely linear in $\delta y$ and $\delta\dot{y}_r$ purely linear in $\delta x$, because every term in $\dot{x}_r$ is linear in $y$ while $\dot{y}_r$ depends on $y$ only quadratically via $z_r = \sqrt{1+x_r^2+y_r^2}$. The off-diagonal product satisfies $(A_{xy})_{rp}(A_{yx})_{pr} = -\Gamma_r\Gamma_p c_{pr}/L_{pr}^2$, independent of $z_r$. Conservation of the Casimir/momentum invariants yields the trivial eigenvalue pairs $\lambda^2 = 0$ and $\lambda^2 = -\omega^2$, which give $\det M = 0$ and $s_2(M) = -\omega^2(\operatorname{tr} M + \omega^2)$ and hence the exact cubic factorization in $\mu = \lambda^2$.
+\end{proof}
+
+\begin{theorem}[Isosceles Family and Refutation of MNG Eq.~(23) and Theorem~14]\label{thm:2}
+Set $u = v$ with $c = \cosh u = -a > 1$, $s = \sinh u$, $\Gamma_1 = \Gamma_3 = 1$, arbitrary $\Gamma_2 \in \mathbb{R}$, and $\omega = -(2c\Gamma_2+1)/(2c(c^2-1))$. Then:
+\begin{enumerate}
+  \item The nontrivial eigenvalue squared is affine in $\Gamma_2$:
+  \begin{equation}
+    \Lambda_{\mathrm{iso}}(c,\Gamma_2) = \frac{4c(4c^4 - 1)\Gamma_2 + (16c^6 + c^2 - 2)}{4c^4(c^2 - 1)^2}.
+  \end{equation}
+  Since $4c^4-1>0$ for all $c>1$, the equilibrium is strictly linearly stable iff $\Gamma_2 < \Gamma_2^*(c)$, degenerate at $\Gamma_2 = \Gamma_2^*(c)$, and exponentially unstable iff $\Gamma_2 > \Gamma_2^*(c)$, where
+  \begin{equation}
+    \Gamma_2^*(c) = -\frac{16c^6 + c^2 - 2}{4c(4c^4 - 1)}, \qquad \lim_{c\to 1^+} \Gamma_2^*(c) = -\frac{5}{4}.
+  \end{equation}
+  \item \emph{Refutation of Eq.~(23) of~\cite{MNG2014}.} Substituting the published fixed-equilibrium formula $\Gamma_2 = \Gamma_1 a/(1-a) = -c/(1+c)$ (with $\Gamma_1=1$) yields
+  \begin{equation}
+    \omega = \frac{(2c+1)(c-1)}{2c(c^2-1)(1+c)} > 0 \qquad \forall\, c > 1,
+  \end{equation}
+  so it is not a fixed equilibrium. The true fixed-equilibrium condition ($\omega=0$) is $\Gamma_2 = \Gamma_1/(2a) = -\Gamma_1/(2c)$.
+  \item \emph{Refutation of Theorem~14 of~\cite{MNG2014}.} At the true fixed equilibrium $\Gamma_2 = -1/(2c)$,
+  \begin{equation}
+    \Lambda_{\mathrm{iso}}\!\left(c,-\frac{1}{2c}\right) = \frac{(4c^2 - 1)^2}{4c^2(c^2 - 1)^2} > 0 \qquad \forall\, c > 1,
+  \end{equation}
+  so every fixed isosceles equilibrium is exponentially unstable, refuting the claim of stability for $a \notin (-1.191,-1.106)$. Moreover, at the exact rational point $c = 7/6$ ($a = -7/6$), $\Gamma_1=\Gamma_3=1$, $\Gamma_2=-1$, the Theorem~14 polynomial evaluates to $A = +83319845/314928 > 0$ (predicting stability), whereas the exact ODE linearization gives $\Lambda_{\mathrm{iso}} = +4111488/405769 > 0$ (exponentially unstable).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Universal Instability of All Fixed Three-Length Geodesic Equilibria]\label{thm:3}
+For arbitrary distinct geodesic separations $u,v>0$ ($w=u+v$, $s_u=\sinh u$, $s_v=\sinh v$, $c_u=\cosh u$, $c_v=\cosh v$, $s_w=s_u c_v+s_v c_u$, $c_w=c_u c_v+s_u s_v$), the fixed-equilibrium vorticities ($\omega=0$) form the one-dimensional subspace spanned by $k = (s_u s_w, -s_u s_v, s_v s_w)$. Normalizing $\Gamma = k$, the exact nontrivial eigenvalue squared satisfies
+\begin{equation}\label{eq:lameq}
+  \Lambda_{\mathrm{eq}}(u,v) = (s_u s_v + 3c_u c_v)^2 - \left(\frac{s_u^2 - s_v^2}{s_w}\right)^2.
+\end{equation}
+For all $u,v>0$,
+\begin{equation}
+  \Lambda_{\mathrm{eq}}(u,v) > 8 c_u^2 c_v^2 > 8 > 0,
+\end{equation}
+with planar limit $\lim_{u,v\to 0^+} \Lambda_{\mathrm{eq}}(u,v) = 9$. Consequently, every fixed geodesic three-vortex equilibrium on $\mathbb{H}^2$ is exponentially unstable.
+\end{theorem}
+
+\begin{proof}[Proof outline]
+Boosting so that $\alpha_2 = 0$, substituting $\Gamma = k$ and $\omega = 0$ into Theorem~\ref{thm:1} simplifies the diagonal products to $s_v^4/(s_u^2 s_w^2) + s_w^4/(s_u^2 s_v^2) + s_u^4/(s_v^2 s_w^2)$ (the factors $c_u,c_v$ cancel identically) and yields the exact polynomial numerator identity
+\[
+  s_u^6 + s_v^6 + s_w^6 + 2s_u^3 s_v^3 c_w - 2s_v^3 s_w^3 c_u - 2s_u^3 s_w^3 c_v
+  = s_u^2 s_v^2\bigl(s_w^2(s_u s_v + 3c_u c_v)^2 - (s_u^2 - s_v^2)^2\bigr),
+\]
+which gives~\eqref{eq:lameq}. Since $s_u < c_u < c_u c_v$, $s_v < c_v < c_u c_v$, and $s_w > s_u + s_v$, we have $|s_u^2 - s_v^2| < s_w c_u c_v$, hence $((s_u^2 - s_v^2)/s_w)^2 < c_u^2 c_v^2$, while $(s_u s_v + 3c_u c_v)^2 > 9c_u^2 c_v^2$. Subtracting gives $\Lambda_{\mathrm{eq}}(u,v) > 8c_u^2 c_v^2 > 8$.
+\end{proof}
+
+\begin{theorem}[General Three-Length Geodesic Relative Equilibria]\label{thm:4}
+For any $u,v>0$ and $\omega \neq 0$, the solvability condition $k\cdot x = 0$ uniquely determines the rotation center $\alpha_2$ via
+\begin{equation}
+  \tanh\alpha_2 = -\frac{B}{A}, \qquad
+  A = s_u s_w c_u + s_v s_w c_v - s_u s_v, \qquad
+  B = s_w(s_u^2 - s_v^2),
+\end{equation}
+where $A-B>0$ and $A+B>0$ hold universally for all $u,v>0$ (hence $|B|<A$). Every solution of~\eqref{eq:eqsys} takes the form $\Gamma = \omega\Gamma^{(0)} + \lambda k$ with $\Gamma^{(0)} = (-s_w x_3, 0, s_w x_1)$ and $\lambda \in \mathbb{R}$. The stability invariant is quadratic in $\lambda$ with leading coefficient $\Lambda_{\mathrm{eq}}(u,v) > 8c_u^2 c_v^2 > 0$, taking the exact $1\mathord{:}-1$ resonance form
+\begin{equation}
+  \Lambda_{\mathrm{gen}}(u,v,\omega,\lambda) = \Lambda_{\mathrm{eq}}(u,v)\,(\lambda - \lambda_0(u,v)\omega)^2 - \omega^2.
+\end{equation}
+Its discriminant is $4\Lambda_{\mathrm{eq}}(u,v)\omega^2 > 0$, so for every pair of distinct lengths $(u,v)$ there is a unique nonempty open stability interval
+\begin{equation}
+  \lambda \in \left(\lambda_0(u,v)\omega - \frac{|\omega|}{\sqrt{\Lambda_{\mathrm{eq}}(u,v)}},\;
+                     \lambda_0(u,v)\omega + \frac{|\omega|}{\sqrt{\Lambda_{\mathrm{eq}}(u,v)}}\right)
+\end{equation}
+of exact width $2|\omega|/\sqrt{\Lambda_{\mathrm{eq}}(u,v)}$, with strict linear stability inside, degeneracy at both endpoints, and exponential instability outside.
+\end{theorem}
+
+\section{Formalization and Independent Verification}
+
+All algebraic identities, positivity bounds, solvability inequalities, and exact rational counterexamples in Theorems~\ref{thm:1}--\ref{thm:4} are formalized in pure \texttt{Init}-only Lean~4.36.0 (\texttt{Hyp3VGeodesic}) without Mathlib, \texttt{sorry}, \texttt{admit}, or \texttt{native\_decide}. Table~\ref{tab:lean} summarizes the modules and verification results.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Summary of the pure \texttt{Init}-only Lean~4.36.0 formalization \texttt{Hyp3VGeodesic}.}
+\label{tab:lean}
+\begin{tabular}{@{}lrrp{6.6cm}@{}}
+\toprule
+Module & Lines & Theorems & Content \\
+\midrule
+\texttt{RatHelpers.lean} & 51 & 8 & Pure \texttt{Init} ordered-field helpers over \texttt{Rat} \\
+\texttt{Theorem1\_Bipartite.lean} & 77 & 7 & Characteristic polynomial factorization \& trichotomy \\
+\texttt{Theorem2\_Isosceles.lean} & 168 & 14 & Isosceles formula, Eq.~(23) \& Thm.~14 refutations \\
+\texttt{Theorem3\_FixedGeneral.lean} & 131 & 9 & Exact $\Lambda_{\mathrm{eq}}$ identity \& universal bound $>8$ \\
+\texttt{Theorem4\_GeneralRE.lean} & 126 & 11 & Solvability $|B|<A$, $\Gamma^{(0)}$, quadratic resonance \\
+\texttt{Audit.lean} & 18 & 0 & \texttt{\#print axioms} check on main theorems \\
+\midrule
+Total & 571 & 49 & \texttt{lake build} 16/16, 0 errors, 0 warnings \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Every audited theorem depends solely on the standard core axioms \texttt{propext}, \texttt{Classical.choice}, and \allowbreak\texttt{Quot.sound}. An independent zero-dependency Python~3 script (in \path{verify_hyp3v_geodesic.py}, using only standard library modules) cross-checks all four theorems directly against the finite-difference $6\times 6$ ODE Jacobian of~\eqref{eq:ode}, confirming bipartite block agreement to $<10^{-6}$, exact rational matches on all test points, and the quadratic $1\mathord{:}-1$ resonance law across general $(u,v,\omega,\lambda)$ with maximum relative error $5.77\times 10^{-12}$.
+
+\begin{thebibliography}{9}
+\bibitem{MNG2014}
+J.~Montaldi and C.~Nava-Gaxiola,
+\emph{Point vortices on the hyperbolic plane},
+J.\ Math.\ Phys.\ \textbf{55}, 102702 (2014),
+\href{https://arxiv.org/abs/1403.2138}{arXiv:1403.2138v2}.
+
+\bibitem{BMB2018}
+A.~V.~Borisov, I.~S.~Mamaev, and I.~A.~Bizyaev,
+\emph{Three vortices in spaces of constant curvature: reduction, Poisson geometry, and stability},
+Regul.\ Chaotic Dyn.\ \textbf{23}(5), 613--636 (2018).
+\end{thebibliography}
+
+\end{document}

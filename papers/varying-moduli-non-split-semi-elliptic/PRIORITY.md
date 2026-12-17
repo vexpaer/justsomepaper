@@ -115,3 +115,7 @@ Theorem 2.35 extends the separate prime-power ranks to multiplicative rank on bo
 ### Composite primitive Serre tails
 
 The new box result combines the manuscript's prime-power Mackey layers with a CRT calculation on the completed zeta profile. The crucial alternating factor is the aggregate square-free-conductor sawtooth phase; the prime-power cases alone do not supply it. Classical inputs are the [Weierstrass zeta Fourier series (DLMF §23.8)](https://dlmf.nist.gov/23.8), the finite Gauss-sum/cotangent identity, and the standard distribution relation. The proof establishes a relative multiplicative rank only under independent full local Galois images. No claim is made that algebraic independence, priority against all literature, arbitrary open images, or the main varying-moduli conjecture has been proved.
+
+### Mixed determinant-square phases (2026-12-17)
+
+Theorem 2.38 combines the fixed-prime Mackey calculations and the previous full-image composite calculation. The new step is summing CRT phases with local additive Fourier weights before estimating their modulus. Optional primes still contribute the earlier Euler factor; on a conductor prime the Gauss factor is supplied only by a restricted Fourier test. In the exceptional rational case the needed Galois conjugacy is on coefficient projectors at independent prime-power cyclotomic levels, not on the values or periods. This is an internal rank refinement; no global priority or general algebraic-independence claim. [Finite phase replay](verify_mixed_square_serre.py).

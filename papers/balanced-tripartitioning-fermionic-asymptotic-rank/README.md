@@ -14,7 +14,7 @@
 
 4. **Exact rare-label conditional tilt.** For occupancy $(s-2,1,1)$, the best admissible tilt at any split with symmetric fixed child rates is obtained from a one-variable equation. For quartets, a $2+2$ split maximizes the bound and has a closed form. Applying rational quartet tilts inside a 64-position tree raises our per-position bound to **greater than 0.96011415937993** and the dimension exponent to **greater than 1.04553905590608** at $\omega_{\mathbb F}=9/4$, for both signs. The former exceeds the certified ceiling of the entire uniform stopping-tree proof class; it is still weaker than Liu.
 
-5. **Non-product splits at fixed marginals.** A polynomial factorization classifies every split-marginal kernel; the first balanced symmetric ambiguity occurs at parent $(4,4,4)$ and the $6+6$ split. With the stated child trees, moving along that kernel pays a second-order entropy cost for a first-order improvement, for both signs and every $\omega_\mathbb F>2$. This is a fixed-tree improvement, not a claim about the optimal tree or leading sequence exponent.
+5. **Non-product splits at fixed marginals.** A polynomial factorization classifies every split-marginal kernel; the first balanced symmetric ambiguity occurs at parent $(4,4,4)$ and the $6+6$ split. With the stated child trees, moving along that kernel pays a second-order entropy cost for a first-order improvement, for both signs and every $\omega_\mathbb F>2$. For the stated children this strictly outperforms even the optimized symmetric product class when $2<\omega_\mathbb F\le19/8$, by excluding all six boundary faces. It does not optimize the tree or change the leading sequence exponent.
 
 [Liu, Theorem 3.2](https://hexagonmath.org/2611.00994v2) already gives the exact unsigned sequence exponent $1/H(1/3)$ and a coefficient-one signed planar-price lower bound. Our growing-family laser bound does not improve those leading coefficients. The fixed-size bounds are separate results.
 
@@ -27,4 +27,5 @@ The numerical specialization uses the reported [OpenAI matrix multiplication exp
 - [Legacy numerical checks and sign tests](verify_bounds.py) reproduce the earlier bound and the sample sign computations: `python3 verify_bounds.py` (requires `mpmath`).
 - [Exact uniform tree, limit and quartet-tilt verification](verify_tree_limit.py), standard library only: `python3 verify_tree_limit.py`.
 - [Marginal-circuit and exact positive-gain checks](verify_marginal_circuits.py), standard library only: `python3 verify_marginal_circuits.py`.
+- [Exact product-boundary certificate](verify_product_boundary.py), standard library only: `python3 verify_product_boundary.py`.
 - [Rating scope](RATING.md).

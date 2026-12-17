@@ -1172,6 +1172,61 @@ probability \(\binom{d}{4}^{3}/\binom{3d}{12}\) of this parent
 for every fixed \(d\ge4\), so the gain also applies to either
 sign of the corresponding fixed-tree rank bound.
 
+\paragraph{Strict comparison with the optimized product class.}
+With these fixed children, the supremum over symmetric product
+tilts is strictly improved by allowing arbitrary symmetric laws
+whenever \(2<\omega\le19/8\). Let \(q\) be the five orbit
+probabilities in the order \(420,411,330,321,222\), let \(A_i\)
+be the coordinate histogram in orbit \(i\) divided by three, and
+let \(n=(6,3,3,6,1)\) be the orbit sizes. The product-law score
+after dropping a constant is
+\[
+ H\left(\sum_iq_i A_i\right)+\tau\sum_iq_i G_i,
+ \qquad \tau=(\omega-2)/3.
+\]
+A product tilt satisfies
+\[
+ (q_0/n_0)(q_3/n_3)^2=(q_1/n_1)(q_2/n_2)(q_4/n_4).
+\]
+Indeed \((1,-1,-1,2,-1)\) is the histogram circuit.
+The histogram matrix has rank four, by direct row reduction.
+Consequently the positive solutions of this identity are all
+product tilts: its logarithm imposes the sole equation for
+orthogonality to the kernel of the histogram matrix.
+A boundary point of the closure of product tilts must omit at
+least one orbit in \(\{0,3\}\) and one in \(\{1,2,4\}\), so lies
+in one of six triangles.
+
+On the intervals \([0,1/12]\) and \([1/12,1/8]\), respectively,
+use product weights
+\[
+ (12,3,843/1000,1,1),\qquad
+ (49,28/5,393/500,1,1),
+\]
+and take \(q_i\) proportional to \(n_i\prod_{j=1}^3 w_{u_{ij}}\),
+where \(u_i\) is the orbit representative. For each face and each
+endpoint take the face reference mixture tabulated in
+\texttt{verify\_product\_boundary.py}. Its marginal \(b\) is
+positive on the entire support of that face. For every marginal
+\(\nu\) of a law on the face,
+\[
+ H(\nu)\le -\sum_v \nu_v\log_2 b_v.
+\]
+Thus each boundary score is bounded by the largest of just three
+vertex cross-entropy-plus-reward scores. The certificate bounds
+all logarithms via the rational atanh series after range
+reduction, and verifies lower gaps
+\(0.01418176,0.00431132,0.00319149,0.00056104\) at the endpoints
+of the two intervals. For each fixed face law the difference
+with the indicated interior comparison law is affine in \(\tau\).
+The gap is therefore uniformly greater than \(1/2000\).
+Compactness gives a positive maximizing product tilt. Applying
+the circuit perturbation at that maximizer strictly exceeds the
+product supremum. Rational approximation and entropy continuity
+preserve strictness. This comparison is for the specified fixed
+children, not different child trees, larger \(\omega\), or the
+actual tensor rank.
+
 \section{Proof of Theorem~\ref{thm:s2}: One-Level $s=2$ Bound}
 
 Let $s = 2$, $m = 2k$, and $q = 3k$.

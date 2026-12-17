@@ -133,3 +133,40 @@ for C, expected in ((ghz, 4), (w, 5)):
         cat_checks += 4
 assert set(w) == {(1,0,0),(0,1,0),(0,0,1)}
 print(f'{cat_checks} concrete catalyst nullities, including nonscalar semisimple and nilpotent centroid examples')
+
+# Exact shifted-marginal audit for the genuinely unstable W catalyst.
+# W + c*000 has W as its first-weight part. This tests the weighted
+# character normalization; the orbit-closure step is proved in the article.
+def marginal(tensor, dim, leg):
+    fibers = {}
+    for x, factor in tensor.items():
+        residual = x[:leg] + x[leg+1:]
+        fibers.setdefault(residual, [0]*dim)[x[leg]] = factor
+    norm = sum(x*x for x in tensor.values())
+    return [[F(sum(v[i]*v[j] for v in fibers.values()), norm) for j in range(dim)]
+            for i in range(dim)]
+
+
+shift_checks = 0
+for c in (-7, -1, 0, 1, 5):
+    unstable = dict(w)
+    if c:
+        unstable[(0,0,0)] = c
+    assert min(sum(1-2*b for b in x) for x in unstable) == 1
+    assert {x:v for x,v in unstable.items() if sum(1-2*b for b in x) == 1} == w
+for q in range(1, 4):
+    base, d = {(0,0,0): 1}, 1
+    for _ in range(q):
+        base = {tuple(3*a+b for a,b in zip(x,y)): u*v
+                for x,u in base.items() for y,v in volume.items()}
+        d *= 3
+    z = {tuple(2*a+b for a,b in zip(x,y)): u*v
+         for x,u in base.items() for y,v in w.items()}
+    norm_squared = 6*d
+    for leg in range(3):
+        m = marginal(z, 2*d, leg)
+        for i,j in product(range(2*d), repeat=2):
+            expected = (F(1,2*d) + F(1-2*(i%2),norm_squared)) if i==j else F(0)
+            assert m[i][j] == expected
+            shift_checks += 1
+print(f'{shift_checks} exact shifted marginal entries for nonpolystable W catalysts')

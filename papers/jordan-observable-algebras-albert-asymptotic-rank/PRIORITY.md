@@ -59,3 +59,7 @@ The norm isometry group for the Cartan cubic is classical [Springer–Veldkamp, 
 ## Arbitrary concise catalysts
 
 The new step is the centroid-amplified grouped Lie algebra and its semisimple quotient. The tensor then detects unequal Cartan multiplicities even when the catalyst has nonscalar or nilpotent centroid. The passage from critical representatives to closed special-linear orbits uses standard Kempf–Ness, as above; see also [Gour–Kraus–Wallach, Appendix A](https://arxiv.org/abs/1609.01327). No claim of general tensor cancellation or an obstruction to proper degeneration with a nonpolystable catalyst.
+
+## Same-format obstruction even with unstable catalysts
+
+[Kempf’s optimal-parabolic theorem](https://annals.math.princeton.edu/1978/108-2/p04) and the shifted GIT description of an optimal leading space ([Hoskins, Prop. 2.18 and projective references](https://doi.org/10.1093/qmath/hat046)) are standard prior inputs. The new combination uses irreducible leg stabilizers to lift the optimal filtration directly from an arbitrary common catalyst, then transfers the orbit-closure comparison to equivalence with the same polystable representative for the shifted action. The centroid Lie obstruction applies to this replacement whether or not it is ordinarily polystable. This proves the stated antichain obstruction even with unstable common catalysts at equal powers and in the same format; it is not a general cancellation theorem, smaller-format restriction bound, exact-rank or Lean result.

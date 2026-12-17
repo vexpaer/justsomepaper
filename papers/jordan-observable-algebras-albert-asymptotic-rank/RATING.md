@@ -1,6 +1,6 @@
-# O.W.L. reassessment · 2026-12-16
+# O.W.L. reassessment · 2026-12-17
 
-**Provisional E / 80**, [policy v1.3](../../RATING_POLICY.md). The E gates are met by the all-power classification and the exact subrank and super-flattening results for size four, and by the independently audited mixed-trace subrank and rank separation, and real size-ten traceless bound. The mixed-trace separation now covers all sizes a≥4, with exact rank growth exponent and a largest-flattening separation for a≥78. The exterior analogue is strict for a≥3 and gives stronger quaternionic size-five and size-six certificates. The six scores are unchanged: the additional cases and reusable block improve the evidence within the same anchors. Classical cubic models and prior spectral bounds are credited separately. No O-gate claim, external acceptance, Lean verification, or globally exhaustive priority claim.
+**Provisional E / 81**, [policy v1.3](../../RATING_POLICY.md). The E gates are met by the all-power classification and the exact subrank and super-flattening results for size four, and by the independently audited mixed-trace subrank and rank separation, and real size-ten traceless bound. The mixed-trace separation now covers all sizes a≥4, with exact rank growth exponent and a largest-flattening separation for a≥78. The exterior analogue is strict for a≥3 and gives stronger quaternionic size-five and size-six certificates. The new common-catalyst transport argument gives a wider proof framework (method 5); the other five anchors are unchanged. Classical cubic models and prior spectral bounds are credited separately. No O-gate claim, external acceptance, Lean verification, or globally exhaustive priority claim.
 
 | Criterion | Score | Evidence |
 | --- | ---: | --- |
@@ -9,7 +9,7 @@
 | Importance | 14 | Exact asymptotic subrank at the explicit tight formats, rank above the full dimensions, and precise limitations of tight extraction in the other cases; new real size-ten traceless separation and strengthened full-format bounds at sizes eleven and twelve |
 | Reach | 15 | Uniform Peirce and Kronecker-product stabilizer criteria, three classical families and Albert, and SLOCC and Waring consequences |
 | History and attention | 6 | Jordan classification, stabilizer and tight-tensor literature, without imputing the full history of a parent conjecture |
-| Method innovation | 4 | Trace-block normal form, Peirce exclusion of transpose-symmetric cubic symmetries, and decomposition of stabilizers across products; full-fiber grade-two refinement and a trace-compensated direct-sum degeneration |
+| Method innovation | 5 | Trace-block normal form, Peirce exclusion of transpose-symmetric cubic symmetries, and decomposition of stabilizers across products; full-fiber grade-two refinement a trace-compensated direct-sum degeneration, and the shifted GIT reduction for arbitrary common catalysts |
 
 The exact ranks and the remaining ambient subranks are not determined. Previous E / 76 remains in Git history.
 
@@ -24,3 +24,5 @@ The full mixed-trace stabilizer classification accounts for the disconnected gro
 The hybrid-product classification now includes all three rank-four replacements, the traceless classical and Albert modules, and mixtures with mixed traces. The antichains grow with the number of copies while having equal maximal asymptotic subrank and a uniform strict rank gap, with common-power and restricted catalyst rigidity. This strengthens the evidence for all-power classification and SLOCC consequences within the previous six anchors; it is not a new exact rank, a general ban on catalysis, or an O-level benchmark resolution. Reassessed **E / 80** (22/19/14/15/6/4); grade counts unchanged.
 
 The centroid-amplification lemma extends antichain inequivalence to every concise catalyst and same-format nondegeneration to every projectively polystable catalyst, including those with nonscalar pairwise intersections. Evidence for reach is stronger, but the six published anchors and grade remain E / 80 (22/19/14/15/6/4); no new rank value, Lean proof, or unrestricted degeneration claim.
+
+The optimal-flag and shifted-Levi argument now removes the polystability restriction for common-catalyst same-format nondegeneration, including initially unstable catalysts. Kempf and shifted GIT are prior ingredients; the transferable proof framework is the irreducible-stabilizer lift and the common polystable replacement. The five other dimensions stay fixed. Reassessed **E / 81** (22/19/14/15/6/5), with unchanged grade counts and no O gate claim.

@@ -8727,16 +8727,16 @@
     "papers/jordan-observable-algebras-albert-asymptotic-rank": {
       "grade": "E",
       "assessment": "provisional",
-      "total": 80,
+      "total": 81,
       "dimensions": {
         "difficulty": 22,
         "originality": 19,
         "importance": 14,
         "reach": 15,
         "history_attention": 6,
-        "method_innovation": 4
+        "method_innovation": 5
       },
-      "basis": "Exact rank-four subranks, uniform mixed-trace separation and hybrid stabilizer classification. Centroid amplification proves antichain inequivalence with any concise catalyst and nondegeneration with every projectively polystable catalyst. Six dimensions reassessed and unchanged; no Lean, general rank value, or claim for proper degeneration with nonpolystable catalysts.",
+      "basis": "Exact rank-four subranks, uniform mixed-trace separation and hybrid stabilizer classification. Centroid amplification and an optimal-flag/shifted-Levi reduction exclude all common nonzero catalysts, even unstable ones, for same-format equal-power Jordan antichains. Method anchor now 5; remaining axes unchanged. No Lean, general catalyst cancellation or new exact rank claim.",
       "assessment_date": "2026-12-17",
       "evidence": [
         "papers/jordan-observable-algebras-albert-asymptotic-rank/paper.tex",

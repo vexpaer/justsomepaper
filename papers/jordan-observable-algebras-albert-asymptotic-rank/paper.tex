@@ -36,14 +36,14 @@
 \title{Asymptotic Rank and Asymptotic SLOCC Irreversibility of Simple Euclidean Jordan Observable Algebras, the Exceptional Albert Algebra, and Bosonic Symmetric Quantum States}
 \author{Ximing Wang}
 \hypersetup{pdfauthor={Ximing Wang}}
-\date{December 16, 2026}
+\date{December 17, 2026}
 
 \renewcommand{\labelitemi}{\ensuremath{\bullet}}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We give asymptotic-rank lower bounds for simple Euclidean Jordan multiplication tensors and the exceptional Cartan cubic. All three classical matrix families, including their traceless restrictions, have rank growth $\Theta(n^{\omega(\C)})$. The traceless rank is above local dimension for all complex sizes $n\ge3$, real-symmetric sizes $n=4$ and $n\ge10$, and all quaternionic sizes $n\ge3$. All three size-four trace cubics have exact asymptotic subrank, respectively $9$, $15$, and $27$, with rank above even the full dimensions. We also classify tightness in every classical traceless tensor power. Large tight torus restrictions give subrank within $O(n)$ of the local dimension in all three families. Rational entropy certificates give rank greater than $29.866$ for the $27$-dimensional Cartan cubic and greater than $28.229$ for the $26$-dimensional traceless Albert trace cubic. The Cartan cubic has tight support and exact asymptotic subrank 27; a tight traceless Albert restriction has exact subrank 25. We compute the independent-leg infinitesimal stabilizer in every Kronecker power, exclude tightness and full-subrank tight degenerations of those powers, and bound coordinate deletion in the finite Pauli grading. The ambient traceless subrank remains unknown. We classify all stabilizer components and the expanded factor multiset for hybrid products of traceless Jordan cubics and mixed traces. At local dimension $729^k$ we construct $k+1$ tensors with full asymptotic subrank and rank strictly above it, with no same-format degeneration between distinct members even after common powers with any projectively polystable catalyst. These bounds imply asymptotic Waring-rank and SLOCC-irreversibility statements in the stated ranges. Exact ranks and unlisted small cases are not determined. No Lean formalization is claimed.
+We give asymptotic-rank lower bounds for simple Euclidean Jordan multiplication tensors and the exceptional Cartan cubic. All three classical matrix families, including their traceless restrictions, have rank growth $\Theta(n^{\omega(\C)})$. The traceless rank is above local dimension for all complex sizes $n\ge3$, real-symmetric sizes $n=4$ and $n\ge10$, and all quaternionic sizes $n\ge3$. All three size-four trace cubics have exact asymptotic subrank, respectively $9$, $15$, and $27$, with rank above even the full dimensions. We also classify tightness in every classical traceless tensor power. Large tight torus restrictions give subrank within $O(n)$ of the local dimension in all three families. Rational entropy certificates give rank greater than $29.866$ for the $27$-dimensional Cartan cubic and greater than $28.229$ for the $26$-dimensional traceless Albert trace cubic. The Cartan cubic has tight support and exact asymptotic subrank 27; a tight traceless Albert restriction has exact subrank 25. We compute the independent-leg infinitesimal stabilizer in every Kronecker power, exclude tightness and full-subrank tight degenerations of those powers, and bound coordinate deletion in the finite Pauli grading. The ambient traceless subrank remains unknown. We classify all stabilizer components and the expanded factor multiset for hybrid products of traceless Jordan cubics and mixed traces. At local dimension $729^k$ we construct $k+1$ tensors with full asymptotic subrank and rank strictly above it, with no same-format degeneration between distinct members even after common powers with any nonzero catalyst. These bounds imply asymptotic Waring-rank and SLOCC-irreversibility statements in the stated ranges. Exact ranks and unlisted small cases are not determined. No Lean formalization is claimed.
 \end{abstract}
 
 \section{Introduction and Historical Context}
@@ -1419,6 +1419,120 @@ quotienting it out the two factors commute. Taking the
 semisimple quotient gives the formula.
 \end{proof}
 
+\begin{lemma}[Instability reduction for a common catalyst]\label{lem:unstable-catalyst}
+Let $T_1,T_2$ be critical tensors of the same local dimensions
+$d_i$, over $\C$. For each $T_j$ assume a subgroup of its
+special-linear stabilizer acts irreducibly on each leg.
+Let $C\ne0$ be any common tensor of the same order.
+If $[T_1\boxtimes C]$ degenerates to $[T_2\boxtimes C]$ in the
+same format, there is a nonzero common tensor $C_*$ such that
+$T_1\boxtimes C_*$ and $T_2\boxtimes C_*$ are equivalent.
+The effective local dimensions of $C_*$ may be smaller than
+those of $C$.
+\end{lemma}
+\begin{proof}
+Write $W_i$ for the catalyst legs, $c_i=\dim W_i$, and use
+the product of special-linear groups on the grouped legs.
+Its projective orbits agree with the general-linear projective
+orbits. Use the trace norm on cocharacters there, and the
+weighted norm $\sum_i d_i\operatorname{tr}(\mu_i^2)$ on
+cocharacters of $\prod_i\operatorname{SL}(W_i)$, writing
+$\mu_i$ also for the Hermitian weight operator in a unitary
+weight basis. The lift of $\mu$ is
+$\lambda_i=I_{d_i}\otimes\mu_i$ and preserves that norm and
+every weight on $T_j\boxtimes C$.
+
+If $C$ is semistable, choose a nonzero polystable $C_*$ in its
+projective semistable orbit closure. In critical representatives
+the product marginals are tensor products, so both
+$[T_j\boxtimes C_*]$ are polystable. They represent the unique
+closed orbits in the corresponding semistable orbit closures.
+The given degeneration implies equality in the ordinary
+projective GIT quotient, hence equivalence as claimed.
+
+Suppose $C$ is unstable. We first check that an optimal
+cocharacter for $C$ lifts to an optimal cocharacter of each
+product. Kempf's optimal-parabolic theorem~\cite{Kempf78}
+makes the optimal flag on each grouped leg invariant under
+every element fixing the tensor. In particular it is invariant
+under the subgroup acting irreducibly on the first factor of
+that leg and trivially on the catalyst. Its invariant subspaces
+are exactly $V_i\otimes F$ for subspaces $F\subset W_i$:
+the isotypic representation is a sum of copies of its simple
+module, whose endomorphisms are scalars. Therefore the optimal
+weighted flag is split by a lifted cocharacter (the local
+trace-zero equations descend after dividing by $d_i$).
+The minimum weight depends only on the weighted filtrations.
+Since lifts preserve the norm and the weight minimum, the
+optimized quotient on each product equals that on $C$.
+Fix one optimal $\mu$ of $C$, take orthogonal weight
+decompositions in the catalyst legs, and set
+$m=m(C,\mu)>0$, the minimum support weight. Both products
+now have the same optimal $\lambda$, flag parabolic $P$, and
+minimal weight $m$.
+
+We record why a degeneration between these two points gives
+a degeneration between their weight-$m$ parts for the common
+Levi $L=Z_G(\lambda)$. The incidence space of a flag
+of that type together with a line in its weight-$\ge m$
+filtration is closed in the product of the flag variety and
+projective tensor space. Its fiber over either tensor line
+is a singleton: any such flag yields a cocharacter with
+the same norm and weight at least $m$, hence is optimal and
+has the unique Kempf parabolic. Thus for any sequence
+$g_n[T_1\boxtimes C]\to[T_2\boxtimes C]$ the flags
+$g_nP$ tend to $P$, by compactness. A local section of $G\to G/P$
+near $P$ gives $h_n\to I$ with $h_nP=g_nP$ and hence
+$h_n^{-1}g_n\in P$. On weight $m$, the unipotent radical
+acts trivially on the quotient of the weight-$\ge m$
+filtration by the higher weights. Taking the weight-$m$
+projective component, defined at the limit, now gives
+$[T_1\boxtimes C_0]\rightsquigarrow_L[T_2\boxtimes C_0]$,
+where $C_0$ is the nonzero weight-$m$ part of $C$.
+
+For clarity, the needed semistable quotient on this leading
+space uses a shifted linearization. On $Z_{\prod\operatorname{SL}(W_i)}(\mu)$
+shift the O(1) linearization rationally by the functional
+$\nu\mapsto m\langle\mu,\nu\rangle_d/\|\mu\|_d^2$
+(clear denominators for an integral linearization). Indeed,
+for any commuting integral cocharacter $\nu$, optimality
+of $\mu$ applied to $\mu+\varepsilon\nu$ for small positive
+rational $\varepsilon$ yields
+\[
+ m(C_0,\nu)\le
+ m\langle\mu,\nu\rangle_d/\|\mu\|_d^2 .
+\]
+Here the weight-$m$ summands still determine the minimum for
+small $\varepsilon$. This is the Hilbert--Mumford semistability
+criterion for the shifted action. The same argument applies to
+the larger Levi with the ordinary trace pairing and $\lambda$.
+These are the standard projective leading-space and shifted
+Kempf--Ness constructions~\cite{Hoskins14}.
+Take $C_*$ in the unique closed orbit inside the shifted semistable
+closure of $[C_0]$ and choose a shifted moment-zero representative.
+Its normalized block marginals are
+\[
+ \rho_i(C_*)=I_{c_i}/c_i+
+                 \frac{m d_i}{\|\mu\|_d^2}\,\mu_i .
+\]
+Indeed off-block entries vanish for a homogeneous $\mu$-weight
+tensor, and pairing the diagonal blocks against traceless
+block-Hermitian operators gives the shift; trace one fixes the
+scalar. Tensoring with the critical marginal $I_{d_i}/d_i$
+gives exactly the larger-Levi moment target
+$I_{d_i c_i}/(d_i c_i)+(m/\|\lambda\|^2)\lambda_i$.
+In particular the two products with $C_*$ are polystable for
+the larger shifted action. Lifting the smaller Levi into $L$
+puts them in the respective semistable orbit closures of the
+two leading lines. The leading-space degeneration just proved
+identifies their points in the larger-Levi shifted quotient,
+so their unique polystable orbits coincide. This proves the
+claimed projective equivalence, and hence ordinary equivalence
+by absorbing a nonzero scalar in one local map.
+If $C_*$ is not concise, restriction to its three flattening
+supports preserves this equivalence.
+\end{proof}
+
 \begin{corollary}[Growing antichains with maximal subrank and rank separation]\label{cor:jordan-antichain}
 Let $F$ denote the $9$-dimensional determinant tensor, so
 $F\simeq D^{\boxtimes2}$. For $k\ge1$ define
@@ -1431,10 +1545,9 @@ $729^k$, exact asymptotic subrank $729^k$, and
 \[
    \Rtilde_\C(X_{k,j})>729^k(11/10)^{6k/5}.
 \]
-After any common positive power and any common concise
-catalyst, different members are inequivalent. If the catalyst
-is projectively polystable, they admit no degeneration in
-either direction.
+After any common positive power and any common nonzero
+catalyst, different members admit no same-format degeneration
+in either direction.
 \end{corollary}
 \begin{proof}
 The two base cubics are tight with full asymptotic subrank by
@@ -1461,12 +1574,22 @@ shows that the unknown catalyst contributes the same multiset
 of simple ideals on both sides and multiplies the Cartan
 multiplicity by its positive number $s$ of centroid blocks.
 Thus distinct values of $j$ give different $E_6$ multiplicities.
-For projectively polystable $C$, take critical representatives:
-their product with the $X$'s has scalar marginals on each grouped
-leg. As above, projective polystability forces every degeneration
-between such same-format products to be an equivalence.
-The statement does not rule out proper degeneration with
-nonpolystable catalysts, approximation, or smaller formats.
+For degeneration, the product groups with one
+$E_6$ acting on each Cartan factor and one common-leg
+$\operatorname{SL}_3$ acting on each volume factor have irreducible
+representations on each local leg and fix the tensors exactly.
+Lemma~\ref{lem:unstable-catalyst} would give equivalence with a
+possibly different common nonzero catalyst $C_*$.
+After restricting $C_*$ to its flattening supports, the same
+$E_6$ count rules out this equivalence.
+For a nonconcise initial catalyst we may first restrict to its
+supports: apply fixed projections to the common target support
+along a convergent sequence of local transforms. Near the
+full-support limit the restricted local maps are invertible
+by full flattening ranks, so the degeneration persists in
+the intrinsic dimensions. The result does not rule out
+non-common catalysts, unequal powers or smaller-format
+conversions.
 \end{proof}
 
 \section{Bosonic Quantum States, Asymptotic Waring Rank, and SLOCC Irreversibility}
@@ -1488,7 +1611,7 @@ For $|\Psi_{M_n(\C)^+}\rangle$, $|\Psi_{\Sym_n(\C)}\rangle$, and $|\Psi_{\Herm_n
 The script \texttt{verify\_rank\_four.py} checks the three size-four polynomial identities on coefficient-determining integer grids. The script \texttt{verify\_triality.py} checks the exceptional marginals and full classical dimensions.
 The independent-leg, common-leg, and centroid rank calculations in Theorem~\ref{thm:albert-nontight}, and all Pauli support coefficients, have separate exact checks in \texttt{verify\_stabilizer.py}.
 The script \texttt{verify\_five\_grade.py} checks the five-grade results and torus supports, including integer-root comparisons and matrix identities.
-The script \texttt{verify\_hybrid\_stabilizers.py} checks the volume factorization on all matrix-unit triples, modular Lie and centroid nullities for the volume and Pfaffian primitives, integer antichain comparisons, and the centroid amplification of alternating volume by GHZ and W catalysts.
+The script \texttt{verify\_hybrid\_stabilizers.py} checks the volume factorization on all matrix-unit triples, modular Lie and centroid nullities for the volume and Pfaffian primitives, integer antichain comparisons, the centroid amplification of alternating volume by GHZ and W catalysts, and exact shifted marginal identities for the unstable W example.
 
 The script \texttt{verify\_strengthened.py} bounds logarithms by rational intervals and checks the four nested witnesses and dimensional comparisons exactly. The original octonion and Clifford numerical diagnostics are retained in \texttt{verify\_round17.py}; their previous numerical bounds are superseded. No Lean formalization is claimed.
 
@@ -1519,6 +1642,10 @@ The script \texttt{verify\_strengthened.py} bounds logarithms by rational interv
 \bibitem{Str94} V.~Strassen, \emph{Algebra and complexity}, First European Congress of Mathematics (1994), 429--446.
 \bibitem{VC15} P.~Vrana and M.~Christandl, \emph{Asymptotic entanglement transformation between W and GHZ states}, J.\ Math.\ Phys.\ \textbf{56} (2015), 022204.
 \bibitem{Zhou26} X.~Zhou, \emph{Asymptotic spectral geometry and the complexity of tensors}, arXiv:2611.38525v3 (Dec.\ 8, 2026).
+\bibitem{Kempf78} G. R. Kempf, \emph{Instability in invariant theory}, Ann. of Math. 108 (1978), 299--316. \url{https://annals.math.princeton.edu/1978/108-2/p04}.
+
+\bibitem{Hoskins14} V. Hoskins, \emph{Stratifications associated to reductive group actions on affine spaces}, Quart. J. Math. 65 (2014), 1011--1047, Proposition 2.18 and its projective antecedents. \url{https://doi.org/10.1093/qmath/hat046}.
+
 \end{thebibliography}
 
 \end{document}

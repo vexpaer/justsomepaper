@@ -1082,7 +1082,7 @@ i.i.d. optimum:
 \[
  C_{\rm shape}=\lim_{d\to\infty}{J(d,d,d)\over 3d}
  =\lim_{K\to\infty}{A_K\over K},\qquad
- {A_K\over K}\le C_{\rm shape}\le {A_K+72\over K}.
+ {A_K\over K}\le C_{\rm shape}\le {A_K+C_*\over K},\qquad C_*<3.97.
 \]
 Indeed, a predetermined first cut shows superadditivity for $A_K$;
 stopping a two-colour block cannot lose to splitting it, even
@@ -1095,13 +1095,51 @@ split and reveals only its child occupancies. Given the initial
 block occupancy and the outside labels, its internal labels are
 uniform, both in the i.i.d. and in the balanced law. Its expected
 local bonus is therefore bounded by the same Bellman function.
-Splitting an original terminal wire across block boundaries can
-lose at most its length in bonus. Charge every crossed boundary
-by the length of that wire. For size $s$ at any fixed boundary there
-are at most $s-1$ possible intervals, each missing some colour with
-probability at most $3(2/3)^s$ under either law. Hence the expected
-charge per boundary is at most
-$3\sum_{s\ge2}s(s-1)(2/3)^s=72$.
+For the boundary charge, cut a terminal wire from left to right
+at each predetermined boundary it crosses. The loss at one cut
+with binary side counts $(l,k)$ and $(r,j)$ (length and count of
+one of the two colours) is
+\[
+ \log_2\frac{\binom{l+r}{k+j}}{\binom l k\binom r j}
+ = F(l,r)-\log_2\!\left[\binom{k+j}{k}
+                     \binom{l+r-k-j}{l-k}\right],
+ \qquad F(l,r)=\log_2\binom{l+r}{l}.
+\]
+These losses telescope exactly. For any omitted colour let $L,R$
+count consecutive positions avoiding it on the two sides of the
+boundary. Then $l\le L$, $r\le R$, and $F$ is increasing in each
+argument. The loss is at most $F(L,R)$; if the two adjacent
+positions have the same non-omitted colour, one of the two
+denominator binomials is at least $2$, so subtract $1$. If the
+four positions nearest the cut (two on each side) all have the
+same non-omitted colour, one can instead subtract $\log_2 3$.
+Indeed, if at least three of the four belong to this piece,
+the shared colour gives a denominator binomial at least $3$.
+Otherwise $l=r=1$, the loss is zero, and $F(L,R)\ge\log_2 6$.
+This nonnegative bound may be summed over the three choices of
+omitted colour, whether or not the boundary cuts a wire.
+
+The mixed finite difference of $F$ at $(a,b)$ for $a,b\ge1$
+is $\log_2((a+b)/(a+b-1))>0$. Under either sampling law,
+\(\Pr(L\ge a,R\ge b)\le(2/3)^{a+b}\); in the balanced law
+this follows from sampling without replacement. The bound summed
+over the omitted colours therefore has limiting per-boundary
+expectation at most
+\[
+ C_* =
+ 3\sum_{s\ge2}(s-1)(2/3)^s\log_2\frac{s}{s-1}
+ -\frac{2}{3}-\frac{2}{27}(\log_2 3-1).
+\]
+Here for each omitted colour the two- and four-match probabilities
+are $2/9$ and $2/81$ in the i.i.d. law; in the balanced law
+they converge to these values by fixed-size sampling. Their
+subtractions are applied cumulatively. At most two end boundaries
+lack four adjacent sites and their contribution divided by total
+length vanishes. The strict bound $C_*<3.97$ uses the first 31
+terms ($s=2,\ldots,32$), a geometric tail from
+$\ln(1+1/(s-1))\le1/(s-1)$, and the rational log enclosure in
+\texttt{verify\_uniform\_boundary.py}.
+
 A deterministic partition also gives the lower comparison, with no
 loss. In the balanced law each fixed-$K$ occupancy converges in law
 to the i.i.d. occupancy; now take the total length and then $K$

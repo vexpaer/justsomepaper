@@ -102,3 +102,34 @@ for k in range(1, 49):
     assert len(signatures) == k+1
 print(f'{determinant_checks} exact determinant coefficients; {checks} modular Lie/centroid nullities; '
       f'{antichain_checks} integer antichain format and exponent checks')
+
+# Here overlaps are computed with independent operators in all legs, including W's nilpotent centroid.
+def centroid_matrix(n, tensor):
+    rows = {}
+    for x, value in tensor.items():
+        for leg in range(3):
+            for j in range(n):
+                y = list(x)
+                y[leg] = j
+                col = leg*n*n+x[leg]*n+j
+                for block in ((0, 1) if leg == 0 else (leg-1,)):
+                    row = rows.setdefault((block, *y), {})
+                    row[col] = row.get(col, 0) + (value if leg == 0 else -value)
+    return list(rows.values())
+
+
+ghz = {(0, 0, 0): 1, (1, 1, 1): 1}
+w = {(1, 0, 0): 1, (0, 1, 0): 1, (0, 0, 1): 1}
+cat_checks = 0
+for C, expected in ((ghz, 4), (w, 5)):
+    P = {tuple(2*a+b for a,b in zip(x,y)): v*u
+         for x,v in volume.items() for y,u in C.items()}
+    for prime in (101, 1009):
+        hc = 12-mod_rank(action_matrix(2,C,'independent'),prime)
+        dt = 12-mod_rank(centroid_matrix(2,C),prime)
+        hp = 108-mod_rank(action_matrix(6,P,'independent'),prime)
+        dp = 108-mod_rank(centroid_matrix(6,P),prime)
+        assert (hc,dt,hp,dp) == (expected,2,expected+16,2), (hc,dt,hp,dp)
+        cat_checks += 4
+assert set(w) == {(1,0,0),(0,1,0),(0,0,1)}
+print(f'{cat_checks} concrete catalyst nullities, including nonscalar semisimple and nilpotent centroid examples')

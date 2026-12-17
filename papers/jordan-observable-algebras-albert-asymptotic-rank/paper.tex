@@ -43,7 +43,7 @@
 \maketitle
 
 \begin{abstract}
-We give asymptotic-rank lower bounds for simple Euclidean Jordan multiplication tensors and the exceptional Cartan cubic. All three classical matrix families, including their traceless restrictions, have rank growth $\Theta(n^{\omega(\C)})$. The traceless rank is above local dimension for all complex sizes $n\ge3$, real-symmetric sizes $n=4$ and $n\ge10$, and all quaternionic sizes $n\ge3$. All three size-four trace cubics have exact asymptotic subrank, respectively $9$, $15$, and $27$, with rank above even the full dimensions. We also classify tightness in every classical traceless tensor power. Large tight torus restrictions give subrank within $O(n)$ of the local dimension in all three families. Rational entropy certificates give rank greater than $29.866$ for the $27$-dimensional Cartan cubic and greater than $28.229$ for the $26$-dimensional traceless Albert trace cubic. The Cartan cubic has tight support and exact asymptotic subrank 27; a tight traceless Albert restriction has exact subrank 25. We compute the independent-leg infinitesimal stabilizer in every Kronecker power, exclude tightness and full-subrank tight degenerations of those powers, and bound coordinate deletion in the finite Pauli grading. The ambient traceless subrank remains unknown. We classify all stabilizer components and the expanded factor multiset for hybrid products of traceless Jordan cubics and mixed traces. At local dimension $729^k$ we construct $k+1$ tensors with full asymptotic subrank and rank strictly above it, with no same-format degeneration between distinct members even after common powers and a class of catalysts. These bounds imply asymptotic Waring-rank and SLOCC-irreversibility statements in the stated ranges. Exact ranks and unlisted small cases are not determined. No Lean formalization is claimed.
+We give asymptotic-rank lower bounds for simple Euclidean Jordan multiplication tensors and the exceptional Cartan cubic. All three classical matrix families, including their traceless restrictions, have rank growth $\Theta(n^{\omega(\C)})$. The traceless rank is above local dimension for all complex sizes $n\ge3$, real-symmetric sizes $n=4$ and $n\ge10$, and all quaternionic sizes $n\ge3$. All three size-four trace cubics have exact asymptotic subrank, respectively $9$, $15$, and $27$, with rank above even the full dimensions. We also classify tightness in every classical traceless tensor power. Large tight torus restrictions give subrank within $O(n)$ of the local dimension in all three families. Rational entropy certificates give rank greater than $29.866$ for the $27$-dimensional Cartan cubic and greater than $28.229$ for the $26$-dimensional traceless Albert trace cubic. The Cartan cubic has tight support and exact asymptotic subrank 27; a tight traceless Albert restriction has exact subrank 25. We compute the independent-leg infinitesimal stabilizer in every Kronecker power, exclude tightness and full-subrank tight degenerations of those powers, and bound coordinate deletion in the finite Pauli grading. The ambient traceless subrank remains unknown. We classify all stabilizer components and the expanded factor multiset for hybrid products of traceless Jordan cubics and mixed traces. At local dimension $729^k$ we construct $k+1$ tensors with full asymptotic subrank and rank strictly above it, with no same-format degeneration between distinct members even after common powers with any projectively polystable catalyst. These bounds imply asymptotic Waring-rank and SLOCC-irreversibility statements in the stated ranges. Exact ranks and unlisted small cases are not determined. No Lean formalization is claimed.
 \end{abstract}
 
 \section{Introduction and Historical Context}
@@ -1356,6 +1356,69 @@ and equality, cancellation and repetition of expanded
 multisets give the catalyst and power claims.
 \end{proof}
 
+\begin{lemma}[Centroid amplification by an arbitrary concise catalyst]\label{lem:catalyst-centroid}
+Let $T,C$ be concise complex three-tensors. Suppose
+$L_i(T)\cap L_j(T)=\C T$ for $i\ne j$, and suppose $T$ is
+critical (all single-leg marginals scalar) in the chosen bases.
+Write $\mathfrak g$ for the affine infinitesimal stabilizer of
+$T$ in the product of the three special-linear Lie algebras,
+and $\mathfrak h$ for the affine infinitesimal stabilizer of
+$C$ in the three general-linear Lie algebras.
+Put $D=L_1(C)\cap L_2(C)\cap L_3(C)$, identified with the
+centroid of $C$. Then the affine stabilizer Lie algebra of
+$T\boxtimes C$ is
+\[
+             (\mathfrak g\otimes D)\rtimes\mathfrak h.
+\]
+If $\mathfrak g$ is semisimple and $D$ has $s$ primitive
+idempotents, its semisimple quotient is
+$\mathfrak g^{\oplus s}\oplus(\mathfrak h/\operatorname{rad}\mathfrak h)$.
+In particular, $s\ge1$, even if $C$ is not polystable.
+\end{lemma}
+\begin{proof}
+Let $U_i\subset L_i(T)$ be the image of the traceless operators.
+The scalar marginal implies $U_i\perp T$, so these are pairwise
+disjoint and $L_i(T)=\C T\oplus U_i$. Under the grouping,
+$L_i(T\boxtimes C)=L_i(T)\otimes L_i(C)$. Project relations to the
+direct summands having first component in $\C T$ or $T^\perp$.
+The former are exactly $\mathfrak h$. For the latter first
+allow coefficient space equal to the whole ambient space of $C$.
+By exactness of tensor product over $\C$ the kernel is $K$ tensored
+with that space, where $K=\ker(\bigoplus_i U_i\to\sum_i U_i)$.
+Each coordinate projection $K\to U_i$ is injective: a vector with
+that coordinate zero gives a relation in the other two disjoint
+spaces. Reinstating the $i$th coefficient restriction $L_i(C)$
+therefore restricts the kernel to $K\otimes L_i(C)$.
+Intersecting all three gives $K\otimes D$. Contraction identifies
+$K$ with $\mathfrak g$.
+
+For $d\in D$ let $d_i$ be its unique representing operator on
+leg $i$. These triples form a unital commutative algebra:
+for $d,e$ the equal actions can be moved through distinct legs,
+showing $d_i e_i C=e_i d_i C$ and that the action of the product
+is independent of $i$. Explicitly, for distinct $i,j,k$,
+$d_i e_i C=e_j d_i C=e_j d_k C=d_k e_i C=e_i d_i C$;
+moving through a third leg also gives equality with $d_j e_j C$.
+Concision then gives equality at the operator level.
+The two vector space summands act by the tuples
+$(A_i\otimes d_i)_i$ and $(I\otimes Z_i)_i$ respectively.
+The first bracket is $[A,B]\otimes de$. The second acts on $D$
+by derivations $d_i\mapsto[Z_i,d_i]$: applying the total $Z$
+action to the common value $d_i C$ verifies the centroid
+identities for the commutators. This proves the asserted
+semidirect product.
+
+For the last assertion the nilradical $N$ of the finite
+commutative algebra $D$ is invariant under these derivations
+(for instance exponentiate the derivation and use invariance
+under every algebra automorphism). Also $D/N\simeq\C^s$ and
+its derivations are zero since they annihilate its idempotents.
+Thus $\mathfrak g\otimes N$ is a nilpotent ideal (iterated
+brackets are in the corresponding powers of $N$), and after
+quotienting it out the two factors commute. Taking the
+semisimple quotient gives the formula.
+\end{proof}
+
 \begin{corollary}[Growing antichains with maximal subrank and rank separation]\label{cor:jordan-antichain}
 Let $F$ denote the $9$-dimensional determinant tensor, so
 $F\simeq D^{\boxtimes2}$. For $k\ge1$ define
@@ -1368,12 +1431,10 @@ $729^k$, exact asymptotic subrank $729^k$, and
 \[
    \Rtilde_\C(X_{k,j})>729^k(11/10)^{6k/5}.
 \]
-Different members admit no degeneration in either direction
-even after any common positive power and any catalyst in
-Theorem~\ref{thm:hybrid}. For this particular antichain the
-catalyst may more generally be any concise, projectively
-polystable tensor whose pairwise single-leg action-space
-intersections are scalar tensor lines.
+After any common positive power and any common concise
+catalyst, different members are inequivalent. If the catalyst
+is projectively polystable, they admit no degeneration in
+either direction.
 \end{corollary}
 \begin{proof}
 The two base cubics are tight with full asymptotic subrank by
@@ -1389,15 +1450,23 @@ point for whichever type occurs more often. Its value on the
 product exceeds $729^k(11/10)^{\max(2j,3(k-j))}$, and the
 exponent is at least $6k/5$. The signatures have exactly
 $2j$ Cartan factors and $6(k-j)$ alternating volume factors.
-For the more general catalyst, apply
-Lemma~\ref{lem:stab-product} to include its Lie algebra and
-pass to the semisimple quotient by the solvable radical.
-The same catalyst contributes the same finite multiset of
-simple ideals on both sides, so the different $E_6$ counts
-still rule out equivalence. Polystability again rules out
-same-format degeneration. The statement concerns these
-finite common-power and catalyst conversions, not approximation
-or conversion into a smaller format.
+For any common positive power $m$, the product $X_{k,j}^{\boxtimes m}$
+is critical and still has scalar pairwise intersections.
+Indeed intersections of the two grouped action spaces are
+the tensor products of their one-factor intersections.
+Its special-linear stabilizer Lie algebra is
+$\mathfrak e_6^{\oplus 2jm}\oplus\mathfrak{sl}_3^{\oplus 6(k-j)m}$
+by Theorem~\ref{thm:hybrid}. Lemma~\ref{lem:catalyst-centroid}
+shows that the unknown catalyst contributes the same multiset
+of simple ideals on both sides and multiplies the Cartan
+multiplicity by its positive number $s$ of centroid blocks.
+Thus distinct values of $j$ give different $E_6$ multiplicities.
+For projectively polystable $C$, take critical representatives:
+their product with the $X$'s has scalar marginals on each grouped
+leg. As above, projective polystability forces every degeneration
+between such same-format products to be an equivalence.
+The statement does not rule out proper degeneration with
+nonpolystable catalysts, approximation, or smaller formats.
 \end{proof}
 
 \section{Bosonic Quantum States, Asymptotic Waring Rank, and SLOCC Irreversibility}
@@ -1419,7 +1488,7 @@ For $|\Psi_{M_n(\C)^+}\rangle$, $|\Psi_{\Sym_n(\C)}\rangle$, and $|\Psi_{\Herm_n
 The script \texttt{verify\_rank\_four.py} checks the three size-four polynomial identities on coefficient-determining integer grids. The script \texttt{verify\_triality.py} checks the exceptional marginals and full classical dimensions.
 The independent-leg, common-leg, and centroid rank calculations in Theorem~\ref{thm:albert-nontight}, and all Pauli support coefficients, have separate exact checks in \texttt{verify\_stabilizer.py}.
 The script \texttt{verify\_five\_grade.py} checks the five-grade results and torus supports, including integer-root comparisons and matrix identities.
-The script \texttt{verify\_hybrid\_stabilizers.py} checks the volume factorization on all matrix-unit triples, modular Lie and centroid nullities for the volume and Pfaffian primitives, and integer antichain comparisons.
+The script \texttt{verify\_hybrid\_stabilizers.py} checks the volume factorization on all matrix-unit triples, modular Lie and centroid nullities for the volume and Pfaffian primitives, integer antichain comparisons, and the centroid amplification of alternating volume by GHZ and W catalysts.
 
 The script \texttt{verify\_strengthened.py} bounds logarithms by rational intervals and checks the four nested witnesses and dimensional comparisons exactly. The original octonion and Clifford numerical diagnostics are retained in \texttt{verify\_round17.py}; their previous numerical bounds are superseded. No Lean formalization is claimed.
 

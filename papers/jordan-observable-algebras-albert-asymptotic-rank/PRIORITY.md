@@ -67,3 +67,7 @@ The new step is the centroid-amplified grouped Lie algebra and its semisimple qu
 ### Critical factors and centroid-profile catalysis obstruction (2026-12-17)
 
 The new optimality argument uses Kempf's adapted parabolic and shifted Kempf–Ness (both prior), but no irreducible stabilizer hypothesis on the critical factor. The upper bound is the moment expectation at a common shifted representative, transported back by the closed weighted-flag incidence. The centroid algebra multiplies on concise products; coding its block dimensions in a polynomial ring gives exact cancellation of this invariant, not cancellation of tensor equivalence itself. This yields a superpolynomial block-profile antichain at dimension 9^k and a GHZ-padded unequal-copy obstruction. No exact rank, global priority guarantee, or Lean.
+
+### Exact exchange of different semistable auxiliaries (2026-12-17)
+
+[Catalysis for multipartite stochastic transformations](https://arxiv.org/abs/1003.3059) and [partial degeneration and aided rank](https://arxiv.org/abs/2212.14095) are related settings; we do not claim to replace their methods. Here the constrained exact same-format problem allows replacing the auxiliary by another of the same format. The new contribution is integral, leg-wise profile divisibility after taking the semistable quotient, and an Eisenstein subfamily giving the matching local cost even for unequal GHZ-padded powers. No claim for exchanged unstable auxiliaries, format-changing restrictions, approximation, or unrestricted priority.

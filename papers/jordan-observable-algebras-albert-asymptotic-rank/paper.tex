@@ -43,7 +43,7 @@
 \maketitle
 
 \begin{abstract}
-We give asymptotic-rank lower bounds for simple Euclidean Jordan multiplication tensors and the exceptional Cartan cubic. All three classical matrix families, including their traceless restrictions, have rank growth $\Theta(n^{\omega(\C)})$. The traceless rank is above local dimension for all complex sizes $n\ge3$, real-symmetric sizes $n=4$ and $n\ge10$, and all quaternionic sizes $n\ge3$. All three size-four trace cubics have exact asymptotic subrank, respectively $9$, $15$, and $27$, with rank above even the full dimensions. We also classify tightness in every classical traceless tensor power. Large tight torus restrictions give subrank within $O(n)$ of the local dimension in all three families. Rational entropy certificates give rank greater than $29.866$ for the $27$-dimensional Cartan cubic and greater than $28.229$ for the $26$-dimensional traceless Albert trace cubic. The Cartan cubic has tight support and exact asymptotic subrank 27; a tight traceless Albert restriction has exact subrank 25. We compute the independent-leg infinitesimal stabilizer in every Kronecker power, exclude tightness and full-subrank tight degenerations of those powers, and bound coordinate deletion in the finite Pauli grading. The ambient traceless subrank remains unknown. We classify all stabilizer components and the expanded factor multiset for hybrid products of traceless Jordan cubics and mixed traces. At local dimension $729^k$ we construct $k+1$ tensors with full asymptotic subrank and rank strictly above it, with no same-format degeneration between distinct members even after common powers with any nonzero catalyst. A centroid block-profile invariant, valid for all critical tensors under common catalysts, gives antichains of size $9^{k^2/2-O(k\log k)}$ at local dimension $9^k$, and also rules out some dimension-matched unequal-copy conversions with a GHZ supplement. These bounds imply asymptotic Waring-rank and SLOCC-irreversibility statements in the stated ranges. Exact ranks and unlisted small cases are not determined. No Lean formalization is claimed.
+We give asymptotic-rank lower bounds for simple Euclidean Jordan multiplication tensors and the exceptional Cartan cubic. All three classical matrix families, including their traceless restrictions, have rank growth $\Theta(n^{\omega(\C)})$. The traceless rank is above local dimension for all complex sizes $n\ge3$, real-symmetric sizes $n=4$ and $n\ge10$, and all quaternionic sizes $n\ge3$. All three size-four trace cubics have exact asymptotic subrank, respectively $9$, $15$, and $27$, with rank above even the full dimensions. We also classify tightness in every classical traceless tensor power. Large tight torus restrictions give subrank within $O(n)$ of the local dimension in all three families. Rational entropy certificates give rank greater than $29.866$ for the $27$-dimensional Cartan cubic and greater than $28.229$ for the $26$-dimensional traceless Albert trace cubic. The Cartan cubic has tight support and exact asymptotic subrank 27; a tight traceless Albert restriction has exact subrank 25. We compute the independent-leg infinitesimal stabilizer in every Kronecker power, exclude tightness and full-subrank tight degenerations of those powers, and bound coordinate deletion in the finite Pauli grading. The ambient traceless subrank remains unknown. We classify all stabilizer components and the expanded factor multiset for hybrid products of traceless Jordan cubics and mixed traces. At local dimension $729^k$ we construct $k+1$ tensors with full asymptotic subrank and rank strictly above it, with no same-format degeneration between distinct members even after common powers with any nonzero catalyst. A centroid block-profile invariant, valid for all critical tensors under common catalysts, gives antichains of size $9^{k^2/2-O(k\log k)}$ at local dimension $9^k$, and yields an Eisenstein subfamily with a sharp local auxiliary-exchange cost for unequal powers padded with GHZ. These bounds imply asymptotic Waring-rank and SLOCC-irreversibility statements in the stated ranges. Exact ranks and unlisted small cases are not determined. No Lean formalization is claimed.
 \end{abstract}
 
 \section{Introduction and Historical Context}
@@ -1740,6 +1740,120 @@ supplies the stated excess over $D$. Finally the different
 block profiles are distinguished by
 Proposition~\ref{prop:critical-block-invariant}, also with
 common powers and arbitrary nonzero common catalysts.
+\end{proof}
+
+
+
+\subsection{Exact cost of exchanging different semistable auxiliaries}
+
+In the previous result the same auxiliary is returned unchanged.
+Allowing it to be replaced can make a same-format transformation
+possible, but the block invariant can then force the new
+auxiliary to carry a full copy of the opposite profile.
+
+\begin{proposition}[Divisibility for an auxiliary exchange]
+\label{prop:critical-auxiliary-cost}
+Let $T,U$ be critical complex tensors of order at least three.
+In one chosen leg $i$, encode each centroid block of local
+dimension $d$ by $\prod_p z_p^{v_p(d)}$, summing over blocks,
+and write $P_T,P_U$ for the resulting polynomials over $\Z$.
+Suppose they are relatively prime nonconstant primitive
+polynomials. Let $C,C'$ be semistable in their respective full
+formats. If
+\[
+ T^{\boxtimes a}\boxtimes\GHZ_g\boxtimes C
+ \ \leadsto\
+ U^{\boxtimes b}\boxtimes\GHZ_h\boxtimes C'
+\]
+is a same-format degeneration, where $a,b,g,h\ge1$, then the
+local dimension of $C$ in leg $i$ is divisible by
+$(\dim_i U)^b$, and that of $C'$ by $(\dim_i T)^a$.
+The statement applies separately to every leg satisfying the
+same relative-primality condition.
+\end{proposition}
+
+\begin{proof}
+A semistable tensor has a critical representative of its
+closed projective orbit in the semistable locus, by the
+Kempf--Ness correspondence~\cite{BGOWW18}. Replacing $C,C'$ by those
+representatives preserves their ambient formats. A grouped
+product of critical tensors is critical, as its normalized
+marginals are tensor products of normalized marginals.
+Consequently the source and target products have semistable
+closed representatives obtained by these two replacements.
+Same-format projective degeneration between semistable tensors
+preserves their quotient point; the unique closed
+representatives are equivalent. Thus, writing $P_{C_*},P_{C'_*}$
+for the one-leg profiles after replacement, the multiplicativity
+proved in Proposition~\ref{prop:critical-block-invariant} gives
+\[
+         gP_T^a P_{C_*}=hP_U^b P_{C'_*}.
+\]
+This is an equality over $\Z$, not just an equality of the
+numbers of blocks. In the integer polynomial ring no
+nonconstant primitive irreducible factor divides the constants
+$g,h$, and no factor of $P_T$ is shared by $P_U$.
+Unique factorization therefore gives
+$P_U^b\mid P_{C_*}$ and $P_T^a\mid P_{C'_*}$ with \emph{integral}
+polynomial quotients. Evaluating $z_p=p$ gives the asserted
+divisibilities, because the one-leg block dimensions sum to the
+full local dimension. For semistable but noncritical auxiliaries
+one needs the profiles of the closed representatives, not
+invariance of their original profiles.
+\end{proof}
+
+\begin{corollary}[A large family with a sharp exchange cost]
+\label{cor:sharp-critical-auxiliary-cost}
+In square local format $D=9^k$, a subfamily of the size
+$9^{k^2/2-O(k\log k)}$ construction above has the following
+stronger property. For distinct $T,U$ in the subfamily and any
+positive $a,b$, pad the shorter grouped power with a GHZ of
+dimension $D^{|a-b|}$ (no padding for $a=b$). The two padded
+powers cannot degenerate in either direction with an unchanged
+nonzero auxiliary of any kind. If instead two semistable
+auxiliaries of the same format may be exchanged, the least
+possible local dimension in every leg is exactly
+$D^{\max(a,b)}$, attained simultaneously in all legs. The
+asymptotic rank and subrank bounds of
+Corollary~\ref{cor:jordan-centroid-partitions} still apply.
+\end{corollary}
+
+\begin{proof}
+Retain the reserved block $F^{\boxtimes(k-1)}$. Require
+$m_1\equiv2\pmod4$ and $m_j\equiv0\pmod4$ for the other
+variable blocks, with $J\ge1$ as holds for sufficiently large
+$k$. The original range
+$0\le m_j\le\lfloor D/(2k9^j)\rfloor$ loses at most a fixed
+factor per variable in the count. In each leg the polynomial is
+\[
+          P_T(X)=m_0+\sum_{j=1}^{J}m_j X^{2j}+X^{2(k-1)},
+          \qquad X=z_3,
+          \qquad P_T(3)=D.
+\]
+Since every $9^j\equiv1\pmod4$, the number $m_0$ of unit blocks
+is $2\pmod4$. Eisenstein's criterion at $2$ makes this monic
+polynomial irreducible over $\Z$; it remains prime after
+adjoining other prime variables. Distinct multiplicity choices
+give distinct monic polynomials, hence pairwise coprime
+profiles. The additional congruences preserve the reserved
+block and leave the tensor-rank arguments unchanged.
+
+For the padded powers, their profile polynomials still have
+different nonconstant prime factors after raising to either
+positive power. GHZ padding only multiplies by a positive integer.
+Proposition~\ref{prop:critical-block-invariant} thus rules out
+every common nonzero auxiliary, semistable or not.
+If auxiliaries are exchanged, apply
+Proposition~\ref{prop:critical-auxiliary-cost} in each leg.
+The two auxiliaries have matching leg dimensions, so each
+dimension must be at least $D^{\max(a,b)}$. Equality is attained:
+on the source supply the entire padded target, and on the
+target supply the entire padded source. Both are critical and the
+two grouped products are equivalent by swapping the factors.
+The conclusion concerns exact same-format projective degeneration
+and semistable \emph{distinct} auxiliaries; it is not a statement
+about approximate rates, format-changing restrictions or
+exchanges of unstable auxiliaries.
 \end{proof}
 
 

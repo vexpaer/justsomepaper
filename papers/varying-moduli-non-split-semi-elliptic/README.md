@@ -100,3 +100,9 @@ Theorem 2.34 covers the remaining dyadic determinant-square case: an image conta
 ## Composite cyclic isogeny quotients
 
 Theorem 2.35 gives an exact *product*, rather than a sum, of the local rank increments for raw half-period sigma triples in a rectangular box of mixed-prime cyclic quotients. It works at any prescribed finite set of primes, including 2 and bad-reduction primes, above a fixed cutoff, relative to the shallow boundary and any fixed finitely generated multiplicative group. One child per parent can be omitted independently at each prime. [The mixed-prime verifier](verify_mixed_prime_sigma.py) checks the CRT Fourier factor and tensor child projections exactly, and independently checks the composite trace numerically. This is multiplicative rank, not algebraic independence or a repair of the main inequality.
+
+### Mixed-prime Serre boxes
+
+Theorem 2.37 gives the exact relative rank
+`(d/2) × product over p of [(p²−1)(p^(2n_p−2)−p^(2A−4))]`
+for complete composite-order primitive Serre rows in a deep rectangular box, under **independent full local Galois images** at the prescribed primes. The signed child omissions give an explicit basis. The alternating strip constants factor with their CRT phases: if the conductor is square-free, their combined magnitude is exactly `1/sqrt(f)` times the horizontal main term; otherwise they vanish. Under the stated separate Baker-field image hypothesis, this Serre rank adds to the mixed cyclic sigma rank. See [the finite verifier](verify_mixed_prime_serre.py). This is multiplicative independence, not polynomial independence or a repair of the original field inequality; the manuscript remains **Pending**.

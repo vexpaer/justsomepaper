@@ -286,3 +286,9 @@ Theorem 2.34 extends the precise rank to the determinant-one-modulo-eight subgro
 ## Mixed-prime cyclic quotient boxes
 
 At interior depths $a_p$ the new half-period triples contribute exactly $3\prod_p (p^2-1)p^{a_p-2}$ directions relative to lower multidegrees and the shallow boundary; summing over a rectangle gives the product of the local sums. The simultaneous primitive Fourier coefficient has main factor $\prod_p(1-p^{-2})$, evaluated by a coprime Ramanujan sum. Independent local action and the fixed Baker coordinate field separate these directions, with no assertion about mixed-prime Serre factors. A noncyclic kernel reduces to a cyclic kernel by an integer homothety and supplies no extra sigma directions once that cyclic quotient is included. The archived general field bound remains false as printed.
+
+### Mixed-prime Serre box audit
+
+Theorem 2.37 uses only full, independently available local GL₂ factors, not arbitrary open subgroups. Unlike a sum of separate prime-power Serre ranks, the top spaces are tensor products of local new-level spaces. Global oddness, not oddness in each factor, governs the sign quotient. For square-free conductor the exact phases of the constant-strip terms are needed: alternating before taking absolute values produces `(p−conj(χ₀(p)))/(p−1)` at each prime outside the conductor. These factors cancel in modulus against the horizontal Euler factors, leaving the strict (f^{-1/2}) loss. The result is a proven multiplicative-rank specialization and leaves the counterexample to the original displayed field bound unchanged.
+
+O.W.L. v1.3 reassessment (2026-12-17): the new proved calculation broadens the strongest fixed-curve specialization. Its full-image hypothesis and multiplicative-only conclusion leave the paper's main field bound false as printed. No numerical manuscript grade is assigned and no O gate is claimed.

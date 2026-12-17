@@ -55,7 +55,7 @@
 \maketitle
 
 \begin{abstract}
-This draft studies the varying-moduli non-split semi-elliptic problem and the Weierstrass $\sigma$-conjecture using the proposed arithmetic-monodromy framework. The general displayed field bound is false as printed: it counts split toric logarithms without including them in the field. The accompanying audit gives an explicit half-period counterexample and an exact comparison of the Serre and raw sigma fields after adjoining the missing exponential factors. Separate functional theorems give the exact transcendence degree of raw sigma values at torsion sections and their joint rank with normalized Serre factors, by comparing growth at cusps or along parabolic orbits. The cusp method also gives non-torsion results on fixed real Betti sections and an exact joint local rank formula for moving raw sigma and Serre factors, including arbitrarily large joint rank on algebraic Legendre multisections. A separate numerical CM benchmark recovers the modular nome from three half-period sigma values and gives exact relative rank one for the square and hexagonal cases. For a fixed numerical elliptic curve the Serre values of increasing torsion order have unbounded multiplicative rank modulo algebraic numbers. At fixed CM moduli adjoining raw torsion sigma values to a torsion Serre collection adds one multiplicative rank in the square and hexagonal cases, and two or three otherwise. Along a single inert-prime CM isogeny tower the raw torsion sigma values themselves have unbounded multiplicative rank. Without CM, a good supersingular tower instead gives joint multiplicative rank at least three per quotient level minus a uniform loss of six, with the fixed Serre rank added. A simultaneous version across finitely many CM and non-CM curves gives the sum of these per-level contributions up to a bounded global loss, without assuming independence of the base periods. A finite deletion set works for unbounded coprime Serre families. For non-CM curves, Fourier and sign separation give joint Serre and sigma growth on the same branching family over any sufficiently large prime, with a bounded loss only on the sigma side. The complete tree retains every Serre value, and the earlier sigma rows reduce to the terminal rows and three common base directions. The Serre family also admits a complete terminal row of primitive horizontal generators up to sign, or an equally large selection distributed through all depths. At sufficiently large primes, the entire primitive torsion row modulo sign in fact gives an exact Serre basis, and the completed zeta trace recovers all lower rows. On the sigma side all cyclic branches compress to one common base triple and all but one terminal quotient per prime. Baker coordinates and local Galois separation give the exact joint multiplicative rank for this all-cyclic family, with no loss beyond the intrinsic rank of that base triple. At prescribed primes, including two and bad-reduction primes, the full deep cyclic tails have exact relative sigma rank, with one omitted child per parent. At the same prescribed primes, central characters separate an explicitly selected Serre grid with size a fixed positive fraction of the full primitive row from all cyclic sigma values. With full local image at a prescribed prime, the complete deep primitive Serre rows have exact relative rank, also at two. At an odd prime it suffices that the image contain the determinant-square subgroup; this uses rationality to handle the split conductor-$p$ components. At two the determinant-one-modulo-eight subgroup also suffices, by an analysis of the last three congruence layers. The general arithmetic bounds remain unproved; no Lean formalization is claimed.
+This draft studies the varying-moduli non-split semi-elliptic problem and the Weierstrass $\sigma$-conjecture using the proposed arithmetic-monodromy framework. The general displayed field bound is false as printed: it counts split toric logarithms without including them in the field. The accompanying audit gives an explicit half-period counterexample and an exact comparison of the Serre and raw sigma fields after adjoining the missing exponential factors. Separate functional theorems give the exact transcendence degree of raw sigma values at torsion sections and their joint rank with normalized Serre factors, by comparing growth at cusps or along parabolic orbits. The cusp method also gives non-torsion results on fixed real Betti sections and an exact joint local rank formula for moving raw sigma and Serre factors, including arbitrarily large joint rank on algebraic Legendre multisections. A separate numerical CM benchmark recovers the modular nome from three half-period sigma values and gives exact relative rank one for the square and hexagonal cases. For a fixed numerical elliptic curve the Serre values of increasing torsion order have unbounded multiplicative rank modulo algebraic numbers. At fixed CM moduli adjoining raw torsion sigma values to a torsion Serre collection adds one multiplicative rank in the square and hexagonal cases, and two or three otherwise. Along a single inert-prime CM isogeny tower the raw torsion sigma values themselves have unbounded multiplicative rank. Without CM, a good supersingular tower instead gives joint multiplicative rank at least three per quotient level minus a uniform loss of six, with the fixed Serre rank added. A simultaneous version across finitely many CM and non-CM curves gives the sum of these per-level contributions up to a bounded global loss, without assuming independence of the base periods. A finite deletion set works for unbounded coprime Serre families. For non-CM curves, Fourier and sign separation give joint Serre and sigma growth on the same branching family over any sufficiently large prime, with a bounded loss only on the sigma side. The complete tree retains every Serre value, and the earlier sigma rows reduce to the terminal rows and three common base directions. The Serre family also admits a complete terminal row of primitive horizontal generators up to sign, or an equally large selection distributed through all depths. At sufficiently large primes, the entire primitive torsion row modulo sign in fact gives an exact Serre basis, and the completed zeta trace recovers all lower rows. On the sigma side all cyclic branches compress to one common base triple and all but one terminal quotient per prime. Baker coordinates and local Galois separation give the exact joint multiplicative rank for this all-cyclic family, with no loss beyond the intrinsic rank of that base triple. At prescribed primes, including two and bad-reduction primes, the full deep cyclic tails have exact relative sigma rank, with one omitted child per parent. At the same prescribed primes, central characters separate an explicitly selected Serre grid with size a fixed positive fraction of the full primitive row from all cyclic sigma values. With full local image at a prescribed prime, the complete deep primitive Serre rows have exact relative rank, also at two. At an odd prime it suffices that the image contain the determinant-square subgroup; this uses rationality to handle the split conductor-$p$ components. At two the determinant-one-modulo-eight subgroup also suffices, by an analysis of the last three congruence layers. Composite boxes give product ranks for raw sigma and, under independent full local images, for Serre factors. The general arithmetic bounds remain unproved; no Lean formalization is claimed.
 \end{abstract}
 
 \section{Introduction and Main Results}
@@ -3781,9 +3781,182 @@ rational exponent span modulo algebraic factors.
 \end{corollary}
 
 The result concerns only multiplicative rank of half-period sigma
-values on fixed-curve algebraic isogeny quotients. It says nothing
-about algebraic independence of those values, a mixed-prime Serre
-rank, or the general field inequality in the archived draft.
+values on fixed-curve algebraic isogeny quotients. It does not address
+algebraic independence or the general field inequality. The next theorem
+treats mixed-prime Serre rank under a separate image hypothesis.
+
+\subsection{Exact mixed-prime Serre rank under independent full local images}
+\label{sec:mixed-prime-serre-boxes}
+
+\begin{theorem}\label{thm:mixed-prime-serre-boxes}
+Keep the non-CM algebraic elliptic curve and the fixed rationally independent
+elliptic logarithms $P_1,\ldots,P_d$ from
+Theorem~\ref{thm:fixed-full-local-image}. Let $\mathcal P$ be a fixed finite
+set of at least two primes, and suppose the product of the full
+$\operatorname{GL}_2(\mathbb Z_p)$ factors, $p\in\mathcal P$, is available
+over the curve's number field of definition. For suitable $A\ge3$ and
+arbitrary terminal depths $n_p\ge A$, take the Serre factors at all
+torsion points of exact order $q=\prod_p p^{a_p}$, modulo global sign,
+for $0\le a_p\le n_p$, retaining only defined nonzero factors at nonzero torsion points.
+Relative to the Serre factors with some $a_p<A$ and
+to algebraic numbers, the interior of the box has exact multiplicative
+rank
+\[
+ \frac d2\prod_{p\in\mathcal P}\sum_{a=A}^{n_p}(p^2-1)^2p^{2a-4}
+   =\frac d2\prod_{p\in\mathcal P}(p^2-1)
+                          (p^{2n_p-2}-p^{2A-4}).
+\]
+In every interior multi-depth choose in each local primitive parent
+fiber one child to omit, equivariantly for sign, then take the product
+of the retained children modulo global sign. These factors form a
+relative basis.
+
+If the same full independent factors are available over the fixed
+Baker coordinate field used in Theorem~\ref{thm:mixed-prime-sigma-boxes},
+one can add that theorem's exact mixed cyclic sigma rank to the displayed
+Serre rank, relative to the two shallow boundaries and the fixed
+comparison group. This includes $2$ and bad reduction whenever the
+full-image hypothesis holds; it is not a claim for arbitrary open images,
+polynomial independence, or the original general field inequality.
+\end{theorem}
+
+\begin{proof}
+Use the normalized completed profile $\beta_q(v)=\Omega B(\Omega(x+y\tau)/q)$
+at a primitive column $v=(x,y)$. By CRT the permutation space is the
+tensor product of the local primitive-column spaces. At prime $p$
+the central-unit character $\chi_p$ has conductor $p^{b_p}$, with
+$b_p=0$ allowed for the trivial character. The Mackey calculation in
+Theorem~\ref{thm:primitive-serre-rows} applies as written for $b_p>0$.
+If $b_p=0$, every double coset contributes, including the interchange
+coset, so the endomorphism dimension is $a_p+1$. The filtration starts
+with the constant space at level zero and then has dimensions
+$p^j+p^{j-1}$ for $1\le j\le a_p$. As before the successive summands
+are irreducible and nonisomorphic. The new-level summand is the
+kernel of reduction to the preceding level, except when $b_p=a_p$,
+when it is the entire character component. Thus the product of
+new-level spaces is multiplicity-free. In the global odd part we
+need only test summands for characters $\chi=\prod_p\chi_p$ with
+$\chi(-1)=-1$.
+
+Put $f=\prod_p p^{b_p}$ and write $\chi_0$ for the primitive
+character inducing $\chi$. Let $I=\{p:b_p<a_p\}$. A vector in the
+required tensor summand is obtained by applying the scalar-character
+projections to the horizontal column at primes not in $I$, and to
+the difference between the horizontal column and its shift by
+$(0,q/p)$ at primes in $I$. These two columns have the same parent.
+For $S\subset I$ let $y_S=\sum_{p\in S}q/p$. Consequently the evaluation
+of the selected vector is the alternating sum of the scalar sums at
+$(1,y_S)$, weighted by $\chi(r)$ for $r\in(\mathbb Z/q\mathbb Z)^\times$.
+Distinct choices in the product expansion give exactly these
+global columns by CRT.
+
+The horizontal cotangent main term is
+\[
+ H_q=2q L(1,\chi)
+     =\frac{q}{f}H_f\prod_{p\mid q,\ p\nmid f}(1-\chi_0(p)/p),
+     \qquad H_f=2fL(1,\chi_0).
+\]
+The first identity follows by pairing opposite residues in the
+partial fraction series for cotangent, and hence also holds for
+imprimitive odd characters. The remaining horizontal Fourier series
+and the nonconstant part of every shifted strip are uniformly
+$o(|H_q|)$ as the depths become large. Here are details of this
+uniformity. In the estimates below lattice-dependent constants refer to the
+fixed lattice of the curve. Let $R=\prod_{p\mid q,\ p\nmid f}p$ and $l=fR$.
+For $S\ne\varnothing$ put $D=\prod_{p\in S}p$ and $k_S=\sum_{p\in S}D/p$.
+The strip height is the residue of $rk_S$ modulo $D$, divided by $D$;
+it is strictly between zero and one because $k_S$ is a unit.
+On each such residue class the lifts modulo $q$ of units modulo $l$
+kill frequencies not divisible by $q/l$. The remaining restricted
+Gauss sums modulo $l$ are $O_{\mathcal P}(\sqrt f)$: use the additive
+filter modulo $D\mid l$, CRT for the coprime $f,R$, the primitive Gauss
+bound at $f$, and the trivial bound at the fixed $R$. The strip Fourier
+coefficients are $O_L(e^{-c|j|/D})$ at frequency $j\ne0$, for $c>0$,
+by the convergent zeta expansion used in
+Theorem~\ref{thm:fixed-full-local-image}. Horizontally the same estimate
+holds for the series after removing the cotangent term, with $D=1$.
+Thus the error is
+\[
+ O_{L,\mathcal P}\left(\frac ql\sqrt f\,
+    \frac{e^{-c q/(lD)}}{1-e^{-c q/(lD)}}\right).
+\]
+The classical bound $|L(1,\chi_0)|\gg f^{-1/4}$ used above and
+the fixed Euler factors give $|H_q|\gg_{\mathcal P}q f^{-1/4}$.
+Since $D,R$ are bounded in the fixed prime set, the quotient of
+the error by $|H_q|$ tends uniformly to zero (split into
+$f\ge\sqrt q$ and $f<\sqrt q$).
+
+It remains essential to sum the \emph{phases} of the constant strip
+terms before comparing with $H_q$. Let $s_D(h)=h/D-1/2$ for
+$1\le h<D$ and $s_D(0)=0$. Apart from the common factor $2\pi i$,
+the strip constant is the scalar sum of $s_D(rk_S\bmod D)$.
+It vanishes unless $f\mid D$, by character orthogonality along
+the reduction of unit groups. Thus if $f$ is not square-free there
+is no constant correction. Otherwise write $F=\{p:p\mid f\}$.
+All $a_p\ge3$ now give $I=\mathcal P$, and only $S\supset F$
+contributes. Put $k_F=\sum_{p\in F}f/p$ and
+$S_f=\sum_{h\in U_f}\chi_0(h)s_f(h)$. The change of residue
+$h=rk_S$ contributes $\overline{\chi_0(k_S)}$. If $D=fB$, then
+$k_S\equiv Bk_F\pmod f$. Moreover
+\[
+ \sum_{h\in U_D}\chi_0(h)s_D(h)
+     =S_f\prod_{p\mid B}(1-\chi_0(p)).
+\]
+This follows by inclusion--exclusion at the primes of $B$ and
+the multiplication identity $\sum_{j=0}^{u-1}s_{uv}(h+jv)=s_v(h)$.
+The lifts to units modulo $q$ contribute $\varphi(q)/\varphi(D)$.
+The alternating sum of all strip constants is therefore
+\[
+ 2\pi i\,(-1)^{|F|}\overline{\chi_0(k_F)}
+     \frac{\varphi(q)}{\varphi(f)} S_f
+        \prod_{p\notin F}\frac{p-\overline{\chi_0(p)}}{p-1}.
+\]
+For a primitive odd character at $f$, finite Fourier transformation
+of the sawtooth gives $|2\pi i S_f|=|H_f|/\sqrt f$:
+at a nonzero frequency its transform is $i\cot(\pi k/f)/2$,
+and the primitive Gauss factor vanishes at nonunits and otherwise
+has modulus $\sqrt f$. This is the same calculation as in
+Theorem~\ref{thm:fixed-full-local-image}, valid also for composite $f$.
+Using $|p-\overline{\chi_0(p)}|=|p-\chi_0(p)|$, the absolute value of
+the entire constant correction divided by $|H_q|$ is exactly
+$1/\sqrt f$. Since oddness gives $f\ge3$, this leaves a fixed positive
+gap. The tested alternating sum is nonzero for sufficiently deep
+multi-depths. The equivariant translated evaluation is therefore
+injective on the product of new-level spaces in the odd part.
+In particular, one need not assume that each local character is odd.
+
+For the rank statement, take a componentwise maximal multi-depth
+in a putative relation and apply the complements of last-kernel
+averaging in every local coordinate. This annihilates the boundary
+and other multi-depths not above the selected one; by maximality
+the latter include every other nonzero interior multi-depth.
+A last congruence kernel is transitive on each local parent
+fiber. A last-fiber top projection is identity minus averaging. Its kernel
+consists of the parent-constant arrays. The retained children project
+to a basis of the corresponding new-level quotient, compatibly with global sign. The projection
+therefore forces every retained coefficient at the selected
+multi-depth to vanish. The completed-zeta distribution relation
+$\sum_{T\in E[p]} B(z+T)=pB(pz)$ works with all other local depths
+fixed and expresses every omitted child from the retained
+family and the lower depths as in the sigma box argument.
+At each $p$ the unsigned local new-level dimension is
+$(p^2-1)^2p^{2a_p-4}$. Local sign acts freely on the primitive
+vectors at the two depths used, so its trace on their difference
+is zero. Global sign on the product of new-level spaces also has
+trace zero. Its odd dimension is therefore half the product.
+
+Finally use the same elliptic--toric separation as in
+Theorem~\ref{thm:fixed-full-local-image} for the $d$ independent
+logarithms. For the joint statement pass to the fixed Baker
+coordinates and subtract the translate by global $-I$: it
+negates all Serre profiles while fixing all cyclic sigma
+kernel sums. Joint boundary terms behave in the same way.
+The product new-level tests above eliminate the Serre coefficients,
+and Theorem~\ref{thm:mixed-prime-sigma-boxes} then eliminates the
+independent sigma coefficients. All translations apply to the
+algebraic coordinate equations, not the periods.
+\end{proof}
+
 
 \section{Varying-Moduli Legendre Family and Exact Serre Maurer--Cartan Cancellation}
 

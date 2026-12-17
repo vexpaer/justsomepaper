@@ -111,3 +111,7 @@ The contribution is the exact fixed-prime Serre relative rank under this index-f
 ## Mixed-prime rank scope (2026-12-17)
 
 Theorem 2.35 extends the separate prime-power ranks to multiplicative rank on boxes of mixed cyclic isogeny quotients with fixed prescribed primes. Its classical inputs are the isogeny trace, CRT, the coprime Ramanujan sum, and Serre–Baker–Schneider as cited in the manuscript. The new comparison is the simultaneous primitive Fourier nonvanishing and resulting product rank, not a priority claim on those tools, half-period identities, polynomial independence, or the general conjecture. O.W.L. remains Pending.
+
+### Composite primitive Serre tails
+
+The new box result combines the manuscript's prime-power Mackey layers with a CRT calculation on the completed zeta profile. The crucial alternating factor is the aggregate square-free-conductor sawtooth phase; the prime-power cases alone do not supply it. Classical inputs are the [Weierstrass zeta Fourier series (DLMF §23.8)](https://dlmf.nist.gov/23.8), the finite Gauss-sum/cotangent identity, and the standard distribution relation. The proof establishes a relative multiplicative rank only under independent full local Galois images. No claim is made that algebraic independence, priority against all literature, arbitrary open images, or the main varying-moduli conjecture has been proved.

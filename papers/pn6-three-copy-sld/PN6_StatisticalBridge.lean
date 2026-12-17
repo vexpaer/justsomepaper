@@ -700,6 +700,65 @@ theorem threeCopy_physical_equality (C : Matrix (Fin 12) (Fin 12) ℝ)
   · intro i j
     simpa only [paired_born_probability] using hCov i j
 
+
+/-! ## Exact rank and copy-dependent SLD information -/
+
+theorem base_rank_four : (supportState 4 : BaseMatrix).rank = 4 := by
+  rw [supportState_eq_diagonal, Matrix.rank_diagonal]
+  let e : {i : BaseIndex // (match i with
+    | Sum.inl _ => (((4 : ℝ)⁻¹ : ℝ) : ℂ)
+    | Sum.inr _ => 0) ≠ 0} ≃ Fin 4 :=
+    { toFun := fun x => match x with
+        | ⟨Sum.inl a, _⟩ => a
+        | ⟨Sum.inr _, h⟩ => False.elim (h rfl)
+      invFun := fun a => ⟨Sum.inl a, by norm_num⟩
+      left_inv := by
+        rintro ⟨a, ha⟩
+        rcases a with a | a
+        · rfl
+        · exact False.elim (ha rfl)
+      right_inv := fun _ => rfl }
+  exact Fintype.card_congr e
+
+theorem family_rank_four (C : Matrix (Fin 12) (Fin 12) ℝ)
+    (θ : Fin 3 → ℝ) : (family C θ).rank = 4 := by
+  rw [family_rank_constant, base_rank_four]
+
+theorem two_copy_fisher (C : Matrix (Fin 12) (Fin 12) ℝ)
+    (hC : C * Cᴴ = (1 / 20 : ℝ) • h20Explicit) (i j : Fin 3) :
+    ((familyTwo C (fun _ => 0) *
+      (blockSLD (twoCopyBlock C) i * blockSLD (twoCopyBlock C) j)).trace).re =
+      (19 / 10 : ℝ) * (if i = j then 1 else 0) := by
+  rw [familyTwo_zero, blockSLD_fisher_eq_partialTrace]
+  simp_rw [twoCopyBlock_gram_re C hC]
+  rw [twoCopyGram_partialTrace]
+  ring
+
+theorem threeBlock_gram_re (C : Matrix (Fin 12) (Fin 12) ℝ)
+    (hC : C * Cᴴ = (1 / 20 : ℝ) • h20Explicit)
+    (i j : Fin 3) (a b : Fin 64) :
+    ((threeBlock C * (threeBlock C)ᴴ) (i,a) (j,b)).re =
+      threeCopyGram (i,a) (j,b) := by
+  have h := congrArg (fun X : Matrix (Fin 3 × Fin 64) (Fin 3 × Fin 64) ℝ =>
+    X (i,a) (j,b)) (threeCopySLDBlock_gram C hC)
+  simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, star_trivial,
+    stackedSLDBlock] at h
+  simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, Complex.re_sum,
+    threeBlock, Complex.mul_re, Complex.star_def, Complex.conj_re,
+    Complex.conj_im, Complex.ofReal_re, Complex.ofReal_im, neg_zero,
+    mul_zero, sub_zero]
+  exact h
+
+theorem three_copy_fisher (C : Matrix (Fin 12) (Fin 12) ℝ)
+    (hC : C * Cᴴ = (1 / 20 : ℝ) • h20Explicit) (i j : Fin 3) :
+    ((familyThree C (fun _ => 0) *
+      (blockSLD (threeBlock C) i * blockSLD (threeBlock C) j)).trace).re =
+      (57 / 20 : ℝ) * (if i = j then 1 else 0) := by
+  rw [familyThree_zero, blockSLD_fisher_eq_partialTrace]
+  simp_rw [threeBlock_gram_re C hC]
+  rw [threeCopyGram_partialTrace]
+  ring
+
 /-- Unified physical PN6 statement at the common zero parameter.
 Every occurrence of a Born probability refers to the same smooth
 one-copy family or one of its two reindexed Kronecker powers. -/
@@ -708,10 +767,16 @@ theorem pn6_physical_main :
       C * Cᴴ = (1 / 20 : ℝ) • h20Explicit ∧
       ContDiff ℝ ⊤ (family C) ∧
       (∀ θ, (family C θ).PosSemidef ∧ (family C θ).trace = 1 ∧
-        (family C θ).rank = (supportState 4 : BaseMatrix).rank) ∧
+        (family C θ).rank = 4) ∧
       (∀ i j : Fin 3, ((family C (fun _ => 0) *
         (blockSLD (oneCopyBlock C) i * blockSLD (oneCopyBlock C) j)).trace).re =
         (19 / 20 : ℝ) * (if i = j then 1 else 0)) ∧
+      (∀ i j : Fin 3, ((familyTwo C (fun _ => 0) *
+        (blockSLD (twoCopyBlock C) i * blockSLD (twoCopyBlock C) j)).trace).re =
+        (19 / 10 : ℝ) * (if i = j then 1 else 0)) ∧
+      (∀ i j : Fin 3, ((familyThree C (fun _ => 0) *
+        (blockSLD (threeBlock C) i * blockSLD (threeBlock C) j)).trace).re =
+        (57 / 20 : ℝ) * (if i = j then 1 else 0)) ∧
       (∀ (N : ℕ) (E : Fin N → BaseMatrix) (est : Fin N → Fin 3 → ℝ),
         (∀ k, (E k).PosSemidef) → (∑ k, E k) = 1 →
         (∀ i : Fin 3, (∑ k, est k i *
@@ -727,10 +792,11 @@ theorem pn6_physical_main :
           born (familyTwo C (fun _ => 0)) (E k)) ≠ 30 / 19) ∧
       ThreePhysicalEquality C := by
   obtain ⟨C,hC⟩ := exists_baseSLDFactor
-  refine ⟨C,hC,family_smooth C, ?_, one_copy_fisher C hC, ?_, ?_,
+  refine ⟨C,hC,family_smooth C, ?_, one_copy_fisher C hC,
+    two_copy_fisher C hC, three_copy_fisher C hC, ?_, ?_,
     threeCopy_physical_equality C hC⟩
   · intro θ
-    exact ⟨family_positive C θ, family_trace_one C θ, family_rank_constant C θ⟩
+    exact ⟨family_positive C θ, family_trace_one C θ, family_rank_four C θ⟩
   · intro N E est hE hComplete hLocal
     exact oneCopy_physical_noEquality C hC E est hE hComplete hLocal
   · intro N E est hE hComplete hLocal

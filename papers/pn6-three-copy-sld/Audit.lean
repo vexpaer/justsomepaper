@@ -137,3 +137,9 @@ import PN6
 #print axioms PN6ThreeCopySLD.StatisticalBridge.paired_born_derivative
 #print axioms PN6ThreeCopySLD.StatisticalBridge.threeCopy_physical_equality
 #print axioms PN6ThreeCopySLD.StatisticalBridge.pn6_physical_main
+
+#print axioms PN6ThreeCopySLD.StatisticalBridge.base_rank_four
+#print axioms PN6ThreeCopySLD.StatisticalBridge.family_rank_four
+#print axioms PN6ThreeCopySLD.StatisticalBridge.two_copy_fisher
+#print axioms PN6ThreeCopySLD.StatisticalBridge.threeBlock_gram_re
+#print axioms PN6ThreeCopySLD.StatisticalBridge.three_copy_fisher

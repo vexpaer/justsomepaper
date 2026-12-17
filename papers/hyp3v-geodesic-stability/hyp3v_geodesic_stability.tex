@@ -15,15 +15,15 @@
 \newtheorem{corollary}{Corollary}
 \newtheorem{remark}{Remark}
 
-\title{\textbf{Complete Exact Stability Classification of Geodesic Three-Vortex Relative Equilibria on the Hyperbolic Plane}}
-\author{Fluid Mechanics Open Problems Formalization Project (Round 91)}
+\title{\textbf{Exact Spectral Invariants of Geodesic Three-Vortex Relative Equilibria on the Hyperbolic Plane}}
+\author{Ximing Wang}
 \date{December 17, 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We resolve the exact linear stability classification of all geodesic three-vortex relative equilibria on the hyperbolic plane $\mathbb{H}^2$, answering the open problem posed by Montaldi and Nava-Gaxiola (\emph{J.\ Math.\ Phys.}\ \textbf{55}, 102702, 2014, \S3.2) and refuting two published claims in that paper: Eq.~(23) for fixed isosceles equilibria and Theorem~14 for isosceles stability. Using the exact bipartite structure of the $6\times 6$ tangent linearization of the hyperboloid equations of motion, we prove four main results: (1) the characteristic polynomial factors universally as $P(\lambda) = \lambda^2(\lambda^2+\omega^2)(\lambda^2-\Lambda)$ with $\Lambda = \operatorname{tr}(A_{xy}A_{yx})+\omega^2$; (2) for the isosceles family ($c = -a > 1$), $\Lambda_{\mathrm{iso}}(c,\Gamma_2)$ is affine in $\Gamma_2$ with unique stability threshold $\Gamma_2^*(c) = -(16c^6+c^2-2)/(4c(4c^4-1))$, reducing to $-5/4$ in the planar limit, while Eq.~(23) gives nonzero $\omega>0$ and Theorem~14 contradicts $\Lambda_{\mathrm{iso}}$ explicitly at $c=7/6,\Gamma_2=-1$; (3) every fixed three-length geodesic equilibrium ($\omega=0$, arbitrary $u,v>0$) satisfies the exact identity $\Lambda_{\mathrm{eq}}(u,v) = (\sinh u\sinh v + 3\cosh u\cosh v)^2 - (\sinh^2 u - \sinh^2 v)^2/\sinh^2(u+v) > 8\cosh^2 u\cosh^2 v > 8$, and is therefore universally exponentially unstable; and (4) every non-fixed three-length relative equilibrium ($\omega\neq 0$) lies on a unique hyperbolic center $\tanh\alpha_2 = -B/A$ with $|B|<A$ and satisfies the exact $1\mathord{:}-1$ resonance law $\Lambda_{\mathrm{gen}}(\lambda) = \Lambda_{\mathrm{eq}}(u,v)(\lambda - \lambda_0\omega)^2 - \omega^2$, yielding a nonempty open stability interval of exact width $2|\omega|/\sqrt{\Lambda_{\mathrm{eq}}(u,v)}$. All algebraic theorems and exact rational counterexamples are machine-checked in pure \texttt{Init}-only Lean~4.36.0 (\texttt{Hyp3VGeodesic}: 571 lines, 49 theorems/lemmas, 0~\texttt{sorry}, core axioms only) and cross-checked with a zero-dependency Python~3 verification script.
+We derive the exact characteristic polynomial for the rotating-frame tangent linearization of geodesic three-vortex relative equilibria on the hyperbolic plane. The sign of an explicit scalar determines whether the nontrivial pair is imaginary, zero, or real. We give an exact isosceles counterexample to the stability claim in Montaldi and Nava-Gaxiola's Theorem~14 and show exponential instability for every fixed three-vortex geodesic equilibrium. For the rotating family, we derive the completed square directly from the physical Jacobian, identify its vertex with zero momentum, and prove semisimplicity of the repeated nonzero imaginary pair there. The spectral statement does not by itself assert boundedness of the zero modes or nonlinear orbital stability. Selected algebraic statements are formalized in Lean; the new physical Jacobian identities are checked symbolically over a rational function field.
 \end{abstract}
 
 \section{Setup and Equations of Motion}
@@ -63,21 +63,21 @@ Let $M = A_{xy}A_{yx}$. Then $\det M = 0$, $s_2(M) + \omega^2\operatorname{tr}(M
 \begin{equation}
   P(\lambda) = \lambda^2(\lambda^2 + \omega^2)(\lambda^2 - \Lambda), \qquad \Lambda = \operatorname{tr}(M) + \omega^2.
 \end{equation}
-Consequently, the equilibrium is strictly linearly stable (purely imaginary nontrivial pair $\pm i\sqrt{-\Lambda}$) iff $\Lambda < 0$, degenerate iff $\Lambda = 0$, and exponentially unstable (real pair $\pm\sqrt{\Lambda}$) iff $\Lambda > 0$.
+Consequently, the equilibrium is spectrally elliptic in the nontrivial pair (purely imaginary pair $\pm i\sqrt{-\Lambda}$) iff $\Lambda < 0$, degenerate iff $\Lambda = 0$, and exponentially unstable (real pair $\pm\sqrt{\Lambda}$) iff $\Lambda > 0$.
 \end{theorem}
 
 \begin{proof}[Proof outline]
-Linearizing~\eqref{eq:ode} around $y_r = 0$ using $\delta z_r = (x_r/z_r)\delta x_r$ yields $\delta\dot{x}_r$ purely linear in $\delta y$ and $\delta\dot{y}_r$ purely linear in $\delta x$, because every term in $\dot{x}_r$ is linear in $y$ while $\dot{y}_r$ depends on $y$ only quadratically via $z_r = \sqrt{1+x_r^2+y_r^2}$. The off-diagonal product satisfies $(A_{xy})_{rp}(A_{yx})_{pr} = -\Gamma_r\Gamma_p c_{pr}/L_{pr}^2$, independent of $z_r$. Conservation of the Casimir/momentum invariants yields the trivial eigenvalue pairs $\lambda^2 = 0$ and $\lambda^2 = -\omega^2$, which give $\det M = 0$ and $s_2(M) = -\omega^2(\operatorname{tr} M + \omega^2)$ and hence the exact cubic factorization in $\mu = \lambda^2$.
+Linearizing~\eqref{eq:ode} around $y_r = 0$ using $\delta z_r = (x_r/z_r)\delta x_r$ yields $\delta\dot{x}_r$ purely linear in $\delta y$ and $\delta\dot{y}_r$ purely linear in $\delta x$, because every term in $\dot{x}_r$ is linear in $y$ while $\dot{y}_r$ depends on $y$ only quadratically via $z_r = \sqrt{1+x_r^2+y_r^2}$. The off-diagonal product satisfies $(A_{xy})_{rp}(A_{yx})_{pr} = -\Gamma_r\Gamma_p c_{pr}/L_{pr}^2$, independent of $z_r$. Equivariance implies that the rotating-frame linearization restricts on the tangent space of the group orbit to $-\operatorname{ad}_\xi$. The infinitesimal action is injective at distinct vortices because an orientation-preserving hyperbolic isometry fixing two distinct interior points is the identity. Thus the orbit supplies $0,\pm i\omega$; the bipartite determinant is even, so when $\omega\ne0$ these supply the factors $\lambda^2$ and $\lambda^2+\omega^2$. If $\omega=0$ the orbit gives three zero eigenvectors and evenness forces multiplicity at least four. These give $\det M = 0$ and $s_2(M) = -\omega^2(\operatorname{tr} M + \omega^2)$ and hence the exact cubic factorization in $\mu = \lambda^2$.
 \end{proof}
 
 \begin{theorem}[Isosceles Family and Refutation of MNG Eq.~(23) and Theorem~14]\label{thm:2}
-Set $u = v$ with $c = \cosh u = -a > 1$, $s = \sinh u$, $\Gamma_1 = \Gamma_3 = 1$, arbitrary $\Gamma_2 \in \mathbb{R}$, and $\omega = -(2c\Gamma_2+1)/(2c(c^2-1))$. Then:
+Set $u = v$ with $c = \cosh u = -a > 1$, $s = \sinh u$, $\Gamma_1 = \Gamma_3 = 1$, and $\Gamma_2 \in \mathbb{R}\setminus\{0\}$, and $\omega = -(2c\Gamma_2+1)/(2c(c^2-1))$. Then:
 \begin{enumerate}
   \item The nontrivial eigenvalue squared is affine in $\Gamma_2$:
   \begin{equation}
     \Lambda_{\mathrm{iso}}(c,\Gamma_2) = \frac{4c(4c^4 - 1)\Gamma_2 + (16c^6 + c^2 - 2)}{4c^4(c^2 - 1)^2}.
   \end{equation}
-  Since $4c^4-1>0$ for all $c>1$, the equilibrium is strictly linearly stable iff $\Gamma_2 < \Gamma_2^*(c)$, degenerate at $\Gamma_2 = \Gamma_2^*(c)$, and exponentially unstable iff $\Gamma_2 > \Gamma_2^*(c)$, where
+  Since $4c^4-1>0$ for all $c>1$, the equilibrium is spectrally elliptic in the nontrivial pair iff $\Gamma_2 < \Gamma_2^*(c)$, degenerate at $\Gamma_2 = \Gamma_2^*(c)$, and exponentially unstable iff $\Gamma_2 > \Gamma_2^*(c)$, where
   \begin{equation}
     \Gamma_2^*(c) = -\frac{16c^6 + c^2 - 2}{4c(4c^4 - 1)}, \qquad \lim_{c\to 1^+} \Gamma_2^*(c) = -\frac{5}{4}.
   \end{equation}
@@ -131,12 +131,71 @@ Its discriminant is $4\Lambda_{\mathrm{eq}}(u,v)\omega^2 > 0$, so for every pair
   \lambda \in \left(\lambda_0(u,v)\omega - \frac{|\omega|}{\sqrt{\Lambda_{\mathrm{eq}}(u,v)}},\;
                      \lambda_0(u,v)\omega + \frac{|\omega|}{\sqrt{\Lambda_{\mathrm{eq}}(u,v)}}\right)
 \end{equation}
-of exact width $2|\omega|/\sqrt{\Lambda_{\mathrm{eq}}(u,v)}$, with strict linear stability inside, degeneracy at both endpoints, and exponential instability outside.
+of exact width $2|\omega|/\sqrt{\Lambda_{\mathrm{eq}}(u,v)}$, with an imaginary nontrivial pair inside, a zero nontrivial pair at either endpoint, and exponential instability outside. The interval is restricted to parameters for which all three circulations are nonzero.
 \end{theorem}
+
+
+\begin{proof}[Derivation of the physical trace in Theorem~\ref{thm:4}]
+Both $A+B$ and $A-B$ are positive: they equal $s_w(s_u e^{\pm u}+s_v e^{\mp v})-s_u s_v$, and the positively exponentiated term alone gives a strict lower bound above zero. Let $D=A^2-B^2>0$, $\widehat x_r=\sqrt D\,x_r$, and
+$\widehat z_r=\sqrt D\,z_r$. Thus the three pairs $(\widehat x_r,\widehat z_r)$ are
+\[
+(A s_u-Bc_u,Ac_u-Bs_u),\quad (-B,A),\quad
+(-As_v-Bc_v,Ac_v+Bs_v).
+\]
+Put $h=\omega/\sqrt D$ and $g=(-s_w\widehat x_3,0,s_w\widehat x_1)$,
+so $\Gamma=h g+\lambda k$. Change the first three tangent coordinates from
+$\delta x_r$ to $\delta x_r/z_r$. For either direction $(f,j)=(k,0)$ or
+$(g,1)$ define two $3\times3$ matrices $P(f,j),Q(f,j)$ by the off-diagonal
+entries $f_p/L_{pr}$ and $-f_p c_{pr}/L_{pr}$, respectively, and by the diagonals
+\[
+ P_{rr}=j\widehat z_r+\sum_{p\ne r}f_p c_{pr}/L_{pr},\qquad
+ Q_{rr}=-j\widehat z_r+\sum_{p\ne r}f_p c_{pr}/L_{pr}.
+\]
+For the first diagonal, substitute
+$z_p=-c_{pr}z_r+x_r\sinh(\alpha_p-\alpha_r)$ and apply
+the equilibrium equation. The second diagonal follows directly. Write
+$(P_0,Q_0)=(P(k,0),Q(k,0))$ and $(P_1,Q_1)=(P(g,1),Q(g,1))$.
+The physical trace is consequently
+\begin{align*}
+ \Lambda={}&\lambda^2\operatorname{tr}(P_0Q_0)
+ +h\lambda\operatorname{tr}(P_0Q_1+P_1Q_0)
+ +h^2\{\operatorname{tr}(P_1Q_1)+D\},\\
+ \operatorname{tr}(P_0Q_0)={}&T,\qquad
+ \operatorname{tr}(P_0Q_1+P_1Q_0)=2s_w^2T,\\
+ \operatorname{tr}(P_1Q_1)={}&s_w^4T-2D,
+\end{align*}
+where, for $a=e^u$, $b=e^v$,
+\[
+ T=\frac{(a^2b^2+a^2+1)(a^2b^2+b^2+1)}{a^2b^2}
+   =\Lambda_{\mathrm{eq}}(u,v).
+\]
+These three trace identities follow by substitution of
+$s_u=(a-a^{-1})/2$, $c_u=(a+a^{-1})/2$, and similarly for $v,w$,
+and collecting numerator coefficients. The companion
+\path{physical_resonance.py} verifies the coefficient identities exactly
+in $\mathbb Q(a,b)$, without evaluating a sample grid. It follows that
+$\lambda_0=-s_w^2/\sqrt D$. The same substitution gives
+$k\cdot\widehat z=D$ and $g\cdot\widehat z=s_w^2D$, so that
+$\mu_z=\sqrt D(\lambda+h s_w^2)$; its other components vanish at a rotating
+relative equilibrium. In particular the vertex is exactly the
+zero-momentum member. This identifies the physical parameter at the vertex,
+not a new claim of nonlinear stability at zero momentum.
+\end{proof}
+
+\paragraph{Repeated nonzero eigenvalues.}
+At the vertex let $R=(P_1-s_w^2P_0)(Q_1-s_w^2Q_0)+DI_3$.
+The nine two-by-two minors of $R$ vanish identically over $\mathbb Q(a,b)$;
+the same certificate checks each numerator. The trace identities give
+$\operatorname{tr}R=D>0$, so $R$ has rank one. In the full bipartite
+Jacobian, each of the eigenspaces at $\pm i\omega$ is isomorphic to the
+two-dimensional kernel of $R$ by elimination of the complementary block.
+The characteristic polynomial gives algebraic multiplicity two at each,
+so both are semisimple. This argument does not assess the zero eigenvalues
+or claim nonlinear orbital stability or priority over subsequent work.
 
 \section{Formalization and Independent Verification}
 
-All algebraic identities, positivity bounds, solvability inequalities, and exact rational counterexamples in Theorems~\ref{thm:1}--\ref{thm:4} are formalized in pure \texttt{Init}-only Lean~4.36.0 (\texttt{Hyp3VGeodesic}) without Mathlib, \texttt{sorry}, \texttt{admit}, or \texttt{native\_decide}. Table~\ref{tab:lean} summarizes the modules and verification results.
+Selected algebraic identities, positivity bounds and rational counterexamples are formalized in pure \texttt{Init}-only Lean~4.36.0 (\texttt{Hyp3VGeodesic}) without Mathlib, \texttt{sorry}, \texttt{admit}, or \texttt{native\_decide}. Table~\ref{tab:lean} summarizes the modules and verification results.
 
 \begin{table}[h]
 \centering
@@ -159,7 +218,7 @@ Total & 571 & 49 & \texttt{lake build} 16/16, 0 errors, 0 warnings \\
 \end{tabular}
 \end{table}
 
-Every audited theorem depends solely on the standard core axioms \texttt{propext}, \texttt{Classical.choice}, and \allowbreak\texttt{Quot.sound}. An independent zero-dependency Python~3 script (in \path{verify_hyp3v_geodesic.py}, using only standard library modules) cross-checks all four theorems directly against the finite-difference $6\times 6$ ODE Jacobian of~\eqref{eq:ode}, confirming bipartite block agreement to $<10^{-6}$, exact rational matches on all test points, and the quadratic $1\mathord{:}-1$ resonance law across general $(u,v,\omega,\lambda)$ with maximum relative error $5.77\times 10^{-12}$.
+The existing Lean model does not derive the physical Jacobian or its new trace and rank certificates. Every audited Lean theorem depends solely on the standard core axioms \texttt{propext}, \texttt{Classical.choice}, and \allowbreak\texttt{Quot.sound}. An independent zero-dependency Python~3 script (in \path{verify_hyp3v_geodesic.py}, using only standard library modules) cross-checks all four theorems directly against the finite-difference $6\times 6$ ODE Jacobian of~\eqref{eq:ode}, confirming bipartite block agreement to $<10^{-6}$, exact rational matches on all test points, and the quadratic $1\mathord{:}-1$ resonance law across general $(u,v,\omega,\lambda)$ with maximum relative error $5.77\times 10^{-12}$.
 
 \begin{thebibliography}{9}
 \bibitem{MNG2014}

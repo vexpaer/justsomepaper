@@ -100,6 +100,7 @@ theorem tensorTwo_axis_entry_derivative
   | convert h using 1 <;> first | rfl | simp [tensorTwo, family_axis_zero, add_comm] | (funext t; rfl)
   | with_unfolding_all simpa [tensorTwo, family_axis_zero, add_comm] using h
 
+set_option maxHeartbeats 2000000 in
 /-- Product-rule derivative of the true three-copy family. -/
 theorem tensorThree_axis_entry_derivative
     (C : Matrix (Fin 12) (Fin 12) ℝ) (i : Fin 3)
@@ -130,7 +131,8 @@ theorem generator_skew (C : Matrix (Fin 12) (Fin 12) ℝ)
     blockGenerator]
   apply Finset.sum_congr rfl
   intro k _
-  rcases a with a | a <;> rcases b with b | b <;> simp [blockGenerator] <;> ring
+  rcases a with a | a <;> rcases b with b | b <;>
+    norm_num [Complex.star_def] <;> ring
 
 theorem family_rank_constant (C : Matrix (Fin 12) (Fin 12) ℝ)
     (θ : Fin 3 → ℝ) :
@@ -243,7 +245,7 @@ theorem born_hasDerivAt {H : Type*} [Fintype H]
     have hr := Complex.reCLM.hasFDerivAt.comp_hasDerivAt 0 hm
     first
     | simpa using hr
-    | convert hr using 1 <;> simp
+    | convert hr using 1 <;> first | rfl | (funext t; rfl) | simp [Function.comp_def]
   have hs (a : H) : HasDerivAt
       (fun t => ∑ b : H, (R t a b * E b a).re)
       (∑ b : H, (D a b * E b a).re) 0 :=
@@ -533,6 +535,176 @@ theorem threeCopy_born_hasDerivAt (C : Matrix (Fin 12) (Fin 12) ℝ)
       Refinement.rawDerivative (threeBlock C) i E / 64 from
     sldTangent_bornDerivative 64 (threeBlock C) i E hE] at h
   exact h
+
+/-! ## Smoothness and physical statistics of the constructed paired POVM -/
+
+theorem family_smooth (C : Matrix (Fin 12) (Fin 12) ℝ) :
+    ContDiff ℝ ⊤ (family C) := by
+  have hg : ContDiff ℝ ⊤ (generator C) := by
+    unfold generator
+    fun_prop
+  have he : ContDiff ℝ ⊤ (exp : BaseMatrix → BaseMatrix) := by
+    rw [contDiff_iff_contDiffAt]
+    intro x
+    exact (NormedSpace.exp_analytic (𝕂 := ℝ) x).contDiffAt
+  have h₁ := he.comp hg
+  have h₂ := he.comp hg.neg
+  exact (h₁.mul contDiff_const).mul h₂
+
+def complexify {H : Type*} (A : Matrix H H ℝ) : Matrix H H ℂ :=
+  fun a b => (A a b : ℂ)
+
+theorem complexify_positive {H : Type*} [Fintype H] [DecidableEq H]
+    (A : Matrix H H ℝ) (hA : A.PosSemidef) : (complexify A).PosSemidef := by
+  obtain ⟨Y, hY⟩ : ∃ Y : Matrix H H ℝ, A = star Y * Y :=
+    CStarAlgebra.nonneg_iff_eq_star_mul_self.mp hA.nonneg
+  have he : complexify A = (complexify Y)ᴴ * complexify Y := by
+    rw [hY]
+    ext i j
+    simp [complexify, Matrix.mul_apply, Matrix.conjTranspose_apply,
+      star_eq_conjTranspose]
+  rw [he]
+  exact Matrix.posSemidef_conjTranspose_mul_self _
+
+def pairedComplex {M : ℕ} (v : Fin M → Fin 64 → ℝ)
+    (k : Fin M → Fin 4032 → ℝ) (m : Fin M) (sign : Bool) :
+    Matrix ThreeIndex ThreeIndex ℂ :=
+  complexify (FiniteMeasurement.pairedEffect
+    (FiniteMeasurement.supportEmbed v) (FiniteMeasurement.complementEmbed k)
+    m sign)
+
+def residualComplex {M : ℕ} (v : Fin M → Fin 64 → ℝ)
+    (k : Fin M → Fin 4032 → ℝ) : Matrix ThreeIndex ThreeIndex ℂ :=
+  complexify (FiniteMeasurement.residualEffect
+    (FiniteMeasurement.supportEmbed v) (FiniteMeasurement.complementEmbed k))
+
+theorem paired_complex_complete {M : ℕ}
+    (v : Fin M → Fin 64 → ℝ) (k : Fin M → Fin 4032 → ℝ)
+    (h : FiniteMeasurement.pairedTotal (FiniteMeasurement.supportEmbed v)
+      (FiniteMeasurement.complementEmbed k) +
+      FiniteMeasurement.residualEffect (FiniteMeasurement.supportEmbed v)
+      (FiniteMeasurement.complementEmbed k) = 1) :
+    (∑ m, (pairedComplex v k m true + pairedComplex v k m false)) +
+      residualComplex v k = 1 := by
+  ext a b
+  have hh := congrArg (fun X : Matrix ThreeIndex ThreeIndex ℝ => X a b) h
+  simp only [FiniteMeasurement.pairedTotal, Matrix.add_apply, Matrix.sum_apply,
+    Matrix.one_apply] at hh
+  simp [pairedComplex, residualComplex, complexify, Matrix.sum_apply,
+    Matrix.add_apply, Matrix.one_apply, ← Complex.ofReal_add, ← Complex.ofReal_sum,
+    hh]
+
+theorem paired_born_probability {M : ℕ} (C : Matrix (Fin 12) (Fin 12) ℝ)
+    (v : Fin M → Fin 64 → ℝ) (k : Fin M → Fin 4032 → ℝ)
+    (m : Fin M) (sign : Bool) :
+    born (familyThree C (fun _ => 0)) (pairedComplex v k m sign) =
+      outcomeProbability v m := by
+  rw [threeCopy_born_at_zero]
+  unfold outcomeProbability supportNormSq
+  cases sign <;>
+    simp [Refinement.rawProbability, pairedComplex, complexify,
+      FiniteMeasurement.pairedEffect, FiniteMeasurement.supportEmbed,
+      FiniteMeasurement.complementEmbed, Matrix.vecMulVec, pow_two,
+      Finset.mul_sum] <;> ring
+
+theorem paired_born_derivative {M : ℕ} (C : Matrix (Fin 12) (Fin 12) ℝ)
+    (v : Fin M → Fin 64 → ℝ) (k : Fin M → Fin 4032 → ℝ)
+    (m : Fin M) (j : Fin 3) (sign : Bool) :
+    deriv (fun t => born (familyThree C (axis j t)) (pairedComplex v k m sign)) 0 =
+      if sign then rawPositiveDerivative (threeCopySLDBlock C) v k m j
+      else rawNegativeDerivative (threeCopySLDBlock C) v k m j := by
+  have hp := complexify_positive _ (FiniteMeasurement.pairedEffect_posSemidef
+    (FiniteMeasurement.supportEmbed v) (FiniteMeasurement.complementEmbed k) m sign)
+  have hd := (threeCopy_born_hasDerivAt C j (pairedComplex v k m sign)
+    hp.isHermitian).deriv
+  rw [hd]
+  cases sign <;>
+    simp [Refinement.rawDerivative, threeBlock, pairedComplex, complexify,
+      FiniteMeasurement.pairedEffect, FiniteMeasurement.supportEmbed,
+      FiniteMeasurement.complementEmbed, Matrix.vecMulVec, Complex.mul_re,
+      rawPositiveDerivative, rawNegativeDerivative, div_eq_mul_inv,
+      Finset.mul_sum, Finset.sum_mul] <;>
+    apply Finset.sum_congr rfl <;> intro a _ <;>
+    apply Finset.sum_congr rfl <;> intro l _ <;> ring
+
+/-- Physical attainment: the paired outcomes and one residual outcome
+(with estimator zero) form a finite complex POVM, and the actual Born
+probabilities and their derivatives give a centered unbiased estimator
+and the target covariance. -/
+def ThreePhysicalEquality (C : Matrix (Fin 12) (Fin 12) ℝ) : Prop :=
+  ∃ (M : ℕ) (u : Fin M → Fin 3 → ℝ) (v : Fin M → Fin 64 → ℝ)
+      (k : Fin M → Fin 4032 → ℝ),
+    (∀ m sign, (pairedComplex v k m sign).PosSemidef) ∧
+    (residualComplex v k).PosSemidef ∧
+    (∑ m, (pairedComplex v k m true + pairedComplex v k m false)) +
+      residualComplex v k = 1 ∧
+    (∀ i, (∑ m, (estimatorPositive u m i *
+      born (familyThree C (fun _ => 0)) (pairedComplex v k m true) +
+      estimatorNegative u m i *
+      born (familyThree C (fun _ => 0)) (pairedComplex v k m false))) = 0) ∧
+    (∀ i j, (∑ m, (estimatorPositive u m i *
+      deriv (fun t => born (familyThree C (axis j t)) (pairedComplex v k m true)) 0 +
+      estimatorNegative u m i *
+      deriv (fun t => born (familyThree C (axis j t)) (pairedComplex v k m false)) 0)) =
+      if i = j then 1 else 0) ∧
+    (∀ i j, (∑ m, (estimatorPositive u m i * estimatorPositive u m j *
+      born (familyThree C (fun _ => 0)) (pairedComplex v k m true) +
+      estimatorNegative u m i * estimatorNegative u m j *
+      born (familyThree C (fun _ => 0)) (pairedComplex v k m false))) =
+      (20 / 57 : ℝ) * (if i = j then 1 else 0))
+
+theorem threeCopy_physical_equality (C : Matrix (Fin 12) (Fin 12) ℝ)
+    (hC : C * Cᴴ = (1 / 20 : ℝ) • h20Explicit) :
+    ThreePhysicalEquality C := by
+  obtain ⟨M,u,v,k,_,_,hEffects,hResidual,hComplete,hMean,hLocal,hCov,_⟩ :=
+    (all_copy_finite_measurement_assertions C hC).2.2
+  refine ⟨M,u,v,k, ?_, ?_, paired_complex_complete v k hComplete, ?_, ?_, ?_⟩
+  · intro m sign
+    exact complexify_positive _ (hEffects m sign)
+  · exact complexify_positive _ hResidual
+  · intro i
+    simpa only [paired_born_probability] using hMean i
+  · intro i j
+    simp_rw [paired_born_derivative]
+    simpa using hLocal i j
+  · intro i j
+    simpa only [paired_born_probability] using hCov i j
+
+/-- Unified physical PN6 statement at the common zero parameter.
+Every occurrence of a Born probability refers to the same smooth
+one-copy family or one of its two reindexed Kronecker powers. -/
+theorem pn6_physical_main :
+    ∃ C : Matrix (Fin 12) (Fin 12) ℝ,
+      C * Cᴴ = (1 / 20 : ℝ) • h20Explicit ∧
+      ContDiff ℝ ⊤ (family C) ∧
+      (∀ θ, (family C θ).PosSemidef ∧ (family C θ).trace = 1 ∧
+        (family C θ).rank = (supportState 4 : BaseMatrix).rank) ∧
+      (∀ i j : Fin 3, ((family C (fun _ => 0) *
+        (blockSLD (oneCopyBlock C) i * blockSLD (oneCopyBlock C) j)).trace).re =
+        (19 / 20 : ℝ) * (if i = j then 1 else 0)) ∧
+      (∀ (N : ℕ) (E : Fin N → BaseMatrix) (est : Fin N → Fin 3 → ℝ),
+        (∀ k, (E k).PosSemidef) → (∑ k, E k) = 1 →
+        (∀ i : Fin 3, (∑ k, est k i *
+          deriv (fun t => born (family C (axis i t)) (E k)) 0) = 1) →
+        (∑ k, ∑ i : Fin 3, (est k i)^2 *
+          born (family C (fun _ => 0)) (E k)) ≠ 60 / 19) ∧
+      (∀ (N : ℕ) (E : Fin N → Matrix TwoIndex TwoIndex ℂ)
+          (est : Fin N → Fin 3 → ℝ),
+        (∀ k, (E k).PosSemidef) → (∑ k, E k) = 1 →
+        (∀ i : Fin 3, (∑ k, est k i *
+          deriv (fun t => born (familyTwo C (axis i t)) (E k)) 0) = 1) →
+        (∑ k, ∑ i : Fin 3, (est k i)^2 *
+          born (familyTwo C (fun _ => 0)) (E k)) ≠ 30 / 19) ∧
+      ThreePhysicalEquality C := by
+  obtain ⟨C,hC⟩ := exists_baseSLDFactor
+  refine ⟨C,hC,family_smooth C, ?_, one_copy_fisher C hC, ?_, ?_,
+    threeCopy_physical_equality C hC⟩
+  · intro θ
+    exact ⟨family_positive C θ, family_trace_one C θ, family_rank_constant C θ⟩
+  · intro N E est hE hComplete hLocal
+    exact oneCopy_physical_noEquality C hC E est hE hComplete hLocal
+  · intro N E est hE hComplete hLocal
+    exact twoCopy_physical_noEquality C hC E est hE hComplete hLocal
 
 end
 

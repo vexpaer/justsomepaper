@@ -129,3 +129,11 @@ import PN6
 #print axioms PN6ThreeCopySLD.StatisticalBridge.familyThree_zero
 #print axioms PN6ThreeCopySLD.StatisticalBridge.threeCopy_tangent_identity
 #print axioms PN6ThreeCopySLD.StatisticalBridge.threeCopy_born_hasDerivAt
+
+#print axioms PN6ThreeCopySLD.StatisticalBridge.family_smooth
+#print axioms PN6ThreeCopySLD.StatisticalBridge.complexify_positive
+#print axioms PN6ThreeCopySLD.StatisticalBridge.paired_complex_complete
+#print axioms PN6ThreeCopySLD.StatisticalBridge.paired_born_probability
+#print axioms PN6ThreeCopySLD.StatisticalBridge.paired_born_derivative
+#print axioms PN6ThreeCopySLD.StatisticalBridge.threeCopy_physical_equality
+#print axioms PN6ThreeCopySLD.StatisticalBridge.pn6_physical_main

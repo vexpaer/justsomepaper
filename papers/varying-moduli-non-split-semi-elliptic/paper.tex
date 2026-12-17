@@ -55,7 +55,7 @@
 \maketitle
 
 \begin{abstract}
-This draft studies the varying-moduli non-split semi-elliptic problem and the Weierstrass $\sigma$-conjecture using the proposed arithmetic-monodromy framework. The general displayed field bound is false as printed: it counts split toric logarithms without including them in the field. The accompanying audit gives an explicit half-period counterexample and an exact comparison of the Serre and raw sigma fields after adjoining the missing exponential factors. Separate functional theorems give the exact transcendence degree of raw sigma values at torsion sections and their joint rank with normalized Serre factors, by comparing growth at cusps or along parabolic orbits. The cusp method also gives non-torsion results on fixed real Betti sections and an exact joint local rank formula for moving raw sigma and Serre factors, including arbitrarily large joint rank on algebraic Legendre multisections. A separate numerical CM benchmark recovers the modular nome from three half-period sigma values and gives exact relative rank one for the square and hexagonal cases. For a fixed numerical elliptic curve the Serre values of increasing torsion order have unbounded multiplicative rank modulo algebraic numbers. At fixed CM moduli adjoining raw torsion sigma values to a torsion Serre collection adds one multiplicative rank in the square and hexagonal cases, and two or three otherwise. Along a single inert-prime CM isogeny tower the raw torsion sigma values themselves have unbounded multiplicative rank. Without CM, a good supersingular tower instead gives joint multiplicative rank at least three per quotient level minus a uniform loss of six, with the fixed Serre rank added. A simultaneous version across finitely many CM and non-CM curves gives the sum of these per-level contributions up to a bounded global loss, without assuming independence of the base periods. A finite deletion set works for unbounded coprime Serre families. For non-CM curves, Fourier and sign separation give joint Serre and sigma growth on the same branching family over any sufficiently large prime, with a bounded loss only on the sigma side. The complete tree retains every Serre value, and the earlier sigma rows reduce to the terminal rows and three common base directions. The Serre family also admits a complete terminal row of primitive horizontal generators up to sign, or an equally large selection distributed through all depths. At sufficiently large primes, the entire primitive torsion row modulo sign in fact gives an exact Serre basis, and the completed zeta trace recovers all lower rows. On the sigma side all cyclic branches compress to one common base triple and all but one terminal quotient per prime. Baker coordinates and local Galois separation give the exact joint multiplicative rank for this all-cyclic family, with no loss beyond the intrinsic rank of that base triple. At prescribed primes, including two and bad-reduction primes, the full deep cyclic tails have exact relative sigma rank, with one omitted child per parent. At the same prescribed primes, central characters separate an explicitly selected Serre grid with size a fixed positive fraction of the full primitive row from all cyclic sigma values. With full local image at a prescribed prime, the complete deep primitive Serre rows have exact relative rank, also at two. At an odd prime it suffices that the image contain the determinant-square subgroup; this uses rationality to handle the split conductor-$p$ components. At two the determinant-one-modulo-eight subgroup also suffices, by an analysis of the last three congruence layers. Composite boxes give product ranks for raw sigma and, under independent local determinant-square groups, for Serre factors. The general arithmetic bounds remain unproved; no Lean formalization is claimed.
+This draft studies the varying-moduli non-split semi-elliptic problem and the Weierstrass $\sigma$-conjecture using the proposed arithmetic-monodromy framework. The general displayed field bound is false as printed: it counts split toric logarithms without including them in the field. The accompanying audit gives an explicit half-period counterexample and an exact comparison of the Serre and raw sigma fields after adjoining the missing exponential factors. Separate functional theorems give the exact transcendence degree of raw sigma values at torsion sections and their joint rank with normalized Serre factors, by comparing growth at cusps or along parabolic orbits. The cusp method also gives non-torsion results on fixed real Betti sections and an exact joint local rank formula for moving raw sigma and Serre factors, including joint rank $n(n+1)$ from raw sigma and ordered Serre factors on one family of $n$ algebraic Legendre multisections. A separate numerical CM benchmark recovers the modular nome from three half-period sigma values and gives exact relative rank one for the square and hexagonal cases. For a fixed numerical elliptic curve the Serre values of increasing torsion order have unbounded multiplicative rank modulo algebraic numbers. At fixed CM moduli adjoining raw torsion sigma values to a torsion Serre collection adds one multiplicative rank in the square and hexagonal cases, and two or three otherwise. Along a single inert-prime CM isogeny tower the raw torsion sigma values themselves have unbounded multiplicative rank. Without CM, a good supersingular tower instead gives joint multiplicative rank at least three per quotient level minus a uniform loss of six, with the fixed Serre rank added. A simultaneous version across finitely many CM and non-CM curves gives the sum of these per-level contributions up to a bounded global loss, without assuming independence of the base periods. A finite deletion set works for unbounded coprime Serre families. For non-CM curves, Fourier and sign separation give joint Serre and sigma growth on the same branching family over any sufficiently large prime, with a bounded loss only on the sigma side. The complete tree retains every Serre value, and the earlier sigma rows reduce to the terminal rows and three common base directions. The Serre family also admits a complete terminal row of primitive horizontal generators up to sign, or an equally large selection distributed through all depths. At sufficiently large primes, the entire primitive torsion row modulo sign in fact gives an exact Serre basis, and the completed zeta trace recovers all lower rows. On the sigma side all cyclic branches compress to one common base triple and all but one terminal quotient per prime. Baker coordinates and local Galois separation give the exact joint multiplicative rank for this all-cyclic family, with no loss beyond the intrinsic rank of that base triple. At prescribed primes, including two and bad-reduction primes, the full deep cyclic tails have exact relative sigma rank, with one omitted child per parent. At the same prescribed primes, central characters separate an explicitly selected Serre grid with size a fixed positive fraction of the full primitive row from all cyclic sigma values. With full local image at a prescribed prime, the complete deep primitive Serre rows have exact relative rank, also at two. At an odd prime it suffices that the image contain the determinant-square subgroup; this uses rationality to handle the split conductor-$p$ components. At two the determinant-one-modulo-eight subgroup also suffices, by an analysis of the last three congruence layers. Composite boxes give product ranks for raw sigma and, under independent local determinant-square groups, for Serre factors. The general arithmetic bounds remain unproved; no Lean formalization is claimed.
 \end{abstract}
 
 \section{Introduction and Main Results}
@@ -710,6 +710,126 @@ regularization; it gives no numerical transcendence conclusion
 after fixing the modulus.
 \end{proof}
 
+
+\subsection{All ordered Serre pairs of a common finite family}
+\label{sec:multipole-serre}
+
+The Tate calculation can be combined with principal parts at distinct
+\emph{smooth} fibers. Fix an integer \(n\ge1\). On one finite algebraic
+cover of the Legendre base there exist \(n\) algebraic multisections
+with elliptic logarithms \(p_i\) such that the following
+\(n(n+1)\) functions are algebraically independent:
+\[
+ \sigma(p_i)\ (1\le i\le n),\qquad
+ F_{p_j}(p_i)\ (i\ne j),\qquad
+ F_{-p_i}(p_i)\ (1\le i\le n).
+\]
+The coefficient field may contain any common meromorphic functions on
+the continued branch that are meromorphic at the chosen lifts of the
+smooth fibers and belong to \(K_{\rm Tate}\) at the chosen cusp.
+In particular it can contain the algebraic function field of the
+cover, the displayed elliptic logarithms and zeta values, and the
+period and modular input functions used above. This is functional
+independence for the specified raw factors; it does not persist
+automatically at any numerical specialization.
+
+\begin{proof}
+Use the normalized Legendre coordinate of
+Theorem~\ref{thm:moving-tate-sigma}. Write \(T=(0,0)\) for the
+half-period lifted by \(\tau/2\). Take distinct algebraic
+\(\lambda_1,\ldots,\lambda_n\notin\{0,1\}\) and put
+\(L=2n+1\), \(s_{ij}=i\) for \(i\ne j\),
+\(s_{jj}=L\), and \(e_i=2i\). For a nonzero algebraic constant
+\(c_i\), choose \(Q_i\) with
+\[
+ x(Q_i)=c_i\lambda^{-2e_i}
+             \prod_{j=1}^n(\lambda-\lambda_j)^{2s_{ij}},
+ \qquad P_i=Q_i+T .
+\]
+Adjoining the finitely many square roots of the Legendre cubics gives
+a common finite cover. It is locally unramified at each marked point on
+these branches: at a smooth \(\lambda_j\) the only vanishing cubic
+factor is \(x(Q_i)\) of even order, and at zero the leading cubic
+has a pole of even order. Translation by \(T\) gives
+\(x(P_i)=\lambda/x(Q_i)\), by the chord formula. Thus at the smooth
+fiber \(\lambda_j\) a small logarithm \(z_{ij}\) of \(P_i\)
+vanishes to exactly order \(s_{ij}\). At the cusp the chosen lifts
+are \(p_i=\tau/2+z_i\), where \(z_i\) is the small logarithm
+of \(Q_i\) of order \(e_i\) in \(\lambda\), as in
+Theorem~\ref{thm:moving-tate-sigma}. In particular no two chosen
+arguments agree identically modulo the lattice, and \(2p_i\) is
+not identically in the lattice.
+
+We first separate the off-diagonal factors by smooth-fiber poles.
+A continued lift at \(\lambda_j\) has the form
+\(p_i=a_i+b_i\tau+z_{ij}\) with integers \(a_i,b_i\), constant
+locally (they may depend on the fiber and continuation).
+The non-exponential sigma quotient of each Serre factor is
+meromorphic there. The exponential of \(F_{p_k}(p_i)\) has
+principal part that of \(p_i/z_{kj}\), since \(\zeta(p_k)\)
+has that simple local pole plus a holomorphic correction to
+\(1/z_{kj}\). For \(F_{-p_i}(p_i)\) the corresponding
+principal part is that of \(-p_i/z_{ij}\). Consequently all
+columns other than \(j\) have pole order at most \(n\).
+The diagonal reversed factor for \(j\) can contribute only its
+period offset at higher order, since \(z_{jj}/z_{jj}=1\).
+
+Compare two monomials at the fiber \(j\). Their exponent difference
+above pole order \(n\) is the principal part of
+\[
+ \frac{\sum_{i\ne j} m_i z_{ij}+a+b\tau}{z_{jj}},
+\]
+where \(m_i\) are the differences of the off-diagonal powers
+in column \(j\), and \(a,b\) are integers including the possible
+diagonal contribution. If \((a,b)\ne(0,0)\), the numerator has
+nonzero constant term, since \(1,\tau(\lambda_j)\) are
+real-linearly independent. If \(a=b=0\) and some \(m_i\ne0\),
+distinct orders \(i\) give pole order \(L-i>n\) for the
+smallest such \(i\). Thus equal principal parts imply equal
+powers throughout column \(j\).
+
+In a finite polynomial relation, at each smooth fiber the summands
+with different exponent principal parts are linearly independent
+over meromorphic germs, after combining summands with the same
+part. Indeed, choose a ray distinguishing the real leading
+coefficient of each polynomial difference in the inverse local
+parameter. A largest exponential term then dominates every
+meromorphic coefficient times a smaller exponential, so each
+group separately vanishes. The group identities continue back
+along the chosen path. Repeating at the \(n\) fibers leaves
+identities only among terms with identical entire off-diagonal
+monomial; divide it out.
+
+Finally certify the remaining \(2n\) generators at the cusp.
+The Serre parameter is periodic under lattice shifts by the
+sigma/zeta quasi-period laws, so \(F_{-p_i}(p_i)\) may use
+\(r_i=\tau/2-z_i\). Put \(v=Q^{1/2}=e^{\pi i\tau}\).
+The normalized log derivative of the theta product satisfies
+\[
+ B_{\tau/2+z}= -\pi i + 8\pi^2 v z
+                  +O(vz^2+v^2z).
+\]
+To see this, write \(t=e^{2\pi i(\tau/2+z)}=v e^{2\pi iz}\).
+The cotangent term and the \(m=1\) product term involving
+\(Q/t\) give \(-\pi i +2\pi i v(e^{-2\pi iz}-e^{2\pi iz})\)
+up to \(O(v^2)\). The product and its derivatives converge
+normally near \(z=0\). At \(z=0\) the value is exactly
+\(-\pi i\) by the Legendre relation, so the holomorphic remainder
+is \(O(v^2 z)\). This also proves that the indicated leading term
+is nonzero. In the linear character of \(F_{r_i}(p_i)\) the
+constant \(-\pi i/2\) is a rational Tate monodromy term, and the
+nonconstant part has order \(e_i+1\) in \(\lambda\). Its
+principal part at the cusp vanishes. The raw sigma characters
+have a common quadratic coefficient \(\eta_1/8\) and linear
+coefficients \(\eta_1 z_i/2\), of orders \(e_i\), since
+\(\eta_1\) is a unit at the cusp. The \(2n\) distinct even and
+odd orders show independence in the character quotient of
+Lemma~\ref{lem:tate-exponential-characters}: the quadratic
+coefficient must first vanish, and the linear coefficient taken
+modulo the constant monodromy line cannot then vanish unless
+every coefficient is zero. The remaining identity is impossible.
+This proves the joint statement.
+\end{proof}
 
 \subsection{A numerical benchmark at complex-multiplication moduli}
 Let \(L=\mathbb Z\Omega+\mathbb Z\Omega\tau\) have algebraic invariants and

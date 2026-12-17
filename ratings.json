@@ -339,10 +339,11 @@
         "history_attention": null,
         "method_innovation": null
       },
-      "basis": "Pending: the printed field bound fails on a half-period example because it omits split toric logarithms. The field audit gives a counterexample and an exact Serre-to-sigma comparison after adjoining the missing exponential factors; no general resolution or first-proof claim is currently supported.",
+      "basis": "Pending: the printed field bound fails on a half-period example because it omits split toric logarithms. The field audit gives a counterexample and an exact Serre-to-sigma comparison after adjoining the missing exponential factors; no general resolution or first-proof claim is currently supported. The common Legendre family gives n(n+1) functionally algebraically independent raw sigma and ordered Serre factors via smooth poles and Tate characters; this does not repair the numerical bound.",
       "evidence": [
         "papers/varying-moduli-non-split-semi-elliptic/paper.tex",
         "papers/varying-moduli-non-split-semi-elliptic/verify_varying_non_split_semi_elliptic.py",
+        "papers/varying-moduli-non-split-semi-elliptic/verify_multipole_serre.py",
         "papers/varying-moduli-non-split-semi-elliptic/PRIORITY.md"
       ],
       "assessment_scope": "Pending because the headline field bound as printed is false; assess any corrected narrower theorem separately after its hypotheses and proof are fixed.",

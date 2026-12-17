@@ -6,6 +6,10 @@
 
 The source draft is kept for further mathematical repair. Its methods and symbolic checks below are research material, not proof of the full conjectures.
 
+## Functional rank from one family of multisections
+
+For every positive integer `n`, one algebraic Legendre family of `n` multisections yields **`n(n+1)` algebraically independent functions**: the `n` raw sigma values, all ordered off-diagonal Serre factors, and the `n` reversed-diagonal factors. Distinct marked smooth fibers separate the off-diagonal columns by their exponential principal parts; even and odd Tate vanishing orders separate the rest. This is a theorem about functions of the modulus, **not** about their numerical values or the pending pointwise bound. [Finite checks](verify_multipole_serre.py).
+
 ## Fixed-curve result
 
 For an elliptic curve over a number field and a fixed logarithm of a nonzero algebraic point, the paper proves exact multiplicative independence modulo algebraic numbers for all Serre factors in a suitable scalar orbit of growing prime-power torsion order. For almost every odd prime the two standard half periods give joint rank twice the orbit size. The rank grows without bound and can be checked against the [field audit](FIELD-AUDIT.md) and `python3 verify_torsion_serre.py`. This is not an unconditional algebraic-independence theorem or a solution of the general field bound.

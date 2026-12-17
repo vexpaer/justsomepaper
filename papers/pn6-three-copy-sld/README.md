@@ -28,5 +28,5 @@ Independent Python exact rational and numerical verification (`verify_PN6_three_
 - Python's final test checks the covariance arithmetic. Lean now additionally constructs a paired finite POVM for the matrix-block model; the remaining identification with a smooth tensor-power statistical model is not formalized. The manuscript supplies the mathematical argument using the separability characterization.
 
 
-## Development branch: statistical bridge
-`PN6_StatisticalBridge.lean` is a candidate extension for the common three-parameter family, its one-copy Fisher matrix, and true two-/three-copy entrywise derivatives. Pending kernel verification and coordinate/Born/measurement transport. No end-to-end claim.
+## Work in progress: statistical bridge
+The development branch adds a common three-parameter family, its exact one-copy Fisher matrix, product-rule derivatives of the two- and three-copy tensor states, density-state properties, and explicit two-copy support/complement coordinates. These new statements are pending CI and are not evidence of a completed end-to-end proof. The three-copy coordinate/Born measurement bridge and unified theorem still need verification.

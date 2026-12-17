@@ -95,7 +95,10 @@ theorem tensorTwo_axis_entry_derivative
        supportState 4 a.1 b.1 * sldTangent 4 (oneCopyBlock C) i a.2 b.2) 0 := by
   have h := (family_axis_entry_derivative C i a.1 b.1).mul
     (family_axis_entry_derivative C i a.2 b.2)
-  simpa [tensorTwo, family_axis_zero, add_comm] using h
+  first
+  | simpa [tensorTwo, family_axis_zero, add_comm] using h
+  | convert h using 1 <;> simp [tensorTwo, family_axis_zero, add_comm]
+  | with_unfolding_all simpa [tensorTwo, family_axis_zero, add_comm] using h
 
 /-- Product-rule derivative of the true three-copy family. -/
 theorem tensorThree_axis_entry_derivative
@@ -110,7 +113,114 @@ theorem tensorThree_axis_entry_derivative
   have h := ((family_axis_entry_derivative C i a.1 b.1).mul
     (family_axis_entry_derivative C i a.2.1 b.2.1)).mul
     (family_axis_entry_derivative C i a.2.2 b.2.2)
-  simpa [tensorThree, family_axis_zero, add_comm] using h
+  first
+  | simpa [tensorThree, family_axis_zero, add_comm] using h
+  | convert h using 1 <;> simp [tensorThree, family_axis_zero, add_comm]
+  | with_unfolding_all simpa [tensorThree, family_axis_zero, add_comm] using h
+
+/-! ## Physical density-family obligations -/
+
+open scoped ComplexOrder MatrixOrder
+
+theorem generator_skew (C : Matrix (Fin 12) (Fin 12) ℝ)
+    (θ : Fin 3 → ℝ) : (generator C θ)ᴴ = -generator C θ := by
+  ext a b
+  simp [generator, Matrix.conjTranspose_apply, Matrix.sum_apply,
+    Matrix.smul_apply, Matrix.neg_apply, ← Finset.sum_neg_distrib,
+    blockGenerator]
+  all_goals try ring
+
+theorem family_rank_constant (C : Matrix (Fin 12) (Fin 12) ℝ)
+    (θ : Fin 3 → ℝ) :
+    (family C θ).rank = (supportState 4 : BaseMatrix).rank :=
+  conjugation_preserves_rank (generator C θ) (supportState 4)
+
+theorem family_positive (C : Matrix (Fin 12) (Fin 12) ℝ)
+    (θ : Fin 3 → ℝ) : (family C θ).PosSemidef := by
+  have h : (exp (generator C θ))ᴴ = exp (-generator C θ) := by
+    rw [← Matrix.exp_conjTranspose, generator_skew]
+  unfold family
+  rw [← h]
+  exact (supportState_positive (s := Fin 4) (c := Fin 12) 4
+    (by norm_num)).mul_mul_conjTranspose_same _
+
+theorem family_trace_one (C : Matrix (Fin 12) (Fin 12) ℝ)
+    (θ : Fin 3 → ℝ) : (family C θ).trace = 1 := by
+  unfold family
+  rw [Matrix.trace_mul_comm, ← Matrix.mul_assoc,
+    ← Matrix.exp_add_of_commute (-generator C θ) (generator C θ)
+      (Commute.refl (generator C θ)).neg_left, neg_add_cancel,
+    NormedSpace.exp_zero, one_mul]
+  exact supportState_trace_one (s := Fin 4) (c := Fin 12) (by decide)
+
+/-! ## Two-copy support/complement coordinates.
+
+The explicit permutation keeps the support-support sector first, then the
+two single-excitation sectors, then the double-excitation sector. -/
+
+abbrev TwoIndex := TwoCopySupport ⊕ TwoCopyComplement
+
+def doubleExcitationEquiv : Fin 144 ≃ (Fin 12 × Fin 12) :=
+  (Fintype.equivFinOfCardEq (show Fintype.card (Fin 12 × Fin 12) = 144 by
+    simp)).symm
+
+def twoIndexEquiv : TwoIndex ≃ (BaseIndex × BaseIndex) where
+  toFun
+    | Sum.inl (a,b) => (Sum.inl a, Sum.inl b)
+    | Sum.inr (Sum.inl (q,d)) => (Sum.inr q, Sum.inl d)
+    | Sum.inr (Sum.inr (Sum.inl (q,d))) => (Sum.inl d, Sum.inr q)
+    | Sum.inr (Sum.inr (Sum.inr l)) =>
+        (Sum.inr (doubleExcitationEquiv l).1, Sum.inr (doubleExcitationEquiv l).2)
+  invFun
+    | (Sum.inl a, Sum.inl b) => Sum.inl (a,b)
+    | (Sum.inr q, Sum.inl d) => Sum.inr (Sum.inl (q,d))
+    | (Sum.inl d, Sum.inr q) => Sum.inr (Sum.inr (Sum.inl (q,d)))
+    | (Sum.inr q, Sum.inr r) =>
+        Sum.inr (Sum.inr (Sum.inr (doubleExcitationEquiv.symm (q,r))))
+  left_inv := by
+    intro x
+    rcases x with ⟨a,b⟩ | (⟨q,d⟩ | (⟨q,d⟩ | l)) <;> simp
+  right_inv := by
+    rintro ⟨a,b⟩
+    rcases a with a | a <;> rcases b with b | b <;> simp
+
+def familyTwo (C : Matrix (Fin 12) (Fin 12) ℝ) (θ : Fin 3 → ℝ) :
+    Matrix TwoIndex TwoIndex ℂ :=
+  fun a b => tensorTwo (family C θ) (twoIndexEquiv a) (twoIndexEquiv b)
+
+theorem familyTwo_zero (C : Matrix (Fin 12) (Fin 12) ℝ) :
+    familyTwo C (fun _ => 0) = supportState 16 := by
+  ext a b
+  rw [show familyTwo C (fun _ => 0) a b =
+      tensorTwo (family C (fun _ => 0)) (twoIndexEquiv a) (twoIndexEquiv b) by rfl,
+    family_zero]
+  rcases a with ⟨a₁,a₂⟩ | (⟨a₁,a₂⟩ | (⟨a₁,a₂⟩ | a₁)) <;>
+    rcases b with ⟨b₁,b₂⟩ | (⟨b₁,b₂⟩ | (⟨b₁,b₂⟩ | b₁)) <;>
+    simp [tensorTwo, twoIndexEquiv, supportState, Prod.mk.injEq] <;>
+    split_ifs <;> norm_num
+
+/-- In the reordered physical basis, the two-copy product-rule tangent
+is exactly the SLD tangent of the block used in the finite-POVM obstruction. -/
+theorem twoCopy_tangent_identity (C : Matrix (Fin 12) (Fin 12) ℝ)
+    (i : Fin 3) (a b : TwoIndex) :
+    sldTangent 4 (oneCopyBlock C) i (twoIndexEquiv a).1 (twoIndexEquiv b).1 *
+      supportState 4 (twoIndexEquiv a).2 (twoIndexEquiv b).2 +
+    supportState 4 (twoIndexEquiv a).1 (twoIndexEquiv b).1 *
+      sldTangent 4 (oneCopyBlock C) i (twoIndexEquiv a).2 (twoIndexEquiv b).2 =
+    sldTangent 16 (twoCopyBlock C) i a b := by
+  rcases a with ⟨a₁,a₂⟩ | (⟨a₁,a₂⟩ | (⟨a₁,a₂⟩ | a₁)) <;>
+    rcases b with ⟨b₁,b₂⟩ | (⟨b₁,b₂⟩ | (⟨b₁,b₂⟩ | b₁)) <;>
+    simp [twoIndexEquiv, supportState, twoCopyBlock,
+      sldTangent_inl_inl, sldTangent_inl_inr, sldTangent_inr_inl,
+      sldTangent_inr_inr] <;>
+    split_ifs <;> norm_num <;> ring
+
+theorem familyTwo_axis_entry_derivative
+    (C : Matrix (Fin 12) (Fin 12) ℝ) (i : Fin 3) (a b : TwoIndex) :
+    HasDerivAt (fun t : ℝ => familyTwo C (axis i t) a b)
+      (sldTangent 16 (twoCopyBlock C) i a b) 0 := by
+  rw [← twoCopy_tangent_identity C i a b]
+  exact tensorTwo_axis_entry_derivative C i (twoIndexEquiv a) (twoIndexEquiv b)
 
 end
 

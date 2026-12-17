@@ -37,12 +37,12 @@ jobs:
           path: |
             papers/pn6-three-copy-sld/.lake/packages
             papers/pn6-three-copy-sld/.lake/build
-          key: ${{ runner.os }}-pn6-lean4.36.0-mathlib-fc4f59e5-${{ hashFiles('papers/pn6-three-copy-sld/lean-toolchain', 'papers/pn6-three-copy-sld/lakefile.toml') }}
+          key: ${{ runner.os }}-pn6-lean4.36.0-mathlib-fc4f59e5-${{ hashFiles('papers/pn6-three-copy-sld/lean-toolchain', 'papers/pn6-three-copy-sld/lakefile.toml', 'papers/pn6-three-copy-sld/lake-manifest.json') }}
           restore-keys: |
             ${{ runner.os }}-pn6-lean4.36.0-mathlib-fc4f59e5-
       - name: Restore Mathlib dependencies
         run: |
-          lake update
+          test -f lake-manifest.json
           lake exe cache get
       - name: Reject unfinished proofs and unsafe declarations
         run: |
@@ -68,7 +68,7 @@ jobs:
           path: |
             papers/pn6-three-copy-sld/.lake/packages
             papers/pn6-three-copy-sld/.lake/build
-          key: ${{ runner.os }}-pn6-lean4.36.0-mathlib-fc4f59e5-${{ hashFiles('papers/pn6-three-copy-sld/lean-toolchain', 'papers/pn6-three-copy-sld/lakefile.toml') }}
+          key: ${{ runner.os }}-pn6-lean4.36.0-mathlib-fc4f59e5-${{ hashFiles('papers/pn6-three-copy-sld/lean-toolchain', 'papers/pn6-three-copy-sld/lakefile.toml', 'papers/pn6-three-copy-sld/lake-manifest.json') }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -88,17 +88,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          tag=pn6-three-copy-sld-v1.1.0
+          tag=pn6-three-copy-sld-v1.2.0
           if ! gh release view "$tag" >/dev/null 2>&1; then
             gh release create "$tag" --target "$GITHUB_SHA" --latest=false \
-              --title 'PN6 — Unconditional end-to-end Lean 4 formalization v1.1.0' \
-              --notes 'Complete unconditional end-to-end Lean 4.36.0 + Mathlib formalization (12 modules + Audit.lean, 87 audited theorems, 0 sorry, 0 custom axioms, standard axioms [propext, Classical.choice, Quot.sound] only): concrete unitary exponential model and SLD Born derivatives (PN6_Model), real/complex Choi witness and strict Gram positivity (PN6_BridgeBase, PN6_Witness), general finite complex POVM rank-1 refinement and 1-/2-copy saturation impossibility (PN6_Necessity, PN6_Refinement, PN6_Physical), 3-copy sector product factorization and concrete Douglas-lift saturating paired POVM (PN6_OrbitA, PN6_OrbitB, PN6_Sectors, PN6_Lift, PN6_Physical, PN6_Bridge), plus independent Python exact rational checks.' \
+              --title 'PN6 — End-to-end statistical-model Lean formalization v1.2.0' \
+              --notes 'End-to-end finite-POVM theorem pn6_physical_main: one smooth rank-four density family on C^16, its actual Kronecker powers, Hermitian SLD equations, exact Fisher matrices, Born-statistical one/two-copy obstructions and three-copy attainment. Lean 4.36.0, pinned Mathlib, 148-entry axiom audit, standard axioms only for the master theorem. Verified proof source: 9afaf29; CI: https://github.com/vexpaer/justsomepaper/actions/runs/50077999740. OQP badge pending external review.' \
               papers/pn6-three-copy-sld/manuscript.md \
               papers/pn6-three-copy-sld/PN6*.lean \
               papers/pn6-three-copy-sld/Audit.lean \
-              papers/pn6-three-copy-sld/lake_build.log \
               papers/pn6-three-copy-sld/verify_PN6_three_copy_sld.py \
               papers/pn6-three-copy-sld/README.md \
               papers/pn6-three-copy-sld/lakefile.toml \
+              papers/pn6-three-copy-sld/lake-manifest.json \
               papers/pn6-three-copy-sld/lean-toolchain
           fi

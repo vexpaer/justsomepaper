@@ -43,7 +43,7 @@
 \maketitle
 
 \begin{abstract}
-We give asymptotic-rank lower bounds for simple Euclidean Jordan multiplication tensors and the exceptional Cartan cubic. All three classical matrix families, including their traceless restrictions, have rank growth $\Theta(n^{\omega(\C)})$. The traceless rank is above local dimension for all complex sizes $n\ge3$, real-symmetric sizes $n=4$ and $n\ge10$, and all quaternionic sizes $n\ge3$. All three size-four trace cubics have exact asymptotic subrank, respectively $9$, $15$, and $27$, with rank above even the full dimensions. We also classify tightness in every classical traceless tensor power. Large tight torus restrictions give subrank within $O(n)$ of the local dimension in all three families. Rational entropy certificates give rank greater than $29.866$ for the $27$-dimensional Cartan cubic and greater than $28.229$ for the $26$-dimensional traceless Albert trace cubic. The Cartan cubic has tight support and exact asymptotic subrank 27; a tight traceless Albert restriction has exact subrank 25. We compute the independent-leg infinitesimal stabilizer in every Kronecker power, exclude tightness and full-subrank tight degenerations of those powers, and bound coordinate deletion in the finite Pauli grading. The ambient traceless subrank remains unknown. We classify all stabilizer components and the expanded factor multiset for hybrid products of traceless Jordan cubics and mixed traces. At local dimension $729^k$ we construct $k+1$ tensors with full asymptotic subrank and rank strictly above it, with no same-format degeneration between distinct members even after common powers with any nonzero catalyst. These bounds imply asymptotic Waring-rank and SLOCC-irreversibility statements in the stated ranges. Exact ranks and unlisted small cases are not determined. No Lean formalization is claimed.
+We give asymptotic-rank lower bounds for simple Euclidean Jordan multiplication tensors and the exceptional Cartan cubic. All three classical matrix families, including their traceless restrictions, have rank growth $\Theta(n^{\omega(\C)})$. The traceless rank is above local dimension for all complex sizes $n\ge3$, real-symmetric sizes $n=4$ and $n\ge10$, and all quaternionic sizes $n\ge3$. All three size-four trace cubics have exact asymptotic subrank, respectively $9$, $15$, and $27$, with rank above even the full dimensions. We also classify tightness in every classical traceless tensor power. Large tight torus restrictions give subrank within $O(n)$ of the local dimension in all three families. Rational entropy certificates give rank greater than $29.866$ for the $27$-dimensional Cartan cubic and greater than $28.229$ for the $26$-dimensional traceless Albert trace cubic. The Cartan cubic has tight support and exact asymptotic subrank 27; a tight traceless Albert restriction has exact subrank 25. We compute the independent-leg infinitesimal stabilizer in every Kronecker power, exclude tightness and full-subrank tight degenerations of those powers, and bound coordinate deletion in the finite Pauli grading. The ambient traceless subrank remains unknown. We classify all stabilizer components and the expanded factor multiset for hybrid products of traceless Jordan cubics and mixed traces. At local dimension $729^k$ we construct $k+1$ tensors with full asymptotic subrank and rank strictly above it, with no same-format degeneration between distinct members even after common powers with any nonzero catalyst. A centroid block-profile invariant, valid for all critical tensors under common catalysts, gives antichains of size $9^{k^2/2-O(k\log k)}$ at local dimension $9^k$, and also rules out some dimension-matched unequal-copy conversions with a GHZ supplement. These bounds imply asymptotic Waring-rank and SLOCC-irreversibility statements in the stated ranges. Exact ranks and unlisted small cases are not determined. No Lean formalization is claimed.
 \end{abstract}
 
 \section{Introduction and Historical Context}
@@ -1421,9 +1421,7 @@ semisimple quotient gives the formula.
 
 \begin{lemma}[Instability reduction for a common catalyst]\label{lem:unstable-catalyst}
 Let $T_1,T_2$ be critical tensors of the same local dimensions
-$d_i$, over $\C$. For each $T_j$ assume a subgroup of its
-special-linear stabilizer acts irreducibly on each leg.
-Let $C\ne0$ be any common tensor of the same order.
+$d_i$, over $\C$. Let $C\ne0$ be any common tensor of the same order.
 If $[T_1\boxtimes C]$ degenerates to $[T_2\boxtimes C]$ in the
 same format, there is a nonzero common tensor $C_*$ such that
 $T_1\boxtimes C_*$ and $T_2\boxtimes C_*$ are equivalent.
@@ -1450,26 +1448,67 @@ closed orbits in the corresponding semistable orbit closures.
 The given degeneration implies equality in the ordinary
 projective GIT quotient, hence equivalence as claimed.
 
-Suppose $C$ is unstable. We first check that an optimal
-cocharacter for $C$ lifts to an optimal cocharacter of each
-product. Kempf's optimal-parabolic theorem~\cite{Kempf78}
-makes the optimal flag on each grouped leg invariant under
-every element fixing the tensor. In particular it is invariant
-under the subgroup acting irreducibly on the first factor of
-that leg and trivially on the catalyst. Its invariant subspaces
-are exactly $V_i\otimes F$ for subspaces $F\subset W_i$:
-the isotypic representation is a sum of copies of its simple
-module, whose endomorphisms are scalars. Therefore the optimal
-weighted flag is split by a lifted cocharacter (the local
-trace-zero equations descend after dividing by $d_i$).
-The minimum weight depends only on the weighted filtrations.
-Since lifts preserve the norm and the weight minimum, the
-optimized quotient on each product equals that on $C$.
-Fix one optimal $\mu$ of $C$, take orthogonal weight
-decompositions in the catalyst legs, and set
-$m=m(C,\mu)>0$, the minimum support weight. Both products
-now have the same optimal $\lambda$, flag parabolic $P$, and
-minimal weight $m$.
+Suppose $C$ is unstable. Choose an optimal weighted
+cocharacter $\mu$ for $C$ with minimum support weight $m>0$.
+Choose orthogonal splittings of its weighted flags, which
+preserve the norm and the minimum weight: a minimum weight
+is determined by the induced tensor filtration, independent of
+the splitting. Denote the leading weight-$m$ tensor by $C_0$.
+
+For use below, we construct a witness to optimality of the
+lift without assuming any symmetry of $T_j$.
+On $Z_{\prod\operatorname{SL}(W_i)}(\mu)$ shift the O(1)
+linearization rationally by the functional
+$\nu\mapsto m\langle\mu,\nu\rangle_d/\|\mu\|_d^2$.
+For a commuting integral cocharacter $\nu$ the optimality
+of $\mu$, applied to $\mu+\varepsilon\nu$ at small positive
+rational $\varepsilon$, gives
+\[
+ m(C_0,\nu)\le m\langle\mu,\nu\rangle_d/\|\mu\|_d^2.
+\]
+Indeed the minimum for small $\varepsilon$ is determined by
+the old weight-$m$ summands. Thus $[C_0]$ is semistable for
+this shift; clearing denominators gives an integral
+linearization. Choose $C_*$ in its closed shifted orbit and
+in a moment-zero representative for the shifted action
+\cite{Kempf78,Hoskins14}. The normalized marginals satisfy
+\[
+ \rho_i(C_*)=I_{c_i}/c_i+
+                 \frac{m d_i}{\|\mu\|_d^2}\,\mu_i .
+\]
+The weight-$m$ condition makes off-block entries zero,
+and the moment equation tested against traceless block
+Hermitian matrices gives the displayed block diagonal
+marginals, with trace one fixing the scalar.
+
+Because $T_j$ is critical, the grouped moment of
+$X_*=T_j\boxtimes C_*$ is $M_*=(m/\|\lambda\|^2)\lambda$
+for the ordinary trace pairing. For every grouped
+cocharacter $\gamma$, orthogonally split its flags to make
+its weight operators Hermitian. The expectation of that
+weight operator on $X_*$ is the average of the support
+weights with normalized squared amplitudes, so
+\[
+   m(X_*,\gamma)
+       \le \langle M_*,\gamma\rangle
+       \le (m/\|\lambda\|)\|\gamma\|.
+\]
+The lift $\lambda$ attains equality since $X_*$ is homogeneous
+of weight $m$. Moreover, the instability maximum cannot
+decrease under projective specialization: for any fixed
+cocharacter type and threshold $b$, the union of the
+translates of its weight-$\ge b$ projective subspace is
+closed. It is the projection of the closed incidence over
+the corresponding projective flag variety. Hence every
+weight-to-norm lower certificate at the source also holds
+at any point of its projective orbit closure. In particular
+$X_*=T_j\boxtimes C_*$ lies in that closure, by the leading
+limit followed by a smaller-Levi degeneration. The original
+$T_j\boxtimes C$ therefore has maximum at most
+$m/\|\lambda\|$. It attains this through the same lifted
+$\lambda$. This proves optimality for both original products,
+without any symmetry hypothesis on the critical factors.
+
 
 We record why a degeneration between these two points gives
 a degeneration between their weight-$m$ parts for the common
@@ -1490,35 +1529,10 @@ projective component, defined at the limit, now gives
 $[T_1\boxtimes C_0]\rightsquigarrow_L[T_2\boxtimes C_0]$,
 where $C_0$ is the nonzero weight-$m$ part of $C$.
 
-For clarity, the needed semistable quotient on this leading
-space uses a shifted linearization. On $Z_{\prod\operatorname{SL}(W_i)}(\mu)$
-shift the O(1) linearization rationally by the functional
-$\nu\mapsto m\langle\mu,\nu\rangle_d/\|\mu\|_d^2$
-(clear denominators for an integral linearization). Indeed,
-for any commuting integral cocharacter $\nu$, optimality
-of $\mu$ applied to $\mu+\varepsilon\nu$ for small positive
-rational $\varepsilon$ yields
-\[
- m(C_0,\nu)\le
- m\langle\mu,\nu\rangle_d/\|\mu\|_d^2 .
-\]
-Here the weight-$m$ summands still determine the minimum for
-small $\varepsilon$. This is the Hilbert--Mumford semistability
-criterion for the shifted action. The same argument applies to
-the larger Levi with the ordinary trace pairing and $\lambda$.
-These are the standard projective leading-space and shifted
-Kempf--Ness constructions~\cite{Hoskins14}.
-Take $C_*$ in the unique closed orbit inside the shifted semistable
-closure of $[C_0]$ and choose a shifted moment-zero representative.
-Its normalized block marginals are
-\[
- \rho_i(C_*)=I_{c_i}/c_i+
-                 \frac{m d_i}{\|\mu\|_d^2}\,\mu_i .
-\]
-Indeed off-block entries vanish for a homogeneous $\mu$-weight
-tensor, and pairing the diagonal blocks against traceless
-block-Hermitian operators gives the shift; trace one fixes the
-scalar. Tensoring with the critical marginal $I_{d_i}/d_i$
+Optimality of the lifted cocharacter gives semistability of
+both leading points for the larger Levi shift by the same
+perturbation argument, now with the trace pairing and $\lambda$.
+Tensoring with the critical marginal $I_{d_i}/d_i$
 gives exactly the larger-Levi moment target
 $I_{d_i c_i}/(d_i c_i)+(m/\|\lambda\|^2)\lambda_i$.
 In particular the two products with $C_*$ are polystable for
@@ -1591,6 +1605,143 @@ the intrinsic dimensions. The result does not rule out
 non-common catalysts, unequal powers or smaller-format
 conversions.
 \end{proof}
+
+
+\subsection{Block profiles and larger catalyst-resistant antichains}
+
+\begin{proposition}[Catalytic invariance of the block-format multiset]
+\label{prop:critical-block-invariant}
+Let $T_1,T_2$ be complex critical tensors of the same format, of
+order at least three. For a concise tensor $T$, let $\mathcal B(T)$
+be the multiset of local dimension vectors of its centroid
+blocks, or equivalently of the summands cut out by the primitive
+idempotents of the centroid. If $T_1$ degenerates to $T_2$ in
+the given format with any common nonzero catalyst, then
+$\mathcal B(T_1)=\mathcal B(T_2)$. Consequently different
+block profiles remain incomparable after any common
+positive Kronecker power and any common nonzero catalyst.
+\end{proposition}
+
+\begin{proof}
+For any concise tensor, let $L_i(T)$ again be the image
+of the operators acting on one specified leg. By concision,
+$\bigcap_i L_i(T)$ identifies with the algebra of tuples
+whose action is independent of the leg. The identities used
+for the centroid in Lemma~\ref{lem:catalyst-centroid} show
+commutativity and closure under multiplication: one may
+move the action of an operator through a third leg and
+back to interchange two actions. A primitive idempotent
+has idempotent representatives in all legs; decomposing
+each leg into their images, the common-action identities
+force nonzero blocks only when all labels agree. Every
+such block is concise in its own leg images.
+
+For concise $T,D$ the grouped action images are
+$L_i(T)\otimes L_i(D)$, up to the shuffle of tensor legs.
+Over a field,
+\[
+   \bigcap_i (A_i\otimes B_i)
+       =(\bigcap_i A_i)\otimes(\bigcap_i B_i)
+\]
+for subspaces of fixed finite-dimensional ambient spaces:
+membership in each $A_i\otimes B_i$ is equivalent to the
+two independent quotient tests in the first and second
+factor. Thus the centroid of $T\boxtimes D$ is the tensor
+product of the two centroids as algebras, with the operator
+representatives given by tensor products on each leg.
+A tensor product of two finite-dimensional local complex
+commutative algebras is local (the sum of the two extended
+maximal ideals is nilpotent and its quotient is $\C$).
+Consequently the primitive idempotents of the product are
+exactly pairs of primitive idempotents of the factors, and the
+local dimensions in each pair multiply coordinatewise.
+
+Apply Lemma~\ref{lem:unstable-catalyst} to get equivalence
+with some nonzero common $C_*$. Restrict it to its intrinsic
+flattening supports if necessary. An equivalence preserves
+the block profile, so the two profiles agree after
+multiplying by that of $C_*$. Encode a vector of positive
+dimensions as the monomial whose exponent of variable
+$z_{i,p}$ is the $p$-valuation of the dimension in leg $i$.
+The sum of these monomials with multiplicities encodes
+the multiset; regrouped products multiply the polynomials.
+Cancellation follows in the polynomial ring over $\mathbb Z$.
+If equality is only obtained after a common positive power
+of the original tensors, evaluate the polynomials on the
+positive real orthant and take the positive root there;
+the original polynomials are then equal. This proves
+both assertions. As before any nonconcise initial catalyst
+can be compressed to its common supports before considering
+the same-format degeneration.
+\end{proof}
+
+As a first consequence, let $T,U$ have square critical
+format of local dimension $D>1$ and scalar centroids,
+and let $b>a\ge1$. The tensors
+$T^{\boxtimes a}\boxtimes\GHZ_{D^{b-a}}$ and
+$U^{\boxtimes b}$ have the same square format, but the first
+has $D^{b-a}$ centroid blocks and the second only one.
+They cannot degenerate in either direction with any common
+nonzero catalyst. This is an exact dimension-matched
+obstruction with an unequal number of copies and a GHZ
+supplement, not an unequal-power asymptotic rate bound.
+
+\begin{corollary}[Centroid partitions give a superpolynomial antichain]
+\label{cor:jordan-centroid-partitions}
+There is an explicit family of size at least
+\[
+          9^{k^2/2-O(k\log k)}
+\]
+in square local format $D=9^k$, whose exact asymptotic subrank
+is $D$ and whose asymptotic rank is strictly greater than
+\[
+        D+9^{k-1}\bigl((11/10)^{k-1}-1\bigr)
+        \quad(k\ge2).
+\]
+Distinct members cannot degenerate in either direction after
+any common positive Kronecker power and any common nonzero
+catalyst. Here the counting is of explicit block profiles,
+not a maximum over all tensors of this format.
+\end{corollary}
+
+\begin{proof}
+Let $F$ be the size-nine determinant tensor used above,
+critical with scalar centroid and exact asymptotic subrank
+nine. Let $F^{\boxtimes 0}$ be the one-dimensional unit.
+Put $J=k-1-\lceil\log_9(2k)\rceil$. For sufficiently large
+$k$, reserve one block $F^{\boxtimes(k-1)}$, and for each
+$j=1,\dots,J$ independently choose a multiplicity
+$0\le m_j\le\lfloor D/(2k9^j)\rfloor$ of blocks
+$F^{\boxtimes j}$. Their total dimension is at most
+$D/2$; fill the remaining dimension with unit blocks.
+The sum is critical after scaling each block of local
+size $D_j$ to squared norm $D_j/D$ in critical local bases:
+its marginals are direct sums of $I_{D_j}/D$. Its centroid
+blocks are the prescribed summands, because each power
+of $F$ has scalar centroid by product multiplicativity.
+The number of profiles is at least
+$\prod_{j=1}^J D/(2k9^j)=9^{k^2/2-O(k\log k)}$.
+
+For completeness, asymptotic subrank of a direct sum is
+at least the sum of the asymptotic subranks: up to constants
+independent of the copy number, the subrank of each block's
+$\ell$-th power is at least $(q_j-\varepsilon)^\ell$ if its
+asymptotic subrank is $q_j>0$. The tensor power of the sum
+splits into summands indexed by words in the blocks; apply
+these restrictions on each word's grouped factors and sum
+by the multinomial formula, then take roots and let
+$\varepsilon\downarrow0$. Here this gives at least $D$ and
+the flattening bound gives at most $D$. A Strassen spectral
+point with value on $F$ strictly above $9(11/10)$ exists as
+above. It is additive on the direct sum and multiplicative
+on the powers, and every nonreserved block contributes at
+least its local dimension. The reserved block alone
+supplies the stated excess over $D$. Finally the different
+block profiles are distinguished by
+Proposition~\ref{prop:critical-block-invariant}, also with
+common powers and arbitrary nonzero common catalysts.
+\end{proof}
+
 
 \section{Bosonic Quantum States, Asymptotic Waring Rank, and SLOCC Irreversibility}
 

@@ -8730,23 +8730,24 @@
     "papers/jordan-observable-algebras-albert-asymptotic-rank": {
       "grade": "E",
       "assessment": "provisional",
-      "total": 81,
+      "total": 82,
       "dimensions": {
         "difficulty": 22,
-        "originality": 19,
+        "originality": 20,
         "importance": 14,
         "reach": 15,
         "history_attention": 6,
         "method_innovation": 5
       },
-      "basis": "Exact rank-four subranks, uniform mixed-trace separation and hybrid stabilizer classification. Centroid amplification and an optimal-flag/shifted-Levi reduction exclude all common nonzero catalysts, even unstable ones, for same-format equal-power Jordan antichains. Method anchor now 5; remaining axes unchanged. No Lean, general catalyst cancellation or new exact rank claim.",
+      "basis": "For any critical factors, lifted cocharacters prove invariance of centroid block profiles under same-format degeneration with any common catalyst. Determinant-power block partitions yield families of size 9^(k^2/2-O(k log k)) at dimension 9^k and exclude GHZ-padded unequal-copy conversions of scalar-centroid critical tensors. Originality 20, other anchors unchanged; no exact rank, unrestricted catalysis, or Lean claim.",
       "assessment_date": "2026-12-17",
       "evidence": [
         "papers/jordan-observable-algebras-albert-asymptotic-rank/paper.tex",
         "papers/jordan-observable-algebras-albert-asymptotic-rank/PRIORITY.md",
         "papers/jordan-observable-algebras-albert-asymptotic-rank/RATING.md",
         "papers/jordan-observable-algebras-albert-asymptotic-rank/verify_mixed_stabilizer.py",
-        "papers/jordan-observable-algebras-albert-asymptotic-rank/verify_hybrid_stabilizers.py"
+        "papers/jordan-observable-algebras-albert-asymptotic-rank/verify_hybrid_stabilizers.py",
+        "papers/jordan-observable-algebras-albert-asymptotic-rank/verify_block_profiles.py"
       ]
     },
     "papers/exceptional-lie-algebras-asymptotic-rank": {

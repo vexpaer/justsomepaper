@@ -1048,6 +1048,130 @@ entire uniform tree proof class, not just the particular tree
 used in the construction. Neither number improves Liu's bounds.
 
 
+\subsection{The first balanced marginal circuit and a profitable entropy penalty}
+\label{sec:marginal-circuit}
+
+For arbitrary parent occupancies \(x=(x_1,x_2,x_3)\), let
+\(S(x,a)=\{u:0\le u_i\le x_i,\ \sum_i u_i=a\}\).
+A signed change \(z\) on this support preserves all three marginals
+if and only if its generating polynomial has the form
+\[
+ \sum_{u\in S(x,a)} z(u)X^{u_1}Y^{u_2}Z^{u_3}
+  =(X-Y)(Y-Z)(Z-X)F(X,Y,Z),
+ \quad
+ \deg F=a-3,\quad \deg_i F\le x_i-2.
+\]
+Here \(F\) is homogeneous, and a negative bound permits only the
+zero polynomial. Indeed zero first marginal is precisely
+vanishing at \((X,1,1)\), hence at \(Y=Z\) by homogeneity.
+The other two marginals supply the other linear factors.
+They are distinct prime factors; the upper degree in each variable
+adds under multiplication. The converse follows by substitution.
+This is the three-direction switching-polynomial argument from
+discrete tomography, applied here to a bounded occupancy simplex
+\cite{HajduTijdeman}.
+
+In particular, whenever any parent occupancy is at most one, the
+marginals determine the entire split law. Then arbitrary split
+laws can be approximated by positive rational product tilts:
+the transpose of the injective marginal matrix is onto, so the
+log ratio of any positive law to \(P_x\) is a sum of functions of
+the separate occupancies. Approximate the resulting positive
+factors by rational ones and take a limit for a law with zeros.
+Thus optimization over all laws loses nothing for any such
+parent, not only \((s-2,1,1)\).
+
+For \(x=(k,k,k)\) and permutation-invariant laws the same kernel
+is exactly \(\Delta^2 F\), where
+\(\Delta=(X-Y)(Y-Z)(Z-X)\) and \(F\) is symmetric homogeneous of
+degree \(a-6\) with individual degrees at most \(k-4\):
+the quotient by the first \(\Delta\) must be alternating,
+hence is again divisible by \(\Delta\).
+The first nonzero balanced symmetric kernel is \(k=4,a=6\);
+it has dimension one. More generally it exists precisely when
+\(k\ge4\) and \(6\le a\le3k-6\), since a symmetrized allowed
+monomial is then available. At \(k=4,a=6\), the generator
+\(z=[X^u]\Delta^2\) is invariant also under the exchange of halves,
+as \((XYZ)^4\Delta(1/X,1/Y,1/Z)^2=\Delta(X,Y,Z)^2\).
+
+We use the circuit to beat the uniform conditional \(6+6\) split
+for \(x=(4,4,4)\), at the \emph{same} three split marginals as
+the uniform law. Give every positive size-six child a uniform
+\(3+3\) split with the triplet rates of
+Section~\ref{sec:fixed-three-plus-three}, and stop on a full wire
+if a colour is absent. In units of \((\omega-2)/3\) above
+\(c_6\), write \(G(u)\) for the sum of the two child bonuses.
+Let
+\[
+ P(u)=\frac{\prod_i\binom4{u_i}}{\binom{12}{6}},\qquad Q=P-\epsilon z .
+\]
+Both laws are invariant under permutations, and \(Q\) has the
+same one-mode marginals as \(P\). The orbit totals of \(z\)
+on \(420,411,330,321,222\) are \(6,-6,-6,12,-6\), respectively.
+For a single child the wire bonuses on \(420,330\) are
+\(\log_2 15,\log_2 20\). On \(411,321,222\), the expected sums of
+triplet bonuses are \((12\log_2 3+4)/10\),
+\((13\log_2 3+6)/10\), and \((12\log_2 3+8)/10\), respectively,
+by enumerating the twenty three-subsets of six labels. Both
+children give the same total in the circuit by half exchange,
+so
+\[
+ \sum_u z(u)G(u)=\frac{72}{5}\log_2 3-24<0.
+\]
+Strictness follows from \(3^3<2^5\).
+
+For completeness, if the same marginals permit other joint
+types, the hash still isolates target blocks with rate
+\(H(\mu)-[H^*(\mu)-H(Q)]\), where \(\mu\) is the common
+marginal and \(H^*\) is the largest compatible joint entropy.
+Use the maximum compatible rather than target vertex degree
+\(D_{\rm all}\) in choosing the hash prime \(M>6D_{\rm all}\)
+with \(M\) within a constant factor of that bound (and larger
+than the occupancy range). Conditional on a target edge
+surviving, each distinct competing edge sharing a vertex has
+conditional survival probability at most \(1/M\): the independent
+affine offsets leave the coordinate hash coefficients uniform,
+and the competitor gives a nonzero occupancy difference. This
+holds also when the shared vertex is the third one, by using
+the first vertex hash difference. The union bound deletes at
+most half the surviving target edges in expectation. The
+\(2^{NH(Q)-o(N)}\) target edges each survive with probability
+\(M^{-1}2^{-o(N)}\), and compatible degrees are at most
+\(2^{N(H^*(\mu)-H(\mu))+o(N)}\) by type counting and coordinate
+permutation symmetry. The retained edges are isolated among
+all surviving types. The cyclic child construction and the sign
+factorization are unchanged.
+
+Here \(P\) is the maximum-entropy law and the loss is
+\(H(P)-H(Q)=D_2(Q\Vert P)\), since \(\log P\) is marginal-additive.
+The rate gain above the uniform construction is therefore
+\[
+ \frac{\omega-2}{3}\epsilon
+       \left(24-\frac{72}{5}\log_2 3\right)-D_2(Q\Vert P)>0
+\]
+for every \(\omega>2\) and sufficiently small positive rational
+\(\epsilon\). Indeed \(\max |z|/P=154\) and
+\(\sum z^2/P=2695\) by the same finite orbit enumeration.
+For \(0<\epsilon<1/154\) one has
+\(D_2(Q\Vert P)\le2695\epsilon^2/\ln 2\) by
+\(\ln(1+r)\le r\). At \(\omega=9/4\), the choice
+\(\epsilon=1/80000\) gives a certified gain greater than
+\(6\cdot10^{-7}\) bits per such parent.
+
+Every positive permutation-invariant product tilt on this support
+can be improved with these fixed children by permitting a non-product
+split law: the same circuit keeps its marginals
+unchanged and incurs only a second-order entropy penalty, while
+the child reward has the same strictly positive first derivative.
+This compares individual positive tilts, not a supremum that
+might occur on the boundary. The strict gain is a new local
+construction at fixed child trees, not a claim about the
+optimal 12-position tree, exact rank, or Liu's sequence exponent.
+A size-twelve node in a uniform outer labelled tree has positive
+probability \(\binom{d}{4}^{3}/\binom{3d}{12}\) of this parent
+for every fixed \(d\ge4\), so the gain also applies to either
+sign of the corresponding fixed-tree rank bound.
+
 \section{Proof of Theorem~\ref{thm:s2}: One-Level $s=2$ Bound}
 
 Let $s = 2$, $m = 2k$, and $q = 3k$.
@@ -1261,6 +1385,11 @@ M.~Christandl, P.~Vrana, and J.~Zuiddam, \emph{Universal points in the asymptoti
 
 \bibitem{CW1990}
 D.~Coppersmith and S.~Winograd, \emph{Matrix multiplication via arithmetic progressions}, J.\ Symbolic Comput.\ \textbf{9} (1990), 251--280.
+
+\bibitem{HajduTijdeman}
+L.~Hajdu and R.~Tijdeman, \emph{Algebraic aspects of discrete tomography},
+J. Reine Angew. Math. 534 (2001), 119--128.
+\url{https://math.unideb.hu/sites/default/files/inline-files/disctom8.pdf}
 
 \bibitem{LiuCircuit}
 Y.~Liu, \emph{Sharp exponential circuit lower bounds for the

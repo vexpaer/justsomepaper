@@ -8472,19 +8472,20 @@
         "E": true,
         "O": false
       },
-      "basis": "Direct fixed-size bounds for signed and unsigned tripartitioning, exact rare-label conditional split optimization for fixed symmetric descendants, and a rational quartet witness. At omega=9/4 the certified coefficient exceeds 0.96011415937993, strictly above the optimized uniform proof class; d=3 dimension exponent exceeds 1.05457674. Liu v2 remains stronger for the leading sequence rate.",
+      "basis": "Direct fixed-size bounds for both signs, a rational quartet witness exceeding the uniform proof class, and a classified split-marginal kernel with a profitable non-product construction for the first balanced symmetric circuit. Liu v2 remains stronger for the leading sequence rate.",
       "evidence": [
         "papers/balanced-tripartitioning-fermionic-asymptotic-rank/paper.tex",
         "papers/balanced-tripartitioning-fermionic-asymptotic-rank/verify_fixed_and_cyclic.py",
         "papers/balanced-tripartitioning-fermionic-asymptotic-rank/verify_tree_limit.py",
+        "papers/balanced-tripartitioning-fermionic-asymptotic-rank/verify_marginal_circuits.py",
         "https://arxiv.org/abs/2311.02774",
         "https://doi.org/10.4230/LIPIcs.ICALP.2026.36",
         "https://github.com/openai/math/blob/main/history.md#november-24-2026",
         "https://hexagonmath.org/2611.00994v2",
         "papers/balanced-tripartitioning-fermionic-asymptotic-rank/RATING.md"
       ],
-      "assessment_date": "2026-12-16",
-      "assessment_scope": "Provisional E for all-size direct bounds, finite witnesses and exact optimization of specified conditional proof steps. No claim of exact rank, leading-exponent priority, or Lean verification.",
+      "assessment_date": "2026-12-17",
+      "assessment_scope": "Provisional E for all-size direct bounds, exact conditional proof-step optimization and the non-product fixed-tree gain. No claim of exact rank, leading-exponent priority, or Lean verification.",
       "scores": {
         "difficulty": 21,
         "originality": 18,
@@ -8495,10 +8496,10 @@
       },
       "previous_assessment_commit": "b60e36a8a1ba1f7c804b40eb4677d824600dfaf5",
       "review": {
-        "type": "rare_label_conditional_split_optimization",
+        "type": "split_marginal_circuit_and_nonproduct_gain",
         "previous_grade": "E / 75",
         "earlier_grade": "O / 92",
-        "priority_status": "The tilt strictly exceeds the entire uniform stopping-tree proof class. Liu v2 remains stronger for the leading sequence rate; global fixed-size priority is unverified."
+        "priority_status": "The occupancy kernel uses the classical switching-polynomial method. The new rate gain is relative to the given fixed-child construction; no claim of global fixed-size priority or of surpassing Liu v2."
       }
     },
     "papers/mo203695-qbinomial-identities": {

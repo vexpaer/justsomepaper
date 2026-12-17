@@ -1,4 +1,4 @@
-# O.W.L. reassessment — 2026-12-16
+# O.W.L. reassessment — 2026-12-17
 
 **🐈 E / 75, provisional.** Scope: [revised proof](paper.tex) and [uniform-tree certificate](verify_tree_limit.py). Prior assessments: Pending in the [scope audit](../../docs/owl-rerating-2026-12-13.md); before that, O / 92 in [the original snapshot](https://github.com/vexpaer/justsomepaper/blob/b60e36a8a1ba1f7c804b40eb4677d824600dfaf5/ratings.json).
 
@@ -24,3 +24,5 @@ The conditional split revision proves a uniform strictly positive local gain in 
 The uniform wire-tree revision optimizes the specified binary stopping recursion at every size and confines its limiting reward to a certified interval of width below $10^{-13}$. This is a complete analysis of a constructive proof class, not an upper bound on actual tensor rank. Its new coefficient exceeds the earlier construction but is still weaker than Liu. The six components remain 21/18/15/11/6/4, provisional E / 75; inventory counts and gate unchanged.
 
 The exact rare-label revision reduces the full conditional optimization for occupancy $(s-2,1,1)$ and fixed symmetric child rates to a scalar equation. Its quartet witness strictly exceeds the certified ceiling of the entire uniform proof class, for both signs at the stated exponent. This improves the method's sequence coefficient, not the best known coefficient or actual rank. Reassessed at the same six evidence scores, 21/18/15/11/6/4, provisional E / 75. No change to project counts or gate.
+
+The marginal-circuit revision classifies split laws that share marginals and proves a strict fixed-child gain from paying a controlled entropy penalty, for both sign conventions. The polynomial kernel uses classical switching components; the advance is its application to the tensor split and the explicit profitable first balanced circuit. The same six evidence scores (21/18/15/11/6/4) retain provisional E / 75. The applicability and rank bounds do not supersede Liu's leading rate. Counts and gate unchanged.

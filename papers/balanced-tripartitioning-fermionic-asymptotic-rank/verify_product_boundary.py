@@ -100,3 +100,40 @@ for t,rl,rh,sl,sh,sign in (
     dh=add(scale(lg((1+rh)*(1+sh)),F(1,3)),b)[1]
     assert (dl>0 if sign>0 else dh<0)
     print("threshold sign at", t, "fenced in", float(dl), float(dh))
+
+# Exact penalized transition d_3=0, and other-face exclusion before it.
+c3=sub(GG[3],scale(add(GG[1],GG[2]),F(1,2)))
+assert add(c3,scale(sub(GG[2],GG[0]),F(1,4)))[1]<0
+t_lo,t_hi,t_end=map(F,("0.155099","0.155100","0.166124"))
+for t,rl,rh,sl,sh,sign in (
+    (t_lo,".38538233",".38538238",".67280379",".67280385",1),
+    (t_hi,".38538107",".38538112",".67280407",".67280413",-1),
+):
+    rl,rh,sl,sh=map(F,(rl,rh,sl,sh))
+    assert r_test(rl,sl,t)[1]<0<r_test(rh,sh,t)[0]
+    assert s_test(sl,rl,t)[1]<0<s_test(sh,rh,t)[0]
+    low=add(scale(lg((1+rl)*(1+sl)),F(1,6)),scale(c3,t))[0]
+    high=add(scale(lg((1+rh)*(1+sh)),F(1,6)),scale(c3,t))[1]
+    assert (low>0 if sign>0 else high<0)
+    print('penalized threshold sign at',str(t),float(low),float(high))
+    if t==t_lo:
+        assert add(scale(lg((1+rh)*(1+sh)),F(1,3)),scale(sub(GG[4],GG[0]),t))[1] < lg(F(26,25))[0]
+rl,rh,sl,sh=map(F,(".370",".389",".665",".683"))
+assert r_test(rl,sl,t_end)[1]<0<r_test(rh,sh,t_lo)[0]
+assert s_test(sl,rl,t_lo)[1]<0<s_test(sh,rh,t_end)[0]
+assert rl/(1+rl+sh)>F(9,50)
+assert sl/(1+rh+sl)>F(3,10)
+assert F(1,25)/(24*F(2,25)*F(1,5))<F(2,9)
+
+face=(0,1,2)
+qface=tuple(F(x,1000) for x in (486,187,327))
+bface=mean(qface,face)
+for t in (F(1,8),t_hi):
+    flo=add(cross(bface,bface),scale(sig(scale(GG[i],q) for i,q in zip(face,qface)),t))[0]
+    for (i,j),counts in zip(pairs,B[-1]):
+        if (i,j)==(3,4):continue
+        z=tuple(k for k in range(5) if k not in (i,j))
+        ref=mean([F(a,100000) for a in counts],z)
+        upp=max(add(cross(A[k],ref),scale(GG[k],t))[1] for k in z)
+        assert flo-upp>F(1,8)
+        print('non-transition face',str(t),(i,j),'gap >',float(flo-upp))

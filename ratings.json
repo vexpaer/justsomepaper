@@ -8472,7 +8472,7 @@
         "E": true,
         "O": false
       },
-      "basis": "Direct fixed-size bounds for both signs, a rational quartet witness exceeding the uniform proof class, and a classified split-marginal kernel with a profitable non-product construction for the first balanced symmetric circuit. For the specified children, the non-product method strictly beats the optimized symmetric product class for 2 < omega <= 19/8. The optimized classes coincide for omega >= 2 + 3*tau_star, with 0.166123 < tau_star < 0.166124; the intermediate penalized comparison is not settled. Liu v2 remains stronger for the leading sequence rate.",
+      "basis": "Direct fixed-size bounds for both signs, a rational quartet witness exceeding the uniform proof class, and a classified split-marginal kernel with a profitable non-product construction for the first balanced symmetric circuit. For the specified children the full penalized comparison has an exact phase threshold: strict gain for 2 < omega < 2 + 3*tau_0 and equality of suprema thereafter, with 0.155099 < tau_0 < 0.155100. Liu v2 remains stronger for the leading sequence rate.",
       "evidence": [
         "papers/balanced-tripartitioning-fermionic-asymptotic-rank/paper.tex",
         "papers/balanced-tripartitioning-fermionic-asymptotic-rank/verify_fixed_and_cyclic.py",

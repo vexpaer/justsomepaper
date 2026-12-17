@@ -1172,7 +1172,7 @@ probability \(\binom{d}{4}^{3}/\binom{3d}{12}\) of this parent
 for every fixed \(d\ge4\), so the gain also applies to either
 sign of the corresponding fixed-tree rank bound.
 
-\paragraph{Strict comparison with the optimized product class.}
+\paragraph{A uniform low-exponent certificate against the optimized product class.}
 With these fixed children, the supremum over symmetric product
 tilts is strictly improved by allowing arbitrary symmetric laws
 whenever \(2<\omega\le19/8\). Let \(q\) be the five orbit
@@ -1223,11 +1223,10 @@ The gap is therefore uniformly greater than \(1/2000\).
 Compactness gives a positive maximizing product tilt. Applying
 the circuit perturbation at that maximizer strictly exceeds the
 product supremum. Rational approximation and entropy continuity
-preserve strictness. This comparison is for the specified fixed
-children, not different child trees, larger \(\omega\), or the
-actual tensor rank.
+preserve strictness. This certificate is for the specified fixed children. The full
+exponent range for these children is analyzed below.
 
-\paragraph{A high-exponent phase where the product supremum is sharp.}
+\paragraph{The unpenalized ceiling at high exponent.}
 There is a uniquely defined \(\tau_*\in(0.166123,0.166124)\)
 such that for every \(\tau\ge\tau_*\), the optimized scores
 of symmetric product tilts and arbitrary symmetric split laws
@@ -1295,9 +1294,99 @@ and choose \(q_4\) proportional to \(\varepsilon^2\) by the
 product identity, then normalize. This proves equality of
 the two suprema. Below \(\tau_*\) the \emph{unpenalized}
 score can exceed this face maximum, since the $222$
-direction then has positive derivative; this does not decide
-the gap after the compatibility penalty. This is a ceiling
-for one local optimization, not an upper bound on tensor rank.
+direction then has positive derivative. We now keep the
+compatibility penalty to determine the exact comparison.
+
+\paragraph{The exact transition after the compatibility penalty.}
+For the specified children there is a unique \(\tau_0\) satisfying
+\[
+ 0.155099<\tau_0<0.155100,\qquad d_3(\tau_0)=0 .
+\]
+The arbitrary symmetric-law supremum strictly exceeds the symmetric
+product supremum for every \(0<\tau<\tau_0\), and the two are equal
+for every \(\tau\ge\tau_0\). Thus the actual transition is strictly
+earlier than the unpenalized one at \(\tau_*\). The derivative bound
+\(h'<(G_2-G_0)/2\) above gives
+\(d_3'<(G_2-G_0)/4+G_3-(G_1+G_2)/2<0\).
+The rational certificate checks this last constant and brackets
+the root by enclosing the same two fixed-point coordinates.
+
+First consider \(1/8\le\tau<\tau_0\). The fixed face mixture
+\((486,187,327)/1000\) on \(F\) beats each of the other five
+product boundary triangles. Indeed the cross-entropy test above
+gives a gap greater than \(1/8\) against each triangle at
+\(1/8\) and \(1551/10000\), using the same references at both
+endpoints, hence also throughout the interval by linearity in
+\(\tau\). To beat the maximum on \(F\), start from its unique
+maximizer, insert mass \(\epsilon\) in orbit \(321\), choose
+mass proportional to \(\epsilon^2\) in orbit \(222\) by the
+product identity, and normalize. The resulting positive product
+law has derivative \(d_3>0\) at zero: its tangent is the
+difference of the new vertex and the original face law.
+No product maximizer is therefore on the boundary, and the
+fixed-marginal circuit strictly improves its score. Together
+with the previously certified interval \(0<\tau\le1/8\) this
+gives the full strict side.
+
+Next take \(\tau_0\le\tau\le\tau_*\). Let \(Q\) be any orbit law
+with marginal \(\mu\), and let \(P\) be the maximum joint
+entropy law in its marginal fiber (orbit weights have
+multiplicities \(n_i\)). The entropy penalty in bits is
+\(D_2(Q\Vert P)\); the full-support stationarity proof extends
+to a boundary fiber by restricting to its attainable support.
+In detail, entropy cannot be maximal with a zero entry which
+some feasible law makes positive, by the infinite derivative
+towards that law. On the remaining support, the entropy
+gradient annihilates every feasible direction in the fiber.
+In particular \(P\) has the same toric identity as before:
+if full support this is stationarity along the circuit; if
+on the boundary, any violation would permit a circuit
+direction that enters a missing orbit without decreasing a
+different missing orbit, contradicting entropy maximality.
+
+For \(b\) the face maximizer's marginal, subtract its score
+from the penalized score of \(Q\) and convert bits to nats.
+The result is exactly
+\[
+   (\ln2)(d_3Q_3+d_4Q_4)-D_e(\mu\Vert b)-D_e(Q\Vert P),
+\]
+where \(D_e\) uses natural logarithms. The variational formula
+for relative entropy, followed by \(\ln(1+x)\le x\) and
+\(d_3\le0\), bounds this expression by
+\[
+   K P_4-D_e(\mu\Vert b),\qquad
+   K=2^{d_4}-1\le1/25 .
+\]
+The last bound follows from the certified \(d_4\) at
+\(155099/10^6\) and its strict decrease. Here \(K\ge0\)
+because \(\tau\le\tau_*\). Put \(z=P_3+2P_4\).
+The five-coordinate vector \((-1,1/2,2,1/2,-1)\) has
+expectations \((0,0,0,1,2)\) on the five histograms and
+range three. Hence \(\|\mu-b\|_{\rm TV}\ge z/3\) and Pinsker's
+inequality gives \(D_e(\mu\Vert b)\ge 2z^2/9\).
+For \(z\ge1/10\) this already dominates \(K P_4\le z/50\).
+
+Suppose instead that \(z<1/10\) and \(D_e(\mu\Vert b)<K P_4\);
+otherwise there is nothing to show. Then
+\(D_e(\mu\Vert b)<1/500\), so
+\(\|\mu-b\|_{\rm TV}<1/30\). The finite interval certificate for the
+face mixture gives its orbit masses \(Q^F_1>9/50\) and
+\(Q^F_2>3/10\). Since \(3\mu_1=2P_1+P_3\) and
+\(3\mu_3=2P_2+P_3\), the two masses of \(P\) satisfy
+\(P_1>2/25\) and \(P_2>1/5\). The toric identity now bounds
+\[
+ K P_4=K\frac{P_0 P_3^2}{24 P_1 P_2}
+       \le \frac{P_3^2}{25\cdot24\cdot(2/25)\cdot(1/5)}
+       < \frac{2z^2}{9}
+\]
+when \(z>0\). The case \(z=0\) cannot satisfy the assumed strict
+inequality. This contradicts Pinsker and proves the needed upper
+bound for all \(Q\). The face value has zero compatibility
+penalty and is approached by positive products, so the two
+suprema coincide. The unpenalized ceiling proved above covers
+\(\tau\ge\tau_*\). This is the full comparison of these
+\emph{fixed-child} score classes, not an upper bound on actual
+tensor rank or a comparison over other child trees.
 
 \section{Proof of Theorem~\ref{thm:s2}: One-Level $s=2$ Bound}
 

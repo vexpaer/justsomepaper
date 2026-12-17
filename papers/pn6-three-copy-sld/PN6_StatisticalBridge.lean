@@ -135,6 +135,8 @@ theorem generator_skew (C : Matrix (Fin 12) (Fin 12) ℝ)
   have h := congrArg (fun M : BaseMatrix => M a b)
     (blockGenerator_skewHermitian (oneCopyBlock C) k)
   simp only [Matrix.conjTranspose_apply, Matrix.neg_apply] at h
+  change (θ k : ℂ) * star (blockGenerator (oneCopyBlock C) k b a) =
+    -((θ k : ℂ) * blockGenerator (oneCopyBlock C) k a b)
   rw [h]
   ring
 
@@ -495,7 +497,7 @@ theorem expandedThree_zero (a b : ExpandedThreeIndex) :
   all_goals try fin_cases j
   all_goals
     simp [tensorThree, expandedThreeEquiv, tripleSupportEmbed, tripleSingleEmbed,
-      tripleMultiEmbed, supportState, supportTriple, Fin.ext_iff]
+      tripleMultiEmbed, supportState, supportTriple, Fin.ext_iff, -Fin.val_eq_zero_iff]
     <;> split_ifs <;> norm_num <;> omega
 
 set_option maxHeartbeats 0 in
@@ -518,7 +520,7 @@ theorem expandedThree_tangent (C : Matrix (Fin 12) (Fin 12) ℝ)
   all_goals
     simp [tripleTangent, expandedThreeEquiv, tripleSupportEmbed, tripleSingleEmbed,
       tripleMultiEmbed, supportState, supportTriple, supportPair, expandedBlock, physicalBlockEntry, excitationEntry, copyIndex,
-      copyDigit, copyRest, oneCopyBlock, baseRow, Fin.ext_iff,
+      copyDigit, copyRest, oneCopyBlock, baseRow, Fin.ext_iff, -Fin.val_eq_zero_iff,
       sldTangent_inl_inl, sldTangent_inl_inr, sldTangent_inr_inl, sldTangent_inr_inr]
     <;> split_ifs <;> norm_num <;> try omega <;> ring
 
@@ -635,7 +637,12 @@ theorem paired_born_probability {M : ℕ} (C : Matrix (Fin 12) (Fin 12) ℝ)
     simp [Refinement.rawProbability, pairedComplex, complexify,
       FiniteMeasurement.pairedEffect, FiniteMeasurement.supportEmbed,
       FiniteMeasurement.complementEmbed, Matrix.vecMulVec, pow_two,
-      Finset.mul_sum] <;> ring
+      Finset.mul_sum]
+  all_goals
+    rw [Finset.sum_mul]
+    apply Finset.sum_congr rfl
+    intro a _
+    ring
 
 theorem paired_born_derivative {M : ℕ} (C : Matrix (Fin 12) (Fin 12) ℝ)
     (v : Fin M → Fin 64 → ℝ) (k : Fin M → Fin 4032 → ℝ)

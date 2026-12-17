@@ -71,3 +71,7 @@ The new optimality argument uses Kempf's adapted parabolic and shifted Kempf–N
 ### Exact exchange of different semistable auxiliaries (2026-12-17)
 
 [Catalysis for multipartite stochastic transformations](https://arxiv.org/abs/1003.3059) and [partial degeneration and aided rank](https://arxiv.org/abs/2212.14095) are related settings; we do not claim to replace their methods. Here the constrained exact same-format problem allows replacing the auxiliary by another of the same format. The new contribution is integral, leg-wise profile divisibility after taking the semistable quotient, and an Eisenstein subfamily giving the matching local cost even for unequal GHZ-padded powers. No claim for exchanged unstable auxiliaries, format-changing restrictions, approximation, or unrestricted priority.
+
+### Exchanging unstable auxiliaries at fixed instability (2026-12-17)
+
+[Kempf's optimal parabolic](https://annals.math.princeton.edu/1978/108-2/p04) and [the shifted quotient framework](https://arxiv.org/abs/1210.6811) are classical. Here the tensor-specific application lifts and compares the two optimal weighted flags, and carries the integral centroid profile divisibility to different unstable auxiliaries at equal instability. It gives the sharp cost for exact equivalence or mutual degeneration even without a semistability assumption on either auxiliary; only active ranks of the shifted representatives are forced to be divisible. A one-way degeneration that increases instability is not covered. No new asymptotic rate or general priority claim.

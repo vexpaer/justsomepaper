@@ -8742,7 +8742,7 @@
         "history_attention": 6,
         "method_innovation": 5
       },
-      "basis": "For any critical factors, lifted cocharacters prove invariance of centroid block profiles under same-format degeneration with any common catalyst. Determinant-power block partitions yield families of size 9^(k^2/2-O(k log k)) at dimension 9^k and exclude GHZ-padded unequal-copy conversions of scalar-centroid critical tensors. An Eisenstein subfamily admits a sharp same-format semistable auxiliary-exchange dimension D^max(a,b) for GHZ-padded unequal powers. Originality 20, other anchors unchanged; no exact rank, unrestricted catalysis, or Lean claim.",
+      "basis": "For arbitrary critical factors, lifted cocharacters and integral centroid profiles give common-catalyst rigidity. Determinant-power partitions give size 9^(k^2/2-O(k log k)) antichains; the Eisenstein subfamily has sharp D^max(a,b) auxiliary-exchange cost for GHZ-padded powers under exact equivalence, mutual degeneration, or one-way degeneration preserving optimal instability. Exchanged auxiliaries may be unstable; strict instability jumps and asymptotic rates are outside the result. No new exact rank or Lean claim.",
       "assessment_date": "2026-12-17",
       "evidence": [
         "papers/jordan-observable-algebras-albert-asymptotic-rank/paper.tex",
@@ -8751,7 +8751,8 @@
         "papers/jordan-observable-algebras-albert-asymptotic-rank/verify_mixed_stabilizer.py",
         "papers/jordan-observable-algebras-albert-asymptotic-rank/verify_hybrid_stabilizers.py",
         "papers/jordan-observable-algebras-albert-asymptotic-rank/verify_block_profiles.py",
-        "papers/jordan-observable-algebras-albert-asymptotic-rank/verify_auxiliary_exchange.py"
+        "papers/jordan-observable-algebras-albert-asymptotic-rank/verify_auxiliary_exchange.py",
+        "papers/jordan-observable-algebras-albert-asymptotic-rank/verify_instability_exchange.py"
       ]
     },
     "papers/exceptional-lie-algebras-asymptotic-rank": {

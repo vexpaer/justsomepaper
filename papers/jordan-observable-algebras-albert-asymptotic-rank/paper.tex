@@ -43,7 +43,7 @@
 \maketitle
 
 \begin{abstract}
-We give asymptotic-rank lower bounds for simple Euclidean Jordan multiplication tensors and the exceptional Cartan cubic. All three classical matrix families, including their traceless restrictions, have rank growth $\Theta(n^{\omega(\C)})$. The traceless rank is above local dimension for all complex sizes $n\ge3$, real-symmetric sizes $n=4$ and $n\ge10$, and all quaternionic sizes $n\ge3$. All three size-four trace cubics have exact asymptotic subrank, respectively $9$, $15$, and $27$, with rank above even the full dimensions. We also classify tightness in every classical traceless tensor power. Large tight torus restrictions give subrank within $O(n)$ of the local dimension in all three families. Rational entropy certificates give rank greater than $29.866$ for the $27$-dimensional Cartan cubic and greater than $28.229$ for the $26$-dimensional traceless Albert trace cubic. The Cartan cubic has tight support and exact asymptotic subrank 27; a tight traceless Albert restriction has exact subrank 25. We compute the independent-leg infinitesimal stabilizer in every Kronecker power, exclude tightness and full-subrank tight degenerations of those powers, and bound coordinate deletion in the finite Pauli grading. The ambient traceless subrank remains unknown. We classify all stabilizer components and the expanded factor multiset for hybrid products of traceless Jordan cubics and mixed traces. At local dimension $729^k$ we construct $k+1$ tensors with full asymptotic subrank and rank strictly above it, with no same-format degeneration between distinct members even after common powers with any nonzero catalyst. A centroid block-profile invariant, valid for all critical tensors under common catalysts, gives antichains of size $9^{k^2/2-O(k\log k)}$ at local dimension $9^k$, and yields an Eisenstein subfamily with a sharp local auxiliary-exchange cost for unequal powers padded with GHZ. These bounds imply asymptotic Waring-rank and SLOCC-irreversibility statements in the stated ranges. Exact ranks and unlisted small cases are not determined. No Lean formalization is claimed.
+We give asymptotic-rank lower bounds for simple Euclidean Jordan multiplication tensors and the exceptional Cartan cubic. All three classical matrix families, including their traceless restrictions, have rank growth $\Theta(n^{\omega(\C)})$. The traceless rank is above local dimension for all complex sizes $n\ge3$, real-symmetric sizes $n=4$ and $n\ge10$, and all quaternionic sizes $n\ge3$. All three size-four trace cubics have exact asymptotic subrank, respectively $9$, $15$, and $27$, with rank above even the full dimensions. We also classify tightness in every classical traceless tensor power. Large tight torus restrictions give subrank within $O(n)$ of the local dimension in all three families. Rational entropy certificates give rank greater than $29.866$ for the $27$-dimensional Cartan cubic and greater than $28.229$ for the $26$-dimensional traceless Albert trace cubic. The Cartan cubic has tight support and exact asymptotic subrank 27; a tight traceless Albert restriction has exact subrank 25. We compute the independent-leg infinitesimal stabilizer in every Kronecker power, exclude tightness and full-subrank tight degenerations of those powers, and bound coordinate deletion in the finite Pauli grading. The ambient traceless subrank remains unknown. We classify all stabilizer components and the expanded factor multiset for hybrid products of traceless Jordan cubics and mixed traces. At local dimension $729^k$ we construct $k+1$ tensors with full asymptotic subrank and rank strictly above it, with no same-format degeneration between distinct members even after common powers with any nonzero catalyst. A centroid block-profile invariant, valid for all critical tensors under common catalysts, gives antichains of size $9^{k^2/2-O(k\log k)}$ at local dimension $9^k$, and yields an Eisenstein subfamily with sharp local exchange cost for arbitrary nonzero auxiliaries under exact equivalence of GHZ-padded powers. These bounds imply asymptotic Waring-rank and SLOCC-irreversibility statements in the stated ranges. Exact ranks and unlisted small cases are not determined. No Lean formalization is claimed.
 \end{abstract}
 
 \section{Introduction and Historical Context}
@@ -1856,6 +1856,97 @@ about approximate rates, format-changing restrictions or
 exchanges of unstable auxiliaries.
 \end{proof}
 
+
+\begin{proposition}[Exchange at fixed optimal instability]
+\label{prop:fixed-instability-exchange}
+Keep the critical same-format factors and coprime profile
+hypotheses of Proposition~\ref{prop:critical-auxiliary-cost},
+and let the nonzero auxiliaries $C,C'$ have the same
+declared format $(c_i)_i$, without any conciseness requirement.
+For an auxiliary $Y$, write $\iota_d(Y)$ for its optimal
+positive weight-to-norm ratio using
+$\|\mu\|_d^2=\sum_i d_i\operatorname{tr}(\mu_i^2)$,
+or zero if semistable; here $d_i$ is the common local
+dimension of the two (possibly padded) outer factors.
+A projective degeneration of the grouped products forces
+$\iota_d(C)\le \iota_d(C')$.
+If these indices coincide, the coprime powered profile of
+each unpadded factor divides, integrally, the profile of the
+opposite auxiliary's closed replacement, on its flattening
+supports. In particular the declared local dimensions
+are at least both opposing unpadded power dimensions when
+the corresponding coprimality hypothesis holds in that leg.
+The same lower bounds hold for every exact equivalence
+and every two-way projective degeneration, with arbitrary auxiliaries.
+\end{proposition}
+
+\begin{proof}
+Criticality and the shifted-marginal lift in
+Lemma~\ref{lem:unstable-catalyst} identify
+the grouped optimal instability, for every auxiliary,
+with $\iota_d$; in the semistable case the product can
+specialize to a critical product, giving index zero.
+The closed weighted-flag incidence used there proves
+monotonicity. If both indices are zero, apply
+Proposition~\ref{prop:critical-auxiliary-cost}. Now suppose
+both are positive. Choose smaller optimal primitive
+cocharacters $\mu,\mu'$ and grouped lifts
+$\lambda=I\otimes\mu,\lambda'=I\otimes\mu'$.
+Write $m$ for the minimum weight for the source.
+The closed incidence of flags of type $\lambda$ at
+threshold $m$ also contains the target. Its flag there is
+optimal because the target's index has not increased.
+Kempf uniqueness of the primitive adapted type therefore
+makes $\lambda$ and $\lambda'$ conjugate, with the same
+norm and minimum weight $m$.
+Their spectra repeat those of the corresponding smaller
+cocharacters by exactly $d_i$ in leg $i$; the repeated
+spectra determine the smaller spectra. We can thus conjugate
+$\mu'$ to $\mu$ within the smaller product group by first
+changing bases on $C'$. This does not change the target
+orbit or its profile bounds.
+
+The incidence fibers at both endpoints are now the same
+single flag, by the adapted-parabolic uniqueness argument
+of Lemma~\ref{lem:unstable-catalyst}. The
+local-section and leading-component argument in that proof,
+with the target leading auxiliary replaced by $C'_0$,
+gives a degeneration of the weight-$m$ leading lines
+in the common centralizer. Both are semistable for the
+same rational shift. Their individual smaller shifted
+closed representatives $C_*,C'_*$
+produce grouped polystable representatives for this shift:
+the outer marginals are $I_{d_i}/d_i$ and both smaller shifted
+targets are $I_{c_i}/c_i+m d_i\mu_i/\|\mu\|_d^2$.
+The quotient identifies their grouped orbits. Even when a
+closed replacement loses flattening rank, trimming supports
+of the equivalent products yields an equivalence with the
+individually trimmed replacements, since the grouped
+flattening supports are products of supports.
+
+Apply the same integral polynomial cancellation as in
+Proposition~\ref{prop:critical-auxiliary-cost} to this
+equivalence. Evaluation at $z_p=p$ divides the
+\emph{active} local dimensions of the opposite closed
+replacements, never assumed to be the full declared
+dimensions. The active dimensions are at most $c_i$,
+which suffices for the lower bounds. An equivalence or
+two opposite degenerations has equal instability by
+monotonicity, completing the result.
+\end{proof}
+
+\begin{corollary}[Sharp unrestricted exact-equivalence exchange cost]
+For the Eisenstein subfamily of
+Corollary~\ref{cor:sharp-critical-auxiliary-cost},
+the least declared local dimension for any exact
+equivalence, or mutual same-format projective degeneration,
+exchanging arbitrary nonzero auxiliaries is
+$D^{\max(a,b)}$ in every leg. The same holds for a one-way
+degeneration that preserves optimal instability. The
+previous critical swap attains the bound in all cases.
+No lower bound for a one-way degeneration that strictly
+increases instability is asserted.
+\end{corollary}
 
 \section{Bosonic Quantum States, Asymptotic Waring Rank, and SLOCC Irreversibility}
 

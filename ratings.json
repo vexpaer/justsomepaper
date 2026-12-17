@@ -8473,13 +8473,14 @@
         "E": true,
         "O": false
       },
-      "basis": "Direct fixed-size bounds for both signs, a rational quartet witness exceeding the uniform proof class, and a classified split-marginal kernel with a profitable non-product construction for the first balanced symmetric circuit. For the specified children the full penalized comparison has an exact phase threshold: strict gain for 2 < omega < 2 + 3*tau_0 and equality of suprema thereafter, with 0.155099 < tau_0 < 0.155100. Liu v2 remains stronger for the leading sequence rate.",
+      "basis": "Direct fixed-size bounds for both signs, a rational quartet witness exceeding the fixed-topology uniform proof class, and a classified split-marginal kernel with a profitable non-product construction for the first balanced symmetric circuit. For the specified children the full penalized comparison has an exact phase threshold: strict gain for 2 < omega < 2 + 3*tau_0 and equality of suprema thereafter, with 0.155099 < tau_0 < 0.155100. A shape-conditioned rational policy improves fixed certificates for d=3 through 8 and the explicit sequence construction in both signs. A block-cut comparison proves the balanced/i.i.d. uniform Bellman limit. Liu v2 remains stronger for the leading unsigned sequence rate.",
       "evidence": [
         "papers/balanced-tripartitioning-fermionic-asymptotic-rank/paper.tex",
         "papers/balanced-tripartitioning-fermionic-asymptotic-rank/verify_fixed_and_cyclic.py",
         "papers/balanced-tripartitioning-fermionic-asymptotic-rank/verify_tree_limit.py",
         "papers/balanced-tripartitioning-fermionic-asymptotic-rank/verify_marginal_circuits.py",
         "papers/balanced-tripartitioning-fermionic-asymptotic-rank/verify_product_boundary.py",
+        "papers/balanced-tripartitioning-fermionic-asymptotic-rank/verify_shape_conditioned.py",
         "https://arxiv.org/abs/2311.02774",
         "https://doi.org/10.4230/LIPIcs.ICALP.2026.36",
         "https://github.com/openai/math/blob/main/history.md#november-24-2026",

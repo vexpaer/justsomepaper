@@ -55,11 +55,10 @@ triple blocks improve the closed pair bound for every $d\ge2$
 when $\omega_\F>2$. Mixing quartets and triples improves the
 uniform triple bound for every $d\ge4$. Adaptive block merging
 then improves the uniform quartet/triple bound strictly for every
-$d\ge4$. At $\omega_\F=9/4$ the fixed-size exponents for $d=3,4,5,8$
-exceed $1.05457674,1.05434296,1.05201355,1.05108600$. Conditional product tilts give a strict improvement in a nontrivial occupancy shape for every even block size at least six. Exact rare-label split optimization exceeds the entire uniform
-wire-stopping tree class, giving a sequence rate greater than
-$0.96011415-o(1)$ per element and dimension exponent greater than
-$1.04553905-o(1)$ at the reported OpenAI value
+$d\ge4$. Shape-conditioned product tilts improve the explicit fixed
+certificates for $d=3,4,5,6,7,8$ and give a sequence rate greater than
+$0.9608362052533-o(1)$ per element and dimension exponent greater than
+$1.04632534486-o(1)$ at the reported OpenAI value
 $\omega_\F=9/4$. This concerns the rank parameter used by
 Kronecker-scaling algorithms, not general permanent circuit complexity.
 Liu independently obtained a stronger coefficient-one sequence lower
@@ -1044,9 +1043,104 @@ witness. The accompanying exact interval certificate gives
  \end{aligned}
 \]
 The first number exceeds the certified \emph{upper} limit of the
-entire uniform tree proof class, not just the particular tree
+fixed-topology uniform tree proof class, not just the particular tree
 used in the construction. Neither number improves Liu's bounds.
 
+
+\subsection{Shape-conditioned policies and a stronger finite certificate}
+\label{sec:shape-conditioned-policy}
+
+The fixed topology in Section~\ref{sec:optimal-uniform-wire-tree}
+can be dropped once a parent occupancy type has already been isolated.
+At each positive parent $x$, choose the split size $r(x)$ and positive
+per-mode factors $a_{x,i}$ equivariantly in $x$, and invoke
+\eqref{eq:conditional-relative-entropy}. The choices are deterministic
+functions of the known parent type, not of its unexposed labels.
+All copies in an oriented parent family are treated together with their
+cyclic rotations. The procedure therefore leaves the marginal-type
+hashing, child multiplicities and Grassmann sign argument intact.
+Full wires are kept when a colour is absent. This construction applies
+to both sign conventions over the same field, with each finite policy
+tree evaluated before taking tensor powers.
+
+There is also an exact Bellman characterization of the larger
+\emph{uniform} policy class. Write $J(x)$ for its normalized bonus in
+units of $(\omega-2)/3$. At a two-colour state $x$ use
+$J(x)=\log_2\binom{|x|}{x_j}$ with either nonzero colour $j$; the
+monochromatic value is zero. At a positive state it is
+\[
+ J(x)=\max_{1\le r<|x|}{\mathbb E}_{P_{x,r}}
+              [J(U)+J(x-U)] .
+\]
+Conditional on an exposed occupancy, labels remain uniformly
+distributed within the corresponding interval of positions; the
+Bellman maximum thus also dominates history-dependent or randomized
+choices, by induction. Let $A_K$ be the expectation of $J(X)$ for
+an i.i.d. uniform three-colour block of length $K$. Then the balanced
+fixed-size optimum has the same limiting bonus per position as the
+i.i.d. optimum:
+\[
+ C_{\rm shape}=\lim_{d\to\infty}{J(d,d,d)\over 3d}
+ =\lim_{K\to\infty}{A_K\over K},\qquad
+ {A_K\over K}\le C_{\rm shape}\le {A_K+72\over K}.
+\]
+Indeed, a predetermined first cut shows superadditivity for $A_K$;
+stopping a two-colour block cannot lose to splitting it, even
+pointwise in a labelled configuration. For the upper comparison,
+partition the original interval into consecutive length-$K$ blocks
+and a remainder. Inside each block simulate the original policy
+restricted to that block, with all outside labels supplied as fixed
+auxiliary information. Every nontrivial cut induces a local
+split and reveals only its child occupancies. Given the initial
+block occupancy and the outside labels, its internal labels are
+uniform, both in the i.i.d. and in the balanced law. Its expected
+local bonus is therefore bounded by the same Bellman function.
+Splitting an original terminal wire across block boundaries can
+lose at most its length in bonus. Charge every crossed boundary
+by the length of that wire. For size $s$ at any fixed boundary there
+are at most $s-1$ possible intervals, each missing some colour with
+probability at most $3(2/3)^s$ under either law. Hence the expected
+charge per boundary is at most
+$3\sum_{s\ge2}s(s-1)(2/3)^s=72$.
+A deterministic partition also gives the lower comparison, with no
+loss. In the balanced law each fixed-$K$ occupancy converges in law
+to the i.i.d. occupancy; now take the total length and then $K$
+to infinity. This is an upper comparison for a proof class only,
+not for the true asymptotic ranks.
+
+For a stronger lower bound at $\omega=9/4$ we use one explicit
+shape-conditioned \emph{nonuniform} policy. The finite factors and
+cuts are fixed in \texttt{verify\_shape\_conditioned.py}; the
+certificate recomputes all hypergeometric probabilities, all
+normalizers and all three marginal distributions as integers.
+It propagates directed 120-bit dyadic logarithm bounds through
+\eqref{eq:conditional-relative-entropy}. Thus the numerical search
+used to nominate the factors plays no role in certification, and
+there is no claim that the chosen policy is optimal.
+
+Writing $b_s(x)=V_s(x)-c_s(x)$ for this evaluated policy, partition
+the balanced tensor into 16-position blocks and a remainder, with
+uniform outer type. The uniform outer identity gives
+\[
+ \liminf_{d\to\infty}{\log_2\Rtilde_\F(T_d)\over3d}
+ \ge h_2(1/3)+{\mathbb E[b_{16}(X)]\over16}
+ >0.9608362052533.
+\]
+Here $X\sim\operatorname{Multinomial}(16;1/3,1/3,1/3)$ is the limit
+of the outer occupancy distribution at fixed block size. The corresponding dimension exponent exceeds $1.04632534486$.
+In the fixed balanced states the same certificate gives these strict
+lower bounds for $\log_{D_d}\Rtilde_\F(T_d)$:
+\[
+\begin{array}{c|rrr}
+d&3&4&5\\ \hline
+\text{bound}&1.0551826675&1.0543967169&1.0527626281\\[2pt]
+d&6&7&8\\ \hline
+\text{bound}&1.0517665844&1.0513425829&1.0512789972
+\end{array}
+\]
+This improves the earlier explicit witnesses for these six sizes
+and this method's sequence coefficient, not the earlier specialized
+$d=2$ witness or Liu's stronger unsigned sequence theorem.
 
 \subsection{The first balanced marginal circuit and a profitable entropy penalty}
 \label{sec:marginal-circuit}

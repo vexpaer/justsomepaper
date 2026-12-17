@@ -3,7 +3,7 @@
 - Author: Ximing Wang (AI assistance acknowledged in the manuscript).
 - Status: revised mathematical draft, not Lean-formalized. O.W.L.: 🐈 E / 75 (provisional); see [the reassessment](RATING.md).
 
-## Five separate improvements
+## Six separate improvements
 
 1. **Every fixed size, both signs.** Put $D_d=\binom{3d}{d}$ and $b_d=\lfloor3d/2\rfloor$. Over a field with matrix multiplication exponent $\omega_\mathbb F$, the new direct argument gives
    $$\widetilde{\mathrm R}_{\mathbb F}(T_d)\ge D_d\,2^{(\omega_{\mathbb F}-2)2db_d/[3(3d-1)]},\quad T_d\in\{P_d,P_d^{\mathrm{skew}}\}.$$
@@ -12,9 +12,11 @@
 
 3. **Optimal uniform wire-stopping trees.** A dynamic program optimizes the finite bound over uniform binary trees with singleton leaves and full-wire stops when a party is absent. The limit of the normalized bonus is between **0.49972357002049** and **0.49972357002056**. At $\omega_{\mathbb F}=9/4$ this gives a lower asymptotic per-position coefficient **greater than 0.95993946488952** and a dimension exponent **greater than 1.0453488182028**, for both signs. At fixed $d=3$ it also raises the explicit bound from **1.05287667** to **greater than 1.05457674**. This beats our older cyclic construction, not Liu or the unknown true fixed-size rank.
 
-4. **Exact rare-label conditional tilt.** For occupancy $(s-2,1,1)$, the best admissible tilt at any split with symmetric fixed child rates is obtained from a one-variable equation. For quartets, a $2+2$ split maximizes the bound and has a closed form. Applying rational quartet tilts inside a 64-position tree raises our per-position bound to **greater than 0.96011415937993** and the dimension exponent to **greater than 1.04553905590608** at $\omega_{\mathbb F}=9/4$, for both signs. The former exceeds the certified ceiling of the entire uniform stopping-tree proof class; it is still weaker than Liu.
+4. **Exact rare-label conditional tilt.** For occupancy $(s-2,1,1)$, the best admissible tilt at any split with symmetric fixed child rates is obtained from a one-variable equation. For quartets, a $2+2$ split maximizes the bound and has a closed form. Applying rational quartet tilts inside a 64-position tree raises our per-position bound to **greater than 0.96011415937993** and the dimension exponent to **greater than 1.04553905590608** at $\omega_{\mathbb F}=9/4$, for both signs. The former exceeds the certified ceiling of the fixed-topology uniform stopping-tree proof class; it is still weaker than Liu.
 
 5. **Non-product splits at fixed marginals.** A polynomial factorization classifies every split-marginal kernel; the first balanced symmetric ambiguity occurs at parent $(4,4,4)$ and the $6+6$ split. With the stated child trees, moving along that kernel pays a second-order entropy cost for a first-order improvement, for both signs and every $\omega_\mathbb F>2$. For these fixed children the full comparison is sharp: non-product laws strictly beat the optimized symmetric product class for $2<\omega_\mathbb F<2+3\tau_0$ and tie it at and above $2+3\tau_0$, with $0.155099<\tau_0<0.155100$. The compatibility penalty, not just the unpenalized marginal entropy, determines this transition. This does not optimize the tree or change the leading sequence exponent.
+
+6. **Shape-conditioned split sizes and tilts.** The parent occupancy can choose its split size and weight factors after the parent type has been isolated. A directed dyadic certificate for one rational policy gives a per-position coefficient **greater than 0.9608362052533**, a dimension exponent **greater than 1.04632534486**, and stronger explicit fixed bounds for **all six sizes $d=3$ through $8$** at $\omega_\mathbb F=9/4$, for both signs. A separate block-cut comparison proves that the optimal uniform shape-conditioned Bellman rate has the same balanced and i.i.d. limit. The rational policy is not claimed optimal, and Liu's unsigned sequence bound remains stronger.
 
 [Liu, Theorem 3.2](https://hexagonmath.org/2611.00994v2) already gives the exact unsigned sequence exponent $1/H(1/3)$ and a coefficient-one signed planar-price lower bound. Our growing-family laser bound does not improve those leading coefficients. The fixed-size bounds are separate results.
 
@@ -27,5 +29,6 @@ The numerical specialization uses the reported [OpenAI matrix multiplication exp
 - [Legacy numerical checks and sign tests](verify_bounds.py) reproduce the earlier bound and the sample sign computations: `python3 verify_bounds.py` (requires `mpmath`).
 - [Exact uniform tree, limit and quartet-tilt verification](verify_tree_limit.py), standard library only: `python3 verify_tree_limit.py`.
 - [Marginal-circuit and exact positive-gain checks](verify_marginal_circuits.py), standard library only: `python3 verify_marginal_circuits.py`.
+- [Directed shape-conditioned policy certificate](verify_shape_conditioned.py), standard library only: `python3 verify_shape_conditioned.py`.
 - [Exact product-boundary certificate](verify_product_boundary.py), standard library only: `python3 verify_product_boundary.py`.
 - [Rating scope](RATING.md).

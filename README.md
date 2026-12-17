@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**271 research paper directories · 50 independent formalizations · 321 indexed projects**
+**272 research paper directories · 50 independent formalizations · 322 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -16,7 +16,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 | 🐇 **P** | 45–64 | **Poor** — Incremental progress or partial bound | 170 |
 | 🐕 **D** | 25–44 | **Dreadful** — Minor note or narrow observation | 57 |
 | 🧌 **T** | 0–24 | **Troll** — Routine exercise or elementary note | 11 |
-| 🥚 Pending | — | **Pending** — Awaiting O.W.L. assessment | 9 |
+| 🥚 Pending | — | **Pending** — Awaiting O.W.L. assessment | 10 |
 
 Inspired by Hogwarts and Patronus charms. Ratings are provisional; points are open-ended, with no total or component ceiling. Counts cover all indexed projects; entries without a recorded grade are Pending. [Scoring policy](RATING_POLICY.md) · [Rating data](ratings.json) · [2026-12-12 independent O reassessment](docs/owl-rerating-2026-12-12.md) · [2026-12-13 follow-up](docs/owl-rerating-2026-12-13.md) · [2026-12-14 pending assessment](docs/owl-pending-assessment-2026-12-14.md)
 
@@ -341,10 +341,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [Yanagi's density-matrix trace inequality conjecture](papers/yanagi-trace-inequality-conjecture/) | Explicit $3\times 3$ and all-$n\ge 3$ counterexamples disproving the conjecture, an $n=2$ exact identity with equality iff $[A,B]=0$, and an $\Omega(\log n)$ lower bound showing no dimension-free constant exists | [v1.0.1](https://github.com/vexpaer/justsomepaper/releases/tag/yanagi-trace-inequality-conjecture-v1.0.0) | [![Yanagi Trace](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/yanagi-trace-inequality-conjecture-lean.yml?branch=main&label=Yanagi%20Trace)](https://github.com/vexpaer/justsomepaper/actions/workflows/yanagi-trace-inequality-conjecture-lean.yml) | 🐇 **P** |
 | [q-commutator — parameter-uniform counterexamples](papers/q-commutator-parameter-counterexamples/) | All real q != 0,1 in n>=3; all negative q; both-traceless sufficient dimension | [v1.0.1](https://github.com/vexpaer/justsomepaper/releases/tag/q-commutator-parameter-counterexamples-v1.0.0) | [![q-Commutator](https://img.shields.io/badge/Matrix%20Lean%20audit-passed-brightgreen?label=q-Commutator)](https://github.com/vexpaer/justsomepaper/actions/runs/47043984638/job/144039071065) | 🐇 **P** |
 
-### Dynamical systems and fluid mechanics (30)
+### Dynamical systems and fluid mechanics (31)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [Montaldi–Tokieda — complete lower-mode sign classification](papers/montaldi-tokieda-complete-classification/) | 🟡 Provisional novel global polynomial sign classification, ten exact strip thresholds and 223 finite pairs; Hamiltonian reduction and D4 branch analysis rely on Round 85. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/montaldi-tokieda-complete-classification-v1.0.0) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/montaldi-tokieda-complete-classification-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/montaldi-tokieda-complete-classification-lean.yml) Gemini-reported 14/14, 52 theorems; scoped integer certificates, not end-to-end vortex dynamics. Python 4/4; CI pending. | 🥚 Pending |
 | [Montaldi–Tokieda — general lower-mode vortex bifurcations](papers/montaldi-tokieda-general-lower-modes/) | 🟡 Provisional novel lower-mode quartic closed form and infinite-family sign classifications; primary-mode results prior. Hamiltonian-to-coefficient and D4 derivations need further review. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/montaldi-tokieda-general-lower-modes-v1.0.0) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/montaldi-tokieda-general-lower-modes-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/montaldi-tokieda-general-lower-modes-lean.yml) Gemini-reported Lean 4.36.0 14/14, 59 theorems, 0 sorry; scoped integer/fraction certificates; CI pending. | 🥚 Pending |
 | [Round 58 — D2Q9 P-TRT linear stability](papers/ptrt-d2q9-linear-stability/) | 🟡 Provisional first exact rational counterexample to Yu et al.'s universal spectral-dominance claim (arXiv:2602.06686v1, Remark 2.7 Eq. 61); sampled plateau only. | [v1.0.1](https://github.com/vexpaer/justsomepaper/releases/tag/ptrt-d2q9-linear-stability-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/ptrt-d2q9-linear-stability.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/ptrt-d2q9-linear-stability.yml) Partial certificate-level Lean; model-to-block, Schur--Cohn and spectral-radius bridges remain external. Python 4/4 + exact symbolic check. | 🐇 **P** |
 | [Cotter–Holm–Street — Moist thermal rotating shallow water](papers/cotter-holm-street-moist-thermal-sw/) | 🟡 Provisional model-specific Eq. (40) sign correction, saturated closure, sharp SPD symmetrizer and frozen rotating spectrum; critical band is spectral only. | v1.0.0 (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/cotter-holm-street-moist-thermal-sw-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/cotter-holm-street-moist-thermal-sw-lean.yml) Gemini-reported 18/18; abstract pointwise algebra, not nonlinear PDE. | 🐇 **P** |

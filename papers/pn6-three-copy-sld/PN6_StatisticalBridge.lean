@@ -522,7 +522,8 @@ theorem expandedThree_tangent (C : Matrix (Fin 12) (Fin 12) ℝ)
       tripleMultiEmbed, supportState, supportTriple, supportPair, expandedBlock, physicalBlockEntry, excitationEntry, copyIndex,
       copyDigit, copyRest, oneCopyBlock, baseRow, Fin.ext_iff, -Fin.val_eq_zero_iff,
       sldTangent_inl_inl, sldTangent_inl_inr, sldTangent_inr_inl, sldTangent_inr_inr]
-    <;> split_ifs <;> norm_num <;> try omega <;> ring
+    <;> split_ifs <;> norm_num
+  all_goals first | omega | ring
 
 theorem familyThree_zero (C : Matrix (Fin 12) (Fin 12) ℝ) :
     familyThree C (fun _ => 0) = supportState 64 := by
@@ -639,7 +640,7 @@ theorem paired_born_probability {M : ℕ} (C : Matrix (Fin 12) (Fin 12) ℝ)
       FiniteMeasurement.complementEmbed, Matrix.vecMulVec, pow_two,
       Finset.mul_sum]
   all_goals
-    rw [Finset.sum_mul]
+    rw [Finset.sum_div]
     apply Finset.sum_congr rfl
     intro a _
     ring
@@ -725,7 +726,9 @@ theorem base_rank_four : (supportState 4 : BaseMatrix).rank = 4 := by
         · rfl
         · exact False.elim (ha rfl)
       right_inv := fun _ => rfl }
-  simpa using Fintype.card_congr e
+  have hc := Fintype.card_congr e
+  rw [Fintype.card_fin] at hc
+  exact hc
 
 theorem family_rank_four (C : Matrix (Fin 12) (Fin 12) ℝ)
     (θ : Fin 3 → ℝ) : (family C θ).rank = 4 := by
@@ -781,7 +784,10 @@ theorem familyThree_eq_kronecker (C : Matrix (Fin 12) (Fin 12) ℝ)
     familyThree C θ = (family C θ ⊗ₖ (family C θ ⊗ₖ family C θ)).submatrix
       threeIndexEquiv threeIndexEquiv := by
   ext a b
-  change (_ * _) * _ = _ * (_ * _)
+  let x := threeIndexEquiv a
+  let y := threeIndexEquiv b
+  change (family C θ x.1 y.1 * family C θ x.2.1 y.2.1) * family C θ x.2.2 y.2.2 =
+    family C θ x.1 y.1 * (family C θ x.2.1 y.2.1 * family C θ x.2.2 y.2.2)
   exact mul_assoc _ _ _
 
 theorem trace_submatrix_equiv_self {I J : Type*} [Fintype I] [Fintype J]

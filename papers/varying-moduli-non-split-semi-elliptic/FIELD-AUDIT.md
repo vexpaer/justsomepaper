@@ -282,3 +282,7 @@ Theorem 2.33 allows the index-two determinant-square subgroup in place of full i
 ### Dyadic determinant-square refinement
 
 Theorem 2.34 extends the precise rank to the determinant-one-modulo-eight subgroup, which has index four in GL₂(ℤ₂). Depending on the conductor, at most three top congruence layers are needed to see all primitive nilpotent Fourier orbits. For conductor dividing eight, rationality relates all four projectors and one nonvanishing test suffices. The comparison acts only on coefficient vectors. The paper still contains an audited counterexample to the original arithmetic field bound and remains Pending.
+
+## Mixed-prime cyclic quotient boxes
+
+At interior depths $a_p$ the new half-period triples contribute exactly $3\prod_p (p^2-1)p^{a_p-2}$ directions relative to lower multidegrees and the shallow boundary; summing over a rectangle gives the product of the local sums. The simultaneous primitive Fourier coefficient has main factor $\prod_p(1-p^{-2})$, evaluated by a coprime Ramanujan sum. Independent local action and the fixed Baker coordinate field separate these directions, with no assertion about mixed-prime Serre factors. A noncyclic kernel reduces to a cyclic kernel by an integer homothety and supplies no extra sigma directions once that cyclic quotient is included. The archived general field bound remains false as printed.

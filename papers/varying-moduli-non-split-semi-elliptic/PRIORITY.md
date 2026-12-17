@@ -107,3 +107,7 @@ The additional step is an index-two image descent for this Serre rank calculatio
 ### Dyadic determinant-square descent (2026-12-16)
 
 The contribution is the exact fixed-prime Serre relative rank under this index-four dyadic image condition, using a depth-dependent abelian congruence kernel and the restricted residue-strip calculation. The finite orbit classification and the Mackey formula are proof tools, not claims of first discovery. The joint result retains the stated larger-field independence hypothesis, and no priority claim about the original Schanuel bound is made.
+
+## Mixed-prime rank scope (2026-12-17)
+
+Theorem 2.35 extends the separate prime-power ranks to multiplicative rank on boxes of mixed cyclic isogeny quotients with fixed prescribed primes. Its classical inputs are the isogeny trace, CRT, the coprime Ramanujan sum, and Serre–Baker–Schneider as cited in the manuscript. The new comparison is the simultaneous primitive Fourier nonvanishing and resulting product rank, not a priority claim on those tools, half-period identities, polynomial independence, or the general conjecture. O.W.L. remains Pending.

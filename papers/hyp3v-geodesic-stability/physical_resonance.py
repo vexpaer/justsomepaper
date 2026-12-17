@@ -46,3 +46,29 @@ assert cn(c0-(w**4*c2-D))==0
 assert cn(sum(K[i]*Z[i] for i in range(3))-D)==0
 assert cn(sum(G[i]*Z[i] for i in range(3))-w*w*D)==0
 print('Exact trace coefficients and both momentum coefficients passed.')
+
+# Independently run the real rotating-frame block calculation on the symmetric family.
+c,g=s.symbols('c g', nonzero=True)
+z=s.Matrix([c,1,c]); w=c*c-1
+L=[[0,w,4*c*c*w],[w,0,w],[4*c*c*w,w,0]]
+C=[[0,-c,1-2*c*c],[-c,0,-c],[1-2*c*c,-c,0]]
+G=[1,g,1]; om=(2*c*g+1)/(2*c*w)
+P=s.zeros(3); Q=s.zeros(3)
+for i in range(3):
+ for j in range(3):
+  if i!=j:
+   P[i,j]=G[j]/L[i][j]
+   Q[i,j]=-G[j]*C[i][j]/L[i][j]
+   P[i,i]+=G[j]*C[i][j]/L[i][j]
+   Q[i,i]+=G[j]*C[i][j]/L[i][j]
+ P[i,i]+=om*z[i]
+ Q[i,i]-=om*z[i]
+r=s.Matrix([1,-2*c/g,1]); y=s.Matrix([1,-2/g,1])
+pcoef=-(4*c*c-1)/(2*c*c*w)
+qcoef=-(4*c*c+4*c*g+1)/(2*w)
+assert (P*y-pcoef*r).applyfunc(cn)==s.zeros(3,1)
+assert (Q*r-qcoef*y).applyfunc(cn)==s.zeros(3,1)
+assert cn(s.trace(P*Q)+om**2-pcoef*qcoef)==0
+assert cn((pcoef*qcoef).subs({c:s.Rational(7,6),g:-1}))==s.Rational(92160,8281)
+assert cn(qcoef.subs(g,-c-1/(4*c)))==0
+print('Corrected isosceles physical block identities passed.')

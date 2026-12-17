@@ -76,10 +76,7 @@ def invariants3(M):
 
 
 def lam_iso_exact(c, g2):
-    PS = 4 * (4 * c**4 - 1)
-    P0 = 16 * c**6 + c**2 - 2
-    den = 4 * c**4 * (c**2 - 1) ** 2
-    return (c * PS * g2 + P0) / den
+    return (4*c*c-1)*(4*c*c+4*c*g2+1)/(4*c*c*(c*c-1)**2)
 
 
 def mng_A_exact(g1, g2, a):
@@ -216,31 +213,35 @@ def verify_theorem2():
     for t in [Fraction(2), Fraction(3), Fraction(5, 3), Fraction(7, 4)]:
         s, c = from_t(t)
         for g2 in [Fraction(-3), Fraction(-1), Fraction(0), Fraction(2), -1 / (2 * c)]:
-            om = -(2 * c * g2 + 1) / (2 * c * (c * c - 1))
+            om = (2 * c * g2 + 1) / (2 * c * (c * c - 1))
+            assert g2 / s + 1 / (2*s*c) == om*s
+            assert -1 / (2*s*c) - g2/s == -om*s
             Axy, Ayx = exact_blocks([s, Fraction(0), -s], [c, Fraction(1), c], [Fraction(1), g2, Fraction(1)], om)
             M = matmul3(Axy, Ayx)
             lam_blk = M[0][0] + M[1][1] + M[2][2] + om * om
+            tr, s2, det = invariants3(M)
+            assert det == 0 and s2 == -om*om*(tr+om*om)
             lam_frm = lam_iso_exact(c, g2)
             assert lam_blk == lam_frm, f"mismatch at t={t}, g2={g2}"
         # Threshold vanishes identically
-        g2s = -(16 * c**6 + c**2 - 2) / (4 * c * (4 * c**4 - 1))
+        g2s = -c - 1/(4*c)
         assert lam_iso_exact(c, g2s) == 0
         # Fixed equilibrium exact formula & strict positivity
         lam_eq = lam_iso_exact(c, -1 / (2 * c))
         assert lam_eq == (4 * c**2 - 1) ** 2 / (4 * c**2 * (c**2 - 1) ** 2)
         assert lam_eq > 0
-        # MNG Eq. (23) gives nonzero omega = (2c+1)(c-1)/(2c(c^2-1)(1+c)) > 0
+        # MNG Eq. (23) gives nonzero omega = -(2c+1)(c-1)/(2c(c^2-1)(1+c)) < 0
         g2_mng = -c / (1 + c)
-        om_mng = -(2 * c * g2_mng + 1) / (2 * c * (c**2 - 1))
-        assert om_mng == ((2 * c + 1) * (c - 1)) / (2 * c * (c**2 - 1) * (1 + c))
-        assert om_mng > 0
+        om_mng = (2 * c * g2_mng + 1) / (2 * c * (c**2 - 1))
+        assert om_mng == -((2 * c + 1) * (c - 1)) / (2 * c * (c**2 - 1) * (1 + c))
+        assert om_mng < 0
     # Exact planar limit threshold
-    assert Fraction(-(16 * 1 + 1 - 2), 4 * 1 * (4 * 1 - 1)) == Fraction(-5, 4)
+    assert -1-Fraction(1,4) == Fraction(-5,4)
     # Exact rational counterexample to MNG Theorem 14
     A_cex = mng_A_exact(Fraction(1), Fraction(-1), Fraction(-7, 6))
     L_cex = lam_iso_exact(Fraction(7, 6), Fraction(-1))
     assert A_cex == Fraction(83319845, 314928) and A_cex > 0
-    assert L_cex == Fraction(4111488, 405769) and L_cex > 0
+    assert L_cex == Fraction(92160, 8281) and L_cex > 0
     print(f"  PASS: Counterexample c=7/6, g2=-1: MNG A={A_cex} (>0), true Lambda={L_cex} (>0).")
 
 

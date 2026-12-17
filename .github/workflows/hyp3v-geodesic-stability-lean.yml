@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Extract original Lean artifact
+      - name: Extract scoped Lean artifact
         run: tar -xzf papers/hyp3v-geodesic-stability/round91_hyp3v_geodesic_lean.tar.gz -C papers/hyp3v-geodesic-stability
       - name: Install elan
         run: |

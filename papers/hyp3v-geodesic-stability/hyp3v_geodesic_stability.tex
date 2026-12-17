@@ -23,7 +23,7 @@
 \maketitle
 
 \begin{abstract}
-We derive the exact characteristic polynomial for the rotating-frame tangent linearization of geodesic three-vortex relative equilibria on the hyperbolic plane. The sign of an explicit scalar determines whether the nontrivial pair is imaginary, zero, or real. We give an exact isosceles counterexample to the stability claim in Montaldi and Nava-Gaxiola's Theorem~14 and show exponential instability for every fixed three-vortex geodesic equilibrium. For the rotating family, we derive the completed square directly from the physical Jacobian, identify its vertex with zero momentum, and prove semisimplicity of the repeated nonzero imaginary pair there. The spectral statement does not by itself assert boundedness of the zero modes or nonlinear orbital stability. Selected algebraic statements are formalized in Lean; the new physical Jacobian identities are checked symbolically over a rational function field.
+We derive the exact characteristic polynomial for the rotating-frame tangent linearization of geodesic three-vortex relative equilibria on the hyperbolic plane. The sign of an explicit scalar determines whether the nontrivial pair is imaginary, zero, or real. We give an exact isosceles counterexample to the stability claim in Montaldi and Nava-Gaxiola's Theorem~14 and show exponential instability for every fixed three-vortex geodesic equilibrium. For the rotating family, we derive the completed square directly from the physical Jacobian, identify its vertex with zero momentum, and prove semisimplicity of the repeated nonzero imaginary pair there. At nonzero momentum, the two-dimensional reduced Hamiltonian gives nonlinear orbital stability on the open elliptic interval and instability outside its closure. The degenerate endpoints and full zero modes are not classified. Selected algebraic statements are formalized in Lean; the new physical Jacobian identities are checked symbolically over a rational function field.
 \end{abstract}
 
 \section{Setup and Equations of Motion}
@@ -71,28 +71,39 @@ Linearizing~\eqref{eq:ode} around $y_r = 0$ using $\delta z_r = (x_r/z_r)\delta 
 \end{proof}
 
 \begin{theorem}[Isosceles Family and Refutation of MNG Eq.~(23) and Theorem~14]\label{thm:2}
-Set $u = v$ with $c = \cosh u = -a > 1$, $s = \sinh u$, $\Gamma_1 = \Gamma_3 = 1$, and $\Gamma_2 \in \mathbb{R}\setminus\{0\}$, and $\omega = -(2c\Gamma_2+1)/(2c(c^2-1))$. Then:
+Set $u = v$ with $c = \cosh u = -a > 1$, $s = \sinh u$, $\Gamma_1 = \Gamma_3 = 1$, and $\Gamma_2 \in \mathbb{R}\setminus\{0\}$, with $\omega = (2c\Gamma_2+1)/(2c(c^2-1))$. Then:
 \begin{enumerate}
   \item The nontrivial eigenvalue squared is affine in $\Gamma_2$:
   \begin{equation}
-    \Lambda_{\mathrm{iso}}(c,\Gamma_2) = \frac{4c(4c^4 - 1)\Gamma_2 + (16c^6 + c^2 - 2)}{4c^4(c^2 - 1)^2}.
+    \Lambda_{\mathrm{iso}}(c,\Gamma_2) = \frac{(4c^2-1)(4c^2+4c\Gamma_2+1)}{4c^2(c^2-1)^2}.
   \end{equation}
-  Since $4c^4-1>0$ for all $c>1$, the equilibrium is spectrally elliptic in the nontrivial pair iff $\Gamma_2 < \Gamma_2^*(c)$, degenerate at $\Gamma_2 = \Gamma_2^*(c)$, and exponentially unstable iff $\Gamma_2 > \Gamma_2^*(c)$, where
+  Since $4c^2-1>0$ for all $c>1$, the equilibrium is spectrally elliptic in the nontrivial pair iff $\Gamma_2 < \Gamma_2^*(c)$, degenerate at $\Gamma_2 = \Gamma_2^*(c)$, and exponentially unstable iff $\Gamma_2 > \Gamma_2^*(c)$, where
   \begin{equation}
-    \Gamma_2^*(c) = -\frac{16c^6 + c^2 - 2}{4c(4c^4 - 1)}, \qquad \lim_{c\to 1^+} \Gamma_2^*(c) = -\frac{5}{4}.
+    \Gamma_2^*(c) = -c-\frac{1}{4c}, \qquad \lim_{c\to 1^+} \Gamma_2^*(c) = -\frac{5}{4}.
   \end{equation}
   \item \emph{Refutation of Eq.~(23) of~\cite{MNG2014}.} Substituting the published fixed-equilibrium formula $\Gamma_2 = \Gamma_1 a/(1-a) = -c/(1+c)$ (with $\Gamma_1=1$) yields
   \begin{equation}
-    \omega = \frac{(2c+1)(c-1)}{2c(c^2-1)(1+c)} > 0 \qquad \forall\, c > 1,
+    \omega = -\frac{(2c+1)(c-1)}{2c(c^2-1)(1+c)} < 0 \qquad \forall\, c > 1,
   \end{equation}
   so it is not a fixed equilibrium. The true fixed-equilibrium condition ($\omega=0$) is $\Gamma_2 = \Gamma_1/(2a) = -\Gamma_1/(2c)$.
   \item \emph{Refutation of Theorem~14 of~\cite{MNG2014}.} At the true fixed equilibrium $\Gamma_2 = -1/(2c)$,
   \begin{equation}
     \Lambda_{\mathrm{iso}}\!\left(c,-\frac{1}{2c}\right) = \frac{(4c^2 - 1)^2}{4c^2(c^2 - 1)^2} > 0 \qquad \forall\, c > 1,
   \end{equation}
-  so every fixed isosceles equilibrium is exponentially unstable, refuting the claim of stability for $a \notin (-1.191,-1.106)$. Moreover, at the exact rational point $c = 7/6$ ($a = -7/6$), $\Gamma_1=\Gamma_3=1$, $\Gamma_2=-1$, the Theorem~14 polynomial evaluates to $A = +83319845/314928 > 0$ (predicting stability), whereas the exact ODE linearization gives $\Lambda_{\mathrm{iso}} = +4111488/405769 > 0$ (exponentially unstable).
+  so every fixed isosceles equilibrium is exponentially unstable, refuting the claim of stability for $a \notin (-1.191,-1.106)$. Moreover, at the exact rational point $c = 7/6$ ($a = -7/6$), $\Gamma_1=\Gamma_3=1$, $\Gamma_2=-1$, the Theorem~14 polynomial evaluates to $A = +83319845/314928 > 0$ (predicting stability), whereas the exact ODE linearization gives $\Lambda_{\mathrm{iso}} = +92160/8281 > 0$ (exponentially unstable).
 \end{enumerate}
 \end{theorem}
+
+\begin{proof}[Verification of the isosceles formula]
+The first equation in \eqref{eq:eqsys} gives $\omega s=\Gamma_2/s+1/(2cs)$; the sign is fixed by the rotating-frame convention in Theorem~\ref{thm:1}.
+In arclength and transverse coordinates, let $P,Q$ denote the two physical blocks as in the proof below. For $g=\Gamma_2\ne0$ put
+$r=(1,-2c/g,1)$ and $y=(1,-2/g,1)$. Direct substitution gives
+\[
+  P y=-\frac{4c^2-1}{2c^2(c^2-1)}r,\qquad
+  Q r=-\frac{4c^2+4cg+1}{2(c^2-1)}y.
+\]
+Their product gives the claimed value; the companion certificate also checks it against $\operatorname{tr}(PQ)+\omega^2$ for the full blocks. The preceding version used the opposite sign for $\omega$ only in the isosceles calculation, thereby evaluating a frame in which the configuration was not stationary. This correction changes the curved threshold and the exact unstable eigenvalue in the counterexample, but not the counterexample's sign, the fixed case, the planar limit, or the general-family formula.
+\end{proof}
 
 \begin{theorem}[Universal Instability of All Fixed Three-Length Geodesic Equilibria]\label{thm:3}
 For arbitrary distinct geodesic separations $u,v>0$ ($w=u+v$, $s_u=\sinh u$, $s_v=\sinh v$, $c_u=\cosh u$, $c_v=\cosh v$, $s_w=s_u c_v+s_v c_u$, $c_w=c_u c_v+s_u s_v$), the fixed-equilibrium vorticities ($\omega=0$) form the one-dimensional subspace spanned by $k = (s_u s_w, -s_u s_v, s_v s_w)$. Normalizing $\Gamma = k$, the exact nontrivial eigenvalue squared satisfies
@@ -193,30 +204,14 @@ The characteristic polynomial gives algebraic multiplicity two at each,
 so both are semisimple. This argument does not assess the zero eigenvalues
 or claim nonlinear orbital stability or priority over subsequent work.
 
+\paragraph{Nonlinear stability at nonzero momentum.}
+Let $G=\mathrm{PSL}(2,\mathbb R)$ act on the six-dimensional collision-free configuration space. Its diagonal action is proper and free, since distinct ordered points have trivial common stabilizer. Nonzero circulations make the vortex symplectic form nondegenerate. Surjectivity of $dJ$ follows from injectivity of the infinitesimal action by symplectic duality. With $\mu\ne0$ elliptic, $\ker dJ$ has dimension three, and its radical is the one-dimensional tangent to the $G_\mu$ orbit. The reduced tangent has dimension two. The linearization preserves this filtration by momentum equivariance, acts on the one-dimensional orbit tangent by zero, and induces $-\operatorname{ad}_\xi^*$ on the three-dimensional momentum variations, with characteristic factors $\rho(\rho^2+\omega^2)$. Multiplication of characteristic polynomials on these successive quotients then gives exactly $\rho^2-\Lambda$ on the reduced tangent, including the static case $\omega=0$. This identifies the reduced pair without assuming a splitting or ruling out zero Jordan blocks in the ambient space.
+
+For $\Lambda<0$, the determinant of the symmetric reduced augmented-Hamiltonian Hessian is positive: in any symplectic basis its Hamiltonian matrix is a symplectic matrix times this Hessian and has determinant $-\Lambda$. In two dimensions the Hessian is therefore definite. The formal stability criterion and the compactness of the elliptic stabilizer give nonlinear $G_\mu$-stability (Montaldi--Nava-Gaxiola, Theorem~7, using Patrick--Roberts--Wulff). For $\Lambda>0$, a real pair in the reduced dynamics gives a hyperbolic saddle on the fixed-momentum reduced surface, hence leafwise instability and failure of orbital stability. At $\Lambda=0$ the Hessian test gives no conclusion. At $\mu=0$ the preceding semisimplicity calculation concerns only nonzero ambient modes; we do not claim a new nonlinear result there.
+
 \section{Formalization and Independent Verification}
 
-Selected algebraic identities, positivity bounds and rational counterexamples are formalized in pure \texttt{Init}-only Lean~4.36.0 (\texttt{Hyp3VGeodesic}) without Mathlib, \texttt{sorry}, \texttt{admit}, or \texttt{native\_decide}. Table~\ref{tab:lean} summarizes the modules and verification results.
-
-\begin{table}[h]
-\centering
-\small
-\caption{Summary of the pure \texttt{Init}-only Lean~4.36.0 formalization \texttt{Hyp3VGeodesic}.}
-\label{tab:lean}
-\begin{tabular}{@{}lrrp{6.6cm}@{}}
-\toprule
-Module & Lines & Theorems & Content \\
-\midrule
-\texttt{RatHelpers.lean} & 51 & 8 & Pure \texttt{Init} ordered-field helpers over \texttt{Rat} \\
-\texttt{Theorem1\_Bipartite.lean} & 77 & 7 & Characteristic polynomial factorization \& trichotomy \\
-\texttt{Theorem2\_Isosceles.lean} & 168 & 14 & Isosceles formula, Eq.~(23) \& Thm.~14 refutations \\
-\texttt{Theorem3\_FixedGeneral.lean} & 131 & 9 & Exact $\Lambda_{\mathrm{eq}}$ identity \& universal bound $>8$ \\
-\texttt{Theorem4\_GeneralRE.lean} & 126 & 11 & Solvability $|B|<A$, $\Gamma^{(0)}$, quadratic resonance \\
-\texttt{Audit.lean} & 18 & 0 & \texttt{\#print axioms} check on main theorems \\
-\midrule
-Total & 571 & 49 & \texttt{lake build} 16/16, 0 errors, 0 warnings \\
-\bottomrule
-\end{tabular}
-\end{table}
+Selected algebraic identities, positivity bounds and rational counterexamples are formalized in pure \texttt{Init}-only Lean~4.36.0 (\texttt{Hyp3VGeodesic}) without Mathlib, \texttt{sorry}, \texttt{admit}, or \texttt{native\_decide}. The archived package includes the corresponding algebraic identities and an axiom audit.
 
 The existing Lean model does not derive the physical Jacobian or its new trace and rank certificates. Every audited Lean theorem depends solely on the standard core axioms \texttt{propext}, \texttt{Classical.choice}, and \allowbreak\texttt{Quot.sound}. An independent zero-dependency Python~3 script (in \path{verify_hyp3v_geodesic.py}, using only standard library modules) cross-checks all four theorems directly against the finite-difference $6\times 6$ ODE Jacobian of~\eqref{eq:ode}, confirming bipartite block agreement to $<10^{-6}$, exact rational matches on all test points, and the quadratic $1\mathord{:}-1$ resonance law across general $(u,v,\omega,\lambda)$ with maximum relative error $5.77\times 10^{-12}$.
 

@@ -4,15 +4,18 @@
 
 ## Contribution
 - Universal bipartite tangent Jacobian and characteristic polynomial factorization.
-- Corrected isosceles threshold and fixed-equilibrium condition, with exact counterexample to Montaldi–Nava-Gaxiola Theorem 14 at cosh(u)=7/6, strengths (1,-1,1). Independently evaluated from the tangent blocks: Lambda=4111488/405769 > 0, while their A=83319845/314928 > 0.
+- Corrected isosceles threshold and fixed-equilibrium condition, with exact counterexample to Montaldi–Nava-Gaxiola Theorem 14 at cosh(u)=7/6, strengths (1,-1,1). Independently evaluated from the tangent blocks: Lambda=92160/8281 > 0, while their A=83319845/314928 > 0.
 - Universal fixed-equilibrium instability and a rotating-family spectral interval. The exact square has its vertex at zero momentum. All nine rank minors vanish there, proving semisimplicity of the repeated nonzero imaginary eigenvalues.
 
 ## Priority and scope
 [Montaldi & Nava-Gaxiola (2014), §3.2](https://arxiv.org/abs/1403.2138v2) leaves the general three-length case open; Eq. (23) and Theorem 14 are prior claims addressed here. [Nava-Gaxiola (2013), thesis](https://eprints.maths.manchester.ac.uk/2022/) and [Borisov, Mamaev & Bizyaev (2018)](https://doi.org/10.1134/S1560354718050106) are relevant prior work. The full 2018 paper was not accessible in this review; priority remains provisional. Hwang & Kim (2009, 2013) previously classified configurations.
 
-No matching public Lean project located by GitHub/web keyword searches (Hyp3VGeodesic, hyperbolic three-vortex geodesic stability). The manuscript reports Lean 4.36.0, 16/16 build jobs, 49 theorems/lemmas, no sorry/admit, core axioms only. No independent recompilation at import.
+No matching public Lean project located by GitHub/web keyword searches (Hyp3VGeodesic, hyperbolic three-vortex geodesic stability). The corrected algebraic package independently built on the pinned Lean 4.36.0 (16 jobs), and its axiom audit lists only the standard Lean axioms.
 
-Lean proves selected rational and integer identities, not the real hyperboloid ODE, physical trace, new rank certificate, or nonlinear orbital stability. The physical trace missing at intake is now derived from the tangent blocks, with rational-function coefficient checks in [physical_resonance.py](physical_resonance.py). The result concerns the nontrivial spectral pair; the zero modes are not classified. The 2014 paper already discusses nonlinear stability at zero momentum; that is not a new claim here.
+Lean proves selected rational and integer identities, not the real hyperboloid ODE, physical trace, rank certificate, or nonlinear orbital stability. The physical trace missing at intake is now derived from the tangent blocks, with rational-function coefficient checks in [physical_resonance.py](physical_resonance.py). The result concerns the nontrivial spectral pair; the zero modes are not classified. The 2014 paper already discusses nonlinear stability at zero momentum; that is not a new claim here.
 
 ## Reproduction
 The revised PDF and TeX are accompanied by the original Python check and Lean tarball. Run `python physical_resonance.py` with SymPy to replay the new identities. Unpack the tarball, enter lean/, and run `lake build`. CI replays the build and axiom audit. No Mathlib dependency.
+
+## Main-branch correction
+The old v0.1.0 artifact used the opposite rotation sign for the isosceles block calculation. The corrected threshold is `-c-1/(4c)`, and the isosceles counterexample still has a real unstable pair. The archival release is unchanged and is superseded on these points by main. The revised paper also identifies the two-dimensional reduced Hamiltonian spectrum: at nonzero momentum, the open elliptic interval gives nonlinear orbital stability, and outside its closure there is reduced instability. The degenerate endpoints and the full ambient zero eigenspace remain outside scope.

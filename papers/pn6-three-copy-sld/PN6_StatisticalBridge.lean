@@ -97,7 +97,7 @@ theorem tensorTwo_axis_entry_derivative
     (family_axis_entry_derivative C i a.2 b.2)
   first
   | simpa [tensorTwo, family_axis_zero, add_comm] using h
-  | convert h using 1 <;> simp [tensorTwo, family_axis_zero, add_comm]
+  | convert h using 1 <;> first | rfl | simp [tensorTwo, family_axis_zero, add_comm] | (funext t; rfl)
   | with_unfolding_all simpa [tensorTwo, family_axis_zero, add_comm] using h
 
 /-- Product-rule derivative of the true three-copy family. -/
@@ -115,7 +115,7 @@ theorem tensorThree_axis_entry_derivative
     (family_axis_entry_derivative C i a.2.2 b.2.2)
   first
   | simpa [tensorThree, family_axis_zero, add_comm] using h
-  | convert h using 1 <;> simp [tensorThree, family_axis_zero, add_comm]
+  | convert h using 1 <;> first | rfl | simp [tensorThree, family_axis_zero, add_comm] | (funext t; rfl)
   | with_unfolding_all simpa [tensorThree, family_axis_zero, add_comm] using h
 
 /-! ## Physical density-family obligations -/
@@ -128,7 +128,9 @@ theorem generator_skew (C : Matrix (Fin 12) (Fin 12) ℝ)
   simp [generator, Matrix.conjTranspose_apply, Matrix.sum_apply,
     Matrix.smul_apply, Matrix.neg_apply, ← Finset.sum_neg_distrib,
     blockGenerator]
-  all_goals try ring
+  apply Finset.sum_congr rfl
+  intro k _
+  rcases a with a | a <;> rcases b with b | b <;> simp [blockGenerator] <;> ring
 
 theorem family_rank_constant (C : Matrix (Fin 12) (Fin 12) ℝ)
     (θ : Fin 3 → ℝ) :
@@ -197,7 +199,7 @@ theorem familyTwo_zero (C : Matrix (Fin 12) (Fin 12) ℝ) :
   rcases a with ⟨a₁,a₂⟩ | (⟨a₁,a₂⟩ | (⟨a₁,a₂⟩ | a₁)) <;>
     rcases b with ⟨b₁,b₂⟩ | (⟨b₁,b₂⟩ | (⟨b₁,b₂⟩ | b₁)) <;>
     simp [tensorTwo, twoIndexEquiv, supportState, Prod.mk.injEq] <;>
-    split_ifs <;> norm_num
+    split_ifs <;> norm_num <;> tauto
 
 /-- In the reordered physical basis, the two-copy product-rule tangent
 is exactly the SLD tangent of the block used in the finite-POVM obstruction. -/
@@ -213,7 +215,7 @@ theorem twoCopy_tangent_identity (C : Matrix (Fin 12) (Fin 12) ℝ)
     simp [twoIndexEquiv, supportState, twoCopyBlock,
       sldTangent_inl_inl, sldTangent_inl_inr, sldTangent_inr_inl,
       sldTangent_inr_inr] <;>
-    split_ifs <;> norm_num <;> ring
+    split_ifs <;> norm_num <;> first | contradiction | tauto | ring
 
 theorem familyTwo_axis_entry_derivative
     (C : Matrix (Fin 12) (Fin 12) ℝ) (i : Fin 3) (a b : TwoIndex) :

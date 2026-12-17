@@ -814,6 +814,44 @@ theorem familyThree_density (C : Matrix (Fin 12) (Fin 12) ℝ)
   · rw [trace_submatrix_equiv_self, Matrix.trace_kronecker, Matrix.trace_kronecker,
       family_trace_one, one_mul, one_mul]
 
+
+/-! ## Actual SLD equations for the tensor families at zero -/
+
+theorem one_copy_sld_equation (C : Matrix (Fin 12) (Fin 12) ℝ) (i : Fin 3) :
+    (blockSLD (oneCopyBlock C) i)ᴴ = blockSLD (oneCopyBlock C) i ∧
+    HasDerivAt (fun t : ℝ => family C (axis i t))
+      ((1 / 2 : ℂ) • (family C (fun _ => 0) * blockSLD (oneCopyBlock C) i +
+        blockSLD (oneCopyBlock C) i * family C (fun _ => 0))) 0 := by
+  refine ⟨blockSLD_hermitian _ _, ?_⟩
+  rw [family_zero]
+  exact family_axis_derivative C i
+
+theorem two_copy_sld_equation (C : Matrix (Fin 12) (Fin 12) ℝ) (i : Fin 3) :
+    (blockSLD (twoCopyBlock C) i)ᴴ = blockSLD (twoCopyBlock C) i ∧
+    HasDerivAt (fun t : ℝ => familyTwo C (axis i t))
+      ((1 / 2 : ℂ) • (familyTwo C (fun _ => 0) * blockSLD (twoCopyBlock C) i +
+        blockSLD (twoCopyBlock C) i * familyTwo C (fun _ => 0))) 0 := by
+  refine ⟨blockSLD_hermitian _ _, ?_⟩
+  rw [familyTwo_zero]
+  apply hasDerivAt_pi.mpr
+  intro a
+  apply hasDerivAt_pi.mpr
+  intro b
+  exact familyTwo_axis_entry_derivative C i a b
+
+theorem three_copy_sld_equation (C : Matrix (Fin 12) (Fin 12) ℝ) (i : Fin 3) :
+    (blockSLD (threeBlock C) i)ᴴ = blockSLD (threeBlock C) i ∧
+    HasDerivAt (fun t : ℝ => familyThree C (axis i t))
+      ((1 / 2 : ℂ) • (familyThree C (fun _ => 0) * blockSLD (threeBlock C) i +
+        blockSLD (threeBlock C) i * familyThree C (fun _ => 0))) 0 := by
+  refine ⟨blockSLD_hermitian _ _, ?_⟩
+  rw [familyThree_zero]
+  apply hasDerivAt_pi.mpr
+  intro a
+  apply hasDerivAt_pi.mpr
+  intro b
+  exact familyThree_axis_entry_derivative C i a b
+
 /-- Unified physical PN6 statement at the common zero parameter.
 Every occurrence of a Born probability refers to the same smooth
 one-copy family or one of its two reindexed Kronecker powers. -/

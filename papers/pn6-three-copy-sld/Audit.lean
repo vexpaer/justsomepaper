@@ -148,3 +148,7 @@ import PN6
 #print axioms PN6ThreeCopySLD.StatisticalBridge.familyThree_eq_kronecker
 #print axioms PN6ThreeCopySLD.StatisticalBridge.familyTwo_density
 #print axioms PN6ThreeCopySLD.StatisticalBridge.familyThree_density
+
+#print axioms PN6ThreeCopySLD.StatisticalBridge.one_copy_sld_equation
+#print axioms PN6ThreeCopySLD.StatisticalBridge.two_copy_sld_equation
+#print axioms PN6ThreeCopySLD.StatisticalBridge.three_copy_sld_equation

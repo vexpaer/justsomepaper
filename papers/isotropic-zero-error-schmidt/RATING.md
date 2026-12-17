@@ -1,14 +1,40 @@
-# O.W.L. assessment (v1.3)
+# O.W.L. independent reassessment (v1.3)
 
-**O/95, provisional, 2026-12-10.** Internal mathematical assessment, not peer review.
+**🐦‍🔥 **O** / 91 — provisional · 2026-12-12**
 
-| Dimension | Score | Evidence |
-| --- | ---: | --- |
-| Difficulty | 23 | Finds an exact finite-resource LOCC construction at every divisible budget, including composite dimensions, in addition to sharp rank-deficiency witnesses and the historical two-copy correction. |
-| Originality | 25 | A new general subgroup-balancing construction closes the regularized zero-error coherence and isotropic LOCC formulas over their full physical ranges. The PPT-preserving value is prior. |
-| Importance | 19 | Exact LOCC formation and zero-error channel simulation are fundamental resource-theory tasks. The result identifies when logarithmic negativity is an operational exact LOCC rate. |
-| Reach | 14 | Applies in every dimension, to heterogeneous products at divisible ranks, to all qubit whole-Bell-pair budgets, and to the corresponding coherence and teleportation-simulation problems, including correlated dephasing, all coherence-number-two states, finite exact PPT budgets for Schur and erasure channels, and projector channels approaching free dephasing. |
-| History and attention | 9 | Terhal–Horodecki (2000), Yue–Chitambar (2019), and subsequent exact-cost and full-rank studies document sustained interest and the relevant unsolved scopes. |
-| Method | 5 | An elementary size-biased monotone coupling, acyclic flow decomposition, and random quotient supports give a reusable analytic construction and replace the earlier case-by-case certificates. |
+Previous: O / 95. [Previous assessment and files](https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/isotropic-zero-error-schmidt).
 
-O gate passes provisionally: the exact regularized LOCC and coherence costs for this canonical family and all qubit power-of-two thresholds are proved, in addition to earlier sharp Schmidt-number results. See [priority and scope](PRIORITY.md). The new v2.1.0–v2.4.0 theorems are not formalized; a separate Lean snapshot covers parts of v2.0.0. This is not the ordinary vanishing-error cost or a classification of every intermediate rank.
+| Dimension | Score | Reference anchor |
+| --- | ---: | ---: |
+| difficulty | 23 | 25 |
+| originality | 23 | 25 |
+| importance | 18 | 20 |
+| reach | 14 | 15 |
+| history attention | 8 | 10 |
+| method innovation | 5 | 5 |
+| **Total** | **91** | 100 (reference only) |
+
+## Independent judgment
+
+The exact regularized zero-error isotropic LOCC and coherence-cost laws across all dimensions, together with structurally distinct finite-resource theorems, would close a major resource-theoretic endpoint. Credit only those exact results; unresolved rank slices and prior PPT results do not contribute to the gate.
+
+- **Problem significance:** 18 (importance reference 20); only the stated contribution is scored.
+- **Breakthrough significance:** Credit the exact new scope and exclude the parent problem's unresolved parts and prior results.
+- **Independent theoretical impact:** 14 (reach reference 15); O gate provisionally supported.
+- **A gate:** pass; **E gate:** pass; **O gate:** provisional pass.
+
+## Evidence and limits
+
+- https://arxiv.org/abs/quant-ph/9911117
+- https://repository.hkust.edu.hk/ir/bitstream/1783.1-152294/1/1783.1-152294.pdf#page=123
+- https://arxiv.org/abs/1808.10516
+- https://arxiv.org/abs/2311.17047
+- https://github.com/vexpaer/justsomepaper/blob/main/papers/isotropic-zero-error-schmidt/PRIORITY.md
+- https://github.com/vexpaer/justsomepaper/blob/main/papers/isotropic-zero-error-schmidt/RATING.md
+- https://arxiv.org/abs/1809.09592
+- https://github.com/vexpaer/justsomepaper/releases/tag/isotropic-zero-error-schmidt-v2.10.0
+- https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/isotropic-zero-error-schmidt
+
+Independent conservative scope-and-evidence reassessment of repository claims; not a line-by-line mathematical proof audit, fresh Lean replay, exhaustive priority search, or external validation. For projects other than the two specifically identified priority corrections, existing priority evidence is retained and not independently certified.
+
+The original assessment and proof materials remain accessible in Git history. The grade evaluates the mathematical contribution described above and does not certify its correctness or priority.

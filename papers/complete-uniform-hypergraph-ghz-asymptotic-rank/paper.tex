@@ -1,0 +1,1302 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\HT}{\mathsf{HT}}
+\newcommand{\GHZ}{\mathsf{GHZ}}
+\newcommand{\MaxCut}{\operatorname{MaxCut}}
+
+\title{\textbf{Super-Exponential Improvement on the Asymptotic Rank Exponent of Complete Uniform Hypergraphs and Multipartite $\GHZ$ Network Tensors}}
+\author{Ximing Wang}
+\date{December 14, 2026; revised December 17, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove a super-exponential improvement on the upper bound for the asymptotic rank exponent $\Gamma_{\F}(K_k^{(r)})$ of complete $r$-uniform hypergraph tensors over every field $\F$, across the entire non-two-colorable regime $r \ge 4$ and $k \ge 2r - 1$. In the ``Euclidean geometry in the asymptotic spectrum of tensors'' program, H.~Zhou (\texttt{arXiv:2611.38525v3}, Corollary~5.11, Dec.~2026) established the first strictly nontrivial normalized saving $\sigma_r(k) := 1 - \Gamma_{\F}(K_k^{(r)})/\binom{k}{r} \ge \frac{1}{(2r-1)!} = \exp(-2r\ln r + O(r))$ for $k \ge 2r-1$. By combining the $\mathrm{CAT}(0)$ and shadow-graph exact base cases ($\Gamma_{\F}(K_4)=4$, $\Gamma_{\F}(K_6^{(3)})=18$) with a binomial-weighted label-dimension optimization in the two-block shared-label restriction (Zhou, Lemma~5.9) and a telescoping recurrence on the involution-paired $K_{2r-1}^{(r)}$ array, we prove for every field $\F$, every $r \ge 4$, and every $k \ge 2r-1$ that
+\[
+  \sigma_r(k) \;\ge\; \sigma_r(2r-1) \;\ge\; \frac{4}{11\,r\,\binom{2r-1}{r}\prod_{j=5}^{r}\log_2(32j)} \;\ge\; \frac{8}{11\,r\cdot 4^r\prod_{j=5}^{r}\log_2(32j)}.
+\]
+Asymptotically, this improves the guaranteed saving from $\exp(-2r\ln r + O(r))$ to $\exp(-r\ln\ln r - (\ln(4/\ln 2) + o(1))r)$, a super-exponential gain of order $\exp(2r\ln r - r\ln\ln r - O(r))$. In low uniformities, exact integer-$q$ certificates yield $\sigma_4(k) \ge \frac{1}{385}$ ($13.09\times$ Zhou's $1/7!$), $\sigma_5(k) \ge \frac{1}{7560}$ ($48\times$ Zhou's $1/9!$), and gains exceeding $3.5 \times 10^6\times$ at $r=10$ and $1.4 \times 10^9\times$ at $r=12$. We also analyze the exact complement pairing ($m=1$) on $K_{2r}^{(r)}$ and prove that its mid-cut $|S|=r$ has $\Gamma_{\F}(H_S) = \binom{2r}{r} - 1$ exactly, explaining structurally why the odd-vertex involution eliminates the mid-cut bottleneck. Over $\F=\C$, our bound yields a corresponding super-exponential improvement on the guaranteed asymptotic $\GHZ_k$ entanglement compression of complete $r$-body $\GHZ$ quantum network states under asymptotic SLOCC (with no claim about finite-copy tensor rank or single-copy LOCC). A strengthened recurrence below improves the linear exponent to $\ln(2/\ln 2)$, and a zero-sum label weighting eliminates the balanced mixed terms of the even complement pairing, giving $\sigma_4(k)>1/200$ for $k\ge8$ over every field. Finite certificates are checked with exact integer/rational inequalities via \texttt{verify\_round24.py}; Lean~4 formalization is not yet performed (\emph{Unformalized}). Simultaneous complement matchings with exact marginals give $\sigma_r(k)\ge c_\epsilon\sqrt r\,8^{-r}\exp(-(\lambda_*+\epsilon)\sqrt{r\ln r})$ for every $\epsilon>0$, where $\lambda_*=(4\ln2-1)^{-1/2}$, uniformly over all fields and $k\ge2r-1$.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+In Strassen's theory of the asymptotic spectrum of tensors~\cite{Strassen1988} and its recent geometric reformulation via $\mathrm{CAT}(0)$ metric spaces and spectral prices in~\cite{OpenAI379,Zhou2026,Tomar2026}, a central problem is determining the asymptotic rank exponent of hypergraph tensors. Given an unweighted $r$-uniform hypergraph $H = ([k], E)$ and a field $\F$, the hypergraph tensor of local label dimension $q \ge 2$ is
+\[
+  \HT_q(H) \;=\; \bigotimes_{e \in E} \mathrm{I}_e(q) \;\in\; \bigotimes_{v=1}^{k} \F^{q^{\deg_H(v)}},
+\]
+where $\mathrm{I}_e(q) = \sum_{a=0}^{q-1} \bigotimes_{v \in e} e_a^{(v)}$ is the unit diagonal tensor supported on the vertices in $e$ (and padded by $1$-dimensional trivial factors on $[k]\setminus e$). Its \emph{asymptotic rank exponent} over $\F$,
+\[
+  \Gamma_{\F}(H) \;:=\; \log_q \widetilde{R}_{\F}(\HT_q(H)) \;=\; \log_q \lim_{n \to \infty} R_{\F}\!\left(\HT_q(H)^{\otimes n}\right)^{1/n},
+\]
+is independent of the integer $q \ge 2$ and satisfies $\MaxCut(H) \le \Gamma_{\F}(H) \le |E|$~\cite{Zhou2026}. Over $\F = \C$, $\HT_q(H)$ is the $k$-partite quantum network state $\bigotimes_{e \in E} |\GHZ_r(q)\rangle_e$ in which every hyperedge $e \in E$ shares a $q$-level $r$-partite Greenberger--Horne--Zeilinger state, and $\Gamma_{\C}(H)$ equals the asymptotic $\GHZ_k(q)$ entanglement cost (in $\log_q$-units per copy) under asymptotic stochastic local operations and classical communication (SLOCC)~\cite{ChristandlVranaZuiddam2023}.
+
+For the complete $r$-uniform hypergraph $K_k^{(r)}$ on $k$ vertices, the exact value of $\Gamma_{\F}(K_k^{(r)})$ is known for $r=2$ ($\Gamma_{\F}(K_k) = k^2/4$ for all $k \ge 2$~\cite{Zhou2026}, Theorem~1.8, via $\mathrm{CAT}(0)$ geometry~\cite{OpenAI379}) and for $r=3$ at even $k \ge 4$ ($\Gamma_{\F}(K_k^{(3)}) = k^2(k-2)/8$~\cite{Zhou2026}, Corollary~5.21, via shadow-graph reductions). For every uniformity $r \ge 4$, $K_k^{(r)}$ is two-colorable for $k \le 2r-2$, which forces $\Gamma_{\F}(K_k^{(r)}) = \MaxCut(K_k^{(r)}) = \binom{k}{r}$. At the threshold $k = 2r-1$ and for all $k \ge 2r-1$, Zhou (\cite{Zhou2026}, Corollary~5.11) proved that $\Gamma_{\F}(K_k^{(r)})$ drops strictly below the naive hyperedge count $\binom{k}{r}$, establishing the normalized saving
+\[
+  \sigma_r(k) \;:=\; \frac{\delta_r(k)}{\binom{k}{r}} \;=\; 1 - \frac{\Gamma_{\F}(K_k^{(r)})}{\binom{k}{r}} \;\ge\; \frac{1}{(2r-1)!} \qquad (r \ge 4,\; k \ge 2r-1),
+\]
+where $\delta_r(k) := \binom{k}{r} - \Gamma_{\F}(K_k^{(r)})$.
+
+\paragraph{Source of the factorial bottleneck and our contribution.}
+Zhou's proof of Corollary~5.11 applies the two-block shared-label restriction (Lemma~5.9) to an involution-paired array on $K_{2r-1}^{(r)}$ with marginal multiplicity $m = r$, and then uniformly bounds all $2^{2r-1}-2$ mixed terms by $2^{2r-1} q^{-\Delta_{\min}}$, forcing $\log_2 q = \Omega(r / \Delta_{\min})$ at every inductive step and producing the factorial decay $1/(2r-1)! = \exp(-2r\ln r + O(r))$.
+
+In this paper, we observe that the mixed-term exponent savings $\Delta(r, t)$ indexed by $t = \min(|S|, 2r-1-|S|) \in \{1,\dots,r-1\}$ are highly non-uniform: the single bottleneck $t=1$ has only $2\binom{2r-1}{1} = 4r-2$ terms (polynomial in $r$, rather than $2^{2r-1}$), while the intermediate layers $2\le t\le r-2$ enjoys a larger certified exponent saving $\Delta(r,t)\ge 2t$ times the inductive lower certificate for the first layer that crushes the binomial multiplicity $2\binom{2r-1}{t}$ at the same scale $\log_2 q = \Theta(\log_2 r / \Delta(r, 1))$. Coupling this binomial-weighted $q$-optimization with the exact $\mathrm{CAT}(0)$/shadow-graph base cases $\sigma_2(4) = 1/3$ and $\sigma_3(6) = 1/10$ and an exact rational base certificate at $r=4$ ($q=5$), the inductive factor $\frac{r-1}{r}$ telescopes to $\frac{4}{r}$, yielding our main result.
+
+\begin{theorem}[Super-exponentially sharper asymptotic rank saving for $K_k^{(r)}$]
+\label{thm:main}
+Let $\F$ be any field, let $r \ge 4$ be an integer, and let $k \ge 2r-1$. Then the asymptotic rank exponent of the complete $r$-uniform hypergraph $K_k^{(r)}$ satisfies
+\begin{equation}
+\label{eq:main-saving}
+  \sigma_r(k) \;=\; 1 - \frac{\Gamma_{\F}(K_k^{(r)})}{\binom{k}{r}} \;\ge\; \sigma_r(2r-1) \;\ge\; \frac{4}{11\,r\,\binom{2r-1}{r}\prod_{j=5}^{r}\log_2(32j)} \;\ge\; \frac{8}{11\,r\cdot 4^r\prod_{j=5}^{r}\log_2(32j)},
+\end{equation}
+where the empty product for $r=4$ equals $1$. Equivalently,
+\[
+  \Gamma_{\F}(K_k^{(r)}) \;\le\; \left(1 - \frac{4}{11\,r\,\binom{2r-1}{r}\prod_{j=5}^{r}\log_2(32j)}\right)\binom{k}{r} \qquad (\forall k \ge 2r-1).
+\]
+In particular, $\sigma_r(k) \ge \exp\!\big(-r\ln\ln r - (\ln(4/\ln 2) + o(1))r\big)$ as $r \to \infty$, improving Zhou's $\frac{1}{(2r-1)!} = \exp(-2r\ln r + O(r))$ by a super-exponential factor for every $r \ge 4$ and $k \ge 2r-1$.
+\end{theorem}
+
+\section{Preliminaries and Five-Step Reduction Chain}
+\label{sec:prelim}
+
+We briefly record the exact ingredients from~\cite{OpenAI379,Zhou2026} used in our proof, organized into the explicit five-step reduction chain of the Euclidean tensor-spectrum program:
+
+\begin{enumerate}
+  \item \textbf{Original problem.} Quantify how far the asymptotic rank exponent $\Gamma_{\F}(K_k^{(r)})$ (and, over $\C$, the asymptotic $\GHZ_k$ entanglement cost of the complete $r$-body quantum network state $\bigotimes_{e \in \binom{[k]}{r}} |\GHZ_r(q)\rangle_e$) drops below the trivial hyperedge-enumeration bound $\binom{k}{r}$ for all $r \ge 4$ and $k \ge 2r-1$.
+  \item \textbf{Tensor object.} The $k$-order hypergraph tensor $\HT_q(K_k^{(r)}) = \bigotimes_{e \in \binom{[k]}{r}} \mathrm{I}_e(q)$ over $\F$, with asymptotic rank exponent $\Gamma_{\F}(K_k^{(r)}) = \log_q \widetilde{R}_{\F}(\HT_q(K_k^{(r)}))$ and absolute saving $\delta_r(k) = \binom{k}{r} - \Gamma_{\F}(K_k^{(r)})$.
+  \item \textbf{Admissible transformations.} Asymptotic restriction ($\lesssim$) over $\F$ (asymptotic SLOCC over $\C$), Kronecker submultiplicativity and padding invariance of $\widetilde{R}_{\F}$, and Strassen's asymptotic spectrum $\Delta(\mathcal{T}_k)$ (yielding $\Gamma_{\F}(H) = \max_{\phi \in \Delta(\mathcal{T}_k)} \sum_{e \in E(H)} h_\phi(e)$ where $h_\phi(e) = \log_q \phi(\mathrm{I}_e(q)) \in [0,1]$).
+  \item \textbf{Geometric and spectral inequalities.} We combine three verified facts from~\cite{OpenAI379,Zhou2026}:
+  \begin{itemize}
+    \item \emph{Monotonicity of normalized savings} (\cite{Zhou2026}, proof of Corollary~5.11): for all $r \le k_0 \le k$, covering $K_k^{(r)}$ by all $\binom{k}{k_0}$ induced copies of $K_{k_0}^{(r)}$ covers each hyperedge $\binom{k-r}{k_0-r}$ times, so subadditivity and homogeneity of $\Gamma_{\F}$ give $\sigma_r(k) \ge \sigma_r(k_0)$.
+    \item \emph{$\mathrm{CAT}(0)$ and shadow-graph exact base cases}: $\Gamma_{\F}(K_4) = 4$ (\cite{Zhou2026}, Theorem~1.8, via the Euclidean/$\mathrm{CAT}(0)$ four-point geometry of~\cite{OpenAI379}), giving $\delta_2(4) = 2$ and $\sigma_2(4) = \frac{1}{3}$; and $\Gamma_{\F}(K_6^{(3)}) = 18$ (\cite{Zhou2026}, Corollary~5.21, via shadow-graph reduction to $K_6$), giving $\delta_3(6) = 2$ and $\sigma_3(6) = \frac{1}{10}$.
+    \item \emph{Two-block restriction for shared labels} (\cite{Zhou2026}, Lemma~5.9): restated below as Lemma~\ref{lem:two-block}.
+  \end{itemize}
+  \item \textbf{Conclusion for the original problem.} Applying Lemma~\ref{lem:two-block} with binomial-weighted $q$-optimization to the involution-paired array on $K_{2r-1}^{(r)}$ yields the telescoping recurrence $\delta_r(2r-1) \ge \frac{4}{11 r \prod_{j=5}^r \log_2(32j)}$, which by monotonicity of $\sigma_r(k)$ proves Theorem~\ref{thm:main} for every $r \ge 4$ and $k \ge 2r-1$.
+\end{enumerate}
+
+\begin{lemma}[Two-block restriction for shared labels; Zhou~\cite{Zhou2026}, Lemma~5.9]
+\label{lem:two-block}
+Let $k \ge 2$ and let $H$ be an unweighted indexed hypergraph with $b$ supports $S_e \subseteq [k]$, all of size at least $2$. Let $\mathcal{L} = ((e_j, f_j))_{j=1}^L$ be a list of ordered pairs of indices with $L = m b$ ($m \in \N_{\ge 1}$) such that each occurrence in $H$ appears exactly $m$ times as the first component and $m$ times as the second component in $\mathcal{L}$. Put $A_j = S_{e_j}$ and $B_j = S_{f_j}$, and for each $S \subseteq [k]$ let $H_S$ be the hypergraph whose hyperedge multiset consists of all sets $(A_j \setminus S) \cup (B_j \cap S)$ ($1 \le j \le L$) of size at least $2$, retaining repetitions. Then for every integer $q \ge 2$,
+\begin{equation}
+\label{eq:two-block}
+  2\,q^{m\,\Gamma_{\F}(H)} \;\le\; q^L \;+\; \sum_{\varnothing \neq S \subsetneq [k]} q^{\Gamma_{\F}(H_S)}.
+\end{equation}
+\end{lemma}
+
+Dividing~\eqref{eq:two-block} by $q^L = q^{mb}$ and writing $\delta(H) := b - \Gamma_{\F}(H)$ and $\Delta(S) := L - \Gamma_{\F}(H_S)$, we obtain the equivalent saving form
+\begin{equation}
+\label{eq:saving-form}
+  2\,q^{-m\,\delta(H)} \;\le\; 1 \;+\; \sum_{\varnothing \neq S \subsetneq [k]} q^{-\Delta(S)}.
+\end{equation}
+
+\section{Mixed-Term Savings on \texorpdfstring{$K_{2r-1}^{(r)}$}{K(2r-1, r)} and Exact Base Case \texorpdfstring{$r=4$}{r=4}}
+\label{sec:base}
+
+Fix $r \ge 4$ and $k_0 = 2r-1$, with $b_r := \binom{2r-1}{r}$. Following~\cite{Zhou2026}, let $\mathcal{L}_{2r-1}$ be the list of $L = r b_r$ ordered pairs $(A, B)$ indexed by pairs $(A, v)$ with $A \in \binom{[2r-1]}{r}$ and $v \in A$, where
+\[
+  B \;=\; \big([2r-1] \setminus A\big) \cup \{v\}.
+\]
+Each $r$-subset $A$ appears $r$ times as a first component (once per $v \in A$), and the map $(A, v) \mapsto (B, v)$ is an involution on the index set (since $v \in B$ and $([2r-1]\setminus B)\cup\{v\} = A$). Hence Lemma~\ref{lem:two-block} applies with $m = r$.
+
+\begin{lemma}[Layerwise mixed-term saving on $K_{2r-1}^{(r)}$]
+\label{lem:layer-saving}
+For every nonempty proper subset $S \subsetneq [2r-1]$, let $t := \min(|S|, 2r-1-|S|) \in \{1, \dots, r-1\}$ and $s := r - t \in \{1, \dots, r-1\}$. Then the exponent saving $\Delta(S) = r b_r - \Gamma_{\F}(H_S)$ satisfies $\Delta(S) \ge \Delta(r, t)$, where
+\begin{equation}
+\label{eq:layer-saving}
+  \Delta(r, t) \;:=\;
+  \begin{cases}
+    r, & t = r - 1 \;\; (s = 1), \\[4pt]
+    s\,\binom{2r-1-t}{s}\,\sigma_s(2s), & 1 \le t \le r - 2 \;\; (2 \le s \le r - 1).
+  \end{cases}
+\end{equation}
+In particular, $\Delta(r, 1) \ge 2(r-1)\,\delta_{r-1}(2r-3)$ for $r \ge 5$, while $\Delta(r, r-3) = \frac{r(r+1)(r+2)}{20}$ ($r \ge 5$) and $\Delta(r, r-2) = \frac{r(r+1)}{3}$ ($r \ge 4$).
+\end{lemma}
+
+\begin{proof}
+Because the involution $(A, v) \mapsto (B, v)$ swaps $A$ and $B$, the retained supports $(A\setminus S)\cup(B\cap S)$ for $S$ coincide with $(B\setminus S^c)\cup(A\cap S^c)$ for $S^c = [2r-1]\setminus S$. Thus $H_S$ and $H_{S^c}$ have identical hyperedge multisets, and we may assume $|S| = t \le r-1$.
+
+Consider the subcollection of pairs $(A, v) \in \mathcal{L}_{2r-1}$ with $S \subseteq A$ and $v \in A \setminus S$. For each such pair, $B \cap S = \varnothing$, so the retained support is $(A\setminus S)\cup(B\cap S) = A \setminus S$, which is an $s$-subset of $[2r-1]\setminus S$ (a vertex set of size $2r-1-t = r+s-1$). Every $s$-subset $U \subseteq [2r-1]\setminus S$ arises exactly $s$ times (once for each $v \in U$, taking $A = S \cup U$).
+\begin{itemize}
+  \item If $s = 1$ ($t = r-1$), these $r$ occurrences are singletons and are dropped from $H_S$; bounding the remaining $L - r$ occurrences by $1$ each gives $\Gamma_{\F}(H_S) \le L - r$, so $\Delta(S) \ge r$.
+  \item If $2 \le s \le r-1$ ($1 \le t \le r-2$), these occurrences form $s$ copies of $K_{2r-1-t}^{(s)}$ inside $H_S$. By subadditivity and homogeneity of $\Gamma_{\F}$ (and bounding all remaining occurrences by $1$), we obtain
+  \[
+    \Delta(S) \;\ge\; s\,\delta_s(2r-1-t) \;=\; s\,\binom{2r-1-t}{s}\,\sigma_s(2r-1-t).
+  \]
+  Since $2r-1-t = 2s + (t-1) \ge 2s$, monotonicity of $\sigma_s(\cdot)$ yields $\sigma_s(2r-1-t) \ge \sigma_s(2s)$, establishing~\eqref{eq:layer-saving}.
+\end{itemize}
+For $t = 1$ ($s = r-1 \ge 4$), we have $\binom{2r-2}{r-1} = 2\binom{2r-3}{r-1}$ and $\sigma_{r-1}(2r-2) \ge \sigma_{r-1}(2r-3)$, giving $\Delta(r, 1) \ge 2(r-1)\,\delta_{r-1}(2r-3)$. Substituting $\sigma_3(6) = \frac{1}{10}$ (for $s=3$, $t=r-3$) and $\sigma_2(4) = \frac{1}{3}$ (for $s=2$, $t=r-2$) yields $3\binom{r+2}{3}\frac{1}{10} = \frac{r(r+1)(r+2)}{20}$ and $2\binom{r+1}{2}\frac{1}{3} = \frac{r(r+1)}{3}$.
+\end{proof}
+
+Grouping subsets $S$ in~\eqref{eq:saving-form} by $t = \min(|S|, 2r-1-|S|) \in \{1, \dots, r-1\}$ gives the binomial-weighted saving inequality: for every integer $q \ge 2$,
+\begin{equation}
+\label{eq:binom-saving}
+  2\,q^{-r\,\delta_r(2r-1)} \;\le\; 1 \;+\; E(r, q), \qquad E(r, q) \;:=\; \sum_{t=1}^{r-1} 2\binom{2r-1}{t} q^{-\Delta(r, t)}.
+\end{equation}
+
+\begin{lemma}[Exact rational base certificate for $r = 4$]
+\label{lem:base-r4}
+Over every field $\F$, $\delta_4(7) > \frac{1}{11}$, and consequently $\sigma_4(k) \ge \sigma_4(7) > \frac{1}{385}$ for all $k \ge 7$.
+\end{lemma}
+
+\begin{proof}
+At $r = 4$, Lemma~\ref{lem:layer-saving} with $\sigma_3(6) = \frac{1}{10}$ and $\sigma_2(4) = \frac{1}{3}$ gives
+\[
+  \Delta(4, 1) = 3\binom{6}{3}\cdot\frac{1}{10} = 6, \qquad \Delta(4, 2) = 2\binom{5}{2}\cdot\frac{1}{3} = \frac{20}{3}, \qquad \Delta(4, 3) = 4.
+\]
+Choose $q = 5$ in~\eqref{eq:binom-saving}. Since $45687^3 = 95\,362\,613\,095\,803 \le 5^{20} = 95\,367\,431\,640\,625$, we have $5^{-20/3} \le \frac{1}{45687}$, and therefore
+\[
+  E(4, 5) \;=\; \frac{14}{5^6} + \frac{42}{5^{20/3}} + \frac{70}{5^4} \;\le\; \frac{14}{15625} + \frac{42}{45687} + \frac{70}{625} \;=\; \widehat{E}_4 \;\approx\; 0.1138153.
+\]
+Direct exact rational arithmetic (verified in \texttt{verify\_round24.py}, Suite~2) confirms
+\[
+  (1 + \widehat{E}_4)^{11} \cdot 5^4 \;\approx\; 2045.6201 \;<\; 2048 \;=\; 2^{11}.
+\]
+Thus $1 + E(4, 5) < 2 \cdot 5^{-4/11}$. Comparing with~\eqref{eq:binom-saving} yields $5^{-4\delta_4(7)} < 5^{-4/11}$, i.e., $\delta_4(7) > \frac{1}{11}$. Dividing by $\binom{7}{4} = 35$ and applying monotonicity of $\sigma_4(\cdot)$ gives $\sigma_4(k) \ge \sigma_4(7) > \frac{1}{385}$ for all $k \ge 7$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+\label{sec:proof-main}
+
+Define the closed-form sequence $(d_r)_{r \ge 4}$ by
+\begin{equation}
+\label{eq:dr-def}
+  d_4 \;:=\; \frac{1}{11}, \qquad d_r \;:=\; d_{r-1}\,\frac{r-1}{r\,\log_2(32r)} \quad (r \ge 5).
+\end{equation}
+Because the factors $\frac{j-1}{j}$ telescope ($\prod_{j=5}^{r}\frac{j-1}{j} = \frac{4}{r}$), we have the exact closed form
+\begin{equation}
+\label{eq:dr-closed}
+  d_r \;=\; \frac{4}{11\,r\prod_{j=5}^{r}\log_2(32j)} \qquad (\forall r \ge 4).
+\end{equation}
+We prove by induction on $r \ge 4$ that $\delta_r(2r-1) \ge d_r$. The base case $r = 4$ is Lemma~\ref{lem:base-r4}.
+
+Now fix $r \ge 5$ and assume $\delta_s(2s-1) \ge d_s$ for all $4 \le s \le r-1$. Define the bottleneck exponent
+\[
+  D_1(r) \;:=\; 2(r-1)\,d_{r-1} \;=\; \frac{8}{11\prod_{j=5}^{r-1}\log_2(32j)}.
+\]
+By Lemma~\ref{lem:layer-saving}, $\Delta(r, 1) \ge D_1(r)$. Notice that $D_1(5) = \frac{8}{11}$, while for every $r \ge 6$ we have $\log_2(32\cdot 5) = \log_2(160) > 7.3219$, so
+\begin{equation}
+\label{eq:D1-bound}
+  D_1(r) \;\le\; \frac{8}{11\log_2(160)} \;<\; \frac{1}{10} \qquad (\forall r \ge 6).
+\end{equation}
+
+\paragraph{Step 1: Layerwise dominance $\Delta(r, t) \ge 2t\,D_1(r)$ for $2 \le t \le r-2$.}
+Let $2 \le t \le r-2$ and $s = r - t \in \{2, \dots, r-2\}$.
+\begin{itemize}
+  \item \emph{Case $s \ge 4$.} Since $2r-1-t = 2s + t - 1 \ge 2s$, we have $\binom{2r-1-t}{s} \ge \binom{2s}{s} = 2\binom{2s-1}{s}$, so Lemma~\ref{lem:layer-saving} and the inductive hypothesis give
+  \[
+    \Delta(r, t) \;\ge\; s\,\frac{\binom{2r-1-t}{s}}{\binom{2s-1}{s}}\,d_s \;\ge\; 2s\,d_s.
+  \]
+  By the telescoping formula~\eqref{eq:dr-closed}, the factor $s$ cancels completely:
+  \[
+    \frac{2s\,d_s}{D_1(r)} \;=\; \frac{s\,d_s}{(r-1)\,d_{r-1}} \;=\; \prod_{j=s+1}^{r-1}\log_2(32j) \;\ge\; \big(\log_2(160)\big)^{t-1} \;>\; 7^{t-1} \;\ge\; 2t
+  \]
+  for all $t \ge 2$ (as $7^{t-1} \ge 7 > 4$ at $t=2$, and $7^{t-1}$ grows faster than $2t$).
+  \item \emph{Case $s = 3$ ($t = r-3$).} By Lemma~\ref{lem:layer-saving}, $\Delta(r, r-3) = \frac{r(r+1)(r+2)}{20}$. At $r=5$ ($t=2$), $\Delta(5, 2) = \frac{21}{2} > \frac{32}{11} = 2t\,D_1(5)$. For $r \ge 6$, \eqref{eq:D1-bound} gives $2(r-3)D_1(r) < \frac{r}{5} < \frac{r(r+1)(r+2)}{20}$.
+  \item \emph{Case $s = 2$ ($t = r-2$).} By Lemma~\ref{lem:layer-saving}, $\Delta(r, r-2) = \frac{r(r+1)}{3}$. At $r=5$ ($t=3$), $\Delta(5, 3) = 10 > \frac{48}{11} = 2t\,D_1(5)$. For $r \ge 6$, \eqref{eq:D1-bound} gives $2(r-2)D_1(r) < \frac{r}{5} < \frac{r(r+1)}{3}$.
+\end{itemize}
+Thus $\Delta(r, t) \ge 2t\,D_1(r)$ holds for every $r \ge 5$ and every $2 \le t \le r-2$.
+
+\paragraph{Step 2: Choosing $q = 2^M$ and bounding $E(r, 2^M) < \frac{1}{3}$.}
+Set
+\[
+  M \;:=\; \left\lceil \frac{\log_2(24r)}{D_1(r)} \right\rceil \;\in\; \N_{\ge 1}, \qquad q \;:=\; 2^M.
+\]
+Then $M D_1(r) \ge \log_2(24r)$, so $q^{-D_1(r)} = 2^{-M D_1(r)} \le \frac{1}{24r}$. We bound the three parts of $E(r, 2^M)$ in~\eqref{eq:binom-saving}:
+\begin{enumerate}
+  \item \emph{Layer $t = 1$:}
+  \[
+    2\binom{2r-1}{1} q^{-\Delta(r, 1)} \;\le\; 2(2r-1)\cdot\frac{1}{24r} \;<\; \frac{4r}{24r} \;=\; \frac{1}{6}.
+  \]
+  \item \emph{Layers $2 \le t \le r-2$:} Using $\Delta(r, t) \ge 2t\,D_1(r)$ and $\binom{2r-1}{t} \le (2r)^t$,
+  \[
+    \sum_{t=2}^{r-2} 2\binom{2r-1}{t} q^{-\Delta(r, t)} \;\le\; \sum_{t=2}^{\infty} 2(2r)^t (24r)^{-2t} \;=\; \sum_{t=2}^{\infty} 2\left(\frac{1}{288r}\right)^t \;\le\; \frac{2/1440^2}{1 - 1/1440} \;<\; 10^{-6}.
+  \]
+  \item \emph{Layer $t = r-1$:} Here $\Delta(r, r-1) = r$ and $2\binom{2r-1}{r-1} \le 2^{2r-1}$. At $r=5$, $D_1(5) = \frac{8}{11}$ and $2^{80} > 120^{11}$, while $2^{72} < 120^{11}$, so $M = 10$ and $2\binom{9}{4} 2^{-50} = 252 \cdot 2^{-50} < 10^{-12}$. For $r \ge 6$, \eqref{eq:D1-bound} implies $M \ge 10\log_2(144) > 70$, so $2\binom{2r-1}{r-1} 2^{-Mr} \le 2^{2r-1} 2^{-70r} < 2^{-68r} < 10^{-100}$.
+\end{enumerate}
+Summing these three bounds gives $E(r, 2^M) < \frac{1}{6} + 10^{-6} + 10^{-12} < \frac{1}{3} < \sqrt{2} - 1$. By~\eqref{eq:binom-saving},
+\[
+  2 \cdot 2^{-r M \delta_r(2r-1)} \;\le\; 1 + E(r, 2^M) \;<\; \sqrt{2} \quad\Longrightarrow\quad 2^{-r M \delta_r(2r-1)} \;<\; 2^{-1/2} \quad\Longrightarrow\quad \delta_r(2r-1) \;>\; \frac{1}{2rM}.
+\]
+
+\paragraph{Step 3: Absorbing the ceiling in $M$.}
+To conclude $\delta_r(2r-1) \ge d_r = \frac{D_1(r)}{2r\log_2(32r)}$, it suffices to verify $M \le \frac{\log_2(32r)}{D_1(r)}$.
+\begin{itemize}
+  \item At $r = 5$: $M = 10$ and $D_1(5) = \frac{8}{11}$; exact integer arithmetic gives \[2^{80} = 1\,208\,925\,819\,614\,629\,174\,706\,176 \;\le\; 160^{11} = 1\,759\,218\,604\,441\,600\,000\,000\,000,\] so $10 \cdot \frac{8}{11} \le \log_2(160)$, i.e., $M \le \frac{\log_2(32\cdot 5)}{D_1(5)}$.
+  \item For $r \ge 6$: by~\eqref{eq:D1-bound}, $D_1(r) < \frac{1}{10} < \log_2\!\big(\frac{4}{3}\big) = \log_2(32r) - \log_2(24r)$, so
+  \[
+    M \;=\; \left\lceil \frac{\log_2(24r)}{D_1(r)} \right\rceil \;<\; \frac{\log_2(24r)}{D_1(r)} + 1 \;<\; \frac{\log_2(24r) + \log_2(4/3)}{D_1(r)} \;=\; \frac{\log_2(32r)}{D_1(r)}.
+  \]
+\end{itemize}
+This completes the induction: $\delta_r(2r-1) \ge d_r$ for all $r \ge 4$. Dividing by $\binom{2r-1}{r} = \frac{1}{2}\binom{2r}{r} \le \frac{1}{2}\cdot 4^r$ and applying monotonicity of $\sigma_r(k)$ for $k \ge 2r-1$ yields~\eqref{eq:main-saving}. \qed
+
+\section{Sharper Integer-\texorpdfstring{$q$}{q} Certificates and Structural Comparison with \texorpdfstring{$K_{2r}^{(r)}$}{K(2r, r)}}
+\label{sec:certificates}
+
+While Theorem~\ref{thm:main} provides a clean closed-form bound for all $r \ge 4$, optimizing the integer $q$ directly in~\eqref{eq:binom-saving} yields even sharper rational lower bounds in low uniformities. Table~\ref{tab:certs} summarizes exact rational certificates verified by \texttt{verify\_round24.py} (Suites~2--4).
+
+\begin{table}[ht]
+\centering\small
+\caption{Certified lower bounds on $\sigma_r(k)$ ($k \ge 2r-1$) over every field $\F$ compared against Zhou's $\frac{1}{(2r-1)!}$ (\cite{Zhou2026}, Corollary~5.11). All entries are verified in exact integer/rational arithmetic.}
+\label{tab:certs}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$r$ & Certificate $q_r$ & Certified $\sigma_r(2r-1)$ & Closed-form Thm.~\ref{thm:main} & Zhou $\frac{1}{(2r-1)!}$ & Gain (Cert. / Zhou) \\
+\midrule
+$4$  & $5$          & $1/385 \approx 2.597\times 10^{-3}$ & $2.597\times 10^{-3}$ & $1.984\times 10^{-4}$ & $13.09\times$ \\
+$5$  & $870$        & $1/7560 \approx 1.323\times 10^{-4}$ & $7.880\times 10^{-5}$ & $2.756\times 10^{-6}$ & $48.00\times$ \\
+$6$  & $2^{48}$     & $6.614\times 10^{-6}$ & $2.361\times 10^{-6}$ & $2.505\times 10^{-8}$ & $2.64\times 10^2\times$ \\
+$8$  & $2^{1095}$   & $1.490\times 10^{-8}$ & $2.035\times 10^{-9}$ & $7.647\times 10^{-13}$ & $1.95\times 10^4\times$ \\
+$10$ & $2^{29861}$  & $2.900\times 10^{-11}$ & $1.667\times 10^{-12}$ & $8.221\times 10^{-18}$ & $3.53\times 10^6\times$ \\
+$12$ & $2^{959963}$ & $5.586\times 10^{-14}$ & $1.314\times 10^{-15}$ & $3.868\times 10^{-23}$ & $1.44\times 10^9\times$ \\
+$20$ & Thm.~\ref{thm:main} & --- & $3.479\times 10^{-28}$ & $4.903\times 10^{-47}$ & $7.10\times 10^{18}\times$ \\
+$30$ & Thm.~\ref{thm:main} & --- & $3.807\times 10^{-44}$ & $7.211\times 10^{-81}$ & $5.28\times 10^{36}\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Why $K_{2r-1}^{(r)}$ outperforms the $m=1$ complement pairing on $K_{2r}^{(r)}$.}
+It is natural to ask whether working on $K_{2r}^{(r)}$ with the exact complement pairing $\mathcal{L}_{2r} = \{(A, [2r]\setminus A) : A \in \binom{[2r]}{r}\}$—which achieves unit marginal multiplicity $m = 1$ and retained supports equal to symmetric differences $A \triangle S$—yields an even stronger bound. The following proposition shows that while $\mathcal{L}_{2r}$ achieves the same $\exp(-r\ln\ln r - O(r))$ asymptotic rate (with an exact $\binom{2r}{r}$ cancellation via $\prod_{j=5}^r \frac{2j-1}{2j} = \frac{128}{35}\binom{2r}{r}/4^r$), its balanced cut $|S|=r$ hits an exact barrier $\Delta(r, r) = 1$, forcing a large $q$ in the unweighted version even at $r=4$ (where $q=697$ gives $\sigma_4(8) \approx 1.304\times 10^{-3}$, half of Lemma~\ref{lem:base-r4}'s $\sigma_4(7) > 2.597\times 10^{-3}$ at $q=5$).
+
+\begin{proposition}[Exactness of the mid-cut barrier on complement-paired $K_{2r}^{(r)}$]
+\label{prop:midcut}
+In Lemma~\ref{lem:two-block} applied to $K_{2r}^{(r)}$ ($r \ge 2$) with the $m=1$ complement pairing $\mathcal{L}_{2r} = \{(A, [2r]\setminus A) : A \in \binom{[2r]}{r}\}$, let $S \subset [2r]$ have $|S| = r$. Then $H_S$ has exactly $\binom{2r}{r} - 1$ retained hyperedges, every retained hyperedge intersects both $S$ and $[2r]\setminus S$, and consequently
+\[
+  \Gamma_{\F}(H_S) \;=\; \MaxCut(H_S) \;=\; \binom{2r}{r} - 1, \qquad \Delta(S) \;=\; 1 \quad \text{exactly.}
+\]
+\end{proposition}
+
+\begin{proof}
+For each $A \in \binom{[2r]}{r}$, $(A \setminus S) \cup (([2r]\setminus A) \cap S) = A \triangle S$. Since $|A| = |S| = r$, $|A \triangle S| = 2(r - |A \cap S|)$ is even, so $|A \triangle S| < 2$ if and only if $A = S$ ($A \triangle S = \varnothing$). Hence exactly $1$ hyperedge is dropped and $\binom{2r}{r} - 1$ are retained. For every $A \neq S$, we have $|A \cap S| < r$, so $S \setminus A \neq \varnothing$ and $A \setminus S \neq \varnothing$; thus $(A \triangle S) \cap S = S \setminus A \neq \varnothing$ and $(A \triangle S) \cap S^c = A \setminus S \neq \varnothing$. Therefore the bipartition $(S, S^c)$ splits every retained hyperedge of $H_S$, whence $\binom{2r}{r} - 1 = \MaxCut(H_S) \le \Gamma_{\F}(H_S) \le \binom{2r}{r} - 1$.
+\end{proof}
+
+\section{Sharpened recurrence and zero-sum cancellation}
+\label{sec:cancellation}
+
+\begin{theorem}[Stronger uniform recurrence]
+For $j\ge5$ let $\ell_j=\lceil\log_2 j\rceil$, $T_j=64j\ell_j^2$, $L_j=1+\lceil\log_2T_j\rceil$, and $\theta_j=1-1/(4\ell_j^2)$. Set $a_4=1/11$ and $a_r=2\theta_r(r-1)a_{r-1}/(rL_r)$ for $r\ge5$. For every field and all $r\ge4$, $k\ge2r-1$,
+\[
+ \sigma_r(k)\ge\frac{a_r}{\binom{2r-1}{r}}
+ =\frac{4}{11r\binom{2r-1}{r}}\prod_{j=5}^r\frac{2\theta_j}{L_j}.
+\]
+The logarithm of the displayed certificate is $-r\ln\ln r-\ln(2/\ln 2)\,r+o(r)$. Relative to the earlier closed-form certificate, this gains $\exp(r\ln 2+o(r))$.
+\end{theorem}
+\begin{proof}
+Use the same induction with first-layer lower certificate $D=2(r-1)a_{r-1}$. We have $D=8/11$ at $r=5$, and $D\le(8/11)(2/L_5)<1/6$ for $r\ge6$ because $L_j\ge12$ and $\theta_j<1$. For $2\le t\le r-2$, the earlier proof of layerwise dominance still works with $L_j/(2\theta_j)\ge4$ in place of $\log_2(32j)>7$: for $s=r-t\ge4$ the ratio is at least $4^{t-1}\ge2t$; for $s=2,3$ the exact base formulas dominate $2tD$ at $r=5$ by direct comparison and at $r\ge6$ by $D<1/6$. The last layer has saving at least $r$.
+
+Let $M=\lceil(L_r-1)/D\rceil$, $q=2^M$. Then $MD\ge\log_2T_r$ and $M\le L_r/D$ since $D\le1$. The first layer contributes at most $4r/T_r=1/(16\ell_r^2)$. The intermediate layers contribute at most $2z^2/(1-z)<1/(64\ell_r^2)$ with $z=2r/T_r^2=1/(2048r\ell_r^4)$. The final layer is bounded by $(4/T_r)^r\le4/T_r\le1/(80\ell_r^2)$. Hence $E<1/(8\ell_r^2)$, so $\log_2(1+E)\le2E<1/(4\ell_r^2)$. Equation~\eqref{eq:binom-saving} yields $\delta_r(2r-1)>(1-\log_2(1+E))/(rM)>\theta_r D/(rL_r)=a_r$. This proves the recurrence. Finally $L_j=(\ln j/\ln2)(1+o(1))$, $\ln\theta_j=o(1)$ and $\sum_{j\le r}\ln\ln j=r\ln\ln r+o(r)$; combine with $\ln\binom{2r-1}{r}=r\ln4+o(r)$.
+\end{proof}
+
+\begin{lemma}[Zero-sum refinement of the two-block restriction]\label{lem:zerosum}
+In Lemma~\ref{lem:two-block}, for any even $q$, omit every mixed term that has at least one position $j$ with empty retained support $(A_j\setminus S)\cup(B_j\cap S)$. The resulting inequality remains valid over every field.
+\end{lemma}
+\begin{proof}
+In the shared-index input of Zhou's proof, write the global label as $\alpha=(\alpha_1,\ldots,\alpha_L)$. Replace the coefficient of $\alpha$ by $\prod_j w(\alpha_j)$, where $w$ takes the value $1$ at half the labels and $-1$ at the other half. This is an invertible diagonal scaling on one input leg (also in characteristic two), and $\sum_a w(a)=0$. In the pure blocks every coordinate is visible, and the weight in each coordinate is removed by multiplying the inverse diagonal on any leg seeing that coordinate. The fully mixed expansion still has rank at most $q^L$. After expanding, an empty coordinate in a mixed block contributes the scalar zero; a singleton contributes a nonzero local vector, and on larger visible supports the coefficient is removed by an invertible local diagonal change. Thus the nonzero mixed blocks have the same rank bounds as before, and the empty-coordinate blocks vanish. Subtraction in the two-block proof now excludes them. This is a weighted restriction, not a claim that the unweighted mixed tensors of Proposition~\ref{prop:midcut} are zero.
+\end{proof}
+
+\begin{corollary}[Even-vertex base improvement]\label{cor:even-base}
+For every field $\delta_4(8)>7/20$ and hence $\sigma_4(k)>1/200$ for every $k\ge8$.
+\end{corollary}
+\begin{proof}
+For the complement pairing at $k=8$, a balanced mixed cut has the empty position $A=S$ and is erased by Lemma~\ref{lem:zerosum}. At $t=\min(|S|,8-|S|)=1,2,3$, take the positions $A\supseteq S$ on the smaller side. The retained sublist on the complement is $K_{8-t}^{(4-t)}$; for $t=3$ its five singleton labels give saving five. Thus the respective savings are at least $7/2,5,5$, using the known rank exponents of the complete triple and graph tensors. The counts are $16,56,112$. At $q=6$, $\lfloor6^{7/2}\rfloor=529$ and $E\le16/529+168/7776$. The exact power inequality $6^7(1+E)^{20}<2^{20}$ proves the bound by the saving form with $m=1$. Divide by $\binom84=70$ and apply monotonicity.
+\end{proof}
+
+\subsection{A coupled odd--even recurrence and a second-order gain}
+
+The zero-sum refinement works whenever all \(q\) labels admit nonzero weights summing to zero. For odd \(q\ge3\) over any field other than \(\mathbb F_2\), choose three weights \(1,u,-1-u\) with \(u\notin\{0,-1\}\) and fill the remaining slots with \(1,-1\) pairs. Over \(\mathbb F_2\) odd \(q\) cannot work by this scalar weighting, because all nonzero weights equal one.
+
+\begin{theorem}[Coupled recurrence]\label{thm:coupled}
+Set \(b_4=5/14\), \(b_5=1/14\), \(c_5=1/31\). For \(r\ge6\), write \(\ell=\lceil\log_2 r\rceil\), \(T=64r\ell\), \(L=1+\lceil\log_2 T\rceil\), and \(\theta=1-1/(4\ell)\), and set
+\[
+ b_r=\frac{\theta(2-1/r)b_{r-1}}{L},\qquad
+ c_r=\frac{\theta(r-1)b_{r-1}}{rL}.
+\]
+Over every field, \(\delta_r(2r)\ge b_r\) for \(r\ge4\) and \(\delta_r(2r-1)\ge c_r\) for \(r\ge5\). The fractional certificate \(c_r/\binom{2r-1}{r}\) improves the preceding \(a_r/\binom{2r-1}{r}\) by a factor
+\[
+ \exp\!\left((1+o(1))\frac{r\ln\ln r}{\ln r}\right).
+\]
+Over fields other than \(\mathbb F_2\), \(\delta_4(8)>4/11\).
+\end{theorem}
+\begin{proof}
+For \(b_4\), reuse the \(q=6\) bound \(E\le16/529+168/7776\); the exact inequality \(6^5(1+E)^{14}<2^{14}\) strengthens the base. With \(q=5\) and nonzero zero-sum labels the same argument uses \(E\le16/279+168/3125\) and \(5^4(1+E)^{11}<2^{11}\).
+
+On \(2r\) vertices, erase the middle layer and use \(S\subseteq A\) to retain a copy of \(K_{2r-t}^{(r-t)}\); at \(t=r-1\) this saves \(r+1\) singletons. The first-layer saving is at least \((2-1/r)b_{r-1}\) by normalized monotonicity from \(2r-2\) to \(2r-1\). On \(2r-1\) vertices, Lemma~\ref{lem:layer-saving} gives first-layer saving \((r-1)b_{r-1}\) directly. For \(r=5\), the even first-layer exponent is \(9/14\), and the remaining exponents for \(t=2,3,4\) are at least \(8,8,6\): \(K_8^{(3)}\) saves eight, \(K_7\) saves at least \(21/3\) by monotonicity and in fact \(35/4\) by the \(k^2/4\) complete-graph formula. Thus at \(q=2048\), use \(E\le20/134+330/q^8+420/q^6\) and \(q(1+E)^{14}<2^{14}\). For the odd base, the first exponent is \(10/7\), the next two are at least \(10\), and the last is five. At \(q=32\), use \(E\le18/141+240/q^{10}+252/q^5\) and \(q^5(1+E)^{31}<2^{31}\). All these power comparisons are exact; see \texttt{verify\_coupled.js}.
+
+For \(r\ge6\) let \(D\) be the respective first-layer bound. Both satisfy \(D\le5/14\), since \(r b_r\) decreases for \(r\ge5\). For \(2\le t\le r-2\), write \(s=r-t\). If \(s\ge4\), then \(b_s/b_{r-1}\ge5^{t-1}\), including \(b_4/b_5=5\). The odd layer is at least \(s b_s\), giving ratio to \(D\) at least \(4\cdot5^{t-1}/(t+3)\ge2t\). The even layer has the extra binomial ratio \(\binom{2s+t}{s}/\binom{2s}{s}\ge9/5\); dividing by \(D\le2b_{r-1}\) gives ratio at least \(9\cdot5^{t-1}/10\ge2t\). For \(s=2,3\) the known base fractions \(1/3,1/10\) give even-layer bounds \(\binom{r+2}{2}/3,\binom{r+3}{3}/10\) and odd-layer bounds \(r(r+1)/3,r(r+1)(r+2)/20\), all exceeding \(5r/7\ge2tD\) for \(r\ge6\).
+
+Choose \(M=\lceil(L-1)/D\rceil\), \(q=2^M\), so \(M\le L/D\) and \(q^{-D}\le1/T\). The first layer contributes at most \(4r/T=1/(16\ell)\); the intermediate layers at most \(2z^2/(1-z)<1/(64\ell)\), \(z=2r/T^2\); and the last at most \((4/T)^r\le4/T<1/(80\ell)\). Thus \(E<1/(8\ell)\), and \(\log_2(1+E)<1/(4\ell)\). The saving form with marginal multiplicity one or \(r\), respectively, proves \(b_r\) and \(c_r\).
+
+Finally, per step the old logarithmic denominator divided by the new one has natural logarithm \((\ln\ln r+O(1))/\ln r\): their unrounded main terms are respectively \((\ln r+2\ln\ln r+O(1))/\ln2\) and \((\ln r+\ln\ln r+O(1))/\ln2\). Ratios from \(2-1/r\) versus \(2(r-1)/r\) contribute \(O(1/r)\) per step; the \(\theta\) corrections contribute \(O(1/\ln r)\). The final odd step changes only a bounded factor. Summing, using \(\sum_{j\le r} \ln\ln j/\ln j\sim r\ln\ln r/\ln r\), gives the stated gain without changing the leading and linear terms.
+\end{proof}
+
+\subsection{Calibrating the logarithmic denominator}
+
+The coupled recurrence also admits a smaller logarithmic denominator. Put
+\[
+ A_r=\ln(4r),\qquad J_r=A_r+\ln A_r+1-\ln(\ln2)+10\frac{\ln A_r}{A_r}.
+\]
+Let \(R\) be the least integer with \(A_R\ge10\). Keep the preceding \(b_r,c_r\) below \(R\); from \(R\) onward define
+\[
+ \widehat b_r=\frac{\ln2\,(2-1/r)\widehat b_{r-1}}{J_r},
+ \qquad
+ \widehat c_r=\frac{\ln2\,(r-1)\widehat b_{r-1}}{rJ_r}.
+\]
+Then \(\delta_r(2r)\ge\widehat b_r\) and \(\delta_r(2r-1)\ge\widehat c_r\) over every field. In particular the new odd-vertex certificate improves the one of Theorem~\ref{thm:coupled} by a factor at least
+\[
+ \exp\!\left((\ln32-1-o(1))\,\frac{r}{\ln r}\right).
+\]
+This is an improvement in a proved bound, not an exact rank law.
+
+\begin{proof}
+Use the same first-layer certificate \(D\), with \(\widehat b\) in place of \(b\). The successive downward ratios of \(\widehat b\) are still at least five, including across \(R\), because \(J_r\ge A_r\ge10\). The estimates of Theorem~\ref{thm:coupled} therefore give at least \(2tD\) on intermediate layers, and \(r\ge rD\) on the last layer. In addition \(D\le 2(5/14)5^{-(r-5)}\le1/A_r\) for \(r\ge R\), by the same downward-ratio bound. For the last inequality one may use \(A_r\le r\) and \(2(5/14)5^{-(r-5)}\le 1/r\) for \(r\ge7\).
+
+Write \(A=A_r\), \(x_0=A+\ln A-\ln(\ln2)\) and take \(M=\lceil x_0/(D\ln2)\rceil\), \(q=2^M\). Then \(x=M D\ln2\) satisfies \(x_0\le x\le x_0+1/A\). The at most \(4r\) first-layer terms sum to at most \(4r e^{-x_0}=\ln2/A\). The intermediate terms sum to at most \(2z^2/(1-z)\le e^{-2A}\), where \(z=2r e^{-2x}\le e^{-A}/2\); the last layer sums to at most \((4e^{-x})^r\le e^{-2A}\). Hence
+\[
+ E\le \ln2/A+1/A^2,\qquad
+ 1-\log_2(1+E)\ge 1-1/A-2/A^2 .
+\]
+For \(A\ge10\), \(J_r\le 2A\) and \(J_r/A\le 1+(2\ln A+1-\ln(\ln2))/A\). These imply
+\[
+ J_r(1-1/A-2/A^2)-(x_0+1/A)
+ \ \ge\ \frac{8\ln A-6+\ln(\ln2)}{A}>0.
+\]
+Substituting into the saving form of Zhou's two-block bound proves the asserted recurrences, with multiplicity one in the even case and \(r\) in the odd case. The preceding effective denominator in natural units satisfies
+\[
+ \frac{L_r\ln2}{\theta_r}\ \ge\
+ \ln r+\ln\ln r+\ln(128/\ln2).
+\]
+In contrast, \(J_r=\ln r+\ln\ln r+\ln(4/\ln2)+1+o(1)\). The logarithmic improvement per step is therefore at least \((\ln32-1-o(1))/\ln r\), since the numerators agree in natural units. Sum over the even recurrence and the final odd step.
+\end{proof}
+
+\paragraph{Where an improvement must couple residual labels.}
+For a complement-pairing cut \(S\) with \(1\le |S|<r\), every retained support meeting \(S\) also meets its complement: its outside part has size at least \(r-|S|\). Therefore the factor of just those labels has full enumeration rank by the flattening across \(S\) and its complement. This precludes gaining from that factor in isolation, not from a joint rank argument. In the first layer \(S=\{v\}\), the retained supports are all \((r-1)\)-sets outside \(v\), and all sets consisting of \(v\) and an \(r\)-set outside it. When \(r\ge4\), a cut putting \(c\) outside vertices with \(v\) leaves exactly
+\[
+ \binom{c}{r}+\binom{c}{r-1}+\binom{2r-1-c}{r-1}
+\]
+labels unsplit. The last two terms are minimized at the two middle values by discrete convexity of binomial coefficients, and their minimum is \(r+1\). At \(c=r-1\) the first term vanishes. Thus the exact maximum flattening exponent over vertex cuts is \(\binom{2r}{r}-(r+1)\). This is a lower bound on the mixed-block rank exponent, not an equality to that exponent.
+
+\subsection{A growing number of pure blocks}
+\label{sec:multi-block}
+
+Write \(\log^{(j)}\) for the \(j\)-fold natural logarithm. Over every
+field the complete uniform tensor has, uniformly for \(k\ge 2r-1\), a
+fractional rank-saving certificate \(\sigma_r(k)\) with
+\[
+ \ln \sigma_r(k)\ \ge\
+ -r\log^{(2)}r + r\log^{(4)}r -r\ln4 +o(r).
+\]
+In comparison, the logarithm of the preceding two-block certificate is
+\(-r\log^{(2)}r+O(r)\). Thus this is more than a fixed exponential factor
+improvement in the certified saving. It does not determine exact rank.
+
+\paragraph{Weighted restriction with many blocks.}
+Let \(n\in\{2r-1,2r\}\), \(B=\binom nr\), and let \(K\ge3\). Use all
+ordered \(K\)-tuples of \(r\)-subsets as the label list, of length
+\(L=B^K\), with marginal multiplicity \(m=B^{K-1}\). In the shared-index
+construction of Zhou's Lemma~5.9, each leg is now mapped to the sum of
+its \(K\) coordinate-block projections; the projection for block \(j\)
+retains exactly those tuple coordinates whose \(j\)-th set contains the
+leg. Use the product of nonzero zero-sum label weights as in
+Lemma~\ref{lem:zerosum}, possible over every field for even \(q\).
+The sum over all colorings is a restriction of the shared diagonal of
+size \(q^L\). Each pure term is locally equivalent to \(m\) copies of
+the original tensor: all coordinates are visible and the weights can
+be removed locally. The pure terms lie in disjoint coordinate blocks
+on every leg, so asymptotic rank additivity gives \(K q^{m\Gamma}\) for
+their sum. If a mixed term has every color class of size at most
+\(n-r\), one tuple places every set in the complement of its class;
+that coordinate is hidden and the entire mixed term vanishes. If
+\(\Delta_c\) is a lower certificate for the exponent saving of any
+other mixed term \(c\), subtracting mixed terms gives
+\[
+ \delta_r(n)\ \ge\
+ \frac{\ln K-\ln(1+E)}{m\ln q},\qquad
+ E=\sum_{\text{non-erased mixed }c}q^{-\Delta_c}.
+ \tag{*}
+\]
+This uses asymptotic rank subadditivity only for the subtraction, not
+an assertion about finite tensor ranks.
+
+\paragraph{Exact marginal and tail layer counts.}
+A non-erased mixed coloring has one large class, of size \(n-t\ge r\);
+it is unique because \(n\le2r\) and in the even case the non-erased
+condition strengthens its size to \(>r\). Here \(1\le t\le r-1\).
+Let the other class sizes be \(t_j\), let \(S\) be their union, and
+put \(s=r-t\). For every \(s\)-subset \(U\) of the large class,
+take its set in the large coordinate to be \(U\cup S\), and require
+every other coordinate set to avoid its own class. Exactly
+\[
+ m P,\qquad P=\prod_j \frac{\binom{n-t_j}{r}}{\binom nr}
+\]
+tuples retain precisely \(U\) this way. For \(s\ge2\) this gives
+\(\Delta_c\ge mP\,\delta_s(n-t)\); the residual labels cost at most
+their count by enumeration. If \(s=1\), each named singleton itself
+saves one. For \(t=1\), \(P=(n-r)/n\). For arbitrary \(t\), \(P\ge
+4^{-t}\): the consecutive ratios in
+\(\binom{n-a}{r}/\binom nr\) are decreasing, so its geometric mean
+per unit of \(a\) for \(0<a\le n-r\) is bounded below by its value
+at \(a=n-r\). The estimate \(\binom nr\le4^{n-r}\) follows from
+\(\binom{2r}{r}\le4^r\) and, for the odd case,
+\(\binom{2r-1}{r}\le4^{r-1}\) (successive ratios are less than four,
+starting at \(r=1\)). The number of colorings in layer \(t\) is at
+most \(K\binom nt(K-1)^t\).
+
+\paragraph{Induction, including the integer label constraint.}
+For sufficiently large \(r\) put
+\[
+ K=K_r=\max\!\left(3,\left\lfloor \frac{\ln\ln r}{100}\right\rfloor\right),
+ \quad x_r=\ln r+5\ln\ln r,\quad J_r=x_r+3,
+\]
+and replace the preceding even and odd certificates by
+\[
+ b^*_r=\frac{(1-1/(2r))\ln K_r}{J_r}\,b^*_{r-1},\qquad
+ c^*_r=\frac{(r-1)\ln K_r}{(2r-1)J_r}\,b^*_{r-1}.
+\]
+Below a fixed sufficiently large starting index retain the preceding
+coupled, calibrated certificates. In the even case the first-layer
+certificate is \(D=m(1-1/(2r))b^*_{r-1}\): applying normalized
+monotonicity from \(2r-2\) to \(2r-1\) multiplies \(b^*_{r-1}\)
+by \(2-1/r\). In the odd case it is
+\(D=m(r-1)b^*_{r-1}/(2r-1)\), directly at \(2r-2\).
+
+Here are the uniform estimates needed to justify the induction. In
+both the old and proposed even recurrences, the consecutive downward
+ratio \(b^*_j/b^*_{j-1}\) is at most \((\ln j)^{-1/2}\) for all
+sufficiently large \(j\), independently of the starting index.
+Consequently \(m b^*_{r-1}\to0\) uniformly in that splice:
+the last half of the factors give
+\(\ln b^*_{r-1}\le-(1/4+o(1))r\ln\ln r\), whereas
+\(\ln m\le (K_r-1)r\ln4\).
+In particular \(D\le1\). For \(t\ge2\), normalized monotonicity
+and \(n-t\ge2s\) give
+\(\Delta_c/D\ge b^*_s/(2\cdot4^t b^*_{r-1})\).
+For \(s=1,2,3\) one may use the lower bound \(b^*_4\) in the
+numerator instead, using the singleton count or the fixed small
+uniformities. For \(2\le t\le r/2\), the ratio of the even
+certificates in this estimate is at least \(256^{t-1}\) once \(r\)
+is large. For \(t>r/2\) it is at least \(256^{\lfloor r/2\rfloor-2}\)
+by keeping just the last half of the ratios and using monotonicity of
+the certificates from \(4\) onward. Both estimates give
+\(\Delta_c\ge2tD\) for all sufficiently large \(r\), and also
+justify choosing one fixed splice for both parities.
+
+Take \(q=2^{\lceil x_r/(D\ln2)\rceil}\), so \(D\ln q\in[x_r,x_r+1]\).
+The first layer contributes at most \(2rK_r(K_r-1)e^{-x_r}\).
+The remaining layers contribute at most \(K_r z^2/(1-z)\), with
+\(z=2rK_r e^{-2x_r}\). Hence
+\(\ln(1+E)/\ln K_r=o(1/\ln r)\), and for all sufficiently large
+\(r\) the effective denominator
+\(D\ln q/(1-\ln(1+E)/\ln K_r)\) is at most \(J_r\).
+Substitution in (*) proves the two certificates.
+
+Finally, the logarithm of the even recurrence factor is
+\[
+ -\log^{(2)}r+\log^{(4)}r+o(1),
+\]
+because \(\ln\ln K_r=\log^{(4)}r+o(1)\). Sums of these slowly varying
+terms differ from \(r\) times their final values by \(o(r)\), for
+example by splitting off indices \(j<r/(\ln r)^2\). The final odd
+step changes the logarithm only by a bounded constant. Divide by
+\(\binom{2r-1}{r}\), whose natural logarithm is \(r\ln4+o(r)\),
+and use normalized monotonicity to obtain the claimed uniform bound.
+This argument extends the two-block shared-label subtraction of
+Zhou; it uses the growing number of pure terms and the full
+independent tuple list together, not a better constant for an
+individual two-block mixed term.
+
+\subsection{Sparse balanced lists give a purely exponential saving}
+\label{sec:sparse-multiblock}
+
+For each fixed real \(Q>16\) there is an absolute \(C_Q>0\), independent
+of the field, such that
+\[
+ \sigma_r(k)\ \ge\ C_Q (4Q)^{-r} \qquad (k\ge2r-1).
+\]
+In particular the lower limit of \(r^{-1}\ln\sigma_r(k)\) is at least
+\(-\ln64\), uniformly for \(k\ge2r-1\) and over all fields. The constant
+in the first bound is allowed to depend on \(Q\); we do not claim a
+uniform prefactor at \(Q=16\).
+
+\paragraph{Sampling with exact coordinate marginals.}
+Use \(K=2^r\), and form \(m=100r^2 16^r\) independent batches.
+In a batch, each of the \(K\) coordinates independently permutes all
+\(B=\binom nr\) subsets. Match the permutations position by position,
+giving \(B\) tuples, and concatenate batches. Thus every \(r\)-set
+occurs exactly \(m\) times in every coordinate, with no conditioning.
+We show that there exists such a list with the following simultaneous
+properties.
+
+For a coloring in which every class has size at most \(n-r\), the
+probability that the first position of a given batch misses all its
+own classes is at least \(4^{-n}\). This follows by independence
+across columns and the exclusion bound in
+Section~\ref{sec:multi-block}. The probability that some such coloring
+has no hidden coordinate is at most \(K^n e^{-m4^{-n}}\).
+
+For each other mixed coloring, keep the notation \(t,s,U,P\) from
+Section~\ref{sec:multi-block}. In each batch there is exactly one
+position where the large-class column equals \(U\cup S\).
+At that position the other column permutations are independent of
+this choice and of each other. Thus the number of batches contributing
+a label supported precisely on \(U\) by this test is
+\({\rm Binomial}(m,P)\). The multiplicative Chernoff bound gives
+failure probability at most \(e^{-mP/8}\) for obtaining at least
+\(mP/2\) such labels. Since \(P\ge4^{-(r-1)}\) and there are at most
+\(K^n 4^r\) choices of a coloring and a retained set, the two failure
+bounds have sum less than one:
+\(n\le2r\), \(m4^{-n}\ge100r^2\), and
+\(m4^{-(r-1)}/8=50r^2 4^r\). Fix a successful list.
+This is a proof of existence by independent finite permutations,
+not a claim to have searched over the complete list.
+
+\paragraph{Layer savings and induction.}
+Use this sparse list in the weighted restriction and in (*).
+Every balanced mixed term again vanishes. Every other term has
+saving at least \(mP\,\delta_s(n-t)/2\), with the same singleton
+interpretation. Splice the previous even certificate at a sufficiently
+large fixed index to an even certificate \(B_r=B_{r-1}/Q\).
+We will prove \(\delta_r(n)\ge B_r\) for both \(n=2r,2r-1\) after the
+splice. The first-layer bound is
+\[
+ D=\frac m2\,\frac{n-r}{n}\,B_{r-1}
+ \begin{cases}
+   2-1/r,& n=2r,\\
+   1,& n=2r-1.
+ \end{cases}
+\]
+In particular \(B_{r-1}/5\le D/m\le B_{r-1}/2\) for \(r\ge3\).
+
+We give the estimates uniformly across the splice. Below it the
+growing-block certificate has consecutive ratios
+\(B_{j-1}/B_j\to\infty\), and after it the ratio is \(Q\).
+In particular from some fixed index all ratios are at least \(Q\),
+independently of the final splice. For any fixed \(f<1\) with
+\(Q^f>16\), the last \(fr+O(1)\) factors therefore give
+\(mB_{r-1}\to0\) uniformly. Hence \(D\le1\) for sufficiently large
+\(r\). For \(t\ge2\) the layer saving divided by \(D\) is at least
+\(P B_{s}/B_{r-1}\), where \(B_4\) can replace \(B_s\) for
+\(s=1,2,3\). For fixed \(t=2,3\), the independent-set expression gives
+\(P\to2^{-t}\) uniformly over the finitely many nonzero class-size
+profiles, so this ratio eventually exceeds \(2t\) since \(Q>16\).
+For \(4\le t\le r/2\) it is at least \(4^{-t}Q^{t-1}\ge2t\).
+For \(t>r/2\) it is at least
+\(4^{-r}Q^{\lfloor r/2\rfloor-2}\), which exceeds \(2r\) eventually.
+Thus all these estimates hold once a single sufficiently large splice
+index is chosen.
+
+Put \(x=3\ln K+2\ln(2r)\) and
+\(q=2^{\lceil x/(D\ln2)\rceil}\), so \(x\le D\ln q\le x+1\).
+The first layer contributes at most \(2r K(K-1)e^{-x}\);
+the remaining layers contribute at most \(Kz^2/(1-z)\), with
+\(z=2rK e^{-2x}\). In particular \(E=o(1)\) and
+\((\ln K-\ln(1+E))/(x+1)\to1/3\), so this quotient is at least \(5/16\)
+for all sufficiently large \(r\). Equation (*) gives
+\(\delta_r(n)\ge (5/16)D/m\ge B_{r-1}/16\ge B_r\), establishing
+the induction. Divide the odd bound by \(\binom{2r-1}{r}\le4^r\)
+and apply normalized monotonicity for larger \(k\).
+Every step uses an even label dimension; the proof is independent
+of the characteristic. It certifies an asymptotic saving, not exact
+rank or a finite-copy decomposition with the same exponent.
+
+
+\subsection{Whole-batch coverage reaches the rate \(1/16\)}
+\label{sec:whole-batch}
+
+There is an absolute \(c>0\) such that, for every field and all
+\(r\ge4,\ k\ge2r-1\),
+\[
+  \sigma_r(k)\ \ge\ \frac{c}{16^r\ln r}.
+\]
+Thus \(\liminf_{r\to\infty}\sigma_r(k)^{1/r}\ge1/16\), uniformly in the
+field and in \(k\ge2r-1\). This improves the earlier rate \(1/64\);
+the exact exponent and a fixed prefactor at \(1/16\) are not asserted.
+
+\paragraph{Cover a coloring with an entire batch.}
+Use the same exact-marginal permutation batches, now with \(K=r^4\) and
+\(m=1000r\lceil\log_2 r\rceil B\), where \(B=\binom nr\) and
+\(n\in\{2r-1,2r\}\). Write \(h=n-r\) and
+\(\alpha(a)=\binom{n-a}{r}/B\). Its consecutive ratios are decreasing,
+so \(\alpha(a)\ge B^{-a/h}\) for \(0\le a\le h\).
+For a fixed balanced coloring with sizes \(a_j\), let \(X\) count
+successful positions in a batch, meaning that each column set avoids
+its own class. Then
+\[
+  \mu=\mathbb E X=B\prod_j\alpha(a_j)\ge B^{1-n/h}\ge 1/(4B).
+\]
+For the last inequality, \(n/h=2\) in the even case and
+\(n/h=2+1/(r-1)\) in the odd case, where \(B\le4^{r-1}\).
+At any two different positions in one column, the probability of two
+successes is \(M(M-1)/(B(B-1))\le(M/B)^2\), where \(M\) is the number
+of avoiding sets. Columns are independent. Hence
+\(\mathbb E X^2\le\mu+\mu^2\), and Cauchy--Schwarz gives
+\(\mathbb P[X>0]\ge\mu/(1+\mu)\ge1/(5B)\).
+This accounts for all positions without assuming their independence.
+
+For any unbalanced coloring and retained set \(U\), the count selected
+by the test in Section~\ref{sec:multi-block} is still binomial with
+parameters \(m,P\), and \(P\ge B^{-t/h}\ge1/B\).
+The probability that it falls below \(3mP/4\) is at most
+\(\exp(-mP/32)\). A union bound over at most \(K^n\) balanced colorings
+and \(K^n4^r\) unbalanced tests gives total failure probability
+\[
+ K^n\exp(-m/(5B)) + K^n4^r\exp(-m/(32B))<1.
+\]
+Indeed \(n\ln K\le8r\ln r\), and \(m/(32B)\ge(1000/32)r\ln r\);
+also \(r\ln4\le r\ln r\) for \(r\ge4\).
+Fix a successful list. The argument requires existence, not an exhaustive
+search for such a list.
+
+\paragraph{Induction at the exponential endpoint.}
+Put \(A_j=C4^{-j}/(\sqrt j\ln j)\) for \(j\ge2\), with an absolute
+constant \(C>0\) chosen small below. Induct on the even-core statement
+\(\delta_j(2j)\ge A_j\). At the same time the construction will give
+\(\delta_r(2r-1)\ge A_{r-1}/8\) for all sufficiently large \(r\).
+With the same notation and residual-label accounting as
+Section~\ref{sec:multi-block}, use first-layer certificate
+\[
+  D=\frac{3m}{4}\frac{n-r}{n} A_{r-1}
+      \begin{cases}2-1/r,&n=2r,\\1,&n=2r-1.\end{cases}
+\]
+The \(2-1/r\) factor is normalized monotonicity from the even
+\((r-1)\)-core. Since
+\(\binom{2r}{r}\le4^r/\sqrt{r+1}\), we have \(m A_{r-1}=O(C)\)
+uniformly. The central binomial estimate follows by induction, using
+\((2r+1)^2(r+2)\le4(r+1)^3\).
+In particular \(D\le1\) by making \(C\) small independently of \(r\).
+
+For \(2\le t\le r-1\) and \(s=r-t\ge2\), normalized monotonicity gives
+\[
+  \Delta_{c}\ \ge\
+  \frac{3m}{4}\,P\,A_s\,G,\qquad
+  G=\frac{\binom{n-t}{s}}{\binom{2s}{s}},
+\]
+since \(n-t\ge2s\). For each fixed \(t\), \(P\to2^{-t}\) uniformly
+over its finitely many profiles, and \(G\to2^t\) in the even case or
+\(2^{t-1}\) in the odd case. Therefore \(\Delta_{c}/D\) has a lower
+certificate tending to \(4^{t-1}>t+1\).
+For the remaining layers use \(P\ge4^{-t}\),
+\(A_s/A_{r-1}\ge4^{t-1}\), and
+\[
+ G\ \ge\
+ \left(1+\frac{t-1}{2s}\right)^s
+ \ \ge\ \frac{(t-1)^2}{16}\qquad(s\ge2).
+\]
+The first inequality follows by expanding the ratio of binomial
+coefficients for \(n-t\ge2s+t-1\), and the second by keeping the
+quadratic coefficient. Since \(D\le3mA_{r-1}/4\), this gives
+\(\Delta_{c}/D\ge(t-1)^2/64\ge t+1\) for \(t\ge128\).
+For \(s=1\) count all \(n-t\) distinct retained singleton supports.
+They cost no asymptotic rank on their own; hence
+\(\Delta_{c}/D\ge (n-t)4^{-(r-1)}/A_{r-1}\), which grows faster than
+\(r\), uniformly when \(C\le1\). This establishes the common bound
+\(\Delta_{c}\ge(t+1)D\) for \(t\ge2\) after a fixed starting
+index independent of the final small choice of \(C\).
+The finitely many smaller even-core inequalities hold by choosing \(C\)
+no larger than the preceding positive certificates (for \(j=2,3\), use
+the exact known even-core values).
+
+Finally take \(x=2\ln K+3\ln(2r)\) and
+\(q=2^{\lceil x/(D\ln2)\rceil}\). Then \(D\ln q\in[x,x+1]\).
+In (*) the first layer contributes at most \(2rK^2e^{-x}\), and layers
+\(t\ge2\) contribute at most \(K e^{-x}w^2/(1-w)\), with
+\(w=2rK e^{-x}\). Thus \(E=o(1)\) and
+\[
+   \frac{\ln K-\ln(1+E)}{x+1}\longrightarrow\frac4{11}.
+\]
+Since \(D/(mA_{r-1})\to3/4\) in the even case and \(3/8\) in the odd
+case, the lower coefficients in (*) approach \(3/11>1/4\) and
+\(3/22>1/8\), respectively. This closes the even induction and proves
+the stated odd conclusion. Dividing the latter by
+\(\binom{2r-1}{r}\le4^r/\sqrt{r+1}\) and using normalized
+monotonicity gives \(c/(16^r\ln r)\). Shrink \(c\) finitely to cover
+the remaining odd cores. The dimension \(q\) is even throughout, so
+the same proof works over every characteristic.
+
+
+\subsection{Complement-correlated batches reach the rate \(1/10\)}
+\label{sec:correlated-batches}
+
+There is an absolute \(c>0\) such that over every field,
+\[
+    \sigma_r(k)\ \ge\ c\sqrt r\,10^{-r}
+      \qquad(r\ge4,\ k\ge2r-1).
+\]
+The new ingredient is to correlate two columns only for those colorings
+that need it, without changing any column's exact marginal.
+
+\paragraph{Exclusion bounds and the two kinds of batches.}
+Let \(n\in\{2r-1,2r\}\), \(h=n-r\), \(B=\binom nr\),
+\(K=r^{16}\), \(k_0=99/40\), and
+\(\alpha(u)=\binom{n-u}{r}/B\).
+As above, \(\alpha(u)\ge4^{-u}\) for \(0\le u\le h\).
+For all sufficiently large \(r\), uniformly in both parities, we also have
+\[
+     \alpha(u)\ge k_0^{-u}\qquad(0\le u\le\lfloor4r/7\rfloor).
+\]
+The consecutive ratios of \(\alpha\) decrease, so it suffices to use
+the last value in this range and take its root. Stirling's formula
+gives the limit of \(\alpha(\lfloor4r/7\rfloor)^{-1/\lfloor4r/7\rfloor}\)
+as \((4^7 3^3 7^7/10^{10})^{1/4}<99/40\).
+Call a color class large for this subsection if its size exceeds \(4r/7\);
+this term is separate from the unique overfull class in an unbalanced
+coloring (of size \(>h\)).
+
+Use \(m_0=\lceil(249/100)^r\rceil\) independent permutation batches.
+For each ordered pair of distinct columns, also use
+\(m_1=\lceil(49/20)^r\rceil\) complementary batches per matching
+described below. In even order the second chosen column is the
+complement of the first at every position, with the first column a
+uniform random permutation. In odd order the bipartite graph of two
+copies of the \(r\)-subsets, joined exactly when intersection has size
+one, is \(r\)-regular: a neighbor is the complement plus one chosen
+point. It is therefore decomposable into \(r\) perfect matchings by
+Hall's theorem and successive removal. Use each matching as the
+bijection between the two ordered columns in its own \(m_1\) batches.
+All other columns are independent uniform permutations, and all batches
+are independent. Every batch, including each correlated one, has
+exact marginal one in every column. The total marginal multiplicity
+\(m\) satisfies \(m/m_0\to1\), since the extra \(K(K-1)r m_1\) is \(o(m_0)\).
+
+\paragraph{Balanced colorings vanish.}
+Consider first a balanced coloring with at most one large class, of
+size \(a\le r\) if present. The mean number of hidden positions
+in an independent batch is at least
+\(B4^{-a}k_0^{-(n-a)}\ge k_0^{-r}/[2(2r+1)]\).
+Use \(a=0\) if none is large; the estimate follows from
+\(B\ge4^r/[2(2r+1)]\), \(n\le2r\), and \(k_0<4\).
+The whole-batch second moment of Section~\ref{sec:whole-batch} then
+bounds the chance of a hidden position from below by
+\(k_0^{-r}/[4(2r+1)]\).
+
+If two classes of sizes \(a,b>4r/7\) are present, choose their ordered
+columns. Write \(s=n-a-b\), \(p=r-b\), and \(q_0=h-a\), so
+\(p+q_0=s\) and both \(p,q_0\le 3r/7\). There are
+\(\binom{s}{p}\) choices of the first set avoiding its \(a\)-class and
+containing the \(b\)-class. In even order its complement avoids the
+\(b\)-class. In odd order at least one of the \(r\) matchings sends each
+such set to a set avoiding the \(b\)-class, since the extra shared point
+can be chosen outside that class. Thus some one matching has at least
+\(\binom{s}{p}/r\) eligible first-column sets (the same lower bound
+also works for even order).
+Conditional on the first two permutations in such a batch, the set
+of eligible positions has that cardinality or larger, and the remaining
+columns are still independent permutations. The second-moment argument
+applies on these positions, with the mean bounded below by
+\[
+  r^{-1}\binom{s}{p}4^{-s}
+  \ \ge\ r^{-1}2^{-2\max(p,q_0)-\min(p,q_0)}
+  \ \ge\ r^{-1}8^{-3r/7}.
+\]
+Here \(\binom{p+q_0}{p}\ge2^{\min(p,q_0)}\), by the binomial product
+formula. The argument only needs a chosen pair if three classes happen
+to meet the size threshold. The probability of a hidden position is
+at least \(8^{-3r/7}/(2r)\), by the same second moment. Since
+\(49/20>8^{3/7}\), and \(249/100>k_0\), both failure probabilities, after
+their respective batches, are smaller than \(K^{-n}\) by a factor
+tending to zero.
+
+\paragraph{Unbalanced colorings retain the necessary residual cores.}
+Use \(t,S,u=r-t\) and each named retained \(u\)-set \(U\) as in
+Section~\ref{sec:multi-block}. If no small class (outside the overfull
+class) exceeds \(4r/7\), independent batches retain \(U\) with
+probability \(P=\prod_j\alpha(t_j)\ge k_0^{-t}\ge k_0^{-r}\).
+Otherwise choose the overfull column and the largest small column
+(of size \(a>4r/7\)) as the correlated pair. At the position with
+first set \(U\cup S\), its complement avoids the largest small class;
+in odd order a matching with this property exists since the shared
+point can be chosen in \(U\). Fix such a matching for this test.
+The other small classes have total size \(t-a<3r/7\), so the chosen
+group of \(m_1\) batches retains \(U\) with probability
+\(P'\ge k_0^{-(t-a)}\ge k_0^{-3r/7}\).
+With the appropriate group, a Chernoff estimate makes the failure
+probability for retaining at least nine tenths of the expected number
+at most \(\exp(-m_0 P/200)\) or \(\exp(-m_1 P'/200)\), respectively.
+These exponents grow exponentially in \(r\). A union bound over at
+most \(K^n\) balanced tests and \(K^n4^r\) unbalanced tests has
+failure probability tending to zero. Fix one successful list.
+
+\paragraph{Induction with the correlated list.}
+Put \(Q=5/2\), \(A_j=C_0Q^{-j}\) for \(j\ge2\).
+Induct on \(\delta_j(2j)\ge A_j\); \(C_0>0\) will be made small to
+include the finitely many earlier cores. The first layer is always
+counted in independent batches. Its certified saving \(D\) is
+\[
+   D=\frac{9m_0}{10}\frac{n-r}{n} A_{r-1}
+              \begin{cases}2-1/r,&n=2r,\\1,&n=2r-1.\end{cases}
+\]
+In particular \(D\le1\) eventually uniformly for \(C_0\le1\), since
+\(249/100<Q\). For \(t\ge2,\ u\ge2\), each independently retained core
+has saving bounded as above by \(A_u\binom{n-t}{u}/\binom{2u}{u}\).
+For fixed \(t\), the product probability tends to \(2^{-t}\) and the
+binomial ratio tends to \(2^t\) or \(2^{t-1}\) according to parity.
+Consequently \(\Delta_c/D\) has a lower certificate tending to
+\(Q^{t-1}>t+1/4\). For growing \(t\) in the independent case, drop
+the binomial ratio to one to get
+\(\Delta_c/D\ge k_0^{-t} Q^{t-1}\), which eventually exceeds
+\(t+1/4\) since \(Q>k_0\).
+For the correlated case, \(t>4r/7\), and the uniform lower certificate
+is at least
+\[
+ \frac{m_1}{m_0}\, k_0^{-3r/7} Q^{t-1}
+ \ \ge\ \frac{1}{2Q}
+ \left[\frac{49/20}{249/100}\,k_0^{-3/7}Q^{4/7}\right]^r .
+\]
+The quantity in brackets exceeds one. This also exceeds \(t+1/4\)
+eventually. If \(u=1\), even one named retained singleton replaces
+\(A_u\) by one and the same tail estimates hold for \(C_0\le1\).
+Thus all layers \(t\ge2\) admit \(\Delta_c\ge(t+1/4)D\) after a common
+starting index, independent of the final choice of \(C_0\).
+
+Take \(x=2\ln K+3\ln(2r)\) and
+\(q=2^{\lceil x/(D\ln2)\rceil}\), so \(D\ln q\in[x,x+1]\).
+The first layer contributes at most \(2rK^2 e^{-x}=o(1)\) to (*);
+the other layers sum to at most \(K e^{-x/4}w^2/(1-w)=o(1)\),
+where \(w=2rK e^{-x}\). Since \(m/m_0\to1\) and
+\(\ln K/(x+1)\to16/35\), the lower coefficients of \(A_{r-1}\)
+in (*) tend to \( (9/10)(16/35)>1/Q\) in even order and
+\((9/20)(16/35)>1/8\) in odd order. This closes the even induction and
+gives \(\delta_r(2r-1)\ge A_{r-1}/8\) for sufficiently large \(r\).
+Choose the constant \(C_0\) using the previous positive finite-core
+bounds below the starting index. Divide by
+\(\binom{2r-1}{r}\le4^r/\sqrt{r+1}\), then use normalized monotonicity
+and shrink \(c\) for the remaining finite odd cores.
+The argument uses even label dimensions and hence works over every field.
+
+
+\subsection{The lower exponential rate is at least \(1/8\)}
+\label{sec:rate-one-eighth}
+
+For every fixed \(Q>2\) there is \(c_Q>0\), independent of the field,
+such that
+\[
+  \sigma_r(k)\ \ge\ c_Q\sqrt r\,(4Q)^{-r}
+  \qquad(r\ge4,\ k\ge2r-1).
+\]
+In particular the uniform lower exponential rate is at least \(1/8\).
+We do not assert a fixed prefactor at \(Q=2\).
+The improvement comes from using the \emph{largest remaining class}
+to calibrate the price of a complementary batch.
+
+\paragraph{A uniform price for correlated batches.}
+For every \(0\le b\le h=n-r\), set
+\[
+   \kappa_b=\min\left(4,\,1+\frac r{r-b}\right),
+\]
+with \(\kappa_r=4\) when \(h=r\). For all \(u\le b\), the product
+formula for \(\alpha(u)=\binom{n-u}{r}/\binom nr\) gives
+\(\alpha(u)\ge\kappa_b^{-u}\). Indeed the last inverse consecutive
+ratio up to \(b\) is \((n-b+1)/(h-b+1)\le 1+r/(r-b)\) when
+\(b<r\); use the earlier universal \(4^{-u}\) in all cases.
+Moreover \(\kappa_b^{r-b}\le2^r\): for \(r-b>0\), apply
+\((1+x)^v\le 1+vx\) with \(v=(r-b)/r\) and \(x=1/v\).
+The zero exponent case is immediate.
+
+Fix \(2<k_0<L<Q\), and choose a constant \(\varepsilon>0\) with
+\(0<\varepsilon<1/2\) and \((2-\varepsilon)/(1-\varepsilon)<k_0\).
+For all sufficiently large \(r\) and \(u\le\varepsilon r\),
+\(\alpha(u)\ge k_0^{-u}\), directly from the inverse consecutive
+ratios in either parity. Choose \(K=r^d\), with the positive integer
+\(d\) specified below, \(m_0=\lceil L^r\rceil\) independent
+batches, and \(m_1=\lceil L^r/r^{2d+3}\rceil\) correlated batches
+for each pair and each perfect matching as in
+Section~\ref{sec:correlated-batches}. Thus \(m/m_0\to1\) and
+\(m_1/m_0\ge 1/(2r^{2d+3})\) eventually.
+
+For a balanced coloring with at most one class exceeding
+\(\varepsilon r\), use the independent whole-batch bound from
+Section~\ref{sec:correlated-batches}, with the present \(k_0\):
+its mean is at least \(k_0^{-r}/[2(2r+1)]\).
+Otherwise correlate the largest two classes, of sizes \(a\ge b\).
+Every remaining size is at most \(b\). Let \(p=r-b\),
+\(q_0=h-a\), so \(p\ge q_0\) and \(p+q_0=n-a-b\).
+The chosen matching has at least \(\binom{p+q_0}{p}/r\)
+eligible positions, as before. Now
+\(\binom{p+q_0}{p}\ge \binom{2q_0}{q_0}\ge4^{q_0}/(2q_0+1)\).
+On these positions the remaining-column second moment therefore
+has mean at least
+\[
+ \frac{4^{q_0}\kappa_b^{-p-q_0}}{r(2q_0+1)}
+ \ \ge\ \frac{\kappa_b^{-p}}{r(2q_0+1)}
+ \ \ge\ \frac{2^{-r}}{r(2r+1)}.
+\]
+Thus the obstruction from balanced colorings costs only exponential
+base \(2\) in the count of batches. The estimate is valid when
+\(p=q_0=0\) as well. The second-moment probability bound and a union
+bound succeed because \(L>\max(2,k_0)\).
+
+For unbalanced colorings, use independent batches when every small
+class has size at most \(\varepsilon r\); the retaining probability
+is at least \(k_0^{-t}\). Otherwise pair the overfull column with
+the largest small class, of size \(a>\varepsilon r\), as before.
+For each named core there is a matching for which the retaining
+probability is at least \(\kappa_a^{-(t-a)}\ge2^{-r}\), since
+\(t\le r-1\) and \(\kappa_a^{r-a}\le2^r\).
+For any fixed \(\theta\in(0,1)\) a Chernoff bound permits retaining
+at least a \(\theta\)-fraction of the expected count in all these
+tests: the failure probability per test is at most
+\(\exp(-(1-\theta)^2 m_i P/2)\), with its chosen group \(i\)
+and retaining probability \(P\). Both union bounds have
+exponentially growing exponents versus the polynomial order of
+\(\ln(K^n4^r)\).
+
+\paragraph{Induction for any strict \(Q>2\).}
+Use \(A_j=C_0Q^{-j}\), as above. The first-layer certificate \(D\)
+is the same with \(\theta\) in place of \(9/10\).
+For any fixed \(t\ge2\) the independent certificate ratio tends
+to \(Q^{t-1}\); it exceeds \(t+\lambda\) eventually for
+\(\lambda=\min(1/4,(Q-2)/2)>0\). For growing \(t\), the independent
+ratio is at least \(k_0^{-t}Q^{t-1}\), so it too eventually exceeds
+\(t+\lambda\). In the correlated case (also when the residual is a
+singleton), use
+\[
+  \frac{\Delta_c}{D}\ \ge\
+  \frac{1}{2Q r^{2d+3}}\,Q^t\kappa_a^{-(t-a)}
+  \ \ge\ \frac{\min(Q^\varepsilon,Q/2)^r}{2Q r^{2d+3}}.
+\]
+If \(Q\ge\kappa_a\), use \(Q^t\kappa_a^{-(t-a)}\ge Q^a\).
+If \(Q<\kappa_a\), use \(t\le r\) to bound the same expression
+below by \(Q^r\kappa_a^{-(r-a)}\ge(Q/2)^r\).
+This proves the common layer bound \(\Delta_c\ge(t+\lambda)D\)
+after a fixed starting index. The estimates for finite small cores
+and singleton supports are as above.
+
+Now choose \(\theta\) sufficiently close to one and \(d\) sufficiently
+large so that \(\theta d/(2d+3)>\max(1/Q,1/4)\).
+Then \(D\le1\) eventually because \(L<Q\), and with
+\(x=2\ln K+3\ln(2r)\) and the same even \(q\), the first layer is
+\(o(1)\), while the other layers contribute at most
+\(K e^{-\lambda x}w^2/(1-w)=o(1)\) for \(w=2rK e^{-x}\).
+The lower coefficient of \(A_{r-1}\) in (*) tends to
+\(\theta d/(2d+3)>1/Q\) for even order, closing the induction;
+it tends to half that for odd order, giving
+\(\delta_r(2r-1)\ge A_{r-1}/8\).
+The finitely many bases and normalization give the result.
+
+\subsection{A subexponential prefactor at the rate \(1/8\)}
+\label{sec:eighth-endpoint}
+There are absolute constants \(c,C>0\) such that, over every field,
+\[
+ \sigma_r(k)\ \ge c\sqrt r\,8^{-r}\exp\bigl(-C\sqrt{r\ln r}\bigr)
+ \qquad(r\ge4,\ k\ge2r-1).
+\]
+This strengthens the collection of strict \(Q>2\) bounds to one
+uniform estimate at base \(8\), with an explicit subexponential loss.
+It does not give a constant prefactor or determine exact rank.
+
+Put \(g=\sqrt{r\ln r}\), \(K=\lceil e^g\rceil\),
+\(m_0=\lceil2^r e^{50g}\rceil\), and
+\(m_1=\lceil m_0/(r^3K^2)\rceil\). Use the same independent and
+correlated batches as in Section~\ref{sec:rate-one-eighth}, so
+\(m/m_0=1+O(r^{-2})\). Use \(32g\) as the large-class threshold.
+Write \(k_0=2e^{40g/r}\); for sufficiently large \(r\) each class
+of size \(b\le32g\) obeys \(\alpha(b)\ge k_0^{-b}\), by the inverse
+ratio bound there and \(\ln(1+x)\le x\).
+The tangent of the concave function \(p\mapsto p\ln(1+r/p)\)
+at \(p=r\) gives the stronger inequality
+\[
+ \kappa_b^{r-b}\le 2^r(5/6)^b .
+\]
+Indeed the tangent slope is \(\ln 2-1/2>\ln(6/5)\), since
+\(\ln(5/3)=2\sum_{j\ge0}(1/4)^{2j+1}/(2j+1)>1/2\).
+This also holds at \(b=r\) by continuity of the uncapped bound.
+
+The balanced-cover probabilities from the preceding subsection are
+at least \(k_0^{-r}/[4(2r+1)]\) in the independent case and
+\(2^{-r}/[2r(2r+1)]\) in the correlated case. Multiplication by the
+respective batch numbers gives exponents growing as \(e^{\Omega(g)}\).
+For unbalanced tests the per-batch probabilities in their respective
+groups are at least \(k_0^{-t}\) and \(2^{-r}\); with
+\(\theta=1-g/r\), the Chernoff exponents again grow as \(e^{\Omega(g)}\).
+These dominate \(\ln(K^n4^r)=O(rg)\). Thus one list erases all balanced
+mixed terms and retains at least a \(\theta\)-fraction of each required
+expectation for all unbalanced tests.
+
+Write \(g(j)=\sqrt{j\ln j}\) and induct with
+\(A_j=C_0 2^{-j}e^{-400g(j)}\) for the even cores, \(j\ge2\).
+Use the preceding first-layer certificate \(D\), with the new
+\(\theta\). Uniformly for \(C_0\le1\), \(D\le m_0 A_{r-1}\to0\).
+We claim every other layer satisfies
+\(\Delta_c/D\ge(t+1)/2+1/10\) eventually.
+For \(u=r-t\ge2\) retain the normalized residual factor
+\(G=\binom{n-t}{u}/\binom{2u}{u}\).
+For fixed \(t\) the independent ratio has lower certificate tending
+to \(2^{t-1}\) in either parity, as before.
+If \(t\to\infty\) with \(t\le r/2\), then
+\(G\ge(3/2)^{t-1}\) by its product of \(t\) or \(t-1\) factors
+\((2u+j)/(u+j)\ge3/2\).
+Using \(D\le\theta m_0 A_{r-1}\), the ratio is at least
+\(\tfrac12 e^{-40tg/r}(3/2)^{t-1}\), which dominates the claimed
+linear bound. For \(t>r/2\), use \(G\ge1\) and
+\(g(r-1)-g(u)\ge g/4\) eventually; its exponential contribution
+more than compensates \(e^{-40tg/r}\). At \(u=1\) a single named
+retained singleton supplies at least the same estimate with \(G\)
+replaced by one and \(A_1=C_0/2\le1\).
+
+For the correlated case denote the largest small class by \(a>32g\).
+Because \(\kappa_a\ge2\) and \(t\le r\),
+\[
+ 2^t\kappa_a^{-(t-a)}
+ \ge 2^r\kappa_a^{-(r-a)}\ge(6/5)^a.
+\]
+Hence, even discarding \(G\) and the \(g(r-1)-g(u)\) gain, including
+the singleton case, the ratio is at least
+\((6/5)^{32g}/(2r^3K^2)\), which dominates \(r\).
+These estimates use fixed versus diverging \(t\) only to establish
+one common starting index independent of \(C_0\).
+
+Take \(x=2\ln K+3\ln(2r)\) and
+\(q=2^{\lceil x/(D\ln 2)\rceil}\). In (*) the first layer costs
+at most \(2r K^2e^{-x}=(2r)^{-2}\). The other layers cost at most
+\(K e^{-3x/5}w^2/(1-w)\), with \(w=2rK e^{-x/2}=(2r)^{-1/2}\).
+In particular \(E=o(1)\). Since \(\ln r/g=g/r\),
+\[
+ \frac{\ln K-\ln(1+E)}{x+1}\frac{D}{m A_{r-1}}
+ \ \ge\ \tfrac12(1-5g/r)
+\]
+eventually in even order: the quotient contributes
+\(\tfrac12(1-\tfrac32g/r+o(g/r))\), and
+\(D/(m A_{r-1})=1-g/r+o(g/r)\) there.
+Also \(g(r)-g(r-1)\ge g/(3r)\) eventually by differentiation,
+so \(A_r/A_{r-1}\le\tfrac12(1-5g/r)\).
+This closes the even induction. In odd order the left side tends
+to \(1/4\), so \(\delta_r(2r-1)\ge A_{r-1}/8\) eventually.
+Choose \(C_0\) to include the finite earlier bases, divide the odd
+bound by \(\binom{2r-1}{r}\le4^r/\sqrt{r+1}\), and apply the same
+normalized monotonicity to larger \(k\).
+
+\subsection{Simultaneous matching and a smaller endpoint coefficient}
+\label{sec:simultaneous-matching}
+For every \(\epsilon>0\) there is \(c_\epsilon>0\), independent of the
+field, such that
+\[
+ \sigma_r(k)\ge c_\epsilon\sqrt r\,8^{-r}
+       \exp\!\bigl(-(\lambda_*+\epsilon)\sqrt{r\ln r}\bigr)
+ \qquad\lambda_*=(4\ln2-1)^{-1/2}<0.752,\quad r\ge4,\ k\ge2r-1.
+\]
+In particular, after subtracting the leading \(-r\ln 8\) and the
+\(\frac12\ln r\) term, the lower limit on the \(\sqrt{r\ln r}\) scale
+is at least \(-\lambda_*\), uniformly in the field and \(k\). This does not
+assert that the coefficient \(\lambda_*\) is optimal or is attained with a
+constant prefactor. The two changes are a single parallel family of
+correlated batches, and using the residual binomial factor before
+bounding the price of any unbalanced layer.
+
+\paragraph{Parallel correlated batches.}
+Write \(g=\sqrt{r\ln r}\), \(d=\ln2-1/2\), set
+\(\beta=\sqrt{1+4d}\), \(a_*=\beta/(d+1/4)\), and
+\(L=a_*/4=\beta-da_*=1/\beta=\lambda_*\).
+Take even \(K=2\lceil e^{\beta g}/2\rceil\) and take
+\[
+ m_0=\lceil 2^r e^{(L+\epsilon/2)g}\rceil,\qquad
+ m_c=\lceil m_0/r^2\rceil.
+\]
+There are \(m_0\) independent batches and \(m_c\) independent copies
+of the following parallel correlated batch. Uniformly match all \(K\)
+columns in pairs. Give each pair an independent fair orientation;
+give its first column an independent uniform permutation of the
+\(r\)-sets. The second column applies the complement bijection in
+even order. In odd order it applies a uniform choice among the \(r\)
+perfect matchings of the vertex-set incidence graph used above.
+All these choices are independent across pairs, conditional on the
+matching of the columns. Each individual column is an exact
+permutation, so the total marginal multiplicity is \(m=m_0+m_c\).
+
+A fixed test uses at most \(2r\) active columns, where a column is
+active if its color class is nonempty. For a prescribed ordered pair
+of active columns, condition on that pair being matched and on no
+other pair linking two active columns. The matching probability is
+\(1/(K-1)\), and conditional on it the probability of any other
+active--active pair is at most
+\(\binom{2r-2}{2}/(K-3)=o(1)\), by a union bound. The prescribed
+orientation and (if odd) prescribed vertex-set matching cost a factor
+at most \(2r\). Thus for all sufficiently large \(r\) this event has
+probability at least \(1/(4rK)\). Conditional on the selected column
+matching, orientation and prescribed bijection of the chosen pair,
+the other active columns are independent uniform permutations:
+each belongs to a different pair and its unused partner imposes no
+condition. This also holds after averaging over the eligible column
+matchings because their conditional joint law on these active
+columns is the same. Thus a test targeted by that pair pays only
+one factor \(K\), rather than reserving batches for all \(K^2\) pairs.
+
+Call a class large when its size exceeds \(a_*g\). Uniformly for
+\(u\le a_*g\) in either parity, set \(k_0=2e^{(L+\epsilon/4)g/r}\); then
+\(\alpha(u)\ge k_0^{-u}\) for all sufficiently large \(r\).
+Indeed the logarithm of the \(j\)-th inverse factor in \(\alpha(u)\)
+for \(0\le j<u\) is
+\(\ln 2+(j+e)/(2r)+O((j+1)^2/r^2)\), with \(e=0\) in even order
+and \(e=1\) in odd order. Its averaged excess is at most
+\(u/(4r)+O(1/r+u^2/r^2)\le(L+o(1))g/r\).
+
+Use the earlier whole-batch estimates for a balanced coloring with
+at most one large class and for a balanced coloring whose two largest
+classes are paired. In the former case the independent success
+probability is at least \(k_0^{-r}/[4(2r+1)]\). In the latter case
+the conditional success probability is at least
+\(2^{-r}e^{db}/[2r(2r+1)]\), where \(b>a_*g\) is the second
+largest class. Indeed the eligible-position estimate in
+Section~\ref{sec:rate-one-eighth} yields this bound when one uses
+the exact tangent \(\kappa_b^{r-b}\le2^r e^{-db}\) in place of
+its weakened version there: this is the tangent of
+\(p\ln(1+r/p)\) at \(p=r\), of slope \(d\). The conditional
+second moment applies because the remaining active permutations
+are independent. Multiply the latter probability by
+\(1/(4rK)\) to obtain an unconditional parallel-batch estimate.
+For unbalanced tests the independent retaining probability is at
+least \(k_0^{-t}\) if all small classes have size at most \(a_*g\);
+otherwise pair the overfull and largest small classes, of size
+\(a>a_*g\), as in the previous construction. The conditional retaining
+probability is at least \(\kappa_a^{-(t-a)}\ge 2^{-r}e^{da}\) for its
+prescribed bijection. Again the unconditional probability is at
+least the corresponding conditional lower bound divided by \(4rK\).
+All these expectations, after multiplication by \(m_0\) or \(m_c\),
+grow at least as \(\exp(\Omega_\epsilon(g))\) uniformly over tests.
+Use the Chernoff factor \(\theta=1-1/r\) for retaining counts.
+The resulting failure exponents dominate \(\ln(K^n4^r)=O(rg)\).
+A union bound fixes batches covering every balanced coloring and
+retaining the requisite fraction for every named residual-core test.
+
+\paragraph{A stronger separation of higher layers.}
+Put \(g(j)=\sqrt{j\ln j}\), \(g(1)=0\), and let
+\(A_j=C_0 2^{-j}e^{-(L+\epsilon)g(j)}\).
+Induct on the even cores using \(A_j\), with \(C_0\le1\).
+Take the previous first-layer certificate
+\[
+ D=\theta m_0\frac{n-r}{n} A_{r-1}
+       \begin{cases}2-1/r,& n=2r,\\1,& n=2r-1.\end{cases}
+\]
+It tends to zero uniformly for \(C_0\le1\). For a higher layer
+\(t\ge2\), use \(u=r-t\) and
+\(G=\binom{n-t}{u}/\binom{2u}{u}\) when \(u\ge2\);
+at \(u=1\) use one retained singleton with \(G=1\) and certificate
+\(A_1=C_0/2\le1\). Apart from a fixed factor, the ratios \(\Delta_c/D\)
+have lower bounds
+\[
+  2^t k_0^{-t} G e^{(L+\epsilon)[g(r-1)-g(u)]}
+  \quad\hbox{or}\quad
+  \frac{2^t\kappa_a^{-(t-a)}}{r^3K}
+       G e^{(L+\epsilon)[g(r-1)-g(u)]},
+\]
+for independent or parallel correlated tests respectively. For
+fixed \(t\) the first ratio with the exact first-layer formula
+tends at least to \(2^{t-1}\) in both parities as before;
+the correlated case cannot occur for fixed \(t\).
+For diverging \(t\) with \(t/r\to0\), the independent ratio
+has \(G\ge(3/2)^{t-1}\) and its exponential loss is
+\(e^{-o(t)}\). In the correlated case \(a\le t=o(r)\) yields
+\(\ln\kappa_a=\ln 2+O(a/r)\) and hence
+\[
+  2^t\kappa_a^{-(t-a)}
+       \ge \exp((\ln 2-o(1))a)
+       \ge \exp((a_*\ln 2-o(1))g),
+\]
+which beats \(r^4K\) since \(a_*\ln 2>\beta\). For \(t/r\) bounded away from both zero and
+one, the product lower bound
+\(G\ge (1+(t-1)/(2u))^u\) is exponential in \(r\);
+all other losses here are at most \(\exp(O(g))\), using
+\(2^t\kappa_a^{-(t-a)}\ge1\) from the earlier price inequality.
+Finally if \(t/r\to1\), then \(g(r-1)-g(u)=(1-o(1))g\), so the
+inductive exponential gain beats the independent loss
+\(e^{(L+\epsilon/4)g}\), or, using again
+\(2^t\kappa_a^{-(t-a)}\ge e^{da}\), the net correlated loss
+\(r^3 K e^{-da}\le r^3e^{(L+o(1))g}\).
+These fixed and diverging subsequence cases imply a common eventual
+bound
+\[
+             \Delta_c/D\ge 3(t+1)/5\qquad(t\ge2);
+\]
+indeed the limiting fixed-layer lower value \(2^{t-1}\) is strictly
+above this threshold and every diverging-layer ratio divided by \(t\)
+tends to infinity in each regime. All estimates are uniform in
+\(C_0\le1\).
+
+Take \(x=2\ln K+\ln(2r)+2\ln\ln(2r)\) and
+\(q=2^{\lceil x/(D\ln 2)\rceil}\). In (*) the first layer
+contributes at most \((\ln(2r))^{-2}\). The higher-layer contribution
+is bounded by a geometric series with terms
+\((2r)^t K^{-(t+1)/5}\) for \(t\ge2\), since the number of
+colorings in layer \(t\) is at most \((2r)^t K^{t+1}\).
+Thus \(E=o(1)\), and in the even case
+\[
+ \frac{\ln K-\ln(1+E)}{x+1}\frac{D}{m A_{r-1}}
+ =\frac12\left(1-\left(\frac1{2\beta}+o(1)\right)\frac gr\right).
+\]
+Here \(D/(m A_{r-1})=1-O(1/r)\) and \(\ln r/g=g/r\).
+On the other hand \(g(r)-g(r-1)=(1/2+o(1))g/r\), so the displayed
+coefficient is eventually larger than
+\(A_r/A_{r-1}=\frac12(1-((L+\epsilon)/2+o(1))g/r)\).
+This closes the even induction. In odd order the coefficient
+tends to \(1/4\), giving \(\delta_r(2r-1)\ge A_{r-1}/8\)
+eventually. As above, choose \(C_0\) to include finite positive
+cores, divide by \(\binom{2r-1}{r}\le4^r/\sqrt{r+1}\), and use
+normalized monotonicity from \(2r-1\) to larger \(k\).
+The label dimension \(q\) stays even, ensuring the required
+zero-sum label cancellation over every field.
+
+
+\section{Quantum Information Consequence and Verification Status}
+\label{sec:qi}
+
+\begin{corollary}[Asymptotic $\GHZ$ entanglement compression of complete $r$-body quantum networks]
+\label{cor:ghz}
+Over $\F = \C$, let $q \ge 2$, $r \ge 4$, and $k \ge 2r-1$. The $k$-partite complete $r$-body $\GHZ$ quantum network state $|\HT_q(K_k^{(r)})\rangle = \bigotimes_{e \in \binom{[k]}{r}} |\GHZ_r(q)\rangle_e$ has asymptotic $\GHZ_k(q)$ entanglement cost $\Gamma_{\C}(K_k^{(r)})$ strictly below the naive hyperedge-enumeration cost $\binom{k}{r}$ by a fractional compression saving of at least
+\[
+  1 - \frac{\Gamma_{\C}(K_k^{(r)})}{\binom{k}{r}} \;\ge\; \frac{4}{11\,r\,\binom{2r-1}{r}\prod_{j=5}^{r}\log_2(32j)},
+\]
+improving the previously known guaranteed asymptotic compression fraction $\frac{1}{(2r-1)!}$ by a super-exponential factor for all $r \ge 4$ and $k \ge 2r-1$.
+\end{corollary}
+
+Section~\ref{sec:simultaneous-matching} gives a uniform fractional saving of at least \(c_\epsilon\sqrt r\,8^{-r}e^{-(\lambda_*+\epsilon)\sqrt{r\ln r}}\) for every \(\epsilon>0\) for the same cost. Section~\ref{sec:rate-one-eighth} gives a fractional saving of at
+least \(c_Q\sqrt r\,(4Q)^{-r}\) for every \(Q>2\) for the same
+asymptotic quantum-network cost.
+
+\begin{remark}[Strict separation of asymptotic and finite-copy claims]
+Corollary~\ref{cor:ghz} and Theorem~\ref{thm:main} govern strictly the \emph{asymptotic} tensor rank exponent $\Gamma_{\F}(K_k^{(r)}) = \log_q \lim_{n \to \infty} R_{\F}(\HT_q(K_k^{(r)})^{\otimes n})^{1/n}$ (equivalently, asymptotic SLOCC conversion rates over $\C$ as $n \to \infty$). They make \emph{no} claim regarding finite-copy tensor rank $R_{\F}(\HT_q(K_k^{(r)}))$ or single-copy deterministic LOCC protocols.
+\end{remark}
+
+\begin{remark}[Verification and formalization status]
+All combinatorial bijections (Suite~1), the exact $r=4$ integer-power base certificate (Suite~2), the closed-form telescoping induction inequalities for $r=5,\dots,30$ (Suite~3), and the integer-$q$ certificates in Table~\ref{tab:certs} (Suite~4) are independently verified in exact integer and \texttt{fractions.Fraction} arithmetic by \texttt{verify\_round24.py}. The matching activation, vertex bijections, and residual-price calculations in Section~\ref{sec:simultaneous-matching} have additional exact finite audits in \texttt{verify\_parallel\_endpoint.py}; the uniform asymptotics are proved analytically in that section. This work is \textbf{Unformalized} (no Lean~4 formalization is claimed or included).
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{Strassen1988}
+V.~Strassen, \emph{The asymptotic spectrum of tensors}, J.~Reine Angew.\ Math.\ \textbf{384} (1988), 102--152.
+
+\bibitem{ChristandlVranaZuiddam2023}
+M.~Christandl, P.~Vrana, and J.~Zuiddam, \emph{Universal points in the asymptotic spectrum of tensors}, J.~Amer.\ Math.\ Soc.\ \textbf{36} (2023), no.~1, 31--79.
+
+\bibitem{OpenAI379}
+OpenAI Math, \emph{Euclidean geometry in the asymptotic spectrum of tensors}, Preprint~379, November~24, 2026, \url{https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}.
+
+\bibitem{Zhou2026}
+H.~Zhou, \emph{Asymptotic Spectral Geometry and the Complexity of Tensors}, \texttt{arXiv:2611.38525v3}, December~7, 2026, \url{https://arxiv.org/html/2611.38525v3}.
+
+\bibitem{Tomar2026}
+T.~S.~Tomar, \emph{Euclidean Prices for Tensors and Graphs}, \texttt{hexagon:2612.00226v4}, December~11, 2026, \url{https://hexagonmath.org/2612.00226v4}.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,58 @@
+name: Nicholas–Somasundaram–Vilfred K_n,n+2 antimagic — Lean CI
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/nicholas-somasundaram-vilfred-knn2-antimagic/**'
+      - '.github/workflows/nicholas-somasundaram-vilfred-knn2-antimagic-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/nicholas-somasundaram-vilfred-knn2-antimagic/**'
+      - '.github/workflows/nicholas-somasundaram-vilfred-knn2-antimagic-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit Lean
+        working-directory: papers/nicholas-somasundaram-vilfred-knn2-antimagic/
+        run: |
+          set -euo pipefail
+          unzip -q Knn2_Antimagic_Lean4.zip -d lean_project
+          cd lean_project
+          if grep -RInE '\b(sorry|admit|axiom|native_decide)\b' --include='*.lean' .; then exit 1; fi
+          lake build
+          printf 'import KnAntimagic\n#print axioms KnAntimagic.nicholas_somasundaram_vilfred_conjecture\n' > Audit.lean
+          lake env lean Audit.lean | tee ../lean-axioms.txt
+          cd ..
+          python3 verify_k_n_n2_antimagic.py | tee python-verification.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nicholas-somasundaram-vilfred-knn2-antimagic-verified
+          path: |
+            papers/nicholas-somasundaram-vilfred-knn2-antimagic/lean-axioms.txt
+            papers/nicholas-somasundaram-vilfred-knn2-antimagic/python-verification.log
+  publish:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish CI-gated release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=nicholas-somasundaram-vilfred-knn2-antimagic-v1.0.0
+          if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
+          gh release create "$tag" papers/nicholas-somasundaram-vilfred-knn2-antimagic/paper.pdf papers/nicholas-somasundaram-vilfred-knn2-antimagic/paper.tex papers/nicholas-somasundaram-vilfred-knn2-antimagic/Knn2_Antimagic_Lean4.zip papers/nicholas-somasundaram-vilfred-knn2-antimagic/verify_k_n_n2_antimagic.py papers/nicholas-somasundaram-vilfred-knn2-antimagic/knn2_antimagic_verification.json --target "$GITHUB_SHA" --title "Nicholas–Somasundaram–Vilfred K_n,n+2 antimagic v1.0.0" --notes "Provisional first general proof and provisional first complete Lean formalization of the odd-n K_{n,n+2} antimagic conjecture. The n=3 and n=5 examples were already known; this construction covers all odd n. See project README for literature-priority caveats."

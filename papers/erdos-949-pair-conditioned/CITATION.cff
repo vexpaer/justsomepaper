@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: If you use this research draft, please cite it as follows.
+title: A pair condition for sum-free complements
+authors:
+  - family-names: Wang
+    given-names: Ximing
+version: 0.1.0
+date-released: 2026-12-12
+repository-code: https://github.com/vexpaer/justsomepaper/tree/main/papers/erdos-949-pair-conditioned
+license: MIT
+abstract: A conditional criterion for Erdős Problem 949 at singular cardinals based on midpoint defects along original pair differences at finitely many rational scales. The unrestricted ZFC question remains open.

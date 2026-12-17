@@ -1,0 +1,83 @@
+name: Lean 4 — Exact Bell-ancilla PPT relative entropy
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/ppt-bell-assistance/lean/**'
+      - '.github/workflows/ppt-bell-assistance-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/ppt-bell-assistance/lean/**'
+      - '.github/workflows/ppt-bell-assistance-lean.yml'
+  workflow_dispatch:
+
+jobs:
+  lean-build-and-audit:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: papers/ppt-bell-assistance/lean
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan and Lean 4.33.1
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+
+      - name: Clean build (zero warnings/errors)
+        run: |
+          lake clean
+          lake build
+
+      - name: Axiom audit (62 headline theorems)
+        run: |
+          lake env lean Audit.lean | tee audit_output.txt
+          if grep -E "sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler" audit_output.txt; then
+            echo "ERROR: Forbidden axiom detected!"
+            exit 1
+          fi
+          COUNT=$(grep -cE "depends on axioms|does not depend on any axioms" audit_output.txt)
+          echo "Audited $COUNT headline theorems."
+          test "$COUNT" -eq 62
+
+      - name: Source hygiene check (zero sorry/admit/native_decide/unsafe/axiom)
+        run: |
+          python3 - << 'EOF'
+          import pathlib, re, sys
+
+          def strip_comments(text: str) -> str:
+              out = []
+              i, n, depth = 0, len(text), 0
+              while i < n:
+                  if depth == 0 and text[i:i+2] == '--':
+                      while i < n and text[i] != '\n':
+                          i += 1
+                  elif text[i:i+2] == '/-':
+                      depth += 1
+                      i += 2
+                  elif depth > 0 and text[i:i+2] == '-/':
+                      depth -= 1
+                      i += 2
+                  elif depth == 0:
+                      out.append(text[i])
+                      i += 1
+                  else:
+                      i += 1
+              return ''.join(out)
+
+          forbidden = re.compile(r'\b(sorry|admit|native_decide|unsafe|implemented_by|extern|axiom)\b')
+          files = sorted(pathlib.Path('.').glob('PPTBell/*.lean')) + [pathlib.Path('PPTBell.lean'), pathlib.Path('Audit.lean')]
+          failed = False
+          for p in files:
+              clean = strip_comments(p.read_text(encoding='utf-8'))
+              for m in forbidden.finditer(clean):
+                  print(f"ERROR: forbidden token '{m.group(0)}' in {p}")
+                  failed = True
+          if failed:
+              sys.exit(1)
+          print(f"Hygiene passed across {len(files)} Lean files.")
+          EOF

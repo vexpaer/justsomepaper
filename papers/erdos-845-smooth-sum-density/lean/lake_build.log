@@ -1,18 +1,22 @@
 === lean --version ===
 Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 === lake clean && lake build ===
-✔ [2/13] Built Erdos845.Basic (1.4s)
-✔ [3/13] Built Erdos845.ScaledWeights (3.5s)
-✔ [4/13] Built Erdos845.SeedCert (5.1s)
-✔ [5/13] Built Erdos845.Canonical (5.8s)
-✔ [6/13] Built Erdos845.AlexeevFamily (7.3s)
-✔ [7/13] Built Erdos845.UniformBound (17s)
-✔ [8/13] Built Erdos845.OptimalRatio (8.4s)
-✔ [9/13] Built Erdos845.DensityClassification (25s)
-✔ [10/13] Built Erdos845.ExtremalSeedCert (102s)
-✔ [11/13] Built Erdos845.ExtremalFamily (3.5s)
-✔ [12/13] Built Erdos845 (395ms)
-Build completed successfully (13 jobs).
+✔ [2/17] Built Erdos845.Basic (1.7s)
+✔ [3/17] Built Erdos845.WideRadix (2.7s)
+✔ [4/17] Built Erdos845.Subcritical (2.0s)
+✔ [5/17] Built Erdos845.ScaledWeights (5.1s)
+✔ [6/17] Built Erdos845.SeedCert (8.3s)
+✔ [7/17] Built Erdos845.AtomicSpectrum (2.7s)
+✔ [8/17] Built Erdos845.Canonical (8.2s)
+✔ [9/17] Built Erdos845.BinaryExceptions (34s)
+✔ [10/17] Built Erdos845.AlexeevFamily (9.0s)
+✔ [11/17] Built Erdos845.UniformBound (23s)
+✔ [12/17] Built Erdos845.OptimalRatio (8.9s)
+✔ [13/17] Built Erdos845.DensityClassification (23s)
+✔ [14/17] Built Erdos845.ExtremalSeedCert (128s)
+✔ [15/17] Built Erdos845.ExtremalFamily (3.7s)
+✔ [16/17] Built Erdos845 (348ms)
+Build completed successfully (17 jobs).
 === lake env lean Audit.lean ===
 'Erdos845.canonicalRep_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos845.canonicalVal_le_of_comb' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -57,3 +61,41 @@ Build completed successfully (13 jobs).
 'Erdos845.lem_guards_left' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos845.lem_guards_right' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos845.thm_last_resonance_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos845.Subcritical.annulus_unique_p_exp' depends on axioms: [propext, Quot.sound]
+'Erdos845.Subcritical.annulus_sum_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos845.Subcritical.annulus_distinct_sums_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos845.Subcritical.exists_unique_pow2_in_halfopen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos845.Subcritical.digit_mean_identity' depends on axioms: [propext]
+'Erdos845.Subcritical.digit_variance_identity' depends on axioms: [propext, Quot.sound]
+'Erdos845.AtomicSpectrum.sharp_family_basic_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos845.AtomicSpectrum.phase_room_ineq' depends on axioms: [propext, Quot.sound]
+'Erdos845.AtomicSpectrum.unique_digit_mod_p' depends on axioms: [propext, Quot.sound]
+'Erdos845.AtomicSpectrum.bottom_test_kills_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos845.AtomicSpectrum.full_row_step_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos845.AtomicSpectrum.physical_window_bridge_coin_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos845.AtomicSpectrum.residue_class_transfer_bound' depends on axioms: [propext, Quot.sound]
+'Erdos845.WideRadix.short_block_survival' depends on axioms: [propext, Quot.sound]
+'Erdos845.WideRadix.long_block_second_row_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos845.WideRadix.long_block_survival' depends on axioms: [propext, Quot.sound]
+'Erdos845.WideRadix.deterministic_continuation_all_blocks' depends on axioms: [propext, Quot.sound]
+'Erdos845.WideRadix.threshold_quadratic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos845.WideRadix.binary_exact_touching_q5' does not depend on any axioms
+'Erdos845.WideRadix.binary_wide_radix_classification' depends on axioms: [propext, Quot.sound]
+'Erdos845.WideRadix.log_density_geom_identity' depends on axioms: [propext, Quot.sound]
+'Erdos845.WideRadix.eventual_uniform_band_exceeds_gap' depends on axioms: [propext, Quot.sound]
+'Erdos845.BinaryExceptions.q3_bad_long_forces_next_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos845.BinaryExceptions.q3_lock_inductive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos845.BinaryExceptions.K3.c_mul_g_eq' does not depend on any axioms
+'Erdos845.BinaryExceptions.dfsCover_sound' depends on axioms: [propext, Quot.sound]
+'Erdos845.BinaryExceptions.q3_upper_cells_valid' does not depend on any axioms
+'Erdos845.BinaryExceptions.q3_upper_targets_tile_and_cover' depends on axioms: [propext]
+'Erdos845.BinaryExceptions.q3_upper_all_4096_residues_lock' depends on axioms: [propext]
+'Erdos845.BinaryExceptions.q3_lower_tiling_exact' does not depend on any axioms
+'Erdos845.BinaryExceptions.q3_lower_all_23_open_cells_valid_and_die' depends on axioms: [propext]
+'Erdos845.BinaryExceptions.q3_lower_all_22_wall_points_valid_and_die' depends on axioms: [propext]
+'Erdos845.BinaryExceptions.q7_root_and_analytic_inequalities' does not depend on any axioms
+'Erdos845.BinaryExceptions.q7_mod32_obstruction' does not depend on any axioms
+'Erdos845.BinaryExceptions.q7_block_floor_transitions' does not depend on any axioms
+'Erdos845.BinaryExceptions.q15_root_and_analytic_inequalities' does not depend on any axioms
+'Erdos845.BinaryExceptions.q15_block_floor_transitions' does not depend on any axioms
+'Erdos845.BinaryExceptions.erdos845_v260_end_to_end_master' depends on axioms: [propext]

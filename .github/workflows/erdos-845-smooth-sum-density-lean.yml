@@ -1,0 +1,91 @@
+name: erdos-845-smooth-sum-density Lean 4 verification
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/erdos-845-smooth-sum-density/lean/**'
+      - '.github/workflows/erdos-845-smooth-sum-density-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/erdos-845-smooth-sum-density/lean/**'
+      - '.github/workflows/erdos-845-smooth-sum-density-lean.yml'
+  workflow_dispatch:
+
+jobs:
+  lean-verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: papers/erdos-845-smooth-sum-density/lean
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan and Lean 4 toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+          "$HOME/.elan/bin/lean" --version
+
+      - name: Build Lean 4 project cleanly
+        run: |
+          lake clean
+          lake build
+
+      - name: Axiom and soundness audit
+        run: |
+          lake env lean Audit.lean > /tmp/audit.out 2>&1
+          cat /tmp/audit.out
+          python3 - << 'EOF'
+          import pathlib, re, sys
+
+          # 1. Comment-stripped hygiene check across all .lean files
+          root = pathlib.Path(".")
+          banned = [r"\bsorry\b", r"\badmit\b", r"\bnative_decide\b", r"\bunsafe\b", r"^\s*axiom\b"]
+          for p in sorted(root.rglob("*.lean")):
+              if ".lake" in p.parts:
+                  continue
+              text = p.read_text(encoding="utf-8")
+              out = []
+              i, depth = 0, 0
+              n = len(text)
+              while i < n:
+                  if depth == 0 and text[i:i+2] == "--":
+                      while i < n and text[i] != "\n":
+                          i += 1
+                  elif text[i:i+2] == "/-":
+                      depth += 1
+                      i += 2
+                  elif depth > 0 and text[i:i+2] == "-/":
+                      depth -= 1
+                      i += 2
+                  else:
+                      if depth == 0:
+                          out.append(text[i])
+                      i += 1
+              clean = "".join(out)
+              for pat in banned:
+                  if re.search(pat, clean, re.MULTILINE):
+                      print(f"FAIL: banned pattern {pat} in {p}", file=sys.stderr)
+                      sys.exit(1)
+
+          # 2. Check Audit.lean output: only standard axioms allowed
+          audit = pathlib.Path("/tmp/audit.out").read_text(encoding="utf-8")
+          if "warning:" in audit or "error:" in audit:
+              print("FAIL: warnings or errors in Audit.lean output", file=sys.stderr)
+              sys.exit(1)
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          count = 0
+          for m in re.finditer(r"'([^']+)' (does not depend on any axioms|depends on axioms: \[([^\]]*)\])", audit, re.DOTALL):
+              count += 1
+              if m.group(3) is not None:
+                  axioms = {a.strip() for a in m.group(3).split(",") if a.strip()}
+                  bad = axioms - allowed
+                  if bad:
+                      print(f"FAIL: non-standard axioms {bad} in {m.group(1)}", file=sys.stderr)
+                      sys.exit(1)
+          assert count >= 81, f"Expected >= 81 audited theorems, got {count}"
+          print(f"OK: {count} audited theorems, 0 banned tokens, 0 non-standard axioms.")
+          EOF

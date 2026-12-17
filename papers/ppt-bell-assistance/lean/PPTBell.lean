@@ -4,3 +4,6 @@ import PPTBell.SingleSystemReduction
 import PPTBell.Stabilization
 import PPTBell.WernerClosedForm
 import PPTBell.QutritCertificates
+import PPTBell.EndToEndMatrixModel
+import PPTBell.EndToEndTheorems
+import PPTBell.EndToEndQutritAndMaster

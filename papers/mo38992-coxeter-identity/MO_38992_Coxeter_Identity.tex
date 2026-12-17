@@ -1,0 +1,160 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{A Conceptual, Case-Free Proof of a Coxeter-Number Identity\\on Extended Dynkin Diagrams (MathOverflow 38992)}
+\author{Ximing Wang}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a conceptual, classification-free proof of an identity involving the Coxeter numbers of subdiagrams of extended Dynkin diagrams posed on MathOverflow (MO~38992, ``Combinatorial identity involving the Coxeter numbers of root systems''). Rather than checking the classical families and five exceptional types case by case, we prove a \emph{stronger componentwise identity}: for every node $k$ with mark $n_k > 1$ in the extended Dynkin diagram $\hat{D}$ of an irreducible reduced root system $R$, and for every connected component $D_i$ of $\hat{D}\setminus\{k\}$ with Coxeter number $h_i$, the normalized component sum equals the squared norm ratio of the orthogonal projection of $-\alpha_k$ onto $V_i = \mathrm{span}(D_i)$:
+\[
+\frac{1}{n_k h_i}\sum_{j\in D_i} n_j = \frac{\|\pi_i(-\alpha_k)\|^2}{\|\alpha_k\|^2} \quad (\alpha_k\text{ long}), \qquad
+\frac{1}{n_k^\vee h_i}\sum_{j\in D_i} n_j^\vee = \frac{\|\pi_i(-\alpha_k^\vee)\|^2}{\|\alpha_k^\vee\|^2} \quad (\alpha_k\text{ short}).
+\]
+Summing over all components $i=1,\dots,s$ immediately yields the original identity via Pythagoras's theorem. The proof uses only three elementary ingredients: the affine Cartan null relation, a five-line Weyl-invariant bilinear form argument (Schur's lemma) paired with the trace formula $|R_i^+| = \frac{1}{2}r_i h_i$, and a $\{0,1\}$-pairing property forced by $n_k > 1$. The same mechanism explains the exact discrepancy $1 - 1/h(D)$ when $n_k = 1$. The exact-rational Python~3 verifier checks all eligible deletions across 31 root systems. A pure \texttt{Init}-only Lean~4.36.0 development formalizes the conditional algebraic core; the root-system-specific hypotheses are not yet derived in Lean.
+\end{abstract}
+
+\section{Introduction and Main Theorem}
+Let $R$ be an irreducible reduced crystallographic root system of rank $r$ in a Euclidean vector space $V$ with inner product $(\cdot,\cdot)$, simple roots $\Delta = \{\alpha_1,\dots,\alpha_r\}$, and Dynkin diagram $D$. Let $\theta = \sum_{j=1}^r n_j \alpha_j$ be the highest root of $R$, and let $\hat{D}$ be the extended Dynkin diagram on nodes $\{0,1,\dots,r\}$, where $\alpha_0 = -\theta$ and $n_0 = 1$. The Coxeter number of $D$ is $h(D) = \sum_{j=0}^r n_j = |R|/r$. The comarks $n_j^\vee$ ($0 \le j \le r$) are the coefficients of the highest short coroot $\theta^\vee = \sum_{j=1}^r n_j^\vee \alpha_j^\vee$ (with $n_0^\vee = 1$), explicitly $n_j^\vee = n_j \frac{(\alpha_j,\alpha_j)}{(\theta,\theta)}$.
+
+Fix a node $k \in \{1,\dots,r\}$ with $n_k > 1$, and decompose $\hat{D}\setminus\{k\} = D_1 \sqcup \dots \sqcup D_s$ into connected components with Coxeter numbers $h_1,\dots,h_s$. In MathOverflow~38992 (asked September~16, 2010), Jeff observed by case-by-case inspection that
+\begin{equation}\label{eq:jeff}
+\sum_{i=1}^s \frac{1}{h_i}\sum_{j\in D_i} n_j = n_k \quad (\text{if }\alpha_k\text{ is long}), \qquad
+\sum_{i=1}^s \frac{1}{h_i}\sum_{j\in D_i} n_j^\vee = n_k^\vee \quad (\text{if }\alpha_k\text{ is short}),
+\end{equation}
+and asked for a conceptual proof. We establish the following stronger componentwise theorem.
+
+\begin{theorem}[Componentwise Projection-Norm Identity and Jeff's Lemma]\label{thm:main}
+Let $k \in \{1,\dots,r\}$ satisfy $n_k > 1$, and let $\hat{D}\setminus\{k\} = D_1 \sqcup \dots \sqcup D_s$. Set $V_i = \mathrm{span}(\alpha_j : j \in D_i) \subseteq V$, and let $\pi_i : V \to V_i$ denote the orthogonal projection.
+\begin{enumerate}
+\item[(a)] \textbf{Orthogonal decomposition:} $V = \bigoplus_{i=1}^s V_i$ is an orthogonal direct sum, and
+\[
+\pi_i(-\alpha_k) = \sum_{j\in D_i}\frac{n_j}{n_k}\alpha_j, \qquad \pi_i(-\alpha_k^\vee) = \sum_{j\in D_i}\frac{n_j^\vee}{n_k^\vee}\alpha_j^\vee.
+\]
+\item[(b)] \textbf{Componentwise identity:} For every connected component $D_i$ ($1 \le i \le s$),
+\[
+\frac{1}{n_k h_i}\sum_{j\in D_i} n_j = \frac{\|\pi_i(-\alpha_k)\|^2}{\|\alpha_k\|^2} \quad (\text{if }\alpha_k\text{ is long}), \qquad
+\frac{1}{n_k^\vee h_i}\sum_{j\in D_i} n_j^\vee = \frac{\|\pi_i(-\alpha_k^\vee)\|^2}{\|\alpha_k^\vee\|^2} \quad (\text{if }\alpha_k\text{ is short}).
+\]
+\item[(c)] \textbf{Summed identity:} Summing over $i=1,\dots,s$ yields~\eqref{eq:jeff} by Pythagoras's theorem.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Note on $n_k=1$ and Jeff's Example~5a]
+When $n_k = 1$, $\hat{D}\setminus\{k\} \cong D$ is connected with Coxeter number $h(D)$ and $\sum_{j\ne k} n_j = h(D)-1$, giving $\frac{1}{h(D)}\sum_{j\ne k} n_j = 1 - \frac{1}{h(D)}$; our proof pinpoints this $1/h(D)$ discrepancy to the single root $\beta = -\alpha_k \in R^+$, which has $\langle \beta, -\alpha_k^\vee\rangle = 2$ rather than $0$ or $1$. In the current MathOverflow text, Example~5a correctly records $n_1=3$ and $n_1^\vee=1$, but its displayed final label should be $n_2=2$, not $n_1^\vee=1$: the displayed sum $\frac{1}{2}(1)+\frac{1}{2}(3)=2$ verifies $n_2=2$.
+\end{remark}
+
+\section{Orthogonal Decomposition and Affine Null Relations}
+Let $\hat{C}_{ij} = \langle \alpha_i, \alpha_j^\vee\rangle = \frac{2(\alpha_i,\alpha_j)}{(\alpha_j,\alpha_j)}$ ($0 \le i,j \le r$) be the extended Cartan matrix. Since $\alpha_0 = -\theta = -\sum_{j=1}^r n_j \alpha_j$, we have the affine null relation
+\begin{equation}\label{eq:null}
+\sum_{j=0}^r n_j \alpha_j = 0, \qquad \text{and dually} \qquad \sum_{j=0}^r n_j^\vee \alpha_j^\vee = 0.
+\end{equation}
+\begin{proof}[Proof of Theorem~\ref{thm:main}(a)]
+Since $D_1,\dots,D_s$ are distinct connected components of $\hat{D}\setminus\{k\}$, there are no edges between $D_i$ and $D_{i'}$ for $i \neq i'$, so $(\alpha_u, \alpha_v) = 0$ for all $u \in D_i$ and $v \in D_{i'}$. Thus the subspaces $V_i = \mathrm{span}(\alpha_j : j \in D_i)$ are pairwise orthogonal. Moreover, $\{\alpha_1,\dots,\alpha_r\}$ spans $V$, and by~\eqref{eq:null} with $n_k > 0$,
+\[
+-\alpha_k = \sum_{i=1}^s \left(\sum_{j\in D_i}\frac{n_j}{n_k}\alpha_j\right) \in \bigoplus_{i=1}^s V_i,
+\]
+so $V = \bigoplus_{i=1}^s V_i$ and the orthogonal projection of $-\alpha_k$ onto $V_i$ is $\pi_i(-\alpha_k) = \sum_{j\in D_i}\frac{n_j}{n_k}\alpha_j$. The coroot formula follows identically from $\sum_{j=0}^r n_j^\vee \alpha_j^\vee = 0$.
+\end{proof}
+
+Furthermore, let $R_i \subseteq R$ be the irreducible root subsystem generated by the simple roots $\{\alpha_j : j \in D_i\}$, with positive roots $R_i^+$ and dual Weyl vector $\rho_i^\vee = \frac{1}{2}\sum_{\beta\in R_i^+} \beta^\vee \in V_i$. Since $\langle \alpha_j, \rho_i^\vee\rangle = 1$ for every $j \in D_i$ and $\rho_i^\vee \perp V_{i'}$ for $i' \neq i$, pairing~\eqref{eq:null} with $\rho_i^\vee$ yields
+\begin{equation}\label{eq:rho-sum}
+\langle -\alpha_k, \rho_i^\vee\rangle = \langle \pi_i(-\alpha_k), \rho_i^\vee\rangle = \frac{1}{n_k}\sum_{j\in D_i} n_j, \qquad\text{and dually}\qquad
+\langle \rho_i, -\alpha_k^\vee\rangle = \frac{1}{n_k^\vee}\sum_{j\in D_i} n_j^\vee.
+\end{equation}
+
+\section{Weyl-Invariant Bilinear Forms and Trace Evaluation}
+For each component $D_i$ of rank $r_i = |D_i|$ and Coxeter number $h_i$, consider the symmetric bilinear form on $V_i$:
+\[
+B_i(x, y) := \sum_{\beta \in R_i^+} \frac{(\beta, x)(\beta, y)}{(\beta, \beta)}.
+\]
+Since every simple reflection $s_j$ ($j \in D_i$) maps $R_i^+ \setminus \{\alpha_j\}$ to itself and sends $\alpha_j$ to $-\alpha_j$, $B_i$ is invariant under the Weyl group $W(R_i)$: $B_i(s_\gamma x, s_\gamma y) = B_i(x, y)$ for all $\gamma \in R_i$.
+
+\begin{lemma}[Elementary Schur's Lemma and Trace Evaluation]\label{lem:schur}
+Let $B$ be a $W(R_i)$-invariant symmetric bilinear form on $V_i$. Then $B(x, y) = c\,(x, y)$ for a unique scalar $c$. For $B = B_i$, this scalar is $c_i = \frac{|R_i^+|}{r_i} = \frac{h_i}{2}$.
+\end{lemma}
+\begin{proof}
+For any root $\gamma \in R_i$, $s_\gamma(\gamma) = -\gamma$ and $s_\gamma$-invariance give
+\[
+B(x, \gamma) = B(s_\gamma x, -\gamma) = -B\!\left(x - \frac{2(x,\gamma)}{(\gamma,\gamma)}\gamma, \gamma\right)
+\implies 2B(x,\gamma) = 2\frac{B(\gamma,\gamma)}{(\gamma,\gamma)}(x,\gamma),
+\]
+so $B(x,\gamma) = \frac{B(\gamma,\gamma)}{(\gamma,\gamma)}(x,\gamma)$ for all $x \in V_i$. If $\alpha, \beta \in D_i$ satisfy $(\alpha,\beta) \neq 0$, then symmetry $B(\alpha,\beta) = B(\beta,\alpha)$ forces $\frac{B(\alpha,\alpha)}{(\alpha,\alpha)} = \frac{B(\beta,\beta)}{(\beta,\beta)}$. Because $D_i$ is connected, this ratio is a single constant $c$ for all simple roots in $D_i$, hence $B(x, y) = c\,(x, y)$ on $V_i = \mathrm{span}(D_i)$.
+
+To evaluate $c_i$ for $B_i$, let $\{e_a\}_{a=1}^{r_i}$ and $\{e^a\}_{a=1}^{r_i}$ be dual bases of $V_i$ with $(e_a, e^b) = \delta_{ab}$. Then $\sum_{a=1}^{r_i} (\beta, e_a)(\beta, e^a) = (\beta, \beta)$ for every $\beta \in R_i^+$, so
+\[
+c_i r_i = \sum_{a=1}^{r_i} c_i(e_a, e^a) = \sum_{a=1}^{r_i} B_i(e_a, e^a) = \sum_{\beta \in R_i^+} 1 = |R_i^+|.
+\]
+By the standard Coxeter-orbit theorem $|R_i| = r_i h_i$, we have $|R_i^+| = \frac{1}{2}r_i h_i$, whence $c_i = \frac{h_i}{2}$.
+\end{proof}
+
+\section{The $\{0,1\}$-Pairing Lemma and Proof of Theorem~\ref{thm:main}}
+\begin{lemma}[$\{0,1\}$-Pairing]\label{lem:01}
+Suppose $n_k > 1$. For every component $D_i$ and every $\beta \in R_i^+$, we have $\beta \neq \pm \alpha_k$. Consequently:
+\begin{enumerate}
+\item[(a)] If $\alpha_k$ is long, then $\langle \beta, -\alpha_k^\vee\rangle \in \{0, 1\}$ for all $\beta \in R_i^+$.
+\item[(b)] If $\alpha_k$ is short, then $\langle -\alpha_k, \beta^\vee\rangle \in \{0, 1\}$ for all $\beta \in R_i^+$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In the simple root basis $\{\alpha_1,\dots,\alpha_r\}$ of $R$, any $\beta \in R_i$ is a $\mathbb{Z}$-linear combination of $\{\alpha_j : j \in D_i\}$. If $0 \notin D_i$, the $\alpha_k$-coefficient of $\beta$ is $0$; if $0 \in D_i$, substituting $\alpha_0 = -\sum_{m=1}^r n_m \alpha_m$ shows that the $\alpha_k$-coefficient of $\beta$ is a multiple of $n_k > 1$. In either case, this coefficient cannot be $\pm 1$, so $\beta \neq \pm \alpha_k$.
+
+For (a), since $\alpha_k$ and $\beta$ are non-proportional roots in $R$ with $\|\beta\| \le \|\alpha_k\|$ (as $\alpha_k$ is long), the standard root-angle bound $\langle \beta, \alpha_k^\vee\rangle \langle \alpha_k, \beta^\vee\rangle \in \{0,1,2,3\}$ together with $|\langle \beta, \alpha_k^\vee\rangle| \le |\langle \alpha_k, \beta^\vee\rangle|$ implies $|\langle \beta, -\alpha_k^\vee\rangle| \le 1$. Moreover, since $j \neq k$ for all $j \in D_i$, we have $\langle \alpha_j, -\alpha_k^\vee\rangle = -\hat{C}_{jk} \ge 0$, so $\langle \beta, -\alpha_k^\vee\rangle \ge 0$. Since $\langle \beta, -\alpha_k^\vee\rangle \in \mathbb{Z}$, it must lie in $\{0, 1\}$. Part (b) follows symmetrically: when $\alpha_k$ is short, $\|\alpha_k\| \le \|\beta\|$ gives $|\langle -\alpha_k, \beta^\vee\rangle| \le 1$, and $\langle -\alpha_k, \alpha_j^\vee\rangle = -\hat{C}_{kj} \ge 0$ gives $\langle -\alpha_k, \beta^\vee\rangle \ge 0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(b) and (c)]
+First suppose $\alpha_k$ is long, and set $\lambda_i := \pi_i(-\alpha_k) \in V_i$. For $\beta \in R_i^+ \subseteq V_i$, we have $(\beta, \lambda_i) = (\beta, -\alpha_k) = \frac{\|\alpha_k\|^2}{2}\langle \beta, -\alpha_k^\vee\rangle$. By Lemma~\ref{lem:01}(a), $p(\beta) := \langle \beta, -\alpha_k^\vee\rangle \in \{0, 1\}$, so $p(\beta)^2 = p(\beta)$ and hence $(\beta, \lambda_i)^2 = \frac{\|\alpha_k\|^2}{2}(\beta, \lambda_i)$. Applying Lemma~\ref{lem:schur} to $x = y = \lambda_i$ gives
+\[
+\frac{h_i}{2}\|\lambda_i\|^2 = B_i(\lambda_i, \lambda_i) = \sum_{\beta \in R_i^+} \frac{(\beta, \lambda_i)^2}{(\beta, \beta)}
+= \frac{\|\alpha_k\|^2}{2} \sum_{\beta \in R_i^+} \frac{(\beta, \lambda_i)}{(\beta, \beta)}
+= \frac{\|\alpha_k\|^2}{2} \langle \lambda_i, \rho_i^\vee\rangle.
+\]
+Dividing by $\frac{h_i}{2}\|\alpha_k\|^2$ and substituting~\eqref{eq:rho-sum} yields
+\[
+\frac{\|\pi_i(-\alpha_k)\|^2}{\|\alpha_k\|^2} = \frac{\langle -\alpha_k, \rho_i^\vee\rangle}{h_i} = \frac{1}{n_k h_i}\sum_{j\in D_i} n_j.
+\]
+Now suppose $\alpha_k$ is short, and set $\mu_i := \pi_i(-\alpha_k^\vee) \in V_i$. Applying Lemma~\ref{lem:schur} to the dual root system $R_i^\vee$ (which has the same Weyl group $W(R_i)$ and Coxeter number $h_i$) with $B_i^\vee(x,y) = \sum_{\beta\in R_i^+} \frac{(\beta^\vee,x)(\beta^\vee,y)}{(\beta^\vee,\beta^\vee)} = \frac{h_i}{2}(x,y)$, we note that $(\beta^\vee, \mu_i) = (\beta^\vee, -\alpha_k^\vee) = \frac{\|\alpha_k^\vee\|^2}{2}\langle -\alpha_k, \beta^\vee\rangle$. By Lemma~\ref{lem:01}(b), $\langle -\alpha_k, \beta^\vee\rangle \in \{0,1\}$, so $(\beta^\vee, \mu_i)^2 = \frac{\|\alpha_k^\vee\|^2}{2}(\beta^\vee, \mu_i)$. Since $\frac{\beta^\vee}{(\beta^\vee,\beta^\vee)} = \frac{1}{2}\beta$, we obtain
+\[
+\frac{h_i}{2}\|\mu_i\|^2 = B_i^\vee(\mu_i, \mu_i) = \frac{\|\alpha_k^\vee\|^2}{2}\sum_{\beta \in R_i^+} \frac{1}{2}(\beta, \mu_i) = \frac{\|\alpha_k^\vee\|^2}{2}\langle \rho_i, -\alpha_k^\vee\rangle,
+\]
+which divides to $\frac{\|\pi_i(-\alpha_k^\vee)\|^2}{\|\alpha_k^\vee\|^2} = \frac{\langle \rho_i, -\alpha_k^\vee\rangle}{h_i} = \frac{1}{n_k^\vee h_i}\sum_{j\in D_i} n_j^\vee$. Finally, since $V = \bigoplus_{i=1}^s V_i$ is orthogonal, Pythagoras's theorem gives $\sum_{i=1}^s \|\pi_i(-\alpha_k)\|^2 = \|\alpha_k\|^2$ (and likewise for $\alpha_k^\vee$), proving~\eqref{eq:jeff}.
+\end{proof}
+
+\section{Formalized Algebraic Core and Computational Checks}
+The algebraic core is formalized in pure \texttt{Init}-only Lean~4.36.0 (\texttt{autoImplicit = false}, \texttt{warningAsError = true}, 6 modules, 907 lines, zero \texttt{sorry}, zero \texttt{native\_decide}, standard axioms \texttt{[propext, Classical.choice, Quot.sound]} only). The Lean theorem \texttt{jeff\_identity} proves the componentwise and summed identities from explicit hypotheses for the affine decomposition, component orthogonality, Weyl-vector pairings, root-sum pairing, Schur scalar identity, and the \{0,1\}-pairing property. The package does not yet derive all of these hypotheses from a formal definition of an arbitrary crystallographic root system; it formalizes the conditional algebraic reduction rather than the complete root-system argument. An earlier classification-based Lean proof of a finite-type encoding was accepted by Left to Solve on 2026-12-06 (PR~\href{https://github.com/lefttosolve2/open-math-agents/pull/200738}{\#200738}); its statement-to-source correspondence is still listed as awaiting review, so no Lean-priority claim is made here. Independently, exact rational arithmetic (\texttt{fractions.Fraction}) verifies all eligible deletions across 31 root systems ($A_1\text{--}A_7$, $B_2\text{--}B_8$, $C_2\text{--}C_8$, $D_4\text{--}D_8$, $G_2$, $F_4$, $E_6$, $E_7$, $E_8$).
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Type & Node $k$ ($n_k, n_k^\vee$) & Components $D_i$ ($h_i$) & Componentwise Ratios \\
+\midrule
+$G_2$ & $k=2$ long ($2, 2$) & $A_1(2), A_1(2)$ & $\frac{1}{4} + \frac{3}{4} = 1$ \\
+$G_2$ & $k=1$ short ($3, 1$) & $A_2(3)$ & $1 = 1$ \\
+$F_4$ & $k=1$ long ($2, 2$) & $A_1(2), C_3(6)$ & $\frac{1}{4} + \frac{3}{4} = 1$ \\
+$F_4$ & $k=2$ long ($3, 3$) & $A_2(3), A_2(3)$ & $\frac{1}{3} + \frac{2}{3} = 1$ \\
+$F_4$ & $k=3$ short ($4, 2$) & $A_3(4), A_1(2)$ & $\frac{3}{4} + \frac{1}{4} = 1$ \\
+$F_4$ & $k=4$ short ($2, 1$) & $B_4(8)$ & $1 = 1$ \\
+$E_8$ & $k=4$ long ($6, 6$) & $A_2(3), A_1(2), A_5(6)$ & $\frac{1}{3} + \frac{1}{4} + \frac{5}{12} = 1$ \\
+$E_8$ & $k=8$ long ($2, 2$) & $A_1(2), E_7(18)$ & $\frac{1}{4} + \frac{3}{4} = 1$ \\
+\bottomrule
+\end{tabular}
+\caption{Selected componentwise ratios. Python checks all 31 root systems; Lean verifies the corresponding aggregate identities for its finite examples.}
+\end{table}
+
+\end{document}

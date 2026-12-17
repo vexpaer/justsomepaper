@@ -1,0 +1,194 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\GHZ}{\mathrm{GHZ}}
+\newcommand{\EPR}{\mathrm{EPR}}
+\newcommand{\RR}{\widetilde{\mathrm R}}
+\newcommand{\QQ}{\widetilde{\mathrm Q}}
+\title{Spectral Conversion Bounds on Triangulated Tensor Networks}
+\author{Ximing Wang}
+\date{December 14, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every properly four-colorable closed surface triangulation, converting face GHZ resources into edge EPR resources requires $\log_D r\ge8-4\sqrt3$. This improves the worst-case equilateral three-block certificate $15/14$ by averaging anisotropic spectral witnesses over the six color merges. We give an exact one-variable optimization for each fixed tripartition and certify that the best three-block obstruction on the icosahedron remains $81/74$. Separately, the standard RVB plaquette tensor has a full-column-rank Koszul flattening in every grouped tensor power, giving border rank at least $3^n+2$ in every power $n\ge1$. The grouped Koszul calculation provides finite and border obstructions on foldable kagome and triangular networks. A separate equilateral block argument gives a strict asymptotic rank gap for the local plaquette and for rank-one perturbations of the alternating tensor away from an explicit cancellation hypersurface. We distinguish the original isomorphism and folding results from the new certificates. No end-to-end Lean formalization is claimed.
+\end{abstract}
+
+\section{Tensor-network and spectral conventions}
+We use the plaquette-resource model of Christandl--Lucia--Vrana--Werner and Christandl--Lysikov--Steffan--Werner--Witteveen~\cite{CLVW,CLSWW}. A fixed finite set of vertices labels the parties. Put a copy of a rank-$r$ GHZ tensor on each triangular face and a rank-$D$ EPR tensor on each graph edge, taking the independent product of their labels at a shared party. Denote the resulting tensors by $\GHZ_r(F)$ and $\EPR_D(E)$. These are resource tensors, not claims about every physical tensor-network state obtained from them by projection. We use restriction, border degeneration and asymptotic restriction in the conventions of~\cite{CLSWW}; $\omega(X,Y)$ is the infimum of input copies per output copy, allowing sublinear overhead, for fixed-network asymptotic restriction. This is not a thermodynamic limit.
+
+The third-order spectral edge region is the exact region of Zhou~\cite[Theorem 4.19]{Zhou}, using the recent tensor geometry~\cite{OpenAIGeom,OpenAIomega,Rectangular}. For every field, its distance matrix $P$ has zero diagonal, $J-2P\succeq0$, and $s=\sum_{i<j}P_{ij}\ge2$; each edge weight lies in $[0,1]$. Its support function for nonnegative weights $x\ge y\ge z$ is
+\[
+ \Psi(x,y,z)=
+ \begin{cases}
+ x+y,&(x+y)z\le xy,\\
+ (xy+xz+yz)^2/(4xyz),&(x+y)z>xy.
+ \end{cases}
+\]
+The second branch is used only for positive $xyz$. The symmetric point $P_{12}=P_{23}=P_{31}=3/4$ is attained. This is not the unit-vector formula with edge weight $1-\langle x_i,x_j\rangle$: the corresponding Gram relation is $P_{ij}=(1-\langle x_i,x_j\rangle)/2$, with the extra sum constraint. The cited spectrum formula gives the exact rectangular exponent for dyadic logarithmic side lengths, and for other integer dimensions by power comparison; our combined network inequalities are not asserted as formalized.
+
+Given any coloring $\pi:V\to\{1,2,3\}$, group the parties by color, keeping an empty color as a trivial party. An edge between colors $i,j$ contributes one $(i,j)$ wire, a bichromatic face contributes one such wire, and a rainbow face contributes one three-site shared label. Monochromatic resources disappear as local factors. Write $e_{ij},b_{ij},t$ for the crossing-edge counts, bichromatic-face counts and rainbow-face count. Multiplicativity and restriction monotonicity give, at every spectral point and for any asymptotic conversion of the stated resources,
+\begin{equation}\label{eq:barrier}
+  \left(t+\sum_{i<j}b_{ij}P_{ij}\right)\log r
+          \ge\left(\sum_{i<j}e_{ij}P_{ij}\right)\log D .
+\end{equation}
+A finite restriction or degeneration must obey the same inequality. Asymptotic rank of the edge network has the standard three-block lower bound $\max_\pi \Psi(e_{12},e_{13},e_{23})$ in base $D$; this is the known graph-tensor bound~\cite{WCLG,Zhou}, not a new general theorem here.
+
+\section{Closed surfaces: exact optimization within three blocks}
+Let every edge belong to exactly two faces, as on a closed simplicial surface. Then for each color pair
+\begin{equation}\label{eq:incidence}
+  2e_{ij}=2b_{ij}+t .
+\end{equation}
+Each bichromatic face contains two edges of its color pair, and a rainbow face contains one of each. In particular, every bipartition sees equal crossing-edge and crossing-face counts. Also the number of incident faces equals the edge degree at each vertex (its link is a cycle); the product-state evaluation of the singleton quantum functionals~\cite{CVZ} gives the same bound $r\ge D$. More generally random independent three-coloring and the equilateral point give the previously considered bound $\log_D r\ge27/26$~\cite{Companion}: the expected graph and face factors are $1/2$ and $13/18$, and $|E|/|F|=3/2$.
+
+\begin{theorem}[Optimized tripartition certificate]\label{thm:optimized}
+For a partition with $t>0$, abbreviate the three crossing counts by $e_1,e_2,e_3$, and set $e_{\max}=\max_i e_i$. The strongest bound from \eqref{eq:barrier} for this partition is
+\[
+ \log_D r\ \ge\ \frac{1}{1-t a_*/2},
+ \qquad \Psi(1-a_*e_1,1-a_*e_2,1-a_*e_3)=2 ,
+\]
+where $a_*$ is the unique root in $(0,1/e_{\max})$. For $t=0$ the partition gives no improvement over $1$. At $t>0$ the equilateral bound is strictly improved whenever the crossing counts are not all equal. With $u_i=1-a_*e_i$ the equation becomes $(u_1u_2+u_1u_3+u_2u_3)^2=8u_1u_2u_3$ on the curved branch.
+\end{theorem}
+\begin{proof}
+Write $T=\sum_i e_iP_i$ and $s=\sum_iP_i$. For $t>0$, \eqref{eq:incidence} gives $e_i\ge t/2>0$, and \eqref{eq:barrier} becomes $\log_D r\ge [1-(t/2)(s-2)/T]^{-1}$. The denominator is positive by the original expression $t+\sum b_iP_i$. The maximum possible $(s-2)/T$ is positive by equilateral evaluation. For any $P_i\le1$, $s-2\le P_i$. If $s>2$, all $P_i>0$ and therefore $T>e_{\max}(s-2)$. Compactness gives an attained maximum $a_*<1/e_{\max}$. The function $a\mapsto\max_P(s-aT)$ is continuous and strictly decreasing since $T\ge2\min_i e_i>0$. Its root at level two equals this maximum; for $a=a_*$ all weights are positive and less than one, so their two largest sum to less than two. The optimum is in the curved branch. For unequal counts the weights at the equilateral value $a_0=1/(3\sum_i e_i)$ are unequal. At $P=(3/4,3/4,3/4)$ the PSD matrix has one simple zero eigenvalue with all-ones eigenvector. Its first-order tangent plane is $s=9/4$, and a nonconstant linear functional on this plane strictly improves on the symmetric point by a small tangent displacement with an $O(\varepsilon^2)$ inward correction. Thus $\Psi(1-a_0e_1,1-a_0e_2,1-a_0e_3)>2$ and $a_*>a_0$. If $t=0$, crossing EPR and bichromatic GHZ counts match by \eqref{eq:incidence}.
+\end{proof}
+
+\begin{theorem}[Six-merge bound]\label{thm:merges}
+If a nonempty closed surface triangulation admits a proper four-coloring, then
+\[
+ \log_D r\ge 8-4\sqrt3=1.0717967697\ldots>15/14 .
+\]
+This is sharp for the class of universal lower bounds based only on these six merged, three-block tests: on the tetrahedral triangulation all six tests have this value. It is not an exact threshold for unrestricted conversion.
+\end{theorem}
+\begin{proof}
+Let $E_0=|E|$. Merge one of the six unordered color pairs. Use weight $p$ on the crossing pair of the two unmerged colors and the same weight $q$ on each of the other two pairs in the merged configuration. Equation~\eqref{eq:incidence} gives the face score $T-t(s-2)/2$ with $s=p+2q$. Each original edge is deleted in one merge, is the unmerged-pair edge once, and has weight $q$ in four merges. Each original face has three distinct colors and stays rainbow in exactly three merges. Summing all six inequalities therefore gives $\log_D r\ge [1-(s-2)/(p+4q)]^{-1}$, since $3|F|=2E_0$. By symmetry and convexity of the exact three-site region, the maximizing point for weights $(1,2,2)$ in Theorem~\ref{thm:optimized} can be taken with the two doubled coordinates equal. For a candidate $a$ near the root, the support is $(3-4a)^2/(4(1-a))$ (the weights are $1-a,1-2a,1-2a$); its root at two is $a=(2-\sqrt3)/4$. This gives $1/(1-a)=8-4\sqrt3$. For the tetrahedron every merge has these same edge counts and $t=2$, proving sharpness within the specified tests. Without averaging, merging a pair that spans a fraction $\delta\le1/6$ of edges and using $P_i=3/4$ still gives the useful individual bound $9(1-\delta)/(8-6\delta)$.
+\end{proof}
+
+\paragraph{Icosahedron.}
+We identify vertices as a top pole $0$, upper ring $1,\ldots,5$, lower ring $6,\ldots,10$, and a bottom pole $11$; the ring and joining edges are defined in the verifier. Exhaustive enumeration with the first vertex fixed at color zero covers $3^{11}$ colorings. The $303$ distinct profiles with $t>0$ are checked in exact rational arithmetic. For each profile, set $a=14/(81t)$. If $a\ge1/e_{\max}$ the upper bound on its root is immediate; otherwise check $\Psi(1-ae_1,1-ae_2,1-ae_3)\le2$. Equality occurs only at sorted counts $(9,9,9)$ with $t=14$, for instance at $(0,0,1,2,1,2,1,2,0,1,0,2)$. Thus $81/74$ is exactly the largest three-block lower certificate for this conversion, not an upper bound on the required rate. The best three-block graph exponent is $81/4$ and the maximum bipartite cut is $20$.
+
+\section{Anisotropic foldable networks and edge-count conventions}
+On a properly three-colored triangle hypergraph in which every triangle uses three colors, place an EPR resource of logarithmic side lengths $(a,b,c)\log D$ per face, with $a\ge b\ge c>0$ assigned consistently to the three color pairs. With integer local dimensions (or asymptotic logarithmic dimensions via rounding of powers), the grouped network is a product of identical rectangular matrix multiplication tensors. Independent plaquette conversions give the upper bounds, and grouping provides the corresponding lower bounds. Thus the reverse rate from a per-face $\GHZ_D$ network to the EPR network is $\Psi(a,b,c)$, and the forward rate is $1/(b+c)$ by the tight rectangular tensor subrank formula; see~\cite{CLSWW,Zhou} for the local and grouping ingredients. This yields the usual rectangular phase boundary $c=ab/(a+b)$ and the isotropic round-trip product $9/8$.
+
+Here the EPR resource above is counted per face incidence, so adjoining plaquettes may both contribute a wire along the same geometric edge. On a closed, three-colored surface with only one EPR resource on each geometric edge, the effective exponents per face are instead $(a/2,b/2,c/2)$: distribute the corresponding label among its two incident faces in even tensor powers and regroup the two labels at the edge endpoints. Thus the reverse and forward rates are respectively $\Psi(a,b,c)/2$ and $2/(b+c)$, and the product is unchanged. In particular, the required isotropic $r$ is $D^{9/4}$ per face-incidence EPR convention and $D^{9/8}$ per singly counted closed-surface edge convention.
+
+For the exact folding models in~\cite[Theorem 11]{CLSWW}, the Koszul bounds compare to the \emph{face-incidence} convention: $r^2\ge2D^4-D^2$ (kagome), or $r^6\ge2D^{12}-D^6$ (their triangular model). The stronger asymptotic spectral obstruction implies the same $r\ge D^{9/4}$ in both incidence models if the stated three-color fold exists. Integer-ceiling dominance over those finite bounds holds for $D\ge5$ and $D\ge3$, respectively: lower-bound the difference by $D^2(D^{1/4}-2^{1/2})$ or $D^2(D^{1/4}-2^{1/6})$, each greater than one starting at the indicated endpoint and increasing thereafter. No comparison is made between incompatible edge conventions.
+
+\section{RVB: all powers, finite and border obstruction}
+Over $\C$ put $\lambda_t=\sum_{i,j,k=0}^2\epsilon_{ijk}|ijk\rangle+t|222\rangle$, $t\ne0$, with the RVB tensor $\lambda=\lambda_1$ from~\cite{CLSWW}. With $D(\varepsilon)=\mathrm{diag}(1,1,\varepsilon)$ one has
+\[
+  \varepsilon^{-1}D(\varepsilon)^{\otimes3}\lambda_t
+       = A_3+t\varepsilon^2|222\rangle.
+\]
+Thus $\lambda_t$ degenerates to the alternating tensor $A_3$ and $\QQ(\lambda_t)=3$ by the tight-support subrank formula for $A_3$ and the dimension upper bound. The cited single-plaquette $\EPR_2$ triangle degeneration to $\lambda$~\cite[Section 5.3]{CLSWW} gives $\RR(\lambda)\le2^{9/4}$. The same bound applies to $\lambda_t$ over $\C$: by a common diagonal rescaling in the three modes and overall rescaling, any nonzero $t$ can be changed to $1$.
+
+\begin{theorem}[Perturbation bounds]
+\label{thm:rank-one}
+Let $V=\F^3$ and let $A_3$ be the alternating tensor on $V$,
+where the coefficients are reduced in $\F$.
+For $S=A_3+u\otimes v\otimes w$ one has $\QQ(S)=3$ over every field.
+If $1+\det[u\ v\ w]\ne0$, then
+\[
+     \RR(S)\ge 3\cdot2^{1/12}>3.
+\]
+The same rank and subrank conclusions hold for $A_3+P$ with
+any $P\in U^{\otimes3}$ and any two-dimensional $U\subset V$.
+The strict rank comparison is not asserted on the cancellation
+hypersurface $1+\det[u\ v\ w]=0$.
+\end{theorem}
+\begin{proof}
+First consider any tensor with nonzero coefficients on all six
+permutation entries of $(0,1,2)$, and no other entries.
+Split each mode into $\langle e_0\rangle$ and
+$\langle e_1,e_2\rangle$. The outer support contains precisely
+the three permutations of $(0,1,1)$. The inner blocks are
+$2\times2$ anti-diagonal matrices with both entries nonzero,
+hence all are rank-two bipartite resources on their respective
+pairs. The equilateral spectral point values each at $2^{3/4}$.
+Use uniform outer block frequencies. The marginal types uniquely
+determine those frequencies, and the scalar tight monomial
+subrank argument, lifted blockwise as in~\cite{WCapped,CVZ},
+yields $2^{h_2(1/3)}2^{3/4}=3\cdot2^{1/12}$.
+This balanced laser calculation for the corresponding symmetric
+small-CW tensor is prior~\cite[Remark~7.2]{Tomar}; the same
+argument just given does not depend on the six nonzero coefficients.
+The permutation support is itself tight since $i+j+k=3$
+with injective weights, and uniform measure on either parity
+class attains subrank three.
+
+If $P$ is supported on a plane, apply a common invertible basis
+change in all three modes, so that $U=\langle e_0,e_1\rangle$.
+The alternating part is multiplied by the nonzero determinant
+of the change of basis. Scale both plane vectors by $\varepsilon$
+and keep the complement unchanged. The alternating part has degree
+two in $\varepsilon$ and every term in $P$ has degree three.
+Division by $\varepsilon^2$ and degeneration give $A_3$ up to
+scalar. This includes the rank-one case with dependent $u,v,w$.
+
+For independent $u,v,w$, apply the common basis change carrying
+them respectively to $e_0,e_1,e_2$ and normalize the alternating
+coefficient. The tensor becomes
+$A_3+\det[u\ v\ w]|012\rangle$. It has all six nonzero permutation
+entries except when $1+\det[u\ v\ w]=0$. In that case it still
+contains the intact odd parity class, and the tight theorem gives
+subrank three even though the rank bound using all three invertible
+blocks no longer applies. The ambient dimension bounds subrank
+by three in all cases.
+\end{proof}
+
+For the complex local RVB plaquette $\lambda_t$, this gives
+\[
+ 3=\QQ(\lambda_t)<3\cdot2^{1/12}\le\RR(\lambda_t)\le 2^{9/4}.
+\]
+It is therefore strictly asymptotically irreversible as a
+\emph{single plaquette}; in the usual GHZ rate convention the
+product of the two rates is at least $1+1/(12\log_2 3)$.
+This is separate from the finite lattice-fold obstruction below.
+
+
+
+\begin{theorem}\label{thm:rvb}
+For every $n\ge1$, the $p=1$ Koszul flattening of the grouped tensor $\lambda_t^{\otimes n}$ is injective. Therefore
+\[
+ \underline{\mathrm R}(\lambda_t^{\otimes n})\ge 3^n+2 .
+\]
+The same matrix proof works in any field of characteristic different from two with $t\ne0$ (taking border rank over its algebraic closure).
+\end{theorem}
+\begin{proof}
+For slice maps $M_i:B^*\to C$, the kernel of this flattening is the collection of tuples $(v_i)$ with $M_i v_j=M_j v_i$ for all $i,j$. If a slice $M_*$ is invertible, set $A_i=M_*^{-1}M_i$. Then $v_i=A_i v_*$ for all $i$, and every commutator $[A_i,A_j]$ annihilates $v_*$. One invertible commutator implies injectivity. For $\lambda_t$ use $M_2$ with determinant $t$; in the two remaining normalized slices the commutator equals $\mathrm{diag}(-1/t,-1/t,2/t)$ (or its transpose with opposite sign, depending on the slice convention). In the $n$th grouped power use $M_2^{\otimes n}$ and the two slices that change only the first tensor factor. The same commutator tensored with $I_{3^{n-1}}$ is invertible. For local dimension $d=3^n$, this flattening has rank $d^2$ and on a rank-one tensor has rank at most $d-1$ (wedge with a fixed vector). Matrix rank cannot increase under degeneration, so this gives $\underline{\mathrm R}\ge\lceil d^2/(d-1)\rceil=d+2$.
+\end{proof}
+
+\begin{corollary}
+On the kagome and triangular folding families of~\cite[Lemma 10 and Theorem 11]{CLSWW}, the rank-three GHZ plaquette network does not degenerate to the RVB plaquette network. The generalized flattenings give $r^2\ge11$ and $r^6\ge731$ respectively; in both cases $r\ge4$ for integer $r$. These lattice conclusions use finite folding. We do not infer the unrestricted lattice asymptotic rate from the separate local result.
+\end{corollary}
+\begin{proof}
+The cited fold replaces the target plaquette tensor by its grouped second or sixth power. The generalized flattening bound with the above map is $r^k\ge (3^k)^2/(3^k-1)$ for $k=2$ or $6$. Since $r^k$ is an integer, it is at least $3^k+2$. The all-power lower bound has $n$th root tending to $3$, so this Koszul bound by itself cannot establish a strict asymptotic rank gap.
+\end{proof}
+
+\section{Euclidean mean-width and verification scope}
+The genuine Euclidean normalized price system is distinct from the three-site non-Euclidean extremal spectral points. Gaussian projection and the layer-cake formula express its normalized shared-label values as a probability mixture of bipartition cuts~\cite[Section 4.3]{Zhou}. For any weights on EPR edges and GHZ hyperedges the ratio of their total Euclidean prices is therefore no larger than the best ratio of crossing weights on one cut (if a zero denominator cut has positive numerator, the bound is infinite). This follows by integrating both crossing functions against the same positive threshold measure. In particular it cannot close the obstruction gap on a closed surface, where the cut ratios equal one whenever the denominator is nonzero. We credit this observation to the mean-width and cut-mixture results already in the cited sources.
+
+The verification scripts replay every icosahedral partition, exact scalar comparisons for the six-merge formula, the Koszul slice matrices, and the alternating-support coefficient checks. They do not assert Lean verification, optimality outside the prescribed three-site tests, or the unknown unrestricted RVB exponent. AI assistance was used in proof exploration and checks.
+
+\begin{thebibliography}{9}
+\bibitem{CLVW} M.~Christandl, A.~Lucia, P.~Vrana and A.~H.~Werner, \emph{Tensor network representations from the geometry of entangled states}, SciPost Phys. 9, 042 (2020), \href{https://doi.org/10.21468/SciPostPhys.9.3.042}{DOI}.
+\bibitem{CLSWW} M.~Christandl, V.~Lysikov, V.~Steffan, A.~H.~Werner and F.~Witteveen, \emph{The resource theory of tensor networks}, Quantum 8, 1560 (2024), \href{https://arxiv.org/abs/2307.07394v3}{arXiv:2307.07394v3}.
+\bibitem{Zhou} H.~Zhou, \emph{Asymptotic spectral geometry and the complexity of tensors}, \href{https://arxiv.org/abs/2611.38525v3}{arXiv:2611.38525v3}.
+\bibitem{WCLG} Z.~Wang, Y.~Cao, H.~Li and X.-S.~Gao, \emph{Three-block bounds for the asymptotic rank of weighted graph tensors}, \href{https://arxiv.org/abs/2611.37796v1}{arXiv:2611.37796v1}.
+\bibitem{CVZ} M.~Christandl, P.~Vrana and J.~Zuiddam, \emph{Universal points in the asymptotic spectrum of tensors}, J. Amer. Math. Soc. 36 (2023), 31--79, \href{https://arxiv.org/abs/1709.07851}{arXiv:1709.07851}.
+\bibitem{OpenAIGeom} OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors}, Nov. 24, 2026, \href{https://github.com/openai/math/blob/main/lean/docs/379.md}{manuscript and formalization scope}.
+\bibitem{OpenAIomega} OpenAI, \emph{The matrix multiplication exponent is nine fourths}, Nov. 24, 2026, \href{https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf}{manuscript}.
+\bibitem{Rectangular} P.~Uzna\'nski, \emph{Rectangular matrix multiplication from shared-leg entropy}, \href{https://arxiv.org/abs/2610.10494}{arXiv:2610.10494}; A.~Amanov, M.~van den Berg and J.~Zuiddam, \emph{Multiplying matrices via polynomials: exposition and barriers}, \href{https://arxiv.org/abs/2610.30054}{arXiv:2610.30054}.
+\bibitem{Companion} X.~Wang, \emph{Hypergraph SLOCC irreversibility and CAT(0) spectral geometry}, \url{https://github.com/vexpaer/justsomepaper/tree/main/papers/hypergraph-slocc-irreversibility-cat0}.
+\bibitem{WCapped} X.~Wang, \emph{Rank and subrank of excitation-capped W tensors},
+Lemma~1.1 and Section~2,
+\url{https://github.com/vexpaer/justsomepaper/tree/a5bc92a32de5dc8d1a2beba00947c277a6f57c30/papers/excitation-capped-w-state-bjorklund-kaski-asymptotic-rank}.
+\bibitem{Tomar} T.~S.~Tomar, \emph{Euclidean prices for tensors and graphs}, v4,
+\href{https://hexagonmath.org/2612.00226v4}{Hexagon 2612.00226v4}.
+\end{thebibliography}
+\end{document}

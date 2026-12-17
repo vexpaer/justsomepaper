@@ -1,0 +1,73 @@
+name: Erdős 845 binary-base density threshold
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/erdos-845-smooth-sum-density/binary-exceptions*'
+      - 'papers/erdos-845-smooth-sum-density/verify-binary-exceptions.py'
+      - '.github/workflows/erdos-845-binary-exceptions.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: erdos-845-binary-exceptions-release
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: papers/erdos-845-smooth-sum-density
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Replay exact residue and phase calculations
+        run: |
+          set -euo pipefail
+          diff -u binary-exceptions-replay.log <(python3 verify-binary-exceptions.py)
+      - name: Verify manuscript and archive full project
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq texlive-latex-recommended poppler-utils
+          pdflatex -output-directory="$RUNNER_TEMP" -interaction=nonstopmode -halt-on-error binary-exceptions.tex
+          pdflatex -output-directory="$RUNNER_TEMP" -interaction=nonstopmode -halt-on-error binary-exceptions.tex
+          pdftotext -f 1 -l 1 binary-exceptions.pdf "$RUNNER_TEMP/title-tracked.txt"
+          pdftotext -f 1 -l 1 "$RUNNER_TEMP/binary-exceptions.pdf" "$RUNNER_TEMP/title-build.txt"
+          grep -F 'Ximing Wang' "$RUNNER_TEMP/title-tracked.txt" "$RUNNER_TEMP/title-build.txt"
+          grep -F 'The density-one threshold for every odd radix with binary base' "$RUNNER_TEMP/title-tracked.txt" "$RUNNER_TEMP/title-build.txt"
+          mkdir release
+          cp binary-exceptions.pdf wide-radix.pdf finite-scale.pdf complete-atomic-spectrum.pdf optimal-ratio.pdf subcritical.pdf release/
+          archive="$PWD/release/erdos-845-smooth-sum-density-v2.6.0.zip"
+          git -C "$GITHUB_WORKSPACE" archive --format=zip --output="$archive" "$GITHUB_SHA" papers/erdos-845-smooth-sum-density
+          unzip -tq "$archive"
+          for f in binary-exceptions.tex binary-exceptions.pdf binary-exceptions-replay.log verify-binary-exceptions.py; do
+            unzip -p "$archive" "papers/erdos-845-smooth-sum-density/$f" | cmp - "$f"
+          done
+          (cd release && sha256sum *.pdf *.zip >SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: erdos-845-v2.6.0
+          if-no-files-found: error
+          path: papers/erdos-845-smooth-sum-density/release/*
+  release:
+    if: github.repository == 'vexpaer/justsomepaper' && github.ref == 'refs/heads/main'
+    needs: check
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: erdos-845-v2.6.0
+      - name: Publish verified supplement
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=erdos-845-smooth-sum-density-v2.6.0
+          sha256sum -c SHA256SUMS
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 0; fi
+          gh release create "$tag" binary-exceptions.pdf wide-radix.pdf finite-scale.pdf complete-atomic-spectrum.pdf optimal-ratio.pdf subcritical.pdf "$tag.zip" SHA256SUMS --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Erdős #845: exact density-one spread for all odd radices with binary base" --notes "Complete density-one threshold in the binary-base, bounded-multiplicity generalization. The threshold solves C(2C−3)=D_q, with D_3=128/27, D_7=8, and D_q=q otherwise. Strict and closed spreads hold at equality. Includes exact q=3 cover and obstruction certificates, the analytic q=7 and q=15 proofs, and all prior companion papers. Not an eventual-uniform classification and no new Lean scope."

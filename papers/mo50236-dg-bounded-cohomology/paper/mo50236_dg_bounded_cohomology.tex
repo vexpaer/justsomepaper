@@ -1,0 +1,211 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage[margin=1in]{geometry}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\A}{\mathsf A}
+\newcommand{\M}{\mathsf M}
+\newcommand{\B}{\mathsf B}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\dA}{d_{\A}}
+\newcommand{\dM}{d_{\M}}
+
+\title{A Truncation Theorem for Mixed-Sign DG-Modules with Square-Zero Degree-One Part}
+\author{Ximing Wang}
+\date{12 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $\A$ be a cohomologically graded differential graded algebra satisfying
+$\A^i=0$ for $i\geq 2$, $\dA(\A^0)=0$, and $\A^1\A^1=0$.
+We prove that every bounded-above left DG-$\A$-module $\M$ whose cohomology
+vanishes below degree $a$ admits, for each $p<a$, an explicit acyclic DG-submodule
+$K_p$. The quotient $\M/K_p$ is supported in the finite interval $[p,b]$, where
+$b$ is any upper bound for the degrees of $\M$, and the quotient map is a
+quasi-isomorphism. This gives a partial answer to MathOverflow question 50236
+for a mixed-sign class of DG-algebras. The proof is constructive and uses only
+one-sided degree estimates and the square-zero hypothesis in degree $+1$.
+\end{abstract}
+
+\section{Introduction}
+
+MathOverflow question 50236 asks when a DG-module with bounded cohomology is
+quasi-isomorphic to a strictly bounded DG-module. Standard truncation arguments
+settle important one-sided cases. For nonpositive DG-algebras, smart truncations
+preserve the DG-module structure; see, for example, Yekutieli~\cite[Section 1.4]{Yekutieli}.
+For nonnegative DG-algebras, related truncations are available under splitting
+hypotheses; the case where $\A^0$ is semisimple is treated in
+Mao--Wu~\cite[Section 1.6]{MaoWu}.
+
+The mixed-sign situation is more delicate because positive-degree elements can
+raise the degree while negative-degree elements lower it. We isolate a case in
+which the positive part is concentrated in degree one and is square-zero. In
+that setting, the obstruction to a naive truncation can be absorbed into an
+explicit acyclic submodule. The result below is a scoped contribution to
+question 50236; it does not classify arbitrary mixed-sign DG-algebras.
+
+\section{Conventions and statement}
+
+All gradings are cohomological. Let $\A=\bigoplus_{i\in\Z}\A^i$ be a unital
+associative DG-algebra with differential $\dA$ of degree $+1$, and let $\M$
+be a left DG-$\A$-module. Thus, for homogeneous $c\in\A^i$ and $m\in\M^j$,
+\[
+  \dM(cm)=\dA(c)m+(-1)^i c\dM(m).
+\]
+Write $B^p(\M)=\im(\dM^{p-1}:\M^{p-1}\to\M^p)$.
+
+\begin{theorem}[Mixed-sign degree-one truncation]\label{thm:main}
+Assume that
+\begin{enumerate}[label=(\roman*)]
+  \item $\A^i=0$ for every $i\geq 2$;
+  \item $\dA(\A^0)=0$;
+  \item $\A^1\A^1=0$.
+\end{enumerate}
+Let $\M$ be a DG-$\A$-module such that $\M^n=0$ for $n>b$ and
+$H^n(\M)=0$ for every $n<a$. For any integer $p<a$, define a graded subgroup
+$K_p\subseteq\M$ by
+\[
+K_p^n=\begin{cases}
+  \M^n, & n<p,\\
+  B^p(\M)+\A^1\M^{p-1}, & n=p,\\
+  \A^1 B^p(\M), & n=p+1,\\
+  0, & n>p+1.
+\end{cases}
+\]
+Then $K_p$ is an acyclic DG-$\A$-submodule. Consequently, the quotient
+$\M/K_p$ is supported in $[p,b]$ and the canonical map
+$\M\longrightarrow\M/K_p$ is a quasi-isomorphism.
+\end{theorem}
+
+\section{Proof}
+\begin{proof}
+We verify that $K_p$ is closed under the differential and the $\A$-action,
+then prove acyclicity.
+
+\subsection{Differential closure}
+For $n<p-1$, differential closure is immediate from $K_p^n=\M^n$.
+For $n=p-1$, one has $\dM(\M^{p-1})=B^p(\M)\subseteq K_p^p$.
+If $z\in K_p^p$, write
+\[
+  z=\dM(u)+\sum_i c_i m_i,
+  \qquad u,m_i\in\M^{p-1},\quad c_i\in\A^1.
+\]
+Since $\dA(c_i)\in\A^2=0$,
+\[
+  \dM(z)=-\sum_i c_i\dM(m_i)\in\A^1B^p(\M)=K_p^{p+1}.
+\]
+For $c\in\A^1$ and $u\in\M^{p-1}$,
+\[
+  \dM(c\dM(u))=\dA(c)\dM(u)-c\dM^2(u)=0,
+\]
+so $\dM(K_p^{p+1})=0$.
+
+\subsection{$\A$-module closure}
+It is enough to check homogeneous $c\in\A^i$. If $i\geq2$, then $c=0$.
+
+Suppose first that $i<0$. When the input lies in degree at most $p$, the
+product has degree strictly below $p$, where $K_p$ is all of $\M$.
+The only remaining case is an input in $K_p^{p+1}=\A^1B^p(\M)$ and $i=-1$.
+For $c_{-1}\in\A^{-1}$, $c_1\in\A^1$, and $u\in\M^{p-1}$,
+associativity of the module action gives
+\[
+ c_{-1}(c_1\dM(u))=(c_{-1}c_1)\dM(u)
+ =\dM((c_{-1}c_1)u),
+\]
+because $c_{-1}c_1\in\A^0$ and $\dA(\A^0)=0$. This lies in $B^p(\M)$.
+If $i\leq-2$, the product has degree at most $p-1$ and is again in $K_p$.
+
+For $i=0$, multiplication preserves degree. The identities
+\[
+ c_0\dM(u)=\dM(c_0u),\qquad
+ c_0(c_1m)=(c_0c_1)m,\qquad
+ c_0(c_1\dM(u))=(c_0c_1)\dM(u)
+\]
+show that the three nonzero pieces of $K_p$ are preserved; here
+$\dA(c_0)=0$ and $c_0c_1\in\A^1$.
+
+For $i=1$, elements in degrees below $p-1$ are sent to degrees below $p$.
+The degree-$p-1$ piece is sent into $\A^1\M^{p-1}\subseteq K_p^p$.
+At degree $p$, the image is contained in
+\[
+ \A^1B^p(\M)+(\A^1)^2\M^{p-1}=\A^1B^p(\M)=K_p^{p+1}.
+\]
+At degree $p+1$, the image is zero because $(\A^1)^2=0$.
+Thus $K_p$ is a DG-$\A$-submodule.
+
+\subsection{Acyclicity}
+For $n<p$, the degree-$n$ cycles and boundaries of $K_p$ agree with those
+of $\M$, because $K_p^n=\M^n$ and $K_p^{n-1}=\M^{n-1}$. Hence
+$H^n(K_p)=H^n(\M)=0$.
+
+At degree $p$, let $z=\dM(u)+w\in K_p^p$ be a cocycle, with
+$w\in\A^1\M^{p-1}$. Then $\dM(w)=0$. Since $p<a$, the hypothesis
+$H^p(\M)=0$ implies $w\in B^p(\M)$. Therefore $z\in B^p(\M)$, which
+is the image of $\dM:K_p^{p-1}\to K_p^p$.
+
+At degree $p+1$, every generator $c_1\dM(u)$ of $\A^1B^p(\M)$ satisfies
+\[
+ c_1\dM(u)=-\dM(c_1u),
+\]
+since $\dA(c_1)=0$ follows from $\A^2=0$. Moreover
+$c_1u\in\A^1\M^{p-1}\subseteq K_p^p$. Thus every element of
+$K_p^{p+1}$ is a boundary in $K_p$. In degrees above $p+1$, $K_p$ is zero.
+This proves that $K_p$ is acyclic.
+
+Finally, $K_p^n=\M^n$ for $n<p$, while $\M^n=0$ for $n>b$.
+Hence $\M/K_p$ is supported in $[p,b]$. The short exact sequence of
+DG-modules
+\[
+  0\longrightarrow K_p\longrightarrow\M\longrightarrow\M/K_p\longrightarrow0
+\]
+and the acyclicity of $K_p$ show that the quotient map is a quasi-isomorphism.
+\end{proof}
+
+\begin{remark}
+Taking $p=a-1$ yields a bounded model supported in $[a-1,b]$.
+The theorem does not assert that a model supported in $[a,b]$ always exists.
+The original classification question for general mixed-sign DG-algebras remains
+open beyond the hypotheses above.
+\end{remark}
+
+\section{Relation to prior truncation results}
+
+For nonpositive DG-algebras, the differential of a DG-module is linear over
+$\A^0$, and the standard smart truncations preserve the DG-module structure;
+see Yekutieli~\cite[Section 1.4]{Yekutieli}. For nonnegative DG-algebras,
+Mao--Wu~\cite[Section 1.6]{MaoWu} explain the obstruction to naive truncation
+and give a construction when $\A^0$ is semisimple. These results do not state
+Theorem~\ref{thm:main}: here $\A$ may have arbitrarily negative degrees,
+$\A^0$ need not be semisimple, and a nonzero degree-one part is allowed under
+the square-zero condition.
+
+\begin{thebibliography}{9}
+\bibitem{Yekutieli}
+A. Yekutieli, \emph{Duality and Tilting for Commutative DG Rings},
+arXiv:1312.6411v4, 2016, Section 1.4.
+\url{https://arxiv.org/abs/1312.6411}.
+
+\bibitem{MaoWu}
+X.-F. Mao and Q.-S. Wu, \emph{Homological Invariants for Connected DG Algebras},
+Communications in Algebra 36 (2008), no. 8, 3050--3072.
+\url{https://doi.org/10.1080/00927870802110870}.
+
+\bibitem{MO50236}
+MathOverflow question 50236, \emph{For which dg-algebras is a dg-module with bounded
+cohomology quasi-isomorphic to a bounded dg-module?}
+\url{https://mathoverflow.net/questions/50236/for-which-dg-algebras-is-a-dg-module-with-bounded-cohomology-quasi-isomorphic-to}.
+\end{thebibliography}
+
+\end{document}

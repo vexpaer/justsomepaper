@@ -1,0 +1,1629 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage[margin=1in]{geometry}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=green!45!black,
+  urlcolor=blue!70!black
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Rrank}{\mathrm{R}}
+\newcommand{\Rbr}{\underline{\mathrm{R}}}
+\newcommand{\Rtilde}{\widetilde{\mathrm{R}}}
+\newcommand{\CW}{\mathrm{CW}}
+\newcommand{\sgn}{\mathrm{sgn}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\HH}{H}
+
+\title{Super-Flattening Asymptotic Rank of Balanced Tripartitioning Tensors and Tripartite Fermionic Slater States}
+\author{Ximing Wang\thanks{With AI-assisted mathematical discovery and independent 50-digit symbolic/numerical verification.}}
+\date{December 13, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give explicit lower bounds above flattening rank for the balanced
+tripartitioning tensor $P_d$ and its signed exterior-multiplication
+version. For every fixed $d\geq1$ the bound is $\binom{3d}{d}$ times
+$2^{(\omega_\F-2)2d\lfloor3d/2\rfloor/(3(3d-1))}$. It follows
+directly from powers of the tensor of size $d$, not from a
+sequence-exponent identity. A nested three-plus-three split improves
+the fixed-size $d=2$ dimension exponent to $>1.05809046$, and
+triple blocks improve the closed pair bound for every $d\ge2$
+when $\omega_\F>2$. Mixing quartets and triples improves the
+uniform triple bound for every $d\ge4$. Adaptive block merging
+then improves the uniform quartet/triple bound strictly for every
+$d\ge4$. At $\omega_\F=9/4$ the fixed-size exponents for $d=3,4,5,8$
+exceed $1.05457674,1.05434296,1.05201355,1.05108600$. Conditional product tilts give a strict improvement in a nontrivial occupancy shape for every even block size at least six. Exact rare-label split optimization exceeds the entire uniform
+wire-stopping tree class, giving a sequence rate greater than
+$0.96011415-o(1)$ per element and dimension exponent greater than
+$1.04553905-o(1)$ at the reported OpenAI value
+$\omega_\F=9/4$. This concerns the rank parameter used by
+Kronecker-scaling algorithms, not general permanent circuit complexity.
+Liu independently obtained a stronger coefficient-one sequence lower
+bound on the same unsigned tensors, so the laser rate is not a
+best-known growing-family bound.
+\end{abstract}
+
+\section{Introduction}
+
+Let $\F$ be an arbitrary field, and let $T \in \F^{d_1}\otimes \F^{d_2}\otimes \F^{d_3}$ be an order-$3$ tensor.
+Its \emph{tensor rank} $\Rrank_\F(T)$ is the minimum $r$ such that $T$ is a sum of $r$ simple tensors, and its \emph{asymptotic rank} is
+\[
+  \Rtilde_\F(T) \;:=\; \lim_{N\to\infty} \Rrank_\F(T^{\otimes N})^{1/N} \;=\; \inf_{N\ge 1} \Rrank_\F(T^{\otimes N})^{1/N}.
+\]
+We study two closely related, maximally symmetric order-$3$ tensor families of shape $D_m \times D_m \times D_m$, where $D_m = \binom{3m}{m} = \Theta(m^{-1/2} (27/4)^m) = 2^{(3\HH(1/3) - o(1))m}$ and $\HH(\lambda) = -\lambda\log_2\lambda - (1-\lambda)\log_2(1-\lambda)$ denotes binary entropy ($\HH(1/3) = \log_2 3 - \frac{2}{3} = 0.9182958340\ldots$):
+
+\begin{enumerate}
+  \item \textbf{Balanced tripartitioning tensors.} For each $m \ge 1$,
+  \[
+    P_m(x,y,z) \;:=\; \sum_{\substack{A\sqcup B\sqcup C = [3m] \\ |A|=|B|=|C|=m}} x_A \, y_B \, z_C \;\in\; \F^{D_m} \otimes \F^{D_m} \otimes \F^{D_m},
+  \]
+  where $[3m] := \{1,2,\dots,3m\}$ and basis vectors are indexed by $m$-element subsets of $[3m]$.
+  Introduced in fine-grained complexity by Pratt~\cite{Pratt2024} (STOC 2024) and analyzed systematically by Bj\"orklund, Kaski, Koana, and Nederlof~\cite{BKKN2026} (ICALP 2026), the sequence $P_\N = (P_m)_{m\ge 1}$ has exponent
+  \[
+    \sigma_\F(P_\N) \;:=\; \inf\Bigl\{\sigma > 0 : \Rrank_\F(P_m) \le D_m^{\sigma + o(1)}\Bigr\} \;=\; \limsup_{m\to\infty} \frac{\log_2 \Rtilde_\F(P_m)}{\log_2 D_m}.
+  \]
+  Matrix flattening and inclusion--exclusion (Ryser's formula) give the elementary interval
+  \[
+    1 \;\le\; \sigma_\F(P_\N) \;\le\; \HH(1/3)^{-1} \;=\; \frac{1}{\log_2 3 - 2/3} \;=\; 1.0889736868\ldots
+  \]
+  Theorem~1.3 of~\cite{BKKN2026} shows that for every $\varepsilon > 0$, the $n\times n$ matrix permanent admits uniform arithmetic circuits of size $O(2^{\HH(1/3)(\sigma_\F(P_\N)+\varepsilon)n})$, beating Ryser's $2^n$ whenever $\sigma_\F(P_\N) < \HH(1/3)^{-1}$.
+  BKKN Theorem~3.3 identifies the two sequence exponents. It does not give an infimum identity over every fixed size.
+  Liu~\cite[Theorem~3.2]{LiuCircuit} proved
+  $2^{3m}/\binom{m+2}{2}^{3}\leq\Rtilde_\F(P_m)$, so the
+  unsigned sequence exponent is already $1/\HH(1/3)$.
+  The numerical value of that lower bound is below flattening at $m=2$.
+  His signed planar-price bound also has leading coefficient one
+  (divide the price by the half-perimeter at the three regular sites
+  to obtain a spectral lower bound, over the algebraic closure if
+  necessary). No signed inclusion--exclusion upper bound is inferred
+  here. Our sequence estimates are independent laser bounds and do not
+  improve these leading coefficients. The fixed small-size constants,
+  the direct construction, and the explicit exponent dependence are
+  separate contributions.
+
+  \item \textbf{Tripartite $m$-fermion Slater determinant states (exterior multiplication tensors).}
+  Consider the $3m$-party antisymmetric quantum state (normalized Slater determinant of $3m$ fermions in $3m$ modes)
+  \[
+    \ket{\mathcal{A}_{3m}} \;=\; \frac{1}{\sqrt{(3m)!}} \sum_{\pi \in S_{3m}} \sgn(\pi)\, \ket{\pi(1)}\otimes \cdots \otimes \ket{\pi(3m)} \;\in\; (\C^{3m})^{\otimes 3m}.
+  \]
+  Grouping the $3m$ qudits into three equal parties $A, B, C$ of $m$ qudits each yields (up to nonzero normalization) the skew-symmetric balanced tripartitioning tensor
+  \[
+    P_m^{\mathrm{skew}}(x,y,z) \;:=\; \sum_{\substack{A\sqcup B\sqcup C = [3m] \\ |A|=|B|=|C|=m}} \sgn(A,B,C)\, x_A \, y_B \, z_C \;\in\; \Lambda^m(\F^{3m})^{\otimes 3},
+  \]
+  where $\sgn(A,B,C) \in \{\pm 1\}$ is the sign of the permutation obtained by concatenating the sorted elements of $A$, $B$, and $C$.
+  Equivalently, $P_m^{\mathrm{skew}}$ is the canonical trilinear exterior multiplication form $\Lambda^m(\F^{3m}) \times \Lambda^m(\F^{3m}) \times \Lambda^m(\F^{3m}) \to \Lambda^{3m}(\F^{3m}) \cong \F$.
+  Over $\mathbb C$, the logarithm base two of $\Rtilde_\C(P_m^{\mathrm{skew}})$ gives the exact asymptotic GHZ-bit preparation rate under SLOCC.
+  The flattening lower bound is $D_m=\binom{3m}{m}$.
+\end{enumerate}
+
+\subsection{Main results}
+
+Our results leverage the reported determination of the matrix multiplication exponent $\omega_\F = 9/4$ over every field $\F$ via Euclidean geometry in the asymptotic spectrum of tensors~\cite{OpenAI379,OpenAI94}.
+To keep every dependency explicit, we state our general bounds as functions of $\omega_\F \ge 2$ and then specialize to $\omega_\F = 9/4$.
+
+\begin{theorem}[Direct bound for every fixed size]\label{thm:fixed}
+For any fixed integer $d\geq 1$, write $D_d=\binom{3d}{d}$ and
+$b_d=\lfloor 3d/2\rfloor$. Over any field, both the unsigned and the signed
+tensor $T_d$ satisfy
+\[
+  \Rtilde_\F(T_d)\ \geq\
+  D_d\, 2^{(\omega_\F-2)\,\frac{2d b_d}{3(3d-1)}}.
+\]
+In particular, $\omega_\F=9/4$ gives strict super-flattening for every
+individual $d$, including the signed tensor. This argument does not use
+Kronecker scaling between different values of $d$.
+\end{theorem}
+
+\begin{theorem}[One-level $s=2$ analytic bound and exact $\omega=2$ threshold]\label{thm:s2}
+Let $\F$ be any field with matrix multiplication exponent $\omega = \omega_\F \ge 2$.
+Define
+\[
+  c_2(\omega) \;:=\; \frac{1}{2} \max_{x \in (0,1)} \left[ \HH\!\left(\frac{1-x}{3},\, \frac{2x}{3},\, \frac{2-x}{3}\right) + \frac{\omega}{3} x \right], \qquad \sigma_2(\omega) \;:=\; \frac{c_2(\omega)}{\HH(1/3)}.
+\]
+Then for every $m \ge 1$, both $T_m = P_m$ and $T_m = P_m^{\mathrm{skew}}$ satisfy
+\[
+  \Rtilde_\F(T_m) \;\ge\; 2^{(c_2(\omega) - o(1))\cdot 3m} \;=\; \binom{3m}{m}^{\sigma_2(\omega) - o(1)}.
+\]
+Furthermore:
+\begin{enumerate}
+  \item For $\omega > 2$, the maximum is uniquely attained at
+  \[
+    x^*(\omega) \;=\; \frac{3 - \sqrt{1 + 8\cdot 2^{2-\omega}}}{2(1 - 2^{2-\omega})} \;\in\; (2/3, 1),
+  \]
+  and $\sigma_2(\omega) > 1$ strictly, whereas at $\omega = 2$ one has $x^*(2) = 2/3$, $2^{3c_2(2)} = 27/4$, and $\sigma_2(2) = 1$ identically.
+  \item Substituting $\omega_\F = 9/4$~\cite{OpenAI94} yields
+  \[
+    c_2(9/4) = 0.9466047683\ldots, \qquad 2^{c_2(9/4)} = 1.9273315434\ldots, \qquad \sigma_2(9/4) = 1.0308276844\ldots > 1.
+  \]
+\end{enumerate}
+\end{theorem}
+
+By lifting the block decomposition from $s=2$ to $s=4$ and exploiting a strict-concavity uniqueness property that eliminates the Laser-method maximum-entropy penalty, we obtain our main quantitative bound.
+
+\begin{theorem}[Two-level $s=4$ zero-penalty bound]\label{thm:s4}
+Set
+\[
+ v_{211}(\omega)=\frac{2+2\omega+\log_2(1+2^{1-\omega})}{3}.
+\]
+For any field $\F$ with matrix multiplication exponent $\omega = \omega_\F \ge 2$, define
+\[
+  c_4(\omega) \;:=\; \frac{1}{4}\max_{(p_4, p_{31}, p_{22}, p_{211}) \in \Delta_4}
+  \left[ \HH(P_a) + 2\omega \cdot 2p_{31} + \omega\log_2(6)\cdot p_{22} + 3p_{211}\, v_{211}(\omega) \right],
+\]
+where $\Delta_4 = \{(p_4, p_{31}, p_{22}, p_{211}) \in \mathbb{R}_{>0}^4 : 3p_4 + 6p_{31} + 3p_{22} + 3p_{211} = 1\}$ and $P_a = (2p_4 + 2p_{31} + p_{22},\; 2p_{31} + 2p_{211},\; 2p_{22} + p_{211},\; 2p_{31},\; p_4)$.
+Then for every $m \ge 1$, both $T_m = P_m$ and $T_m = P_m^{\mathrm{skew}}$ satisfy
+\[
+  \Rtilde_\F(T_m) \;\ge\; 2^{(c_4(\omega) - o(1))\cdot 3m} \;=\; \binom{3m}{m}^{\sigma_4(\omega) - o(1)}, \qquad \sigma_4(\omega) := \frac{c_4(\omega)}{\HH(1/3)}.
+\]
+In particular, substituting $\omega_\F = 9/4$~\cite{OpenAI94} gives the following lower bounds over every field $\F$:
+\[
+  c_4(9/4) > 0.95878206, \qquad 2^{c_4(9/4)} > 1.94366833, \qquad \sigma_4(9/4) > 1.04408843 > 1.
+\]
+\end{theorem}
+
+\begin{corollary}[Sequence and fixed-size consequences]\label{cor:main}
+At $\omega_\F=9/4$, the unsigned sequence exponent is at least
+$1.04408843$. This bounds the input exponent to the BKKN circuit
+guarantee, not the complexity of arbitrary permanent algorithms.
+Every fixed signed or unsigned tensor satisfies the explicit bound
+of Theorem~\ref{thm:fixed}. For the complex tripartite Slater state,
+the growing-family lower bound exceeds $D_m$ by a factor
+$2^{(0.95878206-H(1/3)-o(1))3m}$.
+\end{corollary}
+
+\begin{remark}[Scope note on full $3m$-party $\ket{\mathcal{A}_{3m}}$ vs.\ tripartite $\ket{\mathcal{A}_{3m}}_{(A,B,C)}$]
+For the ungrouped $3m$-party tensor $\det_{3m} = \ket{\mathcal{A}_{3m}} \in (\C^{3m})^{\otimes 3m}$, a balanced \emph{bipartition} into $(3m/2, 3m/2)$ already has Schmidt rank $\binom{3m}{\lfloor 3m/2\rfloor} = \Theta(m^{-1/2} 2^{3m})$, which exceeds $1.94286^{3m}$.
+Our super-flattening bound applies specifically to the \emph{tripartite} state $\ket{\mathcal{A}_{3m}}_{(A,B,C)} = P_m^{\mathrm{skew}} \in \Lambda^m(\C^{3m})^{\otimes 3}$, whose three local spaces are indivisible and whose maximum flattening rank is $D_m = \binom{3m}{m} \approx 1.88988^{3m}$.
+\end{remark}
+
+\section{Preliminaries and Structural Lemmas}
+
+We write $S \le T$ if $S$ is a \emph{restriction} of $T$, i.e., $S = (A\otimes B\otimes C) T$ for linear maps $A, B, C$.
+Restriction preserves tensor rank and asymptotic rank: $S \le T \implies \Rtilde_\F(S) \le \Rtilde_\F(T)$.
+We denote the matrix multiplication tensor of format $n\times m\times p$ by $\langle n, m, p\rangle := \sum_{i=1}^n \sum_{j=1}^m \sum_{k=1}^p x_{ij} y_{jk} z_{ki}$.
+
+\begin{lemma}[Sch\"onhage's asymptotic sum inequality for asymptotic rank]\label{lem:schonhage}
+Over any field $\F$ with matrix multiplication exponent $\omega = \omega_\F$, if $T \ge \bigoplus_{i=1}^K \langle M, M, M\rangle$, then
+\[
+  \Rtilde_\F(T) \;\ge\; K \cdot M^\omega.
+\]
+\end{lemma}
+\begin{proof}
+For any $\varepsilon > 0$, choose $N$ such that $\Rrank_\F(T^{\otimes N}) \le (\Rtilde_\F(T) + \varepsilon)^N$.
+Since $T^{\otimes N} \ge \bigoplus_{j=1}^{K^N} \langle M^N, M^N, M^N\rangle$, Sch\"onhage's asymptotic sum inequality~\cite{Schonhage1981} gives
+\[
+  K^N \cdot (M^N)^\omega \;\le\; \Rrank_\F\!\left(\bigoplus_{j=1}^{K^N} \langle M^N, M^N, M^N\rangle\right) \;\le\; \Rrank_\F(T^{\otimes N}) \;\le\; (\Rtilde_\F(T) + \varepsilon)^N.
+\]
+Taking $N$-th roots and letting $\varepsilon \to 0$ yields $\Rtilde_\F(T) \ge K \cdot M^\omega$.
+\end{proof}
+
+\begin{lemma}[Finite-$m$ restriction monotonicity]\label{lem:mono}
+For every $m \ge 1$ and $r \ge 0$, $P_m \le P_{m+r}$ and $P_m^{\mathrm{skew}} \le P_{m+r}^{\mathrm{skew}}$.
+\end{lemma}
+\begin{proof}
+Partition $[3m+3r]$ into consecutive blocks $[3m], U_A,U_B,U_C$ in that order with $|U_A|=|U_B|=|U_C|=r$.
+Zero out all $x_A$ with $U_A \not\subseteq A$ or $A \cap (U_B\cup U_C) \ne \emptyset$, and analogously for $y_B$ (requiring $U_B \subseteq B$) and $z_C$ (requiring $U_C \subseteq C$).
+For $P_{m+r}$, the surviving restriction is identically $P_m$.
+For $P_{m+r}^{\mathrm{skew}}$, moving $e_{U_A}, e_{U_B}, e_{U_C}$ past $e_{A'}, e_{B'}, e_{C'}$ (each of fixed degree $m$) multiplies every surviving term by the same global sign $(-1)^{3mr}$, yielding $\pm P_m^{\mathrm{skew}} \cong P_m^{\mathrm{skew}}$.
+\end{proof}
+
+\subsection{Block decomposition and Grassmann sign factorization}
+
+Fix an integer block size $s \ge 2$, and let $m$ be a multiple of $s$, so $3m = sq$ with $q = 3m/s \in \N$.
+Partition $[3m] = E_1 \sqcup E_2 \sqcup \cdots \sqcup E_q$ into $q$ contiguous blocks $E_r = \{(r-1)s + 1, \dots, rs\}$ of size $s$.
+For any subset $A \subseteq [3m]$, let $A_r := A \cap E_r$ and $a_r := |A_r| \in \{0, 1, \dots, s\}$, forming the \emph{block profile} $a = (a_1, \dots, a_q) \in \{0,\dots,s\}^q$.
+A tripartition $A \sqcup B \sqcup C = [3m]$ with $|A|=|B|=|C|=m$ satisfies
+\[
+  a_r + b_r + c_r = s \quad (\forall r \in [q]), \qquad \sum_{r=1}^q a_r = \sum_{r=1}^q b_r = \sum_{r=1}^q c_r = \frac{s}{3} q = m.
+\]
+Hence the profile triple $(a,b,c)$ lies in $S_s^q$, where $S_s := \{(\alpha,\beta,\gamma) \in \{0,\dots,s\}^3 : \alpha+\beta+\gamma = s\}$.
+
+\begin{lemma}[Exact Grassmann block-sign factorization]\label{lem:sign}
+For any tripartition $A \sqcup B \sqcup C = [3m]$ with block intersections $(A_r, B_r, C_r)$ and profile $(a,b,c) \in S_s^q$,
+\[
+  \sgn(A, B, C) \;=\; (-1)^{\sum_{1 \le r < t \le q} \bigl(b_r a_t + c_r(a_t + b_t)\bigr)} \prod_{r=1}^q \sgn(A_r, B_r, C_r).
+\]
+Consequently, for any fixed profile triple $(a,b,c) \in S_s^q$, the restricted block tensor $(P_m^{\mathrm{skew}})_{a,b,c}$ equals (up to a single global $\pm 1$ scalar depending only on $(a,b,c)$) the Kronecker product
+\[
+  \bigotimes_{r=1}^q T_{a_r, b_r, c_r}^{\mathrm{skew}}, \qquad \text{where } T_{\alpha,\beta,\gamma}^{\mathrm{skew}} := \sum_{\substack{U\sqcup V\sqcup W = [s] \\ |U|=\alpha,\,|V|=\beta,\,|W|=\gamma}} \sgn(U,V,W)\, x_U y_V z_W.
+\]
+\end{lemma}
+\begin{proof}
+In the exterior algebra $\Lambda(\F^{3m})$ with standard basis $e_1,\dots,e_{3m}$, write $e_S := e_{i_1}\wedge \cdots \wedge e_{i_k}$ for $S = \{i_1 < \cdots < i_k\}$.
+Because the blocks $E_1 < E_2 < \cdots < E_q$ are contiguous and ordered, $e_A = e_{A_1} \wedge \cdots \wedge e_{A_q}$ with no sign change, and likewise for $e_B$ and $e_C$.
+By graded commutativity ($u \wedge v = (-1)^{\deg u \deg v} v \wedge u$), reordering
+\[
+  (e_{A_1}\wedge\cdots\wedge e_{A_q}) \wedge (e_{B_1}\wedge\cdots\wedge e_{B_q}) \wedge (e_{C_1}\wedge\cdots\wedge e_{C_q})
+\]
+into $(e_{A_1}\wedge e_{B_1}\wedge e_{C_1}) \wedge \cdots \wedge (e_{A_q}\wedge e_{B_q}\wedge e_{C_q})$ moves each $e_{B_r}$ past $e_{A_t}$ for $t > r$ (sign $(-1)^{b_r a_t}$) and each $e_{C_r}$ past $e_{A_t}$ and $e_{B_t}$ for $t > r$ (sign $(-1)^{c_r(a_t + b_t)}$).
+Inside each block $E_r$, $e_{A_r}\wedge e_{B_r}\wedge e_{C_r} = \sgn(A_r, B_r, C_r)\, e_{E_r}$, and $\bigwedge_{r=1}^q e_{E_r} = e_{[3m]}$.
+Comparing coefficients of $e_{[3m]}$ gives the identity.
+\end{proof}
+
+\begin{lemma}[$\mathrm{GL}$-equivalence of two-party blocks]\label{lem:gl}
+Whenever $\min(\alpha,\beta,\gamma) = 0$ and $\alpha+\beta+\gamma = s$, both $T_{\alpha,\beta,\gamma}$ and $T_{\alpha,\beta,\gamma}^{\mathrm{skew}}$ are $\mathrm{GL}$-equivalent to the matrix multiplication tensor of size $M = \binom{s}{\alpha}$ on the two nonzero modes (e.g., $\langle \binom{s}{\alpha}, 1, 1\rangle$ if $\gamma = 0$).
+\end{lemma}
+\begin{proof}
+If $\gamma = 0$, then $W = \emptyset$ and $V = [s]\setminus U$ is uniquely determined by $U$.
+In $T_{\alpha,\beta,0}^{\mathrm{skew}}$, replacing $x_U \mapsto \sgn(U, [s]\setminus U)\, x_U$ eliminates all signs, yielding $\sum_{|U|=\alpha} x_U y_{[s]\setminus U} z_\emptyset \cong \langle \binom{s}{\alpha}, 1, 1\rangle$.
+\end{proof}
+
+\section{A direct proof for each fixed size}\label{sec:fixed-proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fixed}]
+Fix $d$ before taking tensor powers. Partition $[3d]$ into $b_d$ pairs and
+at most one singleton. For each party its profile is the vector of
+occupancies in these blocks. A valid joint profile has the prescribed
+coordinatewise sum (two in a pair, one in a singleton) and each marginal
+profile has total occupancy $d$. For a valid joint profile $e$ let $s(e)$
+count its split pairs. There are $2^{s(e)}$ labelled tripartitions with
+that profile. Each unsplit pair or singleton contributes a scalar;
+a split pair gives the two-dimensional wire between its two parties.
+For the signed version the shuffle sign across ordered blocks depends
+only on the three occupancy profiles, and each split-pair sign is
+removed by a diagonal basis change on one of its active parties.
+Thus the block for either tensor is, up to a nonzero scalar,
+a product of these wires.
+
+Give joint profiles the law $\mu$ induced by a uniform labelled balanced
+tripartition. The law is rational and party-symmetric. If $n_1(a)$
+counts the pair positions where a profile $a$ has occupancy one, then
+$2s(e)=n_1(a)+n_1(b)+n_1(c)$. In particular
+\[
+ \log_2\mu(a,b,c)
+ =\tfrac12[n_1(a)+n_1(b)+n_1(c)]
+  -\log_2\!\frac{(3d)!}{(d!)^3}.
+\]
+Consequently, among all feasible laws with the same three marginal
+laws, $\mu$ is the entropy maximizer: the cross-entropy with $\mu$
+is fixed by the marginals, and nonnegativity of relative entropy gives
+the assertion. Write $\nu$ for the common marginal law and
+$S=\mathbb E_\mu s(e)$.
+
+For powers $N$ divisible by the denominators of $\mu$, restrict each
+party to the profile words of type $\nu$. There are
+$V=2^{NH(\nu)-O_d(\log N)}$ vertices in each mode and
+$E_\mu=2^{NH(\mu)-O_d(\log N)}$ edges of joint type $\mu$.
+There are at most polynomially many joint types (with $d$ fixed), each
+with entropy at most $H(\mu)$; hence the number $E_{\rm all}$ of edges
+of all compatible types is at most $E_\mu\,N^{O_d(1)}$. Permuting the
+$N$ copies acts transitively on the vertices of each fixed marginal
+type, so every vertex has degree $D=E_{\rm all}/V$.
+
+For completeness, the isolation step can use the same arithmetic
+progression hash as in the $s=2$ proof, but flatten all pair and
+singleton coordinates of the $N$ copies as one occupancy vector.
+Take a prime $M\geq \max(5,4D)$ with $M=O(D+1)$, uniform coordinate
+weights $w$ over $\mathbb Z_M$ and two independent uniform offsets
+$u,v$. Hash $a$ to $u+w\cdot a$, $b$ to $v+w\cdot b$, and $c$ to
+$(u+v+w\cdot(k-c))/2$, where $k$ is the vector of block capacities.
+Keep hash values only in a progression-free set of relative size
+$2^{-O(\sqrt{\log M})}$. A valid retained triple must have all three
+hashes equal. A particular edge survives with probability $|B|/M^2$,
+where $B$ is this progression-free set. Conditional on its survival,
+$w$ is still uniform (every $w$ gives the same number of good offset
+pairs). For any distinct edge sharing a vertex, a second survival
+imposes a nonzero linear equation on $w$: the difference of the two
+distinct occupancy words in a nonshared mode has a nonzero coordinate
+in $\{-2,-1,1,2\}$, and the surviving common hashes must agree at the
+shared vertex. Thus the conditional collision probability is $1/M$.
+A union bound bounds the chance of any collision by $3D/M\leq 3/4$.
+Retaining only isolated type-$\mu$ edges among \emph{all} surviving
+types gives an induced matching of size $2^{NH(\nu)-o(N)}$ by
+expectation. Isolation makes the basis changes in the signed blocks
+independent.
+
+In each retained type-$\mu$ block the three wire counts are equal to
+$NS/3$ by symmetry, so the block is the square matrix multiplication
+tensor of side $2^{NS/3}$. The asymptotic sum inequality and
+$\Rtilde_\F(T_d^{\otimes N})=\Rtilde_\F(T_d)^N$ give
+$\log_2\Rtilde_\F(T_d)\ge H(\nu)+\omega_\F S/3$ upon taking the limit
+along the indicated multiples. Conditional on its profile $a$, a
+uniform $d$-subset has $2^{n_1(a)}$ equiprobable choices. Thus its
+entropy $\log_2D_d$ is $H(\nu)+\mathbb E_\nu n_1(a)=H(\nu)+2S/3$.
+For a fixed pair the probability of a split is
+$1-(d-1)/(3d-1)=2d/(3d-1)$. Therefore
+$S=2d b_d/(3d-1)$, proving the stated bound.
+\end{proof}
+
+\paragraph{What Kronecker scaling does transfer.}
+For the unsigned family, BKKN Theorems 1.1 and 3.3 do not identify the
+sequence exponent with an infimum over \emph{all} fixed sizes.
+In contrast, a quantitative sufficiently-large-size conclusion
+follows from BKKN Theorem 3.2. For positive integers $b,g$, it
+decomposes $P_{bgs}$ into at most $(3b+1)^{3gs}$ restrictions of
+$P_{b(g+36)}^{\otimes s}$. Taking ordinary ranks and sending $s$ to
+infinity while $b,g$ are fixed yields
+\[
+ \frac{\log_2\Rtilde_\F(P_{b(g+36)})}{3b(g+36)}
+ \ \geq\ \frac{g}{g+36}
+ \left(c_4(\omega_\F)-\frac{\log_2(3b+1)}{b}\right).
+\]
+Here the rank lower bound for the sequence follows from the
+asymptotic-rank bound, and the asymptotic rank on the left comes from
+the defining limit for powers of the one fixed block.
+For all large $d$ one may take $b=g=\lfloor\sqrt d\rfloor-36$ and
+then pad from $b(g+36)$ to $d$ by Lemma~\ref{lem:mono}; hence the
+leading coefficient approaches $c_4(\omega_\F)$ as $d$ grows.
+The direct proof above is what gives an explicit strict result at
+\emph{each} fixed $d$ without any signed scaling hypothesis.
+
+\paragraph{A sharper fixed-size bound by a split-pair tilt.}
+The same proof works with the joint profile law
+$\mu_\lambda(e)=\lambda^{s(e)}/Z_d(\lambda)$, $\lambda>0$. Its logarithm
+is again additive in the three profiles, so the entropy-maximizer and
+hashing arguments still apply. Rational choices of $\lambda$ suffice
+by continuity. Let $S_\lambda$ and $\nu_\lambda$ be the split expectation
+and common marginal for this law. The resulting lower bound is
+$H(\nu_\lambda)+\omega_\F S_\lambda/3$. The normalization is explicitly
+\[
+ Z_d(\lambda)=[x^d y^d z^d]\,
+  (x^2+y^2+z^2+\lambda(xy+xz+yz))^{b_d}
+  (x+y+z)^{3d-2b_d}.
+\]
+Let $D_{\rm KL}$ be the base-two relative entropy. The uniform-labelled
+marginal satisfies $\nu_2(a)=2^{n_1(a)}/D_d$, so
+\[
+ H(\nu_\lambda)+\omega_\F S_\lambda/3
+ =\log_2D_d+\frac{\omega_\F-2}{3}S_\lambda
+    -D_{\rm KL}(\nu_\lambda\Vert\nu_2).
+\]
+Data processing bounds the last term above by
+$D_{\rm KL}(\mu_\lambda\Vert\mu_2)=S_\lambda\log_2(\lambda/2)
+ -\log_2(Z_d(\lambda)/Z_d(2))$.
+Thus, at $\lambda=2^{1+(\omega_\F-2)/3}$, in either sign convention,
+\[
+ \Rtilde_\F(T_d)\geq D_d\,\frac{Z_d(\lambda)}{Z_d(2)}.
+\]
+Jensen's inequality recovers the elementary bound of
+Theorem~\ref{thm:fixed}. The tilt is optional; optimizing the direct
+profile expression can give a further improvement. For example,
+at $d=2$ and $\omega_\F=9/4$, the rational choice $\lambda=16/7$
+gives $\log_{15}\Rtilde_\F(T_2)>1.05204$ in both sign conventions.
+Here the total weights of joint profiles with zero, two and three
+split pairs are $6$, $9\lambda^2$ and $6\lambda^3$ respectively,
+and the marginal law has three entries of each of its two
+probabilities. The exact witness is checked by the companion script.
+
+\subsection{A stronger bound for the fixed $15\times15\times15$ tensors}
+\label{sec:fixed-three-plus-three}
+
+For $0\leq\alpha\leq1$ set
+\[
+ p_\alpha=\left(\frac{1-\alpha}{3},\frac{1+2\alpha}{3},
+                       \frac{1-\alpha}{3}\right),\qquad
+ A=\frac{2\omega_\F\log_2 3}{3},\qquad
+ B=2\left(\HH(1/3)+\frac{\omega_\F}{3}\right).
+\]
+In either sign convention,
+\[
+ \log_2\Rtilde_\F(T_2)\geq \HH(p_\alpha)+(1-\alpha)A+\alpha B .
+\]
+In particular, at $\omega_\F=9/4$, the rational witness
+$\alpha=363/1000$ gives $\log_{15}\Rtilde_\F(T_2)>1.05809046$.
+
+\begin{proof}
+Split the six labels into two triples. The first-triple occupancies
+are either $(1,1,1)$ or one of the six permutations of $(2,1,0)$;
+the second-triple occupancies are their coordinatewise complements
+relative to $(2,2,2)$. The first orbit gives $T_1\otimes T_1$.
+A member of the second orbit gives two dimension-three wires, one
+joining the occupancy-one mode to each of the other modes.
+The sign lemma applies with these two ordered blocks; each
+two-party wire remains locally equivalent to the unsigned wire.
+
+Take the symmetric law with total mass $\alpha$ on the first orbit
+and equal masses $(1-\alpha)/6$ on the second. Its marginals are
+$p_\alpha$; symmetrizing any competitor with those marginals gives
+exactly this law, since the marginal zero probability determines
+$1-\alpha$. Entropy concavity therefore gives zero leakage penalty
+when applying the fixed-size hashing argument. For compatible
+large powers $N$, the induced outer direct sum has
+$2^{N\HH(p_\alpha)-o(N)}$ blocks. In every outer block each wire
+direction occurs $2(1-\alpha)N/3$ times; the remaining factor is
+$T_1^{\otimes 2\alpha N}$. The constructive $d=1$ pairing
+argument in Theorem~\ref{thm:fixed} applies inside each block:
+it supplies $2^{2\alpha N\HH(1/3)-o(N)}$ isolated blocks with
+equal wire exponents $2\alpha N/3$. Combining the two isolation
+steps and applying the asymptotic sum inequality gives the
+stated rate. Rational choices suffice, including the endpoints
+by continuity.
+\end{proof}
+
+This expression can be maximized explicitly. Write $\Delta=B-A$
+and $t=(1+2\alpha)/3$. Then the right side is
+$A-\Delta/2+1+\HH(t)+(3\Delta/2-1)t$. Its maximizing
+$t$ is $2^{3\Delta/2-1}/(1+2^{3\Delta/2-1})$:
+for $2\leq\omega_\F\leq3$ it is in $[1/3,1]$, since
+$\Delta\geq2/3$. The exact supremum in this construction is
+$A-\Delta/2+1+\log_2(1+2^{3\Delta/2-1})$.
+This is not an assertion about the exact rank of either tensor.
+
+\subsection{A triple-block improvement for every fixed size}
+
+Partition the $3d$ labels into $d$ triples. Let $e$ be a joint
+occupancy profile with column sums three and party totals $d$, and
+let $Y(e)$ and $Z(e)$ count its columns of types $(2,1,0)$ (up to
+permutation) and $(1,1,1)$, respectively. For positive rational
+$u,v$, use the law $\mu(e)\propto u^{Y(e)}v^{Z(e)}$; write $\nu$
+for its common marginal and $\bar Y,\bar Z$ for the two means.
+In both sign conventions,
+\begin{equation}\label{eq:all-triples}
+ \log_2\Rtilde_\F(T_d)\ge H(\nu)
+   +\frac{\omega_\F}{3}\bar Y\log_2 3
+   +\bar Z\left(H(1/3)+\frac{\omega_\F}{3}\right).
+\end{equation}
+
+Indeed, $Y$ is the total number of occupancy-two entries, and
+$3Z$ is the total number of occupancy-one entries minus $Y$.
+Thus the logarithm of the joint law is additive in the three
+marginal words; relative entropy proves it maximizes entropy at
+its marginals. The hash in Section~\ref{sec:fixed-proof} applies
+with triple capacities (all nonzero word differences have
+magnitude at most three in a coordinate). In each isolated
+outer block the $(2,1,0)$ columns contribute dimension-three
+wires with balanced directions and the $(1,1,1)$ columns
+contribute copies of $T_1$. The other columns contribute scalars.
+The sign reduction is the same as for the preceding 3+3 split.
+Apply the $d=1$ pair isolation to the batch of $T_1$ factors,
+then apply the asymptotic sum inequality to the combined
+isolation; this gives \eqref{eq:all-triples}. Taking powers along
+suitable denominator multiples makes all type counts exact.
+
+In particular, $u=3,v=6$ is the uniform labelled tripartition
+law. Its one-column probabilities are
+\[
+ p_{210}=\frac{6d(d-1)}{(3d-1)(3d-2)},\qquad
+ p_{111}=\frac{2d^2}{(3d-1)(3d-2)}.
+\]
+A uniform size-$d$ subset, conditional on its profile,
+is uniform on a fiber of size $\prod_i\binom3{a_i}$.
+Consequently $H(\nu)=\log_2 D_d-
+d(2p_{210}/3+p_{111})\log_2 3$. Using
+$H(1/3)=\log_2 3-2/3$ gives the simple closed bound
+\[
+ \Rtilde_\F(T_d)\ge
+ D_d\,2^{(\omega_\F-2)d(p_{210}\log_2 3+p_{111})/3}.
+\]
+It is strictly stronger than the closed pair bound of
+Theorem~\ref{thm:fixed} for $d\ge2$ and $\omega_\F>2$:
+even replacing $\log_2 3$ by $3/2$, the comparison after
+multiplication by $(3d-1)(3d-2)/d$ reduces to
+$11d-9>9d-6$, using $2b_d\le3d$.
+
+At $\omega_\F=9/4$, rational choices
+$(u,v)=(4140,7395)/1000$ for $d=3$ and $(4077,7194)/1000$
+for $d=4$ give
+\[
+ \log_{84}\Rtilde_\F(T_3)>1.05287667,\qquad
+ \log_{495}\Rtilde_\F(T_4)>1.05005590
+\]
+in both sign conventions. The companion script checks the finite
+profile sums and encloses the logarithms with rational arithmetic.
+These are fixed-size lower bounds, not exact ranks or an improvement
+to Liu's growing-family coefficient.
+
+\subsection{Mixed triples and quartets at fixed size}
+\label{sec:fixed-four-blocks}
+
+Fix $d$ and partition its $3d$ labels into blocks of size three or
+four. Each coordinate of an occupancy profile carries its own block
+size. The local orbit types on a quartet are $400,310,220,211$.
+Assign arbitrary positive rational weights $w_{400},w_{310},w_{220},w_{211}$
+to these types and, independently, positive rational weights to the
+three types on each triple. Give the feasible balanced profiles joint
+weight equal to the product of these local weights. Its common
+marginal is $\nu$. If $V$ is the expected sum of the local log-rank
+contributions, then
+\[
+ \log_2\Rtilde_\F(T_d)\ge H(\nu)+V .
+\]
+For a triple the contributions are those of
+\eqref{eq:all-triples}: $0$, $(\omega/3)\log_2 3$ and
+$H(1/3)+\omega/3$. For a quartet the respective contributions are
+\[
+ 0,\qquad \frac{2\omega}{3},\qquad
+ \frac{\omega}{3}\log_2 6,\qquad v_{211}(\omega).
+\]
+
+For clarity, an arbitrary quartet weight factors over the three
+occupancies: choose positive $q_0=1$, $q_4=w_{400}$,
+$q_2=\sqrt{w_{220}}$, $q_1=\sqrt{w_{211}/q_2}$ and
+$q_3=w_{310}/q_1$. The weight of $(a,b,c)$ is $q_aq_bq_c$.
+The analogous representation for triples follows from the counts
+in the preceding subsection. Thus the logarithm of the joint law
+is additive in the fixed marginal words, proving maximum entropy;
+the auxiliary factors $q_h$ need not be rational because the joint
+weights are rational. Perform the same fixed-size hash with
+coordinatewise capacities three or four. The hash prime is at least
+five, so a nonzero occupancy difference in one coordinate remains
+nonzero modulo the prime. In every isolated block the $310$ and
+$220$ wires are balanced across directions, and $211$ factors
+can be grouped into equal cyclic batches. Lemma~\ref{lem:t211}
+applies to the entire batch, and the triple $111$ factors undergo
+the independent $T_1$ isolation. The products of the resulting
+wires have equal side lengths. The asymptotic sum inequality
+therefore adds the listed rates and the outer isolation entropy.
+This argument uses powers of one fixed tensor, not size scaling.
+
+In particular take the uniform labelled law, with quartet type
+weights $(1,4,6,12)$ and triple weights $(1,3,6)$. Set
+$D=(3d-1)(3d-2)$ and let $g_3,g_4$ denote the gain above
+$\log_2 D_d$ per label in a triple or quartet, respectively.
+The probabilities of $310,220,211$ in a quartet are
+$8d(d-2)/(3D)$, $2d(d-1)/D$, $4d^2/D$, respectively, by
+sampling four labels without replacement. Subtracting the
+average conditional subset entropy from each fiber gives
+\[
+ \begin{split}
+ g_3&=\frac{\omega-2}{9D}
+       \bigl(6d(d-1)\log_2 3+2d^2\bigr),\\
+ g_4&=\frac{1}{D}\left(
+       \tfrac23d(d-2)\delta_{310}
+       +\tfrac12d(d-1)\delta_{220}+d^2\delta_{211}\right),
+ \end{split}
+\]
+where $\delta_{310}=2(\omega-2)/3$,
+$\delta_{220}=(\omega-2)\log_2(6)/3$ and
+$\delta_{211}=v_{211}(\omega)-(4+\log_2 6)/3$.
+Convexity of $v_{211}$ and its derivative $5/9$ at $\omega=2$
+give $\delta_{211}\ge 5(\omega-2)/9$. Consequently
+\[
+ g_4-g_3\ge \frac{(\omega-2)d}{D}\left(
+ \frac{17d-19}{18}-\frac{d-1}{2}\log_2 3\right)>0
+ \quad(d\ge2,\ \omega>2),
+\]
+using $3^3<2^5$. Taking $3\lfloor d/4\rfloor$ quartets and
+$d\bmod4$ triples thus strictly improves the uniform triple
+bound for every $d\ge4$. This comparison is only between the
+stated uniform bounds, not between all possible tilts.
+
+At $\omega=9/4$, the rational quartet weights
+$(1,6.252,10.641,18.035)$ in the $4+4+4$ partition and
+$(1,6.170,10.464,17.618)$ in the $4+4+4+3$ partition,
+with triple weights $(1,4.065,7.097)$ in the latter, give
+\[
+ \log_{495}\Rtilde_\F(T_4)>1.05434296,\qquad
+ \log_{3003}\Rtilde_\F(T_5)>1.05184045 .
+\]
+Here the $211$ rate uses the rational inner parameter $37/125$.
+All decimal weights are terminating rationals. The companion
+script independently checks the profile counts, the quartet
+probabilities and the lower bounds. These are fixed-size
+improvements over both signs, not an improvement of the
+leading sequence coefficient or an exact rank determination.
+
+\subsection{Merging blocks and stopping the split when one party is absent}
+\label{sec:adaptive-octets}
+
+There is a further fixed-size improvement from preserving the full
+two-party wire whenever a larger block misses a party. The following
+rule gives an explicit recursive bound. Let $x=(x_1,x_2,x_3)$ be the
+occupancies in a block of size $s$. Write
+\[
+ c_s(x)=\frac13\sum_{i=1}^3\log_2\binom{s}{x_i}.
+\]
+If $x$ has a zero entry, use the full wire with contribution
+$V_s(x)=(\omega/3)\log_2\binom{s}{x_j}$, where $j$ is either of the two
+remaining modes (and the scalar case has value zero). Otherwise split the
+block into specified sizes $r$ and $s-r$. For a uniformly labelled
+partition conditional on $x$, the left occupancy $U$ has distribution
+\[
+ \Pr(U=u\mid x)=\frac{\prod_{i=1}^3\binom{x_i}{u_i}}{\binom{s}{r}},
+ \qquad \sum_i u_i=r.
+\]
+Given symmetric contributions $V_r,V_{s-r}$, available recursively
+or from the triple and quartet constructions, take
+\begin{equation}\label{eq:adaptive-scale}
+ V_s(x)=c_s(x)+
+ \mathbb E\left[V_r(U)-c_r(U)+
+       V_{s-r}(x-U)-c_{s-r}(x-U)\mid x\right]
+ \qquad(\min_i x_i>0).
+\end{equation}
+In particular we use $r=4$ for an octet. To apply these rates to $T_d$,
+take a specified partition into blocks, and any rational symmetric
+joint law on the feasible occupancies whose weight is a product of
+per-mode, per-block occupancy factors. With $\nu$ its common marginal
+and $X_B$ its occupancy in block $B$, the resulting lower bound on
+$\log_2\widetilde{\mathrm R}_{\mathbb F}(T_d)$ is
+$H(\nu)+\sum_B\mathbb E V_{|B|}(X_B)$.
+
+\begin{proof}
+Inside a block with fixed $x$, the conditional law of $U$ is
+proportional to $\prod_i\binom{x_i}{u_i}$, so it maximizes joint
+entropy at fixed marginals. The marginal of $U_i$ is
+$\binom{r}{u_i}\binom{s-r}{x_i-u_i}/\binom{s}{x_i}$: a uniformly
+labelled subset in mode $i$ remains uniform given the three original
+occupancies. Its entropy is thus
+$\log_2\binom{s}{x_i}-
+ \mathbb E[\log_2\binom{r}{U_i}+\log_2\binom{s-r}{x_i-U_i}]$.
+Group equal numbers of cyclic rotations of each oriented parent shape;
+the outer symmetric law guarantees this, also at each recursive level
+since the conditional split commutes with rotation. On the product of
+these cyclic batches the three marginal entropies agree and their
+average is the sum of the displayed per-shape entropy terms.
+Use the fixed-size occupancy hash on these grouped coordinates
+with the whole parent batch as the tensor. In each coordinate the
+left occupancies sum to $r$, and the corresponding right occupancies
+are already determined by $x$. A prime exceeding the coordinate
+capacities separates every nonzero occupancy difference as before.
+The prescribed marginal word types are retained separately in each
+parent family. Their additive log weights give zero exponential
+leakage in the hash (only polynomial type losses). The induced
+direct sum therefore supplies the common marginal entropy at this
+stage, and each isolated block has the same cyclic multiplicities
+for all child shapes. Iterate on those child factors. The wire
+exponents remain balanced, so the final asymptotic sum inequality
+adds the rates over all stages. The sign factors across each ordered
+split as in Lemma~\ref{lem:sign}, and the unsplit two-party wire is
+locally unsigned by Lemma~\ref{lem:gl}. This proves
+\eqref{eq:adaptive-scale} in both conventions. The initial hash
+uses the same maximum-entropy argument with the chosen product
+weights. Rational type denominators can be met on a common
+subsequence of powers; all subexponential losses are harmless
+for a fixed tree and fixed $d$.
+\end{proof}
+
+For the uniform labelled law the gain over the flattening baseline
+is particularly simple. Conditional on any joint block occupancies,
+a mode's subset in each block is uniform; hence
+$H(\nu)+\sum_B\mathbb E c_{|B|}(X_B)=\log_2D_d$.
+If a block with a zero mode had instead split into the two prescribed
+children, the entropy formula above plus their full-wire rates
+would give
+\[
+ c_s(x)+\frac{\omega-2}{3}\,
+ \mathbb E\log_2\!\left[\binom{r}{U_j}
+                          \binom{s-r}{x_j-U_j}\right].
+\]
+Stopping at that block improves this by
+$(\omega-2)H(U_j\mid x)/3$. For positive shapes the merged
+contribution is exactly the recurrence with both children.
+Thus any binary coarsening of the uniform triple/quartet partition
+is nondecreasing when an absent mode triggers this stopping rule.
+In particular, merging two of the quartets from the preceding
+construction increases the proved logarithmic bound by at least
+\begin{equation}\label{eq:octet-gain}
+ (\omega-2)\frac{\binom d4^2}{\binom{3d}{8}}\,
+ H\left(\left(\frac{\binom4j^2}{70}\right)_{j=0}^4\right)>0
+ \qquad (d\ge4,\ \omega>2).
+\end{equation}
+Indeed the event $(4,4,0)$ up to permutation has probability
+$3\binom d4^2/\binom{3d}{8}$. Other zero-mode shapes may also improve.
+This strict comparison is with the previous \emph{uniform}
+quartet/triple proof, not its optimized tilted variants.
+
+At $\omega=9/4$, applying rational occupancy factors to octets also
+gives the following finite certificates:
+\[
+ \begin{array}{c|c|c}
+ d & \text{block sizes} & \log_{D_d}\widetilde{\mathrm R}(T_d)>\\ \hline
+ 5 & 8,4,3 & 1.05189512\\
+ 6 & 8,8,2 & 1.05043629\\
+ 7 & 8,8,4,1 & 1.04879838\\
+ 8 & 8,8,8 & 1.05086648
+ \end{array}
+\]
+The factors are listed exactly in the companion standard-library
+script, which encloses all logarithms by rational intervals. The
+size-five certificate improves the previous explicit tilted value;
+the earlier specialized size-four bound is retained. These are
+fixed-tensor lower bounds, not exact ranks or an improvement to
+Liu's leading sequence coefficient.
+
+\subsection{Tilting the conditional split}
+\label{sec:conditional-tilt}
+
+The uniform split need not maximize the rank bound, even with its
+children and outer occupancy law fixed. Write $P_x$ for the above
+hypergeometric split, and $P_{x,i}$ for its mode marginals. Given a
+positive rational product tilt
+\[
+ Q_x(u)=Z_x^{-1}P_x(u)\prod_{i=1}^3 a_i(u_i)
+ \qquad(a_i>0),
+\]
+write $Q_{x,i}$ for the corresponding marginals. Choose the factors
+equivariantly under permutations of the parent occupancies. Then
+the following is a valid replacement for the positive-parent
+recursion \eqref{eq:adaptive-scale}:
+\begin{equation}\label{eq:conditional-relative-entropy}
+ V_s(x;Q_x)=c_s(x)
+ +\mathbb E_{Q_x}\left[
+    V_r(U)-c_r(U)+V_{s-r}(x-U)-c_{s-r}(x-U)\right]
+ -\frac13\sum_{i=1}^3 D_2(Q_{x,i}\Vert P_{x,i}),
+\end{equation}
+where $D_2(Q\Vert P)=\sum_y Q(y)\log_2(Q(y)/P(y))$.
+Indeed $Q_x$ is entropy maximizing at fixed marginals since
+$\log Q_x$ is a sum of the three individual occupancy log weights
+and a constant. The same conditional cyclic hash from the
+preceding proof therefore costs no exponential leakage. Its
+marginal rate is now
+$H(Q_{x,i})=-\mathbb E_{Q_x}\log_2 P_{x,i}(U_i)
+-D_2(Q_{x,i}\Vert P_{x,i})$. Inserting the hypergeometric marginal
+in this identity gives exactly \eqref{eq:conditional-relative-entropy}.
+The tilt changes neither the fixed parent multiplicities nor the
+underlying restrictions and sign factorization.
+
+This gives an explicit gain in every even block size $2r\ge6$.
+Take $x=(2r-2,1,1)$ and split into two halves of size $r$.
+The two rare labels separate with uniform probability
+$\theta=r/(2r-1)$. Conditional on separation their placement
+directions are equiprobable, as they are conditional on staying
+together. Let $G_r$ be the normalized bonus of the positive
+child $(r-2,1,1)$, so that its chosen rate is
+$c_r(r-2,1,1)+(\omega-2)G_r/3$. Use the preceding uniform
+stopping recursion for the child, allowing the triple and
+quartet rates above at its leaves. Then
+\[
+ G_r\le \log_2\left\lfloor \frac{r^2}{4}\right\rfloor.
+\]
+To see this, propagate bonuses by conditional expectation down
+the uniform split tree. Each child without a rare label has zero
+bonus. If the two rare labels end in different terminal blocks
+of sizes $b_1,b_2$, the sum of the normalized wire bonuses is
+$\log_2(b_1b_2)$, bounded by $\log_2\lfloor r^2/4\rfloor$.
+If they end together in a nonpositive-occupancy leaf, that
+leaf is a size-two wire, of normalized bonus $1$.
+A positive triple leaf has normalized bonus $1$; a positive
+quartet has normalized bonus at most $2$, since the derivative
+of $3v_{211}$ in $\omega$ is at most $2$ and
+$v_{211}(2)=c_4(2,1,1)$. A positive leaf containing both rare
+labels therefore obeys the same bound in terms of its own
+size, and a one-rare-label leaf uses a wire. These are all
+possibilities. The right side bounds the expectation as well.
+
+Tilt just the abundant mode, favoring its value $r-1$
+by a factor $a>1$. After tilt the separation probability is
+$\theta'=a\theta/(1+(a-1)\theta)$, while both rare-mode
+marginals remain Bernoulli with probability $1/2$. Separating
+gives a sum of normalized child bonuses $2\log_2 r$ instead
+of $G_r$. Put $\Delta=2\log_2 r-G_r\ge2$. Thus the exact
+increase of this rate over the same uniform split is
+\[
+ \frac{(\omega-2)\Delta(\theta'-\theta)
+       -D_2(\mathrm{Bern}(\theta')\Vert\mathrm{Bern}(\theta))}{3}.
+\]
+Its supremum over rational tilts equals
+\[
+ \frac{\log_2(1-\theta+\theta 2^{(\omega-2)\Delta})
+              -\theta(\omega-2)\Delta}{3}>0
+ \qquad(\omega>2)
+\]
+by binary relative entropy and strict concavity of the logarithm.
+At $\omega=9/4$, the single rational choice $a=4/3$
+already gives a gain greater than $1/600$ bits per occurrence.
+Indeed $\theta'-\theta=\theta(1-\theta)/(3+\theta)\ge1/15$,
+since $1/2\le\theta\le3/5$.
+Also $D_2(\mathrm{Bern}(\theta')\Vert\mathrm{Bern}(\theta))
+\le(\theta'-\theta)\log_2 a$ by concavity of the logarithm.
+The claimed margin then follows from $(4/3)^{40}<2^{17}$.
+For a specified $2r$-block in the uniform labelled $T_d$ law,
+the relevant event has positive probability precisely when
+$d\ge 2r-2$ for $r\ge3$, given a feasible block. Its probability
+is $3\binom{d}{2r-2}d^2/\binom{3d}{2r}$. Multiplying by the
+local gain gives a strict improvement of that fixed-tree bound.
+
+The companion certificate also checks product tilts in every
+positive octet shape, retaining the best proved local rate and
+leaving the earlier explicit outer weights unchanged. It gives
+dimension exponents greater than $1.05201355$, $1.05063393$,
+$1.04896617$ and $1.05108600$ for $d=5,6,7,8$, respectively.
+They apply to both signs at $\omega=9/4$. These compare fixed
+certificates, not optimizers over all possible trees, and do not
+improve Liu's leading coefficient.
+
+
+\subsection{Optimizing all uniform wire-stopping trees}
+\label{sec:optimal-uniform-wire-tree}
+
+There is an exact dynamic program for the uniform recursion when the
+tree is fixed independently of the occupancies, its leaves are
+singletons, and the only early stops are full two-party wires.
+It optimizes the bound produced by this specified recursion, not
+the tensor rank or the choices of tilted laws in the previous subsection.
+
+Write \(h(k)\) for the base-two entropy of a fair binomial of size \(k\).
+For \(a+b=s\le 3d\), let \(K_{s,k,a}\) denote the count of marked
+positions in a fixed \(a\)-subset of a uniform \(k\)-subset of an
+\(s\)-set. Use \(\binom{d}{k}=0\) outside its usual range and define
+\begin{align*}
+ W_d(a,b)
+  &=\frac{3}{\binom{3d}{s}}\sum_{k=1}^{s-1}
+       \binom{d}{k}\binom{d}{s-k}H(K_{s,k,a}),\\
+ W_\infty(a,b)
+  &=3(2/3)^s\{h(a)+h(b)-h(s)\}.
+\end{align*}
+For \(\alpha=d,\infty\) put \(F_\alpha(1)=0\) and
+\[
+ F_\alpha(s)=\max_{1\le a<s}
+  \{F_\alpha(a)+F_\alpha(s-a)+W_\alpha(a,s-a)\}.
+\]
+For both signs and every fixed \(d\), the strongest uniform bound
+from these trees is
+\begin{equation}\label{eq:wire-tree-optimum}
+ \log_2\widetilde{\mathrm R}_{\mathbb F}(T_d)
+ \ \ge\ \log_2 D_d+\frac{\omega_{\mathbb F}-2}{3}F_d(3d).
+\end{equation}
+The limiting bonus per position \(C_{\rm tree}=\lim_{d\to\infty}
+F_d(3d)/(3d)\) exists, and satisfies
+\[
+ 0.49972357002049 < C_{\rm tree} < 0.49972357002056 .
+\]
+Thus at \(\omega_{\mathbb F}=9/4\) this proof gives a growing-family
+coefficient greater than \(0.95993946488952\) and a local-dimension
+exponent greater than \(1.0453488182028\), in each case understood
+as a lower bound on the corresponding liminf. Both improve the
+separate joint cyclic bound below but remain below Liu's
+stronger leading coefficient. At fixed $d=3$ the uniform tree
+certifies a dimension exponent greater than $1.05457674$,
+above the previous $1.05287667$ witness. No leading-exponent
+novelty is claimed.
+
+\begin{proof}
+For each shape, subtract \(c_s(x)\) from the rate and divide
+the excess by \((\omega-2)/3\), or use the resulting formulas by
+continuity at \(\omega=2\). For a positive shape this normalized
+bonus is exactly the conditional expectation of the sum of child
+bonuses. For a two-colour shape it is that expectation plus the
+entropy of the left occupancy for either of the two colours:
+indeed the conditional child shapes are again two-colour or
+monochromatic, and the chain rule for a uniform \(k\)-subset yields
+the missing entropy. Monochromatic shapes contribute zero.
+This identity is algebraic: even under an early stop it expresses
+its full wire as the hypothetical split rate plus the local gain.
+It therefore telescopes to a sum of gains over \emph{all} internal
+nodes of the specified tree, with no ancestor-dependent event
+restriction. Each gain depends only on that node's two sizes.
+Under the uniform balanced labelling, an absent colour and
+ordered remaining counts \(k,s-k>0\) have probability
+\(\binom{d}{k}\binom{d}{s-k}/\binom{3d}{s}\).
+The three possible absent colours give disjoint events.
+This proves the finite recurrence and \eqref{eq:wire-tree-optimum}.
+
+For independent uniform labels, any fixed missing colour has
+probability \((2/3)^s\); conditional on it the two child counts
+are independent fair binomials. The entropy of the left count
+given their sum is \(h(a)+h(b)-h(s)\). Monochromatic outcomes
+have zero conditional entropy, so the formula does not double count.
+
+For \(K\ge 1\) set \(L_K=\max_{1\le s\le K}F_\infty(s)/s\). In
+any tree, cut at the maximal subtrees of size at most \(K\). They
+partition the positions and contribute at most \(L_K\) per
+position. Nodes of each fixed size \(s\) are disjoint, and the
+probability at least one colour is absent is at most
+\(3(2/3)^s\), also without replacement: for a specified colour
+the absence probability is \(\binom{2d}{s}/\binom{3d}{s}\).
+The local entropy is at most \(\log_2(s+1)\le s\).
+Hence sizes \(s>K\) account for at most
+\(9(2/3)^{K+1}\) per position.
+
+For fixed \(K\), all the finitely many balanced rewards with
+\(s\le K\) converge to their independent versions. More explicitly,
+couple sampling positions with and without replacement; their laws
+differ with probability at most \(s(s-1)/(6d)\), the collision
+bound. The conditional entropy given the parent shape is the
+same occupancy-only function in both models, bounded by
+\(\log_2(K+1)\). Therefore each small reward changes by at most
+\(K(K-1)\log_2(K+1)/(6d)\), and the same bound applies per
+position across all small nodes. Tiling with copies of a
+maximizing \(s\le K\) tree (and merging unused positions) gives the
+matching lower bound \(L_K-o(1)\) for fixed \(K\); all merger
+bonuses are nonnegative. In particular \(L_K\) increases to
+\(C_{\rm tree}\) and \(0\le C_{\rm tree}-L_K\le 9(2/3)^{K+1}\).
+Taking \(K=\lceil\log(d)/\log(3/2)\rceil\) for large \(d\) also gives
+error \(O((\log d)^2\log\log d/d)\) in the finite per-position bonus.
+
+The companion script runs the recurrence with rigorous fixed-point
+logarithm intervals through \(K=80\) and adds the displayed
+geometric tail. A complete depth-six binary tree on 64 positions
+already gives the strict stated lower endpoint for \(C_{\rm tree}\);
+the upper endpoint applies to \emph{every} uniform wire-stopping
+binary tree in the specified class. Stirling's formula gives
+\(\log_2D_d/(3d)\to h_2(1/3)\), so the coefficient is
+\(h_2(1/3)+C_{\rm tree}/12\) at \(\omega=9/4\). The same derivation
+is valid over any field with its stated \(\omega_{\mathbb F}\).
+\end{proof}
+
+\subsection{Exact rare-label optimization and a strict gain over all uniform trees}
+\label{sec:rare-label-optimum}
+
+The rare-label calculation in Section~\ref{sec:conditional-tilt} can
+be optimized even among \emph{all} split laws with the same child
+rates, without presupposing a product law. Let the parent shape be
+$x=(s-2,1,1)$, let the left size be $a$ and the right size $b=s-a$,
+and let $J$ count rare labels on the left. Write
+\[
+ p_j=\frac{\binom aj\binom b{2-j}}{\binom s2},\qquad
+ j\in\{0,1,2\},\qquad u=\frac as.
+\]
+Let $G_j$ be the summed normalized child bonus (the excess above
+the corresponding $c$, in units of $(\omega-2)/3$), independent of
+which rare label goes left. Denote $\tau=\omega-2$. Then the optimal
+excess at this split is one third of
+\begin{equation}\label{eq:rare-exact-tilt}
+ \max_{\pi\in\mathcal P(\operatorname{supp}p)}
+ \left[\tau\sum_j\pi_jG_j -D_2(\pi\Vert p)-
+ 2D_2\bigl(\mathrm{Bern}(\lambda)\Vert\mathrm{Bern}(u)\bigr)\right].
+\end{equation}
+Here $\lambda=(\pi_1+2\pi_2)/2$. For $0<a<s$, the unique maximizing distribution is characterized by
+\[
+ \pi_j=Z^{-1}p_j2^{\tau G_j}z^j,\qquad
+ z=\frac{u(1-\lambda)}{(1-u)\lambda}.
+\]
+In particular this is a scalar monotone root problem. If $a=b$ and
+the child rates agree on the two sides, then $\lambda=1/2$, $z=1$,
+and the maximum in brackets is $\log_2\sum_jp_j2^{\tau G_j}$.
+
+\begin{proof}
+First relax the product restriction in
+\eqref{eq:conditional-relative-entropy}, maximizing the displayed
+objective as an algebraic function of all joint laws. Swapping the
+rare labels leaves the reward unchanged and exchanges the two
+marginal penalties. Averaging the exchanged laws cannot reduce
+the objective by convexity of relative entropy. For a symmetric
+law, both rare marginals are Bernoulli of parameter $\lambda$ and
+the abundant marginal is the law of $a-J$. This yields precisely
+\eqref{eq:rare-exact-tilt}. Conversely, any positive $\pi$ is
+implemented by reweighting only the abundant-mode values $a-j$ by
+$\pi_j/p_j$; positive rational weights approximate it arbitrarily
+closely. For $s\ge4$ the abundant mode is distinguished, so this
+choice is equivariant in the parent and is valid in the cyclic
+hash. Strict concavity follows from $-D_2(\pi\Vert p)$, and its
+positive infinite inward derivative at a vanishing coordinate
+forces the optimum to be interior on the stated support. The
+stationarity equations give the formulas. The mean computed from
+the proposed weights is increasing in $z$ (its derivative in
+$\log z$ is a positive variance), while $z$ is decreasing in
+$\lambda$. For equal halves symmetry exchanges $j$ and $2-j$,
+forcing $\lambda=1/2$; the remaining maximum is the Gibbs
+variational identity. Thus the relaxation is attained as a
+supremum of allowable split laws, not an assumption about the
+rank of the tensor.
+\end{proof}
+
+For the quartet $(2,1,1)$, the equal split has $p_1=2/3$ and
+$G_0=G_2=1$, $G_1=2$. It is the optimal binary split with these
+wire-stopping descendants, even allowing the first split to be
+chosen from the whole occupancy shape: for a $1+3$ split the bonus
+is at most $\log_2 3<5/3$, and relative entropy only subtracts
+from it. Here a positive triple has bonus $1$ under either
+choice of isolated singleton label; absent-colour triples use a
+full wire of dimension at most three. The uniform $2+2$ already
+has bonus $5/3$. The exact improvement over this uniform quartet
+is therefore
+\[
+ \frac{\log_2((1+2\cdot2^\tau)/3)-2\tau/3}{3}>0
+ \quad(\tau>0).
+\]
+At $\omega=9/4$, a rational weight $19/16$ on $J=1$ gives
+$\pi_1=19/27$ and a certified improvement $\delta>0.00157225041375$
+bits for each such quartet.
+
+Tile the $3d$ positions with complete binary trees on $64$
+positions and treat the at most $63$ remaining positions singly,
+as in the proof of Section~\ref{sec:optimal-uniform-wire-tree}.
+Tilt the $2+2$ split only at the $(2,1,1)$ quartets, leaving all
+higher splits uniform. Such quartets cannot lie below an
+absent-colour ancestor, since all three colours occur in the
+quartet. Thus the conditional improvement adds in expectation
+over all $16$ quartet slots per tile, with no change to higher
+occupancy marginals. The probability of the shape in a slot is
+$3\binom d2d^2/\binom{3d}{4}\to4/9$. The new limiting lower bound
+gains $\delta/9$ bits per position over the complete depth-six
+witness. The accompanying exact interval certificate gives
+\[
+ \begin{aligned}
+ \liminf_{d\to\infty}\frac{\log_2\widetilde{\mathrm R}_\F(T_d)}{3d}
+ &>0.96011415937993,\\
+ \liminf_{d\to\infty}\log_{D_d}\widetilde{\mathrm R}_\F(T_d)
+ &>1.04553905590608\quad(\omega_\F=9/4).
+ \end{aligned}
+\]
+The first number exceeds the certified \emph{upper} limit of the
+entire uniform tree proof class, not just the particular tree
+used in the construction. Neither number improves Liu's bounds.
+
+
+\subsection{The first balanced marginal circuit and a profitable entropy penalty}
+\label{sec:marginal-circuit}
+
+For arbitrary parent occupancies \(x=(x_1,x_2,x_3)\), let
+\(S(x,a)=\{u:0\le u_i\le x_i,\ \sum_i u_i=a\}\).
+A signed change \(z\) on this support preserves all three marginals
+if and only if its generating polynomial has the form
+\[
+ \sum_{u\in S(x,a)} z(u)X^{u_1}Y^{u_2}Z^{u_3}
+  =(X-Y)(Y-Z)(Z-X)F(X,Y,Z),
+ \quad
+ \deg F=a-3,\quad \deg_i F\le x_i-2.
+\]
+Here \(F\) is homogeneous, and a negative bound permits only the
+zero polynomial. Indeed zero first marginal is precisely
+vanishing at \((X,1,1)\), hence at \(Y=Z\) by homogeneity.
+The other two marginals supply the other linear factors.
+They are distinct prime factors; the upper degree in each variable
+adds under multiplication. The converse follows by substitution.
+This is the three-direction switching-polynomial argument from
+discrete tomography, applied here to a bounded occupancy simplex
+\cite{HajduTijdeman}.
+
+In particular, whenever any parent occupancy is at most one, the
+marginals determine the entire split law. Then arbitrary split
+laws can be approximated by positive rational product tilts:
+the transpose of the injective marginal matrix is onto, so the
+log ratio of any positive law to \(P_x\) is a sum of functions of
+the separate occupancies. Approximate the resulting positive
+factors by rational ones and take a limit for a law with zeros.
+Thus optimization over all laws loses nothing for any such
+parent, not only \((s-2,1,1)\).
+
+For \(x=(k,k,k)\) and permutation-invariant laws the same kernel
+is exactly \(\Delta^2 F\), where
+\(\Delta=(X-Y)(Y-Z)(Z-X)\) and \(F\) is symmetric homogeneous of
+degree \(a-6\) with individual degrees at most \(k-4\):
+the quotient by the first \(\Delta\) must be alternating,
+hence is again divisible by \(\Delta\).
+The first nonzero balanced symmetric kernel is \(k=4,a=6\);
+it has dimension one. More generally it exists precisely when
+\(k\ge4\) and \(6\le a\le3k-6\), since a symmetrized allowed
+monomial is then available. At \(k=4,a=6\), the generator
+\(z=[X^u]\Delta^2\) is invariant also under the exchange of halves,
+as \((XYZ)^4\Delta(1/X,1/Y,1/Z)^2=\Delta(X,Y,Z)^2\).
+
+We use the circuit to beat the uniform conditional \(6+6\) split
+for \(x=(4,4,4)\), at the \emph{same} three split marginals as
+the uniform law. Give every positive size-six child a uniform
+\(3+3\) split with the triplet rates of
+Section~\ref{sec:fixed-three-plus-three}, and stop on a full wire
+if a colour is absent. In units of \((\omega-2)/3\) above
+\(c_6\), write \(G(u)\) for the sum of the two child bonuses.
+Let
+\[
+ P(u)=\frac{\prod_i\binom4{u_i}}{\binom{12}{6}},\qquad Q=P-\epsilon z .
+\]
+Both laws are invariant under permutations, and \(Q\) has the
+same one-mode marginals as \(P\). The orbit totals of \(z\)
+on \(420,411,330,321,222\) are \(6,-6,-6,12,-6\), respectively.
+For a single child the wire bonuses on \(420,330\) are
+\(\log_2 15,\log_2 20\). On \(411,321,222\), the expected sums of
+triplet bonuses are \((12\log_2 3+4)/10\),
+\((13\log_2 3+6)/10\), and \((12\log_2 3+8)/10\), respectively,
+by enumerating the twenty three-subsets of six labels. Both
+children give the same total in the circuit by half exchange,
+so
+\[
+ \sum_u z(u)G(u)=\frac{72}{5}\log_2 3-24<0.
+\]
+Strictness follows from \(3^3<2^5\).
+
+For completeness, if the same marginals permit other joint
+types, the hash still isolates target blocks with rate
+\(H(\mu)-[H^*(\mu)-H(Q)]\), where \(\mu\) is the common
+marginal and \(H^*\) is the largest compatible joint entropy.
+Use the maximum compatible rather than target vertex degree
+\(D_{\rm all}\) in choosing the hash prime \(M>6D_{\rm all}\)
+with \(M\) within a constant factor of that bound (and larger
+than the occupancy range). Conditional on a target edge
+surviving, each distinct competing edge sharing a vertex has
+conditional survival probability at most \(1/M\): the independent
+affine offsets leave the coordinate hash coefficients uniform,
+and the competitor gives a nonzero occupancy difference. This
+holds also when the shared vertex is the third one, by using
+the first vertex hash difference. The union bound deletes at
+most half the surviving target edges in expectation. The
+\(2^{NH(Q)-o(N)}\) target edges each survive with probability
+\(M^{-1}2^{-o(N)}\), and compatible degrees are at most
+\(2^{N(H^*(\mu)-H(\mu))+o(N)}\) by type counting and coordinate
+permutation symmetry. The retained edges are isolated among
+all surviving types. The cyclic child construction and the sign
+factorization are unchanged.
+
+Here \(P\) is the maximum-entropy law and the loss is
+\(H(P)-H(Q)=D_2(Q\Vert P)\), since \(\log P\) is marginal-additive.
+The rate gain above the uniform construction is therefore
+\[
+ \frac{\omega-2}{3}\epsilon
+       \left(24-\frac{72}{5}\log_2 3\right)-D_2(Q\Vert P)>0
+\]
+for every \(\omega>2\) and sufficiently small positive rational
+\(\epsilon\). Indeed \(\max |z|/P=154\) and
+\(\sum z^2/P=2695\) by the same finite orbit enumeration.
+For \(0<\epsilon<1/154\) one has
+\(D_2(Q\Vert P)\le2695\epsilon^2/\ln 2\) by
+\(\ln(1+r)\le r\). At \(\omega=9/4\), the choice
+\(\epsilon=1/80000\) gives a certified gain greater than
+\(6\cdot10^{-7}\) bits per such parent.
+
+Every positive permutation-invariant product tilt on this support
+can be improved with these fixed children by permitting a non-product
+split law: the same circuit keeps its marginals
+unchanged and incurs only a second-order entropy penalty, while
+the child reward has the same strictly positive first derivative.
+This compares individual positive tilts, not a supremum that
+might occur on the boundary. The strict gain is a new local
+construction at fixed child trees, not a claim about the
+optimal 12-position tree, exact rank, or Liu's sequence exponent.
+A size-twelve node in a uniform outer labelled tree has positive
+probability \(\binom{d}{4}^{3}/\binom{3d}{12}\) of this parent
+for every fixed \(d\ge4\), so the gain also applies to either
+sign of the corresponding fixed-tree rank bound.
+
+\paragraph{A uniform low-exponent certificate against the optimized product class.}
+With these fixed children, the supremum over symmetric product
+tilts is strictly improved by allowing arbitrary symmetric laws
+whenever \(2<\omega\le19/8\). Let \(q\) be the five orbit
+probabilities in the order \(420,411,330,321,222\), let \(A_i\)
+be the coordinate histogram in orbit \(i\) divided by three, and
+let \(n=(6,3,3,6,1)\) be the orbit sizes. The product-law score
+after dropping a constant is
+\[
+ H\left(\sum_iq_i A_i\right)+\tau\sum_iq_i G_i,
+ \qquad \tau=(\omega-2)/3.
+\]
+A product tilt satisfies
+\[
+ (q_0/n_0)(q_3/n_3)^2=(q_1/n_1)(q_2/n_2)(q_4/n_4).
+\]
+Indeed \((1,-1,-1,2,-1)\) is the histogram circuit.
+The histogram matrix has rank four, by direct row reduction.
+Consequently the positive solutions of this identity are all
+product tilts: its logarithm imposes the sole equation for
+orthogonality to the kernel of the histogram matrix.
+A boundary point of the closure of product tilts must omit at
+least one orbit in \(\{0,3\}\) and one in \(\{1,2,4\}\), so lies
+in one of six triangles.
+
+On the intervals \([0,1/12]\) and \([1/12,1/8]\), respectively,
+use product weights
+\[
+ (12,3,843/1000,1,1),\qquad
+ (49,28/5,393/500,1,1),
+\]
+and take \(q_i\) proportional to \(n_i\prod_{j=1}^3 w_{u_{ij}}\),
+where \(u_i\) is the orbit representative. For each face and each
+endpoint take the face reference mixture tabulated in
+\texttt{verify\_product\_boundary.py}. Its marginal \(b\) is
+positive on the entire support of that face. For every marginal
+\(\nu\) of a law on the face,
+\[
+ H(\nu)\le -\sum_v \nu_v\log_2 b_v.
+\]
+Thus each boundary score is bounded by the largest of just three
+vertex cross-entropy-plus-reward scores. The certificate bounds
+all logarithms via the rational atanh series after range
+reduction, and verifies lower gaps
+\(0.01418176,0.00431132,0.00319149,0.00056104\) at the endpoints
+of the two intervals. For each fixed face law the difference
+with the indicated interior comparison law is affine in \(\tau\).
+The gap is therefore uniformly greater than \(1/2000\).
+Compactness gives a positive maximizing product tilt. Applying
+the circuit perturbation at that maximizer strictly exceeds the
+product supremum. Rational approximation and entropy continuity
+preserve strictness. This certificate is for the specified fixed children. The full
+exponent range for these children is analyzed below.
+
+\paragraph{The unpenalized ceiling at high exponent.}
+There is a uniquely defined \(\tau_*\in(0.166123,0.166124)\)
+such that for every \(\tau\ge\tau_*\), the optimized scores
+of symmetric product tilts and arbitrary symmetric split laws
+coincide. In fact the entropy-plus-reward score \emph{before}
+deducting the compatibility penalty is already maximized on
+the product boundary. Thus an unrestricted extension of the
+strict comparison to all \(\omega>2\) would be false for these
+fixed children.
+
+Set \(F=\{420,411,330\}\). Write the normalized face law as
+\((1,r,s,0,0)/(1+r+s)\) and denote its marginal by \(b\).
+The maximum on \(F\) is interior: each of its three vertices
+contributes to a distinct marginal coordinate missing from the
+other two, so entering from any proper face gives an infinite
+one-sided entropy derivative. Strict concavity of the marginal
+entropy on \(F\) gives uniqueness (the corresponding columns
+are affinely independent). In units of \(1/[3(1+r+s)]\), the
+marginal coordinates are \(1+s,2r,1,2s,1+r\). Equality of
+the three entropy-plus-reward derivatives on \(F\) is
+equivalent to
+\[
+ \frac{4r^2}{1+s}=2^{3\tau(G_1-G_0)},\qquad
+ \frac{4s^2}{1+r}=2^{3\tau(G_2-G_0)}.
+\]
+The omitted vertices \(321,222\) have derivative increments
+over an active vertex equal to
+\[
+ d_3=\tfrac12 h+\tau\bigl(G_3-(G_1+G_2)/2\bigr),\qquad
+ d_4=h+\tau(G_4-G_0),\qquad
+ h=\tfrac13\log_2((1+r)(1+s)).
+\]
+These follow by taking the respective ratios
+\((1+r)(1+s)/(4rs)\) and \((1+r)(1+s)\) of the marginal
+monomials in the cross-entropy derivative. In particular
+\(d_4-2d_3=\tau(4-\tfrac{12}5\log_2 3)>0\) for \(\tau>0\).
+The two omitted derivatives are therefore both nonpositive
+precisely when \(d_4\le0\).
+
+To locate that regime, put \(u=\ln(1+s)\), \(v=\ln(1+r)\),
+\(a=3\ln 2\,(G_2-G_0)>0\), and \(c=3\ln 2\,(G_1-G_0)<0\).
+Logarithmic differentiation, with
+\(\alpha=s/[2(1+s)]\) and \(\beta=r/[2(1+r)]\), gives
+\(u'=\alpha(a+v')\), \(v'=\beta(c+u')\); the determinant
+\(1-\alpha\beta\) is positive. Since \(c+a/2<0\), one has
+\(v'<0\), hence \(u'+v'<a/2\). Thus
+\[
+ d_4'<(G_2-G_0)/2+G_4-G_0<0 .
+\]
+At zero \(d_4>0\). The companion rational certificate
+checks the strict signs of \(d_4\) at \(166123/10^6\) and
+\(166124/10^6\) by enclosing \((r,s)\) in invariant
+rectangles for the displayed fixed-point equations. The update
+in \((\ln r,\ln s)\) is a contraction with Lipschitz constant
+at most \(1/2\), so the rectangles enclose the unique solution.
+
+For \(\tau\ge\tau_*\), the tangent inequality for entropy
+then bounds the unpenalized score of every law by the face
+maximum. The face law has no compatibility penalty: any
+symmetric law with its marginals differs by a multiple of the
+histogram circuit, and that circuit has opposite signs on
+the two missing orbits. (Symmetrizing cannot decrease the
+maximum compatible entropy.) It is also a limit of positive
+product tilts: insert \(q_3\) proportional to \(\varepsilon\)
+and choose \(q_4\) proportional to \(\varepsilon^2\) by the
+product identity, then normalize. This proves equality of
+the two suprema. Below \(\tau_*\) the \emph{unpenalized}
+score can exceed this face maximum, since the $222$
+direction then has positive derivative. We now keep the
+compatibility penalty to determine the exact comparison.
+
+\paragraph{The exact transition after the compatibility penalty.}
+For the specified children there is a unique \(\tau_0\) satisfying
+\[
+ 0.155099<\tau_0<0.155100,\qquad d_3(\tau_0)=0 .
+\]
+The arbitrary symmetric-law supremum strictly exceeds the symmetric
+product supremum for every \(0<\tau<\tau_0\), and the two are equal
+for every \(\tau\ge\tau_0\). Thus the actual transition is strictly
+earlier than the unpenalized one at \(\tau_*\). The derivative bound
+\(h'<(G_2-G_0)/2\) above gives
+\(d_3'<(G_2-G_0)/4+G_3-(G_1+G_2)/2<0\).
+The rational certificate checks this last constant and brackets
+the root by enclosing the same two fixed-point coordinates.
+
+First consider \(1/8\le\tau<\tau_0\). The fixed face mixture
+\((486,187,327)/1000\) on \(F\) beats each of the other five
+product boundary triangles. Indeed the cross-entropy test above
+gives a gap greater than \(1/8\) against each triangle at
+\(1/8\) and \(1551/10000\), using the same references at both
+endpoints, hence also throughout the interval by linearity in
+\(\tau\). To beat the maximum on \(F\), start from its unique
+maximizer, insert mass \(\epsilon\) in orbit \(321\), choose
+mass proportional to \(\epsilon^2\) in orbit \(222\) by the
+product identity, and normalize. The resulting positive product
+law has derivative \(d_3>0\) at zero: its tangent is the
+difference of the new vertex and the original face law.
+No product maximizer is therefore on the boundary, and the
+fixed-marginal circuit strictly improves its score. Together
+with the previously certified interval \(0<\tau\le1/8\) this
+gives the full strict side.
+
+Next take \(\tau_0\le\tau\le\tau_*\). Let \(Q\) be any orbit law
+with marginal \(\mu\), and let \(P\) be the maximum joint
+entropy law in its marginal fiber (orbit weights have
+multiplicities \(n_i\)). The entropy penalty in bits is
+\(D_2(Q\Vert P)\); the full-support stationarity proof extends
+to a boundary fiber by restricting to its attainable support.
+In detail, entropy cannot be maximal with a zero entry which
+some feasible law makes positive, by the infinite derivative
+towards that law. On the remaining support, the entropy
+gradient annihilates every feasible direction in the fiber.
+In particular \(P\) has the same toric identity as before:
+if full support this is stationarity along the circuit; if
+on the boundary, any violation would permit a circuit
+direction that enters a missing orbit without decreasing a
+different missing orbit, contradicting entropy maximality.
+
+For \(b\) the face maximizer's marginal, subtract its score
+from the penalized score of \(Q\) and convert bits to nats.
+The result is exactly
+\[
+   (\ln2)(d_3Q_3+d_4Q_4)-D_e(\mu\Vert b)-D_e(Q\Vert P),
+\]
+where \(D_e\) uses natural logarithms. The variational formula
+for relative entropy, followed by \(\ln(1+x)\le x\) and
+\(d_3\le0\), bounds this expression by
+\[
+   K P_4-D_e(\mu\Vert b),\qquad
+   K=2^{d_4}-1\le1/25 .
+\]
+The last bound follows from the certified \(d_4\) at
+\(155099/10^6\) and its strict decrease. Here \(K\ge0\)
+because \(\tau\le\tau_*\). Put \(z=P_3+2P_4\).
+The five-coordinate vector \((-1,1/2,2,1/2,-1)\) has
+expectations \((0,0,0,1,2)\) on the five histograms and
+range three. Hence \(\|\mu-b\|_{\rm TV}\ge z/3\) and Pinsker's
+inequality gives \(D_e(\mu\Vert b)\ge 2z^2/9\).
+For \(z\ge1/10\) this already dominates \(K P_4\le z/50\).
+
+Suppose instead that \(z<1/10\) and \(D_e(\mu\Vert b)<K P_4\);
+otherwise there is nothing to show. Then
+\(D_e(\mu\Vert b)<1/500\), so
+\(\|\mu-b\|_{\rm TV}<1/30\). The finite interval certificate for the
+face mixture gives its orbit masses \(Q^F_1>9/50\) and
+\(Q^F_2>3/10\). Since \(3\mu_1=2P_1+P_3\) and
+\(3\mu_3=2P_2+P_3\), the two masses of \(P\) satisfy
+\(P_1>2/25\) and \(P_2>1/5\). The toric identity now bounds
+\[
+ K P_4=K\frac{P_0 P_3^2}{24 P_1 P_2}
+       \le \frac{P_3^2}{25\cdot24\cdot(2/25)\cdot(1/5)}
+       < \frac{2z^2}{9}
+\]
+when \(z>0\). The case \(z=0\) cannot satisfy the assumed strict
+inequality. This contradicts Pinsker and proves the needed upper
+bound for all \(Q\). The face value has zero compatibility
+penalty and is approached by positive products, so the two
+suprema coincide. The unpenalized ceiling proved above covers
+\(\tau\ge\tau_*\). This is the full comparison of these
+\emph{fixed-child} score classes, not an upper bound on actual
+tensor rank or a comparison over other child trees.
+
+\section{Proof of Theorem~\ref{thm:s2}: One-Level $s=2$ Bound}
+
+Let $s = 2$, $m = 2k$, and $q = 3k$.
+The tight set $S_2 = \{(\alpha,\beta,\gamma)\in\{0,1,2\}^3 : \alpha+\beta+\gamma = 2\}$ consists of six triples: three \emph{corner} triples $(2,0,0), (0,2,0), (0,0,2)$ (each with block tensor $\langle 1,1,1\rangle$) and three \emph{edge} triples $(1,1,0), (0,1,1), (1,0,1)$ (with block tensors $\langle 2,1,1\rangle$, $\langle 1,2,1\rangle$, $\langle 1,1,2\rangle$ by Lemma~\ref{lem:gl}, for both $P_{2k}$ and $P_{2k}^{\mathrm{skew}}$).
+Note that $P_{2k}$ is the exact degree-$(2k,2k,2k)$ homogeneous slice of $\CW_2^{\otimes 3k}$, where $\CW_2$ is the Coppersmith--Winograd tensor of parameter $2$.
+
+Fix any rational $x \in (0,1)$ and let $p_2 = x/3$, $p_1 = (1-x)/3$ so that $3p_1 + 3p_2 = 1$.
+For $q$ divisible by the common denominator of $p_1, p_2$, restrict $P_{2k}$ (or $P_{2k}^{\mathrm{skew}}$) by zeroing out all basis variables $x_A, y_B, z_C$ whose block profiles $a, b, c \in \{0,1,2\}^q$ do not have empirical distribution
+\[
+  P_a(2) = p_1, \qquad P_a(1) = 2p_2, \qquad P_a(0) = 2p_1 + p_2 = \frac{2-x}{3}.
+\]
+Every surviving subset $A$ automatically satisfies $|A| = \sum_{r=1}^q a_r = (2p_1 + 2p_2)q = \frac{2}{3}q = 2k$, so it is a valid basis index of $P_{2k}$.
+
+\paragraph{Zero non-typical leakage.}
+Suppose $(a,b,c) \in S_2^q$ has marginals $(P_a, P_a, P_a)$, and let $n_{\alpha\beta\gamma}$ be the count of coordinates $r\in[q]$ with $(a_r,b_r,c_r) = (\alpha,\beta,\gamma)$.
+Then $n_{200} = \#\{r: a_r=2\} = p_1 q$, $n_{020} = p_1 q$, and $n_{002} = p_1 q$ are uniquely forced, while the remaining counts satisfy
+\[
+  n_{110} + n_{101} = 2p_2 q, \qquad n_{110} + n_{011} = 2p_2 q, \qquad n_{011} + n_{101} = 2p_2 q,
+\]
+whose unique solution is $n_{110} = n_{011} = n_{101} = p_2 q$.
+Hence \emph{every} surviving profile triple $(a,b,c)$ has the exact same joint counts $(p_1 q, p_1 q, p_1 q, p_2 q, p_2 q, p_2 q)$, and its block tensor is $\langle 2^{p_2 q}, 2^{p_2 q}, 2^{p_2 q}\rangle$ (up to $\pm 1$ for $P_{2k}^{\mathrm{skew}}$ by Lemma~\ref{lem:sign}).
+
+\paragraph{Behrend hashing into a direct sum.}
+Let $N_A = \binom{q}{p_1 q,\, 2p_2 q,\, (2p_1+p_2)q} = 2^{q \HH(P_a) - O(\log q)}$ be the number of surviving $a$-profiles, and $N_{ABC} = \binom{q}{p_1 q, p_1 q, p_1 q, p_2 q, p_2 q, p_2 q}$ the number of surviving triples $(a,b,c)$.
+Each surviving $a$ belongs to exactly $D := N_{ABC}/N_A$ triples.
+Pick a prime $M \in [4D, 8D]$ and a Behrend $3$-AP-free subset $B \subseteq \Z_M$ of size $|B| = M \cdot 2^{-O(\sqrt{\log M})}$~\cite{Behrend1946}.
+For uniformly random $w_0, w_0', w_1, \dots, w_q \in \Z_M$, define
+\[
+  \begin{aligned}
+  h_A(a) &= w_0 + \sum_{r=1}^q w_r a_r, \qquad h_B(b) = w_0' + \sum_{r=1}^q w_r b_r, \\
+  h_C(c) &= 2^{-1}\!\left(w_0 + w_0' + 2\sum_{r=1}^q w_r - \sum_{r=1}^q w_r c_r\right) \pmod M.
+  \end{aligned}
+\]
+Since $a_r + b_r + c_r = 2$, every valid triple satisfies $h_A(a) + h_B(b) \equiv 2h_C(c) \pmod M$.
+Zeroing out all profiles hashing outside $B$ forces $h_A(a) = h_B(b) = h_C(c) \in B$ because $B$ is $3$-AP-free.
+By pairwise independence of $(h_A(a), h_B(b))$, the expected number of surviving triples is $N_{ABC}|B|/M^2 = \frac{N_A}{M/D}\cdot 2^{-O(\sqrt{q})} = 2^{q\HH(P_a) - O(\sqrt{q})}$, while for each surviving triple $(a,b,c)$ the expected number of other surviving triples sharing $a$, $b$, or $c$ is at most $3D/M \le 3/4$.
+Deleting all colliding profiles leaves $K = 2^{q\HH(P_a) - O(\sqrt{q})}$ pairwise vertex-disjoint triples, giving the restriction
+\[
+  T_{2k} \;\ge\; \bigoplus_{i=1}^K \langle 2^{p_2 q},\, 2^{p_2 q},\, 2^{p_2 q}\rangle.
+\]
+Applying Lemma~\ref{lem:schonhage} yields
+\[
+  \Rtilde_\F(T_{2k}) \;\ge\; K \cdot (2^{p_2 q})^\omega \;=\; 2^{q\bigl(\HH(P_a) + \frac{\omega}{3}x\bigr) - O(\sqrt{q})}.
+\]
+Since $q = 3m/2$, taking $\log_2(\cdot)/(3m)$ gives $c_2(\omega) - o(1)$, and Lemma~\ref{lem:mono} extends the bound from multiples of $2$ (and denominators of $p_1, p_2$) to all $m \ge 1$ by standard continuity in $x$.
+
+\paragraph{Exact maximization and $\omega = 2$ threshold.}
+Differentiating $f(x) := \HH(\frac{1-x}{3}, \frac{2x}{3}, \frac{2-x}{3}) + \frac{\omega}{3}x$ with respect to $x \in (0,1)$ gives
+\[
+  f'(x) \;=\; \frac{1}{3}\log_2\!\frac{(1-x)(2-x)}{4x^2} + \frac{\omega}{3} \;=\; 0
+  \;\Longleftrightarrow\; (1-x)(2-x) = 2^{2-\omega} x^2
+  \;\Longleftrightarrow\; (1 - 2^{2-\omega})x^2 - 3x + 2 = 0.
+\]
+For $\omega = 2$, this reduces to $-3x + 2 = 0$, i.e., $x^*(2) = 2/3$, giving $P_a = (4/9, 4/9, 1/9)$ and
+\[
+  f(2/3) \;=\; \HH(1/9, 4/9, 4/9) + \frac{4}{9} \;=\; 2\log_2 3 - \frac{4}{3} \;=\; 2\HH(1/3),
+\]
+so $c_2(2) = \HH(1/3)$, $2^{3c_2(2)} = 27/4$, and $\sigma_2(2) = 1$ identically.
+By the envelope theorem, $\frac{d}{d\omega} c_2(\omega)\big|_{\omega=2} = \frac{x^*(2)}{6} = \frac{1}{9} > 0$, so $\sigma_2(\omega) > 1$ for every $\omega > 2$.
+For $\omega = 9/4$, $x^*(9/4) = \frac{3 - \sqrt{1 + 8\cdot 2^{-1/4}}}{2(1 - 2^{-1/4})} = 0.692067983199\ldots$, yielding $c_2(9/4) = 0.946604768304\ldots$ and $\sigma_2(9/4) = 1.030827684499\ldots$. \hfill $\square$
+
+\section{Proof of Theorem~\ref{thm:s4}: Two-Level $s=4$ Zero-Penalty Bound}
+
+Now let $s = 4$, $m = 4k$, and $q = 3k$.
+The tight set $S_4 = \{(\alpha,\beta,\gamma)\in\{0,\dots,4\}^3 : \alpha+\beta+\gamma = 4\}$ has $15$ triples partitioned into four $S_3$-orbits:
+\begin{itemize}
+  \item $(4,0,0)$ and permutations ($3$ triples): scalar $\langle 1,1,1\rangle$.
+  \item $(3,1,0)$ and permutations ($6$ triples): $\langle 4,1,1\rangle$ and permutations (by Lemma~\ref{lem:gl}).
+  \item $(2,2,0)$ and permutations ($3$ triples): $\langle 6,1,1\rangle$ and permutations (by Lemma~\ref{lem:gl}).
+  \item $(2,1,1)$ and permutations ($3$ triples): the $6\times 4\times 4$ tensor $T_{2,1,1}$ (resp.\ $T_{2,1,1}^{\mathrm{skew}}$) and its cyclic permutations $T_{1,2,1}, T_{1,1,2}$.
+\end{itemize}
+
+\subsection{Zero maximum-entropy penalty on $S_4$}
+
+Unlike $S_2$, the empirical distribution of $(a,b,c) \in S_4^q$ is not uniquely determined by $(P_a, P_a, P_a)$ if non-symmetric joint types are allowed.
+Nevertheless, we prove that the \emph{unique} maximum-entropy joint distribution with symmetric marginals $(P_a, P_a, P_a)$ is the symmetric distribution $P$ itself.
+
+\begin{lemma}[Strict-concavity zero-penalty lemma for $S_4$]\label{lem:zeropenalty}
+Let $P$ be any symmetric probability distribution on $S_4$ with orbit probabilities $(p_4, p_{31}, p_{22}, p_{211}) \in \Delta_4$ and common marginal $P_a = (P_0, P_1, P_2, P_3, P_4)$.
+Then for \emph{every} probability distribution $Q$ on $S_4$ (not necessarily symmetric) whose three marginals all equal $P_a$, one has $\HH(Q) \le \HH(P)$, with equality if and only if $Q = P$.
+\end{lemma}
+\begin{proof}
+Let $Q_{\mathrm{sym}} := \frac{1}{6}\sum_{\pi \in S_3} \pi(Q)$ be the $S_3$-symmetrization of $Q$.
+Since all three marginals of $Q$ equal $P_a$, every permutation $\pi(Q)$ also has marginals $(P_a, P_a, P_a)$, and hence so does $Q_{\mathrm{sym}}$.
+Let $(q_4, q_{31}, q_{22}, q_{211})$ be the orbit probabilities of $Q_{\mathrm{sym}}$.
+Matching its marginal with $P_a$ yields the system
+\[
+  P_4 = q_4, \qquad P_3 = 2q_{31}, \qquad P_2 = 2q_{22} + q_{211}, \qquad P_1 = 2q_{31} + 2q_{211}, \qquad P_0 = 2q_4 + 2q_{31} + q_{22}.
+\]
+The first four equations uniquely invert to
+\[
+  q_4 = P_4, \qquad q_{31} = \frac{P_3}{2}, \qquad q_{211} = \frac{P_1 - P_3}{2}, \qquad q_{22} = \frac{P_2 - q_{211}}{2},
+\]
+which forces $Q_{\mathrm{sym}} = P$.
+By strict concavity of Shannon entropy, $\HH(Q) = \frac{1}{6}\sum_{\pi\in S_3}\HH(\pi(Q)) \le \HH(Q_{\mathrm{sym}}) = \HH(P)$, with equality if and only if $Q = P$.
+\end{proof}
+
+\subsection{Inner Laser decomposition of $T_{2,1,1}$ and $T_{2,1,1}^{\mathrm{skew}}$}
+
+\begin{lemma}[Inner Laser bound for $T_{2,1,1}$ and $T_{2,1,1}^{\mathrm{skew}}$]\label{lem:t211}
+Let $0<\alpha<1$ be rational. For suitable multiples $N$, the cyclic
+product $U_N=(T_{2,1,1}\otimes T_{1,2,1}\otimes T_{1,1,2})^{\otimes N}$
+and its signed counterpart restrict to an induced direct sum of
+$2^{N(H(\alpha/2,1-\alpha,\alpha/2)+2)-o(N)}$ square matrix multiplication
+tensors, each of side $2^{(2-\alpha)N}$.
+\end{lemma}
+\begin{proof}
+Partition $[4] = \{1,2\} \sqcup \{3,4\}$ into two pairs.
+For any tripartition $A \sqcup B \sqcup C = [4]$ with $|A|=2, |B|=|C|=1$, the pair-profile $(a_1, b_1, c_1) := (|A\cap\{1,2\}|, |B\cap\{1,2\}|, |C\cap\{1,2\}|)$ lies in the tight set
+\[
+  S_{211} \;=\; \bigl\{(2,0,0),\; (0,1,1),\; (1,1,0),\; (1,0,1)\bigr\} \;\subset\; S_2.
+\]
+By Lemmas~\ref{lem:sign} and~\ref{lem:gl}, both $T_{2,1,1}$ and $T_{2,1,1}^{\mathrm{skew}}$ decompose over $S_{211}$ into four sub-blocks:
+$(2,0,0)$ and $(0,1,1)$ are each $\mathrm{GL}$-equivalent to $\langle 1,2,1\rangle$, while $(1,1,0)$ and $(1,0,1)$ are each $\mathrm{GL}$-equivalent to $\langle 2,1,1\rangle \otimes \langle 1,1,2\rangle = \langle 2,1,2\rangle$.
+
+Assign weights $(\alpha/2, \alpha/2, (1-\alpha)/2, (1-\alpha)/2)$ to the four elements of $S_{211}$.
+The three marginals are $P_{a_1} = (\alpha/2, 1-\alpha, \alpha/2)$ on $\{0,1,2\}$ and $P_{b_1} = P_{c_1} = (1/2, 1/2)$ on $\{0,1\}$.
+Crucially, these marginals uniquely determine the joint counts in $T_{2,1,1}^{\otimes N}$: $n_{200} = \#\{a_1=2\} = \frac{\alpha}{2}N$, $n_{011} = \#\{a_1=0\} = \frac{\alpha}{2}N$, $n_{110} = \#\{b_1=1\} - n_{011} = \frac{1-\alpha}{2}N$, and $n_{101} = \#\{c_1=1\} - n_{011} = \frac{1-\alpha}{2}N$ (zero non-typical leakage).
+Instead of hashing the three cyclic families separately, impose the
+appropriate marginal type in each of three groups of $N$ factors
+and hash once on their concatenation. The forced joint counts apply
+in each group, so no other type can leak into the direct sum. The
+three global vertex counts are equal by cyclic symmetry and are
+$2^{N(H(P_{a_1})+2)-O(\log N)}$. The isolation argument in
+Section~\ref{sec:fixed-proof} applies on the concatenated words.
+Each surviving block has equal total wire exponents, since its
+three group types are cyclically permuted. Each exponent is
+$N(\alpha+(1-\alpha)+(1-\alpha))=(2-\alpha)N$. The argument
+does not impose $H(P_{a_1})\geq 1$.
+\end{proof}
+
+\subsection{Completing the proof of Theorem~\ref{thm:s4}}
+
+Fix any rational $(p_4, p_{31}, p_{22}, p_{211}) \in \Delta_4$ and rational $0<\alpha<1$.
+For $q = 3k$ divisible by the common denominator, restrict $T_{4k} \in \{P_{4k}, P_{4k}^{\mathrm{skew}}\}$ to basis indices $A, B, C$ whose block profiles $a, b, c \in \{0,\dots,4\}^q$ have empirical distribution $P_a$.
+By symmetry, $\sum_{r=1}^q a_r = \frac{4}{3}q = 4k = m$, so every surviving index belongs to $T_{4k}$.
+
+Let $\mathcal{T}_{\mathrm{all}} \subset S_4^q$ be the set of all triples $(a,b,c)$ with marginals $(P_a, P_a, P_a)$, and $\mathcal{T}_P \subseteq \mathcal{T}_{\mathrm{all}}$ those with exact joint empirical distribution $P$.
+Since there are at most $(q+1)^{15}$ possible joint empirical distributions $Q$ on $S_4$, Lemma~\ref{lem:zeropenalty} implies
+\[
+  |\mathcal{T}_P| \;\le\; |\mathcal{T}_{\mathrm{all}}| \;\le\; (q+1)^{15}\, 2^{q \HH(P)} \;=\; \mathrm{poly}(q)\, |\mathcal{T}_P|.
+\]
+For any surviving $a$, the total degree $D_{\mathrm{all}} := |\mathcal{T}_{\mathrm{all}}|/N_A$ satisfies $D_{\mathrm{all}} \le \mathrm{poly}(q)\, |\mathcal{T}_P|/N_A$.
+Choosing a prime $M \in [4D_{\mathrm{all}}, 8D_{\mathrm{all}}]$ and applying Behrend $3$-AP-free hashing on $a_r + b_r + c_r = 4$ (with $h_C(c) = 2^{-1}(w_0 + w_0' + 4\sum w_r - \sum w_r c_r) \bmod M$), the expected number of surviving triples in $\mathcal{T}_P$ is $|\mathcal{T}_P|\,|B|/M^2 = 2^{q\HH(P_a) - O(\sqrt{q})}$, while each surviving triple in $\mathcal{T}_P$ collides with at most $3D_{\mathrm{all}}/M \le 3/4$ other surviving triples in $\mathcal{T}_{\mathrm{all}}$ (including non-$P$ triples) in expectation.
+Deleting all colliding profiles and all non-$\mathcal{T}_P$ triples leaves $K_{\mathrm{out}} = 2^{q\HH(P_a) - O(\sqrt{q})}$ vertex-disjoint blocks, each isomorphic (by Lemmas~\ref{lem:sign} and~\ref{lem:gl}) to
+\[
+  \langle 4^{2p_{31}q} 6^{p_{22}q},\; 4^{2p_{31}q} 6^{p_{22}q},\; 4^{2p_{31}q} 6^{p_{22}q}\rangle \;\otimes\; \left(T_{2,1,1} \otimes T_{1,2,1} \otimes T_{1,1,2}\right)^{\otimes (p_{211} q)}
+\]
+(or its skew counterpart).
+Applying Lemma~\ref{lem:t211} with $N = p_{211}q$ inside each block and composing restrictions yields
+\[
+  T_{4k} \;\ge\; \bigoplus_{i=1}^{K_{\mathrm{out}}\cdot 2^{p_{211}q (H(\alpha/2,1-\alpha,\alpha/2)+2)-o(q)}} \langle M_{\mathrm{tot}}, M_{\mathrm{tot}}, M_{\mathrm{tot}}\rangle,
+  \qquad M_{\mathrm{tot}} = 4^{2p_{31}q} \cdot 6^{p_{22}q} \cdot 2^{(2-\alpha)p_{211}q}.
+\]
+By Lemma~\ref{lem:schonhage},
+\[
+  \frac{\log_2 \Rtilde_\F(T_{4k})}{3m} \;=\; \frac{\log_2 \Rtilde_\F(T_{4k})}{4q} \;\ge\;
+  \frac{1}{4}\!\left[\HH(P_a) + p_{211}\bigl(H(\alpha/2,1-\alpha,\alpha/2)+2\bigr) + \omega\bigl(4p_{31} + \log_2(6)\,p_{22} + (2-\alpha)p_{211}\bigr)\right] - o(1).
+\]
+The best inner coefficient in this construction is
+$v_{211}(\omega)=(2+2\omega+\log_2(1+2^{1-\omega}))/3$:
+$H(\alpha/2,1-\alpha,\alpha/2)=H(\alpha)+\alpha$, and maximizing
+$H(\alpha)+(1-\omega)\alpha$ gives $\alpha=1/(1+2^{\omega-1})$.
+Rational types approaching the chosen parameters and padding
+by Lemma~\ref{lem:mono} give the sequence bound.
+At $\omega=9/4$ a fully specified rational witness is
+\[
+ (p_4,p_{31},p_{22})=(834,5064,8517)/100000,\qquad
+ p_{211}=(1-3p_4-6p_{31}-3p_{22})/3,\qquad \alpha=37/125 .
+\]
+It gives a rate strictly greater than $0.95878206$, i.e.\ a dimension
+exponent strictly greater than $1.04408843$. The accompanying script
+bounds the logarithms by rational intervals.
+
+\begin{table}[ht]
+\centering
+\caption{Summary of lower bounds over every field $\F$ (using $\omega_\F = 9/4$~\cite{OpenAI94}) compared against the flattening bound and Ryser's upper bound.}
+\label{tab:summary}
+\small\begin{tabular}{lcccc}
+\toprule
+Method / Reference & Per-element $c$ & Base $2^c$ & Exponent $\sigma = c/\HH(1/3)$ & Gap closed \\
+\midrule
+Flattening rank $D_m = \binom{3m}{m}$ & $0.918296$ & $1.889882$ & $1.000000$ & $0.00\%$ \\
+Theorem~\ref{thm:s2} ($s=2$, $\omega=2$ sanity check) & $0.918296$ & $1.889882$ & $1.000000$ & $0.00\%$ \\
+Theorem~\ref{thm:s2} ($s=2$, $\omega=9/4$) & $0.946605$ & $1.927332$ & $1.030828$ & $34.65\%$ \\
+\textbf{Theorem~\ref{thm:s4} ($s=4$, $\omega=9/4$)} & $\mathbf{0.958782}$ & $\mathbf{1.943668}$ & $\mathbf{1.044088}$ & $\mathbf{49.55\%}$ \\
+Liu~\cite{LiuCircuit}: unsigned exact sequence exponent & $1.000000$ & $2.000000$ & $1.088974$ & $100.00\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Verification and Open Directions}
+
+The companion scripts check explicit signs and numerical constants.
+In particular, \texttt{verify\_fixed\_and\_cyclic.py} enumerates profile
+multiplicities, marginal fibers and split-pair expectations for
+small fixed sizes and uses exact rational bounds for the new $s=4$
+witness. These checks supplement the analytic proofs; no Lean 4
+formalization is claimed. Further laser improvements and the exact
+ranks of the fixed-size tensors remain open here.
+
+\begin{thebibliography}{9}
+\bibitem{Behrend1946}
+F.~A.~Behrend, \emph{On sets of integers which contain no three terms in arithmetical progression}, Proc.\ Nat.\ Acad.\ Sci.\ USA \textbf{32} (1946), 331--332.
+
+\bibitem{BKKN2026}
+A.~Bj\"orklund, P.~Kaski, T.~Koana, and J.~Nederlof, \emph{Kronecker scaling of tensors with applications to arithmetic circuits and algorithms}, in Proc.\ 53rd ICALP (2026), LIPIcs \textbf{374}, pp.~36:1--36:24; \href{https://arxiv.org/abs/2504.05772}{arXiv:2504.05772}.
+
+\bibitem{CVZ2023}
+M.~Christandl, P.~Vrana, and J.~Zuiddam, \emph{Universal points in the asymptotic spectrum of tensors}, J.\ Amer.\ Math.\ Soc.\ \textbf{36} (2023), 31--79.
+
+\bibitem{CW1990}
+D.~Coppersmith and S.~Winograd, \emph{Matrix multiplication via arithmetic progressions}, J.\ Symbolic Comput.\ \textbf{9} (1990), 251--280.
+
+\bibitem{HajduTijdeman}
+L.~Hajdu and R.~Tijdeman, \emph{Algebraic aspects of discrete tomography},
+J. Reine Angew. Math. 534 (2001), 119--128.
+\url{https://math.unideb.hu/sites/default/files/inline-files/disctom8.pdf}
+
+\bibitem{LiuCircuit}
+Y.~Liu, \emph{Sharp exponential circuit lower bounds for the
+noncommutative permanent and determinant}, Hexagon preprint,
+version 2, November 26, 2026,
+\url{https://hexagonmath.org/2611.00994v2}.
+
+\bibitem{OpenAI379}
+OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors}, preprint, November 24, 2026, \url{https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}.
+
+\bibitem{OpenAI94}
+OpenAI, \emph{The matrix multiplication exponent is nine-fourths}, preprint, November 24, 2026, \url{https://github.com/openai/math/tree/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026}.
+
+\bibitem{Pratt2024}
+K.~Pratt, \emph{A stronger connection between the asymptotic rank conjecture and the set cover conjecture}, in Proc.\ 56th STOC (2024); \href{https://arxiv.org/abs/2311.02774}{arXiv:2311.02774}.
+
+\bibitem{Schonhage1981}
+A.~Sch\"onhage, \emph{Partial and total matrix multiplication}, SIAM J.\ Comput.\ \textbf{10} (1981), 434--455.
+\end{thebibliography}
+
+\end{document}

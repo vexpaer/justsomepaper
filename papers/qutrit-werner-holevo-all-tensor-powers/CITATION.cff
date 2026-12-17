@@ -9,3 +9,8 @@ version: "1.0.0"
 date-released: "2026-12-07"
 repository-code: "https://github.com/vexpaer/justsomepaper"
 url: "https://github.com/vexpaer/justsomepaper/tree/main/papers/qutrit-werner-holevo-all-tensor-powers"
+doi: 10.5281/zenodo.25125987
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25125986
+    description: Zenodo concept DOI (all versions)

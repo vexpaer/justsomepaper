@@ -1,0 +1,14 @@
+import Conjecture384b.Basic
+import Conjecture384b.MaxCut
+import Conjecture384b.Triangles
+import Conjecture384b.VertexRemoval
+import Conjecture384b.SmallV3
+#print axioms Conjecture384b.SGraph.two_gamma2_le_two_n_sub_V3
+#print axioms Conjecture384b.SGraph.two_gamma2_le_two_n_sub_V3_odd
+#print axioms Conjecture384b.SGraph.numDistinctTri_le_low_add_V3
+#print axioms Conjecture384b.SGraph.conjecture_of_countLowTri_zero
+#print axioms Conjecture384b.SGraph.conjecture_of_countLowTri_le_one_odd
+#print axioms Conjecture384b.SGraph.two_gamma2_le_vertex_removal
+#print axioms Conjecture384b.SGraph.conjecture_of_deg2Neighbors_ge_three
+#print axioms Conjecture384b.SGraph.conjecture_of_deg2Neighbors_ge_two_even
+#print axioms Conjecture384b.SGraph.conjecture_of_countV3_le_four

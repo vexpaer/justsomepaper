@@ -1,0 +1,221 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  urlcolor=blue,
+  citecolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\soc}{\operatorname{soc}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+
+\title{\textbf{Homotopy Type and $\F_2[V]$-Module Structure of the\\
+Affine Totally Isotropic Subspace Poset over $\F_2^{2n}$}}
+\author{Resolution of MathOverflow 475014}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $V = \F_2^{2n}$ ($n \ge 2$) be equipped with a nondegenerate quadratic form $Q = Q_\varepsilon$ ($\varepsilon \in \{+, -\}$) of Witt index $r = n$ ($\varepsilon = +$) or $r = n - 1$ ($\varepsilon = -$), and let $\cP_n = \cP_n^\varepsilon$ be the poset of nonempty affine subspaces $A = v + W \subseteq V$ whose direction $W \le V$ is totally isotropic ($Q|_W \equiv 0$), ordered by inclusion. We resolve both questions of MathOverflow 475014:
+\begin{enumerate}
+\item For all $n \ge 2$ and both signs $\varepsilon \in \{+, -\}$, the order complex $\Delta(\cP_n)$ has the homotopy type of a wedge of $N(n,\varepsilon)$ spheres of dimension $r$:
+\[
+\Delta(\cP_n^\varepsilon) \simeq \bigvee^{N(n,\varepsilon)} S^r,
+\]
+where $N(n,\varepsilon) = (-1)^r \tilde{\chi}(\Delta(\cP_n^\varepsilon))$ is always odd and given in closed form via the polar-space Euler characteristic $\tilde{\chi}(\Delta(\cI_m^\varepsilon)) = -\varepsilon (-1)^m 2^{m(m-1)}$ (for example, $N(2,+)=15$, $N(2,-)=25$, $N(3,+)=1057$, $N(3,-)=1359$). For $r=1$ ($n=2, Q_-$), $\Delta(\cP_2^-)$ is a connected graph; for all $r \ge 2$, $\widehat{\cP}_n = \cP_n \cup \{\hat{0}, \hat{1}\}$ admits a recursive atom ordering (and hence is CL-shellable). We also note a nerve equivalence $\Delta(\cP_n) \simeq \Cl(G_n)$ with the clique complex of the affine polar graph $VO^\pm(2n,2)$.
+\item Over $\F_2[V]$, $H_r(\Delta(\cP_n), \F_2)$ is a non-projective, odd-dimensional permutation syzygy module with exact socle (fixed-point subspace)
+\[
+\soc\bigl(H_r(\Delta(\cP_n),\F_2)\bigr) = H_r(\Delta(\cP_n),\F_2)^V \cong \tilde{H}_{r-1}(\Delta(\cI_n),\F_2) \cong \F_2^{2^{n(n-1)}},
+\]
+and exact Smith-theory cyclic-subgroup restrictions $\langle u \rangle$ ($u \in V \setminus \{0\}$) that distinguish isotropic from anisotropic directions: $\rk(u - I) = (N(n,\varepsilon)-1)/2$ when $Q(u)=1$, versus $(N(n,\varepsilon)-2N(n-1,\varepsilon)-1)/2$ when $Q(u)=0$ and $r \ge 2$ ($9$ for $n=2, Q_-$). For $n=2$, both $H_2(\Delta(\cP_2^+),\F_2)$ (dimension $15$, Loewy layers $(5,6,4)$, $\dim\End = 25$) and $H_1(\Delta(\cP_2^-),\F_2)$ (dimension $25$, Loewy layers $(6,9,6,4)$, $\dim\End = 55$) satisfy $\End/\operatorname{rad}(\End) \cong \F_2$ and are therefore absolutely indecomposable.
+\end{enumerate}
+All core algebraic, combinatorial, and $n=2$ verification theorems are formalized in pure \texttt{Init}-only Lean~4.36.0 and independently checked in Python~3.
+\end{abstract}
+
+\section{Preliminaries and Exact Poset Convention}
+
+Let $V = \F_2^{2n}$ ($n \ge 2$) and let $Q : V \to \F_2$ be a nondegenerate quadratic form with associated alternating bilinear polar form
+\[
+B(u, v) = Q(u + v) + Q(u) + Q(v) \pmod{2}.
+\]
+Up to isomorphism, $Q$ is either hyperbolic $Q_+(x) = \sum_{i=0}^{n-1} x_{2i} x_{2i+1}$ (Witt index $r = n$) or elliptic $Q_-(x) = \sum_{i=0}^{n-2} x_{2i} x_{2i+1} + x_{2n-2}^2 + x_{2n-2} x_{2n-1} + x_{2n-1}^2$ (Witt index $r = n - 1$).
+
+\begin{definition}
+Let $\cL_n = \{ W \le V : Q|_W \equiv 0 \}$ be the poset of linear totally isotropic subspaces of $(V,Q)$, and let $\cI_n = \cL_n \setminus \{\{0\}\}$ be the associated polar space (Tits building of rank $r$). The poset $\cP_n = \cP_n^\varepsilon$ consists of all nonempty affine subspaces $A = v + W$ ($v \in V$, $W \in \cL_n$), ordered by inclusion.
+\end{definition}
+
+Because $W \in \cL_n$ is invariant under translation $A \mapsto u + A$, $V$ acts on $\cP_n$ by poset automorphisms, inducing an $\F_2[V]$-module structure on $H_*(\Delta(\cP_n), \F_2)$. Notice that every maximal chain $A_0 \subsetneq A_1 \subsetneq \dots \subsetneq A_r$ in $\cP_n$ has $\dim A_i = i$, so $\Delta(\cP_n)$ is a pure $r$-dimensional simplicial complex.
+
+\begin{remark}[Nerve Equivalence with the Affine Polar Graph]
+Covering $\Delta(\cP_n)$ by the upward-closed stars $\mathcal{F}_v = \{A \in \cP_n : v \in A\}$ ($v \in V$), every nonempty intersection $\bigcap_{v \in S} \mathcal{F}_v$ is either empty or has unique minimum $\operatorname{aff}(S) \in \cP_n$ (hence is contractible). Over $\F_2$, $\operatorname{aff}(S)$ is totally isotropic if and only if $Q(x - y) = 0$ for all $x, y \in S$. By the Nerve Theorem, $\Delta(\cP_n) \simeq \Cl(G_n)$, where $G_n = VO^\pm(2n,2)$ is the Cayley graph on $V$ with connection set $I_n = \{w \in V \setminus \{0\} : Q(w) = 0\}$.
+\end{remark}
+
+\section{Question 1: Homotopy Type and Sphere Counts}
+
+\subsection{CL-Shellability via Recursive Atom Ordering}
+
+For $r = 1$ ($n = 2, Q_-$), $\Delta(\cP_2^-)$ is a $1$-dimensional simplicial complex. Since $I_2^- = \{w \neq 0 : Q_-(w) = 0\}$ has $5$ vectors spanning $\F_2^4$, the graph $G_2^-$ is connected, and hence $\Delta(\cP_2^-)$ is connected and homotopy equivalent to $\bigvee^{b_1} S^1$.
+
+For $r \ge 2$, we prove that $\widehat{\cP}_n = \cP_n \cup \{\hat{0}, \hat{1}\}$ admits a recursive atom ordering (RAO) in the sense of Bj\"orner--Wachs (1983), which implies CL-shellability of $\widehat{\cP}_n$ and hence $\Delta(\cP_n) \simeq \bigvee S^r$. To state the induction cleanly, for any $v \in V \setminus \{0\}$ write
+\[
+B_v := \{ w \in I_n : B(v, w) = 1 \} \subseteq \operatorname{Atoms}(\cI_n).
+\]
+
+\begin{theorem}[Hereditary RAO for Polar Spaces]\label{thm:rao-polar}
+Let $(V,Q)$ be a nondegenerate quadratic space over $\F_2$ of dimension $2n$ and Witt index $r \ge 2$.
+\begin{enumerate}
+\item For any $v \in I_n$, every subset $S \subseteq v^\perp \cap I_n$ containing $v$ is an initial segment of an RAO of $\widehat{\cI}_n$.
+\item For any $v \in V \setminus \{0\}$, every subset $S \subseteq I_n$ containing $B_v$ (with $v \notin S$ if $Q(v)=0$) is an initial segment of an RAO of $\widehat{\cI}_n$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We proceed by induction on $r \ge 2$. For $r = 2$ ($n=2, Q_+$ and $n=3, Q_-$), every upper interval $[w, \hat{1}]$ in $\widehat{\cI}_n$ has rank $2$, so an ordering $w_1, \dots, w_m$ of $I_n$ is an RAO if and only if each $w_j$ ($j \ge 2$) is orthogonal to some $w_i$ ($i < j$). In (1), placing $v$ first makes every $w \in S \setminus \{v\}$ orthogonal to $v$, and $\cI_n$ is connected. In (2), any $w_1, w_2 \in B_v$ with $B(w_1,w_2)=1$ span a hyperbolic plane $\langle w_1, w_2 \rangle \perp V'$ with $v = w_1 + w_2 + v'$ ($v' \in V'$). If $v' \neq 0$, then $I(V')$ spans $V'$ (since $V'$ has Witt index $1$), yielding $x \in B_v \cap w_1^\perp \cap w_2^\perp$; the single exception $v'=0$ ($Q(v)=1, w_2 = v + w_1$) has $B(v+w_1, w_3) = 1 + 1 = 0$ for any $w_3 \in B_v \setminus (w_1^\perp \cup \{v+w_1\})$, which exists because $|B_v \setminus w_1^\perp| \ge 3$. For $w' \in S \setminus B_v$, $\overline{v} \neq 0$ in $w'^\perp/\langle w' \rangle$, so $B_v \cap w'^\perp \neq \emptyset$.
+
+Now let $r \ge 3$ and assume the theorem for $r - 1 \ge 2$.
+\begin{itemize}
+\item \emph{Case (1):} Order $I_n$ as $v$, followed by $S \setminus \{v\}$, followed by $(v^\perp \cap I_n) \setminus S$, followed by $B_v = I_n \setminus v^\perp$. Every $w \in (v^\perp \cap I_n) \setminus \{v\}$ has $T_w$ (the $2$-planes through $w$ hitting earlier lines) in $\overline{v}^\perp$ containing $\overline{v}$ inside $w^\perp/\langle w \rangle \cong \cI_{n-1}$, satisfying (1) by induction. For $w \in B_v$, $B(v,w)=1$ implies $v^\perp \cap w^\perp \cap I_n$ surjects onto all of $\cI_{n-1}$, so $T_w = \operatorname{Atoms}(\cI_{n-1})$.
+\item \emph{Case (2):} Put $B_v$ first, ordered by choosing $w_1 \in B_v$, then $B_v \cap w_1^\perp \setminus \{w_1\}$, then $B_v \setminus (w_1^\perp \cup \{v+w_1\})$, and finally $w_* = v + w_1$ (when $Q(v)=1$).
+For $w \in B_v \cap w_1^\perp \setminus \{w_1\}$, $T_w$ contains $\overline{w_1}$ and lies in $\overline{w_1}^\perp$, satisfying (1) by induction.
+For $w \in B_v \setminus (w_1^\perp \cup \{v+w_1\})$, writing $V = \langle w_1, w \rangle \perp V'$ gives $v = w_1 + w + v'$ with $v' \in V' \setminus \{0\}$ and $Q'(v') = 1 - Q(v)$ (swapping isotropic and anisotropic). Under $w^\perp/\langle w \rangle \cong V'$, $T_w$ contains $B_{v'}$ (and $v' \notin T_w$ if $Q'(v')=0$ since $B(v, v') = 0$ and $B(w_1, v'+w) = 1$), satisfying (2) by induction.
+For $w_* = v + w_1$ ($Q(v)=1$), $B(w_1, w_*) = 1$ implies $B_v \cap w_*^\perp = \{x \in w_*^\perp \cap I_n : B(w_1, x) = 1\}$ surjects onto all of $\cI_{n-1}$.
+After $B_v$, place $S \setminus B_v$ and then $I_n \setminus (S \cup \{v\})$: each $w \in v^\perp \cap I_n \setminus \{v\}$ has $T_w \supseteq B_{\overline{v}}$ in $w^\perp/\langle w \rangle$, satisfying (2) by induction. If $Q(v)=0$, place $v$ very last, giving $T_v = \operatorname{Atoms}(\cI_{n-1})$.
+\end{itemize}
+In all cases, every $w_j$ after the first is orthogonal to an earlier $w_i$ and $T_{w_j}$ is an initial segment of an RAO of $[w_j, \hat{1}]$, completing the induction.
+\end{proof}
+
+\begin{theorem}[Wedge of Spheres]\label{thm:wedge}
+For all $n \ge 2$ and $\varepsilon \in \{+, -\}$, $\Delta(\cP_n^\varepsilon) \simeq \bigvee^{N(n,\varepsilon)} S^r$.
+\end{theorem}
+
+\begin{proof}
+For $r = 1$ ($n=2, Q_-$), $\Delta(\cP_2^-)$ is a connected $1$-complex. For $r \ge 2$, order the atoms $\{v\}$ of $\widehat{\cP}_n$ by placing $0$ first, then $I_n$, then $A_n = \{v \in V : Q(v) = 1\}$. Whenever $\{v_i\}, \{v_j\} < A$ ($i < j$) with $A \in \cP_n$, the affine line $\{v_i, v_j\} \le A$ covers $\{v_j\}$ and $\{v_i\}$; for $y = \hat{1}$, $S_v := \{v - u : u < v, Q(v - u) = 0\}$ is nonempty for all $v \neq 0$. Moreover:
+\begin{itemize}
+\item If $v \in I_n$, then $0 < v$ gives $v \in S_v$, and for any $u < v$ with $Q(u)=Q(v-u)=0$ we have $B(v, v-u)=0$, so $S_v \subseteq v^\perp \cap I_n$ satisfies Theorem~\ref{thm:rao-polar}(1).
+\item If $v \in A_n$, then every $w \in B_v$ has $Q(v-w)=0$ and $v-w \in I_n$ (already placed before $v$), so $B_v \subseteq S_v$, satisfying Theorem~\ref{thm:rao-polar}(2).
+\end{itemize}
+Thus $\widehat{\cP}_n$ admits an RAO, so $\Delta(\cP_n)$ is shellable of pure dimension $r$, hence homotopy equivalent to a wedge of $r$-spheres.
+\end{proof}
+
+\subsection{Exact Closed-Form Sphere Count $N(n, \varepsilon)$}
+
+Counting chains $A_0 \subsetneq \dots \subsetneq A_k$ by their direction chain $W_0 \subsetneq \dots \subsetneq W_k$ in $\cL_n$ gives $2^{2n - \dim W_0}$ cosets for $A_0$, whence
+\[
+\tilde{\chi}(\Delta(\cP_n^\varepsilon)) = -1 - \sum_{d=0}^{r} \begin{bmatrix} n \\ d \end{bmatrix}_{2,\varepsilon} 2^{2n-d} \, \tilde{\chi}(\Delta(\cI_{n-d}^\varepsilon)),
+\]
+where $\begin{bmatrix} n \\ d \end{bmatrix}_{2,\varepsilon} = \prod_{i=0}^{d-1} \frac{(2^{n-i}-\varepsilon)(2^{n-1-i}+\varepsilon)}{2^{i+1}-1}$ is the number of $d$-dimensional totally isotropic subspaces of $(V, Q_\varepsilon)$, and $\tilde{\chi}(\Delta(\cI_m^\varepsilon)) = -\varepsilon (-1)^m 2^{m(m-1)}$ for $r(m,\varepsilon) \ge 1$ (with $\tilde{\chi}(\emptyset) = -1$).
+
+\begin{proposition}[Parity and Exact Values]\label{prop:counts}
+For all $n \ge 1$ and $\varepsilon \in \{+, -\}$, $N(n,\varepsilon) = (-1)^r \tilde{\chi}(\Delta(\cP_n^\varepsilon))$ is odd. In particular:
+\begin{center}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$(n, \varepsilon)$ & $r$ & $|\cP_n^\varepsilon|$ & $N(n,\varepsilon)$ & $\rk(u-I)$ ($Q(u)=1$) & $\rk(u-I)$ ($Q(u)=0, u\neq 0$) \\
+\midrule
+$(1, +)$ & $1$ & $8$ & $1$ & $0$ & $0$ \\
+$(1, -)$ & $0$ & $4$ & $3$ & $1$ & -- \\
+$(2, +)$ & $2$ & $112$ & $15$ & $7$ & $6$ \\
+$(2, -)$ & $1$ & $56$ & $25$ & $12$ & $9$ \\
+$(3, +)$ & $3$ & $3104$ & $1057$ & $528$ & $513$ \\
+$(3, -)$ & $2$ & $1648$ & $1359$ & $679$ & $654$ \\
+$(4, +)$ & $4$ & $180096$ & $285375$ & $142687$ & $141630$ \\
+$(4, -)$ & $3$ & $92992$ & $323425$ & $161712$ & $160353$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proposition}
+
+\begin{proof}
+Since $d \le r \le n$ and $n \ge 1$, every term in the sum has $2^{2n-d}$ even ($2n-d \ge n \ge 1$), so $\tilde{\chi}(\Delta(\cP_n^\varepsilon)) \equiv -1 \pmod{2}$ and $N(n,\varepsilon)$ is always odd.
+\end{proof}
+
+\section{Question 2: The $\F_2[V]$-Module $H_r(\Delta(\cP_n), \F_2)$}
+
+\subsection{Permutation Resolution and Exact Socle}
+
+The stabilizer in $V$ of a $k$-simplex $(A_0 \subsetneq \dots \subsetneq A_k)$ is $\bigcap_{i=0}^k \operatorname{dir}(A_i) = \operatorname{dir}(A_0) = W_0$. By Theorem~\ref{thm:wedge}, the augmented $\F_2$-chain complex gives an exact sequence of $\F_2[V]$-modules
+\[
+0 \to H_r(\Delta(\cP_n), \F_2) \to C_r \xrightarrow{\partial_r} C_{r-1} \to \dots \to C_0 \xrightarrow{\epsilon} \F_2 \to 0,
+\qquad C_k = \bigoplus_{W_0 \subsetneq \dots \subsetneq W_k \in \cL_n} \F_2[V / W_0].
+\]
+
+\begin{theorem}[Exact Socle / $V$-Invariants]\label{thm:socle}
+For all $n \ge 2$ and $\varepsilon \in \{+, -\}$,
+\[
+\soc\bigl(H_r(\Delta(\cP_n), \F_2)\bigr) = H_r(\Delta(\cP_n), \F_2)^V \cong \tilde{H}_{r-1}(\Delta(\cI_n), \F_2) \cong \F_2^{2^{n(n-1)}}.
+\]
+\end{theorem}
+
+\begin{proof}
+Since $\dim \Delta(\cP_n) = r$, $H_r(\Delta(\cP_n), \F_2) = Z_r(\Delta(\cP_n), \F_2)$, so $H_r^V = \ker(\partial_r|_{C_r^V})$. A $V$-invariant $r$-chain is an $\F_2$-linear combination of $V$-orbit sums $\sigma(W_1, \dots, W_r) = \sum_{v \in V} (\{v\} \subsetneq v+W_1 \subsetneq \dots \subsetneq v+W_r)$ indexed by maximal flags in $\cI_n$. In $\partial_r \sigma(W_1, \dots, W_r)$, the $0$-th face drops $\{v\}$, hitting each $(v+W_1 \subsetneq \dots \subsetneq v+W_r)$ exactly $|W_1| = 2 \equiv 0 \pmod{2}$ times, while the $k$-th face ($k \ge 1$) produces $\sigma(W_1, \dots, \widehat{W_k}, \dots, W_r)$. Thus $(C_r^V, \partial_r)$ is isomorphic to $\tilde{C}_{r-1}(\Delta(\cI_n), \F_2)$ (with $\partial_1$ corresponding to the augmentation $\epsilon : C_0(\Delta(\cI_2^-),\F_2) \to \F_2$ when $r=1$), whose kernel is $\tilde{H}_{r-1}(\Delta(\cI_n),\F_2)$ of dimension $2^{n(n-1)}$.
+\end{proof}
+
+\subsection{Fixed-Point Dichotomy and Smith-Theory Cyclic Restrictions}
+
+For $u \in V \setminus \{0\}$, $(u + A = A) \iff (u \in \operatorname{dir}(A))$. Hence:
+\begin{itemize}
+\item If $Q(u) = 1$, then $\cP_n^u = \emptyset$ (free $\langle u \rangle$-action on $\Delta(\cP_n)$).
+\item If $Q(u) = 0$ ($u \neq 0$), then $\cP_n^u = \{ A \subseteq u^\perp \text{ or } e+u^\perp : u \in \operatorname{dir}(A) \} \cong \cP_{n-1} \sqcup \cP_{n-1}$.
+\end{itemize}
+
+\begin{theorem}[Cyclic-Subgroup Restrictions]\label{thm:smith}
+Let $u \in V \setminus \{0\}$. Over $\F_2[\langle u \rangle] \cong \F_2[t]/(t^2)$:
+\begin{enumerate}
+\item If $Q(u) = 1$, then $C_*(\Delta(\cP_n),\F_2)$ is a free $\F_2[\langle u \rangle]$-complex with homology $\F_2$ in degree $0$ and $H_r$ in degree $r$, so
+\[
+H_r|_{\langle u \rangle} \cong \F_2 \oplus \F_2[\langle u \rangle]^{\oplus \frac{N(n,\varepsilon)-1}{2}},
+\qquad \rk(u - I) = \frac{N(n,\varepsilon)-1}{2}.
+\]
+In particular, $H_r(\Delta(\cP_n),\F_2)$ has odd dimension and is never projective over $\F_2[V]$.
+\item If $Q(u) = 0$, then $C_*(\Delta(\cP_n))/C_*(\Delta(\cP_n^u))$ is free over $\F_2[\langle u \rangle]$. When $r=1$ ($n=2, Q_-$), $H_1|_{\langle u \rangle} \cong \F_2^{\oplus 7} \oplus \F_2[\langle u \rangle]^{\oplus 9}$; when $r \ge 2$,
+\[
+\begin{aligned}
+H_r|_{\langle u \rangle} &\cong \F_2^{\oplus (2N(n-1,\varepsilon)+1)} \oplus \F_2[\langle u \rangle]^{\oplus \frac{N(n,\varepsilon)-2N(n-1,\varepsilon)-1}{2}}, \\
+\rk(u - I) &= \frac{N(n,\varepsilon)-2N(n-1,\varepsilon)-1}{2}.
+\end{aligned}
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Comparison with Characteristic $0$]
+By the Lefschetz trace formula, over $\C$ the character of $H_r(\Delta(\cP_n),\C)$ is $\tr(0) = N(n,\varepsilon)$, $\tr(u) = (-1)^{r+1}$ for $Q(u)=1$, and $\tr(u) = (-1)^r - 2N(n-1,\varepsilon)$ for $Q(u)=0, u\neq 0$, with trivial multiplicity $m_0 = \dim H_r(\Delta(\cP_n)/V,\C) = 0$ (since $\Delta(\cL_n)$ is a cone). For $n=2, Q_+$, $H_2(\Delta(\cP_2^+),\C) \cong \C[V]/\C$ is independent of $Q_+$, whereas over $\F_2$ Theorem~\ref{thm:smith} shows that $H_2(\Delta(\cP_2^+),\F_2)$ distinguishes isotropic ($\rk = 6$) from anisotropic ($\rk = 7$) directions.
+\end{remark}
+
+\subsection{Complete Modular Structure for $n = 2$}
+
+Exact $\F_2$-linear algebra on $H_r(\Delta(\cP_2^\pm), \F_2)$ yields:
+\begin{itemize}
+\item For $(n=2, Q_+)$: $\dim H_2 = 15$, radical filtration dimensions $(15, 10, 4, 0)$ (Loewy layers $(5, 6, 4)$, Loewy length $3$), $\soc(H_2) = J^2 H_2$ of dimension $4$, and $\dim \End_{\F_2[V]}(H_2) = 25$ with $\End/\operatorname{rad}(\End) \cong \F_2$. Thus $H_2(\Delta(\cP_2^+),\F_2)$ is \textbf{absolutely indecomposable}.
+\item For $(n=2, Q_-)$: $\dim H_1 = 25$, radical filtration dimensions $(25, 19, 10, 4, 0)$ (Loewy layers $(6, 9, 6, 4)$, Loewy length $4$), $\soc(H_1) = J^3 H_1$ of dimension $4$, and $\dim \End_{\F_2[V]}(H_1) = 55$ with $\End/\operatorname{rad}(\End) \cong \F_2$. Thus $H_1(\Delta(\cP_2^-),\F_2)$ is \textbf{absolutely indecomposable}.
+\end{itemize}
+
+\section{Formal Verification}
+
+All core definitions and theorems are formalized in pure \texttt{Init}-only Lean~4.36.0 (\texttt{MO475014Lean}, $5$ files, $723$ lines, $0$ \texttt{sorry}, $0$ warnings, core axioms \texttt{[propext, Classical.choice, Quot.sound]} only), including \texttt{QuadForm} and \texttt{quadPlusForm}/\texttt{quadMinusForm}, the poset \texttt{AffIsoSubspace} with translation $V$-action and \texttt{fixed\_empty\_of\_anisotropic}, \texttt{clique\_implies\_totally\_isotropic}, \texttt{hyperbolic\_swap\_parity}, verified RAO/connectivity witnesses for $n=2$, \texttt{sphereCount\_odd}, \texttt{face0\_orbit\_mult\_even}, Smith-theory ranks, and Lefschetz trace identities. The companion Python~3 script \texttt{verify\_mo475014.py} passes all $5/5$ verification suites.
+
+\end{document}

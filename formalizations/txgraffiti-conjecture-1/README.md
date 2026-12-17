@@ -33,7 +33,7 @@ $R \le \alpha$ and $a \le (\Delta - 1)\alpha$.
 
 ## Attribution and verification status
 
-The formalization was developed with substantial generative-AI assistance; see [Palomar provenance](palomar/formalization.yaml). No claim of priority, independent review or registry acceptance is made. The original build reports are retained; a new build is separate from migration. The accompanying paper is revised to match this scope.
+The formalization was developed with substantial generative-AI assistance; see [Palomar provenance](palomar/formalization.yaml). No claim of priority or independent review is made. **Palomar registration:** [`PALOMAR-2026-12-05-000073`](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000073) (registered 2026-12-05; snapshot commit `8d76f567867f291afbb3db85f8fecc5cabf675a0`). Verification status: mechanically verified by Palomar (Comparator, Lean kernel and the independent con-ron checker); the automated editorial review recorded outcome `neutral` (no blocking problem). Registration records machine-checked verification, not endorsement or novelty. The original build reports are retained; a new build is separate from migration. The accompanying paper is revised to match this scope.
 
 [![Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/txgraffiti-conjecture-1-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/txgraffiti-conjecture-1-lean.yml)
 

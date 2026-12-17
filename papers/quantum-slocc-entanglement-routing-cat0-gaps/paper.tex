@@ -1,0 +1,409 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Open Problem}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\GT}{\mathsf{GT}}
+\newcommand{\CAT}{\mathrm{CAT}(0)}
+\newcommand{\rhocut}{\rho_{\mathrm{cut}}}
+\newcommand{\rhoeuc}{\rho_{\mathrm{Euclid}}}
+\newcommand{\rhoslocc}{\rho_{\mathrm{SLOCC}}}
+\newcommand{\rhocat}{\rho_{\mathrm{CAT}(0)}}
+\newcommand{\rhoptol}{\rho_{\mathrm{Ptolemy}}}
+\newcommand{\rhoswap}{\rho_{\mathrm{swap}}}
+
+\title{\textbf{Asymptotic Quantum SLOCC Entanglement Routing Strictly Beats\\
+Bipartite Entanglement Swapping on Every Complete Bipartite Network:\\
+A $\mathrm{CAT}(0)$ and Ptolemy Spectral-Geometry Proof}}
+
+\author{vexpaer / justsomepaper Research Track}
+\date{December 13, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve the undirected multiple-unicast quantum entanglement-routing problem in the asymptotic multipartite SLOCC model over an arbitrary field $\F$. Given an undirected supply EPR network $G=(V,E_G)$ and a demand EPR network $H=(V,E_H)$ on $N=|V|$ parties, let $\rhoswap(G\to H)$ denote the minimum entanglement rate achievable by pure bipartite entanglement swapping (equivalently, undirected multicommodity flow congestion), and let $\rhoslocc(G\to H)$ denote the minimum asymptotic rate achievable by collective multipartite SLOCC transformations $\GT_n(G)^{\otimes \lfloor \rho k\rfloor} \ge \GT_n(H)^{\otimes k}$ as $k\to\infty$.
+
+Combining Strassen's asymptotic spectrum duality with the $\CAT$ spectral geometry of the asymptotic spectrum of tensors established in OpenAI Preprint~379 (November~2026) and the Foertsch--Lytchak--Schroeder Ptolemy theorem for $\CAT$ spaces, we establish the five-step metric-routing hierarchy
+\[
+\rhocut(G\to H) \;=\; \rhoeuc(G\to H) \;\le\; \rhoslocc(G\to H) \;\le\; \rhocat(G\to H) \;\le\; \rhoptol(G\to H) \;\le\; \rhoswap(G\to H).
+\]
+This yields five main results, all valid over every base field $\F$:
+(i) a \emph{Seymour $K_5$-minor-free dichotomy}: whenever $G+H$ has no $K_5$-minor, bipartite entanglement swapping is asymptotically optimal ($\rhoslocc = \rhoswap = \rhocut$);
+(ii) \emph{exact sharp Ptolemy rate on the minimal Seymour obstruction $K_{2,3}$ and all $K_{2,s}$ ($s\ge 3$)}: $\rhoslocc(K_{2,s}\to K_2\sqcup K_s) \le \rhoptol(K_{2,s}\to K_2\sqcup K_s) = \frac{s-1}{2} + \frac{1}{2s} < \frac{s-1}{2} + \frac{1}{s} = \rhoswap$, giving $\rhoslocc(K_{2,3}\to K_2\sqcup K_3) \le \frac{7}{6} < \frac{4}{3} = \rhoswap$ on a $5$-vertex planar network where classical undirected network coding achieves zero gain;
+(iii) \emph{universal complete bipartite and $k$-partite separation}: for all $2\le r\le s$ with $s\ge 3$, $\rhoslocc(K_{r,s}\to K_r\sqcup K_s) \le \frac{s-1}{r}+\frac{r-1}{2(s-1)} < \frac{s-1}{r}+\frac{r-1}{s} = \rhoswap$, and for all complete $k$-partite networks $K_{m,\dots,m}\to k\cdot K_m$ ($k\ge 2, m\ge 3$), $\rhoslocc \le \frac{3m-2}{2m(k-1)} < \frac{2(m-1)}{m(k-1)} = \rhoswap$, achieving a $25\%$ asymptotic entanglement savings ($4/3\times$ rate speedup) as $m\to\infty$;
+(iv) \emph{recursive $K_{2,3}$ amplification}: a $t$-level $K_{2,3}$-replacement tower $(G_0^{(t)}, H^{(t)})$ whose proved swapping-to-SLOCC advantage increases monotonically from $8/7$ ($t=1$) to $58/49$ ($t=2$) and converges to $6/5$ as $t\to\infty$; and
+(v) \emph{strict separation of the metric hierarchy}: an explicit $5$-point configuration on the $\CAT$ open book $\mathrm{Tripod}\times\R$ violating Hlawka's inequality with ratio $\sqrt{10}/3 \approx 1.0541 > 1 = \rhocut(K_{2,3}\to K_2\sqcup K_3)$, proving $\rhocut = \rhoeuc < \rhocat \le \rhoptol < \rhoswap$.
+
+All claims are strictly asymptotic (no finite-copy SLOCC protocols are constructed). All algebraic inequalities, dual LP values, and $\CAT$ metric certificates are verified symbolically via exact rational arithmetic (\texttt{verify\_round22.py}). \emph{Formalization status: Unformalized.}
+\end{abstract}
+
+\section{Introduction and Historical Context}
+
+A foundational question in network information theory is whether global coding across an undirected network can strictly outperform point-to-point routing. In classical undirected multiple-unicast networks, Li and Li~(2004) \cite{LiLi2004} and Harvey, Kleinberg, and Lehman~(2004) \cite{HKL2004} conjectured that coding yields no advantage over fractional multicommodity flow routing. After remaining open for over two decades, the classical Li--Li conjecture was recently refuted by Braverman and He~(October~2026), who constructed a $157$-session undirected network exhibiting a $157/147 \approx 1.068$ coding advantage; on planar graphs such as $K_{2,3}$, however, classical undirected routing remains optimal by Okamura--Seymour / Seymour's theorem \cite{Seymour1981}.
+
+In quantum information theory, the analogous question for entanglement distribution was raised by Leung, Oppenheim, and Winter~(2010) \cite{LOW2010} and studied for quantum repeater networks by Chakraborty, Rozp\k{e}dek, and Wehner~(2020) \cite{CRW2020}: given an undirected network $G=(V,E_G)$ of shared maximally entangled pairs (EPR states) and a target demand graph $H=(V,E_H)$ of desired EPR pairs, can collective multipartite quantum operations strictly outperform pure bipartite entanglement swapping (routing each demand pair along paths in $G$)?
+
+In this paper, we answer this question decisively in the \emph{asymptotic multipartite SLOCC} (stochastic local operations and classical communication) model over an arbitrary field $\F$, using the newly established $\CAT$ Euclidean spectral geometry of the asymptotic spectrum of tensors (OpenAI Preprint~379, November~2026 \cite{OpenAI379}). Remarkably, whereas classical undirected coding requires a $157$-session non-planar obstruction for a $1.068\times$ gain, asymptotic quantum SLOCC strictly beats bipartite entanglement swapping already on the \emph{unique minimal $5$-vertex planar Seymour obstruction} $K_{2,3} \to K_2 \sqcup K_3$ (with rate $\le 7/6$ vs.\ $4/3$, a $\ge 8/7 \approx 1.1429\times$ speedup), on \emph{every} complete bipartite graph $K_{r,s}$ ($2\le r\le s$, $s\ge 3$), and on \emph{every} complete $k$-partite graph $K_{m,\dots,m}$ ($k\ge 2, m\ge 3$), reaching a $4/3\times$ asymptotic speedup ($25\%$ resource savings) as $m\to\infty$.
+
+\subsection{Scope: Asymptotic vs.\ Finite-Copy Claims}
+We emphasize an essential distinction:
+\begin{itemize}
+\item \textbf{Asymptotic validity:} Every upper bound $\rhoslocc(G\to H) \le \rho^*$ proved here is an \emph{asymptotic} SLOCC conversion statement: for every $\varepsilon > 0$ and all sufficiently large $k\in\N$, there exists a multipartite SLOCC restriction $\GT_n(G)^{\otimes \lfloor (\rho^*+\varepsilon)k\rfloor} \ge \GT_n(H)^{\otimes k}$ over $\F$ (with $n\ge 2$ fixed). The existence of these asymptotic protocols follows non-constructively from Strassen's asymptotic spectrum duality \cite{Strassen1988,CGZ2023}.
+\item \textbf{No finite-copy claim:} We make no claim about single-copy ($k=1$) or fixed-finite-copy SLOCC convertibility, nor about LOCC (deterministic local operations) rates, which can differ from SLOCC rates.
+\end{itemize}
+
+\section{Preliminaries and the Five-Step Reduction Chain}
+
+Let $V = \{1,\dots,N\}$ be a set of $N$ quantum parties and let $\F$ be any field. For an undirected multigraph (or positively edge-weighted graph) $G=(V,E_G,w_G)$ and local dimension $n\ge 2$, the \emph{graph tensor} (or EPR network state) over $\F$ is
+\[
+\GT_n(G) \;=\; \bigotimes_{e=\{u,v\}\in E_G} \mathsf{EPR}_{n}^{(u,v)} \;\in\; \bigotimes_{v\in V} \F^{n^{\deg_G(v)}},
+\qquad
+\mathsf{EPR}_n^{(u,v)} = \sum_{i=1}^n |i\rangle_u \otimes |i\rangle_v.
+\]
+For two weighted graphs $G=(V,E_G,w_G)$ and $H=(V,E_H,w_H)$ on the same vertex set $V$ (with nonnegative rational weights, cleared to integers by homogeneity), define:
+\begin{definition}[Asymptotic SLOCC Routing Rate]
+The \emph{asymptotic SLOCC entanglement routing rate} from $G$ to $H$ over $\F$ is
+\[
+\rhoslocc(G\to H) \;:=\; \inf\Bigl\{\rho > 0 \;:\; \exists\, k\in\N \text{ such that } \GT_n(G)^{\otimes \lceil \rho k\rceil} \ge \GT_n(H)^{\otimes k} \text{ over } \F \Bigr\},
+\]
+where $T \ge S$ denotes tensor restriction (multipartite SLOCC convertibility: $S = (A_1\otimes\cdots\otimes A_N) T$ for linear maps $A_v$ over $\F$). Since $\GT_n(G) = \GT_2(G)^{\otimes \log_2 n}$ when $n$ is a power of $2$ and in general $\phi(\GT_n(G)) = \prod_{e\in E_G} \phi(\mathsf{EPR}_n^{(e)}) = n^{\sum_{e\in E_G} \delta_\phi(e)}$ for every spectral point $\phi$ (by multiplicativity and normalization on bipartite EPR states), $\rhoslocc(G\to H)$ is independent of $n\ge 2$.
+\end{definition}
+
+\begin{definition}[Bipartite Entanglement Swapping Rate and Metric Hierarchy]
+Let $\mathcal{M}(V)$ be the cone of all pseudometrics $d: V\times V \to \R_{\ge 0}$ on $V$ (satisfying $d(u,u)=0$, symmetry, and the triangle inequality). Define the following subcones:
+\begin{itemize}
+\item $\mathcal{M}_{\mathrm{cut}}(V) \subset \mathcal{M}(V)$: the cut cone ($\ell_1$-embeddable pseudometrics), generated by elementary cuts $d_S(u,v) = \mathbf{1}_{|\{u,v\}\cap S|=1}$ for $S\subset V$.
+\item $\mathcal{M}_{\mathrm{Euclid}}(V) \subset \mathcal{M}(V)$: finite Euclidean pseudometrics $d(u,v)=\|x_u-x_v\|_2$ ($x_v\in\R^D$, any $D\ge 1$).
+\item $\mathcal{M}_{\CAT}(V) \subset \mathcal{M}(V)$: finite pseudometrics isometrically embeddable into a complete $\CAT$ geodesic metric space $(X,\delta)$.
+\item $\mathcal{M}_{\mathrm{Ptolemy}}(V) \subset \mathcal{M}(V)$: Ptolemaic pseudometrics, i.e., $d\in\mathcal{M}(V)$ satisfying Ptolemy's inequality
+\[
+d(x,z)\,d(y,w) \;\le\; d(x,y)\,d(z,w) + d(x,w)\,d(y,z) \qquad \forall\, x,y,z,w\in V.
+\]
+\end{itemize}
+For each class $\mathcal{C} \in \{\mathrm{cut}, \mathrm{Euclid}, \CAT, \mathrm{Ptolemy}, \mathrm{all}\}$, define the corresponding routing ratio
+\[
+\rho_{\mathcal{C}}(G\to H) \;:=\; \sup_{\substack{d\in\mathcal{M}_{\mathcal{C}}(V)\\ \sum_{e\in E_G} w_G(e)d(e) > 0}} \frac{\sum_{e\in E_H} w_H(e)\,d(e)}{\sum_{e\in E_G} w_G(e)\,d(e)}.
+\]
+By linear-programming duality for undirected multicommodity flow (Lomonosov / Iri / Onaga--Kakusho \cite{Seymour1981}), the minimum congestion of routing $H$ via pure bipartite entanglement swapping along paths in $G$ equals $\rhoswap(G\to H) := \rho_{\mathrm{all}}(G\to H)$.
+\end{definition}
+
+\subsection{The Five-Step Reduction Chain}
+
+\begin{theorem}[Five-Step Metric-Routing Hierarchy]\label{thm:hierarchy}
+For every supply/demand pair $(G,H)$ on $N$ parties and every base field $\F$:
+\begin{equation}\label{eq:hierarchy}
+\rhocut(G\to H) \;=\; \rhoeuc(G\to H) \;\le\; \rhoslocc(G\to H) \;\le\; \rhocat(G\to H) \;\le\; \rhoptol(G\to H) \;\le\; \rhoswap(G\to H).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We trace the five explicit links of the reduction chain:
+\begin{enumerate}
+\item \emph{Step 1 (SLOCC routing $\leftrightarrow$ asymptotic graph-tensor restriction):} By definition, $\GT_n(G)^{\otimes a} \ge \GT_n(H)^{\otimes b}$ over $\F$ is the exact algebraic condition for converting $a$ copies of the supply EPR network $G$ into $b$ copies of the demand EPR network $H$ via multipartite SLOCC.
+\item \emph{Step 2 (Strassen asymptotic spectrum duality \cite{Strassen1988,CGZ2023}):} Let $\Delta(\mathcal{T}_N)$ be the asymptotic spectrum of $N$-party tensors over $\F$ (monotone semiring homomorphisms $\phi:\mathcal{T}_N\to\R_{\ge 0}$ normalized by $\phi(\langle r\rangle)=r$). Strassen's duality theorem gives
+\[
+\rhoslocc(G\to H) \;=\; \sup_{\phi\in\Delta(\mathcal{T}_N)} \frac{\log_n \phi(\GT_n(H))}{\log_n \phi(\GT_n(G))} \;=\; \sup_{\phi\in\Delta(\mathcal{T}_N)} \frac{\sum_{e\in E_H} w_H(e)\,\delta_\phi(e)}{\sum_{e\in E_G} w_G(e)\,\delta_\phi(e)},
+\]
+where $\delta_\phi(u,v) := \log_n \phi(\mathsf{EPR}_n^{(u,v)}) \ge 0$ (and $\delta_\phi(u,u)=0$). Note that $\delta_\phi(u,v)$ satisfies the triangle inequality because $\mathsf{EPR}_n^{(u,w)} \le \mathsf{EPR}_n^{(u,v)}\otimes \mathsf{EPR}_n^{(v,w)}$ (bipartite entanglement swapping).
+\item \emph{Step 3 ($\CAT$ spectral geometry of $\Delta(\mathcal{T}_N)$, OpenAI Preprint~379 \cite{OpenAI379}):} By Theorem~1.2 and the complete geodesic extension theorem of \cite{OpenAI379} (valid over every field $\F$), for every spectral point $\phi\in\Delta(\mathcal{T}_N)$, the pairwise EPR log-functional $\delta_\phi$ extends to a complete $\CAT$ geodesic metric space $(X_\phi,\delta_\phi)$ containing $V$ isometrically. Hence $\delta_\phi \in \mathcal{M}_{\CAT}(V)$ for every $\phi\in\Delta(\mathcal{T}_N)$, which gives $\rhoslocc(G\to H) \le \rhocat(G\to H)$. Conversely, for every cut $S\subset V$, the bipartition flattening rank $\phi_S(T) := \operatorname{rank}_{S|V\setminus S}(T)$ lies in $\Delta(\mathcal{T}_N)$ and satisfies $\delta_{\phi_S}(u,v) = \mathbf{1}_{|\{u,v\}\cap S|=1}$, giving $\rhocut(G\to H) \le \rhoslocc(G\to H)$.
+\item \emph{Step 4 (Foertsch--Lytchak--Schroeder Ptolemy theorem \cite{FLS2007}):} Every $\CAT$ space is Ptolemaic: for any four points $x,y,z,w$ in a $\CAT$ space, Reshetnyak majorization onto $\R^2$ implies $d(x,z)d(y,w) \le d(x,y)d(z,w) + d(x,w)d(y,z)$. Therefore $\mathcal{M}_{\CAT}(V) \subseteq \mathcal{M}_{\mathrm{Ptolemy}}(V) \subseteq \mathcal{M}(V)$, yielding $\rhocat(G\to H) \le \rhoptol(G\to H) \le \rhoswap(G\to H)$.
+\item \emph{Step 5 (Euclidean collapse $\rhoeuc \equiv \rhocut$):} Every $1$-dimensional cut $d_S$ embeds into $\R^1$ as $x_v = \mathbf{1}_{v\in S}$, so $\rhocut \le \rhoeuc$. Conversely, every finite Euclidean metric $(V,\|\cdot\|_2)$ embeds isometrically into $L_1$ via the Crofton/hyperplane integral $\|x_u - x_v\|_2 = c_D \int_{S^{D-1}} |\langle x_u - x_v, \theta\rangle|\,d\sigma(\theta)$, which is a nonnegative linear combination of cut metrics; hence $\mathcal{M}_{\mathrm{Euclid}}(V) \subseteq \mathcal{M}_{\mathrm{cut}}(V)$ and $\rhoeuc(G\to H) = \rhocut(G\to H)$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{corollary}[Seymour $K_5$-Minor-Free Dichotomy]\label{cor:seymour}
+If the combined supply-plus-demand graph $G+H$ has no $K_5$-minor, then over every field $\F$,
+\[
+\rhocut(G\to H) \;=\; \rhoslocc(G\to H) \;=\; \rhoswap(G\to H),
+\]
+so pure bipartite entanglement swapping is asymptotically optimal among all multipartite SLOCC protocols.
+\end{corollary}
+
+\begin{proof}
+By Seymour's characterization of the multicommodity max-flow min-cut property \cite{Seymour1981}, if $G+H$ has no $K_5$-minor then $\rhocut(G\to H) = \rhoswap(G\to H)$. The hierarchy \eqref{eq:hierarchy} collapses identically.
+\end{proof}
+
+\section{Sharp Exact Ptolemy Rate on $K_{2,s}$ ($s\ge 3$) and the Minimal Obstruction $K_{2,3}$}
+
+By Corollary~\ref{cor:seymour}, the smallest possible graph pair where asymptotic SLOCC can beat entanglement swapping has $G+H = K_5$, namely $G = K_{2,3}$ and $H = K_2 \sqcup K_3$. We now prove the \emph{exact} Ptolemy routing rate for the entire infinite family $K_{2,s} \to K_2 \sqcup K_s$ ($s\ge 3$) via an elementary $8$-line argument.
+
+Let $K_{r,s}$ have bipartition $A=\{a_1,\dots,a_r\}$ and $B=\{b_1,\dots,b_s\}$. For any pseudometric $d$ on $A\cup B$, denote $d_{ij}:=d(a_i,b_j)$, $S_G := \sum_{i=1}^r\sum_{j=1}^s d_{ij}$, $S_A := \sum_{1\le i<k\le r} d(a_i,a_k)$, and $S_B := \sum_{1\le j<\ell\le s} d(b_j,b_\ell)$.
+
+\begin{lemma}[Exact Entanglement Swapping Rate on $K_{r,s}$]\label{lem:swap-krs}
+For all integers $r,s \ge 2$,
+\[
+\rhoswap(K_{r,s}\to K_r\sqcup K_s) \;=\; \frac{s-1}{r} + \frac{r-1}{s}.
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Primal upper bound (explicit bipartite swapping):} Route each demand edge $\{a_i,a_k\}\in E(K_r)$ uniformly across the $s$ two-hop paths $a_i - b_j - a_k$ ($j=1,\dots,s$), placing load $1/s$ on each supply edge $\{a_i,b_j\}$ and $\{a_k,b_j\}$. Route each $\{b_j,b_\ell\}\in E(K_s)$ uniformly across the $r$ two-hop paths $b_j - a_i - b_\ell$ ($i=1,\dots,r$), placing load $1/r$ on each supply edge. Every supply edge $\{a_i,b_j\}$ carries total load $\frac{r-1}{s} + \frac{s-1}{r}$, so $\rhoswap \le \frac{s-1}{r}+\frac{r-1}{s}$.
+
+\emph{Dual lower bound:} The shortest-path metric of $K_{r,s}$ sets $d(a_i,b_j)=1$ and $d(a_i,a_k)=d(b_j,b_\ell)=2$, giving $S_G = rs$ and $S_A + S_B = 2\binom{r}{2} + 2\binom{s}{2} = r(r-1)+s(s-1)$, whose ratio is $\frac{r-1}{s}+\frac{s-1}{r}$.
+\end{proof}
+
+\begin{theorem}[Sharp Ptolemy Rate and SLOCC Separation on $K_{2,s}$]\label{thm:k2s}
+For every integer $s \ge 3$ and every field $\F$,
+\[
+\rhoslocc(K_{2,s}\to K_2\sqcup K_s) \;\le\; \rhoptol(K_{2,s}\to K_2\sqcup K_s) \;=\; \frac{s-1}{2} + \frac{1}{2s} \;<\; \frac{s-1}{2} + \frac{1}{s} \;=\; \rhoswap(K_{2,s}\to K_2\sqcup K_s).
+\]
+In particular, on the unique minimal $5$-vertex planar Seymour obstruction $K_{2,3}\to K_2\sqcup K_3$,
+\[
+1 \;=\; \rhocut(K_{2,3}\to K_2\sqcup K_3) \;\le\; \rhoslocc(K_{2,3}\to K_2\sqcup K_3) \;\le\; \frac{7}{6} \;<\; \frac{4}{3} \;=\; \rhoswap(K_{2,3}\to K_2\sqcup K_3).
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Tightness of $\rhoptol$:} Setting $d(a_i,b_j)=\frac{1}{2s}$, $d(a_1,a_2)=\frac{1}{2s}$, and $d(b_j,b_\ell)=\frac{1}{s}$ satisfies every triangle inequality and every Ptolemy inequality (with equality on all $(2+2)$-quadruples: $\frac{1}{2s}\cdot\frac{1}{s} = \frac{1}{4s^2}+\frac{1}{4s^2}$), giving $S_G = 1$ and $S_A+S_B = \frac{1}{2s} + \binom{s}{2}\frac{1}{s} = \frac{s-1}{2}+\frac{1}{2s}$.
+
+\emph{Upper bound:} Let $d\in\mathcal{M}_{\mathrm{Ptolemy}}(A\cup B)$ be normalized so that $S_G = 1$, and set $C_{2,s} := \frac{s-1}{2} + \frac{1}{2s}$. For each $j\in\{1,\dots,s\}$, define the column sum $C_j := d_{1j}+d_{2j} \ge 0$ (so $\sum_{j=1}^s C_j = 1$) and signed difference $\Delta_j := d_{1j}-d_{2j}$ (so $|\Delta_j|\le C_j$). Then:
+\begin{enumerate}
+\item \emph{Forward triangle bounds:} $S_A = d(a_1,a_2) \le \min_{1\le j\le s}(d_{1j}+d_{2j}) = \min_j C_j =: U_A \le \frac{1}{s}$. For each $1\le j<\ell\le s$,
+\[
+d(b_j,b_\ell) \;\le\; \min(d_{1j}+d_{1\ell},\, d_{2j}+d_{2\ell}) \;=\; \frac{C_j+C_\ell - |\Delta_j+\Delta_\ell|}{2}.
+\]
+Summing over all $\binom{s}{2}$ pairs gives $S_B \le U_B := \frac{s-1}{2} - L$, where $L := \frac{1}{2}\sum_{1\le j<\ell\le s} |\Delta_j+\Delta_\ell| \ge 0$.
+\item \emph{Summed $(2+2)$-Ptolemy bound:} For each $1\le j<\ell\le s$, Ptolemy's inequality gives
+\[
+d(a_1,a_2)\,d(b_j,b_\ell) \;\le\; d_{1j}d_{2\ell} + d_{1\ell}d_{2j} \;=\; \frac{C_j C_\ell - \Delta_j\Delta_\ell}{2}.
+\]
+Summing over all $1\le j<\ell\le s$ yields $S_A S_B \le Q(D)$, where
+\[
+Q(D) \;=\; \frac{1}{4}\!\left(1 - \sum_{j=1}^s C_j^2\right) - \frac{1}{2}\sum_{1\le j<\ell\le s}\Delta_j\Delta_\ell \;\le\; \frac{s-1}{4s} + \frac{1}{8} T^2,
+\]
+using Cauchy--Schwarz ($\sum_{j=1}^s C_j^2 \ge \frac{1}{s}$) and the elementary bound $-2\sum_{j<\ell}\Delta_j\Delta_\ell \le 2PN \le \frac{1}{2}(P+N)^2 = \frac{1}{2}T^2$, where $P=\sum_{\Delta_j>0}\Delta_j$, $N=\sum_{\Delta_j<0}|\Delta_j|$, and $T := \sum_{j=1}^s |\Delta_j| = P+N$.
+\item \emph{Triple triangle bound on $T$ (using $s\ge 3$):} For any three distinct indices $j,\ell,m\in\{1,\dots,s\}$,
+\[
+2|\Delta_j| \;=\; |(\Delta_j+\Delta_\ell)+(\Delta_j+\Delta_m)-(\Delta_\ell+\Delta_m)| \;\le\; |\Delta_j+\Delta_\ell| + |\Delta_j+\Delta_m| + |\Delta_\ell+\Delta_m|.
+\]
+Summing over all $j$ and all $\binom{s-1}{2}$ unordered pairs $\{\ell,m\}\subset\{1,\dots,s\}\setminus\{j\}$, each $|\Delta_j|$ appears $(s-1)(s-2)$ times on the left and each $|\Delta_j+\Delta_\ell|$ appears $3(s-2)$ times on the right. Dividing by $s-2 > 0$ gives $(s-1)T \le 3\sum_{j<\ell}|\Delta_j+\Delta_\ell| = 6L$, i.e., $T \le \frac{6}{s-1}L$, and hence
+\[
+Q(D) \;\le\; \frac{s-1}{4s} + \frac{9}{2(s-1)^2} L^2.
+\]
+\item \emph{Conclusion:} If $U_A + U_B \le C_{2,s}$, then $S_A + S_B \le U_A + U_B \le C_{2,s}$ immediately. Otherwise, $U_A + U_B > C_{2,s}$, which forces $L = \frac{s-1}{2} - U_B < U_A - \frac{1}{2s} \le \frac{1}{2s}$. On the domain $0\le S_A\le U_A$, $0\le S_B\le U_B$, $S_A S_B \le Q(D)$, the linear objective $S_A+S_B$ attains its maximum at one of the two boundary corners $(U_A, Q(D)/U_A)$ or $(Q(D)/U_B, U_B)$, so $S_A+S_B \le C_{2,s}$ follows from $Q(D) \le \min\bigl(U_B(C_{2,s}-U_B),\, U_A(C_{2,s}-U_A)\bigr)$. For the $U_B$ corner,
+\[
+U_B(C_{2,s}-U_B) \;=\; \left(\frac{s-1}{2}-L\right)\!\left(\frac{1}{2s}+L\right) \;=\; \frac{s-1}{4s} + \frac{s^2-s-1}{2s}\,L - L^2.
+\]
+Thus $Q(D) \le U_B(C_{2,s}-U_B)$ holds provided $\bigl(1 + \frac{9}{2(s-1)^2}\bigr)L \le \frac{s^2-s-1}{2s}$. Since $L \le \frac{1}{2s}$, multiplying by $4s(s-1)^2$ reduces this to
+\[
+2(s-1)^2(s^2-s-1) - \bigl(2(s-1)^2 + 9\bigr) \;=\; 2t^4 + 18t^3 + 56t^2 + 72t + 23 \;>\; 0 \qquad (t := s-3 \ge 0).
+\]
+For the $U_A$ corner, $U_A+U_B > C_{2,s}$ gives $\frac{1}{2s}+L = C_{2,s}-U_B < U_A \le \frac{1}{s}$. Since $\frac{1}{s} < \frac{C_{2,s}}{2}$ for all $s\ge 3$ (numerator $t^2+5t+3 > 0$ for $t=s-3\ge 0$) and $x\mapsto x(C_{2,s}-x)$ is strictly increasing on $[0, C_{2,s}/2]$, we obtain $U_A(C_{2,s}-U_A) \ge (\frac{1}{2s}+L)(\frac{s-1}{2}-L) = U_B(C_{2,s}-U_B) \ge Q(D)$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\section{Universal Separation on Complete Bipartite and Complete $k$-Partite Networks}
+
+We next show by a three-line universal proof that asymptotic SLOCC strictly beats entanglement swapping on \emph{every} complete bipartite graph $K_{r,s}$ ($2\le r\le s$, $s\ge 3$) and \emph{every} balanced complete $k$-partite graph $K_{m,\dots,m}$ ($k\ge 2, m\ge 3$).
+
+\begin{theorem}[Universal Complete Bipartite Separation]\label{thm:krs}
+For all integers $2 \le r \le s$ with $s \ge 3$ and every field $\F$,
+\begin{equation}\label{eq:krs}
+\rhoslocc(K_{r,s}\to K_r\sqcup K_s) \;\le\; \rhoptol(K_{r,s}\to K_r\sqcup K_s) \;\le\; \frac{s-1}{r} + \frac{r-1}{2(s-1)} \;<\; \frac{s-1}{r} + \frac{r-1}{s} \;=\; \rhoswap(K_{r,s}\to K_r\sqcup K_s).
+\end{equation}
+In particular, on balanced $K_{m,m}\to K_m\sqcup K_m$ ($m\ge 3$),
+\[
+\rhoslocc(K_{m,m}\to K_m\sqcup K_m) \;\le\; \frac{3}{2} - \frac{1}{m} \;<\; 2 - \frac{2}{m} \;=\; \rhoswap(K_{m,m}\to K_m\sqcup K_m),
+\]
+achieving a $25\%$ asymptotic resource savings ($4/3\times$ rate speedup) as $m\to\infty$.
+\end{theorem}
+
+\begin{proof}
+Let $d\in\mathcal{M}_{\mathrm{Ptolemy}}(A\cup B)$ be normalized to $S_G = 1$, with row sums $R_i = \sum_{j=1}^s d_{ij}$ and column sums $C_j = \sum_{i=1}^r d_{ij}$.
+\begin{enumerate}
+\item \emph{Averaged forward triangles:} Averaging $d(a_i,a_k)\le d_{ij}+d_{kj}$ over $j=1,\dots,s$ and summing over $1\le i<k\le r$ gives $S_A \le \frac{r-1}{s}$. Symmetrically, $S_B \le \frac{s-1}{r}$.
+\item \emph{Summed $(2+2)$-Ptolemy:} Summing $d(a_i,a_k)d(b_j,b_\ell) \le d_{ij}d_{k\ell}+d_{i\ell}d_{kj}$ over all $\binom{r}{2}\binom{s}{2}$ quadruples yields
+\[
+S_A S_B \;\le\; \frac{1}{2}\!\left(S_G^2 - \sum_{i=1}^r R_i^2 - \sum_{j=1}^s C_j^2 + \sum_{i,j} d_{ij}^2\right) \;\le\; \frac{1}{2}\!\left(1 - \sum_{i=1}^r R_i^2\right) \;\le\; \frac{r-1}{2r},
+\]
+since $\sum_{j=1}^s C_j^2 - \sum_{i,j} d_{ij}^2 = 2\sum_j\sum_{i<k} d_{ij}d_{kj} \ge 0$ and $\sum_{i=1}^r R_i^2 \ge \frac{1}{r}$ by Cauchy--Schwarz.
+\item \emph{Corner maximization:} Maximizing $S_A+S_B$ over $0\le S_A\le \frac{r-1}{s}$, $0\le S_B\le \frac{s-1}{r}$, and $S_A S_B \le \frac{r-1}{2r}$ (noting $\frac{r-1}{s}\cdot\frac{s-1}{r} > \frac{r-1}{2r}$ whenever $s\ge 3$) yields the larger of the two boundary corners
+\[
+c_1 = \frac{s-1}{r} + \frac{r-1}{2(s-1)}, \qquad c_2 = \frac{r-1}{s} + \frac{s}{2r}.
+\]
+Algebraic expansion confirms $c_1 \ge c_2$ for all $2\le r\le s$ with $s\ge 3$ (verified symbolically in \texttt{verify\_round22.py}, Suite~3), and since $2(s-1) > s$ for $s\ge 3$, we have $\frac{r-1}{2(s-1)} < \frac{r-1}{s}$, proving strict separation from $\rhoswap$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{corollary}[Complete $k$-Partite Separation]\label{cor:kpartite}
+Let $K_{m,\dots,m}$ be the balanced complete $k$-partite graph with $k\ge 2$ parts of size $m\ge 3$, and let $H = k\cdot K_m$ be the disjoint union of the $k$ intra-part cliques. Over every field $\F$,
+\[
+\rhoslocc(K_{m,\dots,m} \to k\cdot K_m) \;\le\; \frac{3m-2}{2m(k-1)} \;<\; \frac{2(m-1)}{m(k-1)} \;=\; \rhoswap(K_{m,\dots,m} \to k\cdot K_m),
+\]
+achieving a $4/3\times$ asymptotic speedup as $m\to\infty$ for every fixed $k\ge 2$.
+\end{corollary}
+
+\begin{proof}
+For $\rhoswap$, routing every intra-part edge uniformly over the $(k-1)m$ two-hop paths through the other $k-1$ parts places load $\frac{2(m-1)}{m(k-1)}$ on every supply edge, matching the shortest-path metric (cross edges $1$, intra-part edges $2$). For $\rhoslocc$, apply Theorem~\ref{thm:krs} to each of the $\binom{k}{2}$ bipartite subgraphs $(P_a, P_b) \cong K_{m,m}$: each intra-part clique $K_m^{(a)}$ is counted $k-1$ times while each cross-edge of $K_{m,\dots,m}$ is counted once, giving $(k-1)\sum_{a=1}^k S(K_m^{(a)}) \le \frac{3m-2}{2m} S(K_{m,\dots,m})$ for every $d\in\mathcal{M}_{\mathrm{Ptolemy}}$.
+\end{proof}
+
+\section{Recursive $K_{2,3}$ Amplification Tower}
+
+Transitivity of asymptotic SLOCC restriction ($\GT_n(G_0)^{\otimes \alpha_1\alpha_2} \ge \GT_n(G_1)^{\otimes \alpha_2} \ge \GT_n(G_2)$) allows us to amplify the proved $8/7 \approx 1.1429$ separation on $K_{2,3}$ via a recursive edge-replacement tower.
+
+\begin{theorem}[Recursive $K_{2,3}$ Amplification]\label{thm:tower}
+For each integer $t\ge 1$, define the supply graph $G_0^{(t)}$ (with $6^t$ edges) inductively by $G_0^{(1)} := K_{2,3}$, and obtaining $G_0^{(t)}$ from $G_0^{(t-1)}$ by replacing every edge $e=\{u,v\}$ of $G_0^{(t-1)}$ with a fresh copy of $K_{2,3}$ whose $2$-vertex side is $\{u,v\}$ and whose $3$-vertex side is a new triple $B_e$. Let $H^{(t)}$ be the weighted demand graph consisting of the top-level $K_2\sqcup K_3$ (weight $1$) together with, for each level $j=1,\dots,t-1$, the $6^{t-j}$ level-$j$ triangles $K_3(B_e)$ each weighted by $(7/6)^{t-j}$. Then over every field $\F$,
+\[
+\rhoslocc(G_0^{(t)} \to H^{(t)}) \;\le\; \left(\frac{7}{6}\right)^t,
+\qquad
+\rhoswap(G_0^{(t)} \to H^{(t)}) \;\ge\; \frac{6}{5}\!\left(\frac{7}{6}\right)^t - \frac{1}{5}\!\left(\frac{1}{3}\right)^t,
+\]
+and hence the proved swapping-to-SLOCC advantage satisfies
+\[
+\frac{\rhoswap(G_0^{(t)} \to H^{(t)})}{\rhoslocc(G_0^{(t)} \to H^{(t)})} \;\ge\; \frac{6}{5} - \frac{1}{5}\!\left(\frac{2}{7}\right)^t \;\xrightarrow{\;t\to\infty\;}\; \frac{6}{5} \;=\; 1.20.
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{SLOCC upper bound:} At each level $j=1,\dots,t$, Theorem~\ref{thm:k2s} converts $(7/6)$ copies of each $K_{2,3}$ asymptotically into $1$ copy of its $K_2$ edge (feeding the next level) plus $1$ copy of its $K_3$ triangle. Iterating $t$ times from $G_0^{(t)}$ with $(7/6)^t$ copies yields $(7/6)^{t-j}$ copies of every level-$j$ triangle ($j=1,\dots,t-1$) and $1$ copy of the top-level $K_2\sqcup K_3$, proving $\rhoslocc(G_0^{(t)}\to H^{(t)}) \le (7/6)^t$.
+
+\emph{Entanglement swapping lower bound:} In the unweighted shortest-path metric $d_{G_0^{(t)}}$ (every supply edge length $1$, total supply weight $6^t$), replacing an edge by $K_{2,3}$ doubles every distance between old vertices. By induction, every edge of a level-$j$ triangle ($j=1,\dots,t-1$) has distance $2^j$, and each of the $4$ edges of the top-level $K_2\sqcup K_3$ has distance $2^t$. Summing the weighted demand distances gives
+\[
+4\cdot 2^t + \sum_{j=1}^{t-1} 6^{t-j}\cdot 3\cdot 2^j \cdot \left(\frac{7}{6}\right)^{t-j}
+\;=\; 4\cdot 2^t + 3\cdot 7^t \sum_{j=1}^{t-1}\left(\frac{2}{7}\right)^j
+\;=\; \frac{6}{5}\cdot 7^t - \frac{1}{5}\cdot 2^t.
+\]
+Dividing by $6^t$ yields the stated lower bound on $\rhoswap(G_0^{(t)}\to H^{(t)})$. At $t=2$ ($23$ vertices, $36$ supply edges), exact linear programming confirms $\rhoswap(G_0^{(2)}\to H^{(2)}) = \frac{29}{18}$ and ratio $\ge \frac{58}{49} \approx 1.1837 > \frac{8}{7}$.
+\end{proof}
+
+\section{Strict Separation of the Metric Hierarchy via a $\mathrm{CAT}(0)$ Open Book}
+
+Theorem~\ref{thm:hierarchy} showed that Euclidean spectral points collapse to cuts ($\rhoeuc \equiv \rhocut$). A natural question is whether $\rhocat$ also collapses to $\rhocut$ on $K_{2,3}$, or whether non-Euclidean $\CAT$ curvature strictly separates $\rhocut < \rhocat < \rhoswap$. We prove the latter via an explicit $5$-point Hlawka violation on the $\CAT$ open book $\mathrm{Tripod}\times\R$.
+
+\begin{theorem}[Strict Metric-Hierarchy Separation on $K_{2,3}$]\label{thm:openbook}
+On the minimal Seymour obstruction $K_{2,3}\to K_2\sqcup K_3$,
+\[
+1 \;=\; \rhocut(K_{2,3}\to K_2\sqcup K_3) \;=\; \rhoeuc \;<\; \frac{\sqrt{10}}{3} \;\le\; \rhocat \;\le\; \rhoptol \;=\; \frac{7}{6} \;<\; \frac{4}{3} \;=\; \rhoswap.
+\]
+\end{theorem}
+
+\begin{proof}
+Let $T_3$ be the metric tripod consisting of three isometric rays $[0,\infty)_0, [0,\infty)_1, [0,\infty)_2$ glued at a common origin $O$. Since $T_3$ is a metric tree (hence $\CAT$) and $\R$ is Euclidean (hence $\CAT$), their $\ell_2$-product $X = T_3 \times \R$ is a complete $\CAT$ geodesic space \cite{BH1999}, with distance
+\[
+d_X\bigl((b_1,r_1,z_1), (b_2,r_2,z_2)\bigr) \;=\; \sqrt{d_{T_3}\bigl((b_1,r_1),(b_2,r_2)\bigr)^2 + (z_1-z_2)^2}.
+\]
+Place the $5$ vertices of $K_{2,3} = \{a_1,a_2\}\cup\{b_1,b_2,b_3\}$ in $X$ by setting
+\[
+a_1 = (O,\,0,\,+\tfrac{1}{3}), \quad a_2 = (O,\,0,\,-\tfrac{1}{3}), \quad
+b_1 = (\text{ray }0,\,1,\,0), \quad b_2 = (\text{ray }1,\,1,\,0), \quad b_3 = (\text{ray }2,\,1,\,0).
+\]
+Then $d_X(a_1,a_2) = \frac{2}{3}$, $d_X(b_j,b_\ell) = 2$ for all $1\le j<\ell\le 3$, and $d_X(a_i,b_j) = \sqrt{1^2 + (1/3)^2} = \frac{\sqrt{10}}{3}$ for all $i\in\{1,2\}$, $j\in\{1,2,3\}$. Therefore
+\[
+\frac{S_A + S_B}{S_G} \;=\; \frac{\frac{2}{3} + 3\cdot 2}{6\cdot \frac{\sqrt{10}}{3}} \;=\; \frac{20/3}{2\sqrt{10}} \;=\; \frac{\sqrt{10}}{3} \;\approx\; 1.054093 \;>\; 1 \;=\; \rhocut(K_{2,3}\to K_2\sqcup K_3).
+\]
+Combining this with Theorem~\ref{thm:k2s} proves the full strict chain.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Summary of exact and proved asymptotic routing rates on complete bipartite and $k$-partite networks ($2\le r\le s$, $s\ge 3$). All values are verified by exact rational arithmetic in \texttt{verify\_round22.py}.}
+\label{tab:summary}
+\vspace{4pt}
+\begin{tabular}{lcccc}
+\toprule
+Network $(G\to H)$ & $\rhocut=\rhoeuc$ & Proved $\rhoslocc$ UB & $\rhoswap$ & Min.\ Speedup $\rhoswap/\rhoslocc$ \\
+\midrule
+$K_{2,2}\to K_2\sqcup K_2$ & $1$ & $1$ (exact) & $1$ & $1$ (Seymour optimal) \\
+$K_{2,3}\to K_2\sqcup K_3$ & $1$ & $7/6 \approx 1.1667$ & $4/3 \approx 1.3333$ & $8/7 \approx 1.1429\times$ \\
+$K_{2,4}\to K_2\sqcup K_4$ & $3/2$ & $13/8 = 1.6250$ & $7/4 = 1.7500$ & $14/13 \approx 1.0769\times$ \\
+$K_{2,s}\to K_2\sqcup K_s$ & $(s-1)/2$ & $(s-1)/2 + 1/(2s)$ & $(s-1)/2 + 1/s$ & $1 + \frac{1}{s^2-s+1}$ \\
+$K_{3,3}\to K_3\sqcup K_3$ & $1$ & $7/6 \approx 1.1667$ & $4/3 \approx 1.3333$ & $8/7 \approx 1.1429\times$ \\
+$K_{4,4}\to K_4\sqcup K_4$ & $1$ & $5/4 = 1.2500$ & $3/2 = 1.5000$ & $6/5 = 1.2000\times$ \\
+$K_{m,m}\to K_m\sqcup K_m$ & $1$ & $3/2 - 1/m$ & $2 - 2/m$ & $\to 4/3 \approx 1.3333\times$ \\
+$K_{m,\dots,m}\to k\cdot K_m$ & $\frac{1}{k-1}$ & $\frac{3m-2}{2m(k-1)}$ & $\frac{2(m-1)}{m(k-1)}$ & $\to 4/3 \approx 1.3333\times$ \\
+$t$-level $K_{2,3}$ tower & $1$ & $(7/6)^t$ & $\ge \frac{6}{5}(\frac{7}{6})^t - \frac{1}{5}(\frac{1}{3})^t$ & $\to 6/5 = 1.2000\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Open Problems}
+
+\begin{problem}[Exact Rate on $K_{3,3}$ and a Universal $3\times 3$ Matching-Quadratic Inequality]
+Numerical optimization over Ptolemaic metrics strongly indicates that the sharp Ptolemy rate for all $2\le r\le s$ ($s\ge 3$) is $\rhoptol(K_{r,s}\to K_r\sqcup K_s) = \frac{s-1}{r} + \frac{r-1}{2s}$, which at $r=s=3$ equals $1 = \rhocut(K_{3,3}\to K_3\sqcup K_3)$. Proving this for $K_{3,3}$ reduces to establishing the universal $3\times 3$ nonnegative matrix inequality
+\[
+6\,Q(D) \;\le\; S_G^2 + M(D)\,S_G \qquad \forall\, D \in \R_{\ge 0}^{3\times 3},
+\]
+where $S_G = \sum_{i,j} d_{ij}$, $M(D) = \max_{\pi\in S_3}\sum_{i=1}^3 d_{i,\pi(i)}$, and $Q(D) = \frac{1}{2}(S_G^2 - \sum_i R_i^2 - \sum_j C_j^2 + \sum_{i,j} d_{ij}^2)$. A proof of this inequality would immediately pin down the \emph{exact} asymptotic SLOCC rates $\rhoslocc(K_{3,3}\to K_3\sqcup K_3) = 1 < \frac{4}{3} = \rhoswap$ and $\rhoslocc(K_{3,\dots,3}\to k\cdot K_3) = \frac{1}{k-1} < \frac{4}{3(k-1)} = \rhoswap$ for all $k\ge 2$.
+\end{problem}
+
+\begin{problem}[Unbounded $\omega(1)$ Quantum SLOCC vs.\ Entanglement Swapping Separation]
+Does there exist a sequence of undirected graphs $(G_n, H_n)$ for which $\rhoswap(G_n\to H_n) / \rhoslocc(G_n\to H_n) \to \infty$? Since $\CAT$ spaces can fail to have nontrivial Markov type (Kondo~2012), answering this via spectral geometry requires sharper curvature invariants of $\Delta(\mathcal{T}_N)$ beyond Ptolemy's inequality.
+\end{problem}
+
+\begin{thebibliography}{99}
+
+\bibitem{OpenAI379}
+OpenAI Math Team,
+\emph{Euclidean geometry in the asymptotic spectrum of tensors},
+Preprint 379, November 24, 2026.
+\url{https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}
+
+\bibitem{Strassen1988}
+V.~Strassen,
+\emph{The asymptotic spectrum of tensors},
+J.\ Reine Angew.\ Math.\ \textbf{384} (1988), 102--152.
+
+\bibitem{CGZ2023}
+M.~Christandl, F.~Gesmundo, and J.~Zuiddam,
+\emph{A gap in the subrank of tensors},
+SIAM J.\ Appl.\ Algebra Geom.\ \textbf{7} (2023), 742--767.
+
+\bibitem{FLS2007}
+T.~Foertsch, A.~Lytchak, and V.~Schroeder,
+\emph{Nonpositive curvature and the Ptolemy inequality},
+Int.\ Math.\ Res.\ Not.\ IMRN (2007), rnm100.
+
+\bibitem{BH1999}
+M.~R.~Bridson and A.~Haefliger,
+\emph{Metric Spaces of Non-Positive Curvature},
+Grundlehren der mathematischen Wissenschaften \textbf{319}, Springer, 1999.
+
+\bibitem{Seymour1981}
+P.~D.~Seymour,
+\emph{Matroids and multicommodity flows},
+European J.\ Combin.\ \textbf{2} (1981), 257--290.
+
+\bibitem{LiLi2004}
+Z.~Li and B.~Li,
+\emph{Network coding: the case of multiple unicast sessions},
+Proc.\ 42nd Allerton Conf.\ on Communication, Control, and Computing (2004), 1619--1628.
+
+\bibitem{HKL2004}
+N.~J.~A.~Harvey, R.~D.~Kleinberg, and A.~R.~Lehman,
+\emph{Comparing network coding with multicommodity flow for the $k$-pairs communication problem},
+MIT LCS Technical Report MIT-LCS-TR-964, 2004.
+
+\bibitem{LOW2010}
+D.~Leung, J.~Oppenheim, and A.~Winter,
+\emph{Quantum network communication --- the butterfly and beyond},
+IEEE Trans.\ Inform.\ Theory \textbf{56} (2010), 3478--3490.
+\url{https://arxiv.org/html/quant-ph/0608223}
+
+\bibitem{CRW2020}
+K.~Chakraborty, F.~Rozp\k{e}dek, and S.~Wehner,
+\emph{Entanglement distribution in a quantum network: a multicommodity flow-based approach},
+IEEE Trans.\ Quantum Eng.\ \textbf{1} (2020), 4100821.
+
+\end{thebibliography}
+
+\end{document}

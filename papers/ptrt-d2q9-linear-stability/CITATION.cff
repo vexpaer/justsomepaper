@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the release and the arXiv source it audits."
+title: "Linear Stability of the D2Q9 Purified Two-Relaxation-Time Lattice Boltzmann Method: A Spectral-Dominance Counterexample"
+authors:
+  - family-names: Wang
+    given-names: Ximing
+date-released: 2026-12-11
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/vexpaer/justsomepaper/tree/main/papers/ptrt-d2q9-linear-stability"
+keywords:
+  - lattice Boltzmann method
+  - D2Q9
+  - two-relaxation-time
+  - linear stability
+  - Schur-Cohn criterion
+  - Stein-Lyapunov certificate

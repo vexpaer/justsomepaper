@@ -21,6 +21,7 @@ import WHTensorNorm.FinitePurityBound
 import WHTensorNorm.TwoCopyPurityBarrier
 import WHTensorNorm.SmallDimPurityAndGap15
 import WHTensorNorm.ExactPurityExponent
+import WHTensorNorm.EndToEndOperatorBridges
 
 /-!
 # WHTensorNorm — Standalone Lean 4 Formalization

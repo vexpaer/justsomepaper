@@ -1,18 +1,24 @@
-✔ [2/15] Built AntisymExactCost.RatBasic (2.5s)
-✔ [3/15] Built AntisymExactCost.SignedGramTheorem (1.8s)
-✔ [4/15] Built AntisymExactCost.HodgeCliffordQuquart (27s)
-✔ [5/15] Built AntisymExactCost.StrongConverseAndLimit (1.4s)
-✔ [6/15] Built AntisymExactCost.FiveAndAllDimensions (3.4s)
-✔ [7/15] Built AntisymExactCost.MinimumCostLocus (6.6s)
-✔ [8/15] Built AntisymExactCost.MixedWernerEndpoint (3.4s)
-✔ [9/15] Built AntisymExactCost.CoherentTypeCorrection (3.0s)
-✔ [10/15] Built AntisymExactCost.TwoIsotropicAdditivity (2.7s)
-✔ [11/15] Built AntisymExactCost.SymmetryThresholdCost (4.4s)
-✔ [12/15] Built AntisymExactCost.OrthogonalTwirlConverse (2.6s)
-✔ [13/15] Built AntisymExactCost.IsotropicExponentialConverse (4.4s)
-✔ [14/15] Built AntisymExactCost (224ms)
-Build completed successfully (15 jobs).
-=== AUDIT ===
+=== Lean Toolchain ===
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+=== lake clean && lake build ===
+✔ [2/16] Built AntisymExactCost.RatBasic (1.9s)
+✔ [3/16] Built AntisymExactCost.SignedGramTheorem (1.8s)
+✔ [4/16] Built AntisymExactCost.HodgeCliffordQuquart (25s)
+✔ [5/16] Built AntisymExactCost.StrongConverseAndLimit (643ms)
+✔ [6/16] Built AntisymExactCost.FiveAndAllDimensions (2.6s)
+✔ [7/16] Built AntisymExactCost.EndToEndMatrixBridges (8.6s)
+✔ [8/16] Built AntisymExactCost.MinimumCostLocus (7.1s)
+✔ [9/16] Built AntisymExactCost.MixedWernerEndpoint (1.0s)
+✔ [10/16] Built AntisymExactCost.CoherentTypeCorrection (2.3s)
+✔ [11/16] Built AntisymExactCost.SymmetryThresholdCost (2.6s)
+✔ [12/16] Built AntisymExactCost.IsotropicExponentialConverse (3.1s)
+✔ [13/16] Built AntisymExactCost.TwoIsotropicAdditivity (1.3s)
+✔ [14/16] Built AntisymExactCost.OrthogonalTwirlConverse (1.2s)
+✔ [15/16] Built AntisymExactCost (207ms)
+Build completed successfully (16 jobs).
+
+=== lake env lean Audit.lean ===
 'AntisymExactCost.hodgeV_skew' depends on axioms: [propext, Quot.sound]
 'AntisymExactCost.hodgeV_orthonormal' depends on axioms: [propext]
 'AntisymExactCost.hodgeV_chiral_clifford_left' depends on axioms: [propext, Quot.sound]
@@ -145,3 +151,32 @@ Build completed successfully (15 jobs).
 'AntisymExactCost.cauchy_strip_derivative_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AntisymExactCost.orthogonal_test_exponent_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AntisymExactCost.strong_superadditivity_linear_witness' does not depend on any axioms
+'AntisymExactCost.cmatTrace_mul_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.cmatTrace_adjoint_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.matGram_hermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.matCCross_imag_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.matPC_eq_double_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.matPE_eq_double_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.mat_pC_add_pE_sub_cCross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.cmatTrace_parallelogram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.phased_superposition_output_sq_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.phased_superposition_input_trace_sq_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.matQij_div_bound_of_phased_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.signed_gram_eq3_from_matrices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.adjInvPrefixSum_eq_prefixCap_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.abel_1d_decomp' depends on axioms: [propext, Quot.sound]
+'AntisymExactCost.abel_2d_domination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.fsum_adjInv_prefix_eq_prefixCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.rect_prefix_cap_of_row_col_norm' depends on axioms: [propext, Quot.sound]
+'AntisymExactCost.fsum_groupSum' depends on axioms: [propext, Quot.sound]
+'AntisymExactCost.groupSum_sq_le_two_sum_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.adjInv_weighted_le_groupSum_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.signed_gram_theorem_v100_end_to_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.clifford_trace_single_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.clifford_trace_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.clifford_trace_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.clifford_boundary_channel_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntisymExactCost.stdWedge_skew' depends on axioms: [propext, Quot.sound]
+'AntisymExactCost.stdWedge_orthogonal' depends on axioms: [propext]
+'AntisymExactCost.stdWedge_reduced_purity_exact' depends on axioms: [propext]
+'AntisymExactCost.ququart_convex_roof_exact_cost' depends on axioms: [propext, Classical.choice, Quot.sound]

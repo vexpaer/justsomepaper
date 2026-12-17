@@ -1,15 +1,14 @@
-=== Toolchain ===
-Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
-=== lake clean && lake build ===
-✔ [2/9] Built PPTBell.RatBasic (1.7s)
-✔ [3/9] Built PPTBell.OrderedLog (952ms)
-✔ [4/9] Built PPTBell.SingleSystemReduction (1.1s)
-✔ [5/9] Built PPTBell.QutritCertificates (2.5s)
-✔ [6/9] Built PPTBell.Stabilization (1.0s)
-✔ [7/9] Built PPTBell.WernerClosedForm (2.5s)
-✔ [8/9] Built PPTBell (215ms)
-Build completed successfully (9 jobs).
-=== lake env lean Audit.lean ===
+✔ [2/12] Built PPTBell.RatBasic (2.3s)
+✔ [3/12] Built PPTBell.OrderedLog (1.1s)
+✔ [4/12] Built PPTBell.QutritCertificates (2.0s)
+✔ [5/12] Built PPTBell.WernerClosedForm (3.1s)
+✔ [6/12] Built PPTBell.SingleSystemReduction (582ms)
+✔ [7/12] Built PPTBell.Stabilization (944ms)
+✔ [8/12] Built PPTBell.EndToEndMatrixModel (1.8s)
+✔ [9/12] Built PPTBell.EndToEndTheorems (866ms)
+✔ [10/12] Built PPTBell.EndToEndQutritAndMaster (7.4s)
+✔ [11/12] Built PPTBell (255ms)
+Build completed successfully (12 jobs).
 'PPTBell.fsum_cauchy_schwarz' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PPTBell.OrderedField.exists_le_of_fsum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PPTBell.OrderedFieldWithLog.log_bounds_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -56,3 +55,23 @@ Build completed successfully (9 jobs).
 'PPTBell.cert7_boundary_example' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PPTBell.cert8_positive_binegativity_rank4' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PPTBell.cert9_simultaneous_singularity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PPTBell.SymBipMat.quadForm_nonneg_of_psd' depends on axioms: [propext, Quot.sound]
+'PPTBell.pt_phiMat' depends on axioms: [propext, Quot.sound]
+'PPTBell.tr_phiMat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PPTBell.psd_phiMat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PPTBell.bell_twirl_pt_block_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PPTBell.pt_werner_combo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PPTBell.werner_isotropic_pt_iff_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PPTBell.regularization_limit_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PPTBell.bell_additivity_exact_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PPTBell.renyi_uniform_bell_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PPTBell.first_order_linear_regime_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PPTBell.strict_monotonicity_divergence_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PPTBell.block2_sign_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PPTBell.quadratic_upper_scaling' depends on axioms: [propext]
+'PPTBell.werner_ppt_regime_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PPTBell.tr_qutritMat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PPTBell.pt_qutritMat_block' depends on axioms: [propext]
+'PPTBell.psd_qutritMat_of_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PPTBell.qutrit_concrete_9x9_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PPTBell.ppt_bell_assistance_end_to_end_master' depends on axioms: [propext, Classical.choice, Quot.sound]

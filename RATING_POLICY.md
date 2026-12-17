@@ -34,6 +34,10 @@ Historical ratings retain their values until a substantive evidence-based reasse
 
 Do not infer difficulty from page count, lines of Lean, computation time or AI effort. Age alone does not establish importance. A problem's presence in a named catalog is insufficient for a high grade. Avoid double-counting novelty of a statement and novelty of its proof technique.
 
+### Independent O-gate review (2026-12-12)
+
+For every O assessment, independently justify (1) problem significance, (2) breakthrough significance compared with the closest prior results, and (3) theoretical impact of the actual supported contribution. The six existing dimensions and numeric thresholds remain unchanged; these three judgments are an explicit evidence gate, not extra points. A named public problem, historical parent conjecture, difficult technique, finite-copy optimum, CI success, or collection size is not by itself sufficient. Do not transfer a parent problem's full importance or history to a restricted case, or count overlapping contributions twice. Earlier equivalent or stronger public claims must trigger priority and grade reassessment; credit a distinct new proof only for its own independently demonstrated methodological contribution. Treat external preprints as claims until verified. Preserve the previous assessment and evidence via Git history and dated audit records. O may remain provisional where full mathematical or external validation is outstanding, but unsupported impact claims are not grounds for retaining it.
+
 ## Scope, evidence and verification
 
 - Evaluate the strongest actually supported original contribution; credit prior results explicitly. A complete proof of a meaningful subproblem may receive a grade while the parent problem remains open. Conditional results are evaluated with their assumptions stated.
@@ -44,19 +48,19 @@ Do not infer difficulty from page count, lines of Lean, computation time or AI e
 
 ## Display convention
 
-Use the following Harry Potter-inspired Patronus motifs in README O.W.L. cells, keeping the grade letter visible:
+Use the following Hogwarts O.W.L. emblems in README O.W.L. cells, keeping the grade letter visible:
 
-| Grade | Display | Motif |
+| Grade | Display | Name & emblem |
 | --- | --- | --- |
-| O | 🐦‍🔥 **O** | Dumbledore — phoenix |
-| E | 🦦 **E** | Hermione — otter |
-| A | 🦌 **A** | Harry — stag |
-| P | 🐈 **P** | McGonagall — cat |
-| D | 🐇 **D** | Luna — hare |
-| T | 🐕 **T** | Ron — Jack Russell terrier |
-| Pending | 🥚 Pending | Not yet assessed |
+| O | 🐦‍🔥 **O** | Outstanding — phoenix |
+| E | 🐈 **E** | Exceeds Expectations — cat |
+| A | 🦌 **A** | Acceptable — stag |
+| P | 🐇 **P** | Poor — hare |
+| D | 🐕 **D** | Dreadful — terrier |
+| T | 🧌 **T** | Troll — troll |
+| Pending | 🥚 Pending | Pending — unhatched egg |
 
-These are decorative display motifs, not additional assessment criteria. Keep raw grade letters (or null for Pending) in `ratings.json`. Both README project tables must use the emoji plus letter, and the root README's compact rating legend must show current project counts derived from `ratings.json`. Preserve this display format when adding, re-rating or migrating projects. Keep the root README legend compact: Grade, Score, The story behind the magic, and Projects. Preserve its short character-inspired stories rather than replacing them with technical research-value descriptions. Keep the full scoring explanation here rather than expanding the root README introduction.
+These are decorative display motifs, not additional assessment criteria. Keep raw grade letters (or null for Pending) in `ratings.json`. Both README project tables must use the emoji plus letter, and the root README's compact rating legend must show current project counts derived from `ratings.json`. Preserve this display format when adding, re-rating or migrating projects. Keep the root README legend compact: Grade, Score, Meaning, and Projects, using the standard O.W.L. grade name plus a short research-bar anchor. Keep the full scoring explanation here rather than expanding the root README introduction.
 
 ## Maintenance
 

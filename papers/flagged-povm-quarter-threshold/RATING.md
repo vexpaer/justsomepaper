@@ -1,18 +1,40 @@
-# O.W.L. assessment (v1.3)
+# O.W.L. independent reassessment (v1.3)
 
-**Provisional O / 93 · 2026-12-08.**
+**🐈 **E** / 82 — provisional · 2026-12-12**
 
-| Dimension | Score | Evidence |
-| --- | ---: | --- |
-| Mathematical difficulty | 23 | Matching the classical output trace budget in a genuine native projective simulation and simultaneously controlling all adaptive weighted Gaussian subframes through low-rank compression leakage. |
-| Originality | 24 | Exact minimax constant and finite arbitrary-core lower theorem, plus new growing-core obstruction improving the published unrestricted asymptotic upper benchmark. |
-| Problem importance | 18 | Sharp separation on a canonical measurement class with relevance to quantum measurement simulation, spectral sparsification and asymptotic random matrix theory. |
-| Theoretical reach | 15 | Arbitrary finite core POVMs, either flag convention, all joint core/flag dimension sequences in the regime; consequence for the unrestricted minimax in every sufficiently large dimension. |
-| Research history | 8 | Connects the projective-simulation problem originating in Oszmaniec et al. with dimension-independent guarantees, Cobucci et al.'s flagged problem and the recent all-dimensional He bound. |
-| Methodological innovation | 5 | Trace-weighted replication of rays for paving, together with a uniform weighted Ky Fan argument and trace-norm leakage control. |
+Previous: O / 93. [Previous assessment and files](https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/flagged-povm-quarter-threshold).
 
-**O gate:** a precise matching asymptotic theorem on a canonical class of quantum measurements, and an unrestricted upper bound improving the directly relevant \(5/8\) asymptotic benchmark to \(1/4\). This rating is for the theoretical result, not a claim of solving finite N22, certifying global priority, or receiving external recognition.
+| Dimension | Score | Reference anchor |
+| --- | ---: | ---: |
+| difficulty | 22 | 25 |
+| originality | 21 | 25 |
+| importance | 16 | 20 |
+| reach | 13 | 15 |
+| history attention | 6 | 10 |
+| method innovation | 4 | 5 |
+| **Total** | **82** | 100 (reference only) |
 
-**v1.1.0 scope review.** The companion theorem strengthens the unrestricted lower side from the earlier dimension-independent 0.02 guarantee to 1/15. The proof adds a native pooled-repair mechanism which avoids paying a product of two visibility costs. The point change reflects the broader unrestricted result, not an extra O entry or a solution of finite N22.
+## Independent judgment
 
-**v1.2.0 scope review.** The same O/93 project now includes the exact fixed-aspect curve for diffuse Gaussian POVMs, a constructive matching lower bound for all flag splittings, and an explicit unrestricted finite-dimension convergence bound. This is not another rated entry; no automatic score increment has been applied. The exact finite-aspect minimax and finite N22 are not claimed.
+Exact highly flagged asymptotic and Gaussian visibility curves, plus improved general upper/lower bounds, are major advances. Finite N22 and the unrestricted exact threshold remain open; class-specific optimality alone does not substantiate O.
+
+- **Problem significance:** 16 (importance reference 20); only the stated contribution is scored.
+- **Breakthrough significance:** Credit the exact new scope and exclude the parent problem's unresolved parts and prior results.
+- **Independent theoretical impact:** 13 (reach reference 15); O gate not supported by current evidence.
+- **A gate:** pass; **E gate:** pass; **O gate:** not demonstrated.
+
+## Evidence and limits
+
+- https://doi.org/10.5281/zenodo.24666544
+- https://arxiv.org/abs/2508.03652
+- https://arxiv.org/abs/1306.3969
+- https://github.com/vexpaer/justsomepaper/blob/main/papers/flagged-povm-quarter-threshold/paper.tex
+- https://github.com/vexpaer/justsomepaper/blob/main/papers/flagged-povm-quarter-threshold/RATING.md
+- https://arxiv.org/abs/2501.09339
+- https://github.com/vexpaer/justsomepaper/blob/main/papers/flagged-povm-quarter-threshold/native-lower.tex
+- https://github.com/vexpaer/justsomepaper/blob/main/papers/flagged-povm-quarter-threshold/gaussian-aspect.tex
+- https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/flagged-povm-quarter-threshold
+
+Independent conservative scope-and-evidence reassessment of repository claims; not a line-by-line mathematical proof audit, fresh Lean replay, exhaustive priority search, or external validation. For projects other than the two specifically identified priority corrections, existing priority evidence is retained and not independently certified.
+
+The original assessment and proof materials remain accessible in Git history. The grade evaluates the mathematical contribution described above and does not certify its correctness or priority.

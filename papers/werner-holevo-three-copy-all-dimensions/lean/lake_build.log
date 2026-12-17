@@ -1,12 +1,31 @@
-=== Lean version ===
-Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
-=== lake build ===
-✔ [21/25] Built WHTensorNorm.FinitePurityBound (3.0s)
-✔ [22/25] Built WHTensorNorm.TwoCopyPurityBarrier (2.9s)
-✔ [23/25] Built WHTensorNorm.SmallDimPurityAndGap15 (3.3s)
-✔ [24/26] Built WHTensorNorm.ExactPurityExponent (122s)
-✔ [25/26] Built WHTensorNorm (217ms)
-Build completed successfully (26 jobs).
+=== lake clean && lake build ===
+✔ [2/27] Built WHTensorNorm.RatBasic (2.0s)
+✔ [3/27] Built WHTensorNorm.MixedPPTChambers (6.9s)
+✔ [4/27] Built WHTensorNorm.ChannelAndBounds (2.0s)
+✔ [5/27] Built WHTensorNorm.PairedPPTAtlasAndSharpGaps (14s)
+✔ [6/27] Built WHTensorNorm.HigherPowersAndTransfer (3.7s)
+✔ [7/27] Built WHTensorNorm.NetworkAndConcurrence (2.9s)
+✔ [8/27] Built WHTensorNorm.BellThresholdsTwoCoreAndGap13 (2.6s)
+✔ [9/27] Built WHTensorNorm.StructuredAllCopyAndBarriers (3.2s)
+✔ [10/27] Built WHTensorNorm.FinitePurityBound (5.0s)
+✔ [11/27] Built WHTensorNorm.S3Orbits (28s)
+✔ [12/27] Built WHTensorNorm.SupportFlagsAndAME (6.4s)
+✔ [13/27] Built WHTensorNorm.SmallDimPurityAndGap15 (2.9s)
+✔ [14/27] Built WHTensorNorm.EndToEndOperatorBridges (3.8s)
+✔ [15/27] Built WHTensorNorm.TwoCopyPurityBarrier (2.0s)
+✔ [16/27] Built WHTensorNorm.BernsteinCertificates (972ms)
+✔ [17/27] Built WHTensorNorm.UnequalFiveSixAndQutritFourth (4.8s)
+✔ [18/27] Built WHTensorNorm.NineteenthPowerAndGraphRank (1.9s)
+✔ [19/27] Built WHTensorNorm.SevenCopyTail (1.1s)
+✔ [20/27] Built WHTensorNorm.UniformFourthSlicesD456 (4.1s)
+✔ [21/27] Built WHTensorNorm.UnequalOptimizerRigidity (3.9s)
+✔ [22/27] Built WHTensorNorm.MixedDimensionProducts (24s)
+✔ [23/27] Built WHTensorNorm.MixedRigidity (1.9s)
+✔ [24/27] Built WHTensorNorm.MixedFiveSix (9.7s)
+✔ [25/27] Built WHTensorNorm.ExactPurityExponent (126s)
+✔ [26/27] Built WHTensorNorm (181ms)
+Build completed successfully (27 jobs).
+BUILD_EXIT=0
 
 === lake env lean Audit.lean ===
 'WHTensorNorm.S3.mul_assoc' depends on axioms: [propext, Quot.sound]
@@ -450,3 +469,37 @@ Build completed successfully (26 jobs).
 'WHTensorNorm.parity_witness_large_branch_all_d' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WHTensorNorm.parity_witness_four_term_tensor_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WHTensorNorm.exact_rate_strict_improvements_and_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.matTrace_mul_comm' depends on axioms: [propext]
+'WHTensorNorm.bipTrace_kron' depends on axioms: [propext]
+'WHTensorNorm.bipMul_kron' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.bipTrace_pt_mul_pt' depends on axioms: [propext]
+'WHTensorNorm.bipSwap_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.bipSwap_pt' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.bipOmega_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.bipSymProj_add_antisymProj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.bipSymProj_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.bipAntisymProj_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.bipSymProj_idem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.bipAntisymProj_idem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.bipSymProj_mul_antisymProj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.whChannel_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.whChannel_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.whChannel_trans' depends on axioms: [propext, Quot.sound]
+'WHTensorNorm.whChannel_covariant_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.whChannel_choi_eq_antisymProj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.whChannel_expectation_choi_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.whChannel_output_purity_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.whChannel_single_copy_purity_bound_and_attainment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WHTensorNorm.whChannel_single_copy_op_norm_attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.whChannelHetero2_on_kron' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.whChannelHetero2_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.bellState_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.bellState_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.whChannel2_bell_state_attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.whChannelHetero2_bell_attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.iso_projectors_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.werner_pt_spectral_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WHTensorNorm.werner_holevo_end_to_end_operator_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_EXIT=0

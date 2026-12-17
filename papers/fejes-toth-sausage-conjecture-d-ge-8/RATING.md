@@ -1,18 +1,37 @@
-# O.W.L. Research Rating (v1.3 — Provisional)
+# O.W.L. independent reassessment (v1.3)
 
-- **Grade**: 🐦‍🔥 **O** (Outstanding)
-- **Provisional Total Score**: **95**
-- **Assessment Date**: 2026-12-08
-- **Policy Version**: `RATING_POLICY.md` v1.3
+**🐈 **E** / 79 — provisional · 2026-12-12**
 
-## Component Breakdown
+Previous: O / 95. [Previous assessment and files](https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/fejes-toth-sausage-conjecture-d-ge-8).
 
-| Dimension | Reference Weight | Score | Rationale |
-| --- | ---: | ---: | --- |
-| Difficulty | 25 | **24** | Resolves a 51-year-old flagship open conjecture in discrete/convex geometry (L. Fejes Tóth 1975, Croft–Falconer–Guy D9) across 32 previously open dimensions ($8 \le d \le 39$) simultaneously, with full equality rigidity and zero computer assistance. |
-| Originality | 25 | **24** | Replaces Rogers's simplex/rearrangement bounds with three genuinely new geometric-analytic mechanisms: 2D polar-slicing unimodality around $u_j$, the Moreau wall-free exterior lemma, and telescoping single-ray conic extrusion via $\mathrm{TP}_2$ first-order stochastic dominance. |
-| Importance | 20 | **19** | Slashes the 28-year general threshold from $d \ge 42$ (Betke–Henk 1998) / $d \ge 40$ (Chun–Henk 2026) all the way down to $d \ge 8$, leaving only $d \in \{5, 6, 7\}$ open. |
-| Reach | 15 | **14** | High-dimensional sphere packing, convex geometry, Minkowski sums, and Voronoi-cell geometry; proof techniques (Moreau cone extrusion + $\mathrm{TP}_2$ angular slicing) are broadly reusable for finite packing problems. |
-| History & Attention | 10 | **9** | Iconic 1975 conjecture of L. Fejes Tóth featured in Croft–Falconer–Guy (Problem D9), Brass–Moser–Pach, Henk–Wills surveys, ProofAtlas, and active 2026 research (Chun–Henk 2026, Stolzenberg/Palomar 2026). |
-| Method Innovation | 5 | **5** | Purely analytic, elementary, self-contained 9-page proof requiring zero computer certificates, with sharp characterization of its own $d = 8$ single-facet threshold. |
-| **Total** | **100** | **95** | Passes all internal v1.3 O-tier gates. |
+| Dimension | Score | Reference anchor |
+| --- | ---: | ---: |
+| difficulty | 22 | 25 |
+| originality | 17 | 25 |
+| importance | 16 | 20 |
+| reach | 12 | 15 |
+| history attention | 8 | 10 |
+| method innovation | 4 | 5 |
+| **Total** | **79** | 100 (reference only) |
+
+## Independent judgment
+
+Stolzenberg's earlier public submission claims the full d>=5 theorem and Lean verification. The present d>=8 result cannot be credited as the first resolution of those dimensions. Assess only the potentially distinct computer-free argument/equality techniques, pending method comparison and proof audit.
+
+- **Problem significance:** 16 (importance reference 20); only the stated contribution is scored.
+- **Breakthrough significance:** Earlier broader public proof claim; only independent proof-method contribution is eligible.
+- **Independent theoretical impact:** 12 (reach reference 15); O gate not supported by current evidence.
+- **A gate:** pass; **E gate:** pass; **O gate:** not demonstrated.
+
+## Evidence and limits
+
+- https://arxiv.org/abs/2612.12173
+- https://github.com/RoryStolzenberg/sausage-conjecture-lean
+- https://github.com/vexpaer/justsomepaper/commit/01317eda1c32c0e58bd79d9cdde02f4fbd47201d
+- https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/fejes-toth-sausage-conjecture-d-ge-8
+
+Independent conservative scope-and-evidence reassessment of repository claims; not a line-by-line mathematical proof audit, fresh Lean replay, exhaustive priority search, or external validation. For projects other than the two specifically identified priority corrections, existing priority evidence is retained and not independently certified.
+
+**Priority correction:** Do not describe this as the first resolution of the underlying conjecture; see the earlier broader public claim above. Relative novelty of the analytical method remains provisional.
+
+The original assessment and proof materials remain accessible in Git history. The grade evaluates the mathematical contribution described above and does not certify its correctness or priority.

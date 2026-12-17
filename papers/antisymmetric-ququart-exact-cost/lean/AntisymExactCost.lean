@@ -10,6 +10,7 @@ import AntisymExactCost.TwoIsotropicAdditivity
 import AntisymExactCost.SymmetryThresholdCost
 import AntisymExactCost.IsotropicExponentialConverse
 import AntisymExactCost.OrthogonalTwirlConverse
+import AntisymExactCost.EndToEndMatrixBridges
 
 /-!
 # Exact Antisymmetric Entanglement Cost, Threshold Extraction & Exponential Strong Converses (v1.0.0–v1.10.0)
@@ -67,4 +68,12 @@ Standalone, zero-Mathlib Lean 4.33.1 formalization of the eleven-part paper seri
   interior-replacement simplex positivity, exponent-change curve identities & Cauchy-strip
   derivative bound without positivity, universal rate-exponent theorem for all `margin > 0`
   and `M > 0`, and two-qubit strong-superadditivity linear witness assembly.
+* `AntisymExactCost.EndToEndMatrixBridges`: end-to-end matrix-level and Hilbert-space
+  bridges closing the general-dimension gap: complex `CMat K m n` algebra & trace
+  cyclicity, block expansion & phased `±i` superposition bound (matrix-level Eq. (3)),
+  general-dimension prefix capacity attainment (all `k, l : Nat`) & 2D Abel summation
+  by parts yielding `signed_gram_theorem_v100_end_to_end`, arbitrary-dimension Clifford
+  4-letter trace identity (`clifford_trace_four`, `clifford_boundary_channel_gram`), and
+  the ququart 6-wedge uniform-mixture & convex-roof exact formation-cost bridge
+  (`stdWedge_reduced_purity_exact`, `ququart_convex_roof_exact_cost`).
 -/

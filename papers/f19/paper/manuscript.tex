@@ -12,11 +12,11 @@
 \newcommand{\norm}[1]{\lVert #1\rVert}
 \title{A sharp Wigner--Husimi inequality for phase-invariant bosonic states}
 \author{Ximing Wang\quad\texttt{\href{mailto:vexpaer@gmail.com}{vexpaer@gmail.com}}}
-\date{27 November 2026}
+\date{27 November 2026; revised 14 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-Gagatsos recently conjectured that the Wigner $L^1$ norm of a single-mode quantum state is at most the squared integral of the square root of its Husimi density divided by $8\pi$. We establish this inequality, with its sharp constant, for every state diagonal in the Fock basis, including countable mixtures with no energy cutoff. For a nonvacuum number state we combine a fourth-moment estimate for Laguerre functions with a gamma-ratio bound. Countable mixtures follow from the triangle inequality, Cauchy--Schwarz and Tonelli's theorem. Among phase-invariant states with a finite Husimi square-root integral, equality holds precisely for the vacuum. Displacement covariance extends the result to displaced phase-invariant states. A Lean 4 formalization verifies the inequality for explicit planar Wigner and Husimi series; the conventional operator identification is supplied separately in the mathematical proof.
+Gagatsos recently conjectured that the Wigner $L^1$ norm of a single-mode quantum state is at most the squared integral of the square root of its Husimi density divided by $8\pi$. We establish this inequality, with its sharp constant, for every state diagonal in the Fock basis, including countable mixtures with no energy cutoff. For a nonvacuum number state we combine a fourth-moment estimate for Laguerre functions with a gamma-ratio bound. Countable mixtures follow from the triangle inequality, Cauchy--Schwarz and Tonelli's theorem. Among phase-invariant states with a finite Husimi square-root integral, equality holds precisely for the vacuum. Displacement covariance extends the result to displaced phase-invariant states. The revised manuscript also proves the strict inequality for every squeezed one-, two- and three-photon state, and for all photon numbers above an explicit squeezing threshold. A Lean 4 formalization verifies the diagonal inequality for explicit planar Wigner and Husimi series; the conventional operator identification is supplied separately in the mathematical proof.
 \end{abstract}
 
 \section{Setting and result}
@@ -137,6 +137,135 @@ When $M(\rho)<\infty$ all these sums are finite. If $p_n>0$ for any $n\geq1$, th
 
 \paragraph{Displaced states.} A displacement translates both densities and preserves the two integrals in \eqref{eq:target}. The theorem therefore also applies to every displaced Fock-diagonal state, with finite equality precisely for displaced vacua (coherent states). The argument does not cover general superpositions of distinct Fock levels.
 
+\section{Extension to squeezed number states}
+\label{sec:squeezing}
+Unlike displacement, squeezing need not preserve the Husimi integral.
+Write $S(r)$ for the real one-mode squeeze, $c=\cosh r$, $s=\sinh r$,
+and $M_n(r)=M(S(r)\ket n\bra n S(r)^\dagger)$.
+We prove a lower bound on this integral by retaining one angular
+Fourier coefficient after rescaling a Gaussian ellipse. The squeezed
+one-photon case was already proved in Wang's separate non-diagonal
+operator-bridge manuscript~\cite{wangbridge}; the new low-photon
+cases are two and three.
+
+\begin{theorem}\label{thm:squeeze}
+The sharp inequality~\eqref{eq:target} holds strictly for every squeezed
+one-, two- or three-photon state, at every real squeezing parameter.
+It also holds strictly for every $n\geq1$ whenever $\cosh r\geq 2^n-n$.
+These conclusions allow arbitrary subsequent phase rotations and displacements.
+\end{theorem}
+
+\begin{proof}
+The number-state Wigner $L^1$ norm $A_n$ does not change under $S(r)$:
+metaplectic covariance composes the Wigner function with the inverse
+symplectic map, whose determinant is one. In the Bargmann representation
+the annihilator and creator are $\partial_z$ and $z$, respectively.
+Choose the convention $S(r)aS(r)^\dagger=c\partial_z-sz$; reversing the
+sign of $r$ is a rotation of the squeeze direction. For $t=s/c$, the
+annihilation equation and Gaussian normalization give the squeezed vacuum
+$f_0(z)=c^{-1/2}\exp(t z^2/2)$. Applying the transformed creator
+$cz-s\partial_z$ yields
+\[
+ f_n(z)=c^{-1/2}\exp(t z^2/2)P_n(z),\qquad
+ P_0=1,\qquad \sqrt{n+1}P_{n+1}=(z/c)P_n-sP_n'.
+\]
+In particular $P_n$ has degree $n$ and leading coefficient
+$c^{-n}/\sqrt{n!}$. This calculation uses the unnormalized coherent
+kernel; the Husimi square root contributes the extra $e^{-|z|^2/2}$.
+There is a common positive measure constant in $M_n(r)$ and $M_n(0)$.
+
+Writing $z=x+iy$ in this Bargmann coordinate, the resulting Gaussian is
+$\exp(-[(1-t)x^2+(1+t)y^2]/2)$. Substitute
+$x=c\sqrt{1+t}\,u$, $y=c\sqrt{1-t}\,v$; the Gaussian becomes
+$e^{-(u^2+v^2)/2}$ and the Jacobian is $c$. Put
+\[
+ \eta=\frac{\sqrt{1+t}+\sqrt{1-t}}2,\qquad
+ \xi=\frac{\sqrt{1+t}-\sqrt{1-t}}2.
+\]
+On a circle of radius $R$ in the $(u,v)$-plane one then has
+$z=cR(\eta e^{i\theta}+\xi e^{-i\theta})$.
+In $P_n(z)$ the Fourier coefficient at frequency $n$ is exactly
+$(\eta R)^n/\sqrt{n!}$, since terms of degree below $n$ cannot contribute.
+The angular mean of $|P_n(z)|$ is at least the modulus of that coefficient.
+Integration in $R$ and $\eta^2=(1+1/c)/2$ give
+\begin{equation}\label{eq:squeezefactor}
+ \frac{M_n(r)^2}{M_n(0)^2}
+ \ \geq\ c\left(\frac{1+1/c}{2}\right)^n .
+\end{equation}
+For $n=1,2$ this is at least one; for all $n$ it is at least
+$(c+n)/2^n$ by the binomial theorem. In those cases use $A_n<B_n$.
+
+For $n=3$, the right-hand side of~\eqref{eq:squeezefactor} is
+$(c+1)^3/(8c^2)$, with minimum $27/32$ on $c\ge 1$ (differentiate, obtaining
+a derivative of sign $c-2$). Since $B_3=3\pi/4$, it suffices that
+$A_3<81\pi/128$. Here is a rational certificate. Put
+$L_3(2T)=1-6T+6T^2-(4/3)T^3$, and let its roots be
+$T_1<T_2<T_3$. A primitive of $e^{-T}L_3(2T)$ is
+$-e^{-T}(1+2T-2T^2+(4/3)T^3)$. At a root the positive expression
+inside the negative sign equals $E(T)=e^{-T}(2-4T+4T^2)$.
+Thus $A_3=2(E(T_1)-E(T_2)+E(T_3))-1$.
+Root brackets are $[a/10^4,(a+1)/10^4]$ for
+$a\in\{2078,11471,31449\}$, by direct sign changes and the cubic degree.
+On a bracket $[\ell,u]$, bound the quadratic below by
+$2-4u+4\ell^2$ and above by $2-4\ell+4u^2$; multiply by the
+degree-19 Taylor lower bound for $e^{-u}$ and the degree-20 Taylor
+upper bound for $e^{-\ell}$, respectively (Taylor remainder signs).
+Substitution gives $A_3<397/200<81(223/71)/128<81\pi/128$.
+The arithmetic replays in \texttt{verify\_squeezed\_n3.py}.
+Phase rotations and displacements simply change phase-space coordinates
+in both integrals, completing the proof.
+\end{proof}
+
+In particular, for nonzero squeezing these pure states are generally
+not phase invariant and are not covered by translating a Fock-diagonal
+state. They are also not finite Fock superpositions in their centered
+frame. The general F19 conjecture is not derived, and this section is
+not Lean-formalized. The known vacuum--number-superposition result
+of TruReTuring~\cite{trureturing} concerns a different family; that
+writeup independently reports using Wang's number-state estimate in its
+high-photon argument.
+
+\paragraph{Infinitesimal squeezing at any fixed photon number $n\ge3$.}
+In fact the number state is a strict local minimum of its own Husimi
+square-root integral along the squeeze orbit:
+\begin{equation}\label{eq:localsqueeze}
+ \frac{M_n(r)}{M_n(0)}
+ =1+\frac{5+2/(n-2)}{16}r^2+o(r^2).
+\end{equation}
+Here $n$ is fixed; the assertion does not make any uniform-in-$n$
+claim or prove monotonicity at intermediate squeezing. To check the
+coefficient, expand $S(r)=\exp(r(a^{\dagger 2}-a^2)/2)$ on $\ket n$.
+For $z\ne0$, relative to $f_n$ at $r=0$, the linear coefficient is
+$g(z)=(z^2-n(n-1)z^{-2})/2$. In the quadratic coefficient only the
+angular constant contributes to the angular mean of the real part,
+and that constant is $-(n^2+n+1)/4$. The quadratic contribution from
+taking a modulus is $(\operatorname{Im}g)^2/2$. At radius $R$ its angular
+mean is $(R^2+n(n-1)R^{-2})^2/16$. With the radial probability density
+proportional to $R^{n+1}e^{-R^2/2}$ we have
+\[
+ \mathbb E R^4=(n+2)(n+4),\qquad
+ \mathbb E R^{-4}=\frac{1}{n(n-2)}.
+\]
+Taking the radial mean therefore gives~\eqref{eq:localsqueeze}.
+
+The expansion under the integral needs care at the zero $z=0$.
+From the displayed recurrence for $P_n$, its coefficient of $z^{n-2j}$
+is $O_n(|r|^j)$, with smooth Taylor coefficients in $r$. On
+$R<\sqrt{|r|}$ the modulus integral for both the original and the squeezed
+Bargmann functions is $O_n(|r|^{(n+2)/2})=o(r^2)$, and the integrals of
+the linear and quadratic Taylor terms over this disk obey the same estimate.
+On $R\ge\sqrt{|r|}$, the difference quotient of $f_n$ in $r$ is bounded
+by $C_n e^{R^2/8}(R^{n+2}+R^{n-2})$, and its second Taylor remainder
+divided by $r^2$ is bounded by
+$C_n e^{R^2/8}(R^{n+4}+R^n+R^{n-4})$, for all sufficiently small $|r|$.
+These bounds follow termwise from $|r|/R^2\le1$ and the exponential
+Taylor remainder in $f_n=c^{-1/2}e^{t z^2/2}P_n(z)$. For a nonzero
+complex number $A$ the error after subtracting the linear part of
+$|A+B|$ is bounded by $2|B|^2/|A|$; with $A=z^n/\sqrt{n!}$
+the resulting radial bound is integrable at zero for $n>2$ and
+at infinity after the Gaussian factor. This justifies the limit
+by dominated convergence on the complement of the shrinking disk.
+
 \section{Formal verification and scope}
 The code repository is \url{https://github.com/vexpaer/f19-wigner-phase-area}. The successful CI run~\href{https://github.com/vexpaer/f19-wigner-phase-area/actions/runs/45996691254}{70}, commit \href{https://github.com/vexpaer/f19-wigner-phase-area/commit/cd2380ff98a2d33c46ef7a776d3efcfc8155a689}{\texttt{cd2380f}}, verifies the theorem \texttt{F19.planar\_diagonal\_inequality} in Lean 4.19.0 with Mathlib v4.19.0. Its statement is the extended-real planar integral inequality for the explicitly defined Fock-diagonal Wigner series and Husimi square-root series, with nonnegative weights. The audit reports only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. In particular, the Laguerre moments, the reciprocal quartic integral, gamma duplication, the weighted integral estimate, countable mixture bound and polar-coordinate change of variables are derived rather than assumed. CI run~\href{https://github.com/vexpaer/f19-wigner-phase-area/actions/runs/45996963387}{74} also verifies almost-everywhere absolute convergence of the Wigner series when the Husimi square-root integral is finite, and strict radial comparison for every mixture with positive nonvacuum weight in that finite case. The operator-to-function identification in Section 2 and the quantum density-operator framework are outside the verified statements.
 
@@ -153,5 +282,7 @@ The polynomial $108U(n)^4-P(n)V(n)^4$ has strictly positive coefficients in $n-1
 \begin{thebibliography}{9}
 \bibitem{gagatsos} C. N. Gagatsos, Wigner negativity costs phase-space area: A conjectured refinement of the Lieb--Solovej inequality at R\'enyi order one half, \href{https://arxiv.org/abs/2611.30969}{arXiv:2611.30969v1} (2026).
 \bibitem{cahill} K. E. Cahill and R. J. Glauber, Ordered expansions in boson amplitude operators, \emph{Physical Review} \textbf{177}, 1857--1881 (1969). \href{https://doi.org/10.1103/PhysRev.177.1857}{doi:10.1103/PhysRev.177.1857}.
+\bibitem{wangbridge} X. Wang, Sharp F19 bounds for two non-diagonal single-mode families, v4.1, \href{https://github.com/vexpaer/justsomepaper/tree/86988cb0b6fb55ff3ab18bc4e32cb8fa07b72021/research/f19/non-diagonal-operator-bridge}{pinned repository manuscript}.
+\bibitem{trureturing} TruReTuring, Sharp Wigner--Husimi bounds for two families of pure states, \href{https://the-omega-institute.github.io/trureturing-mdbook/Library/ContinuousObservables/gagatsos2026wignerhusimi.html}{public proof writeup}, accessed 14 December 2026.
 \end{thebibliography}
 \end{document}

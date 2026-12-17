@@ -1,0 +1,36 @@
+{
+  "theorem": "For every odd n >= 3, K_{n,n+2} has an ((n+1)(n^2-1)/2, n+1)-antimagic edge labeling.",
+  "status": "ALL_PASS",
+  "python": {
+    "python_version": "3",
+    "tested_n": "3,5,...,101",
+    "instances": 50,
+    "checks": [
+      "edge-label bijection",
+      "centrosymmetry",
+      "exact row and column weights"
+    ],
+    "reported_result": "ALL_PASS"
+  },
+  "lean": {
+    "version": "4.36.0",
+    "dependencies": "Init only",
+    "files": 8,
+    "lines": 1860,
+    "declarations": 79,
+    "reported_build_jobs": "18/18",
+    "sorry": 0,
+    "native_decide": 0,
+    "reported_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "independent_repository_ci": "configured; triggered by commit"
+  },
+  "priority": {
+    "proof": "provisional first general proof; n=3 and n=5 examples were already known",
+    "lean": "provisional first complete formalization"
+  },
+  "date": "2026-12-11"
+}

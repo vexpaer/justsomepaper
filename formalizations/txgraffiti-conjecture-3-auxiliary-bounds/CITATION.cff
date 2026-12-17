@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite the scoped Lean formalization and the prior mathematical sources."
+title: "TxGraffiti Conjecture 3: auxiliary bounds and selected families — Lean 4 formalization"
+authors:
+  - family-names: Wang
+    given-names: Ximing
+date-released: 2026-12-13
+version: 1.0.0
+repository-code: https://github.com/vexpaer/justsomepaper
+url: https://github.com/vexpaer/justsomepaper/tree/main/formalizations/txgraffiti-conjecture-3-auxiliary-bounds
+license: MIT
+keywords:
+  - graph theory
+  - independent domination
+  - saturation number
+  - maximal matching
+  - Lean 4

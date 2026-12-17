@@ -1,0 +1,1652 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\OO}{\mathbb{O}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\Herm}{\mathrm{Herm}}
+\newcommand{\Alt}{\mathrm{Alt}}
+\newcommand{\Spin}{\mathrm{Spin}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Rtilde}{\widetilde{R}}
+\newcommand{\Qtilde}{\widetilde{Q}}
+\newcommand{\RS}{\widetilde{R}_S}
+\newcommand{\GHZ}{\mathrm{GHZ}}
+
+\title{Asymptotic Rank and Asymptotic SLOCC Irreversibility of Simple Euclidean Jordan Observable Algebras, the Exceptional Albert Algebra, and Bosonic Symmetric Quantum States}
+\author{Ximing Wang}
+\hypersetup{pdfauthor={Ximing Wang}}
+\date{December 17, 2026}
+
+\renewcommand{\labelitemi}{\ensuremath{\bullet}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give asymptotic-rank lower bounds for simple Euclidean Jordan multiplication tensors and the exceptional Cartan cubic. All three classical matrix families, including their traceless restrictions, have rank growth $\Theta(n^{\omega(\C)})$. The traceless rank is above local dimension for all complex sizes $n\ge3$, real-symmetric sizes $n=4$ and $n\ge10$, and all quaternionic sizes $n\ge3$. All three size-four trace cubics have exact asymptotic subrank, respectively $9$, $15$, and $27$, with rank above even the full dimensions. We also classify tightness in every classical traceless tensor power. Large tight torus restrictions give subrank within $O(n)$ of the local dimension in all three families. Rational entropy certificates give rank greater than $29.866$ for the $27$-dimensional Cartan cubic and greater than $28.229$ for the $26$-dimensional traceless Albert trace cubic. The Cartan cubic has tight support and exact asymptotic subrank 27; a tight traceless Albert restriction has exact subrank 25. We compute the independent-leg infinitesimal stabilizer in every Kronecker power, exclude tightness and full-subrank tight degenerations of those powers, and bound coordinate deletion in the finite Pauli grading. The ambient traceless subrank remains unknown. We classify all stabilizer components and the expanded factor multiset for hybrid products of traceless Jordan cubics and mixed traces. At local dimension $729^k$ we construct $k+1$ tensors with full asymptotic subrank and rank strictly above it, with no same-format degeneration between distinct members even after common powers with any nonzero catalyst. These bounds imply asymptotic Waring-rank and SLOCC-irreversibility statements in the stated ranges. Exact ranks and unlisted small cases are not determined. No Lean formalization is claimed.
+\end{abstract}
+
+\section{Introduction and Historical Context}
+
+In their foundational 1934 paper, Jordan, von Neumann, and Wigner~\cite{JNW34} classified all finite-dimensional formally real (Euclidean) simple Jordan algebras as the algebraic framework for quantum mechanical observables under the symmetrized product $X \circ Y = \frac{1}{2}(XY + YX)$. Over $\C$, their complexifications fall into exactly five classes:
+\begin{enumerate}
+\item the spin factors $\mathcal{J}_{\mathrm{spin}}(q) = \C \oplus \C^q$ of dimension $q+1$ ($q \ge 2$);
+\item the complex Hermitian observable algebras $M_n(\C)^+ = \Herm_n(\C)\otimes_\R \C$ of dimension $n^2$ ($n \ge 2$);
+\item the real-symmetric observable algebras $\Sym_n(\C) = \Herm_n(\R)\otimes_\R \C$ of dimension $\binom{n+1}{2}$ ($n \ge 2$);
+\item the quaternionic Hermitian observable algebras $\Herm_n(\HH)_\C \cong \Alt_{2n}(\C)$ of dimension $n(2n-1)$ ($n \ge 2$);
+\item the unique $27$-dimensional exceptional Albert algebra $\mathfrak{h}_3(\OO)_\C$ of $3\times 3$ Hermitian octonionic matrices.
+\end{enumerate}
+Every simple Euclidean Jordan algebra $\mathcal{J}$ carries an associative trace form $\langle X, Y\rangle = \tr(X\circ Y)$, so its multiplication tensor $T_{\mathcal{J}}(X, Y, Z) = \tr((X\circ Y)\circ Z)$ is a \emph{totally symmetric} $3$-tensor $T_{\mathcal{J}} \in \Sym^3(\mathcal{J}^*)$ polarized from the cubic form $F_{\mathcal{J}}(X) = \tr(X^3)$. In quantum information theory, normalizing $T_{\mathcal{J}}$ in an orthonormal basis of $\mathcal{J}_\R$ yields a bosonic (totally symmetric) tripartite pure state $|\Psi_{\mathcal{J}}\rangle \in \Sym^3(\C^d)$; in particular, $|\Psi_{\Sym_n(\C)}\rangle$ is the bosonic symmetric-subspace valence-bond solid (VBS) state $(\Pi_{\Sym^2})^{\otimes 3}\langle n,n,n\rangle$, while the $E_6$-invariant Freudenthal determinant $\det_{\mathfrak{h}_3(\OO)_\C}$ defines the $27$-dimensional Cartan cubic state $|\Psi_{E_6}\rangle \in \Sym^3(\C^{27})$ famous in $E_6$ black-hole / three-qutrit entanglement geometry~\cite{DuffFerrara07,Borsten10}.
+
+Two long-standing open questions in quantum information theory and algebraic complexity converge on these totally symmetric tensors:
+\begin{itemize}
+\item \emph{Asymptotic rank of Dicke and Coppersmith--Winograd states.} Vrana and Christandl~\cite{VC15} determined the asymptotic SLOCC conversion rate from $\GHZ$ to $W$ and qubit Dicke states, and explicitly noted in Section~IV that ``it would be desirable to find the asymptotic rank of any Dicke state $D_{\lambda,k}$. Unfortunately, this appears to be difficult,'' citing Coppersmith and Winograd's conjecture~\cite{CW90} that $\omega(\GHZ_3, D_{(1,1,1)}) = 1$ (equivalently $\Rtilde_\C(D_{(1,1,1)}) = 3$). Because $|D_{(1,1,1)}\rangle$ is tight with $\Qtilde_\C(|D_{(1,1,1)}\rangle) = 3$, all flattening ranks and all Christandl--Vrana--Zuiddam (CVZ) quantum functionals~\cite{CVZ23} equal $3$, leaving even its asymptotic SLOCC irreversibility open prior to the Euclidean spectral framework of~\cite{OpenAI379} (where the balanced $q=2,\dots,7$ separation for $cw_q$ and $|D_{(1,1,1)}\rangle$ was already recorded by Tomar).
+\item \emph{Strassen's asymptotic rank conjecture for totally symmetric tensors and Jordan algebras.} Strassen's tight-tensor conjecture~\cite{Str94} predicted equality with local rank for tight tensors. We compare Jordan tensors with the extended flattening-rank equality for concise tensors, and do not assume these full Jordan tensors have tight scalar support. For totally symmetric tensors (bosonic tripartite states), the asymptotic Waring rank $\RS(F) = \lim_{N\to\infty} R_S(F^{\otimes N})^{1/N}$ satisfies $\RS(F) \ge \Rtilde_\C(T_F)$, so a strict rank separation also gives a strict asymptotic Waring-rank separation for the corresponding cubic.
+\end{itemize}
+
+We distinguish Tomar's previously recorded balanced small-Coppersmith--Winograd bounds (Remark 7.2) and the known Euclidean spectral construction from the Jordan restrictions and the new rational witnesses. We do not infer tightness of the full Jordan tensors.
+
+\section{Preliminaries: Asymptotic Spectrum, Tight Blocks, and Bosonic States}
+
+For a $3$-tensor $T \in V_1 \otimes V_2 \otimes V_3$ over $\C$, let $R(T)$ denote its tensor rank, $\underline{R}(T)$ its border rank, $\Rtilde_\C(T) = \lim_{N\to\infty} R(T^{\otimes N})^{1/N}$ its asymptotic rank, and $\Qtilde_\C(T) = \lim_{N\to\infty} Q(T^{\otimes N})^{1/N}$ its asymptotic subrank~\cite{Str88,CVZ23}. A \emph{spectral point} $\phi \in \Phi_{3,\C}$ is a map on $3$-tensors over $\C$ that is additive under direct sum, multiplicative under Kronecker product, monotone under restriction and degeneration ($S \trianglelefteq T \implies \phi(S)\le \phi(T)$), and normalized by $\phi(\langle r\rangle) = r$. By Strassen's duality theorem~\cite{Str88}, $\Qtilde_\C(T) = \min_{\phi\in\Phi_{3,\C}} \phi(T)$ and $\Rtilde_\C(T) = \max_{\phi\in\Phi_{3,\C}} \phi(T)$.
+
+\begin{theorem}[Balanced tripod spectral point~\cite{OpenAI379,Zhou26}]\label{thm:euc}
+A spectral point $\phi_0$ sends each of the three pair-label tensors of dimension $d$ to $d^{3/4}$. Hence $\phi_0(\langle a,b,c\rangle)=(abc)^{3/4}$ and $\omega(\C)\ge9/4$. For the alternating tensor $A_3$ the block proof below gives $\phi_0(A_3)\ge3\cdot2^{1/12}$.
+\end{theorem}
+\begin{lemma}[Tight block lift with controlled marginal fiber]\label{lem:tight}
+Let $T$ have blocks $B_u$ on a tight support $\Phi$, and let a rational distribution $P$ on $\Phi$ have marginals $P_r$. If $\prod_u\phi(B_u)^{P'(u)}\ge L$ for every joint distribution $P'$ with those marginals, then
+\begin{equation}\label{eq:tight-bound}
+\phi(T)\ge 2^{\min_r H(P_r)}L .
+\end{equation}
+In particular use $L=\prod_u\phi(B_u)^{P(u)}$ when the fiber is unique.
+\end{lemma}
+\begin{proof}
+At a common denominator multiple $N$, retain the three marginal word types of $T^{\otimes N}$. The scalar zero-one tensor recording their allowed word triples is tight: combine integer tight-support labels in a base large enough to preserve injectivity and sum. Uniform sampling of the joint type $P$ has uniform marginals on the full marginal type classes by coordinate permutations. The tight-support asymptotic subrank theorem~\cite{Str91,CVZ23} gives a monomial induced matching of asymptotic rate at least the minimum of those three type-class sizes on powers of this scalar tensor. Lifting its disjoint words to blocks gives a direct sum of the selected tensor blocks, each of value at least $L^N$ per factor, by the fiber hypothesis. Take roots and then $N\to\infty$. The needed limiting weights follow by continuity of the explicit bounds.
+\end{proof}
+For $A_3$, group the six signed terms by the position of symbol $0$. Each of the three $W$ blocks is an invertible $2$-by-$2$ pairing on the legs without $0$. The block frequencies are uniquely fixed by the three singleton marginal frequencies. Uniform weights give $2^{h(1/3)}2^{3/4}=3\cdot2^{1/12}$.
+
+We record the closed-form optimization of~\eqref{eq:tight-bound} for the symmetric $7$-block tight support $\Phi_7 = \{(0,0,0)\}\cup \mathrm{perms}(-1,0,1) \subset \{-1,0,1\}^3$.
+
+\begin{lemma}[Symmetric $7$-block tight bound]\label{lem:7block}
+Let $T$ be tightly supported on $\Phi_7$ with central block $B_0 = B_{0,0,0}$ and six off-diagonal blocks $B_{\pi(-1,0,1)}$ each satisfying $\phi(B_{\pi(-1,0,1)}) \ge \beta > 0$, while $\phi(B_0) \ge \alpha \ge 0$. Then for every $q \in [0, 1/3]$ (with $p_0 = 1-3q$),
+\begin{equation}\label{eq:7block-q}
+\phi(T) \ge \Psi_7(\alpha,\beta; q) := 2^{H(q,\, 1-2q,\, q)}\, \alpha^{1-3q}\, \beta^{3q}.
+\end{equation}
+In particular:
+\begin{enumerate}
+\item Setting $q = 1/3$ ($p_0 = 0$) yields the unconditional non-recursive bound $\phi(T) \ge 3\beta$.
+\item If $\alpha > \beta > 0$, the unique maximizer of~\eqref{eq:7block-q} on $[0,1/3]$ is $q^* = \bigl(2 + (\beta/\alpha)^{-3/2}\bigr)^{-1} \in (0, 1/3)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Assign probability $p_0 = 1-3q$ to $(0,0,0)$ and $q/2$ to each of the six permutations of $(-1,0,1)$. All three marginals equal $(q, 1-2q, q)$ on $\{-1,0,1\}$, and the total number of zero symbols fixes the central weight throughout the marginal fiber. Thus all blocks satisfy the same product lower bound, and Lemma~\ref{lem:tight} gives~\eqref{eq:7block-q}. At $q=1/3$, $H(1/3,1/3,1/3) = \log_2 3$ and $p_0=0$, giving $3\beta$. Differentiating $\ln \Psi_7(\alpha,\beta;q) = -2q\ln q - (1-2q)\ln(1-2q) + (1-3q)\ln\alpha + 3q\ln\beta$ with respect to $q$ gives $2\ln\frac{1-2q}{q} + 3\ln(\beta/\alpha) = 0$, i.e., $(1-2q)/q = (\beta/\alpha)^{-3/2}$, which solves to $q^* = (2 + (\beta/\alpha)^{-3/2})^{-1} < 1/3$ whenever $\alpha > \beta$.
+\end{proof}
+
+\section{Spin Factors, Small Coppersmith--Winograd States, and $|D_{(1,1,1)}\rangle$}
+
+Recall that the small Coppersmith--Winograd tensor of parameter $q\ge 1$ is
+\[
+cw_q = \sum_{i=1}^q \bigl(e_0\otimes e_i\otimes e_i + e_i\otimes e_0\otimes e_i + e_i\otimes e_i\otimes e_0\bigr) \in (\C^{q+1})^{\otimes 3},
+\]
+which has flattening rank $q+1$, border rank $\underline{R}(cw_q) = q+2$, and exact asymptotic subrank $\Qtilde_\C(cw_q) = 3(q/2)^{2/3}$~\cite{Str91,CVZ23}. Meanwhile, the spin factor Jordan algebra $\mathcal{J}_{\mathrm{spin}}(q) = \C e_0 \oplus \C^q$ of dimension $q+1$ has product $(a, u)\circ (b, v) = (ab + u\cdot v,\, av + bu)$ and trace $\tr(a, u) = 2a$.
+
+\begin{theorem}[Spin-factor degeneration and base cases]\label{thm:spin}
+Let $q \ge 1$ and let $\phi=\phi_0$ be the spectral point of Theorem~\ref{thm:euc}.
+\begin{enumerate}
+\item The structure tensor of $\mathcal{J}_{\mathrm{spin}}(q)$ in an orthonormal basis $\{e_0, e_1, \dots, e_q\}$ is $T_{\mathcal{J}_{\mathrm{spin}}(q)} = e_0^{\otimes 3} + cw_q$, and admits the explicit $1$-step degeneration $cw_q \trianglelefteq T_{\mathcal{J}_{\mathrm{spin}}(q)}$.
+\item Consequently, for every $q \ge 1$,
+\begin{equation}\label{eq:spin-lb}
+\Rtilde_\C\bigl(T_{\mathcal{J}_{\mathrm{spin}}(q)}\bigr) \ge \Rtilde_\C(cw_q) \ge \phi(cw_q) \ge \frac{3}{2^{2/3}}\, q^{3/4}.
+\end{equation}
+In particular, for every $q \in \{2, 3, 4, 5, 6, 7\}$,
+\[
+q + 1 < \frac{3}{2^{2/3}}\, q^{3/4} \le \Rtilde_\C(cw_q) \le \Rtilde_\C\bigl(T_{\mathcal{J}_{\mathrm{spin}}(q)}\bigr),
+\]
+refuting Strassen's asymptotic rank conjecture for both $cw_q$ and $T_{\mathcal{J}_{\mathrm{spin}}(q)}$ (Table~\ref{tab:spin}).
+\item For the $3$-qutrit Dicke/permanent state $|D_{(1,1,1)}\rangle = \frac{1}{\sqrt{6}}\sum_{\sigma\in S_3} |\sigma(0)\sigma(1)\sigma(2)\rangle$, we have $|D_{(1,1,1)}\rangle \cong_{\mathrm{SLOCC}} |cw_2\rangle \trianglelefteq T_{\Sym_2(\C)}$, hence
+\[
+3 = \Qtilde_\C(|D_{(1,1,1)}\rangle) < 3\cdot 2^{1/12} = 3.178389\ldots \le \Rtilde_\C(|D_{(1,1,1)}\rangle) < 4 = \underline{R}(|D_{(1,1,1)}\rangle).
+\]
+In particular (reproducing the balanced $q=2$ separation recorded by Tomar for $cw_2 \cong_{\mathrm{SLOCC}} D_{(1,1,1)}$), the round-trip asymptotic SLOCC loss satisfies:
+\[
+\omega(\GHZ_3, D_{(1,1,1)})\cdot \omega(D_{(1,1,1)}, \GHZ_3) = \log_3 \Rtilde_\C(|D_{(1,1,1)}\rangle) \ge 1 + \frac{1}{12\log_2 3} = 1.052577 > 1.
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For (1), $\tr((e_0\circ e_0)\circ e_0) = 2$, $\tr((e_0\circ e_i)\circ e_j) = 2\delta_{ij}$, and $\tr((e_i\circ e_j)\circ e_k) = 0$ for $i,j,k\ge 1$; rescaling by $1/2$ gives $T_{\mathcal{J}_{\mathrm{spin}}(q)} = e_0^{\otimes 3} + cw_q$. Applying the diagonal map $D_\varepsilon = \mathrm{diag}(\varepsilon, \varepsilon^{-1/2}, \dots, \varepsilon^{-1/2})$ on all three legs maps $e_0^{\otimes 3} + cw_q \mapsto \varepsilon^3 e_0^{\otimes 3} + cw_q \to cw_q$ as $\varepsilon \to 0$, proving $cw_q \trianglelefteq T_{\mathcal{J}_{\mathrm{spin}}(q)}$.
+
+For (2), partition $\{0, 1, \dots, q\} = \{0\} \sqcup \{1, \dots, q\}$. Then $cw_q$ has tight $W$-support $\{(0,1,1), (1,0,1), (1,1,0)\}$ with blocks $\langle 1,1,q\rangle$, $\langle 1,q,1\rangle$, and $\langle q,1,1\rangle$. Taking uniform weights $P = (1/3, 1/3, 1/3)$ in Lemma~\ref{lem:tight} gives $\phi(cw_q) \ge 2^{h(1/3)} q^{3/4} = 3\cdot 2^{-2/3} q^{3/4}$. Checking $q=2,\dots,7$ directly gives strict inequality above $q+1$ (Table~\ref{tab:spin}).
+
+For (3), the unitary change of basis $e_0 \mapsto e_0$, $e_1 \mapsto \frac{1}{\sqrt{2}}(u_1 + i u_2)$, $e_2 \mapsto \frac{1}{\sqrt{2}}(u_1 - i u_2)$ satisfies $e_1\otimes e_2 + e_2\otimes e_1 = u_1\otimes u_1 + u_2\otimes u_2$, sending $D_{(1,1,1)}$ identically onto $cw_2$. The strict upper bound $\Rtilde_\C(cw_2) \le (74 - 3\cdot 81^{1/3})^{1/3} < 4$ is due to Alman and Li~\cite{AL24}. Finally, since $\Qtilde_\C(|D_{(1,1,1)}\rangle) = 3$, we have $\omega(D_{(1,1,1)}, \GHZ_3) = 1$, while $\omega(\GHZ_3, D_{(1,1,1)}) = \log_3 \Rtilde_\C(|D_{(1,1,1)}\rangle) \ge \log_3(3\cdot 2^{1/12}) = 1 + (12\log_2 3)^{-1}$.
+\end{proof}
+
+\begin{table}[h]
+\centering
+\caption{Lower bounds from Theorem~\ref{thm:spin} for spin factors $\mathcal{J}_{\mathrm{spin}}(q)$ and $cw_q$ ($q=2,\dots,7$).}
+\label{tab:spin}
+\begin{tabular}{@{}cclccc@{}}
+\toprule
+$q$ & $\dim \mathcal{J}_{\mathrm{spin}}(q)$ & Low-rank Jordan isomorphism & $\Qtilde_\C(cw_q)$ & $\phi(cw_q) \ge 3\cdot 2^{-2/3} q^{3/4}$ & Margin over $q+1$ \\
+\midrule
+$2$ & $3$ & $\Sym_2(\C)$ (and $cw_2 \cong D_{(1,1,1)}$) & $3.000000$ & $3.178389$ & $+0.178389$ \\
+$3$ & $4$ & $M_2(\C)^+$ (qubit observables) & $3.931144$ & $4.307998$ & $+0.307998$ \\
+$4$ & $5$ & $\mathcal{J}_{\mathrm{spin}}(4)$ & $4.762203$ & $5.345392$ & $+0.345392$ \\
+$5$ & $6$ & $\Herm_2(\HH)_\C$ & $5.526030$ & $6.319200$ & $+0.319200$ \\
+$6$ & $7$ & $\mathcal{J}_{\mathrm{spin}}(6)$ & $6.240251$ & $7.245161$ & $+0.245161$ \\
+$7$ & $8$ & $\mathcal{J}_{\mathrm{spin}}(7)$ & $6.915737$ & $8.133138$ & $+0.133138$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The Three Infinite Classical Jordan Observable Families}
+
+We now determine the asymptotic rank exponents and prove Strassen refutations for $M_n(\C)^+$, $\Sym_n(\C)$, and $\Herm_n(\HH)_\C$.
+
+\subsection{Complex Hermitian Observable Algebras $M_n(\C)^+$ for All $n \ge 2$}
+
+\begin{theorem}[Rank separation and exact growth exponent for $M_n(\C)^+$]\label{thm:Mn}
+For the complex Hermitian observable Jordan algebra $M_n(\C)^+$ of dimension $n^2$:
+\begin{enumerate}
+\item For \emph{every} integer $n \ge 2$, $\Rtilde_\C(T_{M_n(\C)^+}) > n^2$. Specifically:
+\begin{itemize}
+\item $n=2$: $\Rtilde_\C(T_{M_2(\C)^+}) \ge 3\cdot 2^{-2/3}\cdot 3^{3/4} = 4.307998 > 4$;
+\item $n=3$: $\Rtilde_\C(T_{M_3(\C)^+}) \ge 9.437352 > 9$;
+\item $n=4$: $\Rtilde_\C(T_{M_4(\C)^+}) \ge 17.769946 > 16$;
+\item $n\ge 5$: with $a = \lfloor 2n/3 \rfloor$ and $b = n-a$, $\Rtilde_\C(T_{M_n(\C)^+}) \ge 3(a^2 b)^{3/4} > n^2$.
+\end{itemize}
+\item The asymptotic rank satisfies $\Theta(n^{\omega(\C)}) = \Rtilde_\C(T_{M_n(\C)^+})$, hence the exact asymptotic rank exponent is
+\[
+\lim_{n\to\infty} \log_n \Rtilde_\C\bigl(T_{M_n(\C)^+}\bigr) = \omega(\C) \ge \frac{9}{4}.
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For $n=2$, the Pauli basis $\{I_2, \sigma_x, \sigma_y, \sigma_z\}$ yields $M_2(\C)^+ \cong \mathcal{J}_{\mathrm{spin}}(3)$, so Theorem~\ref{thm:spin} gives $\phi(T_{M_2(\C)^+}) \ge L_M(2) := 3\cdot 2^{-2/3}\cdot 3^{3/4} = 4.307998 > 4$.
+
+For any $n \ge 3$ and any split $n = a + b$ ($a, b \ge 1$), write $\C^n = U\oplus V$ ($\dim U = a$, $\dim V = b$) and equip $M_n(\C)^+$ with the exact $3$-grading $M_n(\C)^+ = \mathcal{J}_{-1} \oplus \mathcal{J}_0 \oplus \mathcal{J}_1$, where
+\[
+\mathcal{J}_0 = \begin{pmatrix} M_a(\C) & 0 \\ 0 & M_b(\C) \end{pmatrix}, \quad
+\mathcal{J}_1 = \begin{pmatrix} 0 & M_{a\times b}(\C) \\ 0 & 0 \end{pmatrix}, \quad
+\mathcal{J}_{-1} = \begin{pmatrix} 0 & 0 \\ M_{b\times a}(\C) & 0 \end{pmatrix}.
+\]
+Because $\mathcal{J}_1^2 = \mathcal{J}_{-1}^2 = 0$, the trace trilinear form $T_{M_n(\C)^+}(X,Y,Z) = \frac{1}{2}\tr((XY+YX)Z)$ vanishes identically unless $\deg(X)+\deg(Y)+\deg(Z)=0$. Thus $T_{M_n(\C)^+}$ is tightly supported on $\Phi_7 = \{(0,0,0)\}\cup\mathrm{perms}(-1,0,1)$ with:
+\begin{itemize}
+\item central block $B_{0,0,0} = T_{M_a(\C)^+} \oplus T_{M_b(\C)^+}$, so $\phi(B_{0,0,0}) = \phi(T_{M_a(\C)^+}) + \phi(T_{M_b(\C)^+})$;
+\item off-diagonal block $B_{0,1,-1}(X_0, Y_1, Z_{-1}) = \frac{1}{2}\tr(A P R) + \frac{1}{2}\tr(B R P)$ for $X_0 = \mathrm{diag}(A, B)$, $Y_1 = P$, $Z_{-1} = R$. Restricting to $B=0$ inside this block alone yields $\frac{1}{2}\langle a,a,b\rangle \le B_{0,1,-1}$, hence $\phi(B_{0,1,-1}) \ge \phi(\langle a,a,b\rangle) = (a^2 b)^{3/4}$, and identically for all six permutations of $(-1,0,1)$.
+\end{itemize}
+Applying Lemma~\ref{lem:7block} recursively:
+\begin{itemize}
+\item For $n=3$ with $(a,b)=(2,1)$: $\alpha = L_M(2) + 1 = 5.307998\ldots$, $\beta = 4^{3/4} = 2\sqrt{2}$, giving $\Psi_7(\alpha,\beta; q^*) = 9.437352 > 9$.
+\item For $n=4$ with $(a,b)=(3,1)$: $\alpha = L_M(3) + 1 = 10.437352\ldots$, $\beta = 9^{3/4} = 3\sqrt{3}$, giving $\Psi_7(\alpha,\beta; q^*) = 17.769946 > 16$.
+\item For all $n \ge 5$, choose $a = \lfloor 2n/3 \rfloor$, $b = n-a$, and $q = 1/3$ in Lemma~\ref{lem:7block}: $\phi(T_{M_n(\C)^+}) \ge 3(a^2 b)^{3/4}$. Direct verification checks $5 \le n \le 11$; for $n \ge 12$, $a \ge \frac{2n-2}{3} \ge \frac{11}{18}n$ and $b \ge \frac{n}{3}$, so $3(a^2 b)^{3/4} \ge 3\bigl(\frac{121}{972}\bigr)^{3/4} n^{9/4} > 0.628\, n^{9/4} > n^2$ since $n^{1/4} \ge 12^{1/4} > 1.861 > 0.628^{-1}$.
+\end{itemize}
+For (2), the upper bound $T_{M_n(\C)^+} = \frac{1}{2}(\langle n,n,n\rangle + \langle n,n,n\rangle^{\mathrm{op}}) \le \langle n,n,n\rangle \oplus \langle n,n,n\rangle$ gives $\Rtilde_\C(T_{M_n(\C)^+}) \le 2 n^{\omega(\C)}$, while the full-exponent lower bound follows from the common argument below.
+\end{proof}
+
+\subsection{Real-Symmetric ($\Sym_n(\C)$) and Quaternionic ($\Herm_n(\HH)_\C$) Jordan Algebras}
+
+\begin{theorem}[Isotropic $3$-gradings and exact exponents for $\Sym_n(\C)$ and $\Herm_n(\HH)_\C$]\label{thm:SymH}
+Let $\omega(\C) \ge 9/4$ be the matrix multiplication exponent.
+\begin{enumerate}
+\item For the real-symmetric (bosonic VBS) Jordan algebra $\Sym_n(\C)$ of dimension $\binom{n+1}{2}$:
+\[
+\Rtilde_\C\bigl(T_{\Sym_n(\C)}\bigr) > \binom{n+1}{2} \qquad \text{for } n = 2 \text{ and every } n \ge 20,
+\]
+and $\lim_{n\to\infty}\log_n \Rtilde_\C(T_{\Sym_n(\C)}) = \omega(\C) \ge 9/4$.
+\item For the quaternionic Hermitian Jordan algebra $\Herm_n(\HH)_\C$ of dimension $n(2n-1)$:
+\[
+\Rtilde_\C\bigl(T_{\Herm_n(\HH)_\C}\bigr) > n(2n-1) \qquad \text{for } n = 2 \text{ and every } n \ge 6,
+\]
+and $\lim_{n\to\infty}\log_n \Rtilde_\C(T_{\Herm_n(\HH)_\C}) = \omega(\C) \ge 9/4$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+At $n=2$, $\Sym_2(\C)\cong \mathcal{J}_{\mathrm{spin}}(2)$ (basis $\{I_2, \sigma_x, \sigma_z\}$) and $\Herm_2(\HH)_\C \cong \mathcal{J}_{\mathrm{spin}}(5)$ (Table~\ref{tab:spin}), so Theorem~\ref{thm:spin} gives $3.178389 > 3$ and $6.319200 > 6$.
+
+For general $n = 2a + b$ ($a, b \ge 1$), equip $\C^n = U \oplus V \oplus W$ ($\dim U = \dim W = a$, $\dim V = b$) with the non-degenerate symmetric bilinear form $G = \begin{pmatrix} 0 & 0 & I_a \\ 0 & I_b & 0 \\ I_a & 0 & 0 \end{pmatrix}$. Over $\C$, $\Sym_n(\C)$ is isomorphic to the Jordan algebra of $G$-self-adjoint operators $\{X \in M_n(\C) : (GX)^T = GX\}$, which decomposes into the $\Z$-graded space $\mathcal{J}_{-2} \oplus \mathcal{J}_{-1} \oplus \mathcal{J}_0 \oplus \mathcal{J}_1 \oplus \mathcal{J}_2$. Setting $\mathcal{J}_{\pm 2} = 0$ restricts $T_{\Sym_n(\C)}$ to a tensor tightly supported on $\Phi_7$ with:
+\[
+\mathcal{J}_0 = \left\{\mathrm{diag}(A, S, A^T) : A\in M_a(\C),\, S\in\Sym_b(\C)\right\} \cong M_a(\C)^+ \oplus \Sym_b(\C),
+\]
+\[
+\mathcal{J}_1 = \left\{\begin{pmatrix} 0 & P & 0 \\ 0 & 0 & P^T \\ 0 & 0 & 0 \end{pmatrix} : P\in M_{a\times b}(\C)\right\}, \qquad
+\mathcal{J}_{-1} = \left\{\begin{pmatrix} 0 & 0 & 0 \\ R & 0 & 0 \\ 0 & R^T & 0 \end{pmatrix} : R\in M_{b\times a}(\C)\right\}.
+\]
+Direct matrix evaluation gives $B_{0,1,-1}(X_0, Y_1, Z_{-1}) = \tr(APR) + \tr(SRP)$, which restricts (setting $S=0$) to $\langle a, a, b\rangle$, so $\phi(B_{0,1,-1}) \ge (a^2 b)^{3/4}$. Applying Lemma~\ref{lem:7block} at $q=1/3$ yields $\phi(T_{\Sym_n(\C)}) \ge 3(a^2 b)^{3/4}$. Setting $a = \lfloor (n+1)/3 \rfloor$ and $b = n-2a$ gives $3(a^2 b)^{3/4} > \binom{n+1}{2}$ for all $n\ge20$ by the exact checks below.
+
+For $\Herm_n(\HH)_\C$, the complexification is the Jordan algebra of $2n\times 2n$ matrices self-adjoint with respect to the standard symplectic form $J_{2n}$. Choosing a $J_{2n}$-isotropic split $\C^{2n} = U \oplus V \oplus W$ with $\dim U = \dim W = 2a$ and $\dim V = 2b$ ($2a + b = n$) and setting $\mathcal{J}_{\pm 2} = 0$ yields an exact $\Phi_7$-tight restriction with $\mathcal{J}_0 \cong M_{2a}(\C)^+ \oplus \Herm_b(\HH)_\C$, $\mathcal{J}_{\pm 1} \cong M_{2a\times 2b}(\C)$, and off-diagonal block restricting to $\langle 2a, 2a, 2b\rangle$. Thus $\phi(T_{\Herm_n(\HH)_\C}) \ge 3(8 a^2 b)^{3/4}$. Choosing $a = \lfloor (n+1)/3 \rfloor$ and $b = n-2a$ gives $3(8a^2 b)^{3/4} > n(2n-1)$ for all $n\ge6$ by the exact checks below.
+
+Finally, both $\Sym_n(\C) \subset M_n(\C)^+$ and $\Herm_n(\HH)_\C \subset M_{2n}(\C)^+$ inherit the upper bound $O(n^{\omega(\C)})$, while the common argument gives the growth-exponent lower bounds.
+\end{proof}
+
+\subsection{Traceless tensors and the full growth exponent}
+Let $T^0$ denote restriction to the trace-zero subspace. In the off-diagonal block, take a free $(a-1)$-by-$(a-1)$ corner of $A$ and use its last diagonal entry to compensate the trace. Use only the first $a-1$ coordinates in $P,R$, so the compensating entry drops out. In the quaternionic case use a $(2a-1)$-by-$(2a-1)$ corner; the opposite adjoint block gives the same trace contribution. This yields the rectangular tensors $\langle a-1,a-1,b\rangle$ and $\langle 2a-1,2a-1,2b\rangle$, respectively, and all their leg permutations. Use $a=\lfloor(2n+1)/3\rfloor$, $b=n-a$ in the complex traceless case and $a=\lfloor(n+1)/3\rfloor$, $b=n-2a$ in the other two cases. Uniform off-diagonal weights and $\phi_0$ give $3m^{3/4}$, where $m$ is the product of the three rectangular dimensions. This exceeds the traceless local dimension for $n\ge10,32,14$ respectively. The strict inequalities are $81m^3>d^4$: the accompanying script checks up to 63, including the earlier full cases. For $n\ge64$ the compensated rectangular sizes are at least $(2(n-5)/3,2(n-5)/3,(n-5)/3)$ in the complex case, $(2(n-5)/3,2(n-5)/3,2(n-5)/3)$ in the quaternionic case, and $( (n-5)/3,(n-5)/3,(n-5)/3)$ in the real-symmetric case. Compare at 64 with the full upper dimensions $n^2,n(n+1)/2,2n^2$; each ratio of the resulting $(n-5)^{9/4}$ bound to its dimensional upper bound is increasing.
+
+To obtain $\omega(\C)$ rather than just $9/4$, use a spectral point $\phi_\ast$ maximizing $\langle2,2,2\rangle$. Its three pair-label exponents sum to $\omega(\C)$ by multiplicativity, and each pair-label value is a power of its dimension by integer monotonicity and multiplicativity. Permutation invariance is unnecessary: one rectangular dimension is $b$ (or $2b$) and the other two are equal. The position of that exceptional edge dimension is determined by the leg of grade zero. In the uniform off-diagonal marginals each such leg position has frequency $1/3$, and the central block has zero frequency throughout the fiber. Thus the geometric mean of the rectangular block values is at least $m^{\omega(\C)/3}$ on the full fiber. Lemma~\ref{lem:tight} gives $3m^{\omega(\C)/3}=\Omega(n^{\omega(\C)})$ for all full and traceless families. The existing matrix-product upper bound applies by restriction.
+
+
+\subsection{Trace compensation without losing a rectangular coordinate}
+\label{sec:trace-full}
+The compensator may be placed in the \emph{other} diagonal block as a scalar, rather than reserved inside \(A\). In the complex split \(n=a+b\), set \(B=-(\tr A/b) I_b\). On the \((0,1,-1)\) block the trace simplifies, up to the nonzero factor \(1/2\), to
+\[
+\tr\!\left[\left(A-\frac{\tr A}{b} I_a\right) P R\right].
+\]
+On the traceless summand of \(M_a\) the displayed linear map is the identity, and on the scalar line its multiplier is \(1-a/b\). If \(a\ne b\), this block therefore restricts to the \emph{full} \(\langle a,a,b\rangle\).
+
+For the orthogonal or symplectic isotropic split put \((u,v)=(a,b)\) or \((2a,2b)\), respectively, and let \(\epsilon=1\) or \(-1\). The form matrix is
+\[
+G=\begin{pmatrix}0&0&I_u\\0&J&0\\ \epsilon I_u&0&0\end{pmatrix},\qquad J^T=\epsilon J.
+\]
+Grade zero is \(\operatorname{diag}(A,B,A^T)\) with \(B\) self-adjoint for \(J\). The \(+1\) blocks of the operator are \(P,J^{-1}P^T\) with \(P\) of size \(u\times v\), and the \(-1\) blocks are \(R,R^T J\), respectively. Direct multiplication gives \(\tr(APR)+\tr(BRP)\) for the polarized cubic. Setting \(B=-(2\tr A/v)I_v\) makes the full operator traceless and replaces \(A\) by \(A-(2\tr A/v)I_u\). This is invertible exactly when \(v\ne2u\), equivalently \(b\ne 2a\), and then the rectangular product is \(u^2v\). This change is made separately in each block restriction used for the lower bound; it need not be a simultaneous change in all blocks.
+
+\subsection{The outer grades improve the traceless thresholds}
+For \(n=2a+b\) in the last two families, retain all five grades \(-2,-1,0,1,2\) and use the scalar compensator above in the blocks of types \(\mathrm{perm}(-1,0,1)\). The additional types \(\mathrm{perm}(-2,1,1)\) and \(\mathrm{perm}(2,-1,-1)\) contain bilinear product tensors on two copies of \(\C^u\) tensored with a rank \(v\) pairing. Indeed a grade \(-2\) matrix has only the bottom-left block \(C\), with \(C^T=\epsilon C\). Two grade \(+1\) blocks \(P,D\) give, after polarization, \(\tr(CP J^{-1}D^T)\): the term with \(P,D\) interchanged is equal by the two \(\epsilon\)-symmetries. Interchanging the two isotropic end spaces gives the other type. Thus these blocks are the symmetric-product tensor \(\mathcal B_u^+\) or exterior-product tensor \(\mathcal B_u^-\), tensored with the two-leg \(v\)-pairing in the corresponding positions.
+
+For \(u=r+s\), take \(r=\lfloor u/2\rfloor\), \(s=u-r\). The product tensor itself has four tight blocks with grade support \((0,0,0),(0,1,1),(1,0,1),(1,1,2)\); the middle two are the rectangular outer products with value \((rs)^{3/4}\). Assume \(r\ge1\) in the symmetric case or \(r\ge2\) in the exterior case. The same-side blocks have value at least \(l\), where \(l=r\) for the symmetric tensor or for exterior \(r\ge3\), and \(l=2^{3/4}\) for exterior \(r=2\). In fact the full scalar support of the symmetric/exterior product is tight: choose integer Sidon labels so that different unordered pairs, including allowed squares, have different sums. A uniform law on allowed ordered pairs has uniform input marginals and output entropy at least input entropy for the symmetric tensor (each output mass is at most \(2/r^2\), with the case \(r=1\) immediate) and for the exterior tensor with \(r\ge3\) (each output mass is \(1/\binom r2\)). For the exterior tensor on dimension 2 use its exact rank-two matrix pairing value. This proves the block values, including the larger same-side block by restriction. Assign weights \(1/8,3/8,3/8,1/8\) to the four blocks. Both input marginals are \((1/2,1/2)\) and the output marginal is \((1/8,3/4,1/8)\) of entropy \(h(1/4)+1/4>1\); the joint fiber is fixed by the extreme output grades. Hence
+\[
+\phi_0(\mathcal B_u^\epsilon)\ge 2l^{1/4}(rs)^{9/16}.
+\]
+For the exterior case \(u=2\) use \(\phi_0(\mathcal B_2^-)=2^{3/4}\) directly. All these lower bounds also hold after any permutation of the three legs, since the construction used only permutation-independent pair values and minimum marginal entropy.
+
+Let \(\beta_1=(u^2v)^{3/4}\) and let \(\beta_3\) be the above bound for \(\phi_0(\mathcal B_u^\epsilon)\) times \(v^{3/4}\). For a parameter \(q\), put total mass \(1-q\) on the first type and mass \(q\) on the two outer types, uniformly within each type and sign. In every leg the marginal is \(q/6,1/3,(1-q)/3,1/3,q/6\), in increasing grade order. Every nonzero triple contains at most two absolute grade-one entries. The marginal forces the expected count to be exactly two, so \emph{every} distribution in the marginal fiber uses only the first and outer types. The total absolute grade-two count fixes the outer frequency \(q\). Lemma~\ref{lem:tight}, with rational approximation if needed, yields after maximizing the one-variable entropy
+\begin{equation}\label{eq:jordan-five}
+\phi_0(T^0)\ge 3\max_{0\le q\le1} 2^{(h(q)+q)/3}\beta_1^{1-q}\beta_3^q
+=3(\beta_1^3+2\beta_3^3)^{1/3}.
+\end{equation}
+Here the optimizer is \(q=2\beta_3^3/(\beta_1^3+2\beta_3^3)\). In particular, no value estimate for the grade-zero cubic or for \(\mathrm{perm}(-2,0,2)\) is needed.
+
+\begin{theorem}[Sharper classical traceless ranges]\label{thm:traceless-new}
+Over \(\C\), the asymptotic rank exceeds the traceless local dimension for \(M_n^+\) at every \(n\ge3\), for \(\Sym_n\) at every \(n\ge12\), and for the quaternionic family at \(n=3\) and every \(n\ge5\). For example the last two lower bounds are \(>78.47\) at real-symmetric \(n=12\) (dimension \(77\)) and \(>45.98\) at quaternionic \(n=5\) (dimension \(44\)). These are the ranges certified by the five-grade construction, not failures in the untreated cases. The rank-four normal forms below extend the real-symmetric and quaternionic ranges to include \(n=4\) (Theorem~\ref{thm:jordan-four}).
+\end{theorem}
+\begin{proof}
+Use \(a=\lfloor 2n/3\rfloor\) in the complex case (replace it by \(3\) for \(n=4\)) and \(a=\lfloor(n+1)/3\rfloor\) in the other two cases; the compensation multipliers are nonzero in the stated ranges. The complex bound is \(3(a^2b)^{3/4}\) using the six grade-one blocks. The new checker verifies the strict inequalities against the precise traceless dimensions up to \(63\) by integer roots. For \(n\ge64\) the weaker compensated bounds already given above suffice. This proves the full stated ranges. In the symmetric and quaternionic ranges the same bounds also exceed the \emph{full} local dimensions (checked exactly through \(63\), with the existing weaker estimates beyond that), so these ranges extend to the full tensors by restriction.
+\end{proof}
+
+\subsection{The unused grade-two blocks and size eleven}
+The earlier slice omitted the blocks of type \(\mathrm{perm}(-2,0,2)\). We use them by computing an auxiliary asymptotic subrank.
+\begin{proposition}\label{prop:symmetric-mixed}
+Let \(U_a\) be the tensor of \((A,S,T)\mapsto\tr(AST)\) on \(M_a(\C)\times\Sym_a(\C)\times\Sym_a(\C)\). For every \(a\ge3\) it has asymptotic subrank \(a(a+1)/2\), already after restricting \(A\) to the off-diagonal matrices.
+\end{proposition}
+\begin{proof}
+After this restriction, the weight labels \(e_k-e_i,e_i+e_j,-e_j-e_k\) of \(A_{ki},S_{ij},T_{jk}\) add to zero and are distinct on each leg (labels for symmetric variables use unordered pairs). They can be encoded injectively by integers, so the support is tight. Each indicated triple with \(i\ne k\) has a nonzero coefficient. Choose the patterns \(i=j\ne k\) and \(i\ne j=k\) with probability \(2/(a+1)\) each, and the all-distinct pattern with probability \((a-3)/(a+1)\); within each pattern take the uniformly distributed ordered indices. Each symmetric leg is uniform on all \(a(a+1)/2\) variables: the total mass on its \(a\) diagonal entries is \(2/(a+1)\), and its other entries are equiprobable. The first leg is uniform on \(a(a-1)\ge a(a+1)/2\) entries. The tight-support theorem therefore achieves the smaller dimension, which is also a flattening upper bound on asymptotic subrank.
+\end{proof}
+
+For the orthogonal split \(n=2a+b\) above, the \((-2,0,2)\) block is \(U_a\) up to a nonzero scalar: cross multiply the two symmetric opposite-corner blocks, and use \(A,A^{\mathsf T}\) on the ends of the grade-zero matrix. The grade-zero trace compensation in the middle block does not affect this product. At \(a=4\) this gives a spectral value of at least \(10\). The \((0,0,0)\) block contains the direct sum of the traceless complex \(4\times4\) trace cubic and the traceless real-symmetric \(b\times b\) trace cubic, by requiring the two diagonal traces separately to vanish. The first has \(\phi_0>17\) from the Pfaffian estimate in Theorem~\ref{thm:jordan-four}. The second contributes at least \(5\) at \(b=3\) by Theorem~\ref{thm:jordan-stabilizers}, and \(>10\) at \(b=4\) by the determinant estimate in Theorem~\ref{thm:jordan-four}. Hence use lower bounds \(\alpha=22,27\) for the grade-zero block at \(b=3,4\).
+
+For a symmetric block distribution write \(w_1,w_2\) for the per-leg probability of each particular grade \(\pm1,\pm2\). The probability of grade zero is \(1-2w_1-2w_2\). Let \(d\) be the total mass on the types \(\mathrm{perm}(-2,1,1)\) and \(\mathrm{perm}(2,-1,-1)\). Counting absolute grades across the three legs forces the type masses in the entire marginal fiber to be
+\[
+ (p_0,p_1,p_2,p_3)
+ =\bigl(1-3w_1-3w_2+d/2,\ 3w_1-d,\ 3w_2-d/2,\ d\bigr).
+\]
+Here types \(0,1,2\) are the central, \(\mathrm{perm}(-1,0,1)\), and \(\mathrm{perm}(-2,0,2)\) blocks. The formula holds even for nonsymmetric joint laws with the given marginals. Since the logarithm of the product of the four block value lower bounds is affine in \(d\), it suffices to test the two ends of the interval defined by nonnegative masses. For \(a=4\) the block lower bounds are
+\[
+ (\alpha,\ (16b)^{3/4},\ 10,\ 2^{19/8}b^{3/4}).
+\]
+At \(n=11\) take \((w_1,w_2)=(1/4,1/12)\), with \(d\in[0,1/2]\). At \(n=12\) take \((w_1,w_2)=(41/150,2/25)\), with \(d\in[3/25,12/25]\). The endpoints are attained by distributing the indicated type masses symmetrically. Applying Lemma~\ref{lem:tight} gives the following strict refinements:
+\[
+ \phi_0(T_{\R,11}^{0})>67>66,\qquad
+ \phi_0(T_{\R,12}^{0})>80.89>78.
+\]
+Both bounds follow by integer-power comparison at the endpoints. The exact script is \texttt{verify\_middle\_grades.py}. In particular, the real-symmetric super-flattening statement now holds for \(n=4\) and every \(n\ge11\), for both full and traceless tensors. Size ten requires the further refinement below.
+
+\subsection{Mixed-block refinement and the real size-ten case}
+
+The trace constraint need not reduce the central block at $(a,b)=(4,2)$
+to two separately traceless factors. Write
+\[
+ A=X-\frac{s}{4}I_4,\qquad S=Y+sI_2,\qquad \tr X=\tr Y=0.
+\]
+These are independent coordinates on $2\tr A+\tr S=0$. Since
+$\tr Y^3=0$ for a traceless $2$-by-$2$ matrix, the grade-zero
+trace cubic is
+\[
+ 2\tr X^3+3s\tr Y^2-\frac32s\tr X^2+\frac{15}{8}s^3 .
+\]
+Scaling $X,s,Y$ by $t,t^3,1$ respectively and dividing by $t^3$
+gives a degeneration to the direct sum of $2\tr X^3$ and
+$3s\tr Y^2$. The latter has nondegenerate quadratic part on the
+two-dimensional space of traceless symmetric $Y$, and its
+polarization is $cw_2$ up to invertible scaling.
+
+For clarity, the Pfaffian estimate used in the other summand is
+a lower bound at the \emph{same} spectral point $\phi_0$. Split
+$\C^6$ into two $3$-dimensional spaces and grade each input of
+$\bigwedge^2\C^6$ by the number of indices in the first space. The
+$(1,1,1)$ block of the Pfaffian is $A_3\boxtimes A_3$, up to a
+nonzero scalar; each other block, a permutation of $(0,1,2)$,
+has two rank-three pair labels on different edges. With each
+marginal $(1/5,3/5,1/5)$ the $(1,1,1)$ frequency is $2/5$ on the
+whole fiber, and Lemma~\ref{lem:tight} gives
+$15\,3^{1/10}2^{1/15}$. Hence the grade-zero block for $b=2$ has
+value greater than $20.71$, by adding the $cw_2$ bound
+$3\,2^{1/12}$ from Theorem~\ref{thm:spin}. For $b=3,4$ the
+separate trace-zero restriction and the bounds already proved give
+respectively $\alpha>22.53,27.63$.
+
+Next we improve the two mixed block values at $a=4$.
+For $\mathcal B_3^+$ split the input as $1+2$, give the same-side
+blocks masses $2/125,34/125$, and split the rest equally between
+the two crossing blocks. Their values are bounded below by
+$1,2,2^{3/4},2^{3/4}$. The input marginals and the output marginal
+on the three unordered blocks determine their joint masses.
+Lemma~\ref{lem:tight} gives $\phi_0(\mathcal B_3^+)>169/50$.
+For $\mathcal B_4^+$ use the balanced $2+2$ split, with
+same-side masses $23/200$ each. The entropy of the output law
+$(23/200,77/100,23/200)$ is greater than $1$, the input entropy.
+Thus $\phi_0(\mathcal B_4^+)\ge 2^{477/200}$, again also for the
+relevant leg permutations.
+
+To sharpen the $(-2,0,2)$ block, split the four indices of $U_4$
+as $3+1$. Write $\epsilon_i\in\{0,1\}$ for the part label of an
+index. The grades for a monomial $A_{ki}S_{ij}T_{jk}$ are
+$(\epsilon_k-\epsilon_i,\epsilon_i+\epsilon_j,
+ -\epsilon_j-\epsilon_k)$, a tight support. In the order
+\[
+ (-1,1,0),\ (-1,2,-1),\ (0,0,0),\ (0,1,-1),\ (0,2,-2),\
+ (1,0,-1),\ (1,1,-2)
+\]
+valid block lower bounds are
+\[
+ (169/50,\,3^{3/4},\,6,\,9^{3/4},\,1,\,169/50,\,3^{3/4}).
+\]
+Indeed the pure same-side blocks are $U_3,U_1$; the middle one
+restricts to $\langle3,3,1\rangle$ by selecting the $3$-by-$3$
+part of $A$. Each of the other blocks is a symmetric-product
+tensor on its repeated part, tensored with a pairing along the
+opposite index. The $U_3$ subrank comes from
+Proposition~\ref{prop:symmetric-mixed}. For $U_4$ the first leg
+is unrestricted, as needed here: in the outer grade block an
+arbitrary $A$ is allowed and the trace compensator may be placed
+in $S$, which does not enter $\tr(AST)$ for that block.
+
+Use masses $(165,0,393,269,36,133,4)/1000$. The kernel of
+the marginal map on those seven coordinates is generated by
+$(-1,1,1,0,-1,-1,1)$, by direct row reduction. Its coefficient
+in any feasible change from our witness is nonnegative, since
+the second mass starts at zero. Along this direction the product
+of the displayed lower bounds is multiplied per unit by
+$6\,3^{3/2}/(169/50)^2>1$, so the witness is the worst point in
+its entire fiber. The entropy lift gives $\phi_0(U_4)>10.30$.
+
+Finally in the order of block types from the preceding
+subsection use $(\alpha,(16b)^{3/4},10.30,2^{477/200}b^{3/4})$
+and the rational $(w_1,w_2)$
+\[
+ (177/1000,133/1000),\quad (121/500,23/250),\quad
+ (269/1000,83/1000)
+\]
+for $b=2,3,4$, respectively. The full-fiber interval is still
+$[\max(0,6(w_1+w_2)-2),\min(3w_1,6w_2)]$. At both endpoints,
+strict rational power comparison gives
+\[
+ \phi_0(T_{\R,10}^0)>54.55>54,\qquad
+ \phi_0(T_{\R,11}^0)>67.88>66,\qquad
+ \phi_0(T_{\R,12}^0)>81.40>78 .
+\]
+The checker \texttt{verify\_size\_ten.py} keeps all powers exact.
+Size ten is a super-flattening result for the traceless tensor;
+its bound does not exceed the full local dimension $55$. The
+real-symmetric traceless range now includes $n=4$ and every
+$n\ge10$; the range for which rank is proved above the full local
+dimension remains $n=4$ and every $n\ge11$ (as well as the
+previous full result at $n=2$).
+
+\subsection{Uniform rank separation for the symmetric mixed trace tensor}
+\label{sec:mixed-uniform}
+
+The grade-two block itself exhibits asymptotic rank--subrank
+separation for every size $a\ge4$.
+
+\begin{proposition}\label{prop:mixed-uniform}
+For every $a\ge4$, $\phi_0(U_a)>a(a+1)/2=\widetilde Q_{\C}(U_a)$.
+In particular $\phi_0(U_5)>16.45$. For $a\ge78$ the balanced
+spectral value exceeds even the largest flattening dimension $a^2$
+(Proposition~\ref{prop:three-part-mixed}).
+Moreover $\widetilde R_{\C}(U_a)=\Theta(a^{\omega(\C)})$.
+\end{proposition}
+
+\begin{proof}
+Split the $a$ indices into parts of sizes $d$ and $e$, and let
+$B_j$ denote the lower bound for $\phi_0(\mathcal B_j^+)$
+from the symmetric product construction above. In the seven-block
+order used for $U_4$, the pure blocks have values bounded below by
+$\phi_0(U_d)$ and $\phi_0(U_e)$. The two blocks whose repeated
+index part has size $d$ have values at least $B_d e^{3/4}$,
+and the other two have values at least $B_e d^{3/4}$.
+This follows by separating the summation index in the other part:
+each block is the symmetric product on the repeated part tensored
+with an ordinary pair label.
+
+Use mass $1/3$ on blocks 1, 5 and 6, numbering from 1 in the
+displayed seven-block order, and zero elsewhere. The per-leg
+marginals are all uniform on three labels. Adding a multiple of
+$(-1,1,1,0,-1,-1,1)$ describes the whole fiber; the maximum
+permitted multiple is $1/3$, yielding uniform mass on blocks
+2, 3 and 7. No intermediate point gives a lower product than
+both endpoints. Thus
+\[
+ \phi_0(U_{d+e})\ \ge 3\min\!\left\{
+  \bigl(\phi_0(U_e) B_d^2 e^{3/2}\bigr)^{1/3},
+  \bigl(\phi_0(U_d) B_e^2 d^{3/2}\bigr)^{1/3}
+ \right\}.
+\]
+For $a=4$ use the preceding estimate. At $a=5$ use the $4+1$
+split with masses
+$(299,0,924,512,36,217,12)/2000$.
+The lower-bound block values in order are
+$(2^{477/200},4^{3/4},10.30,16^{3/4},1,2^{477/200},4^{3/4})$.
+The zero second coordinate forces the fiber parameter nonnegative,
+and the product increases along that direction because
+$10.30\,4^{3/2}>2^{477/100}$. Comparing at all three marginals
+gives the strict bound $16.45$.
+
+For $6\le a\le31$, use $d=\lfloor a/2\rfloor$, $e=a-d$,
+$\phi_0(U_j)\ge j(j+1)/2$, $B_3=169/50$, $B_4=2^{477/200}$,
+and for larger $j$ use
+$B_j=2r^{1/4}(r(j-r))^{9/16}$ with $r=\lfloor j/2\rfloor$.
+Both endpoints are strictly above $a(a+1)/2$ by integer-power
+comparison. For $a\ge32$ the elementary estimates
+$B_j\ge2^{-3/8}(j-1)^{11/8}$ and $d,e\ge(a-1)/2$ lower bound
+both endpoints including the factor 3 by
+\[
+ \frac{3}{2^{8/3}}(a-1)^{7/6}(a-3)^{11/12}.
+\]
+The ratio to $a(a+1)/2$ exceeds one at $32$ and increases:
+write it as a positive constant times
+$a^{1/12}(1-1/a)^{7/6}(1-3/a)^{11/12}/(1+1/a)$.
+
+Products of two symmetric matrices linearly span $M_a$: each
+matrix unit is a product of a diagonal unit and a symmetric matrix.
+The other flattenings are full by setting the opposite symmetric
+factor to the identity.
+Finally, restrict $A$ to a $d$-by-$d$ corner and both symmetric
+matrices to their off-diagonal $d$-by-$e$ blocks and transposes.
+The surviving contraction is precisely rectangular matrix
+multiplication $\langle d,d,e\rangle$. Setting $d=\lfloor 2a/3\rfloor$
+gives $(d^2e)^{3/4}>a^2$ for $308\le a<314$ by direct integer
+comparison. For $a\ge314$, use $d^2e\ge4(a-1)^2a/27$ and the
+increasing ratio $(a-1)^6/a^5$, which gives the same strict result
+at and above $314$. This restriction contains square multiplication
+of size $\min(d,e)=\Theta(a)$, while $U_a$ is a restriction of
+square multiplication of size $a$, proving the rank exponent.
+All finite comparisons can be replayed in
+\texttt{verify\_mixed\_family.py}.
+\end{proof}
+
+\subsection{Exterior mixed trace and quaternionic rank bounds}
+\label{sec:exterior-mixed}
+
+The symplectic counterpart of $U_a$ is $V_a(A,S,T)=\tr(AST)$
+on $M_a(\C)\times\bigwedge^2\C^a\times\bigwedge^2\C^a$, where
+the last two factors are represented by skew-symmetric matrices.
+
+\begin{proposition}\label{prop:exterior-mixed}
+For every $a\ge3$, $\widetilde Q_{\C}(V_a)=\binom a2$ and
+$\phi_0(V_a)>\binom a2$. More precisely,
+$\widetilde R_{\C}(V_3)=9$, $\phi_0(V_4)>8.12$, and
+$\phi_0(V_5)>13.94$. For $a\ge78$ the balanced value exceeds
+even the largest flattening rank $a^2$ (Proposition~\ref{prop:three-part-mixed}). Moreover
+$\widetilde R_{\C}(V_a)=\Theta(a^{\omega(\C)})$.
+\end{proposition}
+
+\begin{proof}
+Restrict $A$ to its off-diagonal part and use the distinct tight
+weights $e_k-e_i,e_i+e_j,-e_j-e_k$ as before, now with $i,j,k$
+all distinct. The law of a uniform ordered distinct triple has
+uniform marginals on the $a(a-1)$ first-leg and $\binom a2$
+other-leg labels. Strassen's tight-support theorem gives the
+upper-bound subrank $\binom a2$ already on this restriction.
+For $a=3$, writing $K(x)y=x\times y$ gives
+$K(S)K(T)=TS^{\mathsf T}-(S^{\mathsf T}T)I_3$. Thus the first
+leg changes by the invertible map $A\mapsto A-\tr(A)I_3$,
+and $V_3$ is $\langle3,3,1\rangle$ up to leg order. Its
+largest flattening and a matching explicit rank decomposition
+give exact asymptotic rank $9$, while $\phi_0=9^{3/4}$.
+
+For $a\ge4$, split into $d+e$ with $d,e\ge2$. The seven grades
+and their full marginal fiber are exactly those in
+\S\ref{sec:mixed-uniform}; the repeated-part product blocks
+now use $\mathcal B_j^-$, the exterior product on $j$ coordinates.
+For example each mixed-side skew factor contributes one
+unconstrained rectangular matrix and its signed transpose;
+the off-diagonal $A$ block then sees an exterior product
+tensored with the opposite-side index pairing. The pure
+blocks are $V_d,V_e$, and the middle block contains
+$\langle d,d,e\rangle$ by setting the other corner of $A$ to zero.
+Let $B_j^-$ denote a lower bound for the exterior product.
+We use $B_2^-=2^{3/4}$, $B_3^-=3\,2^{1/12}$ from the
+alternating volume tensor, and $B_4^-\ge2^{931/400}$.
+For the last value, the $2+2$ input decomposition has
+same-side block values $2^{3/4}$, crossing values $2^{3/2}$,
+and masses $23/200,77/200,77/200,23/200$; the two input entropies
+are $1$ bit and the output entropy exceeds $1$ bit. The
+product and entropy factor give the stated exponent.
+For $j\ge5$ use the exterior-product lower bound from the
+five-grade argument.
+
+At $a=4$ use the $2+2$ split with masses
+$(207,207,0,172,0,207,207)/1000$ in the seven-block order.
+The two opposite zero coordinates force the fiber to be a point.
+The four crossing values are $2^{3/2}$ and the middle value is
+$8^{3/4}$, giving $\phi_0(V_4)>8.12$.
+For $a=5$, the $3+2$ split and
+$(109,0,181,473,43,176,18)/1000$ give $\phi_0(V_5)>13.94$:
+the fiber parameter is nonnegative and the product of the chosen
+block bounds increases along it, since
+$(2^{3/4}3^{3/4})^2 9^{3/4}>(3\,2^{1/12}2^{3/4})^2$.
+
+For $a\ge6$ the uniform three-label marginals again give the
+two-endpoint minimum of \S\ref{sec:mixed-uniform}, with $V$
+and $B^-$ replacing $U$ and $B$. The rational-power comparison
+is strict for $6\le a\le31$ at the balanced split.
+For $a\ge32$, use $\phi_0(V_j)\ge j(j-1)/2$ and
+$B_j^-\ge2^{-3/8}(j-1)^{11/8}$ for the parts of that split.
+The resulting bound is
+\[
+ \frac{3}{2^{8/3}}(a-1)^{1/2}(a-3)^{19/12}.
+\]
+Its ratio to $\binom a2$ is greater than one at $32$ and
+increases, as seen by factoring it into a constant times
+$a^{1/12}(1-3/a)^{13/12}\sqrt{(a-3)/(a-1)}$.
+
+Products of two skew-symmetric matrices linearly span $M_a$
+for $a\ge3$: products with a third index give off-diagonal
+units, and squares give all pair sums of diagonal units.
+The rectangular restriction used for $U_a$ also works for
+$V_a$, with one harmless sign from transposition. It proves
+the same preliminary largest-flattening threshold $308$ and exact rank
+growth exponent; Proposition~\ref{prop:three-part-mixed} improves the threshold.
+\end{proof}
+
+\subsection{A three-part lift above the largest mixed-trace flattening}
+\label{sec:three-part-mixed}
+
+\begin{proposition}\label{prop:three-part-mixed}
+For $a\ge78$, both mixed-trace tensors satisfy
+$\phi_0(U_a),\phi_0(V_a)>a^2$, above all three flattening ranks.
+At $a=78$ both lower bounds are greater than $6098$, against
+largest flattening rank $6084$. This does not determine their ranks.
+\end{proposition}
+
+\begin{proof}
+Use three index parts of sizes $d_1,d_2,d_3$ differing by at most one.
+For each part $i$, split it again into three balanced parts of
+sizes $e_{i1},e_{i2},e_{i3}$ and put
+$b_i=3(e_{i1}e_{i2}e_{i3})^{1/2}$. Both the symmetric and exterior
+product on part $i$ have balanced spectral value at least $b_i$.
+Indeed use the six ordered pairs of different subparts with uniform
+mass and independent tight labels: the inputs are labeled by the
+subparts and the output by their unordered pairs. A crossing block
+of sizes $e_{iu},e_{iv}$ is the tensor of two independent pair
+labels, with value $(e_{iu}e_{iv})^{3/4}$. All three marginals
+are uniform on three labels. The weighted product is fixed on
+the whole fiber because it depends only on the two input marginals.
+
+For the mixed-trace tensor, label a contraction
+$A_{ki}S_{ij}T_{jk}$ by the three part labels of its indices.
+Consequently the grades are $(w_k-w_i,w_i+w_j,-w_j-w_k)$
+for generic integer part weights $w$. The nonzero ordered
+differences and the unordered sums (including doubles) are
+injective, so this is a tight block decomposition. Remove
+the zero grade of the first leg, imposing $i\ne k$ at the part
+level. For three distinct parts the corresponding block is
+$\langle d_i,d_j,d_k\rangle$. When $i=j$ or $j=k$ it is a
+symmetric or exterior product on the repeated part, tensored
+with the independent pair label on the third part. These
+identifications follow by writing independent rectangular
+coordinates on the two opposite cross blocks of a symmetric
+or skew-symmetric matrix. The possible signed transpose does
+not change the block values, and there is no sum of competing
+orientations: the first-leg difference determines the ordered
+ends and either other grade then determines the middle part.
+
+Give total mass $1-2q$ uniformly to ordered triples of
+distinct parts, and total mass $q$ uniformly to each of $i=j$
+and $j=k$, where $0\le q\le1/2$. The first marginal is
+uniform on six labels. Each other marginal assigns
+$(1-q)/3$ to each cross label and $q/3$ to each repeated label.
+Thus the minimum marginal entropy is $\log_2 3+h(q)$.
+In any joint law in the same fiber the total occurrence
+count of each part is fixed, since each index contributes its
+part to two of the three grades' pairs. The frequencies of
+the two repetition types separately for each part are also
+fixed by the diagonal-sum grades. These observations fix the
+weighted product of the block lower bounds throughout the
+fiber. Writing $D=\prod_i d_i$ and
+$g=(\prod_i b_i/d_i^{3/2})^{1/3}$, the lower bound is
+$3D^{3/4}2^{h(q)}g^{2q}$. Optimize at
+$q=g^2/(1+g^2)$ to give
+\[
+  \min\{\phi_0(U_a),\phi_0(V_a)\}
+  \ \ge\ 3(1+g^2)D^{3/4}.
+\]
+The chosen $b_i$ satisfies $b_i/d_i^{3/2}\le1/\sqrt3$ by
+arithmetic--geometric mean, so the maximizing $q$ is admissible.
+
+For a balanced split of $x$, the product of the three sizes is at
+least $(x/3)^3 u(x)$, where $u(x)=1-3/x^2-2/x^3$; the three
+products, after multiplication by $27$, are $x^3$ and
+$x^3-3x\pm2$. Hence for $a\ge78$ we have
+$D\ge(a/3)^3u(a)$ and $g^2\ge u(26)/3$.
+The lower bound divided by $a^2$ is thus at least
+$(3+u(26))u(a)^{3/4}a^{1/4}/3^{9/4}$.
+It increases in $a$ and is greater than one at $78$ by the
+exact inequality $(3+u(26))^4u(78)^3\cdot78>3^9$.
+At $a=78$ the balanced factors are $26$ and $(9,9,8)$;
+inserting them directly gives the stated value greater than
+$6098$. The standard-library script
+\texttt{verify\_three\_parts.py} replays the finite identities
+and strict comparisons.
+\end{proof}
+
+\begin{corollary}\label{cor:quaternionic-five-six}
+For the traceless quaternionic Jordan cubics,
+$\phi_0(T^0_{\HH,5})>49.76$ and $\phi_0(T^0_{\HH,6})>78.21$.
+These bounds apply also to the full cubics, whose local
+dimensions are $45$ and $66$ respectively.
+\end{corollary}
+
+\begin{proof}
+Use the five-grade decomposition of the symplectic model from
+the trace-compensated calculation, with $u=4$ and $v=2,4$
+respectively. In the $(0,-2,2)$ block the two skew corner
+factors pair with $A,A^{\mathsf T}$ on opposite ends. As
+$\tr(A^{\mathsf T} S T)=\tr(A T S)$ for skew $S,T$,
+the polarization is precisely $V_4$ up to a nonzero scalar
+and leg order. The middle scalar trace compensator does
+not enter this block. The four five-grade block lower values
+are consequently
+\[
+ \bigl(\alpha,(16v)^{3/4},8.12,2^{931/400}v^{3/4}\bigr).
+\]
+At $v=2$, drop the middle grade-zero block entirely and use the
+traceless size-four $M_4^+$ Pfaffian bound to get $\alpha>17.53$.
+At $v=4$, write the first and middle grade-zero corners as
+$A=X-sI_4/2$, $B=Y+sI_4$ with $\tr X=\tr Y=0$.
+The traceless symplectic self-adjoint $Y$ is the five-dimensional
+spin component, so $\tr Y^3=0$ and $\tr Y^2$ is nondegenerate.
+Scaling $X$ by $z$, $s$ by $z^3$ and dividing the trace cubic
+by $z^3$ degenerates it to the direct sum
+$2\tr X^3+3s\tr Y^2$. The two summands give strictly
+more than $17.533+6.317=23.85$ at the same balanced point.
+At the ordered grade marginals use $(w_1,w_2)=(237,87)/1000$
+and $(303,65)/1000$ respectively. The four rational-power
+comparisons at both endpoints of the full fibers yield the
+claimed strict results. The exact verifier is
+\texttt{verify\_exterior\_mixed.py}.
+\end{proof}
+
+\subsection{Lower bounds in smaller classical sizes}
+\label{sec:small-classical}
+
+In the complex trace-zero size-three case, use the $(2,1)$
+diagonal split in the seven-block construction. Write the first
+diagonal block as $A=X+s I_2$ with $\tr X=0$, and the other as
+$-2s$. The grade-zero cubic is $3s\tr X^2-6s^3$: its
+degeneration obtained by replacing $s$ by $t s$ and removing
+the factor $t$ is $cw_3$ after a change of basis. The off-diagonal
+block keeps the full rectangular tensor since the trace
+compensator on the one-dimensional block gives the invertible
+map $A\mapsto A-(\tr A)I_2$. Therefore
+\begin{equation}\label{eq:small-M3}
+ \phi_0(T_{\C,3}^0)\ge
+ \Psi_7(3\,2^{-2/3}3^{3/4},4^{3/4};129/500)>8.89.
+\end{equation}
+This improves the earlier rectangular-only bound $3\cdot4^{3/4}$
+for this traceless tensor; it does not change the previously
+stated lower bound for the full size-three complex tensor.
+
+The small symmetric mixed trace tensor $U_2$ has exact asymptotic
+subrank $3$. Restrict its first leg to $E_{12},I_2,E_{21}$ and
+use the grade labels $i-1$ for index $i\in\{1,2\}$ in the
+three weight formulas of Proposition~\ref{prop:symmetric-mixed}.
+Each retained weight is a line. In the seven-block order used
+above, take uniform mass on blocks 1, 5 and 6. These nonzero
+scalar blocks have uniform three-line marginals in all modes.
+The tight-support result gives the claimed lower bound, and
+the two symmetric legs have dimension $3$.
+
+For the real-symmetric trace-zero tensor with outer dimensions
+$(a,b,a)=(2,2,2)$ or $(2,3,2)$, refine the block of type
+$\mathrm{perm}(-1,0,1)$ by decomposing the middle $b$-space in a
+hyperbolic basis: the weights are $-1,1$ for $b=2$, and
+$-1,0,1$ for $b=3$. The middle-space weights on the two
+rectangular factors have opposite sign conventions. Thus a pair
+of middle indices $i,j$ forces grade $j-i$ (using the middle
+weights as indices) in the diagonal factor, giving a tight
+block support. Equal middle indices give a block of spectral
+value at least $4^{3/4}$, since the diagonal factor can realize
+an arbitrary operator on the first two-dimensional index. For
+$b=2$ the trace compensator in the middle factor is scalar
+$-(\tr A)I_2$, and the resulting map
+$A\mapsto A-(\tr A)I_2$ is invertible. For $b=3$ compensate the
+trace on the unused self-adjoint middle block (the zero-weight
+line or the hyperbolic pair). Unequal indices instead give value
+at least $2^{3/4}$: the middle entry is a scalar and the remaining
+index is an ordinary rank-two pairing. Symmetry of the middle
+operator relates reflected entries of the \emph{same} grade; it
+does not impose independent variables for entries of opposite
+grade. The diagonal frequency is fixed by the grade-zero
+marginal, so these lower bounds hold throughout each full fiber.
+For $b=2$ take diagonal masses $7729/20000$ each and off-diagonal
+masses $2271/20000$ each. For $b=3$ in the order $-1,0,1$ take
+\[
+  P=\frac{1}{24}\begin{pmatrix}5&1&2\\1&6&1\\2&1&5\end{pmatrix}.
+\]
+The lifted values are respectively $>5.026$ and $>7.134$.
+
+In the outer grade-zero block for $a=2$, write
+$A=X+sI_2$ and $S=Y-(4s/b)I_b$, with both $X,Y$ traceless.
+For $b=2$ their trace cubes vanish and suppressing $s^3$
+leaves $s$ times a nondegenerate quadratic form on $3+2$
+variables, giving $cw_5$ and a value $>6.31$. For $b=3$
+scale $Y,s$ by $t,t^3$ respectively, leaving $X$ fixed.
+After removing $t^3$ the limit is the direct sum of
+$\tr Y^3$ and $6s\tr X^2$. Hence the value is above $5+4.30$
+using the real-symmetric size-three subrank and $cw_3$.
+For $(a,b)=(3,2)$ the same trace-compensated decomposition
+and scaling, now replacing $X,s$ by $tX,t^3s$ with $Y$
+fixed, split off $cw_2$ from the complex traceless size-three
+tensor. This gives the grade-zero bound $>12.06$.
+For $(a,b)=(3,3)$ take the two separately traceless factors,
+giving a grade-zero bound $>13.89$.
+
+Insert these numbers in the full-fiber five-grade formula,
+with the new $(-2,0,2)$ subrank for $a=2$ and the earlier
+outer symmetric-product bounds. Rational endpoint certificates
+give $\phi_0(T^0_{\R,n})>19.06,25.24,33.70,43.41$
+at $n=6,7,8,9$, respectively. These sharpen finite-size lower
+bounds without crossing the corresponding local dimensions
+$20,27,35,44$. The script \texttt{verify\_small\_classical.py}
+replays the rational comparisons and hyperbolic-block
+contractions. No exact upper bounds are asserted.
+
+\subsection{Exact subrank of large torus restrictions}
+Let \(d_0\) be the traceless local dimension. The following bounds use ordinary torus weights and tight support, independently of the Euclidean lower bound on rank:
+\begin{equation}\label{eq:jordan-subrank}
+\begin{array}{c|c|c}
+\text{class}&\text{range}&\text{lower bound on }\widetilde Q(T^0)\\ \hline
+M_n^+ & n\ge3 & n(n-1)+1\\
+\Sym_n & n=2m,\ m\ge3;\quad n=2m+1,\ m\ge2 &
+n(n+1)/2-\lceil n/2\rceil+1\\
+\Herm_n(\HH)_\C & n\ge3 & 2n(n-1)+1 .
+\end{array}
+\end{equation}
+For each lower bound the restriction described below has exact asymptotic subrank equal to that number; no exact claim is made for the ambient tensor.
+
+The nonzero weight spaces in these three cases are lines. Keep them all, and keep a single generic traceless zero-weight diagonal line \(H\). Trace invariance forces the sum of three weights on any supported triple to be zero, so a generic integer linear functional on the weight lattice gives injective tight labels. The triples \((H,w,-w)\) are all supported. For matrix units \(E_{ij},E_{ji}\) the coefficient is proportional to \(h_i+h_j\). For orthogonal symmetric products in a hyperbolic basis, the same coefficient is the sum of the diagonal eigenvalues on the two labels (with repetitions allowed); for symplectic exterior products of two distinct nonpaired labels it is likewise a nonzero multiple of that sum. These assertions follow by composing the rank-one operators defined by the given orthogonal or symplectic form; explicitly the two opposite root operators pair the two basis labels with their duals, with the same eigenvalue on each hyperbolic pair. Each indicated linear form is nonzero on the trace-zero diagonal hyperplane in the stated ranges, so choose \(H\) off those finitely many hyperplanes.
+
+For \(M_n^+\), all nonzero weights \(e_i-e_j\) are one permutation orbit; \(E_{ij},E_{jk},E_{ki}\) for distinct indices give a supported triple wholly in this orbit. For the symplectic case the nonzero weights are \(\pm e_i\pm e_j\) for \(i<j\), a single signed-permutation orbit. The same cycle occurs in the \(M_n^+\) block \(\operatorname{diag}(A,A^T)\) of the \(2n\)-dimensional symplectic self-adjoint model. Average within the indicated orbit and over permutations of the three legs to obtain uniform nonzero marginals.
+
+For the orthogonal case use an isotropic basis \(u_i,u_{-i}\) and, in odd dimension only, a unit vector \(u_0\) paired with itself. The symmetrized rank-one operator \(x\odot y\) acts by \(z\mapsto x B(y,z)+y B(x,z)\) for the ambient form \(B\). Nonzero weights are the long weights \(\pm2e_i\), the cross weights \(\pm e_i\pm e_j\) for distinct indices, and in odd dimension the single weights \(\pm e_i\). Each type is one signed-permutation orbit. Three supported shapes are
+\[
+(2e_i,-e_i+e_j,-e_i-e_j),\quad
+(e_i-e_j,e_j-e_k,e_k-e_i),\quad
+(-2e_i,e_i,e_i)
+\]
+(the last only in odd dimension), with distinct indices where displayed. For each triple, cyclically pair the three required adjacent labels using \(B(u_i,u_{-i})=1\) and \(B(u_0,u_0)=1\); this supplies a nonzero term in the trace, and all contributions of these chosen basis products have the same nonnegative sign. In even dimension the long fraction of nonzero weights is \(1/m\). Mix the signed-permutation orbit of the first triple with probability \(3/m\) and the second with the remainder (when its coefficient is zero it is not needed). In odd dimension the long and single fractions are each \(1/(m+1)\); give the first and third triples \(3/[2(m+1)]\) each, and the second the remainder, which is zero when \(m=2\). This makes all nonzero weights equiprobable in each leg.
+
+Finally if \(D\) is the number of retained weights including the one zero line, mix the resulting distribution with mass \(3/D\) on the uniformly distributed triples \((H,w,-w)\), also averaging leg positions. Every leg is then uniform on \(D\) lines. The tight-support theorem gives \(\widetilde Q\ge D\), and local dimensions of the restriction give equality. Counting the retained weights proves~\eqref{eq:jordan-subrank}. In particular, in all three classical families, for both full and traceless tensors, \(\widetilde Q/d=1-O(1/n)\) for their respective local dimension \(d\). Together with the rank growth this proves that their asymptotic SLOCC irreversibility, expressed as \(\log \widetilde R/\log \widetilde Q\), tends to \(\omega(\C)/2\) as \(n\) grows.
+
+
+\section{The Exceptional $27$-Dimensional Albert Algebra and $E_6$ Cartan Cubic}
+
+The unique exceptional simple Euclidean Jordan algebra is the $27$-dimensional Albert algebra $\mathfrak{h}_3(\OO)_\C$, whose elements are $3\times 3$ Hermitian octonionic matrices
+\[
+X = \begin{pmatrix} \xi_1 & x_3 & \bar{x}_2 \\ \bar{x}_3 & \xi_2 & x_1 \\ x_2 & \bar{x}_1 & \xi_3 \end{pmatrix}, \qquad \xi_1, \xi_2, \xi_3 \in \C, \quad x_1, x_2, x_3 \in \OO_\C.
+\]
+It carries two canonical totally symmetric cubic forms: the $F_4$-invariant Jordan trace cube $\tr(X^3)$ (polarizing to the multiplication tensor $T_{\mathfrak{h}_3(\OO)_\C}$) and the $E_6$-invariant Freudenthal determinant (Cartan cubic)
+\begin{equation}\label{eq:freudenthal}
+\det(X) = \xi_1 \xi_2 \xi_3 + 2\,\mathrm{Re}(x_1(x_2 x_3)) - \xi_1 |x_1|^2 - \xi_2 |x_2|^2 - \xi_3 |x_3|^2,
+\end{equation}
+which are linked by the cubic Cayley--Hamilton identity
+\begin{equation}\label{eq:ch}
+\det(X) = \frac{1}{3}\tr(X^3) - \frac{1}{2}\tr(X^2)\tr(X) + \frac{1}{6}(\tr X)^3.
+\end{equation}
+In particular, on the $26$-dimensional traceless subspace $\mathfrak{h}_3(\OO)_\C^0 = \{X : \xi_1+\xi_2+\xi_3=0\}$, we have $\frac{1}{3}\tr(X^3) = \det(X)$ identically.
+
+\subsection{Three-Level Tight-Block Bound on the $\Spin(10)$ Chiral Spinor Tensor $\Gamma_{16,16,10}$}
+
+Under the subgroup $\Spin(10)\times \C^* \subset E_6$, the $27$-dimensional representation decomposes into weight spaces
+\begin{equation}\label{eq:e6-decomp}
+\mathfrak{h}_3(\OO)_\C = \mathbf{1}_4 \oplus \mathbf{16}_1 \oplus \mathbf{10}_{-2},
+\end{equation}
+where $\mathbf{1}_4 = \C\xi_1$, $\mathbf{16}_1 = \OO_{12}\oplus \OO_{13} = \{(x_2, x_3)\}$, and $\mathbf{10}_{-2} = \C\xi_2 \oplus \C\xi_3 \oplus \OO_{23} = \{(\xi_2, \xi_3, x_1)\}$. Rewriting~\eqref{eq:freudenthal} in these weights gives
+\begin{equation}\label{eq:det-graded}
+\det(X) = \underbrace{\xi_1(\xi_2\xi_3 - |x_1|^2)}_{(4,-2,-2)} + \underbrace{\bigl(2\,\mathrm{Re}(x_1(x_2 x_3)) - \xi_2 |x_2|^2 - \xi_3 |x_3|^2\bigr)}_{(1,1,-2)}.
+\end{equation}
+Every term in~\eqref{eq:det-graded} has weight sum $0$, so the polarized tensor of $\det(X)$ is tightly supported on the $6$-block support $\{(4,-2,-2), (-2,4,-2), (-2,-2,4), (1,1,-2), (1,-2,1), (-2,1,1)\}$:
+\begin{itemize}
+\item Each $(4,-2,-2)$ block is the non-degenerate quadratic form $q_{10}(w) = \xi_2\xi_3 - |x_1|^2$ on $\mathbf{10}_{-2}$, isomorphic to $\langle 1,1,10\rangle$ (with $\phi(\langle 1,1,10\rangle) \ge 10^{3/4}$).
+\item Each $(1,1,-2)$ block is the $\Spin(10)$-equivariant symmetric trilinear pairing $\Gamma_{16,16,10} : S_+ \otimes S_+ \otimes \C^{10} \to \C$. Indeed, writing the symmetric $16\times 16$ matrix of $Q_w(x_2, x_3) = 2\mathrm{Re}(x_1(x_2 x_3)) - \xi_2|x_2|^2 - \xi_3|x_3|^2$ as $M(w) = \begin{pmatrix} -\xi_2 I_8 & A(x_1) \\ A(x_1)^T & -\xi_3 I_8 \end{pmatrix}$ and setting $\widetilde{M}(w) = \begin{pmatrix} -\xi_3 I_8 & -A(x_1) \\ -A(x_1)^T & -\xi_2 I_8 \end{pmatrix}$, octonion norm multiplicativity $|x_1 x_2|^2 = |x_1|^2|x_2|^2$ implies $A(x_1)A(x_1)^T = |x_1|^2 I_8$, hence $M(w)\widetilde{M}(w) = q_{10}(w) I_{16}$, realizing the unique irreducible representation of $\mathrm{Cl}_{10}(\C) \cong M_{32}(\C)$.
+\end{itemize}
+
+\begin{proposition}[Tight-block lower bound on $\Gamma_{16,16,10}$]\label{prop:gamma}
+Let $\phi=\phi_0$ be the spectral point of Theorem~\ref{thm:euc}. Then
+\[
+\phi(\Gamma_{16,16,10}) \ge 14.93736
+\]
+\end{proposition}
+\begin{proof}
+By uniqueness of the irreducible $\mathrm{Cl}_{10}(\C)$-module, we realize $\Gamma_{16,16,10}$ in the fermionic Fock space $\bigwedge^*(\C^5)$ under $\GL_5(\C) \subset \Spin(10)$:
+\[
+S_+ = \bigwedge^0 \C^5 \oplus \bigwedge^2 \C^5 \oplus \bigwedge^4 \C^5 \quad (\dim 1 + 10 + 5 = 16), \qquad \C^{10} = \C^5_{+1} \oplus (\C^5)^*_{-1}.
+\]
+With creation operators $c_i^+ = e_i \wedge \cdot$ (degree $+1$), annihilation operators $c_i^- = \iota_{e_i^*}$ (degree $-1$), and the Mukai--Chevalley charge-conjugation pairing $\langle \alpha, \beta\rangle = [\tau(\alpha)\wedge \beta]_{\mathrm{top}}$ where $\tau|_{\bigwedge^k} = (-1)^{k(k-1)/2}$, the tensor $\Gamma_{16,16,10}(a, b, w) = \langle a, c(w)b\rangle$ is symmetric in $(a,b)$ and supported strictly on the five tight degree-$5$ blocks:
+\begin{itemize}
+\item $(0,4,+1)$ and $(4,0,+1)$: isomorphic to $\langle 1,1,5\rangle$ and $\langle 1,5,1\rangle$, each with $\phi \ge 5^{3/4}$;
+\item $(2,4,-1)$ and $(4,2,-1)$: isomorphic to the $10\times 5\times 5$ exterior product tensor $C_{2,4,1} : \C^5 \times \C^5 \to \bigwedge^2 \C^5$;
+\item $(2,2,+1)$: the $10\times 10\times 5$ wedge product tensor $W_{2,2,1} : \bigwedge^2 \C^5 \times \bigwedge^2 \C^5 \times \C^5 \to \bigwedge^5 \C^5$.
+\end{itemize}
+We bound $C_{2,4,1}$ and $W_{2,2,1}$ by splitting $\C^5 = U \oplus V$ ($\dim U = 2$, $\dim V = 3$) and grading by $V$-degree:
+\begin{enumerate}
+\item \emph{Bound on $C_{2,4,1}$.} Under $\C^5 = U_0 \oplus V_1$ and $\bigwedge^2\C^5 = (\bigwedge^2 U)_0 \oplus (U\wedge V)_1 \oplus (\bigwedge^2 V)_2$, $C_{2,4,1}$ is tightly supported on $\{(0,0,0), (0,1,1), (1,0,1), (1,1,2)\}$ (tight via $i+j-k=0$) with blocks $\langle 2,1,1\rangle$ ($\phi \ge 2^{3/4}$), $\langle 1,2,3\rangle$ and $\langle 1,3,2\rangle$ (each $\phi \ge 6^{3/4}$), and $\bigwedge^1 V \times \bigwedge^1 V \to \bigwedge^2 V \cong |A_3\rangle$ ($\phi \ge 3\cdot 2^{1/12}$ by Theorem~\ref{thm:euc}). Choosing the explicit rational distribution $(p_{00}, p_{01}, p_{10}, p_{11}) = (\frac{6}{125}, \frac{47}{125}, \frac{47}{125}, \frac15)$ in Lemma~\ref{lem:tight} gives
+\[
+\phi(C_{2,4,1}) \ge 7.01696
+\]
+\item \emph{Bound on $W_{2,2,1}$.} Grading $\bigwedge^2\C^5$ by $V$-degree $\{0,1,2\}$ and $\C^5$ by $\{0,1\}$, $W_{2,2,1}$ is tightly supported on the five triples with $i+j+k = 3$:
+\begin{itemize}
+\item $(0,2,1)$ and $(2,0,1)$: $\bigwedge^2 U \times \bigwedge^2 V \times V \to \bigwedge^5$, isomorphic to $\langle 1,1,3\rangle$ and $\langle 1,3,1\rangle$ ($\phi \ge 3^{3/4}$);
+\item $(1,2,0)$ and $(2,1,0)$: $(U\wedge V)\times \bigwedge^2 V \times U \to \bigwedge^5$, isomorphic to $\langle 1,2,3\rangle$ and $\langle 1,3,2\rangle$ ($\phi \ge 6^{3/4}$);
+\item $(1,1,1)$: $(U\wedge V)\times (U\wedge V)\times V \to \bigwedge^5$, where $(u_1\wedge v_1)\wedge (u_2\wedge v_2)\wedge v_3 = -\det(u_1,u_2)\det(v_1,v_2,v_3)$, i.e., identically $\langle 2,1,1\rangle \otimes |A_3\rangle$ up to sign, so $\phi \ge 2^{3/4}\cdot 3\cdot 2^{1/12} = 3\cdot 2^{5/6}$.
+\end{itemize}
+Applying Lemma~\ref{lem:tight} with the rational weights $P(0,2,1)=P(2,0,1)=\frac{29}{1000}$, $P(1,1,1)=\frac{62}{125}$, and $P(1,2,0)=P(2,1,0)=\frac{223}{1000}$ gives
+\[
+\phi(W_{2,2,1}) \ge 8.72114
+\]
+\end{enumerate}
+The $C$ fiber is fixed by the extreme output degrees and remaining row counts; the $W$ fiber by the degree-zero row and column, then the extreme remaining degree counts; the spinor fiber by its degree-zero row and column, then degree-four counts. The outer Cartan fiber need not be unique: the total count of the $4$ weight determines its quadratic-block frequency, and each of the other blocks has the same lower bound. Thus the certificate uses the actual minimum marginal entropy, not an entropy average. Finally, applying Lemma~\ref{lem:tight} to the five degree-$5$ blocks of $\Gamma_{16,16,10}$ with the rational weights $P(0,4,+1)=P(4,0,+1)=\frac{1}{40}$, $P(2,2,+1)=\frac{229}{500}$, and $P(2,4,-1)=P(4,2,-1)=\frac{123}{500}$ yields $\phi(\Gamma_{16,16,10}) \ge 14.93736$
+\end{proof}
+
+\begin{theorem}[Rank separation for the Albert algebra and $E_6$ Cartan cubic]\label{thm:albert}
+Let $\mathfrak{h}_3(\OO)_\C$ be the $27$-dimensional exceptional Albert Jordan algebra, $\mathfrak{h}_3(\OO)_\C^0$ its $26$-dimensional traceless subspace, and $\det_{\mathfrak{h}_3(\OO)_\C}$ the $E_6$-invariant Cartan cubic. Then:
+\begin{enumerate}
+\item $\Rtilde_\C\bigl(\det_{\mathfrak{h}_3(\OO)_\C}\bigr) \ge \phi\bigl(\det_{\mathfrak{h}_3(\OO)_\C}\bigr) \ge 29.86649 > 27$.
+\item $\Rtilde_\C\bigl(T_{\mathfrak{h}_3(\OO)_\C}\bigr) \ge \Rtilde_\C\bigl(T_{\mathfrak{h}_3(\OO)_\C^0}\bigr) \ge \dfrac{3}{2^{2/3}}\,\phi(\Gamma_{16,16,10}) \ge 28.22985 > 27 > 26$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For (1), apply Lemma~\ref{lem:tight} to the tight $6$-block decomposition~\eqref{eq:det-graded} of $\det(X)$, assigning weight $a/3$ to each of the three $(4,-2,-2)$ blocks ($\phi \ge 10^{3/4}$) and $(1-a)/3$ to each of the three $(1,1,-2)$ blocks ($\phi(\Gamma_{16,16,10}) \ge 14.93736$). At the explicit rational witness $a = 69/500$, all three marginals on $\{4, 1, -2\}$ equal $(a/3,\, 2(1-a)/3,\, (1+a)/3) = (23/500,\, 431/750,\, 569/1500)$, yielding $\phi(\det_{\mathfrak{h}_3(\OO)_\C}) \ge 29.86649 > 27$.
+
+For (2), restrict $T_{\mathfrak{h}_3(\OO)_\C}$ to the $26$-dimensional traceless subspace $\xi_1 = -(\xi_2+\xi_3)$. By~\eqref{eq:ch}, $\frac{1}{3}\tr(X^3)|_{\tr=0} = \det(X)|_{\tr=0}$ identically:
+\[
+\det(X)\big|_{\tr=0} = -(\xi_2+\xi_3)(\xi_2\xi_3 - |x_1|^2) + \bigl(2\,\mathrm{Re}(x_1(x_2 x_3)) - \xi_2|x_2|^2 - \xi_3|x_3|^2\bigr).
+\]
+Scaling $\mathbf{16}_1 \mapsto \varepsilon^{-1}\mathbf{16}_1$ and $\mathbf{10}_{-2} \mapsto \varepsilon^2 \mathbf{10}_{-2}$ scales the first term as $\varepsilon^6 \to 0$ while fixing the second term identically. Thus $T_{\mathfrak{h}_3(\OO)_\C^0}$ degenerates to the tensor with integer-tight $3$-block $W$-support on $\{(1,1,-2),(1,-2,1),(-2,1,1)\}$ with every block equal to $\Gamma_{16,16,10}$. Taking uniform weights $(1/3,1/3,1/3)$ in Lemma~\ref{lem:tight} gives
+\[
+\Rtilde_\C\bigl(T_{\mathfrak{h}_3(\OO)_\C}\bigr) \ge \Rtilde_\C\bigl(T_{\mathfrak{h}_3(\OO)_\C^0}\bigr) \ge 2^{h(1/3)}\,\phi(\Gamma_{16,16,10}) = \frac{3}{2^{2/3}}\,\phi(\Gamma_{16,16,10}) \ge 28.22985 > 27.
+\]
+\end{proof}
+
+
+\subsection{A tight Cartan cubic and exceptional subrank bounds}
+\begin{proposition}\label{prop:exceptional-q}
+The \(27\)-dimensional Cartan cubic is tight and has asymptotic subrank exactly \(27\). In view of Theorem~\ref{thm:albert}, it is therefore an explicit symmetric tensor with tight support and asymptotic rank strictly above its local dimension. The traceless Albert trace cubic has a \(25\)-dimensional tight restriction of asymptotic subrank exactly \(25\); the asymptotic subrank of the full \(26\)-dimensional restriction is between \(25\) and \(26\).
+\end{proposition}
+\begin{proof}
+Use the \(\Spin(8)\) triality of the octonionic term in~\eqref{eq:freudenthal}~\cite{Baez02}. The \(\xi_i\) are fixed, while the three \(x_i\) carry its vector and two half-spin representations, in some order. In a standard torus the three nonzero weight lists are
+\[
+\{\pm e_j:1\le j\le4\},\qquad
+\left\{\tfrac12(\pm e_1\pm e_2\pm e_3\pm e_4):
+\text{an even, respectively odd, number of minus signs}\right\}.
+\]
+These are disjoint, multiplicity-free, and each list is a single orbit under the even signed permutations in the Weyl group. The invariant octonionic term is nonzero (for example its normed triality is nonzero on unit inputs). At least one supported triple therefore consists of one weight in each list. Averaging that triple under the Weyl group, which acts monomially on the torus weight lines, and permuting its three legs gives uniform marginal on the \(24\) nonzero lines.
+
+For the Cartan cubic add the two-dimensional commuting scaling torus \(s_1s_2s_3=1\), acting by \(x_i\mapsto s_i x_i\), \(\xi_i\mapsto s_i^{-2}\xi_i\). The polynomial expression~\eqref{eq:freudenthal} is invariant term by term. The three diagonal characters \(-2\chi_i\) (with \(\chi_i\) the coordinate character of \(s_i\)) are distinct on this torus, so the combined torus separates all \(27\) lines. A generic integral linear functional on the characters now gives tight labels, since every nonzero coefficient has character sum zero. Allocate mass \(1/9\) to the diagonal triple \((\xi_1,\xi_2,\xi_3)\) averaged over leg permutations and \(8/9\) to the Weyl-averaged octonionic support. This has uniform \(27\)-line marginals. The tight-support theorem gives subrank at least \(27\), and the local dimension gives the reverse bound.
+
+For the traceless cubic use \(\tfrac13\tr(X^3)=\det(X)\) on the trace-zero space and use only the \(\Spin(8)\) torus. Keep all \(24\) octonionic weight lines and the single diagonal line \(H\) through \((1,1,-2)\). The resulting \(25\) weights are distinct. In each octonionic block the nondegenerate invariant norm pairs opposite weights, and the corresponding diagonal coordinate of \(H\) is nonzero. Therefore every triple of the form \((H,w,-w)\) is supported. Give their uniform, leg-symmetrized distribution mass \(3/25\), and the earlier octonionic-triple distribution mass \(22/25\). The marginals are uniform on the \(25\) retained lines. The tight-support theorem and their local dimensions give exact subrank \(25\) for this restriction. The ambient upper bound is its local dimension \(26\).
+\end{proof}
+
+
+
+\subsection{An all-power obstruction to tightness on the traceless Albert module}
+
+For a concise three-tensor \(T\), let \(L_i(T)\) be the image of the infinitesimal action on leg \(i\) in the ambient tensor space. The action of \(\operatorname{End}(V_i)\) is injective by concision. All three images contain \(\C T\). We first give a general criterion for when no new infinitesimal stabilizers are introduced by grouping tensor powers.
+
+\begin{lemma}[Stabilizers of products]\label{lem:stab-product}
+Suppose concise three-tensors \(T^{(1)},\ldots,T^{(n)}\) each satisfy \(L_i(T^{(j)})\cap L_{i'}(T^{(j)})=\C T^{(j)}\) for \(i\ne i'\). Then the infinitesimal stabilizer of their Kronecker product, modulo scalar triples with sum zero, is the direct sum of their infinitesimal stabilizers modulo scalars. The action on each leg is a sum of one-factor operators. In particular the product is tight if and only if all factors are tight.
+\end{lemma}
+\begin{proof}
+For a factor \(T^{(j)}\) with ambient space \(W_j\), choose a complement \(W_j^0\) to \(\C T^{(j)}\) and let \(A_{ij}=W_j^0\cap L_i(T^{(j)})\). Distinct \(A_{ij}\) are pairwise disjoint, and \(L_i(T^{(j)})=\C T^{(j)}\oplus A_{ij}\). The image on leg \(i\) of the product is \(\bigotimes_j L_i(T^{(j)})\), because elementary tensors of endomorphisms span all endomorphisms of the grouped leg. Decompose any relation among the three leg images by the subset of coordinates in \(W_j^0\).
+For a subset containing at least two indices \(j_1,j_2\), quotient the corresponding factors by \(A_{1j_1}\) and \(A_{2j_2}\), respectively. This kills the first two leg terms and is injective on the third by pairwise disjointness; hence the third term is zero. The first two terms then vanish as well, by taking the first quotient. The empty subset gives just the scalar triples. A singleton gives exactly the corresponding one-factor relations, after shifting each leg by appropriate scalars. The resulting direct sum is also a Lie algebra description, since operators in distinct factors commute.
+A tensor is tight if and only if its infinitesimal stabilizer contains a triple whose three operators each have simple spectrum~\cite[Sect.~2]{CGLVW20}. A sum of factor operators cannot have simple spectrum if any factor has a repeated eigenvalue, by triangularizing each over \(\C\) and inspecting the diagonal sums. Conversely, integer tight weights on the factors combine into injective weights using a sufficiently large base.
+\end{proof}
+
+\begin{theorem}[Traceless Albert: no tight power or full tight degeneration]\label{thm:albert-nontight}
+Let \(T_0\) be the trace cubic on the \(26\)-dimensional complex traceless Albert module. The three-leg infinitesimal stabilizer of \(T_0^{\boxtimes n}\) is
+\(\mathfrak f_4^{\oplus n}\oplus\C^2\), with the last summand acting as scalar triples of sum zero. No positive Kronecker power is tight in any choice of three bases. Moreover, no such power degenerates to a tight tensor of asymptotic subrank \(26^n\) in the same format. This does not determine \(\Qtilde_{\C}(T_0)\).
+\end{theorem}
+\begin{proof}
+The restriction of the Albert cubic norm is proportional to the trace cube by the rank-three Newton identity on traceless elements. It is nonzero, and its one-leg contraction is injective by the irreducibility of the \(26\)-dimensional \(F_4\)-module. For any symmetric concise trilinear form, \(L_1\cap L_2\) identifies with the centroid: endomorphisms \(D\) which can be moved between any two slots. Indeed an identity \(T(Ax,y,z)=T(x,By,z)\), together with interchange of the last two slots, gives \(T(x,By,z)=T(x,y,Bz)\), and then symmetry and concision give \(A=B\). Moving two centroid elements through separate slots proves that they commute and their product is again in the centroid. Thus the centroid is a commutative subalgebra of endomorphisms, normalized by \(F_4\). The connected group fixes its finite set of primitive idempotents; irreducibility allows only a single primitive idempotent. Its nilradical has a nonzero common annihilator (by nilpotence) which is \(F_4\)-invariant, so the nilradical is zero. Over \(\C\) the centroid is therefore \(\C I\), proving the pairwise intersection hypotheses.
+
+Subtracting a three-leg infinitesimal stabilizer identity from the identity with two arguments swapped shows that the corresponding pair of operators differ by a centroid element. After removing a scalar triple of sum zero, the three operators are the same and preserve the cubic infinitesimally. The diagonal stabilizer has Lie algebra \(\mathfrak f_4\). For example, the cubic is one of the invariants covered by Garibaldi--Guralnick's \(26\)-dimensional row of Table B~\cite{GaribaldiGuralnick15}: its connected stabilizer lies in \(\operatorname{SL}_{26}\), and there is no larger connected stabilizer there. To see the determinant condition, use an invariant Hermitian form for compact \(F_4\), so the reduced single-leg matrices of the normalized cubic are \(I/26\) by Schur's lemma. Pairing the infinitesimal diagonal action with the cubic then gives a nonzero scalar times the operator's trace, which must vanish. Alternatively, the integer coefficient matrix in \texttt{verify\_stabilizer.py} has nullity \(52\) modulo each of \(101,1009\) for the common-leg action, giving the characteristic-zero upper bound \(52\) directly. The known \(\mathfrak f_4\) action gives the matching lower bound.
+
+Apply Lemma~\ref{lem:stab-product}. A semisimple \(F_4\) infinitesimal element is conjugate into a maximal torus. Its action on the \(26\)-dimensional module has at least two equal eigenvalues: the zero-weight space has dimension two from the traceless diagonal of the Albert algebra (the \(\Spin(8)\) triality torus already has rank four). An element with nonzero nilpotent part cannot have simple spectrum either. Thus no one-factor triple has simple spectrum and no grouped power is tight.
+
+For the degeneration claim, put \(d=26^n\). The three normalized marginals of the power are \(I/d\) by taking products of the one-copy marginals, so the affine \(\operatorname{SL}_{d}^3\)-orbit is closed by Kempf--Ness~\cite{BGOWW18}. If a tight target has asymptotic subrank \(d\), Strassen's tight-support formula~\cite{Str91,CVZ23} supplies a distribution on its support with uniform marginals. The target is then \(\operatorname{SL}_d^3\)-semistable: in its tight bases two supported triples cannot differ in only one coordinate, so all marginals are diagonal under diagonal rescalings. Center each support weight by the uniform vector in each leg. The origin is in their convex hull; first take a diagonal limit keeping the minimal face containing the origin. On the span of that face, the sum of squared coefficients times exponentials of twice their weight pairings is coercive, since the origin is in the relative interior. Its minimum has gradient zero and hence uniform marginals. This presents a nonzero balanced tensor in the target's affine special-linear orbit closure.
+
+Finally, a positive-degree homogeneous special-linear invariant nonzero at the semistable target is also nonzero at the source: any general-linear transform of the source is a scalar times a special-linear transform. Along a sequence approaching the target this invariant shows that those scalars tend along a subsequence to a finite nonzero value. Closedness of the source's special-linear orbit makes the target general-linearly equivalent to the source, contradicting non-tightness. Here one can take ordinary convergent sequences since a complex algebraic orbit is constructible and its Euclidean and Zariski closures agree.
+\end{proof}
+
+The rank witness in the proof of Theorem~\ref{thm:albert} uses a tight \emph{block} support, not a tight support on scalar indices; this does not contradict Theorem~\ref{thm:albert-nontight}. Every supported block triple uses two $16$-dimensional blocks and one $10$-dimensional block. Across all three legs the total mass on the smaller blocks is always $1$, whereas uniform marginals would give $30/26$. More quantitatively, symmetrize a support distribution over the three legs, and bound its conditional entropies in the two blocks by $\log_2 16$ and $\log_2 10$. The upper support functional at equal leg weights~\cite{Str91,CVZ23} bounds the rank witness's \emph{asymptotic subrank} above by
+\[
+2^{h(1/3)+(2/3)\log_2 16+(1/3)\log_2 10}
+=3\sqrt[3]{640}<26
+\qquad (27\cdot640=17280<17576=26^3).
+\]
+This upper bound applies to the degeneration used for the rank estimate, not to $T_0$.
+
+\subsection{Finite grading versus integer tight support}
+The known fine Pauli grading by \(G=(\mathbb Z/3)^3\) gives a one-dimensional homogeneous basis for the full Albert algebra and leaves the \(26\) nonzero grades in \(T_0\)~\cite{DraperMartin07}. In this fixed basis, unlike an integer-tight basis, the support is exactly the \(650\) ordered triples of nonzero grades \(a,b,c\) with \(a+b+c=0\). To check fullness, write the first Tits model as three copies of \(M_3(\C)\) with cubic norm
+\(\det X+\det Y+\det Z-\operatorname{tr}(XYZ)\) and trace \(\operatorname{tr}X\). Grade the three copies by the last coordinate of \(G\), and each by the two Pauli exponents \(P^iQ^j\), with \(QP\) a primitive cube root times \(PQ\). If the three copy indices are distinct, their ordered trace product is nonzero precisely when the two Pauli exponents sum to zero. If the copy indices coincide and the exponents coincide, the coefficient is nonzero by invertibility. Otherwise three distinct exponents summing to zero either contain the identity, giving the nonzero trace pairing of inverse Pauli lines, or are all traceless. In the latter case the trace-cube expression for the traceless matrix determinant gives a nonzero sum of two cube-root phases. The trace-zero condition removes only the identity in the first copy. This is also checked exhaustively in two exact finite fields.
+
+Consequently any diagonal restriction of \(T_0^{\boxtimes n}\) using only coordinate deletion, reindexing, and rescaling in this Pauli basis gives a tri-colored sum-free set in \((\mathbb Z/3)^{3n}\). In particular its size is at most \(3(343/16)^n\). For the explicit rational bound, use the indicator of the equation \(a+b+c=0\) over \(\mathbb F_3\), represented by a product of \(3n\) factors \(1-(a_j+b_j+c_j)^2\). Each monomial has total degree at most \(6n\), so a party has degree at most \(2n\). Group by its monomial to bound slice rank by three times the number of degree-at-most-\(2n\) monomials with each exponent at most two; use \(x=1/2\) in the generating function \((1+x+x^2)^{3n}x^{-2n}\). On a tri-colored sum-free set the indicator is diagonal, so its slice rank is the size of the set. This is the standard tri-colored polynomial method~\cite{KSS18} applied to the full support of the cubic, not a bound on arbitrary complex restrictions. In particular \(343/16<25\): even these \(26\) distinct Pauli grades do not improve the \(25\)-dimensional torus lower bound by coordinate deletion in that basis.
+
+
+
+
+\subsection{Classical traceless cubics: the rank-four exceptions and all-power tightness}
+
+Let \(T_{\mathbb D,n}^{0}\) denote the polarized trace cube on the complexification of the trace-free subspace of \(H_n(\mathbb D)\), for \(\mathbb D=\R,\C,\HH\) and \(n\ge3\). The trace in this notation is the Jordan trace (for the complexification of the quaternionic model, one half the ordinary \(2n\)-dimensional matrix trace).
+
+\begin{theorem}[The three rank-four cubics]\label{thm:jordan-four}
+The cubics \(T_{\R,4}^{0},T_{\C,4}^{0},T_{\HH,4}^{0}\) are linearly equivalent, respectively, to the determinant on \(M_3(\C)\), the Pfaffian on \(\bigwedge^2\C^6\), and the Cartan cubic on the \(27\)-dimensional Albert module. They are tight and have exact asymptotic subranks \(9,15,27\). Their asymptotic ranks exceed even the corresponding \emph{full} Jordan dimensions \(10,16,28\), respectively. Over \(\C\) the respective lower bounds are
+\[
+9\,2^{1/6}>10,\qquad
+15\,3^{1/10}2^{1/15}>17.53>16,\qquad
+29.86649>28 .
+\]
+\end{theorem}
+\begin{proof}
+In the \(1+3\) block decomposition write \(X=\left(\begin{smallmatrix}a&u^*\\u&B\end{smallmatrix}\right)\) and set \(Y=B+aI_3\). The trace constraint gives \(\tr Y=2a\), so \(Y,u\) are independent linear coordinates. Cyclicity of the scalar trace gives \(\tr X^3=a^3+\tr B^3+3u^*(B+aI_3)u\), with the real scalar part understood in the quaternionic model. Substitution and the Newton identity in \(H_3(\mathbb D)\) give the uniform normal form
+\begin{equation}\label{eq:jordan-four-normal}
+\frac{\tr X^3}{3}=\det_{\!J}Y+u^*Yu .
+\end{equation}
+In particular its equivalence is polynomial after complexification.
+
+For real-symmetric \(Y\), put \(K(u)v=u\times v\) with the standard coordinate cross product. Then
+\(\det(Y+K(u))=\det Y+u^{\mathsf T}Yu\): check it on diagonal \(Y\), then conjugate by a real determinant-one orthogonal matrix and use polynomial continuation. The map \(Y+K(u)\) to all \(3\times3\) matrices is invertible. For \(\mathbb D=\C\) the complexified Hermitian \(Y\) is an arbitrary matrix, and the extra row and column are independent; write the term as \(v^{\mathsf T}Yw\). On \(\C^3\oplus\C^3\) take a skew form with cross block \(Y\), first skew block the vector \(v\) under the identification \(\bigwedge^2\C^3\simeq(\C^3)^*\) by volume, and second skew block \(-w\) under the analogous identification. Its \emph{negative} Pfaffian is \(\det Y+v^{\mathsf T}Yw\): in the top wedge the three mixed blocks contribute \(-\det Y\), and the two skew blocks and one mixed block contribute \(-v^{\mathsf T}Yw\). These are invertible maps from the normal form variables. This uses the classical low-dimensional isogenies behind the determinant and Pfaffian models; see also~\cite{BradlowSchaposnik16}.
+
+For \(\mathbb D=\HH\), let the off-diagonal entries \(Y_{23},Y_{31},Y_{12}\) be \(x_1,x_2,x_3\) and the diagonal entries be \(\xi_1,\xi_2,\xi_3\). Choose the Cayley--Dickson convention
+\((x,y)(z,w)=(xz-\overline w y,wx+y\overline z)\).
+Use the Albert matrix with the same diagonals and octonionic off-diagonals \(x_i+(\mathrm i\,\overline u_i)\ell\), where \(\mathrm i\) is the complex scalar and the quaternionic conjugation is extended \(\C\)-linearly. Its norm (Cartan determinant) equals \(\det_{\!J}Y+u^*Yu\). In detail, without the \(\mathrm i\) multiplying the second component, the norm terms add \(-\sum_i\xi_i |u_i|^2\). The terms with two second components in the scalar part of the octonion triple product add
+\(-2\operatorname{Re}(\overline u_2 x_1 u_3+\overline u_3 x_2 u_1+\overline u_1 x_3 u_2)\).
+Multiplying all second components by the complex scalar \(\mathrm i\) reverses both signs. Thus the coordinate map is invertible and proves the Cartan identification directly. The equivalent symplectic trace realization was known in the physics literature~\cite[Sect.~3, eq.~(3.21)]{FerraraGimonKallosh06}.
+
+The determinant and Pfaffian supports are tight: use the row and column torus for the first, and the exterior-square weights of the diagonal \(\operatorname{SL}_6\) torus for the second. A generic integral functional separates the local characters, and valid monomials have total character zero. Averaging a supported monomial over the row/column or six-index permutations gives uniform marginals, so Strassen's tight-support theorem gives their full subranks. Use Proposition~\ref{prop:exceptional-q} for the Cartan case. The \(3\times3\) determinant polarization is, up to scale, \(A_3\boxtimes A_3\), where \(A_3\) is the alternating volume tensor on \(\C^3\); the Pfaffian polarization on \(\bigwedge^2\C^6\) is exterior multiplication in three copies. The previously established exterior-multiplication bounds~\cite{WangExterior26} give \(\Rtilde_\C(A_3)\ge3\,2^{1/12}\) and the displayed Pfaffian bound at \(\bigwedge^2\C^6\). Homogeneity of asymptotic rank under Kronecker powers gives the squared bound for the determinant polarization. Use Theorem~\ref{thm:albert} for the last bound. Restricting the full trace cube to the traceless part cannot increase asymptotic rank, proving all three full-dimension separations.
+\end{proof}
+
+\begin{theorem}[Infinitesimal stabilizers outside rank four]\label{thm:jordan-stabilizers}
+For \(n\ge3,\ n\ne4\), the common-leg infinitesimal stabilizer of \(T_{\mathbb D,n}^{0}\) is exactly the Jordan derivation algebra, respectively \(\mathfrak{so}_n,\mathfrak{sl}_n,\mathfrak{sp}_{2n}\). The independent-leg stabilizer of its \(k\)-th Kronecker power is the sum of \(k\) copies of that algebra and the two scalar directions. For every such complex or quaternionic size, and for every real-symmetric \(n\ge5\), no positive power is tight or degenerates to a tight tensor with full asymptotic subrank in its own format. The real-symmetric traceless size \(3\) is tight and has exact subrank \(5\).
+\end{theorem}
+\begin{proof}
+Write \(V=J_0\), \(x*y=(x\circ y)_0\). The trace pairing is nondegenerate there, and the real compact Jordan group acts irreducibly on \(V_\C\). Therefore in real orthonormal coordinates the coefficient tensor has scalar single-leg marginals. Let \(\rho(A)\) be the sum of the three slot actions of an endomorphism \(A\). If \(\rho(A)T=0\), then
+\[
+\|\rho(A^\dagger)T\|^2=\langle T,\rho([A,A^\dagger])T\rangle=0:
+\]
+the right side vanishes because each reduced matrix is scalar and the commutator has zero trace. The tensor has real coefficients, so the common-leg Lie algebra is also stable under transpose. Split into transpose-skew and transpose-symmetric pieces. For a skew action, the polarized equation is precisely the derivation equation for \(*\); it extends by zero on \(I\) to a Jordan derivation because skewness preserves the scalar trace part of the product. Conversely the usual Jordan derivations preserve the trace pairing and its cubic. For a symmetric action \(A\), the polarized equation is
+\[
+A(x*y)=-(Ax*y+x*Ay).
+\]
+For a primitive idempotent \(e\), put \(p=e-I/n\). Then \(p*p=(1-2/n)p\), forcing \(Ap\) into the eigenspace of multiplication by \(p\) with eigenvalue \(-1/2+1/n\). In Peirce blocks the possible eigenvalues are \(1-2/n\) on \(\C p\), \(1/2-1/n\) on the off-diagonal row/column relative to \(e\), and \(-1/n\) on the traceless complementary block. The required eigenvalue occurs only at \(n=4\) for \(n\ge3\). Thus \(Ap=0\) for every primitive \(e\) when \(n\ne4\); these span \(V\) after trace subtraction by the spectral theorem. This proves the common-leg claim. To see the types, use the standard inner-derivation theorem for simple Jordan algebras~\cite{Jacobson68}: in an associative matrix realization \([L_x,L_y]z=[[x,y],z]/4\). The matrix commutators are in the respective skew-adjoint Lie algebra (in the unrestricted complex matrix case they are trace zero). Their span is nonzero and invariant under conjugation by the corresponding connected classical group, hence is the full indicated simple Lie algebra. The orthogonal algebra at \(n=4\) is not needed in this argument.
+
+The scalar centroid argument from Theorem~\ref{thm:albert-nontight} applies with the connected irreducible classical Jordan group in place of \(F_4\). Swapping inputs gives the separate-leg stabilizer modulo scalars, and Lemma~\ref{lem:stab-product} gives all powers. For complex trace-zero matrices the torus has \(n-1\) zero-weight lines. In the symplectic model \(\bigwedge^2_0\C^{2n}\) it also has \(n-1\). For real-symmetric matrices put \(n=2m\) or \(2m+1\); the weights on the defining module are \(\pm e_1,\ldots,\pm e_m\), plus \(0\) in the odd case. In the traceless symmetric square the zero multiplicity is \(m-1\) or \(m\) respectively. Thus the indicated formats have repeated torus weights, and have no simple-spectrum element in the common-leg Lie algebra or in any separate-leg power. Their unitary marginals are scalar, so the same closed-orbit argument as in Theorem~\ref{thm:albert-nontight} excludes full-subrank tight degenerations. At real \(n=3\) the five weights are distinct \(-2,-1,0,1,2\) in an integral normalization. The compact torus can be diagonalized in an orthonormal basis and the squared coefficients already give uniform marginals by irreducibility. Therefore the tensor is tight with full subrank \(5\).
+\end{proof}
+
+
+
+\subsection{All-power stabilizers of the mixed trace tensors}
+
+\begin{theorem}\label{thm:mixed-stab}
+Let $W$ be $U_a$ for $a\ge2$ or $V_a$ for $a\ge4$.
+The infinitesimal independent-leg stabilizer of $W^{\boxtimes k}$
+is $\mathfrak{sl}_a^{\oplus k}\oplus\C^2$ for every $k\ge1$.
+The same formula with a separate $\mathfrak{sl}_{a_i}$ for each
+factor holds for any nonempty finite Kronecker product chosen
+from the indicated families. None of these products is tight. Every tight tensor in the general-linear
+orbit closure in the same format is unstable for the product
+of the three special-linear groups. In particular, there is no
+tight degeneration with all three normalized marginals maximally
+mixed. The dimension-three exterior tensor $V_3$ is the tight
+rectangular-multiplication exception. The assertions do not bound
+the subrank of other degenerate tensors.
+\end{theorem}
+
+\begin{proof}
+Use $\epsilon=1$ or $-1$ for the symmetric or skew form legs.
+The second-leg slice at $S$ has rank equal to the rank of
+$T\mapsto ST$, since the arbitrary-matrix leg has the nondegenerate
+trace pairing. For $K=\ker S$ of dimension $a-r$ its kernel is
+exactly $\Sym^2 K$ or $\bigwedge^2 K$: the image must lie in
+$K$, and symmetry or skew symmetry then forces both tensor factors
+to lie there. The rank of the slice therefore identifies the
+matrix rank $r$ among its possible values, and the same argument
+applies to the third leg with $S$ and $T$ exchanged.
+Their minimal nonzero rank loci are respectively the Veronese
+variety of symmetric rank-one forms and the Pl\"ucker Grassmannian
+of decomposable skew rank-two forms. A linear map preserving the
+Veronese locus is induced up to scalar by a basis change, since its
+projective automorphism restricts to an automorphism of projective
+space under the Veronese embedding. Chow's Grassmannian
+automorphism theorem~\cite{Chow1949} gives the same conclusion in
+the identity component for the skew case; the possible duality
+at $a=4$ does not affect the Lie algebra. In either case an
+ambient projective action is determined by its restriction to
+the variety, because the variety is irreducible and spans.
+
+Thus the two form-leg actions in the identity component have
+the shape $S\mapsto P S P^T$, $T\mapsto Q T Q^T$ up to scalars.
+An independent-leg symmetry preserves the condition $ST=0$,
+so $S(P^TQ)T=0$ for every such pair. In the symmetric case take
+the rank-one pair $xx^T,yy^T$ for each $x^Ty=0$. In the skew case
+take any two-plane $L\subset y^\perp$ containing $x$, and any
+two-plane $M\subset L^\perp$ containing $y$; these planes exist
+for $a\ge4$. Their decomposable rank-two matrices have respective
+images $L,M$ and kernels $L^\perp,M^\perp$, so again
+$x^T P^TQy=0$. Hence $P^TQ$ maps every line to itself and is scalar.
+
+Products $ST$ span $M_a$ in the stated ranges by the earlier
+basis calculations. Consequently the arbitrary-matrix leg is
+determined up to the compensating scalar, and the full
+infinitesimal action in the trilinear variables is
+\[
+ ([D,A]+\alpha A,\ DS+SD^T+\beta S,\ -D^T T-TD+\gamma T),
+ \quad D\in\mathfrak{sl}_a,\quad \alpha+\beta+\gamma=0 .
+\]
+Conversely these triples annihilate the form directly.
+The three representations of $\mathfrak{sl}_a$ are nontrivial and
+faithful and have traceless infinitesimal image. Thus a stabilizer
+triple with one component zero has $D=0$; for the three one-leg
+variation spaces, $L_i(W)\cap L_j(W)=\C W$.
+All legs are concise by the same matrix ranks and spanning.
+Lemma~\ref{lem:stab-product} gives the power stabilizer.
+The arbitrary-matrix leg of a one-factor operator has a repeated
+eigenvalue: triangularize $D$ and use the eigenvalue differences
+on $M_a$, including at least $a$ copies of zero in the commutator.
+Scalar shifts and sums of factor actions on the powered leg
+cannot remove that multiplicity. Hence no power is tight.
+
+For the orbit-closure assertion, $\operatorname{SU}(a)$ acts
+unitarily on all three legs with the displayed congruences
+and conjugation. Each form leg is irreducible; the matrix leg
+decomposes as the scalar and the adjoint modules. Its marginal
+is positive definite by conciseness and invariant under this
+compact group. Explicitly, before normalization, the invariant
+Gram operator is
+\[
+  G_A=\frac{a+2\epsilon}{4} I+
+      \frac14 |\mathrm{Id}\rangle\langle \mathrm{Id}|.
+\]
+Indeed, for either form leg an orthonormal basis resolves the
+orthogonal projection onto its symmetry type, with entries
+$(\delta_{ik}\delta_{jl}+\epsilon\delta_{il}\delta_{jk})/2$.
+Contracting two such projections in the product $ST$ gives
+the displayed formula. Rescale the two summands by the inverse
+square roots of their positive Gram eigenvalues.
+The rescaling commutes with the compact action, so the other
+two marginals stay scalar by Schur's lemma. The resulting
+tensor is balanced in the sense of tensor scaling, and so is
+every Kronecker product of balanced factors. Its affine special-linear orbit is closed
+by Kempf--Ness~\cite{BGOWW18}. A semistable target is separated
+from zero by a positive-degree homogeneous special-linear
+invariant. On any sequence of general-linear transforms tending
+to that target, this invariant forces the overall scalar after
+special-linear normalization to tend along a subsequence to a
+nonzero scalar. Closedness therefore forces the target to be
+general-linearly equivalent to the source. It cannot be tight
+by the preceding multiplicity obstruction. This argument does
+not exclude unstable tight degenerations. The script
+\texttt{verify\_mixed\_stabilizer.py} checks slice ranks, stabilizer
+nullities, and whitened marginals in small formats.
+\end{proof}
+
+\begin{theorem}[Disconnected symmetries and product rigidity]\label{thm:mixed-full-stab}
+Let $W$ be any nonempty Kronecker product of the factors $U_a$
+with $a\ge2$ and $V_a$ with $a\ge4$. Record their multiplicities
+as $m_{a,+}$ and $m_{a,-}$. The full independent-leg stabilizer over
+$\C$ has connected component generated by the factorwise congruences
+and the two-dimensional scalar torus. Its group of components is
+\[
+ (\mathbf Z/2)^{m_{4,-}}\rtimes
+ \prod_{a,\epsilon}\mathfrak S_{m_{a,\epsilon}},
+\]
+where each symmetric group permutes identical factors and only
+$\mathfrak S_{m_{4,-}}$ permutes the indicated involutions. This
+component group has representatives forming a subgroup. The only
+extra one-factor components are the Hodge involutions on $V_4$.
+
+Two such products are linearly equivalent on the three independent
+legs exactly when their multisets of factors agree. In the same
+format, neither product is a degeneration of the other unless they
+are equivalent. For example, $V_{10}$ and $U_2\boxtimes U_5$ both
+have format $(100,45,45)$ and exact asymptotic subrank $45$, but
+neither degenerates to the other, even after any common positive
+Kronecker power.
+\end{theorem}
+
+\begin{proof}
+The factorwise congruence for $P\in\operatorname{GL}_a$ acts as
+$(A,S,T)\mapsto(PAP^{-1},PSP^T,P^{-T}TP^{-1})$ and preserves the
+trace. All such groups and the scalar triples of product one are
+connected. Their image has precisely the Lie algebra in
+Theorem~\ref{thm:mixed-stab}, so generates the identity component.
+Equivalently it is the image of the product of all the
+$\operatorname{GL}_a$ factors and the scalar torus; a scalar basis
+change in a factor can be absorbed by the scalar torus.
+
+Every stabilizer element acts by conjugation on its Lie algebra,
+and in particular on the derived algebra $\bigoplus_i\mathfrak{sl}_{a_i}$.
+An isomorphism between two products also intertwines this action.
+It permutes simple ideals of equal $a$, and on each ideal is inner
+possibly composed with the diagram involution $D\mapsto-D^T$ for
+$a\ge3$ (see~\cite{MilneLAG}). The restriction of the second leg to
+that ideal is a number of copies of exactly one irreducible
+representation: $\Sym^2\C^a$ or $\bigwedge^2\C^a$, with highest
+weight $2\omega_1$ or $\omega_2$. For a fixed $a$ their dimensions
+differ, so the permutation preserves the sign as well. The diagram
+involution changes these weights to $2\omega_{a-1}$ and
+$\omega_{a-2}$, respectively. It therefore cannot act on the
+symmetric factors, nor on an exterior factor except $a=4$.
+
+For that exception let $*$ be the complex-linear Hodge star for the
+bilinear standard form and ordered volume on $\C^4$. With skew
+matrices identifying exterior two-forms, put
+\[
+ L(X)=\tfrac12\tr(X)I_4-X^T.
+\]
+Then
+\begin{equation}\label{eq:hodge-mixed}
+ (*S)(*T)=L(ST),\qquad
+ (*\circ\wedge^2 P)(S)=\det(P)\,P^{-T}(*S)P^{-1}.
+\end{equation}
+The second follows from the volume pairing on two-forms. For the
+first, bilinearity reduces to pairs from $E_{ij}-E_{ji}$;
+coordinate permutations (whose determinant sign occurs twice) and
+orientations reduce to the three cases of equal pairs, pairs with
+one common coordinate, or disjoint pairs. On representatives
+$(12,12),(12,13),(12,34)$, both expressions give, respectively,
+$-E_{33}-E_{44}$, $E_{32}$, and zero. The operator $L$ is a
+trace-self-adjoint involution, so $(A,S,T)\mapsto(L(A),*S,*T)$
+preserves the trace tensor and is an involution. The second identity
+in~\eqref{eq:hodge-mixed}, differentiated along $\operatorname{SL}_4$,
+gives the diagram involution on the factor.
+
+After removing the realized inner actions, permutations and Hodge
+involutions, a stabilizer centralizes every simple ideal. On the
+second and third legs it acts by scalars, since each is an external
+tensor product of irreducible representations. Conciseness in the
+first leg forces the inverse product scalar there. This leaves
+exactly the identity component. The factor permutations and the
+factorwise involutions obey the displayed semidirect-product
+relations and their induced ideal actions and diagram classes are
+faithful modulo inner actions, so furnish the claimed subgroup.
+
+The same ideal-and-representation test proves necessity of the
+multiset for an equivalence; permutations give sufficiency. Both
+products are polystable up to general-linear transformation by
+Theorem~\ref{thm:mixed-stab}, whose invariant argument excludes a
+degeneration to a distinct semistable orbit in the same format.
+In the example the respective derived algebras are
+$\mathfrak{sl}_{10}$ and $\mathfrak{sl}_2\oplus\mathfrak{sl}_5$,
+which remain different types after repeating the factors.
+Exact subrank $45$ follows for $V_{10}$ from the exterior mixed
+trace bound and for $U_2\boxtimes U_5$ by multiplying their
+subrank lower bounds $3$ and $15$ and using a flattening for the
+reverse inequality.
+\end{proof}
+
+If permutations of the three legs are also allowed, only the two
+equal-dimensional form legs can be exchanged. Transposing the
+first matrix variable in each factor and exchanging its form
+variables preserves the trace (the two symmetry signs cancel).
+This gives an involution lifting the form-leg swap. In particular
+allowing these leg permutations does not weaken the multiset
+rigidity statement.
+
+\subsection{Hybrid Jordan products and same-subrank antichains}
+
+Write $D$ for the three-dimensional alternating volume tensor,
+$P$ for the polarized Pfaffian on $\bigwedge^2\C^6$, and $E$ for the
+Cartan tensor. A product below may use the classical traceless
+cubics for $n\ge3$, the traceless Albert cubic, and the mixed-trace
+factors $U_a$ for $a\ge2$ and $V_a$ for $a\ge4$. Replace the three
+rank-four cubics by $D\boxtimes D$, $P$, and $E$, respectively.
+Allow $D$, $P$, and $E$ as factors in their own right. Call the
+resulting list of factors the expanded multiset (the two volume
+factors are not kept in a distinguished pair).
+
+\begin{theorem}[Hybrid-product orbit and component classification]\label{thm:hybrid}
+Two such products in the same ordered format are equivalent, or
+one degenerates to the other, if and only if their expanded
+multisets agree. This conclusion persists at any common positive
+power and after tensoring both products by the same nonzero
+catalyst from this class.
+
+The identity component of the independent-leg stabilizer is
+generated by the two scalar directions and the connected simple
+group images of the factors. For $D,P,E$ these groups are
+$\operatorname{SL}_3,\operatorname{SL}_6,E_6$ in their
+indicated representations. Use the connected groups from
+Theorems~\ref{thm:albert-nontight}, \ref{thm:jordan-stabilizers}
+and~\ref{thm:mixed-stab} for the other factors. The component
+group consists of identical-factor permutations and independent
+involutions, one for each complex traceless classical factor
+($n\ne4$), each even real-symmetric traceless classical factor
+($n\ne4$), and each $V_4$ factor. The involutions commute across
+factors, and identical-factor permutations permute them. These
+generators split the component quotient.
+\end{theorem}
+\begin{proof}
+With matrix units indexed by pairs, the coefficient of the
+polarized $3\times3$ determinant on three units is $1/6$ times
+the product of the row and column Levi-Civita symbols. The
+symbol also forces the coefficient to be zero whenever a row
+or column repeats. This identifies the tensor with
+$D\boxtimes D$ up to a nonzero scalar. In particular one may
+exchange volume factors belonging to different former pairs.
+
+The one-leg spaces of $D,P,E$ are irreducible for their indicated
+groups. The centroid argument in
+Theorem~\ref{thm:albert-nontight} applies to both symmetric and
+alternating tensors: when two arguments are exchanged in both
+terms of an equality, the common sign cancels. Hence each
+pair of single-leg action spaces intersects in the scalar tensor
+line. The same argument shows that the three endomorphisms of
+an infinitesimal stabilizer differ only by scalars, so it remains
+to identify the common-leg stabilizer. For $D$ its Lie algebra
+is $\mathfrak{sl}_3$. For $P$ the projective singular set
+is the rank-two locus $\operatorname{Gr}(2,6)$: the partial
+derivatives are the complementary four-coordinate Pfaffians.
+By Chow's theorem~\cite{Chow1949}, and since $2\cdot2\ne6$,
+its projective linear stabilizer comes from $\operatorname{PGL}_6$.
+A projectivity which fixes every point of this irreducible
+spanning variety is the identity (its fixed set is a finite
+union of projective eigenspaces). Thus an affine Pfaffian
+preserver is induced by a change of $\C^6$ coordinates after
+absorbing a scalar into that change. The Pfaffian transforms
+by its determinant, so its exact stabilizer is the exterior-square
+image of $\operatorname{SL}_6$. The Cartan norm isometry group
+is the classical $E_6$ on the $27$-dimensional minuscule
+module~\cite[Theorem~7.3.2]{SpringerVeldkamp}. This proves the
+missing single-factor Lie algebra claims. The previous results
+for all remaining factors and Lemma~\ref{lem:stab-product}
+now yield the direct-sum Lie algebra modulo the two scalar
+directions for every hybrid product.
+
+An independent-leg equivalence identifies these derived Lie
+algebras and intertwines each leg representation. Restriction
+to an individual simple ideal gives copies of just its
+one-factor representation, with multiplicity contributed by
+the other factors. For a mixed trace factor the first-leg
+representation contains a trivial summand and a nontrivial
+adjoint summand; the other factors have nontrivial irreducible
+first-leg representation and no trivial summand. This separates
+the mixed and non-mixed types. On the mixed side the ideal and
+the dimension of the form-leg irreducible constituent distinguish
+the symmetric from the exterior type at fixed size. On the
+non-mixed side the ideal type and the one-factor dimension
+distinguish the listed factors. To check low-rank coincidences:
+$\mathfrak{so}_3\simeq\mathfrak{sl}_2$ occurs only on the
+real size-three side in this portion of the list;
+$\mathfrak{so}_5\simeq\mathfrak{sp}_4$ has no competing
+quaternionic size two; and the $\mathfrak{so}_6\simeq
+\mathfrak{sl}_4$ module has dimension $20$, with the complex
+size-four tensor already replaced by $P$. The $A_2$ defining
+volume module has dimension $3$, not the adjoint dimension
+$8$. The $A_5$ Pfaffian module has dimension $15$, not the
+adjoint dimension $35$. The exceptional Cartan and traceless
+Albert ideals are of distinct Lie types. Thus the permutation
+of ideals preserves the expanded labels.
+
+For stabilizers, it remains to determine which diagram
+automorphisms of the identified ideals are possible. The
+classical complex traceless module is adjoint, and transpose
+preserves its cubic and implements its nontrivial diagram
+action. In real even size the orthogonal reflection acts on
+the traceless symmetric-square module and implements the
+diagram involution. At $D_4$ the highest weight is twice the
+vector-node weight, so only the transposition fixing that
+node is possible, not triality. At $D_3=A_3$ the same reflection
+gives the diagram involution. Real odd size, the symplectic
+types, and $F_4$ have no nontrivial diagram action. The
+defining $A_2$ module of $D$, the exterior-square $A_5$
+module of $P$, and the minuscule $E_6$ module of $E$
+are exchanged with inequivalent duals by their respective
+nontrivial diagram involution, so these have no such action.
+For mixed factors the only allowed nontrivial action is the
+$V_4$ Hodge involution in Theorem~\ref{thm:mixed-full-stab}.
+All the allowed actions have the stated involutive
+representatives. After composing with these representatives,
+factor permutations and connected inner actions, a stabilizer
+centralizes all simple ideals. Schur's lemma on the second
+and third legs, followed by conciseness on the first, leaves
+exactly a scalar triple. This also proves that the only
+relations in the component group are the displayed
+permutation and involution relations.
+
+Each irreducible diagonal factor has uniform marginals in
+unitary bases for its compact group; $D$ does as well.
+The mixed trace factors have the explicit whitening in
+Theorem~\ref{thm:mixed-stab}. Hence all products are
+projectively polystable. By the same special-linear invariant
+argument as in Theorem~\ref{thm:mixed-stab}, a same-format
+degeneration to another such product is between equivalent
+orbits. Permuting identical factors yields an equivalence,
+and equality, cancellation and repetition of expanded
+multisets give the catalyst and power claims.
+\end{proof}
+
+\begin{lemma}[Centroid amplification by an arbitrary concise catalyst]\label{lem:catalyst-centroid}
+Let $T,C$ be concise complex three-tensors. Suppose
+$L_i(T)\cap L_j(T)=\C T$ for $i\ne j$, and suppose $T$ is
+critical (all single-leg marginals scalar) in the chosen bases.
+Write $\mathfrak g$ for the affine infinitesimal stabilizer of
+$T$ in the product of the three special-linear Lie algebras,
+and $\mathfrak h$ for the affine infinitesimal stabilizer of
+$C$ in the three general-linear Lie algebras.
+Put $D=L_1(C)\cap L_2(C)\cap L_3(C)$, identified with the
+centroid of $C$. Then the affine stabilizer Lie algebra of
+$T\boxtimes C$ is
+\[
+             (\mathfrak g\otimes D)\rtimes\mathfrak h.
+\]
+If $\mathfrak g$ is semisimple and $D$ has $s$ primitive
+idempotents, its semisimple quotient is
+$\mathfrak g^{\oplus s}\oplus(\mathfrak h/\operatorname{rad}\mathfrak h)$.
+In particular, $s\ge1$, even if $C$ is not polystable.
+\end{lemma}
+\begin{proof}
+Let $U_i\subset L_i(T)$ be the image of the traceless operators.
+The scalar marginal implies $U_i\perp T$, so these are pairwise
+disjoint and $L_i(T)=\C T\oplus U_i$. Under the grouping,
+$L_i(T\boxtimes C)=L_i(T)\otimes L_i(C)$. Project relations to the
+direct summands having first component in $\C T$ or $T^\perp$.
+The former are exactly $\mathfrak h$. For the latter first
+allow coefficient space equal to the whole ambient space of $C$.
+By exactness of tensor product over $\C$ the kernel is $K$ tensored
+with that space, where $K=\ker(\bigoplus_i U_i\to\sum_i U_i)$.
+Each coordinate projection $K\to U_i$ is injective: a vector with
+that coordinate zero gives a relation in the other two disjoint
+spaces. Reinstating the $i$th coefficient restriction $L_i(C)$
+therefore restricts the kernel to $K\otimes L_i(C)$.
+Intersecting all three gives $K\otimes D$. Contraction identifies
+$K$ with $\mathfrak g$.
+
+For $d\in D$ let $d_i$ be its unique representing operator on
+leg $i$. These triples form a unital commutative algebra:
+for $d,e$ the equal actions can be moved through distinct legs,
+showing $d_i e_i C=e_i d_i C$ and that the action of the product
+is independent of $i$. Explicitly, for distinct $i,j,k$,
+$d_i e_i C=e_j d_i C=e_j d_k C=d_k e_i C=e_i d_i C$;
+moving through a third leg also gives equality with $d_j e_j C$.
+Concision then gives equality at the operator level.
+The two vector space summands act by the tuples
+$(A_i\otimes d_i)_i$ and $(I\otimes Z_i)_i$ respectively.
+The first bracket is $[A,B]\otimes de$. The second acts on $D$
+by derivations $d_i\mapsto[Z_i,d_i]$: applying the total $Z$
+action to the common value $d_i C$ verifies the centroid
+identities for the commutators. This proves the asserted
+semidirect product.
+
+For the last assertion the nilradical $N$ of the finite
+commutative algebra $D$ is invariant under these derivations
+(for instance exponentiate the derivation and use invariance
+under every algebra automorphism). Also $D/N\simeq\C^s$ and
+its derivations are zero since they annihilate its idempotents.
+Thus $\mathfrak g\otimes N$ is a nilpotent ideal (iterated
+brackets are in the corresponding powers of $N$), and after
+quotienting it out the two factors commute. Taking the
+semisimple quotient gives the formula.
+\end{proof}
+
+\begin{lemma}[Instability reduction for a common catalyst]\label{lem:unstable-catalyst}
+Let $T_1,T_2$ be critical tensors of the same local dimensions
+$d_i$, over $\C$. For each $T_j$ assume a subgroup of its
+special-linear stabilizer acts irreducibly on each leg.
+Let $C\ne0$ be any common tensor of the same order.
+If $[T_1\boxtimes C]$ degenerates to $[T_2\boxtimes C]$ in the
+same format, there is a nonzero common tensor $C_*$ such that
+$T_1\boxtimes C_*$ and $T_2\boxtimes C_*$ are equivalent.
+The effective local dimensions of $C_*$ may be smaller than
+those of $C$.
+\end{lemma}
+\begin{proof}
+Write $W_i$ for the catalyst legs, $c_i=\dim W_i$, and use
+the product of special-linear groups on the grouped legs.
+Its projective orbits agree with the general-linear projective
+orbits. Use the trace norm on cocharacters there, and the
+weighted norm $\sum_i d_i\operatorname{tr}(\mu_i^2)$ on
+cocharacters of $\prod_i\operatorname{SL}(W_i)$, writing
+$\mu_i$ also for the Hermitian weight operator in a unitary
+weight basis. The lift of $\mu$ is
+$\lambda_i=I_{d_i}\otimes\mu_i$ and preserves that norm and
+every weight on $T_j\boxtimes C$.
+
+If $C$ is semistable, choose a nonzero polystable $C_*$ in its
+projective semistable orbit closure. In critical representatives
+the product marginals are tensor products, so both
+$[T_j\boxtimes C_*]$ are polystable. They represent the unique
+closed orbits in the corresponding semistable orbit closures.
+The given degeneration implies equality in the ordinary
+projective GIT quotient, hence equivalence as claimed.
+
+Suppose $C$ is unstable. We first check that an optimal
+cocharacter for $C$ lifts to an optimal cocharacter of each
+product. Kempf's optimal-parabolic theorem~\cite{Kempf78}
+makes the optimal flag on each grouped leg invariant under
+every element fixing the tensor. In particular it is invariant
+under the subgroup acting irreducibly on the first factor of
+that leg and trivially on the catalyst. Its invariant subspaces
+are exactly $V_i\otimes F$ for subspaces $F\subset W_i$:
+the isotypic representation is a sum of copies of its simple
+module, whose endomorphisms are scalars. Therefore the optimal
+weighted flag is split by a lifted cocharacter (the local
+trace-zero equations descend after dividing by $d_i$).
+The minimum weight depends only on the weighted filtrations.
+Since lifts preserve the norm and the weight minimum, the
+optimized quotient on each product equals that on $C$.
+Fix one optimal $\mu$ of $C$, take orthogonal weight
+decompositions in the catalyst legs, and set
+$m=m(C,\mu)>0$, the minimum support weight. Both products
+now have the same optimal $\lambda$, flag parabolic $P$, and
+minimal weight $m$.
+
+We record why a degeneration between these two points gives
+a degeneration between their weight-$m$ parts for the common
+Levi $L=Z_G(\lambda)$. The incidence space of a flag
+of that type together with a line in its weight-$\ge m$
+filtration is closed in the product of the flag variety and
+projective tensor space. Its fiber over either tensor line
+is a singleton: any such flag yields a cocharacter with
+the same norm and weight at least $m$, hence is optimal and
+has the unique Kempf parabolic. Thus for any sequence
+$g_n[T_1\boxtimes C]\to[T_2\boxtimes C]$ the flags
+$g_nP$ tend to $P$, by compactness. A local section of $G\to G/P$
+near $P$ gives $h_n\to I$ with $h_nP=g_nP$ and hence
+$h_n^{-1}g_n\in P$. On weight $m$, the unipotent radical
+acts trivially on the quotient of the weight-$\ge m$
+filtration by the higher weights. Taking the weight-$m$
+projective component, defined at the limit, now gives
+$[T_1\boxtimes C_0]\rightsquigarrow_L[T_2\boxtimes C_0]$,
+where $C_0$ is the nonzero weight-$m$ part of $C$.
+
+For clarity, the needed semistable quotient on this leading
+space uses a shifted linearization. On $Z_{\prod\operatorname{SL}(W_i)}(\mu)$
+shift the O(1) linearization rationally by the functional
+$\nu\mapsto m\langle\mu,\nu\rangle_d/\|\mu\|_d^2$
+(clear denominators for an integral linearization). Indeed,
+for any commuting integral cocharacter $\nu$, optimality
+of $\mu$ applied to $\mu+\varepsilon\nu$ for small positive
+rational $\varepsilon$ yields
+\[
+ m(C_0,\nu)\le
+ m\langle\mu,\nu\rangle_d/\|\mu\|_d^2 .
+\]
+Here the weight-$m$ summands still determine the minimum for
+small $\varepsilon$. This is the Hilbert--Mumford semistability
+criterion for the shifted action. The same argument applies to
+the larger Levi with the ordinary trace pairing and $\lambda$.
+These are the standard projective leading-space and shifted
+Kempf--Ness constructions~\cite{Hoskins14}.
+Take $C_*$ in the unique closed orbit inside the shifted semistable
+closure of $[C_0]$ and choose a shifted moment-zero representative.
+Its normalized block marginals are
+\[
+ \rho_i(C_*)=I_{c_i}/c_i+
+                 \frac{m d_i}{\|\mu\|_d^2}\,\mu_i .
+\]
+Indeed off-block entries vanish for a homogeneous $\mu$-weight
+tensor, and pairing the diagonal blocks against traceless
+block-Hermitian operators gives the shift; trace one fixes the
+scalar. Tensoring with the critical marginal $I_{d_i}/d_i$
+gives exactly the larger-Levi moment target
+$I_{d_i c_i}/(d_i c_i)+(m/\|\lambda\|^2)\lambda_i$.
+In particular the two products with $C_*$ are polystable for
+the larger shifted action. Lifting the smaller Levi into $L$
+puts them in the respective semistable orbit closures of the
+two leading lines. The leading-space degeneration just proved
+identifies their points in the larger-Levi shifted quotient,
+so their unique polystable orbits coincide. This proves the
+claimed projective equivalence, and hence ordinary equivalence
+by absorbing a nonzero scalar in one local map.
+If $C_*$ is not concise, restriction to its three flattening
+supports preserves this equivalence.
+\end{proof}
+
+\begin{corollary}[Growing antichains with maximal subrank and rank separation]\label{cor:jordan-antichain}
+Let $F$ denote the $9$-dimensional determinant tensor, so
+$F\simeq D^{\boxtimes2}$. For $k\ge1$ define
+\[
+  X_{k,j}=E^{\boxtimes 2j}\boxtimes F^{\boxtimes 3(k-j)},
+  \qquad 0\le j\le k.
+\]
+The $k+1$ tensors have the same square format of local dimension
+$729^k$, exact asymptotic subrank $729^k$, and
+\[
+   \Rtilde_\C(X_{k,j})>729^k(11/10)^{6k/5}.
+\]
+After any common positive power and any common nonzero
+catalyst, different members admit no same-format degeneration
+in either direction.
+\end{corollary}
+\begin{proof}
+The two base cubics are tight with full asymptotic subrank by
+Theorem~\ref{thm:jordan-four}. Multiplication of subrank lower
+bounds and the common flattening upper bound give the claimed
+subrank. In Strassen's asymptotic spectrum every spectral point
+evaluates each base factor at least at its asymptotic subrank,
+and some spectral point gives the asymptotic rank (or use
+a strict-near-maximizer). The two rank-to-subrank ratios are
+strictly greater than $11/10$: for $F$ use $(11/10)^6<2$,
+and for $E$ use $29.86649>27(11/10)$. Choose the spectral
+point for whichever type occurs more often. Its value on the
+product exceeds $729^k(11/10)^{\max(2j,3(k-j))}$, and the
+exponent is at least $6k/5$. The signatures have exactly
+$2j$ Cartan factors and $6(k-j)$ alternating volume factors.
+For any common positive power $m$, the product $X_{k,j}^{\boxtimes m}$
+is critical and still has scalar pairwise intersections.
+Indeed intersections of the two grouped action spaces are
+the tensor products of their one-factor intersections.
+Its special-linear stabilizer Lie algebra is
+$\mathfrak e_6^{\oplus 2jm}\oplus\mathfrak{sl}_3^{\oplus 6(k-j)m}$
+by Theorem~\ref{thm:hybrid}. Lemma~\ref{lem:catalyst-centroid}
+shows that the unknown catalyst contributes the same multiset
+of simple ideals on both sides and multiplies the Cartan
+multiplicity by its positive number $s$ of centroid blocks.
+Thus distinct values of $j$ give different $E_6$ multiplicities.
+For degeneration, the product groups with one
+$E_6$ acting on each Cartan factor and one common-leg
+$\operatorname{SL}_3$ acting on each volume factor have irreducible
+representations on each local leg and fix the tensors exactly.
+Lemma~\ref{lem:unstable-catalyst} would give equivalence with a
+possibly different common nonzero catalyst $C_*$.
+After restricting $C_*$ to its flattening supports, the same
+$E_6$ count rules out this equivalence.
+For a nonconcise initial catalyst we may first restrict to its
+supports: apply fixed projections to the common target support
+along a convergent sequence of local transforms. Near the
+full-support limit the restricted local maps are invertible
+by full flattening ranks, so the degeneration persists in
+the intrinsic dimensions. The result does not rule out
+non-common catalysts, unequal powers or smaller-format
+conversions.
+\end{proof}
+
+\section{Bosonic Quantum States, Asymptotic Waring Rank, and SLOCC Irreversibility}
+
+\begin{corollary}[Asymptotic Waring rank and bosonic SLOCC irreversibility]\label{cor:quantum}
+Let $\mathcal{J}$ be any simple Euclidean Jordan algebra in Theorems~\ref{thm:spin}, \ref{thm:Mn}, \ref{thm:SymH}, or~\ref{thm:albert} with $\Rtilde_\C(T_{\mathcal{J}}) > d = \dim\mathcal{J}$, or let $T = \det_{\mathfrak{h}_3(\OO)_\C}$ ($d=27$).
+\begin{enumerate}
+\item \emph{Asymptotic Waring rank.} Symmetrizing a rank-one term in three legs yields a linear combination of at most four symmetric cubes by polarization over $\C$. Applied to every grouped tensor power this proves $\RS=\Rtilde_\C$, not merely the lower bound. Because $T \in \Sym^3(\C^d)$ is totally symmetric, its asymptotic Waring rank satisfies $\RS(F_T) \ge \Rtilde_\C(T) > d$; in particular, $\RS(\tr(X^3)) = \Theta(n^{\omega(\C)})$ with exponent $\omega(\C) \ge 9/4$ on $M_n(\C)^+$, $\Sym_n(\C)$, and $\Herm_n(\HH)_\C$, and $\RS(\det_{\mathfrak{h}_3(\OO)_\C}) \ge 29.86649 > 27$.
+\item \emph{Strict asymptotic SLOCC irreversibility.} Let $|\Psi_T\rangle \in \Sym^3(\C^d)$ be the normalized bosonic tripartite pure state defined by $T$. Because $\Qtilde_\C(|\Psi_T\rangle) \le F_{(1/3,1/3,1/3)}(|\Psi_T\rangle) \le d < \Rtilde_\C(|\Psi_T\rangle)$, every such bosonic state is strictly asymptotically SLOCC-irreversible:
+\[
+\omega(\GHZ_2, |\Psi_T\rangle)\cdot \omega(|\Psi_T\rangle, \GHZ_2) = \frac{\log_2 \Rtilde_\C(|\Psi_T\rangle)}{\log_2 \Qtilde_\C(|\Psi_T\rangle)} > 1.
+\]
+For $|\Psi_{M_n(\C)^+}\rangle$, $|\Psi_{\Sym_n(\C)}\rangle$, and $|\Psi_{\Herm_n(\HH)_\C}\rangle$, the rank-to-subrank ratio grows polynomially as $\Rtilde_\C / \Qtilde_\C = \Omega(n^{\omega(\C)-2}) = \Omega(d^{(\omega(\C)-2)/2}) \ge \Omega(d^{1/8})$.
+\item \emph{Blindness of all quantum functionals.} By Schur's lemma, the local marginal of $|D_{(1,1,1)}\rangle$ is $I_3/3$ by direct partial trace. For the other states in this assertion, $\mathrm{Aut}(\mathcal{J}_\R)$ on the irreducible traceless subspace $\mathcal{J}^0$ (such as $\SU(n)$ on the $d$-symbol state $|\Psi_{M_n^+,0}\rangle$ and $F_4$ on $|\Psi_{\mathfrak{h}_3(\OO)^0}\rangle$), and compact $E_6$ on $|\Psi_{E_6}\rangle \in \Sym^3(\C^{27})$ force all three single-party reduced density matrices to be exactly maximally mixed: $\rho_A = \rho_B = \rho_C = \frac{1}{D} I_D$. We use this only for the irreducible traceless representations in the proved ranges and the Cartan state, not for full Jordan tensors with a scalar summand. Consequently, every flattening rank and every CVZ quantum functional $F_\theta$ equals $D$, whereas our Euclidean bounds prove $\Rtilde_\C > D$.
+\end{enumerate}
+\end{corollary}
+
+\section{Independent Verification}
+The script \texttt{verify\_rank\_four.py} checks the three size-four polynomial identities on coefficient-determining integer grids. The script \texttt{verify\_triality.py} checks the exceptional marginals and full classical dimensions.
+The independent-leg, common-leg, and centroid rank calculations in Theorem~\ref{thm:albert-nontight}, and all Pauli support coefficients, have separate exact checks in \texttt{verify\_stabilizer.py}.
+The script \texttt{verify\_five\_grade.py} checks the five-grade results and torus supports, including integer-root comparisons and matrix identities.
+The script \texttt{verify\_hybrid\_stabilizers.py} checks the volume factorization on all matrix-unit triples, modular Lie and centroid nullities for the volume and Pfaffian primitives, integer antichain comparisons, the centroid amplification of alternating volume by GHZ and W catalysts, and exact shifted marginal identities for the unstable W example.
+
+The script \texttt{verify\_strengthened.py} bounds logarithms by rational intervals and checks the four nested witnesses and dimensional comparisons exactly. The original octonion and Clifford numerical diagnostics are retained in \texttt{verify\_round17.py}; their previous numerical bounds are superseded. No Lean formalization is claimed.
+
+\begin{thebibliography}{99}
+\bibitem{MilneLAG} J. S. Milne, \emph{Lie algebras, algebraic groups, and Lie groups}, course notes, Chapter I, Sections 8--9, \url{https://jmilne.org/math/CourseNotes/LAG.pdf}.
+\bibitem{SpringerVeldkamp} T.~A.~Springer and F.~D.~Veldkamp, \emph{Octonions, Jordan Algebras and Exceptional Groups}, Springer, 2000, Theorem~7.3.2, \url{https://doi.org/10.1007/978-3-662-12622-6}.
+\bibitem{Chow1949} W.-L. Chow, \emph{On the geometry of algebraic homogeneous spaces}, Ann. of Math. \textbf{50} (1949), 32--67.
+\bibitem{BradlowSchaposnik16} S.~B. Bradlow and L.~P. Schaposnik, \emph{Higgs bundles and exceptional isogenies}, Res. Math. Sci. \textbf{3} (2016), 14, \url{https://doi.org/10.1186/s40687-016-0062-0}.
+\bibitem{FerraraGimonKallosh06} S.~Ferrara, E.~G. Gimon, and R.~Kallosh, \emph{Magic supergravities, \(N=8\), and black hole composites}, Phys. Rev. D \textbf{74} (2006), 125018, \url{https://arxiv.org/abs/hep-th/0606211}.
+\bibitem{Jacobson68} N.~Jacobson, \emph{Structure and Representations of Jordan Algebras}, American Mathematical Society Colloquium Publications \textbf{39}, 1968.
+\bibitem{WangExterior26} JustSomePaper research program, \emph{Asymptotic rank, Kronecker scaling exponents, and exponential asymptotic SLOCC irreversibility of fermionic exterior-multiplication and balanced tripartitioning tensors}, repository preprint, December 13, 2026, Theorem 3.1 (a paper in the same collection).
+\bibitem{CGLVW20} A.~Conner, F.~Gesmundo, J.~M. Landsberg, E.~Ventura, and Y.~Wang, \emph{Towards a geometric approach to Strassen's asymptotic rank conjecture}, Collect. Math. \textbf{72} (2021), 63--86, \url{https://arxiv.org/abs/1811.05511}.
+\bibitem{GaribaldiGuralnick15} S.~Garibaldi and R.~M. Guralnick, \emph{Simple groups stabilizing polynomials}, Forum Math. Pi \textbf{3} (2015), e3, \url{https://arxiv.org/abs/1309.6611}.
+\bibitem{BGOWW18} P.~B\"urgisser, A.~Garg, R.~Oliveira, M.~Walter, and A.~Wigderson, \emph{Alternating minimization, scaling algorithms, and the null-cone problem from invariant theory}, ITCS 2018, \url{https://doi.org/10.4230/LIPIcs.ITCS.2018.24}.
+\bibitem{DraperMartin07} C.~Draper Fontanals and C.~Mart\'in Gonz\'alez, \emph{Gradings on the Albert algebra and on \(\mathfrak f_4\)}, Rev. Mat. Iberoam. \textbf{25} (2009), 841--908, \url{https://arxiv.org/abs/math/0703840}.
+\bibitem{KSS18} R.~Kleinberg, W.~Sawin, and D.~E. Speyer, \emph{The growth rate of tri-colored sum-free sets}, Discrete Anal. (2018), Paper 12, \url{https://arxiv.org/abs/1607.00047}.
+\bibitem{AL24} J.~Alman and B.~Li, \emph{Asymptotic rank speedup theorems, revisited}, Computational Complexity Conference (CCC 2026).
+\bibitem{Baez02} J.~C. Baez, \emph{The octonions}, Bull. Amer. Math. Soc. \textbf{39} (2002), 145--205, especially the Spin(8) triality construction.
+\bibitem{Borsten10} L.~Borsten, D.~Dahanayake, M.~J.~Duff, W.~Rubens, and H.~Ebrahim, \emph{Freudenthal triple classification of three-qubit entanglement}, Phys.\ Rev.\ A \textbf{80} (2009), 032326.
+\bibitem{CVZ19} M.~Christandl, P.~Vrana, and J.~Zuiddam, \emph{Asymptotic tensor rank of graph tensors: beyond matrix multiplication}, Comput.\ Complex.\ \textbf{28} (2019), 57--81.
+\bibitem{CVZ23} M.~Christandl, P.~Vrana, and J.~Zuiddam, \emph{Universal points in the asymptotic spectrum of tensors}, J.\ Amer.\ Math.\ Soc.\ \textbf{36} (2023), 31--79.
+\bibitem{CW90} D.~Coppersmith and S.~Winograd, \emph{Matrix multiplication via arithmetic progressions}, J.\ Symbolic Comput.\ \textbf{9} (1990), 251--280.
+\bibitem{DuffFerrara07} M.~J.~Duff and S.~Ferrara, \emph{$E_6$ and the bipartite entanglement of three qutrits}, Phys.\ Rev.\ D \textbf{76} (2007), 124023.
+\bibitem{JNW34} P.~Jordan, J.~von Neumann, and E.~Wigner, \emph{On an algebraic generalization of the quantum mechanical formalism}, Ann.\ of Math.\ \textbf{35} (1934), 29--64.
+\bibitem{OpenAI379} OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors}, Preprint (Nov.\ 24, 2026), \url{https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}.
+\bibitem{Str88} V.~Strassen, \emph{The asymptotic spectrum of tensors}, J.\ Reine Angew.\ Math.\ \textbf{384} (1988), 102--152.
+\bibitem{Str91} V.~Strassen, \emph{Degeneration and complexity of bilinear maps: some asymptotic spectra}, J.\ Reine Angew.\ Math.\ \textbf{413} (1991), 127--180.
+\bibitem{Str94} V.~Strassen, \emph{Algebra and complexity}, First European Congress of Mathematics (1994), 429--446.
+\bibitem{VC15} P.~Vrana and M.~Christandl, \emph{Asymptotic entanglement transformation between W and GHZ states}, J.\ Math.\ Phys.\ \textbf{56} (2015), 022204.
+\bibitem{Zhou26} X.~Zhou, \emph{Asymptotic spectral geometry and the complexity of tensors}, arXiv:2611.38525v3 (Dec.\ 8, 2026).
+\bibitem{Kempf78} G. R. Kempf, \emph{Instability in invariant theory}, Ann. of Math. 108 (1978), 299--316. \url{https://annals.math.princeton.edu/1978/108-2/p04}.
+
+\bibitem{Hoskins14} V. Hoskins, \emph{Stratifications associated to reductive group actions on affine spaces}, Quart. J. Math. 65 (2014), 1011--1047, Proposition 2.18 and its projective antecedents. \url{https://doi.org/10.1093/qmath/hat046}.
+
+\end{thebibliography}
+
+\end{document}
+

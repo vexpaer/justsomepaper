@@ -4,7 +4,7 @@
 - **Status**: Complete analytic proof + independent symbolic/numerical verification (`verify_sniep5.py`)
 - **Priority**: 🟡 Provisional first (see [`PRIORITY.md`](PRIORITY.md))
 - **Formalization status**: **Lean 4.33.1 end-to-end verified + CI** ([`lean/README.md`](lean/README.md), [`lean/lake_build.log`](lean/lake_build.log), [`.github/workflows/sniep-5x5-sharp-low-trace-bound-lean.yml`](../../.github/workflows/sniep-5x5-sharp-low-trace-bound-lean.yml)) — standalone zero-Mathlib package (`Sniep5SharpBound`, 7 `.lean` files, 5,338 lines, 217 `theorem`/`lemma` declarations, **65** axiom-audited flagship theorems, 0 `sorry`, 0 `admit`, 0 `native_decide`, 0 `unsafe`, 0 warnings, standard axioms only; includes kernel `by decide` classification of all $2^{10}=1024$ 5-vertex graphs and all proper connected spanning subgraphs of $\overline{C_5}$, full $5\times 5$ KKT/irreducibility and $P_5$/$C_5$ back-substitution rank-nullity bridges, $S=0$ continuity limit, pentagram vector & winding-number lock, and diagonal equality rigidity). Classical real-analytic interfaces (Perron–Frobenius, Weyl/Cauchy interlacing, KKT existence, $\arccos$ monotonicity) remain transparently parameterized and proved in `paper.tex`.
-- **O.W.L. Rating (v1.3, provisional)**: 🐦‍🔥 **O** (93 — see [`RATING.md`](RATING.md))
+- **O.W.L. Rating (v1.3, provisional)**: 🐈 **E** (82 — see [`RATING.md`](RATING.md))
 
 ## Main Result
 

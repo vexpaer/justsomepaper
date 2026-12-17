@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Exact Asymptotic GHZ Entanglement Cost of Toroidal, Prism, and Möbius Quantum Networks: Sharp Parity Transitions via Euclidean Spectral Geometry"
+authors:
+  - family-names: "Wang"
+    given-names: "Ximing"
+    alias: "vexpaer"
+date-released: "2026-12-14"
+url: "https://github.com/vexpaer/justsomepaper/tree/main/papers/toroidal-prism-mobius-quantum-networks-asymptotic-rank"
+keywords:
+  - asymptotic rank
+  - quantum networks
+  - GHZ entanglement cost
+  - Strassen asymptotic spectrum
+  - Euclidean spectral geometry
+  - toroidal lattices
+  - prism graphs
+  - Möbius ladders
+  - antiprisms
+  - icosahedron

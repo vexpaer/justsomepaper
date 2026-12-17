@@ -3,6 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[colorlinks=true,allcolors=blue]{hyperref}
 \hypersetup{pdftitle={Exact zero-error entanglement cost of isotropic states},pdfauthor={Ximing Wang}}
+\numberwithin{equation}{section}
 \newtheorem{theorem}{Theorem}
 \newtheorem{corollary}[theorem]{Corollary}
 \newcommand{\Tr}{\operatorname{Tr}}
@@ -10,7 +11,7 @@
 \newcommand{\diag}{\operatorname{diag}}
 \title{Exact zero-error entanglement cost of isotropic states\\and finite Schmidt-number thresholds}
 \author{Ximing Wang}
-\date{December 10, 2026}
+\date{December 11, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -39,7 +40,33 @@ Separately, we correct the two-copy rank-three threshold predicted by
 Terhal and Horodecki, show a strict three-copy gap between coherent and
 isotropic rank-three thresholds, and determine the full-Schmidt-number
 transition for arbitrary isotropic products and sharp weighted
-rank-deficiency witnesses.
+rank-deficiency witnesses. For every equal-qubit block length, a
+spin-flip parity witness and an exact diagonal ensemble give the
+sharp threshold at three quarters of the full Schmidt dimension,
+with a rigid Schmidt spectrum at the boundary. We extend the parity
+threshold to nearby heterogeneous products and characterize when it is
+sharp for three unequal qubit factors, and determine the exact rank-six threshold on every ray with two equal larger odds. At rank \(2^n-2\), an explicit
+root determines the threshold to all algebraic orders, and the remaining
+superexponentially small gap is bounded on both sides. For all three-factor
+qubit isotropic products we obtain an exact rank-six criterion over
+twelve fixed Pauli profiles, with constructive attainment and a
+converse over arbitrary quantum kernels.
+We also give the exact factor-width-five threshold at every block
+length: a parity formula for four or more copies and a distinct
+algebraic endpoint for three copies. The unrestricted quantum
+rank-three and rank-five thresholds for three copies are bracketed,
+not classified by that formula.
+We settle the unrestricted rank-six cutoff at every equal-qubit
+block length, together with a heterogeneous four-copy neighborhood.
+The factor-width-seven cutoff is exact at every length, and the
+four-copy coherence and quantum thresholds differ at ranks six and
+seven (the unrestricted rank-seven cutoff is not determined).
+For unrestricted Schmidt number three, five, and seven, the
+joint Bell bound becomes exact for respectively at least five,
+seven, and thirty-four copies. The same cutoffs hold locally for
+unequal fidelities. Full-mask interior also lifts the diagonal
+parity boundaries to nearby unequal factors and gives strict
+quantum advantages at all parity-saturated lengths.
 \end{abstract}
 
 \section{Notation and the two-qubit classification}
@@ -1423,7 +1450,1906 @@ row-sum bound, and teleportation gives the upper limit \(\log_2 d\).
 This construction does not fill the projector kernel or claim a
 full-rank robustness result.
 
+\clearpage
+\section{An exact three-quarter Schmidt-number threshold at every block length}
+\label{sec:threequarters}
+The product-fidelity test of Terhal and Horodecki~\cite{TH} is not sharp
+at this non-power-of-two rank. We give a different converse that uses
+all nonidentity even Pauli sectors of an arbitrary quantum seed, and
+a matching ensemble that uses only diagonal seeds.
+
+\begin{theorem}[Three-quarter threshold and boundary rigidity]
+\label{thm:threequarters}
+Let \(n\ge2\), \(D=2^n\), \(k=D/4\), and let the local factors have equal
+fidelity \(F\in[0,1]\). Put
+\[
+ O_n(t)=\sum_{j\ {\rm odd}}\binom nj t^j,\qquad
+ E_n(t)=\sum_{j\ge2,\ j\ {\rm even}}\binom nj t^j .
+\]
+There is a unique \(t_n>0\) with
+\[
+ \sqrt{2O_n(t_n)}+\sqrt{E_n(t_n)}=1 .
+\]
+Then \(\SN(\rho_2(F)^{\otimes n})\le3k\) if and only if
+\(F\le F_n=(1+t_n)^{-1}\). On the boundary every pure-state decomposition
+using rank at most \(3k\) uses rank exactly \(3k\), with the same vector
+of squared Schmidt coefficients up to permutation. Let
+\(z=2\sqrt{E_n(t_n)}/(1-\sqrt{E_n(t_n)})\) and
+\(L=k[4+2(1+z)^2]\). That vector has \(k\) entries of \(4/L\) and
+\(2k\) entries of \((1+z)^2/L\).
+\end{theorem}
+
+\paragraph{A sharp weighted quantum witness.}
+In the Hilbert--Schmidt space of \(D\times D\) matrices, let \(I_0=I/\sqrt D\).
+Write \(p_0=|\langle I_0,X\rangle|^2\) and \(p_e=\|\Pi_e X\|_2^2\) for a
+unit coefficient matrix \(X\), with \(\Pi_e\) the projection onto
+nonidentity even-weight Pauli strings. Under vectorization
+\(M\mapsto\sum_{ij}M_{ij}|i\rangle|j\rangle\), these are sums of Bell-sector
+probabilities. The pure-state Schmidt rank is the rank of \(X\).
+
+For the moment allow \(1\le k\le D/2\). If \(\operatorname{rank}X\le D-k\),
+choose a rank-\(k\) orthogonal projection \(P\) with \(XP=0\), so
+\(\langle P,X\rangle=0\). Let \(\widetilde P=Y^{\otimes n}\overline
+P\,Y^{\otimes n}\), where \(Y\) is the Pauli \(Y\) and the conjugation is
+in the computational basis. The map sends a Hermitian Pauli string
+of weight \(j\) to \((-1)^j\) times itself; the Pauli coefficients of
+\(P\) are real. Consequently, with \(a=k^2/D\),
+\[
+ \|\Pi_e P\|_2^2=(k+\Tr(P\widetilde P))/2-a\ \ge\ k/2-a=:u,
+\]
+because \(\widetilde P\) is an orthogonal projection. This is the zeroth shadow inequality in Pauli notation~\cite{RainsShadow}.
+For \(0<y<1\) set
+\[
+ \lambda=1-\frac{a}{k-yu},\qquad b=\frac{y\lambda}{1-y},\qquad
+ A=\lambda\,\mathrm{Id}+b\Pi_e,\qquad
+ \kappa=\frac{k/\sqrt D}{k-yu}.
+\]
+Here \(\mathrm{Id}\) acts on the matrix space, \(\lambda>0\), and
+\(A^{-1}=(\mathrm{Id}-y\Pi_e)/\lambda\). Direct expansion gives
+\[
+ \|A^{-1/2}(I_0-\kappa P)\|_2^2
+ \le \frac{1-2\kappa k/\sqrt D+\kappa^2(k-yu)}{\lambda}=1 .
+\]
+By Cauchy--Schwarz, \(p_0\le \|A^{1/2}X\|_2^2=\lambda+bp_e\).
+This inequality passes to mixtures of pure states of rank at most
+\(D-k\). It acts on the original quantum state and assumes neither
+diagonality nor Hermiticity of its seeds.
+
+If \(P\widetilde P=0\), the matrix
+\[
+ X_P=I_0-\kappa P+\kappa y\Pi_eP
+     =\lambda A^{-1}(I_0-\kappa P)
+\]
+annihilates \(P\) on the right: use
+\(\Pi_eP=(P+\widetilde P)/2-(k/D)I\) and substitute \(\kappa\).
+It saturates after normalization. Such \(P\) exists: take \(k\)
+computational words, no two bitwise complementary. Conversely, any
+nonzero saturated unit seed has \(\Tr(P\widetilde P)=0\) and is a nonzero
+multiple of \(X_P\), by equality in both bounds. Trace zero for the product
+of two projections implies \(P\widetilde P=0\). The scalar for a given
+\(X\) is fixed by its identity overlap, since
+\(\langle I_0,X_P\rangle=\lambda\) independent of \(P\).
+Thus \(P\) is uniquely determined by \(X\) using invertibility of \(A\).
+In particular no seed of rank below \(D-k\) saturates, as such a seed
+would have multiple rank-\(k\) subprojections in its kernel.
+
+\paragraph{Explicit tight seeds at \(k=D/4\).}
+Put \(z=1-y\), so
+\(\lambda=(2+z)/(3+z)\) and \(\kappa=4/[\sqrt D(3+z)]\).
+For two distinct odd subsets \(S,T\subseteq[n]\), take
+\(P=(I+Z^S)(I+Z^T)/4\), where \(Z^S\) acts by \(Z\) on \(S\) and
+by \(I\) elsewhere. These two independent commuting sign constraints
+give rank \(D/4\); the spin flip reverses both signs, so the projections
+are disjoint. In the orthonormal Pauli basis the equality seed has,
+in masks \(\varnothing,S,T,S\mathbin{\triangle}T\), respective
+coefficients \(\lambda,-1/(3+z),-1/(3+z),-z/(3+z)\), and zero
+elsewhere. Normalizing leaves fixed ratios to \(p_0\) of
+\(1/(2+z)^2\) per odd mask and \(z^2/(2+z)^2\) at the nonempty
+even mask. All these seeds have the same norm.
+
+For a qubit isotropic product the total Pauli-sector mass at weight
+\(j\) is \(\binom nj F^{n-j}(1-F)^j\). Thus the desired ratios
+to \(p_0\) at odd and nonidentity even weights are \(O_n(t)\) and
+\(E_n(t)\) for \(t=(1-F)/F\). At the stated root they are
+\(2/(2+z)^2\) and \(z^2/(2+z)^2\).
+The root exists by strict increase from zero to infinity and
+satisfies \(nt_n\le O_n(t_n)\le1/2\).
+Also \(E_n(t_n)<1/9\): otherwise the root equation gives
+\(nt_n\le O_n(t_n)\le2/9\), whereas
+\(E_n(t_n)\le\cosh(nt_n)-1<1/9\).
+The latter strict inequality follows already from
+\(\cosh x-1\le x^2/(1-x^2)\) for \(0\le x<1\).
+Thus \(0<z<1\), so the witness is valid.
+
+\paragraph{Matching every weight, not just parity.}
+Write \(M_j=\binom nj t_n^j\), \(w_j=2M_j/O_n(t_n)\) for odd \(j\),
+and \(v_j=M_j/E_n(t_n)\) for even \(j\ge2\).
+We need an ensemble of pairs with expected odd mask counts \(w_j\)
+and expected symmetric-difference counts \(v_j\). For each even
+\(j\ge4\) allocate probability \(v_j\) to a pair of disjoint sets
+of sizes \(1,j-1\), whose symmetric difference has size \(j\).
+This assignment is feasible. Indeed
+\[
+ \frac{M_j}{M_{j-1}}\le\frac{(n-3)t_n}{4},\quad
+ \frac{2E_n(t_n)}{O_n(t_n)}
+ \ge \frac{(n-1)t_n}{\cosh(1/2)},\quad
+ w_1\ge \frac{2}{\cosh(1/2)}>1.
+\]
+Here \(O_n(t)\le nt\cosh(nt)\) by bounding binomial coefficients
+by \(n^j/j!\), and \(E_n(t)\ge\binom n2 t^2\).
+In particular, each \(v_j\le w_{j-1}\), and the total cost at
+odd weight one is at most one.
+
+If \(n\) is odd, allocate the full odd set with a nested set of
+size \(n-2\) with probability \(w_n\), consuming size-two symmetric
+difference. For \(n=3\), there is no earlier allocation and
+\(w_3<w_1\). For \(n\ge5\) the earlier allocation at odd degree
+\(n-2\) was only \(v_{n-1}\), and
+\[
+ \frac{v_{n-1}}{w_{n-2}}\le \frac{2\cosh(1/2)}{(n-1)^2},\qquad
+ \frac{w_n}{w_{n-2}}=\frac{t_n^2}{\binom n2}.
+\]
+Their sum is less than one by \(nt_n\le1/2\) (one may use
+\(\cosh(1/2)<4/3\)). For every remaining odd size \(j<n\), take
+two size-\(j\) sets differing by a single replacement and allocate
+half its remaining count to that pair. These assignments exhaust the
+odd counts, and they all have symmetric difference of size two.
+Since the total pair probability is \(\sum_j w_j/2=1\), they
+also exhaust the desired even count at size two. This covers
+\(n=2\) by the same last rule.
+
+Average the seed states over simultaneous factor permutations, and
+twirl separately on each pair by \(U_i\otimes\overline U_i\).
+The latter preserves each binary Bell-mask mass and makes the
+state uniform within that mask's Bell sector, by the trivial and
+irreducible traceless summands of qubit conjugation. Permutations
+make mask masses equal at a given weight. The resulting normalized
+state has precisely the sector masses of the isotropic product.
+These averages preserve the Schmidt-number bound (the convex hull of
+bounded-rank pure states is compact in finite dimensions).
+This proves attainment at \(F_n\).
+
+\paragraph{Separation, rigidity, and asymptotics.}
+At \(F_n\) the witness is saturated; thus every seed in any
+rank-\(\le3k\) decomposition is saturated and has rank exactly
+\(3k\). For \(F>F_n\), \(p_0=F^n\) strictly grows, whereas
+\(p_e=\sum_{j\ge2,\ {\rm even}}\binom nj F^{n-j}(1-F)^j\) decreases:
+the derivative of each term has the sign of \(n(1-F)-j\), and
+\(n(1-F_n)<nt_n\le1/2\). The same fixed \(b>0\) excludes these
+fidelities. For \(1/2\le F\le F_n\) one-sided local depolarization
+from \(F_n\) realizes any such product; \(F\le1/2\) is separable
+by the one-copy criterion~\cite{TH}.
+On the three orthogonal subspaces \(P,\widetilde P,I-P-\widetilde P\),
+\(X_P\) has eigenvalues proportional to \(0,2,1+z\), respectively.
+Squaring and normalizing yields the stated Schmidt vector. In particular,
+the witness improves strictly on the product-fidelity bound:
+equality in \(p_0\le3k/D\) would require a flat nonzero Schmidt
+spectrum, by the rank-trace Cauchy--Schwarz inequality, but \(z<1\).
+
+Equivalently \(F_n\) is the exact breakpoint for the minimum shared
+maximally entangled rank in zero-error LOCC simulation of \(n\) equal
+qubit depolarizing channels on the usual interval \(F\in[1/2,1]\).
+The converse prepares their normalized Choi state from local Bell
+pairs; the forward protocol prepares the Choi product and uses
+standard teleportation simulation, since the channels are
+Pauli covariant~\cite{WildeEC}. More generally, at the boundary the
+pure rank-\(3k\) resource with the displayed Schmidt vector is
+sufficient by random local-unitary preparation of the boundary
+ensemble. It is least entangled in the majorization order among
+rank-\(3k\) pure resources: refine any exact LOCC output into pure
+branches, which have rank at most \(3k\) and hence the same spectrum
+by saturation; pure-to-ensemble majorization~\cite{JP} gives that
+the resource Schmidt vector is majorized by the displayed vector.
+
+Uniformly for \(s\) in a compact neighborhood of the positive root,
+\(O_n(s/n)=\sinh s+O(n^{-1})\) and
+\(E_n(s/n)=\cosh s-1+O(n^{-1})\), by the even/odd parts of
+\((1\pm s/n)^n\). The limiting radical expression has a positive
+derivative at its root, so
+\[
+ F_n=1-\frac{s_*}{n}+O(n^{-2}),\qquad
+ \sqrt{2\sinh s_*}+\sqrt{\cosh s_*-1}=1,\qquad
+ s_*\simeq0.303246827444.
+\]
+For \(n=2\) the formula recovers the earlier threshold
+\((2+\sqrt2)/4\). The first new case, \(n=3\), has
+\(3t+t^3=(1-\sqrt3\,t)^2/2\) at its root and
+\(F_3\simeq0.901579069978\). For \(n=4,5,8\), the thresholds
+are respectively \(0.925768792595,0.940391580325,0.962516821773\)
+(to the digits shown). This is a single sharp slice for every
+length, not a classification of all intermediate ranks. The
+accompanying replay verifies rational threshold brackets and
+separate finite checks; it is not required by the proof.
+
+
+\subsection*{Heterogeneous fidelities at the parity boundary}
+The three-quarter witness also determines an open part of the
+threshold for unequal fidelities. For fixed positive
+\(u_i\), put \(t_i=s u_i\), \(F_i=(1+t_i)^{-1}\), and write
+\(O=\sum_{S\ {\rm odd}}\prod_{i\in S}t_i\) and
+\(E=\sum_{R\ne\varnothing,\ R\ {\rm even}}\prod_{i\in R}t_i\).
+Let \(s_0\) solve \(\sqrt{2O}+\sqrt E=1\).
+For \(s<s_0\) the witness in Section~\ref{sec:threequarters}
+excludes Schmidt number at most \(3D/4\).
+In fact, at \(s_0\) the same \(z\) constructed from \(E\) lies
+in \((0,1)\): \(\sum_i t_i\le O\le1/2\), and
+\(E\le\cosh(\sum_i t_i)-1\) gives the same contradiction if \(E\ge1/9\).
+As \(s\) decreases from the root, \(p_0\) strictly grows and
+\(p_e\) decreases because each even-mask probability is
+proportional to \(s^{|R|}\prod_i(1+s u_i)^{-1}\), with positive
+logarithmic derivative for \(s\le s_0\).
+Thus the supporting bound at the root separates all such
+higher-fidelity points.
+
+At \(s_0\) an edge distribution on distinct odd masks \(S,T\)
+gives a tight construction if its degree marginals and
+symmetric-difference marginals are
+\[
+ w_S=\frac{2\prod_{i\in S}t_i}{O},\qquad
+ v_R=\frac{\prod_{i\in R}t_i}{E}
+ \quad(R\ne\varnothing\text{ even}).
+\]
+Indeed, use the corresponding diagonal seeds of the
+three-quarter witness and independent local twirls, without an
+additional slot average. In this case the threshold is attained,
+the boundary Schmidt number is exactly \(3D/4\), and the
+common spectrum remains as in Theorem~\ref{thm:threequarters}.
+Less fidelity is obtained by local changes to the individual factors,
+using depolarization above \(1/2\) and local preparation below it.
+
+For each \(n\ge3\) this construction is valid in an open
+neighborhood of equal slopes \(u_i\). At equality one can
+choose an edge distribution with all probabilities positive.
+To see this, first subtract a sufficiently small uniform probability
+mass on all edges and renormalize the residual marginals.
+They remain symmetric, with positive weight counts. The strict
+inequalities in the homogeneous construction (space for the high-even
+assignments, the weight-one assignments, and the full odd mask
+when \(n\) is odd) persist for these slightly altered counts.
+The same construction then realizes the residual.
+For general nearby marginals let \(N=2^{n-1}\) be the number
+of odd masks. Add to edge \(S,T\) the correction
+\[
+ \frac{\Delta w_S+\Delta w_T}{N-2}
+       +\frac{2\Delta v_{S\mathbin{\triangle}T}}N .
+\]
+The increments in \(w\) and \(v\) each sum to zero.
+Each color \(R\) is a perfect matching; hence the first term
+changes just the degree marginals, and the second just the color
+marginals. For small enough slope perturbations all new
+edge probabilities are nonnegative by continuity.
+
+\begin{theorem}[When the parity bound is sharp for three unequal factors]
+For \(n=3\) and strictly positive slopes \(u_i\), the parity root
+\(s_0\) is the exact rank-six threshold on the ray if and only if,
+at that root, for each pair \(i,j\) with remaining site \(k\),
+\begin{equation}
+ w_{\{i\}}+w_{\{j\}}\le 1+v_{\{i,j\}},
+ \qquad\text{equivalently}\qquad
+ t_k\ \ge\frac{t_i^2+t_j^2-2t_i^2t_j^2}
+                  {(t_i+t_j)(1+t_it_j)} .
+ \label{eq:hetero-triple}
+\end{equation}
+If any inequality fails, the root state has Schmidt number
+greater than six; the actual rank-six threshold has strictly
+larger \(s\) than \(s_0\).
+\end{theorem}
+\begin{proof}
+Every seed in a rank-\(\le6\) decomposition at the root has
+to saturate the same witness. Its rank-two kernel \(P\)
+is spin-flip orthogonal and determines the seed as previously proved.
+With the usual squared Pauli coefficients \(A_U\) of \(P/2\) at
+support \(U\), one has \(A_U=2\|\Pi_U P\|_2^2\).
+For saturated seeds the total odd kernel length is \(1\) in
+Hilbert--Schmidt squared units, and the nonidentity even length
+is \(1/2\). The odd degree counts and even color weights for
+the seed are therefore \(w_U=A_U\) and \(v_R=A_R\), respectively.
+The sector scaling factors from \(P\) to the normalized seed
+depend only on the class and \(z\), so the relations are linear
+under mixtures. Two-qubit spin-flip positivity of the reduced
+state \((P/2)_{ij}\) gives \(1-A_{\{i\}}-A_{\{j\}}+A_{\{i,j\}}\ge0\).
+This proves necessity for all quantum seeds. Expanding
+\(O(t_i+t_j)\le2E(1+t_it_j)\) gives the equivalent inequality
+in \eqref{eq:hetero-triple}.
+
+For sufficiency let \(d=\{1,2,3\}\). For all pairs \(j,k\),
+\(v_{\{j,k\}}\ge w_d\), since \(2t_i E/O\le2E<1\).
+Summing the two incident inequalities at \(i\) gives
+\(w_{\{i\}}\le 1+w_d-v_{\{j,k\}}\le1\).
+Thus also \(w_{\{i\}}+w_{\{j\}}=2-w_{\{k\}}-w_d\ge1-v_{\{i,j\}}\).
+In the color class \(\{i,j\}\), assign probabilities
+\((v_{\{i,j\}}+w_{\{i\}}+w_{\{j\}}-1)/2\) and
+\((v_{\{i,j\}}-w_{\{i\}}-w_{\{j\}}+1)/2\)
+to the two edges \((\{i\},\{j\})\) and \((\{k\},d)\).
+They are nonnegative; summing within each class gives \(v\),
+and summing incident edges gives \(w\) at all four vertices.
+This is the required edge distribution. When an inequality
+fails, exclusion persists in a neighborhood of the root,
+because the rank-constrained convex hull is compact.
+\end{proof}
+
+The last theorem characterizes sharpness of this particular
+parity boundary; it does not find the actual off-boundary
+threshold on general rays where it is not sharp. We next determine the exact threshold on one full unequal slice.
+
+For illustration, take the slopes \(1,1,c\) with \(0<c\le1\),
+and put \(x=s_0\). The inequalities involving the slope \(c\)
+in the numerator of \eqref{eq:hetero-triple} hold automatically:
+after division by \(x\), their numerator minus denominator is
+\(c^2-c-(3c^2+c)x^2\le0\). The remaining inequality reads
+\(c\ge(1-x^2)/(1+x^2)\). There is a unique critical \(c\)
+given by this equality and the parity root. Indeed the latter
+root \(x(c)\) decreases with \(c\), and \(|x'(c)|\le x(c)\)
+because for both \(O=x(2+c+cx^2)\) and \(E=x^2(1+2c)\),
+\(\partial_c\le x\partial_x\) on \(0<x\le1/4\).
+Consequently the derivative of
+\(c-(1-x(c)^2)/(1+x(c)^2)\) is at least \(1-4x(c)^2>0\).
+Its endpoint signs are opposite. Eliminating \(c\) gives
+\[
+ \sqrt{2x(3-x^2)}+x\sqrt{(3-x^2)/(1+x^2)}=1 .
+\]
+The critical slope is approximately \(0.97607\).
+
+\begin{theorem}[Complete rank-six threshold on slopes \(1,1,c\)]
+\label{thm:two-equal-three}
+Let \(0<c\le1\), and let \(c_*\) be the critical slope above.
+For \(c\ge c_*\) the rank-six threshold is the parity root.
+For \(0<c<c_*\) it is given by \(t_1=t_2=x,\ t_3=cx\)
+as follows. Let \(x_*\) be the parity root at \(c_*\), and
+\(x_{\rm end}=(\sqrt2-1)^2\).
+For \(x\in[x_*,x_{\rm end})\), define \(q>0\) and \(p\in(0,1/2)\)
+by
+\[
+ 1=2\sqrt{\frac{2x}{1+q^2}}+\frac{x}{q},\qquad
+ p=\sqrt{\frac{2x}{1+q^2}} .
+\]
+Set \(z=\sqrt{2x/(1+x^2)}\), \(L=(1+z)/(1-p)\).
+The unique \(x\in(x_*,x_{\rm end})\) satisfying
+\begin{equation}
+ c=\frac{1-q^2}{L^2x(1+x^2)}
+ \label{eq:hetero-twoequal-c}
+\end{equation}
+is the threshold. The boundary Schmidt number is exactly six.
+\end{theorem}
+\begin{proof}
+Use the short mask names \(a,b,d_1\) for \(1,2,3\),
+\(d\) for \(123\), and \(ab,ad_1,bd_1\) for the three
+nonempty even masks. For any rank-two projection \(P\), let
+\(A_U=2\|\Pi_U P\|_2^2\). Global and two-site spin-flip
+positivity give
+\[
+ \sum_{\text{nonempty even }U}A_U\ \ge 1,\qquad
+ A_a+A_b-A_{ab}\ \le 1 .
+\]
+Choose inverse weights \(1-y_U>0\): put \(y_a=y_b=-h\),
+\(y_{d_1}=y_d=0\), \(y_{ab}=1-z+h\), and
+\(y_{ad_1}=y_{bd_1}=1-z\), with \(0<z<1\) and \(0\le h<z\).
+Take \(y_{\varnothing}=0\).
+The two inequalities show that
+\[
+ \sum_U (1-y_U)\|\Pi_U P\|_2^2\le
+ M=2-\frac{1-z-h}{2}.
+\]
+Set \(\lambda=1-1/(2M)>0\), and use the positive operator on
+matrix space with inverse \(\lambda^{-1}\sum_U(1-y_U)\Pi_U\).
+Subtract \(\kappa P\) from \(I/\sqrt8\) with
+\(\kappa=(1/\sqrt2)/M\), and apply Cauchy--Schwarz as in the
+three-quarter proof. The resulting witness for rank at most six,
+valid also after mixing, is
+\begin{equation}
+ p_{\varnothing}\ \le\
+ \lambda\sum_{U}\frac{p_U}{1-y_U}.
+ \label{eq:hetero-twoequal-witness}
+\end{equation}
+Here \(M,\kappa,\lambda\) do not depend on the kernel.
+
+All distinct odd-mask pairs except \((d_1,d)\) give tight
+diagonal seeds: their projection
+\(P=(I+Z^S)(I+Z^T)/4\) is spin-flip orthogonal and satisfies
+\(A_a+A_b-A_{ab}=1\). The matrix
+\(\sum_U(1-y_U)\Pi_U(I/\sqrt8-\kappa P)\)
+annihilates \(P\), since each active Pauli string is \(+1\)
+on its range, the same weighted sum of their coefficients being
+fixed by the two equalities. It saturates the witness.
+With identity magnitude normalized to \(1\), the active
+coefficient magnitudes at each mask are
+\[
+ \frac{1+h}{L}\ (a,b),\qquad \frac1L\ (d_1,d),\qquad
+ \frac{z-h}{L}\ (ab),\qquad \frac zL\ (ad_1,bd_1),
+ \quad L=2M-1=2+z+h.
+\]
+Seeds here need not share a Hilbert--Schmidt norm: an edge
+probability \(\omega\) multiplies its unnormalized density
+matrix by \(p_{\varnothing}^{\rm target}\omega\); after
+matching the ratios the overall trace is one.
+
+For a given \(x\) in the theorem, define \(h=pL-1\).
+The relation \(1-2p=x/q\) implies
+\(z-h=L(1-2p)>0\) and \(L=2+z+h\).
+Also \(h\ge0\): \(p\) is the unique root in \((0,1/2)\) of
+\(2x/p^2-x^2/(1-2p)^2=1\), whose left side decreases in \(p\).
+At \(p=1/(2+z)\) it is
+\((2+z)^2x(3-x^2)/2\), at least one for \(x\ge x_*\).
+The latter expression increases up to \(x_{\rm end}\)
+and is one at \(x_*\) by the defining radical equation.
+The positive root \(q=q(x)\) exists uniquely and increases
+with \(x\), since at fixed \(x\) the right-hand side of its
+equation decreases from infinity to zero with \(q\), and at
+fixed \(q\) it increases with \(x\).
+At \(x_{\rm end}\) it equals one and before that \(q<1\).
+Thus the slope right-hand side of \eqref{eq:hetero-twoequal-c}
+is continuous from \(c_*\) at \(x_*\) to zero at \(x_{\rm end}\)
+(the endpoint at \(x_*\) follows by \(h=0\), or substitution).
+It attains every intermediate slope.
+
+Assign probability \(q^2\) to \((a,b)\), and divide each of
+the two remaining color classes so that the pair containing
+\(d_1\) receives \(L^2cx/2\) and the pair containing \(d\)
+receives \(L^2cx^3/2\).
+Their aggregate mass is \(q^2+L^2cx(1+x^2)=1\).
+The odd count at \(a\) or \(b\) is \((1+q^2)/2=x/p^2\);
+those at \(d_1,d\) are \(L^2cx,L^2cx^3\). The even count at
+\(ab\) is \(q^2\), and at \(ad_1,bd_1\) it is
+\(L^2cx(1+x^2)/2\). Multiplying counts by squared
+magnitudes gives exactly the desired mass ratios, since
+\(z^2=2x/(1+x^2)\) and \(1-2p=x/q\).
+Twirling yields the product state and saturation.
+After division by \(p_{\varnothing}\), the right side of
+\eqref{eq:hetero-twoequal-witness} strictly decreases when
+all three \(t_i\) decrease along the ray. It thus excludes
+every higher-fidelity point, proving threshold uniqueness.
+Noise gives the lower-fidelity side. Finally, saturation
+for a fixed nonzero seed identifies \(P\) uniquely from its
+scalar overlap and invertibility of the weighted operator,
+as in the three-quarter proof. A smaller-rank seed would
+supply multiple rank-two kernel projections, which is impossible.
+\end{proof}
+\clearpage
+\section{The penultimate threshold to all algebraic orders}
+\label{sec:penultimate}
+
+Write \(D=2^n\), \(r=\sqrt{(1-F)/F}\) and let \(F_{D-2,n}\) be
+the largest \(F\) such that \(\SN(\rho_2(F)^{\otimes n})\le D-2\).
+Existence follows from compactness of the rank-constrained convex
+hull; the entangled-fidelity interval is monotone under independent
+local depolarization. Set \(r_{D-2,n}=\sqrt{1/F_{D-2,n}-1}\).
+The earlier full-rank criterion gives \(r_{D-2,n}\ge 2^{1/n}-1\).
+The rank \(D-2\) agrees with the three-quarter rank at \(n=3\)
+but not at larger lengths.
+
+\begin{theorem}[Fixed deficiency two]
+\label{thm:penultimate}
+Define \(\beta_n\) as the unique positive solution of
+\[
+ B_n(\beta_n)=1,\qquad
+ B_n(r)=\sum_{j=1}^{n-1}\sqrt{\binom nj\binom{n-1}j}\,r^j .
+\]
+As \(n\to\infty\),
+\[
+ \beta_n-r_{D-2,n}
+   =\Theta\left(\frac{2^n\beta_n^{2n}}{n}\right),\qquad
+ F_{D-2,n}-\frac1{1+\beta_n^2}
+   =\Theta\left(\frac{2^n\beta_n^{2n}}{n^2}\right).
+\]
+Both implied constants are positive absolute constants. In particular,
+the explicit root determines the threshold to every algebraic order,
+but is not the exact finite threshold.
+\end{theorem}
+
+\subsection*{Rank-deficient ensembles}
+Let \(n\ge4\); for \(0<r\le\beta_n\) the inequality
+\begin{equation}
+ B_n(r)^2+\frac D4 r^{2n}\ \ge\ 1
+ \label{eq:pen-suff}
+\end{equation}
+is sufficient. Indeed, \(\beta_n<1/4\): the first two summands already
+give \(B_4(1/4)>1\), and the first alone works when \(n\ge5\).
+The target has total weight-\(j\) mass
+\(p_j=p_0\binom nj r^{2j}\) and \(p_0=(1+r^2)^{-n}\).
+First choose two disjoint complementary-word pairs in \(\{0,1\}^n\).
+Let \(W\) interchange the two words in each pair and vanish
+on the other words. It has spectrum \(1,1,-1,-1,0,\ldots,0\),
+and every nonzero matrix unit differs in all \(n\) slots.
+Thus \((I-W)/\sqrt{D+4}\) has rank \(D-2\) and only
+weights \(0,n\), with masses \(D/(D+4),\,4/(D+4)\).
+Use this seed with probability \((D+4)p_n/4\), which is less
+than one since \(r\le1/4\).
+The residual required identity mass is \(p_0(1-Dr^{2n}/4)>0\).
+
+For the remainder choose an omitted slot uniformly. In the
+diagonal Pauli basis, equivalently the Fourier basis on binary words,
+set coefficients of all masks containing the omitted slot to zero.
+Relative to identity coefficient \(1\), choose magnitudes
+\[
+ c_j=\frac{r^j\sqrt{n/(n-j)}}{\sqrt{1-Dr^{2n}/4}},\quad
+ 1\le j<n,
+\]
+on the remaining masks. Each \(c_j<1\):
+\(n/(n-j)\le j+1\) and \(r\le1/4\).
+Their total length for a fixed omitted slot is
+\(B_n(r)/\sqrt{1-Dr^{2n}/4}\ge1\).
+The polygon criterion permits phases making the sum of all
+coefficients zero, so inverse Fourier transform vanishes at both
+words with all nonomitted bits zero. Normalize the seed; its norm
+is independent of the omitted slot and phases.
+After uniform omission each mask of size \(j<n\) is present
+with probability \((n-j)/n\), and the residual mass ratio to
+the constant is exactly \(r^{2j}/(1-Dr^{2n}/4)\) per mask.
+With averaging over permutations and independent local twirls, the
+two types of seeds have precisely the required product masses.
+All seeds have rank at most \(D-2\).
+
+\subsection*{Weighted support over arbitrary quantum kernels}
+Let \(\Pi_j\) be the Hilbert--Schmidt Pauli projection onto weight \(j\).
+If \(X\) is a unit coefficient matrix of rank at most \(D-2\), let \(P\)
+be a rank-two right-kernel projection. Since \(\langle P,X\rangle=0\)
+and \(\langle I/\sqrt D,P\rangle=2/\sqrt D\), weighted
+Cauchy--Schwarz gives, for positive \(\alpha_j\),
+\begin{equation}
+ \frac4D p_0(X)\le
+ \left(\sum_{j=1}^n\alpha_j\|\Pi_jP\|_2^2\right)
+ \left(\sum_{j=1}^n\frac{p_j(X)}{\alpha_j}\right).
+ \label{eq:pen-witness}
+\end{equation}
+We prove that for \(1/(2n)\le r\le2/n\) and all sufficiently
+large \(n\), the first factor is maximized by
+\(Q=I_2\otimes(|0\rangle\langle0|)^{\otimes(n-1)}\) for the weights
+\[
+ \alpha_j=r^j\sqrt{n/(n-j)}\quad (1\le j<n),
+ \qquad \alpha_n=\kappa/D
+\]
+with a fixed positive absolute \(\kappa\).
+
+Let \(S_i\) swap the two copies on slot \(i\) in \(P\otimes P\).
+Write \(\mu_\ell\ge0\) for the trace against the joint
+swap-sign projection with \(\ell\) antisymmetric slots.
+The total even mass is \(3\), the odd mass \(1\):
+they are \((({\rm Tr}\,P)^2\pm {\rm Tr}\,P^2)/2\).
+A swap calculation yields
+\[
+ \|\Pi_jP\|_2^2=D^{-1}\sum_{\ell=0}^{n}\mu_\ell K_j(\ell),
+ \qquad
+ K_j(\ell)=[u^j](1-3u)^\ell(1+u)^{n-\ell}.
+\]
+Indeed, an identity slot contributes \(I/2\) and an active slot
+\(S_i-I/2\), via the Pauli basis for the swap. For \(Q\) all
+mass lies at indices \(0,1\) with masses \(3,1\).
+
+Set \(\alpha_0=1\), \(f_\ell=\sum_{j=0}^{n-1}\alpha_jK_j(\ell)\),
+and \(s=\ell\bmod2\). Uniformly over the stated \(r\) interval,
+\begin{equation}
+ f_s-f_\ell\ \ge\ c r(\ell-s)
+ \label{eq:pen-swap-gap}
+\end{equation}
+for an absolute \(c>0\) and sufficiently large \(n\).
+For the unmodified coefficients \(r^j\), including \(j=n\),
+the sum is \(g_\ell=(1+r)^n b^\ell\), where \(b=(1-3r)/(1+r)\).
+Since \(1-b=4r/(1+r)\) and \(b^n\) is bounded below uniformly,
+\(g_s-g_\ell\) has the required lower bound.
+Moreover
+\[
+ |K_j(\ell+1)-K_j(\ell)|
+ \le4\binom{n-1}{j-1}3^{j-1}
+\]
+by the generating function. For \(j\le n/2\),
+\(|\alpha_j-r^j|\le C(j/n)r^j\). Summing the difference bound
+gives \(O(r(\ell-s)/n)\) because \(nr\le2\). For \(n/2<j<n\)
+use the weaker factor \(\sqrt n\,r^j\); the factorial tail of
+\(\sum_{k\ge n/2-1}(3nr)^k/k!\) gives the same or smaller error.
+The omitted \(j=n\) term has difference at most \(2(3r)^n\),
+negligible for \(\ell>s\). This proves \eqref{eq:pen-swap-gap}.
+By \(K_1(\ell)=n-4\ell\) and the parity totals, this gives
+a gap of at least \(c r\delta/D\) from \(Q\) in the truncated
+weighted sum, where
+\[
+ \delta=\sum_{\ell}(\ell-s)\mu_\ell
+        =(n-1)-(D/4)\|\Pi_1P\|_2^2 .
+\]
+
+\subsection*{A bound on the last Pauli sector}
+Rather than use unconditional sector-length bounds
+\cite{WGsectors,ESfull}, we need the last sector in terms of
+the deficit in the first sector of a rank-two projection.
+We claim that \(\|\Pi_nP\|_2^2\le C\delta/n\) for a universal
+constant \(C\). Orient each local computational basis along the
+Bloch vector of \(P/2\), whose length is \(\nu_i\in[0,1]\).
+Then \((D/4)\|\Pi_1P\|_2^2=\sum_i\nu_i^2\).
+The largest two eigenvalues of \(\sum_i Z_i\) are \(n,n-2\);
+the rank-two variational bound gives \(\sum_i\nu_i\le n-1\).
+In particular
+\[
+ \delta=(n-1-\textstyle\sum_i\nu_i)
+           +\textstyle\sum_i\nu_i(1-\nu_i).
+\]
+If \(\delta<1/8\), separate small and large lengths at \(1/2\).
+Both the sum of small lengths and the sum of large defects
+\(1-\nu_i\) are at most \(2\delta\). Since
+\(\sum_i\nu_i\in[n-1-\delta,n-1]\), there are exactly \(n-1\)
+large lengths. Let \(Q'\) pin these slots to their preferred
+bits and be the identity on the remaining slot. A union bound
+under \(P/2\) gives \({\rm Tr}\,P(I-Q')\le2\delta\), hence
+\(\|P-Q'\|_2^2\le4\delta\) and \(\Pi_nQ'=0\).
+If instead \(\delta\ge1/8\), use \(P\) without subtracting any
+matrix and count all slots as pinned:
+\(\sum_i(1-\nu_i)\le1+\delta\le9\delta\)
+and \(\|P\|_2^2\le16\delta\).
+
+In either case let \(G\) be the words with at most \(n/16\)
+mismatches on the pinned slots. Its probability complement under
+\(P/2\) is \(O(\delta/n)\) by Markov's inequality. The squared
+Hilbert--Schmidt norm of entries of \(P\) outside \(G\times G\)
+is at most \(2{\rm Tr}\,(P\,1_{G^c})\) since \(P^2=P\).
+The possible subtracted matrix \(Q'\) is supported in \(G\times G\).
+On matrices supported in \(G\times G\), the squared norm of
+the projection map \(\Pi_n\) is at most
+\[
+ 2^{-n+n/8+1}|G|.
+\]
+To see this, group matrix units by their mask \(R\) of differing
+bits and the ordered off-diagonal bits on \(R\).
+Different groups project to orthogonal tensors.
+Within a group each nondiffering slot contributes \(Z/2\) or
+\(-Z/2\), of squared norm \(1/2\), and at most \(|G|\)
+entries contribute. Apply Cauchy--Schwarz in each group and
+use \(|R|\le n/8+1\).
+The bound is exponentially small, by
+\(|G|\le 2^{nH_2(1/16)+O(1)}\), where
+\(H_2(1/16)<0.34\) is the binary entropy.
+Apply this to the low part of \(P-Q'\) or \(P\), respectively,
+whose squared norm is \(O(\delta)\). Combining with the high
+part of squared norm \(O(\delta/n)\) proves the claim.
+
+It now costs at most \(\kappa C\delta/(nD)\) to add
+\(\alpha_n\|\Pi_nP\|_2^2\). Choosing \(\kappa\le c/(2C)\)
+allows this within the gap \(cr\delta/D\). The localized kernel
+retains equality since its full sector is zero. In that kernel
+\(\|\Pi_jQ\|_2^2=(4/D)\binom{n-1}{j}\) for \(j<n\).
+This completes the weighted support bound, uniformly over arbitrary
+quantum kernels. Average \eqref{eq:pen-witness} over the target
+decomposition to obtain the necessary inequality
+\begin{equation}
+ 1\ \le\ B_n(r)\left[B_n(r)+(D/\kappa)r^{2n}\right].
+ \label{eq:pen-nec}
+\end{equation}
+
+\subsection*{Extracting the gap}
+Since \(B_n(r)\ge\sqrt{n(n-1)}r\), its root \(\beta_n\le 2/n\).
+The earlier full-rank result and \eqref{eq:pen-suff} put
+\(r_{D-2,n}\) and \(\beta_n\) in \([1/(2n),2/n]\).
+On this interval \(B_n'=\Theta(n)\), by the first term and
+the binomial upper bound on all derivatives of first order.
+At \(r_{D-2,n}\) equation \eqref{eq:pen-nec} thus gives
+\(\beta_n-r_{D-2,n}=O(D\beta_n^{2n}/n)\).
+Let \(r_S\) be the root of \(B_n(r_S)^2+Dr_S^{2n}/4=1\).
+Then \(r_{D-2,n}\le r_S<\beta_n\). The upper bound just proved
+implies \(r_S^{2n}/\beta_n^{2n}\to1\).
+Using \(1-B_n(r_S)^2=Dr_S^{2n}/4\) and \(B_n'=\Theta(n)\)
+yields the opposite order bound. The fidelity conversion adds
+one factor of order \(1/n\), proving Theorem~\ref{thm:penultimate}.
+
+For example, writing \(a=\ln 2\), the expansion gives
+\[
+ 1-F_{D-2,n}=\frac{a^2}{n^2}+\frac{a^2(a+1)}{n^3}
+     +\frac{a^2(-5a^2+18a+12)}{12n^4}+O(n^{-5}).
+\]
+This follows from
+\(1+B_n(r)=(1+r)^n\mathbb E[\sqrt{1-J/n}]\) for
+\(J\sim\mathrm{Bin}(n,r/(1+r))\). Expand the square root
+using bounded fixed moments and the factorial tail, then solve
+for \(r=\beta_n\). The first two terms can already be read off from
+\(\beta_n=a/n+a(a+1)/(2n^2)+O(n^{-3})\).
+The coefficient of \(n^{-3}\) in \(1-F_{D-2,n}\)
+differs by \(a^2\) from the known \(D-1\) threshold, whose
+\(r\)-root is \(2^{1/n}-1\).
+
+\subsection*{Certified finite intervals}
+The same witness \eqref{eq:pen-witness} gives independent finite
+certificates by choosing rational weights and checking
+\(f_\ell+\alpha_n(-3)^\ell\le f_{\ell\bmod2}
++\alpha_n(-3)^{\ell\bmod2}\) directly. This route uses no
+asymptotic estimate. The upper endpoints below are excluded
+by this rational certificate, and the lower endpoints are attained
+by \eqref{eq:pen-suff}; each is a strict bound on the threshold
+by strictness of the inequalities and continuity near the endpoints.
+\[
+\begin{array}{c|cc}
+ n & \text{lower bound on }F_{D-2,n}
+   & \text{upper bound on }F_{D-2,n}\\ \hline
+ 4 & 0.953032168 & 0.953036582\\
+ 5 & 0.972621766462 & 0.972621775893\\
+ 6 & 0.9821124489665 & 0.9821124491154\\
+ 8 & 0.99066657738444613 & 0.99066657738444743
+\end{array}
+\]
+The rational replay implements only these finite checks.
+The proof of the asymptotic result does not depend on them.
+
+\section{An exact rank-six test for three arbitrary qubit fidelities}
+\label{sec:general-rank6}
+
+We now remove the symmetry and near-equality restrictions from the
+three-copy rank-six threshold. The criterion is not a closed
+single radical; it is one fixed finite-dimensional convex
+optimization over twelve explicit profiles.
+
+Use \(a,b,c\) for the three singleton masks, \(d=abc\) for the
+full mask, and \(ab,ac,bc\) for the even masks. For an unordered
+pair of distinct odd masks \(S,T\), define the \emph{edge profile}
+as the count vector of the three masks \(S,T,S\mathbin{\triangle}T\).
+For each even mask \(R\ne\varnothing\), the \emph{loop profile}
+counts \(d,d,R\), and the \emph{Bell profile} counts \(R,R,R\).
+There are six, three, and three such profiles respectively.
+Let \(\mathcal H\) be their convex hull in the seven nonempty
+mask coordinates.
+
+\begin{theorem}[Arbitrary three-factor rank-six criterion]
+\label{thm:rank6-general}
+For \(1/2<F_i<1\), put \(t_i=(1-F_i)/F_i\) and
+\(t_U=\prod_{i\in U}t_i\). Define
+\begin{equation}
+ {\cal B}(\mathbf t)=\max_{A\in\mathcal H}
+                  \sum_{\varnothing\ne U\subseteq[3]}
+                  \sqrt{t_U A_U}.
+ \label{eq:rank6-general-B}
+\end{equation}
+Then
+\[
+ \SN\!\left(\rho_2(F_1)\otimes\rho_2(F_2)\otimes\rho_2(F_3)\right)
+   \ \le 6
+   \quad\Longleftrightarrow\quad {\cal B}(\mathbf t)\ \ge 1 .
+\]
+On the surface \({\cal B}=1\) the Schmidt number is exactly six.
+The theorem determines this entire rank slice, not ranks three
+or five. The formula is a second-order cone program: write \(A\)
+as a convex combination of the twelve columns, and maximize
+\(\sum_U z_U\) with \(z_U\ge0,\ z_U^2\le t_U A_U\).
+\end{theorem}
+
+If a factor is separable the rank-six bound is automatic
+(the two other factors have total local dimension four).
+If one factor is exactly Bell, its fixed pure support multiplies
+the Schmidt number of the other two by two.
+For two remaining entangled factors, the rank-six bound is then
+the two-copy rank-three criterion, equivalently
+\((1+\sqrt{t_j})(1+\sqrt{t_k})\ge2\);
+two or three Bell factors are handled by the same pure-support
+rule. In the formula at a single zero odds with the other two in
+\([0,1]\), the projected hull is dominated componentwise by the
+segment between \((1,1,1)\) and \((0,0,3)\) in the surviving
+coordinates \(j,k,jk\). The segment maximum is at \((1,1,1)\),
+since for \(u,v\in[0,1]\) the left derivative at
+\(\lambda=1\) of
+\(\sqrt{\lambda}(u+v)+\sqrt{3-2\lambda}\,uv\)
+is \((u+v)/2-uv\ge0\), and the function is concave.
+This agrees with the pure-support endpoint criterion.
+
+\subsection*{A small outer polytope for general kernels}
+Let \(P\) be a rank-two projection on three qubits, and write
+\(A_U=2\|\Pi_U P\|_2^2\), the sum of squared Pauli
+expectations of \(P/2\) on exact mask \(U\).
+Let \(E=A_{ab}+A_{ac}+A_{bc}\). We use the following valid
+constraints, with \(\{i,j,k\}=\{a,b,c\}\):
+\begin{align}
+ A_U&\ge0,\qquad \sum_{U\ne\varnothing} A_U=3,\qquad E\ge1, \label{eq:rank6-outer0}\\
+ A_i&\le A_j+A_k+A_{jk}, \qquad E+2A_i\le3, \label{eq:rank6-outer1}\\
+ 2A_i+2A_j+E-2A_{ij}&\le3. \label{eq:rank6-outer2}
+\end{align}
+The first line follows by purity and the zeroth shadow inequality:
+\(\Tr(P\widetilde P)=E-1\ge0\).
+For the first inequality in \eqref{eq:rank6-outer1},
+purify \(P/2\) with a maximally mixed reference qubit.
+Equality of complementary two-qubit purities gives
+\(A_i+A_{i,\mathrm{ref}}=A_j+A_k+A_{jk}\), where the
+reference singleton length is zero.
+For the second, orient the Bloch vector at \(i\) along \(Z\) with
+length \(s\), so \(A_i=s^2\). Take orthonormal columns in
+the range of \(P\) in the form \(|0\rangle u_\ell+|1\rangle v_\ell\),
+\(\ell=1,2\), in a real basis for the two-qubit spin flip
+on the other sites. Such a basis exists because the two-site
+antiunitary squares to the identity. The three-qubit spin
+flip pairs the columns via the skew bilinear form
+\(u_1^{\mathsf T}v_2-u_2^{\mathsf T}v_1\). Thus
+\[
+ E-1=2|u_1^{\mathsf T}v_2-u_2^{\mathsf T}v_1|^2
+ \le 2\big(\|u_1\|^2+\|u_2\|^2\big)
+       \big(\|v_1\|^2+\|v_2\|^2\big)=2(1-s^2).
+\]
+For \eqref{eq:rank6-outer2}, under \((P/2)^{\otimes2}\) the
+probabilities of the antisymmetric outcome on slots \(i,j\)
+and on all slots are respectively
+\((1-A_i-A_j+A_{ij})/16\) and \((E-1)/32\).
+The joint probability for all three antisymmetric outcomes
+cannot exceed the two-slot probability. These are the ordinary
+local-swap shadow identities \cite{RainsShadow,WGsectors}.
+
+The bounded polytope of \eqref{eq:rank6-outer0}--\eqref{eq:rank6-outer2}
+has the following 18 vertices: the twelve listed profiles and,
+for each \(\{i,j,k\}=\{a,b,c\}\), the vector counting
+\(d,R=ij\) once each and \(k,i\) half each, with both choices
+of \(i\) from the pair \(ij\).
+The latter six are outer vertices, not claimed to be physical kernels.
+For completeness, this vertex enumeration is a finite rational check.
+Eliminate \(A_d=3-\sum_{U\ne d}A_U\).
+In the remaining six-dimensional affine space there are 17 listed
+half-spaces (seven coordinate bounds, one on \(E\), six from
+\eqref{eq:rank6-outer1}, three from \eqref{eq:rank6-outer2}).
+The polytope is full dimensional, as the mean of the listed
+twelve profiles has strict slack in each inequality.
+At any vertex choose six independent tight rows.
+The following pseudocode computes the list exactly (the accompanying
+\texttt{verify\_general\_rank\_six.py} implements the same check).
+\begin{verbatim}
+vertices = empty set
+for each 6-element subset J of the 17 rows:
+    solve G[J] x = b[J] by exact elimination
+    if nonsingular and G x <= b:
+        add (x, 3-sum(x)) to vertices
+\end{verbatim}
+The 12,376 row selections give six edge, three loop, three Bell,
+and six half-integral vertices. This outer list does not assert
+that general projection moments lie in the stabilizer hull
+\(\mathcal H\).
+
+\subsection*{Why the extra vertices never matter for product odds}
+Let \(A^\star\) maximize \eqref{eq:rank6-general-B}, and put
+\(g_U=\sqrt{t_U/A^\star_U}\).
+All coordinates of \(A^\star\) are positive:
+a small move toward the mean of the twelve profiles increases
+any missing-coordinate contribution by a positive multiple of
+the square root of the step, while the other changes are linear.
+The first order condition on the hull says
+\[
+ g\cdot A\le H={\cal B}(\mathbf t)
+       =g\cdot A^\star,\qquad A\in\mathcal H .
+\]
+Every profile used with positive probability in a decomposition
+of \(A^\star\) has score \(H\). We show that
+\(g_d\le\min(g_a,g_b,g_c)\).
+
+Suppose instead that \(g_d>g_i\); order the other two singletons
+so \(g_j\ge g_k\). The edge \((i,k)\) has strictly smaller
+score than \((j,d)\) of the same color \(ik\), so it is not used.
+By \(t_d\le t_i\) the hypothesis implies
+\(A^\star_i>A^\star_d\). Hence \((i,j)\) must be used,
+as the only other possible edge for \(i\) is \((i,d)\).
+If the Bell profile at \(ik\) were used, then \(g_{ik}=H/3\).
+Since \(g_{ij}\le H/3\) by the Bell bound at \(ij\), the active
+edge \((i,j)\) would give \(g_i+g_j\ge2H/3\).
+The edge \((j,d)\) would then have score greater than \(H\),
+a contradiction. Thus the mass at \(ik\) uses only \((j,d)\)
+or the loop at \(ik\). If \((j,d)\) is used, comparison with
+\((i,j)\) gives \(g_{ij}>g_{ik}\), since \(g_d>g_i\).
+If only the loop is used then \(g_d\ge g_j\)
+by its score against \((j,d)\), and again \(g_{ij}>g_{ik}\).
+Consequently
+\[
+ \frac{A^\star_{ij}}{A^\star_{ik}}
+ =\frac{t_j}{t_k}\left(\frac{g_{ik}}{g_{ij}}\right)^2
+ <\frac{t_j}{t_k}.
+\]
+The mass at \(ik\) contributes at least \(A^\star_{ik}\)
+to \(d\), and the \((i,d)\) contribution cancels in
+\(A^\star_i-A^\star_d\). Thus
+\(A^\star_i-A^\star_d\le A^\star_{ij}-A^\star_{ik}\),
+and \(A^\star_d\ge A^\star_{ik}\).
+These inequalities give \(A^\star_i/A^\star_d<t_j/t_k
+\le t_i/t_d\), because \(t_j\le1\), in contradiction
+to \(g_d>g_i\).
+
+Consider any half-integral extra profile with counts
+\(1\) at \(d,ij\) and \(1/2\) at \(k,i\).
+If \(g_i\le g_k\), its score is no larger than that
+of \((k,d)\). If \(g_i>g_k\), its score is no larger
+than that of \((i,j)\), because \(g_j\ge g_d\).
+All outer vertices therefore have score at most \(H\).
+
+\subsection*{Converse and attaining ensemble}
+For a unit coefficient matrix \(X\) with rank at most six, select
+a rank-two right-kernel projection \(P\). Weighted cancellation
+as in \eqref{eq:pen-witness} now gives
+\[
+ p_{\varnothing}(X)
+ \ \le\ \left(\sum_U g_U A_U(P)\right)
+                 \left(\sum_U p_U(X)/g_U\right)
+ \ \le\ H\sum_U p_U(X)/g_U
+\]
+with nonempty summation masks. In the product target
+\(p_U=p_{\varnothing}t_U\), and \(\sum_U t_U/g_U=H\).
+After mixing, \(1\le H^2\) is therefore necessary.
+
+Each of the twelve true profiles is realized by a rank-two
+stabilizer projection \(P=(I+S)(I+T)/4\) with \(S,T\)
+commuting independent Hermitian Pauli strings.
+For edges take diagonal odd masks;
+for a loop at \(ij\) take \(X_iX_jX_k\) and \(Y_iY_jX_k\);
+for the Bell profile take \(X_iX_j\) and \(Z_iZ_j\).
+In each case all three signed strings \(S,T,ST\) are \(+1\)
+on the range of \(P\), including the sign in the matrix product.
+At \(H=1\), use active profiles in a decomposition of \(A^\star\).
+For each, the unnormalized matrix
+\[
+ X_P=I/\sqrt8-\sqrt2\sum_{U\ne\varnothing}g_U\Pi_U P
+\]
+annihilates \(P\), since the weighted sum on the right is
+\((g\cdot A(P))/4=1/4\) on its range, and has identity amplitude
+one. Its nonempty mass ratios are \(g_U^2A_U(P)\).
+Mix these unnormalized density matrices with the profile
+probabilities multiplied by the target \(p_{\varnothing}\).
+The resulting trace is one by the matched ratios, which are
+\(g_U^2 A^\star_U=t_U\). Independent local twirls give exactly
+the target state. Along a ray of positive odds, \({\cal B}\)
+strictly increases from zero, and some singleton equal to one
+already implies \({\cal B}>1\) as one can use an edge at that
+singleton. Therefore all targets with \({\cal B}>1\) follow
+from the boundary by local noise.
+
+Finally, any seed in a rank-\(\le6\) realization of a boundary
+product must saturate both inequalities of the converse.
+Its identity overlap is nonzero, since otherwise the positive
+weighted sum on the right could not vanish.
+Equality in weighted Cauchy--Schwarz determines the nonconstant
+part of \(X\) as a fixed nonzero scalar times
+\(\sum g_U\Pi_U P\); the scalar is fixed by its identity
+overlap and the saturation \(g\cdot A(P)=1\).
+As \(g_U>0\) and the scalar part of \(P\) is fixed,
+this determines \(P\) uniquely. A smaller rank would give
+more than one rank-two right-kernel projection. Hence the
+boundary has Schmidt number six.
+
+For example, on the odds ray \(t=s(1,4/5,1/3)\),
+a primal and a dual rational certificate give
+\(0.15586239<s_{\rm crit}<0.15586260\).
+The archive has six fully asymmetric examples; the finite
+vertex enumeration is exact and does not use those numerical
+candidate searches.
+
+\subsection*{Explicit scalar phases when the two smaller odds agree}
+For \(t=(x,y,y)\), \(0<y\le x\), the convex test has a
+three-phase scalar evaluation. Let
+\(y_L=\sqrt{10/9}-1\) and \(c_L=4y_L\).
+Let \(c_H\) be the unique slope \(c=y/x\) at which the parity
+root has \(c=(1-3y^2)/(1+y^2)\), and let \(y_H\) be its smaller
+odds. In the range \(c\ge c_H\) the parity root is exact:
+the two nonautomatic inequalities in \eqref{eq:hetero-triple}
+both give this condition. At the parity root \(y\) increases
+strictly with \(c\), since at fixed \(y\) the radical is
+strictly decreasing in \(c\) when \(x=y/c\).
+The parity condition hence has one transition from false to true.
+
+For \(c_L\le c\le c_H\), take \(y\in[y_L,y_H]\) and
+choose \(v\in[v_0,1]\) with \(v_0=\sqrt{2y/(1-y^2)}\) by
+\[
+\begin{aligned}
+ &u=(2y/v^2+y^2)^{-1/2},\qquad w=(1+u)/2,\qquad
+ z=v+w-1,\qquad L=v+3w-1,\\
+ &x=\frac{w^{-2}-y/z^2}{v^{-2}-y},\qquad
+ L^2(2xy/v^2+y^2/z^2)=1 .
+\end{aligned}
+\]
+At \(v_0\), \(w=1\), \(x=y(1+y^2)/(1-3y^2)\); the left
+side of the last equation is strictly increasing in \(y\)
+on this interval and equals one at \(y_H\), by the parity root.
+Indeed, there it is
+\((2+v_0)^2y(3-y^2)(1-y^2)/(2(1-3y^2))\),
+with \(y\le1/6\).
+At \(v=1\) it is \(9(2y+y^2)\ge1\).
+The first endpoint expression is less than one at \(y=y_L\)
+(for example use \(y_L<0.06\)), so \(y_L<y_H\).
+For fixed \(y\), \(L/w=3+(v-1)/w\) increases and
+\(L/z=1+2w/z\) decreases with \(v\).
+Writing \(A=L/w,\ B=L/z\), the left side is
+\[
+ 2yA^2-y^2B^2+
+ \frac{2y^2v^2}{1-yv^2}(A^2-yB^2).
+\]
+Here \(z/w\) increases from \(v_0>\sqrt y\); hence the
+expression is strictly increasing. The root is unique and
+continuous, and \(c=y/x\) covers the interval by continuity
+and the two endpoints (at \(v=1,y=y_L\), \(w=z=2,x=1/4\)).
+Also \(x\ge x(v_0)>y\) since \(v/w\) and \(z/w\) increase
+with \(v\), and \(x\le1/w^2\le1/z^2\) by \(v\le1,z\le w\).
+
+To check exactness, use the weights of
+\eqref{eq:hetero-twoequal-witness} with two pair inequalities
+active: \(y_a=-2h-k,\ y_b=y_c=-h,\ y_d=0\),
+\(y_{ab}=y_{ac}=1-z+h,\ y_{bc}=1-z\), where here
+\(h=w-1,\ k=0\). These \(y_U\) denote inverse-weight parameters,
+not the common odds \(y\). Equation~\eqref{eq:rank6-outer2}
+gives \(S_{ab},S_{ac}\ge(E-1)/2\), where
+\(S_{ij}=1-A_i-A_j+A_{ij}\). With \(A_a\le1\),
+\[
+ \sum_U y_U A_U=(1-z)E+h(S_{ab}+S_{ac}-2)-kA_a
+       \ge 1-z-2h-k
+\]
+provided \(1-z+h\ge0,\ h,k\ge0\).
+This yields the same Cauchy--Schwarz witness with
+\(M=2-(1-z-2h-k)/2,\ \lambda=1-1/(2M)\).
+The tight diagonal seeds on edges \(ab,ac,ad,bc\)
+have relative magnitudes \(u,w,w,1\) on the odd masks,
+and \(v,v,z\) on the even masks, all divided by \(L=2M-1\).
+Take probabilities \(m=L^2xy/v^2\) for each of \(ab,ac\),
+\(d_0=L^2xy^2\) for \(ad\), and \(L^2 y^2/z^2-d_0\)
+for \(bc\). They are nonnegative and sum to one by the
+displayed equations for \(x,v\). The odd counts at \(a\),
+\(b,c\), and \(d\) are respectively \(L^2x/u^2,\ L^2y/w^2\),
+and \(d_0\), so all ratios match. The unnormalized mixture
+construction applies as before. The witness excludes every
+smaller scale on the same ray; hence any solution for that
+\(c\) gives the same threshold.
+
+Finally, for \(0<c\le c_L\), set \(q\in[1/2,1)\),
+\[
+ x=q^2,\quad y=\sqrt{1+u^{-2}}-1,\quad
+ u=(1+q)/(1-q),\quad w=z=1/q,\quad v=1,\quad
+ L=u/q.
+\]
+The ratio \(y/x\) decreases strictly from \(c_L\) to zero.
+Use \(h=w-1,\ k=u-2w+1\ge0\); here \(1-z+h=0\).
+Only edges \(ab,ac,ad\) are needed, with probabilities
+\(L^2xy,L^2xy,L^2xy^2\). They sum to one, saturate the
+additional local constraint \(A_a=1\), and match all target
+ratios. This gives the remaining phase, with the two formulas
+agreeing at \(c_L\).
+\section{The exact five-sparse threshold at every tensor length}
+\label{sec:rank-five-all}
+For \(n\ge 3\) write
+\[
+ m_j=\binom nj r^j,\qquad
+ E=\tfrac{(1+r)^n+(1-r)^n}{2}-1,\qquad
+ O=\tfrac{(1+r)^n-(1-r)^n}{2}.
+\]
+These are the Hamming distance masses of
+\(\omega_r^{\otimes n}\), with \(E,O\) summing respectively the
+positive even and the odd distances. Factor width at most five means
+a convex decomposition into pure vectors supported on at most five
+computational words.
+
+\begin{theorem}[All-length factor-width-five threshold]\label{thm:rank-five-all}
+For every \(n\ge4\), there is a unique \(r_{n,5}\) with
+\(3/2<E<8/5\) and
+\[
+ O^2=24(2-E)(E-1).
+\]
+The matrix \(\omega_r^{\otimes n}\) has factor width at most five if
+and only if \(0\le r\le r_{n,5}\). Its factor width at the endpoint
+is five, and, as \(n\to\infty\),
+\[
+ (5^{1/n}-1)-r_{n,5}\sim\frac{(\ln5)^4}{96n^3}.
+\]
+For \(n=3\) the exact endpoint is the different algebraic number in
+Theorem~\ref{thm:rank-five-three}. For \(n\le2\) the condition is
+automatic. For the isotropic product with \(F=(1+r)/2\), the
+five-sparse construction proves Schmidt number at most five within
+the interval, and exactly five at its endpoint. The exclusion above
+the endpoint is a coherence result, not an unrestricted Schmidt
+number bound.
+\end{theorem}
+
+\begin{proof}
+Put \(r_g=5^{1/n}-1\). When \(E=3/2\), the binomial lower bound
+\(E\ge \binom n2 r^2\) gives \(nr^2\le 3/(n-1)\le1\).
+Thus \((1-r^2)^n\ge(1-1/n)^n\ge(3/4)^4>1/4\) and
+\(O^2=(E+1)^2-(1-r^2)^n<6\).
+At \(r_g\), write \(z=(1-r_g)^n<1/5\). Then
+\(E=(3+z)/2\) and \(O^2-24(2-E)(E-1)=(1-5z)^2/4>0\).
+The difference is strictly increasing for \(E\ge3/2\);
+this gives the stated root with \(r_{n,5}<r_g\).
+
+At the root set \(p=2-E\in(2/5,1/2)\), and use positive
+amplitudes \(a=\sqrt{p/2}\) on two even words and
+\(b=\sqrt{(1-p)/3}\) on three odd words. Their parity masses are
+\(E=2-p,\ O=2\sqrt{6p(1-p)}\). To witness optimality choose an
+adjacency matrix with coefficient one on odd distances and
+\(v=\sqrt6(1-2p)/\sqrt{p(1-p)}\in(0,1)\) on nonzero even
+distances. On five words with parity counts \(k,5-k\), its
+largest eigenvalue, for \(1\le k\le4\), is
+\[
+ \tfrac12\bigl(3v+\sqrt{25v^2+4(1-v^2)k(5-k)}\bigr).
+\]
+This follows by restricting to vectors constant in each parity
+class; the other eigenvalues are \(-v\). The all-one-parity
+value \(4v\) is no larger. The maximum occurs at counts two and
+three. Maximizing \(v(2-p)+2\sqrt{6p(1-p)}\) on this split
+gives precisely the claimed \(p\) by the derivative and strict
+concavity. Smaller supports are principal compressions of
+five-word supports. Thus the linear expression \(vE+O\)
+separates the product from the five-sparse cone at every larger
+\(r\).
+
+We give a matching decomposition. Write
+\(c=2ab=O/6,\ d=2b^2,\ e=2a^2=p\).
+For each length \(j\ge5\), take the four words of a two-dimensional
+square and one extra odd word. The extra word agrees with a
+corner on the two square coordinates and differs from all four
+words on \(j-2\) other positions. Its distance list to the square
+is \(j,j-1,j-1,j-2\).
+The distances \(j,j-2\) each have coefficient \(h_j=c\) for odd
+\(j\), and \(h_j=d\) for even \(j\); the two middle ones have
+coefficient \(h_{j-1}\). The square contributes \(4c\) to
+distance one and \(d+e\) to distance two.
+Descending from \(j=n\) to \(5\), take probability \(s_j\) equal
+to the remaining mass at \(j\) divided by \(h_j\). These
+probabilities are nonnegative and \(s_j\le m_j/h_j\):
+at each step, prior consumption at \(j\) is at most
+\[
+ 2(h_{j+1}/h_j)m_{j+1}+m_{j+2}.
+\]
+This is strictly below \(m_j\) for \(j\ge4\) when \(m_j>0\).
+Indeed \(h_{j+1}/h_j\le\sqrt{3/2}<49/40\); for \(n\ge9\) use
+\(nr\le 9(5^{1/9}-1)<9/5\) and the two binomial ratios, giving
+relative consumption at most
+\(2(49/40)(9/5)/5+(9/5)^2/30<1\).
+For \(4\le n\le8\) use \(nr<2\) and
+\(r(n-j)\le1\) for \(j\ge4\); the same estimate with \(1\)
+in place of \(9/5\) works.
+
+Put \(W=1-\sum_{j\ge5}s_j\).
+After the descending construction, normalize the remaining third
+and fourth distance masses by \(c\) and \(d+e\), respectively, to
+obtain
+\[
+ X'=m_3/c-s_5,\qquad
+ Y'=\bigl(m_4-2d s_5-d s_6\bigr)/(d+e).
+\]
+Terms with unavailable \(j\) are zero. There are three small
+five-word seeds with normalized profiles \((1,0),(5,0),(3,1)\):
+as four-bit integers, use
+\((0,3;1,2,4)\), \((0,3;4,13,14)\), and \((0,15;1,2,13)\),
+where the semicolon separates the parity classes. For the
+remaining probabilities it suffices that
+\(Y'\ge0,\ W+2Y'\le X'\le5W-2Y'\).
+We already proved \(Y'\ge0\). The other two follow from
+\[
+ \frac{m_3}{c}>1+\frac{2m_4}{d+e},\qquad
+ \frac{m_3}{c}+\frac{2m_4}{d+e}<
+              5\Bigl(1-3\sum_{j=5}^n m_j\Bigr).
+ \tag{*}\label{eq:five-triangle}
+\]
+For the lower inequality, subtracting \(W+2Y'\) from \(X'\)
+leaves at least the slack in the first inequality, since the
+\(s_5\) in \(X'\) cancels against its contribution to \(W\) and
+all other corrections are nonnegative. For the upper inequality
+use \(s_j\le3m_j\), since \(c\ge2/5,\ d\ge1/3\).
+In particular \(W>0\). The barycentric weights are explicitly
+\(Y'\) for \((3,1)\), \((X'-W-2Y')/4\) for \((5,0)\)
+and the remainder for \((1,0)\). The other two distance masses
+are then forced by the total parity masses \(E,O\).
+Averaging over translations and coordinate permutations yields
+exactly \(\omega_r^{\otimes n}\).
+Local diagonal phase noise yields the entire smaller interval.
+
+Here are details of the uniform estimates in \eqref{eq:five-triangle}.
+For \(4\le n<200\), dyadic bisection of the unique root and
+rational interval evaluation prove both strict inequalities
+(the short exact replay is included).
+For \(n\ge200\) set \(q=(1+r)^n=3-p+\sqrt{24p(1-p)}\) and
+\(w=(1-r)^n=3-p-\sqrt{24p(1-p)}\). Their product is
+\((1-r^2)^n\). As functions of \(p\in[2/5,1/2]\),
+\(q\ge49/10,\ q'\le0,\ w'\le-1\), and \(qw=1\) at \(p=2/5\).
+With \(t=nr<81/50\), Bernoulli's inequality gives
+\(p-2/5\le nr^2/(49/10)<543/(1000n)\).
+Also \(|q''|<11\) and \(q'(2/5)=0\), so \(q\ge5-2/n^2\).
+It follows that
+\(1609/1000<t<81/50\), \(O\le2403/1000\), and
+\(d+e\ge4/5\). For the first inequality use
+\[
+ m_3\left(\frac6O-\frac{2}{d+e}\frac{m_4}{m_3}\right)
+ \ \ge\
+ \frac{(1609/1000)^3}{6}\frac{199\cdot198}{200^2}
+ \left(\frac{6}{2403/1000}-\frac{5}{2}\frac{81/50}{4}\right)>1.
+\]
+For the second use \(c\ge2/5,\ d+e\ge4/5\),
+\(m_j\le(81/50)^j/j!\), and
+\(\sum_{j\ge5}m_j\le(81/50)^5/[5!(1-(81/50)/6)]\);
+substitution gives the strict rational inequality. The bounds on
+\(t\) follow from monotonicity of \(n(5^{1/n}-1)\) and
+\(e^{1609/1000}<5-2/200^2\); the replay checks these constants.
+
+At the endpoint the all-ones overlap gives factor width at
+least \((1+r)^n=q>4\); after the isotropic twirl the same joint
+Bell fidelity lower bounds unrestricted Schmidt number by \(q\).
+Finally, with \(L=\ln5\),
+\(1-5z=1-(1-r_g^2)^n\sim L^2/n\), and the derivative of
+\(O^2-24(2-E)(E-1)\) is at least a fixed positive multiple of
+\(n\) between the root and \(r_g\). This gives
+\(r_g-r_{n,5}=O(n^{-3})\).
+On that interval \(O\to12/5,\ E\to8/5\), so the derivative is
+asymptotic to \((24/5)(O'+E')\sim24n\).
+Dividing the excess at \(r_g\) by this derivative proves the
+stated asymptotic.
+\end{proof}
+
+\begin{theorem}[Exact three-copy factor-width-five threshold]\label{thm:rank-five-three}
+For \(n=3\), the largest \(F=(1+r)/2\) with factor width at most
+five is \(0.84910250446498\ldots\). Its exact value is
+\((1+r)/2\) at the unique root in the box of radius \(10^{-15}\)
+around the rational center listed in the replay, of
+\begin{align*}
+ a^2+2b^2+c^2+d^2&=1,&4ab+4bc+2ad&=3r,\\
+ 2ac+2b^2+4bd&=3r^2,&2cd&=r^3,\\
+ 2b+vc+d&=\lambda a,&a+vb+c+vd&=\lambda b,\\
+ va+2b+wd&=\lambda c,&a+2vb+wc&=\lambda d.
+\end{align*}
+\end{theorem}
+\begin{proof}
+Use support \(000,001,010,011,100\), with amplitudes
+\(a,b,b,c,d\). The first four equations reproduce the normalized
+vector and all three Hamming distance masses. The last four
+make it an eigenvector of the Hamming adjacency using weights
+\(1,v,w\) on distances \(1,2,3\). A rational interval
+contraction using the inverse Jacobian at the center proves
+existence and uniqueness: the residual displacement is less
+than half the box radius, and the maximum row sum of the
+interval derivative of the fixed-point map is less than \(1/2\).
+
+For each of the 56 five-word supports, rational inertia at the
+center, at both shifts \(39/20\pm10^{-10}\), shows that precisely
+one eigenvalue exceeds that line on the isometry orbit of this
+support, and none does on any other orbit. The change in
+operator norm on the box is at most \(4\cdot10^{-15}\).
+Consequently \(\lambda>39/20\) is the largest eigenvalue on all
+five-word supports. This argument does not require \(v\) to be
+positive. The resulting witness \(3r+3vr^2+wr^3\) strictly
+increases on \([0,1]\), since \(v>-1/3,\ w>0\). It excludes
+all larger products. Symmetrization of the seed and phase
+attenuation give sufficiency. Both the interval and inertia
+claims are checked by exact rational arithmetic, not numerical
+optimization.
+\end{proof}
+
+\subsection*{Unrestricted three-copy brackets}
+These bounds distinguish coherence thresholds from those for arbitrary
+Schmidt seeds. Let \(F_{3,k}^{\rm SN}\) denote the largest equal
+three-copy fidelity with Schmidt number at most \(k\). We obtain
+\[
+ \begin{split}
+ 0.72056262021287&<F_{3,3}^{\rm SN}<0.72094760766,\\
+ 0.84910250446498&<F_{3,5}^{\rm SN}<0.851159224.
+ \end{split}
+\]
+In the second line the rigorous lower bound is the algebraic
+endpoint itself; its displayed decimal is rounded down. Neither
+line asserts an exact unrestricted threshold.
+
+For a rank-three projection \(P\), use the unnormalized
+Pauli layer squares \(A_j\) as before. Set \(y=\sqrt{A_3}\).
+For \(0\le y\le1\) the following sharper moment envelope holds:
+\[
+ A_1\le f(y):=8+3y^2-\frac43(1-y)^3+\frac29(1-y)^4.
+ \tag{**}\label{eq:moment-enhance-five}
+\]
+To verify it, orient and order local Bloch lengths
+\(m_1\ge m_2\ge m_3\). The existing first-block argument gives
+\(m_1\le2+y\). For \(N_i\) the trace of \(P\) on computational
+words of Hamming weight \(i\), put \(u=1-N_0\ge0\).
+Then \(5-\sum_i m_i=2u+2N_2+4N_3\), and
+\(\Tr(P ZZZ)=-1-2u+2N_2\).
+Thus \(\sum_i m_i\le4+y\).
+
+For the pair bound put \(\epsilon=4-m_1-m_2\ge0\), and let
+\(L_{00},L_{11}\) be the two-dimensional computational blocks
+on the first two qubits. Write
+\(a_0=2-\Tr(P L_{00}),\ b_0=\Tr(P L_{11})\), so
+\(a_0+b_0=\epsilon/2\).
+For small \(\epsilon\), choose a unit \(w\) in
+\(\operatorname{ran}(P)\) orthogonal to \(L_{00}\), and let \(v\)
+be its normalized projection onto the middle block
+\(\mathcal M=|01\rangle\mathcal H+|10\rangle\mathcal H\).
+The removed squared norm is at most \(b_0\). For
+\(Q=L_{00}+|v\rangle\langle v|\) this gives
+\(\Tr(PQ)\ge3-a_0-b_0\), hence \(\|P-Q\|_2^2\le\epsilon\).
+
+Write \(v=|01\rangle s+|10\rangle t\) and
+\(z=\|s\|^2-\|t\|^2\). For \(B=(Z_1-Z_2)/2\) supported on
+\(\mathcal M\), the compression of \(P\) to that block
+dominates the projected \(|w\rangle\langle w|\), and the trace
+of the residual is at most \(a_0\). Consequently
+\(\bigl|z-(m_1-m_2)/2\bigr|\le a_0+b_0\) and
+\(|z|\le m_1-2+\epsilon\le y+\epsilon\).
+Direct Pauli expansion gives
+\[
+ A_3(Q)=z^2+16\|s\|^2\|t\|^2-4|\langle s,t\rangle|^2
+       \ge3-2z^2 .
+\]
+For example, the \(ZZ\sigma\) terms contribute
+\(z^2+4|\langle s,t\rangle|^2\), and the \(XX,XY,YX,YY\)
+terms on the first pair contribute
+\(8(2\|s\|^2\|t\|^2-|\langle s,t\rangle|^2)\).
+The Pauli-weight-three Hilbert--Schmidt projection now gives
+\(3\le2(y+\epsilon)^2+(y+\sqrt{8\epsilon})^2\).
+In particular \(\epsilon\ge(1-y)^2/3\): otherwise, with
+\(x=1-y>0\), the right side is bounded by the convex function
+\(2(1-x+x^2/3)^2+(1+(\sqrt{8/3}-1)x)^2\), whose values
+at \(0,1\) are respectively \(3\) and \(26/9<3\).
+This contradiction only uses the construction for
+\(\epsilon<1/3\), where \(v\) is well-defined.
+
+Putting \(\eta=(1-y)^2/3\), the sorted vector
+\((2+y,2-y-\eta,y+\eta)\) weakly majorizes the local lengths
+by the three cumulative bounds (its displayed coordinates
+are nonnegative and sorted). Summing its squares gives
+\eqref{eq:moment-enhance-five}. For \(y\ge1\) use \(A_1\le11\)
+from the same Ky Fan pair and sum constraints and \(m_1\le3\).
+The function \(f(\sqrt{x})\) is concave on \([0,1]\), since
+the term in its derivative beyond \(3\) is
+\((4(1-\sqrt{x})^2-\tfrac89(1-\sqrt{x})^3)/(2\sqrt{x})\),
+decreasing for \(0<x<1\).
+Thus a tangent gives a valid affine upper bound on \(A_1\)
+in \(A_3\), also for \(A_3>1\) since its slope is positive.
+
+For the upper bounds let \(\alpha_j>0\) be Pauli layer
+weights, \(\alpha_0=1\), and \(M\) an upper bound on
+\(\sum_j\alpha_j A_j(P)/8\) for rank-three \(P\).
+Write \(P_j=\binom3j F^{3-j}(1-F)^j\) for the target masses.
+Weighted Cauchy--Schwarz on each pure coefficient matrix,
+then averaging, gives
+\[
+ P_0\le\frac{M}{8}\sum_j\frac{P_j}{\alpha_j}
+ \quad(k=3),\qquad
+ P_0\le\left(1-\frac{9}{8M}\right)
+                      \sum_j\frac{P_j}{\alpha_j}\quad(k=5).
+\]
+For rank three use a right support projection of rank three
+and pair \(P/\sqrt8\) with the matrix. For rank five extend
+three right-kernel vectors to the rank-three kernel projection
+\(P\), and use \(I/\sqrt8-(3/\sqrt8 M)P\) instead of
+\(I/\sqrt8\) in the pairing; its norm in the inverse metric
+is at most \(1-9/(8M)\) after squaring.
+Use a rational tangent of \eqref{eq:moment-enhance-five} for
+\(k=3\) as in the replay. For \(k=5\) use
+\((\alpha_1,\alpha_2,\alpha_3)=(0.29845478,0.23897734,0.1)\).
+The projection maximum in that direction is attained by the
+computational triangle with \((A_1,A_2,A_3)=(11,3,1)\):
+\eqref{eq:moment-enhance-five} implies \(A_1\le8+3A_3\)
+for \(A_3\le1\), and \(A_1\le11\) handles \(A_3\ge1\).
+The ratio \((\alpha_2-\alpha_3)/(\alpha_1-\alpha_2)\) is
+between zero and three. The strict rational violations at the
+displayed endpoints are included in the replay.
+
+For the rank-three lower bound take \(e_0=|000\rangle\),
+\(e_1=|001\rangle\), \(e_2=|010\rangle\) and
+\(f_i=(iY)^{\otimes3}\overline{e_i}\), with \(Y\) the Pauli
+matrix. Use eigenvalues \(a,b,b\) on \(e_0\),
+\(\sqrt{(1+t)/2}e_1+\sqrt{(1-t)/2}f_2\), and
+\(\sqrt{(1+t)/2}e_2-\sqrt{(1-t)/2}f_1\), respectively.
+The squared Pauli layer sums are
+\(A_0=(a+2b)^2,\ A_1=(a+2bt)^2+2a^2,\ A_3=(a-2bt)^2\);
+\(A_2\) follows from the unit norm.
+With \(T=\sqrt{8F^3}\) and \(m=\sqrt{8(1-F)^3}\), take
+\(a=(T+\sqrt{6-2T^2})/3,\ b=(T-a)/2,\ t=(a+m)/(2b)\).
+The middle moment is correct when
+\((2a+m)^2+2a^2-24F^2(1-F)=0\).
+Rational radical enclosures give strict opposite signs
+at \(0.72056262021287\) and \(0.72056262021288\),
+with \(0<t<1\) throughout. The intermediate value theorem
+and the isotropic and permutation twirls then prove the lower
+bound. The factor-width construction proves the rank-five
+lower bound without requiring a nondiagonal seed.
+
+\section{The rank-six cutoff and the factor-width-seven cutoff at every length}
+\label{sec:rank-six-seven-all}
+For a binary word set, let \(R_j\) denote the total correlation at
+Hamming distance \(j\) of a normalized diagonal seed. Thus the target
+has \(R_j=m_j=\binom nj r^j\) for \(r=2F-1\).
+A flat seed on \(k\) words contributes \(2/k\) times the number of
+unordered pairs at distance \(j\). Translation and coordinate
+symmetrization give the matrix with these distance correlations.
+The same variables can be used for an unrestricted coefficient
+matrix: if \(p_T\) are its squared Pauli-sector norms on exact support
+\(T\), normalized to sum to one, put
+\[
+ R_U=\sum_T(-1)^{|U\cap T|}p_T,\qquad
+ R_j=\sum_{|U|=j}R_U.
+\]
+For diagonal seeds the first formula is the Walsh autocorrelation
+identity. In general it is an invertible linear change of variables
+on the twirled state. In particular the target has
+\(R_U=\prod_{i\in U}r_i\) and \(\sum_U R_U=2^n p_\varnothing\).
+All threshold sufficiency statements below extend downwards by
+independent local depolarization for Schmidt number, or diagonal
+phase attenuation for factor width.
+
+\begin{theorem}[Unrestricted rank six at every length]
+For \(n\ge4\), \(\SN(\rho_2(F)^{\otimes n})\le6\) exactly when
+\((2F)^n\le6\); equality has Schmidt number six. The case \(n=3\)
+is given by the earlier exact arbitrary-triple criterion, and
+\(n\le2\) is automatic. For \(n\ge5\) the same cutoff holds for
+factor width. At \(n=4\) the factor-width cutoff is strictly lower,
+as determined below.
+\end{theorem}
+\begin{proof}
+Joint Bell fidelity is at most \(6/2^n\) on the Schmidt-number-six
+cone, by the trace bound on a rank-six coefficient matrix.
+Put \(r=6^{1/n}-1\) and \(V_j=3\binom njr^j\); the sum of
+the edge-count masses \(V_j\) for \(j\ge1\) is 15.
+For \(n\ge5\) descend from \(j=n\) to \(6\). Below the top length
+use two copies of the even triangle \((0,3,5)\) on three coordinates,
+with the second on the opposite end of a block of \(j-2\) additional
+coordinates. The three matching cross pairs have distance \(j-2\);
+the other six have distance \(j\). The internal pairs all have
+distance two. This takes \(j+1\le n\) coordinates. At \(j=n\), use
+the triangle and its full antipodal translate instead, so there
+are three top pairs and six at \(j-2=n-2\). Take probability \(b_j\)
+equal to the outstanding mass at \(j\) divided by the number of
+top pairs. In this descending recursion the only previously used
+mass at \(j\) is from \(j+2\), at most \(2V_{j+2}\).
+For \(j\ge4\) this is less than \(V_j\) when \(V_j>0\):
+use \(nr<11/5\) and
+\(2V_{j+2}/V_j\le 2(nr)^2/((j+1)(j+2))<1\).
+
+Use the seed \((0,14,15,16,30,31)\) with counts \((5,2,2,4,2)\)
+to clear distance five, taking its remaining mass divided by two.
+The four remaining counts sum to 15 times the remaining probability.
+For distances \(1,3,4\) and the probability coordinate, complete
+the mixture with one of the three four-seed bases in
+\texttt{flat6\_exact.py}. The bases are explicit four-bit supports
+given by their three edge counts (the replay checks the supports).
+For \(5\le n<4000\) each exact root bracket and each positive
+barycentric solution is verified using rational interval arithmetic.
+For \(n\ge4000\), the final basis is uniformly positive: enclose
+\(nr\) between \(1.791759\) and \(1.7922\), enclose \(V_j\) by
+\(3\binom{4000}{j}(1.791759/4000)^j\) and \(3(1.7922)^j/j!\)
+for the retained lengths, and use the geometric majorant of
+\((11/5)^j/j!\) from \(j=17\) for the omitted probabilities.
+Indeed every high probability is at most \(V_j/3\), and the
+recursion only needs two omitted individual terms. These enclosures
+give a strictly positive solution using the same inverse of the
+final basis matrix. The lower bound on \(nr\) follows from
+\((1+r)^n\le e^{nr}\) and the upper from monotonicity of
+\(n(6^{1/n}-1)\); the replay verifies the required rational
+comparisons, including the exponential-series remainder.
+Distance two is forced by the fixed total. This constructs an
+exact flat ensemble.
+
+For \(n=4\) set \(r=6^{1/4}-1\). Use the three flat supports
+\((0,4,8,10,12,14)\), \((0,8,10,12,14,15)\), and
+\((0,5,6,9,10,15)\). The fourth seed is the normalized coefficient
+matrix proportional to \(I_2\otimes P\), with \(P\) the rank-three
+projection onto \(e_0,(2e_1+f_2)/\sqrt5,(2e_2-f_1)/\sqrt5\);
+here \(e_j\) are computational words \(000,001,010\) and
+\(f_j=(iY)^{\otimes3}\overline e_j\).
+Its exact degree profile is
+\((31/15,118/75,14/15,32/75)\) in distance coordinates, obtained
+by the Pauli transform above. The four probabilities solving
+the first three moments and normalization are all positive
+(approximately \(0.76380447,0.01420006,0.00438526,0.21761021\)).
+Each seed has \(2^4p_\varnothing=6\), so the fourth moment follows
+from the sum. The rational bracket and the Pauli expansion are
+checked in \texttt{flat6n4q.py}. This proves the claim without any
+restriction to diagonal quantum decompositions.
+\end{proof}
+
+The four-factor statement is locally heterogeneous. Set
+\(r_0=6^{1/4}-1\). At \(\prod_i(1+r_i)=6\) and
+\(|r_i-r_0|\le10^{-7}\), the product has Schmidt number six.
+In fact, use the 24 permutations of each seed in the preceding
+four-copy proof. Their columns in \(R_U\) have the common relation
+\(\sum_{U\ne\varnothing}R_U=5R_\varnothing\).
+Omit the full mask. The replay selects 15 independent columns
+whose inverse has maximum absolute row sum \(1275/7\).
+At the symmetric point each labelled probability exceeds
+\(0.00438/24\). Each retained product changes by at most
+\(4\cdot10^{-7}\), so correcting via the selected columns
+preserves positivity and the probability sum. The omitted
+coordinate follows from the common relation. In the smaller box
+\(|r_i-r_0|\le 10^{-7}/3\), the cutoff is therefore exactly
+\(\prod_i(1+r_i)\le6\): for a subthreshold tuple add an equal
+increment of at most \(10^{-7}/3\) to reach the surface, then
+depolarize locally; the joint fidelity bound excludes the
+superthreshold tuple.
+
+\paragraph{The exceptional four-copy factor-width-six cutoff.}
+It is \(F=0.7823467192966624\ldots\), whereas the unrestricted
+cutoff is \(F=(3/8)^{1/4}=0.7825422900366437\ldots\).
+For the diagonal cutoff use distance weights \(h\) at distances
+one and four and \(\ell\) at two and three. The three active
+supports are \((0,1,2,3,4,5)\), \((0,1,2,3,12,13)\),
+and \((0,1,2,13,14,15)\). Each induced graph of high-weight
+edges has two adjacent degree-three centers and four degree-two
+leaves. Put amplitudes \(a,b\) on centers and leaves and solve
+\[
+\begin{gathered}
+ 2a^2+4b^2=1,\quad h(a+2b)+2\ell b=a,\quad
+ h(a+b)+\ell(a+2b)=b,\\
+ 2a^2+8ab+4b^2=4r+r^4,\qquad (2a+4b)^2=(1+r)^4 .
+\end{gathered}
+\]
+The exact root is specified by the radius \(10^{-15}\) contraction
+box in \texttt{coh6\_n4\_exact.py}. The same replay proves the
+maximum eigenvalue is one: exact inertia at two rational shifts
+about \(0.99995\) for all 50 isometry orbits leaves exactly one
+eigenvalue above the shift on the three active orbits, and none
+elsewhere. The box perturbation is smaller than the shift gap.
+The three supports match distances three and four and the total
+probability by an exact positive mixture. The grouped equations
+then force distances one and two. Since \(h,\ell>0\), the linear
+witness strictly increases on the product ray and excludes every
+higher \(r\). Smaller supports are principal compressions.
+
+\begin{theorem}[Factor width seven at every length]
+For \(n\ge5\), the exact cutoff is the root of
+\[
+ O^2=48(3-E)(E-2),\qquad 5/2<E<18/7,
+\]
+with \(O,E\) the odd and positive even binomial masses.
+The cutoff is \(F=0.8114076167869698\ldots\) at \(n=4\).
+The case \(n=3\) is the earlier one-deleted-word cutoff, which
+has a diagonal matching construction, and \(n\le2\) is automatic.
+As \(n\to\infty\), the \(r\)-cutoff is below \(7^{1/n}-1\)
+by an amount asymptotic to \((\ln7)^4/(192n^3)\).
+This is not an exact unrestricted Schmidt-number-seven cutoff.
+\end{theorem}
+\begin{proof}
+At \(E=5/2\), \(O^2<12\) for \(n\ge6\) since
+\(nr^2\le5/(n-1)\le1\), and
+\((E+1)^2-O^2=(1-r^2)^n>1/4\).
+For \(n=5\), \(r=0.4742\) is already above \(E=5/2\) and has
+negative difference in the displayed equation. At
+\(r_g=7^{1/n}-1\) the excess is \((1-7(1-r_g)^n)^2/4>0\).
+The difference is strictly increasing on \(E\ge5/2\),
+which proves the claimed root and upper endpoint for \(E\).
+At the root let \(p=3-E\), \(a=\sqrt{p/3}\), \(b=\sqrt{(1-p)/4}\).
+Use a distance witness with odd coefficient one and positive
+even coefficient \(v=\sqrt{12}(1-2p)/\sqrt{p(1-p)}<1\).
+The positive Perron vector is constant on each of the parity
+classes; for a support of seven, the largest eigenvalue is
+maximized at a split of three and four because the two-by-two
+quotient eigenvalue increases with \(k(7-k)\).
+At this split maximizing \(v(3-p)+2\sqrt{12p(1-p)}\)
+gives the stated \(p\) by the derivative and strict concavity.
+It gives the separating hyperplane for every larger \(r\).
+
+For sufficiency put \(c=2ab,d=2b^2,e=2a^2\).
+For \(j=n,\ldots,7\), start with near six words
+\((0,1,4,5,6,7)\) in three coordinates. Add one odd word with
+\(j-3\) new ones and base word \(0\) if \(j\) is even or \(7\)
+if \(j\) is odd. It uses exactly \(j\) coordinates.
+The cross lengths are \(j,j-1,j-1,j-2,j-2,j-3\).
+The near pairs contribute exactly two odd pairs at distance
+three and no pairs at higher distances.
+Define \(h_j=c\) for odd \(j\) and \(h_j=d\) for even \(j\);
+take probability \(q_j\) equal to the residual mass at \(j\)
+divided by \(h_j\). Here
+\(c/d\le\sqrt{4/3}\) and \(q_j\le m_j/h_j\) by descending
+induction, since the relative consumption from longer lengths
+is bounded by
+\[
+ \frac{2\sqrt{4/3}\,nr}{j+1}+
+ \frac{2(nr)^2}{(j+1)(j+2)}+
+ \frac{\sqrt{4/3}(nr)^3}{(j+1)(j+2)(j+3)}<1
+\]
+using \(nr<2.31\) for \(n\ge6\).
+The remaining distances \(3,4,5,6\) are respectively
+\(m_3-2c(1-W),m_4-dq_7,m_5-2cq_7-cq_8,
+m_6-2dq_7-2dq_8-dq_9\), where \(W=1-\sum q_j\).
+Distances one and two are determined by the parity totals.
+One four-seed basis in five coordinates at \(n=5\) and two
+five-seed bases in six coordinates for \(n\ge6\) are specified
+and checked in \texttt{rankseven\_verify.py}.
+Their barycentric positivity is tested with rational interval
+elimination for \(5\le n<1800\). For \(n\ge1800\), use
+\(1.945909<nr<1.946963\) and
+\(0\le p-3/7\le 1/3000\).
+To see these uniform bounds, write
+\(q=(1+r)^n=4-p+\sqrt{48p(1-p)}\),
+\(w=(1-r)^n=4-p-\sqrt{48p(1-p)}\).
+As \(p\) increases from \(3/7\) to \(1/2\), \(q\ge6.9\),
+\(q'\le0,w'\le-1\), and \(qw=(1-r^2)^n\). Bernoulli's
+inequality and the upper bound on \(nr\) give
+\(p-3/7\le 0.6/n\). Since \(q'(3/7)=0\) and \(|q''|<16\),
+\(q\ge7-3/n^2\), yielding the lower bound on \(nr\).
+The upper bound follows from \(r<r_g\) and monotonicity in \(n\).
+Enclose the retained \(m_j\) by
+\(\binom{1800}j(1.945909/1800)^j\) and \(1.946963^j/j!\).
+The omitted tail has probability bounded by the geometric
+majorant of \(4(12/5)^j/j!\) from distance 17, since
+\(h_j\ge1/4\). The resulting uniform interval system proves
+positivity with the second six-coordinate basis. The exact
+rational replay verifies each comparison.
+At \(r_g\), \(1-7(1-r_g)^n\sim(\ln7)^2/n\); the derivative
+on the closing interval is asymptotic to \(48n\), giving the
+stated correction.
+
+At \(n=4\) the exact value is algebraic and specified in
+\texttt{rankseven\_n4\_exact.py}. The active supports are
+\((0,1,2,3,4,5,6)\) and \((0,1,2,3,4,8,12)\).
+On each support there are three amplitudes indexed by word
+weight. Use four distance coefficients and prescribe eigenvalue
+one on both supports. Two normalizations, six eigenvector
+equations and four moment equations fix the twelve variables
+including \(r\) and the mixture probability. The replay
+proves existence and uniqueness in the stated rational box
+by contraction, and checks that all amplitudes and both
+probabilities are positive. Rational inertia at shifts
+\(0.997\pm10^{-10}\) covers all 56 support orbits: there is
+exactly one eigenvalue above the shift on either active orbit,
+and none on the others; the box perturbation is smaller than
+the shift gap. The witness strictly increases with \(r\) since
+\(4w_1+12w_2>0\) and \(w_3,w_4>0\), where \(w_j\) is the
+distance coefficient. This excludes every larger product.
+\end{proof}
+
+There is also a strict four-copy quantum advantage at rank seven.
+At \(F=203/250=0.812\), take one flat support
+\((0,4,6,8,10,12,14)\) and four normalized coefficients
+proportional to \(AA^*\), where \(A\) are the explicit
+\(16\times7\) Gaussian-integer matrices in
+\texttt{q7\_adv\_812\_data.py}. The rational Pauli transform
+and five-by-five mixture in \texttt{q7adv\_exact.py} match
+the target exactly with every probability positive. Joint
+fidelity gives \((2F)^4>6\), so the Schmidt number is exactly
+seven there. This strictly exceeds the diagonal cutoff; it
+does not settle the exact unrestricted rank-seven transition.
+
+\section{Bell-bound saturation at fixed odd ranks}
+\label{sec:odd-saturation}
+The joint Bell-fidelity obstruction is often not sharp at fixed
+odd rank in the diagonal model. The following results show that
+unrestricted coefficients can remove the obstruction to attaining
+that bound. In this section \(D=2^n\), \(r=2F-1\), and \(R_U,E,O\)
+are the mask and parity moments of Section~\ref{sec:rank-six-seven-all}.
+In particular, with \(p_\varnothing,p_{[n]}\) the identity and
+full-weight Pauli probabilities,
+\[
+ E=\frac D2(p_\varnothing+p_{[n]})-1,\qquad
+ O=\frac D2(p_\varnothing-p_{[n]}).
+\]
+These equations follow by summing the Walsh characters over even
+and odd masks, separately.
+
+\begin{theorem}[Exact unrestricted odd-rank cutoffs in explicit ranges]
+\label{thm:odd-saturation}
+For \(k=3,5,7\), respectively for \(n\ge5,7,34\), an equal-qubit
+isotropic block has Schmidt number at most \(k\) if and only if
+\((2F)^n\le k\). At equality its Schmidt number is \(k\).
+These are sufficient length ranges, not claims of minimality.
+The exact cutoff also persists for nearby unequal qubit fidelities,
+with the criterion \(\prod_i 2F_i\le k\).
+\end{theorem}
+
+\begin{proof}[Equal fidelities and explicit certificates]
+Necessity is the joint Bell-overlap bound. Set
+\(r_g=k^{1/n}-1\) and \(z=(1-r_g)^n\); write \(k=2m+1\).
+A normalized rank-\(k\) orthogonal projector, regarded as a
+coefficient matrix, has \(Dp_\varnothing=k\).
+If its full-weight probability is zero it has
+\((E,O)=(k/2-1,k/2)\).
+A flat diagonal seed split between \(m\) even and \(m+1\) odd
+words instead has \(Dp_{[n]}=1/k\), as follows by the squared
+difference of the parity amplitudes. The split yields
+\((E,O)=(k/2-1+1/(2k),k/2-1/(2k))\).
+The target at \(r_g\) has \(Dp_{[n]}=z\). Thus mix probability
+\[
+ \tau=1-kz=1-(1-r_g^2)^n
+\]
+of a zero-full-weight compact quantum seed, and complete
+the mixture with flat split seeds. The remaining target moments are
+\(M_j=(\binom nj r_g^j-\tau V_j)/(1-\tau)\), where \(V_j\)
+are the compact quantum seed's moments (include permutation
+averaging). The residual has the correct even and odd totals
+for flat split seeds. For compact seeds of nonzero full-weight
+probability replace \(\tau\) by \((1-kz)/(1-kDp_{[n]})\).
+A tensor factor given by a pure computational coefficient
+has zero nonempty Walsh-mask moments, so extending any compact
+seed this way preserves its rank and distance profile.
+
+Spin-flip cancellation of highest-order correlations is a known
+mechanism~\cite{SWzero,TranZero}; we use rank-constrained projectors
+and exact product moment completion. For the rank-three projection
+use the three orthonormal
+spin-flip vectors from Section~\ref{sec:rank-five-all}, with
+equal nonzero eigenvalues and internal parameter \(s\). Its
+unnormalized Pauli squares are
+\[
+ A_0=9,\quad A_1=(1+2s)^2+2,\quad A_3=(1-2s)^2,\quad
+ A_2=24-A_0-A_1-A_3 .
+\]
+In particular \(s=1/2\) gives \(V=(1,1/2,1/2)\) and zero
+full-weight part. For length five use \(s=3/4\) instead, giving
+\(V=(7/6,13/24,7/24)\) and mixture probability \(4(1-3z)/3\).
+The residual flat triangle law has \(E=2/3,O=4/3\).
+At every even length \(j\ge4\) use odd sides \(1,j-1\)
+and even side \(j\), consuming that even bin's mass from
+each indicated odd bin. The unallocated odd masses are paired
+within each odd length, giving even side two, except for the
+full length when \(n\) is odd, which is paired with \(n-2\).
+For \(n\ge10\) write \(m_j=\binom nj r_g^j\). Since
+\(1.09<nr_g<4/3\) and \(\tau\le16/(9n)\), one has
+\[
+ m_1-\tau>\tfrac23(1-\tau),\qquad m_2-\tau/2>0,\qquad
+ m_3-m_4\ge\tfrac23m_3
+ \ge \tfrac{2(1.09)^3}{18}(1-1/n)(1-2/n)>\tau/2 .
+\]
+The first bound provides sufficient length-one mass, because
+the total residual even mass is \(2/3\); the third verifies
+the length-three consumption for \(j=4\).
+For even \(j\ge6\) use \(m_j/m_{j-1}<1\). For odd \(n\ge7\)
+use \(m_{n-2}-m_{n-1}>m_n\), from consecutive binomial ratios,
+to ensure the last odd pairing has strict slack. The finite
+checks for \(5\le n\le9\), including the compact correction
+in the length-five last pairing, are in \texttt{rank3global.py}.
+All nontrivial weights in the stated pairing are strictly positive.
+
+For rank five, add \(|011\rangle\langle011|+|100\rangle\langle100|\)
+to the three-site rank-three projection at \(s=1/2\).
+The added pair is invariant under the three-site spin flip and
+does not contribute to odd Pauli layers. The resulting moments
+are \(V=(9/5,3/2,7/10)\).
+At length seven alone use \(s=6/7\) in that rank-five
+projection: its Pauli squares are \(A_0=25\),
+\(A_1=(1+2s)^2+2\), \(A_3=(1-2s)^2\), and
+\(A_2=15-A_1-A_3\). Use the corrected mixture
+\(\tau=(1-5z)/(1-A_3)\).
+For rank seven take on four sites the block diagonal
+rank-three projection at \(s=1/2\) and the diagonal
+projection onto \((0,7,1,6)\) in the other branch.
+The latter is spin-flip invariant, so the rank-seven
+projection has no full-weight part and gives
+\(V=(11/7,27/14,27/14,4/7)\).
+The replay computes the profiles by exact Pauli expansion
+over \(\mathbb Q(\sqrt3)\) and the Walsh transform.
+
+In the rank-five residual use the same descending length
+templates and low triangle as in Theorem~\ref{thm:rank-five-all},
+now with all edge coefficients \(2/5\). For rank seven use the
+same length-seven-and-up templates and six-coordinate low
+bases as in the preceding section, now with all edge
+coefficients \(2/7\).
+There is no compact seed correction in any descending bin,
+so the proof of positive top weights uses only the ordinary
+binomial ratios. The exact low-basis probability checks
+are in \texttt{odd\_global.py}: the finite ranges are
+\(7\le n<100\) and \(34\le n<3000\), respectively.
+For a uniform check at \(n\ge N\) the replay certifies
+\(L<\ln k<U\) from rational exponential series.
+Take \(H=U/(1-U/(2N))\); the exponential series and
+\(j!\ge2^{j-1}\) for \(j\ge1\) give \(nr_g<H\).
+Thus \(\tau\le H^2/N\), and
+\[
+ \binom Nj (L/N)^j\ \le\ \binom njr_g^j
+ \ \le\ H^j/j!.
+\]
+The lower bound uses the monotonicity of
+\(\prod_{i=0}^{j-1}(1-i/n)\).
+The residual tail weights are bounded by the geometric
+majorant of \(H^j/j!\) from \(j=19\), divided by the
+positive lower bound on \(1-\tau\) and the top edge
+coefficient. Finite rational interval elimination completes
+each low-basis mixture with strictly positive probabilities.
+The flat residual and compact quantum coefficients therefore
+produce the exact product. Local depolarization proves all
+smaller equal fidelities; the joint overlap bound excludes
+larger ones.
+\end{proof}
+
+\subsection*{Interior of the full mask fibers and unequal fidelities}
+The distinction between distance totals and the individual masks
+matters for unequal fidelities. We use two elementary observations.
+First, if a finite polytope is invariant under permutations, an
+invariant point in the relative interior of its invariant slice
+is relatively interior in the full polytope. Otherwise average
+a supporting functional over the group. It is unchanged at that
+point and at the average of any relative interior point. It
+therefore gives a nonconstant supporting functional on the
+invariant slice, a contradiction.
+
+Second, the flat rank-six support profiles affinely span the
+whole hyperplane \(\sum_{U\ne0}R_U=5\) in the lengths used here.
+To see this, suppose a weighted sum of mask counts is constant
+on every support. Compare the scores of \(\{x\}\cup T\) and
+\(\{y\}\cup T\) for any five-set \(T\) missing \(x,y\).
+The differences \(f(x\oplus t)-f(y\oplus t)\) sum to zero
+over each such \(T\). Swapping an element of \(T\) forces
+all individual differences to be zero, and varying \(x,y,t\)
+makes \(f\) constant on the nonzero masks.
+For parity-split seeds at fixed positive amplitudes, compare
+\(x,y\) within the same parity class. The difference of scores
+is a positive multiple of the sum of differences in each
+remaining parity group, with possibly different multipliers.
+Swap within either selected group separately. The differences
+are constant within each of the two groups; translation by
+\(x\oplus y\) preserves each group and reverses the signs of
+the differences, so both constants vanish. For \(k=3\)
+choose \(x,y\) in the larger class to allow both swaps.
+Varying \(x,y,t\) now shows \(f\) is constant on each mask
+parity separately. Thus the affine hull is exactly the fiber
+with fixed \(E,O\). The cube sizes in the statements leave
+room for the required swaps.
+
+The constructions above actually give distance-interior points.
+For the all-length rank-six flat construction the positive low
+basis, the positive length-five clearing weight and the
+distinct positive highest-length stages form an affine
+distance simplex. For ranks five and seven the low basis and
+distinct maximum lengths likewise span the parity-constrained
+distance fiber. For rank three use the types indexed by higher
+even lengths, the repeated odd length types with even side
+two, and, for odd \(n\), the single extra type involving the
+full length. These are independent by eliminating their
+unique higher even bins and then the odd bins. All their
+weights are strictly positive, by the estimates used in the
+triangle construction. This applies both to the coherence
+boundary constructions in the earlier sections and to the
+flat residual constructions of Theorem~\ref{thm:odd-saturation}.
+The two observations lift the interior to the full mask fiber.
+
+For the final assertion of Theorem~\ref{thm:odd-saturation},
+keep the compact seed's permutation average fixed. On the
+nearby surface \(\prod_i(1+r_i)=k\), let
+\(z=\prod_i(1-r_i)\) and choose the same quantum mixture rule.
+The remaining mask moments vary continuously and still have
+the two parity totals of the flat split. Interior therefore
+gives a valid mixture there. Below that surface, move all
+\(r_i\) up by a small common amount until equality and apply
+independent local attenuation; joint fidelity excludes the
+other side. The same reasoning without a compact seed extends
+the joint-fidelity rank-six cutoff to a neighborhood of every
+equal point for \(n\ge5\), in both models. The earlier
+four-copy result covers the unrestricted \(n=4\) case.
+No common radius over \(n\) is asserted.
+
+\subsection*{Local parity surfaces and strict quantum advantage}
+For \(k=2m+1\), the diagonal parity templates have
+\[
+ E=m-p,\qquad O=G(p)=2\sqrt{m(m+1)p(1-p)} .
+\]
+At each parity-saturated equal-coherence endpoint (rank three
+for \(n\ge3\), rank five for \(n\ge4\), rank seven for \(n\ge5\)),
+the constructive moments are interior in their two-level
+parity fiber, as just shown. Positivity of the representation
+persists under a small change of \(p\) and of the point within
+the shifting fiber. One can give positive weights to every
+seed initially (subtract a small fraction of the uniform
+average); an affine basis then remains invertible under the
+change and corrects the weights continuously.
+Thus the exact local coherence cutoff for arbitrary unequal
+tuples at these points is \(O\le G(m-E)\), using
+\(E=(\prod_i(1+r_i)+\prod_i(1-r_i))/2-1\) and
+\(O=(\prod_i(1+r_i)-\prod_i(1-r_i))/2\).
+On the boundary use the fiber construction, below it use
+attenuation, and above it use the parity Perron witness with
+even coefficient \(G'(m-E)\) and odd coefficient one.
+Here \(p\in(m/k,1/2)\), so the coefficient is in \((0,1)\).
+
+There is a strict unrestricted quantum advantage at every
+one of these equal-coherence endpoints, including lengths
+not covered by Theorem~\ref{thm:odd-saturation}. To see it,
+write \(y\) for the diagonal endpoint, \(z_*\) for a
+rank-\(k\) compact quantum seed with zero full-weight moment,
+and \(v=G'(p)\). For the diagonal optimal seed, unequal
+parity amplitudes give \(Dp_\varnothing<k\), whereas the
+quantum projector has \(Dp_\varnothing=k\) and
+\(Dp_{[n]}=0\). Since
+\[
+ vE+O=\tfrac D2(1+v)p_\varnothing
+          +\tfrac D2(v-1)p_{[n]}-v ,
+\]
+the quantum seed has strictly larger value.
+This separates witness values, but a product preparation
+also needs all individual moments. For small probability
+\(t>0\) solve the two scalar equations
+\[
+ E(r(t))=(1-t)(m-p(t))+tE(z_*),\qquad
+ O(r(t))=(1-t)G(p(t))+tO(z_*) .
+\]
+The Jacobian is invertible because \(O'(r)+vE'(r)>0\) at
+the equal endpoint. Implicit differentiation gives
+\[
+ r'(0)=
+ \frac{v(E(z_*)-E(y))+O(z_*)-O(y)}{vE'(r)+O'(r)}>0 .
+\]
+The remaining full mask profile approaches \(y\) and has
+exactly the shifted parity totals, so the interior argument
+gives its diagonal decomposition. The mixture realizes an
+equal product strictly above the coherence cutoff.
+This argument does not identify unrestricted cutoffs in the
+small lengths left open by Theorem~\ref{thm:odd-saturation}.
+
 \begin{thebibliography}{99}
+\bibitem{WGsectors} N. Wyderka and O. G\"uhne, \emph{Characterizing quantum states via sector lengths}, J. Phys. A 53, 345302 (2020), \href{https://arxiv.org/abs/1905.06928}{arXiv:1905.06928}.
+\bibitem{ESfull} C. Eltschka and J. Siewert, \emph{Maximum \(N\)-body correlations do not in general imply genuine multipartite entanglement}, Quantum 4, 229 (2020), \href{https://quantum-journal.org/papers/q-2020-02-10-229/}{doi:10.22331/q-2020-02-10-229}.
+\bibitem{RainsShadow} E. M. Rains, \emph{Quantum shadow enumerators}, IEEE Trans. Inf. Theory 45, 2361--2366 (1999), \href{https://arxiv.org/abs/quant-ph/9611001}{arXiv:quant-ph/9611001}.
+\bibitem{JP} D. Jonathan and M. B. Plenio, \emph{Minimal conditions for local pure-state entanglement manipulation}, Phys. Rev. Lett. 83, 1455 (1999), \href{https://arxiv.org/abs/quant-ph/9903054}{arXiv:quant-ph/9903054}.
 \bibitem{WWs} X. Wang and M. M. Wilde, \emph{Cost of quantum entanglement simplified}, Phys. Rev. Lett. 125, 040502 (2020), \href{https://arxiv.org/abs/2007.14270}{arXiv:2007.14270}.
 \bibitem{WWerrata} X. Wang and M. M. Wilde, \emph{Errata for Cost of quantum entanglement simplified and Exact entanglement cost of quantum states and channels under PPT-preserving operations} (2024), \href{https://zenodo.org/records/11061473}{doi:10.5281/zenodo.11061473}.
 \bibitem{Namiki} R. Namiki, \emph{Composability of partial-entanglement-breaking channels via entanglement-assisted local operations and classical communication}, \href{https://arxiv.org/abs/1307.2727}{arXiv:1307.2727}.
@@ -1439,6 +3365,8 @@ full-rank robustness result.
 \bibitem{YC} Q. Yue and E. Chitambar, \emph{The zero-error entanglement cost is highly non-additive}, J. Math. Phys. 60, 112204 (2019). \href{https://arxiv.org/abs/1808.10516}{arXiv:1808.10516}.
 \bibitem{JRS} N. Johnston, V. Russo and J. Sikora, \emph{Tight bounds for antidistinguishability and circulant sets of pure quantum states}, Quantum 9, 1622 (2025). \href{https://arxiv.org/abs/2311.17047}{arXiv:2311.17047}.
 \bibitem{PBR} M. F. Pusey, J. Barrett and T. Rudolph, \emph{On the reality of the quantum state}, Nature Phys. 8, 475--478 (2012). \href{https://arxiv.org/abs/1111.3328}{arXiv:1111.3328}.
+\bibitem{SWzero} C. Schwemmer et al., Genuine multipartite entanglement without multipartite correlations, Phys. Rev. Lett. 114, 180501 (2015), \href{https://arxiv.org/abs/1410.2367}{arXiv:1410.2367}.
+\bibitem{TranZero} M. C. Tran et al., Genuine \(N\)-partite entanglement without \(N\)-partite correlation functions, Phys. Rev. A 95, 062331 (2017), \href{https://arxiv.org/abs/1704.03385}{arXiv:1704.03385}.
 \end{thebibliography}
 \noindent\textbf{Disclosure.} AI assistance was used to explore and draft the mathematical arguments. The accompanying arithmetic replay is not a formal proof or a Lean verification.
 \end{document}

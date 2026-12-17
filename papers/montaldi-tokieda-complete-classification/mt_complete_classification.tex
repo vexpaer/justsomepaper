@@ -1,0 +1,243 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\textbf{Complete Global Classification of All Lower-Mode Bifurcations\\
+of Regular $n$-Gon Point Vortices on Constant-Curvature Surfaces}}
+\author{Fluid Mechanics Open Problems Formalization Project (Round 86)}
+\date{December 17, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Building on Montaldi and Tokieda's bifurcation analysis of regular $n$-gon relative equilibria of identical point vortices on constant-curvature surfaces (\emph{Deformation of geometry and bifurcations of vortex rings}, \texttt{arXiv:1210.5662v1}, \S3.3), and continuing our exact universal quartic reduction for arbitrary lower modes $(n,\ell)$ with $\ell \ge 2$ and $n > 2\ell$, we establish a \textbf{complete, exception-free global classification} of every lower-mode bifurcation in the entire domain $\{(n,\ell) \in \mathbb{N}^2 : \ell \ge 2,\, n > 2\ell\}$. We prove four main results:
+(1) along the entire $\mathbf{D}_3$ transcritical line $n = 3\ell$ ($\ell \ge 2$), the exact squared cubic normal-form coefficient is $c_3(3\ell,\ell)^2 = \ell^2(\ell-1)^3(2\ell-1)^3 / [4(3\ell-1)] > 0$, making every transcritical bifurcation nondegenerate;
+(2) throughout the entire half-plane $n > 3\ell$ ($\ell \ge 2$), a 21-term all-positive shifted bivariate polynomial certificate proves $P(n,\ell) > 0$ and hence strict supercriticality ($c_4(n,\ell) > 0$);
+(3) in the wedge $2\ell < n < 3\ell$, writing $n = 3\ell - r$ ($1 \le r < \ell$), a 27-term all-positive certificate proves strict supercriticality for all $r \ge 11$, while the leading $\ell^5$ coefficient $64 - 6r$ shows the subcritical wedge has \emph{exact asymptotic width} $10$ (cutoff $32/3$);
+(4) for each $r \in \{1,\dots,10\}$, the polynomial $P(3\ell-r,\ell)$ changes sign exactly once at the sharp threshold
+\[
+(\ell_0(1),\dots,\ell_0(10)) = (3, 4, 6, 8, 10, 14, 20, 30, 52, 141),
+\]
+giving strict subcriticality for all $\ell \ge \ell_0(r)$ and strict supercriticality for the exactly $223$ finite pairs with $r+1 \le \ell < \ell_0(r)$. Every theorem is fully formalized in pure \texttt{Init}-only Lean~4.36.0 (\texttt{MTComplete}: 6 files, 702 lines, 52 theorems, zero Mathlib, zero \texttt{sorry}, zero \texttt{native\_decide}, core axioms only) and independently verified by a zero-dependency Python~3 script.
+\end{abstract}
+
+\section{Introduction and Background}
+
+Consider $n$ identical point vortices placed at the vertices of a regular $n$-gon on a surface of constant Gaussian curvature, parameterized by the deformation parameter $s$ of Montaldi and Tokieda~\cite{MT2012}. For every lower mode $\ell$ satisfying $2 \le \ell < n/2$, the critical parameter is
+\begin{equation}\label{eq:s-crit}
+s(n,\ell) = \frac{\ell(n-\ell) - (n-1)}{n-1}.
+\end{equation}
+In our preceding Round~84 analysis we resolved the six open and disputed cases in Figure~3.3 of~\cite{MT2012}, and in Round~85 we derived the universal closed-form reduced quartic coefficient for every non-transcritical lower mode ($n \ne 3\ell$):
+\begin{equation}\label{eq:c4-univ}
+\frac{c_4(n,\ell)}{n} = -\frac{(\ell - 1)\, P(n,\ell)}{32\,\ell\,(3\ell - n)\,(n - 1)}
+= \frac{(\ell - 1)\, P(n,\ell)}{32\,\ell\,(n - 3\ell)\,(n - 1)},
+\end{equation}
+where $P(n,\ell) \in \mathbb{Z}[n,\ell]$ is the exact bivariate polynomial of total degree~$6$:
+\begin{equation}\label{eq:P-def}
+\begin{aligned}
+P(n,\ell) &= 3\ell^5 n - 2\ell^5 - 4\ell^4 n^2 + 10\ell^4 n - 2\ell^4 \\
+&\quad + \ell^3 n^3 - 14\ell^3 n^2 + 4\ell^3 n + 4\ell^3 \\
+&\quad + 6\ell^2 n^3 + 10\ell^2 n^2 - 20\ell^2 n + 4\ell^2 \\
+&\quad - 12\ell n^3 + 16\ell n^2 + 4\ell n - 8\ell \\
+&\quad + 8n^3 - 24n^2 + 24n - 8.
+\end{aligned}
+\end{equation}
+While Round~85 settled four infinite families ($\ell=2$, $n=4\ell$, $n=2\ell+2$, and $n=3\ell\pm 1$), the global sign classification across \emph{all} integer pairs $(n,\ell)$ with $\ell \ge 2$ and $n > 2\ell$—as well as the exact general cubic coefficient along the entire $\mathbf{D}_3$ transcritical line $n = 3\ell$—remained open. This paper closes both questions completely.
+
+\section{Main Theorems}
+
+\subsection{Theorem 1: The Complete $\mathbf{D}_3$ Transcritical Line $n = 3\ell$}
+
+Along the line $n = 3\ell$ ($\ell \ge 2$), the reduced mode-$\ell$ bifurcation carries $\mathbf{D}_3$ symmetry. Because the pair-potential contribution to the cubic invariant is strictly even in the reduced amplitude, the cubic normal-form coefficient $c_3(3\ell,\ell)$ arises exclusively from the single-vortex term. Substituting $n = 3\ell$ into~\eqref{eq:s-crit} yields
+\[
+s(3\ell,\ell) = \frac{(\ell - 1)(2\ell - 1)}{3\ell - 1}.
+\]
+
+\begin{theorem}[Complete $\mathbf{D}_3$ Transcritical Line]\label{thm:1}
+For every integer $\ell \ge 2$ with $n = 3\ell$, the squared cubic normal-form coefficient satisfies the exact identity
+\begin{equation}\label{eq:c3-sq}
+c_3(3\ell,\ell)^2 = \left(\frac{n(n-1)}{6}\right)^2 s(3\ell,\ell)^3
+= \frac{\ell^2(\ell-1)^3(2\ell-1)^3}{4(3\ell-1)} > 0.
+\end{equation}
+Consequently, every lower-mode bifurcation with $n = 3\ell$ ($\ell \ge 2$) is a strictly nondegenerate $\mathbf{D}_3$ transcritical bifurcation.
+\end{theorem}
+
+\begin{proof}
+Since $n = 3\ell$, we have $n(n-1) = 3\ell(3\ell-1)$, so cross-multiplying~\eqref{eq:c3-sq} reduces to the polynomial identity
+\[
+\bigl(3\ell(3\ell-1)\bigr)^2 \bigl((\ell-1)(2\ell-1)\bigr)^3 \cdot 4(3\ell-1)
+= 36\,(3\ell-1)^3 \cdot \ell^2(\ell-1)^3(2\ell-1)^3.
+\]
+Expanding $(3\ell)^2 \cdot 4 = 36\ell^2$ and combining $(3\ell-1)^2(3\ell-1) = (3\ell-1)^3$ verifies equality identically over $\mathbb{Z}$. For $\ell \ge 2$, each factor $\ell, \ell-1, 2\ell-1, 3\ell-1$ is strictly positive, hence both numerator and denominator of~\eqref{eq:c3-sq} are strictly positive.
+\end{proof}
+
+Table~\ref{tab:d3} confirms exact agreement with all values previously obtained in Round~84 for $\ell = 2,\dots,7$.
+
+\begin{table}[h]
+\centering
+\caption{Exact values of $c_3(3\ell,\ell)^2$ along the $\mathbf{D}_3$ transcritical line $n = 3\ell$.}\label{tab:d3}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$\ell$ & $n = 3\ell$ & $s(3\ell,\ell)$ & $c_3(3\ell,\ell)^2$ \\
+\midrule
+2 & 6  & $3/5$   & $27/5$ \\
+3 & 9  & $5/4$   & $1125/4$ \\
+4 & 12 & $21/11$ & $37044/11$ \\
+5 & 15 & $18/7$  & $145800/7$ \\
+6 & 18 & $55/17$ & $1497375/17$ \\
+7 & 21 & $39/10$ & $2906631/10$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Theorem 2: Universal Supercriticality of the Half-Plane $n > 3\ell$}
+
+From~\eqref{eq:c4-univ}, whenever $n > 3\ell$ and $\ell \ge 2$, the denominator $32\ell(n-3\ell)(n-1)$ and the prefactor $\ell - 1$ are both strictly positive, so $c_4(n,\ell) > 0$ if and only if $P(n,\ell) > 0$.
+
+\begin{theorem}[Global Supercriticality for $n > 3\ell$]\label{thm:2}
+For every pair of integers $(n,\ell)$ with $\ell \ge 2$ and $n > 3\ell$, write $\ell = t + 2$ and $n = 3\ell + (s + 1)$ with $t, s \ge 0$. Then $P(n,\ell) = P_{\mathrm{gt}}(t,s)$, where $P_{\mathrm{gt}}(t,s)$ is a sum of $21$ monomials $c_{i,j} t^i s^j$ with strictly positive integer coefficients (minimum coefficient $c_{3,3} = 1$, constant term $c_{0,0} = 824$). Therefore $P(n,\ell) > 0$ and $c_4(n,\ell)/n > 0$ (strictly supercritical) for every lower mode with $n > 3\ell$ and $\ell \ge 2$.
+\end{theorem}
+
+The explicit $21$-term expansion is
+\begin{align*}
+P_{\mathrm{gt}}(t,s)
+&= 6 t^5 s + 70 t^5 + 5 t^4 s^2 + 158 t^4 s + 569 t^4 \\
+&\quad + t^3 s^3 + 83 t^3 s^2 + 847 t^3 s + 1837 t^3 \\
+&\quad + 12 t^2 s^3 + 298 t^2 s^2 + 1884 t^2 s + 2966 t^2 \\
+&\quad + 24 t s^3 + 408 t s^2 + 1948 t s + 2428 t \\
+&\quad + 16 s^3 + 208 s^2 + 800 s + 824.
+\end{align*}
+For $t,s \ge 0$, every non-constant term is nonnegative and the constant term is $824 > 0$, immediately yielding $P_{\mathrm{gt}}(t,s) > 0$. In particular, this subsumes both the $\ell = 2$ family ($n \ge 7$) and the $\mathbf{D}_4$ family ($n = 4\ell$, where the reduced coefficient agrees with the universal formula, e.g., $c_4(8,2) = 8 \cdot 33/16 = 33/2 = \alpha$ in Round~84).
+
+\subsection{Theorem 3: Sharp Asymptotic Width $10$ of the Subcritical Wedge}
+
+In the remaining region $2\ell < n < 3\ell$, write $r = 3\ell - n$ so that $1 \le r \le \ell - 1$. Here the denominator $32\ell(n-3\ell)(n-1)$ in~\eqref{eq:c4-univ} is strictly negative, so
+\[
+\text{supercritical } (c_4 > 0) \iff P(3\ell - r, \ell) < 0,
+\qquad
+\text{subcritical } (c_4 < 0) \iff P(3\ell - r, \ell) > 0.
+\]
+Expanding $P(3\ell - r, \ell)$ in powers of $r$ yields the exact identity
+\begin{equation}\label{eq:P-r-exp}
+\begin{aligned}
+P(3\ell - r, \ell)
+&= 8(\ell-1)^2(2\ell-1)^3
+ - 2(3\ell^5 + 44\ell^4 - 130\ell^3 + 146\ell^2 - 70\ell + 12) r \\
+&\quad + (5\ell^4 + 40\ell^3 - 98\ell^2 + 88\ell - 24) r^2
+ - (\ell^3 + 6\ell^2 - 12\ell + 8) r^3.
+\end{aligned}
+\end{equation}
+
+\begin{theorem}[Sharp Asymptotic Width $10$]\label{thm:3}
+For every integer pair $(n,\ell)$ with $2\ell < n < 3\ell$, let $r = 3\ell - n \in \{1,\dots,\ell-1\}$.
+\begin{enumerate}
+\item[(a)] \textbf{Universal supercriticality for $r \ge 11$:} Writing $r = 11 + s$ and $\ell = 12 + s + t$ with $s, t \ge 0$, the negated polynomial $-P(3\ell - r, \ell)$ expands into $27$ monomials $d_{i,j} s^i t^j$ with strictly positive integer coefficients (minimum coefficient $2$, constant term $4{,}162{,}752$). Therefore $P(n,\ell) < 0$ and $c_4(n,\ell)/n > 0$ (strictly supercritical) for all $2\ell < n \le 3\ell - 11$.
+\item[(b)] \textbf{Exact asymptotic cutoff:} For fixed $r \ge 1$, the leading $\ell^5$ coefficient of~\eqref{eq:P-r-exp} is $64 - 6r$, which satisfies
+\[
+64 - 6r > 0 \iff r \le 10 \qquad (\text{exact rational cutoff } 32/3).
+\]
+Hence every fixed strip $r \in \{1,\dots,10\}$ is strictly subcritical for all sufficiently large $\ell$, and the maximum subcritical offset $r_{\max}(\ell)$ satisfies $\lim_{\ell\to\infty} r_{\max}(\ell) = 10$.
+\end{enumerate}
+\end{theorem}
+
+The exact $27$-term positive certificate for $P_{\mathrm{lt11}}(s,t) = -P(3(12+s+t)-(11+s), 12+s+t)$ is verified symbolically in Lean~4.36.0 (\texttt{MTComplete.P\_lt11\_identity} and \texttt{P\_lt11\_pos\_strict}). Its minimal terms are $2s^6$ and $2t^5$, and its constant term is $4{,}162{,}752$.
+
+\subsection{Theorem 4: Exact Thresholds and Complete Global Classification}
+
+By Theorems~1--3, the only region where the bifurcation criticality can vary is the finite-width strip $1 \le r \le 10$, $2\ell < 3\ell - r < 3\ell$ (equivalently $\ell \ge r + 1$).
+
+\begin{theorem}[Sharp Thresholds and Complete Global Classification]\label{thm:4}
+For each $r \in \{1,\dots,10\}$, let $\ell_0(r)$ be given by Table~\ref{tab:thresholds}. Then:
+\begin{enumerate}
+\item[(a)] For every $\ell \ge \ell_0(r)$, the shifted degree-$5$ polynomial $P_r(\ell_0(r) + t) = P(3(\ell_0(r)+t)-r, \ell_0(r)+t)$ has all six coefficients strictly positive (Table~\ref{tab:thresholds}). Hence $P(3\ell - r, \ell) > 0$ and the bifurcation is \textbf{strictly subcritical} ($c_4 < 0$) for all $\ell \ge \ell_0(r)$.
+\item[(b)] For every $r + 1 \le \ell < \ell_0(r)$, we have $P(3\ell - r, \ell) < 0$ and the bifurcation is \textbf{strictly supercritical} ($c_4 > 0$). Across all $r \in \{1,\dots,10\}$, there are exactly
+\[
+\sum_{r=1}^{10} (\ell_0(r) - r - 1) = 1 + 1 + 2 + 3 + 4 + 7 + 12 + 21 + 42 + 130 = 223
+\]
+such finite supercritical pairs.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[h]
+\centering
+\caption{Exact thresholds $\ell_0(r)$ and strictly positive shifted coefficients $[c_0, c_1, c_2, c_3, c_4, c_5]$ of $P(3(\ell_0(r)+t)-r,\ell_0(r)+t) = \sum_{k=0}^{5} c_k t^k$ for $r = 1,\dots,10$.}\label{tab:thresholds}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrr>{\raggedright\arraybackslash}p{9.2cm}@{}}
+\toprule
+$r$ & $\ell_0(r)$ & \#SUP & Shifted polynomial coefficients $[c_0, c_1, c_2, c_3, c_4, c_5]$ \\
+\midrule
+1  & 3   & 1   & $[992,\; 3343,\; 3913,\; 2139,\; 563,\; 58]$ \\
+2  & 4   & 1   & $[1800,\; 7128,\; 7288,\; 3216,\; 660,\; 52]$ \\
+3  & 6   & 2   & $[22408,\; 44524,\; 27058,\; 7345,\; 937,\; 46]$ \\
+4  & 8   & 3   & $[71064,\; 121712,\; 57096,\; 11648,\; 1104,\; 40]$ \\
+5  & 10  & 4   & $[45912,\; 194964,\; 86110,\; 14919,\; 1161,\; 34]$ \\
+6  & 14  & 7   & $[321048,\; 732648,\; 218568,\; 25936,\; 1388,\; 28]$ \\
+7  & 20  & 12  & $[1671744,\; 2694512,\; 547356,\; 44141,\; 1605,\; 22]$ \\
+8  & 30  & 21  & $[5674968,\; 10402560,\; 1423800,\; 75472,\; 1792,\; 16]$ \\
+9  & 52  & 42  & $[19425024,\; 62194848,\; 4936976,\; 148467,\; 1989,\; 10]$ \\
+10 & 141 & 130 & $[367030400,\; 1479320380,\; 42558568,\; 460488,\; 2216,\; 4]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{corollary}[Exception-Free Global Classification]\label{cor:global}
+Every lower-mode bifurcation $(n,\ell)$ with $\ell \ge 2$ and $n > 2\ell$ is nondegenerate ($P(n,\ell) \ne 0$ whenever $n \ne 3\ell$, and $c_3(3\ell,\ell)^2 > 0$ when $n = 3\ell$) and partitions into:
+\begin{itemize}
+\item \textbf{$\mathbf{D}_3$ transcritical (nondegenerate):} $n = 3\ell$ (Theorem~\ref{thm:1});
+\item \textbf{Strictly supercritical ($c_4 > 0$):} $n > 3\ell$ (Theorem~\ref{thm:2}), $2\ell < n \le 3\ell - 11$ (Theorem~\ref{thm:3}(a)), and the $223$ finite pairs $n = 3\ell - r$ with $1 \le r \le 10$ and $r+1 \le \ell < \ell_0(r)$ (Theorem~\ref{thm:4}(b));
+\item \textbf{Strictly subcritical ($c_4 < 0$):} $n = 3\ell - r$ with $1 \le r \le 10$ and $\ell \ge \ell_0(r)$ (Theorem~\ref{thm:4}(a)).
+\end{itemize}
+\end{corollary}
+
+Note the notable benchmark $(8,3)$ from Round~84: here $r = 3\cdot 3 - 8 = 1$ and $\ell = 3 = \ell_0(1)$, placing it at the \emph{very first} subcritical lattice point in the $r = 1$ strip, with $P(8,3) = 992 = c_0(1)$ and $c_4(8,3) = -496/21 < 0$.
+
+\section{Formalization and Independent Verification}
+
+The complete proof is formalized in pure \texttt{Init}-only Lean~4.36.0 (project \texttt{MTComplete}), requiring zero Mathlib dependencies, zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, and zero custom axioms. Table~\ref{tab:lean} summarizes the module structure.
+
+\begin{table}[h]
+\centering
+\caption{Pure \texttt{Init}-only Lean~4.36.0 formalization (\texttt{MTComplete}, \texttt{lake build} 14/14, 0 errors, 0 warnings).}\label{tab:lean}
+\footnotesize
+\begin{tabular}{@{}lrl@{}}
+\toprule
+File & Lines & Core Results Formalized \\
+\midrule
+\texttt{MTComplete.lean} & 14 & Top-level module re-exports \\
+\texttt{UniversalPoly.lean} & 132 & $P(n,\ell)$, rational sign lemmas, Horner positivity \\
+\texttt{Theorem1\_D3Transcritical.lean} & 73 & Exact $c_3(3\ell,\ell)^2$ identity, positivity, $\ell=2\dots 7$ checks \\
+\texttt{Theorem2\_HalfPlaneSupercritical.lean} & 90 & 21-term positive certificate, global $n > 3\ell$ theorem \\
+\texttt{Theorem3\_AsymptoticWidth.lean} & 121 & 27-term positive certificate ($r\ge 11$), $64-6r$ cutoff \\
+\texttt{Theorem4\_GlobalClassification.lean} & 272 & 10 shifted certificates, 223-pair checker, global partition \\
+\midrule
+\textbf{Total} & \textbf{702} & \textbf{52 theorems (core axioms only)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All audited main theorems depend strictly on standard Lean core axioms: \texttt{strip\_all\_neg} uses \emph{no axioms at all}; \texttt{c4\_pos\_of\_gt}, \texttt{c4\_pos\_of\_lt}, \texttt{c4\_neg\_of\_lt}, \texttt{theorem1\_d3\_nondegenerate}, and \texttt{strip\_supercritical} use \texttt{[propext, Quot.sound]}; and the remaining polynomial-identity theorems use \texttt{[propext, Classical.choice, Quot.sound]}.
+
+The standalone zero-dependency Python~3 script \texttt{verify\_mt\_complete.py} (using only \texttt{fractions}, \texttt{decimal}, and \texttt{math}) independently passes all four theorems: it confirms Theorem~\ref{thm:1} for $\ell = 2,\dots,24$ (exact match with Round~84 for $\ell=2,\dots,7$), verifies the 21-term and 27-term certificates on $8\times 8$ grids and the asymptotic ratio $P(3\ell-r,\ell)/\ell^5 \to 64-6r$ at $\ell = 10^5$, confirms 60-digit Parseval sums $S_{c2}$ and $S_{c4}$ on sample pairs including the $\mathbf{D}_4$ family, and exhaustively partitions all $7{,}252$ integer pairs with $2 \le \ell \le 50$, $2\ell < n \le 200$ into $49$ $\mathbf{D}_3$ transcritical, $6{,}890$ supercritical, and $313$ subcritical bifurcations with zero degenerate cases.
+
+\begin{thebibliography}{9}
+\bibitem{MT2012}
+J.~Montaldi and T.~Tokieda,
+\emph{Deformation of geometry and bifurcations of vortex rings},
+arXiv:1210.5662v1 (2012); \url{https://arxiv.org/pdf/1210.5662}.
+\end{thebibliography}
+
+\end{document}

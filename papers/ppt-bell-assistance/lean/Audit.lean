@@ -3,7 +3,7 @@ import PPTBell
 /-!
 # Axiom Audit for `PPTBell`
 
-Checks that all headline theorems across all six modules depend exclusively on
+Checks that all headline theorems across all nine library modules depend exclusively on
 standard Lean 4 foundational axioms (`propext`, `Classical.choice`, `Quot.sound`),
 with zero `sorryAx`, zero `Lean.ofReduceBool`, and zero custom axioms.
 -/
@@ -61,3 +61,29 @@ with zero `sorryAx`, zero `Lean.ofReduceBool`, and zero custom axioms.
 #print axioms PPTBell.cert7_boundary_example
 #print axioms PPTBell.cert8_positive_binegativity_rank4
 #print axioms PPTBell.cert9_simultaneous_singularity
+
+-- Module 7: EndToEndMatrixModel (Concrete bipartite matrices, Bell/swap & Werner realization)
+#print axioms PPTBell.SymBipMat.quadForm_nonneg_of_psd
+#print axioms PPTBell.pt_phiMat
+#print axioms PPTBell.tr_phiMat
+#print axioms PPTBell.psd_phiMat
+#print axioms PPTBell.bell_twirl_pt_block_coefficients
+#print axioms PPTBell.pt_werner_combo
+#print axioms PPTBell.werner_isotropic_pt_iff_feasible
+
+-- Module 8: EndToEndTheorems (Archimedean limits, Rényi transfer, rigidity, quadratic upper, Werner PPT)
+#print axioms PPTBell.regularization_limit_eq
+#print axioms PPTBell.bell_additivity_exact_limit
+#print axioms PPTBell.renyi_uniform_bell_bound
+#print axioms PPTBell.first_order_linear_regime_bounds
+#print axioms PPTBell.strict_monotonicity_divergence_gap
+#print axioms PPTBell.block2_sign_rigidity
+#print axioms PPTBell.quadratic_upper_scaling
+#print axioms PPTBell.werner_ppt_regime_zero
+
+-- Module 9: EndToEndQutritAndMaster (Concrete 9x9 qutrit realization & paper master theorem)
+#print axioms PPTBell.tr_qutritMat
+#print axioms PPTBell.pt_qutritMat_block
+#print axioms PPTBell.psd_qutritMat_of_nonneg
+#print axioms PPTBell.qutrit_concrete_9x9_separation
+#print axioms PPTBell.ppt_bell_assistance_end_to_end_master

@@ -422,3 +422,36 @@ standard Lean 4 axioms (`propext`, `Classical.choice`, `Quot.sound`) or no axiom
 #print axioms WHTensorNorm.parity_witness_large_branch_all_d
 #print axioms WHTensorNorm.parity_witness_four_term_tensor_lower
 #print axioms WHTensorNorm.exact_rate_strict_improvements_and_values
+
+-- End-to-End Finite-Dimensional Matrix & Operator Bridges
+#print axioms WHTensorNorm.matTrace_mul_comm
+#print axioms WHTensorNorm.bipTrace_kron
+#print axioms WHTensorNorm.bipMul_kron
+#print axioms WHTensorNorm.bipTrace_pt_mul_pt
+#print axioms WHTensorNorm.bipSwap_sq
+#print axioms WHTensorNorm.bipSwap_pt
+#print axioms WHTensorNorm.bipOmega_sq
+#print axioms WHTensorNorm.bipSymProj_add_antisymProj
+#print axioms WHTensorNorm.bipSymProj_trace
+#print axioms WHTensorNorm.bipAntisymProj_trace
+#print axioms WHTensorNorm.bipSymProj_idem
+#print axioms WHTensorNorm.bipAntisymProj_idem
+#print axioms WHTensorNorm.bipSymProj_mul_antisymProj
+#print axioms WHTensorNorm.whChannel_trace
+#print axioms WHTensorNorm.whChannel_id
+#print axioms WHTensorNorm.whChannel_trans
+#print axioms WHTensorNorm.whChannel_covariant_orth
+#print axioms WHTensorNorm.whChannel_choi_eq_antisymProj
+#print axioms WHTensorNorm.whChannel_expectation_choi_bridge
+#print axioms WHTensorNorm.whChannel_output_purity_exact
+#print axioms WHTensorNorm.whChannel_single_copy_purity_bound_and_attainment
+#print axioms WHTensorNorm.whChannel_single_copy_op_norm_attainment
+#print axioms WHTensorNorm.whChannelHetero2_on_kron
+#print axioms WHTensorNorm.whChannelHetero2_trace
+#print axioms WHTensorNorm.bellState_trace
+#print axioms WHTensorNorm.bellState_pure
+#print axioms WHTensorNorm.whChannel2_bell_state_attainment
+#print axioms WHTensorNorm.whChannelHetero2_bell_attainment
+#print axioms WHTensorNorm.iso_projectors_orthogonal
+#print axioms WHTensorNorm.werner_pt_spectral_decomposition
+#print axioms WHTensorNorm.werner_holevo_end_to_end_operator_bridge

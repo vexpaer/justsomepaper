@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this research artifact, please cite the manuscript and repository."
+title: "Hyperbolicity versus Kinetic Entropy Stability in Vectorial Lattice Boltzmann Equivalent Systems"
+authors:
+  - family-names: Wang
+    given-names: Ximing
+date-released: 2026-12-12
+version: 1.0.0
+repository-code: "https://github.com/vexpaer/justsomepaper/tree/main/papers/vlbm-hyperbolicity-entropy"

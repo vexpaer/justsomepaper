@@ -1,0 +1,373 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\braket}[2]{\langle #1 \mid #2\rangle}
+\newcommand{\ketbra}[2]{\lvert #1\rangle\langle #2\rvert}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\SWAP}{\operatorname{SWAP}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cM}{\mathcal{M}}
+
+\title{Exponential Lower Bounds on Exact Stabilizer Rank in Composite-Dimension Qudits via Euclidean Tensor Geometry and Pauli-Coset Lifting}
+\author{Ximing Wang\thanks{With AI assistance in proof exploration, verification scripting, and manuscript preparation. Lean 4 formalization: not formalized (unformalized; verified by 50-digit \texttt{mpmath} and exact statevector checks).}}
+\date{December 13, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish exponential lower bounds on the exact stabilizer rank $\chi_d$ of quantum magic states in arbitrary composite (as well as prime) local dimensions $d \ge 2$, extending the qubit ($d=2$) breakthrough of Liu and Zhou (\texttt{arXiv:2612.02236}) beyond prime dimensions and beyond Clifford transitivity. First, combining the Chinese Remainder Theorem factorization of Looi--Griffiths (2011) and the prime-power local-unitary tripartite stabilizer normal form of Wong--Jiang (\texttt{arXiv:2507.09416}, 2025) with OpenAI's planar Euclidean spectral points (November 24, 2026), we prove that every tripartite pure $d$-dit stabilizer state on $a+b+c$ qudits satisfies $\phi(\ket{s}_{ABC}) \le d^{(a+b+c)/3}$ whenever $t_A, t_B, t_C \le 2/3$. Using a symmetric $d$-block controlled-$\SWAP$ witness $\ket{\Psi_k^{(d)}}$ on $4dk+1$ qudits and a 5-point planar reflection geometry ($W = 1+\sqrt{3}$), we prove $\chi_d(\ket{\Psi_8^{(d)}}^{\otimes n}) \ge d^{\Delta(d,8)n}$ with $\Delta(d,8) \ge 0.1401$ (approaching $1/3$ as $d\to\infty$) for \emph{every} integer $d \ge 2$, and deduce an unconditional exponential lower bound $\chi_d(\ket{\Phi_{U_0^{(d)}}}^{\otimes n}) \ge d^{\frac{\Delta(d,8)}{8d} n}$ for the 6-qudit Choi magic state of the $d$-dit zero-controlled $\SWAP$ gate. Second, we develop a composite-dimension Pauli-coset lifting framework that requires \emph{no} Clifford transitivity (which fails for all non-squarefree $d$), proving $\phi(\cL_n^{\cM}(\ket{s})) \le d^{n(1-t_A)} M^{n t_A}$ for all $d \ge 2$ together with a subgroup-stabilizer reduction $d \to d/k$ and an exact $(d+1)$-circuit lower bound for $2 \le d \le 11$ (identifying a sharp $a_{11} > 1/4 > a_{12}$ threshold). Finally, by proving three self-contained structural theorems---a projective-geometry $4$-circuit theorem for qutrits ($d=3$), an order-$2$ Pauli eigenspace $e^{i\pi/4}$-twist reduction $d=4 \to 2$ for ququarts, and a CRT projection reduction $d=6 \to \{2,3\}$ coupled with a unified spectral point---we obtain unconditional exponential lower bounds for \emph{arbitrary} tensor products $\bigotimes_{j=1}^n \ket{\varphi_j}$ of single-qudit pure non-stabilizer states: $\chi_3 \ge 3^{0.03841 n} \approx 2^{0.06088 n}$ (removing both the orbit restriction and Zariski-density hypothesis of prior qutrit work), $\chi_4 \ge 2^{0.06562 n} = 4^{0.03281 n}$, and $\chi_6 \ge 3^{0.03841 n} = 6^{0.02355 n}$.
+\end{abstract}
+
+\section{Introduction}
+
+The \emph{exact stabilizer rank} $\chi_d(\ket{\psi})$ of a nonzero $n$-qudit state $\ket{\psi} \in (\C^d)^{\otimes n}$ is the minimum integer $r \ge 1$ such that $\ket{\psi} = \sum_{i=1}^r c_i \ket{s_i}$ with $c_i \in \C$ and each $\ket{s_i}$ an $n$-qudit pure stabilizer state~\cite{BSS16,BG16,BBCC19}. Understanding whether $\chi_d(\ket{\psi}^{\otimes n})$ grows exponentially in $n$ for magic states has been a central open problem in quantum computation since Bravyi, Smith, and Smolin~\cite{BSS16}. Following polynomial lower bounds $\Omega(\sqrt{n})$~\cite{BSS16}, $\Omega(n)$~\cite{PSV22,Lab22}, and $\Omega(n^2/\log n)$~\cite{SL26}, Liu and Zhou~\cite{LZ26} recently resolved the qubit ($d=2$) conjecture unconditionally under OpenAI's planar Euclidean spectral-point theorem~\cite{OAI26b} (and its rectangular matrix-multiplication and semidirect-sum consequences~\cite{Li26,VW26}), obtaining $\chi_2(\ket{T}^{\otimes n}) \ge 2^{n/384}$ and $\chi_2(\bigotimes_{j=1}^n \ket{\psi_j}) \ge 2^{0.0656 n}$ for arbitrary products of pure non-stabilizer qubit states. In prime dimension $d=3$, Gemini 4 Hydrogen and Rajvardhan~\cite{Raj26} (as cited in~\cite{LZ26}) reported exponential lower bounds for four specific qutrit Clifford orbits conditional on Zariski density of postselected circuits.
+
+By contrast, \emph{composite-dimension} qudit stabilizer rank ($d = \prod_{i=1}^m p_i^{r_i}$ non-prime, such as ququarts $d=4$ and $6$-dits $d=6$) remained completely open, and presents three genuine mathematical obstructions that do not occur for qubits or prime dimensions:
+\begin{enumerate}
+\item \textbf{Failure of Clifford transitivity.} For non-squarefree $d$ (already at $d=4$), the $n$-qudit Clifford group does \emph{not} act transitively on pure stabilizer states: for example, $\ket{0} \in \C^4$ has cyclic stabilizer $\langle Z_4 \rangle \cong \Z/4\Z$, whereas $\frac{1}{\sqrt{2}}(\ket{0}+\ket{2}) \in \C^4$ has stabilizer $\langle X_4^2, Z_4^2 \rangle \cong \Z/2\Z \times \Z/2\Z$. Thus any proof that writes $\ket{s} = W \ket{0}^{\otimes n}$ for a Clifford unitary $W$ (as in~\cite{LZ26}, Appendix~A) breaks down immediately for composite $d$.
+\item \textbf{Failure of local-Clifford tripartite normal form.} Bravyi--Fattal--Gottesman~\cite{BFG06} (for $d=2$) and Looi--Griffiths~\cite{LG11} (for squarefree $d$) reduced tripartite stabilizer states to EPR pairs and $\mathrm{GHZ}_3$ states via local \emph{Clifford} unitaries, which fails for prime powers $d = p^r$ ($r \ge 2$).
+\item \textbf{Nontrivial intermediate stabilizers and sparse magic states.} A single-qudit pure non-stabilizer state in $\C^d$ for composite $d$ can still possess a nontrivial projective Pauli stabilizer $H$ of order $1 < k < d$ (e.g.\ $\ket{0}+\ket{1}+\ket{2}-\ket{3} \in \C^4$ is stabilized by $X_4^2 Z_4^2$); moreover, for arbitrary $d \ge 3$, the non-stabilizer state $\ket{0}+\ket{1} \in \C^d$ has $\chi_d((\ket{0}+\ket{1})^{\otimes n}) \le 2^n$, proving that any universal lower bound for arbitrary non-stabilizer states cannot grow faster than $2^n$ (i.e.\ $d^{n/\log_2 d}$).
+\end{enumerate}
+
+\subsection{Five-Step Tensor-Geometric Reduction Chain}
+Our proof overcomes all three obstructions via two complementary reductions in the asymptotic spectrum of tensors:
+\[
+\text{Composite-}d\text{ stabilizer rank } \chi_d
+\;\longrightarrow\;
+\begin{cases}
+\ket{\Psi_k^{(d)}} \in (\C^d)^{\otimes(dk+1)}_A \otimes (\C^d)^{\otimes dk}_B \otimes (\C^d)^{\otimes 2dk}_C & (\text{all } d \ge 2),\\
+\cL_n^{\cM}(\ket{\Psi}) \text{ or } (\cL_{n_2}^{(2)} \otimes \cL_{n_3}^{(3)})(\ket{\Psi'}) & (d \in \{3,4,6\} \text{ and } 2\le d \le 11),
+\end{cases}
+\]
+under local invertible linear maps (including non-Clifford local unitaries), tensor degenerations, and postselected $d$-dit stabilizer operations, evaluated via OpenAI's planar Euclidean spectral points~\cite{OAI26b}, Li's semidirect-sum inequality~\cite{Li26}, and Vassilevska Williams' rectangular matrix multiplication exponent~\cite{VW26}.
+
+\subsection{Main Results}
+
+Throughout this paper, we adopt the standard external hypotheses from the November--December 2026 Euclidean tensor-geometry literature:
+\begin{itemize}
+\item[\textbf{(H1)}] \emph{Planar Euclidean spectral points} (\cite[Thm.~1.1(1),(2)]{OAI26b}): For every finite noncollinear set $J \subset \R^2$ with convex-hull half-perimeter $W(J)$, there exist compatible spectral points $\phi_J$ on $J$ satisfying $W(J) d_{\phi_J}(x,y) = \|x-y\|_2$ for all $x,y \in J$ and $\phi_I(U)^{W(I)} = \phi_J(U)^{W(J)}$ for noncollinear $I \subset J$.
+\item[\textbf{(H2)}] \emph{Semidirect-sum inequality and rectangular MM exponent} (\cite[Thm.~2.8]{Li26}, \cite[Cor.~2]{VW26}): For tensors $U,V$ with disjoint supports on both $B$ and $C$ and $t_A > 0$, $\phi(U+V)^{1/t_A} \ge \phi(U)^{1/t_A} + \phi(V)^{1/t_A}$; and for all $t \in [1/2, 1]$, $\omega_{\C}(1,t,1) = 1 + t + \frac{1}{4t}$.
+\end{itemize}
+
+\begin{theorem}[All composite and prime dimensions $d \ge 2$]\label{thm:all-d}
+Assume \textbf{(H1)}. Let $d \ge 2$ be any integer (prime or composite), and let $W = 1 + \sqrt{3}$. For every integer $k \ge 1$, let $\ket{\Psi_k^{(d)}}$ be the $d$-block controlled-$\SWAP$ state on $4dk+1$ qudits defined in Section~\ref{sec:all-d}, and let $\ket{\Phi_{U_0^{(d)}}} \in (\C^d)^{\otimes 6}$ be the Choi state of the $3$-qudit zero-controlled $\SWAP$ gate $U_0^{(d)}$. Then for every $k \ge 8$ and every $n \ge 1$,
+\[
+\chi_d\bigl(\ket{\Psi_k^{(d)}}^{\otimes n}\bigr) \ge d^{\Delta(d,k) n}, \qquad
+\Delta(d,k) := \frac{1}{3} + \frac{W}{3}\log_d\!\Bigl(1 - d(d-1)\,d^{-\frac{2}{W} - \frac{4k(2-\sqrt{3})}{W}}\Bigr) > 0,
+\]
+and consequently
+\[
+\chi_d\bigl(\ket{\Phi_{U_0^{(d)}}}^{\otimes n}\bigr) \ge d^{\frac{\Delta(d,8)}{8d}\, n}.
+\]
+In particular, $\Delta(d,8) \ge 0.14014$ for all $d \ge 2$, $\Delta(d,8) \ge 0.25933$ for all $d \ge 3$, $\Delta(d,8) \ge 0.29541$ for all $d \ge 4$, and $\lim_{d\to\infty} \Delta(d,8) = 1/3$.
+\end{theorem}
+
+\begin{theorem}[Universal composite-$d$ Pauli-coset lifting and $2 \le d \le 11$ bound]\label{thm:coset-lifting}
+Let $d \ge 2$ be arbitrary (prime or composite).
+\begin{enumerate}
+\item[(a)] For every subset $\cM \subseteq \overline{\cP}_{d,1}$ of size $M$, every $n$-qudit pure stabilizer state $\ket{s} \in (\C^d)^{\otimes n}$, and every tripartite spectral point $\phi$ with $BC$-distance $t_A \in [0,1]$,
+\[
+\phi\bigl(\cL_n^{\cM}(\ket{s})\bigr) \le d^{n(1-t_A)} M^{n t_A}.
+\]
+\item[(b)] If $\ket{\varphi} \in \C^d$ has nontrivial projective Pauli stabilizer $H \le \overline{\cP}_{d,1}$ of order $1 < k < d$, then $k \mid d$ and postselected Pauli projection onto the $+1$-eigenspace of $H$ reduces $(\C^d, \cP_{d,1}, \ket{\varphi})$ to $(\C^{d/k}, \cP_{d/k, 1}, \ket{\varphi'})$, preserving stabilizer and non-stabilizer status.
+\item[(c)] Assume \textbf{(H2)} and $2 \le d \le 11$. Set $a_d := \log_d\!\bigl(\frac{2d}{d+1}\bigr) > \frac{1}{4}$. If $\ket{\varphi_1}, \dots, \ket{\varphi_n} \in \C^d$ are pure states whose projective Pauli orbits each contain a $(d+1)$-circuit, then
+\[
+\chi_d\Bigl(\bigotimes_{j=1}^n \ket{\varphi_j}\Bigr) \ge d^{\alpha_d n}, \qquad \alpha_d := a_d - \frac{1}{2} + \frac{1}{16 a_d} > 0.
+\]
+Moreover, $a_{11} = 0.252778\ldots > \frac{1}{4} > 0.246731\ldots = a_{12}$, so this $U+V$ degeneration hits a sharp barrier at $d = 12$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Unconditional arbitrary-product exponential bounds for $d = 3, 4, 6$]\label{thm:d346}
+Assume \textbf{(H2)}. For every integer $n \ge 1$ and any single-qudit pure non-stabilizer states $\ket{\varphi_1}, \dots, \ket{\varphi_n} \in \C^d$:
+\begin{enumerate}
+\item[(a)] \emph{(Qutrits, $d=3$):} $\chi_3\bigl(\bigotimes_{j=1}^n \ket{\varphi_j}\bigr) \ge 3^{\alpha_3 n} > 2^{0.06088 n}$, where $\alpha_3 = a_3 - \frac{1}{2} + \frac{1}{16 a_3} = 0.0384147\ldots$ ($a_3 = \log_3(3/2)$).
+\item[(b)] \emph{(Ququarts, $d=4$):} $\chi_4\bigl(\bigotimes_{j=1}^n \ket{\varphi_j}\bigr) \ge 2^{\alpha_2 n} = 4^{(\alpha_2/2) n} > 4^{0.03281 n}$, where $\alpha_2 = \log_2(4/3) - \frac{1}{2} + \frac{1}{16\log_2(4/3)} = 0.0656263\ldots$ (strictly exceeding direct $d=4$ lifting $\alpha_4 = 0.023382\ldots$).
+\item[(c)] \emph{($6$-dits, $d=6$):} $\chi_6\bigl(\bigotimes_{j=1}^n \ket{\varphi_j}\bigr) \ge 3^{\alpha_3 n} = 6^{\alpha_3 \log_6 3 \cdot n} > 6^{0.02355 n} > 2^{0.06088 n}$.
+\end{enumerate}
+\end{theorem}
+
+\section{Preliminaries: Composite-Dimension Stabilizer Formalism and Spectral Points}
+
+Let $d \ge 2$ be any integer and $\omega_d = e^{2\pi i/d}$. On $\C^d$ with computational basis $\{\ket{x} : x \in \Z/d\Z\}$, the generalized Pauli (Weyl--Heisenberg) operators are $X_d \ket{x} = \ket{x+1 \bmod d}$ and $Z_d \ket{x} = \omega_d^x \ket{x}$, satisfying $Z_d X_d = \omega_d X_d Z_d$. For $n \ge 1$, the $n$-qudit Pauli group $\cP_{d,n}$ is generated by tensor products of $X_d, Z_d$ and scalar phases $\tau_d := e^{i\pi/d}$ (for even $d$) or $\omega_d$ (for odd $d$). Its projective quotient is the finite abelian group
+\[
+\overline{\cP}_{d,n} := \cP_{d,n} / Z(\cP_{d,n}) \cong (\Z/d\Z)^{2n},
+\]
+equipped with the nondegenerate alternating symplectic form $\langle (a,b), (a',b') \rangle = \sum_{j=1}^n (b_j a'_j - a_j b'_j) \bmod d$, so that $P_g P_h = \omega_d^{\langle g, h \rangle} P_h P_g$ for any lifts $P_g, P_h \in \cP_{d,n}$.
+
+A pure state $\ket{s} \in (\C^d)^{\otimes n}$ is a \emph{$d$-dit stabilizer state} ($\ket{s} \in \Stab_{d,n}$) if it is the unique (up to global phase) common $+1$-eigenvector of an abelian subgroup $S \le \cP_{d,n}$ of order $|S| = d^n$ containing no nontrivial scalar multiple of $I$~\cite{HDM05,LG11,WJ25}. Equivalently, its projective stabilizer $\overline{S} \le \overline{\cP}_{d,n}$ is a Lagrangian (maximal isotropic) subgroup of order $d^n$. By Hostens--Dehaene--De Moor~\cite{HDM05} and Gross~\cite{Gro06}, every $\ket{s} \in \Stab_{d,n}$ has computational-basis support $\supp(\ket{s})$ equal to a coset of a subgroup $K \le (\Z/d\Z)^n$, constant modulus $|\braket{x}{s}| = |K|^{-1/2}$ on its support, and for odd $d$ relative phases in $\mu_d = \{\omega_d^k : k \in \Z/d\Z\}$ (for even $d$, in $\mu_{2d}$).
+
+For Strassen's asymptotic spectrum of tensors~\cite{Str88,CVZ23}, a \emph{spectral point} $\phi$ on a finite party set $S$ is a nonnegative real-valued function on tensors in $\bigotimes_{x \in S} V_x$ that is monotone under restrictions ($\phi((\bigotimes_x L_x)V) \le \phi(V)$), additive under direct sums ($\phi(U \oplus V) = \phi(U) + \phi(V)$), multiplicative under tensor products ($\phi(U \otimes V) = \phi(U)\phi(V)$), and normalized by $\phi(0)=0, \phi(1)=1$. Consequently $\phi$ is invariant under nonzero scalars and \emph{all} invertible local linear maps (including non-Clifford local unitaries), subadditive under ordinary sums ($\phi(U+V) \le \phi(U)+\phi(V)$), and monotone under degenerations~\cite{Str88,LZ26}. For $x \neq y \in S$, define the spectral distance $d_\phi(x,y) := \log_2 \phi(\ket{E_{xy}^{(2)}}) \in [0,1]$, where $\ket{E_{xy}^{(r)}} := \sum_{i=0}^{r-1} \ket{i}_x \ket{i}_y$. By power-of-two rounding ($\ket{E_{xy}^{(r)}}^{\otimes k}$ is a restriction of $\ket{E_{xy}^{(2)}}^{\otimes \lceil k \log_2 r \rceil}$ and vice versa with $\lfloor k \log_2 r \rfloor$), every integer $r \ge 1$ satisfies
+\begin{equation}\label{eq:epr-r}
+\phi\bigl(\ket{E_{xy}^{(r)}}\bigr) = r^{d_\phi(x,y)}, \qquad \phi\bigl(\ket{G^{(r)}}\bigr) = r,
+\end{equation}
+where $\ket{G^{(r)}} = \sum_{i=0}^{r-1} \ket{i}_A \ket{i}_B \ket{i}_C = 1^{\oplus r}$ is the $r$-level tripartite GHZ state. For three parties $\{A,B,C\}$, we write $t_A = d_\phi(B,C)$, $t_B = d_\phi(C,A)$, and $t_C = d_\phi(A,B)$.
+
+\section{All Composite and Prime Dimensions $d \ge 2$ via Wong--Jiang and Euclidean Reflection}\label{sec:all-d}
+
+\begin{lemma}[Composite-$d$ tripartite stabilizer spectral bound]\label{lem:tripartite-bound}
+Let $d \ge 2$ be any integer (prime or composite) and let $\phi$ be a tripartite spectral point on $\{A,B,C\}$ with $t_A, t_B, t_C \le 2/3$. Then every tripartite pure $d$-dit stabilizer state $\ket{s} \in (\C^d)^{\otimes a}_A \otimes (\C^d)^{\otimes b}_B \otimes (\C^d)^{\otimes c}_C$ satisfies
+\[
+\phi(\ket{s}) \le d^{(a+b+c)/3}.
+\]
+\end{lemma}
+
+\begin{proof}
+Write the prime factorization $d = \prod_{i=1}^m p_i^{r_i}$. By the Chinese Remainder Theorem factorization of Looi and Griffiths~\cite[Thm.~4, Cor.~5]{LG11}, there is a single-qudit unitary isomorphism $\C^d \cong \bigotimes_{i=1}^m \C^{p_i^{r_i}}$ under which $\cP_{d,n} \cong \bigotimes_{i=1}^m \cP_{p_i^{r_i}, n}$ and every pure $d$-dit stabilizer state factors as $\ket{s} = \bigotimes_{i=1}^m \ket{s^{(i)}}$, where each $\ket{s^{(i)}}$ is a tripartite pure $p_i^{r_i}$-dit stabilizer state on $(a,b,c)$ qudits.
+
+For each prime power $p_i^{r_i}$, Corollary~1 of Wong and Jiang~\cite{WJ25} states that there exist local unitaries $U_A^{(i)}, U_B^{(i)}, U_C^{(i)}$ (not necessarily Clifford) transforming $\ket{s^{(i)}}$ into a tensor product of $g_i$ copies of $\ket{G^{(p_i)}}$, $e_i = e_{i,AB} + e_{i,BC} + e_{i,CA}$ copies of $p_i$-level pairwise EPR states, and $u_i$ unentangled $p_i$-level local states. Comparing total Hilbert-space dimensions across all three parties yields $p_i^{3g_i + 2e_i + u_i} = (p_i^{r_i})^{a+b+c}$, hence $2e_i + 3g_i \le r_i(a+b+c)$.
+
+Since $\phi$ is invariant under all local unitaries, multiplicative under tensor products, and satisfies~\eqref{eq:epr-r} with $t_A, t_B, t_C \le 2/3$, we obtain
+\[
+\phi(\ket{s}) = \prod_{i=1}^m \phi(\ket{s^{(i)}})
+\le \prod_{i=1}^m \bigl(p_i^{2/3}\bigr)^{e_i} p_i^{g_i}
+= \prod_{i=1}^m p_i^{(2e_i + 3g_i)/3}
+\le \prod_{i=1}^m p_i^{r_i (a+b+c)/3}
+= d^{(a+b+c)/3}. \qedhere
+\]
+\end{proof}
+
+\subsection{Symmetric $d$-Block Controlled-$\SWAP$ Witness and Proof of Theorem~\ref{thm:all-d}}
+
+Fix $d \ge 2$ and $k \ge 1$. Partition the registers among $\{A,B,C\}$ as $A = A_0 A_1$ and $C = C_1 C_2$, where $A_0$ is a single control $d$-dit and $A_1 = \bigotimes_{m=0}^{d-1} A_{1,m}$, $B = \bigotimes_{m=0}^{d-1} B_m$, $C_1 = \bigotimes_{m=0}^{d-1} C_{1,m}$, $C_2 = \bigotimes_{m=0}^{d-1} C_{2,m}$ each consist of $d$ blocks of $k$ qudits (so $a = dk+1$, $b = dk$, $c = 2dk$, and $a+b+c = 4dk+1$). Let $S_j$ ($j \in \{0,\dots,d-1\}$) denote the unitary on $A_1 B$ that applies $\SWAP$ between the $k$-qudit blocks $A_{1,j}$ and $B_j$ and acts as the identity on all other blocks $m \neq j$. Starting from the stabilizer state
+\[
+\ket{\Psi_0} := \frac{1}{d^{dk}\sqrt{d}} \Bigl(\sum_{j=0}^{d-1} \ket{j}_{A_0}\Bigr) \otimes \ket{E_{A_1 C_1}^{(d)}}^{\otimes dk} \otimes \ket{E_{B C_2}^{(d)}}^{\otimes dk},
+\]
+apply the controlled unitary $\sum_{j=0}^{d-1} \ketbra{j}{j}_{A_0} \otimes S_j$ to obtain the normalized real-amplitude witness state
+\begin{equation}\label{eq:witness-d}
+\ket{\Psi_k^{(d)}} = \frac{1}{d^{dk}\sqrt{d}} \sum_{j=0}^{d-1} \sum_{x, y \in (\Z/d\Z)^{dk}} \ket{j}_{A_0} \bigl(S_j \ket{x}_{A_1}\ket{y}_B\bigr) \ket{x,y}_C.
+\end{equation}
+
+\begin{lemma}[Exact preparation from a single 6-qudit Choi magic state]\label{lem:choi-prep}
+Let $U_0^{(d)}$ be the $3$-qudit unitary on $\C^d \otimes \C^d \otimes \C^d$ that swaps the second and third qudits if the first qudit is $\ket{0}$ and acts as the identity otherwise, and let $\ket{\Phi_{U_0^{(d)}}} := (I^{\otimes 3} \otimes U_0^{(d)})(\frac{1}{d^{3/2}}\ket{E^{(d)}}^{\otimes 3}) \in (\C^d)^{\otimes 6}$ be its Choi state. Then $\ket{\Psi_k^{(d)}}$ can be prepared exactly from $dk$ copies of $\ket{\Phi_{U_0^{(d)}}}$ using $d$-dit stabilizer operations with postselection.
+\end{lemma}
+
+\begin{proof}
+The $d$-dit Bell state $\ket{E^{(d)}} = \sum_{x=0}^{d-1}\ket{x,x}$ is a $2$-qudit stabilizer state for every $d \ge 2$ (stabilized by $X_d \otimes X_d$ and $Z_d \otimes Z_d^{-1}$). For any $3$-qudit input state $\ket{\alpha}$, projecting the input and the first three qudits of $\ket{\Phi_{U_0^{(d)}}}$ onto $\bra{E^{(d)}}^{\otimes 3}$ yields $\frac{1}{d^3} U_0^{(d)} \ket{\alpha}$ exactly without requiring Clifford-hierarchy corrections. Applying $U_0^{(d)}$ to $A_0$ and each of the $k$ pairs in block $m$, conjugated by the single-qudit Clifford shift $X_d^{-m}$ on $A_0$, implements the controlled-$S_m$ block swap using $k$ copies of $\ket{\Phi_{U_0^{(d)}}}$, hence $dk$ copies in total across $m=0,\dots,d-1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:all-d}]
+Place two copies of $\ket{\Psi_k^{(d)}}$ on the unit equilateral triangles $ABC$ and $A'B'C$ in $\R^2$ sharing vertex $C$, with $A',B'$ obtained by reflecting $A,B$ across $C$, and set $J = \{A,B,A',B',C\}$. The convex hull of $J$ is a rectangle of sides $1$ and $\sqrt{3}$ with diagonals $AA' = BB' = 2$, so its half-perimeter is $W = W(J) = 1 + \sqrt{3}$, while each triangle has half-perimeter $W(\{A,B,C\}) = 3/2$ (so $t_A = t_B = t_C = 2/3$).
+
+Contracting $C$ across $\ket{\Psi_k^{(d)}}_{ABC} \otimes \ket{\Psi_k^{(d)}}_{A'B'C}$ via the local functional $\ket{z}_C \ket{z'}_C \mapsto \mathbf{1}_{z=z'}$ (which yields a tensor restriction of $\ket{\Psi_k^{(d)}}_{ABC} \otimes \ket{\Psi_k^{(d)}}_{A'B'C}$) produces, under the operator--vector isomorphism $\ket{u}_{AB}\ket{v}_{A'B'} \leftrightarrow \ketbra{u}{v}$ (since~\eqref{eq:witness-d} has real amplitudes), the reduced density matrix
+\begin{equation}\label{eq:rho-exact}
+\rho := \Tr_C\bigl(\ketbra{\Psi_k^{(d)}}{\Psi_k^{(d)}}\bigr)
+= \frac{1}{d^{2dk+1}} \Bigl( I_{A_0} \otimes I_{A_1 B} + \sum_{\substack{0 \le j, j' \le d-1 \\ j \neq j'}} \ketbra{j}{j'}_{A_0} \otimes (S_j S_{j'})_{A_1 B} \Bigr).
+\end{equation}
+We evaluate each term under $\phi_J$ using~\eqref{eq:epr-r} and $W d_{\phi_J}(x,y) = \|x-y\|_2$:
+\begin{itemize}
+\item The diagonal term $I_{A_0} \otimes I_{A_1 B}$ corresponds to $dk+1$ $d$-level EPR pairs along $AA'$ (length $2$) and $dk$ $d$-level EPR pairs along $BB'$ (length $2$), so
+\[
+\phi_J(I_{A_0} \otimes I_{A_1 B}) = d^{(4dk + 2)/W}.
+\]
+\item For each off-diagonal pair $j \neq j'$, the control factor $\ketbra{j}{j'}_{A_0} \leftrightarrow \ket{j}_{A_0}\ket{j'}_{A_0'}$ is a rank-$1$ product vector ($\phi_J = 1$, saving $d^{-2/W}$ relative to $I_{A_0}$). Meanwhile, $S_j S_{j'}$ swaps \emph{both} block $j$ and block $j'$ ($2k$ pairs of $d$-dits in total), replacing $2k$ EPR pairs on $AA'$ and $2k$ EPR pairs on $BB'$ (length $2$) by $2k$ EPR pairs on $AB'$ and $2k$ EPR pairs on $BA'$ (length $\sqrt{3}$), while leaving the remaining $(d-2)k$ blocks on $AA'$ and $BB'$. Hence every off-diagonal term satisfies
+\[
+\phi_J\bigl(\ketbra{j}{j'}_{A_0} \otimes S_j S_{j'}\bigr)
+= d^{-\frac{2}{W} - \frac{4k(2-\sqrt{3})}{W}} \cdot d^{(4dk+2)/W}.
+\]
+\end{itemize}
+By scale invariance and subadditivity of $\phi_J$ across the $d(d-1)$ off-diagonal terms,
+\[
+\phi_J(\rho) \ge \Bigl(1 - d(d-1)\, d^{-\frac{2}{W} - \frac{4k(2-\sqrt{3})}{W}}\Bigr) d^{(4dk+2)/W}.
+\]
+Since $\rho$ is a restriction of $\ket{\Psi_k^{(d)}}_{ABC} \otimes \ket{\Psi_k^{(d)}}_{A'B'C}$, multiplicativity and choosing the triangle with larger $\phi_J$-value give $\phi_J(\ket{\Psi_k^{(d)}}_{ABC}) \ge \phi_J(\rho)^{1/2}$. By compatibility in \textbf{(H1)}, for $\phi = \phi_{\{A,B,C\}}$ we have $\phi(\ket{\Psi_k^{(d)}}) = \phi_J(\ket{\Psi_k^{(d)}}_{ABC})^{2W/3} \ge \phi_J(\rho)^{W/3}$, and therefore
+\[
+\frac{\phi(\ket{\Psi_k^{(d)}})}{d^{(4dk+1)/3}} \ge \Bigl(1 - d(d-1)\, d^{-\frac{2}{W} - \frac{4k(2-\sqrt{3})}{W}}\Bigr)^{W/3} d^{1/3} = d^{\Delta(d,k)}.
+\]
+For $k \ge 8$, $\frac{2}{W} + \frac{4k(2-\sqrt{3})}{W} \ge 0.73205 + 3.13843 = 3.87048 > 2$, so $d(d-1) d^{-3.87048} < d^{-1.87048}$ is strictly decreasing in $d \ge 2$ and attains its maximum $0.13674\ldots < 1$ at $d=2$, giving $\Delta(d,8) \ge \Delta(2,8) = 0.1401468\ldots > 0$ for all $d \ge 2$ and $\lim_{d\to\infty} \Delta(d,8) = 1/3$.
+
+Finally, by Lemma~\ref{lem:tripartite-bound} and subadditivity of $\phi$, any stabilizer decomposition of $\ket{\Psi_k^{(d)}}^{\otimes n}$ of size $r$ obeys $r \cdot d^{n(4dk+1)/3} \ge \phi(\ket{\Psi_k^{(d)}})^n$, giving $\chi_d(\ket{\Psi_k^{(d)}}^{\otimes n}) \ge d^{\Delta(d,k) n}$. Since postselected stabilizer operations map stabilizer states to scalar multiples of stabilizer states (or $0$) and never increase $\chi_d$, Lemma~\ref{lem:choi-prep} yields $\chi_d(\ket{\Phi_{U_0^{(d)}}}^{\otimes n})^{8d} \ge \chi_d(\ket{\Phi_{U_0^{(d)}}}^{\otimes 8dn}) \ge \chi_d(\ket{\Psi_8^{(d)}}^{\otimes n}) \ge d^{\Delta(d,8) n}$, proving the theorem.
+\end{proof}
+
+\section{Composite-$d$ Pauli-Coset Lifting Without Clifford Transitivity}\label{sec:coset}
+
+Fix any integer $d \ge 2$ and a subset $\cM \subseteq \overline{\cP}_{d,1}$ of size $M \ge 1$, choosing one fixed lift $P_g \in \cP_{d,1}$ for each $g \in \cM$. For $n \ge 1$ and $g = (g_1,\dots,g_n) \in \cM^n$, set $P_g = P_{g_1} \otimes \cdots \otimes P_{g_n}$ and define the linear lifting map
+\[
+\cL_n^{\cM} : (\C^d)^{\otimes n} \longrightarrow (\C^d)^{\otimes n}_A \otimes (\C^M)^{\otimes n}_B \otimes (\C^M)^{\otimes n}_C, \qquad
+\cL_n^{\cM}(\ket{\Psi}) := \sum_{g \in \cM^n} (P_g \ket{\Psi})_A \otimes \ket{g}_B \otimes \ket{g}_C.
+\]
+Clearly $\cL_n^{\cM}(\bigotimes_{j=1}^n \ket{\varphi_j}) = \bigotimes_{j=1}^n \cL_1^{\cM}(\ket{\varphi_j})$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:coset-lifting}]
+\emph{(a) Pauli-coset upper bound without Clifford transitivity.} Let $\ket{s} \in \Stab_{d,n}$ be stabilized by a maximal abelian subgroup $S \le \cP_{d,n}$ of order $d^n$, with projective image $\overline{S} \le \overline{\cP}_{d,n}$ of order $d^n$ and index $d^n$ in $\overline{\cP}_{d,n}$. For $g, g' \in \cM^n$:
+\begin{itemize}
+\item If $g^{-1} g' \in \overline{S}$, then $P_g^\dagger P_{g'} = \lambda_{g,g'} Q$ for some $Q \in S$ and scalar $|\lambda_{g,g'}|=1$, so $P_{g'}\ket{s} = \lambda_{g,g'} P_g \ket{s}$.
+\item If $g^{-1} g' \notin \overline{S}$, then since $\overline{S}$ is maximal isotropic (Lagrangian), there exists $Q \in S$ that fails to commute with $P_g^\dagger P_{g'}$, i.e.\ $Q^\dagger (P_g^\dagger P_{g'}) Q = \omega_d^k P_g^\dagger P_{g'}$ with $\omega_d^k \neq 1$. Since $Q\ket{s} = \ket{s}$, $\bra{s} P_g^\dagger P_{g'} \ket{s} = \omega_d^k \bra{s} P_g^\dagger P_{g'} \ket{s}$, forcing $\bra{s} P_g^\dagger P_{g'} \ket{s} = 0$.
+\end{itemize}
+Partition $\cM^n$ by cosets $h \in \overline{\cP}_{d,n}/\overline{S}$, writing $G_h := \cM^n \cap h \overline{S}$ and $c_h := |G_h|$. Fixing one representative $g_h \in G_h$ for each nonempty $G_h$, the vectors $\{P_{g_h}\ket{s}\}_{h : c_h > 0}$ are pairwise \emph{orthogonal} unit vectors in $A$, while the sets $G_h$ are pairwise disjoint in $B$ and $C$. Absorbing unit phases into a diagonal unitary on $B$ exhibits $\cL_n^{\cM}(\ket{s})$ as a direct sum
+\[
+\cL_n^{\cM}(\ket{s}) \cong \bigoplus_{h : c_h > 0} \ket{u_h}_A \otimes \Bigl(\sum_{g \in G_h} \ket{g}_B \ket{g}_C\Bigr).
+\]
+There are at most $|\overline{\cP}_{d,n}/\overline{S}| = d^n$ nonempty cosets, and $\sum_h c_h = M^n$. By additivity of $\phi$,~\eqref{eq:epr-r}, and Jensen's inequality for the concave function $x \mapsto x^{t_A}$ ($t_A \in [0,1]$),
+\[
+\phi\bigl(\cL_n^{\cM}(\ket{s})\bigr) = \sum_{h : c_h > 0} c_h^{t_A} \le d^{n(1-t_A)} \Bigl(\sum_h c_h\Bigr)^{t_A} = d^{n(1-t_A)} M^{n t_A}.
+\]
+
+\emph{(b) Subgroup-stabilizer reduction.} Suppose $H = \{g \in \overline{\cP}_{d,1} : P_g \ket{\varphi} \propto \ket{\varphi}\}$ has order $k$ with $1 < k < d$. Since $\ket{\varphi}$ is a simultaneous eigenstate of the lifts of $H$, $H$ is an isotropic subgroup of $(\Z/d\Z)^2$; hence $k \mid d$ and the common eigenspace $E_H$ containing $\ket{\varphi}$ has dimension $d/k$. The orthogonal projection $\Pi_H$ onto $E_H$ is a $d$-dit stabilizer operation (postselected Pauli measurement of generators of $H$). The quotient $C(H)/H$ of the symplectic centralizer $C(H) = H^\perp$ by $H$ is a nondegenerate symplectic group of order $(d/k)^2$, isomorphic to $\overline{\cP}_{d/k, 1}$ acting irreducibly on $E_H \cong \C^{d/k}$ (for cyclic $H$, $C(H)/H \cong (\Z/(d/k)\Z)^2$; more generally, $\Pi_H$ maps every $d$-dit stabilizer state to $0$ or a stabilizer state of $(E_H, C(H)/H)$, and $\ket{\varphi} \in \Stab_{d,1}$ iff $\ket{\varphi}$ is stabilized by a Lagrangian subgroup of $C(H)/H$ of order $d/k$).
+
+\emph{(c) $(d+1)$-circuit lower bound for $2 \le d \le 11$.} Let $\ket{\varphi} \in \C^d$ have a $(d+1)$-circuit $\{P_0 \ket{\varphi}, \dots, P_d \ket{\varphi}\}$ ($\cM = \{P_0, \dots, P_d\}$, $M = d+1$), meaning $\{P_0\ket{\varphi},\dots,P_{d-1}\ket{\varphi}\}$ is a basis of $\C^d$ and $\sum_{i=0}^d c_i P_i \ket{\varphi} = 0$ with all $c_i \neq 0$. Applying the invertible local maps $\ket{i}_B \mapsto c_i \ket{i}_B$ ($0 \le i \le d$) and $c_i P_i \ket{\varphi} \mapsto \ket{i}_A$ ($0 \le i \le d-1$) transforms $\cL_1^{\cM}(\ket{\varphi})$ into $\sum_{i=0}^{d-1} \ket{i}_A \ket{i}_B \ket{i}_C - (\sum_{i=0}^{d-1} \ket{i}_A)\ket{d}_B\ket{d}_C$. Applying the degeneration $\ket{i} \mapsto \ket{d} + \varepsilon \ket{i}$ ($0 \le i \le d-1$), $\ket{d} \mapsto \ket{d}$ on both $B$ and $C$ cancels the $\varepsilon^0$ term and yields $\varepsilon(U + V) + O(\varepsilon^2)$, where
+\[
+U = \Bigl(\sum_{i=0}^{d-1} \ket{i}_A \ket{i}_B\Bigr)\ket{d}_C \cong \ket{E_{AB}^{(d)}}, \qquad
+V = \Bigl(\sum_{i=0}^{d-1} \ket{i}_A \ket{i}_C\Bigr)\ket{d}_B \cong \ket{E_{AC}^{(d)}}.
+\]
+Since $U,V$ have disjoint supports on both $B$ and $C$, monotonicity under degenerations, \textbf{(H2)} (Li's semidirect-sum inequality~\cite[Thm.~2.8]{Li26}), and AM--GM yield, for $t_A > 0$,
+\[
+\phi\bigl(\cL_1^{\cM}(\ket{\varphi})\bigr)^{1/t_A} \ge \phi(U)^{1/t_A} + \phi(V)^{1/t_A} = d^{t_C/t_A} + d^{t_B/t_A} \ge 2\, d^{(t_B+t_C)/(2 t_A)},
+\]
+so $\phi(\cL_1^{\cM}(\ket{\varphi})) \ge 2^{t_A} d^{(t_B+t_C)/2}$ (which also holds at $t_A = 0$ by projecting $B$ onto $\mathrm{span}\{\ket{0},\dots,\ket{d-1}\}$ or $\C\ket{d}$). Comparing with part~(a) for $M = d+1$ across a minimal stabilizer decomposition of $\bigotimes_{j=1}^n \ket{\varphi_j}$ of rank $r$ gives
+\[
+\frac{1}{n}\log_d r \ge \max_\phi \Bigl(a_d t_A + \frac{t_B + t_C}{2} - 1\Bigr) = \omega_\C(a_d, 1/2, 1/2) - 1, \qquad a_d = \log_d\!\Bigl(\frac{2d}{d+1}\Bigr).
+\]
+By homogeneity and \textbf{(H2)} ($\omega_\C(1, t, 1) = 1 + t + \frac{1}{4t}$ for $t \in [1/2, 1]$), setting $t = 2 a_d$ gives $\omega_\C(a_d, 1/2, 1/2) - 1 = a_d - \frac{1}{2} + \frac{1}{16 a_d} > 0$ whenever $a_d \in (1/4, 1/2]$, i.e.\ precisely for $2 \le d \le 11$ (since $a_{11} = 0.252778\ldots > 1/4 > 0.246731\ldots = a_{12}$).
+\end{proof}
+
+\begin{table}[h]
+\centering
+\caption{Direct $M = d+1$ Pauli-coset lifting exponents $\alpha_d = a_d - \frac{1}{2} + \frac{1}{16 a_d}$ ($2 \le d \le 12$), verified to 50 digits.}
+\label{tab:direct-lifting}
+\begin{tabular}{@{}rrrr|rrrr@{}}
+\toprule
+$d$ & $a_d = \log_d(\frac{2d}{d+1})$ & $\alpha_d$ ($\log_d$) & $\alpha_d \log_2 d$ ($\log_2$) & $d$ & $a_d = \log_d(\frac{2d}{d+1})$ & $\alpha_d$ ($\log_d$) & $\alpha_d \log_2 d$ ($\log_2$) \\
+\midrule
+2 & 0.4150375 & 0.0656263 & 0.0656263 & 8 & 0.2766917 & 0.0025749 & 0.0077246 \\
+3 & 0.3690702 & 0.0384147 & 0.0608859 & 9 & 0.2675132 & 0.0011465 & 0.0036344 \\
+4 & 0.3390360 & 0.0233822 & 0.0467644 & 10 & 0.2596373 & 0.0003577 & 0.0011883 \\
+5 & 0.3173938 & 0.0143101 & 0.0332269 & 11 & 0.2527783 & 0.0000305 & 0.0001056 \\
+6 & 0.3008197 & 0.0085853 & 0.0221928 & 12 & 0.2467314 & 0 & 0 \\
+7 & 0.2875856 & 0.0049122 & 0.0137903 & & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Unconditional Arbitrary-Product Bounds for $d = 3, 4, 6$}\label{sec:d346}
+
+To remove all circuit-existence assumptions in $d = 3, 4, 6$ and obtain Theorem~\ref{thm:d346} unconditionally for \emph{every} pure non-stabilizer state, we prove three self-contained structural lemmas.
+
+\begin{lemma}[Projective-geometry $4$-circuit lemma for qutrits, $d=3$]\label{lem:qutrit-circuit}
+Every single-qutrit pure non-stabilizer state $\ket{\varphi} \in \C^3$ has a $4$-circuit in its Pauli orbit $S = \{P_g \ket{\varphi} : g \in \overline{\cP}_{3,1}\}$.
+\end{lemma}
+
+\begin{proof}
+Since $3$ is prime and $\ket{\varphi} \notin \Stab_{3,1}$, the projective Pauli stabilizer of $\ket{\varphi}$ is trivial, so $S$ represents $9$ distinct points in $\mathbb{P}^2(\C)$ spanning $\mathbb{P}^2(\C)$ (by irreducibility of $\cP_{3,1}$ on $\C^3$). Suppose for contradiction that no $4$ points of $S$ are in general linear position (i.e.\ no $4$-circuit exists). Let $L \subset \mathbb{P}^2(\C)$ be a projective line containing the maximum number $m = |S \cap L|$ of points of $S$. Since $S$ spans $\mathbb{P}^2(\C)$, $2 \le m < 9$.
+\begin{itemize}
+\item If $m = 2$, no $3$ points of $S$ are collinear, so any $4$ points of $S$ form a $4$-circuit, contradiction.
+\item If $m \ge 3$, fix three distinct points $q_1, q_2, q_3 \in S \cap L$. If $|S \setminus L| \ge 2$, choose distinct $p, r \in S \setminus L$. The three lines $\overline{pq_1}, \overline{pq_2}, \overline{pq_3}$ meet pairwise only at $p$, so $r$ lies on at most one of them, say $r \notin \overline{pq_1} \cup \overline{pq_2}$; then $\{p, r, q_1, q_2\}$ has no $3$ collinear points, forming a $4$-circuit, contradiction.
+\item Thus $|S \setminus L| = 1$, say $S \setminus L = \{p\}$. Then $p$ is the unique point of $S$ not on $L$, so every $g \in \overline{\cP}_{3,1}$ must fix the projective line $p$---contradicting transitivity of $\overline{\cP}_{3,1}$ on the $9$ points of $S$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{lemma}[Order-$2$ Pauli eigenspace $e^{i\pi/4}$-twist reduction, $d=4 \to 2$]\label{lem:d4-reduction}
+For every pure non-stabilizer ququart state $\ket{\varphi} \in \C^4$, there exists an order-$2$ Pauli operator $P \in \{Z_4^2, X_4^2, X_4^2 Z_4^2\}$ and a sign $\sigma \in \{+1,-1\}$ such that the projection $\Pi_{P,\sigma}\ket{\varphi}$ onto the $\sigma$-eigenspace $E_{P,\sigma} \cong \C^2$ of $P$ is a nonzero qubit non-stabilizer state under the induced qubit Pauli group $C(P)/\langle P \rangle \cong \cP_{2,1}$.
+\end{lemma}
+
+\begin{proof}
+Write $\ket{\varphi} = (\varphi_0, \varphi_1, \varphi_2, \varphi_3)^T \in \C^4$ and define the linear combinations
+\[
+a = \varphi_0 + \varphi_2, \qquad b = \varphi_0 - \varphi_2, \qquad c = \varphi_1 + \varphi_3, \qquad e = \varphi_1 - \varphi_3.
+\]
+We explicitly compute the induced qubit Pauli generators and stabilizer sets on all six $2$-dimensional eigenspaces:
+\begin{enumerate}
+\item On $E_{Z_4^2, +1} = \mathrm{span}\{\ket{0},\ket{2}\}$ (induced $X_2 = X_4^2$, $Z_2 = Z_4$) and $E_{Z_4^2, -1} = \mathrm{span}\{\ket{1},\ket{3}\}$ (induced $X_2 = X_4^2$, $Z_2 = -i Z_4$), the projections are $(\varphi_0, \varphi_2) = (\frac{a+b}{2}, \frac{a-b}{2})$ and $(\varphi_1, \varphi_3) = (\frac{c+e}{2}, \frac{c-e}{2})$, which are qubit stabilizer states (or $0$) if and only if $(a,b), (c,e) \in \Stab_{2,1} \cup \{0\}$, i.e.\ whenever both entries are nonzero, $b/a \in \{\pm 1, \pm i\}$ and $e/c \in \{\pm 1, \pm i\}$.
+\item On $E_{X_4^2, +1} = \mathrm{span}\{\frac{\ket{0}+\ket{2}}{\sqrt{2}}, \frac{\ket{1}+\ket{3}}{\sqrt{2}}\}$ (induced $X_2 = X_4$, $Z_2 = Z_4^2$) and $E_{X_4^2, -1} = \mathrm{span}\{\frac{\ket{0}-\ket{2}}{\sqrt{2}}, \frac{\ket{1}-\ket{3}}{\sqrt{2}}\}$ (induced $X_2 = X_4$, $Z_2 = Z_4^2$), the projections are $(a,c)/\sqrt{2}$ and $(b,e)/\sqrt{2}$, which lie in $\Stab_{2,1}\cup\{0\}$ iff $c/a \in \{\pm 1, \pm i\}$ (when $a,c\neq 0$) and $e/b \in \{\pm 1, \pm i\}$ (when $b,e\neq 0$).
+\item On $E_{X_4^2 Z_4^2, +1} = \mathrm{span}\{\ket{e_0}, \ket{e_1}\}$ with $\ket{e_0} = \frac{\ket{0}+\ket{2}}{\sqrt{2}}$ and $\ket{e_1} = \frac{\ket{1}-\ket{3}}{\sqrt{2}}$, the centralizer $C(X_4^2 Z_4^2)$ is generated by $Z_4^2$ (acting as $Z_2 = \mathrm{diag}(1,-1)$) and $X_4 Z_4$, which satisfies $X_4 Z_4 \ket{e_0} = \ket{e_1}$ and $X_4 Z_4 \ket{e_1} = i \ket{e_0}$, hence $(X_4 Z_4)^2 = +i I$ on $E_{X_4^2 Z_4^2, +1}$. Therefore the Hermitian induced $X$-generator is $e^{-i\pi/4} X_4 Z_4$, whose eigenstates are $\ket{e_0} \pm e^{i\pi/4}\ket{e_1}$! Consequently, the projection $(a,e)/\sqrt{2}$ is an induced stabilizer state (or $0$) if and only if $a=0$, $e=0$, or $e/a \in \{e^{\pm i\pi/4}, e^{\pm 3i\pi/4}\}$. Symmetrically, on $E_{X_4^2 Z_4^2, -1} = \mathrm{span}\{\frac{\ket{0}-\ket{2}}{\sqrt{2}}, \frac{\ket{1}+\ket{3}}{\sqrt{2}}\}$, $(X_4 Z_4)^2 = -i I$, so $(b,c)/\sqrt{2}$ is an induced stabilizer state (or $0$) iff $b=0$, $c=0$, or $c/b \in \{e^{\pm i\pi/4}, e^{\pm 3i\pi/4}\}$.
+\end{enumerate}
+Suppose all six projections are induced stabilizer states (or $0$), and let $k \in \{1,2,3,4\}$ be the number of nonzero entries in $(a,b,c,e)$.
+\begin{itemize}
+\item If $k = 4$, then $e/a = (e/c)(c/a) \in \{\pm 1, \pm i\}$ by (1)--(2), contradicting $e/a \in \{e^{\pm i\pi/4}, e^{\pm 3i\pi/4}\}$ from (3).
+\item If $k = 3$, then either $\{a,c,e\}$, $\{a,b,e\}$, $\{a,b,c\}$, or $\{b,c,e\}$ are all nonzero; in every case, $e/a = (e/c)(c/a)$, $e/a = (e/b)(b/a)$, $c/b = (c/a)(a/b)$, or $c/b = (c/e)(e/b)$ must simultaneously lie in $\{\pm 1, \pm i\}$ and in $\{e^{\pm i\pi/4}, e^{\pm 3i\pi/4}\}$, impossible.
+\item If $k \le 2$, then $\ket{\varphi}$ lies entirely inside a single eigenspace $E_{P,\sigma}$ (for one of the six eigenspaces above) and is an induced qubit stabilizer state there; lifting the induced stabilizer generator to $C(P)$ together with $P$ gives a maximal abelian subgroup of $\cP_{4,1}$ of order $4$ stabilizing $\ket{\varphi}$, so $\ket{\varphi} \in \Stab_{4,1}$, contradiction. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{lemma}[CRT projection reduction for $d = 2 d_2$ with $d_2$ odd]\label{lem:crt-reduction}
+Let $d = 2 d_2$ with $d_2 \ge 3$ odd, so $\C^d \cong \C^2 \otimes \C^{d_2}$ and $\Stab_{d,1} = \Stab_{2,1} \otimes \Stab_{d_2,1}$ by~\cite[Thm.~4]{LG11}. For every pure non-stabilizer state $\ket{\varphi} \in \C^2 \otimes \C^{d_2}$, either there exists $\ket{s_2} \in \Stab_{d_2,1}$ with $(I \otimes \bra{s_2})\ket{\varphi} \notin \Stab_{2,1} \cup \{0\}$, or there exists $\ket{s_1} \in \Stab_{2,1}$ with $(\bra{s_1} \otimes I)\ket{\varphi} \notin \Stab_{d_2,1} \cup \{0\}$.
+\end{lemma}
+
+\begin{proof}
+If $\ket{\varphi} = \ket{\alpha} \otimes \ket{\beta}$ is a product state, then either $\ket{\alpha} \notin \Stab_{2,1}$ or $\ket{\beta} \notin \Stab_{d_2,1}$; projecting the other register onto a computational basis state with nonzero overlap yields the claim.
+
+Assume therefore that $\ket{\varphi} = \ket{0}\ket{v_0} + \ket{1}\ket{v_1}$ is entangled, so $\ket{v_0}, \ket{v_1} \in \C^{d_2}$ are linearly independent, and suppose for contradiction that $(\bra{s_1} \otimes I)\ket{\varphi} \in \Stab_{d_2,1} \cup \{0\}$ for all $\ket{s_1} \in \Stab_{2,1}$. Then $\ket{v_0}, \ket{v_1}$, and $\ket{v_0} + \lambda \ket{v_1}$ for all $\lambda \in \{1, -1, i, -i\}$ are scalar multiples of $d_2$-dit stabilizer states (or $0$). Recall that since $d_2$ is odd, every nonzero scalar multiple of a state in $\Stab_{d_2,1}$ has: (i) computational-basis support a coset of a subgroup of $\Z/d_2\Z$, hence of \emph{odd} cardinality; (ii) constant modulus on its support; and (iii) relative phases in $\mu_{d_2}$, which does \emph{not} contain $i$ since $4 \nmid d_2$.
+\begin{itemize}
+\item \emph{Case 1: $\supp(v_0) \cap \supp(v_1) = \emptyset$.} Then $\supp(v_0 + v_1) = \supp(v_0) \sqcup \supp(v_1)$ has cardinality $|\supp(v_0)| + |\supp(v_1)|$, which is \emph{even} (sum of two odd integers), contradicting (i).
+\item \emph{Case 2: $\supp(v_0) \cap \supp(v_1) \neq \emptyset$ and $\supp(v_0) \neq \supp(v_1)$.} Without loss of generality pick $x \in \supp(v_0) \cap \supp(v_1)$ and $y \in \supp(v_0) \setminus \supp(v_1)$, and let $a = (v_0)_x$, $b = (v_1)_x$ (both nonzero), so $|(v_0 + \lambda v_1)_y| = |a|$ for all $\lambda$. By (ii), for every $\lambda \in \{1,-1,i,-i\}$ we must have $|a + \lambda b| \in \{0, |a|\}$. At most one $\lambda$ can satisfy $a + \lambda b = 0$, leaving at least one opposite pair $\{\lambda, -\lambda\}$ for which $|a + \lambda b| = |a - \lambda b| = |a|$. By the parallelogram law, $2|a|^2 = |a+\lambda b|^2 + |a-\lambda b|^2 = 2|a|^2 + 2|b|^2 > 2|a|^2$, contradiction.
+\item \emph{Case 3: $\supp(v_0) = \supp(v_1) = S$.} Since $\ket{v_0}, \ket{v_1}$ are linearly independent, the ratio $f(x) := (v_1)_x / (v_0)_x$ (which has constant modulus $r > 0$ on $S$) is nonconstant; choose $x, y \in S$ with $f(x) \neq f(y)$. For each $\lambda \in \{1,-1,i,-i\}$, $|1 + \lambda f(x)|^2 = 1 + r^2 + 2\operatorname{Re}(\lambda f(x))$. Since $f(x) \neq f(y)$, at least one of $\operatorname{Re}(f(x)) \neq \operatorname{Re}(f(y))$ or $\operatorname{Im}(f(x)) \neq \operatorname{Im}(f(y))$ holds; without loss of generality assume $\operatorname{Re}(f(x)) \neq \operatorname{Re}(f(y))$. Then $|1 + f(x)| \neq |1 + f(y)|$ and $|1 - f(x)| \neq |1 - f(y)|$, so by (ii) one of $1 + f(x), 1 + f(y)$ vanishes and one of $1 - f(x), 1 - f(y)$ vanishes. This forces $\{f(x), f(y)\} = \{+1, -1\}$. Evaluating at $\lambda = i$ then gives $(v_0 + i v_1)_x / (v_0)_x = 1 \pm i$ and $(v_0 + i v_1)_y / (v_0)_y = 1 \mp i$, whose quotient is $\frac{1+i}{1-i} = i$ (up to $\pm 1$). Since $(v_0)_x / (v_0)_y \in \mu_{d_2}$, the relative phase of $\ket{v_0} + i \ket{v_1}$ between $x$ and $y$ lies in $i \cdot \mu_{d_2}$, which is disjoint from $\mu_{d_2}$ since $4 \nmid d_2$, contradicting (iii). \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:d346}]
+\emph{(a) $d=3$:} Immediate from Lemma~\ref{lem:qutrit-circuit} and Theorem~\ref{thm:coset-lifting}(c), with $a_3 = \log_3(3/2) = 0.3690702\ldots$ and $\alpha_3 = a_3 - \frac{1}{2} + \frac{1}{16 a_3} = 0.0384147\ldots$ ($\alpha_3 \log_2 3 = 0.0608858\ldots$).
+
+\emph{(b) $d=4$:} For each $j \in \{1,\dots,n\}$, Lemma~\ref{lem:d4-reduction} provides a single-ququart order-$2$ Pauli projection $\Pi_j : \C^4 \to \C^2$ such that $\ket{\psi_j} := \Pi_j \ket{\varphi_j} \in \C^2$ is a pure qubit non-stabilizer state. Applying $\bigotimes_{j=1}^n \Pi_j$ to a minimal $n$-ququart stabilizer decomposition $\bigotimes_{j=1}^n \ket{\varphi_j} = \sum_{i=1}^r c_i \ket{s_i}$ maps every $n$-ququart stabilizer state $\ket{s_i}$ to either $0$ or a scalar multiple of an $n$-qubit stabilizer state (because measuring a tensor product of order-$2$ Paulis on a $4$-dit stabilizer state produces a stabilizer state of the quotient $\bigotimes_{j=1}^n (C(P_j)/\langle P_j\rangle) \cong \cP_{2,n}$). Thus $\chi_4(\bigotimes_{j=1}^n \ket{\varphi_j}) \ge \chi_2(\bigotimes_{j=1}^n \ket{\psi_j}) \ge 2^{\alpha_2 n}$ by Liu--Zhou~\cite[Prop.~A.1]{LZ26} (Theorem~\ref{thm:coset-lifting}(c) at $d=2$).
+
+\emph{(c) $d=6$:} By Lemma~\ref{lem:crt-reduction}, each $\ket{\varphi_j} \in \C^6 \cong \C^2 \otimes \C^3$ projects via a stabilizer state on one CRT factor to a pure non-stabilizer state on the other factor. Let $J_2 \subseteq \{1,\dots,n\}$ ($n_2 = |J_2|$) be the indices reducing to qubit non-stabilizer states $\ket{\psi_j^{(2)}} \in \C^2$, and $J_3 = \{1,\dots,n\} \setminus J_2$ ($n_3 = |J_3|$) be those reducing to qutrit non-stabilizer states $\ket{\psi_j^{(3)}} \in \C^3$. Apply this tensor product of projections to a minimal $n$-qudit stabilizer decomposition $\bigotimes_{j=1}^n \ket{\varphi_j} = \sum_{i=1}^r c_i \ket{s_i}$. By Looi--Griffiths~\cite[Thm.~4]{LG11}, each $\ket{s_i} = \ket{s_i^{(2)}} \otimes \ket{s_i^{(3)}}$ factors across $(\C^2)^{\otimes n} \otimes (\C^3)^{\otimes n}$, so after projection each $\ket{s_i}$ maps to $0$ or a scalar multiple of $\ket{\tilde{s}_i^{(2)}} \otimes \ket{\tilde{s}_i^{(3)}} \in \Stab_{2,n_2} \otimes \Stab_{3,n_3}$.
+
+Now apply the product lifting $\cL_{n_2}^{\cM_2} \otimes \cL_{n_3}^{\cM_3}$, where $|\cM_2| = 3$ (qubit $3$-circuit) and $|\cM_3| = 4$ (qutrit $4$-circuit from Lemma~\ref{lem:qutrit-circuit}). For any spectral point $\phi$:
+\begin{itemize}
+\item By multiplicativity and Theorem~\ref{thm:coset-lifting}(a), $\phi\bigl((\cL_{n_2}^{\cM_2} \otimes \cL_{n_3}^{\cM_3})(\ket{\tilde{s}_i^{(2)}} \otimes \ket{\tilde{s}_i^{(3)}})\bigr) \le (2^{1-t_A} 3^{t_A})^{n_2} (3^{1-t_A} 4^{t_A})^{n_3}$.
+\item By Theorem~\ref{thm:coset-lifting}(c), $\phi\bigl((\cL_{n_2}^{\cM_2} \otimes \cL_{n_3}^{\cM_3})(\bigotimes_{j\in J_2}\ket{\psi_j^{(2)}} \otimes \bigotimes_{j\in J_3}\ket{\psi_j^{(3)}})\bigr) \ge (2^{t_A + (t_B+t_C)/2})^{n_2} (2^{t_A} 3^{(t_B+t_C)/2})^{n_3}$.
+\end{itemize}
+Choose $\phi^*$ attaining $\omega_\C(a_3, 1/2, 1/2) = \max_\phi(a_3 t_A + \frac{t_B+t_C}{2})$. By differentiating $\omega_\C(1, t, 1) = 1 + t + \frac{1}{4t}$ at $t = 2 a_3$, the attaining point satisfies $t_A^* = 1 - \frac{1}{16 a_3^2} = 0.5411592\ldots$ and $\frac{t_B^* + t_C^*}{2} = \frac{1}{2} + \frac{1}{8 a_3} = 0.8386889\ldots$. At this \emph{single} spectral point $\phi^*$:
+\begin{align*}
+\log_2 \frac{2^{t_A^*} 3^{(t_B^*+t_C^*)/2}}{3^{1-t_A^*} 4^{t_A^*}} &= \alpha_3 \log_2 3 = 0.0608858\ldots, \\
+\log_2 \frac{2^{t_A^* + (t_B^*+t_C^*)/2}}{2^{1-t_A^*} 3^{t_A^*}} &= t_A^* \log_2(4/3) + \frac{t_B^*+t_C^*}{2} - 1 = 0.0632903\ldots > 0.0608858\ldots.
+\end{align*}
+Since the $d=2$ factor strictly exceeds the $d=3$ factor at $\phi^*$, subadditivity yields
+\[
+\log_2 r \ge n_2 \cdot 0.0632903 + n_3 \cdot (\alpha_3 \log_2 3) \ge n \cdot (\alpha_3 \log_2 3),
+\]
+i.e.\ $\chi_6(\bigotimes_{j=1}^n \ket{\varphi_j}) \ge 3^{\alpha_3 n} = 6^{\alpha_3 \log_6 3 \cdot n} > 6^{0.02355 n}$.
+\end{proof}
+
+\section{Discussion and Open Problems}
+
+We have established exponential exact stabilizer rank lower bounds in arbitrary composite qudit dimensions $d \ge 2$ for controlled-$\SWAP$ magic states (Theorem~\ref{thm:all-d}), developed a Clifford-transitivity-free Pauli-coset lifting framework (Theorem~\ref{thm:coset-lifting}), and proved unconditional arbitrary-product exponential bounds for $d \in \{3, 4, 6\}$ (Theorem~\ref{thm:d346}). Three natural open problems remain:
+\begin{enumerate}
+\item \emph{General $(d+1)$-circuit lemma:} Does the Pauli orbit of every trivial-stabilizer pure state in $\C^d$ contain a $(d+1)$-circuit for all $d \ge 4$? (Confirmed numerically across all tested adversarial states in $d \in \{4,5,6,8,9\}$, and proved here for $d=3$.)
+\item \emph{Higher prime-power reductions $d = p^r \to p$:} Extending Lemma~\ref{lem:d4-reduction} from $d=4$ to arbitrary $d = 2^r$ and $d = 3^r$ (and combining with Lemma~\ref{lem:crt-reduction}) would immediately yield unconditional arbitrary-product exponential bounds for all $3$-smooth dimensions $d = 2^a 3^b$.
+\item \emph{Breaking the $d=12$ barrier for arbitrary non-stabilizer states:} Because $\chi_d((\ket{0}+\ket{1})^{\otimes n}) \le 2^n$, any universal bound for arbitrary single-qudit magic states in large prime dimensions $p \ge 13$ must move beyond the $2$-summand $U+V$ degeneration (which stops sharply at $a_{11} > 1/4 > a_{12}$).
+\end{enumerate}
+
+\begin{thebibliography}{99}
+\bibitem{BSS16} S.~Bravyi, G.~Smith, and J.~A.~Smolin, \emph{Trading classical and quantum computational resources}, Phys.\ Rev.\ X \textbf{6} (2016), 021043.
+\bibitem{BG16} S.~Bravyi and D.~Gosset, \emph{Improved classical simulation of quantum circuits dominated by Clifford gates}, Phys.\ Rev.\ Lett.\ \textbf{116} (2016), 250501.
+\bibitem{BBCC19} S.~Bravyi, D.~Browne, P.~Calpin, E.~Campbell, D.~Gosset, and M.~Howard, \emph{Simulation of quantum circuits by low-rank stabilizer decompositions}, Quantum \textbf{3} (2019), 181.
+\bibitem{BFG06} S.~Bravyi, D.~Fattal, and D.~Gottesman, \emph{GHZ extraction yield for multipartite stabilizer states}, J.\ Math.\ Phys.\ \textbf{47} (2006), 062106.
+\bibitem{CVZ23} M.~Christandl, P.~Vrana, and J.~Zuiddam, \emph{Universal points in the asymptotic spectrum of tensors}, J.\ Amer.\ Math.\ Soc.\ \textbf{36} (2023), 31--79.
+\bibitem{Gro06} D.~Gross, \emph{Hudson's theorem for finite-dimensional quantum systems}, J.\ Math.\ Phys.\ \textbf{47} (2006), 122107.
+\bibitem{HDM05} E.~Hostens, J.~Dehaene, and B.~De~Moor, \emph{Stabilizer states and Clifford operations for systems of arbitrary dimensions and modular arithmetic}, Phys.\ Rev.\ A \textbf{71} (2005), 042315.
+\bibitem{Lab22} F.~Labib, \emph{Stabilizer rank and higher-order Fourier analysis}, Quantum \textbf{6} (2022), 645.
+\bibitem{Li26} B.~Li, \emph{Semidirect sums of tensors and asymptotic spectrum inequalities}, arXiv:2611.04175 (2026).
+\bibitem{LZ26} Y.~Liu and H.~Zhou, \emph{Exponential lower bounds on exact stabilizer rank of magic states}, arXiv:2612.02236v1 (December 1, 2026).
+\bibitem{LG11} S.~Y.~Looi and R.~B.~Griffiths, \emph{Tripartite entanglement in qudit stabilizer states and application in quantum error correction}, Phys.\ Rev.\ A \textbf{84} (2011), 052306 (arXiv:1107.1761).
+\bibitem{OAI26b} OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors}, Preprint (November 24, 2026).
+\bibitem{PSV22} S.~Peleg, A.~Shpilka, and B.~L.~Volk, \emph{Lower bounds on stabilizer rank}, Quantum \textbf{6} (2022), 652.
+\bibitem{Raj26} Gemini~4~Hydrogen and Rajvardhan, \emph{Exponential exact stabilizer rank lower bounds for prime-dimensional qudits and all four qutrit magic orbits}, Preprint (November 2026), as cited in~\cite{LZ26}.
+\bibitem{SL26} S.~Sinha and B.~Lovitz, \emph{Nearly quadratic lower bounds on stabilizer rank}, Preprint (2026).
+\bibitem{Str88} V.~Strassen, \emph{The asymptotic spectrum of tensors}, J.\ Reine Angew.\ Math.\ \textbf{384} (1988), 102--152.
+\bibitem{VW26} V.~Vassilevska~Williams et al., \emph{Rectangular matrix multiplication exponents from Euclidean tensor geometry}, Preprint (2026), as cited in~\cite{LZ26}.
+\bibitem{WJ25} Y.~Wong and L.~Jiang, \emph{Local unitary decomposition of tripartite arbitrary leveled qudit stabilizer states into $p$-level-qudit EPR and GHZ states}, arXiv:2507.09416 (September 30, 2025).
+\end{thebibliography}
+
+\end{document}

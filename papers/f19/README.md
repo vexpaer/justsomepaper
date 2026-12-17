@@ -1,7 +1,5 @@
 # A Sharp Wigner–Husimi Inequality for Phase-Invariant Bosonic States
 
-**Author:** Ximing Wang.
-
 **Author:** Ximing Wang · Open Quantum Problem F19
 
 [![Lean verification](https://github.com/vexpaer/justsomepaper/actions/workflows/f19-lean.yml/badge.svg)](https://github.com/vexpaer/justsomepaper/actions/workflows/f19-lean.yml)
@@ -10,15 +8,19 @@
 
 Research candidate for the phase-invariant sector of C. N. Gagatsos, *Wigner negativity costs phase-space area: A conjectured refinement of the Lieb–Solovej inequality at Rényi order one half*, [arXiv:2611.30969](https://arxiv.org/abs/2611.30969), Conjecture 1.
 
-**Status:** sharp inequality for all phase-invariant single-mode states, including arbitrary countable Fock mixtures, proved in the manuscript; the explicit planar series inequality is verified in Lean. The general F19 conjecture remains open in this project.
+**Status:** sharp inequality for all phase-invariant single-mode states, including arbitrary countable Fock mixtures, proved in the manuscript; the explicit planar series inequality is verified in Lean. The current manuscript also proves the strict inequality for all squeezings of one-, two-, and three-photon states, and for all photon numbers at sufficiently strong squeezing. The squeezing result is not Lean-formalized. The general F19 conjecture remains open.
 
 ## Verified release baseline
 
-- [Manuscript (LaTeX)](paper/manuscript.tex) and [archival PDF](paper/manuscript.pdf), Ximing Wang. The original v0.1.0 release is superseded for this collection by the paper-specific tag `f19-v1.0.0`.
+- [Tagged manuscript (LaTeX)](https://github.com/vexpaer/justsomepaper/blob/f19-v1.0.0/papers/f19/paper/manuscript.tex) and [tagged PDF](https://github.com/vexpaer/justsomepaper/blob/f19-v1.0.0/papers/f19/paper/manuscript.pdf), Ximing Wang. The original v0.1.0 release is superseded for this collection by the paper-specific tag `f19-v1.0.0`.
 - Original CI run 82 (`45998583445`), verified commit `ddeab5edf826752e1588932ac238f204d472ae57`, Lean 4.19.0 / Mathlib v4.19.0. The original stable CI passed again at `f125496e5c3a01b48881e0a8270b0e8009a55295`; the migrated source has identical mathematical file hashes. See [migration provenance](MIGRATION.md) and the new CI.
 - Main theorems: `F19.planar_diagonal_inequality`, `F19.planar_diagonal_strict`, `F19.diagonal_series_abs_summable_ae`, and `F19.planarDiagonalHusimiRoot_sq`.
 - The audited theorems depend only on `propext`, `Classical.choice`, and `Quot.sound`. The quantum operator identification and displacement covariance are mathematical arguments in the paper, not formalized here.
 - This is a restricted-sector result, not a claim of a solution to all of F19. Independent mathematical and novelty review remains appropriate.
+
+## Squeezed number states (main only)
+
+Squeezing preserves the Wigner L¹ norm but alters the Husimi integral. The highest angular Fourier mode of the squeezed Bargmann polynomial gives a lower bound; an exact cubic Laguerre certificate closes the three-photon case uniformly in the squeeze. Run `python verify_squeezed_n3.py` for the rational check. The new all-squeezings cases are two and three photons; the separate [v4.1 operator-bridge manuscript](../../research/f19/non-diagonal-operator-bridge/) already covered one photon. The new cases are not part of the tagged release or its Lean verification.
 
 ## Reproduce
 From this paper directory, run `lake update`, `lake exe cache get`, `lake build`, and `lake env lean F19/Algebra.lean`. Run `python -m pip install -r requirements.txt && python verify.py` for independent symbolic/numerical diagnostics.

@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+title: "Unconditional Super-Dimensional Asymptotic Rank of Balanced Tripartitioning Tensors and Tripartite Fermionic Slater States"
+message: "If you use this work, please cite it as below."
+type: article
+authors:
+  - family-names: Wang
+    given-names: Ximing
+date-released: "2026-12-13"
+license: CC-BY-4.0
+repository-code: "https://github.com/vexpaer/justsomepaper/tree/main/papers/balanced-tripartitioning-fermionic-asymptotic-rank"

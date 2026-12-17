@@ -1,0 +1,283 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=.9in,vmargin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Ximing Wang}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{The density-one threshold for every odd radix with binary base}
+\author{Ximing Wang\\[-1mm]\small with AI assistance}
+\date{December 10, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix an odd integer \(q\ge3\). Allow at most \(q-1\) copies of each
+denomination \(2^j q^i\). For the set of positive integers representable
+with bounded spread, we determine the exact density-one threshold:
+it is \((3+\sqrt{9+8D_q})/4\), where \(D_3=128/27\),
+\(D_7=8\), and \(D_q=q\) otherwise. Both strict and closed spreads
+have density one at equality, and every smaller cutoff misses a
+positive lower natural density. The exceptional \(q=3\) proof uses
+two finite certificates in an exact quadratic field together with
+a deterministic infinite continuation lemma. The \(q=7\) and
+\(q=15\) proofs are analytic. This does not determine eventual-uniform
+coverage, and is distinct from the original distinct \(3\)-smooth problem.
+\end{abstract}
+
+\section{Statement and common reductions}
+The original Erd\H{o}s question uses denominations \(3^j2^i\)
+\emph{without repetitions} \cite{erdos,vd}. Here we reverse which
+base controls the allowed multiplicity, using \(2^j q^i\) with up
+to \(q-1\) copies, \(i,j\ge0\). In particular \(q=3\) here allows
+two copies and is not the original problem.
+
+Put \(\gamma(C)=2C-3\) for \(C>2\).
+\begin{theorem}
+For every odd \(q\ge3\) there is density one exactly for
+\(C\ge C_q\), for both strict and closed spread, where
+\[
+ C_q\gamma(C_q)=
+ \begin{cases}
+ 128/27, & q=3,\\
+ 8, & q=7,\\
+ q, & \text{all other odd }q\ge5 .
+ \end{cases}
+ \tag{1}
+\]
+Every fixed smaller cutoff misses a positive lower natural density.
+\end{theorem}
+
+We use the companion multiplicative profile theorem
+\cite{profile,finite,sharp}. In the normalization where the
+mean endpoint band of the scaled cutoff \(x\) is
+\([x,\gamma(C)x]\), the profile at target \(t\) is the Haar
+measure of scaled residues admitting a cutoff
+\[
+       x\in[t/\gamma(C),t]
+ \tag{2}
+\]
+with surviving residue intervals in all rows. To prove a lower
+bound on coverage we use the band interior and strict windows
+\([x,Cx)\). For an upper bound we use the closed band and windows.
+If this profile equals one almost everywhere, ordinary density
+is one. If it is bounded away from one on a nonempty open
+target interval, then by multiplicative periodicity the missed
+set has positive lower ordinary density. These conclusions
+hold for either convention. For \(C\le2\) the known density is zero
+\cite{base}. The wide-radix theorem \cite{wide} gives (1) for
+\(q\notin\{3,7,15\}\); its first-row obstruction also excludes
+\(C\gamma(C)<q\) for these three radices. We now resolve the exceptions.
+
+For \(2<C<q\), a scaled row \(j\) has either a single coin
+\(m_j=2^j q^{e_j}\in[x,qx)\) with digits \(0,\ldots,q-1\), or none.
+Let \(r_j=2m_{j-1}/m_j\in\{1,q\}\) for \(j\ge1\);
+a wrap is a row \(j\ge1\) with \(r_j=q\), and is always full
+since its weight is in \([x,2x)\). At row zero use \(r_0=1\)
+and initialize the interval to \(\{0\}\).
+Write \(Q_j=q\) for a full row and \(1\) otherwise.
+From a nonempty interval of \(N\) points after the older rows,
+the next population is a floor or ceiling of
+\[
+                        (r_jN+Q_j-r_j)/2 .
+ \tag{3}
+\]
+Indeed the older spacing is \(r_jm_j\), adding the digit interval
+bridges every gap since \(Q_j\ge r_j\), and the new congruence
+chooses one of the two offsets. This works with negative \(e_j\)
+by interpreting the odd unit \(q\) modulo powers of 2.
+
+Write \(K=\lfloor\log_2 q\rfloor\), \(a=q/2^K\), and
+\(\lambda=2^{K+1}/q\). Begin a block at a wrap with normalized
+weight \(m=m_j/x\in[1,2)\), and count rows up to the next wrap,
+not including it. Blocks with \(m\ge a\) have length \(K\)
+and next phase \((2^K/q)m\); blocks with \(m<a\) have length
+\(K+1\) and next phase \(\lambda m\). Call them short and long.
+If \(m<C/2\) in a long block, its second row is full
+and we call it good; treat other long blocks as bad when
+taking a lower bound. From input \(N\) before the wrap,
+the end bounds for a short, good long, or bad long block are
+\[
+ \left\lfloor\frac{qN}{2^K}\right\rfloor,\qquad
+ \left\lfloor\frac{qN+2(q-1)}{2^{K+1}}\right\rfloor,\qquad
+ \left\lfloor\frac{qN}{2^{K+1}}\right\rfloor,
+ \tag{4}
+\]
+respectively, by repeated floors in (3).
+Positivity of the chosen lower recurrence through its endpoint
+also ensures positivity at each intermediate row, since the
+first full update is positive and after the possible second
+full row we only use halving. A full row zero has
+count at least \(\lfloor q/2\rfloor\), so for that initial block
+we may use the \(N=1\) version of (4) whenever its stated length
+and full-row conditions apply. At row zero the normalized weight
+can exceed 2: we check any claimed length in that case.
+
+\section{Radix 3: exact finite certificates}
+Let \(c\) be the root \(2c^2-3c=128/27\) in \((2,3)\);
+thus \(c=(3+\sqrt{3801}/9)/4\). In particular \(c>9/4\).
+\begin{lemma}\label{lem:lock}
+If \(C\ge9/4\) and \(C<3\), a population at least 3 immediately
+before a wrap survives every future residue extension.
+\end{lemma}
+\begin{proof}
+For \(q=3\), short blocks take \(N\ge3\) to at least 4
+and good long blocks take it to at least 3 by (4).
+A bad long block sends a population at least 3 to at least 2.
+Its starting weight is at least \(C/2\ge9/8\),
+so the next starting weight is at least \((4/3)(9/8)=3/2\);
+the next block is short and restores at least 3.
+This proves the invariant through every block or such pair.
+\end{proof}
+
+We give the exact finite certificate and its evaluation rule.
+Take \(C=c\), \(h=12\). Partition the phase interval
+\([1/\gamma(c),3]\) at all weights \(w=2^j3^i\) and \(w/c\)
+inside it, \(0\le j\le h\); it suffices to use
+\(-h-3\le i\le2\). Use the open phase cells.
+For each such cell \((l,u)\), compute the set \(S\) of residues
+modulo \(2^h\) whose intervals reach population at least 3 just
+before a wrap during these \(h\) updates. Record \(S\) on the
+open target interval \((l,\gamma(c)u)\). Each \(t\) in this
+interval can choose a phase in the original open cell with
+both mean margins strict, so Lemma~\ref{lem:lock} applies.
+
+For reproducibility, multiply all phase grid weights by the
+odd integer \(3^{h+3}\), and denote the resulting integer at
+row \(j\) by \(M_j\). Given previous endpoints \(A,B\) for
+the lower \(j\) bits of a residue \(r\), set \(B'=B+2M_j\)
+for a full row and \(B'=B\) otherwise. The new endpoints are
+\[
+ A+\left(\left\lfloor\frac{r-A}{2^j}\right\rfloor\bmod2\right)M_j,
+ \qquad
+ B'-\left(\left\lfloor\frac{B'-r}{2^j}\right\rfloor\bmod2\right)M_j.
+ \tag{5}
+\]
+The next spacing is \(2M_j\), so reversed endpoints mean death
+and a gap at least \(4M_j\) means population at least 3.
+The lock is tested when the next row wraps.
+The odd scale permutes all residues at once.
+The supplied \texttt{verify-binary-exceptions.py} evaluates
+the finite checks as follows:
+\begin{center}
+\begin{tabular}{lr}
+open phase cells &43\\
+open target cells in \([1,3]\), partitioned by projected endpoints &46\\
+residues covered by the union of \(S\) on each target cell &4096\\
+\end{tabular}
+\end{center}
+Every phase or target test uses exact \(a+bc\) arithmetic
+with rational \(a,b\). The sign of \(c-s\), for rational
+\(s\in(2,3)\), is the opposite of the sign of
+\(2s^2-3s-128/27\), which is strictly increasing there.
+It follows that the strict profile at \(c\) is one outside
+finitely many target rays on each period, proving density one.
+
+For the opposite direction put \(t_0=(2/3)\gamma(c)=256/(81c)\).
+In the open phase bank \(2/3<x<t_0\), the residue
+\[
+                         r=59943\bmod 2^{18}
+ \tag{6}
+\]
+fails in every \emph{closed} window at \(C=c\).
+The second finite check partitions this open bank at all
+the same kinds of walls through row 18. In contrast with the
+upper check, it tests every internal wall as well as open cells.
+There are 45 tests; (6), multiplied by the same odd scale
+used for weights, dies by depth 17 in all of them. The check
+also verifies its absence independently by cyclic residue
+sumsets, adjoining \(0,w,2w\) at each full row. The bank endpoints
+are deliberately excluded.
+
+For any \(2<C<c\), choose \(t\) in the nonempty open interval
+\(((2/3)\gamma(C),t_0)\). Every phase allowed by (2) lies
+strictly inside the bank just tested, and its closed \(C\)-window
+is a subwindow of its closed \(c\)-window. Hence the deficit
+has measure at least \(2^{-18}\) there. This completes the proof
+for \(q=3\). No extrapolation from numerical sampling is used.
+
+\section{Radix 7: one more residue obstruction}
+Let \(c_0\gamma(c_0)=7\) and \(c_1\gamma(c_1)=8\).
+For \(c_0\le C<c_1\), take \(t\) just above \(\gamma(C)/7\)
+and below \(8/(7C)\). These strict inequalities leave an open
+interval. The only possible row-zero coin is 1: smaller
+row-zero coins project to targets \(\le\gamma(C)/7\)
+and larger ones to targets \(\ge7/C\).
+For an odd residue any successful phase must contain 1.
+Then \(m=1/x\) satisfies \(7C/8<m\le C<49/16\),
+by \(x\le t\). The first five rows have exactly two full rows,
+with weights 1 and \(4/7\), in rows 0 and 2. In fact the first
+block has length two and its next starting weight \(4m/7\)
+lies strictly between \(C/2\) and \(7/4\). The second block
+is long and its two later rows are empty. Modulo 32,
+residue 7 would require first digit 3 (reduce modulo 4)
+and second digit \(7\bmod8\), because \(4/7\equiv-4\bmod32\).
+Digits are at most 6. Thus there is a positive lower density
+of misses for every \(C<c_1\), including the range \(C<c_0\)
+by the geometric obstruction.
+
+At \(C=c_1\) put \(m_*=7c_1/8\).
+We show all-residue survival in sufficiently small one-sided
+neighborhoods of both \(m=1\) and \(m=m_*\) from inside
+\([1,m_*]\), for a full row zero. After a short block in the
+post-wrap phase range the next \(m\) lies in \([1,8/7)\).
+From there at least the first two long blocks are good
+because \((8/7)^2<c_1/2\). At most two bad long blocks
+follow before a short since \((7/4)/(c_1/2)<(8/7)^2\):
+the weight increases by \(8/7\) each time.
+The good floor bounds raise 1 to 2 and then to 3; at most
+two bad bounds leave at least 1, and the short never empties.
+This includes starting near 1. For \(m\) just below \(m_*\)
+the initial block is short and then \(u=4m/7\) is just below
+\(c_1/2\). One good long block raises the population to at least 2.
+The next block is a bad long and leaves at least 1, followed
+by a short: \((8/7)u\in(c_1/2,7/4)\) and
+\((8/7)^2u\in(7/4,2)\). The inequalities have strict slack
+at \(u=c_1/2\).
+
+For a row-zero coin \(w\), use the possible \(x\)-range
+\([w/m_*,w]\). We have \(\gamma(c_1)\ge m_*\).
+For a target in \((w/m_*,\gamma(c_1)w)\), its mean cutoff
+band (2) meets this range in positive length and reaches
+at least one endpoint of the range, since its multiplicative
+width is at least \(m_*\). Except for endpoint ties, we may
+choose an interior phase arbitrarily close to the endpoint
+and use the safe one-sided neighborhood. The projected
+intervals have width \(\gamma(c_1)m_*=7\), so their translates
+by powers of 7 cover almost every target. This proves strict
+density one at \(c_1\).
+
+\section{Radix 15: the geometric bound is sharp}
+Let \(c\gamma(c)=15\), so \(c=(3+\sqrt{129})/4\);
+we have \(225/64<c<15/4\) and \(\gamma(c)\ge c\).
+For \(q=15\), after a short block in the post-wrap range the
+next phase is in \([1,16/15)\). Its first two long blocks are
+good since \((16/15)^2<c/2\), and at most two bad long
+blocks can follow since \((15/8)/(c/2)<(16/15)^2\).
+In (4) the first two good updates raise 1 to 2 and then 3;
+two bad updates leave at least 1, and the short never empties.
+Thus an initial phase near \(m=1\) is safe. Near \(m=c\)
+from below the first block has length 3, since
+\(225/64<m<15/4\). Its next phase \((8/15)m\)
+is in \((15/8,2)\), so another short block takes it to
+\([1,16/15)\). Thus near \(m=c\) is also safe.
+Apply the preceding endpoint argument with \(m_*=c\):
+row-zero projections tile a logarithmic period since
+\(c\gamma(c)=15\). This establishes strict density one.
+Below \(c\) the geometric obstruction rules it out.
+
+\paragraph{Scope.}
+The three results complete (1). The exact finite arithmetic
+checks supplement the displayed arguments; no Lean verification
+or exact eventual-uniform threshold is claimed. The original
+distinct \(3\)-smooth answer \(4\) is unchanged.
+
+\begin{thebibliography}{9}
+\bibitem{erdos} P.~Erd\H{o}s, Some of my favourite problems in various branches of combinatorics, Le Matematiche 47 (1992), 231--240; \href{https://www.erdosproblems.com/845}{Problem 845}.
+\bibitem{vd} W.~van Doorn and A.~R.~F.~Everts, Smooth sums with small spacings, \href{https://arxiv.org/abs/2511.04585}{arXiv:2511.04585}.
+\bibitem{base} X.~Wang, The exact density threshold for short smooth sums, \texttt{paper.tex}.
+\bibitem{profile} X.~Wang, The distribution of short smooth sums, \texttt{populations.tex}.
+\bibitem{sharp} X.~Wang, The optimal spread in Erd\H{o}s Problem 845 is four, \texttt{optimal-ratio.tex}.
+\bibitem{finite} X.~Wang, Finite-scale bounds at the sharp spread, \texttt{finite-scale.tex}.
+\bibitem{wide} X.~Wang, The density-one spread for wide-radix smooth sums, \texttt{wide-radix.tex}.
+\end{thebibliography}
+\end{document}

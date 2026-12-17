@@ -1,0 +1,198 @@
+﻿\documentclass[11pt,a4paper]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathptmx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+
+\definecolor{primary}{RGB}{24,78,119}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary
+}
+
+
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+
+\newcommand{\takeaway}[2]{%
+  \vspace{6pt}\noindent\colorbox{primary!8}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{3pt}\textbf{\color{primary}#1:}\hspace{0.5em}#2\vspace{3pt}%
+    }%
+  }\vspace{6pt}%
+}
+
+
+\title{\textbf{Complete Resolution of Two Super Edge-Magic Conjectures on Disjoint Unions of Two Stars}}
+\author{Round 116 --- Formalized Mathematics Research Track}
+\date{December 2026}
+
+
+\begin{document}
+\maketitle
+
+
+\begin{abstract}
+We resolve two long-standing open conjectures of Figueroa-Centeno, Ichishima, and Muntaner-Batle (2002, 2006), both listed as open in Gallian's \emph{Dynamic Survey of Graph Labeling} (29th ed., 2026, \S5.2, pp.~174 and 181). First, we prove the necessity direction of Conjecture~[1091]: for all integers $m,n \ge 1$, the disjoint union $K_{1,m} \cup K_{1,n}$ is super edge-magic if and only if $(n+1)\mid m$ or $(m+1)\mid n$. The proof combines a shift-and-duality reduction with modular residue-class counting and sum comparisons modulo $d = |c_1 - c_2|$. Second, we immediately deduce Conjecture~[1092]: since $(n+1)\nmid n$, the graph $2K_{1,n}$ is never super edge-magic for $n \ge 1$, whereas $2K_{1,n} \cup K_1$ admits an explicit super edge-magic labeling, establishing $\mu_s(2K_{1,n}) = 1$ for all $n \ge 1$. All results are verified by an independent zero-dependency Python~3 checker and fully formalized in pure \texttt{Init}-only Lean~4.36.0 (1,767 lines, 52 declarations, zero \texttt{sorry}, zero warnings, core axioms only).
+\end{abstract}
+
+
+\takeaway{Main Results}{For all $m, n \ge 1$: (1) $K_{1,m} \cup K_{1,n}$ is super edge-magic $\iff (n+1)\mid m$ or $(m+1)\mid n$; (2) $\mu_s(2K_{1,n}) = 1$.}
+
+
+\section{Introduction and Preliminaries}
+
+
+A graph $G = (V, E)$ with $|V| = p$ and $|E| = q$ is \emph{edge-magic} if there exists a bijection $f : V \cup E \to \{1, 2, \dots, p + q\}$ such that $f(u) + f(v) + f(uv) = \sigma$ is constant over all $uv \in E$. It is \emph{super edge-magic} if, in addition, $f(V) = \{1, 2, \dots, p\}$ (and consequently $f(E) = \{p+1, \dots, p+q\}$). The \emph{super edge-magic deficiency} $\mu_s(G)$ is the minimum nonnegative integer $k$ such that $G \cup k K_1$ is super edge-magic, or $+\infty$ if no such $k$ exists.
+
+
+In 2002, Figueroa-Centeno, Ichishima, and Muntaner-Batle~\cite{FIM2002} proved that $K_{1,m} \cup K_{1,n}$ is super edge-magic whenever $(n+1)\mid m$ or $(m+1)\mid n$, verified the converse for $n \in \{2,3\}$, and conjectured the full equivalence (listed as Conjecture~[1091] in Gallian~\cite[p.~174]{Gallian2026}). In 2006, the same authors~\cite{FIM2006} showed that $\mu_s(2K_{1,n}) = 1$ for odd $n$ and $\mu_s(2K_{1,n}) \le 1$ for even $n$, conjecturing $\mu_s(2K_{1,n}) = 1$ for all $n \ge 1$ (listed as Conjecture~[1092] in Gallian~\cite[p.~181]{Gallian2026}).
+
+
+We use the standard vertex-only characterization of super edge-magic labelings:
+
+
+\begin{lemma}[Vertex Characterization]\label{lem:vertex}
+A graph $G = (V, E)$ with $|V| = p$ and $|E| = q$ is super edge-magic if and only if there exists a bijection $f_V : V \to \{1, \dots, p\}$ and an integer $s$ such that the edge sums $\{f_V(u) + f_V(v) : uv \in E\}$ form the contiguous interval $[s, s + q - 1]$.
+\end{lemma}
+
+
+\begin{proof}
+Given a super edge-magic total labeling $(f, \sigma)$, setting $f_V = f|_V$ gives $f_V(u) + f_V(v) = \sigma - f(uv)$, which ranges bijectively over $[\sigma - (p+q), \sigma - (p+1)]$. Conversely, given $f_V$ and $s$, define $\sigma = p + q + s$ and $f(uv) = \sigma - (f_V(u) + f_V(v)) \in [p+1, p+q]$.
+\end{proof}
+
+
+\section{Necessity for $K_{1,m} \cup K_{1,n}$ (Conjecture~[1091])}
+
+
+Let $G = K_{1,m} \cup K_{1,n}$ with $m, n \ge 1$, so $V = m + n + 2$ and $E = m + n$. Suppose $G$ admits a super edge-magic vertex labeling $f_V$ with edge-sum interval $[s, s + E - 1]$. Let $c_1, c_2$ be the labels of the centers of $K_{1,m}$ and $K_{1,n}$, and let $L_1, L_2$ be the sets of leaf labels of $K_{1,m}$ and $K_{1,n}$, respectively. Thus
+\[
+  \{c_1, c_2\} \sqcup L_1 \sqcup L_2 = [1, V], \qquad (L_1 + c_1) \sqcup (L_2 + c_2) = [s, s + E - 1].
+\]
+
+
+By swapping the two stars $(m, c_1, L_1) \leftrightarrow (n, c_2, L_2)$ if necessary, assume without loss of generality that $c_2 < c_1$, and set $d = c_1 - c_2 \ge 1$. Subtracting $c_2$ from every edge sum gives
+\[
+  B := L_2 \sqcup (L_1 + d) = [a, a + E - 1], \qquad a := s - c_2.
+\]
+Observe that $c_1 + c_2$ cannot equal $x + c_1$ (for $x \in L_1$, since $x \neq c_2$) or $y + c_2$ (for $y \in L_2$, since $y \neq c_1$). Hence $c_1 + c_2 \notin [s, s + E - 1]$, which means either $c_1 < a$ or $a + E \le c_1$.
+
+
+If $a + E \le c_1$, apply the duality involution $x \mapsto V + 1 - x$ together with a star swap:
+\[
+  c'_1 = V + 1 - c_2, \quad c'_2 = V + 1 - c_1, \quad L'_1 = V + 1 - L_2, \quad L'_2 = V + 1 - L_1.
+\]
+Then $c'_2 < c'_1$, the new edge-sum interval has minimum $s' = 2(V+1) - (s + E - 1)$, and $a' - c'_1 = (s' - c'_2) - c'_1 = (c_1 + c_2) - (s + E) + 1 \ge 1$, reducing to the case $c_1 < a$.
+
+
+\begin{theorem}[Ordered Necessity]\label{thm:ordered}
+If $m, n \ge 1$, $c_2 < c_1$, and $c_1 < a = s - c_2$, then $(n+1) \mid m$.
+\end{theorem}
+
+
+\begin{proof}
+We establish seven structural constraints in sequence:
+\begin{enumerate}
+  \item \textbf{$c_2 = 1$:} If $c_2 > 1$, then $1 \in L_1 \cup L_2$. If $1 \in L_2$, then $1 \in B = [a, a+E-1]$, contradicting $1 \le c_2 < c_1 < a$. If $1 \in L_1$, then $1 + d \in B$, contradicting $1 + d = 1 + c_1 - c_2 \le c_1 < a$. Thus $c_2 = 1$ and $c_1 = d + 1$.
+  \item \textbf{$d \ge 2$:} If $d = 1$, then $c_2 = 1$, $c_1 = 2$, and $L_1 \sqcup L_2 = [3, V]$. Comparing sums gives $\sum B = \sum [3, V] + m$ and $\sum B = \sum [a, a+E-1] = \sum [3, E+2] + (a-3)E$. Since $E = V - 2$, $(a-3)E = m$. As $a > c_1 = 2$, $a - 3 \ge 0$, which is impossible for $1 \le m < m + n = E$. Hence $d \ge 2$.
+  \item \textbf{$a = d + 2$:} Since $d \ge 2$, we have $2 \notin \{1, d+1\} = \{c_2, c_1\}$, so $2 \in L_1 \cup L_2$. If $2 \in L_2$, then $2 \in B$, contradicting $a > c_1 = d + 1 \ge 3$. Thus $2 \in L_1$, so $2 + d \in B$, forcing $a \le d + 2$. Together with $a > c_1 = d + 1$, this gives $a = d + 2$.
+  \item \textbf{$V \equiv 1 \pmod{d}$:} Shifting $[1, V]$ by $+d$ preserves the count of elements in every residue class modulo $d$. On the other hand, $[1+d, V+d] = \{1+d\} \sqcup [d+2, E+d+1] \sqcup \{V+d\}$ with $E+d+1 = V+d-1$. Since $B$ is obtained from $L_1 \sqcup L_2 = [1, V] \setminus \{1, d+1\}$ by shifting $L_1$ by $+d$, $B$ and $[1, V] \setminus \{1, d+1\}$ have identical residue-class counts modulo $d$. For $r_0 = V \bmod d$, if $r_0 \neq 1$, then $1, d+1 \not\equiv r_0 \pmod d$, so $[1, V]$ and $[d+2, V+d-1]$ would have the same count of $r_0 \pmod d$, contradicting the extra element $V + d \equiv r_0 \pmod d$ in $[1+d, V+d]$. Hence $V \equiv 1 \pmod d$.
+  \item \textbf{No element of $L_1$ is $\equiv 1 \pmod d$:} Compare sums in the residue class $1 \pmod d$. Since $[1, V] = \{1\} \sqcup [2, d] \sqcup \{d+1\} \sqcup [d+2, V]$ and $[d+2, V+d-1] = [d+2, V] \sqcup [V+1, V+d-1]$, and neither $[2, d]$ nor $[V+1, V+d-1]$ (as $V \equiv 1 \pmod d$) contains any element $\equiv 1 \pmod d$, we have
+  \[
+    \sum_{z \in B,\, z \equiv 1} z = \sum_{z \in [1, V],\, z \equiv 1} z - (1 + (d + 1)) = \sum_{z \in L_1 \cup L_2,\, z \equiv 1} z.
+  \]
+  Yet $\sum_{z \in B,\, z \equiv 1} z = \sum_{z \in L_1 \cup L_2,\, z \equiv 1} z + d \cdot |\{x \in L_1 : x \equiv 1 \pmod d\}|$. Since $d \ge 2$, no element of $L_1$ is $\equiv 1 \pmod d$.
+  \item \textbf{Every element of $L_2$ is $\equiv 1 \pmod d$:} For any $r \not\equiv 1 \pmod d$, $1, d+1, 1+d, V+d \not\equiv r \pmod d$. Thus
+  \[
+    \sum_{z \in B,\, z \equiv r} z = \sum_{z \in [d+2, V+d-1],\, z \equiv r} z = \sum_{z \in [1+d, V+d],\, z \equiv r} z = \sum_{z \in [1, V],\, z \equiv r} z + d \cdot |\{z \in [1, V] : z \equiv r\}|.
+  \]
+  Since $[1, V] \setminus \{1, d+1\} = L_1 \sqcup L_2$ and $1, d+1 \not\equiv r$, comparing with $\sum_{z \in B,\, z \equiv r} z = \sum_{z \in L_1 \cup L_2,\, z \equiv r} z + d \cdot |\{z \in L_1 : z \equiv r\}|$ forces $|\{z \in L_2 : z \equiv r\}| = 0$.
+  \item \textbf{Divisibility:} Every element of $L_2$ is $\equiv 1 \pmod d$, while $c_1, c_2 \equiv 1 \pmod d$ and no element of $L_1$ is $\equiv 1 \pmod d$. Thus $[1, V]$ contains exactly $n + 2$ elements $\equiv 1 \pmod d$. Since $V = 1 + qd$ has exactly $q + 1$ elements $\equiv 1 \pmod d$ in $[1, V]$, we obtain $q = n + 1$, so $m + n + 2 = V = 1 + (n+1)d$, which yields $m = (n+1)(d-1)$.
+\end{enumerate}
+\end{proof}
+
+
+\section{Sufficiency and Deficiency of $2K_{1,n}$ (Conjectures~[1091] and [1092])}
+
+
+\begin{theorem}[{Conjecture~[1091]}]\label{thm:1091}
+For all $m, n \ge 1$, $K_{1,m} \cup K_{1,n}$ is super edge-magic if and only if $(n+1)\mid m$ or $(m+1)\mid n$.
+\end{theorem}
+
+
+\begin{proof}
+Necessity follows from Theorem~\ref{thm:ordered} and the duality/swap reductions. For sufficiency, by symmetry assume $m = k(n+1)$ with $k \ge 1$, and set $d = k + 1 \ge 2$. Assign
+\[
+  c_2 = 1, \quad c_1 = 1 + d, \quad L_2 = \{1 + (j+2)d : 0 \le j < n\}, \quad L_1 = \bigsqcup_{i=0}^{n} [2 + id,\, 2 + id + k - 1].
+\]
+Then $\{c_1, c_2\} \sqcup L_1 \sqcup L_2 = [1, m+n+2]$, and the edge sums $(L_1 + c_1) \sqcup (L_2 + c_2)$ are pairwise distinct (elements of $L_1 + c_1$ satisfy $z \not\equiv 2 \pmod d$, whereas elements of $L_2 + c_2$ satisfy $z \equiv 2 \pmod d$) and lie in $[k+4, k+4+m+n-1]$. By Lemma~\ref{lem:vertex}, $K_{1,m} \cup K_{1,n}$ is super edge-magic.
+\end{proof}
+
+
+\begin{corollary}[{Conjecture~[1092]}]\label{cor:1092}
+For every integer $n \ge 1$, $\mu_s(2K_{1,n}) = 1$.
+\end{corollary}
+
+
+\begin{proof}
+Setting $m = n$ in Theorem~\ref{thm:1091}, $(n+1)\nmid n$ rules out $\mu_s(2K_{1,n}) = 0$. Conversely, for $2K_{1,n} \cup K_1$ on $2n + 3$ vertices, label the two centers $c_1 = 1$ and $c_2 = 2$, their leaf sets $L_1 = [n+4, 2n+3]$ and $L_2 = [3, n+2]$, and the isolated vertex $n + 3$. The edge sums are $[n+5, 2n+4] \sqcup [5, n+4] = [5, 2n+4]$, so $2K_{1,n} \cup K_1$ is super edge-magic by Lemma~\ref{lem:vertex}.
+\end{proof}
+
+
+\section{Formalization and Computational Verification}
+
+
+\begin{table}[!htbp]
+\centering
+\begin{tabularx}{\linewidth}{l l X}
+\toprule
+\textbf{Artifact} & \textbf{Scope} & \textbf{Verification Summary} \\
+\midrule
+\texttt{R116/Defs.lean} & 341 lines & Total/vertex SEM definitions and equivalence lemmas \\
+\texttt{R116/Necessity.lean} & 811 lines & Duality, symmetry swap, and ordered divisibility proof \\
+\texttt{R116/Sufficiency.lean} & 585 lines & Explicit constructions for Conjectures~[1091] and [1092] \\
+\texttt{R116/Main.lean} & 26 lines & Master theorem \texttt{conjectures\_1091\_1092\_resolution} \\
+\texttt{verify\_sem\_two\_stars.py} & 586 checks & 450 explicit pairs, 100 $2K_{1,n} \cup K_1$ cases, 36 exhaustive checks \\
+\bottomrule
+\end{tabularx}
+\caption{Verification summary: pure \texttt{Init}-only Lean~4.36.0 (\texttt{lake build} 12/12, 0 \texttt{sorry}, 0 warnings, core axioms \texttt{[propext, Classical.choice, Quot.sound]}) and zero-dependency Python~3.}
+\label{tab:verif}
+\end{table}
+
+
+\begin{thebibliography}{9}
+\bibitem{FIM2002}
+R.~M.~Figueroa-Centeno, R.~Ichishima, and F.~A.~Muntaner-Batle,
+\emph{On edge--magic disconnected graphs},
+SUT J.\ Math.\ \textbf{38} (2002), no.~2, 169--185.
+\url{https://projecteuclid.org/journals/sut-journal-of-mathematics/volume-38/issue-2/On-edgemagic-disconnected-graphs/10.55937/sut/1057898710.pdf}
+
+
+\bibitem{FIM2006}
+R.~M.~Figueroa-Centeno, R.~Ichishima, and F.~A.~Muntaner-Batle,
+\emph{On the super edge-magic deficiency of graphs},
+Ars Combin.\ \textbf{78} (2006), 33--45.
+
+
+\bibitem{Gallian2026}
+J.~A.~Gallian,
+\emph{A Dynamic Survey of Graph Labeling} (29th ed.),
+Electron.\ J.\ Combin.\ \#DS6 (2026), pp.~174 and 181.
+\url{https://www.combinatorics.org/files/Surveys/ds6/ds6v29-2026.pdf}
+\end{thebibliography}
+
+
+\end{document}

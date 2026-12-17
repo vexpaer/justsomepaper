@@ -1,0 +1,163 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Resolution of Shallit's Conjecture on Frobenius Numbers of Tail Beatty Sequences}
+\author{Ximing Wang\\[3pt]{\small Formalized in Pure Lean~4.36.0}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In \emph{INTEGERS} 21 (2021), \#A124 (arXiv:2103.10904v2, Section~6), Jeffrey Shallit proved that for the lower and upper Wythoff sequences $L_n = \lfloor n\varphi \rfloor$ and $U_n = \lfloor n\varphi^2 \rfloor$, the Frobenius numbers $G_L(n)$ and $G_U(n)$ of the tail sets $\{L_k : k \ge n\}$ and $\{U_k : k \ge n\}$ satisfy $\lim_{n\to\infty} G_L(n)/n = 2\varphi$ and $\lim_{n\to\infty} G_U(n)/n = 3\varphi^2$, and conjectured that the analogous limit holds for all Beatty sequences. We give a complete, unconditional proof of Shallit's conjecture for every irrational $\alpha > 1$: setting $q = \lfloor \alpha \rfloor$ and $b_n = \lfloor n\alpha \rfloor$, we establish uniform constants $C_{\mathrm{lo}}(\alpha), C_{\mathrm{up}}(\alpha) > 0$ and $N_0(\alpha) \ge 1$ such that
+\[
+  (q + 1)b_n - C_{\mathrm{lo}}(\alpha) \le G_\alpha(n) \le (q + 1)b_n + C_{\mathrm{up}}(\alpha) - 1 \qquad (\forall n \ge N_0(\alpha)),
+\]
+and hence $\lim_{n\to\infty} G_\alpha(n)/n = (\lfloor \alpha \rfloor + 1)\alpha$. Moreover, we prove that irrationality of $\alpha$ is essential: for every rational $\alpha = (2q+1)/2$ with $q \ge 2$, $\lfloor \alpha \rfloor = q$ yet $G_\alpha(n) \ge 2q\, b_n - (2q+1)$ for all $n \ge 1$, so $\liminf_{n\to\infty} G_\alpha(n)/n \ge 2q\alpha > (q+1)\alpha$; and for integer $\alpha = q \ge 2$, $G_\alpha(n)$ does not exist. The entire proof—including constructive Cauchy reals, finite Pigeonhole, Kronecker $\varepsilon$-density, $(q+1)$-fold sumset contiguity, both Frobenius bounds, and the rational counterexamples—is formally verified in pure Lean~4.36.0 (\texttt{Init} only, 4{,}069 lines, zero \texttt{sorry}, core axioms only).
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+For a set $S \subseteq \mathbb{N}_{>0}$ with $\gcd(S) = 1$, the \emph{Frobenius number} $g(S)$ is the largest positive integer not representable as a non-negative integer linear combination of elements of $S$. For $\alpha > 1$, let $b_k = \lfloor k\alpha \rfloor$ ($k \ge 1$) be the Beatty sequence of slope $\alpha$, and define the tail Frobenius number
+\[
+  G_\alpha(n) := g\bigl(\{\lfloor k\alpha \rfloor : k \ge n\}\bigr).
+\]
+Using Walnut and Fibonacci representations, Shallit~\cite{Shallit2021} proved that for the lower Wythoff sequence ($\alpha = \varphi = (1+\sqrt{5})/2$, $\lfloor \varphi \rfloor = 1$) and the upper Wythoff sequence ($\alpha = \varphi^2$, $\lfloor \varphi^2 \rfloor = 2$),
+\[
+  \lim_{n\to\infty} \frac{G_\varphi(n)}{n} = 2\varphi = 1 + \sqrt{5}, \qquad
+  \lim_{n\to\infty} \frac{G_{\varphi^2}(n)}{n} = 3\varphi^2 = \frac{9 + 3\sqrt{5}}{2},
+\]
+and in Section~6 (\emph{Concluding Remarks}) conjectured that the analogue holds for all Beatty sequences. Earlier work by Steuding and Stumpf~\cite{SteudingStumpf2017} analyzed two-variable linear Diophantine equations in Beatty sequences, and Schaeffer, Shallit, and Zorcic~\cite{SchaefferShallitZorcic2026} studied decidability for quadratic irrationals, leaving Shallit's general limit conjecture open.
+
+\begin{theorem}[Main Theorem: Bounded Oscillation and Limit]\label{thm:main}
+Let $\alpha > 1$ be irrational, and write $q = \lfloor \alpha \rfloor \ge 1$, $\theta = \{\alpha\} \in (0, 1)$, and $b_k = \lfloor k\alpha \rfloor$. There exist constants $C_{\mathrm{lo}}(\alpha), C_{\mathrm{up}}(\alpha) > 0$ and $N_0(\alpha) \ge 1$ such that for all $n \ge N_0(\alpha)$, $G_\alpha(n)$ exists and satisfies
+\begin{equation}\label{eq:sandwich}
+  (q + 1)b_n - C_{\mathrm{lo}}(\alpha) \le G_\alpha(n) \le (q + 1)b_n + C_{\mathrm{up}}(\alpha) - 1.
+\end{equation}
+Consequently,
+\[
+  \lim_{n\to\infty} \frac{G_\alpha(n)}{n} = (\lfloor \alpha \rfloor + 1)\alpha.
+\]
+\end{theorem}
+
+\begin{theorem}[Rational Counterexamples]\label{thm:rational}
+Irrationality of $\alpha$ in Theorem~\ref{thm:main} is essential:
+\begin{enumerate}
+  \item For every integer $q \ge 2$ and $\alpha = \frac{2q+1}{2}$, we have $\lfloor \alpha \rfloor = q$, yet for every $n \ge 1$ there exists an unrepresentable integer $g$ satisfying $2q\, b_n - (2q+1) \le g < 2q\, b_n$, so $G_\alpha(n) \ge 2q\, b_n - (2q+1)$ and $\liminf_{n\to\infty} G_\alpha(n)/n \ge 2q\alpha > (q+1)\alpha$.
+  \item For every integer $\alpha = q \ge 2$, every representable integer is divisible by $q$, so $mq + 1$ is unrepresentable for all $m \ge 0$ and $G_q(n)$ does not exist.
+\end{enumerate}
+\end{theorem}
+
+\section{Upper Bound via Sumset Contiguity and Kronecker Density}
+
+Fix $n \ge 1$ and write $\beta_n = \{n\alpha\} \in (0, 1)$. For every $d \ge 0$,
+\[
+  (n + d)\alpha = b_n + dq + (d\theta + \beta_n) \implies b_{n+d} = b_n + dq + h(d),
+\]
+where $h(d) := \lfloor d\theta + \beta_n \rfloor$. Since $0 < \theta < 1$, we have $h(d+1) - h(d) \in \{0, 1\}$ for all $d \ge 0$ (\emph{discrete continuity}) and $h(d) \le d$.
+
+\begin{lemma}[Sumset Contiguity]\label{lem:contiguity}
+Let $h : \mathbb{N} \to \mathbb{N}$ satisfy $h(d) \le h(d+1) \le h(d) + 1$ for all $d$. For any $D \ge 0$, the $(q+1)$-fold sumset
+\[
+  H(\Delta_D) := \Bigl\{ \sum_{i=0}^q h(d_i) : d_0 + \dots + d_q = D \Bigr\}
+\]
+is a contiguous integer interval $[m(D), M(D)] \cap \mathbb{Z}$.
+\end{lemma}
+
+\begin{proof}
+Given two vectors $\mathbf{d}, \mathbf{d}' \in \mathbb{N}^{q+1}$ with $\sum d_i = \sum d'_i = D$ and $\sum h(d_i) \le m \le \sum h(d'_i)$, we induct on $\ell^1(\mathbf{d}, \mathbf{d}') = \sum_{i=0}^q |d_i - d'_i|$. If $\mathbf{d} \ne \mathbf{d}'$, there exist $i, j$ with $d_i < d'_i$ and $d_j > d'_j$. Replacing $(d_i, d_j)$ by $(d_i + 1, d_j - 1)$ preserves $\sum d_r = D$, decreases $\ell^1(\cdot, \mathbf{d}')$ by $2$, and increases $\sum h(d_r)$ by at most $1$. If $m > \sum h(d_r)$, the new sum still lies at or below $m$, completing the induction.
+\end{proof}
+
+Choose $M \in \mathbb{N}_{>0}$ large enough that $\frac{2q}{M} < 1 - \theta$. By constructive Kronecker $\varepsilon$-density (proved via the finite Pigeonhole Principle on $\mathrm{Fin}(M+1) \to \mathrm{Fin}(M)$), there exists a uniform $L_\alpha \in \mathbb{N}$ independent of $\beta_n \in [0, 1)$ such that for every bucket $j \in \{0, \dots, M-1\}$, there exists $d \le L_\alpha$ with $\{d\theta + \beta_n\} \in [j/M, (j+1)/M)$.
+
+For any $D \ge qL_\alpha$:
+\begin{itemize}
+  \item Choosing $d_{\max} \le L_\alpha$ in bucket $0$ (fractional part $< 1/M$) and setting $\mathbf{v}_{\max}(D) = (d_{\max}, \dots, d_{\max}, D - qd_{\max})$ gives
+  \[
+    D\theta + (q+1)\beta_n < \frac{q}{M} + \sum_{i=0}^q h(v_{\max,i}(D)) + 1.
+  \]
+  \item Choosing $d_{\min} \le L_\alpha$ in bucket $M - 1$ (fractional part $\ge 1 - 1/M$) and setting $\mathbf{v}_{\min}(D) = (d_{\min}, \dots, d_{\min}, D - qd_{\min})$ gives
+  \[
+    \sum_{i=0}^q h(v_{\min,i}(D)) + q - \frac{q}{M} < D\theta + (q+1)\beta_n.
+  \]
+\end{itemize}
+Comparing $\mathbf{v}_{\min}(D+1)$ with $\mathbf{v}_{\max}(D)$ yields
+\[
+  \sum_{i=0}^q h(v_{\min,i}(D+1)) + q < \sum_{i=0}^q h(v_{\max,i}(D)) + 1 + \theta + \frac{2q}{M} < \sum_{i=0}^q h(v_{\max,i}(D)) + 2.
+\]
+Since all sums are integers, $m(D+1) + q - 1 \le M(D)$. Letting $S(D) = (q+1)b_n + Dq + H(\Delta_D)$, every element of $S(D)$ is a sum of $q+1$ generators from $\{b_k : k \ge n\}$, and the consecutive intervals $S(D)$ and $S(D+1)$ overlap or touch ($\min S(D+1) \le \max S(D) + 1$) for all $D \ge qL_\alpha$. Because $h(d) \le d$, we have $\min S(qL_\alpha) \le (q+1)b_n + q^2 L_\alpha + qL_\alpha$, proving that every integer $m \ge (q+1)b_n + q^2 L_\alpha + qL_\alpha + 2$ is representable.
+
+\section{Lower Bound via Gap Obstruction}
+
+Since $b_k \ge b_n$ for all $k \ge n$, any representation of $m < (q+1)b_n$ uses $r \le q$ terms: $m = \sum_{i=1}^r b_{k_i}$ with $k_i \ge n$. Setting $K' = \sum_{i=1}^r k_i$, the inequalities $k_i\alpha - 1 < b_{k_i} < k_i\alpha$ imply
+\[
+  K'\alpha - q \le K'\alpha - r < m < K'\alpha.
+\]
+Choose $M_1 \in \mathbb{N}_{>0}$ with $1/M_1 < \theta$, and let $L_1 = L_\alpha(M_1)$ be the corresponding Kronecker bound. For $n \ge N_0 := q + L_1 + 3$, set $K_{\mathrm{base}} = (q+1)n - (q + 2 + L_1) \ge 1$. Applying Kronecker density with shift $\beta' = \{K_{\mathrm{base}}\theta\}$ yields $d \le L_1$ such that $K := K_{\mathrm{base}} + d \le (q+1)n - (q+2)$ satisfies $\{K\alpha\} = \{K\theta\} \ge 1 - 1/M_1 > 1 - \theta$.
+
+Let $g := \lfloor K\alpha \rfloor + 1$. Then $g < K\alpha + \theta = (K+1)\alpha - q$. Since $K \le (q+1)n - (q+2)$ and $\alpha > 1$, we have $g < (q+1)b_n$; since $(q+1)n - K \le q + 2 + L_1$ and $\alpha < q + 1$, we have $(q+1)b_n \le g + (q + 2 + L_1)(q+1)$. If $g = \sum_{i=1}^r b_{k_i}$ with $1 \le r \le q$ and $K' = \sum k_i$:
+\begin{itemize}
+  \item If $K' \le K$, then $g < K'\alpha \le K\alpha < g$, a contradiction.
+  \item If $K' \ge K + 1$, then $g < (K+1)\alpha - q \le K'\alpha - q < g$, a contradiction.
+\end{itemize}
+Thus $g$ is unrepresentable, establishing~\eqref{eq:sandwich} with $C_{\mathrm{lo}} = (q+2+L_1)(q+1)$ and $C_{\mathrm{up}} = q^2 L_\alpha + qL_\alpha + 2$. Dividing~\eqref{eq:sandwich} by $n$ and using $n\alpha - 1 < b_n < n\alpha$ yields $\lim_{n\to\infty} G_\alpha(n)/n = (q+1)\alpha$.
+
+\section{Rational Counterexamples and Numerical Verification}
+
+For $\alpha = \frac{2q+1}{2}$ ($q \ge 2$), $b_k = \lfloor k(2q+1)/2 \rfloor$ satisfies $b_{2t} \equiv 0 \pmod{2q+1}$ and $b_{2t+1} \equiv q \pmod{2q+1}$. If $m$ is representable by $\{b_k : k \ge n\}$ and $m \equiv q + 1 \pmod{2q+1}$ using $c$ odd-indexed terms, then $cq \equiv q + 1 \pmod{2q+1}$. Multiplying by $2$ gives $-c \equiv 1 \pmod{2q+1}$, forcing $c \ge 2q$ and hence $m \ge 2q\, b_n$. Taking $g \in [2q\, b_n - (2q+1), 2q\, b_n - 1]$ with $g \equiv q + 1 \pmod{2q+1}$ gives an unrepresentable integer above $(q+1)b_n$ whenever $n$ is large enough (since $2q \ge q + 2 > q + 1$), proving Theorem~\ref{thm:rational}.
+
+Table~\ref{tab:num} summarizes independent Python~3 computations across irrational and rational slopes.
+
+\begin{table}[h]
+\centering
+\caption{Exact tail Frobenius behavior for $1 \le n \le 20$ (irrational) and $5 \le n \le 15$ (rational).}\label{tab:num}
+\begin{tabular}{lcccc}
+\toprule
+Slope $\alpha$ & $\lfloor \alpha \rfloor$ & $G_\alpha(n) - (\lfloor\alpha\rfloor+1)b_n$ & $G_\alpha(20)/20$ & $(\lfloor\alpha\rfloor+1)\alpha$ \\
+\midrule
+$\varphi$ & $1$ & $[-3, 1]$ & $3.1000$ & $3.2361$ \\
+$\sqrt{2}$ & $1$ & $[-4, -1]$ & $2.7000$ & $2.8284$ \\
+$\sqrt{3}$ & $1$ & $[-3, 3]$ & $3.3000$ & $3.4641$ \\
+$\varphi^2$ & $2$ & $[-5, 17]$ & $7.7500$ & $7.8541$ \\
+$\pi$ & $3$ & $[-18, 32]$ & $12.1000$ & $12.5664$ \\
+$e$ & $2$ & $[-3, 21]$ & $8.7000$ & $8.1548$ \\
+$5/2$ (rational) & $2$ & $[7, 18, 12, 23, 17, 28, \dots]$ ($\sim b_n$) & $9.8000$ ($n=15$) & $7.5000$ \\
+$7/2$ (rational) & $3$ & $[27, 53, 41, 67, 55, 81, \dots]$ ($\sim 2b_n$) & $20.1333$ ($n=15$) & $14.0000$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Lean 4.36.0 Formalization}
+
+All results are formalized from scratch in pure Lean~4.36.0 (\texttt{Init} only, zero Mathlib, zero \texttt{sorry}, zero \texttt{native\_decide}, zero compiler warnings) across 4{,}069 lines:
+\begin{itemize}
+  \item \texttt{Rat.lean} (393 lines) \& \texttt{Real.lean} (611 lines) \& \texttt{RealOps.lean} (575 lines): Constructive rational arithmetic (\texttt{QRat}), Cauchy reals (\texttt{CReal}) with modulus $1/(n+1)$, irrationality, Archimedean property, unique floor \texttt{floorNat}, and fractional part \texttt{fracNat}.
+  \item \texttt{Kronecker.lean} (685 lines): Finite Pigeonhole Principle and uniform constructive Kronecker $\varepsilon$-density (\texttt{kronecker\_density}).
+  \item \texttt{Frobenius.lean} (1{,}584 lines): Sumset contiguity (\texttt{sumset\_contiguous}), uniform upper bound (\texttt{beatty\_upper\_bound}), gap-obstruction lower bound (\texttt{beatty\_lower\_bound}), existence/sandwich (\texttt{shallit\_\-beatty\_\-frobenius\_\-bounds}), and limit theorem (\texttt{shallit\_\-beatty\_\-frobenius\_\-limit}).
+  \item \texttt{RationalCounterexample.lean} (190 lines) \& \texttt{Main.lean} (24 lines): Rational sharpness (\texttt{rational\_\-half\_\-counterexample}), integer obstruction (\texttt{integer\_\-beatty\_\-not\_\-frobenius}), and \texttt{\#print axioms} audits confirming only \texttt{[propext, Classical.choice, Quot.sound]}.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{Shallit2021}
+J.~Shallit, \emph{Frobenius Numbers and Automatic Sequences}, INTEGERS \textbf{21} (2021), \#A124; arXiv:2103.10904v2.
+
+\bibitem{SteudingStumpf2017}
+J.~Steuding and P.~Stumpf, \emph{On the Frobenius problem for Beatty sequences}, Indag. Math. \textbf{28}(1) (2017), 132--137.
+
+\bibitem{SchaefferShallitZorcic2026}
+L.~Schaeffer, J.~Shallit, and S.~Zorcic, \emph{Beatty Sequences for a Quadratic Irrational: Decidability and Applications}, Discrete Math. \textbf{349} (2026), 115183; arXiv:2402.08331.
+\end{thebibliography}
+
+\end{document}

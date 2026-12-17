@@ -4,13 +4,55 @@
   var MANIFEST = {};
 
   var OWL_META = [
-    { grade: "O", range: "90+", story: "Dumbledore's phoenix — from the ashes, a little impossible magic." },
-    { grade: "E", range: "75–89", story: "Hermione's otter — a clever mind and a love of learning." },
-    { grade: "A", range: "65–74", story: "Harry's stag — courage when the odds seem impossible." },
-    { grade: "P", range: "45–64", story: "McGonagall's cat — sharp eyes and quiet mastery." },
-    { grade: "D", range: "25–44", story: "Luna's hare — curiosity takes the road less travelled." },
-    { grade: "T", range: "0–24", story: "Ron's terrier — loyal, spirited, and always up for an adventure." },
-    { grade: "Pending", range: "—", story: "An unhatched egg — who knows what magic is inside?" }
+    {
+      grade: "O",
+      range: "90+",
+      name: "Outstanding",
+      desc: "Landmark open problem or deep breakthrough",
+      icon: '<svg class="wf-icon wf-icon--phoenix" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.4 8.2c-.3-1-.6-2.1-1-3.1 1.4.4 2.7 1.2 3.5 2.3l1.1.7-1.1.5c-.5.5-1.1 1.1-1.3 1.9-.3 1.2.1 2.5 1.2 3.2M10.4 8.2C8.6 9.5 7.7 11.4 8.1 13.4c.4 1.9 1.9 3.3 4.1 3.6 1.8.2 3.4-.3 4.8-1.3M8.5 14.5C5.5 14 3.2 12.1 2.7 9.5c-.4-2 .4-4.2 2-5.7-.2 1.2.1 2.1.6 2.8.5-2.1 1.8-3.8 3.8-4.8-.9 1.6-1.4 3.4-1.2 5.4M12.2 12.2c2.2-.7 4.2-2.2 5-4.4.6-1.8.1-3.8-1.3-5.4 1.9.9 3.4 2.5 4.2 4.5.3-.7.5-1.5.4-2.4 1.2 1.5 1.7 3.7 1.2 5.9-.6 2.5-2.5 4.4-5.1 5.1M17.3 15.2c.6 1.8.1 3.8-1.4 5.1-1.2 1.1-2.8 1.6-4.5 1.8.6-.7.9-1.3 1-1.9-1.2.4-2.5.4-3.7 0 .8-.5 1.4-1.1 1.7-1.7-1.5-.3-2.9-1-3.9-2.2 2 .7 4.3.7 6.3 0 1.4-.5 2.7-1.2 3.7-2.2"/><circle cx="11.8" cy="7.6" r="0.4" fill="currentColor" stroke="none"/></svg>'
+    },
+    {
+      grade: "E",
+      range: "75–89",
+      name: "Exceeds Expectations",
+      desc: "Sharp new theorem or substantial resolution",
+      icon: '<svg class="wf-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 10.5V5.5l3.5 2.5a6.5 6.5 0 0 1 4 0l3.5-2.5v5a6.2 6.2 0 0 1-5.5 6.5 6.2 6.2 0 0 1-5.5-6.5zM9.5 11.5h.01M14.5 11.5h.01M11.2 13.8l.8.7.8-.7M4 13h2.8M4.5 15l2.5-.5M20 13h-2.8M19.5 15l-2.5-.5"/></svg>'
+    },
+    {
+      grade: "A",
+      range: "65–74",
+      name: "Acceptable",
+      desc: "Solid advance or verified formalization",
+      icon: '<svg class="wf-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20l-2.5-6.5L12 11l2.5 2.5L12 20zM9.5 13.5L7 12l2-1.5M14.5 13.5L17 12l-2-1.5M10.5 11.2C9.5 8.5 7.5 6 5 4.5M8.2 7.2L6 8M9.4 9L8 5.2M13.5 11.2c1-2.7 3-5.2 5.5-6.7M15.8 7.2L18 8M14.6 9L16 5.2"/></svg>'
+    },
+    {
+      grade: "P",
+      range: "45–64",
+      name: "Poor",
+      desc: "Incremental progress or partial bound",
+      icon: '<svg class="wf-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 11.5C8.5 7.5 7 4.2 8.2 3.5c1.3-.7 2.8 2.8 3.2 6.8M12.5 10.3c.6-4 2.2-7.3 3.4-6.6 1.2.7-.2 4-1.3 7.8M8 15.2a4.5 4.5 0 0 1 8.5-1.5c.8 1.8.2 4.3-1.8 5.2-2.2 1-5.2.6-6.3-1.1a3.2 3.2 0 0 1-.4-2.6zM13.8 14.2h.01"/></svg>'
+    },
+    {
+      grade: "D",
+      range: "25–44",
+      name: "Dreadful",
+      desc: "Minor note or narrow observation",
+      icon: '<svg class="wf-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17v-4.5c0-1.5 1.2-2.5 3-2.5h5.5l1.5-3 1.5 2h2.5v2.5l-2 .8V17M7.5 17v-2.5M14.5 17v-2.5M5 11.5L3.5 9.5M16.2 10.2h.01"/></svg>'
+    },
+    {
+      grade: "T",
+      range: "0–24",
+      name: "Troll",
+      desc: "Routine exercise or elementary note",
+      icon: '<svg class="wf-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5c0-3.8 2.6-6.5 6-6.5s6 2.7 6 6.5c0 3.6-2.2 6-6 6s-6-2.4-6-6zM6 11.5H4.5a1.5 1.5 0 0 0 0 3H6M18 11.5h1.5a1.5 1.5 0 0 1 0 3H18M8.5 10.5l2 .7M15.5 10.5l-2 .7M9.5 12.3h.01M14.5 12.3h.01M9.2 15.8h5.6M10.2 15.8l-.4-1.5M13.8 15.8l.4-1.5"/></svg>'
+    },
+    {
+      grade: "Pending",
+      range: "—",
+      name: "Pending",
+      desc: "Awaiting O.W.L. assessment",
+      icon: '<svg class="wf-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5c3.5 0 6 4.8 6 9a6 6 0 1 1-12 0c0-4.2 2.5-9 6-9z"/></svg>'
+    }
   ];
 
   var SPECIMEN_GLYPHS = {
@@ -338,9 +380,9 @@
         zenodoList.length + " Zenodo records.";
     }
 
-    var gradeRank = { O: 0, E: 1, A: 2 };
+    var gradeRank = { O: 0, E: 1 };
     var topItems = items
-      .filter(function (it) { return it.grade === "O" || it.grade === "E" || it.grade === "A"; })
+      .filter(function (it) { return it.grade === "O" || it.grade === "E"; })
       .sort(function (a, b) {
         if (gradeRank[a.grade] !== gradeRank[b.grade]) return gradeRank[a.grade] - gradeRank[b.grade];
         return (b.score || 0) - (a.score || 0);
@@ -616,7 +658,18 @@
 
         var spStory = document.createElement("span");
         spStory.className = "wf-story";
-        spStory.textContent = meta.story;
+        spStory.innerHTML = meta.icon;
+
+        var spName = document.createElement("span");
+        spName.className = "wf-name";
+        spName.textContent = meta.name;
+
+        var spDesc = document.createElement("span");
+        spDesc.className = "wf-desc";
+        spDesc.textContent = meta.desc;
+
+        spStory.appendChild(spName);
+        spStory.appendChild(spDesc);
 
         var spCount = document.createElement("span");
         spCount.className = "wf-count";

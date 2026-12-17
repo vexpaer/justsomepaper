@@ -1,0 +1,170 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\idx}{\operatorname{idx}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\symmod}{\operatorname{symmod}}
+
+\title{Arithmetic, $p$-adic, and Combinatorial Structure of Fran\c{c}ois Brunault's Matrix\\
+\large A Structural Arithmetic Explanation of MathOverflow 133736}
+\author{Ximing Wang}
+\date{December 12, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In 2013, Stefan Kohl posted MathOverflow Question~133736 asking for an explanation of the striking fractal, modular, sign, and zero patterns observed in the infinite lower-triangular integer matrix $B = (B_{n,m})_{n,m \ge 0}$ arising from Fran\c{c}ois Brunault's explicit isomorphism $\Z^{\N} \xrightarrow{\sim} R$ onto the ring $R = \{f : \Z \to \Z \mid (x-y) \mid (f(x)-f(y))\}$ of generalized polynomials (MathOverflow~133315). We give a structural arithmetic explanation of the principal divisibility, $p$-adic, modular, and zero patterns in MO~133736, together with rigorous factorization constraints. The observed sign colors are related to the symmetric CRT representative, but we do not claim a complete sign classification. Specifically, we prove that: (1) each column $m$ of the symmetrically reduced CRT matrix $B$ remains a generalized polynomial on the alternating enumeration $z_0=0, z_1=1, z_2=-1, \dots$, yielding the universal divisibility $L(n,m) := \lcm\{|z_n - z| : z \in I_m\} \mid B_{n,m}$ for all $n > m \ge 1$; (2) this divisibility forces exact $p$-adic stabilization $v_p(B_{n,m}) \ge k$ for all $n > m \ge p^k$ and periodic diagonal bands of period $2p^k$ for $m < p^k$, together with the prime-power jump congruence $B_{n,m} \equiv B_{t(n,p^\alpha), m} \pmod{p^\alpha}$; (3) an entry vanishes ($B_{n,m} = 0$) if and only if $p^\alpha \mid B_{t(n,p^\alpha), m}$ for every maximal prime power $p^\alpha \le n$, yielding exact $\tau$-cutoff and $L=M_n$ vanishing regimes, the exact first-subdiagonal prime-power law $B_{n,n-1} \neq 0 \iff n = p^\alpha$ ($n \ge 2$), and the second-subdiagonal law $B_{n,n-2} \neq 0 \iff n, n-1$ are both prime powers (with $B_{2^k, 2^k-2} = M_{2^k}/2 > 0$ for Mersenne primes $2^k - 1$); (4) for any modulus $q = \prod p_i^{e_i} \ge 2$, $q \mid B_{n,m}$ holds for all $n > m \ge \max_i p_i^{e_i}$, explaining the left-side restriction of nonzero mod-$q$ patterns (including $q = 47$); and (5) $B_{n,m}$ is never $\pm 1$ or prime for $n \ge 5, m \ge 2$, and never squarefree ($4 \mid B_{n,m}$) for $n > m \ge 4$. The bundled Python verifier runs five independent finite-check suites, with tested ranges up to $N=256$. The Lean package formalizes the central prime-power jump congruence, generalized-polynomial column divisibility, exact zero criterion, universal right-side divisibility, first-subdiagonal law, and selected composite-factorization consequences. The second-subdiagonal/Mersenne-prime formulas and explicit $p$-adic stripe statements remain manuscript proofs and are not separately encoded in Lean.
+\end{abstract}
+
+\section{Introduction and Exact Matrix Definition}
+In his answer to MathOverflow Question~133315 (\emph{Freeness of a $\Z[x]$-module}), Fran\c{c}ois Brunault proved that the ring of generalized polynomials
+\[
+R = \{f : \Z \to \Z \mid \forall x, y \in \Z,\ (x - y) \mid (f(x) - f(y))\}
+\]
+is isomorphic as an abelian group to $\Z^{\Z} \cong \Z^{\N}$ by enumerating $\Z$ via the alternating well-ordering
+\[
+z_0 = 0,\quad z_1 = 1,\quad z_2 = -1,\quad z_3 = 2,\quad z_4 = -2,\quad \dots,
+\]
+explicitly given by $z_n = (n+1)/2$ for odd $n \ge 1$ and $z_n = -n/2$ for even $n \ge 0$, with inverse bijection $\idx : \Z \to \N$ ($\idx(0)=0$, $\idx(z)=2z-1$ for $z>0$, $\idx(z)=-2z$ for $z<0$). Setting $M_n := \lcm(1, 2, \dots, n)$ (with $M_0 = 1$), Brunault inductively constructs $f(z_n)$ from $f(z_0), \dots, f(z_{n-1})$ via the Chinese Remainder Theorem (CRT), producing an infinite lower-triangular matrix whose first four rows in \cite{MO133315} are
+\[
+\begin{pmatrix}
+1 & 0 & 0 & 0 \\
+0 & 1 & 0 & 0 \\
+0 & 1 & 2 & 0 \\
+3 & -2 & 2 & 6
+\end{pmatrix}.
+\]
+
+\begin{definition}[Symmetric-CRT Brunault Matrix]
+For $n \ge 1$, let $\mathcal{P}_n = \{p^\alpha : p \text{ prime},\ p^\alpha \le n < p^{\alpha+1}\}$ be the set of maximal prime powers at most $n$, so that $M_n = \prod_{p^\alpha \in \mathcal{P}_n} p^\alpha$. Let $\sgn_n = -1$ if $n$ is odd ($z_n > 0$) and $\sgn_n = +1$ if $n$ is even ($z_n < 0$). For each $p^\alpha \in \mathcal{P}_n$, define the target row index
+\[
+t(n, p^\alpha) := \idx(z_n + \sgn_n \cdot p^\alpha) < n,
+\]
+and let $\lambda_{n,p} \in \Z$ be the CRT idempotent satisfying $\lambda_{n,p} \equiv 1 \pmod{p^\alpha}$ and $\lambda_{n,p} \equiv 0 \pmod{M_n / p^\alpha}$. Define $\symmod(x, M_n)$ to be the unique integer $r \equiv x \pmod{M_n}$ in $(-M_n/2, M_n/2]$. Then $B = (B_{n,m})_{n,m \ge 0}$ is defined recursively by $B_{n,m} = 0$ for $n < m$, $B_{m,m} = M_m$ for $m \ge 0$, and for $n > m \ge 0$:
+\begin{equation}\label{eq:def}
+B_{n,m} := \symmod\!\left(\sum_{p^\alpha \in \mathcal{P}_n} \lambda_{n,p}\, B_{t(n, p^\alpha), m},\ M_n\right).
+\end{equation}
+\end{definition}
+
+MathOverflow~133736 displays $512 \times 512$ visualizations of the matrix patterns. The supplied Python verifier does not contain the original plot pixels and does not claim a pixel-by-pixel comparison of all $262{,}144$ entries; its reproducible finite checks are described in Section~\ref{sec:verification}. Note that row~3 gives $(3, -2, 2, 6)$ because $\lambda_{3,2} = 3$ targets $t(3,2) = \idx(0) = 0$ and $\lambda_{3,3} = -2$ targets $t(3,3) = \idx(-1) = 2$, giving $3(1,0,0) - 2(0,1,2) = (3, -2, -4)$ whose $\symmod(\cdot, 6)$ reduction is $(3, -2, 2)$.
+
+\section{Generalized Polynomial Columns and Universal $L$-Divisibility}
+For $m \ge 1$, let $I_m := \{z_0, z_1, \dots, z_{m-1}\}$ be the initial segment of the well-ordering. A direct check shows that $I_m$ is the contiguous interval of $m$ integers:
+\begin{equation}\label{eq:Im}
+I_m = \left[-\left\lfloor \frac{m-1}{2} \right\rfloor,\ \left\lfloor \frac{m}{2} \right\rfloor\right] \cap \Z.
+\end{equation}
+In particular, for every $j < n$, the distance $d = |z_n - z_j|$ satisfies $1 \le d \le n$, so $d \mid M_n$.
+
+\begin{lemma}[Prime-Power Jump Congruence]\label{lem:jump}
+For all $n \ge m \ge 0$ and every maximal prime power $p^\alpha \in \mathcal{P}_n$,
+\[
+B_{n,m} \equiv B_{t(n, p^\alpha), m} \pmod{p^\alpha}.
+\]
+\end{lemma}
+\begin{proof}
+If $n = m$, then $B_{m,m} = M_m$ is divisible by $p^\alpha$, while $t(m, p^\alpha) < m$ gives $B_{t(m,p^\alpha), m} = 0$. If $n > m$, let $S_{n,m} = \sum_{q^\beta \in \mathcal{P}_n} \lambda_{n,q} B_{t(n,q^\beta), m}$. Since $\lambda_{n,p} \equiv 1 \pmod{p^\alpha}$ and $p^\alpha \mid \lambda_{n,q}$ for $q \neq p$, we have $S_{n,m} \equiv B_{t(n,p^\alpha), m} \pmod{p^\alpha}$. Since $B_{n,m} \equiv S_{n,m} \pmod{M_n}$ and $p^\alpha \mid M_n$, the congruence follows.
+\end{proof}
+
+\begin{theorem}[Generalized Polynomial Column Property \& $L$-Divisibility]\label{thm:genpoly}
+For every column $m \ge 0$ and all $0 \le j < n$,
+\[
+(z_n - z_j) \mid (B_{n,m} - B_{j,m}).
+\]
+Consequently, for all $n > m \ge 1$, defining $L(n,m) := \lcm\{|z_n - z| : z \in I_m\}$, we have $L(n,m) \mid B_{n,m}$.
+\end{theorem}
+\begin{proof}
+We proceed by strong induction on $n$. If $n < m$, both $B_{n,m}$ and $B_{j,m}$ vanish. If $n = m$, $B_{m,m} = M_m$ and $B_{j,m} = 0$, while $1 \le |z_m - z_j| \le m$ implies $|z_m - z_j| \mid M_m$.
+
+Now assume $n > m$ and let $d = |z_n - z_j| \in [1, n]$. It suffices to show that every prime power $p^k \parallel d$ divides $B_{n,m} - B_{j,m}$. Since $p^k \le d \le n$, there is a maximal prime power $p^\alpha \in \mathcal{P}_n$ with $p^k \mid p^\alpha$. Writing $t = t(n, p^\alpha) < n$, Lemma~\ref{lem:jump} gives $p^k \mid p^\alpha \mid (B_{n,m} - B_{t,m})$. If $t = j$, we are done; if $t \neq j$, the induction hypothesis at $\max(t,j) < n$ yields $(z_t - z_j) \mid (B_{t,m} - B_{j,m})$. Because $z_t - z_j = (z_n - z_j) + \sgn_n p^\alpha$ and $p^k$ divides both $z_n - z_j$ and $p^\alpha$, we obtain $p^k \mid (z_t - z_j) \mid (B_{t,m} - B_{j,m})$. Adding the two divisibilities gives $p^k \mid (B_{n,m} - B_{j,m})$. Since the prime-power factors of $d$ are pairwise coprime, $d \mid (B_{n,m} - B_{j,m})$.
+
+Finally, for $j < m < n$, $B_{j,m} = 0$, so $|z_n - z_j| \mid B_{n,m}$ for all $z_j \in I_m$, whence $L(n,m) \mid B_{n,m}$.
+\end{proof}
+
+\section{Explanation of the Visual Patterns in MO 133736}
+
+\subsection{$p$-adic Fractal Stripes (\texttt{pow2\_512\_1}, \texttt{pow2\_512\_2}, \texttt{pow3\_512})}
+\begin{theorem}[$p$-adic Stabilization and Periodic Bands]\label{thm:padic}
+Let $p$ be a prime and $k \ge 1$.
+\begin{enumerate}
+\item For all $n > m \ge 1$, $v_p(B_{n,m}) \ge \max_{z \in I_m} v_p(z_n - z)$.
+\item \emph{(Right-side stabilization)} For all $n > m \ge p^k$, $v_p(B_{n,m}) \ge k$.
+\item \emph{(Left-side diagonal stripes)} For $1 \le m < p^k$, $\max_{z \in I_m} v_p(z_n - z) \ge k$ if and only if $(z_n \bmod p^k) \in (I_m \bmod p^k)$, a condition periodic in $n$ of period $2p^k$ that carves out diagonal bands of slope $\pm 2$ in the $(n,m)$-plane.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Part~(1) is immediate from $L(n,m) \mid B_{n,m}$ (Theorem~\ref{thm:genpoly}). For Part~(2), if $m \ge p^k$, then by \eqref{eq:Im} the interval $I_m$ consists of $m \ge p^k$ consecutive integers, so it contains a complete residue system modulo $p^k$. Hence there exists $z \in I_m$ with $p^k \mid (z_n - z)$, so $p^k \mid L(n,m) \mid B_{n,m}$. For Part~(3), $z_n$ traverses $+1, +2, \dots$ on odd $n$ and $-1, -2, \dots$ on even $n$, so $z_n \bmod p^k$ is periodic in $n$ of period $2p^k$, and the condition $(z_n \bmod p^k) \in [-\lfloor(m-1)/2\rfloor, \lfloor m/2 \rfloor] \bmod p^k$ defines nested triangular/diagonal stripes as $k$ increases.
+\end{proof}
+
+\subsection{Zero Structure, Hyperbolic Bands, and Subdiagonals (\texttt{zeros\_512}, \texttt{sign\_512})}
+\begin{theorem}[Exact Zero Criterion and Subdiagonal Laws]\label{thm:zeros}
+\leavevmode
+\begin{enumerate}
+\item \emph{(Exact zero criterion)} For all $n > m \ge 0$,
+\[
+B_{n,m} = 0 \iff \forall\, p^\alpha \in \mathcal{P}_n,\quad p^\alpha \mid B_{t(n, p^\alpha), m}.
+\]
+\item \emph{(Sufficient vanishing regimes)} $B_{n,m} = 0$ holds whenever $L(n,m) = M_n$, and whenever $m > \tau(n) := \max_{p^\alpha \in \mathcal{P}_n} t(n, p^\alpha)$.
+\item \emph{(First subdiagonal: prime-power indicator)} For all $n \ge 2$,
+\[
+B_{n, n-1} = \begin{cases} M_{n-1} = M_n / p & \text{if } n = p^\alpha \text{ is a prime power}, \\ 0 & \text{otherwise.} \end{cases}
+\]
+\item \emph{(Second subdiagonal: consecutive prime powers and Mersenne primes)} For all $n \ge 3$, $B_{n, n-2} \neq 0$ if and only if both $n$ and $n-1$ are prime powers. Moreover, for every Mersenne prime $2^k - 1$ ($k \ge 2$), $B_{2^k, 2^k - 2} = M_{2^k}/2 > 0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) Since $B_{n,m} \in (-M_n/2, M_n/2]$, we have $B_{n,m} = 0 \iff M_n \mid B_{n,m}$. Because $M_n = \prod_{p^\alpha \in \mathcal{P}_n} p^\alpha$ is a product of pairwise coprime prime powers, $M_n \mid B_{n,m}$ holds iff $p^\alpha \mid B_{n,m}$ for all $p^\alpha \in \mathcal{P}_n$, which by Lemma~\ref{lem:jump} is equivalent to $p^\alpha \mid B_{t(n,p^\alpha), m}$.
+
+(2) If $L(n,m) = M_n$, then $M_n \mid B_{n,m}$ by Theorem~\ref{thm:genpoly}, forcing $B_{n,m} = 0$. If $m > \tau(n)$, then $t(n, p^\alpha) < m$ for every $p^\alpha \in \mathcal{P}_n$, so $B_{t(n,p^\alpha), m} = 0$ and (1) gives $B_{n,m} = 0$.
+
+(3) Since $|z_n - z_{n-1}| = n$, we have $t(n, d) = n - 1$ if and only if $d = n$, while all other $d \le n$ have $t(n, d) < n - 1$. If $n$ is not a prime power, then $n \notin \mathcal{P}_n$, so $\tau(n) < n - 1$ and $B_{n,n-1} = 0$. If $n = p^\alpha \in \mathcal{P}_n$, then $t(n, p^\alpha) = n - 1$, so Lemma~\ref{lem:jump} gives $B_{n,n-1} \equiv B_{n-1, n-1} = M_{n-1} \pmod{p^\alpha}$, while $B_{n,n-1} \equiv 0 \pmod{q^\beta}$ for all $q \neq p$. Since $M_n = p M_{n-1}$ and $M_{n-1} \in (-M_n/2, M_n/2]$, this forces $B_{n,n-1} = M_{n-1} \neq 0$.
+
+(4) For $n \ge 3$, $|z_n - z_{n-2}| = 1$, so $t(n, p^\alpha) \neq n - 2$ for every $p^\alpha \in \mathcal{P}_n$. Thus $B_{n, n-2}$ can only receive a nonzero contribution modulo $p^\alpha$ from $t(n, p^\alpha) = n - 1$, which occurs iff $n = p^\alpha$ is a prime power and $B_{n-1, n-2} \neq 0$; by (3), the latter holds iff $n-1 = q^\beta$ is also a prime power. (If $n = p^\alpha$ and $n-1 = q^\beta$, then $p^\alpha \nmid M_{n-2} = B_{n-1, n-2}$ because $v_p(M_{n-2}) < \alpha$, so $B_{n, n-2} \not\equiv 0 \pmod{p^\alpha}$.) Finally, when $n = 2^k$ ($k \ge 2$) and $q = 2^k - 1$ is a Mersenne prime, $M_{2^k - 2}$ satisfies $2^{k-1} \parallel M_{2^k - 2}$, so $M_{2^k - 1} = (2^k - 1) M_{2^k - 2} \equiv -M_{2^k - 2} \equiv M_{2^k - 2} \pmod{2^k}$, while $M_{2^k}/2 = M_{2^k - 1}$ is divisible by $M_{2^k}/2^k$; hence $B_{2^k, 2^k - 2} = M_{2^k}/2 > 0$.
+\end{proof}
+
+Notice how Theorem~\ref{thm:zeros}(1)--(4) explains the stepped/hyperbolic zero bands in \texttt{brunault\_zeros\_512.png}: for composite $n$ near $2^k$ or other prime powers, the distances from $z_n$ to $z_{n-1}, z_{n-3}, z_{n-5}, \dots$ are $n, n-1, n-2, \dots$, so prime gaps above $n/2$ create alternating pairs of zero and nonzero columns $(2r, 2r+1)$ that propagate downward along $n \mapsto t(n, p^\alpha)$, while sign changes in \texttt{brunault\_sign\_512.png} arise from the symmetric reduction $\symmod(\cdot, M_n)$ into $(-M_n/2, M_n/2]$ (e.g.\ $B_{2^k, 2^k-2} > 0$ vs.\ $B_{p, p-2} < 0$ for odd twin prime powers).
+
+\subsection{Modulo-$q$ Restriction (\texttt{mod47\_512}) and Prime Factors (\texttt{factors\_182})}
+\begin{theorem}[Modulo-$q$ Vanishing, Non-Primality, and Non-Squarefreeness]\label{thm:modq}
+\leavevmode
+\begin{enumerate}
+\item \emph{(Mod-$q$ right-side vanishing)} For any modulus $q = \prod_{i=1}^r p_i^{e_i} \ge 2$ and all $n > m \ge \max_i p_i^{e_i}$ (in particular, all $n > m \ge q$ when $q$ is prime), we have $q \mid B_{n,m}$, so $B_{n,m} \equiv 0 \pmod q$ everywhere to the right of column $\max_i p_i^{e_i}$.
+\item \emph{(Left-side mod-$q$ stripes)} For prime $q$ and $m < q$, $q \mid B_{n,m}$ whenever $(z_n \bmod q) \in (I_m \bmod q)$, and $B_{n,m} \equiv B_{t(n, q^\alpha), m} \pmod q$ for $n \ge q$.
+\item \emph{(No primes or units for $n \ge 5, m \ge 2$)} For all $n \ge 5$ and $2 \le m < n$, the two coprime integers $|z_n| \ge 3$ and $|z_n - 1| \ge 2$ both divide $B_{n,m}$, so $|z_n| |z_n - 1| \mid B_{n,m}$ and $B_{n,m}$ is never $\pm 1$ or prime.
+\item \emph{(Non-squarefreeness)} For all $n > m \ge 4$, $4 \mid B_{n,m}$, so $B_{n,m}$ is never squarefree; furthermore, if $B_{n,m} \neq 0$, then $\omega(B_{n,m}) \ge \omega(L(n,m)) \ge \pi(m)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) Apply Theorem~\ref{thm:padic}(2) to each prime power $p_i^{e_i} \le m < n$: $p_i^{e_i} \mid B_{n,m}$ for every $i$, so $q \mid B_{n,m}$. This directly explains Stefan Kohl's June~15, 2013 observation that moduli with only small prime-power factors restrict nonzero residues to the far left, while $q = 47$ restricts them to $m < 47$.
+(2) Immediate from Theorem~\ref{thm:genpoly} and Lemma~\ref{lem:jump}.
+(3) Since $m \ge 2$, $\{0, 1\} = \{z_0, z_1\} \subseteq I_m$, so Theorem~\ref{thm:genpoly} gives $(z_n - 0) \mid B_{n,m}$ and $(z_n - 1) \mid B_{n,m}$. For $n \ge 5$, $|z_n| \ge 3$ and $|z_n - 1| \ge 2$ are consecutive (hence coprime) integers, so their product divides $B_{n,m}$.
+(4) Taking $p^k = 2^2 = 4$ in Theorem~\ref{thm:padic}(2) yields $4 \mid B_{n,m}$ for all $n > m \ge 4$, and every prime $p \le m$ satisfies $p \mid L(n,m) \mid B_{n,m}$.
+\end{proof}
+
+\section{Computational Verification and Lean 4 Formalization}\label{sec:verification}
+\begin{itemize}
+\item \textbf{Python 3 Verification (\texttt{verify\_mo133736.py})}: Zero-dependency script passing 5/5 suites: generalized-polynomial divisibility for $m<n<96$; prime-power jump congruence and stabilization up to $N=128$; zero criterion and subdiagonal checks up to $N=256$; mod-$q$ checks for $q \in \{47,12,30,45\}$ up to $N=128$; and non-primality/non-squarefreeness checks up to $N=96$. These are finite checks, not proofs of the infinite statements.
+\item \textbf{Lean 4.36.0 formalization (\texttt{MO133736Lean})}: The six-module, \texttt{Init}-only package formalizes the prime-power jump congruence, the generalized-polynomial column theorem, exact zero criterion, universal right-side divisibility, the first-subdiagonal prime-power criterion, and selected composite-factorization/non-squarefreeness consequences. It does not yet encode the second-subdiagonal iff theorem, the Mersenne-prime formula, or every explicit $p$-adic/modular stripe statement. The supplied project README reports \texttt{lake build} success (16/16 jobs), \texttt{autoImplicit = false}, \texttt{warningAsError = true}, no \texttt{sorry}, no warnings, no \texttt{native\_decide}, and only standard core axioms; repository CI replays the build.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{MO133315} F.~Brunault, Answer to \emph{Freeness of a $\Z[x]$-module}, MathOverflow 133315 (2013), \url{https://mathoverflow.net/questions/133315/}.
+\bibitem{MO133736} S.~Kohl, \emph{How to explain the picturesque patterns in Fran\c{c}ois Brunault's matrix?}, MathOverflow 133736 (2013), \url{https://mathoverflow.net/questions/133736/}.
+\end{thebibliography}
+
+\end{document}

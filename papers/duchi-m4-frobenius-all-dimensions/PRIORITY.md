@@ -1,0 +1,20 @@
+# Priority and Prior-Work Assessment
+
+**Project:** `papers/duchi-m4-frobenius-all-dimensions`  
+**Assessment date:** 2026-12-12  
+**Mathematical priority:** 🟡 Provisional first complete all-dimensional ($d \ge 1$), arbitrary-rank resolution of Duchi's $m = 4$ norm-inside-expectation noncommutative AM–GM conjecture under the squared Frobenius norm $\|\cdot\|_F^2$ for all $n \ge 4$ (including the stronger general-Hermitian theorem for all $n \ge 5$ and the sharp $n = 4, d = 3$ indefinite counterexample with exact $-1/9$ violation).  
+**Lean priority:** None — **未形式化 (not formalized in Lean 4)**.
+
+## Prior Work Credited
+
+- **B. Recht & C. Ré (COLT 2012):** Formulated the noncommutative AM–GM conjectures motivated by random-reshuffling SGD; introduced Duchi's norm-inside-expectation formulation.
+- **A. Israel, F. Krahmer & R. Ward (*Linear Algebra Appl.* 488 (2016), 1–12, `arXiv:1411.0333`):** Proved Duchi's conjecture for $m \le 3$ and all unitarily invariant norms; explicitly posed $m \ge 4$ as open (*"'Loopy' terms such as $\||A_1 A_2 A_3 A_2\||$ start to appear at $m = 4$"*).
+- **S. Sra (*Linear Algebra Appl.* 498 (2016), 63–73, `arXiv:1411.5058`):** Independently proved $m = 3$ for all unitarily invariant norms.
+- **Z. Lai & L.-H. Lim (ICML 2020, `arXiv:2006.03510`):** Disproved Recht–Ré's norm-outside-expectation conjecture at $n = 5$ and analyzed Recht–Ré at $n=4,5$; did not resolve Duchi's norm-inside-expectation conjecture.
+- **B. Georgiev, J. Gómez-Serrano, T. Tao & A. Z. Wagner (`arXiv:2511.02864v3`, 2025, Sec. 28 / Problem 6.47):** Explicitly recorded $m \ge 4$ as open.
+- **M. Patel (*IJRST* 16(4), Oct. 2026, pp. 22–27, DOI `10.37648/ijrst.v16i04.003`):** Proved only the rank-1, $n = m = 4$ special case using 4,096 Bernstein certificates.
+- **Palomar Registry (`PALOMAR-2026-11-19-000002`, Nov. 2026):** Formalizes the asymptotic Recht–Ré (norm-outside-expectation) threshold $n \ge 2\lceil m/2\rceil^2$, which is distinct from Duchi's norm-inside-expectation conjecture.
+
+## Multi-Channel Novelty Search (2026-12-12)
+
+Searched arXiv, Google Scholar, MathOverflow, Zenodo, viXra, Cambridge Open Engage, GitHub, `mathdb.com`, `trureturing.org`, and Palomar Registry for Duchi's $m=4$ norm-inside-expectation conjecture under Frobenius / Hilbert–Schmidt norms (`2024..2026`). No prior proof for general (arbitrary-rank, all-dimensional) PSD or Hermitian matrices at $m = 4$ was found.

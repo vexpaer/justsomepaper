@@ -1,15 +1,17 @@
-$ lean --version
-Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
-$ lake clean && lake build
-✔ [2/9] Built QutritWH.RatBasic (1.6s)
-✔ [3/9] Built QutritWH.LeviCivita (1.5s)
-✔ [4/9] Built QutritWH.AsymptoticUpgrade (1.3s)
-✔ [5/9] Built QutritWH.Calibration (16s)
-✔ [6/9] Built QutritWH.SU3Casimir (74s)
-✔ [7/9] Built QutritWH.ThirdMoment (1.8s)
-✔ [8/9] Built QutritWH (238ms)
-Build completed successfully (9 jobs).
-$ lake env lean Audit.lean
+=== lake clean && lake build ===
+✔ [2/12] Built QutritWH.RatBasic (1.9s)
+✔ [3/12] Built QutritWH.LeviCivita (1.0s)
+✔ [4/12] Built QutritWH.AsymptoticUpgrade (999ms)
+✔ [5/12] Built QutritWH.Calibration (16s)
+✔ [6/12] Built QutritWH.EndToEndReductions (11s)
+✔ [7/12] Built QutritWH.SU3Casimir (79s)
+✔ [8/12] Built QutritWH.ThirdMoment (1.0s)
+✔ [9/12] Built QutritWH.EndToEndMomentsAndSep (1.0s)
+✔ [10/12] Built QutritWH.EndToEndChannelAndMaster (1.8s)
+✔ [11/12] Built QutritWH (195ms)
+Build completed successfully (12 jobs).
+
+=== lake env lean Audit.lean ===
 'QutritWH.eps_contraction_int' depends on axioms: [propext]
 'QutritWH.eps_contraction_field' depends on axioms: [propext, Quot.sound]
 'QutritWH.eps_sq_sum_eq_six' does not depend on any axioms
@@ -43,3 +45,24 @@ $ lake env lean Audit.lean
 'QutritWH.Q_archimedean' depends on axioms: [propext, Quot.sound]
 'QutritWH.supermult_ratio_limit_one_forces_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QutritWH.main_theorem_all_tensor_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QutritWH.EndToEnd.gram_schmidt_3_alternating_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QutritWH.EndToEnd.tensorEpsDiag_eq_six' depends on axioms: [propext, Quot.sound]
+'QutritWH.EndToEnd.section1_parity_bound_and_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QutritWH.EndToEnd.eps_double_contraction_int' depends on axioms: [propext]
+'QutritWH.EndToEnd.first_order_optimality_implies_M_eq_2RG' depends on axioms: [propext, Quot.sound]
+'QutritWH.EndToEnd.M_deriv_general_diag_equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QutritWH.EndToEnd.H0OfG_exact_properties' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QutritWH.EndToEnd.calibration_moment_gate_from_lemmas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QutritWH.EndToEnd.third_moment_rescaling_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QutritWH.EndToEnd.third_moment_sharp_uniform' depends on axioms: [propext, Quot.sound]
+'QutritWH.EndToEnd.separable_quad9_le_normSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QutritWH.EndToEnd.separable_gram_purity_and_H0_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QutritWH.EndToEnd.encoded_state_marginal_and_transpose' depends on axioms: [propext, Quot.sound]
+'QutritWH.EndToEnd.H0_contraction_hs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QutritWH.EndToEnd.variance_gate_quantitative_continuity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QutritWH.EndToEnd.theorem1_from_separable_marginals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QutritWH.EndToEnd.whChannel_trace_and_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QutritWH.EndToEnd.choiPMinus_projector_properties' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QutritWH.EndToEnd.whChannel_pure_input_identities_and_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QutritWH.EndToEnd.twirled_ree_and_overlap_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QutritWH.EndToEnd.qutrit_wh_end_to_end_master' depends on axioms: [propext, Classical.choice, Quot.sound]

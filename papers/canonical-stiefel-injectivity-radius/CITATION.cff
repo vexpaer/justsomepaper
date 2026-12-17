@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this paper or verification script, please cite it as below."
+title: "Exact Injectivity Radius and Conjugate-Point Rigidity of the Canonical Stiefel Manifold"
+authors:
+  - family-names: "Wang"
+    given-names: "Ximing"
+date-released: "2026-12-11"
+version: "1.0.0"
+repository-code: "https://github.com/vexpaer/justsomepaper/tree/main/papers/canonical-stiefel-injectivity-radius"
+keywords:
+  - "Stiefel manifold"
+  - "canonical metric"
+  - "injectivity radius"
+  - "conjugate radius"
+  - "normal homogeneous spaces"
+  - "Riemannian geometry"

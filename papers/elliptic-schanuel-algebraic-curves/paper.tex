@@ -1,0 +1,442 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{hyperref}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=green!45!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Gm}{\mathbb{G}_m}
+\newcommand{\Ga}{\mathbb{G}_a}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Alb}{\operatorname{Alb}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\tors}{\mathrm{tors}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ord}{\operatorname{ord}}
+
+\title{The Elliptic Schanuel Conjecture for Algebraic Elliptic Curves\\
+and Period Transcendence via Arithmetic Monodromy}
+\author{Ximing Wang}
+\date{December 13, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove the Elliptic Schanuel Conjecture (Bertolin 2002; Andr\'e 2004; Bertolin--Waldschmidt 2025/2026) for every elliptic curve $E$ defined over $\Qbar$, both without and with complex multiplication, within the arithmetic tensor geometry and monodromy framework of OpenAI's December 2026 preprint \emph{Monodromy and algebraic relations among periods}. Specifically, let $E/\Qbar$ be given by $y^2 = 4x^3 - g_2 x - g_3$ with period lattice $\Omega = \Z\omega_1 + \Z\omega_2$, quasi-periods $\eta_1, \eta_2$, and endomorphism field $k = \End(E)\otimes_\Z \Q$. For any complex numbers $p_1, \dots, p_s \in \C\setminus\Omega$ that are $k$-linearly independent modulo $\Omega$, we prove the strong differential-rank bound and deduce
+\[
+  \trdeg_{\Qbar}\Qbar\bigl(\omega_1,\omega_2,\eta_1,\eta_2, p_1,\dots,p_s, \wp(p_1),\dots,\wp(p_s), \zeta(p_1),\dots,\zeta(p_s)\bigr)
+  \;\ge\;
+  \begin{cases}
+    4 + 2s & \text{if } E \text{ is non-CM},\\
+    2 + 2s & \text{if } E \text{ has CM},
+  \end{cases}
+\]
+and consequently $\trdeg_{\Qbar}\Qbar\bigl(p_1,\dots,p_s,\wp(p_1),\dots,\wp(p_s),\zeta(p_1),\dots,\zeta(p_s)\bigr) \ge 2s$. In particular, for every nonzero algebraic number $\alpha \notin \Omega$, the values $\wp(\alpha)$ and $\zeta(\alpha)$ are algebraically independent over $\Qbar$.
+
+Unlike the exponential case $\Gm^s$, where Rosenlicht's simple-pole residue separates logarithmic from exact differentials, the elliptic differentials $\alpha = dx/y$ and $\beta = -x\,dx/y$ have zero residue everywhere on $E$, and $\beta$ has a double pole at the origin $O$. We overcome these obstructions via three new mechanisms: (i) a $2$-torsion basepoint shift $Q_0 = (\wp(\omega_1/2), 0) \in E(\Qbar)\setminus\{O\}$ realizing the relative cohomology $H^1(E\setminus\{O\}, \{Q_0, P_i\};\Q)$ as a compatibly presented smooth affine divisor pair with convergent integrals; (ii) a topological period and Albanese obstruction on a smooth projective model $\widetilde{G}$ of the comparison graph that replaces simple-pole residues by closed-loop integration $\int_\gamma(-dF) \in D\cap (\Z^2)^s$, yielding a full $2$-dimensional $\End(E)$-translation subspace in $A_x$; and (iii) an elliptic Kummer image theorem over function fields via Serre's open image theorem, Sah's lemma, and Lang--N\'eron finite generation, producing pure weight-$1$ sub-mixed Hodge structures $W_\lambda \cong H^1(E)$ and uniformly bounded general Deligne bigradings $I^{p,q}$. Finally, applying the same subgroup-inclusion mechanism to the Gauss--Manin variation $H^1(\mathcal{E}/W)$ via Igusa's theorem, we prove the Grothendieck--Andr\'e period bound $\trdeg_{\Qbar}\Qbar(g_2,g_3,\omega_1,\omega_2,\eta_1,\eta_2) \ge 4$ for every complex elliptic curve $E/\C$ with transcendental $j$-invariant.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Background and main results}
+Schanuel's conjecture for the complex exponential function predicts that for $\Q$-linearly independent $z_1,\dots,z_s \in \C$, $\trdeg_\Q \Q(z_1,\dots,z_s, e^{z_1},\dots,e^{z_s}) \ge s$. Its natural elliptic analogue—the \emph{Elliptic Schanuel Conjecture}—was formulated in geometric form via $1$-motives by Bertolin~\cite{Bertolin2002} and Andr\'e~\cite{Andre2004}, and systematically developed by Waldschmidt~\cite{Waldschmidt2004,Waldschmidt2025} and Bertolin--Waldschmidt~\cite{BertolinWaldschmidt2025}.
+
+Let $E$ be a complex elliptic curve given in Weierstrass form $y^2 = 4x^3 - g_2 x - g_3$ ($\Delta = g_2^3 - 27g_3^2 \ne 0$) with period lattice $\Omega = \Z\omega_1 + \Z\omega_2$ ($\operatorname{Im}(\omega_2/\omega_1) > 0$), Weierstrass functions $\wp(z), \zeta(z)$, quasi-periods $\eta_j = \zeta(z+\omega_j) - \zeta(z)$ ($j=1,2$) satisfying Legendre's relation $\omega_2\eta_1 - \omega_1\eta_2 = 2\pi i$, and endomorphism ring $\mathcal{O} = \End(E)$ with $k = \mathcal{O}\otimes_\Z\Q$. Set
+\[
+  r_{\mathrm{red}}(E) := \begin{cases}
+    4 & \text{if } E \text{ is non-CM } (k = \Q),\\
+    2 & \text{if } E \text{ has CM } ([k:\Q] = 2),
+  \end{cases}
+\]
+the dimension of the Mumford--Tate group $G_{\mathrm{red}} \subset \GL_2$ of $H^1(E)$.
+
+Until recently, unconditional results toward the Elliptic Schanuel Conjecture were limited to low transcendence degrees (such as Chudnovsky's bound $\trdeg_\Q \Q(\omega,\eta) \ge 2$ for algebraic $g_2, g_3$ and recent bounds giving at least two algebraically independent numbers among $g_2,g_3,\omega,\eta,u_1,u_2,\wp(u_i),\zeta(u_i)$~\cite{PEMS2026}), leaving even the single-point statement $\trdeg_{\Qbar}\Qbar(\wp(\alpha),\zeta(\alpha)) = 2$ for a nonzero algebraic number $\alpha \notin \Omega$ open.
+
+On December 11, 2026, OpenAI released the arithmetic tensor geometry series, including \emph{Monodromy and algebraic relations among periods}~\cite{Est} and \emph{Schanuel's conjecture}~\cite{OpenAISchanuel}, proving the complex and $p$-adic exponential Schanuel conjectures for $\Gm^s$ and the period orbit bound (\cite[Theorem~7.3]{Est}) for compatibly presented systems over number fields. While \cite[Theorem~7.3]{Est} together with Jossen's theorem for $1$-motives~\cite{Jossen} immediately implies the algebraic-endpoint case $P_i = (\wp(p_i),\wp'(p_i)) \in E(\Qbar)$, the Elliptic Schanuel Conjecture with arbitrary complex (transcendental) arguments $p_1,\dots,p_s \in \C\setminus\Omega$ was left open.
+
+\medskip
+\noindent\textbf{Framework dependency.} All main results of this paper are proved \emph{modulo} the core monodromy and arithmetic-comparison theorems of~\cite{Est}—specifically \cite[Lemmas~4.1 and~4.2, Theorem~5.5, Theorem~6.1, Proposition~7.1, and Corollary~7.2]{Est}—together with classical theorems of Deligne~\cite{DeligneII,DeligneIII}, Serre~\cite{Serre1972}, Igusa~\cite{Igusa1959}, and Lang--N\'eron~\cite{LangNeron}. We treat~\cite{Est} as an explicit external preprint dependency whose formal verification is currently underway independently.
+
+\medskip
+For an elliptic curve $E/\Qbar$ and $p \in \C\setminus\Omega$ with $P = (\wp(p), \wp'(p)) \in E(\C)\setminus\{O\}$, define the K\"ahler differentials in $\Omega^1_{\C/\Qbar}$:
+\[
+  w_1(p) := dp - \frac{d(\wp(p))}{\wp'(p)}, \qquad
+  w_2(p) := d(\zeta(p)) + \frac{\wp(p)\,d(\wp(p))}{\wp'(p)},
+\]
+where $\wp'(p) \ne 0$ whenever $2p \notin \Omega$. Note that $w_1(p), w_2(p)$ are $\mathcal{O}$-linear in $p$ modulo the $1$-form differentials of the periods (Section~\ref{sec:albanese}).
+
+\begin{theorem}[Differential Elliptic Schanuel Theorem for $E/\Qbar$]\label{thm:diff-elliptic}
+Let $E/\Qbar$ be an elliptic curve with period matrix $\Pi = \begin{pmatrix}\omega_1 & \omega_2 \\ \eta_1 & \eta_2\end{pmatrix}$ and endomorphism field $k = \End(E)\otimes_\Z\Q$. Let $p_1,\dots,p_s \in \C\setminus\Omega$ be $k$-linearly independent modulo $\Omega$.
+\begin{enumerate}
+  \item If $E$ is non-CM, the $4 + 2s$ differentials
+  \[
+    d\omega_1,\; d\omega_2,\; d\eta_1,\; d\eta_2,\;
+    w_1(p_1),\; w_2(p_1),\; \dots,\; w_1(p_s),\; w_2(p_s) \in \Omega^1_{\C/\Qbar}
+  \]
+  are $\C$-linearly independent.
+  \item If $E$ has CM by $\mathcal{O} \subset k$, the $2 + 2s$ differentials
+  \[
+    d\omega_1,\; d\eta_1,\;
+    w_1(p_1),\; w_2(p_1),\; \dots,\; w_1(p_s),\; w_2(p_s) \in \Omega^1_{\C/\Qbar}
+  \]
+  are $\C$-linearly independent.
+\end{enumerate}
+\end{theorem}
+
+Since $w_1(p_i), w_2(p_i)$ lie in the $\C$-span of $dK$ for $K = \Qbar(\omega_1,\omega_2,\eta_1,\eta_2, p_1,\dots,p_s, \wp(p_1),\dots,\wp(p_s), \zeta(p_1),\dots,\zeta(p_s))$ (using $\wp'(p_i)^2 = 4\wp(p_i)^3 - g_2\wp(p_i) - g_3$), and adjoining $(\omega_1,\omega_2,\eta_1,\eta_2)$ increases transcendence degree by at most $4$ (and at most $2$ in the CM case, where $\omega_2, \eta_2 \in \Qbar(\omega_1, \eta_1)$), Theorem~\ref{thm:diff-elliptic} yields immediately:
+
+\begin{corollary}[Elliptic Schanuel Conjecture for Algebraic Elliptic Curves]\label{cor:elliptic-schanuel}
+Under the hypotheses of Theorem~\ref{thm:diff-elliptic},
+\[
+  \trdeg_{\Qbar}\Qbar\bigl(\omega_1,\omega_2,\eta_1,\eta_2, p_1,\dots,p_s, \wp(p_1),\dots,\wp(p_s), \zeta(p_1),\dots,\zeta(p_s)\bigr)
+  \;\ge\; r_{\mathrm{red}}(E) + 2s,
+\]
+and consequently
+\[
+  \trdeg_{\Qbar}\Qbar\bigl(p_1,\dots,p_s, \wp(p_1),\dots,\wp(p_s), \zeta(p_1),\dots,\zeta(p_s)\bigr) \;\ge\; 2s.
+\]
+In particular, for every $E/\Qbar$ and every nonzero algebraic number $\alpha \in \Qbar\setminus\Omega$, the two numbers $\wp(\alpha)$ and $\zeta(\alpha)$ are algebraically independent over $\Qbar$.
+\end{corollary}
+
+In the $s = 0$ case, the same monodromy-and-jet mechanism applies directly to the universal Weierstrass family $\mathcal{E} \to W$ without needing a unipotent obstruction step, resolving the Grothendieck--Andr\'e generalized period bound for all complex elliptic curves:
+
+\begin{theorem}[Period Bound for Arbitrary Complex Elliptic Curves]\label{thm:varying-E}
+Let $E/\C$ be any elliptic curve $y^2 = 4x^3 - g_2 x - g_3$ with transcendental $j$-invariant $j(E) = 1728 g_2^3 / (g_2^3 - 27g_3^2) \notin \Qbar$, and let $\omega_1, \omega_2, \eta_1, \eta_2$ be its periods and quasi-periods. Then
+\[
+  \trdeg_{\Qbar}\Qbar(g_2, g_3, \omega_1, \omega_2, \eta_1, \eta_2) \;\ge\; 4.
+\]
+\end{theorem}
+
+\subsection{Why the exponential proof does not transfer directly, and our new ingredients}
+Attempting to copy~\cite{OpenAISchanuel} from $\Gm^s$ to $E^s$ encounters three genuine structural obstructions:
+\begin{enumerate}
+  \item \emph{Zero-residue obstruction.} In~\cite[\S2]{OpenAISchanuel}, Rosenlicht's simple-pole argument extracts a nonzero integral vector $m \in D \cap \Z^s$ from the residue of $dy_1/y_1$ along a divisor where $y_1$ has a zero or pole. On an elliptic curve $E$, $\alpha = dx/y$ is everywhere holomorphic and $\beta = -x\,dx/y$ has zero residue at its sole double pole $O$, so every residue vanishes identically. We replace residues by \emph{closed-loop integration} $\int_\gamma(-dF)$ on the smooth complement $U = \widetilde{G}\setminus Z$ of a projective model $\widetilde{G}$ of the comparison graph (Section~\ref{sec:albanese}). Exact differentials integrate to zero, $\Pi^{-1}\Pi$ cancels identically, and nonconstancy of $\pi_1:\widetilde{G}\to E$ forces $\operatorname{im}(\Alb(\widetilde{G})\to E^s)$ to contain a nonzero abelian subvariety $B \subset E^s$, producing a full $2$-dimensional $\mathcal{O}$-submodule $\{0\}\times (c\otimes \C^2) \subset A_x$.
+  \item \emph{Basepoint pole divergence.} The integral $\int_O^{P_i} (-x\,dx/y)$ diverges at $O$ because $\zeta(z) = z^{-1} + O(z^3)$. We shift the basepoint to a fixed $2$-torsion point $Q_0 = (\wp(\omega_1/2), 0) \in E(\Qbar)\setminus\{O\}$ and work on the smooth affine curve $E\setminus\{O\}$ relative to the smooth divisor $\{Q_0, P_i\}$. Since $H^1(E\setminus\{O\}) \cong H^1(E)$, this gives convergent integrals $\ell_i = (p_i - \omega_1/2,\; \zeta(p_i) - \eta_1/2)^{\mathsf{T}}$ and matches~\cite[\S8.1]{Est} verbatim.
+  \item \emph{Non-Hodge--Tate mixed Hodge structures and CM split-prime arithmetic.} Unlike $\Gm^s$, whose representations are purely Hodge--Tate of even weight, $A_d = \Sym^d A_1$ for $E^s$ carries both even and odd weights $0 \le m \le d$ and non-Tate Hodge types $(p,q)$. We verify that the defining equations of $H$ cut out pure weight-$1$ sub-mixed Hodge structures $W_\lambda \cong H^1(E) \subset A_1$ on each fine sheet $S$, that Deligne's canonical bigrading $I^{p,q}$ yields a uniformly bounded moving-coordinate frame adapted to $B_0 \subset B_1 \subset U$ compatible with~\cite[Theorem~5.2 and Proposition~7.1]{Est}, and that the elliptic Kummer image theorem holds over arbitrary function fields $K = E_0(Z)$ even when $2$ splits in a CM field $k$.
+\end{enumerate}
+
+\section{The group $M$, basepoint shift, and the Albanese obstruction}\label{sec:albanese}
+
+Fix $E/\Qbar$ with Weierstrass equation $y^2 = 4x^3 - g_2 x - g_3$, $g_2, g_3 \in \Qbar$, and fix a $2$-torsion basepoint $Q_0 = (e_1, 0) = (\wp(\omega_1/2), 0) \in E(\Qbar)\setminus\{O\}$. Let $\alpha = dx/y$ and $\beta = -x\,dx/y$ on $E\setminus\{O\}$. Then $\int_{\gamma_j}\alpha = \omega_j$ and $\int_{\gamma_j}\beta = \eta_j$ for the standard symplectic basis $(\gamma_1,\gamma_2)$ of $H_1(E;\Z)$.
+
+\subsection{Non-CM and CM ambient groups}
+Let $G_{\mathrm{red}} \subset \GL_2$ be the Mumford--Tate group of $H^1(E)$ in the Betti basis $(\gamma_1,\gamma_2)$:
+\begin{itemize}
+  \item \textbf{Non-CM case:} $G_{\mathrm{red}} = \GL_2$ ($\dim G_{\mathrm{red}} = 4$). We keep the de Rham basis $(\alpha, \beta)$ and period matrix $\Pi = \begin{pmatrix}\omega_1 & \omega_2 \\ \eta_1 & \eta_2\end{pmatrix} \in \GL_2(\C)$.
+  \item \textbf{CM case:} $\mathcal{O} = \End(E) = \Z + \Z\tau \subset k = \Q(\sqrt{-D})$ where $\tau^2 + B\tau + C = 0$ ($B,C\in\Z$, $B^2 - 4C < 0$). Let $J_\tau \in M_2(\Z)$ be the matrix of $\tau_*$ on $H_1(E;\Z)$. Then $G_{\mathrm{red}} = T_{\mathrm{CM}} := \{A \in \GL_2 : A J_\tau = J_\tau A\} \cong \Res_{k/\Q}\Gm$ ($\dim T_{\mathrm{CM}} = 2$), which is the open subset $\det A \ne 0$ of a $2$-dimensional rational linear subspace of $M_2$. On $H^1_{\dR}(E;\Qbar)$, $\tau^*\alpha = \tau\alpha$ and $\tau^*\beta = \bar\tau\beta + c_\tau\alpha$ for some $c_\tau \in \Qbar$. Setting $\tilde\beta := \beta + \frac{c_\tau}{\tau - \bar\tau}\alpha \in H^1_{\dR}(E;\Qbar)$ diagonalizes $\tau^*$ to $\operatorname{diag}(\tau,\bar\tau)$ over $\Qbar$, and replaces $\zeta(p)$ by $\tilde\zeta(p) := \zeta(p) - \frac{c_\tau}{\tau-\bar\tau}p$ without changing the field $\Qbar(\omega_1,\eta_1,p,\wp(p),\zeta(p))$ or the $\C$-span of $(d\omega_1,d\eta_1,w_1(p),w_2(p))$. In the basis $(\alpha,\tilde\beta)$, the period matrix $\widetilde\Pi$ satisfies $\operatorname{diag}(\tau,\bar\tau)\widetilde\Pi = \widetilde\Pi J_\tau$, so $\widetilde\Pi$ is determined linearly over $k$ by its two entries $(\omega_1,\tilde\eta_1)$ (explicitly, in any $k$-basis $(\gamma_1,\tau_*\gamma_1)$ of $H_1(E;\Q)$, $\widetilde\Pi = \operatorname{diag}(\omega_1,\tilde\eta_1)\begin{pmatrix}1 & \tau \\ 1 & \bar\tau\end{pmatrix}$).
+\end{itemize}
+To treat both cases uniformly, we write $\Pi$ for the period matrix (meaning $\widetilde\Pi$ in the CM case), $\beta$ for $\tilde\beta$ in the CM case, and define the semidirect product
+\[
+  M := G_{\mathrm{red}} \ltimes (\Ga^2)^s, \qquad (A, b)(A', b') = (AA',\; b + A b'),
+\]
+where $A \in G_{\mathrm{red}}$ and $b = (b_1,\dots,b_s) \in (\Ga^2)^s$ acts diagonally on each column $b_i \in \Ga^2$. Note that $\dim M = r_{\mathrm{red}}(E) + 2s$, and $M$ is the Zariski open subset $\det A \ne 0$ of an affine linear space of dimension $r_{\mathrm{red}}(E) + 2s$.
+
+\subsection{Minimal counterexample and comparison map}
+Suppose Theorem~\ref{thm:diff-elliptic} fails, and choose $s \ge 0$ minimal such that there exist $p_1,\dots,p_s \in \C\setminus\Omega$, $k$-linearly independent modulo $\Omega$, for which the stated $r_{\mathrm{red}}(E) + 2s$ differentials are $\C$-linearly dependent. In particular, no $p_i$ lies in $\Q\Omega$, so $P_i = (\wp(p_i),\wp'(p_i)) \notin E_{\tors}$; hence $P_i \ne O$, $P_i \ne Q_0$, and $y_i = \wp'(p_i) \ne 0$.
+
+We shall prove in Proposition~\ref{prop:constant} (Section~\ref{sec:kummer}) that if all $P_i \in E(\Qbar)$ (including $s = 0$), then the period and elliptic-logarithm coordinates are algebraically independent of transcendence degree $r_{\mathrm{red}}(E) + 2s$, excluding dependence since $dP_i = 0$ in that case. Thus $s \ge 1$ and we may reorder so that $x_1 = \wp(p_1)$ is transcendental.
+
+Shift the coordinates by the $2$-torsion basepoint $Q_0$: set $u_i^* = p_i - \omega_1/2$ and $v_i^* = \zeta(p_i) - \eta_1/2$ (or $\tilde\zeta(p_i) - \tilde\eta_1/2$ in the CM case), and write $w_i^* = \binom{u_i^*}{v_i^*}$. Let $W$ be a smooth affine open in the $\Qbar$-locus of $x = (\Pi, w^*, P)$, with coordinates $(T, w, P)$ where:
+\begin{itemize}
+  \item $T$ is a $2\times 2$ matrix of coordinate functions taking value $\Pi$ at $x$ (in the non-CM case, $4$ coordinates $t_{ij}$; in the CM case, $T = \operatorname{diag}(t_1, t_2) P_0$ determined by $2$ coordinates $t_1, t_2$ so that $\Pi^{-1}T \in T_{\mathrm{CM}}(\C)$ identically);
+  \item $w_i = \binom{u_i}{v_i}$ takes value $w_i^*$ at $x$, and $P_i = (x_i, y_i) \in E\setminus\{O, Q_0\}$ with $y_i^2 = 4x_i^3 - g_2 x_i - g_3$.
+\end{itemize}
+Shrink $W$ over $\Qbar$ so that $\det T \ne 0$ and $y_i \ne 0$ for all $i$. Near $x$, choose paths $\delta_i$ in $E\setminus\{O\}$ from $Q_0$ to $P_i$ whose integrals $\ell_i = \int_{\delta_i} \binom{\alpha}{\beta}$ agree with $w_i^*$ at $x$. Form the comparison map $\Phi : (W, x) \to (M_\C, 1)$ and its left logarithmic differential $\omega = \Phi^{-1}d\Phi$:
+\[
+  \Phi = \bigl(\Pi^{-1}T,\; \Pi^{-1}(w - \ell)\bigr), \qquad
+  \omega = \Phi^{-1}d\Phi = \bigl(T^{-1}dT,\; T^{-1}(dw - d\ell)\bigr) \in \Lie M_\C,
+\]
+where $d\ell_i = \binom{dx_i/y_i}{-x_i dx_i/y_i}$ (plus $\frac{c_\tau}{\tau-\bar\tau}\frac{dx_i}{y_i}$ in the CM second component). Since $\Pi$ cancels identically in $\omega$, $\omega$ is purely algebraic over $\Qbar$. Shrinking $W$ over $\Qbar$, the tangent images $A_p := \omega_p(T_p W) \subset \Lie M_\C$ have constant dimension, so $\Phi$ has constant rank locally.
+
+At $x$, every tangent comes from a $\Qbar$-derivation of $\C$, so $A_x$ is a proper subspace of $\Lie M_\C$. Moreover, $A_x$ contains no nonzero $\mathcal{O}$-translation subspace $\{0\} \times (c \otimes_\Z \C^2)$ with $0 \ne c \in \mathcal{O}^s$:
+
+\begin{lemma}[Exclusion of $\mathcal{O}$-translation subspaces]\label{lem:no-trans}
+For any nonzero $c = (c_1,\dots,c_s) \in \mathcal{O}^s\setminus\{0\}$, the $2$-dimensional subspace $\{0\}\times (c \otimes_\Z \C^2) := \{(0, (\rho(c_1)v,\dots,\rho(c_s)v)) : v \in \C^2\} \subset \Lie M_\C$ is not contained in $A_x$.
+\end{lemma}
+\begin{proof}
+Choose an $(s-1)\times s$ matrix $L$ over $\mathcal{O}$ of rank $s-1$ annihilating $c$ (empty if $s=1$). The linear combinations $(Lp)_j = \sum_{i=1}^s L_{ji} p_i$ ($1 \le j \le s-1$) are $k$-linearly independent modulo $\Omega$. Under the quotient $\Lie M_\C \to \Lie G_{\mathrm{red},\C} \oplus (\C^2)^{s-1}$ induced by $L$, whose kernel is precisely $\{0\}\times (c\otimes_\Z \C^2)$, the image of $A_x$ is the differential-rank space of $(\Pi, Lp)$ (since $w_1, w_2$ are $\mathcal{O}$-linear in $p$ modulo $d\Pi$). By minimality of $s$, this projected space has full dimension $r_{\mathrm{red}}(E) + 2(s-1)$. If $A_x$ contained the entire $2$-dimensional kernel $\{0\}\times (c\otimes_\Z\C^2)$, then $\dim A_x = r_{\mathrm{red}}(E) + 2s = \dim\Lie M_\C$, contradicting properness of $A_x$.
+\end{proof}
+
+\subsection{Deduction of Theorem~\ref{thm:diff-elliptic} from the subgroup inclusion}
+The arithmetic part of the paper (Sections~\ref{sec:kummer}--\ref{sec:finish}) establishes:
+
+\begin{proposition}[A subgroup in the local image]\label{prop:germ}
+Under the assumptions of Section~\ref{sec:albanese} with $x_1 = \wp(p_1)$ transcendental, there exist an algebraic subgroup $H \subset M_\C$ whose germ at $1$ lies in $\Phi(W, x)$ and a tangent vector $v \in T_x W$ such that $\omega_x(v) \in \Lie H$ and $dx_1(v) \ne 0$.
+\end{proposition}
+
+\begin{proof}[Deduction of Theorem~\ref{thm:diff-elliptic} from Propositions~\ref{prop:constant} and~\ref{prop:germ}]
+By constant rank, $\Phi$ maps submersively onto its smooth image germ, so the local inverse image $B = \Phi^{-1}(H)$ near $x$ is smooth at $x$, contains $v \in T_x B$, and maps submersively to $(H, 1)$. Let $G \subset W_\C \times H$ be the complex Zariski closure of the graph of $\Phi|_B$, with second coordinate $u = (A, B_{\mathrm{tr}}) \in H$. By analytic continuation, every nonempty analytic open piece of the graph is Zariski dense in $G$, $G$ is irreducible, and $dx_1(v) \ne 0$ ensures that $\pi_1 : G \to E$ (projection to $P_1$) is nonconstant.
+
+On $G$ we have $T = \Pi A$, so near the graph $\Phi u^{-1}$ is a pure translation $(I_2, F)$ with
+\[
+  F = \Pi^{-1}(w - \ell) - B_{\mathrm{tr}}, \qquad
+  dF = \Pi^{-1}(dw - d\ell) - dB_{\mathrm{tr}}.
+\]
+On the smooth locus of $G$, $dF$ is a well-defined algebraic differential independent of the local path branches. By the constancy argument of Bl\'azquez-Sanz, Casale, Freitag, and Nagloo~\cite[Lemma~3.10]{BCFN} (identically as in~\cite[\S2]{OpenAISchanuel}), the image of $dF$ on the dense Zariski-open maximal-rank locus is a fixed subspace $D \subset (\C^2)^s$.
+
+\smallskip
+\noindent\emph{Topological period / Albanese obstruction.}
+Let $\widetilde{G}$ be a smooth projective model of $G$ (by Hironaka's resolution of singularities), so the rational map $\pi = (\pi_1,\dots,\pi_s) : \widetilde{G} \to E^s$ extends to a morphism (as $E^s$ is an abelian variety). Let $Z \subset \widetilde{G}$ be the union of the polar divisors of all rational functions $u_i, v_i, B_{\mathrm{tr}, i}, x_i, y_i$ and the indeterminacy locus of $\widetilde{G} \dashrightarrow G$, and put $U := \widetilde{G}\setminus Z$. On $U$, every entry of $dF$ is a closed holomorphic $1$-form, while $w_i$ and $B_{\mathrm{tr}, i}$ are single-valued holomorphic functions. Therefore, for every closed topological $1$-cycle $\gamma \in H_1(U;\Z)$,
+\[
+  \int_\gamma dw = 0, \qquad \int_\gamma dB_{\mathrm{tr}} = 0.
+\]
+On $E$, $\alpha = dx/y$ is holomorphic and $\beta = -x\,dx/y$ (and $\tilde\beta$) has zero residue at $O$, so $\int_{\pi_{i*}\gamma}\binom{\alpha}{\beta} = \Pi \cdot [\pi_{i*}\gamma]$ depends only on the homology class $[\pi_{i*}\gamma] \in H_1(E;\Z) = \Z^2$. Hence
+\[
+  \int_\gamma (-dF) = \Pi^{-1}\int_\gamma d\ell = \Pi^{-1}\Pi\bigl([\pi_{1*}\gamma],\dots,[\pi_{s*}\gamma]\bigr) = \pi_*[\gamma] \in H_1(E^s;\Z) = (\Z^2)^s.
+\]
+Any constant linear form $\lambda \in ((\C^2)^s)^\vee$ annihilating $D$ kills $dF$ on a dense open subset of $G$, hence identically on $U$, and thus kills $\int_\gamma(-dF)$. Therefore $\pi_*(H_1(U;\Z)) \subset D \cap (\Z^2)^s$.
+
+Now $H_1(U;\Z) \to H_1(\widetilde{G};\Z)$ is surjective (by Bertini's theorem, cutting $\widetilde{G}$ by general hyperplane sections yields a smooth projective curve $C \not\subset Z$ with $H_1(C\setminus Z;\Z) \twoheadrightarrow H_1(C;\Z)$, and on $\widetilde{G}$ removing a closed subvariety of codimension $\ge 1$ surjects onto $H_1(\widetilde{G};\Z)$). Since $\pi_1 : \widetilde{G} \to E$ is nonconstant, the image of $\Alb(\widetilde{G}) \to E^s$ is a nonzero abelian subvariety $B_{\mathrm{ab}} \subset E^s$ projecting onto the first factor, and $\pi_*(H_1(\widetilde{G};\Z))$ has finite index in $H_1(B_{\mathrm{ab}};\Z)$. Every nonzero abelian subvariety $B_{\mathrm{ab}} \subset E^s$ contains an image of $E$ under an injective homomorphism $c = (c_1,\dots,c_s) : E \to E^s$ with $c \in \mathcal{O}^s\setminus\{0\}$ (taking a simple factor of $B_{\mathrm{ab}}$, which is isogenous to $E$). Hence $D \cap (\Z^2)^s$ contains a finite-index sublattice of $c \otimes_\Z \Z^2$, and by $\C$-linearity $D$ contains the entire $2$-dimensional subspace $c \otimes_\Z \C^2$.
+
+\smallskip
+\noindent\emph{Transport back to $A_x$.}
+Differentiating $\Phi u^{-1}$ at a graph point $(p, u)$ ($u = (A, B_{\mathrm{tr}})$) where $dF$ has maximal rank gives
+\[
+  (0, dF) = \Ad(u)(\omega - u^{-1}du)
+\]
+on $T_{(p,u)}G$, where $\Ad(A, B_{\mathrm{tr}})(0, X) = (0, A X)$ acts diagonally on each $2$-vector block. Since $u^{-1}du$ takes values in $\Lie H \subset A_p$ by submersivity of $\Phi|_B$, every $m \in c \otimes_\Z \C^2 \subset D$ satisfies $(0, m) \in \Ad(u) A_p$, hence
+\[
+  (0, A^{-1}m) \in A_p.
+\]
+Choose a sequence of maximal-rank graph points $(p_k, u_k) = (p_k, (A_k, B_{\mathrm{tr}, k}))$ converging to $(x, (I_2, 0))$ (possible since every analytic neighborhood of $(x, 1)$ on the graph is Zariski dense in $G$). Then $A_k^{-1} m \to I_2^{-1} m = m$. Since $\dim A_p$ is constant near $x$, the limit vector $(0, m)$ belongs to $A_x$ for every $m \in c \otimes_\Z \C^2$. Thus $\{0\}\times (c\otimes_\Z \C^2) \subset A_x$, contradicting Lemma~\ref{lem:no-trans}.
+\end{proof}
+
+\section{The elliptic Kummer image and algebraic endpoints}\label{sec:kummer}
+
+Let $Z/E_0$ be a smooth geometrically integral variety over a number field $E_0 \subset \C$ (allowing $Z = \Spec E_0$) over which $E$, $Q_0 = (\wp(\omega_1/2), 0)$, and $\End(E)$ are defined, and let $P_1,\dots,P_s : Z \to E\setminus\{O, Q_0\}$ be regular morphisms. Put $K = E_0(Z)$. On a simply connected analytic chart of $Z(\C)$, fix marked paths $\delta_i$ in $E\setminus\{O\}$ from $Q_0$ to $P_i$ with integrals $\ell_i = \int_{\delta_i}\binom{\alpha}{\beta}$.
+
+\subsection{Relative cohomology and compatible presentation}
+For each $i$, the pair $(E\setminus\{O\}, \{Q_0, P_i\})$ is a smooth affine curve relative to a smooth $0$-dimensional divisor. Its rational relative cohomology sits in the exact sequence of mixed Hodge structures
+\[
+  0 \longrightarrow \Q(0) \xrightarrow{\;\iota_i\;} H^1(E\setminus\{O\}, \{Q_0, P_i\};\Q) \longrightarrow H^1(E;\Q) \longrightarrow 0,
+\]
+using $H^1(E\setminus\{O\};\Q) \cong H^1(E;\Q)$ (since a single puncture on a compact Riemann surface adds no $H^1$-classes). Dualizing gives $V_i = H_1(E, \{Q_0, P_i\};\Q)$, with Betti-to-de-Rham comparison matrix $c_i = \begin{pmatrix}\Pi & \ell_i \\ 0 & 1\end{pmatrix}$ and connection $d + A_i$, $A_i = \begin{pmatrix}0 & -d\ell_i \\ 0 & 0\end{pmatrix}$, satisfying $dc_i + A_i c_i = 0$.
+
+Define $B^\vee$ as the quotient of $\bigoplus_{i=1}^s H^1(E\setminus\{O\}, \{Q_0, P_i\};\Q)$ by $\{(\iota_1(c_1),\dots,\iota_s(c_s)) : \sum c_i = 0\}$ (identifying all constant generators $1$; for $s=0$, put $B^\vee = \Q(0)$). Set
+\[
+  A_1 := \begin{cases}
+    H^1(E)^{\oplus 2} \oplus B^\vee & \text{(non-CM)},\\
+    H^1(E) \oplus B^\vee & \text{(CM)},
+  \end{cases}
+  \qquad A_d := \Sym^d A_1 \quad (d \ge 1).
+\]
+In the non-CM case, the two copies of $H^1(E)$ carry the columns of $A \in \GL_2$; in the CM case, the single copy of $H^1(E)$ carries the first column of $A \in T_{\mathrm{CM}}$ (which linearly determines $A$ via $A J_\tau = J_\tau A$). Homogenizing with $1 \in B^\vee$ identifies $A_d$ with the space of rational polynomials of total degree at most $d$ on $M$, with left translation $\rho(g)p(u) = p(g^{-1}u)$ and evaluation $e_0(p) = p(1)$. By construction, $A_d$, its dual, and its Tate twists are \emph{compatibly presented systems} in the sense of~\cite[\S8.1]{Est}, with weights in $[0, d]$ and nonnegative Hodge indices in $[0, d]$. Using the saturated integral lattice from $H^1(E;\Z)$ and $H^1(E\setminus\{O\}, \{Q_0, P_i\};\Z)$ and the induced monomial lattice on $A_d$, every $g = (C, h) \in M(\Z_2)$ acts by $\Z_2$-integral substitutions ($A \mapsto C^{-1}A$, $b_i \mapsto C^{-1}(b_i - h_i)$) preserving the $\Z_2$-lattice (up to a fixed finite level in the CM case if $[\mathcal{O}_k:\mathcal{O}]$ is even).
+
+\subsection{The elliptic Kummer image over function fields}
+Let $\Gamma \subset M(\Z_2)$ be the image of $\pi_1^{\text{\'et}}(Z)$ (equivalently $\Gal(\overline{K}/K)$) on $H_1(E;\Z_2) \oplus \bigoplus_i H_1(E, \{Q_0, P_i\};\Z_2)$. Translating by $-Q_0$ identifies $H_1(E, \{Q_0, P_i\};\Z_2) \cong H_1(E, \{O, P_i - Q_0\};\Z_2)$. Lifting the shifted marked path under $[2^j]: E \to E$ from $O$ gives $R_{i,j} \in E(\overline{K})$ with $2^j R_{i,j} = P_i - Q_0$, and for $g \in \Gal(\overline{K}/K)$ we have
+\[
+  g(R_{i,j}) - R_{i,j} = b_i(g) \bmod 2^j \in E[2^j] \cong (\Z/2^j\Z)^2,
+\]
+with $g$ acting on $E[2^j]$ by $A(g) \bmod 2^j$.
+
+\begin{lemma}[Elliptic Kummer image]\label{lem:density}
+Let $L := \{\lambda = (\lambda_1,\dots,\lambda_s) \in \mathcal{O}^s : \sum_{i=1}^s \lambda_i P_i \in E(K)_{\tors}\}$. Since $2 Q_0 = O$, $\lambda \in L$ iff $\sum_{i=1}^s \lambda_i(P_i - Q_0) \in E(K)_{\tors}$. For $\lambda \in L$, put $r_\lambda := \Pi^{-1}\sum_{i=1}^s \rho_{\dR}(\lambda_i)\ell_i \in \Q^2$ (where $\rho_{\dR}(\lambda_i) = \lambda_i I_2$ in the non-CM case and $\operatorname{diag}(\lambda_i, \bar\lambda_i)$ in the CM case, satisfying $\Pi^{-1}\rho_{\dR}(\lambda_i) = \rho(\lambda_i)\Pi^{-1}$), which is constant on the chart. Then the Zariski closure of $\Gamma$ over $\Q_2$ is the base change of the connected rational affine-linear subgroup
+\[
+  H := \Bigl\{(A, b) \in M : \sum_{i=1}^s \rho(\lambda_i) b_i = (A - I_2) r_\lambda \text{ for all } \lambda \in L\Bigr\}.
+\]
+This description persists under dominant finite covers with the induced marking and finite extensions of constants.
+\end{lemma}
+\begin{proof}
+If $D \ge 1$ kills $\sum \lambda_i(P_i - Q_0)$ in $E(K)$, then $D \sum \lambda_i R_{i,j} = D r_\lambda \bmod 2^j$ in $E[2^j]$; applying $g \in \Gal(\overline{K}/K)$ gives $D\sum \rho(\lambda_i) b_i(g) = (A(g) - I_2)(D r_\lambda)$, and dividing by $D$ in $\Q_2$ shows $\Gamma \subset H(\Q_2)$.
+
+For the reverse inclusion, since $Z/E_0$ is geometrically integral, $\Gal(\overline{K}/K) \twoheadrightarrow \Gal(\overline{E_0}/E_0)$. By Serre's open image theorem~\cite[Theorem~2]{Serre1972} (non-CM) or the main theorem of complex multiplication (CM), the image of $\Gal(\overline{E_0}/E_0)$ in $G_{\mathrm{red}}(\Z_2)$ is open. Hence its Zariski closure is all of $G_{\mathrm{red}}$ (connected), and there exists $g_0 \in \Gal(\overline{K}/K)$ with homothety action $A(g_0) = a_0 I_2$, $a_0 \in \Z_2^\times \setminus \{1\}$.
+
+Let $U_2 := \langle b(g) : g \in \ker A \rangle_{\Q_2} \subset V_2^s$ where $V_2 = T_2(E)\otimes_{\Z_2}\Q_2$. Since $U_2$ is $G_{\mathrm{red}}(\Q_2)$-invariant, its annihilator is generated by tuples $u = (u_1,\dots,u_s) \in (\End_{G_{\mathrm{red}}(\Q_2)}(V_2))^s$, where $\End_{G_{\mathrm{red}}(\Q_2)}(V_2)$ equals $\Q_2$ (non-CM) or $k\otimes_\Q \Q_2$ (CM, including the case where $2$ splits in $k$ so $k\otimes_\Q\Q_2 \cong \Q_2\times\Q_2$). For any such $u$ killing $U_2$, the cocycle $g \mapsto \sum u_i b_i(g)$ factors through $A(\Gamma)$. Comparing $g g_0$ and $g_0 g$ (Sah's lemma, using that $A(g_0) = a_0 I_2$ commutes with $A(g)$ and $u_i$) yields
+\[
+  \sum_{i=1}^s u_i b_i(g) = (A(g) - I_2) c_0, \qquad c_0 := (a_0 - 1)^{-1}\sum_{i=1}^s u_i b_i(g_0) \in V_2.
+\]
+Clearing a power of $2$, assume $u_i \in \mathcal{O}\otimes_\Z\Z_2$ and $c_0 \in T_2(E)$. For each $j \ge 1$, choose $u_{i,j} \in \mathcal{O}$ congruent to $u_i \bmod 2^j$. Then $Q_j := \sum_{i=1}^s u_{i,j}(R_{i,j}) - (c_0 \bmod 2^j) \in E(\overline{K})$ is fixed by $\Gal(\overline{K}/K)$, so $Q_j \in E(K)$ satisfies $2^j Q_j = \sum_{i=1}^s u_{i,j}(P_i - Q_0)$.
+
+By the Lang--N\'eron theorem~\cite{LangNeron}, $E(K)$ is a finitely generated $\mathcal{O}$-module, so $F := (E(K)/E(K)_{\tors})\otimes_\Z \Z_2$ is a finite free $\Z_2$-module. The image of $u = \lim_j u_{\bullet, j} \in (\mathcal{O}\otimes_\Z\Z_2)^s$ in $F$ is divisible by $2^j$ for every $j \ge 1$, hence vanishes in $F$. Thus $u \in L \otimes_\Z \Z_2$. Consequently $U_2$ equals the common kernel of $L$ over $\Q_2$, and translating by the open reductive image yields $\overline{\Gamma}^{\mathrm{Zar}} = H$ (connected, since $H \cong G_{\mathrm{red}} \times \ker(L)$ via $(A, b) \mapsto (A, b - (A-I_2)b_*)$ for any rational solution $b_*$ of $\sum \rho(\lambda_i) b_{*,i} = r_\lambda$). Persistence under finite covers and constant extensions follows from connectedness of $H$ and injectivity of $E(K) \hookrightarrow E(K')$.
+\end{proof}
+
+\begin{proposition}[Algebraic endpoints]\label{prop:constant}
+If $p_1,\dots,p_s \in \C\setminus\Omega$ are $k$-linearly independent modulo $\Omega$ and every $P_i = (\wp(p_i), \wp'(p_i))$ lies in $E(\Qbar)$ (including $s = 0$), then
+\[
+  \trdeg_{\Qbar}\Qbar(\omega_1,\omega_2,\eta_1,\eta_2, p_1,\dots,p_s, \zeta(p_1),\dots,\zeta(p_s)) = r_{\mathrm{red}}(E) + 2s.
+\]
+\end{proposition}
+\begin{proof}
+Apply Lemma~\ref{lem:density} at the point $Z = \Spec E_0$ (for a number field $E_0$ over which $E$, $Q_0$, $\End(E)$, and all $P_i$ are defined). By $k$-linear independence of $p_1,\dots,p_s$ modulo $\Omega$, we have $L = \{0\}$ and hence $H = M$. By~\cite[Corollary~7.2 (Fixed line test)]{Est} applied to $A_d$ with evaluation $e_0$ (whose Galois translates $e_0\rho(g)$ evaluate at $g^{-1}$ and therefore span $A_d^\vee\otimes\Q_2$ after every finite extension of $E_0$ by Zariski density of $\Gamma$ in $M$), no nonzero $\Qbar$-polynomial of degree $\le d$ vanishes at $c = (\Pi, w^*)$. Since this holds for every $d \ge 1$, the $r_{\mathrm{red}}(E) + 2s$ coordinates of $c$ are algebraically independent over $\Qbar$.
+\end{proof}
+
+\section{Fine sheets, pure weight-$1$ sub-MHS, and contact jets}\label{sec:sheets-jets}
+
+We now return to the moving endpoint $x_1 = \wp(p_1)$ of Proposition~\ref{prop:germ}. Include $x_1$ among the coordinates of a closed affine embedding of $W$. For $p$ near $x$, put $\Phi_p(w) = \Phi(p)^{-1}\Phi(w)$ and $Y_p = \Phi_p(W, p)$.
+
+\subsection{From approximate relations to $\Phi(S) \subset H_\C$ and sub-MHS $I_d$}
+Applying~\cite[\S4.1--4.2, Lemmas~4.1 and~4.2, Theorem~6.1]{Est} to $W$ and $A_d^\vee$ (with $e_0$, using that $A_d$ already has nonnegative Hodge indices), we obtain at a sequence of scales $k \to \infty$ a smooth geometrically integral cover $Z/E_k$ ($[E_k:\Q] \le k^{o(1)}$) with fine and coarse sheets approaching $x$, such that $x_1|_S$ is a submersion, $\sup_{p\in S}\|p - x\| = o(e^{-Ck})$ for every fixed $C > 0$, and every bounded-degree polynomial on $W$ with coefficients of subpower logarithmic height in a fixed number field either vanishes identically on $S$ or has modulus $\ge \exp(-k^\gamma)$ everywhere on $S$ ($0 < \gamma < 1$).
+
+Let $H = \overline{\Gamma}^{\mathrm{Zar}} \subset M$ be the subgroup from Lemma~\ref{lem:density} on $Z$, of dimension $h = r_{\mathrm{red}}(E) + 2(s - \rank_{\mathcal{O}} L)$. Write $I_d = \{p \in A_d : p|_H = 0\}$ and $Q_d = A_d/I_d$. Since $H$ is a dense open subset of an affine linear plane of dimension $h$, we have $q := \dim Q_d = \binom{d+h}{h}$. By~\cite[Theorem~6.1]{Est} applied to $A_1^\vee$ and $A_d^\vee$ with $e_0$, both $I_1$ and $I_d$ have rational bases of subpower height, and the $\Z_2$-orbit module $\langle \Gamma e_0\rangle_{\Z_2}$ has subpower index in $Q_d^\vee\otimes\Z_2$.
+
+\begin{lemma}[Branch inclusion and sub-MHS property]\label{lem:sheet-mhs}
+For all sufficiently large $k$, we have $\Phi(S) \subset H_\C$, and hence $\Phi_p(S, p) \subseteq (H_\C, 1)$ for every $p \in S$. Moreover, $I_d \subset A_d$ is a $\Gamma$-stable sub-mixed Hodge structure throughout $S$.
+\end{lemma}
+\begin{proof}
+From a subpower rational basis of $I_1$, we obtain a subpower basis of $L \otimes \Q$ and corresponding $r_\lambda \in \Q^2$ of subpower height satisfying $\sum_{i=1}^s \rho_{\dR}(\lambda_i)\ell_i = \Pi r_\lambda$ on $S$. On $S$, the linear polynomial
+\[
+  P_\lambda(T, w) := \sum_{i=1}^s \rho_{\dR}(\lambda_i) w_i - T r_\lambda
+  = \sum_{i=1}^s \rho_{\dR}(\lambda_i)(w_i - \ell_i) + (\Pi - T) r_\lambda
+\]
+(where $\rho_{\dR}(\lambda_i) = \lambda_i I_2$ in the non-CM case and $\operatorname{diag}(\lambda_i, \bar\lambda_i)$ in the CM case, with entries in the fixed number field $k$) has subpower logarithmic coefficient height and modulus $o(e^{-Ck})$ on $S$ for every fixed $C > 0$. By the gap~\cite[Lemma~4.1]{Est}, $P_\lambda(T, w) \equiv 0$ on $S$ for large $k$. Subtracting $\sum \rho_{\dR}(\lambda_i)\ell_i - \Pi r_\lambda = 0$ and multiplying on the left by $\Pi^{-1}$ (using $\Pi^{-1}\rho_{\dR}(\lambda_i) = \rho(\lambda_i)\Pi^{-1}$) yields $\sum \rho(\lambda_i)\Pi^{-1}(w_i - \ell_i) = (\Pi^{-1}T - I_2) r_\lambda$, i.e., $\Phi(S) \subset H_\C$.
+
+For the sub-MHS property, let $W_\lambda \subset A_1$ be the $2$-dimensional $\Q$-subspace spanned by the two components of $E_\lambda(A, b) := \sum_{i=1}^s \rho(\lambda_i) b_i - (A - I_2) r_\lambda$. Under Betti-to-de-Rham comparison $\rho(c)$ (which substitutes $A \mapsto \Pi^{-1}A$, $b_i \mapsto \Pi^{-1}(b_i - \ell_i)$), the constant term cancels identically on $S$:
+\[
+  \rho(c) E_\lambda(A, b) = \Pi^{-1}\Bigl(\sum_{i=1}^s \rho_{\dR}(\lambda_i) b_i - A r_\lambda\Bigr),
+\]
+because $\sum \rho_{\dR}(\lambda_i)\ell_i = \Pi r_\lambda$ and $\rho(\lambda_i)\Pi^{-1} = \Pi^{-1}\rho_{\dR}(\lambda_i)$. Thus the $\Q$-linear map $H^1(E;\Q) \to W_\lambda$ sending the Betti basis to the two components of $E_\lambda$ is a morphism of mixed Hodge structures (identifying $W_\lambda \cong H^1(E)$ as a pure weight-$1$ sub-MHS of $A_1$ throughout $S$). Completing a basis of $I_1$ to affine coordinates on $M$ shows $I_d = \sum_{\lambda} W_\lambda \cdot A_{d-1}$, so $I_d$ is a $\Gamma$-stable sub-MHS of $A_d$ throughout $S$.
+\end{proof}
+
+\subsection{Uniform order of contact and transverse jet filtration}
+For any $p \in W(\C)$, the normalized comparison map is
+\[
+  \Phi_p(w) = \Phi(p)^{-1}\Phi(w)
+  = \Bigl(T(p)^{-1} T(w),\; T(p)^{-1}\bigl(w_{\mathrm{coord}}(w) - w_{\mathrm{coord}}(p) - (\ell(w) - \ell(p))\bigr)\Bigr),
+\]
+where $\ell_i(w) - \ell_i(p) = \int_{P_i(p)}^{P_i(w)}\binom{\alpha}{\beta}$. Since $y_i(p) \ne 0$ on $W$, $x_i - x_i(p)$ is a local algebraic coordinate on $E$ near $P_i(p)$, and $1/y_i$, $-x_i/y_i$ have algebraic power series whose coefficients are regular over $\Qbar$ in $p$; termwise integration introduces only rational denominators. Thus all Taylor coefficients of $\Phi_p(w)$ in \'etale coordinates on $W$ are regular over $\Qbar$ in $p$.
+
+Repeating~\cite[Lemmas~5.1 and~5.2]{OpenAISchanuel} verbatim on the affine-linear family of subgroups $H \subset M_\C$ of the form $\sum_{i=1}^s \rho(\Lambda_{ji}) b_i = (A - I_2) r_j$ (parametrized by rank-$c$ matrices $\Lambda$ and $r_j \in \C^2$, with $h = r_{\mathrm{red}}(E) + 2(s-c)$):
+\begin{enumerate}
+  \item \emph{Uniform contact and constructibility:} If $(H, 1) \not\subseteq Y_p$, then $\dim_\C \mathcal{O}/(J_H + J_Y + \mathfrak{m}^j) \le C_1 j^{h-1}$ for all $j \ge 1$ with $C_1$ independent of $p, H, j$; and the set of $p \in W(\C)$ admitting $(H, v)$ with $(H, 1) \subseteq Y_p$, $\omega_p(v) \in \Lie H$, $dx_1(v) \ne 0$ is constructible over $\Qbar$.
+  \item \emph{Transverse jet filtration:} For fixed $d, n \ge 1$, let $\mathcal{T}$ be the set of monomials of degree $< n$ in the chosen \'etale coordinates on $W$, and form $U = A_d \oplus A_d^{\mathcal{T}}$ with the algebraic transverse filtration $F^j(p)$ defined by vanishing of $\lambda_w(P, (P_T)) = P(1) + \sum_{T\in\mathcal{T}} T(w) P_T(1)$ in the $\rho(\sigma)$-frame to order $\ge j$ at $w = p$. On a fine sheet $S$ with chain $B_0 = I_d \oplus I_d^{\mathcal{T}} \subseteq B_1 = A_d \oplus I_d^{\mathcal{T}} \subseteq U$ ($B_1/B_0 = Q_d$), the induced filtration $(F'_p)^j$ on $Q_{d,\C}$ equals $\ker\bigl(Q_{d,\C} \to \mathcal{O}/(J_H + J_Y + \mathfrak{m}^j)\bigr)$, and $(F'_p)^1 = \ker e_0$.
+\end{enumerate}
+
+\section{General Deligne splitting, mean jet order, and proof of Theorems~\ref{thm:diff-elliptic} and~\ref{thm:varying-E}}\label{sec:finish}
+
+\begin{proposition}[Mean jet order bound]\label{prop:mean}
+There is $\eta_0 = \eta_0(\beta_+) > 0$ independent of $d, n$ such that for each fixed $d, n$, eventually throughout the fine sheets $S$,
+\[
+  \frac{h(F'_p)}{q} := \frac{1}{q}\sum_{j=1}^n \dim (F'_p)^j \;\le\; \frac{3 - \eta_0}{2\eta_0}\, d.
+\]
+\end{proposition}
+\begin{proof}
+We verify the hypotheses of~\cite[Proposition~7.1 (Mean order bound)]{Est} for $Q = Q_d = B_1/B_0$, active flag $F$, dormant Hodge flag $G$, and integral row $e_0$, with absolute weights and Hodge indices bounded by $a_* = d$:
+\begin{itemize}
+  \item \emph{Chain and sub-MHS stability:} By Lemma~\ref{lem:sheet-mhs} and~\cite[Theorem~6.1]{Est}, $B_0 \subset B_1 \subset U$ are rational subspaces of subpower height, $\Gamma$-stable, and sub-MHS throughout $S$. Integral elimination yields weight-adapted subpower bases and lifts.
+  \item \emph{General Deligne bigrading and tempered dormant frame:} Unlike the Hodge--Tate case of~\cite[\S6.2]{OpenAISchanuel}, $U$ has both even and odd weights $0 \le m \le d$. By Deligne's canonical splitting~\cite[Lemmas~1.2.8, 1.2.11, (1.2.10.1)]{DeligneII}, $U_\C = \bigoplus_{p,q} I^{p,q}$ satisfies $W_m(U_\C) = \bigoplus_{p+q \le m} I^{p,q}$ and $G^r(U_\C) = \bigoplus_{p \ge r} I^{p,q}$. By functoriality and strictness~\cite[Theorem~2.3.5(ii)--(iii)]{DeligneII}, this bigrading respects the chain: $I^{p,q}(B_\nu) = B_{\nu,\C} \cap I^{p,q}(U)$ ($\nu = 0,1$). Choose orthonormal bases in each $I^{p,q}$ adapted to $B_0 \cap I^{p,q} \subset B_1 \cap I^{p,q} \subset I^{p,q}$. Because $P_i(p) \to P_i(x) \in E(\C)\setminus\{O, Q_0\}$ as $p \to x$, the ambient summands $I^{p,q}$ vary continuously and converge to a direct sum at $x$, so the combined frame and its inverse remain uniformly bounded. In moving coordinates~\cite[\S5.2a]{Est}, rescaling each basis vector of weight $m = p+q$ by $2^{d_m} \asymp k^{-m/2}$ multiplies every $(m', m)$-entry (with $m' \le m$ by weight-adaptation) by $O(k^{(m'-m)/2}) = O(1)$, and likewise for the inverse. Thus the dormant frame is tempered in moving coordinates and adapted simultaneously to $G$ and $B_0 \subset B_1 \subset U$.
+  \item \emph{Active flag and packet transport:} Replacing $\rho(c)^{-1}F$ by $\rho(\sigma)^{-1}F$ before intersecting with the chain perturbs the active flag by $o(e^{-Ck})$ for every fixed $C > 0$, yields $(F'_p)$ on $Q_d$, and gives a simultaneously adapted $\exp(O(k^\gamma))$-tempered frame via the gap~\cite[Lemma~4.1]{Est} verbatim as in~\cite[\S6.2]{OpenAISchanuel}. Selecting $q$ elements $g_i \in \Gamma$ with $e_i = e_0\rho(g_i)$ of subpower index in $Q_d^\vee\otimes\Z_2$ and applying~\cite[Lemma~4.2]{Est} to the depth-$m$ marking cover ($m = \lfloor\epsilon\log_2 k\rfloor$) supplies the conjugate packets, and~\cite[Proposition~7.1]{Est} yields $\limsup_{k\to\infty} h(F'_p)/q \le \frac{3-\eta_0}{2\eta_0} d$. Constancy of the step dimensions on each connected sheet extends the bound uniformly across $S$.
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:germ} and Theorem~\ref{thm:diff-elliptic}]
+Choose an integer $L > (3 - \eta_0)/(2\eta_0)$ and set $n = Ld$. If $(H, 1) \not\subseteq Y_p$, the contact bound gives
+\[
+  \frac{h(F'_p)}{q} \;\ge\; n - \frac{C_1\sum_{j=1}^n j^{h-1}}{\binom{d+h}{h}} \;\ge\; Ld - C_1 h! L^h,
+\]
+which exceeds $\frac{3-\eta_0}{2\eta_0} d$ for $d$ sufficiently large (uniformly over the finitely many $h \le r_{\mathrm{red}}(E) + 2s$). Taking $k$ large contradicts Proposition~\ref{prop:mean}, so $(H, 1) \subseteq Y_p$ on $S$. Since $x_1|_S$ is a submersion, some $v \in T_p S$ has $dx_1(v) \ne 0$ and $\omega_p(v) \in \Lie H$ (by $\Phi_p(S, p) \subseteq (H_\C, 1)$). By Chevalley constructibility, the locus of $p \in W$ admitting such $(H, v)$ is constructible over $\Qbar$ and contains points converging to the generic point $x$, hence contains $x$ itself. This proves Proposition~\ref{prop:germ}, and Section~\ref{sec:albanese} completes Theorem~\ref{thm:diff-elliptic} and Corollary~\ref{cor:elliptic-schanuel}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:varying-E}]
+Let $E/\C$ have transcendental $j(E) = 1728 g_2^3/\Delta \notin \Qbar$, and let $W$ be a smooth affine open in the $\Qbar$-locus of $x = (g_2, g_3, \omega_1, \omega_2, \eta_1, \eta_2)$ with $\Delta \ne 0$ and $\det T \ne 0$. Include $j$ among the affine coordinates of $W$. Over $W$ we have the smooth projective universal Weierstrass curve $\mathcal{E} \to W$, so $H^1(\mathcal{E}/W)$ is a compatibly presented pure weight-$1$ variation of Hodge structure with Gauss--Manin connection $d + A_{\mathrm{GM}}$ ($A_{\mathrm{GM}}$ algebraic over $\Qbar$) and comparison matrix $\Pi(w) \in \GL_2(\C)$ satisfying $d\Pi + A_{\mathrm{GM}}\Pi = 0$.
+
+Set $M = \GL_2$, $A_1 = H^1(\mathcal{E}/W)^{\oplus 2} \oplus \Q(0)$, $A_d = \Sym^d A_1$, and $\Phi(w) = \Pi(w)^{-1}T(w) \in \GL_2(\C)$, so $\omega = \Phi^{-1}d\Phi = T^{-1}(dT + A_{\mathrm{GM}} T)$ is algebraic over $\Qbar$. On every fine sheet $S$, $j|_S$ is a submersion, so $\mathcal{E}_{E_k(Z)}$ is non-isotrivial. By Igusa's theorem~\cite[Theorem~1]{Igusa1959} the geometric $2$-adic monodromy is open in $\SL_2(\Z_2)$, and its determinant is the $2$-adic cyclotomic character $\chi$ (infinite over $E_k$), so $\Gamma \subset \GL_2(\Z_2)$ is open and $H = \overline{\Gamma}^{\mathrm{Zar}} = \GL_2$ ($\dim H = 4$, $I_d = 0$, $Q_d = A_d$, $q = \binom{d+4}{4}$).
+
+For $p \in W(\C)$, $\Phi_p(w) = T(p)^{-1}\bigl(\Pi(p)\Pi(w)^{-1}\bigr)T(w)$, where $\Pi(p)\Pi(w)^{-1}$ is the horizontal transport of $d + A_{\mathrm{GM}}$ from $w$ to $p$; its Taylor coefficients in \'etale coordinates are therefore regular over $\Qbar$ in $p$. Applying the uniform contact bound, transverse jet filtration on $U = A_d \oplus A_d^{\mathcal{T}}$ (with trivial chain $B_0 = 0 \subset B_1 = A_d$), and Proposition~\ref{prop:mean} yields $(\GL_2, I_2) \subseteq Y_p$ on $S$, which transfers to $(\GL_2, I_2) \subseteq \Phi(W, x)$ by constructibility. Since $\Phi : (W, x) \to (\GL_2, I_2)$ is analytic and locally surjective onto an open neighborhood of $I_2$, we conclude
+\[
+  \trdeg_{\Qbar}\Qbar(g_2, g_3, \omega_1, \omega_2, \eta_1, \eta_2) = \dim W \ge \dim \GL_2 = 4. \qedhere
+\]
+\end{proof}
+
+\begin{remark}[Scope and open frontiers]\label{rem:scope}
+The present paper leaves open: (1) the full Elliptic Schanuel Conjecture for $s \ge 1$ when $j(E)$ is transcendental (where $\Pi(w)$ is nonconstant on $G$ and carries nontrivial $\SL_2(\Z)$ Gauss--Manin monodromy); (2) the non-split semi-elliptic conjecture involving Weierstrass $\sigma$-functions and Serre's third-kind integrals; and (3) higher-dimensional abelian varieties. The split semi-elliptic extension $\Gm^r \times E^s$ over $\Qbar$~\cite[Conjecture~2.5]{BertolinWaldschmidt2025} introduces a single fixed Weil-pairing quadric $a - \det(A) = 0$ (spanning $\Q(-1) \subset A_2$) and is a natural next target.
+\end{remark}
+
+\begin{thebibliography}{99}
+
+\bibitem{Andre2004}
+Y.~Andr\'e, \emph{Une introduction aux motifs (motifs purs, motifs mixtes, p\'eriodes)},
+Panoramas et Synth\`eses \textbf{17}, Soc. Math. France, 2004.
+
+\bibitem{Bertolin2002}
+C.~Bertolin, \emph{P\'eriodes de $1$-motifs et transcendance},
+J. Number Theory \textbf{97} (2002), 204--221.
+
+\bibitem{BertolinWaldschmidt2025}
+C.~Bertolin and M.~Waldschmidt,
+\emph{Variations on Schanuel's Conjecture for elliptic and quasi-elliptic functions I: the split case},
+Hardy--Ramanujan J. \textbf{48} (2025/2026), \texttt{arXiv:2504.14048}.
+
+\bibitem{BCFN}
+D.~Bl\'azquez-Sanz, G.~Casale, J.~Freitag, and J.~Nagloo,
+\emph{A differential approach to Ax--Schanuel, I},
+Ann. of Math. (2), to appear, \texttt{arXiv:2102.03384v5}.
+
+\bibitem{DeligneII}
+P.~Deligne, \emph{Th\'eorie de Hodge II},
+Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{40} (1971), 5--57.
+
+\bibitem{DeligneIII}
+P.~Deligne, \emph{Th\'eorie de Hodge III},
+Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{44} (1974), 5--77.
+
+\bibitem{Igusa1959}
+J.~Igusa, \emph{Fibre systems of Jacobian varieties. III. Fibre systems of elliptic curves},
+Amer. J. Math. \textbf{81} (1959), 453--476.
+
+\bibitem{Jossen}
+P.~Jossen, \emph{On the Mumford--Tate conjecture for $1$-motives},
+Invent. Math. \textbf{195} (2014), 393--439.
+
+\bibitem{LangNeron}
+S.~Lang and A.~N\'eron, \emph{Rational points of abelian varieties over function fields},
+Amer. J. Math. \textbf{81} (1959), 95--118.
+
+\bibitem{Est}
+OpenAI, \emph{Monodromy and algebraic relations among periods},
+OpenAI Math Release preprint, December 11, 2026,
+\url{https://github.com/openai/math/tree/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026}.
+
+\bibitem{OpenAISchanuel}
+OpenAI, \emph{Schanuel's conjecture},
+OpenAI Math Release preprint, December 11, 2026,
+\url{https://github.com/openai/math/tree/main/preprints/Schanuels-conjecture-December-11-2026}.
+
+\bibitem{PEMS2026}
+\emph{Algebraic independence of values of Weierstrass elliptic and zeta functions},
+Proc. Edinb. Math. Soc. \textbf{69} (2026), no.~4, 1--33.
+
+\bibitem{Serre1972}
+J.-P.~Serre, \emph{Propri\'et\'es galoisiennes des points d'ordre fini des courbes elliptiques},
+Invent. Math. \textbf{15} (1972), 259--331.
+
+\bibitem{Waldschmidt2004}
+M.~Waldschmidt, \emph{Open Diophantine problems},
+Mosc. Math. J. \textbf{4} (2004), 245--305.
+
+\bibitem{Waldschmidt2025}
+M.~Waldschmidt, \emph{Schanuel property for elliptic and quasi-elliptic functions},
+Hardy--Ramanujan J. \textbf{48} (2025/2026), \texttt{arXiv:2504.14041}.
+
+\end{thebibliography}
+\end{document}

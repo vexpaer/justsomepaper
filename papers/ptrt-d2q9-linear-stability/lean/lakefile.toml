@@ -1,0 +1,7 @@
+name = "PTRTStability"
+version = "0.1.0"
+defaultTargets = ["PTRTStability"]
+
+
+[[lean_lib]]
+name = "PTRTStability"

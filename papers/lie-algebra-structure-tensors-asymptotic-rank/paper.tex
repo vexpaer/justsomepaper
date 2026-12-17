@@ -1,0 +1,291 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage[margin=1in]{geometry}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\gl}{\mathfrak{gl}}
+\newcommand{\slalg}{\mathfrak{sl}}
+\newcommand{\so}{\mathfrak{so}}
+\newcommand{\spalg}{\mathfrak{sp}}
+\newcommand{\su}{\mathfrak{su}}
+\newcommand{\g}{\mathfrak{g}}
+\newcommand{\kalg}{\mathfrak{k}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\rk}{\operatorname{R}}
+\newcommand{\brk}{\underline{\operatorname{R}}}
+\newcommand{\ark}{\widetilde{\operatorname{R}}}
+\newcommand{\asub}{\widetilde{\operatorname{Q}}}
+
+
+\title{Root-Line Restrictions, Asymptotic Rank, and SLOCC Irreversibility of Lie Tensors}
+\author{Ximing Wang}
+\date{December 14, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every complex simple Lie algebra of dimension $d$ and rank $r$, the Cartan tensor has asymptotic subrank between $d-r+1$ and $d$: one regular Cartan direction, together with all root spaces, gives a tight restriction of full asymptotic subrank in its format. For $\slalg_n$, the full tensor has asymptotic rank strictly greater than $n^2-1$ for $n\ge3$. Its genuinely tight root-line restriction also has asymptotic rank strictly greater than its own local dimension for $n\ge5$. The rank bounds use the equilateral tensor spectral point and a parabolic block degeneration. Explicit isotropic-grading bounds give further orthogonal and symplectic cases. For the three classical series, with $N$ the defining representation dimension, the ratio of logarithmic asymptotic rank and subrank converges to $\omega(\C)/2$ (numerically $9/8$ using the cited November matrix-multiplication result). This limit is not an exact formula for individual SLOCC conversion rates. These proofs are not formalized in Lean.
+\end{abstract}
+
+\section{Scope and spectral input}
+Write $T_{\g}(x,y,z)=\kappa([x,y],z)$ for the Cartan three-form associated with a nondegenerate invariant form on a complex simple Lie algebra. Its tensor invariants agree with those of the bracket by the identification $\g\cong\g^*$. In the classical matrix realizations we use the trace pairing. Earlier work on the $\slalg_n$ bracket includes Conner--Gesmundo--Landsberg--Ventura~\cite{CGLVsl}; Chang--Gesmundo--Zuiddam~\cite{CGZLie} treats geometric rank and border subrank (distinct from asymptotic subrank). The base tensor $T_{\slalg_2}$ is the three-dimensional alternating tensor. We use its asymptotic subrank $3$, which follows from the tight support on permutations of $(1,2,3)$ and their uniform distribution. We do not claim its asymptotic rank exceeds $3$.
+
+The equilateral spectral point $\phi$ on third-order tensors, with wire weights $3/4$, gives $\phi(\langle a,b,c\rangle)=(abc)^{3/4}$ for the rectangular matrix multiplication tensor~\cite{OpenAI379,OpenAIomega,ZhouGeometry}. For clarity, the equal weights also follow by taking a maximizing spectral point for $\langle2,2,2\rangle$: the square exponent $9/4$ gives total wire weight $9/4$, and the uniform three-site mass saturates Zhou's mass inequality. First variation forces each distance-row sum to equal $3/2$, hence each wire weight is $3/4$. Multiplicativity and comparison with dyadic dimensions give the stated evaluation on arbitrary positive integer side lengths. We use one fixed spectral point throughout the recursions, not a different maximizer in each block.
+
+A tight \emph{block support} is not the same as a tight tensor. The full Cartan tensor is not tight for a complex simple Lie algebra of rank at least two (Proposition~\ref{prop:not-tight}). It witnesses the broader concise-format phenomenon, not a counterexample in the tight class. The root-line restriction is tight in its actual coordinate bases. No claim is made to a first general refutation of either historical formulation.
+
+\section{Preliminaries and the Tight 7-Block Degeneration Lemma}
+
+Let $T \in U \otimes V \otimes W$ be a $3$-tensor over $\C$. Its tensor rank is $\rk(T)$, its asymptotic rank is $\ark_{\C}(T) = \lim_{N\to\infty} \rk(T^{\otimes N})^{1/N}$, and its asymptotic subrank is $\asub_{\C}(T) = \lim_{N\to\infty} \operatorname{Q}(T^{\otimes N})^{1/N}$, where $\operatorname{Q}(T)$ is the largest $r$ such that the unit tensor $\langle r\rangle = \sum_{i=1}^r e_i^{\otimes 3}$ restricts from $T$ ($\langle r\rangle \le T$).
+Strassen's asymptotic spectrum $\Delta(\mathcal{T}_{\C})$ consists of all maps $\phi : \mathcal{T}_{\C} \to \R_{\ge 0}$ that are additive under $\oplus$, multiplicative under $\otimes$, monotone under restriction $\le$ (and hence degeneration $\trianglelefteq$), and normalized by $\phi(\langle r\rangle) = r$. Every $\phi \in \Delta(\mathcal{T}_{\C})$ satisfies $\asub_{\C}(T) \le \phi(T) \le \ark_{\C}(T)$~\cite{Strassen1988,CVZUniversal}.
+
+\begin{lemma}[Tight $7$-Block $\Z$-Graded Spectral Bound]\label{lem:7block}
+Let $T \in (\bigoplus_{d \in \{-1,0,+1\}} V_d)^{\otimes 3}$ be a $3$-tensor supported on the tight $7$-point set
+\[
+S \;=\; \{(d_1, d_2, d_3) \in \{-1, 0, +1\}^3 : d_1 + d_2 + d_3 = 0\} \;=\; \{(0,0,0)\} \cup S_3\cdot(-1,0,+1).
+\]
+Suppose $\phi \in \Delta(\mathcal{T}_{\C})$ satisfies $\phi(T_{0,0,0}) \ge A \ge 0$ and $\phi(T_{\sigma(-1,0,+1)}) \ge B > 0$ for every permutation $\sigma \in S_3$. Then
+\begin{equation}\label{eq:fAB}
+\phi(T) \;\ge\; f(A, B) \;:=\;
+\begin{cases}
+A + 2 B^{3/2} A^{-1/2}, & \text{if } A > B, \\
+3 B, & \text{if } A \le B.
+\end{cases}
+\end{equation}
+Moreover, $f(A, B)$ is nondecreasing in both $A$ and $B$ on $\R_{\ge 0} \times \R_{>0}$, and strictly increasing in $A$ for $A > B$.
+\end{lemma}
+
+\begin{proof}
+Since $d_1 + d_2 + d_3 = 0$ on $S$ and the coordinate maps $\{-1,0,+1\} \to \Z$ are injective, $S$ is a tight support in the sense of Strassen~\cite{Strassen1991}.
+For $p_0\in[0,1]$ (restrict to $p_0=0$ if $T_{0,0,0}=0$), define the symmetric probability distribution $P \in \mathcal{P}(S)$ by $P(0,0,0) = p_0$ and $P(\sigma(-1,0,+1)) = (1 - p_0)/6$ for each $\sigma \in S_3$. Its three marginals are identical:
+\[
+P_1 = P_2 = P_3 = \Bigl(\frac{1 + 2p_0}{3},\; \frac{1 - p_0}{3},\; \frac{1 - p_0}{3}\Bigr) \quad \text{on } (0, +1, -1).
+\]
+Crucially, let $Q \in \mathcal{P}(S)$ be \emph{any} probability distribution on $S$ having marginals $(P_1, P_2, P_3)$. Because every $s \in S \setminus \{(0,0,0)\}$ contains the entry $-1$ in exactly one coordinate while $(0,0,0)$ contains no $-1$, summing the $-1$ marginal probabilities across the three modes gives
+\[
+\sum_{s \in S \setminus \{(0,0,0)\}} Q(s) \;=\; P_1(-1) + P_2(-1) + P_3(-1) \;=\; 1 - p_0,
+\]
+and therefore $Q(0,0,0) = p_0$ identically for all $Q$ compatible with $(P_1, P_2, P_3)$. By symmetry, $P$ is the unique maximum-entropy distribution on $S$ with marginals $(P_1, P_2, P_3)$.
+Here is the laser step explicitly. Take rational $p_0$ and a multiple $N$ of all denominators of $P$. In $T^{\otimes N}$ retain only site sequences of the three marginal types. Form the scalar support tensor of the remaining block pattern. It is tight (encode degree sequences in a sufficiently large radix). The orbit, under simultaneous coordinate permutations, of a joint-type-$P$ sequence triple gives a distribution uniform on each marginal type class. Those three classes have the same cardinality $M_N$. Strassen's tight-support theorem gives asymptotic \emph{monomial} subrank $M_N$ for that scalar tensor~\cite{Strassen1991,CVZGraph}. The corresponding induced matchings in its powers lift to restrictions of powers of the block tensor: they keep whole block sites, with distinct sites in each mode and no extra surviving block triples. All surviving blocks have the same zero-block frequency $p_0$ by the marginal count above, and their remaining block values are bounded below by $B$. Additivity and multiplicativity of $\phi$ give
+\[
+ \phi(T)\ge M_N^{1/N} A^{p_0}B^{1-p_0}.
+\]
+Taking $N\to\infty$ and then all real $p_0$ gives the entropy bound with $M_N^{1/N}\to\exp(H(P_1))$, where
+$H(P_1)=-\frac{1+2p_0}{3}\ln\frac{1+2p_0}{3}-\frac{2(1-p_0)}3\ln\frac{1-p_0}3$ (with $0\ln0=0$). If $p_0=0$ no positive lower bound on the all-zero block is needed.
+
+If $A=0$, the off-diagonal distribution alone gives $3B$. For $A>0$, differentiating $g(p_0) := H(P_1) + p_0 \ln A + (1 - p_0)\ln B$ with respect to $p_0 \in (0, 1)$ gives
+\[
+g'(p_0) \;=\; \frac{2}{3}\ln\!\Bigl(\frac{1 - p_0}{1 + 2p_0}\Bigr) + \ln\!\Bigl(\frac{A}{B}\Bigr),
+\]
+which is strictly decreasing in $p_0$.
+If $A \le B$, then $g'(p_0) < 0$ on $(0, 1)$, so the maximum is attained at $p_0 = 0$, yielding $\exp(H(1/3,1/3,1/3)) B = 3B$.
+If $A > B$, setting $r := (B/A)^{3/2} \in (0, 1)$, the unique stationary point is $p_0^* = \frac{1 - r}{1 + 2r} \in (0, 1)$, with marginals $P_1(0) = \frac{1}{1+2r}$ and $P_1(\pm 1) = \frac{r}{1+2r}$. Substituting $p_0^*$ into $g$ gives
+\[
+H(P_1) = \ln(1 + 2r) - \frac{2r}{1 + 2r}\ln r, \qquad
+p_0^* \ln A + (1 - p_0^*)\ln B = \ln A + \frac{3r}{1 + 2r}\cdot\frac{2}{3}\ln r.
+\]
+The $\ln r$ terms cancel identically, leaving $\exp(g(p_0^*)) = A(1 + 2r) = A + 2 B^{3/2} A^{-1/2}$.
+Finally, $\partial_A f = 1 - (B/A)^{3/2} > 0$ and $\partial_B f = 3 B^{1/2} A^{-1/2} > 0$ for $A > B$, establishing monotonicity.
+\end{proof}
+
+\section{Parabolic rank bounds for $\slalg_n$}
+
+For $n \ge 2$, the Lie algebra $\gl_n(\C)$ has structure tensor $T_{\gl_n}(X, Y, Z) = \tr([X, Y] Z)$. Since $\gl_n(\C) = \slalg_n(\C) \oplus \C I_n$ and $[I_n, \cdot] = 0$, $\tr([X,Y] I_n) = 0$, we have $T_{\gl_n} \cong T_{\slalg_n} \oplus 0_{1\times 1\times 1}$. Thus $\phi(T_{\slalg_n}) = \phi(T_{\gl_n})$ and $\ark_{\C}(T_{\slalg_n}) = \ark_{\C}(T_{\gl_n})$.
+
+\begin{proposition}[Parabolic $(a, b)$ $3$-Grading of $\gl_{a+b}$]\label{prop:gl-parabolic}
+Let $n = a + b$ with integers $1 \le a \le b$. Decompose $\gl_{a+b}(\C) = \g_{-1} \oplus \g_0 \oplus \g_{+1}$ into block matrices
+\[
+\g_0 = \begin{pmatrix} \gl_a & 0 \\ 0 & \gl_b \end{pmatrix}, \qquad
+\g_{+1} = \begin{pmatrix} 0 & \C^{a\times b} \\ 0 & 0 \end{pmatrix}, \qquad
+\g_{-1} = \begin{pmatrix} 0 & 0 \\ \C^{b\times a} & 0 \end{pmatrix}.
+\]
+Then $T_{\gl_{a+b}}$ is supported on the tight $7$-point set $S = \{d_1 + d_2 + d_3 = 0\}$, its $(0,0,0)$ block is $T_{\gl_a} \oplus T_{\gl_b}$, and each of its six blocks on $S_3\cdot(-1,0,+1)$ restricts to the matrix multiplication tensor $\langle a, b, b\rangle$.
+\end{proposition}
+
+\begin{proof}
+Since $[\g_i, \g_j] \subseteq \g_{i+j}$ and $\tr(\g_k) = 0$ for $k \neq 0$, the trilinear form $\tr([X,Y]Z)$ vanishes unless $d_1 + d_2 + d_3 = 0$.
+On $(0,0,0)$, the block-diagonal algebra $\g_0 = \gl_a \oplus \gl_b$ splits directly, so $T_{0,0,0} = T_{\gl_a} \oplus T_{\gl_b}$.
+On $(-1, 0, +1)$, take $X = \begin{psmallmatrix} 0 & 0 \\ B & 0 \end{psmallmatrix} \in \g_{-1}$, $Y = \begin{psmallmatrix} Z_{11} & 0 \\ 0 & Z_{22} \end{psmallmatrix} \in \g_0$, and $Z = \begin{psmallmatrix} 0 & C \\ 0 & 0 \end{psmallmatrix} \in \g_{+1}$. Direct matrix multiplication yields
+\[
+\tr([X, Y] Z) \;=\; \tr(B Z_{11} C) - \tr(Z_{22} B C).
+\]
+Restricting to $Z_{11} = 0$ leaves $-\tr(Z_{22} B C)$ with $Z_{22} \in \C^{b\times b}$, $B \in \C^{b\times a}$, $C \in \C^{a\times b}$, which is isomorphic (up to sign) to $\langle a, b, b\rangle$. By total antisymmetry of $\tr([X,Y]Z)$, all six permutations of $(-1,0,+1)$ are isomorphic to this block up to mode permutation and sign, hence each restricts to a permutation of $\langle a, b, b\rangle$.
+\end{proof}
+
+Define the sequence $L(n)$ recursively by $L(1) = 0$, $L(2) = 3$, and for $n \ge 3$,
+\begin{equation}\label{eq:L-rec}
+L(n) \;:=\; \max_{1 \le a \le \lfloor n/2\rfloor} f\!\Bigl(L(a) + L(n-a),\; \bigl(a(n-a)^2\bigr)^{3/4}\Bigr).
+\end{equation}
+
+
+\begin{theorem}\label{thm:sln-all-n}
+For $n\ge3$, the recursion~\eqref{eq:L-rec} with $L(1)=0$ and $L(2)=3$ satisfies
+\[
+ \ark_\C(T_{\slalg_n})\ge\phi(T_{\slalg_n})\ge L(n)>\max(n^2-1,\tfrac{2}{3}n^{9/4}).
+\]
+In particular $L(3)=3+2^{13/4}/\sqrt3>8$. For each $0<\theta\le 1/2$, put $u=\theta^{9/4}+(1-\theta)^{9/4}$ and $B=(\theta(1-\theta)^2)^{3/4}$. Then
+\[
+ \liminf_{n\to\infty} L(n)/n^{9/4}
+ \ \ge\ B\left(\frac{2}{(1-u)\sqrt u}\right)^{2/3}.
+\]
+At $\theta=7/32$ this exceeds $0.7714$.
+\end{theorem}
+\begin{proof}
+The block restriction and Lemma~\ref{lem:7block} give the recurrence by induction, using the subrank baseline for $n=2$. The split $(1,2)$ gives the displayed value for $n=3$. If $m\ge3$, then $m^2-1>m^{3/2}$, and $(1,m)$ gives
+\[
+ L(m+1)\ge f(m^2-1,m^{3/2})>m^2-1+2m^{5/4}>(m+1)^2-1.
+\]
+The last inequality is checked at $m=3$ and follows thereafter since $2m^{5/4}-2m$ is increasing. To get the power bound uniformly, choose $a=\lfloor(n+1)/3\rfloor$, $t=a/n\in[1/4,2/5]$ for $n\ge3$. Then $t(1-t)^2\ge9/64$ (the minimum is at one endpoint), and $f(A,B)\ge3B$ gives $L(n)/n^{9/4}\ge3(9/64)^{3/4}>2/3$. For the asymptotic constant, $c=\liminf L(n)/n^{9/4}$ is finite by $L(n)\le\phi(T_{\gl_n})\le2n^{9/4}$, the latter by the two trace products. In the split $a=\lfloor\theta n\rfloor$, monotonicity and continuity give $c\ge f(cu,B)\ge3B$. Since $u\ge 2^{-5/4}>1/3$, one has $cu>B$; rearranging $c\ge cu+2 B^{3/2}/\sqrt{cu}$ gives the stated bound. The decimal inequality at the rational split can be checked by rational enclosures of fourth roots.
+\end{proof}
+
+\section{Orthogonal and Symplectic Lie Algebras via Isotropic $3$-Gradings}
+
+We now extend our method to the orthogonal Lie algebras $\so_n(\C)$ ($\dim = \binom{n}{2}$) and symplectic Lie algebras $\spalg_{2m}(\C)$ ($\dim = m(2m+1)$).
+
+\begin{proposition}[Isotropic $3$-Grading Restrictions of $\so_{2a+b}$ and $\spalg_{2(a+b)}$]\label{prop:so-sp-grading}
+\begin{enumerate}
+\item Let $n = 2a + b$ with $a, b \ge 1$. Realize $\so_n(\C)$ as $\{X \in \gl_n(\C) : X^T J + J X = 0\}$ with $J = \begin{psmallmatrix} 0 & 0 & I_a \\ 0 & I_b & 0 \\ I_a & 0 & 0 \end{psmallmatrix}$. Restricting $T_{\so_n}(X,Y,Z) = \tr([X,Y]Z)$ to the subspace $\g_{-1} \oplus \g_0 \oplus \g_{+1}$ of block matrices with $\g_{\pm 2} = 0$,
+\[
+X \;=\; \begin{pmatrix} X_0 & U & 0 \\ -V^T & S & -U^T \\ 0 & V & -X_0^T \end{pmatrix} \qquad (X_0 \in \gl_a,\; S \in \so_b,\; U, V \in \C^{a\times b}),
+\]
+gives a $7$-block tensor supported on $S = \{d_1+d_2+d_3 = 0\}$ whose $(0,0,0)$ block is $T_{\gl_a} \oplus T_{\so_b}$ and whose six $(-1,0,+1)$ blocks each restrict (upon setting $S = 0$) to $-2\tr(X_0 U V^T) \cong \langle a, a, b\rangle$.
+\item Let $m = a + b$ with $a, b \ge 1$. Realize $\spalg_{2m}(\C)$ via $\Omega = \begin{psmallmatrix} 0 & 0 & I_a \\ 0 & J_{2b} & 0 \\ -I_a & 0 & 0 \end{psmallmatrix}$ where $J_{2b} = \begin{psmallmatrix} 0 & I_b \\ -I_b & 0 \end{psmallmatrix}$. Restricting $T_{\spalg_{2m}}$ to the subspace $\g_{-1} \oplus \g_0 \oplus \g_{+1}$ of block matrices
+\[
+X \;=\; \begin{pmatrix} X_0 & U & 0 \\ -J_{2b} V^T & S & J_{2b} U^T \\ 0 & V & -X_0^T \end{pmatrix} \qquad (X_0 \in \gl_a,\; S \in \spalg_{2b},\; U, V \in \C^{a\times 2b})
+\]
+gives a $7$-block tensor supported on $S$ whose $(0,0,0)$ block is $T_{\gl_a} \oplus T_{\spalg_{2b}}$ and whose six $(-1,0,+1)$ blocks each restrict (upon setting $S = 0$) to $-2\tr(X_0 U J_{2b} V^T) \cong \langle a, a, 2b\rangle$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Direct block matrix multiplication confirms $X^T J + J X = 0$ in~(1) and $X^T \Omega + \Omega X = 0$ in~(2) (using $J_{2b}^T = -J_{2b}$ and $J_{2b}^2 = -I_{2b}$). Under the grading $\deg(X_0, S) = 0$, $\deg(U) = +1$, $\deg(V) = -1$, the trace form $\tr([X,Y]Z)$ is supported on $d_1 + d_2 + d_3 = 0$ (since $\g_{\pm 2}$ has been zeroed out by restriction). On $(0,0,0)$, $X_0$ and $S$ commute and occupy disjoint diagonal blocks, giving $T_{\gl_a} \oplus T_{\so_b}$ (resp.\ $T_{\gl_a} \oplus T_{\spalg_{2b}}$), where the two copies of $X_0$ and $-X_0^T$ contribute $\tr([X_0, Y_0] Z_0) + \tr([-X_0^T, -Y_0^T](-Z_0^T)) = 2\tr([X_0, Y_0]Z_0) \cong T_{\gl_a}$. On $(-1, 0, +1)$ with $S = 0$, expanding $\tr([X_{-1}, Y_0] Z_{+1})$ yields $-2\tr(X_0 U V^T)$ for $\so_{2a+b}$ and $-2\tr(X_0 U J_{2b} V^T)$ for $\spalg_{2(a+b)}$. Because $J_{2b}$ is invertible, $V \mapsto V J_{2b}^T$ is an invertible linear change of basis on $\g_{-1}$, so these blocks are isomorphic to $\langle a, a, b\rangle$ and $\langle a, a, 2b\rangle$, respectively.
+\end{proof}
+
+\begin{theorem}[Explicit Rank Bounds for $\so_n$ and $\spalg_{2m}$]\label{thm:so-sp}
+\begin{enumerate}
+\item For every $n \ge 3$, setting $a = \lfloor n/3 \rfloor$ and $b = n - 2a$,
+\[
+\ark_{\C}(T_{\so_n}) \;\ge\; \phi(T_{\so_n}) \;\ge\; 3\,(a^2 b)^{3/4}.
+\]
+In particular, $\ark_{\C}(T_{\so_n}) > \binom{n}{2} = \dim \so_n$ holds for $n=6$ (using $\so_6\cong\slalg_4$) and for \textbf{every} $n \ge 12$, with $\liminf_{n\to\infty} \phi(T_{\so_n})/n^{9/4} \ge 3^{-5/4} = 0.2532819\ldots$.
+\item For every $m \ge 2$, setting $a = \lfloor (2m+1)/3 \rfloor$ and $b = m - a$,
+\[
+\ark_{\C}(T_{\spalg_{2m}}) \;\ge\; \phi(T_{\spalg_{2m}}) \;\ge\; 3\,(a^2 (2b))^{3/4}.
+\]
+In particular, $\ark_{\C}(T_{\spalg_{2m}}) > m(2m+1) = \dim \spalg_{2m}$ holds for \textbf{every} $m \ge 10$ (i.e., $\spalg_{20}, \spalg_{22}, \dots$), with $\liminf_{m\to\infty} \phi(T_{\spalg_{2m}})/(2m)^{9/4} \ge 3^{-5/4} = 0.2532819\ldots$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:so-sp-grading}, Lemma~\ref{lem:7block} (using $f(A, B) \ge 3B$), and $\phi(\langle p,q,r\rangle) = (pqr)^{3/4}$, we immediately obtain $\phi(T_{\so_{2a+b}}) \ge 3(a^2 b)^{3/4}$ and $\phi(T_{\spalg_{2(a+b)}}) \ge 3(a^2(2b))^{3/4}$.
+For $\so_n$ with $n \ge 12$ and $a = \lfloor n/3\rfloor$, $b = n - 2a$, we have $a \ge (n-2)/3$ and $b \ge n/3$, so $3(a^2 b)^{3/4} \ge 3^{-5/4} n^{3/4} (n-2)^{3/2}$. Since $n^{1/4}(1 - 2/n)^{3/2}$ is strictly increasing for $n \ge 12$ and exceeds $\frac{1}{2}\cdot 3^{5/4} = 1.97411\ldots$ at $n = 26$ ($26^{1/4}(24/26)^{3/2} = 2.00263\ldots$), the inequality $3(a^2 b)^{3/4} > \frac{1}{2}n^2 > \binom{n}{2}$ holds analytically for all $n \ge 26$; each finite case $12 \le n \le 25$ (starting at $n=12$: $48\sqrt{2} = 67.882\ldots > 66$) is checked by raising the claimed inequality to the fourth power (see \texttt{verify\_round16.py}).
+Similarly, for $\spalg_{2m}$ with $a = \lfloor(2m+1)/3\rfloor$ and $2b = 2(m-a)$, one has $a \ge (2m-1)/3$ and $2b \ge (2m-2)/3$, so $3(a^2(2b))^{3/4} \ge 3^{-5/4}(2m-2)^{9/4} > m(2m+1)$ for all $m \ge 16$, and every $10 \le m \le 15$ is checked the same way (starting at $m = 10$: $a=7, b=3$, $3(294)^{3/4} = 213.99 > 210$).
+\end{proof}
+
+\section{Exact Asymptotic Rank Exponent of All Classical Lie Algebras}
+
+\begin{theorem}[Exact Asymptotic Rank Exponent]\label{thm:exact-exponent}
+Let $\omega(\C) = \inf\{\tau : \ark_{\C}(\langle n,n,n\rangle) = O(n^\tau)\}$ be the matrix multiplication exponent over $\C$. Then
+\[
+\lim_{n\to\infty} \log_n \ark_{\C}(T_{\slalg_n}) \;=\; \lim_{n\to\infty} \log_n \ark_{\C}(T_{\so_n}) \;=\; \lim_{m\to\infty} \log_{2m} \ark_{\C}(T_{\spalg_{2m}}) \;=\; \omega(\C) \;\ge\; \frac{9}{4}.
+\]
+\end{theorem}
+
+\begin{proof}
+For the upper bound, let $N = n$ for $\g \in \{\slalg_n, \so_n\}$ and $N = 2m$ for $\g = \spalg_{2m}$. Since $\g \subseteq \gl_N(\C)$ is a Lie subalgebra, $T_{\g}$ is a restriction of $T_{\gl_N}$. Moreover, $T_{\gl_N}(X,Y,Z) = \tr(XYZ) - \tr(YXZ)$ is a restriction of $\langle N, N, N\rangle \oplus \langle N, N, N\rangle$, so by monotonicity and subadditivity of asymptotic rank,
+\[
+\ark_{\C}(T_{\g}) \;\le\; \ark_{\C}(T_{\gl_N}) \;\le\; 2\,\ark_{\C}(\langle N, N, N\rangle) \;=\; 2\, N^{\omega(\C)}.
+\]
+For the lower bound, Propositions~\ref{prop:gl-parabolic} and~\ref{prop:so-sp-grading} embed $\langle k, k, k\rangle$ as a direct restriction of $T_{\g}$ with $k = \lfloor n/2\rfloor$ for $\slalg_n$, $k = \lfloor n/3\rfloor$ for $\so_n$, and $k = \lfloor (2m-2)/3\rfloor$ for $\spalg_{2m}$ (choosing $a = \lfloor (2m+1)/3\rfloor, b = m-a$, so $\min(a, 2b) \ge \lfloor(2m-2)/3\rfloor$). By monotonicity of $\ark_{\C}$,
+\[
+k^{\omega(\C)} \;=\; \ark_{\C}(\langle k, k, k\rangle) \;\le\; \ark_{\C}(T_{\g}) \;\le\; 2\, N^{\omega(\C)}.
+\]
+Taking $\log_N$ and sending $N \to \infty$ gives $\lim_{N\to\infty} \log_N \ark_{\C}(T_{\g}) = \omega(\C)$, and $\omega(\C) \ge 9/4$ by~\cite{OpenAI379,OpenAIomega}.
+\end{proof}
+
+\section{A tight root-line restriction with full subrank}
+Fix a Cartan subalgebra $\mathfrak h$ of rank $r$, with root system $\Phi$ of size $M=d-r$. Choose $h\in\mathfrak h$ regular, so $\alpha(h)\ne0$ for all roots. In each mode restrict the trilinear form to $U=\C h\oplus\bigoplus_{\alpha\in\Phi}\g_\alpha$ and denote the resulting tensor by $S_{\g,h}$. Label the one-dimensional root spaces by their roots and $\C h$ by $0$. A cocharacter of the root lattice separating this finite set gives injective integer labels with sum zero on support. The support consists exactly of permutations of $(0,\alpha,-\alpha)$ and triples of nonzero roots summing to zero: the former use regularity and the latter the nonzero root-bracket maps. Thus $S_{\g,h}$ is tight in its actual bases.
+
+\begin{theorem}\label{thm:root-q}
+For every complex simple Lie algebra,
+\[
+ \asub_\C(S_{\g,h})=d-r+1,\qquad d-r+1\le \asub_\C(T_\g)\le d .
+\]
+\end{theorem}
+\begin{proof}
+The tight-support subrank formula~\cite{Strassen1991,CVZUniversal} gives full format if some supported distribution has uniform marginals. We construct one invariant under coordinate permutations and the Weyl group. On any one root-length orbit, a symmetric Weyl orbit of root triples has uniform marginals within each participating length. There is always the uniform-opposite distribution on permutations of $(0,\alpha,-\alpha)$, with zero mass $1/3$ and remaining mass uniform over roots (or uniform on one selected length).
+
+For simply laced rank at least two, two adjacent simple roots sum to a root; the Weyl orbit and coordinate permutations give uniform nonzero marginals. For $F_4$, the long and short roots each admit a homogeneous triple: use $e_1-e_2,e_2-e_3$ for long roots and $e_1,(-e_1+e_2+e_3+e_4)/2$ for short roots, adjoining the negative sum. For $G_2$ each length gives an $A_2$ subsystem. Mix the two homogeneous distributions by the length-orbit proportions.
+
+For $B_n$ and $C_n$ with $n\ge3$, use a mixed triple with two short roots and one long root. In $B_n$, take $e_1,e_2,-e_1-e_2$; in $C_n$ take $e_1+e_2,e_1-e_2,-2e_1$. The $D_n$ orbit (long in $B_n$, short in $C_n$) also has homogeneous triples. The target short fractions are $1/n$ and $1-1/n$ respectively, between the homogeneous and mixed proportions. This gives uniform nonzero marginals. In all these cases mix the nonzero distribution with weight $3/(M+1)$ on the uniform-opposite distribution, giving marginal zero mass $1/(M+1)$ and equal mass on every root.
+
+For $B_2=C_2$, use $2/3$ of the mixed distribution and $1/3$ of the opposite distribution restricted to long roots. The two length totals are both $4/9$ and zero mass is $1/9$, uniform on nine labels. Finally $A_1$ needs only the opposite triple and its permutations. These cases cover all irreducible reduced root systems. The dimension upper bound follows by flattening; monotonicity under restriction gives the other assertion.
+\end{proof}
+
+\begin{proposition}\label{prop:not-tight}
+The full Cartan tensor of a complex simple Lie algebra of rank at least two is not tight.
+\end{proposition}
+\begin{proof}
+Tightness gives linear operators $A,B,C$ with simple spectra (the injective weights on the three bases) annihilating $T$ under the sum of the three infinitesimal actions. Swapping the first two arguments and using alternation shows for $D=A-B$ that $[Dx,y]=[x,Dy]$. The same holds for $A-C$. Such an operator $D$ is scalar: $[Dx,x]=0$ for all $x$ forces $D\mathfrak h\subseteq\mathfrak h$ by regular elements. Comparing $[Dh,e_\alpha]=[h,De_\alpha]$ for all $h$ gives $De_\alpha=\lambda_\alpha e_\alpha+h_\alpha$ and $\alpha\circ D=\lambda_\alpha\alpha$ on $\mathfrak h$. The equation with $e_\beta$ gives $\beta(h_\alpha)=0$ for every root (use $[De_\alpha,e_\alpha]=0$ for $\beta=\alpha$); hence $h_\alpha=0$. Adjacent simple roots have a root sum, forcing their eigenvalues to match; connectedness, followed by the equations for all roots, proves the scalar claim. Shifting $A,B,C$ by scalars of sum zero therefore reduces the annihilator to the diagonal action of one simple-spectrum operator. By the Cartan three-form stabilizer theorem~\cite{LeKable}, its infinitesimal diagonal stabilizer is $\ad(\g)$ in rank at least two. A diagonalizable adjoint operator comes from a semisimple element and has a zero eigenspace containing a Cartan subalgebra. It cannot have simple spectrum when $r\ge2$.
+\end{proof}
+
+\begin{theorem}\label{thm:tight-separate}
+For $\g=\slalg_n$, $n\ge5$, the tight tensor $S_{\g,h}$ has asymptotic rank strictly greater than its local dimension $n(n-1)+1$, which equals its asymptotic subrank.
+\end{theorem}
+\begin{proof}
+Use the split $(1,b)$ with $b=n-1$ and the same three block grades as in the full tensor. In the central block, restricting to the lower $b\times b$ off-diagonal matrices and the one Cartan line gives the root-line tensor of $\slalg_b$ with a regular Cartan element: scalar parts do not contribute to the trace commutator, and the single upper diagonal entry contributes zero. By Theorem~\ref{thm:root-q}, every spectral point on this central block is at least $A=b(b-1)+1$.
+
+In a mixed block, retain only off-diagonal $b\times b$ matrices in its grade-zero slot. Restrict the column in the rectangular slot to the hyperplane $H=\{z:\sum_i z_i=0\}\subset\C^b$. The map taking an off-diagonal matrix to its restriction $H\to\C^b$ is an isomorphism: an individual row vanishing on $H$ is proportional to $(1,\dots,1)$, and its $i$th entry is zero, so it vanishes; dimensions agree. With the other rectangular slot left arbitrary, the trace contraction is $\langle1,b,b-1\rangle$. Alternation gives the same bound for all six mixed blocks. At the equilateral spectral point, $B=(b(b-1))^{3/4}<A$. Set $z=b(b-1)$. Lemma~\ref{lem:7block} gives
+\[
+ \phi(S_{\g,h})\ge A+2z^{9/8}/\sqrt{z+1}>A+2b=n(n-1)+1.
+\]
+Indeed $\sqrt{z+1}\le b$ and $z^{9/8}>b^2$ follows from $(b-1)^9>b^7$, valid at $b=4$ and thereafter because the ratio increases.
+\end{proof}
+
+\section{Consequences for tripartite entanglement}
+Let $|\Phi_{\kalg}\rangle$ be the normalized Cartan tensor of a compact simple Lie algebra, written in an orthonormal invariant basis, and $d=\dim\kalg$. Its complexification gives the Cartan tensor above up to local invertible maps and an overall nonzero scalar. The adjoint action of the connected compact group is unitary and irreducible on the complexification; each one-party density operator commutes with it. Schur's lemma therefore gives $\rho_i=I_d/d$ and the balanced quantum functional equals $d$~\cite{CVZUniversal}. This functional does not determine asymptotic subrank; Theorem~\ref{thm:root-q} instead squeezes that invariant between $d-r+1$ and $d$.
+
+For the three classical series, as the natural dimension $N$ tends to infinity one has $d=\Theta(N^2)$ and $r=O(N)$. The rank sandwich in Theorem~\ref{thm:exact-exponent} gives $\ark_\C=\Theta(N^{\omega(\C)})$. Thus
+\[
+ \lim_{N\to\infty}\frac{\log\ark_\C(|\Phi_{\kalg}\rangle)}{\log\asub_\C(|\Phi_{\kalg}\rangle)}
+   =\omega(\C)/2,
+ \qquad
+ \frac{\ark_\C}{\asub_\C}=\Theta(N^{\omega(\C)-2}).
+\]
+The logarithmic ratio is the standard asymptotic SLOCC irreversibility~\cite{CVZBarrier}; it differs from its limit by $O(1/\log N)$. The limit is independent of whether a numerical value for $\omega$ is assumed. Using the cited November result its value is $9/8$. Strict irreversibility at individual sizes follows for $\su(n)$ with $n\ge3$, $\so(n)$ at $n=6$ or $n\ge12$, and $\spalg(m)$ at $m\ge10$. This does not settle omitted sizes, individual exact rates or finite-copy conversion.
+
+\paragraph{Verification and scope.} The scripts check the matrix-restriction identities on finite examples and replay exact root-distribution and scalar certificates. They do not prove the cited spectral theorems, audit global priority, or replace a Lean formalization. AI assistance was used for proof exploration and independent computational checks.
+
+\begin{thebibliography}{99}
+\bibitem{Strassen1988} V.~Strassen, \emph{The asymptotic spectrum of tensors}, J. Reine Angew. Math. 384 (1988), 102--152.
+\bibitem{Strassen1991} V.~Strassen, \emph{Degeneration and complexity of bilinear maps: some asymptotic spectra}, J. Reine Angew. Math. 413 (1991), 127--180.
+\bibitem{CVZUniversal} M.~Christandl, P.~Vrana, J.~Zuiddam, \emph{Universal points in the asymptotic spectrum of tensors}, J. Amer. Math. Soc. 36 (2023), 31--79, \href{https://arxiv.org/abs/1709.07851}{arXiv:1709.07851}.
+\bibitem{CVZGraph} M.~Christandl, P.~Vrana, J.~Zuiddam, \emph{Asymptotic tensor rank of graph tensors: beyond matrix multiplication}, Comput. Complexity 28 (2019), 57--111, Theorem 1.37, \href{https://doi.org/10.1007/s00037-019-0172-8}{DOI}. 
+\bibitem{CVZBarrier} M.~Christandl, P.~Vrana, J.~Zuiddam, \emph{Barriers for fast matrix multiplication from irreversibility}, Theory Comput. 17(2) (2021), 1--32, \href{https://arxiv.org/abs/1812.06952}{arXiv:1812.06952}.
+\bibitem{CGLVsl} A.~Conner, F.~Gesmundo, J.~M.~Landsberg, E.~Ventura, \emph{On the structure tensor of $\slalg_n$}, Linear Algebra Appl. 655 (2022), \href{https://arxiv.org/abs/2105.08171}{arXiv:2105.08171}.
+\bibitem{CGZLie} C.-Y.~Chang, F.~Gesmundo, J.~Zuiddam, \emph{Border subrank of higher order tensors and algebras}, \href{https://arxiv.org/abs/2604.19872}{arXiv:2604.19872}.
+\bibitem{LeKable} H.~V.~L\^e, \emph{Geometric structures associated with a simple Cartan 3-form}, Theorem 2.2(1) and the discussion of Kable's Theorem 7, \href{https://arxiv.org/abs/1103.1201}{arXiv:1103.1201v3}.
+\bibitem{OpenAI379} OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors}, Nov. 24, 2026, \href{https://github.com/openai/math/blob/main/lean/docs/379.md}{paper and formalization scope}.
+\bibitem{OpenAIomega} OpenAI, \emph{The matrix multiplication exponent is nine fourths}, Nov. 24, 2026, \href{https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf}{manuscript}.
+\bibitem{ZhouGeometry} H.~Zhou, \emph{Asymptotic spectral geometry and the complexity of tensors}, \href{https://arxiv.org/abs/2611.38525v3}{arXiv:2611.38525v3}.
+\end{thebibliography}
+\end{document}

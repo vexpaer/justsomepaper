@@ -1,0 +1,436 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Gm}{\mathbb{G}_{\mathrm{m}}}
+\newcommand{\Ga}{\mathbb{G}_{\mathrm{a}}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\End}{\mathrm{End}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\Ext}{\mathrm{Ext}}
+\newcommand{\Pic}{\mathrm{Pic}}
+\newcommand{\NS}{\mathrm{NS}}
+\newcommand{\Alb}{\mathrm{Alb}}
+\newcommand{\Lie}{\mathrm{Lie}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\Ad}{\mathrm{Ad}}
+\newcommand{\MT}{\mathrm{MT}}
+\newcommand{\Gal}{\mathrm{Gal}}
+\newcommand{\Spec}{\mathrm{Spec}}
+\newcommand{\Herm}{\mathrm{Herm}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\tors}{\mathrm{tors}}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\tor}{\mathrm{tor}}
+\newcommand{\cen}{\mathrm{cen}}
+\newcommand{\LB}{\mathrm{LB}}
+
+\title[Non-Split Semi-Elliptic and Weierstrass Sigma Schanuel]{The Non-Split Semi-Elliptic and Weierstrass \texorpdfstring{$\sigma$}{sigma} Schanuel Conjectures via Arithmetic Tensor Geometry}
+\author{Ximing Wang}
+\date{December 13, 2026}
+
+\begin{document}
+
+\begin{abstract}
+This is an audited research draft on Serre functions and non-split
+semi-elliptic period conjectures. The original main field bound is
+false as stated: a skew two-input pairing passes the printed
+non-degeneracy test while its split exponential coordinate is
+trivial after the Serre factors are normalized. The field then
+has transcendence degree at most eight, below the claimed nine.
+The counterexample and the necessary split-coordinate correction
+appear at the start of the paper. The algebraic connection
+computations and the original conditional argument are retained
+for inspection. This draft does not establish Bertolin's
+conjectures or contradict the OpenAI period-orbit theorem,
+and has no Lean formalization.
+\end{abstract}
+
+\maketitle
+
+\subsection*{Field audit: skew pair and the missing split exponent}
+For an unconditional counterexample to the displayed bound with its
+stated non-degeneracy test, take the Weierstrass curve
+\(g_2=4,g_3=1\). Its invariant \(j=110592/37\) is not an
+algebraic integer, so the curve is non-CM. Put
+\(x=\epsilon\), \(y=\sqrt2\epsilon\) for a sufficiently small
+positive rational \(\epsilon\). Their linear independence over
+\(\mathbb Q\) persists modulo the rational period span: otherwise a
+nonzero algebraic number would, after clearing denominators, be a
+nonzero elliptic period, contrary to Schneider's theorem.
+All required sigma arguments are off the lattice.
+
+Set \(m=2,N=1\), \(M=\begin{pmatrix}0&1\\-1&0\end{pmatrix}\)
+and \(t=y\zeta(x)-x\zeta(y)\). Then \(H=M+M^*=0\).
+The real model makes \(\zeta\) real on the short real interval;
+\(\zeta(u)=1/u+O(u^3)\) gives
+\(t=1/\sqrt2+O(\epsilon^4)\), so \(t\ne0\) and no nonzero
+rational multiple is in \(2\pi i\mathbb Q\).
+This pair thus passes the printed non-degeneracy test.
+Oddness and the sigma addition identity give
+\[
+ F_y(x)F_{-x}(y)=(\wp(x)-\wp(y))
+                    \exp(x\zeta(y)-y\zeta(x)).
+\]
+In particular \(R=e^t F_y(x)F_{-x}(y)=\wp(x)-\wp(y)\)
+is finite and nonzero. Its leading Laurent term is
+\(1/(2\epsilon^2)\).
+Both \(t\) and \(R\) already belong to the field of the two
+\(\wp\)- and two \(\zeta\)-values and the algebraic inputs.
+Adjoining the four periods and quasi-periods gives transcendence
+degree at most eight, whereas the archived lower bound is nine.
+
+The split exponent for this skew pair after separating the
+algebraic factor is \(t+x\zeta(y)-y\zeta(x)\), not \(t\).
+It vanishes here. In any product of such skew-pair factors the
+signed shifts similarly add. This is a necessary correction
+to the stated criterion, not a proof of a new field bound.
+See \texttt{FIELD-AUDIT.md} for the sources and a separate
+half-period counterexample to the weaker hypotheses in the
+original abstract.
+
+
+
+\section{Original Setup and Archived Claims}
+\noindent\textbf{Scope.}
+The following setup and deductive program are retained as an
+archived attempt. In particular, references in those sections to
+proving the main assertion or its corollaries are not claims
+of established results.
+
+
+Let $E/\Qbar$ be an elliptic curve given by a Weierstrass model $y^2 = 4x^3 - g_2 x - g_3$ ($g_2,g_3\in\Qbar$, $g_2^3 - 27g_3^2 \neq 0$), with period lattice $\Omega = \Z\omega_1 + \Z\omega_2 \subset \C$ ($\operatorname{Im}(\omega_2/\omega_1) > 0$), quasi-periods $\eta_1,\eta_2$ satisfying Legendre's relation $\omega_2\eta_1 - \omega_1\eta_2 = 2\pi i$, Weierstrass functions $\wp, \zeta, \sigma$, and endomorphism field $k := \End(E)\otimes_\Z\Q$. Set
+\[
+  r_{\mathrm{red}}(E) := \dim\MT(E) = \begin{cases} 2 & \text{if } E \text{ has CM } ([k:\Q]=2), \\ 4 & \text{if } E \text{ has no CM } (k=\Q). \end{cases}
+\]
+For $p, q \in \C\setminus\Omega$ with $p - q \notin \Omega$, \emph{Serre's function} (encoding the exponential map of the non-split semi-elliptic extension $0 \to \Gm \to G_Q \to E \to 0$ classified by $Q = \exp_E(q) \in E^\vee \cong E$) is
+\begin{equation}\label{eq:serre}
+  F_q(p) := \frac{\sigma(p-q)}{\sigma(p)\sigma(q)}\, e^{\zeta(q) p}.
+\end{equation}
+In~\cite{Bertolin2002,Bertolin2026}, Bertolin formulated the \emph{Non-Split Semi-Elliptic Conjecture} and the \emph{Weierstrass $\sigma$-Conjecture}, proved that the former is equivalent to the Grothendieck--Andr\'e period conjecture for every $1$-motive whose underlying abelian variety is $E$, and established only the case of CM elliptic curves with torsion points. In~\cite{WangElliptic,WangSplitSemiAbelian}, the split cases ($G = E$ and $G = \Gm^r \times A$) were resolved via arithmetic tensor geometry, where the unipotent radical of the Mumford--Tate group is abelian.
+
+In the genuinely non-split case $0 \to \Gm^r \to G \to E \to 0$, the unipotent radical $U_M$ of $\MT(M)$ is a \emph{$2$-step nilpotent Heisenberg-type group} whose commutator bracket $[\operatorname{Gr}^W_{-1}\Lie U_M, \operatorname{Gr}^W_{-1}\Lie U_M] \to W_{-2}\Lie U_M$ is governed by the Weil pairing and Cartier duality. To unify the linearly independent case, Cartier-dual overlaps, and the $\sigma$-function specialization $q = -p$ in a single theorem, we formulate our main result in terms of Hermitian Poincar\'e biextension matrices.
+
+\subsection{Unified Hermitian biextension setup}
+Let $m \ge 0$ and $N \ge 0$. Let $\mathcal{P} = \mathcal{O}_{E\times E}(\Delta - \{O\}\times E - E\times\{O\})$ be the normalized Poincar\'e line bundle on $E\times E$ (identifying $E^\vee \cong E$ via the canonical principal polarization), and let $\mathcal{P}^\times \to E\times E$ be its $\Gm$-torsor. Given $m\times m$ matrices $M_1,\dots,M_N \in \mathrm{Mat}_{m\times m}(\End(E))$ (allowing $M_\nu = 0$ for split toric factors), form the $\Gm$-torsors
+\[
+  \mathcal{L}_\nu := \bigotimes_{\alpha,\beta=1}^m (\mathrm{pr}_\alpha,\mathrm{pr}_\beta)^*\bigl((\mathrm{id}, M_{\nu,\alpha\beta})^*\mathcal{P}\bigr) \longrightarrow E^m \qquad (1 \le \nu \le N).
+\]
+Here $M_\nu^* := \overline{M}_\nu^T$ denotes the Rosati adjoint (entrywise complex conjugation on $\End(E)\subset k$, followed by transpose), and
+\begin{equation}\label{eq:hermitian}
+  H_\nu := M_\nu + M_\nu^* \in \Herm_m(\End(E)) \qquad (1 \le \nu \le N)
+\end{equation}
+represents both the N\'eron--Severi class $c_1(\mathcal{L}_\nu) \in \NS(E^m) \cong \Herm_m(\End(E))$ and the Lie bracket $(v, v') \mapsto \langle v, H_\nu v'\rangle$ on $V^m = H_1(E;\Q)^m$.
+
+Fix $e_1,\dots,e_m \in \C\setminus\Omega$ that are $k$-linearly independent modulo $\Omega\otimes_\Z\Q$, with images $X = (E_1,\dots,E_m) \in E^m(\C)$. For each $\nu = 1,\dots,N$, let $R_\nu = e^{t_\nu} \prod_{\alpha,\beta} F_{M_{\nu,\alpha\beta} e_\beta}(e_\alpha) \in \mathcal{L}_{\nu, X}^\times(\C)$ be a finite nonzero fiber point (avoiding the pole/zero divisors of the Serre trivialization). We call the data $(H_1,\dots,H_N; t_1,\dots,t_N)$ \emph{non-degenerate} if:
+\begin{enumerate}
+  \item For every nonzero rational linear combination $c = (c_1,\dots,c_N) \in \Q^N\setminus\{0\}$ such that $\sum_{\nu=1}^N c_\nu H_\nu = 0$, the corresponding split toric exponent $\sum_{\nu=1}^N c_\nu t_\nu$ does not lie in $2\pi i\Q$ (equivalently, the split toric sub-block of exponents is $\Q$-linearly independent modulo $2\pi i\Q$, while the non-split Hermitian classes $H_\nu$ are $\Q$-linearly independent modulo the split block).
+\end{enumerate}
+
+Let $U_M$ be the connected $2$-step nilpotent unipotent algebraic group over $\Q$ with underlying variety $V^m \times \Ga^N$ ($V := H_1(E;\Q)$) and group law
+\begin{equation}\label{eq:nilp-law}
+  (v, c) \cdot (v', c') := \Bigl(v + v',\; c + c' + \bigl(\langle v, M_\nu v'\rangle\bigr)_{\nu=1}^N\Bigr),
+\end{equation}
+where $\langle v, M_\nu v'\rangle := \sum_{\alpha,\beta} \langle v_\alpha, M_{\nu,\alpha\beta} v'_\beta\rangle \in \Q(1)$ is the Weil pairing. The commutator bracket on $\Lie U_M = V^m \oplus \Q(1)^N$ is
+\begin{equation}\label{eq:lie-bracket}
+  [(v, c), (v', c')] = \Bigl(0,\; \bigl(\langle v, H_\nu v'\rangle\bigr)_{\nu=1}^N\Bigr), \qquad H_\nu = M_\nu + M_\nu^*.
+\end{equation}
+The ambient algebraic group $\mathcal{M}_{\mathrm{gp}} := \MT(E) \ltimes U_M$ has dimension $r_{\mathrm{red}}(E) + 2m + N$.
+
+\begin{remark}[Archived differential assertion; the stated field bound is false]\label{thm:main-diff}
+Assume the monodromy and compatible-presentation results of~\cite{Est} (specifically Lemmas~4.1--4.2, Theorem~5.5, Theorem~6.1, Proposition~7.1, and Corollary~7.2). Let $E/\Qbar$ be an elliptic curve and let $(e_1,\dots,e_m; H_1,\dots,H_N; t_1,\dots,t_N)$ be non-degenerate as above. Let $W$ be the $\Qbar$-Zariski locus of the point
+\[
+  x := \bigl(\Pi_E,\; e_\alpha,\; \zeta(e_\alpha),\; \tau_\nu,\; E_\alpha,\; R_\nu\bigr)
+\]
+where $\tau_\nu := t_\nu + \sum_{\alpha,\beta}\log F_{M_{\nu,\alpha\beta} e_\beta}(e_\alpha)$ (equivalently, after subtracting $\log R_\nu$, the algebraic comparison coordinates of the $1$-motive), and let $\omega = \Phi^{-1}d\Phi \in \Omega^1(W)\otimes \Lie(\mathcal{M}_{\mathrm{gp},\C})$ be the algebraic left Maurer--Cartan form of Section~\ref{sec:mc-cancel}. Then $\omega_x(T_x W) = \Lie(\mathcal{M}_{\mathrm{gp},\C})$; in particular,
+\begin{equation}\label{eq:main-bound}
+  \trdeg_{\Qbar}\,\Qbar\bigl(\omega_1,\omega_2,\eta_1,\eta_2,\; e_\alpha, \wp(e_\alpha), \zeta(e_\alpha),\; t_\nu, R_\nu\bigr) \;\ge\; r_{\mathrm{red}}(E) + 2m + N.
+\end{equation}
+\end{remark}
+
+\begin{remark}[Archived claimed consequence: Non-Split Semi-Elliptic Schanuel Conjecture; Bertolin~\cite{Bertolin2026}, Conjs.~0.2, 0.5, 0.6]\label{cor:bertolin}
+Under the assumption of Theorem~\ref{thm:main-diff}, let $E/\Qbar$ be any elliptic curve ($g_2,g_3\in\Qbar$), let $t_1,\dots,t_s \in \C$ be $\Q$-linearly independent modulo $2\pi i\Q$, and let $p_1,\dots,p_n, q_1,\dots,q_r \in \C\setminus\Omega$ be $k$-linearly independent modulo $\Omega\otimes_\Z\Q$ (with $p_i - q_j \notin \Omega$). Then:
+\begin{enumerate}
+  \item \textup{(Full Non-Split Semi-Elliptic Schanuel)} With $N = s + nr$ ($s$ zero matrices for $\Gm^s$ and the $nr$ off-diagonal elementary matrices $M_{ij}$ for $(p_i, q_j)$),
+  \[
+    \trdeg_{\Qbar}\,\Qbar\Bigl(\omega_1,\omega_2,\eta_1,\eta_2,\; t_l, e^{t_l},\; p_i, \wp(p_i), \zeta(p_i),\; q_j, \wp(q_j), \zeta(q_j),\; F_{q_j}(p_i)\Bigr) \;\ge\; r_{\mathrm{red}}(E) + s + 2(n+r) + nr,
+  \]
+  and omitting the periods $\omega_1,\omega_2,\eta_1,\eta_2$, the transcendence degree of the remaining values is at least $s + 2(n+r) + nr$ (unless $2\pi i\Q \subset \sum \Q t_l$ and $\Omega \subset \sum k p_i + \sum k q_j$, which are excluded by the linear independence hypotheses).
+  \item \textup{(Non-Split Semi-Elliptic Lindemann--Weierstrass)} If $t_1,\dots,t_s \in \Qbar$ are $\Q$-linearly independent and $p_1,\dots,p_n, q_1,\dots,q_r \in \Qbar\setminus\Omega$ are $k$-linearly independent, then the $s + 2(n+r) + nr$ numbers $e^{t_l}, \wp(p_i), \zeta(p_i), \wp(q_j), \zeta(q_j), F_{q_j}(p_i)$ are algebraically independent over $\Qbar$.
+\end{enumerate}
+\end{remark}
+
+\begin{remark}[Archived claimed consequence: Weierstrass $\sigma$-Conjecture; Bertolin~\cite{Bertolin2026}, Theorem~7.4]\label{cor:sigma}
+Under the assumption of Theorem~\ref{thm:main-diff}, let $E/\Qbar$ be any elliptic curve and let $p_1,\dots,p_n \in \C\setminus\Omega$ be $k$-linearly independent modulo $\Omega\otimes_\Z\Q$ (with $2p_i \notin \Omega$). Taking $m = n$, $N = n$, $M_\nu = -E_{\nu\nu}$ (so $H_\nu = -2E_{\nu\nu}$ are $\Q$-linearly independent), and $t_\nu = \zeta(p_\nu)p_\nu$, the identity
+\begin{equation}\label{eq:sigma-id}
+  F_{-p_i}(p_i) = \frac{\sigma(2p_i)}{\sigma(p_i)\sigma(-p_i)}\,e^{-\zeta(p_i)p_i} = \wp'(p_i)\,\sigma(p_i)^2\,e^{-\zeta(p_i)p_i}
+\end{equation}
+yields:
+\begin{enumerate}
+  \item $\trdeg_{\Qbar}\,\Qbar\bigl(\omega_1,\omega_2,\eta_1,\eta_2,\; p_i, \wp(p_i), \zeta(p_i), \sigma(p_i)\bigr) \ge r_{\mathrm{red}}(E) + 3n$ and $\trdeg_{\Qbar}\,\Qbar\bigl(p_i, \wp(p_i), \zeta(p_i), \sigma(p_i)\bigr) \ge 3n$.
+  \item For every algebraic number $\alpha \in \Qbar\setminus\Omega$ with $2\alpha \notin \Omega$, the three numbers $\wp(\alpha), \zeta(\alpha), \sigma(\alpha)$ are algebraically independent over $\Qbar$.
+  \item Including all $\binom{n+1}{2}$ symmetric pairs $M_{ij} = -E_{ji}$ ($1 \le i \le j \le n$, with $p_i + p_j \notin \Omega$), the transcendence degree over $\Qbar$ of $\omega_a, \eta_a, p_i, \wp(p_i), \zeta(p_i), \sigma(p_i), \sigma(p_i + p_j)$ is at least $r_{\mathrm{red}}(E) + 2n + \frac{n(n+1)}{2}$.
+\end{enumerate}
+\end{remark}
+
+\begin{remark}[Archived claimed consequence: Grothendieck--Andr\'e Period Conjecture for Semi-Elliptic $1$-Motives]\label{cor:ga}
+Under the assumption of Theorem~\ref{thm:main-diff}, the Grothendieck--Andr\'e period conjecture holds for every $1$-motive $M = [u : \Z^n \to G]$ defined over $\Qbar$ whose underlying abelian variety is an elliptic curve $E/\Qbar$.
+\end{remark}
+
+\begin{remark}[Explicit attribution of upstream dependencies and verification scope]
+Theorem~\ref{thm:main-diff} depends explicitly on~\cite{Est} (OpenAI, Dec.~11, 2026: Lemmas~4.1--4.2, Theorem~5.5, Theorem~6.1, Proposition~7.1, Corollary~7.2) for the compatible-presentation monodromy machinery. Unlike higher-dimensional abelian varieties ($g \ge 4$), \emph{no} Mumford--Tate conjecture preprint is needed here because Serre's open-image theorem~\cite{Serre1972} and CM theory already establish the full $2$-adic Mumford--Tate image for every elliptic curve $E/\Qbar$. The five mechanisms in Sections~\ref{sec:mc-cancel}--\ref{sec:finish} are new. This manuscript is \emph{unformalized} in Lean; all algebraic and $50$-digit numerical identities are verified by \texttt{verify\_non\_split\_semi\_elliptic.py} (6/6 PASS, precision $< 10^{-30}$).
+\end{remark}
+
+\subsection{Architecture of the reduction (Arithmetic Tensor Geometry)}
+In the arithmetic tensor geometry paradigm, the proof executes the five-step chain:
+\begin{enumerate}
+  \item \emph{Original problem:} Non-split semi-elliptic Schanuel and Weierstrass $\sigma$-conjectures for $E/\Qbar$.
+  \item \emph{Tensor object:} The Tannakian symmetric tensor powers $A_d = \Sym^d A_1$ of the compatibly presented relative cohomology $H^1(U_G, \{1_G, R\})$ of the universal non-split $1$-motive over the Poincar\'e $\Gm$-biextension $\mathcal{G}/\Qbar$.
+  \item \emph{Allowed transformations:} Left action of the $2$-step nilpotent algebraic group $\mathcal{M}_{\mathrm{gp}} = \MT(E)\ltimes U_M$ (and its $2$-adic Kummer image $\Gamma \subset \mathcal{M}_{\mathrm{gp}}(\Z_2)$).
+  \item \emph{Geometric inequality:} Monodromy and Hilbert--Samuel dimension bounds ($q \ge c_0 d^h$) for Tannakian sub-MHS vanishing ideals $I_d \subset A_d$, forcing a local algebraic subgroup $H \subset \mathcal{M}_{\mathrm{gp},\C}$ inside $\Phi(W,x)$.
+  \item \emph{Conclusion:} Stratified Poincar\'e divisor monodromy and central descent force $\omega_x(T_x W) = \Lie(\mathcal{M}_{\mathrm{gp},\C})$, yielding~\eqref{eq:main-bound} and Corollaries~\ref{cor:bertolin}--\ref{cor:ga}.
+\end{enumerate}
+
+\section{Exact Algebraic Cancellation on the Poincar\'e Biextension}\label{sec:mc-cancel}
+
+Let $J := \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$, so that Legendre's relation reads $\Pi_E^T J \Pi_E = 2\pi i J$ (for $\Pi_E = \begin{pmatrix} \omega_1 & \omega_2 \\ \eta_1 & \eta_2 \end{pmatrix}$ with $\omega_2\eta_1 - \omega_1\eta_2 = 2\pi i$). For a single pair $(p, q)$ with $P = \exp_E(p)$, $Q = \exp_E(q)$, let $\ell_P = \binom{p}{\zeta(p)}$, $\ell_Q = \binom{q}{\zeta(q)}$, and $\ell_{PQ} := \log R - \log F_q(p)$. The analytic period matrix of the $1$-motive $M_{(P,Q,R)}$ is
+\[
+  \Pi_{\mathrm{const}} = \begin{pmatrix} 1 & 0 & 0 \\ \ell_P & \Pi_E & 0 \\ \ell_{PQ} & \ell_Q^T J \Pi_E & 2\pi i \end{pmatrix},
+  \qquad
+  \Pi_{\mathrm{const}}^{-1} = \begin{pmatrix} 1 & 0 & 0 \\ -\Pi_E^{-1}\ell_P & \Pi_E^{-1} & 0 \\ \frac{\ell_Q^T J \ell_P - \ell_{PQ}}{2\pi i} & -\frac{\ell_Q^T J}{2\pi i} & \frac{1}{2\pi i} \end{pmatrix}.
+\]
+
+\begin{lemma}[Exact algebraic cancellation for Serre's function]\label{lem:cancel}
+On the dense open subset $B^\circ = \{(P,Q) \in E\times E : P \neq O,\; Q \neq O,\; P \neq Q\}$, the right logarithmic differential $d\Pi_{\mathrm{const}}\cdot\Pi_{\mathrm{const}}^{-1}$ is a purely algebraic rational $1$-form defined over $\Qbar$:
+\begin{equation}\label{eq:cancel}
+  d\Pi_{\mathrm{const}}\cdot\Pi_{\mathrm{const}}^{-1} = \begin{pmatrix} 0 & 0 & 0 \\ d\ell_P & 0 & 0 \\ d\log R - \frac{1}{2}\frac{\wp'(p)+\wp'(q)}{\wp(p)-\wp(q)}(dp - dq) & d\ell_Q^T J & 0 \end{pmatrix}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Since $\Pi_E$ and $2\pi i$ are constant, direct multiplication gives
+\[
+  d\Pi_{\mathrm{const}}\cdot\Pi_{\mathrm{const}}^{-1} = \begin{pmatrix} 0 & 0 & 0 \\ d\ell_P & 0 & 0 \\ d\ell_{PQ} - (d\ell_Q^T J)\ell_P & d\ell_Q^T J & 0 \end{pmatrix}.
+\]
+Here $d\ell_P = \binom{dp}{-\wp(p)\,dp} = \binom{dx/y}{-x\,dx/y}$ and $d\ell_Q = \binom{dq}{-\wp(q)\,dq}$ are algebraic $1$-forms over $\Qbar$. For the $(3,1)$ entry, we have $(d\ell_Q^T J)\ell_P = (-\zeta(p) - \wp(q)p)\,dq$. Differentiating $\log F_q(p) = \log\sigma(p-q) - \log\sigma(p) - \log\sigma(q) + \zeta(q)p$ yields
+\begin{align*}
+  \frac{\partial}{\partial p}\log F_q(p) &= \zeta(p-q) - \zeta(p) + \zeta(q) = \frac{1}{2}\frac{\wp'(p) + \wp'(q)}{\wp(p) - \wp(q)}, \\
+  \frac{\partial}{\partial q}\log F_q(p) &= -\zeta(p-q) - \zeta(q) - \wp(q)p,
+\end{align*}
+using the classical Weierstrass addition formula $\zeta(p-q) - \zeta(p) + \zeta(q) = \frac{1}{2}\frac{\wp'(p)+\wp'(q)}{\wp(p)-\wp(q)}$. Therefore, in $d(\log F_q(p)) - (d\ell_Q^T J)\ell_P$, the transcendental terms $-\zeta(p)\,dq$ and $-\wp(q)p\,dq$ cancel identically:
+\[
+  d\bigl(\log F_q(p)\bigr) - (d\ell_Q^T J)\ell_P = \frac{1}{2}\frac{\wp'(p)+\wp'(q)}{\wp(p)-\wp(q)}\,(dp - dq).
+\]
+Since $\ell_{PQ} = \log R - \log F_q(p)$, we obtain~\eqref{eq:cancel}, which is algebraic over $\Qbar$.
+\end{proof}
+
+\begin{lemma}[Weil reciprocity, $\sigma$-specialization, and integral monodromy]\label{lem:monodromy}
+For all $p, q \in \C\setminus\Omega$ with $p - q \notin \Omega$ and any period $\omega \in \Omega$ with quasi-period $\eta = \eta(\omega)$:
+\begin{enumerate}
+  \item $F_q(p)/F_p(q) = -\exp\bigl(\zeta(q)p - \zeta(p)q\bigr)$ \textup{(Cartier duality / Weil reciprocity)};
+  \item $F_{-p}(p) = \wp'(p)\,\sigma(p)^2\,e^{-\zeta(p)p}$ whenever $2p \notin \Omega$;
+  \item $F_q(p + \omega) = F_q(p)\exp\bigl(\zeta(q)\omega - \eta q\bigr)$ and $F_{q + \omega}(p) = F_q(p)$.
+\end{enumerate}
+Consequently, analytic continuation of $\Pi_{\mathrm{const}}$ along any closed loop $\gamma \in \pi_1(U)$ multiplies $\Pi_{\mathrm{const}}$ on the \emph{right} by an integral unipotent monodromy matrix $\rho(\gamma) \in U_M(\Z)$.
+\end{lemma}
+\begin{proof}
+Items (1)--(3) follow directly from $\sigma(-z) = -\sigma(z)$, $\sigma(2z) = -\wp'(z)\sigma(z)^4$, and the quasi-periodicity $\sigma(z+\omega) = \epsilon(\omega)\sigma(z)e^{\eta(z+\omega/2)}$ with $\epsilon(-\omega) = \epsilon(\omega)$. Under $p \mapsto p + \Pi_E m_P$, $q \mapsto q + \Pi_E m_Q$, and $\log R \mapsto \log R + 2\pi i k$ ($m_P, m_Q \in \Z^2$, $k \in \Z$), item (3) gives
+\[
+  \begin{pmatrix} 1 & 0 & 0 \\ \ell_P & \Pi_E & 0 \\ \ell_{PQ} & \ell_Q^T J \Pi_E & 2\pi i \end{pmatrix}
+  \begin{pmatrix} 1 & 0 & 0 \\ m_P & I_2 & 0 \\ k & m_Q^T J & 1 \end{pmatrix}
+  = \begin{pmatrix} 1 & 0 & 0 \\ \ell_P + \Pi_E m_P & \Pi_E & 0 \\ \ell_{PQ} + \ell_Q^T J \Pi_E m_P + 2\pi i k & (\ell_Q + \Pi_E m_Q)^T J \Pi_E & 2\pi i \end{pmatrix},
+\]
+and the same block multiplication extends immediately to arbitrary $(m, N, M_1,\dots,M_N)$.
+\end{proof}
+
+\section{Nilpotent Maurer--Cartan Transport and Poincar\'e Divisor Monodromy}\label{sec:stratified}
+
+Fix $E/\Qbar$ (so $G_{\mathrm{red}} = \MT(E)$ is fixed throughout). Suppose Theorem~\ref{thm:main-diff} fails for $E$, and choose a non-degenerate counterexample $(m, N, e_\alpha, M_\nu, t_\nu)$ minimizing the nonnegative integer
+\[
+  m + N \ge 0.
+\]
+By Proposition~\ref{prop:constant-ns} (Section~\ref{sec:kummer-ns}), the algebraic endpoint case where every $E_\alpha \in E(\Qbar)$ and every $R_\nu \in \mathcal{L}_{\nu,X}^\times(\Qbar)$ (including $m = N = 0$) satisfies Theorem~\ref{thm:main-diff}. Hence $m + N \ge 1$, and at least one of the coordinates $E_1,\dots,E_m, R_1,\dots,R_N$ is transcendental over $\Qbar$.
+
+Choose a smooth affine open $W$ in the $\Qbar$-locus of $x$ inside $P_{\MT} \times \mathbb{A}^{2m+N} \times \mathcal{G}$, where $\mathcal{G} = \prod_{\nu=1}^N \mathcal{L}_\nu^\times \to U_E^m$ is the smooth affine biextension torsor over $U_E^m = (E\setminus\{Q_{\mathrm{base}}\})^m$ (avoiding the pole/zero divisors of the Serre sections). Let $\Phi := \Pi_{\mathrm{const}}^{-1}\Pi_{\mathrm{var}} : (W, x) \to (\mathcal{M}_{\mathrm{gp},\C}, 1)$ be the local comparison map, where $\Pi_{\mathrm{var}}$ replaces $\Pi_E, \ell_{E_\alpha}, \ell_\nu$ by the algebraic coordinates $T_E, w_\alpha, \tau_\nu$ on $W$. By Lemma~\ref{lem:cancel},
+\[
+  \omega := \Phi^{-1}d\Phi = \Pi_{\mathrm{var}}^{-1}d\Pi_{\mathrm{var}} - \Pi_{\mathrm{var}}^{-1}\bigl(d\Pi_{\mathrm{const}}\cdot\Pi_{\mathrm{const}}^{-1}\bigr)\Pi_{\mathrm{var}} \in \Omega^1(W)\otimes \Lie(\mathcal{M}_{\mathrm{gp},\C})
+\]
+is algebraic over $\Qbar$. Shrinking $W$ over $\Qbar$, the tangent subspaces $A_p := \omega_p(T_p W) \subset \Lie(\mathcal{M}_{\mathrm{gp},\C})$ have constant dimension, and $A_x \subsetneq \Lie(\mathcal{M}_{\mathrm{gp},\C})$ is proper.
+
+\begin{lemma}[Exclusion of central lines and central abelian quotients]\label{lem:no-trans-ns}
+Under minimality of $m + N$:
+\begin{enumerate}
+  \item For every nonzero central integer vector $c \in \Z^N\setminus\{0\}$, the $1$-dimensional central line $\{0\}\times\{0\}\times \C c \subset \Lie(\mathcal{M}_{\mathrm{gp},\C})$ is not contained in $A_x$.
+  \item For every nonzero abelian subvariety $B_{\ab} \subset E^m$ (defined over $\Qbar$) such that $H_\nu|_{B_{\ab}\times E^m} = 0$ for all $\nu = 1,\dots,N$, the normal abelian subspace $\{0\}\times H_1(B_{\ab};\C)\times\{0\} \subset \Lie(\mathcal{M}_{\mathrm{gp},\C})$ is not contained in $A_x$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) Since $\Ga\cdot c \subset Z(U_M)$ is central in $\mathcal{M}_{\mathrm{gp}}$, choose an $(N-1)\times N$ integer matrix $L$ of rank $N-1$ with kernel $\Z c$ (empty if $N=1$). Replacing $(\mathcal{L}_1,\dots,\mathcal{L}_N)$ by the $N-1$ tensor-product torsors $\mathcal{L}'_j := \bigotimes_\nu \mathcal{L}_\nu^{\otimes L_{j\nu}}$ (with matrices $M'_j = \sum_\nu L_{j\nu} M_\nu$ and exponents $t'_j = \sum_\nu L_{j\nu} t_\nu$) preserves non-degeneracy and strictly lowers $m + (N-1) < m + N$. Quotienting $\Lie(\mathcal{M}_{\mathrm{gp},\C})$ by $\C c$ maps $A_x$ onto the full Lie algebra of dimension $r_{\mathrm{red}}(E) + 2m + (N-1)$ by minimality; hence $\C c \not\subset A_x$.
+
+(2) Since $H_\nu|_{B_{\ab}\times E^m} = 0$ for all $\nu$, equation~\eqref{eq:lie-bracket} shows that $H_1(B_{\ab};\Q)$ lies in the center of $U_M$, hence $\{0\}\times H_1(B_{\ab})\times\{0\}$ is a normal abelian subgroup of $\mathcal{M}_{\mathrm{gp}}$. Moreover, every Hermitian form $H_\nu$ descends to $E^m / B_{\ab} \cong E^{m - \dim B_{\ab}}$, preserving non-degeneracy and strictly lowering $(m - \dim B_{\ab}) + N < m + N$. By minimality, the quotient image of $A_x$ has full dimension, so $\{0\}\times H_1(B_{\ab};\C)\times\{0\} \not\subset A_x$.
+\end{proof}
+
+\begin{lemma}[Unified Hermitian Poincar\'e Divisor Monodromy and Central Descent]\label{lem:poincare-monodromy}
+Let $\widetilde{G}$ be a smooth projective complex variety with a morphism $\pi : \widetilde{G} \to E^m$ and rational sections $R_\nu$ of $\pi^*\mathcal{L}_\nu$ ($1 \le \nu \le N$) whose point image contains $X = (E_1,\dots,E_m)$ (with $E_1,\dots,E_m$ $k$-linearly independent modulo $E(\C)_{\tors}$). Assume that at least one of $\pi, R_1,\dots,R_N$ is nonconstant on $\widetilde{G}$. Then at least one of the following holds:
+\begin{enumerate}
+  \item There exists an irreducible divisor $E' \subset \widetilde{G}$ and an index $\nu$ such that $\ord_{E'}^{\pi^*\mathcal{L}_\nu}(R_\nu) \neq 0$; in this case, the monodromy of $\Pi_{\mathrm{const}}$ around a small loop $\gamma_{E'}$ encircling $E'$ is a nonzero pure central element $(0, c) \in Z(U_M)\cap \Z^N\setminus\{0\}$.
+  \item The map $\pi : \widetilde{G} \to E^m$ is nonconstant, $B_{\ab} := \operatorname{im}(\Alb(\widetilde{G}) \to E^m) \subset E^m$ is a nonzero abelian subvariety, and $H_\nu|_{B_{\ab}\times E^m} = 0$ for every $\nu = 1,\dots,N$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Suppose (1) fails, so $\ord_{E'}^{\pi^*\mathcal{L}_\nu}(R_\nu) = 0$ for every irreducible divisor $E'\subset\widetilde{G}$ and every $\nu$. Then each $R_\nu$ is a nowhere-vanishing regular section of $\pi^*\mathcal{L}_\nu$ on the smooth projective variety $\widetilde{G}$, whence
+\[
+  \pi^*\mathcal{L}_\nu \cong \mathcal{O}_{\widetilde{G}} \qquad \text{in } \Pic(\widetilde{G}) \quad (\forall \nu = 1,\dots,N).
+\]
+If $\pi$ were constant, then every $\pi^*\mathcal{L}_\nu$ is trivial and every $R_\nu$ would be a nowhere-vanishing regular function on the projective variety $\widetilde{G}$, hence constant, contradicting that at least one of $\pi, R_1,\dots,R_N$ is nonconstant. Thus $\pi$ is nonconstant, so $B_{\ab} := \operatorname{im}(\Alb(\widetilde{G}) \to E^m)$ is a nonzero abelian subvariety of $E^m$, and $\pi(\widetilde{G}) \subset X_0 + B_{\ab}$ for a translate $X_0 \in E^m(\C)$ with $X - X_0 \in B_{\ab}(\C)$.
+
+For any $\Qbar$-homomorphism $\psi : E \to B_{\ab} \subset E^m$, the pullback of $\mathcal{L}_\nu|_{X_0 + B_{\ab}}$ along $\psi$ has torsion class in $\Pic(E)$ because $\pi^* : \Pic(B_{\ab}) \to \Pic(\widetilde{G})$ has finite kernel on $\Pic^0$ and is injective on $\NS(B_{\ab})$ (restricting to a curve mapping dominantly onto $\psi(E)$). Consequently:
+\begin{itemize}
+  \item First, $c_1(\mathcal{L}_\nu|_{B_{\ab}}) = 0 \in \NS(B_{\ab})$, which means $\psi^* H_\nu \psi' = 0$ for all homomorphisms $\psi, \psi' : E \to B_{\ab}$ (in particular, $\psi^* H_\nu(X - X_0) = 0$).
+  \item Second, the $\Pic^0(E)$-class of $\psi^*(\mathcal{L}_\nu|_{X_0 + B_{\ab}})$ is $\psi^* H_\nu X_0 \in E(\C)_{\tors}$. Since $\psi^* H_\nu(X - X_0) = 0$, we obtain
+  \[
+    \psi^* H_\nu X = \psi^* H_\nu X_0 \in E(\C)_{\tors} \qquad (\forall \nu = 1,\dots,N).
+  \]
+\end{itemize}
+Since $E_1,\dots,E_m$ are $k$-linearly independent modulo $E(\C)_{\tors}$ and the entries of $\psi^* H_\nu$ lie in $\End(E) \subset k$, every entry of $\psi^* H_\nu$ must vanish: $\psi^* H_\nu = 0$, equivalently $H_\nu \psi = 0$ (as $H_\nu = H_\nu^*$). Since $\psi : E \to B_{\ab}$ was arbitrary, $H_\nu|_{B_{\ab}\times E^m} = 0$ for all $\nu = 1,\dots,N$, establishing (2).
+\end{proof}
+
+\subsection{Deduction of Theorem~\ref{thm:main-diff} from the subgroup inclusion}
+Sections~\ref{sec:kummer-ns}--\ref{sec:finish} establish the following subgroup inclusion (selecting a transcendental algebraic coordinate $\xi$ from $\{R_\nu\}$ if all $E_\alpha \in E(\Qbar)$, or from $\Qbar[U_E]$ on a transcendental $E_\alpha$):
+
+\begin{proposition}[A subgroup in the local image]\label{prop:germ-ns}
+Under the assumptions of Section~\ref{sec:stratified}, there exist an algebraic subgroup $H \subset \mathcal{M}_{\mathrm{gp},\C}$ whose germ at $1$ lies in $\Phi(W, x)$ and a tangent vector $v \in T_x W$ such that $\omega_x(v) \in \Lie H$ and $d\xi(v) \neq 0$.
+\end{proposition}
+
+\begin{proof}[Deduction of Theorem~\ref{thm:main-diff} from Propositions~\ref{prop:constant-ns} and~\ref{prop:germ-ns}]
+Let $B_{\mathrm{loc}} = \Phi^{-1}(H)$ near $x$ and let $G \subset W_\C \times H$ be the complex Zariski closure of the graph of $\Phi|_{B_{\mathrm{loc}}}$, with second coordinate $u \in H$. Then $G$ is irreducible, $d\xi(v)\neq 0$ ensures that $\xi$ (hence at least one of $\pi, R_1,\dots,R_N$) is nonconstant on $G$, and on $G$ we have $T_E = \Pi_E A$, so $g := \Phi u^{-1}$ takes values in the $2$-step nilpotent unipotent radical $U_M(\C)$.
+
+Differentiating $g = \Phi u^{-1}$ yields the exact left Maurer--Cartan identity
+\[
+  \eta := g^{-1}dg = \Ad(u)\bigl(\omega - u^{-1}du\bigr) \in \Omega^1(\C(G))\otimes \Lie(U_{M,\C}).
+\]
+By Lemma~\ref{lem:cancel}, $\eta$ is a single-valued rational $\Lie(U_{M,\C})$-valued $1$-form on $G$ satisfying the Maurer--Cartan equation $d\eta + \frac{1}{2}[\eta,\eta] = 0$. By Bl\'azquez-Sanz--Casale--Freitag--Nagloo~\cite[Lemma~3.10]{BCFN}, there exists a fixed Lie subalgebra $\mathfrak{d} \subset \Lie(U_{M,\C})$ such that $\eta_p(T_p G) \subset \mathfrak{d}$ for all smooth $p \in G$, with equality at generic points. Let $K := \exp(\mathfrak{d}) \subset U_M(\C)$ be the connected unipotent subgroup with Lie algebra $\mathfrak{d}$.
+
+Let $\widetilde{G}$ be a smooth projective model of $G$ (Hironaka's resolution of singularities) and let $U \subset \widetilde{G}$ be the dense Zariski-open locus where $\eta$ is regular and $\pi$ avoids the Serre pole/zero divisors. Since $g(x,1) = 1$ and $g^{-1}dg = \eta \in \mathfrak{d}$ on $U$, the analytic map $g : U \to U_M(\C)$ takes values in $K$. By Lemma~\ref{lem:monodromy}, analytic continuation of $g = \Pi_{\mathrm{const}}^{-1}(\Pi_{\mathrm{var}}u^{-1})$ around any closed loop $\gamma \in \pi_1(U)$ multiplies $g$ on the left by $\rho(\gamma)^{-1} \in U_M(\Z)$. Hence $\rho(\gamma) \in K$ and $\log\rho(\gamma) \in \mathfrak{d}$ for every $\gamma \in \pi_1(U)$.
+
+Furthermore, at generic maximal-rank graph points $(p, u) \in G$, $u^{-1}du \in \Lie H \subset A_p$, so $\mathfrak{d} = \eta_{(p,u)}(T_{(p,u)}G) \subset \Ad(u)(A_p)$, i.e., $\Ad(u^{-1})(\mathfrak{d}) \subset A_p$. Letting $(p_k, u_k) \to (x, 1)$ along maximal-rank graph points and using constancy of $\dim A_p$ near $x$ gives
+\[
+  \mathfrak{d} \subset A_x \cap \Lie(U_{M,\C}).
+\]
+Now apply Lemma~\ref{lem:poincare-monodromy} to $(\widetilde{G}, \pi, R_1,\dots,R_N)$:
+\begin{itemize}
+  \item In Case~(1), the small loop $\gamma_{E'}$ around $E'$ produces a nonzero pure central element $c = \log\rho(\gamma_{E'}) \in \mathfrak{d} \cap (\{0\}\times\{0\}\times\Z^N\setminus\{0\})$, giving $\{0\}\times\{0\}\times\C c \subset A_x$ and contradicting Lemma~\ref{lem:no-trans-ns}(1).
+  \item In Case~(2), $B_{\ab} = \operatorname{im}(\Alb(\widetilde{G})\to E^m)$ is nonzero and $H_\nu|_{B_{\ab}\times E^m} = 0$ for all $\nu$. Because $\pi^*\mathcal{L}_\nu \cong \mathcal{O}_{\widetilde{G}}$ is trivial and $R_\nu$ is a nowhere-vanishing regular section on the smooth projective variety $\widetilde{G}$, $R_\nu$ is a constant multiple of the flat trivializing section on $\widetilde{G}$, so the central monodromy of $\log R_\nu$ vanishes along every loop $\gamma \in \pi_1(U)$. Meanwhile $\pi_*(H_1(U;\Z))$ has finite index in $H_1(B_{\ab};\Z)$. Hence $\log\rho(\gamma) \in \{0\}\times H_1(B_{\ab};\Z)\times\{0\}$ spans $\{0\}\times H_1(B_{\ab};\C)\times\{0\} \subset \mathfrak{d} \subset A_x$, contradicting Lemma~\ref{lem:no-trans-ns}(2).
+\end{itemize}
+Both cases yield a contradiction, proving Theorem~\ref{thm:main-diff}.
+\end{proof}
+
+\section{Non-Split \texorpdfstring{$1$}{1}-Motive Kummer Image and Algebraic Endpoints}\label{sec:kummer-ns}
+
+Fix a number field $E_0 \subset \C$ over which $E$, $\End(E)$, and $Q_{\mathrm{base}} \in E[2](\Qbar)$ are defined. Enlarging $E_0$ to $E_0^{\mathrm{conn}}$ (Serre's connectedness theorem~\cite{Serre1972}), for every finite extension $E'/E_0$ the Zariski closure of $\rho_2(\Gal(\overline{E'}/E'))$ in $\GL(H_1(E;\Q_2))$ is connected and equals $\MT(E)_{\Q_2}$. Let $Z/E_0$ be a smooth geometrically integral variety (allowing $Z = \Spec E_0$) with regular morphisms $X = (E_1,\dots,E_m) : Z \to U_E^m$ and $R_\nu : Z \to \mathcal{L}_\nu^\times$, and set $K = E_0(Z)$.
+
+\subsection{Smooth affine relative cohomology presentation}
+For any semi-elliptic extension $0 \to \Gm^r \to G \to E \to 0$ over $Z$ and any point $R \in G(Z)$ lying over $U_E = E\setminus\{Q_{\mathrm{base}}\}$, set $U_G := \pi^{-1}(U_E) \subset G$. Since $U_E$ is a smooth affine curve, $H^2(U_E;\Q) = 0$, and $U_G \to U_E$ is a smooth affine $\Gm^r$-torsor, so $U_G$ is smooth affine over $Z$. By the Leray spectral sequence for $U_G \to U_E$ and the pair sequence for $(U_G, \{1_G, R\})$,
+\[
+  0 \longrightarrow \Q(0) \longrightarrow H^1(U_G, \{1_G, R\};\Q) \longrightarrow H^1(U_G;\Q) \longrightarrow 0
+\]
+identifies $H^1(U_G, \{1_G, R\};\Q)$ canonically with $H^1(M;\Q) = H_1(M;\Q)^\vee$ (weights $0, 1, 2$), with no extraneous cohomology classes. Forming $A_1$ from $H^1(E)^{\oplus 2}$ and the direct sum of these relative $H^1$-systems (identifying diagonal $\Q(0)$ copies) and setting $A_d := \Sym^d A_1$ produces a compatibly presented system in the sense of~\cite[\S8.1]{Est}, with weights in $[0, 2d]$ and nonnegative Hodge indices in $[0, d]$, realizing the space of rational polynomials of degree $\le d$ on the ambient affine space containing $\mathcal{M}_{\mathrm{gp}} = \MT(E)\ltimes U_M$.
+
+\subsection{Non-split $1$-motive Kummer image over function fields}
+Let $\Gamma \subset \mathcal{M}_{\mathrm{gp}}(\Z_2)$ be the image of $\Gal(\overline{K}/K)$ on $H_1(E;\Z_2) \oplus H_1(M;\Z_2)$.
+
+\begin{lemma}[Non-split $1$-motive Kummer image over function fields]\label{lem:kummer-ns}
+Let $L_{\ab} := \{\lambda \in \End(E)^m : \sum_\alpha \lambda_\alpha E_\alpha \in E(K)_{\tors}\}$, and let $V_{\ab} := \ker(L_{\ab}) \subset V_2(E)^m$. Let $W_{-2}^{\LB} := [V_{\ab}, V_{\ab}] \subset \Q_2(1)^N$ be the commutator subspace generated by $\langle v, H_\nu v'\rangle$ ($v, v' \in V_{\ab}$). On the quotient $Z(U_M)/W_{-2}^{\LB}$, let $L_{\tor}$ be the lattice of multiplicative relations in $K^\times / \mu_\infty(K)$ among the induced split $\Gm$-coordinates. Then the Zariski closure $\overline{\Gamma}^{\mathrm{Zar}} \subset \mathcal{M}_{\mathrm{gp},\Q_2}$ is the base change of the connected rational algebraic subgroup $H \subset \mathcal{M}_{\mathrm{gp}}$ with reductive part $\MT(E)$, abelianized unipotent radical $\ker(L_{\ab})$, and central part containing $W_{-2}^{\LB}$ with quotient $\ker(L_{\tor})$. This description persists under dominant finite covers and finite extensions of constants.
+\end{lemma}
+\begin{proof}
+Since $Z/E_0$ is geometrically integral, $\Gal(\overline{K}/K)\twoheadrightarrow\Gal(\overline{E_0}/E_0)$, so $A(\Gamma)$ is Zariski-dense in $\MT(E)_{\Q_2}$ by Serre's theorem~\cite{Serre1972} (for both non-CM and CM $E$, including split-$2$ fields such as $\Q(\sqrt{-7})$). By Bogomolov's theorem~\cite{Bogomolov1980}, $A(\Gamma)$ contains a homothety $g_0$ with $A(g_0) = a_0 I_2$, $a_0 \in \Z_2^\times\setminus\{\pm 1\}$. Let $U_2 := \overline{\Gamma}^{\mathrm{Zar}} \cap U_M(\Q_2)$.
+\begin{enumerate}
+  \item \emph{Abelianization $\overline{U}_2 \subset V_2(E)^m$:} Projecting to $U_M / Z(U_M) = V_2(E)^m$, Sah's lemma with $g_0$ ($a_0 \neq 1$), $\End_{\Gal(\overline{E_0}/E_0)}(V_2(E)) = \End(E)\otimes\Q_2$, and the Lang--N\'eron theorem on $E(K)/E(K)_{\tors}$ give $\overline{U}_2 = V_{\ab} = \ker(L_{\ab})$ (as in~\cite{WangElliptic,WangSplitSemiAbelian}).
+  \item \emph{Ribet commutator $[U_2, U_2]$:} Since $U_2 \subset U_M(\Q_2)$ is Zariski-closed and surjects onto $V_{\ab}$, its commutator subgroup $[U_2, U_2]$ equals $[V_{\ab}, V_{\ab}] = W_{-2}^{\LB} \subset Z(U_M)(\Q_2)$. Thus $W_{-2}^{\LB} \subset U_2$ automatically, with no multiplicative-independence requirement on the non-split fiber coordinates $R_\nu$.
+  \item \emph{Remaining central quotient $Z(U_M)/W_{-2}^{\LB}$:} Modulo $W_{-2}^{\LB}$, the unipotent radical is abelian and splits under $g_0$ into weight $-1$ (eigenvalue $a_0$) and weight $-2$ (eigenvalue $a_0^2 \neq a_0$). By Sah's lemma ($a_0^2 \neq 1$) and Dirichlet's unit theorem plus unique factorization on $\operatorname{Div}(\overline{Z})$, the image of $U_2$ in $Z(U_M)/W_{-2}^{\LB}$ equals $\ker(L_{\tor})$.
+\end{enumerate}
+Connectedness of $H$ and injectivity of $K^\times \hookrightarrow (K')^\times$ and $E(K) \hookrightarrow E(K')$ imply persistence under finite covers and constant extensions.
+\end{proof}
+
+\begin{proposition}[Algebraic endpoints]\label{prop:constant-ns}
+If $E_1,\dots,E_m \in E(\Qbar)$ and $R_1,\dots,R_N \in \mathcal{L}_{\nu,X}^\times(\Qbar)$, then Theorem~\ref{thm:main-diff} holds: $\trdeg_{\Qbar}\,\Qbar(\Pi_E, e_\alpha, \zeta(e_\alpha), t_\nu) \ge r_{\mathrm{red}}(E) + 2m + N$.
+\end{proposition}
+\begin{proof}
+Take $Z = \Spec E_0$. By non-degeneracy of $(e_\alpha, H_\nu, t_\nu)$, we have $L_{\ab} = 0$ (so $V_{\ab} = V_2(E)^m$), $W_{-2}^{\LB}$ has full rank on the non-split span of $\{H_\nu\}$, and $L_{\tor} = 0$ on the split quotient. Lemma~\ref{lem:kummer-ns} gives $\overline{\Gamma}^{\mathrm{Zar}} = \mathcal{M}_{\mathrm{gp},\Q_2}$. Applying~\cite[Theorem~5.5]{Est} to $A_d = \Sym^d A_1$ yields $\trdeg_{\Qbar}\,\Qbar(\Pi_E, e_\alpha, \zeta(e_\alpha), t_\nu) \ge \dim\mathcal{M}_{\mathrm{gp}} = r_{\mathrm{red}}(E) + 2m + N$.
+\end{proof}
+
+\section{Tannakian Sub-MHS Stability and Proof of Proposition~\texorpdfstring{\ref{prop:germ-ns}}{3.3}}\label{sec:finish}
+
+Returning to the minimal counterexample $W$ of Section~\ref{sec:stratified}, let $Z/E_0$ be a smooth geometrically integral model of $W$ over a finite extension $E_0/\Q$ containing $E_0^{\mathrm{conn}}$. By Lemma~\ref{lem:kummer-ns}, the $2$-adic Galois image $\Gamma \subset \mathcal{M}_{\mathrm{gp}}(\Z_2)$ has Zariski closure $H_{\mathrm{Kum}} \subset \mathcal{M}_{\mathrm{gp}}$ over $\Q_2$. On $W$, the comparison map $\Phi : (W, x) \to (\mathcal{M}_{\mathrm{gp},\C}, 1)$ has constant rank $r_0 := \dim A_x < \dim \mathcal{M}_{\mathrm{gp}}$, so locally $\Phi(W, x)$ is a smooth complex submanifold $S \subset \mathcal{M}_{\mathrm{gp},\C}$ of dimension $r_0$.
+
+For each $d \ge 1$, let $I_d \subset A_d$ be the subspace of polynomials of degree $\le d$ vanishing identically on $\mathcal{M}_{\mathrm{gp}}$-translates of $S$ (equivalently, vanishing on the Zariski closure $\overline{S}^{\mathrm{Zar}} \subset H_{\mathrm{Kum},\C}$). Since the $2$-adic comparison isomorphism matches the action of $\Gamma$ with left translation on $\mathcal{M}_{\mathrm{gp}}$, and $H_{\mathrm{Kum}}$ is connected, $I_d$ is a rational sub-variation of mixed Hodge structures of $A_d$ (Tannakian sub-MHS stability for the $2$-step nilpotent group $\mathcal{M}_{\mathrm{gp}}$).
+
+Since $r_0 = \dim S < \dim \mathcal{M}_{\mathrm{gp}}$, we compare $\overline{S}^{\mathrm{Zar}}$ with $H_{\mathrm{Kum}}$ and apply~\cite[Theorem~6.1, Proposition~7.1, Corollary~7.2]{Est} to $A_d$ and the sub-system $I_d$. Indeed:
+\begin{itemize}
+  \item Using the Hilbert--Samuel lower bound $\dim(A_d / I_d) \le C d^{r_0}$ versus $\dim(A_d / I_d(H_{\mathrm{Kum}})) \ge c_0 d^{\dim H_{\mathrm{Kum}}}$,~\cite[Theorem~6.1, Proposition~7.1, Corollary~7.2]{Est} produce an algebraic subgroup $H \subset \mathcal{M}_{\mathrm{gp},\C}$ whose germ at $1$ lies in $S = \Phi(W, x)$ and a tangent vector $v \in T_x W$ with $\omega_x(v) \in \Lie H$ and $d\xi(v) \neq 0$.
+  \item The archimedean and $2$-adic height estimates of~\cite[Lemmas~4.1--4.2, Theorem~6.1]{Est} require only that $A_d$ be compatibly presented with weights in $[0,2d]$, nonnegative Hodge indices in $[0,d]$, and $\Z_2$-integral $\Gamma$-action---all verified in Section~\ref{sec:kummer-ns}.
+\end{itemize}
+This establishes Proposition~\ref{prop:germ-ns}, completing the proof of Theorem~\ref{thm:main-diff}.
+
+\subsection{Deduction of Corollaries~\texorpdfstring{\ref{cor:bertolin},~\ref{cor:sigma}, and~\ref{cor:ga}}{1.2--1.4}}
+\begin{proof}[Proof of Corollaries~\ref{cor:bertolin}--\ref{cor:ga}]
+For Corollary~\ref{cor:bertolin}(1), set $m = n + r$ with $(e_1,\dots,e_m) = (p_1,\dots,p_n, q_1,\dots,q_r)$, and set $N = s + nr$ with $s$ zero matrices (for $t_1,\dots,t_s$) and $nr$ elementary matrices $M_{ij}$ having $1$ in entry $(n+j, i)$ and $0$ elsewhere. The Hermitian matrices $H_{ij} = M_{ij} + M_{ij}^T$ are $\Q$-linearly independent, so $(e_\alpha, H_\nu, t_\nu)$ is non-degenerate. Theorem~\ref{thm:main-diff} yields $\trdeg \ge r_{\mathrm{red}}(E) + s + 2(n+r) + nr$. Omitting the periods reduces the transcendence degree by at most $r_{\mathrm{red}}(E)$, giving $\ge s + 2(n+r) + nr$. Setting $t_l, p_i, q_j \in \Qbar$ immediately gives Corollary~\ref{cor:bertolin}(2).
+
+For Corollary~\ref{cor:sigma}, set $m = n$, $e_i = p_i$, $N = n$, and $M_\nu = -E_{\nu\nu}$ (so $H_\nu = -2E_{\nu\nu}$ are $\Q$-linearly independent). Set $t_i := \zeta(p_i)p_i \in \Qbar(p_i, \zeta(p_i))$ for $1 \le i \le n$ (as in~\cite[Theorem~7.4]{Bertolin2026}). By Lemma~\ref{lem:monodromy}(2), the fiber coordinate is $R_i = e^{t_i} F_{-p_i}(p_i) = \wp'(p_i)\sigma(p_i)^2 \in \Qbar(\wp(p_i), \wp'(p_i), \sigma(p_i))$. Therefore,
+\[
+  \Qbar\bigl(\omega_a,\eta_a, p_i, \wp(p_i), \zeta(p_i), t_i, R_i\bigr) = \Qbar\bigl(\omega_a,\eta_a, p_i, \wp(p_i), \zeta(p_i), \sigma(p_i)\bigr)
+\]
+up to a quadratic extension (from $\sigma(p_i)^2$ and $\wp'(p_i)^2 = 4\wp(p_i)^3 - g_2\wp(p_i) - g_3$). Since $H_\nu = -2E_{\nu\nu}$ are $\Q$-linearly independent, $(e_\alpha, H_\nu, t_\nu)$ is non-degenerate for \emph{any} choice of $t_i \in \C$. Hence Theorem~\ref{thm:main-diff} yields $\trdeg_{\Qbar}\,\Qbar(\omega_a,\eta_a, p_i, \wp(p_i), \zeta(p_i), \sigma(p_i)) \ge r_{\mathrm{red}}(E) + 3n$, and omitting the periods gives $\ge 3n$. Taking $n=1$ and $p_1 = \alpha \in \Qbar\setminus\Omega$ gives algebraic independence of $\wp(\alpha), \zeta(\alpha), \sigma(\alpha)$. The same choice $t_{ij} = \zeta(p_j)p_i$ for $1 \le i \le j \le n$ gives $R_{ij} = e^{\zeta(p_j)p_i} F_{-p_j}(p_i) = -\frac{\sigma(p_i+p_j)}{\sigma(p_i)\sigma(p_j)}$, yielding part~(3).
+
+Finally, Corollary~\ref{cor:ga} follows from Theorem~\ref{thm:main-diff} and Bertolin's equivalence theorem~\cite[Theorem~0.4]{Bertolin2026}.
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem{Bertolin2002}
+C.~Bertolin, \emph{P\'eriodes de $1$-motifs et transcendance}, J. Number Theory \textbf{97} (2002), 204--221.
+
+\bibitem{Bertolin2026}
+C.~Bertolin, \emph{A conjecture in Schanuel style for $1$-motives}, \texttt{arXiv:2509.08700v3} (revised June 29, 2026).
+
+\bibitem{BCFN}
+D.~Bl\'azquez-Sanz, G.~Casale, J.~Freitag, and J.~Nagloo, \emph{A differential approach to Ax--Schanuel, I}, to appear in Ann. of Math. (2), \texttt{arXiv:2102.03384v5} (2026).
+
+\bibitem{Bogomolov1980}
+F.~A.~Bogomolov, \emph{Sur l'alg\'ebricit\'e des repr\'esentations $\ell$-adiques}, C. R. Acad. Sci. Paris S\'er. A-B \textbf{290} (1980), A701--A703.
+
+\bibitem{Est}
+OpenAI, \emph{Monodromy and algebraic relations among periods}, preprint, December 11, 2026, \url{https://github.com/openai/math/tree/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026}.
+
+\bibitem{Serre1972}
+J.-P.~Serre, \emph{Propri\'et\'es galoisiennes des points d'ordre fini des courbes elliptiques}, Invent. Math. \textbf{15} (1972), 259--331.
+
+\bibitem{WangElliptic}
+X.~Wang, \emph{The Elliptic Schanuel Conjecture for algebraic elliptic curves via arithmetic tensor geometry}, \texttt{vexpaer/justsomepaper}, \texttt{papers/elliptic-schanuel-algebraic-curves/}, December 13, 2026.
+
+\bibitem{WangSplitSemiAbelian}
+X.~Wang, \emph{The Split Semi-Abelian and Abelian Schanuel Conjectures via arithmetic tensor geometry}, \texttt{vexpaer/justsomepaper}, \texttt{papers/split-semi-abelian-schanuel/}, December 13, 2026.
+
+\end{thebibliography}
+
+\end{document}

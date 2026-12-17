@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Asymmetric Laser Lower Bounds for Small Coppersmith-Winograd Tensors, Dicke States, and the Aharonov Singlet"
+authors:
+  - family-names: "Wang"
+    given-names: "Ximing"
+date-released: "2026-12-13"
+url: "https://github.com/vexpaer/justsomepaper/tree/main/papers/dicke-aharonov-small-cw-asymptotic-rank"

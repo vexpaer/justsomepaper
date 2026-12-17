@@ -1,6 +1,6 @@
 # A Single-Copy Fidelity Gap Between Separable Operations and the Closure of LOCC
 
-Ximing Wang · December 2026 · analytic proof + standalone Lean 4.33.1 core formalization (184 theorems, 0 sorry)
+Ximing Wang · December 2026 · analytic proof + standalone Lean 4.33.1 end-to-end formalization (10 modules, 224 theorems, 77 axiom-audited, 0 sorry)
 
 Chitambar and Duan (2009) gave an exact mixed-to-pure conversion that
 separable operations can perform and finite LOCC cannot. The paper
@@ -33,7 +33,7 @@ two-way success curve in all individual cases.
 - [Priority and scope](PRIORITY.md)
 - [Provisional O.W.L. assessment](RATING.md)
 - [Exact arithmetic replay](verify.py): run python3 verify.py
-- [Lean 4.33.1 formalization](lean/README.md): standalone pure Lean 4.33.1 core formalization (184 theorems, 44 axiom-audited, 0 `sorry`; local `lake clean && lake build` + `Audit.lean` log in [`lean/lake_build.log`](lean/lake_build.log))
-- [Versioned PDF and source bundle](https://github.com/vexpaer/justsomepaper/releases/tag/antisymmetric-locc-fidelity-gap-v1.2.0)
+- [Lean 4.33.1 formalization](lean/README.md): [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/antisymmetric-locc-fidelity-gap-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/antisymmetric-locc-fidelity-gap-lean.yml) standalone pure Lean 4.33.1 end-to-end formalization (10 modules, 6,481 lines, 224 theorems, 77 axiom-audited, 0 `sorry`, standard axioms only; `lake clean && lake build` + `Audit.lean` log in [`lean/lake_build.log`](lean/lake_build.log))
+- [Versioned PDF and source bundle](https://github.com/vexpaer/justsomepaper/releases/tag/antisymmetric-locc-fidelity-gap-v1.2.0) · [Lean 4 v1.3.0 release](https://github.com/vexpaer/justsomepaper/releases/tag/antisymmetric-locc-fidelity-gap-lean-v1.3.0)
 
 To compile locally, run pdflatex paper.tex twice.

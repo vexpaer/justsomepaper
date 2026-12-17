@@ -29,3 +29,9 @@ The proof is a strong maximal-output 2-norm theorem for a channel with a signed 
 Analytic proof with exact supporting replay and a [standalone Lean 4.33.1 core-backbone formalization](lean/README.md) covering v1.0.0–v1.10.0 (12 library modules, 314 theorems, 132 axiom-audited, 0 sorry; Hilbert-space/analytic bridges remain in the manuscripts). To replay Python checks:
 `python -m pip install sympy==1.14.0`, then `python verify_exact_cost.py`.
 Verify the package with `sha256sum -c SHA256SUMS`. See [O.W.L. assessment](RATING.md).
+
+## Zenodo archive
+
+- Version 1.10.0: [10.5281/zenodo.25126105](https://doi.org/10.5281/zenodo.25126105) — Bundle of the all-dimensional primary manuscript and replay (GitHub v1.2.0) plus the orthogonal-twirl strong-converse supplement and replay (GitHub v1.10.0); not an archive of every intervening supplement or the separate Lean release.
+- Concept DOI: [10.5281/zenodo.25126104](https://doi.org/10.5281/zenodo.25126104).
+- Author: Ximing Wang.

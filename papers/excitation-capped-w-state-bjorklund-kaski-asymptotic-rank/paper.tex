@@ -1,0 +1,501 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Rtilde}{\widetilde{R}}
+\newcommand{\Qtilde}{\widetilde{Q}}
+\newcommand{\EPR}{\mathrm{EPR}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+
+\title{Rank and Subrank of Excitation-Capped \texorpdfstring{$W$}{W} Tensors}
+\author{Ximing Wang}
+\date{December 14, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Over every field the Bj\"orklund--Kaski tensor $Q_{3,2}$ has
+asymptotic subrank $3+2\sqrt3<7$ and asymptotic rank at least
+$3\cdot2^{1/12}+2^{23/24}3^{5/8}>7$.
+We give a block-restriction proof at the equilateral spectral point
+and independently check the fixed marginal data used by the extraction.
+For the caps $Q_{4,2}$ and $Q_{5,2}$, corrected rank lower bounds are
+$12.15$ and $16.48$, respectively. The same method certifies
+exponential rank--dimension separation for fixed cap ratios from
+$1/3$ through $19/50$. Exact subrank formulas apply to all feasible
+caps as entropy optimizations and reduce to a single algebraic
+tilt for deficits from zero through seven. This concerns specific
+tensors, not lower bounds for Set Cover algorithms.
+\end{abstract}
+
+\section{Tensors and a block-restriction lemma}
+Let $Q_{k,t}$ be the sum of $|X\rangle|Y\rangle|Z\rangle$ over
+ordered partitions $X\sqcup Y\sqcup Z=[k]$ with all three sizes at
+most $t$. Assume $1\le k$ and $\lceil k/3\rceil\le t\le k$.
+Its common effective local dimension is
+$d_{k,t}=\sum_{a=\max(0,k-2t)}^t\binom ka$;
+the corresponding flattening rows have nonempty disjoint support.
+Write $T(k;a,b,c)$ for the single block of those sizes, without the
+cap restriction. If $a=0$, the block is a bipartite maximally
+entangled tensor of size $\binom kb$ on the other two legs.
+The uncapped tensor is $W_3^{\otimes k}$; since $W_3$ has border
+rank two over every field, $\Rtilde(Q_{k,t})\le2^k$.
+For example, extract the leading degree-one coefficient in
+$(e_0+\varepsilon e_1)^{\otimes3}-e_0^{\otimes3}$ to see this
+border-rank upper bound over any field. The relevant seven-dimensional
+tensor is from~\cite{BK24}; related tensor-algorithm context includes
+\cite{AL26,BKKM26}. Results below neither settle a generalization to
+arbitrary algorithmic tensors nor imply a Set Cover time lower bound.
+
+Fix a spectral point $\phi$ over $\F$ whose three bipartite exponents
+are $3/4$, supplied by the equilateral case of the Euclidean
+spectral result~\cite[Theorem~1.1]{OpenAI379}. Its value on a product
+of bipartite factors of sizes $n_j$ is $\prod_j n_j^{3/4}$.
+We use only this property of that point, not a uniform formula on
+arbitrary tight tensors.
+
+\begin{lemma}[Tight block restriction with a marginal-fiber bound]
+\label{lem:blocks}
+Suppose $T$ has direct-sum blocks indexed by a tight finite support $S$,
+and the nonzero block at $\sigma$ has spectral value at least $v_\sigma>0$.
+For a rational distribution $P$ on $S$ let $P_i$ be its marginals.
+If every distribution $P'$ on $S$ with these marginals satisfies
+$\sum_\sigma P'(\sigma)\log_2 v_\sigma\ge b$, then
+\[
+  \log_2\phi(T)\ \ge\ \min_i H(P_i)+b .
+\]
+In particular, the fiber condition holds with equality if the
+marginals determine $P$, or if they determine the total probability
+of every class of blocks having a common lower bound $v_\sigma$.
+\end{lemma}
+\begin{proof}
+Choose $N$ clearing the rational denominators. In each mode of
+$T^{\otimes N}$ restrict to block-index sequences of marginal type $P_i$.
+Let $S_N$ be the support of the resulting block tensor with each
+nonzero block replaced by the scalar $1$. This is a subset of a power
+of the tight support and is tight (sum the original weights with
+sufficiently separated place values). The uniform distribution on
+joint-type-$P$ sequences belongs to $S_N$ and has a uniform marginal
+on each full type class, by coordinate permutations. The tight
+monomial subrank theorem~\cite[Theorem~1.37]{CVZ19} gives asymptotic
+monomial subrank at least the smallest of the three type-class
+cardinalities. A coordinate-induced diagonal of the $m$-th power
+of this scalar support lifts to a direct sum of disjoint blocks in
+the corresponding blocked tensor power. Each such block has
+$\phi$ at least $2^{Nmb}$ by the fiber condition, because each of its
+$m$ batches has the prescribed marginal types. Thus multiplicativity,
+additivity, monotonicity and the limit in $m$ give a factor at least
+$2^{Nb}$ times the smallest type-class cardinality. Take $N$-th
+roots and let $N\to\infty$ through denominator multiples.
+\end{proof}
+
+\section{Rank certificates in dimensions seven, eleven and fifteen}
+\label{sec:rank}
+
+Let $A=3\cdot 2^{1/12}$ and $B=3^{3/4}$. For $T(3;1,1,1)$,
+split the ground set as one site and two sites. There are three
+outer blocks according to which party receives the first site; each
+is a bipartite tensor of size two. The outer support is tight, each
+marginal determines its corresponding block probability, and the
+uniform distribution gives
+\[
+   \phi(T(3;1,1,1))\ge 2^{h_2(1/3)}2^{3/4}=A .
+\]
+This is the usual balanced small-CW laser calculation in a different
+basis; see Tomar~\cite[Remark~7.2]{Tomar}. It applies by the same
+block argument to arbitrary nonzero coefficients on the six
+permutation entries, including alternating signs. No attribution
+of the alternating-tensor bound itself to Zhou is needed.
+
+For $Q_{3,2}$ put probability $q$ on each of the six boundary
+blocks (permutations of $(0,1,2)$, each with value $B$), and
+$1-6q$ on $(1,1,1)$. The marginal probabilities $(2q,1-4q,2q)$
+determine the total boundary mass, because each boundary triple
+contains exactly one zero. It is not necessary that they determine
+all six probabilities separately. Lemma~\ref{lem:blocks} yields
+the entropy objective with weights $A$ on the middle marginal
+entry and $C=B^{3/2}A^{-1/2}$ on the other two. Its maximum
+is $\log_2(A+2C)$ at probabilities proportional to $(C,A,C)$;
+this is admissible since $C<A$. Continuity extends rational types
+to this optimum. Thus
+\[
+  \Rtilde(Q_{3,2})\ge A+2C=3\cdot2^{1/12}+2^{23/24}3^{5/8}>7.
+\]
+
+For $T(4;1,1,2)$ split into two pairs. The first-pair weight triples and values are
+\[
+(0,0,2),\ (0,1,1),\ (1,0,1),\ (1,1,0),\qquad
+2^{3/4},\ 2^{3/2},\ 2^{3/2},\ 2^{3/4}.
+\]
+Give the first and last triple mass $u/2$ each, and the others
+$(1-u)/2$. Charlie's weight counts $0$ and $2$ identify the first
+and last blocks, so their combined mass is fixed by the marginals.
+The first two marginal entropies are one and the third is
+$H(u/2,u/2,1-u)$, which exceeds one at $u=57/250$ by the numerical-free
+certificate below. It follows that
+\[
+  \log_2\phi(T(4;1,1,2))\ge 5/2-3u/4=2329/1000.
+\]
+Now in $Q_{4,2}$ the $3$ permutations of $(0,2,2)$ have bipartite
+size six and the $3$ permutations of $(1,1,2)$ have this inside
+bound. Mass $r=7/50$ per first-kind triple and $s=1/3-r$
+per second-kind triple fixes the common marginal to $(r,2s,2r+s)$.
+Weight zero fixes the first-kind total; lemma~\ref{lem:blocks}
+gives a certified value strictly above $12.15$.
+
+For $T(5;1,2,2)$ split into three and two sites. The five first-part
+triples come in the successive classes
+\[
+  \{(1,2,0),(1,0,2)\},\quad \{(1,1,1)\},\quad
+  \{(0,2,1),(0,1,2)\},
+\]
+of respective values $3^{3/4},\ A2^{3/4},\ 6^{3/4}$ or above.
+The complement weights are obtained by subtracting from $(1,2,2)$.
+The first two blocks are detected by weight zero at Bob or
+Charlie on the three-site side; the last two have Alice weight
+zero. Thus all class masses are fixed by the marginals.
+The first, middle and last classes have respective per-block masses
+\[
+(x,y,z)=(2885/100000,\;49375/100000,\;224275/1000000).
+\]
+The two entropy values are
+$H(2x+y,2z)$ and $H(x+z,y+z,x)$; use their \emph{minimum}.
+The outside grading of $Q_{5,2}$ has the three permutations of
+$(1,2,2)$, whose lower bounds here are equal even though the
+spectral point need not be permutation invariant in general
+(all used bipartite exponents are equal). An additional uniform
+three-block extraction contributes $h_2(1/3)$. The exact
+certificate gives $\Rtilde(Q_{5,2})>16.48$.
+
+\section{A family separation with actual cap projections}
+In a four-site window, use each block in orbits
+$(0,0,4),(0,1,3),(0,2,2),(1,1,2)$ with respective probabilities
+$a,b,c,d=(100,610,1028,1652)/12000$. The common marginal is
+\[
+  (2a+2b+c,\;2b+2d,\;2c+d,\;2b,\;a).
+\]
+Marginal weight counts of $4$, $3$ and $0$ determine the three
+first orbit masses in order; normalization determines the last.
+Let $r_0=9581/10000$. The value of the lemma's objective divided by
+four, using the lower value $2^{2329/1000}$ for the last orbit, is
+strictly above $r_0$. For large $N$ at denominator multiples, the
+marginal type projections of $N$ four-site windows have exactly
+$4N/3$ sites on each leg (the common type has mean $4/3$).
+In the proof of Lemma~\ref{lem:blocks} the whole restricted tensor,
+not just an asymptotic inequality after forgetting its type, therefore
+lies in $T(4N;4N/3,4N/3,4N/3)$. It gives a rank lower bound
+$2^{4Nr_0-o(N)}$ there. For general $k$, choose the largest
+allowed multiple $4N\le k$ and assign the bounded remainder by
+one balanced ordered partition. This is a coordinate embedding
+into every feasible cap $t\ge\lceil k/3\rceil$.
+
+For fixed $\alpha\in[1/3,19/50]$ take
+$t_k=\max(\lceil k/3\rceil,\lfloor\alpha k\rfloor)$.
+Stirling's formula gives $d_{k,t_k}=2^{h_2(\alpha)k+o(k)}$.
+The exact certificate checks $h_2(19/50)<r_0$, so rank and
+dimension separate exponentially, including at the rounded
+balanced endpoint. For $1/3<\alpha\le19/50$, subrank and dimension
+also separate exponentially, by the subrank theorem below.
+At the balanced exact subsequence the subrank is the dimension.
+The balanced method is prior context for the endpoint; no
+algorithmic running-time lower bound is inferred. For
+$\alpha\in[1/2,1]$ one has
+$2^{k-1}-1\le d_{k,t_k}\le\Rtilde(Q_{k,t_k})\le2^k$,
+so the rank-to-dimension exponent tends to one. No transition
+formula is claimed between these regimes.
+
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Tensor & Dimension & Exact subrank & Rank lower bound \\
+\midrule
+$Q_{3,2}$ & 7 & $3+2\sqrt3$ & $3\cdot2^{1/12}+2^{23/24}3^{5/8}$ \\
+$Q_{4,2}$ & 11 & $\simeq 10.821568$ & $>12.15$ \\
+$Q_{5,2}$ & 15 & $15$ & $>16.48$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Over $\C$ these give strict asymptotic SLOCC irreversibility:
+the product of the two GHZ conversion rates is
+$\log \Rtilde/\log \Qtilde>1$ under the standard convention.
+The all-field claims are about rank and subrank, not physical states.
+
+\section{Exact asymptotic subrank and finite cap loss}
+\label{sec:exact-subrank}
+
+For all feasible $(k,t)$, Strassen's tight theorem gives exactly
+$\widetilde Q=2^{\max_P \min_i H(P_i)}$. Use injective binary
+subset weights $b(X)=\sum_{i\in X}2^{i-1}$, which sum to the
+constant $2^k-1$ on the support. Averaging over permutations of
+parties makes the marginals identical and concavity does not lower
+their mean entropy. Thus this exact exponent also equals the
+maximum mean entropy in this support. The statement is about the
+tight support over any field. Over $\mathbb C$ it also agrees with
+the corresponding uniform quantum functional for this tight basis
+as in~\cite{CVZ23}.
+
+\begin{theorem}[Two-sided finite cap bound]
+Independently give each of $k$ labeled sites one of three colors with
+uniform probability. Write $A$ for the event that every color count is
+at most $t$, and let $M\sim\operatorname{Bin}(k,1/3)$. Put
+$h_0=h(1/3)$ and $\ell=\max(0,k-2t)$. Then
+\[
+  2^{k h_0}\Pr(A)
+  \ \le\ \Qtilde_{\F}(Q_{k,t})\
+  \le\ 2^{k h_0}\Pr(\ell\le M\le t).
+\]
+If $t<k$ and $a=(t+1)/k>1/3$ then
+$0\le 1-2^{-k h_0}\Qtilde_{\F}(Q_{k,t})
+\le 3\cdot 2^{-kD_2(a\Vert 1/3)}$, where $D_2$ is binary relative
+entropy with base-two logarithms.
+\end{theorem}
+
+\begin{proof}
+An exchangeable support distribution has mean count $k/3$ on each
+party. Its common subset marginal $\nu$ therefore has cross-entropy
+$kh_0$ relative to the unconditional product marginal $\mu_0$ with
+inclusion probability $1/3$. Thus
+$H(\nu)=kh_0-D_{\mathrm{KL},2}(\nu\Vert\mu_0)$.
+All such marginals are supported on $\ell\le |X|\le t$; conditioning
+$\mu_0$ onto this set shows
+$D_{\mathrm{KL},2}(\nu\Vert\mu_0)\ge
+-\log_2\Pr(\ell\le M\le t)$. Conversely condition the independent
+three-color assignment on $A$. The resulting support distribution
+is exchangeable and has joint relative entropy $-\log_2\Pr(A)$ from
+the unconditional assignment. Marginalization cannot increase
+relative entropy, which gives the lower bound. Union bound and
+the binomial Chernoff inequality give the stated estimate. In
+particular, for any fixed cap ratio strictly above $1/3$, the
+ratio to the uncapped subrank tends to one exponentially, not
+merely at the same logarithmic rate.
+\end{proof}
+
+\begin{theorem}[Exact algebraic subrank for deficits up to seven]
+Let $t=m$, $k=3m-s\ge1$, and $0\le s\le\min(7,m)$. Set
+$B_d=\binom{3m-s}{m-d}$, $0\le d\le s$, and
+$Z(z)=\sum_{d=0}^s B_d z^d$. For $s=0$ the subrank is $B_0$.
+For $s>0$ let $z>0$ be the unique root of
+$\sum_{d=0}^s(3d-s)B_d z^d=0$. Then
+\[
+       \Qtilde_{\F}(Q_{3m-s,m})=Z(z)z^{-s/3}.
+\]
+\end{theorem}
+
+\begin{proof}
+Average over sites as well as parties. Each marginal is uniform
+within a deficit class $d=m-|X|$, and the three deficits sum to
+$s$. The maximum possible entropy among all probability vectors
+on these classes of mean $s/3$ is attained uniquely at
+$p_d=B_d z^d/Z(z)$, by the relative-entropy identity. Its value
+is $\log_2 Z(z)-(s/3)\log_2 z$. The mean under this tilt increases
+strictly from $0$ to $s$ as $\log z$ increases, since its derivative
+is the positive deficit variance. It remains to realize $p$ by
+symmetrizing deficit triples and choosing a uniform site partition
+conditional on each triple.
+
+For $s=0,1,2$, nonnegative probabilities with the given mean are
+exactly the mixture of the admissible unordered triples:
+$(0,0,0)$ for $s=0$, $(1,0,0)$ for $s=1$, and
+$(2,0,0),(1,1,0)$ for $s=2$. For $s=3$, the triples
+$(3,0,0),(2,1,0),(1,1,1)$ are feasible precisely when $p_1\ge p_2$:
+their mixture coefficients are $3p_3,3p_2,p_1-p_2$.
+At $z=B_1/B_2$, the mean-$1$ stationarity polynomial
+$-B_0+B_2z^2+2B_3z^3$ is positive because $B_1^2\ge B_0B_2$.
+The root is smaller, so $p_1\ge p_2$.
+
+For $s=4$, the triples $(4,0,0),(3,1,0),(2,2,0),(2,1,1)$
+have mixture coefficients
+$3p_4,3p_3,\frac32p_2-\frac34(p_1-p_3),\frac32(p_1-p_3)$.
+They are nonnegative when $p_1\ge p_3$ and $2p_2\ge p_1-p_3$.
+At $z=\sqrt{B_1/B_3}$ the unnormalized masses $b_d=B_d z^d$
+satisfy $b_1=b_3\ge b_0$ by binomial log-concavity; hence
+$-4b_0-b_1+2b_2+5b_3+8b_4>0$.
+At $z=1$ one has $B_2=B_1/2$, $B_3\le B_1/4$,
+$B_4\le B_1/8$, and $B_1/B_0=m/(2m-3)\le4/5$, so the
+same polynomial is strictly negative. Thus the root lies between
+$1$ and $\sqrt{B_1/B_3}$, giving $p_1\ge p_3$ and $2p_2\ge p_1$.
+For $s=5,6,7$ the remaining coefficient certificates are given
+below. In each case $b_d=B_dz^d$ and $Z=\sum_d b_d$.
+Denote by $\Lambda_{ijk}$ the unnormalized coefficient of the
+specified unordered triple; the mixture probabilities are
+$\Lambda_{ijk}/Z$. For $s=5$ use
+\[
+\begin{array}{c|l}
+500 & 3b_5\\
+410 & 3b_4\\
+320 & 3(b_0-b_4-2b_5)\\
+311 & 3(b_3-b_0+b_4+2b_5)\\
+221 & b_0+b_1+b_2-2(b_3+b_4+b_5)
+\end{array}
+\]
+For $s=6$, put $\Lambda_{600}=3b_6$, $\Lambda_{510}=3b_5$,
+$\Lambda_{222}=0$ and use
+\[
+\begin{array}{c|l}
+420&3(b_2+b_3+2\sum_{j=4}^{6}b_j)-2Z\\
+330&3\sum_{j=3}^{6}b_j-Z\\
+411&2Z-3(b_2+b_3+b_4+2b_5+2b_6)\\
+321&2Z-3(b_3+2\sum_{j=4}^{6}b_j).
+\end{array}
+\]
+For $s=7$, put $\Lambda_{700}=3b_7$, $\Lambda_{610}=3b_6$,
+$\Lambda_{322}=v=b_3/2$, and use
+\[
+\begin{array}{c|l}
+520&3(b_2+b_3+b_4+2b_5+2b_6+2b_7)-v-2Z\\
+430&3(b_3+2\sum_{j=4}^7 b_j)+v-2Z\\
+511&2Z-3(b_2+b_3+b_4+b_5+2b_6+2b_7)+v\\
+421&2Z-3(b_3+b_4+2b_5+2b_6+2b_7)-v\\
+331&Z-3\sum_{j=4}^7 b_j-v .
+\end{array}
+\]
+The incidence identities follow by substitution modulo
+$\sum(3d-s)b_d=0$; they give the correct marginal on every class.
+
+For completeness, here is the sign certificate, with all rational
+operations reproduced in \texttt{verify\_certificates.py}.
+For $m\ge N_s$, the triples $(L_s,U_s,N_s)$ are
+$(73/50,151/100,30)$, $(153/100,39/25,100)$, and
+$(79/50,8/5,100)$ for $s=5,6,7$ respectively.
+After dividing by $B_0$ and clearing the common denominator,
+replace $B_d$ in every check by the polynomial
+\[
+ C_d(m)=\prod_{i=0}^{d-1}(m-i)
+        \prod_{i=d}^{s-1}(2m-s+1+i).
+\]
+The stationarity polynomial is negative at $L_s$ and positive at
+$U_s$: its negative at the lower endpoint and its value at the
+upper endpoint have all positive coefficients in $m-N_s$.
+For each signed row above, substitute $L_s^d$ in positive terms
+and $U_s^d$ in negative terms. The resulting cleared polynomial
+also has all positive coefficients in $m-N_s$.
+The script checks these 128 exact coefficients, the incidence
+identities, and all 212 remaining integer cases using exact
+rational brackets from 45 bisections of the stationarity equation.
+These sign certificates establish realizability for every $m\ge s$,
+not only for the tested finite cases.
+\end{proof}
+
+\section{Scope and reproducibility}
+The verified rank certificates are lower bounds, not exact ranks.
+The old proof used the average rather than the minimum of unequal
+marginal entropies in two nested blocks; those numerical claims have
+been replaced. Equal-marginal steps and the $Q_{3,2}$ bound remain
+valid by the explicit restriction argument. Every strict numerical
+bound in the revised rank statements uses rational logarithm
+intervals, based on the convergent atanh series after scaling to
+$[1,2]$. No Lean formalization, universal solution of Strassen's
+conjecture, or first claim about the balanced small-CW calculation is
+made. Current computational evidence is in
+\texttt{verify\_certificates.py}; it is not a proof of the
+external tight-subrank theorem.
+
+\paragraph{Acknowledgments.} AI assistance was used in proof exploration,
+drafting and verification.
+
+\begin{thebibliography}{99}
+
+\bibitem{AL26}
+J.~Alman and X.~Li,
+\emph{Asymptotic Rank and Set Partitioning},
+Proc.\ CCC~2026, \href{https://arxiv.org/abs/2605.21738}{arXiv:2605.21738}.
+
+\bibitem{BCHKP25}
+A.~Bj\"orklund, R.~Curticapean, T.~Husfeldt, P.~Kaski, and K.~Pratt,
+\emph{Fast Deterministic Chromatic Number under the Asymptotic Rank Conjecture},
+Proc.\ SODA~2025, \href{https://doi.org/10.1137/1.9781611978322.91}{doi:10.1137/1.9781611978322.91}.
+
+\bibitem{BK24}
+A.~Bj\"orklund and P.~Kaski,
+\emph{The Asymptotic Rank Conjecture and the Set Cover Conjecture Are Not Both True},
+Proc.\ STOC~2024, \href{https://doi.org/10.1145/3618260.3649656}{doi:10.1145/3618260.3649656} (arXiv:2310.11926).
+
+\bibitem{CMZ26}
+L.~Chen, J.~Mao, and J.~Zhang,
+\emph{Refuting the Set Cover Conjecture via Decision Sparsification},
+December~3, 2026, \href{https://arxiv.org/html/2612.05587v1}{arXiv:2612.05587v1}.
+
+\bibitem{CVZ19}
+M.~Christandl, P.~Vrana, and J.~Zuiddam,
+\emph{Asymptotic Tensor Rank of Graph Tensors: Beyond Matrix Multiplication},
+Computational Complexity \textbf{28} (2019), 57--111, Theorem~1.37,
+\href{https://doi.org/10.1007/s00037-018-0172-8}{DOI}.
+
+\bibitem{CVZ23}
+M.~Christandl, P.~Vrana, and J.~Zuiddam,
+\emph{Universal Points in the Asymptotic Spectrum of Tensors},
+J.\ Amer.\ Math.\ Soc.\ \textbf{36} (2023), 31--79.
+
+\bibitem{OpenAI379}
+OpenAI Mathematics,
+\emph{Euclidean Geometry in the Asymptotic Spectrum of Tensors},
+Preprint, November~24, 2026,
+\url{https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}.
+
+\bibitem{Pra24}
+K.~Pratt,
+\emph{A Stronger Baranyai's Theorem and Applications to Matrix Multiplication and Set Cover},
+Proc.\ STOC~2024, \href{https://doi.org/10.1145/3618260.3649620}{doi:10.1145/3618260.3649620} (arXiv:2311.02774).
+
+\bibitem{Str87}
+V.~Strassen,
+\emph{Relative Bilinear Complexity and Matrix Multiplication},
+J.\ Reine Angew.\ Math.\ \textbf{375/376} (1987), 406--443.
+
+\bibitem{Str88}
+V.~Strassen,
+\emph{The Asymptotic Spectrum of Tensors},
+J.\ Reine Angew.\ Math.\ \textbf{384} (1988), 102--152.
+
+\bibitem{Str91}
+V.~Strassen,
+\emph{Degeneration and Complexity of Bilinear Maps: Some Asymptotic Spectra},
+J.\ Reine Angew.\ Math.\ \textbf{413} (1991), 127--180.
+
+\bibitem{VC15}
+P.~Vrana and M.~Christandl,
+\emph{Asymptotic Entanglement Transformation between $W$ and GHZ States},
+J.\ Math.\ Phys.\ \textbf{56} (2015), 022204, \href{https://arxiv.org/html/1310.3244v2}{arXiv:1310.3244v2}.
+
+\bibitem{Zho26}
+Y.~Zhou,
+\emph{On Euclidean Spectral Points in the Asymptotic Spectrum of Tensors},
+December~2026, \href{https://arxiv.org/html/2611.38525v3}{arXiv:2611.38525v3}.
+
+\bibitem{BKKM26}
+A.~Bj\"orklund, P.~Kaski, T.~Koana, and J.~Nederlof,
+\emph{Kronecker scaling of tensors with applications to arithmetic circuits and algorithms},
+ICALP 2026, \href{https://arxiv.org/abs/2504.05772}{arXiv:2504.05772}.
+
+\bibitem{Tomar}
+T.~S.~Tomar, \emph{Euclidean prices for tensors and graphs}, v4,
+\href{https://hexagonmath.org/2612.00226v4}{Hexagon 2612.00226v4}.
+
+\end{thebibliography}
+
+\end{document}

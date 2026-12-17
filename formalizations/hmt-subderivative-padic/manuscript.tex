@@ -1,0 +1,204 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{float}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\PP}{\mathbb{P}}
+
+\title{\textbf{Complete Resolution of Haukkanen--Merikoski--Tossavainen's\\$p$-adic Discontinuity Conjectures for Arithmetic Subderivatives}}
+\author{Ximing Wang\\[3pt]{\small Lean 4.36.0 Formal Verification Research Project}}
+\date{December 7, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We completely resolve Conjectures~15 and~21 of Pentti Haukkanen, Jorma K.~Merikoski, and Timo Tossavainen (\emph{J.\ Integer Seq.}\ 23, 2020, Article~20.7.3) on the $p$-adic discontinuity of arithmetic subderivatives $D_S : \QQ \to \QQ$. Specifically, we prove that for every prime $p$, every nonempty finite set of primes $S \neq \{p\}$, and every nonzero rational $a \in \QQ \setminus \{0\}$, the arithmetic subderivative $D_S$ is $p$-discontinuous at $a$. This settles Conjecture~15 (the single-prime case $S=\{q\}$, $q \neq p$), settles and strengthens Conjecture~21 (removing both the auxiliary valuation condition in Theorems~18--19 and the nonvanishing hypothesis $D_{S\setminus\{p\}}(a)\neq 0$), and refutes the continuity claim in Theorem~19~(53) and Conclusion~9 of the same paper via an explicit counterexample ($p=2$, $S=\{2,3\}$, $a=2$). Together with the authors' results at $a=0$ and $S=\{p\}$, this completes the classification of $p$-adic continuity for all finite prime sets $S$. Every main theorem and counterexample is formally verified in pure Lean~4.36.0 (zero Mathlib, zero \texttt{sorry}, 1,958 library lines, 132 theorems/lemmas, standard core axioms only) and cross-checked by an independent zero-dependency Python~3 script.
+\end{abstract}
+
+\section{Introduction and Background}
+
+Let $\PP$ denote the set of rational primes. For any prime $q \in \PP$ and $x \in \QQ \setminus \{0\}$, let $\nu_q(x) \in \ZZ$ denote the $q$-adic valuation of $x$, with $\nu_q(0) = \infty$ and $0 \cdot \infty = 0$. For a nonempty subset $S \subseteq \PP$, Haukkanen, Merikoski, and Tossavainen~\cite{HMT2020} (following~\cite{HMT2019}) define the \emph{arithmetic subderivative} $D_S : \QQ \to \QQ$ by
+\[
+D_S(x) := x \sum_{q \in S} \frac{\nu_q(x)}{q} \qquad (x \neq 0), \qquad D_S(0) := 0,
+\]
+and write $D_q := D_{\{q\}}$ for a single prime $q$. A sequence $(x_i)_{i \ge 1}$ in $\QQ$ \emph{$p$-converges} to $a \in \QQ$ (written $x_i \to_p a$) if $|x_i - a|_p \to 0$, i.e., for every $N \in \ZZ$ there exists $I$ such that for all $i \ge I$, either $x_i = a$ or $\nu_p(x_i - a) \ge N$. A function $F : \QQ \to \QQ$ is \emph{$p$-continuous at $a$} if $x_i \to_p a$ implies $F(x_i) \to_p F(a)$, and \emph{$p$-discontinuous at $a$} otherwise.
+
+In~\cite{HMT2020}, the authors proved that:
+\begin{itemize}
+\item $D_S$ is $p$-continuous at $a = 0$ whenever $S$ is finite or $p \notin S$ (Theorem~10);
+\item $D_p$ is $p$-continuous at every $a \in \QQ$ (Theorem~11);
+\item for $S \neq \{p\}$ finite and $a = a_1/a_2 \in \QQ \setminus \{0\}$ ($\gcd(a_1, a_2) = 1$, $a_2 > 0$), $D_S$ is $p$-discontinuous at $a$ when $D_S(a) = 0$ (Theorems~12, 16, 17), or when $q \nmid a_2$ for $S=\{q\}$ (Theorem~13), or under the auxiliary condition $\nu_p(a_2 D_{S\setminus\{p\}}(a)) \neq \nu_p(a D_{S\setminus\{p\}}(a_2))$ when $D_{S\setminus\{p\}}(a) \neq 0$ (Theorems~18--19).
+\end{itemize}
+This left open two conjectures and a claimed continuity regime:
+\begin{itemize}
+\item \textbf{Conjecture~15} (\cite[p.~11]{HMT2020}): For distinct primes $p \neq q$, the function $D_q$ is $p$-discontinuous outside the origin (i.e., at every $a \in \QQ \setminus \{0\}$).
+\item \textbf{Conjecture~21} (\cite[p.~15]{HMT2020}): If $S \neq \{p\}$ is finite, $0 \neq a \in \QQ$, and $D_{S\setminus\{p\}}(a) \neq 0$, then $D_S$ is $p$-discontinuous at $a$.
+\item \textbf{Theorem~19~(53)} (\cite[p.~14]{HMT2020}): If $S \neq \{p\}$ is finite, $p \in S$, $D_S(a) \neq 0$, and $D_{S\setminus\{p\}}(a) = 0$, then $D_S$ is $p$-continuous at $a$.
+\end{itemize}
+
+In this paper, we resolve Conjectures~15 and~21 affirmatively in full generality and show that Theorem~19~(53) is false. The reason Theorem~19~(53) fails is subtle: its proof in~\cite{HMT2020} observed that $D_S(a) = D_p(a)$ when $D_{S\setminus\{p\}}(a) = 0$, and invoked the $p$-continuity of $D_p$, overlooking that $D_{S\setminus\{p\}}(x_i)$ need not vanish along a sequence $x_i \to_p a$. In fact, by shifting the $q$-adic valuations of $x_i$ for all $q \in S \setminus \{p\}$ simultaneously via $x_i = a + p^i / Q^\gamma$, one forces $D_{S\setminus\{p\}}(x_i) \to_p -\gamma a \sum_{q \in S\setminus\{p\}} 1/q \neq D_{S\setminus\{p\}}(a)$ unconditionally.
+
+\section{Main Results}
+
+\begin{theorem}[Universal $p$-Discontinuity for Finite $S \neq \{p\}$]\label{thm:main}
+Let $p \in \PP$ be a prime, let $S \subseteq \PP$ be a nonempty finite set of primes with $S \neq \{p\}$, and let $a \in \QQ \setminus \{0\}$. Then $D_S$ is $p$-discontinuous at $a$.
+\end{theorem}
+
+\begin{corollary}[Resolution of Conjecture~15]\label{cor:conj15}
+For any distinct primes $p \neq q$ and any $a \in \QQ \setminus \{0\}$, $D_q$ is $p$-discontinuous at $a$.
+\end{corollary}
+
+\begin{corollary}[Resolution and Strengthening of Conjecture~21]\label{cor:conj21}
+If $S \neq \{p\}$ is finite and $a \in \QQ \setminus \{0\}$, then $D_S$ is $p$-discontinuous at $a$, even without the hypothesis $D_{S\setminus\{p\}}(a) \neq 0$ or the auxiliary valuation condition of Theorems~18--19.
+\end{corollary}
+
+\begin{theorem}[Refutation of Theorem~19~(53) and Conclusion~9]\label{thm:refute}
+For $p = 2$, $S = \{2, 3\}$, and $a = 2$, we have $D_{S\setminus\{2\}}(2) = D_3(2) = 0$ and $D_S(2) = 1 \neq 0$, yet $D_S$ is $2$-discontinuous at $2$. Explicitly, the sequence $x_i = 2 + 2^i/3$ satisfies $x_i \to_2 2$, while $D_S(x_i) \neq 1$ and $\nu_2(D_S(x_i) - 1) = 1$ for all $i \ge 3$.
+\end{theorem}
+
+\section{Proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $S_0 := S \setminus \{p\}$. Since $S$ is nonempty, finite, and $S \neq \{p\}$, $S_0 = \{q_1, \dots, q_m\}$ is a nonempty finite set of primes with $m \ge 1$ and $p \notin S_0$. Define
+\[
+\gamma := 1 + \max_{1 \le j \le m} |\nu_{q_j}(a)| \in \ZZ^+, \qquad Q := \prod_{j=1}^m q_j,
+\]
+and consider the sequence $(x_i)_{i \ge 1}$ in $\QQ$ defined by
+\[
+x_i := a + e_i, \qquad e_i := \frac{p^i}{Q^\gamma}.
+\]
+
+\textbf{Step 1: $x_i \to_p a$.} Since $p \notin S_0$, $\gcd(p, Q) = 1$, so $\nu_p(Q^\gamma) = 0$. Hence $\nu_p(x_i - a) = \nu_p(e_i) = i \to \infty$ as $i \to \infty$, so $x_i \to_p a$.
+
+\textbf{Step 2: Exact $q_j$-adic valuations of $x_i$.} For each $j \in \{1, \dots, m\}$, the primes $q_1, \dots, q_m, p$ are pairwise distinct, so $\nu_{q_j}(p^i) = 0$ and $\nu_{q_j}(Q^\gamma) = \gamma$. Thus
+\[
+\nu_{q_j}(e_i) = -\gamma < -|\nu_{q_j}(a)| \le \nu_{q_j}(a).
+\]
+By the strict ultrametric inequality (\cite[Proposition~1(d)]{HMT2020}), $x_i = a + e_i \neq 0$ and
+\[
+\nu_{q_j}(x_i) = \min\bigl(\nu_{q_j}(a), -\gamma\bigr) = -\gamma \qquad \text{for all } 1 \le j \le m \text{ and } i \ge 1.
+\]
+Consequently,
+\[
+D_{S_0}(x_i) = c_0 x_i, \qquad c_0 := -\gamma \sum_{j=1}^m \frac{1}{q_j}.
+\]
+
+\textbf{Step 3: Nonvanishing shift $\Delta \neq 0$.} Write $d_0 := \sum_{j=1}^m \frac{\nu_{q_j}(a)}{q_j}$, so that $D_{S_0}(a) = d_0 a$. Because $-\gamma < \nu_{q_j}(a)$ for every $j \in \{1, \dots, m\}$ and $m \ge 1$, we have $c_0 < d_0$. Since $a \neq 0$,
+\[
+\Delta := a(c_0 - d_0) \neq 0.
+\]
+
+\textbf{Step 4: Stabilization of $\nu_p(D_S(x_i) - D_S(a))$.} We split into two cases.
+\begin{itemize}
+\item \emph{Case 1: $p \notin S$.} Then $S = S_0$, so for all $i \ge 1$,
+\[
+D_S(x_i) - D_S(a) = c_0(a + e_i) - d_0 a = c_0 e_i + \Delta.
+\]
+\item \emph{Case 2: $p \in S$.} Then $S = S_0 \cup \{p\}$. For all $i \ge \max(1, \nu_p(a) + 1)$, we have $\nu_p(e_i) = i > \nu_p(a)$, so the strict ultrametric inequality yields $\nu_p(x_i) = \nu_p(a)$. Hence $D_p(x_i) = \frac{\nu_p(a)}{p} x_i$ and
+\[
+D_S(x_i) - D_S(a) = \left(c_0 + \frac{\nu_p(a)}{p}\right) e_i + \Delta.
+\]
+\end{itemize}
+In either case, we have $D_S(x_i) - D_S(a) = \kappa e_i + \Delta$ for all sufficiently large $i$, with $\kappa \in \QQ$ independent of $i$. If $\kappa = 0$, then $D_S(x_i) - D_S(a) = \Delta \neq 0$ and $\nu_p(D_S(x_i) - D_S(a)) = \nu_p(\Delta) < \infty$. If $\kappa \neq 0$, then for all $i > \nu_p(\Delta) - \nu_p(\kappa)$,
+\[
+\nu_p(\kappa e_i) = \nu_p(\kappa) + i > \nu_p(\Delta),
+\]
+so by the strict ultrametric inequality, $D_S(x_i) - D_S(a) \neq 0$ and $\nu_p(D_S(x_i) - D_S(a)) = \nu_p(\Delta) < \infty$. Thus $D_S(x_i) \not\to_p D_S(a)$, proving that $D_S$ is $p$-discontinuous at $a$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:refute}]
+For $p = 2$, $S = \{2, 3\}$, and $a = 2$, we have $\nu_3(2) = 0$ and $\nu_2(2) = 1$, so $D_{\{3\}}(2) = 2 \cdot \frac{0}{3} = 0$ and $D_{\{2,3\}}(2) = 2 \cdot \left(\frac{1}{2} + \frac{0}{3}\right) = 1 \neq 0$. Setting $x_i = 2 + 2^i/3$ for $i \ge 3$, we have $\nu_2(x_i - 2) = i \to \infty$, $\nu_2(x_i) = 1$, and $\nu_3(x_i) = -1$. Therefore
+\[
+D_{\{2,3\}}(x_i) - 1 = x_i\left(\frac{1}{2} - \frac{1}{3}\right) - 1 = \frac{1}{6}\left(2 + \frac{2^i}{3}\right) - 1 = \frac{2^i - 12}{18} = \frac{2(2^{i-2} - 3)}{9}.
+\]
+Since $i \ge 3$, $2^{i-2} - 3$ is odd and nonzero, so $\nu_2(D_{\{2,3\}}(x_i) - 1) = 1$ for all $i \ge 3$. Thus \mbox{$D_{\{2,3\}}(x_i) \not\to_2 1$}.
+\end{proof}
+
+\section{Updated Classification for Finite \texorpdfstring{$S$}{S}}
+
+Table~\ref{tab:classification} updates Section~7 of~\cite{HMT2020} for all nonempty finite $S \subseteq \PP$ (\textbf{C}: $p$-continuous; \textbf{D}: $p$-discontinuous).
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}llll@{}}
+\toprule
+Case & Point $a$ & Condition on $S$ & Status \\
+\midrule
+$a = 0$ & $0$ & $S$ finite (or $p \notin S$) & \textbf{C} (\cite[Thm.~10]{HMT2020}) \\
+$S = \{p\}$ & arbitrary $a \in \QQ$ & $S = \{p\}$ & \textbf{C} (\cite[Thm.~11]{HMT2020}) \\
+$S \neq \{p\}$, $a \neq 0$ & $a \in \QQ \setminus \{0\}$ & $S$ finite, $S \neq \{p\}$ & \textbf{D} (Theorem~\ref{thm:main}) \\
+\bottomrule
+\end{tabular}
+\caption{Complete $p$-adic continuity classification for finite $S \subseteq \PP$.}
+\label{tab:classification}
+\end{table}
+
+\section{Lean 4.36.0 Formalization and Independent Verification}
+
+The entire theory—constructive rationals (\texttt{QRat}), prime numbers and $p$-adic valuations with the strict ultrametric inequality (\texttt{PadicVal}), arithmetic subderivatives and $p$-adic continuity (\texttt{Subderivative}), and all main results including Theorem~11 for completeness (\texttt{MainTheorems})—is formalized in pure Lean~4.36.0 with zero Mathlib dependencies, zero \texttt{sorry}, zero \texttt{native\_decide}, and zero compiler warnings.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+Module & Role & Lines \\
+\midrule
+\texttt{SubderivativePadic/QRat.lean} & Constructive rationals $\QQ$, field ops, order & 574 \\
+\texttt{SubderivativePadic/PadicVal.lean} & Primes, $\nu_p$ on $\NN/\ZZ/\QQ$, ultrametric equality & 540 \\
+\texttt{SubderivativePadic/Subderivative.lean} & $D_S$, splitting lemma, $p$-convergence & 299 \\
+\texttt{SubderivativePadic/MainTheorems.lean} & Theorems~1--4 and Theorem~11 & 541 \\
+\texttt{SubderivativePadic.lean} & Root library import & 4 \\
+\bottomrule
+\end{tabular}
+\caption{Lean~4.36.0 module breakdown (1,958 library lines, 132 theorems/lemmas, 12/12 build jobs green).}
+\end{table}
+
+Running \texttt{lake env lean AxiomCheck.lean} confirms that all five main formalized theorems:
+\begin{itemize}
+\item \texttt{SubderivativePadic.thm\_subderiv\_p\_discontinuous},
+\item \texttt{SubderivativePadic.conj15\_D\_q\_p\_discontinuous},
+\item \texttt{SubderivativePadic.conj21\_D\_S\_p\_discontinuous},
+\item \texttt{SubderivativePadic.refute\_thm19\_continuity},
+\item \texttt{SubderivativePadic.thm11\_D\_p\_p\_continuous}
+\end{itemize}
+depend solely on the standard Lean~4 core axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+
+The independent zero-dependency Python~3 verifier \texttt{verify.py} (using \texttt{fractions.Fraction}) passes all checks: 220 $(p,q,a)$ triples for Conjecture~15, 198 $(p,S,a)$ triples for Conjecture~21 and the full finite-$S$ theorem, the explicit refutation witness $p=2, S=\{2,3\}, a=2$ for $i=3,\dots,30$, and $p$-continuity of $D_p$.
+
+\begin{thebibliography}{9}
+\bibitem{HMT2019}
+P.~Haukkanen, J.~K.~Merikoski, and T.~Tossavainen,
+Arithmetic subderivatives: Discontinuity and continuity,
+\emph{J.\ Integer Seq.}\ \textbf{22} (2019), Article~19.7.4.
+
+\bibitem{HMT2020}
+P.~Haukkanen, J.~K.~Merikoski, and T.~Tossavainen,
+Arithmetic subderivatives: $p$-adic discontinuity and continuity,
+\emph{J.\ Integer Seq.}\ \textbf{23} (2020), Article~20.7.3.
+\end{thebibliography}
+
+\end{document}

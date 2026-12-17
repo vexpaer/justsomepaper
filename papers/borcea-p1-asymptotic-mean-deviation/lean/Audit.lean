@@ -76,3 +76,19 @@ import BorceaP1
 #print axioms BorceaP1.four_regime_exhaustive_partition
 #print axioms BorceaP1.main_theorem_no_norm_config
 #print axioms BorceaP1.corollary_p1_implies_p2_and_sendov
+
+-- End-to-end concrete polynomial, Gauss-Lucas, Walsh two-circle, Thm 49 & Case 1a-B bridges
+#print axioms BorceaP1.NormConfig.polyEval_at_b_absC
+#print axioms BorceaP1.NormConfig.derivFactorEval_at_a_absC
+#print axioms BorceaP1.NormConfig.derivFactorEval_along_segment
+#print axioms BorceaP1.NormConfig.absC_F_one_eq_ratio
+#print axioms BorceaP1.NormConfig.poly_E7_ratio_sq_bound
+#print axioms BorceaP1.gauss_lucas_halfplane_nonzero
+#print axioms BorceaP1.mobius_disk_normSq_identity
+#print axioms BorceaP1.mobius_disk_inversion_iff
+#print axioms BorceaP1.walsh_two_circle_disk_containment
+#print axioms BorceaP1.NormConfig.walsh_two_circle_forces_close_to_a
+#print axioms BorceaP1.NormConfig.walsh_two_circle_all_crit_in_majority_disk
+#print axioms BorceaP1.NormConfig.thm49_local_re_cmu_ge_413
+#print axioms BorceaP1.NormConfig.thm54_case1aB_Z1_ge_265
+#print axioms BorceaP1.NormConfig.borcea_end_to_end_polynomial_bridge

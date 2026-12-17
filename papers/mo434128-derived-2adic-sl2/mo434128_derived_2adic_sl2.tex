@@ -1,0 +1,252 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage[expansion=false]{microtype}
+
+\geometry{margin=1in}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\ab}{\mathrm{ab}}
+
+\title{Derived Subgroups of $2$-Adic Principal Congruence Subgroups of $\SL_2(\Z_2)$}
+\author{Ximing Wang}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a complete, elementary, and constructive determination of the derived subgroup $\Gamma_r' = [\Gamma_r, \Gamma_r]$ of every $2$-adic principal congruence subgroup $\Gamma_r = \ker(\SL_2(\Z_2) \to \SL_2(\Z_2 / 2^r \Z_2))$ ($r \ge 1$). Unlike the odd-prime case where $\Gamma_r' = \Gamma_{2r}$ for all $r \ge 1$, the prime $p = 2$ exhibits two distinct regimes: for $r \ge 2$, $\Gamma_r' = \{ \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \Gamma_{2r} : 2^{2r+1} \mid b, c \} = \langle \Gamma_{2r+1}, [U_r, L_r] \rangle$ has index $4$ in $\Gamma_{2r}$ and $\Gamma_r^{\ab} \cong (\Z/2^{r+1}\Z)^2 \times \Z/2^r\Z$; for $r = 1$, $\Gamma_1' = \{ \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \Gamma_2 : 8 \mid b, c,\; 2(a-1) \equiv b \equiv c \pmod{16} \} = \langle \Gamma_4, [U_1, L_1] \rangle$ has index $16$ in $\Gamma_2$ and $\Gamma_1^{\ab} \cong (\Z/8\Z)^2 \times \Z/2\Z$. All main equivalences are formally verified end-to-end in pure Lean~4.36.0 (\texttt{Init} only, $0$ \texttt{sorry}) and cross-checked in Python~3.
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+For a prime $p$ and integer $r \ge 1$, let $\Gamma_r(p) = \ker(\SL_2(\Z_p) \to \SL_2(\Z_p / p^r \Z_p))$ denote the $r$-th principal congruence subgroup of $\SL_2(\Z_p)$. When $p \ge 3$, the standard Lie-algebraic correspondence yields $[\Gamma_r(p), \Gamma_r(p)] = \Gamma_{2r}(p)$ for every $r \ge 1$. When $p = 2$, the factor of $2$ in the diagonal--unipotent commutator $[D(u), U(y)]$ and the failure of $2$ to be a unit in $\Z_2$ obstruct equality at level $2r$. MathOverflow Question~434128 asks for the exact derived subgroup $\Gamma_r' = [\Gamma_r, \Gamma_r]$ for $\Gamma_r := \Gamma_r(2) \le \SL_2(\Z_2)$ for all $r \ge 1$.
+
+Write $U(x) = \begin{pmatrix} 1 & x \\ 0 & 1 \end{pmatrix}$, $L(x) = \begin{pmatrix} 1 & 0 \\ x & 1 \end{pmatrix}$, $D(u) = \begin{pmatrix} u & 0 \\ 0 & u^{-1} \end{pmatrix}$ for $u \in \Z_2^\times$, and set $U_r = U(2^r)$, $L_r = L(2^r)$, with commutator $[g, h] = g h g^{-1} h^{-1}$.
+
+\begin{definition}
+For $r \ge 1$, define
+\[
+H_r := \left\{ \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \Gamma_{2r} : 2^{2r+1} \mid b,\; 2^{2r+1} \mid c \right\},
+\]
+and for $r = 1$, define
+\[
+K_1 := \left\{ \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \Gamma_2 : 8 \mid b,\; 8 \mid c,\; 2(a - 1) \equiv b \equiv c \pmod{16} \right\}.
+\]
+\end{definition}
+
+\begin{theorem}[Main Theorem]\label{thm:main}
+Let $\Gamma_r = \ker(\SL_2(\Z_2) \to \SL_2(\Z_2 / 2^r \Z_2))$ and $\Gamma_r' = [\Gamma_r, \Gamma_r]$.
+\begin{enumerate}
+    \item[\textup{(1)}] For every $r \ge 2$,
+    \[
+    \Gamma_r' = H_r = \langle \Gamma_{2r+1}, [U_r, L_r] \rangle.
+    \]
+    Moreover, $\Gamma_{2r+1} \trianglelefteq \Gamma_r' \trianglelefteq \Gamma_{2r}$ with $\Gamma_r' / \Gamma_{2r+1} \cong \Z/2\Z$, $[\Gamma_{2r} : \Gamma_r'] = 4$, $[\Gamma_r : \Gamma_r'] = 2^{3r+2}$, and $\Gamma_r^{\ab} \cong (\Z/2^{r+1}\Z)^2 \times \Z/2^r\Z$.
+    \item[\textup{(2)}] For $r = 1$,
+    \[
+    \Gamma_1' = K_1 = \langle \Gamma_4, [U_1, L_1] \rangle,
+    \]
+    where $[U_1, L_1] = \begin{pmatrix} 21 & -8 \\ 8 & -3 \end{pmatrix}$ has order $4$ modulo $\Gamma_4$. Moreover, $\Gamma_4 \trianglelefteq \Gamma_1' \trianglelefteq \Gamma_2$ with $\Gamma_1' / \Gamma_4 \cong \Z/4\Z$, $[\Gamma_2 : \Gamma_1'] = 16$, $[\Gamma_1 : \Gamma_1'] = 128$, and $\Gamma_1^{\ab} \cong (\Z/8\Z)^2 \times \Z/2\Z$.
+\end{enumerate}
+\end{theorem}
+
+Because our proof constructs every element of $H_r$ ($r \ge 2$) and $K_1$ ($r = 1$) as a bounded finite product of commutators of elements of $\Gamma_r$, the abstract commutator subgroup $[\Gamma_r, \Gamma_r]$ coincides directly with its topological closure without needing to invoke pro-$p$ finite generation.
+
+\section{Upper Bounds: $\Gamma_r' \subseteq H_r$ and $\Gamma_1' \subseteq K_1$}
+
+\begin{lemma}\label{lem:hr_closed}
+For every $r \ge 1$, $H_r$ is a subgroup of $\SL_2(\Z_2)$, and for any $g, h \in \Gamma_r$, the commutator $[g, h]$ lies in $H_r$. Hence $\Gamma_r' \subseteq H_r$.
+\end{lemma}
+
+\begin{proof}
+If $g, h \in H_r$, write $g = \begin{pmatrix} 1 + 2^{2r}\alpha_1 & 2^{2r+1}\beta_1 \\ 2^{2r+1}\gamma_1 & 1 + 2^{2r}\delta_1 \end{pmatrix}$ and similarly for $h$. In $gh$, the off-diagonal entries are $(1+2^{2r}\alpha_1)2^{2r+1}\beta_2 + 2^{2r+1}\beta_1(1+2^{2r}\delta_2) \equiv 0 \pmod{2^{2r+1}}$ (and similarly for $(gh)_{21}$), while the diagonal entries are congruent to $1 \pmod{2^{2r}}$; inverses negate $b, c$ and swap $a, d$, so $H_r \le \SL_2(\Z_2)$.
+
+Now let $g, h \in \Gamma_r$ and write $g = I + 2^r X$, $h = I + 2^r Y$ with $X = \begin{pmatrix} x_1 & x_2 \\ x_3 & x_4 \end{pmatrix}$, $Y = \begin{pmatrix} y_1 & y_2 \\ y_3 & y_4 \end{pmatrix} \in M_2(\Z_2)$. Since $g^{-1} \equiv I - 2^r X + 2^{2r} X^2 \pmod{2^{2r+1}}$ and $h^{-1} \equiv I - 2^r Y + 2^{2r} Y^2 \pmod{2^{2r+1}}$, expanding $gh g^{-1} h^{-1}$ modulo $2^{2r+1}$ yields
+\[
+[g, h] \equiv I + 2^{2r}(XY - YX) \pmod{2^{2r+1}}.
+\]
+Because $\det(I + 2^r X) = 1$, we have $1 + 2^r(x_1 + x_4) + 2^{2r}(x_1 x_4 - x_2 x_3) = 1$, so $x_1 + x_4 \equiv 0 \pmod{2^r}$, and in particular $x_4 \equiv x_1 \pmod{2}$ (since $r \ge 1$). Likewise $y_4 \equiv y_1 \pmod{2}$. Therefore
+\begin{align*}
+(XY - YX)_{12} &= (x_1 - x_4) y_2 - (y_1 - y_4) x_2 \equiv 0 \pmod{2}, \\
+(XY - YX)_{21} &= x_3(y_1 - y_4) - y_3(x_1 - x_4) \equiv 0 \pmod{2}.
+\end{align*}
+Multiplying by $2^{2r}$ gives $2^{2r+1} \mid [g, h]_{12}$ and $2^{2r+1} \mid [g, h]_{21}$, while $[g, h] \in \Gamma_{2r}$. Thus $[g, h] \in H_r$.
+\end{proof}
+
+For $r = 1$, a finer $16$-adic invariant cuts $H_1$ down to index $4$ inside $H_1$.
+
+\begin{lemma}\label{lem:k1_closed}
+$K_1$ is a subgroup of $\SL_2(\Z_2)$, and for any $g, h \in \Gamma_1$, $[g, h] \in K_1$. Consequently, $\Gamma_1' \subseteq K_1$.
+\end{lemma}
+
+\begin{proof}
+Let $g, h \in K_1$. Since $K_1 \subseteq H_1$, we have $gh \in H_1 \subseteq \Gamma_2$ and $8 \mid (gh)_{12}, (gh)_{21}$. Using $g_{11} \equiv h_{11} \equiv h_{22} \equiv 1 \pmod{4}$ and $8 \mid g_{12}, g_{21}, h_{12}, h_{21}$:
+\begin{align*}
+2((gh)_{11} - 1) &= 2\bigl((g_{11}-1) + (h_{11}-1) + (g_{11}-1)(h_{11}-1) + g_{12}h_{21}\bigr) \\
+&\equiv 2(g_{11}-1) + 2(h_{11}-1) \pmod{16},
+\end{align*}
+since $2 \cdot 4 \cdot 4 = 32$ and $2 \cdot 8 \cdot 8 = 128$ vanish modulo $16$. Likewise, $(gh)_{12} = g_{11}h_{12} + g_{12}h_{22} \equiv h_{12} + g_{12} \pmod{16}$ and $(gh)_{21} \equiv g_{21} + h_{21} \pmod{16}$, so $gh \in K_1$. For inverses, $\det g = 1$ gives $(g_{11}-1) + (g_{22}-1) + (g_{11}-1)(g_{22}-1) = g_{12} g_{21} \equiv 0 \pmod{64}$; multiplying by $2$ yields $2(g_{22}-1) \equiv -2(g_{11}-1) \equiv -g_{12} \equiv -g_{21} \pmod{16}$, so $g^{-1} = \begin{pmatrix} g_{22} & -g_{12} \\ -g_{21} & g_{11} \end{pmatrix} \in K_1$.
+
+Now let $g, h \in \Gamma_1$, and write $g = I + 2X$, $h = I + 2Y$. Modulo $16$, $\det g = 1$ gives $x_1 + x_4 \equiv -2(x_1 x_4 - x_2 x_3) \pmod{4}$, and similarly $y_1 + y_4 \equiv -2(y_1 y_4 - y_2 y_3) \pmod{4}$. Expanding $[g, h] = g h \operatorname{adj}(g) \operatorname{adj}(h)$ modulo $16$ (which depends only on $X, Y \pmod{8}$) and substituting these two determinant congruences gives identically
+\[
+2([g, h]_{11} - 1) \equiv [g, h]_{12} \equiv [g, h]_{21} \pmod{16}.
+\]
+Combined with $[g, h] \in H_1$ from Lemma~\ref{lem:hr_closed}, this shows $[g, h] \in K_1$, so $\Gamma_1' \subseteq K_1$.
+\end{proof}
+
+\section{Lower Bounds: LDU Factorization, Commutator Identities, and Lifting}
+
+\begin{lemma}[LDU Factorization]\label{lem:ldu}
+Every matrix $g = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \Gamma_1$ admits an exact factorization in $\SL_2(\Z_2)$:
+\[
+g = L(c a^{-1}) D(a) U(a^{-1} b).
+\]
+In particular, if $g \in \Gamma_k$ ($k \ge 1$), then $a \in 1 + 2^k \Z_2$, $2^k \mid c a^{-1}$, and $2^k \mid a^{-1} b$.
+\end{lemma}
+
+\begin{proof}
+Since $a \equiv 1 \pmod{2}$, $a \in \Z_2^\times$. Using $ad - bc = 1 \implies d = a^{-1} + c a^{-1} b a^{-1}$, direct multiplication gives $L(ca^{-1}) D(a) U(a^{-1} b) = \begin{pmatrix} a & b \\ c & a^{-1} + ca^{-1}b \end{pmatrix} = g$.
+\end{proof}
+
+\begin{lemma}[Elementary Commutator Identities]\label{lem:elem_comms}
+For any $x, y, z \in \Z_2$ and $u \in \Z_2^\times$:
+\begin{align}
+[D(u), U(y)] &= U((u^2 - 1)y), \label{eq:du} \\
+[L(z), D(u)^{-1}] &= L((u^2 - 1)z), \label{eq:ld} \\
+[U(x), L(y)] &= \begin{pmatrix} 1 + xy + x^2 y^2 & -x^2 y \\ x y^2 & 1 - xy \end{pmatrix}. \label{eq:ul}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Since $D(u) U(y) D(u)^{-1} = U(u^2 y)$ and $D(u)^{-1} L(z) D(u) = L(u^2 z)$, identities \eqref{eq:du} and \eqref{eq:ld} follow immediately. Identity \eqref{eq:ul} is direct multiplication of $U(x) L(y) U(-x) L(-y)$.
+\end{proof}
+
+\begin{lemma}[$2$-Adic Quadratic Equations]\label{lem:hensel}
+\begin{enumerate}
+    \item[\textup{(a)}] For every $k \ge 3$ and $t \in \Z_2$, there exists $u \in 1 + 2^{k-1}\Z_2$ with $u^2 = 1 + 2^k t$.
+    \item[\textup{(b)}] For every $k \ge 1$ and $w \in \Z_2$, the equation $t + 2^k t^2 = w$ has a unique solution $t \in \Z_2$, obtained via $t_0 = w$, $t_{n+1} = w - 2^k t_n^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In (a), writing $u = 1 + 2^{k-1} s$ reduces $u^2 = 1 + 2^k t$ to $s + 2^{k-2} s^2 = t$, which is (b) at exponent $k - 2 \ge 1$. For (b), $f(t) = t + 2^k t^2$ satisfies $f(t_{n+1}) - w = 2^k(t_{n+1}^2 - t_n^2)$ and $t_{n+1} \equiv t_n \pmod{2^{kn+1}}$, so $(t_n)$ converges $2$-adically to $t \in \Z_2$ with $t + 2^k t^2 = w$.
+\end{proof}
+
+\begin{proposition}\label{prop:gamma_in_derived}
+$\Gamma_{2r+1} \subseteq \Gamma_r'$ for all $r \ge 2$, and $\Gamma_4 \subseteq \Gamma_1'$.
+\end{proposition}
+
+\begin{proof}
+First let $r \ge 2$. By Lemma~\ref{lem:hensel}(a) with $k = r + 1 \ge 3$ and $t = 1$, there exists $u_0 \in 1 + 2^r \Z_2$ (so $D(u_0) \in \Gamma_r$) such that $u_0^2 - 1 = 2^{r+1}$. Hence for every $s \in \Z_2$, \eqref{eq:du} and \eqref{eq:ld} give
+\[
+U(2^{2r+1} s) = [D(u_0), U(2^r s)] \in \Gamma_r', \qquad
+L(2^{2r+1} s) = [L(2^r s), D(u_0)^{-1}] \in \Gamma_r'.
+\]
+Similarly, for $r = 1$, taking $u = 3 \in 1 + 2\Z_2$ ($D(3) \in \Gamma_1$, $u^2 - 1 = 8$) gives $U(2^4 s) = [D(3), U(2s)] \in \Gamma_1'$ and $L(2^4 s) = [L(-2s), D(3)^{-1}] \in \Gamma_1'$ for all $s \in \Z_2$.
+
+Now let $k = 2r + 1$ (with $(x_0, y_0) = (2^r, 2^{r+1})$) when $r \ge 2$, or $k = 4$ (with $(x_0, y_0) = (2, 8)$) when $r = 1$. In both cases $x_0, y_0 \in 2^r \Z_2$, $x_0 y_0 = 2^k$, and $2^k \mid x_0 2^k, y_0 2^k$. Given any $a = 1 + 2^k w$, Lemma~\ref{lem:hensel}(b) yields $t \in \Z_2$ with $t + 2^k t^2 = w$. Set $C = [U(x_0), L(y_0 t)] \in \Gamma_r'$. By \eqref{eq:ul},
+\[
+C_{11} = 1 + x_0 y_0 t + (x_0 y_0 t)^2 = 1 + 2^k(t + 2^k t^2) = 1 + 2^k w = a,
+\]
+while $C_{12} = -x_0^2 y_0 t = -(x_0 2^k) t$ and $C_{21} = x_0 y_0^2 t^2 = (y_0 2^k) t^2$ are both divisible by $2^k$. Applying Lemma~\ref{lem:ldu} to $C$ gives
+\[
+D(a) = L(-C_{21} a^{-1}) \cdot C \cdot U(-a^{-1} C_{12}) \in \Gamma_r',
+\]
+because $2^k \mid C_{21} a^{-1}$ and $2^k \mid a^{-1} C_{12}$ put the unipotent factors in $\Gamma_r'$. Finally, any $g = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$ in $\Gamma_{2r+1}$ (for $r \ge 2$) or $\Gamma_4$ (for $r = 1$) factors by Lemma~\ref{lem:ldu} as $g = L(ca^{-1}) D(a) U(a^{-1} b) \in \Gamma_r'$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+\textbf{Case $r \ge 2$.} By Lemma~\ref{lem:hr_closed}, $\Gamma_r' \subseteq H_r$. Conversely, let $g = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in H_r$, and set $C_r = [U_r, L_r] \in \Gamma_r'$. By \eqref{eq:ul}, $C_r = \begin{pmatrix} 1 + 2^{2r} + 2^{4r} & -2^{3r} \\ 2^{3r} & 1 - 2^{2r} \end{pmatrix} \in H_r$, and since $C_r \in \Gamma_{2r}$ with $3r \ge 2r + 1$, we have $(C_r)_{11} \equiv 1 + 2^{2r} \pmod{2^{2r+1}}$ and $(C_r^{-1})_{11} = (C_r)_{22} \equiv 1 + 2^{2r} \pmod{2^{2r+1}}$. Write $a = 1 + 2^{2r} a_1$.
+\begin{itemize}
+    \item If $a_1 \equiv 0 \pmod{2}$, then $a \equiv 1 \pmod{2^{2r+1}}$, and since $2^{2r+1} \mid b, c$, the determinant $ad - bc = 1$ forces $d \equiv 1 \pmod{2^{2r+1}}$. Thus $g \in \Gamma_{2r+1} \subseteq \Gamma_r'$ by Proposition~\ref{prop:gamma_in_derived}.
+    \item If $a_1 \equiv 1 \pmod{2}$, then $g' := g C_r^{-1} \in H_r$ satisfies $g'_{11} = a (C_r^{-1})_{11} + b (C_r^{-1})_{21} \equiv (1 + 2^{2r})(1 + 2^{2r}) \equiv 1 \pmod{2^{2r+1}}$. Hence $g' \in \Gamma_{2r+1} \subseteq \Gamma_r'$, so $g = g' C_r \in \Gamma_r'$.
+\end{itemize}
+Thus $\Gamma_r' = H_r = \langle \Gamma_{2r+1}, C_r \rangle$. Since $C_r \notin \Gamma_{2r+1}$ and $C_r^2 \in \Gamma_{2r+1}$, $\Gamma_r' / \Gamma_{2r+1} \cong \Z/2\Z$. Because $|\Gamma_k / \Gamma_{k+1}| = |\mathfrak{sl}_2(\mathbb{F}_2)| = 8$ for all $k \ge 1$, we obtain $[\Gamma_{2r} : \Gamma_r'] = [\Gamma_{2r} : \Gamma_{2r+1}] / 2 = 4$ and $[\Gamma_r : \Gamma_r'] = 8^r \cdot 4 = 2^{3r+2}$.
+
+\medskip
+\noindent\textbf{Case $r = 1$.} By Lemma~\ref{lem:k1_closed}, $\Gamma_1' \subseteq K_1$. Conversely, let $g = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in K_1$, and set $C_1 = [U_1, L_1] = \begin{pmatrix} 21 & -8 \\ 8 & -3 \end{pmatrix} \in \Gamma_1' \cap K_1$. Note that $21 \equiv 5 \pmod{16}$ has multiplicative inverse $13 \pmod{16}$, so $(C_1^{-1})_{11} = -3 \equiv 13 \pmod{16}$, and for any $h \in K_1$, $(h C_1^{-1})_{11} \equiv 13\, h_{11} \pmod{16}$ (since $8 \mid h_{12}$ and $8 \mid (C_1^{-1})_{21}$). Write $a = 1 + 4 a_1$ and let $m = a_1 \bmod 4 \in \{0, 1, 2, 3\}$. Multiplying $g$ on the right by $C_1^{-m}$ gives $g' = g C_1^{-m} \in K_1$ with
+\[
+g'_{11} \equiv (1 + 4m) \cdot 13^m \equiv 1 \pmod{16} \qquad (m = 0, 1, 2, 3),
+\]
+because $5 \cdot 13 = 65 \equiv 1$, $9 \cdot 13^2 \equiv 9 \cdot 9 = 81 \equiv 1$, and $13 \cdot 13^3 \equiv 13^4 \equiv 1 \pmod{16}$. For any $h \in K_1$ with $h_{11} \equiv 1 \pmod{16}$, the defining congruence $2(h_{11}-1) \equiv h_{12} \equiv h_{21} \pmod{16}$ forces $16 \mid h_{12}, h_{21}$, and $\det h = 1$ forces $h_{22} \equiv 1 \pmod{16}$, so $h \in \Gamma_4$. Thus $g' \in \Gamma_4 \subseteq \Gamma_1'$ by Proposition~\ref{prop:gamma_in_derived}, giving $g = g' C_1^m \in \Gamma_1'$.
+
+Hence $\Gamma_1' = K_1 = \langle \Gamma_4, C_1 \rangle$. Since $21 \equiv 5 \pmod{16}$ has order $4$ in $(\Z/16\Z)^\times$, $C_1$ has order $4$ modulo $\Gamma_4$, so $\Gamma_1' / \Gamma_4 \cong \Z/4\Z$. Using $|\Gamma_2 / \Gamma_4| = 64$, we obtain $[\Gamma_2 : \Gamma_1'] = 64/4 = 16$ and $[\Gamma_1 : \Gamma_1'] = 8 \cdot 16 = 128$.
+\end{proof}
+
+\section{Abelianization Structure}
+
+The abelianization $\Gamma_r^{\ab} = \Gamma_r / \Gamma_r'$ is a finite abelian $2$-group whose exact invariant factors follow from Theorem~\ref{thm:main}.
+
+\begin{proposition}
+\begin{enumerate}
+    \item[\textup{(1)}] For $r \ge 2$, $\Gamma_r^{\ab} \cong (\Z / 2^{r+1}\Z)^2 \times \Z / 2^r\Z$ (order $2^{3r+2}$).
+    \item[\textup{(2)}] For $r = 1$, $\Gamma_1^{\ab} \cong (\Z / 8\Z)^2 \times \Z / 2\Z$ (order $128$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For $r\ge2$, the LDU factorization and the fact that $1+2^r$ topologically generates $1+2^r\Z_2$ show that $\Gamma_r$ is topologically generated by $U_r=U(2^r)$, $L_r=L(2^r)$, and $D_r=D(1+2^r)$. In the abelian quotient $\Gamma_r/H_r$, the images of $U_r,L_r$ have exact order $2^{r+1}$: their $2^{r+1}$-st powers lie in $H_r$, whereas their $2^r$-th powers have an off-diagonal entry equal to $2^{2r}$ and do not lie in $H_r$. The image of $D_r$ has exact order $2^r$: the lifting-the-exponent formula gives
+\[
+v_2\big((1+2^r)^{2^k}-1\big)=r+k\qquad(k\ge0),
+\]
+so $D_r^{2^r}\in H_r$ but $D_r^{2^{r-1}}\notin H_r$. Thus the three commuting images generate $\Gamma_r/H_r$ and their orders have product $2^{r+1}\cdot2^{r+1}\cdot2^r=2^{3r+2}=[\Gamma_r:H_r]$. The resulting surjection $(\Z/2^{r+1}\Z)^2\times\Z/2^r\Z\to\Gamma_r/H_r$ is therefore an isomorphism.
+
+For $r=1$, $\Gamma_1/K_1$ is abelian of order $128$. Modulo $K_1$, $U_1=U(2)$ and $L_1=L(2)$ each have order $8$: their eighth powers lie in $\Gamma_4\subseteq K_1$, whereas $U_1^4=U(8)$ and $L_1^4=L(8)$ do not lie in $K_1$. The element $D(3)$ has order $2$ modulo $K_1$, since $D(3)^2=D(9)\in K_1$ and $D(3)\notin K_1$.
+
+The LDU factorization and $\Z_2^\times=\{\pm 3^t:t\in\Z_2\}$ show that $\Gamma_1$ is topologically generated by $U_1,L_1,D(3),-I$. In the quotient, the fourth generator is redundant: modulo $16$,
+\[
+U_1^4L_1^4D(3)\equiv\begin{pmatrix}3&8\\8&11\end{pmatrix},\qquad
+(-I)^{-1}U_1^4L_1^4D(3)\equiv\begin{pmatrix}13&8\\8&5\end{pmatrix}\in K_1.
+\]
+Hence the images of $U_1,L_1,D(3)$ generate $\Gamma_1/K_1$. Since this quotient is abelian and the three images have exact orders $8,8,2$, the induced surjective homomorphism
+\[
+(\Z/8\Z)^2\times\Z/2\Z\longrightarrow\Gamma_1/K_1
+\]
+has domain and codomain both of order $128$, so it is an isomorphism.
+
+\end{proof}
+
+\begin{table}[h]
+\centering
+\caption{Comparison of derived subgroups $\Gamma_r'(p)$ across primes $p$ and levels $r$.}
+\label{tab:summary}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Regime & $\Gamma_r'$ & $[\Gamma_{2r} : \Gamma_r']$ & $[\Gamma_r : \Gamma_r']$ & $\Gamma_r^{\ab}$ \\
+\midrule
+$p \ge 3,\; r \ge 1$ & $\Gamma_{2r}(p)$ & $1$ & $p^{3r}$ & $(\Z/p^r\Z)^3$ \\
+$p = 2,\; r \ge 2$ & $H_r = \langle \Gamma_{2r+1}, [U_r, L_r] \rangle$ & $4$ & $2^{3r+2}$ & $(\Z/2^{r+1}\Z)^2 \times \Z/2^r\Z$ \\
+$p = 2,\; r = 1$ & $K_1 = \langle \Gamma_4, [U_1, L_1] \rangle$ & $16$ & $128$ & $(\Z/8\Z)^2 \times \Z/2\Z$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Formal Verification and Computational Cross-Checks}
+
+The subgroup-characterization equivalences in Theorem~\ref{thm:main} have been formally verified end-to-end in pure Lean~4.36.0 (\texttt{Init} only, \texttt{autoImplicit = false}, \texttt{warningAsError = true}, $0$ \texttt{sorry}, $0$ warnings, $0$ \texttt{native\_decide}), using only the standard core axioms \texttt{[propext, Classical.choice, Quot.sound]}. The index and abelianization computations in the theorem are proved in the manuscript and independently cross-checked on finite quotients, but are not encoded as Lean theorems:
+\begin{itemize}
+    \item \texttt{Z2.lean} (576 lines): Projective model of $\Z_2 = \{ (a_n)_{n \ge 0} \in \prod_n \Z/2^n\Z \}$, ring laws, $2$-adic divisibility and congruences, unit inversion modulo $2$, and constructive quadratic Hensel lifting \texttt{henselQuad}.
+    \item \texttt{SL2.lean} (217 lines): $\SL_2(\Z_2)$, congruence subgroups $\Gamma_r$, inductive derived subgroup \texttt{InDerived}, $H_r$, and $K_1$.
+    \item \texttt{UpperBound.lean} (516 lines) \& \texttt{UpperBoundK1.lean} (441 lines): Proofs of $\Gamma_r' \subseteq H_r$ ($r \ge 1$) and $\Gamma_1' \subseteq K_1$.
+    \item \texttt{LowerBoundBase.lean} (415 lines) \& \texttt{LowerBound.lean} (328 lines): LDU factorization, the three commutator identities, $\Gamma_{2r+1} \subseteq \Gamma_r'$ ($r \ge 2$), $\Gamma_4 \subseteq \Gamma_1'$, $H_r \subseteq \Gamma_r'$ ($r \ge 2$), and $K_1 \subseteq \Gamma_1'$.
+    \item \texttt{Main.lean} (31 lines): Combined equivalence theorems \texttt{gamma\_derived\_iff\_inHr},\\ \texttt{gamma1\_derived\_iff\_inK1}, and \texttt{gamma\_derived\_characterization}.
+\end{itemize}
+Additionally, \texttt{verify\_mo434128.py} independently verifies all four regimes (exhaustive finite-quotient commutator generation, $16$-adic invariant check, LDU + Hensel lifting modulo $2^{20}$, and abelianization invariants).
+
+\end{document}

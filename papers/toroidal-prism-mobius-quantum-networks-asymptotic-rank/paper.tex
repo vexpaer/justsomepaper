@@ -1,0 +1,444 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{microtype}
+\geometry{margin=1in}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=green!50!black,
+  urlcolor=blue!70!black
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Rtilde}{\widetilde{R}}
+\newcommand{\GT}{\mathsf{GT}}
+\newcommand{\MaxCut}{\operatorname{MaxCut}}
+\newcommand{\EPR}{\mathrm{EPR}}
+\newcommand{\GHZ}{\mathrm{GHZ}}
+
+\title{\textbf{Exact Asymptotic GHZ Entanglement Cost of Toroidal, Prism, and M\"obius Quantum Networks: Sharp Parity Transitions via Euclidean Spectral Geometry}}
+
+\author{vexpaer\\
+\small\texttt{https://github.com/vexpaer/justsomepaper}}
+
+\date{December 13, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We determine the exact asymptotic rank exponent $\Gamma_{\F}(G) = \log_n \Rtilde_{\F}(\GT_n(G))$---equivalently, over $\C$, the exact asymptotic $\GHZ$ entanglement cost per copy to prepare an $n$-level $\EPR$ quantum entanglement network on $G$ under stochastic local operations and classical communication (SLOCC)---for several infinite families of non-bipartite quantum network topologies, over every field $\F$. Building on the Euclidean spectral geometry of tensors (OpenAI, Nov.~2026) and Zhou's global copositive complete-graph bound $\Gamma_{\F}(K_N) = N^2/4$ (Dec.~2026), we introduce explicit \emph{metric-flow dual certificates} on spectral-point metrics and a \emph{balanced-defect recoloring criterion} based on the exact rectangular matrix multiplication exponent $\omega_{\F}(a,b,c)$.
+
+Our main results are fourfold. First, for every odd $m \ge 3$ and every bipartite graph $H$ admitting a perfect matching, we prove the exact identity $\Gamma_{\F}(C_m \mathbin{\square} H) = |V(H)|(m-1) + m|E(H)| = \MaxCut(C_m \mathbin{\square} H)$: while a single odd-cycle repeater ring $C_m$ incurs a strictly positive non-classical $\GHZ$ overhead $\frac{1}{4(m-2)}$ above $\MaxCut$, coupling two rings via a single rung matching ($C_m \mathbin{\square} K_2$) or embedding rings into any perfectly matched bipartite repeater architecture ($C_m \mathbin{\square} C_{2\ell}$, $C_m \mathbin{\square} Q_r$, $C_m \mathbin{\square} K_{a,a}$) completely annihilates this overhead. Second, we establish a complete parity phase transition for all two-dimensional toroidal quantum repeater lattices $C_m \mathbin{\square} C_n$ ($m,n \ge 3$): $\Gamma_{\F}(C_m \mathbin{\square} C_n) = \MaxCut(C_m \mathbin{\square} C_n)$ if and only if at least one of $m,n$ is even; when both $m,n$ are odd, $\Gamma_{\F}(C_m \mathbin{\square} C_n) \ge 2mn - m - n + \frac{4}{2mn - m - n - 4} > \MaxCut$, and square odd tori $C_m \mathbin{\square} C_m$ exhibit a uniform macroscopic excess $\Gamma_{\F}(C_m \mathbin{\square} C_m) \ge 2m^2 - 2m + \frac{m}{2(m-2)} > \MaxCut + \tfrac{1}{2}$. Third, we determine $\Gamma_{\F}(M_{2k}) = \MaxCut(M_{2k})$ for all M\"obius ladder networks $M_{2k}$ ($k \ge 2$, including the Wagner graph $M_8$ with $\Gamma_{\F}(M_8) = 10$) and all their bipartite products $M_{2k} \mathbin{\square} H$. Fourth, we prove $\Gamma_{\F}(A_4) = 12 = \MaxCut(A_4)$ for the square antiprism, establish strict super-$\MaxCut$ cost $\Gamma_{\F}(A_m) \ge 3m - 1 + \frac{4}{3m-5}$ for all odd antiprisms $A_m$ ($m \ge 3$ odd; sharpened to $\frac{289}{20} = 14.45 > 14$ for $A_5$), and prove $\frac{81}{4} = 20.25 \le \Gamma_{\F}(I_{12}) \le \frac{45}{2}$ for the icosahedron $I_{12}$ ($\MaxCut = 20$). All theorems are unformalized in Lean~4 and independently verified by exact rational arithmetic.
+\end{abstract}
+
+\section{Introduction}
+
+Let $G = (V, E)$ be a finite simple undirected graph on $N = |V|$ vertices, and let $n \ge 2$ be an integer. The \emph{graph tensor} $\GT_n(G)$ over a field $\F$ is the $N$-party tensor in $\bigotimes_{v \in V} \F^{n^{\deg(v)}}$ obtained by placing a maximally entangled bipartite state (identity matrix) $\EPR_n = \sum_{a=1}^n e_a \otimes e_a$ along every edge $e = \{u, v\} \in E$ and grouping the incident tensor legs at each vertex $v \in V$. Over $\F = \C$, $\GT_n(G)$ is the pure multipartite quantum state representing an $N$-node quantum entanglement network in which every link $e \in E$ is an $n$-dimensional Bell pair $|\Phi_n^+\rangle$.
+
+The \emph{asymptotic rank} of a tensor $T$ over $\F$ is $\Rtilde_{\F}(T) := \lim_{k \to \infty} R_{\F}(T^{\otimes k})^{1/k}$, where $R_{\F}$ denotes ordinary tensor rank. Since $\GT_n(G)^{\otimes k} \cong \GT_{n^k}(G)$, the base-$n$ asymptotic rank exponent
+\[
+  \Gamma_{\F}(G) := \log_n \Rtilde_{\F}(\GT_n(G))
+\]
+is independent of $n \ge 2$. In quantum information theory \cite{CVZ23,Anand26}, $\Gamma_{\C}(G)$ equals the exact \emph{asymptotic $\GHZ$ entanglement cost} (the minimum asymptotic number of $N$-party $\GHZ_n$ states per copy needed to prepare $\GT_n(G)$ via SLOCC). Bipartition flattening across any cut $(U, V \setminus U)$ yields the universal lower bound
+\begin{equation}\label{eq:maxcut-lb}
+  \Gamma_{\F}(G) \;\ge\; \MaxCut(G) := \max_{U \subseteq V} |E(U, V \setminus U)|,
+\end{equation}
+while trivial tensor contraction gives $\Gamma_{\F}(G) \le |E(G)|$, with equality $\Gamma_{\F}(G) = \MaxCut(G) = |E(G)|$ whenever $G$ is bipartite.
+
+\subsection{Landscape After Euclidean Tensor Geometry}
+
+Until November 2026, $\Gamma_{\F}(G)$ was unknown even for the triangle $K_3$ (where $\Gamma_{\F}(K_3) = \omega_{\F}$, the square matrix multiplication exponent). Following the breakthrough proof of Euclidean geometry in the asymptotic spectrum of tensors \cite{OpenAI379,Uznanski26,AVZ26,VWW26}, the exact rectangular matrix multiplication exponent is now known over every field $\F$: for all real $a \ge b \ge c \ge 0$,
+\begin{equation}\label{eq:omega-rect}
+  \omega_{\F}(a, b, c) \;=\;
+  \begin{cases}
+    a + b & \text{if } c(a+b) \le ab,\\[4pt]
+    \dfrac{a+b+c}{2} + \dfrac{1}{4}\!\left(\dfrac{ab}{c} + \dfrac{ac}{b} + \dfrac{bc}{a}\right) & \text{if } c(a+b) > ab.
+  \end{cases}
+\end{equation}
+In particular, $\omega_{\F}(1,1,1) = 9/4$ and $\omega_{\F}(a, b, b) = a + b + \frac{b^2}{4a}$ whenever $a \ge b > 0$.
+
+Within weeks of \cite{OpenAI379}, several landmark graph-tensor exponents were resolved:
+\begin{itemize}
+  \item \textbf{Odd cycles}: Anand \cite{Anand26} proved $\Gamma_{\F}(C_5) = 49/12$, and Wang--Cao--Li--Gao \cite{WCLG26} determined all odd cycles $\Gamma_{\F}(C_m) = \frac{(2m-3)^2}{4(m-2)} = m - 1 + \frac{1}{4(m-2)}$ ($m \ge 3$ odd).
+  \item \textbf{Complete and complete multipartite graphs}: Zhou \cite{Zhou26} established asymptotic spectral geometry over arbitrary fields, proving the global copositive bound and the exact complete-graph exponent $\Gamma_{\F}(K_N) = N^2/4$ for all $N \ge 2$ (refuting $\Gamma(G) = \MaxCut(G)$ for odd $N$).
+  \item \textbf{Small graphs and structured families}: Tomar \cite{Tomar26} resolved all graphs on at most $6$ vertices, Paley graphs of square order, Latin square graphs, and line graphs of class-1 regular graphs.
+  \item \textbf{Petersen graph}: Bronder \cite{Bronder26} proved $\Gamma_{\F}(P_{10}) = 12 = \MaxCut(P_{10})$ via $\mathrm{CAT}(0)$ four-point inequalities.
+\end{itemize}
+
+Despite these advances, the exact asymptotic $\GHZ$ cost of fundamental \emph{multi-ring and lattice quantum repeater architectures}---prisms $C_m \mathbin{\square} K_2$, two-dimensional toroidal lattices $C_m \mathbin{\square} C_n$, hypercube-ring products $C_m \mathbin{\square} Q_r$, M\"obius ladders $M_{2k}$, antiprisms $A_m$, and the icosahedron $I_{12}$---remained open. In particular, it was unknown whether coupling odd-cycle repeater rings preserves or destroys the non-classical $\frac{1}{4(m-2)}$ $\GHZ$ overhead.
+
+\subsection{Summary of Main Results and Five-Step Reduction Chain}
+
+Every upper bound in this paper follows a unified \textbf{five-step reduction chain}:
+\begin{enumerate}
+  \item \textbf{Strassen duality}: Express $\Gamma_{\F}(G) = \sup_{\phi \in \Delta(\mathcal{T}_N)} \sum_{\{u,v\} \in E(G)} d_\phi(u,v)$, where $d_\phi(u,v) := \log_n \phi(\EPR_{n,uv}) \in [0, 1]$ is the induced edge-price function of a spectral point $\phi$ \cite{Strassen88,Zhou26}.
+  \item \textbf{Metric and global copositive constraints}: For every spectral point $\phi$ and every vertex subset $S \subseteq V$, $d_\phi$ is a pseudometric on $V$ bounded by $1$ and satisfies Zhou's complete-graph copositive bound $\sum_{\{u,v\} \in \binom{S}{2}} d_\phi(u,v) \le |S|^2 / 4$ \cite{OpenAI379,Zhou26}.
+  \item \textbf{Explicit metric-flow dual certificate}: Construct nonnegative rational multipliers on triangle inequalities $d_\phi(u,v) \le d_\phi(u,w) + d_\phi(v,w)$, edge caps $d_\phi(e) \le 1$, and subset copositive inequalities whose linear combination has net weight $1$ on every $e \in E(G)$ and $0$ on every non-edge.
+  \item \textbf{Matching-lifted decomposition}: Lift the single-prism certificate ($C_m \mathbin{\square} K_2$) across a perfect (or maximum) matching $M$ of any bipartite graph $H$, eliminating all non-classical overhead on matched rings.
+  \item \textbf{Lower bounds via $\MaxCut$ and 3-party $\omega_{\F}(a,b,c)$ contractions}: Match the upper bound by explicit bipartitions (for $\MaxCut$-exact families) or beat $\MaxCut$ strictly by explicit 3-vertex-class contractions $(U \setminus S, W \setminus S, S)$ evaluated via \eqref{eq:omega-rect}.
+\end{enumerate}
+
+\begin{remark}[Finite-copy vs.\ asymptotic scope and formalization status]
+All exponents $\Gamma_{\F}(G)$ established here are strictly \emph{asymptotic} quantities governing $\lim_{k \to \infty} R_{\F}(\GT_n(G)^{\otimes k})^{1/k}$; for any fixed finite copy count $k$ and bond dimension $n$, ordinary tensor rank $R_{\F}(\GT_n(G)^{\otimes k})$ may strictly exceed $n^{k \Gamma_{\F}(G)}$. None of the results in this paper have been formalized in Lean~4 (\emph{Unformalized}); all algebraic identities, metric-flow duals, and 3-contraction counts are independently verified in exact rational arithmetic by \texttt{verify\_round21.py}.
+\end{remark}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Quantum Network Family $G$} & $\MaxCut(G)$ & \textbf{Asymptotic Rank $\Gamma_{\F}(G)$} & \textbf{Status} \\
+\midrule
+Odd prism $C_m \mathbin{\square} K_2$ ($m \ge 3$ odd) & $3m - 2$ & $3m - 2$ & Exact (Thm.~\ref{thm:prism}) \\
+$C_m \mathbin{\square} H$ ($m$ odd, $H$ bip.\ w/ PM) & $|V(H)|(m{-}1)+m|E(H)|$ & $\MaxCut(C_m \mathbin{\square} H)$ & Exact (Thm.~\ref{thm:prism}) \\
+2D torus $C_m \mathbin{\square} C_n$ ($m$ odd, $n$ even) & $2mn - n$ & $2mn - n$ & Exact (Thm.~\ref{thm:torus}) \\
+2D torus $C_m \mathbin{\square} C_n$ ($m,n \ge 3$ odd) & $2mn - m - n$ & $\ge \MaxCut + \frac{4}{2mn-m-n-4}$ & Strict $>$ (Thm.~\ref{thm:torus}) \\
+Square odd torus $C_m \mathbin{\square} C_m$ ($m$ odd) & $2m^2 - 2m$ & $\ge \MaxCut + \frac{m}{2(m-2)}$ & Strict $>$ (Thm.~\ref{thm:torus}) \\
+M\"obius ladder $M_{2k}$ ($k \ge 2$ even) & $3k - 2$ & $3k - 2$ & Exact (Thm.~\ref{thm:mobius}) \\
+$M_{2k} \mathbin{\square} H$ ($k \ge 2$, $H$ any bipartite) & $\MaxCut(M_{2k} \mathbin{\square} H)$ & $\MaxCut(M_{2k} \mathbin{\square} H)$ & Exact (Cor.~\ref{cor:mobius-prod}) \\
+Square antiprism $A_4$ & $12$ & $12$ & Exact (Thm.~\ref{thm:antiprism}) \\
+Odd antiprism $A_m$ ($m \ge 3$ odd) & $3m - 1$ & $\ge 3m - 1 + \frac{4}{3m-5}$ & Strict $>$ (Thm.~\ref{thm:antiprism}) \\
+Pentagonal antiprism $A_5$ & $14$ & $\ge 289/20 = 14.45$ & Strict $>$ (Thm.~\ref{thm:antiprism}) \\
+Icosahedron $I_{12}$ & $20$ & $\in [81/4,\, 45/2]$ & Strict $>$ (Thm.~\ref{thm:antiprism}) \\
+\bottomrule
+\end{tabular}
+\caption{Summary of exact values and strict super-$\MaxCut$ bounds proved over every field $\F$.}
+\label{tab:summary}
+\end{table}
+
+\section{Preliminaries: Spectral Metrics and Balanced-Defect Recoloring}
+
+Let $\Delta(\mathcal{T}_N)$ denote Strassen's asymptotic spectrum of $N$-party tensors over $\F$ \cite{Strassen88}. Every spectral point $\phi \in \Delta(\mathcal{T}_N)$ is a semiring homomorphism that is monotone under restriction and normalized so that $\phi(\GHZ_n) = n$.
+
+\begin{lemma}[Spectral metric and global copositive bound {\cite{OpenAI379,Zhou26}}]\label{lem:spectral-metric}
+For every spectral point $\phi \in \Delta(\mathcal{T}_N)$ and integer $n \ge 2$, define $d_\phi(u,v) := \log_n \phi(\EPR_{n,uv})$ for $u \neq v \in [N]$ and $d_\phi(u,u) := 0$. Then:
+\begin{enumerate}
+  \item $0 \le d_\phi(u,v) = d_\phi(v,u) \le 1$ for all $u,v \in [N]$;
+  \item $d_\phi(u,v) \le d_\phi(u,w) + d_\phi(v,w)$ for all $u,v,w \in [N]$ (triangle inequality);
+  \item for every nonempty subset $S \subseteq [N]$,
+  \begin{equation}\label{eq:zhou-subset}
+    \sum_{\{u,v\} \in \binom{S}{2}} d_\phi(u,v) \;\le\; \frac{|S|^2}{4}.
+  \end{equation}
+\end{enumerate}
+Moreover, for every graph $G = ([N], E)$, $\Gamma_{\F}(G) = \sup_{\phi \in \Delta(\mathcal{T}_N)} \sum_{\{u,v\} \in E} d_\phi(u,v)$.
+\end{lemma}
+
+\begin{proof}
+Properties (i) and (ii) follow directly from $\EPR_{n,uv} \le \GHZ_n$ and the teleportation/triangle restriction $\EPR_{n,uv} \le \EPR_{n,uw} \otimes \EPR_{n,vw}$ (monotone under $\phi$). Inequality \eqref{eq:zhou-subset} follows from Zhou's complete-graph theorem $\Gamma_{\F}(K_{|S|}) = |S|^2/4$ \cite[Corollary~5.18]{Zhou26} applied to the restriction of $\phi$ to the $|S|$ parties in $S$: $\sum_{\{u,v\} \in \binom{S}{2}} d_\phi(u,v) = \log_n \phi(\GT_n(K_S)) \le \Gamma_{\F}(K_{|S|}) = |S|^2/4$. The duality identity is Strassen's theorem \cite{Strassen88}.
+\end{proof}
+
+For lower bounds exceeding $\MaxCut(G)$, we group vertices of $G$ into three disjoint parties $(V_0, V_1, V_2)$. Contracting all vertices inside each $V_r$ into a single party is a tensor restriction $\GT_n(G) \ge \langle n^a, n^b, n^c \rangle$, where $a = |E(V_0, V_1)|$, $b = |E(V_1, V_2)|$, and $c = |E(V_0, V_2)|$. By \eqref{eq:omega-rect}, $\Gamma_{\F}(G) \ge \omega_{\F}(a, b, c)$.
+
+\begin{proposition}[Balanced-Defect Recoloring Criterion]\label{prop:defect}
+Let $G = (V, E)$ be a graph with a maximum cut $(U, W)$ of size $M = \MaxCut(G)$. Suppose there exists a nonempty independent set $S \subseteq V$ such that, setting
+\[
+  a := |E(U \setminus S, W \setminus S)|, \qquad
+  b := |E(S, W \setminus S)|, \qquad
+  c := |E(S, U \setminus S)|,
+\]
+we have $b = c > 0$ and $a = M - b \ge b$. Then over every field $\F$,
+\begin{equation}\label{eq:defect-lb}
+  \Gamma_{\F}(G) \;\ge\; \omega_{\F}(M - b, b, b) \;=\; M + \frac{b^2}{4(M - b)} \;>\; \MaxCut(G).
+\end{equation}
+In particular, if $S$ is an independent set such that every vertex $v \in S$ has exactly $t \ge 1$ neighbors in $U \setminus S$ and $t$ neighbors in $W \setminus S$, and $t|S| \le M/2$, then \eqref{eq:defect-lb} holds with $b = t|S|$.
+\end{proposition}
+
+\begin{proof}
+Consider the 3-partition $(V_0, V_1, V_2) = (U \setminus S, W \setminus S, S)$. Because $S$ is an independent set, every cut edge incident to $S$ connects $S \cap U$ to $W \setminus S$ or $S \cap W$ to $U \setminus S$. If every $v \in S$ has $t$ neighbors in $U \setminus S$ and $t$ neighbors in $W \setminus S$, then $b = |E(S, W \setminus S)| = t|S| = |E(S, U \setminus S)| = c$, and the number of cut edges lost from $(U, W)$ is $|E(S \cap U, W \setminus S)| + |E(S \cap W, U \setminus S)| = t|S \cap U| + t|S \cap W| = t|S| = b$, so $a = M - b$. Since $a \ge b = c > 0$, we have $c(a+b) = ab + b^2 > ab$, and \eqref{eq:omega-rect} yields
+\[
+  \omega_{\F}(a, b, b) \;=\; \frac{a + 2b}{2} + \frac{1}{4}\!\left(a + a + \frac{b^2}{a}\right) \;=\; a + b + \frac{b^2}{4a} \;=\; M + \frac{b^2}{4(M - b)}. \qedhere
+\]
+\end{proof}
+
+\section{Odd Prisms and Bipartite-Matched Cartesian Products}
+
+For an odd integer $m = 2h + 1 \ge 3$, the \emph{odd prism} $Y_m := C_m \mathbin{\square} K_2$ has vertex set $\Z_m \times \{0, 1\}$ ($2m$ vertices) and $3m$ edges: the $2m$ cycle edges $\{(i,a), (i+1,a)\}$ ($i \in \Z_m$, $a \in \{0,1\}$) and the $m$ rungs $\{(i,0), (i,1)\}$ ($i \in \Z_m$).
+
+\begin{theorem}[Odd Prisms and Bipartite-Matched Products]\label{thm:prism}
+Let $m = 2h + 1 \ge 3$ be an odd integer, and let $H = (V_H, E_H)$ be any bipartite graph admitting a perfect matching. Then over every field $\F$,
+\begin{equation}\label{eq:prism-prod}
+  \Gamma_{\F}(C_m \mathbin{\square} H) \;=\; |V_H|(m - 1) + m|E_H| \;=\; \MaxCut(C_m \mathbin{\square} H).
+\end{equation}
+In particular, $\Gamma_{\F}(C_m \mathbin{\square} K_2) = 3m - 2$ for every odd $m \ge 3$, and \eqref{eq:prism-prod} holds for every $r$-regular bipartite graph $H$ (including all even cycles $C_{2\ell}$, hypercubes $Q_r$, complete bipartite graphs $K_{a,a}$, and even paths $P_{2a}$).
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: Exact upper bound for the odd prism $Y_m = C_m \mathbin{\square} K_2$.}
+Let $\phi \in \Delta(\mathcal{T}_{2m})$ be any spectral point with metric $d = d_\phi$. Group all $\binom{2m}{2}$ unordered pairs of vertices of $Y_m$ into cyclic-distance orbit sums:
+\begin{align*}
+  S_r &:= \sum_{a \in \{0,1\}} \sum_{i \in \Z_m} d\big((i,a), (i+r,a)\big) && (1 \le r \le h),\\
+  D_0 &:= \sum_{i \in \Z_m} d\big((i,0), (i,1)\big),\\
+  D_r &:= \sum_{a \in \{0,1\}} \sum_{i \in \Z_m} d\big((i,a), (i+r,1-a)\big) && (1 \le r \le h).
+\end{align*}
+Because $m = 2h + 1$ is odd, every unordered pair at cyclic distance $r \in \{1, \dots, h\}$ appears exactly once in $S_r$ (if same layer) or $D_r$ (if opposite layer), and every rung appears once in $D_0$. Thus the sum of $d$ over all $\binom{2m}{2}$ pairs equals $D_0 + \sum_{r=1}^h (S_r + D_r)$. By Lemma~\ref{lem:spectral-metric}(iii) with $|S| = 2m$,
+\begin{equation}\label{eq:prism-glob}
+  D_0 + \sum_{r=1}^h (S_r + D_r) \;\le\; \frac{(2m)^2}{4} \;=\; m^2.
+\end{equation}
+Next, we form an alternating telescoping chain of triangle inequalities. For each $r \in \{1, \dots, h-1\}$, set $b_r := 1 - a$ if $r$ is odd and $b_r := a$ if $r$ is even. For every cycle edge $\{(i,a), (i+1,a)\}$, applying the triangle inequality through the two symmetric witnesses $w_1 = (i - r, b_r)$ and $w_2 = (i + 1 + r, b_r)$ gives
+\begin{align*}
+  d\big((i,a), (i+1,a)\big) &\le d\big((i,a), (i-r, b_r)\big) + d\big((i+1,a), (i-r, b_r)\big),\\
+  d\big((i,a), (i+1,a)\big) &\le d\big((i,a), (i+1+r, b_r)\big) + d\big((i+1,a), (i+1+r, b_r)\big).
+\end{align*}
+Averaging these two inequalities and summing over all $(i,a) \in \Z_m \times \{0,1\}$ yields
+\begin{equation}\label{eq:prism-tri}
+  S_1 \;\le\;
+  \begin{cases}
+    D_r + D_{r+1} & \text{if } r \text{ is odd},\\
+    S_r + S_{r+1} & \text{if } r \text{ is even},
+  \end{cases}
+  \qquad (1 \le r \le h - 1).
+\end{equation}
+For the terminal index $r = h$, since $i - h \equiv i + 1 + h \pmod m$, the unique midpoint witness $w_{\mathrm{mid}} = (i - h, b_h)$ lies at cyclic distance $h$ from both $(i,a)$ and $(i+1,a)$, so summing $d((i,a), (i+1,a)) \le d((i,a), w_{\mathrm{mid}}) + d((i+1,a), w_{\mathrm{mid}})$ gives
+\begin{equation}\label{eq:prism-term}
+  S_1 \;\le\;
+  \begin{cases}
+    2 D_h & \text{if } h \text{ is odd},\\
+    2 S_h & \text{if } h \text{ is even}.
+  \end{cases}
+\end{equation}
+Notice that the $(h-1)$ pairs $(D_1, D_2), (S_2, S_3), (D_3, D_4), \dots$ together with the terminal singleton ($D_h$ if $h$ is odd; $S_h$ if $h$ is even) partition the entire set of non-edge orbit sums $\{D_1, \dots, D_h, S_2, \dots, S_h\}$ with every orbit appearing \emph{exactly once}!
+Therefore, multiplying \eqref{eq:prism-glob} by $\frac{2}{m}$, each of the $h-1$ inequalities \eqref{eq:prism-tri} by $\frac{2}{m}$, and \eqref{eq:prism-term} by $\frac{1}{m}$, and adding them together cancels every non-edge orbit sum identically:
+\[
+  \left(\frac{2}{m} + \frac{2(h-1)}{m} + \frac{1}{m}\right) S_1 + \frac{2}{m} D_0 \;\le\; \frac{2}{m} \cdot m^2 \;=\; 2m.
+\]
+Since $2 + 2(h-1) + 1 = 2h + 1 = m$, this simplifies to $S_1 + \frac{2}{m} D_0 \le 2m$. Adding $\frac{m-2}{m} D_0 \le \frac{m-2}{m} \cdot m = m - 2$ (from $d \le 1$ on the $m$ rungs) yields
+\begin{equation}\label{eq:prism-final}
+  \sum_{e \in E(Y_m)} d(e) \;=\; S_1 + D_0 \;\le\; 3m - 2.
+\end{equation}
+
+\emph{Step 2: Lifting across a perfect matching $M$ of $H$.}
+Let $H = (U_H \sqcup W_H, E_H)$ be bipartite with a perfect matching $M \subseteq E_H$ of size $a = |V_H|/2$. For any spectral point $\phi$ on $C_m \mathbin{\square} H$ and each matching edge $e = \{u, w\} \in M$, the $2m$-vertex subset $V_e := (\Z_m \times \{u\}) \cup (\Z_m \times \{w\})$ induces a copy of $Y_m$. Applying \eqref{eq:prism-final} to $V_e$ and summing over all $a$ edges $e \in M$ (which partition $V_H$) gives
+\[
+  \sum_{v \in V_H} \sum_{f \in E(C_m^{(v)})} d_\phi(f) + \sum_{\{u,w\} \in M} \sum_{i \in \Z_m} d_\phi\big((i,u),(i,w)\big) \;\le\; a(3m - 2) \;=\; |V_H|(m-1) + am.
+\]
+Adding $d_\phi((i,u),(i,w)) \le 1$ for each of the $m(|E_H| - a)$ remaining edges $\{u,w\} \in E_H \setminus M$ yields
+\[
+  \sum_{f \in E(C_m \mathbin{\square} H)} d_\phi(f) \;\le\; |V_H|(m-1) + m|E_H|.
+\]
+Taking the supremum over $\phi \in \Delta(\mathcal{T}_{m|V_H|})$ proves the upper bound.
+
+\emph{Step 3: Matching $\MaxCut$ lower bound.}
+Fix a proper 2-coloring $\chi : V_H \to \{0,1\}$ of $H$, and define a 2-coloring of $C_m \mathbin{\square} H$ by $c(i, v) := (i + \chi(v)) \bmod 2$ for $0 \le i \le m - 1$. Within each copy $C_m^{(v)}$, all $m-1$ edges $\{(i,v),(i+1,v)\}$ ($0 \le i \le m-2$) are cut (only $\{(m-1,v),(0,v)\}$ is monochromatic). Between any adjacent $u, w \in V_H$, $\chi(u) \neq \chi(w)$ implies $c(i,u) \neq c(i,w)$ for all $i \in \Z_m$, so all $m|E_H|$ cross-edges are cut. Hence $\MaxCut(C_m \mathbin{\square} H) \ge |V_H|(m-1) + m|E_H|$, and \eqref{eq:maxcut-lb} forces equality throughout.
+\end{proof}
+
+\begin{corollary}[Arbitrary bipartite graphs $H$]\label{cor:arb-bip}
+For every odd $m \ge 3$, every bipartite graph $H$ with matching number $\nu(H)$, and every field $\F$,
+\[
+  \MaxCut(C_m \mathbin{\square} H) \;\le\; \Gamma_{\F}(C_m \mathbin{\square} H) \;\le\; \MaxCut(C_m \mathbin{\square} H) + \frac{|V(H)| - 2\nu(H)}{4(m - 2)}.
+\]
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:prism} to the $2\nu(H)$ vertices covered by a maximum matching $M$ of $H$, apply the exact odd-cycle bound $\Gamma_{\F}(C_m) = m - 1 + \frac{1}{4(m-2)}$ \cite{WCLG26} to each of the $|V(H)| - 2\nu(H)$ unmatched copies of $C_m$, and bound the remaining $m(|E(H)| - \nu(H))$ cross-edges by $1$.
+\end{proof}
+
+\section{Complete Parity Dichotomy for 2D Toroidal Quantum Lattices}
+
+We now resolve the $\MaxCut$-equality question completely for all two-dimensional toroidal quantum repeater lattices $C_m \mathbin{\square} C_n$ ($m, n \ge 3$).
+
+\begin{theorem}[Parity Phase Transition for 2D Toroidal Lattices]\label{thm:torus}
+Let $m, n \ge 3$ be integers and $\F$ be any field. Then
+\[
+  \Gamma_{\F}(C_m \mathbin{\square} C_n) \;=\; \MaxCut(C_m \mathbin{\square} C_n)
+  \quad\Longleftrightarrow\quad
+  \text{at least one of } m, n \text{ is even.}
+\]
+Specifically:
+\begin{enumerate}
+  \item If $m$ and $n$ are both even, $\Gamma_{\F}(C_m \mathbin{\square} C_n) = 2mn$.
+  \item If $m$ is odd and $n$ is even, $\Gamma_{\F}(C_m \mathbin{\square} C_n) = 2mn - n = \MaxCut(C_m \mathbin{\square} C_n)$.
+  \item If $m$ and $n$ are both odd, then $\MaxCut(C_m \mathbin{\square} C_n) = 2mn - m - n$ and
+  \begin{equation}\label{eq:torus-odd-lb}
+    \Gamma_{\F}(C_m \mathbin{\square} C_n) \;\ge\; 2mn - m - n + \frac{4}{2mn - m - n - 4} \;>\; \MaxCut(C_m \mathbin{\square} C_n).
+  \end{equation}
+  Moreover, for square odd tori $m = n \ge 3$,
+  \begin{equation}\label{eq:torus-sq-lb}
+    \Gamma_{\F}(C_m \mathbin{\square} C_m) \;\ge\; 2m^2 - 2m + \frac{m}{2(m - 2)} \;>\; \MaxCut(C_m \mathbin{\square} C_m) + \frac{1}{2},
+  \end{equation}
+  which is exact at $m = 3$ ($\Gamma_{\F}(C_3 \mathbin{\square} C_3) = 27/2$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) When $m,n$ are both even, $C_m \mathbin{\square} C_n$ is bipartite with $2mn$ edges.
+
+(b) When $m$ is odd and $n$ is even, $H = C_n$ is bipartite and admits a perfect matching, so Theorem~\ref{thm:prism} gives $\Gamma_{\F}(C_m \mathbin{\square} C_n) = n(m-1) + mn = 2mn - n = \MaxCut(C_m \mathbin{\square} C_n)$.
+
+(c) Suppose $m, n \ge 3$ are both odd. Every cut of $C_m \mathbin{\square} C_n$ cuts at most $m-1$ edges in each of the $n$ copies of $C_m$ and at most $n-1$ edges in each of the $m$ copies of $C_n$, so $\MaxCut(C_m \mathbin{\square} C_n) \le n(m-1) + m(n-1) = 2mn - m - n =: M$. This bound is attained by the bipartition $(U, W)$ defined by $\chi(i,j) := (i+j) \bmod 2$ for $(i,j) \in \{0,\dots,m-1\} \times \{0,\dots,n-1\}$, whose monochromatic edges are precisely the $n$ wrap-around edges $\{(m-1,j),(0,j)\}$ and the $m$ wrap-around edges $\{(i,n-1),(i,0)\}$.
+
+To prove \eqref{eq:torus-odd-lb}, let $S := \{(0,0), (m-1, n-1)\} \subseteq U$ (since $m, n$ are odd, $m - 1 + n - 1$ is even). Because $m, n \ge 3$, $S$ is an independent set. Inspect the four neighbors of $(0,0)$: $(1,0), (0,1) \in W$ and $(m-1,0), (0,n-1) \in U \setminus S$. Likewise, the four neighbors of $(m-1, n-1)$ are $(m-2, n-1), (m-1, n-2) \in W$ and $(0, n-1), (m-1, 0) \in U \setminus S$. Thus every vertex of $S$ has $t = 2$ neighbors in $U \setminus S$ and $t = 2$ neighbors in $W$, with $t|S| = 4 \le M/2$ (as $M \ge 12$). Proposition~\ref{prop:defect} immediately gives \eqref{eq:torus-odd-lb}.
+
+For the square odd torus $C_m \mathbin{\square} C_m$ ($m \ge 3$ odd), define a proper 3-coloring $c : \Z_m \times \Z_m \to \{0, 1, 2\}$ via $r(i,j) := (j - i) \bmod m$: set $c(i,j) := 0$ if $r = 0$, $c(i,j) := 1$ if $r \in \{1, 3, \dots, m-2\}$, and $c(i,j) := 2$ if $r \in \{2, 4, \dots, m-1\}$. Along every horizontal edge $(i,j) \to (i,j+1)$, $r$ increments by $+1 \pmod m$: the $m$ transitions $0 \to 1$ give $\{0,1\}$-edges, the $m$ transitions $m-1 \to 0$ give $\{2,0\}$-edges, and the remaining $m(m-2)$ transitions flip parity between $1$ and $2$. Along every vertical edge $(i,j) \to (i+1,j)$, $r$ decrements by $-1 \pmod m$, yielding the same counts. Thus $c$ is a proper 3-coloring with cut weights $(a, b, c) = (2m(m-2), 2m, 2m)$. Since $2m(m-2) \ge 2m > 0$, \eqref{eq:omega-rect} yields
+\[
+  \Gamma_{\F}(C_m \mathbin{\square} C_m) \;\ge\; \omega_{\F}\big(2m(m-2), 2m, 2m\big) \;=\; 2m^2 - 2m + \frac{4m^2}{8m(m-2)} \;=\; 2m^2 - 2m + \frac{m}{2(m-2)}.
+\]
+At $m = 3$, $C_3 \mathbin{\square} C_3$ is the Paley graph of order $9$, for which $\Gamma_{\F}(C_3 \mathbin{\square} C_3) = 27/2$ \cite{Tomar26}, matching \eqref{eq:torus-sq-lb}.
+\end{proof}
+
+\section{Exact Asymptotic Rank of All M\"obius Ladders}
+
+For $k \ge 2$, the \emph{M\"obius ladder} $M_{2k}$ is the cubic circulant graph on $\Z_{2k}$ with $2k$ rim edges $\{i, i+1 \pmod{2k}\}$ and $k$ antipodal rungs $\{i, i+k\}$ ($0 \le i < k$). Note that $M_4 = K_4$ and $M_8$ is the canonical non-planar Wagner graph.
+
+\begin{theorem}[All M\"obius Ladders]\label{thm:mobius}
+For every integer $k \ge 2$ and every field $\F$,
+\begin{equation}\label{eq:mobius}
+  \Gamma_{\F}(M_{2k}) \;=\; \MaxCut(M_{2k}) \;=\;
+  \begin{cases}
+    3k & \text{if } k \text{ is odd},\\
+    3k - 2 & \text{if } k \text{ is even.}
+  \end{cases}
+\end{equation}
+In particular, the Wagner graph satisfies $\Gamma_{\F}(M_8) = 10$.
+\end{theorem}
+
+\begin{proof}
+When $k$ is odd, $M_{2k}$ is bipartite (coloring $i \mapsto i \bmod 2$), so $\Gamma_{\F}(M_{2k}) = |E(M_{2k})| = 3k$.
+
+Now suppose $k \ge 2$ is even. The 2-coloring $c(i) := i \bmod 2$ for $0 \le i \le k-1$ and $c(i) := (i+1) \bmod 2$ for $k \le i \le 2k-1$ cuts all $k$ rungs and $2k - 2$ rim edges (only $\{k-1, k\}$ and $\{2k-1, 0\}$ are monochromatic), so $\MaxCut(M_{2k}) \ge 3k - 2$.
+
+For the matching upper bound, let $\phi \in \Delta(\mathcal{T}_{2k})$ with metric $d = d_\phi$. Define the cyclic-distance orbit sums
+\[
+  D_r := \sum_{i=0}^{2k-1} d(i, i+r) \quad (1 \le r \le k-1), \qquad
+  D_k := \sum_{i=0}^{k-1} d(i, i+k),
+\]
+where indices are taken modulo $2k$. Every unordered pair in $\binom{\Z_{2k}}{2}$ appears exactly once in $\sum_{r=1}^k D_r$, so Lemma~\ref{lem:spectral-metric}(iii) gives
+\begin{equation}\label{eq:mob-glob}
+  D_1 + \sum_{r=2}^{k-1} D_r + D_k \;\le\; \frac{(2k)^2}{4} \;=\; k^2.
+\end{equation}
+Because $k$ is even, the $k - 2$ non-edge orbits $\{2, 3, \dots, k-1\}$ partition into $(k-2)/2$ consecutive pairs $(2j, 2j+1)$ for $j = 1, \dots, \frac{k-2}{2}$. For each rim edge $\{i, i+1\}$ and each $j \in \{1, \dots, \frac{k-2}{2}\}$, averaging the triangle inequalities through the two symmetric witnesses $w_1 = i - 2j$ and $w_2 = i + 1 + 2j$ and summing over $i \in \Z_{2k}$ yields
+\begin{equation}\label{eq:mob-tri}
+  D_1 \;\le\; D_{2j} + D_{2j+1} \qquad \left(1 \le j \le \frac{k-2}{2}\right).
+\end{equation}
+Multiplying \eqref{eq:mob-glob} and each of the $(k-2)/2$ inequalities \eqref{eq:mob-tri} by $\frac{2}{k}$ and adding cancels every non-edge orbit sum $D_2, \dots, D_{k-1}$ identically:
+\[
+  \left(\frac{2}{k} + \frac{k-2}{2} \cdot \frac{2}{k}\right) D_1 + \frac{2}{k} D_k \;\le\; \frac{2}{k} \cdot k^2 \;=\; 2k,
+\]
+that is, $D_1 + \frac{2}{k} D_k \le 2k$. Adding $\frac{k-2}{k} D_k \le \frac{k-2}{k} \cdot k = k - 2$ (from $d \le 1$ on the $k$ rungs) gives $\sum_{e \in E(M_{2k})} d(e) = D_1 + D_k \le 3k - 2$. Taking the supremum over $\phi$ completes the proof.
+\end{proof}
+
+\begin{corollary}[Bipartite products of M\"obius ladders]\label{cor:mobius-prod}
+For every $k \ge 2$, every bipartite graph $H = (V_H, E_H)$ (without requiring a perfect matching), and every field $\F$,
+\[
+  \Gamma_{\F}(M_{2k} \mathbin{\square} H) \;=\; |V_H|\cdot \MaxCut(M_{2k}) + 2k|E_H| \;=\; \MaxCut(M_{2k} \mathbin{\square} H).
+\]
+\end{corollary}
+
+\begin{proof}
+For the upper bound, apply Theorem~\ref{thm:mobius} to each of the $|V_H|$ copies of $M_{2k}$ and bound each of the $2k|E_H|$ cross-edges by $1$. For the lower bound, fix a proper 2-coloring $\chi : V_H \to \{0,1\}$ and a MaxCut 2-coloring $c_0$ of $M_{2k}$, and set $c(i, v) := (c_0(i) + \chi(v)) \bmod 2$; every cross-edge is cut and every copy of $M_{2k}$ achieves $\MaxCut(M_{2k})$.
+\end{proof}
+
+\section{Antiprism Quantum Networks and the Icosahedron}
+
+For $m \ge 3$, the \emph{$m$-gonal antiprism} $A_m$ has $2m$ vertices (top cycle $0,\dots,m-1$ and bottom cycle $m,\dots,2m-1$) and $4m$ edges: the $2m$ cycle edges $\{i, (i+1)\bmod m\}$ and $\{m+i, m+(i+1)\bmod m\}$, plus the $2m$ zigzag edges $\{i, m+i\}$ and $\{i, m+(i+1)\bmod m\}$. Note that $A_3$ is the octahedron $K_{2,2,2}$ ($\MaxCut = 8$, $\Gamma_{\F}(A_3) = 9$ \cite{Zhou26,Tomar26}).
+
+\begin{theorem}[Antiprisms and the Icosahedron]\label{thm:antiprism}
+Over every field $\F$:
+\begin{enumerate}
+  \item \textbf{Square antiprism $A_4$}: $\Gamma_{\F}(A_4) = 12 = \MaxCut(A_4)$.
+  \item \textbf{All odd antiprisms $A_m$ ($m \ge 3$ odd)}: $\MaxCut(A_m) = 3m - 1$, and
+  \begin{equation}\label{eq:odd-antiprism}
+    \Gamma_{\F}(A_m) \;\ge\; 3m - 1 + \frac{4}{3m - 5} \;>\; \MaxCut(A_m).
+  \end{equation}
+  For the pentagonal antiprism $A_5$ ($\MaxCut = 14$), an explicit $(7, 7, 5)$ 3-partition sharpens this to $\Gamma_{\F}(A_5) \ge \frac{289}{20} = 14.45$.
+  \item \textbf{Icosahedron $I_{12}$}: $\MaxCut(I_{12}) = 20$, and
+  \begin{equation}\label{eq:icosahedron}
+    \frac{81}{4} \;=\; 20.25 \;\le\; \Gamma_{\F}(I_{12}) \;\le\; \frac{45}{2} \;=\; 22.5.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) In $A_4$ ($8$ vertices, $16$ edges), coloring top vertices $(0,1,0,1)$ and bottom vertices $(0,1,0,1)$ cuts all $8$ cycle edges and $4$ zigzag edges, so $\MaxCut(A_4) \ge 12$. For the upper bound, partition the $\binom{8}{2} = 28$ pairs into four $\mathrm{Aut}(A_4)$-orbits: $C_1$ ($8$ cycle edges), $Z_1$ ($8$ zigzag edges), $S_2$ ($4$ same-layer diagonals $\{0,2\},\{1,3\},\{4,6\},\{5,7\}$), and $Z_2$ ($8$ cross-layer non-edges $\{i, 4+(i+2)\bmod 4\}, \{i, 4+(i+3)\bmod 4\}$). Let $d = d_\phi$ be any spectral metric on $A_4$. By Lemma~\ref{lem:spectral-metric}(iii),
+\[
+  C_1 + Z_1 + S_2 + Z_2 \;\le\; \frac{8^2}{4} \;=\; 16.
+\]
+For each top cycle edge $\{i, i+1 \pmod 4\}$, the cross-layer vertex $w = 4 + (i+3)\bmod 4$ lies in $Z_2$ from both endpoints (and symmetrically for bottom cycle edges with $w = (i+2)\bmod 4$), giving $C_1 \le 2 Z_2$. For each zigzag edge $\{i, 4+b\}$ ($b \in \{i, i+1 \pmod 4\}$), averaging the triangle inequalities through $w_1 = (i+2)\bmod 4$ and $w_2 = 4+(b+2)\bmod 4$ (each contributing one $S_2$ pair and one $Z_2$ pair) gives $Z_1 \le 2 S_2 + Z_2$. Combining
+\[
+  \frac{2}{3}(C_1 + Z_1 + S_2 + Z_2) + \frac{1}{6}(C_1 - 2 Z_2) + \frac{1}{3}(Z_1 - 2 S_2 - Z_2) + \frac{1}{6} C_1 \;\le\; \frac{32}{3} + 0 + 0 + \frac{8}{6} \;=\; 12
+\]
+simplifies identically to $C_1 + Z_1 \le 12$ (using $C_1 \le 8$). Thus $\Gamma_{\F}(A_4) = 12$.
+
+(b) Let $m \ge 3$ be odd. Every triangle of $A_m$ has at most $2$ cut edges, and summing over the $2m$ triangles of $A_m$ (which cover every zigzag edge twice and every cycle edge once) gives $2 E_{\mathrm{cut}}(Z) + E_{\mathrm{cut}}(C) \le 4m$, while $E_{\mathrm{cut}}(C) \le 2(m-1)$ since both $m$-cycles are odd; hence
+\[
+  2 E_{\mathrm{cut}}(A_m) \;=\; \big(2 E_{\mathrm{cut}}(Z) + E_{\mathrm{cut}}(C)\big) + E_{\mathrm{cut}}(C) \;\le\; 4m + 2(m-1) \;=\; 6m - 2,
+\]
+so $\MaxCut(A_m) \le 3m - 1$. Equality is attained by the bipartition $(U, W)$ coloring top $i \mapsto i \bmod 2$ and bottom $m + i \mapsto (i+1) \bmod 2$ ($0 \le i < m$), which cuts $m-1$ top edges, $m-1$ bottom edges, all $m$ edges $\{i, m+i\}$, and the single edge $\{m-1, m\}$, totaling $3m - 1$.
+
+Now set $S := \{0, 2m-1\}$. Since $m \ge 3$, $0 \in U$ and $2m-1 \in W$ are non-adjacent, so $S$ is an independent set. The four neighbors of $0$ are $1, m \in W$ and $m-1, m+1 \in U$; the four neighbors of $2m-1$ are $m-1, 2m-2 \in U$ and $m-2, m \in W$ (all in $V \setminus S$). Thus each vertex of $S$ has $t = 2$ neighbors in $U \setminus S$ and $t = 2$ neighbors in $W \setminus S$, with $t|S| = 4 \le (3m-1)/2$. Proposition~\ref{prop:defect} yields \eqref{eq:odd-antiprism}. For $A_5$, labeling vertices $0,\dots,4$ (top) and $5,\dots,9$ (bottom), the 3-coloring $(0,2,0,2,1,2,1,0,1,0)$ has cut weights $(7, 7, 5)$ and $\omega_{\F}(7, 7, 5) = 289/20 = 14.45$.
+
+(c) Label the icosahedron $I_{12}$ with north pole $0$, upper pentagon $1,\dots,5$, lower pentagon $6,\dots,10$ (with $i$ adjacent to $5+i$ and $5+(i-1)\bmod 5$ for $1 \le i \le 5$, equivalently $(1,6),(2,6),(2,7),(3,7),(3,8),(4,8),(4,9),(5,9),(5,10),(1,10)$), and south pole $11$. Each of the $20$ triangular faces has at most $2$ cut edges and every edge belongs to $2$ faces, so $\MaxCut(I_{12}) \le \frac{1}{2} \cdot 20 \cdot 2 = 20$ (attained by an explicit bipartition). Similarly, summing $\Gamma_{\F}(K_3) = 9/4$ over all $20$ triangular faces gives the upper bound $\Gamma_{\F}(I_{12}) \le \frac{1}{2} \cdot 20 \cdot \frac{9}{4} = \frac{45}{2}$. For the lower bound, the explicit 3-partition
+\[
+  V_0 = \{0, 7, 9, 10\}, \qquad V_1 = \{1, 3, 4, 11\}, \qquad V_2 = \{2, 5, 6, 8\}
+\]
+places exactly one internal edge inside each class ($\{9,10\}$, $\{3,4\}$, and $\{5,6\}$), leaving $27$ cut edges partitioned evenly as $(a, b, c) = (9, 9, 9)$. By \eqref{eq:omega-rect}, $\Gamma_{\F}(I_{12}) \ge \omega_{\F}(9, 9, 9) = 9 \cdot \frac{9}{4} = \frac{81}{4} = 20.25 > 20$.
+\end{proof}
+
+\section{Discussion and Open Questions}
+
+Our results reveal a sharp structural contrast in multipartite quantum entanglement networks: the non-classical $\GHZ$ overhead of an isolated odd cycle $C_m$ is fragile under bipartite-matched coupling (vanishing identically in $C_m \mathbin{\square} K_2$, $C_m \mathbin{\square} C_{2\ell}$, $C_m \mathbin{\square} Q_r$, and $M_{2k}$), yet robust and macroscopically persistent under odd-by-odd toroidal coupling ($C_m \mathbin{\square} C_m$) and odd antiprism / icosahedral triangulation. Two concrete open problems remain:
+\begin{enumerate}
+  \item \textbf{Higher even antiprisms $A_{2k}$ ($k \ge 3$)}: While $\Gamma_{\F}(A_4) = 12 = \MaxCut(A_4)$ via our metric-flow certificate, the metric-plus-global-copositive LP gives $19.2 > 18 = \MaxCut(A_6)$ on $A_6$. Determining whether $\mathrm{CAT}(0)$ four-point inequalities close $A_{2k}$ to $6k = \MaxCut(A_{2k})$ for all $k \ge 3$ is open.
+  \item \textbf{Exact icosahedron and dodecahedron exponents}: Closing the remaining gaps $\Gamma_{\F}(I_{12}) \in [81/4, 45/2]$ and $\Gamma_{\F}(D_{20}) \in [24, 49/2]$ would complete the exact asymptotic $\GHZ$ cost classification of all five Platonic solids.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+
+\bibitem{OpenAI379}
+OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors}, Preprint 379, November 24, 2026. \url{https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}
+
+\bibitem{Uznanski26}
+P.~Uzna\'nski, \emph{Rectangular matrix multiplication from polynomial products}, arXiv:2610.10494 (2026).
+
+\bibitem{AVZ26}
+A.~Amanov, S.~van den Berg, and J.~Zuiddam, \emph{Asymptotic rank of rectangular matrix multiplication}, arXiv:2610.30054 (2026).
+
+\bibitem{VWW26}
+V.~Vassilevska Williams et al., \emph{Optimal rectangular matrix multiplication exponents}, November 2026.
+
+\bibitem{Anand26}
+E.~Anand, \emph{The asymptotic rank of the five-cycle tensor}, arXiv:2611.36285 (Nov.~25, 2026).
+
+\bibitem{WCLG26}
+Y.~Wang, X.~Cao, Z.~Li, and F.~Gao, \emph{The asymptotic rank of odd cycle graph tensors}, arXiv:2611.37796 (Nov.~26, 2026).
+
+\bibitem{Zhou26}
+H.~Zhou, \emph{Asymptotic spectral geometry and the complexity of tensors}, arXiv:2611.38525v3 (Dec.~7, 2026).
+
+\bibitem{Tomar26}
+A.~Tomar, \emph{Euclidean prices for tensors and graphs}, Hexagon 2612.00226v4 (Dec.~1, 2026).
+
+\bibitem{Bronder26}
+J.~Bronder, \emph{The asymptotic rank of the Petersen graph tensor}, arXiv:2612.10117 (Dec.~6, 2026).
+
+\bibitem{Strassen88}
+V.~Strassen, \emph{The asymptotic spectrum of tensors}, J.~Reine Angew.~Math.~\textbf{384} (1988), 102--152.
+
+\bibitem{CVZ23}
+M.~Christandl, P.~Vrana, and J.~Zuiddam, \emph{Universal points in the asymptotic spectrum of tensors}, J.~Amer.~Math.~Soc.~\textbf{36} (2023), 31--79.
+
+\end{thebibliography}
+
+\end{document}

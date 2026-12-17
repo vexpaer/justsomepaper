@@ -1,10 +1,13 @@
 # A Purely Analytic Proof of L. Fejes Tóth's Sausage Conjecture for All Dimensions $d \ge 8$
 
+> **Priority update (2026-12-12):** An earlier broader public proof claim by [Stolzenberg, arXiv:2612.12173](https://arxiv.org/abs/2612.12173) was submitted on 2026-12-07 and covers all dimensions d >= 5 with reported Lean verification. First-resolution priority is not established; the independent analytical method requires comparison.
+
+
 - **Author**: Ximing Wang (with AI research assistance)
 - **Date**: December 2026
 - **Status**: Complete purely analytic manuscript (`paper.tex`) + standalone Python numerical verification suite (`verify_sausage_d8.py`) + standalone zero-Mathlib **Lean 4.33.1** formalization (`lean/`, 7 `.lean` files, 4,008 lines, 237 theorems/lemmas, 48 axiom-audited flagship theorems, 0 errors, 0 warnings, 0 `sorry`, standard axioms only; verified locally in `lean/lake_build.log` and automatically by `.github/workflows/fejes-toth-sausage-conjecture-d-ge-8-lean.yml`).
-- **Provisional O.W.L. Rating (v1.3)**: 🐦‍🔥 **O** (score **95**, see [RATING.md](RATING.md))
-- **Priority Assessment**: 🟡 Provisional first proof for all $d \ge 8$ with exact equality characterization (see [PRIORITY.md](PRIORITY.md)).
+- **Provisional O.W.L. Rating (v1.3)**: 🐈 **E** (score **79**, see [RATING.md](RATING.md))
+- **Priority Assessment (updated):** An earlier broader public proof claim by [Stolzenberg, arXiv:2612.12173](https://arxiv.org/abs/2612.12173) was submitted on 2026-12-07 and covers all dimensions d >= 5 with reported Lean verification. First-resolution priority is not established; the independent analytical method requires comparison. See [PRIORITY.md](PRIORITY.md).
 
 ## Main Result
 

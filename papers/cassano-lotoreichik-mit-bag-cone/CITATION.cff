@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this manuscript or verification script, please cite it as below."
+title: "Resolution of the Cassano–Lotoreichik Conjecture for the MIT Bag Model on Non-Convex Cones"
+authors:
+  - family-names: "Wang"
+    given-names: "Ximing"
+date-released: "2026-12-12"
+version: "1.0.0"
+repository-code: "https://github.com/vexpaer/justsomepaper/tree/main/papers/cassano-lotoreichik-mit-bag-cone"
+keywords:
+  - MIT bag model
+  - Dirac operator
+  - non-convex cones
+  - essential self-adjointness
+  - associated Legendre functions
+  - Riccati barrier
+license: "MIT"

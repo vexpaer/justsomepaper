@@ -1,20 +1,42 @@
-$ lake clean && lake build
-✔ [2/12] Built AlonDefant.RatLinAlg (3.6s)
-✔ [3/12] Built AlonDefant.TensorRank (4.5s)
-✔ [4/12] Built AlonDefant.Compression (1.0s)
-✔ [5/12] Built AlonDefant.FullCompression (2.3s)
-✔ [6/12] Built AlonDefant.Completion (1.3s)
-✔ [7/12] Built AlonDefant.GraphProduct (5.5s)
-✔ [8/12] Built AlonDefant.MainTheorem (5.1s)
-✔ [9/12] Built AlonDefant.ExactValuesAndProfile (2.6s)
-✔ [10/12] Built AlonDefant.Stability (1.3s)
-✔ [11/12] Built AlonDefant (316ms)
-Build completed successfully (12 jobs).
-
-$ lake env lean Audit.lean
+=== lake clean && lake build ===
+✔ [2/13] Built AlonDefant.RatLinAlg (2.7s)
+✔ [3/13] Built AlonDefant.TensorRank (2.6s)
+✔ [4/13] Built AlonDefant.Compression (1.3s)
+✔ [5/13] Built AlonDefant.FullCompression (1.6s)
+✔ [6/13] Built AlonDefant.Completion (1.1s)
+✔ [7/13] Built AlonDefant.GraphProduct (4.4s)
+✔ [8/13] Built AlonDefant.MainTheorem (3.6s)
+✔ [9/13] Built AlonDefant.ExactValuesAndProfile (1.9s)
+✔ [10/13] Built AlonDefant.Stability (1.3s)
+✔ [11/13] Built AlonDefant.EndToEndGraphBridges (1.0s)
+✔ [12/13] Built AlonDefant (325ms)
+Build completed successfully (13 jobs).
+=== lake env lean Audit.lean ===
 'AlonDefant.alon_defant_conjecture_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AlonDefant.strict_replacement' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AlonDefant.vertex_deletion_robustness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonDefant.allVertices_nodup' depends on axioms: [propext, Quot.sound]
+'AlonDefant.mem_allVertices' depends on axioms: [propext, Quot.sound]
+'AlonDefant.isMinimalDominating_of_isMaximalIndependent' depends on axioms: [propext, Quot.sound]
+'AlonDefant.isIrredundant_of_isMinimalDominating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonDefant.exists_maximal_independent_superset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonDefant.alphaNumber_le_upperDominationNumber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonDefant.upperDominationNumber_le_upperIrredundanceNumber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonDefant.alon_defant_triple_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonDefant.strict_replacement_lt_alphaNumber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonDefant.maximum_irredundant_isIndependent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonDefant.maximum_minimal_dominating_isIndependent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonDefant.lonelyPart_isIndependent' depends on axioms: [propext, Quot.sound]
+'AlonDefant.lonely_social_partition_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonDefant.social_has_external_private_neighbor' depends on axioms: [propext, Quot.sound]
+'AlonDefant.social_external_private_neighbors_distinct' does not depend on any axioms
+'AlonDefant.socialPart_le_complement_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonDefant.socialPart_add_length_le_allVertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonDefant.lonely_add_social_le_alphaNumber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonDefant.slabVertices_isDominating' depends on axioms: [propext, Quot.sound]
+'AlonDefant.slabVertices_isMaximalIndependent' depends on axioms: [propext, Quot.sound]
+'AlonDefant.slabVertices_isMinimalDominating' depends on axioms: [propext, Quot.sound]
+'AlonDefant.alon_defant_end_to_end_graph_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AlonDefant.orthogonality_quotient_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AlonDefant.rank_compress_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AlonDefant.exists_compressed_downset' depends on axioms: [propext, Classical.choice, Quot.sound]

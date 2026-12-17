@@ -12,3 +12,7 @@
 | [Doherty, Parrilo and Spedalieri (2004), Theorem 1](https://arxiv.org/abs/quant-ph/0308032) | Prior infinite symmetric extendibility criterion; used here to find a near-separable site in an arbitrary many-output state. |
 
 Other Schatten exponents, higher dimensions and Werner-state distillability are outside scope.
+
+## Publication-readiness recheck (2026-12-11)
+
+Targeted web searches of the all-copy qutrit maximum output infinity norm and antisymmetric-state regularized separable relative entropy did not identify an earlier identical formula. [OQP E9](https://open-quantum-problems.vercel.app/p/E9) records the December 7 release as not peer reviewed; this is acknowledgement of a claim, not independent mathematical validation. Priority remains provisional.

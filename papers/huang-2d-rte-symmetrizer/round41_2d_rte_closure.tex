@@ -1,0 +1,186 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\geometry{margin=0.95in}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\textbf{Symmetrizer Non-Necessity, $\mathrm{SO}(2)$ Parity Obstructions, and Sharp $P_1$ Realizability Thresholds for 2D2V $P_N$ Machine-Learning Radiative Moment Closures}}
+\author{Ximing Wang\\[3pt]{\small Formalized in Pure Lean 4.36.0 (Round 41, v3)}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We investigate the structural and future-work questions raised in Juntao Huang (2026, \texttt{arXiv:2604.20143v1}, \S3 and \S5) for machine-learning moment closure models of the two-dimensional radiative transfer equation (2D2V $P_N$ ML closures). Our primary structural contribution (Theorem~\ref{thm:3}) is a rigorous refutation of the unconditional necessity of the block-diagonal symmetrizability conditions in Theorem~3.1 of \texttt{arXiv:2604.20143v1}: while those conditions are necessary and sufficient for block-diagonal symmetrizers, we construct explicit general symmetric positive definite (SPD) symmetrizers at $N=1$ and $N=2$ ($S_{\mathrm{cex},2}$, with $G_0 = K_0 = c \neq 0$, $G_1 = A_1 - c A_0^T$, $K_1 = B_1 - c B_0^T$, $G_2 = K_2 = I_3$) that symmetrize $(\mathbf{A}_{\mathrm{ML}}, \mathbf{B}_{\mathrm{ML}})$ while violating $G_0 = K_0 = 0$. Crucially, we prove that $S_{\mathrm{cex},2}$ is itself $\mathrm{SO}(2)$-invariant whereas the full system $(\mathbf{A}_{\mathrm{ML}}, \mathbf{B}_{\mathrm{ML}})$ is not $\mathrm{SO}(2)$-equivariant, pinpointing whole-system rotational equivariance as the missing structural hypothesis. In addition, we establish: (Theorem~\ref{thm:1}) exact $\mathrm{SO}(2)$ equivariance of $(A_0, B_0)$, full column-sum rank at $N=1,2$, and the conditional block-induction step; (Theorem~\ref{thm:2}) a universal Lie-algebra parity obstruction forcing $M_x = M_y = 0$ and Schur dimension $\lfloor N/2 \rfloor + 1$ for all $N \ge 1$; and (Theorem~\ref{thm:4}) for $N=1$ with $M_x = M_y = 0$, the speed-of-light LMI $3I_2 - H \succeq 0$ (cf.\ Kim--Lin \texttt{arXiv:2612.02853}) and a sharp $h=3$ threshold for 1D $P_1$ realizability-cone preservation and 1D directional projections of 2D realizable states (noting that full multidimensional 2D realizability preservation remains open). All results are formally verified end-to-end in pure Lean~4.36.0 without Mathlib (9~modules, 3,410~lines, 166~theorems/lemmas, zero \texttt{sorry}, zero warnings, core axioms only) and cross-checked in Python~3.
+\end{abstract}
+
+\section{Introduction and Problem Formulation}
+
+In \texttt{arXiv:2604.20143v1} (\S2--\S3, Eqs.~(2.11)--(2.19) and (3.1)--(3.18)), Huang constructs machine-learning moment closures for the 2D2V radiative transfer equation by appending learned closure fluxes to the truncated real spherical-harmonic hierarchy $P_N$ of dimension $D_N = (N+1)(N+2)/2$:
+\begin{equation}\label{eq:ml-system}
+\partial_t \mathbf{r} + \mathbf{A}_{\mathrm{ML}}(\mathbf{r})\,\partial_x \mathbf{r} + \mathbf{B}_{\mathrm{ML}}(\mathbf{r})\,\partial_y \mathbf{r} = \mathbf{Q}(\mathbf{r}),
+\end{equation}
+where $\mathbf{r} = (\mathbf{r}_0, \mathbf{r}_1, \dots, \mathbf{r}_N)^T$, $\mathbf{r}_\ell \in \mathbb{R}^{\ell+1}$ ($0 \le \ell \le N$), and the last block row of $\mathbf{A}_{\mathrm{ML}}$ and $\mathbf{B}_{\mathrm{ML}}$ is determined by the closure gradient $H = \partial_{\mathbf{r}_N} \mathbf{r}_{N+1}$ via
+\begin{equation}\label{eq:last-row}
+\mathbf{A}_{\mathrm{ML}} =
+\begin{pmatrix}
+\mathbf{0} & A_0^T & \cdots & \mathbf{0} \\
+A_0 & \mathbf{0} & \ddots & \vdots \\
+\vdots & \ddots & \mathbf{0} & A_{N-1}^T \\
+G_0 & \cdots & G_{N-1} & G_N
+\end{pmatrix},
+\qquad
+\mathbf{B}_{\mathrm{ML}} =
+\begin{pmatrix}
+\mathbf{0} & B_0^T & \cdots & \mathbf{0} \\
+B_0 & \mathbf{0} & \ddots & \vdots \\
+\vdots & \ddots & \mathbf{0} & B_{N-1}^T \\
+K_0 & \cdots & K_{N-1} & K_N
+\end{pmatrix},
+\end{equation}
+with $G_\ell = A_N \frac{\partial \mathbf{r}_{N+1}}{\partial \mathbf{r}_\ell}$ and $K_\ell = B_N \frac{\partial \mathbf{r}_{N+1}}{\partial \mathbf{r}_\ell}$ for $0 \le \ell \le N$. For $N=1$ and $N=2$, the exact 2D2V real spherical-harmonic streaming blocks are
+\[
+A_0 = \begin{pmatrix} -1/\sqrt{3} \\ 0 \end{pmatrix}, \quad
+B_0 = \begin{pmatrix} 0 \\ -1/\sqrt{3} \end{pmatrix}, \quad
+A_1 = \begin{pmatrix} 1/\sqrt{15} & 0 \\ -1/\sqrt{5} & 0 \\ 0 & -1/\sqrt{5} \end{pmatrix}, \quad
+B_1 = \begin{pmatrix} 0 & 1/\sqrt{15} \\ 0 & 1/\sqrt{5} \\ -1/\sqrt{5} & 0 \end{pmatrix}.
+\]
+
+In \S3 (Theorem~3.1) and \S5 (Conclusions, p.~17), Huang asks whether the symmetrizability conditions can be sharpened, and lists as future research directions exploring $\mathrm{SO}(2)$ rotational invariance and realizability-preserving properties of the symmetrizable 2D2V $P_N$ ML closure. (For 1D ML closures and 2D M1 neural closures, see also~\cite{Huang2021a,Huang2021b,KimLin2026}.)
+
+\section{Main Results}
+
+Under the azimuthal shift $\phi \mapsto \phi - \theta$, the real spherical-harmonic basis transforms via the orthogonal block matrices $R_\ell(\theta) = \bigoplus_{m \equiv \ell \pmod 2} R^{(m)}(\theta)$, where $R^{(0)}(\theta) = 1$ and, for $m > 0$ with $c_m = \cos(m\theta)$, $s_m = \sin(m\theta)$,
+\begin{equation}\label{eq:rot-conv}
+R^{(m)}(\theta) = \begin{pmatrix} c_m & s_m \\ -s_m & c_m \end{pmatrix} = \exp(\theta m J_2), \qquad J_2 = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}.
+\end{equation}
+
+\begin{theorem}[$\mathrm{SO}(2)$ Equivariance and Low-Order Full-Rank Coupling]\label{thm:1}
+With the representation~\eqref{eq:rot-conv} ($R_1(c,s) = \begin{pmatrix} c & s \\ -s & c \end{pmatrix}$ and $R_0 = 1$):
+\begin{enumerate}
+\item The $P_1$ streaming pair $(A_0, B_0)$ satisfies exact $\mathrm{SO}(2)$ equivariance: for every $(c,s)$ with $c^2 + s^2 = 1$,
+\[
+R_1(c,s)\,(c A_0 + s B_0)\,R_0^T = A_0, \qquad
+R_1(c,s)\,(-s A_0 + c B_0)\,R_0^T = B_0.
+\]
+\item For $N=1$ and $N=2$, both $(A_0, B_0)$ and $(A_1, B_1)$ have full column-sum rank: for any $m \ge 1$ and $D \in \mathbb{R}^{m \times (\ell+2)}$ ($\ell \in \{0,1\}$), $D A_\ell = 0$ and $D B_\ell = 0$ imply $D = 0$.
+\item Universally for any degree step $(A_\ell, B_\ell)$ satisfying full column-sum rank, if $S_\ell = I_{d_1}$ and $S_{\ell+1} A_\ell = A_\ell S_\ell$, $S_{\ell+1} B_\ell = B_\ell S_\ell$, then $S_{\ell+1} = I_{d_2}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Complete General-$N$ Lie-Algebra Parity Obstruction and Schur Classification]\label{thm:2}
+Let $J_N = \bigoplus_{m \equiv N \pmod 2} m J_2$ (with $0$ on the $m=0$ component for even $N$) be the infinitesimal generator of $R_N(\theta)$ in~\eqref{eq:rot-conv}.
+\begin{enumerate}
+\item \textbf{Universal Parity Obstruction:} Across all harmonic block types---$(0,0)$ scalar, $(0,m')$ ($1\times 2$), $(m,0)$ ($2\times 1$), and $(m,m')$ ($2\times 2$) with $m \equiv m' \equiv N \pmod 2$---the infinitesimal $\mathrm{SO}(2)$-equivariance equations
+\[
+J^{(m)} X - X J^{(m')} = -Y, \qquad J^{(m)} Y - Y J^{(m')} = X
+\]
+force $X = Y = 0$, because $m \equiv m' \pmod 2$ implies $(m \pm m')^2 \neq 1$. Consequently, for all $N \ge 1$, any $\mathrm{SO}(2)$-equivariant constant/isotropic closure has $M_x = M_y = 0$ (i.e., $G_N = K_N = 0$).
+\item \textbf{Complete Schur Classification:} For any $N \ge 1$, $\mathrm{SO}(2)$-invariance of a symmetric block $H$ ($J_N H = H J_N$) forces every off-diagonal $(0, m')$ ($m'>0$) and $(m, m')$ ($m \neq m'$) block of $H$ to vanish, and forces every $m > 0$ diagonal $2 \times 2$ block to be a scalar multiple of $I_2$. Thus the space of $\mathrm{SO}(2)$-equivariant symmetric blocks $H$ at degree $N$ has exact dimension $\lfloor N/2 \rfloor + 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Block-Diagonal Equivalence vs.\ Refutation of Unconditional Necessity]\label{thm:3}
+At $N=1$, let $S_{\mathrm{bd}}(H) = \mathrm{diag}(1, H)$ with $H \in \mathbb{R}^{2\times 2}$ SPD. Then $S_{\mathrm{bd}}(H)\,\mathbf{A}_{\mathrm{ML}}$ is symmetric if and only if $H G_0 = A_0$ and $H G_1$ is symmetric (matching Theorem~3.1 of \texttt{arXiv:2604.20143v1}). However, for general SPD symmetrizers $S \succ 0$, unconditional necessity fails:
+\begin{enumerate}
+\item \textbf{$N=1$ Counterexample:} With $v = (1/2, 0)^T$ and $S_{\mathrm{cex},1} = \begin{pmatrix} 1 & v^T \\ v & I_2 \end{pmatrix} \succ 0$ ($\lambda_{\min} = 1/2 > 0$), taking $G_0 = A_0 + v v^T A_0 \neq A_0$ yields symmetric $S_{\mathrm{cex},1} \mathbf{A}_{\mathrm{ML}}$ and $S_{\mathrm{cex},1} \mathbf{B}_{\mathrm{ML}}$.
+\item \textbf{$N=2$ Counterexample (Symmetrizer $\mathrm{SO}(2)$-Invariant vs.\ System Non-Equivariant):} Set $c = (-1/\sqrt{5}, 0, 0)^T$ (lying in the $m=0$ harmonic subspace of $\mathbf{r}_2$) and
+\[
+S_{\mathrm{cex},2} = \begin{pmatrix} 1 & 0 & c^T \\ 0 & I_2 & 0 \\ c & 0 & I_3 \end{pmatrix} \succ 0 \qquad (\lambda_{\min} = 1 - 1/\sqrt{5} > 0.552).
+\]
+Choose $G_0 = K_0 = c \neq 0$, $G_1 = A_1 - c A_0^T$, $K_1 = B_1 - c B_0^T$, and $G_2 = K_2 = I_3$. Direct block multiplication gives
+\[
+S_{\mathrm{cex},2}\mathbf{A}_{\mathrm{ML}} =
+\begin{pmatrix}
+c^T c & A_0^T + c^T(A_1 - c A_0^T) & c^T \\
+A_0 & 0 & A_1^T \\
+c & c A_0^T + (A_1 - c A_0^T) & I_3
+\end{pmatrix}
+=
+\begin{pmatrix}
+1/5 & A_0^T & c^T \\
+A_0 & 0 & A_1^T \\
+c & A_1 & I_3
+\end{pmatrix},
+\]
+which is symmetric because $c^T A_1 = (-1/(5\sqrt{3}), 0) = (c^T c) A_0^T$, and symmetrically $S_{\mathrm{cex},2}\mathbf{B}_{\mathrm{ML}}$ is symmetric because $c^T B_1 = (0, -1/(5\sqrt{3})) = (c^T c) B_0^T$. This refutes unconditional necessity of Theorem~3.1 ($G_0 = K_0 = 0$). Moreover, $S_{\mathrm{cex},2}$ is itself $\mathrm{SO}(2)$-invariant ($R_{\mathrm{full},2}(\theta)\, S_{\mathrm{cex},2}\, R_{\mathrm{full},2}(\theta)^T = S_{\mathrm{cex},2}$ for all $\theta$), whereas $(\mathbf{A}_{\mathrm{ML}}, \mathbf{B}_{\mathrm{ML}})$ is \emph{not} $\mathrm{SO}(2)$-equivariant (at $\theta = -\pi/2$, $-R_{\mathrm{full},2}(-\pi/2)\,\mathbf{B}_{\mathrm{ML}}\,R_{\mathrm{full},2}(-\pi/2)^T \neq \mathbf{A}_{\mathrm{ML}}$ because $G_0 = K_0 = c \neq 0$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Wave-Speed LMI, Sharp $h=3$ 1D Realizability Dichotomy, and Directional Projection]\label{thm:4}
+Consider the $N=1$ closure with $M_x = M_y = 0$, $G_0 = H A_0$, and $K_0 = H B_0$ ($H \in \mathbb{R}^{2\times 2}$ SPD).
+\begin{enumerate}
+\item \textbf{Speed-of-Light LMI:} For any unit direction $\xi \in \mathbb{R}^2$ ($\|\xi\|_2 = 1$), the nonzero characteristic speeds satisfy $\lambda_\pm(\xi)^2 = \frac{1}{3}\,\xi^T H \xi$. Hence $|\lambda_\pm(\xi)| \le 1$ for all $\|\xi\|_2 = 1$ if $3I_2 - H \succeq 0$, and for isotropic $H = h I_2$ we have $|\lambda_\pm(\xi)| \le 1 \iff h \le 3$ (cf.~\cite{KimLin2026} for M1 neural closures).
+\item \textbf{Sharp 1D Realizability Dichotomy:} Along the $x$-axis, 1D $P_1$ realizability is $\mathcal{R}_1 = \{(r_0, r_1) : |r_1| \le \sqrt{3}\,r_0\}$, and the Lax--Friedrichs intermediate state with wave speed $\sigma = \sqrt{h}$ is
+\[
+r_0^* = \frac{\sigma(r_0^L + r_0^R) + (r_1^L - r_1^R)}{2\sigma}, \qquad
+r_1^* = \frac{\sigma(r_0^L - r_0^R) + (r_1^L + r_1^R)}{2}.
+\]
+Then $(r_0^*, r_1^*) \in \mathcal{R}_1$ holds for all $(r_0^L, r_1^L), (r_0^R, r_1^R) \in \mathcal{R}_1$ if and only if $h = 3$. Explicitly, for $h > 3$ the data $(1,0)$ and $(0,0)$ yield $(r_1^*)^2 > 3(r_0^*)^2$; for $0 < h < 3$, $\alpha = (\sqrt{h}+\sqrt{3})/2$ and $(1, \mp\alpha) \in \mathcal{R}_1$ yield $r_0^* < 0$.
+\item \textbf{1D Directional Projection of 2D States:} For $\mathcal{R}_2 = \{(r_0, \mathbf{r}_1) \in \mathbb{R} \times \mathbb{R}^2 : r_0 \ge 0,\ \|\mathbf{r}_1\|_2^2 \le 3 r_0^2\}$, every $(r_0, \mathbf{r}_1) \in \mathcal{R}_2$ projects to $(r_0, \xi \cdot \mathbf{r}_1) \in \mathcal{R}_1$ for all unit $\xi \in S^1$, and at $h = 3$ the 1D projected intermediate state preserves $\mathcal{R}_1$ in every unit direction $\xi \in S^1$ (full multidimensional 2D realizability preservation remains open).
+\end{enumerate}
+\end{theorem}
+
+\section{Formal Verification and Summary}
+
+Table~\ref{tab:lean-summary} summarizes the pure Lean~4.36.0 formalization (zero Mathlib, zero \texttt{sorry}, zero \texttt{native\_decide}, zero custom axioms; verified via \texttt{\#print axioms} to depend only on \texttt{[propext, Classical.choice, Quot.sound]}). An independent Python~3 script (\texttt{verify\_2d\_rte\_closure.py}) confirms all four theorems numerically (4/4~passed).
+
+\begin{table}[htbp]
+\centering
+\caption{Lean~4.36.0 module breakdown for the 2D2V $P_N$ ML closure formalization.}
+\label{tab:lean-summary}
+\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Module & Role & Lines & Theorems \\
+\midrule
+\texttt{OrdField.lean} & Linearly ordered field axioms & 392 & 83 \\
+\texttt{Matrix.lean} & Generic finite matrix/vector algebra & 221 & 15 \\
+\texttt{PNModel.lean} & 2D2V $P_1, P_2$ blocks and $\mathrm{SO}(2)$ rep. & 231 & 13 \\
+\texttt{Theorem1Equivariance.lean} & Equivariance, rank ($N=1,2$), induction & 270 & 6 \\
+\texttt{Theorem2Rotational.lean} & General-$N$ Lie parity and Schur & 716 & 16 \\
+\texttt{Theorem3Symmetrizer.lean} & Block-diag iff and $N=1,2$ refutations & 824 & 15 \\
+\texttt{Theorem4Realizability.lean} & Speed LMI, $h=3$ dichotomy, 2D proj. & 589 & 8 \\
+\texttt{MainTheorems.lean} & Top-level theorem bundle & 159 & 10 \\
+\texttt{RteClosure.lean} & Root library import & 8 & 0 \\
+\midrule
+\textbf{Total} & \textbf{20/20 Lake targets, 0 warnings} & \textbf{3,410} & \textbf{166} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{Huang2026}
+J.~Huang, \emph{Machine learning moment closure models for the radiative transfer equation IV: enforcing symmetrizable hyperbolicity in two dimensions}, \texttt{arXiv:2604.20143v1} (Apr.~22, 2026).
+\bibitem{Huang2021a}
+J.~Huang, Y.~Cheng, A.~J.~Christlieb, and L.~F.~Roberts, \emph{Machine learning moment closure models for the radiative transfer equation I: directly learning a gradient based closure}, \texttt{arXiv:2105.14410} (2021).
+\bibitem{Huang2021b}
+J.~Huang, Y.~Cheng, A.~J.~Christlieb, and L.~F.~Roberts, \emph{Machine learning moment closure models for the radiative transfer equation II: enforcing global hyperbolicity in gradient based closures}, \texttt{arXiv:2109.00700} (2021).
+\bibitem{KimLin2026}
+B.~Kim and G.~Lin, \emph{Hyperbolicity-preserving neural moment closures for 2D/3D radiative transfer via wave-speed linear matrix inequalities}, \texttt{arXiv:2612.02853} (Dec.~1, 2026).
+\end{thebibliography}
+
+\end{document}

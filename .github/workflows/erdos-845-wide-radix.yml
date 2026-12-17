@@ -1,0 +1,73 @@
+name: Erdős 845 wide-radix density threshold
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/erdos-845-smooth-sum-density/wide-radix*'
+      - 'papers/erdos-845-smooth-sum-density/verify-wide-radix.py'
+      - '.github/workflows/erdos-845-wide-radix.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: erdos-845-wide-radix-release
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: papers/erdos-845-smooth-sum-density
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Replay exact residue and phase calculations
+        run: |
+          set -euo pipefail
+          diff -u wide-radix-replay.log <(python3 verify-wide-radix.py)
+      - name: Verify manuscript and archive full project
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq texlive-latex-recommended poppler-utils
+          pdflatex -output-directory="$RUNNER_TEMP" -interaction=nonstopmode -halt-on-error wide-radix.tex
+          pdflatex -output-directory="$RUNNER_TEMP" -interaction=nonstopmode -halt-on-error wide-radix.tex
+          pdftotext -f 1 -l 1 wide-radix.pdf "$RUNNER_TEMP/title-tracked.txt"
+          pdftotext -f 1 -l 1 "$RUNNER_TEMP/wide-radix.pdf" "$RUNNER_TEMP/title-build.txt"
+          grep -F 'Ximing Wang' "$RUNNER_TEMP/title-tracked.txt" "$RUNNER_TEMP/title-build.txt"
+          grep -F 'The density-one spread for wide-radix smooth sums' "$RUNNER_TEMP/title-tracked.txt" "$RUNNER_TEMP/title-build.txt"
+          mkdir release
+          cp wide-radix.pdf finite-scale.pdf complete-atomic-spectrum.pdf optimal-ratio.pdf subcritical.pdf release/
+          archive="$PWD/release/erdos-845-smooth-sum-density-v2.5.0.zip"
+          git -C "$GITHUB_WORKSPACE" archive --format=zip --output="$archive" "$GITHUB_SHA" papers/erdos-845-smooth-sum-density
+          unzip -tq "$archive"
+          for f in wide-radix.tex wide-radix.pdf wide-radix-replay.log verify-wide-radix.py; do
+            unzip -p "$archive" "papers/erdos-845-smooth-sum-density/$f" | cmp - "$f"
+          done
+          (cd release && sha256sum *.pdf *.zip >SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: erdos-845-v2.5.0
+          if-no-files-found: error
+          path: papers/erdos-845-smooth-sum-density/release/*
+  release:
+    if: github.repository == 'vexpaer/justsomepaper' && github.ref == 'refs/heads/main'
+    needs: check
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: erdos-845-v2.5.0
+      - name: Publish verified supplement
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=erdos-845-smooth-sum-density-v2.5.0
+          sha256sum -c SHA256SUMS
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 0; fi
+          gh release create "$tag" wide-radix.pdf finite-scale.pdf complete-atomic-spectrum.pdf optimal-ratio.pdf subcritical.pdf "$tag.zip" SHA256SUMS --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Erdős #845: exact density-one spread in wide radices" --notes "Exact strict and closed density-one cutoff in the stated wide-radix family (including 5/2 for p=2, q=5), explicit finite-valued profile and logarithmic density, and a separate eventual-uniform upper bound. The original distinct 3-smooth threshold 4 is unchanged. No new Lean scope. Includes the full project archive and exact arithmetic replay."

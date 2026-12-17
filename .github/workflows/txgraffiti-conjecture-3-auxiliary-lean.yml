@@ -1,0 +1,52 @@
+name: TxGraffiti 3 auxiliary bounds — Lean verification
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'formalizations/txgraffiti-conjecture-3-auxiliary-bounds/**'
+      - '.github/workflows/txgraffiti-conjecture-3-auxiliary-lean.yml'
+      - '.github/workflows/txgraffiti-conjecture-3-auxiliary-release.yml'
+  pull_request:
+    paths:
+      - 'formalizations/txgraffiti-conjecture-3-auxiliary-bounds/**'
+      - '.github/workflows/txgraffiti-conjecture-3-auxiliary-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Extract supplied Lean archive
+        working-directory: formalizations/txgraffiti-conjecture-3-auxiliary-bounds/lean
+        run: tar -xzf txgraffiti_3_lean.tar.gz
+      - name: Build and audit core declarations
+        working-directory: formalizations/txgraffiti-conjecture-3-auxiliary-bounds/lean/txgraffiti_3_lean
+        run: |
+          set -euo pipefail
+          lean --version
+          lake build
+          lake env lean TxGraffiti3/Main.lean | tee lean-axioms.txt
+          python3 - <<'PY'
+          import pathlib, re
+          text = pathlib.Path("lean-axioms.txt").read_text()
+          matches = re.findall(r"depends on axioms:\s*\[([^\]]*)\]", text)
+          assert len(matches) >= 9, f"expected at least 9 axiom reports, got {len(matches)}"
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for i, match in enumerate(matches, 1):
+              axioms = {x.strip() for x in match.split(",") if x.strip()}
+              assert axioms <= allowed, f"unexpected axioms in report {i}: {axioms}"
+          PY
+      - name: Run finite Python checks
+        run: python3 formalizations/txgraffiti-conjecture-3-auxiliary-bounds/scripts/verify_txgraffiti_3.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: txgraffiti-conjecture-3-auxiliary-lean-axioms
+          path: formalizations/txgraffiti-conjecture-3-auxiliary-bounds/lean/txgraffiti_3_lean/lean-axioms.txt

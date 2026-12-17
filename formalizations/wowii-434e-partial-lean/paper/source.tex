@@ -1,0 +1,86 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Partial Progress on Written on the Wall II Conjecture 434e:\\
+Independent Domination, Complement Degeneracy, and Center Eccentricity}
+\author{Ximing Wang}
+\date{December 12, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We investigate Conjecture~434e from DeLaVi\~na's \emph{Written on the Wall II} (Graffiti.pc), formalized as \texttt{WrittenOnTheWallII.GraphConjecture434e.conjecture434e} in Google DeepMind's \texttt{formal-conjectures} repository: for every finite simple connected graph $G$ on $n > 3$ vertices,
+\[
+i(G) \le \mathrm{SW}(G^c) - \operatorname{ecc}(C) + 2,
+\]
+where $i(G)$ is the independent domination number, $\mathrm{SW}(G^c) = \max_{\emptyset \ne S \subseteq V} \delta(G^c[S])$ is the Szekeres--Wilf number (degeneracy) of the complement $G^c$, and $\operatorname{ecc}(C) = \max_{v \in V} \min_{c \in C} d_G(v,c)$ is the maximum distance from any vertex to the center $C = \{v \in V : \operatorname{ecc}_G(v) = \operatorname{rad}(G)\}$.
+The full conjecture remains open. We establish several rigorous partial results: (1) an unconditional bound $i(G) \le 1 + \delta(G^c) \le 1 + \mathrm{SW}(G^c)$ resolving the case $\operatorname{ecc}(C) \le 1$; (2) a proof that $\alpha(G) \le 2 \implies \operatorname{ecc}(C) \le 1$, resolving the conjecture whenever $\alpha(G) \le 2$ or $\mathrm{SW}(G^c) \le 1$; (3) a disjoint-edge greedy bound yielding $i(G) \le 1 + \delta(G^c) - \lfloor(\operatorname{rad}(G)-1)/2\rfloor$ in general and $i(G) \le \delta(G^c) - k + 2$ for odd $k = \operatorname{ecc}(C)$ when a minimum-degree vertex of $G^c$ lies in $C$ with a neighbor outside $C$ on a shortest path to $L_k$; and (4) a structural reduction of $\operatorname{ecc}(C) = 2$ ruling out the unique-minimum-degree case $|A| = 1$. We verify the conjecture exhaustively on all $992$ connected graphs for $n = 4,\dots,7$, on $16$ infinite-family tight witnesses up to $n = 19$, and on $963$ random $d$-degenerate complement graphs, and formalize the proved results in pure \texttt{Init}-only Lean~4.36.0 ($1{,}112$ lines, $0$ \texttt{sorry}, standard axioms only).
+\end{abstract}
+\section{Introduction and Novelty Check}
+Let $G = (V,E)$ be a finite simple connected graph on $n > 3$ vertices. Let $i(G)$ denote the independent domination number (minimum cardinality of a maximal independent set), $G^c$ the complement of $G$, $\mathrm{SW}(H) = \max_{\emptyset \ne S \subseteq V(H)} \delta(H[S])$ the Szekeres--Wilf number (degeneracy) of $H$, and $C = \{c \in V : \operatorname{ecc}_G(c) = \operatorname{rad}(G)\}$ the center of $G$, with $\operatorname{ecc}(C) = \max_{v \in V} \min_{c \in C} d_G(v,c)$.
+\begin{quote}
+\textbf{Conjecture 434e (WOWII / Graffiti.pc).} \emph{For every finite simple connected graph $G$ on $n > 3$ vertices,}
+\begin{equation}\label{eq:conj434e}
+i(G) \le \mathrm{SW}(G^c) - \operatorname{ecc}(C) + 2.
+\end{equation}
+\end{quote}
+A multi-source literature check on December~12, 2026 across \path{google-deepmind/formal-conjectures} (issues and open/merged PRs), the University of Houston--Downtown WOWII archive, arXiv, AI Village screening logs, and external Lean repositories (\texttt{Asad-Shahab/math-results}, \texttt{vjdad4m/maths}, \texttt{levzzz5154/open-problems-lean}, \texttt{aarushbathula/wowii-results}) found no prior proof, counterexample, or Lean formalization of Conjecture~434e.
+\section{Proved Partial Results}
+\begin{theorem}[Base Greedy Bound and $\operatorname{ecc}(C) \le 1$]\label{thm:base}
+For every finite simple graph $G$ on $n \ge 1$ vertices and every $v \in V$,
+\[
+i(G) \le 1 + \deg_{G^c}(v).
+\]
+Consequently, $i(G) \le 1 + \delta(G^c) \le 1 + \mathrm{SW}(G^c)$. In particular, if $\operatorname{ecc}(C) \le 1$, then \eqref{eq:conj434e} holds.
+\end{theorem}
+\begin{proof}
+Starting from the independent set $I_0 = \{v\}$, scan $N_{G^c}(v) = V \setminus N_G[v]$ sequentially, adding each vertex $w \in N_{G^c}(v)$ to $I$ if and only if $w$ is not already dominated by $I$. By construction, the resulting set $I$ is independent and dominates $\{v\} \cup N_G(v) \cup N_{G^c}(v) = V$, with $|I| \le 1 + |N_{G^c}(v)| = 1 + \deg_{G^c}(v)$. Choosing $v$ with $\deg_{G^c}(v) = \delta(G^c) \le \mathrm{SW}(G^c)$ yields $i(G) \le 1 + \mathrm{SW}(G^c) \le \mathrm{SW}(G^c) - \operatorname{ecc}(C) + 2$ whenever $\operatorname{ecc}(C) \le 1$.
+\end{proof}
+\begin{theorem}[Independence Number $\alpha(G) \le 2$ and $\mathrm{SW}(G^c) \le 1$]\label{thm:alpha2}
+If $G$ is connected ($n \ge 1$) and $\alpha(G) \le 2$, then $\operatorname{ecc}(C) \le 1$, and hence \eqref{eq:conj434e} holds. Moreover, $\mathrm{SW}(G^c) \le 1 \implies \alpha(G) \le 2$, so \eqref{eq:conj434e} holds for all connected graphs with $\mathrm{SW}(G^c) \le 1$.
+\end{theorem}
+\begin{proof}
+Suppose for contradiction that $\alpha(G) \le 2$ and $\operatorname{ecc}(C) \ge 2$. Choose $z \in V$ with $d_G(z,C) \ge 2$ and $c \in C$, so $d_G(z,c) \ge 2$. Take the first two vertices $p_1, p_2$ after $z$ on a shortest $z$--$c$ path; then $zp_1, p_1 p_2 \in E(G)$ and $z p_2 \notin E(G)$ ($z \ne p_2$). For any $y \in V \setminus \{z,p_2\}$, the triple $\{z,p_2,y\}$ cannot be independent since $\alpha(G) \le 2$, so $y$ is adjacent to $z$ or $p_2$. Since $p_1$ is adjacent to both $z$ and $p_2$, every $y \in V$ satisfies $d_G(p_1, y) \le 2$, i.e., $\operatorname{ecc}_G(p_1) \le 2$. Because $d_G(z,p_1) = 1$ and $d_G(z,C) \ge 2$, we have $p_1 \notin C$, so $\operatorname{rad}(G) < \operatorname{ecc}_G(p_1) \le 2$, forcing $\operatorname{rad}(G) \le 1$. Thus $\operatorname{ecc}_G(c) \le 1$, contradicting $d_G(z,c) \ge 2$.
+Finally, if $\{a,b,c\}$ is an independent set of size $3$ in $G$, then $G^c[\{a,b,c\}] \cong K_3$ has minimum degree $2$, so $\mathrm{SW}(G^c) \ge 2$.
+\end{proof}
+\begin{theorem}[Disjoint-Edge Greedy Saving and Odd-Radius Centered Case]\label{thm:pairs}
+Let $v \in V$ and suppose $N_{G^c}(v)$ contains $t$ pairwise vertex-disjoint edges of $G$. Then
+\[
+i(G) \le 1 + \deg_{G^c}(v) - t.
+\]
+In particular:
+\begin{enumerate}
+\item For every connected graph $G$, $i(G) \le 1 + \delta(G^c) - \lfloor (\operatorname{rad}(G)-1)/2 \rfloor \le 1 + \mathrm{SW}(G^c) - \lfloor (\operatorname{ecc}(C)-1)/2 \rfloor$.
+\item If $k = \operatorname{ecc}(C) \ge 2$ is odd, $v \in C$ satisfies $\deg_{G^c}(v) = \delta(G^c)$, $\operatorname{rad}(G) = k$, and a shortest path $v = y_0, y_1, \dots, y_k$ to $L_k = \{u : d_G(u,C) = k\}$ has $y_1 \notin C$, then $N_{G^c}(v)$ contains two vertex-disjoint paths of $k-1$ vertices each, giving $i(G) \le 1 + \delta(G^c) - 2\lfloor (k-1)/2 \rfloor = \delta(G^c) - k + 2 \le \mathrm{SW}(G^c) - k + 2$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Ordering the candidate list $N_{G^c}(v)$ so that the endpoints $(a_j, b_j)$ of each disjoint edge appear consecutively, greedy extension starting from $\{v\}$ adds at most one of $\{a_j, b_j\}$ (if $a_j$ is added, $b_j$ becomes dominated by $a_j$). Thus $|I| \le 1 + |N_{G^c}(v)| - t$. Since $\operatorname{ecc}_G(v) \ge \operatorname{rad}(G) \ge \operatorname{ecc}(C)$, a shortest path $v = y_0, y_1, \dots, y_r$ ($r \ge \operatorname{rad}(G)$) puts $y_2,\dots,y_r \in N_{G^c}(v)$, yielding $t \ge \lfloor (r-1)/2 \rfloor$ disjoint edges. In~(2), $y_1 \notin C$ implies $\operatorname{ecc}_G(y_1) \ge k+1$, so some $w \in V$ has $d_G(y_1,w) \ge k+1$ while $d_G(v,w) = k$. A shortest path $v = z_0, z_1, \dots, z_k = w$ satisfies $\{y_2,\dots,y_k\} \cap \{z_2,\dots,z_k\} = \emptyset$ (any $y_i = z_j$ forces $i = j$ by shortest-path distances from $v$, hence $d_G(y_1,w) \le (i-1) + (k-i) = k-1$, contradiction), giving $2\lfloor (k-1)/2 \rfloor = k-1$ disjoint edges.
+\end{proof}
+\begin{theorem}[Reduction of $\operatorname{ecc}(C) = 2$ and Refutation of $|A|=1$]\label{thm:k2}
+Suppose $\operatorname{ecc}(C) = 2$ and \eqref{eq:conj434e} fails. Then $\delta(G^c) = \mathrm{SW}(G^c) = d \ge 2$ and $i(G) = d + 1$. Moreover, every vertex $v \in A := \{x \in V : \deg_{G^c}(x) = d\}$ lies in $C$ with $\operatorname{ecc}_G(v) = 2 = \operatorname{rad}(G)$ and $N_{G^c}(v)$ independent of size $d$, and $|A| \ge 2$.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{thm:base}, $i(G) \le 1 + \delta(G^c) \le 1 + d$. Failure of $i(G) \le d$ forces $i(G) = d+1$ and $\delta(G^c) = d$. For any $v \in A$, extending $\{v\}$ inside $N_{G^c}(v)$ yields $d+1 = i(G) \le 1 + \alpha(G[N_{G^c}(v)]) \le 1 + d$, so $N_{G^c}(v)$ is independent in $G$. Connectedness then gives $d_G(v,w) = 2$ for every $w \in N_{G^c}(v)$, so $\operatorname{ecc}_G(v) = 2 = \operatorname{rad}(G)$ and $v \in C$.
+Suppose $|A| = 1$, say $A = \{v\}$. Set $B = V \setminus \{v\} \ne \emptyset$. Since $\mathrm{SW}(G^c) = d$, some $u \in B$ satisfies $\deg_{G^c[B]}(u) \le d$. If $uv \in E(G)$, then $\deg_{G^c}(u) = \deg_{G^c[B]}(u) \le d$, contradicting $u \notin A$. Thus $u \in N_{G^c}(v)$. Because $N_{G^c}(v)$ is independent of size $d$, $u$ is non-adjacent to the $d-1$ vertices of $N_{G^c}(v) \setminus \{u\}$, so $u$ has at most one non-neighbor $w \in N_G(v)$ (and exactly one, since $\deg_{G^c}(u) \ge d+1$). Because $N_{G^c}(v)$ is independent and $G$ is connected with $n > 3$, we have $|N_G(v)| \ge 2$ (if $|N_G(v)| = 1$, that unique neighbor is adjacent to all of $N_{G^c}(v)$ by connectedness and hence universal, giving $i(G) = 1 \le d$, contradiction). Thus $N_G(v) \setminus \{w\} \ne \emptyset$, so $u$ is at distance $2$ from $v$ and from $w$ (via $v$). If some $w' \in N_{G^c}(v) \setminus \{u\}$ has $N_G(w') = \{w\}$, then $\{u,w\}$ is independent ($uw \notin E(G)$) and dominates $v$, $w'$, and all of $N_G(v)$, leaving only $N_{G^c}(v) \setminus \{u,w'\}$ (at most $d-2$ vertices) undominated and yielding $i(G) \le d$, a contradiction. Otherwise every $w' \in N_{G^c}(v) \setminus \{u\}$ has a neighbor in $N_G(v) \setminus \{w\}$, so $\operatorname{ecc}_G(u) = 2 = \operatorname{rad}(G)$ and $u \in C$. Now let $z \in V$ satisfy $d_G(z,C) = 2$; then $z \in N_{G^c}(v)$ and $z \ne u$. Since $u \in C$ is adjacent to all of $N_G(v) \setminus \{w\}$, $z$ cannot be adjacent to any vertex in $N_G(v) \setminus \{w\}$, forcing $N_G(z) = \{w\}$, which is the previous case and again yields $i(G) \le d$, a contradiction.
+\end{proof}
+\section{Computational Verification and Tight Families}
+Using \texttt{verify\_wowii\_434e.py} (Python~3 + NetworkX), we verified \eqref{eq:conj434e} on:
+\begin{itemize}
+\item \textbf{All $992$ connected graphs on $n = 4,5,6,7$ vertices} (\texttt{graph\_atlas\_g}): $0$ counterexamples, minimum gap $\mathrm{SW}(G^c) - \operatorname{ecc}(C) + 2 - i(G) = 0$. Exactly $12$ graphs fail the weaker bound with $\delta(G^c)$ in place of $\mathrm{SW}(G^c)$ (all with $\operatorname{ecc}(C) = 2$, $i(G) = 3$, $\delta(G^c) = 2$, $\mathrm{SW}(G^c) \ge 3$), confirming that the subgraph maximum in $\mathrm{SW}(G^c)$ is essential.
+\item \textbf{Tight infinite families ($16$ witnesses up to $n=19$)}: $P_4, P_5, P_7$; coronas $K_m \circ K_1$ ($i=m, \mathrm{SW}=m-1, \operatorname{ecc}(C)=1$); extended coronas $K_m + [2,1,\dots,1]$ ($i=m, \mathrm{SW}=m, \operatorname{ecc}(C)=2$) and $K_m + [4,1,\dots,1]$ ($i=m+1, \mathrm{SW}=m+2, \operatorname{ecc}(C)=3$); and $K_4$ with $3$ leaves per vertex and one extended path of length $4$ ($n=19, i=11, \mathrm{SW}=12, \operatorname{ecc}(C)=3$).
+\item \textbf{$963$ random $d$-degenerate complement graphs} ($n=4,\dots,13$, $d=2,\dots,6$): $0$ counterexamples.
+\end{itemize}
+\section{Lean 4.36.0 Formalization and Open Gaps}
+We formalized Theorems~\ref{thm:base}, \ref{thm:alpha2}, and the disjoint-edge bound of Theorem~\ref{thm:pairs} in a standalone pure \texttt{Init}-only Lean~4.36.0 library (\texttt{wowii\_434e\_lean}, $5$ modules, $1{,}112$ lines, \texttt{lake build} $14/14$ jobs passing, $0$ \texttt{sorry}, $0$ warnings). All $10$ top-level theorems depend exclusively on the standard Lean axioms \texttt{[propext, Classical.choice, Quot.sound]}. Because the project uses pure \texttt{Init} rather than Mathlib, graphs are modeled as \texttt{SGraph n} over \texttt{Fin n} rather than Mathlib's \texttt{SimpleGraph}.
+\paragraph{Remaining Open Cases.} A full resolution of Conjecture~434e requires closing three remaining regimes: (i) $\operatorname{ecc}(C) = 2$ with $|A| \ge 2$ minimum-degree vertices in $G^c$; (ii) even $\operatorname{ecc}(C) \ge 4$ (where two disjoint paths save $k-2$ rather than $k-1$); and (iii) odd $\operatorname{ecc}(C) \ge 3$ when no minimum-degree vertex of $G^c$ belongs to $C$ (e.g., $K_m + [4,1,\dots,1]$).
+\paragraph{AI Disclosure.} Computational experiments, Lean~4 formalization, and manuscript drafting were assisted by Gemini. All proofs and Lean outputs were verified directly.
+\end{document}

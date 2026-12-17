@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite the specific version of the manuscript used."
+title: "An Explicit Asymptotic Resolution of Borcea's p=1 Mean Deviation Conjecture"
+authors:
+  - family-names: Wang
+    given-names: Ximing
+version: "1.0.0"
+date-released: "2026-12-08"
+repository-code: "https://github.com/vexpaer/justsomepaper/tree/borcea-p1-asymptotic-mean-deviation-lean-v1.0.0/papers/borcea-p1-asymptotic-mean-deviation"
+doi: 10.5281/zenodo.25126306
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25126305
+    description: Zenodo concept DOI (all versions)

@@ -1,0 +1,197 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz-cd}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\cone}{cone}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\im}{im}
+
+\title{On the Cone of a Morphism of Two-Term Complexes:\\
+An Ext Obstruction and Strict Chain-Map Counterexamples for MathOverflow 370016}
+\author{Ximing Wang}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve MathOverflow Question~370016 (\emph{``Cone of a morphism of complexes that are concentrated in degree $0$ and $1$''}). Given a ring $R$, injective $R$-module homomorphisms $f\colon A \hookrightarrow A'$ and $g\colon B \hookrightarrow B'$, and a morphism $h\colon C_\bullet \to C'_\bullet$ fitting into a morphism of distinguished triangles
+\[
+\begin{tikzcd}[column sep=small]
+C_\bullet \arrow[r] \arrow[d,"h"'] & A[0] \arrow[r,"u"] \arrow[d,"f"'] & B[0] \arrow[r] \arrow[d,"g"'] & C_\bullet[1] \arrow[d,"{h[1]}"] \\
+C'_\bullet \arrow[r] & A'[0] \arrow[r,"u'"] & B'[0] \arrow[r] & C'_\bullet[1]
+\end{tikzcd}
+\]
+we show that while the statement $\cone(h) \cong [\coker(f) \to \coker(g)]$ holds for the canonical functorial chain map $h_0 = (f,g)$, it is \textbf{false in general} for an arbitrary morphism $h$ fitting into the diagram---even when $C_\bullet$ and $C'_\bullet$ are literally $2$-term complexes concentrated in degrees $0$ and $1$ and $h$ is a strict chain map commuting up to explicit chain homotopy. We classify all triangle-compatible morphisms $h = h_0 + \delta$ via an exact obstruction group $\Delta(u,u') \hookrightarrow \ker\bigl(\Ext^1_R(\coker u, \ker u') \to \Ext^1_R(\coker u, A')\bigr)$, deduce sharp sufficient criteria ($u$ surjective, $u'$ injective, or $\Ext^1_R(\coker u, \ker u') = 0$), and construct explicit strict chain-map counterexamples both over $\mathbb{Z}$ (an infinite family $n \ge 2$ separating $H^0(\cone(h_0)) \cong \mathbb{Z} \oplus \mathbb{Z}/n\mathbb{Z}$ from $H^0(\cone(h)) \cong \mathbb{Z}$) and over the $4$-element local Artinian ring $\mathbb{F}_2[x]/(x^2)$ (separating $\mathbb{F}_2^2$ from $\mathbb{F}_2[x]/(x^2)$). The canonical cone comparison, selected chain-level perturbation lemmas, and algebraic invariants of both counterexamples are formalized in an \texttt{Init}-only Lean~4.36.0 package. The general derived-category classification and its $\Ext^1$ embedding remain manuscript-level proofs; the Python~3 suite provides computational sanity checks rather than a proof of the general theorems.
+\end{abstract}
+
+\section{Problem Setup and Conventions}
+Let $R$ be an arbitrary unital ring and $D(R)$ the derived category of left $R$-modules, with cohomological grading so that an $R$-module $M$ placed in degree $0$ is denoted $M[0]$, and $M[k]$ sits in degree $-k$. A distinguished triangle
+\[
+C_\bullet \xrightarrow{i} A[0] \xrightarrow{u} B[0] \xrightarrow{p} C_\bullet[1]
+\]
+rotates to $B[-1] \xrightarrow{q} C_\bullet \xrightarrow{i} A[0] \xrightarrow{u} B[0]$ with $q = -p[-1]$, identifying $C_\bullet$ in $D(R)$ with the $2$-term complex $[A \xrightarrow{u} B]$ concentrated in cohomological degrees $0$ and $1$.
+
+Given $R$-module morphisms $f\colon A \to A'$ and $g\colon B \to B'$ satisfying $g \circ u = u' \circ f$, let $h_0 = (f,g)\colon [A \xrightarrow{u} B] \to [A' \xrightarrow{u'} B']$ denote the canonical (functorial) strict chain map. In $D(R)$, the question asks whether \emph{any} morphism $h\colon C_\bullet \to C'_\bullet$ making $(h, f, g, h[1])$ a morphism of distinguished triangles satisfies
+\[
+\cone(h) \cong [\coker(f) \xrightarrow{\bar{u}'} \coker(g)]
+\]
+whenever $f$ and $g$ are injective.
+
+\section{The Functorial Cone Theorem}
+For the canonical map $h_0 = (f,g)$, the answer is unconditionally affirmative.
+
+\begin{theorem}[Functorial Cone Quasi-Isomorphism]\label{thm:functorial}
+Suppose $f\colon A \to A'$ and $g\colon B \to B'$ are injective $R$-module homomorphisms with $g \circ u = u' \circ f$, and let $h_0 = (f,g)\colon [A \xrightarrow{u} B] \to [A' \xrightarrow{u'} B']$. Then $\cone(h_0)$ is canonically quasi-isomorphic to $Q_\bullet := [\coker(f) \xrightarrow{\bar{u}'} \coker(g)]$.
+\end{theorem}
+
+\begin{proof}
+Since $f$ and $g$ are injective, we have a short exact sequence of chain complexes
+\[
+0 \longrightarrow [A \xrightarrow{u} B] \xrightarrow{\;h_0\;} [A' \xrightarrow{u'} B'] \xrightarrow{\;\pi\;} [\coker(f) \xrightarrow{\bar{u}'} \coker(g)] \longrightarrow 0,
+\]
+where $\bar{u}'([a']) = [u'(a')]$ is well-defined because $u'(f(a)) = g(u(a)) \in \im(g)$. Passing to $D(R)$ yields a distinguished triangle $C_\bullet \xrightarrow{h_0} C'_\bullet \to Q_\bullet \to C_\bullet[1]$, so $\cone(h_0) \cong Q_\bullet$ in $D(R)$. Explicitly, on $\cone(h_0) = [A \xrightarrow{(-u, f)} B \oplus A' \xrightarrow{g + u'} B']$ in degrees $-1, 0, 1$:
+\begin{enumerate}
+\item $H^{-1}(\cone(h_0)) = \ker(-u, f) = 0$ because $f$ is injective;
+\item the map $[(b, a')] \mapsto [a'] \in \coker(f)$ induces an $R$-module isomorphism $H^0(\cone(h_0)) \xrightarrow{\sim} \ker(\bar{u}') = H^0(Q_\bullet)$;
+\item the projection $b' \mapsto [[b']]$ induces an $R$-module isomorphism $H^1(\cone(h_0)) = \coker(g + u') \xrightarrow{\sim} \coker(\bar{u}') = H^1(Q_\bullet)$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\section{Exact Classification of Triangle-Compatible Morphisms}
+We now determine all morphisms $h \in \Hom_{D(R)}(C_\bullet, C'_\bullet)$ that complete $(f, g)$ to a morphism of distinguished triangles.
+
+\begin{theorem}[Ambiguity Space $\Delta(u, u')$]\label{thm:delta}
+Fix $(f, g)$ with $g \circ u = u' \circ f$. A morphism $h \in \Hom_{D(R)}(C_\bullet, C'_\bullet)$ fits into a morphism of distinguished triangles $(h, f, g, h[1])$ if and only if $h = h_0 + \delta$, where $\delta$ belongs to the subgroup $\Delta(u, u') \subseteq \Hom_{D(R)}(C_\bullet, C'_\bullet)$ given by
+\[
+\Delta(u, u') \cong \frac{\{\beta \in \Hom_R(B, B') : \beta \circ u = 0 \text{ and } \exists \gamma \in \Hom_R(B, A'),\, \beta = u' \circ \gamma\}}{\{u' \circ \tilde{\gamma} : \tilde{\gamma} \in \Hom_R(B, A'),\, \tilde{\gamma} \circ u = 0\}}.
+\]
+Furthermore, there is a canonical injection
+\[
+\Delta(u, u') \hookrightarrow \ker\Bigl(\Ext^1_R(\coker(u), \ker(u')) \longrightarrow \Ext^1_R(\coker(u), A')\Bigr),
+\]
+which is an isomorphism whenever $B$ is projective (or more generally whenever $\Ext^1_R(B, \ker(u')) \to \Ext^1_R(B, A')$ is injective).
+\end{theorem}
+
+\begin{proof}
+Writing $h = h_0 + \delta$, $(h, f, g, h[1])$ is a morphism of distinguished triangles iff $i' \circ \delta = 0$ in $\Hom_{D(R)}(C_\bullet, A'[0])$ and $\delta \circ q = 0$ in $\Hom_{D(R)}(B[-1], C'_\bullet)$. Applying $\Hom_{D(R)}(C_\bullet, -)$ to $B'[-1] \xrightarrow{q'} C'_\bullet \xrightarrow{i'} A'[0] \xrightarrow{u'} B'[0]$ gives an exact sequence
+\[
+\Hom_{D(R)}(C_\bullet, A'[-1]) \xrightarrow{u'[-1]_*} \Hom_{D(R)}(C_\bullet, B'[-1]) \xrightarrow{q'_*} \Hom_{D(R)}(C_\bullet, C'_\bullet) \xrightarrow{i'_*} \Hom_{D(R)}(C_\bullet, A'[0]).
+\]
+Hence $i' \circ \delta = 0$ iff $\delta = q' \circ \alpha$ for some $\alpha \in \Hom_{D(R)}(C_\bullet, B'[-1])$. Applying $\Hom_{D(R)}(-, M[-1])$ to $B[-1] \xrightarrow{q} C_\bullet \xrightarrow{i} A[0] \xrightarrow{u} B[0]$ and using $\Hom_{D(R)}(A[0], M[-1]) = \Ext^{-1}_R(A, M) = 0$, we obtain an exact sequence
+\[
+0 \longrightarrow \Hom_{D(R)}(C_\bullet, M[-1]) \xrightarrow{\;q^*\;} \Hom_R(B, M) \xrightarrow{\;u^*\;} \Hom_R(A, M),
+\]
+identifying $\Hom_{D(R)}(C_\bullet, M[-1])$ with $\{\psi \in \Hom_R(B, M) : \psi \circ u = 0\} \cong \Hom_R(\coker u, M)$. Under this identification, $\alpha$ corresponds to $\beta := \alpha \circ q \in \Hom_R(B, B')$ with $\beta \circ u = 0$.
+
+Next, $\delta \circ q = q' \circ \beta = 0$ in $\Hom_{D(R)}(B[-1], C'_\bullet)$ iff $\beta$ lies in the image of $u'[-1]_*\colon \Hom_R(B, A') \to \Hom_R(B, B')$, i.e., $\beta = u' \circ \gamma$ for some $\gamma \in \Hom_R(B, A')$. Finally, $\delta = q' \circ \alpha = 0$ iff $\alpha$ lies in the image of $u'[-1]_*\colon \Hom_{D(R)}(C_\bullet, A'[-1]) \to \Hom_{D(R)}(C_\bullet, B'[-1])$, i.e., $\beta = u' \circ \tilde{\gamma}$ for some $\tilde{\gamma} \in \Hom_R(B, A')$ with $\tilde{\gamma} \circ u = 0$. This yields the stated quotient formula.
+
+For the $\Ext^1$ embedding, view $\beta$ as $\bar{\beta} \in \Hom_R(\coker u, \im u')$ lifting to $\gamma\colon B \to A'$. The connecting homomorphism $\partial\colon \Hom_R(\coker u, \im u') \to \Ext^1_R(\coker u, \ker u')$ from $0 \to \ker u' \to A' \xrightarrow{u'} \im u' \to 0$ has kernel $\{u' \circ \tilde{\gamma} : \tilde{\gamma} \in \Hom_R(\coker u, A')\}$ and image $\ker(\Ext^1_R(\coker u, \ker u') \to \Ext^1_R(\coker u, A'))$. When $B$ is projective, every $\bar{\beta}\colon \coker u \to \im u'$ lifts to $B \to A'$, giving an isomorphism.
+\end{proof}
+
+\begin{corollary}[Sufficient Conditions for Uniqueness]\label{cor:sufficient}
+If any of the following holds:
+\begin{enumerate}
+\item[(a)] $u\colon A \to B$ is surjective ($\coker u = 0$),
+\item[(b)] $u'\colon A' \to B'$ is injective ($\ker u' = 0$), or
+\item[(c)] $\Ext^1_R(\coker u, \ker u') = 0$ (e.g., $R$ is semisimple, $\coker u$ is projective, or $\ker u'$ is injective),
+\end{enumerate}
+then $\Delta(u, u') = 0$, so $h = h_0$ in $D(R)$ and $\cone(h) \cong [\coker(f) \to \coker(g)]$ holds unconditionally whenever $f, g$ are injective.
+\end{corollary}
+
+\begin{proposition}[Invariance Under Liftable Perturbations]\label{prop:liftable}
+In the category of $2$-term complexes, any strict chain map perturbation $\delta = (0, \beta)\colon C_\bullet \to C'_\bullet$ with $\beta \circ u = 0$ and $\beta = u' \circ s$ for some $s\colon B \to A'$ makes $h = h_0 + \delta$ fit into a morphism of distinguished triangles in the homotopy category $K(R)$ (via the chain homotopy $s$ between $h \circ q$ and $q' \circ g$). Whenever $\beta$ lifts to $\tilde{\gamma}\colon B \to A'$ with $\tilde{\gamma} \circ u = 0$ and $u' \circ \tilde{\gamma} = \beta$, the map $(b, a') \mapsto (b, a' + \tilde{\gamma}(b))$ induces an isomorphism $H^0(\cone(h_0 + \delta)) \cong H^0(\cone(h_0))$.
+\end{proposition}
+
+\section{Strict Chain-Map Counterexamples}
+
+\subsection{An Infinite \texorpdfstring{$\mathbb{Z}$}{Z}-Module Counterexample Family}
+\begin{theorem}[Integer Counterexamples for Every $n \ge 2$]\label{thm:int_cex}
+Let $R = \mathbb{Z}$ and fix any integer $n \ge 2$. Define $2$-term complexes
+\[
+C_\bullet = \bigl[\mathbb{Z} \xrightarrow{\;u = n\;} \mathbb{Z}\bigr], \qquad
+C'_\bullet = \bigl[\mathbb{Z}^2 \xrightarrow{\;u'(x,y) = (nx, \, y \bmod n)\;} \mathbb{Z} \oplus \mathbb{Z}/n\mathbb{Z}\bigr],
+\]
+and injective $\mathbb{Z}$-linear maps $f(a) = (na, 0)$, $g(b) = (nb, 0)$. Define $\delta = (0, \beta)$ by $\beta(b) = (0, b \bmod n)$ and $h = h_0 + \delta$, so $h^0(a) = (na, 0)$ and $h^1(b) = (nb, b \bmod n)$. Then:
+\begin{enumerate}
+\item $h$ is a strict chain map $C_\bullet \to C'_\bullet$ fitting into a morphism of distinguished triangles in $K(\mathbb{Z})$ and $D(\mathbb{Z})$ (via the chain homotopy $s(b) = (0, b)$);
+\item $H^0(\cone(h_0)) \cong H^0([\coker f \to \coker g]) \cong \mathbb{Z} \oplus \mathbb{Z}/n\mathbb{Z}$ has a nonzero $n$-torsion element $[(-1, (1, 0))]$;
+\item $H^0(\cone(h)) \cong \mathbb{Z}$ is torsion-free.
+\end{enumerate}
+Consequently, $\cone(h) \not\cong [\coker(f) \to \coker(g)]$ in $D(\mathbb{Z})$.
+\end{theorem}
+
+\begin{proof}
+We have $u'(h^0(a)) = u'(na, 0) = (n^2 a, 0) = h^1(na) = h^1(u(a))$, so $h$ is a strict chain map. Moreover, $i' \circ h = f \circ i$ holds on the nose, $g \circ u = u' \circ f$ holds on the nose, and $(h \circ q - q' \circ g)(b) = \beta(b) = u'(0, b) = (u' \circ s)(b)$, so $h \circ q \sim q' \circ g$ in $K(\mathbb{Z})$.
+
+For $h_0$, Theorem~\ref{thm:functorial} gives $\cone(h_0) \simeq [\mathbb{Z}/n\mathbb{Z} \oplus \mathbb{Z} \xrightarrow{(0, \bmod n)} \mathbb{Z}/n\mathbb{Z} \oplus \mathbb{Z}/n\mathbb{Z}]$, whose $H^0$ is $\mathbb{Z}/n\mathbb{Z} \oplus \mathbb{Z}$; explicitly, $x_{\mathrm{tor}} = [(-1, (1, 0))] \in H^0(\cone(h_0))$ satisfies $n \cdot x_{\mathrm{tor}} = [(-n, (n, 0))] = [d^{-1}(1)] = 0$ while $x_{\mathrm{tor}} \neq 0$.
+
+For $h$, consider the $\mathbb{Z}$-linear map $\phi\colon H^0(\cone(h)) \to \mathbb{Z}$ given by $\phi([(b, (x, y))]) = y$. This vanishes on $d^{-1}(a) = (-na, (na, 0))$, hence is well-defined. If $\phi([(b, (x, y))]) = y = 0$, then $(b, (x, 0)) \in \ker(d^0)$ forces $nb + nx = 0$ (so $x = -b$) and $b + 0 \equiv 0 \pmod{n}$ (so $b = -nk$ for some $k \in \mathbb{Z}$); thus $(b, (x, y)) = (-nk, (nk, 0)) = d^{-1}(k) \in \im(d^{-1})$, proving $\phi$ is injective. Since $[(-y, (y, y))] \in \ker(d^0)$ maps to $y$, $\phi$ is an isomorphism $H^0(\cone(h)) \xrightarrow{\sim} \mathbb{Z}$, which is torsion-free.
+\end{proof}
+
+\subsection{A Finite-Dimensional Local Artinian Counterexample}
+\begin{theorem}[{Counterexample Over $\mathbb{F}_2[x]/(x^2)$}]\label{thm:art_cex}
+Let $R = \mathbb{F}_2[x]/(x^2)$ and $k = R/(x) \cong \mathbb{F}_2$. Set
+\[
+C_\bullet = [k \xrightarrow{\;u(1) = x\;} R], \qquad
+C'_\bullet = [R^2 \xrightarrow{\;u'(a, b) = (a, b \bmod x)\;} R \oplus k],
+\]
+with injective $R$-module maps $f(1) = (x, 0)$ and $g(b) = (b, 0)$, and perturbation $\beta(b) = (0, b \bmod x)$ (with homotopy $s(b) = (0, b)$). Then $h = h_0 + (0, \beta)$ is a strict $R$-linear chain map fitting into a morphism of distinguished triangles, yet
+\[
+H^0(\cone(h_0)) \cong k \oplus k \quad (x = 0), \qquad\text{whereas}\qquad H^0(\cone(h)) \cong R \quad (x \neq 0).
+\]
+\end{theorem}
+
+\begin{proof}
+For $h_0$, any $(b, (a_1, a_2)) \in \ker(d^0)$ satisfies $b + a_1 = 0$ and $a_2 \equiv 0 \pmod{x}$. Multiplying by $x$ yields $(xb, (xb, 0)) = (-u(b_0), f(b_0)) = d^{-1}(b_0)$ where $b = b_0 + b_1 x$, so $x \cdot H^0(\cone(h_0)) = 0$. For $h$, the cocycle $w = [(1, (1, 1))] \in H^0(\cone(h))$ has $x \cdot w = [(x, (x, x))] \notin \im(d^{-1})$ because $\im(d^{-1}) = \{(0, 0), (x, (x, 0))\}$.
+\end{proof}
+
+\begin{remark}[Resolution of the Comment Heuristic]
+In the MathOverflow comments, it was conjectured that $\cone(h)$ might fail to match $[\coker(f) \to \coker(g)]$ because ``$\cone(h)$ depends on the differentials of $C_\bullet$ and $C'_\bullet$ while $[\coker f \to \coker g]$ does not.'' Our theorems clarify the exact mechanism: $[\coker f \to \coker g]$ \emph{does} carry the induced differential $\bar{u}'$ and matches $\cone(h_0)$ (Theorem~\ref{thm:functorial}), but the non-uniqueness of $h$ in $D(R)$ ($\Delta(u,u') \neq 0$, Theorem~\ref{thm:delta}) allows $h$ to shift the extension class of $H^0(\cone(h))$ in
+\[
+0 \longrightarrow H^0(C'_\bullet)/\im H^0(h) \longrightarrow H^0(\cone(h)) \longrightarrow \ker H^1(h) \longrightarrow 0,
+\]
+turning a split extension ($\mathbb{Z} \oplus \mathbb{Z}/n\mathbb{Z}$ or $k^2$) into a non-split one ($\mathbb{Z}$ or $\mathbb{F}_2[x]/(x^2)$).
+\end{remark}
+
+\section{Verification and Lean Formalization of the Core Results}
+\begin{table}[ht]
+\centering
+\caption{Summary of Lean 4.36.0 core formalization modules and Python sanity checks.}
+\label{tab:formalization}
+{\footnotesize\begin{tabular}{@{}lp{6.3cm}r@{}}
+\toprule
+Module / Artifact & Formalized Content & Lines \\
+\midrule
+\texttt{MO370016Lean/Basic.lean} & Abelian groups, quotients, 2-term complexes, mapping cones & 380 \\
+\texttt{MO370016Lean/FunctorialCone.lean} & $H^{-1}$ vanishing and $H^0/H^1$ cone-to-quotient comparisons for $h_0$ & 207 \\
+\texttt{MO370016Lean/Obstruction.lean} & Chain-level perturbation data, explicit homotopy witness, liftability criteria, and $H^0$ invariance under liftable perturbations; full $\Delta$ quotient and $\Ext^1$ embedding not formalized & 177 \\
+\texttt{MO370016Lean/IntegerCounterexample.lean} & Theorem~\ref{thm:int_cex}: $\mathbb{Z}$-family ($n \ge 2$), $n$-torsion vs.\ torsion-free & 334 \\
+\texttt{MO370016Lean/LocalArtinianCounterexample.lean} & Theorem~\ref{thm:art_cex}: $\mathbb{F}_2[x]/(x^2)$ separation ($x = 0$ vs.\ $x \neq 0$) & 203 \\
+\texttt{MO370016Lean.lean} & Root module: canonical cone comparisons, liftability criteria, and counterexample invariants & 51 \\
+\midrule
+\textbf{Total Lean 4.36.0} & \textbf{14/14 \texttt{lake build}; axioms \texttt{[propext, Quot.sound]}} & \textbf{1,352} \\
+\texttt{verify\_mo370016.py} & 5 independent Python~3 suites (all passed) & 232 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+
+\paragraph{Formalization scope.}
+The Lean project is deliberately scoped to the explicit algebraic certificates and selected two-term-complex lemmas. It does not formalize the ambient derived category $D(R)$, the general equivalence between a morphism of distinguished triangles and the chain-homotopy data, the full quotient description of $\Delta(u,u')$, or the $\Ext^1$ embedding in Theorem~\ref{thm:delta}. Those general arguments are proved in this manuscript. The $\mathbb{F}_2[x]/(x^2)$ formalization records the underlying $\mathbb{F}_2$-vector spaces and the action of $x$, rather than constructing the full category of modules over that ring.
+\end{document}

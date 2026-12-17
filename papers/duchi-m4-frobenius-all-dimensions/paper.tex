@@ -1,0 +1,421 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\geometry{margin=2.4cm}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\title{\textbf{Complete Resolution of Duchi's $m=4$ Noncommutative AM--GM Conjecture under the Squared Frobenius Norm}}
+\author{Ximing Wang}
+\date{December 12, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve Duchi's norm-inside-expectation noncommutative arithmetic--geometric mean (AM--GM) conjecture at order $m = 4$ under the squared Frobenius (Hilbert--Schmidt) norm $\|\cdot\|_F^2$ for all tuple lengths $n \ge 4$, all matrix dimensions $d \ge 1$, and all general (arbitrary-rank) complex positive semidefinite (PSD) matrices $A_1,\dots,A_n \in \C^{d\times d}$:
+\[
+\frac{1}{n^4}\sum_{a,b,c,e=1}^{n} \|A_a A_b A_c A_e\|_F^2
+\;\ge\;
+\frac{(n-4)!}{n!}\sum_{\substack{a,b,c,e=1 \\ \text{distinct}}}^{n} \|A_a A_b A_c A_e\|_F^2.
+\]
+Our proof reveals a sharp positivity dichotomy at $n=4$ versus $n \ge 5$:
+\begin{enumerate}
+\item \textbf{All $n \ge 5$ (General Complex Hermitian Matrices):} Positivity is completely unnecessary. The inequality holds for all complex \emph{Hermitian} matrices $A_1,\dots,A_n \in \C^{d\times d}$ in every dimension $d \ge 1$, proved by an explicit, zero-slack, dimension-free degree-$4$ trace noncommutative sum-of-squares (ncSOS) identity across eight $S_n$-isotypic Hermitian/skew-Hermitian blocks with explicit rational $n$-parametric Gram matrices $G_b(n) \in \Q(n)^{m_b \times m_b}$, certified by exact rational Sylvester minors at $n=5$ and exact Sturm root bounds ($< 6$) for all $n \ge 6$.
+\item \textbf{$n = 4$ (General Complex PSD Matrices):} For all $d \ge 1$ and all $A_1,A_2,A_3,A_4 \succeq 0$, the inequality $6 S_{\mathrm{all}} \ge 64 S_{\mathrm{dist}}$ holds via an explicit, zero-slack, dimension-free PSD-weighted degree-$4$ trace ncSOS identity combining $14$ degree-$4$ blocks (max size $4$) with only four scalar $1 \times 1$ PSD-sandwich terms $\frac{1}{4}, 13, \frac{21}{4}, 109$ of the form $\|A_i^{1/2} F_3(A) A_i^{1/2}\|_F^2$, with exact rational entries (maximum denominator $576$) certified by exact rational Sylvester minors.
+\item \textbf{Sharpness at $n = 4$:} Positivity $A_i \succeq 0$ is strictly necessary at $n=4$. At $n=4, d=3$, the entrywise-nonnegative symmetric indefinite matrices $A_1 = E_{12}+E_{21}$, $A_2 = E_{13}+E_{31}$, $A_3 = E_{23}+E_{32}$, and $A_4 = \sqrt{2/3}\,I_3$ yield an exact relative violation $(\mathrm{LHS}-\mathrm{RHS})/\mathrm{RHS} = -1/9 < 0$.
+\end{enumerate}
+All three theorems are independently verified from scratch by a standalone SymPy/NumPy verification suite (\texttt{verify\_all.py}) with zero external solver dependencies. No Lean~4 formalization is included (\emph{not formalized in Lean~4}).
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+\subsection{Background and Prior Work}
+In their influential COLT~2012 study of random reshuffling versus with-replacement sampling in stochastic gradient descent, Recht and R\'e~\cite{RechtRe2012} formulated a family of noncommutative arithmetic--geometric mean (AM--GM) matrix inequalities. Alongside the norm-outside-expectation conjecture of Recht and R\'e—later disproved for $n=5$ by Lai and Lim~\cite{LaiLim2020}—John Duchi~\cite{RechtRe2012,IsraelKrahmerWard2016} posed the \emph{norm-inside-expectation} noncommutative AM--GM conjecture: for any $n \ge m \ge 1$, any unitarily invariant matrix norm $\||\cdot\||$, and any positive semidefinite (PSD) matrices $A_1,\dots,A_n \in \C^{d\times d}$,
+\begin{equation}\label{eq:duchi-general}
+\frac{1}{n^m}\sum_{i_1,\dots,i_m=1}^{n} \||A_{i_1}\cdots A_{i_m}\||^2
+\;\ge\;
+\frac{(n-m)!}{n!}\sum_{\substack{i_1,\dots,i_m=1 \\ \text{distinct}}}^{n} \||A_{i_1}\cdots A_{i_m}\||^2.
+\end{equation}
+(In the original formulation, the exponent on the norm is $1$ or $2$; for the Hilbert--Schmidt / Frobenius norm $\|\cdot\|_F$, the squared version $\|\cdot\|_F^2 = \tr((A_{i_1}\cdots A_{i_m})^* A_{i_1}\cdots A_{i_m})$ is a homogeneous degree-$2m$ trace polynomial.)
+
+For $m = 2$, \eqref{eq:duchi-general} is elementary; for $m = 3$, Israel, Krahmer, and Ward~\cite{IsraelKrahmerWard2016} and independently Sra~\cite{Sra2016} established~\eqref{eq:duchi-general} for every unitarily invariant norm via variants of the Araki--Lieb--Thirring inequality. Israel, Krahmer, and Ward explicitly highlighted $m \ge 4$ as the fundamental barrier~\cite{IsraelKrahmerWard2016}:
+\begin{quote}\small
+``Our proof uses a variant of the Araki--Lieb--Thirring inequality\ldots\ it remains an interesting open question whether the result extends to the case $m \ge 4$.'' \quad / \quad ``\,`Loopy' terms such as $\||A_1 A_2 A_3 A_2\||$ start to appear at $m = 4$.''
+\end{quote}
+In 2025, Georgiev, G\'omez-Serrano, Tao, and Wagner~\cite{GeorgievTao2025} (Section~28, Problem~6.47) again recorded the $m \ge 4$ case as open. In October~2026, Patel~\cite{Patel2026} proved only the rank-one, $n = m = 4$ special case using $4{,}096$ Bernstein polynomial certificates. Table~\ref{tab:prior-art} summarizes the prior state of the art versus the present work.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\begin{tabular}{@{}p{3.9cm}p{1.2cm}p{4.8cm}p{4.5cm}@{}}
+\toprule
+\textbf{Work} & \textbf{Order $m$} & \textbf{Scope ($n$, rank, norm)} & \textbf{Status / Method} \\
+\midrule
+Israel--Krahmer--Ward (2016)~\cite{IsraelKrahmerWard2016} & $m \le 3$ & All $n \ge m$, all $d$, all UI norms, PSD & Proved (ALT); $m \ge 4$ open \\
+Sra (2016)~\cite{Sra2016} & $m = 3$ & All $n \ge 3$, all $d$, all UI norms, PSD & Proved \\
+Lai--Lim (2020)~\cite{LaiLim2020} & Recht--R\'e & Norm-outside-expectation ($n=4,5$) & Disproved Recht--R\'e at $n=5$ \\
+Georgiev--Tao et al.\ (2025)~\cite{GeorgievTao2025} & $m \ge 4$ & General Duchi conjecture & Recorded open (Sec.\ 28) \\
+Patel (Oct.\ 2026)~\cite{Patel2026} & $m = 4$ & \emph{Only} $n=4$, rank-$1$ PSD, $\|\cdot\|_F^2$ & 4,096 Bernstein certificates \\
+\midrule
+\textbf{This paper (Theorems~\ref{thm:n-ge-5}--\ref{thm:n4-counter})} & $m = 4$ & \textbf{All $n \ge 4$, all $d \ge 1$, full-rank PSD} & \textbf{Exact rational ncSOS} \\
+ & & \textbf{+ all $n \ge 5$ general Hermitian ($\|\cdot\|_F^2$)} & \textbf{+ sharp $n=4$ dichotomy} \\
+\bottomrule
+\end{tabular}
+\caption{Comparison of prior results on Duchi's noncommutative AM--GM conjecture with the present work.}
+\label{tab:prior-art}
+\end{table}
+
+\subsection{Main Theorems}
+For any $n \ge 4$ and any matrices $A_1,\dots,A_n \in \C^{d\times d}$, define the degree-$8$ trace polynomials
+\[
+S_{\mathrm{all}}(A) \coloneqq \sum_{a,b,c,e=1}^{n} \|A_a A_b A_c A_e\|_F^2,
+\qquad
+S_{\mathrm{dist}}(A) \coloneqq \sum_{\substack{a,b,c,e=1 \\ \text{distinct}}}^{n} \|A_a A_b A_c A_e\|_F^2.
+\]
+Clearing the positive denominators $n^4$ and $n(n-1)(n-2)(n-3)$ in~\eqref{eq:duchi-general} for $m=4$ under $\|\cdot\|_F^2$ yields the equivalent polynomial inequality
+\begin{equation}\label{eq:duchi-m4-cleared}
+\Delta_n(A) \;\coloneqq\; (n-1)(n-2)(n-3)\,S_{\mathrm{all}}(A) - n^3\,S_{\mathrm{dist}}(A) \;\ge\; 0.
+\end{equation}
+
+\begin{theorem}[Unconditional Hermitian Theorem for All $n \ge 5$]\label{thm:n-ge-5}
+For every integer $n \ge 5$, every dimension $d \ge 1$, and every $n$-tuple of complex Hermitian matrices $A_1,\dots,A_n \in \C^{d\times d}$ (with no positive semidefiniteness assumption),
+\[
+(n-1)(n-2)(n-3)\sum_{a,b,c,e=1}^{n} \|A_a A_b A_c A_e\|_F^2
+\;\ge\;
+n^3 \sum_{\substack{a,b,c,e=1 \\ \text{distinct}}}^{n} \|A_a A_b A_c A_e\|_F^2.
+\]
+Moreover, $\Delta_n(A)$ admits an explicit, zero-slack, dimension-free degree-$4$ trace sum-of-squares decomposition over eight $S_n$-isotypic Hermitian/skew-Hermitian blocks with exact rational $n$-parametric Gram matrices $G_b(n) \in \Q(n)^{m_b \times m_b}$ that are positive semidefinite for every integer $n \ge 5$.
+\end{theorem}
+
+\begin{theorem}[Complete PSD Theorem for $n = 4$]\label{thm:n4-psd}
+For $n = 4$, every dimension $d \ge 1$, and every $4$-tuple of complex positive semidefinite matrices $A_1,A_2,A_3,A_4 \in \C^{d\times d}$,
+\[
+6\sum_{a,b,c,e=1}^{4} \|A_a A_b A_c A_e\|_F^2
+\;\ge\;
+64\sum_{\sigma \in S_4} \|A_{\sigma(1)} A_{\sigma(2)} A_{\sigma(3)} A_{\sigma(4)}\|_F^2.
+\]
+Moreover, $\Delta_4(A) = 6 S_{\mathrm{all}}(A) - 64 S_{\mathrm{dist}}(A)$ admits an explicit, zero-slack, dimension-free PSD-weighted degree-$4$ trace sum-of-squares decomposition over $14$ degree-$4$ blocks (maximum size $4$) plus four scalar $1 \times 1$ PSD-sandwich terms $\frac{1}{4}, 13, \frac{21}{4}, 109$ of the form $\|A_i^{1/2} F_3(A) A_i^{1/2}\|_F^2$, with exact rational Gram matrices (maximum entry denominator $576$) that are strictly positive definite.
+\end{theorem}
+
+\begin{corollary}[Complete Resolution for All $n \ge 4$ and All Dimensions $d \ge 1$]\label{cor:all-n}
+Duchi's $m = 4$ norm-inside-expectation noncommutative AM--GM conjecture~\eqref{eq:duchi-general} holds under the squared Frobenius norm $\|\cdot\|_F^2$ for every $n \ge 4$, every dimension $d \ge 1$, and all general (arbitrary-rank) complex positive semidefinite matrices $A_1,\dots,A_n \in \C^{d\times d}$.
+\end{corollary}
+
+\begin{theorem}[Sharp $n = 4$ Positivity Dichotomy]\label{thm:n4-counter}
+At $n = 4$ and $d = 3$, the four entrywise-nonnegative real symmetric (indefinite) matrices
+\[
+A_1 = \begin{pmatrix}0&1&0\\1&0&0\\0&0&0\end{pmatrix},\quad
+A_2 = \begin{pmatrix}0&0&1\\0&0&0\\1&0&0\end{pmatrix},\quad
+A_3 = \begin{pmatrix}0&0&0\\0&0&1\\0&1&0\end{pmatrix},\quad
+A_4 = \sqrt{\frac{2}{3}}\,I_3
+\]
+satisfy $S_{\mathrm{all}}(A) = \frac{4096}{27}$ and $S_{\mathrm{dist}}(A) = 16$, so that
+\[
+\frac{6 S_{\mathrm{all}}(A) - 64 S_{\mathrm{dist}}(A)}{64 S_{\mathrm{dist}}(A)} = -\frac{1}{9} < 0.
+\]
+Consequently, positive semidefiniteness $A_i \succeq 0$ is strictly necessary at $n = 4$ (and the PSD-weighted sandwich terms in Theorem~\ref{thm:n4-psd} are indispensable), whereas positivity is completely unnecessary for every $n \ge 5$.
+\end{theorem}
+
+\section{Dimension-Free Trace Polynomials and $S_n$-Equivariant ncSOS}
+
+Let $A = (A_1,\dots,A_n)$ be an $n$-tuple of complex Hermitian $d \times d$ matrices. For any word $w = (i_1,\dots,i_L) \in [n]^L$, write $A_w \coloneqq A_{i_1}\cdots A_{i_L}$ and $w^{\mathrm{rev}} \coloneqq (i_L,\dots,i_1)$, so that $(A_w)^* = A_{w^{\mathrm{rev}}}$. Because $\tr(X^* Y) = \tr(Y^* X)$ for real linear combinations of words whose trace is real, and $\tr(A_w)$ is invariant under cyclic shifts of $w$ as well as under $w \mapsto w^{\mathrm{rev}}$ (after taking real parts, and identically for any $S_n$-averaged real symmetric combination), every $S_n$-invariant trace polynomial of degree $8$ is uniquely represented as a linear combination of \emph{canonical trace orbits} $[w]$ (the lexicographically minimal relabeling of $w$ over all cyclic shifts and reversal).
+
+\begin{lemma}[Dimension-Free Trace Sum-of-Squares]\label{lem:ncsos}
+Let $v_1(A),\dots,v_m(A)$ be real linear combinations of noncommutative words in $A_1,\dots,A_n$, and let $G \in \R^{m\times m}$ be a real symmetric positive semidefinite matrix.
+\begin{enumerate}
+\item \emph{(Hermitian ncSOS)} For every $d \ge 1$ and all Hermitian $A_1,\dots,A_n \in \C^{d\times d}$,
+\[
+\mathcal{Q}_{G,v}(A) \;\coloneqq\; \frac{1}{n!}\sum_{g \in S_n} \sum_{p,q=1}^{m} G_{pq}\,\RePart\tr\!\big((g v_p(A))^*\,(g v_q(A))\big) \;\ge\; 0.
+\]
+\item \emph{(PSD-Weighted Sandwich ncSOS)} If in addition $A_1,\dots,A_n \succeq 0$ and $k \in [n]$ is a fixed index, then
+\[
+\mathcal{Q}^{(k)}_{G,v}(A) \;\coloneqq\; \frac{1}{n!}\sum_{g \in S_n} \sum_{p,q=1}^{m} G_{pq}\,\RePart\tr\!\big(A_{g(k)}\,(g v_p(A))^*\,A_{g(k)}\,(g v_q(A))\big) \;\ge\; 0.
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Write the spectral decomposition $G = \sum_{r=1}^{m} \lambda_r u^{(r)} (u^{(r)})^T$ with $\lambda_r \ge 0$ and $u^{(r)} \in \R^m$. For each $g \in S_n$, setting $F_{g,r}(A) \coloneqq \sum_{p=1}^{m} u^{(r)}_p\,g v_p(A)$ gives
+\[
+\sum_{p,q=1}^{m} G_{pq}\,\RePart\tr\!\big((g v_p(A))^*(g v_q(A))\big)
+= \sum_{r=1}^{m} \lambda_r \|F_{g,r}(A)\|_F^2 \ge 0.
+\]
+When $A_{g(k)} \succeq 0$, let $A_{g(k)}^{1/2}$ be its unique Hermitian PSD square root. By cyclicity of trace,
+\[
+\tr\!\big(A_{g(k)} F_{g,r}(A)^* A_{g(k)} F_{g,r}(A)\big)
+= \tr\!\big((A_{g(k)}^{1/2} F_{g,r}(A) A_{g(k)}^{1/2})^*(A_{g(k)}^{1/2} F_{g,r}(A) A_{g(k)}^{1/2})\big)
+= \|A_{g(k)}^{1/2} F_{g,r}(A) A_{g(k)}^{1/2}\|_F^2 \ge 0. \qedhere
+\]
+\end{proof}
+
+Notice that both identities in Lemma~\ref{lem:ncsos} are \emph{purely algebraic in the noncommutative free $*$-algebra} and therefore hold uniformly in every matrix dimension $d \ge 1$. Moreover, because every term in $\Delta_n(A)$ has even degree in each letter $A_i$ (the target is $\Z_2^n$-invariant under sign flips $A_i \mapsto -A_i$), degree-$4$ blocks decouple cleanly by the \emph{odd-letter support} of their words: $0$-odd words (every letter appears with even multiplicity) and $2$-odd words (exactly two letters appear with odd multiplicity). For a PSD sandwich with $A_0$ on both sides, $\tr(A_0 w_1^* A_0 w_2)$ has even parity in every letter whenever $w_1, w_2$ share the same odd-letter support; at $n=4$, it turns out that only the $1$-odd support $\{0\}$ is required!
+
+\section{Proof of Theorem~\ref{thm:n-ge-5} (All $n \ge 5$, General Hermitian)}
+
+\subsection{The Eight $S_n$-Isotypic Hermitian/Skew-Hermitian Blocks}
+We index the $n$ matrices by $\{0,1,\dots,n-1\}$ and define $W_{ij} \coloneqq A_i A_j^2 A_i$ and $V_{ij} \coloneqq A_i^2 A_j^2$. For $i \in \{0,\dots,n-1\}$, set
+\[
+W_r(i) \coloneqq \sum_{j \ne i} W_{ij},\quad
+W_c(i) \coloneqq \sum_{j \ne i} W_{ji},\quad
+V_r(i) \coloneqq \sum_{j \ne i} V_{ij},\quad
+V_c(i) \coloneqq \sum_{j \ne i} V_{ji},
+\]
+and $V_p(i) \coloneqq V_r(i) + V_c(i)$, $V_m(i) \coloneqq V_r(i) - V_c(i)$.
+
+\paragraph{$0$-odd blocks (3 blocks, sizes $4, 1, 1$).}
+\begin{itemize}
+\item \texttt{0\_std\_H} ($m=4$, averaged over ordered distinct pairs $(i,j)$):
+\[
+\mathbf{v}_{\texttt{0\_std\_H}}(i,j) = \big(A_i^4 - A_j^4,\; W_r(i)-W_r(j),\; W_c(i)-W_c(j),\; V_p(i)-V_p(j)\big).
+\]
+\item \texttt{0\_std\_S} ($m=1$, averaged over ordered distinct pairs $(i,j)$): $v_{\texttt{0\_std\_S}}(i,j) = V_m(i) - V_m(j)$.
+\item \texttt{0\_skew\_S} ($m=1$, averaged over ordered distinct triples $(i,j,k)$):
+\[
+v_{\texttt{0\_skew\_S}}(i,j,k) = (V_{ij}-V_{ji}) + (V_{jk}-V_{kj}) + (V_{ki}-V_{ik}).
+\]
+\end{itemize}
+
+\paragraph{$2$-odd tied Hermitian/skew-Hermitian blocks (5 blocks, sizes $3, 2, 1, 2, 1$).}
+A crucial structural feature of $2$-odd words on $\{a,b\}$ is that taking the adjoint reverses word order and hence exchanges $(a,b)$ with $(b,a)$ (e.g.\ $(A_c^2 A_a A_b)^* = A_b A_a A_c^2$). To preserve exact positivity while canceling opposite-sign cross orbits, we tie each $(S_2(\{a,b\})\text{-even, Hermitian})$ copy with its partner $(S_2(\{a,b\})\text{-odd, skew-Hermitian})$ copy under the \emph{same} Gram matrix $G_b(n)$, and similarly tie $(+,\text{Skew})$ with $(-,\text{Herm})$.
+
+For ordered distinct $(a,b)$, let $\Sigma_{ab} \coloneqq \sum_{c \notin \{a,b\}} A_c^2$ and set:
+\begin{align*}
+\mathbf{v}^{(1)}_{\texttt{2\_triv\_4r}}(a,b) &= \big((A_a^3 A_b + A_b A_a^3)+(A_b^3 A_a + A_a A_b^3),\\
+&\qquad (\Sigma_{ab}A_aA_b+A_bA_a\Sigma_{ab})+(\Sigma_{ab}A_bA_a+A_aA_b\Sigma_{ab}),\; A_a\Sigma_{ab}A_b+A_b\Sigma_{ab}A_a\big),\\
+\mathbf{v}^{(2)}_{\texttt{2\_triv\_4r}}(a,b) &= \big((A_a^3 A_b - A_b A_a^3)-(A_b^3 A_a - A_a A_b^3),\\
+&\qquad (\Sigma_{ab}A_aA_b-A_bA_a\Sigma_{ab})-(\Sigma_{ab}A_bA_a-A_aA_b\Sigma_{ab}),\; A_a\Sigma_{ab}A_b-A_b\Sigma_{ab}A_a\big),\\
+\mathbf{v}^{(1)}_{\texttt{2\_triv\_3r}}(a,b) &= \big((A_a^3 A_b - A_b A_a^3)+(A_b^3 A_a - A_a A_b^3),\; (\Sigma_{ab}A_aA_b-A_bA_a\Sigma_{ab})+(\Sigma_{ab}A_bA_a-A_aA_b\Sigma_{ab})\big),\\
+\mathbf{v}^{(2)}_{\texttt{2\_triv\_3r}}(a,b) &= \big((A_a^3 A_b + A_b A_a^3)-(A_b^3 A_a + A_a A_b^3),\; (\Sigma_{ab}A_aA_b+A_bA_a\Sigma_{ab})-(\Sigma_{ab}A_bA_a+A_aA_b\Sigma_{ab})\big),\\
+v^{(1)}_{\texttt{2\_triv\_a2ba}}(a,b) &= (A_a^2 A_b A_a - A_a A_b A_a^2) + (A_b^2 A_a A_b - A_b A_a A_b^2),\\
+v^{(2)}_{\texttt{2\_triv\_a2ba}}(a,b) &= (A_a^2 A_b A_a + A_a A_b A_a^2) - (A_b^2 A_a A_b + A_b A_a A_b^2).
+\end{align*}
+Finally, for ordered distinct $4$-tuples $(a,b,c,e)$, let $D_{ce} \coloneqq A_c^2 - A_e^2$ and set:
+\begin{align*}
+\mathbf{v}^{(1)}_{\texttt{2\_std\_2}}(a,b,c,e) &= \big((D_{ce}A_aA_b+A_bA_aD_{ce})+(D_{ce}A_bA_a+A_aA_bD_{ce}),\; A_a D_{ce} A_b + A_b D_{ce} A_a\big),\\
+\mathbf{v}^{(2)}_{\texttt{2\_std\_2}}(a,b,c,e) &= \big((D_{ce}A_aA_b-A_bA_aD_{ce})-(D_{ce}A_bA_a-A_aA_bD_{ce}),\; A_a D_{ce} A_b - A_b D_{ce} A_a\big),\\
+v^{(1)}_{\texttt{2\_std\_1}}(a,b,c,e) &= (D_{ce}A_aA_b-A_bA_aD_{ce})+(D_{ce}A_bA_a-A_aA_bD_{ce}),\\
+v^{(2)}_{\texttt{2\_std\_1}}(a,b,c,e) &= (D_{ce}A_aA_b+A_bA_aD_{ce})-(D_{ce}A_bA_a+A_aA_bD_{ce}).
+\end{align*}
+
+\subsection{Exact Rational $n$-Parametric Gram Matrices}
+Define the eight symmetric matrices $G_b(n) \in \Q(n)^{m_b \times m_b}$ explicitly as follows:
+
+\paragraph{1. Block \texttt{0\_std\_H} ($4\times 4$):}
+\begin{align*}
+G_{00} &= \frac{n(n-1)(n-2)(n-3)}{2},\\
+G_{01} &= \frac{1499n^4 - 21498n^3 + 83034n^2 - 80649n + 17316}{256(n-3)},\\
+G_{02} &= \frac{64n^5 - 896n^4 + 4571n^3 - 22824n^2 + 62721n - 17316}{256(n-3)},\\
+G_{03} &= -\frac{2774n^5 - 37472n^4 + 157970n^3 - 205823n^2 + 28678n + 11664}{1024(n-3)(n-2)},\\
+G_{11} &= \frac{8n^5 - 80n^4 + 428n^3 - 646n^2 - 1087n + 729}{16(n-3)},\\
+G_{12} &= \frac{64n^4 - 128n^3 + 512n^2 - 1271n + 972}{128},\\
+G_{13} &= -\frac{268n^4 - 3230n^3 + 13599n^2 - 21609n + 4284}{256(n-3)(n-2)}, \qquad G_{23} = -G_{13},\\
+G_{22} &= \frac{n(128n^4 - 256n^3 - 3671n^2 + 11919n - 2638)}{128(n-3)},\\
+G_{33} &= \frac{896n^5 - 11874n^4 + 50494n^3 - 72529n^2 + 28922n - 11664}{1024(n-3)(n-2)}.
+\end{align*}
+
+\paragraph{2. Scalar blocks \texttt{0\_std\_S} and \texttt{0\_skew\_S} ($1\times 1$ each):}
+\begin{align*}
+G_{\texttt{0\_std\_S}}(n) &= \frac{640n^5 - 1762n^4 - 3858n^3 - 1511n^2 + 29406n - 11664}{1024n(n-3)},\\
+G_{\texttt{0\_skew\_S}}(n) &= \frac{n(n-2)(256n^4 - 512n^3 - 8366n^2 + 29560n - 8627)}{768(n-3)}.
+\end{align*}
+
+\paragraph{3. Block \texttt{2\_triv\_4r} ($3\times 3$, exact rank $2$):}
+\begin{align*}
+G_{00} &= \frac{(n-2)(64n^5 - 1648n^4 + 13869n^3 - 39243n^2 + 20293n - 5832)}{1024(n-3)},\\
+G_{01} &= \frac{n(669n^3 - 9317n^2 + 31156n - 10116)}{1024(n-3)},\\
+G_{02} &= -\frac{64n^5 - 979n^4 + 4552n^3 - 8087n^2 + 10177n - 5832}{512(n-3)},\\
+G_{11} &= \frac{n(384n^4 - 5115n^3 + 27151n^2 - 57658n + 14400)}{1024(n-3)(n-2)},\\
+G_{12} &= -\frac{n(192n^4 - 2223n^3 + 8917n^2 - 13251n + 2142)}{256(n-3)(n-2)},\\
+G_{22} &= \frac{448n^5 - 5425n^4 + 22386n^3 - 34589n^2 + 14461n - 5832}{256(n-3)(n-2)}.
+\end{align*}
+
+\paragraph{4. Remaining four $2$-odd blocks (\texttt{2\_triv\_3r}, \texttt{2\_triv\_a2ba}, \texttt{2\_std\_2}, \texttt{2\_std\_1}):}
+\begin{align*}
+G_{\texttt{2\_triv\_3r}}(n) &= \begin{pmatrix}
+\dfrac{n^2(192n^3 - 304n^2 - 1619n + 2764)}{1024} & -\dfrac{n(133n^4 - 4195n^3 + 22592n^2 - 29210n + 11664)}{1024(n-3)(n-2)} \\[10pt]
+-\dfrac{n(133n^4 - 4195n^3 + 22592n^2 - 29210n + 11664)}{1024(n-3)(n-2)} & \dfrac{n(256n^3 - 5947n + 456)}{1024}
+\end{pmatrix},\\
+G_{\texttt{2\_triv\_a2ba}}(n) &= \frac{n(64n^4 - 128n^3 + 512n^2 - 1271n + 972)}{512},\\
+G_{\texttt{2\_std\_2}}(n) &= \frac{n^2}{1024}\begin{pmatrix}
+32n^4 - 608n^3 + 3880n^2 - 8590n + 2285 & 116n^2 - 868n + 1631 \\
+116n^2 - 868n + 1631 & 1024n^2 - 5722n + 3351
+\end{pmatrix},\\
+G_{\texttt{2\_std\_1}}(n) &= \frac{n^2(96n^4 - 608n^3 + 17n^2 + 3329n - 353)}{1024}.
+\end{align*}
+
+\subsection{Symbolic Identity and Exact Positivity Certification}
+\begin{proof}[Proof of Theorem~\ref{thm:n-ge-5}]
+The proof consists of two exact algebraic verifications, both performed symbolically over $\Q(n)$ in \texttt{verify\_all.py} (Suite~1):
+
+\textbf{Step 1 (Exact Symbolic Trace Identity).} Expanding the $S_n$-averaged sum of the eight blocks (with both tied copies included for each of the five $2$-odd blocks) into the $28$ canonical degree-$8$ trace orbits yields a polynomial identity in $\Q(n)$: for every orbit $[w]$, the coefficient on the right-hand side equals the exact coefficient of $[w]$ in $\Delta_n(A) = (n-1)(n-2)(n-3)S_{\mathrm{all}}(A) - n^3 S_{\mathrm{dist}}(A)$ identically for all $n$.
+
+\textbf{Step 2 (Exact Positive Semidefiniteness for All $n \ge 5$).}
+First, direct rational matrix multiplication confirms the exact scalar nullspace identity (arising from the equality case $A_0 = A_1 = \dots = A_{n-1} = I$):
+\[
+G_{\texttt{2\_triv\_4r}}(n)\,\begin{pmatrix}1 \\ n-2 \\ (n-2)/2\end{pmatrix} = \begin{pmatrix}0 \\ 0 \\ 0\end{pmatrix}
+\qquad \text{identically in } \Q(n).
+\]
+Hence $G_{\texttt{2\_triv\_4r}}(n) \succeq 0$ if and only if its $2 \times 2$ leading principal submatrix $G_{\texttt{2\_triv\_4r}}[0{:}2, 0{:}2](n)$ is positive definite. Together with the other seven blocks, this gives $14$ leading principal minors $M_1(n),\dots,M_{14}(n) \in \Q(n)$ (sizes $4, 1, 1, 2, 2, 1, 2, 1$).
+\begin{itemize}
+\item At $n = 5$, direct exact rational evaluation confirms $M_k(5) > 0$ for all $k = 1,\dots,14$.
+\item For all $n \ge 6$, write each reduced rational function $M_k(n) = P_k(n)/Q_k(n)$ with positive leading coefficients in $Q_k$. Every $P_k$ and $Q_k$ has strictly positive leading coefficient, and exact Sturm real-root isolation (\texttt{sympy.real\_roots}) proves that every real root of every $P_k$ and $Q_k$ satisfies $r < 6$ (the largest real root across all $14$ minors is $r_{\max} \approx 5.944552 < 6$).
+\end{itemize}
+By Sylvester's criterion, all eight Gram matrices $G_b(n)$ are positive semidefinite for every integer $n \ge 5$. Applying Lemma~\ref{lem:ncsos}(1) yields $\Delta_n(A) \ge 0$ for all $n \ge 5$, all $d \ge 1$, and all complex Hermitian matrices $A_1,\dots,A_n \in \C^{d\times d}$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:n4-psd} ($n = 4$, General Complex PSD)}
+
+At $n = 4$, Theorem~\ref{thm:n4-counter} shows that $\Delta_4(A) = 6 S_{\mathrm{all}}(A) - 64 S_{\mathrm{dist}}(A)$ cannot be written as an unweighted Hermitian ncSOS. Remarkably, adjoining just \emph{four scalar $1 \times 1$ PSD-weighted sandwich squares} of the form $\|A_0^{1/2} F_3(A) A_0^{1/2}\|_F^2$ suffices to make the $S_4$-equivariant ncSOS strictly feasible with small exact rational entries!
+
+\subsection{Block Decomposition at $n = 4$}
+Every word appearing in our $n = 4$ basis contains at least one adjacent repeated letter (e.g., $A_a^4, A_a^2 A_b^2, A_a A_b^2 A_a$, dropping alternating words such as $A_a A_b A_a A_b$ and $A_j A_0 A_j$).
+\begin{enumerate}
+\item \textbf{$0$-odd degree-$4$ blocks (6 blocks under $S_4 \times \Z_2^{\mathrm{rev}}$, sizes $2, 4, 2, 1, 1, 1$):}
+  \begin{itemize}
+  \item \texttt{d4\_0\_H\_triv} ($m=2$): $\big(3\sum_a A_a^4 - \sum_{a\ne b} A_a^2 A_b^2,\; \sum_{a\ne b}(A_a^2 A_b^2 - A_a A_b^2 A_a)\big)$, obtained by projecting out the $A_i = I$ equality nullspace.
+  \item \texttt{d4\_0\_H\_std} ($m=4$), \texttt{d4\_0\_H\_two} ($m=2$), \texttt{d4\_0\_H\_sstd} ($m=1$), \texttt{d4\_0\_S\_std} ($m=1$), \texttt{d4\_0\_S\_sstd} ($m=1$): standard, $2$-dimensional, and sign-standard $S_4$-irrep rows on Hermitian/skew-Hermitian $0$-odd words with an adjacent repeated letter.
+  \end{itemize}
+\item \textbf{$2$-odd degree-$4$ blocks (8 blocks under $S_2(\{0,1\}) \times S_2(\{2,3\}) \times \Z_2^{\mathrm{rev}}$, sizes $3,3,2,1,3,3,1,2$):}
+  Named \texttt{d4\_01\_$\sigma_{01}\sigma_{23}\tau$} for $\sigma_{01},\sigma_{23}\in\{\texttt{P},\texttt{M}\}$ and $\tau \in \{\texttt{H},\texttt{S}\}$, restricted to adjacent-pair words with odd-letter support $\{0,1\}$, with the $1$-dimensional $A_i = I$ equality nullspace projected out in \texttt{d4\_01\_PPH} and \texttt{d4\_01\_MPS}.
+\item \textbf{Four scalar $1 \times 1$ PSD-weighted sandwich blocks (\texttt{w00\_0\_*}, weight $A_0$ on both sides):}
+  \begin{align*}
+  F_{\texttt{H\_triv}}(A) &= 6 A_0^3 - \sum_{j=1}^{3} (A_0 A_j^2 + A_j^2 A_0), & c_{\texttt{H\_triv}} &= \frac{1}{4},\\
+  F_{\texttt{S\_triv}}(A) &= \sum_{j=1}^{3} (A_0 A_j^2 - A_j^2 A_0), & c_{\texttt{S\_triv}} &= 13,\\
+  F_{\texttt{H\_std}}(A)  &= (A_0 A_1^2 + A_1^2 A_0) - (A_0 A_2^2 + A_2^2 A_0), & c_{\texttt{H\_std}} &= \frac{21}{4},\\
+  F_{\texttt{S\_std}}(A)  &= (A_0 A_1^2 - A_1^2 A_0) - (A_0 A_2^2 - A_2^2 A_0), & c_{\texttt{S\_std}} &= 109.
+  \end{align*}
+\end{enumerate}
+
+\subsection{Exact Rational Certificate and Proof}
+\begin{proof}[Proof of Theorem~\ref{thm:n4-psd}]
+The complete exact rational Gram matrices $G_b^{(4)} \in \Q^{m_b \times m_b}$ for all $18$ blocks (maximum entry denominator $576$) are embedded verbatim in \texttt{verify\_all.py} (Suite~2). Table~\ref{tab:n4-minors} lists the exact rational leading principal minors of all $18$ blocks. Every leading principal minor is strictly positive in exact rational arithmetic (Sylvester's criterion), so every $G_b^{(4)} \succ 0$. Expanding the $S_4$-averaged sum of all $18$ blocks into the $30$ canonical degree-$8$ trace orbits on $4$ letters matches $6 S_{\mathrm{all}}(A) - 64 S_{\mathrm{dist}}(A)$ with exact symbolic residual $0$ on every orbit. Applying Lemma~\ref{lem:ncsos}(1)--(2) completes the proof for all $d \ge 1$ and all $A_1,A_2,A_3,A_4 \succeq 0$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lcl@{}}
+\toprule
+\textbf{Block} & \textbf{Size $m$} & \textbf{Exact Rational Leading Principal Minors (all $> 0$)} \\
+\midrule
+\texttt{d4\_0\_H\_triv}  & 2 & $115/576,\; 19423/110592$ \\
+\texttt{d4\_0\_H\_std}   & 4 & $125/32,\; 78469/4096,\; 37182585/131072,\; 29091073031/67108864$ \\
+\texttt{d4\_0\_H\_two}   & 2 & $259/48,\; 31693/12288$ \\
+\texttt{d4\_0\_H\_sstd}  & 1 & $95/4$ \\
+\texttt{d4\_0\_S\_std}   & 1 & $5/2$ \\
+\texttt{d4\_0\_S\_sstd}  & 1 & $19/4$ \\
+\texttt{d4\_01\_PPH}, \texttt{MPS} & 3 & $13/4,\; 39/8,\; 177/16$ \\
+\texttt{d4\_01\_PPS}, \texttt{MPH} & 3 & $79/4,\; 3237/16,\; 128417/64$ \\
+\texttt{d4\_01\_PMH}, \texttt{MMS} & 2 & $31,\; 2315/16$ \\
+\texttt{d4\_01\_PMS}, \texttt{MMH} & 1 & $5/4$ \\
+\texttt{w00\_0\_H\_triv} (PSD) & 1 & $1/4$ \\
+\texttt{w00\_0\_S\_triv} (PSD) & 1 & $13$ \\
+\texttt{w00\_0\_H\_std}  (PSD) & 1 & $21/4$ \\
+\texttt{w00\_0\_S\_std}  (PSD) & 1 & $109$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact rational Sylvester certification of all $18$ blocks in the $n=4$ PSD ncSOS identity (maximum entry denominator $576$, minimum numerical eigenvalue $+0.1995$).}
+\label{tab:n4-minors}
+\end{table}
+
+\section{Proof of Theorem~\ref{thm:n4-counter} (Sharp $n = 4$ Positivity Dichotomy)}
+
+\begin{proof}[Proof of Theorem~\ref{thm:n4-counter}]
+Let $A_1 = E_{12}+E_{21}$, $A_2 = E_{13}+E_{31}$, $A_3 = E_{23}+E_{32}$, and $A_4 = s I_3$ with $s = \sqrt{2/3}$. Each $A_i$ is real symmetric and entrywise nonnegative (though $A_1,A_2,A_3$ have eigenvalues $\{-1,0,1\}$ and are indefinite).
+
+\textbf{Distinct products ($S_{\mathrm{dist}}$).} For any permutation $\sigma \in S_4$, one factor is $A_4 = s I_3$ and the remaining three factors are a permutation of $(A_1, A_2, A_3)$. Explicitly,
+\[
+A_1 A_2 = E_{23},\qquad A_1 A_2 A_3 = E_{22},
+\]
+which has $\|A_1 A_2 A_3\|_F^2 = 1$. By symmetry of the three transpositions on $\{1,2,3\}$ and reversal invariance, every permutation of $(A_1, A_2, A_3)$ has squared Frobenius norm $1$. Since there are $4! = 24$ permutations and the scalar $s$ appears once per product (contributing $s^2 = 2/3$),
+\[
+S_{\mathrm{dist}}(A) = 24 \cdot s^2 \cdot 1 = 24 \cdot \frac{2}{3} = 16.
+\]
+
+\textbf{All products ($S_{\mathrm{all}}$).} Group the $4^4 = 256$ tuples by the number $k \in \{0,1,2,3,4\}$ of occurrences of $A_4 = s I_3$:
+\begin{itemize}
+\item $k = 4$: $1$ word ($A_4^4 = s^4 I_3$), contributing $s^8 \cdot 3 = \frac{16}{81}\cdot 3 = \frac{16}{27}$.
+\item $k = 3$: $\binom{4}{3}\cdot 3 = 12$ words, each of norm-squared $s^6 \|A_i\|_F^2 = \frac{8}{27}\cdot 2 = \frac{16}{27}$, contributing $12\cdot\frac{16}{27} = \frac{192}{27}$.
+\item $k = 2$: $\binom{4}{2} = 6$ positions for $A_4$; among the $9$ pairs $(A_i, A_j)$ ($i,j\in\{1,2,3\}$), the $3$ diagonal pairs have $A_i^2$ with $\|A_i^2\|_F^2 = 2$ and the $6$ off-diagonal pairs have $\|A_i A_j\|_F^2 = 1$, giving $\sum_{i,j}\|A_i A_j\|_F^2 = 12$. Thus $k=2$ contributes $6 \cdot s^4 \cdot 12 = 6\cdot\frac{4}{9}\cdot 12 = 32 = \frac{864}{27}$.
+\item $k = 1$: $\binom{4}{1} = 4$ positions for $A_4$; among the $27$ triples from $\{A_1,A_2,A_3\}$, direct enumeration (verified in Suite~3 of \texttt{verify\_all.py}) gives $\sum_{i,j,\ell \in \{1,2,3\}} \|A_i A_j A_\ell\|_F^2 = 30$. Thus $k=1$ contributes $4 \cdot s^2 \cdot 30 = 4\cdot\frac{2}{3}\cdot 30 = 80 = \frac{2160}{27}$.
+\item $k = 0$: among the $81$ length-$4$ words from $\{A_1,A_2,A_3\}$, direct enumeration gives $\sum \|A_i A_j A_\ell A_r\|_F^2 = 32 = \frac{864}{27}$.
+\end{itemize}
+Summing all five regimes yields
+\[
+S_{\mathrm{all}}(A) = \frac{16 + 192 + 864 + 2160 + 864}{27} = \frac{4096}{27},
+\]
+whence
+\[
+6 S_{\mathrm{all}}(A) - 64 S_{\mathrm{dist}}(A) = \frac{8192}{9} - 1024 = -\frac{1024}{9} < 0,
+\qquad
+\frac{6 S_{\mathrm{all}}(A) - 64 S_{\mathrm{dist}}(A)}{64 S_{\mathrm{dist}}(A)} = -\frac{1}{9}. \qedhere
+\]
+\end{proof}
+
+\section{Independent Verification and Open Directions}
+
+The standalone Python script \texttt{verify\_all.py} (requiring only \texttt{sympy} and \texttt{numpy}, with zero external solver or data dependencies) independently verifies all three theorems in approximately $7$ seconds:
+\begin{itemize}
+\item \textbf{Suite~1 (Theorem~\ref{thm:n-ge-5}):} Exact symbolic $0=0$ identity across all $28$ trace orbits for symbolic $n$; exact rational Sylvester's criterion at $n=5$ and exact Sturm real-root isolation ($r_{\max} \approx 5.944552 < 6$) across all $14$ minors for all $n \ge 6$; and direct complex Hermitian/PSD matrix evaluation for $(n,d) \in \{(5,2),(5,3),(6,3),(6,4),(7,3)\}$ with relative error $\le 1.28 \times 10^{-15}$.
+\item \textbf{Suite~2 (Theorem~\ref{thm:n4-psd}):} Exact symbolic $0=0$ identity across all $30$ trace orbits at $n=4$; exact rational Sylvester's criterion on all $18$ blocks (max denominator $576$); and direct complex full-rank PSD evaluation for $d \in \{2,3,4\}$ with relative error $\le 9.36 \times 10^{-16}$.
+\item \textbf{Suite~3 (Theorem~\ref{thm:n4-counter}):} Exact symbolic rational evaluation confirming $S_{\mathrm{all}} = 4096/27$, $S_{\mathrm{dist}} = 16$, and relative violation $-1/9$.
+\end{itemize}
+
+\paragraph{Formalization status.} No Lean~4 formalization is included (\emph{not formalized in Lean~4}).
+
+\paragraph{Open directions.} Two natural extensions remain open: (i) extending Duchi's $m=4$ conjecture from the squared Frobenius norm $\|\cdot\|_F^2$ to general Schatten $p$-norms ($p \ne 2$) and the operator norm, and (ii) resolving $m \ge 5$ under $\|\cdot\|_F^2$ via higher-degree $S_n$-equivariant trace ncSOS.
+
+\begin{thebibliography}{9}
+
+\bibitem{RechtRe2012}
+B.~Recht and C.~R\'e,
+\emph{Toward a noncommutative arithmetic-geometric mean inequality: conjectures, case-studies, and consequences},
+Proceedings of the 25th Annual Conference on Learning Theory (COLT 2012), JMLR Workshop and Conference Proceedings \textbf{23} (2012), 11.1--11.24.
+
+\bibitem{IsraelKrahmerWard2016}
+A.~Israel, F.~Krahmer, and R.~Ward,
+\emph{An arithmetic--geometric mean inequality for products of three matrices},
+Linear Algebra Appl.\ \textbf{488} (2016), 1--12, \href{https://arxiv.org/abs/1411.0333}{arXiv:1411.0333}.
+
+\bibitem{Sra2016}
+S.~Sra,
+\emph{Inequalities for normals and products of three positive definite matrices},
+Linear Algebra Appl.\ \textbf{498} (2016), 63--73, \href{https://arxiv.org/abs/1411.5058}{arXiv:1411.5058}.
+
+\bibitem{LaiLim2020}
+Z.~Lai and L.-H.~Lim,
+\emph{Recht--R\'e noncommutative arithmetic-geometric mean conjecture is false},
+Proceedings of the 37th International Conference on Machine Learning (ICML 2020), PMLR \textbf{119} (2020), 5608--5617, \href{https://arxiv.org/abs/2006.03510}{arXiv:2006.03510}.
+
+\bibitem{GeorgievTao2025}
+B.~Georgiev, J.~G\'omez-Serrano, T.~Tao, and A.~Z.~Wagner,
+\emph{Mathematical exploration and discovery at scale},
+\href{https://arxiv.org/abs/2511.02864}{arXiv:2511.02864v3} (2025), Section~28 (Problem~6.47).
+
+\bibitem{Patel2026}
+M.~Patel,
+\emph{A proof of Duchi's noncommutative AM--GM conjecture for four rank-one positive semidefinite matrices},
+Int.\ J.\ Res.\ Sci.\ Technol.\ (IJRST) \textbf{16}(4) (Oct.\ 2026), 22--27, doi:\texttt{10.37648/ijrst.v16i04.003}.
+
+\end{thebibliography}
+
+\end{document}

@@ -2,6 +2,24 @@
 
 **Mathematical priority: provisional.** We separately checked the critical and supercritical density claims, the universal bounds, and the infinite lower-bound family. We did not identify an earlier equivalent proof in the sources searched. This is not a worldwide priority certification.
 
+## v2.6.0: all odd radices with binary base
+
+The earlier wide-radix criterion leaves q=3, 7 and 15 open when p=2. The supplement resolves them, giving exact thresholds even under a strict cutoff. The q=3 proof combines a provably permanent population threshold with a finite exact quadratic-field cover, and a separate closed-window obstruction. The prior multiplicative limit is credited. The [original problem](https://www.erdosproblems.com/845), [van Doorn–Everts](https://arxiv.org/abs/2511.04585), the [formal statement](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/845.lean) and targeted searches for the exceptional constants did not yield earlier equivalent results. This is not the original distinct-summands theorem or a claim of global priority. There is no new Lean coverage.
+
+## v2.5.0: exact density-one threshold for wide radices
+
+The earlier sharp-P theorem assumes q(P−p)<p. This supplement solves the distinct wide-radix regime in (2), with a finite-valued profile and exact logarithmic density. The companion profile theorem itself is credited, and the eventual-uniform threshold is not claimed sharp. The [original question](https://www.erdosproblems.com/845), [van Doorn–Everts](https://arxiv.org/abs/2511.04585), the [official Lean repository](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/845.lean), and public searches for the wide-radix density-one formula did not yield an earlier equivalent proof. Priority remains provisional and the new theorems are not Lean-formalized.
+
+## v2.4.0: finite-scale rate and conditioned obstruction
+
+The earlier limit profile and the exponential upper-end bound at each fixed cutoff are explicitly credited to the companion work. They do not give a uniform error for cutoffs moving with the scale, nor an effective scale for finding a missed integer in the rare obstruction cylinder. This supplement proves a uniform finite-tail estimate, a conditioned finite lower obstruction controlled by continued fractions, and a quantitative multiplicative-profile approximation on interior bands. These give power-saving exceptional counts at a \(1/\log n\) margin, but not a matched worst-case exponent. The arithmetic input for the polylogarithmic bounds is [Matveev's theorem](https://www.mathnet.ru/eng/im314); the original existence result is still credited to [van Doorn–Everts](https://arxiv.org/abs/2511.04585). Checks in those primary sources, the official problem discussion, and public indexes did not identify an equivalent finite-scale result. Priority remains provisional. Lean scope is unchanged.
+
+## v2.3.0: exact atoms, not merely candidates
+
+The published [van Doorn–Everts existence proof](https://arxiv.org/abs/2511.04585), the [original problem and public discussion](https://www.erdosproblems.com/845), the [original discussion thread](https://www.erdosproblems.com/forum/thread/845), and [Formal Conjectures #845](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/845.lean) do not give this atomic spectrum. The repository's earlier `atoms.tex` identifies a countable set of *possible* atoms and proves individual examples; `phase-jumps.tex` already obtains the exponential upper-end estimate for the distinct 3-smooth case. In this supplement the paired endpoint tests prove that **every** admissible denomination ratio is an actual atom for the entire stated family, on **every** macroscopic band. The tail estimate is only new here as the family extension, with a direct prefix argument. The continuous-component statement concerns a full ternary–dyadic scaling period.
+
+Priority remains provisional after searches of the named primary sources, arXiv and public indexes. The new mathematics is not a new Lean formalization. The finite exact checks illustrate both row orders and composite bases; the analytic argument does not depend on the examples.
+
 ## v2.2.0: both optimal thresholds and the complete density diagram
 
 - The exact optimal spread **4**, including failure of density one for every smaller closed bound, is the new claim. The original existence question was answered by [van Doorn–Everts](https://arxiv.org/abs/2511.04585), and the strict upper bound 4 plus the scaled residue-profile theorem come from the earlier manuscripts here. The official #845 discussion records candidate values below 4, not a proof that 4 is optimal. Earlier tests covered only finitely many residue depths; they do not exclude later obstructions.

@@ -5,6 +5,30 @@ import AlonDefant
 #print axioms AlonDefant.strict_replacement
 #print axioms AlonDefant.vertex_deletion_robustness
 
+-- End-to-End Concrete Graph-Level Bridges (Domination Chain, Triple Equality, Lonely/Social Partition, Slab Witness)
+#print axioms AlonDefant.allVertices_nodup
+#print axioms AlonDefant.mem_allVertices
+#print axioms AlonDefant.isMinimalDominating_of_isMaximalIndependent
+#print axioms AlonDefant.isIrredundant_of_isMinimalDominating
+#print axioms AlonDefant.exists_maximal_independent_superset
+#print axioms AlonDefant.alphaNumber_le_upperDominationNumber
+#print axioms AlonDefant.upperDominationNumber_le_upperIrredundanceNumber
+#print axioms AlonDefant.alon_defant_triple_equality
+#print axioms AlonDefant.strict_replacement_lt_alphaNumber
+#print axioms AlonDefant.maximum_irredundant_isIndependent
+#print axioms AlonDefant.maximum_minimal_dominating_isIndependent
+#print axioms AlonDefant.lonelyPart_isIndependent
+#print axioms AlonDefant.lonely_social_partition_length
+#print axioms AlonDefant.social_has_external_private_neighbor
+#print axioms AlonDefant.social_external_private_neighbors_distinct
+#print axioms AlonDefant.socialPart_le_complement_length
+#print axioms AlonDefant.socialPart_add_length_le_allVertices
+#print axioms AlonDefant.lonely_add_social_le_alphaNumber
+#print axioms AlonDefant.slabVertices_isDominating
+#print axioms AlonDefant.slabVertices_isMaximalIndependent
+#print axioms AlonDefant.slabVertices_isMinimalDominating
+#print axioms AlonDefant.alon_defant_end_to_end_graph_bridge
+
 -- Core Supporting Lemmas (Paper Sections 2–4)
 #print axioms AlonDefant.orthogonality_quotient_bound
 #print axioms AlonDefant.rank_compress_le

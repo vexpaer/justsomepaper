@@ -1,0 +1,146 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\geometry{margin=1in}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Structural Bounds, Low-Degree Resolutions, and Lean~4 Formalization for TxGraffiti Conjecture~3}
+\author{Ximing Wang}
+\date{December 12, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+TxGraffiti Conjecture~3 (Davila, Brimkov, and Pepper, 2020; \texttt{arXiv:2507.17780}) asserts that for every $r$-regular finite simple graph $G$ with $r \ge 1$, the independent domination number $i(G)$ does not exceed the saturation number (minimum maximal matching size) $\mu^*(G)$. While Conjectures~1, 2, and~4 of \texttt{arXiv:2507.17780} were resolved in 2026, Conjecture~3 remains open in general for $r \ge 3$. We establish and formalize in pure \texttt{Init}-only Lean~4.36.0 (2,085 lines across six modules, zero \texttt{sorry}, zero warnings, standard axioms only) a suite of structural results: (1) the universal saturation lower bound $(4r - 2)\mu^*(G) \ge rn$; (2) the independent-extension upper bound $i(G) \le n - \mu^*(G)$, yielding the half-matching threshold $2\mu^*(G) \ge n \implies i(G) \le \mu^*(G)$; (3) complete resolutions for all $1$-regular graphs, all cycles $C_m$ ($m \ge 3$) with $i(C_m) = \lceil m/3 \rceil \le \mu^*(C_m)$, and closure under disjoint unions; and (4) exact verification for complete graphs $K_{r+1}$, complete bipartite graphs $K_{r,r}$, and the tight cubic witness given by the Petersen graph $P$ ($i(P) = \mu^*(P) = 3$). We also explain the exact gap between the universal saturation bound and known upper bounds on $i(G)$ for $r \ge 3$.
+\end{abstract}
+
+\section{Introduction}
+Let $G = (V, E)$ be a finite simple graph on $n = |V|$ vertices. A subset $S \subseteq V$ is an \emph{independent dominating set} if $S$ is both independent and dominating (equivalently, a maximal independent set). The \emph{independent domination number} $i(G)$ is the minimum cardinality of an independent dominating set of $G$. A matching $M \subseteq E$ is \emph{maximal} if every edge of $G$ has at least one endpoint in $V(M)$; the \emph{saturation number} $\mu^*(G)$ is the minimum size of a maximal matching of $G$.
+
+\begin{conjecture}[TxGraffiti Conjecture~3, Davila--Brimkov--Pepper 2020 \cite{DBP2025}]
+For every $r$-regular graph $G$ with $r \ge 1$,
+\[
+  i(G) \le \mu^*(G).
+\]
+\end{conjecture}
+
+In DeepMind's \texttt{formal-conjectures} repository (\texttt{Arxiv/2507.17780/3.lean}), this problem is listed as open. Multi-source verification across the Palomar Registry, AI Village, arXiv, and GitHub formalization repositories confirms that while Conjectures~1, 2, and~4 of~\cite{DBP2025} were settled in 2026, Conjecture~3 remains open for general $r \ge 3$.
+
+\section{Universal Structural Bounds}
+\begin{theorem}[Universal Saturation Lower Bound]\label{thm:sat-lb}
+Let $G$ be an $r$-regular graph on $n$ vertices with $r \ge 1$. For every maximal matching $M$ of $G$,
+\[
+  rn \le (4r - 2)|M|.
+\]
+In particular, $\mu^*(G) \ge \left\lceil \frac{rn}{4r - 2} \right\rceil$.
+\end{theorem}
+
+\begin{proof}
+Let $V_M = V(M)$ be the set of matched vertices ($|V_M| = 2|M|$) and $I_0 = V \setminus V_M$ ($|I_0| = n - 2|M|$). Since $M$ is maximal, $I_0$ is an independent set, so every edge incident to a vertex $u \in I_0$ has its other endpoint in $V_M$. Counting edges $E(I_0, V_M)$ from $I_0$ gives
+\[
+  |E(I_0, V_M)| = \sum_{u \in I_0} \deg(u) = r(n - 2|M|).
+\]
+On the other hand, each $v \in V_M$ is incident to its matching edge in $M$ (whose other endpoint lies in $V_M$), so $v$ has at most $r - 1$ neighbors in $I_0$. Summing over $V_M$ gives
+\[
+  |E(I_0, V_M)| \le (r - 1)|V_M| = 2(r - 1)|M|.
+\]
+Combining both expressions yields $rn - 2r|M| \le (2r - 2)|M|$, i.e., $rn \le (4r - 2)|M|$.
+\end{proof}
+
+\begin{theorem}[Independent-Extension Upper Bound]\label{thm:indep-ub}
+For every finite simple graph $G$ on $n$ vertices and every maximal matching $M$ of $G$,
+\[
+  i(G) \le n - |M|.
+\]
+In particular, $i(G) \le n - \mu^*(G)$, and if $2\mu^*(G) \ge n$, then $i(G) \le \mu^*(G)$.
+\end{theorem}
+
+\begin{proof}
+Since $M$ is maximal, $I_0 = V \setminus V(M)$ is independent. Greedily extending $I_0$ over $V(M)$ produces a maximal independent set (hence an independent dominating set) $I \supseteq I_0$. For each edge $uv \in M$, at most one of $u, v$ can belong to $I$. Thus $|I \cap V(M)| \le |M|$, so
+\[
+  i(G) \le |I| = |I_0| + |I \cap V(M)| \le (n - 2|M|) + |M| = n - |M|.
+\]
+Taking $|M| = \mu^*(G)$ gives $i(G) \le n - \mu^*(G)$. If $n \le 2\mu^*(G)$, then $i(G) \le n - \mu^*(G) \le \mu^*(G)$.
+\end{proof}
+
+\section{Complete Resolutions for $r = 1$ and $r = 2$}
+\begin{theorem}[$1$-Regular Graphs]\label{thm:r1}
+Every $1$-regular graph $G$ on $n$ vertices satisfies $i(G) \le \mu^*(G)$.
+\end{theorem}
+
+\begin{proof}
+Applying Theorem~\ref{thm:sat-lb} with $r = 1$ gives $n \le 2\mu^*(G)$, and Theorem~\ref{thm:indep-ub} yields $i(G) \le \mu^*(G)$. (In fact, $i(G) = \mu^*(G) = n/2$.)
+\end{proof}
+
+\begin{theorem}[Cycles and $2$-Regular Disjoint Unions]\label{thm:r2}
+For every cycle $C_m$ with $m \ge 3$,
+\[
+  i(C_m) \le \left\lceil \frac{m}{3} \right\rceil \le \mu^*(C_m),
+\]
+so $i(C_m) \le \mu^*(C_m)$. Moreover, if $G_1$ and $G_2$ satisfy $i(G_j) \le \mu^*(G_j)$, then their disjoint union $G_1 \sqcup G_2$ satisfies $i(G_1 \sqcup G_2) \le \mu^*(G_1 \sqcup G_2)$. Consequently, every $2$-regular graph (being a finite disjoint union of cycles) satisfies $i(G) \le \mu^*(G)$.
+\end{theorem}
+
+\begin{proof}
+For $C_m$ on $\{0, \dots, m-1\}$, the set $S = \{3k : 0 \le 3k < m-1\} \cup \{m-2\}$ when $m \equiv 1 \pmod 3$, and $S = \{3k : 0 \le 3k < m\}$ otherwise, is an independent dominating set of cardinality $\lceil m/3 \rceil$, proving $i(C_m) \le \lceil m/3 \rceil$. Applying Theorem~\ref{thm:sat-lb} with $r = 2$ gives $2m \le 6\mu^*(C_m)$, i.e., $\lceil m/3 \rceil \le \mu^*(C_m)$. For $G_1 \sqcup G_2$, $i(G_1 \sqcup G_2) \le i(G_1) + i(G_2)$ by taking the union of optimal independent dominating sets, while any maximal matching of $G_1 \sqcup G_2$ restricts to maximal matchings of $G_1$ and $G_2$, so $\mu^*(G_1 \sqcup G_2) \ge \mu^*(G_1) + \mu^*(G_2)$.
+\end{proof}
+
+\section{Canonical Families for $r \ge 3$ and Open Scope}
+\begin{proposition}[Complete, Complete Bipartite, and Petersen Graphs]\label{prop:families}
+\leavevmode
+\begin{enumerate}
+  \item For $r \ge 1$, $i(K_{r+1}) = 1 \le \lfloor (r+1)/2 \rfloor = \mu^*(K_{r+1})$.
+  \item For $r \ge 1$, $i(K_{r,r}) = r = \mu^*(K_{r,r})$.
+  \item For the Petersen graph $P$ ($n = 10$, $r = 3$), $i(P) \le 3 = \mu^*(P)$ (witnessed by the independent dominating set $\{0,2,6\}$ and maximal matching $\{05, 23, 69\}$ together with Theorem~\ref{thm:sat-lb}).
+\end{enumerate}
+\end{proposition}
+
+\begin{remark}[Why General $r \ge 3$ Remains Open]
+For cubic graphs ($r = 3$), Theorem~\ref{thm:sat-lb} gives $\mu^*(G) \ge \frac{3}{10}n$, whereas the best general upper bound on independent domination in cubic graphs is $i(G) \le \frac{3}{8}n$ (with $K_{3,3}$ and $5$-prism variations). Closing the gap between $\frac{3}{10}n$ and $\frac{3}{8}n$ requires global structural control beyond edge counting between $I_0$ and $V(M)$.
+\end{remark}
+
+\section{Lean~4.36.0 Formalization and Computational Verification}
+All theorems above are formalized in 100\% pure \texttt{Init}-only Lean~4.36.0 (zero \texttt{sorry}, zero warnings, standard axioms \texttt{[propext, Classical.choice, Quot.sound]} only) across six modules totaling 2,085 lines (Table~\ref{tab:lean}). Standalone Python~3 exact verification (\texttt{verify\_txgraffiti\_3.py}) passes 4/4 test suites covering all $1$-regular graphs ($n \le 12$), cycles $C_3$--$C_{15}$, 57~$2$-regular graphs ($n \le 14$), $K_{r+1}$ ($r \le 8$), $K_{r,r}$ ($r \le 5$), the Petersen graph, 10~Generalized Petersen graphs, and 40~random cubic graphs ($n \le 14$).
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lp{7.4cm}r}
+\toprule
+Module & Key Formalized Results & Lines \\
+\midrule
+\texttt{Graph.lean} & \texttt{SimpleGraph}, \texttt{Matching}, \texttt{indepDomNum}, \texttt{saturationNum} & 536 \\
+\texttt{Bounds.lean} & \texttt{saturation\_lower\_bound}, \texttt{indepDom\_le\_sub\_saturation} & 387 \\
+\texttt{RegularOneTwo.lean} & \texttt{tx\_graffiti\_3\_regular\_one}, \texttt{cycleGraph\_tx\_graffiti\_3}, \texttt{disjointUnion\_tx\_graffiti\_3} & 570 \\
+\texttt{Families.lean} & \texttt{completeGraph\_tx\_graffiti\_3}, \texttt{completeBipartite\_tx\_graffiti\_3}, \texttt{petersen\_tx\_graffiti\_3} & 569 \\
+\texttt{Main.lean} & Top-level exports and \texttt{\#print axioms} verification & 18 \\
+\texttt{TxGraffiti3.lean} & Root module & 5 \\
+\midrule
+\textbf{Total} & \textbf{14/14 \texttt{lake build} jobs, 0 \texttt{sorry}, 0 warnings} & \textbf{2,085} \\
+\bottomrule
+\end{tabular}
+\caption{Summary of the pure \texttt{Init}-only Lean~4.36.0 formalization in \texttt{TxGraffiti3/}.}
+\label{tab:lean}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{DBP2025}
+R.~Davila, B.~Brimkov, and R.~Pepper,
+\emph{In Reverie Together: Ten Years of Mathematical Discovery with a Machine Collaborator},
+arXiv:2507.17780 (2025), Conjecture~3 (originally proposed 2020).
+\end{thebibliography}
+
+\end{document}

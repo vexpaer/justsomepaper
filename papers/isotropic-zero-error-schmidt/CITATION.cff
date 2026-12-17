@@ -5,6 +5,11 @@ title: "Exact zero-error entanglement cost of isotropic states and finite Schmid
 authors:
   - family-names: Wang
     given-names: Ximing
-version: 2.4.0
-date-released: 2026-12-10
+version: 2.10.0
+date-released: 2026-12-11
 repository-code: https://github.com/vexpaer/justsomepaper/tree/main/papers/isotropic-zero-error-schmidt
+doi: 10.5281/zenodo.25126037
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25058528
+    description: Zenodo concept DOI (all versions)

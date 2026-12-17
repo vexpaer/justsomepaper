@@ -79,13 +79,13 @@
         "history_attention": 6,
         "method_innovation": 5
       },
-      "basis": "Time-varying complement-correlated batches and a scale-dependent induction give all-field fractional saving at least c sqrt(r) 8^(-r) exp(-C sqrt(r ln r)). This strengthens the prior strict-base estimate and Zhou's factorial baseline, without proving exact rank or a constant endpoint prefactor. Written proof and exact finite checks; no Lean or globally certified priority.",
+      "basis": "Simultaneous complement matchings and a sharpened residual-layer comparison give all-field fractional saving at least c_e sqrt(r) 8^(-r) exp(-(lambda_*+e) sqrt(r ln r)) for every e>0 where lambda_*=(4 ln 2-1)^(-1/2). This is a quantitative refinement on the same scope, not exact rank or an endpoint prefactor. Method already at cap, score unchanged. Analytic proof and exact finite audits; no Lean or certified global priority.",
       "gate_checks": {
         "A": true,
         "E": true,
         "O": false
       },
-      "assessment_date": "2026-12-15"
+      "assessment_date": "2026-12-17"
     },
     "papers/hypergraph-ghz-steiner-triple-systems-asymptotic-rank": {
       "grade": "A",

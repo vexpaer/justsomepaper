@@ -22,6 +22,8 @@ Using a growing number of pure blocks strengthens the logarithmic saving certifi
 
 **At the 1/8 exponential endpoint.** For absolute constants $c,C>0$ the certified fractional saving is at least $c\sqrt r\,8^{-r}e^{-C\sqrt{r\ln r}}$ for every field, $r\ge4$, and $k\ge2r-1$. The subexponential loss is explicit; exact rank and a constant endpoint prefactor are not claimed.
 
+**Parallel matching improves the subexponential coefficient.** For every fixed $\epsilon>0$, the uniform all-field saving is at least $c_\epsilon\sqrt r\,8^{-r}\exp(-(\lambda_*+\epsilon)\sqrt{r\ln r})$. A single matching of columns preserves exact marginals and reduces the targeted-pair cost from quadratic to linear in the number of columns. The stronger higher-layer estimates retain the binomial growth before comparing residual costs. This does not prove optimality of the coefficient, a constant endpoint prefactor, or exact rank.
+
 **Earlier strict-base estimate.** Calibrating each complementary batch by the largest remaining class gives $\sigma_r(k)\ge c_Q\sqrt r\,(4Q)^{-r}$ for every fixed $Q>2$. This does not claim a fixed prefactor at $Q=2$.
 
 [Paper source](paper.tex) · [O.W.L. E/82, provisional](RATING.md). Strictly asymptotic; no finite-copy, Lean or world-first claim. The verifier's integer/rational inequalities prove the finite certificates (some legacy trial parameters are selected numerically, then verified exactly).
@@ -34,4 +36,5 @@ node verify_sparse_multiblock.js
 node verify_whole_batch.js
 node verify_correlated_batches.js
 node verify_eighth_endpoint.js
+python3 verify_parallel_endpoint.py
 ```

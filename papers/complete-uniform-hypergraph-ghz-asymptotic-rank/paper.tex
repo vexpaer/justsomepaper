@@ -30,7 +30,7 @@
 
 \title{\textbf{Super-Exponential Improvement on the Asymptotic Rank Exponent of Complete Uniform Hypergraphs and Multipartite $\GHZ$ Network Tensors}}
 \author{Ximing Wang}
-\date{December 14, 2026}
+\date{December 14, 2026; revised December 17, 2026}
 
 \begin{document}
 \maketitle
@@ -40,7 +40,7 @@ We prove a super-exponential improvement on the upper bound for the asymptotic r
 \[
   \sigma_r(k) \;\ge\; \sigma_r(2r-1) \;\ge\; \frac{4}{11\,r\,\binom{2r-1}{r}\prod_{j=5}^{r}\log_2(32j)} \;\ge\; \frac{8}{11\,r\cdot 4^r\prod_{j=5}^{r}\log_2(32j)}.
 \]
-Asymptotically, this improves the guaranteed saving from $\exp(-2r\ln r + O(r))$ to $\exp(-r\ln\ln r - (\ln(4/\ln 2) + o(1))r)$, a super-exponential gain of order $\exp(2r\ln r - r\ln\ln r - O(r))$. In low uniformities, exact integer-$q$ certificates yield $\sigma_4(k) \ge \frac{1}{385}$ ($13.09\times$ Zhou's $1/7!$), $\sigma_5(k) \ge \frac{1}{7560}$ ($48\times$ Zhou's $1/9!$), and gains exceeding $3.5 \times 10^6\times$ at $r=10$ and $1.4 \times 10^9\times$ at $r=12$. We also analyze the exact complement pairing ($m=1$) on $K_{2r}^{(r)}$ and prove that its mid-cut $|S|=r$ has $\Gamma_{\F}(H_S) = \binom{2r}{r} - 1$ exactly, explaining structurally why the odd-vertex involution eliminates the mid-cut bottleneck. Over $\F=\C$, our bound yields a corresponding super-exponential improvement on the guaranteed asymptotic $\GHZ_k$ entanglement compression of complete $r$-body $\GHZ$ quantum network states under asymptotic SLOCC (with no claim about finite-copy tensor rank or single-copy LOCC). A strengthened recurrence below improves the linear exponent to $\ln(2/\ln 2)$, and a zero-sum label weighting eliminates the balanced mixed terms of the even complement pairing, giving $\sigma_4(k)>1/200$ for $k\ge8$ over every field. Finite certificates are checked with exact integer/rational inequalities via \texttt{verify\_round24.py}; Lean~4 formalization is not yet performed (\emph{Unformalized}). Complement-correlated batches with exact marginals give $\sigma_r(k)\ge c\sqrt r\,8^{-r}\exp(-C\sqrt{r\ln r})$ for absolute $c,C>0$, uniformly over all fields and $k\ge2r-1$.
+Asymptotically, this improves the guaranteed saving from $\exp(-2r\ln r + O(r))$ to $\exp(-r\ln\ln r - (\ln(4/\ln 2) + o(1))r)$, a super-exponential gain of order $\exp(2r\ln r - r\ln\ln r - O(r))$. In low uniformities, exact integer-$q$ certificates yield $\sigma_4(k) \ge \frac{1}{385}$ ($13.09\times$ Zhou's $1/7!$), $\sigma_5(k) \ge \frac{1}{7560}$ ($48\times$ Zhou's $1/9!$), and gains exceeding $3.5 \times 10^6\times$ at $r=10$ and $1.4 \times 10^9\times$ at $r=12$. We also analyze the exact complement pairing ($m=1$) on $K_{2r}^{(r)}$ and prove that its mid-cut $|S|=r$ has $\Gamma_{\F}(H_S) = \binom{2r}{r} - 1$ exactly, explaining structurally why the odd-vertex involution eliminates the mid-cut bottleneck. Over $\F=\C$, our bound yields a corresponding super-exponential improvement on the guaranteed asymptotic $\GHZ_k$ entanglement compression of complete $r$-body $\GHZ$ quantum network states under asymptotic SLOCC (with no claim about finite-copy tensor rank or single-copy LOCC). A strengthened recurrence below improves the linear exponent to $\ln(2/\ln 2)$, and a zero-sum label weighting eliminates the balanced mixed terms of the even complement pairing, giving $\sigma_4(k)>1/200$ for $k\ge8$ over every field. Finite certificates are checked with exact integer/rational inequalities via \texttt{verify\_round24.py}; Lean~4 formalization is not yet performed (\emph{Unformalized}). Simultaneous complement matchings with exact marginals give $\sigma_r(k)\ge c_\epsilon\sqrt r\,8^{-r}\exp(-(\lambda_*+\epsilon)\sqrt{r\ln r})$ for every $\epsilon>0$, where $\lambda_*=(4\ln2-1)^{-1/2}$, uniformly over all fields and $k\ge2r-1$.
 \end{abstract}
 
 \section{Introduction}
@@ -1088,6 +1088,176 @@ Choose \(C_0\) to include the finite earlier bases, divide the odd
 bound by \(\binom{2r-1}{r}\le4^r/\sqrt{r+1}\), and apply the same
 normalized monotonicity to larger \(k\).
 
+\subsection{Simultaneous matching and a smaller endpoint coefficient}
+\label{sec:simultaneous-matching}
+For every \(\epsilon>0\) there is \(c_\epsilon>0\), independent of the
+field, such that
+\[
+ \sigma_r(k)\ge c_\epsilon\sqrt r\,8^{-r}
+       \exp\!\bigl(-(\lambda_*+\epsilon)\sqrt{r\ln r}\bigr)
+ \qquad\lambda_*=(4\ln2-1)^{-1/2}<0.752,\quad r\ge4,\ k\ge2r-1.
+\]
+In particular, after subtracting the leading \(-r\ln 8\) and the
+\(\frac12\ln r\) term, the lower limit on the \(\sqrt{r\ln r}\) scale
+is at least \(-\lambda_*\), uniformly in the field and \(k\). This does not
+assert that the coefficient \(\lambda_*\) is optimal or is attained with a
+constant prefactor. The two changes are a single parallel family of
+correlated batches, and using the residual binomial factor before
+bounding the price of any unbalanced layer.
+
+\paragraph{Parallel correlated batches.}
+Write \(g=\sqrt{r\ln r}\), \(d=\ln2-1/2\), set
+\(\beta=\sqrt{1+4d}\), \(a_*=\beta/(d+1/4)\), and
+\(L=a_*/4=\beta-da_*=1/\beta=\lambda_*\).
+Take even \(K=2\lceil e^{\beta g}/2\rceil\) and take
+\[
+ m_0=\lceil 2^r e^{(L+\epsilon/2)g}\rceil,\qquad
+ m_c=\lceil m_0/r^2\rceil.
+\]
+There are \(m_0\) independent batches and \(m_c\) independent copies
+of the following parallel correlated batch. Uniformly match all \(K\)
+columns in pairs. Give each pair an independent fair orientation;
+give its first column an independent uniform permutation of the
+\(r\)-sets. The second column applies the complement bijection in
+even order. In odd order it applies a uniform choice among the \(r\)
+perfect matchings of the vertex-set incidence graph used above.
+All these choices are independent across pairs, conditional on the
+matching of the columns. Each individual column is an exact
+permutation, so the total marginal multiplicity is \(m=m_0+m_c\).
+
+A fixed test uses at most \(2r\) active columns, where a column is
+active if its color class is nonempty. For a prescribed ordered pair
+of active columns, condition on that pair being matched and on no
+other pair linking two active columns. The matching probability is
+\(1/(K-1)\), and conditional on it the probability of any other
+active--active pair is at most
+\(\binom{2r-2}{2}/(K-3)=o(1)\), by a union bound. The prescribed
+orientation and (if odd) prescribed vertex-set matching cost a factor
+at most \(2r\). Thus for all sufficiently large \(r\) this event has
+probability at least \(1/(4rK)\). Conditional on the selected column
+matching, orientation and prescribed bijection of the chosen pair,
+the other active columns are independent uniform permutations:
+each belongs to a different pair and its unused partner imposes no
+condition. This also holds after averaging over the eligible column
+matchings because their conditional joint law on these active
+columns is the same. Thus a test targeted by that pair pays only
+one factor \(K\), rather than reserving batches for all \(K^2\) pairs.
+
+Call a class large when its size exceeds \(a_*g\). Uniformly for
+\(u\le a_*g\) in either parity, set \(k_0=2e^{(L+\epsilon/4)g/r}\); then
+\(\alpha(u)\ge k_0^{-u}\) for all sufficiently large \(r\).
+Indeed the logarithm of the \(j\)-th inverse factor in \(\alpha(u)\)
+for \(0\le j<u\) is
+\(\ln 2+(j+e)/(2r)+O((j+1)^2/r^2)\), with \(e=0\) in even order
+and \(e=1\) in odd order. Its averaged excess is at most
+\(u/(4r)+O(1/r+u^2/r^2)\le(L+o(1))g/r\).
+
+Use the earlier whole-batch estimates for a balanced coloring with
+at most one large class and for a balanced coloring whose two largest
+classes are paired. In the former case the independent success
+probability is at least \(k_0^{-r}/[4(2r+1)]\). In the latter case
+the conditional success probability is at least
+\(2^{-r}e^{db}/[2r(2r+1)]\), where \(b>a_*g\) is the second
+largest class. Indeed the eligible-position estimate in
+Section~\ref{sec:rate-one-eighth} yields this bound when one uses
+the exact tangent \(\kappa_b^{r-b}\le2^r e^{-db}\) in place of
+its weakened version there: this is the tangent of
+\(p\ln(1+r/p)\) at \(p=r\), of slope \(d\). The conditional
+second moment applies because the remaining active permutations
+are independent. Multiply the latter probability by
+\(1/(4rK)\) to obtain an unconditional parallel-batch estimate.
+For unbalanced tests the independent retaining probability is at
+least \(k_0^{-t}\) if all small classes have size at most \(a_*g\);
+otherwise pair the overfull and largest small classes, of size
+\(a>a_*g\), as in the previous construction. The conditional retaining
+probability is at least \(\kappa_a^{-(t-a)}\ge 2^{-r}e^{da}\) for its
+prescribed bijection. Again the unconditional probability is at
+least the corresponding conditional lower bound divided by \(4rK\).
+All these expectations, after multiplication by \(m_0\) or \(m_c\),
+grow at least as \(\exp(\Omega_\epsilon(g))\) uniformly over tests.
+Use the Chernoff factor \(\theta=1-1/r\) for retaining counts.
+The resulting failure exponents dominate \(\ln(K^n4^r)=O(rg)\).
+A union bound fixes batches covering every balanced coloring and
+retaining the requisite fraction for every named residual-core test.
+
+\paragraph{A stronger separation of higher layers.}
+Put \(g(j)=\sqrt{j\ln j}\), \(g(1)=0\), and let
+\(A_j=C_0 2^{-j}e^{-(L+\epsilon)g(j)}\).
+Induct on the even cores using \(A_j\), with \(C_0\le1\).
+Take the previous first-layer certificate
+\[
+ D=\theta m_0\frac{n-r}{n} A_{r-1}
+       \begin{cases}2-1/r,& n=2r,\\1,& n=2r-1.\end{cases}
+\]
+It tends to zero uniformly for \(C_0\le1\). For a higher layer
+\(t\ge2\), use \(u=r-t\) and
+\(G=\binom{n-t}{u}/\binom{2u}{u}\) when \(u\ge2\);
+at \(u=1\) use one retained singleton with \(G=1\) and certificate
+\(A_1=C_0/2\le1\). Apart from a fixed factor, the ratios \(\Delta_c/D\)
+have lower bounds
+\[
+  2^t k_0^{-t} G e^{(L+\epsilon)[g(r-1)-g(u)]}
+  \quad\hbox{or}\quad
+  \frac{2^t\kappa_a^{-(t-a)}}{r^3K}
+       G e^{(L+\epsilon)[g(r-1)-g(u)]},
+\]
+for independent or parallel correlated tests respectively. For
+fixed \(t\) the first ratio with the exact first-layer formula
+tends at least to \(2^{t-1}\) in both parities as before;
+the correlated case cannot occur for fixed \(t\).
+For diverging \(t\) with \(t/r\to0\), the independent ratio
+has \(G\ge(3/2)^{t-1}\) and its exponential loss is
+\(e^{-o(t)}\). In the correlated case \(a\le t=o(r)\) yields
+\(\ln\kappa_a=\ln 2+O(a/r)\) and hence
+\[
+  2^t\kappa_a^{-(t-a)}
+       \ge \exp((\ln 2-o(1))a)
+       \ge \exp((a_*\ln 2-o(1))g),
+\]
+which beats \(r^4K\) since \(a_*\ln 2>\beta\). For \(t/r\) bounded away from both zero and
+one, the product lower bound
+\(G\ge (1+(t-1)/(2u))^u\) is exponential in \(r\);
+all other losses here are at most \(\exp(O(g))\), using
+\(2^t\kappa_a^{-(t-a)}\ge1\) from the earlier price inequality.
+Finally if \(t/r\to1\), then \(g(r-1)-g(u)=(1-o(1))g\), so the
+inductive exponential gain beats the independent loss
+\(e^{(L+\epsilon/4)g}\), or, using again
+\(2^t\kappa_a^{-(t-a)}\ge e^{da}\), the net correlated loss
+\(r^3 K e^{-da}\le r^3e^{(L+o(1))g}\).
+These fixed and diverging subsequence cases imply a common eventual
+bound
+\[
+             \Delta_c/D\ge 3(t+1)/5\qquad(t\ge2);
+\]
+indeed the limiting fixed-layer lower value \(2^{t-1}\) is strictly
+above this threshold and every diverging-layer ratio divided by \(t\)
+tends to infinity in each regime. All estimates are uniform in
+\(C_0\le1\).
+
+Take \(x=2\ln K+\ln(2r)+2\ln\ln(2r)\) and
+\(q=2^{\lceil x/(D\ln 2)\rceil}\). In (*) the first layer
+contributes at most \((\ln(2r))^{-2}\). The higher-layer contribution
+is bounded by a geometric series with terms
+\((2r)^t K^{-(t+1)/5}\) for \(t\ge2\), since the number of
+colorings in layer \(t\) is at most \((2r)^t K^{t+1}\).
+Thus \(E=o(1)\), and in the even case
+\[
+ \frac{\ln K-\ln(1+E)}{x+1}\frac{D}{m A_{r-1}}
+ =\frac12\left(1-\left(\frac1{2\beta}+o(1)\right)\frac gr\right).
+\]
+Here \(D/(m A_{r-1})=1-O(1/r)\) and \(\ln r/g=g/r\).
+On the other hand \(g(r)-g(r-1)=(1/2+o(1))g/r\), so the displayed
+coefficient is eventually larger than
+\(A_r/A_{r-1}=\frac12(1-((L+\epsilon)/2+o(1))g/r)\).
+This closes the even induction. In odd order the coefficient
+tends to \(1/4\), giving \(\delta_r(2r-1)\ge A_{r-1}/8\)
+eventually. As above, choose \(C_0\) to include finite positive
+cores, divide by \(\binom{2r-1}{r}\le4^r/\sqrt{r+1}\), and use
+normalized monotonicity from \(2r-1\) to larger \(k\).
+The label dimension \(q\) stays even, ensuring the required
+zero-sum label cancellation over every field.
+
+
 \section{Quantum Information Consequence and Verification Status}
 \label{sec:qi}
 
@@ -1100,7 +1270,7 @@ Over $\F = \C$, let $q \ge 2$, $r \ge 4$, and $k \ge 2r-1$. The $k$-partite comp
 improving the previously known guaranteed asymptotic compression fraction $\frac{1}{(2r-1)!}$ by a super-exponential factor for all $r \ge 4$ and $k \ge 2r-1$.
 \end{corollary}
 
-Section~\ref{sec:eighth-endpoint} gives a uniform fractional saving of order at least \(\sqrt r\,8^{-r}e^{-C\sqrt{r\ln r}}\) for the same cost. Section~\ref{sec:rate-one-eighth} gives a fractional saving of at
+Section~\ref{sec:simultaneous-matching} gives a uniform fractional saving of at least \(c_\epsilon\sqrt r\,8^{-r}e^{-(\lambda_*+\epsilon)\sqrt{r\ln r}}\) for every \(\epsilon>0\) for the same cost. Section~\ref{sec:rate-one-eighth} gives a fractional saving of at
 least \(c_Q\sqrt r\,(4Q)^{-r}\) for every \(Q>2\) for the same
 asymptotic quantum-network cost.
 
@@ -1109,7 +1279,7 @@ Corollary~\ref{cor:ghz} and Theorem~\ref{thm:main} govern strictly the \emph{asy
 \end{remark}
 
 \begin{remark}[Verification and formalization status]
-All combinatorial bijections (Suite~1), the exact $r=4$ integer-power base certificate (Suite~2), the closed-form telescoping induction inequalities for $r=5,\dots,30$ (Suite~3), and the integer-$q$ certificates in Table~\ref{tab:certs} (Suite~4) are independently verified in exact integer and \texttt{fractions.Fraction} arithmetic by \texttt{verify\_round24.py}. This work is \textbf{Unformalized} (no Lean~4 formalization is claimed or included).
+All combinatorial bijections (Suite~1), the exact $r=4$ integer-power base certificate (Suite~2), the closed-form telescoping induction inequalities for $r=5,\dots,30$ (Suite~3), and the integer-$q$ certificates in Table~\ref{tab:certs} (Suite~4) are independently verified in exact integer and \texttt{fractions.Fraction} arithmetic by \texttt{verify\_round24.py}. The matching activation, vertex bijections, and residual-price calculations in Section~\ref{sec:simultaneous-matching} have additional exact finite audits in \texttt{verify\_parallel\_endpoint.py}; the uniform asymptotics are proved analytically in that section. This work is \textbf{Unformalized} (no Lean~4 formalization is claimed or included).
 \end{remark}
 
 \begin{thebibliography}{9}

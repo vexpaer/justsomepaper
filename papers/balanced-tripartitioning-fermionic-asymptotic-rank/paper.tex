@@ -1227,6 +1227,78 @@ preserve strictness. This comparison is for the specified fixed
 children, not different child trees, larger \(\omega\), or the
 actual tensor rank.
 
+\paragraph{A high-exponent phase where the product supremum is sharp.}
+There is a uniquely defined \(\tau_*\in(0.166123,0.166124)\)
+such that for every \(\tau\ge\tau_*\), the optimized scores
+of symmetric product tilts and arbitrary symmetric split laws
+coincide. In fact the entropy-plus-reward score \emph{before}
+deducting the compatibility penalty is already maximized on
+the product boundary. Thus an unrestricted extension of the
+strict comparison to all \(\omega>2\) would be false for these
+fixed children.
+
+Set \(F=\{420,411,330\}\). Write the normalized face law as
+\((1,r,s,0,0)/(1+r+s)\) and denote its marginal by \(b\).
+The maximum on \(F\) is interior: each of its three vertices
+contributes to a distinct marginal coordinate missing from the
+other two, so entering from any proper face gives an infinite
+one-sided entropy derivative. Strict concavity of the marginal
+entropy on \(F\) gives uniqueness (the corresponding columns
+are affinely independent). In units of \(1/[3(1+r+s)]\), the
+marginal coordinates are \(1+s,2r,1,2s,1+r\). Equality of
+the three entropy-plus-reward derivatives on \(F\) is
+equivalent to
+\[
+ \frac{4r^2}{1+s}=2^{3\tau(G_1-G_0)},\qquad
+ \frac{4s^2}{1+r}=2^{3\tau(G_2-G_0)}.
+\]
+The omitted vertices \(321,222\) have derivative increments
+over an active vertex equal to
+\[
+ d_3=\tfrac12 h+\tau\bigl(G_3-(G_1+G_2)/2\bigr),\qquad
+ d_4=h+\tau(G_4-G_0),\qquad
+ h=\tfrac13\log_2((1+r)(1+s)).
+\]
+These follow by taking the respective ratios
+\((1+r)(1+s)/(4rs)\) and \((1+r)(1+s)\) of the marginal
+monomials in the cross-entropy derivative. In particular
+\(d_4-2d_3=\tau(4-\tfrac{12}5\log_2 3)>0\) for \(\tau>0\).
+The two omitted derivatives are therefore both nonpositive
+precisely when \(d_4\le0\).
+
+To locate that regime, put \(u=\ln(1+s)\), \(v=\ln(1+r)\),
+\(a=3\ln 2\,(G_2-G_0)>0\), and \(c=3\ln 2\,(G_1-G_0)<0\).
+Logarithmic differentiation, with
+\(\alpha=s/[2(1+s)]\) and \(\beta=r/[2(1+r)]\), gives
+\(u'=\alpha(a+v')\), \(v'=\beta(c+u')\); the determinant
+\(1-\alpha\beta\) is positive. Since \(c+a/2<0\), one has
+\(v'<0\), hence \(u'+v'<a/2\). Thus
+\[
+ d_4'<(G_2-G_0)/2+G_4-G_0<0 .
+\]
+At zero \(d_4>0\). The companion rational certificate
+checks the strict signs of \(d_4\) at \(166123/10^6\) and
+\(166124/10^6\) by enclosing \((r,s)\) in invariant
+rectangles for the displayed fixed-point equations. The update
+in \((\ln r,\ln s)\) is a contraction with Lipschitz constant
+at most \(1/2\), so the rectangles enclose the unique solution.
+
+For \(\tau\ge\tau_*\), the tangent inequality for entropy
+then bounds the unpenalized score of every law by the face
+maximum. The face law has no compatibility penalty: any
+symmetric law with its marginals differs by a multiple of the
+histogram circuit, and that circuit has opposite signs on
+the two missing orbits. (Symmetrizing cannot decrease the
+maximum compatible entropy.) It is also a limit of positive
+product tilts: insert \(q_3\) proportional to \(\varepsilon\)
+and choose \(q_4\) proportional to \(\varepsilon^2\) by the
+product identity, then normalize. This proves equality of
+the two suprema. Below \(\tau_*\) the \emph{unpenalized}
+score can exceed this face maximum, since the $222$
+direction then has positive derivative; this does not decide
+the gap after the compatibility penalty. This is a ceiling
+for one local optimization, not an upper bound on tensor rank.
+
 \section{Proof of Theorem~\ref{thm:s2}: One-Level $s=2$ Bound}
 
 Let $s = 2$, $m = 2k$, and $q = 3k$.

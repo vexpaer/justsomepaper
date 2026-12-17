@@ -74,3 +74,29 @@ for jj,w in enumerate((w0,w1)):
   assert gap>F(1,2000),float(gap)
   print("interval",jj,"endpoint",str(t),"certified gap >",gap.numerator*10**8//gap.denominator,"e-8")
 assert done==72
+
+# Fixed point in r=q1/q0, s=q2/q0 for the exposed high-exponent face.
+# All stated bounds and signs use the same directed rational logarithm.
+def sub(x,y):return add(x,scale(y,-1))
+def r_test(r,s,t):
+    return sub(sub(scale(lg(2*r),2),lg(1+s)),scale(sub(GG[1],GG[0]),3*t))
+def s_test(s,r,t):
+    return sub(sub(scale(lg(2*s),2),lg(1+r)),scale(sub(GG[2],GG[0]),3*t))
+
+assert sub(GG[2],GG[0])[0]>0
+assert add(sub(GG[1],GG[0]),scale(sub(GG[2],GG[0]),F(1,2)))[1]<0
+assert add(sub(GG[4],GG[0]),scale(sub(GG[2],GG[0]),F(1,2)))[1]<0
+assert sub(add(GG[4],add(GG[1],GG[2])),add(GG[0],scale(GG[3],2)))[0]>0
+
+for t,rl,rh,sl,sh,sign in (
+  ("0.166123","0.37180482","0.37180485","0.67589892","0.67589895",1),
+  ("0.166124","0.37180361","0.37180364","0.67589920","0.67589924",-1),
+):
+    t,rl,rh,sl,sh=map(F,(t,rl,rh,sl,sh))
+    assert r_test(rl,sl,t)[1]<0<r_test(rh,sh,t)[0]
+    assert s_test(sl,rl,t)[1]<0<s_test(sh,rh,t)[0]
+    b=scale(sub(GG[4],GG[0]),t)
+    dl=add(scale(lg((1+rl)*(1+sl)),F(1,3)),b)[0]
+    dh=add(scale(lg((1+rh)*(1+sh)),F(1,3)),b)[1]
+    assert (dl>0 if sign>0 else dh<0)
+    print("threshold sign at", t, "fenced in", float(dl), float(dh))

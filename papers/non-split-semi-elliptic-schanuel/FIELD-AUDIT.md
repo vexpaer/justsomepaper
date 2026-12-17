@@ -23,3 +23,5 @@ The abstract's weaker condition of linear independence without quotienting by pe
 For the separate, audited varying-moduli line and the supported torsion logarithm results, see [its field audit](../varying-moduli-non-split-semi-elliptic/FIELD-AUDIT.md). See also [Bertolin’s actual 1-motive conjectures](https://arxiv.org/abs/2509.08700v3). The numerical replay `verify_skew_counterexample.py` is a sign and cancellation check, not a transcendence proof.
 
 The [split-character addendum](SPLIT-CHARACTERS.md) now computes the corrections for every integral relation among the symmetric parts of the matrices in the non-CM case, including integer-multiple zeta shifts and the diagonal cancellation. This identifies all normalized split monomial coordinates, but still gives no new transcendence lower bound.
+
+The [CM addendum](SPLIT-CHARACTERS-CM.md) treats anti-Hermitian relations for a fixed CM curve, including the order-two obstruction to rational descent before squaring.

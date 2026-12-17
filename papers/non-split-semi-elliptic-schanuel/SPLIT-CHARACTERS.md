@@ -53,3 +53,5 @@ where the \(U_i\) are the remaining \(r\) monomial coordinates. In particular th
 The companion replay `node verify_split_characters.js` checks 729,960 cocycle instances in 20 good finite characteristics on the same Weierstrass model used in the audit. It checks positive and negative multipliers and the vertical-line boundary; the proof above uses characteristic zero and an elliptic divisor argument.
 
 This normalization is recorded to fix the precise failure in this draft, not as a priority claim on the underlying elliptic function identities. Compare [Bertolin's 1-motive conjectures](https://arxiv.org/abs/2509.08700v3) for the distinct general problem.
+
+For the CM case, see the [companion calibration and parity obstruction](SPLIT-CHARACTERS-CM.md).

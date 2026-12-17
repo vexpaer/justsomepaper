@@ -726,9 +726,10 @@ theorem base_rank_four : (supportState 4 : BaseMatrix).rank = 4 := by
         · rfl
         · exact False.elim (ha rfl)
       right_inv := fun _ => rfl }
-  have hc := Fintype.card_congr e
-  rw [Fintype.card_fin] at hc
-  exact hc
+  rw [← Nat.card_eq_fintype_card]
+  calc
+    Nat.card _ = Nat.card (Fin 4) := Nat.card_congr e
+    _ = 4 := by simp
 
 theorem family_rank_four (C : Matrix (Fin 12) (Fin 12) ℝ)
     (θ : Fin 3 → ℝ) : (family C θ).rank = 4 := by

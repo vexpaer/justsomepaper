@@ -419,9 +419,10 @@
         "method_innovation": null
       },
       "total": null,
-      "basis": "Non-split central descent and sigma-specific bounds need hypothesis audit. General 1-motive manuscript overlaps the parent theorem; assess sigma-specific contribution separately.",
+      "basis": "A skew pair with independent algebraic inputs passes the printed criterion but contributes no split exponent after normalization. The main field bound is false as stated; the supported scope and any repaired result remain under audit.",
       "evidence": [
         "papers/non-split-semi-elliptic-schanuel/paper.tex",
+        "papers/non-split-semi-elliptic-schanuel/FIELD-AUDIT.md",
         "docs/owl-rerating-2026-12-13.md"
       ],
       "assessment_scope": "O suspended pending targeted scope, proof and priority audit.",

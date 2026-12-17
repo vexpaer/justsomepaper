@@ -483,17 +483,17 @@ theorem expandedThree_zero (a b : ExpandedThreeIndex) :
     supportState 64 a b := by
   rcases a with a | (⟨k,q,d⟩ | l) <;>
     rcases b with b | (⟨j,r,e⟩ | m)
+  all_goals try
+    obtain ⟨x,hx⟩ := multiDecode.symm.surjective l
+    subst l
+    rcases x with ⟨l₁,l₂,l₃⟩ | (⟨l₁,l₂,l₃⟩ | (⟨l₁,l₂,l₃⟩ | ⟨l₁,l₂,l₃⟩))
+  all_goals try
+    obtain ⟨x,hx⟩ := multiDecode.symm.surjective m
+    subst m
+    rcases x with ⟨m₁,m₂,m₃⟩ | (⟨m₁,m₂,m₃⟩ | (⟨m₁,m₂,m₃⟩ | ⟨m₁,m₂,m₃⟩))
+  all_goals try fin_cases k
+  all_goals try fin_cases j
   all_goals
-    try
-      obtain ⟨x,hx⟩ := multiDecode.symm.surjective l
-      subst l
-      rcases x with ⟨l₁,l₂,l₃⟩ | (⟨l₁,l₂,l₃⟩ | (⟨l₁,l₂,l₃⟩ | ⟨l₁,l₂,l₃⟩))
-    try
-      obtain ⟨x,hx⟩ := multiDecode.symm.surjective m
-      subst m
-      rcases x with ⟨m₁,m₂,m₃⟩ | (⟨m₁,m₂,m₃⟩ | (⟨m₁,m₂,m₃⟩ | ⟨m₁,m₂,m₃⟩))
-    try fin_cases k
-    try fin_cases j
     simp [tensorThree, expandedThreeEquiv, tripleSupportEmbed, tripleSingleEmbed,
       tripleMultiEmbed, supportState, supportTriple, Fin.ext_iff]
     <;> split_ifs <;> norm_num <;> omega
@@ -505,17 +505,17 @@ theorem expandedThree_tangent (C : Matrix (Fin 12) (Fin 12) ℝ)
     sldTangent 64 (expandedBlock C) i a b := by
   rcases a with a | (⟨k,q,d⟩ | l) <;>
     rcases b with b | (⟨j,r,e⟩ | m)
+  all_goals try
+    obtain ⟨x,hx⟩ := multiDecode.symm.surjective l
+    subst l
+    rcases x with ⟨l₁,l₂,l₃⟩ | (⟨l₁,l₂,l₃⟩ | (⟨l₁,l₂,l₃⟩ | ⟨l₁,l₂,l₃⟩))
+  all_goals try
+    obtain ⟨x,hx⟩ := multiDecode.symm.surjective m
+    subst m
+    rcases x with ⟨m₁,m₂,m₃⟩ | (⟨m₁,m₂,m₃⟩ | (⟨m₁,m₂,m₃⟩ | ⟨m₁,m₂,m₃⟩))
+  all_goals try fin_cases k
+  all_goals try fin_cases j
   all_goals
-    try
-      obtain ⟨x,hx⟩ := multiDecode.symm.surjective l
-      subst l
-      rcases x with ⟨l₁,l₂,l₃⟩ | (⟨l₁,l₂,l₃⟩ | (⟨l₁,l₂,l₃⟩ | ⟨l₁,l₂,l₃⟩))
-    try
-      obtain ⟨x,hx⟩ := multiDecode.symm.surjective m
-      subst m
-      rcases x with ⟨m₁,m₂,m₃⟩ | (⟨m₁,m₂,m₃⟩ | (⟨m₁,m₂,m₃⟩ | ⟨m₁,m₂,m₃⟩))
-    try fin_cases k
-    try fin_cases j
     simp [tripleTangent, expandedThreeEquiv, tripleSupportEmbed, tripleSingleEmbed,
       tripleMultiEmbed, supportState, supportTriple, supportPair, expandedBlock, physicalBlockEntry, excitationEntry, copyIndex,
       copyDigit, copyRest, oneCopyBlock, baseRow, Fin.ext_iff,

@@ -55,7 +55,7 @@
 \maketitle
 
 \begin{abstract}
-This draft studies the varying-moduli non-split semi-elliptic problem and the Weierstrass $\sigma$-conjecture using the proposed arithmetic-monodromy framework. The general displayed field bound is false as printed: it counts split toric logarithms without including them in the field. The accompanying audit gives an explicit half-period counterexample and an exact comparison of the Serre and raw sigma fields after adjoining the missing exponential factors. Separate functional theorems give the exact transcendence degree of raw sigma values at torsion sections and their joint rank with normalized Serre factors, by comparing growth at cusps or along parabolic orbits. The cusp method also gives non-torsion results on fixed real Betti sections and an exact joint local rank formula for moving raw sigma and Serre factors, including joint rank $n(n+1)$ from raw sigma and ordered Serre factors on one family of $n$ algebraic Legendre multisections. A separate numerical CM benchmark recovers the modular nome from three half-period sigma values and gives exact relative rank one for the square and hexagonal cases. For a fixed numerical elliptic curve the Serre values of increasing torsion order have unbounded multiplicative rank modulo algebraic numbers. At fixed CM moduli adjoining raw torsion sigma values to a torsion Serre collection adds one multiplicative rank in the square and hexagonal cases, and two or three otherwise. Along a single inert-prime CM isogeny tower the raw torsion sigma values themselves have unbounded multiplicative rank. Without CM, a good supersingular tower instead gives joint multiplicative rank at least three per quotient level minus a uniform loss of six, with the fixed Serre rank added. A simultaneous version across finitely many CM and non-CM curves gives the sum of these per-level contributions up to a bounded global loss, without assuming independence of the base periods. A finite deletion set works for unbounded coprime Serre families. For non-CM curves, Fourier and sign separation give joint Serre and sigma growth on the same branching family over any sufficiently large prime, with a bounded loss only on the sigma side. The complete tree retains every Serre value, and the earlier sigma rows reduce to the terminal rows and three common base directions. The Serre family also admits a complete terminal row of primitive horizontal generators up to sign, or an equally large selection distributed through all depths. At sufficiently large primes, the entire primitive torsion row modulo sign in fact gives an exact Serre basis, and the completed zeta trace recovers all lower rows. On the sigma side all cyclic branches compress to one common base triple and all but one terminal quotient per prime. Baker coordinates and local Galois separation give the exact joint multiplicative rank for this all-cyclic family, with no loss beyond the intrinsic rank of that base triple. At prescribed primes, including two and bad-reduction primes, the full deep cyclic tails have exact relative sigma rank, with one omitted child per parent. At the same prescribed primes, central characters separate an explicitly selected Serre grid with size a fixed positive fraction of the full primitive row from all cyclic sigma values. With full local image at a prescribed prime, the complete deep primitive Serre rows have exact relative rank, also at two. At an odd prime it suffices that the image contain the determinant-square subgroup; this uses rationality to handle the split conductor-$p$ components. At two the determinant-one-modulo-eight subgroup also suffices, by an analysis of the last three congruence layers. Composite boxes give product ranks for raw sigma and, under independent local determinant-square groups, for Serre factors. The general arithmetic bounds remain unproved; no Lean formalization is claimed.
+This draft studies the varying-moduli non-split semi-elliptic problem and the Weierstrass $\sigma$-conjecture using the proposed arithmetic-monodromy framework. The general displayed field bound is false as printed: it counts split toric logarithms without including them in the field. The accompanying audit gives an explicit half-period counterexample and an exact comparison of the Serre and raw sigma fields after adjoining the missing exponential factors. Separate functional theorems give the exact transcendence degree of raw sigma values at torsion sections and their joint rank with normalized Serre factors, by comparing growth at cusps or along parabolic orbits. The cusp method also gives non-torsion results on fixed real Betti sections and an exact joint local rank formula for moving raw sigma and Serre factors, including joint rank $n(n+1)$ from raw sigma and ordered Serre factors on one family of $n$ algebraic Legendre multisections. A single non-torsion multisection already gives infinite functional Serre rank along its signed integer multiples; the exact finite rank is the number of distinct absolute Serre indices plus one if a raw sigma multiple is retained. A separate numerical CM benchmark recovers the modular nome from three half-period sigma values and gives exact relative rank one for the square and hexagonal cases. For a fixed numerical elliptic curve the Serre values of increasing torsion order have unbounded multiplicative rank modulo algebraic numbers. At fixed CM moduli adjoining raw torsion sigma values to a torsion Serre collection adds one multiplicative rank in the square and hexagonal cases, and two or three otherwise. Along a single inert-prime CM isogeny tower the raw torsion sigma values themselves have unbounded multiplicative rank. Without CM, a good supersingular tower instead gives joint multiplicative rank at least three per quotient level minus a uniform loss of six, with the fixed Serre rank added. A simultaneous version across finitely many CM and non-CM curves gives the sum of these per-level contributions up to a bounded global loss, without assuming independence of the base periods. A finite deletion set works for unbounded coprime Serre families. For non-CM curves, Fourier and sign separation give joint Serre and sigma growth on the same branching family over any sufficiently large prime, with a bounded loss only on the sigma side. The complete tree retains every Serre value, and the earlier sigma rows reduce to the terminal rows and three common base directions. The Serre family also admits a complete terminal row of primitive horizontal generators up to sign, or an equally large selection distributed through all depths. At sufficiently large primes, the entire primitive torsion row modulo sign in fact gives an exact Serre basis, and the completed zeta trace recovers all lower rows. On the sigma side all cyclic branches compress to one common base triple and all but one terminal quotient per prime. Baker coordinates and local Galois separation give the exact joint multiplicative rank for this all-cyclic family, with no loss beyond the intrinsic rank of that base triple. At prescribed primes, including two and bad-reduction primes, the full deep cyclic tails have exact relative sigma rank, with one omitted child per parent. At the same prescribed primes, central characters separate an explicitly selected Serre grid with size a fixed positive fraction of the full primitive row from all cyclic sigma values. With full local image at a prescribed prime, the complete deep primitive Serre rows have exact relative rank, also at two. At an odd prime it suffices that the image contain the determinant-square subgroup; this uses rationality to handle the split conductor-$p$ components. At two the determinant-one-modulo-eight subgroup also suffices, by an analysis of the last three congruence layers. Composite boxes give product ranks for raw sigma and, under independent local determinant-square groups, for Serre factors. The general arithmetic bounds remain unproved; no Lean formalization is claimed.
 \end{abstract}
 
 \section{Introduction and Main Results}
@@ -829,6 +829,109 @@ coefficient must first vanish, and the linear coefficient taken
 modulo the constant monodromy line cannot then vanish unless
 every coefficient is zero. The remaining identity is impossible.
 This proves the joint statement.
+\end{proof}
+
+\subsection{Exact joint rank along multiples of one moving point}
+
+\begin{theorem}[One multisection suffices for infinite functional rank]
+\label{thm:single-moving-serre}
+There is a single algebraic non-torsion Legendre multisection with a
+lift \(p=\tau/2+z\), where \(z\) has order two in the cusp parameter
+\(\lambda\), for which the following holds over \(K_{\rm Tate}\).
+Let \(I\subset\mathbb Z\setminus\{0,1\}\) and
+\(J\subset\mathbb Z\setminus\{0\}\) be finite. Then
+\[
+ \operatorname{trdeg}_{K_{\rm Tate}}
+ K_{\rm Tate}\bigl(F_{mp}(p):m\in I,\ \sigma(jp):j\in J\bigr)
+ =
+ \#\{|m|:m\in I\}+\mathbf 1_{J\ne\varnothing}.
+\]
+In particular \(F_{-p}(p),F_{2p}(p),F_{3p}(p),\ldots\)
+are algebraically independent even after adjoining \(\sigma(p)\).
+This is a function-field statement, including on any smaller
+coefficient field for the resulting independence, not a numerical
+specialization theorem.
+\end{theorem}
+
+\begin{proof}
+Take the small logarithm of the algebraic point with
+\(x=\lambda^{-4}\), and translate that point by the fixed half-period
+\(\tau/2\), as in Theorem~\ref{thm:moving-tate-sigma}. Thus
+\(z=\kappa^{-1}\lambda^2+O(\lambda^6)\) with \(\kappa\) a unit.
+This point is not torsion since the nonzero germ \(z\) tends to zero
+without being constant, whereas a torsion lift on this branch
+has constant rational coordinates in \((1,\tau)\). With
+\(v=Q^{1/2}\) the parameter \(\lambda=16v+O(v^2)\), so \(z\)
+also has order two in \(v\). The second argument of \(F\) is periodic
+under lattice shifts by the sigma and zeta quasi-period laws. For even
+\(m\) use \(r_m=mz\), and for odd \(m\) use
+\(r_m=\tau/2+mz\), including negative odd \(m\). None of the
+specified factors is identically zero or undefined. By
+Theorem~\ref{thm:joint-moving-tate} their linear Tate coefficients
+are \(B_{r_m}/2\), possibly with additional principal-part
+coordinates. It suffices to prove their linear coefficients
+independent modulo constants for a finite set of distinct \(|m|\).
+
+For even \(m\), the normalized log derivative is odd near zero:
+\[
+ B_{mz}=\frac1{mz}+\sum_{j\ge0} A_j(v)(mz)^{2j+1},
+ \qquad A_j(0)=[u^{2j+1}]\,\pi\cot(\pi u)\ne0.
+\]
+For odd \(m\), the same theta product, expanded around the moving
+half-period, gives
+\[
+ B_{\tau/2+mz}+\pi i
+      = v\sum_{j\ge0} C_j(v)(mz)^{2j+1},
+ \qquad C_j(0)=[u^{2j+1}]\,4\pi\sin(2\pi u)\ne0 .
+\]
+The coefficients are holomorphic at \(v=0\). For the first expansion,
+the product at the cusp gives the cotangent. Its coefficients are
+nonzero directly from \((\cot u)'=-1-(\cot u)^2\):
+if \(\cot u=u^{-1}+\sum_j d_j u^{2j+1}\), then
+\(d_0=-1/3\), and
+\((2j+3)d_j=-\sum_{i=0}^{j-1}d_i d_{j-1-i}<0\) for \(j\ge1\).
+For the second expansion, the cotangent term and the first
+\(Q/t\) product term yield \(4\pi v\sin(2\pi u)\) after
+subtracting the exact value \(-\pi i\) at \(u=0\). The
+remainder is divisible by \(v^2\) by normal convergence near that
+half-period, as in the preceding proof. Oddness after this
+subtraction holds exactly by the odd zeta law and its
+\(\tau\)-quasi-period, so only odd Taylor powers occur.
+
+For a linear combination with rational coefficients \(c_m\),
+the even part first has a pole if
+\(\sum_{m\ {
+m even}}c_m/m\ne0\). Otherwise, if this part is
+nonzero, choose the first index with
+\(\sum_{m\ {
+m even}}c_m m^{2j+1}\ne0\).
+Such an index exists for any nontrivial even block: the first as
+many odd moments as there are labels form a Vandermonde matrix
+in the distinct values \(m^2\), with nonzero column factors \(m\).
+The even part then has order \(2(2j+1)\) in \(v\).
+For the odd block first discard its constant; the same argument
+gives order \(1+2(2j'+1)\) for its first nonzero moment.
+These two orders have opposite parity. Thus the blocks
+cannot cancel, and the feared constant relation does not exist.
+The raw sigma generator \(\sigma(p)\) adds its nonzero
+quadratic coefficient \(\eta_1/8\); by
+Lemma~\ref{lem:tate-exponential-characters} it is independent
+of the Serre generators, whose positive-degree characters
+are only linear.
+
+Finally for both signs of \(m\) when present, the classical sigma
+addition formula \cite[Eq.~23.10.3]{DLMFWeierstrass} gives
+\(F_{mp}(p) F_{-mp}(p)=\wp(p)-\wp(mp)\), a nonzero meromorphic
+germ in the base field. The excluded \(m=1\) is the identically
+zero factor, not a valid generator; \(m=-1\) alone is allowed.
+Write \(D_j=\sigma(jp)/\sigma(p)^{j^2}\). The doubling formula gives
+\(D_2=-\wp'(p)\), and the same addition identity gives
+\(D_{j+1}D_{j-1}=D_j^2(\wp(p)-\wp(jp))\) for \(j\ge2\).
+Starting at \(D_1=1\), all these ratios belong to the base field
+(the negative signs follow by oddness).
+The ratio is nonzero because \(p\) is not torsion.
+Thus keeping both signs adds no rank, and any one raw multiple adds
+exactly the one raw rank. This proves both directions of the formula.
 \end{proof}
 
 \subsection{A numerical benchmark at complex-multiplication moduli}

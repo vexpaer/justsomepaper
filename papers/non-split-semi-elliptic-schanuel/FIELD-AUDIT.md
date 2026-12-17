@@ -25,3 +25,5 @@ For the separate, audited varying-moduli line and the supported torsion logarith
 The [split-character addendum](SPLIT-CHARACTERS.md) now computes the corrections for every integral relation among the symmetric parts of the matrices in the non-CM case, including integer-multiple zeta shifts and the diagonal cancellation. This identifies all normalized split monomial coordinates, but still gives no new transcendence lower bound.
 
 The [CM addendum](SPLIT-CHARACTERS-CM.md) treats anti-Hermitian relations for a fixed CM curve, including the order-two obstruction to rational descent before squaring.
+
+A [fixed one-input family](UNBOUNDED-GAP.md) shows the degree shortfall can be arbitrarily large: it is at least N−1 with N factors and every Hermitian matrix individually nonzero. The test on raw split logarithms still holds.

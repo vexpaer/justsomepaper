@@ -718,7 +718,7 @@ theorem base_rank_four : (supportState 4 : BaseMatrix).rank = 4 := by
         · rfl
         · exact False.elim (ha rfl)
       right_inv := fun _ => rfl }
-  exact Fintype.card_congr e
+  simpa using Fintype.card_congr e
 
 theorem family_rank_four (C : Matrix (Fin 12) (Fin 12) ℝ)
     (θ : Fin 3 → ℝ) : (family C θ).rank = 4 := by
@@ -759,6 +759,48 @@ theorem three_copy_fisher (C : Matrix (Fin 12) (Fin 12) ℝ)
   rw [threeCopyGram_partialTrace]
   ring
 
+
+/-! ## The tensor powers are normalized positive states -/
+
+open scoped Kronecker
+
+theorem familyTwo_eq_kronecker (C : Matrix (Fin 12) (Fin 12) ℝ)
+    (θ : Fin 3 → ℝ) :
+    familyTwo C θ = (family C θ ⊗ₖ family C θ).submatrix twoIndexEquiv twoIndexEquiv := by
+  rfl
+
+theorem familyThree_eq_kronecker (C : Matrix (Fin 12) (Fin 12) ℝ)
+    (θ : Fin 3 → ℝ) :
+    familyThree C θ = (family C θ ⊗ₖ (family C θ ⊗ₖ family C θ)).submatrix
+      threeIndexEquiv threeIndexEquiv := by
+  ext a b
+  change (_ * _) * _ = _ * (_ * _)
+  exact mul_assoc _ _ _
+
+theorem trace_submatrix_equiv_self {I J : Type*} [Fintype I] [Fintype J]
+    (A : Matrix J J ℂ) (e : I ≃ J) :
+    (A.submatrix e e).trace = A.trace := by
+  change (∑ i : I, A (e i) (e i)) = ∑ j : J, A j j
+  exact Equiv.sum_comp e (fun j => A j j)
+
+theorem familyTwo_density (C : Matrix (Fin 12) (Fin 12) ℝ)
+    (θ : Fin 3 → ℝ) :
+    (familyTwo C θ).PosSemidef ∧ (familyTwo C θ).trace = 1 := by
+  rw [familyTwo_eq_kronecker]
+  constructor
+  · exact ((family_positive C θ).kronecker (family_positive C θ)).submatrix twoIndexEquiv
+  · rw [trace_submatrix_equiv_self, Matrix.trace_kronecker, family_trace_one, one_mul]
+
+theorem familyThree_density (C : Matrix (Fin 12) (Fin 12) ℝ)
+    (θ : Fin 3 → ℝ) :
+    (familyThree C θ).PosSemidef ∧ (familyThree C θ).trace = 1 := by
+  rw [familyThree_eq_kronecker]
+  constructor
+  · exact ((family_positive C θ).kronecker
+      ((family_positive C θ).kronecker (family_positive C θ))).submatrix threeIndexEquiv
+  · rw [trace_submatrix_equiv_self, Matrix.trace_kronecker, Matrix.trace_kronecker,
+      family_trace_one, one_mul, one_mul]
+
 /-- Unified physical PN6 statement at the common zero parameter.
 Every occurrence of a Born probability refers to the same smooth
 one-copy family or one of its two reindexed Kronecker powers. -/
@@ -768,6 +810,8 @@ theorem pn6_physical_main :
       ContDiff ℝ ⊤ (family C) ∧
       (∀ θ, (family C θ).PosSemidef ∧ (family C θ).trace = 1 ∧
         (family C θ).rank = 4) ∧
+      (∀ θ, (familyTwo C θ).PosSemidef ∧ (familyTwo C θ).trace = 1) ∧
+      (∀ θ, (familyThree C θ).PosSemidef ∧ (familyThree C θ).trace = 1) ∧
       (∀ i j : Fin 3, ((family C (fun _ => 0) *
         (blockSLD (oneCopyBlock C) i * blockSLD (oneCopyBlock C) j)).trace).re =
         (19 / 20 : ℝ) * (if i = j then 1 else 0)) ∧
@@ -792,7 +836,8 @@ theorem pn6_physical_main :
           born (familyTwo C (fun _ => 0)) (E k)) ≠ 30 / 19) ∧
       ThreePhysicalEquality C := by
   obtain ⟨C,hC⟩ := exists_baseSLDFactor
-  refine ⟨C,hC,family_smooth C, ?_, one_copy_fisher C hC,
+  refine ⟨C,hC,family_smooth C, ?_, familyTwo_density C, familyThree_density C,
+    one_copy_fisher C hC,
     two_copy_fisher C hC, three_copy_fisher C hC, ?_, ?_,
     threeCopy_physical_equality C hC⟩
   · intro θ

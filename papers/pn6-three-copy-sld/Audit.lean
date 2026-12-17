@@ -143,3 +143,8 @@ import PN6
 #print axioms PN6ThreeCopySLD.StatisticalBridge.two_copy_fisher
 #print axioms PN6ThreeCopySLD.StatisticalBridge.threeBlock_gram_re
 #print axioms PN6ThreeCopySLD.StatisticalBridge.three_copy_fisher
+
+#print axioms PN6ThreeCopySLD.StatisticalBridge.familyTwo_eq_kronecker
+#print axioms PN6ThreeCopySLD.StatisticalBridge.familyThree_eq_kronecker
+#print axioms PN6ThreeCopySLD.StatisticalBridge.familyTwo_density
+#print axioms PN6ThreeCopySLD.StatisticalBridge.familyThree_density

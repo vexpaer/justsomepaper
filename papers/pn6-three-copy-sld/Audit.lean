@@ -111,3 +111,15 @@ import PN6
 #print axioms PN6ThreeCopySLD.StatisticalBridge.family_axis_entry_derivative
 #print axioms PN6ThreeCopySLD.StatisticalBridge.tensorTwo_axis_entry_derivative
 #print axioms PN6ThreeCopySLD.StatisticalBridge.tensorThree_axis_entry_derivative
+
+#print axioms PN6ThreeCopySLD.StatisticalBridge.generator_skew
+#print axioms PN6ThreeCopySLD.StatisticalBridge.family_rank_constant
+#print axioms PN6ThreeCopySLD.StatisticalBridge.family_positive
+#print axioms PN6ThreeCopySLD.StatisticalBridge.family_trace_one
+#print axioms PN6ThreeCopySLD.StatisticalBridge.twoCopy_tangent_identity
+#print axioms PN6ThreeCopySLD.StatisticalBridge.familyTwo_axis_entry_derivative
+#print axioms PN6ThreeCopySLD.StatisticalBridge.born_hasDerivAt
+#print axioms PN6ThreeCopySLD.StatisticalBridge.oneCopy_born_hasDerivAt
+#print axioms PN6ThreeCopySLD.StatisticalBridge.twoCopy_born_hasDerivAt
+#print axioms PN6ThreeCopySLD.StatisticalBridge.oneCopy_physical_noEquality
+#print axioms PN6ThreeCopySLD.StatisticalBridge.twoCopy_physical_noEquality

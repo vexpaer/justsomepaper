@@ -222,6 +222,111 @@ theorem familyTwo_axis_entry_derivative
   rw [← twoCopy_tangent_identity C i a b]
   exact tensorTwo_axis_entry_derivative C i (twoIndexEquiv a) (twoIndexEquiv b)
 
+/-! ## Actual Born statistics and the smaller-copy obstruction -/
+
+def born {H : Type*} [Fintype H] (R E : Matrix H H ℂ) : ℝ :=
+  (R * E).trace.re
+
+/-- Differentiating the finite trace term by term transfers entrywise
+tensor-family derivatives to the physical Born probabilities. -/
+theorem born_hasDerivAt {H : Type*} [Fintype H]
+    (R : ℝ → Matrix H H ℂ) (D E : Matrix H H ℂ)
+    (h : ∀ a b, HasDerivAt (fun t => R t a b) (D a b) 0) :
+    HasDerivAt (fun t => born (R t) E) (born D E) 0 := by
+  classical
+  have hterm (a b : H) :
+      HasDerivAt (fun t => (R t a b * E b a).re)
+        (D a b * E b a).re 0 := by
+    have hm := (h a b).mul_const (E b a)
+    have hr := Complex.reCLM.hasFDerivAt.comp_hasDerivAt 0 hm
+    first
+    | simpa using hr
+    | convert hr using 1 <;> simp
+  have hs (a : H) : HasDerivAt
+      (fun t => ∑ b : H, (R t a b * E b a).re)
+      (∑ b : H, (D a b * E b a).re) 0 :=
+    HasDerivAt.fun_sum (fun b _ => hterm a b)
+  have ht : HasDerivAt
+      (fun t => ∑ a : H, ∑ b : H, (R t a b * E b a).re)
+      (∑ a : H, ∑ b : H, (D a b * E b a).re) 0 :=
+    HasDerivAt.fun_sum (fun a _ => hs a)
+  simpa [born, Matrix.trace, Matrix.diag_apply, Matrix.mul_apply,
+    Complex.re_sum] using ht
+
+theorem oneCopy_born_at_zero (C : Matrix (Fin 12) (Fin 12) ℝ)
+    (E : BaseMatrix) :
+    born (family C (fun _ => 0)) E = Refinement.rawProbability E / 4 := by
+  rw [family_zero]
+  exact supportState_bornProbability 4 E
+
+theorem twoCopy_born_at_zero (C : Matrix (Fin 12) (Fin 12) ℝ)
+    (E : Matrix TwoIndex TwoIndex ℂ) :
+    born (familyTwo C (fun _ => 0)) E = Refinement.rawProbability E / 16 := by
+  rw [familyTwo_zero]
+  exact supportState_bornProbability 16 E
+
+theorem oneCopy_born_hasDerivAt (C : Matrix (Fin 12) (Fin 12) ℝ)
+    (i : Fin 3) (E : BaseMatrix) (hE : Eᴴ = E) :
+    HasDerivAt (fun t => born (family C (axis i t)) E)
+      (Refinement.rawDerivative (oneCopyBlock C) i E / 4) 0 := by
+  have h := born_hasDerivAt (fun t => family C (axis i t))
+    (sldTangent 4 (oneCopyBlock C) i) E (family_axis_entry_derivative C i)
+  rw [show born (sldTangent 4 (oneCopyBlock C) i) E =
+      Refinement.rawDerivative (oneCopyBlock C) i E / 4 from
+    sldTangent_bornDerivative 4 (oneCopyBlock C) i E hE] at h
+  exact h
+
+theorem twoCopy_born_hasDerivAt (C : Matrix (Fin 12) (Fin 12) ℝ)
+    (i : Fin 3) (E : Matrix TwoIndex TwoIndex ℂ) (hE : Eᴴ = E) :
+    HasDerivAt (fun t => born (familyTwo C (axis i t)) E)
+      (Refinement.rawDerivative (twoCopyBlock C) i E / 16) 0 := by
+  have h := born_hasDerivAt (fun t => familyTwo C (axis i t))
+    (sldTangent 16 (twoCopyBlock C) i) E (familyTwo_axis_entry_derivative C i)
+  rw [show born (sldTangent 16 (twoCopyBlock C) i) E =
+      Refinement.rawDerivative (twoCopyBlock C) i E / 16 from
+    sldTangent_bornDerivative 16 (twoCopyBlock C) i E hE] at h
+  exact h
+
+/-- Finite-POVM impossibility phrased using derivatives of actual
+one-copy Born probabilities instead of independent algebraic data. -/
+theorem oneCopy_physical_noEquality
+    (C : Matrix (Fin 12) (Fin 12) ℝ)
+    (hC : C * Cᴴ = (1 / 20 : ℝ) • h20Explicit)
+    {m : Type*} [Fintype m] (E : m → BaseMatrix)
+    (est : m → Fin 3 → ℝ)
+    (hE : ∀ k, (E k).PosSemidef) (hComplete : (∑ k, E k) = 1)
+    (hLocal : ∀ i : Fin 3, (∑ k, est k i *
+      deriv (fun t => born (family C (axis i t)) (E k)) 0) = 1) :
+    (∑ k, ∑ i : Fin 3, (est k i)^2 *
+      born (family C (fun _ => 0)) (E k)) ≠ 60 / 19 := by
+  simp_rw [oneCopy_born_at_zero]
+  apply oneCopy_finitePOVM_not_saturating C hC E est hE hComplete
+  intro i
+  have h := hLocal i
+  have hd (k : m) : deriv (fun t => born (family C (axis i t)) (E k)) 0 =
+      Refinement.rawDerivative (oneCopyBlock C) i (E k) / 4 :=
+    (oneCopy_born_hasDerivAt C i (E k) (hE k).isHermitian).deriv
+  simpa only [hd] using h
+
+theorem twoCopy_physical_noEquality
+    (C : Matrix (Fin 12) (Fin 12) ℝ)
+    (hC : C * Cᴴ = (1 / 20 : ℝ) • h20Explicit)
+    {m : Type*} [Fintype m] (E : m → Matrix TwoIndex TwoIndex ℂ)
+    (est : m → Fin 3 → ℝ)
+    (hE : ∀ k, (E k).PosSemidef) (hComplete : (∑ k, E k) = 1)
+    (hLocal : ∀ i : Fin 3, (∑ k, est k i *
+      deriv (fun t => born (familyTwo C (axis i t)) (E k)) 0) = 1) :
+    (∑ k, ∑ i : Fin 3, (est k i)^2 *
+      born (familyTwo C (fun _ => 0)) (E k)) ≠ 30 / 19 := by
+  simp_rw [twoCopy_born_at_zero]
+  apply twoCopy_finitePOVM_not_saturating C hC E est hE hComplete
+  intro i
+  have h := hLocal i
+  have hd (k : m) : deriv (fun t => born (familyTwo C (axis i t)) (E k)) 0 =
+      Refinement.rawDerivative (twoCopyBlock C) i (E k) / 16 :=
+    (twoCopy_born_hasDerivAt C i (E k) (hE k).isHermitian).deriv
+  simpa only [hd] using h
+
 end
 
 end StatisticalBridge

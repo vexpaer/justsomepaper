@@ -112,8 +112,9 @@ theorem threeCopySLDBlock_gram (C : Matrix (Fin 12) (Fin 12) ℝ)
 /-- Unconditional existence of the real finite-dimensional three-copy
 construction with a common one-copy SLD factor. This states the positive
 normalized measurement and the exact local derivative/covariance identities.
-The connection to a smooth complex density-matrix model and the smaller-copy
-unattainability argument are separate statistical-model obligations. -/
+The connection to the smooth complex density-matrix family and the smaller-copy
+unattainability argument are established in `PN6_StatisticalBridge.lean`,
+by `PN6ThreeCopySLD.StatisticalBridge.pn6_physical_main`. -/
 theorem exists_concrete_threeCopy_saturation :
     ∃ (C : Matrix (Fin 12) (Fin 12) ℝ) (M : ℕ)
       (u : Fin M → Fin 3 → ℝ) (v : Fin M → Fin 64 → ℝ)
@@ -465,7 +466,8 @@ theorem all_copy_finite_measurement_assertions
 
 /-- Unconditional finite-dimensional PN6 matrix/measurement theorem.
 The identification with the tensor powers of a smooth density-matrix
-family is still a separate model-level obligation. -/
+family is established in `PN6_StatisticalBridge.lean`, by
+`PN6ThreeCopySLD.StatisticalBridge.pn6_physical_main`. -/
 theorem pn6_common_factor_finite_measurement :
     ∃ C : Matrix (Fin 12) (Fin 12) ℝ,
       C * Cᴴ = (1 / 20 : ℝ) • h20Explicit ∧

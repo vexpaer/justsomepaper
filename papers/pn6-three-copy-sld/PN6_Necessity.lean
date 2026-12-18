@@ -7,8 +7,9 @@ complex residuals, without invoking the external separability theorem.
 
 The inputs are the complement frame, the trace of the SLD Gram, and the
 diagonal local-unbiasedness and covariance identities written as finite
-sums. Reduction of arbitrary POVMs to rank-one frames and the smooth-model
-derivative identities are separate obligations.
+sums. The finite complex POVM obstruction and its connection to the smooth-model
+derivative identities are established downstream in `PN6_StatisticalBridge.lean`,
+by `PN6ThreeCopySLD.StatisticalBridge.pn6_physical_main`.
 -/
 
 open Matrix

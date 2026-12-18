@@ -15,9 +15,10 @@ This module extends the integer certificate file in three directions:
   and the exact three-copy covariance, with the rescaling convention from the
   corrected manuscript encoded explicitly.
 
-The remaining construction of the concrete three-copy product-factor matrix
-and the corresponding Douglas lift is kept as a separate obligation; the
-bridge theorem below states exactly the finite-dimensional data it needs.
+The bridge theorem below states the finite-dimensional data needed for the
+concrete three-copy product-factor matrix and Douglas lift. The construction
+is supplied downstream in `PN6_Physical.lean`, with the smooth statistical-model
+connection proved in `PN6_StatisticalBridge.lean`.
 -/
 
 open Matrix
@@ -544,7 +545,9 @@ def stackedSLDBlock (B : Fin 3 → Fin 64 → Fin 4032 → ℝ) :
 product factorization of the PN6 Gram and a full-row-rank SLD block matrix,
 obtain the same scaled vectors in a normalized positive POVM and a locally
 unbiased estimator with the exact three-copy covariance. The factorization
-and SLD block hypotheses are explicit outstanding model obligations. -/
+and SLD block hypotheses are explicit inputs to this bridge; downstream
+constructions in `PN6_Physical.lean` and `PN6_StatisticalBridge.lean` establish
+the concrete measurement and its statistical-model connection. -/
 theorem exists_saturating_paired_measurement_of_gram {M : ℕ}
     (B : Fin 3 → Fin 64 → Fin 4032 → ℝ)
     (u : Fin M → Fin 3 → ℝ) (v : Fin M → Fin 64 → ℝ)

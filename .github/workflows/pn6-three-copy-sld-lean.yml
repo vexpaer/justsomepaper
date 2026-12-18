@@ -88,11 +88,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          tag=pn6-three-copy-sld-v1.2.0
+          tag=pn6-three-copy-sld-v1.2.1
           if ! gh release view "$tag" >/dev/null 2>&1; then
             gh release create "$tag" --target "$GITHUB_SHA" --latest=false \
-              --title 'PN6 — End-to-end statistical-model Lean formalization v1.2.0' \
-              --notes 'End-to-end finite-POVM theorem pn6_physical_main: one smooth rank-four density family on C^16, its actual Kronecker powers, Hermitian SLD equations, exact Fisher matrices, Born-statistical one/two-copy obstructions and three-copy attainment. Lean 4.36.0, pinned Mathlib, 148-entry axiom audit, standard axioms only for the master theorem. Verified proof source: 9afaf29; CI: https://github.com/vexpaer/justsomepaper/actions/runs/50077999740. OQP badge pending external review.' \
+              --title 'PN6 — OQP Lean verified documentation update v1.2.1' \
+              --notes 'End-to-end finite-POVM theorem pn6_physical_main: one smooth rank-four density family on C^16, its actual Kronecker powers, Hermitian SLD equations, exact Fisher matrices, Born-statistical one/two-copy obstructions and three-copy attainment. Lean 4.36.0, pinned Mathlib, 148-entry axiom audit, standard axioms only for the master theorem. Verified proof source: 9afaf29; CI: https://github.com/vexpaer/justsomepaper/actions/runs/50077999740. OQP Lean verified awarded 2026-12-17 (finite POVMs at theta=0): https://github.com/jpbruneton/open_quantum_problems/issues/148#issuecomment-7814384613. This patch release updates comments and documentation only; formal statements and proofs are unchanged.' \
               papers/pn6-three-copy-sld/manuscript.md \
               papers/pn6-three-copy-sld/PN6*.lean \
               papers/pn6-three-copy-sld/Audit.lean \

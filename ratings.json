@@ -39,10 +39,11 @@
         "history_attention": null,
         "method_innovation": null
       },
-      "basis": "The manuscript now classifies every ambient zero Jordan block for admissible fixed and rotating geodesic three-vortex equilibria and proves an interval of discrepancy with the 2014 isosceles criterion. Exact symbolic coefficient and endpoint checks replay. The closest 2018 reduction and stability paper still requires full-text comparison before originality and scope can be scored.",
+      "basis": "The manuscript now classifies every ambient zero Jordan block for admissible fixed and rotating geodesic three-vortex equilibria and proves an interval of discrepancy with the 2014 isosceles criterion. Exact symbolic coefficient and endpoint checks replay. Critical timing is now computed in the physical clock: quartic periods and both cubic cusp passage laws, with leading ratio sqrt(3). The closest 2018 reduction and stability paper still requires full-text comparison before originality and scope can be scored.",
       "evidence": [
         "papers/hyp3v-geodesic-stability/hyp3v_geodesic_stability.tex",
         "papers/hyp3v-geodesic-stability/check_zero_modes.py",
+        "papers/hyp3v-geodesic-stability/check_critical_times.py",
         "papers/hyp3v-geodesic-stability/RATING.md"
       ],
       "assessment_scope": "Complete ambient zero-mode theorem in the stated family, not a claim of global priority or end-to-end Lean. Existing nonlinear scope and archival release unchanged.",

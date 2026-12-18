@@ -23,7 +23,7 @@
 \maketitle
 
 \begin{abstract}
-We derive the exact characteristic polynomial for the rotating-frame tangent linearization of geodesic three-vortex relative equilibria on the hyperbolic plane. The sign of an explicit scalar determines whether the nontrivial pair is imaginary, zero, or real. We give an exact isosceles counterexample to the stability claim in Montaldi and Nava-Gaxiola's Theorem~14 and show exponential instability for every fixed three-vortex geodesic equilibrium. For the rotating family, we derive the completed square directly from the physical Jacobian, identify its vertex with zero momentum, and prove semisimplicity of the repeated nonzero imaginary pair there. At nonzero momentum, the two-dimensional reduced Hamiltonian gives nonlinear orbital stability on the open elliptic interval and instability outside its closure. At the degenerate isosceles threshold the reduced energy is strictly confining at fourth order, proving nonlinear orbital stability. Both degenerate endpoints are nonlinearly unstable for unequal spacings, by a nonvanishing cubic in the restricted energy. We classify every ambient zero Jordan block for the admissible fixed and rotating geodesic families. Selected algebraic statements are formalized in Lean; the new physical Jacobian identities are checked symbolically over a rational function field.
+We derive the exact characteristic polynomial for the rotating-frame tangent linearization of geodesic three-vortex relative equilibria on the hyperbolic plane. The sign of an explicit scalar determines whether the nontrivial pair is imaginary, zero, or real. We give an exact isosceles counterexample to the stability claim in Montaldi and Nava-Gaxiola's Theorem~14 and show exponential instability for every fixed three-vortex geodesic equilibrium. For the rotating family, we derive the completed square directly from the physical Jacobian, identify its vertex with zero momentum, and prove semisimplicity of the repeated nonzero imaginary pair there. At nonzero momentum, the two-dimensional reduced Hamiltonian gives nonlinear orbital stability on the open elliptic interval and instability outside its closure. At the degenerate isosceles threshold the reduced energy is strictly confining at fourth order, proving nonlinear orbital stability. Both degenerate endpoints are nonlinearly unstable for unequal spacings, by a nonvanishing cubic in the restricted energy. We calculate the leading critical period at equal spacing and both cusp passage-time constants at unequal spacing, whose ratio is $\sqrt{3}$. We classify every ambient zero Jordan block for the admissible fixed and rotating geodesic families. Selected algebraic statements are formalized in Lean; the new physical Jacobian identities are checked symbolically over a rational function field.
 \end{abstract}
 
 \section{Setup and Equations of Motion}
@@ -367,6 +367,142 @@ signs on the two branches. One branch runs outward from arbitrarily near
 the equilibrium and exits a fixed neighborhood. This proves instability on
 the fixed-momentum reduced surface and hence failure of orbital stability.
 \end{proof}
+\section{Time scales at the degenerate endpoints}
+\label{sec:critical-time}
+
+We use the time of~\eqref{eq:ode}, without its omitted factor \(1/\pi\).
+For the displayed logarithmic energy \(E\), the effective symplectic
+form is twice the vortex area form weighted by the circulations, up
+to simultaneous orientation. Indeed, for a pair on the standard
+geodesic the derivative of its energy with respect to arclength is
+\(-2\Gamma_r\Gamma_p/\sinh(\alpha_r-\alpha_p)\), whereas the transverse
+component of~\eqref{eq:ode} is
+\(\Gamma_p/\sinh(\alpha_r-\alpha_p)\). The signed area in arclength
+and transverse tangent coordinates at that geodesic is
+\(d\alpha_r\wedge dy_r\). Equivariance transfers the pair identity
+to every pair and summation yields \(i_{\dot X}(2\Omega)=dE\), for
+\(\Omega\) the weighted area form with that orientation. The same
+normalization descends to the fixed-momentum reduced surface. Thus
+the reciprocal of the absolute reduced bracket of two shape
+coordinates gives their positive symplectic density.
+
+\begin{theorem}[Critical periods and passage times]\label{thm:critical-time}
+At the isosceles threshold there is a family of small periodic
+\emph{reduced} orbits. Put \(s=\sqrt{c^2-1}\) and keep the notation
+\(g=-c-1/(4c)\), \(M=2c+g\) of Theorem~\ref{thm:isocritical}.
+Their periods at excess energy \(\varepsilon>0\) satisfy
+\[
+ {\cal T}(\varepsilon)=
+ \frac{2^{1/4}s^2\sqrt c\,(-g)^{1/4}}{M^{3/4}}\,
+ {\rm B}\!\left(\tfrac14,\tfrac12\right)
+ \varepsilon^{-1/4}+O(\varepsilon^{1/4}).
+\]
+This is a shape period; it does not assert periodicity after
+reconstruction of the full vortex motion.
+
+At either asymmetric endpoint choose the sign of the energy so the
+transverse quadratic term is positive, and orient the geodesic
+coordinate to point toward the cusp opening. Write \(A>0\) for the
+transverse quadratic coefficient, \(B>0\) for the magnitude of the
+geodesic cubic coefficient, and \(\rho_0>0\) for the symplectic density
+in those coordinates at the origin. On the zero energy separatrix
+the outward time from a small geodesic displacement \(q>0\) to a
+fixed nearby section is \(\rho_0(AB)^{-1/2}q^{-1/2}+O(1)\).
+For signed energy levels \(\pm\varepsilon\), let \(T_\pm(\varepsilon)\)
+be the elapsed time from the incoming to the outgoing crossing of
+the same small positive geodesic section. Then
+\[
+ T_\pm(\varepsilon)=\frac{\rho_0 I_\pm}{\sqrt A\,B^{1/3}}\,
+                      \varepsilon^{-1/6}+O(1),\qquad
+ \frac{T_+(\varepsilon)}{T_-(\varepsilon)}\longrightarrow\sqrt3 ,
+\]
+where \(I_+=\int_{-1}^\infty (1+y^3)^{-1/2}\,dy\) and
+\(I_-=\int_1^\infty (y^3-1)^{-1/2}\,dy\).
+\end{theorem}
+
+\begin{proof}
+In each chart used in the stability proofs the energy is even in the
+signed transverse coordinate \(w\). After subtracting the critical
+level, changing its sign if necessary, and orienting the geodesic
+displacement \(q\), write it as \(V(q)+w^2 b(q,w^2)\) with \(b(0,0)=A>0\).
+The transformation \(P=w\sqrt{b(q,w^2)/A}\) absorbs the transverse
+term exactly. If \(V(q)=Bq^4+O(q^6)\), set
+\(Q=q[V(q)/(Bq^4)]^{1/4}\); if \(V(q)=-Bq^3+O(q^4)\), set
+\(Q=q[-V(q)/(Bq^3)]^{1/3}\). In each expression fill the removable
+value by one before taking the power. These are smooth local
+coordinates with identity derivative, not necessarily a canonical
+chart. The energy is exactly \(AP^2+BQ^4\) or \(AP^2-BQ^3\),
+and the positive symplectic density is a smooth function
+\(\rho(Q,P)\) with value \(\rho_0\) at the origin.
+Changing the sign of energy only reverses the direction of traversal.
+On either branch of an energy level,
+\(\lvert dt/dQ\rvert=\rho(Q,P)/(2A|P|)\).
+
+For the quartic case, the previous energy calculation gives in the
+coordinates \((d,w)\)
+\[
+ A=-\frac{g}{c s^4},\qquad B=-\frac{g}{2M s^8}.
+\]
+In the standard geodesic frame, the arclength gradient of \(d\)
+is \(s(1,-2,1)/2\), and the transverse gradient of \(w\)
+is \(s(-1,2c,-1)\), up to the chosen determinant sign. The other
+two gradients vanish. The absolute reduced bracket, computed by
+the ambient bracket of these invariant functions, is therefore
+\(s^2M/(2|g|)\). Hence \(\rho_0=2|g|/(s^2 M)\).
+Use the two branches \(P=\pm\sqrt{(\varepsilon-BQ^4)/A}\)
+and \(Q=(\varepsilon/B)^{1/4}y\).
+Averaging the density over the two branches removes its term
+linear in \(P\); integration over \(-1\le y\le1\) removes its
+term linear in \(Q\). The error in the period after the leading
+term is \(O(\varepsilon^{1/4})\), since the remaining error in
+the density is \(O(Q^2+P^2)\).
+The leading integral is
+\(\int_{-1}^1(1-y^4)^{-1/2}\,dy={\rm B}(1/4,1/2)/2\).
+Substituting \(A,B,\rho_0\) proves the period formula.
+
+For the asymmetric chart \((u,\tau)\) of
+Theorem~\ref{thm:asymcritical}, the same bracket calculation uses
+arclength gradient \((1,-1,0)\) of \(u\) and transverse gradient
+\((-s_v,s_w,-s_u)\) of \(\tau\).
+In terms of the notation of that proof,
+\[
+ \rho_0=\frac{2|P_\Gamma|}{|C_v|},\qquad
+ A=\left|\frac{p_2p_3(f'(y)-f'(z))}{2s_u C_v}\right|,
+ \qquad P_\Gamma=\Gamma_1\Gamma_2\Gamma_3 .
+\]
+The second identity follows by fixing \(u\) on the momentum plane:
+\(dz/dy=-p_2/p_3\) and \(d\Delta/dy=2s_u C_v/p_3\).
+Here \(B\) is the absolute third derivative of the restriction
+to \(\tau=0\) in coordinate \(u\), divided by six. In the strength
+normalization of that proof this is
+\(B=|\mathcal C|/(6|r_1|^3)\).
+On the separatrix \(P=\pm\sqrt{B/A}\,Q^{3/2}\);
+\(\rho(Q,P)=\rho_0+O(Q)\) gives the claimed escape time,
+with \(Q=q+O(q^2)\).
+
+For nonzero signed energy \(\pm\varepsilon\), the branches meet in
+a simple turning point at \(Q=(\varepsilon/B)^{1/3}y_\pm\), with
+\(y_+=-1\) and \(y_-=1\). This point is regular since the geodesic
+energy derivative is nonzero there. Integrate between the turning
+point and the fixed positive section along both branches.
+Replacing \(\rho\) by \(\rho_0\) costs \(O(1)\):
+its error is bounded by a constant times \(|Q|+|P|\);
+the \(|P|\) term cancels the denominator and the \(|Q|\) term is
+integrable uniformly by rescaling near the turning point and using
+\(O(Q^{-1/2})\) farther away. With
+\(Q=(\varepsilon/B)^{1/3}y\), extending the upper scaled limit to
+infinity likewise costs \(O(1)\). This proves the asserted asymptotics.
+The substitution into beta integrals gives
+\[
+ I_+=\tfrac13[{\rm B}(1/3,1/2)+{\rm B}(1/3,1/6)],\qquad
+ I_-=\tfrac13{\rm B}(1/6,1/2).
+\]
+Euler's reflection identity makes the first beta term in \(3I_+\)
+equal to \(3I_-/\sqrt3\) and the second to \(6I_-/\sqrt3\).
+Thus \(I_+/I_-=\sqrt3\), independent of strengths and of the
+choice of a fixed local section.
+\end{proof}
+
 \section{The ambient zero eigenvalue}
 
 Use $h=\omega/\sqrt D$ and the notation of Theorem~\ref{thm:4}.
@@ -502,7 +638,7 @@ priority claim against the inaccessible full 2018 article.
 
 Selected algebraic identities, positivity bounds and rational counterexamples are formalized in pure \texttt{Init}-only Lean~4.36.0 (\texttt{Hyp3VGeodesic}) without Mathlib, \texttt{sorry}, \texttt{admit}, or \texttt{native\_decide}. The archived package includes the corresponding algebraic identities and an axiom audit.
 
-The existing Lean model does not derive the physical Jacobian or its new trace and rank certificates, and does not formalize Theorems~\ref{thm:isocritical}, \ref{thm:asymcritical} or \ref{thm:zero-jordan}. The exact coefficient and Gram derivative of the threshold calculation are checked in \path{physical_resonance.py}. Every audited Lean theorem depends solely on the standard core axioms \texttt{propext}, \texttt{Classical.choice}, and \allowbreak\texttt{Quot.sound}. An independent zero-dependency Python~3 script (in \path{verify_hyp3v_geodesic.py}, using only standard library modules) cross-checks all four theorems directly against the finite-difference $6\times 6$ ODE Jacobian of~\eqref{eq:ode}, confirming bipartite block agreement to $<10^{-6}$, exact rational matches on all test points, and the quadratic $1\mathord{:}-1$ resonance law across general $(u,v,\omega,\lambda)$ with maximum relative error $5.77\times 10^{-12}$.
+The existing Lean model does not derive the physical Jacobian or its new trace and rank certificates, and does not formalize Theorems~\ref{thm:isocritical}, \ref{thm:asymcritical}, \ref{thm:critical-time} or \ref{thm:zero-jordan}. The exact coefficient and Gram derivative of the threshold calculation are checked in \path{physical_resonance.py}. Every audited Lean theorem depends solely on the standard core axioms \texttt{propext}, \texttt{Classical.choice}, and \allowbreak\texttt{Quot.sound}. An independent zero-dependency Python~3 script (in \path{verify_hyp3v_geodesic.py}, using only standard library modules) cross-checks all four theorems directly against the finite-difference $6\times 6$ ODE Jacobian of~\eqref{eq:ode}, confirming bipartite block agreement to $<10^{-6}$, exact rational matches on all test points, and the quadratic $1\mathord{:}-1$ resonance law across general $(u,v,\omega,\lambda)$ with maximum relative error $5.77\times 10^{-12}$.
 
 \begin{thebibliography}{9}
 \bibitem{MNG2014}

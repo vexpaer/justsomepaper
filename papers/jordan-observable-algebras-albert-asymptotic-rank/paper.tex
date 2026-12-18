@@ -2543,6 +2543,58 @@ where the budget is now on all $k$ legs. An overhead constant
 compares \emph{logarithmic} local-dimension budgets, not
 the dimensions themselves.
 
+\begin{lemma}[Weighted sign imbalance of the CAT(0) median]
+\label{lem:weighted-sign-median}
+Let $x_i$ be a list of sites in a CAT(0) space, with nonnegative
+weights $a_i$, total weight $A>0$, and an attained weighted
+geometric-median value $F(a)$. Write
+\[
+ \beta(a)=\min_{\epsilon_i\in\{-1,1\}}
+       \left|\sum_i\epsilon_i a_i\right|,
+ \qquad C_0=\frac{\sqrt2-1}{2}.
+\]
+Then
+\[
+ \sum_{i<j}a_i a_j d(x_i,x_j)
+ \ \ge\ \bigl(A/2+C_0\beta(a)\bigr)F(a).
+\]
+\end{lemma}
+
+\begin{proof}
+Discard zero weights. Choose a median $o$, put
+$r_i=d(o,x_i)$, let $I=\{i:r_i>0\}$, and let $M_0$ be the
+total weight outside~$I$. If $I$ is empty, the assertion is
+immediate. For $i,j\in I$ let $c_{ij}$ be the cosine
+of the angle between the two geodesics from $o$, with
+$c_{ii}=1$. The nonnegative initial derivative of the
+median objective toward $x_i$, by the CAT(0) first variation
+formula~\cite[Section~9, First Variation]{AKPFoundations},
+is $\delta_i=M_0-\sum_{j\in I} a_j c_{ij}\ge0$.
+Round each $c_{ij}$ to its sign, choosing either sign at zero,
+and assign sign $-1$ outside $I$. The definition of $\beta(a)$
+and the triangle inequality give
+\[
+ \delta_i + \sum_{j\in I}a_j(1-|c_{ij}|)\ge\beta(a).
+\]
+For $x=(1-c_{ij})/2$, the CAT(0) hinge comparison gives
+\[
+ d(x_i,x_j)^2\ge (r_i+r_j)^2x+(r_i-r_j)^2(1-x).
+\]
+Also $\sqrt{x}-x\ge C_0(1-|1-2x|)$ for $0\le x\le1$.
+On the two halves of the interval this follows by
+minimizing, respectively, $1/(2\sqrt{x})-1/2$ and
+$\sqrt{x}/(2(1+\sqrt{x}))$; endpoints follow by continuity.
+Multiply the resulting lower bound for $d(x_i,x_j)$ by
+$a_i a_j$ and sum over pairs in $I$. Adding the distances
+from median-coincident sites gives a bound of
+\[
+ \frac A2 F(a)+
+ \sum_{i\in I}a_i r_i\left[
+   \frac{\delta_i}{2}+ C_0\sum_{j\in I}a_j(1-|c_{ij}|)\right].
+\]
+Each bracket is at least $C_0\beta(a)$, as claimed.
+\end{proof}
+
 \begin{theorem}[Exact even-order cubical overhead]
 \label{thm:high-order-graph-aux}
 The smallest universal factor that turns a feasible arbitrary
@@ -2560,7 +2612,7 @@ For $k=2m+1\ge3$, put
 $t_m=(\sqrt{4m^2-1}+\sqrt{3}\,m^2)/(3m^2-1)$. Then
 \[
  \frac{\sqrt{4m^2-1}+t_m}{m+\sqrt{1+t_m^2}}
- \ \le\ \kappa_{2m+1}\ \le\ \frac{2(k-1)}{k}-\frac{\sqrt2}{5k^{3/2}}.
+ \ \le\ \kappa_{2m+1}\ \le\ \frac{2(k-1)}{k+\sqrt2-1}.
 \]
 The bounds for odd $k$ are not an exact evaluation;
 $\kappa_3=2/\sqrt3$ by Theorem~\ref{thm:graph-aux-budget}.
@@ -2618,31 +2670,10 @@ and the median value is $k/2$. The latter follows from
 the triangle inequality and is attained on the segment
 between the two sites. Thus the upper bound is exact.
 
-For the strict odd-order upper, rescale a given spectral
-metric to diameter one (the ratio is unchanged).
-Write $R_i=\sum_jd(x_i,x_j)$, $F$ for the median,
-and $\eta=2E/k-F$. For each pair $a,b$ of distance $D>0$
-put $r_j=d(x_a,x_j)-d(x_b,x_j)\in[-D,D]$. Then
-$R_a+R_b-2F\ge|\sum_j r_j|$.
-At their midpoint, the CAT(0) distance estimate improves
-the endpoint average distance to site $j$ by at least
-$(D^2-r_j^2)/8\ge D(D-|r_j|)/8$:
-the difference of squared comparison lengths is
-$(D^2-r_j^2)/4$, and the sum of the lengths is at most two.
-Thus $R_a+R_b-2F\ge(D/4)\sum_j(D-|r_j|)$ as well.
-Rounding $r_j$ to either $-D$ or $D$ by its sign and using
-odd parity gives $D\le|\sum_jr_j|+\sum_j(D-|r_j|)$.
-Combining the two inequalities yields
-\[
-            R_a+R_b-2F\ge\frac{D^2}{4+D}\ge\frac{D^2}{5}.
-\]
-The estimate is trivial for a zero-distance pair. Applying
-it to a diameter pair gives $k\eta\ge1/5$.
-Summing it over all pairs gives
-$(k-1)k\eta\ge E^2/(5\binom{k}{2})$ by Cauchy--Schwarz.
-The deficit $(k-1)\eta/E$ is therefore at least the geometric
-mean of $(k-1)/(5kE)$ and $E/(5k\binom{k}{2})$,
-which is $\sqrt2/(5k^{3/2})$. This proves the upper bound.
+For odd $k$ take every weight equal to one in
+Lemma~\ref{lem:weighted-sign-median}. The sign imbalance is
+one, so $E_\phi\ge (k+\sqrt2-1)F_\phi/2$.
+This proves the upper bound without any diameter rescaling.
 
 For the odd lower bound use the Euclidean spectral
 triangle of Zhou~\cite[Theorem~3.15 and Theorem~5.23]{Zhou26}:
@@ -2663,12 +2694,13 @@ balanced flattening admits an allocation with no overhead.
 Let $a$ be any feasible arbitrary-auxiliary budget and discard
 zero coordinates when counting its support size $s$. Put $A=\sum_i a_i$.
 If some $a_i\ge A/2$, no dilation is needed. Otherwise
-the following single dilation of the vector $a$ suffices
-for EPR--GHZ input:
+one may use the smaller of the two single dilations
 \[
        1+\left(\sum_{i:a_i>0}\frac{a_i}{A-2a_i}\right)^{-1}
-       \ \le\ \frac{2(s-1)}{s}.
+       \quad\text{and}\quad
+       \frac{A-\min_{a_i>0}a_i}{A/2+C_0\beta(a)} .
 \]
+The first is at most $2(s-1)/s$.
 The worst-case bound $2(k-1)/k$ over arbitrary rectangular
 budgets in even order $k$ is exact.
 \end{corollary}
@@ -2692,7 +2724,13 @@ the dilation on the support. Jensen's inequality for
 $x/(1-2x)$ on $0\le x<1/2$, applied to the $s$ positive
 numbers $a_i/A$, gives the displayed bound. Strassen's
 comparison again supplies the subexponential diagonal
-overhead, including on zero-budget legs. The even cubical
+overhead, including on zero-budget legs. Independently, Lemma~\ref{lem:weighted-sign-median} gives
+the common allocation $e_{ij}=a_i a_j/(A/2+C_0\beta(a))$
+at all spectral points. Its degree divided by $a_i$ is
+$(A-a_i)/(A/2+C_0\beta(a))$ on each active leg. One may
+choose either construction from the budget data alone,
+rather than selecting it after seeing a spectral point.
+The even cubical
 examples give sharpness for all rectangular budgets taken
 together in even order.
 \end{proof}
@@ -2713,7 +2751,7 @@ For $|\Psi_{M_n(\C)^+}\rangle$, $|\Psi_{\Sym_n(\C)}\rangle$, and $|\Psi_{\Herm_n
 \end{corollary}
 
 \section{Independent Verification}
-The separate audit \texttt{verify\_higher\_graph\_auxiliary.py} checks the even-order balanced-cut weights and rational odd-order parity identities. These finite fixtures do not replace the continuous CAT(0) argument.
+The separate audit \texttt{verify\_higher\_graph\_auxiliary.py} checks the even-order balanced-cut weights and rational odd-order parity identities. These finite fixtures do not replace the continuous CAT(0) argument. The separate audit \texttt{verify\_weighted\_median.py} checks the scalar angular inequality and the weighted sign-rounding arithmetic with exact comparisons.
 
 The exact arithmetic audit \texttt{verify\_graph\_auxiliary.py} checks the common matching primal and dual allocations and the squared-distance cosine comparison. The continuous budget theorem is proved analytically above.
 
@@ -2725,6 +2763,7 @@ The script \texttt{verify\_hybrid\_stabilizers.py} checks the volume factorizati
 The script \texttt{verify\_strengthened.py} bounds logarithms by rational intervals and checks the four nested witnesses and dimensional comparisons exactly. The original octonion and Clifford numerical diagnostics are retained in \texttt{verify\_round17.py}; their previous numerical bounds are superseded. No Lean formalization is claimed.
 
 \begin{thebibliography}{99}
+\bibitem{AKPFoundations} S.~Alexander, V.~Kapovitch, and A.~Petrunin, \emph{Alexandrov geometry: foundations}, Chapter~9 (hinge comparison and first variation), \url{https://arxiv.org/abs/1903.08539}.
 \bibitem{CGLV21Det} A.~Conner, F.~Gesmundo, J.~M.~Landsberg, and E.~Ventura, \emph{Rank and border rank of Kronecker powers of tensors and Strassen's laser method}, Comput. Complexity \textbf{30} (2021), Theorem 1.3, \url{https://arxiv.org/abs/1909.04785}.
 \bibitem{MilneLAG} J. S. Milne, \emph{Lie algebras, algebraic groups, and Lie groups}, course notes, Chapter I, Sections 8--9, \url{https://jmilne.org/math/CourseNotes/LAG.pdf}.
 \bibitem{SpringerVeldkamp} T.~A.~Springer and F.~D.~Veldkamp, \emph{Octonions, Jordan Algebras and Exceptional Groups}, Springer, 2000, Theorem~7.3.2, \url{https://doi.org/10.1007/978-3-662-12622-6}.

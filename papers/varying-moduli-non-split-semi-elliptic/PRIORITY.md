@@ -6,6 +6,10 @@
 - **Lean 4 status:** 未形式化 (unformalized; no Lean priority claim).
 - **O.W.L. assessment:** `Pending` (awaiting independent O-gate scope, proof, and priority audit under `RATING_POLICY.md` v1.3).
 
+## Primitive horizontal Tate grids (checked 2026-12-18)
+
+The new result is an exact function-field rank statement for one algebraic non-torsion multisection at each torsion order, simultaneously across primitive vertical slopes and all horizontal phases. It uses the [theta logarithmic derivative](https://dlmf.nist.gov/20.5); [Waldschmidt's fixed-lattice comparison](https://arxiv.org/abs/2504.14041) and [Sprang's Poincaré-bundle work](https://arxiv.org/abs/1801.05677) are related prior context. The argument separates rational cyclotomic moments and excludes the raw quasi-period direction by Lambert-series Möbius inversion. No priority is claimed for theta distribution, numerical specialization or the archived field bound.
+
 ## Historical Literature & Prior-Art Audit (2026-12-13)
 
 1. **Bertolin (`arXiv:2509.08700v3`, June 2026; `arXiv:2604.24128v3`, July 2026; `arXiv:2609.15294v1`, Sept. 2026):** Formulates the Non-Split Semi-Elliptic Schanuel Conjecture (Conjs. 0.2, 0.5, 0.6) and the Weierstrass $\sigma$-Conjecture (Thm. 7.4), computes $\dim \mathcal{G}_{\mathrm{mot}}(M)$ for arbitrary 1-motives, and proves only CM algebraic-invariant cases.

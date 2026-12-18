@@ -1037,6 +1037,109 @@ their product is the nonzero meromorphic function
 Serre factor adds no rank as already observed.
 \end{proof}
 
+\subsection{Simultaneous horizontal translates at primitive slopes}
+\begin{theorem}[Full horizontal grid at primitive vertical slopes]
+\label{thm:primitive-horizontal-grid}
+Let \(n\ge3\), \(v=Q^{1/n}\), and \(w=Q^{1/(2n)}\).
+There is one algebraic Legendre multisection with a small logarithm \(z\)
+of order \(n(n+1)\) measured in \(v\) such that the following holds.
+Fix \(p=h\tau/n+z\), \(1\le h<n\), and let the Serre labels be
+\[
+ r_{a,b,m}=a\tau/n+b/n+mz,\qquad
+ 0<a<n/2,\quad (a,n)=1,\quad 0\le b<n,\quad m\in\mathbb Z .
+\]
+Omit \(r_{a,b,m}=p\) if it occurs. Every finite selection of distinct
+Serre labels gives algebraically independent \(F_{r_{a,b,m}}(p)\)
+over \(K_{\rm Tate}=\mathcal M_w(\tau)\). If a finite collection of raw
+sigma values is adjoined, at lifts of the same displayed form but
+allowing \(0\le a<n\) without the coprimality restriction, omit the zero
+lift. The exact joint transcendence degree is the number of selected
+Serre labels plus
+\[
+   \operatorname{rank}_{\mathbb Q}\{(a^2,ab,am):\ \sigma(r_{a,b,m})
+      \text{ is selected}\}.
+\]
+In particular all three raw directions may occur together. This is
+a statement about functions of the modulus, not their numerical values.
+\end{theorem}
+\begin{proof}
+Use \(x=\lambda^{-4(n+1)}\) in the construction of
+Theorem~\ref{thm:moving-tate-sigma}, so that \(z\) has order
+\(N_0=n(n+1)\) in \(v\). The rational translations are algebraic torsion
+multisections. Write \(\xi=e^{2\pi i/n}\),
+\(B_r=\zeta(r)-\eta_1 r\), and
+\(t=v^a\xi^b e^{2\pi i m z}\). By the theta logarithmic derivative
+\cite[\S23.8]{DLMFWeierstrass},
+\[
+ \frac{B_{r_{a,b,m}}+\pi i}{-2\pi i}
+       =\sum_{\ell\ge1}\frac{t^\ell-Q^\ell/t^\ell}{1-Q^\ell}.
+\]
+Both sides converge normally on a sufficiently small cusp sector, also
+as power series in a small variable replacing \(z\).
+
+Take a rational relation candidate with coefficients \(c_{a,b,m}\).
+For each \(a\) and divisor \(e\mid n\) group the harmonics with
+\(\gcd(\ell,n)=e\). Their \(j\)-th signed moving moment is
+\[
+ S_{a,j}(\ell)=
+   \sum_m m^j\sum_b c_{a,b,m}\xi^{b\ell}.
+\]
+For fixed \(a,e,j\) its vanishing is the same for every harmonic in
+this group, including negative harmonics, since the values are
+Galois conjugate. If the group is nonzero, there is a least \(j\ge0\)
+with \(S_{a,j}(e)\ne0\) by the Vandermonde in the distinct \(m\).
+All lower Taylor contributions vanish identically throughout the group.
+The positive harmonic \(\ell=e\) then gives its unique first term
+of order \(ae+N_0j\), with nonzero coefficient; the negative term
+has order at least \((n-a)e+N_0j\), strictly higher. The positive
+harmonics with \(\ell>e\) and the nonconstant factors of
+\((1-Q^\ell)^{-1}\) also contribute later. The integers \(ae<N_0\)
+are pairwise distinct for the pairs \((a,e)\):
+\(\gcd(ae,n)=e\) since \(a\) is primitive, after which \(a\) is determined.
+Hence the first nonzero orders of the groups are all distinct,
+and they cannot cancel a nonzero multiple of \(\eta_1 z\), whose
+first order is \(N_0\). If some \(c_{a,b,m}\ne0\), a nonzero group exists
+by invertibility of the discrete Fourier transform on \(b\).
+
+We must also exclude a linear combination with \(\eta_1\) modulo
+constant terms. Modulo order \(N_0\), set \(z=0\). The groups with
+\(e=n\) then give power series in \(Q\), as does \(\eta_1\).
+If any \(e<n\) group has nonzero zeroth moment, the least order from
+those groups is \(ae\), distinct and not divisible by \(n\).
+It cannot be cancelled by the \(Q\)-series. All such moments
+therefore vanish. The remaining sum from the \(e=n\) groups is a
+linear combination of the Lambert series
+\[
+ \sum_{\ell\ge1}\frac{Q^{a\ell}-Q^{(n-a)\ell}}{1-Q^{n\ell}}.
+\]
+Its coefficient at \(Q^k\) is \(\sum_{d\mid k} C(d)\), where \(C\) is
+a periodic odd function modulo \(n\), supported on the primitive
+residues. On the other hand the nonconstant coefficients of the
+quasi-period \(\eta_1\) are a fixed nonzero multiple of
+\(\sigma_1(k)=\sum_{d\mid k}d\), by the usual weight-two
+Eisenstein series expansion. If these coefficients agree up to
+that same constant scalar for \(k=1,\ldots,n\), then M\"obius
+inversion gives \(C(d)=c d\) for \(1\le d\le n\). Since
+\(C(n)=0\), the coefficient of \(\eta_1\) must be zero.
+The comparison uses only orders at most \(n^2<N_0\).
+The preceding distinct-order argument now applies with only
+\(\eta_1 z\) left. Thus the Serre linear characters, \(\eta_1\) and
+\(\eta_1 z\) are independent modulo constants insofar as the constants
+are discarded from these series (and in particular modulo the rational
+monodromy line of Lemma~\ref{lem:tate-exponential-characters}).
+
+For \(p=h\tau/n+z\) the Serre character has linear coefficient
+\(-h B_r/n\); no principal part occurs because \(0<a<n/2\).
+The raw characters from Theorem~\ref{thm:moving-tate-sigma}
+have quadratic and linear coefficients
+\(a^2\eta_1/(2n^2)\) and
+\(\eta_1 (ab/n^2+am z/n)\), respectively. These supply exactly the
+three directions in the formula, since a vanishing joint character
+first forces zero in the quadratic coordinate and then in the two
+raw linear coordinates and all Serre coordinates. The character lemma
+therefore proves the exact rank.
+\end{proof}
+
 \subsection{A numerical benchmark at complex-multiplication moduli}
 Let \(L=\mathbb Z\Omega+\mathbb Z\Omega\tau\) have algebraic invariants and
 \(\operatorname{Im}\tau>0\); use full periods and quasi-periods

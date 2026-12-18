@@ -367,14 +367,16 @@
         "history_attention": null,
         "method_innovation": null
       },
-      "basis": "Pending: the general printed field bound still fails on a half-period example. The varying-moduli theorem now gives exact functional Serre and raw sigma rank on every rational Tate torsion grid, separating the raw linear direction by higher odd moments. This does not repair the numerical bound.",
+      "basis": "Pending: the general printed field bound still fails on a half-period example. One moving algebraic Tate section now yields exact joint functional rank across primitive vertical slopes and all horizontal phases, including up to three raw sigma directions. This does not repair the numerical bound.",
       "evidence": [
         "papers/varying-moduli-non-split-semi-elliptic/paper.tex",
         "papers/varying-moduli-non-split-semi-elliptic/verify_varying_non_split_semi_elliptic.py",
         "papers/varying-moduli-non-split-semi-elliptic/verify_multipole_serre.py",
         "papers/varying-moduli-non-split-semi-elliptic/PRIORITY.md",
         "papers/varying-moduli-non-split-semi-elliptic/verify_single_section_serre.py",
-        "papers/varying-moduli-non-split-semi-elliptic/verify_torsion_grid.py"
+        "papers/varying-moduli-non-split-semi-elliptic/verify_torsion_grid.py",
+        "papers/varying-moduli-non-split-semi-elliptic/verify_primitive_horizontal_grid.py",
+        "papers/varying-moduli-non-split-semi-elliptic/RATING.md"
       ],
       "assessment_scope": "Pending because the headline field bound as printed is false; assess any corrected narrower theorem separately after its hypotheses and proof are fixed.",
       "gate_checks": {

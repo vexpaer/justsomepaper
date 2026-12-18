@@ -17,13 +17,13 @@
 
 \title{\textbf{Exact Spectral Invariants of Geodesic Three-Vortex Relative Equilibria on the Hyperbolic Plane}}
 \author{Ximing Wang}
-\date{December 17, 2026}
+\date{December 18, 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We derive the exact characteristic polynomial for the rotating-frame tangent linearization of geodesic three-vortex relative equilibria on the hyperbolic plane. The sign of an explicit scalar determines whether the nontrivial pair is imaginary, zero, or real. We give an exact isosceles counterexample to the stability claim in Montaldi and Nava-Gaxiola's Theorem~14 and show exponential instability for every fixed three-vortex geodesic equilibrium. For the rotating family, we derive the completed square directly from the physical Jacobian, identify its vertex with zero momentum, and prove semisimplicity of the repeated nonzero imaginary pair there. At nonzero momentum, the two-dimensional reduced Hamiltonian gives nonlinear orbital stability on the open elliptic interval and instability outside its closure. The degenerate endpoints and full zero modes are not classified. Selected algebraic statements are formalized in Lean; the new physical Jacobian identities are checked symbolically over a rational function field.
+We derive the exact characteristic polynomial for the rotating-frame tangent linearization of geodesic three-vortex relative equilibria on the hyperbolic plane. The sign of an explicit scalar determines whether the nontrivial pair is imaginary, zero, or real. We give an exact isosceles counterexample to the stability claim in Montaldi and Nava-Gaxiola's Theorem~14 and show exponential instability for every fixed three-vortex geodesic equilibrium. For the rotating family, we derive the completed square directly from the physical Jacobian, identify its vertex with zero momentum, and prove semisimplicity of the repeated nonzero imaginary pair there. At nonzero momentum, the two-dimensional reduced Hamiltonian gives nonlinear orbital stability on the open elliptic interval and instability outside its closure. At the degenerate isosceles threshold the reduced energy is strictly confining at fourth order, proving nonlinear orbital stability. General asymmetric endpoints and full ambient zero modes are not classified. Selected algebraic statements are formalized in Lean; the new physical Jacobian identities are checked symbolically over a rational function field.
 \end{abstract}
 
 \section{Setup and Equations of Motion}
@@ -209,11 +209,53 @@ Let $G=\mathrm{PSL}(2,\mathbb R)$ act on the six-dimensional collision-free conf
 
 For $\Lambda<0$, the determinant of the symmetric reduced augmented-Hamiltonian Hessian is positive: in any symplectic basis its Hamiltonian matrix is a symplectic matrix times this Hessian and has determinant $-\Lambda$. In two dimensions the Hessian is therefore definite. The formal stability criterion and the compactness of the elliptic stabilizer give nonlinear $G_\mu$-stability (Montaldi--Nava-Gaxiola, Theorem~7, using Patrick--Roberts--Wulff). For $\Lambda>0$, a real pair in the reduced dynamics gives a hyperbolic saddle on the fixed-momentum reduced surface, hence leafwise instability and failure of orbital stability. At $\Lambda=0$ the Hessian test gives no conclusion. At $\mu=0$ the preceding semisimplicity calculation concerns only nonzero ambient modes; we do not claim a new nonlinear result there.
 
+
+\begin{theorem}[Nonlinear stability at the isosceles threshold]\label{thm:isocritical}
+Let the outer strengths be \(1,1\), and put \(c=\cosh u>1\) for the common distance \(u\) from the middle vortex. At the threshold \(g=-c-1/(4c)\) for the middle strength, the isosceles geodesic relative equilibrium is nonlinearly \(G_\mu\)-stable. Its reduced energy, up to a nonzero overall normalization, has a strict local minimum, with quartic rather than quadratic growth in the geodesic direction.
+\end{theorem}
+
+\begin{proof}
+Put \(M=2c+g=c-1/(4c)>0\). Write \(x,y\) for the distance cosines of the adjacent pairs, \(z\) for that of the outer pair, and \(w\) for the signed determinant of the ordered vortex positions. With \(f(t)=\log((t+1)/(t-1))\), the normalized Hamiltonian of \cite{MNG2014} is \(E=g(f(x)+f(y))+f(z)\). On the fixed-momentum reduced surface we have
+\[
+z=(M^2-2-g^2)/2-g(x+y),\qquad
+w^2=1+2xyz-x^2-y^2-z^2 .
+\]
+The first identity fixes the Lorentz norm of the momentum, which locally fixes its coadjoint orbit because the momentum is future timelike. The determinant identity is the Gram relation. Write \(q=(x+y)/2\) and \(d=(x-y)/2\), so the right-hand side of the Gram relation is
+\[
+\Delta(q,d)=(z-1)(2q^2-z-1)-2(z+1)d^2.
+\]
+At the equilibrium, \(q=c,\ d=w=0,\ z_0=2c^2-1\), and \(\partial_q\Delta=2M(z_0-1)>0\). Thus \(q\) is a smooth function of \(d,w^2\). These are actual shape coordinates \((d,w)\): place the outer vortices at opposite rapidities \(R,-R\) with \(\cosh(2R)=z\); then \(q,d\) determine the time and longitudinal components of the middle vortex, and \(w\) fixes its signed transverse component. The Gram relation gives its unit hyperboloid norm. This determines the triple up to the connected orientation-preserving group; restricting to momentum \(\mu\) then leaves only \(G_\mu\). At \(d=w=0\),
+\[
+\partial_{w^2} E
+=\frac{2g(f'(c)-f'(z_0))}{2M(z_0-1)}>0,
+\]
+since \(g<0\), \(z_0>c>1\), and \(f'(t)=-2/(t^2-1)\). By continuity the energy is locally bounded below by its restriction to \(w=0\) plus a positive constant times \(w^2\).
+
+On \(w=0\), let \(a\) be the signed rapidity of the middle vortex from the outer midpoint, with \(C=\cosh R\). Then \(x,y=\cosh(R\pm a)\), \(z=2C^2-1\), and
+\[
+ M^2=4C^2+g^2+4gC\cosh a,\qquad
+ E=2g\log\frac{C+\cosh a}{C-\cosh a}
+       +\log\frac{C^2}{C^2-1}.
+\]
+The second equation follows from \(xy=C^2+\sinh^2a\) and \(x+y=2C\cosh a\). Let \(U=C^2\), \(K=M^2-g^2\). Eliminating \(\cosh a\) makes the first logarithm a logarithm of \((4(g-1)U+K)/(4(g+1)U-K)\). Differentiation at \(U=c^2\), holding \(g,M\) fixed at their threshold values, gives
+\[
+ E_U(c^2)=0,\qquad
+ E_{UU}(c^2)=
+ \frac{4c^2-1}{(4c^2+1)c^4(c^2-1)^2}>0 .
+\]
+Also \(U=c^2-(gc^2/M)a^2+O(a^4)\) and \(d=\sinh R\sinh a\), up to the labeling sign. The resulting geodesic energy difference has leading term
+\[
+ E(a,0)-E(0,0)=\frac{-g}{2M(c^2-1)^2}a^4+O(a^6).
+\]
+The two estimates give \(E(d,w)-E(0,0)\ge k(d^4+w^2)\) on a small reduced neighborhood for some \(k>0\).
+
+This proves fixed-momentum Lyapunov stability. It also proves full \(G_\mu\)-orbital stability: the elliptic \(G_\mu\)-orbit is compact. Take a small relatively compact neighborhood of that orbit with boundary in the local region of strict reduced minimality on \(J^{-1}(\mu)\). No boundary point has both the equilibrium energy and momentum. By compactness and joint continuity, the conserved pair \((E,J)\) for initial data sufficiently near the orbit cannot occur on the boundary, so those trajectories cannot leave.
+\end{proof}
 \section{Formalization and Independent Verification}
 
 Selected algebraic identities, positivity bounds and rational counterexamples are formalized in pure \texttt{Init}-only Lean~4.36.0 (\texttt{Hyp3VGeodesic}) without Mathlib, \texttt{sorry}, \texttt{admit}, or \texttt{native\_decide}. The archived package includes the corresponding algebraic identities and an axiom audit.
 
-The existing Lean model does not derive the physical Jacobian or its new trace and rank certificates. Every audited Lean theorem depends solely on the standard core axioms \texttt{propext}, \texttt{Classical.choice}, and \allowbreak\texttt{Quot.sound}. An independent zero-dependency Python~3 script (in \path{verify_hyp3v_geodesic.py}, using only standard library modules) cross-checks all four theorems directly against the finite-difference $6\times 6$ ODE Jacobian of~\eqref{eq:ode}, confirming bipartite block agreement to $<10^{-6}$, exact rational matches on all test points, and the quadratic $1\mathord{:}-1$ resonance law across general $(u,v,\omega,\lambda)$ with maximum relative error $5.77\times 10^{-12}$.
+The existing Lean model does not derive the physical Jacobian or its new trace and rank certificates, and does not formalize Theorem~\ref{thm:isocritical}. The exact coefficient and Gram derivative of the threshold calculation are checked in \path{physical_resonance.py}. Every audited Lean theorem depends solely on the standard core axioms \texttt{propext}, \texttt{Classical.choice}, and \allowbreak\texttt{Quot.sound}. An independent zero-dependency Python~3 script (in \path{verify_hyp3v_geodesic.py}, using only standard library modules) cross-checks all four theorems directly against the finite-difference $6\times 6$ ODE Jacobian of~\eqref{eq:ode}, confirming bipartite block agreement to $<10^{-6}$, exact rational matches on all test points, and the quadratic $1\mathord{:}-1$ resonance law across general $(u,v,\omega,\lambda)$ with maximum relative error $5.77\times 10^{-12}$.
 
 \begin{thebibliography}{9}
 \bibitem{MNG2014}

@@ -72,3 +72,23 @@ assert cn(s.trace(P*Q)+om**2-pcoef*qcoef)==0
 assert cn((pcoef*qcoef).subs({c:s.Rational(7,6),g:-1}))==s.Rational(92160,8281)
 assert cn(qcoef.subs(g,-c-1/(4*c)))==0
 print('Corrected isosceles physical block identities passed.')
+
+# Exact derivatives of the fixed-momentum isosceles reduced energy.
+U, q, d, M = s.symbols('U q d M', real=True)
+K = M*M-g*g
+N = 4*(g-1)*U+K
+B = 4*(g+1)*U-K
+EU = 2*g*(s.diff(N,U)/N - s.diff(B,U)/B)+1/U-1/(U-1)
+gstar = -c-s.Rational(1,4)/c
+def critical(expr):
+ return cn(expr.subs({U:c*c,M:2*c+g},simultaneous=True).subs(g,gstar))
+assert critical(EU)==0
+E2 = (4*c*c-1)/((4*c*c+1)*c**4*(c*c-1)**2)
+assert cn(critical(s.diff(EU,U))-E2)==0
+assert critical(s.diff(EU,U)*(g*c*c/M)**2/2+g/(2*M*(c*c-1)**2))==0
+z0 = 2*c*c-1
+zz = z0-2*g*(q-c)
+delta = 1+2*(q+d)*(q-d)*zz-(q+d)**2-(q-d)**2-zz**2
+assert cn(delta-((zz-1)*(2*q*q-zz-1)-2*(zz+1)*d*d))==0
+assert cn(s.diff(delta,q).subs({q:c,d:0})-2*(2*c+g)*(z0-1))==0
+print('Degenerate isosceles threshold: exact quartic and Gram derivatives passed.')

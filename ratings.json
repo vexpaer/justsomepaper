@@ -532,13 +532,15 @@
         "E": true,
         "O": false
       },
-      "basis": "Dimension-free rational ncSOS and PSD-sandwich certificates for squared Frobenius m=4, plus n>=5 Hermitian extension, would be a substantial specialist advance. Other Schatten norms, operator norm and m>=5 remain open; do not credit full parent conjecture. Reported symbolic verification supports provisional E; no independent replay.",
+      "basis": "Independent exact replay confirms the order-four ncSOS and PSD-sandwich certificates and the indefinite counterexample. An all-order dimension-free local bound, exact quadratic and flat-direction quartic formulas, and the indefinite cycle obstruction add scope but do not establish unrestricted PSD orders m>=5 or other Schatten norms. Specialist E gate retained; no parent-conjecture O credit.",
       "evidence": [
         "papers/duchi-m4-frobenius-all-dimensions/paper.tex",
+        "papers/duchi-m4-frobenius-all-dimensions/verify_all.py",
+        "papers/duchi-m4-frobenius-all-dimensions/verify_local_orders.py",
         "docs/owl-rerating-2026-12-13.md"
       ],
-      "assessment_date": "2026-12-13",
-      "assessment_scope": "Provisional E, scoped Frobenius result; no independent replay.",
+      "assessment_date": "2026-12-18",
+      "assessment_scope": "Provisional E; the unrestricted m=4 squared-Frobenius theorem and scoped all-order results, independently replayed; no Lean formalization.",
       "scores": {
         "difficulty": 22,
         "originality": 22,

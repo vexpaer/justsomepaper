@@ -26,7 +26,7 @@
 
 \title{\textbf{Complete Resolution of Duchi's $m=4$ Noncommutative AM--GM Conjecture under the Squared Frobenius Norm}}
 \author{Ximing Wang}
-\date{December 12, 2026}
+\date{December 12, 2026; revised December 18, 2026}
 
 \begin{document}
 \maketitle
@@ -371,18 +371,89 @@ whence
 \]
 \end{proof}
 
+\section{All-order local results and the Hermitian obstruction}
+\label{sec:local-orders}
+
+Write \(\Delta_{n,m}^{\rm av}=W-D\), with \(W\) and \(D\) the normalized means in \eqref{eq:duchi-general} for the squared Frobenius norm. This notation differs from the cleared \(m=4\) polynomial \(\Delta_n\) above. Throughout this section, \(n\ge m\ge 2\). The restriction to a neighborhood in the positive result below is essential to its statement; it does not settle general positive semidefinite tuples at order \(m\ge 5\).
+
+\begin{theorem}[Dimension-free local bound at every order]\label{thm:local-amgm}
+Let \(A=n^{-1}\sum_i A_i\succ0\), where all \(A_i\) are Hermitian, set \(M=\|A\|_{\rm op}\), \(s=\lambda_{\min}(A)\), and \(x=\max_i\|A_i-A\|_{\rm op}/M\). Then \(\Delta_{n,m}^{\rm av}\ge0\) provided
+\[
+ (2+x)^2(1+x)^{2m-4}-4
+ \le \frac{2n}{n-1}\Big(\frac{s}{M}\Big)^{2m-2}.
+ \tag{L}\label{eq:duchi-local-radius}
+\]
+In particular, \(x\le (s/M)^{2m-2}/(5m)\) suffices, and in that smaller neighborhood equality holds only for identical matrices. For a nonzero scalar mean this gives a radius \(1/(5m)\) in relative operator norm, independent of \(d\) and \(n\).
+\end{theorem}
+
+\begin{theorem}[Exact quadratic and flat-direction quartic laws]\label{thm:duchi-hessian}
+Let \(A\) and \(B_i\) be Hermitian, with \(\sum_i B_i=0\), and consider \(A_i(t)=A+tB_i\). In an eigenbasis of \(A\) with eigenvalues \(a_p\), the coefficient of \(t^2\) in \(\Delta_{n,m}^{\rm av}\) is
+\[
+ \frac{1}{n(n-1)}\sum_{i,p,q}|(B_i)_{pq}|^2 K_m(a_p,a_q),\qquad
+ K_m(a,b)=\sum_{r=0}^{2m-2}\bigl(m-\mathbf{1}_{r\ {\rm even}}\bigr)a^r b^{2m-2-r}.
+ \tag{H}\label{eq:duchi-hessian}
+\]
+For real \(a,b\), \(K_m(a,b)\ge0\) and vanishes exactly at \(a=-b\). Consequently a direction has zero quadratic coefficient exactly when \(AB_i+B_iA=0\) for all \(i\). If \(A\) is invertible, write \(\mathcal H=\bigoplus_{\rho>0}\mathcal H_\rho\) for the eigenspaces of \(|A|\). In any such flat direction,
+\[
+ \Delta_{n,m}^{\rm av}(A_1(t),\ldots,A_n(t)) =
+ \frac{\binom m2\,t^4}{n(n-1)}
+ \sum_{\rho>0}\rho^{\,2m-4}
+ \sum_i\left\| (B_i|_{\mathcal H_\rho})^2
+       -\frac1n\sum_j(B_j|_{\mathcal H_\rho})^2\right\|_F^2
+ +O(t^6).
+ \tag{Q}\label{eq:duchi-quartic}
+\]
+If this quartic coefficient also vanishes, the two means agree for every real \(t\).
+\end{theorem}
+
+\begin{proof}[Proof of Theorems~\ref{thm:local-amgm} and \ref{thm:duchi-hessian}]
+Expand the trace word for the squared norm, of length \(2m\), whose draw labels occur in palindromic order. Each draw position has two factor slots. For two different draw positions the with-replacement covariance in any bilinear expression is zero, while the without-replacement covariance is \(-1/(n-1)\) times the corresponding same-label moment. Two slots of the same position do not contribute to the difference. For a slot pair at distance \(r+1\), there are \(2m-r-1\) pairs, minus one mirrored pair if \(r\) is even. The trace after replacing by a common \(B_i\) is \(\Tr(A^r B_i A^{2m-2-r}B_i)\); interchanging \(r\) and \(2m-2-r\) preserves it. Averaging these two slot counts yields \eqref{eq:duchi-hessian}.
+
+The nonnegative-coefficient case \(ab\ge0\) is immediate (with the zero cases read directly from the polynomial). If \(ab<0\), divide by \(|b|^{2m-2}\) and set \(z=|a/b|\). It is enough that the mean of \(z^{2j}\), \(0\le j\le m-1\), dominate the mean of \(z^{2j+1}\), \(0\le j\le m-2\). Convexity in the exponent bounds each odd term by its even neighbors' mean. The mean of the two even endpoints is at least the mean of all even terms, by the secant bound for the same convex function. This proves the stated comparison, and the midpoint inequality is strict unless \(z=1\). At \(z=1\) the two weighted sums cancel.
+
+For the quantitative bound, put \(B_i=A_i-A\), \(L=\max_i\|B_i\|_{\rm op}\), and \(V=n^{-1}\sum_i\|B_i\|_F^2\). The quadratic contribution at \(t=1\) is at least \(4\binom m2 s^{2m-2}V/(n-1)\). A term with \(k\) chosen slots and \(\ell\) involved draw positions has the same distribution without replacement as the independent \(\ell\)-draw law conditioned on all labels being distinct. The collision probability is at most \(\binom{\ell}{2}/n\). Each involved label is marginally uniform even conditional on collision or on distinctness, by permutation symmetry. By cyclicity, the trace Cauchy--Schwarz inequality on any two \(B\)-slots and operator norms on the rest, its absolute conditional mean is at most \(M^{2m-k}L^{k-2} V\) under either condition. (The two slots may have the same draw label.) Terms confined to one draw position cancel. For the remainder \(k\ge3\), count the weight \(\binom{\ell}{2}\) by marking two distinct occupied draw positions. For each marked position choose one or both slots, with generating polynomial \(2z+z^2\); the other slots give \((1+z)^{2m-4}\). Dividing by \(z^2\) and excluding the quadratic term bounds the absolute remainder by
+\[
+ \frac{2\binom m2}{n} M^{2m-2} V
+ \left[(2+x)^2(1+x)^{2m-4}-4\right],
+\]
+which gives \eqref{eq:duchi-local-radius}. For the simpler sufficient radius, write \(y=(s/M)^{2m-2}\in(0,1]\); the square-bracketed expression is at most \(4(e^{2mx}-1)\le4y(e^{2/5}-1)<2y\). This leaves a strict positive quadratic margin when \(V>0\).
+
+For the quartic coefficient, anticommutation makes each \(B_i\) preserve every \(\mathcal H_\rho\). On one such block use \(A=\rho J\), \(J^2=I\), and \(C_i=JB_i/\rho\), which is skew-Hermitian. By moving \(J\)'s to one end, the product divided by \(\rho^m\), up to a unitary factor, is a product of \(F_{i_k}=I\pm tC_{i_k}\) with alternating signs. Each factor has \(F_i^*F_i=I+t^2 S_i\), \(S_i=B_i^2/\rho^2\). For a tail product \(P\), \(PP^*=I+t^2\sum_{\rm tail} S_i+O(t^3)\) by induction. The trace recursion
+\(\|F_iP\|_F^2=\|P\|_F^2+t^2\Tr(S_iPP^*)\)
+then gives quartic term \(\sum_{p<q}\Tr(S_{i_p}S_{i_q})\). The difference of its two expectation laws is \(\binom m2/(n-1)\) times the population variance of \(S_i\). Conjugating by \(J\) sends \(t\) to \(-t\), so odd coefficients vanish. Sum across blocks to obtain \eqref{eq:duchi-quartic}. When that coefficient vanishes, all \(B_i^2\) are common. Then all \(A_i(t)^2=A^2+t^2 B_i^2\) are a common matrix \(Q(t)\); each \(A_i(t)\) commutes with it. Nested cancellation in the squared norm shows that every word has squared norm \(\Tr(Q(t)^m)\).
+\end{proof}
+
+\begin{proposition}[Cycle obstruction beyond \(m=4\)]\label{prop:duchi-cycle}
+Let \(n\ge m\ge3\). On \(\mathbb R^n\), take \(A_i=E_{i,i+1}+E_{i+1,i}\) on the cyclic indices modulo \(n\). Then the ratio \(W/D\) for the squared Frobenius means is exactly
+\[
+ 2^{m-1}\frac{(n)_m}{n^m}.
+ \tag{C}\label{eq:duchi-cycle}
+\]
+In particular, a dimension-free Hermitian inequality fails for \(n=m\) at every \(m\ge3\) and for \(n=m+1\) at every \(m\ge9\). If \(n/m\to\alpha>1\), the exponential rate of the ratio is
+\[
+ \lim_{m\to\infty}\frac1m\log(W/D)=
+ \log 2-1+(\alpha-1)\log\frac{\alpha}{\alpha-1}.
+\]
+The sign changes at the unique \(\alpha\approx 1.151134\). This does not give a positive semidefinite counterexample.
+\end{proposition}
+\begin{proof}
+Each edge matrix is a partial permutation. For a word, its squared Frobenius norm counts walks with that sequence of edge labels, including starting points separately. All words therefore count the \(n2^m\) oriented walks of length \(m\). A walk without repeated edges must stay in one direction, because reversal on a cycle immediately repeats its last edge. Each of the \(2n\) directed walks without reversals has distinct edges since \(m\le n\). Dividing the two counts by \(n^m\) and \((n)_m\) gives \eqref{eq:duchi-cycle}. For \(n=m\) the ratio decreases from \(m=2\) onward, with successive factor \(2(m/(m+1))^m<1\). For \(n=m+1\), the ratio at \(m=9\) is \(2^8\,10!/10^9<1\); subsequent factors \(2((m+1)/(m+2))^m<1\) for \(m\ge4\), by the first three terms of the binomial expansion of \((1+1/(m+1))^m\). The displayed limit is the integral \(\log2+\int_0^1\log(1-u/\alpha)\,du\), which strictly increases in \(\alpha\), from a negative to a positive limit.
+\end{proof}
+
+The exact replay in \texttt{verify\_local\_orders.py} checks the quadratic and quartic coefficients against a separate polynomial matrix recurrence, along with the cycle counts and the finite threshold examples. The graph interpretation in Proposition~\ref{prop:duchi-cycle} is for partial-permutation \emph{indefinite} matrices and the square of the Frobenius norm. The path-supported PSD constructions for the expected \emph{operator} norm reported in \href{https://arxiv.org/abs/2611.07649}{Liu, arXiv:2611.07649} are a different claim and do not imply either the local bound or these walk counts.
+
 \section{Independent Verification and Open Directions}
 
 The standalone Python script \texttt{verify\_all.py} (requiring only \texttt{sympy} and \texttt{numpy}, with zero external solver or data dependencies) independently verifies all three theorems in approximately $7$ seconds:
 \begin{itemize}
-\item \textbf{Suite~1 (Theorem~\ref{thm:n-ge-5}):} Exact symbolic $0=0$ identity across all $28$ trace orbits for symbolic $n$; exact rational Sylvester's criterion at $n=5$ and exact Sturm real-root isolation ($r_{\max} \approx 5.944552 < 6$) across all $14$ minors for all $n \ge 6$; and direct complex Hermitian/PSD matrix evaluation for $(n,d) \in \{(5,2),(5,3),(6,3),(6,4),(7,3)\}$ with relative error $\le 1.28 \times 10^{-15}$.
+\item \textbf{Suite~1 (Theorem~\ref{thm:n-ge-5}):} Exact symbolic $0=0$ identity across all $28$ trace orbits for symbolic $n$; exact rational Sylvester's criterion at $n=5$ and exact Sturm real-root isolation ($r_{\max} \approx 5.944552 < 6$) across all $14$ minors for all $n \ge 6$; and direct complex Hermitian/PSD matrix evaluation for $(n,d) \in \{(5,2),(5,3),(6,3),(6,4),(7,3)\}$ with relative error $\le 2 \times 10^{-15}$.
 \item \textbf{Suite~2 (Theorem~\ref{thm:n4-psd}):} Exact symbolic $0=0$ identity across all $30$ trace orbits at $n=4$; exact rational Sylvester's criterion on all $18$ blocks (max denominator $576$); and direct complex full-rank PSD evaluation for $d \in \{2,3,4\}$ with relative error $\le 9.36 \times 10^{-16}$.
 \item \textbf{Suite~3 (Theorem~\ref{thm:n4-counter}):} Exact symbolic rational evaluation confirming $S_{\mathrm{all}} = 4096/27$, $S_{\mathrm{dist}} = 16$, and relative violation $-1/9$.
 \end{itemize}
 
 \paragraph{Formalization status.} No Lean~4 formalization is included (\emph{not formalized in Lean~4}).
 
-\paragraph{Open directions.} Two natural extensions remain open: (i) extending Duchi's $m=4$ conjecture from the squared Frobenius norm $\|\cdot\|_F^2$ to general Schatten $p$-norms ($p \ne 2$) and the operator norm, and (ii) resolving $m \ge 5$ under $\|\cdot\|_F^2$ via higher-degree $S_n$-equivariant trace ncSOS.
+\paragraph{Open directions.} Two natural extensions remain open: (i) extending Duchi's $m=4$ conjecture from the squared Frobenius norm $\|\cdot\|_F^2$ to general Schatten $p$-norms ($p \ne 2$) and the operator norm, and (ii) resolving arbitrary PSD tuples at $m \ge 5$ outside the local regime of Section~\ref{sec:local-orders} under $\|\cdot\|_F^2$ via higher-degree $S_n$-equivariant trace ncSOS.
 
 \begin{thebibliography}{9}
 

@@ -16,15 +16,22 @@ We completely resolve Duchi's norm-inside-expectation noncommutative AM–GM con
 
 3. **Theorem 1.4 (Sharp $n = 4$ Positivity Dichotomy):** At $n = 4, d = 3$, the entrywise-nonnegative real symmetric indefinite matrices $A_1 = E_{12}+E_{21}$, $A_2 = E_{13}+E_{31}$, $A_3 = E_{23}+E_{32}$, $A_4 = \sqrt{2/3}\,I_3$ yield $S_{\mathrm{all}} = 4096/27$, $S_{\mathrm{dist}} = 16$, and exact relative violation $(6 S_{\mathrm{all}} - 64 S_{\mathrm{dist}})/(64 S_{\mathrm{dist}}) = -1/9 < 0$, proving positivity is strictly necessary at $n = 4$ yet unnecessary for all $n \ge 5$.
 
+## All-order local extension (December 18)
+
+For every sampling length `m ≥ 2`, the squared-Frobenius inequality holds in an explicit, dimension-free neighborhood of a common positive definite mean. At a scalar mean, relative operator-norm radius `1/(5m)` suffices. The exact quadratic term is nonnegative even at indefinite means; for invertible means its flat directions have an explicit nonnegative quartic term.
+
+Cycle-edge matrices supply indefinite counterexamples at `n = m ≥ 3` and `n = m + 1, m ≥ 9`; they do not give PSD counterexamples. See Section 6 and the [independent exact replay](verify_local_orders.py).
+
 ## Independent Replay
 
 ```bash
 python3 verify_all.py
+python3 verify_local_orders.py
 ```
 
-Requires only `sympy` and `numpy` (zero external solver or data files). Independently verifies all three theorems in ~7 seconds (exact symbolic `0 == 0` trace-orbit identities, exact rational Sylvester/Sturm certification, and direct complex matrix evaluation to $\le 1.28 \times 10^{-15}$).
+Requires only `sympy` and `numpy` (zero external solver or data files). The original three suites verify the symbolic trace identities, rational Sylvester/Sturm certificates, and the indefinite counterexample. The all-order audit additionally checks 96 exact matrix-polynomial recurrences, 18,125 scalar kernel cases, 231 cycle cases, and 25 small noncommuting tuples.
 
 ## Scope & Open Directions
 
 - **Not formalized in Lean 4** (`未形式化`); no Lean CI workflow or badge is claimed.
-- General Schatten $p$-norms ($p \ne 2$), operator norm at $m = 4$, and $m \ge 5$ under $\|\cdot\|_F^2$ remain open.
+- General Schatten $p$-norms ($p \ne 2$), operator norm at $m = 4$, and arbitrary PSD tuples at $m \ge 5$ outside the proved neighborhood remain open.

@@ -57,8 +57,8 @@ uniform triple bound for every $d\ge4$. Adaptive block merging
 then improves the uniform quartet/triple bound strictly for every
 $d\ge4$. Shape-conditioned joint laws improve the explicit fixed
 certificates for $d=3,4,5,6,7,8$ and give a sequence rate greater than
-$0.9608531114661-o(1)$ per element and dimension exponent greater than
-$1.04634375528-o(1)$ at the reported OpenAI value
+$0.9609840295136-o(1)$ per element and dimension exponent greater than
+$1.04648632159-o(1)$ at the reported OpenAI value
 $\omega_\F=9/4$. This concerns the rank parameter used by
 Kronecker-scaling algorithms, not general permanent circuit complexity.
 Liu independently obtained a stronger coefficient-one sequence lower
@@ -1238,6 +1238,74 @@ per-position coefficient greater than \(0.9608531114661\) and
 dimension exponent greater than \(1.04634375528\). These improve
 the previous explicit shape-conditioned certificates, not their
 optimal values or the unsigned leading bound of Liu.
+
+\subsection{Tilting the outer occupancy type}
+\label{sec:outer-occupancy-tilt}
+
+The outer type itself can be optimized independently of the
+child policies. Fix a block size \(s\), let \(P\) be its
+multinomial occupancy law with three equal probabilities,
+and let \(b_s(x)\) be any certified symmetric child bonus above
+\(c_s(x)\). For a permutation-invariant law \(Q\) on the
+occupancy triples, write \(Q_1\) for its common marginal and
+\(Q^*\) for a maximum-entropy joint law with the same marginals.
+For either tensor family,
+\begin{equation}\label{eq:tilted-outer-rate}
+ \liminf_{d\to\infty}\frac{\log_2\Rtilde_\F(T_d)}{3d}
+ \ge h_2(1/3)+\frac{1}{s}
+ \left[\mathbb E_Q b_s
+       -D_2(Q_1\Vert P_1)-\bigl(H(Q^*)-H(Q)\bigr)\right].
+\end{equation}
+
+To see this, first choose rational \(Q\) and divide the labels
+into \(N\) blocks of size \(s\), with \(N\) a multiple of three
+and of the type denominator. Each coordinate word of marginal
+type \(Q_1\) has total occupancy \(Ns/3\). Restrict to those
+three marginal word types, and isolate words of joint type
+\(Q\) using the compatible-degree hash of
+Section~\ref{sec:marginal-circuit}. The number of isolated
+outer blocks has exponent \(N[H(Q_1)-H(Q^*)+H(Q)]-o(N)\).
+Every isolated block contains the same multiset of inner tensors,
+including equal numbers of cyclic copies, so the certified child
+contribution is \(N\mathbb E_Q(c_s+b_s)\).
+The outer Grassmann sign is a scalar on each isolated block
+by Lemma~\ref{lem:sign}. The marginal \(P_1\) is the
+\(\operatorname{Bin}(s,1/3)\) law, and \(\mathbb E_Q X_1=s/3\);
+therefore \(H(Q_1)+\mathbb E_Q c_s=s h_2(1/3)-D_2(Q_1\Vert P_1)\).
+Finally, all \(d\) are covered by padding from the largest
+permitted \(N\) with \(Ns/3\le d\); the missing labels number
+only \(O(1)\) for a fixed denominator. Approximate a real law by
+symmetric rational laws. Compactness of the feasible-law simplex
+gives upper semicontinuity of the maximum compatible entropy,
+which is the required direction for passing the lower bound to
+the limit.
+
+There are two useful ways to use this inequality. The multinomial
+\(P(x)\) has marginal-additive logarithm, so
+\[
+ D_2(Q\Vert P)=D_2(Q^*\Vert P)+H(Q^*)-H(Q),\qquad
+ D_2(Q_1\Vert P_1)\le D_2(Q^*\Vert P).
+\]
+Thus the total charge in \eqref{eq:tilted-outer-rate} is bounded
+by \(D_2(Q\Vert P)\). Taking \(Q(x)\propto P(x)2^{b_s(x)}\)
+gives the Gibbs lower bound
+\[
+ h_2(1/3)+\frac{1}{s}\log_2\mathbb E_P 2^{b_s(X)}.
+\]
+This strictly improves the uniform outer expectation whenever
+the child bonus is nonconstant, by strict Jensen. It does not
+assert optimality over outer profiles. Alternatively, a positive
+product reference \(R\) bounds just the second charge by
+\(D_2(Q\Vert R)\), retaining the smaller marginal charge
+explicitly. With the 16-position child policy of
+Section~\ref{sec:joint-policy-certificate}, the two rational
+weights checked by \texttt{verify\_outer\_tilt.py} give
+a per-position coefficient greater than \(0.9609840295136\)
+and a dimension exponent greater than \(1.04648632159\),
+for \(\omega_\F=9/4\) and both signs. The improvement concerns
+this explicit sequence construction; the six fixed-size
+certificates are unchanged and Liu's stronger unsigned
+leading result is unaffected.
 
 \subsection{The first balanced marginal circuit and a profitable entropy penalty}
 \label{sec:marginal-circuit}

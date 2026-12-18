@@ -3,7 +3,7 @@
 - Author: Ximing Wang (AI assistance acknowledged in the manuscript).
 - Status: revised mathematical draft, not Lean-formalized. O.W.L.: 🐈 E / 75 (provisional); see [the reassessment](RATING.md).
 
-## Seven separate improvements
+## Eight separate improvements
 
 1. **Every fixed size, both signs.** Put $D_d=\binom{3d}{d}$ and $b_d=\lfloor3d/2\rfloor$. Over a field with matrix multiplication exponent $\omega_\mathbb F$, the new direct argument gives
    $$\widetilde{\mathrm R}_{\mathbb F}(T_d)\ge D_d\,2^{(\omega_{\mathbb F}-2)2db_d/[3(3d-1)]},\quad T_d\in\{P_d,P_d^{\mathrm{skew}}\}.$$
@@ -20,6 +20,8 @@
 
 7. **Joint occupancy laws with an exact compatibility bound.** A product reference bounds the additional entropy charge even when the chosen joint law is not a product tilt. For both signs at $\omega_{\mathbb F}=9/4$, a 49-state rational witness raises the previous dimension-exponent certificates for $d=3,4,5,6,7,8$ to greater than **1.0551899534, 1.0544171099, 1.0527841149, 1.0517827200, 1.0513595219, and 1.0512959022**, respectively. Its 16-position sequence coefficient exceeds **0.9608531114661**, and its sequence dimension exponent exceeds **1.04634375528**. One cross-ratio is checked exactly to distinguish the policy from a product tilt. Liu's unsigned leading rate remains stronger.
 
+8. **Tilted outer type.** The outer 16-position block frequencies can be optimized without changing the child certificates. In both signs, the new rational outer type gives a sequence coefficient greater than **0.9609840295136** and dimension exponent greater than **1.04648632159**, at $\omega_{\mathbb F}=9/4$. The rigorous Gibbs bound also proves that any nonconstant child bonus admits a strictly better outer type than the uniform choice. The fixed-size witnesses are unchanged, and this is not a record unsigned sequence exponent.
+
 [Liu, Theorem 3.2](https://hexagonmath.org/2611.00994v2) already gives the exact unsigned sequence exponent $1/H(1/3)$ and a coefficient-one signed planar-price lower bound. Our growing-family laser bound does not improve those leading coefficients. The fixed-size bounds are separate results.
 
 The numerical specialization uses the reported [OpenAI matrix multiplication exponent](https://github.com/openai/math/tree/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026); the proofs are given in terms of $\omega_\mathbb F$. [BKKN](https://doi.org/10.4230/LIPIcs.ICALP.2026.36) yields a separate transfer for the unsigned family as the fixed block size grows. Its sequence theorem does not give an infimum over every fixed block size, and none of these bounds is a general permanent circuit lower bound.
@@ -34,4 +36,5 @@ The numerical specialization uses the reported [OpenAI matrix multiplication exp
 - [Directed shape-conditioned policy certificate](verify_shape_conditioned.py), standard library only: `python3 verify_shape_conditioned.py`.
 - [Exact product-boundary certificate](verify_product_boundary.py), standard library only: `python3 verify_product_boundary.py`.
 - [Directed joint-law certificate](verify_nonproduct_policy.py) and [rational weights](nonproduct_policy.json), standard library only: `python3 verify_nonproduct_policy.py`.
+- [Directed outer type certificate](verify_outer_tilt.py), standard library only: `python3 verify_outer_tilt.py`.
 - [Rating scope](RATING.md).

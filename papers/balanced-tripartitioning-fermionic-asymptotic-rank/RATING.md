@@ -39,3 +39,6 @@ The marginal-circuit revision classifies split laws that share marginals and pro
 
 
 December 18 reassessment: the joint-law policy charges compatibility through the relative entropy to any product reference, then verifies all 49 rational states and one non-product cross-ratio. It raises six fixed-size certificates and the explicit sequence construction, not the unrestricted optimum or Liu's unsigned leading bound. The transfer method and importance bracket are unchanged. Difficulty/originality/importance/reach/history/method remain 21/18/15/11/6/4; provisional E / 75. No Lean verification.
+
+
+December 18 outer-type reassessment: the growing-family rate now has a separate tilted outer proof. A Gibbs bound gives a strict improvement whenever child bonuses are nonconstant; an exact 16-position witness improves the previous explicit rate to >1.04648632159 in both signs. This strengthens the constructive method, not the fixed-size certificates or the leader comparison. The six evidence components remain 21/18/15/11/6/4 and provisional E / 75. Not Lean-formalized.

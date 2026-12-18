@@ -304,3 +304,5 @@ Theorem 2.38 keeps the exact relative rank of the composite primitive row and we
 ### One varying point versus numerical specializations
 
 The countably infinite Serre family in the one-point theorem fixes a single algebraic non-torsion Legendre multisection, not a numerical value of the modulus. It gives the exact finite rank over the local Tate coefficient field; the odd and even parameter indices are distinguished by their cusp orders, sign pairs are related by sigma addition, and all raw sigma multiples contribute only one direction. This does not provide a numerical Schanuel lower bound and does not repair the failed general field inequality.
+
+The mixed torsion-grid extension works at arbitrary rational Tate slope. The selected Serre sign orbits contribute one direction each except the half-period, and the raw sigma factors contribute the rational rank of their two rows (a², am). The zero-slope Serre Laurent coefficients beyond the linear term are essential for separating that block from the raw sigma linear direction. None of this implies a numerical lower bound.

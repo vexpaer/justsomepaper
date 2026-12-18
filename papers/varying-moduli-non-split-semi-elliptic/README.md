@@ -10,6 +10,7 @@ The source draft is kept for further mathematical repair. Its methods and symbol
 
 For every positive integer `n`, one algebraic Legendre family of `n` multisections yields **`n(n+1)` algebraically independent functions**: the `n` raw sigma values, all ordered off-diagonal Serre factors, and the `n` reversed-diagonal factors. Distinct marked smooth fibers separate the off-diagonal columns by their exponential principal parts; even and odd Tate vanishing orders separate the rest. This is a theorem about functions of the modulus, **not** about their numerical values or the pending pointwise bound. [Finite checks](verify_multipole_serre.py).
 - **Exact rank on one moving point.** The raw Serre factors along multiples of one non-torsion Legendre multisection have infinite functional rank. In any finite selection, opposite signs count once and retaining any raw sigma multiple adds one. This is not numerical specialization. [Exact coefficient checks](verify_single_section_serre.py).
+- **Any rational Tate slope, with simultaneous torsion translates.** The exact finite functional rank now counts Serre sign orbits (with one half-period exception) plus the rank of two explicit raw sigma coordinates. The proof separates the cusp-order classes even when a raw sigma linear character is present. [Exact checks](verify_torsion_grid.py).
 
 ## Fixed-curve result
 

@@ -127,3 +127,7 @@ The new result is the joint functional independence of the raw and ordered Serre
 ### Serre factors on the multiples of one moving point (2026-12-17)
 
 [Waldschmidt's fixed-lattice functional independence framework](https://arxiv.org/abs/2504.14041) and [Sprang's Poincaré-bundle description](https://arxiv.org/abs/1801.05677) are related context; the theta addition and product formulas are classical. The new functional statement here uses one algebraic section over varying Legendre moduli, with the Serre parameter varying over the cyclic subgroup of that same section. Its exact finite rank follows from the residue, opposite-parity cusp filtrations, signed Vandermonde moment matrices, and explicit sigma identities. This is not a fixed-fiber theorem and no globally exhaustive priority claim is made.
+
+### Mixed torsion-grid rank (2026-12-18)
+
+The arbitrary-denominator grid result combines an explicit cusp valuation and signed Vandermonde computation with the preceding character formula; it also separates the raw sigma linear direction from all Serre factors by using the exact linear Laurent coefficient and the higher odd moments. The classical theta product and addition formulas are not new. Sprang (arXiv:1801.05677) supplies related Poincaré-bundle context, and Waldschmidt (arXiv:2504.14041) treats fixed-lattice functional independence. This is an exact function-field calculation at the varying Legendre cusp, not a claim about numerical specialization, the pending field inequality, or exhaustive priority.

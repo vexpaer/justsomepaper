@@ -640,6 +640,93 @@ Selected algebraic identities, positivity bounds and rational counterexamples ar
 
 The existing Lean model does not derive the physical Jacobian or its new trace and rank certificates, and does not formalize Theorems~\ref{thm:isocritical}, \ref{thm:asymcritical}, \ref{thm:critical-time} or \ref{thm:zero-jordan}. The exact coefficient and Gram derivative of the threshold calculation are checked in \path{physical_resonance.py}. Every audited Lean theorem depends solely on the standard core axioms \texttt{propext}, \texttt{Classical.choice}, and \allowbreak\texttt{Quot.sound}. An independent zero-dependency Python~3 script (in \path{verify_hyp3v_geodesic.py}, using only standard library modules) cross-checks all four theorems directly against the finite-difference $6\times 6$ ODE Jacobian of~\eqref{eq:ode}, confirming bipartite block agreement to $<10^{-6}$, exact rational matches on all test points, and the quadratic $1\mathord{:}-1$ resonance law across general $(u,v,\omega,\lambda)$ with maximum relative error $5.77\times 10^{-12}$.
 
+\section{Physical unfolding of the stable quartic endpoint}
+
+\begin{theorem}[Circulation cusp]\label{thm:circ-cusp}
+Fix \(c>1\), \(s=\sqrt{c^2-1}\), \(g_0=-c-1/(4c)\), and \(M_0=2c+g_0\).
+Perturb the circulations to \((1+\eta,g_0+\delta,1-\eta)\) and take the
+timelike momentum length to be \(2c+g_0+\delta\). In a neighborhood
+of the symmetric shape, the fold curves for relative equilibria are
+\[
+ \eta=\pm\frac{8B}{L}\left(\frac{-\kappa}{6B}\right)^{3/2}
+                  \delta^{3/2}+O(\delta^{5/2}),\qquad \delta>0,
+\]
+where
+\[
+ B=\frac{-g_0}{2M_0s^8},\qquad
+ \kappa=\frac{4cg_0}{M_0s^4},\qquad
+ L=\frac{2g_0(1-4c^2)}{cM_0s^2}.
+\]
+Between the folds there are two orbitally stable minima and one saddle;
+off the closed cusp there is one orbitally stable minimum. These counts
+are local, on the stated momentum family. Along \(\eta=0\), as
+\(\delta\downarrow0\), the energy barrier is
+\(\kappa^2\delta^2/(4B)+O(\delta^3)\) and the ratio of the small-oscillation
+frequency at a minimum to the saddle's growth rate tends to \(\sqrt2\).
+\end{theorem}
+\begin{proof}
+Write \(g=g_0+\delta\). In geodesic midpoint coordinates let the outer
+arclengths be \(-R,R\), the middle arclength be \(a\), and \(U=\cosh^2R\).
+The fixed squared momentum and energy are
+\begin{align*}
+ C&=4U+g^2+4g\sqrt U\cosh a
+       +4\eta g\sqrt{U-1}\sinh a-4\eta^2(U-1)=(2c+g)^2,\\
+ E&=g(1+\eta)f(\cosh(R+a))+g(1-\eta)f(\cosh(R-a))
+       +(1-\eta^2)f(2U-1),
+\end{align*}
+where here \(f(x)=\log((x+1)/(x-1))\).
+At \(a=\eta=0,\ U=c^2\) the derivative \(C_U=2(2c+g)/c\)
+is positive. Thus \(U\) is analytic in \(a,\delta,\eta\). The same
+implicit equation in a signed-volume shape chart supplies the
+nearby reduced surfaces, with energy even in the signed transverse
+coordinate; its positive transverse stiffness at the reference shape
+persists. Consequently all nearby reduced critical points are geodesic.
+
+Set \(q=sa\), and let \(V\) be this geodesic energy less its value at
+\(q=0\). Along \(\eta=0\) eliminate \(\cosh a\) as in
+Theorem~\ref{thm:isocritical}. At \(U=c^2\) this gives
+\[
+ \frac{dE}{dU}=-\frac{4c(g+c)+1}{c^2s^2},\qquad
+ U=c^2-\frac{gc^2}{2c+g}a^2+O(a^4).
+\]
+The exact quadratic coefficient in \(q\) is therefore
+\(g[4c(g+c)+1]/((2c+g)s^4)\), whose \(\delta\)-derivative at
+zero is \(\kappa\). For the mixed derivative use instead the original
+two-variable energy at fixed \(U\):
+\[
+ E_{a\eta}=-4g/s,\quad E_U=-(2gc+1)/(c^2s^2),\quad
+ U_a=U_\eta=0,\quad U_{a\eta}=-2gcs/(2c+g).
+\]
+The resulting derivative \(V_{q\eta}\) is \(L\) at the reference
+point. Together with the already computed quartic coefficient \(B\),
+this gives \(Bq^4+\kappa\delta q^2+L\eta q\) plus higher weighted terms,
+with weights \(1,2,3\) for \(q,\delta,\eta\), respectively.
+The exact reflection is \((q,\eta)\mapsto(-q,-\eta)\).
+
+Analytic preparation of \(V_q\) gives a cubic in \(q\) times a positive
+analytic unit. The equations \(V_q=V_{qq}=0\) have an analytic
+parametrization solving for \(\eta,\delta\) in terms of \(q\), since
+the relevant Jacobian at the origin has diagonal entries \(L,2\kappa\)
+and vanishing off-diagonal entries. Expansion gives
+\(\delta=-6Bq^2/\kappa+O(q^4)\) and
+\(\eta=8Bq^3/L+O(q^5)\); reflection removes the other parity.
+This proves the fold formula. On the symmetric slice with
+\(\delta>0\), the nonzero roots are
+\(q_\pm=\pm\sqrt{-\kappa\delta/(2B)}+O(\delta^{3/2})\).
+Thus the inside of the cusp is the three-root region of the cubic.
+The derivative alternates across the three simple roots; the positive
+transverse stiffness gives the claimed minima and saddle.
+Compact elliptic momentum stabilizers upgrade strict reduced minimality
+to orbital stability as in Theorem~\ref{thm:isocritical}.
+
+Substitution gives the stated energy barrier. The absolute geodesic
+curvatures at the minima and central saddle are \(-4\kappa\delta+O(\delta^2)\)
+and \(-2\kappa\delta+O(\delta^2)\), respectively. The transverse
+curvatures and symplectic densities converge to common positive
+limits, so the linear Hamiltonian frequency-to-rate ratio tends
+to \(\sqrt2\).
+\end{proof}
+
 \begin{thebibliography}{9}
 \bibitem{MNG2014}
 J.~Montaldi and C.~Nava-Gaxiola,

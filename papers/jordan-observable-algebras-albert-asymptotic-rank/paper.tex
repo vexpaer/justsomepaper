@@ -43,7 +43,7 @@
 \maketitle
 
 \begin{abstract}
-We give asymptotic-rank lower bounds for simple Euclidean Jordan multiplication tensors and the exceptional Cartan cubic. All three classical matrix families, including their traceless restrictions, have rank growth $\Theta(n^{\omega(\C)})$. The traceless rank is above local dimension for all complex sizes $n\ge3$, real-symmetric sizes $n=4$ and $n\ge10$, and all quaternionic sizes $n\ge3$. All three size-four trace cubics have exact asymptotic subrank, respectively $9$, $15$, and $27$, with rank above even the full dimensions. We also classify tightness in every classical traceless tensor power. Large tight torus restrictions give subrank within $O(n)$ of the local dimension in all three families. Rational entropy certificates give rank greater than $29.866$ for the $27$-dimensional Cartan cubic and greater than $28.229$ for the $26$-dimensional traceless Albert trace cubic. The Cartan cubic has tight support and exact asymptotic subrank 27; a tight traceless Albert restriction has exact subrank 25. We compute the independent-leg infinitesimal stabilizer in every Kronecker power, exclude tightness and full-subrank tight degenerations of those powers, and bound coordinate deletion in the finite Pauli grading. The ambient traceless subrank remains unknown. We classify all stabilizer components and the expanded factor multiset for hybrid products of traceless Jordan cubics and mixed traces. At local dimension $729^k$ we construct $k+1$ tensors with full asymptotic subrank and rank strictly above it, with no same-format degeneration between distinct members even after common powers with any nonzero catalyst. A centroid block-profile invariant, valid for all critical tensors under common catalysts, gives antichains of size $9^{k^2/2-O(k\log k)}$ at local dimension $9^k$, and yields an Eisenstein subfamily with sharp local exchange cost for arbitrary nonzero auxiliaries under exact equivalence of GHZ-padded powers. For strict one-way instability jumps the exchange cost can be exponentially smaller in the block depth. These bounds imply asymptotic Waring-rank and SLOCC-irreversibility statements in the stated ranges. Exact ranks and unlisted small cases are not determined. No Lean formalization is claimed.
+We give asymptotic-rank lower bounds for simple Euclidean Jordan multiplication tensors and the exceptional Cartan cubic. All three classical matrix families, including their traceless restrictions, have rank growth $\Theta(n^{\omega(\C)})$. The traceless rank is above local dimension for all complex sizes $n\ge3$, real-symmetric sizes $n=4$ and $n\ge10$, and all quaternionic sizes $n\ge3$. All three size-four trace cubics have exact asymptotic subrank, respectively $9$, $15$, and $27$, with rank above even the full dimensions. We also classify tightness in every classical traceless tensor power. Large tight torus restrictions give subrank within $O(n)$ of the local dimension in all three families. Rational entropy certificates give rank greater than $29.866$ for the $27$-dimensional Cartan cubic and greater than $28.229$ for the $26$-dimensional traceless Albert trace cubic. The Cartan cubic has tight support and exact asymptotic subrank 27; a tight traceless Albert restriction has exact subrank 25. We compute the independent-leg infinitesimal stabilizer in every Kronecker power, exclude tightness and full-subrank tight degenerations of those powers, and bound coordinate deletion in the finite Pauli grading. The ambient traceless subrank remains unknown. We classify all stabilizer components and the expanded factor multiset for hybrid products of traceless Jordan cubics and mixed traces. At local dimension $729^k$ we construct $k+1$ tensors with full asymptotic subrank and rank strictly above it, with no same-format degeneration between distinct members even after common powers with any nonzero catalyst. A centroid block-profile invariant, valid for all critical tensors under common catalysts, gives antichains of size $9^{k^2/2-O(k\log k)}$ at local dimension $9^k$, and yields an Eisenstein subfamily with sharp local exchange cost for arbitrary nonzero auxiliaries under exact equivalence of GHZ-padded powers. For strict one-way instability jumps the exchange cost can be exponentially smaller in the block depth. At a concrete determinant-profile pair, the many-copy diagonal-input exchange rate is exact and asymmetric, and a determinant-power input has a strictly smaller rate. These bounds imply asymptotic Waring-rank and SLOCC-irreversibility statements in the stated ranges. Exact ranks and unlisted small cases are not determined. No Lean formalization is claimed.
 \end{abstract}
 
 \section{Introduction and Historical Context}
@@ -2043,6 +2043,133 @@ an unchanged catalyst follows from this construction. The
 support and arithmetic checks are in
 \texttt{verify\_strict\_jump\_exchange.py}.
 
+\subsection{The many-copy strict-jump exchange rate}
+\label{sec:strict-jump-rate}
+
+The preceding construction concerns a single exchange at prescribed
+powers. Repeating those exchanges can be much more expensive than
+choosing one auxiliary for a whole block. The following rate refers
+to the least declared local dimension of the auxiliary, not to the
+rank of the output auxiliary.
+
+\begin{theorem}[Diagonal-input exchange rate]\label{thm:diagonal-exchange-rate}
+Let $X,Y$ be nonzero complex tensors of the same three-leg format.
+Let $c_n(X,Y)$ be the least $r\geq1$ for which
+\[
+ X^{\boxtimes n}\boxtimes\GHZ_r
+ \ \leadsto\ Y^{\boxtimes n}\boxtimes e_1^{\otimes3},
+\]
+with the rank-one factor declared in the same cubical format as
+$\GHZ_r$. Then
+\[
+ \lim_{n\to\infty}c_n(X,Y)^{1/n}
+ = L(X,Y):=\max\left\{1,\max_{\phi\in\Phi_{3,\C}}
+                           \frac{\phi(Y)}{\phi(X)}\right\}.
+\]
+If $a_n(X,Y)$ allows any nonzero input and output auxiliaries in that
+cubical format, its $n$th-root limit also exists and is bounded below
+by $L(X,Y)^{8503/10161}$ and above by $L(X,Y)$.
+\end{theorem}
+
+\begin{proof}
+Write $L=L(X,Y)$. Both costs are finite: a nonzero $X$ restricts
+to a nonzero scalar and sufficiently large diagonal tensors restrict
+to $Y^{\boxtimes n}$; padding restores the declared format. Tensoring
+feasible exchanges makes both sequences submultiplicative. Monotonicity
+of each spectral point under degeneration gives $c_n\ge L^n$.
+For any integer block size $m\ge1$ and $r=\lceil L^m\rceil$,
+every spectral point compares $Y^{\boxtimes m}$ below
+$X^{\boxtimes m}\boxtimes\GHZ_r$. The full asymptotic-preorder
+duality of Strassen~\cite{Str88} gives exact restrictions on $N$
+copies with an extra diagonal input $\GHZ_{h_N}$, where
+$\log h_N=o(N)$; see also Zhou~\cite{Zhou26}, Section~2.1 for
+this overhead formulation. Embed the output with rank-one auxiliary
+in local dimension $r^Nh_N$; the exact restriction then gives a
+same-format degeneration by approximating local maps by invertible
+ones. Thus $c_{mN}\le r^Nh_N$. The submultiplicative limit is at most
+$r^{1/m}$ and tends to the claimed upper bound as $m$ grows.
+
+For the arbitrary cost, a nonzero output auxiliary restricts to one
+coordinate, leaving the format unchanged after padding, so rank one
+may be assumed on output without loss. Any input auxiliary $A$ of
+local dimension $r$ has
+$\phi(A)\le\Rtilde_\C(A)\le r^{10161/8503}$
+by the worst-format bound of Alman--Micha\l ek--Vassilevska Williams~\cite{AMVW26Rate},
+also recorded in Zhou~\cite[Theorem~5.26]{Zhou26}.
+The monotone inequality at a maximum of the ratio proves
+$a_n\ge L^{8503n/10161}$. The diagonal protocol is still feasible.
+\end{proof}
+
+\begin{corollary}[An explicit asymmetric rate and a better input]
+\label{cor:determinant-exchange-rate}
+For the preceding $D=729$ pair take $T$ with $m_1=2$, $U$ with
+$m_1=6$, and put $F$ equal to the polarized ternary matrix
+determinant on nine coordinates, as before. Let $R=\Rtilde_\C(F)$
+and
+\[
+ G(x)=\frac{x^2+6x+594}{x^2+2x+630},\qquad L=G(R).
+\]
+Then the diagonal-input rate $T\to U$ is exactly $L$, with
+$377/375<L\le985/953$, while the reverse rate is $1$.
+In particular any diagonal input in the forward direction has
+declared dimension at least $3$ for all $n\ge131$, even though
+dimension $2$ suffices at $n=1$. With arbitrary inputs one has
+\[
+ L^{8503/10161}\ \leq\ \lim_{n\to\infty} a_n(T,U)^{1/n}\
+ \leq\ L^{\log_R 9}\ < L.
+\]
+The upper rate is optimal within protocols using powers of $F$ as
+input auxiliary, with subexponential extra diagonal overhead.
+The diagonal and determinant-power input constructions are critical up to
+equivalence and can be made to have declared auxiliary dimension
+at least $2$; with rank-one output, they are genuine strict jumps.
+\end{corollary}
+
+\begin{proof}
+A spectral point with $x=\phi(F)$ takes the direct-sum profiles to
+$f_T(x)=x^2+2x+630$ and $f_U(x)=x^2+6x+594$. Here $9\le x\le R\le17$
+by exact asymptotic subrank $9$ and the cited border rank upper
+bound. The existing lower bound $R\ge9\,2^{1/6}>10$ follows from
+the alternating-volume factorization used for the size-four
+classification. Both endpoints $9,R$ are attained. Since
+\[
+ G'(x)=\frac{4(36-x)(x+18)}{(x^2+2x+630)^2}>0
+ \quad(9\le x\le17),
+\]
+Theorem~\ref{thm:diagonal-exchange-rate} gives both diagonal rates,
+the rational bracket and $c_n\ge L^n>(377/375)^n>2$ for $n\ge131$.
+
+To use $F$ instead of a diagonal input, choose $m,s$ with
+$s/m>\max_{9\le x\le R} \log G(x)/\log x$. Every spectral point
+then compares $U^{\boxtimes m}$ below
+$T^{\boxtimes m}\boxtimes F^{\boxtimes s}$. The same overhead
+argument with $\GHZ_{h_N}$ gives auxiliary dimension
+$9^{sN}h_N$. The maximum is at $x=R$: writing $q=x^2+2x+630$
+and using $\log G\le G-1$ gives
+\[
+ \begin{split}
+ \frac{q^2}{4}\bigl(x(\log x)G'(x)-G(x)\log G(x)\bigr)
+ &\ \geq\ x(\log x)(36-x)(x+18)
+            -(x-9)(x^2+6x+594)\\
+ &\ >\ 18\cdot665-8\cdot985\ >\ 0 .
+ \end{split}
+\]
+At $x=R$ the comparison also gives the necessary $F$-power rate
+for this family of auxiliaries, since the extra diagonal overhead
+is subexponential. The improvement is strict since $R>9$.
+Both padded profiles are critical up to equivalence, as are the
+determinant and diagonal factors. The rank-one output factor in
+local dimension at least two is unstable under the one-leg
+cocharacter in Proposition~\ref{prop:strict-jump-exchange}.
+An extra fixed diagonal factor if necessary enforces dimension
+at least two without changing a rate. The exact integer and
+rational checks are in \texttt{verify\_strict\_jump\_rate.py}.
+\end{proof}
+
+This is an asymptotic rate for a consumed auxiliary, not a catalyst
+that returns unchanged, an exact formula for every finite $n$, or a
+determination of the arbitrary-input optimum.
+
 \section{Bosonic Quantum States, Asymptotic Waring Rank, and SLOCC Irreversibility}
 
 \begin{corollary}[Asymptotic Waring rank and bosonic SLOCC irreversibility]\label{cor:quantum}
@@ -2093,7 +2220,8 @@ The script \texttt{verify\_strengthened.py} bounds logarithms by rational interv
 \bibitem{Str91} V.~Strassen, \emph{Degeneration and complexity of bilinear maps: some asymptotic spectra}, J.\ Reine Angew.\ Math.\ \textbf{413} (1991), 127--180.
 \bibitem{Str94} V.~Strassen, \emph{Algebra and complexity}, First European Congress of Mathematics (1994), 429--446.
 \bibitem{VC15} P.~Vrana and M.~Christandl, \emph{Asymptotic entanglement transformation between W and GHZ states}, J.\ Math.\ Phys.\ \textbf{56} (2015), 022204.
-\bibitem{Zhou26} X.~Zhou, \emph{Asymptotic spectral geometry and the complexity of tensors}, arXiv:2611.38525v3 (Dec.\ 8, 2026).
+\bibitem{Zhou26} H.~Zhou, \emph{Asymptotic spectral geometry and the complexity of tensors}, arXiv:2611.38525v3 (Dec.\ 7, 2026).
+\bibitem{AMVW26Rate} J.~Alman, M.~Micha\l ek, and V.~Vassilevska Williams, \emph{Upper and lower bounds for the universal asymptotic rank exponent}, Hexagon preprint 2611.01211v1 (2026), \url{https://hexagonmath.org/pdf/2611.01211v1}.
 \bibitem{Kempf78} G. R. Kempf, \emph{Instability in invariant theory}, Ann. of Math. 108 (1978), 299--316. \url{https://annals.math.princeton.edu/1978/108-2/p04}.
 
 \bibitem{Hoskins14} V. Hoskins, \emph{Stratifications associated to reductive group actions on affine spaces}, Quart. J. Math. 65 (2014), 1011--1047, Proposition 2.18 and its projective antecedents. \url{https://doi.org/10.1093/qmath/hat046}.

@@ -8810,7 +8810,7 @@
         "history_attention": 6,
         "method_innovation": 5
       },
-      "basis": "For arbitrary critical factors, lifted cocharacters and integral centroid profiles give common-catalyst rigidity. Determinant-power partitions give size 9^(k^2/2-O(k log k)) antichains; the Eisenstein subfamily has sharp D^max(a,b) auxiliary-exchange cost for GHZ-padded powers under exact equivalence, mutual degeneration, or one-way degeneration preserving optimal instability. Exchanged auxiliaries may be unstable; strict instability jumps can be exponentially cheaper, including a 2-versus-729 example, by consuming a GHZ auxiliary and returning a rank-one tensor. No optimal strict-jump cost or asymptotic conversion rate is claimed. No new exact rank or Lean claim.",
+      "basis": "For arbitrary critical factors, lifted cocharacters and integral centroid profiles give common-catalyst rigidity. Determinant-power partitions give size 9^(k^2/2-O(k log k)) antichains; the Eisenstein subfamily has sharp D^max(a,b) auxiliary-exchange cost for GHZ-padded powers under exact equivalence, mutual degeneration, or one-way degeneration preserving optimal instability. Exchanged auxiliaries may be unstable; strict instability jumps can be exponentially cheaper, including a 2-versus-729 example, by consuming a GHZ auxiliary and returning a rank-one tensor. The diagonal-input many-copy rate is now exact and asymmetric for the determinant-profile pair; determinant-power input beats it exponentially, while the unrestricted optimum remains unknown. No new exact rank or Lean claim.",
       "assessment_date": "2026-12-18",
       "evidence": [
         "papers/jordan-observable-algebras-albert-asymptotic-rank/paper.tex",
@@ -8821,7 +8821,8 @@
         "papers/jordan-observable-algebras-albert-asymptotic-rank/verify_block_profiles.py",
         "papers/jordan-observable-algebras-albert-asymptotic-rank/verify_auxiliary_exchange.py",
         "papers/jordan-observable-algebras-albert-asymptotic-rank/verify_instability_exchange.py",
-        "papers/jordan-observable-algebras-albert-asymptotic-rank/verify_strict_jump_exchange.py"
+        "papers/jordan-observable-algebras-albert-asymptotic-rank/verify_strict_jump_exchange.py",
+        "papers/jordan-observable-algebras-albert-asymptotic-rank/verify_strict_jump_rate.py"
       ]
     },
     "papers/exceptional-lie-algebras-asymptotic-rank": {

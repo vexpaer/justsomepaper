@@ -1140,6 +1140,95 @@ raw linear coordinates and all Serre coordinates. The character lemma
 therefore proves the exact rank.
 \end{proof}
 
+\subsection{Exact rank with nonprimitive moving slopes}
+\begin{theorem}[Finite torsion-incidence formula]\label{thm:tate-incidence-rank}
+Fix \(n\ge3\) and \(1\le h<n\). Select any finite distinct labels
+\((a,b,m)\) with \(0<a<n/2,\ 0\le b<n,\ m\in\mathbb Z\setminus\{0\}\),
+without requiring \((a,n)=1\). Put \(L=n\operatorname{lcm}|m|\)
+(\(L=n\) if empty). Form the rational matrix with these columns and
+rows \((i,j)\in(\mathbb Z/L\mathbb Z)^2\), with entry
+\[
+ M_{(i,j),(a,b,m)}
+  = \frac1m\,\mathbf1_{\{mi+La/n\equiv mj+Lb/n\equiv0\pmod L\}} .
+\]
+For all sufficiently large integers \(s\), take the algebraic Legendre
+multisection constructed from \(x=\lambda^{-4s}\) and its small logarithm
+\(z\). At \(p=h\tau/n+z\), omit the label \((h,0,1)\) from the selection
+and the matrix if it occurs. The exact
+transcendence degree over \(K_{\rm Tate}\) contributed by the moving Serre
+factors is \(\operatorname{rank}_{\mathbb Q}M\).
+One may additionally adjoin any finite set of distinct stationary Serre
+labels (\(m=0\)) with \((a,n)=1\) in the same vertical range, as well as
+raw sigma values as in Theorem~\ref{thm:primitive-horizontal-grid}.
+The joint transcendence degree is the sum of the matrix rank, the
+number of stationary labels, and the rank of the selected raw rows
+\((a^2,ab,am)\). The cutoff on \(s\) can depend on the finite selections.
+\end{theorem}
+
+\begin{proof}
+First regard the moving logarithm as a free variable \(Z\). For fixed
+\(\tau\), put \(u=a\tau/n+b/n+mZ\). The meromorphic function
+\(B_u=\zeta(u)-\eta_1u\) of \(Z\) has only simple poles, at the indicated
+points \((i\tau+j)/L\) modulo the lattice, each of residue \(1/m\).
+Thus the moving parts of a proposed linear relation must lie in the
+kernel of \(M\), even if a stationary function and a linear polynomial
+in \(Z\) are added. Conversely a kernel combination is entire in \(Z\).
+Its derivative is doubly periodic, by the zeta quasi-periods, so is
+constant. The combination itself is 1-periodic, hence constant in \(Z\).
+On the small cusp annulus its normalized form
+\((B_u+\pi i)/(-2\pi i)\) has the Fourier expansion used in
+Theorem~\ref{thm:primitive-horizontal-grid}. For \(m\ne0\) every
+term has a nonzero frequency in \(y=e^{2\pi i Z}\), and the normally
+convergent series has zero constant Laurent coefficient. The normalized
+kernel combination is therefore identically zero, not merely an unknown
+function of \(\tau\).
+
+This also separates the moving column span from any stationary
+functions and from the raw linear term \(\eta_1 Z\): poles first force
+the moving kernel, then varying \(Z\) separates \(\eta_1 Z\). The
+stationary primitive characters and the \(\eta_1\) direction are independent
+modulo constants by the \(m=0\) part of the preceding theorem. The raw
+quadratic coordinate is a multiple of \(\eta_1\) and is counted separately.
+The only discarded constant from a rational moving kernel combination
+of the unnormalized \(B_u\)'s is a rational multiple of \(\pi i\);
+after multiplying by \(-h/n\) it belongs to the monodromy line of the
+character lemma.
+
+For clarity, specialization preserves this calculation for the finite
+family. Include \(1\) in the finite-dimensional complex span \(V\) of
+the holomorphic two-variable cusp germs just used (moving, stationary,
+\(\eta_1\), and \(\eta_1 Z\)). Let \(V_j=V\cap Z^j\mathbb C\{v,Z\}\).
+This decreasing filtration eventually vanishes: it has finitely many
+strict drops and intersection zero. For each nonzero quotient
+\(V_j/V_{j+1}\), its coefficient of \(Z^j\) forms a finite-dimensional
+space of one-variable germs, whose nonzero orders in \(v\) are bounded
+by the same descending-filtration argument. Use a common bound \(B\)
+over the finitely many quotients. Whenever \(z(v)\) has order \(N>B\),
+a nonzero element of \(V\) with lowest Taylor degree \(j\) specializes
+to a germ whose first order is \(jN+d\), \(d\le B\); every higher Taylor
+degree contributes at order at least \((j+1)N\). The restricted map is
+therefore injective, including modulo the constant included in \(V\).
+The Legendre construction gives \(N=ns\). Now apply the exponential
+character lemma and the raw coefficient formulas of the preceding
+theorem, taking the rank over \(\mathbb Q\). No assertion about numerical
+specializations or stationary nonprimitive labels is used.
+\end{proof}
+
+\begin{remark}[A relation not visible in the primitive grid]
+For \(n=8\), the five moving columns
+\((1,0,1),(1,4,1),(3,0,-1),(3,4,-1),(2,0,2)\)
+have rank exactly four. The four sets of poles of the \(m=\pm1\)
+columns are disjoint singleton classes. They are exactly the four
+poles of the last column, with the signed residue relation
+\((1,1,-1,-1,-2)\).
+This is the degree-two distribution relation in this character
+normalization; compare the general Kronecker distribution framework
+of Sprang~\cite{SprangPoincare}. Conversely, if all \(|m|\) are equal, distinct labels in the
+specified half range have pairwise disjoint pole sets, including
+when the signs differ. Such finite families are therefore independent
+even at nonprimitive slopes.
+\end{remark}
+
 \subsection{A numerical benchmark at complex-multiplication moduli}
 Let \(L=\mathbb Z\Omega+\mathbb Z\Omega\tau\) have algebraic invariants and
 \(\operatorname{Im}\tau>0\); use full periods and quasi-periods

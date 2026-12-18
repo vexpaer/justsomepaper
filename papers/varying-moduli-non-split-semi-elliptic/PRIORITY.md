@@ -10,6 +10,10 @@
 
 The new result is an exact function-field rank statement for one algebraic non-torsion multisection at each torsion order, simultaneously across primitive vertical slopes and all horizontal phases. It uses the [theta logarithmic derivative](https://dlmf.nist.gov/20.5); [Waldschmidt's fixed-lattice comparison](https://arxiv.org/abs/2504.14041) and [Sprang's Poincaré-bundle work](https://arxiv.org/abs/1801.05677) are related prior context. The argument separates rational cyclotomic moments and excludes the raw quasi-period direction by Lambert-series Möbius inversion. No priority is claimed for theta distribution, numerical specialization or the archived field bound.
 
+## Nonprimitive moving Tate slopes (checked 2026-12-18)
+
+[DLMF's Weierstrass Fourier formulas](https://dlmf.nist.gov/23.8) and [Sprang's Kronecker distribution framework](https://doi.org/10.1017/fms.2019.29), Appendix A, supply the classical ingredients. The degree-two relation is an instance of distribution, not a new distribution identity. The present addition tests the entire finite moving character span by a rational residue matrix and proves that choosing a sufficiently high algebraic Legendre multisection preserves that rank. This limited search does not establish global priority or numerical independence.
+
 ## Historical Literature & Prior-Art Audit (2026-12-13)
 
 1. **Bertolin (`arXiv:2509.08700v3`, June 2026; `arXiv:2604.24128v3`, July 2026; `arXiv:2609.15294v1`, Sept. 2026):** Formulates the Non-Split Semi-Elliptic Schanuel Conjecture (Conjs. 0.2, 0.5, 0.6) and the Weierstrass $\sigma$-Conjecture (Thm. 7.4), computes $\dim \mathcal{G}_{\mathrm{mot}}(M)$ for arbitrary 1-motives, and proves only CM algebraic-invariant cases.

@@ -14,6 +14,8 @@ For every positive integer `n`, one algebraic Legendre family of `n` multisectio
 
 - **Full horizontal grids at primitive slopes.** For each torsion order, one moving algebraic section gives jointly independent Serre functions across all horizontal phases and primitive vertical slopes (up to sign), plus the exact rank of three raw sigma coordinates. This is functional, not a numerical bound. [Exact checks](verify_primitive_horizontal_grid.py) · [O.W.L. assessment](RATING.md).
 
+- **Exact rank at nonprimitive moving slopes.** For any finite set of nonzero moving indices in the vertical half range, a rational matrix of signed residues gives the exact functional rank on a sufficiently high algebraic Legendre section. Equal absolute moving indices give independence; the explicit five-column degree-two case has rank four. [Exact checks](verify_tate_incidence.py) · [O.W.L. assessment](RATING.md).
+
 ## Fixed-curve result
 
 For an elliptic curve over a number field and a fixed logarithm of a nonzero algebraic point, the paper proves exact multiplicative independence modulo algebraic numbers for all Serre factors in a suitable scalar orbit of growing prime-power torsion order. For almost every odd prime the two standard half periods give joint rank twice the orbit size. The rank grows without bound and can be checked against the [field audit](FIELD-AUDIT.md) and `python3 verify_torsion_serre.py`. This is not an unconditional algebraic-independence theorem or a solution of the general field bound.

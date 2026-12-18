@@ -36,14 +36,14 @@
 \title{Asymptotic Rank and Asymptotic SLOCC Irreversibility of Simple Euclidean Jordan Observable Algebras, the Exceptional Albert Algebra, and Bosonic Symmetric Quantum States}
 \author{Ximing Wang}
 \hypersetup{pdfauthor={Ximing Wang}}
-\date{December 17, 2026}
+\date{December 18, 2026}
 
 \renewcommand{\labelitemi}{\ensuremath{\bullet}}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We give asymptotic-rank lower bounds for simple Euclidean Jordan multiplication tensors and the exceptional Cartan cubic. All three classical matrix families, including their traceless restrictions, have rank growth $\Theta(n^{\omega(\C)})$. The traceless rank is above local dimension for all complex sizes $n\ge3$, real-symmetric sizes $n=4$ and $n\ge10$, and all quaternionic sizes $n\ge3$. All three size-four trace cubics have exact asymptotic subrank, respectively $9$, $15$, and $27$, with rank above even the full dimensions. We also classify tightness in every classical traceless tensor power. Large tight torus restrictions give subrank within $O(n)$ of the local dimension in all three families. Rational entropy certificates give rank greater than $29.866$ for the $27$-dimensional Cartan cubic and greater than $28.229$ for the $26$-dimensional traceless Albert trace cubic. The Cartan cubic has tight support and exact asymptotic subrank 27; a tight traceless Albert restriction has exact subrank 25. We compute the independent-leg infinitesimal stabilizer in every Kronecker power, exclude tightness and full-subrank tight degenerations of those powers, and bound coordinate deletion in the finite Pauli grading. The ambient traceless subrank remains unknown. We classify all stabilizer components and the expanded factor multiset for hybrid products of traceless Jordan cubics and mixed traces. At local dimension $729^k$ we construct $k+1$ tensors with full asymptotic subrank and rank strictly above it, with no same-format degeneration between distinct members even after common powers with any nonzero catalyst. A centroid block-profile invariant, valid for all critical tensors under common catalysts, gives antichains of size $9^{k^2/2-O(k\log k)}$ at local dimension $9^k$, and yields an Eisenstein subfamily with sharp local exchange cost for arbitrary nonzero auxiliaries under exact equivalence of GHZ-padded powers. These bounds imply asymptotic Waring-rank and SLOCC-irreversibility statements in the stated ranges. Exact ranks and unlisted small cases are not determined. No Lean formalization is claimed.
+We give asymptotic-rank lower bounds for simple Euclidean Jordan multiplication tensors and the exceptional Cartan cubic. All three classical matrix families, including their traceless restrictions, have rank growth $\Theta(n^{\omega(\C)})$. The traceless rank is above local dimension for all complex sizes $n\ge3$, real-symmetric sizes $n=4$ and $n\ge10$, and all quaternionic sizes $n\ge3$. All three size-four trace cubics have exact asymptotic subrank, respectively $9$, $15$, and $27$, with rank above even the full dimensions. We also classify tightness in every classical traceless tensor power. Large tight torus restrictions give subrank within $O(n)$ of the local dimension in all three families. Rational entropy certificates give rank greater than $29.866$ for the $27$-dimensional Cartan cubic and greater than $28.229$ for the $26$-dimensional traceless Albert trace cubic. The Cartan cubic has tight support and exact asymptotic subrank 27; a tight traceless Albert restriction has exact subrank 25. We compute the independent-leg infinitesimal stabilizer in every Kronecker power, exclude tightness and full-subrank tight degenerations of those powers, and bound coordinate deletion in the finite Pauli grading. The ambient traceless subrank remains unknown. We classify all stabilizer components and the expanded factor multiset for hybrid products of traceless Jordan cubics and mixed traces. At local dimension $729^k$ we construct $k+1$ tensors with full asymptotic subrank and rank strictly above it, with no same-format degeneration between distinct members even after common powers with any nonzero catalyst. A centroid block-profile invariant, valid for all critical tensors under common catalysts, gives antichains of size $9^{k^2/2-O(k\log k)}$ at local dimension $9^k$, and yields an Eisenstein subfamily with sharp local exchange cost for arbitrary nonzero auxiliaries under exact equivalence of GHZ-padded powers. For strict one-way instability jumps the exchange cost can be exponentially smaller in the block depth. These bounds imply asymptotic Waring-rank and SLOCC-irreversibility statements in the stated ranges. Exact ranks and unlisted small cases are not determined. No Lean formalization is claimed.
 \end{abstract}
 
 \section{Introduction and Historical Context}
@@ -1948,6 +1948,101 @@ No lower bound for a one-way degeneration that strictly
 increases instability is asserted.
 \end{corollary}
 
+\subsection{The sharp cost fails at a strict instability jump}
+
+\begin{proposition}[A low-cost one-way exchange]\label{prop:strict-jump-exchange}
+Let $T,U$ be members of the above Eisenstein family at $D=9^k$.
+Set $g=D^{\max(a,b)-a}$ and $h=D^{\max(a,b)-b}$ for positive
+powers $a,b$. For a member $V$, define
+\[
+ A_V=m_0+\sum_{j=1}^{J}m_j6^j+6^{k-1},
+ \qquad B_V=m_0+\sum_{j=1}^{J}m_j17^j+17^{k-1}.
+\]
+With $r=\max(2,\lceil hB_U^b/(gA_T^a)\rceil)$, there is a
+same-format degeneration
+\[
+ T^{\boxtimes a}\boxtimes\GHZ_g\boxtimes\GHZ_r
+ \ \leadsto\
+ U^{\boxtimes b}\boxtimes\GHZ_h\boxtimes
+ e_1^{\otimes3},
+\]
+where the last tensor is declared in the same $r$-by-$r$-by-$r$
+format as $\GHZ_r$. This strictly increases optimal instability.
+Moreover
+\[
+ r\le\max\left(2,\left\lceil
+       (18/7)^a(17/9)^{(k-1)b}\right\rceil\right)
+       <D^{\max(a,b)}
+\]
+in the stated Eisenstein family. This compares an explicit
+feasible cost with the sharp index-preserving cost; it is not a
+formula for the optimal cost of strict-jump exchange.
+\end{proposition}
+
+\begin{proof}
+Index the nine determinant coordinates by $0,\ldots,8$ in row-major
+order. A support triple of the polarized determinant consists of
+three matrix cells with different rows and different columns.
+Retain, in the three legs respectively, the sets obtained from
+the columns of the following table:
+\[
+ \begin{array}{ccc}
+ 0&4&8\\
+ 1&5&6\\
+ 3&7&2\\
+ 5&6&1\\
+ 7&2&3\\
+ 8&0&4
+ \end{array}.
+\]
+The row and column test on the retained grid admits exactly the
+six displayed triples; each has a nonzero coefficient, and
+each index occurs once in its leg. Rescaling therefore gives
+an exact restriction $F\geq\GHZ_6$. We have
+$\underline{\rk}(F)\le17$ by the border Waring decomposition
+of Conner--Gesmundo--Landsberg--Ventura~\cite{CGLV21Det}.
+Taking direct sums and grouped products proves
+$V\geq\GHZ_{A_V}$ and $\underline{\rk}(V)\le B_V$.
+
+The source consequently restricts to $\GHZ_{gA_T^a r}$.
+The target has border rank at most $hB_U^b$, even in its
+larger declared format. In a fixed ambient format, any
+restriction lies in the orbit closure: local linear maps can
+be approximated by invertible ones. For the same reason the
+closure of all restrictions of a fixed embedded $\GHZ_s$
+contains every tensor of border rank at most $s$; rank-one
+summands are the images of the $s$ diagonal terms. These two
+containments and transitivity give the asserted degeneration.
+
+The source is critical up to equivalence. In the target an
+auxiliary factor supported on one coordinate is unstable for
+$r\ge2$: in one leg use weight $r-1$ on that coordinate and
+weight $-1$ on the others, acting trivially on the outer
+factor. The induced special-linear cocharacter drives the
+target to zero in the affine cone. Thus its instability is
+strictly positive. The variable blocks use at most $D/2$
+coordinates and the reserved block has $D/9$, so
+$A_T\ge m_0\ge 7D/18$. Every block has dimension $9^j$
+and $j\le k-1$, hence $B_U\le D(17/9)^{k-1}$. Using
+$h/g=D^{a-b}$ gives the displayed upper bound. For
+$M=\max(a,b)$ its unrounded argument is bounded by
+$((18/7)(17/9)^{k-1})^M\le(D/2)^M$ for $k\ge2$,
+and rounding and taking the maximum with 2 keep it
+strictly below $D^M$.
+\end{proof}
+
+For instance, take $k=3$, $a=b=1$ and profiles with $m_1=2$
+and $m_1=6$, respectively. These give $m_0=630$ and $594$;
+$A_T=678$ and $B_U=985$. The exchange is possible at declared
+dimension $2$ per leg instead of the index-preserving cost
+$729$. The ordinary one-dimensional auxiliary cannot change
+this pair, by the unchanged-auxiliary obstruction, so 2 is
+also the exact strict-jump cost in this example. The output auxiliary is rank one, not concise. No
+analogous assertion with a concise output auxiliary or with
+an unchanged catalyst follows from this construction. The
+support and arithmetic checks are in
+\texttt{verify\_strict\_jump\_exchange.py}.
+
 \section{Bosonic Quantum States, Asymptotic Waring Rank, and SLOCC Irreversibility}
 
 \begin{corollary}[Asymptotic Waring rank and bosonic SLOCC irreversibility]\label{cor:quantum}
@@ -1972,6 +2067,7 @@ The script \texttt{verify\_hybrid\_stabilizers.py} checks the volume factorizati
 The script \texttt{verify\_strengthened.py} bounds logarithms by rational intervals and checks the four nested witnesses and dimensional comparisons exactly. The original octonion and Clifford numerical diagnostics are retained in \texttt{verify\_round17.py}; their previous numerical bounds are superseded. No Lean formalization is claimed.
 
 \begin{thebibliography}{99}
+\bibitem{CGLV21Det} A.~Conner, F.~Gesmundo, J.~M.~Landsberg, and E.~Ventura, \emph{Rank and border rank of Kronecker powers of tensors and Strassen's laser method}, Comput. Complexity \textbf{30} (2021), Theorem 1.3, \url{https://arxiv.org/abs/1909.04785}.
 \bibitem{MilneLAG} J. S. Milne, \emph{Lie algebras, algebraic groups, and Lie groups}, course notes, Chapter I, Sections 8--9, \url{https://jmilne.org/math/CourseNotes/LAG.pdf}.
 \bibitem{SpringerVeldkamp} T.~A.~Springer and F.~D.~Veldkamp, \emph{Octonions, Jordan Algebras and Exceptional Groups}, Springer, 2000, Theorem~7.3.2, \url{https://doi.org/10.1007/978-3-662-12622-6}.
 \bibitem{Chow1949} W.-L. Chow, \emph{On the geometry of algebraic homogeneous spaces}, Ann. of Math. \textbf{50} (1949), 32--67.

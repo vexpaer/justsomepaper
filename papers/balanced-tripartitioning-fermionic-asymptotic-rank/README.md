@@ -3,7 +3,7 @@
 - Author: Ximing Wang (AI assistance acknowledged in the manuscript).
 - Status: revised mathematical draft, not Lean-formalized. O.W.L.: 🐈 E / 75 (provisional); see [the reassessment](RATING.md).
 
-## Six separate improvements
+## Seven separate improvements
 
 1. **Every fixed size, both signs.** Put $D_d=\binom{3d}{d}$ and $b_d=\lfloor3d/2\rfloor$. Over a field with matrix multiplication exponent $\omega_\mathbb F$, the new direct argument gives
    $$\widetilde{\mathrm R}_{\mathbb F}(T_d)\ge D_d\,2^{(\omega_{\mathbb F}-2)2db_d/[3(3d-1)]},\quad T_d\in\{P_d,P_d^{\mathrm{skew}}\}.$$
@@ -18,6 +18,8 @@
 
 6. **Shape-conditioned split sizes and tilts.** The parent occupancy can choose its split size and weight factors after the parent type has been isolated. A directed dyadic certificate for one rational policy gives a per-position coefficient **greater than 0.9608362052533**, a dimension exponent **greater than 1.04632534486**, and stronger explicit fixed bounds for **all six sizes $d=3$ through $8$** at $\omega_\mathbb F=9/4$, for both signs. A separate block-cut comparison proves that the optimal uniform shape-conditioned Bellman rate has the same balanced and i.i.d. limit. Its additive block error is less than $3.97/K$ at block size $K$ (previously $72/K$); see the [exact boundary certificate](verify_uniform_boundary.py). The rational policy is not claimed optimal, and Liu's unsigned sequence bound remains stronger.
 
+7. **Joint occupancy laws with an exact compatibility bound.** A product reference bounds the additional entropy charge even when the chosen joint law is not a product tilt. For both signs at $\omega_{\mathbb F}=9/4$, a 49-state rational witness raises the previous dimension-exponent certificates for $d=3,4,5,6,7,8$ to greater than **1.0551899534, 1.0544171099, 1.0527841149, 1.0517827200, 1.0513595219, and 1.0512959022**, respectively. Its 16-position sequence coefficient exceeds **0.9608531114661**, and its sequence dimension exponent exceeds **1.04634375528**. One cross-ratio is checked exactly to distinguish the policy from a product tilt. Liu's unsigned leading rate remains stronger.
+
 [Liu, Theorem 3.2](https://hexagonmath.org/2611.00994v2) already gives the exact unsigned sequence exponent $1/H(1/3)$ and a coefficient-one signed planar-price lower bound. Our growing-family laser bound does not improve those leading coefficients. The fixed-size bounds are separate results.
 
 The numerical specialization uses the reported [OpenAI matrix multiplication exponent](https://github.com/openai/math/tree/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026); the proofs are given in terms of $\omega_\mathbb F$. [BKKN](https://doi.org/10.4230/LIPIcs.ICALP.2026.36) yields a separate transfer for the unsigned family as the fixed block size grows. Its sequence theorem does not give an infimum over every fixed block size, and none of these bounds is a general permanent circuit lower bound.
@@ -31,4 +33,5 @@ The numerical specialization uses the reported [OpenAI matrix multiplication exp
 - [Marginal-circuit and exact positive-gain checks](verify_marginal_circuits.py), standard library only: `python3 verify_marginal_circuits.py`.
 - [Directed shape-conditioned policy certificate](verify_shape_conditioned.py), standard library only: `python3 verify_shape_conditioned.py`.
 - [Exact product-boundary certificate](verify_product_boundary.py), standard library only: `python3 verify_product_boundary.py`.
+- [Directed joint-law certificate](verify_nonproduct_policy.py) and [rational weights](nonproduct_policy.json), standard library only: `python3 verify_nonproduct_policy.py`.
 - [Rating scope](RATING.md).

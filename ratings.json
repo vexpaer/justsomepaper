@@ -8475,7 +8475,7 @@
         "E": true,
         "O": false
       },
-      "basis": "Direct fixed-size bounds for both signs, a rational quartet witness exceeding the fixed-topology uniform proof class, and a classified split-marginal kernel with a profitable non-product construction for the first balanced symmetric circuit. For the specified children the full penalized comparison has an exact phase threshold: strict gain for 2 < omega < 2 + 3*tau_0 and equality of suprema thereafter, with 0.155099 < tau_0 < 0.155100. A shape-conditioned rational policy improves fixed certificates for d=3 through 8 and the explicit sequence construction in both signs. A block-cut comparison proves the balanced/i.i.d. uniform Bellman limit with a strict 3.97/K block error. Liu v2 remains stronger for the leading unsigned sequence rate.",
+      "basis": "Direct fixed-size bounds for both signs, a rational quartet witness exceeding the fixed-topology uniform proof class, and a classified split-marginal kernel with a profitable non-product construction for the first balanced symmetric circuit. For the specified children the full penalized comparison has an exact phase threshold: strict gain for 2 < omega < 2 + 3*tau_0 and equality of suprema thereafter, with 0.155099 < tau_0 < 0.155100. A shape-conditioned rational policy improves fixed certificates for d=3 through 8 and the explicit sequence construction in both signs. A block-cut comparison proves the balanced/i.i.d. uniform Bellman limit with a strict 3.97/K block error. Liu v2 remains stronger for the leading unsigned sequence rate. A certified 49-state non-product policy bounds compatibility by relative entropy to a product reference and further improves all six fixed sizes and the explicit sequence construction.",
       "evidence": [
         "papers/balanced-tripartitioning-fermionic-asymptotic-rank/paper.tex",
         "papers/balanced-tripartitioning-fermionic-asymptotic-rank/verify_fixed_and_cyclic.py",
@@ -8488,9 +8488,11 @@
         "https://doi.org/10.4230/LIPIcs.ICALP.2026.36",
         "https://github.com/openai/math/blob/main/history.md#november-24-2026",
         "https://hexagonmath.org/2611.00994v2",
-        "papers/balanced-tripartitioning-fermionic-asymptotic-rank/RATING.md"
+        "papers/balanced-tripartitioning-fermionic-asymptotic-rank/RATING.md",
+        "papers/balanced-tripartitioning-fermionic-asymptotic-rank/verify_nonproduct_policy.py",
+        "papers/balanced-tripartitioning-fermionic-asymptotic-rank/nonproduct_policy.json"
       ],
-      "assessment_date": "2026-12-17",
+      "assessment_date": "2026-12-18",
       "assessment_scope": "Provisional E for all-size direct bounds, exact conditional proof-step optimization and the non-product fixed-tree gain. No claim of exact rank, leading-exponent priority, or Lean verification.",
       "scores": {
         "difficulty": 21,

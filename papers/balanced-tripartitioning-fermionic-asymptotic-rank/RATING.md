@@ -1,4 +1,4 @@
-# O.W.L. reassessment — 2026-12-17
+# O.W.L. reassessment — 2026-12-18
 
 **🐈 E / 75, provisional.** Scope: [revised proof](paper.tex) and [uniform-tree certificate](verify_tree_limit.py). Prior assessments: Pending in the [scope audit](../../docs/owl-rerating-2026-12-13.md); before that, O / 92 in [the original snapshot](https://github.com/vexpaer/justsomepaper/blob/b60e36a8a1ba1f7c804b40eb4677d824600dfaf5/ratings.json).
 
@@ -36,3 +36,6 @@ The marginal-circuit revision classifies split laws that share marginals and pro
 2026-12-17: shape-dependent split sizes and rational product laws improve the six finite certificates for $d=3$ through $8$ and the explicit sequence construction. The balanced/i.i.d. block-cut comparison clarifies the larger uniform proof class without claiming the tilted policy is optimal. The fixed-size reach and mathematical method remain in the same brackets; Liu still supersedes the unsigned sequence coefficient. O.W.L. v1.3 reassessment: 21/18/15/11/6/4, provisional E / 75; gates and inventory counts unchanged. [Directed certificate](verify_shape_conditioned.py).
 
 2026-12-17: a two-sided run bound and exact binomial cut losses reduce the uniform Bellman block error from $72/K$ to less than $3.97/K$ in both limiting laws. This improves the effective comparison for the uniform proof class, not the rank bound or the tilted optimum. Reassessed at unchanged v1.3 scores 21/18/15/11/6/4, provisional E / 75. [Boundary verifier](verify_uniform_boundary.py).
+
+
+December 18 reassessment: the joint-law policy charges compatibility through the relative entropy to any product reference, then verifies all 49 rational states and one non-product cross-ratio. It raises six fixed-size certificates and the explicit sequence construction, not the unrestricted optimum or Liu's unsigned leading bound. The transfer method and importance bracket are unchanged. Difficulty/originality/importance/reach/history/method remain 21/18/15/11/6/4; provisional E / 75. No Lean verification.

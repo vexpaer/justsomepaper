@@ -55,10 +55,10 @@ triple blocks improve the closed pair bound for every $d\ge2$
 when $\omega_\F>2$. Mixing quartets and triples improves the
 uniform triple bound for every $d\ge4$. Adaptive block merging
 then improves the uniform quartet/triple bound strictly for every
-$d\ge4$. Shape-conditioned product tilts improve the explicit fixed
+$d\ge4$. Shape-conditioned joint laws improve the explicit fixed
 certificates for $d=3,4,5,6,7,8$ and give a sequence rate greater than
-$0.9608362052533-o(1)$ per element and dimension exponent greater than
-$1.04632534486-o(1)$ at the reported OpenAI value
+$0.9608531114661-o(1)$ per element and dimension exponent greater than
+$1.04634375528-o(1)$ at the reported OpenAI value
 $\omega_\F=9/4$. This concerns the rank parameter used by
 Kronecker-scaling algorithms, not general permanent circuit complexity.
 Liu independently obtained a stronger coefficient-one sequence lower
@@ -1179,6 +1179,65 @@ d&6&7&8\\ \hline
 This improves the earlier explicit witnesses for these six sizes
 and this method's sequence coefficient, not the earlier specialized
 $d=2$ witness or Liu's stronger unsigned sequence theorem.
+
+\subsection{A certified non-product policy with a product reference}
+\label{sec:joint-policy-certificate}
+
+The compatibility penalty can be upper-bounded without solving
+another entropy optimization. Let \(Q\) be any proposed joint law on
+the child occupancies, let \(Q^*\) maximize joint entropy with its
+three marginals, and choose any positive product tilt
+\(R(u)\propto P_{x,r}(u)\prod_i a_i(u_i)\).
+Because \(\log R(u)\) is a sum of one-coordinate terms plus a constant
+(the hypergeometric numerator also factors by coordinate),
+\[
+ H(Q^*)-H(Q)
+ =D_2(Q\Vert R)-D_2(Q^*\Vert R)
+ \le D_2(Q\Vert R).
+\]
+Consequently the same hash and full-wire recursion give the
+certifiable bonus
+\[
+ \mathbb E_Q[b(U)+b(x-U)]
+ -\frac13\sum_{i=1}^3 D_2(Q_i\Vert P_{x,r,i})
+ -D_2(Q\Vert R).
+\]
+Here the first entropy charge is the marginal charge from
+\eqref{eq:conditional-relative-entropy}; the last is a conservative
+upper bound on the additional compatibility charge.
+The reference may be chosen independently at each parent. There is
+no need to certify likelihood convergence or compute \(Q^*\).
+
+For a concrete rational policy, first sort the parent occupancy
+and choose its split size, then assign positive rational weights
+to the orbits under colour permutations preserving the parent,
+and under half exchange when the two halves have equal size.
+After undoing the sort these choices are equivariant, so the
+cyclic hashes, child multiplicities, and the fermionic sign argument
+used above are unchanged. The law is genuinely non-product:
+at parent \((5,5,5)\) with split \(7+8\), the switching
+polynomial \(\Delta^2(X+Y+Z)\), with \(\Delta=(X-Y)(Y-Z)(Z-X)\),
+has zero marginals, and its
+exact cross-ratio against \(Q/P_{x,r}\) is strictly below one.
+It would equal one for every product tilt.
+
+The 49-state rational witness in \texttt{nonproduct\_policy.json}
+and the directed 120-bit replay \texttt{verify\_nonproduct\_policy.py}
+give the following strict lower bounds at \(\omega_\F=9/4\), in
+both sign conventions:
+\[
+\begin{array}{c|rrr}
+d&3&4&5\\ \hline
+\text{bound}&1.0551899534&1.0544171099&1.0527841149\\[2pt]
+d&6&7&8\\ \hline
+\text{bound}&1.0517827200&1.0513595219&1.0512959022
+\end{array}
+\]
+The same uniform outer 16-position identity now gives a
+per-position coefficient greater than \(0.9608531114661\) and
+dimension exponent greater than \(1.04634375528\). These improve
+the previous explicit shape-conditioned certificates, not their
+optimal values or the unsigned leading bound of Liu.
 
 \subsection{The first balanced marginal circuit and a profitable entropy penalty}
 \label{sec:marginal-circuit}

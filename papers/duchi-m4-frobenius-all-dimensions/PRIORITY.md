@@ -18,3 +18,5 @@
 ## Multi-Channel Novelty Search (2026-12-12)
 
 Searched arXiv, Google Scholar, MathOverflow, Zenodo, viXra, Cambridge Open Engage, GitHub, `mathdb.com`, `trureturing.org`, and Palomar Registry for Duchi's $m=4$ norm-inside-expectation conjecture under Frobenius / Hilbert–Schmidt norms (`2024..2026`). No prior proof for general (arbitrary-rank, all-dimensional) PSD or Hermitian matrices at $m = 4$ was found.
+
+The December 18 ordered-profile theorem is a separate all-order restricted result: positive spin interactions have ordered nonnegative Gram profiles and the boosts obey a shared ordering. A targeted search found no identical result; no unrestricted or independently established priority is asserted for this supplement.

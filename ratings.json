@@ -532,12 +532,13 @@
         "E": true,
         "O": false
       },
-      "basis": "Independent replay confirms the order-four ncSOS and PSD-sandwich certificates. Exact local trace formulas, an indefinite cycle obstruction, and global all-order Clifford spin-factor cases with individual orthogonal parameters or equicorrelated inputs including negative correlations add scope. Arbitrary PSD orders m>=5 and other Schatten norms remain open; the specialist E gate is retained.",
+      "basis": "Independent replay confirms the order-four ncSOS and PSD-sandwich certificates. All-order progress includes exact local formulas, indefinite cycle obstructions, orthogonal and equicorrelated Clifford cases (including negative correlations), and ordered unequal boosts with nonconstant Gram profiles. Arbitrary PSD orders m>=5 and other Schatten norms remain open; the specialist E gate is retained.",
       "evidence": [
         "papers/duchi-m4-frobenius-all-dimensions/paper.tex",
         "papers/duchi-m4-frobenius-all-dimensions/verify_all.py",
         "papers/duchi-m4-frobenius-all-dimensions/verify_local_orders.py",
         "papers/duchi-m4-frobenius-all-dimensions/verify_clifford_orders.py",
+        "papers/duchi-m4-frobenius-all-dimensions/verify_ordered_profiles.py",
         "docs/owl-rerating-2026-12-13.md"
       ],
       "assessment_date": "2026-12-18",

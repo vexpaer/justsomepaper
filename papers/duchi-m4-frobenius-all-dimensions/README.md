@@ -26,15 +26,20 @@ Cycle-edge matrices supply indefinite counterexamples at `n = m ≥ 3` and `n = 
 
 For every `n ≥ m ≥ 2`, the inequality holds globally for orthogonal Clifford generators with individual PSD parameters, and for equicorrelated Clifford generators with arbitrary nonnegative scales. The latter includes negative correlations down to `−1/(n−1)` and singular inputs. The proof uses cone positivity to control the contribution of each repeated label, even when the two-state recurrence itself has a negative entry. See Section 7 and the [exact spin-factor replay](verify_clifford_orders.py).
 
+## Unequal-boost spin factors with nonconstant correlations
+
+Section 8 proves the all-order inequality for ordered unequal boosts and nonnegative Gram profiles with genuinely nonconstant pairwise correlations. A separated expansion of the spin recurrence reduces the proof to nested suffix sampling. The inequality is strict if a nonzero spin term has profile norm below one. See the [exact ordered-profile replay](verify_ordered_profiles.py).
+
 ## Independent Replay
 
 ```bash
 python3 verify_all.py
 python3 verify_local_orders.py
 python3 verify_clifford_orders.py
+python3 verify_ordered_profiles.py
 ```
 
-Requires only `sympy` and `numpy` (zero external solver or data files). The original three suites verify the symbolic trace identities, rational Sylvester/Sturm certificates, and the indefinite counterexample. The all-order audit additionally checks 96 exact matrix-polynomial recurrences, 18,125 scalar kernel cases, 231 cycle cases, and 25 small noncommuting tuples. The spin-factor audit checks 16,800 exact words, 120 complete weighted sampling comparisons, and 11,208 direct integer Clifford matrix products.
+Requires only `sympy` and `numpy` (zero external solver or data files). The original three suites verify the symbolic trace identities, rational Sylvester/Sturm certificates, and the indefinite counterexample. The all-order audit additionally checks 96 exact matrix-polynomial recurrences, 18,125 scalar kernel cases, 231 cycle cases, and 25 small noncommuting tuples. The spin-factor audit checks 16,800 exact words, 120 complete weighted sampling comparisons, and 11,208 direct integer Clifford matrix products. The ordered-profile replay adds 57 complete cases with nonconstant correlations and 54,756 exact words.
 
 ## Scope & Open Directions
 

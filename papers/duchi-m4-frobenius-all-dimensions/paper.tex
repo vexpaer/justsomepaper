@@ -44,7 +44,7 @@ Our proof reveals a sharp positivity dichotomy at $n=4$ versus $n \ge 5$:
 \item \textbf{$n = 4$ (General Complex PSD Matrices):} For all $d \ge 1$ and all $A_1,A_2,A_3,A_4 \succeq 0$, the inequality $6 S_{\mathrm{all}} \ge 64 S_{\mathrm{dist}}$ holds via an explicit, zero-slack, dimension-free PSD-weighted degree-$4$ trace ncSOS identity combining $14$ degree-$4$ blocks (max size $4$) with only four scalar $1 \times 1$ PSD-sandwich terms $\frac{1}{4}, 13, \frac{21}{4}, 109$ of the form $\|A_i^{1/2} F_3(A) A_i^{1/2}\|_F^2$, with exact rational entries (maximum denominator $576$) certified by exact rational Sylvester minors.
 \item \textbf{Sharpness at $n = 4$:} Positivity $A_i \succeq 0$ is strictly necessary at $n=4$. At $n=4, d=3$, the entrywise-nonnegative symmetric indefinite matrices $A_1 = E_{12}+E_{21}$, $A_2 = E_{13}+E_{31}$, $A_3 = E_{23}+E_{32}$, and $A_4 = \sqrt{2/3}\,I_3$ yield an exact relative violation $(\mathrm{LHS}-\mathrm{RHS})/\mathrm{RHS} = -1/9 < 0$.
 \end{enumerate}
-We also prove an all-order comparison for orthogonal spin factors with individual parameters and equicorrelated spin factors with arbitrary scales, including negative correlations and singular inputs. The three order-four theorems are independently verified from scratch by a standalone SymPy/NumPy verification suite (\texttt{verify\_all.py}) with zero external solver dependencies. No Lean~4 formalization is included (\emph{not formalized in Lean~4}).
+We also prove an all-order comparison for orthogonal spin factors with individual parameters and equicorrelated spin factors with arbitrary scales, including negative correlations and singular inputs, and extend the positive-correlation case to ordered unequal boosts with nonconstant Gram profiles. The three order-four theorems are independently verified from scratch by a standalone SymPy/NumPy verification suite (\texttt{verify\_all.py}) with zero external solver dependencies. No Lean~4 formalization is included (\emph{not formalized in Lean~4}).
 \end{abstract}
 
 \section{Introduction and Main Results}
@@ -482,6 +482,84 @@ Multiply wordwise by $\prod_{t=1}^m t_{i_t}^2$. The with-replacement expectation
 The separate replay \texttt{verify\_clifford\_orders.py} checks exact rational recurrences at positive, zero and negative correlations, complete weighted sampling means, and direct integer Clifford matrix products. The theorem concerns the squared Frobenius norm and does not establish the operator-norm conjecture or the arbitrary PSD case at all orders.
 
 
+\section{Unequal spin boosts with ordered interaction profiles}
+\label{sec:ordered-clifford}
+
+The following result allows genuinely nonconstant correlations. It does
+not assume an equicorrelated Gram matrix or a common spectrum.
+
+\begin{theorem}
+\label{thm:ordered-clifford}
+Let \(n\ge m\ge2\) and let \(A_i=a_iI+b_i\gamma(u_i)\) with unit
+directions \(u_i\) and \(a_i\ge b_i\ge0\). Suppose there are
+\(h_i\in\mathbb R_{\ge0}^q\), \(\|h_i\|_2\le1\), with
+\(\langle u_i,u_j\rangle=\langle h_i,h_j\rangle\) for \(i\ne j\).
+Assume the labels can be ordered so that \(b_i\), \(a_i^2-b_i^2\),
+and each coordinate of \(h_i\) are nondecreasing. Then the squared
+Frobenius mean without replacement is at most the mean with
+replacement. It is strictly smaller if some \(i\) satisfies
+\(b_i>0\) and \(\|h_i\|_2<1\).
+\end{theorem}
+
+\begin{proof}
+Put \(\alpha_i=a_i^2+b_i^2\), \(\beta_i=2a_i b_i\),
+\(\delta_i=a_i^2-b_i^2\), and \(\eta_i=2b_i^2\).
+These are nonnegative and nondecreasing: in particular
+\(a_i=\sqrt{\delta_i+b_i^2}\) is nondecreasing. Expand the scalar
+coefficient of the sandwich product by the recurrence
+\[
+ (s,v)\longmapsto
+ \bigl(\alpha_i s+\beta_i\langle u_i,v\rangle,\,
+ \delta_i v+(\beta_i s+\eta_i\langle u_i,v\rangle)u_i\bigr),
+ \qquad (s,v)_{\rm start}=(1,0).
+\]
+Store the vector using a separate formal direction for each occurrence.
+At step \(\ell\), taking an inner product with the vector uses
+only the pairings of the new occurrence with earlier occurrences;
+in particular it never uses a diagonal pairing of a slot with itself.
+Consequently the final scalar is a sum of terms with nonnegative
+coefficients, each containing one of
+\(\alpha_{i_\ell},\beta_{i_\ell},\delta_{i_\ell},\eta_{i_\ell}\)
+per position and products of pairings of distinct positions.
+The Frobenius norm squared is this scalar multiplied by the matrix
+dimension (one can use the reversed word in the sandwich recurrence).
+
+In an auxiliary score replace every pairing between positions \(r\ne s\)
+by \(\langle h_{i_r},h_{i_s}\rangle\). The new score equals the
+original on injective words, and is no larger on any word, since
+coincident labels replace \(1\) by \(\|h_i\|_2^2\). Expanding each
+profile inner product shows that the auxiliary score is a nonnegative
+sum of separated functions \(\prod_{\ell=1}^m f_\ell(i_\ell)\),
+where each \(f_\ell\) is nonnegative and nondecreasing in the same
+label order. Indeed its factors are one of the four coefficients and
+nonnegative powers of profile coordinates.
+
+Every such separated function has smaller or equal mean without
+replacement. To prove this, express each \(f_\ell\) as a nonnegative
+linear combination of indicators of suffixes of \(\{1,\ldots,n\}\).
+For a choice of suffixes, sort their sizes \(s_1\le\cdots\le s_m\).
+On success at each of the first \(j-1\) coordinates, those selected
+labels already belong to the next suffix. The probability of all
+successes without replacement is therefore zero if a suffix runs out,
+and otherwise is \(\prod_{j=1}^m(s_j-j+1)/(n-j+1)\). Each factor
+is at most \(s_j/n\), which is the corresponding independent factor.
+Averaging the original and auxiliary scores now gives the asserted
+inequality. If the repeated label in the statement is used in all
+positions, the term with its first two \(\beta_i\) coefficients
+paired, followed by \(m-2\) factors \(\alpha_i\), decreases strictly
+in the auxiliary score. That word has positive probability with
+replacement, giving strictness.
+\end{proof}
+
+For example, take increasing \(h_i\in[0,1]\) and
+\(u_i=h_i e_0+\sqrt{1-h_i^2}\,e_i\); then correlations \(h_i h_j\)
+need not be constant. This includes unequal boosts and singular
+matrices when the stated order holds. With constant one-coordinate
+profiles \(h_i=\sqrt{\rho}\) it extends the nonnegative equicorrelation
+case to ordered unequal boosts. The result neither treats arbitrary
+positive semidefinite tuples at high order nor replaces the distinct
+negative-correlation argument of Section~\ref{sec:clifford-orders}.
+
 \section{Independent Verification and Open Directions}
 
 The standalone Python script \texttt{verify\_all.py} (requiring only \texttt{sympy} and \texttt{numpy}, with zero external solver or data dependencies) independently verifies all three theorems in approximately $7$ seconds:
@@ -491,9 +569,11 @@ The standalone Python script \texttt{verify\_all.py} (requiring only \texttt{sym
 \item \textbf{Suite~3 (Theorem~\ref{thm:n4-counter}):} Exact symbolic rational evaluation confirming $S_{\mathrm{all}} = 4096/27$, $S_{\mathrm{dist}} = 16$, and relative violation $-1/9$.
 \end{itemize}
 
+The separate \texttt{verify\_ordered\_profiles.py} replay checks 57 exact nonconstant-profile sampling comparisons (54,756 words).
+
 \paragraph{Formalization status.} No Lean~4 formalization is included (\emph{not formalized in Lean~4}).
 
-\paragraph{Open directions.} Two natural extensions remain open: (i) extending Duchi's $m=4$ conjecture from the squared Frobenius norm $\|\cdot\|_F^2$ to general Schatten $p$-norms ($p \ne 2$) and the operator norm, and (ii) resolving arbitrary PSD tuples at $m \ge 5$ outside the established local and spin-factor regimes of Sections~\ref{sec:local-orders} and~\ref{sec:clifford-orders} under $\|\cdot\|_F^2$ via higher-degree $S_n$-equivariant trace ncSOS.
+\paragraph{Open directions.} Two natural extensions remain open: (i) extending Duchi's $m=4$ conjecture from the squared Frobenius norm $\|\cdot\|_F^2$ to general Schatten $p$-norms ($p \ne 2$) and the operator norm, and (ii) resolving arbitrary PSD tuples at $m \ge 5$ outside the established local and spin-factor regimes of Sections~\ref{sec:local-orders}--\ref{sec:ordered-clifford} under $\|\cdot\|_F^2$ via higher-degree $S_n$-equivariant trace ncSOS.
 
 \begin{thebibliography}{9}
 

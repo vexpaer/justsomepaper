@@ -2170,6 +2170,133 @@ This is an asymptotic rate for a consumed auxiliary, not a catalyst
 that returns unchanged, an exact formula for every finite $n$, or a
 determination of the arbitrary-input optimum.
 
+\subsection{Sharp cost with one subexponential auxiliary leg}
+\label{sec:thin-auxiliary}
+Write $E_{23}(b)=e_1\otimes \sum_{s=1}^b e_s\otimes e_s$.
+A spectral point has $\phi(E_{23}(b))=b^{\alpha_{23}(\phi)}$,
+with $0\le\alpha_{23}\le1$; this is the edge weight of
+the corresponding graph tensor~\cite{CVZ19,Zhou26}.
+Indeed $E_{23}(b)$ is monotone in $b$ under restriction and
+$E_{23}(b)\boxtimes E_{23}(c)\cong E_{23}(bc)$.
+Comparison of integer powers of $b$ and $2$ proves the
+power formula, and $\GHZ_b$ restricts to $E_{23}(b)$.
+
+\begin{proposition}[Exact rectangular auxiliary exponent]
+\label{prop:thin-auxiliary}
+For the same-format $X,Y$ of Theorem~\ref{thm:diagonal-exchange-rate},
+allow arbitrary nonzero auxiliaries of matching rectangular formats
+$(a_n,b_n,c_n)$ on input and output. Impose $\log a_n=o(n)$.
+The infimum of $\limsup_n n^{-1}\log\max(b_n,c_n)$ over feasible
+sequences of same-format degenerations is
+\[
+ \gamma_{23}(X,Y)=\max\left\{0,   \sup_{\phi:\,\alpha_{23}(\phi)>0}
+       \frac{\log(\phi(Y)/\phi(X))}{\alpha_{23}(\phi)}\right\}.
+\]
+Set $\gamma_{23}=+\infty$ if some spectral point with
+$\alpha_{23}=0$ has $\phi(Y)>\phi(X)$.
+If finite, the infimum is already obtained as a rate infimum
+using $E_{23}$ with subexponential GHZ overhead on input,
+and rank-one output. The two large-leg dimension exponents
+can both equal the rate arbitrarily closely, while any feasible
+sequence has $\liminf_n n^{-1}\log\min(b_n,c_n)\ge\gamma_{23}$.
+\end{proposition}
+
+\begin{proof}
+Each first-leg slice of an arbitrary input auxiliary has matrix
+rank at most $d_n=\min(b_n,c_n)$. Decompose the slices into at
+most $d_n$ matrix rank-one terms each. A copy of $E_{23}(d_n)$
+for each slice, with the slice label supplied by $\GHZ_{a_n}$,
+then restricts to the auxiliary: merge the first-leg label and
+apply the corresponding matrix rank decomposition in the other
+two legs. Hence the auxiliary has spectral value at most
+$a_n d_n^{\alpha_{23}}$. The nonzero output auxiliary has
+spectral value at least one, because it restricts to a nonzero
+scalar. Multiplicativity, monotonicity, and $\log a_n=o(n)$
+give the lower bounds and the zero-weight obstruction.
+
+For finite $\gamma_{23}$ choose $m$ and
+$b=\lceil\exp(m\gamma_{23})\rceil$.
+Every spectral point compares $Y^{\boxtimes m}$ below
+$X^{\boxtimes m}\boxtimes E_{23}(b)$. As in the diagonal
+case, the full asymptotic preorder gives exact restrictions on
+$N$ blocks with $\GHZ_{h_N}$ overhead, $\log h_N=o(N)$.
+The auxiliary has declared dimensions $(h_N,b^N h_N,b^N h_N)$;
+pad the rank-one output to those dimensions. For an arbitrary
+copy number $mN+r$, append a fixed finite diagonal-input
+exchange for each $0\le r<m$. The infimal rate as $m$
+increases is $\gamma_{23}$, proving the upper bound.
+\end{proof}
+
+\begin{corollary}[A strict penalty for a thin leg]
+\label{cor:determinant-thin}
+For the determinant-profile pair $T,U$ of
+Corollary~\ref{cor:determinant-exchange-rate}, forward conversion
+with any auxiliary leg subexponential requires strictly larger
+exponential dimensions in the other two legs than even the
+diagonal-input protocol. For a fixed thin leg, its exact
+infimal large-leg base $B=\exp\gamma_{23}(T,U)$ satisfies
+\[
+       L^{4/3}\ \le\ B\ \le\ 9^{52/953},
+       \qquad L^{4/3}>L,
+\]
+and is independent of which leg is thin. The reverse infimal
+base is $1$. In particular two subexponential legs do not
+suffice in the forward direction, even if the third leg is
+unrestricted. Also, no arbitrary two-dimensional-per-leg
+auxiliary suffices for the forward conversion at $n\ge131$.
+\end{corollary}
+
+\begin{proof}
+Write $x=\phi(F)$ and use the functions $G$ and $R$ from
+Corollary~\ref{cor:determinant-exchange-rate}. The two EPR
+edges of a star with local edge dimensions 9 restrict to
+every $9$-by-$9$-by-$9$ tensor: the center map places all
+the coefficient vectors while the leaves identify their
+standard bases. Select a star containing edge $23$. Since the
+other edge weight is at most one, $x\le9^{1+\alpha_{23}}$.
+Thus zero weight gives $x=9$, where $G(9)=1$. For positive
+weight and $x>9$,
+\[
+ \frac{\log G(x)}{\alpha_{23}}
+  \le \frac{4(x-9)\log 9}{(x^2+2x+630)\log(x/9)}
+  \le \frac{2(x+9)\log9}{x^2+2x+630}
+  \le \frac{52\log9}{953}.
+\]
+We used $\log(1+u)\le u$ and
+$\log t\ge2(t-1)/(t+1)$ for $t\ge1$.
+The last fraction increases on $[9,17]$: its derivative
+has sign $612-18x-x^2>0$ there.
+
+Take a point attaining $x=R>9$. The triangle of three $E_{ij}(2)$
+edges is the two-by-two matrix multiplication tensor. Its
+asymptotic rank is at most $2^{9/4}$ by the matrix multiplication
+upper bound~\cite{OpenAIomegaUpper26,Zhou26}, so the edge weights
+sum to at most $9/4$.
+Relabel the legs of the spectral point so the least weight is
+on edge $23$. Permutation preserves $x$ because the polarized
+determinant is symmetric. The weight is positive by the star
+bound and at most $3/4<1$, giving the forward lower
+bound. The reverse has $G(x)^{-1}\le1$ at every point.
+
+Finally, any $2$-by-$2$-by-$2$ auxiliary is a border-rank
+two tensor at worst. For an elementary proof, a generic pair
+of two-by-two matrix slices has first slice invertible and
+the ratio of the second to the first with distinct eigenvalues.
+Make the first slice the identity and diagonalize the second
+by similarity. The resulting pencil has two rank-one tensor
+terms; its dense set gives the bound everywhere by closure.
+Hence $\phi(A)\le2$ for every such auxiliary, while the ratio
+requires amplification $L^n>2$ for $n\ge131$.
+\end{proof}
+
+The asymmetric cost concerns one auxiliary leg whose logarithm
+is sublinear in the copy number. It neither determines the
+unrestricted cubical rate nor assumes all spectral points are
+invariant under swapping the tensor legs. See
+\texttt{verify\_thin\_auxiliary.py} for exact constants and a
+matrix-slice fixture for the arbitrary-input upper envelope.
+
+
 \section{Bosonic Quantum States, Asymptotic Waring Rank, and SLOCC Irreversibility}
 
 \begin{corollary}[Asymptotic Waring rank and bosonic SLOCC irreversibility]\label{cor:quantum}
@@ -2216,6 +2343,7 @@ The script \texttt{verify\_strengthened.py} bounds logarithms by rational interv
 \bibitem{DuffFerrara07} M.~J.~Duff and S.~Ferrara, \emph{$E_6$ and the bipartite entanglement of three qutrits}, Phys.\ Rev.\ D \textbf{76} (2007), 124023.
 \bibitem{JNW34} P.~Jordan, J.~von Neumann, and E.~Wigner, \emph{On an algebraic generalization of the quantum mechanical formalism}, Ann.\ of Math.\ \textbf{35} (1934), 29--64.
 \bibitem{OpenAI379} OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors}, Preprint (Nov.\ 24, 2026), \url{https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}.
+\bibitem{OpenAIomegaUpper26} OpenAI, \emph{An upper bound of $9/4$ for the matrix multiplication exponent}, preprint (Oct.\ 2, 2026), \url{https://github.com/openai/math/tree/main/preprints/Matrix-Multiplication-Nine-Fourths-October-2-2026}.
 \bibitem{Str88} V.~Strassen, \emph{The asymptotic spectrum of tensors}, J.\ Reine Angew.\ Math.\ \textbf{384} (1988), 102--152.
 \bibitem{Str91} V.~Strassen, \emph{Degeneration and complexity of bilinear maps: some asymptotic spectra}, J.\ Reine Angew.\ Math.\ \textbf{413} (1991), 127--180.
 \bibitem{Str94} V.~Strassen, \emph{Algebra and complexity}, First European Congress of Mathematics (1994), 429--446.

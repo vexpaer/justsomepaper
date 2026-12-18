@@ -23,7 +23,7 @@
 \maketitle
 
 \begin{abstract}
-We derive the exact characteristic polynomial for the rotating-frame tangent linearization of geodesic three-vortex relative equilibria on the hyperbolic plane. The sign of an explicit scalar determines whether the nontrivial pair is imaginary, zero, or real. We give an exact isosceles counterexample to the stability claim in Montaldi and Nava-Gaxiola's Theorem~14 and show exponential instability for every fixed three-vortex geodesic equilibrium. For the rotating family, we derive the completed square directly from the physical Jacobian, identify its vertex with zero momentum, and prove semisimplicity of the repeated nonzero imaginary pair there. At nonzero momentum, the two-dimensional reduced Hamiltonian gives nonlinear orbital stability on the open elliptic interval and instability outside its closure. At the degenerate isosceles threshold the reduced energy is strictly confining at fourth order, proving nonlinear orbital stability. General asymmetric endpoints and full ambient zero modes are not classified. Selected algebraic statements are formalized in Lean; the new physical Jacobian identities are checked symbolically over a rational function field.
+We derive the exact characteristic polynomial for the rotating-frame tangent linearization of geodesic three-vortex relative equilibria on the hyperbolic plane. The sign of an explicit scalar determines whether the nontrivial pair is imaginary, zero, or real. We give an exact isosceles counterexample to the stability claim in Montaldi and Nava-Gaxiola's Theorem~14 and show exponential instability for every fixed three-vortex geodesic equilibrium. For the rotating family, we derive the completed square directly from the physical Jacobian, identify its vertex with zero momentum, and prove semisimplicity of the repeated nonzero imaginary pair there. At nonzero momentum, the two-dimensional reduced Hamiltonian gives nonlinear orbital stability on the open elliptic interval and instability outside its closure. At the degenerate isosceles threshold the reduced energy is strictly confining at fourth order, proving nonlinear orbital stability. Both degenerate endpoints are nonlinearly unstable for unequal spacings, by a nonvanishing cubic in the restricted energy. Full ambient zero modes are not classified. Selected algebraic statements are formalized in Lean; the new physical Jacobian identities are checked symbolically over a rational function field.
 \end{abstract}
 
 \section{Setup and Equations of Motion}
@@ -251,11 +251,127 @@ The two estimates give \(E(d,w)-E(0,0)\ge k(d^4+w^2)\) on a small reduced neighb
 
 This proves fixed-momentum Lyapunov stability. It also proves full \(G_\mu\)-orbital stability: the elliptic \(G_\mu\)-orbit is compact. Take a small relatively compact neighborhood of that orbit with boundary in the local region of strict reduced minimality on \(J^{-1}(\mu)\). No boundary point has both the equilibrium energy and momentum. By compactness and joint continuity, the conserved pair \((E,J)\) for initial data sufficiently near the orbit cannot occur on the boundary, so those trajectories cannot leave.
 \end{proof}
+
+\begin{theorem}[Asymmetric endpoints are nonlinearly unstable]\label{thm:asymcritical}
+For \(u\ne v\), both endpoints of the interval in Theorem~\ref{thm:4}
+have nonzero circulations and are nonlinearly \(G_\mu\)-unstable. For \(u=v\)
+the only admissible endpoint is the stable threshold of
+Theorem~\ref{thm:isocritical}; the other branch has zero outer circulations.
+\end{theorem}
+
+\begin{proof}
+Scale strengths and rotation together to set \(h=1\); this only rescales
+time, and the instability argument below applies in either time direction.
+Write \(s=(s_u,s_v,s_w)\), \(c=(c_u,c_v,c_w)\),
+and \(\ell=\lambda+s_w^2=\pm\sqrt{D/T}\).
+Substitution in the preceding formulas gives, with \(\Gamma=(\Gamma_1,\Gamma_2,\Gamma_3)\),
+\[
+ \Gamma_1=s_us_w(\ell-s_v^2),\qquad
+ \Gamma_2=s_us_v(s_w^2-\ell),\qquad
+ \Gamma_3=s_vs_w(\ell-s_u^2).
+\]
+Put \(X=e^{2u}\), \(Y=e^{2v}\), \(T_0=(XY+X+1)(XY+Y+1)\), and define
+\begin{align*}
+ A_1&=X^2Y^2-XY^2-XY+Y^2-Y+1,\\
+ A_2&=X^2Y^2-X^2Y+X^2-XY-X+1,\\
+ K(X,Y)&=X^3Y^2+X^3Y-X^2Y^2-2X^2Y+X^2+XY^2-2XY-X+Y+1.
+\end{align*}
+Then \(Q=D/T=A_1A_2/(16XYT_0)\) and
+\[
+ Q-s_u^4=-\frac{(X-Y)(X^2Y-1)K(X,Y)}{16X^2YT_0},
+ \qquad
+ Q-s_v^4=\frac{(X-Y)(XY^2-1)K(Y,X)}{16XY^2T_0}.
+\]
+The polynomials \(A_1,A_2,K\) have strictly positive nonzero coefficients
+after \(X=1+x,\ Y=1+y\), so they are positive for \(X,Y>1\).
+For \(u<v\), \(s_u^2<\sqrt Q<s_v^2<s_w^2\), which proves the
+circulation claim at both endpoints; reversing the outer labels covers \(v<u\).
+At \(u=v\), \(Q=s_u^4\); the positive branch has \(\Gamma_1=\Gamma_3=0\).
+The negative branch has \(\Gamma_2/\Gamma_1=-c_u-1/(4c_u)\).
+
+Hereafter \(u\ne v\). Let \(p=(\Gamma_1\Gamma_2,\Gamma_2\Gamma_3,
+\Gamma_1\Gamma_3)\) and \(P=\Gamma_1\Gamma_2\Gamma_3\).
+On the geodesic locus the fixed-momentum equation fixes the value of
+\[
+ C=p_1\cosh u+p_2\cosh v+p_3\cosh(u+v).
+\]
+Its reduced energy is the restriction of
+\(E=p_1f(\cosh u)+p_2f(\cosh v)+p_3f(\cosh(u+v))\),
+with the same \(f\) as above. We use hats for the equilibrium coordinates in the physical trace calculation. At the endpoint,
+\[
+ \nabla C=\ell(\Gamma_1\widehat x_1,-\Gamma_3\widehat x_3),
+ \qquad \nabla E=-2\nabla C/\ell.
+\]
+The first follows by inserting the centered momentum; the second uses
+the rotation equations. Also \(\widehat x_3=-s_u^2\sinh(u+2v)<0\).
+Consequently \(C_v\ne0\).
+
+These formulas give a smooth two-dimensional reduced chart at the
+equilibrium: in the distance cosines \(x=\cosh u,\ y=\cosh v,\ z\)
+use the signed volume \(\tau\), the Gram equation \(\Delta(x,y,z)=\tau^2\),
+and the linear momentum equation \(p_1x+p_2y+p_3z=C\).
+At the geodesic point \(\Delta_z=-2s_us_v\ne0\);
+after solving for \(z\), \(C_v\ne0\) lets us solve for \(v\).
+As in Theorem~\ref{thm:isocritical}, the signed Gram data reconstruct the
+shape locally, and the sign of the nonzero timelike momentum is fixed.
+The energy in \((u,\tau)\) is even in \(\tau\). Its \(\tau^2\) coefficient
+does not vanish: otherwise \(dE\) would vanish on the momentum plane
+in \((x,y,z)\), since the geodesic derivative vanishes by equilibrium
+and \((u,\tau^2)\) is a nonsingular coordinate change on that plane
+when the second argument is treated as a real variable.
+This would force \(f'(x)=f'(y)=f'(z)\) because every \(p_i\ne0\),
+impossible since \(z>x,y\) and \(f'\) is strictly increasing.
+The reduced linear determinant is zero at the endpoints, so the
+geodesic quadratic term vanishes.
+
+For the cubic let \(r=(-\Gamma_3\widehat x_3,-\Gamma_1\widehat x_1,
+\Gamma_2\widehat x_2)\) and \(q=(-\widehat x_3,-\widehat x_1,\widehat x_2)\).
+We have \(r_3=r_1+r_2\) and \(p_i r_i=Pq_i\). Parametrize the geodesic
+level of \(C\) with \(u'(0)=r_1,\ v'(0)=r_2,\ u''(0)=0\), giving
+\(v''(0)=-P\sum_i q_ic_ir_i/C_v\).
+Differentiate \(E+(2/\ell)C\), which has vanishing first derivative.
+If \(\mathcal C\) denotes the third derivative of the restricted energy,
+the resulting expression is
+\begin{align*}
+ H(\ell):=\frac{C_v\ell}{2P}\mathcal C
+  &= C_v \sum_{i=1}^3 q_i
+      \left(s_i-\ell\frac{s_i^2+2}{s_i^3}\right) r_i^2\\
+  &\quad-3P\left(\sum_{i=1}^3 q_ic_ir_i\right)
+               \left(\sum_{i=2}^3q_ic_i(1+\ell/s_i^2)\right),
+ \qquad C_v=\ell r_1.
+\end{align*}
+It is enough to compute the product over the two roots of \(\ell^2=Q\).
+The exact identity is
+\[
+ H(\sqrt Q)H(-\sqrt Q)
+ = F^2\frac{(XY^2-1)^2(X-Y)^3(X^2Y-1)^3 K(X,Y)}{YT_0},
+\]
+where
+\[
+ F=\frac{3(X-1)^5(X-Y)(Y-1)^4(XY-1)^4
+             (XY^2-1)^2(X^2Y-1) A_1A_2}
+            {2^{24} X^{10}Y^9 T_0^2}.
+\]
+For reproduction, \path{check_asymmetric_endpoints.py} reduces the displayed
+contraction in the quadratic algebra \(\mathbb Q(e^u,e^v)[\ell]/(\ell^2-Q)\)
+and verifies the resulting polynomial norm and its nonvanishing factors
+with exact arithmetic. All denominators and the normalization of \(\mathcal C\)
+are nonzero for \(u,v>0,\ u\ne v\). This proves \(\mathcal C\ne0\).
+
+The equilibrium energy level therefore has two cusp branches: if \(x_0\) is the
+geodesic chart displacement, solve the energy equation for \(\tau^2\) by
+the implicit function theorem, giving \(\tau^2=\kappa x_0^3+O(x_0^4)\)
+with \(\kappa\ne0\). On the side where this is positive, the equation for
+\(\dot x_0\) is a nonvanishing smooth multiple of \(\tau\), with opposite
+signs on the two branches. One branch runs outward from arbitrarily near
+the equilibrium and exits a fixed neighborhood. This proves instability on
+the fixed-momentum reduced surface and hence failure of orbital stability.
+\end{proof}
 \section{Formalization and Independent Verification}
 
 Selected algebraic identities, positivity bounds and rational counterexamples are formalized in pure \texttt{Init}-only Lean~4.36.0 (\texttt{Hyp3VGeodesic}) without Mathlib, \texttt{sorry}, \texttt{admit}, or \texttt{native\_decide}. The archived package includes the corresponding algebraic identities and an axiom audit.
 
-The existing Lean model does not derive the physical Jacobian or its new trace and rank certificates, and does not formalize Theorem~\ref{thm:isocritical}. The exact coefficient and Gram derivative of the threshold calculation are checked in \path{physical_resonance.py}. Every audited Lean theorem depends solely on the standard core axioms \texttt{propext}, \texttt{Classical.choice}, and \allowbreak\texttt{Quot.sound}. An independent zero-dependency Python~3 script (in \path{verify_hyp3v_geodesic.py}, using only standard library modules) cross-checks all four theorems directly against the finite-difference $6\times 6$ ODE Jacobian of~\eqref{eq:ode}, confirming bipartite block agreement to $<10^{-6}$, exact rational matches on all test points, and the quadratic $1\mathord{:}-1$ resonance law across general $(u,v,\omega,\lambda)$ with maximum relative error $5.77\times 10^{-12}$.
+The existing Lean model does not derive the physical Jacobian or its new trace and rank certificates, and does not formalize Theorems~\ref{thm:isocritical} and~\ref{thm:asymcritical}. The exact coefficient and Gram derivative of the threshold calculation are checked in \path{physical_resonance.py}. Every audited Lean theorem depends solely on the standard core axioms \texttt{propext}, \texttt{Classical.choice}, and \allowbreak\texttt{Quot.sound}. An independent zero-dependency Python~3 script (in \path{verify_hyp3v_geodesic.py}, using only standard library modules) cross-checks all four theorems directly against the finite-difference $6\times 6$ ODE Jacobian of~\eqref{eq:ode}, confirming bipartite block agreement to $<10^{-6}$, exact rational matches on all test points, and the quadratic $1\mathord{:}-1$ resonance law across general $(u,v,\omega,\lambda)$ with maximum relative error $5.77\times 10^{-12}$.
 
 \begin{thebibliography}{9}
 \bibitem{MNG2014}

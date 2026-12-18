@@ -23,7 +23,7 @@
 \maketitle
 
 \begin{abstract}
-We derive the exact characteristic polynomial for the rotating-frame tangent linearization of geodesic three-vortex relative equilibria on the hyperbolic plane. The sign of an explicit scalar determines whether the nontrivial pair is imaginary, zero, or real. We give an exact isosceles counterexample to the stability claim in Montaldi and Nava-Gaxiola's Theorem~14 and show exponential instability for every fixed three-vortex geodesic equilibrium. For the rotating family, we derive the completed square directly from the physical Jacobian, identify its vertex with zero momentum, and prove semisimplicity of the repeated nonzero imaginary pair there. At nonzero momentum, the two-dimensional reduced Hamiltonian gives nonlinear orbital stability on the open elliptic interval and instability outside its closure. At the degenerate isosceles threshold the reduced energy is strictly confining at fourth order, proving nonlinear orbital stability. Both degenerate endpoints are nonlinearly unstable for unequal spacings, by a nonvanishing cubic in the restricted energy. Full ambient zero modes are not classified. Selected algebraic statements are formalized in Lean; the new physical Jacobian identities are checked symbolically over a rational function field.
+We derive the exact characteristic polynomial for the rotating-frame tangent linearization of geodesic three-vortex relative equilibria on the hyperbolic plane. The sign of an explicit scalar determines whether the nontrivial pair is imaginary, zero, or real. We give an exact isosceles counterexample to the stability claim in Montaldi and Nava-Gaxiola's Theorem~14 and show exponential instability for every fixed three-vortex geodesic equilibrium. For the rotating family, we derive the completed square directly from the physical Jacobian, identify its vertex with zero momentum, and prove semisimplicity of the repeated nonzero imaginary pair there. At nonzero momentum, the two-dimensional reduced Hamiltonian gives nonlinear orbital stability on the open elliptic interval and instability outside its closure. At the degenerate isosceles threshold the reduced energy is strictly confining at fourth order, proving nonlinear orbital stability. Both degenerate endpoints are nonlinearly unstable for unequal spacings, by a nonvanishing cubic in the restricted energy. We classify every ambient zero Jordan block for the admissible fixed and rotating geodesic families. Selected algebraic statements are formalized in Lean; the new physical Jacobian identities are checked symbolically over a rational function field.
 \end{abstract}
 
 \section{Setup and Equations of Motion}
@@ -367,11 +367,142 @@ signs on the two branches. One branch runs outward from arbitrarily near
 the equilibrium and exits a fixed neighborhood. This proves instability on
 the fixed-momentum reduced surface and hence failure of orbital stability.
 \end{proof}
+\section{The ambient zero eigenvalue}
+
+Use $h=\omega/\sqrt D$ and the notation of Theorem~\ref{thm:4}.
+For $h\ne0$ let $t=\lambda/h+s_w^2$ and $t_0=\sqrt{D/T}>0$, with
+$T=\Lambda_{\rm eq}$. Thus the nontrivial pair is elliptic
+exactly when $|t|<t_0$. Only points where all three circulations
+are nonzero are considered.
+
+\begin{theorem}[Zero Jordan blocks]\label{thm:zero-jordan}
+The zero eigenvalue of the full rotating-frame tangent matrix
+has the following Jordan blocks; $J_r$ denotes one nilpotent
+block of size $r$.
+\begin{itemize}
+\item Every fixed equilibrium ($\omega=0$) has $J_2\oplus J_1\oplus J_1$.
+\item For a rotating equilibrium with $|t|\ne t_0$ its zero part is
+$J_2$, except at the real roots of the quadratic $F(t)$ below,
+where it is $J_1\oplus J_1$.
+\item For $u\ne v$ each degenerate endpoint $t=\pm t_0$ has $J_4$.
+For $u=v$ the only admissible endpoint is $t=-t_0$, and it
+has $J_2\oplus J_2$.
+\end{itemize}
+The quadratic $F$ has two distinct negative roots. For
+$u\ne v$ both lie strictly below $-t_0$. For $u=v$ the larger
+root is $-t_0$ and the smaller lies below it. In particular the
+rotating semisimple zero modes away from degeneracy occur only
+on the exponentially unstable side. These ambient conclusions
+do not change the fixed-momentum nonlinear stability statements.
+\end{theorem}
+
+\begin{proof}
+Write the tangent matrix in arclength and transverse coordinates
+as $\left(\begin{smallmatrix}0&P\\Q&0\end{smallmatrix}\right)$.
+For a fixed equilibrium normalize the circulations to $k$.
+The first block is the outer product
+\[
+ P_0=(s_v^2,s_w^2,s_u^2)^{\mathsf T}
+       (1/(s_us_w),-1/(s_us_v),1/(s_vs_w)).
+\]
+For the second block $Q_0{\bf1}=0$, and the first principal
+$2$-by-$2$ minor of $\operatorname{diag}(k)Q_0$ equals
+$-s_u^2s_v^2s_w^2$. For example the latter is the sum of pairwise
+products of the three edge weights
+\[
+  -s_ws_vc_u,\quad -s_us_wc_v,\quad s_us_vc_w.
+\]
+Thus the two ranks are $1,2$, giving three zero eigenvectors
+and algebraic multiplicity four, by Theorem~\ref{thm:1}.
+
+For the rotating family, use scaled blocks $P^\circ=P/h$ and
+$Q^\circ=Q/h$. Their circulations, divided by $h$, are
+\[
+ \gamma_1=s_us_w(t-s_v^2),\quad
+ \gamma_2=s_us_v(s_w^2-t),\quad
+ \gamma_3=s_vs_w(t-s_u^2).
+\]
+Here $\widehat x_3=-s_u(s_w^2-s_v^2)$, as follows from the
+definitions of $A,B$. The $(1,2)$ principal minor of $P^\circ$
+is $-\gamma_3\widehat x_3^2/(s_u^2s_v^2s_w^2)$.
+It is nonzero on the admissible family, and $\det P^\circ=0$,
+so $P^\circ$ has rank two. Define
+\[
+ F(t)=-\det Q^\circ(t)=Dt^2+Rt+DH,\qquad
+ H=F(0)/D,\qquad R=F(1)-F(0)-D .
+\]
+These definitions are explicit rational expressions in
+$a=e^u,b=e^v$ through the blocks in Theorem~\ref{thm:4}.
+
+Here are the sign details. In the rational function field
+$\mathbb Q(a,b)$ the determinant, minor, and leading coefficient
+are exact identities. The following five quantities are positive
+for all $a,b>1$:
+\[
+ H,\quad R,\quad R^2-4D^2H,\quad R^2T-4D^3,\quad
+ \frac{D(D+HT)^2-R^2T}{(a^2-b^2)^2}.
+\]
+In the last expression the removable factor is canceled first.
+For reproducibility, \path{check_zero_modes.py} recomputes the
+rational expressions from the blocks, cancels factors, and
+expands their integer numerators and denominators after
+$a=1+x,b=1+y$. The numbers of nonzero numerator coefficients,
+in the displayed order, are $74,159,589,805,786$; every one
+is positive, and each denominator has the same sign by its
+positive coefficients. This is a finite exact coefficient
+certificate, not a numerical sign test.
+Since $D>0$, the discriminant and the positive product and
+negative sum of the roots give two distinct negative roots.
+The derivative $F'(-t_0)$ is positive by $R^2T>4D^3$.
+Squaring the two positive terms $D(D+HT)/T$ and $Rt_0$ in
+$F(-t_0)$ shows $F(-t_0)\ge0$, with equality only at $a=b$.
+This places the roots as stated. At a simple root the matrix
+$Q^\circ$ has rank two, since rank at most one would make
+all cofactors, and hence the determinant derivative, zero.
+
+Off the degenerate endpoints the zero algebraic multiplicity
+is two, so the ranks of $P^\circ,Q^\circ$ give the stated
+zero partitions. At an asymmetric endpoint $Q^\circ$ is
+invertible; the zero algebraic multiplicity is four but
+the kernel is one-dimensional, hence $J_4$.
+For $u=v$, $t_0=s_u^2$ and $t=+t_0$ has vanishing outer
+circulations. At $t=-t_0$, reflection swapping vortices
+1 and 3 splits each block into its odd line and even plane.
+The odd $P$ entry vanishes and the odd $Q$ entry is
+$-(4c^3g+3c^2-1)/(2c^2(c^2-1))$, nonzero when
+$g=-c-1/(4c)$. So the odd two-dimensional tangent block
+is $J_2$. The remaining even part has two zero eigenvalues
+and a one-dimensional zero kernel, giving the other $J_2$.
+\end{proof}
+
+\paragraph{Extent of the earlier isosceles discrepancy.}
+At outer strengths $1,1$ and middle strength $-1$, the
+corrected eigenvalue square is positive for every $c>1$.
+Putting $x=c-1$, the polynomial $8A(1,-1,-c)$ in
+Theorem~14 of~\cite{MNG2014} has coefficients, in ascending
+powers,
+\[
+\begin{split}
+  (&3912,9466,-51647,-290902,-626988,\\
+   &-745480,-525312,-216064,-47104,-4096).
+\end{split}
+\]
+It has exactly one positive
+root by Descartes' rule and its opposite signs at zero and
+infinity. Thus the earlier criterion predicts stability
+throughout $1<c<c_*$, where
+$1.201807546810<c_*<1.201807546811$, not just at the
+single rational example. These endpoints are checked by exact
+integer polynomial evaluation. The precursor thesis
+\cite[\S7.2.3]{Nava2013} also gives the earlier criterion and
+the numerical classification framework. We do not make a
+priority claim against the inaccessible full 2018 article.
+
 \section{Formalization and Independent Verification}
 
 Selected algebraic identities, positivity bounds and rational counterexamples are formalized in pure \texttt{Init}-only Lean~4.36.0 (\texttt{Hyp3VGeodesic}) without Mathlib, \texttt{sorry}, \texttt{admit}, or \texttt{native\_decide}. The archived package includes the corresponding algebraic identities and an axiom audit.
 
-The existing Lean model does not derive the physical Jacobian or its new trace and rank certificates, and does not formalize Theorems~\ref{thm:isocritical} and~\ref{thm:asymcritical}. The exact coefficient and Gram derivative of the threshold calculation are checked in \path{physical_resonance.py}. Every audited Lean theorem depends solely on the standard core axioms \texttt{propext}, \texttt{Classical.choice}, and \allowbreak\texttt{Quot.sound}. An independent zero-dependency Python~3 script (in \path{verify_hyp3v_geodesic.py}, using only standard library modules) cross-checks all four theorems directly against the finite-difference $6\times 6$ ODE Jacobian of~\eqref{eq:ode}, confirming bipartite block agreement to $<10^{-6}$, exact rational matches on all test points, and the quadratic $1\mathord{:}-1$ resonance law across general $(u,v,\omega,\lambda)$ with maximum relative error $5.77\times 10^{-12}$.
+The existing Lean model does not derive the physical Jacobian or its new trace and rank certificates, and does not formalize Theorems~\ref{thm:isocritical}, \ref{thm:asymcritical} or \ref{thm:zero-jordan}. The exact coefficient and Gram derivative of the threshold calculation are checked in \path{physical_resonance.py}. Every audited Lean theorem depends solely on the standard core axioms \texttt{propext}, \texttt{Classical.choice}, and \allowbreak\texttt{Quot.sound}. An independent zero-dependency Python~3 script (in \path{verify_hyp3v_geodesic.py}, using only standard library modules) cross-checks all four theorems directly against the finite-difference $6\times 6$ ODE Jacobian of~\eqref{eq:ode}, confirming bipartite block agreement to $<10^{-6}$, exact rational matches on all test points, and the quadratic $1\mathord{:}-1$ resonance law across general $(u,v,\omega,\lambda)$ with maximum relative error $5.77\times 10^{-12}$.
 
 \begin{thebibliography}{9}
 \bibitem{MNG2014}
@@ -379,6 +510,11 @@ J.~Montaldi and C.~Nava-Gaxiola,
 \emph{Point vortices on the hyperbolic plane},
 J.\ Math.\ Phys.\ \textbf{55}, 102702 (2014),
 \href{https://arxiv.org/abs/1403.2138}{arXiv:1403.2138v2}.
+
+\bibitem{Nava2013}
+C.~Nava-Gaxiola, \emph{Point vortices on the hyperboloid},
+PhD thesis, University of Manchester (2013),
+\href{https://eprints.maths.manchester.ac.uk/2022/}{MIMS EPrints 2022}.
 
 \bibitem{BMB2018}
 A.~V.~Borisov, I.~S.~Mamaev, and I.~A.~Bizyaev,

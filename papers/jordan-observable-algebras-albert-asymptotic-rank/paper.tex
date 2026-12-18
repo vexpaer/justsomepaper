@@ -2526,6 +2526,177 @@ gap for the determinant profiles or identify their
 numerical optimizing spectral point.
 
 
+\subsection{The simultaneous cubical overhead at higher orders}
+\label{sec:high-order-graph-aux}
+The common optimal allocation behind
+Theorem~\ref{thm:graph-aux-budget} does not extend to all
+rectangular budgets in higher orders. The simultaneous
+cubical overhead, however, has an exact spectral formula
+and is explicit in every even order. Here the order $k$
+may be any integer at least two. Write
+\[
+ F_\phi=F_\phi(\mathbf1),\qquad
+ E_\phi=\sum_{i<j}d_\phi(x_i,x_j),\qquad
+ g_\phi=E_\phi/(k-1),
+\]
+where the budget is now on all $k$ legs. An overhead constant
+compares \emph{logarithmic} local-dimension budgets, not
+the dimensions themselves.
+
+\begin{theorem}[Exact even-order cubical overhead]
+\label{thm:high-order-graph-aux}
+The smallest universal factor that turns a feasible arbitrary
+cubical budget into a feasible EPR--GHZ cubical budget is
+\[
+ \kappa_k=\sup_{\phi\in\Phi_{k,\C}}\frac{F_\phi}{g_\phi}.
+\]
+The same constant is necessary when the input tensor is padded
+rank one and the target is equivalent to every permutation
+of its legs. For even $k$,
+\[
+              \kappa_k=\frac{2(k-1)}{k}.
+\]
+For $k=2m+1\ge3$, put
+$t_m=(\sqrt{4m^2-1}+\sqrt{3}\,m^2)/(3m^2-1)$. Then
+\[
+ \frac{\sqrt{4m^2-1}+t_m}{m+\sqrt{1+t_m^2}}
+ \ \le\ \kappa_{2m+1}\ \le\ \frac{2(k-1)}{k}-\frac{\sqrt2}{5k^{3/2}}.
+\]
+The bounds for odd $k$ are not an exact evaluation;
+$\kappa_3=2/\sqrt3$ by Theorem~\ref{thm:graph-aux-budget}.
+\end{theorem}
+
+\begin{proof}
+The normalized complete graph of binary EPR pairs has
+asymptotic subrank $2^{k-1}$ by the min-cut theorem of
+Vrana and Christandl~\cite[Theorem~1 and Section~3]{VranaChristandl16};
+see also \cite[Lemma~2.27]{Zhou26}.
+Thus $g_\phi\ge1$. A GHZ exponent $g$ can be exchanged in
+spectral comparisons for uniform edge exponent $g/(k-1)$
+on all pairs without increasing any local dimension
+budget or decreasing any spectral price.
+For a pair $X,Y$ equivalent to all their leg permutations,
+one can average any feasible edge exponent vector over
+permutations: all spectral inequalities and the cubical
+degree budget remain valid. In more detail, take a
+subsequence of the bounded normalized logarithms of the
+resource dimensions to obtain one vector satisfying every
+spectral inequality, replace GHZ as above, and then average.
+The resulting uniform edge allocation maximizes the allowed
+edge exponents when each equals $a/(k-1)$ at cubical budget
+$a$. Its price is $a g_\phi$.
+
+For arbitrary $X,Y$ the same uniform allocation gives a
+sufficient comparison at price $a g_\phi$. The necessity
+part of the arbitrary-budget argument in
+Theorem~\ref{thm:exact-aux-budget} in order $k$ gives
+$p_\phi(Y)-p_\phi(X)\le a F_\phi$ when $a$ is feasible;
+it uses only multiplicativity and continuity of the attained
+median formula. Therefore $\kappa_k a$ suffices with graph
+inputs, using the one uniform allocation, rounding up and
+Strassen comparison with subexponential GHZ overhead.
+
+For the reverse, fix a spectral point and a finite cubical
+witness $A$ of size $r\ge2$ with
+$p_\phi(A)/\log_2 r> F_\phi-\epsilon$. The direct sum $Y_m$
+of the $k!$ permutations of $A^{\boxtimes m}$ is equivalent
+to each permutation, has local size $k!r^m$, and has price
+at least $m p_\phi(A)$. A padded rank-one source can use
+$Y_m$ itself as an unrestricted input resource.
+Every graph input must, by the preceding averaging,
+have cubical budget at least $m p_\phi(A)/g_\phi$.
+Letting $m$ tend to infinity and $\epsilon$ to zero
+gives sharpness of the supremum formula.
+
+Evaluating the median at the original sites and averaging
+gives $F_\phi\le2E_\phi/k$, as in Zhou's worst-format bound
+argument~\cite[Section~5]{Zhou26}. This proves the uniform
+upper bound. For even $k$ take the spectral point given by
+flattening across a balanced bipartition. Its distances
+are one across the split and zero within, $E_\phi=k^2/4$,
+and the median value is $k/2$. The latter follows from
+the triangle inequality and is attained on the segment
+between the two sites. Thus the upper bound is exact.
+
+For the strict odd-order upper, rescale a given spectral
+metric to diameter one (the ratio is unchanged).
+Write $R_i=\sum_jd(x_i,x_j)$, $F$ for the median,
+and $\eta=2E/k-F$. For each pair $a,b$ of distance $D>0$
+put $r_j=d(x_a,x_j)-d(x_b,x_j)\in[-D,D]$. Then
+$R_a+R_b-2F\ge|\sum_j r_j|$.
+At their midpoint, the CAT(0) distance estimate improves
+the endpoint average distance to site $j$ by at least
+$(D^2-r_j^2)/8\ge D(D-|r_j|)/8$:
+the difference of squared comparison lengths is
+$(D^2-r_j^2)/4$, and the sum of the lengths is at most two.
+Thus $R_a+R_b-2F\ge(D/4)\sum_j(D-|r_j|)$ as well.
+Rounding $r_j$ to either $-D$ or $D$ by its sign and using
+odd parity gives $D\le|\sum_jr_j|+\sum_j(D-|r_j|)$.
+Combining the two inequalities yields
+\[
+            R_a+R_b-2F\ge\frac{D^2}{4+D}\ge\frac{D^2}{5}.
+\]
+The estimate is trivial for a zero-distance pair. Applying
+it to a diameter pair gives $k\eta\ge1/5$.
+Summing it over all pairs gives
+$(k-1)k\eta\ge E^2/(5\binom{k}{2})$ by Cauchy--Schwarz.
+The deficit $(k-1)\eta/E$ is therefore at least the geometric
+mean of $(k-1)/(5kE)$ and $E/(5k\binom{k}{2})$,
+which is $\sqrt2/(5k^{3/2})$. This proves the upper bound.
+
+For the odd lower bound use the Euclidean spectral
+triangle of Zhou~\cite[Theorem~3.15 and Theorem~5.23]{Zhou26}:
+$m$ sites at each of $(-1/2,0),(1/2,0)$ and one at $(0,h)$.
+The spectral normalization cancels from the ratio. For
+$h\ge1/(2\sqrt{4m^2-1})$ the weighted geometric median lies
+on the vertical axis at height $1/(2\sqrt{4m^2-1})$, by
+differentiating the convex one-dimensional objective.
+Then the median value is $\sqrt{m^2-1/4}+h$ and the sum
+of pair distances is $m^2+m\sqrt{1+4h^2}$. Taking $2h=t_m$
+gives the lower bound claimed. For example the even
+four-party overhead is $3/2$, though each individual
+balanced flattening admits an allocation with no overhead.
+\end{proof}
+
+\begin{corollary}[A rectangular budget bound in every order]
+\label{cor:high-order-rectangular}
+Let $a$ be any feasible arbitrary-auxiliary budget and discard
+zero coordinates when counting its support size $s$. Put $A=\sum_i a_i$.
+If some $a_i\ge A/2$, no dilation is needed. Otherwise
+the following single dilation of the vector $a$ suffices
+for EPR--GHZ input:
+\[
+       1+\left(\sum_{i:a_i>0}\frac{a_i}{A-2a_i}\right)^{-1}
+       \ \le\ \frac{2(s-1)}{s}.
+\]
+The worst-case bound $2(k-1)/k$ over arbitrary rectangular
+budgets in even order $k$ is exact.
+\end{corollary}
+
+\begin{proof}
+Necessity in the capacity argument gives
+$p_\phi(Y)-p_\phi(X)\le F_\phi(a)$.
+If $a=0$, use asymptotically negligible diagonal overhead.
+Otherwise for any probability vector $p$ supported on the
+positive coordinates, averaging the median objective at
+the sites with probabilities $p_i$ gives
+\[
+ F_\phi(a)\le\sum_{i<j}(a_i p_j+a_j p_i)d_\phi(x_i,x_j).
+\]
+Thus $e_{ij}=a_i p_j+a_j p_i$ is a single adequate edge
+allocation at every spectral point. Its degree at site $i$
+is $a_i+p_i(A-2a_i)$. If $a_i\ge A/2$ take $p$ concentrated
+on $i$, and no local degree exceeds its budget. Otherwise
+take $p_i$ proportional to $a_i/(A-2a_i)$, equalizing
+the dilation on the support. Jensen's inequality for
+$x/(1-2x)$ on $0\le x<1/2$, applied to the $s$ positive
+numbers $a_i/A$, gives the displayed bound. Strassen's
+comparison again supplies the subexponential diagonal
+overhead, including on zero-budget legs. The even cubical
+examples give sharpness for all rectangular budgets taken
+together in even order.
+\end{proof}
+
 \section{Bosonic Quantum States, Asymptotic Waring Rank, and SLOCC Irreversibility}
 
 \begin{corollary}[Asymptotic Waring rank and bosonic SLOCC irreversibility]\label{cor:quantum}
@@ -2542,6 +2713,8 @@ For $|\Psi_{M_n(\C)^+}\rangle$, $|\Psi_{\Sym_n(\C)}\rangle$, and $|\Psi_{\Herm_n
 \end{corollary}
 
 \section{Independent Verification}
+The separate audit \texttt{verify\_higher\_graph\_auxiliary.py} checks the even-order balanced-cut weights and rational odd-order parity identities. These finite fixtures do not replace the continuous CAT(0) argument.
+
 The exact arithmetic audit \texttt{verify\_graph\_auxiliary.py} checks the common matching primal and dual allocations and the squared-distance cosine comparison. The continuous budget theorem is proved analytically above.
 
 The script \texttt{verify\_rank\_four.py} checks the three size-four polynomial identities on coefficient-determining integer grids. The script \texttt{verify\_triality.py} checks the exceptional marginals and full classical dimensions.

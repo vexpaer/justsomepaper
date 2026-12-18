@@ -2402,6 +2402,130 @@ does not prove the same budget region with only graph inputs,
 a fixed auxiliary family, or a returned catalyst.
 
 
+\subsection{Graph-input budgets and the sharp three-party overhead}
+\label{sec:graph-aux-budget}
+Restrict the input auxiliary to a product of bipartite EPR tensors
+on the three pairs and a diagonal GHZ tensor. This restriction
+concerns input resources consumed in the conversion, rather than
+reversible LOCC generation or changing the underlying tensor
+preorder. Compare the resource perspectives of
+\cite{CVZGraph19,VranaChristandl16}.
+
+\begin{theorem}[Graph-input budget and sharp overhead]
+\label{thm:graph-aux-budget}
+The restricted budget $a$ is feasible exactly when
+\[
+ F^{\rm GT}_\phi(a)\ge p_\phi(Y)-p_\phi(X)
+ \quad\text{for every }\phi\in\Phi_{3,\C},
+\]
+where $F^{\rm GT}_\phi(a)$ is the degree-budgeted matching value
+of Zhou~\cite[Theorem~3.23]{Zhou26} on the three edge prices
+$\alpha_{ij}(\phi)$. The cubical rate is consequently
+\[
+ 2^{\sup_\phi
+           2[p_\phi(Y)-p_\phi(X)]_+/
+           (\alpha_{12}+\alpha_{13}+\alpha_{23})}.
+\]
+No symmetry assumption on either tensor is needed.
+If $a$ is feasible with arbitrary auxiliaries then
+$(2/\sqrt{3})a$ is feasible with graph inputs. The constant
+$2/\sqrt{3}$ is optimal, even for permutation-invariant
+cubical formats with a padded rank-one source.
+\end{theorem}
+
+\begin{proof}
+For a spectral point, let $d_{ij}=\alpha_{ij}$; these are the
+distances between its three sites. If the budgets obey the
+triangle inequalities, take
+$e_{ij}=(a_i+a_j-a_k)/2$ on pair $ij$, where $k$ is the
+remaining site. The dual radii
+$r_i=(d_{ij}+d_{ik}-d_{jk})/2$ certify optimality, since
+$e_{ij}+e_{ik}=a_i$ and $r_i+r_j=d_{ij}$.
+If $a_i\ge a_j+a_k$, use the star $e_{ij}=a_j$,
+$e_{ik}=a_k$, $e_{jk}=0$. The dual radii
+$(r_i,r_j,r_k)=(0,d_{ij},d_{ik})$ certify optimality in
+this case. Thus a single edge allocation is optimal for
+\emph{all} spectral points, not only pointwise. In either case
+the displayed radii give the optimum of the dual matching problem.
+
+The three edge prices sum to at least two: their sum is the
+price of the two-by-two matrix multiplication tensor, whose
+asymptotic subrank is four by Strassen's tight-tensor formula.
+So any GHZ exponent $g$ can be replaced in comparisons by edge
+exponents $g/2$ on each pair, with identical local budgets
+and no lower price at any spectral point. For a sequence of
+feasible exchanges this proves the necessary inequalities at
+$a+o(1)\mathbf1$ and then at $a$, by the explicit piecewise
+linear matching formula. Conversely use the common optimal edge
+allocation just established, round each edge dimension upward
+at block scale $m$, and apply Strassen comparison to the single
+rounded product resource. The subexponential diagonal overhead
+is allowed in the stated family; padding rank-one output and
+handling bounded remainders works as in
+Theorem~\ref{thm:exact-aux-budget}. Letting $m$ tend to infinity
+gives the claimed budgets, including their boundary. Setting
+$a=c\mathbf1$ gives the cubical expression.
+
+For the sharp comparison, take the optimal dual radii above.
+Their pairwise sums are at least $d_{ij}$. In the Euclidean
+comparison triangle for the three sites, the disks of radii
+$2r_i/\sqrt3$ have a common point. To see this, first handle
+$r_i=0$ by choosing site $i$. Otherwise minimize over
+Euclidean points $z$ the maximum of the three ratios
+$|z-x_i|/r_i$. If the minimum $b$ were greater than
+$2/\sqrt3$, the active directions from $z$ would have to
+surround the origin, by the convex first-order criterion.
+Two active directions could not be opposite: their site
+distance would be $b(r_i+r_j)>r_i+r_j$. For three active
+directions, one pair would have angle at least $120$ degrees.
+But the law of cosines and $|x_i-x_j|\le r_i+r_j$ give
+\[
+ \cos\angle x_i z x_j\ge
+ 1-\frac{2}{b^2}>-\frac12 .
+\]
+Here one uses $r_i/r_j+r_j/r_i\ge2$ and $b>1$.
+This proves the disk claim.
+
+The chosen Euclidean point may be projected into the comparison
+triangle without increasing its distances to the sites. Write
+it on a cevian from $x_1$ to the opposite side and choose the
+point in the spectral hull at identical division ratios along
+the corresponding sides and cevian. The CAT(0) squared
+distance inequality, first along that opposite side for the
+distance from $x_1$, and then along the cevian for distances
+from $x_2,x_3$, bounds each of its three distances by the
+Euclidean comparison distance. Degenerate triangles follow
+by the same segment comparisons. The weighted median at this
+point is at most
+$(2/\sqrt3)\sum_i a_i r_i$. Zhou's median formula therefore gives
+$F_\phi(a)\le (2/\sqrt3)F^{\rm GT}_\phi(a)$. Homogeneity and
+Theorem~\ref{thm:exact-aux-budget} give the budget implication.
+
+For sharpness, Zhou's normalized Euclidean equilateral spectral
+point $\phi_0$ has $F^{\rm GT}_{\phi_0}(\mathbf1)=1$ and
+$F_{\phi_0}(\mathbf1)=2/\sqrt3$. For every $\epsilon>0$ choose a
+finite tensor $A$ of declared cubical size $r\ge2$ with
+$p_{\phi_0}(A)\ge(2/\sqrt3-\epsilon)\log_2 r$, from the
+definition of capacity. Let $Y$ be the sum of the six
+leg permutations of $A^{\boxtimes m}$ in distinct direct
+summands; $Y$ is equivalent to every permutation of its
+legs and has declared size $D=6r^m$. Take $X$ to be a padded
+rank-one tensor in the same format. Supplying $Y$ itself
+makes unrestricted cubical budget $\log_2 D$ feasible, but
+graph-input cubical budget must be at least
+$p_{\phi_0}(Y)\ge m p_{\phi_0}(A)$. The ratio to
+$\log_2 D$ tends to at least $2/\sqrt3-\epsilon$.
+This proves sharpness even in the stated symmetric subclass.
+\end{proof}
+
+For the determinant-profile conversion, the graph-input base
+is $\sup_\phi G(\phi(F))^{2/(\alpha_{12}+\alpha_{13}+\alpha_{23})}$.
+It is between the unrestricted base and its $2/\sqrt3$ power.
+The sharp example in the theorem does not assert a strict
+gap for the determinant profiles or identify their
+numerical optimizing spectral point.
+
+
 \section{Bosonic Quantum States, Asymptotic Waring Rank, and SLOCC Irreversibility}
 
 \begin{corollary}[Asymptotic Waring rank and bosonic SLOCC irreversibility]\label{cor:quantum}
@@ -2418,6 +2542,8 @@ For $|\Psi_{M_n(\C)^+}\rangle$, $|\Psi_{\Sym_n(\C)}\rangle$, and $|\Psi_{\Herm_n
 \end{corollary}
 
 \section{Independent Verification}
+The exact arithmetic audit \texttt{verify\_graph\_auxiliary.py} checks the common matching primal and dual allocations and the squared-distance cosine comparison. The continuous budget theorem is proved analytically above.
+
 The script \texttt{verify\_rank\_four.py} checks the three size-four polynomial identities on coefficient-determining integer grids. The script \texttt{verify\_triality.py} checks the exceptional marginals and full classical dimensions.
 The independent-leg, common-leg, and centroid rank calculations in Theorem~\ref{thm:albert-nontight}, and all Pauli support coefficients, have separate exact checks in \texttt{verify\_stabilizer.py}.
 The script \texttt{verify\_five\_grade.py} checks the five-grade results and torus supports, including integer-root comparisons and matrix identities.
@@ -2459,6 +2585,13 @@ The script \texttt{verify\_strengthened.py} bounds logarithms by rational interv
 
 \bibitem{Hoskins14} V. Hoskins, \emph{Stratifications associated to reductive group actions on affine spaces}, Quart. J. Math. 65 (2014), 1011--1047, Proposition 2.18 and its projective antecedents. \url{https://doi.org/10.1093/qmath/hat046}.
 
+\bibitem{CVZGraph19} M. Christandl, P. Vrana, and J. Zuiddam,
+\emph{Asymptotic tensor rank of graph tensors: beyond matrix multiplication},
+Comput. Complexity \textbf{28} (2019), 57--111,
+\url{https://arxiv.org/abs/1609.07476}.
+\bibitem{VranaChristandl16} P. Vrana and M. Christandl,
+\emph{Entanglement distillation from Greenberger--Horne--Zeilinger shares},
+\url{https://arxiv.org/abs/1603.03964}.
 \end{thebibliography}
 
 \end{document}

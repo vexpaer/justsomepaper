@@ -8476,7 +8476,7 @@
         "E": true,
         "O": false
       },
-      "basis": "Direct fixed-size bounds for both signs, a rational quartet witness exceeding the fixed-topology uniform proof class, and a classified split-marginal kernel with a profitable non-product construction for the first balanced symmetric circuit. For the specified children the full penalized comparison has an exact phase threshold: strict gain for 2 < omega < 2 + 3*tau_0 and equality of suprema thereafter, with 0.155099 < tau_0 < 0.155100. A shape-conditioned rational policy improves fixed certificates for d=3 through 8 and the explicit sequence construction in both signs. A block-cut comparison proves the balanced/i.i.d. uniform Bellman limit with a strict 3.97/K block error. Liu v2 remains stronger for the leading unsigned sequence rate. A certified 49-state non-product policy bounds compatibility by relative entropy to a product reference and further improves all six fixed sizes and the explicit sequence construction. A separate Gibbs outer-type inequality and exact rational 16-position witness further improve the proved sequence construction; the fixed-size certificates and leading-exponent comparison are unchanged.",
+      "basis": "Direct fixed-size bounds for both signs, a rational quartet witness exceeding the fixed-topology uniform proof class, and a classified split-marginal kernel with a profitable non-product construction for the first balanced symmetric circuit. For the specified children the full penalized comparison has an exact phase threshold: strict gain for 2 < omega < 2 + 3*tau_0 and equality of suprema thereafter, with 0.155099 < tau_0 < 0.155100. A shape-conditioned rational policy improves fixed certificates for d=3 through 8 and the explicit sequence construction in both signs. A block-cut comparison proves the balanced/i.i.d. uniform Bellman limit with a strict 3.97/K block error. Liu v2 remains stronger for the leading unsigned sequence rate. A certified 49-state non-product policy bounds compatibility by relative entropy to a product reference and further improves all six fixed sizes and the explicit sequence construction. A separate Gibbs outer-type inequality and exact rational 16-position witness further improve the proved sequence construction; the fixed-size certificates and leading-exponent comparison are unchanged. Two exact outer switching circuits yield strict non-product gain at every fixed full-support feasible marginal for the 16-position children. Directed dual certificates bound the fibre optimum and the fixed-reference optimum separately; no claim of optimization across marginals or improved leading exponent.",
       "evidence": [
         "papers/balanced-tripartitioning-fermionic-asymptotic-rank/paper.tex",
         "papers/balanced-tripartitioning-fermionic-asymptotic-rank/verify_fixed_and_cyclic.py",
@@ -8492,7 +8492,8 @@
         "papers/balanced-tripartitioning-fermionic-asymptotic-rank/RATING.md",
         "papers/balanced-tripartitioning-fermionic-asymptotic-rank/verify_nonproduct_policy.py",
         "papers/balanced-tripartitioning-fermionic-asymptotic-rank/nonproduct_policy.json",
-        "papers/balanced-tripartitioning-fermionic-asymptotic-rank/verify_outer_tilt.py"
+        "papers/balanced-tripartitioning-fermionic-asymptotic-rank/verify_outer_tilt.py",
+        "papers/balanced-tripartitioning-fermionic-asymptotic-rank/verify_outer_projection.py"
       ],
       "assessment_date": "2026-12-18",
       "assessment_scope": "Provisional E for all-size direct bounds, exact conditional proof-step optimization and the non-product fixed-tree gain. No claim of exact rank, leading-exponent priority, or Lean verification.",

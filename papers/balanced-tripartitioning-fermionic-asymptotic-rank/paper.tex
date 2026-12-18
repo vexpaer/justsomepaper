@@ -38,7 +38,7 @@
 
 \title{Super-Flattening Asymptotic Rank of Balanced Tripartitioning Tensors and Tripartite Fermionic Slater States}
 \author{Ximing Wang\thanks{With AI-assisted mathematical discovery and independent 50-digit symbolic/numerical verification.}}
-\date{December 13, 2026}
+\date{December 13, 2026; revised December 18, 2026}
 
 \begin{document}
 \maketitle
@@ -1306,6 +1306,118 @@ for \(\omega_\F=9/4\) and both signs. The improvement concerns
 this explicit sequence construction; the six fixed-size
 certificates are unchanged and Liu's stronger unsigned
 leading result is unaffected.
+
+\subsection{Exact optimization on an outer marginal fibre}
+\label{sec:outer-projection}
+
+Fix a block size and a common occupancy marginal \(\mu\) which is
+realized by a full-support symmetric law. Let \(R_\mu\) maximize
+entropy on that marginal fibre, and let \(\mathcal A\) be the space
+of functions on labelled occupancy triples of the form
+\(f(x_1)+f(x_2)+f(x_3)\), including constants. All logarithms here
+are base \(2\). The outer bonus in
+\eqref{eq:tilted-outer-rate}, after the fixed marginal charge
+\(D_2(\mu\Vert P_1)\), is exactly
+\[
+  \mathbb E_Q b_s-D_2(Q\Vert R_\mu).
+\]
+In particular, at this marginal there is a strict gain over
+the product type \(R_\mu\) if and only if \(b_s\notin\mathcal A\).
+The maximizing joint law on the fibre is unique, has full support,
+and is the exponential tilt of \(R_\mu\) by \(b_s\) with a
+marginal-additive correction enforcing \(\mu\).
+
+For the proof, symmetric entropy maximization can be done in the
+simplex of labelled symmetric probabilities. The availability of a
+full-support compatible law implies that the entropy maximizer has
+full support: mixing toward such a law has a positive
+\(-t\log_2 t\) term whenever the provisional maximizer has zeros.
+The annihilator of the symmetric marginal-preserving directions
+is precisely \(\mathcal A\), by finite-dimensional linear algebra
+(or by averaging the three marginal multipliers over permutations).
+Thus \(\log_2 R_\mu\in\mathcal A\) and
+\(H(R_\mu)-H(Q)=D_2(Q\Vert R_\mu)\).
+The same entropy argument, now with the bounded linear reward,
+gives a positive optimizer on the fibre. Differentiation on that
+fibre gives the exponential formula, and strict concavity gives
+uniqueness. If \(b_s\in\mathcal A\), the reward is constant on the
+fibre, and no tilt helps. Otherwise a feasible signed circuit has
+nonzero reward derivative at \(R_\mu\) while the entropy cost is
+quadratic in its amplitude, giving strict gain. More precisely,
+replace \(b_s\) by \(\theta b_s\) and write \(b_\perp\) for its
+orthogonal residual after projection onto \(\mathcal A\) in
+\(L^2(R_\mu)\), with \(b_s\) held fixed in this projection. The
+improvement over the product type is
+\[
+  \frac{\ln 2}{2}\,\theta^2\mathbb E_{R_\mu}b_\perp^2
+       +O(\theta^3)\qquad(\theta\to0).
+\]
+Indeed the Hessian of the entropy objective restricted to
+the marginal fibre is nonsingular; the finite-dimensional
+implicit-function theorem applies at \(\theta=0\).
+Differentiating the stationarity equation gives
+\(Q'(0)/R_\mu=(\ln 2)b_\perp\), and substitution in the
+second-order relative-entropy expansion yields the formula.
+
+There is also an exact, separate optimization of the
+\emph{fixed-reference certificate} used above. Keep a positive
+product reference \(R\) fixed but let the proposed \(Q\) vary,
+including its marginal. Its optimal score is
+\begin{align}
+ \max_Q \bigl\{\mathbb E_Q b_s-D_2(Q_1\Vert P_1)-D_2(Q\Vert R)\bigr\}
+ &= \min_f \left\{
+ \log_2\mathbb E_{P_1}2^{f}
+ +\log_2\mathbb E_R 2^{\,b_s-Mf}\right\},
+ \label{eq:outer-projection-dual}\\
+ (Mf)(x)&=\tfrac13\bigl(f(x_1)+f(x_2)+f(x_3)\bigr).
+ \notag
+\end{align}
+For every \(f\), the first Gibbs inequality upper-bounds
+\(-D_2(Q_1\Vert P_1)\) by
+\(\log_2\mathbb E_{P_1}2^f-\mathbb E_{Q_1} f\).
+The second Gibbs inequality gives the second term after
+maximizing over \(Q\). Equality is attained: the strictly concave
+primal has a full-support maximizer \(Q^\circ\), again by the
+entropy gain on mixing in a positive law. At that maximizer use
+\(f=\log_2(Q^\circ_1/P_1)\); primal stationarity is exactly
+\(Q^\circ\propto R\,2^{b_s-Mf}\), so both Gibbs inequalities
+are equalities. The dual is convex and its first term is
+strictly convex modulo constant \(f\). Its value certifies
+optimality only for the chosen reference, not after reoptimizing
+the reference or changing the children.
+
+For the fixed 16-position children of
+Section~\ref{sec:joint-policy-certificate}, the two symmetric
+switching polynomials
+\(\Delta^2 m_{0,4,6}\) and \(\Delta^2 m_{3,3,4}\), where
+\(\Delta=(X-Y)(Y-Z)(Z-X)\) and \(m\) sums distinct monomial
+permutations, have zero marginals. Their two reward contrasts
+are affine in \(\omega_\mathbb F\): the terminal full-wire
+bonus is affine and each retained rational split has constant
+entropy charge. The determinant of their intercepts at
+\(\omega_\mathbb F=9/4\) and their slopes is in
+\((-0.000047362,-0.000047361)\), by the directed replay
+\texttt{verify\_outer\_projection.py}. Thus the contrasts never
+vanish simultaneously. These fixed children admit a strict
+non-product gain at \emph{every full-support feasible marginal}
+and every \(\omega_\mathbb F>2\), in both signs. This comparison
+keeps the marginal fixed. In particular it does not presume that
+a global product optimum cannot lie on a marginal boundary.
+
+At the exact marginal of the rational reference used in
+\texttt{verify\_outer\_tilt.py}, the new directed replay certifies
+an equal-marginal gain greater than \(3.03\cdot10^{-7}\) bits
+per block at \(\omega_\mathbb F=9/4\). The optimum gain in that
+fibre is bracketed within \(10^{-20}\) bits by the Gibbs dual
+with the marginal constraint retained. Independently,
+\eqref{eq:outer-projection-dual} brackets the optimum
+\emph{fixed-reference certificate} within \(10^{-11}\) bits per
+block of the previous rational joint witness. Both intervals
+are rigorous: the verifier evaluates the rational laws and
+encloses the Gibbs sums with directed arithmetic, rather than
+assuming numerical optimization converges. These structural
+comparisons do not raise the stated leading sequence bound,
+alter the six fixed-size certificates, or supersede Liu.
 
 \subsection{The first balanced marginal circuit and a profitable entropy penalty}
 \label{sec:marginal-circuit}

@@ -3,7 +3,7 @@
 - Author: Ximing Wang (AI assistance acknowledged in the manuscript).
 - Status: revised mathematical draft, not Lean-formalized. O.W.L.: 🐈 E / 75 (provisional); see [the reassessment](RATING.md).
 
-## Eight separate improvements
+## Nine separate improvements
 
 1. **Every fixed size, both signs.** Put $D_d=\binom{3d}{d}$ and $b_d=\lfloor3d/2\rfloor$. Over a field with matrix multiplication exponent $\omega_\mathbb F$, the new direct argument gives
    $$\widetilde{\mathrm R}_{\mathbb F}(T_d)\ge D_d\,2^{(\omega_{\mathbb F}-2)2db_d/[3(3d-1)]},\quad T_d\in\{P_d,P_d^{\mathrm{skew}}\}.$$
@@ -22,6 +22,8 @@
 
 8. **Tilted outer type.** The outer 16-position block frequencies can be optimized without changing the child certificates. In both signs, the new rational outer type gives a sequence coefficient greater than **0.9609840295136** and dimension exponent greater than **1.04648632159**, at $\omega_{\mathbb F}=9/4$. The rigorous Gibbs bound also proves that any nonconstant child bonus admits a strictly better outer type than the uniform choice. The fixed-size witnesses are unchanged, and this is not a record unsigned sequence exponent.
 
+9. **Exact optimization on an outer marginal fibre.** With the displayed 16-position children, non-product types strictly beat the product type at every feasible marginal that admits full support and every matrix-multiplication exponent above two. At the previous rational reference marginal the exact gain exceeds **3.03 × 10⁻⁷ bits per block** and the optimum gain is enclosed within **10⁻²⁰ bits**. A separate convex dual certifies that the old joint type is within **10⁻¹¹ bits per block** of the fixed-reference optimum. These do not claim a global optimization across marginals or references, or improve Liu's bound.
+
 [Liu, Theorem 3.2](https://hexagonmath.org/2611.00994v2) already gives the exact unsigned sequence exponent $1/H(1/3)$ and a coefficient-one signed planar-price lower bound. Our growing-family laser bound does not improve those leading coefficients. The fixed-size bounds are separate results.
 
 The numerical specialization uses the reported [OpenAI matrix multiplication exponent](https://github.com/openai/math/tree/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026); the proofs are given in terms of $\omega_\mathbb F$. [BKKN](https://doi.org/10.4230/LIPIcs.ICALP.2026.36) yields a separate transfer for the unsigned family as the fixed block size grows. Its sequence theorem does not give an infimum over every fixed block size, and none of these bounds is a general permanent circuit lower bound.
@@ -37,4 +39,5 @@ The numerical specialization uses the reported [OpenAI matrix multiplication exp
 - [Exact product-boundary certificate](verify_product_boundary.py), standard library only: `python3 verify_product_boundary.py`.
 - [Directed joint-law certificate](verify_nonproduct_policy.py) and [rational weights](nonproduct_policy.json), standard library only: `python3 verify_nonproduct_policy.py`.
 - [Directed outer type certificate](verify_outer_tilt.py), standard library only: `python3 verify_outer_tilt.py`.
+- [Equal-marginal comparison and exact outer dual certificate](verify_outer_projection.py), standard library only: `python3 verify_outer_projection.py`.
 - [Rating scope](RATING.md).

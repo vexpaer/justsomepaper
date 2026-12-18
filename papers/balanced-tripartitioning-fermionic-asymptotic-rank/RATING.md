@@ -42,3 +42,5 @@ December 18 reassessment: the joint-law policy charges compatibility through the
 
 
 December 18 outer-type reassessment: the growing-family rate now has a separate tilted outer proof. A Gibbs bound gives a strict improvement whenever child bonuses are nonconstant; an exact 16-position witness improves the previous explicit rate to >1.04648632159 in both signs. This strengthens the constructive method, not the fixed-size certificates or the leader comparison. The six evidence components remain 21/18/15/11/6/4 and provisional E / 75. Not Lean-formalized.
+
+December 18 outer-projection reassessment: two exact occupancy circuits exclude a marginal-additive reward at every exponent for the fixed 16-position children. The fixed-marginal theorem gives strict non-product improvement whenever a full-support compatible law exists. Separate directed primal/dual gaps certify the example and the earlier fixed-reference construction. The fixed-size and leading sequence claims are unchanged; reassessed at 21/18/15/11/6/4, provisional E / 75, no inventory or gate change and no Lean verification.

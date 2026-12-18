@@ -21,12 +21,38 @@
     "O": 4,
     "E": 30,
     "A": 40,
-    "P": 170,
+    "P": 171,
     "D": 57,
     "T": 11,
     "Pending": 10
   },
   "projects": {
+    "papers/baca-2015-tk4-antimagic": {
+      "grade": "P",
+      "assessment": "provisional",
+      "total": 60,
+      "gate_checks": {
+        "A": false,
+        "E": false,
+        "O": false
+      },
+      "basis": "Constructive full resolution for disjoint K4 copies; the equivalent 2025 conjecture is the same result, and finite cases t<=9 were known. Specialist scope, affine interval certificate and Lean source with finite replay.",
+      "evidence": [
+        "papers/baca-2015-tk4-antimagic/paper.tex",
+        "papers/baca-2015-tk4-antimagic/PRIORITY.md",
+        "papers/baca-2015-tk4-antimagic/TK4VAE/Main.lean"
+      ],
+      "assessment_date": "2026-12-19",
+      "assessment_scope": "Published specialist conjecture, infinite range. Mathematical and Lean priority provisional.",
+      "scores": {
+        "difficulty": 16,
+        "originality": 18,
+        "importance": 10,
+        "reach": 7,
+        "history_attention": 6,
+        "method_innovation": 3
+      }
+    },
     "papers/hyp3v-geodesic-stability": {
       "grade": null,
       "assessment": "pending",

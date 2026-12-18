@@ -1,0 +1,5 @@
+# Priority assessment (provisional)
+
+**Mathematics:** Bača et al., [J. Appl. Math. 2015, Article 320616](https://doi.org/10.1155/2015/320616), Conjecture 21 already gives impossibility at (t=1) and computer examples for (2\le t\le9). Tao-Ming Wang, [Mathematics 13 (2025), 3969](https://doi.org/10.3390/math13243969), Conjecture 2 explicitly still asks the equivalent E-super vertex-magic total question; its Theorem 2 gives the equivalence. Results for (tK_n) with (n>4), ordinary vertex-magic labelings, and related classes of Harary graphs are not the same result. No earlier equivalent proof of the full infinite range was found in the checked sources and public repositories. This is provisional, not an exhaustive claim.
+    
+**Lean:** No earlier matching formalization was found. The exact main declarations are `TK4VAE.conjecture21_complete_characterization` and `TK4VAE.conjecture21_esvmt_characterization`. Edge-label and vertex-weight injectivity together with the matching finite cardinalities implement bijectivity. The supplied Lean report was 14/14; the mathematical proof was checked independently of it.

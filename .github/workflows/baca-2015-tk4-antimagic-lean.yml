@@ -1,0 +1,52 @@
+name: Baca 2015 tK4 antimagic — Lean CI
+on:
+  push:
+    branches: [main]
+    paths: ['papers/baca-2015-tk4-antimagic/**', '.github/workflows/baca-2015-tk4-antimagic-lean.yml']
+  pull_request:
+    paths: ['papers/baca-2015-tk4-antimagic/**', '.github/workflows/baca-2015-tk4-antimagic-lean.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: papers/baca-2015-tk4-antimagic
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit
+        run: |
+          set -euo pipefail
+          if grep -REn '\b(sorry|admit|axiom|native_decide)\b' --include='*.lean' TK4VAE TK4VAE.lean; then exit 1; fi
+          lake build
+          lake env lean TK4VAE.lean | tee /tmp/tk4-axioms.txt
+          if grep -Eo '\[[^]]+\]' /tmp/tk4-axioms.txt | tr -d '[],' | tr ' ' '\n' | grep -Ev '^(propext|Classical.choice|Quot.sound|)$'; then exit 1; fi
+          python3 verify_tk4_vae.py
+
+  publish:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create a paper-only CI-gated release
+        working-directory: papers/baca-2015-tk4-antimagic
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=baca-2015-tk4-antimagic-v1.0.0
+          if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
+          zip -q -r /tmp/baca-2015-tk4-antimagic-source.zip lean-toolchain lakefile.lean TK4VAE.lean TK4VAE paper.tex verify_tk4_vae.py verify_tk4_vae_certificate.txt README.md PRIORITY.md RATING.md COPYRIGHT.md CITATION.cff
+          gh release create "$tag" paper.pdf /tmp/baca-2015-tk4-antimagic-source.zip --target "$GITHUB_SHA" --title "Bača (2015) tK4 antimagic v1.0.0" --notes "Constructive proof and verified Lean source; mathematical and Lean priority provisional."

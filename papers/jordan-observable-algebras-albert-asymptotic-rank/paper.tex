@@ -43,7 +43,7 @@
 \maketitle
 
 \begin{abstract}
-We give asymptotic-rank lower bounds for simple Euclidean Jordan multiplication tensors and the exceptional Cartan cubic. All three classical matrix families, including their traceless restrictions, have rank growth $\Theta(n^{\omega(\C)})$. The traceless rank is above local dimension for all complex sizes $n\ge3$, real-symmetric sizes $n=4$ and $n\ge10$, and all quaternionic sizes $n\ge3$. All three size-four trace cubics have exact asymptotic subrank, respectively $9$, $15$, and $27$, with rank above even the full dimensions. We also classify tightness in every classical traceless tensor power. Large tight torus restrictions give subrank within $O(n)$ of the local dimension in all three families. Rational entropy certificates give rank greater than $29.866$ for the $27$-dimensional Cartan cubic and greater than $28.229$ for the $26$-dimensional traceless Albert trace cubic. The Cartan cubic has tight support and exact asymptotic subrank 27; a tight traceless Albert restriction has exact subrank 25. We compute the independent-leg infinitesimal stabilizer in every Kronecker power, exclude tightness and full-subrank tight degenerations of those powers, and bound coordinate deletion in the finite Pauli grading. The ambient traceless subrank remains unknown. We classify all stabilizer components and the expanded factor multiset for hybrid products of traceless Jordan cubics and mixed traces. At local dimension $729^k$ we construct $k+1$ tensors with full asymptotic subrank and rank strictly above it, with no same-format degeneration between distinct members even after common powers with any nonzero catalyst. A centroid block-profile invariant, valid for all critical tensors under common catalysts, gives antichains of size $9^{k^2/2-O(k\log k)}$ at local dimension $9^k$, and yields an Eisenstein subfamily with sharp local exchange cost for arbitrary nonzero auxiliaries under exact equivalence of GHZ-padded powers. For strict one-way instability jumps the exchange cost can be exponentially smaller in the block depth. At a concrete determinant-profile pair, the many-copy diagonal-input exchange rate is exact and asymmetric, and a determinant-power input has a strictly smaller rate. These bounds imply asymptotic Waring-rank and SLOCC-irreversibility statements in the stated ranges. Exact ranks and unlisted small cases are not determined. No Lean formalization is claimed.
+We give asymptotic-rank lower bounds for simple Euclidean Jordan multiplication tensors and the exceptional Cartan cubic. All three classical matrix families, including their traceless restrictions, have rank growth $\Theta(n^{\omega(\C)})$. The traceless rank is above local dimension for all complex sizes $n\ge3$, real-symmetric sizes $n=4$ and $n\ge10$, and all quaternionic sizes $n\ge3$. All three size-four trace cubics have exact asymptotic subrank, respectively $9$, $15$, and $27$, with rank above even the full dimensions. We also classify tightness in every classical traceless tensor power. Large tight torus restrictions give subrank within $O(n)$ of the local dimension in all three families. Rational entropy certificates give rank greater than $29.866$ for the $27$-dimensional Cartan cubic and greater than $28.229$ for the $26$-dimensional traceless Albert trace cubic. The Cartan cubic has tight support and exact asymptotic subrank 27; a tight traceless Albert restriction has exact subrank 25. We compute the independent-leg infinitesimal stabilizer in every Kronecker power, exclude tightness and full-subrank tight degenerations of those powers, and bound coordinate deletion in the finite Pauli grading. The ambient traceless subrank remains unknown. We classify all stabilizer components and the expanded factor multiset for hybrid products of traceless Jordan cubics and mixed traces. At local dimension $729^k$ we construct $k+1$ tensors with full asymptotic subrank and rank strictly above it, with no same-format degeneration between distinct members even after common powers with any nonzero catalyst. A centroid block-profile invariant, valid for all critical tensors under common catalysts, gives antichains of size $9^{k^2/2-O(k\log k)}$ at local dimension $9^k$, and yields an Eisenstein subfamily with sharp local exchange cost for arbitrary nonzero auxiliaries under exact equivalence of GHZ-padded powers. For strict one-way instability jumps the exchange cost can be exponentially smaller in the block depth. At a concrete determinant-profile pair, the many-copy diagonal-input exchange rate is exact and asymmetric, and a determinant-power input has a strictly smaller rate. General-format spectral capacities characterize the exact exponential budget region for arbitrary consumed auxiliaries. These bounds imply asymptotic Waring-rank and SLOCC-irreversibility statements in the stated ranges. Exact ranks and unlisted small cases are not determined. No Lean formalization is claimed.
 \end{abstract}
 
 \section{Introduction and Historical Context}
@@ -2290,11 +2290,116 @@ requires amplification $L^n>2$ for $n\ge131$.
 \end{proof}
 
 The asymmetric cost concerns one auxiliary leg whose logarithm
-is sublinear in the copy number. It neither determines the
-unrestricted cubical rate nor assumes all spectral points are
-invariant under swapping the tensor legs. See
+is sublinear in the copy number. Its explicit numerical bounds
+do not determine the unrestricted cubical rate, whose variational
+formula is given below. No permutation invariance of individual
+spectral points is assumed. See
 \texttt{verify\_thin\_auxiliary.py} for exact constants and a
 matrix-slice fixture for the arbitrary-input upper envelope.
+
+
+\subsection{Exact general auxiliary budget region}
+\label{sec:general-aux-budget}
+The unrestricted rate admits an exact variational description using
+general-format capacities, rather than only the worst-format exponent in
+Theorem~\ref{thm:diagonal-exchange-rate}. Let
+$p_\phi(A)=\log_2\phi(A)$, and let $F_\phi(a)$ be Zhou's
+general-format capacity~\cite[Theorem~3.23]{Zhou26}, for
+$a=(a_1,a_2,a_3)\ge0$: the supremum of $p_\phi(A)/N$ over
+integers $N\ge1$ and nonzero $A$ with
+$\dim_i A\le\lfloor2^{Na_i}\rfloor$. Equivalently it is the weighted
+geometric median value in the spectral hull of $\phi$.
+
+\begin{theorem}[Exact budget region for arbitrary consumed auxiliaries]
+\label{thm:exact-aux-budget}
+Let $X,Y$ be nonzero tensors of the same three-leg format over $\C$.
+One can choose feasible exchanges of grouped powers with arbitrary
+nonzero auxiliaries in identical input and output formats
+$(r_{1,n},r_{2,n},r_{3,n})$, such that
+$\limsup_{n\to\infty}n^{-1}\log_2 r_{i,n}\le a_i$ for each $i$,
+if and only if
+\[
+     F_\phi(a)\ \ge\ p_\phi(Y)-p_\phi(X)
+       \qquad (\phi\in\Phi_{3,\C}).
+\]
+Rank-one output is sufficient. In particular the cubical-input rate is
+\[
+  \lim_n a_n(X,Y)^{1/n}
+     =2^{\sup_{\phi\in\Phi_{3,\C}}
+            \frac{[p_\phi(Y)-p_\phi(X)]_+}
+                  {F_\phi(1,1,1)}} ,
+\]
+We do not claim that a maximizing spectral point is attained.
+\end{theorem}
+
+\begin{proof}
+For necessity, any $\epsilon>0$ bounds the declared formats for large
+$n$ by the budget $a+\epsilon\mathbf1$ at scale $n$. The input
+auxiliary must have price at least $n(p_\phi(Y)-p_\phi(X))$,
+since the nonzero output auxiliary has spectral value at least $1$.
+This forces the inequality at the enlarged budget. By the geometric
+median description of $F_\phi$, the enlargement is continuous at
+$\epsilon=0$: evaluate at a minimizing site for $a$, including $a=0$,
+and bound the price increment by $\epsilon$ times that site's total
+distance to the three original sites. Monotonicity gives the reverse
+one-sided inequality.
+
+For sufficiency, fix $\epsilon>0$ and work at budget
+$b=a+\epsilon\mathbf1$. Tensoring witnesses for $F_\phi(a)$
+with $\GHZ_{\lfloor2^{N\epsilon}\rfloor}$, after taking powers so
+$N$ tends to infinity, gives $F_\phi(b)\ge F_\phi(a)+\epsilon$.
+For each $\phi$ choose one witness $A$ of scale $N$ such that its
+normalized price exceeds $p_\phi(Y)-p_\phi(X)+\epsilon/2$.
+The same strict inequality holds for this witness on an open
+neighborhood: spectral evaluation at a fixed tensor is continuous
+in the pointwise topology. Compactness of Strassen's normalized
+spectrum gives a finite collection $(A_j,N_j)_{j=1}^{K}$ of such
+witnesses whose neighborhoods cover the entire spectrum.
+A witness tailored to only one spectral point would not suffice
+by itself for this argument.
+
+At a common block size $m$, supply one tensor
+\[
+         B_m=\bigoplus_{j=1}^{K}
+                        A_j^{\boxtimes\lfloor m/N_j\rfloor}.
+\]
+Its $i$th dimension is at most $K2^{mb_i}$.
+Rounding down the powers loses at most $p_\psi(A_j)$ for each
+point $\psi$ and witness. The loss is uniformly bounded by the
+maximum ordinary rank price $\max_j\log_2\rk(A_j)$. Take $m$
+so large that this loss is below $m\epsilon/2$ and
+$\log_2 K/m\le\epsilon$. For every $\psi$, at least one
+summand certifies $p_\psi(B_m)\ge m(p_\psi(Y)-p_\psi(X))$;
+additivity on the direct sum makes its spectral value at least that
+of the summand. Strassen's full asymptotic comparison therefore
+realizes the block transformation on $N$ blocks with
+subexponential diagonal overhead, as in
+Theorem~\ref{thm:diagonal-exchange-rate}. Retain rank one on output
+and pad to the input format. A bounded leftover block uses a fixed
+finite auxiliary as before. The three limsup exponents for this
+sequence are at most $a_i+2\epsilon$. Choosing the sequence for
+each $\epsilon=1/j$ only after its exponent bounds to within
+$1/j$ hold for all subsequent copy numbers gives a diagonal
+sequence with budgets $a_i$. This proves attainability including
+boundary budgets.
+
+Finally $F_\phi(c\mathbf1)=cF_\phi(\mathbf1)$ by the geometric
+median formula, and $F_\phi(\mathbf1)\ge1$ by diagonal
+witnesses. Taking the least such $c$ proves the cubical formula.
+\end{proof}
+
+For the determinant profiles the unrestricted rate is therefore
+the supremum of $G(\phi(F))^{1/F_\phi(\mathbf1)}$, not just
+one test at the point maximizing $\phi(F)$ or at the point
+maximizing format capacity. This also explains why comparing
+those two maxima separately need not determine a numerical
+value. The variational characterization does not assert a
+concrete maximizer for this pair. The thin-leg result is recovered
+at $a_1=0$: every auxiliary with that leg exactly one is a
+matrix, so $F_\phi(0,a_2,a_3)=\alpha_{23}\min(a_2,a_3)$.
+Here arbitrary auxiliaries and direct sums are allowed; this
+does not prove the same budget region with only graph inputs,
+a fixed auxiliary family, or a returned catalyst.
 
 
 \section{Bosonic Quantum States, Asymptotic Waring Rank, and SLOCC Irreversibility}

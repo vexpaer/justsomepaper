@@ -16,6 +16,8 @@ For every positive integer `n`, one algebraic Legendre family of `n` multisectio
 
 - **Exact rank at nonprimitive moving slopes.** For any finite set of nonzero moving indices in the vertical half range, a rational matrix of signed residues gives the exact functional rank on a sufficiently high algebraic Legendre section. Equal absolute moving indices give independence; the explicit five-column degree-two case has rank four. [Exact checks](verify_tate_incidence.py) · [O.W.L. assessment](RATING.md).
 
+- **Complete stationary and moving Tate grids.** The finite rank formula now includes horizontal and half-period moving lifts and every stationary torsion label. At level `n`, the complete stationary span has one basis element per primitive torsion pair modulo sign. The result concerns functions, not numerical values. [Exact checks](verify_stationary_tate_grid.py).
+
 ## Fixed-curve result
 
 For an elliptic curve over a number field and a fixed logarithm of a nonzero algebraic point, the paper proves exact multiplicative independence modulo algebraic numbers for all Serre factors in a suitable scalar orbit of growing prime-power torsion order. For almost every odd prime the two standard half periods give joint rank twice the orbit size. The rank grows without bound and can be checked against the [field audit](FIELD-AUDIT.md) and `python3 verify_torsion_serre.py`. This is not an unconditional algebraic-independence theorem or a solution of the general field bound.

@@ -14,6 +14,10 @@ The new result is an exact function-field rank statement for one algebraic non-t
 
 [DLMF's Weierstrass Fourier formulas](https://dlmf.nist.gov/23.8) and [Sprang's Kronecker distribution framework](https://doi.org/10.1017/fms.2019.29), Appendix A, supply the classical ingredients. The degree-two relation is an instance of distribution, not a new distribution identity. The present addition tests the entire finite moving character span by a rational residue matrix and proves that choosing a sufficiently high algebraic Legendre multisection preserves that rank. This limited search does not establish global priority or numerical independence.
 
+## Complete functional Tate grid (checked 2026-12-18)
+
+The stationary calculation uses the classical torsion Eisenstein forms and distribution (see [Sprang](https://doi.org/10.1017/fms.2019.29)), the full-level valence bound (via a product over cosets), and Okada's rational independence of primitive cotangents, stated in [Gun–Murty–Rath, Lemma 1](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/C7A2402CD6F68686952B4867253F654D/S0008414X00007021a.pdf/on-a-conjecture-of-chowla-and-milnor.pdf). These classical inputs are not claimed as new. The contribution here is the exact rank in the manuscript's specified moving function-field model, including the stationary block and the horizontal moving pole. This is not a numerical transcendence result or an exhaustive priority claim.
+
 ## Historical Literature & Prior-Art Audit (2026-12-13)
 
 1. **Bertolin (`arXiv:2509.08700v3`, June 2026; `arXiv:2604.24128v3`, July 2026; `arXiv:2609.15294v1`, Sept. 2026):** Formulates the Non-Split Semi-Elliptic Schanuel Conjecture (Conjs. 0.2, 0.5, 0.6) and the Weierstrass $\sigma$-Conjecture (Thm. 7.4), computes $\dim \mathcal{G}_{\mathrm{mot}}(M)$ for arbitrary 1-motives, and proves only CM algebraic-invariant cases.

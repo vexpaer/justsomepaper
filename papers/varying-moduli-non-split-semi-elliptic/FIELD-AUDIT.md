@@ -1,5 +1,7 @@
 # Audit: split logarithms, half periods, and raw sigma values
 
+The complete-grid extension (source §2.9) separates every stationary torsion factor from the moving residue matrix and the raw sigma directions. This exact local functional calculation does not repair the numerical field bound.
+
 The finite torsion-incidence theorem (source §2.8) is a separate functional result. It gives the exact moving Serre character rank, including dependencies at nonprimitive slopes, and does not change the counterexample to the general numerical bound below.
 
 The displayed general non-split bound in the source draft is **false as printed**. It counts independent split toric logarithms on the right but omits the logarithms on the left. Here is a counterexample in which every Serre value appearing on the left is defined. The two field comparisons below are valid independently of any monodromy assertion.

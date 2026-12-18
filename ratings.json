@@ -367,7 +367,7 @@
         "history_attention": null,
         "method_innovation": null
       },
-      "basis": "Pending: the general printed field bound still fails on a half-period example. The new finite signed-residue matrix gives exact moving Tate-character rank including nonprimitive slopes, with an independent Fourier check; it does not repair the numerical bound.",
+      "basis": "Pending: exact complete Tate-grid functional rank, including all stationary torsion labels, their primitive basis, and moving horizontal poles. This does not repair the false printed numerical field bound.",
       "evidence": [
         "papers/varying-moduli-non-split-semi-elliptic/paper.tex",
         "papers/varying-moduli-non-split-semi-elliptic/verify_varying_non_split_semi_elliptic.py",
@@ -377,7 +377,8 @@
         "papers/varying-moduli-non-split-semi-elliptic/verify_torsion_grid.py",
         "papers/varying-moduli-non-split-semi-elliptic/verify_primitive_horizontal_grid.py",
         "papers/varying-moduli-non-split-semi-elliptic/RATING.md",
-        "papers/varying-moduli-non-split-semi-elliptic/verify_tate_incidence.py"
+        "papers/varying-moduli-non-split-semi-elliptic/verify_tate_incidence.py",
+        "papers/varying-moduli-non-split-semi-elliptic/verify_stationary_tate_grid.py"
       ],
       "assessment_scope": "Pending because the headline field bound as printed is false; assess any corrected narrower theorem separately after its hypotheses and proof are fixed.",
       "gate_checks": {

@@ -1,14 +1,14 @@
 # O.W.L. assessment — varying-moduli non-split semi-elliptic
 
-**Pending**, policy v1.3, reviewed 2026-12-18. The [field audit](FIELD-AUDIT.md) still disproves the printed general numerical bound. The finite torsion-incidence theorem concerns functions on a moving algebraic Tate section, not numerical specialization.
+**Pending**, policy v1.3, reviewed 2026-12-18. The [field audit](FIELD-AUDIT.md) still disproves the printed general numerical bound.
 
 | Dimension | Evidence and limitation |
 | --- | --- |
-| Difficulty | Residue-kernel completeness and preservation under sufficiently high algebraic section specialization. |
-| Originality | Exact rational rank in the finite moving Tate model, including nonprimitive slopes. Classical distribution and zeta residues are not claimed as new; see [prior work](PRIORITY.md). |
-| Importance | Gives a finite rank test for the functional comparison only; the numerical conjecture stays open. |
-| Reach | Arbitrary finite nonzero moving indices and all horizontal translates in the specified vertical half range; optional stationary primitive factors and raw sigma directions. |
-| History and attention | Fits the fixed-lattice and 1-motive literature, but does not resolve its arithmetic specialization problem. |
-| Method | Rational incidence matrix of signed residues, normalized theta Fourier expansion, and a cusp-jet separation argument. |
+| Difficulty | Combines residue-kernel completeness, high-order algebraic specialization, weight-one modular truncation, and distribution. |
+| Originality | Complete finite-rank algorithm for the specified functional Tate grid and exact stationary basis; no global priority claim. |
+| Importance | Computes a local function-field rank, not the global arithmetic or numerical rank. |
+| Reach | All stationary torsion labels, all nonzero moving indices and slopes, and the raw sigma directions in the existing model. |
+| History and attention | Classical weight-one Eisenstein theory, cotangent independence, and torsion distribution are credited; the numerical conjecture remains open. |
+| Method | Independent residue and Fourier matrices, a valence bound, and primitive cotangent residues at the cusps. |
 
-No numerical grade or six point scores assigned. No Lean formalization. The [exact checks](verify_tate_incidence.py) independently compare residue and Fourier ranks.
+No numerical grade, Lean formalization, general bound, or numerical specialization is claimed. The [stationary](verify_stationary_tate_grid.py) and [moving](verify_tate_incidence.py) verifiers supplement the proofs.

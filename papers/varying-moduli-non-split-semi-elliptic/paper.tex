@@ -1129,7 +1129,7 @@ are discarded from these series (and in particular modulo the rational
 monodromy line of Lemma~\ref{lem:tate-exponential-characters}).
 
 For \(p=h\tau/n+z\) the Serre character has linear coefficient
-\(-h B_r/n\); no principal part occurs because \(0<a<n/2\).
+\(h B_r/n\); no principal part occurs because \(0<a<n/2\).
 The raw characters from Theorem~\ref{thm:moving-tate-sigma}
 have quadratic and linear coefficients
 \(a^2\eta_1/(2n^2)\) and
@@ -1191,7 +1191,7 @@ modulo constants by the \(m=0\) part of the preceding theorem. The raw
 quadratic coordinate is a multiple of \(\eta_1\) and is counted separately.
 The only discarded constant from a rational moving kernel combination
 of the unnormalized \(B_u\)'s is a rational multiple of \(\pi i\);
-after multiplying by \(-h/n\) it belongs to the monodromy line of the
+after multiplying by \(h/n\) it belongs to the monodromy line of the
 character lemma.
 
 For clarity, specialization preserves this calculation for the finite
@@ -1228,6 +1228,160 @@ specified half range have pairwise disjoint pole sets, including
 when the signs differ. Such finite families are therefore independent
 even at nonprimitive slopes.
 \end{remark}
+
+\subsection{The complete stationary and moving Tate grid}
+\begin{theorem}[Exact finite rank algorithm for the full Tate grid]
+\label{thm:tate-full-grid}
+Fix \(n\ge3\) and \(1\le h<n\). In the setting of
+Theorem~\ref{thm:tate-incidence-rank}, allow every label
+\(0\le a,b<n,\ m\in\mathbb Z\), excluding \((0,0,0)\) and \((h,0,1)\).
+For the moving labels \(m\ne0\), use the same signed incidence matrix
+\(M\). For the stationary labels \(m=0\), put
+\[
+ U_{a,b}=\frac{\zeta((a\tau+b)/n)-(a\eta_2+b\eta_1)/n}{2\pi i}.
+\]
+Let \(C\) be the matrix whose columns are the coefficients of
+\(v^0,\ldots,v^{K}\) of the selected \(U_{a,b}\), expanded over
+\(\mathbb Q\) in any basis of \(\mathbb Q(e^{2\pi i/n})\), where
+\(K=\lfloor[\mathrm{SL}_2(\mathbb Z):\Gamma(n)]/12\rfloor\).
+For every sufficiently high Legendre section, the joint transcendence
+degree is
+\[
+ \operatorname{rank}_{\mathbb Q}M+\operatorname{rank}_{\mathbb Q}C+
+ \operatorname{rank}_{\mathbb Q}\{(a^2,ab,am):\text{ selected raw sigma lifts}\}.
+\]
+The last lifts satisfy the hypotheses of
+Theorem~\ref{thm:primitive-horizontal-grid}. No numerical specialization
+is claimed.
+\end{theorem}
+
+\begin{proof}
+For fixed \(\tau\), moving poles and their residues are unchanged from
+Theorem~\ref{thm:tate-incidence-rank}, now with all vertical slopes.
+For \(a>0\) the constant Laurent coefficient in \(y=e^{2\pi i Z}\)
+of \(B_{a\tau/n+b/n+mZ}\) is \(-\pi i\). For \(a=0\) take a fixed
+annulus with \(|y|<1\) near one and \(|v|\) small. The \(Q\)-series
+part of the theta logarithmic derivative still has no constant
+\(y\)-coefficient, and the cotangent term has coefficient
+\(-\pi i\,\mathrm{sgn}(m)\), as follows by expanding
+\(\pi i(t+1)/(t-1)\) at \(t=0\) or \(t=\infty\) with \(t=\xi^b y^m\).
+Thus every moving incidence-kernel combination is a known rational
+multiple of \(\pi i\). This also covers \((a,b)=(0,0)\): before taking
+the finite cusp filtration multiply all test germs, including \(1\),
+by \(Z\), to remove the single simple pole at \(Z=0\) of \(B_{mZ}\).
+The injectivity argument of the preceding theorem then applies to the
+original meromorphic span by division by the nonzero germ \(z\).
+The constant-term principal part of the Serre character still vanishes:
+the test lift has small part \(z\), so \(zB_{mz}\) is holomorphic.
+This takes care of the case where the moving logarithm itself
+approaches the lattice at the cusp.
+
+The stationary functions \(U_{a,b}\) are holomorphic modular forms of
+weight one for \(\Gamma(n)\). Indeed the subtraction is the
+quasi-period map evaluated on the indicated rational period coordinates,
+so it is invariant under changing the lift by a lattice point.
+Under a change of period basis \(\gamma\in\mathrm{SL}_2(\mathbb Z)\),
+the weight-one slash operation sends \(U_{a,b}\) to the function with
+label \((a,b)\gamma\) modulo \(n\), by homogeneity of zeta and the
+quasi-period map. Every nonzero label stays nonzero, hence there are
+no poles in the upper half-plane. The same theta expansion at infinity,
+including the finite cotangent value for a horizontal nonzero label,
+shows holomorphy at all cusps. This is the usual weight-one
+torsion Eisenstein description~\cite{SprangPoincare}. In particular the explicit series,
+with \(\xi=e^{2\pi i/n}\) and \(Q=v^n\), is
+\[
+ U_{a,b}=
+ \begin{cases}
+ \displaystyle\frac an-\frac12-
+   \sum_{\ell\ge1}
+   \frac{v^{a\ell}\xi^{b\ell}-v^{(n-a)\ell}\xi^{-b\ell}}
+        {1-v^{n\ell}},& a>0,\\[6pt]
+ \displaystyle\frac{\xi^b+1}{2(\xi^b-1)}-
+   \sum_{\ell\ge1}\frac{Q^\ell(\xi^{b\ell}-\xi^{-b\ell})}
+                             {1-Q^\ell},&a=0,\ b\ne0 .
+ \end{cases}
+\]
+The bounded truncation detects every linear dependence, by the usual
+valence bound; one can see the needed normalization directly. For a
+nonzero weight-one combination, take the product of its weight-one
+translates over the left cosets of \(\Gamma(n)\) in
+\(\mathrm{SL}_2(\mathbb Z)\). It is a nonzero holomorphic modular form
+of full level and weight equal to the index. Among its factors are the
+\(n\) translations \(\tau\mapsto\tau+j\) for \(0\le j<n\),
+each with the same order in \(v\); together their order in \(Q\) equals
+that order in \(v\). Other factors have nonnegative order. The full
+level valence bound therefore rules out order in \(v\) exceeding \(K\).
+
+There is no nontrivial mixing with the raw \(\eta_1\) direction or
+constant terms. After taking moving residues, only a constant remains
+from the moving labels, and the term \(\eta_1 Z\) separates by varying
+\(Z\). If a stationary modular combination \(f\) satisfies
+\(f+\alpha\eta_1=C_0\) for constants, use
+\(\gamma=\left(\begin{smallmatrix}1&0\\ n&1\end{smallmatrix}\right)\)
+in \(\Gamma(n)\). Then \(f(\gamma\tau)=(n\tau+1)f(\tau)\) and
+\(\eta_1(\gamma\tau)=(n\tau+1)^2\eta_1(\tau)-2\pi i n(n\tau+1)\).
+Comparison as \(\mathrm{Im}\,\tau\to\infty\), where \(\eta_1\) has
+nonzero limit, first forces \(\alpha=0\) from the quadratic term and
+then \(C_0=0\). In translating back to the Serre characters,
+the completion adds only rational multiples of \(2\pi i\), and
+moving kernel constants are rational multiples of \(\pi i\).
+Multiplication by \(h/n\) puts these in the monodromy line.
+The raw quadratic coefficient is accounted for separately, and the
+two raw linear coefficient directions have just been separated.
+The character lemma now gives the formula.
+\end{proof}
+
+\begin{corollary}[A primitive basis for every stationary level]
+For the complete stationary \(n\)-torsion grid, \(n\ge3\), the
+stationary term in Theorem~\ref{thm:tate-full-grid} is
+\[
+  \frac{n^2}{2}\prod_{\ell\mid n,\ \ell\ {\rm prime}}(1-\ell^{-2}).
+\]
+A basis consists of one representative modulo sign for each primitive
+pair \((a,b)\), meaning \(\gcd(a,b,n)=1\).
+\end{corollary}
+
+\begin{proof}
+For independence, suppose there were a rational relation among these
+modular forms. Slash by any integral change of period basis, and take
+the imaginary part of the constant coefficient at infinity. By the
+displayed Fourier formula only the horizontal labels contribute:
+nonhorizontal constant coefficients are rational and real. The
+horizontal labels among the primitive pairs are the unit multiples
+of \((0,1)\), and their constants are a common nonzero imaginary
+multiple of \(\cot(\pi b/n)\). Okada's extension of Chowla's theorem
+gives rational independence up to sign for these unit cotangents
+at every \(n>2\) (see Gun--Murty--Rath~\cite[Lemma~1]{GunMurtyRathCot}).
+Consequently every coefficient in that primitive direction vanishes.
+The orbit of \((0,1)\) under \(\mathrm{SL}_2(\mathbb Z)\) modulo \(n\)
+contains every primitive pair, since any primitive row modulo \(n\)
+completes to a determinant-one matrix and reduction is surjective.
+Thus all the proposed coefficients vanish.
+
+For spanning use the multiplication identity
+\(\sum_{[p]s=r}U_s=p\,U_r\) for each prime \(p\mid n\) whenever all
+the inverse images lie in \(E[n]\) and \(r\ne0\).
+To see it directly, extend the completed zeta to
+\(z=x+y\tau\) by subtracting \(x\eta_1+y\eta_2\).
+The difference between the sum over translations by \(E[p]\)
+and \(p\) times the completed zeta of \(pz\) is elliptic and odd;
+their simple poles and residues agree and their antiholomorphic
+derivatives agree, so the difference is holomorphic and hence zero.
+At a deficiency in the \(p\)-part of the order of \(r\), if that
+part is nontrivial, all inverse images raise it by a factor of \(p\)
+and preserve the orders at the other primes. If the \(p\)-part is
+trivial, all but one inverse image have order divisible by \(p\).
+The exception is the permutation \(r\mapsto [p]^{-1}r\) on the
+prime-to-\(p\) torsion. On each finite orbit the equations can be
+solved over \(\mathbb Q\) modulo the higher-order span:
+\(pI\) minus the permutation is invertible (on an orbit of
+length \(j\), its determinant is \(p^j-1\)).
+Descending induction at each prime, without changing the orders at
+other primes, now expresses all nonzero torsion labels in the
+primitive span. Finally primitive pairs have the stated cardinality
+before dividing by two for sign, which has no fixed primitive
+pair when \(n>2\).
+\end{proof}
 
 \subsection{A numerical benchmark at complex-multiplication moduli}
 Let \(L=\mathbb Z\Omega+\mathbb Z\Omega\tau\) have algebraic invariants and
@@ -5187,6 +5341,9 @@ M.~J. Mossinghoff, V.~V. Starichkova and T.~S. Trudgian,
 \emph{Explicit lower bounds on $|L(1,\chi)|$},
 \url{https://arxiv.org/abs/2107.09230}.
 
+\bibitem{GunMurtyRathCot} S. Gun, M. R. Murty, and P. Rath,
+\emph{On a conjecture of Chowla and Milnor}, Canad. J. Math. 63
+(2011), 1328--1344.
 \end{thebibliography}
 
 \end{document}

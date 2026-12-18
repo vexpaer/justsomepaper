@@ -22,16 +22,21 @@ For every sampling length `m ≥ 2`, the squared-Frobenius inequality holds in a
 
 Cycle-edge matrices supply indefinite counterexamples at `n = m ≥ 3` and `n = m + 1, m ≥ 9`; they do not give PSD counterexamples. See Section 6 and the [independent exact replay](verify_local_orders.py).
 
+## Global all-order spin-factor extension (December 18)
+
+For every `n ≥ m ≥ 2`, the inequality holds globally for orthogonal Clifford generators with individual PSD parameters, and for equicorrelated Clifford generators with arbitrary nonnegative scales. The latter includes negative correlations down to `−1/(n−1)` and singular inputs. The proof uses cone positivity to control the contribution of each repeated label, even when the two-state recurrence itself has a negative entry. See Section 7 and the [exact spin-factor replay](verify_clifford_orders.py).
+
 ## Independent Replay
 
 ```bash
 python3 verify_all.py
 python3 verify_local_orders.py
+python3 verify_clifford_orders.py
 ```
 
-Requires only `sympy` and `numpy` (zero external solver or data files). The original three suites verify the symbolic trace identities, rational Sylvester/Sturm certificates, and the indefinite counterexample. The all-order audit additionally checks 96 exact matrix-polynomial recurrences, 18,125 scalar kernel cases, 231 cycle cases, and 25 small noncommuting tuples.
+Requires only `sympy` and `numpy` (zero external solver or data files). The original three suites verify the symbolic trace identities, rational Sylvester/Sturm certificates, and the indefinite counterexample. The all-order audit additionally checks 96 exact matrix-polynomial recurrences, 18,125 scalar kernel cases, 231 cycle cases, and 25 small noncommuting tuples. The spin-factor audit checks 16,800 exact words, 120 complete weighted sampling comparisons, and 11,208 direct integer Clifford matrix products.
 
 ## Scope & Open Directions
 
 - **Not formalized in Lean 4** (`未形式化`); no Lean CI workflow or badge is claimed.
-- General Schatten $p$-norms ($p \ne 2$), operator norm at $m = 4$, and arbitrary PSD tuples at $m \ge 5$ outside the proved neighborhood remain open.
+- General Schatten $p$-norms ($p \ne 2$), operator norm at $m = 4$, and arbitrary PSD tuples at $m \ge 5$ outside the proved local and spin-factor regimes remain open.

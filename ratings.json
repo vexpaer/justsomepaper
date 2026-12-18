@@ -532,15 +532,16 @@
         "E": true,
         "O": false
       },
-      "basis": "Independent exact replay confirms the order-four ncSOS and PSD-sandwich certificates and the indefinite counterexample. An all-order dimension-free local bound, exact quadratic and flat-direction quartic formulas, and the indefinite cycle obstruction add scope but do not establish unrestricted PSD orders m>=5 or other Schatten norms. Specialist E gate retained; no parent-conjecture O credit.",
+      "basis": "Independent replay confirms the order-four ncSOS and PSD-sandwich certificates. Exact local trace formulas, an indefinite cycle obstruction, and global all-order Clifford spin-factor cases with individual orthogonal parameters or equicorrelated inputs including negative correlations add scope. Arbitrary PSD orders m>=5 and other Schatten norms remain open; the specialist E gate is retained.",
       "evidence": [
         "papers/duchi-m4-frobenius-all-dimensions/paper.tex",
         "papers/duchi-m4-frobenius-all-dimensions/verify_all.py",
         "papers/duchi-m4-frobenius-all-dimensions/verify_local_orders.py",
+        "papers/duchi-m4-frobenius-all-dimensions/verify_clifford_orders.py",
         "docs/owl-rerating-2026-12-13.md"
       ],
       "assessment_date": "2026-12-18",
-      "assessment_scope": "Provisional E; the unrestricted m=4 squared-Frobenius theorem and scoped all-order results, independently replayed; no Lean formalization.",
+      "assessment_scope": "Provisional E; unrestricted m=4 squared-Frobenius plus verified local and Clifford spin-factor all-order cases; no Lean formalization.",
       "scores": {
         "difficulty": 22,
         "originality": 22,

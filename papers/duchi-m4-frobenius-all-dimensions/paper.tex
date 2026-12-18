@@ -44,7 +44,7 @@ Our proof reveals a sharp positivity dichotomy at $n=4$ versus $n \ge 5$:
 \item \textbf{$n = 4$ (General Complex PSD Matrices):} For all $d \ge 1$ and all $A_1,A_2,A_3,A_4 \succeq 0$, the inequality $6 S_{\mathrm{all}} \ge 64 S_{\mathrm{dist}}$ holds via an explicit, zero-slack, dimension-free PSD-weighted degree-$4$ trace ncSOS identity combining $14$ degree-$4$ blocks (max size $4$) with only four scalar $1 \times 1$ PSD-sandwich terms $\frac{1}{4}, 13, \frac{21}{4}, 109$ of the form $\|A_i^{1/2} F_3(A) A_i^{1/2}\|_F^2$, with exact rational entries (maximum denominator $576$) certified by exact rational Sylvester minors.
 \item \textbf{Sharpness at $n = 4$:} Positivity $A_i \succeq 0$ is strictly necessary at $n=4$. At $n=4, d=3$, the entrywise-nonnegative symmetric indefinite matrices $A_1 = E_{12}+E_{21}$, $A_2 = E_{13}+E_{31}$, $A_3 = E_{23}+E_{32}$, and $A_4 = \sqrt{2/3}\,I_3$ yield an exact relative violation $(\mathrm{LHS}-\mathrm{RHS})/\mathrm{RHS} = -1/9 < 0$.
 \end{enumerate}
-All three theorems are independently verified from scratch by a standalone SymPy/NumPy verification suite (\texttt{verify\_all.py}) with zero external solver dependencies. No Lean~4 formalization is included (\emph{not formalized in Lean~4}).
+We also prove an all-order comparison for orthogonal spin factors with individual parameters and equicorrelated spin factors with arbitrary scales, including negative correlations and singular inputs. The three order-four theorems are independently verified from scratch by a standalone SymPy/NumPy verification suite (\texttt{verify\_all.py}) with zero external solver dependencies. No Lean~4 formalization is included (\emph{not formalized in Lean~4}).
 \end{abstract}
 
 \section{Introduction and Main Results}
@@ -442,6 +442,46 @@ Each edge matrix is a partial permutation. For a word, its squared Frobenius nor
 
 The exact replay in \texttt{verify\_local\_orders.py} checks the quadratic and quartic coefficients against a separate polynomial matrix recurrence, along with the cycle counts and the finite threshold examples. The graph interpretation in Proposition~\ref{prop:duchi-cycle} is for partial-permutation \emph{indefinite} matrices and the square of the Frobenius norm. The path-supported PSD constructions for the expected \emph{operator} norm reported in \href{https://arxiv.org/abs/2611.07649}{Liu, arXiv:2611.07649} are a different claim and do not imply either the local bound or these walk counts.
 
+\section{Global all-order inequalities in spin factors}\label{sec:clifford-orders}
+
+Unlike the local result, the following comparison imposes no smallness condition on the departure from a common matrix, even for singular inputs. Let $\gamma$ be a real-linear map from a real Euclidean space to traceless Hermitian $d\times d$ matrices with
+\[
+\gamma(u)\gamma(v)+\gamma(v)\gamma(u)=2\langle u,v\rangle I.
+\]
+Such spin factors can be obtained from anticommuting Hermitian Clifford generators. For a word, start at $I$ and run the sandwiches $X\mapsto A_i X A_i$ in word order: the final trace is the squared Frobenius norm of the word product, by cyclicity (or by taking its adjoint). With $A=aI+b\gamma(u)$, $\|u\|=1$, $a\ge b\ge0$, write the current element as $sI+\gamma(v)$, and put $c=a^2+b^2$, $d_0=2ab$, $e=a^2-b^2$. The Clifford relations give
+\begin{equation}\label{eq:spin-update}
+s'=cs+d_0\langle u,v\rangle,\qquad
+v'=ev+\bigl(d_0s+2b^2\langle u,v\rangle\bigr)u .
+\end{equation}
+In particular the trace is $d s$. The cone $s\ge\|v\|$ is preserved: $s'\ge0$, and direct decomposition along $u$ gives $(s')^2-\|v'\|^2=e^2(s^2-\|v\|^2)$. The coefficient of $u$ in the second update is nonnegative since $\langle u,v\rangle\ge-s$ and $d_0\ge2b^2$. Consequently, starting from $I$, one can keep a nonnegative coefficient for every label in the expansion $v=\sum_j w_j u_j$ even if some inner products are negative. Independence of the $u_j$ is not needed: the update specifies the coefficients.
+
+\begin{theorem}[Global spin-factor comparison]\label{thm:clifford-orders}
+For any $n\ge m\ge2$, the squared-Frobenius inequality \eqref{eq:duchi-general} holds in either of these cases.
+\begin{enumerate}
+\item $A_i=a_i I+b_i\gamma(u_i)$, with $a_i\ge b_i\ge0$ and orthonormal $u_i$, allowing arbitrary individual parameters.
+\item $A_i=t_i(aI+b\gamma(u_i))$, with $t_i\ge0$, $a\ge b\ge0$, $\|u_i\|=1$, and $\langle u_i,u_j\rangle=\rho$ for all $i\ne j$. This includes the full feasible range $-1/(n-1)\le\rho\le1$.
+\end{enumerate}
+In the first case equality requires $b_i=0$ for all $i$ and all $a_i$ equal. In the second case it is strict if $b>0$, $\rho<1$, and some $t_i>0$; otherwise equality is the scalar Maclaurin equality (or all products are zero).
+\end{theorem}
+\begin{proof}
+For the orthogonal family the scalar after a word $w$ is at least $\prod_{i\in w}(a_i^2+b_i^2)$ by \eqref{eq:spin-update} and $w_i\ge0$, and is exactly that product for distinct labels because the incoming label has coefficient zero. Apply Maclaurin's inequality to the nonnegative numbers $a_i^2+b_i^2$. If $b_i>0$, the all-$i$ word has strictly greater scalar than the baseline, starting at the second sandwich and retaining the strict inequality thereafter. Otherwise this is the usual scalar comparison.
+
+For the equicorrelated family first remove the scales $t_i$. Let $T=\sum_j w_j$. For entry label $i$ we have $\langle u_i,v\rangle=\rho T+(1-\rho)w_i$. Thus the unscaled iteration is
+\[
+\binom{s'}{T'}=M\binom{s}{T}+(1-\rho)w_i\binom{d_0}{2b^2},
+\qquad M=\begin{pmatrix}c&d_0\rho\\d_0&e+2b^2\rho\end{pmatrix}.
+\]
+All-distinct words give exactly $B_m=(M^m)_{11}\ge0$. Although $M$ can have negative entries, the first component of $M^k(d_0,2b^2)^{\mathsf T}$ is nonnegative for every $0\le k\le n-1$. To see this, realize $k+1$ unit vectors of pairwise inner product $\rho$ by their Gram matrix, which is positive semidefinite since $1-\rho\ge0$ and $1+k\rho\ge0$. Start the spin-coordinate recurrence from $(s,v)=(d_0,2b^2u_0)$ and sandwich along the remaining $k$ labels once each. These labels are unused, so their aggregate recurrence is exactly $M$, while the initial element is in the preserved cone $s\ge\|v\|$. This argument takes place in the auxiliary Euclidean spin coordinates and does not require new physical directions in the given matrix space. Unrolling the original recurrence now gives
+\[
+s_m=B_m+(1-\rho)\sum_{t=1}^m w_{i_t}^{(t-1)}
+\left[M^{m-t}\binom{d_0}{2b^2}\right]_1\ge B_m.
+\]
+Multiply wordwise by $\prod_{t=1}^m t_{i_t}^2$. The with-replacement expectation is at least $d B_m(\frac1n\sum_i t_i^2)^m$, and the distinct expectation is exactly $d B_m e_m(t_1^2,\ldots,t_n^2)/\binom{n}{m}$. Maclaurin proves the claim. If $b>0$, $\rho<1$, and $t_i>0$, the final forcing term in the all-$i$ word is strictly positive because $w_i^{(m-1)}>0$ and $d_0>0$, proving strictness even when $B_m=0$. If $b=0$ or $\rho=1$, the unscaled inputs coincide and the scalar equality criterion applies when the common matrix is nonzero.
+\end{proof}
+
+The separate replay \texttt{verify\_clifford\_orders.py} checks exact rational recurrences at positive, zero and negative correlations, complete weighted sampling means, and direct integer Clifford matrix products. The theorem concerns the squared Frobenius norm and does not establish the operator-norm conjecture or the arbitrary PSD case at all orders.
+
+
 \section{Independent Verification and Open Directions}
 
 The standalone Python script \texttt{verify\_all.py} (requiring only \texttt{sympy} and \texttt{numpy}, with zero external solver or data dependencies) independently verifies all three theorems in approximately $7$ seconds:
@@ -453,7 +493,7 @@ The standalone Python script \texttt{verify\_all.py} (requiring only \texttt{sym
 
 \paragraph{Formalization status.} No Lean~4 formalization is included (\emph{not formalized in Lean~4}).
 
-\paragraph{Open directions.} Two natural extensions remain open: (i) extending Duchi's $m=4$ conjecture from the squared Frobenius norm $\|\cdot\|_F^2$ to general Schatten $p$-norms ($p \ne 2$) and the operator norm, and (ii) resolving arbitrary PSD tuples at $m \ge 5$ outside the local regime of Section~\ref{sec:local-orders} under $\|\cdot\|_F^2$ via higher-degree $S_n$-equivariant trace ncSOS.
+\paragraph{Open directions.} Two natural extensions remain open: (i) extending Duchi's $m=4$ conjecture from the squared Frobenius norm $\|\cdot\|_F^2$ to general Schatten $p$-norms ($p \ne 2$) and the operator norm, and (ii) resolving arbitrary PSD tuples at $m \ge 5$ outside the established local and spin-factor regimes of Sections~\ref{sec:local-orders} and~\ref{sec:clifford-orders} under $\|\cdot\|_F^2$ via higher-degree $S_n$-equivariant trace ncSOS.
 
 \begin{thebibliography}{9}
 

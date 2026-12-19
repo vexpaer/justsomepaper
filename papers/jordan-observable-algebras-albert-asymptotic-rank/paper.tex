@@ -2933,14 +2933,15 @@ The sharp ratio is \(c+aP_*(\lambda)\). For some \(\lambda_0>0\),
  P_*(\lambda)=
  \begin{cases}
  \dfrac{(3-\lambda)\sqrt{3-2\lambda-\lambda^2}}{3-2\lambda},
-             &0\le\lambda<\lambda_0,\\
+             &0\le\lambda<\lambda_0\ \text{or}\ 4/15\le\lambda\le3/5,\\
+ 1+\sqrt{1-(1+\lambda)^2/4},&3/5\le\lambda\le1,\\
  1,          &1\le\lambda\le\sqrt3,\\
  \dfrac{\sqrt{(9-\lambda^2)(\lambda^2-1)}}{2\lambda},
              &\sqrt3\le\lambda<3,\\
  0,          &\lambda\ge3 .
  \end{cases}
 \]
-The intermediate range \(\lambda_0\le\lambda<1\) is not evaluated here.
+The range between the neighborhood of zero and \(4/15\) is not evaluated here.
 For integer \(a,c>0\) with odd \(k=3a+c=2m+1\), this sector
 cannot improve the three-site benchmark in
 Proposition~\ref{prop:odd-three-sites}.
@@ -3056,6 +3057,87 @@ of \(h(1-s)+2\sqrt{(5/4-k_0)s^2+(k_0-1/2)s+1/4}\).
 Its interior minimum near \(\lambda=0\) is
 \(4h(2-k_0)/(5-4k_0)\), giving the first formula.
 
+We next prove the two branches between \(4/15\) and \(1\). Take the closest
+pair of planar directions, write it as \((k,h),(k,-h)\), where
+\(x=k^2\), \(h=\sqrt{1-x}\), and write the third direction as
+\((-\cos\theta,\sin\theta)\). Put \(K=(1+\lambda)/2\) and \(c_0=K(1-K)\).
+For \(\lambda<1\) the directions cannot lie in a closed semicircle:
+the extreme pair sums towards its bisector and has nonnegative dot product
+with the remaining direction, so the resultant norm would be at least 1.
+Thus with \(\alpha=\arccos k\) the other two circular gaps
+\(\pi-\alpha\pm\theta\) are at least \(2\alpha\), so
+\(|\theta|\le\pi-3\alpha\). The resultant equality gives
+\[
+ k\cos\theta=x+c_0,\qquad K/2\le x\le K^2.
+\]
+The upper bound follows from \(\cos\theta\le1\); the lower bound follows
+from \(\cos\theta\ge-\cos(3\alpha)=3k-4k^3\), since then
+\(\lambda\le4x-1\).
+
+Let \(s\) be the third radius. The paired side is at least \(h(1-s)\).
+Reflect the difference from the third vertex to the second paired vertex
+across the pair bisector. The norm of the sum with the first difference
+then bounds the sum of those two side lengths from below; its components
+are \(k(1-s)+2s\cos\theta\) and \(h(1-s)\). Consequently for
+\(\tau=s/(1-s)\), \(b=x+c_0\), \(C=b^2/x\), the perimeter is at least
+\[
+ \frac{h+\sqrt{1+4b\tau+4C\tau^2}}{1+\tau}.
+\]
+The case \(s=1\) follows by continuity. Write \(P_0\) for the proposed
+value in the respective branch. Since \(0<P_0-h\le1\), squaring reduces
+the desired lower bound to \(A\tau^2+2B\tau+D\ge0\), where
+\[
+ A=4C-P_0^2,\qquad B=2b-P_0(P_0-h),\qquad D=1-(P_0-h)^2 .
+\]
+Here \(A>0\) follows from monotonicity of \(C=x+2c_0+c_0^2/x\)
+for \(x\ge K/2\ge c_0\) and the endpoint check below. If \(B\ge0\)
+there is nothing more to prove. Otherwise, direct cancellation shows
+\(AD\ge B^2\) is equivalent to
+\[
+ P_0\le T(x):=\frac{4\sqrt{1-x}(x+c_0)(x+2c_0)}
+                         {(1+4c_0)x+4c_0^2}.
+\]
+On \([K/2,K^2]\), \(T\) first increases and then decreases, allowing
+a monotone restriction of either kind. Indeed, with
+\(d_0=4c_0^2/(1+4c_0)\), the numerator of its logarithmic derivative
+after multiplication by \(2(1-x)(x+c_0)(x+2c_0)(x+d_0)\) is
+\[
+ -3x^3+(2-5d_0-3c_0)x^2+(4d_0-9c_0d_0+2c_0^2)x
+             +6c_0d_0-4c_0^2-2c_0^2d_0 .
+\]
+For \(0<c_0\le1/4\) it has coefficient signs \(-,+,+,-\).
+The derivative is positive at \(K/2\) by the endpoint check, and is
+negative near 1. Descartes' rule therefore allows only one sign
+change beyond \(K/2\). The limiting case \(K=1\) is already covered
+by the other regime.
+
+The endpoint checks are \(4C(K/2)>P_0^2\), \(T'(K/2)>0\),
+and \(T(K/2)>P_0\), on \(19/30\le K<1\). For reproducibility, the
+numerators and denominators of these rational sign tests have
+nonnegative Bernstein coefficients on the indicated rational intervals,
+with positive minimum, as checked by the accompanying exact script.
+Specifically, with \(L=T(K/2)^2\), \(M=2K(3-2K)^2\), and \(z=2-K^2\),
+use \(L-P_0^2\) and \(M-P_0^2\) on \([19/30,4/5]\). On
+\([4/5,1]\) use \(L-z\), \((L-z)^2-4(1-K^2)\), and the two
+analogues with \(M\). These are sufficient because each squaring
+has a positive left-hand difference.
+
+When \(K\le4/5\), substitution gives \(T(K^2)=P_0\), so the endpoint
+minimum of \(T\) proves the lower bound. When \(K\ge4/5\), take
+\(P_0=1+h_0\), \(h_0=\sqrt{1-K^2}\), and \(r=h-h_0\). Then
+\(B=\lambda-h_0+r(1-3h_0-2r)\), a concave quadratic with
+\(B(0)\ge0\). The negative-\(B\) portion, if nonempty, is an
+interval adjacent to \(x=K/2\); at its right endpoint \(B=0\)
+and \(AD\ge0\), giving \(T\ge P_0\) there. The same endpoint
+minimum proves the claim throughout this interval.
+Equality is attained in the infimum by the symmetric pair at
+\(k=K,\theta=0\) and equal paired radii. The one-radius convex
+expression above has an interior minimizer for \(K<4/5\):
+its derivative at 0 is \(2K-1-h_0<0\) and at 1 is positive.
+Completing the square gives \(4h_0(2-K)/(5-4K)\).
+For \(K\ge4/5\) that derivative is nonnegative and the infimum
+occurs at \(s=0\), giving \(1+h_0\).
+
 For the odd integer exclusion when \(c<a\), set \(d=a-c\).
 The median inequality gives, in each row,
 \(\sum_{j\ne i}a(1-\cos\theta_{ij})/2\ge(3a-c)/2=a+d/2\).
@@ -3143,7 +3225,7 @@ For $|\Psi_{M_n(\C)^+}\rangle$, $|\Psi_{\Sym_n(\C)}\rangle$, and $|\Psi_{\Herm_n
 \section{Independent Verification}
 The separate audit \texttt{verify\_higher\_graph\_auxiliary.py} checks the even-order balanced-cut weights and rational odd-order parity identities. These finite fixtures do not replace the continuous CAT(0) argument. The separate audit \texttt{verify\_weighted\_median.py} checks the scalar angular inequality and the weighted sign-rounding arithmetic with exact comparisons. The separate audit \texttt{verify\_odd\_three\_sites.py} checks exact radical comparisons for the three-site formula and its endpoint cases. The numerical audit \texttt{verify\_median\_three\_directions.py} separately compares the constrained planar resultant with the piecewise-trigonometric support function of CAT(1) circles. The finite audit is not used to prove Proposition~\ref{prop:median-three-directions}.
 
-\noindent\texttt{verify\_equal\_direction\_atom.py} checks the local symbolic identities, Gram endpoint arithmetic, and numerical planar probes for Corollary~\ref{cor:equal-direction-atom}.
+\noindent\texttt{verify\_equal\_direction\_atom.py} checks the local symbolic identities, Gram endpoint arithmetic, and numerical planar probes for Corollary~\ref{cor:equal-direction-atom}. The exact Bernstein endpoint tests for its additional regimes are replayed by \texttt{verify\_median\_atom\_bernstein.py}.
 
 The exact arithmetic audit \texttt{verify\_graph\_auxiliary.py} checks the common matching primal and dual allocations and the squared-distance cosine comparison. The continuous budget theorem is proved analytically above.
 

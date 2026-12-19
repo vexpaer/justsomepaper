@@ -2793,6 +2793,138 @@ spectral triangle.
 \end{proof}
 
 
+\begin{proposition}[Euclidean reduction with a median atom]\label{prop:median-three-directions}
+Let \(o\) be a weighted geometric median in a complete CAT(0) space.
+Suppose the positive-radius sites have at most three tangent directions
+at \(o\), and allow arbitrary weight \(c\ge0\) at \(o\) itself.
+There is a configuration in \(\mathbb R^3\), with the same weights and
+radii and median at the origin, whose pair distances do not exceed
+the original pair distances between distinct direction classes.
+The Euclidean sum of weighted pair distances is at most the original
+sum, including the case of several sites on any single direction.
+In particular the infimum of the ratio in Proposition~\ref{prop:odd-three-sites}
+over such configurations is unchanged by restricting to Euclidean space.
+After replacing each direction class by one site at its weighted mean
+radius, the infimum is the compact optimization
+\[
+ c+\min\ \sum_{i<j}a_i a_j
+     \sqrt{r_i^2+r_j^2-2r_i r_jG_{ij}},\qquad
+ r_i\ge0,\quad \sum_i a_i r_i=1,\quad
+ G\succeq0,\quad G_{ii}=1,\quad a^TGa\le c^2,
+\]
+where \(a_i\) are the fixed positive weights of the at most three
+groups. Coincidence and zero radii in this display are allowed as limits
+of the labeled groups; this does not assert an optimizer with exactly
+three distinct directions.
+\end{proposition}
+
+\begin{proof}
+Pass to the completed CAT(0) tangent cone at the median, in which the
+logarithm map preserves all radii and does not increase distances.
+If \(u_i\) are its distinct occupied directions and \(a_i\) their
+total weights, first variation says
+\[
+     \sum_i a_i\cos\angle(u_i,v)\le c
+     \quad\text{for every unit direction }v .
+\]
+This follows by differentiating the distance sum along rays, since
+the atom at the apex contributes derivative \(c\); validity extends
+to completed directions by continuity. Conversely, this condition
+certifies a median at the apex in a cone, by convexity of distances
+on rays. For a Euclidean placement the condition is precisely
+\(\|\sum_i a_i u_i\|\le c\).
+We show that the directions can be replaced by Euclidean unit
+vectors with angles no larger and satisfying this norm bound.
+
+First, if the three angles satisfy the usual triangle inequalities
+and have perimeter at most \(2\pi\), their cosine matrix is positive
+semidefinite. In fact its determinant is
+\(4\sin s\prod_{i=1}^3\sin(s-\theta_i)\) for
+\(s=\tfrac12\sum_i\theta_i\), and the principal minors of order two
+are nonnegative. This also treats one or two directions by taking
+the corresponding smaller matrix. Let \(A=\sum_i a_i\) and consider
+the probability measure with masses \(a_i/A\) on the unit sites
+of the original cone. The minimum of the squared-distance average
+is \(1-(\max(0,\sup_v\sum_i a_i\cos\angle(u_i,v))/A)^2\), by
+minimizing explicitly over the radial coordinate on each ray.
+The CAT(0) variance inequality at the squared-distance barycenter
+bounds this minimum above by half the average squared pair distance:
+apply the variance inequality at each of the unit sites and average.
+The latter half-average is \(1-a^TGa/A^2\) for the cosine matrix
+\(G\). Hence \(a^TGa\le c^2\), and its Euclidean Gram realization
+does not need to change the angles.
+
+Otherwise the angular perimeter is greater than \(2\pi\).
+Place the three labeled unit vectors cyclically on a Euclidean
+circle, with gaps \(\phi_{12},\phi_{23},\phi_{31}\) summing to
+\(2\pi\) and each in \([0,\theta_{ij}]\). This compact set is
+nonempty because the sum of the upper bounds exceeds \(2\pi\).
+Minimize the length of the Euclidean resultant \(R\) on this set.
+If \(R=0\), the conclusion follows. If all gaps are positive,
+a gap equal to \(\pi\) is necessarily tight, which means
+\(\phi_{ij}=\theta_{ij}\). With no tight gap, independent small
+rotations show by stationarity that every vector is parallel to
+the nonzero resultant, impossible for three positive, nontight
+gaps. With one tight gap, say \(12\), let \(V=a_1u_1+a_2u_2\).
+If \(V=0\) then the pair has equal weights and opposite unit vectors.
+The third vector lies in the open complementary semicircle; rotating
+the first vector toward the second strictly decreases the norm to
+first order, a contradiction. If \(V\ne0\), free rotation of the
+third direction at a minimum forces \(u_3=-V/\|V\|\). The tight
+angle is then strictly below \(\pi\), since at \(\pi\) this alignment
+would give a zero gap. If \(a_3>\|V\|\), decrease the tight angle
+slightly and keep the third vector opposite the continuously varying
+\(V\). The other gaps remain admissible and \(\|V\|\) strictly
+increases, reducing the norm. Thus \(\|V\|\ge a_3\).
+Use the direction of \(V\) on the original tight spherical arc:
+the first pair contributes exactly \(\|V\|\) and the third at least
+\(-a_3\). The first-variation bound shows \(\|R\|\le c\).
+
+With two tight gaps, relabel so that \(12,23\) are tight and place
+the three angles at \(0,\alpha,\alpha+\beta\), respectively.
+Rotating the first vector forward and the third backward (each
+reducing a tight gap and increasing the slack gap) yields
+\(R\cdot u_1^\perp\ge0\) and \(R\cdot u_3^\perp\le0\),
+where \(u^\perp\) is a positive quarter-turn. Neither tight gap can
+equal \(\pi\) here: for \(\alpha=\pi\) the first condition fails
+when \(0<\beta<\pi\), and the other case follows by reversal.
+The polar angle \(\psi\in[0,\pi]\) of \(R\) therefore satisfies
+\(\alpha+\beta-\pi\le\psi\le\pi\).
+In the original cone choose the direction at this parameter along
+the two concatenated tight spherical arcs. Its distances to the
+three directions are at most
+\(\psi, |\psi-\alpha|, \alpha+\beta-\psi\), respectively,
+by the triangle inequality along the arcs. All three displayed
+angles are in \([0,\pi]\); their cosine-weighted sum is \(\|R\|\).
+First variation again bounds the norm by \(c\).
+
+Finally, a zero gap forces the other two gaps to be \(\pi\).
+If the coincident pair dominates the opposite vector, rotate the
+coincident vectors slightly toward that vector on opposite sides,
+using angles with equal weighted sine components. Their resultant
+shrinks strictly, and the previously zero gap is smaller than its
+positive upper bound (the original directions are distinct).
+Thus this is not a nonzero minimizer unless the opposite vector
+dominates, in which case the corresponding original direction has
+both other angles \(\pi\) and certifies \(\|R\|\le c\).
+These cases exhaust the compact constraint set.
+
+Reduced angles lower all cross-class hinge distances at any fixed
+radii, whereas the atom and all within-direction radii are unchanged.
+To reduce to one site per group, keep the median and replace its
+radii by the weighted mean radius; the first-variation condition
+is independent of radii. For two groups the intersite distance is
+the norm of a linear function of the pair of radii, hence is jointly
+convex. Weighted Jensen lowers the cross-group distance sum;
+the whole within-group distance is a nonnegative surplus. The
+weighted distance sum at the origin is unchanged. Normalizing it
+to one gives the displayed optimization by taking the Gram matrix
+of the Euclidean unit directions. Allowing zero in the normalized
+radii is justified by positive-radius approximation, keeping the
+directions and first-variation certificate fixed. This proves the
+claimed restriction without determining the unrestricted odd ratio.
+\end{proof}
+
 \begin{corollary}[A rectangular budget bound in every order]
 \label{cor:high-order-rectangular}
 Let $a$ be any feasible arbitrary-auxiliary budget and discard
@@ -2855,7 +2987,7 @@ For $|\Psi_{M_n(\C)^+}\rangle$, $|\Psi_{\Sym_n(\C)}\rangle$, and $|\Psi_{\Herm_n
 \end{corollary}
 
 \section{Independent Verification}
-The separate audit \texttt{verify\_higher\_graph\_auxiliary.py} checks the even-order balanced-cut weights and rational odd-order parity identities. These finite fixtures do not replace the continuous CAT(0) argument. The separate audit \texttt{verify\_weighted\_median.py} checks the scalar angular inequality and the weighted sign-rounding arithmetic with exact comparisons. The separate audit \texttt{verify\_odd\_three\_sites.py} checks exact radical comparisons for the three-site formula and its endpoint cases.
+The separate audit \texttt{verify\_higher\_graph\_auxiliary.py} checks the even-order balanced-cut weights and rational odd-order parity identities. These finite fixtures do not replace the continuous CAT(0) argument. The separate audit \texttt{verify\_weighted\_median.py} checks the scalar angular inequality and the weighted sign-rounding arithmetic with exact comparisons. The separate audit \texttt{verify\_odd\_three\_sites.py} checks exact radical comparisons for the three-site formula and its endpoint cases. The numerical audit \texttt{verify\_median\_three\_directions.py} separately compares the constrained planar resultant with the piecewise-trigonometric support function of CAT(1) circles. The finite audit is not used to prove Proposition~\ref{prop:median-three-directions}.
 
 The exact arithmetic audit \texttt{verify\_graph\_auxiliary.py} checks the common matching primal and dual allocations and the squared-distance cosine comparison. The continuous budget theorem is proved analytically above.
 

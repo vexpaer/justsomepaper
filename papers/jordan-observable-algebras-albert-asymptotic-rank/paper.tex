@@ -3251,6 +3251,97 @@ Finally \(k/2+1/2=m+1>\sqrt{m^2-1/4}+\sqrt3/2\),
 which finishes the exclusion.
 \end{proof}
 
+\begin{proposition}[Unequal direction weights at high median mass]
+\label{prop:unequal-direction-atom}
+For any three positive off-median weights \(a_i\), set
+\(A=\sum_i a_i\), \(m=\min_i a_i\), \(b=A-m\), and \(\kappa=mb\).
+In Proposition~\ref{prop:median-three-directions}, the sharp ratio is
+\[
+ \begin{cases}
+ c+m,& A-2m\le c\le\sqrt{A(A-2m)},\\
+ c+\kappa\sin\theta/c,&\sqrt{A(A-2m)}\le c<A,\quad
+     \cos\theta=(c^2-b^2-m^2)/(2bm),\\
+ c,&c\ge A.
+ \end{cases}
+\]
+The first two regimes can be attained as infima by merging the
+two groups other than a minimum-weight group.
+\end{proposition}
+
+\begin{proof}
+For a triangle with sides \(d_{ij}=\ell_i+\ell_j\), \(\ell_i\ge0\),
+put \(w_{ij}=a_i a_j\), \(k_i=a_i(A-a_i)\),
+\(E=\sum_{i<j}w_{ij}d_{ij}^2\) and \(D_4=\sum_{i<j}w_{ij}d_{ij}^4\).
+Then \(\min k_i=\kappa\), and the Euclidean triangle inequality
+on the weighted side vector gives
+\((\sum w_{ij}d_{ij})^2\ge\kappa E\): the \(i\)-th cut ray has
+linear sum \(k_i\) and Euclidean norm \(\sqrt{k_i}\).
+We also have the quartic inequality
+\[
+ E^2-\kappa D_4\ge
+ 4a_1a_2a_3(A+m)(\ell_1+\ell_2+\ell_3)\ell_1\ell_2\ell_3 .
+\]
+Compare coefficients: those of \(\ell_i^4\) and \(\ell_i^3\ell_j\)
+are \(k_i(k_i-\kappa)\) and \(4w_{ij}(k_i-\kappa)\).
+For \(\ell_i^2\ell_j^2\) the coefficient divided by two is
+\(3u^2+u(v+w-3\kappa)+vw\), where
+\(u=w_{ij},v=w_{ik},w=w_{jk}\).
+If \(\kappa=u+v\), it reduces to \(w(u+v)-2uv\ge0\) since
+\(w\ge\max(u,v)\), and the case \(u+w\) is symmetric.
+If \(\kappa=v+w\), the polynomial is increasing for
+\(u\ge\max(v,w)\) and nonnegative at that endpoint.
+Finally, the coefficient of \(\ell_i^2\ell_j\ell_k\) is
+\(4a_1a_2a_3(A+a_i)\), giving the asserted right side.
+
+For \(c<A\) we can impose equality in the resultant bound and
+use a Gram matrix of rank at most two, by the same saturation
+and extreme-point argument as above (with weights \(a_i\)).
+In the plane set \(R=\sum a_i u_i\),
+\(S=\sum a_i u_i u_i^\mathsf T\), \(p=\det S\) and
+\(C_0=\det(S-RR^\mathsf T/A)\).
+Apply the quartic bound to the unit-direction triangle:
+\(E=A^2-c^2\) and \(p=E-D_4/4\).
+The covariance determinant is \(a_1a_2a_3/A\) times
+the squared cross product of two sides. By Heron's formula
+it equals \(4a_1a_2a_3(\sum\ell_i)\ell_1\ell_2\ell_3/A\).
+Hence
+\[
+ p\ge p_0+\frac{A(A+m)}{4\kappa}C_0,\qquad
+ p_0=E-\frac{E^2}{4\kappa}.
+\]
+In the second regime \(0<E\le2Am\le3\kappa\), so \(p_0>0\).
+The weighted squared pair sum of the radial sites is the
+quadratic form of \(AI-H\) on \((\sqrt{a_i}r_i)_i\), with
+\(H=\operatorname{diag}(\sqrt a)G\operatorname{diag}(\sqrt a)\).
+Its inverse is \(I/A+H^2/(Ap)\), since the two positive eigenvalues
+of \(H\) have sum \(A\) and product \(p\).
+Cauchy--Schwarz with \(\sum a_i r_i=1\) gives squared pair sum at
+least \(p/(c^2+C_0)\): for \(z=(\sqrt{a_i})_i\),
+\(z^\mathsf T H^2z=R^\mathsf T SR\), and
+\(C_0=p-R^\mathsf T( A I-S)R/A\).
+Now \(c^2 A(A+m)/(4\kappa)\ge A^4/(12\kappa)\ge\kappa\ge p_0\),
+using \(m\le A/3\) and \(\kappa\le A^2/4\).
+The squared pair sum is therefore at least \(p_0/c^2\), and the
+weighted triangle bound gives off-atom contribution
+\(\sqrt{\kappa p_0}/c=\kappa\sin\theta/c\).
+
+For the upper bound merge the two groups of total weight \(b\).
+With radii \(r,s\) on the merged and singleton rays, the objective
+is \(bm\sqrt{r^2+s^2-2rs\cos\theta}\) and \(br+ms=1\).
+The unconstrained minimizing radii are proportional to
+\((b+m\cos\theta,m+b\cos\theta)\), which are nonnegative
+in the second regime, and give the stated value.
+For the first regime monotonicity of the off-atom optimum in
+\(c\) bounds it below by its value \(m\) at the right endpoint.
+Opposite rays with zero singleton radius attain this bound and
+are feasible because \(c\ge b-m\). If \(c\ge A\), colocating all
+groups gives off-atom value zero. For the compact formulation
+the boundary placements are allowed; limits of distinct directions
+are available by splitting the merged pair with cancelling
+weighted transverse components, slightly shrinking its resultant.
+All these statements are restricted to at most three directions.
+\end{proof}
+
 \begin{corollary}[A rectangular budget bound in every order]
 \label{cor:high-order-rectangular}
 Let $a$ be any feasible arbitrary-auxiliary budget and discard

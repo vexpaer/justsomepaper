@@ -105,3 +105,5 @@ The extended equal-direction branch holds on the entire normalized atom interval
 The exact normalized equal-direction atom range now starts at 2/25 (besides the small neighborhood of zero). The perpendicular reflection correction and rational tensor-Bernstein certificate extend the previously published 4/15 threshold. Zhou’s unrestricted odd-order question remains open.
 
 The remaining interval below normalized atom weight 2/25 now closes via a sharper rational perpendicular correction and an exact change of variables in the critical Bernstein box. This settles every equal-three-direction atom weight, not Zhou’s general odd-order question.
+
+The high-atom formula and plateau now allow three unequal direction weights. They use a quartic area-defect inequality, not the equal-weight angular calculation. The original three-direction reduction and the distinct unrestricted Zhou question retain their prior attribution and scope.

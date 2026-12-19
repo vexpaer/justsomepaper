@@ -3426,6 +3426,99 @@ larger \(c\). The off-atom value is \(b+d\), to which the ratio
 adds \(c\).
 \end{proof}
 
+\begin{proposition}[Exact atom interval for isosceles radial collapse]
+\label{prop:exact-isosceles-atom-collapse}
+For off-median direction weights \((a,b,b)\) with
+\(m=a/b\in[\sqrt3,2]\), the sharp ratio in
+Proposition~\ref{prop:median-three-directions} equals \(c+2b\)
+if and only if
+\[
+ 0\le \frac{c}{b}\le
+ c_*(m):=\frac{2(2m+\sqrt{m^2-3})}{m^2+1}-m .
+\]
+For larger atoms the sharp ratio is strictly below \(c+2b\).
+This is the exact interval on which the vertex of weight \(a\)
+globally minimizes; the formula does not evaluate the remaining
+noncollapsed branch.
+\end{proposition}
+
+\begin{proof}
+Scale to \(b=1\), writing \(c\) for the scaled atom. First take
+\(\sqrt3\le m<2\) and \(0\le c\le2-m\).
+Let \(q\) and \(h=\sqrt{1-q^2}\) be the cosine and sine of the
+half-angle between the equal-weight rays, so their directions
+are \((q,h),(q,-h)\). Feasibility is
+\((m-c)/2\le q\le(m+c)/2\). Write the opposite of the
+\(m\)-ray as \(v\), so \(\|2q e_1-mv\|\le c\).
+For a radius variation away from the \(m\)-vertex, normalize
+the sum of the two new-radius speeds to one and let \(z\) be
+their difference. The derivative from
+Proposition~\ref{prop:zero-atom-unequal-collapse} is
+\[
+ \sqrt{h^2+q^2 z^2}-2+m(qv_1+hzv_2).
+\]
+Here \(v_1\ge (m^2+4q^2-c^2)/(4mq)=\cos\psi>0\).
+For any fixed \(z\), the smallest inner product occurs at
+\(v_1=\cos\psi\), \(v_2=-\operatorname{sgn}(z)\sin\psi\):
+the function \(qx-h|z|\sqrt{1-x^2}\) is increasing for \(x>0\).
+Put \(k=mh\sin\psi\). Since \(k\le hc\le2-\sqrt3<
+(\sqrt3-1)^2\le q^2\), the minimum in \(|z|\le1\) is
+\[
+ h\sqrt{1-k^2/q^2}-2+mq\cos\psi .
+\]
+For \(h>0\) this follows from the derivative of
+\(\sqrt{h^2+q^2z^2}-k|z|\); its one-sided derivative at
+\(|z|=1\) is \(q^2-k\ge0\). The case \(h=0\) is immediate.
+
+Set \(B=(m^2-c^2)/4\) and \(t=q^2\). The last minimum
+is nonnegative if and only if
+\[
+ P(t)=(1-m^2)t^3+2(m^2-1)t^2+(2B-m^2-2B^2)t+B^2\ge0 .
+\]
+Indeed \(mq\cos\psi=t+B\) and \(2-B-t\ge0\);
+squaring and multiplying by \(t^2\) gives the polynomial.
+At both endpoints of the allowed \(q\)-interval one has
+\(\sin\psi=0\), so the sign condition reduces there to
+\(g(q)=mq+\sqrt{1-q^2}\ge2\). On \([0,1]\) this means
+\(q_-\le q\le q_+\) with
+\[
+ q_\pm=\frac{2m\pm\sqrt{m^2-3}}{m^2+1};
+\]
+squaring is legitimate since \(mq\le2\).
+Also \(g(m/2)\ge2\) and \(q_-+q_+\le m\).
+It follows that the two endpoints pass exactly when
+\((m+c)/2\le q_+\), equivalently \(c\le c_*(m)\).
+
+We check that the interior cannot be worse once the endpoints
+pass. Let \(z_0=\sqrt{2/3}\). Then \(q_+<m-z_0\).
+If \(m-z_0\ge1\) this uses \(q_+<1\) for \(m<2\).
+Otherwise, write \(x=m-z_0\in[0,1)\) and \(y=\sqrt{1-x^2}\).
+Then
+\[
+ g(x)=x^2+z_0x+y
+ \le 1+z_0+y-(1+z_0/2)y^2
+ \le 1+z_0+\frac{1}{4+2z_0}<2 ,
+\]
+where the last strict inequality uses \(z_0<5/6\).
+Since \(x>m/2\) and \(g(m/2)\ge2\), this proves \(x>q_+\).
+Consequently the lower allowed \(q\) exceeds \(z_0\) whenever
+the endpoints pass. Now \(P''(t)=(m^2-1)(4-6t)\le0\) on
+the full allowed interval, so its nonnegative endpoint values
+imply nonnegativity throughout. Convexity in the radii proves
+that every feasible direction triple has minimum value \(2\),
+attained at the vertex, throughout this atom interval.
+
+If \(c_*(m)<c\le2-m\), the upper endpoint instead has a negative
+derivative, giving a strict improvement over the vertex.
+For \(c>2-m\), monotonicity of the off-atom infimum extends
+that strict inequality from \(2-m\), because \(g(1)=m<2\).
+Finally at \(m=2\) the zero-atom value is \(2\) by the preceding
+proposition. For any sufficiently small \(c>0\), take \(q=1\)
+and \(v_1=1-c^2/8\); the derivative \(2v_1-2\) is negative.
+This extends to every larger \(c\) by monotonicity, and
+\(c_*(2)=0\) as stated. Restore the scale \(b\).
+\end{proof}
+
 \begin{corollary}[A rectangular budget bound in every order]
 \label{cor:high-order-rectangular}
 Let $a$ be any feasible arbitrary-auxiliary budget and discard

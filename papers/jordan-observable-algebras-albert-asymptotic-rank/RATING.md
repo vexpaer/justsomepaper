@@ -62,3 +62,5 @@ December 19 final equal-direction reassessment: the explicit median-atom formula
 December 19 unequal-weight reassessment: the sharp high-atom regime and plateau extend the three-direction result beyond equal weights by a quartic metric-defect and rank-two covariance comparison. The unrestricted odd problem and the low-atom unequal sector remain outside the theorem. Reassessed **E / 82** (22/20/14/15/6/5), without Lean.
 
 December 19 zero-atom reassessment: exact radial-support classification for every balanced triple, a sharp isosceles value, and a certified positive-atom interval for strict collapse extend the odd-order evidence. The general unequal positive-atom and unrestricted cases remain open. Reassessed **E / 82** (22/20/14/15/6/5); no Lean or new tensor-rank claim.
+
+December 20 (Beijing) reassessment: the symmetric-pair radial collapse interval is now necessary and sufficient for every mass ratio in its stated isosceles regime, by exact angular elimination and cubic concavity. This neither evaluates general unequal positive atoms nor resolves the unrestricted odd overhead. **E / 82** (22/20/14/15/6/5), with no new Lean or rank claim.

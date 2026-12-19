@@ -36,7 +36,7 @@
 \title{Asymptotic Rank and Asymptotic SLOCC Irreversibility of Simple Euclidean Jordan Observable Algebras, the Exceptional Albert Algebra, and Bosonic Symmetric Quantum States}
 \author{Ximing Wang}
 \hypersetup{pdfauthor={Ximing Wang}}
-\date{December 18, 2026}
+\date{December 19, 2026}
 
 \renewcommand{\labelitemi}{\ensuremath{\bullet}}
 \begin{document}
@@ -2684,10 +2684,114 @@ on the vertical axis at height $1/(2\sqrt{4m^2-1})$, by
 differentiating the convex one-dimensional objective.
 Then the median value is $\sqrt{m^2-1/4}+h$ and the sum
 of pair distances is $m^2+m\sqrt{1+4h^2}$. Taking $2h=t_m$
-gives the lower bound claimed. For example the even
+gives the lower bound claimed, equal by direct substitution to $(k-1)/(\sqrt{m^2-1/4}+\sqrt3/2)$. For example the even
 four-party overhead is $3/2$, though each individual
 balanced flattening admits an allocation with no overhead.
 \end{proof}
+
+
+\begin{proposition}[Sharp odd bound on three sites]
+\label{prop:odd-three-sites}
+If the \(k=2m+1\) sites of a geodesic \(\mathrm{CAT}(0)\) median
+are supported on at most three distinct locations, then
+\[
+ E\ge L_m F,\qquad L_m=\sqrt{m^2-\tfrac14}+\tfrac{\sqrt3}{2}.
+\]
+Here \(F\) is the sum of distances to a median and \(E\) the sum over
+unordered pairs of occurrences. The constant is sharp even in the
+Euclidean plane. In the spectral setting the three-site supremum in
+\(\kappa_k\) is therefore \((k-1)/L_m\); a larger value requires
+at least four distinct sites.
+\end{proposition}
+\begin{proof}
+Reshetnyak majorization sends the Euclidean comparison triangle
+onto the geodesic triangle via a boundary-preserving \(1\)-Lipschitz map
+defined on the solid triangle~\cite{AKPFoundations}. A Euclidean median
+can be chosen in the convex hull, so replacing the three points
+by their comparison triangle can only increase \(F\) at fixed \(E\).
+Degenerate triangles follow by the triangle inequality or a limit.
+
+We first evaluate the infimum of \(E/F\) over Euclidean triples
+with fixed positive weights \(a,b,c\), where \(E=\sum_{i<j}a_ia_jd_{ij}\).
+If \(c\) is the largest and \(c\ge a+b\), the weighted median is
+the \(c\)-site, so \(E\ge cF\), sharp as the other two sites coalesce.
+In the strict triangle-inequality case put \(x_3=0\).
+The median subgradient formula gives
+\[
+ F=\max_{\substack{v_1+v_2+v_3=0\\
+ |v_1|\le a,\ |v_2|\le b,\ |v_3|\le c}}\ \sum_i v_i\cdot x_i.
+\]
+The dual norm of \(E=ab|x_1-x_2|+ac|x_1|+bc|x_2|\) at
+\((v_1,v_2)\) is the least \(t\) for which the disks centered at
+\(0,v_1,-v_2\), of radii \(tab,tac,tbc\), intersect. Indeed the
+polar unit ball is the sum of the three vector disks acting on
+\(x_1-x_2,x_1,x_2\), respectively. The desired supremum of \(F/E\)
+is the maximum of this dual norm over the force vectors.
+
+The dual norm is convex, so a maximum can be taken at an extreme
+force triple; at least two of its length bounds are tight, since
+two slack vectors could be perturbed oppositely. Relabel the third
+to be \(v_3\). With the two lengths fixed, increasing the angle
+between \(v_1\) and \(-v_2\) cannot decrease the disk dilation:
+on a circle about \(0\) the two allowable arcs have unchanged
+half-widths and intersect only when their centers are sufficiently
+close in angle. Thus one can increase \(|v_1+v_2|\) to \(c\), so all
+three force lengths can be taken tight. This uses strict triangle
+inequalities on \(a,b,c\).
+
+Now relabel so \(c\) is largest. The largest pairwise disk threshold
+is \(t_0=1/(a+b)\), from the pair at \(v_1,-v_2\) at distance \(c\).
+The squared distance from their point of tangency to \(0\) is
+\(ab(1-c^2/(a+b)^2)\); compare it with \((t_0ab)^2\).
+Hence \(t_0\) is sufficient exactly when \(c^2\ge a^2+ab+b^2\),
+and then \(\inf E/F=a+b\).
+Otherwise the minimizing disk intersection has all three
+boundaries active, with center \(z\) in the force triangle.
+Indeed, a minimizer with a proper active subset would also be a
+minimizer for that subset by the convex first-order condition,
+and its value could not exceed \(t_0\). The same first-order
+condition places \(z\) in the convex hull of the centers.
+
+Write \(s_i\) for the side opposite disk center \(C_i\); its
+radius is \(tabc/s_i\). Replace each \(C_i-z\) by a vector of
+length \(s_i\) in the same direction. By the cosine law the new
+vectors are the vertices of an equilateral triangle of side
+\(L=1/t\): each squared side is the original squared side
+times \(s_i^2s_j^2/(tabc)^2=1/(t^2s_\ell^2)\).
+The origin lies in this equilateral triangle, and its distances
+to the vertices are \(a,b,c\). For circumradius \(R=L/\sqrt3\)
+and distance \(\rho\) of the origin to the centroid, the squared
+lengths have sum \(3(R^2+\rho^2)\) and the fourth powers have sum
+\(3(R^2+\rho^2)^2+6R^2\rho^2\). Heron's identity and \(\rho\le R\)
+give \(16\Delta^2=3(R^2-\rho^2)^2\), where \(\Delta\) is the
+area of the triangle with sides \(a,b,c\). Thus the third case is
+\[
+ \inf E/F=\sqrt{(a^2+b^2+c^2)/2+2\sqrt3\,\Delta}.
+\]
+The planar quotient maximum is attained after normalizing \(E=1\)
+and fixing \(x_3=0\); limits of distinct triples give the same value.
+
+For odd multiplicities, one or two sites, or an integer
+weight at least \(m+1\), give \(E\ge(m+1)F\).
+Otherwise relax the weights to \(1\le a\le b\le c\le m\) and
+\(a+b+c=k\). The pair-controlled case gives \(a+b\ge m+1\).
+In the third case with \(c\) fixed, the squared formula is
+concave in \(ab\): \(a^2+b^2=(a+b)^2-2ab\), and
+\(16\Delta^2=((a+b)^2-c^2)(4ab+c^2-(a+b)^2)\).
+A minimum is therefore at \(a=1\), \(a=b\), \(b=c\), or the pair
+transition. The first forces weights \((1,m,m)\).
+When two weights are equal write the triple as \((u,u,v)\). The third-case
+formula becomes \((\sqrt{k^2-2kv}+\sqrt3\,v)/2\), concave on
+\(1\le v\le\min(m,\sqrt3\,k/(2+\sqrt3))\).
+At \(v=1\) it is \(L_m\); the pair transition gives at least \(m+1\).
+If the upper endpoint is \(v=m\), then \(m\le6\), and
+\(\sqrt{2m+1}+\sqrt3(m-1)\ge\sqrt{4m^2-1}\)
+by squaring for \(m=1,\ldots,6\). The odd lower witness from
+Theorem~\ref{thm:high-order-graph-aux} uses the weights
+\((1,m,m)\) and realizes this optimum in Zhou's Euclidean
+spectral triangle.
+\end{proof}
+
 
 \begin{corollary}[A rectangular budget bound in every order]
 \label{cor:high-order-rectangular}
@@ -2751,7 +2855,7 @@ For $|\Psi_{M_n(\C)^+}\rangle$, $|\Psi_{\Sym_n(\C)}\rangle$, and $|\Psi_{\Herm_n
 \end{corollary}
 
 \section{Independent Verification}
-The separate audit \texttt{verify\_higher\_graph\_auxiliary.py} checks the even-order balanced-cut weights and rational odd-order parity identities. These finite fixtures do not replace the continuous CAT(0) argument. The separate audit \texttt{verify\_weighted\_median.py} checks the scalar angular inequality and the weighted sign-rounding arithmetic with exact comparisons.
+The separate audit \texttt{verify\_higher\_graph\_auxiliary.py} checks the even-order balanced-cut weights and rational odd-order parity identities. These finite fixtures do not replace the continuous CAT(0) argument. The separate audit \texttt{verify\_weighted\_median.py} checks the scalar angular inequality and the weighted sign-rounding arithmetic with exact comparisons. The separate audit \texttt{verify\_odd\_three\_sites.py} checks exact radical comparisons for the three-site formula and its endpoint cases.
 
 The exact arithmetic audit \texttt{verify\_graph\_auxiliary.py} checks the common matching primal and dual allocations and the squared-distance cosine comparison. The continuous budget theorem is proved analytically above.
 

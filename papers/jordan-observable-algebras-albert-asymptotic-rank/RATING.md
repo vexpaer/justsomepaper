@@ -68,3 +68,5 @@ December 20 (Beijing) reassessment: the symmetric-pair radial collapse interval 
 December 20 follow-up: the first positive-radius branch immediately above the isosceles collapse threshold is computed exactly for every interior mass ratio. A uniform derivative gap excludes competing angles and imbalanced radii near the transition. The unrestricted odd case remains open; the six anchors stay **E / 82** (22/20/14/15/6/5). No Lean or new rank claim.
 
 December 20 reassessment: an explicit second boundary phase near the antipodal atom collapses the heavy radius instead of the smaller two. The formula is rigorous on an explicit left interval and a right neighborhood, not the remaining intermediate branch. **E / 82** (22/20/14/15/6/5), without Lean or a new tensor-rank claim.
+
+December 20 follow-up: the high-isosceles-mass antipodal plateau now has both endpoints determined, using a vector triangle estimate and a rational discriminant check. Other isosceles ratios and nonplateau regions remain outside this result. **E / 82** (22/20/14/15/6/5), no Lean or new rank result.

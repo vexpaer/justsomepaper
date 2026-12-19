@@ -3716,6 +3716,87 @@ For \(c\ge c_0\) close enough, \(q=1\) is feasible and gives
 Adding the median atom proves the asserted sharp ratio.
 \end{proof}
 
+\begin{proposition}[Exact antipodal plateau for large isosceles ratios]
+\label{prop:isosceles-exact-antipodal-plateau}
+For weights \((m,1,1)\) with \(47/25\le m<2\), the sharp
+ratio equals \(c+m\) if and only if
+\[
+        2-m\le c\le \sqrt{4-m^2}.
+\]
+It is attained throughout this interval with the heavy-ray
+radius zero and the equal-weight rays coincident and of equal
+radius. Below the interval the value is strictly above \(c+m\);
+above it the value is strictly below \(c+m\).
+\end{proposition}
+
+\begin{proof}
+Write \(c_1=\sqrt{4-m^2}\) and first work at cap \(c_1\).
+Use the unit light directions \((q,\pm h)\), \(q^2+h^2=1\),
+and write the heavy direction as \(-v\). Then
+\[
+ q\ge (m-c_1)/2,\qquad
+ v_1\ge c_\psi:=\frac{m^2+2q^2-2}{2mq}>0,\qquad
+ |v_2|\le k_\psi:=\sqrt{1-c_\psi^2}.
+\]
+Let \(u\) be the sum of the light radii. If \(u=0\) the
+off-atom value is \(2\). Otherwise, write \(z\in[-1,1]\)
+for their normalized difference and \(s=2r_a/u\).
+Their summed radial vector divided by \(u\) is
+\(W=(q,hz)\), and their pair distance divided by \(u\)
+is \(D=\sqrt{h^2+q^2z^2}\). The triangle inequality applied
+to the two heavy-to-light vectors gives
+\[
+ \Phi\ge m u\|W+sv\|+uD.
+\]
+Since \(m r_a+u=1\), it suffices to show
+\[
+ \|W+sv\|\ge 1-D/m+(m/2)s .
+\]
+The right side is nonnegative. On squaring, the coefficient
+of \(s^2\) in the difference is \(1-m^2/4>0\).
+The constant term is nonnegative if \(q\ge1-h/m\),
+because \(\|W\|\ge q\) and \(D\ge h\).
+That condition is equivalent to \(q\ge(m^2-1)/(m^2+1)\)
+for \(q<1\); it also holds at \(q=1\). On
+\([47/25,19/10]\) the lower bound on \(q\) exceeds \(59/100\)
+and the required bound is at most \(261/461\).
+On \([19/10,2)\) the lower bound exceeds \(3/5\)
+and the required bound is at most \(3/5\).
+
+The coefficient of \(2s\) is at least
+\[
+ q c_\psi-h|z|k_\psi-\frac m2+\frac D2
+       = \frac D2-\frac{h^2}{m}-h|z|k_\psi.
+\]
+By Cauchy--Schwarz it is nonnegative if
+\(4h^2(1/m^2+k_\psi^2/q^2)\le1\).
+With \(t=q^2\) and \(M=m^2\) this is precisely
+\[
+ (M+8)t^2-\bigl(8+(M-2)^2\bigr)t+(M-2)^2\ge0.
+\]
+Indeed \(1/m^2+k_\psi^2/q^2=[8t-(M-2)^2]/(4Mt^2)\).
+The quadratic has negative discriminant: for \(a=(M-2)^2\)
+that discriminant is \(64+a^2-(4M+16)a\), strictly
+decreasing on \(2209/625\le M\le4\), and its value at
+\(2209/625\) is \(-215506430739/152587890625\).
+All squared coefficients are therefore nonnegative
+as required. This proves \(\Phi\ge m\) at cap \(c_1\),
+hence by nesting also at every smaller cap.
+
+For \(2-m\le c\le c_1\), choose the coincident light rays
+opposite the heavy ray, with the heavy radius zero.
+Their resultant has norm \(2-m\) and their off-atom value
+is \(m\). For \(c<2-m\), the previous proposition gives
+strict inequality just below \(2-m\), and monotonicity
+extends it to every smaller cap. Finally for \(c>c_1\)
+sufficiently close to \(c_1\), set \(q=1\) and choose
+\(v_1=(m^2+4-c^2)/(4m)\). The inward heavy-mass derivative
+at the equal-light boundary is \(2v_1-m<0\), so the
+off-atom minimum drops below \(m\).
+Monotonicity extends that strict inequality to all larger
+caps. Adding \(c\) completes the assertion.
+\end{proof}
+
 \begin{corollary}[A rectangular budget bound in every order]
 \label{cor:high-order-rectangular}
 Let $a$ be any feasible arbitrary-auxiliary budget and discard

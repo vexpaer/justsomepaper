@@ -3843,6 +3843,87 @@ examples give sharpness for all rectangular budgets taken
 together in even order.
 \end{proof}
 
+
+\begin{corollary}[Full antipodal plateau for the isosceles range]
+\label{cor:full-isosceles-antipodal-plateau}
+For the reduced Euclidean problem of Proposition~\ref{prop:median-three-directions},
+let the three ray weights be \((m,1,1)\), with
+\(\sqrt3\le m<2\), and let the weight at the median be \(c\).
+The sharp ratio equals \(c+m\) exactly when
+\(2-m\le c\le\sqrt{4-m^2}\). The endpoint witnesses and the strict
+inequalities outside the interval are as in
+Proposition~\ref{prop:isosceles-exact-antipodal-plateau}.
+\end{corollary}
+\begin{proof}
+Only the lower bound at \(c_1=\sqrt{4-m^2}\) for \(m\le47/25\)
+is new. The earlier arguments for sharpness, strictness outside,
+and monotonicity apply without changing the mass range. Keep the
+previous notation \(u_\pm=(q,\pm h,0)\), \(-v\) for the heavy
+direction, \(q\ge (m-c_1)/2\), and \(v_1\ge c_\psi\).
+For \(q\ge21/25\) the previous radial quadratic proof applies:
+\(q\ge(m^2-1)/(m^2+1)\), and the quadratic in \(t=q^2\)
+and \(M=m^2\) is increasing in \(M\in[3,4]\), because its
+\(M\)-derivative is \(t^2+2(M-2)(1-t)\).
+At \(M=3\) it is \(11t^2-9t+1\), increasing for
+\(t\ge7/10\) and already \(9/100\) there.
+
+For the remaining angles put \(p=1-h/m\).
+For unit vectors \(v,u\), the maximal \(v\)-projection among
+unit supports with \(u\)-projection at least \(p\) is
+\[
+ F_p(t)=
+ \begin{cases}
+  1,&t\ge p,\\
+  pt+\sqrt{1-p^2}\sqrt{1-t^2},&t<p,
+ \end{cases}\qquad t=v\cdot u.
+\]
+Indeed the first regime permits the support \(v\); otherwise
+the maximum is attained on the cap boundary in the plane
+of the two directions (with the parallel endpoints by continuity).
+Take such a support for each heavy--light difference using
+\(u_+\) or \(u_-\). If their two \(v\)-projections sum to at
+least \(m\), the heavy--light terms together contribute at
+least \(m^2r_a+mp(r_++r_-)\); the light--light term contributes
+at least \(h(r_++r_-)\) by projection on the second axis.
+Since \(mp+h=m\), the off-atom result is at least
+\(m(mr_a+r_++r_-)=m\).
+
+The function \(F_p\) is concave and nondecreasing in \(t\),
+and nonincreasing in \(p\). Thus for fixed \(v_1\) the sum
+is smallest at \(|v_2|=\sqrt{1-v_1^2}\).
+Write \(\phi=\arccos q\), \(\psi=\arccos v_1\), and
+\(\theta=\arccos p\). For coplanar \(v\), the sum becomes
+\[
+ \cos((|\phi-\psi|-\theta)_+)+
+ \cos((\phi+\psi-\theta)_+).
+\]
+It is nonincreasing in \(\psi\): in the two regimes with both
+terms active it is respectively
+\(2\cos(\phi-\theta)\cos\psi\) or
+\(2\cos\phi\cos(\psi-\theta)\); with one active it is
+\(1+\cos(\phi+\psi-\theta)\); with neither it is constant.
+The pieces agree at the boundaries. It suffices to take
+\(z=c_\psi\) and check
+\[
+ F_p(qz+h\sqrt{1-z^2})+
+ F_p(qz-h\sqrt{1-z^2})\ge m.
+\]
+The exact interval certificate
+\texttt{verify\_full\_isosceles\_antipodal\_plateau.js}
+proves this inequality on the larger rectangle
+\([1732/1000,47/25]\times[9/25,21/25]\), with \(z\)
+clamped to \([-1,1]\) outside the feasible set.
+The rectangle contains the desired parameter region since
+\((\sqrt3-1)/2>9/25\).
+It uses \(17760\) closed boxes of side \(1/500\).
+All interval operations round outwards to multiples of \(10^{-12}\),
+including square roots via integer square roots, and bounds for
+\(F_p\) use the lower endpoint for \(t\) and upper endpoint for \(p\).
+The smallest certified bound on the sum minus \(m\) is
+\(94409359370/10^{12}>0\). This proves the continuum inequality,
+including configurations out of the light-direction plane.
+\end{proof}
+
 \section{Bosonic Quantum States, Asymptotic Waring Rank, and SLOCC Irreversibility}
 
 \begin{corollary}[Asymptotic Waring rank and bosonic SLOCC irreversibility]\label{cor:quantum}

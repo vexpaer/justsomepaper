@@ -20,13 +20,33 @@
   "counts": {
     "O": 4,
     "E": 31,
-    "A": 39,
+    "A": 40,
     "P": 171,
     "D": 57,
     "T": 11,
     "Pending": 10
   },
   "projects": {
+    "papers/woodall-binary-1base-tau3-rho4": {
+      "grade": "A",
+      "assessment": "provisional",
+      "total": 68,
+      "dimensions": {
+        "difficulty": 18,
+        "originality": 17,
+        "importance": 12,
+        "reach": 11,
+        "history_attention": 6,
+        "method_innovation": 4
+      },
+      "basis": "Restricted binary 1-base matroid dijoin packing at minimum dicut 3 and discrepancy 4; field-independent Fano-contraction exclusion in the twelve-element rank-four format. Exact classification and dual verification; general nonbinary and Woodall remain open, no Lean.",
+      "assessment_date": "2026-12-20",
+      "evidence": [
+        "papers/woodall-binary-1base-tau3-rho4/woodall_tau3_rho4_binary_consolidated_rev3.tex",
+        "papers/woodall-binary-1base-tau3-rho4/PRIORITY.md",
+        "papers/woodall-binary-1base-tau3-rho4/verify.py"
+      ]
+    },
     "papers/baca-2015-tk4-antimagic": {
       "grade": "P",
       "assessment": "provisional",

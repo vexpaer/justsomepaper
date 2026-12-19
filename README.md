@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**274 research paper directories · 50 independent formalizations · 324 indexed projects**
+**275 research paper directories · 50 independent formalizations · 325 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -12,7 +12,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 | --- | ---: | --- | ---: |
 | 🐦‍🔥 **O** | 90+ | **Outstanding** — Landmark open problem or deep breakthrough | 4 |
 | 🐈 **E** | 75–89 | **Exceeds Expectations** — Sharp new theorem or substantial resolution | 31 |
-| 🦌 **A** | 65–74 | **Acceptable** — Solid advance or verified formalization | 39 |
+| 🦌 **A** | 65–74 | **Acceptable** — Solid advance or verified formalization | 40 |
 | 🐇 **P** | 45–64 | **Poor** — Incremental progress or partial bound | 171 |
 | 🐕 **D** | 25–44 | **Dreadful** — Minor note or narrow observation | 57 |
 | 🧌 **T** | 0–24 | **Troll** — Routine exercise or elementary note | 11 |
@@ -106,10 +106,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 
 | [MO 366759 — symmetric Cartan matrices and odd homological dimensions](papers/mo366759-symmetric-cartan/) | 🟡 Provisional first Q2 counterexamples: a 9-dimensional algebra with domdim=Gdim=1 and a 14-dimensional algebra with gldim=Gdim=3; Q1's congruence argument is credited to Rickard. | [v1.0.1](https://github.com/vexpaer/justsomepaper/releases/tag/mo366759-symmetric-cartan-v1.0.0) | [CI](https://github.com/vexpaer/justsomepaper/actions/workflows/mo366759-symmetric-cartan-lean.yml) — partial coordinate-level Lean only; A2 associativity/module axioms are not formalized. Python finite checks included. | 🐕 **D** |
 
-### Graph theory (66)
+### Graph theory (67)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [Woodall at τ=3, ρ=4 for binary 1-base matroids](papers/woodall-binary-1base-tau3-rho4/) | Provisional scoped proof of three disjoint dijoins and a field-independent Fano-contraction exclusion in the stated size; general Woodall and nonbinary cases remain open. | Preprint on main | Not Lean-formalized; [exact rational replay](papers/woodall-binary-1base-tau3-rho4/verify.py). | 🦌 **A** |
 | [Figueroa-Centeno et al. (2005) — super edge-magic deficiency of multiple triangles](papers/mc3-super-edge-magic-deficiency/) | 🟡 Provisional first refutation of Conjecture 3 in the remaining $m\equiv0\pmod4$ branch; odd $m$ and $m\equiv2\pmod4$ are credited to prior results. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/mc3-super-edge-magic-deficiency-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/mc3-super-edge-magic-deficiency-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/mc3-super-edge-magic-deficiency-lean.yml) Lean 4.36.0, Init-only; 5 core modules + root; 1,514 lines / 92 declarations; zero sorry/admit/custom axioms; CI build, axiom audit, Python 3,600 partitions and 4 suites. | 🐇 **P** |
 | [Exact asymptotic rank of all odd-cycle graph tensors $C_{2k+1}$ via a two-Ptolemy path-averaged selection inequality](papers/odd-cycle-graph-tensors-asymptotic-rank/) | 🟡 Provisional first complete determination of $\widetilde{\operatorname{R}}_{\mathbb{F}}(\mathsf{GT}_n(C_{2k+1})) = n^{2k + \frac{1}{4(2k-1)}}$ for all odd cycles $C_{2k+1}$ ($k \ge 3$: $C_7, C_9, C_{11}, \dots$) and a Reshetnyak-free two-Ptolemy proof covering all $m = 2k+1 \ge 5$, resolving both §7 open problems of Anand (`arXiv:2611.36285v1`, which settled $C_5$) conditional on OpenAI Preprint 379 ($\mathrm{CAT}(0)$ spectral geometry & rectangular MM) and Zhou (`arXiv:2610.34273`). Extends to separated set-multilinear complexity of $\operatorname{tr}(A_0\cdots A_{2k})$ and odd-cycle GHZ-to-EPR conversion rates. | Preprint on `main` | 未形式化 (not Lean-formalized; no CI badge); exact algebraic proof (`paper.tex`, `pdflatex` 9 pp., 0 errors) + 4-suite SymPy / 50-digit `mpmath` / adversarial NumPy verification [`verify_odd_cycles.py`](papers/odd-cycle-graph-tensors-asymptotic-rank/verify_odd_cycles.py) (4/4 PASS) | 🐈 **E** |
 | [WOWII Conjecture 384b — Max-Cut 2-domination partial bounds](papers/wowii-graph-conjecture-384b-maxcut/) | 🟡 Provisional first extension: vertex-removal Max-Cut inequality and unconditional closure for \(|V_3|\le4\); Theorems 1–3 repeat the earlier result. Full conjecture remains open. | [v1.1.0](https://github.com/vexpaer/justsomepaper/releases/tag/wowii-graph-conjecture-384b-maxcut-v1.1.0) | [Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/wowii-graph-conjecture-384b-maxcut-lean.yml) — Lean 4.36.0, old + new projects; 2,918 extension lines, 0 sorry; CI builds both and audits axioms; Python 4/4 suites passed. | 🐇 **P** |

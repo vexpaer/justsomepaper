@@ -1,0 +1,17 @@
+# Woodall's conjecture at τ=3, ρ=4 for binary 1-base matroids
+
+**Ximing Wang** · [Manuscript PDF](woodall_tau3_rho4_binary_consolidated_rev3.pdf) · [TeX](woodall_tau3_rho4_binary_consolidated_rev3.tex) · [provisional O.W.L. A / 68](RATING.md).
+
+**Scope.** A sink-regular (3,4)-bipartite digraph with minimum dicut 3, discrepancy 4, and a binary 1-base matroid has three disjoint dijoins. Separately, the proof excludes every rank-four, 12-element, three-base-partitionable candidate for this 1-base matroid that has a contraction whose simplification is the Fano matroid, without a representability assumption. General Woodall and general nonbinary (τ,ρ)=(3,4) remain open.
+
+**Proof evidence.** A classification of 361 binary matroid classes gives 358 direct strongly base-orderable remainder decompositions. The three exceptions are excluded via the Fano case. Exact rational Hasse-flow certificates cover 203 connected orbits and 60 disconnected certificate orbits, with all 256 disconnected affine-facet choices explicitly mapped. Verification is exact Python arithmetic, **not Lean**.
+
+## Reproduce
+
+Run `python3 verify.py` from this folder using ordinary Python with assertions enabled. The wrapper checks the frozen SHA-256 values, expands the two compressed JSON datasets into a temporary directory, and replays both original verifiers. It compares the regenerated direction map to the shipped explicit map. It does not modify the original archive or certificates. The author PDF and TeX are the unchanged Rev 3 files.
+
+## AI disclosure
+
+Gemini assisted with exploration, orbit enumeration, certificate discovery, verifier scripting, and drafting. Dot independently inspected the matroid and dicut scope, recomputed the upper-set right-hand sides and dual constraints with rational arithmetic, and checked the pinned PDF byline and both deterministic replays.
+
+[Prior work and scope](PRIORITY.md) · [Licensing status](LICENSING.md). No external deposit or release is asserted.

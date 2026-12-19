@@ -1,0 +1,14 @@
+# O.W.L. assessment · 2026-12-20
+
+**Provisional A / 68**, under [policy v1.3](../../RATING_POLICY.md).
+
+| Dimension | Points | Evidence |
+| --- | ---: | --- |
+| Difficulty | 18 | Combines a rank-four matroid classification, a disconnected affine-hull argument, and exact routed dual certificates. |
+| Originality | 17 | Completes the stated binary sector and the separate Fano-contraction exclusion, subject to provisional priority. |
+| Importance | 12 | Advances the first discrepancy frontier beyond the earlier small-discrepancy results in a restricted but precise setting. |
+| Reach | 11 | The Fano exclusion is field-independent in the stated size; the verification framework handles connected and disconnected cases. |
+| History and attention | 6 | Woodall is longstanding; the cited modern reduction and independent boundary work are the closest context. |
+| Method innovation | 4 | Vertex-cell Hasse routing with exact dual support transports is reusable, while matroid classification and Farkas duality are standard. |
+
+A gates pass. E's 75-point threshold and the O gate do not pass. The unrestricted conjecture and the general nonbinary discrepancy-four case remain open. See [prior work](PRIORITY.md), the [frozen proof](woodall_tau3_rho4_binary_consolidated_rev3.tex), and the [replay](verify.py). No Lean or external acceptance claim.

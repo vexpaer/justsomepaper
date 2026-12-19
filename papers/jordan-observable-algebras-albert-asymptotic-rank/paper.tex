@@ -4041,6 +4041,136 @@ Since \(L_{(N-1)/2}<N/2+(\sqrt3-1)/2<N/2+3/8\),
 no member of this family improves the three-site benchmark.
 \end{proof}
 
+
+\begin{proposition}[Balanced transverse cones]
+\label{prop:balanced-transverse-cones}
+In Proposition~\ref{prop:simplex-cone-median}, replace the regular
+simplex by arbitrary unit transverse vectors \(v_1,\ldots,v_l\)
+with \(\sum_i v_i=0\), allowing unequal light radii.
+Set
+\[
+ \eta_l=\left\lfloor l/2\right\rfloor+
+             \sqrt{l/2-\lfloor l/2\rfloor}.
+\]
+The same clipped angles \(q_\pm\) apply, and
+\(c+b\min\{V(q_-),V(q_+)\}\), with \(\lambda\) replaced by
+\(\eta_l\) in \(V\), is a lower bound. For even \(l\) it is
+sharp over the balanced family: two antipodal transverse
+clusters attain it, allowing boundary radii. For all integral
+\(a,b,c\) with odd \(N=a+lb+c\), the ratio cannot be below
+\(L_{(N-1)/2}\) in Proposition~\ref{prop:odd-three-sites}.
+For odd \(l\) the stronger bound \(N/2+3/8\) holds.
+No claim is made for rays at independent latitudes or
+unbalanced transverse vectors.
+\end{proposition}
+
+\begin{proof}
+For each light direction set \(s_{ij}=\|v_i-v_j\|/2\).
+It lies in \([0,1]\), and
+\(\sum_j s_{ij}^2=l/2\) since the transverse vectors sum to zero.
+Concavity of the square root on the unit cube intersected
+with this sum hyperplane gives \(\sum_j s_{ij}\ge\eta_l\):
+the extreme points have at most one fractional coordinate.
+If the individual light radii are \(r_i\), their pair
+distances are at least \(h(r_i+r_j)s_{ij}\), by projecting
+the transverse difference on \(v_i-v_j\).
+Thus the whole light--light cost is at least
+\(b^2 h\eta_l\sum_i r_i\). The apex--light distance
+\(\sqrt{r_a^2+r_i^2+2q r_a r_i}\) is convex in \(r_i\);
+Jensen gives its lower bound at the average light radius.
+This proves the same scalar lower-bound problem with
+\(\lambda\) replaced by \(\eta_l\), and concavity in the
+angle reduces to its endpoints. For even \(l\), group
+half the transverse vectors at each of two opposite unit
+vectors and take equal light radii. Both estimates are then
+equalities. The claimed sharpness is in the unrestricted
+balanced family, not at each fixed transverse arrangement.
+
+For odd totals put \(L=lb\), and write \(m=(N-1)/2\).
+At the clamped angles \(q_+=1\) or \(q_-=-1\) the
+parity argument of Proposition~\ref{prop:simplex-cone-median}
+gives at least \(N/2+1/2\). At an unclamped upper endpoint,
+transferring the atom to the apex again gives a zero-atom
+lower comparator with the same total. At an unclamped lower
+endpoint \(q_->0\), the zero-atom comparator has apex \(a-c\)
+and total \(N-2c\). Both comparisons hold for each \(u\),
+because the same norm variation bounds proving the preceding
+proposition apply to the cross term independently of \(\eta_l\).
+
+First suppose \(l\) is odd. Use the zero-atom scalar formula
+with \(\lambda=\eta_l\): for \(x=a/L\) the plateau threshold is
+\(x_0=\sqrt{1-(\eta_l/l)^2}\), and before it
+\(V=\eta_l\sqrt{1-x^2}+\sqrt{l^2-\eta_l^2}\,x\).
+The plateau has parity gap at least \(1/2\).
+On \([0,x_0]\), the gap \(b(V-l(1+x)/2)\) is concave.
+For \(b\ge2\) its endpoint gaps exceed \(3/8\), since
+\(\eta_l-l/2>1/5\) and \(bl(1-x_0)/2>bl/16\ge3/8\).
+For \(b=1\), parity gives \(a\ge2\).
+At \(x=2/l\), when \(l\ge5\), use
+\(\eta_l/l<57/100\), \(\sqrt{1-(\eta_l/l)^2}>41/50\)
+and \(\sqrt{1-4/l^2}\ge1-4/l^2\);
+the gap exceeds \(1/5+2(41/50)-1-4(57/100)/5>3/8\).
+At \(x_0\), \(l\ge7\) gives gap \(>l/16\), and
+\(l=5\) gives \(x_0<17/20\) so the gap is \(>3/8\).
+For \(l=3,b=1\) only \(a=2\) is possible;
+there \(V>(17/10)(37/50)+2(41/50)>23/8\).
+These are zero-atom bounds uniform in size; thus the two
+positive-angle transfers above preserve the \(3/8\) gap.
+
+At an unclamped lower endpoint \(q_-=-r\le0\), completing the
+square as before gives \(V\ge\eta_l\sqrt{1-r^2}\).
+The gap is at least
+\(b\eta_l\sqrt{1-r^2}-L(1-r)/2\).
+This is concave, and at \(r=1-1/L\) it is at least
+\((\sqrt{2L-1}-1)/2>3/8\).
+For odd \(l\), \(b\ge2\) also covers \(r=0\) by the gap
+\(b(\eta_l-l/2)>2/5\).
+For odd \(l\), \(b=1\), parity makes positive \(r\ge2/l\);
+there the endpoint gap exceeds \(1+1/5-4(57/100)/3>3/8\).
+The remaining odd case \(r=0\) has \(a=c\ge1\) and \(b=1\).
+By increasing \(a\) the scalar objective cannot decrease at
+\(q=0\); at \(a=1\), use
+\[
+ \sqrt{l^2(1-u)^2+u^2}\ge
+ (l/2+3/8)(1-u)+(l/2+3/8-\eta_l)u .
+\]
+This is a Euclidean projection bound, since the squared
+norm of the corresponding support has upper bound
+\((5/8)^2+(7/40)^2<1\).
+Adding \(\eta_l u\) proves the required gap at zero.
+
+Now suppose \(l\) is even, so \(L\ge4\) is even.
+In the zero-atom comparator two transverse directions
+suffice, giving at most three sites; the sharp odd three-site
+bound applies, including the transfer at \(q_+\).
+At nonpositive \(q_-\) parity makes \(r\ge1/L\).
+The concave gap just used is at least \(3/8\) at \(1/L\)
+(by \(\sqrt{1-1/L^2}\ge1-1/L^2\)) and at \(1-1/L\).
+It remains to handle positive \(q_-\) with \(c\ge1\).
+Here \(q=(a-c)/L\) with \(a-c\) odd. If \(q>1/4\),
+the zero-atom comparator already gives gap \(>3/8\):
+its plateau gives \(1/2\), and its concave gap on
+\([1/4,\sqrt3/2]\) has endpoints
+\(L(\sqrt{15}+\sqrt3-5)/8\) and \(L(1-\sqrt3/2)/2\),
+both \(>3/8\) for \(L\ge6\).
+For \(L=4\) the only nonclamped case above \(1/4\) is
+\(q=3/4\), with gap \((\sqrt7+3\sqrt3-7)/2>3/8\).
+If \(0<q\le1/4\) and \(u\le1/2\), the original off-atom
+cost is at least \(L(1-u)+(L/2)hu\ge L/2+Lh/4\),
+so after subtracting \(L(1+q)/2\) the gap exceeds \(3/8\).
+For \(u\ge1/2\), increasing the apex from \(a-c\) to \(a\)
+increases the cross term by at least \(cqu\ge1/(2L)\):
+the norm derivative with respect to apex weight is at
+least \(qu\) for nonnegative \(q\).
+The zero-atom comparator of total \(N_0=N-2c\) has a gap
+at least \((\sqrt3-1)/2-[m_0-\sqrt{m_0^2-1/4}]\),
+where \(m_0=(N_0-1)/2\ge L/2\).
+The bracket is at most \(1/(4m_0)\le1/(2L)\).
+Thus the original gap is at least \((\sqrt3-1)/2\),
+which suffices. This proves the odd exclusion throughout
+the balanced transverse family.
+\end{proof}
+
 \section{Bosonic Quantum States, Asymptotic Waring Rank, and SLOCC Irreversibility}
 
 \begin{corollary}[Asymptotic Waring rank and bosonic SLOCC irreversibility]\label{cor:quantum}

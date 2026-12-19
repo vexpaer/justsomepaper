@@ -3627,6 +3627,95 @@ Both square roots are real near the transition, and \(A>0\).
 Using \(\sqrt{4A-B^2}=mh\) proves the value.
 \end{proof}
 
+\begin{proposition}[Second collapse near the antipodal atom]
+\label{prop:isosceles-near-antipodal}
+Let the weights be \((m,1,1)\), with \(\sqrt3\le m<2\), and
+put \(c_0=2-m\). There is an \(\epsilon_m>0\) such that the
+sharp ratio for \(|c-c_0|<\epsilon_m\) is
+\[
+ c+m+
+ \begin{cases}
+  \sqrt{1-(m+c)^2/4},&c<c_0,\\
+  0,&c\ge c_0.
+ \end{cases}
+\]
+The heavy direction has radius zero, and the two unit-weight
+radii are equal. Below \(c_0\) their angle is the smallest
+permitted; at and above \(c_0\) the two unit rays coincide.
+One explicit left interval is
+\(0\le c_0-c<g_0^2/4\), where
+\[
+ L=m-1,\qquad \alpha=c_0/L^2,\qquad
+ g_0=\min\{c_0/2,\ c_0(1-\alpha^2)L^2/4\}>0.
+\]
+The statement does not evaluate the intermediate region between
+this collapse and Proposition~\ref{prop:local-isosceles-post-collapse}.
+\end{proposition}
+
+\begin{proof}
+Keep the same angular coordinates \(q,h=\sqrt{1-q^2},v\)
+and radial coordinates \(u,z\) as in the previous propositions,
+so the total radius on the unit-weight rays is \(u\).
+For \(r_a=0\) the objective is
+\(m+\sqrt{h^2+q^2z^2}\), minimized at \(z=0\).
+At that point, inserting normalized heavy-ray mass has
+right derivative \(2qv_1-m-h\). Changes in the difference of
+the other radii give zero first derivative when \(h>0\);
+at \(h=0\) the unit-pair term is their absolute difference
+and contributes only an additional nonnegative derivative.
+Thus if \(2qv_1-m-h\ge0\), convexity in the radii makes
+\(m+h\) the exact minimum for that direction triple.
+
+For \(c\le c_0\), feasibility gives
+\[
+ 2qv_1\ge \frac{m^2+4q^2-c^2}{2m}
+      \ge 2-\frac{2h^2}{m}.
+\]
+Consequently the above boundary condition holds strictly
+whenever \(h\le c_0/2\):
+\(2qv_1-m-h\ge c_0-h-2h^2/m>0\).
+This strict uniform inequality persists for \(c\) slightly
+above \(c_0\).
+
+We exclude the remaining directions by projection.
+Each cross distance from the heavy ray is at least
+\(r_a+r_\pm(qv_1\pm h v_2)\), by taking the signed
+component along the heavy axis. Thus the whole objective is
+at least \(2(1-u)+u[2+D(q,v,z)]\), where \(D\) is the
+heavy-vertex derivative in
+Proposition~\ref{prop:exact-isosceles-atom-collapse}.
+At cap \(c_0\), every allowed \(q\) is in \([L,1]\) and,
+by the same exact elimination of the heavy angle and imbalance,
+\[
+ 2+\min_{v,z} D(q,v,z)
+    = q^2+m-1+h\sqrt{1-k^2/q^2},
+ \qquad k=mh\sin\psi\le h c_0 .
+\]
+Here \((m^2-c_0^2)/4=m-1\), and \(k<q^2\) since
+\(c_0<L^2\). Moreover \(k/q^2\le\alpha<1\). Subtracting
+\(m\) from this expression gives at least
+\[
+ h\bigl(\sqrt{1-\alpha^2q^2}-h\bigr)
+ \ge \frac{h(1-\alpha^2)q^2}{2}.
+\]
+For \(h\ge c_0/2\) this is at least
+\(c_0(1-\alpha^2)L^2/4\). The convex combination
+with \(2\) therefore bounds the objective below by \(m+g_0\)
+on that angular region. It remains valid at all \(c\le c_0\)
+by nesting the feasible sets, and at least \(m+g_0/2\) there
+for \(c\) slightly above \(c_0\) by compactness and continuity.
+
+If \(0\le c_0-c<g_0^2/4\), the largest feasible \(q\)
+is \((m+c)/2\), and its sine satisfies
+\(h^2=(c_0-c)-(c_0-c)^2/4<g_0^2/4\).
+Thus this configuration beats every \(h\ge c_0/2\).
+In the remaining angular region the exact fixed-direction
+minimum \(m+h\) is smallest at that largest \(q\).
+For \(c\ge c_0\) close enough, \(q=1\) is feasible and gives
+\(m\), while both angular regions obey the proved lower bounds.
+Adding the median atom proves the asserted sharp ratio.
+\end{proof}
+
 \begin{corollary}[A rectangular budget bound in every order]
 \label{cor:high-order-rectangular}
 Let $a$ be any feasible arbitrary-auxiliary budget and discard

@@ -66,3 +66,5 @@ December 19 zero-atom reassessment: exact radial-support classification for ever
 December 20 (Beijing) reassessment: the symmetric-pair radial collapse interval is now necessary and sufficient for every mass ratio in its stated isosceles regime, by exact angular elimination and cubic concavity. This neither evaluates general unequal positive atoms nor resolves the unrestricted odd overhead. **E / 82** (22/20/14/15/6/5), with no new Lean or rank claim.
 
 December 20 follow-up: the first positive-radius branch immediately above the isosceles collapse threshold is computed exactly for every interior mass ratio. A uniform derivative gap excludes competing angles and imbalanced radii near the transition. The unrestricted odd case remains open; the six anchors stay **E / 82** (22/20/14/15/6/5). No Lean or new rank claim.
+
+December 20 reassessment: an explicit second boundary phase near the antipodal atom collapses the heavy radius instead of the smaller two. The formula is rigorous on an explicit left interval and a right neighborhood, not the remaining intermediate branch. **E / 82** (22/20/14/15/6/5), without Lean or a new tensor-rank claim.

@@ -54,3 +54,5 @@ December 19 UTC follow-up: the weighted median comparison reduces exactly to a E
 December 19 UTC follow-up: exact equal-direction-weight regimes and a parity exclusion for positive median atoms strengthen the odd-order geometry, with no full odd optimum or new rank result. The six anchors remain **E / 82** (22/20/14/15/6/5), with unchanged grade counts and no Lean or external deposit. [Verification checks](verify_equal_direction_atom.py).
 
 December 19 UTC follow-up: closed the equal-direction atom interval `[4/15,1]`, including the sharp switch to a vanishing radius at `3/5`. The six anchors remain **E / 82** (22/20/14/15/6/5); no new exact tensor rank, unrestricted odd optimum, Lean proof, or external-priority claim. [Exact tests](verify_median_atom_bernstein.py).
+
+December 19 reassessment: the equal-direction atom formula is now exact for normalized masses at least 2/25, extending the previous cutoff 4/15 by a rigorous perpendicular-reflection and rational Bernstein certificate. Unequal directions and the unrestricted odd optimum are not resolved. The six-axis assessment remains **E / 82** (22/20/14/15/6/5).

@@ -2933,7 +2933,7 @@ The sharp ratio is \(c+aP_*(\lambda)\). For some \(\lambda_0>0\),
  P_*(\lambda)=
  \begin{cases}
  \dfrac{(3-\lambda)\sqrt{3-2\lambda-\lambda^2}}{3-2\lambda},
-             &0\le\lambda<\lambda_0\ \text{or}\ 4/15\le\lambda\le3/5,\\
+             &0\le\lambda<\lambda_0\ \text{or}\ 2/25\le\lambda\le3/5,\\
  1+\sqrt{1-(1+\lambda)^2/4},&3/5\le\lambda\le1,\\
  1,          &1\le\lambda\le\sqrt3,\\
  \dfrac{\sqrt{(9-\lambda^2)(\lambda^2-1)}}{2\lambda},
@@ -2941,7 +2941,7 @@ The sharp ratio is \(c+aP_*(\lambda)\). For some \(\lambda_0>0\),
  0,          &\lambda\ge3 .
  \end{cases}
 \]
-The range between the neighborhood of zero and \(4/15\) is not evaluated here.
+The range between the neighborhood of zero and \(2/25\) is not evaluated here.
 For integer \(a,c>0\) with odd \(k=3a+c=2m+1\), this sector
 cannot improve the three-site benchmark in
 Proposition~\ref{prop:odd-three-sites}.
@@ -3137,6 +3137,68 @@ its derivative at 0 is \(2K-1-h_0<0\) and at 1 is positive.
 Completing the square gives \(4h_0(2-K)/(5-4K)\).
 For \(K\ge4/5\) that derivative is nonnegative and the infimum
 occurs at \(s=0\), giving \(1+h_0\).
+
+The interval extends down to \(\lambda=2/25\) by retaining the
+perpendicular component in the same reflection argument. Here
+\(27/50\le K\le16/25\) and \(P_0=4\sqrt{1-K^2}(2-K)/(5-4K)\).
+Write \(H=1-s\), and let \(e=(r_1-r_2)/2\) be the imbalance of the
+paired radii. The reflected vectors have mean
+\(U=(kH/2+s\cos\theta,hH/2)\) and half-difference
+\(\delta=(ke,he-s\sin\theta)\).
+By convexity along \(U\), their lengths sum to at least
+\(2\sqrt{\|U\|^2+\delta_\perp^2}\).
+The paired edge has length \(\sqrt{h^2H^2+4k^2e^2}\).
+Minkowski's inequality thus bounds the squared perimeter below by
+\((hH+2\|U\|)^2+4(k|e|+|\delta_\perp|)^2\).
+Minimizing the last absolute-value sum over real \(e\) gives
+\[
+ k|e|+|\delta_\perp|\ \ge\ 
+ \frac{s U_x|\sin\theta|}{\|U\|}
+ \min\!\left(1,\frac{k\|U\|}{s h\cos\theta}\right).
+\]
+End cases follow by continuity. Put \(Z=1+4b\tau+4C\tau^2\).
+The correction to \((h+\sqrt Z)^2\) in the squared numerator is
+therefore at least
+\[
+ 4\tau^2\left(1-\frac{1-x}{Z}\right)
+ \frac{(K^2-x)(x-(1-K)^2)}{x}
+ \min\!\left(1,\frac{1+2\tau+4\tau^2}{12\tau^2}\right)=:C_* .
+\]
+Indeed the exact factor before lowering is
+\(\min(1,xZ/(4\tau^2(1-x)C))\); now use
+\(x\ge1/4,b\ge1/2,C\le1\).
+
+Let \(q=Z-(P_0(1+\tau)-h)^2\). The uncorrected bound already
+suffices for \(q\ge0\). Otherwise
+\(R=P_0(1+\tau)-h>\sqrt Z\ge h\), so the squared deficit is
+\(-q(1+2h/(R+\sqrt Z))\le-2q\).
+Thus it suffices to show \(q+C_*/2\ge0\).
+Set \(a_0=1-K^2,d_0=K^2-x\). Use the valid bounds
+\[
+ \sqrt{a_0}\left(1+\frac{d_0}{2a_0}-\frac{d_0^2}{8a_0^2}\right)
+ \le h\le
+ \sqrt{a_0}\left(1+\frac{d_0}{2a_0}\right).
+\]
+They turn the needed tests into rational polynomial inequalities.
+First the leading coefficient of \(q\) is positive; \(q>0\) at
+\(\tau=3/10,3/5\), and its derivative there is respectively
+negative and positive. Therefore it is enough to work between
+those endpoints. In this interval split at the symmetric stationary
+ratio
+\(\tau_0=(P_0^2-P_0\sqrt{1-K^2}-2K)/(4-P_0^2)\), which belongs
+to \([3/10,1/2]\), and at \(1/2\).
+On these three boxes use the lower bound for \(h\), and the
+two rational branches of \(C_*\) separated at \(1/2\).
+With \(K=(27+5u)/50\), \(x=K^2-vK(K-1/2)\), and an affine
+parameter for \(\tau\) between the respective endpoints,
+clearing positive denominators yields nonnegative tensor Bernstein
+coefficients. The first and third boxes need no subdivision; the
+middle box has eleven leaves under cyclic midpoint subdivision.
+The accompanying exact certificate
+\texttt{verify\_median\_atom\_radial.py} gives the polynomial
+formulas and checks the coefficients using rational arithmetic.
+The symmetric construction already attains \(P_0\), so this
+extends the sharp range, not only the lower bound.
 
 For the odd integer exclusion when \(c<a\), set \(d=a-c\).
 The median inequality gives, in each row,

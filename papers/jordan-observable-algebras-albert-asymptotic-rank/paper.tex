@@ -3519,6 +3519,114 @@ This extends to every larger \(c\) by monotonicity, and
 \(c_*(2)=0\) as stated. Restore the scale \(b\).
 \end{proof}
 
+\begin{proposition}[Local continuation past isosceles radial collapse]
+\label{prop:local-isosceles-post-collapse}
+Fix \(m\in(\sqrt3,2)\) for weights \((m,1,1)\), and write
+\(c_*=c_*(m)\) as in Proposition~\ref{prop:exact-isosceles-atom-collapse}.
+There is an \(\epsilon_m>0\) such that, for
+\(c_*<c<c_*+\epsilon_m\), the sharp ratio is
+\[
+ c+\frac{h\bigl(m\sqrt{4A-h^2}-B\bigr)}{2A},
+ \qquad q=\frac{m+c}{2},\quad h=\sqrt{1-q^2},\quad
+ A=1+\frac{m^2}{4}-mq,\quad B=mq-2.
+\]
+It is attained with equal radii on the two unit-weight rays,
+their bisector opposite the heavy ray, and resultant norm \(c\).
+All three radii are positive. This is a local continuation, not
+an evaluation throughout the noncollapsed range.
+\end{proposition}
+
+\begin{proof}
+Use the angle variables of
+Proposition~\ref{prop:exact-isosceles-atom-collapse}, writing \(q'\)
+for the half-angle cosine of a competing placement and \(q=(m+c)/2\)
+for its upper endpoint. Use radii
+\[
+ r_a=(1-u)/m,\qquad r_+=(u/2)(1+z),\qquad
+ r_-=(u/2)(1-z),
+ \quad u\in[0,1],\ z\in[-1,1].
+\]
+Write the off-atom objective as \(2+uD(q',v,z)+u^2R(u,q',v,z)\),
+where \(D\) is the heavy-vertex derivative computed in the previous
+proposition. This expression extends smoothly to \(u=0\) for \(R\):
+the two terms containing the heavy ray have a nonzero radicand
+there, and the remaining distance is exactly linear in \(u\).
+All derivatives used below are bounded uniformly for small \(u\)
+and \(c\) near \(c_*\), because the entire allowed \(q'\)-interval
+stays in a compact subinterval of \((0,1)\).
+
+At \(c=c_*\) the minimum derivative over \(v,z\) is strictly
+positive at every \(q'<q\). Indeed the cubic in the previous
+proof is concave on the entire allowed interval, with strictly
+positive lower endpoint (since \(q_-+q_+<m\)) and zero upper
+endpoint. Its upper derivative is strictly negative by the
+chord bound. Translating the cubic back to the minimum derivative
+preserves the strict sign of this derivative at the upper
+endpoint: the squared comparison factors as the derivative
+times a smooth strictly positive factor there. Consequently,
+uniformly for \(c\) near \(c_*\) and \(q'\) sufficiently near \(q\),
+\[
+ \min_{v,z}D(q',v,z)-D(q,e_1,0)\ \ge \kappa(q-q')
+\]
+for a constant \(\kappa>0\). Away from this upper neighborhood
+the left side has a uniform strictly positive lower bound by
+compactness and continuity from \(c=c_*\).
+
+Near the upper endpoint, minimizing over \(v\) gives the function
+\(\sqrt{h'^2+q'^2 z^2}-k|z|+\text{constant}\), where
+\(h'=\sqrt{1-q'^2}\) and \(k=m h'\sin\psi\) as before.
+It is uniformly strongly convex in \(|z|\in[0,1]\).
+Its unique minimizer \(z_0\ge0\) satisfies
+\(z_0=O(k)=O(\sqrt{q-q'})\); the second estimate follows from
+the explicit formula for \(\cos\psi\) and its endpoint value one.
+Thus there is a uniform \(\kappa'>0\) such that for every feasible \(v,z\)
+\[
+ D(q',v,z)-D(q,e_1,0)\ge
+ \kappa'\bigl(q-q'+z^2\bigr)
+\]
+near the upper endpoint. To see this, use the previous lower bound
+plus a fixed multiple of \((|z|-z_0)^2\), and
+\(z^2\le2(|z|-z_0)^2+2z_0^2\).
+
+For the remainder, symmetry under \((v_2,z)\mapsto(-v_2,-z)\)
+annuls both first derivatives in \(v_2,z\) at zero.
+The objective depends on no other component of \(v\).
+Feasibility gives \(1-v_1=O(q-q')\) and \(v_2^2=O(q-q')\).
+The bounded derivatives then give
+\[
+ |R(u,q',v,z)-R(u,q,e_1,0)|=O(q-q'+z^2).
+\]
+For small \(u>0\) the strict linear-in-\(u\) derivative gap
+absorbs this quadratic-in-\(u\) error. Away from the upper
+neighborhood the uniform gap likewise absorbs the bounded
+remainder. Hence for every sufficiently small \(u\), the
+fixed-\(u\) minimizer is the displayed endpoint with \(z=0\).
+
+It remains to know that the global minimizing \(u\) is small
+when \(c\) is close to \(c_*\). At \(c_*\), the only way to have
+\(u>0\) with zero first derivative is \(q'=q,v=e_1,z=0\).
+Along that feasible direction the objective
+\(2\sqrt{1+Bu+Au^2}+hu\) is strictly convex, since
+\(4A-B^2=m^2h^2>0\); hence no point with \(u>0\) minimizes
+at \(c_*\). For all other directions positivity of the derivative
+and convexity in the radii already imply this. Compactness and
+the feasible heavy vertex of value \(2\) now force every
+minimizing \(u\) to tend to zero as \(c\) approaches \(c_*\).
+
+For \(c>c_*\) just above the transition, the endpoint expression
+has strictly negative derivative \(B+h\) at zero and positive
+curvature. Its unconstrained minimizer lies in \(0<u<1\) and
+tends to zero, by strict smooth convexity near zero. Completing
+the square and minimizing the sum of a Euclidean norm and a
+linear function gives
+\[
+ \min_u \bigl(2\sqrt{1+Bu+Au^2}+hu\bigr)
+   =\frac{\sqrt{4A-B^2}\sqrt{4A-h^2}-h B}{2A}.
+\]
+Both square roots are real near the transition, and \(A>0\).
+Using \(\sqrt{4A-B^2}=mh\) proves the value.
+\end{proof}
+
 \begin{corollary}[A rectangular budget bound in every order]
 \label{cor:high-order-rectangular}
 Let $a$ be any feasible arbitrary-auxiliary budget and discard

@@ -103,3 +103,5 @@ The new exact regimes optimize the weighted median ratio from the Euclidean redu
 The extended equal-direction branch holds on the entire normalized atom interval `[4/15,1]`, with the switch to the zero-radius boundary at `3/5`. A reflection inequality reduces the proof to exact Bernstein positivity at the endpoints plus a unimodal scalar bound. This is a restricted symmetric sector of the cited odd-order question, not a priority or solution claim for the full problem. [Exact endpoint verifier](verify_median_atom_bernstein.py).
 
 The exact normalized equal-direction atom range now starts at 2/25 (besides the small neighborhood of zero). The perpendicular reflection correction and rational tensor-Bernstein certificate extend the previously published 4/15 threshold. Zhou’s unrestricted odd-order question remains open.
+
+The remaining interval below normalized atom weight 2/25 now closes via a sharper rational perpendicular correction and an exact change of variables in the critical Bernstein box. This settles every equal-three-direction atom weight, not Zhou’s general odd-order question.

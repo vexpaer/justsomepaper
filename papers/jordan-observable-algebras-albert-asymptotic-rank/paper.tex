@@ -2928,12 +2928,12 @@ claimed restriction without determining the unrestricted odd ratio.
 \begin{corollary}[Sharp equal-direction-weight regimes]\label{cor:equal-direction-atom}
 In Proposition~\ref{prop:median-three-directions}, let the three
 off-apex direction weights all equal \(a>0\) and write \(\lambda=c/a\).
-The sharp ratio is \(c+aP_*(\lambda)\). For some \(\lambda_0>0\),
+The sharp ratio is \(c+aP_*(\lambda)\) for every \(\lambda\ge0\):
 \[
  P_*(\lambda)=
  \begin{cases}
  \dfrac{(3-\lambda)\sqrt{3-2\lambda-\lambda^2}}{3-2\lambda},
-             &0\le\lambda<\lambda_0\ \text{or}\ 2/25\le\lambda\le3/5,\\
+             &0\le\lambda\le3/5,\\
  1+\sqrt{1-(1+\lambda)^2/4},&3/5\le\lambda\le1,\\
  1,          &1\le\lambda\le\sqrt3,\\
  \dfrac{\sqrt{(9-\lambda^2)(\lambda^2-1)}}{2\lambda},
@@ -2941,7 +2941,6 @@ The sharp ratio is \(c+aP_*(\lambda)\). For some \(\lambda_0>0\),
  0,          &\lambda\ge3 .
  \end{cases}
 \]
-The range between the neighborhood of zero and \(2/25\) is not evaluated here.
 For integer \(a,c>0\) with odd \(k=3a+c=2m+1\), this sector
 cannot improve the three-site benchmark in
 Proposition~\ref{prop:odd-three-sites}.
@@ -3199,6 +3198,35 @@ The accompanying exact certificate
 formulas and checks the coefficients using rational arithmetic.
 The symmetric construction already attains \(P_0\), so this
 extends the sharp range, not only the lower bound.
+
+The remaining interval \(1/2\le K\le27/50\) is settled by a
+sharper rational multiplier for the same correction. If \(q<0\),
+the squared deficit factor is at most
+\[
+ 1+h/\sqrt Z \le 1+\frac{1}{2\tau+1}
+               =\frac{\tau+1}{\tau+1/2}.
+\]
+Indeed, \(\sqrt Z\ge\sqrt{1+2\tau+4\tau^2}\ge
+\sqrt3(\tau+1/2)\), the last difference of squares being
+\((\tau-1/2)^2\), and \(h\le\sqrt3/2\).
+Consequently the sufficient inequality is now
+\[
+ q_{\rm low}+\frac{\tau+1/2}{\tau+1}C_*\ge0 ,
+\]
+where \(q_{\rm low}\) uses the lower square-root bound above.
+The radial endpoint tests still restrict \(\tau\) to
+\([3/10,3/5]\). Set \(K=1/2+u/25\),
+\(x=K^2-vK(K-1/2)\). Split at \(\tau_0\) and \(1/2\)
+as above. In the middle interval parameterize
+\(\tau=\tau_0+w(1/2-\tau_0)\) and split along \(w=v/2\).
+Both sides are polynomial images of the unit cube under
+\(w=vt/2\) or \(w=v/2+(1-v/2)t\).
+On each of the resulting four boxes the cleared polynomial
+has nonnegative tensor Bernstein coefficients without adaptive
+subdivision, including the boundary \(K=1/2\).
+The same exact certificate records these formulas and checks.
+Thus there is no remaining gap in the stated equal-direction
+sector.
 
 For the odd integer exclusion when \(c<a\), set \(d=a-c\).
 The median inequality gives, in each row,

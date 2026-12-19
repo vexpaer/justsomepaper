@@ -56,3 +56,5 @@ December 19 UTC follow-up: exact equal-direction-weight regimes and a parity exc
 December 19 UTC follow-up: closed the equal-direction atom interval `[4/15,1]`, including the sharp switch to a vanishing radius at `3/5`. The six anchors remain **E / 82** (22/20/14/15/6/5); no new exact tensor rank, unrestricted odd optimum, Lean proof, or external-priority claim. [Exact tests](verify_median_atom_bernstein.py).
 
 December 19 reassessment: the equal-direction atom formula is now exact for normalized masses at least 2/25, extending the previous cutoff 4/15 by a rigorous perpendicular-reflection and rational Bernstein certificate. Unequal directions and the unrestricted odd optimum are not resolved. The six-axis assessment remains **E / 82** (22/20/14/15/6/5).
+
+December 19 final equal-direction reassessment: the explicit median-atom formula holds on the entire nonnegative parameter line, by the sharpened perpendicular comparison and a four-box exact certificate. The restriction to three equal off-median directions remains essential to the stated proof. Unrestricted odd overhead and Lean formalization remain open. Rating **E / 82** (22/20/14/15/6/5) unchanged.

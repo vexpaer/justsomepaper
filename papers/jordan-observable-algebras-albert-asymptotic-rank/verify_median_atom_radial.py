@@ -68,3 +68,33 @@ for i,T in enumerate((R(3,10)*D*(1-Tpar)+T0*Tpar,T0*(1-Tpar)+D*Tpar/2,D*(R(1,2)+
     vals.append(certify(W))
 assert vals==[(1,0),(11,9),(1,0)],vals
 print('PASS: exact radial endpoints, stationary-ratio bounds; tensor cells',vals)
+
+# Close the weight interval [0,2/25], using the sharp rational deficit multiplier.
+K=P(R(1,2)+u/25)
+a=1-K*K
+x=K*K-V*K*(K-R(1,2))
+d=K*K-x
+b=x+K*(1-K)
+p,L=5-4*K,2-K
+P2=16*a*L**2
+D=4*p**2-P2
+T0=P2-4*a*L*p-2*K*p**2
+U=1-x
+base=x*p*p*a
+PP=x*a*P2
+AA=b*b*p*p*a
+assert [certify(f)[0] for f in [4*AA-PP,q(R(3,10)),q(R(3,5)),-dq(R(3,10),0),dq(R(3,5),-1),T0-R(3,10)*D,D/2-T0]]==[1]*7
+mid=(V*Tpar/2, V/2+(1-V/2)*Tpar)
+times=(R(3,10)*D*(1-Tpar)+T0*Tpar,
+       *(T0*(1-w)+D*w/2 for w in mid),
+       D*(R(1,2)+Tpar/10))
+vals=[]
+for i,T in enumerate(times):
+    zd=x*D**2
+    zn=zd+4*b*x*T*D+4*b*b*T*T
+    Qn=zn*p*p*a-P2*x*a*(D+T)**2-U*zd*p*p*a+x*L*(8*a*a+4*a*d-d*d)*p*D*(D+T)
+    fac=(T+D/2)*(4*T*T if i<3 else (D*D+2*D*T+4*T*T)/3)
+    W=Qn*zn*(D+T)+fac*p*p*a*(zn-U*zd)*d*(x-(1-K)**2)
+    vals.append(certify(W))
+assert vals==[(1,0)]*4,vals
+print('PASS: entire remaining atom interval, four exact tensor cells',vals)

@@ -107,3 +107,5 @@ The exact normalized equal-direction atom range now starts at 2/25 (besides the 
 The remaining interval below normalized atom weight 2/25 now closes via a sharper rational perpendicular correction and an exact change of variables in the critical Bernstein box. This settles every equal-three-direction atom weight, not Zhou’s general odd-order question.
 
 The high-atom formula and plateau now allow three unequal direction weights. They use a quartic area-defect inequality, not the equal-weight angular calculation. The original three-direction reduction and the distinct unrestricted Zhou question retain their prior attribution and scope.
+
+For zero median mass the balanced Gram is fixed; the new result classifies the radial support by an explicit threshold on the three unequal weights and evaluates the isosceles case exactly. This uses a convex directional-derivative test, distinct from computation of a Fermat point for fixed sites. A sufficient positive-atom subregion follows, but arbitrary unequal positive atoms and the unrestricted Zhou problem remain open. [Reproducible zero-atom checks](verify_zero_median_atom.py).

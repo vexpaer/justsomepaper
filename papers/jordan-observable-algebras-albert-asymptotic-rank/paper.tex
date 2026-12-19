@@ -3342,6 +3342,90 @@ weighted transverse components, slightly shrinking its resultant.
 All these statements are restricted to at most three directions.
 \end{proof}
 
+\begin{proposition}[Radial collapse at zero median mass]
+\label{prop:zero-atom-unequal-collapse}
+Let the three positive direction weights be \(a,b,d\), with \(a\)
+largest and \(a<b+d\). At median atom \(c=0\), the minimizing radii
+in Proposition~\ref{prop:median-three-directions} are unique.
+They are supported only on the direction of weight \(a\) precisely if
+\(a^2\ge b^2+bd+d^2\), in which case the sharp ratio is \(b+d\).
+Otherwise all three radii are positive. In particular, for weights
+\((a,b,b)\) (without requiring \(a\ge b\)), the sharp ratio at \(c=0\) is
+\[
+ \begin{cases}
+ \sqrt{b^2-a^2/4}+\sqrt3\,a/2,&0<a\le\sqrt3\,b,\\
+ 2b,&\sqrt3\,b\le a\le 2b.
+ \end{cases}
+\]
+There is also a positive-atom sufficient test for collapse. Put
+\(K=(b+d)^2-a^2\). If \(0\le c\le b+d-a\) and
+\[
+ \sqrt{bd(K-2ac-c^2)}\ \ge K+2\max(b,d)c+c^2 ,
+\]
+then the sharp ratio is \(c+b+d\). In particular a strict
+zero-atom collapse persists on a nonzero atom interval.
+\end{proposition}
+
+\begin{proof}
+Write \(u_a,u_b,u_d\) for the unit directions. At \(c=0\) they are
+fixed up to isometry, since \(a u_a+b u_b+d u_d=0\), and strict
+triangle inequalities make any pair linearly independent.
+With \(a r_a+b r_b+d r_d=1\), minimize the convex function
+\(\Phi=\sum_{i<j} a_i a_j\|r_i u_i-r_j u_j\|\).
+For the \(a\)-vertex, take radii
+\(((1-t(bv+dw))/a,tv,tw)\) with \(v,w\ge0\). At any fixed
+feasible direction triple its one-sided derivative is
+\[
+ bd\|v u_b-w u_d\|
+ -b(b+d+a\langle u_a,u_b\rangle)v
+ -d(b+d+a\langle u_a,u_d\rangle)w.
+\]
+At \(c=0\) the two linear coefficients are both \(K/2\), by
+the squared pair-resultant identities. For \(v+w=1\) the norm
+is smallest at \(v=w=1/2\), and its minimum is \(\sqrt{K/(4bd)}\).
+Thus every derivative at the vertex is nonnegative exactly when
+\(K\le bd\), including equality. Convexity gives the claimed
+minimum. If the largest-weight vertex fails the test, every
+other vertex fails as well, since its squared weight is already
+at most the square of a weight among its two competitors.
+
+A point on an open edge cannot minimize: if \(r_d=0\) with
+\(r_a,r_b>0\), multiply the old radii by \(1-t\) and insert
+radius \(t/d\). Its derivative is
+\(-\Phi-a\langle u_a,u_d\rangle-b\langle u_b,u_d\rangle
+=-ab\|r_a u_a-r_b u_b\|<0\). The other edges work identically.
+If two distinct radius triples minimized, equality in convexity
+of every pair norm would hold. With nonparallel directions this
+requires the two coordinate pairs of radii to have zero
+two-by-two determinant for every pair. Hence the triples are
+proportional, and normalization forces equality.
+
+For the isosceles case \(a<2b\) symmetry and uniqueness give
+\(r_b=r_d\). Put \(m=a/b\), \(h=\sqrt{1-m^2/4}\), and
+\(x=a r_a\). The objective becomes
+\(2b\sqrt{m^2/4+h^2x^2}+bh(1-x)\) on \(0\le x\le1\).
+Its minimum is at \(x=m/(2\sqrt3 h)\) when this is at most one,
+and at \(x=1\) otherwise. Substitution gives the two branches.
+At \(a=2b\), the tied rays coincide opposite the \(a\)-ray;
+the objective is
+\(2ab r_a+b^2|r_b-r_d|+ab(r_b+r_d)\).
+This is the constant \(2b\) plus
+\(b^2|r_b-r_d|\) under normalization, proving the endpoint.
+
+Finally, for a general feasible Gram with resultant norm at most
+\(c\), \(\|a u_a+b u_b\|\le d+c\) and its reflection give upper
+bounds \((K+2dc+c^2)/2,(K+2bc+c^2)/2\) for the two linear
+coefficients in the derivative. The remaining pair-resultant
+bound \(\|b u_b+d u_d\|\le a+c\) gives
+\(bd\|v u_b-w u_d\|\ge
+(v+w)\sqrt{bd(K-2ac-c^2)}/2\), by minimizing at equal
+\(v,w\) with their sum fixed. The sufficient test therefore makes
+the \(a\)-vertex a minimizer at every feasible Gram, while the
+balanced Gram at \(c=0\) supplies a feasible placement for every
+larger \(c\). The off-atom value is \(b+d\), to which the ratio
+adds \(c\).
+\end{proof}
+
 \begin{corollary}[A rectangular budget bound in every order]
 \label{cor:high-order-rectangular}
 Let $a$ be any feasible arbitrary-auxiliary budget and discard

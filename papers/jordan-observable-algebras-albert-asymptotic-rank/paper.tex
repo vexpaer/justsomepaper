@@ -3924,6 +3924,123 @@ The smallest certified bound on the sum minus \(m\) is
 including configurations out of the light-direction plane.
 \end{proof}
 
+
+\begin{proposition}[Sharp simplex-cone formula and odd exclusion]
+\label{prop:simplex-cone-median}
+Let \(l\ge3\) rays of common weight \(b>0\) have directions
+\(q e+\sqrt{1-q^2}\,v_i\), where the \(v_i\) are the vertices
+of a centered unit regular \((l-1)\)-simplex perpendicular to
+\(e\). Put a further ray of weight \(a>0\) in direction \(-e\),
+and weight \(c\ge0\) at the origin. Among such Euclidean
+configurations with the origin a median, the sharp ratio
+\(\mathcal E/\mathcal F\) is
+\[
+ c+b\min\{V(q_-),V(q_+)\},\qquad
+ q_-=\max(-1,(a-c)/(lb)),\quad
+ q_+=\min(1,(a+c)/(lb)).
+\]
+If the interval is empty there is no such configuration.
+Write \(\mu=a/(lb)\), \(\lambda=\sqrt{l(l-1)/2}\),
+\(h=\sqrt{1-q^2}\), \(A=1-2\mu q+\mu^2\),
+\(B=2(\mu q-1)\), and \(j=\lambda h\). At the two degenerate
+angles \(V(-1)=0\), \(V(1)=\min(l,l\mu)\).
+For \(-1<q<1\) the formula is
+\[
+ V(q)=
+ \begin{cases}
+ l,& lB/2+j\ge0,\\
+ l\mu+j,& l(\mu-q)+j\le0,\\
+ \sqrt{(1-B^2/(4A))(l^2-j^2/A)}-jB/(2A),&\text{otherwise}.
+ \end{cases}
+\]
+In particular, for integral \(a,b,c\) of odd sum
+\(N=a+lb+c\), every configuration in this family satisfies
+\(\mathcal E/\mathcal F\ge N/2+3/8\). This is
+strictly above the three-site odd benchmark, for every
+size \(N\). The conclusion is about the regular-simplex
+cone family, not arbitrary arrangements of \(l+1\) rays.
+\end{proposition}
+
+\begin{proof}
+For positive radii the median condition is
+\(\|lb q e-ae\|\le c\), giving the displayed angular interval.
+Boundary radii are understood as limits of positive ones.
+For fixed \(q\) and fixed \(\mathcal F=1\), convexity and
+averaging over permutations of the \(l\) simplex vertices
+permit equal light radii without increasing \(\mathcal E\).
+Let \(u\in[0,1]\) be their total weighted radial mass. The
+apex radius is \((1-u)/a\), and each light radius is \(u/(lb)\).
+The equal-radius objective, less \(c\) and divided by \(b\), is
+\[
+ l\sqrt{(1-u)^2+2\mu q u(1-u)+\mu^2u^2}
+       +\lambda\sqrt{1-q^2}\,u .
+\]
+For each \(u\) it is concave in \(q\) and thus minimizing both
+variables needs only the two angles \(q_\pm\).
+At each angle the function is convex in \(u\), and the endpoint
+derivatives yield the first two cases. When the derivatives
+have opposite strict signs, completing the square and
+minimizing on the interior gives the last case. The collinear
+angles give the stated values by inspection.
+
+To prove the odd exclusion, first let \(c=0\) and put
+\(x=a/(lb)\in(0,1]\). Now \(q=x\), and direct minimization of
+\(l\sqrt{x^2+(1-x^2)(1-u)^2}+\lambda\sqrt{1-x^2}\,u\) gives
+\(V=l\) for \(x\ge x_0=\sqrt{(l+1)/(2l)}\), and otherwise
+\[
+ V=\lambda\sqrt{1-x^2}+\sqrt{l(l+1)/2}\,x .
+\]
+In the constant region odd parity gives \(lb-a\ge1\),
+so the gap to \(N/2\) is at least \(1/2\).
+On \([0,x_0]\), the gap
+\(b\{V-l(1+x)/2\}\) is concave. The endpoint gaps
+\(b(\lambda-l/2)\) and \(bl(1-x_0)/2\) both exceed \(3/8\)
+if \(l\ge4\), or \(l=3,\ b\ge2\)
+(the unscaled endpoints increase with \(l\)).
+For \(l=3,b=1\), odd parity permits only \(a=2\);
+then \(V=\sqrt{5/3}+2\sqrt6/3>23/8\),
+as required.
+
+For \(c>0\), consider \(q_+\) first. If \(q_+=1\), then
+the ratio is \(c+\min(a,lb)\), whose gap to \(N/2\) equals
+\((c-|a-lb|)/2\ge1/2\) by feasibility and odd parity.
+Otherwise replace the apex weight by \(a+c\) and set the
+atom to zero, keeping the angle and the same radial mass
+parameter \(u\). Its zero-atom comparison is no larger
+than the original: increasing \(a\) by \(c\) changes the
+cross term by at most \(cu\), by the triangle inequality,
+while the original has the extra \(c\). Total \(N\) is fixed.
+
+If \(0<q_-<1\), compare to the zero-atom configuration with
+apex \(a-c\) and the same \(u,q_-\). The cross term is
+nondecreasing in apex weight at nonnegative \(q_-\), so
+the original ratio is at least \(c\) plus this other ratio,
+and total \(N\) increased by \(2c\), preserving the gap.
+The angle \(q_-=1\) was covered already by \(q_+=1\).
+For \(q_-=-1\), the ratio is \(c\); feasibility and odd
+parity imply \(c\ge a+lb+1\), giving gap at least \(1/2\).
+
+Finally let \(q_-=-r\) with \(0\le r<1\). The quadratic
+under the norm is
+\((\mu u-r(1-u))^2+(1-r^2)(1-u)^2\);
+thus \(V\ge\lambda\sqrt{1-r^2}\), since \(l\ge\lambda\).
+Here \(c=a+lbr\), so the gap is at least
+\(b\{\lambda\sqrt{1-r^2}-l(1-r)/2\}\).
+This is concave in \(r\). By integrality,
+\(r\le 1-1/(lb)\). At the upper endpoint the lower bound
+is \(\sqrt{(l-1)(b-1/(2l))}-1/2>3/8\);
+at zero it is \(b(\lambda-l/2)>3/8\) except for \(l=3,b=1\).
+For that exception with \(r>0\), use the smaller interval
+\([1/3,2/3]\), on which both endpoint gaps exceed \(3/8\).
+For the exceptional \(r=0\) we have \(a=c\ge1\);
+\(V\) is nondecreasing in \(a\) at \(q=0\), and at \(a=1\)
+the fixed-angle formula gives
+\(\sqrt{63}/10+9\sqrt3/10>15/8\). This leaves gap
+larger than \(3/8\) also in this last case.
+Since \(L_{(N-1)/2}<N/2+(\sqrt3-1)/2<N/2+3/8\),
+no member of this family improves the three-site benchmark.
+\end{proof}
+
 \section{Bosonic Quantum States, Asymptotic Waring Rank, and SLOCC Irreversibility}
 
 \begin{corollary}[Asymptotic Waring rank and bosonic SLOCC irreversibility]\label{cor:quantum}

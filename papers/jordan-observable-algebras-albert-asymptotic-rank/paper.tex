@@ -2925,6 +2925,160 @@ directions and first-variation certificate fixed. This proves the
 claimed restriction without determining the unrestricted odd ratio.
 \end{proof}
 
+\begin{corollary}[Sharp equal-direction-weight regimes]\label{cor:equal-direction-atom}
+In Proposition~\ref{prop:median-three-directions}, let the three
+off-apex direction weights all equal \(a>0\) and write \(\lambda=c/a\).
+The sharp ratio is \(c+aP_*(\lambda)\). For some \(\lambda_0>0\),
+\[
+ P_*(\lambda)=
+ \begin{cases}
+ \dfrac{(3-\lambda)\sqrt{3-2\lambda-\lambda^2}}{3-2\lambda},
+             &0\le\lambda<\lambda_0,\\
+ 1,          &1\le\lambda\le\sqrt3,\\
+ \dfrac{\sqrt{(9-\lambda^2)(\lambda^2-1)}}{2\lambda},
+             &\sqrt3\le\lambda<3,\\
+ 0,          &\lambda\ge3 .
+ \end{cases}
+\]
+The intermediate range \(\lambda_0\le\lambda<1\) is not evaluated here.
+For integer \(a,c>0\) with odd \(k=3a+c=2m+1\), this sector
+cannot improve the three-site benchmark in
+Proposition~\ref{prop:odd-three-sites}.
+\end{corollary}
+
+\begin{proof}
+Normalize the three radii to \(\sum r_i=1\). The off-apex contribution
+is \(a\) times the perimeter \(P\) of the three radial sites.
+For \(\lambda<3\) one can impose \(\boldsymbol{1}^TG\boldsymbol{1}=\lambda^2\):
+moving the Gram matrix toward the all-ones matrix increases this
+sum and does not increase any pair distance at fixed radii.
+For fixed radii the perimeter is concave in \(G\); there is a
+minimizer at an extreme point of this PSD/unit-diagonal slice.
+An interior positive-definite Gram matrix is not extreme because
+the three off-diagonal entries have only one affine constraint.
+We may therefore take \(G\) of rank at most two.
+
+Write \(x,y,z\) for the off-diagonal cosines, \(S=x+y+z=(\lambda^2-3)/2\),
+and \(q=x^2+y^2+z^2\). We first record the maximum of \(q\) at
+fixed \(S\), needed in both regimes. The maximum is attained at a
+singular Gram matrix by convexity. Away from \(x,y,z=\pm1\),
+a maximum on \(1+2xyz-q=0\) with all three entries distinct is
+impossible. Indeed the determinant and sum gradients are independent
+there, and subtracting two Lagrange equations forces
+\(1+\mu(1+z)=0\) and its analogues, incompatible with distinct
+entries. If a coordinate equals 1 the other two coincide;
+a coordinate equal to \(-1\) forces \(S=-1\). If \(y=z=t\)
+and \(x\ne1\), the determinant gives \(x=2t^2-1\) and
+\(t=(-1\pm\lambda)/2\).
+For \(1<\lambda<3\) only \((\lambda-1)/2\) is possible on
+this last branch. The merged candidate has larger \(q\),
+by \(2(1-t)^3(1+t)\), and so the maximum is
+\(1+(S-1)^2/2\). For \(0<\lambda<1\) there is no boundary
+coordinate \(\pm1\) and both roots are allowed. The more negative
+root gives the larger \(q\), by \(2\lambda^3\). It describes two
+directions with resultant length \(1+\lambda\), opposite to the
+third direction. The degenerate \(\lambda=0\) slice has the
+equilateral Gram by \(G\boldsymbol 1=0\).
+
+For \(\sqrt3\le\lambda<3\), let \(D_2\) be the sum of squared
+side lengths of the radial triangle. The triangle inequalities imply
+\(P^2\ge2D_2\), by writing the three sides as
+\(l_i+l_j\) with \(l_i\ge0\). Also
+\(D_2=r^T(3I-G)r\). On the rank-two slice, characteristic
+polynomial and Cauchy--Schwarz give
+\[
+ D_2\ge
+ \left(1+\frac{3+4S+S^2+q}{3(3-q)}\right)^{-1}.
+\]
+Here \((3I-G)^{-1}=((3-q)I+G^2)/(3(3-q))\).
+The lower bound decreases in \(q\), so the merged Gram gives the
+weakest lower bound. At that Gram the two coincident directions
+have equal radii \(r\), the third has radius \(s\), and
+\(\cos\theta=(\lambda^2-5)/4\). The unconstrained inverse
+quadratic optimizer for \(2r+s=1\) is entrywise nonnegative
+precisely when \(\lambda\ge\sqrt3\), since the radius
+vector is proportional to \((2+\cos\theta,1+2\cos\theta)\).
+It yields \(P=2\sin\theta/\lambda\). Because one side is zero and
+the other two equal, \(P^2=2D_2\), so the relaxed minimum is exact.
+For \(1\le\lambda\le\sqrt3\), monotonicity from the value at
+\(\sqrt3\) gives \(P\ge1\). Two coincident directions opposite
+the third have resultant length 1; as the third radius tends to
+zero, equality follows. Splitting a coincident pair by small
+opposite angular shifts keeps the cap feasible in both regimes
+and positive radii can approximate any boundary solution. For
+\(\lambda\ge3\) all directions can approach coincidence.
+
+For small \(\lambda\) we use the perimeter rather than \(D_2\).
+Write \(e_i\) for the cosine opposite the \(i\)-th direction plus
+\(1/2\), and \(E,E_2,\Pi\) for their elementary symmetric
+polynomials, respectively. The minimum over the radii near
+the equilateral Gram is an analytic symmetric function of the
+\(e_i\): at zero the unique minimum is the uniform radius,
+with positive-definite constrained Hessian, so the implicit
+function theorem and compactness give the analytic minimizing
+radii. This symmetric function is analytic in \((E,E_2,\Pi)\).
+Indeed, complexify the germ and evaluate it at the three roots
+of the cubic with these coefficients. This is holomorphic off
+the discriminant, is single valued by symmetry, and is locally
+bounded across the discriminant (the roots stay in a fixed small
+polydisc), so the removable singularity theorem extends it.
+
+The first variation of the minimizing radii is
+\(r_i=1/3-2(e_i-E/3)/9+O(\|e\|^2)\).
+One can read off the two coefficients needed here on the plane
+\(E=0\): for \(r_i=1/3+v_i\) and \(\sum v_i=0\), the quadratic
+perimeter terms are
+\[
+ \frac{3\sqrt3}{8}\sum_i v_i^2+
+ \frac{\sqrt3}{6}\sum_i v_i e_i-
+ \frac{\sqrt3}{54}\sum_i e_i^2 .
+\]
+The linearized optimal choice makes every side's squared length
+have zero first variation on \(E=0\). The only resulting cubic
+term is \(-\sqrt3\sum_{\{i,j,k\}=\{1,2,3\},\ i<j}e_kv_iv_j
+=-4\sqrt3\Pi/27\); replacing the optimizer by its linearization
+affects the value only in order four. Thus the coefficients of
+\(E_2\) and \(\Pi\) in the analytic symmetric representation
+are \(2\sqrt3/27\) and \(-4\sqrt3/27\).
+On the determinant-zero slice,
+\(E_2=E^2-3E/2-2\Pi\).
+The derivative of the minimum with respect to \(\Pi\) there
+at the origin is \(-8\sqrt3/27<0\), and hence stays negative in
+some neighborhood. Maximizing \(\Pi\) at fixed \(E\) is
+equivalent to maximizing \(q\) on that slice. The angular
+maximizer established above is therefore an exact perimeter
+minimizer for sufficiently small \(\lambda\).
+
+In that diagram put \(k_0=(1+\lambda)/2\) and
+\(h=\sqrt{1-k_0^2}\). The paired radii can be taken equal by
+convexity. The perimeter reduces to the minimum over \(0\le s\le1\)
+of \(h(1-s)+2\sqrt{(5/4-k_0)s^2+(k_0-1/2)s+1/4}\).
+Its interior minimum near \(\lambda=0\) is
+\(4h(2-k_0)/(5-4k_0)\), giving the first formula.
+
+For the odd integer exclusion when \(c<a\), set \(d=a-c\).
+The median inequality gives, in each row,
+\(\sum_{j\ne i}a(1-\cos\theta_{ij})/2\ge(3a-c)/2=a+d/2\).
+Hinge comparison gives
+\(d(r_i u_i,r_j u_j)\ge(r_i+r_j)\sqrt{(1-\cos\theta_{ij})/2}\).
+Concavity in the two row variables therefore gives surplus at least
+\(\sqrt{ad/2}-d/2\) above \(k/2\) in the full ratio (put one
+variable at 1). This is at least \(1/2\) at both endpoints of
+\(1\le d\le a-1\), hence throughout. For \(a\le c\le\sqrt3 a\)
+the exact surplus \((c-a)/2\) is at least \(1/2\) by parity.
+For \(\sqrt3 a<c<3a\) and \(a\ge2\), the surplus divided by
+\(a\) is the concave function
+\((\lambda-3+\sqrt{10-\lambda^2-9/\lambda^2})/2\).
+At \(\sqrt3\) and at \(3-1/a\) its value multiplied by \(a\)
+is at least \(1/2\): at the latter use
+\(a^2(9-\lambda^2)(\lambda^2-1)/\lambda^2\ge(2/3)(6-1/a)a>4\).
+For \(c\ge3a\), parity gives the same bound. The exception
+\((a,c)=(1,2)\) has ratio \(2+\sqrt{15}/4\), strictly larger
+than the three-site value \(\sqrt{15}/2+\sqrt3/2\).
+Finally \(k/2+1/2=m+1>\sqrt{m^2-1/4}+\sqrt3/2\),
+which finishes the exclusion.
+\end{proof}
+
 \begin{corollary}[A rectangular budget bound in every order]
 \label{cor:high-order-rectangular}
 Let $a$ be any feasible arbitrary-auxiliary budget and discard
@@ -2988,6 +3142,8 @@ For $|\Psi_{M_n(\C)^+}\rangle$, $|\Psi_{\Sym_n(\C)}\rangle$, and $|\Psi_{\Herm_n
 
 \section{Independent Verification}
 The separate audit \texttt{verify\_higher\_graph\_auxiliary.py} checks the even-order balanced-cut weights and rational odd-order parity identities. These finite fixtures do not replace the continuous CAT(0) argument. The separate audit \texttt{verify\_weighted\_median.py} checks the scalar angular inequality and the weighted sign-rounding arithmetic with exact comparisons. The separate audit \texttt{verify\_odd\_three\_sites.py} checks exact radical comparisons for the three-site formula and its endpoint cases. The numerical audit \texttt{verify\_median\_three\_directions.py} separately compares the constrained planar resultant with the piecewise-trigonometric support function of CAT(1) circles. The finite audit is not used to prove Proposition~\ref{prop:median-three-directions}.
+
+\noindent\texttt{verify\_equal\_direction\_atom.py} checks the local symbolic identities, Gram endpoint arithmetic, and numerical planar probes for Corollary~\ref{cor:equal-direction-atom}.
 
 The exact arithmetic audit \texttt{verify\_graph\_auxiliary.py} checks the common matching primal and dual allocations and the squared-distance cosine comparison. The continuous budget theorem is proved analytically above.
 

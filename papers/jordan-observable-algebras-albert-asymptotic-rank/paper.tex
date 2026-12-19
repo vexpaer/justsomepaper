@@ -4171,6 +4171,142 @@ which suffices. This proves the odd exclusion throughout
 the balanced transverse family.
 \end{proof}
 
+
+\begin{proposition}[Unbalanced cones with one median occurrence]
+\label{prop:unit-atom-transverse}
+Let the origin be a Euclidean geometric median of \(N=L+a+1\)
+unit-weight occurrences, with one at the origin, \(a\ge1\) on
+the apex ray \(-e\), and \(L\ge3\) on rays of the form
+\(q e+\sqrt{1-q^2}\,v_i\) with unit \(v_i\perp e\). The radii
+are arbitrary and repetitions are allowed. If \(N\) is odd,
+then
+\[
+ \mathcal E/\mathcal F\ge L_{(N-1)/2}.
+\]
+No balancing condition on the \(v_i\) is assumed. The assertion
+does not cover multiple median occurrences with unbalanced
+transverse vectors or different latitudes.
+\end{proposition}
+
+\begin{proof}
+Write \(h=\sqrt{1-q^2}\), \(S=\sum_i v_i\) and
+\(r_0=\sqrt{1-(Lq-a)^2}\). The subgradient at the median
+gives \((Lq-a)^2+h^2\|S\|^2\le1\),
+so \((a-1)/L\le q\le\min(1,(a+1)/L)\) and \(h\|S\|\le r_0\).
+Normalize \(\mathcal F=1\), and use permutation averaging
+only for the apex radii (the angular subgradient is unchanged).
+For the light pairs, put \(s_{ij}=\|v_i-v_j\|/2\);
+\(\sum_j s_{ij}\ge \sum_j s_{ij}^2
+=(L-v_i\cdot S)/2\ge(L-\|S\|)/2\).
+The projection argument of Proposition~\ref{prop:balanced-transverse-cones}
+then bounds the light contribution by \(ju\), where
+\(j=\max(0,(Lh-r_0)/2)\) and \(u\) is the total light radial mass.
+Jensen for the cross term yields a lower bound on the off-atom
+cost (that is, on \(\mathcal E/\mathcal F-1\)):
+\[
+ W(u,q)=\|L(1-u)e+a u v\|+ju,\qquad v=(q,h),\quad 0\le u\le1,
+\]
+where \(e=(1,0)\) in the norm. It is enough to show \(W\ge T\),
+where \(T=\sqrt{m^2-1/4}+\sqrt3/2-1\) and \(m=(L+a)/2\).
+For any \(0\le x\le1\), testing the norm against
+\((x,\sqrt{1-x^2})\) gives
+\[
+ W\ \ge\ Lx(1-u)+[j+a(xq+h\sqrt{1-x^2})]u .
+\]
+
+Suppose \(3\le a\le L-2\), or \(a=2,L\ge6\).
+For these cases we show \(W\ge m\), using \(x=(1+\rho)/2\),
+\(\rho=a/L\), \(s=\sqrt{1-x^2}\), and \(r_0\le1\).
+It suffices to show
+\[
+ g(\rho,q):=(1+2\rho s)\sqrt{1-q^2}+2\rho xq
+       \ \ge\ 1+\rho+1/L.
+\]
+The left side is concave in \(q\). If \(a\ge3,\rho\le3/5\),
+it suffices to take \(q=2\rho/3\) and \(4\rho/3\), and
+bound the right side by \(1+4\rho/3\). For \(a=2,L\ge6\)
+we have \(\rho\le1/3\); use \(q=\rho/2,3\rho/2\) and
+right side \(1+3\rho/2\).
+On the respective compact \(\rho\)-intervals, each of these
+four functions \(g(\rho,k\rho)\) is strictly concave, verified
+by the outward-rounded rational certificate below.
+At zero their values all equal 1. At the other endpoints
+they meet or exceed the stated affine bounds. Equality for
+\(k=4/3,\rho=3/5\) follows directly from \(q=x=4/5\);
+the other three comparisons are strict.
+
+If \(a\ge3,\rho\ge3/5\) then \(1/L\le(1-\rho)/2\);
+it suffices to test \(q=x\) and \(q=(3\rho-1)/2\).
+Let \(D=1-\rho\).
+At \(q=x\), one has \(g=s+2\rho\) and
+\(s\ge3D/2\) by squaring. At \(q=x-D\), the norm of the
+difference between \((q,\sqrt{1-q^2})\) and \((x,s)\)
+is at most \(D/s\) (integrate the derivative). Thus
+\(g\ge \sqrt{1-q^2}+2\rho-\rho D^2/s^2\).
+Here
+\[
+ \frac{\sqrt{1-q^2}}{D}
+ =\sqrt{\frac{3(1+3\rho)}{4D}}
+ \ \ge\ \frac32+\frac{4\rho}{3+\rho}
+\]
+by splitting at \(2/3\): on the lower part the left side
+is at least its value at \(3/5\), greater than the right
+side at \(2/3\); on the upper part the left side is at
+least its value at \(2/3\), exceeding \(5/2\).
+This gives \(g\ge1+\rho+D/2\), as needed.
+
+For \(a=1,L\ge21\), let
+\(\delta=1/L\), \(y=Lq-1\in[-1,1]\),
+\(\beta=(\sqrt3-1)/2\), and \(x=1/2+\beta\delta\).
+This tests the slightly stronger target \(T_0=L/2+\beta\).
+Set \(s=\sqrt{1-x^2}\) and \(s_0=\sqrt3/2\). Rationalizing
+both square roots and using \(1-\sqrt{1-y^2}\ge y^2/2\) yields
+\[
+ \frac{(Lh-r_0)/2+xq+sh-T_0}{\delta}
+ \ge \frac{y^2}{4\delta}+x(1+y)
+ -\frac{(1+y)^2(1/2+s\delta)}{1+h}
+ -\frac{\beta+\beta^2\delta}{s+s_0}.
+\]
+For \(\delta\le1/20\) the last two coefficients are at most
+\(274/1000\) and \(217/1000\), respectively. For example
+\(h>.994\), \(s_0<.867\), and \(s\ge.855\),
+\(s_0\ge.866\), \(\beta<.3661\) prove the bounds.
+The right side is at least
+\((9-48y+4726y^2)/1000>0\), completing this range.
+
+When \(a=L\), set \(y=L(1-q)\in[0,1]\).
+For \(y\le1/2\) even the cross term alone is at least
+\(L\sqrt{1-1/(4L)}\ge L-\gamma\ge T\), where
+\(\gamma=1-\sqrt3/2\) and \(\gamma^2=2\gamma-1/4\).
+If \(1/2\le y\le1,L\ge5\),
+\(\sqrt{2Ly-y^2}-1\ge2y\) by squaring and
+checking the endpoints of the resulting concave quadratic.
+Then \(j\ge y\); convexity in \(u\) and the nonnegative
+inward derivative \(-y+j\) at \(u=0\) give \(W\ge L\).
+
+Parity gives \(a+L\) even, and feasibility gives \(a\le L+1\);
+there are only the remaining finite cases
+\(a=1,L=3,5,\ldots,19\), \(a=2,L=4\), and
+\(a=L=3,4\) with \(1/2\le y\le1\).
+With \(x=T/L\) the support inequality is verified on
+all of their angle intervals by the same rational certificate.
+In total \texttt{verify\_unit\_atom\_transverse\_cones.js}
+covers 4,000 closed derivative intervals and 4,800 closed
+support intervals, rounding every operation outward at
+precision \(10^{-12}\), including the square roots.
+In the finite cases the tested support margin has certified
+lower bound \(14292684680/10^{12}>0\).
+For the derivative part, one may use \(g=h(1+2\rho s)+
+k(\rho^2+\rho^3)\), \(h=\sqrt{1-k^2\rho^2}\),
+\(s'=-x/(2s)\), \(s''=-1/(4s^3)\),
+\(h'=-k^2\rho/h\), \(h''=-k^2/h^3\);
+the uniform certified upper bound for \(g''\) is
+\(-261011279968/10^{12}<0\).
+These are continuum bounds by interval inclusion, not point
+samples. The angle clamp and all degenerate endpoints were
+included or treated explicitly above.
+\end{proof}
+
 \section{Bosonic Quantum States, Asymptotic Waring Rank, and SLOCC Irreversibility}
 
 \begin{corollary}[Asymptotic Waring rank and bosonic SLOCC irreversibility]\label{cor:quantum}

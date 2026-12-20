@@ -1,4 +1,5 @@
 """Exact integer replay for small equal-weight Fano cone apex comparisons."""
+import gzip
 import json
 from collections import Counter, deque
 from itertools import combinations, combinations_with_replacement, permutations
@@ -64,8 +65,30 @@ def det(a, rows, cols=None):
     return sum((-1)**j * a[rows[0]][k] * det(a, rows[1:], cols[:j] + cols[j+1:])
                for j, k in enumerate(cols) if a[rows[0]][k])
 
+def psd(matrix):
+    # Fraction-free Schur complements. The pending block is a
+    # positive multiple of the true Schur complement; division
+    # by the preceding positive pivot is exact.
+    a = [row.copy() for row in matrix]
+    divisor = 1
+    for k, row in enumerate(a):
+        p = row[k]
+        if p < 0 or (p == 0 and any(row[k + 1:])):
+            return False
+        if p == 0:
+            continue
+        for i in range(k + 1, len(a)):
+            for j in range(i, len(a)):
+                u, r = divmod(p * a[i][j] - a[i][k] * a[k][j], divisor)
+                assert r == 0
+                a[i][j] = a[j][i] = u
+        divisor = p
+    return True
+
 def verify(n, table):
     cert = set()
+    largest = max(table, key=lambda r: (r[1], r[0]))
+    cross_check = (tuple(largest[0]), largest[1])
     for a, q, m in table:
         a = tuple(a)
         assert a not in cert and a == tuple(sorted(a)) and 1 <= len(a) <= n
@@ -74,8 +97,12 @@ def verify(n, table):
         assert all(isinstance(x, int) for row in m for x in row)
         assert all(m[i][i] == q and sum(m[i]) == 0 for i in range(n))
         assert all(m[i][j] == m[j][i] for i, j in combinations(range(n), 2))
-        # The omitted full determinant is zero by the row-sum condition.
-        assert all(det(m, ix) >= 0 for k in range(1, n) for ix in combinations(range(n), k))
+        assert psd(m)
+        # Independently check all principal minors of the largest
+        # scaled certificate in each table by Laplace expansion.
+        if (a, q) == cross_check:
+            assert all(det(m, ix) >= 0 for k in range(1, n + 1)
+                       for ix in combinations(range(n), k))
         assert all(2 * m[i][j] >= q * COS2[D[a[i]][a[j]]]
                    for i, j in combinations(range(len(a)), 2))
         cert.add(a)
@@ -100,7 +127,8 @@ def verify(n, table):
     assert len(seen) == comb(14 + n, n) - 1
     assert cert == covered
     assert (len(seen), sum(accepted.values()), edge_rejected, len(cert)) == {
-        6: (38759, 13706, 0, 109), 7: (116279, 43920, 21, 262)
+        6: (38759, 13706, 0, 109), 7: (116279, 43920, 21, 262), 8: (319769, 130748, 84, 678),
+        9: (817189, 352494, 420, 1585)
     }[n]
     print(n, len(seen), sum(accepted.values()), sorted(accepted.items()),
           edge_rejected, len(cert))
@@ -108,5 +136,9 @@ def verify(n, table):
 if __name__ == "__main__":
     records = json.loads(Path(__file__).with_name("fano_small_vertex_grams.json").read_text())
     assert set(records) == {"6", "7"}
+    with gzip.open(Path(__file__).with_name("fano_eight_nine_vertex_grams.json.gz"), "rt") as stream:
+        additional = json.load(stream)
+    assert set(additional) == {"8", "9"}
+    records.update(additional)
     for n, table in sorted(records.items()):
         verify(int(n), table)

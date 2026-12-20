@@ -5096,9 +5096,9 @@ Propositions~\ref{prop:median-cone-surface-transfer}
 and~\ref{prop:median-product-wedge}.
 \end{proof}
 
-\begin{proposition}[Six and seven occurrences on Fano vertex rays]
+\begin{proposition}[Six to nine occurrences on Fano vertex rays]
 \label{prop:median-fano-six-seven}
-Let six or seven equal-weight occurrences lie on the vertex
+Let six, seven, eight or nine equal-weight occurrences lie on the vertex
 rays or apex of the Fano cone. For any chosen geometric median,
 there is a Euclidean configuration with the same distances
 to the median and no larger pair distances, with zero a
@@ -5109,7 +5109,7 @@ arbitrary; this does not allow data on open link edges.
 \begin{proof}
 If the chosen median is not the apex, use the planar or
 line--tripod tangent comparison as in the preceding
-corollary. At the apex let \(N\in\{6,7\}\) be the total
+corollary. At the apex let \(N\in\{6,7,8,9\}\) be the total
 number and \(c=N-n\) the number at the apex. The integer
 vertex and edge-interior tests in the proof of
 Proposition~\ref{prop:median-fano-vertex-rays} apply with
@@ -5121,21 +5121,24 @@ the remaining vertex sums are no greater, but the
 midpoint cosine sum is \(2\sqrt3>3\).
 
 The accompanying exact audit enumerates all
-\(38759\) and \(116279\) nonempty multisets of at most
-\(N\) vertex rays, respectively. It checks the
-\(336\) incidence symmetries (including point--line
-duality) directly on the BFS distance array. It replays
-one integer-scaled, centered positive semidefinite Gram
-matrix for each of the \(109\) and \(262\) passing
-orbit representatives, respectively, covering \(13706\)
-and \(43920\) compatible multisets. Of the seven-occurrence
-multisets, \(21\) are excluded by the edge test after
-passing the vertex test.
+\(38759\), \(116279\), \(319769\), and \(817189\) nonempty
+multisets of at most \(N\) vertex rays, respectively. It
+checks the \(336\) incidence symmetries (including
+point--line duality) directly on the BFS distance array.
+It replays one integer-scaled, centered positive
+semidefinite Gram matrix for each of the \(109\), \(262\),
+\(678\), and \(1585\) passing orbit representatives,
+covering \(13706\), \(43920\), \(130748\), and \(352494\)
+compatible multisets. The edge test excludes \(21\),
+\(84\), and \(420\) additional multisets at total counts
+seven, eight, and nine, respectively, after they pass
+the vertex test.
 
 For clarity, every replayed \(N\)-by-\(N\) matrix has
 the same positive entry \(q\) on the diagonal, zero
-row sums, and no negative principal minors (the full
-determinant is zero by the row sums). Its first \(n\)
+row sums and a nonnegative quadratic form, verified by
+exact fraction-free Schur complements (a zero pivot
+must have a zero remaining row). Its first \(n\)
 coordinates dominate \(q\) times the occupied cosine
 matrix. Dividing by \(q\), let \(e_i\) realize the
 unit-diagonal Gram. Since \(\sum_{i\le N}e_i=0\),
@@ -5147,14 +5150,19 @@ The audit verifies the supplied integers; no numerical
 optimization step is part of the proof.
 \end{proof}
 
-In particular every Euclidean seven-point median
-inequality transfers with its same constant to this
-vertex-ray class, even though the sharp Euclidean
-seven-point constant is not determined here. The
-comparison for six points is stronger than the scalar
-bound \(E\ge3M\), which follows even in arbitrary
+Together with the five-occurrence result this covers all
+positive counts through nine: duplicate every occurrence
+uniformly to handle counts two, three and four using six
+or eight, then keep one comparison copy per occurrence
+(the contraction forces duplicate images to coincide).
+The single-point case is immediate. In particular every
+Euclidean median inequality at these counts transfers
+with the same constant; the sharp Euclidean constants
+at seven and nine are not determined here. The
+comparison at the even counts is stronger than the scalar
+bound \(E\ge NM/2\), which follows even in arbitrary
 metric spaces by evaluating the median objective at
-each of the six points and summing.
+each of the \(N\) points and summing.
 
 
 \begin{proposition}[Weighted projective-plane vertex obstruction]

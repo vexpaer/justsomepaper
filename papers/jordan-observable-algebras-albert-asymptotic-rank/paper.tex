@@ -5096,6 +5096,119 @@ Propositions~\ref{prop:median-cone-surface-transfer}
 and~\ref{prop:median-product-wedge}.
 \end{proof}
 
+\begin{proposition}[Weighted projective-plane vertex obstruction]
+\label{prop:median-projective-weighted}
+Let the link be the incidence graph of any projective plane
+of order \(q\ge2\), with edges of length \(\pi/3\), and put
+\(n=q^2+q+1\), \(\ell=(q-1)/2\). Give each point direction
+weight \(a>0\) and each line direction weight \(b>0\).
+The cone apex is a geometric median at any positive radii.
+The least extra apex weight permitting a median-preserving
+Euclidean angular comparison is
+\[
+ c_{\mathrm{Euc}}=\sqrt n\min_{\ell\le u\le 2\ell}
+       \{a u+b\,v_q(u)\},\qquad
+ v_q(u)=\frac{(q+1)^2u/2-\sqrt{q(n-u^2)(u^2-\ell^2)}}{u^2+q}.
+\]
+In particular \(c_{\mathrm{Euc}}\ge\sqrt n\,\ell(a+b)>0\),
+and the normalized lower bound \(\ell^2/n\) for its squared
+resultant, divided by the squared total weight, is the
+infimum over positive weight ratios. This is a fixed
+full-vertex-support calculation, not a computation of the
+invariant over all measures on the link.
+\end{proposition}
+
+\begin{proof}
+At a point vertex the directional cosine sum is
+\(a(1-(n-1)/2)+b((q+1)/2-q^2)<0\), and at a line
+vertex the weights are exchanged. On every edge the sum
+interpolates its endpoint values with nonnegative sine
+coefficients, hence is negative there too. The cone
+median criterion gives the first assertion independently
+of the radii. The Euclidean comparison amounts to a unit
+diagonal positive semidefinite Gram matrix dominating all
+the cone angular cosines. Its objective is the squared
+weighted resultant, unchanged by replacing the entries by
+their averages over the two diagonal blocks and the two
+cross-block incidence types.
+
+Here is why that averaging preserves positive
+semidefiniteness, even without any plane automorphisms.
+Let \(N\) be the incidence matrix, so
+\(NN^{\mathsf T}=N^{\mathsf T}N=qI+J\).
+Denote the within-type row sums of the averaged matrix
+by \(\alpha,\beta\), and set
+\(\gamma=(q+1)r+q^2s\) for averaged incident and
+nonincident cross entries \(r,s\).
+On the normalized constant vectors the Gram block is
+\(\begin{pmatrix}\alpha&\gamma\\\gamma&\beta\end{pmatrix}\).
+Choose an orthonormal basis of the point zero-sum space
+and match it to the line basis via \(N^{\mathsf T}/\sqrt q\).
+The average of the original Gram compressions to these
+\(n-1\) matched pairs is
+\[
+ \begin{pmatrix}
+ (n-\alpha)/(n-1)&\sqrt q\,(r-s)\\
+ \sqrt q\,(r-s)&(n-\beta)/(n-1)
+ \end{pmatrix}.
+\]
+For the off-diagonal, subtract the contribution of the
+constant vector from the incidence-weighted cross trace
+and divide by \((n-1)\sqrt q\).
+Both blocks are positive semidefinite. Conversely these
+two blocks give the full Gram criterion for the averaged
+matrix, by the same basis decomposition.
+
+Write \(u=\sqrt{\alpha}\), \(v=\sqrt{\beta}\), and
+\(d=\sqrt q/(q+1)\). Since \(r\ge1/2\) and
+\(r-s=(nr-\gamma)/q^2\), the latter block forces
+\(\gamma\ge n/2-d\sqrt{(n-u^2)(n-v^2)}>0\).
+The constant block requires \(\gamma\le uv\).
+The least resultant at fixed \(u,v\) is obtained by
+using \(r=1/2\) and
+\(\gamma_0=n/2-d\sqrt{(n-u^2)(n-v^2)}\).
+Then \(s=(\gamma_0-(q+1)/2)/q^2\ge-1\), and all
+cosine lower bounds are respected. Thus feasibility is
+\[
+ uv+d\sqrt{(n-u^2)(n-v^2)}\ \ge\ n/2.
+\]
+Cauchy--Schwarz, maximizing over \(v\) at fixed \(u\),
+yields \(u\ge\ell\); similarly \(v\ge\ell\).
+The corners \((\ell,2\ell)\) and \((2\ell,\ell)\)
+satisfy equality and dominate any feasible point with
+one coordinate greater than \(2\ell\) in the sense of
+having both coordinates no larger. Decreasing a coordinate
+does not increase \(\gamma_0\) or the objective
+\(n(a^2u^2+b^2v^2+2ab\gamma_0)\).
+For each \(u\in[\ell,2\ell]\), the lower feasible \(v\)
+is therefore on the equality boundary: \(v=2\ell\)
+is feasible throughout (the left side at fixed
+\(v=2\ell\) increases in \(u\) on this interval).
+Solving the equality for its smaller root gives \(v_q\)
+as stated. On this boundary \(\gamma_0=uv\), so the
+objective is \(n(au+bv)^2\).
+
+Both coordinates are at least \(\ell\), and the two
+corners show the normalized bound approaches
+\(\ell^2/n\) when one weight tends to zero with the
+other fixed. At the zero-weight endpoint itself one may
+omit that incidence type; a regular simplex then gives
+a zero resultant for the remaining equally weighted
+directions. This is a change of support, not a
+continuity claim at fixed support.
+\end{proof}
+
+For \(a=b\), averaging the two scalar diagonal blocks
+gives \(\alpha=\beta\); the normalized answer reduces to
+\((1/2-d)/(1-d)\), the previously computed uniform
+vertex value. Chen~\cite{Chen26IN} treats the larger
+problem of the supremum over the whole link, including
+edge-interior directions. The calculation above instead
+quantifies how vertex-supported comparison fails as the
+point and line weights vary, without changing the
+five-occurrence result.
+
+
 \begin{proposition}[Two tight clusters in every odd order]
 \label{prop:median-odd-tight-clusters}
 Let \(2m+1\) unit Euclidean directions sum to zero, \(m\ge2\),
@@ -5197,6 +5310,7 @@ The script \texttt{verify\_hybrid\_stabilizers.py} checks the volume factorizati
 The script \texttt{verify\_strengthened.py} bounds logarithms by rational intervals and checks the four nested witnesses and dimensional comparisons exactly. The original octonion and Clifford numerical diagnostics are retained in \texttt{verify\_round17.py}; their previous numerical bounds are superseded. No Lean formalization is claimed.
 
 \begin{thebibliography}{99}
+\bibitem{Chen26IN} W.~Chen, \emph{The Izeki--Nayatani invariant of buildings of type $\widetilde A_2$ with finite links}, Hexagon preprint 2612.03409, 2026, \url{https://hexagonmath.org/2612.03409}.
 \bibitem{IKN12} H.~Izeki, T.~Kondo, and S.~Nayatani, \emph{N-step energy of maps and the fixed-point property of random groups}, Groups Geom. Dyn. \textbf{6} (2012), 701--736, \url{https://doi.org/10.4171/GGD/171}.
 \bibitem{LiTam94} C.-K.~Li and B.-S.~Tam, \emph{A note on extreme correlation matrices}, SIAM J. Matrix Anal. Appl. \textbf{15} (1994), 903--908, \url{https://people.wm.edu/~cklixx/corr.pdf}.
 \bibitem{AKPFoundations} S.~Alexander, V.~Kapovitch, and A.~Petrunin, \emph{Alexandrov geometry: foundations}, Chapter~9 (hinge comparison and first variation), \url{https://arxiv.org/abs/1903.08539}.

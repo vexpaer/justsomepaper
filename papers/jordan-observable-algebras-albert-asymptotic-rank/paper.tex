@@ -4918,6 +4918,106 @@ convex piece \(C\). An apex median in \(C\) remains a median
 in the wedge since projection contracts distances to \(C\).
 \end{proof}
 
+\begin{proposition}[Cyclic models of finite angular data]
+\label{prop:median-angular-cycle}
+Let the occupied unit directions of a CAT(0) median be listed in
+cyclic order. Form a circle of length \(L\ge2\pi\) on these
+labels, with each successive arc at least the corresponding
+ambient angle. Write \(\theta_{ij}\) for the ambient angles and
+\(\widehat\theta_{ij}\) for the circle distances truncated at
+\(\pi\). With radii \(r_i\), weights \(w_i\), and any existing
+apex atom, there is Euclidean data with the same median radii and
+weights, and with each pair distance at most
+\[
+ d(x_i,x_j)+\sqrt{r_i r_j}\left(
+ 2\sin(\widehat\theta_{ij}/2)-2\sin(\theta_{ij}/2)
+ \right).
+\]
+Pairs incident with the apex incur no loss. In particular,
+an isometric marked angular cycle transfers the sharp
+five-occurrence bound even if the ambient link is not a circle.
+\end{proposition}
+
+\begin{proof}
+First suppose all successive ambient angles are below \(\pi\).
+Map each model arc to a geodesic in the ambient link at constant
+speed at most one. Thus the map contracts truncated angular
+distances and all cosines to the occupied directions can only
+increase. The support supremum defining the least median atom
+in the model cone is bounded by the corresponding ambient
+supremum. The original atom therefore certifies a median for
+the model cone of total angle \(L\). Apply
+Proposition~\ref{prop:median-cone-surface-transfer} in the model cone.
+The difference between its pair distances and the original
+tangent distances is bounded by the displayed error because
+\(s\mapsto\sqrt{(r_i-r_j)^2+r_i r_j s^2}\) is
+\(\sqrt{r_i r_j}\)-Lipschitz for \(s\ge0\). The tangent
+distances are at most the original distances.
+If a successive angle is \(\pi\), work in the product of the
+ambient cone and a Euclidean ray with directions
+\((\sqrt{1-\eta^2}u_i,\eta)\). Their angles are strictly
+less than \(\pi\) and no larger than the original ones, so
+the same model circle works. The least apex atom is at most
+\(\sqrt{(1-\eta^2)c^2+\eta^2 (\sum_i w_i)^2}\) by the
+product formula in Proposition~\ref{prop:median-product-wedge},
+where \(c\) is the original apex mass. Take a convergent
+subsequence of the finite comparison Gram matrices as
+\(\eta\) tends to zero. The median norm bound, unit diagonal
+and entrywise pair bounds pass to the limit.
+\end{proof}
+
+For instance, in the cone over the Fano point-line incidence graph
+with edge length \(\pi/3\), the cyclic comparison is exact
+for any data supported in an apartment (a six-cycle).
+For five distinct graph vertices, exhaustive cyclic ordering
+has zero slack for exactly 168 of the 2002 sets, precisely
+the five-element subsets of apartments. With each model gap
+taken equal to the corresponding angle, the minimum possible
+worst angular slack is \(\pi/3\) for 1694 sets and
+\(2\pi/3\) for 140 sets. These numbers concern only the
+cyclic comparison, not attainability of the five-point bound
+on other pentads.
+
+\begin{proposition}[Quantitative transfer near three directions]
+\label{prop:median-near-three-directions}
+For five unweighted occurrences, write \(M=\sum_i r_i\)
+and \(R=\max_i r_i\) for their distances to a CAT(0) median.
+For each non-apex direction \(u_i\), let \(v_i\) be a
+representative in the same tangent cone, using at most three
+distinct representatives. Set \(e_i=d(u_i,v_i)\) in the
+unit-radius metric, and give apex occurrences \(e_i=0\).
+Then their pair-distance sum satisfies
+\[
+ E\ \ge\ L_2 M-L_2 R\sum_i e_i-4\sum_i r_i e_i,
+ \qquad L_2=(\sqrt{15}+\sqrt3)/2.
+\]
+In particular if three of the observed directions can be
+chosen so that all directions have chord error at most
+\(\epsilon\), then \(E\ge (L_2-(2L_2+4)\epsilon)M\).
+\end{proposition}
+
+\begin{proof}
+For a unit test direction \(a\) the cone pairing
+\(u\mapsto\langle a,u\rangle\) is 1-Lipschitz on
+unit sites: it is the limit of \(t-d(ta,u)\) as
+\(t\to\infty\), by the cone cosine law. Replacing \(u_i\)
+by \(v_i\) therefore increases the least required median
+atom by at most \(S=\sum_i e_i\). If the actual apex mass
+is \(c\), apply Proposition~\ref{prop:median-three-directions}
+to the representative data with mass \(c+S\) at the apex.
+Keep the comparison points but remove the extra mass \(S\).
+The resulting Euclidean distance sum \(f\) has at zero a
+subgradient of norm at most \(S\) and a median \(z\) in
+the convex hull of the five occurrences, all of norm at most
+\(R\). Thus \(f(z)\ge f(0)-SR=M-SR\). Pair costs of the
+representatives in the original cone can rise by at most
+\(r_i e_i+r_j e_j\) for each pair. The Euclidean comparison
+does not increase them further, whereas the sharp Euclidean
+bound gives pair sum at least \(L_2 f(z)\). Summing proves
+the first assertion. For the last bound, at most two errors
+are nonzero, \(R\le M\), and \(\sum_i r_i e_i\le\epsilon M\).
+\end{proof}
+
 \begin{proposition}[Two tight clusters in every odd order]
 \label{prop:median-odd-tight-clusters}
 Let \(2m+1\) unit Euclidean directions sum to zero, \(m\ge2\),

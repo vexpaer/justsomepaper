@@ -5519,6 +5519,114 @@ uniform lower bound, also when two directions coincide.
 \end{proof}
 
 
+\begin{proposition}[Every order-three projective matching has the same sharp threshold]
+\label{prop:median-order-three-matching}
+In the incidence link of any projective plane of order three, choose
+any perfect matching and move both ends of each matched edge inward by
+\(\theta\in[0,\pi/6]\). Give the resulting \(26\) rays unit weights
+and arbitrary positive radii. The apex is a median; it admits a
+radius-preserving nonexpanding Euclidean comparison precisely when
+\[
+ \theta\ge\theta_*=\tfrac12\arcsin(1/7)
+ =0.07167378\ldots.
+\]
+Set \(M=\cos(\pi/3-2\theta)\), \(F=\cos(\pi/3+2\theta)\).
+If the radii are separately constant \(R,S>0\) on the two types,
+and \(U=(R^2+S^2)/(2RS)\), the exact least squared dilation is
+\[
+ \max\left\{1,\frac{4U-\sqrt3}{4U-M-3F}\right\}.
+\]
+The value at \(U=1\) is the sharp uniform guarantee over arbitrary
+positive radii.
+\end{proposition}
+
+\begin{proof}
+Label lines by their matched points, so the \(13\)-by-\(13\) incidence
+matrix \(N\) has diagonal one. The metric calculation in the proof of
+Proposition~\ref{prop:median-fano-matching-motion} works in any
+projective plane. Each vertex accordingly has the same effective
+angular weight \(a+b\), with the same sine coefficients used there.
+At a point vertex the sum of the cosines to all vertices is
+\(1-12/2+4/2-9=-12\); dually it is \(-12\) at a line.
+Interpolation against any link edge and first variation prove the median
+assertion. The cosine is \(M\) on matched cross pairs and \(F\) on
+the other incidences. Every remaining pair of distinct matched edges
+has cosine at most \(-1/2\) when comparing equal types or nonincident
+cross types: the shortest endpoint routes, with the two displacements
+included, have length at least \(2\pi/3\).
+
+For unit centered comparison vectors of the two types, write their
+column matrices \(P,Q\). The incidence contribution satisfies
+\[
+ \langle P N,Q\rangle_{\rm F}
+ \le \sqrt3\,\|P\|_{\rm F}\|Q\|_{\rm F}=13\sqrt3 .
+\]
+Here the constant part of \(N\) vanishes by \(P{\bf1}+Q{\bf1}=0\),
+or contributes a nonpositive term; on the centered subspaces the
+operator norm is \(\sqrt3\), since \(NN^{\mathsf T}=3I+J\).
+Thus \(M+3F\le\sqrt3\) is necessary. The left side decreases on the
+interval, and equality occurs at \(\sin(2\theta)=1/7\),
+\(\cos(2\theta)=4\sqrt3/7\). At that point
+\(M_*=15/(14\sqrt3)\), \(F_*=9/(14\sqrt3)\).
+
+In fact we construct a centered comparison for every pair of required
+incident lower bounds \(m,f\) with \(m+3f=\sqrt3\) and
+\(\sqrt3/4\le m\le M_*\), as long as all other required lower bounds
+are at most \(-1/2\). Set
+\[
+ B=N+N^{\mathsf T}-2I,\quad
+ x=(\sqrt3m-1)/3,\quad y=-(1+6x)/6,\quad
+ A=(1-y)I+(x-y)B+yJ .
+\]
+The graph of \(B\) is simple and \(6\)-regular, by absence of
+incidence four-cycles. Thus \(A{\bf1}=0\) and its diagonal is one.
+On the centered subspace \(B\succeq-(2+2\sqrt3)I\). As \(m\)
+runs through the given interval, \(x,y\) trace a segment from
+\((-1/12,-1/12)\) to \((1/42,-4/21)\).
+The PSD lower bound on this subspace is affine along the segment
+and is positive at the endpoints: the upper endpoint gives
+\((16-9\sqrt3)/21>0\).
+Set \(V=N/\sqrt3\) on the centered subspace; it is orthogonal
+there. Since \(A\) is a polynomial in \(V+V^{\mathsf T}\)
+there, it commutes with \(V\). The block Gram with diagonal blocks
+\(A\) and cross block \(AN/\sqrt3\) is consequently centered and PSD.
+
+On the diagonal and forward incidences, \(N^2\) has entries one
+and two, respectively: any further directed path of length two
+over a forward incidence, or reciprocal pair over a diagonal,
+would give an incidence four-cycle. Using
+\(BN=N^2+3I+J-2N\) gives the cross entries \(m,f\) at these sites.
+On nonincidences the entries are at least
+\((x+3y)/\sqrt3=(-1/2-2x)/\sqrt3\ge-23/(42\sqrt3)>-1/2\), and off the diagonal
+in the same-type blocks they are at least \(-4/21\).
+This proves the asserted comparison at the threshold.
+
+After the threshold, interpolate this threshold Gram with the centered
+PSD block matrix whose four blocks are all the threshold \(A\).
+The matched entry rises from \(M_*\) to \(1\), the forward entry
+runs on the chord from \(F_*\) to \(1/42\), and the remaining
+entries still dominate \(-1/2\).
+As a function of \(M\), \(F=-M/2+\sqrt{3(1-M^2)}/2\) is concave
+and has derivative \(-13/11\) at \(M_*\).
+The chord slope \((1/42-F_*)/(1-M_*)\) is larger than
+\(-13/11\), so the chord dominates \(F\).
+
+For the dilation, only the case \(\theta<\theta_*\) needs proof.
+Squared dilation \(\lambda\) replaces a cross cosine lower bound
+\(C\) by \(\lambda C-(\lambda-1)U\). The incidence bound above
+therefore forces
+\(\lambda\ge(4U-\sqrt3)/(4U-M-3F)\).
+At equality the modified incident bounds \(m,f\) satisfy
+\(m+3f=\sqrt3\), \(m\ge f\), and \(m\le M\le M_*\).
+Thus the preceding Gram attains the bound, because all other
+lower bounds can only decrease. For arbitrary radii every
+pair has \(U\ge1\), giving the equal-radius guarantee, and equal
+radii themselves attain it. No unrestricted order-three
+open-edge comparison is claimed.
+\end{proof}
+
+
+
 \begin{proposition}[Weighted projective-plane vertex obstruction]
 \label{prop:median-projective-weighted}
 Let the link be the incidence graph of any projective plane

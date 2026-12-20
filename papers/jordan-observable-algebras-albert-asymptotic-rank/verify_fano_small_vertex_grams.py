@@ -46,6 +46,8 @@ assert all(D[i][j] == D[p[i]][p[j]] for p in A for i, j in combinations(V, 2))
 
 def compatible(a, n, check_edges=True):
     c = n - len(a)
+    if c < 0:
+        return False
     v = [sum(COS2[D[i][j]] for i in a) for j in V]
     if max(v) > 2 * c:
         return False
@@ -102,26 +104,32 @@ def verify_eleven_quadratic():
         [(20, -4), (24, 0), (-336, 24), (24, 0), (85, -5), (-24, 0), (85, -5), (27, -3), (48, 0), (27, -3)],
         [(24, 0), (-69, 3), (-69, 3), (24, 0), (-24, 0), (-6, 0), (27, -3), (-6, 0), (27, -3), (48, 0)],
     ]
+    return verify_quadratic(a, q, 193, m, 11, 5)
+
+def verify_quadratic(a, q, rad, m, total, rank=None):
+    m = [[tuple(val) for val in row] for row in m]
+    a = tuple(a)
+    vertices = tuple(sorted(set(a)))
     def add(x, y):
         return (x[0] + y[0], x[1] + y[1])
     def scale(x, k):
         return (x[0] * k, x[1] * k)
     def mul(x, y):
-        return (x[0] * y[0] + 193 * x[1] * y[1], x[0] * y[1] + x[1] * y[0])
+        return (x[0] * y[0] + rad * x[1] * y[1], x[0] * y[1] + x[1] * y[0])
     def pos(x):
         r, s = x
         if r >= 0 and s >= 0:
             return True
         if r < 0 and s < 0:
             return False
-        return r*r >= 193*s*s if r >= 0 else 193*s*s >= r*r
+        return r*r >= rad*s*s if r >= 0 else rad*s*s >= r*r
     def tally(xs):
         w = (0, 0)
         for x in xs:
             w = add(w, x)
         return w
     n = len(m)
-    assert compatible(a, 11) and n == len(vertices)
+    assert compatible(a, total) and n == len(vertices)
     for i in range(n):
         assert m[i][i] == (q, 0)
         assert tally(scale(m[i][j], a.count(vertices[j])) for j in range(n)) == (0, 0)
@@ -143,7 +151,8 @@ def verify_eleven_quadratic():
         assert all(x % k == 0 for x in v)
         elementary.append(tuple(x // k for x in v))
         assert pos(elementary[-1])
-    assert max(i for i, x in enumerate(elementary) if x != (0, 0)) == 5
+    if rank is not None:
+        assert max(i for i, x in enumerate(elementary) if x != (0, 0)) == rank
     return a
 
 
@@ -166,7 +175,7 @@ def char_nonnegative(m):
     return min(e) >= 0
 
 
-def verify(n, table):
+def verify(n, table, inherited=()):
     cert = set()
     largest = max(table, key=lambda r: (r[1], r[0]))
     cross_check = (tuple(largest[0]), largest[1])
@@ -196,6 +205,20 @@ def verify(n, table):
         assert compatible(extra, 12) and extra not in cert
         verify_quadratic_certificate(extra)
         cert.add(extra)
+
+    if n == 13:
+        fixtures = [[[0, 0, 1, 1, 2, 2, 3, 4, 5, 7, 8, 10, 13], 24, 13, [[[24, 0], [-3, 0], [-3, 0], [12, -6], [12, -6], [-12, 0], [-36, 6], [12, 0], [12, 0], [-36, 6]], [[-3, 0], [24, 0], [-3, 0], [12, -6], [-12, 0], [12, -6], [12, 0], [-36, 6], [12, 0], [-36, 6]], [[-3, 0], [-3, 0], [24, 0], [-12, 0], [12, -6], [12, -6], [-36, 6], [-36, 6], [12, 0], [12, 0]], [[12, -6], [12, -6], [-12, 0], [24, 0], [44, -8], [44, -8], [12, 0], [12, 0], [8, -8], [-168, 48]], [[12, -6], [-12, 0], [12, -6], [44, -8], [24, 0], [44, -8], [-168, 48], [12, 0], [8, -8], [12, 0]], [[-12, 0], [12, -6], [12, -6], [44, -8], [44, -8], [24, 0], [12, 0], [-168, 48], [8, -8], [12, 0]], [[-36, 6], [12, 0], [-36, 6], [12, 0], [-168, 48], [12, 0], [24, 0], [140, -40], [-40, 8], [140, -40]], [[12, 0], [-36, 6], [-36, 6], [12, 0], [12, 0], [-168, 48], [140, -40], [24, 0], [-40, 8], [140, -40]], [[12, 0], [12, 0], [12, 0], [8, -8], [8, -8], [8, -8], [-40, 8], [-40, 8], [24, 0], [-40, 8]], [[-36, 6], [-36, 6], [12, 0], [-168, 48], [12, 0], [12, 0], [140, -40], [140, -40], [-40, 8], [24, 0]]]],
+                    [[0, 0, 1, 1, 2, 3, 3, 4, 5, 7, 8, 10, 13], 192, 409, [[[192, 0], [193, -13], [126, -6], [193, -13], [126, -6], [-96, 0], [-1608, 72], [96, 0], [96, 0], [104, -8]], [[193, -13], [192, 0], [126, -6], [193, -13], [-96, 0], [126, -6], [96, 0], [-1608, 72], [96, 0], [104, -8]], [[126, -6], [126, -6], [192, 0], [-96, 0], [-24, 0], [-24, 0], [-324, 12], [-324, 12], [96, 0], [96, 0]], [[193, -13], [193, -13], [-96, 0], [192, 0], [126, -6], [126, -6], [96, 0], [96, 0], [-1608, 72], [104, -8]], [[126, -6], [-96, 0], [-24, 0], [126, -6], [192, 0], [-24, 0], [-324, 12], [96, 0], [-324, 12], [96, 0]], [[-96, 0], [126, -6], [-24, 0], [126, -6], [-24, 0], [192, 0], [96, 0], [-324, 12], [-324, 12], [96, 0]], [[-1608, 72], [96, 0], [-324, 12], [96, 0], [-324, 12], [96, 0], [192, 0], [1780, -92], [1780, -92], [-368, 16]], [[96, 0], [-1608, 72], [-324, 12], [96, 0], [96, 0], [-324, 12], [1780, -92], [192, 0], [1780, -92], [-368, 16]], [[96, 0], [96, 0], [96, 0], [-1608, 72], [-324, 12], [-324, 12], [1780, -92], [1780, -92], [192, 0], [-368, 16]], [[104, -8], [104, -8], [96, 0], [104, -8], [96, 0], [96, 0], [-368, 16], [-368, 16], [-368, 16], [192, 0]]]]]
+        for a, q, rad, matrix in fixtures:
+            extra = verify_quadratic(a, q, rad, matrix, 13, 5)
+            assert extra not in cert
+            cert.add(extra)
+    new = len(cert)
+    for a in inherited:
+        assert a not in cert and n == 13 and compatible(a, 12) and compatible(a, 13)
+        cert.add(a)
+    if n == 13:
+        assert len(inherited) == 17522 and new == 18505
 
     # Four bits per multiplicity suffice here. Among tuples of the
     # same length, lexicographic minimum has maximal packed counts.
@@ -228,10 +251,12 @@ def verify(n, table):
         9: (817189, 352494, 420, 1585),
         10: (1961255, 893671, 1092, 3706),
         11: (4457399, 2117411, 3780, 8144),
-        12: (9657699, 4772679, 8484, 17522)
+        12: (9657699, 4772679, 8484, 17522),
+        13: (20058299, 10240323, 22386, 36027)
     }[n]
     print(n, total_seen, sum(accepted.values()), sorted(accepted.items()),
           edge_rejected, len(cert))
+    return cert
 
 if __name__ == "__main__":
     records = json.loads(Path(__file__).with_name("fano_small_vertex_grams.json").read_text())
@@ -246,5 +271,8 @@ if __name__ == "__main__":
         records["11"] = json.load(stream)
     with gzip.open(Path(__file__).with_name("fano_twelve_vertex_grams.json.gz"), "rt") as stream:
         records["12"] = json.load(stream)
-    for n, table in sorted(records.items()):
-        verify(int(n), table)
+    with gzip.open(Path(__file__).with_name("fano_thirteen_vertex_grams.json.gz"), "rt") as stream:
+        records["13"] = json.load(stream)
+    previous = ()
+    for n, table in sorted(records.items(), key=lambda item: int(item[0])):
+        previous = verify(int(n), table, previous if n == "13" else ())

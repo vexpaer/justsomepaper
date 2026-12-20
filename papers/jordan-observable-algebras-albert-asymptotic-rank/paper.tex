@@ -5096,9 +5096,9 @@ Propositions~\ref{prop:median-cone-surface-transfer}
 and~\ref{prop:median-product-wedge}.
 \end{proof}
 
-\begin{proposition}[Six to twelve occurrences on Fano vertex rays]
+\begin{proposition}[Six to thirteen occurrences on Fano vertex rays]
 \label{prop:median-fano-six-seven}
-Let six through twelve equal-weight occurrences lie on the vertex
+Let six through thirteen equal-weight occurrences lie on the vertex
 rays or apex of the Fano cone. For any chosen geometric median,
 there is a Euclidean configuration with the same distances
 to the median and no larger pair distances, with zero a
@@ -5109,7 +5109,7 @@ arbitrary; this does not allow data on open link edges.
 \begin{proof}
 If the chosen median is not the apex, use the planar or
 line--tripod tangent comparison as in the preceding
-corollary. At the apex let \(N\in\{6,7,8,9,10,11,12\}\) be the total
+corollary. At the apex let \(N\in\{6,7,8,9,10,11,12,13\}\) be the total
 number and \(c=N-n\) the number at the apex. The integer
 vertex and edge-interior tests in the proof of
 Proposition~\ref{prop:median-fano-vertex-rays} apply with
@@ -5121,17 +5121,17 @@ the remaining vertex sums are no greater, but the
 midpoint cosine sum is \(2\sqrt3>3\).
 
 The accompanying exact audit enumerates all
-\(38759\), \(116279\), \(319769\), \(817189\), \(1961255\), \(4457399\), and \(9657699\) nonempty
+\(38759\), \(116279\), \(319769\), \(817189\), \(1961255\), \(4457399\), \(9657699\), and \(20058299\) nonempty
 multisets of at most \(N\) vertex rays, respectively. It
 checks the \(336\) incidence symmetries (including
 point--line duality) directly on the BFS distance array.
 It replays a centered positive
 semidefinite Gram matrix for each of the \(109\), \(262\),
-\(678\), \(1585\), \(3706\), \(8144\), and \(17522\) passing orbit representatives,
-covering \(13706\), \(43920\), \(130748\), \(352494\), \(893671\), \(2117411\), and \(4772679\)
+\(678\), \(1585\), \(3706\), \(8144\), \(17522\), and \(36027\) passing orbit representatives,
+covering \(13706\), \(43920\), \(130748\), \(352494\), \(893671\), \(2117411\), \(4772679\), and \(10240323\)
 compatible multisets. The edge test excludes \(21\),
-\(84\), \(420\), \(1092\), \(3780\), and \(8484\) additional multisets at total counts
-seven through twelve, respectively, after they pass
+\(84\), \(420\), \(1092\), \(3780\), \(8484\), and \(22386\) additional multisets at total counts
+seven through thirteen, respectively, after they pass
 the vertex test.
 
 For clarity, each replayed matrix has one positive diagonal value
@@ -5149,7 +5149,16 @@ corresponding row and column in the occurrence Gram matrix.
 At twelve occurrences the single supplied quadratic certificate is
 the previously verified \(\mathbb{Q}(\sqrt2)\) distinct-ray matrix in
 Proposition~\ref{prop:median-fano-distinct-threshold}; the remaining
-\(17521\) representatives have rational certificates. Its first \(n\)
+\(17521\) representatives have rational certificates.
+Of the \(36027\) thirteen-occurrence classes, \(17522\) inherit
+the comparison by inserting an apex occurrence into a compatible
+twelve-occurrence class. The \(18505\) remaining classes have
+\(18503\) rational matrices and two rank-five matrices over
+\(\mathbb{Q}(\sqrt{13})\) and \(\mathbb{Q}(\sqrt{409})\).
+The verifier checks the quadratic matrices by the same exact
+characteristic-polynomial test just described, and asserts disjointness
+and exhaustive coverage of the inherited and new classes.
+For every directly certified class, the first \(n\)
 coordinates dominate \(q\) times the occupied cosine
 matrix. Dividing by \(q\), let \(e_i\) realize the
 unit-diagonal Gram. Since \(\sum_{i\le N}e_i=0\),
@@ -5176,7 +5185,7 @@ cannot invalidate that comparison.
 \end{proof}
 
 Together with the five-occurrence result this covers all
-positive counts through twelve: duplicate every occurrence
+positive counts through thirteen: duplicate every occurrence
 uniformly to handle counts two, three and four using six
 or eight, then keep one comparison copy per occurrence
 (the contraction forces duplicate images to coincide).
@@ -5205,7 +5214,7 @@ no such comparison at any positive radii.
 \begin{proof}
 Away from the apex use the same planar or line--tripod tangent
 comparison as in Proposition~\ref{prop:median-fano-six-seven}.
-Counts through twelve were proved above, including multisets. For the
+Counts through thirteen were proved above, including multisets. For the
 separate distinct-support audit at counts ten, eleven,
 twelve, and thirteen, the accompanying audit checks all
 \(1001,364,91,14\) distinct supports by partitioning them
@@ -5255,6 +5264,20 @@ type-uniform weights in the next proposition; the threshold
 here concerns distinct vertex rays, not repeated rays,
 apex atoms or interior link directions.
 \end{proof}
+
+\begin{corollary}[Exact first failing total count]
+Among equally weighted occurrences supported on the Fano vertex rays
+and apex, the smallest total count for which a Euclidean comparison
+can fail is fourteen. Below fourteen, arbitrary repeats, radii, apex
+occurrences and the choice of median are all allowed.
+\end{corollary}
+\begin{proof}
+The preceding finite occurrence certificates and the five-point
+comparison cover every smaller positive count. The preceding
+proposition gives a failure with one occurrence on each of the
+fourteen rays and the chosen median at the apex.
+\end{proof}
+
 
 \begin{proposition}[Weighted projective-plane vertex obstruction]
 \label{prop:median-projective-weighted}

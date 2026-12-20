@@ -4419,6 +4419,145 @@ the search, but does not determine whether the unrestricted
 five-occurrence value improves the three-site benchmark.
 \end{proof}
 
+
+\begin{lemma}[Two near-coincident direction pairs]
+\label{lem:median-five-pair-local}
+Let five unit planar directions sum to zero, and attach arbitrary
+nonnegative radii with sum one. Suppose two disjoint pairs of
+directions each have chord length at most \(1/100\). Then
+their five radial points have pair sum \(E\ge L_2\).
+In the notation below, if both paired radial masses exceed
+\(1/50\) the estimate has reserve \((J_u+J_v)/20\).
+\end{lemma}
+
+\begin{proof}
+Write the two pairs as \(c_s u\pm s Ju\) and
+\(c_t v\pm t Jv\), where \(J\) is the planar quarter turn,
+\(0\le s,t\le 1/200\), and \(c_s=\sqrt{1-s^2}\) and
+\(c_t=\sqrt{1-t^2}\). The fifth direction is \(w\).
+Since \(2c_s u+2c_t v=-w\), writing \(e=-w\) gives
+\[
+ u\cdot e=\frac{1+4c_s^2-4c_t^2}{4c_s},\qquad
+ v\cdot e=\frac{1+4c_t^2-4c_s^2}{4c_t}.
+\]
+The two transverse components have opposite signs. Choose unit
+\(u_0,v_0\) on those respective sides of \(e\) with axial
+component \(1/4\); then \(2u_0+2v_0+w=0\).
+The numerator of \(u\cdot e-1/4\), after multiplying by
+\(c_s\), is \(t^2-s^2+(1-c_s)/4\), of absolute value at
+most \(s^2+t^2\); the other is symmetric.
+Both axial coordinates are in \([0,1/2]\). On this interval
+the map \(x\mapsto (x,\sqrt{1-x^2})\) has Lipschitz constant
+\(2/\sqrt3\). Since \(c_s,c_t\ge99/100\), both direction
+errors are at most \((6/5)(s^2+t^2)\).
+
+Put \(m_u=r_1+r_2\), \(m_v=r_3+r_4\), and denote the two
+within-pair distances by \(J_u,J_v\). In particular,
+\(J_u\ge sm_u\) and \(J_u\ge c_s|r_1-r_2|\), and likewise
+for the other pair. Average the positions of each pair.
+By Jensen, the cross-group cost is at least the pair sum of
+these averaged sites with multiplicities \((2,2,1)\).
+Compare the averaged sites with
+\((m_u/2)u_0,(m_v/2)v_0,r_5 w\), of weighted pair sum \(E_0\).
+The positional error at the first comparison is at most
+\[
+ \tfrac{m_u}{2}(1-c_s)+\tfrac{s}{2}|r_1-r_2|
+ +\tfrac{m_u}{2}\tfrac65(s^2+t^2).
+\]
+The analogous bound holds for the other pair. Each averaged
+site has weighted incident coefficient six, and
+\(1-c_s\le s^2\). It follows that
+\[
+ E\ge E_0+\tfrac{24}{25}(J_u+J_v)-\tfrac{18}{5}(s^2+t^2).
+\]
+Here \(3s(1+1/c_s)<1/25\), and the same for \(t\).
+The comparison has normalized median sum one, by its zero
+direction resultant, so Proposition~\ref{prop:odd-three-sites}
+gives \(E_0\ge L_2\). If both masses are at least \(1/50\),
+then \(s^2+t^2\le (J_u+J_v)/4\), leaving even a
+\(3(J_u+J_v)/50\) reserve.
+
+If, instead, \(m_u\le 1/50\), first set the comparison site
+\((m_u/2)u_0\) equal to zero. The other two sites,
+of radii \(x=m_v/2\), \(y=r_5\), give pair sum
+\(2(1-m_u)+2\sqrt{x^2+y^2+xy/2}\).
+Cauchy--Schwarz for the positive definite quadratic with
+off-diagonal coefficient \(1/4\) bounds this below by
+\(B(1-m_u)\), \(B=2+\sqrt{15}/4\), since
+\(2x+y=1-m_u\).
+Moving the comparison site back loses at most \(3m_u\).
+Consequently \(E_0\ge B-(B+3)/50\), which exceeds
+\(L_2+(18/5)(2/200^2)\). For example \(B>74/25\)
+and \(L_2<2803/1000\) give the strict rational check.
+The same argument covers \(m_v\le1/50\).
+\end{proof}
+
+\begin{theorem}[Sharp five-occurrence bound in Euclidean space]
+\label{thm:median-five-euclidean}
+For any five points in Euclidean space, with repetitions allowed,
+the unordered pair sum \(E\) and the sum \(F\) to a geometric median
+satisfy
+\[
+ E\ge L_2 F,\qquad L_2=\frac{\sqrt{15}+\sqrt3}{2}.
+\]
+The constant is sharp. This is an exact computer-assisted
+Euclidean theorem, not a five-point CAT(0) or spectral theorem.
+\end{theorem}
+
+\begin{proof}
+The case \(F=0\) is immediate. By
+Corollary~\ref{cor:median-pentagon-parameters}, it is enough to
+consider balanced planar directions and nonnegative radii summing
+to one. Group any two pairs, swapping them if necessary so their
+resultant lengths satisfy \(p\le q\). Rotate the remaining
+direction to \((-1,0)\), and reflect so that the first pair
+resultant is \(p e\) with \(e\) in the upper unit semicircle.
+When \(p=0\), take \(e\) perpendicular to the prescribed
+antipodal pair; either sign gives the same unordered pair.
+Put \(v=(1,0)-p e\), so \(q=|v|\). The exact direction list is
+\[
+ \frac{p}{2}e\ \pm\ \sqrt{1-p^2/4}\,Je,\qquad
+ \frac{v}{2}\ \pm\ \sqrt{1-q^2/4}\,Jv/q,\qquad (-1,0).
+\]
+Here \(q\ge1/2\) since \(1\le p+q\le2q\).
+Parametrize \(e\) by
+\[
+ e=\left(\sigma\frac{1-z^2}{1+z^2},\,
+                  \frac{2z}{1+z^2}\right),\qquad
+ 0\le z\le1,\qquad \sigma\in\{-1,1\}.
+\]
+For each sign the certificate covers the closed box
+\(0\le p\le2,\ 0\le z\le1\). It discards only boxes disjoint
+from \(p\le q\le2\), tests
+Lemma~\ref{lem:median-five-pair-local} immediately when the
+enclosures certify two disjoint chords of length at most
+\(1/100\), and otherwise uses one feasible radial dual.
+
+Specifically, choose vectors \(g_{ij}\) of Euclidean norm at
+most one for all \(i<j\). Set \(g_{ji}=-g_{ij}\).
+For any nonnegative \(r_i\) summing to one, the support
+inequality for the Euclidean norm yields
+\[
+ \sum_{i<j}\|r_i u_i-r_j u_j\|
+ \ \ge\ \sum_i r_i\left(\sum_{j\ne i}g_{ij}\cdot u_i\right).
+\]
+On every dual box the interval lower endpoint of each of these
+five coefficients exceeds \(2802517076889/10^{12}>L_2\).
+The certificate consists of a binary subdivision of each
+rectangle together with one local, empty or rational dual
+witness per leaf. The checker
+\texttt{verify\_five\_euclidean.py} recomputes closed bisections
+and validates every leaf using integer arithmetic, rounding
+every operation, including square roots, outward at scale
+\(10^{12}\). Each dual vector has denominator \(10^9\) and its
+squared norm is checked as an integer inequality. The certificate
+can be generated using numerical optimization, but no
+optimization result or numerical tolerance enters verification.
+Sharpness is the previously established three-site configuration
+with multiplicities \((2,2,1)\).
+\end{proof}
+
+
 \section{Bosonic Quantum States, Asymptotic Waring Rank, and SLOCC Irreversibility}
 
 \begin{corollary}[Asymptotic Waring rank and bosonic SLOCC irreversibility]\label{cor:quantum}

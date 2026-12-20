@@ -4558,6 +4558,191 @@ with multiplicities \((2,2,1)\).
 \end{proof}
 
 
+
+\begin{proposition}[Angular comparison at a CAT(0) median]
+\label{prop:median-angular-psd}
+At a median \(o\) of finitely many weighted sites in a complete
+CAT(0) space, let \(u_i\) be the unit tangent directions of the
+off-median sites, of weights \(w_i>0\); let \(c\) be the total
+weight at \(o\). Set \(G_{ij}=\cos\angle(u_i,u_j)\). Then
+\(w^TGw\le c^2\), whether or not \(G\) is positive semidefinite.
+If \(G\) is positive semidefinite, there is Euclidean data with
+the same weights and distances to its median and no larger
+pair distances. More generally a unit-diagonal positive
+semidefinite \(K\) with \(K_{ij}\ge G_{ij}\) and \(w^T K w\le c^2\)
+suffices for the same comparison.
+\end{proposition}
+
+\begin{proof}
+In the completed CAT(0) tangent cone let
+\(\langle u,v\rangle=(|u|^2+|v|^2-d(u,v)^2)/2\)
+denote the cone pairing. First variation at \(o\) gives
+\(\sum_i w_i\langle u_i,v\rangle\le c|v|\)
+for every cone vector \(v\), including completion by continuity.
+Write \(W=\sum_i w_i\) and let \(b\) be the CAT(0) barycenter of
+the unit vectors with probability weights \(p_i=w_i/W\).
+The case \(W=0\) is immediate. The variance inequality for
+\(\Psi(v)=\sum_i p_i d(u_i,v)^2\) is
+\(\Psi(v)\ge\Psi(b)+d(v,b)^2\), by strong convexity along
+segments from \(b\). Minimizing \(\Psi(tb)\) in the radial
+parameter \(t\) gives
+\(\sum_i p_i\langle u_i,b\rangle=|b|^2\), also true if
+\(b=0\), and \(\Psi(b)=1-|b|^2\).
+The same radial identity is used in the cone distortion
+framework of Izeki, Kondo and Nayatani~\cite[Section 4]{IKN12}.
+Averaging the variance inequality over the \(u_j\) gives
+\[
+ 2-2p^TGp\ge2\Psi(b)=2-2|b|^2.
+\]
+First variation bounds \(W|b|^2\le c|b|\), hence
+\(w^TGw\le c^2\).
+If \(K\) is as asserted, realize it by Euclidean unit vectors
+\(e_i\), with \(\|\sum w_i e_i\|\le c\). The Euclidean points
+\(d(o,x_i)e_i\) and the atom at zero therefore have median
+zero by the subgradient condition. The hinge comparison
+bounds their pair distances by the original CAT(0) distances:
+first replacing \(G\) by the larger \(K\) decreases the
+law-of-cosines distances, and the tangent distances are
+no greater than the original ones. Both comparisons
+preserve distances to the median.
+\end{proof}
+
+\begin{corollary}[Sharp five-point transfer to products of trees]
+\label{cor:median-tree-products}
+For five occurrences at a median whose tangent cone is a
+finite \(\ell_2\) product of Hilbert cones and metric stars,
+\(E\ge L_2 F\). Here a Hilbert cone means a convex cone in a
+Hilbert space, and a metric star is any collection of rays
+glued at their common origin. This includes finite
+\(\ell_2\) products of complete real trees and Hadamard
+manifolds, and their closed convex subsets.
+The constant is sharp on products containing a flat rectangle
+and is the sharp infimum on each Hadamard manifold of dimension
+at least two.
+\end{corollary}
+
+\begin{proof}
+In fact every weighted median data set with such a tangent
+cone has a norm-preserving, distance-contracting Hilbert
+comparison on its radial data, with the median fixed.
+Decompose each unit \(u_i\) into its cone factors.
+On a Hilbert cone use its existing inclusion, and in that
+factor let \(\delta\) be the norm of the weighted sum of
+the components. There is a component vector of length
+\(\delta\) whose pairing with that sum is \(\delta^2\):
+the sum lies in the convex cone.
+
+In a star factor aggregate the weighted component lengths
+on each ray into numbers \(M_j\). Put
+\(\delta=(2\max_j M_j-\sum_j M_j)_+\), taking zero if the
+factor has no active ray. Choose unit planar vectors \(e_j\)
+with \(\|\sum_j M_j e_j\|=\delta\). Indeed a chain with
+prescribed nonnegative segment lengths has reachable endpoint
+norms filling the interval from the excess of its longest
+segment over the sum of the others (or zero) to the total
+length. Induction adds one segment by the planar triangle
+inequality and fills every intermediate norm by rotation.
+Send each ray to the corresponding planar ray. It preserves
+radial norms and contracts distances between distinct rays.
+In the star factor, the vector in the heaviest ray with length
+\(\delta\) pairs with the weighted components to give
+\(\delta^2\), since distinct rays make angle \(\pi\).
+
+Use these chosen vectors simultaneously across the product.
+First variation gives
+\(\sum_{\ell}\delta_\ell^2\le
+ c\sqrt{\sum_{\ell}\delta_\ell^2}\).
+The combined Hilbert image thus has unit image directions and
+a weighted resultant of norm at most \(c\); scaling the
+individual directions by the original radii keeps the origin
+a median and gives the asserted comparison. The five-point
+claim follows from Theorem~\ref{thm:median-five-euclidean}.
+The angular Gram itself need not be positive semidefinite:
+three different unit rays in one star have off-diagonal
+entries \(-1\).
+For a closed convex subset, metric projection does not
+increase distances to the data, so its median is also an
+ambient median. This gives the same comparison.
+A flat rectangle contains a small scaled Euclidean equality
+configuration. In a Hadamard manifold at any point, take
+the unit directions and small scaled radii of the balanced
+planar equality data in the tangent space. Their exponential
+images still have that point as a median by first variation
+and convexity, and their ratios converge to \(L_2\) by
+normal-coordinate distance asymptotics.
+\end{proof}
+
+\begin{proposition}[Two tight clusters in every odd order]
+\label{prop:median-odd-tight-clusters}
+Let \(2m+1\) unit Euclidean directions sum to zero, \(m\ge2\),
+and attach arbitrary nonnegative radii summing to one.
+Suppose the directions split into two groups of \(m\) with
+chord diameters at most \(\epsilon=1/(200m^2)\), and one
+singleton. Then \(E\ge L_m\). This is uniform in ambient
+dimension and does not require planar, symmetric, or
+equal-radius clusters.
+\end{proposition}
+
+\begin{proof}
+In a group write \(M\) for its radial mass, \(J_g\) for its
+within-group distance sum, and \(cU\) for the average of its
+unit directions, with \(|U|=1\). Put \(\Delta=1-c^2\).
+The identities for average squared distances give
+\(\Delta=m^{-2}\sum_{i<j}\|u_i-u_j\|^2\le\epsilon^2/2\).
+The angular projection bound
+\(\|r_i u_i-r_j u_j\|\ge(r_i+r_j)\|u_i-u_j\|/2\)
+and the ordinary triangle inequality give, for \(M>0\),
+\[
+ \Delta \le \frac{2(m-1)\epsilon}{m^2M}J_g.
+\]
+Indeed the sum of all angular chords is at most \(m-1\)
+times any one row sum of chords. Averaging the radial points
+and comparing with \((M/m)U\) costs at most
+\((M/m)\Delta+2\epsilon J_g/m^2\): after subtracting the
+average radius the covariance term is bounded by
+\((\epsilon/m)\sum_i|r_i-M/m|\le2\epsilon J_g/m^2\).
+If \(M=0\), this error is zero directly.
+
+For the two averages \(c_u U,c_v V\) we have
+\(m c_u U+m c_v V=-w\), with \(w\) the singleton direction.
+Their axial coordinates along \(-w\) are
+\((1+m^2(c_u^2-c_v^2))/(2m c_u)\) and its swap.
+They lie in \([-1/2,1/2]\), and their transverse components
+have opposite signs along a common line. Adjust both axial
+coordinates to \(1/(2m)\) retaining those transverse signs;
+the resulting unit directions \(U_0,V_0\) balance \(w\)
+with multiplicities \((m,m,1)\).
+Each directional change is at most \(m(\Delta_u+\Delta_v)\):
+the axial error is at most
+\((m+1/m)(\Delta_u+\Delta_v)/(2c_u)\), or the swapped
+expression, and the axial-to-unit-direction map has slope
+at most \(2/\sqrt3\).
+
+By Jensen and comparison with the adjusted centers, of
+weighted pair sum \(E_0\) and median sum one,
+\[
+ E\ge E_0+(1-5\epsilon)(J_u+J_v)
+             -m(m+1)(\Delta_u+\Delta_v).
+\]
+Here the incident coefficient of each group center is
+\(m(m+1)\); the initial center error contributes at most
+\(5\epsilon J_g\) and the masses sum to at most one.
+If both masses are at least \(1/(50m)\), the last error is
+at most \(100(m^2-1)\epsilon(J_u+J_v)\le(J_u+J_v)/2\);
+then \(E_0\ge L_m\) by the three-site bound.
+Otherwise zero the smaller group center, of mass \(M\).
+For the remaining two sites with radii \(x,y\) and
+\(mx+y=1-M\), the squared distance is
+\(x^2+y^2+xy/m\). The quadratic Cauchy--Schwarz inequality
+gives \(m\sqrt{x^2+y^2+xy/m}\ge b_m(1-M)\) for
+\(b_m=\sqrt{1-1/(4m^2)}\).
+Restoring the removed center loses at most \((m+1)M\).
+Thus \(E_0\ge m+b_m-(2m+2)/(50m)\).
+Now \(m+b_m-L_m\ge b_m-\sqrt3/2>101/1000\)
+and \((2m+2)/(50m)\le3/50\). This gap absorbs
+\(m(m+1)\epsilon^2\), leaving strictly more than \(L_m\).
+\end{proof}
+
 \section{Bosonic Quantum States, Asymptotic Waring Rank, and SLOCC Irreversibility}
 
 \begin{corollary}[Asymptotic Waring rank and bosonic SLOCC irreversibility]\label{cor:quantum}
@@ -4588,6 +4773,7 @@ The script \texttt{verify\_hybrid\_stabilizers.py} checks the volume factorizati
 The script \texttt{verify\_strengthened.py} bounds logarithms by rational intervals and checks the four nested witnesses and dimensional comparisons exactly. The original octonion and Clifford numerical diagnostics are retained in \texttt{verify\_round17.py}; their previous numerical bounds are superseded. No Lean formalization is claimed.
 
 \begin{thebibliography}{99}
+\bibitem{IKN12} H.~Izeki, T.~Kondo, and S.~Nayatani, \emph{N-step energy of maps and the fixed-point property of random groups}, Groups Geom. Dyn. \textbf{6} (2012), 701--736, \url{https://doi.org/10.4171/GGD/171}.
 \bibitem{LiTam94} C.-K.~Li and B.-S.~Tam, \emph{A note on extreme correlation matrices}, SIAM J. Matrix Anal. Appl. \textbf{15} (1994), 903--908, \url{https://people.wm.edu/~cklixx/corr.pdf}.
 \bibitem{AKPFoundations} S.~Alexander, V.~Kapovitch, and A.~Petrunin, \emph{Alexandrov geometry: foundations}, Chapter~9 (hinge comparison and first variation), \url{https://arxiv.org/abs/1903.08539}.
 \bibitem{CGLV21Det} A.~Conner, F.~Gesmundo, J.~M.~Landsberg, and E.~Ventura, \emph{Rank and border rank of Kronecker powers of tensors and Strassen's laser method}, Comput. Complexity \textbf{30} (2021), Theorem 1.3, \url{https://arxiv.org/abs/1909.04785}.

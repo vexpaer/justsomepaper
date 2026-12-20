@@ -4672,6 +4672,142 @@ and convexity, and their ratios converge to \(L_2\) by
 normal-coordinate distance asymptotics.
 \end{proof}
 
+\begin{proposition}[Median comparison on nonpositively curved cone surfaces]
+\label{prop:median-cone-surface-transfer}
+A weighted finite data set whose median has a tangent cone that is
+a finite \(\ell_2\) product of Hilbert spaces, metric stars, and
+Euclidean cones of total angle at least \(2\pi\) admits a
+median-preserving Hilbert comparison: the radial distances agree
+and all pair distances weakly decrease. Euclidean sectors of any
+finite angle are also allowed as factors.
+In particular the sharp five-occurrence inequality \(E\ge L_2F\)
+holds on complete CAT(0) Euclidean polyhedral surfaces with
+circular or interval links, their finite \(\ell_2\) products
+with real trees, and closed convex subsets of those products.
+The constant is attained where the space contains a flat
+two-dimensional disk.
+\end{proposition}
+
+\begin{proof}
+First replace each data point by its tangent vector at the
+median. The hinge inequality contracts pair distances and gives
+equal radial distances. First variation at the cone origin is
+the same as in the original space; convexity then makes the
+origin a median of the cone data. A Euclidean sector of angle
+\(\gamma\) embeds convexly in a Euclidean cone of angle
+\(\max(2\pi,2\gamma)\): a shorter angular path cannot cross the
+complementary sector, and when the angle between the rays is at
+least \(\pi\), their geodesic passes through the origin.
+Metric projection permits passing from closed convex subsets
+to the ambient product. It thus suffices to build the comparison
+at the origin \(o\) of the indicated product of full cones.
+
+For a cone of angle \(2\pi\alpha\), \(\alpha\ge1\), use the smooth
+rotational plane metric \(dr^2+f_\epsilon(r)^2d\theta^2\), where
+\(\theta\) has period \(2\pi\), \(f_\epsilon=r\) near zero, and
+\(f_\epsilon'\) increases smoothly from \(1\) to \(\alpha\)
+before radius \(\epsilon\) and stays constant thereafter.
+The plane is smooth at the origin and complete, and has
+Gaussian curvature \(-f_\epsilon''/f_\epsilon\le0\) away
+from the origin. Its identity radial map gives
+\(d_\epsilon\le d\), since \(f_\epsilon\le\alpha r\).
+The radius-trimming map from the smoothing back to the cone,
+\(r\mapsto(r-\epsilon)_+\), does not increase path lengths:
+its radial slope is at most one and
+\(\alpha(r-\epsilon)_+\le f_\epsilon(r)\).
+The path-length inequality holds through the collapsed disk by
+continuity. Moving each endpoint back to its original radius
+costs at most \(\epsilon\). Thus \(d-2\epsilon\le d_\epsilon\le d\)
+uniformly, with equality in the radial distance to the origin.
+For multiple cone factors choose smoothing radii with
+\(\ell_2\) norm at most \(\epsilon\); the same uniform
+distance estimate follows by the Euclidean triangle inequality.
+
+Write \(W\) for the total data weight and \(F(z)\) for its
+cone distance objective. For fixed \(\eta>0\), add weight
+\(\eta\) at \(o\), and let \(z_\epsilon\) minimize the
+augmented objective of the smoothed product. Complete CAT(0)
+spaces admit geometric medians of finitely supported data:
+one can minimize over closed bounded sublevels using their
+convexity and the projection theorem for nested closed bounded
+convex subsets. Since radial distances agree, comparison with \(o\)
+gives \(F(z_\epsilon)+\eta d(o,z_\epsilon)\le F(o)+2\epsilon W\).
+Hence \(d(o,z_\epsilon)\le2\epsilon W/\eta\).
+Corollary~\ref{cor:median-tree-products} and its weighted
+proof apply to the smoothed Hadamard factors and the unchanged
+stars. Take a limit of the finite Hilbert Gram matrices
+of the resulting centered comparisons, including the added
+site \(o\). Their entries are bounded by the radial lengths,
+and the positive semidefinite cone is closed. In the limit the
+added site maps to zero, radial distances are the original
+ones, and all pair distances contract. The weighted objective
+inequality holds for every candidate Euclidean center in the
+limit, by realizing the matrices with their continuous positive
+semidefinite square roots in one fixed finite-dimensional space.
+Finally send \(\eta\) to zero and repeat the finite Gram argument.
+This removes the extra atom and leaves the same median.
+
+The sharp Euclidean five-occurrence inequality now applies.
+In a flat disk the scaled Euclidean equality configuration
+has a local median, which is a global one by CAT(0) convexity.
+Polyhedral surface tangent cones are exactly the cones over their
+circular or interval links, giving the stated applications.
+\end{proof}
+
+\begin{proposition}[A centered distortion criterion for median transfer]
+\label{prop:median-delta-zero}
+In a complete CAT(0) metric cone with an angular antipode for
+every unit vector, the median comparison property at the apex
+is equivalent to vanishing of the Izeki--Nayatani invariant
+restricted to finite squared-distance measures centered there.
+Here the median comparison property requires equal distances to
+the apex, contracted pair distances and preservation of the
+weighted geometric median in the Hilbert image.
+\end{proposition}
+
+\begin{proof}
+Let \(o\) be a geometric median, with unit directions \(u_i\)
+of off-apex weights \(w_i\), apex weight \(c\), and
+\(W=\sum w_i>0\). Let \(b\) be the squared-distance barycenter
+of the unit directions with weights \(w_i/W\).
+Radial stationarity and the CAT(0) variance inequality, applied
+to a general cone vector \(v\), give
+\[
+  \sum_i w_i\langle u_i,v\rangle\le W\langle b,v\rangle .
+\]
+Indeed the minimized squared objective is \(1-|b|^2\), and
+subtracting this and \(d(b,v)^2\) from the squared objective
+at \(v\) gives the claimed inequality. First variation for the
+geometric median in the direction \(b\) gives
+\(\beta=W|b|\le c\). If \(b\ne o\), choose an antipodal
+unit vector \(a\) to \(b/|b|\).
+The angular triangle inequality implies
+\(\langle b,v\rangle+|b|\langle a,v\rangle\le0\).
+Adding weight \(\beta\) at \(a\) therefore makes the apex a
+squared-distance barycenter of the unit-direction measure,
+by expanding that objective at every \(v\) in the cone.
+For \(b=o\) no extra site is required. By the assumed vanishing
+there is a norm-preserving contracting Hilbert image of this
+augmented measure with zero weighted sum (the infimum is
+attained by compactness of the finite Gram set).
+Dropping the added site leaves a resultant of norm at most
+\(\beta\le c\). Scaling the unit images by the original radial
+lengths gives the median comparison by the Hilbert subgradient
+condition and the cosine law.
+
+Conversely, if \(\sum_i m_i d(x_i,v)^2\) is minimized at
+\(o\), expansion along each ray implies
+\(\sum_i m_i r_i\langle x_i/r_i,v\rangle\le0\), where
+\(r_i=d(o,x_i)>0\), omitting apex occurrences.
+Thus \(o\) is a geometric median of the same off-apex sites
+with weights \(m_i r_i\), by first variation and convexity.
+Apply median comparison. Its Hilbert images \(y_i\) satisfy
+\(\|y_i\|=r_i\) and \(\sum_i m_i y_i=0\) by the median
+condition with those weights and no apex atom. Mapping any
+original apex occurrences to zero gives vanishing centered
+distortion. This direction does not require antipodes.
+\end{proof}
+
 \begin{proposition}[Two tight clusters in every odd order]
 \label{prop:median-odd-tight-clusters}
 Let \(2m+1\) unit Euclidean directions sum to zero, \(m\ge2\),

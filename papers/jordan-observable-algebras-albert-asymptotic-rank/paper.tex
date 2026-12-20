@@ -5343,6 +5343,75 @@ point and line weights vary, without changing the
 five-occurrence result.
 
 
+
+\begin{proposition}[Sharp dilation with a prescribed apex mass]
+\label{prop:median-projective-dilation}
+In the projective-plane cone of
+Proposition~\ref{prop:median-projective-weighted}, place one
+unit-weight occurrence on every point and line ray and give the
+apex weight \(c\ge0\). Put
+\[
+ d=\frac{\sqrt q}{q+1},\qquad
+ \rho=\min\{1,c/(2n)\},\qquad H=d+(1-d)\rho^2 .
+\]
+Among radius-preserving Euclidean maps taking the chosen
+apex median to a geometric median, the largest attainable
+minimum incident angular dot product is exactly \(H\),
+even if nonincident pairs are required to contract.
+If the positive radii are \(R\) on all point rays and \(S\)
+on all line rays, the least allowed dilation \(K\ge1\) is
+\[
+ K^2=1+(1-2H)_+\frac{RS}{R^2+S^2-RS}.
+\]
+For arbitrary positive radii this formula with \(R=S\)
+remains the sharp uniform bound over all radius assignments.
+For the Fano plane at \(c=0\), the equal-radius obstruction is
+therefore exactly \(K=\sqrt{2-2\sqrt2/3}\).
+\end{proposition}
+
+\begin{proof}
+Write \(U,V\) for the sums of the two types of unit image
+directions. The Euclidean apex subgradient condition is
+\(\|U+V\|\le c\). Set \(m=(U+V)/(2n)\) and
+\(h=(U-V)/(2n)\). On the zero-sum coordinate spaces the
+incidence matrix has operator norm \(\sqrt q\), since
+\(NN^{\mathsf T}=qI+J\). Subtract the mean of each type and
+apply this norm bound to the two resulting lists, whose
+squared Hilbert--Schmidt norms are
+\(n-\|U\|^2/n\) and \(n-\|V\|^2/n\). The mean of the
+\(n(q+1)\) incident dots is at most
+\[
+ \|m\|^2-\|h\|^2+
+ d\sqrt{(1-\|m+h\|^2)(1-\|m-h\|^2)}
+ \ \le\ d+(1-d)\|m\|^2-(1+d)\|h\|^2
+ \ \le\ H .
+\]
+The middle step is the arithmetic--geometric mean inequality.
+In particular the worst incident dot cannot exceed \(H\).
+
+For attainment, put \(P=I-J/n\) and regard \(N/\sqrt q\)
+as an isometry from the line zero-sum space to the point
+zero-sum space. Use point unit directions
+\(\sqrt{n/(n-1)}Pe_i\) and line unit directions
+\(\sqrt{n/(n-1)}NP e_j/\sqrt q\), in the same zero-sum
+space. The incidence dots are \(d\), same-type
+off-diagonal dots \(-1/(n-1)\), and nonincident cross
+dots \(-1/(q\sqrt q)\). Add a common orthogonal component
+of length \(\rho\) to every vector, multiplying all old
+components by \(\sqrt{1-\rho^2}\). The resultant has length
+\(2n\rho\le c\), every incident dot is \(H\), and the other
+dots only increase from values already above their cone
+lower bounds. Thus all other pairs contract, including
+pairs involving the apex. An incident pair at radii \(R,S\)
+has squared cone distance \(R^2+S^2-RS\), giving the stated
+formula. Since \(R^2+S^2-RS\ge RS\), arbitrary radii have at
+most the distortion from the equal-radius assignment, which
+itself attains the lower bound. At \(H=1/2\) this recovers the
+equal-weight threshold in
+Proposition~\ref{prop:median-projective-weighted}, not a
+new value of the invariant over all link measures.
+\end{proof}
+
 \begin{proposition}[Two tight clusters in every odd order]
 \label{prop:median-odd-tight-clusters}
 Let \(2m+1\) unit Euclidean directions sum to zero, \(m\ge2\),

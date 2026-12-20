@@ -135,3 +135,7 @@ Proposition 5.37 determines exactly the antipodal plateau for normalized heavy w
 **Weighted projective-plane link scope (2026-12-20).** The uniform-vertex Izeki–Nayatani value is prior. [Chen, Hexagon 2612.03409, Theorems 1.1–1.2](https://hexagonmath.org/2612.03409) treats the maximum over the full angular link, especially interior subdivision directions. Our calculation concerns the exact comparison cost for each fixed positive mass ratio, uniform separately on points and lines, with arbitrary positive radii for the median problem. It does not claim a new whole-link invariant or extremality theorem.
 
 **Six and seven Fano occurrences (2026-12-20).** This is a finite-support, equal-weight comparison with specified original median and radii. It neither changes the whole-link invariant addressed in Chen (Hexagon 2612.03409), nor computes a sharp seven-point Euclidean or spectral constant.
+
+### Fano matching-edge comparison
+
+[Chen, Hexagon 2612.03409](https://hexagonmath.org/2612.03409) treats the invariant over the entire link and uses uniform edge subdivisions. Proposition 5.60 instead fixes fourteen occurrences moving inward along seven cyclic matching edges and computes the exact zero-defect transition for that family. The incidence norm is inherited from the vertex-support argument; the matching circulant Gram and its near-midpoint interpolation supply the converse. This does not claim first priority for open-edge obstructions in general or determine the first failing unrestricted cardinality.

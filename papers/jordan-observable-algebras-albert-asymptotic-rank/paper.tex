@@ -4808,6 +4808,116 @@ original apex occurrences to zero gives vanishing centered
 distortion. This direction does not require antipodes.
 \end{proof}
 
+\begin{proposition}[Median comparison is stable under products and point gluings]
+\label{prop:median-product-wedge}
+For a complete CAT(0) cone, say that it has the apex
+comparison property if each finite weighted data set with
+the apex as a geometric median admits a median-preserving
+Hilbert comparison with equal radial distances and contracted
+pair distances.
+This property is closed under finite \(\ell_2\) products
+and wedges (gluings at the apex). Arbitrarily many wedge
+pieces are allowed for a finite data set.
+Consequently the sharp five-occurrence inequality transfers
+to finite iterates of products and point gluings of the
+CAT(0) spaces in Proposition~\ref{prop:median-cone-surface-transfer}.
+It also holds in closed convex subsets of these spaces,
+and is sharp wherever a flat disk is present.
+\end{proposition}
+
+\begin{proof}
+For a weighted list of unit directions \(u_i\), write
+\(W=\sum_i w_i\). The least weight at the apex needed to make
+it a geometric median is
+\[
+ \beta=\max\bigl(0,\sup_{|v|=1}\sum_i w_i\langle u_i,v\rangle\bigr)
+       =W|b|,
+\]
+where \(b\) is the squared-distance barycenter with weights \(w_i/W\).
+The first equality is first variation and convexity.
+For the second, radial stationarity and the variance comparison
+give \(\sum w_i\langle u_i,v\rangle\le W\langle b,v\rangle\);
+when \(b\ne0\) equality holds at \(v=b/|b|\).
+Empty lists have \(\beta=0\).
+If the cone has the apex comparison property, adding an apex
+atom of weight \(\beta\) gives unit Hilbert images of the list
+with weighted resultant norm at most \(\beta\).
+Moreover one can realize any prescribed resultant norm in
+\([\beta,W]\): interpolate the Gram matrix of this comparison
+with the all-ones Gram matrix. The entries only increase,
+so the unit pair distances only contract, while the squared
+resultant varies affinely up to \(W^2\).
+
+For a product, write the original unit directions in components
+\(v_{ij}\) and compare the normalized nonzero components in the
+\(j\)-th cone with weights \(w_i|v_{ij}|\). Denote their required
+apex weight by \(\beta_j\).
+The least apex weight of the original product list is
+\((\sum_j\beta_j^2)^{1/2}\): the supremum over
+product directions separates by the lengths of the factor
+directions, and is attained with those lengths proportional to
+\(\beta_j\) whenever the sum is positive. Factors with
+\(\beta_j=0\) need no length in this witness.
+In each factor choose a Hilbert comparison with resultant norm
+\(\beta_j\) and scale the images back by \(|v_{ij}|\).
+The cosine law shows that such scaling retains pairwise
+contraction for these lengths (including zero components).
+In the direct orthogonal sum the image of each original unit
+direction is still unit, and the resultant has norm
+\((\sum_j\beta_j^2)^{1/2}\), at most the given apex weight.
+
+For a wedge, let \(W_j\) be the total weight of all
+directions in piece \(j\), with \(\beta_j\) its required apex
+weight, and \(W=\sum_j W_j\).
+Unit directions in distinct pieces are at angle \(\pi\).
+Hence the least apex weight for the entire list is
+\[
+  \max\bigl(0,\max_j(\beta_j-(W-W_j))\bigr).
+\]
+If a piece has \(\beta_j=0\) then the contribution from that
+piece cannot require positive extra mass, so no attainment
+assumption for its unit supremum is needed.
+Choose component resultant lengths initially \(W_j\).
+If one exceeds the sum of the others, lower it to the larger of
+\(\beta_j\) and that sum, leaving the other lengths unchanged.
+The polygon inequality gives planar vectors with those lengths
+whose resultant norm is the displayed least apex weight.
+The component Hilbert comparisons realizing those lengths can
+be placed with these orientations in a common Hilbert space:
+use that plane for each resultant, and mutually orthogonal
+auxiliary subspaces for their perpendicular directions.
+Between distinct pieces the original distance is the sum of
+the two radii, so their new pair distance is automatically no
+larger. Thus in both constructions the unit images give a
+Hilbert median at zero by the subgradient condition.
+Scaling each unit image by its original radius preserves both
+the median condition and pairwise contraction by the cosine law.
+
+For point gluings of spaces the tangent cone at an identified
+point is the wedge of the tangent cones; away from it the
+tangent cone does not change. Finite products use their
+product tangent cones. Hinge comparison and first variation
+pass the original median data to these cones. Closed convex
+subsets use metric projection. A flat disk contains a scaled
+equality example with a local and hence global median.
+\end{proof}
+
+\begin{corollary}[A one-ray test for arbitrary cones]
+\label{cor:median-ray-test}
+A complete CAT(0) cone \(C\) has the apex comparison property
+if and only if centered Izeki--Nayatani distortion vanishes at
+the apex of \(C\vee[0,\infty)\).
+\end{corollary}
+\begin{proof}
+The added ray has the property, and the wedge has angular
+antipodes (or is itself a ray if \(C\) is trivial, which is
+immediate). Apply Propositions~\ref{prop:median-product-wedge}
+and~\ref{prop:median-delta-zero}. Conversely apply the latter
+to the wedge, then restrict comparisons to data in the
+convex piece \(C\). An apex median in \(C\) remains a median
+in the wedge since projection contracts distances to \(C\).
+\end{proof}
+
 \begin{proposition}[Two tight clusters in every odd order]
 \label{prop:median-odd-tight-clusters}
 Let \(2m+1\) unit Euclidean directions sum to zero, \(m\ge2\),

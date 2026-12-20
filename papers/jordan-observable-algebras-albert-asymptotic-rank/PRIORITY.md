@@ -139,3 +139,5 @@ Proposition 5.37 determines exactly the antipodal plateau for normalized heavy w
 ### Fano matching-edge comparison
 
 [Chen, Hexagon 2612.03409](https://hexagonmath.org/2612.03409) treats the invariant over the entire link and uses uniform edge subdivisions. Proposition 5.60 instead fixes fourteen occurrences moving inward along seven cyclic matching edges and computes the exact zero-defect transition for that family. The incidence norm is inherited from the vertex-support argument; the matching circulant Gram and its near-midpoint interpolation supply the converse. This does not claim first priority for open-edge obstructions in general or determine the first failing unrestricted cardinality.
+
+Proposition 5.61 strengthens this same finite-family result to an exact tradeoff between apex weight and allowed dilation, for two different point/line weights and two type radii. This is distinct from optimizing the invariant over the full link, and from the fixed vertex-weight/dilation results when there is no motion.

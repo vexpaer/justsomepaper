@@ -128,7 +128,8 @@ def verify(n, table):
     assert cert == covered
     assert (len(seen), sum(accepted.values()), edge_rejected, len(cert)) == {
         6: (38759, 13706, 0, 109), 7: (116279, 43920, 21, 262), 8: (319769, 130748, 84, 678),
-        9: (817189, 352494, 420, 1585)
+        9: (817189, 352494, 420, 1585),
+        10: (1961255, 893671, 1092, 3706)
     }[n]
     print(n, len(seen), sum(accepted.values()), sorted(accepted.items()),
           edge_rejected, len(cert))
@@ -140,5 +141,7 @@ if __name__ == "__main__":
         additional = json.load(stream)
     assert set(additional) == {"8", "9"}
     records.update(additional)
+    with gzip.open(Path(__file__).with_name("fano_ten_vertex_grams.json.gz"), "rt") as stream:
+        records["10"] = json.load(stream)
     for n, table in sorted(records.items()):
         verify(int(n), table)

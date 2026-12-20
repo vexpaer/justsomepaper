@@ -5096,9 +5096,9 @@ Propositions~\ref{prop:median-cone-surface-transfer}
 and~\ref{prop:median-product-wedge}.
 \end{proof}
 
-\begin{proposition}[Six to nine occurrences on Fano vertex rays]
+\begin{proposition}[Six to ten occurrences on Fano vertex rays]
 \label{prop:median-fano-six-seven}
-Let six, seven, eight or nine equal-weight occurrences lie on the vertex
+Let six, seven, eight, nine or ten equal-weight occurrences lie on the vertex
 rays or apex of the Fano cone. For any chosen geometric median,
 there is a Euclidean configuration with the same distances
 to the median and no larger pair distances, with zero a
@@ -5109,7 +5109,7 @@ arbitrary; this does not allow data on open link edges.
 \begin{proof}
 If the chosen median is not the apex, use the planar or
 line--tripod tangent comparison as in the preceding
-corollary. At the apex let \(N\in\{6,7,8,9\}\) be the total
+corollary. At the apex let \(N\in\{6,7,8,9,10\}\) be the total
 number and \(c=N-n\) the number at the apex. The integer
 vertex and edge-interior tests in the proof of
 Proposition~\ref{prop:median-fano-vertex-rays} apply with
@@ -5121,17 +5121,17 @@ the remaining vertex sums are no greater, but the
 midpoint cosine sum is \(2\sqrt3>3\).
 
 The accompanying exact audit enumerates all
-\(38759\), \(116279\), \(319769\), and \(817189\) nonempty
+\(38759\), \(116279\), \(319769\), \(817189\), and \(1961255\) nonempty
 multisets of at most \(N\) vertex rays, respectively. It
 checks the \(336\) incidence symmetries (including
 point--line duality) directly on the BFS distance array.
 It replays one integer-scaled, centered positive
 semidefinite Gram matrix for each of the \(109\), \(262\),
-\(678\), and \(1585\) passing orbit representatives,
-covering \(13706\), \(43920\), \(130748\), and \(352494\)
+\(678\), \(1585\), and \(3706\) passing orbit representatives,
+covering \(13706\), \(43920\), \(130748\), \(352494\), and \(893671\)
 compatible multisets. The edge test excludes \(21\),
-\(84\), and \(420\) additional multisets at total counts
-seven, eight, and nine, respectively, after they pass
+\(84\), \(420\), and \(1092\) additional multisets at total counts
+seven, eight, nine and ten, respectively, after they pass
 the vertex test.
 
 For clarity, every replayed \(N\)-by-\(N\) matrix has
@@ -5151,7 +5151,7 @@ optimization step is part of the proof.
 \end{proof}
 
 Together with the five-occurrence result this covers all
-positive counts through nine: duplicate every occurrence
+positive counts through ten: duplicate every occurrence
 uniformly to handle counts two, three and four using six
 or eight, then keep one comparison copy per occurrence
 (the contraction forces duplicate images to coincide).
@@ -5180,7 +5180,8 @@ no such comparison at any positive radii.
 \begin{proof}
 Away from the apex use the same planar or line--tripod tangent
 comparison as in Proposition~\ref{prop:median-fano-six-seven}.
-Counts through nine were proved above. For counts ten, eleven,
+Counts through ten were proved above, including multisets. For the
+separate distinct-support audit at counts ten, eleven,
 twelve, and thirteen, the accompanying audit checks all
 \(1001,364,91,14\) distinct supports by partitioning them
 into \(12,5,3,1\) orbits under the \(336\) incidence

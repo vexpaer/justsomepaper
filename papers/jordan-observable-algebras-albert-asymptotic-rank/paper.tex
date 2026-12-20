@@ -5412,6 +5412,146 @@ Proposition~\ref{prop:median-projective-weighted}, not a
 new value of the invariant over all link measures.
 \end{proof}
 
+
+\newpage
+\begin{proposition}[Selected parallel classes in an affine plane]
+\label{prop:median-affine-dilation}
+Delete a line at infinity in a projective plane of order
+\(q\ge2\). Use all \(q^2\) affine point rays and all
+the affine line rays in \(k\) selected parallel classes,
+\(2\le k\le q+1\), with the angular metric still taken
+in the full projective link. Give each type positive uniform
+weights, and allow any positive radii. The apex is a
+geometric median. For \(q\ge3\) without an apex atom, the
+best minimum incident dot product of median-preserving
+unit image directions, with all other angular lower bounds
+retained, is exactly \(1/\sqrt{k}\).
+If the two types have equal total weight \(A\) and the
+apex has weight \(c\ge0\), the latter answer is instead
+\[
+ H_k=k^{-1/2}+(1-k^{-1/2})\min\{1,c/(2A)\}^{2}.
+\]
+For common within-type radii \(R,S>0\) this gives the
+sharp squared dilation \(1+(1-2H_k)_+RS/(R^2+S^2-RS)\).
+In particular, without an apex atom the exact no-expansion
+criterion is \(k\le4\). For \(q=2\), the sharp no-atom
+incident dots are \(3\sqrt2/8\) for \(k=2\) with equal
+type totals, and \(1/2\) for \(k=3\) with arbitrary type
+totals.
+\end{proposition}
+
+\begin{proof}
+Each type's directional cosine sum is nonpositive
+at each vertex, separately. At an affine point the point
+sum is \((3-q^2)/2\) and the line sum is \(k(3/2-q)\).
+At an infinity point the point sum is \(-q^2/2\) and the
+line sum is at most \(3q/2-kq\). At an affine line the
+point sum is \(3q/2-q^2\) and the line sum is at most
+\(3/2-kq/2\); at the infinity line all point rays are
+opposite and all selected line rays make angle \(2\pi/3\).
+The sine interpolation on each edge used in
+Proposition~\ref{prop:median-projective-weighted}
+extends these inequalities to the entire link.
+
+The affine incidence matrix \(N\) has \(q^2\) rows,
+\(kq\) columns and \(kq^2\) ones. Its line Gram matrix
+\(N^{\mathsf T}N\) has diagonal \(q\), off-diagonal zero
+within each parallel class, and ones between classes.
+The operator norm on the respective contrast spaces
+is \(\sqrt q\): the within-class zero-sum subspace has
+squared singular value \(q\), and class-constant
+contrasts have value zero. If \(m_P,m_L\) are the mean
+unit image directions of the two types, subtract these
+means and apply the contrast norm. The mean incidence dot
+is bounded by
+\[
+ m_P\mathbin{\cdot}m_L
+ +\frac1{\sqrt{k}}
+       \sqrt{(1-\|m_P\|^2)(1-\|m_L\|^2)}.
+\]
+With no apex atom the weighted means sum to zero,
+so the first term is nonpositive. With equal type totals
+and an apex atom, apply the mean and difference bound of
+Proposition~\ref{prop:median-projective-dilation} to
+\(m_P,m_L\) to obtain \(H_k\).
+
+For attainment when \(q\ge3\), give each parallel class its
+own orthogonal regular simplex of \(q\) unit vectors
+\(w_{i,\ell}\), one per affine line. A line image is its
+simplex vector; a point image is
+\(k^{-1/2}\sum_{i=1}^k w_{i,\ell_i(p)}\), with
+\(\ell_i(p)\) the unique class-\(i\) line through \(p\).
+Both lists have mean zero. Incident dots are
+\(1/\sqrt{k}\); nonincident dots are
+\(-1/((q-1)\sqrt{k})\). Distinct same-type dots
+are at least \(-1/(q-1)\ge-1/2\).
+Adding an identical orthogonal component, as in
+Proposition~\ref{prop:median-projective-dilation},
+attains \(H_k\) at the prescribed apex mass.
+All nonincident pairs contract. The dilation claim
+then follows from the incident cone law of cosines.
+
+For \(q=2,k=3\), the six lines are the six two-subsets
+of the four points. On the line side only within-class
+contrasts contribute after centering. Each pair of
+parallel line directions \(v,v'\) has
+\(\|(v-v')/2\|^2\le3/4\), since \(v\cdot v'\ge-1/2\).
+Thus the contrast norm bound sharpens from \(1/\sqrt3\)
+to \(\sqrt{3/4}/\sqrt3=1/2\). Attain it using the same
+point vectors as above and replacing each line vector by
+\(\sqrt3\, w_{i,\ell}/2+z_i/2\), where \(z_i\) are
+a centered unit triangle in an extra orthogonal plane.
+Point-point dots are \(-1/3\); parallel line dots
+are \(-1/2\), and nonparallel line dots \(-1/8\).
+Means are again zero.
+
+For \(q=2,k=2\), the eight occupied directions form an
+alternating incidence cycle; same-type dots must be at
+least \(-1/2\) regardless of their separation around
+the cycle. Average a feasible Gram over rotations of
+the eight-cycle, allowed at equal weights. Its diagonal
+one and zero row sum give it a nonnegative Fourier
+mixture \(\sum_{j=1}^4 p_j\cos(2\pi j d/8)\) on
+cycle step \(d\), with \(\sum p_j=1\). The step-four
+lower bound forces \(p_1+p_3\le3/4\); the step-one dot
+is \((p_1-p_3)/\sqrt2-p_4\le3\sqrt2/8\).
+The mixture \(p_1=3/4,p_2=1/4\) attains the bound,
+with step-two dot \(-1/4\) and step-four dot \(-1/2\).
+\end{proof}
+
+\begin{proposition}[Obstruction surviving vertex deletions]
+\label{prop:median-projective-deletions}
+In a projective-plane link of order \(q\ge2\), retain
+\(p\) point rays and \(\ell\) line rays with unit weights
+and no apex atom. Write \(e\) for the number of retained
+incidences. If \(e>2\sqrt{q p\ell}\), a radius-preserving
+Euclidean comparison centered at the apex is impossible.
+In particular, deleting at most three arbitrary vertices
+from an order-three link still obstructs comparison at its
+apex median. This holds at all positive radii on the
+retained rays.
+\end{proposition}
+\begin{proof}
+Extend the two lists of unit image vectors by zero
+at deleted vertices and denote their sums by \(U,V\).
+A centered comparison entails \(U=-V\).
+Subtracting the two mean vectors in the full incidence
+trace gives the upper bound
+\[
+ \frac{q+1}{n}U\cdot V
+   +\sqrt q\sqrt{(p-\|U\|^2/n)(\ell-\|V\|^2/n)}
+ \ \le\ \sqrt{q p\ell}
+\]
+for the incidence-dot sum. Its lower bound is \(e/2\).
+For order three, deleting \(m\le3\) vertices
+leaves \(e\ge4(13-m)>2\sqrt3(13-m/2)\ge2\sqrt{3p\ell}\).
+The full uniform directional cosine sum on an edge at
+distance \(t\) from one endpoint is
+\((1-q^2)(\cos t+\cos(\pi/3-t))\).
+Deletion of any \(m\) terms increases it by at most \(m\),
+so the apex remains a median for \(m\le3\) when \(q=3\).
+\end{proof}
+
 \begin{proposition}[Two tight clusters in every odd order]
 \label{prop:median-odd-tight-clusters}
 Let \(2m+1\) unit Euclidean directions sum to zero, \(m\ge2\),

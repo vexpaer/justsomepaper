@@ -94,3 +94,5 @@ December 20 follow-up: the high-isosceles-mass antipodal plateau now has both en
 2026-12-20 distinct-ray Fano reassessment: all proper nonrepeating vertex-ray supports admit the median-preserving comparison; the full fourteen-ray support fails at an apex median. The audit checks all 21 larger proper-support classes, including one exact quadratic-field certificate. Repeated rays or apex atoms at ten or more are not covered by the threshold. No new unrestricted CAT(0) or spectral bound, rank, or Lean evidence. The v1.3 anchors remain **E / 82** (22/20/14/15/6/5).
 
 The sharp projective-plane apex-mass/dilation curve quantifies the existing median obstruction; fixed vertex support and the common-radius minimax do not change any of the six policy anchors. E / 82 remains provisional.
+
+The affine parallel-class classification and incomplete-support obstruction extend the existing comparison results, without changing the Jordan tensor claims or any of the six policy anchors. Provisional E / 82 remains.

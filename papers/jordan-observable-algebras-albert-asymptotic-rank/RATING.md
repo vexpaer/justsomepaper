@@ -96,3 +96,5 @@ December 20 follow-up: the high-isosceles-mass antipodal plateau now has both en
 The sharp projective-plane apex-mass/dilation curve quantifies the existing median obstruction; fixed vertex support and the common-radius minimax do not change any of the six policy anchors. E / 82 remains provisional.
 
 The affine parallel-class classification and incomplete-support obstruction extend the existing comparison results, without changing the Jordan tensor claims or any of the six policy anchors. Provisional E / 82 remains.
+
+2026-12-20 unequal-weight apex reassessment: sharp interpolation and dilation now allow unequal uniform type totals, with explicit endpoint asymptotics. The unrestricted bound, original tensor ranks, and Lean evidence are unchanged. The six v1.3 anchors remain **E / 82** (22/20/14/15/6/5).

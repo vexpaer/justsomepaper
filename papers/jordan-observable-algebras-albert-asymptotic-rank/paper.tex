@@ -5519,6 +5519,87 @@ The mixture \(p_1=3/4,p_2=1/4\) attains the bound,
 with step-two dot \(-1/4\) and step-four dot \(-1/2\).
 \end{proof}
 
+\begin{proposition}[Unequal type masses and sharp apex interpolation]
+\label{prop:building-unequal-mass-dilation}
+Consider either the full projective-plane vertex support from
+Proposition~\ref{prop:median-projective-dilation}, or the selected parallel-class
+support of Proposition~\ref{prop:median-affine-dilation} with \(q\ge3\).
+Let \(A,B>0\) be the total point and line masses, uniform within
+each type, and let \(c\ge0\) be the apex mass. Put
+\(d=\sqrt q/(q+1)\) in the projective case and \(d=1/\sqrt k\)
+in the affine case. The largest achievable minimum incident inner
+product of unit Hilbert directions with weighted resultant at most
+\(c\) is
+\[
+ H(c)=\max_{\substack{0\le x,y\le1\\Ax+By\le c}}
+       \left[xy+d\sqrt{(1-x^2)(1-y^2)}\right].
+\]
+One has \(H(0)=d\), \(H(c)=1\) for \(c\ge A+B\), and for
+\(0<c<A+B\) the maximizer is the unique interior point of
+the line segment \(Ax+By=c\). In this range \(H\) is strictly
+increasing. For type-uniform radii \(R,S>0\), the sharp squared
+dilation is \(1+(1-2H(c))_+RS/(R^2+S^2-RS)\).
+As \(c\downarrow0\),
+\[
+ H(c)=d+
+   \frac{(1-d^2)c^2}{2\{d(A^2+B^2)+2AB\}}+O(c^4).
+\]
+For \(s=A+B-c\downarrow0\), one has
+\[
+ 1-H(c)=
+  \frac{2(1-d^2)}{A+B+\sqrt{(A-B)^2+4d^2AB}}\;s+O(s^2).
+\]
+\end{proposition}
+
+\begin{proof}
+Write \(\mu,\nu\) for the two averages of unit directions.
+The centered incidence trace estimate in the indicated propositions
+bounds the incident average by
+\(\langle\mu,\nu\rangle+
+ d\sqrt{(1-\|\mu\|^2)(1-\|\nu\|^2)}\).
+If \(A\mu+B\nu=0\), this is at most \(d\). Otherwise project both means
+onto the axis of \(A\mu+B\nu\). Their removed transverse components
+are opposite positive multiples, so this operation increases the
+inner product and both variance factors. The axial coordinates
+satisfy \(Ax+By=\|A\mu+B\nu\|\le c\). If a coordinate is negative,
+set it to zero and reduce the other to maintain this resultant length.
+The objective again does not decrease. This gives the upper bound.
+
+Conversely, start with the zero-mean unit configurations used to attain
+\(d\) in the two propositions. Scale them by \(\sqrt{1-x^2}\) and
+\(\sqrt{1-y^2}\) and lift by \(x\) and \(y\) along the same new
+orthogonal axis. The resultant length is \(Ax+By\) and each incident
+inner product equals the objective. Nonincident point--line distances
+and same-type distances do not expand: negative baseline products
+increase, and all positive new products meet the nonpositive angular
+lower bounds for those pairs. The only possible dilation is at
+incidences, where the angular cosine in the link is \(1/2\).
+This proves sharpness for the stated radii.
+
+For \(0<c<A+B\), the trial \(x=y=c/(A+B)\) gives a value strictly
+larger than \(d\), so neither coordinate is zero at a maximizer.
+If exactly one is one, decreasing it slightly at fixed other
+coordinate improves the objective by a square-root term at linear
+cost. Thus both are in \((0,1)\); the two partial derivatives cannot
+both vanish there, as their equations would give \(d^2=1\).
+The budget is therefore saturated. Along that line the second
+derivative is strictly negative: the two pure second derivatives
+are negative, the mixed one is positive, and the slope is negative.
+This gives uniqueness and strict increase by nested budgets.
+
+For small \(c\), the uniform expansion of the objective is
+\(d+xy-d(x^2+y^2)/2+O(c^4)\). The unique quadratic maximizer
+on the line is
+\((x,y)=c(B+dA,A+dB)/\{d(A^2+B^2)+2AB\}\).
+At the other endpoint put \(a=1-x,b=1-y\), so
+\(Aa+Bb=s\). Uniformly on this line the loss is
+\(a+b-2d\sqrt{ab}+O(s^2)\).
+The least generalized eigenvalue of
+\(\left(\begin{smallmatrix}1&-d\\-d&1\end{smallmatrix}\right)\)
+relative to \(\operatorname{diag}(A,B)\) is the displayed coefficient;
+its minimizing eigenvector can be taken nonnegative.
+\end{proof}
+
 \begin{proposition}[Obstruction surviving vertex deletions]
 \label{prop:median-projective-deletions}
 In a projective-plane link of order \(q\ge2\), retain

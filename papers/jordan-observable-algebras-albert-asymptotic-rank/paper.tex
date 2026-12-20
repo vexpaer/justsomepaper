@@ -4307,6 +4307,118 @@ samples. The angle clamp and all degenerate endpoints were
 included or treated explicitly above.
 \end{proof}
 
+
+\begin{proposition}[Euclidean rank reduction at fixed radial data]
+\label{prop:median-gram-rank}
+Let Euclidean median data consist of \(k\) nonzero radial sites
+with positive radii \(r_i\) and positive weights \(w_i\), and
+weight \(c\ge0\) at the median \(0\).
+Write \(E\) for the weighted unordered pair sum and \(F\) for
+the weighted sum to the median. Keeping all radii and weights,
+one can choose the directions to minimize \(E/F\) in dimension
+\(d\) satisfying
+\[
+ \frac{d(d+1)}2\le
+ \begin{cases}
+ k,&c=0,\\
+ k+1,&c>0.
+ \end{cases}
+\]
+In particular, over all Euclidean dimensions the sharp ratio for
+five unweighted occurrences is the planar one, and the sharp
+ratio for seven unweighted occurrences needs at most three
+dimensions. These reductions do not assert that the reduced
+configurations are spectral.
+\end{proposition}
+
+\begin{proof}
+For \(G\) the Gram matrix of the unit directions, the subgradient
+condition at \(0\) is \(w^T G w\le c^2\). Conversely any positive
+semidefinite \(G\) with this inequality and diagonal \(1\)
+realizes the prescribed median in a Euclidean space.
+For the fixed positive radii, \(F=\sum_i w_i r_i>0\), and
+\[
+ E=cF+\sum_{i<j}w_iw_j
+          \sqrt{r_i^2+r_j^2-2r_ir_jG_{ij}}
+\]
+is concave and continuous in \(G\). It suffices to minimize
+over extreme points of the compact feasible set.
+
+Factor an extreme \(G=V^TV\) with \(V\) of full row rank \(d\) and
+unit columns \(v_i\). If \(c=0\) then \(Vw=0\). If
+\(d(d+1)/2>k\), a nonzero symmetric \(H\) solves the \(k\)
+homogeneous equations \(v_i^THv_i=0\). For sufficiently small
+\(\varepsilon>0\), \(V^T(I\pm\varepsilon H)V\) are distinct
+feasible perturbations with midpoint \(G\); the zero resultant
+is preserved since \(Vw=0\). For \(c>0\) impose also
+\((Vw)^TH(Vw)=0\); the same argument works if
+\(d(d+1)/2>k+1\). This is the real correlation-matrix
+perturbation argument of Li and Tam~\cite{LiTam94} adapted to
+the median constraint. In the unweighted case with a positive
+atom, \(k+1\) is at most the original number of occurrences.
+A zero atom gives \(k\) constraints directly.
+\end{proof}
+
+\begin{corollary}[Two angular parameters for five Euclidean occurrences]
+\label{cor:median-pentagon-parameters}
+For five unweighted Euclidean occurrences with \(F>0\), its
+sharp infimum of \(E/F\) equals that for five unit planar
+directions \(u_i\) with \(\sum_i u_i=0\), and arbitrary radii
+\(r_i\ge0\) with \(\sum_i r_i=1\). The angular search reduces to
+two pair-resultant lengths
+\[
+ p,q\in[0,2],\qquad |p-q|\le1\le p+q.
+\]
+At \(p,q>0\), up to rotation, reflection, and relabeling within
+each pair, these lengths determine all five directions; the
+degenerate \(p q=0\) cases are obtained by closure.
+\end{corollary}
+
+\begin{proof}
+The objective and its infimum in the plane suffice by the
+proposition. In any dimension a zero-radius site assigned an
+arbitrary unit direction is compatible with the median if the
+entire collection of direction vectors sums to zero: its
+unit vector is an allowed subgradient at the origin. For
+\(c\ge2\) zero-radius unweighted occurrences, the disk of radius
+\(c\) consists of sums of \(c\) planar unit vectors. Indeed
+two unit circles sum to the disk of radius \(2\), and adding
+a unit circle to a disk of radius \(R\ge2\) gives the disk of
+radius \(R+1\). Thus one can complete the missing directions to
+zero sum. For \(c=1\), if the active resultant has norm less
+than \(1\), first interpolate its Gram matrix toward the
+all-ones matrix. Along that segment the squared resultant
+increases linearly to \(k^2\), and pair costs are nonincreasing.
+At the first point with resultant norm \(1\), append the
+opposite unit direction. This last step initially takes place
+in unrestricted dimension, after which the same rank argument
+applies to the full \(5\)-direction Gram with zero resultant,
+including zero radii. Hence the infimum in the parametrized
+class is no larger, and every tuple in that class is valid
+median data, giving equality of infima. If desired replace
+zero radii by positive radii tending to zero and renormalize;
+the balanced directions preserve the median.
+
+Set \(s=u_1+u_2,\ t=u_3+u_4\), so \(|s+t|=1\). If \(pq>0\),
+choose \(|s|=p,\ |t|=q\) with
+\(s\cdot t=(1-p^2-q^2)/2\). The two directions of the first
+pair are
+\[
+  \frac{s}{2}\ \pm\ \sqrt{1-p^2/4}\,J\frac{s}{p},
+\]
+where \(J\) is the planar quarter turn; the second pair uses
+\(t,q\) and the last direction is \(-s-t\). The triangle
+conditions on \(p,q\) are exactly feasibility of the relative
+angle. If \(s=0\), fix any unit vector \(e\) perpendicular to
+the given antipodal pair and put \(s=\epsilon e\). Keeping
+\(u_5\) fixed, take \(t=-u_5-s\). Then \(q\to1\), the same
+chord formulas converge to the prescribed directions, and
+\(t\) is nonzero and shorter than \(2\) for small
+\(\epsilon>0\). The case \(t=0\) is symmetric. This reduces
+the search, but does not determine whether the unrestricted
+five-occurrence value improves the three-site benchmark.
+\end{proof}
+
 \section{Bosonic Quantum States, Asymptotic Waring Rank, and SLOCC Irreversibility}
 
 \begin{corollary}[Asymptotic Waring rank and bosonic SLOCC irreversibility]\label{cor:quantum}
@@ -4337,6 +4449,7 @@ The script \texttt{verify\_hybrid\_stabilizers.py} checks the volume factorizati
 The script \texttt{verify\_strengthened.py} bounds logarithms by rational intervals and checks the four nested witnesses and dimensional comparisons exactly. The original octonion and Clifford numerical diagnostics are retained in \texttt{verify\_round17.py}; their previous numerical bounds are superseded. No Lean formalization is claimed.
 
 \begin{thebibliography}{99}
+\bibitem{LiTam94} C.-K.~Li and B.-S.~Tam, \emph{A note on extreme correlation matrices}, SIAM J. Matrix Anal. Appl. \textbf{15} (1994), 903--908, \url{https://people.wm.edu/~cklixx/corr.pdf}.
 \bibitem{AKPFoundations} S.~Alexander, V.~Kapovitch, and A.~Petrunin, \emph{Alexandrov geometry: foundations}, Chapter~9 (hinge comparison and first variation), \url{https://arxiv.org/abs/1903.08539}.
 \bibitem{CGLV21Det} A.~Conner, F.~Gesmundo, J.~M.~Landsberg, and E.~Ventura, \emph{Rank and border rank of Kronecker powers of tensors and Strassen's laser method}, Comput. Complexity \textbf{30} (2021), Theorem 1.3, \url{https://arxiv.org/abs/1909.04785}.
 \bibitem{MilneLAG} J. S. Milne, \emph{Lie algebras, algebraic groups, and Lie groups}, course notes, Chapter I, Sections 8--9, \url{https://jmilne.org/math/CourseNotes/LAG.pdf}.

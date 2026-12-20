@@ -5018,6 +5018,84 @@ the first assertion. For the last bound, at most two errors
 are nonzero, \(R\le M\), and \(\sum_i r_i e_i\le\epsilon M\).
 \end{proof}
 
+\begin{proposition}[Five occurrences on Fano vertex rays]
+\label{prop:median-fano-vertex-rays}
+Let \(X\) be the Euclidean cone on the point--line incidence
+graph of the Fano plane with every edge of angular length
+\(\pi/3\). Suppose five unweighted occurrences are located
+at the cone apex or on the fourteen vertex rays, and their
+geometric median is the apex. Then there is a Euclidean
+configuration with the same median radii and no greater
+pair distances. In particular \(E\ge L_2M\), with \(E\),
+\(M\) and \(L_2\) as in
+Proposition~\ref{prop:median-near-three-directions}.
+Repeated vertex rays and arbitrary positive radii are allowed.
+This does not treat data on the interiors of link edges.
+\end{proposition}
+
+\begin{proof}
+The link has girth six because it is bipartite and any two
+points determine a unique common line. Its cone is CAT(0).
+In angular units of \(\pi/3\), its vertex distances are
+\(0,1,2,3\), with doubled cosines respectively \(2,1,-1,-2\).
+Write \(a_1,\ldots,a_n\) for the off-apex direction multiset,
+with \(c=5-n\) apex occurrences. By first variation,
+\[
+ \sum_{i=1}^n 2\cos\angle(a_i,v)\le 2c
+ \qquad\text{at every vertex }v.
+\]
+The case \(n=0\) is immediate. For \(1\le n\le5\) the
+integer audit accompanying this paper exhausts the 11627
+nonempty multisets, respecting permutations of occurrences.
+Precisely \(14,105,504,1435,1540\) pass the vertex test
+for \(n=1,2,3,4,5\), respectively. In this enumeration
+the vertex test also implies the edge-interior tests:
+on each edge the distance to a fixed link vertex is the
+linear interpolation of the endpoint distances, because they
+differ by precisely one edge length. Hence the cosine sum
+solves \(F''+F=0\); for twice the endpoint sums \(x,y\),
+a positive interior maximum can occur only if
+\(2y>x\) and \(y<2x\), and its square is
+\((x^2+y^2-xy)/3\). The verifier checks it against \(c^2\).
+
+Of the multisets passing the vertex test, there are 33 distinct
+cosine matrices up to relabeling. The supplied exact certificate
+gives for each one a rational positive semidefinite matrix
+\(K\) of order five with diagonal one and row sums zero,
+whose first \(n\) rows and columns dominate the original
+cosine entries. The other \(c\) coordinates are unrestricted
+dummy directions. Verification only uses integer comparisons,
+row sums and all principal minors, with denominators two or
+eight. If \(e_1,\ldots,e_5\) realize \(K\) as a Gram
+matrix, then \(\sum_i e_i=0\), so \(\|\sum_{i\le n}e_i\|\le c\).
+The real configuration uses \(r_i e_i\) for \(i\le n\)
+and \(c\) zero radii. Zero is its median by the Euclidean
+subgradient criterion and its distances contract by the
+cosine law. In particular this covers 812 eligible profiles
+with five distinct non-apex directions. The finite certificate
+is not a claim that arbitrary weighted Fano link data, or
+arbitrary five directions from a CAT(0) link, admit the
+same comparison.
+\end{proof}
+
+\begin{corollary}[Five-point bound at every median for vertex-ray data]
+Any five unweighted occurrences on the vertex rays or the
+apex of the Fano cone satisfy the Euclidean five-point lower
+bound, with distances measured to a geometric median.
+\end{corollary}
+
+\begin{proof}
+The apex case is Proposition~\ref{prop:median-fano-vertex-rays}.
+At every non-apex point the tangent cone is either a plane
+(in a sector interior) or the \(\ell_2\) product of a line
+with a three-ray metric star (on a vertex ray). Indeed exactly
+three Euclidean sectors meet along a vertex ray, and locally
+their common ray is a straight line. The sector and product
+comparison gives the bound at such a median by
+Propositions~\ref{prop:median-cone-surface-transfer}
+and~\ref{prop:median-product-wedge}.
+\end{proof}
+
 \begin{proposition}[Two tight clusters in every odd order]
 \label{prop:median-odd-tight-clusters}
 Let \(2m+1\) unit Euclidean directions sum to zero, \(m\ge2\),

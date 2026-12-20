@@ -5096,9 +5096,9 @@ Propositions~\ref{prop:median-cone-surface-transfer}
 and~\ref{prop:median-product-wedge}.
 \end{proof}
 
-\begin{proposition}[Six to ten occurrences on Fano vertex rays]
+\begin{proposition}[Six to eleven occurrences on Fano vertex rays]
 \label{prop:median-fano-six-seven}
-Let six, seven, eight, nine or ten equal-weight occurrences lie on the vertex
+Let six, seven, eight, nine, ten or eleven equal-weight occurrences lie on the vertex
 rays or apex of the Fano cone. For any chosen geometric median,
 there is a Euclidean configuration with the same distances
 to the median and no larger pair distances, with zero a
@@ -5109,7 +5109,7 @@ arbitrary; this does not allow data on open link edges.
 \begin{proof}
 If the chosen median is not the apex, use the planar or
 line--tripod tangent comparison as in the preceding
-corollary. At the apex let \(N\in\{6,7,8,9,10\}\) be the total
+corollary. At the apex let \(N\in\{6,7,8,9,10,11\}\) be the total
 number and \(c=N-n\) the number at the apex. The integer
 vertex and edge-interior tests in the proof of
 Proposition~\ref{prop:median-fano-vertex-rays} apply with
@@ -5121,24 +5121,31 @@ the remaining vertex sums are no greater, but the
 midpoint cosine sum is \(2\sqrt3>3\).
 
 The accompanying exact audit enumerates all
-\(38759\), \(116279\), \(319769\), \(817189\), and \(1961255\) nonempty
+\(38759\), \(116279\), \(319769\), \(817189\), \(1961255\), and \(4457399\) nonempty
 multisets of at most \(N\) vertex rays, respectively. It
 checks the \(336\) incidence symmetries (including
 point--line duality) directly on the BFS distance array.
-It replays one integer-scaled, centered positive
+It replays a centered positive
 semidefinite Gram matrix for each of the \(109\), \(262\),
-\(678\), \(1585\), and \(3706\) passing orbit representatives,
-covering \(13706\), \(43920\), \(130748\), \(352494\), and \(893671\)
+\(678\), \(1585\), \(3706\), and \(8144\) passing orbit representatives,
+covering \(13706\), \(43920\), \(130748\), \(352494\), \(893671\), and \(2117411\)
 compatible multisets. The edge test excludes \(21\),
-\(84\), \(420\), and \(1092\) additional multisets at total counts
-seven, eight, nine and ten, respectively, after they pass
+\(84\), \(420\), \(1092\), and \(3780\) additional multisets at total counts
+seven through eleven, respectively, after they pass
 the vertex test.
 
-For clarity, every replayed \(N\)-by-\(N\) matrix has
-the same positive entry \(q\) on the diagonal, zero
-row sums and a nonnegative quadratic form, verified by
-exact fraction-free Schur complements (a zero pivot
-must have a zero remaining row). Its first \(n\)
+For clarity, each replayed matrix has one positive diagonal value
+\(q\), and its extension to the occurrence list is centered.
+The rational matrices are verified by exact fraction-free Schur
+complements (a zero pivot must have a zero remaining row).
+For the eleven-occurrence representative
+\((0,0,1,3,6,7,8,9,10,11,12)\) in the audit's vertex labeling,
+we use a rank-five certificate over \(\mathbb{Q}(\sqrt{193})\)
+with diagonal \(48\) on the ten distinct rays, and verify all
+coefficients of \(\det(tI+G)\) are nonnegative by Newton identities.
+As \(G\) is real symmetric, a negative eigenvalue would produce a
+positive root, which is impossible. Repeated rays duplicate its
+corresponding row and column in the occurrence Gram matrix. Its first \(n\)
 coordinates dominate \(q\) times the occupied cosine
 matrix. Dividing by \(q\), let \(e_i\) realize the
 unit-diagonal Gram. Since \(\sum_{i\le N}e_i=0\),
@@ -5146,12 +5153,12 @@ the norm of the occupied sum is at most \(c\).
 Taking \(r_i e_i\) on occupied directions and putting
 the other \(c\) occurrences at zero yields the required
 contraction and the Euclidean subgradient criterion.
-The audit verifies the supplied integers; no numerical
-optimization step is part of the proof.
+The audit verifies the supplied integers and exact quadratic-ring entries;
+no numerical optimization step is part of the proof.
 \end{proof}
 
 Together with the five-occurrence result this covers all
-positive counts through ten: duplicate every occurrence
+positive counts through eleven: duplicate every occurrence
 uniformly to handle counts two, three and four using six
 or eight, then keep one comparison copy per occurrence
 (the contraction forces duplicate images to coincide).
@@ -5180,7 +5187,7 @@ no such comparison at any positive radii.
 \begin{proof}
 Away from the apex use the same planar or line--tripod tangent
 comparison as in Proposition~\ref{prop:median-fano-six-seven}.
-Counts through ten were proved above, including multisets. For the
+Counts through eleven were proved above, including multisets. For the
 separate distinct-support audit at counts ten, eleven,
 twelve, and thirteen, the accompanying audit checks all
 \(1001,364,91,14\) distinct supports by partitioning them

@@ -85,6 +85,68 @@ def psd(matrix):
         divisor = p
     return True
 
+def verify_eleven_quadratic():
+    """Exact Q(sqrt(193)) certificate for the one nonrational fixture supplied."""
+    a = (0, 0, 1, 3, 6, 7, 8, 9, 10, 11, 12)
+    vertices = tuple(sorted(set(a)))
+    q = 48
+    m = [
+        [(48, 0), (-76, 4), (-76, 4), (-76, 4), (20, -4), (24, 0), (20, -4), (24, 0), (20, -4), (24, 0)],
+        [(-76, 4), (48, 0), (253, -19), (253, -19), (24, 0), (-69, 3), (-336, 24), (24, 0), (24, 0), (-69, 3)],
+        [(-76, 4), (253, -19), (48, 0), (253, -19), (24, 0), (24, 0), (24, 0), (-69, 3), (-336, 24), (-69, 3)],
+        [(-76, 4), (253, -19), (253, -19), (48, 0), (-336, 24), (-69, 3), (24, 0), (-69, 3), (24, 0), (24, 0)],
+        [(20, -4), (24, 0), (24, 0), (-336, 24), (48, 0), (27, -3), (85, -5), (27, -3), (85, -5), (-24, 0)],
+        [(24, 0), (-69, 3), (24, 0), (-69, 3), (27, -3), (48, 0), (27, -3), (-6, 0), (-24, 0), (-6, 0)],
+        [(20, -4), (-336, 24), (24, 0), (24, 0), (85, -5), (27, -3), (48, 0), (-24, 0), (85, -5), (27, -3)],
+        [(24, 0), (24, 0), (-69, 3), (-69, 3), (27, -3), (-6, 0), (-24, 0), (48, 0), (27, -3), (-6, 0)],
+        [(20, -4), (24, 0), (-336, 24), (24, 0), (85, -5), (-24, 0), (85, -5), (27, -3), (48, 0), (27, -3)],
+        [(24, 0), (-69, 3), (-69, 3), (24, 0), (-24, 0), (-6, 0), (27, -3), (-6, 0), (27, -3), (48, 0)],
+    ]
+    def add(x, y):
+        return (x[0] + y[0], x[1] + y[1])
+    def scale(x, k):
+        return (x[0] * k, x[1] * k)
+    def mul(x, y):
+        return (x[0] * y[0] + 193 * x[1] * y[1], x[0] * y[1] + x[1] * y[0])
+    def pos(x):
+        r, s = x
+        if r >= 0 and s >= 0:
+            return True
+        if r < 0 and s < 0:
+            return False
+        return r*r >= 193*s*s if r >= 0 else 193*s*s >= r*r
+    def tally(xs):
+        w = (0, 0)
+        for x in xs:
+            w = add(w, x)
+        return w
+    n = len(m)
+    assert compatible(a, 11) and n == len(vertices)
+    for i in range(n):
+        assert m[i][i] == (q, 0)
+        assert tally(scale(m[i][j], a.count(vertices[j])) for j in range(n)) == (0, 0)
+        for j in range(i + 1, n):
+            assert m[i][j] == m[j][i]
+            assert pos(add(scale(m[i][j], 2), (-q * COS2[D[vertices[i]][vertices[j]]], 0)))
+    # The coefficients of det(t I + m) are nonnegative. Since m is
+    # symmetric over the reals, this excludes every negative eigenvalue.
+    power = [[(int(i == j), 0) for j in range(n)] for i in range(n)]
+    traces = [(0, 0)]
+    for k in range(1, n + 1):
+        power = [[tally(mul(power[i][l], m[l][j]) for l in range(n))
+                  for j in range(n)] for i in range(n)]
+        traces.append(tally(power[i][i] for i in range(n)))
+    elementary = [(1, 0)]
+    for k in range(1, n + 1):
+        v = tally(scale(mul(elementary[k-j], traces[j]), (-1)**(j-1))
+                  for j in range(1, k+1))
+        assert all(x % k == 0 for x in v)
+        elementary.append(tuple(x // k for x in v))
+        assert pos(elementary[-1])
+    assert max(i for i, x in enumerate(elementary) if x != (0, 0)) == 5
+    return a
+
+
 def verify(n, table):
     cert = set()
     largest = max(table, key=lambda r: (r[1], r[0]))
@@ -107,11 +169,17 @@ def verify(n, table):
                    for i, j in combinations(range(len(a)), 2))
         cert.add(a)
 
-    seen = set()
+    if n == 11:
+        extra = verify_eleven_quadratic()
+        assert extra not in cert
+        cert.add(extra)
+
+    total_seen = 0
     accepted = Counter()
     edge_rejected = 0
     covered = set()
     for k in range(1, n + 1):
+        seen = set()
         for a in combinations_with_replacement(V, k):
             if a in seen:
                 continue
@@ -124,14 +192,16 @@ def verify(n, table):
                 covered.add(a)
             elif compatible(a, n, check_edges=False):
                 edge_rejected += len(orbit)
-    assert len(seen) == comb(14 + n, n) - 1
+        total_seen += len(seen)
+    assert total_seen == comb(14 + n, n) - 1
     assert cert == covered
-    assert (len(seen), sum(accepted.values()), edge_rejected, len(cert)) == {
+    assert (total_seen, sum(accepted.values()), edge_rejected, len(cert)) == {
         6: (38759, 13706, 0, 109), 7: (116279, 43920, 21, 262), 8: (319769, 130748, 84, 678),
         9: (817189, 352494, 420, 1585),
-        10: (1961255, 893671, 1092, 3706)
+        10: (1961255, 893671, 1092, 3706),
+        11: (4457399, 2117411, 3780, 8144)
     }[n]
-    print(n, len(seen), sum(accepted.values()), sorted(accepted.items()),
+    print(n, total_seen, sum(accepted.values()), sorted(accepted.items()),
           edge_rejected, len(cert))
 
 if __name__ == "__main__":
@@ -143,5 +213,7 @@ if __name__ == "__main__":
     records.update(additional)
     with gzip.open(Path(__file__).with_name("fano_ten_vertex_grams.json.gz"), "rt") as stream:
         records["10"] = json.load(stream)
+    with gzip.open(Path(__file__).with_name("fano_eleven_vertex_grams.json.gz"), "rt") as stream:
+        records["11"] = json.load(stream)
     for n, table in sorted(records.items()):
         verify(int(n), table)

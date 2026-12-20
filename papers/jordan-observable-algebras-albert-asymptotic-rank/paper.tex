@@ -5392,6 +5392,133 @@ geometric-median condition at zero.
 \end{proof}
 
 
+\begin{proposition}[Apex weight and dilation on the moving Fano family]
+\label{prop:median-fano-matching-dilation}
+Use the directions of Proposition~\ref{prop:median-fano-matching-motion},
+with weight \(w_p>0\) on each point-side occurrence and \(w_l>0\)
+on each line-side occurrence. The apex, with or without an
+atom there, is always a geometric median. Suppose the radii
+are \(R>0\) on the point side and \(S>0\) on the line side.
+For allowed squared dilation \(\lambda\ge1\), put
+\[
+ d_0=\frac{\sqrt2}{3},\qquad U=\frac{R^2+S^2}{2RS},
+ \qquad t=\lambda\frac{M+2F}{3}-(\lambda-1)U ,
+\]
+where \(M,F\) are the matched and forward cosines of the
+preceding proof. The least apex weight for a radius-preserving
+Euclidean comparison taking the apex to a median is zero
+for \(t\le d_0\). Otherwise it is
+\[
+ \begin{gathered}
+ 7\min_{h\le m\le h/t}\{w_p m+w_l n_t(m)\},
+ \qquad h=\sqrt{\frac{t^2-d_0^2}{1-d_0^2}},\\
+ n_t(m)=\frac{tm-d_0\sqrt{(1-m^2)(A_m-t^2)}}{A_m},
+ \qquad A_m=m^2+d_0^2(1-m^2).
+ \end{gathered}
+\]
+For equal weights \(w_p=w_l=w\) this is
+\(14w\sqrt{(t-d_0)/(1-d_0)}\) when \(t>d_0\).
+In particular, with equal weights and apex weight \(c\),
+the least squared dilation is
+\[
+ \max\left\{1,\frac{U-H}{U-(M+2F)/3}\right\},
+ \qquad
+ H=d_0+(1-d_0)\min\{1,c/(14w)\}^{2}.
+\]
+For arbitrary positive radii, taking \(U=1\) in all these
+statements gives the sharp uniform guarantee.
+\end{proposition}
+
+\begin{proof}
+The effective sine-interpolated weights on point and line
+vertices are respectively \(aw_p+bw_l\) and \(bw_p+aw_l\);
+both are positive. The same-type cosine row sum is \(-2\)
+and the cross-type sum is \(-5/2\) at vertices, so the
+directional sums are negative everywhere as in the preceding
+proof. This proves the apex assertion.
+
+Set \(M'=\lambda M-(\lambda-1)U\) and define \(F'\)
+in the same way. The cosine law requires these lower bounds
+on the corresponding cross dots. If \((M+2F)/3\le d_0\),
+the preceding centered Gram works: the two type resultants
+vanish separately. If \((M+2F)/3>d_0\) but \(t\le d_0\),
+one may use the smaller dilation with \(t=d_0\).
+At that endpoint \(M'+2F'=\sqrt2\),
+\(M'\ge d_0\) since \(M'\ge F'\), and
+\(M'\le M<2-\sqrt2<1/\sqrt2\), using
+\(ab/2+b^2<1/2-d_0\).
+The preceding circulant construction applies to this
+\(M'\), with \(x\ge-1/6\), and attains both requirements.
+Its same-type, reverse and nonincident lower bounds remain
+valid even without relaxing them. Again both type means are
+zero.
+
+Now let \(t>d_0\); necessarily \(t\le1/2\).
+For any comparison write \(m,n\) for the norms of
+the point and line means and \(g\) for their dot product.
+The incidence norm bound after subtracting those two means
+gives
+\[
+ g\ge t-d_0\sqrt{(1-m^2)(1-n^2)}>0,\qquad g\le mn .
+\]
+In particular
+\(f(m,n)=mn+d_0\sqrt{(1-m^2)(1-n^2)}\ge t\).
+The squared resultant divided by \(49\) is at least
+\[
+ w_p^2m^2+w_l^2n^2+
+    2w_pw_l\bigl(t-d_0\sqrt{(1-m^2)(1-n^2)}\bigr).
+\]
+This lower bound is increasing in each argument.
+Maximizing \(f\) in either one of its variables shows that
+\(m,n\ge h\). The points \((h,h/t)\) and \((h/t,h)\)
+are feasible at equality, by the equality condition in
+Cauchy--Schwarz. Thus a point with either argument above
+\(h/t\) is dominated by the appropriate corner.
+For each \(m\in[h,h/t]\), \(f(m,h/t)\ge t\), since at
+fixed \(h/t\) the maximizing argument is at least \(h/t\).
+The smallest feasible \(n\) is therefore the smaller root of
+\((t-mn)^2=d_0^2(1-m^2)(1-n^2)\).
+There is no sign ambiguity on this rectangle:
+\((h/t)^2\le1/7\) and \(t>d_0>1/7\).
+Solving gives \(n_t(m)\) above, and there the lower bound on
+the resultant is \(7(w_pm+w_ln)\).
+
+For attainment fix any such boundary pair and let
+\(s=\sqrt{(1-m^2)(1-n^2)}\).
+Add a shared orthogonal axis of components \(m\) on the
+point side and \(n\) on the line side to a centered circulant
+comparison. Its residual squared norms are \(1-m^2,1-n^2\).
+For the centered comparison use
+\(\widehat M=(M'-mn)/s\), \(\widehat F=(F'-mn)/s\).
+The boundary equality implies
+\(\widehat M+2\widehat F=\sqrt2\), and
+\(\widehat M\ge d_0\) because \(M'\ge F'\).
+Moreover \(s\ge6/7\) and
+\(\widehat M\le(7/6)M<(7/6)(2-\sqrt2)<1/\sqrt2\).
+Use the preceding circulant Gram with this matched dot.
+It attains \(\widehat F\) as well, with same-type dots
+at least \(-1/2\), reverse dots at least \(-1/2\), and
+nonincident dots at least \(-1\). Adding nonnegative
+same-axis terms and using transverse scale factors at most
+one preserves these three lower bounds. The two centered
+parts have zero mean, so the full weighted resultant has
+norm \(7(w_pm+w_ln)\). This proves the formula.
+
+When \(w_p=w_l\), write the overall mean as
+\(\bar z=(\bar u+\bar v)/2\). The incidence bound is at
+most \(d_0+(1-d_0)\|\bar z\|^2\) by the same
+arithmetic--geometric mean estimate as for the
+vertex-support dilation. Equality is achieved with
+\(m=n=\sqrt{(t-d_0)/(1-d_0)}\) on the boundary above.
+The condition \(t\le H\) now gives the claimed least
+\(\lambda\). Finally, for arbitrary radii every pair
+has \((r_i^2+r_j^2)/(2r_i r_j)\ge1\), so each cosine
+lower bound for a given dilation is no larger than in the
+all-equal-radius case. That case provides the matching
+uniform lower bound, also when two directions coincide.
+\end{proof}
+
+
 \begin{proposition}[Weighted projective-plane vertex obstruction]
 \label{prop:median-projective-weighted}
 Let the link be the incidence graph of any projective plane

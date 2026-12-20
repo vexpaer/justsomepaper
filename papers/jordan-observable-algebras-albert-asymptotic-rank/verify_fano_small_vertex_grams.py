@@ -147,6 +147,25 @@ def verify_eleven_quadratic():
     return a
 
 
+def char_nonnegative(m):
+    # Independent of the fraction-free Schur test: use Newton identities
+    # on det(t I + m), plus symmetry, to exclude negative eigenvalues.
+    n = len(m)
+    power = [[int(i == j) for j in range(n)] for i in range(n)]
+    traces = [0]
+    for k in range(1, n + 1):
+        power = [[sum(x * y for x, y in zip(row, col)) for col in zip(*m)]
+                 for row in power]
+        traces.append(sum(power[i][i] for i in range(n)))
+    e = [1]
+    for k in range(1, n + 1):
+        a = sum((-1)**(j-1) * e[k-j] * traces[j] for j in range(1, k+1))
+        q, r = divmod(a, k)
+        assert not r
+        e.append(q)
+    return min(e) >= 0
+
+
 def verify(n, table):
     cert = set()
     largest = max(table, key=lambda r: (r[1], r[0]))
@@ -160,11 +179,8 @@ def verify(n, table):
         assert all(m[i][i] == q and sum(m[i]) == 0 for i in range(n))
         assert all(m[i][j] == m[j][i] for i, j in combinations(range(n), 2))
         assert psd(m)
-        # Independently check all principal minors of the largest
-        # scaled certificate in each table by Laplace expansion.
         if (a, q) == cross_check:
-            assert all(det(m, ix) >= 0 for k in range(1, n + 1)
-                       for ix in combinations(range(n), k))
+            assert char_nonnegative(m)
         assert all(2 * m[i][j] >= q * COS2[D[a[i]][a[j]]]
                    for i, j in combinations(range(len(a)), 2))
         cert.add(a)
@@ -174,6 +190,17 @@ def verify(n, table):
         assert extra not in cert
         cert.add(extra)
 
+    if n == 12:
+        from verify_fano_distinct_vertex_grams import verify_quadratic_certificate
+        extra = (0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 13)
+        assert compatible(extra, 12) and extra not in cert
+        verify_quadratic_certificate(extra)
+        cert.add(extra)
+
+    # Four bits per multiplicity suffice here. Among tuples of the
+    # same length, lexicographic minimum has maximal packed counts.
+    radix = tuple(1 << (4*(13-i)) for i in V)
+    group = tuple(tuple(radix[p[i]] for i in V) for p in A)
     total_seen = 0
     accepted = Counter()
     edge_rejected = 0
@@ -181,10 +208,11 @@ def verify(n, table):
     for k in range(1, n + 1):
         seen = set()
         for a in combinations_with_replacement(V, k):
-            if a in seen:
+            packed = sum(radix[i] for i in a)
+            if packed in seen:
                 continue
-            orbit = {tuple(sorted(p[i] for i in a)) for p in A}
-            assert a in orbit and a == min(orbit) and seen.isdisjoint(orbit)
+            orbit = {sum(p[i] for i in a) for p in group}
+            assert packed == max(orbit) and seen.isdisjoint(orbit)
             seen.update(orbit)
             if compatible(a, n):
                 accepted[k] += len(orbit)
@@ -199,7 +227,8 @@ def verify(n, table):
         6: (38759, 13706, 0, 109), 7: (116279, 43920, 21, 262), 8: (319769, 130748, 84, 678),
         9: (817189, 352494, 420, 1585),
         10: (1961255, 893671, 1092, 3706),
-        11: (4457399, 2117411, 3780, 8144)
+        11: (4457399, 2117411, 3780, 8144),
+        12: (9657699, 4772679, 8484, 17522)
     }[n]
     print(n, total_seen, sum(accepted.values()), sorted(accepted.items()),
           edge_rejected, len(cert))
@@ -215,5 +244,7 @@ if __name__ == "__main__":
         records["10"] = json.load(stream)
     with gzip.open(Path(__file__).with_name("fano_eleven_vertex_grams.json.gz"), "rt") as stream:
         records["11"] = json.load(stream)
+    with gzip.open(Path(__file__).with_name("fano_twelve_vertex_grams.json.gz"), "rt") as stream:
+        records["12"] = json.load(stream)
     for n, table in sorted(records.items()):
         verify(int(n), table)

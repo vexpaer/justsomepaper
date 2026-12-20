@@ -102,3 +102,5 @@ The affine parallel-class classification and incomplete-support obstruction exte
 2026-12-20 order-two apex reassessment: two exact capped-variance interpolation laws cover the exceptional affine supports, with distinct equal-mass branches. This does not change unrestricted CAT(0)/spectral bounds, tensor ranks, or Lean evidence. The v1.3 anchors remain **E / 82** (22/20/14/15/6/5).
 
 2026-12-20 deletion reassessment: the universal three-deletion threshold is sharp in the order-three link. Exact deletion-orbit comparisons/refutations strengthen the incomplete-support result, but do not change the tensor claims, unrestricted comparison bounds, or Lean evidence. The v1.3 anchors remain **E / 82** (22/20/14/15/6/5).
+
+2026-12-21 projective-deletion and affine-boundary reassessment: exact six-deletion certificates extend the order-three classification, and a projection argument gives an explicit obstruction when adding a line to four complete affine classes. No change to the tensor conclusions, unrestricted comparison theorems, or Lean evidence. The v1.3 anchors remain **E / 82** (22/20/14/15/6/5).

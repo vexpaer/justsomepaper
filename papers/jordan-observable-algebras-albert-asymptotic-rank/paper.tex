@@ -5739,6 +5739,81 @@ Deletion of any \(m\) terms increases it by at most \(m\),
 so the apex remains a median for \(m\le3\) when \(q=3\).
 \end{proof}
 
+\begin{proposition}[One extra line beyond four affine classes]
+\label{prop:extra-affine-line}
+In an affine-plane link of order \(q\ge4\), retain all \(q^2\)
+point rays and four complete parallel classes, with weight
+\(\alpha>0\) on each point and \(\beta>0\) on each original line.
+Suppose that a line outside these four classes, other than the
+line at infinity, receives positive weight. Let \(m\) be the total
+weight of all additional directions and \(c\) the apex atom.
+A radius-preserving nonexpanding comparison centered at the
+apex necessarily satisfies
+\[
+ m+c\ \ge\ q\sqrt{\alpha\beta}
+   \sqrt{\frac{2}{1+\sqrt{1-1/(4q)}}}
+ \ >\ q\sqrt{\alpha\beta}.
+\]
+In particular, for unit original weights, a single extra line
+with weight in \((0,q]\) and no atom makes comparison impossible
+at its apex median, for arbitrary positive radii.
+If the original and extra radii are all equal and
+\(B=(m+c)/\sqrt{\alpha\beta}<q\), every centered comparison
+of dilation \(\lambda\) also satisfies
+\[
+ \lambda^2-1\ \ge\ 4q+1-\sqrt{(4q+1)^2-1+(B/q)^2}.
+\]
+\end{proposition}
+\begin{proof}
+Let \(X,Y\) be the matrices of unit image vectors for the original
+points and original lines, and write \(U,V\) for their sums.
+Centering gives \(\|\alpha U+\beta V\|\le m+c\).
+Thus \(U\cdot V\le B^2/4\) by the parallelogram identity.
+The point-by-line incidence matrix \(N\) has row sum four and
+column sum \(q\); on centered vectors its operator norm is
+\(\sqrt q\), since \(N^{\mathsf T}N\) has diagonal blocks
+\(qI\) and all-one off-diagonal blocks.
+Let \(L\) be the squared Frobenius norm of the projection of
+\(X\) onto \(\ker N^{\mathsf T}\) together with the constant
+direction. Subtracting the means in the incidence trace, then
+applying Cauchy--Schwarz on the nonconstant image of \(N\), gives
+\[
+ \sum_{p\in\ell\,,\ \ell\ \mathrm{original}} u_p\cdot v_\ell
+ \le U\cdot V/q+2q^2\sqrt{1-L/q^2}.
+\]
+Here the constant contribution is \(U\cdot V/q\), and the
+centered line-list norm is at most \(\sqrt{4q}\).
+For the extra line, its indicator on affine points lies in
+the sum of the constant space and \(\ker N^{\mathsf T}\):
+each original line meets it once, and subtracting
+\(\mathbf 1/q\) from its indicator gives a vector annihilated
+by \(N^{\mathsf T}\). This indicator has squared norm \(q\).
+The unit image \(w\) of the extra line therefore has
+\(\sum_{p\text{ on extra line}}w\cdot u_p\le\sqrt{qL}\).
+Each of these \(q\) incident dots is at least \(1/2\), so
+\(L\ge q/4\). The base incidence sum is at least \(2q^2\).
+Combining the bounds gives
+\(B^2\ge8q^3(1-\sqrt{1-1/(4q)})\), as claimed.
+
+For the median assertion, the full uniform projective-link
+cosine sum on every edge is at most \(-(q^2-1)\).
+The original support omits \(q^2-2q+2\) vertices of that link.
+Adding a line of weight \(m\in(0,q]\), the total change of
+weights from full support is at most
+\(q^2-2q+1+|m-1|\), which is strictly less than \(q^2-1\) for
+\(q\ge4\). Each angular cosine has absolute value at most one,
+so the apex criterion follows.
+
+Finally, let \(\delta=\lambda^2-1\). For equal radii an incident
+dot is at least \((1-\delta)/2\). It is enough to treat
+\(\delta<1\), since the asserted lower bound is below one.
+The extra line then requires \(L\ge q(1-\delta)^2/4\).
+The base trace has lower bound \(2q^2(1-\delta)\); using
+\(\sqrt{1-z}\le1-z/2\) in its upper bound gives
+\((1-\delta)^2\le8q\delta+(B/q)^2\).
+Solving this quadratic gives the stated bound.
+\end{proof}
+
 \begin{theorem}[Sharp deletion threshold and order-three certificates]
 The three-deletion guarantee of Proposition~\ref{prop:median-projective-deletions}
 is sharp: deleting the four points on one line permits a centered
@@ -5748,12 +5823,14 @@ deletions in \(\mathrm{PG}(2,3)\), nine deletion classes
 (3,848 subsets) admit comparison. For exactly five deletions,
 the complete classification is seven obstructed classes
 (17,316 labeled subsets) and 21 comparable classes (48,464 subsets).
+For exactly six deletions, six classes obstruct (11,934 labeled
+subsets) and 66 compare (218,296 subsets).
 The center is the apex and all retained vertices have unit weights;
 the assertions are independent of their positive radii.
 \end{theorem}
 \begin{proof}
 The uniform directional cosine estimate from the previous proof
-remains strictly negative after at most five deletions, so the apex
+remains strictly negative after at most six deletions, so the apex
 is a median throughout. To prove sharpness directly, remove the four
 points of the infinity line. Use the orthogonal class-simplex
 comparison for the nine affine points and twelve affine lines
@@ -5791,7 +5868,10 @@ The certificate data and \texttt{verify\_projective\_order3\_deletions.py}
 reproduce the labeled counts without an optimization solver.
 For example, the deletion representative with zero-based point
 labels \(0,1,4,8\) has a comparison certificate with denominator
-24 and Gram rank five.
+24 and Gram rank five. The six-deletion representative with labels
+\(0,1,2,13,17,18\) has a rank-five certificate over \(\mathbb Q(\sqrt3)\);
+its Schur pivots and lower bounds are checked by exact quadratic-field
+arithmetic in the same replay.
 \end{proof}
 
 \begin{proposition}[Two tight clusters in every odd order]

@@ -93,25 +93,55 @@ def check_obstruction(c):
     S = [[Q[i][j]-Q[i][-1]-Q[-1][j]+Q[-1][-1] for j in range(n-1)] for i in range(n-1)]
     assert psd(S,strict=True)
 
+def add(x,y):return (x[0]+y[0],x[1]+y[1])
+def sub(x,y):return (x[0]-y[0],x[1]-y[1])
+def mul(x,y):return (x[0]*y[0]+3*x[1]*y[1],x[0]*y[1]+x[1]*y[0])
+def div(x,y):r=y[0]**2-3*y[1]**2;return mul(x,(y[0]/r,-y[1]/r))
+def sign(x):
+ a,b=x
+ if not a:return (b>0)-(b<0)
+ if not b or (a>0)==(b>0):return 1 if a>0 else -1
+ return (1 if a>0 else -1)*(1 if a*a>3*b*b else -1)
+z=(F(0),F(0))
+
+def check_quadratic(t):
+    L=sorted(set(V)-set(t['deleted']));n=len(L)
+    G=[[z if i!=j else (F(1),F(0)) for j in range(n)] for i in range(n)]
+    for (i,j),v in zip(combinations(range(n),2),t['coeffs'],strict=True):
+     val=tuple(map(F,v)); assert sign(sub(val,(F(floor2(L[i],L[j]),2),F(0))))>=0
+     G[i][j]=G[j][i]=val
+    from functools import reduce
+    assert all(reduce(add,row,z)==z for row in G)
+    rank=0
+    for i in range(n):
+     b=G[i][i];assert sign(b)>=0
+     if b==z:
+      assert all(G[i][j]==z for j in range(i+1,n));continue
+     rank+=1
+     for j in range(i+1,n):
+      for k in range(j,n): G[j][k]=sub(G[j][k],div(mul(G[i][j],G[i][k]),b))
+    assert rank==5
+
 def check():
     for p in generators:
         assert sorted(p)==list(V)
         assert all(floor2(i,j)==floor2(p[i],p[j]) for i,j in combinations(V,2))
     J = json.loads(Path(__file__).with_name('projective_order3_deletion_certificates.json').read_text())
-    for m in (4, 5):
+    for m in (4, 5, 6):
         reps = dict(orbits(m))
         uses = {}
-        for lab,func in [('compare',check_comparison),('obstruct',check_obstruction)]:
+        for lab,func in [('compare',check_comparison),('obstruct',check_obstruction),('alg',check_quadratic)]:
             uses[lab] = []
-            for c in J[str(m)][lab]:
+            for c in J[str(m)].get(lab,[]):
                 d = tuple(c['deleted'])
                 assert d in reps and not any(d in a for a in uses.values())
                 func(c)
                 uses[lab].append(d)
-        missing=sorted(set(reps)-set(uses['compare'])-set(uses['obstruct']))
-        assert missing == [tuple(x) for x in J[str(m)].get('missing',[])]
+        missing=sorted(set(reps)-set(uses['compare'])-set(uses['obstruct'])-set(uses['alg']))
+        assert not missing
+        assert (len(reps),len(uses['obstruct']),sum(reps[d] for d in uses['obstruct'])) == {4:(15,9,11102),5:(28,7,17316),6:(72,6,11934)}[m]
         print(m, 'orbits',len(reps), 'subsets',sum(reps.values()),
-            'compare',len(uses['compare']),sum(reps[d] for d in uses['compare']),
+            'compare',len(uses['compare'])+len(uses['alg']),sum(reps[d] for d in uses['compare']+uses['alg']),
             'obstruct',len(uses['obstruct']),sum(reps[d] for d in uses['obstruct']), 'missing',missing)
 if __name__ == '__main__':
     check()

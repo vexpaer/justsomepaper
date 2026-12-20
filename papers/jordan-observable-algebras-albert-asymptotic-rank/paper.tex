@@ -5600,6 +5600,112 @@ relative to \(\operatorname{diag}(A,B)\) is the displayed coefficient;
 its minimizing eigenvector can be taken nonnegative.
 \end{proof}
 
+\begin{proposition}[Sharp interpolation on the order-two affine supports]
+\label{prop:median-affine-order-two}
+For the order-two support of Proposition~\ref{prop:median-affine-dilation}
+with \(k=2\) or \(3\), let \(A,B>0\) again be the point and line
+totals and \(c\ge0\) the apex mass. Put \(g(s)=\min(1-s^2,3/4)\).
+Among centered, radius-preserving nonexpanding comparisons, the
+optimal minimum incident inner product is the maximum, subject to
+\(0\le x,y\le1\) and \(Ax+By\le c\), of
+\[
+ F_2(x,y)=xy+\sqrt{g(x)g(y)/2},\qquad
+ F_3(x,y)=xy+\sqrt{(1-x^2)g(y)/3},
+\]
+respectively. The maximum is one for \(c\ge A+B\).
+For \(0<c<A+B\) it is attained at a unique point on \(Ax+By=c\);
+this angular comparison never expands any distances.
+
+If \(A=B\), put \(u=c/A\) and \(\rho=\min(1,u/2)\).
+For \(k=2\) the exact value is \(\rho^2+g(\rho)/\sqrt2\).
+For \(k=3\), let \(\xi\) be the unique root in \((0,1/2)\) of
+\(1/2=\xi+\xi/(2\sqrt{1-\xi^2})\). The optimizing pair is:
+\[
+ \begin{cases}
+ (x,u-x),\quad u=2x+x/(2\sqrt{1-x^2})
+     & (0\le u\le \xi+1/2),\\
+ (u-1/2,\,1/2) & (\xi+1/2\le u\le1),\\
+ (\rho,\rho)&(u\ge1).
+ \end{cases}
+\]
+\end{proposition}
+
+\begin{proof}
+With two classes the occupied incidence graph is the alternating
+eight-cycle. In each of its two four-cycles of one vertex type,
+split the vector list into its constant, opposite-pair
+antisymmetric, and alternating components. Between types, the
+incidence operator is the cyclic sum of two shifts. Its
+alternating component vanishes, and on the opposite-pair
+antisymmetric subspace it has singular value \(\sqrt2\), compared
+with the constant singular value two. The mean squared norms of
+the antisymmetric projections are at most \(3/4\): each vector
+pair at opposite positions has ambient link cosine \(-1/2\),
+and its squared half-difference is at most \(3/4\) in any
+nonexpanding comparison. They are also at most one minus
+the squared mean norm on their respective lists.
+With three classes, the affine contrast norm of
+Proposition~\ref{prop:median-affine-dilation} applies, but the
+line contrast energy is at most \(3/4\) by the same half-difference
+bound on each parallel pair. The point contrast has no such cap.
+
+In either case take the two means' inner product plus the
+appropriate contrast estimate. Project the means on their weighted
+resultant and remove any negative axial coordinate as in
+Proposition~\ref{prop:building-unequal-mass-dilation}. This never
+decreases the contrast bounds or the inner product. Conversely,
+for two classes, give each type an orthogonal-axis mean \(x\) or
+\(y\), and an antisymmetric part of squared length \(g(x)\) or
+\(g(y)\) in a common plane: the square directions are stepped
+by \(\pi/2\) on each type, with the line square rotated
+by \(\pi/4\) relative to the point square. Assign the remaining
+energy \(1-x^2-g(x)\), or \(1-y^2-g(y)\), to each type's separate
+alternating axis. For either type of mean \(s\), opposite dots are
+\(1-2g(s)\ge-1/2\) and consecutive dots \(2s^2+g(s)-1\ge-1/2\).
+For three classes, use the original zero-mean simplex construction
+for points with energy \(1-x^2\), line antisymmetric energy \(g(y)\),
+and give the remaining line energy \(1-y^2-g(y)\) to an
+orthogonal simplex on the three classes. Same-type line dots
+are \(1-2g(y)\) within a class and at least \(-1/2\) across
+classes. Nonincident point--line dots are at least \(-1\) in both
+constructions. The attained incident dots equal \(F_k\). In
+particular the zero-mean values \(3/(4\sqrt2)\) and \(1/2\)
+prove that the attaining comparisons for every budget are
+nonexpanding.
+
+A small equal positive \(x,y\) improves the zero-mean value,
+so neither variable is zero at a maximizer for a positive
+budget. At a coordinate equal to one, reducing it slightly
+improves the objective at square-root order. At an interior
+point with unused budget, a flat capped factor permits increasing
+its coordinate. In the fully uncapped region the two first
+derivatives cannot both vanish, since their equations would
+give \(d^2=1\) for \(d=1/\sqrt2\) or \(1/\sqrt3\).
+At a single capped kink \(s=1/2\), if the other coordinate is
+uncapped and stationary, substitution in its derivative equation
+shows that the derivative for increasing the kink coordinate
+is positive (it is proportional to \(1-d^2\)); if both are
+at kinks increase either one. Thus the budget is saturated.
+On its line the objective is strictly concave: the product term
+has strictly negative second derivative, and on each smooth
+piece the variance terms are concave along the line
+(their mixed derivative, when both active, is positive).
+At a kink the one-sided slope jumps downward.
+This gives uniqueness.
+
+For equal totals, \(F_2\) is maximized at equal means by
+\(xy\le ((x+y)/2)^2\) and concavity of \(g\), followed by
+the arithmetic--geometric mean inequality. For \(F_3\) with
+\(y<1/2\), stationarity on \(y=u-x\) is
+\(u=2x+x/(2\sqrt{1-x^2})\); this first meets \(y=1/2\)
+at \(x=\xi\). On that kink the left derivative in \(x\)
+is \(1/2-x-x/(2\sqrt{1-x^2})+\sqrt{1-x^2}/3\), which
+is decreasing and vanishes at \(x=1/2\). The right derivative
+is \(1/2-x-x/(2\sqrt{1-x^2})\), nonpositive for \(x\ge\xi\).
+For \(u\ge1\) the symmetric uncapped upper bound is
+attained by \((\rho,\rho)\).
+\end{proof}
+
 \begin{proposition}[Obstruction surviving vertex deletions]
 \label{prop:median-projective-deletions}
 In a projective-plane link of order \(q\ge2\), retain

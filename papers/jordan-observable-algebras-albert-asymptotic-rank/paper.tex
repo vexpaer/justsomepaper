@@ -5739,6 +5739,61 @@ Deletion of any \(m\) terms increases it by at most \(m\),
 so the apex remains a median for \(m\le3\) when \(q=3\).
 \end{proof}
 
+\begin{theorem}[Sharp deletion threshold and order-three certificates]
+The three-deletion guarantee of Proposition~\ref{prop:median-projective-deletions}
+is sharp: deleting the four points on one line permits a centered
+comparison for every choice of positive radii. For exactly four
+deletions in \(\mathrm{PG}(2,3)\), nine deletion classes
+(11,102 labeled subsets) obstruct comparison and six
+(3,848 subsets) admit comparison. For exactly five deletions,
+the complete classification is seven obstructed classes
+(17,316 labeled subsets) and 21 comparable classes (48,464 subsets).
+The center is the apex and all retained vertices have unit weights;
+the assertions are independent of their positive radii.
+\end{theorem}
+\begin{proof}
+The uniform directional cosine estimate from the previous proof
+remains strictly negative after at most five deletions, so the apex
+is a median throughout. To prove sharpness directly, remove the four
+points of the infinity line. Use the orthogonal class-simplex
+comparison for the nine affine points and twelve affine lines
+from the affine parallel-class construction above. All these
+unit vectors sum to zero and the incident inner products are
+\(1/2\). In a new orthogonal direction \(e\), replace each by
+\(\sqrt{1-21^{-2}}\,v+e/21\), and assign the retained infinity
+line the vector \(-e\). The new sum is zero. The affine inner
+products can only increase. The infinity line has no retained
+incidences and its dot with any other line is \(-1/21\ge-1/2\).
+This proves the comparison including the infinity line.
+
+Here is the exact certificate procedure for the other classes.
+Represent the projective points and line covectors by their normalized
+nonzero triples over \(\mathbb F_3\), in lexicographic order, with all
+points before all lines. Two vertices have required inner product
+\(b_{ij}=1/2\) if incident, \(-1/2\) if of the same type,
+and \(-1\) otherwise. The six elementary shears act on covectors
+by inverse transpose; together with duality they give the classes
+used here. The replay verifies they preserve every \(b_{ij}\) and
+enumerates each orbit on deletion sets. A comparison certificate is
+an integer Gram matrix divided by a positive integer, with unit
+diagonal, row sums zero, \(G_{ij}\ge b_{ij}\), and \(G\succeq0\).
+For an obstruction, the certificate gives nonnegative integers
+\(w_{ij}\) and integer diagonal entries \(a_i\). It verifies
+\(\sum_{i<j}w_{ij}b_{ij}>\sum_i a_i\), and positive definiteness of
+\(Q=\operatorname{diag}(a)-W/2\) on \(\mathbf 1^\perp\), where
+\(W\) has off-diagonal entries \(w_{ij}\) and zero diagonal.
+A putative centered Gram matrix would give
+\(0\le\langle Q,G\rangle
+=\sum_i a_i-\sum_{i<j}w_{ij}G_{ij}<0\).
+The positivity checks use exact rational Schur complements, with
+a zero pivot allowed only when its off-diagonal row is zero.
+The certificate data and \texttt{verify\_projective\_order3\_deletions.py}
+reproduce the labeled counts without an optimization solver.
+For example, the deletion representative with zero-based point
+labels \(0,1,4,8\) has a comparison certificate with denominator
+24 and Gram rank five.
+\end{proof}
+
 \begin{proposition}[Two tight clusters in every odd order]
 \label{prop:median-odd-tight-clusters}
 Let \(2m+1\) unit Euclidean directions sum to zero, \(m\ge2\),

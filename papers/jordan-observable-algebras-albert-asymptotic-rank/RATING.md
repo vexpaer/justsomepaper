@@ -100,3 +100,5 @@ The affine parallel-class classification and incomplete-support obstruction exte
 2026-12-20 unequal-weight apex reassessment: sharp interpolation and dilation now allow unequal uniform type totals, with explicit endpoint asymptotics. The unrestricted bound, original tensor ranks, and Lean evidence are unchanged. The six v1.3 anchors remain **E / 82** (22/20/14/15/6/5).
 
 2026-12-20 order-two apex reassessment: two exact capped-variance interpolation laws cover the exceptional affine supports, with distinct equal-mass branches. This does not change unrestricted CAT(0)/spectral bounds, tensor ranks, or Lean evidence. The v1.3 anchors remain **E / 82** (22/20/14/15/6/5).
+
+2026-12-20 deletion reassessment: the universal three-deletion threshold is sharp in the order-three link. Exact deletion-orbit comparisons/refutations strengthen the incomplete-support result, but do not change the tensor claims, unrestricted comparison bounds, or Lean evidence. The v1.3 anchors remain **E / 82** (22/20/14/15/6/5).

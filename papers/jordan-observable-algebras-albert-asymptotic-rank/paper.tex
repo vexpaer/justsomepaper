@@ -5096,6 +5096,67 @@ Propositions~\ref{prop:median-cone-surface-transfer}
 and~\ref{prop:median-product-wedge}.
 \end{proof}
 
+\begin{proposition}[Six and seven occurrences on Fano vertex rays]
+\label{prop:median-fano-six-seven}
+Let six or seven equal-weight occurrences lie on the vertex
+rays or apex of the Fano cone. For any chosen geometric median,
+there is a Euclidean configuration with the same distances
+to the median and no larger pair distances, with zero a
+Euclidean geometric median. The radii and repetitions are
+arbitrary; this does not allow data on open link edges.
+\end{proposition}
+
+\begin{proof}
+If the chosen median is not the apex, use the planar or
+line--tripod tangent comparison as in the preceding
+corollary. At the apex let \(N\in\{6,7\}\) be the total
+number and \(c=N-n\) the number at the apex. The integer
+vertex and edge-interior tests in the proof of
+Proposition~\ref{prop:median-fano-vertex-rays} apply with
+this value of \(c\), independently of the off-apex radii.
+The interior test cannot be dropped: for \(N=7\), take
+two occurrences on each endpoint of one link edge and
+three at the apex. Both endpoint cosine sums are \(3\),
+the remaining vertex sums are no greater, but the
+midpoint cosine sum is \(2\sqrt3>3\).
+
+The accompanying exact audit enumerates all
+\(38759\) and \(116279\) nonempty multisets of at most
+\(N\) vertex rays, respectively. It checks the
+\(336\) incidence symmetries (including point--line
+duality) directly on the BFS distance array. It replays
+one integer-scaled, centered positive semidefinite Gram
+matrix for each of the \(109\) and \(262\) passing
+orbit representatives, respectively, covering \(13706\)
+and \(43920\) compatible multisets. Of the seven-occurrence
+multisets, \(21\) are excluded by the edge test after
+passing the vertex test.
+
+For clarity, every replayed \(N\)-by-\(N\) matrix has
+the same positive entry \(q\) on the diagonal, zero
+row sums, and no negative principal minors (the full
+determinant is zero by the row sums). Its first \(n\)
+coordinates dominate \(q\) times the occupied cosine
+matrix. Dividing by \(q\), let \(e_i\) realize the
+unit-diagonal Gram. Since \(\sum_{i\le N}e_i=0\),
+the norm of the occupied sum is at most \(c\).
+Taking \(r_i e_i\) on occupied directions and putting
+the other \(c\) occurrences at zero yields the required
+contraction and the Euclidean subgradient criterion.
+The audit verifies the supplied integers; no numerical
+optimization step is part of the proof.
+\end{proof}
+
+In particular every Euclidean seven-point median
+inequality transfers with its same constant to this
+vertex-ray class, even though the sharp Euclidean
+seven-point constant is not determined here. The
+comparison for six points is stronger than the scalar
+bound \(E\ge3M\), which follows even in arbitrary
+metric spaces by evaluating the median objective at
+each of the six points and summing.
+
+
 \begin{proposition}[Weighted projective-plane vertex obstruction]
 \label{prop:median-projective-weighted}
 Let the link be the incidence graph of any projective plane

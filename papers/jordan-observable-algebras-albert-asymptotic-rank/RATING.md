@@ -156,3 +156,5 @@ Reassessed after classifying all leading four-power coefficient extremizers and 
 Reassessed after proving the stability exponent sharp for incidence-column constructions and determining the first-order response to all three relaxed flag bounds. Both sharpen the existing finite-dimensional comparison route, without a new rank theorem, general angular threshold, or Lean evidence. **E / 82** (22/20/14/15/6/5), counts unchanged.
 
 Reassessed after proving the all-length coefficient dual and a uniform singular gap. These clarify the unrestricted-length relaxation but give no new tensor rank, higher-power geometric sharpness, or Lean evidence. Six v1.3 anchors remain **E / 82** (22/20/14/15/6/5).
+
+Reassessed after proving prescribed quartic patterns in all large-order projective planes and the resulting five-power sign tests. This is a new geometric restriction but not a higher-power sharpness theorem or tensor rank improvement. Six v1.3 anchors remain **E / 82** (22/20/14/15/6/5), unformalized.

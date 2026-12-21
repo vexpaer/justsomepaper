@@ -7183,6 +7183,94 @@ opposite sign to the cubic one, which is why the geometric
 four-power argument is not a five-power converse.
 \end{proof}
 
+\begin{proposition}[Prescribed partial-permutation patterns in fourth powers]
+\label{prop:projective-quartic-flags}
+Fix \(m\) distinct matched flags, with distinct points and lines,
+of a projective plane of order \(q\). For any partial permutation
+matrix \(S\) of size \(m\), and all sufficiently large \(q\) in
+terms of \(m\), the flag matching extends to a perfect matching
+such that on those \(m\) indices
+\[
+   (U_0^4)_{ij}=S_{ij}+O_m(q^{-1}),\qquad
+   (U_0^3)_{ij}=O_m(q^{-1/2}).
+\]
+No square-order or Desarguesian assumption is needed. The matrix
+\(S\) need not be symmetric. In particular, fix two forward
+nonmatching incidences on four distinct flagged indices.
+One matching can make their quartic pairs tend to \((1,0)\) and
+\((0,1)\), respectively, with all flagged quartic diagonals
+\(O(q^{-1})\). For feasible five-power columns this imposes the
+separate sign bounds \(c_4,c_{-4}\ge-O(q^{-1/2})\).
+These bounds alone do not prove a five-power converse.
+\end{proposition}
+
+\begin{proof}
+Write the original flag \(i\) as \((p_i,L_i)\). Assign one
+intermediate flag \((Q,R)\) to each row probe \(i\) and to each
+column probe \(j\), using the same intermediate flag precisely
+when \(S_{ij}=1\). This requires at most \(2m\) new flags. Choose
+their lines and points distinct from all previously chosen lines
+and points, require \(p_i\notin R\) for the associated row probe,
+and \(Q\notin L_j\) for its associated column probe if any.
+For fixed \(m\) and sufficiently large \(q\), choose the line first
+(outside at most one pencil and finitely many used lines) and the
+point on it next (excluding at most one line intersection and
+finitely many used points). Reserve all original and intermediate
+matches before inserting the following packages.
+
+For a row probe \(i\) with intermediate line \(R\), match each
+point \(u\) of \(R\) to the unique line \(p_i u\). This is a
+bijection from the line to the pencil at \(p_i\). For a column
+probe \(j\) with intermediate point \(Q\), match each line \(V\)
+through \(Q\) to the unique point \(V\cap L_j\). This is likewise
+a bijection between a pencil and a line. Inserting the packages
+successively and discarding clashes with a reservation or an
+earlier package loses \(O_m(1)\) entries per package, since their
+row supports are distinct lines and their column supports are
+distinct pencils. Only the intended intermediate flag sharing
+takes place; it joins one row package to one column package
+without making either set of supports repeat.
+
+Every remaining point loses at most \(O_m(1)\) incident lines
+from all reserved matches: their line supports lie in \(2m\)
+pencils whose centers were reserved, and at most \(3m\)
+additional single lines. Dually every remaining line loses
+\(O_m(1)\) incident points, as the row supports lie on \(2m\)
+lines all reserved, with at most \(3m\) additional single points.
+Both sides thus have equal size at most \(n=q^2+q+1\) and
+minimum degree \(q-O_m(1)\). The common-neighbor Hall argument
+of Proposition~\ref{prop:projective-cubic-mixed} completes the
+matching: for a subset of size \(h\le n/2\) on either side,
+choose \(d=q-O_m(1)\) neighbors of each vertex. Pairwise overlaps
+are at most one, so its neighborhood has size at least
+\(d^2h/(d+h-1)>h\) for large \(q\); a larger Hall violation
+would force a violation of this estimate on one of the two sides.
+
+Index the completed matching by points and let \(z_i\) and
+\(w_j\) denote the indices of the two probes' intermediate flags.
+The row of the raw \(N^2\) at \(i\), evaluated at a line \(V\),
+counts the intersection of \(V\) with the preimage of the pencil
+at \(p_i\). This preimage differs in \(O_m(1)\) points from the
+intermediate line \(R\). Thus the count at \(z_i\) is
+\(q+1-O_m(1)\), and at all other indices is \(O_m(1)\).
+Dually the column at \(j\) counts lines in the image of \(L_j\)
+through each input point; it has count \(q+1-O_m(1)\) at \(w_j\)
+and \(O_m(1)\) elsewhere. After centering and rescaling
+\(U_0^2=(N^2-(q+1)^2J/n)/q\), these rows and columns have the
+form \(e_{z_i}^{\mathsf T}+r_i\) and \(e_{w_j}+s_j\).
+Every entry of the errors is \(O_m(q^{-1})\). In addition their
+norms are \(O_m(q^{-1/2})\), because \(U_0\) is an isometry on
+the centered space, its squared matrix has each row and column
+of squared norm \(1-1/n\), and its distinguished entries are
+\(1-O_m(q^{-1})\). Multiplying a row and a column proves the
+fourth-power claim, including its \(O_m(q^{-1})\) rate. Multiplying
+a row instead by a column of \(U_0\), whose entries are
+\(O(q^{-1/2})\), proves the third-power claim. The two designated
+forward pairs now isolate the two oriented quartic coefficients,
+since every lower lag contributes \(O(q^{-1/2})\) with coefficient
+norms one. Positive column normalization preserves their signs.
+\end{proof}
+
 \begin{proposition}[Weighted projective-plane vertex obstruction]
 \label{prop:median-projective-weighted}
 Let the link be the incidence graph of any projective plane

@@ -44,3 +44,5 @@ Near equality in the leading four-power bound forces the coefficients to be clos
 The square-root coefficient stability rate is sharp for actual incidence columns: adding an orthogonal centered identity system gives scaled forward loss of order \(\tau\) at coefficient distance of order \(\sqrt\tau\). The three flag bounds also have a sharp local linear response with quadratic error in the coefficient relaxation. Neither assertion determines the finite-order angular optimum.
 
 An all-length coefficient certificate extends the finite shift-operator dual by an analytic polynomial quotient. It identifies its full equality space and proves a length-independent gap. Higher incidence lags are not controlled, so this is not a five-power geometric converse.
+
+Fourth powers can approximate any fixed partial-permutation pattern on prescribed flags, with simultaneous small cubic entries, in arbitrary projective planes of sufficiently large order. These give separate quartic sign constraints for five-power columns, not a five-power angular optimum. [Exact replay](verify_projective_quartic_flags.py).

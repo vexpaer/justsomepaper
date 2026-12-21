@@ -182,3 +182,5 @@ The stability-sharpness example is an orthogonal mixture with the normalized cen
 
 The all-length coefficient dual uses the classical unit-circle identity for a reciprocal polynomial quotient and Parseval. The proof records the explicit incidence-coefficient specialization and a uniform finite-section gap; no priority is claimed for those classical analytic tools or for a geometric higher-power optimum.
 For background on the classical analytic framework, see [Garcia–Mashreghi–Ross, Finite Blaschke Products: A Survey](https://files01.core.ac.uk/download/pdf/232786284.pdf).
+
+The fourth-power prescribed-pattern result uses only point-line projection bijections, simultaneous package repair and Hall completion. It is independent of square-order Baer subplanes, imposes separate quartic signs, and is not a simultaneous mixed cubic/quartic converse.

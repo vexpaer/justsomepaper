@@ -164,3 +164,5 @@ Reassessed after extending the sharp leading worst-matching converse to five inc
 Reassessed after the exact equality and square-root stability theorem for five incidence powers. The scope is the existing incidence ansatz, so no alternate O gate, new rank, unrestricted transition or Lean claim is attached. The six anchors under v1.3 remain **E / 82** (22/20/14/15/6/5).
 
 Reassessed after the exact fixed-side six-coordinate relaxation obstruction. It strengthens the analysis of the comparison method but leaves the actual six-power and unrestricted thresholds open; no claims of Lean or new rank. **E / 82** (22/20/14/15/6/5) and grade counts remain unchanged under v1.3.
+
+Reassessed after proving a negative oriented fifth-power entry with low cubic and quartic terms for arbitrary sufficiently large projective planes. The reverse, column normalization and full six-power comparison remain unproved. No new rank or formalization evidence; v1.3 remains **E / 82** (22/20/14/15/6/5).

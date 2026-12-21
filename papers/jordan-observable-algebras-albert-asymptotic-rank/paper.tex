@@ -7594,6 +7594,98 @@ so this computation identifies exactly why discarding that
 coefficient loses information in the relaxation.
 \end{proof}
 
+\begin{proposition}[A negative fifth-power entry with low cubic and quartic entries]
+\label{prop:projective-negative-fifth}
+In any projective plane of sufficiently large order \(q\), there are
+two perfect incidence matchings sharing a forward nonmatching
+incident pair \((i,j)\) (with the same two point--line flags). In both,
+the reverse incidence is absent and, for \(s=\sqrt q\),
+\[
+ (U_0^3)_{ij}=O(q^{-3/2}),\qquad
+ (U_0^4)_{ij}=O(q^{-1}).
+\]
+For the two matchings respectively,
+\[
+ (U_0^5)_{ij}=O(q^{-1}),\qquad
+ (U_0^5)_{ij}=-2/s+O(q^{-1}).
+\]
+No square-order or Desarguesian assumption is needed. This is an
+oriented entry test, not a six-power comparison theorem: it
+does not prescribe the reverse lags or the normalization terms.
+\end{proposition}
+
+\begin{proof}
+Take distinct lines \(B,C\) meeting at \(p_j\), choose
+\(p_i\in B\setminus C\) and \(p_z\in C\setminus B\), put
+\(A=p_i p_z\), and choose \(p_w\in A\setminus\{p_i,p_z\}\).
+Write \(D=p_jp_w\), and reserve the flags
+\((p_i,A),(p_j,B),(p_z,C),(p_w,D)\). Thus \(p_z\notin D\);
+also \(p_j\notin A\), so the indicated incidence is oriented.
+
+Match each point of \(C\) other than \(p_z\) to its joining
+line with \(p_i\), and each point of \(B\) other than \(p_j\)
+to its joining line with \(p_w\). The two inputs intersect only
+at \(p_j\), already sent to \(B\); their output pencils share
+only \(A\), already assigned to \(p_i\) by the second package.
+The missed lines in these pencils are precisely \(A,D\),
+respectively, and those lines are assigned to \(p_i,p_w\).
+In particular the preimage of the pencil at \(p_i\) is the
+point set of \(C\) with \(p_z\) replaced by \(p_i\), and the
+image of \(B\) is the pencil at \(p_w\) with \(D\) replaced
+by \(B\). These statements are exact and remain so in every
+completion.
+
+For the high two-step test, also match points of \(D\) to
+their joining lines with \(p_z\), discarding conflicts. The
+input overlaps with \(B,C\) and the two output pencil overlaps
+cost only a bounded number of points, since \(p_z\notin D\)
+and all pencil centers are distinct. Thus \((N^2)_{zw}=q+O(1)\)
+in every completion. For the low two-step test, instead
+forbid remaining matches between points of \(D\) and lines
+through \(p_z\). Aside from the already assigned line \(D\)
+(which in fact does not pass through \(p_z\)), each such
+line contains at most one forbidden input, and each point
+of \(D\) is on only one forbidden line. Existing packages
+have only boundedly many matches of that form, from their
+input intersections with \(D\) and the reserved flags, giving
+\((N^2)_{zw}=O(1)\). Complete either package using the
+common-neighbor Hall estimate of
+Proposition~\ref{prop:projective-quartic-flags}: deleting
+finitely many line supports and pencil supports, all with
+their centers and supporting lines already matched, costs
+\(O(1)\) incident choices at each remaining vertex. The low
+test's extra forbidden edges cost at most one more.
+The residual balanced graph thus has minimum degree
+\(q-O(1)\) and has a perfect matching for sufficiently
+large \(q\).
+
+Set \(P=I-J/n\), \(U=U_0\), \(u=e_i-e_z\), \(v=e_j-e_w\).
+The exact single substitutions above give
+\[
+ e_i^{\mathsf T} U^2=e_z^{\mathsf T}P+s^{-1}u^{\mathsf T}U,
+ \qquad U^2 e_j=Pe_w+s^{-1}Uv.
+\]
+For instance before centering the first row is
+\(\boldsymbol{1}^{\mathsf T}+q e_z^{\mathsf T}+u^{\mathsf T}N\);
+the second formula is dual. In the cubic entry use
+\(U_{zj}=O(q^{-3/2})\) and
+\((U^2)_{ij},(U^2)_{zj}=O(q^{-1})\) from the column formula;
+the quartic follows by multiplying the displayed row and
+column, since \(z\ne w\), entries of \(U\) are \(O(s^{-1})\),
+and its norm is one. For the fifth the exact identity is
+\[
+ (U^5)_{ij}
+ =U_{zw}+s^{-1}\big((U^2)_{iw}+(U^2)_{zj}-2(U^2)_{zw}\big)
+       +q^{-1}u^{\mathsf T}U^3v.
+\]
+The first term is \(O(q^{-3/2})\) as \(p_z\notin D\),
+the two singly indexed squares are \(O(q^{-1})\) by the
+row and column identities, and the last term is at most
+\(2/q\) in absolute value. The two raw two-step tests give
+centered \((U^2)_{zw}=O(q^{-1})\) or \(1+O(q^{-1})\),
+respectively. This proves the signed claim.
+\end{proof}
+
 \begin{proposition}[Weighted projective-plane vertex obstruction]
 \label{prop:median-projective-weighted}
 Let the link be the incidence graph of any projective plane

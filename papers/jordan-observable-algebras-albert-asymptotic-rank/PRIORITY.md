@@ -190,3 +190,5 @@ The five-power leading converse combines the Baer and quartic projection package
 The five-power equality and stability theorem uses the preceding finite-section singular gap and a norm-sensitive correction of the two autocorrelation identities. It characterizes the leading incidence ansatz, including nonorthogonal equal-Gram triples, not arbitrary PSD comparisons or second-order optima.
 
 The six-coordinate fixed-side obstruction solves a finite coefficient relaxation using orthogonal projection and explicit positive multipliers. It isolates a missing fifth-lag comparison, not a six-power geometric counterexample or a tensor-rank result.
+
+The signed fifth-power fixture extends the existing incidence-power comparison internally: a single substitution on each side produces an exact term −2(U²)zw/√q on the original forward incidence. The construction does not establish the joint reverse/normalization test or a six-power sharp coefficient.

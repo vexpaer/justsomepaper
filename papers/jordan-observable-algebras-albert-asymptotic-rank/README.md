@@ -52,3 +52,5 @@ The same sharp leading coefficient now holds for **five** consecutive incidence 
 All leading five-power extremizers now give the same Gram as the sharp three-power pair, with a sharp square-root coefficient stability bound. The three translated coefficients need not be pairwise orthogonal: their two adjacent inner products may cancel. [Rational lag replay](verify_projective_five_rigidity.py).
 
 The five-power sign tests alone provably cannot yield the same bound in six coordinates. With one coefficient vector fixed, the six-coordinate relaxation has an exact sharp excess unless the fifth lag carries its full dual penalty. This does not construct a better actual six-power incidence Gram. [Dual replay](verify_projective_six_lag_obstruction.py).
+
+A pair of exact near-pencil substitutions gives a negative oriented fifth-power entry at a forward incidence with low cubic and quartic entries, for arbitrary sufficiently large projective planes. This is not a six-power comparison or a rank bound. [Exact replay](verify_projective_fifth_defect.py).

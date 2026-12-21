@@ -6777,6 +6777,123 @@ normalization factors cannot change a sign. Choosing the opposite
 cross-Gram convention merely exchanges the two inequalities.
 \end{proof}
 
+\begin{proposition}[Simultaneous positive cubic spikes and a doubly low flag]
+\label{prop:projective-cubic-mixed}
+Suppose a projective plane of order \(q=s^2\), \(s\ge30\), has six
+Baer subplanes disjoint on points and lines. One perfect matching
+has three forward nonmatching incidences whose pairs of oriented
+centered cubic entries are respectively
+\[
+ (1+O(s^{-1}),-s^{-1}+O(s^{-2})),\quad
+ (-s^{-1}+O(s^{-2}),1+O(s^{-1})),\quad
+ (-s^{-1}+O(s^{-2}),-s^{-1}+O(s^{-2})).
+\]
+Both centered quadratic entries at each incidence are \(O(s^{-2})\).
+This applies to \(\mathrm{PG}(2,s^2)\) by the Singer partition in
+Proposition~\ref{prop:projective-cubic-oriented}, whose number of
+classes is \(s^2-s+1\ge6\).
+
+In the four-power ansatz of that proposition write
+\(c_r=\sum_{k-l=r}\langle x_k,y_l\rangle\), using its cross Gram
+convention. Nonnegativity on all forward incidences of this matching
+implies
+\[
+ c_3,c_{-3}\ge-O(s^{-1}),\qquad
+ c_1\ge c_3+c_{-3}-O(s^{-1}).
+\]
+No assertion about optimal coefficients is made.
+\end{proposition}
+
+\begin{proof}
+Take six distinct planes, one for each ordered pair under consideration.
+Choose three flags \((u,R),(v,S)\) as in the preceding proposition:
+\(u\in R\cap S\), \(v\in S\setminus R\). Make the six points and six
+lines distinct, and exterior to every chosen Baer plane. For each
+pair \((x,Y)=(u,S)\) or \((v,R)\) let \(L_x\) be the unique Baer line
+through \(x\), in the plane assigned to this pair, and \(b_Y\) the
+unique Baer point of \(Y\). Require \(b_Y\notin L_x\). This is automatic
+for the forward pair. For the reverse pair, when choosing \(v\) on \(S\)
+exclude the intersections with the \(s+1\) Baer lines through \(b_R\).
+There are at most \(s+1\) such intersections since \(S\) is exterior.
+The other choices delete at most six incidences with the subplanes
+from each exterior line or pencil, plus boundedly many already chosen
+objects. The initial exterior lines exist by \(6(s^2+s+1)<q^2+q+1\).
+Reserve the six flag matches.
+
+Use the previous high prescription for \((u,S)\) of the first flag
+and \((v,R)\) of the second. For each of the other four pairs, do the
+following instead. Match each line at \(x\) other than \(L_x\) to its
+unique Baer point, and set \(z=L_x\cap Y\), which is exterior since
+\(b_Y\notin L_x\). Match \(z\) to \(L_x\).
+Choose distinct Baer \(a,a'\in L_x\).
+For every exterior \(w\in Y\setminus\{z\}\), match \(w\) to \(aw\)
+if that line is exterior, and to \(a'w\) otherwise. The latter is
+exterior: otherwise \(w\) would have two Baer lines, neither equal
+to \(L_x\). Distinct \(w\) give distinct lines since \(a,a'\notin Y\).
+None of these latter images is in the pencil at \(x\): its intersection with either
+pencil at \(a,a'\) can only be \(L_x\).
+The omitted input \(b_Y\) is one exception. Before inserting any
+of these partial matchings, reserve each of the eight centers \(a,a'\)
+to a distinct line through it other than its own \(L_x\).
+These reservations exist greedily because the centers belong
+to mutually disjoint planes, or are distinct on the same \(L_x\),
+and the fixed lines are finite in number. In particular the centers
+cannot enter the preimage of the corresponding pencil at \(x\).
+
+Discard conflicts with reserves and earlier packages. Each package
+has row support in its Baer point set and \(Y\), and column support
+in its own Baer lines and at most three pencils with centers \(x,a,a'\).
+All \(Y\)'s are exterior to all planes. Every named pencil center is
+exterior to all planes except possibly its own. The pairwise support
+intersections are bounded: in either coordinate use disjointness of
+the Baer sets, the unique Baer intersection with an exterior line or
+pencil, and the single intersection of two distinct lines or pencils.
+Thus there are only \(O(1)\) discarded edges per package.
+
+As before, prohibit any remaining edge matching a point on \(R\) to
+a line through \(v\) for each flag. Each of these forbidden families
+is a matching because \(v\notin R\). The number already prescribed
+in each family is bounded: row support intersects \(R\) in at most
+two points per package, unless \(Y=R\). In that one package the
+exterior points on \(R\) are assigned either to Baer lines (at most
+one through exterior \(v\)), or to the two auxiliary pencils and
+\(L_x\); these supply at most three lines through \(v\).
+The reservations add only a constant. The forward quadratic count
+is exactly two, and the reverse count is now bounded.
+
+For Hall completion, every support line \(Y\) and every pencil
+center is reserved. Any remaining point loses at most
+\(6(s+1)+14+8+3\) neighbors, counting six Baer line sets, the
+fourteen pencils, eight extra reservation images, and the three
+forbidden matchings. Flag reservations are already accounted for
+by the pencils at their points. Dually a remaining line loses at
+most \(6(s+1)+6+8+3\) neighbors; the original reserved points
+are already on the named lines \(Y\). Thus on each side
+\(d=q-6s-40\) is a lower degree bound, for which
+\(2d^2>2q+(q^2+q+1)-1\) when \(s\ge30\).
+The same common-neighbor Hall argument completes the matching.
+
+At a low pair the preimage of the pencil at \(x\) consists of Baer
+points off \(L_x\), up to \(O(1)\) exceptions, and the image of \(Y\)
+consists of exterior lines in the two auxiliary pencils, also up to
+\(O(1)\) exceptions. The two main portions have no incidences:
+joining a Baer point off \(L_x\) to a Baer center would give a Baer
+line. Each exceptional point meets at most two of the main pencil
+lines since it cannot be either center. Each exceptional line meets
+at most \(s+1\) Baer points. Hence both low raw counts at the third
+flag, and the low counts at the first two flags, are \(O(s)\).
+The high counts remain \(s^3+O(s^2)\) by the preceding proposition's
+incidence bounds. Centering subtracts \((q+1)^3/n=q+O(1)\) and
+divides by \(s^3\); the quadratic estimate follows likewise.
+At the third flag, the first forward entry is
+\(s^{-1}+O(s^{-3})\) while the reverse has size \(O(s^{-3})\).
+The centered zeroth off-diagonal entry has size \(1/n\).
+The four-power cross inner product there is therefore
+\(s^{-1}(c_1-c_3-c_{-3})+O(s^{-2})\) with uniform error for normalized
+coefficients. The two mixed flags give the separate cubic sign bounds,
+as before. Positive column normalization does not affect the argument.
+\end{proof}
+
 \begin{proposition}[Weighted projective-plane vertex obstruction]
 \label{prop:median-projective-weighted}
 Let the link be the incidence graph of any projective plane

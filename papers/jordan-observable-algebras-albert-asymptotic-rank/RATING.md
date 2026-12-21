@@ -119,3 +119,6 @@ December 21 (Beijing) follow-up: Proposition 5.61 gives the complete sharp apex-
 
 
 Reassessed after the exact order-three matching threshold and sharp dilation. The result now covers arbitrary perfect matchings of the order-three link, with an analytic PSD certificate and 75,712 exact cross-pair checks; the six anchors stay **E / 82** (22/20/14/15/6/5). It does not characterize arbitrary open-edge data, tensor rank, or an O-level benchmark. Grade counts are unchanged.
+
+
+Reassessed after the order-four cyclic-matching threshold and dilation. The two new rational endpoint Grams handle both cyclic matching orbits, including the orbit where the uncorrected spectral construction fails. The six anchors remain **E / 82** (22/20/14/15/6/5); grade counts are unchanged. No assertion about arbitrary order-four matchings or an exact tensor rank.

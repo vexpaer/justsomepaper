@@ -144,3 +144,6 @@ Proposition 5.61 strengthens this same finite-family result to an exact tradeoff
 
 
 Order-three matching extension: the distinct moving-support threshold is exactly arcsin(1/7)/2 for every perfect matching, and the sharp dilation also allows two independently constant type radii. The analytic Gram proof is independent of the exact 64-matching, 448-matrix replay. [Chen’s whole-link invariant](https://hexagonmath.org/2612.03409) addresses a different optimization; it supplies neither this selected-support characterization nor the two-radius dilation claim. No globally exhaustive priority claim, Lean, or deposit.
+
+
+The order-four cyclic matching extension treats all five translation matchings for the standard Singer set {0, 1, 4, 14, 16}, with two exact rational endpoint Grams and 5,210 arithmetic tests. The finite projective plane model and Chen’s whole-link invariant are prior. The theorem concerns a selected moving support and sharp radius-preserving dilation, not arbitrary matchings or a globally exhaustive priority claim.

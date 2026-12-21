@@ -152,3 +152,5 @@ Reassessed after the doubly low flag and the coupled four-power coefficient ineq
 Reassessed after closing the leading worst-matching four-power coefficient on square-order Desarguesian planes. This settles a larger restricted class, but not arbitrary comparisons, higher-power constructions or a new rank bound. The six v1.3 anchors remain **E / 82** (22/20/14/15/6/5), with no Lean claim. [Exact replay](verify_projective_four_term.py).
 
 Reassessed after classifying all leading four-power coefficient extremizers and obtaining a dimension-free square-root stability estimate. This adds rigidity within the existing ansatz, not a new rank value, a second-order or unrestricted comparison, or Lean evidence. Six anchors remain **E / 82** (22/20/14/15/6/5).
+
+Reassessed after proving the stability exponent sharp for incidence-column constructions and determining the first-order response to all three relaxed flag bounds. Both sharpen the existing finite-dimensional comparison route, without a new rank theorem, general angular threshold, or Lean evidence. **E / 82** (22/20/14/15/6/5), counts unchanged.

@@ -177,3 +177,5 @@ The three-flag cubic construction combines classical Baer and Singer geometry wi
 The four-power converse uses the previous simultaneous three-flag matching, an additional count on its two matched diagonals, and an explicit shift-matrix norm certificate. It extends this paper's three-term angular converse to the four-power Hilbert-valued class; it does not claim an unrestricted optimum or priority for the classical projective geometry and spectral tools.
 
 The four-power rigidity refinement uses the singular gap in the existing finite-dimensional dual and separates the two translated stencils by their endpoint products. Its scope is the leading equality set and a dimension-free coefficient error estimate, not a new incidence geometry or an unrestricted comparison.
+
+The stability-sharpness example is an orthogonal mixture with the normalized centered identity columns, within the same original incidence ansatz. The flag response uses a local scalar chart for the preceding operator certificate. It concerns the coefficient relaxation and does not show which flag perturbations are imposed by finite projective-plane matchings.

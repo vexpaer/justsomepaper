@@ -187,6 +187,27 @@ def verify_dual():
         assert lag(un,vn,3)==b*b*eta
         assert lag(un,vn,-3)==c*c*eta
 
+        # Check the exact chart Jacobian, using norm N before
+        # normalizing both columns (the common factor divides out).
+        x=z[::-1]; e0=(F(1),F(0),F(0),F(0)); zero=(F(0),)*4
+        tangent=tuple(v-M*w for v,w in zip(y,x))
+        assert sum(v*w for v,w in zip(x,tangent))==0
+        def one(v): return tuple((x,) for x in v)
+        def dlag(dx,dy,r): return (lag(one(dx),one(y),r)+lag(one(x),one(dy),r))/N
+        jac=[[dlag(dx,dy,r) for dx,dy in ((e0,zero),(zero,e0),(tangent,zero))]
+             for r in (-3,3,0)]
+        assert jac==[[c/N,0,0],[0,b/N,0],[0,0,1-M*M]]
+        assert c>0 and b>0 and 1-M*M>0
+        # Mixed-column Gram weight is exactly the quotient of
+        # the added squared norm by the mixed squared norm.
+        tau=F(1,k); n=k*k+k+1
+        D=1+F(1,k); P=1-F(1,n); G=(1-tau)*D+tau*P
+        rho=tau*P/G
+        assert ((1-tau)*D*M+tau*P)/G==(1-rho)*M+rho
+        eps=F(1,k); ff=2*a*b*eps/N
+        assert ((1-tau)*D*ff-tau/n)/G==(1-rho)*ff-rho/(n-1)
+
+
     print("399 exact rational dual fixtures passed")
 
 if __name__ == "__main__":

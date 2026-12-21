@@ -7044,6 +7044,84 @@ between the two translates, and each three-power pair has
 The same cancellation gives the stated Gram mixture.
 \end{proof}
 
+\begin{corollary}[Sharp stability exponent and local flag response]
+\label{cor:projective-four-term-response}
+In Corollary~\ref{cor:projective-four-term-rigidity}, the exponent
+\(1/2\) cannot be improved uniformly, even for actual incidence
+columns with constant normalization within each type.
+Separately, replace the three limiting coefficient constraints by
+\(c_0\ge M_*+m,\ c_3\ge u,\ c_{-3}\ge v\).
+In this coefficient relaxation the maximal value of
+\(f=c_1-c_3-c_{-3}\), for small signed \(m,u,v\), is
+\[
+ 2ab-tm-(1-\beta)u-v+O\bigl((|m|+|u|+|v|)^2\bigr).
+\]
+This local formula does not replace the geometric flag constraints
+at a finite order.
+\end{corollary}
+
+\begin{proof}
+For the first claim, let \(X=J_4z'\), \(Y=y'\) be the scalar
+three-power pair, with powers shifted to \(0,1,2,3\).
+In two orthogonal unit directions \(e,e'\), use coefficient pairs
+\[
+ x_\tau=\sqrt{1-\tau}X\otimes e+\sqrt{\tau}\,e_0\otimes e',
+ \qquad
+ y_\tau=\sqrt{1-\tau}Y\otimes e+\sqrt{\tau}\,e_0\otimes e',
+\]
+where \(e_0\) is the first coefficient coordinate and \(0<\tau<1\).
+The added system has columns \(Pe_i\) on both sides. By the constant
+diagonals in Proposition~\ref{prop:median-projective-uniform-window},
+the squared raw column norm \(D=1+O(\epsilon)\) of the first
+system is the same on both sides and at every site. Thus the
+normalized Gram is a convex combination of its original Gram and
+the Gram of the normalized \(P\)-columns, with weight
+\[
+ \rho=\frac{\tau(1-1/n)}{(1-\tau)D+\tau(1-1/n)}
+       =\tau(1+O(\epsilon))
+\]
+on the latter. Both systems have zero column sum. The \(P\)-system
+has matching entry \(1\) and all other distinct-site entries
+\(-1/(n-1)\). Consequently matching entries remain at least
+\(M_*-O(\epsilon)\), and all forward entries are at least
+\(\epsilon(2ab-O(\tau+\epsilon))\).
+At the doubly low flag the first system has forward entry
+\(\epsilon(2ab+O(\epsilon))\) by Proposition~\ref{prop:projective-cubic-mixed};
+hence along \(\epsilon=o(\tau)\) the scaled forward deficit there
+has order \(\tau\). The remaining comparisons to \(-1/2\) are
+preserved, since each original system satisfies them.
+Every equality pair from the preceding corollary lies on the
+graph \(x=By/\lambda\). But
+\[
+ x_\tau-By_\tau/\lambda
+     =\sqrt{\tau}\,(e_0-Be_0/\lambda)\otimes e',
+\]
+whose norm is a positive constant times \(\sqrt{\tau}\) because
+\(Be_0\) has a nonzero first shifted coordinate. The distance to
+the graph is therefore bounded below by a constant times
+\(\sqrt{\tau}\), as claimed.
+
+For the relaxation, the preceding operator certificate gives
+\(f\le 2ab-tm-(1-\beta)u-v\) directly, with no approximation.
+To attain it to quadratic error, perturb the scalar pair
+\((X,Y)\) on its unit spheres. Use charts obtained by separately
+normalizing
+\[
+ X+p e_0+h(Y-M_*X),\qquad Y+q e_0.
+\]
+At zero, these first-order directions are already tangent to the
+respective spheres. The Jacobian of
+\((c_{-3},c_3,c_0)\) in \((p,q,h)\) is diagonal with entries
+\(c,b,1-M_*^2\), all positive: \(X_0=Y_0=0\),
+\(X_3=b\), and \(Y_3=c\).
+The inverse function theorem yields exact prescribed changes
+\((v,u,m)\) at distance \(O(|m|+|u|+|v|)\) from \((X,Y)\).
+Since \(BY=\lambda X\), \(B^{\mathsf T}X=\lambda Y\),
+the dual deficit has zero first derivative along the two
+spheres and is quadratic. This proves the lower estimate
+already in a scalar coefficient space.
+\end{proof}
+
 \begin{proposition}[Weighted projective-plane vertex obstruction]
 \label{prop:median-projective-weighted}
 Let the link be the incidence graph of any projective plane

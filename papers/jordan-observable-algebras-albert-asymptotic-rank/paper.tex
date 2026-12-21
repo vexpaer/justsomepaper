@@ -6197,6 +6197,81 @@ coefficient (approximately \(0.3928\)); the necessary coefficient
 \(1/2\) is not attained by this argument.
 \end{proof}
 
+\begin{corollary}[Sharp three-term incidence comparison coefficient]
+\label{cor:three-tap-incidence}
+Restrict the two vector systems in Proposition~\ref{prop:median-projective-uniform-window}
+to normalized columns of arbitrary real linear combinations of
+\(P,U_0,U_0^{\mathsf T}\), allowing separate coefficients on the two
+sides and different choices for different matchings.
+The leading forward coefficient \(2a_*b_*\) at matching target
+\(\sqrt3/2+O(q^{-1/2})\) is optimal uniformly over the matchings of
+all projective planes. Thus \(a_*b_*\) is the sharp leading
+nonexpanding-angle coefficient in this class, not a claim of
+optimality among unrestricted Grams.
+\end{corollary}
+
+\begin{proof}
+First choose an incidence \(p_i\in L_j\) with \(i\ne j\), by choosing
+distinct lines \(L_i,L_j\), taking \(p_i=L_i\cap L_j\), and taking
+\(p_j\in L_j\setminus\{p_i\}\). Force the matched pairs
+\((p_i,L_i),(p_j,L_j)\). Forbid every pair \((p,L)\) with
+\(p\in L_i\), \(p_j\in L\), and \(p\in L\). These forbidden incidences
+constitute a matching of \(q+1\) edges: lines of the pencil at \(p_j\)
+meet \(L_i\) in distinct points, since \(p_j\notin L_i\).
+Neither forced pair is forbidden.
+
+For \(q\ge8\), the two forced pairs extend to a perfect matching avoiding
+the forbidden edges. In fact, a set of \(s\) vertices on either side of
+the unreduced incidence graph has at least \(k^2s/(q+s)\) neighbors.
+This is Cauchy--Schwarz for the neighbor degrees, whose sum is \(ks\)
+and sum of squares is \(qs+s^2\), as each pair has exactly one common
+neighbor. After removing the two fixed pairs and the forbidden edges,
+the loss is at most \(2+\min(s,k)\). For \(1\le s\le q\), one has
+\(k^2s/(q+s)-s\ge(k^2/(2q)-1)s\ge s+2\). For
+\(q\le s\le(n-1)/2\), the surplus \(s(n-s)/(q+s)\) is at least
+\((n+1)/4>k+2\). A Hall obstruction on the remaining two sides of
+size \(n-2\) would provide opposite anticomplete sets of sizes summing
+to \(n-1\), one of which is at most \((n-1)/2\) and has fewer
+neighbors than its size. The bounds exclude this, so Hall's theorem
+\cite{Hall35Representatives} applies.
+
+In the resulting matching, \((N^2)_{ij}=2\): the two intermediate
+indices are \(i,j\); any additional intermediate matched point
+would have to be the intersection \(p_i\) of two distinct lines
+through \(p_i\). Also \((N^2)_{ji}=0\), since an intermediate index
+would give a forbidden incidence. Thus both centered quadratic powers
+are \(O(q^{-1})\) on the chosen forward pair, while the reverse
+first power and \(P\) contribute \(O(q^{-1})\) as well.
+
+Normalize the coefficient vectors to Euclidean norm one and express
+the cross Gram as a product in the order \(P,U_0,U_0^{\mathsf T}\),
+absorbing the transpose into one system's coefficients. Call the
+resulting coefficient vectors \(x,y\in\mathbb R^3\). Column
+normalizations are \(1+O(q^{-1/2})\) uniformly, by the diagonal
+identities in the preceding proof. The matching entry is
+\(x^{\mathsf T}R y+O(q^{-1/2})\), where \(R\) fixes coordinate zero
+and swaps coordinates one and two. On the distinguished forward
+pair the cross entry is \(q^{-1/2}x^{\mathsf T}S y+O(q^{-1})\),
+where \(S\) has ones in entries \(01,10\) and zeros elsewhere.
+
+For \(1/2<M<1\), take \(d=\sqrt{1-M}\) and \(a,b,c\) as in the
+preceding proof with this \(d\), so that \(a^2=b(b+c)\),
+\(b-c=d\), and \(v=(a,b,c)\) has norm one. Set
+\(\lambda=b^2/(ad)\) and \(t=\lambda c/b>0\).
+Then \((S+tR)v=\lambda v\); by positivity of \(v\) and the
+Perron--Frobenius theorem the real symmetric nonnegative matrix
+\(S+tR\) has operator norm \(\lambda\). Consequently
+\[
+ x^{\mathsf T}S y+t\,x^{\mathsf T}R y\le\lambda
+ =2ab+tM .
+\]
+This holds also for signed coefficients. At \(M=\sqrt3/2\) it bounds the
+chosen forward entry by \(2a_*b_*/\sqrt q+O(q^{-1})\) whenever the
+matching target is met. The preceding mirrored construction achieves
+that leading term on every matching. The expansion of \(F\) in the
+preceding proof now gives the angle assertion.
+\end{proof}
+
 \begin{proposition}[Weighted projective-plane vertex obstruction]
 \label{prop:median-projective-weighted}
 Let the link be the incidence graph of any projective plane
@@ -6942,6 +7017,7 @@ The script \texttt{verify\_hybrid\_stabilizers.py} checks the volume factorizati
 The script \texttt{verify\_strengthened.py} bounds logarithms by rational intervals and checks the four nested witnesses and dimensional comparisons exactly. The original octonion and Clifford numerical diagnostics are retained in \texttt{verify\_round17.py}; their previous numerical bounds are superseded. No Lean formalization is claimed.
 
 \begin{thebibliography}{99}
+\bibitem{Hall35Representatives} P.~Hall, \emph{On representatives of subsets}, J. London Math. Soc. 10 (1935), 26--30, \url{https://doi.org/10.1112/jlms/s1-10.37.26}.
 \bibitem{Chen26IN} W.~Chen, \emph{The Izeki--Nayatani invariant of buildings of type $\widetilde A_2$ with finite links}, Hexagon preprint 2612.03409, 2026, \url{https://hexagonmath.org/2612.03409}.
 \bibitem{IKN12} H.~Izeki, T.~Kondo, and S.~Nayatani, \emph{N-step energy of maps and the fixed-point property of random groups}, Groups Geom. Dyn. \textbf{6} (2012), 701--736, \url{https://doi.org/10.4171/GGD/171}.
 \bibitem{LiTam94} C.-K.~Li and B.-S.~Tam, \emph{A note on extreme correlation matrices}, SIAM J. Matrix Anal. Appl. \textbf{15} (1994), 903--908, \url{https://people.wm.edu/~cklixx/corr.pdf}.

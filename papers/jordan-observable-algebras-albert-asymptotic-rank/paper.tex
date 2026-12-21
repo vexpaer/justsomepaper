@@ -7524,6 +7524,76 @@ in shift coordinate one. The equality family is contained in
 this graph, proving the sharpness assertion.
 \end{proof}
 
+\begin{proposition}[An exact obstruction to dropping the fifth lag]
+\label{prop:projective-six-lag-obstruction}
+Use the sharp coefficients \(a,b,c\) and \(M=M_*\) from the
+three-power comparison. In the six-coordinate coefficient relaxation,
+fix \(y=(b,a,c,0,0,0)\); let \(x\) have norm one,
+\(c_0\ge M\), and \(c_3,c_4\ge0\) in the lag convention above.
+(The negative third and fourth lags are then zero.)
+Put \(\beta=c/b\), \(p=a(b+c)\),
+\(K_0^2=a^2+b^2-p^2\), and \(J=2+(a/b)^2\).
+For \(0\le u\le\beta\) the exact maximum of
+\(c_1-c_3-c_{-3}-u c_5\) in this relaxation is
+\[
+ 2ab+\sqrt{1-M^2}
+       \left(\sqrt{K_0^2+(c-ub)^2/J}-K_0\right).
+\]
+In particular, even exact third- and fourth-lag sign constraints and
+the exact matching target do not imply the five-power upper bound
+in six coordinates. On this slice the fifth-lag penalty \(\beta\)
+is precisely sufficient, and any smaller nonnegative penalty fails.
+This is not a six-power geometric comparison.
+\end{proposition}
+
+\begin{proof}
+Write \(v_j=D_6^j y\), where \(D_6\) is the lower shift, so
+\(c_j=\langle x,v_j\rangle\) for nonnegative lags.
+In the first three coordinates of \(v_1-v_3-u v_5\)
+the vector is \(w=(0,b,a)\). In the last three it is
+\((c-b,-a,-c-ub)\). The last coordinates of \(v_3,v_4\)
+are \((b,a,c)\) and \((0,b,a)\), respectively.
+The vector \(z_*=(1,-a/b,1)\) is perpendicular to both
+because \(a^2=b(b+c)\), and its squared norm is \(J\).
+Let \(s=(c-ub)/J\). Add to the objective vector
+\(\mu_3 v_3+\mu_4 v_4\), where
+\[
+  \mu_3=1-\beta+s/b,\qquad
+  \mu_4=(a/b)(\beta-2s/b).
+\]
+They are positive since \(0\le s/b\le\beta/J\) and \(J>2\).
+This can only increase the objective on the feasible set.
+The resulting first and last triples are \(w,s z_*\) exactly;
+the final coordinate follows either by subtraction or by projection
+onto \(z_*\).
+
+The projection of \((w,s z_*)\) onto the line spanned by
+\(y\) is \(p y\), and its perpendicular norm is
+\(K=\sqrt{K_0^2+(c-ub)^2/J}\).
+Therefore, writing \(m=\langle x,y\rangle\), Cauchy--Schwarz
+bounds the objective by \(p m+K\sqrt{1-m^2}\).
+This expression is decreasing for \(M\le m\le1\).
+Indeed in the first three coordinates the sharp relation
+\(t y+w=\lambda X\), with \(t>0\), gives
+\[
+ M=\frac{p+t}{\sqrt{(p+t)^2+K_0^2}}
+ >\frac{p}{\sqrt{p^2+K_0^2}}
+ \ge\frac{p}{\sqrt{p^2+K^2}},
+\]
+using \(K_0>0\).
+Equality at \(m=M\) is achieved by taking the transverse part
+of \(x\) to be \(\sqrt{1-M^2}\) times the normalized projection
+of \((w,s z_*)\) perpendicular to \(y\).
+Its last triple is a multiple of \(z_*\), so the two lag
+constraints are both active and the added objective vanishes.
+At \(u=\beta\) this is the original three-power pair, with
+value \(2ab=pM+K_0\sqrt{1-M^2}\).
+For \(u<\beta\) the extra term is strictly positive.
+The truncated analytic dual has fifth coefficient \(-\beta\),
+so this computation identifies exactly why discarding that
+coefficient loses information in the relaxation.
+\end{proof}
+
 \begin{proposition}[Weighted projective-plane vertex obstruction]
 \label{prop:median-projective-weighted}
 Let the link be the incidence graph of any projective plane

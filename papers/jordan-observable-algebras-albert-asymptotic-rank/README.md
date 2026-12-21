@@ -50,3 +50,5 @@ Fourth powers can approximate any fixed partial-permutation pattern on prescribe
 The same sharp leading coefficient now holds for **five** consecutive incidence powers on square Desarguesian orders, even with Hilbert-valued coefficients and separate column normalizations. One matching couples both cubic signs, both quartic signs, and the doubly low forward test. Unrestricted comparison and six powers are not covered. [Exact fixture replay](verify_projective_five_term.py).
 
 All leading five-power extremizers now give the same Gram as the sharp three-power pair, with a sharp square-root coefficient stability bound. The three translated coefficients need not be pairwise orthogonal: their two adjacent inner products may cancel. [Rational lag replay](verify_projective_five_rigidity.py).
+
+The five-power sign tests alone provably cannot yield the same bound in six coordinates. With one coefficient vector fixed, the six-coordinate relaxation has an exact sharp excess unless the fifth lag carries its full dual penalty. This does not construct a better actual six-power incidence Gram. [Dual replay](verify_projective_six_lag_obstruction.py).

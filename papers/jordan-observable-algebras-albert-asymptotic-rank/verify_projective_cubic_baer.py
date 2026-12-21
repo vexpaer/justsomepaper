@@ -80,6 +80,7 @@ def fixture(p):
                 v=old
         mate.update(m)
         assert len(set(mate.values()))==len(mate)==n
+    high_forced=mate.copy()
     complete(mate)
     px={x for x,l in mate.items() if l in adj[pt]}
     ly={mate[y] for y in adj[ln]}
@@ -106,6 +107,38 @@ def fixture(p):
     llow={low[x] for x in adj[ln]}
     cubic_low=sum(len(plow.intersection(adj[l])) for l in llow)
     assert cubic_low==2*q
+    if p>=6:
+        p2 = next(x for x in range(n) if x not in baer and x not in adj[ln])
+        l2 = next(l for l in adj[p2] if l not in baer and l not in adj[pt])
+        bad_lines = (set(adj[p2]) & baer) | (set(adj[p2]) & set(adj[pt])) | {ln,l2}
+        bad_points = set().union(*(set(adj[l]) for l in bad_lines))
+        pp2 = next(x for x in range(n) if x not in baer and x not in bad_points)
+        l2p = next(l for l in adj[pp2] if l not in baer and l not in adj[p2]
+                   and l not in adj[pt] and not (set(adj[l]).intersection(adj[l2]) & (baer | set(adj[ln]))))
+        together = high_forced.copy()
+        high_lines = set(together.values())
+        request={p2:l2}
+        for l in adj[p2]:
+            if l!=l2:
+                x,=set(adj[l]).intersection(adj[l2p])
+                request[x]=l
+        for x in adj[l2]:
+            if x!=p2:
+                l,=set(adj[x]).intersection(adj[pp2])
+                request[x]=l
+        assert len(request)==len(set(request.values()))==2*q+1
+        take={x:l for x,l in request.items() if x not in together and l not in high_lines}
+        assert len(request)-len(take)<=8 and take[p2]==l2
+        assert pp2 in take and l2p in take.values()
+        together.update(take)
+        complete(together)
+        def cubic_at(x,l):
+            xx={a for a,b in together.items() if b in adj[x]}
+            ll={together[a] for a in adj[l]}
+            return sum(len(xx.intersection(adj[b])) for b in ll)
+        hi,lo=cubic_at(pt,ln),cubic_at(p2,l2)
+        assert hi>=p**3-p and lo<=2*q+96 and hi>lo
+        print(f"same matching p={p}: high N³={hi}, low N³={lo}; lost {len(request)-len(take)} forced edges")
     print(f"p={p}, q={q}, n={n}, (N^3)_ii={cubic}, centered ratio={scaled_num}/{n*p**3}, contrasting cubic={cubic_low}")
 
 if __name__=="__main__":
@@ -114,4 +147,7 @@ if __name__=="__main__":
     for s in range(5,501):
         q=s*s; n=q*q+q+1
         assert 2*(q-s-1)**2 > 2*q+n-1
-    print("496 independent integer Hall bound checks passed")
+    for s in range(6,501):
+        q=s*s;n=q*q+q+1
+        assert 2*(q-s-3)**2 > 2*q+n-1
+    print("991 independent integer Hall bound checks passed")

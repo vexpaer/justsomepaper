@@ -140,3 +140,5 @@ Reassessed after the three-term converse: the arbitrary-matching leading coeffic
 Reassessed after the second-order three-term comparison. The leading and next angular coefficients are now sharp within that class; this does not resolve the unrestricted transition or improve any tensor-rank bound. The six anchors stay **E / 82** (22/20/14/15/6/5), with no Lean claim. [Replay](verify_projective_second_term.py).
 
 Reassessed after the Baer subplane cubic obstruction. It rules out reusing the coefficient normalization for a four-term ansatz without revisiting cubic diagonal terms; it does not settle the four-term or unrestricted thresholds. Anchors stay **E / 82** (22/20/14/15/6/5), without a new rank or Lean result.
+
+Reassessed after the simultaneous cubic construction: the normalization obstruction now holds within one matching, for every four-consecutive-power real stencil with both endpoint coefficients nonzero. No new unrestricted comparison, rank, or Lean result; still **E / 82** (22/20/14/15/6/5).

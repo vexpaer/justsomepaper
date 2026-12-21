@@ -6441,6 +6441,80 @@ This obstructs a normalization argument, not all four-term
 comparisons.
 \end{proof}
 
+\begin{corollary}[Nonconstant cubic diagonal within a single matching]
+\label{cor:projective-cubic-same}
+Under the hypotheses of Proposition~\ref{prop:projective-cubic-baer},
+if \(s\ge6\) there is a \emph{single} perfect matching with two indices
+\(i,j\) such that \((N^3)_{ii}\ge s^3-s\) and
+\((N^3)_{jj}\le2q+96\). Hence their centered cubic diagonal entries
+tend to one and zero, respectively, along any sequence of such
+planes with \(s\to\infty\).
+If \(V=\sum_{r=0}^3 c_r U_0^{u+r}\), where \(c_r\in\mathbb C\) and
+the zeroth and negative powers mean \(P\) and powers of the transpose
+on the centered subspace, respectively, then
+\[
+ \|V e_i\|^2-\|V e_j\|^2
+ =2\operatorname{Re}(\overline{c_0}c_3)
+   \bigl((U_0^3)_{ii}-(U_0^3)_{jj}\bigr).
+\]
+So no nonzero common scalar can give unit columns in this matching
+when \(\operatorname{Re}(\overline{c_0}c_3)\ne0\). In particular this
+applies to real stencils with both endpoint coefficients nonzero.
+\end{corollary}
+
+\begin{proof}
+Keep all high-cubic prescribed pairs at the exterior flag \((p,L)\)
+from the preceding proof. Choose an exterior \(v\notin L\), and an
+exterior line \(M\) through \(v\) but not \(p\). Choose an exterior
+\(v'\) outside \(L,M\), the line \(pv\), and the unique Baer line
+through \(v\). This is possible: at most \(4(q+1)+(q+s+1)\)
+points are excluded, fewer than \(n\).
+Choose an exterior \(M'\) through \(v'\), through neither \(p\) nor
+\(v\), with \(r=M\cap M'\) exterior and outside \(L\). These
+requirements exclude at most five lines of the pencil at \(v'\):
+the unique Baer line, the joins to \(p\) and \(v\), and the joins
+to the unique Baer point of \(M\) and to \(L\cap M\).
+At \((v,M)\), form the low-cubic prescription from the preceding
+proof using \((v',M')\). Drop exactly those prescribed low pairs
+that conflict with the high prescription. At most eight are lost:
+the low points lie on \(M\) or \(M'\), each meeting the high
+exterior point set on \(L\) in at most one point and the Baer
+points in at most one point. Dually, the two exterior low pencils
+meet the high used lines through \(p\) in at most one line per
+pencil and the Baer lines in at most one line per pencil.
+The three low pairs \((v,M)\), \((v',vv')\), \((r,M')\)
+do not conflict by the choices of points and lines.
+
+For the combined partial matching, every remaining point is outside
+\(\{p,v,v'\}\), and every remaining line is outside
+\(\{L,M,M'\}\). Thus each remaining vertex loses at most \(s+1\)
+Baer neighbors and at most three other neighbors, one per pencil
+or line. The same small-side Hall proof applies with
+\(d_1=q-s-3\):
+\[
+ 2d_1^2-2q-(n-1)=s^2(s^2-4s-13)+12s+18>0
+ \qquad(s\ge6).
+\]
+The high lower bound survives unchanged. At the low flag the two
+point/line sets counting cubic incidences each differ from the ideal
+low sets by at most eight additions and eight losses, since
+surviving prescribed pairs still apply. Count only possible
+increases. Every additional point meets at most two of the ideal
+low lines (\(M\) and at most one line through \(v'\)), since
+\(v'\) belongs to the ideal point set. Every additional line meets
+at most two ideal low points (\(v\) and at most one point of
+\(M'\)), since \(M'\) belongs to the ideal line set. The ideal
+count is \(2q\); adding these mixed contributions and at most
+\(8^2\) between additional vertices gives \(2q+96\).
+The bounds imply strict inequality between these two entries for
+every \(s\ge6\). Finally the diagonal of \(V^* V\) is a linear
+combination of diagonals of powers from \(-3\) to \(3\). The
+first and second powers and \(P\) have constant diagonals,
+so subtraction leaves just the displayed extreme term.
+No assertion is made about site-dependent or multi-block
+normalization.
+\end{proof}
+
 \begin{proposition}[Weighted projective-plane vertex obstruction]
 \label{prop:median-projective-weighted}
 Let the link be the incidence graph of any projective plane

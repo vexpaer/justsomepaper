@@ -5964,6 +5964,60 @@ These dominate the actual forward cosine. The pairwise
 uniform assertion. The proposition does not cover noncyclic matchings.
 \end{proof}
 
+
+\begin{proposition}[Sharp threshold for all ten cyclic matchings of the order-nine link]
+\label{prop:median-order-nine-cyclic}
+Use the incidence shifts \(D=\{0,8,11,24,28,33,34,70,72,84\}\)
+modulo \(91\). Move both ends of every edge of any cyclic
+matching inward by \(\theta\in[0,\pi/6]\), with unit weights and
+positive radii at each of the \(182\) occurrences. Then the apex
+is a median and the exact nonexpanding threshold is
+\[
+ \theta_*=\tfrac12\arcsin((40-12\sqrt3)/73)=0.13318154\ldots .
+\]
+At two typewise constant radii the sharp squared dilation is
+\(\max\{1,(10U-3)/(10U-M-9F)\}\), with \(M,F,U\) as above.
+The value for \(U=1\) is sharp uniformly over arbitrary radii.
+\end{proposition}
+
+\begin{proof}
+Each nonzero difference occurs once in \(D\), so the
+centered incidence norm is \(3\). The vertex cosine sum
+is \(1-45+5-81=-120\); the route and sine interpolation
+arguments in Proposition~\ref{prop:median-order-three-matching}
+give the unchanged descriptions of the actual cosines and
+the apex median. Nonexpansion requires \(M+9F\le3\); its
+unique equality occurs at the displayed angle and
+\(z_*=3M_*=(216\sqrt3-63)/146\in(213/100,107/50)\).
+
+Multiplication by \(3\) modulo \(91\) gives three orbits in
+\(D\), represented by \(0,8,28\). For shifted incidence
+matrix \(N\), use the same identical diagonal circulants
+\(A\) and cross matrix \(AN/3\). For \(z=3m=9/10\) the
+circulant is the centered simplex with off-diagonal \(-1/90\).
+For \(z=107/50\), the integer coefficients of the three
+circulants are in the accompanying exact replay
+\texttt{verify\_projective\_order9\_cyclic.py}; their diagonal
+scales are respectively \(180000,90000,90000\).
+For each, zero row sums and the first \(90\) positive
+principal leading minors prove positivity on the centered
+space. The \(AN\) matching and forward entries are \(107/50\)
+and \(343/450\); the other \(AN\) entries are at least \(-3/2\).
+The off-diagonal entries of \(A\) are at least \(-1/2\), and
+its forward entries exceed \(1/20\) at the upper endpoint.
+The block Gram is positive semidefinite because \(N/3\)
+is orthogonal on the centered space. At \(z_*\) the forward
+entries of the interpolated \(A\) are positive.
+Below the threshold, use the same incidence equality
+and the interpolation between the two certified endpoints
+to attain the dilation bound. Above it, interpolate toward
+the Gram whose four blocks are all the threshold \(A\):
+the incident forward-coordinate chords again dominate
+the forward cosine as their slopes are at least \(-1\).
+The \(U=1\) dilation works at arbitrary radii and is attained
+at equal radii. This proves only the cyclic matching family.
+\end{proof}
+
 \begin{proposition}[Weighted projective-plane vertex obstruction]
 \label{prop:median-projective-weighted}
 Let the link be the incidence graph of any projective plane

@@ -161,3 +161,5 @@ The uniform projective matching extension applies the two-level centered Gram be
 The mirrored two-sided incidence-vector construction strengthens the comparison for the same arbitrary-matching supports; the earlier whole-link calculation and ordinary incidence identities remain prior. The contribution is the explicit finite-order bound and improved sufficient transition coefficient, not a global-priority or rank claim.
 
 The three-term converse uses Hall's representative theorem, elementary projective incidence identities, and Perron–Frobenius. The additional claim is sharpness for this explicit Gram construction class, not the unrestricted transition, rank, or global priority.
+
+The next-order calculation uses the exact forward two-step counts and a Perron-gap stability bound. It identifies the second coefficient only for the three-term incidence class; Chen's whole-link problem and the unrestricted transition are independent.

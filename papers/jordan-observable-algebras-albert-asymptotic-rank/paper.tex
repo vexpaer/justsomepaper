@@ -6272,6 +6272,80 @@ that leading term on every matching. The expansion of \(F\) in the
 preceding proof now gives the angle assertion.
 \end{proof}
 
+The optimal angle within the three-term class has the sharper expansion
+\[
+ \theta_{\mathrm{three}}(q)=\frac{\pi}{12}
+ -\frac{a_*b_*}{\sqrt q}+\frac{B_*}{q}+O(q^{-3/2}),
+ \qquad B_*\simeq0.25044375 .
+\]
+Here the threshold is uniform over perfect matchings, and no threshold
+for the unrestricted comparison is asserted. To define \(B_*\), use
+\(M_*=\sqrt3/2\) and \(a,b,c,d,t\) from the preceding proof at \(M_*\), and set
+\[
+ L_*=2a(b+c),\qquad Q_*=b^2-c^2-2abL_*,
+ \qquad B_*=-\tfrac12\{Q_*+t[L_*(1-M_*)+ab]\}.
+\]
+
+For the second term, fix \(M\) in a compact neighborhood of \(M_*\).
+Write \(\epsilon=q^{-1/2}\), use \(R,S\) as above and abbreviate
+\[
+ m=x^{\mathsf T}Ry,\quad f=x^{\mathsf T}Sy,\quad
+ L=x_0(x_1+x_2)+y_0(y_1+y_2),\quad
+ H=(x_0(y_1+y_2)+y_0(x_1+x_2))-mL .
+\]
+The matching entry is \(m+\epsilon H+O(\epsilon^2)\), uniformly for
+unit coefficient vectors. The distinguished forward entry is
+\(\epsilon f+\epsilon^2 Q(x,y)+O(\epsilon^3)\), where
+\(Q(x,y)=x_1y_1-x_2y_2-fL\). In fact the centered quadratic powers
+on this pair are \(\epsilon^2+O(\epsilon^4)\) and
+\(-\epsilon^2+O(\epsilon^4)\); the column-normalization product is
+\(1+\epsilon L+O(\epsilon^2)\). For mirrored nonnegative coefficients
+the same forward expression is a uniform lower bound with
+an \(O(\epsilon^3)\) error, because every nonmatching forward incidence
+has \((N^2)_{ij}=2\) and \((N^2)_{ji}\ge0\). The other cosine bounds
+continue to hold by the nonnegative-product estimate.
+
+Let \(v=(a,b,c)\) be the Perron unit vector for target \(M\).
+The top eigenvalue \(\lambda\) of \(S+tR\) is separated in modulus
+from all other eigenvalues, because this matrix is irreducible and
+has a positive diagonal entry. With
+\(E=\min_{\sigma=\pm1}(\|x-\sigma v\|^2+\|y-\sigma v\|^2)\)
+there is a constant \(\gamma>0\) such that
+\[
+ f+tm\le \lambda-\gamma E.
+\]
+Indeed, writing \(x_v,y_v\) for the components along \(v\), the
+loss is at least half the spectral gap in modulus times the sum
+of the squared perpendicular components, plus
+\(\lambda(x_v-y_v)^2/2\). Near the two maximizing pairs this bounds
+\(E\) from below up to a positive constant, and away from them use
+compactness. The constants can be taken uniform in the indicated
+neighborhood of \(M_*\). If the matching entry is at least \(M\),
+the forward coefficient after dividing by \(\epsilon\) is thus
+at most
+\[
+ 2ab-\gamma E+\epsilon(Q(x,y)+tH)+O(\epsilon^2)
+ \le 2ab+\epsilon(Q(v,v)+tH(v,v))+O(\epsilon^2).
+\]
+The second inequality uses Lipschitz continuity and simultaneous
+sign invariance of \(Q+tH\), followed by maximizing
+\(-\gamma E+O(\epsilon\sqrt E)\). This gives the uniform converse.
+
+For the lower bound, use mirrored coefficients \(v(M')\) with the
+adjusted target \(M'=M-\epsilon H(v,v)+O(\epsilon^2)\), choosing the
+bounded second-order adjustment to meet the actual matching requirement
+exactly. Such \(M'\) exists by the implicit function theorem applied
+to the matching entry, whose derivative with respect to \(M'\) tends
+to one. Since \(v\) is a differentiable unit vector and
+\((S+tR)v=\lambda v\), differentiating the Rayleigh form at the fixed
+multiplier \(t\) gives \((2ab)'=-t\) as a function of \(M\).
+This proves that the same coefficient is attained to
+\(O(\epsilon^3)\). Finally \(H(v,v)=2a(b+c)(1-M)\).
+In the angular window in question \(M=M_*-a_*b_*\epsilon+O(\epsilon^2)\)
+and \(F=2(\pi/12-\theta)+O(\epsilon^3)\). Substituting both expansions
+and absorbing the uniform error by an \(O(\epsilon^3)\) shift in
+\(\theta\) gives the stated threshold.
+
 \begin{proposition}[Weighted projective-plane vertex obstruction]
 \label{prop:median-projective-weighted}
 Let the link be the incidence graph of any projective plane

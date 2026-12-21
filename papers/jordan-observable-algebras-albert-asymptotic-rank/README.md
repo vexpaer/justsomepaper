@@ -26,3 +26,5 @@ See [paper.tex](paper.tex), [scope and prior art](PRIORITY.md) and run [the smal
 A second arbitrary-matching comparison uses two mirrored incidence-vector systems. It improves the sufficient near-midpoint coefficient to 0.46027745 (necessary coefficient 1/2), and gives an explicit radius-independent test for every order at least six. This does not determine the transition everywhere.
 
 The leading coefficient 0.46027745 is now proved optimal **within the three-term incidence-vector class**, even with separate signed coefficients on the two sides. A forced perfect matching gives a forward pair without a reverse two-step path, and a three-dimensional spectral bound gives the converse. The unrestricted comparison remains open. [Exact fixture replay](verify_projective_three_term.py).
+
+The three-term angle threshold now has an exact second-order coefficient: +0.25044375/q after the leading −0.46027745/√q, with remainder O(q^−3/2). The bound still applies only within this construction class. [Arithmetic and expansion replay](verify_projective_second_term.py).

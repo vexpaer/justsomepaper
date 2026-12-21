@@ -1,0 +1,50 @@
+name: O-level journal preflight
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'submissions/journals/o-level-2026-12-21/**'
+      - '.github/workflows/o-level-journal-preflight.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  manuscript:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - id: isotropic
+            dir: submissions/journals/o-level-2026-12-21/isotropic
+            file: main.tex
+            script: papers/isotropic-zero-error-schmidt/verify_transport.py
+          - id: qutrit-werner-holevo
+            dir: papers/qutrit-werner-holevo-all-tensor-powers
+            file: paper.tex
+            script: papers/qutrit-werner-holevo-all-tensor-powers/verify.py
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install LaTeX and arithmetic dependency
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y texlive-latex-base texlive-latex-recommended texlive-latex-extra latexmk
+          python -m pip install sympy==1.14.0
+      - name: Replay supporting checks
+        run: python "${{ matrix.script }}"
+      - name: Build fresh candidate PDF
+        working-directory: ${{ matrix.dir }}
+        run: |
+          latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build "${{ matrix.file }}"
+          if grep -E 'LaTeX Warning: (There were undefined references|Citation .* undefined|Reference .* undefined)' build/*.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: journal-candidate-${{ matrix.id }}
+          path: |
+            ${{ matrix.dir }}/build/*.pdf
+            ${{ matrix.dir }}/build/*.log
+            ${{ matrix.dir }}/${{ matrix.file }}
+          if-no-files-found: error

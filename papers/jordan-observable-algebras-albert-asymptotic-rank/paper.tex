@@ -5725,6 +5725,91 @@ and is attained in the all-equal case.
 
 
 
+
+\begin{proposition}[Exact threshold at every cyclic matching of the order-five link]
+\label{prop:median-order-five-cyclic}
+In the cyclic order-five projective plane, use incidence
+\(j-i\in D=\{0,1,3,8,12,18\}\subset\mathbb Z/31\), and match
+\(p_i\) to \(l_{i+s}\) for any \(s\in D\). Move both ends of each
+matched edge inward by \(\theta\in[0,\pi/6]\), with unit weights at
+the \(62\) resulting occurrences and arbitrary positive radii.
+The apex is a median. Its radius-preserving nonexpanding Euclidean
+comparison begins exactly at
+\[
+ \theta_*=\tfrac12\arcsin\!\left((12-2\sqrt{15})/21\right)
+ =0.10199235\ldots.
+\]
+With \(M=\cos(\pi/3-2\theta)\), \(F=\cos(\pi/3+2\theta)\) and
+\(U=(R^2+S^2)/(2RS)\) for typewise constant radii, the least squared
+dilation is \(\max\{1,(6U-\sqrt5)/(6U-M-5F)\}\). At \(U=1\)
+this is the sharp uniform guarantee for arbitrary radii.
+\end{proposition}
+
+\begin{proof}
+The differences of \(D\) exhaust the nonzero residues, and the vertex
+cosine sum is \(1-30/2+6/2-25=-36\). Apply the endpoint routes and
+sine interpolation used in
+Proposition~\ref{prop:median-order-three-matching}: the apex is a
+median, matched and other incident cross cosines are \(M,F\), and
+all remaining off-diagonal cosines are at most \(-1/2\).
+The centered incidence norm is \(\sqrt5\), so \(M+5F\le\sqrt5\)
+is necessary. The expression decreases strictly with \(\theta\);
+solving the equality gives the displayed angle and
+\(M_*=(20\sqrt3-3\sqrt5)/42\), \(F_*=(\sqrt5-M_*)/5\).
+
+We construct the boundary Grams \(m+5f=\sqrt5\) over
+\(5/6\le z=\sqrt5\,m\le3/2\). The map \(d\mapsto5d+3\)
+permutes \(D\) in cycles \((0,3,18)\) and \((1,8,12)\),
+so \(s=0,1\) suffice, by the same index relabeling as for
+order four. Let \(N\) be the circulant incidence with shifts \(D-s\).
+Use a centered symmetric circulant \(A\) in both diagonal blocks
+and \(AN/\sqrt5\) in the cross block. At \(z=5/6\)
+take constant off-diagonal \(-1/30\). At \(z=3/2\) take
+the following entries of \(100A\) at shifts \(1,\ldots,15\);
+the diagonal is \(100\) and opposite shifts agree:
+\[
+\begin{array}{c|rrrrrrrr}
+s&1&2&3&4&5&6&7&8\\\hline
+0&10&-17&9&-10&-19&-28&-11&10\\
+1&9&9&-1&-11&-15&-25&10&-27
+\end{array}\quad
+\begin{array}{c|rrrrrrr}
+s&9&10&11&12&13&14&15\\\hline
+0&-8&0&5&11&10&-17&5\\
+1&-4&13&12&-2&-9&10&-19
+\end{array}.
+\]
+Zero row sums and positivity of the first thirty leading principal
+minors certify PSD as in Proposition~\ref{prop:median-order-four-cyclic};
+the integer elimination is included in the arithmetic replay.
+The \(AN\) entries on matching and forward incidences are
+\(3/2,7/10\), and on nonincidences they are at least \(-1\).
+Thus interpolation from the simplex respects the remaining angular
+lower bounds. Orthogonality of \(N/\sqrt5\) on the centered
+subspace proves block positivity.
+
+At \(z_*=(20\sqrt{15}-15)/42\in(37/25,3/2)\) all five
+forward shifts of \(A\) are positive: their upper endpoint
+entries are at least \(9/100\), and their lower entries are
+\(-1/30\). Interpolate from the threshold Gram toward the PSD
+Gram having all four blocks equal to this threshold \(A\).
+As \(M\) increases from \(M_*\) to one, each forward entry
+follows a chord of slope at least \(-1\), because
+\(F_*\le1-M_*\). The function
+\(F(M)=-M/2+\sqrt{3(1-M^2)}/2\) is concave with derivative
+less than \(-1\) for \(M>1/2\). Hence every chord dominates
+the required forward cosine and the other entry bounds persist.
+
+For \(\theta<\theta_*\) squared dilation changes a cross cosine
+lower bound \(C\) to \(\lambda C-(\lambda-1)U\).
+The incidence constraint gives the stated lower bound, at which
+the required \(m,f\) obey \(m+5f=\sqrt5\) and \(m\ge f\).
+In particular \(z\in[5/6,z_*]\), so the first interpolation
+attains equality. All other angular bounds weaken under dilation.
+Pairwise \(U\ge1\) proves the uniform guarantee, attained for
+equal radii. No assertion is made for noncyclic matchings.
+\end{proof}
+
 \begin{proposition}[Weighted projective-plane vertex obstruction]
 \label{prop:median-projective-weighted}
 Let the link be the incidence graph of any projective plane

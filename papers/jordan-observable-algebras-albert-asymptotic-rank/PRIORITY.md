@@ -147,3 +147,5 @@ Order-three matching extension: the distinct moving-support threshold is exactly
 
 
 The order-four cyclic matching extension treats all five translation matchings for the standard Singer set {0, 1, 4, 14, 16}, with two exact rational endpoint Grams and 5,210 arithmetic tests. The finite projective plane model and Chen’s whole-link invariant are prior. The theorem concerns a selected moving support and sharp radius-preserving dilation, not arbitrary matchings or a globally exhaustive priority claim.
+
+The order-five extension covers all six cyclic matchings of the standard 31-site Singer incidence model. Two rational circulants prove the converse to the incidence threshold, with exact sparse-route and minor checks; the adopted projective-plane construction and Chen's whole-link optimization are prior. The new claim is confined to the chosen moving supports and radius-preserving sharp dilation, not arbitrary perfect matchings or globally exhaustive priority.

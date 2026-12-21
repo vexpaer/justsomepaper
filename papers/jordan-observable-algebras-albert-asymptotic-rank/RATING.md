@@ -122,3 +122,5 @@ Reassessed after the exact order-three matching threshold and sharp dilation. Th
 
 
 Reassessed after the order-four cyclic-matching threshold and dilation. The two new rational endpoint Grams handle both cyclic matching orbits, including the orbit where the uncorrected spectral construction fails. The six anchors remain **E / 82** (22/20/14/15/6/5); grade counts are unchanged. No assertion about arbitrary order-four matchings or an exact tensor rank.
+
+Reassessed after the order-five cyclic-matching threshold and sharp dilation for 62 moving occurrences. Two exact rational endpoint Grams handle the full six-matching cyclic family. The six anchors stay **E / 82** (22/20/14/15/6/5): the finite comparison advances, but tensor-rank claims, the unrestricted comparison, Lean evidence and grade counts are unchanged. [Exact arithmetic](verify_projective_order5_cyclic.py).

@@ -42,3 +42,5 @@ The sharp leading three-term angle coefficient \(0.46027745\ldots\) remains opti
 Near equality in the leading four-power bound forces the coefficients to be close to an orthogonal combination of two translates of the same sharp three-power construction. For scaled forward deficit \(\delta\), the coefficient error on the witness matching is \(O(\sqrt{\delta+q^{-1/2}})\). This classifies leading equality, not the four-power second-order threshold.
 
 The square-root coefficient stability rate is sharp for actual incidence columns: adding an orthogonal centered identity system gives scaled forward loss of order \(\tau\) at coefficient distance of order \(\sqrt\tau\). The three flag bounds also have a sharp local linear response with quadratic error in the coefficient relaxation. Neither assertion determines the finite-order angular optimum.
+
+An all-length coefficient certificate extends the finite shift-operator dual by an analytic polynomial quotient. It identifies its full equality space and proves a length-independent gap. Higher incidence lags are not controlled, so this is not a five-power geometric converse.

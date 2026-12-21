@@ -179,3 +179,6 @@ The four-power converse uses the previous simultaneous three-flag matching, an a
 The four-power rigidity refinement uses the singular gap in the existing finite-dimensional dual and separates the two translated stencils by their endpoint products. Its scope is the leading equality set and a dimension-free coefficient error estimate, not a new incidence geometry or an unrestricted comparison.
 
 The stability-sharpness example is an orthogonal mixture with the normalized centered identity columns, within the same original incidence ansatz. The flag response uses a local scalar chart for the preceding operator certificate. It concerns the coefficient relaxation and does not show which flag perturbations are imposed by finite projective-plane matchings.
+
+The all-length coefficient dual uses the classical unit-circle identity for a reciprocal polynomial quotient and Parseval. The proof records the explicit incidence-coefficient specialization and a uniform finite-section gap; no priority is claimed for those classical analytic tools or for a geometric higher-power optimum.
+For background on the classical analytic framework, see [Garcia–Mashreghi–Ross, Finite Blaschke Products: A Survey](https://files01.core.ac.uk/download/pdf/232786284.pdf).

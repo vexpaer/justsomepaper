@@ -7122,6 +7122,67 @@ spheres and is quadratic. This proves the lower estimate
 already in a scalar coefficient space.
 \end{proof}
 
+\begin{corollary}[All-length coefficient dual and a uniform gap]
+\label{cor:projective-all-pass}
+Let \(X(z)=c+az+bz^2\), \(Y(z)=b+az+cz^2\) with the
+three-term sharp coefficients above. Define \(g_j\) by
+\[
+ g(z)=\sum_{j\ge0}g_jz^j=\lambda X(z)/Y(z).
+\]
+Thus \(g_0=t,\ g_1=1,\ g_2=0,\ g_3=-\beta,\)
+and \(g_4=\beta a/b\). For every \(n\ge3\) and every real Hilbert
+space, the truncated convolution \(B_n=g(D_n)\) with the lower
+shift \(D_n\) has norm \(\lambda\), and its right norm-attaining
+space is exactly the polynomials \(Y(z)H(z)\) of degree at most
+\(n-1\). On this space \(B_n(YH)=\lambda XH\). Furthermore
+\[
+ \lambda^2\|y\|^2-\|B_n y\|^2
+    \ge \beta^2\,\mathrm{dist}(y,Y\mathcal P_{n-3})^2.
+\]
+Here \(\mathcal P_{n-3}\) is the space of Hilbert-valued polynomials
+of degree at most \(n-3\). In particular this gives the coefficient
+dual \(t c_0+c_1-\beta c_3+\sum_{j=4}^{n-1}g_j c_j\le\lambda\)
+for unit coefficient pairs. It makes no assertion about the
+geometric restrictions on those higher lags.
+\end{corollary}
+
+\begin{proof}
+The identities for \(a,b,c,\lambda,t\) in
+Corollary~\ref{cor:projective-four-term-sharp} give
+\(a^2=b(b+c)\) and \(0<c<b\). The roots of \(Y\) are outside
+the closed unit disk: when conjugate nonreal they have modulus
+\(\sqrt{b/c}>1\), and otherwise they are negative real, with
+positive vertex radius \(a/(2c)\) exceeding \(1\) whenever
+\(a^2\ge4bc\) (then \(c\le b/3\)). Since
+\(Y(-1)=b+c-a>0\), neither real root lies in \([-1,0]\). On the
+unit circle \(X(z)=z^2\overline{Y(z)}\), so Parseval gives
+\(\|g y\|_{\ell^2}^2=\lambda^2\|y\|_{\ell^2}^2\).
+The defect is precisely the squared norm of the discarded tail.
+Since \(X,Y\) are coprime (their roots are on opposite sides of
+the circle), this tail vanishes exactly when \(y=YH\).
+The scalar polynomial division argument also applies to
+Hilbert coefficients, by testing each scalar functional.
+Comparing coefficients in \(Y g=\lambda X\) gives the
+displayed terms of the dual and
+\(b g_j+a g_{j-1}+c g_{j-2}=0\) for \(j\ge3\).
+
+The first two discarded coefficients, at indices \(n,n+1\),
+already have kernel \(Y\mathcal P_{n-3}\): if both vanish,
+the homogeneous second-order recurrence makes the entire
+tail zero. Regard them as a map \(T_n\) into two copies of
+the coefficient space. Its columns at indices \(n-2,n-1\)
+form the block \(\left(\begin{smallmatrix}0&1\\-\beta&0
+\end{smallmatrix}\right)\). Consequently
+\(T_nT_n^*\succeq\beta^2 I\) uniformly, and restriction
+to \((\ker T_n)^\perp\) has smallest singular value at least
+\(\beta\). The full tail has norm at least \(\|T_n y\|\),
+proving the gap. The dual follows by Cauchy--Schwarz, with
+equality exactly when \(y=YH\) and \(x=XH\) after unit
+normalization. For \(n=5\), the quartic coefficient has the
+opposite sign to the cubic one, which is why the geometric
+four-power argument is not a five-power converse.
+\end{proof}
+
 \begin{proposition}[Weighted projective-plane vertex obstruction]
 \label{prop:median-projective-weighted}
 Let the link be the incidence graph of any projective plane

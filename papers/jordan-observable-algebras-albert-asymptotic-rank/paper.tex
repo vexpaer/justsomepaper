@@ -6048,8 +6048,29 @@ below by \(\pi/12-1/(2\sqrt q)+O(q^{-1})\) and above by
  \frac{\pi}{12}-
  \frac{1-(\sqrt3-1)(1-1/\sqrt2)}{2\sqrt q}+O(q^{-1}).
 \]
-The upper endpoint uses the improved interpolation described below. These statements do not
-identify the transition for every matching or every order.
+The preceding upper endpoint uses the interpolation described below.
+For a stronger upper endpoint, put
+\[
+ d_* = \frac{\sqrt3-1}{2},\qquad
+ b_* = \frac{3d_*+\sqrt{16-7d_*^2}}8,\qquad
+ a_* = \sqrt{1-b_*^2-(b_*-d_*)^2}.
+\]
+Then the upper endpoint can be replaced by
+\(\pi/12-a_*b_*/\sqrt q+O(q^{-1})\), where
+\(a_*b_*\simeq0.46027745\). An explicit finite-order sufficient
+test for \(q\ge6\) and \(M\ge1/2\) is as follows. Define
+\[
+\begin{gathered}
+ n=q^2+q+1,\quad
+ d=\sqrt{(1-M)(1-2/n)},\quad b=(3d+\sqrt{16-7d^2})/8,\quad
+ c=b-d,\quad a=\sqrt{1-b^2-c^2},\\
+ D=1-(1+2bc)/n+2a(b+c)(1-k/n)/r,\qquad
+ H=\frac{(a+(b+c)k/r)^2}{n}.
+\end{gathered}
+\]
+If \(F\le (2ab/r-H)/D\), a nonexpanding comparison exists for
+all the prescribed radii.
+These statements do not identify the transition for every matching or every order.
 \end{proposition}
 
 \begin{proof}
@@ -6139,6 +6160,41 @@ the stated endpoints: the forward value of the chord at
 \(M=\sqrt3/2+O(q^{-1/2})\) is
 \([1-(\sqrt3-1)(1-1/\sqrt2)]/\sqrt q+O(q^{-1})\). The argument uses only
 projective-plane axioms and the choice of matching.
+
+To prove the strengthened test, use \(P=I-J/n\) and
+\(U_0=(N-kJ/n)/r\), so \(U_0U_0^{\mathsf T}=P\).
+The two sets of unit vectors are the columns of
+\[
+ V=D^{-1/2}(aP+bU_0^{\mathsf T}+cU_0),\qquad
+ W=D^{-1/2}(aP+cU_0^{\mathsf T}+bU_0).
+\]
+Indeed, the diagonals of \(P,U_0,U_0^2\) are respectively
+\(1-1/n,(1-k/n)/r,-1/n\): the last uses
+\((N^2)_{ii}=1\), since opposite nonmatching edges are forbidden, and
+\(k^2=n+q\). These diagonal identities show that \(V,W\) have
+unit columns and that the matching entry is \(1-(b-c)^2/D\).
+Both column sums are zero. The parameters are nonnegative for
+\(0\le d\le1/\sqrt2\): \(b\ge d\) and
+\(a^2=b(2b-d)\) by the equation \(4b^2-3db+d^2=1\).
+In particular \(D\ge1-2/n\), so the matching entry is at least \(M\).
+
+The upper cross Gram block before dividing by \(D\) is
+\((aI+bN/r+cN^{\mathsf T}/r)^2-HJ\).
+On a forward pair its nonnegative square contributes at least
+\(2ab/r\). The same-type blocks also arise from nonnegative matrix
+products by subtracting \(HJ\), so all other inner products are at least
+\(-H/D\). Cauchy--Schwarz gives \(H\le2/q+3/n\), and
+\(2/q+4/n\le1/2\) for \(q\ge6\). This proves the finite test.
+
+Near \(\theta=\pi/12\) on the \(1/\sqrt q\) scale,
+\(M=\sqrt3/2+O(q^{-1/2})\). The parameters tend to those with the star,
+with errors \(O(q^{-1/2})\), and the lower bound on the forward
+entry is \(2a_*b_*/\sqrt q+O(q^{-1})\). Since there
+\(F=2(\pi/12-\theta)+O(q^{-3/2})\), choosing a sufficiently large
+positive \(O(q^{-1})\) correction to the proposed angle gives the
+stated upper endpoint. This improves the earlier interpolation
+coefficient (approximately \(0.3928\)); the necessary coefficient
+\(1/2\) is not attained by this argument.
 \end{proof}
 
 \begin{proposition}[Weighted projective-plane vertex obstruction]

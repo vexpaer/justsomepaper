@@ -6894,6 +6894,86 @@ coefficients. The two mixed flags give the separate cubic sign bounds,
 as before. Positive column normalization does not affect the argument.
 \end{proof}
 
+\begin{corollary}[Sharp leading four-power coefficient on square-order planes]
+\label{cor:projective-four-term-sharp}
+Use centered vectors formed with any four consecutive powers of \(U_0\),
+with the zeroth power meaning \(P\), allowing separate real
+Hilbert-valued coefficients on the two sides and positive normalization
+at each column. At matching target \(M_*+O(q^{-1/2})\), where
+\(M_*=\sqrt3/2\), the optimal worst-matching leading forward
+coefficient on \(\mathrm{PG}(2,q)\) for square \(q\) is \(2a_*b_*\),
+the same as for three terms. In particular permitting a fourth
+consecutive power does not improve this uniform leading angle
+coefficient over all projective planes and matchings.
+The conclusion concerns this class of vectors, not arbitrary Grams.
+\end{corollary}
+
+\begin{proof}
+Use the matching of Proposition~\ref{prop:projective-cubic-mixed}.
+At each of the two endpoints of its doubly low forward incidence,
+the matched diagonal raw cubic is \(O(q)\). To see this, one of the
+two sets in the cubic count is the Baer point portion from that
+endpoint's outgoing pencil prescription, with \(O(1)\) exceptions.
+The other set is the image of the matched line, prescribed by the
+opposite orientation using two exterior pencils of a different
+Baer plane, also with \(O(1)\) exceptions. Each center of those
+pencils is exterior to the first plane, so each pencil contains
+only one line of that plane. Apart from \(O(1)\) exceptional lines,
+the image lines therefore meet the first Baer point portion at
+most once. The exceptional lines each meet at most \(s+1\) points
+there; the exceptional points each meet at most \(q+1\) lines.
+This proves the bound at both endpoints without imposing a new
+matching condition.
+
+Shift the powers to \(0,1,2,3\), using the centered isometry if
+necessary. Normalize the coefficient vectors \(x,y\) to norm one
+in the fourfold Hilbert sums, and use the numbers \(c_r\) of
+Proposition~\ref{prop:projective-cubic-mixed}. Put \(\epsilon=1/s\).
+At the two endpoints just analyzed, the norm of every such raw
+column is \(1+O(\epsilon)\): its squared norm uses the diagonal
+powers of differences of exponents, and the cubic diagonal is
+\(O(\epsilon)\) by the preceding bound. The zeroth, linear and
+quadratic diagonal estimates are as before. A positive
+forward lower bound \(F\) after normalization and the matching target thus imply
+\[
+ c_0\ge M_*-O(\epsilon),\qquad
+ \epsilon^{-1}F\le c_1-c_3-c_{-3}+O(\epsilon),\qquad
+ c_3,c_{-3}\ge-O(\epsilon).
+\]
+The last two sign tests use the mixed flags and do not require
+control of the column norms there.
+
+Here is a \(4\)-dimensional operator certificate for these three
+constraints. Write \(a,b,c\) for \(a_*,b_*,b_*-d_*\), put
+\(\beta=c/b\), \(\lambda=b^2/(a(b-c))\), \(t=\lambda\beta\),
+and let \(D\) be the lower shift on four coordinates. The matrix
+\[
+ B=tI+D-\beta E_{30}
+\]
+has norm \(\lambda\). Indeed if \(J_4\) reverses coordinates, then
+\(J_4B\) is symmetric. It exchanges the vectors \(y'=(0,b,a,c)\)
+and \(z'=(b,a,c,0)\), with factor \(\lambda\) in each direction,
+by \(\lambda b=a+tc\), \(\lambda a=b+ta\), and \(\lambda c=tb\).
+Thus its spectrum includes \(\pm\lambda\). The principal block
+after deleting coordinate zero is the direct sum of
+\(\left(\begin{smallmatrix}1&t\\t&0\end{smallmatrix}\right)\)
+and zero, with norm strictly below \(\lambda\):
+\(\lambda^2-\lambda-t^2=\lambda(a/b-1)>0\).
+Eigenvalue interlacing now proves the norm equality. The same
+operator norm applies after tensoring by the identity of any real
+Hilbert space, so
+\[
+ c_1-\beta c_3+t c_0=\langle x,By\rangle
+ \le\lambda=2ab+tM_*.
+\]
+Because \(0<\beta<1\), the sign bounds for \(c_3,c_{-3}\)
+complete the upper bound \(\epsilon^{-1}F\le2ab+O(\epsilon)\).
+The three-term construction in
+Proposition~\ref{prop:median-projective-uniform-window} embeds in
+four consecutive powers by a shift and achieves the same leading
+value uniformly. This proves both assertions.
+\end{proof}
+
 \begin{proposition}[Weighted projective-plane vertex obstruction]
 \label{prop:median-projective-weighted}
 Let the link be the incidence graph of any projective plane

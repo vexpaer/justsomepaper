@@ -173,3 +173,5 @@ The forward cubic bounds use the same classical Baer incidence counts and Hall c
 The oriented cubic construction uses two disjoint Baer subplanes, the classical Singer action in the Desarguesian example, and a common Hall completion with two forbidden matchings. The conclusion is a sign constraint for the specified four-power vector comparison, not a new subplane partition theorem or an unrestricted angular result.
 
 The three-flag cubic construction combines classical Baer and Singer geometry with four low-count prescriptions and two high-count prescriptions in a single matching. Its new scope here is a coupled coefficient inequality from the doubly low flag, not the subplane partition, an unrestricted angular threshold, or a global priority claim.
+
+The four-power converse uses the previous simultaneous three-flag matching, an additional count on its two matched diagonals, and an explicit shift-matrix norm certificate. It extends this paper's three-term angular converse to the four-power Hilbert-valued class; it does not claim an unrestricted optimum or priority for the classical projective geometry and spectral tools.

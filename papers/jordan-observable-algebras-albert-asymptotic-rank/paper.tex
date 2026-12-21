@@ -6018,6 +6018,129 @@ The \(U=1\) dilation works at arbitrary radii and is attained
 at equal radii. This proves only the cyclic matching family.
 \end{proof}
 
+\begin{proposition}[Uniform sharp-dilation regime for arbitrary projective-plane matchings]
+\label{prop:median-projective-uniform-window}
+In a projective plane of order \(q\ge4\), use any perfect matching of
+its incidence graph, and move the two matched endpoints inward by
+\(\theta\in[0,\pi/6]\) as before. Give all \(2(q^2+q+1)\) moving
+occurrences unit weight and positive radii. Write
+\[
+ r=\sqrt q,\quad k=q+1,\quad S_0=M+qF,\qquad
+ z_0=\frac{q^2+q+2qr-1}{2((q+1)r+q)},\quad m_0=z_0/r,
+\]
+where \(M=\cos(\pi/3-2\theta)\) and \(F=\cos(\pi/3+2\theta)\).
+The apex is a median. For radii separately constant on the two types,
+put \(U=(R^2+T^2)/(2RT)\); every squared dilation is at least
+\[
+ L(U)=\max\{1,(kU-r)/(kU-S_0)\}.
+\]
+If \(S_0\ge r\) and \(1-(1-M)L(1)\le m_0\), this bound is exact
+at every \(U\), and \(L(1)\) is sharp uniformly over arbitrary positive
+radii. Regardless of the radii, a nonexpanding comparison exists if
+\[
+ M\ge m_0,\qquad (r+1)M+qF\le r+z_0.
+\]
+Consequently, as \(q\to\infty\), the sharp-dilation window extends from
+zero angle to any fixed angle below
+\(\frac12\arcsin(1/(2\sqrt3))\). The nonexpanding transition is bounded
+below by \(\pi/12-1/(2\sqrt q)+O(q^{-1})\) and above by
+\[
+ \frac{\pi}{12}-
+ \frac{1-(\sqrt3-1)(1-1/\sqrt2)}{2\sqrt q}+O(q^{-1}).
+\]
+The upper endpoint uses the improved interpolation described below. These statements do not
+identify the transition for every matching or every order.
+\end{proposition}
+
+\begin{proof}
+Write \(n=q^2+q+1\) and label the incidence matrix \(N\) so that matched
+pairs are on its diagonal. The point and line endpoint cosine sums
+are both \(3(1-q^2)/2\); interpolation of those sums along link edges
+proves the median assertion. The same endpoint routes as in
+Proposition~\ref{prop:median-order-three-matching} give cosines \(M\) and
+\(F\) on matching and other incidence pairs. All remaining distinct
+pairs of occurrences have cosine at most \(-1/2\).
+The centered incidence norm is \(r\), giving
+\(m+qf\le r\) for any uniform lower bounds \(m,f\) on those two
+types of cross inner products in a median-preserving comparison.
+Replacing a cross cosine \(c\) by its required post-dilation lower
+bound \(U-(U-c)L\) proves the displayed necessary bound.
+
+Here the incidence matrix need not be circulant. Put
+\[
+ B=N+N^{\mathsf T}-2I,\qquad
+ a=(z-1)/q,\quad b=(1-2z)/(q(q-1)),\qquad
+ A=(1-b)I+(a-b)B+bJ .
+\]
+The graph of \(B\) is simple and \(2q\)-regular. In fact, two opposite
+nonmatching incidences would give a four-cycle together with their
+matching incidences. Thus \(A\) has unit diagonal and zero row sums.
+The identity \(NN^{\mathsf T}=N^{\mathsf T}N=qI+J\) implies that \(A\)
+commutes with \(N\), and on the centered subspace
+\(B\succeq-(2+2r)I\). For \(q/(q+1)\le z\le z_0\) we have
+\(a\ge b\) and \(1-b-(2+2r)(a-b)\ge0\). Hence \(A\) is positive
+semidefinite. The block Gram with both diagonal blocks \(A\) and
+upper cross block \(AN/r\) is positive semidefinite by orthogonality
+of \(N/r\) on the centered subspace and commutation with \(A\).
+Its columns represent centered unit vectors.
+
+On the matching diagonal, \(AN=1+qa=z\). For \(i\ne j\) and
+\(N_{ij}=1\), the sum for \((AN)_{ij}\) has the terms \(1,a\) from
+\(i,j\), and \(q-1\) terms equal to \(b\). Indeed any other
+\(h\) with \(N_{hj}=1\) has neither \(N_{hi}=1\) (rows \(h,i\)
+would share columns \(i,j\)) nor \(N_{ih}=1\) (the same rows
+would share columns \(h,j\)). Thus the forward entry is
+\(1+a+(q-1)b=1-z/q\). Every nonincident entry is at least \(kb\).
+Since \(z_0<(r+1)/2\) and \(q(q-1)\ge2k\) for \(q\ge4\), we
+have \(kb\ge-r/2\); also \(a,b\ge-1/2\). The centered block
+Gram therefore realizes \(m=z/r, f=(r-m)/q\) with every
+other required inner product at most \(-1/2\).
+
+For \(S_0\ge r\), the matching demand at \(L=L(U)\) is
+\[
+ m=M-\frac{(U-M)(S_0-r)}{kU-S_0}.
+\]
+It decreases with \(U\), because \(kM-S_0=q(M-F)\ge0\), and its
+limit at infinity is \((r+q(M-F))/k\ge r/k\).
+Thus the hypothesis at \(U=1\) puts every required \(z=rm\)
+in the constructed interval. At arbitrary radii, each pairwise
+value of \((R_i^2+R_j^2)/(2R_iR_j)\) is at least one; at fixed
+\(L(1)\ge1\), this can only lower the required inner product.
+Equal radii attain the uniform lower bound.
+
+For the final sufficiency claim, start with the Gram at \(z_0\)
+and interpolate toward the Gram whose four blocks are all \(A\).
+The matching entry traverses \([m_0,1]\); the forward entry at
+matching value \(M\) is
+\((r+z_0-(r+1)M)/q\), since the slope is \(-(r+1)/q\).
+The nonincidences and same-type entries are still at least \(-1/2\).
+For \(q\ge5\) one can improve the collapsed endpoint. Put
+\(s=(2q)^{-1/2}\), \(R_0=(1+2qs)^2/n\), and form the centered Gram
+\[
+ A_1=\frac{(I+sB)^2-R_0J}{2-R_0}.
+\]
+This is positive semidefinite, centered and unit diagonal.
+Since \(\sqrt{2q}\le q-1\) for \(q\ge5\), we have
+\(R_0\le(4q-1)/n\le2/3\); hence all off-diagonal entries are at least
+\(-1/2\). On forward pairs its entries are at least
+\(a_1=(2s-R_0)/(2-R_0)\), because \(B^2\) is entrywise nonnegative.
+Use the collapsed Gram whose four blocks are all \(A_1\) if
+\(a_1>a_0=(z_0-1)/q\), otherwise keep \(A\). The forward lower
+bound at matching value \(M\) is then the chord from
+\((m_0,(r-m_0)/q)\) to \((1,\max(a_0,a_1))\); it gives a
+nonexpanding comparison whenever it is at least \(F\).
+Finally \(m_0=1/2+O(q^{-1/2})\); at a fixed angle below \(\pi/12\),
+\(1-(1-M)L(1)=M-F+O(q^{-1/2})\), where
+\(M-F=\sqrt3\sin(2\theta)\). Near \(\pi/12\), we have
+\(M=\sqrt3/2+O(q^{-1/2})\) and \(F=2(\pi/12-\theta)+O(q^{-3/2})\)
+on the \(q^{-1/2}\) scale. The near-midpoint crossings of the
+necessary incidence inequality and the improved chord test give
+the stated endpoints: the forward value of the chord at
+\(M=\sqrt3/2+O(q^{-1/2})\) is
+\([1-(\sqrt3-1)(1-1/\sqrt2)]/\sqrt q+O(q^{-1})\). The argument uses only
+projective-plane axioms and the choice of matching.
+\end{proof}
+
 \begin{proposition}[Weighted projective-plane vertex obstruction]
 \label{prop:median-projective-weighted}
 Let the link be the incidence graph of any projective plane

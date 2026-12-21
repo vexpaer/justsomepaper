@@ -5627,6 +5627,104 @@ open-edge comparison is claimed.
 
 
 
+\begin{proposition}[Exact threshold at every cyclic matching of the order-four link]
+\label{prop:median-order-four-cyclic}
+Use the order-four projective plane with points and lines indexed by
+\(\mathbb Z/21\) and incidence \(j-i\in D=\{0,1,4,14,16\}\).
+For any \(s\in D\) use the matching \((p_i,l_{i+s})\), move both
+ends of every matched edge inward by \(\theta\in[0,\pi/6]\), and
+give the \(42\) resulting occurrences unit weights at positive
+radii. The apex is a median. The exact threshold for nonexpanding
+radius-preserving median comparison is
+\[
+ \theta_*=\tfrac12\arcsin((15-6\sqrt3)/26)=0.08908002\ldots.
+\]
+With \(M=\cos(\pi/3-2\theta)\), \(F=\cos(\pi/3+2\theta)\)
+and \(U=(R^2+S^2)/(2RS)\) for typewise constant radii \(R,S\),
+the least squared dilation is
+\[
+ \max\left\{1,\frac{5U-2}{5U-M-4F}\right\}.
+\]
+The value at \(U=1\) is the sharp uniform guarantee for arbitrary
+positive radii. No assertion about noncyclic matchings is made.
+\end{proposition}
+
+\begin{proof}
+The differences of the five elements of \(D\) give each nonzero
+residue once. The apartment and cosine calculation of
+Proposition~\ref{prop:median-fano-matching-motion} applies. The
+cosine sum on all vertices is \(1-20/2+5/2-16=-45/2\)
+at each vertex, and the equal sine-interpolated incidence weights
+give the apex median. As in
+Proposition~\ref{prop:median-order-three-matching}, the cosine on
+matching and other incident cross pairs is \(M,F\), respectively;
+all remaining off-diagonal cosines are at most \(-1/2\).
+The centered incidence operator has norm \(2\), forcing
+\(M+4F\le2\) for nonexpansion. The left side is strictly decreasing
+on the stated interval. At equality,
+\[
+ \sin(2\theta_*)=(15-6\sqrt3)/26,\qquad
+ M_*=(6\sqrt3-2)/13\in(3/5,2/3),\qquad F_*=(2-M_*)/4.
+\]
+
+Here are centered Gram certificates for matched bound \(m\) and
+forward bound \(f=(2-m)/4\), over the whole segment \(2/5\le m\le2/3\).
+The affine automorphisms \(d\mapsto4d\) and \(d\mapsto2d+14\)
+preserve \(D\) and give two matching orbits represented by \(s=0,1\).
+Indeed the map on differences is realized by independently translating
+the line indices after multiplying the indices of both types.
+Let \(N\) be the circulant incidence with shifts \(D-s\). Use
+same-type Gram matrix \(A\), a centered symmetric circulant with
+diagonal one, and cross block \(AN/2\). At \(m=2/5\) take
+\(A\) with constant off-diagonal \(-1/20\). At \(m=2/3\) the
+first ten nonzero shifts of \(144A\) are
+\[
+ \begin{array}{c|rrrrrrrrrr}
+   s&1&2&3&4&5&6&7&8&9&10\\\hline
+   0&12&-20&-20&12&12&-20&12&-20&-20&-20\\
+   1&3&-29&21&-29&-11&3&-11&21&-11&-29 .
+ \end{array}
+\]
+Negative shifts use the same entries. Interpolate between the two
+endpoint matrices. At the upper endpoint all twenty leading principal
+minors of the order-20 principal submatrix are strictly positive in
+each case: the supplied integer replay evaluates these by the
+fraction-free Schur elimination
+\(B'_{ij}=(B_{kk}B_{ij}-B_{ik}B_{kj})/p\) for \(i,j>k\),
+starting with \(p=1\) and thereafter using the preceding pivot.
+The same replay checks the zero row sums and the cross entries by
+summing shifts of \(A\) over \(D-s\). Its minimum nonincident cross
+entry exceeds \(-1/2\) in both rows. The twenty-dimensional
+positive principal block and zero row sums certify PSD on the full
+space. Since \(N/2\) is orthogonal on the centered subspace and
+commutes with \(A\), the full block Gram is PSD. All required
+entry bounds now hold throughout by affine interpolation.
+
+At \(m=M_*\), the forward entries of the same-type matrix \(A\)
+are positive in both cases: the interpolation starts at \(-1/20\),
+ends at no less than \(1/48\) on those shifts, and \(M_*>3/5\).
+For larger angles interpolate this threshold block Gram with the
+centered PSD matrix having all four blocks equal to this same \(A\).
+The matched entry then increases from \(M_*\) to \(1\). Each forward
+entry follows a chord from \(F_*\) to a positive value, and its slope
+is at least \(-1\) since \(F_*\le1-M_*\).
+The concave function \(F(M)=-M/2+\sqrt{3(1-M^2)}/2\) has derivative
+strictly less than \(-1\) at \(M_*\). Thus every such chord
+dominates the corresponding forward cosine. All other bounds
+remain valid.
+
+Below the threshold, cross cosine lower bounds change to
+\(\lambda C-(\lambda-1)U\) under squared dilation \(\lambda\).
+The incidence inequality gives the stated lower bound; at equality
+the modified \(m,f\) meet \(m+4f=2\), \(m\ge f\) and
+\(m\le M\le M_*\). The preceding affine certificate applies and
+the nonincidence and same-type bounds can only decrease.
+As before the equal-radius dilation is a valid uniform bound
+and is attained in the all-equal case.
+\end{proof}
+
+
+
 \begin{proposition}[Weighted projective-plane vertex obstruction]
 \label{prop:median-projective-weighted}
 Let the link be the incidence graph of any projective plane

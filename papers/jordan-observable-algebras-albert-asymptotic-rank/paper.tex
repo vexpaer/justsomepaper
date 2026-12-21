@@ -5903,6 +5903,67 @@ the \(U=1\) solution works for all such pairs, and equal radii
 attain the lower bound. No noncyclic matchings are asserted.
 \end{proof}
 
+
+\begin{proposition}[Sharp threshold for the nine cyclic matchings of the order-eight link]
+\label{prop:median-order-eight-cyclic}
+Use incidence \(j-i\in D=\{0,16,17,28,36,42,46,49,51\}\)
+modulo \(73\). Give each of the \(146\) unit-weight occurrences
+a positive radius and move the two ends of every edge of any
+cyclic matching by \(\theta\in[0,\pi/6]\), as before.
+The apex is a median. The exact nonexpanding threshold is
+\[
+ \theta_*=\tfrac12\arcsin((63-14\sqrt6)/114)=0.12727867\ldots .
+\]
+With \(M,F,U\) as in Proposition~\ref{prop:median-order-seven-cyclic},
+the sharp squared dilation at two typewise constant radii is
+\(\max\{1,(9U-\sqrt8)/(9U-M-8F)\}\). The value for \(U=1\)
+is the sharp uniform guarantee over arbitrary positive radii.
+\end{proposition}
+
+\begin{proof}
+The differences give all \(72\) nonzero residues. The cosine
+sum at a vertex is \(1-72/2+9/2-64=-189/2\), and the
+sine interpolation and route bounds of
+Proposition~\ref{prop:median-order-three-matching} apply.
+The incidence norm gives \(M+8F\le\sqrt8\); at equality
+\(z_*=\sqrt8 M_*=(56\sqrt6-24)/57\in(39/20,2)\).
+
+Since \(d\mapsto2d+17\) permutes \(D\) transitively, it suffices
+to use the matching of shift zero. Set \(z=\sqrt8\,m\).
+Use centered symmetric circulants \(A\) as before, with cross
+blocks \(AN/\sqrt8\) and its transpose. At \(z=8/9\) use
+the simplex with off-diagonal \(-1/72\). At \(z=2\) take
+diagonal \(1000\) for \(1000A\), and the following positive
+shifts, imposing symmetry on the opposite shifts:
+\[
+\setlength{\arraycolsep}{2.1pt}
+\begin{array}{r|rrrrrrrrrrrr}
+j&1&2&3&4&5&6&7&8&9&10&11&12\\\hline
+1000a_j&-147&-238&-10&-29&108&138&-91&-181&113&-140&114&206\\
+j&13&14&15&16&17&18&19&20&21&22&23&24\\\hline
+1000a_j&-131&-281&85&141&93&-71&-205&45&57&153&-242&120\\
+j&25&26&27&28&29&30&31&32&33&34&35&36\\\hline
+1000a_j&33&-234&105&148&-44&-169&101&-134&177&40&-269&139
+\end{array}
+\]
+The exact replay verifies zero row sums and positivity of the
+first \(72\) leading principal minors. It also verifies matching
+entry \(2\) and forward entries \(3/4\) of \(AN\), and lower bound
+\(-9/10\) on its nonincidences. The forward shifts of \(A\)
+are at least \(93/1000\) at the upper endpoint, so they are
+positive at the threshold by interpolation. Orthogonality of
+\(N/\sqrt8\) on the centered space yields positive semidefiniteness
+of the full block Gram. Both endpoint Grams satisfy the remaining
+cosine bounds. At and below the threshold the two prescribed cross
+entries lie on the segment \(m+8f=\sqrt8\) when using the claimed
+dilation. Above the threshold interpolate with all blocks equal to
+the threshold \(A\); as before the matched entry reaches one and
+the forward entries follow chords of slope at least \(-1\).
+These dominate the actual forward cosine. The pairwise
+\(U\ge1\) comparison and equality at equal radii prove the
+uniform assertion. The proposition does not cover noncyclic matchings.
+\end{proof}
+
 \begin{proposition}[Weighted projective-plane vertex obstruction]
 \label{prop:median-projective-weighted}
 Let the link be the incidence graph of any projective plane

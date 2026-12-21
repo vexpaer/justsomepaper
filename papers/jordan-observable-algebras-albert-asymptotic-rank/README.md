@@ -28,3 +28,5 @@ A second arbitrary-matching comparison uses two mirrored incidence-vector system
 The leading coefficient 0.46027745 is now proved optimal **within the three-term incidence-vector class**, even with separate signed coefficients on the two sides. A forced perfect matching gives a forward pair without a reverse two-step path, and a three-dimensional spectral bound gives the converse. The unrestricted comparison remains open. [Exact fixture replay](verify_projective_three_term.py).
 
 The three-term angle threshold now has an exact second-order coefficient: +0.25044375/q after the leading −0.46027745/√q, with remainder O(q^−3/2). The bound still applies only within this construction class. [Arithmetic and expansion replay](verify_projective_second_term.py).
+
+For planes with a Baer subplane, one forced matching makes a centered cubic diagonal tend to one, while another at the same pair makes it tend to zero. This proves that the three-term normalization cannot be reused unchanged for four incidence terms; it does not bound all four-term constructions. [Exact finite-field replay](verify_projective_cubic_baer.py).

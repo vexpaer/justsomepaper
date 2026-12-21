@@ -163,3 +163,5 @@ The mirrored two-sided incidence-vector construction strengthens the comparison 
 The three-term converse uses Hall's representative theorem, elementary projective incidence identities, and Perron–Frobenius. The additional claim is sharpness for this explicit Gram construction class, not the unrestricted transition, rank, or global priority.
 
 The next-order calculation uses the exact forward two-step counts and a Perron-gap stability bound. It identifies the second coefficient only for the three-term incidence class; Chen's whole-link problem and the unrestricted transition are independent.
+
+The cubic obstruction uses the classical Baer subplane incidence counts and Hall's theorem. The scoped claim is a forced perfect matching with an extremal centered cubic diagonal, and its consequence for the four-operator normalization. It makes no claim about the unrestricted comparison or the novelty of the underlying finite geometry.

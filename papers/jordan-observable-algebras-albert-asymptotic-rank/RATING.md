@@ -138,3 +138,5 @@ Reassessed after the mirrored incidence-vector extension: the finite-order suffi
 Reassessed after the three-term converse: the arbitrary-matching leading coefficient is now sharp within the three incidence operators even with asymmetric signed coefficients. The unrestricted transition and tensor ranks remain open, and there is no additional Lean evidence. All six anchors and grade counts remain **E / 82** (22/20/14/15/6/5). [Exact replay](verify_projective_three_term.py).
 
 Reassessed after the second-order three-term comparison. The leading and next angular coefficients are now sharp within that class; this does not resolve the unrestricted transition or improve any tensor-rank bound. The six anchors stay **E / 82** (22/20/14/15/6/5), with no Lean claim. [Replay](verify_projective_second_term.py).
+
+Reassessed after the Baer subplane cubic obstruction. It rules out reusing the coefficient normalization for a four-term ansatz without revisiting cubic diagonal terms; it does not settle the four-term or unrestricted thresholds. Anchors stay **E / 82** (22/20/14/15/6/5), without a new rank or Lean result.

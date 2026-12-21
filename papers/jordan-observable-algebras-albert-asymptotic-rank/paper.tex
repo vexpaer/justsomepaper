@@ -6346,6 +6346,101 @@ and \(F=2(\pi/12-\theta)+O(\epsilon^3)\). Substituting both expansions
 and absorbing the uniform error by an \(O(\epsilon^3)\) shift in
 \(\theta\) gives the stated threshold.
 
+\begin{proposition}[A cubic normalization obstruction from Baer subplanes]
+\label{prop:projective-cubic-baer}
+Let a projective plane of order \(q=s^2\), \(s\ge5\), contain a Baer
+subplane of order \(s\). For some perfect matching there is an index
+\(i\) for which the centered incidence operator
+\(U_0=(N-(q+1)J/n)/\sqrt q\), with \(n=q^2+q+1\), satisfies
+\[
+ 1\ge (U_0^3)_{ii}\ge
+ 1-\frac{1}{s^2}-\frac{(q+1)^3}{n s^3}.
+\]
+For the same incident exterior pair there is also a perfect matching
+with \((N^3)_{ii}=2q\), and consequently \((U_0^3)_{ii}\to0\).
+Thus even the limit of the cubic diagonal at a fixed matched pair
+can depend on the matching, including in Desarguesian planes. For fixed real
+coefficients, a column at the distinguished index of
+\(aP+bU_0+cU_0^{\mathsf T}+dU_0^2\) has squared norm tending to
+\(a^2+b^2+c^2+d^2+2cd\). Thus the three-term coefficient normalization
+does not transfer unchanged to this four-term class.
+\end{proposition}
+
+\begin{proof}
+Call points and lines outside the subplane exterior. Every exterior
+point lies on exactly one subplane line: these lines have disjoint
+sets of exterior points, and their total number of exterior points
+is \((s^2+s+1)(q-s)=n-(s^2+s+1)\). Dually each exterior line contains
+exactly one subplane point. Fix an incident exterior pair \((p,L)\),
+write \(L_0\) for the subplane line through \(p\), and \(b_0\) for
+the subplane point on \(L\). Then \(b_0\notin L_0\). Force the match
+\((p,L)\); for each other line in the pencil at \(p\), except \(L_0\),
+match it to its unique subplane point. These \(q-1\) points are
+precisely the subplane points off \(L_0\) and distinct from \(b_0\).
+For each other point of \(L\), except \(b_0\), match it to its unique
+subplane line. These \(q-1\) lines are exactly the subplane lines
+not containing \(b_0\), other than \(L_0\).
+The two groups of forced pairs do not conflict: the first group
+uses interior points and exterior lines, the second exterior points
+and interior lines.
+
+After removing the forced pairs each remaining point loses at most
+one line in the pencil at \(p\) and at most \(s+1\) subplane lines;
+the dual bound holds for remaining lines. The reduced minimum
+degree is at least \(d_0=q-s-1\). A subset of size \(t\) on either
+side has at least \(d_0^2t/(q+t)\) neighbors: its sum of neighbor
+degrees is at least \(d_0t\), while the sum of squared neighbor
+degrees is at most \((q+1)t+t(t-1)\) by the common-neighbor axiom.
+For \(t\le(n-1)/2\) the resulting bound is at least \(t\), because
+\[
+ 2d_0^2-2q-(n-1)=s^2(s-5)(s+1)+4s+2>0.
+\]
+The remaining sides have equal size at most \(n-1\); any Hall
+obstruction yields two nonempty opposite anticomplete sets with
+sizes summing to that size plus one, and both are Hall-deficient.
+The smaller has size at most \(\lfloor n/2\rfloor=(n-1)/2\), a
+contradiction. Thus Hall's theorem \cite{Hall35Representatives}
+extends the prescribed pairs.
+
+Index the matched \((p,L)\) by \(i\). The entry \((N^3)_{ii}\)
+counts incidences from matched points of the pencil at \(p\) to
+matched lines of points on \(L\). In particular it counts all
+incidences between the two specified subplane sets.
+Deleting the \(s+2\) excluded points and \(s+2\) excluded lines
+from the subplane removes \(2(s+2)(s+1)\) incidences counted
+with multiplicity, with \(3(s+1)\) counted twice: there are
+\(s+1\) joins of a point of \(L_0\) to \(b_0\), \(s+1\)
+incidences of \(b_0\) on its pencil, and \(s+1\) on \(L_0\).
+The remaining number is \((q-s)(s+1)=s^3-s\).
+Centering gives \(U_0^3=(N^3-(q+1)^3J/n)/s^3\); the upper bound
+follows from \(\lVert U_0\rVert=1\).
+Finally the diagonal of the squared-column Gram uses powers zero
+through three. The first and second powers have diagonal tending
+to zero by the earlier projective identities. The third power and
+its transpose contribute \(2cd(U_0^3)_{ii}\), proving the limit.
+For the contrasting matching choose a line \(L'\) not through \(p\),
+let \(r_0=L\cap L'\), and take \(p'\in L'\setminus\{r_0\}\).
+Force \((p,L)\), pair each other line through \(p\) to its
+intersection with \(L'\), and pair each other point of \(L\) to
+its join with \(p'\). The first group uses distinct points of
+\(L'\setminus\{r_0\}\), the second distinct lines through \(p'\)
+other than \(pp'\); the forced pairs are disjoint. Unmatched points
+are neither \(p\) nor \(p'\), and unmatched lines are neither \(L\)
+nor \(L'\), so each loses at most two neighbors. The same Hall
+argument extends these pairs, using \(q-1\ge d_0\).
+The pencil at \(p\) now has matched point set
+\(\{p\}\cup(L'\setminus\{r_0\})\); the points on \(L\) have
+matched line set consisting of \(L\) and the pencil at \(p'\)
+without \(pp'\). The incidences are \((p,L)\), all \(q\) of the
+chosen \(L'\)-points on \(L'\), and \(p'\) on the other \(q-1\)
+pencil lines: \(2q\) in total. Both counted sets are fixed by the
+prescription and do not depend on the completion.
+The subfield embedding gives the required subplanes in
+\(\mathrm{PG}(2,s^2)\) for every prime power \(s\).
+This obstructs a normalization argument, not all four-term
+comparisons.
+\end{proof}
+
 \begin{proposition}[Weighted projective-plane vertex obstruction]
 \label{prop:median-projective-weighted}
 Let the link be the incidence graph of any projective plane

@@ -6616,6 +6616,167 @@ These assertions concern cubic entries, not the optimal
 angle of any unrestricted comparison.
 \end{proof}
 
+\begin{proposition}[Both oriented cubic spikes in one matching]
+\label{prop:projective-cubic-oriented}
+Suppose a projective plane of order \(q=s^2\), \(s\ge14\),
+contains two Baer subplanes disjoint on both points and
+lines. There is a perfect matching and two forward
+nonmatching incidences \(i\to j\) and \(a\to b\) such that
+\[
+ \big((U_0^3)_{ij},(U_0^3)_{ji}\big)
+       =(1,0)+O(s^{-1}),\qquad
+ \big((U_0^3)_{ab},(U_0^3)_{ba}\big)
+       =(0,1)+O(s^{-1}).
+\]
+On each of those pairs, both orientations of \(U_0^2\)
+are \(O(q^{-1})\). In particular the hypotheses hold for
+\(\mathrm{PG}(2,s^2)\) for prime powers \(s\ge14\).
+
+For this matching consider two column systems over a real
+Hilbert space, with coefficients \(x_0,\ldots,x_3\) and
+\(y_0,\ldots,y_3\) of total squared norms one, acting by
+four consecutive powers of \(U_0\) on the centered
+subspace. If the cross inner products on every forward
+incidence are nonnegative, even after separate positive
+column normalizations, then
+\[
+ \langle x_3,y_0\rangle\ge-O(s^{-1}),\qquad
+ \langle x_0,y_3\rangle\ge-O(s^{-1}).
+\]
+This is a sign restriction for this ansatz, not an optimum
+for either four powers or the unrestricted comparison.
+\end{proposition}
+
+\begin{proof}
+Choose two forward pairs of flags, with four distinct
+matched points and four distinct matched lines, exterior
+to both subplanes. Each flag consists of \((p,L_i),(p_j,L)\)
+with \(p\in L\) and \(p_j\neq p\), as above. The first flag
+will have a high count at \((p,L)\) using the first subplane.
+The second will have a high count at the reverse pair
+\((p_j,L_i)\) using the second. For the second flag also
+choose \(p_j\) so that its Baer line in the second subplane
+does not contain the Baer point of \(L_i\). These choices
+exist: take an exterior line for both planes, then an
+exterior point on it, then another exterior line in that
+pencil. Each step only excludes the two subplanes and the
+already fixed points or lines. The extra exclusion for
+\(p_j\) removes at most \(s+1\) points of \(L\), one per
+Baer line through the Baer point of \(L_i\).
+
+For each high pair \((x,Y)\), use the following partial
+matching. For each line of the pencil at \(x\) other than
+its Baer line and the fixed lines in that pencil, match
+it to its unique Baer point. The Baer points obtained
+omit only the \(s+1\) points on the Baer line of \(x\)
+and at most four others. For each exterior point on
+\(Y\) other than the fixed points, match it to its unique
+Baer line. These lines omit only the \(s+1\) lines through
+the Baer point of \(Y\) and at most four others. The two
+lists are compatible: the first uses Baer points and
+exterior lines, the second exterior points and Baer lines.
+The selected Baer line of \(x\) and the Baer point of \(Y\)
+are not incident. This is automatic for an exterior
+incident flag, and was required explicitly for the reverse
+pair. In all cases possible skipped fixed points or lines
+affect only the bounded loss just stated.
+
+For each of the two opposite, low pairs \((x,Y)\), take
+an auxiliary line \(M\) exterior to both subplanes and not
+through \(x\), and an auxiliary point \(w\) exterior to
+both, outside \(M\cup Y\). Take the two auxiliary lines
+distinct from one another and from the fixed lines, and
+the two auxiliary points distinct from one another and
+from the fixed points. The size of the plane leaves
+ample room: at most \(2(s^2+s+1)+2(q+1)+8<n\) objects are
+excluded at any one of these choices. Match lines in the
+pencil at \(x\) to intersections with \(M\), and points of
+\(Y\) to their joining lines with \(w\). Within this
+prescription discard conflicts and edges at fixed pairs:
+there is at most one shared point \(M\cap Y\) and at most
+one shared line \(xw\), aside from the fixed endpoints.
+Hence all but a bounded number of lines at \(x\) are
+matched to points in \(M\), and all but a bounded number
+of points on \(Y\) are matched into the pencil at \(w\).
+
+Before combining the four prescriptions reserve the four
+fixed matches, one match for each auxiliary line \(M\)
+with a point on it, and one for each auxiliary point \(w\)
+with a line through it. The eight reservations can be made
+along distinct endpoints, by avoiding the other reserved
+endpoints and the named auxiliary centers or lines.
+Discard a proposed edge when it conflicts with a
+reservation or a preceding prescription. The losses per
+prescription are bounded independently of \(s\). Indeed
+the support on points is the union of at most two lines,
+or a Baer point set and a line; on lines it is dually at
+most two pencils or a Baer line set and a pencil.
+The support lines of the different prescriptions are
+distinct, as are the pencil centers. The two high
+prescriptions have disjoint Baer sets. Every one of the
+support lines and pencil centers is exterior to both
+subplanes. Thus the intersections of the nonreserved
+supports of any two prescriptions have size at most
+four on either side. Reservations cause at most sixteen
+additional conflicts per prescription.
+
+For each forward flag also forbid unprescribed matching
+edges between a point on \(L_i\) and a line through \(p_j\).
+These edges form a matching, since \(p_j\notin L_i\).
+Among the prescribed edges only a bounded number belong
+to either forbidden matching: a Baer point set meets
+\(L_i\) once, and a Baer line set meets the pencil at \(p_j\)
+once; for the low prescriptions replace these by the
+distinct auxiliary line or pencil in the same argument.
+Reservations account for at most eight more. Therefore
+the reverse two-step entries of the eventual completion
+are bounded by a constant. Forward two-step entries
+are exactly two.
+
+Every support line and pencil center has been matched
+by a reservation. Consequently any unmatched vertex
+loses at most \(2(s+1)+6+8+2=2s+18\) neighbors, counting
+the Baer sets, six lines or pencils, reservations and
+forbidden edges. The remaining degree is at least
+\(d=q-2s-17\). Since
+\(2d^2-2q-(n-1)=s^2(s^2-8s-63)+136s+578>0\)
+for \(s\ge14\), the preceding common-neighbor Hall
+argument completes the matching. In a high pair the
+Baer incidence count is at least \(s^3-O(s)\), since
+from the full subplane one omits only \(s+O(1)\) vertices
+on each side, each of degree \(s+1\). In a low pair the
+count is \(O(q)\): \(M\) meets each line of the pencil at
+\(w\) once, and a bounded number of deviations add at
+most \(O(q)\) incidences. Centering and dividing by
+\(s^3\) give the assertions on the cubic. The lower
+powers on these pairs are \(O(s^{-1})\) or smaller.
+
+For the Desarguesian assertion, let
+\(K=\mathbb F_{s^2}\) and identify its three-dimensional
+space with \(\mathbb F_{s^6}\). Multiplication by
+\(\mathbb F_{s^6}^\times/K^\times\) acts regularly on
+points and on lines: an element outside \(K\) has degree
+three over \(K\), so cannot preserve a proper nonzero
+\(K\)-subspace. The image of
+\(\mathbb F_{s^3}^\times\) has order \(s^2+s+1\).
+The \(K\)-projectivized points of \(\mathbb F_{s^3}\)
+give the standard Baer subplane, by linear disjointness.
+Its points and its lines are each a single orbit of
+that subgroup, by invariance and the orbit sizes.
+Translating by an element outside the subgroup gives
+a point- and line-disjoint Baer subplane.
+
+Finally \(U_0\) is orthogonal on the centered subspace,
+so the unnormalized cross Gram is
+\(\sum_{k,l}\langle x_k,y_l\rangle U_0^{k-l}\) there.
+On the first forward pair this entry is
+\(\langle x_3,y_0\rangle+O(s^{-1})\) and on the second
+it is \(\langle x_0,y_3\rangle+O(s^{-1})\).
+The coefficients are bounded by one, and positive
+normalization factors cannot change a sign. Choosing the opposite
+cross-Gram convention merely exchanges the two inequalities.
+\end{proof}
+
 \begin{proposition}[Weighted projective-plane vertex obstruction]
 \label{prop:median-projective-weighted}
 Let the link be the incidence graph of any projective plane

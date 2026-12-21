@@ -142,3 +142,5 @@ Reassessed after the second-order three-term comparison. The leading and next an
 Reassessed after the Baer subplane cubic obstruction. It rules out reusing the coefficient normalization for a four-term ansatz without revisiting cubic diagonal terms; it does not settle the four-term or unrestricted thresholds. Anchors stay **E / 82** (22/20/14/15/6/5), without a new rank or Lean result.
 
 Reassessed after the simultaneous cubic construction: the normalization obstruction now holds within one matching, for every four-consecutive-power real stencil with both endpoint coefficients nonzero. No new unrestricted comparison, rank, or Lean result; still **E / 82** (22/20/14/15/6/5).
+
+Reassessed after the sharp opposite-scale forward cubic construction. It explains why cubic terms may change the leading forward comparison even when the averaged contribution is smaller. This is a scoped matrix-entry result and does not increase the six anchors, establish a new rank bound, or finish the unrestricted transition. **E / 82** (22/20/14/15/6/5), unformalized.

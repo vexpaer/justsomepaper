@@ -167,3 +167,5 @@ The next-order calculation uses the exact forward two-step counts and a Perron-g
 The cubic obstruction uses the classical Baer subplane incidence counts and Hall's theorem. The scoped claim is a forced perfect matching with an extremal centered cubic diagonal, and its consequence for the four-operator normalization. It makes no claim about the unrestricted comparison or the novelty of the underlying finite geometry.
 
 The simultaneous high/low cubic construction combines two local prescriptions and bounds the lost edges before Hall completion. Its consequence is an obstruction to a common scalar for four consecutive powers, not an impossibility of site-dependent or multi-block normalization.
+
+The forward cubic bounds use the same classical Baer incidence counts and Hall completion, but the low prescription at a nonmatching incidence uses two Baer pencil centers to avoid every unwanted Baer line. The scope is sharp opposite scales for a specific matrix entry, plus a trace average, not a new whole-link invariant or an unrestricted comparison. The nearest whole-link comparison remains Chen (Hexagon 2612.03409), explicitly distinguished above.

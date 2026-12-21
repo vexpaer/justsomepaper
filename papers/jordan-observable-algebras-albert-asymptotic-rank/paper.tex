@@ -6515,6 +6515,107 @@ No assertion is made about site-dependent or multi-block
 normalization.
 \end{proof}
 
+\begin{proposition}[Sharp opposite scales for a forward cubic entry]
+\label{prop:projective-cubic-forward}
+Let a projective plane of order \(q=s^2\), \(s\ge6\), contain a
+Baer subplane of order \(s\). There exist fixed matched pairs
+\((p,L_i),(p_j,L)\) with \(p\in L\), \(i\ne j\), which extend to
+two perfect matchings such that the forward cubic entry satisfies,
+respectively,
+\[
+ (N_{\mathrm{hi}}^3)_{ij}\ge s^3-3s-2,\qquad
+ (N_{\mathrm{lo}}^3)_{ij}=s+1.
+\]
+Thus \((U_{\mathrm{hi}}^3)_{ij}\to1\), whereas
+\(\sqrt q(U_{\mathrm{lo}}^3)_{ij}\to-1\).
+Both scales are extremal to leading order: the centered
+incidence operator is a contraction and \(N^3\) is nonnegative.
+Nonetheless for any matching, the average of \((U_0^3)_{ij}\)
+over the \(nq\) forward nonmatching incidences is exactly
+\[
+ \frac{-\sqrt q-\operatorname{tr}(U_0^3)}{nq}=O(q^{-1}).
+\]
+\end{proposition}
+
+\begin{proof}
+Take an exterior flag \((p,L)\), its Baer line \(L_0\) through
+\(p\), and the Baer point \(b_0\) on \(L\). Choose an exterior
+line \(L_i\ne L\) through \(p\), and a second exterior point
+\(p_j\) of \(L\). Denote the Baer point of \(L_i\) by \(b_i\);
+it differs from \(b_0\), since two lines through \(p\) cannot
+meet again. Both \(b_i,b_0\) lie off \(L_0\). For any matching
+the raw entry is the incidence count between
+\[
+ A=\{\text{points matched to the pencil at }p\},\qquad
+ B=\{\text{lines matched to the points on }L\}.
+\]
+For the high prescription start with the preceding high
+diagonal construction at \((p,L)\). Replace the three pairs
+using \(p,b_i,p_j\) by the two fixed pairs
+\((p,L_i),(p_j,L)\), leaving \(b_i\) and the Baer line of \(p_j\)
+unmatched. The Baer point and line sets contributing to the
+count lose just one member each, with at most \(s+1\)
+incidences per loss. This gives \(s^3-s-2(s+1)\).
+
+For the low prescription let \(a=L_0\cap b_0b_i\), choose
+a second Baer point \(a'\) on \(L_0\), and take an exterior
+\(z\ne p\) on \(L_0\). Prescribe
+\((p,L_i),(p_j,L),(z,L_0),(a,ap_j),(b_0,ab_0)\).
+Match all other lines through \(p\) to their unique Baer points.
+For each remaining exterior point \(x\) of \(L\), match it
+to the exterior line \(ax\) if that line is exterior and to
+\(a'x\) otherwise. The fallback is exterior: the unique Baer
+line through \(x\) cannot contain both \(a,a'\), as \(x\notin L_0\).
+Lines assigned to different points of \(L\) are distinct,
+since they intersect \(L\) at those points; none of these
+lines is in the pencil at \(p\).
+In every completion, \(A\) consists of \(q-2\) Baer points
+off \(L_0\) other than \(b_0,b_i\), together with \(p,p_j,z\).
+In \(B\) the two fixed lines \(L_i,L\) and all the newly assigned
+exterior lines meet no Baer point of \(A\). Only the Baer line
+\(ab_0=ab_i\) meets them, in \(s-2\) points. None of the
+new lines in the two pencils meets \(p,p_j,z\): the first
+and third are on \(L_0\), and every pencil line in \(B\)
+intersects \(L\) away from \(p_j\). These three points
+contribute three incidences against \(L_i,L\), for a total
+of \(s+1\).
+
+In both prescriptions at most \(s+3\) neighbors are lost
+at any unmatched vertex. For the high one the removed
+vertices lie in the Baer subplane with at most two additional
+vertices on either side. For the low one the removed points
+lie in the subplane, \(L\), and \(\{z\}\), and the removed lines
+in the three pencils at \(p,a,a'\). At most \(s+1\) fallbacks
+are used, since there are only \(s+1\) Baer lines through \(a\).
+The first two centers are removed. If \(a'\) remains then
+it loses at most \(s+2\) (the fallbacks and \(L_0\)); any other
+unmatched point loses at most three. The remaining
+minimum degree is therefore at least \(d=q-s-2\). For a set
+of \(t\) remaining vertices on either side, its neighbor
+set has size at least \(d^2t/(q+t)\), by the common-neighbor
+property used in the previous Hall arguments (one may truncate
+each remaining degree to \(d\)). For \(s\ge6\) one has
+\(2d^2>2q+n-1\); hence Hall's condition holds on the smaller
+side of any putative opposite anticomplete witness, and the
+partial matching extends. This is the same Hall argument as
+in Proposition~\ref{prop:projective-cubic-baer}.
+Centering subtracts \((q+1)^3/n\) from the raw entries before
+division by \(s^3\), giving the two asserted limits.
+
+For the average, \(N=J(q+1)/n+\sqrt q\,U_0\) and
+\(U_0^{\mathsf T}U_0=P\), so
+\(\langle N,U_0^3\rangle_{\mathrm F}=\sqrt q\,\operatorname{tr}(U_0^2)\).
+There are no reciprocal off-diagonal incidences:
+\((N^2)_{ii}=1\), and thus \((U_0^2)_{ii}=-1/n\).
+Subtracting the diagonal contribution \(\operatorname{tr}(U_0^3)\)
+gives the formula. The uniform lower bound of order
+\(-q^{-1/2}\) and this mean imply that for any fixed
+\(\eta>0\) the proportion of forward incidences with entry
+at least \(\eta\) is \(O(q^{-1/2}/\eta)\).
+These assertions concern cubic entries, not the optimal
+angle of any unrestricted comparison.
+\end{proof}
+
 \begin{proposition}[Weighted projective-plane vertex obstruction]
 \label{prop:median-projective-weighted}
 Let the link be the incidence graph of any projective plane

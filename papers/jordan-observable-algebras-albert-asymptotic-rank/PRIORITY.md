@@ -186,3 +186,5 @@ For background on the classical analytic framework, see [Garcia–Mashreghi–Ro
 The fourth-power prescribed-pattern result uses only point-line projection bijections, simultaneous package repair and Hall completion. It is independent of square-order Baer subplanes, imposes separate quartic signs, and is not a simultaneous mixed cubic/quartic converse.
 
 The five-power leading converse combines the Baer and quartic projection packages in the same matching. A new sparse edge deletion controls both orientations and both diagonals of the remaining low quartic block. This is sharpness of this incidence ansatz, not a general angular or tensor-rank claim; the finite geometry and the analytic all-pass method retain their prior attributions.
+
+The five-power equality and stability theorem uses the preceding finite-section singular gap and a norm-sensitive correction of the two autocorrelation identities. It characterizes the leading incidence ansatz, including nonorthogonal equal-Gram triples, not arbitrary PSD comparisons or second-order optima.

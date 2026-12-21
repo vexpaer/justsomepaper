@@ -48,3 +48,5 @@ An all-length coefficient certificate extends the finite shift-operator dual by 
 Fourth powers can approximate any fixed partial-permutation pattern on prescribed flags, with simultaneous small cubic entries, in arbitrary projective planes of sufficiently large order. These give separate quartic sign constraints for five-power columns, not a five-power angular optimum. [Exact replay](verify_projective_quartic_flags.py).
 
 The same sharp leading coefficient now holds for **five** consecutive incidence powers on square Desarguesian orders, even with Hilbert-valued coefficients and separate column normalizations. One matching couples both cubic signs, both quartic signs, and the doubly low forward test. Unrestricted comparison and six powers are not covered. [Exact fixture replay](verify_projective_five_term.py).
+
+All leading five-power extremizers now give the same Gram as the sharp three-power pair, with a sharp square-root coefficient stability bound. The three translated coefficients need not be pairwise orthogonal: their two adjacent inner products may cancel. [Rational lag replay](verify_projective_five_rigidity.py).

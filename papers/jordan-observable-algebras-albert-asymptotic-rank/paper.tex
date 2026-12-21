@@ -7409,6 +7409,121 @@ give the required upper bound. The known three-power construction
 extended by zero coefficients supplies the uniform lower bound.
 \end{proof}
 
+\begin{corollary}[Five-power equality and sharp square-root stability]
+\label{cor:projective-five-term-rigidity}
+Use the five-power test matching of
+Corollary~\ref{cor:projective-five-term-sharp}. The limiting exact
+extremizers, with unit coefficient vectors on both sides, are exactly
+\[
+ x=(c+az+bz^2)H,\qquad y=(b+az+cz^2)H,\qquad
+ H=h_0+h_1z+h_2z^2,
+\]
+where the real Hilbert coefficients satisfy
+\[
+ \sum_{i=0}^2\|h_i\|^2=1,\qquad
+ \langle h_0,h_2\rangle=0,\qquad
+ \langle h_1,h_0+h_2\rangle=0.
+\]
+They all give the same normalized incidence Gram as the sharp
+three-power construction. Pairwise orthogonality of the \(h_i\)
+is not necessary. For scaled forward deficit \(\delta\ge0\)
+and matching target \(M_*+O(q^{-1/2})\), the coefficient distance
+to this family is \(O(\sqrt{\delta+q^{-1/2}})\), uniformly in the
+Hilbert space. The square-root order cannot be improved for
+actual columns. This is a first-order stability statement, not a
+five-power second-order threshold.
+\end{corollary}
+
+\begin{proof}
+Write \(\eta=\delta+q^{-1/2}\), absorbing fixed constants in the
+errors below, and set \(B_5=g(D_5)\) as in
+Corollary~\ref{cor:projective-all-pass}. For an admissible pair,
+the flag inequalities and the five-power dual give
+\[
+ 0\le E=\lambda-\langle x,B_5 y\rangle=O(\eta),\qquad
+ c_3,c_{-3},c_4=O(\eta).
+\]
+Indeed the three signed lags have lower bounds \(-O(\eta)\),
+positive multipliers \(1-\beta,1,\gamma\) and bounded sum
+from the dual after subtracting the matching and forward lower
+bounds. The singular gap puts \(y\) within \(O(\sqrt\eta)\)
+of the norm-attaining space of \(B_5\).
+The identity \(2\lambda E=\|\lambda x-B_5y\|^2+
+\lambda^2-\|B_5y\|^2\) does the same for \(x\) on the graph.
+Thus the pair is within \(O(\epsilon)\) of \((XH,YH)\),
+where \(\epsilon=\sqrt\eta\) and the three \(h_i\) are bounded
+by injectivity of the fixed finite convolution.
+
+Write \(S_2=\langle h_0,h_2\rangle\) and
+\(S_1=\langle h_1,h_0+h_2\rangle\).
+For the projected pair the lags at four and three are exactly
+\(b^2 S_2\) and \(b^2 S_1+2ab S_2\).
+Since the unprojected lag at four is \(O(\epsilon^2)\), its
+single product \(\langle x_4,y_0\rangle\) gives the more useful bound
+\[
+ |S_2|\le C\epsilon(\|h_0\|+\|h_2\|)+C\epsilon^2.
+\]
+If both end vectors have size \(O(\epsilon)\), set them both to
+zero. Otherwise remove from the smaller its component along the
+larger, a change of size \(O(\epsilon)\) by this estimate.
+Now the two end vectors are perpendicular. This adjustment
+preserves the distance \(O(\epsilon)\) from the original pair
+and the boundedness of the coefficients.
+
+For the adjusted triple the projected third lag is exactly
+\(b^2S_1\). Compare its two products to the unprojected
+\(c_3=O(\epsilon^2)\) to get
+\[
+ |S_1|\le C'\epsilon(\|h_1\|+\|h_0\|+\|h_2\|)+C'\epsilon^2.
+\]
+Put \(u=h_0+h_2\), \(v=h_0-h_2\), so \(\|u\|=\|v\|\)
+and \(\|h_0\|+\|h_2\|\le\sqrt2\|u\|\).
+If \(u,h_1\) are both \(O(\epsilon)\), zero the triple
+(the unit norm forbids this case for sufficiently small \(\eta\)).
+Otherwise remove from the smaller of \(u,h_1\) its projection
+on the larger; the same estimate bounds the cost by
+\(O(\epsilon)\). If \(u\) was shortened, rescale \(v\) to the
+new length of \(u\), or set \(v=0\) if that length is zero.
+Its additional change is at most the size of the change in \(u\).
+Recover the two endpoints from \((u+v)/2,(u-v)/2\).
+The equal lengths preserve end-to-end perpendicularity
+and now \(h_1\perp u\). All edits and the final rescaling
+to \(\sum_i\|h_i\|^2=1\) cost \(O(\epsilon)\).
+For the rescaling observe that unit normalization of the original
+\(y\) and the zero nonconstant correlations give
+\(\|YH\|^2=\sum_i\|h_i\|^2=1+O(\epsilon)\)
+after the edits.
+
+The same argument with zero error gives exactly the stated
+equality family. Conversely for any triple in the family, the
+Laurent autocorrelation of \(H\) is the constant one.
+The within-side and between-side lag polynomials are therefore
+exactly those of \(X,Y\), so applying the centered incidence
+powers gives the same three-power Gram even before normalization.
+For example take \(h_0=e_0/2,\ h_2=e_1/2,\ h_1=(e_0-e_1)/2\)
+with \(e_0,e_1\) orthonormal, so two adjacent inner products
+are nonzero and cancel. This phenomenon is absent for four powers.
+In the near-equality case, evaluation on powers of the
+centered isometry makes the Gram error \(O(\epsilon)\) in
+operator norm before normalization, by the finite lag bounds.
+The same is true after positive normalization since the
+reference column norms are \(1+O(q^{-1/2})\) and changing
+coefficients by \(O(\epsilon)\) changes every raw column by
+\(O(\epsilon)\).
+
+Finally pad the three-power pair to five and mix in the orthogonal
+centered identity columns with weight \(\tau\) in coefficient
+norm squared, just as in Corollary~\ref{cor:projective-four-term-response}.
+Their squared column norms are constant within each type and
+the scaled forward deficit on the doubly low flag is
+\(\Theta(\tau)\) along \(q^{-1/2}=o(\tau)\).
+The coefficient pair lies at distance at least a fixed times
+\(\sqrt\tau\) from \(x=B_5y/\lambda\), as the identity
+coefficient pair on coordinate zero has nonzero graph residual
+in shift coordinate one. The equality family is contained in
+this graph, proving the sharpness assertion.
+\end{proof}
+
 \begin{proposition}[Weighted projective-plane vertex obstruction]
 \label{prop:median-projective-weighted}
 Let the link be the incidence graph of any projective plane

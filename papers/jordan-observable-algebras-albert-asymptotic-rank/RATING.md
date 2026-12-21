@@ -160,3 +160,5 @@ Reassessed after proving the all-length coefficient dual and a uniform singular 
 Reassessed after proving prescribed quartic patterns in all large-order projective planes and the resulting five-power sign tests. This is a new geometric restriction but not a higher-power sharpness theorem or tensor rank improvement. Six v1.3 anchors remain **E / 82** (22/20/14/15/6/5), unformalized.
 
 Reassessed after extending the sharp leading worst-matching converse to five incidence powers. The proof couples the cubic and quartic witnesses but does not determine the unrestricted threshold, establish a new rank result, or supply Lean evidence. The six v1.3 anchors and grade counts remain unchanged: **E / 82** (22/20/14/15/6/5).
+
+Reassessed after the exact equality and square-root stability theorem for five incidence powers. The scope is the existing incidence ansatz, so no alternate O gate, new rank, unrestricted transition or Lean claim is attached. The six anchors under v1.3 remain **E / 82** (22/20/14/15/6/5).

@@ -166,6 +166,27 @@ def verify_dual():
         N=b*b+a*a+c*c
         M=(2*b*c+a*a)/N
         assert lam==2*a*b/N+t*M
+
+        # Orthogonal two-channel copies classify exact equality.
+        # Work at squared norm N to retain rational coordinates.
+        u=tuple(zip(z[::-1],y[::-1]))
+        v=tuple(zip(y,z))
+        def lag(u,v,r):
+            return sum(sum(x*y for x,y in zip(u[i],v[j]))
+                       for i in range(4) for j in range(4) if i-j==r)
+        assert (lag(u,v,3),lag(u,v,-3))==(0,0)
+        assert lag(u,v,0)==2*N*M and lag(u,v,1)==4*a*b
+        for r in range(-3,4):
+            assert lag(u,v,r)==2*lag(tuple((x,) for x in z[::-1]),
+                                      tuple((x,) for x in y),r)
+        # A small overlap between the two coefficient directions
+        # is exactly reflected in both opposite endpoint products.
+        eta=F(1,k)
+        un=tuple((x+eta*w,w) for x,w in u)
+        vn=tuple((x+eta*w,w) for x,w in v)
+        assert lag(un,vn,3)==b*b*eta
+        assert lag(un,vn,-3)==c*c*eta
+
     print("399 exact rational dual fixtures passed")
 
 if __name__ == "__main__":

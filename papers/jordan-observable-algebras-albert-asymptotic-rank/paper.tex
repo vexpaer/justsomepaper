@@ -6974,6 +6974,76 @@ four consecutive powers by a shift and achieves the same leading
 value uniformly. This proves both assertions.
 \end{proof}
 
+\begin{corollary}[Rigidity of the leading four-power extremizers]
+\label{cor:projective-four-term-rigidity}
+Use the notation of Corollary~\ref{cor:projective-four-term-sharp}.
+For its prescribed matching, suppose the normalized matching entries
+are at least \(M_*-O(\epsilon)\), and the normalized forward entries
+are at least \(\epsilon(2ab-\delta)\), where \(\epsilon=q^{-1/2}\)
+and \(0\leq\delta=o(1)\).
+In the norm of the pair of fourfold Hilbert sums, the coefficient
+pair is within \(O(\sqrt{\delta+\epsilon})\) of one of the pairs
+\[
+ (x_*,y_*)=
+ \bigl(J_4z'\otimes h+J_4y'\otimes k,\
+                  y'\otimes h+z'\otimes k\bigr),
+ \qquad
+ \langle h,k\rangle=0,\quad \|h\|^2+\|k\|^2=1 .
+\]
+The constants are independent of the Hilbert space. These pairs
+are precisely the equality cases of the limiting coefficient
+inequalities. In particular the limiting Gram matrices are
+convex mixtures of the two translates of the same three-power
+pair. This does not determine a second-order angular threshold.
+\end{corollary}
+
+\begin{proof}
+Let \(\eta=C(\delta+\epsilon)\), with \(C\) large enough to absorb
+the flag errors in the preceding proof. Then
+\(c_0\ge M_*-\eta\), \(c_1-c_3-c_{-3}\ge 2ab-\eta\),
+and \(c_3,c_{-3}\ge-\eta\).
+The nonnegative dual deficit \(e=\lambda-\langle x,By\rangle\)
+is \(O(\eta)\), since
+\[
+ e=(2ab-c_1+c_3+c_{-3})+t(M_*-c_0)
+                  -(1-\beta)c_3-c_{-3}.
+\]
+Every summand on the right is bounded above by \(O(\eta)\).
+Since the sum is nonnegative, each is also bounded below by
+\(-O(\eta)\). In particular both cubic coefficients are \(O(\eta)\).
+The exact norm identity
+\[
+ 2\lambda e=\|\lambda x-By\|^2+\lambda^2-\|By\|^2
+\]
+bounds the first term and the norm deficit separately.
+The singular space of \(B\) at \(\lambda\) is
+\(\operatorname{span}(y',z')\): the strict interlacing estimate
+in the preceding proof places both remaining singular values
+strictly below \(\lambda\). This gap persists after tensoring
+with the Hilbert identity. Thus projecting \(y\) to that singular
+space changes it by \(O(\sqrt\eta)\); replacing \(x\) by
+\(B\) applied to the projection divided by \(\lambda\) changes it
+by the same order. The resulting pair has the displayed form
+with some \(h,k\), before orthogonalization and normalization.
+
+On this projected pair the two endpoint products are
+\(b^2\langle h,k\rangle\) and \(c^2\langle h,k\rangle\).
+Because the original products were \(O(\eta)\), the projected
+inner product \(\langle h,k\rangle\) is \(O(\sqrt\eta)\).
+The two fixed scalar stencils are independent and have unit
+norm, and the projected \(y\) has norm \(1+O(\eta)\);
+hence \(h,k\) are bounded and at least one has norm bounded
+away from zero. Subtract from the smaller its component along
+the larger, at cost \(O(\sqrt\eta)\), and rescale the two
+orthogonal vectors together to squared norms summing to one.
+This proves the asserted estimate without any dimension
+assumption. At \(\eta=0\) it yields the necessary equality form
+exactly. Conversely orthogonality removes all cross products
+between the two translates, and each three-power pair has
+\(c_0=M_*\), \(c_1=2ab\) and \(c_3=c_{-3}=0\).
+The same cancellation gives the stated Gram mixture.
+\end{proof}
+
 \begin{proposition}[Weighted projective-plane vertex obstruction]
 \label{prop:median-projective-weighted}
 Let the link be the incidence graph of any projective plane

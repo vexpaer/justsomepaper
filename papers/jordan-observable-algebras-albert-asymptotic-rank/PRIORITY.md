@@ -175,3 +175,5 @@ The oriented cubic construction uses two disjoint Baer subplanes, the classical 
 The three-flag cubic construction combines classical Baer and Singer geometry with four low-count prescriptions and two high-count prescriptions in a single matching. Its new scope here is a coupled coefficient inequality from the doubly low flag, not the subplane partition, an unrestricted angular threshold, or a global priority claim.
 
 The four-power converse uses the previous simultaneous three-flag matching, an additional count on its two matched diagonals, and an explicit shift-matrix norm certificate. It extends this paper's three-term angular converse to the four-power Hilbert-valued class; it does not claim an unrestricted optimum or priority for the classical projective geometry and spectral tools.
+
+The four-power rigidity refinement uses the singular gap in the existing finite-dimensional dual and separates the two translated stencils by their endpoint products. Its scope is the leading equality set and a dimension-free coefficient error estimate, not a new incidence geometry or an unrestricted comparison.

@@ -46,3 +46,5 @@ The square-root coefficient stability rate is sharp for actual incidence columns
 An all-length coefficient certificate extends the finite shift-operator dual by an analytic polynomial quotient. It identifies its full equality space and proves a length-independent gap. Higher incidence lags are not controlled, so this is not a five-power geometric converse.
 
 Fourth powers can approximate any fixed partial-permutation pattern on prescribed flags, with simultaneous small cubic entries, in arbitrary projective planes of sufficiently large order. These give separate quartic sign constraints for five-power columns, not a five-power angular optimum. [Exact replay](verify_projective_quartic_flags.py).
+
+The same sharp leading coefficient now holds for **five** consecutive incidence powers on square Desarguesian orders, even with Hilbert-valued coefficients and separate column normalizations. One matching couples both cubic signs, both quartic signs, and the doubly low forward test. Unrestricted comparison and six powers are not covered. [Exact fixture replay](verify_projective_five_term.py).

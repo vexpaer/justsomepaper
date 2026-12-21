@@ -184,3 +184,5 @@ The all-length coefficient dual uses the classical unit-circle identity for a re
 For background on the classical analytic framework, see [Garcia–Mashreghi–Ross, Finite Blaschke Products: A Survey](https://files01.core.ac.uk/download/pdf/232786284.pdf).
 
 The fourth-power prescribed-pattern result uses only point-line projection bijections, simultaneous package repair and Hall completion. It is independent of square-order Baer subplanes, imposes separate quartic signs, and is not a simultaneous mixed cubic/quartic converse.
+
+The five-power leading converse combines the Baer and quartic projection packages in the same matching. A new sparse edge deletion controls both orientations and both diagonals of the remaining low quartic block. This is sharpness of this incidence ansatz, not a general angular or tensor-rank claim; the finite geometry and the analytic all-pass method retain their prior attributions.

@@ -7271,6 +7271,144 @@ since every lower lag contributes \(O(q^{-1/2})\) with coefficient
 norms one. Positive column normalization preserves their signs.
 \end{proof}
 
+\begin{corollary}[The sharp leading bound also holds for five powers]
+\label{cor:projective-five-term-sharp}
+For the same matching target and scope as
+Corollary~\ref{cor:projective-four-term-sharp}, allowing five consecutive
+powers still gives optimal worst-matching leading forward coefficient
+\(2a_*b_*\) along square Desarguesian orders. Both coefficient vectors
+may be Hilbert-valued, with separate positive column normalizations.
+This is not a statement for unrestricted Grams or for six powers.
+\end{corollary}
+
+\begin{proof}
+Combine the partial matchings of Proposition~\ref{prop:projective-cubic-mixed}
+with the two oriented quartic spikes of
+Proposition~\ref{prop:projective-quartic-flags}, using four new flagged
+indices. Choose all new support lines distinct from the old support lines
+and exterior to the six planes, and all new pencil centers distinct
+from the old centers and exterior to the six planes. Only boundedly many
+edges are lost per package, by the same support-intersection counts.
+Require also that each of the eight low centers is reserved to a line
+exterior to every plane, possible because at most \(s+6\) Baer lines are
+excluded in its pencil. In particular no low center is matched to its own
+low preimage pencil. Complete the as yet unspecified images of the
+points on the two matched lines of the doubly low flag greedily, keeping
+all the reservations. There are only boundedly many such points, and
+an unmatched point has lost at most \(O(s)\) lines from the already used
+supports. The prescribed reverse two-step counts stay bounded, including
+these additional matches. We describe one further deletion of allowed
+edges before Hall completion.
+
+At either endpoint of the doubly low flag, let \(B\) be its row
+prescription's Baer plane and \(H\) its distinguished Baer line.
+The preimage of the pencil differs by \(O(1)\) points from
+\(B_{\rm pt}\setminus H\). The centered row of \(U_0^2\), indexed by matched
+lines, therefore has absolute entries \(O(1/s)\) on the \(B\)-lines and
+\(O(1/q)\) elsewhere. Up to an entrywise \(O(q^{-2})\) constant
+from centering, its entries vanish outside the pencils at the
+\(s+1\) Baer points on \(H\) and at the boundedly many exceptional
+points. The exceptional-point pencils contribute at most \(O(q)\)
+indices and, away from the \(B\)-lines, just \(O(1/q)\) in magnitude.
+
+For either column at the same flag, the image of its matched line
+is contained in a primary pencil at the first low center, except for
+\(O(s)\) lines: the alternate pencil is used only on the intersections
+with Baer lines through the first center, and the earlier reservations
+and discarded proposals add only boundedly many exceptions. Thus the
+image differs from that entire primary pencil in \(O(s)\) lines.
+Write \(\mathcal D\) for those missing or additional lines. Each low
+column is centered \(O(q^{-2})\) at indices outside \(\bigcup\mathcal D\)
+and the two centers, \(O(q^{-1})\) on that union away from the centers,
+and \(O(1)\) at the centers. The boundedly many preassigned image
+exceptions were fixed before this set was formed, so the estimates
+remain true for every completion.
+
+For each of the four row--column choices at the doubly low flag,
+disallow any remaining edge between an input point on
+\(\bigcup\mathcal D\) and an output line through a Baer point of \(H\).
+Do not impose this restriction at Baer points on \(H\), or for lines
+in \(\mathcal D\). This loses only \(O(s)\) lines at any input point
+and \(O(s)\) points at any output line: for a point not on the Baer
+subset of \(H\) there is at most one joining line to each of its
+\(s+1\) points, and a line outside \(\mathcal D\) meets each member
+in one point. All previous deletions and reservations together also
+cost \(O(s)\) in the degree bounds on either side. Hall now applies
+with \(d=q-O(s)\), for sufficiently large \(s\).
+
+We check the resulting quartics at the doubly low flag. At the
+two centers of each column, the row contributes \(O(1/q)\) because
+the centers were reserved to exterior lines. Away from centers and
+\(\bigcup\mathcal D\) even the trivial bound \(\|U_0^2(i,:)\|_1\le
+\sqrt n\) gives a contribution \(O(1/q)\). On \(\bigcup\mathcal D\)
+the remaining unmatched-edge exceptions in the forbidden rule number
+only \(O(s)\) (exceptional points or lines). Among the preassigned
+matches, only \(O(s)\) have output a \(B\)-line: the six prescriptions
+use only point-exterior pencils and their own Baer line sets, except
+for boundedly many low centers in their own planes. In plane \(B\)
+itself the row's low prescription uses its Baer line \(H\) alone;
+all other Baer line sets are disjoint, and a pencil at a center in
+\(B\) contains only \(s+1\) such lines. The projections and bounded
+extra reservations obey the same count. These \(O(s)\) entries have
+row size \(O(1/s)\), giving \(O(1/q)\) in the product.
+
+For the other preassigned edges on \(\bigcup\mathcal D\), there are
+\(O(q)\) possible input points: the line supports are boundedly many,
+and the Baer point sets each have \(q+s+1\) points. The remaining
+edges not yet counted which are in exceptional-point pencils also
+number \(O(q)\); for all of these non-\(B\) outputs the product is
+\(O(1/q^2)\). Every other product on \(\bigcup\mathcal D\) has row
+entry \(O(q^{-2})\), and even summing over \(n\) indices this costs
+\(O(1/q)\). Thus all four centered quartic entries are \(O(q^{-1})\).
+
+At each mixed cubic flag the centered quartic entries are
+\(O(1/s)\). In the low orientation the centered column has
+\(\ell^1\)-norm \(O(s)\), but applying the row bound termwise does
+better: its only \(O(1)\) entries are the reserved centers with row
+entry \(O(1/q)\); its other entries are \(O(1/q)\). The row has
+\(\ell^1\)-norm \(O(s)\), by its \(O(q)\) Baer-line entries of size
+\(O(1/s)\), its \(O(sq)\) line-pencil entries of size \(O(1/q)\),
+and the centered background. In the high orientation the row
+and column are both \(O(1/s)\) on their Baer spike sets
+and \(O(1/q)\) off those sets, with \(\ell^1\)-norm \(O(s)\)
+by the same count (dually for the column). Their spike supports
+overlap at only \(O(s)\) indices: a Baer point outside the
+distinguished Baer line was sent to the exterior pencil at the
+specified point, up to boundedly many conflicts. Only points on
+that Baer line or the lost edges can be matched to a Baer line.
+This bounds the spike overlap's contribution by \(O(1/s)\);
+the off-spike contributions have the same bound by the
+\(\ell^1\) estimates. This argument does not constrain quartic
+diagonals of the mixed cubic flags, which are not needed.
+
+Normalize the coefficient vectors separately to norm one; put
+\(\epsilon=1/s\) and use the lag convention of
+Corollary~\ref{cor:projective-four-term-sharp}.
+The two quartic spikes force \(c_4,c_{-4}\ge-O(\epsilon)\);
+the two cubic spikes, now with small quartics, force
+\(c_3,c_{-3}\ge-O(\epsilon)\).
+At the doubly low flag the column norms are \(1+O(\epsilon)\)
+by its previous diagonal counts and the new quartic estimate.
+Its matched and forward entries then give
+\[
+ c_0\ge M_*-O(\epsilon),\qquad
+ F/\epsilon\le c_1-c_3-c_{-3}+O(\epsilon).
+\]
+The length-five section of the operator in
+Corollary~\ref{cor:projective-all-pass} has the form
+\(tI+D-\beta D^3+\gamma D^4\), where
+\(\gamma=\beta a_*/b_*>0\), and has norm \(\lambda\).
+Its scalar product with the coefficient vectors, including the
+Hilbert case by tensoring with the identity, bounds
+\[
+ t c_0+(c_1-c_3-c_{-3})+(1-\beta)c_3+c_{-3}+\gamma c_4
+ \le \lambda.
+\]
+The signs, \(0<\beta<1\), and \(\lambda-tM_*=2a_*b_*\)
+give the required upper bound. The known three-power construction
+extended by zero coefficients supplies the uniform lower bound.
+\end{proof}
+
 \begin{proposition}[Weighted projective-plane vertex obstruction]
 \label{prop:median-projective-weighted}
 Let the link be the incidence graph of any projective plane

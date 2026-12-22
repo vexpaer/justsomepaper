@@ -1,6 +1,6 @@
 \documentclass[11pt]{article}
-% Store PDF coordinates to tenths of a point to keep the checked manuscript compact.
-\ifdefined\pdfdecimaldigits\pdfdecimaldigits=1\relax\fi
+% Store PDF coordinates to whole points to keep the checked manuscript compact.
+\ifdefined\pdfdecimaldigits\pdfdecimaldigits=0\relax\fi
 \usepackage[margin=0.90in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
@@ -10304,8 +10304,8 @@ where $\eta=\delta+s^{-1/4}$.
 In the exact lag formula of
 Corollary~\ref{cor:projective-eleven-power-sharp},
 read the residual correlations in order
-$-11,10,-9,8,-7,6,-5,4,3$.
-The first isolates $c^2S_9$ and the remainder successively
+$11,10,-9,8,-7,6,-5,4,3$.
+The first isolates $b^2S_9$ and the remainder successively
 isolate $b^2S_8,c^2S_7,\ldots,b^2S_2,b^2S_1$
 after subtracting higher-lag autocorrelations
 (the alternating coefficients follow directly from the lag formula).
@@ -10317,6 +10317,233 @@ and the coefficient exponent obstruction again follows by padding.
 \end{proof}
 
 
+
+
+\begin{proposition}[Joint fifth and twelfth penalties by a cubic splice]
+\label{prop:projective-thirteen-power-tests}
+For all sufficiently large square Desarguesian orders $q=s^2$,
+the six signed blocks of Proposition~\ref{prop:projective-twelve-power-tests}
+extend through lag twelve with $U^{12}=O(s^{-2})$.
+In the same matching there are two more signed blocks, in the
+respective observed orientations, with negative fifth and twelfth
+leading blocks
+$s^{-1}\left(\begin{smallmatrix}0&-2\\0&0\end{smallmatrix}\right)$.
+All other leading blocks through lag twelve are as in the fifth-only
+construction. The doubly low cubic estimates remain $O(s^{-5/4})$
+through lag twelve, and all twenty isolated oriented sign tests hold.
+For the new blocks the error at the last two powers is
+$O(s^{-3/2})$, sufficient for the same scaled $O(s^{-1/4})$
+comparison error.
+\end{proposition}
+\begin{proof}
+Use the first three column and row ordinary squares of the
+fifth-only construction, with all the reservations of
+Proposition~\ref{prop:projective-twelve-power-tests}. The
+fourth squares of the old six blocks and of the dummy chains
+are unchanged, with zero observation values at their terminals.
+In each new block, on the real column chain replace its last square
+by a cubic near-delta from $x_4$ to $p_3$; on the real row chain
+replace the last square by a cubic near-delta from $k_3$ to $y_4$.
+The orientation convention is
+\[
+ U^3 e_{p_3}=P e_{x_4}+O(s^{-1/2}),\qquad
+ e_{k_3}^{\mathsf T}U^3=e_{y_4}^{\mathsf T}P+O(s^{-1/2}).
+\]
+Here and below the error in a vector identity is in Euclidean norm.
+Choose $x_4$ on the original negative row template, outside the other
+template and with match outside both row observation pencils.
+Choose the line matched to $y_4$ in the negative column
+reference pencil, with $y_4$ outside both column observation
+lines. These give the same negative observation values as the
+first layer, with zero values in crossed pairings. In particular
+both contributions lie in the same signed forward entry.
+
+We give the additional reservations for the splice. Choose two
+Baer classes for each of the two new blocks, with distinct names,
+each exterior to the finitely many relevant earlier centers and
+source lines. Use a Singer Baer partition: the classes have
+disjoint point and dual line sets, and the average intersection
+of a candidate class with any previously prescribed Baer support
+is bounded. Thus finitely many previously chosen Baer supports
+can also be met in boundedly many objects, by discarding classes
+exceeding a sufficiently large fixed intersection bound.
+For the real column splice let $D_3$ be the line matched to $p_3$.
+It is exterior to its chosen Baer class. Let $b$ be its Baer
+point. In choosing $x_4$ on the row template (itself exterior)
+exclude the $s+1$ Baer lines through $b$. This removes at most
+$s+1$ positions on the template. Also exclude the finitely many
+previous ordinary source lines, the Baer points on the template,
+and all named points. At least $q-O(s)$ choices remain.
+The Baer foot line of $x_4$ is then not incident with $b$,
+as required for the cubic package. The dual choice of the new
+line through the column reference point uses the Baer line at
+$k_3$, excluding the $s+1$ Baer points on that line.
+Finally choose each match on its prescribed exterior pencil or
+line, avoiding the other observation templates, previously named
+objects and the finitely many incidences required by the earlier
+ordinary squares. The choices for the second observed orientation
+are identical after its first flags have been selected.
+All distinct point and line names used in the prior ordinary
+squares remain distinct, and the eighth-reference reservations
+do not involve the new cubic endpoints.
+
+Freeze the earlier ordinary, isolated-test and low-cubic
+companion packages before the four new Baer splices. Each
+cubic package has its source support contained in one Baer
+point class and one exterior line, and its target support
+contained in one Baer line class and one exterior pencil.
+Intersections with each previous ordinary line or pencil
+have at most $s+1$ points or lines and those with each frozen
+Baer class are bounded. Intersections among new splices
+are likewise $O(s)$, since the Baer classes and the exterior
+line or pencil names are distinct. Delete conflicting or
+forbidden edges in each cubic package after the earlier
+packages have been frozen. The bounded number of earlier
+low-test families cost at most $O(s)$ edges on each cubic
+package by the same incidence counts (the extremal exterior
+line/pencil names are distinct). Thus its two retained Baer
+sets each lose $O(s)$ of the $s^2+s+1$ objects.
+The retained cubic path count loses $O(s^2)$ of the
+$(s^2+s+1)(s+1)$ incidences. Centering and dividing by $s^3$
+gives the spike entry $1-O(s^{-1})$, and the centered
+orthogonality gives the claimed $O(s^{-1/2})$ norm error.
+The number of changed edges is still $O(q)$, and the
+larger finite reservation list may be fixed before the Singer
+shift and protected completion of
+Proposition~\ref{prop:projective-eleven-power-tests}.
+In particular the ordinary squares have only their original
+bounded-support errors, not the larger cubic error. This
+order of freezing is important.
+
+We check the new references. The eighth reference expansion is
+\[
+ (U^8)_{RS}=(U^4)_{k_1p_1}
+ +s^{-1}\big((e^{\mathsf T}U^5)_{p_1}+(U^5d)_{k_1}\big)
+ +q^{-1}e^{\mathsf T}U^6d .
+\]
+The two inner terms reduce by two ordinary squares to
+$e^{\mathsf T}Ue_{p_3}+O(s^{-1})$ and its row dual,
+both $O(s^{-1})$ by bounded support. The fourth-power
+entry is
+\[
+ (U^4)_{k_1p_1}=(U^2)_{k_1p_2}
+              +s^{-1}(U^3d_2)_{k_1} .
+\]
+The row square at $k_1$ makes the first term
+$P_{k_2p_2}+O(q^{-1})=O(q^{-1})$, since $k_2\ne p_2$
+and its bounded-support error has an additional entrywise
+$U$ factor. The same square makes the second numerator
+$(U d_2)_{k_2}+O(s^{-1})=O(s^{-1})$.
+Consequently the eighth reference is $O(q^{-1})$
+on all the old and new blocks.
+
+For the old blocks, in the middle term with $m=8$,
+four ordinary squares reduce $U^9 e_S$ to $U e_{p_4}$
+with $O(s^{-1})$ norm error, whose pairing with $u$ is
+$O(s^{-1})$; the row dual is identical. This proves the
+negligible old twelfth lag. For a new block, the first
+three ordinary squares reduce $U^8 e_S$ and $U^9 e_S$
+respectively to $U^2 e_{p_3}$ and $U^3 e_{p_3}$
+with error $O(s^{-1})$. Since $U$ is orthogonal on the
+centered space, the first equals $U^{\mathsf T}e_{x_4}
++O(s^{-1/2})$ and the second equals
+$P e_{x_4}+O(s^{-1/2})$. Their pairings with the
+bounded-support zero-sum $u$ are $O(s^{-1/2})$ and
+$u(x_4)+O(s^{-1/2})$, respectively. The row dual gives
+$v(y_4)$ in the second case. The exact observation
+expansion with $m=7,8$, and the seventh and eighth
+reference estimates, therefore gives the negligible
+eleventh lag and the negative twelfth lag with
+$O(s^{-3/2})$ error. The earlier middle and reference
+terms use only the first three squares and remain
+unchanged. Add the two lag-twelve probes by the even-chain
+construction with fixed additional length. The fixed-horizon
+low estimate uses nine transports and nine permutation
+factors in its double-short term, precisely the finite
+family covered by Proposition~\ref{prop:projective-eleven-power-tests}.
+All these estimates hold on one matching.
+\end{proof}
+
+\begin{corollary}[Thirteen-power sharp leading comparison and equality]
+\label{cor:projective-thirteen-power-sharp}
+The restricted worst-matching sharp leading angle coefficient
+of Corollary~\ref{cor:projective-twelve-power-sharp} extends to
+thirteen consecutive powers, remaining
+$0.4602774489200824\ldots$. The constant-norm Hilbert filter
+has degree at most ten; the Gram and coefficient stability
+orders remain valid with eleven filter coordinates.
+No unrestricted comparison or higher-power optimum is asserted.
+\end{corollary}
+\begin{proof}
+By the all-pass recurrence,
+$g_{12}=\gamma(1-4\beta+3\beta^2+2\beta^3-\beta^4)<0$.
+Set $\xi=-g_{12}>0$. The rational interval
+$0.410<\beta<0.413$ and $\gamma=\beta\sqrt{1+\beta}<1$
+give $\xi<\beta-\zeta$ (the same interval proves the
+polynomial is strictly negative). From the previous weighted
+bound, transfer weight $\xi/2$ from each fifth-only orientation
+to the new block in the same orientation. This leaves the
+total fifth weight, the low-cubic, seventh and ninth weights
+unchanged and subtracts $\xi(c_{12}+c_{-12})$.
+The extra dual residual is $\xi c_{-12}$, controlling the
+new nonnegative correlation by its sign probe. All previously
+positive residual multipliers stay positive. The new geometric
+error is no larger than the scaled $O(s^{-1/4})$ error.
+The padded three-tap construction still attains the same limit.
+
+For near equality the same singular gap gives distance
+$O(\sqrt\eta)$ from $(XH,YH)$ with $\deg H\le10$.
+Using the exact lag formula, take the residual lags in the
+order
+$-12,11,10,-9,8,-7,6,-5,4,3$.
+These first isolate $c^2S_{10}$, then $b^2S_9$,
+$b^2S_8,c^2S_7,\ldots,b^2S_1$ after subtraction of the
+already recovered higher autocorrelations.
+Hence all ten are $O(\sqrt\eta)$ and
+$S_0=1+O(\sqrt\eta)$. The same Hilbert filter parameterization,
+dimension-free positive Gram repair and coefficient stability
+give the claimed result, with size eleven Gram matrices.
+\end{proof}
+
+\begin{lemma}[A finite reserve for every later negative dual multiplier]
+\label{lem:projective-all-pass-tail-budget}
+For the all-pass coefficients of
+Corollary~\ref{cor:projective-all-pass},
+\[
+ \sum_{j\ge12}|g_j|<0.08<\beta-\zeta .
+\]
+Consequently the original fifth-only mass is sufficient to fund
+all subsequent negative dual multipliers, if geometric joint
+fifth-and-single-later-lag blocks with negligible other lags
+can be constructed simultaneously. This is a dual budget
+statement, not such a geometric construction.
+\end{lemma}
+\begin{proof}
+The recurrence for $j\ge 3$ is
+$g_{j+2}=-\sqrt{1+\beta}\,g_{j+1}-\beta g_j$.
+Set $\rho=\sqrt\beta$ and
+$\cos\vartheta=-\sqrt{1+\beta}/(2\sqrt\beta)$,
+$\sin\vartheta=\sqrt{(3\beta-1)/(4\beta)}$.
+Both roots are $\rho e^{\pm i\vartheta}$.
+The rational bound on $\beta$ gives
+$0.64<\rho<0.643$ and $\sin\vartheta>0.37$.
+Moreover $0<\gamma<1/2$ and the explicit formulas above
+give $0<g_{10}<0.0036$, $0<g_{11}<0.0115$.
+For every integer $k\ge0$ the recurrence yields
+\[
+ g_{10+k}=\rho^k\left(g_{10}\cos(k\vartheta)
+ +{g_{11}/\rho-g_{10}\cos\vartheta\over\sin\vartheta}
+          \sin(k\vartheta)\right).
+\]
+Therefore the absolute sum for $k\ge2$ is at most
+\[
+ \left(0.0036+
+ \frac{0.0115/0.64+0.0036}{0.37}\right)
+ \frac{0.413}{1-0.643}<0.08 .
+\]
+Finally $\beta-\zeta=2\beta^2+\beta^3-\beta^4>0.37$
+by outward substitution of the same rational endpoints.
+\end{proof}
 
 \begin{proposition}[Weighted projective-plane vertex obstruction]
 \label{prop:median-projective-weighted}

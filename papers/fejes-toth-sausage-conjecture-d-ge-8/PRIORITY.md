@@ -3,7 +3,11 @@
 > **Priority correction (2026-12-12):** An earlier, broader public proof claim has been identified: https://arxiv.org/abs/2612.12173. The first-resolution claim below is historical and superseded; independent analytic-method novelty is unresolved. The original assessment is preserved for traceability. See [independent reassessment](RATING.md). No independent validity determination is made here.
 
 
-## Status Summary
+## December 22 follow-up
+
+The companion method is extended to dimensions six and seven in [the new supplement](supplement-d6-d7.pdf). Its disjoint transverse-cap argument and finite rational Taylor certificate are distinct from the original pointwise angular bound. Stolzenberg (arXiv:2612.12173v1, December 7) already claims the theorem for all dimensions $d\ge5$ with Lean verification; therefore no first-resolution claim is made. Both approaches share the Voronoi-cell/solid-angle framework. Novelty of the particular cap estimate is provisional and the new supplement is not Lean-verified.
+
+## Historical Status Summary
 
 - **Mathematical priority**: 🟡 **Provisional first** purely analytic proof and exact equality characterization of L. Fejes Tóth's Sausage Conjecture (1975) for **all dimensions $d \ge 8$**.
 - **Lean formalization priority**: None (**未形式化** / not formalized in Lean 4).

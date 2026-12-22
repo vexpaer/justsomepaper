@@ -1,0 +1,295 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\usepackage[margin=1in]{geometry}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={Disjoint transverse caps in the local sausage inequality}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\title{Disjoint transverse caps in the local sausage inequality:\\an extension of the analytic method to dimensions six and seven}
+\author{Ximing Wang\thanks{With AI research assistance. This is a supplement to the existing manuscript, not a first-resolution claim for the conjecture.}}
+\date{December 22, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The earlier manuscript in this project proves the local sausage bound for
+$d\ge8$ using separate near-facet angular slices and far-ray extrusion.
+The individual angular-slice estimate fails in dimensions six and seven.
+We prove that the integral over the transverse sphere is nonetheless
+nonnegative: the potentially negative slices lie in disjoint caps around
+well-separated active facet constraints, and the complete integral on each
+cap is strictly positive. The only numerical inequalities used are short
+finite rational inequalities, certified by Taylor bounds with explicit
+remainder signs. Together with the earlier extrusion argument this gives
+the same volume inequality and equality characterization for all $d\ge6$.
+This is an independent proof-method extension, not a new resolution:
+Stolzenberg's December 7 preprint claims the broader result $d\ge5$ and
+a Lean formalization. The present supplement is not Lean-verified.
+\end{abstract}
+
+\section{Notation and reduction}
+Write $\kappa_d$ for the volume of the unit ball in $\R^d$.
+Use the setting of Sections 2--3 of the companion manuscript~\cite{old}:
+a packing of unit balls contains the center $0$, and near neighbors have
+length at most $2\sqrt2$. A positive-area near Voronoi facet corresponding
+to the neighbor $2au$ has $1\le a\le\sqrt2$ and $\|u\|=1$.
+Let $v$ range over the transverse sphere $S^{d-2}$ in $u^\perp$.
+The facet extends from $au$ in direction $v$ through distances
+$0\le r\le a\tan\Theta(v)$, with $\Theta(v)=\pi/2$ for an unbounded
+direction. Put
+\[
+ T_a=\frac{2-a^2}{a\sqrt{4-a^2}},\qquad
+ R_a(\theta)=\min\{a\sec\theta,\csc\theta,\sqrt2\},\qquad
+ C_d=2\kappa_{d-1}/\kappa_d.
+\]
+The Gabriel/circumradius lemma of~\cite{old} ensures
+$\tan\Theta(v)\ge T_a$ when $a<\sqrt2$.
+The facet excess, apart from a positive common factor $1/d$, is
+\[
+ \int_{S^{d-2}}G_{d,a}(\Theta(v))\,d\mathcal H^{d-2}(v),\qquad
+ G_{d,a}(\theta)=\int_0^\theta
+ (R_a(s)^d-C_d)\sin^{d-2}s\,ds.                        \tag{1}
+\]
+The earlier cylinder endpoint argument gives
+$G_{d,a}(\pi/2)\ge0$, strictly for $a>1$.
+As $\theta$ increases from $\arctan T_a$, $G_{d,a}$ initially increases
+and can subsequently only decrease: $R_a^d$ is nondecreasing until its
+plateau and strictly decreasing thereafter, and
+$R_a(\arctan T_a)^d=(4/(4-a^2))^{d/2}>C_d$ for $d=6,7$.
+In particular the minimum on any interval starting at or above
+$\arctan T_a$ is at an endpoint. At $a=\sqrt2$ the same conclusion
+holds with the left endpoint $0$ and $G(0)=0$.
+The ratio at the right endpoint is exactly $C_d$ for $a=1$.
+Thus once the excess is nonnegative at a given angular cutoff above
+$\arctan T_a$, it is nonnegative for all larger cutoffs.
+
+\section{A separation lemma}
+Let $c=22/25$, $b=23/25$ and $A=103/100$. For each other near center
+write its half-coordinate as $p= hu+zw$ with $z\ge0$,
+$w\in S^{d-2}$ if $z>0$. The facet constraint is
+$\langle au+atv,p\rangle\le\|p\|^2$.
+Constraints with $z=0$ do not impose a finite cutoff.
+For the others define
+\[
+ \lambda=\frac{h^2+z^2-ah}{az},\qquad
+ \tan\Theta(v)=\min_i\frac{\lambda_i}{\langle v,w_i\rangle_+},
+                                                        \tag{2}
+\]
+with quotient by zero interpreted as infinity.
+The distance requirements $\|p\|,\|p-au\|\ge1$ show that
+\[
+ az\lambda\ge1-a^2/2+a|h-a/2|,
+ \qquad z^2-a\lambda z-a^2/4=-(h-a/2)^2\le0.
+                                                        \tag{3}
+\]
+In particular each $\lambda_i\ge T_a$ (also directly from the
+circumradius lemma applied to the two hyperplanes, regardless of whether
+their intersection is an active facet boundary).
+
+\begin{lemma}
+If $1\le a\le A$ and $\lambda_i,\lambda_j\le T_a/c$ for two distinct
+constraints, then $\langle w_i,w_j\rangle<1/2$.
+\end{lemma}
+\begin{proof}
+By (3), for each such constraint
+\[
+ c\sqrt{1-a^2/4}\le z<47/50,\qquad |h-a/2|<1/8.
+\]
+Indeed $a\lambda\le aT_a/c\le 1/(\sqrt3 c)<657/1000$,
+since $aT_a=(1-a^2/2)/\sqrt{1-a^2/4}$ decreases on this interval.
+The positive root of $z^2-(657/1000)z-A^2/4=0$ is less than $47/50$.
+Also $c\sqrt{1-A^2/4}>3/4$ and
+$(47/50)/(c\sqrt{1-A^2/4})<5/4$. The first inequality in (3)
+then gives
+$|h-a/2|\le(1/a-a/2)(z/(c\sqrt{1-a^2/4})-1)<1/8$.
+If the dot product were at least $1/2$, the squared distance between
+the two half-centers would be at most
+\[
+ (1/4)^2+(47/50-3/4)^2+(47/50)^2<1,
+\]
+contradicting the packing condition. All strict numerical comparisons
+here are rational after squaring positive quantities.
+\end{proof}
+
+For each $i$ with $\lambda_i\le T_a/b$, use the cap
+$B_i=\{v:\langle v,w_i\rangle\ge c\}$.
+These caps are pairwise disjoint, since belonging to two would imply
+$\langle w_i,w_j\rangle\ge2c^2-1>1/2$.
+For $v\in B_i$, put $x=\langle v,w_i\rangle$. Any other constraint with
+$\lambda_j\le T_a/c$ has
+\[
+ \langle v,w_j\rangle\le\tfrac12 x+
+         \tfrac{\sqrt3}{2}\sqrt{1-x^2}<c
+ \quad (c\le x\le1).
+\]
+The last expression decreases for $x\ge c$ and is smaller than $c$
+at $x=c$. Constraints with $\lambda_j>T_a/c$ cannot impose an angular
+cutoff smaller than $T_a/c$ either. Using (2),
+\[
+ \frac{T_a}{x}\le\tan\Theta(v)\le\frac{T_a}{bc},\qquad v\in B_i. \tag{4}
+\]
+All quantities up to the upper bound in (4) lie in the initial
+$R_a=a\sec\theta$ regime: $1/(3b^2c^2)<1$ and
+$A^2(1+1/(3b^2c^2))<2$. Thus $G_{d,a}$ is increasing on this interval.
+Outside the union of the $B_i$, every constraint has cutoff at least
+$T_a/b$.
+
+\section{One-dimensional certificates}
+For $0\le t\le T_a/(bc)$ with $a\le A$ (or at $t=T_a$ for
+any $a<\sqrt2$), substitution $y=\tan\theta$ gives
+\[
+ G_{d,a}(\arctan t)
+   =t^{d-1}\left[\frac{a^d}{d-1}-C_d
+                    \int_0^1\frac{v^{d-2}}{(1+t^2v^2)^{d/2}}\,dv\right].
+                                                        \tag{5}
+\]
+For fixed $x\in[c,1]$ and $t=T_a/x$ the normalized quantity
+$G_{d,a}(\arctan(T_a/x))/(a^d T_a^{d-1})$ is nondecreasing in $a$.
+Indeed the integral in the normalized expression uses
+$[a^2(1+T_a^2v^2/x^2)]^{-d/2}$; with $y=a^2$,
+\[
+ \frac{d}{dy}\left(y+\frac{v^2(2-y)^2}{x^2(4-y)}\right)
+ =1-\frac{v^2}{x^2}\left(1-\frac4{(4-y)^2}\right)>0
+\]
+on $1\le y<2$ since $x^2\ge c^2>5/9$.
+For $x=1$, this observation applies up to $a=\sqrt2$ by a limit.
+Hence it suffices to check the small-$a$ cap integrals at $a=1$.
+
+Here are the finite inequalities, together with exact, reproducible
+definitions of their lower bounds. Put
+\[
+ K_d(s)=\int_0^1\frac{v^{d-2}}{(1+sv^2)^{d/2}}\,dv,
+ \quad
+ P_d(s)=\sum_{n=0}^{30}\frac{(-1)^n(d/2)_n}{n!(d-1+2n)}s^n.
+\]
+Taylor's theorem for $(1+z)^{-d/2}$ on $z\ge0$ gives $K_d(s)\le P_d(s)$:
+the remainder after the even degree 30 is nonpositive.
+Use $C_6=32/(5\pi)<640000/314159=:\widehat C_6$ and
+$C_7=35/16=\widehat C_7$. The pi bound follows, for example,
+by the alternating arctangent series in Machin's identity,
+using degree 11 for $\arctan(1/5)$ and degree 5 for
+$\arctan(1/239)$ with the respective lower and upper signs.
+Define
+\[
+ L_d(a,x)=\frac{a^d}{d-1}-\widehat C_d P_d(T_a^2/x^2).
+\]
+All entries below are rational; they follow by substitution and
+integer cross multiplication, as in the companion certificate script:
+\[
+ \begin{array}{c|c}
+ \text{quantity}&\text{strict lower bound}\\ \hline
+ L_6(1,b)&0\\
+ L_6(A,1)&0\\
+ L_7(A,1)&0\\
+ L_7(1,1)/27&-1/5000\\
+ L_7(1,97/100)/(27(97/100)^6)&0\\
+ L_7(1,94/100)/(27(94/100)^6)&1/2500
+ \end{array}
+\]
+For dimension six the transverse sphere is $S^4$; the slice measure of
+$x=\langle v,w\rangle$ is a positive constant times $(1-x^2)\,dx$.
+The normalized cap integral at $a=1$ is bounded below by the rational
+number
+\[
+ \frac{I_0}{5}-
+ \widehat C_6\sum_{n=0}^{30}\frac{(-1)^n\binom{n+2}{2}}
+ {3^n(5+2n)}I_n>\frac1{30000},\qquad
+ I_n=\frac{c^{-4-2n}-1}{4+2n}-\frac{c^{-2-2n}-1}{2+2n}.
+                                                        \tag{6}
+\]
+This lower bound is obtained by integrating the polynomial $P_6$
+term by term, since $I_n=\int_c^1 x^{-5-2n}(1-x^2)\,dx$.
+No quadrature or floating-point inequality is used.
+
+For dimension seven the weight is $(1-x^2)^{3/2}\,dx$.
+At $a=1$, the unnormalized integrand $G_{7,1}(\arctan(T_1/x))$
+is decreasing in $x$ on $[c,1]$. By the table it is bounded below
+by $-1/5000$ everywhere and nonnegative for $x\le97/100$.
+On $[88/100,90/100]$ it is at least $1/2500$. Therefore its
+weighted integral over $[c,1]$ exceeds
+\[
+ \frac1{2500}\frac2{100}\frac{19}{100}\frac4{10}
+ -\frac1{5000}\frac3{100}\frac6{100}\frac14
+ =\frac{259}{500000000}>0.                              \tag{7}
+\]
+These bounds use only $\sqrt{19/100}>4/10$ and
+$\sqrt{6/100}<1/4$.
+The monotonicity following (5) transfers (6) and (7) to all
+$1\le a\le A$; the normalizing factor is strictly positive.
+The table and monotonicity also give positivity at
+$\arctan(T_a/b)$ for $1\le a\le A$ (for $d=7$, use the
+$94/100$ bound and monotonicity in the angular cutoff).
+For every $A\le a<\sqrt2$, the direct left endpoint inequality
+at $\arctan T_a$ follows from $L_d(A,1)>0$ and the monotonicity
+with $x=1$.
+
+\begin{theorem}
+The near-neighbor cap bound (Theorem B of~\cite{old}) and its equality
+characterization hold in dimensions $d=6,7$.
+\end{theorem}
+\begin{proof}
+For $a\ge A$ apply the two-endpoint argument from (1) and the strict
+left endpoint bound; $a=\sqrt2$ follows by the separate zero-left-endpoint
+case, with $G(\theta)>0$ for every $0<\theta\le\pi/2$.
+For $a<A$, every cap $B_i$ has strictly positive integral by (4)--(7)
+and the monotonicity on the interval (4). Outside those pairwise
+disjoint caps the angular cutoff is at least $\arctan(T_a/b)$,
+where the excess is strictly positive, and the two-endpoint argument
+gives nonnegative excess. Thus (1) is nonnegative.
+If $a>1$, the right endpoint is strictly positive, so the integrated
+inequality is strict for every positive-area facet. If $a=1$,
+equality requires no $B_i$ and cutoff $\pi/2$ almost everywhere:
+any finite cutoff on a set of positive measure has strictly positive
+excess in the no-cap case. A proper full-dimensional closed facet
+has a finite cutoff on a nonempty open set of directions by (2).
+Conversely a full hyperplane with $a=1$ gives zero excess by the
+cylinder identity. Summing (1) over the positive-area facets
+gives precisely Theorem B of~\cite{old}, with the same equality case.
+\end{proof}
+
+\begin{theorem}
+For every $d\ge6$ and finite packing of $n\ge1$ unit balls with center
+set $C\subset\R^d$,
+\[
+ \operatorname{vol}_d(\operatorname{conv}(C)+B^d)
+ \ge\kappa_d+2(n-1)\kappa_{d-1},
+\]
+with equality exactly for collinear equally spaced centers (or a single
+ball).
+\end{theorem}
+\begin{proof}
+For $d\ge8$ this is the companion result. For $d=6,7$ replace
+Theorem B in that manuscript's local assembly with the preceding
+theorem. Its Voronoi partition, wall-free exterior, telescoping
+star-of-rays decomposition, and single-ray extrusion estimates do not
+require $d\ge8$ (the extrusion estimate requires $d\ge3$).
+The equality argument uses only the equality statement of Theorem B
+and strictness of the far-ray cylinder estimate, both retained.
+For clarity, the same local bound is
+$\alpha\kappa_d+2(1-\alpha)\kappa_{d-1}$ at each center,
+where $\alpha$ is the normal-cone solid angle. Summing over centers
+and using $\sum\alpha=1$ gives the assertion.
+\end{proof}
+
+\paragraph{Scope and priority.}
+The new argument closes the two missing dimensions of the companion
+method by integrating over disjoint transverse caps, rather than
+requiring its false pointwise inequality for every truncated slice.
+It does not cover dimension five. Stolzenberg's earlier
+all-dimensional proof claim~\cite{stolz} uses a local Voronoi inequality
+and multiple families of computer-certified interval bounds;
+we do not claim priority for the theorem or for the shared local
+framework. Relative novelty of this particular disjoint-cap
+certificate requires further comparison. This supplement is a
+mathematical proof with exact rational checks, not a complete
+formalization of the Euclidean volume statement.
+
+\begin{thebibliography}{9}
+\bibitem{old} X. Wang, \emph{A Purely Analytic Proof of L. Fejes T\'oth's
+Sausage Conjecture for All Dimensions $d\ge8$},
+JustSomePaper, companion source pinned at
+\href{https://github.com/vexpaer/justsomepaper/tree/66c18759f4d41370d6a1de727830fa3ed4028c53/papers/fejes-toth-sausage-conjecture-d-ge-8}{commit 66c18759}, especially Sections 2--6.
+\bibitem{stolz} R. Stolzenberg, \emph{The sausage conjecture in dimensions five
+and higher}, \href{https://arxiv.org/abs/2612.12173}{arXiv:2612.12173v1},
+December 7, 2026.
+\end{thebibliography}
+\end{document}

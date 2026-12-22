@@ -9,7 +9,11 @@
 - **Provisional O.W.L. Rating (v1.3)**: 🐈 **E** (score **79**, see [RATING.md](RATING.md))
 - **Priority Assessment (updated):** An earlier broader public proof claim by [Stolzenberg, arXiv:2612.12173](https://arxiv.org/abs/2612.12173) was submitted on 2026-12-07 and covers all dimensions d >= 5 with reported Lean verification. First-resolution priority is not established; the independent analytical method requires comparison. See [PRIORITY.md](PRIORITY.md).
 
-## Main Result
+## December 22 supplement: analytic method extended to $d \ge 6$
+
+[Disjoint transverse caps in the local sausage inequality (PDF)](supplement-d6-d7.pdf) ([LaTeX](supplement-d6-d7.tex), [exact rational certificate](verify_sausage_d6_d7.py)) closes dimensions 6 and 7 for the companion method. The negative angular slices fall into disjoint caps; the integrated excess on each cap is positive, with exact rational Taylor bounds. Together with the original far-ray argument this proves the volume inequality and equality characterization for $d\ge6$ by this route. This is an independent proof-method extension, not first resolution: [Stolzenberg's earlier preprint](https://arxiv.org/abs/2612.12173) claims $d\ge5$. The supplement is not Lean-verified; the existing standalone Lean project and its explicit analytic interfaces still concern $d\ge8$ only. Dimension five is not covered by this method.
+
+## Original Main Result
 
 Let $B^d \subset \mathbb{R}^d$ be the closed Euclidean unit ball of volume $\kappa_d$. For every dimension **$d \ge 8$** and every finite unit-ball packing $C = \{x_1, \dots, x_n\} \subset \mathbb{R}^d$ ($\|x_i - x_j\| \ge 2$ for $i \neq j$) with $P = \operatorname{conv}(C)$,
 
@@ -17,7 +21,7 @@ $$\operatorname{vol}_d(P + B^d) \ge \kappa_d + 2(n - 1)\kappa_{d-1},$$
 
 with equality if and only if $n = 1$ or the centers $C$ are collinear and equally spaced at consecutive distance $2$.
 
-This lowers the general dimension threshold of L. Fejes Tóth's 1975 Sausage Conjecture (Croft–Falconer–Guy Problem D9) from $d \ge 42$ (Betke–Henk 1998) and $d \ge 40$ (Chun–Henk 2026) to **$d \ge 8$** via a completely elementary, zero-computer-aid analytic proof, leaving only $d \in \{5, 6, 7\}$ open.
+The original manuscript provides an analytic route for $d \ge 8$; the earlier historical thresholds were $d \ge 42$ (Betke–Henk 1998) and $d \ge 40$ (Chun–Henk 2026). The Dec 7 broader proof claim supersedes any first-resolution claim. The December 22 supplement extends this route to $d \ge 6$.
 
 ## Proof Architecture
 

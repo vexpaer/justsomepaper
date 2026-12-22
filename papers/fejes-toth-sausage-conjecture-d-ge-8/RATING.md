@@ -35,3 +35,7 @@ Independent conservative scope-and-evidence reassessment of repository claims; n
 **Priority correction:** Do not describe this as the first resolution of the underlying conjecture; see the earlier broader public claim above. Relative novelty of the analytical method remains provisional.
 
 The original assessment and proof materials remain accessible in Git history. The grade evaluates the mathematical contribution described above and does not certify its correctness or priority.
+
+## December 22 reassessment — E / 79 retained
+
+The disjoint transverse-cap supplement adds a proof route for $d\ge6$ rather than $d\ge8$, with exact rational certificates and the original equality characterization. This is substantive extension of the method. The earlier all-dimensional result remains prior art, however, and relative method originality is not independently settled. No increase in O.W.L. score or complete Lean claim is warranted yet. Existing dimensions and total remain unchanged.

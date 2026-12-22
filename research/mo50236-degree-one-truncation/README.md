@@ -52,3 +52,21 @@ lake build
 ```
 
 No changes to the original paper, release assets, or published rating are required for this standalone verified supplement.
+
+## Stronger two-sided theorem: no strict boundedness of M needed
+
+The same algebra-support hypothesis A^{>1}=0 suffices even when M is unbounded on both sides. Assume only H^n(M)=0 for n<a and n>b. Choose p<a and q>b. There is a canonical zigzag of quasi-isomorphisms
+`M ← U_q(M) → U_q(M)/K_p(U_q(M))`,
+where the representative on the right is supported in [p,q]. In particular one can take [a−1,b+1]. This does not require M to be strictly bounded above, free, or finite dimensional.
+
+Define Ann₁(x) to mean A¹x=0, and define the upper DG submodule U_q by
+- U_q^n = M^n for n<q−1;
+- U_q^{q−1} = {x : A¹ d_M x=0};
+- U_q^q = {x : d_M x=0 and A¹x=0};
+- U_q^n = 0 for n>q.
+
+For the action check, if a homogeneous a has degree 1, then any degree-one scalar kills a x and d_M(a x), as d_A a=0 and A¹A¹=0. For degree zero, applying a degree-one scalar to d_M(a x) kills the Leibniz correction, and the remaining coefficient is again in A¹. For negative degree only the boundary case a∈A^{-1}, x∈U_q^q matters; x is closed and annihilated by A¹, so b d_M(a x)=(b d_A a)x=0 for every b∈A¹. These cases show scalar stability. The differential preserves U_q by d²=0 and the defining conditions at the two boundary degrees. Any DG submodule vanishing above q must satisfy those conditions, proving that U_q is the greatest such submodule.
+
+For degrees n<q, every M-cycle belongs to U_q (at q−1 its differential is zero). Above or at q all M-cycles are exact since q>b; the zero class therefore gives surjectivity there. For injectivity at n≤q−1, any primitive for a U_q-cycle belongs to U_q because its degree is below q−1. At n=q a primitive y in M satisfies d_My=x∈U_q^q, so A¹d_My=0 and y∈U_q^{q−1}. At n>q there is no nonzero U_q-cycle. Thus inclusion induces an isomorphism in every cohomology degree. Compose with the lower quotient theorem.
+
+`UpperDegreeOne.lean` formalizes the upper construction, greatest and monotone submodule, both cohomology-map properties, and the full two-sided bounded-cohomology theorem `MO50236.DegreeOneGeneral.boundedDG_from_bounded_cohomology`. The inclusion and quotient are concrete DG-module maps on the degreewise interface. The project checks the extension with `lake build MO50236Lean.UpperDegreeOne` and `lake env lean MO50236Lean/UpperDegreeOne.lean`. Six additional declarations audited in `upper-axioms.log` depend only on propext and Quot.sound. This strengthens the theorem independently of the known unrestricted degree-two obstruction, with no claim of global first-proof priority or full upstream Mathlib bridge.

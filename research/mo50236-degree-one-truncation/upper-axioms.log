@@ -1,0 +1,6 @@
+'MO50236.DegreeOneGeneral.upperDegreeOne' depends on axioms: [propext, Quot.sound]
+'MO50236.DegreeOneGeneral.upperDegreeOne_bounded' depends on axioms: [propext, Quot.sound]
+'MO50236.DegreeOneGeneral.upperDegreeOne_greatest' depends on axioms: [propext, Quot.sound]
+'MO50236.DegreeOneGeneral.upperDegreeOne_mono' depends on axioms: [propext, Quot.sound]
+'MO50236.DegreeOneGeneral.upperDegreeOne_cohomology' depends on axioms: [propext, Quot.sound]
+'MO50236.DegreeOneGeneral.boundedDG_from_bounded_cohomology' depends on axioms: [propext, Quot.sound]

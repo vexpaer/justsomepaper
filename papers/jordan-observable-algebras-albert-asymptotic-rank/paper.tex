@@ -9265,6 +9265,301 @@ to an exponent greater than one half. This leaves a gap
 between the proved coefficient upper and lower exponents.
 \end{proof}
 
+\begin{proposition}[Separated negative seventh lags and a joint low-cubic test]
+\label{prop:projective-eight-power-tests}
+For all sufficiently large square Desarguesian orders $q=s^2$,
+there is one perfect incidence matching containing the following tests:
+the doubly low cubic block of
+Proposition~\ref{prop:projective-low-cubic-six} with
+$U^4,U^5,U^6,U^7=O(s^{-3/2})$ on its two flags;
+two opposite absolute negative fifth-penalty blocks with
+their fourth, sixth and seventh powers $O(s^{-2})$;
+two opposite absolute negative seventh-penalty blocks;
+and all ten isolated signed tests through lag seven.
+In each seventh block the first and cubic leading matrices
+are those of the displaced fifth block, the second, fourth,
+fifth and sixth blocks are $O(s^{-2})$, and the seventh block
+is $s^{-1}\left(\begin{smallmatrix}0&-2\\0&0\end{smallmatrix}\right)
++O(s^{-2})$ in the original flag order. The forward incidence
+in the two seventh blocks has opposite orientation. All
+estimates are entrywise, including both diagonal entries.
+\end{proposition}
+\begin{proof}
+We first strengthen the ordinary projection packages in
+Proposition~\ref{prop:projective-displaced-fifth}.
+Use its notation: $R=(z,z')$ are the row reference flags,
+$S=(w',w)$ the column references, and $D,F$ their physical
+source lines in the corresponding order $(F,D)$. Denote
+the physical line defects by $L_y,L'$ and the point
+defects by $x,x'$; the nonzero signed values are
+$u_i(x)=-1,v_j(L_y)=-1$, while $u_j(x)=v_i(L_y)=0$
+and the two dummy values vanish.
+Here and below a column error is indexed by the
+point matched to the named physical line.
+
+In the fifth-penalty block, in addition to all prior
+reservations, require $x,x'$ off both $L_y,L'$,
+their matched lines outside both row reference pencils,
+and the matches of $L_y,L'$ outside both $D,F$.
+This only excludes finitely many choices from the
+ordinary lines and pencils used to select the defects.
+Let $k,k'$ be the points matched to $L_y,L'$.
+For each reference pair $(R_r,S_t)$, the physical
+preimage set of the row pencil is now an ordinary line
+($L_y$ or $L'$) up to $O(1)$ point changes, and
+the physical image of the column source line is
+an ordinary pencil (at $x$ or $x'$) up to $O(1)$
+line changes. The pencil center is absent from the
+actual row set and from its base line; the base line
+is absent from the actual column set. The raw cubic
+count between the sets is therefore $q+1+O(1)$.
+Indeed a point off the pencil center contributes one
+incidence to the full pencil. After the point changes,
+each added or deleted line other than the row base
+line intersects the main row set at most once, plus
+the bounded point errors. Centering gives
+$(U^3)_{R_r,S_t}=O(s^{-3})$.
+
+Write $k_r$ for the corresponding matched point of
+the row base line and $x_t$ for the corresponding
+column pencil center. The two exact near-pencil
+square identities in the displaced fifth proof,
+applied to these reference sets, give
+\[
+ e_{R_r}^{\mathsf T}U^2=e_{k_r}^{\mathsf T}P+O_{\ell^2}(s^{-1}),
+ \qquad U^2 e_{S_t}=Pe_{x_t}+O_{\ell^2}(s^{-1}).
+\]
+Here and below $P$ is the centered identity on the
+matched point labels. The bounded signed set errors
+have bounded Euclidean norm and the remaining
+centered operators contract. Impose all the additional
+physical low-square tests $(k_r,\operatorname{match}(b))$
+for $b$ in the support of $v_t$ and
+$(a,\operatorname{match}(x_t))$ for $a$ in the support
+of $u_r$. The new centers $k,k'$ and new test source
+lines $\operatorname{match}(x),\operatorname{match}(x')$
+are distinct from the intended high centers and high
+source lines, respectively (an incident center--line
+pair already has at most two paths).
+Thus none of these tests conflicts with a high package.
+The two displayed square approximations yield
+\[
+ |(u_r^{\mathsf T}U^4)_{S_t}|+
+ |(U^4v_t)_{R_r}|=O(s^{-1}).
+\]
+The exact expansion for $U^{m+4}$ of the displaced
+fifth proof, now at $m=3$, proves the negligible
+seventh block. The estimates for all earlier powers
+are unchanged.
+
+For the seventh-penalty blocks use fresh copies of
+the same four observation packages and their signed
+errors. This time choose additional points $p,p'$
+exterior to the two row template lines and $D,F$,
+distinct from all observation flags, matched to new lines $T,T'$ outside
+both observation and reference pencils. Choose new
+lines $L,L^{\prime\prime}$ outside both column template
+and both reference row pencils, matched to additional points $k,k'$ outside
+both observation lines and column source lines.
+Reserve $p,p'$ off $L,L^{\prime\prime}$, $x,x'$ off
+$T,T'$ (for $x,x'$ their respective lines suffice),
+and $k,k'$ off $L_y,L'$. All these finite exclusions
+can be enforced while selecting points or lines;
+choose all new named centers and lines mutually
+distinct within their type and exterior to all coupled
+Baer planes. The new $u$ values at $p,p'$ and $v$
+values at $k,k'$ are zero by the finished observation
+pencils and lines. Replace the displaced fifth's
+four extra projections by the eight projections
+\[
+ D\to p,\quad F\to p',\quad L\to z,\quad
+ L^{\prime\prime}\to z',\qquad
+ T\to x,\quad T'\to x',\quad L_y\to k,\quad L'\to k'.
+\]
+The arrows have the same meaning as before: the
+source line is projected from an exterior center to
+its pencil. Each source line and each center occurs
+once in these eight projections. All overlaps with
+other ordinary packages, fixed flags and Baer sets
+have bounded size; the reference square tests and
+the original cubic low tests are retained.
+After completing the observation pencils and lines,
+impose the original low-square tests for $(u_r,S_t)$
+and $(R_r,v_t)$ as well as those for
+$(u_r,p_t)$ and $(k_r,v_t)$, translating these pairs
+of point labels to physical center and matched
+source line. Exempt the stated high projections only.
+In the first two groups every relevant nonzero error
+has a low test: the only possible high centers $p,p'$
+and high source lines $L,L^{\prime\prime}$ have
+zero error values. In the second two groups the
+only nonzero leading tests are $(x,T)$ and $(k,L_y)$,
+both high; the dummy high tests have zero error
+values. No forbidden low test is a deliberately high
+test. The bounded-degree, bounded-overlap argument
+of the displaced fifth proof therefore applies
+unchanged, including the fixed number of additional
+sign probes. In particular it removes at most $O(1)$
+proposals per ordinary or exterior Baer package.
+
+Apply the reference cube and reference square
+calculation just proved, now with bases
+$L,L^{\prime\prime}$ and centers $p,p'$. The modified
+projection reservations ensure that no base line is
+in the actual column image and no base center is
+in the actual row preimage. The reference cube is
+again $O(s^{-3})$. The square approximations now
+concentrate at $p_t$ and $k_r$. The $m=1$
+expansion has zero leading middle terms and a low
+first term, hence gives $U^5=O(s^{-2})$.
+At $m=2$, reference squares are low and the raw
+cubic entries on each reference row or column are
+$O(q)$ by the ordinary line/pencil argument in the
+displaced fifth proof. Thus $U^6=O(s^{-2})$.
+At $m=3$ the two middle terms are
+\[
+ (u_r^{\mathsf T}U^4)_{S_t}
+       =(u_r^{\mathsf T}U^2)_{p_t}+O(s^{-1}),\qquad
+ (U^4v_t)_{R_r}=(U^2v_t)_{k_r}+O(s^{-1}).
+\]
+The leading coefficient of each is $-1$ at $(i,j)$,
+and zero elsewhere: this is precisely the pair of
+physical high squares $(x,T),(k,L_y)$ and the two
+defect signs. The final term of the expansion is
+$O(s^{-2})$ by the centered contraction bound.
+The result is the stated negative seventh block.
+The original cubic and quartic tests and the first
+matrix are unchanged. Repeat in the reversed observed
+orientation as in the displaced fifth proof.
+
+It remains to extend the doubly low cubic package.
+In its Singer-seed argument add the four seed short
+forms $a_r^{\mathsf T}P_0WP_0WP_0WP_0b_t$.
+The test vector for the random subpencil still has
+norm at most $\sqrt{s+1}$, so the same second-moment
+bound makes all sixteen seed forms $O(1)$ simultaneously.
+Compare the repaired form by first replacing the
+two outer permutations, at cost $O(\sqrt s)$ each.
+Both outer factors now equal $P_0$. Replace the two
+inner permutations one at a time: the left replacement
+has left vector $a_r^{\mathsf T}P_0W$, and the
+right one has right vector $WP_0b_t$. Each is bounded
+coordinatewise by $O(1/s)$ by the Singer two-incidence
+bound, so on the $O(q)$ changed coordinates its norm
+is $O(1)$. The opposite vector contracts to norm at
+most $O(\sqrt s)$. Thus
+$h_{H_r}^{\mathsf T}U^5g_{K_t}=O(\sqrt s)$,
+without a bound on a threefold incidence convolution.
+Extend each Baer class-transport chain by one further
+distinct class, using the same partition averaging.
+Then $U^5$ acting on a full column indicator, or
+from the left on a full row indicator, is another
+bounded-entry indicator plus $O_{\ell^2}(1)$, by
+four transports and the exact Baer identities.
+The full-full term is $O(1)$ by splitting the five
+moves as two left and three right moves: every
+single error is paired against a shorter remaining
+chain's bounded indicator and bounded norm error.
+Full-short terms cost $O(\sqrt s)$, using all
+five moves on the full side and bounded cross-chain
+intersections of the resulting indicators; the
+double-short term is the new estimate above.
+The same calculation with bounded signed indicator
+errors gives at most $O(\sqrt s)$ for every remaining
+term. Division by $q$ proves the seventh-lag bound.
+
+For the joint completion, first choose the Singer
+seed and the two Baer pairs, satisfying all sixteen
+seed estimates, then the finitely many companion
+classes. Choose the four signed penalty packages and
+all ten isolated sign probes with ordinary support
+lines and centers exterior to those finitely many
+planes. Any choice on an ordinary line or pencil
+loses at most $O(s)$ objects, and all distinctness
+and incidence exclusions above cost only finitely
+many more. Distinct ordinary source lines or output
+pencils meet in at most one object; their intersection
+with an exterior Baer support is at most one. For
+each imposed square deletion at least one support is
+an exterior center or exterior source line. Ordinary
+packages have distinct support names or automatic low
+intersection, while an exterior support meets a Baer
+class in at most one object. This bounds the deleted
+edges from every frozen package. Finish
+the observation pencils and lines as above, and
+complete close to the Singer seed by the bounded
+alternating-path repair of
+Proposition~\ref{prop:projective-low-cubic-five}.
+All supports and the number of forbidden edge families
+remain bounded independently of $s$, and every residual
+vertex loses only $O(s)$ neighbors. This simultaneously
+retains the signed error identities and the $O(q)$
+seed-change estimate. Thus all tests belong to one matching.
+\end{proof}
+
+\begin{corollary}[Eight-power sharp leading comparison and equality]
+\label{cor:projective-eight-power-sharp}
+In the scope of Corollary~\ref{cor:projective-seven-power-sharp},
+eight consecutive powers still have optimal worst-matching
+leading forward coefficient $2a_*b_*$ and leading angle
+coefficient $0.4602774489200824\ldots$ on square Desarguesian
+orders. The equality family in
+Corollary~\ref{cor:projective-seven-power-rigidity}
+extends with $\deg H\le5$ and $S_k=0$ for $1\le k\le5$.
+Its normalized Gram and coefficient stability conclusions
+hold with six rather than five extra coordinates.
+This does not determine nine powers or unrestricted Grams.
+\end{corollary}
+\begin{proof}
+Use the common tests in the last proposition, with unit tap
+norms. They give $c_0\ge M_*-O(s^{-1})$, the low cubic
+bound, both fifth bounds $sF\le c_1-2c_{\pm5}+O(s^{-1})$,
+both seventh bounds $sF\le c_1-2c_{\pm7}+O(s^{-1})$,
+and $c_{\pm j}\ge-O(s^{-1/2})$ for $3\le j\le7$.
+The dual recurrence gives $g_7=-\theta$ with
+$\theta=\beta-\beta^2-\beta^3>0$.
+Moreover $1-2\beta-\theta=1-3\beta+\beta^2+\beta^3>0$:
+the explicit radicals for $d_*,b_*$ imply
+$0.410<\beta<0.413$, and this polynomial decreases on that
+interval and is strictly positive at $413/1000$.
+Combine the low cubic, the two fifth and the two seventh
+bounds with weights $1-\beta-\theta,\beta/2,\beta/2,
+\theta/2,\theta/2$, respectively. The difference of the
+eight-coordinate all-pass dual and the resulting upper
+functional, after subtracting $tc_0$, is
+\[
+ (1-2\beta-\theta)c_3+(1-\beta-\theta)c_{-3}
+  +\gamma c_4+\beta c_{-5}+g_6c_6+\theta c_{-7}.
+\]
+All multipliers are positive. The all-pass norm bound and
+the sign tests prove $sF\le\lambda-tM_*+O(s^{-1/2})$.
+The padded three-tap construction attains the lower bound.
+
+Near equality each of the six listed correlations is
+$O(\eta)$, $\eta=\delta+s^{-1/2}$, and the dual gap is
+$O(\eta)$. The uniform singular gap projects the coefficient
+pair within $O(\sqrt\eta)$ to $(XH,YH)$ of degree at most
+five in the filter $H$. For its real even autocorrelation
+sequence $S_j$ the five correlations at lags $-7,6,-5,4,3$
+are, in that order,
+\[
+ \begin{gathered}
+ c^2 S_5,\quad b^2 S_4+2abS_5,\quad
+ c^2 S_3+2acS_4+M_*S_5,\\
+ b^2 S_2+2abS_3+M_*S_4+2acS_5,\\
+ b^2 S_1+2abS_2+M_*S_3+2acS_4+c^2S_5.
+ \end{gathered}
+\]
+As $b,c>0$, triangular recovery gives all five
+$S_j=O(\sqrt\eta)$ and $S_0=1+O(\sqrt\eta)$.
+The converse, Gram estimate, rank-one delay factorization
+(up to five factors), and Gram correction now follow
+by the seven-power rigidity proof with matrices of
+size six. The same orthogonal identity-column mixture
+also precludes any uniform coefficient exponent above one
+half.
+\end{proof}
+
 \begin{proposition}[Weighted projective-plane vertex obstruction]
 \label{prop:median-projective-weighted}
 Let the link be the incidence graph of any projective plane

@@ -21,3 +21,9 @@ Files Included
 * oeis_a376586_paper.tex — Publication-grade LaTeX source.
 * oeis_a376586_paper.pdf — Compiled PDF paper.
 * README.md — This file.
+
+## Reproducible audit (December 22, 2026)
+
+The December 22 verification independently translated the entry's PARI algorithm and evaluated the master generating function for rows 0–45. All 46 rows agreed. All 77 published [b-file](https://oeis.org/A376586/b376586.txt) terms, the Fibonacci and zero columns, partition antidiagonal sums, and the column rationality and recurrence for k=0–15 through n=45 passed. The [CI run](https://github.com/vexpaer/justsomepaper/actions/runs/46109710432) successfully built and audited all six named Lean declarations with Lean 4.33.1; the source blob `c236f802af0e6134140a99f4fe270a454f965c47` is byte-identical on the release, CI commit and current branch. The finite audit is not a substitute for the universal formal proof.
+
+Run `python audit_a376586.py b376586.txt` with the original b-file downloaded from OEIS. The shared CI checkout was `670025e4e00f39c349112dcd7c012c5a868437bc`; the build script pins Formal Conjectures `f606af160664c5a10952e9a957b100a1cd45bbeb` and allows only propext, Classical.choice and Quot.sound in the named theorem audit. No new OEIS edit was submitted during this verification.

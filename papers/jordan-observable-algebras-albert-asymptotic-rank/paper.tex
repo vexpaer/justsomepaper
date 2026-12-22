@@ -1,7 +1,7 @@
 \documentclass[11pt]{article}
 % Store PDF coordinates to whole points to keep the checked manuscript compact.
 \ifdefined\pdfdecimaldigits\pdfdecimaldigits=0\relax\fi
-\usepackage[margin=0.90in]{geometry}
+\usepackage[margin=0.88in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
 \usepackage{hyperref}
@@ -10828,6 +10828,155 @@ subtracting higher ones. All twelve are $O(\sqrt\eta)$
 and $S_0=1+O(\sqrt\eta)$. The preceding positive
 Gram repair and Hilbert factorization apply with
 thirteen coordinates.
+\end{proof}
+
+\begin{proposition}[Fifteenth-lag extension and nested eleventh-reference cancellation]
+\label{prop:projective-sixteen-power-tests}
+For all sufficiently large square Desarguesian orders the ten
+signed blocks of Proposition~\ref{prop:projective-fifteen-power-tests}
+extend through lag fifteen, with the additional block negligible at
+the leading scale. On the purely ordinary chains the error is
+$O(q^{-1})$, and on the two types of real splice chains it is
+$O(s^{-3/2})$. The doubly low cubic block and twenty-six oriented
+sign probes coexist with these blocks in a matching.
+\end{proposition}
+\begin{proof}
+Extend every all-ordinary chain by a sixth square with distinct
+fresh zero-observation flags $p_6,k_6$, including all dummy
+chains. On the real old fifth/twelfth chain keep the ordinary
+square appended after the cubic; on the real fifth/fourteenth
+chain no new ordinary square is necessary. Retain all prior
+geometry, in particular the reference-defect vanishings.
+
+For the first two layers keep the exact identities of
+Proposition~\ref{prop:projective-fourteen-power-tests}, and
+introduce the bounded-support, zero-sum third-layer defects by
+\[
+ U^2e_{p_2}=Pe_{p_3}+s^{-1}Ud_3,\qquad
+ e_{k_2}^{\mathsf T}U^2=e_{k_3}^{\mathsf T}P+s^{-1}e_3^{\mathsf T}U.
+\]
+The third ordinary flags have $k_3$ off the matched line of
+$p_2$ and $p_3$ off the matched line of $k_3$, with matched
+line of $p_3$ outside the pencil centered at $k_2$. Dually
+$k_3$ is off the matched line of $p_2$ and its match outside
+the pencil at $p_3$; equivalently the cross exclusions may
+be imposed as $k_3$ off the line matched to $p_2$ and to
+$p_3$, $k_2$ off the line matched to $p_3$.
+Then $e_3(p_3)=d_3(k_3)=0$.
+For the fourth ordinary flags require $e_2(p_4)=d_2(k_4)=0$,
+by excluding the second row/column templates and the dual
+first-layer pencils. In every chain with an ordinary
+fifth square after $p_4$, the fifth flags satisfy
+$e(p_5)=d(k_5)=0$ by the original off-template
+and off-pencil reservations.
+These are finitely many additional exclusions: two different
+prescribed lines intersect in one point and two different
+prescribed pencils in one line. All free flags can be chosen
+distinct from the template names, with the indicated exclusions
+on the finitely prescribed flags; the negative-observation
+choices retain the free one-line or one-pencil choices of
+the earlier construction. The bounded-overlap package
+estimates and protected completion remain valid. In particular,
+the sixth ordinary projection does not alter the leading
+terms of either of the previous real cubic splices.
+
+The exact eleventh reference is
+\[
+ (U^{11})_{RS}=(U^7)_{k_1p_1}
+ +s^{-1}\big((e^{\mathsf T}U^8)_{p_1}+(U^8d)_{k_1}\big)
+ +q^{-1}e^{\mathsf T}U^9d.
+\]
+Its central seventh term has the nested expansion
+\[
+ (U^7)_{k_1p_1}=(U^3)_{k_2p_2}
+ +s^{-1}\big((e_2^{\mathsf T}U^4)_{p_2}+(U^4d_2)_{k_2}\big)
+ +q^{-1}e_2^{\mathsf T}U^5d_2 .
+\]
+Using the third row square,
+\[
+ (U^3)_{k_2p_2}=U_{k_3p_2}
+     +s^{-1}(e_3^{\mathsf T}U^2)_{p_2}.
+\]
+The displayed nonincidence gives $U_{k_3p_2}=O(s^{-3})$.
+The third column square makes the second numerator
+$e_3(p_3)+O(s^{-1})=O(s^{-1})$. Thus this cubic
+is $O(q^{-1})$, also by the dual calculation.
+Next $U^4 e_{p_2}=U^2e_{p_3}+O(s^{-1})$ on the centered
+space. Its observation against $e_2$ is $O(s^{-1})$ on an
+ordinary fourth square with $e_2(p_4)=0$,
+and $O(s^{-1/2})$ on the old real fourth cubic by
+$U^2e_{p_3}=U^{\mathsf T}e_{x_4}+O(s^{-1/2})$.
+The row-side term has identical bounds.
+The central seventh power is therefore $O(q^{-1})$
+in the ordinary case and $O(s^{-3/2})$ on an old real splice.
+
+For the outer eighth powers, on an all-ordinary chain
+three squares give $U^8e_{p_1}=U^2e_{p_4}+O(s^{-1})
+=Pe_{p_5}+O(s^{-1})$, using $e(p_5)=0$.
+On an old real fourth splice the first two squares
+and that cubic give $U^7e_{p_1}=Pe_{x_4}+O(s^{-1/2})$,
+so the extra power has pairing $O(s^{-1/2})$.
+On a new real fifth splice, three ordinary squares
+give $U^8e_{p_1}=U^2e_{p_4}+O(s^{-1})
+=U^{\mathsf T}e_{x_5}+O(s^{-1/2})$, with the same
+pairing bound. These estimates and the row dual,
+together with norm contraction for the last term, give
+the required eleventh-reference bounds.
+
+In the observation expansion with $m=11$, six ordinary
+squares reduce $U^{12}e_S$ to $Pe_{p_6}+O(s^{-1})$.
+On an old real splice $U^{11}e_S=Pe_{p_5}+O(s^{-1/2})$
+by the appended ordinary square, while on a new real
+splice $U^{11}e_S=Pe_{x_5}+O(s^{-1/2})$ by its
+four ordinary squares followed by the cubic. In either
+case the extra $U$ factor has pairing $O(s^{-1/2})$
+against the bounded-support observation. This proves the
+negligibility of the fifteenth lag in both orientations
+by the exact observation expansion. The low block now
+requires twelve transports and a twelve-permutation
+double-short term. Replace the factors alternately
+in the order $0,11,1,10,2,9,3,8,4,7,5,6$.
+The jointly protected seed powers are still of degrees
+two through six. Proposition~\ref{prop:projective-eleven-power-tests}
+gives the fixed-horizon estimate. Two fresh oriented odd
+sign probes use two additional Baer classes.
+\end{proof}
+
+\begin{corollary}[Sixteen-power sharp leading comparison and equality]
+\label{cor:projective-sixteen-power-sharp}
+The restricted worst-matching sharp leading angle coefficient
+extends to sixteen consecutive powers, remaining
+$0.4602774489200824\ldots$. Its constant-norm Hilbert
+filters have degree at most thirteen, with fourteen Gram
+coordinates and the preceding stability orders.
+No unrestricted comparison or higher-horizon optimum is asserted.
+\end{corollary}
+\begin{proof}
+The recurrence yields
+\[
+ g_{15}=\beta(-\beta^6+2\beta^5+7\beta^4-6\beta^3
+                 -5\beta^2+5\beta-1)>0 .
+\]
+For $0.410<\beta<0.413$ the polynomial's derivative has
+absolute value below $0.07$ by direct outward substitution
+in $-6\beta^5+10\beta^4+28\beta^3-18\beta^2-10\beta+5$,
+and its value at $0.410$ is greater than $0.01219$.
+The preceding ten weighted bounds remain unchanged
+with a negligible additional lag by the proposition;
+the only new dual residual is $g_{15}c_{15}$.
+It is nonnegative by the additional sign probes.
+The same padded three-tap construction attains the
+same coefficient. Near equality, the singular-gap
+estimate gives distance $O(\sqrt\eta)$ from $(XH,YH)$
+with $\deg H\le13$. The residual sequence
+$15,-14,13,-12,11,10,-9,8,-7,6,-5,4,3$
+first isolates $b^2 S_{13}$, then $c^2 S_{12}$ and
+successively recovers the earlier autocorrelations
+after subtracting higher ones.
+All thirteen are $O(\sqrt\eta)$, and
+$S_0=1+O(\sqrt\eta)$.
+The positive Gram repair and Hilbert factorization
+apply with fourteen coordinates.
 \end{proof}
 
 \begin{proposition}[Weighted projective-plane vertex obstruction]

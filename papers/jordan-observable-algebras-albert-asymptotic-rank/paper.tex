@@ -9119,6 +9119,152 @@ the lower bound and the same angle conversion applies.
 \end{proof}
 
 
+\begin{corollary}[Seven-power equality family and Gram stability]
+\label{cor:projective-seven-power-rigidity}
+Use the common test matching and the scope of
+Corollary~\ref{cor:projective-seven-power-sharp}.
+The limiting exact extremizers, after unit tap normalization,
+are precisely
+\[
+ x=XH,\qquad y=YH,\qquad
+ H(z)=\sum_{j=0}^4h_jz^j,\qquad
+ \sum_{j=0}^4\|h_j\|^2=1,\quad
+ \sum_{j=0}^{4-k}\langle h_{j+k},h_j\rangle=0\ (1\le k\le4).
+\]
+Here \(X=c+az+bz^2,Y=b+az+cz^2\) are the
+sharp three-tap polynomials. Equivalently, \(H\) is an arbitrary
+constant-norm vector polynomial of degree at most four; every
+such polynomial is obtained from a constant unit vector by at
+most four factors \(I-Q+zQ\), where \(Q\) is a real orthogonal
+projection of rank one. All these pairs reproduce the sharp
+three-power incidence Gram, before and after normalization.
+
+For scaled forward deficit \(\delta\ge0\) and the specified
+matching target \(M_*+O(s^{-1})\), put
+\(\eta=\delta+s^{-1/2}\), where \(s=\sqrt q\).
+The distance of the actual normalized incidence Gram from the
+three-power Gram is \(O(\sqrt\eta)\) in operator norm,
+uniformly in the coefficient Hilbert space and in the matching.
+The coefficient pair is within \(O(\eta^{1/4})\) of the exact
+equality family in an isometric enlargement of that space
+by at most five dimensions (in the original space if its
+dimension is at least five). In the coefficient metric
+a uniform exponent greater than \(1/2\) is impossible
+even with such an enlargement. These estimates do not assert
+sharp coefficient stability or an eight-power optimum.
+\end{corollary}
+
+\begin{proof}
+Work in the all-pass convention
+\(c_j=\sum_{k-l=j}\langle x_k,y_l\rangle\).
+Let \(B_7\) be the dual section of
+Corollary~\ref{cor:projective-seven-power-sharp}.
+The difference between its bilinear form and the combined
+forward inequality in that proof, after subtracting \(t c_0\),
+is
+\[
+ (1-2\beta)c_3+(1-\beta)c_{-3}
+      +\gamma c_4+\beta c_{-5}
+      +g_6c_6 .
+\]
+Every coefficient displayed is strictly positive. Each lag has
+a lower bound \(-O(s^{-1/2})\) from the common sign tests.
+Using \(c_0\ge M_*-O(s^{-1})\) and
+\(sF\ge2a_*b_*-\delta\) shows that the displayed expression is
+\(O(\eta)\) and that
+\(E=\lambda-\langle x,B_7y\rangle=O(\eta)\).
+Thus \(c_3,c_4,c_{-5},c_6=O(\eta)\) separately.
+
+The uniform singular gap in
+Corollary~\ref{cor:projective-all-pass}, together with
+\[
+ 2\lambda E=\|\lambda x-B_7y\|^2+
+              \lambda^2-\|B_7y\|^2,
+\]
+gives a projected pair \((XH,YH)\) within
+\(O(\epsilon)\) of \((x,y)\), where
+\(\epsilon=\sqrt\eta\). The coefficients \(h_j\) are bounded by
+injectivity of the fixed convolution. Write
+\(S_k=\sum_j\langle h_{j+k},h_j\rangle\)
+for \(k\ge0\), extended evenly and zero beyond degree four.
+The cross-correlation polynomial of the projected pair is the
+product of the three-tap cross-correlation polynomial with
+\(\sum_{k=-4}^4 S_kz^k\). In descending order the four lags
+\(6,-5,4,3\) are
+\[
+ b^2 S_4,\quad c^2 S_3+2acS_4,\quad
+ b^2 S_2+2abS_3+M_*S_4,\quad
+ b^2 S_1+2abS_2+M_*S_3+2acS_4.
+\]
+Since each actual lag is \(O(\eta)\) and projection changes
+individual lags by \(O(\epsilon)\), the triangular system
+gives \(S_4,S_3,S_2,S_1=O(\epsilon)\), since \(b,c>0\).
+The within-side norm gives \(S_0=1+O(\epsilon)\);
+the scalar three-tap norms are one.
+At zero error these calculations prove necessity. Conversely
+constant Laurent autocorrelation one cancels the filter from all
+within- and between-side lag polynomials. This proves the
+exact same Gram identity for every matching, not only the
+test matching. It also proves the \(O(\epsilon)\) Gram
+estimate: each projected lag array differs from the sharp
+one by \(O(\epsilon)\), and projection itself has that error.
+The centered powers have operator norm at most one, and
+there are only finitely many lags, so the error holds in
+operator norm before column normalization. The reference
+diagonal norms are \(1+O(s^{-1})\); the perturbed diagonal
+norms differ by \(O(\epsilon)\), so the same estimate holds
+after separate positive normalization.
+
+The stated filter parameterization is elementary. If the
+degree is \(d>0\), the highest autocorrelation identity gives
+\(h_d\perp h_0\). For projection \(Q\) onto the span of
+the nonzero \(h_d\), the Laurent polynomial
+\((I-Q+z^{-1}Q)H\) has neither a negative term nor a term of
+degree \(d\); its circle norm is still one. Repeat until
+constant. Conversely each elementary factor is unitary on
+the complexified Hilbert space on the circle, so every such
+product gives the zero nonconstant autocorrelations.
+
+To correct a near filter without assuming it has full rank,
+let \(K=(\langle h_i,h_j\rangle)_{0\le i,j\le4}\).
+Subtract \(S_k/(5-k)\) from the two \(k\)-th off-diagonals
+for \(1\le k\le4\), and add \((1-S_0)/5\) to the diagonal.
+The resulting symmetric \(L\) has trace one and zero
+off-diagonal sums, with \(\|K-L\|=O(\epsilon)\).
+As \(K\succeq0\), choose \(\alpha=\|K-L\|\).
+Then \(L'=(L+\alpha I)/(1+5\alpha)\) is positive
+semidefinite with the exact trace and lag conditions, and
+\(\|K-L'\|=O(\epsilon)\).
+Regard the list of vectors as an operator
+\(A:\mathbb R^5\to\mathcal H\), \(A^*A=K\).
+Its polar isometry on the support extends to an isometry
+\(J:\mathbb R^5\to\mathcal H'\) by adding at most five
+orthogonal coordinates (no enlargement needed in dimension
+at least five). The columns of \(J\sqrt{L'}\) are a filter
+in the exact equality family. Since \(A=J\sqrt K\), their
+squared-distance sum is at most
+\(5\|\sqrt K-\sqrt{L'}\|^2\le5\|K-L'\|\).
+For the last inequality, operator monotonicity of the
+positive square root gives
+\(\sqrt K\preceq\sqrt{L'+dI}\preceq\sqrt{L'}+\sqrt d I\)
+where \(d=\|K-L'\|\), and interchange the two matrices.
+This proves the coefficient estimate.
+
+Finally pad the three-power stencil to seven and mix
+orthogonally with the identity columns of
+Corollary~\ref{cor:projective-four-term-response}.
+For mixing weight \(\rho\) in squared coefficient norm,
+the scaled forward deficit is \(\Theta(\rho)\)
+along \(s^{-1/2}=o(\rho)\), and the pair has graph
+residual \(\sqrt\rho(e_0-B_7e_0/\lambda)\) in the new
+orthogonal direction. Its norm is a positive constant
+times \(\sqrt\rho\), since \(g_1=1\).
+The graph contains every exact equality pair, also after
+isometric enlargement, yielding the asserted obstruction
+to an exponent greater than one half. This leaves a gap
+between the proved coefficient upper and lower exponents.
+\end{proof}
+
 \begin{proposition}[Weighted projective-plane vertex obstruction]
 \label{prop:median-projective-weighted}
 Let the link be the incidence graph of any projective plane

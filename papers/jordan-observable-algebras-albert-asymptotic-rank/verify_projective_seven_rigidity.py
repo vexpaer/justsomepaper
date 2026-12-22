@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+"""Exact replay for the seven-power equality family and Gram correction.
+The continuous incidence/dual and polar-factor distance estimates are analytic.
+"""
+from fractions import Fraction as Q
+from random import Random
+
+rng = Random(20261222)
+d = 5
+zero = [Q(0)] * d
+
+def add(u,v): return [a+b for a,b in zip(u,v)]
+def sub(u,v): return [a-b for a,b in zip(u,v)]
+def scale(a,v): return [a*b for b in v]
+def dot(u,v): return sum(a*b for a,b in zip(u,v))
+def proj(v,u): return scale(dot(v,u)/dot(u,u),u)
+def autocor(h,k): return sum(dot(h[i+k],h[i]) for i in range(len(h)-k))
+def lag(x,y,k):
+    return sum(dot(x[i],y[j]) for i in range(len(x)) for j in range(len(y)) if i-j==k)
+def conv(s,h):
+    return [ [sum(s[j]*h[i-j][t] for j in range(len(s)) if 0<=i-j<len(h))
+              for t in range(d)] for i in range(len(s)+len(h)-1)]
+
+def factor(h,u):
+    out=[zero[:] for _ in range(len(h)+1)]
+    for i,v in enumerate(h):
+        w=proj(v,u)
+        out[i]=add(out[i],sub(v,w))
+        out[i+1]=add(out[i+1],w)
+    return out
+
+def check_psd(g):
+    m=[row[:] for row in g]
+    for k in range(len(m)):
+        assert m[k][k]>=0
+        if m[k][k]==0:
+            assert all(m[k][j]==0 for j in range(k+1,len(m)))
+            continue
+        for i in range(k+1,len(m)):
+            for j in range(k+1,len(m)):
+                m[i][j]-=m[i][k]*m[k][j]/m[k][k]
+
+def check_filter(h):
+    s=[autocor(h,k) for k in range(5)]
+    assert s==[Q(1),Q(0),Q(0),Q(0),Q(0)]
+    # Integer specialization of a^2=b(b+c); no norm identities needed.
+    a,b,c=30,25,11
+    X,Y=[c,a,b],[b,a,c]
+    x,y=conv(X,h),conv(Y,h)
+    for k in range(-6,7):
+        expected=sum(X[i]*Y[j] for i in range(3) for j in range(3) if i-j==k)
+        assert lag(x,y,k)==expected
+        for u,v,poly in [(x,x,X),(y,y,Y)]:
+            want=sum(poly[i]*poly[j] for i in range(3) for j in range(3) if i-j==k)
+            assert lag(u,v,k)==want
+    # Peel in reverse using rank-one projections of highest nonzero coefficient.
+    test=h[:]
+    while len(test)>1:
+        if dot(test[-1],test[-1])==0:
+            test=test[:-1]
+            continue
+        u=test[-1]
+        assert dot(u,test[0])==0
+        recovered=[add(sub(test[j],proj(test[j],u)),proj(test[j+1],u))
+                   for j in range(len(test)-1)]
+        assert factor(recovered,u)==test
+        assert all(autocor(recovered,k)==(1 if k==0 else 0)
+                   for k in range(len(recovered)))
+        test=recovered
+    assert dot(test[0],test[0])==1
+
+filters=0
+for _ in range(320):
+    h=[[Q(1)]+[Q(0)]*(d-1)]
+    for j in range(4):
+        u=[Q(rng.randint(-3,3)) for _ in range(d)]
+        if not any(u): u[0]=Q(1)
+        h=factor(h,u)
+    check_filter(h); filters+=1
+
+# Triangular extraction for arbitrary rational, not necessarily inner filters.
+triangular=0
+for _ in range(600):
+    h=[[Q(rng.randint(-5,5),rng.randint(1,5)) for _ in range(d)] for j in range(5)]
+    S=[autocor(h,k) for k in range(5)]
+    a,b,c=30,25,11; M=a*a+2*b*c
+    x,y=conv([c,a,b],h),conv([b,a,c],h)
+    checks=[(6,b*b*S[4]),(-5,c*c*S[3]+2*a*c*S[4]),
+            (4,b*b*S[2]+2*a*b*S[3]+M*S[4]),
+            (3,b*b*S[1]+2*a*b*S[2]+M*S[3]+2*a*c*S[4])]
+    for k,val in checks:
+        assert lag(x,y,k)==val; triangular+=1
+    # Exact Gram repair; row norm upper bounds the operator norm correction.
+    K=[[dot(u,v) for v in h] for u in h]
+    L=[[K[i][j]+(1-S[0])/5 if i==j else
+        K[i][j]-S[abs(i-j)]/(5-abs(i-j))
+        for j in range(5)] for i in range(5)]
+    a0=max(sum(abs(K[i][j]-L[i][j]) for j in range(5)) for i in range(5))
+    G=[[(L[i][j]+(a0 if i==j else 0))/(1+5*a0) for j in range(5)] for i in range(5)]
+    check_psd(G)
+    assert sum(G[i][i] for i in range(5))==1
+    for k in range(1,5):
+        assert sum(G[i+k][i] for i in range(5-k))==0
+
+print(f'{filters} rational constant-norm factorisations and reverse peels; '
+      f'{triangular} exact lag identities and 600 exact PSD repairs: PASS')

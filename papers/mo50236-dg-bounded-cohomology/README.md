@@ -19,6 +19,10 @@ is an acyclic DG-submodule. Hence M/K_p is supported in [p,b] and the quotient m
 
 This is a scoped result, not a full solution of the general MathOverflow question.
 
+## Verified follow-up (2026-12-22)
+
+[Canonical degree-one truncation supplement](../../research/mo50236-degree-one-truncation/): the only algebra hypothesis is now A^i=0 for i>1. No assumption on d_A(A^0) or strict boundedness of M is required: bounded cohomology in [a,b] suffices for a bounded DG representative in [a−1,b+1] through an explicit upper-submodule/lower-quotient zigzag. The three new Lean modules verify the canonical kernels, upper submodules, actual quotient action, boundedness and both cohomology maps (Lean 4.36.0; 15 audited declarations; propext and Quot.sound only). As before, the formalization uses the degreewise interface, and does not assert freeness or a proof of the unrestricted MO statement. The original release below remains its original scope.
+
 ## Prior-art boundary
 
 - Nonpositive smart truncation is standard; see Yekutieli, *Duality and Tilting for Commutative DG Rings* (arXiv:1312.6411v4), §1.4.

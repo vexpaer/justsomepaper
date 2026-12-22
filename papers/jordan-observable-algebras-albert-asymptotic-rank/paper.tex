@@ -1,10 +1,10 @@
 \documentclass[11pt]{article}
 % Store PDF coordinates to whole points to keep the checked manuscript compact.
 \ifdefined\pdfdecimaldigits\pdfdecimaldigits=0\relax\fi
-\usepackage[margin=0.79in]{geometry}
+\usepackage[margin=0.74in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
-\linespread{0.98}
+\linespread{0.97}
 \usepackage{hyperref}
 
 \newtheorem{theorem}{Theorem}[section]
@@ -895,7 +895,7 @@ For (2), restrict $T_{\mathfrak{h}_3(\OO)_\C}$ to the $26$-dimensional traceless
 \[
 \det(X)\big|_{\tr=0} = -(\xi_2+\xi_3)(\xi_2\xi_3 - |x_1|^2) + \bigl(2\,\mathrm{Re}(x_1(x_2 x_3)) - \xi_2|x_2|^2 - \xi_3|x_3|^2\bigr).
 \]
-Scaling $\mathbf{16}_1 \mapsto \varepsilon^{-1}\mathbf{16}_1$ and $\mathbf{10}_{-2} \mapsto \varepsilon^2 \mathbf{10}_{-2}$ scales the first term as $\varepsilon^6 \to 0$ while fixing the second term identically. Thus $T_{\mathfrak{h}_3(\OO)_\C^0}$ degenerates to the tensor with integer-tight $3$-block $W$-support on $\{(1,1,-2),(1,-2,1),(-2,1,1)\}$ with every block equal to $\Gamma_{16,16,10}$. Taking uniform weights $(1/3,1/3,1/3)$ in Lemma~\ref{lem:tight} gives
+Scaling $\mathbf{16}_1 \mapsto \varepsilon^{-1}\mathbf{16}_1$ and $\mathbf{10}_{-2} \mapsto \varepsilon^2 \mathbf{10}_{-2}$ scales the first term as $\varepsilon^6 \to 0$ while fixing the second term identically. Thus $T_{\mathfrak{h}_3(\OO)_\C^0}$ degenerates to a tight tensor with $W$-support. Its three blocks, indexed by $\{(1,1,-2),(1,-2,1),(-2,1,1)\}$, equal $\Gamma_{16,16,10}$. Taking uniform weights $(1/3,1/3,1/3)$ in Lemma~\ref{lem:tight} gives
 \[
 \Rtilde_\C\bigl(T_{\mathfrak{h}_3(\OO)_\C}\bigr) \ge \Rtilde_\C\bigl(T_{\mathfrak{h}_3(\OO)_\C^0}\bigr) \ge 2^{h(1/3)}\,\phi(\Gamma_{16,16,10}) = \frac{3}{2^{2/3}}\,\phi(\Gamma_{16,16,10}) \ge 28.22985 > 27.
 \]
@@ -911,7 +911,7 @@ Use the \(\Spin(8)\) triality of the octonionic term in~\eqref{eq:freudenthal}~\
 \[
 \{\pm e_j:1\le j\le4\},\qquad
 \left\{\tfrac12(\pm e_1\pm e_2\pm e_3\pm e_4):
-\text{an even, respectively odd, number of minus signs}\right\}.
+\text{even or odd minus-sign parity, respectively}\right\}.
 \]
 These are disjoint, multiplicity-free, and each list is a single orbit under the even signed permutations in the Weyl group. The invariant octonionic term is nonzero (for example its normed triality is nonzero on unit inputs). At least one supported triple therefore consists of one weight in each list. Averaging that triple under the Weyl group, which acts monomially on the torus weight lines, and permuting its three legs gives uniform marginal on the \(24\) nonzero lines.
 
@@ -10466,9 +10466,9 @@ All these estimates hold on one matching.
 
 \begin{corollary}[Thirteen-power sharp leading comparison and equality]
 \label{cor:projective-thirteen-power-sharp}
-The restricted worst-matching sharp leading angle coefficient
-of Corollary~\ref{cor:projective-twelve-power-sharp} extends to
-thirteen consecutive powers, remaining
+The sharp restricted coefficient of
+Corollary~\ref{cor:projective-twelve-power-sharp}
+extends to thirteen powers, remaining
 $0.4602774489200824\ldots$. The constant-norm Hilbert filter
 has degree at most ten; the Gram and coefficient stability
 orders remain valid with eleven filter coordinates.
@@ -11145,6 +11145,96 @@ successively recover the lower autocorrelations after
 subtracting higher ones. All fourteen are $O(\sqrt\eta)$,
 and $S_0=1+O(\sqrt\eta)$. Apply the positive Gram repair
 and Hilbert factorization with fifteen coordinates.
+\end{proof}
+
+\begin{proposition}[Seventh squares and thirteenth-reference cancellation]
+\label{prop:projective-eighteen-power-tests}
+The twelve signed blocks of Proposition~\ref{prop:projective-seventeen-power-tests}
+persist through lag seventeen with negligible new lag.
+The low-cubic block and thirty oriented sign probes coexist with them.
+\end{proposition}
+\begin{proof}
+Append a seventh ordinary square to every ordinary chain, including
+the dummy chains. After an old real cubic the seventeen-lag observation
+only uses the preceding appended squares. For every ordinary fourth
+flag choose $e_3(p_4)=d_3(k_4)=0$: exclude the two third row lines
+and the pencil at each second row flag on its matched line; dually
+exclude the two second column matched lines and the pencils at the
+third column flags. Choose $k_3\notin A[f(p_3)]$ for all cross pairs
+of third flags. Likewise require $e_2(p_5)=d_2(k_5)=0$ at ordinary
+fifth flags, and $e(p_6)=d(k_6)=0$ at ordinary sixth flags.
+These exclude finitely many distinct lines, pencil centers and
+their intersections, as in the preceding construction; they are
+compatible with the off-observation flags. No additional condition
+is required at a real cubic endpoint. The additional squares are
+a fixed finite family, with bounded conflicts for each ordinary
+package and at most $O(s)$ losses from each cubic package.
+
+The reference identities are
+\begin{align*}
+ (U^{13})_{RS}&=(U^9)_{k_1p_1}
+ +s^{-1}[(e^{\mathsf T}U^{10})_{p_1}+(U^{10}d)_{k_1}]
+ +q^{-1}e^{\mathsf T}U^{11}d,\\
+ (U^9)_{k_1p_1}&=(U^5)_{k_2p_2}
+ +s^{-1}[(e_2^{\mathsf T}U^6)_{p_2}+(U^6d_2)_{k_2}]
+ +q^{-1}e_2^{\mathsf T}U^7d_2,\\
+ (U^5)_{k_2p_2}&=U_{k_3p_3}
+ +s^{-1}[(e_3^{\mathsf T}U^2)_{p_3}+(U^2d_3)_{k_3}]
+ +q^{-1}e_3^{\mathsf T}U^3d_3 .
+\end{align*}
+The last entry $U_{k_3p_3}$ is $O(s^{-3})$ by nonincidence.
+In an ordinary fourth square $U^2e_{p_3}=Pe_{p_4}+O(s^{-1})$;
+the zero reference pairing makes its numerator $O(s^{-1})$.
+For the real fourth cubic it is
+$U^{\mathsf T}e_{x_4}+O(s^{-1/2})$, with negligible pairing.
+The central sixth numerator is $Ue_{x_4}+O(s^{-1/2})$
+on the real fourth splice, $U^{\mathsf T}e_{x_5}+O(s^{-1/2})$
+on the real fifth splice, and $Pe_{p_5}+O(s^{-1})$ otherwise.
+The outer tenth numerator uses $Ue_{p_5}$, $Ue_{x_5}$,
+or $U^{\mathsf T}e_{x_6}$ on the three respective real splice
+types (each with $O(s^{-1/2})$ error), and
+$Pe_{p_6}+O(s^{-1})$ on ordinary chains.
+The row-dual bounds are identical. Bounded-support zero-sum
+defects and the uniform entry bound prove that the reference
+is $O(s^{-3/2})$ on real splice types and $O(q^{-1})$ otherwise.
+
+In the observation expansion with $m=13$, $U^{14}e_S$
+is $Pe_{p_7}+O(s^{-1})$ on ordinary chains, while each
+real cubic chain has one extra $U$ acting on its thirteenth-power
+endpoint and error $O(s^{-1/2})$. These observation numerators
+are negligible by the zero observations or uniform entry bound;
+the double-defect term is bounded by contraction.
+Two new odd-lag probes use separate Baer classes.
+For the low block use fourteen companion transports and the
+fixed-horizon low-cubic estimate, replacing factors in order
+$0,13,1,12,2,11,3,10,4,9,5,8,6,7$ with seed degrees two through seven.
+The protected projection and completion argument is unchanged.
+\end{proof}
+
+\begin{corollary}[Eighteen-power sharp leading comparison and equality]
+\label{cor:projective-eighteen-power-sharp}
+The restricted worst-matching sharp leading angle coefficient
+extends to eighteen powers, remaining $0.4602774489200824\ldots$.
+The constant-norm filters have degree at most fifteen and
+sixteen Gram coordinates, with the same stability orders.
+No unrestricted comparison or higher-horizon optimum is asserted.
+\end{corollary}
+\begin{proof}
+The recurrence yields
+$g_{17}=\beta(-5\beta^6+15\beta^4-5\beta^3-9\beta^2+6\beta-1)>0$.
+For $[l,u]=[0.410+j/10000,0.410+(j+1)/10000]$,
+$j=0,\ldots,29$, direct rational substitution gives
+$-5u^6+15l^4-5u^3-9u^2+6l-1>0$.
+The preceding weighted bounds persist with negligible new lag;
+the new residual $g_{17}c_{17}$ is nonnegative by the probes.
+The padded three-tap example attains the coefficient at the same
+scaled error order. The singular gap gives distance $O(\sqrt\eta)$
+from $(XH,YH)$ with $\deg H\le15$. The residual sequence
+$17,-16,15,-14,13,-12,11,10,-9,8,-7,6,-5,4,3$
+successively isolates $b^2S_{15}$, $c^2S_{14}$ and the lower
+autocorrelations after subtracting higher ones. All fifteen are
+$O(\sqrt\eta)$, and $S_0=1+O(\sqrt\eta)$; positive Gram repair
+and Hilbert factorization apply with sixteen coordinates.
 \end{proof}
 
 \begin{proposition}[Weighted projective-plane vertex obstruction]

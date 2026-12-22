@@ -8152,6 +8152,224 @@ at the probe for \(r\) the indicated entry is therefore
 normalizations preserve its sign.
 \end{proof}
 
+\begin{proposition}[Absolute fifth-lag penalties in both observed orientations]
+\label{prop:projective-absolute-fifth-signs}
+For every sufficiently large finite projective plane of order
+\(q\), put \(s=\sqrt q\). There is a single perfect incidence matching with two
+nonmatching incident pairs. Index the two flags of each pair
+as \((i,j)\), so its large negative fifth entry is in position
+\((i,j)\). The first pair is forward (\(p_i\in L_j\)) and
+the second is reverse (\(p_j\in L_i\)); the other incidence
+is absent. In each block the centered powers satisfy
+\[
+ U^1={1\over s}
+ \begin{cases}
+ \left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)
+       &\text{first},\\
+ \left(\begin{smallmatrix}1&0\\1&1\end{smallmatrix}\right)
+       &\text{second}
+ \end{cases}
+ +O(q^{-1}),\quad U^2,U^4=O(q^{-1}),\qquad
+ U^3=s^{-1}I_2+O(q^{-1}),
+\]
+and
+\[
+ U^5={1\over s}
+ \begin{cases}
+ \left(\begin{smallmatrix}1&-2\\0&1\end{smallmatrix}\right)
+       &\text{first},\\
+ \left(\begin{smallmatrix}0&-2\\0&0\end{smallmatrix}\right)
+       &\text{second}
+ \end{cases}
+ +O(q^{-1}).
+\]
+Here all displayed powers are their restrictions to the observation
+block, not powers of that block. The two tests may be combined in
+one matching with the six oriented sign spikes for \(H=5\) of
+Proposition~\ref{prop:projective-all-lag-spikes} on sufficiently large
+square Desarguesian orders.
+
+In particular, for the six-power Hilbert-valued incidence ansatz
+on that common matching, matching target \(M_*+O(s^{-1})\)
+and forward lower bound \(F\ge0\) imply
+\[
+ c_0\ge M_*-O(s^{-1}),\qquad
+ sF\le c_1-2c_5+O(s^{-1}),\qquad
+ sF\le c_1-2c_{-5}+O(s^{-1}),\qquad
+ c_{\pm3},c_{\pm4},c_{\pm5}\ge-O(s^{-1/2}).
+\]
+These are absolute simultaneous penalties, not merely a
+difference across two matchings. They do not determine
+the six-power optimum, since a compatible cubic penalty
+test with fifth lags controlled at the first-order scale
+is still required.
+\end{proposition}
+
+\begin{proof}
+For the first pair use the geometry of
+Proposition~\ref{prop:projective-negative-fifth}: reserve
+\((p_i,A),(p_j,B),(p_z,C),(p_w,D)\), where
+\(A=p_ip_z\), \(B\cap C=p_j\), \(p_i\in B\setminus C\),
+\(p_z\in C\setminus B\), \(p_w\in A\setminus\{p_i,p_z\}\),
+and \(D=p_jp_w\).
+For the second pair change the flags as follows. Choose three
+distinct points \(p_i,p_j,p_z\) on the line \(A\).
+Choose lines \(B\ne A\) through \(p_j\) and \(C\ne A\)
+through \(p_z\). Put \(u=B\cap C\) and choose
+\(p_w\) on \(p_i u\) other than \(p_i,u\); put
+\(D=p_jp_w\). Thus \(p_w\) is off \(A,B,C\), and
+\(D\) does not contain \(p_z\). Reserve the same four
+flag matches. In both cases project points of \(C\)
+to the pencil at \(p_i\), and of \(B\) to the pencil
+at \(p_w\), retaining the reservations.
+In the second case the shared input \(u\) has the same
+proposed image \(p_i u=p_wu\). In particular
+\(p_z\) is absent from the preimage of the pencil at
+\(p_i\), and \(D\) is absent from the image of \(B\),
+independently of any other package interactions.
+
+For each pair add the two auxiliary flags of
+Proposition~\ref{prop:projective-fifth-response}:
+\((p_{z'},E),(p_{w'},F)\) with \(E\) not through the first four
+points, \(p_{z'}\) off all of \(A,B,C,D\),
+\(p_{w'}\) off \(A,B,C,D,E\), and \(F\) through
+\(p_{w'}\) avoiding the five other points.
+Project points of \(E\) to the pencil at \(p_j\), and
+points of \(A\) to the pencil at \(p_{w'}\).
+Use distinct flags, source lines and pencil centers
+across the two complete systems. All the stated choices
+are possible by excluding only finitely many points and
+lines or their intersections. Reserve all flags before
+the projections. The four packages of either system each
+lose only boundedly many proposals, including interactions
+with the other system. Now fill the missing lines of both
+observation pencils of each system with unused points,
+and then the unmatched points of both observation lines
+with unused lines, as in
+Proposition~\ref{prop:projective-fifth-response}. Every
+missing line is outside the reserved source lines, hence
+meets the already used source lines in boundedly many
+points. Dually every remaining input point of an
+observation line is not a reserved pencil center.
+These repairs are feasible and bounded in number.
+
+The four frozen preimage or image sets of a system give
+exact identities, with \(R_i=z,R_j=z'\) and
+\(S_i=w',S_j=w\),
+\[
+ e_r^{\mathsf T}U^2=e_{R_r}^{\mathsf T}P+s^{-1}u_r^{\mathsf T}U,
+ \qquad
+ U^2 e_t=Pe_{S_t}+s^{-1}U v_t .
+\]
+Here \(u_r\) is the signed difference of the pencil
+preimage from its reference line; \(v_t\) is the signed
+difference of the image of the observation line from
+its reference pencil. Both have bounded support, integral
+entries and zero sum. All expressions involving \(v_t\)
+use its matched point labels. For the first system the
+entries at the changing test \((p_z,D)\) are
+\[
+ u_i(p_z)=-1,\quad u_j(p_z)=1,\qquad
+ v_i(D)=1,\quad v_j(D)=-1 .
+\]
+For the second they are instead
+\[
+ u_i(p_z)=-1,\quad u_j(p_z)=0,\qquad
+ v_i(D)=0,\quad v_j(D)=-1 .
+\]
+The zeros follow because \(C\) does not pass through \(p_j\)
+and \(p_w\) is off \(A\), whereas both are incident
+in the first geometry. In both systems
+\(u_i(p_w)=u_i(p_{w'})=u_j(p_{w'})=0\) and
+\(u_j(p_w)=1\). These values depend only on the reserved
+flags, so the repairs cannot change them.
+
+Prescribe both high extensions by projecting the points
+of each \(D\) to the pencil at its \(p_z\). They give
+\((N^2)_{zw}=q+O(1)\) in both systems.
+Forbid the other physical point--line two-step
+tests appearing in \((u_r^{\mathsf T}U^2)_{S_t}\)
+and \((U^2v_t)_{R_r}\), exactly as in the response
+proposition; at the test point and line themselves
+allow the fixed incident assignments. Each deletion
+costs at most one edge per remaining vertex. The
+two high tests are distinct, and neither can occur
+among the other system's tests: the column line of a
+test of the first type is one of its own \(D,F\),
+and the row point of a test of the second type is
+one of its own \(p_z,p_{z'}\).
+Every low physical test has only boundedly many
+paths in the previously fixed assignments. In the
+first type its line is \(D\) or \(F\), so it meets
+each earlier source line at most once; in the second
+type its point is \(p_z\) or \(p_{z'}\), which is
+distinct from every earlier output pencil center.
+The high extensions also contribute only boundedly
+many paths to each low test, by the same argument.
+Consequently their centered square entries are \(O(q^{-1})\)
+in every remaining allowed completion.
+
+To couple the sign probes, choose the four Baer planes
+before any flag choices and choose all the above
+support lines and centers exterior to them. This
+adds only boundedly many exclusions on an exterior
+line or pencil, for example requiring a joining
+line not to be Baer excludes its intersection with
+the unique Baer line in the previous exterior
+point's pencil. Reserve the sign flags and use the
+packages of Proposition~\ref{prop:projective-all-lag-spikes}
+after freezing the two negative systems.
+Require their source lines and pencil centers distinct
+from all previously named ones and all physical test lines
+and points respectively. Any intersection of their support
+with a frozen package has bounded size; repairs have only
+bounded support as well. The low forbidden tests delete
+only boundedly many further proposals in each sign package:
+a square projection uses one line and pencil distinct
+from those of the test, and a cubic package either
+has an exterior output pencil distinct from the test
+pencil or has an exterior source line distinct from the
+test line. All large concentration counts survive.
+Residual degree is \(q-O(s)\), or \(q-O(1)\) without
+the sign probes, by the same Hall estimate. This
+completes the construction in one matching.
+
+We compute the absolute block, rather than a difference
+of completions. All \(R_r\) are distinct from all \(S_t\)
+in a system and no \(p_{R_r}\) lies on \(L_{S_t}\)
+by the choices of \(D,E,F,p_{z'}\). Thus
+\(U_{R_r,S_t}=O(q^{-3/2})\). The fifth entry has the
+exact expansion
+\[
+ (U^5)_{rt}=U_{R_r,S_t}
+   +s^{-1}\big((u_r^{\mathsf T}U^2)_{S_t}
+                       +(U^2v_t)_{R_r}\big)
+   +q^{-1}u_r^{\mathsf T}U^3v_t .
+\]
+Only \((p_z,D)\) contributes a leading one in the
+middle terms, and its coefficient is the sum of the
+indicated entries of \(u_r,v_t\). This gives the two
+absolute fifth matrices. For the cubic use
+\((U^3)_{rt}=U_{R_r,t}+s^{-1}(u_r^{\mathsf T}U^2)_t\):
+the first term is \(s^{-1}\) to leading order only
+at \((i,i)\) since \(p_z\in A\); the second contributes
+\(s^{-1}\) only at \((j,j)\) from \(u_j(p_w)=1\).
+Both squares and quartics are \(O(q^{-1})\) on the
+block from the exact identities and the mutually
+distinct reference flags. The stated first-power
+matrix is just its incidence table.
+
+All these diagonals of positive powers are \(O(s^{-1})\),
+so unit tap columns at the observed flags have squared
+norms \(1+O(s^{-1})\) independently of their Hilbert
+dimension. Their matching entries are
+\(c_0+O(s^{-1})\), while the two normalized forward
+entries are \(s^{-1}(c_1-2c_5)+O(q^{-1})\) and
+\(s^{-1}(c_1-2c_{-5})+O(q^{-1})\).
+The same convention for \(c_h\) as in the all-lag
+spike proposition gives the remaining sign bounds.
+\end{proof}
+
 \begin{proposition}[Weighted projective-plane vertex obstruction]
 \label{prop:median-projective-weighted}
 Let the link be the incidence graph of any projective plane

@@ -174,3 +174,5 @@ Reassessed after proving a simultaneous fifth-lag sign test at two actual forwar
 Reassessed after the arbitrary fixed even-lag isolated spike construction: this extends the incidence-power ansatz obstruction without settling the higher-power optimum or giving a new rank or Lean result. The six v1.3 anchors and counts remain **E / 82** (22/20/14/15/6/5). [Exact replay](verify_projective_even_spikes.py).
 
 Reassessed after simultaneously isolating every signed lag from three through any fixed stencil length in one matching of large square order. The result controls all other retained powers, but does not supply the required signed first-order penalty test or an unrestricted angular/rank theorem, and has no Lean verification. Six v1.3 anchors and grade counts remain **E / 82** (22/20/14/15/6/5).
+
+Reassessed after coupling both absolute first-order negative fifth penalties to all six sign probes in one perfect matching. The new constraints leave the cubic penalty at the fifth-order stencil unresolved and do not imply a new rank or Lean result. Six v1.3 anchors and grade counts remain **E / 82** (22/20/14/15/6/5).

@@ -10676,6 +10676,160 @@ repair and Hilbert factorization establish the stability
 orders with twelve coordinates.
 \end{proof}
 
+\begin{proposition}[Joint fifth/fourteenth blocks and tenth-reference cancellation]
+\label{prop:projective-fifteen-power-tests}
+For every sufficiently large square Desarguesian order there are
+ten signed penalty blocks in one matching: the preceding eight,
+negligible through the new lag fourteen, and two additional
+opposite observed orientations with the same fifth penalty and a
+negative fourteenth penalty, all other higher lags through
+fourteen negligible. The doubly low cubic block and twenty-four
+oriented sign probes coexist with these blocks.
+\end{proposition}
+\begin{proof}
+The new two blocks share the first two ordinary squares of the
+fifth-only block. Use third and fourth ordinary squares with
+zero observation values, just as in the positive-thirteenth
+extension, and replace the real fifth ordinary square by a cubic
+splice to a negative-observation point $x_5$ (and dual flag $y_5$).
+The dummy fifth flags still have zero observations.
+Keep the old fifth, seventh and ninth ordinary chains, including
+their fifth squares. After each real old fifth/twelfth cubic
+endpoint $x_4$ or $y_4$, install a fifth ordinary square to the
+fresh zero-observation flag $p_5$ or $k_5$.
+For the old real splice this fifth square has source line matched
+to $x_4$, distinct from the original cubic source line matched
+to $p_3$. The new target pencil has a different center from
+$x_4$. Order the ordinary packages before the cubic packages.
+The ordinary projection uses one external source line and a
+pencil through its target. Intersection with the cubic exterior
+support costs only $O(s)$ edges: on a line not in the Baer
+subplane there is one Baer point, and a pencil through an
+exterior point contains just one Baer line; intersections of
+two different exterior lines or two different pencils are
+singletons. The portions projected onto the original
+cubic source line or pencil likewise meet the new template
+in at most one exterior object, apart from the boundedly
+many flags already fixed. The row statement is its dual.
+Thus the appended squares have $O(s^{-1})$ norm errors,
+and the old cubic spikes still have $O(s^{-1/2})$ errors.
+The additional cubic packages for the two new blocks use fresh
+Baer classes. All counts of packages and reservations are fixed,
+and the previous bounded-overlap and protected completion
+arguments apply.
+
+Keep the first nine reference estimates. In the new block the
+fourth square is ordinary, so at the ninth reference the outer
+sixth powers end at $p_4,k_4$ with $e(p_4)=d(k_4)=0$;
+the cubic at the fifth flag does not intervene.
+In all blocks the fourth endpoints, including the real old
+cubic endpoints $x_4,y_4$, have zero \emph{reference-defect}
+values $e(x_4)=d(y_4)=0$: choose the points off the original
+row reference line templates and their matched lines outside
+the original reference pencils. The real cubic choice also
+requires its indicated observation incidence and Baer
+nonincidence; the finitely many additional off-template
+choices delete only a bounded number on the prescribed
+observation line or pencil. These are reference-defect
+values, distinct from the negative observation values.
+At the second layer keep $k_2\ne p_3$ and its row-dual
+exclusion, as well as the third-square and original
+off-template conditions of Proposition~\ref{prop:projective-fourteen-power-tests}.
+
+With the notation of that proposition the exact tenth
+reference expansion is
+\[
+ (U^{10})_{RS}=(U^6)_{k_1p_1}
+ +s^{-1}\big((e^{\mathsf T}U^7)_{p_1}+(U^7d)_{k_1}\big)
+ +q^{-1}e^{\mathsf T}U^8d .
+\]
+Its central term, from the second-layer squares, is exactly
+\[
+ (U^6)_{k_1p_1}=(U^2)_{k_2p_2}
+ +s^{-1}\big((e_2^{\mathsf T}U^3)_{p_2}+(U^3d_2)_{k_2}\big)
+ +q^{-1}e_2^{\mathsf T}U^4d_2 .
+\]
+The third ordinary square and $k_2\ne p_3$ give
+$(U^2)_{k_2p_2}=O(q^{-1})$ by the bounded-support defect
+entry estimate (not merely the norm estimate).
+The same square gives $U^3e_{p_2}=Ue_{p_3}+O(s^{-1})$
+on the centered space. Bounded support of $e_2$ makes its
+pairing $O(s^{-1})$; the row-side pairing is identical.
+The central sixth power is $O(q^{-1})$.
+For the outer seventh powers, two ordinary squares give
+$U^7e_{p_1}=U^3e_{p_3}+O(s^{-1})$. On the old real
+cubic chain this is $Pe_{x_4}+O(s^{-1/2})$, with
+$e(x_4)=0$. On all other chains, including the new real
+fourteenth chain, it is $Ue_{p_4}+O(s^{-1})$.
+The corresponding numerator is thus $O(s^{-1/2})$ on the
+old real cubic and $O(s^{-1})$ otherwise, and similarly
+on the row side. The last term is bounded in norm.
+Hence the tenth reference is $O(s^{-3/2})$ on the old
+splice and $O(q^{-1})$ elsewhere.
+
+For the observation formula with $m=10$, on an ordinary
+chain $U^{11}e_S=Ue_{p_5}+O(s^{-1})$;
+on the old real splice it is $Pe_{p_5}+O(s^{-1/2})$
+using the appended square. Both pairings against the
+bounded-support zero-sum observation are negligible.
+On a new real splice, four squares give
+$U^{10}e_S=U^{\mathsf T}e_{x_5}+O(s^{-1/2})$
+and $U^{11}e_S=Pe_{x_5}+O(s^{-1/2})$.
+The first pairing is $O(s^{-1/2})$ and the second is the
+negative observation value up to $O(s^{-1/2})$.
+The row dual yields precisely the new negative block at
+lag fourteen, with $O(s^{-3/2})$ error. Its fifth penalty
+is unchanged, and all earlier lags retain the estimates
+of the previous blocks. Extend the two new even-chain
+sign probes by seven squares. For the low block use
+eleven companion transports and an eleven-permutation
+double-short term. In the alternating telescope
+$0,10,1,9,2,8,3,7,4,6,5$ the protected seed degrees
+range from two through six (the middle replacement has
+six on both sides). Proposition~\ref{prop:projective-eleven-power-tests}
+supplies the fixed-horizon estimate for this enlarged
+finite family. Every construction requires only finitely
+many additional distinct flags and Baer classes.
+\end{proof}
+
+\begin{corollary}[Fifteen-power sharp leading comparison and equality]
+\label{cor:projective-fifteen-power-sharp}
+The restricted worst-matching sharp leading angle coefficient
+extends to fifteen consecutive powers, remaining
+$0.4602774489200824\ldots$. The constant-norm Hilbert filter
+has degree at most twelve, with thirteen Gram coordinates
+and unchanged coefficient and Gram stability orders.
+No unrestricted comparison or higher-horizon optimum is asserted.
+\end{corollary}
+\begin{proof}
+The all-pass recurrence gives
+$g_{14}=\gamma(1-5\beta+6\beta^2+2\beta^3-4\beta^4)<0$.
+For $0.410<\beta<0.413$ the polynomial is decreasing
+(the upper derivative bound
+$-5+12(0.413)+6(0.413)^2-16(0.410)^3<0$ is strict)
+and is already negative at $0.410$.
+Put $\xi_{14}=-g_{14}>0$. The reserve in
+Lemma~\ref{lem:projective-all-pass-tail-budget} funds both
+the old twelfth transfer and the new $\xi_{14}/2$
+transfer from each fifth-only orientation to the joint
+fifth/fourteenth block. All earlier weighted bounds
+remain unchanged; the new geometric bound contributes
+$-\xi_{14}(c_{14}+c_{-14})$ and the dual
+residual $\xi_{14}c_{-14}$ is nonnegative by
+the new probes. The padded three-tap example attains
+the same coefficient, with the existing error order.
+For near equality, the singular-gap estimate now gives
+distance $O(\sqrt\eta)$ from $(XH,YH)$ with $\deg H\le12$.
+Take the residual lags in order
+$-14,13,-12,11,10,-9,8,-7,6,-5,4,3$.
+The first isolates $c^2S_{12}$, followed by
+$b^2S_{11}$ and the earlier autocorrelations after
+subtracting higher ones. All twelve are $O(\sqrt\eta)$
+and $S_0=1+O(\sqrt\eta)$. The preceding positive
+Gram repair and Hilbert factorization apply with
+thirteen coordinates.
+\end{proof}
+
 \begin{proposition}[Weighted projective-plane vertex obstruction]
 \label{prop:median-projective-weighted}
 Let the link be the incidence graph of any projective plane

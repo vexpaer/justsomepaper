@@ -8370,6 +8370,425 @@ The same convention for \(c_h\) as in the all-lag
 spike proposition gives the remaining sign bounds.
 \end{proof}
 
+
+\begin{proposition}[A doubly low cubic test with negligible fifth lags]
+\label{prop:projective-low-cubic-five}
+For all sufficiently large square Desarguesian orders \(q=s^2\),
+there exists a matching with a forward nonmatching incidence
+\((i,j)\) having
+\[
+ \begin{gathered}
+ (U^2)_{rt}=O(s^{-2}),\qquad (U^3)_{rt}=
+ \begin{cases}-s^{-1}+O(s^{-2})&r\ne t,\\
+ O(s^{-1})&r=t,\end{cases}\\
+ (U^4)_{rt},(U^5)_{rt}=O(s^{-3/2})\qquad(r,t\in\{i,j\}).
+ \end{gathered}
+\]
+The matching can simultaneously realize both absolute fifth-penalty
+tests of Proposition~\ref{prop:projective-absolute-fifth-signs}
+and the six isolated sign tests for \(H=5\).
+\end{proposition}
+\begin{proof}
+Write \(n=q^2+q+1\), \(k=q+1\), and let \(W\) be the
+centered incidence matrix from the line space to the point space,
+namely \((M-kJ/n)/s\). A matching is represented by an orthogonal
+permutation \(P_f\) from points to their matched lines, so
+\(U=WP_f\). The operator \(W\) and its transpose are isometries
+on the centered spaces and vanish on constants. For a point set \(B\)
+write \(h_B\) for its centered indicator, and for a line set \(L\)
+write \(g_L=P_f^{\mathsf T}k_L\), where \(k_L\) is its centered
+indicator in line coordinates. For a Baer plane \(B\), use the
+subscript \(B\) for its point or line set according to the type of
+the vector. The two exact identities
+\begin{equation}\label{eq:baer-class-move}
+ h_B^{\mathsf T}U=g_B^{\mathsf T},\qquad Ug_B=h_B
+\end{equation}
+follow since a line outside \(B\) has one Baer point and a Baer
+line has \(s+1\); dually for points and lines. Centering and
+division by \(s\) give the stated identities.
+
+\emph{Short-support estimate.}
+A Baer subline \(H\) is a set of \(s+1\) points on an
+ambient line \(\ell_H\). Choose \(T\) outside \(\ell_H\)
+uniformly over the \(q^2\) such points and let \(K(T,H)\)
+be the \(s+1\) lines joining \(T\) to the points of \(H\).
+For fixed centered line vector \(v\), the exact row and column
+sums of the incidence matrix for \(T\) versus these joining lines
+are respectively \(s+1\) and \(q\) on its nonzero columns.
+Consequently
+\begin{equation}\label{eq:short-pencil-covariance}
+ \mathbb E_T|\langle v,k_{K(T,H)}\rangle|^2
+ \le \frac{s+1}{q}\|v\|^2.
+\end{equation}
+Indeed the sum of the squared uncentered row pairings is bounded
+by \((s+1)q\|v\|^2\) by Cauchy--Schwarz at each row. Centering
+causes no change for \(v\perp\mathbf1\).
+
+Fix any seed perfect incidence matching \(P_0\). For two chosen
+sublines \(H_1,H_2\) and independently chosen exterior centers
+for their pencils \(K_1,K_2\) (the cross indexing will be specified
+below), apply~\eqref{eq:short-pencil-covariance} to
+\[
+ a_r=W^{\mathsf T}h_{H_r},\qquad b_t=Wk_{K_t}.
+\]
+The corresponding line test vectors for each of the eight scalar forms
+\[
+ a_r^{\mathsf T}P_0 b_t,\qquad
+ a_r^{\mathsf T}P_0 W P_0 b_t \qquad(r,t=1,2)
+\]
+are centered and have norm at most \(\sqrt{s+1}\).
+Thus the second moments of all eight forms are at most
+\((s+1)^2/q\le4\), even conditional on both sublines.
+A sufficiently large constant bounds all eight at once
+with probability arbitrarily close to one, uniformly in \(s\).
+
+If a matching \(P_f\) differs from \(P_0\) on \(O(q)\)
+assignments, the same eight forms with \(P_f\) have absolute
+size \(O(\sqrt s)\). To see this, apart from the line
+\(\ell_{H_r}\) the coordinates of \(a_r\) are \(O(1/s)\),
+and apart from \(T\) the coordinates of \(b_t\) are \(O(1/s)\);
+the two exceptional entries are bounded. This follows directly
+from their subline or subpencil incidence counts and centering.
+Their restrictions to any \(O(q)\)-element subset have
+norm \(O(1)\); their full norms are \(O(\sqrt s)\).
+Expand the difference of the two forms by replacing one
+permutation at a time. The changed entries use only the
+changed point and line labels. The contraction bound for \(W\)
+gives \(O(\sqrt s)\) in each term. In particular after such
+a repair we have simultaneously
+\begin{equation}\label{eq:short-pencil-bounds}
+ h_{H_r}^{\mathsf T}U^2g_{K_t}=O(\sqrt s),\qquad
+ h_{H_r}^{\mathsf T}U^3g_{K_t}=O(\sqrt s).
+\end{equation}
+These are bounds on the signed centered forms, not on their
+uncentered path counts.
+
+\emph{Choice of two intersecting Baer pairs and companion classes.}
+Choose two independent uniformly random Baer sublines \(H_1,H_2\)
+and exterior centers, denoted \(T_2,T_1\), respectively.
+For each pair choose a uniformly random Baer plane containing
+its subline and exterior center. Such planes exist by changing
+coordinates to a standard subfield line and the transverse
+coordinate point. Denote the row planes by \(B_1,B_2\).
+Apply a homology with the subline's ambient axis and its exterior
+center, multiplying the transverse coordinate by a scalar outside
+the subfield. Its images of \(B_1,B_2\) are the column planes
+\(C_2,C_1\). In coordinates given by the subfield plane, the
+map is \(\operatorname{diag}(1,1,\xi)\) with
+\(\xi\notin\mathbb F_s\). The common points are precisely
+the axis subline and the center, and the common lines are
+the axis and the \(s+1\) lines of the Baer pencil at the center.
+In particular
+\[
+ (B_1)_{\rm pt}\setminus H_1
+ \quad\hbox{has no incidence with}\quad
+ (C_2)_{\rm ln}\setminus K_2 ,
+\]
+where \(K_2=K(T_2,H_1)\); likewise for \(B_2,C_1,K_1\).
+For a line of the latter set other than the axis, its
+unique point in \(B_1\) is its intersection with the axis
+subline; the axis itself has no point in \(B_1\setminus H_1\).
+The common center is not on any of these column lines.
+
+This random construction is equivariant under projectivities,
+and each marginal plane is uniform among Baer planes.
+The two pairs are independent. Expected point and line
+intersection counts between planes in different pairs are
+\((s^2+s+1)^2/n<4\). Markov's inequality therefore bounds
+all cross-pair intersections by a fixed constant with
+probability arbitrarily close to one. The axis lines are
+distinct and neither exterior center is on the other axis, the centers are distinct,
+with probability tending to one. Combining these events
+with the short-support estimate proves existence of the
+two pairs satisfying all the stated bounds. In particular
+the paired planes are not assumed disjoint.
+
+For each row plane \(B_r\) choose distinct additional Baer
+classes \(X_r,V_r\) in a Singer partition containing \(B_r\).
+For each column plane \(C_t\) choose distinct classes
+\(Y_t,Z_t\) in a Singer partition containing \(C_t\).
+Such partitions exist by projective transitivity from a
+Singer partition. The three classes of each chain are
+pairwise disjoint on points and lines. Across chains choose
+all intersections with earlier planes, on either type of
+object, bounded by a fixed constant. This follows greedily
+because the number of classes is \(s^2-s+1\), and the
+average intersection with any one fixed plane among
+unused classes is \(O(1)\), on both types of objects.
+Choose four more mutually disjoint classes in a further
+Singer partition, for the sign probes, with the same bounded
+cross-intersection condition. These choices do not affect
+the already established short-support forms.
+
+Choose the forward observation as follows. On the axis of
+\(H_1\) take an exterior point \(p_i\);
+put \(L_j=T_2p_i\), and put \(p_j=L_j\cap\ell_{H_2}\),
+\(L_i=T_1p_i\). Here \(T_1\) is the center of the pair
+\(B_2,C_1\), and \(T_2\) that of \(B_1,C_2\).
+As \(p_i\) varies, projection from \(T_2\) induces a
+bijection of the two axes. By excluding \(O(s)\) points
+we may arrange that both observation points are exterior to
+all chosen Baer planes, both observation lines exterior to
+all of them, the two points and lines distinct, and
+\(p_j\notin L_i\). Indeed on either axis at most
+\(s+1\) points belong to any chosen plane, and a pencil
+has at most \(s+1\) lines of any chosen plane.
+The single line \(T_1T_2\) can be excluded in ensuring the
+last condition. The observation is forward and both flag
+matches are incident. Use the indices \(r=1,2\) for the
+two observation flags in this order.
+
+\emph{Partial incidence prescriptions.}
+Reserve the two flag matches. For each row flag \(r\),
+match each line of its pencil other than the axis of
+\(H_r\) to its unique point of \(B_r\).
+This uses exactly the \(q\) Baer points outside \(H_r\).
+For each column flag \(t\), match each point of its
+line other than \(T_t\) to its unique Baer line of
+\(C_t\). This uses exactly the \(q\) lines outside
+\(K_t\).
+Add the four chains of class transports
+\begin{equation}\label{eq:class-transports}
+ X_r\longrightarrow B_r,\quad V_r\longrightarrow X_r,
+ \qquad C_t\longrightarrow Y_t,\quad Y_t\longrightarrow Z_t,
+\end{equation}
+where an arrow sends every point in its source class to
+the unique incident line in its target class. Disjointness of
+the two planes in each arrow implies this is a bijective
+incidence matching between the two classes. For example, an
+exterior source point has exactly one line of the target
+plane, and every target line has exactly one point of the
+source plane.
+
+The support intersections of different prescriptions have
+bounded size. For paired \(B_r,C_t\) the potentially larger
+point intersection is \(H_r\cup\{T_t\}\) but the row
+prescription uses \(B_r\setminus H_r\), leaving only
+the center; the larger line intersection is \(K_t\cup
+\{\ell_{H_r}\}\) but the column prescription omits \(K_t\).
+All other plane intersections were made bounded. Observation
+points and lines are exterior to the planes, so ordinary
+pencil or line supports meet their dual-type Baer supports
+in one object. Keep at most one proposed edge at any conflict;
+only boundedly many proposals of each constituent are lost.
+The class identities therefore hold with bounded-support
+signed indicator errors. With \(h_{R_r}\) the centered
+preimage of the observation pencil and \(g_{S_t}\) that of
+the image of the observation line, they read
+\begin{equation}\label{eq:low-two-class-move}
+ h_{R_r}=h_{B_r}-h_{H_r}+e_r,qquad
+ g_{S_t}=g_{C_t}-g_{K_t}+d_t ,
+\end{equation}
+where \(e_r,d_t\) are centered errors of bounded
+\(\ell^1\) and \(\ell^2\) norm. Each has that bound
+for every completion because all but boundedly many of
+its incident choices were frozen.
+
+Couple the negative fifth tests and isolated sign probes now.
+Use Proposition~\ref{prop:projective-absolute-fifth-signs}
+with all its ordinary support lines and pencil centers
+exterior to the finitely many planes just chosen, and distinct
+from the already named support lines and centers. The flag
+and projection choices in that proof still exist because
+they exclude at most \(O(s)\) choices on a line or pencil.
+Use the four selected mutually disjoint sign planes,
+whose other support overlaps are bounded.
+Complete the finitely many missing observation choices
+of the negative tests as in that proposition, avoiding the
+used supports; every missing line or unmatched point used
+in the bounded repair has lost only \(O(s)\) neighbors.
+The other forbidden physical two-step tests there are
+a bounded number of matchings. They delete at most
+a bounded number more proposals in each class transport:
+for such a test, a Baer point set meets its ordinary
+exterior source line in one point. The ordinary support
+intersections supply the same bound for all other packages.
+The frozen matches comprise \(O(q)\) edges total.
+Every ordinary support line and pencil center is already
+matched. Each remaining point or line loses only \(O(s)\)
+neighbors to all fixed Baer sets and ordinary supports, as in
+the preceding sign construction. The residual balanced
+incidence graph thus has minimum degree \(q-O(s)\),
+with only a bounded number of deleted test edges per vertex
+among its surviving vertices.
+
+\emph{Repair close to the seed.}
+We give the extra detail needed for~\eqref{eq:short-pencil-bounds},
+rather than completing the residual graph by arbitrary Hall.
+Retain the seed matches on unused endpoints whenever allowed,
+and install all the frozen matches. At most \(O(q)\) points
+and lines remain unmatched: this follows from the number
+of frozen edges and the \(O(q)\) edges in the boundedly many
+forbidden tests. Every unmatched left vertex admits an
+augmenting path of bounded length in the residual graph.
+If no unmatched right vertex is reached at the first step,
+there are at least \(d=q-O(s)\) distinct matched left
+vertices one alternating step later. For a set of \(m\ge d\)
+left vertices, Cauchy--Schwarz and codegree at most one
+give a right neighborhood of size at least
+\[
+ \frac{m d^2}{d+m-1}\ge \frac{d^3}{2d-1}>n/3
+\]
+for large \(s\). Here one may use any \(d\)-regular
+choice of edges at each left vertex before applying the
+codegree bound. If such a neighborhood still contains no
+unmatched vertex, its matched preimages are a reached
+left set of size \(>n/3\).
+A reached left set of size \(>n/3\) has all but \(O(q)\)
+of the surviving right vertices as neighbors. Indeed for a
+missing neighbor set \(T\), incidence mixing
+(using \(MM^{\mathsf T}=qI+J\)) gives
+\[
+ \frac{k}{n}|S||T|-s\sqrt{|S||T|}
+       \le e_M(S,T)\le C|T|.
+\]
+The upper bound counts only the bounded-degree forbidden
+tests since both endpoints survive. This implies \(|T|=O(q)\).
+A reverse search from any unmatched right vertex similarly
+reaches more than \(n/3\) right vertices by two alternating
+steps unless it already reaches an unmatched left vertex.
+The two searches meet, so a shortest augmenting path has
+length at most nine. Repeat until all vertices are
+matched. This modifies only \(O(q)\) seed assignments,
+and none of the frozen edges are altered. It proves both
+existence and the proximity needed for~\eqref{eq:short-pencil-bounds}.
+
+\emph{Low powers.}
+For observation flags \(r,t\), the centered powers at lag
+\(m+2\) are
+\[
+ (U^{m+2})_{rt}=q^{-1}h_{R_r}^{\mathsf T}U^m g_{S_t}.
+\]
+At lag two the exact intersection count is \(O(1)\)
+because an observation line is exterior to the row
+plane. At lag three in the two off-diagonal orientations,
+the uncentered incidence count between the main sets
+in (\ref{eq:low-two-class-move}) is zero.
+Boundedly many exceptional points or lines can add only
+\(O(s)\) incidences with the other Baer set. Thus
+\((U^3)_{rt}=-1/s+O(1/s^2)\) for \(r\ne t\).
+In each diagonal orientation the base planes have
+bounded line intersection and each exterior line meets
+the row plane in one point. The count is \(O(q)\),
+giving centered \(O(1/s)\).
+
+For completeness, the more delicate estimates at lags four
+and five can be checked entirely with class moves.
+Every occurrence of the following three relations allows
+a bounded centered indicator error:
+\[
+ g_{B_r}=h_{X_r},\qquad g_{X_r}=h_{V_r},\qquad
+ h_{C_t}=g_{Y_t},\quad h_{Y_t}=g_{Z_t}.
+\]
+In all scalar product expressions retain these bounded errors
+rather than applying the full norm \(O(s)\) of a class to
+an error. For lag five the full-class contribution reduces,
+using (\ref{eq:baer-class-move}) twice, to
+\[
+ h_{B_r}^{\mathsf T}U^3g_{C_t}
+ =g_{B_r}^{\mathsf T}U h_{C_t}
+ =h_{X_r}^{\mathsf T}h_{Y_t}+O(1)=O(1).
+\]
+For the error upon substituting \(h_{C_t}=g_{Y_t}+d\)
+the mixed term is \(h_{X_r}^{\mathsf T}Ud
+=g_{X_r}^{\mathsf T}d\), bounded by the indicator bound
+and \(\ell^1\) error; the other error and the error--error
+pairing are also bounded. The two single-short terms are
+\[
+ h_{H_r}^{\mathsf T}U^3g_{C_t}=h_{H_r}^{\mathsf T}h_{Z_t}
+                +O(\sqrt s),\qquad
+ h_{B_r}^{\mathsf T}U^3g_{K_t}=g_{V_r}^{\mathsf T}g_{K_t}
+                +O(\sqrt s).
+\]
+These indicator pairings are \(O(1)\) by the chosen
+bounded intersections (within a chain, disjointness).
+Here pairing an error against a short vector costs
+only \(O(\sqrt s)\). If instead the short vector is
+replaced by one of the bounded errors \(e_r,d_t\) from
+(\ref{eq:low-two-class-move}), the same chain computation
+bounds its full-class pairing by \(O(1)\), since that
+vector has bounded \(\ell^1\) norm. Pairings of two
+errors or one error with a short vector cost at most
+\(O(\sqrt s)\).
+The remaining double-short pairing is precisely the
+lag-five bound (\ref{eq:short-pencil-bounds}).
+Thus the whole numerator is \(O(\sqrt s)\).
+
+At lag four the full-class term is
+\(g_{B_r}^{\mathsf T}h_{C_t}
+=h_{X_r}^{\mathsf T}h_{C_t}+O(1)=O(1)\).
+The single-short terms reduce respectively to
+\(h_{H_r}^{\mathsf T}h_{Y_t}\) and
+\(g_{X_r}^{\mathsf T}g_{K_t}\), up to
+\(O(\sqrt s)\), and are bounded indicator pairings.
+The full-class pairings with bounded errors are
+again \(O(1)\), by one class move and bounded
+\(\ell^1\) norm, and the double-short term is the
+first bound of (\ref{eq:short-pencil-bounds}).
+Division by \(q\) proves both \(O(s^{-3/2})\)
+claims. All estimates refer to the common matching
+already constructed above, completing the proof.
+\end{proof}
+
+\begin{corollary}[Six-power sharp leading incidence comparison]
+\label{cor:projective-six-power-sharp}
+For the same matching target and scope as
+Corollary~\ref{cor:projective-four-term-sharp}, allowing
+six consecutive powers still gives optimal worst-matching leading
+forward coefficient \(2a_*b_*\) along square Desarguesian
+orders. Both coefficient vectors may be Hilbert-valued, with
+separate positive column normalizations. In particular the
+leading angle coefficient remains \(0.4602774489200824\ldots\).
+This is not a statement for unrestricted Grams or seven powers.
+\end{corollary}
+\begin{proof}
+Use the common matching of Proposition~\ref{prop:projective-low-cubic-five}.
+Rescale the two coefficient vectors to norm one, which is
+irrelevant for positive individual column normalization.
+At the doubly low flag the column norms are
+\(1+O(s^{-1})\), since its diagonal higher powers have
+exactly the estimates of the proposition.
+With the same cross-lag convention, matching target
+\(M_*+O(s^{-1})\) and nonnegative forward lower bound \(F\)
+give
+\[
+ c_0\ge M_*-O(s^{-1}),\qquad
+ sF\le c_1-c_3-c_{-3}+O(s^{-1/2}).
+\]
+Both actual absolute fifth-penalty tests give
+\(sF\le c_1-2c_{\pm5}+O(s^{-1})\).
+All six signs give \(c_{\pm3},c_{\pm4},c_{\pm5}\ge
+-O(s^{-1/2})\).
+Use the constants \(\beta=c_*/b_*<1/2\) and
+\(\gamma=\beta a_*/b_*>0\) from
+Corollary~\ref{cor:projective-all-pass}. The convex
+combination with weights \(1-\beta,\beta/2,\beta/2\)
+of the low cubic, positive-orientation fifth-penalty,
+and negative-orientation fifth-penalty inequalities gives
+\[
+ sF\le c_1-(1-\beta)(c_3+c_{-3})
+              -\beta(c_5+c_{-5})+O(s^{-1/2}).
+\]
+The norm of the six-coordinate all-pass section
+\(tI+D-\beta D^3+\gamma D^4-\beta D^5\)
+is \(\lambda\), by the same finite-section lemma,
+also after tensoring with a real Hilbert space.
+Its scalar product with the two vectors is
+\(t c_0+c_1-\beta c_3+\gamma c_4-\beta c_5\).
+Subtracting the displayed combined forward expression leaves,
+in addition to \(t c_0\), the lag terms
+\[
+ (1-2\beta)c_3+(1-\beta)c_{-3}
+             +\gamma c_4+\beta c_{-5},
+\]
+whose multipliers are all nonnegative. The sign estimates
+and \(\lambda-tM_*=2a_*b_*\) prove
+\(sF\le 2a_*b_*+O(s^{-1/2})\).
+The reverse bound follows from the same uniform three-power
+construction extended by zero taps. The angle conclusion
+then follows by the conversion in the four-power comparison.
+\end{proof}
+
 \begin{proposition}[Weighted projective-plane vertex obstruction]
 \label{prop:median-projective-weighted}
 Let the link be the incidence graph of any projective plane

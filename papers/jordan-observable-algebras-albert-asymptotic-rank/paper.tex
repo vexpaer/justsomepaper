@@ -8018,6 +8018,140 @@ entries are \(c_{2m}+O_m(q^{-1/2})\) and
 positive normalizers.
 \end{proof}
 
+\begin{proposition}[Simultaneous isolated signs for every fixed lag]
+\label{prop:projective-all-lag-spikes}
+Fix an integer \(H\ge3\), and suppose a projective plane of order
+\(q=s^2\) contains at least \(2\lfloor(H-1)/2\rfloor\) Baer
+subplanes of order \(s\) mutually disjoint on points and lines.
+For sufficiently large \(s\) in terms of \(H\), there is one
+perfect incidence matching with \(2(H-2)\) forward nonmatching
+incidence tests, one for each signed lag
+\(r\in\{\pm3,\ldots,\pm H\}\).
+At its test the entry in orientation \(\operatorname{sgn}r\)
+of \(U=U_0\) at power \(|r|\) is
+\(1+O_H(s^{-1/2})\); all other entries in either orientation
+at powers \(1,\ldots,H\) are \(O_H(s^{-1/2})\).
+In particular this holds along all sufficiently large square
+Desarguesian orders. In the \(H+1\)-power incidence ansatz with
+unit Hilbert-valued taps and arbitrary individual positive column
+normalizations, nonnegative forward cross inner products force
+all \(c_r\ge-O_H(s^{-1/2})\), \(3\le |r|\le H\),
+simultaneously in one matching. This does not assert the
+higher-power angular optimum.
+\end{proposition}
+
+\begin{proof}
+Use different flags for every probe. For a probe write \(i,j\)
+for its high oriented pair, so the observed forward incidence
+is \((i,j)\) or \((j,i)\) according to the requested sign.
+All reserved points and lines are exterior to every chosen
+Baer plane. A square-projection step \(x\to y\) means
+\(p_x\notin L_y\) and the prescription from
+Proposition~\ref{prop:projective-even-spikes}. Its row error
+in Euclidean norm is \(O_H(s^{-1})\) when a bounded number
+of proposed matches are lost.
+
+If the high lag is even, \(h=2m\ge4\), prescribe a chain of
+\(m\) square-projection steps from \(i\) to \(j\).
+As in Proposition~\ref{prop:projective-even-spikes}, the
+\(m-1\) intermediate points can be chosen off \(L_j\),
+which is important when the observed incidence itself is forward.
+For an odd lag \(h=2m+3\), dedicate one Baer plane to
+a cubic splice. If \(m\ge1\), choose an exterior flag
+\(z\) with \(p_z\in L_j\) and \(z\ne i,j\),
+and prescribe \(m\) square-projection steps from \(i\) to
+\(z\). Choose \(L_z\) off \(p_i\), and the intermediate
+points off \(L_z\). At \((z,j)\) use the high cubic
+prescription of Proposition~\ref{prop:projective-cubic-oriented}.
+If \(m=0\), put \(z=i\); for a reverse probe choose the
+observed flags with the nonincidence between the distinguished
+Baer point and Baer line required in that same proposition.
+All these choices exist for large \(s\): the forward flag
+choices exclude at most one Baer point on an exterior line
+per plane, finitely many previously named objects, and for
+this exceptional reverse cubic at most \(s+1\) intersections
+with Baer lines. Free intermediate points can avoid finitely
+many lines and points, and their incident lines can avoid the
+predecessor's point and the finitely many named lines.
+
+For every probe, irrespective of its high lag, also prescribe
+a continuation chain from \(j\) of length \(\lfloor H/2\rfloor\)
+in square-projection steps. Its new flags are distinct from
+all other flags, in particular \(i\). Choose each new flag's
+line off its predecessor point. This chain both controls the
+reverse orientation and supplies the later powers after the
+high lag. No separate cubic low-count construction is needed.
+
+Reserve all flags before combining the packages. The source
+lines of all square projections and cubic line prescriptions
+are distinct, as are the output pencil centers. The odd probes
+use distinct Baer planes. As in
+Proposition~\ref{prop:projective-fifth-spikes}, source or
+target support intersections of different packages have
+bounded size in terms of \(H\): an exterior line meets a
+Baer point set in one point, an exterior pencil meets its
+Baer line set in one line, two designated ordinary lines or
+pencils meet in one object, and the Baer sets are disjoint.
+Within a cubic package, the two types of proposals are
+disjoint (Baer points to exterior lines, exterior points to
+Baer lines). Removing conflicts therefore loses only
+\(O_H(1)\) proposals per constituent package.
+Every support line and every pencil center is already matched.
+A remaining vertex loses at most \(O_H(s)\) neighbors, because
+it meets each of the used Baer sets in at most \(s+1\)
+objects and at most one object in every other support pencil
+or line. The residual balanced incidence graph has minimum
+degree \(q-O_H(s)\), so the common-neighbor Hall completion
+used in Proposition~\ref{prop:projective-cubic-mixed} applies.
+
+At a cubic splice, the retained Baer incidences give
+\((U^3)_{zj}=1+O_H(s^{-1})\), and
+\((U^2)_{zj}=O_H(s^{-2})\): almost every line through
+\(p_z\) is matched to a Baer point, and the exterior
+line \(L_j\) contains only one such point. (For a forward
+splice the uncentered two-step count is exactly two.)
+Both centered row vectors below have squared norm \(1-1/n\),
+where \(n=q^2+q+1\), so the exact cubic error identity is
+\[
+ \|e_z^{\mathsf T}U^3-e_j^{\mathsf T}P\|_2^2
+     =2(1-1/n-(U^3)_{zj})=O_H(s^{-1}).
+\]
+Thus the cubic splice acts as a row displacement of length
+three with error \(O_H(s^{-1/2})\). Square steps have length
+two and the stronger error above. All errors accumulate at
+most additively under multiplication by \(U\) since it is a
+contraction on the full space.
+
+For the even probe, before reaching \(j\) the row visits
+the successive distinct intermediate flags at even times,
+with odd-time rows differing from their single \(U\)-step
+rows by \(O_H(s^{-1})\). Every such earlier entry at column
+\(j\) is small, since \(P\) is small off its diagonal and
+every \(U\)-entry is \(O(s^{-1})\).
+For an odd probe the same argument holds through its
+initial square chain, and the extra one or two powers at
+the cubic splice are small by the \(U\)-entry bound and
+the two-step estimate just proved. At the high time the
+row is \(e_j^{\mathsf T}P+O_{\ell^2,H}(s^{-1/2})\).
+At all later times it follows the continuation chain from
+\(j\); its new flags never equal \(j\), so all later entries
+at column \(j\) are small, including at the very next
+time by the bound on \(U_{jj}\). The continuation chain
+also ensures all reverse entries at column \(i\) are
+small through time \(H\). This proves the isolation
+at every signed lag, in one matching. The Desarguesian
+assertion follows from the Singer partition into
+\(s^2-s+1\) point- and line-disjoint Baer planes as in
+Proposition~\ref{prop:projective-cubic-oriented}.
+
+The unnormalized cross Gram is
+\(c_0P+\sum_{r=1}^H(c_rU^r+c_{-r}(U^r)^{\mathsf T})\).
+All correlations \(c_r\) have modulus at most one;
+at the probe for \(r\) the indicated entry is therefore
+\(c_r+O_H(s^{-1/2})\). Separate positive column
+normalizations preserve its sign.
+\end{proof}
+
 \begin{proposition}[Weighted projective-plane vertex obstruction]
 \label{prop:median-projective-weighted}
 Let the link be the incidence graph of any projective plane

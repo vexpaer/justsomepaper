@@ -194,3 +194,5 @@ The six-coordinate fixed-side obstruction solves a finite coefficient relaxation
 The signed fifth-power fixture extends the existing incidence-power comparison internally: a single substitution on each side produces an exact term −2(U²)zw/√q on the original forward incidence. The construction does not establish the joint reverse/normalization test or a six-power sharp coefficient.
 
 The normalized fifth-lag response couples the previous one-sided fifth entry to both diagonal responses using two additional frozen pencil packages and targeted two-step deletions. It does not imply an absolute six-power constraint or an unrestricted comparison.
+
+The fifth-spike sign test combines a concentrated second-power row with a Baer cubic splice, plus thinner projection probes in the opposite direction. It yields simultaneous fifth-lag signs but does not settle a six-power comparison or broader rank question.

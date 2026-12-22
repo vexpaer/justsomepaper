@@ -56,3 +56,5 @@ The five-power sign tests alone provably cannot yield the same bound in six coor
 A pair of exact near-pencil substitutions gives a negative oriented fifth-power entry at a forward incidence with low cubic and quartic entries, for arbitrary sufficiently large projective planes. This is not a six-power comparison or a rank bound. [Exact replay](verify_projective_fifth_defect.py).
 
 The fifth-power test now also controls the reverse orientation and both independently normalized matched columns across two completions. It gives an exact leading response matrix, not the full six-power optimum. [Exact replay](verify_projective_fifth_response.py).
+
+A single perfect matching now isolates both oriented positive fifth-power spikes, with all shorter lags small at the two test incidences. This forces the two fifth-lag signs in a six-power stencil, not the optimal six-power threshold. [Exact replay](verify_projective_fifth_spikes.py).

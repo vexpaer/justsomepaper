@@ -7805,6 +7805,121 @@ division by the product of the norms therefore gives the final
 matrix, with the indicated uniform error.
 \end{proof}
 
+\begin{proposition}[Oppositely oriented fifth-power spikes in one matching]
+\label{prop:projective-fifth-spikes}
+Let a projective plane of order \(q=s^2\) contain two order-\(s\)
+Baer subplanes disjoint on both points and lines. For sufficiently
+large \(s\), a single perfect incidence matching has two forward
+nonmatching incidence pairs whose oriented fifth powers are
+\[
+ (1+O(s^{-1}),O(s^{-1})),\qquad
+ (O(s^{-1}),1+O(s^{-1})).
+\]
+At both pairs, entries in both orientations of powers one through four
+are \(O(s^{-1})\). Thus allowing six consecutive powers with unit
+Hilbert-valued tap vectors and individual positive normalizations,
+nonnegative cross entries at every forward incidence of this matching
+force both fifth-lag coefficients \(c_5,c_{-5}\ge-O(s^{-1})\).
+In particular this applies along all sufficiently large square
+Desarguesian orders. This is a simultaneous sign test, not an
+optimal six-power comparison.
+\end{proposition}
+
+\begin{proof}
+Work first in the point--line orientation. Choose an exterior line
+\(Y\) of the first Baer plane and three distinct exterior points
+\(p_i,p_z,p_j\) on it. Choose exterior lines \(C\ne Y\) through
+\(p_z\) and \(R\ne Y\) through \(p_i\), and reserve
+\((p_i,R),(p_z,C),(p_j,Y)\). All these choices may be exterior to
+both Baer planes. In particular \(p_i\notin C\), \(p_j\notin R\).
+The high prescription of
+Proposition~\ref{prop:projective-cubic-forward} at the forward
+pair \((z,j)\) uses the pencil at \(p_z\) and the points of \(Y\):
+match the exterior lines in that pencil to their unique Baer
+points, and match the exterior points on \(Y\) to their unique
+Baer lines, discarding conflicting proposals. Up to boundedly
+many losses this puts the \(s^2\) Baer points off the distinguished
+line into the pencil preimage, and puts the \(s^2\) Baer lines
+not through the distinguished point into the image of \(Y\).
+Their incidences number \(s^3-O(s)\). This supplies
+\((U_0^3)_{zj}=1+O(s^{-1})\), using the contraction upper bound.
+
+For three additional projections, reserve two new exterior flags
+\((p_r,Z),(p_w,W)\), with \(p_j\notin Z\) and \(p_w\notin R\).
+Match points of \(C\) to the pencil at \(p_i\) by joining them to
+\(p_i\), points of \(Z\) to the pencil at \(p_j\), and points
+of \(R\) to the pencil at \(p_w\). Reserve these flags before
+any packages. In each projection discard conflicts; only
+boundedly many occur, as shown below. Writing \(U=U_0\), these
+three projections respectively give
+\[
+ e_i^{\mathsf T}U^2=e_z^{\mathsf T}P+O_{\ell^2}(s^{-1}),\quad
+ e_j^{\mathsf T}U^2=e_r^{\mathsf T}P+O_{\ell^2}(s^{-1}),\quad
+ U^2e_i=Pe_w+O_{\ell^2}(s^{-1}).
+\]
+Indeed the row or column squared has distinguished entry
+\(1-O(s^{-2})\), and squared norm at most one. In the forward
+orientation, the first relation yields
+\((U^5)_{ij}=(U^3)_{zj}+O(s^{-1})\).
+It also yields first through fourth power entries \(O(s^{-1})\):
+use \(U_{zj}=O(s^{-1})\) and \((U^2)_{zj}=O(s^{-2})\).
+For the latter, the uncentered count for the forward nonmatching
+incidence from \(p_z\) to \(Y\) is exactly two. The paths through
+the two matched flags contribute, and any other point on \(Y\)
+mapped to a line through \(p_z\) would have to be matched to
+\(Y\) itself. In the reverse orientation, the other two projection
+relations give \((U^4)_{ji}=O(s^{-1})\), since \(r\ne w\), and
+\((U^5)_{ji}=U_{rw}+O(s^{-1})=O(s^{-1})\).
+The reverse second and third powers are \(O(s^{-1})\) directly
+from the row relation and the bound for individual entries of \(U\).
+
+For the second pair keep the same cubic splice from \(z\) to
+\(j\), with \(p_z,p_j\in Y\) and \(p_z\) assigned to \(C\).
+But choose \(R\ne Y\) through \(p_j\), then choose \(p_i\) on
+\(R\) off \(Y\) and \(C\). Thus the observed forward incidence
+is now \((j,i)\). The same three projections still apply
+(\(p_i\notin C\), \(p_j\notin Z\), and \(p_w\notin R\)); the high
+entry from \(i\) to \(j\) is therefore the reverse fifth lag.
+Choose the two sets of reserved flags disjoint and exterior to
+both planes. All specified point pencils have distinct centers,
+and all specified source lines are distinct. To see that this is possible, choose
+the exterior \(Y\)'s first with fresh lines and use exterior
+points on each avoiding the finitely many already reserved points.
+Then each remaining choice excludes only the two Baer members of
+an exterior pencil or line, a bounded number of prescribed
+members, and, for the new free center or support line, a fixed
+line or pencil. There are \(q+1\) choices in each unrestricted
+pencil or line, and \(q^2+q+1\) in an unrestricted plane.
+
+The supports of each package are contained on the point side
+in finitely many prescribed lines and its own Baer point set,
+and on the line side in finitely many prescribed pencils and
+its own Baer line set.
+Across packages their support
+intersections are bounded by disjointness of the Baer sets,
+exteriority of the specified points and lines, and single
+intersections of lines and pencils. For the two components of
+one high package the same bound uses the distinguished Baer
+point and line. Hence the total losses are bounded independently
+of \(s\). Every used exterior support line and center is already
+matched. A remaining point loses \(O(s)\) available lines:
+finitely many for the exterior pencils and reservations and at
+most \(s+1\) in each Baer plane. The dual bound holds for remaining
+lines, so the residual balanced bipartite graph has minimum
+degree \(q-O(s)\). The common-neighbor Hall estimate in
+Proposition~\ref{prop:projective-cubic-mixed} completes the two
+systems simultaneously. Prior high counts can only increase
+when the remaining matches are filled, and the concentration
+counts retain their stated errors.
+
+The centered cross Gram of the two six-power coefficient lists
+is \(c_0P+\sum_{h=1}^5(c_h U^h+c_{-h}(U^h)^{\mathsf T})\).
+All coefficients are bounded in modulus by one by
+Cauchy--Schwarz. At the two forward pairs the unnormalized
+entries are \(c_5+O(s^{-1})\) and \(c_{-5}+O(s^{-1})\), respectively.
+Positive column normalizers do not change the signs.
+\end{proof}
+
 \begin{proposition}[Weighted projective-plane vertex obstruction]
 \label{prop:median-projective-weighted}
 Let the link be the incidence graph of any projective plane

@@ -168,3 +168,5 @@ Reassessed after the exact fixed-side six-coordinate relaxation obstruction. It 
 Reassessed after proving a negative oriented fifth-power entry with low cubic and quartic terms for arbitrary sufficiently large projective planes. The reverse, column normalization and full six-power comparison remain unproved. No new rank or formalization evidence; v1.3 remains **E / 82** (22/20/14/15/6/5).
 
 Reassessed after determining the joint oriented and individually normalized first-order response to a single fifth-lag switch. This remains within the incidence-column method with no new rank or formalization claim. Six anchors under v1.3 remain **E / 82** (22/20/14/15/6/5).
+
+Reassessed after proving a simultaneous fifth-lag sign test at two actual forward incidences. It applies to the six-power incidence ansatz without settling its optimum or adding rank or Lean evidence. Six v1.3 anchors remain **E / 82** (22/20/14/15/6/5).

@@ -1,4 +1,6 @@
 \documentclass[11pt]{article}
+% Store PDF coordinates to hundredths of a point to keep the checked manuscript compact.
+\ifdefined\pdfdecimaldigits\pdfdecimaldigits=2\relax\fi
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
@@ -9558,6 +9560,232 @@ by the seven-power rigidity proof with matrices of
 size six. The same orthogonal identity-column mixture
 also precludes any uniform coefficient exponent above one
 half.
+\end{proof}
+
+\begin{proposition}[The eighth-lag extension by protected Singer repair]
+\label{prop:projective-nine-power-tests}
+The joint tests of Proposition~\ref{prop:projective-eight-power-tests}
+can be imposed with $U^8=O(s^{-3/2})$ on the doubly low cubic block,
+$U^8=O(s^{-2})$ on each of the four negative-penalty blocks, and
+all twelve isolated signed tests through lag eight. The order is
+again $q=s^2$ and sufficiently large, and the hypotheses and earlier
+lag estimates are unchanged.
+\end{proposition}
+\begin{proof}
+For the ordinary penalty packages use the notation of the preceding
+proof. At each row reference $R$ and column reference $S$ there are
+bounded-support, zero-sum integer errors $e,d$ with
+\[
+ e_R^{\mathsf T}U^2=e_k^{\mathsf T}P+s^{-1}e^{\mathsf T}U,
+ \qquad U^2e_S=Pe_p+s^{-1}Ud.
+\]
+Here $k$ is the match of the row base line and $p$ is the column
+pencil center (one of $x,x'$ in a fifth block). They are distinct
+by the exterior-center reservations. Multiplying the identities gives
+\[
+ (U^4)_{RS}=P_{kp}+s^{-1}((e^{\mathsf T}U)_p+(Ud)_k)
+                   +q^{-1}e^{\mathsf T}U^2d=O(q^{-1}),
+\]
+using $P_{kp}=-1/n$, bounded error support and $U_{ij}=O(s^{-1})$.
+For the middle terms of the expansion with $m=4$, it suffices to have
+$U^3_{a,p},U^3_{k,b}=O(s^{-1})$ on the supports of the observation
+errors $u,v$. This holds in the seventh packages: $p$ is matched to
+$T$, and $T$ is projected to the pencil at $x$;
+the pencil at $k$ comes from the line $L_y$.
+A raw cubic count between any $q+1$ points and ordinary pencil
+up to bounded line errors is $O(q)$: the pencil center contributes
+at most $q+1$, each other point at most one, and each error line at
+most $q+1$. The dual bound holds for an ordinary line up to
+bounded point errors.
+
+In each fifth block, add projections $\operatorname{match}(x)
+\to p_{\rm new}$ and $L_{\rm new}\to k$, and their two dummy copies.
+Choose the new centers exterior to the source lines, observation
+template lines, all Baer planes and all previously reserved centers,
+and match them outside the observation and reference pencils.
+Choose the new source lines exterior to $k$, all column template
+and reference pencils, all Baer line sets and previously reserved
+lines; reserve one match on each exterior to the observation lines.
+In particular the new centers have zero $u$ values and the new
+source lines have zero $v$ values, including the dummy choices.
+These are finite exclusions in addition to the $O(s)$ Baer exclusions.
+The new high squares do not coincide with any of the designated low
+tests; the earlier high centers and lines are untouched.
+All new ordinary supports obey the same bounded-overlap and
+bounded-degree deletion argument, hence all the cube and square
+estimates remain valid. The new projections provide the needed
+ordinary pencil and line bounds at $p,k$ in the fifth block too.
+Consequently
+$u^{\mathsf T}U^5e_S=(u^{\mathsf T}U^3)_p+O(s^{-1})=O(s^{-1})$,
+and similarly $e_R^{\mathsf T}U^5v=O(s^{-1})$.
+The exact $m=4$ expansion and centered contraction bound give the
+asserted eighth-block estimates.
+
+\emph{Short-support matching repair.}
+For the low cubic block we need the five-permutation centered form
+$a^{\mathsf T}P_fWP_fWP_fWP_fWP_fb$ with
+$a=W^{\mathsf T}h_H,b=Wk_K$ for each of the four short pairings.
+The previous two-incidence coordinate bounds permit replacing the
+two outer permutations by seed factors at cost $O(\sqrt s)$
+each, and then the two next-inner permutations at cost $O(\sqrt s)$
+each: at the inner replacements one adjacent seed double-incidence
+vector has coordinate $O(s^{-1})$ and thus restricted norm $O(1)$
+on the $O(q)$ changed endpoints. The final middle term has adjacent
+vectors $a^{\mathsf T}P_dWP_dW$ and $WP_dWP_db$.
+We show that their restrictions to the changed endpoints have squared
+norm $O(\sqrt s)$ simultaneously.
+
+Index both types by the Singer cycle, so $W$ is circulant.
+Choose the seed shift $P_d$ uniformly from the incidence shifts
+$d\in D$, the perfect difference set of size $k=q+1$.
+In the cyclic labels the two adjacent vectors are shifts by $2d$
+of the fixed vectors $h_H^{\mathsf T}W^3$ and $W^3k_K$ (row
+coordinates evaluate at index $+2d$, column coordinates at $-2d$).
+Each coordinate is $O(1)$: every triple sum of difference-set elements
+has at most $2k$ ordered representations by the Sidon bound, so
+$W^3$ has centered entries $O(k/s^3)=O(1/s)$.
+Their total squared norms are $O(s)$ by contraction.
+
+Choose all physical geometry, frozen assignments and forbidden
+support families independently of $d$.
+Let $A_p,A_l$ contain their frozen endpoint labels and the points
+on, or lines through, all forbidden ordinary source lines or
+centers, respectively. These fixed sets have size $O(q)$,
+including the Baer supports and the bounded final observation
+completions. Every initial seed change, after installing the
+frozen edges and discarding forbidden seed edges, lies in
+$A_p,A_l$ and their seed partners.
+For any such fixed set $A$ and integer $m=2,3$, put
+$B_z=|\{d\in D:z+md\in A\}|$.
+The perfect difference property gives
+\[
+ \sum_z B_z^2
+ =k|A|+\sum_{d\ne d'}|A\cap(A+m(d-d'))|
+ \le k|A|+m|A|^2=O(q^2).
+\]
+Indeed each nonzero ordered difference occurs once, and
+multiplication by $m$ has fibers of size at most $m$ in
+the cyclic group, also at zero.
+Thus the expected squared energy of a fixed adjacent vector $v$
+on a shifted fixed set is at most
+$k^{-1}\|B\|_2\|(v_z^2)_z\|_2=O(\sqrt s)$.
+The two relevant shift magnitudes are $2$ on a fixed endpoint
+and $3$ on its opposite-type seed partner; both are nonzero.
+This bound is uniform conditional on the geometry.
+For every fixed incidence shift the earlier subpencil covariance
+estimate bounds the second moments of the five families of
+seed short forms (one through five permutations), since their
+test vectors have norm at most $\sqrt{s+1}$.
+Choose the random sublines, centers and planes as before,
+then all companion classes, ordinary projections and sign probes
+by the earlier bounded-overlap constructions, without using the seed.
+A union bound on the covariance, geometry overlaps and the
+conditional shift-energy estimates chooses a joint geometry and
+seed with all twenty seed short forms $O(1)$ and initial energy
+$O(\sqrt s)$ for these two adjacent vector families.
+
+It remains to perform the matching repair without concentrating
+the added changes at large coordinates.
+On each vertex type sum the squared coordinates of the finitely
+many corresponding adjacent vectors.
+Call a vertex heavy when this weight exceeds $s^{-3/2}$.
+There are $O(s^{5/2})$ heavy vertices of each type.
+Include their seed partners in two potential deletion sets $H_p,H_l$
+of the same size. A vertex is bad if at least $q/10$ of its
+neighbors are in the opposite potential deletion set.
+The incidence variance identity
+$\sum_x(\deg_H(x)-k|H|/n)^2=q|H|(1-|H|/n)$
+implies only $O(\sqrt s)$ bad vertices: the mean is $O(\sqrt s)$
+and the threshold exceeds it by order $q$.
+Initially retain all allowed seed matches on unused endpoints.
+Before any further protection, match all initially unmatched
+bad vertices by augmenting paths, searching in reverse for an
+unmatched right vertex. The earlier residual minimum degree
+$q-O(s)$ ensures paths of length at most nine, and no augmentation
+leaves a new unmatched vertex. At most $O(\sqrt s)$ such
+augmentations change only $O(\sqrt s)$ vertices, adding that
+much squared energy by the coordinate bound.
+
+Now protect every matched edge touching a heavy or bad vertex,
+as well as the original frozen matching. Apart from original
+frozen endpoints, the protected endpoints are contained in the
+potential deletion sets, the bad vertices and their seed partners,
+and the $O(\sqrt s)$ endpoints altered in the preliminary repair.
+Every surviving vertex is good (all bad vertices were matched
+and protected), so loses at most $q/10+O(\sqrt s)$ further
+neighbors. The residual graph has minimum degree at least $.89q$.
+The bounded alternating search still applies: $d^3/(2d-1)>n/3$
+for $d\ge .89q$ and large $q$, and incidence mixing of the reached
+sets is unchanged on surviving endpoints, with only bounded-degree
+test deletions. Thus all remaining defects can be repaired along
+paths of length at most nine. At most $O(q)$ vertices change.
+Any heavy initially unmatched vertex was already in the initial
+change set; all other newly changed vertices in this phase are
+light, since matched heavy vertices are protected and augmentations
+never create unmatched vertices. Their added squared energy is
+$O(qs^{-3/2})=O(\sqrt s)$. This proves both the $O(q)$ proximity
+of the final matching to the seed and the claimed restricted
+energy $O(\sqrt s)$, simultaneously for every vector considered.
+
+The center replacement is therefore $O(\sqrt s)$ by Cauchy--Schwarz
+on the changed coordinates, as are the other four replacements.
+Together with the seed bounds this gives
+$h_H^{\mathsf T}U^6g_K=O(\sqrt s)$.
+Extend each companion chain to five class transports;
+the disjoint within-chain choices and bounded cross-chain
+intersections follow as before by Singer partition averaging.
+For the full-full term split six moves into three and three:
+every single bounded-support error pairs against a shorter
+chain's bounded-entry indicator plus a bounded norm error.
+For full-short terms use all six moves on the full side,
+with five transports, and the bounded intersections.
+Each error contributes at most $O(\sqrt s)$, including the
+double-short form just controlled. Division by $q$ yields
+the stated eighth-lag bound on the low cubic block. All physical
+packages and all twelve isolated signed probes were frozen or
+restricted before repair. Thus the protection does not disturb
+any of the joint estimates.
+\end{proof}
+
+\begin{corollary}[Nine-power sharp leading comparison and equality]
+\label{cor:projective-nine-power-sharp}
+The scope and sharp leading coefficients of
+Corollary~\ref{cor:projective-eight-power-sharp} extend to nine
+consecutive powers. The equality family is $x=XH,y=YH$ with
+$\deg H\le6$, $S_0=1$, $S_j=0$ for $1\le j\le6$.
+The normalized Gram and coefficient stability conclusions hold
+with seven rather than six extra coordinates.
+This does not determine ten powers or unrestricted Grams.
+\end{corollary}
+\begin{proof}
+The same weighted forward tests as in the eight-power proof
+now hold through lag eight, with each signed lag bounded below
+by $-O(s^{-1/2})$. The all-pass recurrence gives
+$g_8=\gamma(1-2\beta)>0$ (as $\gamma=\beta a_*/b_*$).
+Its additional residual term is $g_8c_8$; all the other residual
+multipliers in that proof remain strictly positive.
+Thus the all-pass dual again gives
+$sF\le2a_*b_*+O(s^{-1/2})$; the padded three-tap construction attains
+the sharp leading value. The same angle conversion applies.
+
+For $\eta=\delta+s^{-1/2}$ near equality all seven residual lag
+correlations are $O(\eta)$ and the uniform singular gap projects
+the coefficients within $O(\sqrt\eta)$ to $(XH,YH)$ with
+$\deg H\le6$. The correlations at lags $8,-7,6,-5,4,3$ of that
+projection are respectively
+\[
+\begin{gathered}
+ b^2S_6,\quad c^2S_5+2acS_6,\quad b^2S_4+2abS_5+M_*S_6,\\
+ c^2S_3+2acS_4+M_*S_5+2abS_6,\\
+ b^2S_2+2abS_3+M_*S_4+2acS_5+c^2S_6,\\
+ b^2S_1+2abS_2+M_*S_3+2acS_4+c^2S_5 .
+\end{gathered}
+\]
+Triangular recovery yields $S_1,\ldots,S_6=O(\sqrt\eta)$ and
+$S_0=1+O(\sqrt\eta)$. The Gram estimate, exact rank-one delay
+factorization (up to six factors), Gram correction in size seven,
+and the prior obstruction to a coefficient exponent above one
+half follow as in the seven-power proof.
 \end{proof}
 
 \begin{proposition}[Weighted projective-plane vertex obstruction]

@@ -1,6 +1,6 @@
 \documentclass[11pt]{article}
 % Store PDF coordinates to hundredths of a point to keep the checked manuscript compact.
-\ifdefined\pdfdecimaldigits\pdfdecimaldigits=2\relax\fi
+\ifdefined\pdfdecimaldigits\pdfdecimaldigits=1\relax\fi
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
@@ -9786,6 +9786,193 @@ $S_0=1+O(\sqrt\eta)$. The Gram estimate, exact rank-one delay
 factorization (up to six factors), Gram correction in size seven,
 and the prior obstruction to a coefficient exponent above one
 half follow as in the seven-power proof.
+\end{proof}
+
+\begin{proposition}[Joint fifth and ninth penalties and a sixth Singer transport]
+\label{prop:projective-ten-power-tests}
+The tests of Proposition~\ref{prop:projective-nine-power-tests}
+extend through lag nine in one matching for every sufficiently
+large square Desarguesian order $q=s^2$. The two fifth-only and
+two seventh-only blocks retain their previous leading terms and
+have $U^9=O(s^{-2})$. Two further absolute penalty blocks, in
+the respective observed orientations, have simultaneously
+the negative fifth and negative ninth leading blocks
+$s^{-1}\left(\begin{smallmatrix}0&-2\\0&0\end{smallmatrix}\right)$,
+with negligible seventh power and all other earlier leading
+blocks as in the fifth-only construction. The doubly low cubic
+block has $U^9=O(s^{-5/4})$, and all fourteen isolated signed lag
+tests hold.
+\end{proposition}
+\begin{proof}
+Use the row and column reference identities and bounded-support
+zero-sum errors from Proposition~\ref{prop:projective-nine-power-tests}.
+Write the successive ordinary column pencil centers $p_1,p_2,p_3$
+and their matched lines $D_1,D_2,D_3$, with projections from
+$\operatorname{match}(S)$ to $p_1$, from $D_1$ to $p_2$, and
+from $D_2$ to $p_3$. Dually let $k_1,k_2,k_3$ be matched to
+lines $L_1,L_2,L_3$, with projections from $L_1$ to $R$,
+$L_2$ to $k_1$, and $L_3$ to $k_2$.
+Each such square is a unit-coordinate projection with error
+$O(s^{-1})$ in Euclidean norm on centered vectors. For each real
+column use a center on the row observation template for the first
+and third projections of a combined block, with its match outside
+the observation pencils. For a fifth-only block use that choice
+only for the first center, and for a seventh-only block only
+for the second. All other centers, including every dummy center,
+are outside both row observation templates, with matching lines
+outside both observation pencils. Therefore the $u$-values of
+these centers are respectively $(-1,0,-1)$, $(-1,0,0)$, or
+$(0,-1,0)$ in the relevant row, and zero in the other row.
+For the real row choose $L_j$ in the appropriate column reference
+pencil, and its match outside both column observation lines,
+exactly at the positions prescribed negative above. All other,
+including dummy, lines avoid both column reference pencils,
+so the corresponding $v$-values are the same prescribed sequence.
+The first flag direction can be reversed by the preceding
+construction without changing the locations of the two middle
+negative terms.
+
+Reserve $k_1$ and its dummy partner off both $D_1$ lines.
+Choose $p_2$ and its dummy outside both $L_1$ lines, matched
+outside the row reference pencils; choose $k_2$ and its dummy
+outside the column base source lines, with $L_2$ outside both
+$p_1$ pencils. These imply $e(p_2)=d(k_2)=0$ in every
+row/column reference pairing. Such restrictions cost only
+finitely many exclusions on each chosen exterior line or pencil.
+For the third package reserve $p_3$ off both $D_2$ source lines,
+and $L_3$ exterior to both $k_2$ centers. One can first choose
+the distinct observation flags, then the first, second and third
+packages in order, avoiding coincidences with every previous
+ordinary source line and output center and the finitely many
+Baer supports. Disjoint names give at most single intersections
+of any two ordinary source or output supports. All new high
+tests involving second or third centers are different from the
+original low tests (unless a designated seventh high square
+is reused). Thus the bounded-deletion, bounded-overlap
+completion argument of the preceding propositions applies to
+all six penalty blocks and fourteen sign probes together.
+The ordinary-square approximation and bounded norm of $U$
+give, for $m=1,3,5$,
+\[
+ (u^{\mathsf T}U^{m+1})_S=u(p_{(m+1)/2})+O(s^{-1}),
+ \qquad
+ (U^{m+1}v)_R=v(k_{(m+1)/2})+O(s^{-1}).
+\]
+For $m=2,4$ the ordinary cubic point/pencil counts from the
+preceding proof apply to the first and second stages,
+so the corresponding middle terms are $O(s^{-1})$.
+The reference first through fourth powers are unchanged.
+For the fifth reference power use the two concentrated squares
+on either side of $U$:
+\[
+ (U^5)_{RS}=U_{k_1p_1}
+ +s^{-1}\big((e^{\mathsf T}U^2)_{p_1}+(U^2d)_{k_1}\big)
+ +q^{-1}e^{\mathsf T}U^3d.
+\]
+The first term is $O(s^{-3})$ by the nonincidence reservation.
+The two inner terms are $e(p_2)+O(s^{-1})$ and
+$d(k_2)+O(s^{-1})$, hence $O(s^{-1})$.
+The final term is $O(q^{-1})$ by contraction.
+Thus the reference fifth power is $O(q^{-1})$.
+In the exact signed observation expansion the final term is
+also $O(q^{-1})$ and the two prescribed middle terms yield
+the simultaneous fifth/ninth defect with the required zeros.
+The same argument yields the zero ninth term on the individual
+fifth/seventh blocks.
+
+For the doubly low cubic block use the six-permutation short
+form $a^{\mathsf T}P_fWP_fWP_fWP_fWP_fWP_fb$
+with $a=W^{\mathsf T}h_H,b=Wk_K$. Choose all geometric
+packages independently of the random Singer incidence shift.
+The covariance bound of the previous proof applies to all
+twenty-four seed short forms, since the opposing test vectors
+have norm at most $\sqrt{s+1}$. Replace factors in order
+$1,6,2,5,3,4$. The first four costs are $O(\sqrt{s})$ by the
+outer and two-incidence coordinate arguments in the preceding
+proof. At the fifth replacement the left adjacent vector is
+$a^{\mathsf T}P_dWP_dW$; at the sixth replacement the right
+adjacent vector is $WP_dWP_db$. Both are exactly the seed
+three-incidence vectors controlled by the protected repair.
+In each case its restricted norm is $O(s^{1/4})$, whereas
+the opposite adjacent vector has global norm $O(\sqrt{s})$
+by contraction. The difference of two permutations is
+supported on the changed endpoints, and its bilinear form
+is bounded by twice the product of the two restricted norms.
+Thus each remaining cost is $O(s^{3/4})$, with precisely
+the same heavy threshold, preliminary bad-vertex repair
+and frozen protected matching as before. No bound on fourfold
+Singer convolution is needed. Consequently the short form
+$h_H^{\mathsf T}U^7g_K=O(s^{3/4})$.
+
+Extend the four companion chains to six transports using the
+same within-chain disjointness and bounded cross-chain
+intersections by Singer partition averaging. Split the seven
+full-full moves as three and four, and use all seven moves
+on the full side of each full-short term. The bounded-support
+errors paired with the transported bounded-entry indicators
+and bounded norm errors give $O(\sqrt{s})$ exactly as in the
+preceding proof. The double-short term is the $O(s^{3/4})$
+bound above. Dividing by $q$ in the observation expansion yields
+$O(s^{-5/4})$. This joint construction keeps all earlier
+blocks and the fourteen signed tests by freezing their
+packages before the protected completion.
+\end{proof}
+
+\begin{corollary}[Ten-power sharp leading comparison and equality]
+\label{cor:projective-ten-power-sharp}
+The restricted worst-matching leading coefficient and equality
+family of Corollary~\ref{cor:projective-nine-power-sharp}
+extend to ten consecutive powers, with the same leading
+angle coefficient $0.4602774489200824\ldots$.
+The constant-norm Hilbert filter has degree at most seven,
+and the Gram and coefficient stability orders remain valid with
+$\eta=\delta+s^{-1/4}$ and at most eight additional coordinates.
+This is not an unrestricted angular comparison.
+\end{corollary}
+\begin{proof}
+The recurrence for $g$ gives $g_9=-\zeta$ with
+$\zeta=\beta-2\beta^2-\beta^3+\beta^4$. The rational bounds
+$0.410<\beta<0.413$ give $0<\zeta<\beta$ and
+$1-2\beta-\theta>0$ as above. A separate ninth penalty would
+consume the small low-cubic weight; instead the combined blocks
+supply both negative coefficients with the same weight.
+Use the weighted upper bounds from the low cubic block,
+each fifth-only block, each simultaneous fifth/ninth block,
+and each seventh-only block, with weights
+\[
+ 1-\beta-\theta,\quad (\beta-\zeta)/2,\quad
+ \zeta/2,\quad\theta/2
+\]
+respectively. These sum to one including both orientations.
+The resulting weighted functional subtracts
+$\beta(c_5+c_{-5})+\theta(c_7+c_{-7})+
+\zeta(c_9+c_{-9})$ from the preceding low-cubic combination.
+Subtracting it from the ten-coordinate dual (after $tc_0$)
+gives the previous positive residuals, $g_8c_8$, and
+$\zeta c_{-9}$; all multipliers are strictly positive.
+The common error is $O(s^{-1/4})$ after scaling. This proves
+$sF\le\lambda-tM_*+O(s^{-1/4})$, sharp by the padded three-tap
+construction and the same angle conversion.
+
+Near equality the eight residual lag correlations are
+$O(\eta)$ and the singular gap gives a coefficient pair
+within $O(\sqrt\eta)$ of $(XH,YH)$, $\deg H\le7$.
+The correlations at lags $-9,8,-7,6,-5,4,3$ are, respectively,
+\[
+\begin{gathered}
+c^2S_7,\quad b^2S_6+2abS_7,\quad
+c^2S_5+2acS_6+M_*S_7,\\
+b^2S_4+2abS_5+M_*S_6+2acS_7,\\
+c^2S_3+2acS_4+M_*S_5+2abS_6+b^2S_7,\\
+b^2S_2+2abS_3+M_*S_4+2acS_5+c^2S_6,\\
+b^2S_1+2abS_2+M_*S_3+2acS_4+c^2S_5.
+\end{gathered}
+\]
+Triangular recovery gives all seven autocorrelations
+$O(\sqrt\eta)$ and $S_0=1+O(\sqrt\eta)$.
+The exact filter parameterization, Gram repair and stability
+follow with matrices of size eight, including the earlier
+obstruction to a uniform coefficient exponent above one half.
 \end{proof}
 
 \begin{proposition}[Weighted projective-plane vertex obstruction]

@@ -1,7 +1,7 @@
 \documentclass[11pt]{article}
 % Store PDF coordinates to tenths of a point to keep the checked manuscript compact.
 \ifdefined\pdfdecimaldigits\pdfdecimaldigits=1\relax\fi
-\usepackage[margin=1in]{geometry}
+\usepackage[margin=0.90in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
 \usepackage{hyperref}
@@ -10190,7 +10190,7 @@ with $S_j=0$ for $|j|>8$. The exact lag formula is
 \]
 Taking the lags $10,-9,8,-7,6,-5,4,3$ in this order
 first recovers $b^2S_8$ and then successively
-$c^2S_7,b^2S_6,c^2S_5,b^2S_4,c^2S_3,b^2S_2,b^2S_1$
+$c^2S_7$, $b^2S_6$, $c^2S_5$, $b^2S_4$, $c^2S_3$, $b^2S_2$, and $b^2S_1$
 after subtracting already recovered terms.
 The positive leading coefficients give all eight
 correlations $O(\sqrt\eta)$, and normalization gives
@@ -10199,6 +10199,124 @@ Gram correction now use size nine. All earlier stability
 arguments and the coefficient exponent obstruction
 extend by padding.
 \end{proof}
+
+\begin{proposition}[Seventh-reference cancellation and the eleventh lag]
+\label{prop:projective-twelve-power-tests}
+The six signed penalty blocks and the low-cubic block of
+Proposition~\ref{prop:projective-eleven-power-tests} extend
+through lag eleven in a single matching. The six signed blocks
+have $U^{11}=O(s^{-2})$, the low-cubic block has
+$U^{11}=O(s^{-5/4})$, and all eighteen isolated signed tests
+through lag eleven hold. As before, the horizon is fixed.
+\end{proposition}
+\begin{proof}
+Retain the notation of Proposition~\ref{prop:projective-ten-power-tests}.
+Extend the two column projection chains by squares from $D_3$ to
+$p_4$, choosing both new centers outside the row observation
+templates and their matches outside the observation pencils.
+Dually extend the row chains by squares from $L_4$ to $k_3$,
+choosing the new lines outside the column observation pencils
+and their mates outside the column observation lines.
+Thus $u(p_4)=v(k_4)=0$ in every relevant pairing.
+
+In the earlier layers impose the additional finite exclusions
+$k_1\notin D_2$, $k_2\notin D_1$, and $p_2\notin L_2$,
+for both real and dummy chains and in all crossed pairings.
+Choose $p_3$ off both $L_1$ lines, with its mate $D_3$ outside
+the row reference pencils; choose $k_3$ outside the column base
+source lines and $L_3$ outside both $p_1$ pencils. These choices
+do not change any observation signs: a prescribed point on the
+row template still has all but finitely many available positions
+on that line, and a prescribed line in the column reference
+pencil likewise still has all but finitely many choices.
+The earlier flags can be selected first; in the seventh-only
+block where second-layer negative flags are already fixed, take
+the first centers' matched lines and the first row mates outside
+these fixed incidences. In every case the excluded lines and
+pencils are distinct from the prescribed template or pencil.
+The new ordinary source and target names are distinct from all
+earlier ones, so the bounded-overlap matching completion
+and the protected low-cubic repair apply unchanged. All the
+previous squares retain bounded-support errors.
+These reservations give $e(p_3)=d(k_3)=0$ as well as the
+earlier $e(p_2)=d(k_2)=0$.
+
+The seventh reference identity is
+\[
+ (U^7)_{RS}=(U^3)_{k_1p_1}
+ +s^{-1}\big((e^{\mathsf T}U^4)_{p_1}+(U^4d)_{k_1}\big)
+ +q^{-1}e^{\mathsf T}U^5d.
+\]
+Let $d_2$ be the bounded-support zero-sum error in the next
+column square $U^2 e_{p_1}=P e_{p_2}+s^{-1}Ud_2$,
+where $P$ is the projection onto the centered space.
+Because $k_2\notin D_1$ and $p_2\notin L_2$,
+$d_2(k_2)=0$. Consequently
+\[
+ (U^3)_{k_1p_1}
+ =U_{k_1p_2}+s^{-1}(U^2d_2)_{k_1}=O(q^{-1}).
+\]
+Indeed the first term is $O(s/n)$ since $k_1\notin D_2$;
+the row square at $k_1$ reduces the second term to
+$s^{-1}(d_2(k_2)+O(s^{-1}))$. Two further ordinary column
+squares from $p_1$ reduce $(e^{\mathsf T}U^4)_{p_1}$ to
+$e(p_3)+O(s^{-1})=O(s^{-1})$, and the row dual is identical
+with $d(k_3)=0$. The last term is $O(q^{-1})$ by contraction.
+Hence $(U^7)_{RS}=O(q^{-1})$.
+For $m=7$ in the signed observation expansion the two
+middle terms reduce by four ordinary squares to
+$u(p_4)+O(s^{-1})$ and $v(k_4)+O(s^{-1})$, both negligible.
+The bounded final term is unchanged, proving the claimed
+eleventh-power bound. Extend the two new isolated odd-lag
+tests by the ordinary/Baer construction of the earlier
+propositions, including them in the finite reservation list.
+Proposition~\ref{prop:projective-eleven-power-tests} supplies
+the low block with eight companion transports and eight
+permutation replacements. This proves simultaneous feasibility.
+\end{proof}
+
+\begin{corollary}[Twelve-power sharp leading comparison and equality]
+\label{cor:projective-twelve-power-sharp}
+The restricted worst-matching sharp leading angle coefficient
+of Corollary~\ref{cor:projective-eleven-power-sharp} extends to
+twelve consecutive powers, remaining
+$0.4602774489200824\ldots$. The constant-norm Hilbert filter has
+degree at most nine, and the Gram and coefficient stability
+orders are unchanged with ten filter coordinates. The result
+does not assert an unrestricted comparison or thirteen-power
+optimality.
+\end{corollary}
+\begin{proof}
+Substitution in the all-pass recurrence gives
+$g_{11}=\beta(-1+3\beta-3\beta^3)>0$.
+Indeed the polynomial in parentheses is positive at $0.410$
+and increasing on $[0.410,0.413]$.
+Use the same weights of the six negative penalty blocks
+and the low-cubic block, now extended through lag eleven.
+The only new dual residual is $g_{11}c_{11}$, with its
+isolated sign test, so the previous scaled upper bound and
+$O(s^{-1/4})$ error remain valid. The padded three-tap
+construction attains the limit.
+
+For near equality the uniform all-pass norm gap projects
+onto $(XH,YH)$ with $\deg H\le9$ within $O(\sqrt\eta)$,
+where $\eta=\delta+s^{-1/4}$.
+In the exact lag formula of
+Corollary~\ref{cor:projective-eleven-power-sharp},
+read the residual correlations in order
+$-11,10,-9,8,-7,6,-5,4,3$.
+The first isolates $c^2S_9$ and the remainder successively
+isolate $b^2S_8,c^2S_7,\ldots,b^2S_2,b^2S_1$
+after subtracting higher-lag autocorrelations
+(the alternating coefficients follow directly from the lag formula).
+All nine nonzero-lag autocorrelations become $O(\sqrt\eta)$;
+normalization gives $S_0=1+O(\sqrt\eta)$.
+The exact equality description and the dimension-free
+Gram correction therefore apply with a size-ten Gram matrix,
+and the coefficient exponent obstruction again follows by padding.
+\end{proof}
+
+
 
 \begin{proposition}[Weighted projective-plane vertex obstruction]
 \label{prop:median-projective-weighted}

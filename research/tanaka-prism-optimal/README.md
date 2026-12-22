@@ -27,8 +27,7 @@ the original automatic release workflow.
 - [Python verifier](verify_prism.py): 283,393 labelled and deterministic
   random trees checked independently for coverage, maximum degrees, cycle
   exclusion, single rung colour, and optimal number of classes.
-  The even-degree and exceptional cases are mathematical in this supplement,
-  not newly claimed to be Lean-formalized.
+  The original verifier checks the full range; the independent Lean extension below now also formalizes the even-degree and exceptional cases.
 
 To reproduce from the original source ZIP (SHA-256
 `f507f55dd59c71fd02fab083a81d29b7fb17a87284308d479e6dce6f9d60411f`),
@@ -42,3 +41,9 @@ lake env lean TanakaLinearArboricity/Prism.lean
 ```
 
 Also run `python3 verify_prism.py` separately.
+
+## Complete Lean extension (December 22, 2026)
+
+[PrismAll.lean](PrismAll.lean) proves `prism_exact_all` directly in the original finite graph definitions, for every nonempty finite forest, including disconnected forests and isolated vertices. If \(d\) denotes maximum degree, the minimum number of linear forests is 2 for \(d=1\), and \(\lfloor(d+2)/2floor\) otherwise. The positive even case pairs the proper edge colors on each layer and uses one additional color for the rungs. For \(d=0\), there are only rungs; for \(d=1\), an arbitrary base edge lifts to a four-cycle, which cannot be a single linear forest. The odd case uses the previously verified construction.
+
+Place both Lean files in the extracted project's `TanakaLinearArboricity/` directory and run `lake build TanakaLinearArboricity.PrismAll`, then `lake env lean TanakaLinearArboricity/PrismAll.lean`. The [axiom audit](prism-all-axioms.log) covers all six exported extension theorems; there are no additional axioms or placeholders. This is a complete formalization of the known numerical special case in the original project's definitions, not a claim of mathematical priority, a Palomar registration, or a completed DeepMind submission.

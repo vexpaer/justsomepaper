@@ -7920,6 +7920,104 @@ entries are \(c_5+O(s^{-1})\) and \(c_{-5}+O(s^{-1})\), respectively.
 Positive column normalizers do not change the signs.
 \end{proof}
 
+\begin{proposition}[Isolated oriented spikes at every even lag]
+\label{prop:projective-even-spikes}
+Fix an integer \(m\ge2\). In every sufficiently large projective
+plane of order \(q\), a single perfect incidence matching has two
+forward nonmatching incidence pairs \((i,j)\) at which the two
+oriented entries of \(U=U_0\) at lag \(2m\) are respectively
+\[
+ (1+O_m(q^{-1/2}),O_m(q^{-1/2})),\qquad
+ (O_m(q^{-1/2}),1+O_m(q^{-1/2})).
+\]
+At both pairs, every entry in both orientations at lags
+\(1,\ldots,2m-1\) is \(O_m(q^{-1/2})\).
+Consequently in the class of \(2m+1\) consecutive incidence
+powers with arbitrary unit Hilbert-valued taps and individual
+positive column normalizers, feasibility at every forward
+incidence of this matching forces
+\(c_{2m},c_{-2m}\ge-O_m(q^{-1/2})\).
+There is no square-order or subplane hypothesis.
+\end{proposition}
+
+\begin{proof}
+A directed step from a flag \(x\) to a different flag \(y\)
+can be prescribed whenever the point \(p_x\) is not on the
+line \(L_y\) of the flag \(y\). Join all points of \(L_y\)
+to \(p_x\) and prescribe those matches. Omitting a bounded
+number of conflicts with other finitely many such projections
+and reserved flags gives \((N^2)_{xy}=q+O_m(1)\).
+More explicitly, if \(\ell=q+1-(N^2)_{xy}\) is the number
+of missing paths, using \(NN^{\mathsf T}=qI+J\) and
+\(P=I-J/n\) gives the exact identity
+\[
+ \|e_x^{\mathsf T}U^2-e_y^{\mathsf T}P\|_2^2
+       =2\ell/q .
+\]
+Here \((U^2)_{xy}=((N^2)_{xy}-(q+1)^2/n)/q\)
+and both row vectors have squared norm \(1-1/n\).
+In particular each prescribed step acts as a row displacement
+with error \(O_m(q^{-1/2})\).
+
+For the first probe reserve a nonmatching forward pair
+\((a,b)\) with \(p_a\in L_b\), \(p_b\notin L_a\).
+Prescribe a chain of \(m\) such steps
+\[
+ r_0=a,\quad r_1,\ldots,r_{m-1},\quad r_m=b,
+\]
+whose intermediate flags are distinct from both endpoints.
+This is possible despite the observed forward incidence
+because \(m\ge2\): choose every intermediate point off
+\(L_b\), and its assigned incident line avoiding the preceding
+point. Prescribe a second, disjoint-interior chain of \(m\)
+steps \(t_0=b,t_1,\ldots,t_m\) with all new flags different
+from every flag in the first chain (and hence \(t_m\ne a\)).
+Choose their assigned lines off the respective predecessor
+points. The second probe uses the same two chains but starts
+the first chain at its observed \(b\) and ends it at its
+observed \(a\); start the second chain at \(a\).
+All flags of the two systems are disjoint.
+
+For fixed \(m\), the choices are possible in all sufficiently
+large planes: choosing an intermediate point excludes a line
+and finitely many points, and choosing an incident line excludes
+at most one line through its predecessor and finitely many
+reserved lines. The forward pairs can be chosen before the
+intermediates by choosing distinct points on a fresh line
+and assigning the first point a line not through the second.
+Every input support line of a projection is distinct, and every
+output pencil has a distinct center. Their pairwise intersections
+on either side have size at most one, so reserving the flags
+first costs only \(O_m(1)\) omitted proposals per package.
+Every supporting line and every center has been matched:
+each remaining point or line therefore loses only \(O_m(1)\)
+incident choices. The residual balanced graph has minimum degree
+\(q-O_m(1)\); the common-neighbor Hall argument of
+Proposition~\ref{prop:projective-quartic-flags} completes
+all packages in one perfect matching.
+
+For a chain of \(m\) prescribed steps, iterating the norm
+estimate and using \(\|U\|=1\) gives
+\[
+ e_{r_0}^{\mathsf T}U^{2h}=e_{r_h}^{\mathsf T}P+
+ O_{\ell^2,m}(q^{-1/2}),\qquad 1\le h\le m,
+\]
+and the analogous identity with \(e_{r_h}^{\mathsf T}U\)
+at lag \(2h+1\). Centered entries of \(P\) off its diagonal
+are \(-1/n\), and every entry of \(U\) is
+\(O(q^{-1/2})\). Thus all smaller lags at the endpoint of
+the first chain are small, and at lag \(2m\) its entry is
+\(1-1/n+O_m(q^{-1/2})\). The second chain gives small entries
+at the reverse pair for every lag through \(2m\), since none
+of its new flags equals the opposite endpoint. Interchanging
+the observation orientation in the second probe supplies the
+other spike. Every tap cross-correlation has modulus at most
+one by Cauchy--Schwarz, so the two unnormalized cross Gram
+entries are \(c_{2m}+O_m(q^{-1/2})\) and
+\(c_{-2m}+O_m(q^{-1/2})\); their signs are unchanged by
+positive normalizers.
+\end{proof}
+
 \begin{proposition}[Weighted projective-plane vertex obstruction]
 \label{prop:median-projective-weighted}
 Let the link be the incidence graph of any projective plane

@@ -196,3 +196,5 @@ The signed fifth-power fixture extends the existing incidence-power comparison i
 The normalized fifth-lag response couples the previous one-sided fifth entry to both diagonal responses using two additional frozen pencil packages and targeted two-step deletions. It does not imply an absolute six-power constraint or an unrestricted comparison.
 
 The fifth-spike sign test combines a concentrated second-power row with a Baer cubic splice, plus thinner projection probes in the opposite direction. It yields simultaneous fifth-lag signs but does not settle a six-power comparison or broader rank question.
+
+The even-lag chain argument extends the earlier prescribed quartic patterns to arbitrary fixed even lag, with both observed orientations isolated in a single matching and quantitative errors from the exact row-norm identity. It is a restriction on the incidence-power Gram ansatz, not a new tensor rank theorem or a general Euclidean comparison. No external first-priority claim is added.

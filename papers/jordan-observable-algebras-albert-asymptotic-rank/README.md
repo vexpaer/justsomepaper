@@ -58,3 +58,5 @@ A pair of exact near-pencil substitutions gives a negative oriented fifth-power 
 The fifth-power test now also controls the reverse orientation and both independently normalized matched columns across two completions. It gives an exact leading response matrix, not the full six-power optimum. [Exact replay](verify_projective_fifth_response.py).
 
 A single perfect matching now isolates both oriented positive fifth-power spikes, with all shorter lags small at the two test incidences. This forces the two fifth-lag signs in a six-power stencil, not the optimal six-power threshold. [Exact replay](verify_projective_fifth_spikes.py).
+
+For every fixed even lag at least four, two projection chains now force isolated opposite-oriented unit spikes in one perfect matching of every sufficiently large projective plane. All smaller lags vanish asymptotically at these probes; the largest even tap coefficients must be asymptotically nonnegative. No Baer subplane is required. [Exact prime-order replay](verify_projective_even_spikes.py) tests lags four, six and eight. The higher-power optimum and unrestricted comparison remain open.

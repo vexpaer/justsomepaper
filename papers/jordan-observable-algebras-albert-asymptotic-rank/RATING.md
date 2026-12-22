@@ -170,3 +170,5 @@ Reassessed after proving a negative oriented fifth-power entry with low cubic an
 Reassessed after determining the joint oriented and individually normalized first-order response to a single fifth-lag switch. This remains within the incidence-column method with no new rank or formalization claim. Six anchors under v1.3 remain **E / 82** (22/20/14/15/6/5).
 
 Reassessed after proving a simultaneous fifth-lag sign test at two actual forward incidences. It applies to the six-power incidence ansatz without settling its optimum or adding rank or Lean evidence. Six v1.3 anchors remain **E / 82** (22/20/14/15/6/5).
+
+Reassessed after the arbitrary fixed even-lag isolated spike construction: this extends the incidence-power ansatz obstruction without settling the higher-power optimum or giving a new rank or Lean result. The six v1.3 anchors and counts remain **E / 82** (22/20/14/15/6/5). [Exact replay](verify_projective_even_spikes.py).

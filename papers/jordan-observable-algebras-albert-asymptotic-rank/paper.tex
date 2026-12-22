@@ -7686,6 +7686,125 @@ centered \((U^2)_{zw}=O(q^{-1})\) or \(1+O(q^{-1})\),
 respectively. This proves the signed claim.
 \end{proof}
 
+\begin{proposition}[Joint oriented fifth-lag and normalization response]
+\label{prop:projective-fifth-response}
+In any sufficiently large finite projective plane there are two
+perfect incidence matchings with the same forward incidence flags
+\(i,j\) of Proposition~\ref{prop:projective-negative-fifth}. In the
+\(2\)-by-\(2\) block indexed by these flags their first three
+centered powers agree exactly, their quartic difference is
+\(O(q^{-1})\), and their fifth-power difference, high two-step
+minus low two-step in the construction of that proposition, is
+\[
+ \frac{1}{\sqrt q}
+   \begin{pmatrix}1&-2\\0&1\end{pmatrix}+O(q^{-1}).
+\]
+Consequently for unit tap vectors \(x=(x_0,\dots,x_5)\),
+\(y=(y_0,\dots,y_5)\) in any common real Hilbert space, set
+\(c_h=\sum_{b-a=h}\langle x_a,y_b\rangle\),
+\(r_x=\langle x_0,x_5\rangle\) and \(r_y=\langle y_0,y_5\rangle\).
+For separately unit-normalized columns
+\(\sum_a U_0^a e_k\otimes x_a\) and
+\(\sum_b U_0^b e_l\otimes y_b\) (with \(U_0^0=P\)), the resulting
+cross-Gram response on the same block is
+\[
+ \frac1{\sqrt q}
+ \begin{pmatrix}
+ c_5+c_{-5}-c_0(r_x+r_y)&-2c_5\\
+ -2c_{-5}&c_5+c_{-5}-c_0(r_x+r_y)
+ \end{pmatrix}+O(q^{-1}).
+\]
+The error is uniform in the tap vectors and their Hilbert dimension.
+This compares two completions; it does not assert the two
+absolute blocks are unconstrained or settle the six-power optimum.
+\end{proposition}
+
+\begin{proof}
+Keep the flags and exact substitutions of
+Proposition~\ref{prop:projective-negative-fifth}, with lines
+\(A,B,C,D\) and points \(p_i,p_j,p_z,p_w\). Before the optional
+high two-step package, choose another line \(E\) not through any of
+these four points, a flag \((p_{z'},E)\), a point \(p_{w'}\)
+outside the five lines, and a line \(F\) through \(p_{w'}\)
+avoiding the five earlier points. Reserve \((p_{w'},F)\).
+Project points of \(E\) to the pencil at \(p_j\), and points of
+\(A\) to the pencil at \(p_{w'}\), by joining to the respective
+centers. Only boundedly many proposals collide with the existing
+reservations or each other, by single intersections of source lines
+and of destination pencils. Assign the boundedly many missing
+lines of the pencil at \(p_j\) to unused points; none is an
+exhausted source line, because \(B,C,D\) through \(p_j\) were already
+reserved, and \(A,E,F\) avoid \(p_j\). Each missing line therefore
+has only boundedly many used points. Then assign each remaining
+point of \(A\) to an unused incident line. No such point is a
+center of the used pencils (\(p_i,p_w\) are already assigned,
+and \(p_j,p_{w'}\) are off \(A\)). These repairs cost only a
+bounded number of further reservations.
+
+For an observation row \(r\in\{i,j\}\), the preimage of its
+entire pencil is now fixed and differs in boundedly many points
+from its reference line \(C\) or \(E\), with label
+\(R_i=z,R_j=z'\). Write \(u_r\) for this signed difference as a
+point vector. For an observation column \(t\in\{i,j\}\), the
+image of its full line is fixed and differs in boundedly many lines
+from its reference pencil, centered at \(S_i=w',S_j=w\).
+Write \(v_t\) for that signed difference as a line vector, using
+matched point indices when inserting it in a matrix expression.
+These vectors have bounded norm, even when some of their line
+labels vary with completion. The repeated square identities give
+\[
+ e_r^{\mathsf T}U^2=e_{R_r}^{\mathsf T}P+s^{-1}u_r^{\mathsf T}U,
+ \qquad U^2e_t=Pe_{S_t}+s^{-1}Uv_t .
+\]
+In the fifth-power product, the leading term \(U_{R_r,S_t}\)
+is fixed, and the two middle terms are
+\(s^{-1}(u_r^{\mathsf T}U^2)_{S_t}\) and
+\(s^{-1}(U^2v_t)_{R_r}\). The remaining term is bounded in
+absolute value by \(O(q^{-1})\).
+
+The two-step entries in these middle terms can all be indexed by
+their physical row point and column line rather than by moving
+matched labels. For each such point--line test other than
+\((p_z,D)\), forbid every remaining incident assignment from a
+point on its test line to a line through its test point, except
+at the test point itself and the test line itself. These exceptions
+each cost at most one realized path. Each prohibition deletes at
+most one edge at any remaining vertex. In the high completion first
+add the projection \(D\) to the pencil at \(p_z\); this supplies
+\(q+O(1)\) matches for \((p_z,D)\) and changes all other listed
+counts by at most a bounded number, since either input line or
+output pencil differs. In the low completion also forbid the test
+\((p_z,D)\). Hall completes both matchings as before; all fixed
+packages before this choice count equally in both. Thus the
+two-step change is \(1+O(q^{-1})\) at \((p_z,D)\) and
+\(O(q^{-1})\) at the other tested entries of \(U^2\).
+
+Here \(u_i(p_z)=-1\), \(v_j(D)=-1\) from the original two
+substitutions. Also \(u_j(p_z)=1\), since \(p_z\notin E\) but
+its fixed assigned line \(C\) is through \(p_j\);
+\(v_i(D)=1\), since \(p_w\) on \(A\) maps to \(D\) and
+\(p_{w'}\notin D\). These are exactly the coefficients of the
+changing two-step entry in the two middle terms, yielding the
+displayed fifth response. The first two powers on the block are
+fixed by the flags and full pencil preimages. The third raw entry
+counts incidences between that fixed preimage and the corresponding
+fixed line image, so is fixed too. The quartic is a product of the
+two displayed square identities: the reference centers are all
+distinct, the terms linear in a defect are \(O(q^{-1})\) since
+each incidence entry is \(O(s^{-1})\), and the bilinear term is
+\(O(q^{-1})\) by the norm bound. Thus every nonconstant power
+through five is \(O(s^{-1})\) on this block in either completion.
+
+The unnormalized cross Gram is \(c_0P+\sum_{h>0}
+(c_h U^h+c_{-h}(U^h)^{\mathsf T})\); its leading term on the
+two flagged diagonals is \(c_0\) and off the diagonal is zero.
+The two squared norm responses at either flag are
+\(2r_x/s+O(q^{-1})\), \(2r_y/s+O(q^{-1})\), respectively,
+and the unperturbed norms are \(1+O(s^{-1})\). Expanding the
+division by the product of the norms therefore gives the final
+matrix, with the indicated uniform error.
+\end{proof}
+
 \begin{proposition}[Weighted projective-plane vertex obstruction]
 \label{prop:median-projective-weighted}
 Let the link be the incidence graph of any projective plane

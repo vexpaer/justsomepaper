@@ -192,3 +192,5 @@ The five-power equality and stability theorem uses the preceding finite-section 
 The six-coordinate fixed-side obstruction solves a finite coefficient relaxation using orthogonal projection and explicit positive multipliers. It isolates a missing fifth-lag comparison, not a six-power geometric counterexample or a tensor-rank result.
 
 The signed fifth-power fixture extends the existing incidence-power comparison internally: a single substitution on each side produces an exact term −2(U²)zw/√q on the original forward incidence. The construction does not establish the joint reverse/normalization test or a six-power sharp coefficient.
+
+The normalized fifth-lag response couples the previous one-sided fifth entry to both diagonal responses using two additional frozen pencil packages and targeted two-step deletions. It does not imply an absolute six-power constraint or an unrestricted comparison.

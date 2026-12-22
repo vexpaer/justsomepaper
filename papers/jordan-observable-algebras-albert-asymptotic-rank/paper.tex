@@ -10545,6 +10545,137 @@ Finally $\beta-\zeta=2\beta^2+\beta^3-\beta^4>0.37$
 by outward substitution of the same rational endpoints.
 \end{proof}
 
+\begin{proposition}[Thirteenth-lag extension with ninth-reference cancellation]
+\label{prop:projective-fourteen-power-tests}
+For all sufficiently large square Desarguesian orders, the eight
+signed blocks of Proposition~\ref{prop:projective-thirteen-power-tests}
+extend through lag thirteen, with the new block negligible at the
+leading scale. More precisely it is $O(s^{-2})$ on the six ordinary
+blocks and $O(s^{-3/2})$ on the joint fifth/twelfth blocks.
+The doubly low cubic construction through lag thirteen and all
+twenty-two isolated oriented sign tests coexist in the same matching.
+\end{proposition}
+\begin{proof}
+Extend every ordinary column and row chain by a fifth square, with
+distinct terminal flags $p_5,k_5$ having zero observation values.
+This is done also on the dummy column and row chains in each joint
+fifth/twelfth block, but not after its real cubic splice.
+Retain all reservations for the first eight reference powers.
+For a fixed reference pair use the first two ordinary square identities
+\[
+ \begin{aligned}
+ U^2e_S&=Pe_{p_1}+s^{-1}Ud,&
+ e_R^{\mathsf T}U^2&=e_{k_1}^{\mathsf T}P+s^{-1}e^{\mathsf T}U,\\
+ U^2e_{p_1}&=Pe_{p_2}+s^{-1}Ud_2,&
+ e_{k_1}^{\mathsf T}U^2&=e_{k_2}^{\mathsf T}P+s^{-1}e_2^{\mathsf T}U .
+ \end{aligned}
+\]
+All four defect vectors have bounded support, bounded entries and
+zero sum. The additional reservations are $k_2$ off the line
+matched to $p_2$, $p_3$ off the second row template and its matched
+line outside the pencil centered at $k_1$, and, dually, $k_3$
+off the line matched to $p_1$ with its matched line outside the
+pencil at $p_2$. Thus $e_2(p_3)=d_2(k_3)=0$.
+Select the old ordinary fourth flags with $e(p_4)=d(k_4)=0$:
+the points are off the original row templates and their matches
+outside the original row pencils, and the dual flags obey the
+corresponding column exclusions. These are finitely many further
+off-line and off-pencil exclusions on unnamed flags. On a
+prescribed line (respectively pencil) each excludes at most one
+point (respectively line), since the line and pencil names are
+distinct from those prescribing that flag. This is the same
+bounded-overlap reservation procedure as for the seventh and
+eighth references; the real cubic endpoints retain their original
+Baer and negative-observation choices. In the old blocks the
+additional fifth ordinary pairs have distinct source and target
+flags and zero observations. The number of ordinary packages is
+still fixed, so freeze them before the four new-splice packages;
+their bounded-support errors and the $O(s^{-1/2})$ norm error of
+each cubic splice are unchanged by the protected completion.
+
+The exact ninth reference expansion is
+\[
+ (U^9)_{RS}=(U^5)_{k_1p_1}
+ +s^{-1}\big((e^{\mathsf T}U^6)_{p_1}+(U^6d)_{k_1}\big)
+ +q^{-1}e^{\mathsf T}U^7d .
+\]
+Expanding the central fifth power with the second-layer identities gives
+\[
+ (U^5)_{k_1p_1}=U_{k_2p_2}
+ +s^{-1}\big((e_2^{\mathsf T}U^2)_{p_2}+(U^2d_2)_{k_2}\big)
+ +q^{-1}e_2^{\mathsf T}U^3d_2.
+\]
+The nonincidence reservation gives $U_{k_2p_2}=O(s^{-3})$.
+The third ordinary squares and the zero values $e_2(p_3)$ and
+$d_2(k_3)$ give $O(s^{-1})$ for both middle numerators,
+so the fifth-power central term is $O(q^{-1})$.
+For the outer sixth powers, two ordinary squares reduce
+$U^6e_{p_1}$ to $U^2e_{p_3}+O(s^{-1})$ and similarly on
+the row side. On ordinary chains the next square uses the
+zero values $e(p_4),d(k_4)$, so these pairings are $O(s^{-1})$.
+On a real cubic-splice chain
+$U^2e_{p_3}=U^{\mathsf T}e_{x_4}+O(s^{-1/2})$ on the
+centered space; the row dual is identical. The bounded support of
+the defect vectors then gives $O(s^{-1/2})$ for the corresponding
+pairings. All last terms are $O(q^{-1})$ by norm contraction.
+The ninth reference is thus $O(q^{-1})$ in the ordinary case
+and $O(s^{-3/2})$ in the splice case.
+
+For the observation expansion with $m=9$, five ordinary squares
+reduce $U^{10}e_S$ to $Pe_{p_5}+O(s^{-1})$, whose zero-sum
+observation pairing is $O(s^{-1})$. On the real splice chain
+the first three squares and the cubic reduce $U^9e_S$ to
+$Pe_{x_4}+O(s^{-1/2})$, hence $U^{10}e_S$ to
+$Ue_{x_4}+O(s^{-1/2})$. The latter has observation pairing
+$O(s^{-1/2})$ because the observation vector has bounded support.
+The row-side calculation gives the same estimates. The exact
+observation expansion gives the asserted thirteenth-lag error.
+The low construction uses ten companion transports and ten
+permutation factors in its double-short term; the fixed-horizon
+estimate of Proposition~\ref{prop:projective-eleven-power-tests}
+applies. In the ten-factor telescope one can alternate from
+the two ends, so an adjacent protected seed on at least one
+side has two through five incidences at every inner
+replacement. The odd-chain sign construction extends to lag
+thirteen, in both directions, by choosing two additional
+Baer classes before the same fixed-horizon repair.
+\end{proof}
+
+\begin{corollary}[Fourteen-power sharp leading comparison and equality]
+\label{cor:projective-fourteen-power-sharp}
+The restricted worst-matching sharp leading angle coefficient
+extends to fourteen consecutive powers, remaining
+$0.4602774489200824\ldots$. The constant-norm Hilbert filter
+has degree at most eleven and the Gram and coefficient stability
+orders remain valid with twelve filter coordinates.
+No unrestricted comparison or higher-power optimum is asserted.
+\end{corollary}
+\begin{proof}
+The recurrence gives
+\[
+ g_{13}=\beta(\beta^5+2\beta^4-5\beta^3-2\beta^2+4\beta-1)>0.
+\]
+Indeed the polynomial at every $0.410<\beta<0.413$ is greater
+than $0.410^5+2(0.410)^4-5(0.413)^3-2(0.413)^2+
+4(0.410)-1>0$.
+All eight penalty blocks and the low block have the same leading
+values on the previous lags and are negligible at the new lag
+by the preceding proposition. The only additional dual residual
+is $g_{13}c_{13}$, nonnegative by the new sign probes.
+The existing dual and the padded three-tap example give the
+same sharp coefficient at the same scaled error order.
+For near equality the singular gap gives distance
+$O(\sqrt\eta)$ from $(XH,YH)$ with $\deg H\le11$.
+The residual lags in the order
+$13,-12,11,10,-9,8,-7,6,-5,4,3$
+first isolate $b^2 S_{11}$, then $c^2S_{10}$ and successively
+the previous autocorrelations after higher ones are subtracted.
+Normalization gives $S_0=1+O(\sqrt\eta)$; all nonzero
+autocorrelations are $O(\sqrt\eta)$. The same positive Gram
+repair and Hilbert factorization establish the stability
+orders with twelve coordinates.
+\end{proof}
+
 \begin{proposition}[Weighted projective-plane vertex obstruction]
 \label{prop:median-projective-weighted}
 Let the link be the incidence graph of any projective plane

@@ -8789,6 +8789,336 @@ construction extended by zero taps. The angle conclusion
 then follows by the conversion in the four-power comparison.
 \end{proof}
 
+\begin{proposition}[Displaced fifth-lag penalties with negligible sixth lags]
+\label{prop:projective-displaced-fifth}
+For every sufficiently large finite projective plane of order
+\(q=s^2\) (no assumption that \(s\) is integral is needed here),
+one incidence matching realizes two observation blocks as in
+Proposition~\ref{prop:projective-absolute-fifth-signs}, with
+the same leading first and cubic matrices, and with
+\[
+ U^2,U^4,U^6=O(q^{-1}),\qquad
+ U^5=s^{-1}\begin{pmatrix}0&-2\\0&0\end{pmatrix}+O(q^{-1})
+\]
+in both blocks. These are restrictions of the actual centered
+powers. The two blocks and all fixed-length isolated oriented
+sign probes can be combined on sufficiently large square
+Desarguesian orders. In particular, admitting the sixth lag
+does not remove either of the two absolute fifth penalties.
+\end{proposition}
+\begin{proof}
+Use the two observation geometries, auxiliary flags and four
+ordinary projection packages of
+Proposition~\ref{prop:projective-absolute-fifth-signs}.
+Retain its notation \(A,B,C,D,E,F\) for the six flag lines,
+\(i,j,z,w,z',w'\) for their respective points (with the
+same associations as in that proof). The row reference flags
+are \(R_i=z,R_j=z'\); the column reference flags are
+\(S_i=w',S_j=w\). We displace the two negative defects
+away from the reference point and reference line.
+
+Before installing any packages, choose a point \(x\) on
+\(C\) outside the other named lines and flag points;
+reserve its match to a line through \(x\) not belonging
+to either observation pencil. Choose a line \(L_y\) in
+the pencil at \(p_w\), distinct from all named lines and
+not in the pencil at \(p_{w'}\); also require that it
+avoid \(p_z,p_{z'}\). Reserve its match at a point
+outside both observation lines. Choose a further point
+\(x'\) outside \(C,E,D,F\), reserving its match outside
+both observation pencils, and a further line \(L'\)
+outside both reference pencils and all named lines and
+avoiding \(p_z,p_{z'}\), reserving its match outside
+both observation lines. All the new flag points and
+lines can be chosen distinct from every previously
+named flag point and line. These requirements forbid
+only finitely many points or lines in a pencil or
+on a line. When the construction is coupled to
+Baer packages, require all these support lines and
+centers exterior to their finitely many planes;
+then at most \(O(s)\) further choices are excluded
+on an ordinary line or pencil.
+
+Install and repair the four ordinary packages exactly
+as before, filling the two observation pencils and
+the two observation lines completely. Write \(u_r,v_t\)
+for their exact signed preimage and image errors, with
+line labels identified with their matched point labels.
+The reservations guarantee, independently of all repairs,
+\[
+ (u_i(x),u_j(x))=(-1,0),\quad
+ (v_i(L_y),v_j(L_y))=(0,-1),\quad
+ u_r(x')=v_t(L')=0.
+\]
+They also leave the former values
+\(u_i(p_w)=u_i(p_{w'})=u_j(p_{w'})=0\),
+\(u_j(p_w)=1\) unchanged. The errors have bounded
+support and zero sum.
+
+Instead of the old high projection from \(D\) to
+the pencil at \(p_z\), prescribe the following four
+projections (the arrow goes from the physical source
+line to its output pencil center):
+\[
+ D\longrightarrow x,\qquad F\longrightarrow x',
+ \qquad L_y\longrightarrow p_z,\qquad
+ L'\longrightarrow p_{z'}.
+\]
+All four source lines are distinct from the original
+ordinary source lines, and their centers distinct from
+the original observation and reference output centers.
+No center lies on the associated source line. Thus
+each projection is an incidence bijection from the
+line's points to the pencil, losing at most boundedly
+many proposals to earlier reservations and the other
+packages. Freeze these new projections. The four
+physical high square tests are exactly the indicated
+(center, source line) pairs. In the other system choose
+all physical centers and lines distinct from these.
+
+Forbid all remaining physical square tests in
+\((u_r^{\mathsf T}U^2)_{S_t}\),
+\((U^2 v_t)_{R_r}\), and \((U^2)_{R_r,S_t}\).
+Also forbid those in \((u_r^{\mathsf T}U^2)_t\)
+except the original two projections from the observation
+lines \(A,B\) to the pencils \(p_{w'},p_w\).
+In each case retain the fixed matches and allow the
+one exceptional point or line of the physical test,
+as in Proposition~\ref{prop:projective-absolute-fifth-signs}.
+The zero values above exclude the two irrelevant new
+high tests from the nonzero error terms. All low tests
+have only boundedly many paths among the frozen matches:
+each projected source line or output pencil is distinct
+from at least one of the two physical test supports,
+so there is at most one overlapping path per package,
+and the bounded repairs and fixed flags add only boundedly
+many paths. No low test is an intentionally high test.
+Each test removes at most one edge per residual vertex.
+The same bounded-intersection argument in the absolute
+fifth-penalty proof permits the sign packages for any
+fixed maximum lag, with their ordinary supports distinct
+from the new centers and lines and with their Baer supports
+exterior to them. The unmatched graph has minimum degree
+\(q-O(s)\) and has a perfect matching by the earlier
+Hall estimate. In particular the four new projections
+are compatible with the isolated tests, including lag six.
+
+For every observation block the two vector identities from
+the preceding absolute fifth proof remain exact. For any
+\(m\ge1\) they give
+\[
+ (U^{m+4})_{rt}=(U^m)_{R_r,S_t}
+  +s^{-1}\big((u_r^{\mathsf T}U^{m+1})_{S_t}
+                 +(U^{m+1}v_t)_{R_r}\big)
+  +q^{-1}u_r^{\mathsf T}U^{m+2}v_t .
+\]
+At \(m=1\), the first term is \(O(q^{-3/2})\),
+the two middle terms have leading coefficient \(-1\)
+each at \((i,j)\), and all other leading coefficients
+vanish. This proves the asserted fifth matrix; the last
+term is \(O(q^{-1})\) by the centered contraction bound.
+
+For \(m=2\), all reference square entries in the first
+term are low by the imposed tests. Unlike the original
+fifth-penalty construction, the physical source lines
+of both reference columns are now almost entirely matched
+to a single pencil, and both reference row pencils are
+almost entirely matched from a single line.
+For any other flag \(a\), the raw cubic entry to either
+reference column is the incidence count between the
+preimage of the pencil at \(a\) (\(q+1\) points)
+and the image of the reference source line (a pencil
+up to boundedly many lines). The count is \(O(q)\):
+each point except the center lies on just one
+pencil line, the center lies on \(q+1\), and each
+exceptional line adds at most \(q+1\).
+By the dual argument the cubic entries from
+either reference row to any flag are also \(O(q)\)
+before centering. Subtracting \((q+1)^3/n=O(q)\)
+and dividing by \(s^3\) yields \(O(s^{-1})\) uniformly
+on all four relevant rows and columns of the
+centered cubic. Hence both middle terms at \(m=2\)
+are \(O(q^{-1})\) including their prefactor,
+and the last term is \(O(q^{-1})\).
+This proves the sixth estimate.
+The first and cubic leading matrices are unchanged:
+in the cubic row identity the only leading term
+from the reference point is the \((i,i)\) incidence
+\(p_z\in A\), and the error contributions come
+only from \(u_j(p_w)=1\), all other cubic tests
+being low. As before the distinct reference flags
+and bounded errors give the two square and quartic
+estimates. This completes the joint block calculation.
+\end{proof}
+
+\begin{proposition}[Doubly low cubic test through the sixth lag]
+\label{prop:projective-low-cubic-six}
+The matching of Proposition~\ref{prop:projective-low-cubic-five}
+can instead be chosen with
+\[
+ (U^4)_{rt},(U^5)_{rt},(U^6)_{rt}=O(s^{-3/2})
+ \qquad(r,t\in\{i,j\}),
+\]
+with its same first, second, and cubic estimates, together
+with the two displaced fifth blocks of
+Proposition~\ref{prop:projective-displaced-fifth} and
+the eight signed isolated tests for \(H=6\).
+\end{proposition}
+\begin{proof}
+We give the additional short-pairing estimate and
+class transport, keeping the prior notation.
+Choose the seed \(P_0\) to be an incidence matching
+induced by a Singer cycle~\cite{Singer1938}: index points and lines
+by the same cyclic group of size \(n\), each index
+obtained by the same power of the Singer generator
+from an incident point--line pair. Then \(P_0\)
+matches equal indices. The incidence matrix is a
+circulant with a perfect difference set of size
+\(q+1\), since distinct points lie on just one line.
+Every group element has at most two ordered
+representations as a sum of two difference-set
+elements: equality of two sums gives equality
+of nonzero ordered differences, so the unordered
+pairs coincide. Consequently the centered
+double-incidence matrix obeys the entrywise bound
+\[
+ \left|(WP_0W)_{ab}\right|
+ \le {2+(q+1)^2/n\over q}=O(q^{-1}).
+\]
+The formula follows by expanding the centered
+circulant product, subtracting its constant
+matrix \((q+1)^2J/n\). The same estimate holds
+with any cyclic index shift of the seed.
+
+For the short subline and subpencil vectors
+\(a_r=W^{\mathsf T}h_{H_r}, b_t=Wk_{K_t}\),
+the earlier covariance proof also applies to the
+four additional forms
+\[
+ a_r^{\mathsf T}P_0WP_0WP_0 b_t.
+\]
+Their line test vectors have norm at most
+\(\sqrt{s+1}\), so all twelve seed forms can be
+made \(O(1)\) with the same bounded-intersection
+requirements. After changing \(O(q)\) assignments
+of the seed, replacing the outer permutations
+one at a time costs \(O(\sqrt s)\):
+the short endpoint vectors restricted to the
+changed coordinates have norm \(O(1)\), and
+all intervening maps contract. The remaining
+middle replacement is
+\[
+ a_r^{\mathsf T}P_0W(P_f-P_0)WP_0 b_t .
+\]
+The two vectors adjacent to the middle difference
+have every coordinate \(O((s+1)/q)=O(1/s)\),
+by the centered double-incidence bound and
+\(a_r=W^{\mathsf T}h_{H_r}, b_t=Wk_{K_t}\);
+constant components of the indicators vanish.
+Their restrictions to the changed coordinates
+of both types therefore have norm \(O(1)\).
+This term is \(O(1)\). More explicitly one can
+first replace the left endpoint permutation, then
+the right endpoint permutation, leaving both
+outer factors equal to the seed for the middle
+replacement. Thus for the actual repaired matching
+\[
+ h_{H_r}^{\mathsf T}U^4g_{K_t}=O(\sqrt s).
+\]
+
+Extend each chain of class transports in the
+earlier low-cubic proof by one additional distinct
+class in its Singer partition:
+\[
+ V'_r\longrightarrow V_r\longrightarrow X_r\longrightarrow B_r,
+ \qquad C_t\longrightarrow Y_t\longrightarrow Z_t\longrightarrow Z'_t .
+\]
+The fixed number of additional classes still has
+bounded cross-chain intersections by the same
+partition averaging, and the same within-chain
+disjointness. Choose the flags exterior to them
+and couple the new displaced fifth blocks and
+all eight sign tests. The proof of the bounded
+seed repair remains valid: the new packages have
+ordinary or Baer supports of exactly the same types,
+all low tests have bounded residual degree, and
+there are only finitely many additional supports.
+Every altered endpoint belongs to a set of size
+\(O(q)\).
+
+The first, second, third, fourth and fifth estimates
+are unchanged. For the sixth, use
+\[
+ (U^6)_{rt}=q^{-1}(h_{B_r}-h_{H_r}+e_r)^{\mathsf T}
+         U^4(g_{C_t}-g_{K_t}+d_t).
+\]
+All class relations below allow bounded signed
+indicator errors as before. The full-class term
+reduces by two left and two right class moves to
+\[
+ h_{B_r}^{\mathsf T}U^4g_{C_t}
+       =h_{V_r}^{\mathsf T}h_{Y_t}+O(1)=O(1).
+\]
+For example an error left after the first left
+move is paired against \(U^3g_{C_t}\), which
+has bounded indicator entries plus a bounded norm
+error by the right transports; each remaining
+single error is treated by a corresponding
+shorter chain of intact moves on the other side.
+The single-short terms reduce to
+\(h_{H_r}^{\mathsf T}h_{Z'_t}\) and
+\(g_{V'_r}^{\mathsf T}g_{K_t}\), up to
+\(O(\sqrt s)\). Both indicated pairings are
+bounded by the plane intersections. Replacing a
+short vector by \(e_r\) or \(d_t\) makes the
+single-class error bounded, and pairing two
+short-vector errors costs at most \(O(\sqrt s)\).
+The double-short term is the new estimate just
+proved. Division by \(q\) proves the asserted
+sixth bound in one common matching.
+\end{proof}
+
+\begin{corollary}[Seven-power sharp leading incidence comparison]
+\label{cor:projective-seven-power-sharp}
+For the same matching target and scope as
+Corollary~\ref{cor:projective-four-term-sharp},
+allowing seven consecutive powers still gives
+optimal worst-matching leading forward coefficient
+\(2a_*b_*\) along square Desarguesian orders.
+Both coefficient vectors may be Hilbert-valued, with
+separate positive column normalizations.
+The leading angle coefficient remains
+\(0.4602774489200824\ldots\).
+This does not determine the eight-power or unrestricted
+Gram optimum.
+\end{corollary}
+\begin{proof}
+Use the joint matching of the last proposition.
+Unit tap norms and the diagonal estimates give
+the three forward bounds of the six-power proof,
+now with negligible additional sixth-lag terms;
+the signed isolated tests also give
+\(c_{\pm6}\ge-O(s^{-1/2})\). The same convex
+combination proves
+\[
+ sF\le c_1-(1-\beta)(c_3+c_{-3})
+                 -\beta(c_5+c_{-5})+O(s^{-1/2}).
+\]
+The recurrence from Corollary~\ref{cor:projective-all-pass}
+has next coefficient
+\(g_6=\gamma(1-\beta)>0\), where
+\(\gamma=\beta a_*/b_*\) and \(\beta=c_*/b_*<1/2\).
+Thus the seven-coordinate all-pass dual has exactly
+the same residual nonnegative lag multipliers
+as the six-coordinate proof, plus \(g_6c_6\ge
+-O(s^{-1/2})\). Its norm remains \(\lambda\).
+Together with \(c_0\ge M_*-O(s^{-1})\) this gives
+\(sF\le\lambda-tM_*+O(s^{-1/2})=2a_*b_*+O(s^{-1/2})\).
+The padded uniform three-power construction attains
+the lower bound and the same angle conversion applies.
+\end{proof}
+
+
 \begin{proposition}[Weighted projective-plane vertex obstruction]
 \label{prop:median-projective-weighted}
 Let the link be the incidence graph of any projective plane
@@ -9534,6 +9864,7 @@ The script \texttt{verify\_hybrid\_stabilizers.py} checks the volume factorizati
 The script \texttt{verify\_strengthened.py} bounds logarithms by rational intervals and checks the four nested witnesses and dimensional comparisons exactly. The original octonion and Clifford numerical diagnostics are retained in \texttt{verify\_round17.py}; their previous numerical bounds are superseded. No Lean formalization is claimed.
 
 \begin{thebibliography}{99}
+\bibitem{Singer1938} J. Singer, A theorem in finite projective geometry and some applications to number theory, Trans. Amer. Math. Soc. 43 (1938), 377--385. \url{https://doi.org/10.1090/s0002-9947-1938-1501951-4}.
 \bibitem{Hall35Representatives} P.~Hall, \emph{On representatives of subsets}, J. London Math. Soc. 10 (1935), 26--30, \url{https://doi.org/10.1112/jlms/s1-10.37.26}.
 \bibitem{Chen26IN} W.~Chen, \emph{The Izeki--Nayatani invariant of buildings of type $\widetilde A_2$ with finite links}, Hexagon preprint 2612.03409, 2026, \url{https://hexagonmath.org/2612.03409}.
 \bibitem{IKN12} H.~Izeki, T.~Kondo, and S.~Nayatani, \emph{N-step energy of maps and the fixed-point property of random groups}, Groups Geom. Dyn. \textbf{6} (2012), 701--736, \url{https://doi.org/10.4171/GGD/171}.

@@ -1,14 +1,14 @@
-﻿OEIS A395454 & A395452: Resolution and Lean 4 Formalization of Alexandersson's Conjecture
+OEIS A395454 & A395452: Resolution and Lean 4 Formalization of Alexandersson's Conjecture
 Author: Ximing Wang (Ximing Wang@gmail.com)
 Target Entries: OEIS A395454 (Peter Luschny, Apr 23, 2026; Conjecture by Per W. Alexandersson, Jun 27, 2026) and OEIS A395452
 Overview
-This package proves and completely formalizes in Lean 4 the open differential-recurrence conjecture of Per W. Alexandersson in OEIS A395454, via a unified $\lambda$-parametric two-step differential recurrence for binomial-transformed second-order Eulerian polynomials:
+This package proves and completely formalizes in Lean 4 a corrected, one-based interpretation of Per W. Alexandersson's differential-recurrence conjecture in OEIS A395454, via a unified $\lambda$-parametric two-step differential recurrence for binomial-transformed second-order Eulerian polynomials:
 
 
 $$P_n^{(\lambda)}(t) = \bigl((n-1) + (n+\lambda)t\bigr) P_{n-1}^{(\lambda)}(t) + (t - t^2)\frac{d}{dt} P_{n-1}^{(\lambda)}(t) - 2\lambda(n-1)t, P_{n-2}^{(\lambda)}(t) \qquad (n \ge 2).$$
 
 
-* $\lambda = -1$ resolves Alexandersson's conjecture in OEIS A395454 (with 1-based row indexing $Q(n) = P_{n-1}^{(-1)}(t)$).
+* $\lambda = -1$ establishes the corrected recurrence in OEIS A395454 (with 1-based row indexing $Q(n) = P_{n-1}^{(-1)}(t)$).
 * $\lambda = +1$ yields the companion differential recurrence for OEIS A395452.
 * $\lambda = 0$ recovers the classical one-step recurrence for reversed second-order Eulerian polynomials (OEIS A201637).
 Verified Theorems (395454.lean)
@@ -17,7 +17,7 @@ All nine main theorems compile cleanly with Lean v4.33.1 + Mathlib (0 errors, 0 
 
 * OEIS395454.A_rev_succ — 1-step differential recurrence for reversed second-order Eulerian polynomials.
 * OEIS395454.P_param_recurrence — Master $\lambda$-parametric 2-step differential recurrence.
-* OEIS395454.alexandersson_conjecture_A395454 — Exact 1-based statement of Alexandersson's conjecture in OEIS A395454.
+* OEIS395454.alexandersson_conjecture_A395454 — Corrected 1-based interpretation of Alexandersson's conjecture in OEIS A395454.
 * OEIS395454.recurrence_A395452 — Companion 2-step differential recurrence for OEIS A395452.
 * OEIS395454.T_A395454_recurrence — Positive-coefficient 4-term recurrence for $T(n,k)$.
 * OEIS395454.T_A395454_nonneg — Nonnegativity $T(n,k) \ge 0$ for all $n, k \ge 0$.
@@ -29,3 +29,9 @@ Files Included
 * oeis_a395454_paper.tex — Publication-grade LaTeX source.
 * oeis_a395454_paper.pdf — Compiled PDF paper.
 * README.md — This file.
+
+## Indexing and independent verification (December 22, 2026)
+
+The current [OEIS entry](https://oeis.org/A395454) gives its b-file rows numbered from zero, whereas the conjectured formula is valid with one-based row labels. With zero-based row polynomials, $P_0=1$, $P_1=0$, $P_2=2t$; substituting $n=2$ into the printed formula gives zero. [Left to Solve PR #40998](https://github.com/lefttosolve2/open-math-agents/pull/40998) independently refutes that literal zero-based statement. The paper proves the corrected recurrence for $Q(n)=P_{n-1}$ when $n\ge3$; it does not prove the false zero-based formula, and the original author's intended indexing has not been independently confirmed. This is not a new counterexample or an upstream submission.
+
+The [successful CI run](https://github.com/vexpaer/justsomepaper/actions/runs/46109710474) on commit `670025e4e00f39c349112dcd7c012c5a868437bc` built and audited all nine named theorems using Lean 4.33.1 and pinned Formal Conjectures `f606af160664c5a10952e9a957b100a1cd45bbeb`. The Lean blob `36fbec2038db62fa52798f989746d778bdfccb31` is byte-identical in that run, the v1.0.0 release, and current main. An independent exact-integer replay `audit_a395454.py` compares the [A395454 b-file](https://oeis.org/A395454/b395454.txt) (1,035 terms, rows 0–44) and [A395452 b-file](https://oeis.org/A395452/b395452.txt) (55 terms), tests 979 parametric recurrence instances and 89 boundary rows. Run `python audit_a395454.py b395454.txt b395452.txt` with the original downloaded b-files. The finite replay supports the indexing audit; the universal proof is the Lean formalization. OEIS's original conjecture remains unedited in its public entry.

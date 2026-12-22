@@ -47,3 +47,28 @@ Also run `python3 verify_prism.py` separately.
 [PrismAll.lean](PrismAll.lean) proves `prism_exact_all` directly in the original finite graph definitions, for every nonempty finite forest, including disconnected forests and isolated vertices. If \(d\) denotes maximum degree, the minimum number of linear forests is 2 for \(d=1\), and \(\lfloor(d+2)/2floor\) otherwise. The positive even case pairs the proper edge colors on each layer and uses one additional color for the rungs. For \(d=0\), there are only rungs; for \(d=1\), an arbitrary base edge lifts to a four-cycle, which cannot be a single linear forest. The odd case uses the previously verified construction.
 
 Place both Lean files in the extracted project's `TanakaLinearArboricity/` directory and run `lake build TanakaLinearArboricity.PrismAll`, then `lake env lean TanakaLinearArboricity/PrismAll.lean`. The [axiom audit](prism-all-axioms.log) covers all six exported extension theorems; there are no additional axioms or placeholders. This is a complete formalization of the known numerical special case in the original project's definitions, not a claim of mathematical priority, a Palomar registration, or a completed DeepMind submission.
+
+## DeepMind API transfer (December 22, 2026)
+
+[FCPrismLow.lean](FCPrismLow.lean) uses the actual definitions of DeepMind's
+[LinearArboricityConjecture](https://github.com/google-deepmind/formal-conjectures/blob/e67fd72ee1f47cc0f1056536be90f642ba124d55/FormalConjectures/Wikipedia/LinearArboricityConjecture.lean)
+without replacing them. It proves unconditional existence of a finite linear-forest
+edge partition, the degree lower bound, the exact characterizations of linear
+arboricity zero and one, prism maximum degree, and the full degree-zero/degree-one
+prism formula (including explicit two-matching partition and four-cycle obstruction).
+It does **not** yet transfer the all-degree upper bound to DeepMind's definitions;
+that bound remains verified separately in the original project model above.
+
+Reproduce in the unmodified DeepMind checkout at commit `e67fd72ee1f47cc0f1056536be90f642ba124d55`,
+with Lean 4.36.0 and Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`:
+
+```sh
+lake build FormalConjectures.Wikipedia.LinearArboricityConjecture
+# Copy FCPrismLow.lean into the checkout root first.
+lake env lean -DwarningAsError=true FCPrismLow.lean
+```
+
+The exact pinned unmodified target built 18,837 jobs, and the [15-theorem axiom audit](fc-prism-low-axioms.log)
+contains only `propext`, `Classical.choice`, and `Quot.sound` (no `sorryAx`).
+This is formalization support for a known result and a preparation for future upstream contribution;
+no external PR has been submitted and no new mathematical priority is claimed.

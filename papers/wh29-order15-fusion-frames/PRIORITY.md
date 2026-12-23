@@ -1,0 +1,10 @@
+# Priority and scope — 2026-12-24
+
+Mathematics: **provisional scoped original contribution**. Independently verified the dimension-29 rank-14 order-15 local family, exact projective extended-Clifford stabilizer, nonconstant invariant, complementary rank-15 family, and the all-dimension nominal Zauner deficit formula. Prior central-rank existence, ordinary parity-derived ECTFFs and the general phase condition are not claimed new.
+
+Primary comparisons:
+- Appleby–Bengtsson–Flammia–Goyeneche [arXiv:1903.06721](https://arxiv.org/abs/1903.06721), Lemma 6, Theorem 7 and equations 43–45: established rank (d±1)/2 WH tight fusion frames and earlier continuous constructions; restricted-defect computations through dimension 16, not the explicit order-15 dimension-29 certificate examined here.
+- Appleby–Flammia–Kopp [arXiv:2609.39192](https://arxiv.org/abs/2609.39192): twisted convolution and ghost r-SICs for admissible ranks r<(d−1)/2, conditional passage to Hermitian configurations; distinct from our central-rank case. [arXiv:2501.03970](https://arxiv.org/abs/2501.03970) is the Stark approach to rank-one SICs.
+- Fickus–Mayo–Watson [arXiv:2103.03192](https://arxiv.org/abs/2103.03192): Naimark-spatial novelty, not claimed by us. Gurevich–Hadani's [Weil representation character analysis](https://web.ma.utexas.edu/users/hadani/selfReducibility.pdf) supplies torus character background; exact power identities also directly checked in the cyclotomic ring.
+
+Targeted public search for rank-14 dimension-29 order-15 WH fusion frames, higher-rank Clifford stabilizers and Zauner all-rank equation counts did not identify an equivalent explicit theorem. Not an exhaustive priority certification; no claim about global unitary equivalence or parameter novelty of the frame itself. The provisional contribution is the explicit certified symmetry/stabilizer branch, not a rank-one SIC solution. Corrected matrix powers and citation titles; strict numerical margins are conservative and explicitly asserted. No Lean or external review claim.

@@ -1,0 +1,207 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Packing Common Bases of Two 2-Paving Matroids with a Bounded Loss}
+\author{Ximing Wang}
+\date{December 24, 2026}
+\hypersetup{pdfauthor={Ximing Wang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let two rank-\(\rho\) matroids on the same \(\tau\rho\)-element ground
+set each admit a partition into \(\tau\) bases. If both matroids are
+\(2\)-paving, \(\rho\ge7\) and \(\tau\ge5\), we show that at least
+\(\tau-3\) pairwise disjoint common bases exist. A clean common base can
+be peeled while \(\tau\ge5\). The proof combines a common hyperplane
+pencil obtained by intersection counting with a coupled Markov
+bound on failed residual packings. This is a scoped common-base
+packing result, not a resolution of Woodall's conjecture.
+\end{abstract}
+
+\section{Statement and context}
+A matroid of rank \(\rho\) is \(2\)-paving if every circuit has at least
+\(\rho-1\) elements. Equivalently, every flat of rank at most
+\(\rho-3\) is independent. We call \(M\) \(\tau\)-packable if its
+ground set \(E\) has \(\tau\rho\) elements and is a disjoint union of
+\(\tau\) bases. By the matroid partition theorem this is equivalent to
+\(|X|\le\tau r_M(X)\) for every \(X\subseteq E\), together with the
+specified total size~\cite{Schrijver}.
+The common-base analogue is a natural part of the packing problem
+discussed by Abdi--Cornu\'ejols--Zlatin~\cite{ACZ} and by
+Harvey--Kir\'aly--Lau~\cite{HKL}. Lin~\cite{Lin} proves a stronger
+full common colouring result when one matroid is paving (for
+\(\tau\ge3\)); we treat the case of two \(2\)-paving matroids, which
+need not be paving. Simultaneous dualization does not transfer that
+result to this problem: the dual rank is \((\tau-1)\rho\), which does
+not divide \(\tau\rho\) for \(\tau>2\).
+
+\begin{theorem}
+Let \(M,N\) be two \(\tau\)-packable \(2\)-paving matroids of rank
+\(\rho\ge7\) on the same ground set, where \(\tau\ge5\).
+There exists a common basis \(Q\) such that both restrictions to
+\(E\setminus Q\) are \((\tau-1)\)-packable. Consequently the original
+matroids have at least \(\tau-3\) pairwise disjoint common bases.
+\end{theorem}
+
+\section{A single-matroid failure bound}
+Fix a \(\tau\)-packable \(2\)-paving matroid \(M\).
+A flat \(X\) is bad if \(|X|>(\tau-1)r_M(X)\).
+A base \(Q\) fails \(X\) if \(|X\setminus Q|>(\tau-1)r_M(X)\);
+only bad flats matter. Since every subset is contained in its closure
+of equal rank, absence of failure on every flat implies the
+matroid partition inequalities on the remaining set.
+Flats of rank at most \(\rho-3\) are independent and cannot be bad.
+The full ground set cannot fail because \(Q\) is a basis.
+Thus only bad hyperplanes and bad corank-two flats matter.
+Whenever two such hyperplanes \(H_1,H_2\) are distinct,
+\[
+ |H_1\cap H_2|\ge
+ 2[(\tau-1)(\rho-1)+1]-\tau\rho=(\tau-2)(\rho-2).
+\]
+This intersection is a flat of rank at most \(\rho-2\), and the size
+bound is greater than \(\rho-3\); the \(2\)-paving condition forces its
+rank to be exactly \(\rho-2\).
+
+\begin{lemma}
+If there are at least two bad hyperplanes, all bad hyperplanes contain
+one common corank-two flat \(F\), and no distinct bad corank-two flat
+can coexist with them.
+If there is at most one bad hyperplane, there is at most one bad
+corank-two flat.
+\end{lemma}
+\begin{proof}
+For three bad hyperplanes without a common axis the three pairwise
+intersection flats are distinct and their pairwise intersections equal
+the common triple intersection \(T\), of rank at most \(\rho-3\).
+Its size is at most \(\rho-3\), so
+\[
+ \tau\rho\ge3(\tau-2)(\rho-2)-2(\rho-3).
+\]
+This would require \((2\tau-8)\rho\le6\tau-18\), impossible for
+\(\tau\ge5,\rho\ge7\). Holding \(H_1,H_2\) fixed, every further bad
+hyperplane must contain \(F=H_1\cap H_2\). In particular
+\(|F|\ge(\tau-2)(\rho-2)\).
+If a different bad corank-two flat \(F'\) lies in \(H_1\) (or \(H_2\)),
+then
+\[
+ \tau(\rho-1)\ge |F\cup F'|\ge
+ (\tau-2)(\rho-2)+(\tau-1)(\rho-2)+1-(\rho-3),
+\]
+forcing \((\tau-4)\rho\le3\tau-10\), again impossible.
+Otherwise both intersections \(H_i\cap F'\) have rank at most
+\(\rho-3\), and the pointwise identity or inequality
+\[
+ 1_{H_1}+1_{H_2}+2\,1_{F'}\le
+ 2+1_{H_1\cap F'}+1_{H_2\cap F'}
+\]
+yields \(2[(\tau-1)(\rho-1)+1]+2[(\tau-1)(\rho-2)+1]
+\le2\tau\rho+2(\rho-3)\), i.e.
+\((\tau-3)\rho\le3\tau-8\), impossible as well.
+Finally two distinct bad corank-two flats have intersection size
+at most \(\rho-3\); their union has at least
+\(2[(\tau-1)(\rho-2)+1]-(\rho-3)\) elements. This would force
+\((\tau-3)\rho\le4\tau-9\), impossible in our range.
+\end{proof}
+
+\begin{lemma}[Coupled failure bound]
+Let \(\mu\) be any distribution on the bases of \(M\) with
+\(\Pr(e\in Q)=1/\tau\) for every \(e\). Then the probability that \(Q\)
+fails at least one flat is at most \(2/\tau\).
+\end{lemma}
+\begin{proof}
+For a bad flat \(X\) of rank \(k\), write
+\(s_X=\tau k-|X|\); then \(0\le s_X\le k-1\). The nonnegative
+integer variable \(k-|Q\cap X|\) has mean \(s_X/\tau\); failure
+requires it to be at least \(s_X+1\). Thus failure probability
+is at most \(s_X/(\tau(s_X+1))<1/\tau\).
+This proves the claim when there is at most one bad hyperplane,
+since there is at most one bad corank-two flat.
+When the hyperplanes share an axis \(F\), tight flats never fail.
+If at most one non-tight bad hyperplane remains, the same union bound
+on it and \(F\) proves the claim. Otherwise list non-tight bad
+hyperplanes \(H_1,\ldots,H_m\), \(m\ge2\), in nonincreasing cardinality.
+Write \(|F|=\tau(\rho-2)-s\) and
+\[
+ \ell_i=|H_i|-(\tau-1)(\rho-1),\qquad
+ x_i=\rho-1-\ell_i=\tau+s-|H_i\setminus F|.
+\]
+If \(s=0\), almost surely \(Q\) contains \(\rho-2\) elements of \(F\); because
+\(\ell_i\le\rho-2\), none fails. Assume \(s>0\).
+The sets \(H_i\setminus F\) are pairwise disjoint, hence
+\(1\le x_1\le x_2\le\cdots\) and \(x_1+x_2\ge s\).
+Let \(Z=\rho-2-|Q\cap F|\), and \(Y=\rho-1-|Q\cap H_1|\).
+These are nonnegative with expectations \(s/\tau,x_1/\tau\).
+On failure of \(H_1\), \(Z\ge x_1\), \(Y\ge x_1+1\); on failure
+of any other listed hyperplane, \(Z\ge x_2\); on failure of the axis,
+\(Z\ge s+1\).
+If \(2x_1\ge s\), failure of any of the flats implies
+\(Z\ge s/2\) and Markov's inequality gives \(2/\tau\).
+If \(2x_1<s\), the random variable
+\[
+ W=\frac{s-2x_1}{(s-x_1)(x_1+1)}Y+\frac{Z}{s-x_1}
+\]
+is nonnegative and is at least one on every failure: on the
+\(H_1\) failure this follows by substitution, and on the others
+from \(Z\ge s-x_1\). Consequently
+\[
+ \Pr(\text{failure})\le\mathbb E W
+ =\frac1\tau\left(2-\frac{s-2x_1}{(s-x_1)(x_1+1)}\right)<\frac2\tau.
+\]
+No other bad flats exist by the preceding lemma. This proves the
+upper bound; we do not claim equality is always attainable.
+\end{proof}
+
+\section{Common peeling}
+\begin{proof}[Proof of Theorem 1]
+Each matroid base polytope contains the point
+\(\frac1\tau\mathbf1_E\) by averaging a given base partition.
+The intersection of the two base polytopes is the convex hull of
+common base indicators by the matroid intersection theorem
+(see~\cite{Schrijver}). Thus there is a distribution on common bases
+with the stated uniform marginals. The union bound and the last
+lemma give combined probability at most \(4/\tau<1\). A common base
+with neither failure therefore exists. The residual partition
+inequalities ensure that both restrictions have partitions into
+\(\tau-1\) bases of rank \(\rho\). Restriction preserves the
+\(2\)-paving condition here because the rank remains \(\rho\).
+Iterate until four bases remain separately in each matroid. The
+uniform fractional point of their common base polytope still yields
+at least one common base. The total count is
+\((\tau-4)+1=\tau-3\).
+\end{proof}
+
+\paragraph{Scope and reproducibility.}
+The accompanying exact-arithmetic verifier checks the
+intersection inequalities and coupled Markov coefficients; the
+proof, not the finite parameter replay, establishes the general
+statement. It is a bound for two matroids, not an unconditional
+dijoin packing theorem: the relevant matroids of a digraph may
+change after a peel, and no general converse is assumed in
+\cite{ACZ}. No complete solution of Woodall's conjecture or
+Lean formalization is claimed. The literature search is provisional,
+not proof of global priority.
+
+\paragraph{AI assistance.}
+Gemini1 developed the pencil-collapse and coupled Markov argument;
+Dot independently audited the proof, narrowed the scope to
+the fully supported pair theorem, and checked the arithmetic and
+literature. Author: Ximing Wang.
+
+\begin{thebibliography}{9}
+\bibitem{Schrijver} A. Schrijver, \emph{Combinatorial Optimization:
+Polyhedra and Efficiency}, Springer, 2003, Vol.~B,
+chapters on matroid union and intersection.
+\bibitem{ACZ} A. Abdi, G. Cornu\'ejols, M. Zlatin,
+\emph{On packing dijoins in digraphs and weighted digraphs},
+SIAM J. Discrete Math. 37 (2023), 2417--2461,
+\url{https://arxiv.org/abs/2202.00392}.
+\bibitem{HKL} N. J. Harvey, T. Kir\'aly, L. C. Lau,
+\emph{On disjoint common bases in two matroids},
+SIAM J. Discrete Math. 25 (2011), 1792--1803.
+\bibitem{Lin} Y.-C. Lin, \emph{Common colourings of two matroids
+when one is paving}, Hexagon preprint, 2026,
+\url{https://hexagonmath.org/pdf/2612.01763v1}.
+\end{thebibliography}
+\end{document}

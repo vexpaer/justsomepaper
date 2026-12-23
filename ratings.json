@@ -20,48 +20,50 @@
   "counts": {
     "O": 4,
     "E": 31,
-    "A": 40,
-    "P": 173,
+    "A": 42,
+    "P": 171,
     "D": 57,
     "T": 11,
     "Pending": 10
   },
   "projects": {
     "papers/two-paving-common-base-peeling": {
-      "grade": "P",
+      "grade": "A",
       "assessment": "provisional",
-      "total": 64,
+      "total": 65,
       "dimensions": {
         "difficulty": 16,
         "originality": 17,
         "importance": 11,
-        "reach": 10,
+        "reach": 11,
         "history_attention": 6,
         "method_innovation": 4
       },
-      "basis": "Gemini1 R346 independent audited scoped result: two separately tau-packable 2-paving rank-rho matroids, rho≥7 and tau≥5, admit clean common-base peeling and at least tau−3 disjoint common bases. Independent coupled Markov and intersection counting; no general Woodall claim or Lean. R347 and independent extension upgrade to rho≥5 and tau≥4, at least tau−2 disjoint bases, via strict pencil failure and strengthened geometry plus exceptional triangles. No general Woodall/Lean; P/64.",
+      "basis": "Gemini1 R346 independent audited scoped result: two separately tau-packable 2-paving rank-rho matroids, rho≥7 and tau≥5, admit clean common-base peeling and at least tau−3 disjoint common bases. Independent coupled Markov and intersection counting; no general Woodall claim or Lean. R347 and independent extension upgrade to rho≥5 and tau≥4, at least tau−2 disjoint bases, via strict pencil failure and strengthened geometry plus exceptional triangles. No general Woodall/Lean; P/64. R348 completes rank 4, so all rank rho≥4 and tau≥4 permit at least tau−2 disjoint common bases. Explicit asymptotically sharp uniform-marginal failure distributions at tau=3 are not counterexamples to common-base packing. A/65.",
       "assessment_date": "2026-12-24",
       "evidence": [
         "papers/two-paving-common-base-peeling/paper.tex",
         "papers/two-paving-common-base-peeling/PRIORITY.md",
         "papers/two-paving-common-base-peeling/verify.py",
         "papers/two-paving-common-base-peeling/tau-four-rank-five.tex",
-        "papers/two-paving-common-base-peeling/verify_tau_four_rank_five.py"
+        "papers/two-paving-common-base-peeling/verify_tau_four_rank_five.py",
+        "papers/two-paving-common-base-peeling/rank-four/rank-four.tex",
+        "papers/two-paving-common-base-peeling/rank-four/verify_independent.py"
       ]
     },
     "papers/wh29-order15-fusion-frames": {
-      "grade": "P",
+      "grade": "A",
       "assessment": "provisional",
-      "total": 64,
+      "total": 65,
       "dimensions": {
         "difficulty": 17,
         "originality": 16,
         "importance": 10,
-        "reach": 11,
+        "reach": 12,
         "history_attention": 6,
         "method_innovation": 4
       },
-      "basis": "Gemini1 R220 independently certified order-15 local branch of dimension-29 rank-14 WH tight fusion frames and rank-15 complements, exact projective Clifford stabilizer and nominal all-rank Zauner deficit. R221 independently replayed and strengthened: all-odd symplectic linear nominal deficit, affine criterion and explicit dimension-nine obstruction, split WH(31) local branch. Prior central-rank existence credited, no rank-one SIC theorem or Lean.",
+      "basis": "Gemini1 R220 independently certified order-15 local branch of dimension-29 rank-14 WH tight fusion frames and rank-15 complements, exact projective Clifford stabilizer and nominal all-rank Zauner deficit. R221 independently replayed and strengthened: all-odd symplectic linear nominal deficit, affine criterion and explicit dimension-nine obstruction, split WH(31) local branch. Prior central-rank existence credited, no rank-one SIC theorem or Lean. R222/R223 independently reviewed: all-prime affine shear obstructions, exact torsion rank splits, local simple-spectrum purity and non-scalar qubit unitary restrictions; original parity construction credited and no general SIC theorem. A/65.",
       "assessment_date": "2026-12-24",
       "evidence": [
         "papers/wh29-order15-fusion-frames/parity-affine/parity-affine.tex",
@@ -70,27 +72,31 @@
         "papers/wh29-order15-fusion-frames/paper.tex",
         "papers/wh29-order15-fusion-frames/PRIORITY.md",
         "papers/wh29-order15-fusion-frames/verify_round220.py",
-        "papers/wh29-order15-fusion-frames/verify_exact_algebra.py"
+        "papers/wh29-order15-fusion-frames/verify_exact_algebra.py",
+        "papers/wh29-order15-fusion-frames/torsion-affine/torsion-affine.tex",
+        "papers/wh29-order15-fusion-frames/torsion-affine/verify_affine_torsion.py"
       ]
     },
     "papers/woodall-binary-1base-tau3-rho4": {
       "grade": "A",
       "assessment": "provisional",
-      "total": 68,
+      "total": 70,
       "dimensions": {
         "difficulty": 18,
-        "originality": 17,
+        "originality": 18,
         "importance": 12,
-        "reach": 11,
+        "reach": 12,
         "history_attention": 6,
         "method_innovation": 4
       },
-      "basis": "Restricted binary 1-base matroid dijoin packing at minimum dicut 3 and discrepancy 4; field-independent Fano-contraction exclusion in the twelve-element rank-four format. Exact classification and dual verification; general nonbinary and Woodall remain open, no Lean.",
-      "assessment_date": "2026-12-20",
+      "basis": "Restricted binary 1-base matroid dijoin packing at minimum dicut 3 and discrepancy 4; field-independent Fano-contraction exclusion in the twelve-element rank-four format. Exact classification and dual verification; general nonbinary and Woodall remain open, no Lean. R349 establishes a minor/dual-closed lattice-modular class containing ACZ 1-base matroids and forbids O7, F7−, F7, their duals, V8 and P8; binary implies regular in the ACZ domain. Independent exact rank and Boolean witnesses, not minimal excluded-minor classification or proof of general Woodall. A/70.",
+      "assessment_date": "2026-12-24",
       "evidence": [
         "papers/woodall-binary-1base-tau3-rho4/woodall_tau3_rho4_binary_consolidated_rev3.tex",
         "papers/woodall-binary-1base-tau3-rho4/PRIORITY.md",
-        "papers/woodall-binary-1base-tau3-rho4/verify.py"
+        "papers/woodall-binary-1base-tau3-rho4/verify.py",
+        "papers/woodall-binary-1base-tau3-rho4/forbidden-minors/forbidden-minors.tex",
+        "papers/woodall-binary-1base-tau3-rho4/forbidden-minors/verify_independent.py"
       ]
     },
     "papers/baca-2015-tk4-antimagic": {

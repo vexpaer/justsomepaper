@@ -1,6 +1,6 @@
 # O.W.L. assessment — 2026-12-24
 
-**Provisional P / 62**; policy [v1.3](../../RATING_POLICY.md).
+Original assessment (superseded by reassessment below): **P / 62**; policy [v1.3](../../RATING_POLICY.md).
 
 | Dimension | Score | Evidence |
 | --- | ---: | --- |
@@ -13,3 +13,5 @@
 | Total | 62 | Partial packing advance, not full partition or general digraph result |
 
 Math proof and 240,176 exact parameter checks independently audited; not Lean-formalized. No O gate; prior and mixed claims excluded. [Paper](paper.pdf), [priority](PRIORITY.md), [verify](verify.py).
+
+Reassessment after R347 and the independent rank-five strengthening: **P / 64 (provisional)**. Difficulty 16, originality 17 (strict failure and new structural/rank extension), importance 11, reach 10 (uniform all ranks ≥5 and τ≥4, loss two), history/attention 6, methodology 4. No unrestricted Woodall or O gate, no Lean or independent external recognition. [Supplement](tau-four-rank-five.pdf), [exact replay](verify_tau_four_rank_five.py). Earlier assessment preserved above.

@@ -1,6 +1,6 @@
 # Exact Off-Mid-Rank Grassmannian Deficit Scaling and a Certified Order-15 WH(29) 14-SIC Family
 
-**Ximing Wang** · O.W.L. [provisional P / 64](RATING.md)
+**Ximing Wang** · O.W.L. [provisional A / 65](RATING.md)
 
 The [parity/affine and split WH(31) supplement](parity-affine/) extends the nominal deficit bound to all odd-dimensional pure symplectic subgroups, classifies equality and gives an explicit affine obstruction in dimension nine. It also certifies a split order-15 rank-15/16 local branch in dimension 31. Neither new result is Lean formalized.
 
@@ -12,3 +12,7 @@ An interval-certified locally smooth one-parameter family of rank-14 WH-covarian
 - Lean: **not formalized / pending**. Suggested initial Lean target: Zauner minimum deficit law from multiplicities and orbit count; separate finite cyclotomic matrix power certificate. Full interval construction is a separate formalization target.
 
 Novelty is limited to the certified order-15 branch and exact stabilizer plus the symmetry-reduced count, not prior central-rank existence, general unitary inequivalence, rank-one SIC or Zauner conjecture. Based on Gemini1 R220, independently checked and corrected by Dot. No external submission claimed.
+
+## Torsion and affine shear supplement (R222–R223)
+
+[PDF](torsion-affine/torsion-affine.pdf) · [TeX](torsion-affine/torsion-affine.tex) · [exact independent replay](torsion-affine/verify_affine_torsion.py). All even dimensions and every rank exclude the specified affine order-two shear lifts. For every odd prime divisor of the dimension, off-middle ranks not divisible by that prime exclude the affine shear lifts; exact centered rank splits and torsion overlap conditions at middle rank and prime-divisible rank follow. Dot also strengthened the isolated qubit restriction to arbitrary non-scalar local unitaries, and derived the general simple-spectrum local purity obstruction. The prime middle-rank torus classification is only in the stated eigenspace stratum; prior parity-type construction credited. Original R222/R223 interval replays passed; 3,819 exact affine phase cases, 13,470 rank cases, 210 CRT factorizations and small integer minima independently checked. No rank-one SIC existence/nonexistence conclusion outside the stabilizers specified. Lean pending.

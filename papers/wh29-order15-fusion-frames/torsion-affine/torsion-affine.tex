@@ -1,0 +1,108 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title{Affine Shear Obstructions and Exact Torsion Rank Splits for Weyl--Heisenberg Fusion Frames}
+\author{Ximing Wang\thanks{AI-assisted mathematics and manuscript preparation. Gemini1 R222--R223, independently audited and strengthened by Dot. Not Lean-formalized.}}
+\date{December 23, 2026}
+\ifdefined\pdfmapfile
+\pdfmapfile{+cm.map}
+\pdfmapfile{+cmextra.map}
+\pdfmapfile{+symbols.map}
+\pdfmapfile{+latxfont.map}
+\fi
+\begin{document}
+\maketitle
+\begin{abstract}
+For Weyl--Heisenberg covariant equichordal projector orbits we extend torsion symmetry obstructions to arbitrary displacement lifts, every prime divisor of the dimension, and local unitary symmetries. A discrete cosine Parseval identity gives necessary eigenspace rank distributions at the middle-rank boundary and at ranks divisible by the torsion prime. These are stabilizer restrictions, not nonexistence results for unrestricted SICs.
+\end{abstract}
+\section{Setup and affine reduction}
+Let $d\ge2$, $X|j\rangle=|j+1\rangle$, $Z|j\rangle=\omega_d^j|j\rangle$, and $T|j\rangle=\tau_d^{j^2}|j\rangle$ with $\omega_d=e^{2\pi i/d}$, $\tau_d=-e^{\pi i/d}$. A rank-$r$ WH equichordal projector satisfies
+\[
+|\Tr(P X^a Z^b)|^2=C=\frac{r(d-r)}{d^2-1}>0
+\quad((a,b)\ne(0,0)).
+\]
+All statements concern $0<r<d$ and are phase independent. Write $d=pq$ for a prime $p$ and take $c$ coprime to $p$. We study affine lifts $U=X^a Z^b T^{cq}$ of a shear (and any Clifford conjugate).
+\begin{lemma}
+If $P$ commutes with $U$, then $a=0$. If $p=2$, then $b$ is divisible by $q$. If $p$ is odd, $2b$ is divisible by $q$; in this case $U^2=Z^{2b}T^{2cq}$ has a spectrum, up to a scalar and translation of the basis index, given by $\omega_p^{cj^2}$.
+\end{lemma}
+\begin{proof}
+The nonzero coefficient of $Z$ and $U Z U^*=\omega_d^{-a} Z$ force $a=0$. For $p=2$, direct conjugation of $X^2$ by $T^{cq}$ gives phase $\tau_d^{cq(4j+4)}=1$ for every $j$, so invariance of its nonzero coefficient forces $\omega_d^{2b}=1$ whenever $d>2$. For $d=2$ the divisibility is vacuous. For odd $p$, conjugating $X^p$ by $T^{2cq}$ gives phase $\tau_d^{2cq(2pj+p^2)}=1$. Thus $\omega_d^{2bp}=1$ when $q>1$; for $q=1$ the conclusion is automatic. With $2b=qk$ modulo $d$, $U^2$ is diagonal with entries $\omega_p^{cj^2+kj}$; complete the square in $\mathbb F_p$. The displacement translating the index preserves the WH condition.
+\end{proof}
+\begin{theorem}[Even dimensions]
+No WH equichordal projector in any even dimension has a stabilizer of the form $X^aZ^b T^{cq}$, $p=2$, $q=d/2$, $c$ odd, or a Clifford conjugate of such a stabilizer.
+\end{theorem}
+\begin{proof}
+The lemma leaves $U=Z^{b}T^{cq}$ with $q\mid b$. The two diagonal eigenvalues on even and odd indices differ: the ratio is $(-1)^{b/q+cq}i^c\in\{i,-i\}$. Thus $P$ commutes with $Z^q$, whose two eigenspace ranks are integers. But $|\Tr(PZ^q)|^2$ must be a nonnegative integer square, while $0<C\le d^2/[4(d^2-1)]<1$. This also covers $d=2$.
+\end{proof}
+\section{Odd torsion}
+For odd $p$, after the reduction above, the quadratic eigenblocks have labels $0,\{\pm1\},\ldots,\{\pm h\}$ with $h=(p-1)/2$. Let their respective ranks be $r_0,r_1,\ldots,r_h$. Define $t_v=\Tr(P Z^{qv})$ for $1\le v\le h$ after the index translation. The real parts are
+\[
+x_v=r_0+\sum_{j=1}^h r_j\cos(2\pi jv/p).
+\]
+Finite Fourier orthogonality gives
+\[
+Q:=2\sum_{v=1}^h x_v^2
+=p r_0^2+\frac p2\sum_{j=1}^h r_j^2-r^2\le(p-1)C.
+\tag{1}
+\]
+To see the exact integer minimum, write $r=kp+s$, $0\le s<p$. Subtract $k$ from $r_0$ and $2k$ from each other rank; let the resulting integers be $b_0,\ldots,b_h$. Then $\sum b_j=s$ and
+$Q=(p/2)(b_0^2+\sum_{j=0}^h b_j^2)-s^2$.
+Replacing $b_0$ by $1-b_0$ and the others by $2-b_j$ replaces $s$ by $p-s$ without changing $Q$. For $s'=\min(s,p-s)$ the bound $b_j^2\ge b_j$ gives
+\[
+Q\ge s'(p-2s')/2,
+\tag{2}
+\]
+with equality only when the transformed $b_0=0$, all other $b_j\in\{0,1\}$ and their sum is $s'$. Such choices exist for the unrestricted integer minimization.
+\begin{theorem}[Odd-prime shear]
+For every odd prime divisor $p$ of $d$, every affine shear lift as above, and $|d-2r|\ge2$ with $p\nmid r$, no WH equichordal projector of rank $r$ is stabilized by that lift or any Clifford conjugate.
+\end{theorem}
+\begin{proof}
+When $p\nmid r$, concavity in (2) bounds $Q$ below by $(p-1)/4$. The hypothesis $|d-2r|\ge2$ gives $C<1/4$, contradicting (1).
+\end{proof}
+\begin{corollary}[Two exact rank-split conditions]
+For odd $d=pq$, $r=(d+\epsilon)/2$, $\epsilon\in\{-1,1\}$, a stabilized projector must satisfy $r_0=(q+\epsilon)/2$, $r_j=q$ for $j\ge1$, and $t_v=\epsilon/2$ for all nonzero $v\bmod p$, in the centered coordinates. If instead $p\mid r$ (any $d$), then $r_0=r/p$, $r_j=2r/p$ for $j\ge1$, and all $t_v$ are purely imaginary in centered coordinates.
+\end{corollary}
+\begin{proof}
+In the first case $s'=h$, $C=1/4$, and (1)--(2) force equality. Consequently the unique split and $\Im t_v=0$ follow, with $x_v=\epsilon/2$ by cosine summation. For $p\mid r$, all $b_j$ have sum zero. If not all zero then $2b_0^2+\sum_{j\ge1}b_j^2\ge2$, so $Q\ge p$. But $(p-1)C<p$ even at maximal $C$, hence all $b_j=0$. Formula (1) now gives $x_v=0$. These are necessary conditions only; we do not assert existence in either branch. Before centering, the overlaps may acquire a phase depending on $v$.
+\end{proof}
+The congruence transvections at $p^2\mid d$ from R223 are contained in these shear-conjugate cases: lift a conjugating matrix modulo $p$ to a symplectic matrix modulo the required Clifford modulus. This uses surjectivity of reduction (elementary generators); multiplication by $q=d/p$ makes the conjugation exact modulo $d$. Even-dimensional phase/lift ambiguities are already allowed by the arbitrary displacement part of the theorem. More generally the theorems assert only the specified affine shears and their Clifford conjugates, not arbitrary stabilizers.
+\section{Local-unitary purity obstruction}
+Assume $d=mn$ with $m,n>1$ coprime and identify the WH representation via CRT with the tensor product of the local Weyl representations (up to phases). Put $R=\Tr_{\mathbb C^n} P$. Orthogonality of the $m^2$ Weyl operators gives
+\[
+m\Tr(R^2)-r^2=(m^2-1)C.
+\tag{3}
+\]
+\begin{theorem}
+If $P$ commutes with $U\otimes I_n$ for a simple-spectrum unitary $U$ on $\mathbb C^m$, then the eigenvalues of $R$ are nonnegative integers. In particular, for $s=r\bmod m$,
+\[
+(m^2-1)C\ge s(m-s).
+\]
+If $s=0$, the stronger necessary bound is $(m^2-1)C\ge 2m$.
+For rank one no such symmetry exists for any $m,n>1$. For $m=2$, no non-scalar local-unitary symmetry exists at any rank.
+\end{theorem}
+\begin{proof}
+Commutation splits $P$ into orthogonal projectors on the one-dimensional eigenspaces of $U$ tensored with the other factor. Thus $R$ has their integer ranks as eigenvalues. The sum of squares at fixed integer sum is minimized by balanced integers; writing $r=mk+s$ gives the first inequality. If $s=0$ and the integers are not all equal, their squared deviations sum to at least two; equality of all is excluded by (3). For $r=1$, substitution yields $(m^2-1)/(mn+1)\ge m-1$, impossible when $n>1$. For $m=2$, any non-scalar unitary has simple spectrum, and $3C\le3d^2/[4(d^2-1)]<1$ for even $d>2$, whereas the integer eigenvalue gap of $R$ must have square at least one. This proves the assertion without any assumption that $U$ is Clifford. It also implies the R222 isolated qubit-Clifford and coprime-order product-symmetry exclusions whenever a nontrivial power is local on the qubit factor. The local operator may not be inferred from a symplectic order alone without checking its lift.
+\end{proof}
+\begin{corollary}[Partial parity]
+If $m=p$ is an odd prime in the CRT factorization and the local unitary is parity $J|j\rangle=|-j\rangle$, then with integer ranks $r_\pm$ on its two tensor-product eigenspaces,
+\[
+|p(r_+-r_-)-r|\le(p^2-1)\sqrt C.
+\]
+For rank one this rules out isolated parity whenever $n>p+2$.
+\end{corollary}
+\begin{proof}
+With the symmetric odd-dimensional WH phases, $pJ$ is the sum of the $p^2$ displacements (check the matrix entries by Fourier orthogonality). Take its trace against $R$; the identity displacement contributes $r$, and all other terms have modulus $\sqrt C$. In rank one $r_+-r_-=\pm1$, so the left side is at least $p-1$; substituting $C=1/(pn+1)$ yields $n\le p+2$.
+\end{proof}
+\section{Prime middle-rank classification in a fixed eigenspace stratum}
+For odd prime $p=d$, restrict to the stratum with zero rank on $|0\rangle$ and one on each pair $\{|j\rangle,|-j\rangle\}$. A rank-$h$ projector commuting with the shear has rank-one blocks with diagonal entries $(1\pm w_j)/2$, off-diagonal magnitude $\sqrt{1-w_j^2}/2$. Then for nonzero $v$,
+\[
+|\Tr(P Z^v)|^2=1/4+\left(\sum_{j=1}^h w_j\sin(2\pi jv/p)\right)^2.
+\]
+The sine matrix squared is $(p/4)I$, so all $w_j=0$. Conversely equal diagonal entries give the required overlaps at $a=0$; for $a\ne0$, exactly one anti-diagonal entry contributes to $\Tr(PX^aZ^b)$, so its modulus is $1/2$. Thus this stratum is exactly the paired-phase torus, and the complementary rank-$h+1$ case follows by complementation. This recovers the prior parity-type family and gives exhaustiveness only in the stated stratum. A pure scaling permutation $j\mapsto aj$ with odd order $k\mid p-1$ fixes a subtorus of dimension $(p-1)/(2k)$, by phase constancy on its orbits and sign reversal on negative indices. The case $k=1$ is cyclic, not nonabelian. No global classification of all Clifford stabilizers is asserted.
+\section{Scope and evidence}
+The original interval scripts from Gemini1 R222 and R223 were independently rerun; the finite torsion and cosine identities passed. The separate exact verifier accompanying this manuscript checks the extended affine phase arithmetic, integer minima and local-purity constraints; the proofs establish the general statements. The parity-type constructions of Appleby--Bengtsson--Flammia--Goyeneche (arXiv:1903.06721) and CRT factorization in Appleby--Bengtsson--Dumitru--Flammia (dimension towers) precede this work. The novel scope considered here is the explicit affine/torsion restrictions and rank-split consequences, not known central-rank existence, rank-one SIC existence, or a globally exhaustive priority claim. No formal Lean verification or external review is claimed.
+\end{document}

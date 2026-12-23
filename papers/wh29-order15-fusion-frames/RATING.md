@@ -15,3 +15,5 @@
 Both independent exact and interval checkers passed. No Lean formalization. [Paper](paper.pdf), [priority](PRIORITY.md), [interval](verify_round220.py), [exact](verify_exact_algebra.py).
 
 December 24 supplement: [parity/affine and WH(31)](parity-affine/) enlarges reach by one; no double credit for central-rank existence or the earlier dimension-29 branch. The nominal deficit is not a nonexistence proof. New Lean coverage: none.
+
+December 24 reassessment: **provisional A / 65** (17 difficulty, 16 originality, 10 importance, 12 reach, 6 history, 4 methodology). The [torsion supplement](torsion-affine/torsion-affine.tex) extends the stabilizer restrictions to arbitrary displacement lifts, all prime divisors and all relevant rank branches, with local simple-spectrum purity bounds. Reach +1 only, not credit for known parity constructions or unrestricted SIC.

@@ -12,3 +12,5 @@
 | Method innovation | 4 | Vertex-cell Hasse routing with exact dual support transports is reusable, while matroid classification and Farkas duality are standard. |
 
 A gates pass. E's 75-point threshold and the O gate do not pass. The unrestricted conjecture and the general nonbinary discrepancy-four case remain open. See [prior work](PRIORITY.md), the [frozen proof](woodall_tau3_rho4_binary_consolidated_rev3.tex), and the [replay](verify.py). No Lean or external acceptance claim.
+
+December 24 reassessment after R349: **provisional A / 70** (18 difficulty, 18 originality, 12 importance, 12 reach, 6 history, 4 methodology). General minor/dual-closed class plus explicit all-discrepancy forbidden-minor certificates and regularity of binary 1-base matroids extend the prior restricted Fano exclusion. [Supplement](forbidden-minors/forbidden-minors.tex), [independent verification](forbidden-minors/verify_independent.py). General Woodall remains open, no Lean; no claim that the listed obstructions are minimal or classify the class. Prior assessment preserved.

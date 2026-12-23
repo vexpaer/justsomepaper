@@ -1,0 +1,144 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Rank-$4$ Complete $\tau \ge 4$ Common-Basis Peeling for Simple ($2$-Paving) Matroids\\
+and Explicit Asymptotic Sharpness / $\tau = 3$ Uniform-Marginal Obstruction}
+\author{Ximing Wang\thanks{AI-assisted research and drafting; independent arithmetic and mathematical review by Dot. Lean not formalized.}}
+\date{December 23, 2026}
+
+\ifdefined\pdfmapfile
+\pdfmapfile{+cm.map}
+\pdfmapfile{+cmextra.map}
+\pdfmapfile{+symbols.map}
+\pdfmapfile{+latxfont.map}
+\fi
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Complementing the merged rank $\rho \ge 5, \tau \ge 4$ peeling theorem for pairs of $2$-paving matroids (\texttt{tau-four-rank-five.pdf}, commit \texttt{3dd5df6b}), we close the rank-four case and exhibit a limitation of the uniform-marginal method for $2$-paving matroids (strictly beyond the $1$-paving class covered by Yan-cheng Lin, \texttt{hexagon:2612.01763v1}, Theorem~1.1, December 2026):
+\begin{enumerate}
+\item \textbf{Rank $4$, all $\tau \ge 4$ (Theorem~\ref{thm:rank4-all-tau4} and Corollary~\ref{cor:rank4-peeling}):} A $2$-paving matroid of rank $4$ is precisely a \emph{simple} matroid of rank $4$ (no loops or parallel elements). We prove that for \emph{every} $\tau \ge 4$, every $\tau$-packable simple matroid $M$ of rank $4$ on $|E| = 4\tau$ satisfies $\mathbb{P}_{Q \sim \mu_{1/\tau}}(Q \text{ fails } M) < \frac{2}{\tau} \le \frac{1}{2}$. For $\tau \ge 5$, this follows from unified external-line exclusion, sharpened $4$-plane exclusion, and exact non-pencil triangle bounds ($\le \frac{4}{15} < \frac{2}{5}$ at $\tau = 5$ and $0$ at $\tau \in \{6,7\}$). At the critical all-tight boundary $(\tau = 4, \rho = 4, |E| = 16)$ where the principal exclusion inequalities can be tight, we prove exact zero-failure collapses for the tight configurations: external line outside $H_1,H_2$ is impossible ($|F| \ge 9 > 8$); external line inside $H_1$ forces zero failure on $H_2$ and $F'$ (total $\le 1/8$); a $3$-pencil plus a $4$th plane forces identically zero failure on all five flats; and a non-pencil triangle with a bad intersection line $F_{23}$ forces $E = H_1 \sqcup (F_{23}\setminus T)$, giving zero failure on both $H_1$ and $F_{23}$ (total $< 1/2$). Combined with \texttt{tau-four-rank-five.pdf}, this completes clean $\tau \ge 4$ peeling ($\nu(M_0,M_1) \ge \tau - 2$) for \emph{every} pair of $2$-paving matroids of rank $\rho \ge 4$.
+\item \textbf{Explicit asymptotic sharpness of $2/\tau$ and $\tau = 3$ uniform-marginal obstruction (Theorem~\ref{thm:sharpness}):} For every $\tau \ge 3$ and every $\rho \ge 4$, we construct an explicit $\tau$-packable $2$-paving matroid $M_{\tau,\rho}$ and a closed-form $4$-type uniform-marginal basis distribution $\mu_{1/\tau}$ attaining exact failure probability $\frac{1}{\tau}\bigl(2 - \frac{1}{\rho-1} - \frac{1}{\rho-2}\bigr) \to \frac{2}{\tau}$. At $\tau = 3$, this already equals $\frac{31}{60} > \frac{1}{2}$ at $\rho = 6$ (and strictly increases with $\rho$), showing that a universal failure-probability ceiling below $1/2$ cannot hold for arbitrary uniform-marginal distributions at $\tau=3$, and that the $2/\tau$ ceiling is asymptotically sharp.
+\end{enumerate}
+Lean~4 formalization status: \textbf{Unformalized}. All constructions, marginals, and rank-$4$ boundary cases are verified by a zero-float Python script (\texttt{int}/\texttt{Fraction}, 6/6 checks).
+\end{abstract}
+
+\section{Scope and Literature Positioning}
+This supplement uses the preceding rank-five paper and advances Target~\#47 (Woodall's Conjecture, 1976; Abdi--Cornu\'ejols--Zlatin \cite{ACZ2023}) strictly without duplicating the merged $\rho \ge 5, \tau \ge 4$ theorem in \texttt{tau-four-rank-five.pdf} (commit \texttt{3dd5df6b}).
+We cite Yan-cheng Lin \cite{Lin2026} (Theorem~1.1: $\nu = \tau$ for $\tau \ge 3$ when one matroid is $1$-paving and the other is arbitrary) and make no novelty claim for $1$-paving subcases; simultaneous dualization does not preserve $\tau$-packability for $\tau \ge 3$ ($|E|/\rho^* = \frac{\tau}{\tau-1} \notin \mathbb{Z}$).
+Here and throughout, a basis $Q$ \emph{fails} a flat $F$ if deleting $Q$ leaves $|F\setminus Q|>(\tau-1)r_M(F)$; it fails the peel if it fails any flat. In particular, a failing basis is still a basis of $M$, and the construction below is not a counterexample to common-base packing. General and planar Woodall's Conjecture ($\tau = \nu$ for $\tau \ge 3$), exact $\frac{1}{2}$-integral dijoin packing for arbitrary weighted digraphs at $\rho \ge 4$, and common-basis packing for $2$-paving pairs at $\tau = 3$ remain open.
+
+\section{Explicit Asymptotic Sharpness and \texorpdfstring{$\tau = 3$}{tau = 3} Uniform-Marginal Obstruction}
+
+\begin{theorem}[Asymptotic Sharpness of $2/\tau$ and $\tau = 3$ Obstruction]\label{thm:sharpness}
+For every integer $\tau \ge 3$ and every rank $\rho \ge 4$, there exists a $\tau$-packable $2$-paving matroid $M_{\tau,\rho}$ of rank $\rho$ on $|E| = \tau\rho$ and a uniform-marginal distribution $\mu_{1/\tau}$ on $\mathcal{B}(M_{\tau,\rho})$ such that
+\[
+\mathbb{P}_{Q \sim \mu_{1/\tau}}(Q \text{ fails } M_{\tau,\rho}) = \frac{1}{\tau}\left(2 - \frac{1}{\rho - 1} - \frac{1}{\rho - 2}\right) \xrightarrow{\rho \to \infty} \frac{2}{\tau}.
+\]
+In particular, at $\tau = 3$, $\mathbb{P}_{Q \sim \mu_{1/3}}(Q \text{ fails } M_{3,\rho}) \ge \frac{31}{60} > \frac{1}{2}$ for every $\rho \ge 6$.
+\end{theorem}
+
+\begin{proof}
+Partition $E$ ($|E| = \tau\rho$) into four disjoint sets $F, D_1, D_2, U$ of sizes
+\[
+|F| = \tau(\rho - 2) - 2(\rho - 3), \quad |D_1| = \tau + \rho - 3, \quad |D_2| = \tau + \rho - 4, \quad |U| = 1.
+\]
+Define $M_{\tau,\rho}$ of rank $\rho$ by its proper cyclic flats: $F$ (rank $\rho - 2$), $H_1 := F \cup D_1$ (rank $\rho - 1$), and $H_2 := F \cup D_2$ (rank $\rho - 1$). For all $\tau \ge 3, \rho \ge 4$: $|F| = (\tau-2)(\rho-2) + 2 > \rho - 2$, $|D_1|, |D_2| \ge 3 > 1$, $H_1 \cap H_2 = F$, and $r(H_1) + r(H_2) - r(F) = \rho$, so $M_{\tau,\rho}$ is a valid $2$-paving matroid (minimum circuit size $\rho - 1$, attained inside $F$). Since $|F| \le \tau(\rho-2)$, $|H_1| = (\tau-1)(\rho-1) + 2 \le \tau(\rho-1)$ ($\ell_1 = 2$), and $|H_2| = (\tau-1)(\rho-1) + 1 \le \tau(\rho-1)$ ($\ell_2 = 1$), $M_{\tau,\rho}$ is $\tau$-packable by Edmonds' matroid partitioning theorem.
+
+A $\rho$-subset $Q \subseteq E$ with part-count vector $(a, b_1, b_2, c) = (|Q\cap F|, |Q\cap D_1|, |Q\cap D_2|, |Q\cap U|)$ is a basis of $M_{\tau,\rho}$ iff $a \le \rho-2$, $a+b_1 \le \rho-1$, $a+b_2 \le \rho-1$, and $c \le 1$. Assign probability uniformly within each of four valid basis types:
+\[
+\begin{aligned}
+T_1 &= (0, 1, \rho-1, 0) &&\text{(fails $H_1$: $a+b_1=1<2$),} & p_1 &= \frac{\rho^2 - 5\rho + 5}{\tau(\rho-1)(\rho-2)}, \\
+T_2 &= (0, \rho-1, 0, 1) &&\text{(fails $H_2$: $a+b_2=0<1$),} & p_2 &= \frac{\rho - 2}{\tau(\rho-1)}, \\
+T_3 &= (1, 0, \rho-2, 1) &&\text{(fails $H_1$: $a+b_1=1<2$),} & p_3 &= \frac{1}{\tau(\rho-1)}, \\
+T_4 &= (\rho-2, 1, 1, 0) &&\text{(good basis),} & p_4 &= 1 - p_1 - p_2 - p_3.
+\end{aligned}
+\]
+For $\rho \ge 4$, $\rho^2 - 5\rho + 5 \ge 1 > 0$, so $p_1, p_2, p_3 > 0$, and $p_1 + p_2 + p_3 = \frac{\rho-3}{\tau(\rho-2)} + \frac{\rho-2}{\tau(\rho-1)} = \frac{1}{\tau}\bigl(2 - \frac{1}{\rho-1} - \frac{1}{\rho-2}\bigr) < \frac{2}{\tau} \le \frac{2}{3}$, so $p_4 > 0$. The expected part counts match $(|F|, |D_1|, |D_2|, |U|)/\tau$ identically:
+\begin{itemize}
+\item $\mathbb{E}[c] = p_2 + p_3 = \frac{1}{\tau} = \frac{|U|}{\tau}$;
+\item $\mathbb{E}[a] = p_3 + (\rho-2)p_4 = (\rho-2) - \frac{\rho-3}{\tau} - \frac{(\rho-2)^2 - 1}{\tau(\rho-1)} = (\rho-2) - \frac{2(\rho-3)}{\tau} = \frac{|F|}{\tau}$;
+\item $\mathbb{E}[b_1] = (1 - p_2 - p_3) + (\rho-1)p_2 = 1 - \frac{1}{\tau} + \frac{\rho-2}{\tau} = \frac{\tau+\rho-3}{\tau} = \frac{|D_1|}{\tau}$;
+\item $\mathbb{E}[b_2] = \rho - \mathbb{E}[a] - \mathbb{E}[b_1] - \mathbb{E}[c] = \frac{|D_2|}{\tau}$.
+\end{itemize}
+Thus $\mu_{1/\tau}$ has uniform marginals $1/\tau$ and exact failure probability $\frac{1}{\tau}\bigl(2 - \frac{1}{\rho-1} - \frac{1}{\rho-2}\bigr)$, which at $\tau = 3, \rho = 6$ equals $\frac{31}{60} > \frac{1}{2}$ and increases strictly with $\rho$.
+\end{proof}
+
+\section{Rank-$4$ Complete $\tau \ge 4$ Ceiling for Simple ($2$-Paving) Matroids}
+
+Let $M$ be a $\tau$-packable $2$-paving matroid of rank $\rho = 4$ on $|E| = 4\tau$ ($\tau \ge 4$). Equivalently, $M$ is a \emph{simple} matroid of rank $4$: every point (rank-$1$ flat $T$) has $|T| = 1$, every bad line (rank-$2$ flat $F$) has $|F| \ge 2(\tau-1) + 1 = 2\tau - 1$, and every bad plane (rank-$3$ flat $H$) has $|H| \ge 3(\tau-1) + 1 = 3\tau - 2$. Any two distinct bad planes intersect in a line $F = H_1 \cap H_2$ of size $|F| \ge 2(3\tau - 2) - 4\tau = 2\tau - 4$. By the strict $< 2/\tau$ coupled-Markov pencil-collapse lemma (proved for all $\rho \ge 3, \tau \ge 3$ in \texttt{tau-four-rank-five.pdf}), any pencil of bad planes around a common line $F$, together with $F$ itself, has failure probability strictly less than $2/\tau$.
+
+\begin{theorem}[Rank-$4$ Universal Strict $< 2/\tau$ Ceiling for All $\tau \ge 4$]\label{thm:rank4-all-tau4}
+For every integer $\tau \ge 4$ and every $\tau$-packable simple ($2$-paving) matroid $M$ of rank $4$ on $|E| = 4\tau$, under any distribution $\mu_{1/\tau}$ on the bases $\mathcal{B}(M)$ with each element included with probability $1/\tau$,
+\[
+\mathbb{P}_{Q \sim \mu_{1/\tau}}(Q \text{ fails } M) < \frac{2}{\tau} \le \frac{1}{2}.
+\]
+\end{theorem}
+
+\begin{proof}
+We treat $\tau \ge 5$ and the critical all-tight case $\tau = 4$ separately.
+
+\medskip\noindent\textbf{Part I: $\tau \ge 5, \rho = 4$.}
+\begin{enumerate}
+\item \emph{Case 1 ($\le 1$ bad plane):} Three distinct bad lines would require $|F_1 \cup F_2 \cup F_3| \ge 3(2\tau - 1) - 3 = 6\tau - 6 > 4\tau$ (for $\tau \ge 4$), impossible. Thus $M$ has at most two bad lines, giving total failure at most $\frac{2}{3\tau} + 2\cdot\frac{1}{2\tau} = \frac{5}{3\tau} < \frac{2}{\tau}$.
+\item \emph{External line exclusion:} Since $(\tau - 3)\cdot 4 > 3\tau - 8 \iff \tau \ge 5$, no bad line $F' \ne F$ can coexist with any two distinct bad planes $H_1, H_2$ ($F = H_1 \cap H_2$).
+\item \emph{Case 2 ($\ge 2$ bad planes in a single pencil):} Zero external bad lines exist, so strict $< 2/\tau$ pencil collapse gives total failure $< 2/\tau$.
+\item \emph{Case 3 (non-pencil bad planes):} For $\tau \ge 8$, $(2\tau-8)\cdot 4 > 6\tau - 18$ excludes any three non-pencil bad planes. For $\tau \in \{5,6,7\}$, four bad planes without a $3$-pencil would give $4\tau - 8 \le N_3 + 2N_4 \le N_3 + 4N_4 \le 4(4-3) = 4$ (contradicting $\tau \ge 4$), and a $3$-pencil around $F$ plus a $4$th plane $H_4 \not\supset F$ forces $|F| \ge \frac{5\tau-6}{2}$ and $|H_4| \ge 6\tau - 14$, giving $4\tau \ge |F \cup H_4| \ge \frac{17\tau - 36}{2} \iff \tau \le 4$, contradicting $\tau \ge 5$. Hence $M$ has exactly three non-pencil bad planes $H_1,H_2,H_3$, with $|F_{ij}| = 2\tau - 4 + s_{ij}$, $|T| = 1 - t$ ($t \in \{0,1\}$), and balance $s_{12}+s_{13}+s_{23}+2t+R = S := 14 - 2\tau$ ($S \in \{4,2,0\}$ for $\tau = 5,6,7$), while $\ell_i = (\tau-6) + s_{ij} + s_{ik} + t + r_i \in \{1,2,3\}$.
+  \begin{itemize}
+  \item At $\tau = 7$ ($S=0$) and $\tau = 6$ ($S=2$): every valid tuple has $s_{ij} \le 2$ (zero bad lines $F_{ij}$) and $r_j + r_k + u < 3 - \ell_i$ for all non-tight $H_i$, giving identically $0$ failure.
+  \item At $\tau = 5$ ($S=4$): every valid tuple has $s_{ij} \le 2$ (since $s_{23} \ge 3$ with $S=4$ would leave $s_{12}+s_{13}+2t+R \le 1$, forcing $\ell_1 = -1 + s_{12}+s_{13}+t+r_1 \le 0 < 1$, contradiction), so zero bad lines exist. Moreover, at most two non-tight planes satisfy $r_j+r_k+u \ge 3 - \ell_i$ (as $\ell_1 = \ell_2 = \ell_3 = 1$ with all three active would require $r_2+r_3+u \ge 2$, $r_1+r_3+u \ge 2$, $r_1+r_2+u \ge 2 \implies 2R + u \ge 6 \implies R \ge 3$, whereas $\ell_1+\ell_2+\ell_3 = -3 + 2(4-2t-R) + 3t + R - u = 5 - t - u - R \ge 3$ forces $R \le 2$, contradiction!). Hence at most two planes are active, giving total failure at most $2 \cdot \frac{2}{3\cdot 5} = \frac{4}{15} < \frac{2}{5}$.
+  \end{itemize}
+\end{enumerate}
+
+\medskip\noindent\textbf{Part II: Critical all-tight boundary $\tau = 4, \rho = 4$ ($|E| = 16$).}
+Here bad planes have size $\ge 10$ ($\ell_H \in \{1,2,3\}$) and bad lines have size $\ge 7$ ($\ell_F \in \{1,2\}$).
+\begin{enumerate}
+\item \emph{Case 1 ($\le 1$ bad plane):} At most $2$ bad lines give failure $\le \frac{2}{12} + 2\cdot\frac{1}{8} = \frac{5}{12} < \frac{1}{2}$.
+\item \emph{Case 2 (single pencil around line $F$, plus possible external bad line $F' \ne F$):}
+  \begin{itemize}
+  \item \emph{Subcase 2a ($F' \not\subseteq H_1, H_2$):} The indicator bound $2|E| = 32 \ge |H_1| + |H_2| + 2|F'| - |H_1\cap F'| - |H_2\cap F'| \ge 10 + 10 + 14 - 1 - 1 = 32$ holds with equality everywhere, forcing $\mathbf{1}_{H_1}(e) + \mathbf{1}_{H_2}(e) = 2$ for every $e \in E \setminus F'$. Thus $E \setminus F' \subseteq H_1 \cap H_2 = F$, giving $|F| \ge 16 - 7 = 9 > 8 = 2\cdot 4$, impossible.
+  \item \emph{Subcase 2b ($F' \subseteq H_1$):} The disjointness bound $16 = |E| \ge |F'| + |H_2| - |F \cap F'| \ge 7 + 10 - 1 = 16$ holds with equality, forcing $|F'| = 7$ ($\ell_{F'} = 1$), $|H_2| = 10$ ($\ell_2 = 1$), $|F \cap F'| = 1$, and $E = (F \cup F') \sqcup (H_2 \setminus F)$, so $H_1 = F \cup F'$ (and no third bad plane $H_3 \supset F$ can exist since $H_3 \setminus F \subseteq E \setminus H_1 = H_2 \setminus F$). Now every basis $Q$ of $M$ satisfies $|Q \cap F'| \le 2$ and $|Q \cap H_2| \le 3$: since $E = H_2 \sqcup (F' \setminus T)$, $|Q \cap H_2| = 0$ would force $|Q \cap F'| = 4 > 2$ (so $H_2$ \emph{never} fails), and $|Q \cap F'| = 0$ would force $|Q \cap H_2| = 4 > 3$ (so $F'$ \emph{never} fails). Any further external bad line is again covered by Subcase 2a or by the same complement argument with $H_1,H_2$ interchanged, so it cannot fail. There is no bad line $F$ itself, since $|F|\le6$. Only $H_1$ can fail (when $|F|=5, |H_1|=11, \ell_1=2$), giving failure $\le \frac{3-2}{4(4-2)} = \frac{1}{8} < \frac{1}{2}$ (and $0$ for $|F|\in\{4,6\}$).
+  \item \emph{Subcase 2c (no external bad line):} Strict $< 2/4 = 1/2$ by strict pencil collapse.
+  \end{itemize}
+\item \emph{Case 3 ($3$-pencil around $F$ plus $4$th plane $H_4 \not\supset F$):}
+  Since $|F| \ge \lceil (3\cdot 10 - 16)/2 \rceil = 7$ and $|H_4| \ge 3\cdot 4 - 2\cdot 1 = 10$, equality in $16 = |E| \ge |F| + |H_4| - |F \cap H_4| \ge 7 + 10 - 1 = 16$ forces $|F| = 7$ ($\ell_F = 1$), $|H_4| = 10$ ($\ell_4 = 1$), $|F \cap H_4| = 1$, $E = F \cup H_4$, and $|H_1|=|H_2|=|H_3|=10$ ($\ell_i = 1$). Because $|Q \cap F| \le 2$ and $|Q \cap H_4| \le 3$ with $E = F \cup H_4$, no basis can have $|Q \cap F| = 0$ (which would force $|Q \cap H_4| = 4$) or $|Q \cap H_4| = 0$ (which would force $|Q \cap F| = 4$). Hence all five flats $F,H_1,H_2,H_3,H_4$ have identically zero failure. They exhaust the bad planes and bad lines: each of the three planes containing $F$ uses exactly three points off $F$ and their petals partition $E\setminus F$; no fourth plane containing $F$ fits. Any other bad plane not containing $F$ meets $F$ in at most one point, so it contains the nine points of $E\setminus F$ and intersects $H_4$ in at least nine points, forcing equality. A bad line distinct from $F$ can lie in at most one of these planes (its intersection with a plane not containing $F$ and any of the pencil planes has at most four points), and hence is excluded by Subcase 2a applied to two planes not containing that line.
+\item \emph{Case 4 (non-pencil triangle $H_1,H_2,H_3$):} Use $F_{ij}=H_i\cap H_j$, $T=H_1\cap H_2\cap H_3$, $s_{ij}=|F_{ij}|-4$, $t=1-|T|$, $r_i$ the number of elements only in $H_i$, $u$ outside all planes, and $R=r_1+r_2+r_3+u$. Then $s_{12}+s_{13}+s_{23}+2t+R=6$ and $\ell_i=s_{ij}+s_{ik}+t+r_i-2$.
+  By Subcase~2a, no external bad line $F' \notin \{F_{12},F_{13},F_{23}\}$ exists. If $\max(s_{ij})\le2$, no $F_{ij}$ is bad. The same counting proof as in \nolinkurl{tau-four-rank-five.pdf} applies: $\sum\ell_i+R=6-t-u\le6$ and $R\le3$. A failure of $H_i$ requires at least $3-\ell_i$ elements outside the three pair intersections, from the other singleton regions or outside all planes. When $R=3$, all $\ell_i=1$ and Markov gives at most $3/8$. When $R=2$, all excesses are one (bound $1/4$), or they are $(1,1,2)$; if both first planes can fail, necessarily $r_1=r_2=0,r_3=2,u=t=0$, so the third cannot fail. In either case at most two active events each have probability less than $1/4$. When $R=1$, at most two excesses are at least two, and when $R=0$, each excess is at most three and only tight planes could fail; tight planes never fail. Thus failure is strictly below $1/2$. If some $s_{ij} = 3$ (WLOG $s_{23} = 3$, so $|F_{23}| = 7, \ell_{F_{23}} = 1$), then $s_{12} + s_{13} + 2t + R = 3$ combined with $\ell_1 = s_{12} + s_{13} + t + r_1 - 2 \ge 1$ forces $t = 0$, $r_2 = r_3 = u = 0$, $\ell_1 = 1$, and $s_{12} + s_{13} + r_1 = 3$. Thus $E = H_1 \sqcup (F_{23} \setminus T)$; since $|Q \cap F_{23}| \le 2$ and $|Q \cap H_1| \le 3$, neither $H_1$ ($\ell_1=1$) nor $F_{23}$ ($\ell_{F_{23}}=1$) can ever fail! By symmetry, if $s_{12}=3$ (resp.\ $s_{13}=3$) then $F_{12}$ and $H_3$ (resp.\ $F_{13}$ and $H_2$) also never fail. Thus at most two non-tight planes (a subset of $\{H_2, H_3\}$) can fail, giving total failure $< \frac{1}{4} + \frac{1}{4} = \frac{1}{2}$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{corollary}[Complete $\tau \ge 4$ Peeling for All $2$-Paving Pairs of Rank $\rho \ge 4$]\label{cor:rank4-peeling}
+For every integer $\tau \ge 4$, any pair $(M_0, M_1)$ of $\tau$-packable simple ($2$-paving) matroids of rank $4$ on $|E| = 4\tau$ admits clean $\tau \to (\tau - 1)$ peeling and satisfies $\nu(M_0, M_1) \ge \tau - 2$. Combined with \texttt{tau-four-rank-five.pdf}, $\nu(M_0, M_1) \ge \tau - 2$ holds for \emph{all} pairs of $\tau$-packable $2$-paving matroids of rank $\rho \ge 4$ and $\tau \ge 4$.
+\end{corollary}
+\begin{proof}
+The vector $\mathbf 1/\tau$ lies in both base polytopes. Matroid intersection integrality yields a distribution on common bases with these marginals. The union of the two failure events has probability strictly below $4/\tau\le1$, so some common base preserves both matroid partition inequalities. Restrict and repeat until $\tau=3$, then take one common base by the same fractional intersection argument. The count is $(\tau-3)+1=\tau-2$; rank and the $2$-paving property persist while the residual partition exists. The earlier companion covers rank at least five.
+\end{proof}
+
+\section{Exact Arithmetic Verification Summary}
+An independent region-count replay enumerates actual triple and pair intersection sizes, singleton capacities, and all feasible rank-limited basis count vectors. For the non-pencil cases $\tau=4,5,6,7$, it finds respectively 81, 28, 7 and 1 normalized configurations, with exact upper bounds $3/8,2/15,0,0$ (the proof above only needs weaker bounds). Independently checked 1,617 sharpness parameters. The accompanying script \texttt{verify\_independent.py} computes these bounds without relying on the original verifier's normalized equations.
+
+The script \nolinkurl{verify_round348.py} uses strictly Python integers and \texttt{fractions.Fraction} (zero floats) and passes all 6 checks:
+(1) 372 explicit $M_{\tau,\rho}$ witnesses ($\tau=3\dots 14, \rho=4\dots 34$) verifying valid $2$-paving axioms, uniform marginals, exact failure $\frac{1}{\tau}(2 - \frac{1}{\rho-1} - \frac{1}{\rho-2})$, and $\frac{31}{60} > \frac{1}{2}$ at $(\tau=3,\rho=6)$;
+(2) rank-$4$, $\tau \ge 5$ ceiling $< 2/\tau$ including all 28/7/1 non-pencil triangles at $\tau = 5, 6, 7$ (max $\frac{4}{15}$ at $\tau = 5$, $0$ at $\tau=6,7$);
+(3) $(\tau=4,\rho=4)$ Case~1 ($\frac{5}{12} < \frac{1}{2}$), Case~2a impossibility, and exhaustive basis check of Case~2b ($\le \frac{1}{8}$);
+(4) exhaustive basis check of $(\tau=4,\rho=4)$ Case~3 ($3$-pencil + $H_4$: identically $0$ failure across all valid basis types);
+(5) all 8 $(\tau=4,\rho=4)$ Case~4 non-pencil triangles with $s_{23}=3$ (strictly $< 1/2$);
+(6) strict $< 2/\tau$ coupled-Markov pencil collapse at $\rho = 4$ for $\tau = 4\dots 12$.
+
+\begin{thebibliography}{9}
+\bibitem{ACZ2023} A.~Abdi, G.~Cornu\'ejols, and M.~Zlatin, \emph{On packing dijoins in digraphs and weighted digraphs}, SIAM J. Discrete Math. \textbf{37} (2023), no.~4, 2417--2461. \texttt{arXiv:2202.00392}.
+\bibitem{Lin2026} Y.-c.~Lin, \emph{Common colourings of two matroids when one is paving}, Hexagon preprint \texttt{hexagon:2612.01763v1}, December 13, 2026. \url{https://hexagonmath.org/abs/2612.01763v1}.
+\end{thebibliography}
+\end{document}

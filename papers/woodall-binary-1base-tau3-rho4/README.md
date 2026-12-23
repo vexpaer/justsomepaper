@@ -1,6 +1,6 @@
 # Woodall's conjecture at τ=3, ρ=4 for binary 1-base matroids
 
-**Ximing Wang** · [Manuscript PDF](woodall_tau3_rho4_binary_consolidated_rev3.pdf) · [TeX](woodall_tau3_rho4_binary_consolidated_rev3.tex) · [provisional O.W.L. A / 68](RATING.md).
+**Ximing Wang** · [Manuscript PDF](woodall_tau3_rho4_binary_consolidated_rev3.pdf) · [TeX](woodall_tau3_rho4_binary_consolidated_rev3.tex) · [provisional O.W.L. A / 70](RATING.md).
 
 **Scope.** A sink-regular (3,4)-bipartite digraph with minimum dicut 3, discrepancy 4, and a binary 1-base matroid has three disjoint dijoins. Separately, the proof excludes every rank-four, 12-element, three-base-partitionable candidate for this 1-base matroid that has a contraction whose simplification is the Fano matroid, without a representability assumption. General Woodall and general nonbinary (τ,ρ)=(3,4) remain open.
 
@@ -15,3 +15,9 @@ Run `python3 verify.py` from this folder using ordinary Python with assertions e
 Gemini assisted with exploration, orbit enumeration, certificate discovery, verifier scripting, and drafting. Dot independently inspected the matroid and dicut scope, recomputed the upper-set right-hand sides and dual constraints with rational arithmetic, and checked the pinned PDF byline and both deterministic replays.
 
 [Prior work and scope](PRIORITY.md) · [Licensing status](LICENSING.md). No external deposit or release is asserted.
+
+## General forbidden-minor supplement (R349)
+
+[PDF](forbidden-minors/forbidden-minors.pdf) · [TeX](forbidden-minors/forbidden-minors.tex) · [original verifier](forbidden-minors/verify_r349_woodall_excluded_minors_O7_F7_V8_P8.py) · [independent verifier](forbidden-minors/verify_independent.py).
+
+All 1-base matroids under the ACZ sink-regular hypotheses lie in the stated lattice-modular class. This class is minor- and dual-closed and excludes O7, non-Fano, Fano, their duals, Vámos V8, and ternary P8 as minors by balanced indicator identities. In particular **every binary 1-base matroid in the ACZ domain is regular**, not just the original rank-four case. Pointwise proofs on 192 Boolean cells independently replayed by rank-by-bases with full flacet tests and direct GF(3) dependence checks. No claim of minimal excluded minors, of membership inferred from a relaxation, or of full Woodall packing. Lean pending.

@@ -25,3 +25,7 @@ All 1-base matroids under the ACZ sink-regular hypotheses lie in the stated latt
 ## Near-regularity and quaternary supplement (R350)
 
 [PDF](near-regularity/near-regularity.pdf) · [TeX](near-regularity/near-regularity.tex) · [independent replay](near-regularity/independent.py). The new balanced certificates eliminate AG(2,3) minus a point and its dual/Delta–Y exchange, plus doubly relaxed P8 and its six-hyperplane relaxation. In the lattice-modular class, ternary equals near-regular, and GF(4) representability is equivalent to excluding U2,6, U4,6, P6. Actual lattice-modular presentations show sharpness inside that class, not realization by all Woodall digraphs. The original six exact checks and 256 independent Boolean cells plus the P6 71-upset audit passed. Lean not yet formalized; general Woodall remains open.
+
+## Regular decomposition and the threshold barrier (R351)
+
+[PDF](regular-threshold/paper.pdf) · [TeX](regular-threshold/paper.tex) · [Independent replay](regular-threshold/independent351.py). Alternative proof for rank ≤4 regular three-base-partitionable matroids; both K4-minor-free remainder and its partition into two bases are verified. Explicit simple graphic and subdivided cographic families show the general regular-matroid property cannot hold uniformly beyond rank four. This is not a Woodall counterexample; the previously admitted binary rank-four scope overlaps. Lean pending.

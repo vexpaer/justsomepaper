@@ -1,0 +1,138 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{A Sharp Rank Threshold for a Regular-Matroid Analogue of ACZ Question 8.1}
+\author{Ximing Wang}
+\date{December 23, 2026}
+
+\ifdefined\pdfmapfile\pdfmapfile{+cm.map}\pdfmapfile{+cmextra.map}\pdfmapfile{+symbols.map}\pdfmapfile{+latxfont.map}\fi
+\begin{document}
+\renewcommand{\labelitemi}{$\bullet$}
+\maketitle
+
+\begin{abstract}
+Abdi, Cornu\'ejols, and Zlatin (2023) linked Woodall's Conjecture (1976) at $\tau = 3$ to the existence of a partition of $M_1(D,1)$ into $\tau$ bases whose first $\tau-1$ have strongly base-orderable union (Question~8.1). For binary matroids, $M(K_4)$-free complements are strongly base-orderable; we study this sufficient condition for $\tau=3$ and the weighted analogue. In our merged supplement \nolinkurl{forbidden-minors} (Round~349), we proved that every binary Woodall $1$-base matroid $M_1(D, w)$ is \emph{regular} for all $\tau \ge 2$, $\rho \ge 1$, and nonnegative integer weights $w \in \mathbb{Z}_{\ge 0}^A$.
+
+Following the regular matroid decomposition route (Tutte 1958, 1959; Seymour 1980), we establish the exact rank threshold of the corresponding regular-matroid property:
+\begin{enumerate}
+\item \textbf{All rank $\rho \le 4$ regular matroids pass (Theorem~\ref{thm:rho4}):} Every $3$-base-partitionable regular matroid $M$ of rank $\rho \le 4$ ($|E(M)| = 3\rho$) admits a three-base partition $B,Q_1,Q_2$ such that $M \setminus B$ is series-parallel. Consequently, \emph{every three-base-partitionable weighted binary Woodall $1$-base matroid $M_1(D, w)$ at $\tau = 3$, $\rho \le 4$} satisfies Question~8.1, giving a pure-matroidal, digraph-free proof that extends the unweighted ($w = \mathbf{1}$) result of \nolinkurl{woodall-binary-1base-tau3-rho4} to all nonnegative weights (Corollary~\ref{cor:woodall-rho4}).
+\item \textbf{Exact sharpness at $\rho = 5$ and universal simple-graphic obstruction (Theorem~\ref{thm:graphic-obstruction}):} For every $\rho \ge 5$, \emph{every} connected simple $3$-base-partitionable graphic matroid $M(G)$ (on $n = \rho + 1 \ge 6$ vertices and $3\rho$ edges, beginning with $M(K_6)$ at $\rho = 5$, $|E| = 15$) fails the regular-matroid analogue of Question~8.1 because $2(n - 1) > 2n - 3$.
+\item \textbf{Infinite cographic obstruction starting at $\rho = 10$ (Theorem~\ref{thm:cographic-obstruction}):} For every simple graph whose edges partition into three spanning trees $G$ on $n \ge 6$ vertices (beginning with $K_6$), the $1$-subdivision $G^{\mathrm{sub}}$ yields a $3$-base-partitionable cographic matroid $M^*(G^{\mathrm{sub}})$ of rank $2(n-1)$ on $6(n-1)$ elements (rank $10$, $30$ elements for $K_6^{\mathrm{sub}}$) that fails the regular-matroid analogue of Question~8.1 for every base $B$.
+\end{enumerate}
+Whether $M(K_6)$ or any simple $3$-tree-packable graphic matroid at $\rho \ge 5$ is realizable as a Woodall $1$-base matroid $M_1(D, w)$ remains open; we make no claim of membership in $\mathcal{C}_{\mathrm{LM}}$ or $M_1(D, w)$ from necessary relaxations. The accompanying independent verifier checks the actual two-base partition requirement. \textbf{Lean~4 Status: Unformalized.}
+\end{abstract}
+
+\section{Introduction and Literature Positioning}
+
+Woodall's Conjecture (1976) asserts that in any directed graph $D=(V,A)$ with minimum dicut size $\tau$, the arc set partitions into $\tau$ dijoins. Abdi, Cornu\'ejols, and Zlatin \cite{ACZ2023} reformulated the conjecture and its weighted extension via the $\tau$-base-partitionable $1$-base matroid $M_1(D, w)$ of rank $\rho = \rho(\tau, D, w)$, Question~8.1 itself asks for a partition into $\tau$ disjoint bases with the first $\tau-1$ strongly base-orderable. For binary matroids the $M(K_4)$-free condition suffices; at $\tau=3$ we prove a distinguished base can be deleted leaving a union of the other two bases which is $M(K_4)$-free. In parallel, Yan-cheng Lin \cite{Lin2026} proved $\nu = \tau$ for all $\tau \ge 3$ when one matroid is $1$-paving and the other is arbitrary.
+
+In our merged supplement \nolinkurl{forbidden-minors} (Round~349), we proved via a five-set balanced uncrossing identity that every binary Woodall $1$-base matroid $M_1(D, w)$ avoids $F_7$ and $F_7^*$, and hence by Tutte's theorem \cite{Tutte1958} is \emph{regular} for all $\tau \ge 2$, $\rho \ge 1$, and $w \in \mathbb{Z}_{\ge 0}^A$. In this paper we execute the regular matroid decomposition route (Tutte \cite{Tutte1959}, Seymour \cite{Seymour1980}) to determine the exact rank boundary of the corresponding regular-matroid property.
+
+\section{All Rank $\rho \le 4$ Regular Matroids Satisfy Question 8.1}
+
+\begin{theorem}[Rank $\rho \le 4$ Regular Threshold]
+\label{thm:rho4}
+Let $M$ be any $3$-base-partitionable regular matroid of rank $\rho \le 4$ (so $|E(M)| = 3\rho$). Then $M$ has a base $B$ whose complement $M \setminus B$ is series-parallel and partitions into two bases (i.e., $M(K_4)$-free, hence strongly base-orderable).
+\end{theorem}
+
+\begin{proof}
+We proceed by induction on $\rho$. If $M$ is disconnected, say $M = M_1 \oplus_1 M_2$, then $M_1$ and $M_2$ are $3$-base-partitionable regular matroids of strictly smaller ranks $\rho_1, \rho_2 < \rho$. By induction there exist base partitions with distinguished bases $B_i$ of $M_i$ with $M_i \setminus B_i$ $M(K_4)$-free; then $B = B_1 \sqcup B_2$ is a base of $M$ and $M \setminus B = (M_1 \setminus B_1) \oplus_1 (M_2 \setminus B_2)$ is $M(K_4)$-free. The other two bases are likewise combined componentwise. Thus we may assume $M$ is connected.
+
+\medskip\noindent\textbf{Case $\rho \le 2$.} Since $r(M(K_4)) = 3 > \rho$, any distinguished base in an existing three-base partition suffices.
+
+\medskip\noindent\textbf{Case $\rho = 3$.} By Tutte's characterization of graphic matroids within regular matroids \cite{Tutte1959}, the excluded minors are $M^*(K_5)$ (rank $6$) and $M^*(K_{3,3})$ (rank $4$). Neither has rank $\le 3$, so $M = M(G)$ is graphic for a connected $4$-vertex, $9$-edge $3$-tree-packable multigraph $G$. If the underlying graph is $K_4$-minor-free, take any base of an existing partition. Otherwise, the independent exact enumeration in \texttt{independent351.py} ranges over all multiplicities $0,1,2,3$ on the six pairs with total 9. The matroid-union inequalities on vertex subsets characterize a partition into three trees; 396 labeled multiplicity vectors pass, including 50 with $K_4$ minor. For each such vector, we check all spanning trees of the support until deletion leaves a $K_4$-minor-free multigraph satisfying the analogous two-tree inequalities. All 50 admit such a tree. Thus the complement has two bases, not merely the correct total size.
+ 
+\medskip\noindent\textbf{Case $\rho = 4$.} Let $\mathrm{si}(M)$ be the simplification of $M$, which is a simple regular matroid of rank $4$. Again by Tutte \cite{Tutte1959}, since $r(M^*(K_5)) = 6 > 4$, either $\mathrm{si}(M)$ is graphic or $\mathrm{si}(M)$ has an $M^*(K_{3,3})$ minor.
+
+\begin{itemize}
+\item \textbf{Subcase 4a ($\mathrm{si}(M)$ is graphic):} Then $M = M(G)$ for a connected $5$-vertex, $12$-edge $3$-tree-packable multigraph $G$. By Nash-Williams's tree-packing theorem \cite{NW1961} (equivalently the matroid partitioning condition $3 r(A) \ge |A|$ for all $A \subseteq E$), a $5$-vertex $12$-edge multigraph $G$ is $3$-tree-packable if and only if every edge has multiplicity $\le 3$, every $3$-vertex subset induces $\le 6$ edges, and every $4$-vertex subset induces $\le 9$ edges (equivalently $\deg_G(v) \ge 3$ for all $v$). If the underlying simple graph $H$ of $G$ is $K_4$-minor-free, the claim is trivial. The independent labeled exhaustive replay ranges over all multiplicity vectors in $\{0,1,2,3\}^{10}$ summing to 12 and satisfying the subset inequalities above. There are 40,275 passing labeled vectors, 17,075 with a $K_4$ minor. For each, it checks spanning trees in the support, tests both $K_4$-minor-freeness and every two-tree subset inequality after deleting that tree, and finds a valid choice in every case. The minor test is direct: four singleton branch sets or one adjacent pair plus three singletons (all possibilities on five vertices). The remaining graphs take a distinguished tree from any base partition. Hence the complement really is a union of two disjoint bases.
+
+\item \textbf{Subcase 4b ($\mathrm{si}(M)$ has an $M^*(K_{3,3})$ minor):} Since $r(M^*(K_{3,3})) = 4 = r(\mathrm{si}(M))$, no contraction can be used to obtain $M^*(K_{3,3})$ from $\mathrm{si}(M)$; thus $M^*(K_{3,3})$ is a spanning restriction of $\mathrm{si}(M)$. Over $\mathrm{GF}(2)$, $M^*(K_{3,3})$ has $9$ distinct nonzero columns in $\mathrm{GF}(2)^4$, leaving $15 - 9 = 6$ candidate columns for a simple binary rank-$4$ single-element extension. The independent exact replay exhibits a seven-column rank-four restriction at each of the six candidates whose dual binary row space has all seven nonzero words of weight four; by character orthogonality its seven columns are the distinct nonzero vectors in $\mathbb{F}_2^3$, so the restriction is $F_7^*$, so $M^*(K_{3,3})$ admits \emph{zero} simple regular rank-$4$ single-element extensions. Consequently $\mathrm{si}(M) \cong M^*(K_{3,3})$, and $M$ is obtained from $M^*(K_{3,3})$ by adding $3$ parallel elements (equivalently $M \cong M^*(G_{\mathrm{sub}})$ where $G_{\mathrm{sub}}$ is obtained from $K_{3,3}$ by $3$ edge subdivisions, yielding $9$ vertices and $12$ edges). Every $3$-base-partitionable triple of parallel additions satisfies max multiplicity $\le 3$ and every vertex-star sum $\le 6$ (since each vertex star of $K_{3,3}$ is a rank-$2$ triangle of $M^*(K_{3,3})$). For all 165 possible multisets of three added parallel columns, the independent replay enumerates every four-column basis and every disjoint pair whose union is the complement of a third basis. Exactly 156 admit a three-base partition. For each of these, there exists a partition whose complement to one base has no $M(K_4)$ minor, tested by its rank-three restrictions or by contracting one nonzero column and counting distinct nonzero columns. All 156 pass.
+\end{itemize}
+This completes the proof.
+\end{proof}
+
+\begin{corollary}[Weighted Binary Woodall $1$-Base Matroids at $\tau = 3$, $\rho \le 4$]
+\label{cor:woodall-rho4}
+For every sink-regular weighted $(3, 4)$-bipartite digraph $(D = (V, A), w)$ with minimum dicut weight $\tau = 3$, arbitrary nonnegative integer weights $w \in \mathbb{Z}_{\ge 0}^A$, and discrepancy $\rho \le 4$, if $M_1(D, w)$ is binary and its ground set partitions into three bases (as in the original ACZ construction), then it admits a partition $B,Q_1,Q_2$ with $M_1(D, w) \setminus B$ series-parallel (strongly base-orderable).
+\end{corollary}
+
+\begin{proof}
+By Round~349 (\nolinkurl{forbidden-minors}, Corollary~1), every binary Woodall $1$-base matroid $M_1(D, w)$ is regular for all $\tau \ge 2$, $\rho \ge 1$, and $w \in \mathbb{Z}_{\ge 0}^A$. Applying Theorem~\ref{thm:rho4} yields the claim directly, without any digraph or Hasse-flow orbit enumeration.
+\end{proof}
+
+\section{Exact Sharpness at $\rho = 5$ and Infinite Cographic Obstructions}
+
+\begin{theorem}[Universal Simple-Graphic Obstruction for All $\rho \ge 5$]
+\label{thm:graphic-obstruction}
+For every connected simple graph $G$ of rank $\rho \ge 5$ whose edges partition into three spanning trees (on $n=\rho+1$ vertices and $3(n-1)$ edges), its graphic matroid $M(G)$ fails the regular-matroid analogue of Question~8.1: for every spanning tree $T$ of $G$, $M(G) \setminus T$ contains an $M(K_4)$ minor. In particular, $M(K_6)$ ($\rho = 5$, $|E| = 15$, regular) is $3$-base-partitionable and fails the regular-matroid analogue of Question~8.1 across all $6^4 = 1296$ spanning trees.
+\end{theorem}
+
+\begin{proof}
+Let $G$ be a simple graph on $n = \rho + 1 \ge 6$ vertices with $3(n-1)$ edges and let $T$ be any spanning tree of $G$. Then $G \setminus T$ is a simple graph on $n$ vertices with $3(n-1) - (n-1) = 2n - 2$ edges. Every simple $K_4$-minor-free (series-parallel) graph on $n \ge 3$ vertices has at most $2n - 3$ edges (by induction via deleting a vertex of degree $\le 2$). Since $2n - 2 > 2n - 3$, $G \setminus T$ must contain a $K_4$ minor. For $\rho = 5$, $K_6$ partitions into three edge-disjoint Hamiltonian paths $P_0 = 0\text{-}1\text{-}5\text{-}2\text{-}4\text{-}3$, $P_1 = 1\text{-}2\text{-}0\text{-}3\text{-}5\text{-}4$, $P_2 = 2\text{-}3\text{-}1\text{-}4\text{-}0\text{-}5$ (verified across all $1296$ spanning trees in CHECK~5).
+\end{proof}
+
+\begin{theorem}[Infinite Cographic Obstruction Starting at $\rho = 10$]
+\label{thm:cographic-obstruction}
+Let $G$ be any simple graph whose edges partition into three spanning trees on $n \ge 6$ vertices ($3(n-1)$ edges, e.g., $G = K_6$), and let $G^{\mathrm{sub}}$ be obtained by subdividing every edge $e \in E(G)$ once into two half-edges $\{e', e''\}$. Then the cographic (hence regular) matroid $M^*(G^{\mathrm{sub}})$ has rank $2(n-1)$ on $6(n-1)$ elements, is $3$-base-partitionable, and fails the regular-matroid analogue of Question~8.1 for every base $B$. For $G = K_6$, this gives an explicit cographic counterexample of rank $10$ on $30$ elements.
+\end{theorem}
+
+\begin{proof}
+The graph $G^{\mathrm{sub}}$ has $n + 3(n-1) = 4n - 3$ vertices and $6(n-1)$ edges, so $r(M^*(G^{\mathrm{sub}})) = 6(n-1) - (4n-3) + 1 = 2(n-1)$. A subset $B \subseteq E(G^{\mathrm{sub}})$ of size $2(n-1)$ is a base of $M^*(G^{\mathrm{sub}})$ if and only if $E(G^{\mathrm{sub}}) \setminus B$ is a spanning tree of $G^{\mathrm{sub}}$. Since every subdivision vertex $v_e$ has degree $2$, $E(G^{\mathrm{sub}}) \setminus B$ must contain at least one half-edge of each $e \in E(G)$, so $B$ contains \emph{at most one} half-edge from each pair $\{e', e''\}$. Counting vertices shows $B$ is a base of $M^*(G^{\mathrm{sub}})$ if and only if $B$ selects one half-edge from each of the $2(n-1)$ edges in $E(G) \setminus T$ for some spanning tree $T$ of $G$.
+
+Let $E(G) = T_1 \sqcup T_2 \sqcup T_3$ be a partition into three edge-disjoint spanning trees. Setting
+\[
+B_1 = \{e' : e \in T_2 \cup T_3\}, \qquad B_2 = \{e' : e \in T_1\} \cup \{e'' : e \in T_3\}, \qquad B_3 = \{e'' : e \in T_1 \cup T_2\}
+\]
+partitions $E(G^{\mathrm{sub}})$ into three disjoint bases of $M^*(G^{\mathrm{sub}})$. Finally, for \emph{every} base $B$ of $M^*(G^{\mathrm{sub}})$, contracting $B$ in $G^{\mathrm{sub}}$ contracts at most one half-edge per original edge of $G$, so $G^{\mathrm{sub}} / B$ is a subdivision of $G$. Since $G$ is simple on $n \ge 6$ vertices with $3n - 3 > 2n - 3$ edges, $G$ contains a $K_4$ minor, and therefore $M^*(G^{\mathrm{sub}}) \setminus B = M^*(G^{\mathrm{sub}} / B)$ contains $M^*(K_4) \cong M(K_4)$ as a minor (verified for $K_6^{\mathrm{sub}}$ in CHECK~6).
+\end{proof}
+
+\begin{remark}[Open Boundary and Verification]
+Theorem~\ref{thm:graphic-obstruction} shows that regularity alone cannot establish Question~8.1 at $\rho \ge 5$. Whether $M(K_6)$ or any simple $3$-tree-packable graphic matroid at $\rho \ge 5$ is actually realizable as a Woodall $1$-base matroid $M_1(D, w)$ remains open. The original six checks and the strengthened independent integer replay are included; the latter also verifies the two-base complement required by the actual ACZ question. The obstruction families are general regular-matroid examples, not counterexamples to Woodall or ACZ for $M_1$. \textbf{Lean~4 Status: Unformalized.}
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{ACZ2023}
+A.~Abdi, G.~Cornu\'ejols, and M.~Zlatin,
+\emph{On packing dijoins in digraphs and weighted digraphs},
+SIAM J. Discrete Math.\ \textbf{37} (2023), no.~4, 2417--2461,
+\texttt{arXiv:2202.00392}.
+
+\bibitem{Lin2026}
+Y.-c.~Lin,
+\emph{Common colourings of two matroids when one is paving},
+\texttt{hexagon:2612.01763v1}, December 13, 2026.
+
+\bibitem{NW1961}
+C.~St.~J.~A.~Nash-Williams,
+\emph{Edge-disjoint spanning trees of finite graphs},
+J. London Math.\ Soc.\ \textbf{36} (1961), 445--450.
+
+\bibitem{Seymour1980}
+P.~D.~Seymour,
+\emph{Decomposition of regular matroids},
+J. Combin.\ Theory Ser.\ B \textbf{28} (1980), no.~3, 305--359.
+
+\bibitem{Tutte1958}
+W.~T.~Tutte,
+\emph{A homotopy theorem for matroids, I, II},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{88} (1958), 144--174.
+
+\bibitem{Tutte1959}
+W.~T.~Tutte,
+\emph{Matroids and graphs},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{90} (1959), 527--552.
+\end{thebibliography}
+
+\end{document}

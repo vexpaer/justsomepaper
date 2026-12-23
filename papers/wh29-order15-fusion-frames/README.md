@@ -1,6 +1,6 @@
 # Exact Off-Mid-Rank Grassmannian Deficit Scaling and a Certified Order-15 WH(29) 14-SIC Family
 
-**Ximing Wang** · O.W.L. [provisional A / 65](RATING.md)
+**Ximing Wang** · O.W.L. [provisional A / 69](RATING.md)
 
 The [parity/affine and split WH(31) supplement](parity-affine/) extends the nominal deficit bound to all odd-dimensional pure symplectic subgroups, classifies equality and gives an explicit affine obstruction in dimension nine. It also certifies a split order-15 rank-15/16 local branch in dimension 31. Neither new result is Lean formalized.
 
@@ -16,3 +16,7 @@ Novelty is limited to the certified order-15 branch and exact stabilizer plus th
 ## Torsion and affine shear supplement (R222–R223)
 
 [PDF](torsion-affine/torsion-affine.pdf) · [TeX](torsion-affine/torsion-affine.tex) · [exact independent replay](torsion-affine/verify_affine_torsion.py). All even dimensions and every rank exclude the specified affine order-two shear lifts. For every odd prime divisor of the dimension, off-middle ranks not divisible by that prime exclude the affine shear lifts; exact centered rank splits and torsion overlap conditions at middle rank and prime-divisible rank follow. Dot also strengthened the isolated qubit restriction to arbitrary non-scalar local unitaries, and derived the general simple-spectrum local purity obstruction. The prime middle-rank torus classification is only in the stated eigenspace stratum; prior parity-type construction credited. Original R222/R223 interval replays passed; 3,819 exact affine phase cases, 13,470 rank cases, 210 CRT factorizations and small integer minima independently checked. No rank-one SIC existence/nonexistence conclusion outside the stabilizers specified. Lean pending.
+
+## Locally-fixed affine cohomology and Zak-fibre obstructions (R224)
+
+[PDF](zak-affine-cohomology/paper.pdf) · [TeX](zak-affine-cohomology/paper.tex) · [Independent exact replay](zak-affine-cohomology/independent224.py). For anisotropic congruence-kernel two-planes, nontrivial locally fixed affine classes force at least four singleton fibres and exclude every true WH r-SIC of nontrivial rank in dimension p². Odd multiples p²m have the stated middle/small-rank obstructions; exact pure-symplectic minima also derived. 13,205 maps and 22,608 independent rank checks; odd dimension only. Not a general SIC solution; Lean pending.

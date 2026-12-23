@@ -80,23 +80,25 @@
     "papers/woodall-binary-1base-tau3-rho4": {
       "grade": "A",
       "assessment": "provisional",
-      "total": 70,
+      "total": 72,
       "dimensions": {
         "difficulty": 18,
-        "originality": 18,
+        "originality": 19,
         "importance": 12,
-        "reach": 12,
+        "reach": 13,
         "history_attention": 6,
         "method_innovation": 4
       },
-      "basis": "Restricted binary 1-base matroid dijoin packing at minimum dicut 3 and discrepancy 4; field-independent Fano-contraction exclusion in the twelve-element rank-four format. Exact classification and dual verification; general nonbinary and Woodall remain open, no Lean. R349 establishes a minor/dual-closed lattice-modular class containing ACZ 1-base matroids and forbids O7, F7−, F7, their duals, V8 and P8; binary implies regular in the ACZ domain. Independent exact rank and Boolean witnesses, not minimal excluded-minor classification or proof of general Woodall. A/70.",
+      "basis": "Restricted binary 1-base matroid dijoin packing at minimum dicut 3 and discrepancy 4; field-independent Fano-contraction exclusion in the twelve-element rank-four format. Exact classification and dual verification; general nonbinary and Woodall remain open, no Lean. R349 establishes a minor/dual-closed lattice-modular class containing ACZ 1-base matroids and forbids O7, F7−, F7, their duals, V8 and P8; binary implies regular in the ACZ domain. Independent exact rank and Boolean witnesses, not minimal excluded-minor classification or proof of general Woodall. A/70. R350 adds AG(2,3)-e, its dual/Delta-Y and relaxed P8 obstructions; exact near-regular and quaternary minor characterizations within C_LM with explicit internal membership, not general Woodall or actual digraph realization of sharpness examples. A/72.",
       "assessment_date": "2026-12-24",
       "evidence": [
         "papers/woodall-binary-1base-tau3-rho4/woodall_tau3_rho4_binary_consolidated_rev3.tex",
         "papers/woodall-binary-1base-tau3-rho4/PRIORITY.md",
         "papers/woodall-binary-1base-tau3-rho4/verify.py",
         "papers/woodall-binary-1base-tau3-rho4/forbidden-minors/forbidden-minors.tex",
-        "papers/woodall-binary-1base-tau3-rho4/forbidden-minors/verify_independent.py"
+        "papers/woodall-binary-1base-tau3-rho4/forbidden-minors/verify_independent.py",
+        "papers/woodall-binary-1base-tau3-rho4/near-regularity/near-regularity.tex",
+        "papers/woodall-binary-1base-tau3-rho4/near-regularity/independent.py"
       ]
     },
     "papers/baca-2015-tk4-antimagic": {

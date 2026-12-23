@@ -21,7 +21,7 @@
     "O": 3,
     "E": 31,
     "A": 43,
-    "P": 171,
+    "P": 172,
     "D": 57,
     "T": 11,
     "Pending": 10
@@ -9247,6 +9247,27 @@
       ],
       "assessment_date": "2026-12-14",
       "assessment_scope": "Retain Pending until the concrete real-matrix spectral bridge, IVT existence step, and parameter-surjectivity argument are established in the manuscript or formalized."
+    },
+    "papers/ramanujan-generalized-petersen-signings": {
+      "grade": "P",
+      "assessment": "provisional",
+      "total": 59,
+      "dimensions": {
+        "difficulty": 15,
+        "originality": 16,
+        "importance": 10,
+        "reach": 10,
+        "history_attention": 5,
+        "method_innovation": 3
+      },
+      "basis": "Gemini2 G2-05 Round 2 even-step signing construction independently extended by Dot to exact finite reduction and all 460 Ramanujan generalized Petersen parameter pairs, with 198 nonbipartite pairs and 41,352 positive integer pivots. Exact norm sqrt(5+2sqrt2) for every even n, even k via anticommutation. Bipartite existence and unsigned Fourier formula credited to prior work; general Ramanujan-base conjecture remains open. No Lean. Provisional mathematical novelty for scoped construction and exact classification, not global priority certification.",
+      "assessment_date": "2026-12-24",
+      "evidence": [
+        "papers/ramanujan-generalized-petersen-signings/paper.tex",
+        "papers/ramanujan-generalized-petersen-signings/PRIORITY.md",
+        "papers/ramanujan-generalized-petersen-signings/verify.py",
+        "papers/ramanujan-generalized-petersen-signings/cert.json"
+      ]
     }
   }
 }

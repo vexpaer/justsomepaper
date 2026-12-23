@@ -1,0 +1,69 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\ifdefined\pdfmapfile\pdfmapfile{+cm.map}\pdfmapfile{+cmextra.map}\pdfmapfile{+symbols.map}\pdfmapfile{+latxfont.map}\pdfmapfile{+euler.map}\fi
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={Strict Ramanujan signings for generalized Petersen graphs}}
+\newtheorem{theorem}{Theorem}
+\title{Strict Ramanujan Signings for Every Ramanujan Generalized Petersen Graph}
+\author{Ximing Wang}
+\date{December 24, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We certify that every simple cubic generalized Petersen graph which is Ramanujan has an edge signing with signed adjacency norm strictly less than $2\sqrt2$. A finite reduction bounds the outer cycle length by $255$, and an exact interval classification gives 460 parameter pairs, including 198 nonbipartite pairs. Explicit signings and fraction-free positive-definiteness certificates cover all 460 pairs. Independently, every even-order, even-step generalized Petersen graph has an explicit signing of norm exactly $\sqrt{5+2\sqrt2}$, without a Ramanujan assumption. This is a restricted contribution to the still-open Ramanujan-base signing question, not a solution for arbitrary cubic graphs.
+\end{abstract}
+\section{Problem and scope}
+The general Bilu--Linial signing conjecture for regular graphs was refuted by Xu and Beiruty in 2026. The restriction to Ramanujan base graphs remains a separate question (Song, Section 8, Problem 4). The bipartite case follows from Marcus--Spielman--Srivastava; we treat the generalized Petersen family with explicit certificates, including its nonbipartite members.
+
+For $n\ge3$ and $1\le k<n/2$, write $GP(n,k)$ for the graph on $u_i,v_i$ ($i\in\mathbb Z/n\mathbb Z$) with edges $u_i u_{i+1}$, $u_i v_i$, and $v_i v_{i+k}$. This is connected, simple and cubic. It is bipartite precisely when $n$ is even and $k$ is odd: the outer cycle forces alternating colors, spokes reverse them, and the inner edges must also change colors.
+
+\begin{theorem}
+Every Ramanujan $GP(n,k)$ has a signing $\sigma$ with $\|A_\sigma\|<2\sqrt2$. Exactly 460 admissible ordered parameter pairs $(n,k)$ are Ramanujan; 198 are nonbipartite. This count is of parameter pairs, not isomorphism classes. The largest $n$ is 112.
+\end{theorem}
+\begin{proof}
+Fourier decomposition of the unsigned adjacency matrix gives the real symmetric blocks
+\[
+B_j=\begin{pmatrix}2\cos(2\pi j/n)&1\\1&2\cos(2\pi kj/n)\end{pmatrix},\quad 0\le j<n.
+\]
+At $j=0$ the eigenvalues are $3,1$; if the graph is bipartite at $j=n/2$ they are $-3,-1$. Connectivity implies that there are no other trivial eigenvalues.
+
+For $n\ge256$, divide the circle into 16 equal half-open intervals. Among the 17 residues $jk/n$ for $0\le j\le16$, two lie in one interval. Their difference gives $1\le \ell\le16$ with distance of $k\ell/n$ to an integer $\le1/16$; also $\ell/n\le1/16$. Hence the Rayleigh quotient of $B_\ell$ on $(1,1)$ is at least $1+2\cos(\pi/8)>2\sqrt2$ (the exact inequality follows from $2\cos(\pi/8)=\sqrt{2+\sqrt2}$). This is a nontrivial mode since $\ell<n/2$. Thus no such graph is Ramanujan.
+
+For $3\le n<256$, put $a=2\cos(2\pi j/n)$ and $b=2\cos(2\pi kj/n)$. All eigenvalues of a nontrivial block lie in $[-\sqrt8,\sqrt8]$ precisely when both determinants
+\[
+7+ab+\sqrt8(a+b),\qquad 7+ab-\sqrt8(a+b)
+\]
+are nonnegative, because the diagonal entries of $\sqrt8 I\pm B_j$ are positive. The companion integer-only verifier uses outward intervals of scale $10^{18}$, Machin's identity for $\pi$ with alternating arctangent tails, and 22 cosine terms with the next term bounding the remainder on $[0,\pi]$. Every tested determinant has a certified strict sign; candidates must pass every nontrivial block. This finite exhaustive classification includes 16,129 admissible parameter pairs and no indeterminate sign. The resulting list is in \texttt{cert.json}.
+
+For each accepted pair, the file also provides a binary string encoding edge signs (one means $+1$, zero means $-1$) in the order of outer edges, spokes, and inner edges, each listed by increasing $i$. The verifier checks all these signed adjacency matrices independently. It forms the symmetric integer matrix $8I-A_\sigma^2$ and applies exact Bareiss elimination: the successive pivots are leading principal minors. All are positive, so Sylvester's criterion implies strict positive definiteness and hence the claimed norm bound. No heuristic search or floating-point eigenvalue is used to certify the results.
+\end{proof}
+
+\section{An all-size construction}
+The next bound has an independent analytic proof using anticommutation, and its scope is not confined to Ramanujan base graphs.
+\begin{theorem}
+Let $n$ and $k$ be even, with $2\le k<n/2$. Assign signs $+1$ to outer edges and spokes and $(-1)^i$ to the inner edge $v_iv_{i+k}$. Then the signed adjacency norm is exactly $\sqrt{5+2\sqrt2}<2\sqrt2$.
+\end{theorem}
+\begin{proof}
+On $\mathbb R^n$ let $S$ be the cyclic shift, $A=S+S^{-1}$, $C=S^k+S^{-k}$ and $J=\operatorname{diag}((-1)^i)$. Since $k$ and $n$ are even, $JC=CJ$, $JA=-AJ$, and $AC=CA$. The signed matrix is
+\[
+H=\begin{pmatrix}A&I\\I&JC\end{pmatrix}.
+\]
+Writing $D=JC$, we have $AD+DA=0$, $\|A\|,\|D\|\le2$. Therefore $(A+D)^2=A^2+D^2$ and
+\[
+H^2=\begin{pmatrix}A^2+I&A+D\\A+D&D^2+I\end{pmatrix}.
+\]
+For any pair of vectors its quadratic form is at most $5(\|x\|^2+\|y\|^2)+2\sqrt8\|x\|\|y\|$, proving $\|H\|^2\le5+2\sqrt2$. Equality holds on the invariant four-dimensional subspace of vectors constant on each parity class in each layer: on the parity-constant subspace $A=2\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$ and $D=2\operatorname{diag}(1,-1)$; the diagonal blocks of $H^2$ equal $5I$ and $(A+D)^2=8I$. Thus the bound is exact for every stated pair.
+\end{proof}
+For comparison all prisms $GP(n,1)$ admit outer and spoke signs $+1$ and inner signs $-1$. Their Fourier blocks have eigenvalues $\pm\sqrt{4\cos^2(2\pi j/n)+1}$, so their signed norms are exactly $\sqrt5$.
+The anticommutation proof applies more generally whenever two symmetric adjacency blocks of norm at most two anticommute and the matching between layers is identified with $I$. It does not imply that infinitely many of these cubic graphs are Ramanujan: the finite reduction in Theorem 1 proves the contrary for generalized Petersen graphs.
+
+\section{Verification, provenance and limitations}
+Run \texttt{python verify.py} beside \texttt{cert.json}. Standard-library integer arithmetic suffices. The sign strings were discovered using numerical search, but only the exact certificate determines acceptance. The code checks each parameter pair, not an assumed list of graph types. No Lean formalization is claimed. This project is a scoped mathematical and certified finite-family result, not the general Ramanujan-base conjecture. The initial signing construction and Bloch argument were developed with Gemini2 (G2-05 Round 2); Dot independently checked and strengthened the result by the anticommutation proof, finite reduction, full census and strict integer certificates. AI assistance was used to derive and audit the proof and write the verifier.
+\begin{thebibliography}{9}
+\bibitem{BL} Y. Bilu and N. Linial, Ramanujan signing of regular graphs, Combin. Probab. Comput. 13 (2004), 911--912.
+\bibitem{MSS} A. Marcus, D. Spielman and N. Srivastava, Interlacing families I, Ann. Math. 182 (2015), 307--325.
+\bibitem{Xu} Z. Xu, A 3-regular counterexample to the Bilu--Linial signing conjecture (2026), \url{https://arxiv.org/abs/2609.15591}.
+\bibitem{Beiruty} J. Beiruty, Counterexamples in every degree (2026), \url{https://arxiv.org/abs/2611.37383}.
+\bibitem{Song} X. Song, Bilu--Linial signing counterexamples of arbitrary girth in every degree (2026), \url{https://hexagonmath.org/pdf/2612.01064v1}.
+\bibitem{group} Generalized group--subgroup pair graphs, spectral formula for the $k=2$ Petersen extension (2020), \url{https://doi.org/10.1007/978-981-15-5191-8_14}.
+\end{thebibliography}
+\end{document}

@@ -7060,7 +7060,7 @@
         "history_attention": null,
         "method_innovation": null
       },
-      "basis": "December 24 independent proof audit found specific gaps; rigorous replacements establish outer-root reduction, quadratic median product suppression, corrected reciprocal moments, uniform kernel and scalar maximum. Remaining contour, local stability, and interval-certificate proof steps are unaudited; historical O/90 is preserved in RATING.md, not affirmed. Later all-degree claim posted December 18; priority of a correct proof unverified. Further audit establishes the entire small-offset regime 0<r<=1/2000 for n>=10^3500 with exact 734-center Gaussian certificate and independent elementary estimates. Intermediate and large-offset proof closure remains Pending.",
+      "basis": "December 24 independent proof audit found specific gaps; rigorous replacements establish outer-root reduction, quadratic median product suppression, corrected reciprocal moments, uniform kernel and scalar maximum. Remaining contour, local stability, and interval-certificate proof steps are unaudited; historical O/90 is preserved in RATING.md, not affirmed. Later all-degree claim posted December 18; priority of a correct proof unverified. Further audit establishes the entire small-offset regime 0<r<=1/2000 for n>=10^3500 with exact 734-center Gaussian certificate and independent elementary estimates. Intermediate and large-offset proof closure remains Pending. Uniform large-offset range 40<=r<=(n-1)/1e8 proved using global exponential tail and Gaussian dichotomy. Remaining intermediate and macroscopic intervals await proof; historical O/90 retained without assigning a current grade.",
       "assessment_scope": "Scoped mathematical proof repair; not an end-to-end proof or Lean certification.",
       "evidence": [
         "papers/borcea-p1-asymptotic-mean-deviation/analytic-repair.pdf",
@@ -7071,7 +7071,9 @@
         "https://hexagonmath.org/2612.04066v1",
         "https://github.com/vexpaer/justsomepaper/commit/91e824fa69072b936d1edff4b1932caebfd85c03",
         "papers/borcea-p1-asymptotic-mean-deviation/small-offset.pdf",
-        "papers/borcea-p1-asymptotic-mean-deviation/verify/gaussian_grid.py"
+        "papers/borcea-p1-asymptotic-mean-deviation/verify/gaussian_grid.py",
+        "papers/borcea-p1-asymptotic-mean-deviation/large-offset.pdf",
+        "papers/borcea-p1-asymptotic-mean-deviation/verify/check_large.py"
       ],
       "gate_checks": {
         "A": null,

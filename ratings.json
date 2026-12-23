@@ -82,16 +82,16 @@
     "papers/woodall-binary-1base-tau3-rho4": {
       "grade": "A",
       "assessment": "provisional",
-      "total": 72,
+      "total": 74,
       "dimensions": {
         "difficulty": 18,
-        "originality": 19,
-        "importance": 12,
+        "originality": 20,
+        "importance": 13,
         "reach": 13,
         "history_attention": 6,
         "method_innovation": 4
       },
-      "basis": "Restricted binary 1-base matroid dijoin packing at minimum dicut 3 and discrepancy 4; field-independent Fano-contraction exclusion in the twelve-element rank-four format. Exact classification and dual verification; general nonbinary and Woodall remain open, no Lean. R349 establishes a minor/dual-closed lattice-modular class containing ACZ 1-base matroids and forbids O7, F7−, F7, their duals, V8 and P8; binary implies regular in the ACZ domain. Independent exact rank and Boolean witnesses, not minimal excluded-minor classification or proof of general Woodall. A/70. R350 adds AG(2,3)-e, its dual/Delta-Y and relaxed P8 obstructions; exact near-regular and quaternary minor characterizations within C_LM with explicit internal membership, not general Woodall or actual digraph realization of sharpness examples. A/72. R351 independently proves regular rank ≤4 two-base remainder and exact analogue threshold via graph/cographic structure; overlaps prior binary sector, A/72 unchanged.",
+      "basis": "Restricted binary 1-base matroid dijoin packing at minimum dicut 3 and discrepancy 4; field-independent Fano-contraction exclusion in the twelve-element rank-four format. Exact classification and dual verification; general nonbinary and Woodall remain open, no Lean. R349 establishes a minor/dual-closed lattice-modular class containing ACZ 1-base matroids and forbids O7, F7−, F7, their duals, V8 and P8; binary implies regular in the ACZ domain. Independent exact rank and Boolean witnesses, not minimal excluded-minor classification or proof of general Woodall. A/70. R350 adds AG(2,3)-e, its dual/Delta-Y and relaxed P8 obstructions; exact near-regular and quaternary minor characterizations within C_LM with explicit internal membership, not general Woodall or actual digraph realization of sharpness examples. A/72. R351 independently proves regular rank ≤4 two-base remainder and exact analogue threshold via graph/cographic structure; overlaps prior binary sector, A/72 unchanged. R353 proves genuine positive-weight dicut-flow exclusion of all simple 3-connected graphic candidates, including K6 at tau=3; no rank-five classification or full ACZ Q8.1 claim. A/74.",
       "assessment_date": "2026-12-24",
       "evidence": [
         "papers/woodall-binary-1base-tau3-rho4/woodall_tau3_rho4_binary_consolidated_rev3.tex",
@@ -102,7 +102,9 @@
         "papers/woodall-binary-1base-tau3-rho4/near-regularity/near-regularity.tex",
         "papers/woodall-binary-1base-tau3-rho4/near-regularity/independent.py",
         "papers/woodall-binary-1base-tau3-rho4/regular-threshold/paper.tex",
-        "papers/woodall-binary-1base-tau3-rho4/regular-threshold/independent351.py"
+        "papers/woodall-binary-1base-tau3-rho4/regular-threshold/independent351.py",
+        "papers/woodall-binary-1base-tau3-rho4/dicut-flow-no-go/paper.tex",
+        "papers/woodall-binary-1base-tau3-rho4/dicut-flow-no-go/independent.py"
       ]
     },
     "papers/baca-2015-tk4-antimagic": {

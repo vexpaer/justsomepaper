@@ -1,6 +1,6 @@
 # Woodall's conjecture at τ=3, ρ=4 for binary 1-base matroids
 
-**Ximing Wang** · [Manuscript PDF](woodall_tau3_rho4_binary_consolidated_rev3.pdf) · [TeX](woodall_tau3_rho4_binary_consolidated_rev3.tex) · [provisional O.W.L. A / 72](RATING.md).
+**Ximing Wang** · [Manuscript PDF](woodall_tau3_rho4_binary_consolidated_rev3.pdf) · [TeX](woodall_tau3_rho4_binary_consolidated_rev3.tex) · [provisional O.W.L. A / 74](RATING.md).
 
 **Scope.** A sink-regular (3,4)-bipartite digraph with minimum dicut 3, discrepancy 4, and a binary 1-base matroid has three disjoint dijoins. Separately, the proof excludes every rank-four, 12-element, three-base-partitionable candidate for this 1-base matroid that has a contraction whose simplification is the Fano matroid, without a representability assumption. General Woodall and general nonbinary (τ,ρ)=(3,4) remain open.
 
@@ -29,3 +29,7 @@ All 1-base matroids under the ACZ sink-regular hypotheses lie in the stated latt
 ## Regular decomposition and the threshold barrier (R351)
 
 [PDF](regular-threshold/paper.pdf) · [TeX](regular-threshold/paper.tex) · [Independent replay](regular-threshold/independent351.py). Alternative proof for rank ≤4 regular three-base-partitionable matroids; both K4-minor-free remainder and its partition into two bases are verified. Explicit simple graphic and subdivided cographic families show the general regular-matroid property cannot hold uniformly beyond rank four. This is not a Woodall counterexample; the previously admitted binary rank-four scope overlaps. Lean pending.
+
+## Genuine dicut-flow obstruction (R353)
+
+[PDF](dicut-flow-no-go/paper.pdf) · [TeX](dicut-flow-no-go/paper.tex) · [original replay, scoped](dicut-flow-no-go/verify_r353_woodall_simple_graphic_nogo.py) · [independent replay](dicut-flow-no-go/independent.py). For every integer τ≥3, a sink-regular positively integer-weighted (τ,τ+1)-bipartite digraph with minimum dicut at least τ cannot have its 1-base matroid equal to the cycle matroid of any simple 3-connected graph, including K6 at τ=3. Exact symbolic flow and Boolean-cell inequalities, with 8,128 direct cell checks, 39,396 cell-flow checks, 61,504 gap checks and all 65,534 proper vertex masks for the positive multigraph example independently replayed. This is a non-realizability theorem, not a proof of the full rank-five ACZ Question 8.1 or Woodall. No zero-weight arc claim; Lean pending.

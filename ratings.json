@@ -52,18 +52,21 @@
     "papers/wh29-order15-fusion-frames": {
       "grade": "P",
       "assessment": "provisional",
-      "total": 63,
+      "total": 64,
       "dimensions": {
         "difficulty": 17,
         "originality": 16,
         "importance": 10,
-        "reach": 10,
+        "reach": 11,
         "history_attention": 6,
         "method_innovation": 4
       },
-      "basis": "Gemini1 R220 independently certified order-15 local branch of dimension-29 rank-14 WH tight fusion frames and rank-15 complements, exact projective Clifford stabilizer and nominal all-rank Zauner deficit. Prior central-rank existence credited, no rank-one SIC theorem or Lean.",
+      "basis": "Gemini1 R220 independently certified order-15 local branch of dimension-29 rank-14 WH tight fusion frames and rank-15 complements, exact projective Clifford stabilizer and nominal all-rank Zauner deficit. R221 independently replayed and strengthened: all-odd symplectic linear nominal deficit, affine criterion and explicit dimension-nine obstruction, split WH(31) local branch. Prior central-rank existence credited, no rank-one SIC theorem or Lean.",
       "assessment_date": "2026-12-24",
       "evidence": [
+        "papers/wh29-order15-fusion-frames/parity-affine/parity-affine.tex",
+        "papers/wh29-order15-fusion-frames/parity-affine/verify_affine.py",
+        "papers/wh29-order15-fusion-frames/parity-affine/verify_round221.py",
         "papers/wh29-order15-fusion-frames/paper.tex",
         "papers/wh29-order15-fusion-frames/PRIORITY.md",
         "papers/wh29-order15-fusion-frames/verify_round220.py",

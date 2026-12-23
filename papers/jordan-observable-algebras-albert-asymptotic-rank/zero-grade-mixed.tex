@@ -1,0 +1,110 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\ifdefined\pdfmapfile\pdfmapfile{+cm.map}\pdfmapfile{+cmextra.map}\pdfmapfile{+symbols.map}\pdfmapfile{+latxfont.map}\pdfmapfile{+euler.map}\fi
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={Zero-grade block lifts for mixed traces}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\tr}{\operatorname{tr}}
+\title{Zero-Grade Block Lifts for Symmetric and Exterior Mixed Traces}
+\author{Ximing Wang}
+\date{December 24, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Retaining a previously discarded zero-degree block allows a two-part spectral lift for the symmetric and exterior mixed traces. A marginal identity excludes the undesirable all-equal blocks in every joint law, not only in the displayed distribution. Combining the new lift with unequal-probability product bounds reduces the provable largest-flattening separation from matrix sizes $a\ge63$ to $a\ge47$: both asymptotic ranks exceed $2209.28$ at $a=47$ and $2305$ at $a=48$. The liminf normalized rank lower coefficient improves to greater than $0.3814$. The proof uses one common balanced spectral point and finite exact integer inequalities followed by a uniform induction; it does not determine exact rank or the matrix multiplication exponent.
+\end{abstract}
+\section{Two-part outer lift with a retained zero grade}
+Use the notation and the balanced-tripod spectral point $\phi_0$ from the preceding companion \emph{A Recursive Spectral Lift for Symmetric and Exterior Mixed Traces}. Thus $U_a(A,S,T)=\tr(AST)$ for unrestricted $A$ and symmetric $S,T$, and $V_a$ is its skew-symmetric counterpart. The arbitrary matrix leg has dimension $a^2$, the largest possible flattening dimension. For the symmetric and exterior products $B_j^\pm$, set
+\[
+b_j=\min_{\epsilon=\pm,\,\pi\in\mathfrak S_3}\phi_0(\pi B_j^\epsilon),
+\qquad C_j=b_j^2/j^3.
+\]
+Pair-label tensors of dimension $l$ have spectral value $l^{3/4}$ and rectangular multiplication on dimensions $x,y,z$ has value $(xyz)^{3/4}$, by the balanced tripod point. The controlled-fiber tight-block lift from the companion gives a lower bound $2^{\min_i H(P_i)}$ times the worst geometric mean of block values over all distributions with marginals $P_i$.
+
+Partition the index set into parts of sizes $d\le e$, $d,e\ge2$, with integer labels $0,1$. The contraction term $A_{ki}S_{ij}T_{jk}$ carries the tight grades
+\[
+(k-i,\ i+j,\ -j-k),
+\]
+where the symbols now denote part labels. Retain the first-leg zero grade. For a nonzero first grade, precisely one of $i=j$ and $j=k$ occurs, and the associated block is a product tensor on the repeated part, together with one pair label on the other part. The two possible orientations for each repeated part have lower values $b_d e^{3/4}$ or $b_e d^{3/4}$. The zero first grade and crossed symmetric/skew grades (one on each leg) form a block with $i=k\ne j$. Restrict its first leg to the $e$-part square matrix only. The result is an ordinary multiplication tensor of spectral value $(e^2d)^{3/4}$. This is a lower bound on one block by restriction, not a sum of the two competing orientations. Signs introduced by fixed cross orientation in the skew case are scalar signs and do not change spectral value.
+
+Given nonnegative $\alpha,\beta,v$ summing to one, place mass $\alpha/2$ on each of the two repeated-$d$ orientations and $\beta/2$ on each repeated-$e$ orientation, and $v$ on the crossed zero-grade block. All other blocks have zero mass. Put $u=(\alpha+\beta)/2$. The first marginal is $(u,u,v)$ and each other marginal is $(\alpha/2,\beta/2,1-u)$, up to order. Write $H_*=\min\{H(u,u,v),H(\alpha/2,\beta/2,1-u)\}$.
+
+\begin{lemma}
+For either sign and all leg orders, the whole marginal fiber gives
+\begin{align*}
+\phi_0(U_{d+e}),\ \phi_0(V_{d+e})\ \ge\ 
+2^{H_*} C_d^{\alpha/2} C_e^{\beta/2}\,
+ d^{3\alpha/2+3\beta/4+3v/4}\,
+ e^{3\alpha/4+3\beta/2+3v/2}.
+\end{align*}
+\end{lemma}
+\begin{proof}
+For an arbitrary joint distribution with these marginals, the sum of diagonal masses on the last two legs equals $2u$. Its nonzero first-grade mass is also $2u$. Each nonzero first grade contributes exactly one diagonal on the last two legs. The crossed zero grade contributes zero, and each all-equal block contributes two. Thus the all-equal blocks have zero mass in \emph{every} distribution in the fiber. The diagonal marginal on each of the last legs fixes each of the four other nonzero orientations individually, so their given masses, and the crossed zero-grade mass, are fixed. Apply the tight-block lemma, using the nonzero-grade product and zero-grade crossed restriction described above. All exponents follow upon substituting $b_j=j^{3/2}\sqrt{C_j}$. No symmetry of the balanced spectral point on arbitrary tensors is assumed.
+\end{proof}
+
+\section{Uniform and nonuniform inner bounds}
+For completeness, partition the product tensor $B_{d+e}^\pm$ into two input grades with output the negative sum. Give the two same-side blocks masses $x,y$ and each crossed block mass $z/2$, where $x+y+z=1$. Then the input marginal is $(x+z/2,y+z/2)$, output marginal $(x,z,y)$, and the fiber is a singleton. Writing $H_0$ for the minimum entropy, the recursion is
+\[
+C_{d+e}\ge
+\frac{2^{2H_0}(C_d d^3)^x(C_e e^3)^y(de)^{3z/2}}{(d+e)^3}.
+\tag{1}
+\]
+We use the initial $C_2\ge2^{3/2}/8$, $C_3\ge2^{1/6}/3$ from the preceding proof. Taking $x=y=23/200$, $z=77/100$ gives the old uniform recurrence
+\[
+C_j\ge\tfrac12(C_d C_e)^{23/200}(4de/j^2)^{3/2}.
+\]
+The exact verifier computes downward-rounded lower bounds on the $10^{-9}$ grid using balanced parts. For $24\le j\le47$ their minimum is $404429512/10^9>c:=4044/10000$. For $j\ge48$, induction is closed by
+\[
+(2c)^{100}\le c^{23}(1-1/48^2)^{150}.
+\]
+Consequently $C_j\ge c$ for all $j\ge24$. This is an infinite induction, not an extrapolation from computed terms.
+
+For $j=23,24$ we sharpen the two finite lower bounds by using unequal $x,y$ in (1) on the smaller balanced parts, with rational inputs listed in the verifier. If $M=2000$ and $p_i=n_i/M$ for nonnegative integers $n_i$ summing to $M$, then
+\[
+2^{M H(p)}=M^M/\prod_{n_i>0}n_i^{n_i}.
+\]
+Thus every step of (1), raised to the positive integer $M$, becomes an exact integer comparison; the integer powers in (1) have even enough denominators by construction. The resulting bounds are
+\[
+C_{23}\ge 407072913/10^9,\qquad C_{24}\ge 407318335/10^9 .
+\]
+The verifier certifies these values independently with no floating-point logs or optimizers.
+
+Finally, in the symmetric recursion the input entropy equals 1 and the output entropy is $h(q)+q$ where $q=x+y$. The choice $q=142/625$ has $h(q)+q>1$ by the exact integer comparison $1250^{142}625^{483}>2^{625}142^{142}483^{483}$. Applying this recurrence to balanced parts as in the previous liminf argument yields
+\[
+\liminf_{j\to\infty} C_j\ge 2^{-625/483}.
+\tag{2}
+\]
+
+\section{The improved threshold}
+\begin{theorem}
+For every integer $a\ge47$, both $\widetilde R(U_a)$ and $\widetilde R(V_a)$ are strictly greater than $a^2$. At $a=47$ their balanced spectral values exceed $2209.28$; at $a=48$ they exceed $2305$. Also
+\[
+\liminf_{a\to\infty}\frac{\min(\phi_0(U_a),\phi_0(V_a))}{a^{9/4}}>0.3814.
+\]
+\end{theorem}
+\begin{proof}
+For balanced parts $d\le e$, let $v=128/1000$ and $\alpha=\beta=u=436/1000$. Since $C_d,C_e\ge c$ when $a\ge48$, the lemma supplies
+\[
+2^{H_*}c^u (de)^{9/8}(e/d)^{3v/8}
+\ge 2^{H_*}c^u(de)^{9/8}.
+\tag{3}
+\]
+At $a=48$, $de=576$, and the latter exceeds $2305$ by the exact rational power test. For all $a\ge49$, $de\ge(a^2-1)/4$ and the corresponding bound divided by $a^2$ increases with $a$, since it is a positive constant times $a^{1/4}(1-a^{-2})^{9/8}$. It exceeds one already at $a=49$ by a second exact integer test.
+
+At $a=47$, take $d=23,e=24$, use the nonuniform lower bounds above, and choose $\alpha=422/1000$, $\beta=450/1000$, $v=128/1000$. The first and second marginal numerators on the $1/2000$ grid are $(872,872,256)$ and $(422,450,1128)$. Raise the lower bound to $M=2000$, use the displayed rational entropy formula, and compare to $(220928/100)^M$. The verifier confirms the strict inequality, which proves the remaining size.
+
+Taking $a\to\infty$ in (3) with (2) instead of $c$ gives the limiting lower coefficient
+\[
+\frac{2^{H_*}(2^{-625/483})^{436/1000}}{2^{9/4}}>0.3814,
+\]
+the last inequality certified even with $4078/10000<2^{-625/483}$ in its place. Since $\phi_0\le\widetilde R$, the strict rank separation follows. 
+\end{proof}
+\section{Scope and replay}
+Run \texttt{python verify\_zero\_grade.py} with Python standard library. It reproduces the finite lower bounds, exact entropy comparisons, induction and thresholds, and 21,560 direct signed contraction coefficient checks for the two-part block decomposition. These coefficient tests do not substitute for the symbolic proof. This improves the earlier threshold 63 to 47 and earlier coefficient $(1+2^{-100/77})/3^{5/4}$ to above 0.3814. No claim about sizes below 47, exact rank, matrix multiplication exponent, or unrestricted angular bound of the other companion is made. No Lean formalization. AI assistance was used in proof exploration, typesetting and verification.
+
+\begin{thebibliography}{9}
+\bibitem{zhou} H. Zhou, Asymptotic spectral geometry and the complexity of tensors, \url{https://arxiv.org/abs/2611.38525}.
+\bibitem{prior} X. Wang, A recursive spectral lift for symmetric and exterior mixed traces, December 24, 2026, preceding companion manuscript.
+\bibitem{strassen} V. Strassen, Degeneration and complexity of bilinear maps, J. Reine Angew. Math. 413 (1991), 127--180.
+\end{thebibliography}
+\end{document}

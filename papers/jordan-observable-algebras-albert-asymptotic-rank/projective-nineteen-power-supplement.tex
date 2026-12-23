@@ -1,0 +1,262 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheorem{lemma}[proposition]{Lemma}
+\title{Nineteen Consecutive Powers in the Worst-Matching Projective-Plane Comparison\\
+\large A supplement to the Jordan observable-algebras manuscript}
+\author{Ximing Wang}
+\date{December 23, 2026}
+\hypersetup{pdfauthor={Ximing Wang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the restricted incidence Gram construction of the companion manuscript,
+a joint negative-lag test at lags five and eighteen and a nested reference cancellation
+extend the sharp leading coefficient from eighteen to nineteen consecutive
+powers. The proof uses the earlier fixed-horizon matching construction and
+all-pass dual, not a new unrestricted spectral comparison. The constant-norm
+equality filters now have degree at most sixteen.
+\end{abstract}
+\paragraph{Scope and dependencies.}
+This addendum uses the notation and geometric packages of
+\cite{companion}, in particular Corollary 5.78, Proposition 5.102,
+Lemma 5.108, Proposition 5.115 and Proposition 5.117/Corollary 5.118.
+The companion source and PDF are pinned to the December 22 commit\\
+\texttt{fab068f2d5b3e9e3a2785c475b325dcdf2defd8a}.
+Let \(q=s^2\) be a square prime power, \(n=q^2+q+1\), and
+\(f\) a perfect point--line incidence matching of \(\mathrm{PG}(2,q)\).
+Write \(N_{ij}=1\) when point \(i\) lies on line \(f(j)\), and
+\(U=(N-(q+1)J/n)/s,\ P=I-J/n\), where \(J\) is the all-ones matrix.
+Then \(U^\mathsf TU=UU^\mathsf T=P\); by convention \(U^0=P\).
+Our class consists of the centered columns formed with
+\(U^0,\ldots,U^{18}\) and separate real Hilbert-valued tap coefficients
+\(x_k,y_l\), of unit coefficient norm on each side, followed by the
+positive column normalizations used in the companion. Define
+\(c_j=\sum_{k-l=j}\langle x_k,y_l\rangle\), and \(F\) to be the minimum normalized cross inner product on forward nonmatching incidence pairs, as in
+Corollary 5.75 of \cite{companion}. We use its sharp three-tap parameters
+\(a_*,b_*,\beta,\gamma,X,Y\), dual lag multipliers \(g_j\),
+and reference and observation vectors \(e,d,e_i,d_i\).
+The matched-pair target and worst-matching quantifiers are exactly those of
+the companion; no claim is made about all positive semidefinite Grams.
+For an additional ordinary projection, the line-to-pencil package gives
+\(U^2 e_p=Pe_{p'}+O(s^{-1})\) in norm (with \(e_p\) here a coordinate vector);
+a real cubic splice gives the corresponding \(U^3\) concentration
+with error \(O(s^{-1/2})\). Row-dual packages use transposes.
+All asymptotic constants in this supplement may depend on the fixed horizon.
+\begin{proposition}[Seventh cubic splice and fourteenth-reference cancellation]
+\label{prop:projective-nineteen-power-tests}
+For all sufficiently large square Desarguesian orders, the fourteen signed blocks obtained by adjoining the two opposite
+orientations of a seventh real splice at lag eighteen to the
+twelve previous blocks coexist with the low-cubic block and
+thirty-two oriented lag probes. Each new block has only its
+original fifth and its eighteenth signed penalty to leading order.
+\end{proposition}
+\begin{proof}
+After the sixth ordinary square, splice the seventh real column
+and row flags through two new disjoint Baer classes per orientation.
+Choose their exterior centers and matched lines to have the same
+negative observation pairings as in the preceding real splices;
+the second branch remains ordinary and off both observation
+supports. The old blocks have ordinary seventh flags. All
+named exterior flags can be chosen by the preceding finite
+line/pencil exclusions.
+ 
+For every cross pair of third row and column flags
+$(k_3,p_3)$ impose the additional low two-step test
+$(k_3,f(p_3))$, in addition to their nonincidence.
+None is an intended high square.
+An ordinary projection package loses at most one assignment
+to this forbidden rectangle: if its domain line coincides
+with the test line, the two distinct image pencils intersect
+in one line, and otherwise the domain lines intersect in one
+point. The row-dual argument is the same.
+For a cubic column package, if the two domain lines coincide,
+the exterior pencil at $k_3$ contains exactly one line of the
+reserved Baer class; otherwise the domain lines meet in at
+most one point. The dual cubic row package is identical.
+Thus each protected package and the finitely many initial
+observation packages lose only a bounded number of assignments
+to these new tests. Named exceptions contribute a bounded
+number of paths. The sparse completion therefore gives
+$(U^2)_{k_3p_3}=O(q^{-1})$ on every such pair, including the
+real fourth cubic. This entrywise bound is essential:
+its norm approximation alone is not enough at this reference lag.
+ 
+Use the concentrated-square reference identities
+\begin{align*}
+ (U^{14})_{RS}&=(U^{10})_{k_1p_1}
+ +s^{-1}[(e^{\mathsf T}U^{11})_{p_1}+(U^{11}d)_{k_1}]
+ +q^{-1}e^{\mathsf T}U^{12}d,\\
+ (U^{10})_{k_1p_1}&=(U^6)_{k_2p_2}
+ +s^{-1}[(e_2^{\mathsf T}U^7)_{p_2}+(U^7d_2)_{k_2}]
+ +q^{-1}e_2^{\mathsf T}U^8d_2,\\
+ (U^6)_{k_2p_2}&=(U^2)_{k_3p_3}
+ +s^{-1}[(e_3^{\mathsf T}U^3)_{p_3}+(U^3d_3)_{k_3}]
+ +q^{-1}e_3^{\mathsf T}U^4d_3 .
+\end{align*}
+The third-layer numerator obeys
+$U^3e_{p_3}=Pe_{x_4}+O(s^{-1/2})$ on a real fourth splice;
+the reservation $e_3(x_4)=0$ (and its dual $d_3(y_4)=0$)
+annuls the centered basis term. On ordinary chains it is
+$Ue_{p_4}+O(s^{-1})$, negligible by the uniform entry bound.
+For the second-layer seventh numerator use
+$Pe_{p_5}$ after a real fourth splice and $Pe_{x_5}$
+after a real fifth splice, with error $O(s^{-1/2})$;
+otherwise use $Ue_{p_5}+O(s^{-1})$.
+The outer eleventh numerator uses $Pe_{p_6}$ after real
+fourth or fifth splices, $Pe_{x_6}$ after a real sixth splice,
+and $Ue_{p_6}$ otherwise, with the corresponding
+$O(s^{-1/2})$ or $O(s^{-1})$ errors.
+The zero reservations in these basis cases are
+$e_2(p_5)=e_2(x_5)=0$ and $e(p_6)=e(x_6)=0$
+and their row-dual versions from the preceding construction.
+The double-defect terms are $O(q^{-1})$ by contraction;
+hence the complete reference is $O(s^{-3/2})$, and negligible
+at the leading scale.
+
+In the observation expansion with $m=14$, on the new real
+seventh splice $U^{15}e_S=Pe_{x_7}+O(s^{-1/2})$,
+after six ordinary squares and the final cubic.
+Only the designated negative observation survives; its
+row dual gives the second negative contribution exactly as for
+the older real splices. On the old real splice types,
+$U^{15}e_S=Pe_{p_7}+O(s^{-1/2})$ with zero observation,
+and on ordinary chains $U^{15}e_S=Ue_{p_7}+O(s^{-1})$.
+At all earlier lags the new seventh splice does not alter the
+protected square chains or the preceding fifth penalty.
+Two new even-lag sign probes use ordinary square chains
+and coexist with the odd-lag cubic probes.
+
+For the low-cubic construction take fifteen companion transports
+and replace the middle factors in order
+$0,14,1,13,2,12,3,11,4,10,5,9,6,8,7$.
+The last replacement has degree eight on both sides;
+protect the finite family of seed vectors of degrees two
+through eight. The fixed-horizon repair and completion
+bound is unchanged.
+\end{proof}
+
+\begin{corollary}[Nineteen-power sharp leading comparison and equality]
+\label{cor:projective-nineteen-power-sharp}
+For the comparison class described above, nineteen consecutive powers
+have the sharp worst-matching leading forward coefficient \(2a_*b_*\),
+and the leading angle coefficient remains \(0.4602774489200824\ldots\).
+The matching target is \(M_*+O(s^{-1})\), \(M_*=\sqrt3/2\).
+The error in the forward coefficient after scaling by \(s\) is
+\(O(s^{-1/4})\), as in the fixed-horizon estimate of the companion manuscript.
+The equality filters have degree at most sixteen and seventeen
+Gram coordinates. The unrestricted comparison remains open.
+\end{corollary}
+\begin{proof}
+Applying the all-pass recurrence once more,
+\[
+ g_{18}=\gamma(1-7\beta+15\beta^2-5\beta^3
+              -15\beta^4+9\beta^5+3\beta^6-\beta^7)<0.
+\]
+The rational radical enclosure
+$0.41189854682067<\beta<0.41189854682069$
+gives a strictly negative outward upper bound for the
+polynomial (substitute the upper endpoint in positive terms,
+the lower in negative terms). With $\xi_{18}=-g_{18}$,
+Lemma~5.108 of the companion manuscript~\cite{companion} funds the
+new $\xi_{18}/2$ transfer from each fifth-only block to the
+corresponding joint fifth/eighteenth block, in addition to
+the previous transfers. The residual $\xi_{18}c_{-18}$ is
+nonnegative by the new probes. The padded three-tap
+construction attains the same coefficient with the same
+scaled error order.
+The singular gap yields distance $O(\sqrt\eta)$ to $(XH,YH)$,
+$\deg H\le16$. In the lag sequence
+$-18,17,-16,15,-14,13,-12,11,10,-9,8,-7,6,-5,4,3$,
+the new first residual isolates $c^2S_{16}$; subtracting
+known higher autocorrelations successively isolates each
+of the remaining fifteen. Thus $S_0=1+O(\sqrt\eta)$ and
+$S_j=O(\sqrt\eta)$ for $1\le j\le16$, and the same
+positive Gram repair and Hilbert factorization apply
+with seventeen coordinates.
+\end{proof}
+
+\paragraph{Equality and verification scope.}
+As in the companion, with scaled deficit \(\delta\ge0\) put
+\(\eta=\delta+s^{-1/4}\).
+In the limit the equality pairs are \(x=XH,\ y=YH\) with
+\(H(z)=\sum_{j=0}^{16}h_jz^j\), \(S_0=\sum_j\|h_j\|^2=1\), and
+\(S_k=\sum_{j=0}^{16-k}\langle h_{j+k},h_j\rangle=0\) for \(1\le k\le16\).
+The dimension-free normalized Gram stability remains \(O(\sqrt\eta)\),
+and the coefficient stability \(O(\eta^{1/4})\) after an isometric
+enlargement by at most seventeen dimensions.
+The accompanying finite arithmetic scripts check matching and reference
+identities, low-cubic telescoping, all-pass transfer signs and Gram-repair
+identities. Small-order error bounds are deliberately loose; their finite
+magnitudes do not establish the asymptotics. The proof depends on the
+geometric package and completion arguments of the pinned companion, not
+on extrapolation from these finite fixtures. No unrestricted comparison,
+new tensor-rank value, Lean formalization, or solution to a general
+spectral-geometry conjecture is asserted.
+
+
+\paragraph{A cross-class estimate for a later reference lag.}
+The following independent counting lemma is useful when the next nested
+reference term is cubic rather than quadratic. It is stated separately:
+it does not assert that the necessary reservations can already be made in
+a common twenty-power matching.
+
+\begin{lemma}[Cubic cancellation between distinct Baer classes]
+Let \(B,C\) be two disjoint point and line classes of Baer subplanes in
+\(\mathrm{PG}(2,s^2)\). Denote their point and line sets by subscripts \(P,L\).
+Let \(R\) be a set of \(q+1\) points and \(S\) a set of \(q+1\) lines, and put
+\(E_R=R\setminus B_P,\ E_L=S\setminus C_L\),
+\(e=|E_R|,\ f_1=|E_L|\), \(a_1=|E_R\cap C_P|\),
+\(b_1=|E_L\cap B_L|\). Write \(I(R,S)\) for the number of incidences
+between \(R\) and \(S\), and \(D=q+s+1\). Then
+\[
+ D-2s-e-f_1\ \le I(R,S)\
+ \le D+2e+f_1+s(a_1+b_1)+f_1\sqrt e.
+\]
+In particular if \(e,f_1=O(s)\) and \(a_1,b_1=O(1)\), then
+\(I(R,S)=q+O(s^{3/2})\).
+If these are the row-preimage and column-image sets of a matching
+(as above), the corresponding centered cubic entry is \(O(s^{-3/2})\).
+\end{lemma}
+\begin{proof}
+A point exterior to a Baer plane lies on exactly one of its lines,
+and a line exterior to a Baer plane contains exactly one of its points.
+Thus the bipartite incidence between \(B_P\) and \(C_L\) is a perfect
+matching of size \(D\). Removing \(s+e\) points and \(s+f_1\) lines
+from this matching loses at most \(2s+e+f_1\) edges.
+The contributions of \(E_R\) against the retained \(C_L\) and of
+\(E_L\) against the retained \(B_P\) are at most \(e+sa_1\) and
+\(f_1+sb_1\), respectively, by the same Baer property.
+Let \(m=I(E_R,E_L)\). The projective-plane incidence axiom gives
+\(\sum_{p\in E_R}d(p)(d(p)-1)\le f_1(f_1-1)\), because two distinct
+lines have at most one common point. When \(e>0\), Cauchy--Schwarz gives
+\(m^2\le e(m+f_1(f_1-1))\), hence \(m\le e+f_1\sqrt e\).
+For \(e=0\) it is immediate. Adding the four disjoint contributions proves
+the claimed bounds; the size conditions imply the stated order.
+If \(R=\{k:N_{ik}=1\}\) and \(S=\{f(l):N_{lj}=1\}\), then
+\((N^3)_{ij}=I(R,S)\) and
+\((q+1)^3/n=q+2-1/n\). Centering and dividing by \(s^3\) gives the
+centered cubic estimate. In particular the error is smaller than the
+leading \(1/s\) scale, without requiring \(O(1)\) deviations from the
+Baer classes or assuming an incidence-free exceptional rectangle.
+\end{proof}
+The companion integer checker verifies these counts on 720 independently
+generated pairs in square orders \(9,25,49\). The asymptotic bound is the
+preceding incidence argument. A subsequent horizon would require making
+every relevant pair cross-class (or treating other geometric types) and
+controlling the two contamination counts simultaneously.
+
+\begin{thebibliography}{9}
+\bibitem{companion} Ximing Wang, \emph{Asymptotic Rank and Asymptotic SLOCC
+Irreversibility of Simple Euclidean Jordan Observable Algebras, the
+Exceptional Albert Algebra, and Bosonic Symmetric Quantum States},
+\href{https://github.com/vexpaer/justsomepaper/blob/fab068f2d5b3e9e3a2785c475b325dcdf2defd8a/papers/jordan-observable-algebras-albert-asymptotic-rank/paper.pdf}{pinned manuscript}, December 2026.
+\bibitem{openai} OpenAI, \emph{Euclidean geometry in the asymptotic
+spectrum of tensors}, November 24, 2026,
+\href{https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}{preprint}.
+\bibitem{baer} Singer--Baer partition background, J. Combinatorial Designs,
+\href{https://doi.org/10.1002/jcd.21956}{doi:10.1002/jcd.21956}.
+\end{thebibliography}
+\end{document}

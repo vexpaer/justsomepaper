@@ -54,16 +54,16 @@
     "papers/wh29-order15-fusion-frames": {
       "grade": "A",
       "assessment": "provisional",
-      "total": 65,
+      "total": 69,
       "dimensions": {
-        "difficulty": 17,
-        "originality": 16,
-        "importance": 10,
+        "difficulty": 18,
+        "originality": 18,
+        "importance": 11,
         "reach": 12,
         "history_attention": 6,
         "method_innovation": 4
       },
-      "basis": "Gemini1 R220 independently certified order-15 local branch of dimension-29 rank-14 WH tight fusion frames and rank-15 complements, exact projective Clifford stabilizer and nominal all-rank Zauner deficit. R221 independently replayed and strengthened: all-odd symplectic linear nominal deficit, affine criterion and explicit dimension-nine obstruction, split WH(31) local branch. Prior central-rank existence credited, no rank-one SIC theorem or Lean. R222/R223 independently reviewed: all-prime affine shear obstructions, exact torsion rank splits, local simple-spectrum purity and non-scalar qubit unitary restrictions; original parity construction credited and no general SIC theorem. A/65.",
+      "basis": "Gemini1 R220 independently certified order-15 local branch of dimension-29 rank-14 WH tight fusion frames and rank-15 complements, exact projective Clifford stabilizer and nominal all-rank Zauner deficit. R221 independently replayed and strengthened: all-odd symplectic linear nominal deficit, affine criterion and explicit dimension-nine obstruction, split WH(31) local branch. Prior central-rank existence credited, no rank-one SIC theorem or Lean. R222/R223 independently reviewed: all-prime affine shear obstructions, exact torsion rank splits, local simple-spectrum purity and non-scalar qubit unitary restrictions; original parity construction credited and no general SIC theorem. A/65. R224 exact locally-fixed affine cohomology and Zak-fibre splitting: all-rank non-split anisotropic obstruction at p², odd-m restrictions, pure minimum. Provisional A/69, no general SIC solution.",
       "assessment_date": "2026-12-24",
       "evidence": [
         "papers/wh29-order15-fusion-frames/parity-affine/parity-affine.tex",
@@ -74,7 +74,9 @@
         "papers/wh29-order15-fusion-frames/verify_round220.py",
         "papers/wh29-order15-fusion-frames/verify_exact_algebra.py",
         "papers/wh29-order15-fusion-frames/torsion-affine/torsion-affine.tex",
-        "papers/wh29-order15-fusion-frames/torsion-affine/verify_affine_torsion.py"
+        "papers/wh29-order15-fusion-frames/torsion-affine/verify_affine_torsion.py",
+        "papers/wh29-order15-fusion-frames/zak-affine-cohomology/paper.tex",
+        "papers/wh29-order15-fusion-frames/zak-affine-cohomology/independent224.py"
       ]
     },
     "papers/woodall-binary-1base-tau3-rho4": {
@@ -89,7 +91,7 @@
         "history_attention": 6,
         "method_innovation": 4
       },
-      "basis": "Restricted binary 1-base matroid dijoin packing at minimum dicut 3 and discrepancy 4; field-independent Fano-contraction exclusion in the twelve-element rank-four format. Exact classification and dual verification; general nonbinary and Woodall remain open, no Lean. R349 establishes a minor/dual-closed lattice-modular class containing ACZ 1-base matroids and forbids O7, F7−, F7, their duals, V8 and P8; binary implies regular in the ACZ domain. Independent exact rank and Boolean witnesses, not minimal excluded-minor classification or proof of general Woodall. A/70. R350 adds AG(2,3)-e, its dual/Delta-Y and relaxed P8 obstructions; exact near-regular and quaternary minor characterizations within C_LM with explicit internal membership, not general Woodall or actual digraph realization of sharpness examples. A/72.",
+      "basis": "Restricted binary 1-base matroid dijoin packing at minimum dicut 3 and discrepancy 4; field-independent Fano-contraction exclusion in the twelve-element rank-four format. Exact classification and dual verification; general nonbinary and Woodall remain open, no Lean. R349 establishes a minor/dual-closed lattice-modular class containing ACZ 1-base matroids and forbids O7, F7−, F7, their duals, V8 and P8; binary implies regular in the ACZ domain. Independent exact rank and Boolean witnesses, not minimal excluded-minor classification or proof of general Woodall. A/70. R350 adds AG(2,3)-e, its dual/Delta-Y and relaxed P8 obstructions; exact near-regular and quaternary minor characterizations within C_LM with explicit internal membership, not general Woodall or actual digraph realization of sharpness examples. A/72. R351 independently proves regular rank ≤4 two-base remainder and exact analogue threshold via graph/cographic structure; overlaps prior binary sector, A/72 unchanged.",
       "assessment_date": "2026-12-24",
       "evidence": [
         "papers/woodall-binary-1base-tau3-rho4/woodall_tau3_rho4_binary_consolidated_rev3.tex",
@@ -98,7 +100,9 @@
         "papers/woodall-binary-1base-tau3-rho4/forbidden-minors/forbidden-minors.tex",
         "papers/woodall-binary-1base-tau3-rho4/forbidden-minors/verify_independent.py",
         "papers/woodall-binary-1base-tau3-rho4/near-regularity/near-regularity.tex",
-        "papers/woodall-binary-1base-tau3-rho4/near-regularity/independent.py"
+        "papers/woodall-binary-1base-tau3-rho4/near-regularity/independent.py",
+        "papers/woodall-binary-1base-tau3-rho4/regular-threshold/paper.tex",
+        "papers/woodall-binary-1base-tau3-rho4/regular-threshold/independent351.py"
       ]
     },
     "papers/baca-2015-tk4-antimagic": {

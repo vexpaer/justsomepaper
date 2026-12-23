@@ -30,21 +30,23 @@
     "papers/two-paving-common-base-peeling": {
       "grade": "P",
       "assessment": "provisional",
-      "total": 62,
+      "total": 64,
       "dimensions": {
         "difficulty": 16,
-        "originality": 16,
+        "originality": 17,
         "importance": 11,
-        "reach": 9,
+        "reach": 10,
         "history_attention": 6,
         "method_innovation": 4
       },
-      "basis": "Gemini1 R346 independent audited scoped result: two separately tau-packable 2-paving rank-rho matroids, rho≥7 and tau≥5, admit clean common-base peeling and at least tau−3 disjoint common bases. Independent coupled Markov and intersection counting; no general Woodall claim or Lean.",
+      "basis": "Gemini1 R346 independent audited scoped result: two separately tau-packable 2-paving rank-rho matroids, rho≥7 and tau≥5, admit clean common-base peeling and at least tau−3 disjoint common bases. Independent coupled Markov and intersection counting; no general Woodall claim or Lean. R347 and independent extension upgrade to rho≥5 and tau≥4, at least tau−2 disjoint bases, via strict pencil failure and strengthened geometry plus exceptional triangles. No general Woodall/Lean; P/64.",
       "assessment_date": "2026-12-24",
       "evidence": [
         "papers/two-paving-common-base-peeling/paper.tex",
         "papers/two-paving-common-base-peeling/PRIORITY.md",
-        "papers/two-paving-common-base-peeling/verify.py"
+        "papers/two-paving-common-base-peeling/verify.py",
+        "papers/two-paving-common-base-peeling/tau-four-rank-five.tex",
+        "papers/two-paving-common-base-peeling/verify_tau_four_rank_five.py"
       ]
     },
     "papers/wh29-order15-fusion-frames": {

@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[margin=.87in]{geometry}
+\usepackage[margin=.78in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -9,21 +9,22 @@
 Antisymmetric Reduction in All Dimensions}
 \author{Ximing Wang}
 \date{December 24, 2026}
-\hypersetup{pdfauthor={Ximing Wang}}
+\hypersetup{pdfauthor={Ximing Wang},hidelinks}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-The earlier all-dimensional antisymmetric cost proof obtained
+The original all-dimensional antisymmetric cost manuscript obtained
 maximum output \(2\)-norm multiplicativity with a self-complementary
 companion in every dimension, and with arbitrary companions only
-through dimension seventeen. We remove the latter dimension cutoff
-by observing a second, complementary trace bound in the symmetric
-swap estimate. The same proof gives a strict dimension-dependent
+through dimension seventeen. The later minimum-cost-locus manuscript~\cite{locus}
+already removed the cutoff even for arbitrary linear companions, using the
+complementary cyclic trace bound. Here we give a short restatement,
+including the explicit strict dimension-dependent
 purity deficit controlling both the exterior-fourth and the
 copy-antisymmetric components, and quantitative stability of the
 simple-wedge product maximizing inputs when the local dimension
-is at least six.
+is at least six. This is an explanatory derivation, not a separate priority claim.
 \end{abstract}
 
 \section{Universal symmetric swap estimate}
@@ -31,8 +32,8 @@ Let \(\Omega:B\to C\) be any finite-dimensional quantum channel,
 with Stinespring isometry into \(C\otimes E\), and set
 \(N=\nu_2(\Omega)^2\).
 Write \(T_\Omega=(\Omega^*)^{\otimes2}(F_C)\), where \(F_C\) swaps
-the two output systems. The following strengthens the rank lemma
-of the all-dimensional manuscript~\cite{all}.
+the two output systems. The following restates the rank improvement from~\cite{locus}
+over the original rank lemma of~\cite{all}.
 
 \begin{lemma}
 For a symmetric tensor \(z\in B\otimes B\) of Schmidt rank \(r\ge2\),
@@ -222,14 +223,15 @@ The last inequality follows from positivity of
 
 By iteration, any finite product of antisymmetric reductions
 is strongly multiplicative in output \(2\)-norm against an
-arbitrary finite-dimensional channel. This extends the
-previous all-dimensional theorem's arbitrary-companion
-scope, not the already proved self-complementary cost
-statement. No general von Neumann entropy additivity,
+arbitrary finite-dimensional channel. This restates the already proved arbitrary-companion scope
+of~\cite{locus}, not a separate new theorem. Sharper stability
+and strong-converse constants are given in the companion
+refinement~\cite{refinement}. No general von Neumann entropy additivity,
 Schatten \(p\ne2\) multiplicativity, distillation theorem
 or Lean formalization is claimed.
 
 \begin{thebibliography}{9}
+\small
 \bibitem{CSW} M. Christandl, N. Schuch and A. Winter,
 \emph{Entanglement of the antisymmetric state}, Commun. Math. Phys.
 311 (2012), 397--422, \href{https://arxiv.org/abs/0910.4151}{arXiv:0910.4151}.
@@ -240,5 +242,8 @@ also costs exactly one ebit}, \href{https://github.com/vexpaer/justsomepaper/rel
 \bibitem{all} Ximing Wang, \emph{The antisymmetric Werner state costs one
 ebit in every dimension},
 \href{https://github.com/vexpaer/justsomepaper/blob/3dd5df6b45dd08f06274d9ddbb2ddac8dc784160/papers/antisymmetric-ququart-exact-cost/all-dimensions/exact-antisymmetric-entanglement-cost.tex}{pinned manuscript}.
+\bibitem{locus} Ximing Wang, \emph{The minimum LOCC cost locus for antisymmetric support states}, December 10, 2026,
+\href{https://github.com/vexpaer/justsomepaper/blob/1bad4c4971848cf86f0e58d682cfa1eb5bc4c4a4/papers/antisymmetric-ququart-exact-cost/minimum-cost-locus/minimum-cost-slater-locus.tex}{pinned manuscript}.
+\bibitem{refinement} Ximing Wang, \emph{Sharper Slater stability and a logarithmic strong converse}, December 24, 2026, \href{https://github.com/vexpaer/justsomepaper/tree/main/papers/antisymmetric-ququart-exact-cost/minimum-cost-locus/stability-refinement}{new supplement}.
 \end{thebibliography}
 \end{document}

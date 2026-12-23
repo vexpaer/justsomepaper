@@ -1,6 +1,6 @@
 # Exact LOCC cost of antisymmetric support states
 
-The [arbitrary-companion supplement](arbitrary-companion/) removes the dimension-seventeen cutoff: maximum output 2-norm multiplicativity holds for every local dimension and every finite-dimensional companion channel. It also gives a strict purity deficit, equality classification and quantitative product-wedge stability for d ≥ 6. This new supplement is analytic and not yet formalized in Lean.
+The [stability and logarithmic strong-converse refinement](minimum-cost-locus/stability-refinement/) gives a sharper mixed-marginal Slater bound, improves the local stability constants (e.g. d=4: 44→12; d≥9: 8d→(3d−1)/2), and replaces the quadratic cost-gap lower bound by a logarithmic one. The [arbitrary-companion note](arbitrary-companion/) explains the all-dimensional norm theorem already proved in the December 10 minimum-cost-locus manuscript. These arguments are analytic and not newly Lean formalized.
 
 The [orthogonal-twirl strong-converse supplement](orthogonal-twirl-strong-converse/) proves equality of the exponential and ordinary dilution thresholds for all Werner, isotropic, and Weyl Bell-diagonal states, and separately for every two-qubit state. It includes parallel and adaptive sequential channel consequences.
 

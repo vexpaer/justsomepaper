@@ -1,0 +1,243 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\Tr}{Tr}
+\title{Sharper Slater Stability and a Logarithmic Strong Converse\
+for Antisymmetric Support States}
+\author{Ximing Wang}
+\date{December 24, 2026}
+\hypersetup{pdfauthor={Ximing Wang},hidelinks}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The earlier minimum-cost-locus theorem already established strong
+output-purity multiplicativity with arbitrary linear companions
+in every dimension. We sharpen its stability constants by combining
+all eigenvectors of the local input marginal, rather than using
+only its leading eigenvector. We also use a two-slice phase bound
+to improve the dimension-four and dimension-five estimates.
+For local dimension \(d\ge9\), the stability constant improves from
+\(8d\) to \((3d-1)/2\). Exact optimization of the tilted test then
+gives a logarithmic, rather than quadratic, lower bound on the
+asymptotic LOCC cost excess, with exponential strong converse.
+\end{abstract}
+
+\section{A mixed-state Slater estimate}
+
+Use the site \(K_d=\wedge^2\mathbb C^d\) and its canonical bipartite
+isometry \(V_d\), normalized as in~\cite{Locus}.
+Let \(A\) be any finite-dimensional linear companion to a bipartite
+space, \(N=\sup_{\|u\|=1}\|Au\|_{\mathrm{mat},4}^4>0\), where the
+norm is the Schatten four-norm of the coefficient matrix.
+For a normalized pure input \(\psi\) on the site and the companion,
+let \(F=\|(V_d\otimes A)\psi\|_{\mathrm{mat},4}^4\) and
+\(\delta=1/2-F/N\). Let \(\tau\) be the local input marginal.
+Write \(p_0,p_1,p_2\) for the weights of the exterior-fourth,
+remaining symmetric, and antisymmetric sectors on \(\tau^{\otimes2}\),
+taking absent sectors to be zero. In particular,
+\(p_2=(1-\Tr\tau^2)/2\).
+
+\begin{lemma}
+For every site marginal \(\tau\), its maximum fidelity with a unit
+simple wedge, \(f=\max_s\langle s|\tau|s\rangle\), satisfies
+\[
+ f\ge \Tr\tau^2-3p_0=1-2p_2-3p_0 .
+\]
+Moreover \(f\) is exactly the largest squared overlap of a purification
+of \(\tau\) with a simple wedge times a unit companion vector.
+\end{lemma}
+\begin{proof}
+Take \(\tau=\sum_i\lambda_i|u_i\rangle\langle u_i|\).
+For each pure \(u_i\) its largest Slater weight is at least
+the sum of squared Slater weights, which is twice the reduced
+particle purity. The standard two-copy sector formula
+\(T_d=-P_0+P_1/2\) on a pure local vector gives this sum as
+\(1-3p_0(u_i)\)~\cite{CSW,Locus}.
+Consequently \(f\ge\lambda_i(1-3p_0(u_i))\) for every \(i\).
+Multiply by \(\lambda_i\) and sum, using
+\(p_0\ge\sum_i\lambda_i^2p_0(u_i)\), since the omitted
+cross-sector expectations of the positive projector \(P_0\)
+are nonnegative. The final statement follows by projecting
+the purification onto a maximizing wedge and normalizing
+the conditional companion vector.
+\end{proof}
+
+\section{Improved local constants}
+
+\begin{theorem}
+For arbitrary linear companions as above,
+\[
+ \max_s\langle s|\tau|s\rangle\ge1-C'_d\delta,
+\]
+where valid stability constants are
+\[
+ C'_2=0,\qquad C'_3=6,\qquad C'_4=12,\qquad C'_5=108/7,
+ \qquad C'_d=\max\left\{\frac{8(d-2)}{d-4},\frac{3d-1}{2}\right\}
+ \quad(d\ge6).
+\]
+In particular \(C'_d=(3d-1)/2\) for all \(d\ge9\).
+The constants need not be optimal.
+\end{theorem}
+
+\begin{proof}
+First use the two-slice bound of~\cite{Locus}, derived here
+for every dimension of the local input. Write the input Schmidt
+weights as \(\lambda_i\), and let \(X_i\) be the companion images
+of orthonormal Schmidt vectors. Define \(q_i=\|X_i\|_4^4/N\le1\).
+Let \(r_{ij},w_{ij}\) be the output and environment pair overlaps,
+divided by \(N\). Testing the equal-amplitude superposition with
+uniform phase gives \(q_i+q_j+2(r_{ij}+w_{ij})\le4\).
+Cauchy--Schwarz also gives \(r_{ij}+w_{ij}\le q_i+q_j\).
+Their intersection implies \(r_{ij}+w_{ij}\le4/3\), whence
+the two companion marginal purities after tracing out the local
+site satisfy
+\[
+ (p_C+p_E)/N\le2\sum_i\lambda_i^2+
+ \tfrac83\sum_{i<j}\lambda_i\lambda_j
+ =2-\tfrac43p_2.
+\]
+This uses only the bound on the linear companion, not isometry.
+
+For \(d=2\) the local space is one-dimensional, and for \(d=3\)
+the local compressed swap gives \(4F=p_C+p_E\). Thus in
+dimension three \(\delta\ge p_2/3\) and Lemma 1 applies with
+\(p_0=0\).
+
+For \(d=4\), the Hodge-real signed Gram formula is
+\(4F=p_C+p_E-c\), with \(c=\sum_{i,j}\Tr[(X_i^*X_j)^2]\)
+in the unnormalized Hodge slice notation of~\cite{Four,Five}.
+The signed estimate there gives \(c/N+4\delta\ge 12p_0\).
+Combining it with the displayed two-slice bound gives
+\(8\delta\ge 12p_0+4p_2/3\), or
+\[
+ \delta\ge \tfrac32p_0+\tfrac16p_2.
+\]
+Lemma 1 yields \(C'_4=12\).
+
+For \(d=5\) average the four-plane projections as in~\cite{Five}.
+The sector ratios are \(\alpha_0=1/5,\alpha_1=2/5,\alpha_2=1/3\).
+Let \(H\) be the averaged unnormalized four-plane purity
+deficit, and \(s_0\) the companion-swap expectation on sector zero.
+The signed estimate gives
+\(H/N\ge3\alpha_0p_0-\tfrac32\alpha_0s_0/N\).
+The four-dimensional bound just proved also yields
+\[
+ H/N\ge\tfrac32\alpha_0p_0+\tfrac16\alpha_2p_2
+ =\tfrac3{10}p_0+\tfrac1{18}p_2.
+\]
+All quantities are quartic and hence the inequalities hold on the
+unnormalized projected input. If \(W=\sum\alpha_jp_j\), the
+averaged output purity is \(\alpha_1 F+(\alpha_1-\alpha_0)s_0\).
+Eliminating \(s_0\) from this formula and the signed bound gives
+\(\delta\ge 5p_0/4+p_2/12+(5/6)H/N\).
+Insert the strengthened four-plane bound:
+\[
+ \delta\ge\tfrac32p_0+\tfrac7{54}p_2 .
+\]
+Therefore \(3p_0+2p_2\le(108/7)\delta\).
+
+For \(d\ge6\) apply the already established arbitrary-linear-companion
+bound~\cite{Locus}, with
+\(R=10(d-2)(d-3)/(d(d+1))\), \(R_2=5(d-3)/(d+1)\):
+\[
+ R\delta\ge\frac{R+5}{2}p_0+\frac{R-R_2}{2}p_2
+ -(R-\tfrac52)\min(2p_0,2R_2p_2/15).
+\]
+To bound \(3p_0+2p_2\) divided by the right-hand side over \(R\),
+check the extreme rays \((1,0),(1,15/R_2),(0,1)\) of its
+two linear regions. These give, respectively,
+\[
+ \frac{6R}{R+5},\qquad \frac{3d-1}{2},\qquad
+ \frac{8(d-2)}{d-4}.
+\]
+The first is no larger than the third, so Lemma 1
+gives the asserted constants.
+\end{proof}
+
+\section{Logarithmic cost gap}
+
+\begin{theorem}
+For a fixed block of \(m\) antisymmetric sites with
+local dimensions \(d_i\), let \(\mathcal S\) be the convex
+hull of product simple-wedge projectors and
+\(D(\rho)=\min_{\sigma\in\mathcal S}\|\rho-\sigma\|_1\).
+Set \(C'=\tfrac12\sum_i C'_{d_i}\). If \(C'>0\), then
+\[
+ E_C(\rho)\ge m-\log_2\left(1-\frac{D(\rho)^2}{4C'}\right).
+\]
+At every rate strictly below this bound the formation
+trace-distance error tends to one exponentially.
+If \(C'=0\), the block contains only one state, of cost \(m\).
+\end{theorem}
+\begin{proof}
+Take \(V=\bigotimes_i V_{d_i}\), \(b=2^{-m}\).
+For any linear companion with bound \(N\),
+\(F=\|(V\otimes A)\psi\|_{\mathrm{mat},4}^4\le bN\).
+Set \(\epsilon=1-F/(bN)\).
+Each local site has deficit at most \(\epsilon/2\), by treating
+the other sites as part of the companion. Theorem 2 and the
+commuting projection union bound give a single product wedge
+with fidelity at least \(1-C'\epsilon\) in the block marginal.
+This is the earlier tilted-test construction~\cite{Locus}
+with the enlarged stability bound.
+
+Choose a Hermitian separating witness \(W\) of operator norm at
+most one, with \(w_*=\max_{\sigma\in\mathcal S}\Tr(W\sigma)\)
+and \(\Tr(W\rho)-w_*=D(\rho)\) by trace-norm convex duality.
+Put \(L=2\sqrt{C'}\). The pure-state trace-distance estimate
+gives \(\Tr(W\tau)\le w_*+L\sqrt\epsilon\).
+For the filtered map \(Ve^{tW/2}\), \(t\ge0\), normalize the
+filtered input and apply Jensen to its inverse filter norm,
+exactly as in~\cite{Locus}. The output purity divided by \(N\)
+is then bounded by
+\[
+ b e^{2tw_*} M(t),\qquad
+ M(t)=\max_{0\le u\le1}(1-u^2)e^{2tLu}.
+\]
+Here we keep the exact factor \(1-\epsilon\), instead of
+replacing it by \(e^{-\epsilon}\). Iteration with arbitrary
+linear companions bounds the \(n\)-fold filtered norm.
+The Schmidt-number truncation and support/spectral-threshold
+test of~\cite{Locus} give trial pass probability at most
+\[
+ \sqrt2\exp\!\left[\tfrac n2
+ ((R-m)\ln 2+2t(w_*-a)+\ln M(t))\right],
+\]
+for rate \(R\) and any threshold \(a<\Tr(\rho W)\).
+The target pass probability approaches one exponentially.
+
+For \(0<D\le2<L\) (since every nonzero \(C'\ge3\)),
+put \(u_*=D/L\) and \(t=u_*/[L(1-u_*^2)]\).
+The strictly concave function
+\(\ln(1-u^2)+2tLu\) is maximized at \(u_*\), hence
+\(2tD-\ln M(t)=-\ln(1-D^2/L^2)\).
+Choose \(a\) close enough to the target mean for any rate
+strictly below the asserted bound, proving the exponential claim.
+For \(D=0\) use \(t=0\) and the support test.
+\end{proof}
+
+For example, a single dimension-four site now has \(C'=6\)
+instead of \(22\); the gap is at least
+\(-\log_2(1-D^2/24)\), rather than \(D^2/(88\ln2)\).
+For homogeneous large local dimension the quadratic leading
+coefficient improves by the factor \(16d/(3d-1)\).
+This sharpens a previously established cost locus; no numerical
+value of the general Werner interior cost or new Lean
+formalization is asserted.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{CSW} M. Christandl, N. Schuch and A. Winter,
+Entanglement of the antisymmetric state,
+\href{https://arxiv.org/abs/0910.4151}{arXiv:0910.4151}.
+\bibitem{Four} Ximing Wang, Exact entanglement cost of the
+four-dimensional antisymmetric state, \href{https://github.com/vexpaer/justsomepaper/releases/tag/antisymmetric-ququart-exact-cost-v1.0.0}{v1.0.0}.
+\bibitem{Five} Ximing Wang, The antisymmetric state in dimension
+five also costs exactly one ebit, \href{https://github.com/vexpaer/justsomepaper/releases/tag/antisymmetric-ququart-exact-cost-v1.1.0}{v1.1.0}.
+\bibitem{Locus} Ximing Wang, The minimum LOCC cost locus for
+antisymmetric support states, December 10, 2026, \href{https://github.com/vexpaer/justsomepaper/blob/1bad4c4971848cf86f0e58d682cfa1eb5bc4c4a4/papers/antisymmetric-ququart-exact-cost/minimum-cost-locus/minimum-cost-slater-locus.tex}{pinned earlier manuscript}.
+\end{thebibliography}
+\end{document}

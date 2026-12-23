@@ -1,18 +1,18 @@
 # O.W.L. independent reassessment (v1.3)
 
-**🐦‍🔥 O / 96 — provisional · 2026-12-24**
+**🐦‍🔥 O / 95 — provisional · 2026-12-24**
 
-Previous: O / 95 (December 12); earlier O / 98. [Previous assessment and files](https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/antisymmetric-ququart-exact-cost).
+Previous: provisional O / 96 (December 24, corrected after internal overlap audit); O / 95 (December 12); earlier O / 98. [Previous assessment and files](https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/antisymmetric-ququart-exact-cost).
 
 | Dimension | Score | Reference anchor |
 | --- | ---: | ---: |
 | difficulty | 24 | 25 |
 | originality | 24 | 25 |
 | importance | 19 | 20 |
-| reach | 15 | 15 |
+| reach | 14 | 15 |
 | history attention | 9 | 10 |
 | method innovation | 5 | 5 |
-| **Total** | **96** | 100 (reference only) |
+| **Total** | **95** | 100 (reference only) |
 
 ## Independent judgment
 
@@ -20,10 +20,10 @@ A claimed exact one-ebit asymptotic LOCC entanglement cost for the normalized an
 
 - **Problem significance:** 19 (importance reference 20); only the stated contribution is scored.
 - **Breakthrough significance:** Credit the exact new scope and exclude the parent problem's unresolved parts and prior results.
-- **Independent theoretical impact:** 15 (reach reference 15); O gate provisionally supported.
+- **Independent theoretical impact:** 14 (reach reference 15); O gate provisionally supported.
 - **A gate:** pass; **E gate:** pass; **O gate:** provisional pass.
 
-The December 24 [arbitrary-companion supplement](arbitrary-companion/) extends the maximum-output 2-norm identity from d ≤ 17 to all d ≥ 2 against any finite-dimensional companion. It adds quantitative rigidity for d ≥ 6. The reach component rises by one point for the enlarged scope; no double-counting of the previously known self-complementary cost result. The new proof is analytic and locally replayed, not externally reviewed or newly Lean verified.
+The internal overlap audit found that the December 10 minimum-cost-locus manuscript already proved the arbitrary-linear-companion theorem in all dimensions. The December 24 explanatory note is corrected; the provisional extra reach point is removed to avoid double-counting. The genuinely new [stability refinement](minimum-cost-locus/stability-refinement/) gives sharper Slater fidelity and local constants and a logarithmic strong-converse gap. This strengthens the already scored research direction, not a new scope sufficient for a further rating increase. O/95 remains provisional. No new Lean or external review.
 
 ## Evidence and limits
 

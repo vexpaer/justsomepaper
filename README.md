@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**275 research paper directories · 50 independent formalizations · 325 indexed projects**
+**277 research paper directories · 50 independent formalizations · 327 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -13,7 +13,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 | 🐦‍🔥 **O** | 90+ | **Outstanding** — Landmark open problem or deep breakthrough | 4 |
 | 🐈 **E** | 75–89 | **Exceeds Expectations** — Sharp new theorem or substantial resolution | 31 |
 | 🦌 **A** | 65–74 | **Acceptable** — Solid advance or verified formalization | 40 |
-| 🐇 **P** | 45–64 | **Poor** — Incremental progress or partial bound | 171 |
+| 🐇 **P** | 45–64 | **Poor** — Incremental progress or partial bound | 173 |
 | 🐕 **D** | 25–44 | **Dreadful** — Minor note or narrow observation | 57 |
 | 🧌 **T** | 0–24 | **Troll** — Routine exercise or elementary note | 11 |
 | 🥚 Pending | — | **Pending** — Awaiting O.W.L. assessment | 11 |
@@ -185,10 +185,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 
 | [Zhang–Wang (2015) Conjecture 5.1 — cubic Harary Möbius ladders](papers/harary-h3n-esvmt/) | 🟡 Provisional first explicit construction for the remaining single-graph family $H_{3,n}$, $n=8k+4$, $k\ge2$ ($n\ge20$); $n=12$, $n\equiv0\pmod8$, and the $K_4$ obstruction are prior. Wang (2025) Conjecture 1 concerns $tH_{3,n}$, $t\ge2$, and remains open. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/harary-h3n-esvmt-v1.0.0) (CI-gated) | [Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/harary-h3n-esvmt.yml) — Lean 4.36.0, Init-only; 5 files / 638 lines; zero sorry/admit/native_decide/custom axioms; supplied 12/12 build report; Python 200-parameter checks and 720 K4 permutations; CI compiles PDF and audits axioms. | 🐇 **P** |
 
-### Combinatorics and discrete mathematics (30)
+### Combinatorics and discrete mathematics (31)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [Packing Common Bases of Two 2-Paving Matroids with a Bounded Loss](papers/two-paving-common-base-peeling/) | For two separately τ-packable 2-paving matroids of rank ρ≥7, τ≥5, one clean common-base peel and at least τ−3 disjoint common bases; general Woodall remains open. | Preprint on main | Not Lean-formalized; [exact arithmetic](papers/two-paving-common-base-peeling/verify.py). | 🐇 **P** |
 | [Cahit (1990) — 3-equitable triangular cactus conjecture](papers/cahit-triangular-cactus-3-equitable/) | 🟡 Provisional first complete proof: a triangular cactus with n blocks is 3-equitable iff n is even; 204-state mod-6 branch/merge invariant. | [v1.0.1](https://github.com/vexpaer/justsomepaper/releases/tag/cahit-triangular-cactus-3-equitable-v1.0.0) (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/cahit-triangular-cactus-3-equitable.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/cahit-triangular-cactus-3-equitable.yml) Lean 4.36.0, Init-only; 8 files, 2,698 lines; supplied 18/18 build; repository CI replays build, axiom audit, Python and manuscript. Graph-to-RootedCactus correspondence is proved in the manuscript, not separately formalized. | 🐇 **P** |
 | [MO 347261 — Greene–Kleitman Lemma 3 repair](papers/mo347261-greene-kleitman-lemma3/) | Provisional first complete repair of arbitrary-interval HV-chain lemma; original theorem (1986), gap (2019), example (2020) credited. | v1.0.0 (CI-gated) | [Lean CI](https://github.com/vexpaer/justsomepaper/actions/workflows/mo347261-greene-kleitman-lemma3-lean.yml); Gemini reports full saturated-chain theorem, 14/14 build, 0 sorry. | 🐇 **P** |
 | [Curran–Locke–Low (2023) Conjecture 1 — Boolean matrix Nim](papers/curran-locke-low-boolean-matrix-nim/) | 🟡 Provisional first complete proof for every even n ≥ 2 via adjacent-pair invariant; generalized paired submatrix theorem. | v1.0.0 (CI-gated) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/curran-locke-low-boolean-matrix-nim-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/curran-locke-low-boolean-matrix-nim-lean.yml) Supplied 12/12 build; Python independently 3/3. | 🐇 **P** |
@@ -290,10 +291,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 
 </details>
 
-### Quantum information and mathematical physics (48)
+### Quantum information and mathematical physics (49)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [Order-15 WH(29) rank-14/15 fusion-frame family and Zauner deficit law](papers/wh29-order15-fusion-frames/) | Certified local continuous central-rank branch with exact projective Clifford stabilizer, and exact nominal orbit-equation-minus-dimension law; prior central-rank existence credited. No rank-one SIC solution. | Preprint on main | Not Lean-formalized; [interval certificate](papers/wh29-order15-fusion-frames/verify_round220.py) and [exact cyclotomic audit](papers/wh29-order15-fusion-frames/verify_exact_algebra.py). | 🐇 **P** |
 | [Strict separation of negative-type Ptolemaic geometry from the SDP ceiling on the Johnson graph $J(7,3)$](papers/johnson-j73-negative-type-ptolemy-separation/) | Unconditional $648/5\le\kappa_{\mathrm{neg}\cap P}(J(7,3))<525/4$; the $648/5$ three-class certificate improves the previous $2055/16$. The spectral upper bound requires negative-type wire prices (Zhou SPN), not merely Tomar’s quadratic mass bound. New geometric results: exact spherical inversion relation, six points in $\mathbb{R}^4$, seven on $S^4$, and exponentially large squared-distance Ptolemaic sets in high dimension. | — | Unformalized; [7 exact verifier suites](papers/johnson-j73-negative-type-ptolemy-separation/verify_round26.py) | 🦌 **A** |
 | [Exact asymptotic rank and GHZ cost of regular line graphs and Johnson graphs](papers/regular-line-johnson-graphs-asymptotic-rank/) | Exact even-regular line graph exponent and odd-component MaxCut defect; exact least Johnson design index $\gcd(v-k+1,\mathrm{lcm}(1,\dots,k))$. Eventual MaxCut equals the three-block exponent iff $2^{1+\lfloor\log_2 k\rfloor}\mid v-k+1$; $J(15,4)$ is strictly below its SDP ceiling in the three-block bound. Design existence uses Keevash separately. | — | Unformalized; [five exact verifier suites](papers/regular-line-johnson-graphs-asymptotic-rank/verify_round25.py) | 🦌 **A** |
 | [Asymptotic rank saving for complete uniform hypergraph tensors](papers/complete-uniform-hypergraph-ghz-asymptotic-rank/) | Parallel complement matchings give all-field fractional saving at least $c_\epsilon\sqrt r\,8^{-r}\exp(-(\lambda_*+\epsilon)\sqrt{r\ln r})$ for every $\epsilon>0$, with $\lambda_*=(4\ln2-1)^{-1/2}<0.752$. Asymptotic rank only. | — | Unformalized; [verification](papers/complete-uniform-hypergraph-ghz-asymptotic-rank/#readme) | 🐈 **E** |

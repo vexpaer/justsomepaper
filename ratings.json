@@ -21,12 +21,53 @@
     "O": 4,
     "E": 31,
     "A": 40,
-    "P": 171,
+    "P": 173,
     "D": 57,
     "T": 11,
     "Pending": 10
   },
   "projects": {
+    "papers/two-paving-common-base-peeling": {
+      "grade": "P",
+      "assessment": "provisional",
+      "total": 62,
+      "dimensions": {
+        "difficulty": 16,
+        "originality": 16,
+        "importance": 11,
+        "reach": 9,
+        "history_attention": 6,
+        "method_innovation": 4
+      },
+      "basis": "Gemini1 R346 independent audited scoped result: two separately tau-packable 2-paving rank-rho matroids, rho≥7 and tau≥5, admit clean common-base peeling and at least tau−3 disjoint common bases. Independent coupled Markov and intersection counting; no general Woodall claim or Lean.",
+      "assessment_date": "2026-12-24",
+      "evidence": [
+        "papers/two-paving-common-base-peeling/paper.tex",
+        "papers/two-paving-common-base-peeling/PRIORITY.md",
+        "papers/two-paving-common-base-peeling/verify.py"
+      ]
+    },
+    "papers/wh29-order15-fusion-frames": {
+      "grade": "P",
+      "assessment": "provisional",
+      "total": 63,
+      "dimensions": {
+        "difficulty": 17,
+        "originality": 16,
+        "importance": 10,
+        "reach": 10,
+        "history_attention": 6,
+        "method_innovation": 4
+      },
+      "basis": "Gemini1 R220 independently certified order-15 local branch of dimension-29 rank-14 WH tight fusion frames and rank-15 complements, exact projective Clifford stabilizer and nominal all-rank Zauner deficit. Prior central-rank existence credited, no rank-one SIC theorem or Lean.",
+      "assessment_date": "2026-12-24",
+      "evidence": [
+        "papers/wh29-order15-fusion-frames/paper.tex",
+        "papers/wh29-order15-fusion-frames/PRIORITY.md",
+        "papers/wh29-order15-fusion-frames/verify_round220.py",
+        "papers/wh29-order15-fusion-frames/verify_exact_algebra.py"
+      ]
+    },
     "papers/woodall-binary-1base-tau3-rho4": {
       "grade": "A",
       "assessment": "provisional",

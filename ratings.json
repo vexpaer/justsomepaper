@@ -18,13 +18,13 @@
     "method_innovation": 5
   },
   "counts": {
-    "O": 4,
+    "O": 3,
     "E": 31,
     "A": 42,
     "P": 171,
     "D": 57,
     "T": 11,
-    "Pending": 10
+    "Pending": 11
   },
   "projects": {
     "papers/two-paving-common-base-peeling": {
@@ -7047,47 +7047,38 @@
       }
     },
     "papers/borcea-p1-asymptotic-mean-deviation": {
-      "grade": "O",
-      "dimensions": {
-        "difficulty": 23,
-        "originality": 23,
-        "importance": 18,
-        "reach": 13,
-        "history_attention": 8,
-        "method_innovation": 5
+      "grade": null,
+      "assessment": "pending",
+      "total": null,
+      "scores": {
+        "difficulty": null,
+        "originality": null,
+        "importance": null,
+        "reach": null,
+        "history_attention": null,
+        "method_innovation": null
       },
-      "basis": "A claimed unconditional sufficiently-large-degree proof at the strongest p=1 endpoint resolves the asymptotic form of the published Borcea hierarchy, analogous in scope to a major asymptotic polynomial-geometry theorem. Finite degrees below the explicit threshold remain open; no credit for previously established Sendov or quadratic results. Retain as borderline O subject to specialist audit.",
-      "total": 90,
-      "gate_checks": {
-        "A": true,
-        "E": true,
-        "O": "provisionally met, conditional on validity and priority"
-      },
+      "basis": "December 24 independent proof audit found specific gaps; rigorous replacements establish outer-root reduction, quadratic median product suppression, corrected reciprocal moments, uniform kernel and scalar maximum. Remaining contour, local stability, and interval-certificate proof steps are unaudited; historical O/90 is preserved in RATING.md, not affirmed. Later all-degree claim posted December 18; priority of a correct proof unverified.",
+      "assessment_scope": "Scoped mathematical proof repair; not an end-to-end proof or Lean certification.",
       "evidence": [
-        "https://arxiv.org/abs/1010.5167",
-        "https://arxiv.org/abs/2610.02035",
-        "https://arxiv.org/abs/2610.12499",
-        "https://arxiv.org/html/2609.19126v1",
-        "https://mathworld.wolfram.com/BorceaVarianceConjecture.html",
-        "https://github.com/vexpaer/justsomepaper/blob/main/papers/borcea-p1-asymptotic-mean-deviation/paper.tex",
-        "https://github.com/vexpaer/justsomepaper/blob/main/papers/borcea-p1-asymptotic-mean-deviation/RATING.md",
-        "https://github.com/vexpaer/justsomepaper/blob/main/papers/borcea-p1-asymptotic-mean-deviation/PRIORITY.md",
-        "https://github.com/vexpaer/justsomepaper/blob/main/papers/borcea-p1-asymptotic-mean-deviation/verify/verify_all.sh",
-        "https://aixiv.online/abs/2612.03938",
-        "https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/borcea-p1-asymptotic-mean-deviation"
+        "papers/borcea-p1-asymptotic-mean-deviation/analytic-repair.pdf",
+        "papers/borcea-p1-asymptotic-mean-deviation/paper.tex",
+        "papers/borcea-p1-asymptotic-mean-deviation/verify/check_analytic_repair.py",
+        "papers/borcea-p1-asymptotic-mean-deviation/PRIORITY.md",
+        "papers/borcea-p1-asymptotic-mean-deviation/RATING.md",
+        "https://hexagonmath.org/2612.04066v1",
+        "https://github.com/vexpaer/justsomepaper/commit/91e824fa69072b936d1edff4b1932caebfd85c03"
       ],
-      "assessment_date": "2026-12-12",
-      "assessment_scope": "Independent conservative scope-and-evidence reassessment of repository claims; not a line-by-line mathematical proof audit, fresh Lean replay, exhaustive priority search, or external validation. For projects other than the two specifically identified priority corrections, existing priority evidence is retained and not independently certified. Previous scope: Complete explicit asymptotic proof for all n >= 10^3500 and all 1 <= p <= infinity; finite degrees 4 <= n < 10^3500 remain open for p in [1, 2). Zero-dependency Lean 4.33.1 formalization (lean/, 9 library modules / 11 .lean files, 7,710 lines, 357 theorems, 68 axiom-audited, 0 sorry, standard axioms only, CI-verified): covers concrete polynomial/derivative/F(t)/E7 bridge, exact algebraic Gauss-Lucas & Walsh two-circle majority-disk confinement, Malamud-Pereira L^1 majorization, Lemma 2.1(a-e), Thm 52, Thm 41/16c/27/49 local stability (Re(c mu) >= 0.413), Thm 53/54 Case 1a-B (Z1 >= 0.265 R^2) & Case 2, and 12-strip / 4-regime assembly; complex-analytic contour/logarithmic estimates and 12-strip C99 IEEE-754 FE_UPWARD interval replay remain in paper.tex and verify/.",
-      "assessment": "provisional",
+      "gate_checks": {
+        "A": null,
+        "E": null,
+        "O": null
+      },
+      "assessment_date": "2026-12-24",
       "review": {
-        "type": "independent_scope_evidence_rerating",
         "previous_grade": "O",
-        "previous_total": 95,
-        "previous_commit": "1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea",
-        "problem_significance": "importance 18 / 20 reference; assessed only for the exact claimed problem",
-        "breakthrough_significance": "A claimed unconditional sufficiently-large-degree proof at the strongest p=1 endpoint resolves the asymptotic form of the published Borcea hierarchy, analogous in scope to a major asymptotic polynomial-geometry theorem. Finite degrees below the explicit threshold remain open; no credit for previously established Sendov or quadratic results. Retain as borderline O subject to specialist audit.",
-        "independent_impact": "reach 13 / 15 reference; comparable-impact gate provisionally supported",
-        "priority_status": "provisional; original priority record retained"
+        "previous_total": 90,
+        "previous_commit": "598aef11528756a7c3015248ffe87b41e3cb303a"
       }
     },
     "papers/two-qubit-ree-additivity": {

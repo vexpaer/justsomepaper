@@ -36,3 +36,5 @@ Targeted queries for `"Borcea" "mean deviation" OR "p=1" OR "1-variance" OR "L^1
 This work resolves Borcea's $p=1$ conjecture (and hence all $1 \le p \le \infty$) for all degrees $n \ge 10^{3500}$. The finite degree range $4 \le n < 10^{3500}$ remains open for $p \in [1, 2)$.
 
 December 24 second audit: [complete small-offset proof](small-offset.pdf) is a new local closure of the December 8 manuscript's research route, using independent corrected estimates and a two-dimensional integer interval certificate instead of the original 4D numerical test. It does not claim first priority over Zhang's later all-degree manuscript for this isolated regime; the original publication chronology is unchanged and full proof priority remains Pending.
+
+December 24 third audit: [uniform large-offset proof](large-offset.pdf) closes 40 ≤ r ≤ (n−1)/10^8 by explicit exponential-tail and second-moment estimates. This is a new rigorously closed region of the earlier manuscript's route, not a certified global mathematical first or a claim distinct from every step in Zhang's later manuscript. The intermediate and remaining macroscopic regions must still be closed.

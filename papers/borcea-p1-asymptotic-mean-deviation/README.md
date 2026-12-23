@@ -16,3 +16,7 @@
 ## Complete small-offset regime (December 24)
 
 [Proof PDF](small-offset.pdf) · [TeX](small-offset.tex) · [exact rational certificate](verify/gaussian_grid.py). No normalized counterexample is possible for n ≥ 10^3500 and 0 < |a−b| ≤ 1/2000. This replaces Theorem 54's incomplete log-decay references and 4D hardware-rounded Gaussian test with a self-contained argument and 734 outward integer complex polynomial enclosures, plus exact scalar margin checks. The previous outer-root theorem also remains valid. Other regimes and actual proof priority are Pending; the new small-offset argument is not Lean-formalized. The original release and Zenodo remain unchanged.
+
+## Uniform large-offset range (December 24)
+
+[Proof PDF](large-offset.pdf) · [TeX](large-offset.tex) · [exact scalar replay](verify/check_large.py). The entire interval 40 ≤ |a−b| ≤ (n−1)/10^8 is now excluded uniformly, via a global exponential tail, log derivative and second-moment estimates, and reuse of the rigorous small-offset Gaussian certificate. The older test on a finite set of offsets does not establish the rest of the interval. Together with previous outer-root and small-offset closures, the remaining ranges are (1/2000,40) and ((n−1)/10^8,n/2]. No full proof or Lean claim; historical archives unchanged.

@@ -48,3 +48,5 @@ Independent conservative scope-and-evidence reassessment of repository claims; n
 The original assessment and proof materials remain accessible in Git history. The grade evaluates the mathematical contribution described above and does not certify its correctness or priority.
 
 **Second audit update (December 24):** The complete small-offset regime is now established for n ≥ 10^3500 and 0 < r ≤ 1/2000. [Proof](small-offset.pdf), [734-center exact rational certificate](verify/gaussian_grid.py). This is a substantive replacement of Theorem 54, not just diagnostics. Intermediate and large-offset regimes are still under audit. Keep Pending (historical O/90) without deriving a new grade from this partial closure; no full proof priority or Lean claim.
+
+**Third audit update (December 24):** [Uniform large-offset theorem](large-offset.pdf) now proves 40 ≤ r ≤ (n−1)/10^8, using [exact scalar bounds](verify/check_large.py) and the previous Gaussian certificate. Intermediate and remaining macroscopic cases still unproved. Pending (historical O/90) remains; no partial theorem is mislabeled an unconditional resolution.

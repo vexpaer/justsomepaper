@@ -26,7 +26,7 @@
 
 \begin{document}
 \maketitle
-\begin{center}\fbox{\parbox{0.92\linewidth}{\textbf{Audit status (December 24):} This preserves the December 8 asymptotic claim and its research route. The companion \href{https://github.com/vexpaer/justsomepaper/blob/main/papers/borcea-p1-asymptotic-mean-deviation/analytic-repair.pdf}{Analytic Repairs} establishes rigorous replacements for several gaps. The later small-offset supplement now proves $0<r_1\le1/2000$ completely. The overall proof remains under audit; the intermediate and large-offset contour estimates, near-unit-root stability and interval certificate semantics have not yet been independently justified end to end. No unconditional resolution or proof priority is certified here. Zhang's later all-degree claim \cite{Zha26c} appeared December 18.}}\end{center}
+\begin{center}\fbox{\parbox{0.92\linewidth}{\textbf{Audit status (December 24):} This preserves the December 8 asymptotic claim and its research route. The companion \href{https://github.com/vexpaer/justsomepaper/blob/main/papers/borcea-p1-asymptotic-mean-deviation/analytic-repair.pdf}{Analytic Repairs} establishes rigorous replacements for several gaps. The later supplements prove $0<r_1\le1/2000$ and $40\le r_1\le(n-1)/10^8$ completely. The overall proof remains under audit; the intermediate and remaining macroscopic contour estimates, near-unit-root stability and interval certificate semantics have not yet been independently justified end to end. No unconditional resolution or proof priority is certified here. Zhang's later all-degree claim \cite{Zha26c} appeared December 18.}}\end{center}
 \begin{abstract}
 For a complex polynomial $P(z) = \prod_{j=1}^n (z - z_j)$ of degree $n \ge 2$, define its $p$-variance ($1 \le p < \infty$) by $\sigma_p(P) := \inf_{w \in \C} \bigl(\frac{1}{n}\sum_{j=1}^n |z_j - w|^p\bigr)^{1/p}$ and $\sigma_\infty(P) := \inf_{w \in \C} \max_{1 \le j \le n} |z_j - w|$. Borcea's $p$-variance conjectures (Khavinson--Pereira--Putinar--Saff--Shimorin, 2011) assert that for every zero $a$ of $P$, there exists a critical point $\zeta$ of $P$ satisfying $|a - \zeta| \le \sigma_p(P)$. By monotonicity of normalized $\ell^p$-norms, the mean deviation case $p=1$ is the strongest member of the entire family ($1 \le p \le \infty$). While Sendov's conjecture ($p=\infty$) and Borcea's quadratic variance conjecture ($p=2$) have been resolved, the case $p=1$ remained open at the time of the original December 8 manuscript; Zhang subsequently posted an all-degree proof claim \cite{Zha26c}.
 
@@ -107,8 +107,8 @@ For every normalized counterexample of degree $n = m+1 \ge N_0$:
 
 \section{Analytic Closure of the Two Extreme Regimes}
 
-\subsection{Regime 1: Large Offset $r_1 \in [40, n/2]$ (Theorem~27)}
-For $r_1 \ge 40$ and $m \ge 5 \times 10^7$, let $c = r_1$ (rotating $\hat{c}=1$). For any $\lambda \in (0, 1)$, Jensen's inequality and Lagrange multipliers on $\frac{1}{m}\sum |w_k - r_1| \le 1$ bound $\frac{1}{m}\sum \log|1 - r_1 t q_k|$ uniformly away from $0$ on $t \in [\tau_1, 1]$, while $s \le (r_1+2)/r_1^2 \le 42/1600$ forces $r_1^2 s \le 1 + 2/r_1 \le 1.05$ and $\RePart(c\mu) \ge \frac{r_1 - 1}{2 r_1}\varepsilon_b$ (Theorem~16c). Combining Path~1 (for $\RePart(c\mu) \ge L_{\mathrm{sp}}$) and Path~2 (complex Gaussian + 2-step IBP for $\RePart(c\mu) < L_{\mathrm{sp}}$, where $\varepsilon_b = O(m^{-1/2})$ forces $\RePart(c^2 \mu_2) \ge 0.90 r_1^2 s$) is intended to eliminate all $r_1 \in [40, n/2]$ for all $m \ge 5 \times 10^7$ (verified in \texttt{verify/test\_t27\_low\_r1.py}: at $r_1 = 40$, $\lambda = 0.25$, band ceiling $\le 0.000$, $B_1 = 0.010$, $B_2 = 0.471 < 1$, monotonically improving as $r_1$ and $m$ increase).
+\subsection{Regime 1: Uniform Large Offset and Remaining Macroscopic Range}
+The companion \cite{Large24} proves that no normalized counterexample exists with $40\le r_1\le (n-1)/10^8$. It establishes an exponential tail uniformly in $r_1,n$, and combines log-derivative estimates, a second-moment dichotomy, and the same exact Gaussian Laplace certificate used in the small-offset proof. All scalar margins are reproduced by \texttt{verify/check\_large.py}. The original numerical tests in \texttt{verify/test\_t27\_low\_r1.py} are kept as historical artifacts; they are not a proof for the remaining macroscopic range $(n-1)/10^8<r_1\le n/2$. The separate outer-root theorem excludes $r_1>n/2$.
 
 \subsection{Regime 0: Small Offset $r_1 \in (0, 0.0005]$ (Theorems~52, 53, 54)}
 The repaired closure uses the following bounds to eliminate $r_1 \in (0, 0.0005]$ for all $n \ge N_0 = 10^{3500}$.
@@ -198,8 +198,9 @@ $r_1 \in [10.0, 22.0]$ & \texttt{certify\_3du\_c} & $10^{13}$ & 407 & \textbf{0}
 $r_1 \in [22.0, 28.0]$ & \texttt{certify\_3du\_c} & $10^{13}$ & 130 & \textbf{0} \\
 $r_1 \in [28.0, 34.0]$ & \texttt{certify\_3du\_c} & $10^{13}$ & 183 & \textbf{0} \\
 $r_1 \in [34.0, 40.0]$ & \texttt{certify\_3du\_c} & $10^{13}$ & 227 & \textbf{0} \\
-$r_1 \in [40.0, n/2]$ & Theorem~27 (analytic) & $5\times 10^7$ & Analytic & \textbf{0} \\
-$r_1 > n/2$ & Outer-root reduction & $2$ & Analytic & \textbf{0} \\
+$r_1 \in [40,m/10^8]$ & New large-offset theorem & $10^{3500}$ & Analytic & \textbf{0} \\
+$(m/10^8,n/2]$ & Remaining macro-range & --- & Audit & Pending \\
+$r_1 > n/2$ & Outer-root reduction & $2000$ & Analytic & \textbf{0} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -218,6 +219,7 @@ If the outstanding contour, local-stability and interval-certificate steps are v
 \bibitem{Zha26b} T. Zhang, \emph{Beyond Sendov's conjecture: the quadratic Tang--Zhang inequality}, \href{https://arxiv.org/abs/2609.19126}{arXiv:2609.19126} (Sep. 2026).
 \bibitem{BF26} L. Bouthat and S. Fallat, \emph{A proof of Borcea's quadratic variance conjecture}, \href{https://arxiv.org/abs/2610.12499}{arXiv:2610.12499} (Oct. 2026).
 \bibitem{Zha26c} T. Zhang, \emph{Borcea's variance conjecture for complex polynomials}, Hexagon 2612.04066v1, posted December 18, 2026, \url{https://hexagonmath.org/2612.04066v1}.
+\bibitem{Large24} X. Wang, \emph{Uniform Large-Offset Exclusion up to a Linear Fraction of the Degree in the Borcea Mean-Deviation Argument}, December 24, 2026, \texttt{large-offset.tex}.
 \bibitem{Small24} X. Wang, \emph{Complete Small-Offset Exclusion for the Asymptotic Borcea Mean-Deviation Argument}, companion supplement, December 24, 2026, \texttt{small-offset.tex}.
 \bibitem{Repair24} X. Wang, \emph{Analytic repairs and explicit geometric-median bounds for Borcea's mean-deviation approach}, companion supplement, December 24, 2026, \texttt{analytic-repair.tex}.
 \end{thebibliography}

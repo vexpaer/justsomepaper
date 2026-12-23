@@ -41,3 +41,11 @@ The mathematical argument was publicly recorded on November 1, 2026 in [truretur
 ## License
 
 Lean source retains its Apache-2.0 notice; see [LICENSE](LICENSE). Original manuscript materials are available under [CC BY 4.0](LICENSE-PAPER). Third-party dependencies retain their own licenses.
+
+## Independent audit (December 24, 2026)
+
+Direct rational-summand expansion matched the first 301 published values, and all 300 odd-degree coefficients through degree 599 were zero. All 4,101 published b-file terms satisfy the square-parity condition. These are finite exact arithmetic checks, not proofs of the unbounded statements. Run the [independent checker](../verify_oeis_formalizations.py) from a temporary directory; it downloads only public OEIS data if not already present.
+
+The [historical CI run](https://github.com/vexpaer/justsomepaper/actions/runs/49588283379) succeeded, including the named proof build and axiom-audit step. The Lean source at commit `979e602091c141d8323fa0c3136e0e52c18b0772` has the identical Git blob `630bac7e1a6ac4d44aef69d27e8aa0b18960ff3c` as this snapshot. This checks historical CI provenance, not a new local Lean build.
+
+The equivalent Left to Solve proof [PR #30747](https://github.com/lefttosolve2/open-math-agents/pull/30747) is merged and its proof file is present on the platform's main branch. No duplicate submission or mathematical priority claim is warranted.

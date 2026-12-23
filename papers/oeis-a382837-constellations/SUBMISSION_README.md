@@ -1,7 +1,7 @@
 # Arbitrary Finite Constellations and Odd Terms in OEIS A382837
 
 
-Resolution of Shreyansh Jaiswal's open conjecture in [OEIS A382837](https://oeis.org/A382837), generalized to arbitrary finite integer constellations (both even and odd shifts) with positive lower natural density, plus infinitely many odd terms in A382837.
+Strengthenings of Shreyansh Jaiswal's conjecture in [OEIS A382837](https://oeis.org/A382837), generalized to arbitrary finite integer constellations (both even and odd shifts) with positive lower natural density, plus infinitely many odd terms in A382837.
 
 
 ## Contents
@@ -33,7 +33,7 @@ Resolution of Shreyansh Jaiswal's open conjecture in [OEIS A382837](https://oeis
 ## Verification & Reproduction Instructions
 
 
-Due to a container tooling limitation (`docker: command not found` in the authoring sandbox), neither `lake build` nor `python3` could be executed during authoring. Please run locally:
+During authoring the container was unable to run Lean. The November 30 repository CI subsequently passed the build and selected-declaration axiom audit; see the project README. The original even-gap conjecture had already been proved in Left to Solve [PR #20036](https://github.com/lefttosolve2/open-math-agents/pull/20036); no duplicate submission or first-priority claim is warranted. The separately verified December 23 density bound is documented in [DENSITY_CERTIFICATE.md](DENSITY_CERTIFICATE.md), without a Lean claim. To reproduce locally:
 
 
 ```bash

@@ -17,3 +17,7 @@ lake update
 lake exe cache get
 lake build
 ```
+
+## December 23 independent audit and density improvement
+
+[Exact lower-density certificate](DENSITY_CERTIFICATE.md) proves an exact rational lower-density bound of approximately 0.060554889614, strictly above 6%, versus the lower bound 1/210 currently recorded in the OEIS entry. Two independent integer enumerations agree, and all 10,000 published terms were replayed. The density bound is not Lean-formalized and does not establish existence of a natural density. Original even-gap priority is credited above; the original prose archive is not the current attribution statement.

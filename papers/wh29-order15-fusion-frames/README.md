@@ -1,6 +1,8 @@
 # Exact Off-Mid-Rank Grassmannian Deficit Scaling and a Certified Order-15 WH(29) 14-SIC Family
 
-**Ximing Wang** · O.W.L. [provisional P / 63](RATING.md)
+**Ximing Wang** · O.W.L. [provisional P / 64](RATING.md)
+
+The [parity/affine and split WH(31) supplement](parity-affine/) extends the nominal deficit bound to all odd-dimensional pure symplectic subgroups, classifies equality and gives an explicit affine obstruction in dimension nine. It also certifies a split order-15 rank-15/16 local branch in dimension 31. Neither new result is Lean formalized.
 
 An interval-certified locally smooth one-parameter family of rank-14 WH-covariant equichordal tight fusion frames in dimension 29 (and complementary rank-15 family), with exact order-15 projective Clifford stabilizer at the certified point and on a sufficiently small neighborhood. The certified branch has nonconstant projective extended-Clifford invariant. Separately, an exact all-dimension/all-rank formula computes the nominal Zauner orbit-equation minus Grassmannian-dimension count; this is not an independence or nonexistence claim.
 

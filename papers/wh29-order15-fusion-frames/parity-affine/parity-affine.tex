@@ -1,0 +1,268 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.78in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\Tr}{Tr}
+\title{Parity Bounds for Weyl--Heisenberg Fusion Frames,\
+an Affine Obstruction, and a Certified Split Order-15 Branch}
+\author{Ximing Wang}
+\date{December 24, 2026}
+\hypersetup{pdfauthor={Ximing Wang},hidelinks}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend the earlier order-15 fusion-frame and Zauner count
+manuscript from a cyclic quadratic estimate to an order-independent
+linear nominal deficit estimate for every abelian symplectic subgroup
+in odd dimension. We characterize equality in the estimate, give a
+structural condition on genuine affine stabilizers, and exhibit an
+abelian affine subgroup in dimension nine for which the stronger
+pure-symplectic parity bound fails. A separate interval certificate
+gives a split order-15 rank-15 branch in dimension 31 and its
+complement. These are symmetry and dimension-count results, not
+a rank-one SIC or a general nonexistence theorem.
+\end{abstract}
+
+\section{Parity and the nominal deficit}
+Use the odd-dimensional Weyl--Heisenberg operators
+\(D_{u,v}=\tau^{uv}X^uZ^v\), where \(\tau^2=\omega=e^{2\pi i/d}\),
+\(\tau=\omega^{(d+1)/2}\), \(X|j\rangle=|j+1\rangle\),
+and \(Z|j\rangle=\omega^j|j\rangle\).
+A rank-\(r\) projector \(P\) is a WH \(r\)-SIC when
+\( |\Tr(PD_p)|^2=r(d-r)/(d^2-1)\) for all nonzero labels.
+Central-rank existence and earlier continuous families are known~\cite{ABFG}; the admissible ghost approach~\cite{AFK} is distinct. This supplements~\cite{earlier}.
+We work with the linear Weil representation \(W\) in odd dimension
+and the exact WH covariance. The parity involution \(J|j\rangle=|-j\rangle\)
+equals \(W(-I)\) up to a scalar sign; this sign does not affect
+the squared character identities below.
+
+Let \(G\le\mathrm{SL}(2,\mathbb Z/d\mathbb Z)\).
+For each irreducible \(\lambda\), let \(d_\lambda\) be its degree,
+\(m_\lambda^\pm\) its multiplicities in the parity eigenspaces,
+and \(m_\lambda=m_\lambda^++m_\lambda^-\).
+Let \(S_G\) and \(S_{-G}\) be the averages of the numbers of
+fixed phase-space labels of \(g\) and \(-g\), respectively.
+Burnside's lemma gives \(S_G\) as the number of orbits and
+\(S_{-G}\) as the number of orbits fixed setwise by negation.
+The nonzero orbits under \(\langle G,-I\rangle\) number
+\((S_G+S_{-G})/2-1\).
+For an invariant projector with rank allocations \(r_\lambda\)
+the real Grassmannian dimension is \(2\sum r_\lambda(m_\lambda-r_\lambda)\).
+Subtracting this from the orbit-equation count (minus the
+one Parseval relation) defines the nominal deficit \(\Delta_G\).
+No algebraic independence of those equations is assumed.
+
+\begin{theorem}
+Put \(a_\lambda=m_\lambda-2r_\lambda\),
+\(b_\lambda=m_\lambda^+-m_\lambda^-\),
+\(\delta=|d-2r|\), and \(D=\max d_\lambda\).
+Then
+\[
+\#\{\lambda:m_\lambda\text{ odd}\}\le \sum b_\lambda^2=S_{-G},
+\quad
+\Delta_G=\tfrac12\sum(a_\lambda^2+b_\lambda^2)-2
+\ge \delta/D-2.
+\]
+Equality in the last inequality holds exactly when
+\(a_\lambda=0,\pm2\), \(b_\lambda=0\) if \(m_\lambda\) is even;
+\(|a_\lambda|=|b_\lambda|=1\) if it is odd;
+all nonzero \(a_\lambda\) have a common sign and degree \(D\).
+In particular abelian \(G\) has \(\Delta_G\ge\delta-2\).
+\end{theorem}
+\begin{proof}
+The adjoint trace identity on the normalized WH basis gives
+\(|\Tr W(g)|^2=|\operatorname{Fix}(g)|\).
+Apply character orthogonality to \(W\) and the virtual
+parity character \(\Tr(JW(g))\); their norms squared are
+\(\sum m_\lambda^2=S_G\) and \(\sum b_\lambda^2=S_{-G}\).
+Odd \(m_\lambda\) implies odd \(b_\lambda\).
+The orbit count and dimension subtraction give the displayed equality.
+For even multiplicity, \(a_\lambda^2\ge2|a_\lambda|\);
+for odd multiplicity, \(a_\lambda^2+1\ge2|a_\lambda|\)
+and \(b_\lambda^2\ge1\).
+Sum and use
+\(D\sum|a_\lambda|\ge\sum d_\lambda|a_\lambda|
+\ge|\sum d_\lambda a_\lambda|=\delta\).
+Inspection of every equality gives the conditions stated.
+\end{proof}
+
+For an odd prime \(d\), an odd-order split or nonsplit torus
+subgroup of order \(k\mid d\mp1\) acts freely on nonzero labels,
+and \(S_{-G}=1\).
+The Weil torus multiplicities (up to a character twist) are
+\(((d\mp1)/k\pm1,(d\mp1)/k,\ldots)\)~\cite{GH}.
+The exceptional multiplicity is odd and the others even and
+at least two. If \(k\ge(\delta+1)/2\), take \(a=1\) on
+the exceptional component, \(a=2\) on \((\delta-1)/2\) other
+components, and zero elsewhere (reverse signs for complementary rank).
+Thus the bound \(\delta-2\) is attained as a nominal count.
+Positive deficit is not a proof that an invariant projector cannot
+satisfy all equations.
+
+\section{Actual affine stabilizers and an obstruction}
+For odd \(d\) use projective affine Clifford elements
+\((t,g)\), represented by \(D_tW(g)\), on the phase module
+\(V=(\mathbb Z/d\mathbb Z)^2\).
+A finite projective subgroup need not have one-dimensional
+projective irreducibles merely because it is abelian.
+We distinguish genuine WH \(r\)-SIC stabilizers from arbitrary subgroups.
+
+\begin{theorem}
+For \(0<r<d\), a projective unitary Clifford stabilizer \(H\)
+of a WH \(r\)-SIC contains no nonidentity displacement and
+projects injectively to a symplectic subgroup \(G\).
+Every \((t,g)\in H\) has \(t\in(g-I)V\).
+If \(H\) is abelian, its unitary lifts commute pairwise.
+If \(G\) has a central element with \(g-I\) invertible, all of
+\(H\) is conjugate by a displacement to a pure symplectic subgroup.
+In particular this conjugation is always possible for abelian
+\(H\) in odd prime dimension.
+\end{theorem}
+\begin{proof}
+For a fixed label \(p\in\ker(g-I)\), conjugating \(D_p\) by
+\(D_tW(g)\) multiplies it by the character determined by the
+symplectic pairing of \(t,p\).
+Every WH coefficient of \(P\) is nonzero, so this character must be
+one on the entire fixed-label subgroup.
+The orthogonal annihilator of \(\ker(g-I)\) under the perfect
+symplectic pairing is \((g-I)V\): inclusion is the symplectic
+identity and cardinalities agree. This proves local fixed-point
+existence, including injectivity for \(g=I\).
+For commuting affine elements, conjugate the first to
+\((0,g)\); the translation of the other is then fixed by \(g\),
+and the two linear parts commute. Exact covariance and the linear
+Weil representation give commuting lifts, independent of scalar phases.
+If a central element has a unique fixed point, its commuting partners
+fix that point. Over an odd prime field, either a nonidentity element
+has no eigenvalue one, or every element is unipotent. In the latter
+case, the commuting group is contained in the upper unipotent
+cyclic group: the centralizer of a nonidentity unipotent in
+\(\mathrm{SL}_2\) consists of upper triangular matrices with
+diagonal \(\pm1\), and eigenvalue one selects the plus sign.
+An affine lift of the generator has a fixed point, so the entire
+cyclic group does. The trivial group is immediate.
+\end{proof}
+
+\begin{proposition}
+In dimension nine there is an abelian affine subgroup with each
+element having a fixed point and no common fixed point, for which
+the pure-symplectic parity inequality fails and the nominal
+rank-two deficit is \(1<|9-4|-2=3\).
+No existence of an invariant WH rank-two SIC is asserted.
+\end{proposition}
+\begin{proof}
+Over \(\mathbb Z/9\mathbb Z\) let
+\[
+A=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\quad
+B=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+g=I+3A,\quad h=I+3B.
+\]
+Take the commuting affine generators \((0,g),(3e_1,h)\).
+Their group has order nine and injective projection.
+A nonidentity linear part is \(I+3(aA+bB)\),
+\((a,b)\ne(0,0)\) modulo three. Since \(a^2+b^2\ne0\)
+in this case, the image of the difference from identity is
+\(3V\), which contains the translation. Each element has a fixed
+point. But the first generator forces any common fixed point
+to vanish modulo three, and the second cannot fix such a point.
+
+Use the basis
+\( |q,k\rangle=3^{-1/2}\sum_{j=0}^2\zeta_3^{kj}|q+3j\rangle\).
+The permutation \(|n\rangle\mapsto|4n\rangle\) has eigenphase
+\(-qk\) modulo three. The lower shear of parameter three
+has phase \(q^2/2\) from the diagonal chirp, and the upper shear
+of parameter three has phase \(-k^2/2\) by Fourier conjugation
+(the product is \(h\) modulo nine). The translation \(X^3\)
+has phase \(-k\). Thus the affine generators have joint
+characters labelled by
+\[
+(-qk,\;(q^2-k^2)/2-k)\in\mathbb F_3^2.
+\]
+The nine pairs yield multiplicities \(3,2,1,1,1,1\), by direct
+enumeration. The projected Burnside numbers are \(S_G=17\)
+and \(S_{-G}=1\), since the eight nonidentity elements fix
+nine labels and \(-g'-I\) is invertible for each \(g'\in G\).
+There are five odd multiplicities, not at most one.
+For rank two take one dimension from the multiplicity-three
+space and one from the multiplicity-two space.
+The Grassmannian dimension is six, while the nominal
+orbit-equation count after the Parseval relation is \((17+1)/2-2=7\). The deficit is one.
+These linear and affine examples separate the scope of Theorem 1.
+For comparison, for an arbitrary affine subgroup use its projective
+irreducible degrees and multiplicities. The adjoint trace estimate
+\(|\Tr U_{(t,g)}|^2\le |\operatorname{Fix}(g)|\) gives
+\(\sum m_\lambda^2\le S_G\). Consequently the same nominal count
+satisfies
+\[
+\Delta_H\ge\tfrac12\bigl(\delta/\max d_\lambda+S_{-G}-4\bigr).
+\]
+For commuting lifts, the degrees are one. The affine example
+above attains this weaker bound.
+\end{proof}
+
+\section{Split order-fifteen branch}
+In dimension 31 take \(F=\mathrm{diag}(9,7)\), represented by
+the exact permutation \(U_F|j\rangle=|9j\rangle\). The order
+is fifteen, the two nonzero multiplicative orbits have
+size fifteen, and the eigenvalue multiplicities are \((3,2^{14})\).
+There are 32 nonzero phase-space orbits under \(\langle F,-I\rangle\);
+the projector chart \(\mathbb CP^2\times(\mathbb CP^1)^{14}\)
+has 32 real coordinates. Fix the last imaginary chart coordinate
+to \(1/2\), and impose 31 of the overlap equations with target
+\(1/4\) (the last follows by Parseval).
+
+The accompanying \texttt{verify\_round221.py} reproduces the
+100-digit outward interval calculation with the exact decimal
+center listed there. Let \(R\) be its point preconditioner.
+The cube radius is \(10^{-30}\); the replay bounds
+\(\|RF(x_0)\|_\infty<3.5\cdot10^{-85}\),
+\(\|I-RJ(B)\|_\infty<3.2\cdot10^{-25}\),
+and their contraction-radius sum is below \(3.3\cdot10^{-55}\).
+Consequently the map \(x\mapsto x-RF(x)\) is a strict contraction
+into the cube, yielding a unique slice root; its invertible
+Jacobian gives a smooth local curve. The code uses the exact
+rank-one chart projectors built from the orbit Fourier basis,
+and the normalized outer-product derivative.
+
+For \(v_P(p)=\Tr[(PD_pPD_p^*)^2]\), the invariant
+\(\sum_{p\ne0}v_P(p)^2\) has absolute tangent derivative
+greater than \(1.30\) at the root, by the interval Jacobian
+inverse estimate. Thus the local branch has uncountably many
+projective extended-Clifford orbits. The 32 values of \(v_P\)
+on the orbits are separated (minimum gap greater than
+\(7.5\cdot10^{-5}\)); exact phase-space enumeration of all
+59,520 determinant-\(\pm1\) matrices leaves only
+\(\langle F,-I\rangle\). All 961 displaced parities are
+excluded by the interval overlap test
+\(\operatorname{Re}\Tr(PD_tJPJ^*D_t^*)<7.88<15\).
+Pure displacements cannot stabilize the projector by Theorem 2.
+The surviving stabilizer is exactly \(\langle U_F\rangle\);
+the projective extended-Clifford orbit size is 3,813,248.
+Complementation gives the rank-16 branch with the same stabilizer.
+The strict margins persist locally, but no global isolation or
+inequivalence under arbitrary unitaries is claimed.
+
+The interval certificate and the separate exact affine audit
+were replayed locally. Central-rank fusion-frame existence
+is prior work; the new finite contribution is the certified split
+symmetry and stabilizer, not a solution of Zauner's rank-one conjecture.
+The analytic count and affine results are independent of the
+interval construction. Neither contribution is yet Lean formalized.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{ABFG} M. Appleby, I. Bengtsson, S. Flammia and D. Goyeneche,
+Tight frames, Hadamard matrices and Zauner's conjecture,
+\href{https://arxiv.org/abs/1903.06721}{arXiv:1903.06721}.
+\bibitem{GH} S. Gurevich and R. Hadani, Weil representation
+and torus character analysis, \href{https://web.ma.utexas.edu/users/hadani/selfReducibility.pdf}{self-reducibility manuscript}.
+\bibitem{AFK} M. Appleby, S. Flammia and G. Kopp,
+\href{https://arxiv.org/abs/2609.39192}{arXiv:2609.39192},
+higher-rank ghost SICs in the admissible regime.
+\bibitem{earlier} Ximing Wang, Order-15 WH(29) rank-14/15
+fusion frames and Zauner deficit law,
+\href{https://github.com/vexpaer/justsomepaper/tree/951bbe230c3d9b7eec880359233ea66c2b57ea54/papers/wh29-order15-fusion-frames}{earlier manuscript}.
+\end{thebibliography}
+\end{document}

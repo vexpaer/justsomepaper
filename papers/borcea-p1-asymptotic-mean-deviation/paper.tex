@@ -26,11 +26,11 @@
 
 \begin{document}
 \maketitle
-\begin{center}\fbox{\parbox{0.92\linewidth}{\textbf{Audit status (December 24):} This preserves the December 8 asymptotic claim and its research route. The companion \href{https://github.com/vexpaer/justsomepaper/blob/main/papers/borcea-p1-asymptotic-mean-deviation/analytic-repair.pdf}{Analytic Repairs} establishes rigorous replacements for several gaps. The overall proof remains under audit; the remaining contour estimates, near-unit-root stability and interval certificate semantics have not yet been independently justified end to end. No unconditional resolution or proof priority is certified here. Zhang's later all-degree claim \cite{Zha26c} appeared December 18.}}\end{center}
+\begin{center}\fbox{\parbox{0.92\linewidth}{\textbf{Audit status (December 24):} This preserves the December 8 asymptotic claim and its research route. The companion \href{https://github.com/vexpaer/justsomepaper/blob/main/papers/borcea-p1-asymptotic-mean-deviation/analytic-repair.pdf}{Analytic Repairs} establishes rigorous replacements for several gaps. The later small-offset supplement now proves $0<r_1\le1/2000$ completely. The overall proof remains under audit; the intermediate and large-offset contour estimates, near-unit-root stability and interval certificate semantics have not yet been independently justified end to end. No unconditional resolution or proof priority is certified here. Zhang's later all-degree claim \cite{Zha26c} appeared December 18.}}\end{center}
 \begin{abstract}
 For a complex polynomial $P(z) = \prod_{j=1}^n (z - z_j)$ of degree $n \ge 2$, define its $p$-variance ($1 \le p < \infty$) by $\sigma_p(P) := \inf_{w \in \C} \bigl(\frac{1}{n}\sum_{j=1}^n |z_j - w|^p\bigr)^{1/p}$ and $\sigma_\infty(P) := \inf_{w \in \C} \max_{1 \le j \le n} |z_j - w|$. Borcea's $p$-variance conjectures (Khavinson--Pereira--Putinar--Saff--Shimorin, 2011) assert that for every zero $a$ of $P$, there exists a critical point $\zeta$ of $P$ satisfying $|a - \zeta| \le \sigma_p(P)$. By monotonicity of normalized $\ell^p$-norms, the mean deviation case $p=1$ is the strongest member of the entire family ($1 \le p \le \infty$). While Sendov's conjecture ($p=\infty$) and Borcea's quadratic variance conjecture ($p=2$) have been resolved, the case $p=1$ remained open at the time of the original December 8 manuscript; Zhang subsequently posted an all-degree proof claim \cite{Zha26c}.
 
-The December 8 manuscript proposed a proof for all degrees $n\ge 10^{3500}$ using geometric-median majorization, product suppression, integration by parts and directed-rounding interval arithmetic. This revision corrects several analytic steps; the full closure is still a claim awaiting independent audit. The companion supplement proves the outer-root reduction, quadratic median-product suppression, small-offset moment and uniform kernel estimates, and the scalar logarithmic bound without relying on numerical sampling.
+The December 8 manuscript proposed a proof for all degrees $n\ge 10^{3500}$ using geometric-median majorization, product suppression, integration by parts and directed-rounding interval arithmetic. This revision corrects several analytic steps; the full closure is still a claim awaiting independent audit. The companion supplement proves the outer-root reduction, quadratic median-product suppression, small-offset moment and uniform kernel estimates, and the scalar logarithmic bound without relying on numerical sampling. A second supplement proves the entire small-offset regime via a 734-center exact rational certificate.
 \end{abstract}
 
 \section{Introduction and Main Result}
@@ -108,10 +108,10 @@ For every normalized counterexample of degree $n = m+1 \ge N_0$:
 \section{Analytic Closure of the Two Extreme Regimes}
 
 \subsection{Regime 1: Large Offset $r_1 \in [40, n/2]$ (Theorem~27)}
-For $r_1 \ge 40$ and $m \ge 5 \times 10^7$, let $c = r_1$ (rotating $\hat{c}=1$). For any $\lambda \in (0, 1)$, Jensen's inequality and Lagrange multipliers on $\frac{1}{m}\sum |w_k - r_1| \le 1$ bound $\frac{1}{m}\sum \log|1 - r_1 t q_k|$ uniformly away from $0$ on $t \in [\tau_1, 1]$, while $s \le (r_1+2)/r_1^2 \le 42/1600$ forces $r_1^2 s \le 1 + 2/r_1 \le 1.05$ and $\RePart(c\mu) \ge \frac{r_1 - 1}{2 r_1}\varepsilon_b$ (Theorem~16c). Combining Path~1 (for $\RePart(c\mu) \ge L_{\mathrm{sp}}$) and Path~2 (complex Gaussian + 2-step IBP for $\RePart(c\mu) < L_{\mathrm{sp}}$, where $\varepsilon_b = O(m^{-1/2})$ forces $\RePart(c^2 \mu_2) \ge 0.90 r_1^2 s$) eliminates all $r_1 \in [40, n/2]$ for all $m \ge 5 \times 10^7$ (verified in \texttt{verify/test\_t27\_low\_r1.py}: at $r_1 = 40$, $\lambda = 0.25$, band ceiling $\le 0.000$, $B_1 = 0.010$, $B_2 = 0.471 < 1$, monotonically improving as $r_1$ and $m$ increase).
+For $r_1 \ge 40$ and $m \ge 5 \times 10^7$, let $c = r_1$ (rotating $\hat{c}=1$). For any $\lambda \in (0, 1)$, Jensen's inequality and Lagrange multipliers on $\frac{1}{m}\sum |w_k - r_1| \le 1$ bound $\frac{1}{m}\sum \log|1 - r_1 t q_k|$ uniformly away from $0$ on $t \in [\tau_1, 1]$, while $s \le (r_1+2)/r_1^2 \le 42/1600$ forces $r_1^2 s \le 1 + 2/r_1 \le 1.05$ and $\RePart(c\mu) \ge \frac{r_1 - 1}{2 r_1}\varepsilon_b$ (Theorem~16c). Combining Path~1 (for $\RePart(c\mu) \ge L_{\mathrm{sp}}$) and Path~2 (complex Gaussian + 2-step IBP for $\RePart(c\mu) < L_{\mathrm{sp}}$, where $\varepsilon_b = O(m^{-1/2})$ forces $\RePart(c^2 \mu_2) \ge 0.90 r_1^2 s$) is intended to eliminate all $r_1 \in [40, n/2]$ for all $m \ge 5 \times 10^7$ (verified in \texttt{verify/test\_t27\_low\_r1.py}: at $r_1 = 40$, $\lambda = 0.25$, band ceiling $\le 0.000$, $B_1 = 0.010$, $B_2 = 0.471 < 1$, monotonically improving as $r_1$ and $m$ increase).
 
 \subsection{Regime 0: Small Offset $r_1 \in (0, 0.0005]$ (Theorems~52, 53, 54)}
-The following proposed closure uses four closed-form inequalities to eliminate $r_1 \in (0, 0.0005]$ for all $n \ge N_0 = 10^{3500}$.
+The repaired closure uses the following bounds to eliminate $r_1 \in (0, 0.0005]$ for all $n \ge N_0 = 10^{3500}$.
 
 \begin{lemma}[Theorem~52: $L^1$ Second-Moment Lower Bound]\label{lem:t52}
 For all $r_1 \in (0, 0.5)$ and all $n \ge 2$, writing $c q_k = x_k + i y_k$:
@@ -153,40 +153,16 @@ For all $r_1 \in (0, 0.0005]$ and all $t \in [0, 1]$,
 The uniform kernel lemma in Section 3 of \cite{Repair24} supplies the pointwise bound $-r_1^2\min(t^2,t(1-t))/(2(1+r_1)^2)$ for $\log|1-r_1t/w|-t(|w-r_1|-1)$, including both endpoints. Average using $\mathbb E|w-r_1|\le1$ and $1/(2(1+r_1)^2)>.4995$ for $r_1\le.0005$.
 \end{proof}
 
-\begin{theorem}[Theorem~54: Proposed Closure (remaining estimates under audit) of {$r_1 \in (0, 0.0005]$} for $n \ge 10^{3500}$]\label{thm:t54}
-No normalized counterexample exists with $r_1 \in (0, 0.0005]$ and $n \ge N_0 = 10^{3500}$.
+\begin{theorem}[Theorem~54: Small-offset closure]\label{thm:t54}
+No normalized counterexample exists with $0<r_1\le 1/2000$ and $n\ge N_0=10^{3500}$.
 \end{theorem}
 \begin{proof}
-Set $R := r_1 \sqrt{m}$ and $W(t) := -F'(t)/F(t) = \sum_{k=1}^m \frac{c q_k}{1 - c t q_k}$, so $W(0) = Z$, $W_1 := W(1) = Z + \Gamma + O(0.000501 R^2)$, $|Z - W(t)| \le \frac{R^2 t}{1 - r_1}$, and $|W_1 - W(t)| \le \frac{R^2 (1-t)}{(1 - r_1)^2}$. By \eqref{eq:E7}, $|Z \int_0^1 F(t)\,dt| \le r_1 e \le 0.00136$. We split into three exhaustive cases:
-
-\medskip
-\noindent\textbf{Case 3 ($R < 80$).} Since $\ln n - 1 \ge 8058.0$, Lemma~\ref{lem:t53} gives $n r_1 \alpha \ge 8058.0 - 0.51(6400) = 4794.0$, hence $\alpha / r_1 \ge 0.7491$ and (by Theorem~36, $\RePart(c\mu) \ge r_1\alpha(1 - 4 r_1/(1-r_1^2)) \ge 0.839 r_1\alpha$) $Z_1 \ge 4022.2$. By Theorem~30 and Theorem~19b, $|F(t)| \le \exp(-0.1245 R^2 t)$ for all $t \in [0, 1]$. One-step IBP with $Z$ on $[0, 1]$ (using Theorem~15 on $[0, \tau_1]$ with $\tau_1 = \min(1, Z_1/R^2) \ge 0.6285$ and the exponential decay on $[\tau_1, 1]$) gives $|1 - Z \int_0^1 F(t)\,dt| + 0.00136 \le 0.00397 < 1$, a contradiction.
-
-\medskip
-\noindent\textbf{Case 1 ($R \ge 80$ and $Z_1 \ge 0.10 R^2$).} On $[0, 0.8]$, 1-step IBP with $Z$ (Theorem~15 on $[0, \tau_1]$ with $\tau_1 = \min(0.8, Z_1/R^2) \ge 0.10$, plus Lemma~\ref{lem:21g} on $[\tau_1, 0.8]$) gives $|1 - F(0.8) - Z\int_0^{0.8} F| \le 0.1032$. On $[0.8, 1]$:
-\begin{itemize}
-\item If $\rho \sqrt{m-1} \ge 35$ and $|W_1| \ge 0.15 |Z|$: 1-step IBP with $W_1$ on $[0.8, 1]$ together with Lemma~\ref{lem:basic}(f) ($|F(1)| \le e \cdot e^{-0.13 \cdot 35} = 0.0287$) and Lemma~\ref{lem:21g} ($\int_{0.8}^1 |W_1 - W(t)||F(t)|\,dt \le \frac{6.51}{(1-r_1)^2 R^2}$) gives $|Z\int_{0.8}^1 F| \le \frac{1}{0.15}(0.0287 + 0.0011) \le 0.1982$, total error $\le 0.3028 < 1$.
-\item If $\rho \sqrt{m-1} \ge 35$ and $|W_1| < 0.15 |Z|$: then $|Z| \le 1.19 R^2$ and $\RePart(\Gamma) \le -Z_1 + 0.19 R^2$; combining with Lemma~\ref{lem:t52} forces $Z_1 \ge 0.265 R^2$, hence $|F(t)| \le e^{-0.037 R^2}$ on $[0.8, 1]$ and $|Z \int_{0.8}^1 F| \le 10^{-100}$, total error $\le 0.1045 < 1$.
-\item If $\rho \sqrt{m-1} < 35$: then $\alpha \ge r_1 - \rho \ge (1 - 35/80) r_1 = 0.5625 r_1$, so Theorem~30 + Theorem~19b gives $|F(t)| \le e^{-0.031 R^2 t}$ on $[0, 1]$ while $|Z| \le 3.5 R^2$, giving $|Z \int_{0.8}^1 F| \le 10^{-60}$, total error $\le 0.1045 < 1$.
-\end{itemize}
-
-\medskip
-\noindent\textbf{Case 2 ($R \ge 80$ and $Z_1 < 0.10 R^2$).} By Theorem~36, $\alpha \le 0.12 r_1$, so $\rho \ge 0.88 r_1$ ($\rho\sqrt{m-1} \ge 70$, $|F(1)| \le e\exp(-9\cdot70^2/128)<10^{-100}$), and $1 - s \le 2.01 r_1 \alpha \le 10^{-7}$. Lemma~\ref{lem:t52} yields $\gamma_1 := \RePart(\Gamma)/R^2 \ge 0.599$ and $|\gamma_2| := |\ImPart(\Gamma)|/R^2 \le 0.897$, with $|\gamma| \le 1$. Since $Z_1\ge0$, $\gamma_1\ge .599$, and $|\gamma|\le1$, completing the square gives $|Z/R^2+\gamma|\ge .599|Z|/R^2$. Together with the remainder $0.000501R^2$ and $\Re W_1\ge .598R^2$, this gives $|W_1|\ge .50|Z|$ (split at $|Z|=1.196R^2$). Set $z := Z/R$:
-\begin{itemize}
-\item \emph{Subcase $|z| \ge 10$}: Exact 2-step IBP directly on $F(t)$ over $[0, 0.8]$ yields
-\[
-\left|Z\int_0^{0.8} F(t)\,dt - 1\right| \le |F(0.8)| + \frac{1}{|Z|}\left(|Z - W(0.8)||F(0.8)| + \int_0^{0.8}\bigl(|W'(t)| + |Z - W(t)|^2\bigr)|F(t)|\,dt\right).
-\]
-By Lemma~\ref{lem:21g}, $\int_0^{0.8} |W'(t)||F(t)|\,dt \le 1.27 R$ and $\int_0^{0.8} |Z - W(t)|^2 |F(t)|\,dt \le 1.30 R$, so $|Z\int_0^{0.8} F - 1| \le 2.57/|z| \le 0.257$. Together with 1-step IBP with $W_1$ on $[0.8, 1]$ ($|Z\int_{0.8}^1 F| \le 2(0.0014) = 0.0028$) and RHS $0.0014$, total error $\le 0.262 < 1$.
-\item \emph{Subcase $|z| \in [6, 10]$}: Rescaling $u = R t$, the Gaussian $G(z, \gamma) := \int_0^6 e^{-z u - \frac{1}{2}\gamma u^2}\,du$ approximates $R \int_0^1 F(t)\,dt$ to within total scaled error $9.64 \times 10^{-4}$ (cubic error on $[0, 6/R]$ plus tails on $[6/R, 1]$). Standard 2-step IBP on $G(z, \gamma)$ yields $|G(z, \gamma)| \ge 0.0279 \gg 9.64 \times 10^{-4}$.
-\item \emph{Subcase $|z| \le 6$}: By conjugate symmetry $G(z_1, -z_2, \gamma_1, -\gamma_2) = \overline{G(z_1, z_2, \gamma_1, \gamma_2)}$, it suffices to certify $|G(z, \gamma)| > 0.02 \gg 9.64 \times 10^{-4}$ on the compact 4D box $z_1, z_2 \in [0, 6]$, $\gamma_1 \in [0.599, 1]$, $\gamma_2 \in [-0.897, 0.897]$, $\gamma_1^2 + \gamma_2^2 \le 1$. This is certified with zero remaining boxes by the IEEE-754 hardware-rounded C99 program \texttt{verify/certify\_c2\_gauss.c} (1,196,753 boxes, 0 remaining, 27.3s).
-\end{itemize}
-In all cases we reach a contradiction, completing the proof of Theorem~\ref{thm:t54}.
+The companion supplement \cite{Small24} now establishes this entire regime using the geometric-median bounds from \cite{Repair24}, exact logarithmic derivatives, two endpoint integration-by-parts estimates, and a two-dimensional outward integer Gaussian Laplace certificate. Its 734 grid centers and scalar rational inequalities are independently reproducible using \texttt{verify/gaussian\_grid.py}. The earlier four-dimensional hardware-rounded Gaussian test is unnecessary; this theorem is no longer a proposed closure. No other regime is certified by this argument.
 \end{proof}
 
 \section{Intermediate Range $r_1 \in [0.0005, 40]$: Local Stability and Hardware-Rounded Certification}
 
-On the compact intermediate range $r_1 \in [0.0005, 40]$, all bounds are monotonically valid for all $n \ge N_0^{\mathrm{mid}}$ (with $N_0^{\mathrm{mid}} \le 10^{13} \ll 10^{3500}$). We parameterize the space in axis-aligned 3D coordinates $(r_1, \varepsilon_b, s)$ on $[0.0005, 4]$ and $(r_1, \varepsilon_b, u_s := r_1 s)$ on $[4, 40]$ to eliminate diagonal splitting along $\alpha = r_1 - 1$ and $r_1 s = 1$.
+On the compact intermediate range $r_1 \in [0.0005, 40]$, the original proof claims all bounds are monotonically valid for all $n \ge N_0^{\mathrm{mid}}$ (with $N_0^{\mathrm{mid}} \le 10^{13} \ll 10^{3500}$). We parameterize the space in axis-aligned 3D coordinates $(r_1, \varepsilon_b, s)$ on $[0.0005, 4]$ and $(r_1, \varepsilon_b, u_s := r_1 s)$ on $[4, 40]$ to eliminate diagonal splitting along $\alpha = r_1 - 1$ and $r_1 s = 1$.
 
 \subsection{Key Analytic Ingredients Used Inside the Certifiers}
 \begin{itemize}
@@ -198,18 +174,18 @@ On the compact intermediate range $r_1 \in [0.0005, 40]$, all bounds are monoton
 \end{itemize}
 
 \subsection{IEEE-754 Hardware Directed-Rounding Certification Summary}
-All arithmetic in \texttt{verify/certify\_3de\_c.c}, \texttt{verify/certify\_3du\_c.c}, and \texttt{verify/certify\_c2\_gauss.c} is compiled with \texttt{gcc -O2 -frounding-math} with hardware rounding permanently set to \texttt{FE\_UPWARD} (\texttt{\#pragma STDC FENV\_ACCESS ON}). Transcendental functions (\texttt{exp}, \texttt{log}, \texttt{sqrt}, \texttt{cos}, \texttt{sin}) are widened outward by $10^{-13}(1 + |v|)$ ($>400\times$ worst-case \texttt{libm} ULP), with exact boundary preservation $\log(1) = 0$ and $\log(x) \le 0$ for $x < 1$. Table~\ref{tab:cert} records the full zero-gap replay executed on 2026-12-08.
+In the historical replay, arithmetic in \texttt{verify/certify\_3de\_c.c}, \texttt{verify/certify\_3du\_c.c}, and \texttt{verify/certify\_c2\_gauss.c} is compiled with \texttt{gcc -O2 -frounding-math} with hardware rounding permanently set to \texttt{FE\_UPWARD} (\texttt{\#pragma STDC FENV\_ACCESS ON}). Transcendental functions (\texttt{exp}, \texttt{log}, \texttt{sqrt}, \texttt{cos}, \texttt{sin}) are widened outward by $10^{-13}(1 + |v|)$ ($>400\times$ worst-case \texttt{libm} ULP), with exact boundary preservation $\log(1) = 0$ and $\log(x) \le 0$ for $x < 1$. Table~\ref{tab:cert} records the full zero-gap replay executed on 2026-12-08.
 
 \begin{table}[h]
 \centering
-\caption{Complete zero-gap certification covering $r_1 \in (0, n/2]$ for all $n \ge 10^{3500}$.}
+\caption{Historical replay and repaired small-offset regime covering $r_1 \in (0, n/2]$ for all $n \ge 10^{3500}$.}
 \label{tab:cert}
 \begin{tabular}{llrrr}
 \toprule
 Domain & Method & Valid $n \ge$ & Boxes & Remaining \\
 \midrule
-$r_1 \in (0, 0.0005]$ (Cases 1, 3, 2a/b) & Theorem~54 (analytic) & $10^{3500}$ & Analytic & \textbf{0} \\
-$r_1 \in (0, 0.0005]$ (Case 2, $|z|\le 6$) & \texttt{certify\_c2\_gauss} & $10^{3500}$ & 1,196,753 & \textbf{0} \\
+$r_1 \in (0, 0.0005]$ & Theorem~54 (new proof) & $10^{3500}$ & 734 grid & \textbf{0} \\
+
 $r_1 \in [0.0005, 0.001]$ & \texttt{certify\_3de\_c} & $10^{13}$ & 79 & \textbf{0} \\
 $r_1 \in [0.001, 0.003]$ & \texttt{certify\_3de\_c} & $10^{13}$ & 79 & \textbf{0} \\
 $r_1 \in [0.003, 0.01]$ & \texttt{certify\_3de\_c} & $10^{13}$ & 103 & \textbf{0} \\
@@ -242,6 +218,7 @@ If the outstanding contour, local-stability and interval-certificate steps are v
 \bibitem{Zha26b} T. Zhang, \emph{Beyond Sendov's conjecture: the quadratic Tang--Zhang inequality}, \href{https://arxiv.org/abs/2609.19126}{arXiv:2609.19126} (Sep. 2026).
 \bibitem{BF26} L. Bouthat and S. Fallat, \emph{A proof of Borcea's quadratic variance conjecture}, \href{https://arxiv.org/abs/2610.12499}{arXiv:2610.12499} (Oct. 2026).
 \bibitem{Zha26c} T. Zhang, \emph{Borcea's variance conjecture for complex polynomials}, Hexagon 2612.04066v1, posted December 18, 2026, \url{https://hexagonmath.org/2612.04066v1}.
+\bibitem{Small24} X. Wang, \emph{Complete Small-Offset Exclusion for the Asymptotic Borcea Mean-Deviation Argument}, companion supplement, December 24, 2026, \texttt{small-offset.tex}.
 \bibitem{Repair24} X. Wang, \emph{Analytic repairs and explicit geometric-median bounds for Borcea's mean-deviation approach}, companion supplement, December 24, 2026, \texttt{analytic-repair.tex}.
 \end{thebibliography}
 \end{document}

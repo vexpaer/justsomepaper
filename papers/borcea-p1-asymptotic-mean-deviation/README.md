@@ -4,7 +4,7 @@
 
 ## New verified mathematical steps
 - [Analytic Repairs (PDF)](analytic-repair.pdf) · [LaTeX](analytic-repair.tex): the outer-root regime n ≥ 2000, r > n/2 via a fixed point and quadratic Rouché; quadratic geometric-median product suppression; explicit reciprocal-moment bounds; a uniform sharp small-offset kernel at both endpoints; and the exact scalar logarithmic maximum.
-- [Corrected main manuscript](paper.tex): conjugate projection, zero-offset exclusion, repaired local inequalities and Case 2 ratio estimate. Remaining contour, near-unit-root and directed interval-certificate closure steps still need independent verification.
+- [Corrected main manuscript](paper.tex): conjugate projection, zero-offset exclusion, repaired local inequalities and Case 2 ratio estimate. Remaining intermediate and large-offset contour, near-unit-root and directed interval-certificate closure steps still need independent verification.
 - [Exact arithmetic replay](verify/check_analytic_repair.py): `python verify/check_analytic_repair.py`. The replay checks constants, not the full analytic argument.
 
 ## Historical record and formalization
@@ -12,3 +12,7 @@
 - [Lean library](lean/README.md): 357 declarations, 68 audited in the historical v1.0.0 library. Its regime assembly is conditional on the analytic certificates; the new repairs are not Lean-formalized. The CI badge is not evidence of unconditional full proof.
 - [Later full-range claim by Teng Zhang](https://hexagonmath.org/2612.04066v1), posted December 18. The publication sequence establishes chronology of claims, not priority of a correct proof.
 - [Priority audit](PRIORITY.md) · [Rating audit](RATING.md) · [Historical numerical replay](verify/verify_all.sh). Historical replay does not establish the remaining analytic assumptions.
+
+## Complete small-offset regime (December 24)
+
+[Proof PDF](small-offset.pdf) · [TeX](small-offset.tex) · [exact rational certificate](verify/gaussian_grid.py). No normalized counterexample is possible for n ≥ 10^3500 and 0 < |a−b| ≤ 1/2000. This replaces Theorem 54's incomplete log-decay references and 4D hardware-rounded Gaussian test with a self-contained argument and 734 outward integer complex polynomial enclosures, plus exact scalar margin checks. The previous outer-root theorem also remains valid. Other regimes and actual proof priority are Pending; the new small-offset argument is not Lean-formalized. The original release and Zenodo remain unchanged.

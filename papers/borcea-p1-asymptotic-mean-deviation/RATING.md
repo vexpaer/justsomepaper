@@ -46,3 +46,5 @@ A claimed unconditional sufficiently-large-degree proof at the strongest p=1 end
 Independent conservative scope-and-evidence reassessment of repository claims; not a line-by-line mathematical proof audit, fresh Lean replay, exhaustive priority search, or external validation. For projects other than the two specifically identified priority corrections, existing priority evidence is retained and not independently certified.
 
 The original assessment and proof materials remain accessible in Git history. The grade evaluates the mathematical contribution described above and does not certify its correctness or priority.
+
+**Second audit update (December 24):** The complete small-offset regime is now established for n ≥ 10^3500 and 0 < r ≤ 1/2000. [Proof](small-offset.pdf), [734-center exact rational certificate](verify/gaussian_grid.py). This is a substantive replacement of Theorem 54, not just diagnostics. Intermediate and large-offset regimes are still under audit. Keep Pending (historical O/90) without deriving a new grade from this partial closure; no full proof priority or Lean claim.

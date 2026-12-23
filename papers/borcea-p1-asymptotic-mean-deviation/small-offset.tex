@@ -1,0 +1,155 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Complete Small-Offset Exclusion for the Asymptotic Borcea Mean-Deviation Argument}
+\author{Ximing Wang\thanks{AI-assisted mathematical audit. This is a scoped proof, not end-to-end Lean certification.}}
+\date{December 24, 2026}
+\ifdefined\pdfmapfile
+\pdfmapfile{+cm.map}
+\pdfmapfile{+cmextra.map}
+\pdfmapfile{+symbols.map}
+\pdfmapfile{+latxfont.map}
+\fi
+\begin{document}
+\maketitle
+\begin{abstract}
+We establish the entire small-offset regime $0<|a-b|\le 1/2000$ of the December 8 asymptotic Borcea $p=1$ manuscript for degree $n\ge10^{3500}$, with $b$ a geometric median and the mean deviation normalized to one. The proof uses elementary log-derivative estimates, the repaired median-product inequality, integration by parts, and a two-dimensional exact rational certificate for a real-coefficient Gaussian Laplace transform. The earlier four-dimensional hardware-rounded Gaussian test and unproved large-log-decay inputs are unnecessary in this regime. The other intermediate and large-offset closure claims remain under audit.
+\end{abstract}
+\section{Hypotheses and bounds}
+Suppose a normalized counterexample exists: $P$ has simple root $a$, centroid zero, geometric median $b$, mean deviation one, and every critical point $\zeta_j$ satisfies $|a-\zeta_j|>1$. Let $m=n-1$, $c=a-b$, $r=|c|$, $\rho=|b|$, $q_j=(a-\zeta_j)^{-1}$, $\mu=m^{-1}\sum q_j$, $s=m^{-1}\sum|q_j|^2$ and $\alpha=\Re(\bar c a/r)$. Write
+\[
+R=r\sqrt m,\quad Z=mc\mu,\quad \Gamma=\sum(cq_j)^2,
+\quad F(t)=\prod(1-cq_jt),\quad W(t)=-F'(t)/F(t).
+\]
+Throughout $0<r\le1/2000$. All following estimates use the geometric-median normalization and $L^1$ majorization of critical points by roots. We use the corresponding elementary inequalities already established in the earlier analytic repair \cite{repair}, together with the direct second-moment inequality below:
+\begin{align}
+s&\ge(1+r)^{-2},\quad \alpha>0,\quad
+\Re(c\mu)\ge r\alpha\left(1-\frac{2r}{1-r}\right)>.998r\alpha,\label{eq:moment}\\
+\ln n&\le 1-r+n r\alpha+.51R^2,\label{eq:logn}\\
+|F(1)|&\le e\exp(-9T^2/128)\quad(T=\rho\sqrt{m-1}\ge2),\label{eq:median}\\
+\log|F(t)|&\le-.4995 R^2\min(t^2,t(1-t)),\quad 0\le t\le1.\label{eq:kernel}
+\end{align}
+The scalar maximum behind \eqref{eq:logn} is
+$\log|r-w|\le(|w|-1)-r\Re w+c_+(r)r^2$,
+where $c_+(r)\le1.5002$. Sum over the other roots, using
+$\sum_{j\ne a}|z_j-b|=n-r$, $\sum_{j\ne a}\Re(\bar c(z_j-b)/r)=-n(\alpha-r)-r$ and $|P'(a)|\ge n$. Thus \eqref{eq:logn} is a direct consequence rather than an extra hypothesis.
+Also the product identity and AM--GM give
+\begin{equation}
+\left|\int_0^1F(t)\,dt\right|
+=\frac{|P(b)|}{r|P'(a)|}\le e/n,
+\quad
+\left|Z\int_0^1F\right|\le er<.00136,\quad
+\left|R\int_0^1F\right|<.00136.
+\label{eq:E7}
+\end{equation}
+Indeed $|P'(a)|=n\prod|a-\zeta_j|\ge n$, $|Z|\le mr$, and $R\le r\sqrt n$. The upper bound $e<2.72$ is sufficient.
+\begin{lemma}[Taylor and second moments]
+For $0\le t\le1$,
+\begin{align}
+\log |F(t)|&\le-Z_1t+.501 R^2t^2,\label{eq:taylor}\\
+|W(t)-Z|&\le R^2t/(1-r),&
+|W(1)-W(t)|&\le R^2(1-t)/(1-r)^2,\label{eq:w}\\
+|W'(t)|&\le R^2/(1-r)^2,&
+|W(1)-Z-\Gamma|&\le .000501 R^2.\label{eq:w2}
+\end{align}
+Moreover, writing $\gamma=\Gamma/R^2$ and $Z_1=\Re Z$, one has $|\gamma|\le1$ and
+\begin{equation}
+\Re\gamma\ge s-4(1+r) Z_1/R^2-\frac{(1+r)r^2}{2(1-r)^3}
+> 1-.001-4(1+r)Z_1/R^2.\label{eq:gamma}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The absolute remainder in $\log(1-tcq_j)$ after its linear term is bounded by $t^2|cq_j|^2/[2(1-r)]$. The log derivative is the sum $\sum cq_j/(1-tcq_j)$; expand and differentiate this identity for \eqref{eq:w}--\eqref{eq:w2}. For the last assertion put $cq_j=x_j+i y_j$. Since $|a-\zeta_j|>1$,
+\[
+|\zeta_j-b|\ge 1-x_j+\frac{y_j^2}{2(1+r)}-\frac{r^4}{8(1-r)^3}
+\]
+by the second-order lower Taylor bound on $\sqrt{1+u}$ for $u\ge0$. Majorization gives $m^{-1}\sum|\zeta_j-b|\le1$. Average and use $\Re\Gamma=R^2s-2\sum y_j^2$. The numerical margin follows from $s\ge(1+r)^{-2}$.
+\end{proof}
+\section{The main small-offset exclusion}
+\begin{theorem}
+No normalized counterexample exists with $n\ge10^{3500}$ and $0<r\le1/2000$.
+\end{theorem}
+\begin{proof}
+We will use the exact identity, obtained by integration by parts,
+\[
+1-F(b_0)-Z\int_0^{b_0}F=\int_0^{b_0}(W-Z)F.
+\]
+The same identity on another interval uses its endpoint log derivative in place of $Z$ and the corresponding boundary terms. There are three cases.
+
+\paragraph{I: $R<80$.}
+Since $\ln n-1>8058$, \eqref{eq:logn} implies $nr\alpha>4794$. As $m/n>.9999$, \eqref{eq:moment} yields $Z_1>4780$. Hence \eqref{eq:taylor} gives $|F(t)|\le e^{-.32 Z_1 t}$ throughout. The log derivative error integrated in the displayed identity at $b_0=1$ has modulus at most
+\[
+\frac{R^2}{(1-r)(.32 Z_1)^2}<.003.
+\]
+The term $F(1)$ is smaller than $10^{-6}$; this contradicts \eqref{eq:E7}.
+
+\paragraph{II: $R\ge80$, $Z_1\ge .1R^2$.}
+On $[0,.1]$, \eqref{eq:taylor} gives $|F(t)|\le e^{-.049R^2t}$. On $[.1,.8]$, \eqref{eq:kernel} gives $|F(t)|\le e^{-.004995 R^2}$. Consequently the integrated error on $[0,.8]$ is bounded by
+\[
+\frac1{(1-r)(.049)^2 R^2}+
+\frac{R^2}{1-r}e^{-.004995 R^2}<.067.
+\]
+Also $|F(.8)|\le e^{-.07992R^2}<10^{-6}$. It remains to control $|Z\int_{.8}^1F|$, where \eqref{eq:kernel} gives $|F(1-u)|\le e^{-.3996R^2u}$ for $0\le u\le.2$.
+\begin{itemize}
+\item If $T\ge35$ and $|W(1)|\ge .15|Z|$, then $|F(1)|<e^{-85}$ by \eqref{eq:median}. Endpoint integration by parts gives
+\[
+\left|Z\int_{.8}^1 F\right|
+\le\frac{20}{3}\left(|F(.8)|+|F(1)|
++\frac{1}{(1-r)^2(.3996)^2R^2}\right)<.01.
+\]
+\item If $T\ge35$ and $|W(1)|<.15|Z|$, then $|Z|<1.18R^2$ by \eqref{eq:w}. Thus $|W(t)|<2.2R^2$ on the entire interval. For $0\le u\le20/R^2$, integrate the log derivative from $1-u$ to $1$ to get $|F(1-u)|<e^{-85+2.2R^2u}\le e^{-41}$. For $20/R^2\le u\le.2$, use the kernel instead. The combined integral satisfies
+\[
+\left|Z\int_{.8}^1 F\right|<
+1.18\left(20e^{-41}+\frac{e^{-7.992}}{.3996}\right)<.003.
+\]
+\item If $T<35$, then $\sqrt{1-1/m}>.999$ and $\rho/r<.44$ since $R\ge80$. Therefore $\alpha/r\ge1-\rho/r>.56$, and \eqref{eq:moment} gives $Z_1>.55R^2$. The elementary identity $|\mu-\bar a|\le2r$ (its proof is $\left|m^{-1}\sum \bar w_j(|w_j|^{-2}-1)\right|\le 2m^{-1}\sum(|w_j|-1)\le2r$, where $w_j=a-\zeta_j$) yields $|Z|\le3.5R^2$. By \eqref{eq:taylor}, $|F(t)|\le e^{-.049 R^2t}$. Hence $|Z\int_{.8}^1F|<.001$.
+\end{itemize}
+In every subcase $|1-Z\int_0^1 F|<.078$, contrary to \eqref{eq:E7}.
+
+\paragraph{III: $R\ge80$, $Z_1<.1R^2$.}
+Here \eqref{eq:moment} gives $\alpha<.101r$, so $\rho>.899r$ and $T>70$, whence $|F(1)|<e^{-300}$. By \eqref{eq:gamma}, $\Re\gamma>.598$. For any $v$ with $\Re v\ge0$,
+$|v+\gamma|\ge (\Re\gamma/|\gamma|)|v|\ge.598|v|$, by completing the square in $|v|$ and $|\gamma|$. Apply with $v=Z/R^2$, and use \eqref{eq:w2} and $\Re W(1)>.597R^2$; splitting at $|Z|=1.194R^2$ gives $|W(1)|\ge .5|Z|$. Endpoint integration by parts as in Case II yields $|Z\int_{.8}^1 F|<.003$ for every $Z$.
+
+Put $z=Z/R$, and first suppose $|z|\ge3$. With $E(t)=Z-W(t)$, a second integration by parts gives
+\begin{align*}
+\left|Z\int_0^{.8}F-1\right|&\le |F(.8)|+\frac{|E(.8)F(.8)|}{|Z|}
++\frac1{|Z|}\int_0^{.8}(|W'|+|E|^2)|F|. 
+\end{align*}
+On $[0,.5]$ use $|F(t)|\le e^{-.4995R^2t^2}$. The integrals of $1,t^2$ against this upper bound on $[0,\infty)$ are respectively $<1.255/R$ and $<1.256/R^3$ (elementary Gaussian moments). The contributions on $[.5,.8]$ are at most $.3e^{-.07992 R^2}$, in each case smaller than $ .004/R^3$. Thus $\int_0^{.8} |F|<1.26/R$ and $\int_0^{.8}t^2|F|<1.26/R^3$. Equations \eqref{eq:w}--\eqref{eq:w2} give a total integrated numerator smaller than $2.53R$. Both displayed boundary terms together are less than $.002$. With the endpoint bound this contradicts \eqref{eq:E7} since $2.53/3+.005+.00136<1$.
+
+Finally suppose $|z|<3$. The next section proves
+\[
+\left|R\int_0^1 F-G_0(z)\right|<.183,
+\qquad |G_0(z)|>.219,
+\qquad
+G_0(z)=\int_0^\infty e^{-zu-u^2/2}\,du.
+\]
+This gives $|R\int_0^1 F|>.036$, again contrary to \eqref{eq:E7}. The three cases exhaust the regime.
+\end{proof}
+\section{A two-dimensional rational Gaussian certificate}
+Write $x=\Re z\in[0,3]$, $\gamma=\Gamma/R^2$, $a_*=.848$.
+By \eqref{eq:gamma} and $R\ge80$, $\Re\gamma\ge 1-.001-.050025x>a_*$ and $|\gamma-1|^2\le2(1-\Re\gamma)\le.002+.101x$.
+Let $G_\gamma(z)=\int_0^\infty e^{-zu-\gamma u^2/2}du$. The mean-value integral for the exponential gives
+\begin{align*}
+|G_\gamma(z)-G_0(z)|&\le\frac{|\gamma-1|}{2}\int_0^\infty u^2e^{-xu-a_*u^2/2}du\\
+&\le\frac12\left(.045\cdot1.61+.318\cdot.43\cdot1.395\right)<.132.
+\end{align*}
+Here $\sqrt{.002}<.045$, $\sqrt{.101}<.318$, $\sup_{x\ge0}\sqrt{x}e^{-xu}=1/\sqrt{2eu}<.43/\sqrt{u}$, and $u^{3/2}\le(u+u^2)/2$. The integrals of $u$ and $u^2$ against $e^{-a_*u^2/2}$ are respectively $<1.18$ and $<1.61$.
+
+Rescale $t=u/R$. On $[0,6]$ the cubic and higher remainder in $\log F(u/R)$ is bounded by $ru^3/[3R(1-r)]<.000451$. Hence the difference from $e^{-zu-\gamma u^2/2}$, integrated on this interval, is less than $.00062$, using $\int_0^\infty e^{-a_*u^2/2}du<1.37$. The Gaussian tail from $6$ is less than $10^{-6}$. The $F$ tail from $6$ to $R/2$ is less than $10^{-6}$ by \eqref{eq:kernel}; the rest from $R/2$ to $R$ is at most $1/(.24975R)$ by the linear bound at the right endpoint. Thus $|R\int F-G_\gamma|<.051$ and $|R\int F-G_0|<.183$.
+
+It remains to bound $G_0$ itself. It is entire and satisfies $G_0'=zG_0-1$, $G_0(0)=\sqrt{\pi/2}$. In its power series $a_0=\sqrt{\pi/2}$, $a_1=-1$, and $a_k=a_{k-2}/k$ for $k\ge2$. The degree-79 Taylor remainder on $|z|\le3.1$ is less than $10^{-18}$: with $A=(3.1)^2/2$ it is bounded by
+\[
+(1.254+3.1)\frac{A^{40}}{40!}\frac1{1-A/41}.
+\]
+The script \texttt{gaussian\_grid.py} checks the complex polynomial at all 734 grid centers $(2i+1)/20+i_{\mathbb C}(2j+1)/20$ where $0\le i,j<30$, $i^2+j^2\le900$. These are the centers of all squares in the first quadrant meeting the disk $|z|\le3$. They have $|z|<3.1$. The coefficient $a_0$ is enclosed by rational endpoints via Machin's formula and alternating series; all other coefficients follow by rational recurrence, and Horner arithmetic uses outward integer intervals of scale $10^{80}$. Each center has $|G_0|>.29$, including the rigorous remainder. The derivative bound $|G_0'|\le\int_0^\infty u e^{-u^2/2}du=1$ in the right half-plane shows every point of the disk is within $.071$ of such a center, with conjugation for negative imaginary coordinate. Therefore $|G_0(z)|>.219$ as claimed. No floating-point assumptions or four-dimensional integration are needed.
+\section{Scope}
+The original small-offset proof contained several estimates stated without local derivation and a four-dimensional numerical certificate. The replacement above finishes that isolated regime using the prior repaired geometric estimates; it does not establish the intermediate strip or large-offset closure. The original December 8 public claim and the later December 18 full-range claim by Zhang remain separately recorded \cite{wang,zhang} without asserting proof priority. Lean is pending.
+\begin{thebibliography}{9}
+\bibitem{repair} X. Wang, \emph{Analytic Repairs and Explicit Geometric-Median Bounds for Borcea's Mean-Deviation Approach}, companion supplement, December 24, 2026, \href{https://github.com/vexpaer/justsomepaper/blob/844ccf74c07457b6d2a401752e171c6cb8b839e6/papers/borcea-p1-asymptotic-mean-deviation/analytic-repair.pdf}{fixed PDF}.
+\bibitem{wang} X. Wang, asymptotic Borcea $p=1$ manuscript, December 8, 2026, \href{https://doi.org/10.5281/zenodo.25126306}{historical archive}.
+\bibitem{zhang} T. Zhang, \emph{Borcea's variance conjecture for complex polynomials}, posted December 18, 2026, \url{https://hexagonmath.org/2612.04066v1}.
+\end{thebibliography}
+\end{document}

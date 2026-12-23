@@ -1,3 +1,9 @@
+# Current priority audit — 2026-12-24
+
+The repaired asymptotic proof is now complete in the [consolidated 14-page manuscript](paper.pdf) and [final intermediate proof](medium-offset.pdf). The new endpoint argument and centered-product comparison were derived independently during the December 24 repair and the five proof pieces were rechecked. **First-proof priority remains unverified.** The December 8 public claim predates Zhang's December 18 stronger all-degree claim, but our earlier incomplete proof cannot establish priority for the completed mathematical theorem. Zhang's 89-page preprint has not been fully independently refereed here; its scope is stronger. The correct current claim is an independently completed explicit asymptotic proof for degrees ≥10^3500, not first proof, all degrees, or a new Lean verification. The previous chronological audit is retained below as a historical record.
+
+---
+
 # Priority and prior work — current audit (2026-12-24)
 
 **Pending:** The December 8 public asymptotic claim predates the December 18 later full-range claim, but the correctness and priority of a complete proof remain unestablished. The new analytic repairs give explicit local results; originality of these scoped steps is not asserted against all prior literature.

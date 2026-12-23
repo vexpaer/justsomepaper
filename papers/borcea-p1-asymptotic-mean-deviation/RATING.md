@@ -1,3 +1,21 @@
+# O.W.L. current reassessment — 2026-12-24
+
+**Provisional A / 73** for the completed independent asymptotic proof, under [policy v1.3](../../RATING_POLICY.md). Historical Pending and O/90 assessments follow unchanged for provenance.
+
+| Dimension | Points | Evidence |
+| --- | ---: | --- |
+| Difficulty | 19 | Corrected all offsets using median geometry, complex Gaussian estimates, polynomial nonvanishing and a loss-sensitive singular argument. |
+| Originality | 15 | The independent repaired route and centered product estimate are substantive; first-proof priority cannot be established because the initial draft had gaps and Zhang's later all-degree claim preceded this completed revision. |
+| Importance | 15 | The strongest p=1 endpoint of the longstanding asymptotic variance problem; no credit for the already-known p=2 or p=∞ results or the finite-degree problem. |
+| Reach | 12 | Uniform explicit threshold for every polynomial and all p≥1 by power-mean monotonicity; reusable median-tail and centered-product techniques. |
+| History and attention | 8 | Published problem (Khavinson et al. 2011), sustained Sendov/variance research, recent independent structural and full-degree claims. |
+| Method innovation | 4 | Degree-sensitive loss comparison, no fixed error assumption at the singular boundary, combined exact analytic/certificate methods. |
+| **Total** | **73** | A gates pass; E originality/score and O gate do not. |
+
+[Consolidated proof](paper.pdf) and [final medium proof](medium-offset.pdf); all five exact arithmetic replays passed, as did the two PDF builds. Scope: n≥10^3500, mathematics complete through all offsets in the revised route, external refereeing and first-proof priority not claimed. New proof not fully Lean formalized. Historical O/90 is not restored merely because the original threshold theorem is now proved. Reassess if independent literature/priority evidence changes.
+
+---
+
 # O.W.L. reassessment — 2026-12-24
 
 **🥚 Pending (historical O/90 provisional).** The proof audit identified concrete gaps in the outer-root reduction, product-suppression argument, projection convention, scalar maximum, endpoint-uniform kernel, and Case 2 estimate. [Analytic repairs](analytic-repair.pdf) establish rigorous replacements for these steps. The full contour, local-stability and interval-certificate closure and priority are still under audit. A later all-degree claim was posted December 18 (see [PRIORITY](PRIORITY.md)). This does not erase the original December 8 evidence but excludes a defensible current O assessment until the remaining proof is independently established. Preserve the full research route and historical assessment below.

@@ -1,0 +1,191 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Closing the Intermediate Offset and Singular Near-Unit Regime in the Asymptotic Borcea Mean-Deviation Argument}
+\author{Ximing Wang}
+\date{December 24, 2026}
+\ifdefined\pdfmapfile
+\pdfmapfile{+cm.map}\pdfmapfile{+cmextra.map}\pdfmapfile{+symbols.map}\pdfmapfile{+latxfont.map}
+\fi
+\begin{document}
+\renewcommand{\labelitemi}{$\bullet$}
+\maketitle
+\begin{abstract}
+We exclude every remaining offset $1/2000\le r\le40$ in the December 8 asymptotic Borcea mean-deviation approach, for degree $n\ge10^{3500}$. A uniform logarithmic kernel and an endpoint concentration argument allow a short-scale Gaussian or linear approximation. The delicate singular regime near $r=1$ is closed without assuming that the angular variance has a particular sign: the relative loss of the first moment also occurs in the exact root-product upper bound, while the error in a centered-product integral is smaller by a factor of the degree. Together with the prior audited offset ranges, this supplies a complete mathematical route for the stated asymptotic degree bound. It is not an end-to-end Lean proof, nor a claim of priority over a later preprint claiming the stronger all-degree theorem.
+\end{abstract}
+
+\section{Normalized hypotheses and exact loss}
+Suppose a counterexample exists. Normalize the mean deviation to one and the centroid to zero; choose a geometric median $b$ and a distinguished simple root $a$ all of whose critical distances are larger than one. Rotate so $a-b=r>0$. Write $m=n-1$, $\rho=|b|$, $w_j=a-\zeta_j$, $d_j=|w_j-r|$, $u_j=r/w_j$, $v_j=|1-u_j|$, $U=\mathbb E u_j$, $\beta=\Re U$, $B=\mathbb E|u_j|^2$, $s=B/r^2$, $Z=mU$, $Q=\sqrt{mB}$, $\gamma=\mathbb E u_j^2/B$. Here the mean is over the $m$ critical points. The critical-centroid identity and critical-point mean-distance majorization (proved below) give $\mathbb E w_j=a$, $|w_j|>1$, $\mathbb E d_j\le1$, $\mathbb E v_j\le1$. In particular $s<1$, $\beta\ge0$, $|U|\le 2$, and by Jensen
+\[
+2\cdot10^{-7}< (r/(1+r))^2\le B\le r^2\le1600
+\]
+on the range $1/2000\le r\le40$. Put
+\[
+F(t)=\prod_{j=1}^m(1-tu_j),\quad I=\int_0^1F(t)\,dt,
+\quad W(t)=-F'(t)/F(t)
+\]
+where the last expression is used only on a zero-free interval. Since $P'(a-rt)=P'(a)F(t)$, $|I|=|P(b)|/(r|P'(a)|)$.
+
+For the root radii $D_i=|z_i-b|$ one has $\sum D_i=n$. The geometric-median subgradient condition and the centroid give $n\rho\le\sum|D_i-1|=2\sum(1-D_i)_+$ as in the analytic repair \cite{repair}. Omit $D_a=r$. The inequality $\log x\le x-1-(1-x)_+^2/2$ and Cauchy--Schwarz then give the strengthened exact upper bound
+\begin{equation}
+|I|\le \frac1n e^{1-r-D}s^{m/2},
+\qquad D=\frac{(n\rho/2-(1-r)_+)_+^2}{2m}.
+\label{eq:upper}
+\end{equation}
+Indeed $|P'(a)|=n\prod|w_j|\ge n s^{-m/2}$, and the other root radii have sum $n-r$. This version of median suppression is valid for arbitrarily small $\rho$ and $r-1$, not merely when $\rho\sqrt m\ge2$.
+
+\paragraph{Majorization directly from compression.}
+Let $D_0=\operatorname{diag}(z_1,\ldots,z_n)$, $e=n^{-1/2}(1,\ldots,1)$ and $H=e^\perp$. In an orthonormal basis ending in $e$, the cofactor identity for the resolvent shows
+\[
+\det(zI_H-P_H D_0|_H)=P(z)\langle e,(zI-D_0)^{-1}e\rangle=P'(z)/n.
+\]
+The equality extends polynomially. In a Schur basis $f_j$ of the compression, its diagonal entries $\zeta_j=\langle f_j,D_0 f_j\rangle$ are convex combinations of the roots with weights $|(f_j)_i|^2$. Their column sums are $1-|e_i|^2=m/n$, so Jensen with $|\cdot-b|$ gives the required mean-distance bound. The critical centroid follows by summing the same weights.
+
+\section{A uniform tail estimate}
+\begin{lemma}
+Set $\tau=10^{-20}$, $h_0=10^{-30}$. For $\tau\le t\le1$,
+\[
+|F(t)|\le e^{-10^{-62}m}.
+\]
+\end{lemma}
+\begin{proof}
+For $e_j=v_j+\Re u_j-1\ge0$,
+\[
+|1-tu_j|^2=(1+t(v_j-1))^2-2t(1-t)e_j,
+\quad B=\mathbb E(v_j-1)^2+2\mathbb E e_j.
+\]
+Since $v_j\le41$, use $\log(1+x)\le x-x^2/(2\cdot41^2)$ for $-1<x\le40$ and $\log(1-y)\le-y$. Averaging and using $\mathbb E(v_j-1)\le0$ yields
+\[
+\log|F(t)|\le-\frac{m B}{2\cdot41^2}\min(t^2,t(1-t)).
+\]
+Zero factors only improve this bound. For $\tau\le t\le1-h_0$, the minimum is at least $\tau h_0=10^{-50}$, which gives the asserted constant.
+
+For $1-h_0\le t\le1$, first suppose $\rho\ge .0002$. Root distances from $a-rt$ are at most $D_i+40 h_0$. Omitting one index decreases the total negative deficit of these shifted radii to no less than $n\rho/2-n40h_0-1\ge n\rho/4$. The logarithmic product bound on each omitted product gives
+\[
+\prod_{i\ne k}(D_i+40h_0)\le
+\exp(1+n40h_0-n\rho^2/32)\le e^{-10^{-10}n}.
+\]
+Apply the differentiated root product formula and divide by $|P'(a)|\ge n$ to bound $|F(t)|$.
+
+For $\rho<.0002$, suppose instead $\mathbb E\log(v_j+40h_0)\ge-10^{-30}$. Jensen implies $\mathbb E v_j\ge1-41\cdot10^{-30}$, so $\mathbb E(d_j-v_j)\le41\cdot10^{-30}$. The scalar logarithm bound, now with denominator $2\cdot42^2$, implies
+\[
+\mathbb E(v_j+40h_0-1)^2\le2\cdot42^2\cdot41\cdot10^{-30},
+\qquad \mathbb E|d_j-1|<5\cdot10^{-13}.
+\]
+On the good event $|d_j-1|\le10^{-5}$, put $R_j=|w_j|$. Then $R_j\le41.00001$ and $R_j-1=R_j(d_j-v_j)/d_j\le43(d_j-v_j)$. Since $\Re w_j-r/2=(R_j^2-d_j^2)/(2r)$, the expected absolute difference on this event (with original probability weights) is at most
+\[
+\frac{43\cdot43\cdot41\cdot10^{-30}+2.00001\cdot5\cdot10^{-13}}{.001}<2\cdot10^{-9}.
+\]
+The bad event has probability $<5\cdot10^{-8}$ and $|\Re w_j-r/2|\le3r/2+d_j$, so its contribution is less than $61\cdot5\cdot10^{-8}+5\cdot10^{-13}$. Thus $|\Re a-r/2|<.000004$, and $\rho=|a-r|\ge r/2-.000004\ge.000246$, contradiction. Therefore $\mathbb E\log(v_j+40h_0)<-10^{-30}$ and $|1-tu_j|\le v_j+40h_0$ gives the claimed endpoint tail.
+\end{proof}
+
+\section{Gaussian range and first-order reduction}
+On $[0,\tau]$, the logarithm expanded at zero and the derivative formula yield
+\begin{align}
+\log F(t)&=-Zt-\tfrac12\gamma Q^2t^2+\mathcal R(t),\\
+|\mathcal R(t)|&\le rQ^2t^3/[3(1-r\tau)],\\
+\log|F(t)|&\le-m\beta t+mBt^2/[2(1-r\tau)],\\
+|Z-W(t)|&\le Q^2t/(1-r\tau),\\
+|W'(t)|&\le Q^2/(1-r\tau)^2.
+\label{eq:short}
+\end{align}
+All constants below have vast slack since $m>10^{3499}$. The identity $e_j=v_j+\Re u_j-1$ gives $\mathbb E e_j\le\beta$ and $(\Im u_j)^2\le2(r+1)e_j$, hence $\Re\gamma\ge1-4(r+1)\beta/B$.
+
+If $\beta<B/[8(r+1)]$, then $\Re\gamma>1/2$, $\beta<r/8$ and $|U|^2\le\beta^2+\mathbb E(\Im u_j)^2<17r^2/64$. Thus by \eqref{eq:upper} $|ZI|<.52$, using $re^{1-r}\le1$. Put $z=Z/Q$. For $|z|\ge20$, Taylor gives $|F(t)|\le e^{-.24Q^2t^2}$ on $[0,\tau]$. Two integrations by parts, with $E=Z-W$, give
+\[
+\left|Z\int_0^\tau F-1\right|
+\le |F(\tau)|+|E(\tau)F(\tau)/Z|+
+|Z|^{-1}\int_0^\tau (|W'|+|E|^2)|F|.
+\]
+By the exact Gaussian moment formulas the numerator is $<6Q$ (using $(1-r\tau)^{-2}<1.001$); the two boundary terms and $|Z\int_\tau^1F|$ together are $<.001$. Thus $|ZI|>.699$, contradiction.
+
+For $3\le|z|<20$, $1-\Re\gamma\le4(r+1)\Re z/Q<.001$, so the same argument uses $e^{-.49 Q^2t^2}$ and numerator $<2.63Q$. This gives $|ZI|>.12$, while \eqref{eq:upper} now implies $|ZI|\le20Q e/n<.001$. For $|z|<3$, $|\gamma-1|\le\sqrt{.002}<.045$. As in the previous small-offset proof \cite{small}, compare the integral of $F(u/Q)$ to the Gaussian transform
+$G_0(z)=\int_0^\infty e^{-zu-u^2/2}du$.
+The complex Gaussian differs from $G_0$ by at most $.0225\int u^2 e^{-.999u^2/2}du<.05$. On $0\le u\le6$ the cubic logarithmic error is less than $10^{-6}$; the product and Gaussian tails beyond six are less than $10^{-6}$, by the bound $e^{-.49u^2}$ and the uniform tail lemma. Thus $|QI-G_0(z)|<.06$. The exact two-dimensional certificate in \cite{small} gives $|G_0(z)|>.219$ throughout this half-disk. This contradicts $|QI|\le Qe/n<.001$. This excludes the entire low-$\beta$ range.
+
+Now $\beta\ge B/[8(r+1)]$, so $\beta>6\cdot10^{-10}$. On $[0,\tau]$, the first-order bound gives $|F(t)|\le e^{-m\beta t/2}$, since $B/\beta\le328$. The one-step integration identity gives
+\[
+|ZI-1|\le |F(\tau)|+\int_0^\tau|W-Z|\,|F|+|Z|\int_\tau^1|F|
+<\eta:=10^{14}/m.
+\]
+Indeed the middle term is at most $8B/(m\beta^2)<4.4\cdot10^{12}/m$; the boundary and tail are exponentially small. In particular $U\ne0$.
+
+\section{A loss-sensitive centered-product estimate}
+\begin{theorem}
+No normalized counterexample exists with $1/2000\le r\le40$ and $n\ge10^{3500}$.
+\end{theorem}
+\begin{proof}
+It remains only the preceding high-$\beta$ case. Define the strictly positive total loss
+\[
+L=-\log(|U|/r)+(r-1-\log r)-(m/2)\log s+D.
+\]
+Every summand is nonnegative, and $s<1$. Equation \eqref{eq:upper} gives $|nUI|\le e^{-L}$. The first-order estimate gives $|nUI|\ge1-\eta$; hence $0<L\le2\eta$. Since $(r-1-\log r)''=1/r^2\ge1/1600$ on the intermediate range, $|r-1|^2\le3200 L$ and in particular $.9<r<1.1$. Also $|U|/r\ge e^{-L}$ and $s\ge e^{-2L/m}$, so $|U|>.8$. Every $|u_j|^2\ge r^2(1-m(1-s))\ge r^2(1-2L)$, so each $|u_j|>.8$.
+
+Write $\delta_j=u_j-U$, $V=\mathbb E|\delta_j|^2=B-|U|^2$. Then $\sum\delta_j=0$ and
+\begin{align}
+V&\le r^2-|U|^2\le2r^2 L<3L,\
+\rho^2&\le 16mD/n^2+8(r-1)^2/n^2<17L.
+\end{align}
+The last estimate follows immediately from the definition of $D$ and the bound on $(r-1)^2$. Expand the reciprocals exactly:
+\[
+a=r\mathbb E(1/u_j)=r/U+(r/U^2)\mathbb E(\delta_j^2/u_j).
+\]
+Since $a=r+b$, it follows that $|1-U|\le\rho+3V$. Indeed $r/(|U|^2\min|u_j|)<3$ and $|U|/r\le1$.
+
+We show that the deviation of $nUI$ from one is proportional to $L/m$, even when $L$ is arbitrarily tiny. First integrate to $1/U$ along the straight segment, using the polynomial nature of $F$. Put $d'_j=\delta_j/U$, $V'=V/|U|^2<2V$. Then
+\[
+nU\int_0^{1/U}F(t)dt=n\int_0^1\prod_j(1-x-xd'_j)dx.
+\]
+The unperturbed value, with all $d'_j=0$, is exactly one. Since $|d'_j|<3$ and their sum is zero, for $0\le x\le.01$ the analytic log expansion gives
+\[
+\prod_j(1-x-xd'_j)=(1-x)^m e^{H(x)},\qquad |H(x)|\le mV'x^2.
+\]
+Here $|xd'_j/(1-x)|<.04$, so the quadratic series remainder is bounded by $mV'x^2$; the linear term cancels exactly. As $V'$ is tiny, $|H|\le mx/2$. The elementary bound $|e^H-1|\le |H|e^{|H|}$ shows the integral difference multiplied by $n$ on this portion is at most
+\[
+nmV'\int_0^\infty x^2e^{-mx/2}dx
+=16nV'/m^2\le32V'/m.
+\]
+
+To avoid an additive error on the remainder, for $.01\le x\le1$ interpolate
+$A_\lambda=\prod_j(1-x-\lambda xd'_j)$, $0\le\lambda\le1$.
+Its first derivative at zero vanishes. For any pair of omitted factors, the arithmetic mean of the squared moduli of the remaining factors is at most
+\[
+\frac m{m-2}\bigl((1-x)^2+x^2\lambda^2 V'\bigr)<.981 .
+\]
+This uses the exact zero mean of $d'_j$; omission cannot increase the sum of squares. AM--GM and $\sum_{i\ne j}|d'_id'_j|\le m^2 V'$ bound
+$|A_\lambda''|\le m^2 V'(.981)^{(m-2)/2}$.
+Taylor in $\lambda$ with integral remainder gives
+$n\int_{.01}^1|A_1-A_0|dx\le (nm^2/2)V'e^{-.009(m-2)}<V'/m$.
+Together the two portions imply
+\[
+\left|nU\int_0^{1/U}F(t)dt-1\right|<100V/m
+\]
+(with equality zero if $V=0$).
+
+For the segment $1/U$ to $1$, $|t|\le2$ and $|1-tU|\le|1-U|$. By AM--GM,
+\[
+|F(t)|\le\bigl(|1-tU|^2+|t|^2 V\bigr)^{m/2}
+\le M^{m/2},\quad M=|1-U|^2+4V\le100L.
+\]
+Here $|1-U|^2\le2\rho^2+18V^2$ and $L\le2\eta\ll1$. Using the segment length and $M<1/2$, the error after multiplication by $n|U|$ is at most
+\[
+n|1-U| M^{m/2}\le n M\,M^{(m-1)/2}
+\le100nL\,2^{-(m-1)/2}<L/m.
+\]
+Thus $|nUI|\ge1-301L/m$, whereas the exact loss bound gives
+$|nUI|\le e^{-L}\le1-L/2$. Since $L>0$ and $m>602$, contradiction. This closes the singular near-unit regime as well as all other high-$\beta$ offsets. The proof never replaces a vanishing loss by a fixed absolute tolerance.
+\end{proof}
+
+\section{Scope and verification}
+The exact rational checks in \texttt{verify/check\_medium.py} verify the scalar constants and supplementary finite diagnostics for the centered-product identity. The analytic proof above is not inferred from finite experiments. Together with the outer-root, small-offset, large-offset, and macroscopic companion proofs \cite{repair,small,large,macro}, all offsets are now covered for degree $n\ge10^{3500}$ (zero offset is excluded directly by majorization). The December 8 public proof claim had gaps; this new repaired route was completed later. Zhang's December 18 all-degree claim \cite{zhang} is stronger in scope, and we do not assert priority over it. AI-assisted mathematical audit; no new Lean formalization is claimed.
+\begin{thebibliography}{9}
+\bibitem{repair} X. Wang, Analytic Repairs and Explicit Geometric-Median Bounds, \href{https://github.com/vexpaer/justsomepaper/blob/844ccf74c07457b6d2a401752e171c6cb8b839e6/papers/borcea-p1-asymptotic-mean-deviation/analytic-repair.pdf}{companion proof}.
+\bibitem{small} X. Wang, Complete Small-Offset Exclusion, \href{https://github.com/vexpaer/justsomepaper/blob/8fde16ee51a681c92371627433aaeda963dbd1fb/papers/borcea-p1-asymptotic-mean-deviation/small-offset.pdf}{companion proof}.
+\bibitem{large} X. Wang, Uniform Large-Offset Exclusion, \href{https://github.com/vexpaer/justsomepaper/blob/e5e4f7748cb54675e85e8f200587b7695eff555c/papers/borcea-p1-asymptotic-mean-deviation/large-offset.pdf}{companion proof}.
+\bibitem{macro} X. Wang, Macroscopic-Offset Exclusion, \href{https://github.com/vexpaer/justsomepaper/blob/52346cbad0ca99bf55f97de33a2361f1eda5f02d/papers/borcea-p1-asymptotic-mean-deviation/macroscopic-offset.pdf}{companion proof}.
+\bibitem{zhang} T. Zhang, Borcea's variance conjecture for complex polynomials, posted December 18, 2026, \url{https://hexagonmath.org/2612.04066v1}.
+\end{thebibliography}
+\end{document}

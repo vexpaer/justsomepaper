@@ -1,5 +1,7 @@
 # Exact LOCC cost of antisymmetric support states
 
+The [arbitrary-companion supplement](arbitrary-companion/) removes the dimension-seventeen cutoff: maximum output 2-norm multiplicativity holds for every local dimension and every finite-dimensional companion channel. It also gives a strict purity deficit, equality classification and quantitative product-wedge stability for d ≥ 6. This new supplement is analytic and not yet formalized in Lean.
+
 The [orthogonal-twirl strong-converse supplement](orthogonal-twirl-strong-converse/) proves equality of the exponential and ordinary dilution thresholds for all Werner, isotropic, and Weyl Bell-diagonal states, and separately for every two-qubit state. It includes parallel and adaptive sequential channel consequences.
 
 The [isotropic exponential strong-converse supplement](isotropic-exponential-strong-converse/) proves that the exponential converse threshold equals the ordinary LOCC cost in every dimension. It also applies to qubit Bell-diagonal states and depolarizing-channel simulation. The higher-dimensional cost value is not asserted.

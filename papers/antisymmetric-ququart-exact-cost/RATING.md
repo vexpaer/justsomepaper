@@ -1,18 +1,18 @@
 # O.W.L. independent reassessment (v1.3)
 
-**🐦‍🔥 **O** / 95 — provisional · 2026-12-12**
+**🐦‍🔥 O / 96 — provisional · 2026-12-24**
 
-Previous: O / 98. [Previous assessment and files](https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/antisymmetric-ququart-exact-cost).
+Previous: O / 95 (December 12); earlier O / 98. [Previous assessment and files](https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/antisymmetric-ququart-exact-cost).
 
 | Dimension | Score | Reference anchor |
 | --- | ---: | ---: |
 | difficulty | 24 | 25 |
 | originality | 24 | 25 |
 | importance | 19 | 20 |
-| reach | 14 | 15 |
+| reach | 15 | 15 |
 | history attention | 9 | 10 |
 | method innovation | 5 | 5 |
-| **Total** | **95** | 100 (reference only) |
+| **Total** | **96** | 100 (reference only) |
 
 ## Independent judgment
 
@@ -20,8 +20,10 @@ A claimed exact one-ebit asymptotic LOCC entanglement cost for the normalized an
 
 - **Problem significance:** 19 (importance reference 20); only the stated contribution is scored.
 - **Breakthrough significance:** Credit the exact new scope and exclude the parent problem's unresolved parts and prior results.
-- **Independent theoretical impact:** 14 (reach reference 15); O gate provisionally supported.
+- **Independent theoretical impact:** 15 (reach reference 15); O gate provisionally supported.
 - **A gate:** pass; **E gate:** pass; **O gate:** provisional pass.
+
+The December 24 [arbitrary-companion supplement](arbitrary-companion/) extends the maximum-output 2-norm identity from d ≤ 17 to all d ≥ 2 against any finite-dimensional companion. It adds quantitative rigidity for d ≥ 6. The reach component rises by one point for the enlarged scope; no double-counting of the previously known self-complementary cost result. The new proof is analytic and locally replayed, not externally reviewed or newly Lean verified.
 
 ## Evidence and limits
 

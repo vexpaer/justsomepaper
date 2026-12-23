@@ -1,0 +1,244 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.87in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\Tr}{Tr}
+\title{Strong Output Purity Multiplicativity of the\
+Antisymmetric Reduction in All Dimensions}
+\author{Ximing Wang}
+\date{December 24, 2026}
+\hypersetup{pdfauthor={Ximing Wang}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The earlier all-dimensional antisymmetric cost proof obtained
+maximum output \(2\)-norm multiplicativity with a self-complementary
+companion in every dimension, and with arbitrary companions only
+through dimension seventeen. We remove the latter dimension cutoff
+by observing a second, complementary trace bound in the symmetric
+swap estimate. The same proof gives a strict dimension-dependent
+purity deficit controlling both the exterior-fourth and the
+copy-antisymmetric components, and quantitative stability of the
+simple-wedge product maximizing inputs when the local dimension
+is at least six.
+\end{abstract}
+
+\section{Universal symmetric swap estimate}
+Let \(\Omega:B\to C\) be any finite-dimensional quantum channel,
+with Stinespring isometry into \(C\otimes E\), and set
+\(N=\nu_2(\Omega)^2\).
+Write \(T_\Omega=(\Omega^*)^{\otimes2}(F_C)\), where \(F_C\) swaps
+the two output systems. The following strengthens the rank lemma
+of the all-dimensional manuscript~\cite{all}.
+
+\begin{lemma}
+For a symmetric tensor \(z\in B\otimes B\) of Schmidt rank \(r\ge2\),
+\[
+ \langle z,T_\Omega z\rangle
+ \ge -\frac{r-2}{2(r-1)}N
+       (\|z\|_\pi^2-\|z\|^2).
+\]
+The rank-one case is nonnegative. In particular the coefficient
+\(2/5\) works for all ranks at most six, without a
+self-complementarity assumption.
+\end{lemma}
+\begin{proof}
+Normalize and use Takagi decomposition
+\(z=\sum_i\sigma_i u_i\otimes u_i\) with orthonormal \(u_i\),
+\(\sigma_i\ge0\), \(\sum\sigma_i^2=1\).
+Let \(A_i\) be the \(C\)-by-\(E\) coefficient matrix of the
+Stinespring image of \(u_i\). Put
+\[
+ b_i=\Tr[(A_iA_i^*)^2]/N,\quad
+ c_{ij}=\Tr(A_iA_i^*A_jA_j^*),\quad
+ w_{ij}=\Tr(A_i^*A_iA_j^*A_j),\quad
+ M_{ij}=\Tr_C[(A_jA_i^*)^2].
+\]
+Cauchy--Schwarz and the equality of pure-input complementary spectra
+give \(0\le b_i\le1\), \(c_{ij},w_{ij}\le N\sqrt{b_ib_j}\).
+The additional observation is the cyclic trace identity, valid
+even when the two output dimensions differ:
+\[
+ M_{ij}=\Tr_E[(A_i^*A_j)^2],\qquad
+ |M_{ij}|\le
+ \min\{\|A_jA_i^*\|_2^2,\|A_i^*A_j\|_2^2\}
+ =\min\{w_{ij},c_{ij}\}.
+\]
+Indeed \(|\Tr X^2|\le\Tr X^*X\) for every square complex matrix.
+Thus both overlaps, not just the complementary one, bound the
+same signed term.
+
+Test the vectors \(\sqrt a\,u_i\pm i\sqrt b\,u_j\).
+The average output purity has cross term
+\(2ab[c_{ij}+w_{ij}-\Re M_{ij}]\).
+The norm upper bound \(N(a+b)^2\), followed by minimization
+over \(a/b>0\), gives
+\[
+ c_{ij}+w_{ij}-\Re M_{ij}
+ \le N(1+\sqrt{(1-b_i)(1-b_j)}).
+\]
+For \(\Re M_{ij}<0\) the left side is at least
+\(3|\Re M_{ij}|\), by the two-overlap bound. Hence, for all
+\(i\ne j\),
+\[
+ \Re M_{ij}/N\ge -\sqrt{b_ib_j},\qquad
+ \Re M_{ij}/N\ge -\tfrac13(1+\sqrt{(1-b_i)(1-b_j)}).
+\]
+Writing \(A=\sum\sigma_i^2b_i\), \(S=\sum\sigma_i\),
+\(Q=\sum\sigma_i\sqrt{b_i}\), and
+\(U=\sum\sigma_i\sqrt{1-b_i}\),
+the normalized swap form is bounded below by both
+\(2A-Q^2\) and \((2A+2-S^2-U^2)/3\).
+Their weighted average with weights \(1/4,3/4\) is at least
+\(A-(S^2-1)/2\), since \(Q^2+U^2\le S^2\).
+The first bound is also at least \(-(r-2)A\).
+Taking the maximum of these two affine functions of \(A\)
+gives the claimed lower bound. The rank-one statement
+is a pure-output purity. Rescale to remove normalization.
+\end{proof}
+
+\section{Arbitrary companions in every exterior-square dimension}
+Let \(V_d=\wedge^2\mathbb C^d\) and \(\Lambda_d\) be one-particle
+reduction of its antisymmetric isometric embedding.
+For \(d\ge6\) use the two-copy sectors \(P_0,P_1,P_2\)
+(exterior-fourth, remaining symmetric, antisymmetric)
+as in~\cite{CSW,all}. For normalized pure input \(\psi\) on
+\(V_d\otimes B\), set
+\[
+ p_i=\langle\psi^{\otimes2},(P_i\otimes I)\psi^{\otimes2}\rangle,
+ \quad s_0=\langle\psi^{\otimes2},(P_0\otimes T_\Omega)\psi^{\otimes2}\rangle,
+ \quad F=\| (\Lambda_d\otimes\Omega)(|\psi\rangle\langle\psi|)\|_2^2 .
+\]
+Use the signed four-plane transport already proved
+in~\cite{four,five,all}, with
+\(R=10(d-2)(d-3)/(d(d+1))\),
+\(R_2=5(d-3)/(d+1)\):
+\begin{equation}\label{transport}
+ RF\le RN/2-\tfrac{R+5}{2}Np_0-\tfrac{R-R_2}{2}Np_2
+ -(R-\tfrac52)s_0.
+\end{equation}
+The proof there is for arbitrary companions. Contracting each
+exterior-fourth basis vector against the two input copies
+gives a symmetric companion tensor \(z_J\) of rank at most six.
+The two-copy averages in~\cite{all} yield
+\[
+ p_0=\sum_J\|z_J\|^2,\qquad
+ \mathbb E_{U}\sum_J(\|z_J\|_\pi^2-\|z_J\|^2)
+ \le R_2p_2/3.
+\]
+Here \(U\) rotates the particle basis by Haar unitary.
+For completeness, with \(G_J\) the Gram compression to the
+six exterior-square directions, exterior-square Schatten
+H\"older gives
+\(6(\|z_J\|_\pi^2-\|z_J\|^2)\le
+(\Tr G_J)^2-\Tr(G_J^2)\).
+The latter equals twice the projected copy-antisymmetric mass,
+whose average is \(2\alpha_2p_2\) with
+\(\alpha_2/\alpha_0=R_2\) and
+\(\alpha_0=1/\binom d4\). Summing and rotating proves
+the displayed cap. Since \(s_0=\sum_J\langle z_J,T_\Omega z_J\rangle\)
+is rotation invariant, Lemma 1 implies
+\begin{equation}\label{caps}
+ -s_0/N\le \min(2p_0,2R_2p_2/15).
+\end{equation}
+In the first cap we used \(\|z_J\|_\pi^2\le6\|z_J\|^2\).
+
+\begin{theorem}
+For every \(d\ge2\) and every finite-dimensional quantum
+channel \(\Omega\),
+\[
+ \nu_2(\Lambda_d\otimes\Omega)^2=\tfrac12\nu_2(\Omega)^2.
+\]
+For \(d\ge6\), every maximizing pure input is a product
+of a normalized simple wedge and an optimal pure companion
+input. More generally for every pure input and \(d\ge6\),
+\[
+ \frac12-\frac{F}{N}\ge \eta_d(p_0+p_2),
+ \qquad
+ \eta_d=\min\left\{\frac{d-4}{4(d-2)},\frac{3}{2d}\right\}>0.
+\]
+\end{theorem}
+\begin{proof}
+From \eqref{transport}--\eqref{caps}, for \(d\ge6\),
+\[
+ R(1/2-F/N)\ge
+ \frac{R+5}{2}p_0+\frac{R-R_2}{2}p_2
+ -(R-5/2)\min(2p_0,2R_2p_2/15).
+\]
+As a homogeneous piecewise-linear function of the nonnegative
+pair \((p_0,p_2)\), compare the normalized coefficient
+after dividing by \(R(p_0+p_2)\) on the three extreme rays
+\((1,0),(1,15/R_2),(0,1)\).
+They give respectively
+\((R+5)/(2R)\), \(3(5-R_2)/(2(R_2+15))=3/(2d)\),
+and \((R-R_2)/(2R)=(d-4)/(4(d-2))\).
+This proves the deficit and upper bound. A simple wedge has
+reduced purity \(1/2\); its product with an optimal companion
+proves equality. Dimensions two through five follow from the
+singlet, the three-dimensional Werner--Holevo Gram identity and
+the arbitrary-companion proofs in~\cite{four,five}.
+For equality at \(d\ge6\) the strict deficit requires \(p_2=p_0=0\).
+The first means the local input marginal is pure; the second
+then means its exterior square vanishes, hence it is a simple
+wedge. Conversely such a product maximizes exactly when its
+companion is optimal.
+\end{proof}
+
+\begin{corollary}[Quantitative product-wedge stability]
+Let \(d\ge6\), \(\psi\) be a unit input, and let
+\(\delta=1/2-F/N\). There is a unit simple wedge \(w\) and a
+unit companion input \(b\) such that
+\[
+  |\langle\psi,w\otimes b\rangle|^2
+     \ge \max\{0,1-17\delta/\eta_d\}.
+\]
+\end{corollary}
+\begin{proof}
+Take the leading Schmidt pair \(a\otimes b\) of \(\psi\),
+with squared coefficient \(\lambda\).
+Since \(p_2=(1-\Tr\rho_A^2)/2\), \(\lambda\ge1-2p_2\).
+With consistent phases, the two-copy vectors differ in norm
+by \(\sqrt{2(1-\lambda)}\le2\sqrt{p_2}\). Project onto
+the exterior-fourth local sector to get
+\(\sqrt{p_0(a)}\le\sqrt{p_0}+2\sqrt{p_2}\).
+The unit two-form \(a\) has a Slater decomposition with
+squared coefficients summing to one. Its reduced purity is
+half their sum of squares, and also
+\(\tfrac12-\tfrac32p_0(a)\) by the sector formula.
+Thus a simple wedge has squared overlap with \(a\) at least
+\(1-3p_0(a)\), and the corresponding product overlap with
+\(\psi\) is at least
+\[
+ 1-2p_2-3(\sqrt{p_0}+2\sqrt{p_2})^2
+ \ge1-17(p_0+p_2).
+\]
+The last inequality follows from positivity of
+\(\left(\begin{smallmatrix}14&-6\\-6&3\end{smallmatrix}\right)\)
+(det \(6\)). Apply Theorem 2.
+\end{proof}
+
+By iteration, any finite product of antisymmetric reductions
+is strongly multiplicative in output \(2\)-norm against an
+arbitrary finite-dimensional channel. This extends the
+previous all-dimensional theorem's arbitrary-companion
+scope, not the already proved self-complementary cost
+statement. No general von Neumann entropy additivity,
+Schatten \(p\ne2\) multiplicativity, distillation theorem
+or Lean formalization is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{CSW} M. Christandl, N. Schuch and A. Winter,
+\emph{Entanglement of the antisymmetric state}, Commun. Math. Phys.
+311 (2012), 397--422, \href{https://arxiv.org/abs/0910.4151}{arXiv:0910.4151}.
+\bibitem{four} Ximing Wang, \emph{Exact entanglement cost of the
+four-dimensional antisymmetric state}, \href{https://github.com/vexpaer/justsomepaper/releases/tag/antisymmetric-ququart-exact-cost-v1.0.0}{v1.0.0}.
+\bibitem{five} Ximing Wang, \emph{The antisymmetric state in dimension five
+also costs exactly one ebit}, \href{https://github.com/vexpaer/justsomepaper/releases/tag/antisymmetric-ququart-exact-cost-v1.1.0}{v1.1.0}.
+\bibitem{all} Ximing Wang, \emph{The antisymmetric Werner state costs one
+ebit in every dimension},
+\href{https://github.com/vexpaer/justsomepaper/blob/3dd5df6b45dd08f06274d9ddbb2ddac8dc784160/papers/antisymmetric-ququart-exact-cost/all-dimensions/exact-antisymmetric-entanglement-cost.tex}{pinned manuscript}.
+\end{thebibliography}
+\end{document}

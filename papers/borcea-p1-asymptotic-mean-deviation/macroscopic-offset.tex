@@ -1,0 +1,118 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Macroscopic-Offset Exclusion in the Asymptotic Borcea Mean-Deviation Argument}
+\author{Ximing Wang\thanks{AI-assisted mathematical audit. Lean not yet formalized.}}
+\date{December 24, 2026}
+\ifdefined\pdfmapfile
+\pdfmapfile{+cm.map}
+\pdfmapfile{+cmextra.map}
+\pdfmapfile{+symbols.map}
+\pdfmapfile{+latxfont.map}
+\fi
+\begin{document}
+\maketitle
+\begin{abstract}
+We close the remaining macroscopic offset range $(n-1)/10^8\le r\le n/2$ for $n\ge10^{3500}$ of the December 8 Borcea $p=1$ proof route. A rescaled derivative product is uniformly close to an exponential times a finite polynomial with bounded reciprocal roots. The Grace--Walsh--Szeg\H{o} coincidence theorem reduces the Laplace integral of this product to a single falling-factorial polynomial. A quantitative elementary nonvanishing estimate gives a uniform gap, including the limiting case where its leading two coefficients coincide. Together with the two previous large-offset and outer-root repairs, this closes every $r\ge40$; only the intermediate range remains.
+\end{abstract}
+
+\section{A quantitative nonvanishing lemma}
+\begin{lemma}\label{lem:poly}
+Suppose $k$ is a nonnegative integer, $\lambda\ge\max(k,1.99)$, $k\le2\cdot10^8$ and $|q_j|\le1$ for $j=1,\ldots,k$. Then
+\[
+\left|\int_0^\infty e^{-y}\prod_{j=1}^k(1-yq_j/\lambda)dy\right|>10^{-28}.
+\]
+\end{lemma}
+\begin{proof}
+The integral is the symmetric multi-affine polynomial $\sum_{\ell=0}^k(-1)^\ell \ell! e_\ell(q)/\lambda^\ell$, where $e_\ell$ is the elementary symmetric polynomial. By the Grace--Walsh--Szeg\H{o} theorem on the closed unit disk \cite[Theorem 1.1]{BB}, the value equals $P(x)$ for some $|x|\le1$, where
+\[
+P(x)=\sum_{j=0}^k a_jx^j,\qquad
+a_j=k(k-1)\cdots(k-j+1)/\lambda^j,\quad a_0=1.
+\]
+For $k=0$ the value is one, and for $k=1$ the modulus is at least $1-1/\lambda>.49$.
+
+For $k\ge2$, $a_j$ is positive and nonincreasing. If $|1-x|\le1/(4k^2)$, then $P(1)\ge1$ and
+$|P(x)-P(1)|\le|1-x|\sum_j j a_j\le (k+1)/(8k)\le1/4$, so $|P(x)|\ge3/4$.
+
+Otherwise put $b_j=a_{j-1}-a_j$ for $1\le j\le k$ and $b_{k+1}=a_k$. They are nonnegative, sum to one, and
+\[
+\Re((1-x)P(x))=\sum_{j=1}^{k+1}b_j(1-\Re x^j)
+\ge \tfrac12\sum_{j=1}^{k+1}b_j|1-x^j|^2 .
+\]
+If $b_1\ge1/(4k)$, this is at least $|1-x|^2/(8k)$. Otherwise $a_1>7/8$ and $\lambda<8k/7$, hence $b_2=a_1(1-(k-1)/\lambda)>1/(2k)$. For $k\ge3$, $b_3=a_2(1-(k-2)/\lambda)>1/(2k)$ using $a_2=a_1^2(1-1/k)$. For $k=2$, the same conclusion follows from $b_3=a_2>49/128>1/4$. The identity $1-x=(1-x^3)-x(1-x^2)$ then shows $|1-x^2|^2+|1-x^3|^2\ge |1-x|^2/2$. Thus the displayed real part is again at least $|1-x|^2/(8k)$. Divide by $|1-x|$ to get
+$|P(x)|\ge |1-x|/(8k)>1/(32k^3)>10^{-28}$.
+\end{proof}
+
+\section{Application to the macroscopic range}
+\begin{theorem}
+Let $n\ge10^{3500}$, $m=n-1$. There is no normalized counterexample with $m/10^8\le r\le n/2$.
+\end{theorem}
+\begin{proof}
+Use the same normalization and rotated critical distances $w_j=a-\zeta_j$ as in \cite{large}; the median displacement is rotated to $r>0$. Here $|w_j|>1$, and $\sum|w_j-r|\le m$ by critical-point majorization. Write $F(t)=\prod(1-rt/w_j)$.
+The exponential-tail lemma in \cite{large} only uses $r\ge40$, not its later degree-dependent range restriction. Therefore
+\begin{equation}
+|F(t)|\le e^{-.0015mt}\quad(t\ge1/(100r),\ t\le1),
+\qquad
+\left|\int_0^1 F\right|\le e^{1-r}/n.
+\label{eq:tail}
+\end{equation}
+Set $A=10^{100}$, $Y=10^7$, $\lambda=m/(r-A)$ and $\lambda_0=m/r$. We have $r>10^{3490}$ and
+\[
+1.99<\lambda_0\le\lambda<2\cdot10^8,qquad
+1/r+A/r<1/A.
+\]
+Call the $k$ critical distances with $|w_j|\le A$ near and the rest far. Each near distance costs at least $r-A$ in the majorization sum, so $k\le\lambda$.
+
+Rescale $y=r\lambda t$. Define the reference function
+\[
+H(y)=e^{-y}\prod_{j\ \mathrm{near}}(1-y/(\lambda w_j)).
+\]
+By Lemma~\ref{lem:poly} applied with $q_j=1/w_j$, $|\int_0^\infty H|>10^{-28}$. We show that replacing the far factors by $e^{-y}$, and truncating the integral at $r\lambda$, has error negligible compared with this uniform gap.
+
+\paragraph{Approximation on $0\le y\le Y$.}
+Let $S=\sum_{\mathrm{far}}w_j^{-1}$. The difference from $\lambda_0$ obeys
+\[
+|S-\lambda_0|\le \sum_{\mathrm{far}}\frac{|w_j-r|}{r|w_j|}+k/r
+\le\lambda_0/A+k/r.
+\]
+Since $(\lambda-\lambda_0)/\lambda=A/r$, $|S/\lambda-1|<2/A$. Moreover $\sum_{\mathrm{far}}|w_j|^{-1}\le\lambda_0+\lambda_0/A<2\lambda$, and the sum of the squares of these absolute reciprocals is less than $2\lambda/A$. On $[0,Y]$, $|y/(\lambda w_j)|<1/2$ for every far factor. The power series for its logarithm, with the branch zero at $y=0$, gives
+\[
+\prod_{\mathrm{far}}(1-y/(\lambda w_j))=e^{-y+\delta(y)},
+\qquad
+|\delta(y)|\le 2y/A+2y^2/A<3\cdot10^{-86}.
+\]
+The inequality $|H(y)|\le e^{-y}(1+y/\lambda)^k\le1$ holds because $k\le\lambda$. It follows that
+\[
+\int_0^Y |F(y/(r\lambda))-H(y)|dy
+\le Y\cdot 6\cdot10^{-86}<10^{-70}.
+\]
+
+\paragraph{Tails.}
+For $y\ge Y$ we have $y/\lambda\ge .05>.01$; on this interval until $r\lambda$, \eqref{eq:tail} gives
+$|F(y/(r\lambda))|\le e^{-.0015(1-A/r)y}\le e^{-.0014y}$. Its tail integral is less than $10^{-70}$. For $H$, set $h(y)=-y+\lambda\log(1+y/\lambda)$; since $k\le\lambda$, $|H(y)|\le e^{h(y)}$. Using $\log(1+x)\le x-x^2/(2(1+x))$ for $x\ge0$ gives
+\[
+h(Y)\le -Y^2/[2(\lambda+Y)]<-238000,
+\qquad h'(y)=-y/(\lambda+y)\le-1/21\quad(y\ge Y),
+\]
+so $\int_Y^\infty |H|\le21e^{-238000}<10^{-70}$.
+Combining the three errors yields
+\[
+\left|r\lambda\int_0^1 F(t)dt\right|>
+10^{-28}-3\cdot10^{-70}>10^{-70}.
+\]
+But $r\lambda=m/(1-A/r)<2m$, so \eqref{eq:tail} implies this same quantity is at most $2e^{1-r}<10^{-70}$. This contradiction completes the proof.
+\end{proof}
+
+\section{Scope and reproduction}
+The exact constant checks and 2592 independent rational polynomial controls are in \texttt{check\_macro.py}. The finite controls are not a substitute for Lemma~\ref{lem:poly}. Unlike the previously unverified extrapolation in the December 8 manuscript, the proof is uniform in the entire remaining macroscopic range, including when the number of near distances is close to $\lambda$. Combining the present argument with the uniform large-offset proof \cite{large} and the outer-root theorem \cite{repair} proves the entire regime $r\ge40$; the small-offset proof \cite{small} proves $0\le r\le1/2000$ (including zero by majorization).
+Only the intermediate regime $1/2000<r<40$ remains for a complete proof by this route. The December 8 full proof claim, its earlier archive, and the later full-degree claim of Zhang \cite{zhang} remain separately recorded, with full-proof priority unresolved. The use of Grace--Walsh--Szeg\H{o} is an established theorem, not claimed new.
+\begin{thebibliography}{9}
+\bibitem{BB} J. Borcea and P. Br\"and\'en, \emph{The Lee--Yang and P\'olya--Schur Programs. II. Theory of Stable Polynomials and Applications}, \href{https://arxiv.org/abs/0809.3087}{arXiv:0809.3087}, 2008, Theorem 1.1.
+\bibitem{repair} X. Wang, \emph{Analytic Repairs and Explicit Geometric-Median Bounds}, December 24, 2026, \href{https://github.com/vexpaer/justsomepaper/blob/844ccf74c07457b6d2a401752e171c6cb8b839e6/papers/borcea-p1-asymptotic-mean-deviation/analytic-repair.pdf}{fixed PDF}.
+\bibitem{small} X. Wang, \emph{Complete Small-Offset Exclusion}, December 24, 2026, \href{https://github.com/vexpaer/justsomepaper/blob/8fde16ee51a681c92371627433aaeda963dbd1fb/papers/borcea-p1-asymptotic-mean-deviation/small-offset.pdf}{fixed PDF}.
+\bibitem{large} X. Wang, \emph{Uniform Large-Offset Exclusion up to a Linear Fraction of the Degree}, December 24, 2026, \href{https://github.com/vexpaer/justsomepaper/blob/e5e4f7748cb54675e85e8f200587b7695eff555c/papers/borcea-p1-asymptotic-mean-deviation/large-offset.pdf}{fixed PDF}.
+\bibitem{zhang} T. Zhang, \emph{Borcea's variance conjecture for complex polynomials}, posted December 18, 2026, \url{https://hexagonmath.org/2612.04066v1}.
+\end{thebibliography}
+\end{document}

@@ -7733,18 +7733,20 @@
         "difficulty": 24,
         "originality": 24,
         "importance": 19,
-        "reach": 14,
+        "reach": 15,
         "history_attention": 9,
         "method_innovation": 5
       },
-      "basis": "A claimed exact one-ebit asymptotic LOCC entanglement cost for the normalized antisymmetric projector in every finite dimension, with all-copy purity, answers a longstanding published resource-theoretic endpoint. Mixed interior and distillation questions excluded. This is the strongest retained O candidate.",
-      "total": 95,
+      "basis": "A claimed exact one-ebit asymptotic LOCC entanglement cost for the normalized antisymmetric projector in every finite dimension, with all-copy purity, answers a longstanding published resource-theoretic endpoint. The December 24 supplement removes the d ≤ 17 arbitrary-companion cutoff for strong output 2-norm multiplicativity and adds rigidity for d ≥ 6. Mixed interior and distillation questions excluded.",
+      "total": 96,
       "gate_checks": {
         "A": true,
         "E": true,
         "O": "provisionally met, conditional on validity and priority"
       },
       "evidence": [
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-ququart-exact-cost/arbitrary-companion/README.md",
+        "https://github.com/jpbruneton/open_quantum_problems/blob/main/docs/reviews/2026-12-10-literature-update.md",
         "https://arxiv.org/abs/0910.4151v5",
         "https://arxiv.org/abs/0707.1722",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-ququart-exact-cost/PRIORITY.md",
@@ -7759,16 +7761,16 @@
         "https://github.com/vexpaer/justsomepaper/releases/tag/antisymmetric-ququart-exact-cost-lean-v1.10.0",
         "https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/antisymmetric-ququart-exact-cost"
       ],
-      "assessment_date": "2026-12-12",
-      "assessment_scope": "Independent conservative scope-and-evidence reassessment of repository claims; not a line-by-line mathematical proof audit, fresh Lean replay, exhaustive priority search, or external validation. For projects other than the two specifically identified priority corrections, existing priority evidence is retained and not independently certified. Previous scope: Analytic mathematical proof, independently replayed supporting algebra, and standalone zero-Mathlib Lean 4.33.1 formalization synced through v1.10.0 (13 library modules, 15 files, 9,401 lines, 406 theorems, 161 axiom-audited, 0 sorry, standard axioms only, with end-to-end matrix/Abel/Clifford/6-wedge bridges and dedicated GitHub Actions Lean CI); priority provisional, no external endorsement.",
+      "assessment_date": "2026-12-24",
+      "assessment_scope": "December 24 supplement locally checked exact algebra, not newly Lean formalized or externally reviewed. Independent conservative scope-and-evidence reassessment of repository claims; not a line-by-line mathematical proof audit, fresh Lean replay, exhaustive priority search, or external validation. For projects other than the two specifically identified priority corrections, existing priority evidence is retained and not independently certified. Previous scope: Analytic mathematical proof, independently replayed supporting algebra, and standalone zero-Mathlib Lean 4.33.1 formalization synced through v1.10.0 (13 library modules, 15 files, 9,401 lines, 406 theorems, 161 axiom-audited, 0 sorry, standard axioms only, with end-to-end matrix/Abel/Clifford/6-wedge bridges and dedicated GitHub Actions Lean CI); priority provisional, no external endorsement.",
       "review": {
         "type": "independent_scope_evidence_rerating",
         "previous_grade": "O",
-        "previous_total": 98,
-        "previous_commit": "1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea",
+        "previous_total": 95,
+        "previous_commit": "3dd5df6b45dd08f06274d9ddbb2ddac8dc784160",
         "problem_significance": "importance 19 / 20 reference; assessed only for the exact claimed problem",
-        "breakthrough_significance": "A claimed exact one-ebit asymptotic LOCC entanglement cost for the normalized antisymmetric projector in every finite dimension, with all-copy purity, answers a longstanding published resource-theoretic endpoint. Mixed interior and distillation questions excluded. This is the strongest retained O candidate.",
-        "independent_impact": "reach 14 / 15 reference; comparable-impact gate provisionally supported",
+        "breakthrough_significance": "A claimed exact one-ebit asymptotic LOCC entanglement cost for the normalized antisymmetric projector in every finite dimension, with all-copy purity, answers a longstanding published resource-theoretic endpoint. The December 24 supplement removes the d ≤ 17 arbitrary-companion cutoff for strong output 2-norm multiplicativity and adds rigidity for d ≥ 6. Mixed interior and distillation questions excluded.",
+        "independent_impact": "reach 15 / 15 reference; comparable-impact gate provisionally supported",
         "priority_status": "provisional; original priority record retained"
       }
     },

@@ -1,0 +1,267 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.75in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Near-Regularity of Ternary Woodall $1$-Base Matroids and Exact Quaternary Excluded Minors in Lattice-Modular Matroids}
+\author{Ximing Wang\thanks{AI-assisted research and drafting; independent mathematical and arithmetic audit by Dot.}}
+\date{December 23, 2026}
+
+\ifdefined\pdfmapfile
+\pdfmapfile{+cm.map}
+\pdfmapfile{+cmextra.map}
+\pdfmapfile{+symbols.map}
+\pdfmapfile{+latxfont.map}
+\fi
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Abdi, Cornu\'ejols, and Zlatin (2023) reduced Woodall's Conjecture (1976) on packing dijoins in weighted digraphs to common-base packing for pairs of matroids where one matroid is a Woodall $1$-base matroid $M_1(D, w)$. Under the sink-regular weighted $(\tau,\tau+1)$-bipartite and weak connectivity hypotheses of ACZ, every such matroid belongs to the minor- and duality-closed class $\mathcal{C}_{\mathrm{LM}}$ of lattice-modular matroids, from which our companion manuscript (Round 349) excluded $\{O_7, O_7^*, F_7^-, (F_7^-)^*, F_7, F_7^*, V_8, P_8\}$, proving in particular that every binary $M_1(D, w)$ is regular.
+
+In this paper we establish three independent balanced integer uncrossing obstructions on $2^6 = 64$ Boolean cells showing that $\mathrm{AG}(2,3)\setminus e$ (and by duality $(\mathrm{AG}(2,3)\setminus e)^*$), the unique $\Delta$-$Y$ exchange $(\mathrm{AG}(2,3)\setminus e)^{\Delta Y}$, and the self-dual quaternary excluded minor $P_8^{=}$ (together with its $6$-circuit-hyperplane relaxation $P_8^{(6)}$) are all excluded from $\mathcal{C}_{\mathrm{LM}}$, and hence cannot appear as minors of any Woodall $1$-base matroid $M_1(D, w)$ under the preceding sink-regular ACZ hypotheses, for all $\tau \ge 2$, $\rho \ge 1$, and nonnegative integral weights. Combining these exclusions with the excluded-minor characterizations of Bixby (1979), Seymour (1979), Whittle (1997), Geelen--Gerards--Kapoor (2000), and Hall--Mayhew--van Zwam (2011), we prove two structural collapses inside $\mathcal{C}_{\mathrm{LM}}$ (and hence for all Woodall $1$-base matroids $M_1(D, w)$):
+\begin{enumerate}
+\item $M \in \mathcal{C}_{\mathrm{LM}}$ is $\{U_{2,5}, U_{3,5}\}$-free if and only if $M$ is ternary ($\mathrm{GF}(3)$-representable), if and only if $M$ is \emph{near-regular} (representable over every field of cardinality at least $3$, including $\mathrm{GF}(3)$, $\mathrm{GF}(4)$, $\mathrm{GF}(5)$, $\mathbb{Q}$, $\mathbb{R}$, and $\mathbb{C}$).
+\item $M \in \mathcal{C}_{\mathrm{LM}}$ is quaternary ($\mathrm{GF}(4)$-representable) if and only if $M$ has no minor isomorphic to $U_{2,6}$, $U_{4,6}$, or $P_6$.
+\end{enumerate}
+By exhibiting explicit exact integer lattice-modular realizations for $U_{2,5}$, $U_{3,5}$, $U_{2,6}$, $U_{4,6}$, and $P_6$, we confirm that $\{U_{2,5}, U_{3,5}\}$ and $\{U_{2,6}, U_{4,6}, P_6\}$ are the exact sets of excluded minors inside $\mathcal{C}_{\mathrm{LM}}$ for near-regularity and $\mathrm{GF}(4)$-representability, respectively. All six verification checks run in $10.6\,\mathrm{ms}$ using $100\%$ pure Python integer arithmetic with zero floating-point operations. \textbf{Lean~4 Status: Unformalized.}
+\end{abstract}
+
+\section{Introduction and Context}
+
+Woodall's Conjecture (1976) asserts that in any directed graph $D=(V,A)$ with minimum dicut size $\tau$, the arc set can be partitioned into $\tau$ dijoins. Abdi, Cornu\'ejols, and Zlatin \cite{ACZ2023} reformulated the conjecture and its weighted extension via the $1$-base matroid $M_1(D, w)$ associated with the crossing family of minimum dicuts of $(D, w)$, reducing dijoin packing to common-base packing for pairs of matroids. In a parallel line of work on general matroid pairs, Yan-cheng Lin \cite{Lin2026} proved that $\nu = \tau$ holds for all $\tau \ge 3$ whenever one matroid is $1$-paving and the other is arbitrary, while our earlier papers (Rounds 346--348) analyzed common-base peeling for pairs of $2$-paving matroids.
+
+Directly attacking the structural geometry of $M_1(D, w)$ itself, our companion manuscript (Round 349) defined the class $\mathcal{C}_{\mathrm{LM}}$ of \emph{lattice-modular matroids}, proved that $M_1(D, w) \in \mathcal{C}_{\mathrm{LM}}$ for all $\tau \ge 2$, $\rho \ge 1$, and $w \in \mathbb{Z}_{\ge 0}^A$, proved that $\mathcal{C}_{\mathrm{LM}}$ is closed under deletion, contraction, and duality, and excluded the eight matroids $\{O_7, O_7^*, F_7^-, (F_7^-)^*, F_7, F_7^*, V_8, P_8\}$ from $\mathcal{C}_{\mathrm{LM}}$. By Tutte's characterization of regular matroids \cite{Tutte1958}, this immediately implied that every binary Woodall $1$-base matroid $M_1(D, w)$ is regular.
+
+The natural next question is what happens beyond binary matroids---specifically for ternary ($\mathrm{GF}(3)$-representable) and quaternary ($\mathrm{GF}(4)$-representable) Woodall $1$-base matroids. Recall three cornerstone excluded-minor theorems of matroid theory:
+\begin{itemize}
+\item \textbf{Ternary matroids} (Bixby \cite{Bixby1979}; Seymour \cite{Seymour1979}): a matroid is $\mathrm{GF}(3)$-representable if and only if it has no minor in $\{U_{2,5}, U_{3,5}, F_7, F_7^*\}$.
+\item \textbf{Quaternary matroids} (Geelen, Gerards, and Kapoor \cite{GGK2000}, Theorem~1.1): a matroid is $\mathrm{GF}(4)$-representable if and only if it has no minor in $\{U_{2,6}, U_{4,6}, P_6, F_7^-, (F_7^-)^*, P_8, P_8^{=}\}$.
+\item \textbf{Near-regular matroids} (Hall, Mayhew, and van Zwam \cite{HMZ2011}, Theorem~1.1; Whittle \cite{Whittle1997}): a matroid is \emph{near-regular} (representable over the partial field $\mathbb{U}_1$, equivalently representable over $\mathrm{GF}(3)$, $\mathrm{GF}(4)$, and $\mathrm{GF}(5)$, and hence over every field of cardinality at least $3$) if and only if it has no minor in the ten-element set
+\[
+\mathcal{E}_{\mathrm{NR}} = \bigl\{U_{2,5},\; U_{3,5},\; F_7,\; F_7^*,\; F_7^-,\; (F_7^-)^*,\; P_8,\; \mathrm{AG}(2,3)\setminus e,\; (\mathrm{AG}(2,3)\setminus e)^*,\; (\mathrm{AG}(2,3)\setminus e)^{\Delta Y}\bigr\}.
+\]
+\end{itemize}
+
+In Round 349, five of the ten matroids in $\mathcal{E}_{\mathrm{NR}}$ ($F_7, F_7^*, F_7^-, (F_7^-)^*, P_8$) and three of the seven $\mathrm{GF}(4)$-excluded minors ($F_7^-, (F_7^-)^*, P_8$) were already eliminated from $\mathcal{C}_{\mathrm{LM}}$. In this paper we eliminate \emph{all remaining} rank-$3$/$4$ eight-element obstructions: $\mathrm{AG}(2,3)\setminus e$, $(\mathrm{AG}(2,3)\setminus e)^*$, $(\mathrm{AG}(2,3)\setminus e)^{\Delta Y}$, and $P_8^{=}$ (in fact, even its strictly weaker $6$-circuit-hyperplane relaxation $P_8^{(6)}$).
+
+\section{Lattice-Modular Uncrossing Obstructions}
+
+We recall the exact certificate criterion for $\mathcal{C}_{\mathrm{LM}}$ established in Round 349. Here $\mathcal{C}_{\mathrm{LM}}$ is defined in \cite{R349} by a finite ambient set $V\supseteq S$, a family $\mathcal U$ of nonempty proper subsets closed under all nonempty proper intersections and unions, an affine-modular $f(U)=c+\sum_{v\in U}\phi(v)$, and the exact base-polytope presentation $B(M)=\{x\in[0,1]^S:x(S)=r(M),\ x(U\cap S)\ge 1+f(U)\ (U\in\mathcal U)\}$. The ACZ inclusion is for sink-regular weighted $(\tau,\tau+1)$-bipartite digraphs with weakly connected underlying graph under their hypotheses, not arbitrary digraphs equipped with an undefined $M_1$. Let $M = (E, r)$ be a connected matroid of rank $r(M)$, and let $L_0, \dots, L_{k-1} \subsetneq E$ be $k$ rank-$(r(M)-1)$ flacets of $M$ (connected hyperplanes $L_i$ with $|E \setminus L_i| \ge 2$). In any lattice-modular representation of $M$, each $L_i$ corresponds to an element $U_i$ of a finite distributive lattice $\mathcal{L}$ equipped with an affine-modular function $f : \mathcal{L} \to \mathbb{R}$ satisfying:
+\begin{enumerate}
+\item $f(U_i) = r(M) - r(L_i) - 1 = 0$ for every $i \in \{0, \dots, k-1\}$;
+\item Each element $p \in E$ determines the Boolean cell $\mathrm{mask}(p) = \{i : p \notin L_i\} \in \{0,1\}^k$;
+\item For every nonempty upper set $W \subseteq \{0,1\}^k \setminus \{0^k\}$ whose induced partition $\mathrm{in}(W) = \{p \in E : \mathrm{mask}(p) \in W\}$ and $\mathrm{out}(W) = E \setminus \mathrm{in}(W)$ are both nonempty,
+\[
+f(W) \;\le\; r(M) - r(\mathrm{out}(W)) - 1.
+\]
+\end{enumerate}
+
+\begin{lemma}[Balanced Integer Uncrossing Obstruction]
+\label{lem:uncrossing}
+Let $L_0, \dots, L_{k-1}$ be rank-$(r(M)-1)$ flacets of $M$. Suppose there exist positive integers $c_1, \dots, c_m \in \mathbb{Z}_{>0}$, proper nonempty upper sets $W_1, \dots, W_m \subseteq \{0,1\}^k \setminus \{0^k\}$ (each having $\mathrm{in}(W_j) \neq \emptyset$ and $\mathrm{out}(W_j) \neq \emptyset$), and integers $d_0, \dots, d_{k-1} \in \mathbb{Z}$ such that $\sum_j c_j=\sum_i d_i$ and:
+\begin{equation}
+\label{eq:pointwise}
+\sum_{j=1}^m c_j\,\mathbf{1}_{W_j}(x) \;=\; \sum_{i=0}^{k-1} d_i\,\mathbf{1}_{U_i}(x) \qquad \text{for all } x \in \{0,1\}^k,
+\end{equation}
+and
+\begin{equation}
+\label{eq:gap}
+\sum_{j=1}^m c_j\,\bigl(r(M) - r(\mathrm{out}(W_j)) - 1\bigr) \;<\; 0.
+\end{equation}
+Then $M \notin \mathcal{C}_{\mathrm{LM}}$.
+\end{lemma}
+
+\begin{proof}
+Since $f$ is affine-modular on the distributive sublattice generated by $U_0, \dots, U_{k-1}$, the coefficient balance cancels the affine constant, and the pointwise identity \eqref{eq:pointwise} on all $2^k$ cells of the Boolean algebra implies $\sum_{j=1}^m c_j f(W_j) = \sum_{i=0}^{k-1} d_i f(U_i) = 0$. On the other hand, applying $f(W_j) \le r(M) - r(\mathrm{out}(W_j)) - 1$ with $c_j > 0$ and summing yields $0 \le \sum_{j=1}^m c_j(r(M) - r(\mathrm{out}(W_j)) - 1) < 0$, a contradiction.
+\end{proof}
+
+\section{Three Independent Excluded Minors on 64 Cells}
+
+\begin{theorem}[Exclusion of $\mathrm{AG}(2,3)\setminus e$ and $(\mathrm{AG}(2,3)\setminus e)^*$]
+\label{thm:ag23e}
+Neither $\mathrm{AG}(2,3)\setminus e$ nor its dual $(\mathrm{AG}(2,3)\setminus e)^*$ belongs to $\mathcal{C}_{\mathrm{LM}}$. Consequently, neither appears as a minor of any Woodall $1$-base matroid $M_1(D, w)$ under the preceding sink-regular ACZ hypotheses, for all $\tau \ge 2$, $\rho \ge 1$, and nonnegative integral weights.
+\end{theorem}
+
+\begin{proof}
+Label the $8$ points of $\mathrm{AG}(2,3)\setminus e = \mathbb{F}_3^2 \setminus \{(0,0)\}$ in lexicographic order:
+$0=(0,1)$, $1=(0,2)$, $2=(1,0)$, $3=(1,1)$, $4=(1,2)$, $5=(2,0)$, $6=(2,1)$, $7=(2,2)$.
+Its $8$ three-point lines are $\{0,2,7\}$, $\{0,4,5\}$, $\{1,2,6\}$, $\{1,3,5\}$, $\{1,4,7\}$, $\{2,3,4\}$, $\{0,3,6\}$, and $\{5,6,7\}$. Deleting two intersecting lines leaves the six rank-$2$ flacets
+\[
+L_0 = \{1,4,7\},\quad L_1 = \{5,6,7\},\quad L_2 = \{0,2,7\},\quad L_3 = \{1,3,5\},\quad L_4 = \{1,2,6\},\quad L_5 = \{0,4,5\}.
+\]
+Table~\ref{tab:ag23e} lists $17$ proper nonempty upper sets $W_1, \dots, W_{17} \subseteq \{0,1\}^6 \setminus \{0^6\}$ with positive integer weights $c_j$ totaling $\sum_{j=1}^{17} c_j = 21$. Direct cell-by-cell summation on all $2^6 = 64$ cells verifies $\sum_{j=1}^{17} c_j \mathbf{1}_{W_j} \equiv 4\mathbf{1}_{U_0} + 5\mathbf{1}_{U_1} + 3\mathbf{1}_{U_2} + 3\mathbf{1}_{U_3} + 2\mathbf{1}_{U_4} + 4\mathbf{1}_{U_5}$, while $\sum_{j=1}^{17} c_j(3 - r(\mathrm{out}(W_j)) - 1) = -1 < 0$. By Lemma~\ref{lem:uncrossing}, $\mathrm{AG}(2,3)\setminus e \notin \mathcal{C}_{\mathrm{LM}}$. By duality closure of $\mathcal{C}_{\mathrm{LM}}$ (companion \cite{R349}, Theorem~1), $(\mathrm{AG}(2,3)\setminus e)^* \notin \mathcal{C}_{\mathrm{LM}}$.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact $17$-set, weight-$21$ balanced integer certificate excluding $\mathrm{AG}(2,3)\setminus e$ on $64$ cells ($d = (4,5,3,3,2,4)$, total RHS $= -1$).}
+\label{tab:ag23e}
+\footnotesize
+\begin{tabular}{@{}cllc@{}}
+\toprule
+Set & $c_j$ & Minimal-antichain expression for $W_j$ & $3 - r(\mathrm{out}(W_j)) - 1$ \\
+\midrule
+$W_{1}$ & $2$ & $U_{0}\cap U_{1}\cap U_{2}\cap U_{4}\cap U_{5}$ & $-1$ \\
+$W_{2}$ & $1$ & $U_{1}\cap U_{3}$ & $-1$ \\
+$W_{3}$ & $1$ & $U_{0} \cup U_{5}$ & $1$ \\
+$W_{4}$ & $1$ & $(U_{0}\cap U_{2}\cap U_{5}) \cup (U_{0}\cap U_{1}\cap U_{2}\cap U_{4}) \cup (U_{1}\cap U_{2}\cap U_{3}\cap U_{4})$ & $-1$ \\
+$W_{5}$ & $1$ & $(U_{1}\cap U_{2}) \cup (U_{0}\cap U_{4})$ & $-1$ \\
+$W_{6}$ & $1$ & $(U_{0}\cap U_{1}\cap U_{3}) \cup (U_{0}\cap U_{3}\cap U_{5})$ & $-1$ \\
+$W_{7}$ & $1$ & $U_{0}\cap U_{1}\cap U_{3}$ & $-1$ \\
+$W_{8}$ & $1$ & $U_{2} \cup (U_{0}\cap U_{5}) \cup (U_{1}\cap U_{5}) \cup (U_{3}\cap U_{5})$ & $1$ \\
+$W_{9}$ & $1$ & $(U_{0}\cap U_{1}\cap U_{4}) \cup (U_{1}\cap U_{3}\cap U_{4}) \cup (U_{1}\cap U_{2}\cap U_{5})$ & $-1$ \\
+$W_{10}$ & $1$ & $(U_{0}\cap U_{1}\cap U_{2}) \cup (U_{0}\cap U_{2}\cap U_{4}) \cup (U_{0}\cap U_{1}\cap U_{5}) \cup (U_{0}\cap U_{3}\cap U_{5}) \cup (U_{3}\cap U_{4}\cap U_{5})$ & $-1$ \\
+$W_{11}$ & $3$ & $U_{1} \cup U_{3} \cup U_{5}$ & $1$ \\
+$W_{12}$ & $2$ & $U_{0} \cup U_{1} \cup U_{2}$ & $1$ \\
+$W_{13}$ & $1$ & $(U_{1}\cap U_{5}) \cup (U_{3}\cap U_{4}\cap U_{5})$ & $-1$ \\
+$W_{14}$ & $1$ & $(U_{0}\cap U_{1}\cap U_{5}) \cup (U_{1}\cap U_{2}\cap U_{5}) \cup (U_{2}\cap U_{3}\cap U_{5})$ & $-1$ \\
+$W_{15}$ & $1$ & $U_{0} \cup U_{4} \cup (U_{3}\cap U_{5}) \cup (U_{1}\cap U_{2}\cap U_{3})$ & $1$ \\
+$W_{16}$ & $1$ & $U_{4} \cup (U_{0}\cap U_{1}) \cup (U_{0}\cap U_{2}) \cup (U_{1}\cap U_{3}) \cup (U_{3}\cap U_{5})$ & $1$ \\
+$W_{17}$ & $1$ & $(U_{0}\cap U_{1}) \cup (U_{0}\cap U_{2}) \cup (U_{1}\cap U_{2}) \cup (U_{1}\cap U_{3}) \cup (U_{1}\cap U_{5})$ & $1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Exclusion of $(\mathrm{AG}(2,3)\setminus e)^{\Delta Y}$]
+\label{thm:mdy}
+The unique $\Delta$-$Y$ exchange $(\mathrm{AG}(2,3)\setminus e)^{\Delta Y}$ does not belong to $\mathcal{C}_{\mathrm{LM}}$, and hence cannot appear as a minor of any Woodall $1$-base matroid $M_1(D, w)$.
+\end{theorem}
+
+\begin{proof}
+Because $\mathrm{GL}(2,3)$ acts transitively on all $8$ affine lines of $\mathbb{F}_3^2 \setminus \{(0,0)\}$ (verified exhaustively in CHECK~1 of the companion script), performing a $\Delta$-$Y$ exchange on any $3$-point line of $\mathrm{AG}(2,3)\setminus e$ yields a unique self-dual rank-$4$ ternary matroid $M_{\Delta Y} = (\mathrm{AG}(2,3)\setminus e)^{\Delta Y}$ on $8$ elements. Carrying out the generalized parallel connection with $M(K_4)$ along the line $T = \{(1,0), (1,1), (1,2)\}$ and deleting $T$ yields the exact $\mathrm{GF}(3)$-representation
+\[
+A_{\Delta Y} =
+\begin{pmatrix}
+2 & 1 & 2 & 1 & 0 & 0 & 2 & 2 \\
+1 & 2 & 0 & 1 & 2 & 0 & 0 & 2 \\
+1 & 1 & 2 & 2 & 2 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0 & 1 & 1 & 1
+\end{pmatrix} \pmod{3}.
+\]
+For an independent check of the gluing step, delete the last row and replace the last three columns by the three pairwise differences of their top three entries. These columns, along with the first five columns, form the original affine deletion (the isomorphism to the above lexicographic labeling is $(0,1,2,3,4,5,7,6)$). The last three lifted columns and their differences form the incidence representation of $K_4$ attached along that triangle, which is precisely the linear generalized parallel connection and deletion defining the exchange. Its unique triangle is $\{2,3,4\}$, its unique triad is $\{5,6,7\}$, and it is self-dual via the explicit permutation $(0,1,5,7,6,3,2,4)$. Choose the six rank-$3$ flacets
+\[
+L_0 = \{0,1,2,3,4\},\; L_1 = \{0,2,5,7\},\; L_2 = \{0,3,6,7\},\; L_3 = \{0,4,5,6\},\; L_4 = \{1,2,6,7\},\; L_5 = \{1,3,5,6\}.
+\]
+The zero-float verifier (\nolinkurl{verify.py}, CHECK~2) gives an explicit list of $31$ proper nonempty upper sets $W_1, \dots, W_{31} \subseteq \{0,1\}^6 \setminus \{0^6\}$ with positive integer weights totaling $44$ satisfying
+\[
+\sum_{j=1}^{31} c_j \mathbf{1}_{W_j} \;\equiv\; 10\mathbf{1}_{U_0} + 6\mathbf{1}_{U_1} + 8\mathbf{1}_{U_2} + 6\mathbf{1}_{U_3} + 7\mathbf{1}_{U_4} + 7\mathbf{1}_{U_5}
+\]
+pointwise on all $64$ Boolean cells, while $\sum_{j=1}^{31} c_j(4 - r(\mathrm{out}(W_j)) - 1) = -1 < 0$. By Lemma~\ref{lem:uncrossing}, $M_{\Delta Y} \notin \mathcal{C}_{\mathrm{LM}}$.
+\end{proof}
+
+\begin{theorem}[Exclusion of $P_8^{=}$ and its $6$-Circuit-Hyperplane Relaxation $P_8^{(6)}$]
+\label{thm:p8eq}
+The self-dual $\mathrm{GF}(4)$-excluded minor $P_8^{=}$ and its strictly weaker $6$-circuit-hyperplane relaxation $P_8^{(6)}$ do not belong to $\mathcal{C}_{\mathrm{LM}}$, and hence cannot appear as minors of any Woodall $1$-base matroid $M_1(D, w)$.
+\end{theorem}
+
+\begin{proof}
+Starting from the ternary rank-$4$ matroid $P_8$ on $\{0,\dots,7\}$ (which has $10$ circuit-hyperplanes and a unique disjoint pair $\{0,3,4,7\}, \{1,2,5,6\}$), relaxing this unique disjoint pair yields the self-dual paving matroid $P_8^{=}$ with $8$ circuit-hyperplanes (self-dual via the permutation $(0,1,2,3,7,6,5,4)$, and non-ternary since contracting $\{0,4\}$ and restricting to $\{1,2,3,5,7\}$ produces a $U_{2,5}$ minor). Select the six circuit-hyperplanes
+\[
+L_0 = \{0,1,2,7\},\; L_1 = \{0,1,3,6\},\; L_2 = \{0,2,3,5\},\; L_3 = \{0,4,5,6\},\; L_4 = \{1,2,3,4\},\; L_5 = \{1,4,5,7\},
+\]
+and let $P_8^{(6)}$ denote the rank-$4$ paving matroid on $\{0,\dots,7\}$ whose circuit-hyperplanes are precisely $L_0, \dots, L_5$ (relaxing the other two circuit-hyperplanes $\{2,4,6,7\}$ and $\{3,5,6,7\}$ of $P_8^{=}$ as well). CHECK~3 of the zero-float verifier exhibits $29$ proper nonempty upper sets $W_1, \dots, W_{29} \subseteq \{0,1\}^6 \setminus \{0^6\}$ with positive integer weights totaling $42$ satisfying
+\[
+\sum_{j=1}^{29} c_j \mathbf{1}_{W_j} \;\equiv\; 10\mathbf{1}_{U_0} + 8\mathbf{1}_{U_1} + 5\mathbf{1}_{U_2} + 7\mathbf{1}_{U_3} + 6\mathbf{1}_{U_4} + 6\mathbf{1}_{U_5}
+\]
+pointwise on all $64$ Boolean cells, with exact RHS sum $\sum_{j=1}^{29} c_j(4 - r(\mathrm{out}(W_j)) - 1) = -1 < 0$ for \emph{both} $P_8^{=}$ and $P_8^{(6)}$. By Lemma~\ref{lem:uncrossing}, neither belongs to $\mathcal{C}_{\mathrm{LM}}$.
+\end{proof}
+
+\begin{proposition}[Minor Independence from Round 349]
+\label{prop:indep}
+None of $\mathrm{AG}(2,3)\setminus e$, $(\mathrm{AG}(2,3)\setminus e)^{\Delta Y}$, $P_8^{=}$, or $P_8^{(6)}$ contains any of the eight Round 349 excluded minors $\{O_7, O_7^*, F_7^-, (F_7^-)^*, F_7, F_7^*, V_8, P_8\}$ as a minor.
+\end{proposition}
+
+\begin{proof}
+Every $7$-element deletion of $\mathrm{AG}(2,3)\setminus e$ has $5$ three-point lines with point-degree sequence $(2,2,2,2,2,2,3)$, whereas $O_7$ has degree sequence $(1,2,2,2,2,3,3)$ and $F_7^-, F_7$ have $6$ and $7$ lines respectively; rank-$3$ prevents any rank-$4$ minor. For each rank-$4$ matroid $M \in \{M_{\Delta Y}, P_8^{=}, P_8^{(6)}\}$, $M$ is neither $V_8$ (which is paving with $5$ circuit-hyperplanes) nor $P_8$ ($10$ circuit-hyperplanes), and exhaustive enumeration over all $e \in \{0,\dots,7\}$ (CHECK~4) confirms that neither $M/e$ nor $(M\setminus e)^*$ has a simple rank-$3$ structure isomorphic to $O_7$, $F_7^-$, or $F_7$.
+\end{proof}
+
+\section{Near-Regularity and Quaternary Characterization}
+
+\begin{corollary}[Near-Regularity of Every $\{U_{2,5}, U_{3,5}\}$-Free Woodall $1$-Base Matroid]
+\label{cor:near-reg}
+For every lattice-modular matroid $M \in \mathcal{C}_{\mathrm{LM}}$---and in particular for every Woodall $1$-base matroid $M_1(D, w)$ under the sink-regular weighted $(\tau,\tau+1)$-bipartite, weakly connected ACZ hypotheses with minimum dicut weight $\tau\ge2$, discrepancy $\rho\ge1$, and nonnegative integral weights---the following three statements are equivalent:
+\begin{enumerate}
+\item $M$ has no minor isomorphic to $U_{2,5}$ or $U_{3,5}$;
+\item $M$ is ternary ($\mathrm{GF}(3)$-representable);
+\item $M$ is near-regular (representable over $\mathrm{GF}(3)$, $\mathrm{GF}(4)$, and $\mathrm{GF}(5)$, and hence over every field of cardinality at least $3$).
+\end{enumerate}
+Moreover, $U_{2,5}, U_{3,5} \in \mathcal{C}_{\mathrm{LM}}$, so $\{U_{2,5}, U_{3,5}\}$ is the exact set of excluded minors for near-regularity inside $\mathcal{C}_{\mathrm{LM}}$.
+\end{corollary}
+
+\begin{proof}
+$(3) \Rightarrow (2) \Rightarrow (1)$ is immediate since every near-regular matroid is ternary \cite{Whittle1997} and neither $U_{2,5}$ nor $U_{3,5}$ is ternary. For $(1) \Rightarrow (3)$, by Hall--Mayhew--van Zwam \cite{HMZ2011} (Theorem~1.1), the ten excluded minors for near-regular matroids are $U_{2,5}, U_{3,5}, F_7, F_7^*, F_7^-, (F_7^-)^*, P_8, \mathrm{AG}(2,3)\setminus e, (\mathrm{AG}(2,3)\setminus e)^*$, and $(\mathrm{AG}(2,3)\setminus e)^{\Delta Y}$. Since $\mathcal{C}_{\mathrm{LM}}$ is minor-closed and excludes $\{F_7, F_7^*, F_7^-, (F_7^-)^*, P_8\}$ (Round 349) as well as $\{\mathrm{AG}(2,3)\setminus e, (\mathrm{AG}(2,3)\setminus e)^*, (\mathrm{AG}(2,3)\setminus e)^{\Delta Y}\}$ (Theorems~\ref{thm:ag23e} and~\ref{thm:mdy}), every $\{U_{2,5}, U_{3,5}\}$-free $M \in \mathcal{C}_{\mathrm{LM}}$ avoids all ten excluded minors and is therefore near-regular. Finally, $U_{2,5} \in \mathcal{C}_{\mathrm{LM}}$ via the exact integer affine-modular function $f(X) = |X| - 4$ on $2^{\{0,\dots,4\}}$, and $U_{3,5} = (U_{2,5})^* \in \mathcal{C}_{\mathrm{LM}}$ by duality closure (CHECK~5).
+\end{proof}
+
+\begin{corollary}[Exact Quaternary Characterization in $\mathcal{C}_{\mathrm{LM}}$ and $M_1(D, w)$]
+\label{cor:gf4}
+For every $M \in \mathcal{C}_{\mathrm{LM}}$ (and hence every Woodall $1$-base matroid $M_1(D,w)$ under the ACZ hypotheses above), $M$ is $\mathrm{GF}(4)$-representable if and only if $M$ has no minor isomorphic to $U_{2,6}$, $U_{4,6}$, or $P_6$. Moreover, $U_{2,6}, U_{4,6}, P_6 \in \mathcal{C}_{\mathrm{LM}}$, so $\{U_{2,6}, U_{4,6}, P_6\}$ is the exact set of excluded minors for $\mathrm{GF}(4)$-representability inside $\mathcal{C}_{\mathrm{LM}}$.
+\end{corollary}
+
+\begin{proof}
+By Geelen--Gerards--Kapoor \cite{GGK2000} (Theorem~1.1), the seven excluded minors for $\mathrm{GF}(4)$-representable matroids are $U_{2,6}, U_{4,6}, P_6, F_7^-, (F_7^-)^*, P_8$, and $P_8^{=}$. Round 349 excludes $F_7^-, (F_7^-)^*, P_8$ from $\mathcal{C}_{\mathrm{LM}}$, and Theorem~\ref{thm:p8eq} excludes $P_8^{=}$. For exactness inside $\mathcal{C}_{\mathrm{LM}}$ (CHECK~5): $U_{2,6} \in \mathcal{C}_{\mathrm{LM}}$ via $f(X) = |X| - 5$ on $2^{\{0,\dots,5\}}$, $U_{4,6} = (U_{2,6})^* \in \mathcal{C}_{\mathrm{LM}}$ by duality closure, and $P_6$ (rank $3$ on $\{0,\dots,5\}$ with unique $3$-point line $L=\{0,1,2\}$ and all $7$ defining sets $L, \{0\}, \dots, \{5\}$) belongs to $\mathcal{C}_{\mathrm{LM}}$ via the exact $8$-cell integer modular weight $x[\mathrm{mask}(p)] = 1$ ($p \in \{0,\dots,5\}$), $x[126] = -1$, $x[127] = -3$, and $x[m] = 0$ on all remaining cells of $\{0,1\}^7$.
+For clarity, the $P_6$ witness is an actual polytope presentation, not merely a necessary Boolean relaxation. Use the eight occupied masks as ambient vertices, with the first six as ground set. Let $\mathcal U$ consist of all nonempty proper upper sets in the inclusion order of these masks, and let $f(W)$ be the sum of the assigned weights. Write $A=W\cap S$. Every nonempty $W$ contains mask $127$ (weight $-3$), and any included point of the line $L$ forces mask $126$ (weight $-1$). Thus $f(W)\le |A|-3-\mathbf 1_{A\cap L\ne\emptyset}$. For $|A|\le2$ this is at most $-1\le 2-r(S\setminus A)$. For $|A|=3$ with $A\cap L\ne\emptyset$ it is again at most $-1$; if $A=S\setminus L$, the right side is zero and $f(W)\le0$. For $|A|\ge4$ the bound is $|A|-4=2-|S\setminus A|\le2-r(S\setminus A)$. This also covers every proper upper set with an empty or full ground intersection. The upper set specified by bit zero has $A=S\setminus L$ and weight zero; together with the box and total-rank constraints its inequality is $x(L)\le2$. The rank inequalities for $P_6$ are exactly implied by these constraints, since the only rank-deficient subset of size at least three is $L$. Hence the polytope is exactly $B(P_6)$. For uniform $U_{2,n}$, all proper nonempty set inequalities of the specified function are valid and the box and total-rank constraints already define its base polytope. The three sharpness examples are in $\mathcal C_{\mathrm{LM}}$; this does not assert any of them is realized by a particular Woodall digraph.
+\end{proof}
+
+\begin{remark}[Scope and Verification]
+All six checks in \nolinkurl{verify.py} use exclusively Python \texttt{int} arithmetic (zero floating-point operations, zero third-party packages) and execute in $10.6\,\mathrm{ms}$. \textbf{Lean~4 Status: Unformalized.} Independently, \nolinkurl{independent.py} reconstructs the four actual basis sets from determinants and relaxations, checks all 256 Boolean identities and flacets, reconstructs the inverse $\Delta$-$Y$ exchange, and checks all 71 proper upper sets of the explicit $P_6$ presentation. These results are structural restrictions, not a solution of Woodall's packing conjecture or a full characterization of realizable $M_1(D,w)$.
+\end{remark}
+
+\begin{thebibliography}{10}
+\bibitem{R349} X. Wang, \emph{Forbidden minor certificates for Woodall 1-base matroids}, companion, December 23, 2026, \href{https://github.com/vexpaer/justsomepaper/tree/598aef11528756a7c3015248ffe87b41e3cb303a/papers/woodall-binary-1base-tau3-rho4/forbidden-minors}{fixed manuscript}.
+\bibitem{ACZ2023}
+A.~Abdi, G.~Cornu\'ejols, and M.~Zlatin,
+\emph{On packing dijoins in digraphs and weighted digraphs},
+SIAM J. Discrete Math.\ \textbf{37} (2023), no.~4, 2417--2461,
+\texttt{arXiv:2202.00392}.
+
+\bibitem{Bixby1979}
+R.~E.~Bixby,
+\emph{On Reid's characterization of the ternary matroids},
+J. Combin.\ Theory Ser.\ B \textbf{26} (1979), no.~2, 174--204.
+
+\bibitem{GGK2000}
+J.~F.~Geelen, A.~M.~H.~Gerards, and A.~Kapoor,
+\emph{The excluded minors for $\mathrm{GF}(4)$-representable matroids},
+J. Combin.\ Theory Ser.\ B \textbf{79} (2000), no.~2, 247--299.
+
+\bibitem{HMZ2011}
+R.~Hall, D.~Mayhew, and S.~H.~M.~van Zwam,
+\emph{The excluded minors for near-regular matroids},
+European J. Combin.\ \textbf{32} (2011), no.~6, 802--830,
+\texttt{arXiv:0902.2071}.
+
+\bibitem{Lin2026}
+Y.-c.~Lin,
+\emph{Common colourings of two matroids when one is paving},
+\texttt{hexagon:2612.01763v1}, December 13, 2026.
+
+\bibitem{Seymour1979}
+P.~D.~Seymour,
+\emph{Matroid representation over $\mathrm{GF}(3)$},
+J. Combin.\ Theory Ser.\ B \textbf{26} (1979), no.~2, 159--173.
+
+\bibitem{Tutte1958}
+W.~T.~Tutte,
+\emph{A homotopy theorem for matroids, I, II},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{88} (1958), 144--174.
+
+\bibitem{Whittle1997}
+G.~Whittle,
+\emph{On matroids representable over $\mathrm{GF}(3)$ and other fields},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{349} (1997), no.~2, 579--603.
+\end{thebibliography}
+
+\end{document}

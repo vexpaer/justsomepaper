@@ -1,3 +1,9 @@
+# O.W.L. reassessment — 2026-12-24
+
+**🥚 Pending (historical O/90 provisional).** The proof audit identified concrete gaps in the outer-root reduction, product-suppression argument, projection convention, scalar maximum, endpoint-uniform kernel, and Case 2 estimate. [Analytic repairs](analytic-repair.pdf) establish rigorous replacements for these steps. The full contour, local-stability and interval-certificate closure and priority are still under audit. A later all-degree claim was posted December 18 (see [PRIORITY](PRIORITY.md)). This does not erase the original December 8 evidence but excludes a defensible current O assessment until the remaining proof is independently established. Preserve the full research route and historical assessment below.
+
+---
+
 # O.W.L. independent reassessment (v1.3)
 
 **🐦‍🔥 **O** / 90 — provisional · 2026-12-12**

@@ -22,15 +22,15 @@
 
 \title{\textbf{An Explicit Asymptotic Resolution of Borcea's $p=1$ Mean Deviation Conjecture}}
 \author{Ximing Wang}
-\date{December 8, 2026}
+\date{December 8, 2026; audit revision December 24, 2026}
 
 \begin{document}
 \maketitle
-
+\begin{center}\fbox{\parbox{0.92\linewidth}{\textbf{Audit status (December 24):} This preserves the December 8 asymptotic claim and its research route. The companion \href{https://github.com/vexpaer/justsomepaper/blob/main/papers/borcea-p1-asymptotic-mean-deviation/analytic-repair.pdf}{Analytic Repairs} establishes rigorous replacements for several gaps. The overall proof remains under audit; the remaining contour estimates, near-unit-root stability and interval certificate semantics have not yet been independently justified end to end. No unconditional resolution or proof priority is certified here. Zhang's later all-degree claim \cite{Zha26c} appeared December 18.}}\end{center}
 \begin{abstract}
-For a complex polynomial $P(z) = \prod_{j=1}^n (z - z_j)$ of degree $n \ge 2$, define its $p$-variance ($1 \le p < \infty$) by $\sigma_p(P) := \inf_{w \in \C} \bigl(\frac{1}{n}\sum_{j=1}^n |z_j - w|^p\bigr)^{1/p}$ and $\sigma_\infty(P) := \inf_{w \in \C} \max_{1 \le j \le n} |z_j - w|$. Borcea's $p$-variance conjectures (Khavinson--Pereira--Putinar--Saff--Shimorin, 2011) assert that for every zero $a$ of $P$, there exists a critical point $\zeta$ of $P$ satisfying $|a - \zeta| \le \sigma_p(P)$. By monotonicity of normalized $\ell^p$-norms, the mean deviation case $p=1$ is the strongest member of the entire family ($1 \le p \le \infty$). While Sendov's conjecture ($p=\infty$) and Borcea's quadratic variance conjecture ($p=2$) have been resolved, the case $p=1$ has remained completely open for all $n \ge 4$, including asymptotically for large $n$.
+For a complex polynomial $P(z) = \prod_{j=1}^n (z - z_j)$ of degree $n \ge 2$, define its $p$-variance ($1 \le p < \infty$) by $\sigma_p(P) := \inf_{w \in \C} \bigl(\frac{1}{n}\sum_{j=1}^n |z_j - w|^p\bigr)^{1/p}$ and $\sigma_\infty(P) := \inf_{w \in \C} \max_{1 \le j \le n} |z_j - w|$. Borcea's $p$-variance conjectures (Khavinson--Pereira--Putinar--Saff--Shimorin, 2011) assert that for every zero $a$ of $P$, there exists a critical point $\zeta$ of $P$ satisfying $|a - \zeta| \le \sigma_p(P)$. By monotonicity of normalized $\ell^p$-norms, the mean deviation case $p=1$ is the strongest member of the entire family ($1 \le p \le \infty$). While Sendov's conjecture ($p=\infty$) and Borcea's quadratic variance conjecture ($p=2$) have been resolved, the case $p=1$ remained open at the time of the original December 8 manuscript; Zhang subsequently posted an all-degree proof claim \cite{Zha26c}.
 
-We prove that Borcea's $p=1$ mean deviation conjecture holds for all complex polynomials of degree $n \ge N_0 := 10^{3500}$. By $\ell^p$-norm monotonicity, this simultaneously establishes Borcea's $p$-variance conjecture for all $1 \le p \le \infty$ and all $n \ge 10^{3500}$, resolving the previously open asymptotic regime $p \in [1, 2)$ and tightening the explicit asymptotic threshold for Sendov's conjecture ($p=\infty$) from $10^{200000}$ to $10^{3500}$. Our proof replaces the Hilbert-space centroid and Schoenberg $L^2$ majorization (which fail in $L^1$) by Malamud--Pereira $L^1$ convex majorization around the geometric median $b$, combined with exact variance-sharpened AM--GM decay, a scale-invariant Path~1 / Path~2 dichotomy, quadratic AM--GM and $L^1$ second-moment inequalities, two-sided integration by parts near $r_1 \to 0^+$, and an IEEE-754 hardware directed-rounding (\texttt{FE\_UPWARD}) C99 interval-arithmetic certification across the compact intermediate range $r_1 \in [0.0005, 40]$. No Lean formalization is claimed; all analytic inequalities and hardware-rounded certificates are fully self-contained and reproducible.
+The December 8 manuscript proposed a proof for all degrees $n\ge 10^{3500}$ using geometric-median majorization, product suppression, integration by parts and directed-rounding interval arithmetic. This revision corrects several analytic steps; the full closure is still a claim awaiting independent audit. The companion supplement proves the outer-root reduction, quadratic median-product suppression, small-offset moment and uniform kernel estimates, and the scalar logarithmic bound without relying on numerical sampling.
 \end{abstract}
 
 \section{Introduction and Main Result}
@@ -48,9 +48,9 @@ The case $p=1$ is called the \emph{mean deviation} of the zero set of $P$; any m
 \emph{For every complex polynomial $P$ of degree $n \ge 2$, every $p \in [1, \infty]$, and every zero $a$ of $P$, there exists a critical point $\zeta$ of $P$ such that $|a - \zeta| \le \sigma_p(P)$.}
 \medskip
 
-Since $\sigma_1(P) \le \sigma_p(P) \le \sigma_q(P) \le \sigma_\infty(P)$ for $1 \le p \le q \le \infty$, the case $p=1$ is the strongest statement in the family, while $p=\infty$ is Sendov's conjecture. Recent breakthroughs settled $p=\infty$ (Tao \cite{Tao22} asymptotically, Mazur \cite{Maz26} and Tao \cite{Tao26} for all $n \ge 2$, and Zhang \cite{Zha26b} with explicit Sendov threshold $n \ge 10^{200000}$) and $p=2$ (Zhang \cite{Zha26a} and Bouthat--Fallat \cite{BF26} for all $n \ge 2$). In contrast, for $p=1$ only $n \le 3$ was previously known \cite{KPPSS11}, and the conjecture remained open for all $n \ge 4$, including asymptotically for large $n$ (and for all $1 \le p < 2$).
+Since $\sigma_1(P) \le \sigma_p(P) \le \sigma_q(P) \le \sigma_\infty(P)$ for $1 \le p \le q \le \infty$, the case $p=1$ is the strongest statement in the family, while $p=\infty$ is Sendov's conjecture. Recent breakthroughs settled $p=\infty$ (Tao \cite{Tao22} asymptotically, Mazur \cite{Maz26} and Tao \cite{Tao26} for all $n \ge 2$, and Zhang \cite{Zha26b} with explicit Sendov threshold $n \ge 10^{200000}$) and $p=2$ (Zhang \cite{Zha26a} and Bouthat--Fallat \cite{BF26} for all $n \ge 2$). In contrast, for $p=1$ only $n \le 3$ was previously known \cite{KPPSS11}, at the time of the original manuscript. Zhang's December 18 all-degree claim \cite{Zha26c} is subsequent; its full proof and historical priority are not certified by the present audit.
 
-\begin{theorem}[Main Theorem: Asymptotic Borcea $p=1$ Conjecture]\label{thm:main}
+\begin{theorem}[Original main claim (under audit): Asymptotic Borcea $p=1$ Conjecture]\label{thm:main}
 Let $P \in \C[z]$ be any complex polynomial of degree $n \ge N_0 := 10^{3500}$. Then for every zero $a$ of $P$, there exists a critical point $\zeta$ of $P$ such that
 \[
 |a - \zeta| \le \sigma_1(P).
@@ -72,9 +72,9 @@ Suppose for contradiction that Theorem~\ref{thm:main} fails for a polynomial $P$
 \[
 P(z) = (z - a)\prod_{j=2}^n (z - z_j), \quad \sum_{j=1}^n z_j = \sum_{k=1}^m \zeta_k = 0, \quad \sum_{j=1}^n |z_j - b| = n, \quad |a - \zeta_k| > 1 \;\; (1 \le k \le m),
 \]
-where $b \in \C$ is a geometric median of $\{z_1, \dots, z_n\}$ and $z_1 := a \ge 0$. Set
+where $b \in \C$ is a geometric median of $\{z_1, \dots, z_n\}$ and $z_1 := a \ge 0$. Set The case $a=b$ is impossible by (a): every critical point would be farther than $1$ from $b$, contrary to majorization.
 \[
-\rho := |b|, \qquad c := a - b, \qquad r_1 := |c|, \qquad \hat{c} := \frac{c}{r_1}, \qquad \alpha := \RePart(\hat{c}\, a) = r_1 + \RePart(\hat{c}\, b),
+\rho := |b|, \qquad c := a - b, \qquad r_1 := |c|, \qquad \hat{c} := \frac{\overline{c}}{r_1}, \qquad \alpha := \RePart(\hat{c}\, a) = r_1 + \RePart(\hat{c}\, b),
 \]
 \[
 \varepsilon_b := 1 - (r_1 - \alpha) = 1 + \RePart(\hat{c}\, b) \in [0, 2], \qquad q_k := \frac{1}{a - \zeta_k} \in \D, \qquad \mu := \frac{1}{m}\sum_{k=1}^m q_k, \qquad s := \frac{1}{m}\sum_{k=1}^m |q_k|^2 < 1,
@@ -82,12 +82,12 @@ where $b \in \C$ is a geometric median of $\{z_1, \dots, z_n\}$ and $z_1 := a \g
 and $v := s - |\mu|^2 \ge 0$, $Z := m c \mu = Z_1 + i Z_2$, $\Gamma := m c^2 \mu_2 := \sum_{k=1}^m c^2 q_k^2$.
 
 \begin{lemma}[Malamud--Pereira $L^1$ Majorization and Basic Geometry]\label{lem:basic}
-For every normalized counterexample of degree $n = m+1 \ge 2$:
+For every normalized counterexample of degree $n = m+1 \ge N_0$:
 \begin{enumerate}
 \item[(a)] $\frac{1}{m}\sum_{k=1}^m |\zeta_k - b| \le \frac{1}{n}\sum_{j=1}^n |z_j - b| = 1$, and $\rho = |b| = \bigl|\frac{1}{n}\sum_{j=1}^n (b - z_j)\bigr| \le 1$.
-\item[(b)] (Exact Walsh Two-Circle) $r_1 \le n/2$.
+\item[(b)] (Outer-root reduction) $r_1 \le n/2$.
 \item[(c)] (Exact Mean Reciprocal Identity) $|\mu - a| \le 2 r_1$.
-\item[(d)] (Geometric Feasibility) $s \ge (r_1 + 1)^{-2}$; for $r_1 > 1$, $s \le (r_1 + 2)/r_1^2$; for $r_1 \le 1$, $\alpha > 0$ (Theorem~29) and $1 - s \le \frac{2 r_1 \alpha}{1 - r_1}$ (Theorem~16b).
+\item[(d)] (Geometric Feasibility) $s \ge (r_1 + 1)^{-2}$; for $r_1 > 1$, $s \le (r_1 + 2)/r_1^2$; for $r_1 \le 1$, $\alpha > 0$ (Theorem~29) and, for $r_1<1$, $1 - s \le \frac{2 r_1 \alpha}{1 - r_1}$ (Theorem~16b).
 \item[(e)] (Identity E7) Defining $F(t) := \prod_{k=1}^m (1 - c t q_k) = P'(a - c t)/P'(a)$ for $t \in [0, 1]$,
 \begin{equation}\label{eq:E7}
 \int_0^1 F(t)\,dt = -\frac{P(b)}{c P'(a)}, \qquad
@@ -98,11 +98,11 @@ For every normalized counterexample of degree $n = m+1 \ge 2$:
 \end{lemma}
 \begin{proof}
 (a) By the Malamud--Pereira theorem \cite{Per03,Mal05}, the vector of critical points $(\zeta_k)$ is majorized by $(z_j)$ via a doubly stochastic matrix; since $z \mapsto |z - b|$ is convex, $\frac{1}{m}\sum |\zeta_k - b| \le \frac{1}{n}\sum |z_j - b| = 1$.
-(b) By Walsh's two-circle theorem applied to the disk $D(b, R)$ containing a majority of zeros, $|a - b| > n/2$ would force a critical point inside $D(a, 1)$ since $\sum_{j=2}^n |z_j - b| = n - r_1 < n/2$.
+(b) Theorem 1 of \cite{Repair24} proves that if $n\ge2000$ and $r_1>n/2$, then $P'$ has a zero within distance one of $a$, by a disk fixed point or a quadratic Rouch\'e argument. It does not require the earlier unverified disjoint-circle assumption.
 (c) Writing $w_k := a - \zeta_k$ ($|w_k| > 1$, $\frac{1}{m}\sum w_k = a$), we have $\mu - a = \frac{1}{m}\sum \bar{w}_k(|w_k|^{-2} - 1)$, whence $|\mu - a| \le \frac{1}{m}\sum (|w_k| - |w_k|^{-1}) \le \frac{2}{m}\sum (|w_k| - 1) \le \frac{2}{m}\sum (|\zeta_k - b| + r_1 - 1) \le 2 r_1$.
-(d) Cauchy--Schwarz on $1 = \frac{1}{m}\sum q_k w_k$ gives $s^{-1} \le (\frac{1}{m}\sum |w_k|)^2 \le (1 + r_1)^2$. For $r_1 > 1$, $|w_k| \ge \max(1, r_1 - |\zeta_k - b|)$ yields $s \le (r_1+2)/r_1^2$. For $r_1 \le 1$, $|u_k + r_1|^2 - (1 + r_1 x_k)^2 = (|u_k|^2 - 1)(1 - r_1^2) + r_1^2 y_k^2 \ge 0$ for $u_k = \hat{c}(\zeta_k - a)$ forces $\alpha > 0$.
+(d) Put $w=\hat c(a-\zeta)$ and $r=r_1$, $R=|w|>1$. We have $\mathbb E|w-r|\le1$. Jensen gives $s=\mathbb E R^{-2}\ge(\mathbb E R)^{-2}\ge(1+r)^{-2}$. For $r>1$, $(R^{-2}-r^{-2})\le (r+1)|w-r|/r^2$, giving the upper bound. For $r\le1$, radial projection gives $|w-r|\ge1-r\Re w+(1-r)(R-1)$; averaging yields $\alpha>0$ for $r<1$, and at $r=1$, equality with $\alpha=0$ would force every radial direction to equal the positive real direction, contradicting $\alpha=0$. The same inequality and $1-R^{-2}\le2(R-1)$ give the stated bound when $r<1$. Also $\Re(c\mu)\ge r\alpha(1-2r/(1-r))$ by $|1/w-\bar w|\le2(R-1)$.
 (e) Integrating $P'(a - c t)$ over $t \in [0, 1]$ gives $P(a) - P(b) = c P'(a) \int_0^1 F(t)\,dt$; since $P(a)=0$, $|P(b)| = r_1 \prod_{j=2}^n |b - z_j| \le r_1 (\frac{n - r_1}{m})^m$ by AM--GM, and $|P'(a)| = n \prod_{k=1}^m |q_k|^{-1} \ge n s^{-m/2}$.
-(f) Follows from the exact variance-constrained AM--GM maximization of $\prod_{k=1}^m d_k$ subject to $\sum d_k \le m$ and $\sum (d_k - 1)^2 \ge m \rho^2$ (verified in \texttt{verify/}).
+(f) Theorem 2 of \cite{Repair24} gives the stronger factor $e\exp(-9t^2/128)$ for $t=\rho\sqrt{m-1}\ge2$, because geometric-median stationarity at the zeros implies $n\rho\le 2\sum_j(1-|z_j-b|)_+$. Applying the exact scalar logarithmic bound to the products with one root omitted gives the claimed bounds, including $s^{m/2}$. The earlier unsupported critical-radius variance inequality is not needed.
 \end{proof}
 
 \section{Analytic Closure of the Two Extreme Regimes}
@@ -111,7 +111,7 @@ For every normalized counterexample of degree $n = m+1 \ge 2$:
 For $r_1 \ge 40$ and $m \ge 5 \times 10^7$, let $c = r_1$ (rotating $\hat{c}=1$). For any $\lambda \in (0, 1)$, Jensen's inequality and Lagrange multipliers on $\frac{1}{m}\sum |w_k - r_1| \le 1$ bound $\frac{1}{m}\sum \log|1 - r_1 t q_k|$ uniformly away from $0$ on $t \in [\tau_1, 1]$, while $s \le (r_1+2)/r_1^2 \le 42/1600$ forces $r_1^2 s \le 1 + 2/r_1 \le 1.05$ and $\RePart(c\mu) \ge \frac{r_1 - 1}{2 r_1}\varepsilon_b$ (Theorem~16c). Combining Path~1 (for $\RePart(c\mu) \ge L_{\mathrm{sp}}$) and Path~2 (complex Gaussian + 2-step IBP for $\RePart(c\mu) < L_{\mathrm{sp}}$, where $\varepsilon_b = O(m^{-1/2})$ forces $\RePart(c^2 \mu_2) \ge 0.90 r_1^2 s$) eliminates all $r_1 \in [40, n/2]$ for all $m \ge 5 \times 10^7$ (verified in \texttt{verify/test\_t27\_low\_r1.py}: at $r_1 = 40$, $\lambda = 0.25$, band ceiling $\le 0.000$, $B_1 = 0.010$, $B_2 = 0.471 < 1$, monotonically improving as $r_1$ and $m$ increase).
 
 \subsection{Regime 0: Small Offset $r_1 \in (0, 0.0005]$ (Theorems~52, 53, 54)}
-We now prove four elementary closed-form inequalities that completely eliminate $r_1 \in (0, 0.0005]$ for all $n \ge N_0 = 10^{3500}$.
+The following proposed closure uses four closed-form inequalities to eliminate $r_1 \in (0, 0.0005]$ for all $n \ge N_0 = 10^{3500}$.
 
 \begin{lemma}[Theorem~52: $L^1$ Second-Moment Lower Bound]\label{lem:t52}
 For all $r_1 \in (0, 0.5)$ and all $n \ge 2$, writing $c q_k = x_k + i y_k$:
@@ -140,7 +140,7 @@ Consequently, for every normalized counterexample with $r_1 \in (0, 0.0005]$ (wh
 \end{equation}
 \end{lemma}
 \begin{proof}
-For fixed $d \ge 0$, $f(d, x) := \frac{1}{2}\log(d^2 - 2 r_1 x + r_1^2) - (d - 1) + r_1 x$ has $\partial_x f = r_1(1 - (d^2 - 2 r_1 x + r_1^2)^{-1})$, which attains its maximum over $x \in [-d, d]$ at the endpoints $x = \pm d$. Maximizing $f(d, -d) = \log(d+r_1) - (1+r_1)d + 1$ gives $r_1(1+r_1) - \log(1+r_1) < c_+(r_1) r_1^2$, and maximizing $f(d, +d) = \log|d-r_1| - (1-r_1)d + 1$ at $d = (1-r_1)^{-1} + r_1$ gives $c_+(r_1) r_1^2$. Summing over $w_j = z_j - b$ ($j = 2, \dots, n$) with $\sum_{j=2}^n |w_j| = n - r_1$ and $\sum_{j=2}^n \RePart(\hat{c} w_j) = -n(\alpha - r_1) - r_1$, and using $\ln n \le \ln |P'(a)| = \sum_{j=2}^n \log|c - w_j|$, yields \eqref{eq:t53}.
+The scalar maximum is proved in Section 4 of \cite{Repair24}: the interior stationary point has value at most $r_1^2$ and the two endpoint maxima are compared explicitly; the second derivative in $x$ is negative. Its value is $c_+(r_1)r_1^2$, and $3/2\le c_+(r_1)\le3/2+r_1/[3(1-r_1)]$. Summing over $w_j=z_j-b$ for $j\ge2$ with $\sum_{j=2}^n|w_j|=n-r_1$, $\sum_{j=2}^n\Re(\hat c w_j)=-n(\alpha-r_1)-r_1$, and $\ln n\le\ln|P'(a)|$, gives \eqref{eq:t53}.
 \end{proof}
 
 \begin{lemma}[Sharp Theorem~21g for Small $r_1$]\label{lem:21g}
@@ -150,10 +150,10 @@ For all $r_1 \in (0, 0.0005]$ and all $t \in [0, 1]$,
 \]
 \end{lemma}
 \begin{proof}
-Take Lagrange multiplier $\lambda = t$ in $\log|1 - r_1 t/w| - t(|w - r_1| - 1)$ over $|w| \ge 1$. On $|w| = 1$ ($w = e^{i\theta}$), $\log|1 - r_1 t e^{-i\theta}| - t(|e^{i\theta} - r_1| - 1) = -\frac{1}{2} r_1^2 t[(1-t) + (2t-1)\cos^2\theta] + O(r_1^3)$, whose maximum over $\theta$ is $-\frac{1}{2} r_1^2 \min(t^2, t(1-t)) + O(r_1^3) \le -0.49 r_1^2 \min(t^2, t(1-t))$ for $r_1 \le 0.0005$ (verified across $|w| \ge 1$ in \texttt{verify/audit\_thm54.py} with worst ratio $-0.499882$).
+The uniform kernel lemma in Section 3 of \cite{Repair24} supplies the pointwise bound $-r_1^2\min(t^2,t(1-t))/(2(1+r_1)^2)$ for $\log|1-r_1t/w|-t(|w-r_1|-1)$, including both endpoints. Average using $\mathbb E|w-r_1|\le1$ and $1/(2(1+r_1)^2)>.4995$ for $r_1\le.0005$.
 \end{proof}
 
-\begin{theorem}[Theorem~54: Complete Closure of {$r_1 \in (0, 0.0005]$} for $n \ge 10^{3500}$]\label{thm:t54}
+\begin{theorem}[Theorem~54: Proposed Closure (remaining estimates under audit) of {$r_1 \in (0, 0.0005]$} for $n \ge 10^{3500}$]\label{thm:t54}
 No normalized counterexample exists with $r_1 \in (0, 0.0005]$ and $n \ge N_0 = 10^{3500}$.
 \end{theorem}
 \begin{proof}
@@ -171,7 +171,7 @@ Set $R := r_1 \sqrt{m}$ and $W(t) := -F'(t)/F(t) = \sum_{k=1}^m \frac{c q_k}{1 -
 \end{itemize}
 
 \medskip
-\noindent\textbf{Case 2 ($R \ge 80$ and $Z_1 < 0.10 R^2$).} By Theorem~36, $\alpha \le 0.12 r_1$, so $\rho \ge 0.88 r_1$ ($\rho\sqrt{m-1} \ge 70.4$, $|F(1)| \le 2.88 \times 10^{-4}$), and $1 - s \le 2.01 r_1 \alpha \le 10^{-7}$. Lemma~\ref{lem:t52} yields $\gamma_1 := \RePart(\Gamma)/R^2 \ge 0.599$ and $|\gamma_2| := |\ImPart(\Gamma)|/R^2 \le 0.897$, with $|\gamma| \le 1$. Since $\RePart(W_1) \ge 0.598 R^2$ and $|W_1| \ge |Z| - 1.001 R^2$, we always have $|W_1| \ge 0.50 |Z|$. Set $z := Z/R$:
+\noindent\textbf{Case 2 ($R \ge 80$ and $Z_1 < 0.10 R^2$).} By Theorem~36, $\alpha \le 0.12 r_1$, so $\rho \ge 0.88 r_1$ ($\rho\sqrt{m-1} \ge 70$, $|F(1)| \le e\exp(-9\cdot70^2/128)<10^{-100}$), and $1 - s \le 2.01 r_1 \alpha \le 10^{-7}$. Lemma~\ref{lem:t52} yields $\gamma_1 := \RePart(\Gamma)/R^2 \ge 0.599$ and $|\gamma_2| := |\ImPart(\Gamma)|/R^2 \le 0.897$, with $|\gamma| \le 1$. Since $Z_1\ge0$, $\gamma_1\ge .599$, and $|\gamma|\le1$, completing the square gives $|Z/R^2+\gamma|\ge .599|Z|/R^2$. Together with the remainder $0.000501R^2$ and $\Re W_1\ge .598R^2$, this gives $|W_1|\ge .50|Z|$ (split at $|Z|=1.196R^2$). Set $z := Z/R$:
 \begin{itemize}
 \item \emph{Subcase $|z| \ge 10$}: Exact 2-step IBP directly on $F(t)$ over $[0, 0.8]$ yields
 \[
@@ -223,13 +223,13 @@ $r_1 \in [22.0, 28.0]$ & \texttt{certify\_3du\_c} & $10^{13}$ & 130 & \textbf{0}
 $r_1 \in [28.0, 34.0]$ & \texttt{certify\_3du\_c} & $10^{13}$ & 183 & \textbf{0} \\
 $r_1 \in [34.0, 40.0]$ & \texttt{certify\_3du\_c} & $10^{13}$ & 227 & \textbf{0} \\
 $r_1 \in [40.0, n/2]$ & Theorem~27 (analytic) & $5\times 10^7$ & Analytic & \textbf{0} \\
-$r_1 > n/2$ & Walsh Two-Circle & $2$ & Analytic & \textbf{0} \\
+$r_1 > n/2$ & Outer-root reduction & $2$ & Analytic & \textbf{0} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \section{Proof of Theorem~\ref{thm:main}}
-Combining Lemma~\ref{lem:basic}(b) ($r_1 > n/2$), Regime~1 ($r_1 \in [40, n/2]$), the hardware-rounded certificates of Table~\ref{tab:cert} ($r_1 \in [0.0005, 40]$), and Theorem~\ref{thm:t54} ($r_1 \in (0, 0.0005]$), no normalized counterexample exists for any degree $n \ge 10^{3500}$. Hence every zero $a$ of $P$ has a critical point $\zeta$ within distance $\sigma_1(P)$. Monotonicity $\sigma_1(P) \le \sigma_p(P)$ immediately implies Borcea's $p$-variance conjecture for all $1 \le p \le \infty$ and all $n \ge 10^{3500}$. \hfill $\square$
+If the outstanding contour, local-stability and interval-certificate steps are verified, the combination of the four regimes would prove Theorem~\ref{thm:main}. This final implication remains under audit; the repaired local estimates do not by themselves certify the full theorem.
 
 \begin{thebibliography}{99}
 \bibitem{KPPSS11} D. Khavinson, R. Pereira, M. Putinar, E. B. Saff, and S. Shimorin, \emph{Borcea's variance conjectures on the critical points of polynomials}, Notions of Positivity and the Geometry of Polynomials, Trends in Mathematics, Springer (2011), 283--309; \href{https://arxiv.org/abs/1010.5167}{arXiv:1010.5167}.
@@ -241,5 +241,7 @@ Combining Lemma~\ref{lem:basic}(b) ($r_1 > n/2$), Regime~1 ($r_1 \in [40, n/2]$)
 \bibitem{Zha26a} T. Zhang, \emph{Borcea's 2-variance conjecture}, \href{https://arxiv.org/abs/2610.02035}{arXiv:2610.02035} (Oct. 2026).
 \bibitem{Zha26b} T. Zhang, \emph{Beyond Sendov's conjecture: the quadratic Tang--Zhang inequality}, \href{https://arxiv.org/abs/2609.19126}{arXiv:2609.19126} (Sep. 2026).
 \bibitem{BF26} L. Bouthat and S. Fallat, \emph{A proof of Borcea's quadratic variance conjecture}, \href{https://arxiv.org/abs/2610.12499}{arXiv:2610.12499} (Oct. 2026).
+\bibitem{Zha26c} T. Zhang, \emph{Borcea's variance conjecture for complex polynomials}, Hexagon 2612.04066v1, posted December 18, 2026, \url{https://hexagonmath.org/2612.04066v1}.
+\bibitem{Repair24} X. Wang, \emph{Analytic repairs and explicit geometric-median bounds for Borcea's mean-deviation approach}, companion supplement, December 24, 2026, \texttt{analytic-repair.tex}.
 \end{thebibliography}
 \end{document}

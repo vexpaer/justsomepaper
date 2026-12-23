@@ -1,3 +1,16 @@
+# Priority and prior work — current audit (2026-12-24)
+
+**Pending:** The December 8 public asymptotic claim predates the December 18 later full-range claim, but the correctness and priority of a complete proof remain unestablished. The new analytic repairs give explicit local results; originality of these scoped steps is not asserted against all prior literature.
+
+- Original public snapshot: [91e824fa69072b936d1edff4b1932caebfd85c03](https://github.com/vexpaer/justsomepaper/commit/91e824fa69072b936d1edff4b1932caebfd85c03), 2026-12-08 12:05:31 UTC.
+- [Lean release](https://github.com/vexpaer/justsomepaper/releases/tag/borcea-p1-asymptotic-mean-deviation-lean-v1.0.0), 2026-12-11 07:28:40 UTC.
+- [Zenodo v1.0.0](https://doi.org/10.5281/zenodo.25126306) created 2026-12-12 13:56:19 UTC, metadata publication date December 8.
+- [Teng Zhang, Borcea's variance conjecture for complex polynomials](https://hexagonmath.org/2612.04066v1), author date December 15, posted December 18. Claims all degrees, including p=1; the full 89-page proof has not been independently verified here. Section 10 includes a largest-root winding argument. The new supplement supplies a separate elementary quadratic perturbation for the asymptotic outer regime.
+- [Lluis Eriksson, December 10](https://airr.science/papers/ARR-2026-6G4VMGFC1Z9SVA3M/), structural cases and logarithmic bounds.
+- [New supplement](analytic-repair.pdf). No priority or full theorem certificate is issued pending the remaining proof audit. Historical priority report follows for traceability.
+
+---
+
 # Priority and Prior Work: Asymptotic Borcea $p=1$ Mean Deviation Conjecture
 
 **Assessment date**: 2026-12-08  

@@ -1,30 +1,14 @@
-# An Explicit Asymptotic Resolution of Borcea's $p=1$ Mean Deviation Conjecture
+# Asymptotic Borcea p=1 mean deviation conjecture — proof audit
 
-- **Main Theorem**: For every complex polynomial $P(z) = \prod_{j=1}^n (z - z_j)$ of degree $n \ge N_0 := 10^{3500}$ and every zero $a$ of $P$, there exists a critical point $\zeta$ of $P$ such that $|a - \zeta| \le \sigma_1(P) := \inf_{w \in \mathbb{C}} \frac{1}{n}\sum_{j=1}^n |z_j - w|$.
-- **Immediate Corollaries**: By $\ell^p$-norm monotonicity ($\sigma_1(P) \le \sigma_p(P) \le \sigma_\infty(P)$), this simultaneously resolves Borcea's $p$-variance conjecture for **all $1 \le p \le \infty$** and all $n \ge 10^{3500}$ (first asymptotic proof for $p \in [1, 2)$, and tightens the explicit asymptotic Sendov threshold from $10^{200000}$ to $10^{3500}$).
-- **Formalization Status**: **Expanded Lean 4.33.1 algebraic/geometric/complex-analytic core + automated Lean CI (zero `sorry`, standard axioms only).** The zero-dependency Lean 4.33.1 library in [`lean/`](lean/) (330 theorems/lemmas across 8 modules, 54 flagship theorems audited in [`lean/Audit.lean`](lean/Audit.lean), 0 `sorry`, 0 warnings, axioms strictly within `[propext, Classical.choice, Quot.sound]`, build log in [`lean/lake_build.log`](lean/lake_build.log), CI workflow [`.github/workflows/borcea-p1-asymptotic-mean-deviation-lean.yml`](../../.github/workflows/borcea-p1-asymptotic-mean-deviation-lean.yml)) formalizes the Malamud–Pereira $L^1$ majorization, Lemma 2.1(a/c/d/e) including Theorems 29 & 16b, Theorem 52 (imaginary second moment & $\operatorname{Re}(c^2 \mu_2)$ bounds), Theorem 41, the direct second-moment bound (`re2_dir`), Theorem 16c-Corollary, Theorem 27 ($r_1 \ge 40$) and Theorem 49 algebraic cores, Theorem 53 exact projected root sum & excess identity, exact rational bounds for $c_+(r_1)$ and Theorem 54 complex log-derivative $W(t)$ / Case 1a-B / Case 2 closure, the zero-gap 12-strip & 4-regime partition, and the unconditional $\sigma_1 \le \sigma_2 \le \sigma_\infty$ corollaries. The complex-analytic contour/logarithmic estimates and 12-strip C99 IEEE-754 `FE_UPWARD` interval-arithmetic replay remain in [`paper.tex`](paper.tex) and [`verify/`](verify/).
-- **Priority & Rating**: See [`PRIORITY.md`](PRIORITY.md) (🟡 provisional first asymptotic resolution found as of 2026-12-08) and [`RATING.md`](RATING.md) (provisional O.W.L. v1.3 grade: **O**, total 90).
+**Status (2026-12-24): Pending full proof and priority review.** The original December 8 claim for degrees n ≥ 10^3500 is preserved, with concrete mathematical repairs in the December 24 supplement. This is not withdrawal of that research route, and does not certify the full theorem.
 
-## Repository Contents
+## New verified mathematical steps
+- [Analytic Repairs (PDF)](analytic-repair.pdf) · [LaTeX](analytic-repair.tex): the outer-root regime n ≥ 2000, r > n/2 via a fixed point and quadratic Rouché; quadratic geometric-median product suppression; explicit reciprocal-moment bounds; a uniform sharp small-offset kernel at both endpoints; and the exact scalar logarithmic maximum.
+- [Corrected main manuscript](paper.tex): conjugate projection, zero-offset exclusion, repaired local inequalities and Case 2 ratio estimate. Remaining contour, near-unit-root and directed interval-certificate closure steps still need independent verification.
+- [Exact arithmetic replay](verify/check_analytic_repair.py): `python verify/check_analytic_repair.py`. The replay checks constants, not the full analytic argument.
 
-- [`paper.tex`](paper.tex) — Full LaTeX manuscript (compiles cleanly with `pdflatex`).
-- [`PRIORITY.md`](PRIORITY.md) — Multi-channel priority and literature audit (checked 2026-12-08).
-- [`RATING.md`](RATING.md) — Provisional O.W.L. v1.3 internal rating breakdown.
-- [`verify/verify_all.sh`](verify/verify_all.sh) — One-command full replay of all 15 verification checks.
-- [`verify/certify_bulk_c.c`](verify/certify_bulk_c.c), [`verify/certify_polar_c.c`](verify/certify_polar_c.c), [`verify/certify_3de_c.c`](verify/certify_3de_c.c), [`verify/certify_3du_c.c`](verify/certify_3du_c.c), [`verify/certify_c2_gauss.c`](verify/certify_c2_gauss.c) — Hardware IEEE-754 `FE_UPWARD` outward-rounded C99 interval certifiers.
-- [`verify/audit_thm54.py`](verify/audit_thm54.py), [`verify/test_t27_low_r1.py`](verify/test_t27_low_r1.py) — Analytic inequality audits for Theorem 54 ($r_1 \in (0, 0.0005]$) and Theorem 27 ($r_1 \in [40, n/2]$).
-
-## Reproducing the Full Verification (~110 seconds on a single CPU core)
-
-```bash
-cd papers/borcea-p1-asymptotic-mean-deviation/verify
-bash verify_all.sh
-```
-
-All 15 checks pass with `remaining=0` across every domain strip covering $r_1 \in (0, n/2]$ for all $n \ge 10^{3500}$. Note that because `FE_UPWARD` is active in `certify_3de_c.c`, `printf("%.2f", 0.0005)` displays the rounded label `0.01` in stdout even though the exact double-precision interval arguments (`0.0005`, `0.001`, etc.) are passed to the certifier.
-
-## Zenodo archive
-
-- [10.5281/zenodo.25126306](https://doi.org/10.5281/zenodo.25126306) — v1.0.0, LaTeX manuscript, compiled PDF, numerical certificates, and Lean source from the pinned release tag.
-- Concept DOI: [10.5281/zenodo.25126305](https://doi.org/10.5281/zenodo.25126305).
-- Author: Ximing Wang.
+## Historical record and formalization
+- [December 8 public commit](https://github.com/vexpaer/justsomepaper/commit/91e824fa69072b936d1edff4b1932caebfd85c03), [original Lean release](https://github.com/vexpaer/justsomepaper/releases/tag/borcea-p1-asymptotic-mean-deviation-lean-v1.0.0), [Zenodo archive](https://doi.org/10.5281/zenodo.25126306) (unchanged).
+- [Lean library](lean/README.md): 357 declarations, 68 audited in the historical v1.0.0 library. Its regime assembly is conditional on the analytic certificates; the new repairs are not Lean-formalized. The CI badge is not evidence of unconditional full proof.
+- [Later full-range claim by Teng Zhang](https://hexagonmath.org/2612.04066v1), posted December 18. The publication sequence establishes chronology of claims, not priority of a correct proof.
+- [Priority audit](PRIORITY.md) · [Rating audit](RATING.md) · [Historical numerical replay](verify/verify_all.sh). Historical replay does not establish the remaining analytic assumptions.

@@ -20,11 +20,11 @@
   "counts": {
     "O": 3,
     "E": 31,
-    "A": 42,
+    "A": 43,
     "P": 171,
     "D": 57,
     "T": 11,
-    "Pending": 11
+    "Pending": 10
   },
   "projects": {
     "papers/two-paving-common-base-peeling": {
@@ -7053,19 +7053,19 @@
       }
     },
     "papers/borcea-p1-asymptotic-mean-deviation": {
-      "grade": null,
-      "assessment": "pending",
-      "total": null,
+      "grade": "A",
+      "assessment": "provisional",
+      "total": 73,
       "scores": {
-        "difficulty": null,
-        "originality": null,
-        "importance": null,
-        "reach": null,
-        "history_attention": null,
-        "method_innovation": null
+        "difficulty": 19,
+        "originality": 15,
+        "importance": 15,
+        "reach": 12,
+        "history_attention": 8,
+        "method_innovation": 4
       },
-      "basis": "December 24 independent proof audit found specific gaps; rigorous replacements establish outer-root reduction, quadratic median product suppression, corrected reciprocal moments, uniform kernel and scalar maximum. Remaining contour, local stability, and interval-certificate proof steps are unaudited; historical O/90 is preserved in RATING.md, not affirmed. Later all-degree claim posted December 18; priority of a correct proof unverified. Further audit establishes the entire small-offset regime 0<r<=1/2000 for n>=10^3500 with exact 734-center Gaussian certificate and independent elementary estimates. Intermediate and large-offset proof closure remains Pending. Uniform large-offset range 40<=r<=(n-1)/1e8 proved using global exponential tail and Gaussian dichotomy. Remaining intermediate and macroscopic intervals await proof; historical O/90 retained without assigning a current grade. Macroscopic offset closure (m/1e8 <= r <= n/2) established with Grace–Walsh–Szegő quantitative falling-factorial Laplace bound. Thus all r>=40 and small offsets are excluded; only intermediate .0005<r<40 remains. Full proof and priority Pending.",
-      "assessment_scope": "Scoped mathematical proof repair; not an end-to-end proof or Lean certification.",
+      "basis": "December 24 independent proof audit found specific gaps; rigorous replacements establish outer-root reduction, quadratic median product suppression, corrected reciprocal moments, uniform kernel and scalar maximum. Remaining contour, local stability, and interval-certificate proof steps are unaudited; historical O/90 is preserved in RATING.md, not affirmed. Later all-degree claim posted December 18; priority of a correct proof unverified. Further audit establishes the entire small-offset regime 0<r<=1/2000 for n>=10^3500 with exact 734-center Gaussian certificate and independent elementary estimates. Intermediate and large-offset proof closure remains Pending. Uniform large-offset range 40<=r<=(n-1)/1e8 proved using global exponential tail and Gaussian dichotomy. Remaining intermediate and macroscopic intervals await proof; historical O/90 retained without assigning a current grade. Macroscopic offset closure (m/1e8 <= r <= n/2) established with Grace–Walsh–Szegő quantitative falling-factorial Laplace bound. Thus all r>=40 and small offsets are excluded; only intermediate .0005<r<40 remains. Full proof and priority Pending. December 24 final proof closes all intermediate and singular offsets using exact loss-sensitive centered-product comparison. Consolidated mathematical proof covers n>=10^3500 and all offsets; first-proof priority unverified (completed after stronger all-degree claim). Independent method assessed A/73; no new Lean.",
+      "assessment_scope": "Repaired complete asymptotic mathematical proof, not a certified first proof or full Lean verification.",
       "evidence": [
         "papers/borcea-p1-asymptotic-mean-deviation/analytic-repair.pdf",
         "papers/borcea-p1-asymptotic-mean-deviation/paper.tex",
@@ -7079,12 +7079,15 @@
         "papers/borcea-p1-asymptotic-mean-deviation/large-offset.pdf",
         "papers/borcea-p1-asymptotic-mean-deviation/verify/check_large.py",
         "papers/borcea-p1-asymptotic-mean-deviation/macroscopic-offset.pdf",
-        "papers/borcea-p1-asymptotic-mean-deviation/verify/check_macro.py"
+        "papers/borcea-p1-asymptotic-mean-deviation/verify/check_macro.py",
+        "papers/borcea-p1-asymptotic-mean-deviation/medium-offset.pdf",
+        "papers/borcea-p1-asymptotic-mean-deviation/verify/check_medium.py",
+        "papers/borcea-p1-asymptotic-mean-deviation/paper.pdf"
       ],
       "gate_checks": {
-        "A": null,
-        "E": null,
-        "O": null
+        "A": true,
+        "E": false,
+        "O": false
       },
       "assessment_date": "2026-12-24",
       "review": {

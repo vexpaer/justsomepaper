@@ -26,3 +26,5 @@ December 24: the [backtracking-loss theorem](backtracking-losses/paper.tex) is s
 
 
 December 24: [order-six and large-redundancy supplement](order-six-tight-frames/paper.tex), scoped provisional novelty; see [its priority note](order-six-tight-frames/PRIORITY.md).
+
+December 25: [seven-vector qubit case](order-six-seven-vector/paper.tex) uses a partition-lattice formula and tighter moment estimates, not a new formulation of the unsquared parent conjecture. See [scoped priority assessment](order-six-seven-vector/PRIORITY.md). Both sixth-order manuscripts were typeset and verified; no Lean or external submission.

@@ -23,3 +23,7 @@ Exact rank-one qubit treatment closes n=5,6 and establishes the squared comparis
 ## Reassessment — order six and all-order large redundancy
 
 **Provisional E / 86** (22 difficulty, 22 originality, 15 importance, 14 reach, 8 history, 5 methodology). Reach +1: the new all-order guarantee for arbitrary fixed order and dimension at sufficient redundancy, and order-six proof for qubit lengths at least eight, genuinely extend the completed fifth-order scope. The two small qubit lengths remain open, as do arbitrary PSD higher orders and the unsquared conjecture. No O gate, Lean or new PDF claim. [Proof](order-six-tight-frames/paper.tex) · [exact certificate](order-six-tight-frames/verify_small.js) · [tail](order-six-tight-frames/verify_tail.js).
+
+## Reassessment — seven-vector qubit closure (December 25)
+
+The [seven-vector supplement](order-six-seven-vector/paper.pdf) closes one of the two residual order-six cases using the exact five-path identity and a 32,768-box rational certificate. The six-dimensional score vector remains 22/22/15/14/8/5, provisional E/86: this strengthens the restricted sixth-order tight-frame theorem without settling general higher-order PSD or the unsquared problem. Both sixth-order supplements have now been compiled and their first-page authorship and render checked. No Lean or external acceptance claim.

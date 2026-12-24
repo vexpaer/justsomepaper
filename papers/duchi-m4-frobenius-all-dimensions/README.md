@@ -2,7 +2,7 @@
 
 **Author:** Ximing Wang  
 **Status:** Provisional original research preprint (`paper.tex`, `pdflatex` 0 errors); **未形式化 (not formalized in Lean 4; no CI badge)**.  
-**O.W.L. Rating:** 🐈 **E** (provisional 85) — see [RATING.md](RATING.md).
+**O.W.L. Rating:** 🐈 **E** (provisional 86) — see [RATING.md](RATING.md).
 
 ## Main Results
 
@@ -59,4 +59,8 @@ Requires only `sympy` and `numpy` (zero external solver or data files). The orig
 
 ## Sixth-order tight frames and arbitrary-order large redundancy (December 24)
 
-[LaTeX proof](order-six-tight-frames/paper.tex) · [finite interval certificate](order-six-tight-frames/verify_small.js) · [tail polynomial](order-six-tight-frames/verify_tail.js) · [independent identity replay](order-six-tight-frames/verify_identities.js). Explicit sufficient large frame length for every fixed order and dimension, plus sixth-order comparison for every complex qubit unit-norm tight frame with n≥8. The previous theorem handles dimension≥3, leaving only qubit n=6,7 in order six. Two simultaneous return losses with optimized cubic bound and rational partition into 7,168 intervals close n=8–14, and a loop-free collision polynomial proves n≥15. 25 exact Bloch cases and 1,530,420 partial words confirm the path identities. Squared Frobenius only; arbitrary PSD and the unsquared problem still open. Lean and PDF pending.
+[PDF](order-six-tight-frames/paper.pdf) · [LaTeX proof](order-six-tight-frames/paper.tex) · [finite interval certificate](order-six-tight-frames/verify_small.js) · [tail polynomial](order-six-tight-frames/verify_tail.js) · [independent identity replay](order-six-tight-frames/verify_identities.js). Explicit sufficient large frame length for every fixed order and dimension, plus sixth-order comparison for every complex qubit unit-norm tight frame with n≥8. The previous theorem handles dimension≥3, leaving only qubit n=6,7 in order six. Two simultaneous return losses with optimized cubic bound and rational partition into 7,168 intervals close n=8–14, and a loop-free collision polynomial proves n≥15. 25 exact Bloch cases and 1,530,420 partial words confirm the path identities. Squared Frobenius only; arbitrary PSD and the unsquared problem still open. Lean pending; PDF compiled.
+
+## Order six: the seven-vector qubit case (December 25)
+
+[PDF](order-six-seven-vector/paper.pdf) · [TeX](order-six-seven-vector/paper.tex) · [continuous moment certificate](order-six-seven-vector/verify_seven.js) · [independent path identity replay](order-six-seven-vector/verify_identities.js). Exact five-position partition-lattice formula, tighter trace and weighted-triangle moment bounds, and 32,768 outward rational boxes prove $S_6<145<157.5$ for every complex qubit unit-norm tight frame with seven vectors. The independent replay checks 9 quotient patterns, 214 integer matrices, and 1,239,840 simple paths. The only remaining unit-norm tight-frame case at order six is dimension two, length six; general PSD higher orders and the unsquared norm are not resolved. No Lean formalization.

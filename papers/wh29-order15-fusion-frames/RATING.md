@@ -37,3 +37,6 @@ December 24 R239 reassessment: **provisional E / 83** (20 difficulty, 23 origina
 
 
 December 24 R240/R241 reassessment: **provisional E / 85** (20 difficulty, 24 originality, 13 importance, 17 reach, 7 history/attention, 4 methodology). One originality point for the large-three-primary cyclic 3-group regime and one reach point for the independent full-parity quaternion/2-adic obstructions, including d=63 and the strengthened free-orbit bound at d=99. Standard Weil representation, group arithmetic and earlier twirl/entanglement credited. [R240](large-three-primary/paper.pdf), [R241](full-parity-order-caps/paper.pdf). No general SIC solution, no Lean or O claim.
+
+
+December 24 R242/R243/R244 reassessment: **provisional E / 86** (20 difficulty, 24 originality, 13 importance, 17 reach, 7 history, 5 methodology). One methodology point for the coprime-cyclotomic signed moment and stronger integral characteristic-polynomial obstruction beyond earlier first-moment orbit counting; the finite prime cases and known group/Galois facts do not earn overlapping points. Exact independent and original replays passed. [Proofs](cyclotomic-parity-purity/) · [prior work](cyclotomic-parity-purity/PRIORITY.md). No general SIC solution, no O claim, Lean pending.

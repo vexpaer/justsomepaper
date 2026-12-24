@@ -1,0 +1,224 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,hyperref}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdfauthor={Ximing Wang},
+  pdftitle={Universal Mod-169 Cyclotomic Obstruction for Q8 on 13||(m^2-1), GL2-Galois Conjugacy Invariance, and Q16 Marginal Flatness on 17||(m^2-1)}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Gal}{\mathrm{Gal}}
+\newcommand{\Tr}{\operatorname{Tr}}
+
+\title[Mod-169 $Q_8$ Obstruction and $p=17$ $Q_{16}$ Flatness]{Universal Mod-$169$ Cyclotomic Obstruction for $Q_8$ on $13 \parallel (m^2 - 1)$, $\GL_2$-Galois Conjugacy Invariance, and $Q_{16}$ Marginal Flatness on $17 \parallel (m^2 - 1)$}
+\author{Ximing Wang}
+\address{South China University of Technology, Guangzhou, China}
+\date{December 24, 2026}
+
+\begin{document}
+
+\begin{abstract}
+We advance the cyclotomic parity-purity disjointness program for parity-invariant cyclic Weyl--Heisenberg (WH) SIC-POVMs in composite odd square-discriminant dimensions $d = m^2 - 1 = AB$ ($\gcd(A,B)=1$, $A, B \ge 3$, $m \ge 4$ even). First, we establish a general $\GL(2,\F_p)$-Galois conjugacy invariance principle: conjugating a subgroup $H \le \SL(2,\F_p)$ by $h \in \GL(2,\F_p)$ ($\det h = \lambda$) acts on the quadratic symplectic sign form $T_p(s) = \sum_{\mathbf{u},\mathbf{v} \ne 0} \tau_p^{\langle \mathbf{u}, \mathbf{v} \rangle} s(\mathbf{u}) s(\mathbf{v})$ by the Galois automorphism $\sigma_\lambda \in \Gal(\Q(\zeta_p)/\Q)$, preserving rationality and exact integer values pointwise. Second, for the unique Sylow-$2$ conjugacy class $Q_8 \le \SL(2,\F_{13})$ ($21$ free orbits on $\F_{13}^2 \setminus \{0\}$), an exact exhaustive integer Gray-code classification over all $2^{21} = 2{,}097{,}152$ $Q_8$-invariant sign functions proves that exactly $1{,}448$ satisfy $T_{13}(s) \in \Q$. On the only non-constant orbit weights compatible with $13 \mid (m + \Sigma_{13})$ ($k_{13} = 8, \Sigma_{13} = -40$ and $k_{13} = 13, \Sigma_{13} = +40$), every rational solution satisfies $T_{13}(s) \in \{664, 1496\}$ ($72$ solutions per pair), yielding the universal congruence $m^2 + 2m\Sigma_{13} + T_{13}(s) \equiv 78 \text{ or } 65 \not\equiv 0 \pmod{169}$ identically for all $m = 13t \pm 1$. This forces identically constant local signs and exact two-level marginal flatness $\rho_{13} = \frac{m \pm 12}{13m} P_{13}^+ + \frac{m \mp 14}{13m} P_{13}^-$ across the infinite family $13 \parallel (m^2 - 1)$. In particular, at $d = 195 = 13 \cdot 15$ ($m = 14$), every full-parity $Q_8$ unconditionally forces the canonical Klein-four subgroup and maximal entanglement $\rho_{13} = \frac{1}{7} P_{13}^+$, $\rho_{15} = \frac{1}{7} P_{15}^-$, extending the complete resolution of full-parity $Q_8$ to the first six odd square-discriminant dimensions $d \in \{15, 35, 63, 99, 143, 195\}$ while independently re-confirming $Q_8$ exclusion at $d = 143$. Third, applying $\GL_2$-Galois invariance to the two $\SL(2,\F_{17})$-conjugacy classes of $Q_{16} \le \SL(2,\F_{17})$ ($18$ orbits), an exhaustive audit over all $2^{18} = 262{,}144$ sign functions yields exactly $24$ rational solutions—all of even orbit weight, with no nonconstant solution satisfying $17 \mid (\pm 1 + \Sigma_{17})$—forcing constant local signs and exact two-level flatness on $\C^{17}$ across the entire infinite family $17 \parallel (m^2 - 1)$ (in sharp contrast to $C_{16} \le \SL(2,\F_{17})$, which admits axis-supported rational solutions at $k_{17} \in \{1, 17\}$ with $T_{17} = 800$). Status: Unformalized.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+The label map on the ray stabilizer has trivial displacement kernel: a nontrivial displacement stabilizing the SIC ray would have overlap of modulus one. In odd dimension conjugation by one displacement centers any lift of $-I_d$. After centering, projective commutation of every other stabilizing lift with parity forces its displacement part to vanish (otherwise the commutator is a nontrivial displacement, since $2$ is invertible modulo $d$). Thus the parity and local sign assertions below refer to the centered fiducial, without changing the symplectic label subgroup. Under CRT we use invertible rescaling of the local phase coordinates, so the symmetric Weyl operators factor exactly and parity factors. The sign convention of the Weyl product may reverse the alternating pairing; the quadratic sign sum is unaffected by replacing one variable by its negative.
+
+
+Let $d \ge 3$ be odd, $\omega_d = e^{2\pi i/d}$, $\tau_d = \omega_d^{(d+1)/2}$, and $D_{\mathbf{u}} = \tau_d^{u_1 u_2} X^{u_1} Z^{u_2}$ ($\mathbf{u} = (u_1, u_2) \in (\Z/d\Z)^2$) be the cyclic Weyl--Heisenberg (WH) displacement operators on $\C^d$, with parity operator $P_d |x\rangle = |-x \bmod d\rangle = \frac{1}{d}\sum_{\mathbf{u}} D_{\mathbf{u}}$ \cite{appleby05,zhu10}. A unit vector $|\psi\rangle \in \C^d$ is a rank-$1$ WH SIC fiducial if $|\langle \psi | D_{\mathbf{u}} | \psi \rangle|^2 = 1/(d+1)$ for all $\mathbf{u} \ne 0$, and its projective unitary symplectic stabilizer $G \le \SL(2,\Z/d\Z)$ consists of those symplectic label maps whose Clifford lifts stabilize the ray $\C|\psi\rangle$.
+
+Whenever $-I_d \in G$, the parity relation $P_d|\psi\rangle = \epsilon|\psi\rangle$ ($\epsilon \in \{\pm 1\}$) forces all overlaps $\langle \psi | D_{\mathbf{u}} | \psi \rangle$ ($\mathbf{u} \ne 0$) to be real signs $s(\mathbf{u})/m$ ($s(\mathbf{u}) \in \{\pm 1\}$), forcing $d + 1 = m^2$ ($m \ge 4$ even for composite odd $d$). For any coprime odd factorization $d = AB$ ($\gcd(A,B)=1$, $A, B \ge 3$), the reduced state on $\C^A$ is
+\[
+\rho_A = \frac{1}{A} I_A + \frac{1}{Am} \sum_{0 \ne \mathbf{u} \in (\Z/A\Z)^2} s_A(\mathbf{u}) D_A(\mathbf{u}),
+\qquad \Sigma_A := \sum_{\mathbf{u} \ne 0} s_A(\mathbf{u}).
+\]
+By the cyclotomic parity-purity disjointness law \cite{r242}, simultaneous Schmidt diagonalization of $P_d = P_A \otimes P_B$ gives $\Tr(P_A \rho_A^r) = \epsilon \Tr(P_B \rho_B^r) \in \Q(\zeta_A) \cap \Q(\zeta_B) = \Q$ and $m^r \Tr(P_A \rho_A^r) \in \Z$ for all $r \ge 1$. At $r = 1$ and $r = 2$, this enforces
+\begin{equation}\label{eq:cyc-conds}
+A \mid (m + \Sigma_A), \qquad
+T_A(s_A) := \sum_{\mathbf{u}, \mathbf{v} \ne 0} \tau_A^{\langle \mathbf{u}, \mathbf{v} \rangle} s_A(\mathbf{u}) s_A(\mathbf{v}) \in \Z, \qquad
+A^2 \mid \bigl(m^2 + 2m \Sigma_A + T_A(s_A)\bigr),
+\end{equation}
+where $\langle \mathbf{u}, \mathbf{v} \rangle = u_1 v_2 - u_2 v_1 \pmod A$.
+
+Previous stabilizer obstructions \cite{k4,r241,r242,r243} resolved full-parity $Q_8$ across the five smallest odd square-discriminant dimensions $d \in \{15, 35, 63, 99, 143\}$ (and collapsed full-parity $C_4$ at $d = 63, 35$ via $p = 7$). At the sixth dimension $d = 195 = 13 \cdot 15$ ($m = 14$), however, first-moment orbit counting leaves open a non-Klein-four full-parity $Q_8$ branch: on $A = 13$ ($21$ free $Q_8$-orbits of size $8$), $k_{13} = 8$ gives $\Sigma_{13} = -40$ and $\Tr(P_{13} \rho_{13}) = -1/7$, which pairs consistently under $\epsilon = -1$ (forced for every $Q_8$ by \cite{r241}) with $k_{15} = 15$ out of $28$ $Q_8$-orbits on $(\Z/15\Z)^2 \setminus \{0\}$ ($\Sigma_{15} = +16$, $\Tr(P_{15} \rho_{15}) = +1/7$).
+
+In this paper we resolve $p = 13$ ($Q_8$) and $p = 17$ ($Q_{16}$) within the specified subgroup cases via~\eqref{eq:cyc-conds}: we prove $\GL(2,\F_p)$-Galois conjugacy invariance (Lemma~\ref{lem:gl2}), establish a universal mod-$169$ obstruction eliminating all non-constant $Q_8$-invariant sign functions on $13 \parallel (m^2 - 1)$ (Theorems~\ref{thm:p13-class}--\ref{thm:d195}), and prove infinite-family $Q_{16}$ marginal flatness on $17 \parallel (m^2 - 1)$ (Theorem~\ref{thm:p17-q16}).
+
+\section{\texorpdfstring{$\GL(2,\F_p)$}{GL(2,Fp)}-Galois Conjugacy Invariance and Exact \texorpdfstring{$p=13$}{p=13} \texorpdfstring{$Q_8$}{Q8} Classification}
+
+\begin{lemma}[$\GL(2,\F_p)$-Galois Conjugacy Invariance]\label{lem:gl2}
+Let $p$ be an odd prime, let $H \le \SL(2,\F_p)$ contain $-I_p$, and let $h \in \GL(2,\F_p)$ with $\det(h) = \lambda \in \F_p^\times$. Put $H' = h H h^{-1} \le \SL(2,\F_p)$. The bijection $s \mapsto s'$ on sign functions defined by $s'(h\mathbf{u}) = s(\mathbf{u})$ maps $H$-invariant sign functions onto $H'$-invariant sign functions with identical orbit weights $\Sigma_p(s') = \Sigma_p(s)$ and satisfies
+\[
+T_p(s') = \sigma_\lambda\bigl(T_p(s)\bigr),
+\]
+where $\sigma_\lambda \in \Gal(\Q(\zeta_p)/\Q)$ is the Galois automorphism sending $\zeta_p \mapsto \zeta_p^\lambda$. Consequently, $T_p(s') \in \Q$ if and only if $T_p(s) \in \Q$, and whenever rational, $T_p(s') = T_p(s)$ identically.
+\end{lemma}
+
+\begin{proof}
+For every $\mathbf{u}, \mathbf{v} \in \F_p^2 \setminus \{0\}$, $\langle h\mathbf{u}, h\mathbf{v} \rangle = \det(h)\langle \mathbf{u}, \mathbf{v} \rangle = \lambda \langle \mathbf{u}, \mathbf{v} \rangle \pmod p$. Because $\tau_p = \omega_p^{(p+1)/2}$ is a primitive $p$-th root of unity, $\sigma_\lambda(\tau_p^{\langle \mathbf{u}, \mathbf{v} \rangle}) = \tau_p^{\lambda \langle \mathbf{u}, \mathbf{v} \rangle} = \tau_p^{\langle h\mathbf{u}, h\mathbf{v} \rangle}$. Re-indexing the sum defining $T_p(s')$ by $\mathbf{u}' = h\mathbf{u}$ and $\mathbf{v}' = h\mathbf{v}$ gives
+\[
+T_p(s') = \sum_{\mathbf{u}, \mathbf{v} \ne 0} \tau_p^{\langle h\mathbf{u}, h\mathbf{v} \rangle} s(\mathbf{u}) s(\mathbf{v})
+= \sigma_\lambda\bigl(T_p(s)\bigr).
+\]
+Since $\sigma_\lambda$ is a field automorphism fixing $\Q$ pointwise, $T_p(s') \in \Q \iff T_p(s) \in \Q$, with equal rational value.
+\end{proof}
+
+\begin{lemma}[Unique $Q_8$ Conjugacy Class in $\SL(2,\F_{13})$]\label{lem:sl13}
+We have $|\SL(2,\F_{13})| = 13(13^2 - 1) = 2184 = 8 \cdot 273$. Hence every subgroup $Q_8 \le \SL(2,\F_{13})$ is a Sylow-$2$ subgroup, all $Q_8$ subgroups form a single $\SL(2,\F_{13})$-conjugacy class, and $Q_8$ partitions $\F_{13}^2 \setminus \{0\}$ into $21$ free orbits of size $8$.
+\end{lemma}
+
+\begin{proof}
+Since $v_2(2184) = 3$, any copy of $Q_8$ (for instance $\langle g_1, g_2 \rangle$ with $g_1 = \operatorname{diag}(5, 8)$ and $g_2 = \bigl(\begin{smallmatrix} 0 & 1 \\ 12 & 0 \end{smallmatrix}\bigr)$, satisfying $g_1^2 = g_2^2 = -I_{13}$ and $g_1 g_2 = -g_2 g_1$) has index $273$ (odd), so it is a Sylow-$2$ subgroup. Sylow's second theorem implies uniqueness up to $\SL(2,\F_{13})$-conjugacy. Because every non-identity element of $Q_8$ has order $2$ or $4$ with determinant $1$ and no eigenvalue $1$ in $\F_{13}$, $Q_8$ acts freely on $\F_{13}^2 \setminus \{0\}$, yielding $(13^2 - 1)/8 = 21$ orbits.
+\end{proof}
+
+Writing $c_r(s) := \sum_{\substack{\mathbf{u},\mathbf{v} \ne 0 \\ 2^{-1}\langle \mathbf{u}, \mathbf{v} \rangle \equiv r \pmod p}} s(\mathbf{u}) s(\mathbf{v})$ for an odd prime $p$, the parity symmetry $s(-\mathbf{u}) = s(\mathbf{u})$ implies $c_r(s) = c_{p-r}(s)$. Because $\Phi_p(x) = 1 + x + \cdots + x^{p-1}$ is irreducible over $\Q$, we have
+\begin{equation}\label{eq:rat-crit}
+T_p(s) = \sum_{r=0}^{p-1} c_r(s) \omega_p^r \in \Q \iff c_1(s) = c_2(s) = \cdots = c_{(p-1)/2}(s),
+\end{equation}
+and when~\eqref{eq:rat-crit} holds, its exact integer value is $T_p(s) = c_0(s) - c_1(s)$.
+
+\begin{theorem}[Exact $p = 13$ $Q_8$-Invariant Rational Classification]\label{thm:p13-class}
+For any $Q_8 \le \SL(2,\F_{13})$, among all $2^{21} = 2{,}097{,}152$ $Q_8$-invariant sign functions $s : \F_{13}^2 \setminus \{0\} \to \{\pm 1\}$, exactly $1{,}448$ satisfy $T_{13}(s) \in \Q$ (distributed across $38$ distinct $(k_{13}, T_{13})$ pairs, where $k_{13} \in \{0,\dots,21\}$ counts the $+1$ orbits and $\Sigma_{13} = 8(2k_{13}-21)$). Among these $1{,}448$ rational solutions, the only ones satisfying $13 \mid (\pm 1 + \Sigma_{13})$ are:
+\begin{center}
+{\small\setlength{\tabcolsep}{7pt}%
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$k_{13}$ & $\Sigma_{13}$ & $T_{13}(s)$ & Solution count & Compatible $m \bmod 13$ & $(r_0^2 + 2r_0\Sigma_{13} + T_{13}) \bmod 169$ \\
+\midrule
+$0$ & $-168$ & $-168$ & $1$ & $m \equiv -1$ ($r_0 = -1$) & $0$ \\
+$8$ & $-40$ & $664$ & $72$ & $m \equiv +1$ ($r_0 = +1$) & $78$ \\
+$8$ & $-40$ & $1496$ & $72$ & $m \equiv +1$ ($r_0 = +1$) & $65$ \\
+$13$ & $+40$ & $664$ & $72$ & $m \equiv -1$ ($r_0 = -1$) & $78$ \\
+$13$ & $+40$ & $1496$ & $72$ & $m \equiv -1$ ($r_0 = -1$) & $65$ \\
+$21$ & $+168$ & $-168$ & $1$ & $m \equiv +1$ ($r_0 = +1$) & $0$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:sl13}, it suffices to audit the representative $Q_8 = \langle g_1, g_2 \rangle$. Using exact symmetry $s \leftrightarrow -s$ ($T_{13}(-s) = T_{13}(s)$), we fix the sign on orbit $20$ and traverse all $2^{20} = 1{,}048{,}576$ remaining sign assignments via a pure-integer bit-packed Gray code maintaining the exact difference vector $(c_2 - c_1, \dots, c_6 - c_1)$ in overflow-free $24$-bit lanes (Section~\ref{sec:verify}). Exactly $724$ states satisfy $c_1 = \cdots = c_6$ ($1{,}448$ with negations), and filtering by $13 \mid (\pm 1 + \Sigma_{13})$ yields precisely the six rows tabulated above.
+\end{proof}
+
+\section{Universal Mod-$169$ Obstruction and Resolution of \texorpdfstring{$d = 195$}{d = 195}}
+
+\begin{theorem}[Universal Mod-$169$ Obstruction on $13 \parallel (m^2 - 1)$]\label{thm:mod169}
+Let $d = m^2 - 1$ with $m \ge 12$ even and $13 \parallel (m^2 - 1)$, i.e., $m = 13t + r_0$ with $r_0 \in \{+1, -1\}$ and $13 \nmid t$. Let $|\psi\rangle \in \C^d$ be a rank-$1$ WH SIC fiducial whose symplectic stabilizer $G \le \SL(2,\Z/d\Z)$ contains a full-parity quaternion subgroup $Q_8$ (whose unique involution is $-I_d$). Then the local overlap sign function $s_{13}$ on $\F_{13}^2 \setminus \{0\}$ is identically constant ($s_{13} \equiv r_0$), and the reduced density matrix $\rho_{13} = \Tr_{d/13}(|\psi\rangle\langle\psi|)$ exhibits exact two-level marginal flatness:
+\begin{equation}\label{eq:flat13}
+\rho_{13} = \frac{m + 12 r_0}{13 m} P_{13}^+ + \frac{m - 14 r_0}{13 m} P_{13}^-.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Because $13 \parallel d$, we have the coprime factorization $d = 13 B$ with $\gcd(13, B) = 1$, and $Q_8$ projects faithfully to a $Q_8$ subgroup of $\SL(2,\F_{13})$ (since every nontrivial normal subgroup of $Q_8$ contains its unique involution $-I_d$, which projects to $-I_{13} \ne I_{13}$). By~\eqref{eq:cyc-conds}, $s_{13}$ is $Q_8$-invariant, $T_{13}(s_{13}) \in \Z$, $13 \mid (m + \Sigma_{13})$, and $169 \mid (m^2 + 2m\Sigma_{13} + T_{13}(s_{13}))$.
+
+Writing $m = 13t + r_0$, the first-moment condition $13 \mid (r_0 + \Sigma_{13})$ restricts $(k_{13}, T_{13}(s_{13}))$ via Theorem~\ref{thm:p13-class} to either the constant sign function ($k_{13} \in \{0, 21\}$, $s_{13} \equiv r_0$) or the non-constant branch $\Sigma_{13} = -40 r_0$ with $T_{13}(s_{13}) \in \{664, 1496\}$. On the non-constant branch, note that $r_0 + \Sigma_{13} = -39 r_0 = -3 \cdot 13 r_0$, so the linear $t$-term vanishes identically modulo $169$:
+\[
+m^2 + 2m\Sigma_{13} + T_{13}(s_{13})
+= 169 t^2 + 26 t (-39 r_0) + \bigl(1 - 80 + T_{13}(s_{13})\bigr)
+\equiv T_{13}(s_{13}) - 79 \pmod{169}.
+\]
+Evaluating at the only two rational values gives $664 - 79 = 585 \equiv 78 \pmod{169}$ and $1496 - 79 = 1417 \equiv 65 \pmod{169}$, neither divisible by $169$, for every $t \in \Z$ and both global parities $\epsilon \in \{\pm 1\}$. Hence only the constant sign function $s_{13} \equiv r_0$ survives. Substituting $\sum_{\mathbf{u} \ne 0} D_{13}(\mathbf{u}) = 13 P_{13} - I_{13}$ into $\rho_{13} = \frac{1}{13} I_{13} + \frac{r_0}{13m}(13 P_{13} - I_{13})$ and decomposing $I_{13} = P_{13}^+ + P_{13}^-$, $P_{13} = P_{13}^+ - P_{13}^-$ yields~\eqref{eq:flat13}.
+\end{proof}
+
+\begin{theorem}[Complete Resolution of Full-Parity $Q_8$ at $d = 195$ and Independent Proof at $d = 143$]\label{thm:d195}
+Let $G \le \SL(2,\Z/d\Z)$ be the symplectic stabilizer of a rank-$1$ WH SIC fiducial $|\psi\rangle \in \C^d$.
+\begin{enumerate}
+  \item \textbf{At $d = 195 = 13 \cdot 15$ ($m = 14$):} Every full-parity $Q_8 \le G$ unconditionally forces the canonical Klein-four subgroup $\langle (-I_{13}, I_{15}), (I_{13}, -I_{15}) \rangle \le G$ and exact maximal entanglement
+  \[
+  \rho_{13} = \frac{1}{7} P_{13}^+, \qquad \rho_{15} = \frac{1}{7} P_{15}^-,
+  \]
+  together with exact sub-factor reductions $\rho_3 = \frac{2}{7} P_3^+ + \frac{3}{7} P_3^-$ and $\rho_5 = \frac{1}{7} P_5^+ + \frac{2}{7} P_5^-$.
+  \item \textbf{At $d = 143 = 11 \cdot 13$ ($m = 12$):} Theorem~\ref{thm:mod169} independently excludes full-parity $Q_8 \le G$ from the $p = 13$ factor alone, re-confirming unconditional Sylow-$2$ cyclicity at $d = 143$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), $m = 14 \equiv +1 \pmod{13}$ ($r_0 = +1$), so~\eqref{eq:flat13} gives $\rho_{13} = \frac{26}{182} P_{13}^+ + 0 \cdot P_{13}^- = \frac{1}{7} P_{13}^+$. Thus $P_{13}|\psi\rangle = +|\psi\rangle$. Since $Q_8$ forces global parity $P_{195}|\psi\rangle = -|\psi\rangle$ \cite{r241}, we also obtain $P_{15}|\psi\rangle = -|\psi\rangle$, placing the canonical Klein-four subgroup inside $G$ and forcing $\rho_{15} = \frac{1}{7} P_{15}^-$ by the Klein-four rigidity theorem of \cite{k4}. On $\C^{15} \cong \C^3 \otimes \C^5$, $P_{15}^- = P_3^+ \otimes P_5^- + P_3^- \otimes P_5^+$ with $(\dim P_3^+, \dim P_3^-) = (2, 1)$ and $(\dim P_5^+, \dim P_5^-) = (3, 2)$; partial tracing yields $\rho_3 = \frac{2}{7} P_3^+ + \frac{3}{7} P_3^-$ and $\rho_5 = \frac{1}{7} P_5^+ + \frac{2}{7} P_5^-$.
+
+For~(2), $m = 12 \equiv -1 \pmod{13}$ ($r_0 = -1$), so~\eqref{eq:flat13} gives $\rho_{13} = 0 \cdot P_{13}^+ + \frac{26}{156} P_{13}^- = \frac{1}{6} P_{13}^-$, placing the canonical Klein-four subgroup inside $G$ and contradicting the Klein-four rigidity theorem of \cite{k4} (as $m = 12 \equiv 0 \pmod 4$). Excluding $Q_8$ implies Sylow-$2$ cyclicity by the twin-prime Sylow structure theorem of \cite{k4}.
+\end{proof}
+
+Combining \cite{k4,r241,r242,r243} with Theorem~\ref{thm:d195} completes the resolution of full-parity $Q_8$ across the first six odd square-discriminant dimensions:
+\begin{center}
+{\small\setlength{\tabcolsep}{5pt}%
+\begin{tabular}{@{}rrrrll@{}}
+\toprule
+$m$ & $d = m^2-1$ & $A \cdot B$ & Full-parity $Q_8$ status & Structural consequence & Source \\
+\midrule
+$4$ & $15$ & $3 \cdot 5$ & Excluded & No full-parity $C_4, Q_8$ & \cite{r241} \\
+$6$ & $35$ & $5 \cdot 7$ & Forces Klein-four & Even $C_4 \implies \rho_5 = \frac{1}{3}P_5^+,\ \rho_7 = \frac{1}{3}P_7^-$ & \cite{r241,r243} \\
+$8$ & $63$ & $7 \cdot 9$ & Excluded & Full-parity $2$-subgroups collapse to $\{\pm I_{63}\}$ & \cite{r241,r243} \\
+$10$ & $99$ & $9 \cdot 11$ & Forces Klein-four & $Q_8 \implies \rho_9 = \frac{1}{5}P_9^+,\ \rho_{11} = \frac{1}{5}P_{11}^-$ & \cite{r242} \\
+$12$ & $143$ & $11 \cdot 13$ & Excluded & Sylow-$2$ unconditionally cyclic (via $p=11$ or $13$) & \cite{r242}, Thm.~\ref{thm:d195} \\
+$14$ & $195$ & $13 \cdot 15$ & Forces Klein-four & $Q_8 \implies \rho_{13} = \frac{1}{7}P_{13}^+,\ \rho_{15} = \frac{1}{7}P_{15}^-$ & Thm.~\ref{thm:d195} \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\section{Infinite-Family \texorpdfstring{$Q_{16}$}{Q16} Marginal Flatness on \texorpdfstring{$17 \parallel (m^2 - 1)$}{17 || (m^2 - 1)}}
+
+\begin{theorem}[$p = 17$, $Q_{16}$ Infinite-Family Marginal Flatness]\label{thm:p17-q16}
+In $\SL(2,\F_{17})$ (order $4896 = 32 \cdot 153$, Sylow-$2$ subgroup $Q_{32}$), the two $\SL(2,\F_{17})$-conjugacy classes of $Q_{16}$ subgroups fuse into a single $\GL(2,\F_{17})$-conjugacy class. For any $Q_{16} \le \SL(2,\F_{17})$ ($18$ free orbits on $\F_{17}^2 \setminus \{0\}$), among all $2^{18} = 262{,}144$ $Q_{16}$-invariant sign functions, exactly $24$ satisfy $T_{17}(s) \in \Q$; every such solution has even orbit weight $k_{17} \in \{0,2,4,6,8,10,12,14,16,18\}$, and none except the two constant functions ($k_{17} \in \{0, 18\}$) satisfies $17 \mid (\pm 1 + \Sigma_{17})$.
+
+Consequently, for every even $m \ge 16$ with $17 \parallel (m^2 - 1)$ ($m = 17t + r_0$, $r_0 \in \{\pm 1\}$, $17 \nmid t$), any full-parity $Q_{16} \le G$ unconditionally forces identically constant local signs $s_{17} \equiv r_0$ and exact two-level marginal flatness
+\[
+\rho_{17} = \frac{m + 16 r_0}{17 m} P_{17}^+ + \frac{m - 18 r_0}{17 m} P_{17}^-.
+\]
+\end{theorem}
+
+\begin{proof}
+Let $a = \operatorname{diag}(3, 6)$ (order $16$ in $\SL(2,\F_{17})$) and $b = \bigl(\begin{smallmatrix} 0 & 1 \\ 16 & 0 \end{smallmatrix}\bigr)$ ($b a b^{-1} = a^{-1}$), so $\langle a, b \rangle \cong Q_{32}$ is a Sylow-$2$ subgroup of $\SL(2,\F_{17})$. Its two index-$2$ generalized quaternion subgroups $Q_{16}^{(1)} = \langle a^2, b \rangle$ and $Q_{16}^{(2)} = \langle a^2, ab \rangle$ are not $\SL(2,\F_{17})$-conjugate, but $h = \operatorname{diag}(3, 1) \in \GL(2,\F_{17})$ ($\det h = 3$, non-square mod $17$) satisfies $h Q_{16}^{(1)} h^{-1} = Q_{16}^{(2)}$. By Lemma~\ref{lem:gl2} (and confirmed independently on both classes in Section~\ref{sec:verify}), both classes yield identical rational-solution spectra. Exhaustive exact integer Gray-code enumeration over all $2^{18} = 262{,}144$ sign functions yields exactly $24$ rational solutions, all of even weight $k_{17}$, whence $\Sigma_{17} = 16(2k_{17} - 18) \equiv -(2k_{17} - 18) \pmod{17}$ can equal $\mp 1 \pmod{17}$ only at $k_{17} \in \{0, 18\}$. Constant signs $s_{17} \equiv r_0$ immediately yield the stated two-level formula for $\rho_{17}$.
+\end{proof}
+
+\begin{remark}[Active Embedding Scope and $C_{16}$ Contrast]
+A full-parity $Q_{16}$ embeds in $\SL(2,\Z/d\Z)$ if and only if $16 \mid (q^2 - 1)$ (i.e., $q \equiv \pm 1 \pmod 8$) for every prime $q \mid d$. Thus at $d = 255 = 3 \cdot 5 \cdot 17$, full-parity $Q_{16}$ is already absent from $\SL(2,\Z/255\Z)$ because $|\SL(2,\F_3)|_2 = 8$. Theorem~\ref{thm:p17-q16} is strictly binding on the infinite subfamily where every prime $q \mid (m^2 - 1)$ satisfies $q \equiv \pm 1 \pmod 8$, beginning at $m = 528$ ($d = 278{,}783 = 17 \cdot 23^2 \cdot 31$, where the $2$-adic order cap of \cite{r241} is $32$), $m = 1512$ ($d = 2{,}286{,}143 = 17 \cdot 89 \cdot 1511$), and $m = 1752$ ($d = 3{,}069{,}503 = 17 \cdot 103 \cdot 1753$). By contrast, the cyclic subgroup $C_{16} = \langle a \rangle \le \SL(2,\F_{17})$ ($18$ orbits, $16/262{,}144$ rational solutions) admits non-constant axis-supported solutions at $k_{17} \in \{1, 17\}$ with $T_{17} = 800$ satisfying $289 \mid (m^2 + 2m\Sigma_{17} + 800)$ identically; the axis-swapping element $b \in Q_{16}$ is precisely what eliminates $k_{17} \in \{1, 17\}$.
+\end{remark}
+
+\section{Exact Verification and Disclosure}\label{sec:verify}
+
+The companion script \texttt{verify\_round244.py} performs a self-AST audit (zero \texttt{float}/\texttt{complex} calls or literals, zero \texttt{numpy}/\texttt{scipy}/\texttt{math}/\texttt{cmath}/\texttt{random} imports) and independently verifies: (i) $|\SL(2,\F_{13})| = 2184 = 8 \cdot 273$ and the exact $2^{21}$-state Gray-code classification yielding $1{,}448$ rational solutions; (ii) $100$-digit outward-rounded \texttt{mpmath.iv} matrix construction of $\rho_{13}$ at $m = 14$ on explicit $k_{13} = 8$ witnesses for both $T_{13} = 664$ and $T_{13} = 1496$, enclosing $169 \cdot 196 \Tr(P_{13} \rho_{13}^2) = -260 \equiv 78 \pmod{169}$ and $572 \equiv 65 \pmod{169}$ within width $< 10^{-80}$; (iii) all $36$ even $m \in [12, 500]$ with $13 \parallel (m^2 - 1)$ and exact $d = 195, 143$ reductions; and (iv) $|\SL(2,\F_{17})| = 4896$, $\GL(2,\F_{17})$-conjugacy of $Q_{16}^{(1)}$ and $Q_{16}^{(2)}$, independent $2^{18}$-state Gray-code audits of both classes ($24/262{,}144$ identically), the $C_{16}$ contrast ($16/262{,}144$, $T_{17} = 800$), and the active embedding examples $m \in \{528, 1512, 1752\}$. Three independent executions produced byte-identical stdout (SHA-256 \texttt{6ffb54ec...513}).
+
+This work is \textbf{Unformalized} (no Lean~4 formalization is claimed). AI assistance was used in computational exploration, exact verifier construction, and manuscript drafting under author-specified governance; mathematical priority is provisional pending independent audit.
+
+\begin{thebibliography}{9}
+\bibitem{appleby05}
+D.~M.~Appleby, \emph{Symmetric informationally complete-positive operator valued measures and the extended Clifford group}, J. Math. Phys. \textbf{46} (2005), 052107, \href{https://arxiv.org/abs/quant-ph/0412001}{arXiv:quant-ph/0412001}.
+
+\bibitem{zhu10}
+H.~Zhu, \emph{SIC POVMs and Clifford groups in prime dimensions}, J. Phys. A \textbf{43} (2010), 305305, \href{https://arxiv.org/abs/1009.3025}{arXiv:1009.3025}.
+
+\bibitem{k4}
+X.~Wang, \emph{Klein-four parity rigidity and order-four stabilizer exclusions in square-discriminant WH SICs}, \href{https://github.com/vexpaer/justsomepaper/tree/dd6b4c53ace101dac5f34b87def2bd820050d820/papers/wh29-order15-fusion-frames/klein-four-rigidity}{pinned supplement}, December 2026.
+
+\bibitem{r241}
+X.~Wang, \emph{Weil-commutator parity forcing and sharp $2$-adic order caps for full-parity $2$-subgroups of square-discriminant WH SIC stabilizers}, \href{https://github.com/vexpaer/justsomepaper/tree/c82908c3dfa37e9bcf2b92eb786f02551f11e827/papers/wh29-order15-fusion-frames/full-parity-order-caps}{pinned supplement}, December 2026.
+
+\bibitem{r242}
+X.~Wang, \emph{Cyclotomic parity-purity disjointness, marginal flatness on $11 \parallel (m^2 - 1)$, and unconditional Sylow-$2$ cyclicity at $d = 143$}, companion manuscript (Round 242, pending audit), December 2026.
+
+\bibitem{r243}
+X.~Wang, \emph{Universal mod-$49$ cyclotomic obstruction, full-parity $C_4$ marginal flatness on $7 \parallel (m^2 - 1)$, and collapse of full-parity $2$-subgroups at $d = 63$ and $d = 35$}, companion manuscript (Round 243, pending audit), December 2026.
+\end{thebibliography}
+
+\par\medskip\noindent\textbf{Scope and verification.} Gemini~1 assisted with the draft and finite enumeration. Dot independently reviewed the centered-lift and CRT conventions, the cyclotomic argument, and exact integer orbit histograms; the separate verifier covers all five listed classifications (2,658,304 sign configurations). These are limited stabilizer and marginal results, not a proof of general SIC existence or general stabilizer cyclicity. Mathematical priority is provisional; no Lean formalization is claimed.
+\end{document}

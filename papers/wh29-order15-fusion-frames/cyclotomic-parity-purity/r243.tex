@@ -1,0 +1,196 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={Cyclotomic marginal obstruction R243}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Gal}{\operatorname{Gal}}
+
+\title[Universal Mod-$49$ Obstruction and Full-Parity $C_4$ Collapse at $d=63, 35$]{Universal Mod-$49$ Cyclotomic Obstruction, Full-Parity $C_4$ Marginal Flatness on $7 \parallel (m^2 - 1)$, and Collapse of Full-Parity $2$-Subgroups at $d = 63$ and $d = 35$}
+
+\author{Ximing Wang}
+\address{South China University of Technology, Guangzhou, China}
+\date{December 24, 2026}
+
+\begin{document}
+
+\begin{abstract}
+We strengthen the cyclotomic parity-purity disjointness method from non-abelian quaternion stabilizers $Q_8$ down to a \emph{single} full-parity order-$4$ cyclic stabilizer $C_4 = \langle g \rangle \le G$ ($g^2 = -I_d$, for either global parity $\epsilon = \pm 1$) across the infinite family of odd composite square-discriminant dimensions $d = m^2 - 1$ with $7 \parallel d$ ($m \ge 6$ even). Inside $\SL(2,\F_7)$, all $42$ order-$4$ elements form a single conjugacy class, partitioning $\F_7^2 \setminus \{0\}$ into $12$ free $C_4$-orbits. An exact exhaustive integer classification over all $2^{12} = 4{,}096$ $C_4$-invariant sign functions $s : \F_7^2 \setminus \{0\} \to \{\pm 1\}$ shows that precisely $112$ yield a $\Gal(\Q(\zeta_7)/\Q)$-invariant symplectic quadratic form $T_7(s) \in \Z$, and that on each of the two non-constant weights compatible with $7 \mid (m + \Sigma_7)$ ($k_7 = 5$ with $\Sigma_7 = -8$, and $k_7 = 7$ with $\Sigma_7 = +8$), every single rational solution has the exact value $T_7(s) = 176$.
+
+Writing $m = 7t \pm 1$, the linear $t$-term in the cyclotomic divisibility condition $49 \mid (m^2 + 2m\Sigma_7 + T_7(s))$ vanishes identically modulo $49$:
+\[
+  (7t \pm 1)^2 \mp 16(7t \pm 1) + 176 = 49 t^2 \mp 98 t + 161 \equiv 14 \not\equiv 0 \pmod{49}.
+\]
+Consequently, for every even $m \ge 6$ with $7 \parallel (m^2 - 1)$ and both global parities $\epsilon = \pm 1$, any full-parity $C_4$-invariant WH SIC fiducial must have identically constant local overlap signs on $\C^7$ and exact two-level marginal flatness $\rho_7 = \frac{m \pm 6}{7m} P_7^+ + \frac{m \mp 8}{7m} P_7^-$. As immediate corollaries: (i) at $d = 63 = 7 \cdot 9$ ($m = 8$), full-parity $C_4$ is unconditionally excluded, collapsing every $2$-subgroup of $G$ containing $-I_{63}$ to order exactly $2$ ($S = \{\pm I_{63}\}$); and (ii) at $d = 35 = 5 \cdot 7$ ($m = 6$), even a single full-parity $C_4$ unconditionally forces $\epsilon = -1$ and full Klein-four maximal entanglement $\rho_5 = \frac{1}{3}P_5^+$, $\rho_7 = \frac{1}{3}P_7^-$. By contrast, the analogous $C_4$ classification on $\F_5^2 \setminus \{0\}$ ($16/64$ rational solutions, $T_5 = 56$ on $k_5 \in \{1, 5\}$) satisfies $25 \mid (m^2 + 2m\Sigma_5 + 56)$ identically, isolating $p = 7$ as the minimal prime with a universal $p^2$-divisibility obstruction.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+The label map on the ray stabilizer has trivial displacement kernel: a nontrivial displacement stabilizing the SIC ray would have overlap of modulus one. In odd dimension conjugation by one displacement centers any lift of $-I_d$. After centering, projective commutation of every other stabilizing lift with parity forces its displacement part to vanish (otherwise the commutator is a nontrivial displacement, since $2$ is invertible modulo $d$). Thus the parity and local sign assertions below refer to the centered fiducial, without changing the symplectic label subgroup. Under CRT we use invertible rescaling of the local phase coordinates, so the symmetric Weyl operators factor exactly and parity factors. The sign convention of the Weyl product may reverse the alternating pairing; the quadratic sign sum is unaffected by replacing one variable by its negative.
+
+
+Let $d = m^2 - 1 = AB$ ($m \ge 4$ even, $\gcd(A,B)=1$, $A, B \ge 3$) be an odd composite square-discriminant dimension, and let $|\psi\rangle \in \C^d \cong \C^A \otimes \C^B$ be a cyclic Weyl--Heisenberg (WH) SIC fiducial \cite{appleby05,zhu10} with symplectic stabilizer $G \le \SL(2,\Z/d\Z)$ containing the full parity involution $-I_d$. Because $P_d|\psi\rangle = \epsilon|\psi\rangle$ ($\epsilon \in \{\pm 1\}$), all nonzero overlaps are real: $\langle \psi | D_{\mathbf{u}} | \psi \rangle = s_{\mathbf{u}} / m$ with $s_{\mathbf{u}} \in \{\pm 1\}$ and $s_{-\mathbf{u}} = s_{\mathbf{u}}$.
+
+Prior work established Klein-four rigidity \cite{k4}, Weil-commutator parity forcing and sharp $2$-adic orbit-counting caps \cite{r241}, and cyclotomic parity-purity disjointness \cite{r242}. In particular, at $d = 63 = 7 \cdot 9$ ($m = 8$), \cite{r241} proved that every Sylow-$2$ subgroup of $G$ is unconditionally cyclic and bounded every full-parity $2$-subgroup by $|S| \le 4$, leaving open whether a full-parity cyclic subgroup $C_4 = \langle g \rangle$ ($g^2 = -I_{63}$) can occur. Similarly, at $d = 35 = 5 \cdot 7$ ($m = 6$), \cite{r241} proved that $Q_8$ forces full Klein-four maximal entanglement and that $C_4$ is excluded for $\epsilon = +1$, while leaving open a non-Klein-four $C_4$ branch ($q_5 = -2$, $\epsilon = -1$).
+
+In \cite{r242}, cyclotomic parity-purity disjointness was applied to the non-abelian Sylow-$2$ group $Q_8 \le \SL(2,\F_{11})$ via the exact integrality of $T_{11}(s) \in \Z$. Here we demonstrate that the \emph{second} clause of cyclotomic parity-purity disjointness---the exact $A^2$-divisibility
+\begin{equation}\label{eq:div}
+  A^2 \mid \bigl(m^2 + 2m \Sigma_A + T_A(s)\bigr),
+\end{equation}
+where $\Sigma_A = \sum_{\mathbf{u} \ne 0} s_{\mathbf{u}, 0}$ and $T_A(s) = \sum_{\mathbf{u}, \mathbf{v} \ne 0} \tau_A^{\langle \mathbf{u}, \mathbf{v} \rangle} s_{\mathbf{u}, 0} s_{\mathbf{v}, 0}$---produces a \emph{universal mod-$49$ obstruction} at $A = 7$ that requires only a single full-parity element of order~$4$ (no $Q_8$ needed, and valid for both $\epsilon = +1$ and $\epsilon = -1$).
+
+\section{Exact \texorpdfstring{$C_4$}{C4} Classification on \texorpdfstring{$\F_7^2 \setminus \{0\}$}{F7\^{}2 minus 0} and Contrast with \texorpdfstring{$p = 5$}{p=5}}
+
+We first record the conjugacy uniqueness of order-$4$ elements in $\SL(2,\F_7)$.
+
+\begin{lemma}[Single Conjugacy Class of Order-$4$ Elements in $\SL(2,\F_7)$]\label{lem:conj7}
+The group $\SL(2,\F_7)$ (of order $336$) contains exactly $42$ elements of order~$4$ (forming $21$ cyclic subgroups $C_4$), and all $42$ elements form a single conjugacy class inside $\SL(2,\F_7)$. In particular, every $C_4 \le \SL(2,\F_7)$ is $\SL(2,\F_7)$-conjugate to $\langle g_0 \rangle$, where $g_0 = \bigl(\begin{smallmatrix} 0 & 6 \\ 1 & 0 \end{smallmatrix}\bigr)$, and acts freely on $\F_7^2 \setminus \{0\}$ with $12$ orbits of size~$4$.
+\end{lemma}
+
+\begin{proof}
+An element $g \in \SL(2,\F_7)$ satisfies $g^2 = -I_7$ if and only if $\Tr(g) = 0$ and $\det(g) = 1$, i.e., $g = \bigl(\begin{smallmatrix} a & b \\ c & -a \end{smallmatrix}\bigr)$ with $-a^2 - bc = 1 \pmod 7$. Since $-1$ is a non-square in $\F_7$, the centralizer of $g_0$ in $\SL(2,\F_7)$ is the nonsplit torus $\{ \bigl(\begin{smallmatrix} x & -y \\ y & x \end{smallmatrix}\bigr) : x^2 + y^2 = 1 \}$ of order $p + 1 = 8$. Hence the $\SL(2,\F_7)$-conjugacy class of $g_0$ has size $336 / 8 = 42$, which exhausts all solutions to $a^2 + bc \equiv -1 \pmod 7$ (no solutions with $b = 0$ since $-1$ is non-square; $6 \cdot 7 = 42$ choices with $b \ne 0$ and $c = (-1-a^2)b^{-1}$). Since $g_0^2 = -I_7$ fixes only $0$, the action of $\langle g_0 \rangle$ on $\F_7^2 \setminus \{0\}$ is free, yielding $48/4 = 12$ orbits.
+\end{proof}
+
+Any $C_4$-invariant sign function $s : \F_7^2 \setminus \{0\} \to \{\pm 1\}$ is encoded by a vector $\mathbf{x} \in \{\pm 1\}^{12}$ of weight $k_7 = |\{a : x_a = +1\}| \in \{0, 1, \dots, 12\}$ and sum $\Sigma_7 = 8k_7 - 48$. Recall from \cite{r242} that for an odd prime $p$, $T_p(s) = \sum_{r=0}^{p-1} c_r(s)\omega_p^r$ lies in $\Q$ if and only if $c_1(s) = c_2(s) = \dots = c_{(p-1)/2}(s)$, in which case $T_p(s) = c_0(s) - c_1(s) \in \Z$.
+
+\begin{theorem}[Exact Classification of $C_4$-Invariant Rational Sign Functions on $\F_7^2 \setminus \{0\}$]\label{thm:c4_7}
+For any cyclic order-$4$ subgroup $C_4 \le \SL(2,\F_7)$, out of all $2^{12} = 4{,}096$ $C_4$-invariant sign functions $s : \F_7^2 \setminus \{0\} \to \{\pm 1\}$, exactly $112$ satisfy $T_7(s) \in \Q$. Moreover, $T_7(s)$ is uniquely determined by the orbit weight $k_7$ according to the table below:
+\begin{center}
+{\small\setlength{\tabcolsep}{4.5pt}%
+\begin{tabular}{@{}rrrrrrrrrrrr@{}}
+\toprule
+$k_7$ & $0$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$ & $9$ & $10$ & $12$ \\
+\midrule
+$\Sigma_7$ & $-48$ & $-32$ & $-24$ & $-16$ & $-8$ & $0$ & $+8$ & $+16$ & $+24$ & $+32$ & $+48$ \\
+Count & $1$ & $12$ & $4$ & $12$ & $24$ & $6$ & $24$ & $12$ & $4$ & $12$ & $1$ \\
+Exact $T_7(s)$ & $-48$ & $16$ & $240$ & $144$ & $\mathbf{176}$ & $336$ & $\mathbf{176}$ & $144$ & $240$ & $16$ & $-48$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
+In particular, on both non-constant weights compatible with $7 \mid (m + \Sigma_7)$ when $7 \mid (m^2 - 1)$---namely $k_7 = 5$ ($\Sigma_7 = -8$) and $k_7 = 7$ ($\Sigma_7 = +8$)---every rational solution satisfies $T_7(s) = 176$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:conj7}, every $C_4 \le \SL(2,\F_7)$ is $\SL(2,\F_7)$-conjugate to $\langle g_0 \rangle$, and $\SL(2,\F_7)$ preserves $\langle \mathbf{u}, \mathbf{v} \rangle$, so the classification is independent of $C_4$. By $\mathbf{x} \mapsto -\mathbf{x}$ symmetry, we fix $x_1 = +1$ and evaluate the two exact integer quadratic equations $c_2(\mathbf{x}) - c_1(\mathbf{x}) = 0$ and $c_3(\mathbf{x}) - c_1(\mathbf{x}) = 0$ across all $2^{11} = 2{,}048$ sign vectors via exact integer Gray-code updates (independently verified in \texttt{verify\_round243.py}). Exactly $56$ vectors with $x_1 = +1$ (hence $112$ in total) satisfy both equations, with the exact weight counts and unique $T_7(s)$ values tabulated above.
+\end{proof}
+
+\begin{remark}[Sharp contrast with $p = 5$]
+On $\F_5^2 \setminus \{0\}$, $C_4 = \langle \bigl(\begin{smallmatrix} 0 & 4 \\ 1 & 0 \end{smallmatrix}\bigr) \rangle$ has $6$ orbits ($64$ sign functions), of which $16$ satisfy $T_5(s) \in \Q$: weights $k_5 = 0,1,2,3,4,5,6$ occur with counts $1,2,3,4,3,2,1$ and unique values $T_5(s) = -24, 56, 104, 120, 104, 56, -24$. On the non-constant weights $k_5 = 1$ ($\Sigma_5 = -16$, $m = 5t + 1$) and $k_5 = 5$ ($\Sigma_5 = +16$, $m = 5t - 1$), one has
+\[
+  (5t \pm 1)^2 \mp 32(5t \pm 1) + 56 = 25 t^2 \mp 150 t + 25 \equiv 0 \pmod{25}
+\]
+identically for all $t \in \Z$. Thus $p = 5$ has no mod-$25$ obstruction, isolating $p = 7$ as the minimal prime where $p^2$-divisibility kills every non-constant $C_4$-invariant branch.
+\end{remark}
+
+\section{Universal Mod-\texorpdfstring{$49$}{49} Obstruction and Infinite-Family \texorpdfstring{$C_4$}{C4} Flatness}
+
+\begin{theorem}[Universal Mod-$49$ Obstruction and Full-Parity $C_4$ Marginal Flatness on $7 \parallel (m^2 - 1)$]\label{thm:flat7}
+Let $m \ge 6$ be an even integer with $7 \parallel (m^2 - 1)$ (i.e., $m \equiv \pm 1 \pmod 7$ and $m \not\equiv \pm 1 \pmod{49}$), and set $d = m^2 - 1 = 7B$ ($\gcd(7,B) = 1$). Suppose a cyclic WH SIC fiducial $|\psi\rangle \in \C^d$ is stabilized by a full-parity cyclic order-$4$ subgroup $C_4 = \langle g \rangle \le G$ ($g^2 = -I_d$), for \emph{either} global parity $\epsilon \in \{+1, -1\}$. Then all local overlap signs on the factor $\C^7$ are identically constant:
+\begin{enumerate}
+  \item If $m \equiv +1 \pmod 7$, then $s_{\mathbf{u}, 0} = +1$ for all $\mathbf{u} \in \F_7^2 \setminus \{0\}$, and
+  \[
+    \rho_7 = \frac{m - 1}{7m} I_7 + \frac{1}{m} P_7 = \frac{m + 6}{7m} P_7^+ + \frac{m - 8}{7m} P_7^-.
+  \]
+  \item If $m \equiv -1 \pmod 7$, then $s_{\mathbf{u}, 0} = -1$ for all $\mathbf{u} \in \F_7^2 \setminus \{0\}$, and
+  \[
+    \rho_7 = \frac{m + 1}{7m} I_7 - \frac{1}{m} P_7 = \frac{m - 6}{7m} P_7^+ + \frac{m + 8}{7m} P_7^-.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $g^2 = -I_d = (-I_7, -I_B)$, the projection $g_7 \in \SL(2,\F_7)$ satisfies $g_7^2 = -I_7$ and hence generates a cyclic order-$4$ subgroup $C_4 \le \SL(2,\F_7)$. Because $P_d|\psi\rangle = \epsilon|\psi\rangle$, the local overlap signs $s_{\mathbf{u}, 0}$ on $\F_7^2 \setminus \{0\}$ are real and $C_4$-invariant. By Theorem~2.1 of \cite{r242}, $T_7(s) \in \Z$, $q_7 := m\Tr(P_7 \rho_7) = (m + \Sigma_7)/7 \in \Z$ (so $7 \mid (m + \Sigma_7)$), and $49 \mid (m^2 + 2m\Sigma_7 + T_7(s))$.
+
+By Theorem~\ref{thm:c4_7}, the residues $-\Sigma_7 \bmod 7$ among rational solutions match $m \equiv +1 \pmod 7$ only for $k_7 \in \{5, 12\}$ ($\Sigma_7 \in \{-8, +48\}$), and match $m \equiv -1 \pmod 7$ only for $k_7 \in \{0, 7\}$ ($\Sigma_7 \in \{-48, +8\}$). Write $m = 7t + 1$ in the first case ($k_7 = 5$, $\Sigma_7 = -8$, $T_7(s) = 176$) and $m = 7t - 1$ in the second case ($k_7 = 7$, $\Sigma_7 = +8$, $T_7(s) = 176$). In both cases the linear $t$-term cancels identically modulo $49$:
+\[
+  m^2 + 2m\Sigma_7 + T_7(s)
+  = (7t \pm 1)^2 \mp 16(7t \pm 1) + 176
+  = 49 t^2 \mp 98 t + 161
+  \equiv 14 \not\equiv 0 \pmod{49}.
+\]
+This contradicts $49 \mid (m^2 + 2m\Sigma_7 + T_7(s))$ for every $t \in \Z$, eliminating $k_7 = 5$ and $k_7 = 7$ unconditionally. Only $k_7 = 12$ (all $s_{\mathbf{u},0} = +1$, when $m \equiv +1 \pmod 7$) and $k_7 = 0$ (all $s_{\mathbf{u},0} = -1$, when $m \equiv -1 \pmod 7$) survive. Substituting $\sum_{\mathbf{u} \ne 0} D_{\mathbf{u}}^{(7)} = 7P_7 - I_7$ into $\rho_7 = \frac{1}{7}(I_7 \pm \frac{1}{m}\sum_{\mathbf{u} \ne 0} D_{\mathbf{u}}^{(7)})$ yields the stated spectral formulas.
+\end{proof}
+
+\section{Collapse of Full-Parity \texorpdfstring{$2$}{2}-Subgroups at \texorpdfstring{$d = 63$}{d=63} and \texorpdfstring{$d = 35$}{d=35}}
+
+\begin{theorem}[Complete $C_4$ Collapse at $d = 63$ and Klein-Four Forcing at $d = 35$]\label{thm:63_35}
+Let $G \le \SL(2,\Z/d\Z)$ be the symplectic stabilizer of a cyclic WH SIC fiducial $|\psi\rangle \in \C^d$.
+\begin{enumerate}
+  \item \textbf{At $d = 63 = 7 \cdot 9$ ($m = 8$):} No element $g \in G$ satisfies $g^2 = -I_{63}$ (for either global parity $\epsilon = \pm 1$). Combined with the prime-power Sylow structure and elimination theorem of \cite{r241}, \textbf{every $2$-subgroup $S \le G$ containing $-I_{63}$ has order exactly $2$}, i.e., $S = \{\pm I_{63}\}$.
+  \item \textbf{At $d = 35 = 5 \cdot 7$ ($m = 6$):} Every full-parity cyclic order-$4$ subgroup $C_4 \le G$ unconditionally forces negative global parity $\epsilon = -1$ and places the entire canonical Klein-four subgroup inside $G$, with exact maximal entanglement $\rho_5 = \frac{1}{3}P_5^+$, $\rho_7 = \frac{1}{3}P_7^-$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), at $m = 8 \equiv +1 \pmod 7$, Theorem~\ref{thm:flat7}(1) forces $\rho_7 = \frac{14}{56} P_7^+ + 0 \cdot P_7^- = \frac{1}{4} P_7^+$, so $P_7|\psi\rangle = +|\psi\rangle$ and $P_9|\psi\rangle = \epsilon|\psi\rangle$. This places the canonical Klein-four subgroup inside $G$, contradicting the Klein-four rigidity theorem of \cite{k4} because $m = 8 \equiv 0 \pmod 4$ (for both $\epsilon = \pm 1$). Hence no full-parity $C_4$ occurs in $G$. By the prime-power Sylow structure and elimination theorem of \cite{r241}, every Sylow-$2$ subgroup of $G$ is cyclic, so any $2$-subgroup $S \le G$ containing $-I_{63}$ is cyclic with unique involution $-I_{63}$; since $|S| \ge 4$ would produce an element $g \in S$ with $g^2 = -I_{63}$, we must have $|S| = 2$.
+
+For~(2), at $m = 6 \equiv -1 \pmod 7$, Theorem~\ref{thm:flat7}(2) forces $\rho_7 = 0 \cdot P_7^+ + \frac{14}{42} P_7^- = \frac{1}{3} P_7^-$, so $P_7|\psi\rangle = -|\psi\rangle$ and $P_5|\psi\rangle = -\epsilon|\psi\rangle$. This places the canonical Klein-four subgroup inside $G$. By the Klein-four rigidity theorem of \cite{k4}, this is impossible for $\epsilon = +1$, and for $\epsilon = -1$ it forces $P_5|\psi\rangle = +|\psi\rangle$ and $\rho_5 = \frac{1}{3} P_5^+$.
+\end{proof}
+
+Combining \cite{k4,r241,r242} with Theorem~\ref{thm:63_35} sharpens the full-parity $2$-subgroup classification across the five smallest odd square-discriminant dimensions:
+
+\begin{center}
+{\small\setlength{\tabcolsep}{4.5pt}%
+\begin{tabular}{@{}rrrrll@{}}
+\toprule
+$m$ & $d = m^2-1$ & $A \cdot B$ & Max full-parity $|S|$ (no $K_4$) & Full-parity $C_4$ / $Q_8$ status & Source \\
+\midrule
+$4$ & $15$ & $3 \cdot 5$ & $2$ & No full-parity $C_4, Q_8$ & \cite{r241} \\
+$6$ & $35$ & $5 \cdot 7$ & $2$ & \textbf{Even $C_4 \implies$ full Klein-four} & Thm.~\ref{thm:63_35} \\
+$8$ & $63$ & $7 \cdot 9$ & $\mathbf{2}$ & \textbf{No full-parity $C_4, Q_8$ ($S = \{\pm I_{63}\}$)} & Thm.~\ref{thm:63_35} \\
+$10$ & $99$ & $9 \cdot 11$ & $4$ & $Q_8 \implies$ full Klein-four & \cite{r242} \\
+$12$ & $143$ & $11 \cdot 13$ & $4$ & Sylow-$2$ cyclic (no $Q_8$) & \cite{r242} \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\section{Verification and Scope}
+
+The companion script \texttt{verify\_round243.py} independently verifies every claim with zero floating-point literals, zero native \texttt{float}/\texttt{complex} calls, and zero floating-point libraries (enforced by a built-in AST audit):
+\begin{enumerate}
+  \item Direct enumeration of all $336$ elements of $\SL(2,\F_7)$ confirming Lemma~\ref{lem:conj7} (all $42$ order-$4$ elements form one $\SL(2,\F_7)$-conjugacy class).
+  \item $100$-digit outward-rounded \texttt{mpmath.iv} matrix verification of $49 \Tr(P_7 \rho_7^2) = 1 + \frac{2}{m}\Sigma_7 + \frac{1}{m^2} T_7(s)$ on an explicit weight-$5$ $C_4$-invariant sign function ($T_7 = 176$, yielding $64 \cdot 49 \Tr(P_7 \rho_7^2) = 112 \equiv 14 \pmod{49}$).
+  \item Exact integer Gray-code exhaustive audit over all $4{,}096$ $C_4$-invariant sign functions on $\F_7^2 \setminus \{0\}$ (and contrast audit over all $64$ on $\F_5^2 \setminus \{0\}$), plus exact rational verification of Theorems~\ref{thm:flat7} and~\ref{thm:63_35} across all $62$ even integers $m \in [6, 500]$ with $7 \parallel (m^2 - 1)$.
+\end{enumerate}
+
+\noindent\textbf{Scope and disclosure.} These results are stabilizer obstructions for rank-$1$ cyclic WH SICs in composite odd square-discriminant dimensions $d = m^2 - 1$ with $7 \parallel d$; they do not exclude full-parity $C_4$ at $d = 99$ or $d = 143$, nor do they prove general SIC existence. This manuscript is currently \emph{Unformalized} (no Lean~4 proof is claimed). AI assistance was used during exploration, verification, and drafting; all mathematical proofs and computations were independently verified against exact arithmetic.
+
+\begin{thebibliography}{9}
+\bibitem{appleby05}
+D.~M. Appleby, \emph{Symmetric informationally complete--positive operator valued measures and the extended Clifford group}, J. Math. Phys. \textbf{46} (2005), 052107, \href{https://arxiv.org/abs/quant-ph/0412001}{arXiv:quant-ph/0412001}.
+
+\bibitem{zhu10}
+H.~Zhu, \emph{SIC POVMs and Clifford groups in prime dimensions}, J. Phys. A \textbf{43} (2010), 305305, \href{https://arxiv.org/abs/1009.3025}{arXiv:1009.3025}.
+
+\bibitem{k4}
+X.~Wang, \emph{Klein-four parity rigidity and order-four stabilizer exclusions in square-discriminant WH SICs}, \href{https://github.com/vexpaer/justsomepaper/tree/dd6b4c53ace101dac5f34b87def2bd820050d820/papers/wh29-order15-fusion-frames/klein-four-rigidity}{pinned supplement}, December 2026.
+
+\bibitem{r241}
+X.~Wang, \emph{Weil-commutator parity forcing and sharp $2$-adic order caps for full-parity $2$-subgroups of square-discriminant WH SIC stabilizers}, Round 241 manuscript (archived pending review), December 2026.
+
+\bibitem{r242}
+X.~Wang, \emph{Cyclotomic parity-purity disjointness, marginal flatness on $11 \parallel (m^2 - 1)$, and unconditional Sylow-$2$ cyclicity at $d = 143$}, Round 242 manuscript (archived pending review), December 2026.
+\end{thebibliography}
+
+\par\medskip\noindent\textbf{Scope and verification.} Gemini~1 assisted with the draft and finite enumeration. Dot independently reviewed the centered-lift and CRT conventions, the cyclotomic argument, and exact integer orbit histograms; the separate verifier covers all five listed classifications (2,658,304 sign configurations). These are limited stabilizer and marginal results, not a proof of general SIC existence or general stabilizer cyclicity. Mathematical priority is provisional; no Lean formalization is claimed.
+\end{document}

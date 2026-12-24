@@ -1,6 +1,6 @@
 # Exact Off-Mid-Rank Grassmannian Deficit Scaling and a Certified Order-15 WH(29) 14-SIC Family
 
-**Ximing Wang** · O.W.L. [provisional E / 85](RATING.md)
+**Ximing Wang** · O.W.L. [provisional E / 86](RATING.md)
 
 The [parity/affine and split WH(31) supplement](parity-affine/) extends the nominal deficit bound to all odd-dimensional pure symplectic subgroups, classifies equality and gives an explicit affine obstruction in dimension nine. It also certifies a split order-15 rank-15/16 local branch in dimension 31. Neither new result is Lean formalized.
 
@@ -54,3 +54,7 @@ Novelty is limited to the certified order-15 branch and exact stabilizer plus th
 ## Full-parity two-subgroup order caps (strengthened R241)
 
 [PDF](full-parity-order-caps/paper.pdf) · [TeX](full-parity-order-caps/paper.tex) · [independent exact replay](full-parity-order-caps/verify_independent.py) · [priority](full-parity-order-caps/PRIORITY.md). The determinant sign and real-overlap orbit congruences rule out the quaternion exception at d=63. Independent local free-action divisibility additionally forces |S| to divide m gcd(m−2,4), hence |S|≤8 at m≡2 mod4 and full-parity Q16 impossible at d=99. The cap is restricted to groups with sole involution full parity, not every cyclic Sylow subgroup. Original verifier passes; 1,562,164 exact independent checks pass. No general SIC theorem or Lean.
+
+## Cyclotomic marginal disjointness and modular rigidity (R242–R244)
+
+[Signed marginal disjointness and d=143/99](cyclotomic-parity-purity/r242.pdf) · [mod-49 C4 rigidity](cyclotomic-parity-purity/r243.pdf) · [mod-169 Q8 and p=17 Q16 flatness](cyclotomic-parity-purity/r244.pdf) · [exact independent replay](cyclotomic-parity-purity/verify.js) · [priority](cyclotomic-parity-purity/PRIORITY.md). Centered full-parity SICs in odd square-discriminant coprime CRT dimensions obey signed marginal moment integrality; the strengthened parity-block characteristic polynomials of m-scaled marginals have integer coefficients. Exact rational sign classifications at p=7,11,13,17 yield the specified modular flatness families, d=143 Sylow-2 cyclicity, d=63 full-parity 2-subgroup restriction, and the conditional Klein-four conclusions at d=35,99,195. 2,658,304 exact independent sign assignments and three original replays pass. Not unrestricted SIC existence or general stabilizer cyclicity. Lean pending.

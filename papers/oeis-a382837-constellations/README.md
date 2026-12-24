@@ -21,3 +21,7 @@ lake build
 ## December 23 independent audit and density improvement
 
 [Exact lower-density certificate](DENSITY_CERTIFICATE.md) proves an exact rational lower-density bound of approximately 0.060554889614, strictly above 6%, versus the lower bound 1/210 currently recorded in the OEIS entry. Two independent integer enumerations agree, and all 10,000 published terms were replayed. The density bound is not Lean-formalized and does not establish existence of a natural density. Original even-gap priority is credited above; the original prose archive is not the current attribution statement.
+
+## December 24: improved certificate and partial Lean verification
+
+Extending the cofactor prefix to B=58 with the unchanged modulus verifies the strictly stronger lower-density bound 30053165375655708163/488837377157850670950 > 6.1% (0.061478861437). Both exact independent Python enumerations pass. New standalone [Lean core](A382837DensityCore.lean), [kernel arithmetic](A382837DensityArithmetic.lean) and [bridge](A382837DensityBridge.lean) compile under Lean 4.24.0; they prove the scaled alternating cofactor bound and periodic count implication, the B=15 and B=23 numerical class sums, and the B=58 cofactor-bound specialization. The full B=58 class-weight sum and integration of the totient and divisor-list bridges remain unformalized. See [updated density certificate](DENSITY_CERTIFICATE.md) for exact scope and reproduction. No new release or OEIS submission.

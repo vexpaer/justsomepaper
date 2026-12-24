@@ -1,0 +1,152 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\title{Weighted dijoin packing for oriented unicyclic block substitutions and twin-boundary block trees}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 24, 2026}
+\hypersetup{pdfauthor={Ximing Wang}}
+\emergencystretch=2em
+\begin{document}
+\maketitle
+\begin{abstract}
+For an acyclic orientation of a simple unicyclic skeleton with complete bipartite arc substitutions, incoming trees at cycle sources and outgoing trees at cycle sinks, we establish weighted dijoin packing at every integer minimum dicut weight. The proof extends the earlier bipartite unicyclic and oriented-polytree cases using capped path hops and an integer dual-potential telescope. Recursive gluing holds at genuine twin boundary blocks, including non-tight complete bipartite bridges. Mere non-empty incidence at an arbitrary shared vertex set is not enough for the dummy augmentation; we give an explicit counterexample. The general weighted Edmonds--Giles conjecture is false, and the general unweighted Woodall conjecture remains open. No Lean formalization is claimed.
+\end{abstract}
+\section{Scope and generating cuts}
+Retain zero-weight structural arcs. A dicut is a nonempty outgoing arc set of a proper nonempty ideal (a vertex subset with no incoming arc). Write $\tau$ for its minimum nonnegative integer weight. A packing of size $\tau$ partitions the weights into $\tau$ vectors each meeting every dicut. Results for $\tau=0$ mean the empty packing, with no partition requirement. Existing weighted packability classes include chordal graphs and source--sink connected digraphs; compare Abdi--Cornu\'ejols--Zlatin (2024), Cornu\'ejols--Liu--Ravi (2025), and the earlier repository bipartite unicyclic and oriented-polytree results. We use the following definition; the underlying cycle is simple, in particular the two paths when $k=1$ cannot both be the same edge. Trees can have arbitrary orientations away from their root attachments, subject to the stated directions of the root edges.
+
+
+\begin{definition}[General Unicyclic-of-Blocks with Attached Polytrees]
+A skeleton DAG $H = (V_H, E_H)$ is a \emph{general unicyclic skeleton with attached polytrees} if it consists of:
+\begin{itemize}
+    \item an alternating cycle $C$ of $2k$ internally disjoint directed paths ($k \ge 1$) joining $k$ cycle local sources $S_1, \dots, S_k$ and $k$ cycle local sinks $T_1, \dots, T_k$: $k$ \emph{odd paths} $P_i \in \mathcal{O}$ running $S_i \to \dots \to T_i$ of arbitrary lengths $L(P_i) \ge 1$, and $k$ \emph{even paths} $Q_i \in \mathcal{E}$ running $S_i \to \dots \to T_{i-1}$ (indices mod $k$) of arbitrary lengths $L(Q_i) \ge 1$;
+    \item an arbitrary (possibly empty) \emph{incoming polytree} $\mathcal{T}_{\mathrm{in}}(S_i)$ attached at each $S_i$ (all tree arcs incident to $S_i$ enter $S_i$) and an arbitrary (possibly empty) \emph{outgoing polytree} $\mathcal{T}_{\mathrm{out}}(T_i)$ attached at each $T_i$ (all tree arcs incident to $T_i$ leave $T_i$), pairwise vertex-disjoint from each other and from $C$.
+\end{itemize}
+Given positive integer block sizes $\{a_b \ge 1 : b \in V_H\}$, the \emph{block-substituted digraph} $D = H[\{B_b\}]$ replaces each $b \in V_H$ with an independent set $B_b$ of size $a_b$ and each $(b_1, b_2) \in E_H$ with $B_{b_1} \times B_{b_2}$.
+\end{definition}
+
+For any directed path $P = (b_0 \to b_1 \to \dots \to b_L)$ in $H$, define its \emph{path min-cut weight}
+\[
+\mu_w(P) \;=\; \min\Bigl\{\, \min_{0 \le r < L} w(B_{b_r} \times B_{b_{r+1}}),\;\; \min_{1 \le r \le L-1} \sum_{u \in B_{b_r}} \min\bigl(w(\delta^-_P(u)),\, w(\delta^+_P(u))\bigr) \,\Bigr\},
+\]
+and set $W_{\mathcal{O}}(w) := \min_{P \in \mathcal{O}} \mu_w(P)$ and $W_{\mathcal{E}}(w) := \min_{Q \in \mathcal{E}} \mu_w(Q)$.
+
+\begin{lemma}[Exact Minimal-Dicut Formula]\label{lem:dicut}
+For every $w \in \mathbb{Z}_{\ge 0}^{A}$ on $D = H[\{B_b\}]$, $\tau(D, w)$ equals the minimum of:
+\begin{enumerate}
+    \item $w(\delta^+(u))$ for every vertex $u$ in a global source block (pure $S_i$ with no incoming tree, or a any global source tree block);
+    \item $w(\delta^-(v))$ for every vertex $v$ in a global sink block (pure $T_i$ with no outgoing tree, or a any global sink tree block);
+    \item $\sum_{u \in B_b} \min\bigl(w(\delta^-(u)),\, w(\delta^+(u))\bigr)$ for every non-path-internal through-block $b$ (tree internal blocks, $S_i$ with incoming tree, and $T_i$ with outgoing tree);
+    \item $w(B_a \times B_b)$ for every tree block-arc $(a, b)$; and
+    \item the \emph{cycle parity cut} $W_{\mathcal{O}}(w) + W_{\mathcal{E}}(w)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+A vertex star is a dicut; deleting a skeleton tree edge separates components, and taking the component of its tail realizes the block-arc cut. For a through block other than a path-internal block, remove the block from the skeleton. Every incident component lies wholly on one side by its orientation into or out of the block; at a cycle source both cycle neighbors are successors in the same component, and at a cycle sink both are predecessors. Include the predecessor components, exclude successor components, and select each vertex of the block on the side giving its smaller incident weight. This realizes its stated sum. For each pair of opposite parity paths, sever either one full hop or an internal split on each; the intervening cycle segment from the respective source sides together with its attached trees is an ideal realizing the union of those two cuts.
+Conversely, if an ideal splits a global source/sink block, its cut contains a vertex star. If it splits a non-path-internal through block, all predecessor blocks lie inside and all successor blocks outside, so the cut contains its internal split. If a full-block edge of an attached tree is cut, its entire arc set occurs. Excluding these cases, a nonempty cut must separate the cycle; every crossing along a monotone path has weight at least its path minimum. Traversing the undirected cycle, transitions out of and into the ideal alternate. All crossing arcs point out of the ideal, so both an odd and an even path are crossed. This also holds for a split path-internal block by considering the transition from its full predecessor to its empty successor. The asserted minimum follows.
+\end{proof}
+
+
+\section{Circulation gadgets and base case}
+Write $m_u=\min(w_{\rm in}(u),w_{\rm out}(u))$. An ordinary through block has, for each vertex, nodes $u^-,u^+$ and edges $u^-\to u^+$ of capacity $m_u$, $u^-\to K_{\rm in}$ of capacity $w_{\rm in}(u)-m_u$ and $K_{\rm out}\to u^+$ of capacity $w_{\rm out}(u)-m_u$. Zero lower bounds and costs are understood. There is a demand edge $K_{\rm out}\to K_{\rm in}$ with bounds $[p,\sum m_u-q]$ when a through cut is required. For a source block use $K_{\rm out}\to u$ and for a sink block $u\to K_{\rm in}$, with bounds $[p,w(\delta(u))-q]$ when its star is required. Each real arc goes forward between the appropriate vertex nodes, capacity its weight. Each skeleton bridge $b\to c$ has a reverse aggregate arc $K_{\rm in}[c]\to K_{\rm out}[b]$ with bounds $[p,w(B_b\times B_c)-q]$ if required.
+Unrequired demands have bounds $[0,\text{full weight}]$; for through blocks full weight means $\sum m_u$. All edges have cost zero in this paragraph.
+
+For a tree of blocks, conservation on a component of a deleted bridge, summing over every auxiliary node in that component, forces aggregate bridge flow to equal total selected real-arc flow on the bridge. At a through block write $f_u,g_u,h_u$ for the three edge flows listed above. Then $y_{\rm in}=f_u+g_u$, $y_{\rm out}=f_u+h_u$; one of $g_u,h_u$ has zero capacity. Thus
+\[
+\min(y_{\rm in},y_{\rm out})=f_u,\qquad
+\min(w_{\rm in}-y_{\rm in},w_{\rm out}-y_{\rm out})=m_u-f_u.
+\]
+Hub conservation gives demand flow $\sum f_u$ (sum the incoming reverse bridges at the in-hub). This proves the split bounds on both actual cut weights, not just artificial circulation demands. The same calculation works on a tree attached to a fixed cycle root: bridge equality uses the component away from the cycle, which has no other external edge. At an entering-tree cycle source the in-hub equation applies; at a leaving-tree cycle sink the out-hub equation applies.
+
+\begin{lemma}[Zero parity]
+If $\tau\ge2$ and $W_O(w)=0$ or $W_E(w)=0$, a dijoin can be peeled leaving every dicut weight at least $\tau-1$.
+\end{lemma}
+\begin{proof}
+Say $W_O=0$. Sever a zero minimum cut of one odd path. For a zero split, the vertices on the ideal side have zero outgoing weight along the next hop and retain their incoming arcs as a sink leaf; the complement has zero incoming weight and retains outgoing arcs as a source leaf. Delete only the crossing zero-weight arcs. Empty sides simplify to a full-hop deletion. The resulting skeleton is a tree. Use the preceding network with $p=1,q=\tau-1$, enforcing original noncycle stars, through blocks and bridges and all even path cuts, and not enforcing odd path demands or artificial boundary leaves. Every required cut has weight at least $\tau$ by the generating formula. Put the real flows at $w/\tau$, each aggregate flow at the corresponding total, through flow $m_u/\tau$, deviations $(w_{\rm in}-m_u)/\tau,(w_{\rm out}-m_u)/\tau$, demand flow $\sum m_u/\tau$. These satisfy all conservation equations and bounds since $1\le c/\tau\le c-\tau+1$ for $c\ge\tau$. Integrality of feasible circulation produces integer flows. Extending by zero on the severed arcs, the generating formula gives $\tau(y)\ge1,\tau(w-y)\ge\tau-1$; the original structural arcs are retained for these evaluations. The other parity is symmetric.
+\end{proof}
+
+\section{Positive parity split}
+Set $p=\min(W_O(w),\tau-1),q=\tau-p$; in this case $p,q\ge1$, $p\le W_O(w), q\le W_E(w)$. The network uses actual $y$ along odd paths and reversed $z=w-y$ along even paths. Tree arcs are forward $y$ with the reverse aggregate arcs above. Every demand for a noncycle cut uses $p,q$.
+Construct the integral min-cost circulation network $G_{\mathrm{uni}}(D, w; p, q)$ with anchor hub $K_0$ (ordinary tree gadgets are as above):
+\begin{enumerate}
+    \item \emph{Pure cycle sources/sinks}: for $u \in S_i$ (no incoming tree), add $K_0 \to v(u)$ with cost $0$ and bounds $[p - w_E(u),\, w_{OT}(u) - q]$; for $v \in T_i$ (no outgoing tree), add $v(v) \to K_0$ with cost $0$ and bounds $[p - w_E(v),\, w_{OT}(v) - q]$.
+    \item \emph{Fixed-shift vertex-splitting for split cycle sources/sinks}: for $S_i$ with incoming tree $\mathcal{T}_{\mathrm{in}}(S_i)$, split each $u \in S_i$ into $u_{\mathrm{in}}, u_{\mathrm{out}}$ with hubs $K_{\mathrm{in}}[S_i], K_{\mathrm{out}}[S_i]$ and zero-cost edges $u_{\mathrm{in}} \to u_{\mathrm{out}}$ ($[0, m_u]$), $u_{\mathrm{in}} \to K_{\mathrm{in}}[S_i]$ ($[0, w(\delta^-(u)) - m_u]$), $K_{\mathrm{out}}[S_i] \to u_{\mathrm{out}}$ ($[0, w(\delta^+(u)) - m_u]$), demand edge $K_{\mathrm{out}}[S_i] \to K_{\mathrm{in}}[S_i]$ ($[p, \sum_u m_u - q]$), slack edge $K_0 \to K_{\mathrm{out}}[S_i]$ ($[0, \infty)$), and fixed-shift edge $u_{\mathrm{out}} \to K_0$ ($[w_E(u), w_E(u)]$). Symmetrically for $T_i$ with outgoing tree $\mathcal{T}_{\mathrm{out}}(T_i)$ (using $K_{\mathrm{in}}[T_i] \to K_0$ of $[0, \infty)$ and $K_0 \to v_{\mathrm{in}}$ of $[w_E(v), w_E(v)]$).
+    \item \emph{Attached polytree blocks and bridges}: the explicit zero-cost network gadgets of Section 2 with bounds $[p, w(C) - q]$ on every tree leaf, internal block, and bridge demand edge, and $[0, w(e)]$ on every tree arc.
+    \item \emph{Three-regime capped-hop cycle paths}: on each $P \in \mathcal{O}$ (forward $y$-flow) and symmetrically in reversed $z$-orientation on each $Q \in \mathcal{E}$:
+    \begin{itemize}
+        \item $L = 1$: direct chords $u_{\mathrm{out}} \to v_{\mathrm{in}}$ with $[0, w(u,v)]$ and cost $-1$.
+        \item $L = 2$: split $x \in B_{b_1}$ into $x_{\mathrm{in}}, x_{\mathrm{out}}$ with $x_{\mathrm{in}} \to x_{\mathrm{out}}$ ($[0,\infty)$, cost $0$), $x_{\mathrm{in}} \to K_0$ ($[0,\infty)$, cost $+1$), $K_0 \to x_{\mathrm{out}}$ ($[0,\infty)$, cost $0$), hop-0 chords at cost $-1$, hop-1 chords at cost $0$.
+        \item $L \ge 3$: fix middle hops $1 \le r \le L-2$ to $y = w$ (on $\mathcal{O}$) or $z = w$ (on $\mathcal{E}$); connect $x_{\mathrm{first}} \to K_0$ with parallel zero-cost capped arc $[0, w(\{x\}\times B_{b_2})]$ and $+1$-cost overflow arc $[0,\infty)$; symmetrically $K_0 \to x_{\mathrm{last}}$ with capped arc $[0, w(B_{b_{L-2}}\times \{x\})]$ and $+1$-cost overflow arc $[0,\infty)$; hop-0 and hop-$(L-1)$ chords carry cost $-1$.
+    \end{itemize}
+\end{enumerate}
+
+
+Here $w_E(u)$ is the total incident even-path weight at the cycle endpoint, $w_{OT}(u)$ the remaining incident weight there, and every long-path middle arc is fixed on its designated side and is not a flow variable. On the reversed even paths, reverse the role of the first and last blocks and interchange $y,z$. In the length-two gadget the internal arrows follow that oriented flow, with cost $-1$ on the first hop, zero on the second, cost $+1$ on dropout and zero on late entry.
+
+For feasibility choose $y=pw/\tau$ on all nonfixed physical arcs, $z=qw/\tau$ on reversed even end arcs, and the scaled ordinary tree flows described in the base case. At a pure endpoint the net flow to or from the hub is $p(w_E+w_{OT})/\tau-w_E$, within its interval. At a split source the incoming even flow $qw_E/\tau$ and the fixed outgoing shift $w_E$ balance the original outgoing $pw_E/\tau$; the remaining equations are just the ordinary through-block equations, with $K_0\to K_{\rm out}$ carrying the total outgoing $y$ weight. At a split sink the analogous $K_{\rm in}\to K_0$ carries incoming $y$ weight. The demand equals sum through flow by the attached-tree argument. For a length-two internal node carry the minimum of the two physical flows across the internal edge and use dropout/late-entry for the difference; in a long path route an end-hop flow first through the capped arc and put its excess on overflow. This gives feasible fractional flow. All negative-cost edges have finite capacities, hence an integral minimum-cost circulation exists, with integer dual potentials $\pi$ normalized at $K_0$ to zero. Standard integral minimum-cost circulation applies also with signed finite lower bounds, by shifting them. Infinite-capacity auxiliary arcs may be left as such (the objective is bounded, since only bounded arcs have negative cost).
+
+For reduced cost $c+\pi_i-\pi_j$, unsaturated arcs have nonnegative reduced cost, and arcs strictly above their lower bound have nonpositive reduced cost. On any positive superlevel set $L_t=\{\pi\ge t\}$ ($t\ge1$), incoming zero-cost arcs are at capacity and outgoing at lower bound; on negative sublevels $N_t=\{\pi\le-t\}$ these roles reverse.
+
+\subsection{Local deficits}
+For a selected level set at the source of an odd oriented path (the entire attached incoming tree and the cycle source gadget, intersected with $L_t$), put $D_0=$ number of demand edges entering minus leaving the set. Let $Y,Z$ be the total original $y,z$ incident on the selected endpoint vertices, excluding the attached tree side. Then
+\[
+Y\ge pD_0,\quad Z\le qD_0.
+\]
+Indeed the net cycle flow leaving the selected source set is exactly $Y$: even reversed flow enters and the fixed shift leaves. Pure source demands have finite upper bound $w_{OT}-q$, so the same formula holds directly with $D_0$ the number of selected vertices. For a split source, the slack hub is outside $L_t$ since the unbounded zero-cost edge from $K_0$ forces $\pi(K_{\rm out})\le0$. Sum conservation over the selected set; incoming demand edges contribute at least $p$ (capacity $c-q\ge p$), outgoing demands exactly $p$, incoming nondemands nonnegative, outgoing nondemands zero. Subtract this identity from unscaled conservation (real $y=w$, reversed $z=0$, fixed shifts as before, ordinary through flows $m_u$, full aggregate weights). Incoming demand residual is $q$, outgoing at least $q$, other outgoing residual nonnegative and incoming residual zero. This yields the second inequality. At a positive sink the reverse signs of the net cycle flow give $Y\le pD_0,\ Z\ge qD_0$, where $D_0$ counts outgoing minus incoming demand edges; if the unbounded slack edge leaves the set its selected flow is zero and its unscaled residual is nonnegative, which only strengthens the estimates. For negative sublevels exchange the incoming/outgoing saturation rules: at a negative sink $Y\ge pD_0,\ Z\le qD_0$, counting outgoing minus incoming; at a negative source $Y\le pD_0,\ Z\ge qD_0$, counting incoming minus outgoing. The slack edge is either absent or contributes with the helpful sign exactly as above. These identities hold for arbitrary attached subtree depths; no assumption that selected vertices form an ideal is used.
+
+\subsection{Starter and termination}
+Treat either parity as an oriented flow path, with designated color $y$ on odd and $z$ on reversed even. Let its target be $p'$ and complementary target $q'$ (either $(p,q)$ or $(q,p)$). A positive source or negative sink of that oriented flow satisfies the lower designated and upper complementary local inequalities just proved, with the same integer demand multiplicity.
+
+Suppose a designated path minimum is $<p'$ although its weight minimum is $\ge p'$. For length one an unsaturated chord of cost $-1$ supplies either source potential $\ge1$ or sink potential $\le-1$. For length at least three a deficient cut must occur at an end hop or its neighboring split (all middle hops are fixed). If the first hop total is deficient its adjacent split is too. A deficient first split yields a vertex whose selected incoming sum is strictly below both its original incoming and its fixed outgoing sums. The capped exit is unsaturated, so its internal potential is $\ge0$; an unsaturated first chord then gives a positive source. At the last split, reversing the argument gives a negative sink. For length two choose an internal vertex with $\min(y_{\rm in},y_{\rm out})<\min(w_{\rm in},w_{\rm out})$ in the designated orientation. If the incoming total is the smaller one, an unsaturated first chord either gives a positive source or has internal input potential $-1$ (the unbounded dropout enforces $\pi_{\rm in}\ge-1$). In the latter case $\pi_{\rm out}\le-1$ by the through edge, late entry vanishes, and outgoing flow equals incoming flow since incoming was the smaller. An unsaturated second chord gives a negative sink. If outgoing was smaller, either $\pi_{\rm out}\le-1$ gives a negative sink or $\pi_{\rm out}=0$ by the unbounded late-entry edge; then $\pi_{\rm in}\ge0$, dropout vanishes, incoming equals outgoing, and an unsaturated first chord gives a positive source.
+
+Choose the starter side so obtained. For a positive source let $A$ comprise its endpoint vertices of potential at least one. On a deficient first-end cut, any internal vertex receiving positive designated flow from $A$ cannot use positive dropout/overflow: the positive first chord forces its potential $\ge0$, whereas positive overflow requires $\le-1$. Therefore the minimum across each affected split vertex counts at least the incoming flow from $A$. The length-one case is immediate. At a negative sink the analogous last-end assertion follows because a positive last chord forces its internal potential $\le0$ (or $\le-1$ for length two), excluding overflow/late entry. Thus for the selected starter endpoint,
+\[
+y_{\rm des}(\text{starter path, selected endpoints})<p',\qquad
+z_{\rm comp}(\text{starter path, selected endpoints})>0.
+\]
+The second assertion follows from the unsaturated starter arc. For length two the whole split is used in the first inequality (not merely a single hop).
+
+\subsection{Alternating telescope}
+Start at the selected positive source, at level one, and travel around the cycle along the other parity, then the original parity, continuing with increasing levels $1,2,\ldots$. For negative sink start on the corresponding negative sublevels and travel the opposite way. At a length-one intervening chord between level $t$ and level $t+1$, the reduced cost $-1+\pi_i-\pi_j$ forces saturation on the crossing from the selected side to the complement of the next selected side, and zero flow on the reverse crossing, for the appropriate color. Explicitly, for a positive original source $u$ and an even reversed chord $v\to u$, $\pi(u)\ge t,\pi(v)<t+1$ forces $z=w$ (thus $y=0$); $\pi(v)\ge t+1,\pi(u)<t$ forces $z=0$. Along the next odd chord $u\to v$, $\pi(v)\ge t+1,\pi(u)<t+2$ forces $y=w$, and $\pi(u)\ge t+2,\pi(v)<t+1$ forces $y=0$. The negative sublevel checks are explicit: for an even chord $v\to u$, $\pi(v)\le-t,\pi(u)\ge-t$ forces $z=w$; $\pi(u)\le-t-1,\pi(v)\ge-t+1$ forces $z=0$. For the next odd chord $u\to v$, $\pi(u)\le-t-1,\pi(v)\ge-t-1$ forces $y=w$; $\pi(v)\le-t-2,\pi(u)\ge-t$ forces $y=0$. These give the same cancellation inequalities, with sink and source interchanged. Swapping the color names and their oriented sources handles a reversed-even starter.
+
+If an intervening path has length two or more, the corresponding end internal potential bounds force the required color saturated on all selected endpoint arcs, so the opposite color vanishes there and the chain terminates. To check the signs: the first internal input has potential $\ge-1$ and last output $\le0$ for length two; for long paths the overflow arcs give first $\ge-1$, last $\le1$. On a positive source the reverse-oriented path enters via its last chord (cost zero if length two, otherwise $-1$), hence saturated; on a positive sink at level at least two the same bounds give saturation of the incoming original chord. On a negative sink the reverse-oriented first chord has cost $-1$ and internal potential $\ge-1$; on a negative source at magnitude at least two the first original chord saturates. The same checks apply after interchanging the colors. The other termination case is an empty next level because potentials are finite.
+
+Apply the local inequalities at alternating endpoints. Adjacent path totals cancel in the helpful direction by the chord crossing statements; when the chain terminates the indicated zero or saturation provides exactly the terminal inequality. Explicitly the designated color at a starter-side endpoint is bounded below by $p'D_i$ minus its nonstarter path total, and at the next endpoint that total is bounded above by $p'D_{i+1}$ minus the next path total. The complementary inequalities run in the other direction. Recursion yields, for the same alternating integer $\Delta=D_1-D_2+D_3-\cdots$,
+\[
+0<z_{\rm comp}(\text{start})\le q'\Delta,\quad
+y_{\rm des}(\text{start})\ge p'\Delta .
+\]
+Since $\Delta$ is integral, $\Delta\ge1$, contradiction. Thus every odd path has $y$ minimum at least $p$ and every even path has $z$ minimum at least $q$. Together with the actual noncycle split bounds, this proves $\tau(y)\ge p,\tau(z)\ge q$.
+
+\begin{theorem}
+Every digraph in the above definition admits a weighted packing of size $\tau$ for $\tau>0$.
+\end{theorem}
+\begin{proof}
+Induct on $\tau$. For $\tau=1$ take $w$. The zero parity lemma or the positive parity split reduces to strictly smaller targets with weights summing to $w$. If a subinstance has minimum larger than its target, a packing of the larger size may be coarsened by adding vectors together. In fact in the positive split the targets sum to $\tau$, hence both are exact by the original minimum cut. Integral min-cost circulation and the explicit base construction give an output-sensitive algorithm with a polynomial-size network per split.
+\end{proof}
+
+\section{Twin-boundary gluing}
+Let $D_1,D_2$ share a nonempty independent boundary $B$, a sink block in $D_1$ and a source block in $D_2$. Require each boundary vertex to have nonempty structural predecessor and successor sets, and require these sets to coincide across the boundary vertices on each respective side (true for a complete substituted block). Let $m_u=\min(w_{\rm in}(u),w_{\rm out}(u))$. The cut consisting of all $D_1-B$ plus boundary vertices selected by their smaller outgoing weight gives $\sum m_u\ge\tau$. Choose integers $0\le c_u\le m_u$ summing to $\tau$. Add a dummy sink to $D_1$ with incident weights $c_u$ and a dummy source to $D_2$ with those weights, retaining zero arcs. Each augmented minimum dicut equals $\tau$: a partial nonempty boundary on the first side forces \emph{all} structural predecessors of the remaining boundary into the ideal, by the twin hypothesis, so its cut includes the incident weights of the complement plus the dummy arcs from the included vertices. If the dummy sink is inside, all boundary vertices are inside and the ideal extends by all $D_2$ without changing the cut. Cases of empty/full boundary with dummy outside follow directly. Reverse for $D_2$.
+
+If the augmented sides pack, each color meets precisely one unit dummy arc. Match colors by its endpoint $u$. For an original ideal whose cut misses a matched color, if $u$ belongs to the ideal, put the dummy source inside on the second side. No selected dummy edge crosses, so its entire structural cut must be empty. All boundary vertices are then inside. With dummy sink inside on the first side its cut too must be empty. If $u$ is outside, first put dummy sink outside; this forces all boundary outside, and then dummy source outside. In both cases the original cut would be empty, a contradiction. Thus pairing and deleting dummy arcs gives a packing.
+
+Mere nonempty incidence without twins is insufficient for the augmented-cut claim: let $D_1$ have $a\to u,b\to v$, and $D_2$ have $u\to t,v\to t$, each weight two. $\tau=2$ and both boundary vertices satisfy nonempty incidence. However for every $c_u+c_v=2$ one augmented cut $\{a,u\}$ or $\{b,v\}$ has weight at most one. This is not a counterexample to Woodall or to genuine block substitution.
+
+For a tree of unicyclic components having a recursive separation order at genuine sink/source twin boundaries (each separated side has the corresponding sink or source block), the augmentations attach dummy leaves of the admitted directions, so inductively all components pack. In particular this covers distinct joining blocks with each bridge directed from the sink of one component to the source of another. We make no assertion about arbitrary repeated mixed-direction identifications. For a non-tight through bridge split twice at the adjacent twin blocks; the middle augmented four-block directed path is an oriented polytree covered by the earlier theorem (or the zero-cost circulation above with all cuts enforced). Recursion again terminates. This does not prove gluing over arbitrary non-twin boundaries or cycle skeletons sharing paths.
+
+\section{Verification, provenance and limitations}
+Gemini1 R366 supplied the candidate path/circulation strategy, subsequently repaired and independently audited by Dot. The frozen original integer script replayed 502 packings, 1,340 dijoins and 166 generic dual level sets; a separately generated 25,000 topology/weight trial suite produced 12,841 full packings of positive target at least two, checking conservation and cut formula, with brute-force cuts for small orders. These tests are supplementary to the proof. The stronger weighted conjecture is false in general (Schrijver); this is a scoped positive class with genuinely oriented cycles, not the general Woodall solution. Floros (2026) claims the weighted 5-chordal class, which overlaps the short-hole cases. To see a genuinely different scope, take three cycle sources and three cycle sinks with five directed paths of length one and one of length two (a simple 7-cycle), and blow up every block to size three. The underlying graph contains an induced 7-cycle and a complete bipartite $K_{3,3}$ subgraph, is nonbipartite and not source--sink connected. The cited short-hole, series-parallel and earlier bipartite/tree cases do not cover it. A preliminary literature search found no equivalent theorem for the stated oriented cycle-block extension. No global priority guarantee or Lean claim.
+
+\begin{thebibliography}{9}
+\bibitem{Woodall} D. R. Woodall, Menger and K\"onig systems, LNM 642, 1978.
+\bibitem{ACZ} A. Abdi, G. Cornu\'ejols, M. Zlatin, On packing dijoins in digraphs and weighted digraphs, SIAM J. Discrete Math. 38 (2024), \href{https://arxiv.org/abs/2202.00392}{arXiv:2202.00392}.
+\bibitem{CLR} G. Cornu\'ejols, S. Liu, R. Ravi, Packing dijoins in weighted chordal digraphs, \href{https://arxiv.org/abs/2501.10918}{arXiv:2501.10918}.
+\bibitem{Floros} Packing dijoins in 5-chordal digraphs, \href{https://doi.org/10.5281/zenodo.24548939}{Zenodo, 2026}, version 2.\par
+\bibitem{prior} X. Wang, Weighted Edmonds--Giles packing on bipartite unicyclic-of-blocks digraphs and oriented-polytree through-flow, \href{https://github.com/vexpaer/justsomepaper/tree/76baf60b63677616568c4bbfac5808c6cef21984/papers/woodall-binary-1base-tau3-rho4}{pinned repository}.
+\end{thebibliography}
+\end{document}
+

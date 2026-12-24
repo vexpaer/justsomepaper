@@ -40,3 +40,5 @@ December 24 R368 reassessment: **provisional E / 87** (22 difficulty, 22 origina
 
 
 December 24 R369/R370 reassessment: **provisional E / 87** retained (22 difficulty, 22 originality, 15 importance, 16 reach, 6 history/attention, 6 methodology). The arbitrary odd-hop fan-sink class is a substantive new scope and its signed projection proof is rigorously supported; no new grade point simply for adding another overlapping structural theorem. General Woodall and unrestricted gluing remain open. [Proof](odd-hop-fan-sink/paper.pdf) · [priority](odd-hop-fan-sink/PRIORITY.md). Lean pending.
+
+December 24 R371 reassessment: **provisional E / 87** retained (22 difficulty, 22 originality, 15 importance, 16 reach, 6 history, 6 methodology). Removing the spine expands the exact family, with corrected dual-anchored budget/cut proof, but overlaps the prior structural packing advance and does not merit extra points merely for scope aggregation. [Corrected proof](spineless-odd-hop-fan-sink/paper.md) · [independent replay](spineless-odd-hop-fan-sink/verify_projection.js). General Woodall open; Lean pending.

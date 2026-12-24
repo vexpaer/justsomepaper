@@ -77,3 +77,8 @@ All 1-base matroids under the ACZ sink-regular hypotheses lie in the stated latt
 ## Arbitrary odd-hop fan-sink packing (R369/R370, corrected)
 
 [PDF](odd-hop-fan-sink/paper.pdf) · [TeX](odd-hop-fan-sink/paper.tex) · [original replay](odd-hop-fan-sink/r370.py) · [independent replay](odd-hop-fan-sink/independent.py) · [priority](odd-hop-fan-sink/PRIORITY.md). For every specified fan-sink digraph with singleton first pole, at least one directed spine, arbitrary terminal/internal sink layers and arbitrary alternating odd-hop branches, the minimum weighted nonempty dicut is attained by an integral dijoin packing. Signed shortest-path projection and compressed Hoffman circulation provide an output-sensitive method, including the actual original Witness C with τ=4. Corrected fixture identification and conditional separator scope. Original 480 packings plus independent 729 ternary instances, 400 mixed cases and ten Witness C allocations; not general Woodall or arbitrary recursive gluing. Lean pending.
+
+
+## Spineless odd-hop fan-sink packing (R371, corrected)
+
+[Independent corrected proof source](spineless-odd-hop-fan-sink/paper.md) · [budget audit](spineless-odd-hop-fan-sink/verify_budgets.js) · [projection/cut audit](spineless-odd-hop-fan-sink/verify_projection.js). Removes the directed-spine hypothesis for the stated purely bipartite fan-sink class, with coupled forward/backward anchor budgets. Corrected mixed-arc cycles and terminal projection; 35,311 budget profiles and 1,200 global instances (994,560 Hoffman cuts) independently verified. No unconditional non-twin recursive gluing, general Woodall resolution or Lean; PDF/typesetting follow-up pending.

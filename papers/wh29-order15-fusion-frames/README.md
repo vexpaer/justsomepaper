@@ -1,6 +1,6 @@
 # Exact Off-Mid-Rank Grassmannian Deficit Scaling and a Certified Order-15 WH(29) 14-SIC Family
 
-**Ximing Wang** · O.W.L. [provisional E / 86](RATING.md)
+**Ximing Wang** · O.W.L. [provisional E / 87](RATING.md)
 
 The [parity/affine and split WH(31) supplement](parity-affine/) extends the nominal deficit bound to all odd-dimensional pure symplectic subgroups, classifies equality and gives an explicit affine obstruction in dimension nine. It also certifies a split order-15 rank-15/16 local branch in dimension 31. Neither new result is Lean formalized.
 
@@ -58,3 +58,7 @@ Novelty is limited to the certified order-15 branch and exact stabilizer plus th
 ## Cyclotomic marginal disjointness and modular rigidity (R242–R244)
 
 [Signed marginal disjointness and d=143/99](cyclotomic-parity-purity/r242.pdf) · [mod-49 C4 rigidity](cyclotomic-parity-purity/r243.pdf) · [mod-169 Q8 and p=17 Q16 flatness](cyclotomic-parity-purity/r244.pdf) · [exact independent replay](cyclotomic-parity-purity/verify.js) · [priority](cyclotomic-parity-purity/PRIORITY.md). Centered full-parity SICs in odd square-discriminant coprime CRT dimensions obey signed marginal moment integrality; the strengthened parity-block characteristic polynomials of m-scaled marginals have integer coefficients. Exact rational sign classifications at p=7,11,13,17 yield the specified modular flatness families, d=143 Sylow-2 cyclicity, d=63 full-parity 2-subgroup restriction, and the conditional Klein-four conclusions at d=35,99,195. 2,658,304 exact independent sign assignments and three original replays pass. Not unrestricted SIC existence or general stabilizer cyclicity. Lean pending.
+
+## Higher moment parity-only marginal flatness (R245)
+
+[Independent proof source](parity-only-cubic-rigidity/paper.md) · [exact replay](parity-only-cubic-rigidity/verify.js). Under full parity symmetry alone (no alignment or extra subgroup), if 3 or 5 divides d=m²−1 exactly once, the corresponding CRT marginal has two explicit eigenvalues. At d=35, rank-three maximal entanglement; at d=15, rank-two maximal entanglement. Independent exact exhaustive 16+4,096 sign functions, 992 operator coefficient checks, and SL orbit counts. No general SIC theorem; Lean pending. PDF/typesetting follow-up pending.

@@ -50,3 +50,7 @@ The paper's priority claim concerns the unified theory for all \(m \ge 3\) (exis
 ## December 24: A394576 gap-word Lean supplement
 
 The known mathematical third conjecture of [A394576](https://oeis.org/A394576), proved earlier in [EulerSolve Problem 1017, §7](https://eulersolve.org/problem/1017/), now has a dedicated exact indexed Lean theorem `ForbiddenSumComplementary.a394576_gap_structure` and a length/sum theorem `ForbiddenSumComplementary.a394576_gap_count`. The [audit](A394576-GAP-AUDIT.md) credits the prior mathematical proof and Sardesai's related Lean wave/equality interval results; no mathematical- or Lean-priority claim is made. The original module and the two new Lean files compiled locally under the exact historical Lean 4.33.1 / Mathlib pin 0df444a360eaa60ab8c11dca51a86af692955474, with standard axioms only, no warnings or sorry. The independent [greedy replay](verify_gap.py) verified 398,568 gap positions. This is an exact formalization supplement, not a new external OEIS submission or an assertion that the platform has accepted the result.
+
+## December 24: A394676 long-run scope and chronology
+
+The [long-run audit](A394676-LONG-RUN-AUDIT.md) supplies the explicit exhaustiveness deduction from the original Lean zero-set and maximality lemmas, records the unchanged November 28 source blob and credits Sardesai's December 14 independent proof. The [greedy replay](verify_long_runs.py) checks 2,800,000 indices and 46 complete long runs. No new compiled Lean declaration or OEIS acceptance is claimed.

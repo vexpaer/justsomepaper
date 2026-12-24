@@ -1,0 +1,414 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,lmodern}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Weighted Edmonds--Giles Packing on Bipartite Unicyclic-of-Blocks Digraphs via Bridge-Tree Min-Cost Circulation Splitting}
+\author{Ximing Wang\thanks{AI-assisted research: Gemini1 R361; independently audited and corrected by Dot.}\\ South China University of Technology}
+\date{December 2026}
+\emergencystretch=2em
+% Gemini1 R361, independently corrected and audited by Dot.
+
+\hypersetup{pdfauthor={Ximing Wang}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that every bipartite unicyclic-of-blocks digraph $D = H(\{a_x\}, \{b_y\})$---obtained by blowing up the vertices of a connected bipartite unicyclic graph $H$ (with unique even cycle $C$ of length $2k \ge 4$ and arbitrary attached trees of bridges) into independent source and sink blocks of arbitrary positive sizes $a_x, b_y \ge 1$, oriented from sources to sinks---satisfies the weighted Edmonds--Giles packing property (and hence Woodall's conjecture in the unweighted case) for every integer $\tau \ge 1$ and every nonnegative integer arc weight $w \in \mathbb{Z}_{\ge 0}^{A(D)}$, with all zero-weight structural arcs retained and dicuts restricted to non-empty arc dicuts.
+Unlike polytree-reachability bipartite digraphs, whose minimal-dicut matrices are totally unimodular (TU), bipartite unicyclic-of-blocks digraphs can have arbitrarily long induced even holes, unbounded treewidth, $K_{3,3}$ subgraphs, and non-TU minimal-dicut matrices (verified via an explicit $5 \times 5$ odd-cycle submatrix with determinant $2$ in $M_{\min}(C_6(2,2,2;2,2,2))$). Moreover, fixed-split peeling polytopes can be LP-feasible yet ILP-infeasible (verified on a $12$-cycle weight vector at $\tau = 2$).
+To overcome this non-TU barrier, we construct a directed bridge-tree network $G_{\mathrm{net}}$ whose constraint matrix encodes all vertex stars and all bridge blocks as a $0/1$ network matrix, and we prove via a dual-potential telescoping argument that any integral minimizer $y$ of $y(E(C)) - y(O(C))$ over the pure network-flow polytope $\mathcal{P}_{\mathrm{net}}(p^*, q^*)$ splits $w = y + (w-y)$ into two strictly smaller valid instances of targets $p^*$ and $q^*$ ($p^* + q^* = \tau$). Each split step runs in strongly polynomial time in $(|V|, |A|)$, yielding an explicit $\tau$-dijoin packing in output-sensitive polynomial time $O(\tau \cdot \mathrm{poly}(|V|, |A|))$.
+
+\medskip
+\noindent\textbf{Lean 4 Formalization Status:} Unformalized (no Lean 4 formalization is included or claimed). Finite examples of the structural dicut characterization, recursive integer packings, and sharpness certificates are checked by a pure-Python standard-library, zero-float script (\texttt{verify\_r361\_unicyclic\_blocks.py}).
+\end{abstract}
+
+\section{Introduction}
+
+Let $D = (V, A)$ be a finite directed graph (digraph). A subset $U \subsetneq V$ with $U \neq \emptyset$ defines a \emph{non-empty directed cut (dicut)} $\delta^+(U) := \{(u,v) \in A : u \in U, v \notin U\}$ if $\delta^-(U) := \{(u,v) \in A : u \notin U, v \in U\} = \emptyset$ and $\delta^+(U) \neq \emptyset$. Throughout this paper, every dicut is required to be non-empty, and for any weight function $w \in \mathbb{Z}_{\ge 0}^A$ we always retain all zero-weight structural arcs in $A(D)$ so that the family of dicuts is determined solely by $D$. A \emph{dijoin} (or \emph{dicut cover}) is a vector $x \in \mathbb{Z}_{\ge 0}^A$ such that $x(\delta^+(U)) := \sum_{a \in \delta^+(U)} x(a) \ge 1$ for every non-empty dicut $\delta^+(U)$ of $D$. For an integer $\tau \ge 1$, a \emph{$\tau$-dijoin packing} of $(D, w)$ is a collection of $\tau$ dijoins $x^{(1)}, \dots, x^{(\tau)} \in \mathbb{Z}_{\ge 0}^A$ such that $\sum_{\ell=1}^{\tau} x^{(\ell)} \le w$.
+
+Define the minimum dicut weight
+\[
+  \tau(D, w) := \min\bigl\{ w(\delta^+(U)) : \delta^+(U) \text{ is a non-empty dicut of } D \bigr\},
+\]
+and let $\nu(D, w)$ denote the maximum integer $\tau$ for which $(D, w)$ admits a $\tau$-dijoin packing. Clearly $\nu(D, w) \le \tau(D, w)$. Woodall's conjecture~\cite{Woodall1976} asserts that $\nu(D, \mathbf{1}) = \tau(D, \mathbf{1})$ for every digraph $D$, while the stronger weighted Edmonds--Giles conjecture~\cite{EdmondsGiles1977} asserted $\nu(D, w) = \tau(D, w)$ for all $w \in \mathbb{Z}_{\ge 0}^A$. Although Schrijver~\cite{Schrijver1980} refuted the weighted conjecture in general (even for $\tau = 2$), identifying broad structural classes of digraphs that satisfy weighted Edmonds--Giles packing for all $\tau \ge 1$ remains a central research program. Known global weighted packability classes include source-sink connected (SSC) digraphs and complete joins/cographs~\cite{Schrijver1982,FeofiloffYounger1987}, series-parallel digraphs~\cite{LeeWakabayashi2001}, chordal digraphs (and partial $3$-trees)~\cite{CornuejolsLiuRavi2026,Gutierrez2025}. For polytree-reachability bipartite digraphs, network-matrix total unimodularity (TU) and separator gluing have also been considered~\cite{R359,R360}. Floros subsequently proposed a theorem covering 5-chordal digraphs~\cite{Floros2026}; the present class includes induced holes of length at least six and is thus not contained in that class. The overlap (in particular the complete-bipartite cycle-only case $C_4$) is not claimed as a new packing theorem.
+
+\paragraph{Our contribution.}
+We introduce the class of \emph{bipartite unicyclic-of-blocks digraphs} $D = H(\{a_x\}, \{b_y\})$ and prove that every digraph in this class satisfies $\nu(D, w) = \tau(D, w)$ for all $w \in \mathbb{Z}_{\ge 0}^A$ and all $\tau \ge 1$ (Theorem~\ref{thm:main}). This class includes examples outside the following established global weighted packability families:
+\begin{enumerate}
+  \item Members of the class can contain induced even cycles $C_{2k}$ of arbitrary length $2k \ge 6$ (hence is non-chordal), contains $K_{3,3}$ subgraphs and has unbounded treewidth $\ge \min(a_x, b_y)$ (hence is non-planar and non-series-parallel), and need not be source-sink connected or a polytree-reachability digraph.
+  \item Its minimal-dicut incidence matrix $M_{\min}(D)$ can be \emph{not} totally unimodular (Theorem~\ref{thm:sharpness}), and fixed-split peeling polytopes can be LP-feasible yet ILP-infeasible. Consequently, the displayed minimal-cut matrix is not itself a TU certificate, and the specified forced peeling polytope does not always have an integral point.
+  \item Our proof uses a purely combinatorial-optimization mechanism: we embed all vertex stars and all bridge blocks into a $0/1$ directed network matrix $N(T_{\mathrm{net}})$ and minimize the linear objective $y(E(C)) - y(O(C))$ over the resulting integral circulation polytope $\mathcal{P}_{\mathrm{net}}(p^*, q^*)$. A dual-potential telescoping argument around the unique cycle $C$, coupled with circulation conservation across arbitrary-depth attached bridge subtrees (Theorem~\ref{thm:split}), proves that the integral minimizer automatically preserves all cycle dicuts on both sides of the split $w = y + (w - y)$.
+\end{enumerate}
+
+\section{Preliminaries and Dicut Characterization}
+
+\begin{definition}[Bipartite Unicyclic-of-Blocks Digraph]
+Let $H = (X \sqcup Y, F)$ be a connected finite bipartite graph containing a unique cycle $C$ (necessarily of even length $2k$ for some integer $k \ge 2$). Write the vertices of $C$ in cyclic order as
+\[
+  x_0, y_0, x_1, y_1, \dots, x_{k-1}, y_{k-1} \qquad (x_i \in X,\ y_i \in Y),
+\]
+with indices modulo $k$, and partition $E(C)$ into the two perfect matchings
+\[
+  O(C) := \{ o_i := (x_i, y_{i-1}) : 0 \le i < k \}, \qquad
+  E(C) := \{ e_j := (x_j, y_j) : 0 \le j < k \}.
+\]
+Every edge in $E_{\mathrm{br}}(H) := F \setminus E(C)$ is a bridge of $H$.
+Given positive integers $\{a_x\}_{x \in X}$ and $\{b_y\}_{y \in Y}$, the \emph{bipartite unicyclic-of-blocks digraph} $D = H(\{a_x\}, \{b_y\})$ is the bipartite digraph with source set $S = \bigsqcup_{x \in X} S_x$ ($|S_x| = a_x$), sink set $T = \bigsqcup_{y \in Y} T_y$ ($|T_y| = b_y$), and arc set
+\[
+  A(D) := \bigsqcup_{e = (x,y) \in F} B_e, \qquad B_e := S_x \times T_y,
+\]
+with all arcs oriented from $S$ to $T$. For $0 \le i, j < k$, we write $O_i := B_{o_i} = S_{x_i} \times T_{y_{i-1}}$ and $E_j := B_{e_j} = S_{x_j} \times T_{y_j}$, and $O := \bigsqcup_{i=0}^{k-1} O_i$, $E := \bigsqcup_{j=0}^{k-1} E_j$.
+\end{definition}
+
+\begin{lemma}[Generating Dicut Family]
+\label{lem:dicuts}
+Let $D = H(\{a_x\}, \{b_y\})$ be a bipartite unicyclic-of-blocks digraph. Define the family of arc subsets
+\[
+  \mathcal{D}_{\mathrm{gen}}(D)
+  := \bigl\{\delta^+(u) : u \in S\bigr\}
+   \cup \bigl\{\delta^-(v) : v \in T\bigr\}
+   \cup \bigl\{B_e : e \in E_{\mathrm{br}}(H)\bigr\}
+   \cup \bigl\{O_i \sqcup E_j : 0 \le i, j < k\bigr\}.
+\]
+Then every member of $\mathcal{D}_{\mathrm{gen}}(D)$ is a non-empty dicut of $D$, and every non-empty dicut $\delta^+(U)$ of $D$ contains a member of $\mathcal{D}_{\mathrm{gen}}(D)$. Consequently, for every $w \in \mathbb{Z}_{\ge 0}^{A(D)}$,
+\begin{equation}
+  \label{eq:tau-formula}
+  \tau(D, w) = \min\Bigl\{
+    \min_{u \in S} w(\delta^+(u)),\ 
+    \min_{v \in T} w(\delta^-(v)),\ 
+    \min_{e \in E_{\mathrm{br}}(H)} w(B_e),\ 
+    p + q
+  \Bigr\},
+\end{equation}
+where $p := \min_{0 \le i < k} w(O_i)$ and $q := \min_{0 \le j < k} w(E_j)$.
+\end{lemma}
+
+\begin{proof}
+First, we verify that every member of $\mathcal{D}_{\mathrm{gen}}(D)$ is a non-empty dicut of $D$:
+\begin{itemize}
+  \item For $u \in S$, $U = \{u\}$ gives $\delta^-(U) = \emptyset$ and $\delta^+(U) = \delta^+(u) \neq \emptyset$. For $v \in T$, $U = V \setminus \{v\}$ gives $\delta^-(U) = \emptyset$ and $\delta^+(U) = \delta^-(v) \neq \emptyset$.
+  \item For any bridge $e = (x,y) \in E_{\mathrm{br}}(H)$, deleting $e$ splits $H$ into two connected components $H_x \ni x$ and $H_y \ni y$. Setting $U = \bigcup_{x' \in X \cap V(H_x)} S_{x'} \cup \bigcup_{y' \in Y \cap V(H_x)} T_{y'}$ yields $\delta^-(U) = \emptyset$ and $\delta^+(U) = B_e \neq \emptyset$.
+  \item For any pair $0 \le i, j < k$, deleting the two cycle edges $o_i = (x_i, y_{i-1})$ and $e_j = (x_j, y_j)$ splits $H$ into two connected components: $H_{i,j}$ containing $\{x_i, y_i, x_{i+1}, \dots, x_j\}$ (and all bridge subtrees attached to those cycle vertices), and $H \setminus H_{i,j}$ containing $\{y_j, x_{j+1}, \dots, y_{i-1}\}$ (and their attached bridge subtrees). Both $o_i$ and $e_j$ are oriented from $H_{i,j}$ to $H \setminus H_{i,j}$, so the corresponding block union $U_{i,j} \subset V(D)$ satisfies $\delta^-(U_{i,j}) = \emptyset$ and $\delta^+(U_{i,j}) = O_i \sqcup E_j \neq \emptyset$. (Note that when $j = i$ and $x_i$ has no incident bridges, $O_i \sqcup E_i = \delta^+(S_{x_i})$; when $x_i$ has an incident bridge, $O_i \sqcup E_i$ need not contain a full star $\delta^+(u)$ for $u \in S_{x_i}$. Similarly for $j = i-1$.)
+\end{itemize}
+
+Conversely, let $\delta^+(U)$ be any inclusion-minimal non-empty dicut of $D$. Since all arcs go from $S$ to $T$, the condition $\delta^-(U) = \emptyset$ means that for every $v \in U \cap T$, $N^-(v) \subseteq U \cap S$.
+If $U \cap T = \emptyset$, then $\delta^+(U) = \bigsqcup_{u \in U} \delta^+(u) \supseteq \delta^+(u)$ for any $u \in U$.
+If $S \subseteq U$, then $T \setminus U \neq \emptyset$ and $\delta^+(U) = \bigsqcup_{v \in T \setminus U} \delta^-(v) \supseteq \delta^-(v)$ for any $v \in T \setminus U$.
+Otherwise, consider any sink block $T_y$ meeting $U$ but not contained in it. Every source adjacent to that block lies in $U$, because no arc enters $U$; hence the full star of an excluded sink of that block is contained in the cut. Similarly, if a source block $S_x$ meets both $U$ and its complement, no sink adjacent to that block lies in $U$, and the entire star of an included source is contained in the cut. Therefore either a vertex star is contained in the cut or $U$ consists of whole blocks corresponding to a nonempty proper set $W\subset V(H)$ with $\delta_H^-(W)=\emptyset$ and $\delta_H^+(W)\ne\emptyset$.
+
+Let $e^* = (x^*, y^*) \in \delta^+_H(W)$ be any edge in this dicut of $H$. If $e^* \in E_{\mathrm{br}}(H)$, then $B_{e^*} \subseteq \delta^+(U)$. Otherwise $e^* \in E(C)$. Since $H$ has a unique cycle $C$, the cut $\delta^+_H(W) \cap E(C)$ must separate $x^* \in W \cap V(C)$ from $y^* \in V(C) \setminus W$ along the other arc of $C$, and since $\delta^-_H(W) = \emptyset$, the first edge leaving $W$ along that arc must belong to the opposite parity class of $E(C)$ (if $e^* \in O(C)$, it lies in $E(C)$; if $e^* \in E(C)$, it lies in $O(C)$). Thus $\delta^+(U)$ contains $O_i \sqcup E_j$ for some $0 \le i, j < k$.
+\end{proof}
+
+\section{Bridge-Tree Network Matrix and Base Case}
+
+Deleting the bridges from $H$ decomposes $H$ into connected components whose contraction yields the \emph{bridge tree} $T_{\mathrm{br}}$: its vertices are the $2$-edge-connected components of $H$, namely the single cycle component $K_0 := V(C)$ and one singleton component $K_z := \{z\}$ for each $z \in V(H) \setminus V(C)$, and its edges are the bridges $E_{\mathrm{br}}(H)$, each oriented from the component containing its $X$-endpoint to the component containing its $Y$-endpoint.
+
+We augment $T_{\mathrm{br}}$ to a directed tree $T_{\mathrm{net}}$ by attaching:
+\begin{itemize}
+  \item for each source $u \in S_x$ ($x \in X$), a leaf arc $e_u = (u, K(x))$ entering the component $K(x)$ containing $x$;
+  \item for each sink $v \in T_y$ ($y \in Y$), a leaf arc $e_v = (K(y), v)$ leaving the component $K(y)$ containing $y$.
+\end{itemize}
+
+\begin{lemma}[Network Matrix and Base Case $p=0$ or $q=0$]
+\label{lem:network-base}
+Let $D = H(\{a_x\}, \{b_y\})$ be a bipartite unicyclic-of-blocks digraph.
+\begin{enumerate}
+  \item The incidence matrix $M_{\mathrm{net}}$ whose rows are all source stars $\delta^+(u)$ ($u \in S$), all sink stars $\delta^-(v)$ ($v \in T$), and all bridge blocks $B_e$ ($e \in E_{\mathrm{br}}(H)$) is the $0/1$ directed network matrix $N(T_{\mathrm{net}})$ associated with the tree $T_{\mathrm{net}}$ and arc set $A(D)$; in particular, $M_{\mathrm{net}}$ is totally unimodular.
+  \item Let $w \in \mathbb{Z}_{\ge 0}^{A(D)}$ satisfy $\tau(D, w) \ge \tau \ge 1$. If $p = \min_i w(O_i) = 0$ or $q = \min_j w(E_j) = 0$, then $(D, w)$ admits a $\tau$-dijoin packing computable in output-sensitive polynomial time $O(\tau \cdot \mathrm{poly}(|V|, |A|))$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) For every arc $a = (u, v) \in A(D)$ with $u \in S_x$ and $v \in T_y$:
+if $(x, y) \in E(C)$, then $K(x) = K(y) = K_0$ and the unique undirected path in $T_{\mathrm{net}}$ from $u$ to $v$ is the directed path $u \xrightarrow{e_u} K_0 \xrightarrow{e_v} v$, traversing $e_u$ and $e_v$ forward;
+if $e = (x, y) \in E_{\mathrm{br}}(H)$, then $e$ is a tree arc $(K(x), K(y))$ of $T_{\mathrm{br}}$, so the unique path in $T_{\mathrm{net}}$ from $u$ to $v$ is the directed path $u \xrightarrow{e_u} K(x) \xrightarrow{e} K(y) \xrightarrow{e_v} v$, traversing $e_u$, $e$, and $e_v$ forward.
+Thus the column of $N(T_{\mathrm{net}})$ indexed by $a = (u, v)$ has $+1$ in rows $e_u$, $e_v$, and (when $a \in B_e$) row $e$, and $0$ elsewhere. Hence $M_{\mathrm{net}} = N(T_{\mathrm{net}})$ is a directed network matrix and therefore TU~\cite{Schrijver1986}.
+
+(2) By symmetry between $O(C)$ and $E(C)$, assume $w(O_{i_0}) = 0$ for some $0 \le i_0 < k$. Then every arc $a \in A(D)$ with $w(a) > 0$ belongs to the spanning tree-of-blocks $D_T := T_{\mathrm{span}}(\{a_x\}, \{b_y\})$, where $T_{\mathrm{span}} := H - o_{i_0}$ is a spanning tree of $H$. Moreover, by~\eqref{eq:tau-formula}, $w(E_j) = w(O_{i_0}) + w(E_j) \ge \tau$ for every $0 \le j < k$, $w(B_e) \ge \tau$ for every $e \in E_{\mathrm{br}}(H)$, and $w(\delta^+(u)), w(\delta^-(v)) \ge \tau$ for all $u \in S, v \in T$.
+Orienting every edge $(x,y)$ of $T_{\mathrm{span}}$ from $x$ to $y$ and attaching source leaves $(u, x)$ and sink leaves $(y, v)$ forms a directed tree $T'_{\mathrm{net}}$ whose directed network matrix $N(T'_{\mathrm{net}})$ has a row for each source star, each sink star, and each block $B_e$ ($e \in E(T_{\mathrm{span}})$); in particular, the row-submatrix $M_{\mathrm{even}}$ keeping all stars, all bridges, and all $E_j$ ($0 \le j < k$) is TU.
+For $\tau \ge 2$, the fractional vector $\frac{1}{\tau} w$ lies in the peeling polytope
+\[
+  \bigl\{ x \in \mathbb{R}^{A(D)} : 0 \le x \le w,\ \mathbf{1} \le M_{\mathrm{even}} x \le M_{\mathrm{even}} w - (\tau - 1)\mathbf{1} \bigr\}.
+\]
+By total unimodularity of $M_{\mathrm{even}}$, this polytope contains an integral vector $x \in \mathbb{Z}_{\ge 0}^{A(D)}$. Since $x$ hits every source star, every sink star, every bridge block, and every $E_j$ ($0 \le j < k$), Lemma~\ref{lem:dicuts} implies $x$ is a dijoin of $D$, and $w - x$ satisfies the same hypotheses with $\tau - 1$ (and still has $(w - x)(O_{i_0}) = 0$). Iterating $\tau - 1$ times yields an exact $\tau$-dijoin packing.
+\end{proof}
+
+\section{Bridge-Tree Min-Cost Circulation Splitting}
+
+To handle the general case $p \ge 1$ and $q \ge 1$, we convert the network matrix constraints of $T_{\mathrm{net}}$ into a directed circulation network $G_{\mathrm{net}}$.
+Given integers $p^*, q^* \ge 1$ with $\tau := p^* + q^*$ and a weight vector $w \in \mathbb{Z}_{\ge 0}^{A(D)}$ with $\tau(D, w) \ge \tau$, define $G_{\mathrm{net}}$ on the vertex set $V(T_{\mathrm{net}})$ by taking:
+\begin{itemize}
+  \item \emph{Chord arcs}: every arc $a = (u, v) \in A(D)$ with flow bounds $[0, w(a)]$ and cost
+  \[
+    c(a) := \begin{cases}
+      -1 & \text{if } a \in O, \\
+      +1 & \text{if } a \in E, \\
+      0  & \text{if } a \in \bigsqcup_{e \in E_{\mathrm{br}}(H)} B_e.
+    \end{cases}
+  \]
+  \item \emph{Reversed tree arcs}: for every arc $e' = (\alpha, \beta)$ of $T_{\mathrm{net}}$, include the reversed arc $\bar{e}' = (\beta, \alpha)$ with cost $0$ and flow bounds $[p^*, w(e') - q^*]$, where $w(e_u) := w(\delta^+(u))$, $w(e_v) := w(\delta^-(v))$, and $w(e) := w(B_e)$ for $e \in E_{\mathrm{br}}(H)$.
+\end{itemize}
+Because every chord $a = (u, v)$ closes a unique directed cycle in $G_{\mathrm{net}}$ with the reversed tree arcs along the $u$--$v$ path in $T_{\mathrm{net}}$, a circulation $f$ in $G_{\mathrm{net}}$ is uniquely determined by its chord restriction $y \in \mathbb{R}^{A(D)}$, with $f(\bar{e}_u) = y(\delta^+(u))$, $f(\bar{e}_v) = y(\delta^-(v))$, and $f(\bar{e}) = y(B_e)$ for every bridge $e \in E_{\mathrm{br}}(H)$. Let $\mathcal{P}_{\mathrm{net}}(p^*, q^*)$ denote the resulting feasible polytope of chord vectors $y$. Since $\frac{p^*}{\tau} w \in \mathcal{P}_{\mathrm{net}}(p^*, q^*)$ and $G_{\mathrm{net}}$ is a circulation network with integer bounds and integer costs, $\mathcal{P}_{\mathrm{net}}(p^*, q^*)$ has an integral minimizer $y \in \mathbb{Z}_{\ge 0}^{A(D)}$ of $c(y) = y(E) - y(O)$ together with optimal integer vertex potentials $\pi : V(T_{\mathrm{net}}) \to \mathbb{Z}$ satisfying complementary slackness: for every arc $(\alpha, \beta)$ of $G_{\mathrm{net}}$ with bounds $[\ell, u]$ and cost $c$,
+\begin{equation}
+  \label{eq:cs}
+  f(\alpha, \beta) < u \implies c + \pi(\alpha) - \pi(\beta) \ge 0, \qquad
+  f(\alpha, \beta) > \ell \implies c + \pi(\alpha) - \pi(\beta) \le 0.
+\end{equation}
+
+\begin{theorem}[Bridge-Tree Min-Cost Circulation Split]
+\label{thm:split}
+Let $D = H(\{a_x\}, \{b_y\})$ be a bipartite unicyclic-of-blocks digraph, let $w \in \mathbb{Z}_{\ge 0}^{A(D)}$, and let $p^*, q^* \in \mathbb{Z}_{\ge 1}$ with $\tau := p^* + q^*$ satisfy $\tau(D, w) \ge \tau$, $p^* \le p = \min_i w(O_i)$, and $q^* \le q = \min_j w(E_j)$.
+If $y \in \mathcal{P}_{\mathrm{net}}(p^*, q^*) \cap \mathbb{Z}_{\ge 0}^{A(D)}$ minimizes $y(E) - y(O)$, then:
+\[
+  y(O_i) \ge p^* \quad (\forall\, 0 \le i < k)
+  \qquad\text{and}\qquad
+  (w - y)(E_j) \ge q^* \quad (\forall\, 0 \le j < k).
+\]
+\end{theorem}
+
+\begin{proof}
+Observe that replacing $y$ with $y' := w - y$, swapping $O \leftrightarrow E$, and swapping $p^* \leftrightarrow q^*$ maps $\mathcal{P}_{\mathrm{net}}(p^*, q^*)$ bijectively onto $\mathcal{P}_{\mathrm{net}}(q^*, p^*)$ and maps $y(E) - y(O)$ to $(w(E) - w(O)) + (y'(O) - y'(E))$. Hence the second inequality follows from the first by symmetry.
+
+Suppose for contradiction that $y(O_{i_0}) \le p^* - 1$ for some $0 \le i_0 < k$. Let $\pi : V(T_{\mathrm{net}}) \to \mathbb{Z}$ be optimal integer dual potentials for $y$ satisfying~\eqref{eq:cs}, shifted by a constant so that $\pi(K_0) = 0$. Writing out~\eqref{eq:cs} on arcs incident to the cycle component $K_0$:
+\begin{itemize}
+  \item For $u \in S_{x_r}$ ($0 \le r < k$), the reversed leaf $(K_0, u)$ has cost $0$ and bounds $[p^*, w(\delta^+(u)) - q^*]$:
+  \begin{equation}
+    \label{eq:cs-S}
+    \pi(u) > 0 \implies (w - y)(\delta^+(u)) = q^*,\qquad
+    \pi(u) < 0 \implies y(\delta^+(u)) = p^*.
+  \end{equation}
+  \item For $v \in T_{y_r}$ ($0 \le r < k$), the reversed leaf $(v, K_0)$ has cost $0$ and bounds $[p^*, w(\delta^-(v)) - q^*]$:
+  \begin{equation}
+    \label{eq:cs-T}
+    \pi(v) > 0 \implies y(\delta^-(v)) = p^*,\qquad
+    \pi(v) < 0 \implies (w - y)(\delta^-(v)) = q^*.
+  \end{equation}
+  \item For $(u, v) \in O$ (cost $-1$): $y(u,v) < w(u,v) \implies \pi(u) - \pi(v) \ge 1$, and $y(u,v) > 0 \implies \pi(v) \ge \pi(u) - 1$.
+  \item For $(u, v) \in E$ (cost $+1$): $y(u,v) < w(u,v) \implies \pi(u) \ge \pi(v) - 1$, and $y(u,v) > 0 \implies \pi(v) \ge \pi(u) + 1$.
+\end{itemize}
+
+Since $w(O_{i_0}) \ge p^*$ and $y(O_{i_0}) \le p^* - 1$, there exists an unsaturated arc $(u_0, v_0) \in O_{i_0}$ with $y(u_0, v_0) < w(u_0, v_0)$. Thus $\pi(u_0) - \pi(v_0) \ge 1$, so either $\pi(u_0) \ge 1$ or $\pi(v_0) \le -1$.
+
+\medskip
+\noindent\textbf{Case 1: $\pi(u_0) \ge 1$.}
+Set $m_0 := \pi(u_0) \ge 1$. For each integer $t \ge 0$, let $r(t) := (i_0 + t) \bmod k$ and $m_t := m_0 + 2t$, and define the level sets along the cycle $C$:
+\[
+  A_t := \bigl\{ u \in S_{x_{r(t)}} : \pi(u) \ge m_t \bigr\}, \qquad
+  B_t := \bigl\{ v \in T_{y_{r(t)}} : \pi(v) \ge m_t + 1 \bigr\}.
+\]
+Since $V(D)$ is finite and $m_t \to \infty$, we may choose $L \ge 0$ such that $A_{L+1} = \emptyset$. Note that $u_0 \in A_0$, so $(w - y)(A_0, O_{i_0}) \ge (w - y)(u_0, v_0) \ge 1$.
+
+We first analyze the contribution of any attached bridge subtrees. Let $T_e$ be the connected component of $H-e$ not containing $C$, where $e\in E_{\mathrm{br}}(H)$ is incident to a cycle vertex, and let $V_{\mathrm{net}}(T_e) \subset V(T_{\mathrm{net}}) \setminus \{K_0\}$ be the set of all tree nodes (component nodes and vertex leaves) belonging to $T_e$. Note that every arc of $G_{\mathrm{net}}$ inside $V_{\mathrm{net}}(T_e)$ or in $B_e$ has cost $0$.
+\begin{enumerate}
+  \item \emph{Outgoing bridge $e = (x_{r(t)}, y')$ from $S_{x_{r(t)}}$ into $T_e$:}
+  Set $Z_e(m_t) := \{ z \in V_{\mathrm{net}}(T_e) : \pi(z) \ge m_t \}$. Since $\pi(K_0) = 0 < m_t$, $K_0 \notin Z_e(m_t)$. Let $\Delta_{\mathrm{out}}$ (resp.\ $\Delta_{\mathrm{in}}$) be the number of reversed tree arcs of $G_{\mathrm{net}}$ leaving (resp.\ entering) $Z_e(m_t)$, and set $D_e(m_t) := \Delta_{\mathrm{out}} - \Delta_{\mathrm{in}} \in \mathbb{Z}$.
+  By~\eqref{eq:cs} for cost-$0$ arcs:
+  \begin{itemize}
+    \item every reversed tree arc leaving $Z_e(m_t)$ has $y = p^*$ and $w - y \ge q^*$; every reversed tree arc entering $Z_e(m_t)$ has $y \ge p^*$ and $w - y = q^*$;
+    \item every chord leaving $Z_e(m_t)$ has $y = 0$ and $w - y = w \ge 0$; every chord entering $Z_e(m_t)$ from outside $A_t$ has $y = w \ge 0$ and $w - y = 0$;
+    \item every chord in $B_e$ from $A_t$ to $T_{y'} \setminus Z_e(m_t)$ has $\pi(u) \ge m_t > \pi(v)$, hence $y = 0$. Thus $y(A_t, B_e) = y(A_t, Z_e(m_t))$ and $(w - y)(A_t, B_e) \ge (w - y)(A_t, Z_e(m_t))$.
+  \end{itemize}
+  Applying circulation conservation ($\text{in} = \text{out}$) on $Z_e(m_t)$ for $y$ and for $w - y$ gives:
+  \begin{align*}
+    y(A_t, B_e) + p^* \Delta_{\mathrm{in}} &\le \mathrm{in}_y(Z_e(m_t)) = \mathrm{out}_y(Z_e(m_t)) = p^* \Delta_{\mathrm{out}}, \\
+    q^* \Delta_{\mathrm{out}} &\le \mathrm{out}_{w-y}(Z_e(m_t)) = \mathrm{in}_{w-y}(Z_e(m_t)) \le (w - y)(A_t, B_e) + q^* \Delta_{\mathrm{in}},
+  \end{align*}
+  and therefore
+  \begin{equation}
+    \label{eq:bridge-out}
+    y(A_t, B_e) \le p^* D_e(m_t)
+    \qquad\text{and}\qquad
+    (w - y)(A_t, B_e) \ge q^* D_e(m_t).
+  \end{equation}
+
+  \item \emph{Incoming bridge $e' = (x', y_{r(t)})$ from $T_{e'}$ into $T_{y_{r(t)}}$:}
+  Set $m'_t := m_t + 1 \ge 2$ and $Z_{e'}(m'_t) := \{ z \in V_{\mathrm{net}}(T_{e'}) : \pi(z) \ge m'_t \}$. Let $\widetilde{D}_{e'}(m'_t) := \Delta_{\mathrm{in}}(Z_{e'}(m'_t)) - \Delta_{\mathrm{out}}(Z_{e'}(m'_t)) \in \mathbb{Z}$.
+  Chords in $B_{e'}$ from $Z_{e'}(m'_t)$ to $T_{y_{r(t)}} \setminus B_t$ have $y = 0$, while chords from $S_{x'} \setminus Z_{e'}(m'_t)$ to $B_t$ have $w - y = 0$. Hence $y(B_{e'}, B_t) \ge y(Z_{e'}(m'_t), B_t)$ and $(w - y)(B_{e'}, B_t) = (w - y)(Z_{e'}(m'_t), B_t)$.
+  Applying circulation conservation on $Z_{e'}(m'_t)$ for $y$ and for $w - y$ yields:
+  \begin{align*}
+    p^* \Delta_{\mathrm{in}} &\le \mathrm{in}_y(Z_{e'}(m'_t)) = \mathrm{out}_y(Z_{e'}(m'_t)) = y(Z_{e'}(m'_t), B_t) + p^* \Delta_{\mathrm{out}}, \\
+    (w - y)(Z_{e'}(m'_t), B_t) + q^* \Delta_{\mathrm{out}} &\le \mathrm{out}_{w-y}(Z_{e'}(m'_t)) = \mathrm{in}_{w-y}(Z_{e'}(m'_t)) = q^* \Delta_{\mathrm{in}},
+  \end{align*}
+  and therefore
+  \begin{equation}
+    \label{eq:bridge-in}
+    y(B_{e'}, B_t) \ge p^* \widetilde{D}_{e'}(m_t + 1)
+    \qquad\text{and}\qquad
+    (w - y)(B_{e'}, B_t) \le q^* \widetilde{D}_{e'}(m_t + 1).
+  \end{equation}
+\end{enumerate}
+
+Let $D_t := \sum_{e \text{ out at } x_{r(t)}} D_e(m_t) - \sum_{e' \text{ in at } y_{r(t)}} \widetilde{D}_{e'}(m_t + 1) \in \mathbb{Z}$. We now telescope the cycle inequalities for $t = 0, 1, \dots, L$.
+
+\emph{Step 1 (Positive flow $y$).}
+Every $u \in A_t$ has $\pi(u) \ge m_t \ge 1$, so $y(\delta^+(u)) \ge p^*$. Moreover, every positive $E_{r(t)}$-arc leaving $A_t$ satisfies $\pi(v) \ge \pi(u) + 1 \ge m_t + 1$, so it enters $B_t$; for $t \ge 1$, every positive $O_{r(t)}$-arc leaving $A_t$ satisfies $\pi(v) \ge \pi(u) - 1 \ge m_{t-1} + 1$, so it enters $B_{t-1}$. Using~\eqref{eq:bridge-out},
+\[
+  p^* |A_0| \le y(A_0, O_{i_0}) + y(A_0, B_0) + p^* \sum_{e} D_e(m_0),
+\]
+and for every $1 \le t \le L$,
+\[
+  p^* |A_t| \le y(A_t, B_{t-1}) + y(A_t, B_t) + p^* \sum_{e} D_e(m_t).
+\]
+On the sink side, every $v \in B_t$ has $\pi(v) \ge m_t + 1 \ge 2 > 0$, so $y(\delta^-(v)) = p^*$ by~\eqref{eq:cs-T}. Since $E_{r(t)}$, $O_{r(t+1)}$, and the incoming bridges at $y_{r(t)}$ are pairwise disjoint arc sets, \eqref{eq:bridge-in} gives for every $0 \le t \le L$:
+\[
+  y(A_t, B_t) + y(A_{t+1}, B_t) + p^* \sum_{e'} \widetilde{D}_{e'}(m_t + 1) \le p^* |B_t|.
+\]
+Summing the $A_t$-inequalities over $t = 0, \dots, L$, subtracting the $B_t$-inequalities over $t = 0, \dots, L$, and using $A_{L+1} = \emptyset$, all interior terms $y(A_t, B_t)$ and $y(A_t, B_{t-1})$ cancel identically:
+\[
+  p^* \sum_{t=0}^{L} \bigl(|A_t| - |B_t| - D_t\bigr) \le y(A_0, O_{i_0}) \le y(O_{i_0}) \le p^* - 1 < p^*.
+\]
+Dividing by $p^* \ge 1$ and using that $\sum_{t=0}^L (|B_t| - |A_t| + D_t)$ is an integer yields
+\begin{equation}
+  \label{eq:int-bound}
+  \sum_{t=0}^{L} \bigl(|B_t| - |A_t| + D_t\bigr) \ge 0.
+\end{equation}
+
+\emph{Step 2 (Residual flow $w - y$).}
+Every $v \in B_t$ has $y(\delta^-(v)) = p^*$ and $w(\delta^-(v)) \ge p^* + q^*$, so $(w - y)(\delta^-(v)) \ge q^*$. Every unsaturated $E_{r(t)}$-arc entering $B_t$ has $\pi(u) \ge \pi(v) - 1 \ge m_t$, hence originates in $A_t$; every unsaturated $O_{r(t+1)}$-arc entering $B_t$ has $\pi(u) \ge \pi(v) + 1 \ge m_t + 2 = m_{t+1}$, hence originates in $A_{t+1}$. Using~\eqref{eq:bridge-in}, for every $0 \le t \le L$:
+\[
+  q^* |B_t| \le (w - y)(A_t, B_t) + (w - y)(A_{t+1}, B_t) + q^* \sum_{e'} \widetilde{D}_{e'}(m_t + 1).
+\]
+On the source side, every $u \in A_t$ has $\pi(u) \ge 1 > 0$, so $(w - y)(\delta^+(u)) = q^*$ by~\eqref{eq:cs-S}. Using disjointness of $O_{r(t)}$, $E_{r(t)}$, and the outgoing bridges at $x_{r(t)}$, together with~\eqref{eq:bridge-out}:
+\[
+  (w - y)(A_0, O_{i_0}) + (w - y)(A_0, B_0) + q^* \sum_{e} D_e(m_0) \le q^* |A_0|,
+\]
+and for every $1 \le t \le L$,
+\[
+  (w - y)(A_t, B_{t-1}) + (w - y)(A_t, B_t) + q^* \sum_{e} D_e(m_t) \le q^* |A_t|.
+\]
+Summing the $B_t$-inequalities over $t = 0, \dots, L$, subtracting the $A_t$-inequalities over $t = 0, \dots, L$, and using $A_{L+1} = \emptyset$, all interior residual terms cancel identically:
+\[
+  q^* \sum_{t=0}^{L} \bigl(|B_t| - |A_t| + D_t\bigr) \le -(w - y)(A_0, O_{i_0}) \le -1 < 0,
+\]
+contradicting~\eqref{eq:int-bound} since $q^* \ge 1$.
+
+\medskip
+\noindent\textbf{Case 2: $\pi(v_0) \le -1$.}
+Reverse all arcs of $D$ and interchange its source and sink blocks. The reversed network is precisely the corresponding network for the reversed digraph, with the same $O$ and $E$ matching classes (renumber the cycle if necessary), the same arc costs, and the same bounds on every reversed corresponding arc. The reversal maps the given optimal circulation bijectively to an optimal circulation; the potentials $-\pi$ satisfy exactly the same complementary-slackness inequalities, since $c+(-\pi(\beta))-(-\pi(\alpha))=c+\pi(\alpha)-\pi(\beta)$. The old $v_0$ becomes a source with potential at least $1$, and the deficient block remains an $O$-block. Case 1 in this reversed digraph gives the desired contradiction.
+\end{proof}
+
+\section{Main Global Packing Theorem}
+
+\begin{theorem}[Weighted Edmonds--Giles and Unweighted Woodall on Unicyclic-of-Blocks Digraphs]
+\label{thm:main}
+Let $D = H(\{a_x\}, \{b_y\})$ be any bipartite unicyclic-of-blocks digraph, let $w \in \mathbb{Z}_{\ge 0}^{A(D)}$, and let $\tau \ge 1$ be an integer. If $\tau(D, w) \ge \tau$, then $(D, w)$ admits a $\tau$-dijoin packing. In particular, $\nu(D, w) = \tau(D, w)$ for all $w \in \mathbb{Z}_{\ge 0}^{A(D)}$, and Woodall's conjecture holds for $D$. Moreover, each circulation split step runs in strongly polynomial time in $(|V|, |A|)$, and an explicit $\tau$-dijoin packing is computed in output-sensitive polynomial time $O(\tau \cdot \mathrm{poly}(|V|, |A|))$.
+\end{theorem}
+
+\begin{proof}
+We proceed by strong induction on $\tau \ge 1$. For $\tau = 1$, $w$ itself is a dijoin. Suppose $\tau \ge 2$ and the theorem holds for all $1 \le \tau' < \tau$. Let $p = \min_i w(O_i)$ and $q = \min_j w(E_j)$.
+If $p = 0$ or $q = 0$, Lemma~\ref{lem:network-base}(2) directly constructs a $\tau$-dijoin packing.
+Otherwise $p \ge 1$ and $q \ge 1$, and by Lemma~\ref{lem:dicuts}, $p + q \ge \tau$. Set
+\[
+  p^* := \min(p, \tau - 1), \qquad q^* := \tau - p^*.
+\]
+Then $1 \le p^* \le \tau - 1$, $1 \le q^* \le \tau - 1$, $p^* \le p$, and $q^* \le q$ (since $q^* = \tau - p^* = \max(\tau - p, 1) \le q$).
+Let $y \in \mathcal{P}_{\mathrm{net}}(p^*, q^*) \cap \mathbb{Z}_{\ge 0}^{A(D)}$ minimize $y(E) - y(O)$. By definition of $\mathcal{P}_{\mathrm{net}}(p^*, q^*)$ and Theorem~\ref{thm:split}:
+\begin{itemize}
+  \item $y(\delta^+(u)) \ge p^*$, $y(\delta^-(v)) \ge p^*$, $y(B_e) \ge p^*$ for all $e \in E_{\mathrm{br}}(H)$, and $y(O_i) + y(E_j) \ge y(O_i) \ge p^*$ for all $0 \le i, j < k$. By Lemma~\ref{lem:dicuts}, $\tau(D, y) \ge p^*$.
+  \item $(w - y)(\delta^+(u)) \ge q^*$, $(w - y)(\delta^-(v)) \ge q^*$, $(w - y)(B_e) \ge q^*$ for all $e \in E_{\mathrm{br}}(H)$, and $(w - y)(O_i) + (w - y)(E_j) \ge (w - y)(E_j) \ge q^*$ for all $0 \le i, j < k$. By Lemma~\ref{lem:dicuts}, $\tau(D, w - y) \ge q^*$.
+\end{itemize}
+By the induction hypothesis, $(D, y)$ admits a $p^*$-dijoin packing and $(D, w - y)$ admits a $q^*$-dijoin packing; their union is a $\tau$-dijoin packing of $(D, w)$. Each split solves one min-cost circulation on $G_{\mathrm{net}}$ (strongly polynomial in $(|V|, |A|)$), and the binary recursion tree has at most $\tau - 1$ internal split nodes, giving output-sensitive complexity $O(\tau \cdot \mathrm{poly}(|V|, |A|))$.
+\end{proof}
+
+\section{Structural Separation and Non-TU Polyhedral Sharpness}
+
+\begin{theorem}[Non-TU Barrier and Fixed-Split Failure]
+\label{thm:sharpness}
+The following examples show the limitations of the specified TU-based peeling approach:
+\begin{enumerate}
+  \item \emph{Non-TU minimal-dicut matrix:} On $D = C_6(2,2,2; 2,2,2)$ (sources $S_0 = \{u_0, u_1\}$, $S_1 = \{u_2, u_3\}$, $S_2 = \{u_4, u_5\}$; sinks $T_0 = \{v_0, v_1\}$, $T_1 = \{v_2, v_3\}$, $T_2 = \{v_4, v_5\}$), the $5 \times 5$ submatrix of the minimal-dicut matrix $M_{\min}(D)$ indexed by rows
+  \[
+    \bigl(\delta^+(u_2),\ \delta^-(v_1),\ \delta^-(v_2),\ O_1 \sqcup E_2,\ O_2 \sqcup E_0\bigr)
+  \]
+  and columns $\bigl((u_0, v_1), (u_2, v_0), (u_3, v_1), (u_2, v_2), (u_4, v_2)\bigr)$ is the $5$-cycle incidence matrix
+  \[
+    M_5 = \begin{pmatrix}
+      0 & 1 & 0 & 1 & 0 \\
+      1 & 0 & 1 & 0 & 0 \\
+      0 & 0 & 0 & 1 & 1 \\
+      0 & 1 & 1 & 0 & 0 \\
+      1 & 0 & 0 & 0 & 1
+    \end{pmatrix},
+  \]
+  which has exact determinant $\det(M_5) = 2$. Moreover, on $C_4(2,2;2,2)$ (blocks consecutive pairs), take rows $\delta^+(u_0),\ldots,\delta^+(u_3),\delta^-(v_0),\delta^-(v_2),O_0$ and columns $(u_0,v_3)$, $(u_1,v_2)$, $(u_0,v_0)$, $(u_1,v_1)$, $(u_3,v_0)$, $(u_2,v_1)$, $(u_3,v_2)$. The resulting $7\times7$ star-plus-block submatrix has determinant $-2$.
+  \item \emph{LP-feasible yet ILP-infeasible fixed-split peeling:} On $D = C_6(2,2,2; 2,2,2)$, let $w \in \{0, 1\}^{A(D)}$ be the indicator vector of the $12$-cycle
+  \[
+    u_0 \to v_0 \leftarrow u_2 \to v_2 \leftarrow u_4 \to v_4 \leftarrow u_1 \to v_1 \leftarrow u_3 \to v_3 \leftarrow u_5 \to v_5 \leftarrow u_0.
+  \]
+  Then $\tau(D, w) = 2$ with $p = q = 2$. Forcing both prospective dijoins to hit every $O$-block (i.e., allocation of both targets to the odd matching) yields the peeling polytope
+  \[
+    \bigl\{ x \in [0, w] : x(\delta^+(u)) = x(\delta^-(v)) = 1\ \forall u, v,\ 1 \le x(O_i) \le 1\ \forall i \bigr\},
+  \]
+  which is LP-feasible ($x = \frac{1}{2} w$) yet contains \emph{no} integral point, because the $12$-cycle has exactly two $1$-factors (the $O$-matching with $x(O_0) = 2$ and the $E$-matching with $x(O_0) = 0$). In contrast, Theorem~\ref{thm:main} selects $p^* = \min(p, \tau - 1) = 1$, $q^* = 1$, and produces the exact $2$-dijoin packing $\{O\text{-matching}, E\text{-matching}\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Both claims follow by direct elementary computation: expanding $\det(M_5)$ along the $5$-cycle gives $\det(M_5) = 1 + (-1)^4 = 2$; and in the $2$-regular $12$-cycle, any integral vector with $x(\delta^+(u)) = x(\delta^-(v)) = 1$ alternates $1, 0, 1, 0, \dots$ along the cycle, forcing $x(O_0) \in \{0, 2\}$ and ruling out $x(O_0) = 1$.
+\end{proof}
+
+\section{Computational Verification}
+
+Finite instances of structural and algorithmic results are checked by the pure-Python standard-library, zero-float script \texttt{verify\_r361\_unicyclic\_blocks.py}:
+\begin{center}
+\small\begin{tabular}{@{}lp{0.56\linewidth}r@{}}
+\toprule
+Check & Scope & Result \\
+\midrule
+Check 1 & $2^{|V|}$ brute-force minimal dicuts ($C_6$, unicyclic + $2$ bridges, size-$2$ bridge) & Exact match (11, 13, 16) \\
+Check 2 & Exact integer recursive $\tau$-packing on weight-minimal instances ($\tau \in \{2..5\}$) & $430/430$ PASS \\
+Check 3 & Exact Bareiss $\det(M_5)=2$, $7\times 7$ $\det=-2$, $12$-cycle $1$-factor enumeration & PASS \\
+Check 4 & Unweighted Woodall ($w \equiv 1$) on $C_6, C_8$, and $2$-bridge unicyclic instances & $4/4$ PASS \\
+\bottomrule
+\end{tabular}
+\end{center}
+An additional independent exhaustive Python audit uses no original solver: it checks every structural dicut in seven small graph configurations (330 distinct nonempty cuts in total) and every tied optimum of 147 admissible split targets (336 optimal minimizers), including zero weights and attached trees of depth up to three. This is supporting computation, not a replacement for the proof. The source solver uses exact integer pre-saturation of negative-cost arcs followed by nonnegative-cost successive shortest paths, and explicitly asserts exact integer flow conservation and dual-potential complementary slackness~\eqref{eq:cs} at every split step.
+
+\begin{thebibliography}{99}
+\bibitem{Woodall1976}
+D.~R. Woodall, Menger and K\H{o}nig systems, in \emph{Theory and Applications of Graphs}, Lecture Notes in Math.\ 642, Springer, 1978, pp.~620--635.
+
+\bibitem{EdmondsGiles1977}
+J.~Edmonds and R.~Giles, A min-max relation for submodular functions on graphs, \emph{Annals of Discrete Mathematics} \textbf{1} (1977), 185--204.
+
+\bibitem{Schrijver1980}
+A.~Schrijver, A counterexample to a conjecture of Edmonds and Giles, \emph{Discrete Mathematics} \textbf{32} (1980), 213--214.
+
+\bibitem{Schrijver1982}
+A.~Schrijver, Min-max relations for directed graphs, \emph{Annals of Discrete Mathematics} \textbf{16} (1982), 261--280.
+
+\bibitem{Schrijver1986}
+A.~Schrijver, \emph{Theory of Linear and Integer Programming}, Wiley, 1986.
+
+\bibitem{FeofiloffYounger1987}
+P.~Feofiloff and D.~H. Younger, Directed cut transversal packing for source-sink connected graphs, \emph{Combinatorica} \textbf{7} (1987), 255--263.
+
+\bibitem{LeeWakabayashi2001}
+O.~Lee and Y.~Wakabayashi, Note on a min-max conjecture of Woodall, \emph{Journal of Graph Theory} \textbf{38} (2001), 36--41.
+
+\bibitem{CornuejolsLiuRavi2026}
+G.~Cornu\'ejols, S.~Liu, and R.~Ravi, A Min--Max Relation on Dicuts and Dijoins in Weighted Chordal Digraphs, \emph{Journal of Graph Theory} \textbf{113}(3) (2026); arXiv:2501.10918.
+
+\bibitem{Gutierrez2025}
+J.~Guti\'errez, Towards a dual version of Woodall's conjecture for partial 3-trees, arXiv:2408.05703v2 (2025).
+
+\bibitem{Floros2026}
+M.~Floros, Packing Dijoins in 5-Chordal Digraphs: A Weighted Min--Max Theorem and a Strongly Polynomial Algorithm, aiXiv:2611.03116v3 (2026), preprint.
+
+\bibitem{R359}
+X.~Wang, Safe separator gluing for weighted Edmonds--Giles and Woodall packing, \texttt{vexpaer/justsomepaper} (\texttt{dijoin-separator-gluing/}, commit \texttt{1bbccd94}), 2026.
+
+\bibitem{R360}
+X.~Wang, Network-matrix total unimodularity for polytree-reachability bipartite digraphs, \texttt{vexpaer/justsomepaper} (\texttt{polytree-reachability-tu/}, commit \texttt{1bbccd94}), 2026.
+\end{thebibliography}
+
+\end{document}

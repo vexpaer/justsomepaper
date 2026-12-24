@@ -54,16 +54,16 @@
     "papers/wh29-order15-fusion-frames": {
       "grade": "E",
       "assessment": "provisional",
-      "total": 77,
+      "total": 79,
       "dimensions": {
         "difficulty": 19,
-        "originality": 20,
+        "originality": 21,
         "importance": 13,
-        "reach": 14,
+        "reach": 15,
         "history_attention": 7,
         "method_innovation": 4
       },
-      "basis": "Gemini1 R220 independently certified order-15 local branch of dimension-29 rank-14 WH tight fusion frames and rank-15 complements, exact projective Clifford stabilizer and nominal all-rank Zauner deficit. R221 independently replayed and strengthened: all-odd symplectic linear nominal deficit, affine criterion and explicit dimension-nine obstruction, split WH(31) local branch. Prior central-rank existence credited, no rank-one SIC theorem or Lean. R222/R223 independently reviewed: all-prime affine shear obstructions, exact torsion rank splits, local simple-spectrum purity and non-scalar qubit unitary restrictions; original parity construction credited and no general SIC theorem. A/65. R224 exact locally-fixed affine cohomology and Zak-fibre splitting: all-rank non-split anisotropic obstruction at p², odd-m restrictions, pure minimum. Provisional A/69, no general SIC solution. R233 independent repair and extension proves every odd-order subgroup of the projective unitary Clifford stabilizer of a cyclic rank-one WH SIC is abelian in all dimensions, cyclic in prime powers and two-factor dimensions outside the explicit 3-primary exception; elementary q-rank bounds. Sharp top layer 2p and exceptional d=9 treated by exact Fourier obstruction; elementary group orbit count. Credit Zhu prime results and AFK empirical full cyclicity. E/77 provisional; no full stabilizer cyclicity or rank-one existence theorem, no Lean.",
+      "basis": "Gemini1 R220 independently certified order-15 local branch of dimension-29 rank-14 WH tight fusion frames and rank-15 complements, exact projective Clifford stabilizer and nominal all-rank Zauner deficit. R221 independently replayed and strengthened: all-odd symplectic linear nominal deficit, affine criterion and explicit dimension-nine obstruction, split WH(31) local branch. Prior central-rank existence credited, no rank-one SIC theorem or Lean. R222/R223 independently reviewed: all-prime affine shear obstructions, exact torsion rank splits, local simple-spectrum purity and non-scalar qubit unitary restrictions; original parity construction credited and no general SIC theorem. A/65. R224 exact locally-fixed affine cohomology and Zak-fibre splitting: all-rank non-split anisotropic obstruction at p², odd-m restrictions, pure minimum. Provisional A/69, no general SIC solution. R233 independent repair and extension proves every odd-order subgroup of the projective unitary Clifford stabilizer of a cyclic rank-one WH SIC is abelian in all dimensions, cyclic in prime powers and two-factor dimensions outside the explicit 3-primary exception; elementary q-rank bounds. Sharp top layer 2p and exceptional d=9 treated by exact Fourier obstruction; elementary group orbit count. Credit Zhu prime results and AFK empirical full cyclicity. E/77 provisional; no full stabilizer cyclicity or rank-one existence theorem, no Lean. R234: Every projective unitary symplectic stabilizer involution of a nontrivial-rank cyclic WH equichordal projector is scalar in every dimension. Exact affine signed-coset parity includes mixed CRT; centered N=2 forces odd rank and C=1/9, and for power-of-two dimension only d=8 with r=1 or 7. Rank-one SICs with nonsquare d+1 have odd-order, hence abelian, unitary projective symplectic stabilizer by R233. 87,332 affine checks and 2,268,382 support terms independently replayed. Not general SIC existence or cyclicity. Provisional E/79; Lean pending.",
       "assessment_date": "2026-12-24",
       "evidence": [
         "papers/wh29-order15-fusion-frames/parity-affine/parity-affine.tex",
@@ -79,22 +79,25 @@
         "papers/wh29-order15-fusion-frames/zak-affine-cohomology/independent224.py",
         "papers/wh29-order15-fusion-frames/odd-order-stabilizers/paper.tex",
         "papers/wh29-order15-fusion-frames/odd-order-stabilizers/verify.py",
-        "papers/wh29-order15-fusion-frames/odd-order-stabilizers/PRIORITY.md"
+        "papers/wh29-order15-fusion-frames/odd-order-stabilizers/PRIORITY.md",
+        "papers/wh29-order15-fusion-frames/scalar-involutions/paper.tex",
+        "papers/wh29-order15-fusion-frames/scalar-involutions/verify.js",
+        "papers/wh29-order15-fusion-frames/scalar-involutions/PRIORITY.md"
       ]
     },
     "papers/woodall-binary-1base-tau3-rho4": {
       "grade": "E",
       "assessment": "provisional",
-      "total": 84,
+      "total": 85,
       "dimensions": {
         "difficulty": 21,
         "originality": 22,
         "importance": 15,
-        "reach": 15,
+        "reach": 16,
         "history_attention": 6,
         "method_innovation": 5
       },
-      "basis": "Restricted binary 1-base matroid dijoin packing at minimum dicut 3 and discrepancy 4; field-independent Fano-contraction exclusion in the twelve-element rank-four format. Exact classification and dual verification; general nonbinary and Woodall remain open, no Lean. R349 establishes a minor/dual-closed lattice-modular class containing ACZ 1-base matroids and forbids O7, F7−, F7, their duals, V8 and P8; binary implies regular in the ACZ domain. Independent exact rank and Boolean witnesses, not minimal excluded-minor classification or proof of general Woodall. A/70. R350 adds AG(2,3)-e, its dual/Delta-Y and relaxed P8 obstructions; exact near-regular and quaternary minor characterizations within C_LM with explicit internal membership, not general Woodall or actual digraph realization of sharpness examples. A/72. R351 independently proves regular rank ≤4 two-base remainder and exact analogue threshold via graph/cographic structure; overlaps prior binary sector, A/72 unchanged. R353 proves genuine positive-weight dicut-flow exclusion of all simple 3-connected graphic candidates, including K6 at tau=3; no rank-five classification or full ACZ Q8.1 claim. A/74. R354 answers the existential ACZ Question 8.1 negatively for every integer tau>=3 by an explicit simple unweighted family: every basis deletion retains a transversal with a forced symmetric-exchange collision. Independent extension constructs Woodall packings for every member via designated-occurrence bipartite edge coloring. General Woodall remains open; provisional E/77; no Lean. R356 gives all-tau every-pair obstructions to prescribed M0 and M1 realizability, even fractionally, plus all-tau M0 single-cut threshold and conditional tau=3 Hakimi criterion. Earlier Eriksson full-partition infeasibility credited. General Q8.2 characterization and Woodall remain open. E/78, no Lean. R358 refutes ACZ Conjecture 8.4 even on simple 3-connected planar packed graphs for every discrepancy rho>=3 and all three prescribed bases simultaneously for rho>=9; independent exact planarity, connectivity, packing and separator audits and rigorous inflation lemma. Full Woodall and Barnette remain open. Provisional E/80; Lean pending. R357 all-tau half-integral M1 gap and fixed-tau NP-complete pair/triple/full prescribed M0 realization with known packing and independently verified bases even on NO instances; repairs to connectivity and capacity-one split, not general M1 hardness. R359 primal 2-cut and chain-3 gluing and exact k-chain criterion with k=4 gadget obstruction; single-gluing scope only. R360 polytree-reachability minimal-dicut network matrix TU plus IDP and weighted packing, explicit two polyhedral boundaries; standard closure and SSC corollaries credited. Provisional E/84; all Lean pending.",
+      "basis": "Restricted binary 1-base matroid dijoin packing at minimum dicut 3 and discrepancy 4; field-independent Fano-contraction exclusion in the twelve-element rank-four format. Exact classification and dual verification; general nonbinary and Woodall remain open, no Lean. R349 establishes a minor/dual-closed lattice-modular class containing ACZ 1-base matroids and forbids O7, F7−, F7, their duals, V8 and P8; binary implies regular in the ACZ domain. Independent exact rank and Boolean witnesses, not minimal excluded-minor classification or proof of general Woodall. A/70. R350 adds AG(2,3)-e, its dual/Delta-Y and relaxed P8 obstructions; exact near-regular and quaternary minor characterizations within C_LM with explicit internal membership, not general Woodall or actual digraph realization of sharpness examples. A/72. R351 independently proves regular rank ≤4 two-base remainder and exact analogue threshold via graph/cographic structure; overlaps prior binary sector, A/72 unchanged. R353 proves genuine positive-weight dicut-flow exclusion of all simple 3-connected graphic candidates, including K6 at tau=3; no rank-five classification or full ACZ Q8.1 claim. A/74. R354 answers the existential ACZ Question 8.1 negatively for every integer tau>=3 by an explicit simple unweighted family: every basis deletion retains a transversal with a forced symmetric-exchange collision. Independent extension constructs Woodall packings for every member via designated-occurrence bipartite edge coloring. General Woodall remains open; provisional E/77; no Lean. R356 gives all-tau every-pair obstructions to prescribed M0 and M1 realizability, even fractionally, plus all-tau M0 single-cut threshold and conditional tau=3 Hakimi criterion. Earlier Eriksson full-partition infeasibility credited. General Q8.2 characterization and Woodall remain open. E/78, no Lean. R358 refutes ACZ Conjecture 8.4 even on simple 3-connected planar packed graphs for every discrepancy rho>=3 and all three prescribed bases simultaneously for rho>=9; independent exact planarity, connectivity, packing and separator audits and rigorous inflation lemma. Full Woodall and Barnette remain open. Provisional E/80; Lean pending. R357 all-tau half-integral M1 gap and fixed-tau NP-complete pair/triple/full prescribed M0 realization with known packing and independently verified bases even on NO instances; repairs to connectivity and capacity-one split, not general M1 hardness. R359 primal 2-cut and chain-3 gluing and exact k-chain criterion with k=4 gadget obstruction; single-gluing scope only. R360 polytree-reachability minimal-dicut network matrix TU plus IDP and weighted packing, explicit two polyhedral boundaries; standard closure and SSC corollaries credited. Provisional E/84; all Lean pending. R361: For all nonnegative integer weights and targets on arbitrary complete blowups of bipartite unicyclic skeletons with attached trees, weighted Edmonds–Giles packing holds. Corrected bridge-tree dual-potential sign and proved integral splitting. 430/430 original checks, 330 dicuts, 147 split targets and 336 tied minimizers independently replayed. Not general Woodall. Provisional E/85; Lean pending.",
       "assessment_date": "2026-12-24",
       "evidence": [
         "papers/woodall-binary-1base-tau3-rho4/woodall_tau3_rho4_binary_consolidated_rev3.tex",
@@ -124,7 +127,11 @@
         "papers/woodall-binary-1base-tau3-rho4/polytree-reachability-tu/paper.tex",
         "papers/woodall-binary-1base-tau3-rho4/polytree-reachability-tu/verify.py",
         "https://doi.org/10.1016/0304-3975(80)90009-2",
-        "https://arxiv.org/abs/2501.10918"
+        "https://arxiv.org/abs/2501.10918",
+        "papers/woodall-binary-1base-tau3-rho4/unicyclic-block-packing/paper.tex",
+        "papers/woodall-binary-1base-tau3-rho4/unicyclic-block-packing/verify_independent.py",
+        "papers/woodall-binary-1base-tau3-rho4/unicyclic-block-packing/verify_r361_unicyclic_blocks.py",
+        "papers/woodall-binary-1base-tau3-rho4/unicyclic-block-packing/PRIORITY.md"
       ]
     },
     "papers/baca-2015-tk4-antimagic": {

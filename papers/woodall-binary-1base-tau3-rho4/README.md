@@ -1,6 +1,6 @@
 # Woodall's conjecture at τ=3, ρ=4 for binary 1-base matroids
 
-**Ximing Wang** · [Manuscript PDF](woodall_tau3_rho4_binary_consolidated_rev3.pdf) · [TeX](woodall_tau3_rho4_binary_consolidated_rev3.tex) · [provisional O.W.L. E / 84](RATING.md).
+**Ximing Wang** · [Manuscript PDF](woodall_tau3_rho4_binary_consolidated_rev3.pdf) · [TeX](woodall_tau3_rho4_binary_consolidated_rev3.tex) · [provisional O.W.L. E / 85](RATING.md).
 
 **Scope.** A sink-regular (3,4)-bipartite digraph with minimum dicut 3, discrepancy 4, and a binary 1-base matroid has three disjoint dijoins. Separately, the proof excludes every rank-four, 12-element, three-base-partitionable candidate for this 1-base matroid that has a contraction whose simplification is the Fano matroid, without a representability assumption. General Woodall and general nonbinary (τ,ρ)=(3,4) remain open.
 
@@ -57,3 +57,7 @@ All 1-base matroids under the ACZ sink-regular hypotheses lie in the stated latt
 ## Polytree-reachability total unimodularity (R360)
 
 [PDF](polytree-reachability-tu/paper.pdf) · [TeX](polytree-reachability-tu/paper.tex) · [exact verifier](polytree-reachability-tu/verify.py). Each minimal nonempty dicut of a weakly connected polytree-reachability bipartite graph is a source star, sink star, or fundamental tree-arc cut. The resulting network-matrix representation proves TU, weighted packing equality, peeling integrality and IDP, output-sensitive minimum-total-cost packing. The cube determinant-two and SSC triangular prism fractional vertex show the polyhedral limits. Standard SSC/cograph consequences not claimed as novel. Independently replayed 60 instances, 800 minors, 100 cographs and both finite witnesses. Lean pending.
+
+## Weighted unicyclic block packing (R361)
+
+[PDF](unicyclic-block-packing/paper.pdf) · [TeX](unicyclic-block-packing/paper.tex) · [prior work](unicyclic-block-packing/PRIORITY.md) · [independent replay](unicyclic-block-packing/verify_independent.py). For all nonnegative integer weights and targets on arbitrary complete blowups of bipartite unicyclic skeletons with attached trees, weighted Edmonds–Giles packing holds. Corrected bridge-tree dual-potential sign and proved integral splitting. 430/430 original checks, 330 dicuts, 147 split targets and 336 tied minimizers independently replayed. Not general Woodall. Lean pending.

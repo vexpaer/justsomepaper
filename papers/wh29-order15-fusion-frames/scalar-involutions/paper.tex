@@ -1,0 +1,87 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title{Scalar Involutions and Affine Rank-Split Obstructions for Cyclic Weyl--Heisenberg Fusion Frames}
+\author{Ximing Wang\thanks{AI-assisted mathematical research: Gemini1 R234, independently audited, corrected and extended by Dot. Not Lean-formalized.}\\ South China University of Technology}
+\date{December 24, 2026}
+\hypersetup{pdfauthor={Ximing Wang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a cyclic Weyl--Heisenberg equichordal projector orbit with $0<r<d$, every involution in its unitary projective symplectic stabilizer is scalar, including in mixed even dimensions. A uniform support-coset formula for every affine lift of a scalar involution gives an integer signed-sum obstruction, with a parity condition strengthening nonsquare-discriminant obstructions. These concern stabilizer restrictions rather than the existence of unrestricted SICs.
+\end{abstract}
+\section{Setup}
+Write $W_{u,v}=X^uZ^v$, with $X|x\rangle=|x+1\rangle$, $Z|x\rangle=\omega^x|x\rangle$, $\omega=e^{2\pi i/d}$. We assume $P=P^*=P^2$ has rank $r$, $0<r<d$, and
+\[
+|\Tr(W_{u,v}P)|^2=C=\frac{r(d-r)}{d^2-1}>0 \qquad ((u,v)\ne(0,0)).
+\]
+This is equivalent to the WH orbit being a maximal equichordal tight fusion frame by Fourier inversion and Weyl orthogonality. All phases of Weyl representatives are immaterial.
+
+For a Clifford unitary commuting with $P$, a fixed Weyl label must have conjugation phase one, by the nonzero overlap. Also a nonidentity displacement cannot commute with $P$: choose a Weyl with nontrivial commutation character against it. The projective kernel of the label action consists precisely of the displacements. Indeed, the conjugation phases in that kernel form a character of $(\mathbb Z/d)^2$, and every character is implemented by a unique displacement by nondegeneracy of the commutation pairing; the remaining operator commutes with $X,Z$ and is scalar. Thus a Clifford unitary whose symplectic image squares to identity and which commutes with $P$ must square to a scalar, and any two lifts of a given symplectic matrix differ by phase and displacement. These facts use no splitting assumption about Clifford groups in even dimension.
+
+\begin{theorem}
+For every $d\ge2$, every involution $g$ in the unitary projective symplectic stabilizer of $P$ is a scalar matrix $\lambda I$, $\lambda^2=1$ modulo $d$.
+\end{theorem}
+\begin{proof}
+In odd prime-power components, Cayley--Hamilton $g+g^{-1}=(\Tr g)I$ implies $2g=(\Tr g)I$, hence scalar. Under CRT for coprime $n,m$, $|x\rangle\mapsto |x\bmod n\rangle\otimes |x\bmod m\rangle$ identifies global WH operators with local tensor products up to relabeling and phase: $X=X_n\otimes X_m$, $Z=Z_n^{m^{-1}\bmod n}\otimes Z_m^{n^{-1}\bmod m}$. The local label actions are the reductions conjugated by the corresponding invertible diagonal coordinate changes. Each local Clifford lift exists (standard Clifford generators lift $SL(2,\mathbb Z/n)$), so the global lift differs from the product of local lifts by only a global displacement and phase; CRT splits that displacement too. Alternatively the kernel argument above identifies the product and global lifts. If a global square is scalar then both local squares are scalar, since a tensor product of two invertible matrices is scalar only when each is scalar. A local fixed Weyl with nontrivial conjugation phase gives the same obstruction globally by tensoring with identity. This also covers a qubit CRT factor.
+
+It remains to analyze $n=2^a$, $h=n/2$. For $a\ge2$, Cayley--Hamilton implies the off-diagonal entries of $g$ are multiples of $h$ and diagonal difference is a multiple of $h$. Write $g=\left(\begin{smallmatrix}u&hb\\hc&u+he\end{smallmatrix}\right)$. Since $h^2=0\bmod n$, the upper diagonal of $g^2=I$ gives $u^2=1$; the determinant then gives $uhe=0\bmod n$, so $e=0\bmod 2$. Hence $g=uI+hB$ with $B$ a traceless binary matrix. If $g$ is nonscalar then $B$ is nonscalar. Over $\mathbb F_2$, its characteristic polynomial is $t^2+\det B$; subtracting $I$ if $\det B=1$ gives a nonzero nilpotent, while the subtracted $hI$ is absorbed in the scalar $u$. Its scalar part $\lambda$ still satisfies $\lambda^2=1\bmod n$. Every nonzero nilpotent is conjugate to the lower elementary nilpotent by $SL(2,\mathbb F_2)$, and this conjugator lifts since its elementary generators lift. Thus $g$ is conjugate to $\lambda T$, $T=\left(\begin{smallmatrix}1&0\\h&1\end{smallmatrix}\right)$. For $n=2$, every nonidentity involution is conjugate to the same $T$ with $h=1,\lambda=1$.
+
+Define $Q|x\rangle=i^{x^2}|x\rangle$ and $V_\lambda|x\rangle=|\lambda x\rangle$. The function $i^{x^2}$ is well defined mod every even $n$. Direct conjugation of $X,Z$ shows labels $T,\lambda I$. The units $\lambda$ are odd, so $V_\lambda$ commutes with $Q$, and $(V_\lambda Q)^2=Z^h$. Every lift is phase-equivalent to $U=W_{b_1,b_2}V_\lambda Q$, whose square displacement is
+\[
+q=((1+\lambda)b_1,(1+\lambda)b_2+h b_1+h)\pmod n.
+\]
+If $q\ne0$, we are done. For $n=2$, $q=0$ requires $b_1=1$ and the fixed $Z$ has phase $-1$. For $a\ge2$, the scalar roots are $\pm1$ for $a=2$, and $\pm1,\pm1+h$ for $a\ge3$ (from $(\lambda-1)(\lambda+1)=0$ modulo $2^a$). In the cases $\lambda=1$ or $1+h$, $q=0$ forces $b_1=0\bmod h$ and $b_2=h/2\bmod h$ (for the latter root divide $2+h$ by $2$; its odd quotient preserves $h/2$ modulo $h$). Here $X^2$ is nonidentity and commutes with $V_\lambda Q$, but acquires phase $\omega^{2b_2}=-1$. In the case $\lambda=-1$, $q=0$ requires $b_1$ odd, and $Z^h$ commutes with $V_\lambda Q$ but acquires phase $-1$. Finally for $\lambda=-1+h$ with $a\ge3$, $q=0$ requires $b_1$ even and $b_2$ odd. The nonidentity $X^h$ commutes with $V_\lambda Q$ (as $h$ is a multiple of four) but acquires phase $-1$. This rules out all nonscalar involutions, including $n=4$.
+\end{proof}
+
+\begin{theorem}
+Let $\lambda^2=1\bmod d$, and suppose some lift of $\lambda I$ commutes with $P$. Set
+\[
+k=\gcd(d,\lambda-1),\quad N=d/k,\quad
+\Delta=r(d-r)(d^2-1).
+\]
+Write the lift as $U$ equal up to phase to $W_b V_\lambda$, and choose its phase to make it a Hermitian involution. Let $r_\pm$ be the multiplicities of $U=\pm1$ on the range of $P$, so $r_++r_-=r$. Set $\delta=N\Tr(U)/d$. Then $\delta=0$ if $b\notin(k\mathbb Z/d)^2$ and $\delta=\pm1$ otherwise. There exists $S\in\mathbb Z$ with
+\[
+N(2r_+-r)-\delta r=S\sqrt C,\qquad
+|S|\le N^2-|\delta|,\quad S\equiv N^2-|\delta|\pmod2.
+\tag{1}
+\]
+In particular, if $\Delta$ is nonsquare, $S=0$. For even $N$ no centered lift ($\delta=\pm1$) is possible; an uncentered lift then requires $r$ even and $r_+=r/2$. For odd $N$ the lift must be centered, with $N\mid r$ and $2r_+=r+\delta r/N$.
+\end{theorem}
+\begin{proof}
+The square displacement of $W_bV_\lambda$ is $(1+\lambda)b$, so it must vanish. Rephasing to a Hermitian involution is therefore possible. For the coefficient of $W_p$ in its orthogonal Weyl expansion, the trace $\Tr(W_p^*W_bV_\lambda)$ receives contributions from
+$(\lambda-1)x=p_1-b_1$. This has no solution unless $k\mid p_1-b_1$, otherwise the solutions are an arithmetic progression of length $k$ with spacing $N$. On this progression the exponential phase changes by $\omega^{(b_2\lambda-p_2)N}$; the geometric sum vanishes unless $k\mid b_2\lambda-p_2$. Because $\lambda\equiv1\bmod k$, this is equivalent to $k\mid b_2-p_2$. Thus the support is exactly $b+(k\mathbb Z/d)^2$, of size $N^2$, and every nonzero expansion coefficient has modulus $1/N$. The identity coefficient $c_0=\Tr(U)/d$ is real because $U$ is Hermitian; hence the assertion about $\delta=Nc_0$.
+
+On the support, $\lambda p=-p$ because $(1+\lambda)b=0$ and $(1+\lambda)k=0\bmod d$ (the subgroup $k\mathbb Z/d$ is the image of $\lambda-1$). Write $UW_p U^*=\alpha_p W_p^*$; this is valid up to phase by the label identity. If $U=\sum c_pW_p$, comparison of $U=U^*$ with $U=UUU^*$ in the basis $\{W_p^*\}$ gives $\overline{c_p}=\alpha_pc_p$. Invariance of $P$ gives $t_p=\alpha_p\overline{t_p}$ where $t_p=\Tr(W_pP)$. Therefore $c_pt_p$ is real and for nonzero $p$ in support equals $\pm\sqrt C/N$. Summing gives (1), and the number of signs is $N^2-|\delta|$. If $\Delta$ is nonsquare then $\sqrt C=\sqrt\Delta/(d^2-1)$ is irrational, so $S=0$. In that case the number of signs is even, giving the parity restrictions immediately, and the integer split in (1) gives the remaining assertions.
+\end{proof}
+
+\begin{corollary}
+If $r$ is odd and $\Delta$ is nonsquare, any nonidentity scalar stabilizer involution must have odd $N>1$ dividing $r$. In particular for rank one with $d+1$ nonsquare the entire unitary projective symplectic stabilizer has odd order. In dimension $d=2^a$, for any odd rank with $\Delta$ nonsquare it is trivial or cyclic of order three.
+\end{corollary}
+\begin{proof}
+An involution has scalar label by the first theorem. For nonidentity $\lambda$, $N>1$; for $r=1$ the irrationality criterion is $\Delta=(d-1)^2(d+1)$ nonsquare. Thus no order-two element exists, and Cauchy's theorem gives odd order. For $d=2^a$ every $N$ is a power of two, and $|SL(2,\mathbb Z/2^a)|=3\cdot2^{3a-2}$ for $a\ge1$.
+\end{proof}
+In particular the $d=2,4$ conclusions apply to all odd ranks in the nonsquare condition. The preceding paper on odd-order rank-one stabilizers in this series (\path{../odd-order-stabilizers/paper.tex}) proves the additional abelianity result under its stated hypotheses; applying it in the rank-one nonsquare case now addresses the whole stabilizer, not just its existing odd-order subgroups. Neither theorem treats antiunitaries or determines existence of rank-one SICs.
+
+\begin{corollary}
+A centered scalar lift with $N=2$ requires $r$ odd and $r(d-r)=(d^2-1)/9$. For $d=2^a\ge4$ this requires $d=8$, $r=1$ or $7$.
+\end{corollary}
+\begin{proof}
+In (1), $S$ is odd with $|S|\le3$, so its integer left side is nonzero. The bound $3\sqrt C\le3d/(2\sqrt{d^2-1})<2$ for $d\ge2$ forces absolute value one, hence $r$ odd. Since $\sqrt C<1$, necessarily $|S|=3$ and $C=1/9$. Write $x=3|d-2r|$; then $x^2-5d^2=4$. For $d>1$, $\sqrt5d<x<3d$, and $((3x-5d)/2,(3d-x)/2)$ is an integral solution with nonnegative smaller second entry (the original entries have the same parity). For $d=1$ it reduces $(3,1)$ to $(2,0)$. Reversing this descent generates precisely $(L_{2j},F_{2j})$ from $(2,0)$ using the Fibonacci and Lucas recurrences. Since $F_{2j}=F_jL_j$, if $d$ is a power of two then $L_j$ is a power of two. The Lucas residues modulo eight repeat $2,1,3,4,7,3,2,5,7,4,3,7$; for $j\ge1$ monotonicity beyond $j=1$ therefore permits only $L_1=1$ and $L_3=4$. The corresponding second entries are $1$ and $8$. Solving the rank equation at $d=8$ gives $r=1$ or $7$. This is only a necessary condition.
+\end{proof}
+
+\section{CRT marginal corollary}
+The identity $m\Tr(R^2)-r^2=(m^2-1)C$ for a CRT factor of dimension $m$ and $R=\Tr_{\mathbb C^n}P$ was already established in the earlier torsion-affine supplement. Normalizing $R/r$ gives the same purity formula in R234; its direct Cauchy--Schwarz full-rank bound is $r>d(m-1)(m^2-1)/(d^2-1+(m-1)(m^2-1))$. This is recorded here as an elementary consequence, not a separate novelty claim. Also no such $P$ can be a product of local projectors of ranks $r_A,r_B$: local nonzero overlaps require $r_B^2|\Tr(W_aP_A)|^2=C$ and $r_A^2|\Tr(W_bP_B)|^2=C$, but a jointly nonzero overlap requires their product to equal $C$, giving $C=C^2/r^2$, impossible. This follows from the defining WH flatness and is not advertised as first priority.
+
+\section{Scope and verification}
+The accompanying exact independent verifier tests monomial permutation and phase exponents modulo $2n$, not floating-point matrices; it exhausts all scalar roots and affine shifts for nonscalar normal forms through $n=128$, all determinant-one involution matrices through $n=32$, and scalar-lift support tests across $d\le28$, including coprime mixed dimensions. The proofs are general; finite replay is only an audit. The noncentral affine shear case and marginal purity overlap the earlier torsion-affine supplement; the extension to all involutions and the uniform signed-coset rank obstruction are the new local results. R234's five-family enumeration omitted mixed CRT cases, its $4\mid d$ assertion missed the qubit factor, and the sign parity in (1) strengthens its rank exclusion. No Lean proof, external review, exhaustive priority claim or assertion of solving Zauner's conjecture is made.
+
+\begin{thebibliography}{9}
+\bibitem{Appleby} D. M. Appleby, \emph{SIC-POVMs and the extended Clifford group}, J. Math. Phys. 46 (2005), 052107, \url{https://arxiv.org/abs/quant-ph/0412001}.
+\bibitem{Zhu} H. Zhu, \emph{SIC POVMs and Clifford groups in prime dimensions}, J. Phys. A 43 (2010), 305305, \url{https://arxiv.org/abs/1003.3591}.
+\bibitem{ABFG} M. Appleby, I. Bengtsson, S. Flammia and D. Goyeneche, \emph{Tight frames, Hadamard matrices and Zauner's conjecture}, J. Phys. A 52 (2019), 295301, \url{https://arxiv.org/abs/1903.06721}.
+\end{thebibliography}
+\end{document}

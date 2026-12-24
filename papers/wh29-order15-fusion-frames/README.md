@@ -1,6 +1,6 @@
 # Exact Off-Mid-Rank Grassmannian Deficit Scaling and a Certified Order-15 WH(29) 14-SIC Family
 
-**Ximing Wang** · O.W.L. [provisional E / 77](RATING.md)
+**Ximing Wang** · O.W.L. [provisional E / 79](RATING.md)
 
 The [parity/affine and split WH(31) supplement](parity-affine/) extends the nominal deficit bound to all odd-dimensional pure symplectic subgroups, classifies equality and gives an explicit affine obstruction in dimension nine. It also certifies a split order-15 rank-15/16 local branch in dimension 31. Neither new result is Lean formalized.
 
@@ -25,3 +25,7 @@ Novelty is limited to the certified order-15 branch and exact stabilizer plus th
 ## Odd-order rank-one SIC stabilizers (reworked R233)
 
 [PDF](odd-order-stabilizers/paper.pdf) · [TeX](odd-order-stabilizers/paper.tex) · [exact audit](odd-order-stabilizers/verify.py) · [priority](odd-order-stabilizers/PRIORITY.md). In **every dimension**, any odd-order subgroup of the projective unitary Clifford stabilizer of a cyclic rank-one WH SIC fiducial is abelian. It is cyclic in prime-power dimensions and in two-factor dimensions except possibly the explicit 3-primary case. Elementary q-rank bounds in arbitrary composite dimension; top congruence layer and exceptional dimension nine excluded via sharp quadratic fibres and Fourier constraints. Independently reworked from Gemini1 R233; all 1,438 matrix classifications, 133,988 quadratic levels (including 132 exceptional-boundary replay checks), and 59 group arithmetic cases pass. The theorem establishes no existence or unrestricted cyclicity; even-order and antiunitary symmetries not classified. Lean pending.
+
+## Scalar involutions and affine rank splits (R234)
+
+[PDF](scalar-involutions/paper.pdf) · [TeX](scalar-involutions/paper.tex) · [prior work](scalar-involutions/PRIORITY.md) · [independent replay](scalar-involutions/verify.js). Every projective unitary symplectic stabilizer involution of a nontrivial-rank cyclic WH equichordal projector is scalar in every dimension. Exact affine signed-coset parity includes mixed CRT; centered N=2 forces odd rank and C=1/9, and for power-of-two dimension only d=8 with r=1 or 7. Rank-one SICs with nonsquare d+1 have odd-order, hence abelian, unitary projective symplectic stabilizer by R233. 87,332 affine checks and 2,268,382 support terms independently replayed. Not general SIC existence or cyclicity. Lean pending.

@@ -1,6 +1,6 @@
 # Woodall's conjecture at τ=3, ρ=4 for binary 1-base matroids
 
-**Ximing Wang** · [Manuscript PDF](woodall_tau3_rho4_binary_consolidated_rev3.pdf) · [TeX](woodall_tau3_rho4_binary_consolidated_rev3.tex) · [provisional O.W.L. E / 80](RATING.md).
+**Ximing Wang** · [Manuscript PDF](woodall_tau3_rho4_binary_consolidated_rev3.pdf) · [TeX](woodall_tau3_rho4_binary_consolidated_rev3.tex) · [provisional O.W.L. E / 84](RATING.md).
 
 **Scope.** A sink-regular (3,4)-bipartite digraph with minimum dicut 3, discrepancy 4, and a binary 1-base matroid has three disjoint dijoins. Separately, the proof excludes every rank-four, 12-element, three-base-partitionable candidate for this 1-base matroid that has a contraction whose simplification is the Fano matroid, without a representability assumption. General Woodall and general nonbinary (τ,ρ)=(3,4) remain open.
 
@@ -45,3 +45,15 @@ All 1-base matroids under the ACZ sink-regular hypotheses lie in the stated latt
 ## Planar prescribed-basis connected-complement conjecture (R358)
 
 [PDF](acz-conj84-planar-refutation/paper.pdf) · [TeX](acz-conj84-planar-refutation/paper.tex) · [independent replay](acz-conj84-planar-refutation/independent.py). Refutes ACZ Conjecture 8.4, even for simple 3-connected planar sink-regular (3,4)-bipartite digraphs with three disjoint rounded 1-factor dijoins (all discrepancy ρ≥3). The stronger simultaneous obstruction applies to all three bases of a prescribed partition when ρ≥9. The 37- and 135-vertex seed certificates and universal sink inflation are exact. It does not refute Woodall or Barnette or the unrestricted existential-over-all-bases variant. Original and independent replay pass; Lean pending, priority provisional.
+
+## Half-integral gap and prescribed-base complexity (R357)
+
+[PDF](acz-q82-integrality-gap/paper.pdf) · [TeX](acz-q82-integrality-gap/paper.tex) · [original verifier](acz-q82-integrality-gap/verify.py) · [independent verifier](acz-q82-integrality-gap/verify_independent.js). For every τ≥3, a simple sink-regular graph with a genuine τ-dijoin packing has a prescribed partition into M1 bases with a half-integral full realization, but no integral pair for Q0 and Q1. For every fixed τ≥3, the prescribed M0 pair, triple, and full realization decisions are NP-complete under the stated known-packing/base promises. Independent proof repairs replace the local SCC argument and the binary split reduction with complete core reachability and capacity-one bridge constructions; NO-instance base membership is independently established. Exact 46-pattern base audit, 491 search nodes, three skeleton reorientations and 4096 directed-graph split tests. Not NP-hardness for arbitrary M1 input or a solution of Woodall. Lean pending.
+
+## Primal separator reductions (R359)
+
+[PDF](dijoin-separator-gluing/paper.pdf) · [TeX](dijoin-separator-gluing/paper.tex) · [exact verifier](dijoin-separator-gluing/verify.py). Proves weighted two-vertex and common chain-three separator gluing, including the stated unweighted refinements, and an exact k-chain criterion with a six-vertex sharp counterexample to this gadget at k=4. Single gluing of the stated known base classes only; arbitrary recursive closure and bit-polynomial explicit output are not claimed. Lee–Wakabayashi's prior weighted series-parallel theorem and ACZ one-vertex reduction credited. Actual replay 5/5. Lean pending.
+
+## Polytree-reachability total unimodularity (R360)
+
+[PDF](polytree-reachability-tu/paper.pdf) · [TeX](polytree-reachability-tu/paper.tex) · [exact verifier](polytree-reachability-tu/verify.py). Each minimal nonempty dicut of a weakly connected polytree-reachability bipartite graph is a source star, sink star, or fundamental tree-arc cut. The resulting network-matrix representation proves TU, weighted packing equality, peeling integrality and IDP, output-sensitive minimum-total-cost packing. The cube determinant-two and SSC triangular prism fractional vertex show the polyhedral limits. Standard SSC/cograph consequences not claimed as novel. Independently replayed 60 instances, 800 minors, 100 cographs and both finite witnesses. Lean pending.

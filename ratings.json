@@ -82,16 +82,16 @@
     "papers/woodall-binary-1base-tau3-rho4": {
       "grade": "E",
       "assessment": "provisional",
-      "total": 80,
+      "total": 84,
       "dimensions": {
-        "difficulty": 20,
-        "originality": 21,
-        "importance": 14,
+        "difficulty": 21,
+        "originality": 22,
+        "importance": 15,
         "reach": 15,
         "history_attention": 6,
-        "method_innovation": 4
+        "method_innovation": 5
       },
-      "basis": "Restricted binary 1-base matroid dijoin packing at minimum dicut 3 and discrepancy 4; field-independent Fano-contraction exclusion in the twelve-element rank-four format. Exact classification and dual verification; general nonbinary and Woodall remain open, no Lean. R349 establishes a minor/dual-closed lattice-modular class containing ACZ 1-base matroids and forbids O7, F7−, F7, their duals, V8 and P8; binary implies regular in the ACZ domain. Independent exact rank and Boolean witnesses, not minimal excluded-minor classification or proof of general Woodall. A/70. R350 adds AG(2,3)-e, its dual/Delta-Y and relaxed P8 obstructions; exact near-regular and quaternary minor characterizations within C_LM with explicit internal membership, not general Woodall or actual digraph realization of sharpness examples. A/72. R351 independently proves regular rank ≤4 two-base remainder and exact analogue threshold via graph/cographic structure; overlaps prior binary sector, A/72 unchanged. R353 proves genuine positive-weight dicut-flow exclusion of all simple 3-connected graphic candidates, including K6 at tau=3; no rank-five classification or full ACZ Q8.1 claim. A/74. R354 answers the existential ACZ Question 8.1 negatively for every integer tau>=3 by an explicit simple unweighted family: every basis deletion retains a transversal with a forced symmetric-exchange collision. Independent extension constructs Woodall packings for every member via designated-occurrence bipartite edge coloring. General Woodall remains open; provisional E/77; no Lean. R356 gives all-tau every-pair obstructions to prescribed M0 and M1 realizability, even fractionally, plus all-tau M0 single-cut threshold and conditional tau=3 Hakimi criterion. Earlier Eriksson full-partition infeasibility credited. General Q8.2 characterization and Woodall remain open. E/78, no Lean. R358 refutes ACZ Conjecture 8.4 even on simple 3-connected planar packed graphs for every discrepancy rho>=3 and all three prescribed bases simultaneously for rho>=9; independent exact planarity, connectivity, packing and separator audits and rigorous inflation lemma. Full Woodall and Barnette remain open. Provisional E/80; Lean pending.",
+      "basis": "Restricted binary 1-base matroid dijoin packing at minimum dicut 3 and discrepancy 4; field-independent Fano-contraction exclusion in the twelve-element rank-four format. Exact classification and dual verification; general nonbinary and Woodall remain open, no Lean. R349 establishes a minor/dual-closed lattice-modular class containing ACZ 1-base matroids and forbids O7, F7−, F7, their duals, V8 and P8; binary implies regular in the ACZ domain. Independent exact rank and Boolean witnesses, not minimal excluded-minor classification or proof of general Woodall. A/70. R350 adds AG(2,3)-e, its dual/Delta-Y and relaxed P8 obstructions; exact near-regular and quaternary minor characterizations within C_LM with explicit internal membership, not general Woodall or actual digraph realization of sharpness examples. A/72. R351 independently proves regular rank ≤4 two-base remainder and exact analogue threshold via graph/cographic structure; overlaps prior binary sector, A/72 unchanged. R353 proves genuine positive-weight dicut-flow exclusion of all simple 3-connected graphic candidates, including K6 at tau=3; no rank-five classification or full ACZ Q8.1 claim. A/74. R354 answers the existential ACZ Question 8.1 negatively for every integer tau>=3 by an explicit simple unweighted family: every basis deletion retains a transversal with a forced symmetric-exchange collision. Independent extension constructs Woodall packings for every member via designated-occurrence bipartite edge coloring. General Woodall remains open; provisional E/77; no Lean. R356 gives all-tau every-pair obstructions to prescribed M0 and M1 realizability, even fractionally, plus all-tau M0 single-cut threshold and conditional tau=3 Hakimi criterion. Earlier Eriksson full-partition infeasibility credited. General Q8.2 characterization and Woodall remain open. E/78, no Lean. R358 refutes ACZ Conjecture 8.4 even on simple 3-connected planar packed graphs for every discrepancy rho>=3 and all three prescribed bases simultaneously for rho>=9; independent exact planarity, connectivity, packing and separator audits and rigorous inflation lemma. Full Woodall and Barnette remain open. Provisional E/80; Lean pending. R357 all-tau half-integral M1 gap and fixed-tau NP-complete pair/triple/full prescribed M0 realization with known packing and independently verified bases even on NO instances; repairs to connectivity and capacity-one split, not general M1 hardness. R359 primal 2-cut and chain-3 gluing and exact k-chain criterion with k=4 gadget obstruction; single-gluing scope only. R360 polytree-reachability minimal-dicut network matrix TU plus IDP and weighted packing, explicit two polyhedral boundaries; standard closure and SSC corollaries credited. Provisional E/84; all Lean pending.",
       "assessment_date": "2026-12-24",
       "evidence": [
         "papers/woodall-binary-1base-tau3-rho4/woodall_tau3_rho4_binary_consolidated_rev3.tex",
@@ -113,7 +113,15 @@
         "papers/woodall-binary-1base-tau3-rho4/acz-q82-obstructions/verify_r356_acz_q82_all_tau_obstructions.py",
         "papers/woodall-binary-1base-tau3-rho4/acz-conj84-planar-refutation/paper.tex",
         "papers/woodall-binary-1base-tau3-rho4/acz-conj84-planar-refutation/independent.py",
-        "https://arxiv.org/pdf/2202.00392"
+        "https://arxiv.org/pdf/2202.00392",
+        "papers/woodall-binary-1base-tau3-rho4/acz-q82-integrality-gap/paper.tex",
+        "papers/woodall-binary-1base-tau3-rho4/acz-q82-integrality-gap/verify_independent.js",
+        "papers/woodall-binary-1base-tau3-rho4/dijoin-separator-gluing/paper.tex",
+        "papers/woodall-binary-1base-tau3-rho4/dijoin-separator-gluing/verify.py",
+        "papers/woodall-binary-1base-tau3-rho4/polytree-reachability-tu/paper.tex",
+        "papers/woodall-binary-1base-tau3-rho4/polytree-reachability-tu/verify.py",
+        "https://doi.org/10.1016/0304-3975(80)90009-2",
+        "https://arxiv.org/abs/2501.10918"
       ]
     },
     "papers/baca-2015-tk4-antimagic": {

@@ -82,3 +82,7 @@ All 1-base matroids under the ACZ sink-regular hypotheses lie in the stated latt
 ## Spineless odd-hop fan-sink packing (R371, corrected)
 
 [Independent corrected proof source](spineless-odd-hop-fan-sink/paper.md) · [budget audit](spineless-odd-hop-fan-sink/verify_budgets.js) · [projection/cut audit](spineless-odd-hop-fan-sink/verify_projection.js). Removes the directed-spine hypothesis for the stated purely bipartite fan-sink class, with coupled forward/backward anchor budgets. Corrected mixed-arc cycles and terminal projection; 35,311 budget profiles and 1,200 global instances (994,560 Hoffman cuts) independently verified. No unconditional non-twin recursive gluing, general Woodall resolution or Lean; PDF/typesetting follow-up pending.
+
+## Both-end double-fan weighted packing (R372, corrected)
+
+[PDF](double-fan-split-root/paper.pdf) · [TeX](double-fan-split-root/paper.tex) · [exact integer verifier](double-fan-split-root/verify.py). Arbitrary source and sink boundary layers, odd-hop double-fan branches with first internal sink singleton, and at least one full direct layer or directed spine. Exact three-variable bottleneck alignment and split-root integral circulation prove weighted packing in this family. Verified 1,458 alignment cases, 291 full packings, 758 dijoins, 202 exact cut checks. Spineless double-fan and general non-twin gluing not covered; not a proof of Woodall. Lean pending.

@@ -62,3 +62,7 @@ Novelty is limited to the certified order-15 branch and exact stabilizer plus th
 ## Higher moment parity-only marginal flatness (R245)
 
 [Independent proof source](parity-only-cubic-rigidity/paper.md) · [exact replay](parity-only-cubic-rigidity/verify.js). Under full parity symmetry alone (no alignment or extra subgroup), if 3 or 5 divides d=m²−1 exactly once, the corresponding CRT marginal has two explicit eigenvalues. At d=35, rank-three maximal entanglement; at d=15, rank-two maximal entanglement. Independent exact exhaustive 16+4,096 sign functions, 992 operator coefficient checks, and SL orbit counts. No general SIC theorem; Lean pending. PDF/typesetting follow-up pending.
+
+## Joint-parity rigidity and quaternion exclusion at d=35 (R246, corrected)
+
+[PDF](quaternion-exclusion-d35/paper.pdf) · [TeX](quaternion-exclusion-d35/paper.tex) · [interval and group verifier](quaternion-exclusion-d35/verify_round246.py). General joint-eigenspace signature under specified parity supports; unconditional exclusion of full-parity Q8 at d=35 and abelianity/order dividing eight of every 2-subgroup. Corrected the parity-sector step by free orbit congruence and coprime first moments, and used the actual pure-local identity obstruction rather than extending it to a mixed minus identity. Cyclic order eight is not excluded. Both group classes and 128 sign systems independently rerun with outward-rounded intervals. No general SIC solution; Lean pending.

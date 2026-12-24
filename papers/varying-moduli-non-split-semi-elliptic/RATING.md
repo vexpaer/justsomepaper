@@ -1,6 +1,6 @@
 # O.W.L. assessment — varying-moduli non-split semi-elliptic
 
-**Pending**, policy v1.3, reviewed 2026-12-18. The [field audit](FIELD-AUDIT.md) still disproves the printed general numerical bound.
+**Pending**, policy v1.3, reviewed 2026-12-24. The [field audit](FIELD-AUDIT.md) still disproves the printed general numerical bound.
 
 | Dimension | Evidence and limitation |
 | --- | --- |
@@ -12,3 +12,5 @@
 | Method | Independent residue and Fourier matrices, a valence bound, and primitive cotangent residues at the cusps. |
 
 No numerical grade, Lean formalization, general bound, or numerical specialization is claimed. The [stationary](verify_stationary_tate_grid.py) and [moving](verify_tate_incidence.py) verifiers supplement the proofs.
+
+December 24 independent reassessment: [closed moving-grid rank and relation supplement](complete-moving-tate-rank/paper.pdf) obtains a universal finite positive-slope closed gcd/lcm formula, mixed-prime coordinate decomposition, pairwise kernel generation and arbitrary deleted-column rank test. 302 exact independent checks. This strengthens the narrower functional theorem on fixed high Legendre multisections; elementary two-flag and distribution methods credited. The full project's Pending rating stays unchanged because the headline numerical bound still has a counterexample and neither numerical independence nor Lean has been proved.

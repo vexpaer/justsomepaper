@@ -1,0 +1,153 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,hyperref}
+\hypersetup{pdfauthor={Ximing Wang},hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{Closed Rank and Relation Formulas for Complete Moving Tate Grids}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 24, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The established moving Tate-grid theorem reduces functional Serre rank to a rational torsion-incidence matrix. We evaluate that rank without constructing the matrix, for any finite set of complete positive moving slopes, including mixed-prime and nonprimitive slopes, and reduce arbitrary omitted subsets to projected relation matrices. The answer is a gcd--lcm inclusion--exclusion formula; a simultaneous support--invariance filtration decomposition gives a second evaluation. We classify all rational incidence relations as sums of pairwise distribution relations. For incomplete grids on a divisibility chain, a laminar residual-count rule gives the rank. The forbidden coincident label on the test section is accounted for exactly. These are functional results under the hypotheses of the preceding Tate-grid theorem, not numerical specialization or the original non-split Schanuel conjecture.
+\end{abstract}
+
+\section{Setup and closed rank formula}
+Fix \(n\ge3\), a nonempty finite set \(\mathcal M\) of positive integers and \(L=n\operatorname{lcm}(\mathcal M)\). On the finite two-dimensional group \(X=(\mathbb Z/L\mathbb Z)^2\), write \(X[d]\) for the subgroup annihilated by \(d\), for each divisor \(d\mid L\). For \(m\in\mathcal M\) and \(0\le a,b<n\), define the column
+\[
+ c_{m,a,b}(x,y)=\frac1m
+ \mathbf1_{\{mx+La/n\equiv my+Lb/n\equiv0\pmod L\}}.
+\]
+These are precisely the moving columns in the full Tate-grid theorem of \cite{prior}, titled \emph{Exact finite rank algorithm for the full Tate grid}. Each complete slope has \(n^2\) columns. Initially retain all formal columns; the one forbidden coincident label is handled below.
+
+\begin{theorem}
+Let \(R(n,\mathcal M)\) be the rational rank of the complete moving columns. For each nonempty \(S\subseteq\mathcal M\), put \(g_S=\gcd(S)\), \(\ell_S=\operatorname{lcm}(S)\), and
+\[
+ D_n(S)=
+ \begin{cases}(n g_S/\ell_S)^2,&\ell_S\mid n g_S,\\
+ 0,&\text{otherwise}.\end{cases}
+\]
+Then
+\[
+ \boxed{R(n,\mathcal M)=
+ \sum_{\varnothing\ne S\subseteq\mathcal M}(-1)^{|S|+1}D_n(S).}\tag{1}
+\]
+Every rational relation between the columns is a rational linear combination of pairwise distribution relations as follows. For \(m,k\in\mathcal M\), \(m\ne k\), put \(g=\gcd(m,k)\), \(\ell=\operatorname{lcm}(m,k)\). If \(\ell\mid ng\), take any coset \(C\) of \(X[\ell]\) contained in \(X[ng]\). Then
+\[
+ m\sum_{\operatorname{supp}c_{m,a,b}\subseteq C}c_{m,a,b}
+ =
+ k\sum_{\operatorname{supp}c_{k,a,b}\subseteq C}c_{k,a,b}
+ =\mathbf1_C. \tag{2}
+\]
+No relations involving three or more slopes are needed as additional generators.
+\end{theorem}
+
+\begin{lemma}[Two finite flags]
+Two increasing finite filtrations \(F_i,G_j\) of a finite-dimensional vector space, with endpoints zero and the entire space, admit a basis in which all intersections \(F_i\cap G_j\) are coordinate-spanned.
+\end{lemma}
+\begin{proof}
+Proceed in the order of the first filtration. In \(F_i/F_{i-1}\), the images of \(F_i\cap G_j\) form an increasing filtration. Choose a basis adapted to it and lift each vector to the earliest intersection containing a preimage. Adjoin these lifts to the preceding basis of \(F_{i-1}\). In each \(F_i\cap G_j\) the chosen lifts project to a basis of its image; its remaining kernel is \(F_{i-1}\cap G_j\), already spanned by earlier vectors. Induction proves the lemma. This is the standard simultaneous-basis fact for two flags (the Bruhat argument); we include its proof for clarity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem 1]
+For each \(m\), the supports partition \(X[nm]\) into the \(n^2\) cosets of \(X[m]\), since multiplication by \(m\) maps \(X[nm]\) onto \(X[n]\) with kernel \(X[m]\). The column span \(W_m\) consists precisely of functions supported in \(X[nm]\), invariant under translation by \(X[m]\).
+
+Let \(\mathcal P\) be the primes dividing \(L\), \(e_p=v_p(n)\), \(t_p(m)=v_p(m)\), and \(R_p=e_p+\max_m t_p(m)\). In \(X_p=(\mathbb Z/p^{R_p}\mathbb Z)^2\), let \(H_i=X_p[p^i]\). Write \(F_i\) for functions supported in \(H_i\) and \(U_j\) for functions invariant under translations by \(H_j\). Reverse the decreasing \(U_j\) filtration and apply the lemma. Then every intersection \(F_i\cap U_j\) is coordinate-spanned in one rational basis, with dimension
+\[
+ d(i,j)=\begin{cases}p^{2(i-j)},&0\le j\le i\le R_p,\\
+ 0,&j>i.\end{cases}
+\]
+Indeed the support and invariance conditions select exactly the \(H_j\)-cosets inside \(H_i\) if \(H_j\subseteq H_i\); otherwise nonzero support in \(H_i\) is incompatible with invariance.
+
+Chinese remaindering and the product coset bases give
+\[
+ W_m=\bigotimes_{p\in\mathcal P}(F_{e_p+t_p(m)}\cap U_{t_p(m)}).
+\]
+The product of the common local bases is therefore a single rational basis on \(X\) in which every \(W_m\) is coordinate-spanned. Intersection over \(S\) imposes support index \(e_p+\min_S t_p\) and invariance index \(\max_S t_p\). Its dimension is exactly \(D_n(S)\): if any of the invariance indices exceeds the support bound, the intersection vanishes; otherwise the dimensions multiply. Ordinary inclusion--exclusion counts the union of the coordinate subsets, proving (1).
+
+For any coordinate-spanned family, the kernel of the summing map \(\bigoplus_m W_m\to\sum_m W_m\) is generated by pairwise identifications in intersections. Indeed each fixed common coordinate appears in some number \(r\) of summands; the coefficient sum must vanish, generated by \(r-1\) differences between copies. Sum this over the independent coordinates. In the present case \(W_m\cap W_k\) consists of functions supported in \(X[ng]\), invariant under \(X[\ell]\). Its coset-indicator basis, if \(\ell\mid ng\), expands in each of the original slope bases as (2). This generates the entire rational column kernel.
+\end{proof}
+
+\section{Sparse evaluation, divisibility chains, and deletion}
+For a common local coordinate let \(i\) be its first support index and \(j\) its last invariance index. Its multiplicity is the mixed difference \(d(i,j)-d(i-1,j)-d(i,j+1)+d(i-1,j+1)\), with out-of-range terms zero. Thus, for \(q=p^2\) and \(0\le j\le i\le R_p\), the multiplicity is
+\[
+ w_p(i,j)=
+ \begin{cases}1,&i=j,\\ q-2,&i=j+1,\\
+ (q-1)^2 q^{i-j-2},&i\ge j+2.
+ \end{cases}
+\]
+Other cells vanish. A second evaluation of (1) is
+\[
+ R(n,\mathcal M)=
+ \sum_{\substack{(i_p,j_p)_{p\in\mathcal P}\\
+ \exists m\in\mathcal M:\ t_p(m)\le j_p\le i_p\le e_p+t_p(m)\ \forall p}}
+ \prod_{p\in\mathcal P}w_p(i_p,j_p). \tag{3}
+\]
+It involves only exponent indices and their exact multiplicities rather than \(L^2\) incidence rows.
+
+\begin{corollary}
+For a divisibility chain \(m_1\mid m_2\mid\cdots\mid m_s\) of distinct slopes,
+\[
+ R(n,\mathcal M)=n^2+\sum_{j=2}^s
+ \left(n^2-\mathbf1_{m_j\mid n m_{j-1}}(n m_{j-1}/m_j)^2\right).
+ \tag{4}
+\]
+For a full Cartesian slope box \(\mathcal M=\{\prod_p p^{t_p}:t_p\in T_p\}\), with \(T_p=\{t_1<\cdots<t_s\}\) at each prime, the rank factors into local ranks
+\[
+ \prod_{p\in\mathcal P}\left[p^{2e_p}+\sum_{j=2}^s
+ \left(p^{2e_p}-
+ \mathbf1_{t_j-t_{j-1}\le e_p}p^{2(e_p-t_j+t_{j-1})}\right)\right].
+\]
+Primes of \(n\) not varied in the box have \(T_p=\{0\}\).
+\end{corollary}
+\begin{proof}
+On a chain all support bounds increase coordinatewise. Within the rectangle for the new \(W_{m_j}\), intersection with the preceding union equals intersection with the nearest preceding space: all preceding lower bounds on the invariance index are automatic there, and the nearest preceding support bounds are largest simultaneously. This gives (4). For a full Cartesian box the sum of the tensor spaces is the tensor product of the local sums by multilinear expansion; dimensions multiply. Apply the local chain formula.
+\end{proof}
+
+\begin{corollary}
+At the test section \(p=h\tau/n+z\), \(1\le h<n\), retain the complete positive moving slopes except for the forbidden label \((a,b,m)=(h,0,1)\), if it occurs. The rank is
+\[
+ R(n,\mathcal M)-
+ \mathbf1_{\{1\in\mathcal M,\ 
+ \text{no }m\in\mathcal M\setminus\{1\}\text{ divides }n\}}. \tag{5}
+\]
+\end{corollary}
+\begin{proof}
+The omitted slope-one indicator is a singleton in \(X[n]\). Let \(V=\sum_{m\ne1}W_m\). The simultaneous coordinate decomposition gives \(W_1\cap V=\sum_{m\ne1}(W_1\cap W_m)\). If no other \(m\) divides \(n\), every intersection is zero and deletion lowers rank by one. Otherwise take \(m>1\) dividing \(n\); the coset of \(X[m]\) inside \(X[n]\) containing the omitted singleton has indicator in \(W_m\). Subtracting all its other singleton indicators recovers the removed column, so rank does not drop.
+\end{proof}
+For \(n=6,\mathcal M=\{1,2,3,6\}\), the local factors are \(7\) and \(17\), giving rank \(119\) from the \(144\) formal columns. The forbidden label is redundant, so the actual \(143\)-column selection still has rank \(119\). For \(n=6,\mathcal M=\{2,3\}\), the rank is \(71\); its unique pairwise relation arises from the whole coset \(X[6]\).
+
+\begin{corollary}[Arbitrary incomplete mixed-prime selections]
+Let \(D\) be any set of removed columns from the complete moving grid and \(d=|D|\). Form the matrix of the coefficient vectors of the pairwise relations (2), projecting each vector to the coordinates of \(D\); call this projected matrix \(G_D\). Then the rank of the retained columns is
+\[
+ R(n,\mathcal M)-d+\operatorname{rank}_{\mathbb Q}G_D. \tag{6}
+\]
+\end{corollary}
+\begin{proof}
+Write \(N=n^2|\mathcal M|\) and \(K\subseteq\mathbb Q^N\) for the complete column kernel. By Theorem 1 the pairwise relations span \(K\), so their projected vectors span its image under the coordinate projection \(\pi_D\). The restricted kernel has dimension \(\dim(K\cap\ker\pi_D)=N-R(n,\mathcal M)-\operatorname{rank}G_D\). Subtracting this from the retained column count \(N-d\) proves (6).
+\end{proof}
+Thus arbitrary omissions, even for incomparable mixed-prime slopes and partially filled torsion rows, reduce to a sparse matrix of projected distribution relations rather than the original full incidence matrix. The exclusion formula (5) is the special one-column case. The verifier tests this alternative directly, deleting random subsets of columns.
+
+\section{Incomplete moving grids on a chain}
+\begin{theorem}
+Suppose the chosen positive slopes form a divisibility chain but allow arbitrary selections of their torsion translates. For each member \(C\) of the family \(\mathcal C\) of distinct nonempty column supports, let \(\operatorname{child}(C)\) consist of the maximal proper members of \(\mathcal C\) contained in \(C\). Put
+\(C^\circ=C\setminus\bigcup_{D\in\operatorname{child}(C)}D\).
+Then the exact incidence rank is the number of \(C\in\mathcal C\) with \(C^\circ\ne\varnothing\).
+\end{theorem}
+\begin{proof}
+The kernel subgroups \(X[m]\) are nested for a divisibility chain. If two of their cosets intersect, translating by a shared point shows one is contained in the other; hence the support family is laminar. The children of each set are disjoint, and all distinct nonempty residuals are mutually disjoint. Their indicators and the original support indicators have identical spans: each residual equals its parent indicator minus those of its children, and every support indicator is the sum of all residual indicators of its descendants including itself. Disjoint nonempty supports are independent. The nonzero residue scalings do not affect rank.
+\end{proof}
+
+\section{Functional application and limitations}
+Under the hypotheses of the preceding full Tate-grid theorem \cite{prior}, sufficiently high algebraic Legendre multisections with fixed \(n,h\) and a finite moving-label selection have functional transcendence degree over \(K_{\rm Tate}\) equal to their moving-incidence rank. Equations (1)--(6) and the incomplete-grid theorem evaluate that statement explicitly. Its stationary and raw-sigma terms, if adjoined with the original hypotheses, add as previously proved; the complete stationary contribution is already \(n^2\prod_{p\mid n}(1-p^{-2})/2\). The new incidence proof is entirely rational and requires no extra analytic assumption. It concerns functional rank on the specified sections, not numerical algebraic independence, and neither repairs the pending general Schanuel inequality nor makes a pointwise numerical transcendence claim.
+
+The standalone \texttt{verify.js} evaluates complete-grid ranks by exact integer Gram elimination and independently by (1) and (3), and checks omissions, incomplete laminar supports, prime telescopes and generation of the entire column kernel by (2). Actual execution checks 84 complete grids, 17 forbidden-column removals, 120 incomplete grids, nine telescopes, the mixed example, 36 pairwise-distribution kernel spans, and 36 additional arbitrary mixed-prime incomplete-grid ranks via relation projection. All calculations are exact BigInt arithmetic: Gram entries count common solutions of two congruences in each coordinate, and fraction-free elimination computes rational rank. The two-flag and laminar arguments are classical elementary linear algebra; the contribution is their application to moving torsion incidence, including mixed-slope relations and the exclusion. A focused search did not locate the same closed rank formulas for moving Tate Serre grids; priority is provisional. No Lean verification or external publication is asserted. AI assistance was used in mathematical exploration and verification.
+
+\begin{thebibliography}{9}
+\bibitem{prior} X. Wang, \emph{The Varying-Moduli Non-Split Semi-Elliptic and Weierstrass Sigma Schanuel Problems}, JustSomePaper, December 2026, \href{https://github.com/vexpaer/justsomepaper/blob/a91439e43b6f60b790473448c7c7a5c564b17859/papers/varying-moduli-non-split-semi-elliptic/paper.tex}{pinned source}, theorems titled Finite torsion-incidence formula and Exact finite rank algorithm for the full Tate grid.
+\bibitem{sprang} J. Sprang, \emph{Eisenstein--Kronecker series via the Poincaré bundle}, Forum Math. Sigma 7 (2019), e34, distribution identities for Eisenstein--Kronecker series.
+\end{thebibliography}
+\end{document}
+

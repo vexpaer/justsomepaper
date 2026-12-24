@@ -82,4 +82,9 @@ Requires only `sympy` and `numpy` (zero external solver or data files). The orig
 
 [PDF](order-eight-qubit-tail/paper.pdf) · [TeX](order-eight-qubit-tail/paper.tex) · [exact partition verifier](order-eight-qubit-tail/verify8.py) · [spectral intervals](order-eight-qubit-tail/order8.cpp) · [tail polynomials](order-eight-qubit-tail/tail8.py) · [independent graph audit](order-eight-qubit-tail/audit8.py). Proves every complex dimension-two unit-norm tight frame of length ≥18 at order eight. In n=18–30, 18,417 exact partition inequalities and 125,401 dyadic boxes cover the full Bloch simplex; 31–41 exact 22 Bernstein intervals, n≥42 positive shifted polynomial. New five-vertex quotient graph lower bounds independently replayed via 156 exact integer sums. Remaining qubit n=8–17 and d=3 n=10–41; earlier d≥4 and d3 n8,9,≥42 hold. E/87 retained, arbitrary PSD and unsquared scope not resolved, Lean pending.
 
+## Eighth-order qutrit tight frames at n≥17 (December 25)
+
+[PDF](order-eight-qutrit-tail/paper.pdf) · [TeX](order-eight-qutrit-tail/paper.tex) · [exact partition and rational verifier](order-eight-qutrit-tail/verify.py) · [fixed coefficient arrays](order-eight-qutrit-tail/certs.txt) · [independent graph audit](order-eight-qutrit-tail/audit.py). New local spectral return bounds, pointwise tight-frame overlap lower bound, sharpened affine pair and quotient-cycle lower bounds eliminate spectrum parameters by nonnegative trace coefficients. 10,524 exact partition inequalities cover n=17–28, positive shifted polynomial n≥29; independent 1,737 pair upper bounds and 156 graph sums. Every dimension-three unit-norm tight frame at n≥17 is now covered. Eighth-order unsolved tight-frame cases: dimension three lengths 10–16 and dimension two 8–17. Not arbitrary PSD or unsquared. E/87 retained; Lean pending.
+
+
 

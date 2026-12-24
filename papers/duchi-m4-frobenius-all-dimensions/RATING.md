@@ -45,4 +45,9 @@ The [completion supplement](order-seven-complete/paper.pdf) proves the final two
 
 The [eighth-order qubit supplement](order-eight-qubit-tail/paper.pdf) closes an infinite new length range with exact 18,417 partition inequalities, 125,401 spectral boxes, 156 independent graph sums and a shifted tail polynomial. Remaining eighth-order qubit small lengths and d=3 intermediate lengths, arbitrary PSD higher orders, and the unsquared conjecture not resolved. The six scores remain 22/22/15/15/8/5, provisional **E/87**. Lean pending; no new O gate or external claim.
 
+## Reassessment — eighth-order qutrit lengths ≥17 (December 25)
+
+The [qutrit supplement](order-eight-qutrit-tail/paper.pdf) extends the dimension-three range with exact nonnegative trace coefficients and 10,524 partition constraints, independently checked graph sums and a positive tail polynomial. Remaining tight-frame small-length cases, arbitrary PSD higher orders and unsquared remain unresolved. Six evidence scores re-evaluated, unchanged 22/22/15/15/8/5, provisional **E/87**. No Lean/external acceptance claim.
+
+
 

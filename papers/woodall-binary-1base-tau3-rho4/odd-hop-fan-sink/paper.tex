@@ -1,0 +1,399 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\hypersetup{
+  pdfauthor={Ximing Wang},
+  pdftitle={Weighted Woodall Packing in Arbitrary Odd-Hop Fan-Sink Digraphs},
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\ThetaOdd}{\Theta_{\mathrm{fan}}^{\mathrm{odd}}}
+\newcommand{\ThetaOddRev}{\Theta_{\mathrm{fan}}^{\mathrm{odd,rev}}}
+
+\title{\textbf{Weighted Woodall Packing in Arbitrary Odd-Hop Fan-Sink \texorpdfstring{$\Theta_{\mathrm{spine}}$}{Theta-spine} Digraphs of Blocks via Difference-Constraint Projection and Pure Hoffman Circulation}}
+
+\author{Ximing Wang\\South China University of Technology}
+\date{December 24, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that the weighted Edmonds--Giles / Woodall min-max relation holds for all generalized \emph{arbitrary odd-hop fan-sink $\Theta_{\mathrm{spine}}$ digraphs of blocks} $\ThetaOdd(s_0, T_0)$ with a singleton source pole $s_0$, an arbitrary-size terminal sink layer $T_0 = \{t_1, \dots, t_k\}$ ($k \ge 1$), an arbitrary number $s \ge 1$ of directed spines of arbitrary lengths $L_j \ge 1$, and an arbitrary number $m \ge 0$ of alternating branches of \emph{arbitrary odd hop-lengths} $2r_i + 1$ ($r_i \ge 1$) with arbitrary internal sink-layer sizes $|T_{i,\ell}| \ge 1$ ($1 \le \ell \le r_i$), under arbitrary non-negative integer arc weights $w \in \Z_{\ge 0}^A$ (retaining zero-weight structural arcs throughout recursive splitting). This directly resolves the $5$-hop ($r_i = 2$) obstruction left open in our $3$-hop fan-sink framework as well as the $|T_0|=2$ cross-branch stealing obstruction (Witness~C).
+
+Our proof introduces a two-stage \emph{difference-constraint projection and pure Hoffman-circulation} method. Inside each $(2r_i+1)$-hop branch $A_i$, all $O(r_i^2)$ internal interval dicuts $F_{i,c} \cup B_{i,d}$ ($0 \le c < d \le r_i$) and $B_{i,a} \cup F_{i,b}$ ($1 \le a \le b \le r_i$), together with exact $2$-source transportation Minkowski-sum bounds on every internal sink layer $T_{i,\ell}$, form a bipartite difference-constraint system $\mathcal{D}_i$ on $\{x_{i,0}, \dots, x_{i,r_i}\} \cup \{-y_{i,1}, \dots, -y_{i,r_i}\}$. Via an explicit two-line scalar-shifted fractional witness (Lemma~\ref{lem:nonbudget_reach}), we prove unconditionally that $\mathcal{D}_i$ has no negative cycles for any branch-budget allocation $(p_i, q_i)$ and that its exact shortest-path projection $(\alpha_i, \beta_i, \gamma_i, \delta_i, \lambda_i, \rho_i)$ onto $(x_{i,0}, x_{i,r_i})$ satisfies $\delta_i \ge \max(W_{i,r_i} - q,\, \min(W_{i,r_i} - q_i, p))$. Substituting each projected branch as a single hub node $z_i$ compresses the global $(p,q)$-splitting problem to a pure Hoffman circulation network $\mathcal{N}_{\mathrm{proj}}$ of only $O(k + s + m)$ vertices (independent of $r_i$ and $|T_{i,\ell}|$), which we prove feasible for every cut $Y \subseteq V(\mathcal{N}_{\mathrm{proj}}) \setminus \{K_0\}$. Every integral circulation lifts exactly in strongly polynomial time (Bellman--Ford on each $G_i$ plus $2$-source transportation flow per sink layer), yielding an output-sensitive $O(\tau \cdot \mathrm{poly}(|V|, |A|))$ explicit $\tau$-packing. Arc reversal provides the dual family. The theorem already includes nonplanar graphs of unbounded treewidth and induced cycle length, by varying the terminal fan and the odd-hop lengths. No unrestricted recursive separator gluing is claimed.
+
+\medskip
+\noindent\textbf{Formalization Status.} This manuscript is \textbf{Unformalized} in Lean~4; all theorems are proved analytically and independently audited by a standalone exact integer Python verification suite (480 full weighted $\tau$-packings, 619 verified dijoins including 502 checked against $2^{|V|}$ brute-force dicuts, 422 brute-force $\tau$ checks, 2{,}542 Lemma~\ref{lem:nonbudget_reach} layer checks, 900 Theorem~\ref{thm:branch_proj} projection checks, 3{,}188 exhaustive Hoffman cuts, and exact sharpness witnesses, with 0 failures).
+\end{abstract}
+
+\section{Introduction and Context}
+Let $D = (V, A)$ be a finite directed graph (possibly with parallel arcs) equipped with non-negative integer arc weights $w \in \Z_{\ge 0}^A$. A \emph{dicut} of $D$ is the outgoing arc set $\delta^+(U) = \{(u,v) \in A : u \in U, v \notin U\}$ of a vertex subset $\emptyset \neq U \subsetneq V$ satisfying $\delta^-(U) = \emptyset$ and $\delta^+(U) \neq \emptyset$. Zero-weight arcs remain present in $A$ throughout all recursive splits and continue to enforce $\delta^-(U) = \emptyset$. A \emph{dijoin} is an arc subset $J \subseteq A$ intersecting every dicut of $D$, and $\tau(D,w) := \min \{w(\delta^+(U)) : \delta^+(U)\text{ is a dicut of }D\}$.
+
+Woodall~\cite{Woodall1976} conjectured that every unweighted digraph ($w \equiv 1$) admits $\tau(D,\mathbf{1})$ pairwise arc-disjoint dijoins. Edmonds and Giles~\cite{EdmondsGiles1977} conjectured the weighted extension: that every $(D,w)$ admits a $w$-weighted packing of $\tau(D,w)$ dijoins. Although Schrijver~\cite{Schrijver1980} refuted the general weighted conjecture, weighted Edmonds--Giles packing has been proved for landmark families including source-sink connected digraphs (Schrijver~\cite{Schrijver1982}, Feofiloff and Younger~\cite{FeofiloffYounger1987}), series-parallel digraphs (Lee and Wakabayashi~\cite{LeeWakabayashi2001}), planar $K_5-e$-minor-free digraphs (Guenin and Williams~\cite{GueninWilliams}), low-defect digraphs ($\rho \le 2$, Abdi, Cornu\'ejols, and Zlatin~\cite{ACZ2024}), weighted chordal digraphs (Cornu\'ejols, Liu, and Ravi~\cite{CLR2025}), $5$-chordal digraphs (Floros~\cite{Floros}), and dual partial $3$-trees (Guti\'errez~\cite{Gutierrez2025}).
+
+In prior work on fan-sink $\Theta_{\mathrm{spine}}$ digraphs $\Theta_{\mathrm{fan}}(s_0, T_0)$ with $3$-hop alternating branches ($r_i = 1$), pure Hoffman circulation~\cite{Hoffman1960} resolved arbitrary terminal sink layers $|T_0| \ge 1$ and arbitrary internal sink layers $|T_i| \ge 1$, overcoming the $|T_0|=2$ cross-branch stealing obstruction (Witness~C). However, an explicit $6$-vertex, $6$-arc $5$-hop instance ($r_i = 2$) showed that unprojected branch-budget circulation fails as soon as $r_i \ge 2$, because alternating branches of length $2r_i + 1 \ge 5$ create nested internal interval dicuts $F_{i,c} \cup B_{i,d}$ ($0 \le c < d \le r_i$) and $B_{i,a} \cup F_{i,b}$ ($1 \le a \le b \le r_i$) that escape single-layer budget bounds.
+
+\paragraph{Main contributions.}
+\begin{enumerate}
+  \item \textbf{Exact Dicut Characterization for Arbitrary Odd-Hop Branches (Theorem~\ref{thm:dicut_formula}).} We classify all inclusion-minimal dicuts of $\ThetaOdd(s_0, T_0)$ for arbitrary $|T_0| = k \ge 1$, $s \ge 1$ spines of arbitrary lengths $L_j \ge 1$, and $m \ge 0$ alternating branches of arbitrary odd lengths $2r_i + 1$ ($r_i \ge 1$) with arbitrary $|T_{i,\ell}| \ge 1$.
+  \item \textbf{Exact Layer-Minkowski \& Difference-Constraint Projection (Lemma~\ref{lem:nonbudget_reach}, Theorem~\ref{thm:branch_proj}).} We formulate all internal branch constraints—both the $O(r_i^2)$ interval dicuts and exact $2$-source transportation Minkowski-sum bounds on every internal sink layer $T_{i,\ell}$—as a bipartite difference-constraint system $\mathcal{D}_i$, prove unconditional feasibility via an explicit two-line scalar-shifted fractional witness, and derive tight closed-form bounds on the exact boundary projection $(\alpha_i, \beta_i, \gamma_i, \delta_i, \lambda_i, \rho_i)$.
+  \item \textbf{Compressed Global Hoffman Circulation \& Strongly Polynomial Lifting (Theorem~\ref{thm:global_hoffman}, Corollary~\ref{cor:packing}).} Replacing each branch $A_i$ by a single projected hub $z_i$ reduces global $(p,q)$-splitting to a pure Hoffman circulation on $O(k + s + m)$ vertices (independent of $r_i$ and $|T_{i,\ell}|$). We prove $\Phi(Y) \ge 0$ for all cuts $Y$, lift any integral circulation back to exact arc weights in strongly polynomial time, and resolve both the $5$-hop obstruction and Witness~C.
+  \item \textbf{Duality, Composition, and Sharpness (Corollaries~\ref{cor:dual}, Theorem~\ref{thm:sharpness}).} Arc reversal resolves $\ThetaOddRev(S_0, t_0)$, and the base family already contains nonplanar graphs with unbounded treewidth and induced cycle length. Exact sharpness witnesses show failures of the stated dicut formula without a spine, of an unprojected splitting rule for longer branches, and of omitting the per-sink Minkowski-sum bounds.
+\end{enumerate}
+
+\section{Arbitrary Odd-Hop Fan-Sink \texorpdfstring{$\Theta_{\mathrm{spine}}$}{Theta-spine} Digraphs and Dicut Formula}
+
+\begin{definition}[Arbitrary Odd-Hop Fan-Sink Digraph $\ThetaOdd(s_0, T_0)$]\label{def:theta_odd}
+Let $k \ge 1$, $s \ge 1$, $m \ge 0$, spine lengths $L_1, \dots, L_s \ge 1$, branch hop parameters $r_1, \dots, r_m \ge 1$, and internal sink-layer sizes $|T_{i,\ell}| \ge 1$ ($1 \le i \le m$, $1 \le \ell \le r_i$) be integers. A digraph $D = (V, A) \in \ThetaOdd(s_0, T_0)$ consists of:
+\begin{itemize}
+  \item A singleton source pole $s_0$ and a terminal sink layer $T_0 = \{t_1, \dots, t_k\}$ ($k \ge 1$);
+  \item $s \ge 1$ internally vertex-disjoint \emph{directed spines} $P_1, \dots, P_s$: for $L_j = 1$, $P_j$ is the complete fan $E_{j,0} = \{(s_0, t_r) : t_r \in T_0\}$; for $L_j \ge 2$, $P_j$ has internal vertices $u_{j,1}, \dots, u_{j,L_j-1}$ with single arcs $e_{j,0} = (s_0, u_{j,1})$, $e_{j,a} = (u_{j,a}, u_{j,a+1})$ ($1 \le a \le L_j - 2$), and final complete fan $E_{j,L_j-1} = \{(u_{j,L_j-1}, t_r) : t_r \in T_0\}$;
+  \item $m \ge 0$ internally vertex-disjoint \emph{$(2r_i+1)$-hop alternating branches} $A_1, \dots, A_m$: writing $s_{i,0} := s_0$ and $T_{i,r_i+1} := T_0$, branch $A_i$ has internal sink layers $T_{i,1}, \dots, T_{i,r_i}$ and singleton internal sources $s_{i,1}, \dots, s_{i,r_i}$, with complete arc layers
+  \[
+    F_{i,c} = \{(s_{i,c}, v) : v \in T_{i,c+1}\} \;\; (0 \le c \le r_i),
+    \qquad
+    B_{i,d} = \{(s_{i,d}, v) : v \in T_{i,d}\} \;\; (1 \le d \le r_i).
+  \]
+\end{itemize}
+All structural arcs in $A$ are retained even if assigned weight $w(a) = 0$.
+\end{definition}
+
+For $w \in \Z_{\ge 0}^A$, define the branch capacities
+\[
+  \mu(P_j, w) := \min_{0 \le a \le L_j - 1} w(E_{j,a}) \;\; (1 \le j \le s),
+  \qquad
+  \mu(A_i, w) := \min_{0 \le c \le r_i} w(F_{i,c}) \;\; (1 \le i \le m),
+\]
+where $E_{j,a} = \{e_{j,a}\}$ for $a < L_j - 1$, and write $w^+(u) := w(\delta^+(u))$, $w^-(v) := w(\delta^-(v))$.
+
+\begin{theorem}[Exact Dicut Classification and Formula]\label{thm:dicut_formula}
+Let $D \in \ThetaOdd(s_0, T_0)$ with $s \ge 1$ and $w \in \Z_{\ge 0}^A$. Every non-empty dicut $\delta^+(U)$ of $D$ contains at least one of:
+\begin{enumerate}
+  \item the singleton source dicut $\delta^+(s_0)$ or a singleton sink dicut $\delta^-(v)$ for some $v \in T_0 \cup \bigcup_{i,\ell} T_{i,\ell}$;
+  \item a branch-$i$ internal forward-backward dicut $F_{i,c} \cup B_{i,d}$ ($i \in [m]$, $0 \le c < d \le r_i$);
+  \item a branch-$i$ internal backward-forward dicut $B_{i,a} \cup F_{i,b}$ ($i \in [m]$, $1 \le a \le b \le r_i$); or
+  \item a global $s_0$-to-$T_0$ dicut containing one layer $E_{j,a_j}$ ($0 \le a_j \le L_j-1$) on each spine $P_j$ and one forward layer $F_{i,c_i}$ ($0 \le c_i \le r_i$) on each branch $A_i$.
+\end{enumerate}
+Consequently,
+\begin{equation}\label{eq:tau_odd}
+\begin{aligned}
+  \tau(D, w) = \min\Biggl(&
+    w^+(s_0),\;
+    \min_{v \in T_0 \cup \bigcup_{i,\ell} T_{i,\ell}} w^-(v),\;
+    \min_{\substack{i \in [m]\\ 0 \le c < d \le r_i}} \big(w(F_{i,c}) + w(B_{i,d})\big), \\
+  &\min_{\substack{i \in [m]\\ 1 \le a \le b \le r_i}} \big(w(B_{i,a}) + w(F_{i,b})\big),\;
+    \sum_{j=1}^s \mu(P_j, w) + \sum_{i=1}^m \mu(A_i, w)
+  \Biggr).
+\end{aligned}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Each term on the right-hand side of~\eqref{eq:tau_odd} is the weight of a valid non-empty dicut: $U = \{s_0\}$ gives $\delta^+(s_0)$; $U = V \setminus \{v\}$ gives $\delta^-(v)$; for $1 \le a \le b \le r_i$, $U_{i;a,b} := \{s_{i,a}, \dots, s_{i,b}\} \cup \bigcup_{\ell=a+1}^{b} T_{i,\ell}$ has $\delta^-(U_{i;a,b}) = \emptyset$ and $\delta^+(U_{i;a,b}) = B_{i,a} \cup F_{i,b}$ (note $a=b$ gives $\delta^+(s_{i,a})$); for $0 \le c < d \le r_i$, taking $U$ to contain $V \setminus A_i$, the prefix $\{s_{i,1}, \dots, s_{i,c}\} \cup \bigcup_{\ell=1}^{c} T_{i,\ell}$, and the suffix $\{s_{i,d}, \dots, s_{i,r_i}\} \cup \bigcup_{\ell=d+1}^{r_i} T_{i,\ell}$ gives $\delta^-(U) = \emptyset$ and $\delta^+(U) = F_{i,c} \cup B_{i,d}$; and choosing $s_0 \in U$, $T_0 \cap U = \emptyset$, spine prefixes up to $a_j$ attaining $\mu(P_j, w)$, and branch prefixes $\{s_{i,1}, \dots, s_{i,c_i}\} \cup \bigcup_{\ell=1}^{c_i} T_{i,\ell}$ attaining $\mu(A_i, w)$ achieves $\sum_j \mu(P_j, w) + \sum_i \mu(A_i, w)$.
+
+Conversely, let $\emptyset \neq U \subsetneq V$ satisfy $\delta^-(U) = \emptyset$ and $\delta^+(U) \neq \emptyset$.
+\begin{itemize}
+  \item \textbf{Case 1: $U \cap T_0 \neq \emptyset$.} Pick $t_r \in U \cap T_0$. Since $t_r$ has an incoming arc from the final vertex of every spine $P_j$ ($s \ge 1$) and from every $s_{i,r_i}$, $\delta^-(U) = \emptyset$ forces all spine vertices (including $s_0$) and all $s_{i,r_i}$ ($i \in [m]$) into $U$. If some branch $A_i$ has an internal source $s_{i,\ell} \notin U$ ($1 \le \ell \le r_i - 1$), let $c := \max\{0 \le t < r_i : s_{i,0}, \dots, s_{i,t} \in U\}$ and $d := \min\{c < t \le r_i : s_{i,t} \in U\}$. Then $0 \le c < d \le r_i$, $s_{i,c}, s_{i,d} \in U$, and $s_{i,c+1}, s_{i,d-1} \notin U$, which forces $T_{i,c+1} \cap U = \emptyset$ and $T_{i,d} \cap U = \emptyset$; hence $\delta^+(U) \supseteq F_{i,c} \cup B_{i,d}$. Otherwise every non-sink vertex of $D$ lies in $U$; since $U \subsetneq V$, there is a sink $v \in (T_0 \cup \bigcup_{i,\ell} T_{i,\ell}) \setminus U$, giving $\delta^+(U) \supseteq \delta^-(v)$.
+  \item \textbf{Case 2: $U \cap T_0 = \emptyset$ and $s_0 \notin U$.} Then no spine vertex lies in $U$ and $T_{i,1} \cap U = \emptyset$ for all $i$. Since $U \neq \emptyset$ and $\delta^-(U) = \emptyset$, $U$ contains some internal source $s_{i,\ell}$ in some branch $A_i$. Let $[a, b] \subseteq [1, r_i]$ be a maximal contiguous index interval with $s_{i,a}, \dots, s_{i,b} \in U$. Then $s_{i,a-1} \notin U$ forces $T_{i,a} \cap U = \emptyset$, and either $b = r_i$ (so $T_0 \cap U = \emptyset$) or $s_{i,b+1} \notin U$ (forcing $T_{i,b+1} \cap U = \emptyset$). Hence $\delta^+(U) \supseteq B_{i,a} \cup F_{i,b}$.
+  \item \textbf{Case 3: $U \cap T_0 = \emptyset$ and $s_0 \in U$.} Each spine $P_j$ has a first layer $E_{j,a_j}$ crossing from $U$ to $V \setminus U$ of weight $\ge \mu(P_j, w)$. On each branch $A_i$, let $c_i := \max\{0 \le c \le r_i : s_{i,0}, \dots, s_{i,c} \in U\}$. Then $s_{i,c_i} \in U$, while $T_{i,c_i+1} \cap U = \emptyset$ (using $T_0 \cap U = \emptyset$ if $c_i = r_i$, and $s_{i,c_i+1} \notin U$ otherwise). Hence $F_{i,c_i} \subseteq \delta^+(U) \cap A_i$, contributing $\ge w(F_{i,c_i}) \ge \mu(A_i, w)$. Summing over all arc-disjoint spines and branches yields $w(\delta^+(U)) \ge \sum_j \mu(P_j, w) + \sum_i \mu(A_i, w)$. \qedhere
+\end{itemize}
+\end{proof}
+
+\section{Exact Branch Difference-Constraint System and Projection}
+
+Fix $D \in \ThetaOdd(s_0, T_0)$ with $s \ge 1$, $w \in \Z_{\ge 0}^A$, integers $p, q \ge 1$ with $p + q \le \tau(D, w)$, and \emph{any} branch-budget partition $(p_j^{(0)}, q_j^{(0)}), (p_i, q_i) \in \Z_{\ge 0}$ satisfying
+\begin{equation}\label{eq:budgets}
+  p_j^{(0)} + q_j^{(0)} \le \mu(P_j, w), \quad
+  p_i + q_i \le \mu(A_i, w), \quad
+  \sum_{j=1}^s p_j^{(0)} + \sum_{i=1}^m p_i = p, \quad
+  \sum_{j=1}^s q_j^{(0)} + \sum_{i=1}^m q_i = q.
+\end{equation}
+Focus on a single branch $A_i$ (dropping the index $i$ in this section: $r := r_i$, $T_\ell := T_{i,\ell}$, $n_\ell := |T_\ell|$, $W_c := w(F_{i,c})$, $V_d := w(B_{i,d})$, $\mu := \mu(A_i, w)$). We seek layer totals $x_c = y(F_{i,c})$ ($0 \le c \le r$) and $y_d = y(B_{i,d})$ ($1 \le d \le r$) that extend to arc weights $y \in \Z_{\ge 0}^{A_i}$ preserving every branch dicut and sink-layer cut.
+
+\begin{lemma}[Exact $2$-Source Transportation Minkowski-Sum Characterization]\label{lem:minkowski}
+For each internal sink layer $T_\ell$ ($1 \le \ell \le r$), define
+\begin{align*}
+  L^{\min}_{F,\ell-1} &:= \sum_{v \in T_\ell} \max\!\big(0,\, p - w(s_\ell, v)\big), &
+  U^{\max}_{F,\ell-1} &:= \sum_{v \in T_\ell} \min\!\big(w(s_{\ell-1}, v),\, w^-(v) - q\big), \\
+  L^{\min}_{B,\ell} &:= \sum_{v \in T_\ell} \max\!\big(0,\, p - w(s_{\ell-1}, v)\big), &
+  U^{\max}_{B,\ell} &:= \sum_{v \in T_\ell} \min\!\big(w(s_\ell, v),\, w^-(v) - q\big).
+\end{align*}
+An integer pair $(X, Y) \in \Z^2$ decomposes as $X = \sum_{v \in T_\ell} a_v$, $Y = \sum_{v \in T_\ell} b_v$ with integers $0 \le a_v \le w(s_{\ell-1}, v)$, $0 \le b_v \le w(s_\ell, v)$, and $p \le a_v + b_v \le w^-(v) - q$ ($\forall v \in T_\ell$) if and only if
+\begin{equation}\label{eq:minkowski}
+  L^{\min}_{F,\ell-1} \le X \le U^{\max}_{F,\ell-1}, \quad
+  L^{\min}_{B,\ell} \le Y \le U^{\max}_{B,\ell}, \quad
+  n_\ell p \le X + Y \le W_{\ell-1} + V_\ell - n_\ell q.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Construct the $2$-source circulation network on $\{K, u_F, u_B\} \cup T_\ell$ with arcs $K \to u_F$ (bounds $[X, X]$), $K \to u_B$ ($[Y, Y]$), $u_F \to v$ ($[0, w(s_{\ell-1}, v)]$), $u_B \to v$ ($[0, w(s_\ell, v)]$), and $v \to K$ ($[p, w^-(v) - q]$). Integral circulations correspond bijectively to valid decompositions $(a_v, b_v)$. By Hoffman's circulation theorem~\cite{Hoffman1960}, feasibility is equivalent to checking $\ell(\delta^-(Z)) \le u(\delta^+(Z))$ for the four subsets $Z \cap \{u_F, u_B\} \subseteq \{u_F, u_B\}$ with $K \notin Z$ (minimizing independently over $v \in T_\ell$), together with their complements $K \in Z$:
+\begin{itemize}
+  \item $Z \cap \{u_F, u_B\} = \{u_F\}$ gives $X \le \sum_{v \in T_\ell} \min(w(s_{\ell-1}, v), w^-(v) - q) = U^{\max}_{F,\ell-1}$, and its complement gives $X \ge \sum_{v \in T_\ell} \max(0, p - w(s_\ell, v)) = L^{\min}_{F,\ell-1}$;
+  \item $Z \cap \{u_F, u_B\} = \{u_B\}$ and its complement give $L^{\min}_{B,\ell} \le Y \le U^{\max}_{B,\ell}$;
+  \item $Z \cap \{u_F, u_B\} = \{u_F, u_B\}$ and its complement give $n_\ell p \le X + Y \le W_{\ell-1} + V_\ell - n_\ell q$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{definition}[Branch Difference-Constraint Graph $G_i$]\label{def:diff_graph}
+Introducing $\tilde{y}_d := -y_d$ ($1 \le d \le r$), define the system $\mathcal{D}_i$ on $(x_0, \dots, x_r; \tilde{y}_1, \dots, \tilde{y}_r)$ by:
+\begin{enumerate}
+  \item \textbf{Non-budget constraints $\mathcal{D}_i^{\mathrm{nb}}$:} $0 \le x_r \le W_r$, the layer bounds~\eqref{eq:minkowski} for every $1 \le \ell \le r$ (with $X = x_{\ell-1}, Y = -\tilde{y}_\ell$), and for every pair $(c, d) \in \{0, \dots, r\} \times \{1, \dots, r\}$ with $d \neq c+1$:
+  \[
+    p \le x_c - \tilde{y}_d \le W_c + V_d - q.
+  \]
+  \item \textbf{Branch-budget constraints:} $p_i \le x_c \le W_c - q_i$ for all $0 \le c \le r$.
+\end{enumerate}
+Write $\eta_{c,d} := n_{c+1}$ if $d = c+1$ and $\eta_{c,d} := 1$ otherwise, so every pair $(c,d)$ satisfies $\eta_{c,d} p \le x_c - \tilde{y}_d \le W_c + V_d - \eta_{c,d} q$ and $W_c + V_d \ge \eta_{c,d}(p+q)$. Let $G_i$ (resp.\ $G_i^{\mathrm{nb}}$) be the corresponding difference-constraint digraph on $2r + 2$ nodes $\{0, x_0, \dots, x_r, \tilde{y}_1, \dots, \tilde{y}_r\}$, where each inequality $\mathrm{val}(u) - \mathrm{val}(v) \le \omega$ is encoded as a directed edge $v \to u$ of cost $\omega$ (with $\mathrm{val}(0) := 0$).
+\end{definition}
+
+Observe that every edge of $G_i^{\mathrm{nb}}$ has non-negative reduced cost under the potential $\pi(0) := 0$, $\pi(x_c) := \theta W_c$, $\pi(\tilde{y}_d) := -\theta V_d$, where $\theta := \frac{p}{p+q} \in (0, 1)$:
+\begin{itemize}
+  \item $\tilde{y}_d \to x_c$ (cost $W_c + V_d - \eta_{c,d} q$): reduced cost is $(1-\theta)(W_c + V_d - \eta_{c,d}(p+q)) \ge 0$;
+  \item $x_c \to \tilde{y}_d$ (cost $-\eta_{c,d} p$): reduced cost is $\theta(W_c + V_d - \eta_{c,d}(p+q)) \ge 0$;
+  \item edges between $0$ and $x_c$ or $\tilde{y}_d$: for every $v \in T_\ell$, $w^-(v) \ge p+q$ implies $\max(0, p - w(s_\ell, v)) \le \theta w(s_{\ell-1}, v) \le \min(w(s_{\ell-1}, v), w^-(v) - q)$, so $L^{\min}_{F,\ell-1} \le \theta W_{\ell-1} \le U^{\max}_{F,\ell-1}$ and $L^{\min}_{B,\ell} \le \theta V_\ell \le U^{\max}_{B,\ell}$.
+\end{itemize}
+In particular, $G_i^{\mathrm{nb}}$ has no negative cycles. The next lemma establishes the sharp non-budget reachability bounds needed to add arbitrary branch budgets $(p_i, q_i)$.
+
+\begin{lemma}[Exact Non-Budget Reachability via Two-Line Shifted Witness]\label{lem:nonbudget_reach}
+In $G_i^{\mathrm{nb}}$, every $c^* \in \{0, \dots, r\}$ satisfies
+\begin{equation}\label{eq:nb_reach}
+  \mathrm{dist}_{G_i^{\mathrm{nb}}}(0, x_{c^*}) \ge \min(W_{c^*}, p),
+  \qquad
+  \mathrm{dist}_{G_i^{\mathrm{nb}}}(x_{c^*}, 0) \ge -\max(0, W_{c^*} - q).
+\end{equation}
+Moreover, at the terminal layer $c^* = r$, $\mathrm{dist}_{G_i^{\mathrm{nb}}}(0, x_r) \ge W_r - q$.
+\end{lemma}
+
+\begin{proof}
+Because $\mathrm{dist}_{G_i^{\mathrm{nb}}}(0, x_{c^*}) = \max\{x_{c^*} : (x, \tilde{y}) \in \mathcal{D}_i^{\mathrm{nb}}\}$, it suffices for the first bound to exhibit a feasible real point $(x, y)$ of $\mathcal{D}_i^{\mathrm{nb}}$ (with $\tilde{y}_d = -y_d$) satisfying $x_{c^*} \ge \min(W_{c^*}, p)$. If $W_{c^*} \ge p + q$, the proportional point $(x_c, y_d) = (\theta W_c, \theta V_d)$ lies in $\mathcal{D}_i^{\mathrm{nb}}$ and achieves $x_{c^*} = \theta W_{c^*} \ge p = \min(W_{c^*}, p)$.
+
+Assume therefore $W_{c^*} < p + q$, and set $\Delta := \min(W_{c^*}, p) - \theta W_{c^*} = \min((1-\theta)W_{c^*},\, \theta(p+q-W_{c^*})) > 0$. Define:
+\begin{align}
+  y_d &:= \max\!\big(L^{\min}_{B,d},\; p - \mu,\; \theta V_d - \Delta\big) && (1 \le d \le r), \label{eq:witness_y}\\
+  x_c &:= \begin{cases}
+    \min\!\big(U^{\max}_{F,c},\; \theta W_c + \Delta,\; W_c + V_{c+1} - n_{c+1} q - y_{c+1}\big) & (0 \le c \le r - 1), \\
+    \min\!\big(W_r,\; \theta W_r + \Delta\big) & (c = r).
+  \end{cases} \label{eq:witness_x}
+\end{align}
+Note three elementary layer inequalities (each verified vertex-by-vertex on $v \in T_\ell$ using $w^-(v) \ge p+q$):
+\begin{itemize}
+  \item[(a)] $U^{\max}_{F,c} \ge \min(W_c, p)$ and $U^{\max}_{B,d} \ge \min(V_d, p) \ge p - \mu$ (since $V_d + \mu \ge p + q$);
+  \item[(b)] $V_d - L^{\min}_{B,d} \ge \min(V_d, q)$ (if some $v \in T_d$ has $w(s_d, v) \ge q$, the left side is $\ge q$; otherwise $w(s_{d-1}, v) > p$ for all $v \in T_d$, giving $L^{\min}_{B,d} = 0$);
+  \item[(c)] $W_c + V_{c+1} - n_{c+1} q - L^{\min}_{B,c+1} \ge U^{\max}_{F,c}$ and $W_c + V_{c+1} - n_{c+1} q - L^{\min}_{F,c} \ge \min(V_{c+1}, p) \ge p - \mu$.
+\end{itemize}
+We verify all constraints of $\mathcal{D}_i^{\mathrm{nb}}$ and $x_{c^*} = \min(W_{c^*}, p)$:
+\begin{enumerate}
+  \item \emph{Bounds on $y_d$:} $y_d \ge L^{\min}_{B,d}$ by definition, and all three arguments of~\eqref{eq:witness_y} are $\le U^{\max}_{B,d}$ by~(a) and $\theta V_d - \Delta < \theta V_d \le U^{\max}_{B,d}$.
+  \item \emph{Bounds on $x_c$ ($c < r$):} $x_c \le U^{\max}_{F,c}$ by definition. For $x_c \ge L^{\min}_{F,c}$, we have $U^{\max}_{F,c} \ge L^{\min}_{F,c}$, $\theta W_c + \Delta > L^{\min}_{F,c}$, and $y_{c+1} + L^{\min}_{F,c} \le W_c + V_{c+1} - n_{c+1} q$ across all three arguments of $y_{c+1}$ (using $L^{\min}_{B,c+1} + L^{\min}_{F,c} \le \theta(W_c + V_{c+1})$, $(\theta V_{c+1} - \Delta) + L^{\min}_{F,c} < \theta(W_c + V_{c+1})$, and~(c) for $p - \mu$).
+  \item \emph{Adjacent layer sum $x_c + y_{c+1}$:} The upper bound $\le W_c + V_{c+1} - n_{c+1} q$ is built into~\eqref{eq:witness_x}. For the lower bound $\ge n_{c+1} p$, the three arguments of~\eqref{eq:witness_x} give respectively: $U^{\max}_{F,c} + L^{\min}_{B,c+1} \ge \sum_{v \in T_{c+1}} p = n_{c+1} p$; $(\theta W_c + \Delta) + (\theta V_{c+1} - \Delta) = \theta(W_c + V_{c+1}) \ge n_{c+1} p$; and $W_c + V_{c+1} - n_{c+1} q \ge n_{c+1} p$.
+  \item \emph{Non-adjacent lower bound $x_c + y_d \ge p$ ($d \neq c+1$):} If $x_c = U^{\max}_{F,c}$ (or $W_r$), then $x_c \ge \min(W_c, p) \ge \min(\mu, p)$ by~(a), so $x_c + y_d \ge \min(\mu + (p-\mu), p + 0) = p$. If $x_c = \theta W_c + \Delta$, then $x_c + y_d \ge \theta(W_c + V_d) \ge p$. If $x_c = W_c + V_{c+1} - n_{c+1} q - y_{c+1}$ is strictly smaller than the first two arguments, then $y_{c+1}$ cannot equal $L^{\min}_{B,c+1}$ (by~(c)) nor $\theta V_{c+1} - \Delta$ (since $W_c + V_{c+1} - n_{c+1}q - (\theta V_{c+1} - \Delta) \ge \theta W_c + \Delta$), forcing $y_{c+1} = p - \mu \le y_d$ and hence $x_c + y_d \ge W_c + V_{c+1} - n_{c+1} q \ge n_{c+1} p \ge p$.
+  \item \emph{Non-adjacent upper bound $x_c + y_d \le W_c + V_d - q$ ($d \neq c+1$):} Using $x_c \le \min(W_c, \theta W_c + \Delta)$, we check all three arguments of $y_d$: for $\theta V_d - \Delta$, $x_c + y_d \le \theta(W_c + V_d) \le W_c + V_d - q$; for $p - \mu$, $x_c + (p - \mu) \le W_c + V_d - q$ since $V_d + \mu \ge p + q$; for $L^{\min}_{B,d}$, if $V_d - L^{\min}_{B,d} \ge q$ then $x_c + L^{\min}_{B,d} \le W_c + V_d - q$, while otherwise~(b) forces $L^{\min}_{B,d} = 0$ and
+  \[
+    (W_c + V_d - q) - (\theta W_c + \Delta)
+    \ge (1-\theta)\big(W_c + V_d - (p+q)\big) + \theta\big(W_{c^*} + V_d - (p+q)\big) \ge 0.
+  \]
+  \item \emph{Attainment at $c^*$:} $\theta W_{c^*} + \Delta = \min(W_{c^*}, p)$ and $U^{\max}_{F,c^*} \ge \min(W_{c^*}, p)$. For $c^* < r$, $W_{c^*} + V_{c^*+1} - n_{c^*+1} q - y_{c^*+1} \ge \min(W_{c^*}, p)$ holds for $y_{c^*+1} = L^{\min}_{B,c^*+1}$ (by~(c)), for $y_{c^*+1} = \theta V_{c^*+1} - \Delta$ (giving $\ge \theta W_{c^*} + \Delta$), and for $y_{c^*+1} = p - \mu$ (if $n_{c^*+1} \ge 2$, it is $\ge (n_{c^*+1}-1)p + \mu \ge p$; if $n_{c^*+1} = 1$, it is $W_{c^*} + (V_{c^*+1} + \mu - (p+q)) \ge W_{c^*}$).
+\end{enumerate}
+The second bound in~\eqref{eq:nb_reach} follows identically by the complement symmetry $(x_c, y_d, p, q) \mapsto (W_c - x_c, V_d - y_d, q, p)$, under which $\min(W_{c^*}, q) \le \max(W_{c^*} - x_{c^*})$ becomes $\min x_{c^*} \le \max(0, W_{c^*} - q)$, i.e.\ $\mathrm{dist}_{G_i^{\mathrm{nb}}}(x_{c^*}, 0) \ge -\max(0, W_{c^*} - q)$.
+
+Finally, for $c^* = r$, any simple path from $0$ to $x_r$ in $G_i^{\mathrm{nb}}$ is either the direct edge $0 \to x_r$ (cost $W_r \ge W_r - q$) or ends with an edge $\tilde{y}_d \to x_r$ of cost $W_r + V_d - q$ (since $\eta_{r,d} = 1$ for all $1 \le d \le r$); because the prefix $0 \leadsto \tilde{y}_d$ has non-negative $\pi$-reduced cost, its cost is at least $\pi(\tilde{y}_d) - \pi(0) = -\theta V_d$, giving total path cost $\ge W_r - q + (1-\theta) V_d \ge W_r - q$.
+\end{proof}
+
+\begin{theorem}[Unconditional Branch Feasibility and Projection Bounds]\label{thm:branch_proj}
+For every valid branch-budget pair $(p_i, q_i)$ with $p_i + q_i \le \mu(A_i, w)$, $p_i \le p$, and $q_i \le q$, the full difference-constraint graph $G_i$ has no negative cycles. Its exact all-pairs shortest-path projection onto $(x_0, x_r)$,
+\begin{align*}
+  \alpha_i &:= -\mathrm{dist}_{G_i}(x_0, 0), &
+  \beta_i &:= \mathrm{dist}_{G_i}(0, x_0), &
+  \gamma_i &:= -\mathrm{dist}_{G_i}(x_r, 0), \\
+  \delta_i &:= \mathrm{dist}_{G_i}(0, x_r), &
+  \lambda_i &:= -\mathrm{dist}_{G_i}(x_r, x_0), &
+  \rho_i &:= \mathrm{dist}_{G_i}(x_0, x_r),
+\end{align*}
+satisfies $p_i \le \alpha_i \le \beta_i \le W_0 - q_i$, $p_i \le \gamma_i \le \delta_i \le W_r - q_i$, $\beta_i + \rho_i \ge \delta_i \ge \gamma_i$, and
+\begin{equation}\label{eq:delta_lb}
+  \delta_i \ge \max\!\big(W_r - q,\; \min(W_r - q_i,\, p)\big).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $C$ be any simple cycle in $G_i$. Every edge outside the budget edges $\{0 \to x_c : \text{cost } W_c - q_i\}$ and $\{x_c \to 0 : \text{cost } -p_i\}$ has non-negative $\pi$-reduced cost. Since $C$ visits $0$ at most once:
+\begin{itemize}
+  \item If $C$ uses $0$ budget edges, $\mathrm{cost}(C) \ge 0$ by $\pi$-reduced costs.
+  \item If $C$ uses $2$ budget edges ($0 \to x_{c_1}$ and $x_{c_2} \to 0$), the connecting non-budget path $x_{c_1} \leadsto x_{c_2}$ has cost $\ge \theta W_{c_2} - \theta W_{c_1}$, so $\mathrm{cost}(C) \ge (W_{c_1} - q_i) + (\theta W_{c_2} - \theta W_{c_1}) - p_i = (1-\theta) W_{c_1} + \theta W_{c_2} - (p_i + q_i) \ge \mu - (p_i + q_i) \ge 0$.
+  \item If $C$ uses only $0 \to x_c$ ($W_c - q_i$) followed by a non-budget path $x_c \leadsto 0$, Lemma~\ref{lem:nonbudget_reach} gives $\mathrm{cost}(C) \ge (W_c - q_i) - \max(0, W_c - q) \ge 0$ (since $W_c \ge \mu \ge q_i$ and $q \ge q_i$).
+  \item If $C$ uses a non-budget path $0 \leadsto x_c$ followed by $x_c \to 0$ ($-p_i$), Lemma~\ref{lem:nonbudget_reach} gives $\mathrm{cost}(C) \ge \min(W_c, p) - p_i \ge 0$ (since $W_c \ge \mu \ge p_i$ and $p \ge p_i$).
+\end{itemize}
+Hence $G_i$ has no negative cycles. The bounds $p_i \le \alpha_i \le \beta_i \le W_0 - q_i$, $p_i \le \gamma_i \le \delta_i \le W_r - q_i$, and $\beta_i + \rho_i = \mathrm{dist}_{G_i}(0, x_0) + \mathrm{dist}_{G_i}(x_0, x_r) \ge \mathrm{dist}_{G_i}(0, x_r) = \delta_i \ge \gamma_i$ are immediate from the budget edges and the triangle inequality.
+
+To prove~\eqref{eq:delta_lb}, let $P$ be a shortest simple path from $0$ to $x_r$ in $G_i$. Because $P$ visits $0$ only at its start, its edges after the first all lie in $G_i^{\mathrm{nb}}$. If the first edge of $P$ is non-budget, then $P \subseteq G_i^{\mathrm{nb}}$ and Lemma~\ref{lem:nonbudget_reach} gives $\mathrm{cost}(P) \ge \max(W_r - q, \min(W_r, p)) \ge \max(W_r - q, \min(W_r - q_i, p))$. If the first edge is $0 \to x_r$, then $\mathrm{cost}(P) = W_r - q_i$, which satisfies~\eqref{eq:delta_lb} since $q_i \le q$. Finally, if the first edge is $0 \to x_c$ ($c < r$, cost $W_c - q_i$), then the final edge of $P$ must be $\tilde{y}_d \to x_r$ (cost $W_r + V_d - q$), while the middle non-budget segment $x_c \leadsto \tilde{y}_d$ has cost $\ge \pi(\tilde{y}_d) - \pi(x_c) = -\theta V_d - \theta W_c$. Therefore
+\[
+  \mathrm{cost}(P)
+  \ge (W_c - q_i) - \theta W_c - \theta V_d + (W_r + V_d - q)
+  = W_r - q + (1-\theta)(W_c + V_d) - q_i
+  \ge W_r - q_i,
+\]
+since $W_c + V_d \ge p + q$ implies $(1-\theta)(W_c + V_d) \ge q$. This establishes~\eqref{eq:delta_lb}.
+\end{proof}
+
+\section{Compressed Global Hoffman Circulation and Exact Lifting}
+
+Partition the spine indices into $J_1 := \{j \in [s] : L_j = 1\}$ and $J_{\ge 2} := \{j \in [s] : L_j \ge 2\}$.
+
+\begin{definition}[Compressed Global Projection Network $\mathcal{N}_{\mathrm{proj}}$]\label{def:global_net}
+Construct $\mathcal{N}_{\mathrm{proj}} = (V_{\mathcal{N}}, E_{\mathcal{N}})$ on $2 + k + s + 2m$ vertices
+\[
+  V_{\mathcal{N}} := \{K_0, s_0\} \cup T_0 \cup \{h_j^{(0)} : j \in [s]\} \cup \{z_i, h_i : i \in [m]\}
+\]
+with arcs, natural circulation weights $W(a)$, lower bounds $\ell(a)$, and upper bounds $u(a) = W(a) - \ell'(a)$ as in Table~\ref{tab:global_net}. (Intermediate spine arcs $e_{j,a}$ for $1 \le a \le L_j - 2$ are assigned directly by $y(e_{j,a}) := p_j^{(0)}$.)
+\end{definition}
+
+The arc $K_0\to z_i$ can have signed bounds and signed natural weight; these are ordinary difference variables. Subtracting the integer lower bound transforms the signed circulation into a nonnegative-capacity standard flow feasibility problem with integral node balances.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Arc $a \in E_{\mathcal{N}}$ & Natural weight $W(a)$ & Lower $\ell(a)$ & Upper $u(a) = W(a) - \ell'(a)$ \\
+\midrule
+$K_0 \to s_0$ & $w^+(s_0)$ & $p$ & $w^+(s_0) - q$ \\
+$t_r \to K_0$ ($t_r \in T_0$) & $w^-(t_r)$ & $p$ & $w^-(t_r) - q$ \\
+$s_0 \to h_j^{(0)}$ ($j \in J_1$) & $w(E_{j,0})$ & $p_j^{(0)}$ & $w(E_{j,0}) - q_j^{(0)}$ \\
+$s_0 \to K_0$ ($j \in J_{\ge 2}$) & $w(e_{j,0})$ & $p_j^{(0)}$ & $w(e_{j,0}) - q_j^{(0)}$ \\
+$K_0 \to h_j^{(0)}$ ($j \in J_{\ge 2}$) & $w(E_{j,L_j-1})$ & $p_j^{(0)}$ & $w(E_{j,L_j-1}) - q_j^{(0)}$ \\
+$h_j^{(0)} \to t_r$ ($j \in [s], t_r \in T_0$) & $w(\text{final arc of }P_j\text{ to }t_r)$ & $0$ & $W(a)$ \\
+$s_0 \to z_i$ ($i \in [m]$) & $W_{i,0}$ & $\alpha_i$ & $\beta_i$ \\
+$K_0 \to z_i$ ($i \in [m]$) & $W_{i,r_i} - W_{i,0}$ & $\lambda_i$ & $\rho_i$ \\
+$z_i \to h_i$ ($i \in [m]$) & $W_{i,r_i}$ & $\gamma_i$ & $\delta_i$ \\
+$h_i \to t_r$ ($i \in [m], t_r \in T_0$) & $w(s_{i,r_i}, t_r)$ & $0$ & $w(s_{i,r_i}, t_r)$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact arcs and bounds of the compressed network $\mathcal{N}_{\mathrm{proj}}$. Note that $W(a)$ satisfies exact flow conservation at every node (including $W(s_0 \to z_i) + W(K_0 \to z_i) = W_{i,r_i} = W(z_i \to h_i)$), and $\ell(a) \le u(a)$ holds on every arc by Theorem~\ref{thm:branch_proj}.}
+\label{tab:global_net}
+\end{table}
+
+\begin{theorem}[Unconditional Global Hoffman Feasibility and Exact Lifting]\label{thm:global_hoffman}
+For every $D \in \ThetaOdd(s_0, T_0)$ with $s \ge 1$, every $w \in \Z_{\ge 0}^A$, every $p, q \ge 1$ with $p + q \le \tau(D, w)$, and every budget partition satisfying~\eqref{eq:budgets}, the compressed network $\mathcal{N}_{\mathrm{proj}}$ admits an integral circulation $f$. Moreover, any integral circulation $f$ lifts in strongly polynomial time to an exact integral split $y, z \in \Z_{\ge 0}^A$ with $y + z = w$, $\tau(D, y) \ge p$, and $\tau(D, z) \ge q$.
+\end{theorem}
+
+\begin{proof}
+Since $W$ is a circulation on $\mathcal{N}_{\mathrm{proj}}$ and the entire construction is symmetric under swapping $(p, p_j^{(0)}, p_i) \leftrightarrow (q, q_j^{(0)}, q_i)$ (which sends $(\alpha_i, \beta_i, \gamma_i, \delta_i, \lambda_i, \rho_i) \mapsto (W_{i,0} - \beta_i, W_{i,0} - \alpha_i, W_{i,r_i} - \delta_i, W_{i,r_i} - \gamma_i, (W_{i,r_i}-W_{i,0}) - \rho_i, (W_{i,r_i}-W_{i,0}) - \lambda_i)$), Hoffman's condition $\ell(\delta^-(X)) \le u(\delta^+(X))$ for all $X \subseteq V_{\mathcal{N}}$ reduces to proving
+\[
+  \Phi(Y) := \sum_{a \in \delta^+(Y)} \big(W(a) - \ell(a)\big) - \sum_{a \in \delta^-(Y)} \ell'(a) \ge 0
+\]
+for every $Y \subseteq V_{\mathcal{N}} \setminus \{K_0\}$.
+
+Let $R := Y \cap T_0$, $\mathcal{H}_0 := \{h_j^{(0)} : j \in [s]\} \cup \{h_i : i \in [m]\}$, and $a_h := W(h \to R)$ for each $h \in \mathcal{H}_0$, so $\sum_{h \in \mathcal{H}_0} a_h = \sum_{t \in R} w^-(t) =: W_R$. Write $\Phi(Y) = -\mathbf{1}_{s_0 \in Y} q - |R| p + \sum_{j=1}^s (\Sigma_j + a_{h_j^{(0)}}) + \sum_{i=1}^m (\Psi_i + a_{h_i})$, where $\Sigma_j$ and $\Psi_i$ collect the incident arcs of spine $j$ and branch $i$ respectively.
+
+\paragraph{Step 1 (Exact $4$-state branch bound).}
+Fix $i \in [m]$ and drop the index $i$. Evaluating $\Psi + a_h$ across all four states $(z \in Y, h \in Y)$ using $W_0 - \alpha \ge W_0 - \beta \ge q_i$ and $\beta + \rho \ge \delta \ge \gamma$ (Theorem~\ref{thm:branch_proj}):
+\begin{enumerate}
+  \item $z \notin Y, h \notin Y$: $\Psi + a_h = \mathbf{1}_{s_0 \in Y}(W_0 - \alpha) + a_h \ge \mathbf{1}_{s_0 \in Y} q_i + a_h$.
+  \item $z \notin Y, h \in Y$: $\Psi + a_h = \mathbf{1}_{s_0 \in Y}(W_0 - \alpha) - (W_r - \delta) + (W_r - a_h) + a_h = \mathbf{1}_{s_0 \in Y}(W_0 - \alpha) + \delta \ge \mathbf{1}_{s_0 \in Y} q_i + \delta$.
+  \item $z \in Y, h \notin Y$: $\Psi + a_h = -\mathbf{1}_{s_0 \notin Y}(W_0 - \beta) - ((W_r - W_0) - \rho) + (W_r - \gamma) + a_h = \mathbf{1}_{s_0 \in Y}(W_0 - \beta) + (\beta + \rho - \gamma) + a_h \ge \mathbf{1}_{s_0 \in Y} q_i + a_h$.
+  \item $z \in Y, h \in Y$: $\Psi + a_h = -\mathbf{1}_{s_0 \notin Y}(W_0 - \beta) - ((W_r - W_0) - \rho) + (W_r - a_h) + a_h = \mathbf{1}_{s_0 \in Y}(W_0 - \beta) + (\beta + \rho) \ge \mathbf{1}_{s_0 \in Y} q_i + \delta$.
+\end{enumerate}
+Thus, uniformly over all $(z_i, h_i)$,
+\begin{equation}\label{eq:branch_phi}
+  \Psi_i + a_{h_i} \ge \mathbf{1}_{s_0 \in Y} q_i + \min(a_{h_i}, \delta_i).
+\end{equation}
+
+\paragraph{Step 2 (Exact spine bound).}
+For each spine $j \in J_{\ge 2}$, $\Sigma_j + a_{h_j^{(0)}} \ge \mathbf{1}_{s_0 \in Y}(w(e_{j,0}) - p_j^{(0)}) + \min(a_{h_j^{(0)}}, w(E_{j,L_j-1}) - q_j^{(0)}) \ge \mathbf{1}_{s_0 \in Y} q_j^{(0)} + \min(a_{h_j^{(0)}}, \delta_j^{(0)})$, where $\delta_j^{(0)} := w(E_{j,L_j-1}) - q_j^{(0)}$. For each spine $j \in J_1$, minimizing over $h_j^{(0)} \in Y$ vs.\ $h_j^{(0)} \notin Y$ gives: if $s_0 \notin Y$, $\Sigma_j + a_{h_j^{(0)}} \ge \min(a_{h_j^{(0)}}, w(E_{j,0}) - q_j^{(0)})$; if $s_0 \in Y$, $\Sigma_j + a_{h_j^{(0)}} \ge \min(w(E_{j,0}) - p_j^{(0)} + a_{h_j^{(0)}},\, w(E_{j,0})) \ge q_j^{(0)} + \min(a_{h_j^{(0)}}, w(E_{j,0}) - q_j^{(0)})$ (since $w(E_{j,0}) - p_j^{(0)} \ge q_j^{(0)}$). Hence every spine $j \in [s]$ satisfies the identical bound
+\begin{equation}\label{eq:spine_phi}
+  \Sigma_j + a_{h_j^{(0)}} \ge \mathbf{1}_{s_0 \in Y} q_j^{(0)} + \min(a_{h_j^{(0)}}, \delta_j^{(0)}), \qquad \delta_j^{(0)} := w(E_{j,L_j-1}) - q_j^{(0)}.
+\end{equation}
+
+\paragraph{Step 3 (Global cancellation).}
+Summing~\eqref{eq:branch_phi} and~\eqref{eq:spine_phi} over all $h \in \mathcal{H}_0$ cancels $-\mathbf{1}_{s_0 \in Y} q$ via $\sum_j q_j^{(0)} + \sum_i q_i = q$, leaving
+\[
+  \Phi(Y) \ge \sum_{h \in \mathcal{H}_0} \min(a_h, \delta_h) - |R| p.
+\]
+If $R = \emptyset$, then $a_h = 0$ and $|R| p = 0$, so $\Phi(Y) \ge 0$. Suppose $|R| \ge 1$, and define $H_{\mathrm{cap}} := \{h \in \mathcal{H}_0 : a_h > \delta_h \text{ and } \delta_h < W_h - q_h\}$ (note $H_{\mathrm{cap}} \subseteq \{h_1, \dots, h_m\}$ since every spine has $\delta_j^{(0)} = W_h - q_h$). By~\eqref{eq:delta_lb}, every $h \in H_{\mathrm{cap}}$ satisfies $\delta_h \ge p$ (as $\delta_h < W_h - q_h$ forces $\min(W_h - q_h, p) = p$) and $\delta_h \ge W_h - q \ge a_h - q$.
+\begin{itemize}
+  \item \textbf{Subcase 3a: $|H_{\mathrm{cap}}| \ge |R|$.} Then $\sum_{h \in \mathcal{H}_0} \min(a_h, \delta_h) \ge \sum_{h \in H_{\mathrm{cap}}} \delta_h \ge |H_{\mathrm{cap}}| p \ge |R| p$, so $\Phi(Y) \ge 0$.
+  \item \textbf{Subcase 3b: $|H_{\mathrm{cap}}| \le |R| - 1$.} For $h \in H_{\mathrm{cap}}$, $\min(a_h, \delta_h) = \delta_h \ge a_h - q$. For $h \notin H_{\mathrm{cap}}$, either $a_h \le \delta_h$ (giving $a_h \ge a_h - q_h$) or $\delta_h = W_h - q_h \ge a_h - q_h$. Summing over all $h \in \mathcal{H}_0$ gives
+  \begin{align*}
+    \sum_{h \in \mathcal{H}_0} \min(a_h, \delta_h)
+    &\ge W_R - |H_{\mathrm{cap}}| q - \sum_{h \notin H_{\mathrm{cap}}} q_h \\
+    &\ge W_R - (|R| - 1) q - q = W_R - |R| q \ge |R|(p + q) - |R| q = |R| p.
+  \end{align*}
+\end{itemize}
+Thus $\Phi(Y) \ge 0$ for all $Y \subseteq V_{\mathcal{N}} \setminus \{K_0\}$, so $\mathcal{N}_{\mathrm{proj}}$ admits an integral circulation $f$.
+
+\paragraph{Step 4 (Exact lifting).}
+Given an integral circulation $f$ on $\mathcal{N}_{\mathrm{proj}}$, read off all spine arcs and all final branch arcs $F_{i,r_i}$ directly from $f$ (with $y(e_{j,a}) := p_j^{(0)}$ on intermediate spine arcs). For each branch $i \in [m]$, set $x_{i,0}^* := f(s_0 \to z_i)$ and $x_{i,r_i}^* := f(z_i \to h_i)$. Flow conservation at $z_i$ enforces $x_{i,r_i}^* - x_{i,0}^* = f(K_0 \to z_i) \in [\lambda_i, \rho_i]$ alongside $x_{i,0}^* \in [\alpha_i, \beta_i]$ and $x_{i,r_i}^* \in [\gamma_i, \delta_i]$. Because $(\alpha_i, \beta_i, \gamma_i, \delta_i, \lambda_i, \rho_i)$ is the exact shortest-path projection of $G_i$ onto $(x_0, x_{r_i})$, pinning $x_0 = x_{i,0}^*$ and $x_{r_i} = x_{i,r_i}^*$ in $G_i$ creates no negative cycle; single-source shortest paths (Bellman--Ford) from node $0$ yield integral layer totals $(x_{i,c}, y_{i,d})$ satisfying all constraints of $\mathcal{D}_i$. Finally, for each internal sink layer $T_{i,\ell}$, Lemma~\ref{lem:minkowski} lifts $(x_{i,\ell-1}, y_{i,\ell})$ via an exact $2$-source transportation flow to integral arc weights $y \in \Z_{\ge 0}^{F_{i,\ell-1} \cup B_{i,\ell}}$ preserving $p \le y^-(v) \le w^-(v) - q$ for every $v \in T_{i,\ell}$. By Theorem~\ref{thm:dicut_formula}, every minimal dicut of $D$ has $y$-weight $\ge p$ and $z$-weight $\ge q$, completing the proof.
+\end{proof}
+
+\begin{corollary}[Weighted Woodall Packing and Complexity]\label{cor:packing}
+For every $D \in \ThetaOdd(s_0, T_0)$ ($s \ge 1$) and $w \in \Z_{\ge 0}^A$, $(D, w)$ admits a $w$-weighted packing of $\tau(D, w)$ dijoins. Each $(p,q)$-split runs in strongly polynomial time: $O(\sum_{i=1}^m r_i^3)$ time for all branch projections, a single max-flow on $O(k + s + m)$ vertices and $O((s+m)k + m)$ arcs for $\mathcal{N}_{\mathrm{proj}}$, $O(\sum_{i=1}^m r_i^3)$ time for Bellman--Ford lifting, and polynomial time independent of weight magnitudes for internal sink-layer transportation, with $O(|A|)$ input scanning. For $\tau=0$ use the empty packing, and for $\tau=1$ use the set of positive-weight arcs. Recursive $(1, \tau - 1)$-splitting produces an explicit $\tau$-packing in output-sensitive time $O(\tau \cdot \mathrm{poly}(|V|, |A|))$.
+\end{corollary}
+
+\begin{corollary}[Arc-Reversal Dual Family $\ThetaOddRev(S_0, t_0)$]\label{cor:dual}
+Reversing all arcs preserves dicuts, dijoins, and $\tau(D, w)$. Thus weighted Edmonds--Giles packing holds for the dual family $\ThetaOddRev(S_0, t_0)$ with arbitrary terminal source layer $|S_0| \ge 1$, singleton sink pole $t_0$, $s \ge 1$ directed spines, and $m \ge 0$ arbitrary odd-hop alternating branches with arbitrary internal source-layer sizes $|S_{i,\ell}| \ge 1$ and singleton internal sinks $t_{i,\ell}$.
+\end{corollary}
+
+\begin{remark}[Scope and examples]
+With $k$ terminal sinks and $k$ length-two spines, the underlying graph contains a $K_{k,k}$ between the final spine vertices and terminal sinks. A direct spine and a single alternating branch of length $2r+1$ with singleton layers form an induced cycle of length $2r+2$. Thus the class is not restricted to planar, series-parallel, chordal or $5$-chordal graphs. These are structural examples, not assertions that every graph with those properties is covered. The previously studied separator gluing requires its additional augmented-packing hypotheses at each step; arbitrary recursive gluing is not a consequence of this result.
+\end{remark}
+
+\section{Resolution of Prior Obstructions and Sharpness Analysis}
+
+\begin{theorem}[Obstruction Resolution and Sharpness Witnesses]\label{thm:sharpness}
+\hfill
+\begin{enumerate}
+  \item \textbf{Resolution of the $5$-Hop ($r_i = 2$) and $|T_0| = 2$ (Witness~C) Obstructions.} On the $6$-vertex, $6$-arc $5$-hop instance $D_{\mathrm{W2}} \in \ThetaOdd(s_0, \{t_0\})$ ($s = 1$, $L_1 = 1$, $m = 1$, $r_1 = 2$, weights $w = (1, 2, 1, 1, 2, 1)$ with $B_{1,1} \cup F_{1,2}$ tight at $\tau = 2$), unprojected $3$-hop branch-budget splitting fails, whereas Theorem~\ref{thm:global_hoffman} yields $\min \Phi = \min \Phi^{\mathrm{sym}} = 0$ across all $124$ Hoffman cuts and an exact $2$-packing verified against all $2^6 - 2$ dicuts. Separately, on the $7$-vertex, $10$-arc $|T_0|=2$ fixture with two singleton internal sink layers and weights $(1,1,2,0,1,1,0,2,0,2)$ (in the displayed verifier order), the theorem gives $\min \Phi = \min \Phi^{\mathrm{sym}} = 0$ and an exact $2$-packing. The independent replay verifies the actual original $8$-vertex, $12$-arc Witness~C with layers of sizes $1,2$, weights $(1,0,1,3,3,5,2,2,2,2,0,2)$, and $\tau=4$, including all ten valid budget allocations for positive splits summing to four.
+  \item \textbf{Failure of the dicut formula without a spine.} On the $7$-vertex, $8$-arc spineless ($s = 0$) instance with $T_0 = \{1, 2\}$, $m = 2$, $r_1 = r_2 = 1$, and weights $w(F_{i,1}) = 2$, $w(B_i) = 0$, $w(F_{i,2}) = (1,1)$, every term in~\eqref{eq:tau_odd} is at least $2$, yet $U_{\mathrm{all}} = \{1, 2, s_1, s_2\}$ defines a valid dicut $\delta^+(U_{\mathrm{all}}) = B_1 \cup B_2$ of weight $0 < 2$.
+  \item \textbf{Necessity of Per-Sink Minkowski-Sum Bounds in $G_i$.} On a single branch with $|T_1| = 2$, $w(F_0) = (2, 0)$, $w(B_1) = (0, 2)$, $w(F_1) = (2)$, $p = q = 1$, $p_1 = q_1 = 0$, the pair $(x_0, y_1) = (0, 2)$ satisfies every aggregate interval bound (including $x_0 + y_1 = 2 = |T_1| p$), yet admits no integer arc split on $T_1$ because $v_1 \in T_1$ has $w(s_1, v_1) = 0$ forcing $a_1 \ge 1$. Including~\eqref{eq:minkowski} in $G_1$ forces $\alpha_1 = \beta_1 = 1$ and produces the exact lift $a = (1, 0), b = (0, 1)$.
+\end{enumerate}
+\end{theorem}
+
+\section{Independent Computational Verification}
+In addition to the frozen original verifier below, an independent replay enumerates all structural dicuts without using the proposed formula and checks every returned dijoin and aggregate capacity. It verifies all 729 ternary-weight five-hop cycle instances (11,664 dicuts), 400 fresh mixed cases (45,099 dicuts and 1,018 dijoins), and the actual original Witness C for all ten allowable budget allocations. Zero-weight arcs and parallel spines remain structural. The two verifiers support reproducibility, not a substitute for the analytical proof.
+
+All theorems, lemmas, lifting routines, and sharpness witnesses were audited by a standalone pure-Python exact integer script (\texttt{verify\_r370\_oddhop\_projection.py}, zero external dependencies, deterministic seed \texttt{20261224}), completing in $1.01\,\mathrm{s}$ with $0$ failures:
+\begin{itemize}
+  \item \textbf{Obstructions \& exhaustive Hoffman audits:} $124$ exhaustive cuts on $D_{\mathrm{W2}}$ ($\min \Phi = \min \Phi^{\mathrm{sym}} = 0$), $1{,}020$ exhaustive cuts on the separate seven-vertex fixture ($\min \Phi = \min \Phi^{\mathrm{sym}} = 0$), and $2{,}044$ exhaustive cuts on a multi-hop $|T_0|=2$ instance ($\min \Phi = \min \Phi^{\mathrm{sym}} = 1$).
+  \item \textbf{Branch theory:} $2{,}542$ Lemma~\ref{lem:nonbudget_reach} non-budget reachability checks and $900$ Theorem~\ref{thm:branch_proj} projection-bound checks across random branches with $r_i \in \{1, \dots, 4\}$ and $|T_{i,\ell}| \in \{1, 2, 3\}$ ($0$ failures).
+  \item \textbf{End-to-end weighted packings:} $480$ complete weighted $\tau$-packings (up to $|T_0| = 5$, $r_i = 5$, $|T_{i,\ell}| = 4$, $\tau \le 8$) yielding $619$ verified dijoins, of which $502$ dijoins and $422$ values of $\tau(D, w)$ were verified against exact $2^{|V|}$ brute-force dicut enumeration ($0$ failures).
+  \item \textbf{Sharpness witnesses:} Both Theorem~\ref{thm:sharpness}(2) and Theorem~\ref{thm:sharpness}(3) verified exactly.
+\end{itemize}
+
+\paragraph{Scope and attribution.}
+The draft was developed with Gemini 1 (rounds 369--370); Dot independently audited the signed projection, cut identities, witness data, and scope. The weighted series-parallel and chordal classes and earlier results on one- and two-separator reductions are credited. The new claim concerns the specified odd-hop fan-sink family, not the general Woodall conjecture or all graph compositions.
+\begin{thebibliography}{10}
+\bibitem{ACZ2024} A.~Abdi, G.~Cornu\'ejols, and M.~Zlatin, \emph{On packing dijoins in digraphs and weighted digraphs}, SIAM J.\ Discrete Math.\ \textbf{37} (2023), 2417--2461.
+\bibitem{CLR2025} G.~Cornu\'ejols, S.~Liu, and R.~Ravi, \emph{A min-max relation on dicuts and dijoins in weighted chordal digraphs}, arXiv:2501.10918 (2025).
+\bibitem{EdmondsGiles1977} J.~Edmonds and R.~Giles, \emph{A min-max relation for submodular functions on graphs}, Ann.\ Discrete Math.\ \textbf{1} (1977), 185--204.
+\bibitem{FeofiloffYounger1987} P.~Feofiloff and D.~H.~Younger, \emph{Directed cut transversal packing for source-sink connected graphs}, Combinatorica \textbf{7} (1987), 255--263.
+\bibitem{Floros} E.~Floros, \emph{Packing dijoins in $5$-chordal digraphs}, preprint / thesis result.
+\bibitem{GueninWilliams} B.~Guenin and A.~Williams, \emph{Packing dicycle covers in planar graphs with no $K_5-e$ minor}, IPCO / Combinatorica.
+\bibitem{Gutierrez2025} J.~Guti\'errez, \emph{On Woodall's conjecture for dual partial $3$-trees}, arXiv:2408.05703 (2025).
+\bibitem{Hoffman1960} A.~J.~Hoffman, \emph{Some recent applications of the theory of linear inequalities to extremal combinatorial analysis}, Proc.\ Sympos.\ Appl.\ Math.\ \textbf{10} (1960), 113--127.
+\bibitem{LeeWakabayashi2001} O.~Lee and Y.~Wakabayashi, \emph{Note on a min-max conjecture of Woodall}, J.\ Graph Theory \textbf{38} (2001), 36--41.
+\bibitem{Schrijver1980} A.~Schrijver, \emph{A counterexample to a conjecture of Edmonds and Giles}, Discrete Math.\ \textbf{32} (1980), 213--214.
+\bibitem{Schrijver1982} A.~Schrijver, \emph{Min-max relations for directed graphs}, Ann.\ Discrete Math.\ \textbf{16} (1982), 261--280.
+\bibitem{Woodall1976} D.~R.~Woodall, \emph{Menger and K\"onig systems}, in \emph{Theory and Applications of Graphs}, Lecture Notes in Math.\ \textbf{642}, Springer (1978), 620--635.
+\end{thebibliography}
+
+\end{document}

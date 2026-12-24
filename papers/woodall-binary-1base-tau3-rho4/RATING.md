@@ -37,3 +37,6 @@ December 24 R366 reassessment: **provisional E / 86** (22 difficulty, 22 origina
 
 
 December 24 R368 reassessment: **provisional E / 87** (22 difficulty, 22 originality, 15 importance, 16 reach, 6 history/attention, 6 methodology). One methodology point for the exact normalized non-twin gluing feasibility criterion and proof, without counting standard Frank separation or unverified R367 theta-spine packing. [Proof](non-twin-boundary-deficits/paper.pdf) and [priority](non-twin-boundary-deficits/PRIORITY.md). General Woodall unresolved, no Lean or O claim.
+
+
+December 24 R369/R370 reassessment: **provisional E / 87** retained (22 difficulty, 22 originality, 15 importance, 16 reach, 6 history/attention, 6 methodology). The arbitrary odd-hop fan-sink class is a substantive new scope and its signed projection proof is rigorously supported; no new grade point simply for adding another overlapping structural theorem. General Woodall and unrestricted gluing remain open. [Proof](odd-hop-fan-sink/paper.pdf) · [priority](odd-hop-fan-sink/PRIORITY.md). Lean pending.

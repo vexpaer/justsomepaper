@@ -30,6 +30,11 @@ For every `n ≥ m ≥ 2`, the inequality holds globally for orthogonal Clifford
 
 Section 8 proves the all-order inequality for ordered unequal boosts and nonnegative Gram profiles with genuinely nonconstant pairwise correlations. A separated expansion of the spin recurrence reduces the proof to nested suffix sampling. The inequality is strict if a nonzero spin term has profile norm below one. See the [exact ordered-profile replay](verify_ordered_profiles.py).
 
+
+## All-order backtracking loss for general PSD families (December 24)
+
+The [supplement](backtracking-losses/paper.pdf) derives a dimension-free nonlinear recurrence for distinct-index squared-Frobenius sums using the minimum positive squared eigenvalue, the sum of squared operator norms, and the extremal eigenvalues of the sum of squares. It provides a closed sufficient test for noncommuting, singular, weighted, full-rank, tight and nontight tuples. For arbitrary tight self-adjoint projection families of average rank at most half the ambient dimension it proves order five for all tuple lengths at least seven; at average rank at most one third it proves orders five and six for all admissible lengths. The proof uses a two-step return-to-support Cauchy–Schwarz estimate and an exact concave ratio optimization. [LaTeX](backtracking-losses/paper.tex) · [independent exact verifier](backtracking-losses/verify.py) (7,038 ratio/multiplier cases, 32 PSD tuples, 32,320 distinct words, 160 order controls). The original unsquared-norm conjecture and arbitrary PSD orders above four remain open.
+
 ## Independent Replay
 
 ```bash
@@ -44,4 +49,4 @@ Requires only `sympy` and `numpy` (zero external solver or data files). The orig
 ## Scope & Open Directions
 
 - **Not formalized in Lean 4** (`未形式化`); no Lean CI workflow or badge is claimed.
-- General Schatten $p$-norms ($p \ne 2$), operator norm at $m = 4$, and arbitrary PSD tuples at $m \ge 5$ outside the proved local and spin-factor regimes remain open.
+- General Schatten $p$-norms ($p \ne 2$), operator norm at $m = 4$, and arbitrary PSD tuples at $m \ge 5$ outside the proved local, spin-factor and backtracking sufficient regimes remain open.

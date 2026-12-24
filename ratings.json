@@ -715,17 +715,19 @@
         "E": true,
         "O": false
       },
-      "basis": "Independent replay confirms the order-four ncSOS and PSD-sandwich certificates. All-order progress includes exact local formulas, indefinite cycle obstructions, orthogonal and equicorrelated Clifford cases (including negative correlations), and ordered unequal boosts with nonconstant Gram profiles. Arbitrary PSD orders m>=5 and other Schatten norms remain open; the specialist E gate is retained.",
+      "basis": "Independent replay confirms the order-four ncSOS and PSD-sandwich certificates. All-order progress includes exact local formulas, indefinite cycle obstructions, orthogonal and equicorrelated Clifford cases (including negative correlations), and ordered unequal boosts with nonconstant Gram profiles. Arbitrary PSD orders m>=5 and other Schatten norms remain open; the specialist E gate is retained. The December 24 backtracking loss recurrence adds a global dimension-free sufficient criterion for general PSD tuples and order-five/six tight projection families in explicit rank ranges. It is a substantial restricted extension, not an unrestricted higher-order solution or a new O-gate.",
       "evidence": [
         "papers/duchi-m4-frobenius-all-dimensions/paper.tex",
         "papers/duchi-m4-frobenius-all-dimensions/verify_all.py",
         "papers/duchi-m4-frobenius-all-dimensions/verify_local_orders.py",
         "papers/duchi-m4-frobenius-all-dimensions/verify_clifford_orders.py",
         "papers/duchi-m4-frobenius-all-dimensions/verify_ordered_profiles.py",
-        "docs/owl-rerating-2026-12-13.md"
+        "docs/owl-rerating-2026-12-13.md",
+        "papers/duchi-m4-frobenius-all-dimensions/backtracking-losses/paper.tex",
+        "papers/duchi-m4-frobenius-all-dimensions/backtracking-losses/verify.py"
       ],
-      "assessment_date": "2026-12-18",
-      "assessment_scope": "Provisional E; unrestricted m=4 squared-Frobenius plus verified local and Clifford spin-factor all-order cases; no Lean formalization.",
+      "assessment_date": "2026-12-24",
+      "assessment_scope": "Provisional E; unrestricted m=4 squared-Frobenius plus verified local, Clifford spin-factor and general-PSD backtracking sufficient regimes at all orders; tight projection order-five/six cases; no Lean formalization.",
       "scores": {
         "difficulty": 22,
         "originality": 22,

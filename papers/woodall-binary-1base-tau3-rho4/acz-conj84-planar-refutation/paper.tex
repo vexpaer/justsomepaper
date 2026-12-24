@@ -1,0 +1,256 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\hypersetup{
+  pdfauthor={Ximing Wang},
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\dc}{dc}
+\DeclareMathOperator{\bal}{bal}
+
+\title{\textbf{Refuting the Abdi--Cornu\'ejols--Zlatin Planar Connected-Complement Conjecture for Three Disjoint Dijoins}}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 24, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Abdi, Cornu\'ejols, and Zlatin (2023) reduced Woodall's Conjecture (1976) for $\tau = 3$ on planar digraphs to sink-regular $(3,4)$-bipartite planar digraphs and proposed Conjecture~8.4 (a Barnette-type conjecture): for every planar sink-regular $(3,4)$-bipartite digraph $D=(V,A)$ and any disjoint bases $Q_1,Q_2,Q_3$ of the dijoin-basis matroid $M_1(D,\mathbf{1})$, there exists a rounded $1$-factor $J$ with $\dc(J)=Q_1$ such that the undirected complement $D \setminus J$ is connected.
+
+We refute Conjecture~8.4 in strong form, showing that it fails even on \emph{simple, $3$-vertex-connected, planar} sink-regular $(3,4)$-bipartite digraphs that admit an explicit $3$-dijoin packing realizing $(Q_1,Q_2,Q_3)$, and even under existential choice of the basis $Q_i$:
+\begin{enumerate}
+  \item \textbf{All-$\rho \ge 3$ Simple $3$-Connected Planar Counterexamples (Theorem~\ref{thm:d37-family}).} For every integer $\rho \ge 3$, we construct an explicit simple, $3$-vertex-connected, planar, sink-regular $(3,4)$-bipartite digraph $D_{37+9(\rho-3)}$ on $37+9(\rho-3)$ vertices and $60+15(\rho-3)$ arcs ($37$ vertices and $60$ arcs at $\rho=3$) with $\tau(D,\mathbf{1})=3$ and an explicit $3$-dijoin packing $(J_1,J_2,J_3)$ realizing disjoint bases $(Q_1,Q_2,Q_3)$ of $M_1(D,\mathbf{1})$, such that for \emph{every} rounded $1$-factor $J$ with $\dc(J)=Q_1$, the undirected graph $D \setminus J$ is disconnected.
+  \item \textbf{Refutation of the Existential-Over-$i \in \{1,2,3\}$ Weakening (Theorem~\ref{thm:d135-family}).} For every integer $\rho \ge 9$, we construct an explicit $\mathbb{Z}_3$-symmetric (at $\rho=9$), simple, $3$-vertex-connected, planar, sink-regular $(3,4)$-bipartite digraph $D_{135+9(\rho-9)}$ ($135$ vertices and $216$ arcs at $\rho=9$) admitting a $3$-dijoin packing realizing $(Q_1,Q_2,Q_3)$ such that for \emph{all three} indices $i \in \{1,2,3\}$ and every rounded $1$-factor $J$ with $\dc(J)=Q_i$, the graph $D \setminus J$ is disconnected.
+  \item \textbf{Structural Necessity of Global Parity Obstructions (Propositions~\ref{prop:no-forced-arcs} and~\ref{prop:d26}).} We prove that for any $Q \in \mathcal{B}(M_1(D,\mathbf{1}))$ in any sink-regular $(\tau,\tau+1)$-bipartite digraph, no arc belongs to every rounded $1$-factor realizing $Q$, ruling out single-cut forcing mechanisms; and we exhibit a $26$-vertex $2$-connected planar cubic bipartite digraph $D_{26}$ ($\rho=0$) showing that without $3$-connectivity, Conjecture~8.4 already fails at $\rho=0$ for the unique basis partition $Q_1=Q_2=Q_3=\emptyset$.
+\end{enumerate}
+\noindent\textbf{Formalization status:} Unformalized. All explicit planar rotation systems ($\chi=V-E+F=2$), exact $3$-vertex-connectivity checks, minimum dicut computations, $3$-dijoin packings, Handshaking obstructions, and exhaustive rounded $1$-factor enumerations on $D_{26}$ ($324$ matchings) and $D_{37}$ ($3{,}888$ rounded $1$-factors) are verified by an independent deterministic, zero-float Python standard-library script.
+\end{abstract}
+
+\section{Introduction}
+
+Let $D=(V,A)$ be a weakly connected digraph. A \emph{dicut} is a nonempty arc set $\delta^+(U)$ with $\delta^-(U)=\emptyset$ for some $\emptyset \neq U \subsetneq V$, and a \emph{dijoin} is an arc set $J \subseteq A$ intersecting every dicut (equivalently, $D+J^{-1}$ is strongly connected, where $J^{-1}$ reverses the arcs of $J$). Woodall's Conjecture~\cite{woodall1976} asserts that the maximum number of pairwise disjoint dijoins in $D$ equals the minimum dicut size $\tau(D,\mathbf{1})$.
+
+Abdi, Cornu\'ejols, and Zlatin~\cite{acz2023} introduced a \emph{decompose, lift, and reduce} framework showing that Woodall's Conjecture for $\tau \ge 3$ (and its planar restriction) reduces to \emph{sink-regular $(\tau,\tau+1)$-bipartite digraphs} $D=(S \sqcup T, A)$: bipartite digraphs with all arcs oriented from the source set $S$ to the sink set $T$, where every sink $t \in T$ has in-degree $\tau$, every source $s \in S$ has out-degree $\tau$ or $\tau+1$, and every dicut has size at least $\tau$. Let $S_{\tau+1} \subseteq S$ denote the set of \emph{active} sources (those of out-degree $\tau+1$), and $S_\tau \coloneqq S \setminus S_{\tau+1}$. Counting arcs gives $|S_{\tau+1}| = \tau(|T|-|S|)$, so $\rho(D) \coloneqq |T|-|S| = |S_{\tau+1}|/\tau \in \mathbb{Z}_{\ge 0}$.
+
+A \emph{rounded $1$-factor} is an arc set $J \subseteq A$ such that $|\delta^-_J(t)|=1$ for every $t \in T$, $|\delta^+_J(s)|=1$ for every $s \in S_\tau$, and $|\delta^+_J(s)| \in \{1,2\}$ for every $s \in S_{\tau+1}$; its \emph{double-cover set} is $\dc(J) \coloneqq \{s \in S_{\tau+1} : |\delta^+_J(s)|=2\}$, which has cardinality $\rho(D)$. The sets $\dc(J)$ over all rounded $1$-factors $J$ that are also dijoins form the bases of the \emph{dijoin-basis matroid} $M_1(D,\mathbf{1})$ on ground set $S_{\tau+1}$, whose ground set always partitions into $\tau$ disjoint bases~\cite[Theorem~4.8]{acz2023}.
+
+In Section~8.3 of~\cite{acz2023}, Abdi, Cornu\'ejols, and Zlatin combined a theorem of Chudnovsky, Edwards, Kim, Scott, and Seymour~\cite{cekss2016} (extended beyond planar digraphs in~\cite{adn2024}) with the following Barnette-type conjecture.
+
+\medskip
+\noindent\textbf{Conjecture 8.4 (Abdi--Cornu\'ejols--Zlatin~\cite[Section~8.3]{acz2023}).}
+\emph{Let $D=(V,A)$ be a sink-regular $(3,4)$-bipartite digraph that is planar, and let $Q_1,Q_2,Q_3$ be disjoint bases of $M_1(D,\mathbf{1})$. Then there exists a rounded $1$-factor $J$ such that $\dc(J)=Q_1$ and $D \setminus J$ is connected (as an undirected graph).}
+\medskip
+
+As shown in~\cite[Theorem~8.5]{acz2023}, an affirmative answer to Conjecture~8.4 would immediately imply Woodall's Conjecture for $\tau=3$ on planar digraphs. The authors noted its resemblance to Barnette's Conjecture~\cite{barnette1969}, which asserts that every $3$-connected planar cubic bipartite graph is Hamiltonian (equivalently, admits a perfect matching $M$ with $G \setminus M$ connected).
+
+In this paper we refute Conjecture~8.4 completely. While $2$-connected cubic planar non-Hamiltonian graphs already violate the literal statement at $\rho=0$ (Proposition~\ref{prop:d26}), our main results (Theorems~\ref{thm:d37-family} and~\ref{thm:d135-family}) show that the obstruction is genuinely intrinsic to the prescribed-basis formulation: Conjecture~8.4 fails even on \emph{simple, $3$-vertex-connected, planar} sink-regular $(3,4)$-bipartite digraphs admitting an explicit $3$-dijoin packing realizing $(Q_1,Q_2,Q_3)$, for every $\rho \ge 3$, and even if one is allowed to choose any of the three bases $Q_1,Q_2,Q_3$ (for every $\rho \ge 9$).
+
+\section{The Handshaking Separator Obstruction and Absence of Forced Arcs}
+
+Fix a sink-regular $(3,4)$-bipartite digraph $D=(S \sqcup T, A)$ with disjoint $M_1(D,\mathbf{1})$-bases $Q_1,Q_2,Q_3$ partitioning $S_4$, and let $J$ be any rounded $1$-factor with $\dc(J)=Q_i$ for some $i \in \{1,2,3\}$. Denote by $Q_{\neq i} \coloneqq S_4 \setminus Q_i$ the union of the other two bases. In the undirected complement graph $H \coloneqq D \setminus J$:
+\begin{itemize}
+  \item every sink $t \in T$ has degree $3-1=2$;
+  \item every source $s \in S_3 \cup Q_i$ has degree $2$ (namely $3-1$ for $s \in S_3$ and $4-2$ for $s \in Q_i$);
+  \item every source $s \in Q_{\neq i}$ has degree $4-1=3$.
+\end{itemize}
+Thus the odd-degree vertices of $D \setminus J$ are precisely the vertices of $Q_{\neq i}$. This yields an elementary global obstruction to connectedness.
+
+\begin{lemma}[Handshaking Separator Obstruction]\label{lem:handshaking}
+Let $D=(S \sqcup T, A)$ be a sink-regular $(3,4)$-bipartite digraph, let $Q_1,Q_2,Q_3$ be disjoint bases of $M_1(D,\mathbf{1})$, and fix $i \in \{1,2,3\}$. Suppose there exists a vertex subset $W \subseteq T \cup S_3 \cup Q_i$ such that:
+\begin{enumerate}
+  \item $D - W$ has $c > |W|$ connected components $C_1,\dots,C_c$; and
+  \item $|C_r \cap Q_{\neq i}|$ is even for every $r \in \{1,\dots,c\}$.
+\end{enumerate}
+Then $D \setminus J$ is disconnected for \emph{every} rounded $1$-factor $J$ with $\dc(J)=Q_i$.
+\end{lemma}
+
+\begin{proof}
+Let $J$ be any rounded $1$-factor with $\dc(J)=Q_i$, and set $H \coloneqq D \setminus J$. Since $W \subseteq T \cup S_3 \cup Q_i$, every vertex $w \in W$ has $\deg_H(w) = 2$, so the total number of edges of $H$ incident to $W$ is at most $2|W|$. For each component $C_r$ of $D - W$, the number of odd-degree vertices of $H$ lying in $C_r$ is $|C_r \cap Q_{\neq i}|$, which is even by~(b). By the Handshaking Lemma applied to the sum of $\deg_H(v)$ over $v \in C_r$, the number of edges of $H$ between $C_r$ and $W$ is even. If $H$ were connected, each of the $c$ components $C_1,\dots,C_c$ would have at least one, hence at least two, edges to $W$ in $H$. Therefore $H$ would contain at least $2c$ edges incident to $W$, contradicting $2c > 2|W|$.
+\end{proof}
+
+Before applying Lemma~\ref{lem:handshaking}, we observe why a simpler single-cut forcing strategy cannot refute Conjecture~8.4 for any $M_1$-basis.
+
+\begin{proposition}[No Forced Arcs for $M_1$-Bases]\label{prop:no-forced-arcs}
+Let $\tau \ge 2$, let $D=(S \sqcup T, A)$ be a sink-regular $(\tau,\tau+1)$-bipartite digraph, and let $Q \in \mathcal{B}(M_1(D,\mathbf{1}))$. Then for every rounded $1$-factor $J$ that is a dijoin with $\dc(J)=Q$ and every arc $a \in J$, there exists an alternating cycle $C$ of $J$ containing $a$; in particular, $J \triangle C$ is a rounded $1$-factor with $\dc(J \triangle C)=Q$ avoiding $a$, so no arc belongs to every rounded $1$-factor realizing $Q$.
+\end{proposition}
+
+\begin{proof}
+Form the alternating digraph $H(J)$ on $V$ by keeping all arcs of $A \setminus J$ directed $S \to T$ and reversing all arcs of $J$ to $T \to S$. Let $a=(s,t) \in J$. An alternating cycle containing $a$ exists if and only if $H(J)$ contains a directed path from $s$ to $t$. Suppose for contradiction that no such path exists, and let $Y \subsetneq V$ be the set of vertices reachable from $s$ in $H(J)$, so $s \in Y$ and $t \notin Y$. By reachability, no arc of $A \setminus J$ leaves $Y$ (so $\delta^+_D(Y) \subseteq J$ and $a \in \delta^+_D(Y)$) and no arc of $J$ enters $Y$ (so $\delta^-_D(Y) \cap J = \emptyset$).
+
+Define $W \coloneqq Y \cup \{v \in T : (u,v) \in \delta^+_D(Y)\}$. Since every added vertex lies in $T$ and has out-degree $0$ in $D$, we have $\delta^+_D(W)=\emptyset$. If $W = V$, then $V \setminus Y \subseteq T$ consists solely of sinks, so $\delta^-_D(Y)=\emptyset$ and $\delta^+_D(Y)$ is a nonempty dicut contained in $J$; this contradicts that $A \setminus J$ is a $(\tau-1)$-dijoin (as $\tau \ge 2$ and every $J \in M_1$ leaves a $(\tau-1)$-dijoin complement~\cite[Lemma~4.11]{acz2023}). If $W \subsetneq V$, then $\delta^-_D(W)$ is a nonempty dicut of $D$ (since $D$ is weakly connected and $t \in W$). Every arc $e \in \delta^-_D(W)$ either enters $Y$ (hence $e \in \delta^-_D(Y)$, so $e \notin J$) or enters some $v \in W \setminus Y$ from $V \setminus W$ (in which case $v$ already has its unique incoming arc of $J$ from $Y$, so $e \notin J$). Thus $J \cap \delta^-_D(W) = \emptyset$, contradicting that $J$ is a dijoin.
+\end{proof}
+
+\section{All-\texorpdfstring{$\rho \ge 3$}{rho >= 3} Simple 3-Connected Planar Counterexamples}
+
+\subsection{Building blocks: \texorpdfstring{$H^*$}{H*}, \texorpdfstring{$Y_9$}{Y9}, and \texorpdfstring{$U_{10}$}{U10}}
+
+Our base counterexample $D_{37}$ is built from three explicit simple planar bipartite building blocks:
+
+\begin{enumerate}
+  \item \textbf{Skeleton $H^*$ (13 vertices, 21 edges).} Take the rhombic dodecahedron, whose bipartition consists of $6$ degree-$4$ vertices $W = \{w_0,w_1,w_2,w_3,w_4,w_5\}$ (corresponding to the six coordinate axis directions $+x,+y,+z,-x,-y,-z$) and $8$ degree-$3$ vertices (the eight octants $(\pm 1,\pm 1,\pm 1)$), and delete the single degree-$3$ vertex $(-1,-1,-1)$ adjacent to $\{w_3,w_4,w_5\}$. In $H^*$, the remaining $7$ octant vertices are:
+  \begin{align*}
+    b_0 &= \{w_0,w_1,w_5\}, & b_1 &= \{w_0,w_4,w_5\}, & b_2 &= \{w_1,w_3,w_5\}, \\
+    t_3 &= \{w_0,w_1,w_2\}, & t_4 &= \{w_0,w_4,w_2\}, & t_5 &= \{w_1,w_3,w_2\}, & t_6 &= \{w_3,w_4,w_2\}.
+  \end{align*}
+  Thus $w_0,w_1,w_2$ have degree $4$, while $w_3,w_4,w_5$ and all $7$ vertices of $\{b_0,b_1,b_2,t_3,t_4,t_5,t_6\}$ have degree $3$. Since the rhombic dodecahedron is a $3$-connected planar polyhedron and deleting one degree-$3$ vertex leaves a $3$-connected planar graph, $H^*$ is simple, $3$-connected, and planar (with $V=13$, $E=21$, $F=10$).
+
+  \item \textbf{Planar $(2\text{-in}, 1\text{-out})$ block $Y_9$ (9 vertices, 13 internal arcs).} Let $Y_9$ have $4$ sources $\{s_0,s_1,s_2,s_3\}$ and $5$ sinks $\{t_0,t_1,t_2,t_3,t_4\}$ with internal arcs
+  \begin{align*}
+    &(s_1,t_0),(s_3,t_0),(s_1,t_1),(s_0,t_1),(s_0,t_2),(s_3,t_2),(s_2,t_2),\\
+    &(s_1,t_3),(s_0,t_3),(s_2,t_3),(s_1,t_4),(s_3,t_4),(s_2,t_4).
+  \end{align*}
+  Its outer $6$-cycle $(t_0,s_1,t_1,s_0,t_2,s_3)$ places the three boundary vertices $(t_0, s_0, t_1)$ on the outer face in cyclic order. Attaching two incoming boundary arcs to $t_0,t_1$ and one outgoing boundary arc from $s_0$ gives $s_0,s_1$ out-degree $4$, $s_2,s_3$ out-degree $3$, and all five sinks in-degree $3$. Adding a single external vertex adjacent to $\{t_0,s_0,t_1\}$ yields a $10$-vertex, $16$-edge, $8$-face ($10-16+8=2$) $3$-connected planar graph.
+
+  \item \textbf{Planar $(3\text{-in}, 0\text{-out})$ inflation block $U_{10}$ (10 vertices, 15 internal arcs).} Let $U_{10}$ have $4$ sources $\{s_0,s_1,s_2,s_3\}$ and $6$ sinks $\{t_0,t_1,t_2,t_3,t_4,t_5\}$, with outer $6$-cycle $(t_0,s_0,t_1,s_1,t_2,s_2)$ and internal arcs
+  \[
+    (s_0,t_3),(s_1,t_3),(s_3,t_3),\quad (s_1,t_4),(s_2,t_4),(s_3,t_4),\quad (s_2,t_5),(s_0,t_5),(s_3,t_5).
+  \]
+  Replacing any degree-$3$ sink $t^*$ (with incoming neighbors $n_0,n_1,n_2$ in cyclic order) by $U_{10}$ via the three arcs $(n_0,t_0),(n_1,t_1),(n_2,t_2)$ adds $+9$ vertices ($+4$ sources, $+5$ sinks) and $+15$ arcs, gives $s_0,s_1,s_2$ out-degree $4$ and $s_3$ out-degree $3$, preserves simplicity, planarity, and $3$-vertex-connectivity, and leaves $t_3,t_4,t_5$ as internal degree-$3$ sinks available for further recursive inflation.
+\end{enumerate}
+
+The vertex substitution used below preserves 3-connectivity. Indeed, splice two simple 3-connected graphs at degree-three vertices by deleting the vertices and matching their three neighbors. After deletion of at most two further vertices, if each side loses at most one vertex, each side remains connected and at least one splice edge survives. If both deletions lie on one side, every component of that side contains a surviving neighbor of its removed degree-three vertex (otherwise the original graph minus the two vertices would disconnect). Each such component therefore attaches to the other, connected side. Planarity is preserved by matching the cyclic orders in the two punctured embeddings. In our construction all finite base rotation systems and their 3-connectivity are also verified explicitly.
+ 
+\begin{theorem}[All-$\rho \ge 3$ Simple $3$-Connected Planar Refutation of Conjecture~8.4]\label{thm:d37-family}
+For every integer $\rho \ge 3$, let $m \coloneqq \rho - 3 \ge 0$. There exists an explicit simple, $3$-vertex-connected, planar, sink-regular $(3,4)$-bipartite digraph $D_{37+9m}$ on $37+9m$ vertices and $60+15m$ arcs with $\tau(D_{37+9m},\mathbf{1})=3$ and $\rho(D_{37+9m})=\rho$, admitting an explicit $3$-dijoin packing $(J_1,J_2,J_3)$ realizing disjoint bases $(Q_1,Q_2,Q_3)$ of $M_1(D_{37+9m},\mathbf{1})$, such that $D_{37+9m} \setminus J$ is disconnected for \emph{every} rounded $1$-factor $J$ with $\dc(J)=Q_1$.
+\end{theorem}
+
+\begin{proof}
+\emph{Base construction ($m=0$, $\rho=3$).} Start from the $13$-vertex skeleton $H^*$. Designate $w_0,w_1,w_2,w_3,w_4$ as sources ($w_0,w_1,w_2 \in S_4$, $w_3,w_4 \in S_3$), $w_5,t_3,t_4,t_5,t_6$ as sinks, and orient all $12$ edges between $\{w_0,\dots,w_4\}$ and $\{t_3,t_4,t_5,t_6\}$ from $S$ to $T$. Replace each of $b_0,b_1,b_2$ by an isomorphic copy $B_0,B_1,B_2$ of $Y_9$, attaching the outgoing boundary arc from $B_k.s_0$ to $w_5$ and the two incoming boundary arcs to $(B_k.t_0,B_k.t_1)$ from $(w_0,w_1)$ for $B_0$, $(w_4,w_0)$ for $B_1$, and $(w_1,w_3)$ for $B_2$, respecting the cyclic order of neighbors around $b_0,b_1,b_2$ in the planar embedding of $H^*$. Call the resulting digraph $D_{37}$.
+
+By construction, $|S|=5+3\cdot 4=17$, $|T|=5+3\cdot 5=20$, $|V|=37$, and $|A|=12+3\cdot 16=60$. Every sink has in-degree $3$, every source has out-degree $3$ or $4$, and the active source set $S_4$ has size $9$, partitioned into three sets of size $3$:
+\[
+  Q_1 \coloneqq \{w_0,w_1,w_2\},\qquad Q_2 \coloneqq \{B_0.s_0, B_1.s_0, B_2.s_0\},\qquad Q_3 \coloneqq \{B_0.s_1, B_1.s_1, B_2.s_1\}.
+\]
+Since $H^*$ and $Y_9 + \mathrm{ext}$ are simple, $3$-connected, and planar, substituting $Y_9$ at the degree-$3$ vertices $b_0,b_1,b_2$ preserves simplicity, $3$-vertex-connectivity, and planarity (explicit rotation system with $V=37$, $E=60$, $F=25$, $\chi=2$). An explicit $3$-dijoin packing $(J_1,J_2,J_3)$ of $D_{37}$ realizing $(Q_1,Q_2,Q_3)$ is verified deterministically in our accompanying script (confirming $\tau(D_{37},\mathbf{1})=3$ and $Q_1,Q_2,Q_3 \in \mathcal{B}(M_1(D_{37},\mathbf{1}))$).
+
+\emph{Inductive inflation ($m \ge 1$).} Starting from $D_{37}$, recursively replace the sink $t_6$ (at step $1$) and then the internal sink $U_{j-1}.t_3$ (at step $j=2,\dots,m$) by a copy $U_j$ of the $10$-vertex planar block $U_{10}$, assigning its three degree-$4$ sources $U_j.s_0, U_j.s_1, U_j.s_2$ to $Q_1, Q_2, Q_3$ respectively. Each inflation preserves simplicity, planarity, and $3$-vertex-connectivity. Moreover, any $3$-dijoin packing $(J_1,J_2,J_3)$ extends across $U_j$: let $(c_0,c_1,c_2) \in S_3$ be the three distinct colors of the three arcs $(n_0,t^*),(n_1,t^*),(n_2,t^*)$ entering the replaced sink $t^*$, and partition the $15$ internal arcs of $U_j$ according to the row of Table~\ref{tab:u10-colorings} indexed by $(c_0,c_1,c_2)$. For every $k \in \{1,2,3\}$, let $j(k) \in \{0,1,2\}$ satisfy $c_{j(k)}=k$, and form the contracted gadget $U_{10}^*$ by identifying the exterior of $U_j$ to a single vertex $x$ with incoming arcs $(x,t_0),(x,t_1),(x,t_2)$. Direct verification (Table~\ref{tab:u10-colorings} and Check~5 of our script) shows that in $U_{10}^* + (J_k^{\mathrm{full}})^{-1}$, every vertex of $U_j$ has a directed path to $x$ (necessarily exiting via the unique reversed boundary arc $(t_{j(k)},x)$) and is reachable from $x$ (entering via one of the three incoming arcs, which are all retained in $D+J_k^{-1}$). Consequently, every path in $D + J_k^{-1}$ traversing $n_i \to t^* \to n_{j(k)}$ lifts to a path $n_i \to t_i \rightsquigarrow t_{j(k)} \to n_{j(k)}$ inside $D' + (J'_k)^{-1}$, keeping $V(D) \setminus \{t^*\}$ in a single strongly connected component and merging all $10$ vertices of $U_j$ into it. Hence $D' + (J'_k)^{-1}$ is strongly connected for all $k \in \{1,2,3\}$, so $\tau(D_{37+9m},\mathbf{1})=3$ and $(Q_1,Q_2,Q_3)$ are realized by a $3$-dijoin packing $(J_1,J_2,J_3)$.
+
+\emph{Disconnectedness of $D_{37+9m} \setminus J$.} Take $W \coloneqq \{w_0,w_1,w_2,w_3,w_4,w_5\}$. Then $|W|=6$ and $W \subseteq Q_1 \cup S_3 \cup T$. Deleting $W$ separates $D_{37+9m}$ into $c = 7$ connected components:
+\begin{itemize}
+  \item the three single sinks $\{t_3\}, \{t_4\}, \{t_5\}$, each containing $0$ vertices of $Q_2 \cup Q_3$;
+  \item the three blocks $B_0, B_1, B_2$, each containing $2$ vertices of $Q_2 \cup Q_3$;
+  \item the inflated component $C_6$ replacing $t_6$, which contains $2m$ vertices of $Q_2 \cup Q_3$ ($m$ in $Q_2$ and $m$ in $Q_3$).
+\end{itemize}
+Every component contains an even number of vertices of $Q_2 \cup Q_3$, and $c = 7 > 6 = |W|$. By Lemma~\ref{lem:handshaking}, $D_{37+9m} \setminus J$ is disconnected for every rounded $1$-factor $J$ with $\dc(J)=Q_1$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$(c_0,c_1,c_2)$ & $J_1 \cap A(U_{10})$ ($s_0$ doubled) & $J_2 \cap A(U_{10})$ ($s_1$ doubled) & $J_3 \cap A(U_{10})$ ($s_2$ doubled) \\
+\midrule
+$(1,2,3)$ & $s_0t_1,\, s_0t_3,\, s_1t_2,\, s_2t_5,\, s_3t_4$ & $s_0t_0,\, s_1t_3,\, s_1t_4,\, s_2t_2,\, s_3t_5$ & $s_0t_5,\, s_1t_1,\, s_2t_0,\, s_2t_4,\, s_3t_3$ \\
+$(1,3,2)$ & $s_0t_1,\, s_0t_3,\, s_1t_2,\, s_2t_4,\, s_3t_5$ & $s_0t_0,\, s_1t_1,\, s_1t_3,\, s_2t_5,\, s_3t_4$ & $s_0t_5,\, s_1t_4,\, s_2t_2,\, s_2t_0,\, s_3t_3$ \\
+$(2,1,3)$ & $s_0t_0,\, s_0t_3,\, s_1t_2,\, s_2t_5,\, s_3t_4$ & $s_0t_1,\, s_1t_3,\, s_1t_4,\, s_2t_2,\, s_3t_5$ & $s_0t_5,\, s_1t_1,\, s_2t_0,\, s_2t_4,\, s_3t_3$ \\
+$(2,3,1)$ & $s_0t_0,\, s_0t_1,\, s_1t_3,\, s_2t_4,\, s_3t_5$ & $s_0t_3,\, s_1t_1,\, s_1t_2,\, s_2t_5,\, s_3t_4$ & $s_0t_5,\, s_1t_4,\, s_2t_2,\, s_2t_0,\, s_3t_3$ \\
+$(3,1,2)$ & $s_0t_0,\, s_0t_3,\, s_1t_2,\, s_2t_5,\, s_3t_4$ & $s_0t_1,\, s_1t_3,\, s_1t_4,\, s_2t_0,\, s_3t_5$ & $s_0t_5,\, s_1t_1,\, s_2t_2,\, s_2t_4,\, s_3t_3$ \\
+$(3,2,1)$ & $s_0t_0,\, s_0t_1,\, s_1t_3,\, s_2t_5,\, s_3t_4$ & $s_0t_3,\, s_1t_2,\, s_1t_4,\, s_2t_0,\, s_3t_5$ & $s_0t_5,\, s_1t_1,\, s_2t_2,\, s_2t_4,\, s_3t_3$ \\
+\bottomrule
+\end{tabular}
+\caption{Explicit $3$-dijoin-compatible arc-partitions of $U_{10}$ for all $6$ boundary color permutations $(c_0,c_1,c_2) \in S_3$. Here $s_a t_b$ abbreviates $(s_a,t_b)$. In every row and for every $k \in \{1,2,3\}$, the contracted gadget $U_{10}^* + (J_k^{\mathrm{full}})^{-1}$ is strongly connected.}
+\label{tab:u10-colorings}
+\end{table}
+
+\section{Refuting the Existential-Over-\texorpdfstring{$i \in \{1,2,3\}$}{i in {1,2,3}} Weakening}
+
+In $D_{37}$, although every rounded $1$-factor realizing $Q_1$ disconnects the complement, the other two bases $Q_2,Q_3$ do admit connected complements. A natural question is whether Conjecture~8.4 can be rescued by asking only that \emph{at least one} of the three bases $Q_1,Q_2,Q_3$ admits a rounded $1$-factor with connected complement. We next show that even this weakening fails on simple $3$-connected planar digraphs admitting a $3$-dijoin packing.
+
+\begin{theorem}[All-$\rho \ge 9$ Refutation for All Three Bases Simultaneously]\label{thm:d135-family}
+For every integer $\rho \ge 9$, let $m \coloneqq \rho - 9 \ge 0$. There exists an explicit simple, $3$-vertex-connected, planar, sink-regular $(3,4)$-bipartite digraph $D_{135+9m}$ on $135+9m$ vertices and $216+15m$ arcs ($\mathbb{Z}_3$-symmetric at $m=0$) with $\tau(D_{135+9m},\mathbf{1})=3$ and $\rho(D_{135+9m})=\rho$, admitting an explicit $3$-dijoin packing $(J_1,J_2,J_3)$ realizing disjoint bases $(Q_1,Q_2,Q_3)$ of $M_1(D_{135+9m},\mathbf{1})$, such that for \emph{every} $i \in \{1,2,3\}$ and \emph{every} rounded $1$-factor $J$ with $\dc(J)=Q_i$, the undirected graph $D_{135+9m} \setminus J$ is disconnected.
+\end{theorem}
+
+\begin{proof}
+\emph{Base construction ($m=0$, $\rho=9$).} Take three isomorphic copies $C^{(0)}, C^{(1)}, C^{(2)}$ of $D_{37} \setminus \{t_6\}$, each on $36$ vertices with three dangling outgoing arcs from $(w_2^{(c)}, w_3^{(c)}, w_4^{(c)})$ ($c \in \{0,1,2\}$). In copy $C^{(c)}$, assign its active sources cyclically so that $\{w_0^{(c)}, w_1^{(c)}, w_2^{(c)}\} \subseteq Q_{c+1}$, while the three blocks $B_0^{(c)}, B_1^{(c)}, B_2^{(c)}$ place their $s_0$-vertices in $Q_{((c+1)\bmod 3)+1}$ and their $s_1$-vertices in $Q_{((c+2)\bmod 3)+1}$.
+
+Connect the nine dangling outgoing arcs to a $27$-vertex, $\mathbb{Z}_3$-symmetric, all-degree-$3$ planar hub $H_{\mathrm{hub}}$ with $12$ sources $\{r_c,v_c,u_c,z_c : c \in \mathbb{Z}_3\}$ and $15$ sinks $\{h_{c,0},h_{c,1},h_{c,2},p_c,q_c : c \in \mathbb{Z}_3\}$, having internal arcs
+\begin{align*}
+  &(r_c,h_{c,0}),\ (r_c,h_{c,1}),\ (r_c,p_c),\quad (v_c,h_{c,1}),\ (v_c,h_{c,2}),\ (v_c,p_c), \\
+  &(u_c,h_{c,2}),\ (u_c,h_{c+1,0}),\ (u_c,q_c),\quad (z_c,p_c),\ (z_c,q_c),\ (z_c,q_{c-1})
+\end{align*}
+for each $c \in \mathbb{Z}_3$, and attachment arcs $(w_2^{(c)}, h_{c,0}), (w_3^{(c)}, h_{c,1}), (w_4^{(c)}, h_{c,2})$. Call the resulting digraph $D_{135}$.
+
+Then $|S|=3\cdot 17 + 12 = 63$, $|T|=3\cdot 19 + 15 = 72$, $|V|=135$, and $|A|=3\cdot 60 + 36 = 216$, with $|Q_1|=|Q_2|=|Q_3|=9$ and $\rho=9$. Because $H_{\mathrm{hub}}$ with three external vertices contracting $C^{(0)}, C^{(1)}, C^{(2)}$ is simple, $3$-connected, and planar (explicit rotation system with $V=30, E=45, F=17, \chi=2$), gluing the three $3$-connected planar blocks $C^{(c)}$ along the matching cyclic triples $(w_2^{(c)},w_3^{(c)},w_4^{(c)}) \leftrightarrow (h_{c,0},h_{c,1},h_{c,2})$ produces a simple, $3$-vertex-connected, planar digraph ($V=135$, $E=216$, $F=83$, $\chi=2$). An explicit $\mathbb{Z}_3$-symmetric $3$-dijoin packing $(J_1,J_2,J_3)$ realizing $(Q_1,Q_2,Q_3)$ is verified deterministically in our script (confirming $\tau(D_{135},\mathbf{1})=3$).
+
+\emph{Inductive inflation ($m \ge 1$).} Recursively inflate the sink $t_3^{(0)}$ (and then internal sinks $U_{j-1}.t_3$) by $m$ copies of $U_{10}$, adding $+1$ active vertex to each of $Q_1,Q_2,Q_3$ per step while preserving simplicity, planarity, $3$-connectivity, $\tau=3$, and a $3$-dijoin packing.
+
+\emph{Disconnectedness for all $i \in \{1,2,3\}$.} Fix any $i \in \{1,2,3\}$ and let $c \coloneqq i-1 \in \{0,1,2\}$. Consider the $6$-vertex separator $W^{(c)} \coloneqq \{w_0^{(c)},\dots,w_5^{(c)}\} \subseteq Q_i \cup S_3 \cup T$. Deleting $W^{(c)}$ splits $D_{135+9m}$ into $c' = 7$ connected components: the three components replacing $t_3^{(c)}, t_4^{(c)}, t_5^{(c)}$ (containing $2m, 0, 0$ vertices of $Q_{\neq i}$ if $c=0$, or $0,0,0$ if $c \neq 0$, all even), the three blocks $B_0^{(c)}, B_1^{(c)}, B_2^{(c)}$ (each containing $2$ vertices of $Q_{\neq i}$, even), and the remaining component $R^{(c)}$ containing $H_{\mathrm{hub}}$ and the other two copies. Since $|Q_{\neq i}| = 2\rho$ is even and the first six components contain an even total number of vertices of $Q_{\neq i}$, the complement $R^{(c)}$ also contains an even number of vertices of $Q_{\neq i}$. As $7 > 6 = |W^{(c)}|$, Lemma~\ref{lem:handshaking} implies that $D_{135+9m} \setminus J$ is disconnected for every rounded $1$-factor $J$ with $\dc(J)=Q_i$.
+\end{proof}
+
+\section{The 2-Connected \texorpdfstring{$\rho=0$}{rho=0} Case and Remaining Open Frontier}
+
+Finally, we record the $2$-connected $\rho=0$ boundary case, showing that without $3$-connectivity Conjecture~8.4 already fails when $S_4 = \emptyset$ (where the basis partition $Q_1=Q_2=Q_3=\emptyset$ is unique).
+
+\begin{proposition}[$2$-Connected $\rho=0$ Counterexample $D_{26}$]\label{prop:d26}
+There exists an explicit $26$-vertex, $39$-arc simple, $2$-connected, planar, $3$-regular bipartite digraph $D_{26}$ with $\tau(D_{26},\mathbf{1})=3$, $\rho(D_{26})=0$, and an explicit $3$-dijoin packing, such that $D_{26} \setminus J$ is disconnected for every rounded $1$-factor $J$ (equivalently, every perfect matching $J$).
+\end{proposition}
+
+\begin{proof}
+Take three disjoint copies $B_0, B_1, B_2$ of the $3$-cube $Q_3$ with one edge $(s_0,t_0)$ deleted from its outer $4$-cycle, together with one extra source $x \in S$ and one extra sink $y \in T$, and add the six arcs $(x, B_k.t_0)$ and $(B_k.s_0, y)$ for $k \in \{0,1,2\}$. Then $D_{26}$ is simple, $2$-connected, planar ($V=26, E=39, F=15, \chi=2$), and $3$-regular bipartite (all arcs oriented $S \to T$). Every nonempty dicut $\delta^+(U)$ has size $3(|U \cap S| - |U \cap T|) \ge 3$, so $\tau(D_{26},\mathbf{1})=3$ and $D_{26}$ is a planar sink-regular $(3,4)$-bipartite digraph with $S_4 = \emptyset$ and unique $M_1$-basis partition $Q_1=Q_2=Q_3=\emptyset$. For any perfect matching $J$, $D_{26} \setminus J$ is a $2$-regular spanning subgraph; if it were connected, it would be a Hamiltonian cycle, which would have to traverse both boundary edges $(x, B_k.t_0)$ and $(B_k.s_0, y)$ of all three blocks $B_0,B_1,B_2$, forcing degree $3$ at $x$, a contradiction.
+\end{proof}
+
+\begin{remark}[Refined Barnette-Type Formulation]
+Theorems~\ref{thm:d37-family} and~\ref{thm:d135-family} rule out Conjecture~8.4 for a \emph{prescribed} $M_1$-basis partition $(Q_1,Q_2,Q_3)$, even when $D$ is simple, $3$-connected, planar, and admits a $3$-dijoin packing realizing $(Q_1,Q_2,Q_3)$. Note, however, that to deduce Woodall's Conjecture for $\tau=3$ on planar digraphs via~\cite[Theorem~8.5]{acz2023}, it would suffice to answer the strictly weaker \emph{existential-over-all-bases} question: \emph{Does every $3$-connected planar sink-regular $(3,4)$-bipartite digraph $D$ admit at least one basis $Q \in \mathcal{B}(M_1(D,\mathbf{1}))$ and a rounded $1$-factor $J$ with $\dc(J)=Q$ such that $D \setminus J$ is connected?} At $\rho=0$, this refined question coincides with Barnette's Conjecture~\cite{barnette1969}; at $\rho \ge 1$, it remains open.
+\end{remark}
+
+\section{Independent Verification Summary}
+
+The finite certificates are verified by the accompanying deterministic, zero-float Python standard-library script \texttt{verify.py}. The separate \texttt{independent.py} checks graph degrees, rotation systems, vertex deletions, parity separators and all 18 contracted gadget color cases by a second implementation. The infinite families follow from the proved substitution and parity arguments, not from finite testing. The draft and verification scripts were developed with AI assistance (Gemini and ChatGPT); the mathematical claims are separated from formalization, which is pending. The original source of Conjecture~8.4 is arXiv:2202.00392: no equivalent earlier 3-connected prescribed-basis construction was located in the targeted literature check; priority remains provisional.
+\begin{enumerate}
+  \item \textbf{$D_{26}$ (Proposition~\ref{prop:d26}):} verified $V=26, E=39, F=15$ ($\chi=2$), $2$-connected (not $3$-connected), exact $\tau=3$, explicit $3$-dijoin packing, and exhaustive enumeration of all $324$ perfect matchings ($0/324$ connected).
+  \item \textbf{$D_{37}$ (Theorem~\ref{thm:d37-family}, $\rho=3$):} verified $V=37, E=60, F=25$ ($\chi=2$), exact $3$-vertex-connectivity, exact $\tau=3$, explicit $3$-dijoin packing $(J_1,J_2,J_3)$, Proposition~\ref{prop:no-forced-arcs} alternating-cycle check on all $20$ arcs of $J_1$, Handshaking separator $(|W|=6, c=7)$, and exhaustive enumeration of all $3{,}888$ rounded $1$-factors with $\dc(J)=Q_1$ ($0/3{,}888$ connected).
+  \item \textbf{$U_{10}$-inflation family $D_{37+9m}$ ($m=1,2,3$; $\rho=4,5,6$):} verified $(V,E,F)$ equals $(46,75,31)$, $(55,90,37)$, and $(64,105,43)$ ($\chi=2$), exact $3$-vertex-connectivity, exact $\tau=3$, explicit $3$-dijoin packings, and Handshaking separator $(|W|=6, c=7)$.
+  \item \textbf{$D_{135}$ (Theorem~\ref{thm:d135-family}, $\rho=9$):} verified $V=135, E=216, F=83$ ($\chi=2$), exact $3$-vertex-connectivity, exact $\tau=3$, explicit $\mathbb{Z}_3$-symmetric $3$-dijoin packing $(J_1,J_2,J_3)$, Handshaking separator $(|W^{(i)}|=6, c=7)$ for all three $i \in \{1,2,3\}$, and $5$ connected components in $D_{135} \setminus J_i$ for each $i \in \{1,2,3\}$.
+  \item \textbf{$U_{10}$ universal $6$-permutation check (Table~\ref{tab:u10-colorings}):} verified all $6$ rows partition the $15$ internal arcs of $U_{10}$ with the prescribed degrees and make $U_{10}^* + (J_k^{\mathrm{full}})^{-1}$ strongly connected for all $k \in \{1,2,3\}$.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{acz2023}
+A.~Abdi, G.~Cornu\'ejols, and M.~Zlatin,
+\emph{On packing dijoins in digraphs and weighted digraphs},
+SIAM J.\ Discrete Math.\ \textbf{37} (2023), no.~4, 2417--2461;
+\texttt{arXiv:2202.00392}.
+
+\bibitem{barnette1969}
+D.~W.~Barnette,
+\emph{Conjecture~5},
+in: W.~T.~Tutte (ed.), \emph{Recent Progress in Combinatorics},
+Academic Press, New York, 1969, p.~343.
+
+\bibitem{cekss2016}
+M.~Chudnovsky, K.~Edwards, R.~Kim, A.~Scott, and P.~Seymour,
+\emph{Disjoint dijoins},
+J.\ Combin.\ Theory Ser.\ B \textbf{120} (2016), 18--35.
+
+\bibitem{adn2024}
+A.~Abdi, M.~Dalirrooyfard, and M.~Neuwohner,
+\emph{Strong orientation of a connected graph for a crossing family},
+\texttt{arXiv:2411.13202} (2024).
+
+\bibitem{woodall1976}
+D.~R.~Woodall,
+\emph{Menger and K\"onig systems},
+in: Y.~Alavi and D.~R.~Lick (eds.), \emph{Theory and Applications of Graphs},
+Lecture Notes in Math., vol.~642, Springer, Berlin, 1978, pp.~620--635.
+\end{thebibliography}
+
+\end{document}

@@ -1,6 +1,6 @@
 # Woodall's conjecture at τ=3, ρ=4 for binary 1-base matroids
 
-**Ximing Wang** · [Manuscript PDF](woodall_tau3_rho4_binary_consolidated_rev3.pdf) · [TeX](woodall_tau3_rho4_binary_consolidated_rev3.tex) · [provisional O.W.L. E / 77](RATING.md).
+**Ximing Wang** · [Manuscript PDF](woodall_tau3_rho4_binary_consolidated_rev3.pdf) · [TeX](woodall_tau3_rho4_binary_consolidated_rev3.tex) · [provisional O.W.L. E / 80](RATING.md).
 
 **Scope.** A sink-regular (3,4)-bipartite digraph with minimum dicut 3, discrepancy 4, and a binary 1-base matroid has three disjoint dijoins. Separately, the proof excludes every rank-four, 12-element, three-base-partitionable candidate for this 1-base matroid that has a contraction whose simplification is the Fano matroid, without a representability assumption. General Woodall and general nonbinary (τ,ρ)=(3,4) remain open.
 
@@ -41,3 +41,7 @@ All 1-base matroids under the ACZ sink-regular hypotheses lie in the stated latt
 ## Pairwise obstructions to ACZ Question 8.2 (R356)
 
 [PDF](acz-q82-obstructions/paper.pdf) · [TeX](acz-q82-obstructions/paper.tex) · [Extended exact replay](acz-q82-obstructions/verify_r356_acz_q82_all_tau_obstructions.py). For every τ≥3 there exist explicit simple sink-regular digraphs with τ disjoint dijoins and prescribed M0 or M1 basis partitions admitting no disjoint pair of realizing rounded 1-factors, even fractionally. Single-cut excess holds automatically at τ=3 but fails for every τ≥4 in M0, with M1 examples verified through 30. Given one witness at τ=3, residual Hakimi orientations exactly characterize the remaining pair; weighted length inequalities characterize fractional simultaneous realizability. Five verifier suites pass, parameter ranges extended through 30. Prior Eriksson prescribed-full-realizability obstructions credited; no full Q8.2 characterization or Woodall solution. Lean pending.
+
+## Planar prescribed-basis connected-complement conjecture (R358)
+
+[PDF](acz-conj84-planar-refutation/paper.pdf) · [TeX](acz-conj84-planar-refutation/paper.tex) · [independent replay](acz-conj84-planar-refutation/independent.py). Refutes ACZ Conjecture 8.4, even for simple 3-connected planar sink-regular (3,4)-bipartite digraphs with three disjoint rounded 1-factor dijoins (all discrepancy ρ≥3). The stronger simultaneous obstruction applies to all three bases of a prescribed partition when ρ≥9. The 37- and 135-vertex seed certificates and universal sink inflation are exact. It does not refute Woodall or Barnette or the unrestricted existential-over-all-bases variant. Original and independent replay pass; Lean pending, priority provisional.

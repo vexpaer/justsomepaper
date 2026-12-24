@@ -1,0 +1,217 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{xcolor}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black,pdftitle={Unconditional Exclusion of All Weight-2 Partial-Parity Q8 Subgroups at d = 195},pdfauthor={Ximing Wang}]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Gal}{\operatorname{Gal}}
+
+\title[Exclusion of All Weight-$2$ Partial-Parity $Q_8$ at $d = 195$]{Galois-Invariant Symplectic Fourier Descent on $\F_{13}^2$ and Unconditional Exclusion of All Weight-$2$ Partial-Parity $Q_8$ Subgroups at $d = 195$}
+
+\author{Ximing Wang}
+\address{South China University of Technology}
+\date{December 24, 2026}
+
+\begin{document}
+
+\begin{abstract}
+We prove unconditionally that no Weyl--Heisenberg (WH) SIC-POVM fiducial vector in dimension $d = 195 = 3 \cdot 5 \cdot 13 = 14^2 - 1$ can be stabilized (projectively) by any weight-$2$ partial-parity quaternion subgroup $Q_8 \le \SL(2,\Z/195\Z)$---that is, any subgroup $H \cong Q_8$ whose unique central involution $z = (z_3, z_5, z_{13})$ is nontrivial on exactly two of the three prime factors $\{3,5,13\}$, covering all three branches $65 \cdot 3$ ($z = (+I_3,-I_5,-I_{13})$), $39 \cdot 5$ ($z = (-I_3,+I_5,-I_{13})$), and $15 \cdot 13$ ($z = (-I_3,-I_5,+I_{13})$). Combined with the full-parity $Q_8$ exclusion of Wang (2026, E/87, R248), no $Q_8$ subgroup of $\SL(2,\Z/195\Z)$ whose central involution is nontrivial on two or more prime factors can stabilize a WH SIC-POVM fiducial at $d = 195$. On the $15 \cdot 13$ branch, the kernel of the character $H \to \{\pm I_{13}\}$ yields an order-$4$ element $(g_{15}, +I_{13})$ ruled out by the eigenspace rank bound $4 < 7 = \operatorname{rank}(\rho_{15})$. On both the $65 \cdot 3$ and $39 \cdot 5$ branches, anticommutativity on the opposite parity sector forces $|\psi\rangle \in \C^3 \otimes V_{65}^+$ (respectively $V_{39}^- \otimes \C^5$), which simultaneously (i) pins the $21$-orbit sign sum on $\F_{13}^2 \setminus \{0\}$ uniquely to $S_{13} = -5 \equiv 1 \pmod 3$ via exact parity-trace matching, and (ii) forces $\Tr(P_{13}\rho_{13}D_{13}(u)) \in \Q$ for all $u \in \F_{13}^2$. By $\Gal(\Q(\zeta_{13})/\Q)$-invariance of the symplectic Fourier transform on $\F_{13}^2$, the sign function $\sigma_{13}$ must be $\F_{13}^\times \cdot Q_8^{(13)}$-invariant; since $\F_{13}^\times \cdot Q_8^{(13)}$ partitions the $21$ free $Q_8^{(13)}$-orbits into $5$ super-orbits of sizes $\{3,3,3,6,6\}$, this forces $S_{13} \equiv 0 \pmod 3$, contradicting $S_{13} = -5$. Every step uses purely exact arithmetic in $\Q(\zeta_{13})$ with zero floating-point operations, zero interval arithmetic, and zero sign enumeration. Status: Unformalized.
+\end{abstract}
+
+\maketitle
+
+\noindent\textbf{Verification and Formalization Status.}
+Unformalized (no Lean~4 proof is claimed). All group-theoretic counts on $\SL(2,\F_3)$, $\SL(2,\F_5)$, $\SL(2,\F_{13})$, super-orbit decompositions, Diophantine parity-trace solutions, and exact $\Q(\zeta_{13})$ symplectic trace identities are certified by the standalone, self-AST-audited pure-Python exact script \texttt{verify\_round250.py} using only Python \texttt{int} and \texttt{fractions.Fraction} (zero floating-point operations, zero interval arithmetic, and zero third-party libraries), passing $3/3$ byte-identical runs. AI assistance was used in exploring the proof reduction and drafting the manuscript and verification script; the proof and exact outputs were independently reviewed with AI assistance.
+
+\section{Introduction and Main Result}
+
+\paragraph{Affine-lift convention.}
+For an actual projective Clifford stabilizer there is no nontrivial pure displacement: a displacement eigenvector would have an overlap of modulus one. Thus the affine lift of a finite two-subgroup is unique and its local translations form a cocycle. Over odd cyclic modules, the order of a two-group is invertible. Averaging its affine orbit of the origin gives a common fixed point, so one displacement conjugation simultaneously centers the whole group. The individual tensor factors can then be identified by the CRT and the unit rescaling of the Weyl momentum coordinates. All local parity identities are in these centered coordinates; arbitrary initial displacement lifts are included.
+
+In dimension $d = 195 = 3 \cdot 5 \cdot 13 = 14^2 - 1$, a Weyl--Heisenberg (WH) SIC-POVM fiducial vector $|\psi\rangle \in \C^{195}$ ($\|\psi\|=1$) satisfies
+\begin{equation}\label{eq:sic}
+|\langle \psi | D_{195}(v) | \psi \rangle|^2 = \frac{1}{196} = \frac{1}{14^2} \qquad \text{for all } v \in (\Z/195\Z)^2 \setminus \{0\}.
+\end{equation}
+Under the Chinese Remainder isomorphism $\SL(2,\Z/195\Z) \cong \SL(2,\F_3) \times \SL(2,\F_5) \times \SL(2,\F_{13})$, each prime factor has a unique conjugacy class of Sylow-$2$ subgroups isomorphic to $Q_8$ (since $|\SL(2,\F_p)| = 24, 120, 2184$ for $p = 3, 5, 13$), with unique involution $-I_p$. Consequently, any quaternion subgroup $H \cong Q_8 \le \SL(2,\Z/195\Z)$ is classified by the \emph{Hamming weight} (number of $-I_p$ coordinates) of its unique central involution $z = (z_3, z_5, z_{13}) \in \{\pm I_3\} \times \{\pm I_5\} \times \{\pm I_{13}\} \setminus \{(+I_3, +I_5, +I_{13})\}$.
+
+Weight-$3$ (full-parity, $z = (-I_3,-I_5,-I_{13})$) quaternion subgroups were unconditionally excluded in \cite{wangR248} via exact cyclotomic linear rigidity over $\Q(\zeta_{13})$. In this note we unconditionally exclude all three weight-$2$ partial-parity $Q_8$ branches.
+
+\begin{theorem}[Unconditional Exclusion of All Weight-\texorpdfstring{$2$}{2} Partial-Parity \texorpdfstring{$Q_8$}{Q8} Subgroups at \texorpdfstring{$d = 195$}{d = 195}]\label{thm:main}
+Let $d = 195 = 3 \cdot 5 \cdot 13$, and let $H \cong Q_8 \le \SL(2,\Z/195\Z)$ be any quaternion subgroup whose unique central involution $z = (z_3, z_5, z_{13})$ has exactly two coordinates equal to $-I_p$:
+\begin{enumerate}
+\item[(a)] the $65 \cdot 3$ branch: $z = (+I_3, -I_5, -I_{13})$;
+\item[(b)] the $39 \cdot 5$ branch: $z = (-I_3, +I_5, -I_{13})$;
+\item[(c)] the $15 \cdot 13$ branch: $z = (-I_3, -I_5, +I_{13})$.
+\end{enumerate}
+Then no WH SIC-POVM fiducial vector $|\psi\rangle \in \C^{195}$ can be stabilized (projectively) by $H$.
+\end{theorem}
+
+\begin{corollary}[Exclusion of All Weight-\texorpdfstring{$\ge 2$}{>= 2} \texorpdfstring{$Q_8$}{Q8} Subgroups at \texorpdfstring{$d = 195$}{d = 195}]\label{cor:wt23}
+Combining Theorem~\ref{thm:main} with \cite{wangR248}, no $Q_8$ subgroup of $\SL(2,\Z/195\Z)$ whose central involution is nontrivial on two or more prime factors can stabilize a WH SIC-POVM fiducial in dimension $195$.
+\end{corollary}
+
+\begin{remark}[Strict Scope Boundary]
+Theorem~\ref{thm:main} and Corollary~\ref{cor:wt23} exclude all weight-$2$ and weight-$3$ $Q_8$ subgroups of $\SL(2,\Z/195\Z)$. They do \emph{not} by themselves exclude weight-$1$ $Q_8$ subgroups whose central involution is nontrivial on only one prime factor when the induced $\pm I$ characters on the other two factors have distinct kernels; a later paragraph excludes the active factors $3$ and $5$, leaving active factor $13$ (such as $\langle (-I_3,+I_5,g_1^{(13)}), (+I_3,-I_5,g_2^{(13)})\rangle$), nor do they claim full Sylow-$2$ abelianity at $d = 195$. (Weight-$1$ $Q_8$ subgroups whose two $\pm I$ characters coincide or include a trivial character contain a pure-local order-$4$ element with $I$ on both complementary factors and are already excluded by \cite{wangE82}.)
+\end{remark}
+
+\section{Structure of Weight-\texorpdfstring{$2$}{2} \texorpdfstring{$Q_8$}{Q8} Subgroups and Branch \texorpdfstring{$15 \cdot 13$}{15 * 13}}
+
+\begin{lemma}[Projections of Weight-\texorpdfstring{$2$}{2} \texorpdfstring{$Q_8$}{Q8} Subgroups]\label{lem:proj}
+Let $H \cong Q_8 \le \SL(2,\F_3) \times \SL(2,\F_5) \times \SL(2,\F_{13})$ have central involution $z = (z_3, z_5, z_{13})$.
+\begin{enumerate}
+\item On every prime factor $p$ with $z_p = -I_p$, the projection $\phi_p \colon H \to \SL(2,\F_p)$ is injective onto a Sylow-$2$ subgroup $Q_8^{(p)} \le \SL(2,\F_p)$.
+\item On every prime factor $q$ with $z_q = +I_q$, the projection $\phi_q \colon H \to \SL(2,\F_q)$ has image contained in $\{+I_q, -I_q\}$; in particular, $\phi_q(H)$ acts on $\C^q$ by commuting operators in $\{I_q, P_q\}$, and $\ker(\phi_q)$ has index $1$ or $2$ in $H$ and therefore contains an element of order $4$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $z$ is the unique involution of $Q_8$, any homomorphism $\phi_p$ with $\phi_p(z) = -I_p \neq I_p$ has trivial kernel and is injective onto a subgroup of order $8$ (a Sylow-$2$ subgroup $Q_8^{(p)}$). Conversely, if $\phi_q(z) = I_q$, then $\phi_q$ factors through $H/\langle z \rangle \cong V_4$, so every element in $\im(\phi_q)$ has order dividing $2$. Because $-I_q$ is the unique involution in $\SL(2,\F_q)$, we have $\im(\phi_q) \le \{+I_q, -I_q\}$. Thus $[H : \ker(\phi_q)] \in \{1,2\}$, so $\ker(\phi_q)$ is isomorphic to $Q_8$ or $C_4$ and always contains an element of order $4$.
+\end{proof}
+
+\begin{proposition}[Exclusion of Branch (c): \texorpdfstring{$15 \cdot 13$}{15 * 13}]\label{prop:15-13}
+No WH SIC-POVM fiducial $|\psi\rangle \in \C^{195}$ can be stabilized by a $Q_8$ subgroup with central involution $z = (-I_3, -I_5, +I_{13})$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:proj}, $\ker(\phi_{13})$ contains an order-$4$ element $(g_{15}, +I_{13}) \in H$, where $g_{15} = (g_3, g_5)$ has $\operatorname{ord}(g_3) = \operatorname{ord}(g_5) = 4$. Thus $|\psi\rangle$ is an eigenvector of $U_{g_{15}} \otimes I_{13}$, which forces $\im(\rho_{15})$ to lie inside a single eigenspace of $U_{g_{15}} = U_{g_3} \otimes U_{g_5}$ on $\C^{15}$. Normalized by $U_{g_p}^2 = P_p$, the eigenvalues of $U_{g_3}$ on $\C^3$ are $\{+1,-1,-i\}$ (multiplicities $1,1,1$) and those of $U_{g_5}$ on $\C^5$ are $\{+1,+1,-1,+i,-i\}$ (multiplicities $2,1,1,1$). Their tensor product $U_{g_{15}}$ on $\C^{15}$ has eigenspace multiplicities $(4,3,4,4)$ for $\{+1,+i,-1,-i\}$ (certified in \texttt{verify\_round250.py}), so the maximum eigenspace dimension is $4$. On the other hand, by \eqref{eq:sic},
+\[
+\Tr(\rho_{15}^2) = \frac{1}{15}\left(1 + \frac{15^2 - 1}{196}\right) = \frac{1}{15} \cdot \frac{15}{7} = \frac{1}{7},
+\]
+so $\operatorname{rank}(\rho_{15}) \ge 7 > 4$, a contradiction.
+\end{proof}
+
+\section{Galois-Invariant Symplectic Fourier Descent on \texorpdfstring{$\F_{13}^2$}{F13 x F13}}
+
+We now establish the universal cyclotomic obstruction that simultaneously eliminates both the $65 \cdot 3$ and $39 \cdot 5$ branches. Let $\langle u, v \rangle := u_0 v_1 - u_1 v_0 \in \F_{13}$ be the standard symplectic form on $\F_{13}^2$.
+
+\begin{lemma}[Mod-\texorpdfstring{$3$}{3} Galois Descent Theorem on \texorpdfstring{$\F_{13}^2$}{F13 x F13}]\label{lem:galois-descent}
+Let $\rho_{13}$ be any $Q_8^{(13)}$-invariant density matrix on $\C^{13}$ satisfying:
+\begin{enumerate}
+\item $\Tr(\rho_{13} D_{13}(v)) = \frac{\sigma_{13}(v)}{14}$ with $\sigma_{13}(v) \in \{\pm 1\}$ for all $v \in \F_{13}^2 \setminus \{0\}$ (necessarily constant on each of the $21$ free $Q_8^{(13)}$-orbits of size $8$); and
+\item $\Tr(P_{13}\rho_{13} D_{13}(u)) \in \Q$ for all $u \in \F_{13}^2$.
+\end{enumerate}
+Then $\sigma_{13}$ is constant on every $\F_{13}^\times \cdot Q_8^{(13)}$-orbit on $\F_{13}^2 \setminus \{0\}$, and the $21$-orbit sign sum $S_{13} := \sum_{i=1}^{21} \sigma_{13}^{(i)}$ satisfies
+\begin{equation}\label{eq:mod3}
+S_{13} \equiv 0 \pmod{3}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $c(0) := 1$ and $c(v) := \frac{\sigma_{13}(v)}{14} \in \Q$ for $v \neq 0$, so that $\rho_{13} = \frac{1}{13}\sum_{v \in \F_{13}^2} c(v) D_{13}(v)^\dagger$. For any $u, v \in \F_{13}^2$, the Weyl--Heisenberg commutation relation $D_{13}(u) D_{13}(v)^\dagger = \zeta_{13}^{7\langle u,v\rangle} D_{13}(u - v)$ (where $7 \equiv 2^{-1} \pmod{13}$) and $\Tr(P_{13} D_{13}(w)) = 1$ give the exact identity
+\[
+\Tr\!\bigl(P_{13} D_{13}(u) D_{13}(v)^\dagger\bigr) = \zeta_{13}^{7\langle u, v\rangle}
+\]
+(certified in $\Q(\zeta_{13})$ by \texttt{verify\_round250.py}). Therefore, for every $u \in \F_{13}^2$,
+\[
+\widehat{c}(u) := 13\,\Tr(P_{13}\rho_{13} D_{13}(u)) = \sum_{v \in \F_{13}^2} c(v)\,\zeta_{13}^{-7\langle u, v\rangle} \in \Q.
+\]
+For any $a \in \F_{13}^\times$, let $\tau_a \in \Gal(\Q(\zeta_{13})/\Q)$ be the Galois automorphism sending $\zeta_{13} \mapsto \zeta_{13}^a$. Since $c(v) \in \Q$ and $\widehat{c}(u) \in \Q$, applying $\tau_a$ fixes both $c(v)$ and $\widehat{c}(u)$, yielding
+\[
+\widehat{c}(u) = \tau_a(\widehat{c}(u)) = \sum_{v \in \F_{13}^2} c(v)\,\zeta_{13}^{-7\langle au, v\rangle} = \widehat{c}(au) \qquad \text{for all } u \in \F_{13}^2,\; a \in \F_{13}^\times.
+\]
+By Fourier inversion on $\F_{13}^2$, $c(a^{-1} v) = c(v)$, so $\sigma_{13}(av) = \sigma_{13}(v)$ for all $a \in \F_{13}^\times$ and all $v \in \F_{13}^2 \setminus \{0\}$. Thus $\sigma_{13}$ is invariant under the full group $\F_{13}^\times \cdot Q_8^{(13)}$ acting on $\F_{13}^2 \setminus \{0\}$.
+
+Direct exact orbit enumeration (\texttt{verify\_round250.py}) confirms that $\F_{13}^\times \cdot Q_8^{(13)}$ partitions the $21$ free $Q_8^{(13)}$-orbits into $5$ super-orbits consisting of $\{3, 3, 3, 6, 6\}$ $Q_8^{(13)}$-orbits (corresponding to the $5$ orbits of $Q_8^{(13)}/\{\pm I_{13}\} \cong V_4$ of sizes $\{2,2,2,4,4\}$ on the $14$ projective lines of $\mathbb{P}^1(\F_{13})$, since each line of size $12$ and $Q_8^{(13)}$-orbit of size $8$ meet in an orbit of size $24 = 3 \cdot 8$ or $48 = 6 \cdot 8$). Because every super-orbit size is divisible by $3$, the sum $S_{13} = \sum_{i=1}^{21} \sigma_{13}^{(i)}$ is a multiple of $3$.
+\end{proof}
+
+\section{Proof of \texorpdfstring{Theorem~\ref{thm:main}}{Theorem 1.1} on Branches \texorpdfstring{$65 \cdot 3$}{65 * 3} and \texorpdfstring{$39 \cdot 5$}{39 * 5}}
+
+Recall from \cite{wangR248} the commutation behavior of the normalized metaplectic lifts $U_1^{(p)}, U_2^{(p)}$ of generators of $Q_8^{(p)}$ on $V_p^\pm$:
+\begin{itemize}
+\item On $V_3^+$ ($\dim 2$): $U_1^{(3)}, U_2^{(3)}$ anticommute; on $V_3^-$ ($\dim 1$): they commute.
+\item On $V_5^+$ ($\dim 3$) and $V_{13}^+$ ($\dim 7$): $U_1^{(p)}, U_2^{(p)}$ commute; on $V_5^-$ ($\dim 2$) and $V_{13}^-$ ($\dim 6$): they anticommute.
+\end{itemize}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Branch (c) ($15 \cdot 13$) is proved in Proposition~\ref{prop:15-13}. We treat branches (a) and (b) in turn.
+
+\medskip
+\noindent\textbf{Branch (a): $65 \cdot 3$, $z = (+I_3, -I_5, -I_{13}) = (+I_3, -I_{65})$.}
+Since $z$ stabilizes $|\psi\rangle$, we have $|\psi\rangle \in \C^3 \otimes V_{65}^\epsilon$ ($\epsilon \in \{+,-\}$). On $V_{65}^- = (V_5^+ \otimes V_{13}^-) \oplus (V_5^- \otimes V_{13}^+)$, exactly one tensor factor anticommutes, so $U_1^{(65)}, U_2^{(65)}$ anticommute on $V_{65}^-$, whereas by Lemma~\ref{lem:proj} $U_1^{(3)}, U_2^{(3)} \in \{I_3, P_3\}$ commute on $\C^3$. Because two anticommuting unitaries share no common eigenvector, $|\psi\rangle \notin \C^3 \otimes V_{65}^-$. Hence
+\[
+|\psi\rangle \in \C^3 \otimes V_{65}^+ = \C^3 \otimes \bigl((V_5^+ \otimes V_{13}^+) \oplus (V_5^- \otimes V_{13}^-)\bigr).
+\]
+Consequently, $\Tr(\rho_5 P_5^+) = \Tr(\rho_{13} P_{13}^+)$, which is equivalent to $\Tr(\rho_5 P_5) = \Tr(\rho_{13} P_{13})$. Since $z = (+I_3, -I_5, -I_{13})$ reverses signs on both $\F_5^2$ and $\F_{13}^2$, the traces $\Tr(\rho_5 D_5(u_5)) = \frac{\sigma_5(u_5)}{14}$ and $\Tr(\rho_{13} D_{13}(u)) = \frac{\sigma_{13}(u)}{14}$ are real and constant on the $3$ free $Q_8^{(5)}$-orbits and $21$ free $Q_8^{(13)}$-orbits of size $8$, respectively. Expanding $P_p = \frac{1}{p}\sum_{u} D_p(u)$ yields
+\[
+\frac{7 + 4S_5}{35} = \Tr(\rho_5 P_5) = \Tr(\rho_{13} P_{13}) = \frac{7 + 4S_{13}}{91},
+\]
+where $S_5 \in \{-3,-1,+1,+3\}$ and $S_{13} \in \{-21,-19,\dots,+21\}$. Clearing denominators gives $14 + 13S_5 = 5S_{13}$, whose unique solution over $S_5 \in \{-3,-1,+1,+3\}$ is $S_5 = -3$ and $S_{13} = -5$ (giving $\Tr(\rho_{13}P_{13}) = -\frac{1}{7}$).
+
+Furthermore, because $|\psi\rangle \in \C^3 \otimes \bigl((V_5^+ \otimes V_{13}^+) \oplus (V_5^- \otimes V_{13}^-)\bigr)$, contracting $|\psi\rangle\langle\psi|$ against $I_3 \otimes P_5^+ \otimes I_{13}$ isolates $P_{13}^+ \rho_{13} P_{13}^+$. Since $P_5^+ = \frac{3}{5}I_5 + \frac{1}{10}\sum_{u_5 \neq 0} D_5(u_5)$ and $z = (+I_3, -I_5, -I_{13})$ makes every $\langle\psi|I_3 \otimes D_5(u_5) \otimes D_{13}(u)|\psi\rangle \in \{\pm\frac{1}{14}\} \subset \Q$, we have $\Tr(P_{13}^+ \rho_{13} D_{13}(u)) \in \Q$, and hence $\Tr(P_{13}\rho_{13} D_{13}(u)) = 2\Tr(P_{13}^+ \rho_{13} D_{13}(u)) - \Tr(\rho_{13} D_{13}(u)) \in \Q$ for all $u \in \F_{13}^2$. By Lemma~\ref{lem:galois-descent}, $S_{13} \equiv 0 \pmod 3$, contradicting $S_{13} = -5 \equiv 1 \pmod 3$.
+
+\medskip
+\noindent\textbf{Branch (b): $39 \cdot 5$, $z = (-I_3, +I_5, -I_{13}) = (-I_{39}, +I_5)$.}
+By the same anticommutativity argument, $U_1^{(39)}, U_2^{(39)}$ anticommute on $V_{39}^+ = (V_3^+ \otimes V_{13}^+) \oplus (V_3^- \otimes V_{13}^-)$ while $U_1^{(5)}, U_2^{(5)} \in \{I_5, P_5\}$ commute on $\C^5$, forcing
+\[
+|\psi\rangle \in V_{39}^- \otimes \C^5 = \bigl((V_3^+ \otimes V_{13}^-) \oplus (V_3^- \otimes V_{13}^+)\bigr) \otimes \C^5.
+\]
+Hence $\Tr(\rho_3 P_3^+) = \Tr(\rho_{13} P_{13}^-)$, i.e.\ $\Tr(\rho_3 P_3) = -\Tr(\rho_{13} P_{13})$. Since $Q_8^{(3)}$ acts transitively on $\F_3^2 \setminus \{0\}$ ($1$ orbit of size $8$), $\Tr(\rho_3 P_3) = \frac{7 + 4S_3}{21}$ with $S_3 \in \{-1, +1\}$. Equating $\frac{7 + 4S_3}{21} = -\frac{7 + 4S_{13}}{91}$ rules out $S_3 = +1$ ($S_{13} = -\frac{41}{3} \notin \Z$) and uniquely forces $S_3 = -1$ and $S_{13} = -5$.
+
+Projecting $|\psi\rangle\langle\psi|$ onto $P_3^- \otimes I_5 \otimes I_{13}$ again isolates $P_{13}^+ \rho_{13} P_{13}^+$. Using $P_3^- = \frac{1}{3}I_3 - \frac{1}{6}\sum_{u_3 \neq 0} D_3(u_3)$ and the fact that $z = (-I_3, +I_5, -I_{13})$ forces $\langle\psi|D_3(u_3) \otimes I_5 \otimes D_{13}(u)|\psi\rangle \in \{\pm\frac{1}{14}\} \subset \Q$, we again obtain $\Tr(P_{13}\rho_{13} D_{13}(u)) \in \Q$ for all $u \in \F_{13}^2$. By Lemma~\ref{lem:galois-descent}, $S_{13} \equiv 0 \pmod 3$, contradicting $S_{13} = -5 \equiv 1 \pmod 3$.
+\end{proof}
+
+
+\paragraph{Additional weight-one branches.}
+If the central involution of a quaternion subgroup is nontrivial solely on the factor $p=3$ or $p=5$, the other two projected images consist of scalar signs and their local metaplectic operators commute. On the active factor the two generators anticommute on $V_3^+$ or $V_5^-$, respectively, so any common eigenvector is supported on $V_3^-$ or $V_5^+$. The corresponding marginal support dimension is at most one or three. However the exact SIC marginal purity is $(p+195/p)/196$, so the rank is at least $\lceil 196/(p+195/p)\rceil$, respectively three or five. This excludes these two weight-one branches regardless of the inactive characters. The remaining weight-one branch at $p=13$ with distinct inactive sign characters is not excluded.
+
+\begin{table}[ht]
+\centering
+\caption{Exact certification summary (\texttt{verify\_round250.py}, $3/3$ byte-identical runs).}
+\label{tab:cert}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Quantity / Identity & Certified Exact Value \\
+\midrule
+$|\SL(2,\F_p)|$ ($p = 3, 5, 13$) & $24, 120, 2184$ (unique Sylow-$2$ $Q_8$ class in each factor) \\
+Free $Q_8^{(p)}$-orbits on $\F_p^2 \setminus \{0\}$ & $(1, 3, 21)$ orbits of size $8$ \\
+$\F_{13}^\times \cdot Q_8^{(13)}$ super-orbits on $21$ orbits & $5$ super-orbits of sizes $\{3,3,3,6,6\}$ (all $\equiv 0 \pmod 3$) \\
+Branch $65 \cdot 3$ parity-trace matching & Unique solution $S_5 = -3$, $S_{13} = -5 \not\equiv 0 \pmod 3$ \\
+Branch $39 \cdot 5$ parity-trace matching & Unique solution $S_3 = -1$, $S_{13} = -5 \not\equiv 0 \pmod 3$ \\
+Symplectic trace identity in $\Q(\zeta_{13})$ & $\Tr(P_{13}D_{13}(u)D_{13}(v)^\dagger) = \zeta_{13}^{7\langle u,v\rangle}$ \\
+Branch $15 \cdot 13$ eigenspace rank bound & $\max\dim\text{eigenspace}(U_{g_{15}}) = 4 < 7 = \operatorname{rank}(\rho_{15})$ \\
+Self-AST audit & $0$ forbidden imports, $0$ float/complex calls or literals \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+{\raggedright
+\begin{thebibliography}{9}
+
+\bibitem{wangE82}
+X.~Wang, \emph{Klein-Four Rigidity and Pure-Local Order-$4$ Exclusion for Weyl--Heisenberg SIC-POVMs} (E/82), pinned commit \texttt{dd6b4c53}, \url{https://github.com/vexpaer/justsomepaper/tree/dd6b4c53ace101dac5f34b87def2bd820050d820/papers/wh29-order15-fusion-frames/klein-four-rigidity}.
+
+\bibitem{wangE86}
+X.~Wang, \emph{Cyclotomic Parity Purity and $\mathrm{GL}_2$-Galois Invariance for Weyl--Heisenberg SIC-POVMs} (E/86), pinned commit \texttt{feb2a1c1}, \url{https://github.com/vexpaer/justsomepaper/tree/feb2a1c1c50cdc9c6e42ca4dbaa8d4a2f0b074a1/papers/wh29-order15-fusion-frames/cyclotomic-parity-purity}.
+
+\bibitem{wangR248}
+X.~Wang, \emph{$P_3^-$ Rank-$3$ Projector Reduction, Exact Cyclotomic Linear Rigidity over $\Q(\zeta_{13})$, and Unconditional Exclusion of All Full-Parity $Q_8$ Subgroups at $d = 195$} (E/87, R248), pinned commit \texttt{953fa14b}, \url{https://github.com/vexpaer/justsomepaper/commit/953fa14bda775c25eba2b5b6bde51dfc943e9488}.
+
+\end{thebibliography}
+}
+
+
+\paragraph{Priority and scope.}
+We credit the established Weyl--Heisenberg Clifford representation, known SIC marginal purity and aligned-SIC parity/entanglement constructions (Appleby et al., arXiv:1707.09911), previous R241--R248 restrictions, and the stabilizer cyclicity discussion in Appleby, Flammia and Kopp, arXiv:2501.03970. The present exclusions are for the specified stabilizer subgroups and do not assert SIC existence or general stabilizer cyclicity. No independent global-priority certification or Lean formalization is claimed.
+\end{document}

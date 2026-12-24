@@ -74,3 +74,8 @@ Novelty is limited to the certified order-15 branch and exact stabilizer plus th
 ## Exact full-parity quaternion exclusion at d=195 (R248)
 
 [PDF](quaternion-exclusion-d195/paper.pdf) · [TeX](quaternion-exclusion-d195/paper.tex) · [verifier](quaternion-exclusion-d195/verify_round248.py). Reviewed Gemini1 R248. R244 supplies d195 Q8 parity-pure maximal entanglement; canonical rank-three projector reduction and exact cyclotomic linear elimination in Q(zeta13) contradict Parseval (9/4 vs 15/4), 231 equations rank21. Full-parity Q8 excluded, not partial-parity Q8 or all Sylow two-subgroups. Exact script independently rerun. Prior R244/R246 and arXiv:1707.09911 credited. No global priority certification; Lean pending.
+
+## Cyclotomic order-eight, partial quaternion, and odd-square sublattice exclusions (R249–R251)
+
+[Order-four ceiling at d=35](order-eight-exclusion-d35/paper.pdf) · [Partial-parity Q8 at d=195](partial-quaternion-d195/paper.pdf) · [Odd-square sublattice rigidity and d=63](odd-square-sublattice/paper.pdf) · [independent divisor replay](odd-square-sublattice/verify_independent_family.py). R249 excludes C8 and C4×C2 at d35, hence every 2-subgroup has order≤4; R250 excludes all weight-two Q8 and extends to weight-one active factors 3,5 (active 13 remains). R251 excludes negative parity in the joint CRT parity sectors for d=q²(q²−2) whenever q has a prime divisor ≡3 mod4, including q=9; every 2-subgroup at d63 is abelian order≤8. Explicit affine centering and corrected polynomial/Fourier signs, exact original scripts rerun and 1870 independent divisor identities. Prior R241 quaternion restriction credited, not full cyclicity or SIC existence. E/87 retained; Lean pending.
+

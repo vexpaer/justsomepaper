@@ -1,0 +1,70 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=.86in]{geometry}
+\usepackage[hidelinks,pdfauthor={Ximing Wang}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{A Sharp Six-Vertex Weighted Path Bound and Completion of the Sixth-Order Tight-Frame Sampling Comparison}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A symmetric loop-free six-vertex matrix with entries in $[0,1]$ and row sum two has weighted ordered Hamiltonian-path sum at most $12$, sharply attained by a six-cycle. A direct partition of each path into two triples suffices. Applied to squared overlaps of six complex qubit unit vectors forming a tight frame, this closes the last sixth-order unit-norm tight-frame case. The same argument improves the seven-vector bound to $7875/64$. Earlier results cover the remaining dimensions and lengths; arbitrary PSD higher orders and the unsquared comparison remain unresolved.
+\end{abstract}
+\section{Weighted simple paths}
+For a symmetric matrix $C$ of order $n\ge6$, with $C_{ii}=0$, $0\le C_{ij}\le1$ and constant row sum $L$, define
+\[
+S_6(C)=\sum_{i_1,\ldots,i_6\ \mathrm{distinct}}\prod_{h=1}^5 C_{i_h i_{h+1}}.
+\]
+\begin{theorem}
+One has
+\[
+S_6(C)\le \binom{n-4}{2}\frac{nL^3}{4}
+\begin{cases}
+L^2/4,&0\le L\le2,\\
+L-1,&L\ge2.
+\end{cases}
+\]
+At $n=6,L=2$ the sharp maximum is $12$, attained precisely by the unit-weight six-cycle up to relabeling.
+\end{theorem}
+\begin{proof}
+For a triple $P=\{i,a,b\}$ let
+$v_P(i)=C_{ab}(C_{ia}+C_{ib})$, the total weight of its two ordered three-vertex paths ending at $i$, also the total for paths starting at $i$. Every ordered six-vertex path decomposes uniquely into an ordered pair of disjoint triples $P,Q$ and a connecting edge $ij$:
+\[
+S_6=\sum_{\substack{|P|=|Q|=3\\P\cap Q=\varnothing}}
+\sum_{i\in P,j\in Q} C_{ij}v_P(i)v_Q(j).
+\]
+Apply $2uv\le u^2+v^2$ and exchange the roles of $P,Q$ in the second summand. For fixed $P$, $i\in P$ and $j\notin P$, the number of allowed $Q$ containing $j$ is $\binom{n-4}{2}$. Hence
+\[
+S_6\le \binom{n-4}{2}\sum_{|P|=3}\sum_{i\in P}v_P(i)^2
+\left(L-\sum_{j\in P}C_{ij}\right).
+\]
+Regroup by the unordered edge $\{a,b\}$ opposite the designated endpoint $i$, with $x=C_{ab}$ and $q_i=C_{ia}+C_{ib}$. The right side becomes
+\[
+\binom{n-4}{2}\sum_{a<b}x^2\sum_{i\ne a,b}q_i^2(L-q_i).
+\]
+Here $0\le q_i\le L$, $q_i(L-q_i)\le L^2/4$, and $\sum_{i\ne a,b}q_i=2(L-x)$ by regularity. Thus
+\[
+S_6\le \binom{n-4}{2}\frac{L^2}{2}\sum_{a<b}x^2(L-x).
+\]
+Finally $x\le\min(1,L)$, and maximizing $x(L-x)$ on this interval gives exactly the two cases in the theorem. Since $\sum_{a<b}x=nL/2$, substitution finishes the general bound, including $L=0$.
+
+When $n=6,L=2$, it reduces to $S_6\le12$. Equality requires $x(2-x)=1$ for every positive edge weight, so each positive edge has weight one. The support is a simple 2-regular graph on six vertices: either a six-cycle or two disjoint triangles. The latter has $S_6=0$; the former has the twelve ordered Hamiltonian paths of weight one (choose the deleted edge and orientation), attaining equality.
+\end{proof}
+\section{Tight-frame consequence}
+For unit vectors $u_i\in\mathbb C^d$ satisfying $\sum_i u_i u_i^*= (n/d)I$, put $A_i=u_i u_i^*$ and $B_{ij}=|\langle u_i,u_j\rangle|^2$. The rank-one product identity is
+\[
+\|A_{i_1}\cdots A_{i_6}\|_F^2=\prod_{h=1}^5 B_{i_h i_{h+1}}.
+\]
+The rows of $B$ sum to $n/d$, so the with-replacement sum equals $n(n/d)^5$ and the distinct sum equals $S_6(B-I)$. The desired inequality between the normalized squared-Frobenius averages is therefore precisely $S_6\le(n)_6/d^5$, where $(n)_6=n(n-1)\cdots(n-5)$.
+\begin{corollary}
+For $d=2$ and $n=6$, $S_6<12<45/2$. For $d=2$ and $n=7$, $S_6\le7875/64<315/2$. Combined with the previous backtracking and length-at-least-eight results, the order-six squared-Frobenius comparison holds for every complex unit-norm tight frame in every admissible dimension and length.
+\end{corollary}
+\begin{proof}
+In dimension two $C=B-I$ has row sum $n/2-1$. The theorem gives $12$ at $n=6$ and $\binom{3}{2}(7/4)(5/2)^3(3/2)=7875/64$ at $n=7$. In a Gram overlap matrix an entry $B_{ab}=1$ means equality of the projective rays, which is a transitive relation. A six-cycle of unit edges and zero chords cannot arise. Thus the sharp matrix-class equality is impossible for the six-vector frame and the strict inequality follows. The target values are $6!/32=45/2$ and $7!/32=315/2$, respectively. The prior \href{https://github.com/vexpaer/justsomepaper/tree/400f98c55cb8a5cfa3b338b94981a1509bca4a81/papers/duchi-m4-frobenius-all-dimensions/backtracking-losses}{backtracking theorem} handles dimension at least three, the \href{https://github.com/vexpaer/justsomepaper/tree/400f98c55cb8a5cfa3b338b94981a1509bca4a81/papers/duchi-m4-frobenius-all-dimensions/order-six-tight-frames}{previous sixth-order theorem} handles qubit $n\ge8$, and dimension one is trivial. These cover all remaining cases.
+\end{proof}
+\paragraph{Independent verification and scope.}
+The accompanying \texttt{verify.py} checks the exact triple decomposition, arithmetic--geometric-mean regrouping and rational bound on 431 scaled integer matrices (14,350,320 ordered sextuples), including the sharp six-cycle. These tests corroborate, but are not needed for, the proof. We credit Recht and R\'e's \href{https://proceedings.mlr.press/v23/recht12/recht12.pdf}{COLT 2012 sampling conjectures} and the prior backtracking and seven-vector moment estimates in this project. A targeted search did not locate the exact sharp six-vertex bound; priority remains provisional. The squared Frobenius norm inside the expectation differs from the unsquared norm or norm outside expectation; the present result does not solve the general higher-order PSD or unsquared conjecture. Unformalized; no Lean CI or external acceptance claimed. AI assistance was used in proof exploration and independent testing.
+\end{document}

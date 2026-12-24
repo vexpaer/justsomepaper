@@ -2,7 +2,7 @@
 
 **Author:** Ximing Wang  
 **Status:** Provisional original research preprint (`paper.tex`, `pdflatex` 0 errors); **未形式化 (not formalized in Lean 4; no CI badge)**.  
-**O.W.L. Rating:** 🐈 **E** (provisional 86) — see [RATING.md](RATING.md).
+**O.W.L. Rating:** 🐈 **E** (provisional 87) — see [RATING.md](RATING.md).
 
 ## Main Results
 
@@ -63,4 +63,8 @@ Requires only `sympy` and `numpy` (zero external solver or data files). The orig
 
 ## Order six: the seven-vector qubit case (December 25)
 
-[PDF](order-six-seven-vector/paper.pdf) · [TeX](order-six-seven-vector/paper.tex) · [continuous moment certificate](order-six-seven-vector/verify_seven.js) · [independent path identity replay](order-six-seven-vector/verify_identities.js). Exact five-position partition-lattice formula, tighter trace and weighted-triangle moment bounds, and 32,768 outward rational boxes prove $S_6<145<157.5$ for every complex qubit unit-norm tight frame with seven vectors. The independent replay checks 9 quotient patterns, 214 integer matrices, and 1,239,840 simple paths. The only remaining unit-norm tight-frame case at order six is dimension two, length six; general PSD higher orders and the unsquared norm are not resolved. No Lean formalization.
+[PDF](order-six-seven-vector/paper.pdf) · [TeX](order-six-seven-vector/paper.tex) · [continuous moment certificate](order-six-seven-vector/verify_seven.js) · [independent path identity replay](order-six-seven-vector/verify_identities.js). Exact five-position partition-lattice formula, tighter trace and weighted-triangle moment bounds, and 32,768 outward rational boxes prove $S_6<145<157.5$ for every complex qubit unit-norm tight frame with seven vectors. The independent replay checks 9 quotient patterns, 214 integer matrices, and 1,239,840 simple paths. At this stage the only remaining unit-norm tight-frame case at order six was dimension two, length six; general PSD higher orders and the unsquared norm are not resolved. No Lean formalization.
+
+## Complete order-six tight-frame sampling (December 25)
+
+[PDF](order-six-triple-partition/paper.pdf) · [TeX](order-six-triple-partition/paper.tex) · [exact replay](order-six-triple-partition/verify.py). A direct triple-partition bound applies to every symmetric zero-diagonal weighted regular matrix with entries in [0,1]. Sharp six-vertex row-sum-two bound S6≤12, equality precisely the unit six-cycle; qubit overlap matrices cannot attain it. Thus the last qubit n=6 case satisfies S6<12<22.5, and n=7 improves to 7875/64. Together with prior supplements this proves the squared-Frobenius order-six comparison for **all complex unit-norm tight frames**. General PSD higher orders and unsquared comparison remain open. 431 exact scaled matrices, 14,350,320 ordered sextuples; Lean pending.

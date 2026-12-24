@@ -1,9 +1,9 @@
 # O.W.L. reassessment — 2026-12-18
 
-**Current:** 🐈 **E** / 86 (provisional; see latest reassessment)  
+**Current:** 🐈 **E** / 87 (provisional; see latest reassessment)  
 **Previous O / 92:** preserved in [prior ratings](https://github.com/vexpaer/justsomepaper/blob/b60e36a8a1ba1f7c804b40eb4677d824600dfaf5/ratings.json).
 
-Current component scores (difficulty / originality / importance / reach / history / method): **22 / 22 / 15 / 14 / 8 / 5**.
+Current component scores (difficulty / originality / importance / reach / history / method): **22 / 22 / 15 / 15 / 8 / 5**.
 
 The dimension-free order-four theorem remains the main contribution. The all-order local neighborhood, its exact quadratic and flat-direction quartic formulas, the indefinite cycle obstruction, and a global proof for orthogonal and equicorrelated spin families add genuine scope, but do not resolve arbitrary PSD tuples for orders five and higher or other Schatten norms. The evidence supports the existing E grade rather than O: the specialist difficulty, the original certificates, and theoretical reach remain substantial, whereas the general problem's importance and history cannot be transferred to these restricted classes. The new spin-factor proof covers singular and negatively correlated inputs, but does not change the unrestricted scope or the established evidence gates. The ordered-profile theorem further removes a common spectrum and constant pairwise correlations in an explicit nonnegative chamber, via separated spin coefficients and nested suffix sampling. Its [exact replay](verify_ordered_profiles.py) covers 54,756 words. The project remains E/85, as the unrestricted PSD problem and evidence gates are unchanged. These supplements do not enlarge the original ncSOS claims. The [m=4 replay](verify_all.py), [local-order replay](verify_local_orders.py), and [spin-factor replay](verify_clifford_orders.py) were independently run. No Lean formalization or external publication is claimed.
 
@@ -27,3 +27,7 @@ Exact rank-one qubit treatment closes n=5,6 and establishes the squared comparis
 ## Reassessment — seven-vector qubit closure (December 25)
 
 The [seven-vector supplement](order-six-seven-vector/paper.pdf) closes one of the two residual order-six cases using the exact five-path identity and a 32,768-box rational certificate. The six-dimensional score vector remains 22/22/15/14/8/5, provisional E/86: this strengthens the restricted sixth-order tight-frame theorem without settling general higher-order PSD or the unsquared problem. Both sixth-order supplements have now been compiled and their first-page authorship and render checked. No Lean or external acceptance claim.
+
+## Reassessment — complete sixth-order tight frames (December 25)
+
+**Provisional E / 87**, component scores 22/22/15/15/8/5. Reach +1 for completion of the sixth-order unit-norm tight-frame theorem across all admissible dimensions and lengths and the reusable sharp weighted path bound; no O-gate increase since arbitrary PSD higher orders and the unsquared conjecture remain unresolved. Proof and 431 exact matrix replays verified. [New PDF](order-six-triple-partition/paper.pdf). No Lean or external acceptance.

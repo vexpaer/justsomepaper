@@ -1,0 +1,3 @@
+# Klein-Four Parity Rigidity and Order-Four Stabilizer Exclusions in Square-Discriminant WH SICs
+
+Ximing Wang, South China University of Technology. [PDF](paper.pdf) · [TeX](paper.tex) · [exact tests](verify.js) · [priority](PRIORITY.md). Independently reworked from Gemini1 R238. Universal mod-four Klein-four obstruction for odd square-discriminant dimensions, maximal-entanglement necessary condition in the other congruence class, exclusion of pure-local order-four including composite factors, and structural restrictions on Sylow two-subgroups in the specified twin-prime dimensions. No unrestricted SIC solution; Lean pending.

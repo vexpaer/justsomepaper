@@ -1,6 +1,6 @@
 # Exact Off-Mid-Rank Grassmannian Deficit Scaling and a Certified Order-15 WH(29) 14-SIC Family
 
-**Ximing Wang** · O.W.L. [provisional E / 80](RATING.md)
+**Ximing Wang** · O.W.L. [provisional E / 82](RATING.md)
 
 The [parity/affine and split WH(31) supplement](parity-affine/) extends the nominal deficit bound to all odd-dimensional pure symplectic subgroups, classifies equality and gives an explicit affine obstruction in dimension nine. It also certifies a split order-15 rank-15/16 local branch in dimension 31. Neither new result is Lean formalized.
 
@@ -37,3 +37,8 @@ Novelty is limited to the certified order-15 branch and exact stabilizer plus th
 ## Semi-local two-factor purity obstruction (R237)
 
 [PDF](semi-local-two-factor/paper.pdf) · [TeX](semi-local-two-factor/paper.tex) · [exact replay](semi-local-two-factor/verify_independent.js) · [priority](semi-local-two-factor/PRIORITY.md). All odd-order subgroups cyclic in every d=2p^e r^f (distinct p,r≥5) and the threshold family d=2^a3^e p^b. New majorization/convolution rank-drop test certifies 200/275 three-factor dimensions ≤1000, remaining only q=3; 80/81 four-factor q=3 rank-two tests ≤2000. All exponents under stated hypotheses, no general SIC solution, not Lean-formalized. Independent 121,344 balanced convolution, 191,760 mixed, 1,800 majorization, 169+99 family arithmetic checks pass.
+
+
+## Square-discriminant Klein-four and order-four rigidity (reworked R238)
+
+[PDF](klein-four-rigidity/paper.pdf) · [TeX](klein-four-rigidity/paper.tex) · [exact replay](klein-four-rigidity/verify.js) · [priority](klein-four-rigidity/PRIORITY.md). In all odd (d=m^2-1) (even (mge4)), canonical local-parity Klein-four symmetry is impossible when (mequiv0pmod4); for (mequiv2pmod4), it forces maximal entanglement in the positive/negative parity sectors. Pure-local order-four (and higher two-power order) forbidden on (m-1), and on (m+1) for (mge6), including composite prime-power factorizations. In twin-prime dimensions (mequiv0pmod4), Sylow two-subgroups trivial/cyclic/generalized quaternion, nonabelian quaternion sole involution full parity for (mge8). Exact 2,497 sign, 499 balanced, 4,614 matrix and 999 cutoff checks plus finite multiplicity enumeration. Previous R234 restrictions and aligned-SIC literature credited. Not unrestricted cyclicity or SIC existence; Lean pending.

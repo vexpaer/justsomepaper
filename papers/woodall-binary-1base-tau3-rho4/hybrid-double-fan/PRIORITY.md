@@ -1,0 +1,3 @@
+# Scope and priority audit — 2026-12-24
+
+Reviewed Gemini1 R374. With a directed spine or full direct layer, allows mixed 3-hop complete bipartite internal layers, longer sink-expanded and source-expanded branches and directed spines. Unified hub-transfer and split-root circulation give exact integer peeling. 503+511 star projections, 431 packings, 1037 dijoins, 180 exact cut checks independently replayed. Prior Lee–Wakabayashi DOI 10.1002/jgt.1022, Younger SSC and R372 credited; spineless mixed Type A not proved. General weighted conjecture false, no full Woodall claim. No global priority certification; Lean pending.

@@ -1,0 +1,3 @@
+# Scope and priority audit — 2026-12-24
+
+Reviewed Gemini1 R247. New prime-square invariant sublattice projection quantizes overlaps at odd multiples of 1/(2p²). At d=99, R242 gives the parity-pure maximally entangled marginal under full Q8; joint parity then localizes the contracted state in the unique two-dimensional block. Exact group replay was weakened to exclude only order-four elements with the other component I (not −I); all 288 nonabelian pairs still contain full-parity Q8. The 1000 interval grid cases give a certified violation >0.0316816. All two-subgroups abelian, exponent dividing 4 and order dividing 8, not a general SIC solution. Prior R242/R246 and aligned SIC literature arXiv:1707.09911 credited. No global priority certification. Lean pending.

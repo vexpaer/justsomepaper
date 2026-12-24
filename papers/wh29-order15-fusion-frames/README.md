@@ -1,6 +1,6 @@
 # Exact Off-Mid-Rank Grassmannian Deficit Scaling and a Certified Order-15 WH(29) 14-SIC Family
 
-**Ximing Wang** · O.W.L. [provisional E / 82](RATING.md)
+**Ximing Wang** · O.W.L. [provisional E / 83](RATING.md)
 
 The [parity/affine and split WH(31) supplement](parity-affine/) extends the nominal deficit bound to all odd-dimensional pure symplectic subgroups, classifies equality and gives an explicit affine obstruction in dimension nine. It also certifies a split order-15 rank-15/16 local branch in dimension 31. Neither new result is Lean formalized.
 
@@ -41,4 +41,8 @@ Novelty is limited to the certified order-15 branch and exact stabilizer plus th
 
 ## Square-discriminant Klein-four and order-four rigidity (reworked R238)
 
-[PDF](klein-four-rigidity/paper.pdf) · [TeX](klein-four-rigidity/paper.tex) · [exact replay](klein-four-rigidity/verify.js) · [priority](klein-four-rigidity/PRIORITY.md). In all odd (d=m^2-1) (even (mge4)), canonical local-parity Klein-four symmetry is impossible when (mequiv0pmod4); for (mequiv2pmod4), it forces maximal entanglement in the positive/negative parity sectors. Pure-local order-four (and higher two-power order) forbidden on (m-1), and on (m+1) for (mge6), including composite prime-power factorizations. In twin-prime dimensions (mequiv0pmod4), Sylow two-subgroups trivial/cyclic/generalized quaternion, nonabelian quaternion sole involution full parity for (mge8). Exact 2,497 sign, 499 balanced, 4,614 matrix and 999 cutoff checks plus finite multiplicity enumeration. Previous R234 restrictions and aligned-SIC literature credited. Not unrestricted cyclicity or SIC existence; Lean pending.
+[PDF](klein-four-rigidity/paper.pdf) · [TeX](klein-four-rigidity/paper.tex) · [exact replay](klein-four-rigidity/verify.js) · [priority](klein-four-rigidity/PRIORITY.md). In all odd d=m²−1 (even m≥4), canonical local-parity Klein-four symmetry is impossible when m≡0 mod4; for m≡2 mod4, it forces maximal entanglement in the positive/negative parity sectors. Pure-local order-four (and higher two-power order) forbidden on m−1, and on m+1 for m≥6, including composite prime-power factorizations. In twin-prime dimensions m≡0 mod4, Sylow two-subgroups trivial/cyclic/generalized quaternion, nonabelian quaternion sole involution full parity for m≥8. Exact 2,497 sign, 499 balanced, 4,614 matrix and 999 cutoff checks plus finite multiplicity enumeration. Previous R234 restrictions and aligned-SIC literature credited. Not unrestricted cyclicity or SIC existence; Lean pending.
+
+## Fixed-Weyl-subgroup twirling (reworked R239)
+
+[PDF](fixed-weyl-twirl/paper.pdf) · [TeX](fixed-weyl-twirl/paper.tex) · [exact replay](fixed-weyl-twirl/verify.js) · [priority](fixed-weyl-twirl/PRIORITY.md). Fixed Weyl subgroup K need not be Lagrangian: exact twirled marginal purity (A/|K|+C)/(d+1), preserving stabilizer eigenspace support. All odd-order subgroups cyclic in d=3bc with three distinct prime-power factors, and in d=3^e bc (e≥2) under (2tb−1)c>tb(tb+1)−1, t=3^(e−1), b<c. Verified 240/275 three-factor dimensions ≤1000 (+40 over R237) and rank≤2 at q=3 for all 81 four-factor dimensions ≤2000, including 1890. Removed erroneous surviving nonsplit qutrit lift and circle-law argument. Arbitrary K twirl generalizes R239 Lagrangian Parseval. Exact 960 subgroup,104 principal,6,560 nonprincipal,4,594 family checks. Uncertified cases are not counterexamples; no general SIC or Lean claim.

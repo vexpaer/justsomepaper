@@ -1,0 +1,114 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.88in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,hyperref}
+\hypersetup{pdfauthor={Ximing Wang},hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title{Fixed-Weyl-Subgroup Twirling and Three-Primary Cyclicity of Weyl--Heisenberg SIC Stabilizers}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 24, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend the earlier semi-local purity obstruction using conditional expectation over the subgroup of Weyl labels fixed by a stabilizing Clifford action. Its exact purity is \((A/|K|+C)/(d+1)\) on a coprime subsystem \(A\) with complement \(C\), and its support remains in the same eigenspace. Crucially the subgroup \(K\) need not be Lagrangian or have commuting Weyl representatives. This yields unconditional odd-order cyclicity for every three-prime-power-factor dimension \(3BC\) with \(3\nmid BC\), and an improved explicit infinite family for \(3^e BC\), \(e\ge2\). The sufficient census improves 200/275 to 240/275 three-factor dimensions through 1000, and certifies the rank-at-most-two test at the prime three for all 81 four-factor dimensions through 2000, including the previous exception 1890. These are sufficient stabilizer obstructions, not full cyclicity in all dimensions or a SIC existence theorem.
+\end{abstract}
+\section{The fixed-subgroup twirl}
+Use a cyclic WH SIC fiducial \(\psi\in\mathbb C^d\), with squared displacement expectations \(1/(d+1)\) for every nonzero label. As in \cite{odd,semi}, no nontrivial displacement stabilizes the line; the projective Clifford stabilizer embeds faithfully in its Weyl-label action modulo \(d\). CRT for coprime subsystems identifies their Weyl representations up to harmless coordinate changes and phases. Thus a stabilizer whose label action is supported only on a subsystem of dimension \(A\) has a lift \(V_A\otimes I_C\) for \(d=AC\): the possible extra displacement on \(C\) must fix every complementary Weyl character, hence is zero. The reduced state \(\rho_A\) is supported in one eigenspace of \(V_A\).
+
+\begin{theorem}[Fixed-subgroup purity and rank obstruction]\label{thm:twirl}
+Let \(d=AC\) be a coprime split (allow \(C=1\)) and \(V_A\otimes I_C\) stabilize the SIC ray. Let \(K\) be any subgroup of subsystem Weyl labels fixed pointwise by the symplectic action of \(V_A\). Define
+\[
+ \mathcal E_K(\rho_A)=\frac1{|K|}\sum_{k\in K}D_k\rho_A D_k^* .
+\]
+Then
+\[
+ \Tr(\mathcal E_K(\rho_A)^2)=\frac{A/|K|+C}{d+1}.
+ \tag{1}
+\]
+In particular, if \(m\) is the dimension of the occupied eigenspace of \(V_A\), a necessary condition is
+\[
+ m(A+C|K|)\ \ge\ |K|(d+1). \tag{2}
+\]
+No isotropy assumption on \(K\) is required.
+\end{theorem}
+\begin{proof}
+For each \(k\in K\), conjugation by the full stabilizer takes \(D_k\otimes I\) to a scalar phase times itself. Its expectation in \(\psi\) is nonzero, so the phase must be one. Thus \(V_A\) commutes with every \(D_k\) exactly. Twirling preserves the occupied eigenspace support and trace one.
+
+Conjugation by the Weyl representatives is a genuine character action on the Weyl operator basis, because scalar phases cancel. Its average keeps precisely labels in the symplectic annihilator \(K^\perp\). Nondegeneracy of the finite Weyl character pairing gives \(|K^\perp|=A^2/|K|\); this applies whether or not two representatives of \(K\) commute. Weyl orthogonality and the SIC expectations now yield
+\[
+ \Tr(\mathcal E_K(\rho_A)^2)
+ =\frac1A\Bigl(1+\frac{|K^\perp|-1}{d+1}\Bigr)
+ =\frac{A/|K|+C}{d+1}.
+\]
+Rank at most \(m\) and trace one imply purity at least \(1/m\), giving (2).
+\end{proof}
+For \(K=\{0\}\), this recovers the standard bipartite purity bound \cite{zte}. In a three-factor split \(d=A_0BC\), taking \(K=L\times\{0\}\) for a Lagrangian \(L\) of size \(A_0\) in the first factor dephases the first factor in its rank-one simultaneous eigenbasis. Formula (1) then recovers exactly \(\sum_j\Tr\sigma_j^2=(B+C)/(d+1)\), where \(\sigma_j\) is the unnormalized conditional \(B\)-state. This is the Lagrangian Parseval idea of Gemini1 R239. The general fixed-label twirl also handles nonisotropic kernels of order much larger than \(A_0\).
+
+\section{Order-three cases and corrections}
+We use the already established results \cite{odd,semi}: all odd-order stabilizer subgroups are abelian; on a prime-to-three prime power \(B\), the order-three eigenspace multiplicities are the balanced triple of sum \(B\) and the Sylow three-subgroups are cyclic. An odd-dimensional affine lift in a SIC stabilizer is centered up to displacement conjugation: fixed Weyl labels force the affine translation to annihilate their fixed subgroup under the symplectic pairing, hence to lie in the image of \(g-I\). The same holds for any local factor of a global stabilizing lift, by the nonzero expectations of local Weyl operators. In particular a non-split qutrit affine transvection has a nontrivial phase on a fixed label and is impossible, NOT a surviving type with multiplicities \((1,1,1)\).
+
+Write the three-primary factor \(a=3^e\), \(t=a/3\). For a pure or mixed active order-three label action there are two cases.
+\begin{itemize}
+\item If \(e=1\), every nonidentity order-three action is a transvection with three fixed labels. The previous centered multiplicity cap is \(2,1,0\).
+\item If \(e\ge2\) and the action is in the principal congruence kernel, \(g=I+3^{e-1}M\) with \(M\) nonzero traceless modulo 3. Its fixed subgroup has size \(a^2/3^{\operatorname{rank}M}\ge a^2/9\). The sorted multiplicity majorization by \((2t,t,0)\) is the earlier R237 bound. If instead \(g\) reduces nontrivially modulo 3, the earlier lift lemma shows \(\Tr g=-1\pmod a\) and exactly three fixed labels. Indeed a nonidentity order-three reduction is nonscalar modulo 3, so \(I,g\) are linearly independent over the local ring (a two-by-two coefficient minor is a unit). Cayley--Hamilton gives \(g^3-I=((\Tr g)^2-1)g-(\Tr g+1)I\), hence \(\Tr g=-1\). The matrix \(g-I\) has a unit entry and determinant 3, so its Smith form over the local ring is \(\operatorname{diag}(1,3)\) up to units. After centering, \(|\Tr V^j|^2=3\) for \(j=1,2\) by trace of the adjoint Weyl permutation. Normalize \(V^3=I\); multiplicity Parseval gives sum \(a\) and square sum \((a^2+6)/3\). The integer deviations from \(t\) have sum zero and square sum two, so multiplicities are exactly a permutation of \((t+1,t,t-1)\).
+\end{itemize}
+There are no other principal order-three elements: if \(g=I+3^sM\) with nonzero reduction of \(M\), \(1\le s<e\), then the first nonzero term of \((I+3^sM)^3-I\) is \(3^{s+1}M\) modulo \(3^{s+2}\). Hence order three requires \(s=e-1\) (and the converse follows by expansion). This corrects the incomplete general-exponent classification in the frozen draft.
+
+For an active prime-to-three prime-power factor \(b\), the maximum tensor-product multiplicity for the two possible three-primary types is at most
+\[
+ t(b+1)\quad\text{(principal or }e=1),\qquad
+ tb+1\quad\text{(nonprincipal with }e\ge2).
+ \tag{3}
+\]
+The first is the earlier R237 rearrangement bound. The second follows by pairing the balanced triple on \(b\) with \((t+1,t,t-1)\); the dot product is at most \(tb+1\) for either residue of \(b\bmod3\). No formula is claimed for a composite local dimension \(b\) with unspecified inactive factors.
+
+\section{Cyclicity in infinite three-factor families}
+\begin{theorem}
+Let \(d=a b c\), \(a=3^e\), \(b<c\) distinct prime powers of characteristics different from 3, pairwise coprime.
+\begin{enumerate}
+\item If \(e=1\), every odd-order stabilizer subgroup is cyclic.
+\item If \(e\ge2\), the same conclusion holds whenever
+\[
+ (2tb-1)c>tb(tb+1)-1,\qquad t=a/3. \tag{4}
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For the prime three, project its abelian stabilizer subgroup to the \(c\) factor. A nontrivial kernel contains an order-three element supported on \(a,b\). Pure-local elements on \(b\) are excluded by the earlier smaller-factor purity bound. On \(a\), the principal elements (and all \(e=1\) elements) are excluded in composite dimension by the earlier theorem. For \(e\ge2\) and nonprincipal pure-local elements, (2) with the three fixed labels excludes them if
+\[
+ (t+1)(t+bc)<3tbc+1.
+\]
+Condition (4) implies \(c>tb/2\), so \(bc>tb^2/2\ge2t\); this suffices since \(3t^2-3t+1>0\). Thus a hypothetical order-three kernel element must have both coordinates active.
+
+For \(e=1\), \(K\) has size \(a=3\) in the first factor. For \(e\ge2\) in the principal case it has size at least \(a^2/9\ge a\). Apply (1) to the subsystem of size \(ab\) with fixed subgroup in its first factor. The maximal allowed purity is \((b+c)/(d+1)\) and its support rank is at most \(t(b+1)\). Since \(b\ge2\), \(t(b+1)\le ab/2\), and \(b<c\) gives
+\[
+ t(b+1)(b+c) \le (ab/2)(b+c)<abc+1.
+\]
+This is impossible. For the nonprincipal type \(|K|=3\), (2) and (3) would require \((tb+1)(tb+c)\ge3tbc+1\), exactly contradicted by (4). The kernel is trivial, so the prime-three subgroup embeds in the cyclic prime-to-three Sylow of the \(c\) factor.
+
+For any odd prime \(q\ge5\), the three-primary factor is inactive (its local group has only primes 2 and 3). At most two factors are active. If one is characteristic \(q\), its pure-local elements are excluded by the earlier theorem; otherwise the smaller active prime-to-\(q\) factor is excluded. Projection embeds the subgroup into the remaining cyclic prime-to-characteristic Sylow (or it is trivial). The abelianity already proved in \cite{odd} now gives cyclicity of the entire odd-order subgroup.
+\end{proof}
+Note that we did not need to eliminate pure symmetries supported on the largest factor \(c\). Its local Sylow is the target of the injective projection, not part of its kernel.
+
+\section{Exact certification in finite ranges}
+Extend the exact sufficient tests of \cite{semi} as follows, retaining every prior exclusion. At \(q=3\), for a three-primary factor \(a\ge9\) add the pure-local nonprincipal test \(d+1>(t+1)(t+d/a)\). For a mixed active pair \(a,b\) with three-primary \(a\), complement \(c=d/(ab)\) (which may now be composite), use (2) with \((|K|,m)=(3,t(b+1))\) for \(a=3\), and for \(a\ge9\) require it to fail both for \((a^2/9,t(b+1))\) and for \((3,tb+1)\). If both pure-local exclusions hold and the pair is excluded, the previous projection theorem applies. The other-prime tests are unchanged.
+
+The exact companion code recomputes the prior baseline and the new counts from prime-power factorization: \emph{240 of 275} dimensions up to 1000 with three factors (40 newly certified):
+\[
+\begin{gathered}
+30,60,84,90,105,120,126,168,198,231,234,252,264,306,312,396,429,468,495,528,\\
+561,585,594,612,624,663,684,702,741,765,816,819,828,855,900,912,918,936,969.
+\end{gathered}
+\]
+All 35 uncertified dimensions fail only at \(q=3\). They are not counterexamples. For four factors through 2000, all 81 pass rank at most two at prime 3. In particular for \(d=1890=27\cdot2\cdot5\cdot7\), take \(a=27,b=2,c=35\). Pure nonprincipal three action is excluded by \(10(9+70)=790<1891\); pure action on 2 is excluded. For a principal mixed action, \(m\le27,|K|\ge81\), so \(27(54/81+35)=963<1891\). For a nonprincipal mixed action, \(m\le19,|K|=3\), hence \(19(18+35)=1007<1891\). The projection to the two remaining prime powers is injective on the three-subgroup, giving the announced rank-two bound, not cyclicity for all four-factor dimensions.
+
+\paragraph{Verification and scope.}
+The checker independently verifies subgroup/annihilator cardinality, principal fixed kernels and nonprincipal trace/determinant conditions in finite rings, exact integer multiplicity shapes, the inequalities of the infinite family and the finite enumeration. The contribution is the fixed-Weyl-subgroup twirl and resulting exclusions; bipartite purity, affine centering, semisimple pinning and earlier odd-order abelianity are prior. An original R239 circle-law conclusion from a non-split qutrit lift is omitted because that lift cannot stabilize a SIC. Targeted prior-art search did not locate the same twirl-based stabilizer theorem; novelty remains provisional. This is based on Gemini1 R239, independently corrected and strengthened by Dot. No arbitrary rank-one SIC existence theorem, full stabilizer cyclicity for all dimensions, Lean verification or external validation is claimed.
+\begin{thebibliography}{9}
+\bibitem{zte} H. Zhu, Y. S. Teo and B.-G. Englert, \emph{Structure of two-qubit symmetric informationally complete POVMs}, Phys. Rev. A 82 (2010), \href{https://arxiv.org/abs/1008.1138}{arXiv:1008.1138}.
+\bibitem{odd} X. Wang, \emph{Odd-order stabilizers of cyclic WH SICs}, \href{https://github.com/vexpaer/justsomepaper/tree/1fd0a38028800502c41177eccf48ecd12d5971e8/papers/wh29-order15-fusion-frames/odd-order-stabilizers}{pinned supplement}, December 2026.
+\bibitem{semi} X. Wang, \emph{Semi-Local Two-Factor Purity Obstructions for Cyclic WH SIC Stabilizers}, \href{https://github.com/vexpaer/justsomepaper/tree/a5dff5147695189c692379158c173d05cef012b5/papers/wh29-order15-fusion-frames/semi-local-two-factor}{pinned supplement}, December 2026.
+\end{thebibliography}
+\end{document}
+

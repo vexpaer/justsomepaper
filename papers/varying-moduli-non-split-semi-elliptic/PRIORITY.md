@@ -143,3 +143,7 @@ The new result is the joint functional independence of the raw and ordered Serre
 ### Mixed torsion-grid rank (2026-12-18)
 
 The arbitrary-denominator grid result combines an explicit cusp valuation and signed Vandermonde computation with the preceding character formula; it also separates the raw sigma linear direction from all Serre factors by using the exact linear Laurent coefficient and the higher odd moments. The classical theta product and addition formulas are not new. Sprang (arXiv:1801.05677) supplies related Poincaré-bundle context, and Waldschmidt (arXiv:2504.14041) treats fixed-lattice functional independence. This is an exact function-field calculation at the varying Legendre cusp, not a claim about numerical specialization, the pending field inequality, or exhaustive priority.
+
+### Independent directions in moving Tate grids (2026-12-24)
+
+The [new supplement](multidirection-tate-rank/paper.pdf) separates the residues of multiple integral slope vectors by primitive elliptic divisor directions and gives exact joint character ranks after hierarchical Legendre specialization. The former full-grid and exponential-character lemmas are explicit inputs. Elliptic arrangement geometry (Moci–Pagaria–Pismataro–Vargas, 2026), torsion distribution (Sprang), Waldschmidt's functional Schanuel work, and Grabner's quasimodular vectors are credited. The exact rank-ten cusp example is computed from algebraic series, not numeric guessing. No priority claim regarding the classical tools, fixed-modulus arithmetic, or the archived false general inequality.

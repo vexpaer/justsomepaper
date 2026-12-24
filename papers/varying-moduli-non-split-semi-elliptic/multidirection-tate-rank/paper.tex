@@ -1,0 +1,148 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{Independent directions in moving Tate grids: exact character ranks and effective multisections}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 24, 2026}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={Independent directions in moving Tate grids},hidelinks}
+\emergencystretch=3em
+\begin{document}
+\maketitle
+\begin{abstract}
+The previous Tate-grid rank formula treated one small moving elliptic logarithm. We extend it to an arbitrary finite set of integral slopes in several moving logarithms, including genuinely mixed slopes. The moving contribution is a direct sum of signed torsion-incidence ranks indexed by primitive directions, with no cross-direction cancellation. Hierarchically chosen Legendre multisections preserve this rank on a single varying elliptic curve; a terminating exact coefficient search certifies a concrete common height. A two-logarithm example has joint relative transcendence degree ten, certified through a finite cusp expansion. We also give a closed uniform bound replacing the earlier mixed modular-weight coefficient search. These are functional results for the stated comparison fields, not a proof at a prescribed modulus or of the general semi-elliptic Schanuel conjecture.
+\end{abstract}
+
+\section{The multivariable rank}
+Fix integers $n\ge3$, $d\ge1$ and $1\le h<n$. Let $Q=e^{2\pi i\tau}$, $w=Q^{1/(2n)}$, $v=w^2$, and use full periods $1,\tau$ with quasi-periods $\eta_1,\eta_2$. Put $K_{\rm Tate}=\mathcal M_w(\tau)$, where $\mathcal M_w$ denotes the field of meromorphic germs at $w=0$. Write $t_{a,b}=(a\tau+b)/n$ with $0\le a,b<n$, and define
+\[
+ r_{a,b,\mathbf m}=t_{a,b}+\mathbf m\cdot\mathbf Z,
+ \qquad p=h\tau/n+Z_1,\qquad
+ B_r=\zeta(r)-\eta_1r,\quad
+ F_r(p)=\frac{\sigma(p-r)}{\sigma(p)\sigma(r)}e^{p\zeta(r)} .
+\]
+Here $\mathbf m\in\mathbb Z^d$ and $\mathbf Z=(Z_1,\ldots,Z_d)$. For a finite selection of Serre labels omit $(0,0,\mathbf0)$ and $(h,0,\mathbf e_1)$. For raw sigma lifts omit only the zero lift. Repeated labels never increase rank.
+For each nonzero $\mathbf m$, write $\mathbf m=k\mathbf u$ with $k\ne0$ integral and $\mathbf u$ primitive, chosen with first nonzero entry positive. Partition the moving Serre labels by $\mathbf u$. In each direction let $L_{\mathbf u}=n\operatorname{lcm}|k|$ over its selected labels, and form the matrix with rows $(i,j)\in(\mathbb Z/L_{\mathbf u}\mathbb Z)^2$,
+\[
+ (M_{\mathbf u})_{(i,j),(a,b,k\mathbf u)}
+ =\frac1k\mathbf1_{\{ki+L_{\mathbf u}a/n\equiv kj+L_{\mathbf u}b/n\equiv0\ (\mathrm{mod}\ L_{\mathbf u})\}}.
+\]
+For stationary Serre labels $\mathbf m=0$ use the completed torsion zeta forms
+\[
+ U_{a,b}=\frac{\zeta(t_{a,b})-(a\eta_2+b\eta_1)/n}{2\pi i}.
+\]
+Let $C$ be their coefficient matrix through degree $\lfloor I_n/12\rfloor$ in $v$, $I_n=[\mathrm{SL}_2(\mathbb Z):\Gamma(n)]$, with algebraic coefficients expanded in a rational basis of the cyclotomic field. This is exactly the stationary coefficient matrix of the previous paper \cite{prior}. For the selected raw lifts put
+\[
+ R_\sigma=\operatorname{rank}_{\mathbb Q}\{(a^2,ab,a m_1,\ldots,a m_d)\}.
+\]
+An empty family contributes zero.
+
+\begin{theorem}[Joint rank]\label{thm:joint}
+For an integer $T\ge2$ set $s_i=T^{d-i+1}$. Let $z_{s_i}$ be the normalized small Legendre logarithm defined by $x(z_{s_i})=\lambda^{-4s_i}$:
+\[
+ z_s=\frac{1}{2K(\lambda)}\int_0^{\lambda^{2s}}
+ \frac{dt}{\sqrt{(1-t^2)(1-\lambda t^2)}},
+ \qquad \tau=iK(1-\lambda)/K(\lambda).
+\]
+Specialize $Z_i=z_{s_i}$. For every sufficiently large $T$ (depending on the finite selection),
+\[
+ \boxed{\quad
+ \operatorname{trdeg}_{K_{\rm Tate}}
+ K_{\rm Tate}(F_r(p),\sigma(r'))
+ =\sum_{\mathbf u}\operatorname{rank}_{\mathbb Q}M_{\mathbf u}
+ +\operatorname{rank}_{\mathbb Q} C+R_\sigma .
+ \quad} \tag{1}
+\]
+Here the two families in the field are the selected Serre and raw lifts, respectively. There is a terminating exact algorithm to find one common $T$ certifying (1). All the logs correspond to algebraic multisections of the same Legendre curve. The assertion is not that a fixed $T$ works for infinitely many unbounded slopes.
+\end{theorem}
+
+\begin{proof}
+First work at a generic fixed $\tau$ with $d$ independent complex variables $\mathbf Z$. A primitive vector $\mathbf u$ defines the map $E^d\to E$ with connected fibers: a unimodular integer change of basis reduces it to the first projection. Every pole of $B_{t_{a,b}+k\mathbf u\cdot\mathbf Z}$ is on one of these fibers, and in the local normal coordinate $Y=\mathbf u\cdot\mathbf Z$ its residue is $1/k$. The pole fiber is specified by the congruences in $M_{\mathbf u}$. This is the familiar primitive-divisor description of elliptic arrangements \cite{arrangements}; the signed residues here are those of the zeta characters.
+
+Distinct primitive directions modulo sign have distinct fibers as divisors, since their tangent hyperplanes have nonproportional normals. Any intersection between such fibers is proper. One may inspect a generic point on each fiber, away from every other direction; the other functions, the stationary terms and linear polynomials in $\mathbf Z$ are regular there. Consequently any rational moving combination which is free of poles must lie separately in each kernel $\ker M_{\mathbf u}$. Conversely, such a combination in one direction has no poles as a function of $Y$. Its derivative is elliptic and entire, hence constant; periodicity under $Y\mapsto Y+1$ forces that derivative to vanish. The resulting constant is a rational multiple of $\pi i$: the constant Fourier coefficient in $e^{2\pi iY}$ is $-\pi i$ for $a>0$ and $-\pi i\operatorname{sgn}(k)$ for $a=0$, on the annulus near the cusp with $|e^{2\pi iY}|<1$. This is the same Laurent computation as the full Tate-grid theorem \cite{prior}. In particular, it includes zero-torsion moving labels. The constants vanish modulo the rational monodromy line after dividing by $2\pi i$ and multiplying by $h/n$.
+
+This proves the direct sum of moving kernels, not merely an upper or lower rank bound. Once these kernels are separated, the terms $\eta_1Z_i$ are linearly independent modulo functions of $\tau$: vary one coordinate at a time. In the remaining stationary block,
+\[
+ B_{t_{a,b}}/(2\pi i)=U_{a,b}-a/n .
+\]
+The full-grid theorem identifies the $U_{a,b}$ as holomorphic modular forms of weight one on $\Gamma(n)$. Its valence argument detects every rational relation at the stated truncation. No combination of weight-one forms can equal a nontrivial complex linear combination of $\eta_1$ and a constant: apply the transformation with $\gamma=\left(\begin{smallmatrix}1&0\\ n&1\end{smallmatrix}\right)$, use the weight-two anomaly of $\eta_1$, and compare the quadratic and linear terms in $\tau$ at the cusp. Thus the stationary block, the raw linear block and constants do not create additional relations. The quadratic character coefficient is handled separately.
+
+We now prove that the rank survives one-parameter specialization. Use the finite complex span of the linear-character inputs $B_r,\eta_1,\eta_1 Z_i,1$ (all finitely many labels). Multiplication by the common nonzero product of the linear forms $\mathbf m\cdot\mathbf Z$ from the zero-torsion moving labels removes every germ pole at the origin. In fact the theta/cotangent formulas show that the resulting germs lie in $\mathbb C\{w,\mathbf Z\}$: for nonzero vertical torsion the $v$-series are normally convergent near the origin, for horizontal nonzero torsion the cotangent is regular, and for zero torsion the only local pole is the simple pole in the indicated linear form.
+
+A finite-dimensional space $V$ of holomorphic germs in $d+1$ variables has only finitely many possible lexicographically least nonzero exponents, using the order $(j_1,\ldots,j_d,j_0)$ for monomials $\prod Z_i^{j_i}w^{j_0}$. To see this, successively choose a nonzero element with smallest leading exponent among the remaining subspace and pass to the kernel of its coefficient functional. Each step lowers the dimension by one, gives a basis with distinct leading exponents, and every nontrivial linear combination has one of these leading exponents. Let $B$ bound every coordinate of all these finitely many exponents.
+
+The Legendre expansion gives $\operatorname{ord}_w z_{s_i}=2ns_i$. We assign weights $(2nT^d,2nT^{d-1},\ldots,2nT,1)$ to the monomials. For all sufficiently large $T$ the weight in each earlier coordinate exceeds $B$ times the sum of all later weights. Any lexicographically later exponent, even with arbitrarily large subsequent coordinates, then has strictly larger weighted degree than the leading exponent. Indeed the first coordinate with a difference increases by at least one, and the maximum possible loss in the remaining coordinates is bounded by $B$ times the sum of their weights. The specialized leading monomial is therefore unique and nonzero. Convergence permits this comparison of leading orders. The pole-clearing product specializes nontrivially because the $s_i$ are distinct and no nonzero linear form in the $z_{s_i}$ is identically zero. Division now gives injectivity of the original span, in particular modulo constants. This step does not assume that the one-parameter curve is analytically dense in a polydisc.
+
+It remains to identify the exponential characters over $K_{\rm Tate}$. Set $u_i=2\pi i z_{s_i}$ and $E=\eta_1/(2\pi i)^2$. The normalized theta factor $S(r)=e^{-\eta_1r^2/2}\sigma(r)$ is a nonzero meromorphic cusp germ. The raw factor has polynomial exponent in $\tau$ with positive-degree coefficients
+\[
+ \alpha=\frac{\eta_1 a^2}{2n^2},\qquad
+ \beta=\frac{\eta_1 a}{n}(b/n+\mathbf m\cdot\mathbf z).
+\]
+The Serre factor has only the linear coefficient $(h/n) B_r$. Its remaining factor
+\[
+ \frac{S(p-r)}{S(p)S(r)}e^{z_{s_1}B_r}
+\]
+is meromorphic: the only possible problematic pole is $B_{\mathbf m\cdot\mathbf z}$ at a zero-torsion moving lift. It has order at most $2ns_1$, because among the nonzero terms of that linear form the smallest exponent determines its order. Hence $z_{s_1}B_r$ is holomorphic. This is why the small part of $p$ is deliberately the section of \emph{largest} height. All factors at distinct lifts are nonidentically zero; the exclusions and distinct orders ensure this, including $p-r$.
+
+Divide the quadratic term by $(2\pi i)^2$ and the linear term by $2\pi i$. Raw coefficients in these two slots become
+\[
+ \left(Ea^2/(2n^2),\quad (2\pi i)Eab/n^2+ Ea\sum_i m_i u_i/n\right).
+\]
+The Serre linear slot is $(h/n)B_r/(2\pi i)$. The block-separation just proved identifies the exact rational character rank modulo the rational constant linear-slot monodromy. The exponential-character lemma \cite{prior} now turns this rank into (1).
+
+For effectivity, compute the right side by finite rational linear algebra and the stationary valence cutoff. For each $T=2,3,\ldots$, dovetail over Fourier cutoffs and compute the ranks of the paired normalized character columns augmented by the column $(0,1)$. The latter augmentation encodes the rational monodromy line. The Laurent orders below zero are bounded by $2ns_1$; thus each truncation is finite. Coefficients of $u_i$ are in $\mathbb Q(i)$ by the convergent binomial integral and the rational theta expansion of $\lambda$, and coefficients of the torsion theta logarithmic derivatives lie in $\mathbb Q(\xi,i)$, $\xi=e^{2\pi i/n}$. The constant factor $2\pi i$ in the raw linear slot can be treated symbolically, using the transcendence of $\pi$: coefficients live in $\mathbb Q(\xi,i)[\pi]$ and rational equality is exact. Flatten each coefficient in an algebraic field basis and in powers of $\pi$. Every rank found is at most $1$ plus (1), since the original relations and their rational monodromy constants specialize identically. For sufficiently large $T$ injectivity guarantees the full rank, and some finite truncation witnesses it. The dovetailed search therefore terminates with a certified $T$; no zero-germ identity has to be decided by numerical approximation.
+\end{proof}
+
+\begin{corollary}
+Already with $d=2$, fixed $n\ge3$ and fixed nonzero vertical torsion label $a=1,b=0$, take $h=2$ and any $J$ distinct slopes $\mathbf m=(1,j)$, $1\le j\le J$. The $J$ Serre factors are algebraically independent over $K_{\rm Tate}$ at a common sufficiently high pair of algebraic Legendre multisections. This gives unbounded finite functional rank using two logarithmic sections on one moving elliptic curve.
+\end{corollary}
+\begin{proof}
+Every primitive direction occurs once, with nonzero incidence column. Apply (1) with no stationary or raw factors.
+\end{proof}
+
+\section{A closed coefficient bound for the single-direction theorem}
+The earlier effective one-variable theorem \cite{height} computed the mixed low-degree coefficient cutoffs $K_0,K_1$ by terminating searches. The following explicit replacements are useful independently of multi-direction specialization.
+
+\begin{lemma}
+For a nonzero Fourier germ $g=f+\alpha E_2+c$ with $f$ a holomorphic weight-one modular form on $\Gamma(n)$ and constants $\alpha,c$, its order in $v$ is at most $\lfloor30I_n/12\rfloor$. For $g=f+\alpha E_2$ with $f$ of weight two, it is at most $\lfloor4I_n/12\rfloor$. Here $E_2$ is the normalized quasimodular Eisenstein series.
+\end{lemma}
+\begin{proof}
+For the weight-two assertion suppose $g$ has positive order and $\alpha\ne0$ (otherwise the ordinary valence bound suffices). Write $D=(2\pi i)^{-1}d/d\tau$. The Serre derivative $Df-E_2f/6$ has weight four, and Ramanujan's differential identity gives
+\[
+ Dg-g^2/(12\alpha)=(Df-E_2f/6)-\alpha E_4/12-f^2/(12\alpha).
+\]
+This is a holomorphic modular form of weight four, nonzero with the same positive leading order as $g$, since $D$ preserves positive Fourier order and squaring doubles it. Apply valence.
+
+For the weight-one assertion let $A=12/(2\pi i)$ and consider the at most six-dimensional span of analytic functions
+\[
+ 1,\ f,\ \tau f,\ E_2,\ \tau E_2+A/2,\ \tau^2E_2+A\tau.
+\]
+It is invariant under precomposition by $\Gamma(n)$. More explicitly, with $u=(\tau,1)^t$, $e=(1,0)^t$, the two nontrivial vectors are $fu$ and $E_2u^{\otimes2}+(A/2)(u\otimes e+e\otimes u)$. They transform by the standard and symmetric-square representations; the latter follows from $E_2(\gamma\tau)=j^2 E_2(\tau)+A c_\gamma j$, $j=c_\gamma\tau+d_\gamma$, and $\gamma e=c_\gamma u(\gamma\tau)+e/j$. This is the usual vector-valued quasimodular construction \cite{grabner}. Linear relations in the span give an invariant subspace of the direct sum of these algebraic representations. The subgroup $\Gamma(n)$ is Zariski dense in $\mathrm{SL}_2$ (its upper and lower unipotent powers generate dense one-parameter subgroups), so the quotient representation also has determinant one.
+
+Choose a basis $g_1,\ldots,g_m$ of the span with $g_1=g$, $m\le6$. Its ordinary analytic Wronskian $W=\det(D^{j-1}g_i)_{i,j=1}^m$ is nonzero by linear independence of analytic functions. The chain rule on derivatives gives a triangular row transformation and shows $W(\gamma\tau)=j^{m(m-1)}W(\tau)$, since the constant representation determinant is one. At every cusp the transformed components are polynomials in $\tau$ times the holomorphic cusp expansions of $f|_1\gamma,E_2$, plus polynomials; thus the appropriately slashed Wronskian has at most polynomial growth. Its periodicity gives holomorphy there (negative Fourier terms have exponential growth). If $g$ vanishes to order $b$ in $v$, every derivative of $g$ is $O(v^b)$; the other components and their derivatives grow at most polynomially in $\tau$. Hence $W$ vanishes to order at least $b$. Valence therefore gives $b\le\lfloor m(m-1)I_n/12\rfloor\le\lfloor30I_n/12\rfloor$.
+\end{proof}
+In the earlier height criterion, this permits the explicit sufficient value
+\[
+ B'=\left\lfloor \frac{I_n}{12}\max\{30,2P(n,M)+2\}\right\rfloor,
+ \qquad s\ge1+\lfloor B'/n\rfloor.
+\]
+It need not be smaller than the earlier computed cutoff in small cases, but removes the mixed-weight search entirely. The modular valence and vector-valued transformation ingredients are standard; the point is their explicit use in the Tate specialization bound.
+
+\section{Exact checks and limits}
+The companion verifier uses direct rational elimination on signed torsion-incidence columns. It also checks these columns against clean points on an enlarged torsion grid: choose a prime not dividing the grid size or relevant direction minors, and perturb in the kernel of one primitive direction modulo that prime, avoiding the finitely many other hyperplanes. This isolates each fiber on the discrete grid. Sixty two- and three-direction selections give 88,950 exact matched entries, and 78,779 monomial-order controls check the weighted initial-term comparison.
+
+An independent exact cusp computation uses $n=3$, $d=2$, $T=2$, $h=2$ (heights $4,2$). For $a=1,b=0$, the six moving vectors $(1,0),(0,1),(1,1),(1,-1),(2,1),(1,2)$ and one stationary label give trdeg seven. The augmented linear rank is eight, already through $w^{50}$. Add raw lifts with $(a,b)=(1,0)$ and slopes $(1,0),(0,1),(1,1)$; the augmented joint quadratic/linear character rank is eleven through the same cutoff, certifying actual trdeg ten. The script expands the binomial and theta series through $w^{90}$ in exact rational real and imaginary parts, not a numerical estimate of independence. It also checks the $E_2$ symmetric-square covariance and determinant symbolically.
+
+The preceding simultaneous numerical-specialization theorem \cite{height} also applies to the enlarged countable family: take compatible cusp roots and include all the period and zeta inputs, the enumerated $z_{s_i},p,r$, normalized theta factors $S(p),S(r),S(p-r)$, and the residual exponentials $e^{z_{s_1}B_r}$ and $e^{\eta_1(b/n+\mathbf m\cdot\mathbf z)^2/2}$ in a countably generated comparison field inside the union of the ramified cusp fields. Monomial relations from the character lemma have coefficients in this field, including rational Tate monodromy powers; the matching rank lower bound descends from the larger cusp field. Countable analytic zero avoidance then preserves every certified finite relation structure at generic real parameters, but gives no result at a prescribed numerical modulus. This work concerns functional ranks for specified sections and enlarged fields, not the archived general semi-elliptic Schanuel inequality (which remains false as stated). Related Serre-function independence and generic Schanuel properties are discussed by Waldschmidt \cite{wald}; no global priority or Lean claim.
+
+\begin{thebibliography}{9}
+\bibitem{prior} X. Wang, Varying-moduli non-split semi-elliptic and Weierstrass sigma Schanuel problems, \href{https://github.com/vexpaer/justsomepaper/blob/c32d8ea1194a7b60086d55bda0b7532467aa1bed/papers/varying-moduli-non-split-semi-elliptic/paper.tex}{pinned manuscript}, exponential-character lemma and full Tate-grid theorem.
+\bibitem{height} X. Wang, Effective height cutoff for complete Tate-grid ranks and simultaneous numerical specialization, \href{https://github.com/vexpaer/justsomepaper/tree/c32d8ea1194a7b60086d55bda0b7532467aa1bed/papers/varying-moduli-non-split-semi-elliptic/effective-full-grid-specialization}{pinned supplement}, December 24, 2026.
+\bibitem{wald} M. Waldschmidt, Schanuel Property for Elliptic and Quasi-Elliptic Functions, \href{https://arxiv.org/abs/2504.14041}{arXiv:2504.14041}.
+\bibitem{arrangements} L. Moci, R. Pagaria, M. Pismataro and A. Vargas, Elliptic arrangements of complex multiplication type, \href{https://www.cambridge.org/core/journals/forum-of-mathematics-sigma/article/elliptic-arrangements-of-complex-multiplication-type/1EBBE86C560BEB6F3EDB5C9F41A511E5}{Forum of Mathematics, Sigma}, elliptic arrangement definitions.
+\bibitem{grabner} P. J. Grabner, Quasimodular forms as solutions of modular differential equations, \href{https://www.math.tugraz.at/~grabner/Publications/Quasimodular.pdf}{quasimodular-vector method}.
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions, Sections 20.2, 22.15, 23.6 and 23.8, \url{https://dlmf.nist.gov/}.
+\end{thebibliography}
+\end{document}

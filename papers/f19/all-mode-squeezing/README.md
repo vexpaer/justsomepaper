@@ -1,0 +1,5 @@
+# All-mode squeezed number-state certificate (F19)
+
+**Ximing Wang** · December 24, 2026. Sharp single-mode Wigner–Husimi inequality for arbitrarily displaced and squeezed number states n=0–40 and countable convex mixtures, equality only coherent projectors. The n=0–7 result was previously accepted as OpenRSI #2086; the new all-mode generalized Laguerre bound and exact comparisons cover n=8–40. In particular n=40 has Wigner norm ≤5.840 and squared Husimi functional ≥6.622 uniformly. New 33 exact integer/rational checks, 3310 exact Fourier coefficient identities, five alternative-grid checks. No general F19 solution or Lean claim.
+
+[PDF](paper.pdf) · [TeX](paper.tex) · [certificate](certificate.py) · [root brackets](roots.json) · [independent checks](independent.py) · [output](output.txt). Run `python3 certificate.py 8 40` with NumPy and `python3 independent.py`. `roots.py` only proposes brackets using mpmath/SciPy; sign verification uses exact rational arithmetic. No official checker for the open problem. Earlier results and references are credited in the proof, priority remains provisional. No new release or external submission yet.

@@ -1,0 +1,3 @@
+# O.W.L. reassessment — December 24, 2026
+
+**A / 70 (provisional)**, from P/60; 18 difficulty, 17 originality, 13 importance, 13 reach, 5 history, 4 methodology. The actual all-rank one-sided optimality theorem and marginal Gowers inequality give a substantive restriction beyond the preceding universal-bound project. The descending computational-basis observation and Pauli/cube identity are prior; the equality characterization and one-sided theorem are new scoped evidence. [Proof](one-sided-schmidt/paper.pdf) · [exact replay](one-sided-schmidt/verify.py). No full E27, Lean of this theorem, external validation or O/E grade.

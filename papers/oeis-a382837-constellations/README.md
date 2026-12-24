@@ -25,3 +25,7 @@ lake build
 ## December 24: improved certificate and partial Lean verification
 
 Extending the cofactor prefix to B=58 with the unchanged modulus verifies the strictly stronger lower-density bound 30053165375655708163/488837377157850670950 > 6.1% (0.061478861437). Both exact independent Python enumerations pass. New standalone [Lean core](A382837DensityCore.lean), [kernel arithmetic](A382837DensityArithmetic.lean) and [bridge](A382837DensityBridge.lean) compile under Lean 4.24.0; they prove the scaled alternating cofactor bound and periodic count implication, the B=15 and B=23 numerical class sums, and the B=58 cofactor-bound specialization. The full B=58 class-weight sum and integration of the totient and divisor-list bridges remain unformalized. See [updated density certificate](DENSITY_CERTIFICATE.md) for exact scope and reproduction. No new release or OEIS submission.
+
+## December 24 sharper density bound
+
+[Forced-cofactor dynamic program](FORCED_COFACTOR_DENSITY.md) proves lower asymptotic density ≥6598006717913813791/103692776972877415050 >6.36% (0.0636303406132). The same 884736 gcd classes give 689018 certified classes; new cofactor correlation and integer dynamic programming independently verified. Run [certificate](density_forced_cofactor.py) with `--cutoff 1000` and optionally `--independent` for reverse DP. Earlier Lean core remains partial; the new certificate does not prove natural density existence or full formalization. No OEIS submission or new release.

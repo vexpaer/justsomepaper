@@ -1,0 +1,120 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,lmodern,hyperref}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={All-Mode Fourier Certificates for the Sharp Wigner-Husimi Inequality},hidelinks}
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}
+\title{All-Mode Fourier Certificates for the Sharp Wigner--Husimi Inequality through Forty Photons}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 24, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend the sharp single-mode Wigner--Husimi inequality to all Gaussian-unitary images of the number states of photon numbers zero through forty, with arbitrary squeezing and displacement, and to countable convex mixtures of these projectors. Equality occurs exactly at coherent projectors. The previously accepted written result treated photon numbers zero through seven. The new proof derives all angular Fourier coefficients in terms of generalized Laguerre polynomials, rather than using only the two highest modes, and supplies exact integer and rational certificates for every squeezing and each photon number 8--40. This is a restricted sector, not a resolution of the general inequality or a Lean proof.
+\end{abstract}
+\section{Statement and all-mode bound}
+Use the phase-space conventions of Gagatsos \cite{gagatsos} and the accepted partial result \cite{prior}. Write
+\[
+ N(\rho)=\int_{\mathbb R^2}|W_\rho|,\qquad
+ G(\rho)=(8\pi)^{-1/2}\int_{\mathbb R^2}\sqrt{Q_\rho}.
+\]
+\begin{theorem}
+For any state in the countable convex hull of one-mode Gaussian-unitary images of number-state projectors $|n\rangle\langle n|$ with $0\le n\le40$, one has $N(\rho)\le G(\rho)^2$, with equality exactly for coherent projectors.
+\end{theorem}
+The previously proved cases zero through seven \cite{prior} are retained, not claimed new. Displacements and rotations preserve both functionals, and squeezing preserves $N$ by Wigner covariance. It suffices to bound the Husimi functional of a real squeezed number state. Put $c=\cosh r\ge1$, $t=\tanh r\ge0$ (the opposite sign is equivalent by rotation). Its Bargmann function is
+\[
+ f_n(z)=\frac{e^{-tz^2/2}}{\sqrt{c\,n!}}
+ \left.\partial_u^n \exp(zu/c+tu^2/2)\right|_{u=0}.
+\]
+This follows by repeated application of the squeezed creation operator as in \cite{prior}. Circularize the Gaussian in the integral via
+$z=\Re w/\sqrt{1+t}+i\Im w/\sqrt{1-t}$, with Jacobian $c$.
+Set $a=\sqrt{(1+c^{-1})/2}$, $b=-\sqrt{(1-c^{-1})/2}$, so that $z/c=aw+b\bar w$ and $2ab=-t$. Write $w=\sqrt{2x}\,e^{i\theta}$. Then
+\[
+ G=\sqrt{\frac c{n!}}\int_0^\infty e^{-x}
+ \frac1{2\pi}\int_0^{2\pi}|P_n(x,\theta)|\,d\theta\,dx,
+\quad P_n=\left.\partial_u^n e^{(aw+b\bar w)u+tu^2/2}\right|_{u=0}.
+\]
+For every $0\le l\le\lfloor n/2\rfloor$, the coefficient of angular mode $n-2l$ is exactly
+\begin{equation}\label{eq:coef}
+ C_{n,l}(x)=\frac{n!}{(n-l)!}\left(\frac t2\right)^l
+ a^{n-2l}(2x)^{(n-2l)/2}L_l^{n-2l}(2x).
+\end{equation}
+Indeed, expand the generating function, taking $k$ quadratic powers and $l-k$ factors of $\bar w$. The coefficient is the sum over $0\le k\le l$ of
+\[
+ \frac{n!}{2^k k!(n-2k)!}\binom{n-2k}{l-k}
+ t^k a^{n-l-k}b^{l-k}(2x)^{(n-2k)/2}.
+\]
+Replace $b=-t/(2a)$ and set $j=l-k$. The factored sum is
+$\sum_{j=0}^l (-1)^j(2x)^j/((l-j)!j!(n-2l+j)!)$,
+which equals $L_l^{n-2l}(2x)/(n-l)!$. The expression extends by continuity to zero squeezing.
+Every Fourier coefficient has modulus no greater than the angular mean of $|P_n|$. Therefore
+\begin{equation}\label{eq:bound}
+ G^2\ge c\left(\int_0^\infty e^{-x}
+  \max_{0\le l\le\lfloor n/2\rfloor}
+   \frac{|C_{n,l}(x)|}{\sqrt{n!}}\,dx\right)^2.
+\end{equation}
+The pointwise maximum over all these modes makes the earlier two-mode estimate effective for substantially higher photon numbers.
+
+\section{Rigorous finite certificate}
+For each $n=8,\ldots,40$ the Wigner norm equals
+$N_n=\int_0^\infty e^{-x}|(-1)^nL_n(2x)|\,dx$.
+The provided rational root intervals in \texttt{roots.json} have mesh $10^{-70}$. The verifier checks the exact alternating signs of $p(x)=(-1)^n L_n(2x)$ at both endpoints of $n$ disjoint positive intervals; these account for every root by degree. Solve $q'-q=p$ by downward polynomial recursion. Splitting at the roots evaluates the integral as the alternating boundary sum of $e^{-x}q(x)$, with the last boundary at infinity zero. Specifically, for increasing roots $r_i$ indexed from zero,
+\[
+ N_n=(-1)^n+2\sum_{i=0}^{n-1}(-1)^{n+i}e^{-r_i}q(r_i),
+ \qquad q(0)=-1.
+\]
+Every term is bounded above by a rational interval enclosure. For the exponential, write $x=m y$, $m=\max(1,\lceil x\rceil)$, $0\le y\le1$, enclose $e^{-y}$ between its odd-degree 61 and even-degree 62 Taylor sums, round outward at scale $10^{70}$, then take the $m$th power with outward rounding. Polynomial interval endpoints use rational arithmetic; no floating-point root estimate is used as a proof.
+
+For \eqref{eq:bound}, discretize $z=1/c\in(0,1]$ into intervals $[k/C,(k+1)/C]$, $C=1000$. In each interval,
+\[
+ c\ge C/(k+1),\quad
+ a\ge\sqrt{(C+k)/(2C)},\quad
+ t\ge\sqrt{1-((k+1)/C)^2}.
+\]
+This covers arbitrarily large finite squeezing without a separate asymptotic argument, and also the endpoint $c=1$. On the radial interval $j/D\le x\le(j+1)/D$ with $D=100$, retain only $0\le x\le\max(20,2n)$. To enclose the generalized Laguerre factor, write $u=2x=(2j+1+v)/D$ for $|v|\le1$. The integer polynomial
+\[
+ D^l l! L_l^\alpha((2j+1+v)/D)=\sum_{i=0}^l A_i v^i
+\]
+is computed by binomial expansion with $\alpha=n-2l$. Consequently
+$|L_l^\alpha(2x)|\ge\max(0,|A_0|-\sum_{i\ge1}|A_i|)/(D^l l!)$.
+The other nonnegative radial factors $e^{-x}$, $(2x)^{\alpha/2}$ are bounded respectively at the right and left endpoints, the exponential by an odd-degree Taylor lower bound for $e^{-1/D}$ and repeated downward multiplication. All square roots are integer floors or, for the denominator $\sqrt{n!}$, rounded upward. The radial factors include $2^{-l}$ from \eqref{eq:coef}; angular parameter factors are $a^{n-2l}t^l$. The main scales are $10^{70}$ for radial and $10^8$ for angular arithmetic. The vectorized integer products and sums are explicitly checked within signed 64-bit range before use; the polynomial and exponential intervals use unbounded Python integers and fractions.
+
+Taking the largest of the certified lower bounds across modes in each radial cell gives a valid lower integral sum for every $c$ in that interval. Squaring, multiplying by the lower endpoint for $c$, and taking the minimum over all $C$ intervals gives a certified lower bound on $G^2$ for every squeeze. The following outward-rounded thousandths establish strict separation for all the new photon numbers.
+\begin{center}
+\small
+\begin{tabular}{rrr|rrr|rrr}
+\toprule
+$n$&$N_n\le$&$G^2\ge$&$n$&$N_n\le$&$G^2\ge$&$n$&$N_n\le$&$G^2\ge$\\
+\midrule
+8&2.874&3.273&19&4.164&4.733&30&5.116&5.812\\
+9&3.017&3.433&20&4.260&4.843&31&5.193&5.899\\
+10&3.153&3.586&21&4.354&4.949&32&5.269&5.984\\
+11&3.283&3.733&22&4.446&5.053&33&5.344&6.068\\
+12&3.407&3.873&23&4.535&5.155&34&5.418&6.151\\
+13&3.526&4.008&24&4.623&5.255&35&5.491&6.233\\
+14&3.641&4.139&25&4.709&5.352&36&5.563&6.313\\
+15&3.752&4.265&26&4.794&5.448&37&5.633&6.392\\
+16&3.860&4.387&27&4.876&5.541&38&5.703&6.470\\
+17&3.964&4.506&28&4.958&5.633&39&5.772&6.547\\
+18&4.065&4.621&29&5.038&5.723&40&5.840&6.622\\
+\bottomrule
+\end{tabular}
+\end{center}
+The 33 comparisons are exact. The companion independent checker expands the Fourier coefficients directly in two ways over rational numbers, and replays selected sizes on a different radial and reciprocal-squeeze grid. The root intervals are data, verified by sign arithmetic.
+
+\section{Mixtures, equality, and scope}
+On this uniformly bounded range of photon numbers the component Wigner norms have a common finite bound by the above proof and \cite{prior}; Wigner functions of a countable mixture therefore sum absolutely in $L^1$ (and agree with the density operator by trace-norm convergence and the Weyl/Wigner pairing). Convexity gives $N(\rho)\le\sum_i w_iN(\rho_i)$. The Husimi functions combine pointwise. By Cauchy--Schwarz on the countable nonnegative sequences $\sqrt{w_i Q_i(x)}$, $\sqrt{w_i Q_i(y)}$, followed by Tonelli,
+\[
+ G(\rho)^2\ge\sum_i w_i G(\rho_i)^2.
+\]
+If one positive-weight component is strict, these inequalities are strict, also if the left Husimi bound is infinite. If all components are coherent and at least two centers differ, their positive Husimi densities have nonconstant ratio; Cauchy--Schwarz is strict for an open set of pairs $(x,y)$. Thus equality requires all positive-weight projectors to coincide at one coherent state, which indeed attains it.
+
+The result does not apply to general superpositions or every photon number. The actual Wigner and Husimi conventions and number-state arguments are those of Gagatsos \cite{gagatsos} and the earlier accepted eight-state proof \cite{prior}. The public problem PC-90038 has independent universal weaker bounds \cite{weak} and a verifier for coherent Fock superpositions \cite{numeric}; neither is a claim of the same all-squeezings strict class through forty photons. No official checker exists for the general problem. This manuscript is a mathematical preprint with exact certificates, not a new external acceptance, a full F19 proof, or a Lean verification. AI assistance was used in the derivation and verification.
+\begin{thebibliography}{9}
+\bibitem{gagatsos} C. N. Gagatsos, Wigner negativity costs phase-space area, \href{https://arxiv.org/abs/2611.30969}{arXiv:2611.30969}, Conjecture 1.
+\bibitem{prior} X. Wang, Sharp Wigner--Husimi bound for Gaussian images of the first eight number states, \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/2086}{Physics Commons \#2086} (accepted partial result).
+\bibitem{weak} Physics Commons \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/1209}{\#1209}, universal factor and excess bounds.
+\bibitem{numeric} Physics Commons \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/1487}{\#1487}, certified integral verifier.
+\end{thebibliography}
+\end{document}
+

@@ -20,9 +20,9 @@
   "counts": {
     "O": 3,
     "E": 33,
-    "A": 41,
+    "A": 42,
     "P": 172,
-    "D": 57,
+    "D": 56,
     "T": 11,
     "Pending": 10
   },
@@ -3434,32 +3434,35 @@
       "previous_preliminary_total": null
     },
     "papers/e27-nonlocal-magic-constant": {
-      "grade": "P",
+      "grade": "A",
       "assessment": "provisional",
-      "preliminary_total": 60,
+      "preliminary_total": 70,
       "dimensions": {
-        "difficulty": 17,
-        "originality": 14,
+        "difficulty": 18,
+        "originality": 17,
         "importance": 13,
-        "reach": 10,
-        "history_attention": 3,
-        "method_innovation": 3
+        "reach": 13,
+        "history_attention": 5,
+        "method_innovation": 4
       },
-      "basis": "Eighth-root subadditivity and strict constant reduction; full c1=0 conjecture open, conditional Lean scope distinguished.",
-      "total": 60,
+      "basis": "Eighth-root subadditivity and strict constant reduction; full c1=0 conjecture open, conditional Lean scope distinguished. One-sided CB/Clifford Schmidt-basis optimum for all spectra, ranks and unequal bipartitions with other side unrestricted via marginal Gowers and direct polarization; sorted CB observation prior. Affine rearrangement equality and opposite stabilizer necessary condition. Reassessment A/70; unrestricted E27 open and new theorem not Lean.",
+      "total": 70,
       "gate_checks": {
-        "E": false,
         "A": true,
-        "O": "not assessed; total below threshold"
+        "E": false,
+        "O": "not a full open-problem resolution or comparable impact"
       },
       "evidence": [
         "https://github.com/vexpaer/justsomepaper/blob/dd1243272f2f9c448ff0f20e71b8aadc8e2c6879/README.md",
-        "https://github.com/vexpaer/justsomepaper/tree/dd1243272f2f9c448ff0f20e71b8aadc8e2c6879/papers/e27-nonlocal-magic-constant"
+        "https://github.com/vexpaer/justsomepaper/tree/dd1243272f2f9c448ff0f20e71b8aadc8e2c6879/papers/e27-nonlocal-magic-constant",
+        "papers/e27-nonlocal-magic-constant/one-sided-schmidt/paper.tex",
+        "papers/e27-nonlocal-magic-constant/one-sided-schmidt/verify.py",
+        "papers/e27-nonlocal-magic-constant/one-sided-schmidt/verify-equality.py"
       ],
-      "assessment_date": "2026-12-04",
-      "assessment_scope": "Provisional research-value estimate from project summary and selected project README; no independent proof or priority audit.",
+      "assessment_date": "2026-12-24",
+      "assessment_scope": "Independently reviewed scoped mathematical supplement and exact replay; priority provisional; Lean coverage separately stated.",
       "previous_grade": "P",
-      "previous_preliminary_total": null
+      "previous_preliminary_total": 60
     },
     "papers/e28-liu-low-yin-sre-disproof": {
       "grade": "P",
@@ -3848,33 +3851,36 @@
     "papers/f19": {
       "grade": "A",
       "assessment": "provisional",
-      "preliminary_total": 65,
+      "preliminary_total": 70,
       "dimensions": {
         "difficulty": 18,
-        "originality": 16,
+        "originality": 17,
         "importance": 13,
-        "reach": 10,
+        "reach": 13,
         "history_attention": 5,
-        "method_innovation": 3
+        "method_innovation": 4
       },
-      "basis": "Sharp countable Fock-diagonal result and strict analytic extension to all squeezings of one-, two-, and three-photon number states, plus an all-photon large-squeeze regime. The angular estimate and rational three-photon certificate are in the revised manuscript; only the original explicit planar diagonal series is covered by Lean. General F19 remains open. Provisional priority only.",
-      "total": 65,
+      "basis": "Sharp countable Fock-diagonal result and strict analytic extension to all squeezings of one-, two-, and three-photon number states, plus an all-photon large-squeeze regime. The angular estimate and rational three-photon certificate are in the revised manuscript; only the original explicit planar diagonal series is covered by Lean. General F19 remains open. Provisional priority only. All-mode Fourier/Laguerre derivation and exact 33 uniform comparisons extend previously accepted n=0–7 to n=0–40, also countable mixtures; coherent equality. Reassessment A/70; no arbitrary superpositions or full F19, Lean, or new external review.",
+      "total": 70,
       "gate_checks": {
         "A": true,
         "E": false,
-        "O": "does not resolve general F19 or establish comparable impact"
+        "O": "not a full open-problem resolution or comparable impact"
       },
       "evidence": [
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/f19/paper/manuscript.tex",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/f19/verify_squeezed_n3.py",
         "https://arxiv.org/abs/2611.30969",
         "https://research.shunyaekam.com/papers/sparse-fock-coherence/",
-        "https://the-omega-institute.github.io/trureturing-mdbook/Library/ContinuousObservables/gagatsos2026wignerhusimi.html"
+        "https://the-omega-institute.github.io/trureturing-mdbook/Library/ContinuousObservables/gagatsos2026wignerhusimi.html",
+        "papers/f19/all-mode-squeezing/paper.tex",
+        "papers/f19/all-mode-squeezing/certificate.py",
+        "papers/f19/all-mode-squeezing/independent.py"
       ],
-      "assessment_date": "2026-12-14",
-      "assessment_scope": "Independently rederived mathematical extension on main. Ongoing scope and originality review; no full F19, no Lean validation of the squeezing theorem, and no peer-review claim.",
-      "previous_grade": "P",
-      "previous_preliminary_total": 62
+      "assessment_date": "2026-12-24",
+      "assessment_scope": "Independently reviewed scoped mathematical supplement and exact replay; priority provisional; Lean coverage separately stated.",
+      "previous_grade": "A",
+      "previous_preliminary_total": 65
     },
     "papers/fallon-warnberg-rainbow-grid-conjecture-2": {
       "grade": "P",
@@ -5890,31 +5896,33 @@
       "previous_preliminary_total": null
     },
     "papers/oeis-a382837-constellations": {
-      "grade": "D",
+      "grade": "P",
       "assessment": "provisional",
-      "preliminary_total": 35,
+      "preliminary_total": 47,
       "dimensions": {
-        "difficulty": 10,
-        "originality": 10,
-        "importance": 6,
-        "reach": 5,
-        "history_attention": 2,
-        "method_innovation": 2
+        "difficulty": 13,
+        "originality": 14,
+        "importance": 7,
+        "reach": 7,
+        "history_attention": 3,
+        "method_innovation": 3
       },
-      "basis": "Strengthened finite-constellation statements only; credit earlier original conjecture proof.",
-      "total": 35,
+      "basis": "Strengthened finite-constellation statements only; credit earlier original conjecture proof. Independent B58 lower density improved from 6.147886% to 6.363034% with new next-cofactor correlation and forward/backward DP on unchanged modulus. 689018 certified classes; no natural density existence, previous partial Lean only, original even-gap priority credited. P/47.",
+      "total": 47,
       "gate_checks": {
-        "E": false,
         "A": false,
-        "O": "not assessed; total below threshold"
+        "E": false,
+        "O": "not a full open-problem resolution or comparable impact"
       },
       "evidence": [
-        "https://github.com/vexpaer/justsomepaper/blob/dd1243272f2f9c448ff0f20e71b8aadc8e2c6879/README.md"
+        "https://github.com/vexpaer/justsomepaper/blob/dd1243272f2f9c448ff0f20e71b8aadc8e2c6879/README.md",
+        "papers/oeis-a382837-constellations/FORCED_COFACTOR_DENSITY.md",
+        "papers/oeis-a382837-constellations/density_forced_cofactor.py"
       ],
-      "assessment_date": "2026-12-04",
-      "assessment_scope": "Provisional six-component estimate from repository index scope and documented attribution; detailed source and proof review remains pending.",
+      "assessment_date": "2026-12-24",
+      "assessment_scope": "Independently reviewed scoped mathematical supplement and exact replay; priority provisional; Lean coverage separately stated.",
       "previous_grade": "D",
-      "previous_preliminary_total": null
+      "previous_preliminary_total": 35
     },
     "papers/oeis-a386970": {
       "grade": "P",

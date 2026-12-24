@@ -48,3 +48,7 @@ Original repository materials are available under [CC BY 4.0](LICENSE). Original
 ## Ongoing research
 
 [General pure-state research snapshot](../../research/f19/README.md) is separate from this paper and is excluded from its release bundle. Its prior CI failed; it does not establish the general conjecture.
+
+## December 24 all-mode extension
+
+[Complete supplement](all-mode-squeezing/paper.pdf): for arbitrary displacement and squeezing of all number states n=0–40 and countable mixtures, the sharp F19 bound holds, with equality exactly at coherent projectors. n=0–7 is the earlier accepted PC-90038 result; new n=8–40 are established by exact all-angular-mode Fourier/Laguerre bounds with 33 interval comparisons and five alternate grid checks. n=40: 5.840 < 6.622. No general F19/Lean claim or new release. [Proof and scripts](all-mode-squeezing/).

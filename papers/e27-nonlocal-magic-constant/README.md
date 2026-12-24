@@ -93,3 +93,7 @@ python3 verify_e27.py
 ## Release
 
 - [v2.1.0](https://github.com/vexpaer/justsomepaper/releases/tag/e27-nonlocal-magic-constant-v2.1.0)
+
+## December 24 new one-sided theorem
+
+[Paper](one-sided-schmidt/paper.pdf): CB exactly maximizes order-two stabilizer purity for any Schmidt spectrum and rank, even with arbitrary unitary on one party, provided the other Schmidt basis is a common Clifford image of the computational basis with arbitrary label assignments/phases. The marginal Gowers bound, sorting and equality necessities are proved separately. [Exact verification](one-sided-schmidt/). This theorem is unconditional as mathematics and is not Lean-formalized; the preceding Lean audit and its conditional theorems are unchanged. General E27 is still open.

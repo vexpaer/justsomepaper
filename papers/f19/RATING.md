@@ -13,3 +13,6 @@ The rated result is a partial solution of F19, not a solution for general single
 | Method | 3 | The Gaussian-ellipse change of variables isolates the top angular Fourier coefficient, with a rational Laguerre certificate for the low-photon case. |
 
 The project qualifies for A, not E or O. The exact arithmetic verifier is not a Lean proof of the squeeze section. Existing Lean only checks the explicit diagonal series. Closest checked sources: [Gagatsos](https://arxiv.org/abs/2611.30969), [sparse Fock-coherence bounds](https://research.shunyaekam.com/papers/sparse-fock-coherence/), and [TruReTuring](https://the-omega-institute.github.io/trureturing-mdbook/Library/ContinuousObservables/gagatsos2026wignerhusimi.html). The last source reports reuse of Wang's estimate; it does not establish priority for the squeeze result or imply coauthorship of the superposition theorem.
+
+
+December 24: **A / 70 (provisional)**, 18/17/13/13/5/4. Full angular coefficient formula and exact uniform comparisons for 8–40 strengthen the prior accepted sector 0–7 and cover countable mixtures. Reach and methodology increased; no full F19 or new Lean. [Proof](all-mode-squeezing/paper.pdf), [replay](all-mode-squeezing/certificate.py).

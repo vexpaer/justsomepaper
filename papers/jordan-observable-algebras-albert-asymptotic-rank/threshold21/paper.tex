@@ -1,0 +1,116 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={Mixed-Trace Asymptotic Rank Separation in Dimension Twenty-One},hidelinks}
+\newtheorem{theorem}{Theorem}
+\title{Mixed-Trace Asymptotic Rank Separation in Dimension Twenty-One}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 24, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend the certified range of strict mixed-trace asymptotic rank
+separation from dimensions $a\ge22$ to all $a\ge21$.
+At a new feasible rectangular spectral point, an exact rational-power
+certificate gives a lower bound $441.128206>21^2$ for both symmetric
+and exterior mixed traces in dimension 21.
+\end{abstract}
+\begin{theorem}
+Let $U_a(A,S,T)=\operatorname{tr}(AST)$, with arbitrary complex
+$a\times a$ matrices $A$ and symmetric matrices $S,T$; let $V_a$ be
+the corresponding exterior form with skew-symmetric $S,T$.
+For every integer $a\ge21$,
+\[
+ \min\{\widetilde R(U_a),\widetilde R(V_a)\}>a^2.
+\]
+In dimension $21$ the certified lower bound is $441.128206$.
+\end{theorem}
+\begin{proof}
+We only need to prove dimension 21, by the preceding all-$a\ge22$
+theorem \cite{asymmetric}. Zhou's rectangular spectral region
+\cite[Theorem 1.6]{zhou} admits the price triple
+\[
+ x=P_{AS}=P_{AT}=\frac{11}{12},\qquad P_{ST}=y=\frac{11}{36}.
+\]
+Indeed $J-2P$ is the Gram matrix of the three unit vectors
+$(1,0)$, $(-5/6,\sqrt{11}/6)$, $(-5/6,-\sqrt{11}/6)$, and the perimeter
+$2x+y=77/36$ exceeds 2. Fix a common spectral point with these prices.
+
+Let $m_j$ be the minimum of the two mixed-trace values at this point,
+and $b_j$ the orientation-specific symmetric/exterior product minimum
+in the preceding lift, with output in the $S$ or $T$ leg \cite{asymmetric,full}.
+The base restrictions give
+\[
+ b_2\ge2^{11/12},\quad b_3\ge3\,2^{5/108},\quad
+ m_2\ge1,\quad m_3\ge3^{11/6}.
+\]
+The $b_3$ exponent is $(2x+y-2)/3$; the $m_3$ bound follows
+from the nine independent products of the three off-diagonal
+symmetric or skew-symmetric basis matrices in dimension three.
+
+For $j=d+e$ with $d,e\ge2$, the four product blocks of the
+previously proved tight-support lift have masses $(p,q,r,r)$,
+where $p+q+2r=1$. The marginal counts determine all four frequencies;
+in particular the input marginals are $(p+r,q+r)$ and the output is
+$(p,2r,q)$. Thus, with binary-base entropy $H$,
+\[
+ b_j\ge 2^{\min\{H(p+r,q+r),\,H(p,2r,q)\}}
+ b_d^p b_e^q (de)^{(x+y)r}. \tag{1}
+\]
+To see the outer lift, partition coordinates into parts of sizes $d,e$
+with grades 0 and 1, and remove the small diagonal spaces in both
+$S,T$. The retained tight grade blocks are
+$(0,2,2)$, $(1,1,2)$, $(-1,2,1)$ and $(0,1,1)$ (the last grade is negated
+for its label). Their respective lower values are
+$m_e$, $b_e d^x$, $b_e d^x$, and $e^{2x}d^y$.
+The last block restricts the arbitrary matrix to the $e$-square
+part of the crossed product, a rectangular matrix multiplication tensor.
+The marginal types of masses $(p,w/2,w/2,z)$ with $p+w+z=1$
+fix those four block frequencies. Applying the same tight-support
+lift gives
+\[
+ m_j\ge 2^{\min\{H(w/2,w/2,1-w),\,H(p+w/2,1-p-w/2)\}}
+ m_e^p (b_e d^x)^w(e^{2x}d^y)^z . \tag{2}
+\]
+As before, this equation allows $d=1$: no small skew diagonal
+space or $b_1$ factor is used. These lifts use additivity,
+multiplicativity and monotonicity at one common spectral point,
+not separate rank estimates in different blocks.
+
+The certificate \texttt{verify.py} fixes rational masses with denominator
+240 and evaluates (1)--(2) on a downward grid with scale $10^6$.
+All lower-bound comparisons are raised to the integer power 17280.
+For a marginal with counts $n_i$ of sum 17280, its entropy power is
+$17280^{17280}/\prod_{n_i>0}n_i^{n_i}$. Hence the smaller of two
+entropies corresponds exactly to the larger integer denominator.
+All other exponents become integers, so the verifier checks the
+proposed lower numerators by integer inequalities, with no floating
+point. Some resulting lower bounds are
+\[
+\begin{array}{c|rr}
+a&m_a\ \text{certified lower bound}&a^2\\
+\hline
+18&317.212848&324\\
+19&356.202588&361\\
+20&397.425939&400\\
+21&441.128206&441 .
+\end{array}
+\]
+The 39 exact integer-power comparisons pass. Thus the chosen spectral
+point gives strict separation at 21, and the prior theorem covers
+every larger dimension.
+\end{proof}
+The present supplement does not establish separation at $a\le20$,
+exact asymptotic rank, a new general matrix multiplication exponent,
+or Lean formalization. The earlier balanced limiting coefficient
+is unchanged. AI assistance was used in exploration, drafting and
+certificate preparation.
+\begin{thebibliography}{9}
+\bibitem{zhou} H. Zhou, \emph{Asymptotic spectral geometry and the complexity of tensors},
+\href{https://arxiv.org/abs/2611.38525}{arXiv:2611.38525v3}.
+\bibitem{asymmetric} X. Wang, \emph{An Asymmetric Spectral Lift for Symmetric
+and Exterior Mixed Traces}, \href{https://github.com/vexpaer/justsomepaper/tree/5f3bc5bca1c6c7fda493600f2033ac03d13942e7/papers/jordan-observable-algebras-albert-asymptotic-rank/asymmetric-mixed-trace}{pinned source}, December 24, 2026.
+\bibitem{full} X. Wang, \emph{Full Product-Span Restrictions and a Sharper Finite Spectral Lift for Mixed Traces},
+\href{https://github.com/vexpaer/justsomepaper/tree/33f8cc5d23cde3c8f5c731ef2f3e5aeb7f3ec673/papers/jordan-observable-algebras-albert-asymptotic-rank/full-product-span}{pinned source}, December 24, 2026.
+\end{thebibliography}
+\end{document}

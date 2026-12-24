@@ -31,3 +31,8 @@ The [seven-vector supplement](order-six-seven-vector/paper.pdf) closes one of th
 ## Reassessment — complete sixth-order tight frames (December 25)
 
 **Provisional E / 87**, component scores 22/22/15/15/8/5. Reach +1 for completion of the sixth-order unit-norm tight-frame theorem across all admissible dimensions and lengths and the reusable sharp weighted path bound; no O-gate increase since arbitrary PSD higher orders and the unsquared conjecture remain unresolved. Proof and 431 exact matrix replays verified. [New PDF](order-six-triple-partition/paper.pdf). No Lean or external acceptance.
+
+
+## Reassessment — near-complete seventh-order tight frames (December 25)
+
+Reassessed after verifying the new [seventh-order supplement](order-seven-alternating-path/paper.pdf). The alternating-path polytope and refined collision moments extend the scope to every seventh-order tight frame except qubit lengths eleven and twelve, and specified eighth-order regimes. The six evidence scores remain 22/22/15/15/8/5, provisional E/87. Substantive additional scope within existing reach and method calibration, not evidence beyond the anchors or of an O-level resolution. No general PSD higher-order, unsquared, Lean, or external acceptance claim.

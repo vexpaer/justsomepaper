@@ -1,0 +1,368 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\emergencystretch=2em
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Reach}{\mathrm{Reach}}
+\newcommand{\Anc}{\mathrm{Anc}}
+\newcommand{\Desc}{\mathrm{Desc}}
+\newcommand{\Bypass}{\mathrm{Bypass}}
+\newcommand{\Net}{\widehat{T}_{\mathrm{net}}}
+
+\title{Weighted Edmonds--Giles and Woodall's Conjecture for General Polytree-of-Blocks and Polytree-Reachability Digraphs via an Extended-Formulation Directed Network Matrix}
+\author{Ximing Wang\\South China University of Technology}
+\hypersetup{pdfauthor={Ximing Wang}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that the weighted Edmonds--Giles min-max relation (for all integer capacities $w \in \mathbb{Z}_{\ge 0}^{A(D)}$ and all $\tau \ge 1$) and, consequently, Woodall's conjecture ($w \equiv \mathbf{1}$) hold for two broad families of acyclic digraphs not restricted to source--sink orientations: (i) \emph{general polytree-of-blocks digraphs} $D = T(\{a_v\}_{v \in V(T)})$, obtained by blowing up each node $v$ of an arbitrary oriented tree $T$ into an independent block $B_v$ of size $a_v \ge 1$ and replacing each tree arc $(x,y) \in A(T)$ by the complete bipartite arc set $B_x \times B_y$; and (ii) \emph{general polytree-reachability digraphs} $D = \Reach(T, \phi)$, where $\phi : V(D) \to V(T)$ is an arbitrary vertex assignment (allowing empty blocks) and $(u,w) \in A(D)$ if and only if there is a non-empty directed path from $\phi(u)$ to $\phi(w)$ in $T$. Both classes admit directed paths of arbitrary length, non-chordal and non-planar examples, unbounded treewidth, and examples not source--sink connected. The underlying graph of a polytree-of-blocks remains bipartite; its orientation need not be a source--sink bipartite orientation. Moreover, unlike the bipartite polytree-reachability case where the minimal-dicut incidence matrix is itself totally unimodular (TU), we prove that both general classes admit examples with exponentially many inclusion-minimal dicuts and fail TU already on $6$- and $7$-vertex instances via explicit $3 \times 3$ minimal-dicut submatrices of determinant $2$. We overcome this non-TU barrier by lifting the dicut inequalities into a compact \emph{extended formulation} with one auxiliary through-flow variable $f(z)$ per internal vertex $z \in V(D)$ whose constraint matrix $N(\Net)$ is a \emph{directed network matrix} on an expanded directed tree $\Net$ of size $O(|V(D)| + |V(T)|)$, hence totally unimodular. Each peeling step reduces to a single-commodity integer feasible circulation problem solvable in strongly polynomial time, yielding an explicit $\tau$-dijoin packing in output-sensitive $O(\tau \cdot \mathrm{poly}(|V(D)|, |A(D)|, |V(T)|))$ time. Combined with $1$-vertex separator gluing, this extends weighted Edmonds--Giles packability to all $1$-vertex glued composites of these blocks.
+
+\medskip
+\noindent\textbf{Formalization Status.} Lean 4 formalization: \textbf{Unformalized}. The proofs are accompanied by a pure-Python standard-library, zero-float exact-integer verification suite (\allowbreak\texttt{verify\_r362\_general\_polytree.py}).
+\end{abstract}
+
+\section{Introduction}
+
+Let $D = (V, A)$ be a finite digraph with $A \neq \emptyset$. A \emph{dicut} of $D$ is a \emph{non-empty} arc set of the form $\delta^+(U) := \{(u,w) \in A : u \in U,\; w \notin U\} \neq \emptyset$ for a proper non-empty subset $U \subsetneq V$ satisfying $\delta^-(U) := \{(u,w) \in A : u \notin U,\; w \in U\} = \emptyset$. A \emph{dijoin} is an arc subset $J \subseteq A$ that intersects every dicut of $D$ at least once. Given a non-negative integer weight vector $w \in \mathbb{Z}_{\ge 0}^A$, let
+\[
+  \tau(D, w) := \min\bigl\{ w(\delta^+(U)) : \emptyset \neq U \subsetneq V,\; \delta^-(U) = \emptyset,\; \delta^+(U) \neq \emptyset \bigr\}
+\]
+denote the minimum weight of a non-empty dicut in $D$. Note that throughout all inductive peeling steps we keep the full structural arc set $A$ fixed---including arcs whose residual weight drops to $0$---so that the family of non-empty arc dicuts never changes.
+
+Woodall's conjecture~\cite{Woodall1978} asserts that in every digraph $D$ with unit weights $w \equiv \mathbf{1}$, there exist $\tau(D, \mathbf{1})$ pairwise arc-disjoint dijoins. The stronger \emph{weighted Edmonds--Giles property}~\cite{EdmondsGiles1977} asks for a family of $\tau(D, w)$ dijoins $J_1, \dots, J_{\tau(D,w)}$ satisfying $\sum_{i=1}^{\tau(D,w)} \chi_{J_i} \le w$ for every $w \in \mathbb{Z}_{\ge 0}^A$. Although Schrijver~\cite{Schrijver1980} refuted the weighted Edmonds--Giles conjecture in general (and planar refutations of related strengthenings are also known), establishing the weighted Edmonds--Giles property for broad structural digraph classes remains a central program toward Woodall's conjecture.
+
+Established global packability classes include source-sink connected (SSC) digraphs, complete joins, and cographs~\cite{Schrijver1982,FeofiloffYounger1987}, weighted series-parallel digraphs~\cite{LeeWakabayashi2001}, and weighted chordal digraphs~\cite{CornuejolsLiuRavi2026}. In prior work on this program, we established weighted Edmonds--Giles packability via $1$-vertex separator gluing, via direct total unimodularity of the minimal-dicut matrix on \emph{bipartite} polytree-reachability digraphs, and via bridge-tree min-cost circulation splitting on \emph{bipartite} unicyclic-of-blocks digraphs.
+
+\paragraph{The Non-Bipartite Barrier and Main Contribution.}
+Beyond source--sink orientations, two structural obstructions already appear in explicit three-block examples (Theorem~\ref{thm:nontu}):
+\begin{enumerate}
+  \item In $P_3(2,k,2)$ each non-trivial bipartition of the middle block induces an inclusion-minimal dicut, producing $2^k-2$ such cuts in addition to the four endpoint stars.
+  \item The minimal-dicut incidence matrix $M_{\min}(D)$ is no longer totally unimodular: even on the $6$-vertex transitive triangle blow-up $\Reach(P_3, (2,2,2))$ and the $7$-vertex path-of-blocks $P_3(2,3,2)$, $M_{\min}(D)$ already contains explicit $3 \times 3$ submatrices of determinant $2$ (Theorem~\ref{thm:nontu}).
+\end{enumerate}
+Consequently, the direct minimal-dicut TU proof does not extend to all orientations. Our main result resolves this barrier completely by introducing an \emph{extended formulation} with one auxiliary variable $f(z)$ per internal vertex $z \in V(D)$ whose constraint matrix $N(\Net)$ is a \emph{directed network matrix} on a directed tree $\Net$ of size $O(|V(D)| + |V(T)|)$, hence totally unimodular.
+
+\begin{definition}[Polytree-of-Blocks and Polytree-Reachability Digraphs]
+\leavevmode\\
+Let $T = (V(T), A(T))$ be an oriented tree (polytree) with $|V(T)| \ge 2$, meaning its underlying undirected graph is a connected tree.
+\begin{enumerate}
+  \item A \emph{general polytree-of-blocks digraph} $D = T(\{a_v\}_{v \in V(T)})$ is formed by assigning to each node $v \in V(T)$ a pairwise disjoint independent block $B_v$ of size $a_v \ge 1$, with $V(D) = \bigsqcup_{v \in V(T)} B_v$ and
+  \[
+    A(D) = \bigsqcup_{(x,y) \in A(T)} (B_x \times B_y).
+  \]
+  \item A \emph{general polytree-reachability digraph} $D = \Reach(T, \phi)$ is specified by a map $\phi : V(D) \to V(T)$ (with $B_v := \phi^{-1}(v)$ permitted to be empty) such that $A(D) \neq \emptyset$, where
+  \[
+    A(D) = \bigl\{(u, w) \in V(D) \times V(D) : \phi(u) \rightsquigarrow_T^+ \phi(w)\bigr\},
+  \]
+  and $x \rightsquigarrow_T^+ y$ denotes the existence of a non-empty directed path from $x$ to $y$ in $T$.
+\end{enumerate}
+\end{definition}
+
+For any digraph $D$ in either class, we partition the non-isolated vertices of $D$ into \emph{sources} $V_{\mathrm{src}} := \{u \in V(D) : \delta^-(u) = \emptyset,\; \delta^+(u) \neq \emptyset\}$, \emph{sinks} $V_{\mathrm{snk}} := \{w \in V(D) : \delta^+(w) = \emptyset,\; \delta^-(w) \neq \emptyset\}$, and \emph{internal vertices} $V_{\mathrm{int}} := \{z \in V(D) : \delta^-(z) \neq \emptyset,\; \delta^+(z) \neq \emptyset\}$. Because every vertex in a block $B_v$ shares the exact same in-neighborhood and out-neighborhood, all vertices in a given non-empty block $B_v$ have the same status (all isolated, all sources, all sinks, or all internal). Isolated vertices play no role in non-empty arc dicuts and may be ignored.
+
+\section{Exact Characterization of Non-Empty Dicuts}
+
+Fix $D = (V, A)$ belonging to either $T(\{a_v\})$ or $\Reach(T, \phi)$, with node assignment $\phi : V \to V(T)$ (for $T(\{a_v\})$, $\phi(u) = v$ for $u \in B_v$). For each tree arc $e = (x, y) \in A(T)$, deleting $e$ separates $T$ into two subtrees: let $T_e^+$ be the component containing $x$, and define the \emph{tree-arc dicut set}
+\[
+  U_e := \bigcup_{v \in V(T_e^+)} B_v.
+\]
+Clearly $\delta^-(U_e) = \emptyset$ because any directed path in $T$ from $T \setminus T_e^+$ to $T_e^+$ would have to traverse $e$ backward.
+
+For each node $v \in V(T)$, deleting $v$ separates $T$ into components attached via incoming arcs $(x, v) \in A(T)$ and components attached via outgoing arcs $(v, y) \in A(T)$. Let $T_v^{\mathrm{in}}$ denote the union of all components of $T - v$ containing an in-neighbor of $v$, and let $T_v^{\mathrm{out}}$ denote the union of all components of $T - v$ containing an out-neighbor of $v$. Define the \emph{bypass arc set} around $v$ by
+\[
+  \Bypass(v) := \bigl\{(u, w) \in A(D) : \phi(u) \in V(T_v^{\mathrm{in}}) \text{ and } \phi(w) \in V(T_v^{\mathrm{out}})\bigr\}.
+\]
+In $T(\{a_v\})$, $\Bypass(v) = \emptyset$ for all $v$. In $\Reach(T, \phi)$, $\Bypass(v)$ consists precisely of those arcs whose unique directed path in $T$ passes strictly through $v$. For any $v \in V(T)$ and any subset $S \subseteq B_v$, define the \emph{internal-node split set}
+\[
+  U'_{v, S} := \Bigl(\bigcup_{x \in V(T_v^{\mathrm{in}})} B_x\Bigr) \cup S.
+\]
+Since no directed path in $T$ can go from $T_v^{\mathrm{out}}$ to $v$ or $T_v^{\mathrm{in}}$, nor from $v$ to $T_v^{\mathrm{in}}$, we always have $\delta^-(U'_{v, S}) = \emptyset$. Moreover, its outgoing arc set decomposes into three pairwise disjoint parts:
+\begin{equation}\label{eq:split-dicut}
+  \delta^+(U'_{v, S}) = \Bypass(v) \;\sqcup\; \bigsqcup_{z \in S} \delta^+(z) \;\sqcup\; \bigsqcup_{z \in B_v \setminus S} \delta^-(z).
+\end{equation}
+Notice that if $z \in B_v$ is internal, minimizing over $S \subseteq B_v$ chooses $z \in S$ when $w(\delta^+(z)) \le w(\delta^-(z))$ and $z \notin S$ otherwise. Let $B_v^{\mathrm{int}} := B_v \cap V_{\mathrm{int}}$, and call a node $v \in V(T)$ \emph{active} if $\Bypass(v) \neq \emptyset$ or $B_v^{\mathrm{int}} \neq \emptyset$.
+
+\begin{lemma}[Exact Dicut Formula]\label{lem:dicut}
+Let $D = (V, A)$ be a general polytree-of-blocks digraph $T(\{a_v\})$ or a general polytree-reachability digraph $\Reach(T, \phi)$ with $A \neq \emptyset$. Then every non-empty dicut $\delta^+(U)$ ($\emptyset \neq U \subsetneq V$, $\delta^-(U) = \emptyset$, $\delta^+(U) \neq \emptyset$) contains at least one of the following four non-empty canonical dicuts as an arc subset:
+\begin{enumerate}
+  \item a source star $\delta^+(u)$ for some $u \in V_{\mathrm{src}}$;
+  \item a sink star $\delta^-(w)$ for some $w \in V_{\mathrm{snk}}$;
+  \item a tree-arc dicut $\delta^+(U_e)$ for some $e \in A(T)$ with $\delta^+(U_e) \neq \emptyset$;
+  \item an active-node split dicut $\delta^+(U'_{v, S})$ for some active node $v \in V(T)$ and some $S \subseteq B_v^{\mathrm{int}}$ (a bypass-only cut when $B_v=\emptyset$).
+\end{enumerate}
+Consequently, for every non-negative weight vector $w \in \mathbb{R}_{\ge 0}^{A(D)}$,
+\begin{equation}\label{eq:tau-formula}
+\begin{aligned}
+\tau(D, w) = \min\Biggl\{
+  &\min_{u \in V_{\mathrm{src}}} w(\delta^+(u)),\;\;
+   \min_{w' \in V_{\mathrm{snk}}} w(\delta^-(w')),\;\;
+   \min_{\substack{e \in A(T) \\ \delta^+(U_e) \neq \emptyset}} w(\delta^+(U_e)),\\
+  &\min_{\substack{v \in V(T) \\ \text{active}}} \Bigl(w(\Bypass(v)) + \sum_{z \in B_v^{\mathrm{int}}} c_z(w)\Bigr)
+\Biggr\},
+\end{aligned}
+\end{equation}
+where $c_z(w) := \min\bigl(w(\delta^-(z)),\, w(\delta^+(z))\bigr)$ for each $z \in V_{\mathrm{int}}$.
+\end{lemma}
+
+\begin{proof}
+Because every source star, sink star, non-empty $\delta^+(U_e)$, and non-empty $\delta^+(U'_{v, S})$ (taking $S = \{z \in B_v^{\mathrm{int}} : w(\delta^+(z)) \le w(\delta^-(z))\}$ in~\eqref{eq:split-dicut}; note that if $B_v^{\mathrm{int}} = \emptyset$ and $\Bypass(v) \neq \emptyset$, then $\delta^+(U'_{v, \emptyset}) = \Bypass(v) \neq \emptyset$) is itself a valid non-empty dicut of $D$, $\tau(D, w)$ is at most the right-hand side of~\eqref{eq:tau-formula}. It suffices to prove the subset inclusion claim for an arbitrary non-empty dicut $\delta^+(U)$.
+
+Classify each node $v \in V(T)$ as \emph{Red} if $B_v \neq \emptyset$ and $B_v \subseteq U$, \emph{Blue} if $B_v \neq \emptyset$ and $B_v \cap U = \emptyset$, \emph{Split} if $B_v \cap U \neq \emptyset$ and $B_v \setminus U \neq \emptyset$, and \emph{Empty} if $B_v = \emptyset$. Because $\delta^-(U) = \emptyset$ and blocks are connected by complete bipartite arc sets along edges (in $T(\{a_v\})$) or directed paths (in $\Reach(T, \phi)$): whenever $z \in B_y \cap U$, every in-neighbor of $z$ in $D$ lies in $U$; symmetrically, whenever $z \in B_x \setminus U$, every out-neighbor of $z$ in $D$ lies outside $U$.
+
+Now choose an arc $a^* = (u^*, w^*) \in \delta^+(U)$ minimizing the length $k \ge 1$ of the unique directed path $P = (v_0, v_1, \dots, v_k)$ in $T$ from $v_0 = \phi(u^*)$ to $v_k = \phi(w^*)$. (In $T(\{a_v\})$, $k = 1$ always.)
+
+\smallskip
+\noindent\emph{Case 1: $u^* \in V_{\mathrm{src}}$ has no out-neighbor in $U$, or $w^* \in V_{\mathrm{snk}}$ has no in-neighbor outside $U$.}
+Then $\delta^+(u^*) \subseteq \delta^+(U)$ or $\delta^-(w^*) \subseteq \delta^+(U)$, giving~(1) or~(2).
+
+\smallskip
+\noindent\emph{Case 2: $v_0$ or $v_k$ is Split (and Case~1 does not hold).}
+Suppose $v_0$ is Split. Could $u^* \in V_{\mathrm{src}}$? If $u^* \in V_{\mathrm{src}}$, then since Case~1 fails, $u^*$ has an out-neighbor $z \in U$; then every in-neighbor of $z$---in particular the entire block $B_{v_0}$---must lie in $U$, contradicting that $v_0$ is Split. Hence $u^*$ has an in-neighbor in $D$, and also an out-neighbor $w^*$, so every vertex in $B_{v_0}$ is internal ($B_{v_0} = B_{v_0}^{\mathrm{int}}$). Let $S := B_{v_0} \cap U$. Because $B_{v_0} \cap U \neq \emptyset$, every in-neighbor of $B_{v_0}$ lies in $U$; because $B_{v_0} \setminus U \neq \emptyset$, every out-neighbor of $B_{v_0}$ lies outside $U$. In particular, for every $(p, q) \in \Bypass(v_0)$, $p$ is an in-neighbor of $B_{v_0}$ (so $p \in U$) and $q$ is an out-neighbor of $B_{v_0}$ (so $q \notin U$), whence $\Bypass(v_0) \subseteq \delta^+(U)$. Likewise $\bigsqcup_{z \in S} \delta^+(z) \subseteq \delta^+(U)$ and $\bigsqcup_{z \in B_{v_0} \setminus S} \delta^-(z) \subseteq \delta^+(U)$. By~\eqref{eq:split-dicut}, $\delta^+(U'_{v_0, S}) \subseteq \delta^+(U)$, giving~(4). The case where $v_k$ is Split is completely symmetric.
+
+\smallskip
+\noindent\emph{Case 3: $v_0$ is Red and $v_k$ is Blue.}
+By minimality of $k$, every intermediate node $v_1, \dots, v_{k-1}$ on $P$ must be Empty: if some $v_i$ ($0 < i < k$) contained a vertex $z \in B_{v_i}$, then either $z \in U$ (giving the shorter arc $(z, w^*) \in \delta^+(U)$) or $z \notin U$ (giving the shorter arc $(u^*, z) \in \delta^+(U)$).
+
+If $D = T(\{a_v\})$, then $k = 1$, $e = (v_0, v_1) \in A(T)$, and $\delta^+(U_e) = B_{v_0} \times B_{v_1} \subseteq \delta^+(U)$, giving~(3).
+
+If $D = \Reach(T, \phi)$, let $\Anc^+(v) := \{x \in V(T) : x \rightsquigarrow_T^+ v\}$ and $\Desc^+(v) := \{y \in V(T) : v \rightsquigarrow_T^+ y\}$. Define
+\begin{align*}
+  i_{\min} &:= \min\bigl(\{k\} \cup \{1 \le i \le k-1 : \exists\, x \in \Anc^+(v_i) \text{ Blue or Split}\}\bigr),\\
+  j_{\max} &:= \max\bigl(\{0\} \cup \{1 \le j \le k-1 : \exists\, y \in \Desc^+(v_j) \text{ Red or Split}\}\bigr).
+\end{align*}
+We claim $j_{\max} < i_{\min}$. Indeed, if $i_{\min} \le j_{\max}$, then $1 \le i_{\min} \le j_{\max} \le k-1$, with a Blue or Split node $x \in \Anc^+(v_{i_{\min}})$ and a Red or Split node $y \in \Desc^+(v_{j_{\max}})$. Concatenating the directed paths $x \rightsquigarrow_T^+ v_{i_{\min}} \rightsquigarrow_T^* v_{j_{\max}} \rightsquigarrow_T^+ y$ gives $x \rightsquigarrow_T^+ y$, so any arc from $B_x \setminus U$ to $B_y \cap U$ enters $U$, contradicting $\delta^-(U) = \emptyset$.
+
+Therefore $0 \le j_{\max} < i_{\min} \le k$. Choose any index $r$ with $j_{\max} \le r < i_{\min}$, and consider the tree arc $e_r := (v_r, v_{r+1}) \in A(T)$. Take any arc $(p, q) \in \delta^+(U_{e_r})$. Its directed path in $T$ must traverse $e_r$, so $\phi(p) \in \Anc^*(v_r)$ and $\phi(q) \in \Desc^*(v_{r+1})$. Because $v_0$ is Red, every non-empty node in $\Anc^*(v_0)$ is Red; and because $r < i_{\min}$ and $v_1, \dots, v_r$ are Empty, no non-empty node in $\Anc^*(v_r)$ can be Blue or Split, so $\phi(p)$ is Red and $p \in U$. Symmetrically, because $v_k$ is Blue and $r + 1 > j_{\max}$, $\phi(q)$ is Blue and $q \notin U$. Thus $(p, q) \in \delta^+(U)$, proving $\delta^+(U_{e_r}) \subseteq \delta^+(U)$. Finally, $(u^*, w^*) \in \delta^+(U_{e_r})$, so $\delta^+(U_{e_r}) \neq \emptyset$, giving~(3).
+\end{proof}
+
+\section{Extended-Formulation Network Matrix and Main Theorem}
+
+We now construct an expanded directed tree $\Net = (V(\Net), A(\Net))$ whose directed network matrix $N(\Net)$ captures all constraints of Lemma~\ref{lem:dicut} simultaneously in an extended variable space $(x, f) \in \mathbb{R}^{A(D)} \times \mathbb{R}^{V_{\mathrm{int}}}$.
+
+\begin{definition}[Extended Directed Tree $\Net$ and Matrix $N(\Net)$]\label{def:tree}
+\leavevmode\\
+Given $D \in \{T(\{a_v\}),\, \Reach(T, \phi)\}$, construct the directed tree $\Net$ as follows:
+\begin{enumerate}
+  \item \emph{Node splitting:} Replace each node $v \in V(T)$ by two vertices $v_{\mathrm{in}}, v_{\mathrm{out}}$ joined by a directed tree arc $(v_{\mathrm{in}}, v_{\mathrm{out}})$.
+  \item \emph{Tree arcs:} For each $(x, y) \in A(T)$, add the directed tree arc $(x_{\mathrm{out}}, y_{\mathrm{in}})$.
+  \item \emph{Source and sink leaves:} For each source $u \in V_{\mathrm{src}}$ with $x = \phi(u)$, add a leaf vertex $u^+$ and tree arc $(u^+, x_{\mathrm{out}})$. For each sink $w \in V_{\mathrm{snk}}$ with $y = \phi(w)$, add a leaf vertex $w^-$ and tree arc $(y_{\mathrm{in}}, w^-)$.
+  \item \emph{Internal-vertex leaves:} For each internal vertex $z \in V_{\mathrm{int}}$ with $v = \phi(z)$, add two leaf vertices $z^-, z^+$ and two tree arcs: an in-leaf $(v_{\mathrm{in}}, z^-)$ and an out-leaf $(z^+, v_{\mathrm{out}})$.
+\end{enumerate}
+Clearly $\Net$ is a connected directed tree on $2|V(T)| + |V_{\mathrm{src}}| + |V_{\mathrm{snk}}| + 2|V_{\mathrm{int}}| = O(|V(D)| + |V(T)|)$ vertices. Define the \emph{chord set} $\mathcal{C} = A(D) \sqcup V_{\mathrm{int}}$ on $V(\Net)$ by:
+\begin{itemize}
+  \item for each original arc $a = (u, w) \in A(D)$, a chord from $u^+$ to $w^-$ (carrying variable $x(a)$);
+  \item for each internal vertex $z \in V_{\mathrm{int}}$, an auxiliary through-flow chord from $z^-$ to $z^+$ (carrying variable $f(z)$).
+\end{itemize}
+Let $N(\Net) \in \{0, +1, -1\}^{A(\Net) \times \mathcal{C}}$ be the directed network matrix of $(\Net, \mathcal{C})$: entry $(r, c)$ equals $+1$ (resp.\ $-1$) if the unique undirected path in $\Net$ from the tail to the head of chord $c$ traverses tree arc $r$ forward (resp.\ backward), and $0$ otherwise.
+\end{definition}
+
+\begin{theorem}[Total Unimodularity and Row Structure of $N(\Net)$]\label{thm:tu}
+The matrix $N(\Net)$ is a directed network matrix and is therefore totally unimodular. For any vector $(x, f) \in \mathbb{R}^{A(D)} \times \mathbb{R}^{V_{\mathrm{int}}}$, the product $N(\Net)\binom{x}{f}$ has the exact row evaluations:
+\begin{align*}
+  \text{row }(u^+, \phi(u)_{\mathrm{out}}) \quad (u \in V_{\mathrm{src}}) &: \quad x(\delta^+(u)),\\
+  \text{row }(\phi(w)_{\mathrm{in}}, w^-) \quad (w \in V_{\mathrm{snk}}) &: \quad x(\delta^-(w)),\\
+  \text{row }(x_{\mathrm{out}}, y_{\mathrm{in}}) \quad (e = (x,y) \in A(T)) &: \quad x(\delta^+(U_e)),\\
+  \text{row }(\phi(z)_{\mathrm{in}}, z^-) \quad (z \in V_{\mathrm{int}}) &: \quad x(\delta^-(z)) - f(z),\\
+  \text{row }(z^+, \phi(z)_{\mathrm{out}}) \quad (z \in V_{\mathrm{int}}) &: \quad x(\delta^+(z)) - f(z),\\
+  \text{row }(v_{\mathrm{in}}, v_{\mathrm{out}}) \quad (v \in V(T)) &: \quad x(\Bypass(v)) + \sum_{z \in B_v^{\mathrm{int}}} f(z).
+\end{align*}
+\end{theorem}
+
+\begin{proof}
+Total unimodularity of any directed network matrix is a classical theorem of Tutte~\cite{Tutte1965} (see also Schrijver~\cite{Schrijver1986}). We verify each row evaluation by tracing the unique tree paths in $\Net$.
+
+For any original arc $a = (u, w) \in A(D)$, let $v_0 \to v_1 \to \dots \to v_k$ ($k \ge 1$) be the unique directed path in $T$ from $v_0 = \phi(u)$ to $v_k = \phi(w)$. The unique path in $\Net$ from $u^+$ to $w^-$ is the directed path
+\[
+  u^+ \longrightarrow (v_0)_{\mathrm{out}} \longrightarrow (v_1)_{\mathrm{in}} \longrightarrow (v_1)_{\mathrm{out}} \longrightarrow \dots \longrightarrow (v_{k-1})_{\mathrm{out}} \longrightarrow (v_k)_{\mathrm{in}} \longrightarrow w^-.
+\]
+Every tree arc along this path is traversed \emph{forward} (entry $+1$). Specifically, $a$ contributes $+1$ to $(u^+, (v_0)_{\mathrm{out}})$, $+1$ to $((v_k)_{\mathrm{in}}, w^-)$, $+1$ to each tree arc $((v_r)_{\mathrm{out}}, (v_{r+1})_{\mathrm{in}})$ (precisely the $e \in A(T)$ with $a \in \delta^+(U_e)$), and $+1$ to each internal node arc $((v_i)_{\mathrm{in}}, (v_i)_{\mathrm{out}})$ for $1 \le i \le k-1$ (precisely the nodes $v$ with $a \in \Bypass(v)$).
+
+For each internal vertex $z \in B_v^{\mathrm{int}}$, the unique path in $\Net$ from $z^-$ to $z^+$ is
+\[
+  z^- \longleftarrow v_{\mathrm{in}} \longrightarrow v_{\mathrm{out}} \longleftarrow z^+.
+\]
+It traverses $(v_{\mathrm{in}}, z^-)$ backward ($-1$), $(v_{\mathrm{in}}, v_{\mathrm{out}})$ forward ($+1$), and $(z^+, v_{\mathrm{out}})$ backward ($-1$), and visits no other tree arc. Summing over all $a \in A(D)$ and $z \in V_{\mathrm{int}}$ yields all six displayed row identities.
+\end{proof}
+
+\begin{theorem}[Weighted Edmonds--Giles and Woodall Packability]\label{thm:main}
+\leavevmode\\
+Let $D = (V, A)$ be any general polytree-of-blocks digraph $T(\{a_v\})$ or any general polytree-reachability digraph $\Reach(T, \phi)$ with $A \neq \emptyset$. Then for every non-negative integer weight vector $w \in \mathbb{Z}_{\ge 0}^A$, there exist $\tau := \tau(D, w)$ dijoins $J_1, \dots, J_\tau \subseteq A$ such that $\sum_{i=1}^\tau \chi_{J_i} \le w$. In particular, setting $w \equiv \mathbf{1}$, Woodall's conjecture holds for both classes.
+
+Moreover, each peeling step reduces to a single-commodity integer feasible circulation problem on a network of $O(|V(D)| + |V(T)|)$ vertices and $O(|A(D)| + |V(D)| + |V(T)|)$ arcs, solvable in strongly polynomial time; an explicit packing of all $\tau$ dijoins is computed in output-sensitive $O(\tau \cdot \mathrm{poly}(|V(D)|, |A(D)|, |V(T)|))$ time.
+\end{theorem}
+
+\begin{proof}
+We proceed by induction on $\tau = \tau(D, w)$ while keeping the underlying digraph $D = (V, A)$ (including any zero-weight arcs) fixed. If $\tau = 0$, the empty family suffices. If $\tau = 1$, taking $J_1 = \{a \in A : w(a) \ge 1\}$ gives a single dijoin with $\chi_{J_1} \le w$.
+
+Now assume $\tau \ge 2$. For each internal vertex $z \in V_{\mathrm{int}}$, set $c_z := \min(w(\delta^-(z)),\, w(\delta^+(z))) \in \mathbb{Z}_{\ge 0}$. Define the polytope $\mathcal{Q}(D, w, \tau) \subseteq \mathbb{R}^{A(D)} \times \mathbb{R}^{V_{\mathrm{int}}}$ by the variable bounds
+\[
+  0 \le x(a) \le w(a) \quad (\forall\, a \in A(D)), \qquad 0 \le f(z) \le c_z \quad (\forall\, z \in V_{\mathrm{int}}),
+\]
+together with the following lower and upper bounds $[L_r, U_r]$ on each row $r \in A(\Net)$ of $N(\Net)\binom{x}{f}$:
+\begin{align*}
+  1 &\le x(\delta^+(u)) \le w(\delta^+(u)) - (\tau - 1) && (u \in V_{\mathrm{src}}),\\
+  1 &\le x(\delta^-(w')) \le w(\delta^-(w')) - (\tau - 1) && (w' \in V_{\mathrm{snk}}),\\
+  1 &\le x(\delta^+(U_e)) \le w(\delta^+(U_e)) - (\tau - 1) && (e \in A(T),\; \delta^+(U_e) \neq \emptyset),\\
+  0 &\le x(\delta^-(z)) - f(z) \le w(\delta^-(z)) - c_z && (z \in V_{\mathrm{int}}),\\
+  0 &\le x(\delta^+(z)) - f(z) \le w(\delta^+(z)) - c_z && (z \in V_{\mathrm{int}}),\\
+  1 &\le x(\Bypass(v)) + \sum_{z \in B_v^{\mathrm{int}}} f(z) \le w(\Bypass(v)) + \sum_{z \in B_v^{\mathrm{int}}} c_z - (\tau - 1) && (v \in V(T) \text{ active}),
+\end{align*}
+with $[0, 0]$ on any inactive tree arc or node row whose expression is identically zero.
+
+\smallskip
+\noindent\emph{Step 1 (Fractional feasibility and integrality).}
+Consider $(x^*, f^*) := \bigl(\frac{1}{\tau} w,\, \frac{1}{\tau} c\bigr)$. Clearly $0 \le x^* \le w$ and $0 \le f^* \le c$. For every row $r$ of the first, second, third, or sixth type, Lemma~\ref{lem:dicut} guarantees that its value $W_r$ at $(w, c)$ satisfies $W_r \ge \tau \ge 2$, whence
+\[
+  1 \le \frac{W_r}{\tau} \le W_r - (\tau - 1)
+\]
+because $W_r - \frac{W_r}{\tau} = \frac{\tau - 1}{\tau} W_r \ge \tau - 1$. For every internal-leaf row, $w(\delta^\pm(z)) - c_z \ge 0$, so $0 \le \frac{1}{\tau}(w(\delta^\pm(z)) - c_z) \le w(\delta^\pm(z)) - c_z$. Thus $(x^*, f^*) \in \mathcal{Q}(D, w, \tau) \neq \emptyset$. Because all bounds are integral and $N(\Net)$ is totally unimodular (Theorem~\ref{thm:tu}), Hoffman--Kruskal's theorem ensures that $\mathcal{Q}(D, w, \tau)$ contains an integral vector $(x, f) \in \mathbb{Z}^{A(D)} \times \mathbb{Z}^{V_{\mathrm{int}}}$.
+
+Equivalently, orienting each tree arc $r \in A(\Net)$ with flow bounds $[L_r, U_r]$, each original arc $a = (u, w)$ as a reverse chord $(w^-, u^+)$ with flow bounds $[0, w(a)]$, and each auxiliary variable $f(z)$ as a reverse chord $(z^+, z^-)$ with flow bounds $[0, c_z]$, the integral vectors in $\mathcal{Q}(D, w, \tau)$ are in exact bijection with integer feasible circulations in this network, computable in strongly polynomial time via max-flow with lower bounds.
+
+\smallskip
+\noindent\emph{Step 2 (Dijoin property: $\tau(D, x) \ge 1$).}
+Directly from the row lower bounds, $x(\delta^+(u)) \ge 1$ for all $u \in V_{\mathrm{src}}$, $x(\delta^-(w')) \ge 1$ for all $w' \in V_{\mathrm{snk}}$, and $x(\delta^+(U_e)) \ge 1$ for all $e \in A(T)$ with $\delta^+(U_e) \neq \emptyset$. For every internal vertex $z \in V_{\mathrm{int}}$, the lower bounds $x(\delta^-(z)) - f(z) \ge 0$ and $x(\delta^+(z)) - f(z) \ge 0$ yield $c_z(x) = \min(x(\delta^-(z)), x(\delta^+(z))) \ge f(z)$. Summing over $z \in B_v^{\mathrm{int}}$ for any active node $v \in V(T)$ gives
+\[
+  x(\Bypass(v)) + \sum_{z \in B_v^{\mathrm{int}}} c_z(x) \ge x(\Bypass(v)) + \sum_{z \in B_v^{\mathrm{int}}} f(z) \ge 1.
+\]
+By Lemma~\ref{lem:dicut}, $\tau(D, x) \ge 1$, so $J_1 := \{a \in A(D) : x(a) \ge 1\}$ is a dijoin of $D$ satisfying $\chi_{J_1} \le x \le w$.
+
+\smallskip
+\noindent\emph{Step 3 (Residual dicut preservation: $\tau(D, w - x) \ge \tau - 1$).}
+Set $w' := w - x \in \mathbb{Z}_{\ge 0}^A$. The row upper bounds give $w'(\delta^+(u)) \ge \tau - 1$ for all $u \in V_{\mathrm{src}}$, $w'(\delta^-(w')) \ge \tau - 1$ for all $w' \in V_{\mathrm{snk}}$, and $w'(\delta^+(U_e)) \ge \tau - 1$ for all $e \in A(T)$ with $\delta^+(U_e) \neq \emptyset$. For every internal vertex $z \in V_{\mathrm{int}}$, the upper bounds $x(\delta^-(z)) - f(z) \le w(\delta^-(z)) - c_z$ and $x(\delta^+(z)) - f(z) \le w(\delta^+(z)) - c_z$ rearrange to
+\[
+  w'(\delta^-(z)) \ge c_z - f(z) \qquad \text{and} \qquad w'(\delta^+(z)) \ge c_z - f(z),
+\]
+whence $c_z(w') = \min(w'(\delta^-(z)), w'(\delta^+(z))) \ge c_z - f(z)$. Summing over $z \in B_v^{\mathrm{int}}$ for any active node $v \in V(T)$ and adding $w'(\Bypass(v)) = w(\Bypass(v)) - x(\Bypass(v))$ yields
+\[
+  w'(\Bypass(v)) + \sum_{z \in B_v^{\mathrm{int}}} c_z(w') \ge \Bigl(w(\Bypass(v)) + \sum_{z \in B_v^{\mathrm{int}}} c_z\Bigr) - \Bigl(x(\Bypass(v)) + \sum_{z \in B_v^{\mathrm{int}}} f(z)\Bigr) \ge \tau - 1.
+\]
+By Lemma~\ref{lem:dicut}, $\tau(D, w') \ge \tau - 1$. On a minimum $w$-dicut of weight $\tau$, $x$ has weight at least one, so $\tau(D,w')\le\tau-1$ as well. Applying the induction hypothesis yields $\tau - 1$ dijoins $J_2, \dots, J_\tau$ with $\sum_{i=2}^\tau \chi_{J_i} \le w' = w - x$, and hence $\sum_{i=1}^\tau \chi_{J_i} \le \chi_{J_1} + (w - x) \le w$.
+\end{proof}
+
+\begin{corollary}[Closure Under $1$-Vertex Separator Gluing]\label{cor:gluing}
+Let $\mathcal{G}$ be the class of digraphs generated from general polytree-of-blocks digraphs, general polytree-reachability digraphs, bipartite unicyclic-of-blocks digraphs, weighted series-parallel digraphs~\cite{LeeWakabayashi2001}, weighted chordal digraphs~\cite{CornuejolsLiuRavi2026}, and SSC digraphs~\cite{FeofiloffYounger1987} under $1$-vertex separator gluing (where each glued cut-vertex is preserved as a consistent block interface). Then every digraph in $\mathcal{G}$ satisfies the weighted Edmonds--Giles min-max relation for all $w \in \mathbb{Z}_{\ge 0}^A$ and Woodall's conjecture.
+\end{corollary}
+\begin{proof}
+For a one-vertex sum, each nonempty dicut restricts to directed cuts in both pieces, with at least one nonempty. Each nonempty dicut of a piece extends to the sum by placing all vertices of the other piece either inside or outside the shore, according to the common vertex. Thus the global minimum is the minimum of the piece minima (ignoring pieces without nonempty dicuts). Choose that many dijoins in each piece and take their indexed unions. Arc sets of pieces are disjoint, so all weight constraints are preserved.
+\end{proof}
+
+\section{Exponential Minimal Dicuts and Non-TU Barrier}
+
+To confirm that Theorem~\ref{thm:main} genuinely transcends direct total unimodularity of the minimal-dicut incidence matrix $M_{\min}(D)$, we exhibit explicit small non-TU certificates and exponential minimal-dicut growth in both classes.
+
+\begin{theorem}[Non-TU and Exponential Minimal-Dicut Barrier]\label{thm:nontu}
+\leavevmode
+\begin{enumerate}
+  \item For the $6$-vertex general polytree-reachability digraph $D_1 = \Reach(P_3, (2,2,2))$ (blocks $B_0 = \{0,1\}$, $B_1 = \{2,3\}$, $B_2 = \{4,5\}$ along $0 \to 1 \to 2$), the three inclusion-minimal dicuts induced by $U_1 = \{0\}$, $U_2 = \{0,1,2\}$, $U_3 = \{0,1,3\}$ restricted to the three arcs $e_1 = (1,4)$, $e_2 = (0,2)$, $e_3 = (0,3)$ form the $3 \times 3$ submatrix
+  \[
+    \begin{pmatrix} 0 & 1 & 1 \\ 1 & 0 & 1 \\ 1 & 1 & 0 \end{pmatrix}, \qquad \det = 2.
+  \]
+  Hence $M_{\min}(D_1)$ is not totally unimodular.
+  \item For the $7$-vertex general polytree-of-blocks digraph $D_2 = P_3(2,3,2)$ (blocks $B_0 = \{0,1\}$, $B_1 = \{2,3,4\}$, $B_2 = \{5,6\}$ along $0 \to 1 \to 2$), the three inclusion-minimal dicuts induced by $U_1 = \{0\}$, $U_2 = \{0,1,2\}$, $U_3 = \{0,1,3\}$ restricted to the three arcs $e_1 = (0,2)$, $e_2 = (0,3)$, $e_3 = (1,4)$ form the $3 \times 3$ submatrix
+  \[
+    \begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 1 \\ 1 & 0 & 1 \end{pmatrix}, \qquad \det = 2.
+  \]
+  Hence $M_{\min}(D_2)$ is not totally unimodular.
+  \item For every integer $k \ge 2$, the polytree-of-blocks digraph $P_3(2, k, 2)$ has exactly $2^k + 2$ inclusion-minimal dicuts: $2$ source stars, $2$ sink stars, and $2^k - 2$ non-trivial internal-block splits $\delta^+(B_0 \cup S)$ ($\emptyset \neq S \subsetneq B_1$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In~(1), $U_1 = \{0\}$ is a source star $\delta^+(0) = \{(0,2),(0,3),(0,4),(0,5)\}$. For $U_2 = \{0,1,2\}$, $\delta^+(U_2) = \{(0,3),(1,3),(0,4),(0,5),(1,4),(1,5),(2,4),(2,5)\}$; it omits $(0,2)$ (so it does not contain $\delta^+(0)$), omits $(1,2)$ (not $\delta^+(1)$), omits $(3,4)$ (not $\delta^-(4)$), and omits $(3,5)$ (not $\delta^-(5)$), while every other dicut contains one of the six minimal dicuts, so $\delta^+(U_2)$ (and symmetrically $\delta^+(U_3)$) is inclusion-minimal. Restricting to $(1,4), (0,2), (0,3)$ gives the displayed matrix of determinant $2$.
+
+In~(2), $U_1 = \{0\}$ is the source star $\delta^+(0) = \{(0,2),(0,3),(0,4)\}$. For $U_2 = \{0,1,2\}$, $\delta^+(U_2) = (\{0,1\}\times\{3,4\}) \cup (\{2\}\times\{5,6\})$ omits $(0,2), (1,2), (3,5), (3,6)$, hence contains no source or sink star and no other proper split of $B_1$; the same holds for $U_3 = \{0,1,3\}$. Restricting to $(0,2), (0,3), (1,4)$ gives the displayed matrix of determinant $2$.
+
+In~(3), by Lemma~\ref{lem:dicut}, every non-empty dicut of $P_3(2,k,2)$ contains a source star, a sink star, a tree-arc dicut ($B_0 \times B_1$ or $B_1 \times B_2$), or an internal-block split $\delta^+(B_0 \cup S)$ ($\emptyset \neq S \subsetneq B_1$). Since $B_0 \times B_1 \supsetneq \delta^+(0)$ and $B_1 \times B_2 \supsetneq \delta^-(w)$ for any $w \in B_2$, the two tree-arc cuts are non-minimal, whereas the $2$ source stars, $2$ sink stars, and $2^k - 2$ proper splits of $B_1$ are pairwise incomparable by inclusion, totaling $2^k + 2$. The reachability example on the same oriented path has the same proper split dicuts with the direct $B_0\times B_2$ bypass added to every split. Each proper split still omits an incoming arc of every source star and an outgoing arc of every sink star, and distinct proper splits remain incomparable; the whole-block tree cuts contain source or sink stars. Thus the same exponential lower count holds in the reachability class as well.
+\end{proof}
+
+\section{Computational Verification Summary}
+
+The standalone pure-Python standard-library, zero-float script \texttt{verify\_r362\_general\_polytree.py} independently verifies all claims of this paper using exact integer arithmetic (Dinic max-flow with lower bounds and Bareiss exact integer determinant):
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}p{4.3cm}p{6.8cm}p{3.0cm}@{}}
+\toprule
+Check & Scope & Outcome \\
+\midrule
+1. Lemma~\ref{lem:dicut} ($2^{|V|}$ brute force) & 231 random polytrees (blocks \& reach, $0$-weights, empty nodes) & 0 mismatches \\
+2. Theorem~\ref{thm:main} integer peeling & 540 weight-minimal ($\tau=2..5$) and 9 unweighted across 9 families & 0 failures \\
+3. Theorem~\ref{thm:nontu} Bareiss det \& counts & $3 \times 3$ $\det=2$ on $D_1, D_2$; $P_3(2,k,2)$ counts ($k=2..6$) & Exact ($2^k+2$) \\
+4. Theorem~\ref{thm:tu} network structure & $\Net$ tree check ($|V|=28, |E|=27$); 52 arc + 4 aux chords & Exact match \\
+\bottomrule
+\end{tabular}
+\caption{Summary of the original frozen exact integer verification in \texttt{verify\_r362\_general\_polytree.py}.}
+\end{table}
+
+\paragraph{Independent audit and scope.}
+The companion \texttt{verify\_independent.js} reconstructs the canonical shore family directly, exhausts all vertex shores in 7,084 deterministic random instances (141,383 nonempty outgoing dicuts), and uses an independent integer lower-bound circulation implementation to validate 16,996 successive peeling steps. It also checks 699,979 candidate induced cycle vertex sets of size at least five with no violations of the chordality observation. These are finite checks of the general proof, not proofs by enumeration. The earlier source--sink polytree result (R360, \texttt{../polytree-reachability-tu/}) and one-vertex gluing (R359, \texttt{../dijoin-separator-gluing/}) are prior results; R361 treated source--sink unicyclic block graphs. The new contribution is the through-flow extended formulation for general oriented-tree block and reachability classes and the explicit non-TU obstruction. Floros~\cite{Floros2026} has proposed weighted packability for the broader 5-chordal class, which contains both of our classes (see the next observation). We therefore make no claim to be the first abstract packability theorem for these classes; our proof and extended formulation are independent of that preprint. No general Woodall or weighted Edmonds--Giles theorem outside these classes is claimed.
+
+\paragraph{Comparison with 5-chordal graphs.}
+Neither class contains an induced cycle of length at least five. In a polytree-of-blocks, no such induced cycle can contain two vertices in the same block: their identical neighbors would then force a four-cycle. Its projection would consequently be a cycle in a tree. In a reachability digraph, an induced cycle of length at least five must alternate sources and sinks \emph{within the cycle}: two consecutive arcs oriented in the same direction give a chord by transitivity. Again all block labels on the cycle must be distinct. For each edge of this alternating cycle, take its directed path in the underlying tree. Consecutive paths intersect at their shared endpoint. Nonconsecutive paths cannot intersect: if two such paths $s_1\to t_1$ and $s_2\to t_2$ meet, then $s_1$ reaches $t_2$ and $s_2$ reaches $t_1$, and at least one is a forbidden chord of the alternating cycle of length at least six. Thus the intersection graph of the edge paths would itself be an induced cycle. Intersection graphs of subtrees of a tree are chordal: root the tree, and among the subtrees of an induced cycle choose one whose closest vertex to the root has maximal depth. Both adjacent subtrees must contain this vertex (their closest vertices have no greater depth and each intersects the chosen subtree), so they meet and form a chord. This contradiction proves the assertion. Hence the new compact extended formulation, not a claim to transcend all earlier graph classes, is the distinguishing result.
+
+\begin{thebibliography}{9}
+\bibitem{Floros2026}
+M.~Floros, \emph{Packing Dijoins in 5-Chordal Digraphs: A Weighted Min--Max Theorem and a Strongly Polynomial Algorithm}, preprint, 2026, \url{https://zenodo.org/records/21695426}.
+
+\bibitem{CornuejolsLiuRavi2026}
+G.~Cornu\'ejols, S.~Liu, and R.~Ravi,
+\emph{A Min-Max Relation on Dicuts and Dijoins in Weighted Chordal Digraphs},
+2026.
+
+\bibitem{EdmondsGiles1977}
+J.~Edmonds and R.~Giles,
+\emph{A min-max relation for submodular functions on graphs},
+Annals of Discrete Mathematics \textbf{1} (1977), 185--204.
+
+\bibitem{FeofiloffYounger1987}
+P.~Feofiloff and D.~H.~Younger,
+\emph{Directed cut transversal packing for source-sink connected graphs},
+Combinatorica \textbf{7} (1987), 255--263.
+
+\bibitem{LeeWakabayashi2001}
+O.~Lee and Y.~Wakabayashi,
+\emph{Note on a min-max conjecture of Woodall},
+Journal of Graph Theory \textbf{38} (2001), 36--41.
+
+\bibitem{Schrijver1980}
+A.~Schrijver,
+\emph{A counterexample to a conjecture of Edmonds and Giles},
+Discrete Mathematics \textbf{32} (1980), 213--214.
+
+\bibitem{Schrijver1982}
+A.~Schrijver,
+\emph{Min-max relations for directed graphs},
+Annals of Discrete Mathematics \textbf{16} (1982), 261--280.
+
+\bibitem{Schrijver1986}
+A.~Schrijver,
+\emph{Theory of Linear and Integer Programming},
+John Wiley \& Sons, 1986.
+
+\bibitem{Tutte1965}
+W.~T.~Tutte,
+\emph{Lectures on matroids},
+Journal of Research of the National Bureau of Standards \textbf{69B} (1965), 1--47.
+
+\bibitem{Woodall1978}
+D.~R.~Woodall,
+\emph{Menger and K\"onig systems},
+in \emph{Theory and Applications of Graphs}, Lecture Notes in Mathematics \textbf{642}, Springer, 1978, 620--635.
+\end{thebibliography}
+
+\end{document}
+

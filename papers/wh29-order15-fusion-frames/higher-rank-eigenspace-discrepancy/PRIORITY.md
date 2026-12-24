@@ -1,0 +1,2 @@
+# Prior work and scope
+Gemini1 R236, independently reviewed and corrected by Dot. Prior project torsion-affine simple-spectrum, rank-one R233 and R234 scalar involutions credited; [Appleby et al.](https://arxiv.org/abs/1903.06721), [Zhu–Teo–Englert](https://arxiv.org/abs/1008.1138), [Appleby–Flammia–Kopp](https://arxiv.org/abs/2501.03970) reviewed. Arbitrary-multiplicity discrepancy and rank-two/non-isotypic scope are new local additions, priority provisional. No Lean, release or external review.

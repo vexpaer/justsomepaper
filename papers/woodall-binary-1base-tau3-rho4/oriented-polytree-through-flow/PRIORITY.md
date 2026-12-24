@@ -1,0 +1,2 @@
+# Prior work and scope
+Gemini1 R362, independently reviewed and corrected by Dot. [Floros 5-chordal theorem](https://zenodo.org/records/21695426) covers both classes if valid; the paper proves the containment and gives an independent compact through-flow EF. Earlier R359/R360/R361 and known weighted chordal results credited. No new abstract packability-class priority claim. No Lean, release or external review.

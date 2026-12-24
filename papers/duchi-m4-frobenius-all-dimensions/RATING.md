@@ -41,3 +41,8 @@ Reassessed after verifying the new [seventh-order supplement](order-seven-altern
 
 The [completion supplement](order-seven-complete/paper.pdf) proves the final two qubit lengths by exact lattice control and positive rank-three collision bounds, giving all complex unit-norm tight frames at order seven. The 609 exact word-partition inequalities and 43,205 full-simplex intervals are independently checked; no general PSD higher-order or unsquared solution has been established. Reassessed against current policy: scores remain 22/22/15/15/8/5, provisional **E/87**. No Lean or external acceptance claim.
 
+## Reassessment — eighth-order qubit lengths ≥18 (December 25)
+
+The [eighth-order qubit supplement](order-eight-qubit-tail/paper.pdf) closes an infinite new length range with exact 18,417 partition inequalities, 125,401 spectral boxes, 156 independent graph sums and a shifted tail polynomial. Remaining eighth-order qubit small lengths and d=3 intermediate lengths, arbitrary PSD higher orders, and the unsquared conjecture not resolved. The six scores remain 22/22/15/15/8/5, provisional **E/87**. Lean pending; no new O gate or external claim.
+
+

@@ -1,0 +1,91 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={Ximing Wang}]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newcommand{\tr}{\operatorname{tr}}
+\title{Eighth-Order Squared-Frobenius Sampling for Qubit Tight Frames of Length at Least Eighteen}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the squared-Frobenius sampling comparison at order eight for every complex unit-norm tight frame in dimension two with at least eighteen vectors. For lengths 18--30 we use exact finite word-partition inequalities with singles, pair upper bounds, and triple-overlap graph lower bounds, including four additional types of five-vertex graph cores. Outward rational interval arithmetic certifies the full Bloch eigenvalue simplex. Lengths 31 and larger follow from spectral collision charging and positive polynomial coefficients. Together with earlier supplements this advances order eight; lengths eight through seventeen in dimension two and specified lengths in dimension three are not resolved by this argument. No claim is made about general PSD tuples or unsquared norms.
+\end{abstract}
+
+Let $u_i\in\mathbb C^2$, $\|u_i\|=1$, $\sum_i u_i u_i^*=(n/2)I$. For distinct $i,j$ put $C_{ij}=|\langle u_i,u_j\rangle|^2$ and $C_{ii}=0$. We use the same notation as the preceding seventh-order completion \cite{seven}, with $Q=C/(n/2-1)$, $q=2/(n-2)$, and $\mu_l=\tr(Q^l)/n$. The zero-diagonal symmetric stochastic law with transition $Q$ describes sampling conditional on avoiding adjacent repeated indices, with multiplier $(1-2/n)^7$ at order eight.
+
+\begin{theorem}
+For every $n\ge18$, every complex qubit unit-norm tight frame satisfies
+\[
+ \sum_{i_1,\ldots,i_8\ \mathrm{distinct}}
+ \prod_{j=1}^7 C_{i_j i_{j+1}}\le \frac{(n)_8}{2^7}.
+\]
+Equivalently, the order-eight squared-Frobenius average without replacement is at most the average with replacement.
+\end{theorem}
+We first treat the finite interval $18\le n\le30$ and then the two tails.
+
+\section{Finite collision certificates}
+Let $E_{ab}=\{i_a=i_b\}$ be the 21 possible nonadjacent collision events on eight positions $0,\ldots,7$. There are 180 compatible unordered pairs, with their 24 pair types enumerated by exact equality quotient. The pair upper-bound formulas in \cite{alternating}, using the three Bloch eigenvalues $\lambda_1\ge\lambda_2\ge\lambda_3$, continue to apply: the diagonal-return and crossing formulas depend on the positions only through their gaps, now up to total length seven. For each singleton the probability is $\mu_{b-a}$.
+
+We select 350 triple events whose equality quotients have five vertices and seven edges (multiplicity counted), retaining only one representative per identical equality relation. For each $18\le n\le30$ the file \texttt{certs8.txt} lists one or more nonnegative integer coefficient vectors $(u,v,w)$ of scale $K=30000$. For the set $I$ of collision indices in each equality partition with no adjacent equality, verify directly
+\[
+ \sum_{e\in I}u_e-\sum_{\{e,f\}\subseteq I}v_{ef}
+ +\sum_{\{e,f,h\}\subseteq I} w_{efh}
+ \le K\,\mathbf 1_{I\ne\varnothing},
+\]
+with pair and triple sums over the chosen compatible events. There are 877 such partitions, generated as restricted growth strings with consecutive labels distinct. The exact verifier checks all 18,417 integer inequalities and independently reconstructs the aggregated coefficients and graph types in \texttt{bounds8.txt}. These are genuine deterministic lower bounds on collision probability after taking expectation; finding the arrays by LP search does not enter the proof. As before, positive triple coefficients permit certified lower bounds, and negative pair coefficients permit upper bounds.
+
+\subsection{Graph lower bounds for the triple events}
+For a contracted multigraph $H$ its probability is $n^{-1}\sum_{i:V(H)\to[n]}\prod Q_{i(a),i(b)}$, the sum over unrestricted vertex labels. Peel leaves of multiplicity $e$ at cost $(n-1)^{1-e}$, using Jensen on a row's $n-1$ off-diagonal entries. Write $L$ for the sum of $e-1$ over removed leaves and multiply all remaining bounds by $(n-1)^{-L}$. As in \cite{seven}, the trivial core has bound 1; for an $l$-cycle with edge multiplicities $m_j$, let $M=\max m_j$ and $F=lM-\sum_j m_j$. Its normalized lower bound is
+\[
+ q^{-F}\mu_l^M/(n-1)^{(l-1)(M-1)}
+\]
+by comparison to the $M$-th power of the unweighted cycle product and Jensen on at most $n(n-1)^{l-1}$ assignments. For the diamond of two triangles sharing an edge, writing $R=Q^2$ (matrix product), the lower bounds for a single doubled common or outside edge are $\mu_3^2/(n-1)$ and $\mu_3^3$, respectively, as established in \cite{seven}. With no doubled edge the lower bound is $\mu_3^2$ by Jensen on $\sum_{ij}Q_{ij}R_{ij}^2/n$.
+
+Here we also encounter five-vertex cores. The verifier distinguishes them by degree sequence and multiplicities; their following characterization uses connectivity and simplicity of the underlying graph.
+\begin{itemize}
+\item Degrees $(2,2,2,2,4)$: a center joined to all four leaves, the remaining edges form a matching, giving two triangles meeting at the center. Exactly one edge is doubled. For fixed center label $i$, let $T_i=(Q^3)_{ii}$. A triangle with one doubled edge has normalized rooted weight at least $T_i^2$ by Cauchy--Schwarz: the product of the other two edges sums to 1 over its two non-root labels, whichever edge is doubled. Hence the two triangles contribute at least $T_i^3$, with mean at least $\mu_3^3$.
+
+\item Degrees $(2,2,2,4,4)$: two centers joined by an edge, with three common neighbors. All edges are simple, so the normalized sum is $\sum_{ij}Q_{ij}R_{ij}^3/n\ge\mu_3^3$ by Jensen.
+
+\item Degrees $(2,2,3,3,4)$: a universal center joined to a four-vertex path. All edges are simple. For fixed center $i$ put $w_j=Q_{ij}$, a probability vector; the rooted sum is the length-three path integral of symmetric kernel $Q$ with all four path vertices independently distributed as $w$. It is at least $(\sum_{ab}w_aw_bQ_{ab})^3=T_i^3$, a weighted three-edge path inequality of Blakley--Roy type. For a direct proof let $f(a)=\sum_b w_bQ_{ab}$, $c=\sum_a w_af(a)$. If $c=0$ the inequality is immediate. Otherwise the middle-edge probability law is $w_aw_bQ_{ab}/c$ with equal marginals $w_af(a)/c$. The integral is $c$ times the expectation of $f(a)f(b)$ under this law. Jensen for the logarithm and the convexity of $x\log x$ shows it is at least $c^3$ (zero weights cause no issue on the law's support). Averaging over $i$ then gives $\mu_3^3$.
+
+\item Degrees $(2,2,2,3,3)$: a theta with two branch vertices and three internally disjoint paths, exactly one doubled edge. If the branch vertices are not adjacent, the underlying graph is $K_{2,3}$. A doubled edge on one length-two path gives its weight at least $R_{ij}^2$ for endpoints $i,j$ by Cauchy--Schwarz using a stochastic row. The three paths therefore give $\sum_{ij}R_{ij}^4/n\ge n^{-3}$ by Jensen. If the branch vertices are adjacent, the path lengths are 1, 2 and 3. Define
+\[
+  r_*=\max\bigl(0,(n-4-\max(\lambda_1-4,4-\lambda_3))/(n-2)^2\bigr).
+\]
+For distinct $i,j$, $R_{ij}\ge r_*$ by the exact formula $R_{ij}=(n-4+g_i^\top(M_B-4I)g_j)/(n-2)^2$, where $g_i$ are the Bloch unit vectors and $M_B=\sum g_i g_i^\top$. If the doubled edge is on the length-two path, its weight is at least $R_{ij}^2$ and the remaining two paths contribute $\sum_{ij}Q_{ij}(Q^3)_{ij}/n=\mu_4$; thus the lower bound is $r_*^2\mu_4$. If the length-one edge is doubled, apply Cauchy--Schwarz using total mass $\sum_{ij}(Q^3)_{ij}=n$ to obtain $r_*\mu_4^2$. If an edge of the length-three path is doubled, its conditional weight is at least $(Q^3)_{ij}^2$ by Cauchy--Schwarz (the other two edges sum to 1 over both internal labels); Jensen under weights $Q_{ij}/n$ gives the same $r_*\mu_4^2$.
+\end{itemize}
+These cases account for every quotient listed in the certificate and give 17 distinct lower-bound types. The independent \texttt{audit8.py} evaluates 52 distinct quotient multigraphs in three exact rational Bloch frames, 156 direct integer sums with an explicit no-overflow check.
+
+\subsection{Full eigenvalue simplex}
+For any $n$, $n\mu_l=1+\sum_j[(\lambda_j-2)/(n-2)]^l+(n-4)(-q)^l$. The pair upper bounds from \cite{alternating} and triple bounds above use only these eigenvalues. A lower bound from each candidate coefficient array is evaluated by outward dyadic intervals (scale $2^{36}$, signed 128-bit arithmetic), over
+\[
+ \lambda_3=n(1-u)/3,\quad
+ \lambda_{1,2}=n(1-u)/3+nu(1\pm v)/2,\quad
+ 0\le u,v\le1 .
+\]
+Every sorted eigenvalue triple of sum $n$ is included. Accept a rectangle if at least one array bounds the collision probability from below by $1-(n)_8/[n^8(1-2/n)^7]$; otherwise bisect the longest side. Exact replay covers 125,401 rectangles in the 13 lengths, maximum depth 21, using the overflow sanitizer. This proves the claimed interval, not merely sampled frames.
+
+\section{Spectral tail}
+The Bonferroni charging argument of \cite{alternating} is applied at order eight. For the non-reversal charge, the numbers for gaps $2,\ldots,7$ are $(75,52,32,16,5,0)$; each pair intersection is at most $q$ times its charged collision probability. Since the coefficients of these trace probabilities are nonnegative for $n\ge42$, and the spectral tangent lower bound holds for $n\ge12$, the difference between the target and this conditional bound with the adjacent-repeat factor simplifies to
+\[
+ \frac{7108n^6-379722n^5+3944088n^4-18517383n^3
+ +46509876n^2-62214804n+35610192}{729n^7}.
+\]
+All coefficients of numerator and denominator shifted by $n=42+t$ are nonnegative, checked exactly.
+
+For $31\le n\le41$ allow time reversal to charge with a gap of at least two when possible. With $\lambda=\lambda_1$, every $Q^2$ entry is at most $q_2=(n+\lambda-4)/(n-2)^2$. The exact gap counts for $q$ are $(9,7,5,3,1,0)$ and for $q_2$ are $(54,53,35,13,0,0)$. The resulting coefficients of $\mu_l$ remain nonnegative for all $\lambda\in[n/3,n]$ in these lengths. As in \cite{alternating}, put $b=((n-\lambda)/2-2)/(n-2)$. Other eigenvalues' contribution at even powers is minimized at equality, and at odd powers also when $b\ge0$; otherwise a boundary value $-q$ minimizes the sum. Substitution produces a one-variable polynomial gap on each of $[n/3,n-4]$ and $[n-4,n]$. All exact Bernstein coefficients are nonnegative on these 22 intervals; \texttt{tail8.py} reproduces the event counts and polynomial checks.
+
+\section{Reproduction and scope}
+Run \texttt{python3 verify8.py}, \texttt{g++ -O3 -std=c++17 order8.cpp -o order8}, \texttt{./order8}, \texttt{python3 tail8.py}, and \texttt{python3 audit8.py} in this directory. The fixed \texttt{certs8.txt} and \texttt{bounds8.txt} require no external solver. All mathematical claims are for the squared norm-inside-expectation quantity on rank-one tight frames. The previous order-seven completion and the dimensional order-eight results in \cite{alternating} are unchanged. No global priority or Lean formalization is asserted. The earlier Blakley--Roy inequality (and Mulholland--Smith predecessor) is used only as a standard weighted-path bound, not claimed as new.
+
+\begin{thebibliography}{9}
+\bibitem{alternating} X. Wang, \emph{Alternating-Path and Collision Bounds for Seventh-Order Tight-Frame Sampling}, JustSomePaper, December 25, 2026.
+\bibitem{seven} X. Wang, \emph{Complete Seventh-Order Squared-Frobenius Sampling for Unit-Norm Tight Frames}, JustSomePaper, December 25, 2026.
+\bibitem{MS} H. P. Mulholland and C. A. B. Smith, An inequality arising in genetical theory, Amer. Math. Monthly 66 (1959), 673--683, doi:10.2307/2309342.
+\end{thebibliography}
+\end{document}

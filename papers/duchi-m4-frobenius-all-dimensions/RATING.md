@@ -36,3 +36,8 @@ The [seven-vector supplement](order-six-seven-vector/paper.pdf) closes one of th
 ## Reassessment — near-complete seventh-order tight frames (December 25)
 
 Reassessed after verifying the new [seventh-order supplement](order-seven-alternating-path/paper.pdf). The alternating-path polytope and refined collision moments extend the scope to every seventh-order tight frame except qubit lengths eleven and twelve, and specified eighth-order regimes. The six evidence scores remain 22/22/15/15/8/5, provisional E/87. Substantive additional scope within existing reach and method calibration, not evidence beyond the anchors or of an O-level resolution. No general PSD higher-order, unsquared, Lean, or external acceptance claim.
+
+## Reassessment — complete seventh-order tight frames (December 25)
+
+The [completion supplement](order-seven-complete/paper.pdf) proves the final two qubit lengths by exact lattice control and positive rank-three collision bounds, giving all complex unit-norm tight frames at order seven. The 609 exact word-partition inequalities and 43,205 full-simplex intervals are independently checked; no general PSD higher-order or unsquared solution has been established. Reassessed against current policy: scores remain 22/22/15/15/8/5, provisional **E/87**. No Lean or external acceptance claim.
+

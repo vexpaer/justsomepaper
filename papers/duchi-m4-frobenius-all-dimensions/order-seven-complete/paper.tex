@@ -1,0 +1,138 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,pdfauthor={Ximing Wang}]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\tr}{\operatorname{tr}}
+\title{Complete Seventh-Order Squared-Frobenius Sampling for Unit-Norm Tight Frames}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The preceding alternating-path supplement left just two admissible qubit lengths, eleven and twelve, unresolved at order seven. We close both cases. A lattice-interpolated quadratic control-point certificate sharpens the weighted alternating Hamiltonian path bound sufficiently for eleven vectors. For twelve vectors, three explicitly certified weighted collision inequalities, including positive contributions from rank-three intersections, cover the full Bloch eigenvalue simplex by outward dyadic interval arithmetic. Together with the preceding work this proves the seventh-order squared-Frobenius sampling inequality for every finite complex unit-norm tight frame. The arbitrary-rank positive-semidefinite and non-squared inequalities are not claimed.
+\end{abstract}
+
+For unit vectors $u_i\in\mathbb C^d$ satisfying $\sum_i u_i u_i^*= (n/d)I$ put $A_i=u_i u_i^*$, $C_{ij}=|\langle u_i,u_j\rangle|^2$ for $i\ne j$ and $C_{ii}=0$. Define
+\[
+ S_m=\sum_{i_1,\ldots,i_m\ \mathrm{distinct}}
+ \prod_{j=1}^{m-1} C_{i_j i_{j+1}}.
+\]
+The comparison of distinct-index and with-replacement squared-Frobenius averages is equivalent to $S_m\le (n)_m/d^{m-1}$, because the unrestricted sum, including repeated indices, is $n(n/d)^{m-1}$.
+
+\begin{theorem}
+For every $n\ge 7$ and every complex unit-norm tight frame in any dimension $d$, the squared-Frobenius comparison at order seven holds.
+\end{theorem}
+The previous seventh-order supplement \cite{previous} covers every case except $(d,n)=(2,11),(2,12)$. We prove these separately.
+
+\section{A sharpened alternating path bound}
+\begin{lemma}
+For any $3\times4$ nonnegative matrix with row sums $R_i$, the weight sum of all oriented Hamiltonian paths in its weighted complete bipartite graph is at most
+\[
+ \frac{381}{10000}(R_1R_2R_3)^2 .
+\]
+\end{lemma}
+\begin{proof}
+Normalize nonzero rows to probability vectors $x,y,z$ on four labels (zero rows give zero path weight). As in \cite{previous}, set $p_{ab}(x)=x_ax_b$ for unordered pairs of distinct labels. The alternating path polynomial is twice a sum of 72 monomials $p_e(x)p_f(y)p_g(z)$, where $e,f,g$ are distinct edges of a spanning path on four labels assigned to the three rows. It is multilinear in the six-component $p$-vectors.
+
+Fix $N=12$. Write each $Nx_i=\lfloor Nx_i\rfloor+r_i$, so $\sum r_i$ is an integer. The vector $r$ is a convex combination of $0$--$1$ vectors of that sum: if two coordinates are fractional one may perturb them oppositely to express the point as a convex combination of two points with fewer fractional coordinates. Thus $x$ is a convex combination of $a/N$ where $a$ ranges over integer vectors of sum $N$ with each coordinate equal to the floor or ceiling of $Nx_i$. Any two such vectors $a,b$ differ coordinatewise by at most one. By multiplying the convex combinations, $2N^2p(x)$ is a convex combination of integer control vectors
+\[
+ v_{ij}=a_i b_j+a_j b_i,\quad a,b\ge0,\quad
+ \textstyle\sum a_i=\sum b_i=N,\quad |a_i-b_i|\le1.
+\]
+The enumerator \texttt{verify.py} lists 3,410 distinct controls, of which 192 represent the simultaneous column-permutation orbits. It suffices by multilinearity to maximize over triples of controls, fixing the first to one of the representatives by symmetry.
+
+Here is the exact pruning bound used to avoid unnecessary triples. For each $a,b$ let $m=(a+b)/(2N)$. Then
+\[
+ \frac{v_{ij}}{2N^2}=m_i m_j-\frac{(a_i-b_i)(a_j-b_j)}{4N^2}
+ \le m_i m_j+\frac{1}{4N^2}.
+\]
+The previous Motzkin--Straus outer polytope for $24p(m)$ has 39 integer vertices: nonnegative coordinates, star and $K_{2,2}$ sums at most 6, $K_4$ minus edge sums at most 8, total at most 9 \cite{previous,MS}. Its full active-set enumeration is reproduced. Fixing the first two controls gives a nonnegative integer coefficient vector $c$ for the last control. If $V$ denotes the 39 vertices, the unscaled third objective is bounded by
+\[
+ c\cdot v \le \frac{N^2}{12}\max_{w\in V}c\cdot w+
+ \frac12\sum_e c_e.
+\]
+The exact C++ certificate \texttt{grid.cpp} prunes a pair only when this bound is at most \[T=\lfloor (2N^2)^3(381/10000)/2\rfloor=455063,\] otherwise checks every last control. It prunes 651,560 pairs and checks 3,160, accounting for all $192\cdot3410$ pairs. The largest value among explicitly checked triples is 451,830. Hence division by $(2N^2)^3$ and the orientation factor 2 give the desired bound. The certificate uses integer arithmetic only, with overflow sanitizer clean.
+\end{proof}
+
+\section{Eleven qubit vectors}
+Let $g_i\in\mathbb R^3$ be their unit Bloch vectors with $\sum_i g_i=0$, so $C_{ij}=(1+g_i\cdot g_j)/2$ for distinct indices. Partition each length-seven path into the three even-position vertices $E$ and four odd-position vertices $O$; write $s=\sum_{i\in E}g_i$, $a=\|s\|$, $t=\sum_{i\in E,j\in O}C_{ij}=6+s\cdot\sum_{j\in O}g_j/2$. The lemma and AM--GM bound its path sum by $64(381/10000)(t/6)^6$.
+
+For fixed $E$, the eight complementary projections $z_j=(s/a)\cdot g_j$ belong to $[-1,1]$ and sum to $-a$ when $a>0$. The conditional average of $(1+a\sum_{j\in O}z_j/12)^6$ is convex, so its maximum over the constrained box occurs at a vertex: $k=\lfloor(8-a)/2\rfloor$ copies of $+1$, $r=7-k$ copies of $-1$, and residual $b=7-2k-a$, with either representation at breakpoints. The resulting bound is
+\[
+ G(a)=\binom84^{-1}\sum_{h=0}^1\sum_{j=0}^{4-h}
+ \binom{k}{j}\binom{r}{4-h-j}
+ (1+a(2j+h-4+hb)/12)^6.
+\]
+Out-of-range coefficients are zero. The $a=0$ case gives 1. Exact Bernstein coefficients on five rational subintervals of $[0,2]$ and $[2,3]$ certify
+\[
+ G(a)\le 5003/5000-(83/2500)a^2.
+\]
+(The script uses the polynomial on each sign-count interval with ordinary exact substitution and subdivision.) Since $\mathbb E a^2=3(11-3)/(11-1)=12/5$, the unconditional bound is $23023/25000$. There are $(11)_7/(3!4!)$ choices of $(E,O)$. Therefore the comparison ratio is at most
+\[
+ \frac{64(381/10000)(23023/25000)}{9/4}
+ =\frac{5847842}{5859375}<1.
+\]
+
+\section{Twelve qubit vectors: a certified collision inequality}
+Use the stationary Markov word law with $Q=C/(n/2-1)$, here $n=12$, a symmetric stochastic zero-diagonal matrix with entries at most $q=2/(n-2)$. Put $\mu_l=\tr(Q^l)/n$. The unrestricted normalized law conditioned on no adjacent equality has transition $Q$, with probability factor $(1-2/n)^6$. Thus it suffices that the probability of any nonadjacent collision in a seven-position word under $Q$ be at least
+\[
+ 1-\frac{(n)_7/n^7}{(1-2/n)^6}=\frac{4171}{6250}.
+\]
+
+The 15 possible collision events are $E_{ab}=\{i_a=i_b\}$ for $0\le a<b\le6$, $b-a\ge2$. There are 85 compatible pairs (pairs forcing an adjacent equality have probability zero), and 90 selected triple events whose equality quotients have four vertices; duplicate equality partitions are not needed. The certificate uses three nonnegative integer coefficient arrays $(u,v,w)$, each with scale $K=10000$, arranged in the exact lexicographic event/pair order and the listed triple order in \texttt{certs.txt}. For every word equality partition with no adjacent equality, let $I$ be the set of its collision-event indices. Check the pointwise inequality
+\[
+ \sum_{e\in I}u_e-\sum_{\{e,f\}\subseteq I}v_{ef}
+ +\sum_{\{e,f,h\}\subseteq I}w_{efh}\le K\,\mathbf 1_{I\ne\varnothing}.
+\]
+The second and third sums are over the listed pairs and triples only. There are exactly 203 such partitions, enumerated by restricted growth strings with neighboring labels unequal; \texttt{verify.py} checks all 609 inequalities directly with integers, as well as nonnegativity and the event quotient types. Taking expectation bounds the collision probability below by the indicated weighted single probabilities minus pair upper bounds plus triple lower bounds, divided by $K$. Searching for these arrays can use a numerical LP, but the proof is the exact pointwise replay, not the LP's numerical output.
+
+\subsection{Rank-three intersections}
+For a listed triple, contract its three specified equalities in the seven-vertex path. The resulting connected loop-free multigraph $H$ has four vertices and six edges counting multiplicity, with unrestricted labels on its vertices. Its probability under the stationary law is the normalized weighted homomorphism sum
+\[
+ h_Q(H)=\frac1n\sum_{i:V(H)\to[n]}
+              \prod_{ab\in E(H)}Q_{i(a),i(b)}.
+\]
+All types used below are verified by direct quotient construction in the certificate. Peel any leaf with multiplicity $e$: for every parent label the sum over the leaf label of $Q_{ij}^e$ is at least $(n-1)^{1-e}$ by convexity on the $n-1$ off-diagonal entries, whose sum is 1. Let $L$ be the sum of $e-1$ over removed leaves; this supplies factor $(n-1)^{-L}$.
+\begin{itemize}
+\item If the remaining graph is a single vertex, the remaining normalized sum is 1.
+\item If the remaining underlying graph is an $l$-cycle with edge multiplicities $m_j$, put $M=\max m_j$, $F=lM-\sum_j m_j$. Each product is bounded below by $q^{-F}$ times the $M$-th power of the simple cycle product, since $0\le Q_{ij}\le q$. Jensen on at most $n(n-1)^{l-1}$ admissible assignments yields normalized lower bound
+\[
+ q^{-F}\mu_l^M/(n-1)^{(l-1)(M-1)}.
+\]
+\item The remaining exceptional underlying graph is the diamond (two triangles sharing one edge), with precisely one doubled edge. Write $R=Q^2$ (matrix product). If the common edge is doubled, Cauchy--Schwarz on the at most $n(n-1)$ off-diagonal pairs gives
+\[
+ \frac1n\sum_{ij} Q_{ij}^2 R_{ij}^2 \ge \frac{\mu_3^2}{n-1}.
+\]
+If an outside edge is doubled, for fixed endpoint labels $i,j$ the doubled length-two path has weight at least $R_{ij}^2$ by Cauchy--Schwarz using $\sum_k Q_{kj}=1$ (or the transposed version). The other length-two path contributes $R_{ij}$, so Jensen for the weights $Q_{ij}/n$ gives normalized lower bound $\mu_3^3$.
+\end{itemize}
+Multiply each lower bound by the leaf factor. The 90 triples give nine bound types, all derived from the above three cases. The independent integer homomorphism audit tests 17 different quotient multigraphs on eight exact rational Bloch configurations, without numerical matrix approximations.
+
+\subsection{Exact spectral interval replay}
+Use the pair types and upper bounds derived in the preceding supplement \cite{previous}: products of diagonal return probabilities along intermediate $Q^s$, and crossing sums $n^{-1}\sum_{ij}Q^a_{ij}Q^b_{ij}Q^c_{ij}$. For reproducibility the entire original pair bound function is included in \texttt{triple.cpp}. In particular with $M_B=\sum_i g_i g_i^\top$, eigenvalues $\lambda_j$ and $r_j=(\lambda_j-2)/(n-2)$,
+\[
+ n\mu_l=1+\sum_{j=1}^3 r_j^l+(n-4)(-q)^l.
+\]
+This identity follows from $Q=(J+G-2I)/(n-2)$ for the Bloch Gram $G$, its zero row sums, and the nonzero eigenvalues of $G$ equaling those of $M_B$. Zero eigenvalue padding causes no difficulty. The pair upper bounds depend only on the three eigenvalues and the cubic moment estimate in \cite{previous}; the new triple lower bounds also depend only on them.
+
+We aggregate the 15 coefficients by gap, the 85 pair coefficients by their 14 types, and the triple coefficients by their nine graph types, as printed in \texttt{bounds.txt}. The Python verifier independently reconstructs the entire file and confirms exact equality. Evaluate the three candidate lower bounds on the full sorted simplex, parametrized by $0\le u,v\le1$ as
+\[
+ \lambda_3=n(1-u)/3,\qquad
+ \lambda_{1,2}=n(1-u)/3+nu(1\pm v)/2.
+\]
+This is surjective (when $u=0$ all eigenvalues equal). In the interval code every elementary operation is rounded outward at dyadic scale $2^{36}$ with signed 128-bit integer arithmetic, including square roots and divisions. Nonnegative moment lower bounds may be clamped at zero. A box is accepted if at least one of the three pointwise inequalities certifies the required collision probability, after multiplying by the adjacent-repeat factor and comparing to the exact falling-factorial bound. Otherwise bisect its longest side. The actual exhaustive replay closes 43,205 rectangles at maximum depth 18, with signed overflow sanitizer clean. This verifies the desired inequality for every feasible spectrum, not merely tested frames. Together with Section 2 and \cite{previous}, it completes the theorem.
+
+\section{Reproduction and limits}
+In this directory run \texttt{python3 verify.py} (SymPy for exact Bernstein coefficients), then \texttt{g++ -O3 -std=c++17 grid.cpp -o grid} and \texttt{./grid 12 < grid12.txt}; also compile \texttt{triple.cpp} identically and run \texttt{./triple}. The Python script generates \texttt{old.txt} and \texttt{grid12.txt} and verifies the fixed \texttt{certs.txt} and \texttt{bounds.txt}. Run \texttt{python3 audit.py} for the direct exact rank-three graph sums. Source and certificates are all included. No Lean formalization or external acceptance is asserted. The result is distinct from the unsquared Recht--R\'e/Duchi comparison (including the false norm-of-sum variant \cite{LL}) and from general higher-order PSD tuples; the previous order-eight partial scope is not enlarged. The numerical search was used only to find certificate candidates, not as a proof. The relevant recent matrix-inequality discovery work of Georgiev et al.\ \cite{G} is distinct. No global priority guarantee is made.
+
+\begin{thebibliography}{9}
+\bibitem{previous} X. Wang, \emph{Alternating-Path and Collision Bounds for Seventh-Order Tight-Frame Sampling}, preceding supplement in JustSomePaper, December 25, 2026.
+\bibitem{MS} T. S. Motzkin and E. G. Straus, Maxima for graphs and a new proof of a theorem of Tur\'an, Canad. J. Math. 17 (1965), 533--540.
+\bibitem{LL} Z. Lai and L.-H. Lim, Recht--R\'e noncommutative arithmetic-geometric mean conjecture is false, Proc. ICML, PMLR 119 (2020), 5608--5617.
+\bibitem{RR} B. Recht and C. R\'e, Toward a noncommutative arithmetic-geometric mean inequality: conjectures, case-studies, and consequences, Proc. COLT, PMLR 23 (2012), 11.1--11.24.
+\bibitem{G} B. Georgiev, J. G\'omez-Serrano, T. Tao and A. Z. Wagner, Mathematical exploration and discovery at scale, arXiv:2511.02864.
+\end{thebibliography}
+\end{document}

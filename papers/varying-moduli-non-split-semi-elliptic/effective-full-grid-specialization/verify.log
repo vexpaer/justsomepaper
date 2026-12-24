@@ -1,0 +1,30 @@
+n,index,rank_U,rank_W,K0,K1: 3 24 2 3 6 3
+ M, pole union, B, sufficient s: 1 9 40 14
+ M, pole union, B, sufficient s: 2 36 148 50
+ M, pole union, B, sufficient s: 3 108 436 146
+ M, pole union, B, sufficient s: 5 432 1732 578
+n,index,rank_U,rank_W,K0,K1: 4 48 3 5 8 8
+ M, pole union, B, sufficient s: 1 16 136 35
+ M, pole union, B, sufficient s: 2 64 520 131
+ M, pole union, B, sufficient s: 3 192 1544 387
+ M, pole union, B, sufficient s: 5 768 6152 1539
+n,index,rank_U,rank_W,K0,K1: 5 120 6 11 15 15
+ M, pole union, B, sufficient s: 1 25 520 105
+ M, pole union, B, sufficient s: 2 100 2020 405
+ M, pole union, B, sufficient s: 3 300 6020 1205
+ M, pole union, B, sufficient s: 5 1200 24020 4805
+n,index,rank_U,rank_W,K0,K1: 6 144 6 11 18 18
+ M, pole union, B, sufficient s: 1 36 888 149
+ M, pole union, B, sufficient s: 2 144 3480 581
+ M, pole union, B, sufficient s: 3 432 10392 1733
+ M, pole union, B, sufficient s: 5 1728 41496 6917
+n,index,rank_U,rank_W,K0,K1: 7 336 12 23 28 35
+ M, pole union, B, sufficient s: 1 49 2800 401
+ M, pole union, B, sufficient s: 2 196 11032 1577
+ M, pole union, B, sufficient s: 3 588 32984 4713
+ M, pole union, B, sufficient s: 5 2352 131768 18825
+n,index,rank_U,rank_W,K0,K1: 8 384 12 23 32 40
+ M, pole union, B, sufficient s: 1 64 4160 521
+ M, pole union, B, sufficient s: 2 256 16448 2057
+ M, pole union, B, sufficient s: 3 768 49216 6153
+ M, pole union, B, sufficient s: 5 3072 196672 24585

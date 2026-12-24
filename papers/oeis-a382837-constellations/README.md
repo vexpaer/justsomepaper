@@ -33,3 +33,8 @@ Extending the cofactor prefix to B=58 with the unchanged modulus verifies the st
 ## December 24: quantitative rarity of odd members
 
 [Odd-part density and exclusion bound](ODD_DENSITY.md) proves that no odd term lies below 5.9962×10^40, gives a rigorous odd-part upper asymptotic density <8.2×10^-21, and a positive explicit lower density >8.45×10^-62. All 147456 odd gcd classes, Bell moment arithmetic, and the periodic lower family are checked by [odd_density.py](odd_density.py). This quantifies the earlier odd-family theorem rather than re-claiming it; the bounds are not Lean-formalized and do not establish natural density or the exact first odd member.
+
+
+## December 24: natural density existence
+
+[New theorem](natural-density/paper.pdf): the normalized difference has an atomless limiting law, by isolated-prime coupling and Ford's divisor-window estimate. Consequently A382837 has a natural density, every finite shifted occurrence/nonoccurrence pattern has a density (also in arithmetic progressions), and rational thresholds give computable densities with convergent certified enclosures. The earlier lower/odd asymptotic bounds are now actual density bounds; a new coarse exact full upper bound <0.291 combines with the earlier >0.06363 bound. No exact numerical density or new Lean; existing audited constellation/gap declarations unchanged. This supersedes earlier notes that natural-density existence was unproved.

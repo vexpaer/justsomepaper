@@ -16,3 +16,5 @@ The project qualifies for A, not E or O. The exact arithmetic verifier is not a 
 
 
 December 24: **A / 70 (provisional)**, 18/17/13/13/5/4. Full angular coefficient formula and exact uniform comparisons for 8–40 strengthen the prior accepted sector 0–7 and cover countable mixtures. Reach and methodology increased; no full F19 or new Lean. [Proof](all-mode-squeezing/paper.pdf), [replay](all-mode-squeezing/certificate.py).
+
+December 24 quantitative mixing: **A/71 provisional** (18/18/13/13/5/4). One originality point for the sharp pairwise mixing remainder and explicit coherent-mixture purity gap beyond the prior qualitative transfer; no general F19 or new Lean. [Proof](quantitative-mixing/paper.pdf) · [priority](quantitative-mixing/PRIORITY.md).

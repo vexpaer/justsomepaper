@@ -3881,17 +3881,17 @@
     "papers/f19": {
       "grade": "A",
       "assessment": "provisional",
-      "preliminary_total": 70,
+      "preliminary_total": 71,
       "dimensions": {
         "difficulty": 18,
-        "originality": 17,
+        "originality": 18,
         "importance": 13,
         "reach": 13,
         "history_attention": 5,
         "method_innovation": 4
       },
-      "basis": "Sharp countable Fock-diagonal result and strict analytic extension to all squeezings of one-, two-, and three-photon number states, plus an all-photon large-squeeze regime. The angular estimate and rational three-photon certificate are in the revised manuscript; only the original explicit planar diagonal series is covered by Lean. General F19 remains open. Provisional priority only. All-mode Fourier/Laguerre derivation and exact 33 uniform comparisons extend previously accepted n=0–7 to n=0–40, also countable mixtures; coherent equality. Reassessment A/70; no arbitrary superpositions or full F19, Lean, or new external review.",
-      "total": 70,
+      "basis": "Sharp countable Fock-diagonal result and strict analytic extension to all squeezings of one-, two-, and three-photon number states, plus an all-photon large-squeeze regime. The angular estimate and rational three-photon certificate are in the revised manuscript; only the original explicit planar diagonal series is covered by Lean. General F19 remains open. Provisional priority only. All-mode Fourier/Laguerre derivation and exact 33 uniform comparisons extend previously accepted n=0–7 to n=0–40, also countable mixtures; coherent equality. Reassessment A/70; no arbitrary superpositions or full F19, Lean, or new external review. Sharp abstract quantitative pure-to-mixed transfer, normalized square-root pairwise L1 remainder and explicit unconditional coherent-mixture purity bound (1−Trρ²)/π. Qualitative concavity and Wigner-positive bound are prior; no general pure F19 or new Lean. A/71.",
+      "total": 71,
       "gate_checks": {
         "A": true,
         "E": false,
@@ -3905,12 +3905,15 @@
         "https://the-omega-institute.github.io/trureturing-mdbook/Library/ContinuousObservables/gagatsos2026wignerhusimi.html",
         "papers/f19/all-mode-squeezing/paper.tex",
         "papers/f19/all-mode-squeezing/certificate.py",
-        "papers/f19/all-mode-squeezing/independent.py"
+        "papers/f19/all-mode-squeezing/independent.py",
+        "papers/f19/quantitative-mixing/paper.tex",
+        "papers/f19/quantitative-mixing/verify.js",
+        "papers/f19/quantitative-mixing/PRIORITY.md"
       ],
       "assessment_date": "2026-12-24",
       "assessment_scope": "Independently reviewed scoped mathematical supplement and exact replay; priority provisional; Lean coverage separately stated.",
       "previous_grade": "A",
-      "previous_preliminary_total": 65
+      "previous_preliminary_total": 70
     },
     "papers/fallon-warnberg-rainbow-grid-conjecture-2": {
       "grade": "P",
@@ -5928,33 +5931,38 @@
     "papers/oeis-a382837-constellations": {
       "grade": "P",
       "assessment": "provisional",
-      "preliminary_total": 51,
+      "preliminary_total": 60,
       "dimensions": {
-        "difficulty": 14,
-        "originality": 15,
-        "importance": 8,
-        "reach": 8,
+        "difficulty": 16,
+        "originality": 17,
+        "importance": 9,
+        "reach": 11,
         "history_attention": 3,
-        "method_innovation": 3
+        "method_innovation": 4
       },
-      "basis": "Strengthened finite-constellation statements only; credit earlier original conjecture proof. Independent B58 lower density improved from 6.147886% to 6.363034% with new next-cofactor correlation and forward/backward DP on unchanged modulus. 689018 certified classes; no natural density existence, previous partial Lean only, original even-gap priority credited. New odd-part bounds: no odd member below 5.9962e40; upper asymptotic density <8.2e-21 via exact conditional 16th moment, explicit periodic positive lower density >8.45e-62. Earlier odd infinitude and original even-gap theorem credited. Quantitative scope strengthens P/51; no exact first member, density existence or new Lean claim.",
-      "total": 51,
+      "basis": "Original even-gap solution credited. Prior finite constellations and quantitative lower/odd bounds accepted as scoped. December 24: proves atomless limiting normalized difference using Ford's divisor-window theorem and exact isolated-prime coupling; natural density exists, all finite shifted-pattern densities (including arithmetic progression restrictions) exist and are computable by certified rational enclosures. Exact lower >6.36%, coarse upper <29.1%, prior odd density bounds become actual. New mathematical proof of publicly recorded empirical density question; no exact density or new Lean.",
+      "total": 60,
       "gate_checks": {
         "A": false,
         "E": false,
-        "O": "not a full open-problem resolution or comparable impact"
+        "O": "resolves a specialist empirical density question, not comparable internationally major breakthrough"
       },
       "evidence": [
         "https://github.com/vexpaer/justsomepaper/blob/dd1243272f2f9c448ff0f20e71b8aadc8e2c6879/README.md",
         "papers/oeis-a382837-constellations/FORCED_COFACTOR_DENSITY.md",
         "papers/oeis-a382837-constellations/density_forced_cofactor.py",
         "papers/oeis-a382837-constellations/ODD_DENSITY.md",
-        "papers/oeis-a382837-constellations/odd_density.py"
+        "papers/oeis-a382837-constellations/odd_density.py",
+        "papers/oeis-a382837-constellations/natural-density/paper.tex",
+        "papers/oeis-a382837-constellations/natural-density/verify.py",
+        "papers/oeis-a382837-constellations/natural-density/upper.py",
+        "papers/oeis-a382837-constellations/natural-density/upper_independent.py",
+        "papers/oeis-a382837-constellations/natural-density/PRIORITY.md"
       ],
       "assessment_date": "2026-12-24",
-      "assessment_scope": "Independently reviewed scoped mathematical supplement and exact replay; priority provisional; Lean coverage separately stated.",
+      "assessment_scope": "Scope of new density theorem independently audited; formal proof is separate from existing Lean constellation audit. No global priority claim.",
       "previous_grade": "P",
-      "previous_preliminary_total": 47
+      "previous_preliminary_total": 51
     },
     "papers/oeis-a386970": {
       "grade": "P",

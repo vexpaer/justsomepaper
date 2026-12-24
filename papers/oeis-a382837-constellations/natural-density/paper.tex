@@ -1,0 +1,139 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.88in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,hyperref}
+\hypersetup{pdfauthor={Ximing Wang},hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\title{Existence of the Natural Density of the Atanassov Counterexamples (OEIS A382837)}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 24, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The sequence A382837 consists of the integers \(n\) for which \(n-\chi(n)>\varphi(n)\), where \(\chi\) is the descending alternating divisor sum. The OEIS entry asks whether the observed positive natural density exists. We prove existence, and in fact existence of all finite shifted-pattern densities, in arithmetic progressions as well. The key is that the limiting distribution of the normalized difference is atomless. On the profinite probability space, couple two integers differing by exactly one large prime, while keeping all fixed finite prime data unchanged. Ford's divisor-in-dyadic-interval estimate makes the prime's insertion locally isolated with probability tending to one. An exact alternating-sum perturbation then separates any attempted atom. Finite cofactor truncations yield convergent certified rational intervals for the density and for shifted patterns. Earlier explicit lower and odd-part bounds turn into bounds on actual natural densities; no exact numerical density or new Lean verification is asserted.
+\end{abstract}
+\section{Notation and limiting arithmetic functions}
+For a positive integer \(n\), arrange its divisors as \(1=d_0<d_1<\dots<d_s\). The reciprocals of these divisors, multiplied by \(n\), are the same divisors in descending order. Write
+\[
+ T(n)=\frac{\chi(n)}n=\sum_{i=0}^s\frac{(-1)^i}{d_i},\quad
+ S(n)=1-T(n),\quad \Phi(n)=\frac{\varphi(n)}n,\quad
+ F(n)=S(n)-\Phi(n).
+\]
+Thus A382837 is \(\{n:F(n)>0\}\) \cite{oeis,atanassov,jaiswal}. The original even-gap conjecture has already been solved and formally verified \cite{lts}; the present result concerns the separate density question.
+
+Let \(\Omega=\prod_p\mathbb N_0\) with independent prime valuations \(V_p\) satisfying \(\Prob(V_p\ge j)=p^{-j}\) for \(j\ge0\); a formal integer \(N\) is an element of this space and \(d\mid N\) means all required valuations are present. Equivalently these are the valuations of a Haar-uniform variable in \(\widehat{\mathbb Z}\). Every finite set of bounded valuation data has exactly the corresponding natural density among positive integers by CRT. There are almost surely infinitely many prime divisors by independence and \(\sum_p1/p=\infty\). Order the ordinary positive divisors of \(N\) increasingly. The alternating reciprocal series defines \(T(N)\), because the reciprocal terms decrease to zero. The Euler product
+\[
+ \Phi(N)=\prod_{p:V_p>0}(1-1/p)
+\]
+converges to a positive value almost surely: \(\E\sum_{p:V_p>0}1/p=\sum_p1/p^2<\infty\) and \(-\log(1-1/p)\le 2/p\). Define \(S(N),F(N)\) as above. If \(r\) is the least prime divisor, the alternating-series bound gives \(S(N)\le1/r\); another distinct prime divisor gives \(\Phi(N)<1-1/r\). In particular
+\begin{equation}\label{eq:strict}
+ T(N)-\Phi(N)>0\qquad\text{almost surely}.
+\end{equation}
+All functions are measurable limits of finite-valuation functions.
+
+\section{The atomlessness argument}
+\begin{lemma}[Isolated prime insertion]\label{lem:insert}
+Let \(p\nmid N\) be prime, \(M\ge2\) an integer, and suppose \(N\) has no divisor in \([p,Mp]\). Let \(N'\) be obtained by setting the \(p\)-valuation to one, retaining all others. There exists \(\epsilon\in\{-1,+1\}\) such that
+\[
+\left|p\bigl(F(N')-F(N)\bigr)-(\epsilon T(N)+\Phi(N))\right|\le\frac3M.
+\]
+This holds for ordinary and formal integers whenever the series and product are defined.
+\end{lemma}
+\begin{proof}
+All divisors below \(p\) are unchanged. Up to \(Mp\), the new divisors after that common prefix consist precisely of \(p d\) with \(d\mid N,\ d\le M\). No old divisor interlaces this block by hypothesis. In the alternating sum defining \(S\), its first sign \(\epsilon\) is determined by the length of the common prefix, and the contribution is \(\epsilon T_M(N)/p\), where \(T_M\) includes \(1\) and the alternating reciprocal divisors through \(M\). The two suffixes after \(Mp\) each have magnitude at most \(1/(Mp)\). Also \(|T-T_M|\le1/(M+1)\). Thus
+\[
+ |p(S(N')-S(N))-\epsilon T(N)|\le 3/M.
+\]
+Finally \(\Phi(N')=(1-1/p)\Phi(N)\), giving the displayed bound.
+\end{proof}
+
+We use only the upper estimate in Ford's divisor-in-an-interval theorem \cite{ford,fordshort}: uniformly for \(3\le y\le\sqrt x\), the proportion of integers up to \(x\) having a divisor in \((y,2y]\) is \(O((\log y)^{-\delta}(\log\log y)^{-3/2})\), with \(\delta=1-(1+\log\log2)/\log2>0\). For fixed \(M\), cover \([p,Mp]\) by a bounded number (depending on \(M\)) of intervals \((y,2y]\) starting at \(p/2\). Each divisor event is periodic for fixed endpoints, hence CRT gives its \(\Omega\)-probability as the same integer-density limit as \(x\to\infty\). We obtain
+\begin{equation}\label{eq:ford}
+ \sup_{p\ge Y}\Prob(\exists d\mid N,\ p\le d\le Mp)=o_M(1)\quad(Y\to\infty).
+\end{equation}
+The use of Ford is important: the naive sum of divisor probabilities in a multiplicative interval does not tend to zero.
+
+\begin{theorem}\label{thm:atomless}
+The law of \(F(N)\) is atomless.
+\end{theorem}
+\begin{proof}
+Suppose \(\Prob(F(N)=t)>0\). By \eqref{eq:strict}, for some \(\gamma>0\) the measurable event
+\[
+ E=\{F(N)=t,\ T(N)-\Phi(N)\ge\gamma\}
+\]
+has positive probability \(e\). Fix an integer \(M>3/\gamma\).
+
+Take a finite block \(\mathcal P_Y\) of consecutive primes strictly above \(Y\), ending as soon as \(\sum_{p\in\mathcal P_Y}1/p\ge1\). Divergence of the reciprocal prime sum guarantees existence, and the sum lies in \([1,1+1/Y]\). The probabilities
+\[
+ P_0=\prod_{p\in\mathcal P_Y}(1-1/p),\qquad
+ P_1=P_0\sum_{p\in\mathcal P_Y}1/p
+\]
+are those of all zero valuations and of exactly one valuation equal to one, all others zero, respectively. Both are bounded below by a positive absolute constant \(c\) for \(Y\ge2\) (for example \(e^{-3}\), using \(-\log(1-1/p)\le2/p\)). Couple \(N_0,N_1\) by drawing identical original independent valuations outside the block, assigning all zeros inside it to \(N_0\), then choosing \(p\in\mathcal P_Y\) independently with weights proportional to \(1/p\) and replacing just its valuation by one for \(N_1\). These marginals are exactly the above two conditional laws: the probability of the singleton-exponent configuration at \(p\) is \(P_0/p\). In particular \(p\) is independent of \(N_0\).
+
+Approximate \(E\) in probability to error \(\zeta>0\) by a cylinder event \(C\) depending only on finitely many primes (finite-coordinate events generate the product sigma-algebra). When \(Y\) exceeds those primes, \(N_0,N_1\) agree on \(C\), and its probability remains \(\Prob(C)\) under either conditional law. By a union bound,
+\[
+ \Prob(N_0,N_1\in E)\ \ge\ \Prob(C)-\zeta/P_0-\zeta/P_1
+ \ \ge\ e-\zeta(1+2/c).
+\]
+Choose \(\zeta\) small enough that this exceeds \(e/2\). This is a coupling bound, not an assumption that the two \(E\)-events are independent.
+
+For each selected \(p\), under the conditional law of \(N_0\) the probability of an old divisor in \([p,Mp]\) is at most the unconditional probability divided by \(P_0\). Since \(p\) is independent of \(N_0\), \eqref{eq:ford} makes this bad-gap probability \(o_M(1)/c\). For large \(Y\) there is therefore positive probability that both \(N_0,N_1\in E\) and there is no such old divisor. But Lemma~\ref{lem:insert} then gives
+\[
+ |p(F(N_1)-F(N_0))|\ge T(N_0)-\Phi(N_0)-3/M\ge\gamma-3/M>0,
+\]
+since \(|\epsilon T+\Phi|\ge T-\Phi\) for either sign. This contradicts their common value \(t\). Thus there are no atoms.
+\end{proof}
+
+\section{Natural density and all finite shifted patterns}
+For integer cutoff \(B\ge2\), define \(S_B\) using only divisors \(2\le d\le B\), and \(\Phi_B=\prod_{p\le B,\ p\mid n}(1-1/p)\), and write \(F_B=S_B-\Phi_B\). These depend only on the residue modulo \(L_B=\operatorname{lcm}(1,\ldots,B)\). Alternation and the product inequality \(1-\prod(1-u_i)\le\sum u_i\) give
+\begin{equation}\label{eq:tail}
+ |F-F_B|\le\frac1{B+1}+Y_B,\qquad Y_B=\sum_{p>B,\ p\mid N}1/p.
+\end{equation}
+On \(\Omega\), \(\E Y_B\le1/B\) by \(\sum_{j>B}1/j^2\le1/B\). Among ordinary integers \(n\le x\), for any fixed integer shift \(h\) and ignoring finitely many nonpositive \(n+h\), the average \(Y_B(n+h)\) is at most \(1/B+O_h((1+\log(x+|h|))/x)\). This follows by counting multiples of each \(p\le x+|h|\) in the shifted interval, at most \(x/p+1\). Thus the same Markov upper bound holds in upper natural density. In particular \(F_B\to F\) in probability in the model, also yielding convergence of the distribution for integers.
+
+\begin{theorem}\label{thm:density}
+The natural density of A382837 exists and equals \(\Prob(F(N)>0)\). More generally, for arbitrary finitely many fixed integer shifts \(h_1,\dots,h_k\), fixed real thresholds \(t_i\), and prescribed choices of \(>\) or \(\le\), the set of \(n\) satisfying all comparisons \(F(n+h_i)>t_i\) or \(F(n+h_i)\le t_i\) has a natural density, also upon intersection with any fixed arithmetic progression. In particular every finite occurrence/nonoccurrence pattern of A382837 has a density, and so does its odd part. For rational thresholds these densities are computable real numbers by certified finite rational enclosures.
+\end{theorem}
+\begin{proof}
+Use a Haar-uniform \(U\in\widehat{\mathbb Z}\) to define the joint model \(F(U+h_i)\); each marginal has the law of \(F(N)\). No independence between shifts is assumed. Write \(\eta_B=1/\lceil\sqrt B\rceil\) and \(r_B=1/(B+1)+\eta_B\). For the \(B\)-truncated finite periodic comparisons, define guaranteed and possible residue sets by requiring, respectively, that every individual comparison holds with the margin \(r_B\), or is not ruled out by that margin. For \(>\) use \(F_B>t_i+r_B\) and \(F_B>t_i-r_B\); for \(\le\) use \(F_B\le t_i-r_B\) and \(F_B\le t_i+r_B\). Include any fixed progression condition in both. Their periodic proportions \(l_B,u_B\) are rational, obtained by enumeration modulo \(L_B\) (or its least common multiple with the progression modulus).
+
+Outside the union of bad events \(Y_B(n+h_i)>\eta_B\), every guaranteed residue is a true event and every true event is possible. Thus lower and upper asymptotic densities are sandwiched by
+\[
+ \max(0,l_B-k/(B\eta_B)),\quad
+ \min(1,u_B+k/(B\eta_B)).
+\]
+The same enclosure holds for the joint model probability by \eqref{eq:tail}. Under the Haar law the difference \(u_B-l_B\) is at most the sum of probabilities of \(|F_B(U+h_i)-t_i|\le r_B\). Each tends to zero since \(F_B\to F\) in probability, \(r_B\to0\), and Theorem~\ref{thm:atomless} gives \(\Prob(F(U+h_i)=t_i)=0\). The enclosure width tends to zero, proving the equality of density and model probability. With rational thresholds all finite calculations use rational arithmetic; given a rational tolerance, increasing \(B\) until the certified interval width is below it terminates, establishing computability without a claimed feasible runtime or convergence rate.
+\end{proof}
+
+\section{Consequences and exact verification}
+The original OEIS entry gave the empirical estimate near \(0.08\) and a conditional lower bound \(1/210\). Previous exact certificates in this repository \cite{previous} established lower asymptotic density \(>0.0636303\) for the full set and positive lower density \(>8.45\times10^{-62}\), upper density \(<8.2\times10^{-21}\) for its odd part. Theorem~\ref{thm:density} upgrades these to bounds on actual natural densities. It does not assert the numerical estimate \(0.08\) is correct. A further finite rational upper bound is described below. The same upgrade applies to any previously proved positive lower-density constellation.
+
+For completeness an explicit (coarse) upper bound on the full density follows from the preceding odd-part moment method, now summing over all gcd classes. Take \(B=58\), \(L=L_B\), \(g=\gcd(N,L)\), \(w_g=\varphi(L/g)\) and \(t_g=\varphi(g)/g\). Put \(U_g=S_B+\mathbf1_{s\ {\rm even}}/(B+1)\), where \(s\) counts divisors of \(g\) in \([2,B]\); cap \(U_g\) by the reciprocal of the least prime of \(g\) when \(g>1\). Then \(S(N)\le U_g\) and \(\Phi(N)\ge t_g(1-Y_B)\). If \(\delta_g=1-U_g/t_g>0\), membership implies \(Y_B>\delta_g\). The distribution of outside-prime valuations is independent of \(g\). Expanding the \(k\)th moment of \(Y_B\) and grouping equal prime indices by set partitions gives the upper bound \(b_k=\sum_{\mathcal{A}}\prod_{C\in\mathcal A}M_{|C|}\), with \(M_j=\sum_{p>B}1/p^{j+1}\). Dropping distinctness between blocks only increases nonnegative terms. Equivalently \(b_0=1\), \(b_k=\sum_{j=1}^k\binom{k-1}{j-1}M_jb_{k-j}\). Markov's inequality gives class probability at most \(\min(1,b_k/\delta_g^k)\). For \(\delta_g\le0\) use the trivial upper bound one.
+
+In the exact certificate, truncate prime sums at \(R=100000\) and bound the remaining \(M_j\) tail by \(1/(jR^j)\). Round each summand and remaining tail upward to multiples of \(10^{-36}\); use the best of \(k=1,2,3,4,6,8,12,16\), rounding each class probability upward to a multiple of \(10^{-18}\). Across the \(884736\) classes of total weight \(L\), the weighted integer sum is
+\[
+ W=47768828882353730859903733099906018393856.
+\]
+The independent implementation uses coefficients of \(\exp(\sum_jM_jz^j/j!)\) and direct divisor enumeration rather than the Bell recurrence and valuation tree. Both reproduce
+\[
+ d(\text{A382837})\ \le\ W/(10^{18}L)
+ =\frac{186596987821694261171498957421507884351}
+ {641599057519679005621875000000000000000}
+ <0.291 .
+\]
+This supplies a rigorous, not tight, numerical enclosure with the previous lower bound; the convergence theorem rather than this coarse bound establishes existence and computability. The attached exact replays verify 10,000 cofactor truncation checks, 3,087 isolated-prime insertions, sample finite periodic enclosures and the exact full-density upper moment bound. Those finite tests illustrate the proof; the limiting result depends on the analytic Ford estimate and coupling argument, not on extrapolation from samples.
+
+The closest prior sources checked are the original Atanassov problem, Jaiswal's counterexample theorem, the OEIS empirical observation and gap conjecture, the formal gap solution, and the preceding quantitative certificates. Ford's dyadic divisor estimate and standard product/CRT probability facts are explicitly credited. The isolation-and-coupling argument proving atomlessness and hence existence of these natural densities is the contribution; the targeted search did not locate an earlier solution of this density question. Priority remains provisional. No Lean verification of this new analytic theorem, external submission or claim to the earlier gap solution is made. AI assisted proof development and verification.
+\begin{thebibliography}{9}
+\bibitem{oeis} S. Jaiswal, OEIS \href{https://oeis.org/A382837}{A382837}, April 2025, including empirical natural-density question.
+\bibitem{atanassov} K. Atanassov, \emph{A remark on an arithmetic function. Part 2}, Notes on Number Theory and Discrete Mathematics 15 (2009), 21--22.
+\bibitem{jaiswal} S. Jaiswal, \emph{On two conjectures by Atanassov on the alternating sum-of-divisors function}, \href{https://oeis.org/A382837/a382837.pdf}{June 2025}.
+\bibitem{lts} KoaOkano/Codex, formally verified even-gap theorem, \href{https://github.com/lefttosolve2/open-math-agents/pull/20036}{Left to Solve PR 20036}, November 28, 2026.
+\bibitem{ford} K. Ford, \emph{The distribution of integers with a divisor in a given interval}, Ann. of Math. 168 (2008), 367--433, \href{https://annals.math.princeton.edu/2008/168-2/p01}{article}.
+\bibitem{fordshort} K. Ford, \emph{Integers with a divisor in \((y,2y]\)}, \href{https://arxiv.org/abs/math/0607473}{arXiv:math/0607473}, equation (1.1).
+\bibitem{previous} X. Wang, \emph{Forced-cofactor dynamic program} and \emph{Quantitative rarity of odd terms in OEIS A382837}, \href{https://github.com/vexpaer/justsomepaper/tree/dd6b4c53ace101dac5f34b87def2bd820050d820/papers/oeis-a382837-constellations}{pinned sources}, December 24, 2026.
+\end{thebibliography}
+\end{document}
+

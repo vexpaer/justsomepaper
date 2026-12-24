@@ -52,3 +52,8 @@ Original repository materials are available under [CC BY 4.0](LICENSE). Original
 ## December 24 all-mode extension
 
 [Complete supplement](all-mode-squeezing/paper.pdf): for arbitrary displacement and squeezing of all number states n=0–40 and countable mixtures, the sharp F19 bound holds, with equality exactly at coherent projectors. n=0–7 is the earlier accepted PC-90038 result; new n=8–40 are established by exact all-angular-mode Fourier/Laguerre bounds with 33 interval comparisons and five alternate grid checks. n=40: 5.840 < 6.622. No general F19/Lean claim or new release. [Proof and scripts](all-mode-squeezing/).
+
+
+## December 24 quantitative mixing
+
+[Sharp mixture remainder](quantitative-mixing/paper.pdf): explicit pairwise squared L1 stability of the normalized Husimi square-root density, sharp abstract coefficient 1/2. Incoherent coherent-projector mixtures have gap ≥2 E erf(|u−v|/4)^2≥(1−Trρ²)/π. For general ensembles, transfers component deficits plus this nonnegative mixing remainder, without proving F19 for arbitrary pure components. Prior qualitative concavity/Wigner-positive bound credited. 2,000 exact discrete checks, 101 equality checks, 28 separate numerical sanity cases; not new Lean or an unrestricted F19 proof.

@@ -1,3 +1,5 @@
 # O.W.L. reassessment — December 24, 2026
 
 **P / 47 (provisional)** from D/35; 13 difficulty, 14 originality, 7 importance, 7 reach, 3 history, 3 methodology. Strictly improved exact lower-density certificate beyond prior 1/210 and own B58 result. New correlated tail bound and forced-cofactor DP substantially extend lower density for the full integer set, with independently reproduced exact counts. [Proof](FORCED_COFACTOR_DENSITY.md). Original even-gap solution credited; no full density or new Lean verification, no external submission.
+
+December 24 after quantitative odd bounds: provisional P/51 (14/15/8/8/3/3), exact lower/exclusion/upper certificates only. Subsequent [natural-density theorem](natural-density/paper.pdf) now proves the separate public density question and all finite shifted pattern densities, and shows computability. Reassessed **P/60 (16/17/9/11/3/4)**: substantive original application of Ford's theorem via a prime-insertion coupling, not the earlier even-gap solution or a globally central breakthrough. Independent proof audit and exact tests; no new Lean or external submission.

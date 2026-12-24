@@ -29,3 +29,7 @@ Extending the cofactor prefix to B=58 with the unchanged modulus verifies the st
 ## December 24 sharper density bound
 
 [Forced-cofactor dynamic program](FORCED_COFACTOR_DENSITY.md) proves lower asymptotic density ≥6598006717913813791/103692776972877415050 >6.36% (0.0636303406132). The same 884736 gcd classes give 689018 certified classes; new cofactor correlation and integer dynamic programming independently verified. Run [certificate](density_forced_cofactor.py) with `--cutoff 1000` and optionally `--independent` for reverse DP. Earlier Lean core remains partial; the new certificate does not prove natural density existence or full formalization. No OEIS submission or new release.
+
+## December 24: quantitative rarity of odd members
+
+[Odd-part density and exclusion bound](ODD_DENSITY.md) proves that no odd term lies below 5.9962×10^40, gives a rigorous odd-part upper asymptotic density <8.2×10^-21, and a positive explicit lower density >8.45×10^-62. All 147456 odd gcd classes, Bell moment arithmetic, and the periodic lower family are checked by [odd_density.py](odd_density.py). This quantifies the earlier odd-family theorem rather than re-claiming it; the bounds are not Lean-formalized and do not establish natural density or the exact first odd member.

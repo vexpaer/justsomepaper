@@ -2,8 +2,6 @@
 
 **Author:** Ximing Wang.
 
-**Author:** Ximing Wang (`Ximing Wang@gmail.com`)
-
 This directory contains the manuscript and Lean 4 formalization for the first family of open questions in Section 4 of Takanori Hida, *The Game of Flatten*, *INTEGERS* 26 (2026), #G6 ([original paper](https://math.colgate.edu/~integers/aag6/aag6.pdf), [DOI](https://doi.org/10.5281/zenodo.24474225)).
 
 ## Priority and scope
@@ -38,6 +36,10 @@ This paper addresses only the first family of open problems in Section 4. The re
 - `lean-toolchain` — `leanprover/lean4:v4.33.1`.
 - `original/flatten-ppositions-lean.zip` — Byte-preserved original uploaded archive.
 The CI run uploads the generated axiom report as the workflow artifact `flatten-ppositions-lean-axioms`.
+
+## Exact count data
+
+[Counts for n = 1–200](flatten_counts.txt) and [independent verifier](verify_flatten_counts.py) use rational alternating-series bounds for every threshold floor and integer partition counting. Direct enumeration of Hida's legal moves agrees for all 7,337 partitions of n = 1–24. The data are reproducibility materials, not an OEIS submission or a claim of a new sequence identifier.
 
 ## Reproduction
 

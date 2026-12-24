@@ -13,3 +13,8 @@ See the [historical cross-project audit](../../docs/owl-rerating-2026-12-13.md) 
 ## Reassessment — 2026-12-24
 
 The [backtracking supplement](backtracking-losses/paper.tex) proves a dimension-free recurrence for general PSD distinct-product sums, giving new higher-order sufficient regimes and complete order-five/six coverage for specified tight projection families. Exact 32-tuple replay and ratio optimization checks support the new claims. The original proof remains intact. The specialist E gate remains satisfied; the unrestricted order-five-plus squared variant and actual unsquared-norm conjecture remain unresolved. The restricted extension does not reach the independent O significance gate. Reassessment retains all six component scores (22/22/15/13/8/5), total E/85. No Lean or external publication is claimed.
+
+
+## Reassessment — completing order-five tight frames
+
+Exact rank-one qubit treatment closes n=5,6 and establishes the squared comparison for every unit-norm tight frame. The new analytic moment bound adds meaningful scope to the backtracking theorem but does not establish arbitrary PSD order five, so six component scores remain 22/22/15/13/8/5, E/85 provisional. [Proof](order-five-tight-frames/paper.tex) · [replay](order-five-tight-frames/verify.py). No Lean or external publication claim.

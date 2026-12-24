@@ -35,6 +35,11 @@ Section 8 proves the all-order inequality for ordered unequal boosts and nonnega
 
 The [supplement](backtracking-losses/paper.pdf) derives a dimension-free nonlinear recurrence for distinct-index squared-Frobenius sums using the minimum positive squared eigenvalue, the sum of squared operator norms, and the extremal eigenvalues of the sum of squares. It provides a closed sufficient test for noncommuting, singular, weighted, full-rank, tight and nontight tuples. For arbitrary tight self-adjoint projection families of average rank at most half the ambient dimension it proves order five for all tuple lengths at least seven; at average rank at most one third it proves orders five and six for all admissible lengths. The proof uses a two-step return-to-support Cauchy–Schwarz estimate and an exact concave ratio optimization. [LaTeX](backtracking-losses/paper.tex) · [independent exact verifier](backtracking-losses/verify.py) (7,038 ratio/multiplier cases, 32 PSD tuples, 32,320 distinct words, 160 order controls). The original unsquared-norm conjecture and arbitrary PSD orders above four remain open.
 
+
+## Order five for all unit-norm tight frames (December 24)
+
+[PDF](order-five-tight-frames/paper.pdf) · [TeX](order-five-tight-frames/paper.tex) · [exact replay](order-five-tight-frames/verify.py). The two previously missing rank-one tight-frame cases in complex dimension two, n=5 and 6, follow from the Bloch Gram rank-three moment bound, a cubic entry estimate and exact simple-path identities. Strict bounds S5<=275145/38912<15/2 and S5<=65872/1875<45, respectively. Combined with the backtracking theorem, every finite complex unit-norm tight frame satisfies the squared-Frobenius comparison at order five for all admissible lengths. The proof does not establish arbitrary PSD order five or the unsquared problem. 301 exact examples, 234475 distinct words and 5618 arithmetic checks. Lean pending.
+
 ## Independent Replay
 
 ```bash

@@ -1,0 +1,168 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={Ximing Wang},pdftitle={Order-five squared-Frobenius sampling for all unit-norm tight frames}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\tr}{\operatorname{tr}}
+\title{Order-five squared-Frobenius sampling\ for all unit-norm tight frames}
+\author{Ximing Wang\\\small South China University of Technology}
+\date{December 24, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The squared-Frobenius sampling comparison at order five holds for
+every finite complex unit-norm tight frame, with no restriction on
+dimension or admissible tuple length. The previous backtracking
+certificate left two cases, namely five and six vectors in complex
+dimension two. We settle both via the rank-three positive semidefinite
+Gram matrix of Bloch vectors, an exact weighted simple-path identity,
+and a cubic moment estimate. Our proof gives rational strict upper
+bounds in both remaining cases. This does not address the original
+unsquared norm comparison or arbitrary higher-order PSD matrices.
+\end{abstract}
+\begin{theorem}
+Let $v_1,\ldots,v_n\in\mathbb C^d$ be unit vectors with
+$\sum_i v_iv_i^*=(n/d)I_d$, $n\ge5$, and put $P_i=v_iv_i^*$. Then
+\[
+\frac{1}{(n)_5}\sum_{i_1,\ldots,i_5\ \mathrm{distinct}}
+\|P_{i_1}\cdots P_{i_5}\|_{\mathrm F}^2
+\le \frac{1}{n^5}\sum_{i_1,\ldots,i_5}
+\|P_{i_1}\cdots P_{i_5}\|_{\mathrm F}^2.
+\]
+For $d=2$, the unnormalized distinct sum satisfies
+$S_5\le275145/38912<15/2$ at $n=5$, and
+$S_5\le65872/1875<45$ at $n=6$.
+\end{theorem}
+The parent backtracking supplement \cite{parent}, Section 3, proves
+the assertion for $d\ge3$ at all admissible lengths and for $d=2$,
+$n\ge7$ (the rank-one case has redundancy parameter $h=d$).
+In dimension one all projectors equal one. It remains to prove the two
+asserted strict bounds.
+
+\section*{Weighted simple paths and moment identities}
+Write $P_i=(I+u_i\cdot\sigma)/2$ in the Pauli basis, where
+$u_i\in\mathbb R^3$ is a real unit Bloch vector and $\sum_i u_i=0$
+by tightness. Let $G_{ij}=u_i\cdot u_j$, $B_{ij}=\tr(P_iP_j)
+=(1+G_{ij})/2$, and $L=n/2-1$. Thus $B$ is symmetric, $B_{ii}=1$,
+$0\le B_{ij}\le1$, and its off-diagonal row sums are $L$.
+Rank-one multiplication gives
+\[
+\|P_{i_1}\cdots P_{i_k}\|_{\mathrm F}^2=
+\prod_{j=1}^{k-1} B_{i_j i_{j+1}} .
+\]
+Denote its sum over distinct words by $S_k$, and set
+$Q_2=\sum_{i\ne j}B_{ij}^2$, $Q_3=\sum_{i\ne j}B_{ij}^3$,
+$F_2=\tr G^2$, $F_3=\tr G^3$, and
+$M_3=\sum_{i,j}G_{ij}^3$. Since $G\mathbf1=0$ and $G$ is positive
+semidefinite of rank at most three with trace $n$,
+\[
+ F_2\ge n^2/3,\quad F_3\ge F_2^2/n,\quad
+ \tr B^3=(n^3+F_3)/8.
+\]
+The first two inequalities are Cauchy--Schwarz on the eigenvalues of
+$G$ (append zero eigenvalues as needed). The last follows from
+$B=(J+G)/2$, where $JG=GJ=0$ and $J^3=n^2J$. Expanding entries gives
+\begin{equation}\label{eq:Q}
+ Q_2=(n^2+F_2)/4-n,\qquad
+ Q_3=(n^2+3F_2+M_3)/8-n .
+\end{equation}
+One has the exact identities
+\begin{equation}\label{eq:path}
+ S_2=nL,\quad S_3=nL^2-Q_2,\quad
+ S_4=nL^3+(3-2L)Q_2+Q_3-\tr B^3+n .
+\end{equation}
+Indeed a length-two path can be extended with off-diagonal row sum
+$L$ minus the return to its first vertex. For a length-three path
+$i,j,k$ with distinct vertices, extending subtracts
+$B_{kj}+B_{ki}$ from $L$. Summing the first subtraction gives
+$LQ_2-Q_3$ and the second gives
+$\sum_{i,j,k\ \mathrm{distinct}}B_{ij}B_{jk}B_{ki}
+=\tr B^3-n-3Q_2$. Substitution yields \eqref{eq:path}.
+
+\begin{lemma}
+The cubic moment satisfies
+\[
+ M_3\le \left(1-\frac{2}{n-1}\right)F_2+\frac{n^2}{(n-1)^2}.
+\]
+\end{lemma}
+\begin{proof}
+For every $-1\le x\le1$ and $a=-1/(n-1)$,
+$(1-x)(x-a)^2\ge0$, or
+$x^3\le(1+2a)x^2-(2a+a^2)x+a^2$. Sum over off-diagonal entries of
+$G$, whose sum is $-n$ and squared sum is $F_2-n$. Add the $n$
+diagonal cubes and simplify.
+\end{proof}
+
+\section*{Bounds for five and six vectors}
+For $n=5$, \eqref{eq:Q}--\eqref{eq:path} give
+$S_3\le 95/12$ and
+\[
+ S_4=(35+3F_2+M_3-F_3)/8
+ \le \frac{35+25/16+(7/2)F_2-F_2^2/5}{8}
+ \le\frac{415}{64}.
+\]
+The last quadratic is maximized over the whole real line at $F_2=35/4$.
+For $n=6$, similarly $S_3\le18$ and
+\[
+ S_4=45/2+(F_2+M_3-F_3)/8
+ \le 45/2+\frac{(8/5)F_2+36/25-F_2^2/6}{8}
+ \le\frac{552}{25}.
+\]
+The final quadratic decreases on $F_2\ge12$.
+
+For completeness, a direct rank-one backtracking bound is
+\begin{equation}\label{eq:loss}
+ S_{k+1}\le L S_k-
+ \frac{S_k^2}{(n-k+1)S_{k-1}}\quad(k\ge2).
+\end{equation}
+For each distinct prefix of $k-1$ vertices ending at $i$, the weight
+$w$ is the product of its transition factors; let $A=\sum_j B_{ij}$
+over the $n-k+1$ eligible vertices. The next two steps contribute at
+most $w\sum_j B_{ij}(L-B_{ji})\le w(LA-A^2/(n-k+1))$:
+the final step excludes both its own diagonal and return to $i$.
+Summation and weighted Cauchy--Schwarz use
+$\sum w=S_{k-1}$, $\sum wA=S_k$. If $S_{k-1}=0$ all later sums
+are zero, so the division is only used in the positive case.
+With $k=4$ and $S_3\le U_3$, \eqref{eq:loss} is at most
+$LS_4-S_4^2/((n-3)U_3)$. This function is increasing on
+$[0,U_4]$ for the displayed $U_4$ in each case, as is seen from its
+derivative. Thus
+\[
+ \begin{array}{c|c|c}
+ n & S_5\text{ upper bound} & (n)_5/16\\ \hline
+ 5 & 275145/38912 & 15/2\\
+ 6 & 65872/1875 & 45
+ \end{array}
+\]
+and the middle entry is strictly smaller than the right entry in
+both rows. The unrestricted rank-one path sum is $n(n/2)^4$ by
+constant row sums of $B$; dividing by $n^5$ gives $1/16$.
+This completes the missing cases and proves the theorem.
+
+\paragraph{Verification and scope.}
+The exact Python replay checks 301 rational Bloch Gram examples (a
+five-point two-latitude family and six-point antipodal triples),
+234475 distinct words and 5618 identities and inequalities.
+The proof is analytical, not limited to these examples.
+Recht--R\'e's harmonic tight frame case study \cite{RR} and the
+original unsquared norm question recorded by Georgiev et al.\ \cite{G}
+motivate the comparison; squaring is essential to this argument.
+The earlier backtracking sufficient regime and classical frame-potential
+bounds are credited. This is not a resolution for arbitrary PSD
+families at order five, unsquared norms, or general higher orders.
+No Lean verification is claimed. Proof development and checking used
+AI assistance.
+\begin{thebibliography}{9}
+\bibitem{parent} X. Wang, Backtracking losses in the squared-Frobenius
+sampling inequality, December 24, 2026, \href{https://github.com/vexpaer/justsomepaper/tree/8d584bc7e925cd7dbca1ee7b5f1df80d9f50115e/papers/duchi-m4-frobenius-all-dimensions/backtracking-losses}{pinned supplement}.
+\bibitem{RR} B. Recht and C. R\'e,
+Towards a noncommutative arithmetic-geometric mean inequality,
+COLT 2012, \href{https://proceedings.mlr.press/v23/recht12/recht12.pdf}{PMLR 23}.
+\bibitem{G} B. Georgiev, J. G\'omez-Serrano, T. Tao and A. Z. Wagner,
+Mathematical exploration and discovery at scale,
+\href{https://arxiv.org/abs/2511.02864}{arXiv:2511.02864v3}, Section 28.
+\end{thebibliography}
+\end{document}

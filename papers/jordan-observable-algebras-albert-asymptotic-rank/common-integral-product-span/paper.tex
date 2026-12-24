@@ -1,0 +1,163 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{pdfauthor={Ximing Wang},hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\title{Common Integral Product Bases for Symmetric and Alternating Matrix Spaces}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 24, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We classify the maximum product-span dimension of a single common subspace of symmetric or alternating matrices, in every size and over every field. For symmetric matrices the maximum is $\min(k^2,n^2)$; for alternating matrices it is the same in characteristic different from two and $\min(k^2,n^2-1)$ in characteristic two, apart from the explicitly classified size four, where we also determine all rectangular two-space maxima. The stronger integral construction gives an ordered-product lattice equal to the whole integral matrix algebra in the symmetric case, and exactly its index-two trace-even sublattice for alternating $n=3$ or $n\ge5$. These are constructive restrictions of the mixed trace, not an exact asymptotic tensor-rank result.
+\end{abstract}
+
+Let $K$ be a field and $E_{ij}$ the matrix units, indexed from zero. Define the product-span dimension
+\[
+ r(L)=\dim_K\operatorname{span}_K\{AB:A,B\in L\}
+\]
+for a matrix subspace $L\subseteq\Mat_n(K)$. Write $\Sym_n(K)$ for the symmetric matrices and $\Alt_n(K)$ for those with zero diagonal and $A^\top=-A$. The latter agrees with the skew-symmetric space in characteristic different from two.
+
+\begin{theorem}
+For every $n\ge1$, over every field, and for each $0\le k\le n(n+1)/2$,
+\[
+ \max_{\substack{L\subseteq\Sym_n(K)\\\dim L=k}}r(L)=\min(k^2,n^2).
+\]
+For alternating matrices and $0\le k\le n(n-1)/2$, if $n\ne4$ the maximum is
+\[
+ \max_{\substack{L\subseteq\Alt_n(K)\\\dim L=k}} r(L)=
+ \begin{cases}
+ \min(k^2,n^2),&\operatorname{char}K\ne2,\\
+ \min(k^2,n^2-1),&\operatorname{char}K=2.
+ \end{cases}
+\]
+At $n=4$ the exact maxima, in order $k=0,1,\ldots,6$, are
+\[
+ \begin{array}{c|rrrrrrr}
+ \operatorname{char}K\ne2&0&1&4&9&14&16&16\\
+ \operatorname{char}K=2&0&1&4&9&14&15&15.
+ \end{array}
+\]
+Moreover the symmetric square product bases can be chosen integral with determinant $\pm1$ for every $n$. For alternating sizes $n=3$ and $n\ge5$ there is an integral list of $n$ matrices whose ordered-product determinant is $\pm2$ and whose products span exactly the trace-even integral lattice.
+\end{theorem}
+
+\section{Sparse integral cores and extension}
+Fix $\epsilon=1$ in the symmetric case and $\epsilon=-1$ in the alternating case. For distinct $i,j$ put $F_{ij}=E_{ij}+\epsilon E_{ji}$ and $F_i=F_{i0}$. We use the following lists of $m$ integer matrices, with $A_i=F_i+B_i$ for $1\le i<m$ and $A_m=B_m$, where $B_i$ has zero anchor row and column:
+\[
+\begin{array}{c|c|l}
+\epsilon&m&(B_1,\ldots,B_m)\\\hline
+1&3&(-E_{11},\ -F_{12}+E_{22}+E_{11},\ F_{12})\\
+-1&5&(-F_{12},\ 0,\ 0,\ 0,\ F_{12}+F_{24}+F_{34})\\
+-1&6&(0,\ 0,\ -F_{24},\ -F_{35},\ -F_{25},\ F_{25}+F_{13}).
+\end{array}
+\]
+Order products $A_iA_j$ lexicographically in $(i,j)$ and vectorize in row-major order; their rows form an $m^2\times m^2$ integer matrix $M$. Let $M(c)$ denote the matrix replacing only the final row, the row for $A_m^2$, by that row plus $c\,\operatorname{vec}(E_{00})$. The exact small determinant certificate is
+\[
+\begin{array}{c|r|r|r}
+m&\det M(0)&\det M(1)&\det M[\text{delete last row, first column}]\\\hline
+3&1&1&0\\
+5&2&2&0\\
+6&-2&-2&0
+\end{array}
+\]
+The determinants are reproducible using fraction-free Bareiss elimination, with integer divisions checked at every step, in the standalone accompanying \texttt{verify.py}. Since a determinant is affine in a single changed entry, $\det M(c)=\det M(0)$ identically over the integers and hence after passage to any field. Thus each symmetric core is invertible in all characteristics, and each alternating core in all characteristics different from two.
+
+\begin{lemma}
+Suppose a core of the displayed form has $\det M(c)=D$ identically, where $D$ is a unit in $K$. Let $r\ge1$ and choose an invertible $r\times r$ matrix $J$ with the same symmetry as the core. Then there is one $(m+r)$-dimensional input subspace of the same symmetry whose product map is an isomorphism onto $\Mat_{m+r}(K)$.
+\end{lemma}
+\begin{proof}
+Put $n=m+r$. Extend $A_1,\ldots,A_{m-1}$ by zero on the new coordinates, extend $A_m$ by $J$ on the new block, and adjoin $F_z$ for $m\le z<n$. Write the extended list as $A_1',\ldots,A_m',F_m,\ldots,F_{n-1}$. All matrices have the required symmetry.
+
+The products $A_i'F_z$ and $F_zA_i'$ for $i<m$ give $\epsilon E_{iz}$ and $\epsilon E_{zi}$, respectively, spanning the two rectangles between the nonanchor core and the added coordinates. The products $A_m'F_z$ span all $E_{u0}$ on the new coordinates because their columns are those of $J$; the products $F_zA_m'$ span all $E_{0u}$ because their rows are those of $\epsilon J$. Thus both remaining cross rectangles are spanned.
+
+For new $z,w$,
+\[
+ F_zF_w=\epsilon E_{zw}+\epsilon\delta_{zw}E_{00}.
+\]
+Consequently the new-star products span the full new square with its trace tied to the $00$ entry. All old-core products except $(A_m')^2$ have zero new block. Subtract the combination
+\[
+ \epsilon^{-1}\sum_{z,w=m}^{n-1}(J^2)_{zw} F_zF_w
+\]
+from $(A_m')^2$. This eliminates the new block and leaves exactly $A_m^2-\operatorname{tr}(J^2)E_{00}$ in the core block. The remaining core products are unchanged. They span the entire core because their product-coordinate determinant is $D$. This also frees the $00$ entry from the new-square trace relation. Hence all matrix units are spanned by the $n^2$ ordered products. They are independent, and the $n$ generating matrices are themselves independent (a nontrivial linear dependency would induce a nontrivial product dependency). This proves the assertion. If the core and $J$ are integral and $J$ is unimodular, the cross-rectangle operations are unimodular, the new-square pivots are $\epsilon$, and the subtraction is an integral row operation. Thus after changing the ordering of rows and columns the determinant is $\pm D$ over $\mathbb Z$, also when $D$ is not a unit.
+\end{proof}
+
+For symmetry use the size-three core and $J=I_r$ for every $r$. Sizes one and two use $E_{00}$ and the pair $(F_1,E_{11})$ respectively; their product matrices have determinants of absolute value one. For alternation use the size-five core at odd sizes and the size-six core at even sizes, adjoining the invertible block-diagonal $J$ of copies of $\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$ for every positive even $r$. At size three the list $F_1,F_2,F_{12}$ has product determinant of absolute value two. The proof over the integers gives absolute determinant two at every alternating size $n=3$ or $n\ge5$, since all chosen $J$ are unimodular. The image lattice lies in the trace-even matrices, because for integral alternating $A,B$ one has
+\[
+ \operatorname{tr}(AB)=-2\sum_{i<j}A_{ij}B_{ij}.
+\]
+The trace-even lattice has index two in $\Mat_n(\mathbb Z)$, so equality of lattice indices proves equality of the two lattices. The symmetric image lattice is all integral matrices.
+
+Over every field with characteristic different from two, in a nonexceptional size restricting the common full product basis to any $k\le n$ generators yields $k^2$ independent products. For $k\ge n$ extend the input space to dimension $k$ inside the given ambient space; all products from the original basis remain. Together with $r(L)\le\min(k^2,n^2)$ this proves the formula. The same argument works for symmetric matrices in characteristic two.
+
+For alternating matrices in characteristic two the trace identity gives $r(L)\le n^2-1$. At $n=3$ or $n\ge5$, reduction of the integral image lattice gives precisely all trace-zero matrices over $\mathbb F_2$ (a trace-zero binary matrix lifts to a trace-even integer matrix), hence after scalar extension to any characteristic-two field. The $n$ generators remain independent, since otherwise the product image would have dimension at most $(n-1)^2<n^2-1$. The multiplication map on their space $L_0\otimes L_0$ has one-dimensional kernel $K t$ with $t\ne0$. Choose a functional $f$ on $L_0$ with $(f\otimes\mathrm{id})(t)\ne0$; such an $f$ exists by the elementary dual-basis expansion. Its hyperplane $H=\ker f$ satisfies $t\notin H\otimes H$, so multiplication is injective on $H\otimes H$ and its subspaces. Thus $k^2$ is achieved for $k\le n-1$ and $n^2-1$ for $k\ge n$ by extension of $L_0$. At sizes one and two the permissible alternating spaces have dimension zero or one, with a nonzero generator in size two having nonzero square, proving the remaining small cases in every characteristic.
+
+\section{Exceptional alternating size four}
+First suppose $\operatorname{char}K\ne2$ and put
+\[
+\begin{array}{lll}
+ P_1=F_{01}+F_{23},&P_2=F_{02}-F_{13},&P_3=F_{03}+F_{12},\\
+ Q_1=F_{01}-F_{23},&Q_2=F_{02}+F_{13},&Q_3=F_{03}-F_{12}.
+\end{array}
+\]
+They form a basis of $W=\Alt_4(K)$. Each triple anticommutes off the diagonal and squares to $-I$; the two triples commute. The sixteen matrices $I,P_i,Q_j,P_iQ_j$ have Frobenius Gram matrix $4I$, so they form a basis over every such field. In the coordinates $(a,b)\in K^3\oplus K^3$ on $W$, define $T(a,b)=(a,-b)$.
+
+Modulo the scalar line, multiplication of $u=(a,b)$ and $v=(c,d)$ is linearly equivalent to $u\wedge Tv\in\bigwedge^2 W$: the two internal components are fixed invertible re-encodings of $a\wedge c$ and $b\wedge d$, and the cross coefficients are $a\otimes d+c\otimes b$, with a fixed overall sign. The scalar coefficient is $-a\cdot c-b\cdot d$, which on the twisted diagonal $v=Tu$ becomes $-a\cdot a+b\cdot b$. These identities follow by expanding in the displayed sixteen matrices.
+
+For a $k$-dimensional $L$, put $H=L\cap TL$, $h=\dim H$. The kernel of the wedge on $L\otimes TL$ is exactly $\Sym^2 H$: extend a basis of $H$ separately to bases of the two spaces and compare the exterior basis products. The scalar coordinate adds one to the rank precisely when the functional on this kernel is nonzero, equivalently when $-a\cdot a+b\cdot b$ is not identically zero on $H$ (polarization uses $2\ne0$). Thus
+\[
+ r(L)=k^2-\frac{h(h+1)}2+\eta,\qquad
+ \eta\in\{0,1\},
+\]
+where $\eta=0$ when $h=0$. Since $h\ge\max(0,2k-6)$, this gives the claimed upper bounds.
+
+For $k\le3$ attain $h=0$ using $P_i+Q_i$ for $1\le i\le k$. For $k=3+s$ with $s=1,2,3$ take $P_i,Q_i$ for $i\le s$ together with $P_j+Q_j$ for $s<j\le3$. Then $H$ is the $2s$-dimensional span of the separate generators, and $P_1\in H$ makes $\eta=1$. These explicit subspaces attain all seven bounds. 
+For characteristic two (in fact over any field), there is a direct exterior-factor upper bound avoiding the Frobenius Gram matrix. Let $*$ denote the Hodge complement involution on the six displayed alternating units, with signs $F_{01}\leftrightarrow F_{23}$, $F_{02}\leftrightarrow-F_{13}$, $F_{03}\leftrightarrow F_{12}$. Direct multiplication of a general alternating matrix with entries $a_{ij}$ gives
+\[
+ A(*A)=-(a_{01}a_{23}-a_{02}a_{13}+a_{03}a_{12})I.
+\]
+It follows that the bilinear map $(A,B)\mapsto A(*B)\bmod KI$ factors through $\bigwedge^2 W$, by the defining universal property of the exterior square, including characteristic two. Its restriction to $L\otimes (*L)$ has rank at most $k^2-h(h+1)/2$ where $h=\dim(L\cap *L)\ge\max(0,2k-6)$, by the same wedge-kernel calculation. The scalar line adds at most one. Combining this with $k^2$ and the trace-zero bound $15$ gives the stated characteristic-two upper bounds.
+
+Here are explicit achieving subspaces with coefficients in $\mathbb F_2$. Use the ordered basis \[(F_{01},F_{02},F_{03},F_{12},F_{13},F_{23})\] and list each generator by its six coordinates:
+\[
+\begin{array}{c|l|r}
+k&\text{basis coordinates}&r(L)\\\hline
+3&010000,\ 001011,\ 000110&9\\
+4&100001,\ 010001,\ 001000,\ 000101&14\\
+5&101000,\ 011000,\ 000100,\ 000010,\ 000001&15
+\end{array}
+\]
+The supplied verifier performs exact row elimination modulo two and checks the indicated ranks. The nonzero minors remain nonzero over every field of characteristic two. Restrict the size-three example for $k<3$ and extend the size-five example for $k=6$. This completes the proof of the theorem.
+
+\paragraph{Rectangular extension in every characteristic.}
+For two subspaces $L,R\subseteq\Alt_4(K)$ of prescribed dimensions $p,q\le6$, put $h_0=\max(0,p+q-6)$ and $B=pq-\max(0,h_0(h_0+1)/2-1)$. Then
+\[
+ \max_{\dim L=p,\,\dim R=q}\dim\operatorname{span}(LR)
+ =\begin{cases}
+ B,&\operatorname{char}K\ne2,\\
+ \min(15,B),&\operatorname{char}K=2.
+ \end{cases}
+\]
+Indeed the exterior-factor upper bounds used above apply unchanged, now on $L\otimes TR$ or $L\otimes (*R)$ respectively. The overlap has dimension at least $h_0$ and the decreasing rank bound gives $B$; in characteristic two the trace-zero bound supplies $15$. When the characteristic is not two, choose the first $p$ and last $q$ generators in the ordered basis $P_1,P_2,P_3,Q_1,Q_2,Q_3$. The twist preserves both coordinate spaces, their intersection has dimension $h_0$, and if nonempty contains a coordinate vector where the scalar quadratic form is nonzero. The exact wedge-and-scalar rank identity therefore attains $B$ in all these characteristics.
+
+In characteristic two one common flag suffices for both inputs: use prefixes of the following ordered six generators, in the same coordinates as the preceding table,
+\[
+ 011010,\quad111001,\quad100100,\quad011001,\quad011111,\quad110111.
+\]
+They form a basis over $\mathbb F_2$, and exact modular elimination verifies that the first $p$ and first $q$ generators attain the stated formula for all 49 pairs. Every nonzero minor persists over any characteristic-two field. Thus the previously complex size-four rectangular classification extends to every field, with the precise characteristic-two correction.
+
+\section{Tensor consequence and scope}
+For the mixed-trace tensor $\operatorname{tr}(AST)$, with arbitrary $A$ and symmetric or alternating $S,T$, in each size and characteristic for which the theorem provides a full square product basis, restrict both structured input legs to that same $n$-dimensional space $L$. In its common coordinates, the ordered matrix products form a basis, and the nondegenerate trace pairing identifies the independent coordinates of the first leg with their $n^2$ dual coordinates. The restriction is therefore the independent pair-label tensor $\sum_{ij}e_{ij}\otimes e_i\otimes e_j$ in the stated sizes and fields, with identical embeddings on the two structured legs. For alternating matrices this particular square pair-label restriction requires characteristic different from two; characteristic two has precisely the trace obstruction at the classified nonexceptional sizes. This strengthens the preceding separate-space construction to common embeddings, sharp integral lattices and uniform characteristics. At alternating size four the rank-14 obstruction concerns the product image of a single four-dimensional subspace; it is not an upper bound on tensor rank or asymptotic rank.
+
+The exact verifier checks the integer core determinants, the zero cofactors, the small bases, 125 prime-field extension and exceptional attainments, 196 rectangular odd-prime verifications and 49 characteristic-two rectangular verifications. The all-size proof is the block extension, not finite extrapolation. The classical quaternionic decomposition in size four and preceding independent-input product-span theorem are credited below. A focused search did not locate this exact common-space and uniform-characteristic construction; priority is provisional. No Lean verification, new asymptotic-rank threshold (the dimension-21 threshold is unchanged), general matrix-multiplication exponent, or external publication is claimed. AI assistance was used in mathematical exploration and verification.
+
+\begin{thebibliography}{9}
+\bibitem{mackey} N. Mackey, \emph{Hamilton and Jacobi Meet Again: Quaternions and the Eigenvalue Problem}, SIAM J. Matrix Anal. Appl. 16 (1995), 421--435.
+\bibitem{previous} X. Wang, \emph{Full Product-Span Restrictions and a Sharper Finite Spectral Lift for Mixed Traces}, JustSomePaper, December 24, 2026, \href{https://github.com/vexpaer/justsomepaper/tree/33f8cc5d23cde3c8f5c731ef2f3e5aeb7f3ec673/papers/jordan-observable-algebras-albert-asymptotic-rank/full-product-span}{pinned source}.
+\bibitem{exception} X. Wang, \emph{Exact Rectangular Product-Span Ranks for Four-Dimensional Skew Matrices}, JustSomePaper, December 24, 2026, \href{https://github.com/vexpaer/justsomepaper/tree/b2a1fc3b649dfad0fa2caa1dceec5eb5affc2576/papers/jordan-observable-algebras-albert-asymptotic-rank/skew4-rectangular}{pinned source}.
+\end{thebibliography}
+\end{document}
+

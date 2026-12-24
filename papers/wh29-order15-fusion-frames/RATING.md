@@ -34,3 +34,6 @@ December 24 R238 reassessment: **provisional E / 82** (20 difficulty, 22 origina
 
 
 December 24 R239 reassessment: **provisional E / 83** (20 difficulty, 23 originality, 13 importance, 16 reach, 7 history/attention, 4 methodology). One originality point for the fixed-subgroup twirl generalization and significant new infinite family and 40 additional certified dimensions, including elimination of previous rank-test exception 1890. Corrected nonsplit affine lift, prime-power scope, and finite census. No credit for previous R237 purity or multiplicity results. [Proof](fixed-weyl-twirl/paper.pdf) · [priority](fixed-weyl-twirl/PRIORITY.md). No unrestricted stabilizer theorem, E gates pass, O gate not met, Lean pending.
+
+
+December 24 R240/R241 reassessment: **provisional E / 85** (20 difficulty, 24 originality, 13 importance, 17 reach, 7 history/attention, 4 methodology). One originality point for the large-three-primary cyclic 3-group regime and one reach point for the independent full-parity quaternion/2-adic obstructions, including d=63 and the strengthened free-orbit bound at d=99. Standard Weil representation, group arithmetic and earlier twirl/entanglement credited. [R240](large-three-primary/paper.pdf), [R241](full-parity-order-caps/paper.pdf). No general SIC solution, no Lean or O claim.

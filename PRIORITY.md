@@ -8,7 +8,7 @@ This register preserves the repository's recorded priority assessments and attri
 
 - [Two 2-paving matroids: bounded-loss common-base packing](papers/two-paving-common-base-peeling/PRIORITY.md): mathematics 🟡 provisional scoped theorem for separately τ-packable rank ≥7, τ≥5; a clean common-base peel and τ−3 disjoint common bases. Lin’s one-paving full colouring and previous matroid packing results credited. No full Woodall or Lean claim.
 
-- [Order-15 WH(29) fusion-frame branch and nominal Zauner deficit](papers/wh29-order15-fusion-frames/PRIORITY.md): mathematics 🟡 provisional scoped exact local branch/stabilizer and all-rank count. Prior central-rank ECTFF existence and continuous families explicitly credited. Interval and exact cyclotomic checks replayed; no rank-one SIC, unrestricted unitary equivalence or Lean claim.
+- [Order-15 WH(29) fusion-frame branch and nominal Zauner deficit](papers/wh29-order15-fusion-frames/PRIORITY.md): mathematics 🟡 provisional scoped exact local branch/stabilizer and all-rank count. Prior central-rank ECTFF existence and continuous families explicitly credited. Interval and exact cyclotomic checks replayed; subsequent scoped rank-one stabilizer obstructions include large-three-primary cyclic 3-groups, d=63 Sylow-2 cyclicity and full-parity Q16 exclusion at d=99; no general SIC existence, unrestricted cyclicity, unitary equivalence or Lean claim.
 
 - [Bača et al. (2015), Conjecture 21](papers/baca-2015-tk4-antimagic/PRIORITY.md): mathematics 🟡 provisional full affine-interval construction for all t≥2; t=1 and t=2…9 prior. Equivalent Wang (2025) Conjecture 2; Lean 🟡 provisional first exact coverage of the full family, with repository CI replay.
 

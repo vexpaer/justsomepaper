@@ -1,6 +1,6 @@
 # Exact Off-Mid-Rank Grassmannian Deficit Scaling and a Certified Order-15 WH(29) 14-SIC Family
 
-**Ximing Wang** · O.W.L. [provisional E / 83](RATING.md)
+**Ximing Wang** · O.W.L. [provisional E / 85](RATING.md)
 
 The [parity/affine and split WH(31) supplement](parity-affine/) extends the nominal deficit bound to all odd-dimensional pure symplectic subgroups, classifies equality and gives an explicit affine obstruction in dimension nine. It also certifies a split order-15 rank-15/16 local branch in dimension 31. Neither new result is Lean formalized.
 
@@ -46,3 +46,11 @@ Novelty is limited to the certified order-15 branch and exact stabilizer plus th
 ## Fixed-Weyl-subgroup twirling (reworked R239)
 
 [PDF](fixed-weyl-twirl/paper.pdf) · [TeX](fixed-weyl-twirl/paper.tex) · [exact replay](fixed-weyl-twirl/verify.js) · [priority](fixed-weyl-twirl/PRIORITY.md). Fixed Weyl subgroup K need not be Lagrangian: exact twirled marginal purity (A/|K|+C)/(d+1), preserving stabilizer eigenspace support. All odd-order subgroups cyclic in d=3bc with three distinct prime-power factors, and in d=3^e bc (e≥2) under (2tb−1)c>tb(tb+1)−1, t=3^(e−1), b<c. Verified 240/275 three-factor dimensions ≤1000 (+40 over R237) and rank≤2 at q=3 for all 81 four-factor dimensions ≤2000, including 1890. Removed erroneous surviving nonsplit qutrit lift and circle-law argument. Arbitrary K twirl generalizes R239 Lagrangian Parseval. Exact 960 subgroup,104 principal,6,560 nonprincipal,4,594 family checks. Uncertified cases are not counterexamples; no general SIC or Lean claim.
+
+## Large-three-primary cyclicity (corrected R240)
+
+[PDF](large-three-primary/paper.pdf) · [TeX](large-three-primary/paper.tex) · [independent exact replay](large-three-primary/verify_independent.py) · [priority](large-three-primary/PRIORITY.md). For d=3^e M with e≥3, 3∤M, at least two prime factors of M, and 3^(e−1)(2M−1)>M²+M−1, every odd-order stabilizer subgroup is a cyclic 3-group. The 243/275 three-factor certification improves R239 by three dimensions. Original verifier passes; independent 16 centralizer pairs and 19,859 exact threshold/kernel tests pass. Joint nonprincipal multiplicity experiments at e=2,3 are not a theorem for all e. Lean pending.
+
+## Full-parity two-subgroup order caps (strengthened R241)
+
+[PDF](full-parity-order-caps/paper.pdf) · [TeX](full-parity-order-caps/paper.tex) · [independent exact replay](full-parity-order-caps/verify_independent.py) · [priority](full-parity-order-caps/PRIORITY.md). The determinant sign and real-overlap orbit congruences rule out the quaternion exception at d=63. Independent local free-action divisibility additionally forces |S| to divide m gcd(m−2,4), hence |S|≤8 at m≡2 mod4 and full-parity Q16 impossible at d=99. The cap is restricted to groups with sole involution full parity, not every cyclic Sylow subgroup. Original verifier passes; 1,562,164 exact independent checks pass. No general SIC theorem or Lean.

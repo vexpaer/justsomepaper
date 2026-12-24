@@ -15,3 +15,6 @@ The [parity/affine supplement](parity-affine/) extends the earlier cyclic count 
 
 ## R224 follow-up
 The [Zak-affine theorem](zak-affine-cohomology/) distinguishes exact obstruction for true projectors from earlier nominal deficit/abstract affine multiplicities. ABFG 2019 and AFK 2026 concern central-rank examples and ghost r-SIC constructions. Neither establishes this restricted congruence-kernel obstruction. The earlier torsion and parity-affine notes remain cited. Targeted searches did not identify equivalent all-rank non-split anisotropic exclusion; provisional, not exhaustive.
+
+## R240/R241 follow-ups
+See [large-three-primary](large-three-primary/PRIORITY.md) and [full-parity order caps](full-parity-order-caps/PRIORITY.md): scoped new stabilizer obstructions, corrected prior-art and assumptions. No general SIC or Lean claim.

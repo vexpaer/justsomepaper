@@ -1,0 +1,11 @@
+[PASS] Self-AST audit: 0 forbidden imports, 0 float/complex calls, 0 float literals.
+[PASS] Theorem 1 (Centralizer Rank-1 Dichotomy): 8/8 SL(2,F_3) order-3 elements, 16/16 commuting pairs rank 1; e=2,3,4 verified.
+[PASS] 100-digit mpmath.iv unitary verification (e=2,3): V_P mults (2t,t,0); V_U preserves V_0,V_1,V_2 with mults (s+1,s,s-1),(s,s,s),(s,s,s).
+[PASS] Theorem 2 infinite-family inequalities verified across all 224 composite M <= 500 (omega(M) >= 2), 0 violations.
+[PASS] 3-factor census d <= 1000: 240/275 (E/83) -> 243/275 (+3)
+       Newly certified d <= 1000: [270, 378, 810]
+       Remaining 32 (9 with 9|d, 23 with 3∤d): 9|d=[180, 315, 360, 504, 540, 693, 756, 792, 945]
+[PASS] 3-factor census d <= 2000: 538/627 (E/83) -> 544/627 (+6)
+[PASS] 3-factor census d <= 5000: 1493/1758 (E/83) -> 1512/1758 (+19)
+[PASS] Smallest 5 four-factor cyclic 3-group dims: [17010, 26730, 31590, 34020, 37422]
+ALL ROUND 240 CHECKS PASSED.

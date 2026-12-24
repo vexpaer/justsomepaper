@@ -1,0 +1,5 @@
+[PASS] Self-AST audit: 0 forbidden imports, 0 float/complex calls, 0 float literals.
+[PASS] Theorem 1 (100-digit mpmath.iv): V_i V_j V_i^-1 V_j^-1 = (-1)^{(q-1)/2} P_q verified for q in {3,5,7,9,11,13}.
+[PASS] Theorem 2 (Exact 2-Adic Order Caps): 0 mismatches across all 127 even m in [4, 256] (eps=+-1 and no-K4).
+[PASS] Theorem 3 (Prime-power pairs m == 0 mod 4, m <= 200): 13 pairs; d=15 (|S|<=2), d=63 (|S|<=4 -> Sylow-2 cyclic!), d=143 (|S|<=8/-4).
+ALL ROUND 241 CHECKS PASSED.

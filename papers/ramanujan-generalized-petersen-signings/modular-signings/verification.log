@@ -1,0 +1,16 @@
+A4 12 exact SOS rows PASS
+A4 unsigned Ramanujan exact factor and root counts [(x - 3, 1), (x, 2), (x - 2, 3), (x + 1, 3), (x + 2, 3)]
+S4 24 exact SOS rows PASS
+S4 unsigned Ramanujan exact factor and root counts [(x - 3, 1), (x + 3, 1), (x - 1, 3), (x + 1, 3), (x**2 - 3, 2), (x**2 - 2*x - 1, 3), (x**2 + 2*x - 1, 3)]
+S4 exact sharpness eigenspace verified
+A5 60 exact SOS rows PASS
+A5 unsigned Ramanujan exact factor and root counts [(x - 3, 1), (x + 2, 4), (x - 1, 9), (x**2 + 3*x + 1, 3), (x**2 + x - 4, 4), (x**2 - x - 3, 5), (x**2 + x - 1, 5), (x**4 - 3*x**3 - 2*x**2 + 7*x + 1, 3)]
+PSL(2,5) 60 exact SOS rows PASS
+PSL(2,5) unsigned Ramanujan exact factor and root counts [(x - 3, 1), (x + 2, 4), (x - 1, 9), (x**2 + 3*x + 1, 3), (x**2 + x - 4, 4), (x**2 - x - 3, 5), (x**2 + x - 1, 5), (x**4 - 3*x**3 - 2*x**2 + 7*x + 1, 3)]
+PSL(2,7) 168 exact SOS rows PASS
+PSL(2,7) unsigned Ramanujan exact factor and root counts [(x - 3, 1), (x - 2, 8), (x + 2, 8), (x - 1, 14), (x + 1, 22), (x**2 + 2*x - 1, 6), (x**2 + 3*x + 1, 6), (x**2 + x - 5, 7), (x**3 - 2*x**2 - 4*x + 7, 7), (x**4 - 2*x**3 - 3*x**2 + 6*x - 1, 6), (x**4 - 2*x**3 - 4*x**2 + 4*x + 3, 8)]
+PSL(2,11) 660 exact SOS rows PASS
+PSL(2,13) 1092 exact SOS rows PASS
+PSL(2,17) 2448 exact SOS rows PASS
+PSL(2,19) 3420 exact SOS rows PASS
+all independent checks PASS

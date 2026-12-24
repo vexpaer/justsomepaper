@@ -1,7 +1,5 @@
 # Trapezoidal Wave Dynamics and Exact Stable Blocks for $m$-Term Forbidden-Sum Complementary Sequences
 
-**Author:** Ximing Wang.
-
 **Author:** Ximing Wang  
 **Date:** November 28, 2026
 
@@ -17,7 +15,7 @@ For every integer \(m \ge 3\) the paper proves:
 2. **Sharp universal envelope bounds.** For all \(n \ge 1\),
    \[ 0 \le \bigl\lfloor ((m+1)n-1)/m \bigr\rfloor - a_n \le \lfloor m/2 \rfloor, \]
    and the upper bound is attained infinitely often.
-3. **Exact maximal stable blocks.** The \(k\)-th run of equality has length \(L_m(k)=m^{2(k-1)}+m-1\) and closed-form endpoints \(S_m(k)\), \(E_m(k)\).
+3. **Exact maximal stable blocks.** The \(k\)-th long run of equality (length at least \(m\)) has length \(L_m(k)=m^{2(k-1)}+m-1\) and closed-form endpoints \(S_m(k)\), \(E_m(k)\).
 4. **Resolution of OEIS A394676.** Specializing to \(m=4\) proves Conjectures 1 and 2, and corrects an off-by-one starting-index typo in the OEIS comment for \(k \ge 3\). The first five stable blocks are \([1,4]\), \([22,40]\), \([358,616]\), \([5734,9832]\), and \([91750,157288]\).
 
 Specializing to \(m=3\) also recovers Conjectures 1 and 2 of OEIS A394576; those mathematical statements are not claimed as new (see below).
@@ -48,3 +46,7 @@ The paper's priority claim concerns the unified theory for all \(m \ge 3\) (exis
 - Dev D. Goyal, Lean formalization of OEIS A394576, [dvgyl/oeis-proofs](https://github.com/dvgyl/oeis-proofs), 2026-10-24.
 - C. Kimberling, Complementary equations, *Journal of Integer Sequences* 10 (2007), Article 07.1.4.
 - J. Lambek and L. Moser, Inverse and complementary sequences of natural numbers, *Amer. Math. Monthly* 61 (1954), 454--458.
+
+## December 24: A394576 gap-word Lean supplement
+
+The known mathematical third conjecture of [A394576](https://oeis.org/A394576), proved earlier in [EulerSolve Problem 1017, §7](https://eulersolve.org/problem/1017/), now has a dedicated exact indexed Lean theorem `ForbiddenSumComplementary.a394576_gap_structure` and a length/sum theorem `ForbiddenSumComplementary.a394576_gap_count`. The [audit](A394576-GAP-AUDIT.md) credits the prior mathematical proof and Sardesai's related Lean wave/equality interval results; no mathematical- or Lean-priority claim is made. The original module and the two new Lean files compiled locally under the exact historical Lean 4.33.1 / Mathlib pin 0df444a360eaa60ab8c11dca51a86af692955474, with standard axioms only, no warnings or sorry. The independent [greedy replay](verify_gap.py) verified 398,568 gap positions. This is an exact formalization supplement, not a new external OEIS submission or an assertion that the platform has accepted the result.

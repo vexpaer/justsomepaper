@@ -3451,17 +3451,17 @@
     "papers/e27-nonlocal-magic-constant": {
       "grade": "A",
       "assessment": "provisional",
-      "preliminary_total": 70,
+      "preliminary_total": 72,
       "dimensions": {
         "difficulty": 18,
-        "originality": 17,
+        "originality": 18,
         "importance": 13,
-        "reach": 13,
+        "reach": 14,
         "history_attention": 5,
         "method_innovation": 4
       },
-      "basis": "Eighth-root subadditivity and strict constant reduction; full c1=0 conjecture open, conditional Lean scope distinguished. One-sided CB/Clifford Schmidt-basis optimum for all spectra, ranks and unequal bipartitions with other side unrestricted via marginal Gowers and direct polarization; sorted CB observation prior. Affine rearrangement equality and opposite stabilizer necessary condition. Reassessment A/70; unrestricted E27 open and new theorem not Lean.",
-      "total": 70,
+      "basis": "Eighth-root subadditivity and strict constant reduction; full c1=0 conjecture open, conditional Lean scope distinguished. One-sided CB/Clifford Schmidt-basis optimum for all spectra, ranks and unequal bipartitions with other side unrestricted via marginal Gowers and direct polarization; sorted CB observation prior. Affine rearrangement equality and opposite stabilizer necessary condition. Reassessment extends to all integer Renyi orders m>=2 via dimension-free homogeneous marginal XOR-convolution domination; Nistal's prior paired-label sorting explicitly credited. A/72; unrestricted E27 and noninteger one-sided optimality not claimed, new theorem not Lean.",
+      "total": 72,
       "gate_checks": {
         "A": true,
         "E": false,
@@ -3472,12 +3472,14 @@
         "https://github.com/vexpaer/justsomepaper/tree/dd1243272f2f9c448ff0f20e71b8aadc8e2c6879/papers/e27-nonlocal-magic-constant",
         "papers/e27-nonlocal-magic-constant/one-sided-schmidt/paper.tex",
         "papers/e27-nonlocal-magic-constant/one-sided-schmidt/verify.py",
-        "papers/e27-nonlocal-magic-constant/one-sided-schmidt/verify-equality.py"
+        "papers/e27-nonlocal-magic-constant/one-sided-schmidt/verify-equality.py",
+        "papers/e27-nonlocal-magic-constant/integer-renyi-one-sided/paper.tex",
+        "papers/e27-nonlocal-magic-constant/integer-renyi-one-sided/verify.py"
       ],
       "assessment_date": "2026-12-24",
       "assessment_scope": "Independently reviewed scoped mathematical supplement and exact replay; priority provisional; Lean coverage separately stated.",
-      "previous_grade": "P",
-      "previous_preliminary_total": 60
+      "previous_grade": "A",
+      "previous_preliminary_total": 70
     },
     "papers/e28-liu-low-yin-sre-disproof": {
       "grade": "P",
@@ -5913,17 +5915,17 @@
     "papers/oeis-a382837-constellations": {
       "grade": "P",
       "assessment": "provisional",
-      "preliminary_total": 47,
+      "preliminary_total": 51,
       "dimensions": {
-        "difficulty": 13,
-        "originality": 14,
-        "importance": 7,
-        "reach": 7,
+        "difficulty": 14,
+        "originality": 15,
+        "importance": 8,
+        "reach": 8,
         "history_attention": 3,
         "method_innovation": 3
       },
-      "basis": "Strengthened finite-constellation statements only; credit earlier original conjecture proof. Independent B58 lower density improved from 6.147886% to 6.363034% with new next-cofactor correlation and forward/backward DP on unchanged modulus. 689018 certified classes; no natural density existence, previous partial Lean only, original even-gap priority credited. P/47.",
-      "total": 47,
+      "basis": "Strengthened finite-constellation statements only; credit earlier original conjecture proof. Independent B58 lower density improved from 6.147886% to 6.363034% with new next-cofactor correlation and forward/backward DP on unchanged modulus. 689018 certified classes; no natural density existence, previous partial Lean only, original even-gap priority credited. New odd-part bounds: no odd member below 5.9962e40; upper asymptotic density <8.2e-21 via exact conditional 16th moment, explicit periodic positive lower density >8.45e-62. Earlier odd infinitude and original even-gap theorem credited. Quantitative scope strengthens P/51; no exact first member, density existence or new Lean claim.",
+      "total": 51,
       "gate_checks": {
         "A": false,
         "E": false,
@@ -5932,12 +5934,14 @@
       "evidence": [
         "https://github.com/vexpaer/justsomepaper/blob/dd1243272f2f9c448ff0f20e71b8aadc8e2c6879/README.md",
         "papers/oeis-a382837-constellations/FORCED_COFACTOR_DENSITY.md",
-        "papers/oeis-a382837-constellations/density_forced_cofactor.py"
+        "papers/oeis-a382837-constellations/density_forced_cofactor.py",
+        "papers/oeis-a382837-constellations/ODD_DENSITY.md",
+        "papers/oeis-a382837-constellations/odd_density.py"
       ],
       "assessment_date": "2026-12-24",
       "assessment_scope": "Independently reviewed scoped mathematical supplement and exact replay; priority provisional; Lean coverage separately stated.",
-      "previous_grade": "D",
-      "previous_preliminary_total": 35
+      "previous_grade": "P",
+      "previous_preliminary_total": 47
     },
     "papers/oeis-a386970": {
       "grade": "P",

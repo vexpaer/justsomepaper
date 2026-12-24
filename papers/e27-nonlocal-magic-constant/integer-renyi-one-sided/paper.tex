@@ -1,0 +1,165 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,hyperref}
+\hypersetup{pdfauthor={Ximing Wang},hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\title{Marginal XOR-Convolution Domination and One-Sided Schmidt Optimality at Every Integer R\'enyi Order}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 24, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The order-two one-sided Schmidt-basis result extends to every integer R\'enyi order $m\geq2$. For any Schmidt spectrum on arbitrary qubit bipartitions, the descending computational-basis representative minimizes stabilizer R\'enyi entropy if at least one party's Schmidt vectors are computational basis vectors up to labels, phases and a common Clifford; the other party's unitary is completely unrestricted. We prove a homogeneous marginal-amplitude domination inequality by a two-factor Cauchy--Schwarz convolution argument, and then use the known paired-label polarization principle. We also show necessity of an affine descending assignment for distinct padded amplitudes and of individual stabilizer Schmidt vectors on the unrestricted side at equality. We make no claim of optimality for two independently arbitrary Schmidt bases or for noninteger orders.
+\end{abstract}
+
+\section{Setup}
+Let $G_n=\F_2^n$ with standard binary-integer labels, $D=2^n$, and let $m$ be a positive integer. For any amplitude vector $f:G_n\to\C$ define the homogeneous Pauli moment
+\[
+ {\cal P}_m(f)=D^{-1}\sum_{P\in\{I,X,Y,Z\}^{\otimes n}}
+ |\langle f,Pf\rangle|^{2m}.
+\]
+For $\|f\|_2=1$ and $m>1$ the stabilizer R\'enyi entropy equals
+$M_m(f)=(1-m)^{-1}\log_2{\cal P}_m(f)$, as follows by replacing $\Xi_P$ by $D^{-1}|\langle f,Pf\rangle|^2$ in its usual definition.
+
+For nonnegative $g$ define the XOR-pattern functional
+\[
+ T_m(g)=
+ \sum_{\substack{a,x_1,\ldots,x_{2m}\in G_n\\x_1+\cdots+x_{2m}=0}}
+    \prod_{j=1}^{2m}g(x_j)g(x_j+a).
+ \tag{1}
+\]
+The ordered tuples include every repeated vertex and zero shift. For $m=2$ this is the unnormalized $U^3$ Gowers cube sum; for larger $m$ it is an XOR-convolution moment, not the $U^{m+1}$ norm.
+
+\begin{theorem}[One-sided exact optimum, all integer orders]\label{thm:main}
+Fix $n_A,n_B\geq1$, $1\leq r\leq2^{\min(n_A,n_B)}$, and
+$\mu_0\geq\cdots\geq\mu_{r-1}>0$ with $\sum_i\mu_i^2=1$. Let
+\[
+ \Psi_{\rm CB}=\sum_{i<r}\mu_i|i\rangle_A|i\rangle_B .
+\]
+Suppose a state $\Phi=\sum_{i<r}\mu_i|u_i\rangle_A|v_i\rangle_B$ admits a Schmidt decomposition such that on at least one party, say $A$,
+$u_i=\eta_i C|s_i\rangle$, where $|\eta_i|=1$, the labels $s_i$ are distinct, and $C$ is a single Clifford unitary on $A$. The orthonormal vectors $v_i$ on $B$ may be arbitrary. Then for every integer $m\geq2$,
+\[
+ {\cal P}_m(\Phi)\leq{\cal P}_m(\Psi_{\rm CB}),\qquad
+ M_m(\Phi)\geq M_m(\Psi_{\rm CB}).
+\]
+The CB state belongs to this class, so the restricted-orbit minimum is attained exactly. The statement is symmetric in the parties.
+\end{theorem}
+
+\section{Walsh expansion and a convolution bound}
+Index the unsigned Hermitian Pauli strings by $a,b\in G_n$ using
+$P_{a,b}=i^{\sum_\ell a_\ell b_\ell}X^aZ^b$; the exponent is an ordinary integer. Put
+$h_a(x)=\overline{f(x+a)}f(x)$ and $\widehat h_a(b)=\sum_x(-1)^{b\cdot x}h_a(x)$. Direct substitution gives
+$\langle f,P_{a,b}f\rangle=i^{\sum_\ell a_\ell b_\ell}\widehat h_a(b)$.
+Character orthogonality proves the exact identity
+\[
+ {\cal P}_m(f)=
+ \sum_{\substack{a,x_1,\ldots,x_{2m}\\\sum_jx_j=0}}
+ \left(\prod_{j=1}^m h_a(x_j)\right)
+ \left(\prod_{j=m+1}^{2m}\overline{h_a(x_j)}\right).
+ \tag{2}
+\]
+In particular
+\[
+ 0\leq {\cal P}_m(f)\leq T_m(|f|),\qquad
+ {\cal P}_m(g)=T_m(g)\ \ (g\geq0).
+ \tag{3}
+\]
+The Pauli matrices form an orthogonal basis of all matrices with squared Hilbert--Schmidt norm $D$. Parseval applied to $ff^\dagger$ gives
+$\sum_P|\langle f,Pf\rangle|^2=D\|f\|_2^4$ and unitarity bounds each absolute expectation by $\|f\|_2^2$. Consequently
+\[
+ {\cal P}_m(f)\leq \|f\|_2^{4m}
+ \tag{4}
+\]
+for every positive integer $m$ (indeed every real $m\geq1$).
+
+The following elementary mixed convolution inequality is the key step.
+\begin{lemma}\label{lem:mixed}
+For any finite binary group $H$, any $q\geq2$, and arbitrary nonnegative real functions $p_j,q_j:H\to[0,\infty)$, $1\leq j\leq q$,
+\[
+ \sum_{\substack{t,y_1,\ldots,y_q\in H\\\sum_j y_j=0}}
+      \prod_{j=1}^{q} p_j(y_j)q_j(y_j+t)
+ \ \leq\ \prod_{j=1}^{q}\|p_j\|_2\|q_j\|_2 .
+ \tag{5}
+\]
+All norms and sums use counting measure. There are no dimension factors.
+\end{lemma}
+\begin{proof}
+For fixed $t$, put $k_j^{(t)}(y)=p_j(y)q_j(y+t)$. The inner sum is
+$(k_1^{(t)}*\cdots*k_q^{(t)})(0)$, where convolution uses unnormalized sums. Cauchy--Schwarz gives
+$\|k_1^{(t)}*k_2^{(t)}\|_\infty\leq\|k_1^{(t)}\|_2\|k_2^{(t)}\|_2$;
+convolving further factors and using $\|u*v\|_\infty\leq\|u\|_\infty\|v\|_1$ bounds the inner sum by
+$\|k_1^{(t)}\|_2\|k_2^{(t)}\|_2\prod_{j\geq3}\|k_j^{(t)}\|_1$.
+For $j\geq3$ another Cauchy--Schwarz yields $\|k_j^{(t)}\|_1\leq\|p_j\|_2\|q_j\|_2$.
+The remaining sum over $t$ is bounded by Cauchy--Schwarz because
+\[
+ \sum_t\|k_j^{(t)}\|_2^2
+ =\sum_{t,y}p_j(y)^2q_j(y+t)^2
+ =\|p_j\|_2^2\|q_j\|_2^2.
+\]
+This proves (5), including $q=2$ where the product over $j\geq3$ is empty.
+\end{proof}
+
+\begin{theorem}[Marginal-amplitude domination]\label{thm:marg}
+For an arbitrary complex bipartite coefficient matrix $F:G_{n_A}\times G_{n_B}\to\C$, set
+\[
+ g_A(x)=\left(\sum_y|F(x,y)|^2\right)^{1/2},\quad
+ g_B(y)=\left(\sum_x|F(x,y)|^2\right)^{1/2}.
+\]
+Then for every positive integer $m$,
+\[
+ {\cal P}_m(F)\leq \min\{T_m(g_A),T_m(g_B)\}.
+ \tag{6}
+\]
+\end{theorem}
+\begin{proof}
+Expand (2) on the direct product of the two register groups. The condition $\sum_j(x_j,y_j)=0$ splits into $\sum_jx_j=0$ and $\sum_jy_j=0$. For a fixed ordered $A$ pattern $(a,x_1,\ldots,x_{2m})$, apply (5) on $B$ with $q=2m$ to the functions
+\[
+ p_j(y)=|F(x_j,y)|,\quad q_j(y)=|F(x_j+a,y)|.
+\]
+The absolute value of the grouped complex inner sum is at most the nonnegative sum in (5), regardless of conjugation parity. Hence it is bounded by $\prod_j g_A(x_j)g_A(x_j+a)$. Summing over the ordered $A$ patterns proves the $A$ bound. The analogous argument proves the $B$ bound. The estimate holds even when rows or pattern positions repeat or vanish.
+\end{proof}
+
+\section{Known binary polarization, with equality refinement}
+The following rearrangement is included for completeness. Its integer-order conclusion and two-point polarization mechanism are already in Nistal's December 4 manuscript; they are not claimed as new here.
+For $g\geq0$ write $g^\downarrow$ for its amplitudes sorted descending on binary-integer labels.
+
+\begin{lemma}[Binary polarization]\label{lem:sort}
+For every positive integer $m$, $T_m(g)\leq T_m(g^\downarrow)$.
+If $m\geq2$ and all the entries of $g$ are pairwise distinct, equality holds exactly when $g$ is an affine rearrangement of $g^\downarrow$.
+\end{lemma}
+\begin{proof}
+For any $e\ne0$ choose the hyperplane $H$ where the highest nonzero bit of $e$ vanishes; $G_n=H\oplus\F_2e$. Write
+$g(v+se)=A_v+(-1)^sB_v$ with $A_v\geq0$ and $B_v$ real. Polarizing pairs means $B_v\mapsto|B_v|$.
+Project all the positions of (1) to $H$, writing $a=a_0+te$ and $x_j=v_j+s_je$. Their projected constraint is $\sum_jv_j=0$; the fiber bits obey only $\sum_js_j=0$, with $t$ arbitrary. Fiber bits of the translated positions equal $s_j+t$. For fixed projected tuple, expand the products of the $A$ and signed $B$ terms, summing over all $(s_1,\ldots,s_{2m},t)$ with that single linear constraint. Every character coefficient is either zero or the fiber size; all other coefficients are products of nonnegative $A$ values. Replacing $B$ by its absolute value therefore weakly increases every surviving term. Repeated projected positions do not affect this argument.
+Any strict inversion in the integer ordering is swapped by polarization in its difference direction. The potential $\sum_x\mathrm{index}(x)g(x)$ then strictly decreases while the multiset of values is unchanged, and no already descending pair is reversed. There are finitely many arrangements, so a finite sequence leads to $g^\downarrow$.
+
+For the equality refinement assume all values distinct. Then each pair has $A_v>0$ and $B_v\neq0$. If the endpoints of a sorting sequence have equal $T_m$, every step must be an equality. For a fixed step let $\sigma(v)=\mathrm{sign}(B_v)$. In the fiber expansion choose $B$ at all $2m$ \emph{untranslated} positions and $A$ at all the translated positions. This term survives since its character is $(-1)^{\sum_j s_j}=1$. We may choose projected untranslated positions $v,v+u,v+w,v+u+w$ and fill the other $2m-4$ positions in identical pairs; their sum is zero. The surviving coefficient is strictly positive, and the sign product is
+$\sigma(v)\sigma(v+u)\sigma(v+w)\sigma(v+u+w)$.
+If it were negative, polarization would strictly increase this term without decreasing any other term. Equality therefore forces this product to be $+1$ for every $v,u,w\in H$. At $v=0$, the function $\sigma(u)\sigma(0)$ is a character of $H$, so $\sigma(v)=(-1)^{\ell(v)}$ for an affine binary function $\ell$. The polarization is an affine permutation $v+se\mapsto v+(s+\ell(v))e$. Composing these invertible affine permutations over the equality sorting sequence proves necessity. Conversely any affine bijection permutes the patterns in (1) because there are an even number $2m$ of untranslated positions and the shift transforms by the linear part alone. Thus affine rearrangements preserve $T_m$.
+\end{proof}
+
+\section{Proof of Theorem \ref{thm:main} and equality at optimum}
+Remove the common Clifford on $A$; it preserves $\mathcal P_m$ because it conjugates each Pauli to another up to sign. The row norms of the new coefficient matrix are a rearrangement of the padded amplitudes $\mu$; the other party remains arbitrary. Theorem \ref{thm:marg} and Lemma \ref{lem:sort} imply
+\[
+ {\cal P}_m(\Phi)\leq T_m(g_A)\leq T_m(g_A^\downarrow)
+                 ={\cal P}_m(\Psi_{\rm CB}).
+\]
+For the last equality let $k=\min(n_A,n_B)$ and identify $G_k$ with the subspace of the lower $k$ bits in either register. The CB coefficients are supported on their linear diagonal embedding of the padded nonnegative vector $\mu$ on $G_k$. Each contributing pattern in (1) on the larger register or direct product has all untranslated and translated vertices in that embedded support. Since it includes one untranslated vertex and its translate, its shift is also in the subspace. Consequently the ordered contributing patterns correspond bijectively to their unique preimages in $G_k$, with the same products and XOR-zero condition. This proves equality of their sums using (3). Applying the decreasing logarithmic entropy function gives the result.
+
+\begin{corollary}\label{cor:equality}
+For any equality case in Theorem \ref{thm:main}, every occupied normalized Schmidt vector $v_i$ on the unrestricted side is a stabilizer state, up to phase. If the padded amplitudes on the computational side are pairwise distinct, the labels there, after removing the common Clifford, are an affine rearrangement of the descending assignment.
+\end{corollary}
+\begin{proof}
+The proof of (6) groups the complex expansion into a finite sum over $A$ patterns, bounding the real part of each inner sum by the corresponding positive product of row norms. Equality in (6) therefore forces equality for every pattern, in particular $a=0$ and all $x_j=x$ at any occupied row. At this pattern the inner sum is exactly $\mathcal P_m(F_x)$ by (2), while the bound is $\|F_x\|_2^{4m}$. Normalizing that row gives $\mathcal P_m(v_i)=1$. From Parseval and $|\langle v_i,Pv_i\rangle|\leq1$, equality for $m>1$ implies that all expectation moduli are $0$ or $1$, with exactly $2^{n_B}$ nonzero ones. Those Pauli strings fix the line, cannot anticommute, and form a group modulo phases. With signs chosen to fix the vector their average is a rank-one projector (only the identity has nonzero trace). This is exactly a stabilizer state. The final claim follows from equality in Lemma \ref{lem:sort}. This is a necessary condition, not a complete optimizer classification.
+\end{proof}
+
+\section{Priority and precise scope}
+The Pauli/Walsh method and descending paired-label principle are prior. For integer orders the exact positive principle, identical two-point polarization mechanism and noninteger counterexamples are explicitly proved by Jaime Nistal, \emph{Computational-basis ordering of Schmidt spectra: an exact R\'enyi-index dichotomy} (December 4, 2026, \href{https://github.com/n1stal/conjecture-lab/tree/7dca1f9cd67dd76c19b86631da162b494a3bd705/research/schmidt-reference-renyi}{pinned manuscript and formalization}); that work explicitly restricts the positive result to paired computational-basis permutations. We apply it beyond that paired case via (5)--(6), and provide the corresponding affine equality refinement for distinct amplitudes. Cao et al., \href{https://arxiv.org/abs/2403.07056}{arXiv:2403.07056v4}, Eq.\ (130) and Appendix D.1, likewise discuss descending ordering at order two. The order-two Gowers identity is explained in \href{https://arxiv.org/abs/2612.18993}{arXiv:2612.18993}, Section 3.1.
+
+Liu and Cui \href{https://arxiv.org/abs/2609.01993}{arXiv:2609.01993v2}, Appendix C, establish integer-order local minimality at the ordered reference state; this is distinct from an exact one-sided global minimum. Sierant \href{https://arxiv.org/abs/2609.13106}{arXiv:2609.13106v2}, Conjecture 1 and Outlook, and \href{https://openquantumproblems.com/p/E27}{Open Quantum Problems E27} record the unrestricted optimization and low-rank/special-spectrum progress. Our earlier order-two one-sided theorem used the Gowers--Cauchy--Schwarz inequality; the mixed convolution proof here supplies the homogeneous higher-order extension and includes order two. No equivalent general one-sided all-integer theorem or marginal domination found in the targeted sources above; priority is provisional rather than an exhaustive absolute-novelty claim. The conjecture for two independently arbitrary Schmidt bases remains open even at integer orders, and known noninteger paired counterexamples are not challenged. The verifier uses exact integer expectations and convolution arithmetic on finite controls, not a proof by enumeration. No Lean or external review claim. AI assistance was used in mathematical exploration, proof writing and exact checks.
+\end{document}
+

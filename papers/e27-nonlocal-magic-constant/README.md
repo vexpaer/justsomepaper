@@ -97,3 +97,7 @@ python3 verify_e27.py
 ## December 24 new one-sided theorem
 
 [Paper](one-sided-schmidt/paper.pdf): CB exactly maximizes order-two stabilizer purity for any Schmidt spectrum and rank, even with arbitrary unitary on one party, provided the other Schmidt basis is a common Clifford image of the computational basis with arbitrary label assignments/phases. The marginal Gowers bound, sorting and equality necessities are proved separately. [Exact verification](one-sided-schmidt/). This theorem is unconditional as mathematics and is not Lean-formalized; the preceding Lean audit and its conditional theorems are unchanged. General E27 is still open.
+
+## December 24: all integer Rényi orders
+
+[Marginal XOR-convolution domination](integer-renyi-one-sided/paper.pdf) extends the exact one-sided optimum to every integer Rényi order m≥2, not just two. New dimension-free convolution inequality; paired-label sorting is prior. All finite exact controls passed independently, with no general two-sided, noninteger or Lean claim. [Reproduction](integer-renyi-one-sided/).

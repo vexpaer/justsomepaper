@@ -53,5 +53,4 @@ The [qutrit short-length supplement](order-eight-qutrit-short/paper.pdf) proves 
 
 The [length-thirteen supplement](order-eight-qutrit-thirteen/paper.pdf) proves a new qutrit covariance deviation restriction and exact row-cubic envelope, with signed trace intervals and 54,374 verified inequalities. Only qutrit 10–12 and qubit 8–17 remain. Reassessed six scores unchanged 22/22/15/15/8/5, E/87; no additional grade points for overlapping progress. No arbitrary PSD/unsquared or Lean claim.
 
-
-
+The [qubit length-seventeen supplement](order-eight-qubit-seventeen/paper.pdf) closes n=17 with anisotropic harmonic third-tensor Bessel constraints, higher intersection bounds and exact affine spectral replay: 138 nonempty leaves, 121,026 word inequalities, 52,052 independent exact graph comparisons and 64,274 affine arithmetic controls. Only qubit 8–16 and qutrit 10–12 now remain at order eight for unit-norm tight frames. Six evidence components re-evaluated and retained 22/22/15/15/8/5, provisional E/87; no unrestricted PSD, unsquared, Lean or external acceptance claim.

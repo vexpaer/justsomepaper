@@ -513,7 +513,7 @@
         "history_attention": null,
         "method_innovation": null
       },
-      "basis": "Pending: exact complete Tate-grid functional rank, including all stationary torsion labels, their primitive basis, and moving horizontal poles. This does not repair the false printed numerical field bound. December 24 supplement: gcd–lcm inclusion–exclusion and simultaneous support–invariance flag basis evaluate all complete positive moving slope ranks; pairwise distribution identities generate the entire kernel, arbitrary incomplete grids admit a projected relation rank formula. 302 exact independent checks. Functional scope only, no repair of the false general inequality.",
+      "basis": "Pending: exact complete Tate-grid functional rank, including all stationary torsion labels, their primitive basis, and moving horizontal poles. This does not repair the false printed numerical field bound. December 24 supplement: gcd–lcm inclusion–exclusion and simultaneous support–invariance flag basis evaluate all complete positive moving slope ranks; pairwise distribution identities generate the entire kernel, arbitrary incomplete grids admit a projected relation rank formula. 302 exact independent checks. Functional scope only, no repair of the false general inequality. December 24: complete unweighted integral saturation, arbitrary finite Smith torsion after omissions, sharp four-coordinate-factor threshold in prime line model. No new numerical field bound.",
       "evidence": [
         "papers/varying-moduli-non-split-semi-elliptic/paper.tex",
         "papers/varying-moduli-non-split-semi-elliptic/verify_varying_non_split_semi_elliptic.py",
@@ -526,9 +526,12 @@
         "papers/varying-moduli-non-split-semi-elliptic/verify_tate_incidence.py",
         "papers/varying-moduli-non-split-semi-elliptic/verify_stationary_tate_grid.py",
         "papers/varying-moduli-non-split-semi-elliptic/complete-moving-tate-rank/paper.tex",
-        "papers/varying-moduli-non-split-semi-elliptic/complete-moving-tate-rank/verify.js"
+        "papers/varying-moduli-non-split-semi-elliptic/complete-moving-tate-rank/verify.js",
+        "papers/varying-moduli-non-split-semi-elliptic/integral-tate-grid-torsion/paper.tex",
+        "papers/varying-moduli-non-split-semi-elliptic/integral-tate-grid-torsion/verify.js",
+        "papers/varying-moduli-non-split-semi-elliptic/integral-tate-grid-torsion/PRIORITY.md"
       ],
-      "assessment_scope": "Reassessed corrected scoped functional-rank theorem separately; full project remains Pending because headline numerical field inequality is still false. No numerical specialization or Lean; new exact incidence theorem does not assert global priority.",
+      "assessment_scope": "Reassessed corrected scoped functional-rank theorem separately; full project remains Pending because headline numerical field inequality is still false. No numerical specialization or Lean; new exact incidence theorem does not assert global priority. Integral incidence results separately verified, not an integral transcendence claim.",
       "gate_checks": {
         "A": null,
         "E": null,

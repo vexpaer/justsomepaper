@@ -49,5 +49,7 @@ The [eighth-order qubit supplement](order-eight-qubit-tail/paper.pdf) closes an 
 
 The [qutrit supplement](order-eight-qutrit-tail/paper.pdf) extends the dimension-three range with exact nonnegative trace coefficients and 10,524 partition constraints, independently checked graph sums and a positive tail polynomial. Remaining tight-frame small-length cases, arbitrary PSD higher orders and unsquared remain unresolved. Six evidence scores re-evaluated, unchanged 22/22/15/15/8/5, provisional **E/87**. No Lean/external acceptance claim.
 
+The [qutrit short-length supplement](order-eight-qutrit-short/paper.pdf) proves n=14–16 by fixed spectral mass elimination and exact variance/maximum boxes. 18,417 exact word inequalities and 1,737 independent pair checks. Remaining qutrit 10–13, qubit 8–17. All six scores re-evaluated and retained, E/87, no extra points for the overlapping extension. No unrestricted PSD, unsquared or Lean assertion.
+
 
 

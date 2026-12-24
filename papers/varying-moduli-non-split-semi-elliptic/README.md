@@ -143,3 +143,7 @@ Theorem 2.38 gives the same exact mixed-prime rank and signed omissions as Theor
 ### Independent directions in moving Tate grids
 
 [PDF](multidirection-tate-rank/paper.pdf) · [TeX](multidirection-tate-rank/paper.tex) · [exact verifier](multidirection-tate-rank/verify.py). Arbitrary finite mixed integral slopes in multiple logarithms separate by primitive direction modulo sign. The exact joint relative trdeg is the sum of direction incidence ranks, stationary torsion rank and raw quadratic/linear rank. Nested algebraic Legendre heights and a terminating coefficient search realize this on one varying curve; at level three, heights (4,2) give exact joint trdeg ten through w^50. The closed Wronskian/Serre derivative bound also removes the mixed modular-weight search in the earlier single-direction cutoff. No fixed-modulus or general conjecture repair, Lean, or global priority assertion. Pending remains.
+
+### Explicit multidirection height and Fourier cutoff
+
+[PDF](explicit-multidirection-cutoff/paper.pdf) · [TeX](explicit-multidirection-cutoff/paper.tex) · [exact replay](explicit-multidirection-cutoff/verify.py). Coordinate elliptic pole counts and mixed/pure modular valence bound the lex leading exponents; both uniform powers and adaptive Legendre heights now have explicit sufficient values and a closed Fourier cutoff. The previously terminating search is no longer needed. 80,176 exact valuation controls and 200 rational cusp tests pass. No prescribed-modulus or general Schanuel repair, Lean, or global priority; Pending unchanged.

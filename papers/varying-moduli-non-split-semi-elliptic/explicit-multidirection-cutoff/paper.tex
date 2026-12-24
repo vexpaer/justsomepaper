@@ -1,0 +1,102 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,hyperref}
+\hypersetup{pdfauthor={Ximing Wang},hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{Closed Multivariable Height and Fourier Cutoffs for Moving Tate-Grid Characters}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 24, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We replace the terminating but unbounded search in the preceding multidirection Tate-grid rank theorem by a closed sufficient height depending on the finite slope set and torsion denominator, together with an explicit Fourier truncation that certifies the character rank. Iterated one-variable elliptic pole counts bound the leading Taylor exponents; modular valence bounds the remaining cusp exponent. A variable-radix hierarchy substantially reduces the sufficient heights compared with uniform powers. The bound is deliberately conservative, and does not establish the rank at a fixed prescribed modulus or repair the false general numerical inequality.
+\end{abstract}
+\section{Setting and explicit cutoffs}
+Use full periods $1,\tau$, normalized quasi-period $\eta_1$, and $B(z)=\zeta(z)-\eta_1z$. Fix $n\ge3$, $w=e^{2\pi i\tau/(2n)}$, $v=w^2$, torsion points $t_{a,b}=(a\tau+b)/n$, and a finite list $\mathcal R$ of labels $(a,b,\mathbf m)$, $\mathbf m\in\mathbb Z^d$, excluding the identically zero lift. Repetitions can be removed. The preceding theorem \cite{multi} computes the joint character rank for the linear inputs
+\[
+ B(t_{a,b}+\mathbf m\cdot\mathbf Z),\quad \eta_1,\quad
+ \eta_1Z_i,\quad 1
+\]
+and the quadratic coefficient proportional to $\eta_1$. We now bound the height needed for their specialization to normalized small Legendre logarithms $z_{s_i}$ satisfying $\operatorname{ord}_w z_{s_i}=2ns_i$ and $x(z_{s_i})=\lambda^{-4s_i}$, as in \cite{multi}. The base field and exclusions for Serre and raw sigma functions are unchanged.
+
+Set
+\[
+ P_i=\sum_{r\in\mathcal R}m_i(r)^2,\qquad J_0=0,\qquad
+ D_i=1+(J_{i-1}+2)P_i,\quad J_i=J_{i-1}+D_i .
+\]
+For each zero-torsion moving lift take the last nonzero coordinate of $\mathbf m$ in the order $1,\ldots,d$; let $\ell_i$ be the number so assigned to $i$. Thus $\sum_i\ell_i$ counts the factors in the pole-clearing product
+\[
+ L(\mathbf Z)=\prod_{(0,0,\mathbf m)\in\mathcal R}
+                (\mathbf m\cdot\mathbf Z).
+\]
+Let $I_n=[\mathrm{SL}_2(\mathbb Z):\Gamma(n)]=n^3\prod_{p\mid n}(1-p^{-2})$ and put
+\[
+ K=2\left\lfloor\frac{I_n}{12}\max\{30,J_d+1\}\right\rfloor .
+\]
+All these integers depend on the labels only through a simple coordinate-square sum, the pole-clearing exponents and the level.
+
+\begin{theorem}[Explicit multidirection cutoff]\label{main}
+Choose positive integer heights $s_d,\ldots,s_1$ and $W_i=2ns_i$ such that
+\[
+ W_i>K+\sum_{j>i}(D_j+\ell_j)W_j\quad(1\le i\le d). \tag{A}
+\]
+Then substitution $Z_i=z_{s_i}$ is injective on the finite complex linear span of the displayed linear inputs, modulo no additional relations. In particular, it preserves the joint character rank of \cite{multi}. Every nonzero specialized linear combination has Laurent order at most
+\[
+  K+\sum_{i=1}^d D_iW_i. \tag{B}
+\]
+The previous rank formula therefore holds for these heights, and exact coefficient rank through the cutoff (B), starting at Laurent degree $-W_1$, certifies the entire augmented character rank including rational monodromy.
+
+Explicit choices are
+\[
+ T=2+\max\{K,D_1+\ell_1,\ldots,D_d+\ell_d\},\qquad
+ s_i=T^{d-i+1},
+\]
+or the more economical adaptive recurrence
+\[
+ s_i=1+\left\lfloor
+ \frac{K+\sum_{j>i}(D_j+\ell_j)2ns_j}{2n}
+ \right\rfloor,\qquad i=d,d-1,\ldots,1. \tag{C}
+\]
+The latter also guarantees strict decrease of heights, since every $D_i\ge1$.
+\end{theorem}
+
+\section{Bound the lexicographic exponents}
+\begin{lemma}[Iterated elliptic zero bound]\label{lex}
+For a nonzero complex linear combination $H$ of the displayed inputs, consider its iterated leading Laurent exponents in $Z_1,\ldots,Z_d$, each with other variables and $\tau$ generic. Denote these $j_1,\ldots,j_d$ and let $j_0$ be the leading $w$-exponent of the final coefficient. Then $j_i\le D_i$ and $0\le j_0\le K$.
+\end{lemma}
+\begin{proof}
+Use successive meromorphic Laurent expansions, first in $Z_1$ over the field of meromorphic germs in the remaining variables and $w$, then in $Z_2$, and so on. Nonzero leading coefficients exist because, away from the finitely many moving pole divisors, all functions are analytic. If a nonnegative exponent was chosen at each earlier step, the coefficient under consideration is a linear combination of derivatives $B^{(J)}(t+\sum_{k\ge i}m_kZ_k)$, with $J$ the sum of those earlier exponents, together with the corresponding extracted constant or linear raw terms and terms already independent of all remaining $Z$. This assertion is just the Taylor coefficient formula for a linear argument. The case of an argument whose last moving coordinate is being set to zero at zero torsion uses the Laurent expansion, not evaluation at the pole.
+
+Fix generic remaining variables and $\tau$. Differentiation of this coefficient once in $Z_i$ is elliptic with periods $1,\tau$ because each $m_i$ is integral and $B'$ is elliptic. Raw linear terms give constant derivatives. For each label with $m_i\ne0$, the elliptic map $Z_i\mapsto m_i Z_i$ has degree $m_i^2$; the derivative has poles of order at most $J+2$ at the preimages of the shifted torsion point. Thus the total pole multiplicity is at most $(J+2)P_i$. If the coefficient has positive order $j_i$, its derivative has order $j_i-1$ unless it is identically zero, which is impossible for a nonzero positive-order function. A nonzero elliptic function has equal total zero and pole multiplicity \cite{dlmf,wehler}, so $j_i\le1+(J+2)P_i\le D_i$, since $J\le J_{i-1}$. Order zero or negative also satisfies the upper bound.
+
+If the leading exponent at some stage is negative, only singular terms whose torsion is zero and whose remaining slope coordinates are all zero can contribute: any nonzero remaining linear slope avoids the pole for generic remaining variables. The singular part of $B^{(J)}$ is a constant times $z^{-J-1}$, independent of $\tau$. Therefore this leading coefficient is a nonzero constant, and every subsequent exponent, including $j_0$, is zero. This also proves that the iterated expansion never creates an unbounded negative exponent in the subsequent leading tuple; only the full series may contain such terms.
+
+Otherwise all extracted exponents are nonnegative, and at the final stage the coefficient is a linear combination of the normalized torsion derivatives of total order $J\le J_d$. If a label's last moving coordinate has occurred earlier, its constant term at that stage survives only if every later exponent is zero. At a nonzero torsion point, $B(t)/(2\pi i)$ equals a holomorphic weight-one torsion zeta form plus a constant, by the stationary identity in \cite{multi}. The first derivative $B'(t)=-\wp(t)-\eta_1$ is a holomorphic weight-two form plus a scalar multiple of $E_2$. Derivatives of order $J\ge2$ are holomorphic modular forms of weight $J+1$ on $\Gamma(n)$: their lattice scaling follows by differentiation of the elliptic function, periodicity removes changes of torsion representative, and their theta expansions at every transformed nonzero torsion point are holomorphic at the cusp. The coefficient of a regular Laurent term of order $J$ at zero torsion has the same weight, by the usual zeta expansion in Eisenstein series (with the lone $-\eta_1$ term at $J=1$). The raw terms $\eta_1,1,\eta_1 Z_i$ contribute only at $J=0,1$.
+
+Accordingly, for $J=0$ the coefficient is in the mixed span of weight one, $E_2$ and constants; for $J=1$ it is weight two plus $E_2$; for $J\ge2$ it is of pure weight $J+1$. The closed Wronskian and Serre-derivative lemma of \cite{multi} bounds its nonzero $v$-order by $\lfloor 30I_n/12\rfloor$ or $\lfloor4I_n/12\rfloor$ in the mixed cases. For pure weight use the ordinary valence bound $\lfloor(J+1)I_n/12\rfloor$. Since $v=w^2$, all these $w$-orders are at most $K$ and nonnegative.
+\end{proof}
+
+\section{Transfer to one curve and finite rank certificate}
+\begin{proof}[Proof of Theorem \ref{main}]
+As in \cite{multi}, multiplication by $L$ removes all local poles near $(w,\mathbf Z)=0$. The resulting $LH$ is a holomorphic germ in the $d+1$ variables. Its ordinary lexicographic leading exponent tuple is precisely $(j_1+\ell_1,\ldots,j_d+\ell_d,j_0)$: successive Laurent leading coefficients multiply, and the lexicographically earliest term of each linear factor of $L$ is its last nonzero coordinate. This multiplication identity holds even for negative Laurent exponents before clearing. Since $LH$ is holomorphic, all these exponents are nonnegative. Lemma \ref{lex} bounds them respectively by $D_i+\ell_i,K$.
+
+Under (A) the weighted degree of this leading monomial is strictly less than the degree of every lexicographically later monomial regardless of its later exponents. At the first differing $Z_i$ coordinate the gain is at least $W_i$, and the maximum possible loss in all subsequent coordinates is at most $K+\sum_{j>i}(D_j+\ell_j)W_j$. If only the final $w$-coordinate differs, the gain is positive directly. Thus the leading coefficient after specialization is nonzero: each $z_{s_i}$ has its known nonzero leading coefficient, and higher terms of a monomial cannot reduce its weighted degree. Convergence allows this leading-order comparison. The specialized $L$ has order $\sum_i\ell_iW_i$ because the $s_i$ are distinct. Dividing it out proves (B).
+
+For the uniform power choice in the theorem, each earlier $W_i$ exceeds the bound on every later exponent times the sum of all later weights (including final weight one) by the finite geometric-series inequality, since $T-1>\max(K,D_i+\ell_i)$. Formula (C) enforces (A) directly.
+
+For the character rank, the preceding theorem expresses the quadratic and linear exponential inputs as pairs whose quadratic component is a constant times $\eta_1$ and whose linear component is in the stated complex span, with the monodromy column represented by a constant. If a nonzero pair has nonzero quadratic component, its leading order is zero, since $\eta_1$ has a nonzero constant cusp term. Otherwise (B) detects the nonzero linear component. All specialized inputs have poles of order at most $W_1$, from a zero-torsion moving lift, so the range of Fourier coefficients asserted in the theorem suffices. Exact coefficients and the rational monodromy augmentation are constructed over the same cyclotomic field with symbolic $\pi$ as in \cite{multi}. This certifies the absence of additional character relations, hence the preceding exact relative transcendence degree. The normalized Serre residual factor uses the largest height $s_1$ for the small part of $p$ as in \cite{multi}; the holomorphy argument is unchanged.
+\end{proof}
+
+\section{Example and verification}
+For level $n=3$ and the six moving slopes $(1,0),(0,1),(1,1),(1,-1),(2,1),(1,2)$ of the earlier joint trdeg-ten counterexample-free functional example, there are no zero-torsion factors, $P_1=P_2=8$. Thus $(D_1,D_2)=(17,153)$, $K=684$, uniform $T=686$, and adaptive heights $(17710,115)$ suffice. The explicit coefficient cutoff for the adaptive choice is $1,912,674$ in $w$. These very conservative sufficient bounds do not replace the much smaller previously certified actual heights $(4,2)$ or $w^{50}$ certificate; their benefit is guaranteed termination with a computable closed cutoff for arbitrary finite slope lists.
+
+An independent exact verifier checks 10,000 random integer parameter lists, the hierarchy inequality and monomial-order dominance for both height choices. It also checks 200 rational cusp-degeneration examples with signed integral slopes and horizontal zero/half-torsion, calculating rational numerator and denominator leading exponents exactly after substituting $X_i=1+Y_i$. This is a check on the algebraic valuation mechanism, not a computational proof of the analytic or modular assertions. Primary classical inputs are the elliptic pole/zero count and modular valence lemma; the previous multidirection result is an explicit input. No fixed-modulus numerical theorem, general Schanuel repair, Lean or external priority claim follows.
+
+\begin{thebibliography}{9}
+\bibitem{multi} X. Wang, Independent directions in moving Tate grids, \href{https://github.com/vexpaer/justsomepaper/tree/e10fd1afa38ad70324480b2629294f9da14e0dac/papers/varying-moduli-non-split-semi-elliptic/multidirection-tate-rank}{pinned manuscript}, December 24, 2026.
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/23.2}{Section 23.2} and \href{https://dlmf.nist.gov/23.9}{Section 23.9}.
+\bibitem{wehler} J. Wehler, Modular forms, \href{https://www.mathematik.uni-muenchen.de/~wehler/ModularFormsScript.pdf}{lecture notes}, Corollary 1.10.
+\end{thebibliography}
+\end{document}

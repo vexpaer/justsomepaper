@@ -147,3 +147,7 @@ The arbitrary-denominator grid result combines an explicit cusp valuation and si
 ### Independent directions in moving Tate grids (2026-12-24)
 
 The [new supplement](multidirection-tate-rank/paper.pdf) separates the residues of multiple integral slope vectors by primitive elliptic divisor directions and gives exact joint character ranks after hierarchical Legendre specialization. The former full-grid and exponential-character lemmas are explicit inputs. Elliptic arrangement geometry (Moci–Pagaria–Pismataro–Vargas, 2026), torsion distribution (Sprang), Waldschmidt's functional Schanuel work, and Grabner's quasimodular vectors are credited. The exact rank-ten cusp example is computed from algebraic series, not numeric guessing. No priority claim regarding the classical tools, fixed-modulus arithmetic, or the archived false general inequality.
+
+
+### Explicit multidirection cutoff
+[Scoped supplement](explicit-multidirection-cutoff/PRIORITY.md): the classical pole/zero and valence bounds, and the prior multidirection character theorem, are credited. The new recursive analytic leading-order bounds give explicit multivariable sufficient height and finite Fourier truncation, not prescribed-modulus numerical arithmetic or a general conjecture repair.

@@ -1,0 +1,3 @@
+# Scoped priority — 2026-12-24
+
+Classical one-variable elliptic zero/pole theorem (Wehler, Modular forms, Corollary 1.10; NIST DLMF 23.2 and 23.9), modular valence, and the pinned preceding multidirection rank/closed mixed-weight theorem are inputs and not claimed as new. The new result is the recursive coordinate-pole bound for successive multivariable leading exponents, combined with explicit uniform and adaptive Legendre heights and a finite paired-character Fourier bound. Searches did not locate the same multivariable Tate-grid cutoff; this is not exhaustive. No numerical prescribed-modulus theorem, broad Schanuel repair, Lean, release or external submission.

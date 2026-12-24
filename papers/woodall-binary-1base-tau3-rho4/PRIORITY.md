@@ -14,3 +14,7 @@ The near-regular excluded-minor theorem of [Hall–Mayhew–van Zwam](https://ar
 
 ## R351 follow-up
 [ACZ 2023](https://arxiv.org/abs/2202.00392), Lemmas 6.6–6.7 and Theorem 6.8 cover rank ≤3; earlier repository rank-four classification and R349 regularity substantially overlap the positive rank-four sector. R351 adds a different graph/cographic proof with exact two-base remainder checks and demonstrates the general regular-matroid analogue's barrier. K4-minor-free density is classical. No independent full Woodall claim or additional rating credit.
+
+## R354 priority
+
+[ACZ published manuscript](https://www.andrew.cmu.edu/user/gc0v/webpub/dijoins-SIDMA.pdf), §7 shows failure for a particular basis partition; §8.1 asks existence of some good partition. The new family rules out every partition, all τ≥3. Theorem 6.8 concerns a two-base restriction at discrepancy three, sufficient for τ=3. [Eriksson Dec 6](https://airr.science/papers/ARR-2026-2X9SNW6SCQ801TVZ/) and [follow-up](https://airr.science/papers/ARR-2026-6ZHQCDBY409NXRZ7/versions/v1/) address infeasibility of prescribed base colorings, not nonexistence of an SBO remainder after every deletion. Targeted searches found no earlier equivalent all-partition counterexample; priority provisional, not exhaustive. The revised manuscript also proves all family members have τ dijoins, distinguishing it from Woodall itself. No Lean or external acceptance.

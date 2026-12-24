@@ -1,6 +1,6 @@
 # Woodall's conjecture at τ=3, ρ=4 for binary 1-base matroids
 
-**Ximing Wang** · [Manuscript PDF](woodall_tau3_rho4_binary_consolidated_rev3.pdf) · [TeX](woodall_tau3_rho4_binary_consolidated_rev3.tex) · [provisional O.W.L. A / 74](RATING.md).
+**Ximing Wang** · [Manuscript PDF](woodall_tau3_rho4_binary_consolidated_rev3.pdf) · [TeX](woodall_tau3_rho4_binary_consolidated_rev3.tex) · [provisional O.W.L. E / 77](RATING.md).
 
 **Scope.** A sink-regular (3,4)-bipartite digraph with minimum dicut 3, discrepancy 4, and a binary 1-base matroid has three disjoint dijoins. Separately, the proof excludes every rank-four, 12-element, three-base-partitionable candidate for this 1-base matroid that has a contraction whose simplification is the Fano matroid, without a representability assumption. General Woodall and general nonbinary (τ,ρ)=(3,4) remain open.
 
@@ -33,3 +33,7 @@ All 1-base matroids under the ACZ sink-regular hypotheses lie in the stated latt
 ## Genuine dicut-flow obstruction (R353)
 
 [PDF](dicut-flow-no-go/paper.pdf) · [TeX](dicut-flow-no-go/paper.tex) · [original replay, scoped](dicut-flow-no-go/verify_r353_woodall_simple_graphic_nogo.py) · [independent replay](dicut-flow-no-go/independent.py). For every integer τ≥3, a sink-regular positively integer-weighted (τ,τ+1)-bipartite digraph with minimum dicut at least τ cannot have its 1-base matroid equal to the cycle matroid of any simple 3-connected graph, including K6 at τ=3. Exact symbolic flow and Boolean-cell inequalities, with 8,128 direct cell checks, 39,396 cell-flow checks, 61,504 gap checks and all 65,534 proper vertex masks for the positive multigraph example independently replayed. This is a non-realizability theorem, not a proof of the full rank-five ACZ Question 8.1 or Woodall. No zero-weight arc claim; Lean pending.
+
+## Full counterexample to ACZ Question 8.1 (R354)
+
+[PDF](acz-q81-counterexample/paper.pdf) · [TeX](acz-q81-counterexample/paper.tex) · [original exact replay](acz-q81-counterexample/verify_r354_acz_q81_all_tau_refutation.py) · [independent constructive packing](acz-q81-counterexample/verify_all_tau_packings.py). For every integer τ≥3 an explicit simple weakly connected unweighted sink-regular (τ,τ+1)-bipartite digraph with 6τ²+3τ+3 vertices, 3τ²(τ+1) arcs and discrepancy 3(τ−1) disproves the existential question: every basis complement fails SBO. At τ=3 this is a 66-vertex 108-arc example. The revised proof constructs τ disjoint dijoins for every member of the family via designated-occurrence bipartite edge coloring. Original verifier 4/4 PASS; independent constructive replay τ=3…30, 676,998 arcs, all obstruction triples checked through τ=18. This resolves Question 8.1, not Woodall's general conjecture. Lean pending; no new release/DOI.

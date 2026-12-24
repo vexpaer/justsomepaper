@@ -19,8 +19,8 @@
   },
   "counts": {
     "O": 3,
-    "E": 31,
-    "A": 43,
+    "E": 32,
+    "A": 42,
     "P": 172,
     "D": 57,
     "T": 11,
@@ -80,18 +80,18 @@
       ]
     },
     "papers/woodall-binary-1base-tau3-rho4": {
-      "grade": "A",
+      "grade": "E",
       "assessment": "provisional",
-      "total": 74,
+      "total": 77,
       "dimensions": {
-        "difficulty": 18,
+        "difficulty": 20,
         "originality": 20,
-        "importance": 13,
+        "importance": 14,
         "reach": 13,
         "history_attention": 6,
         "method_innovation": 4
       },
-      "basis": "Restricted binary 1-base matroid dijoin packing at minimum dicut 3 and discrepancy 4; field-independent Fano-contraction exclusion in the twelve-element rank-four format. Exact classification and dual verification; general nonbinary and Woodall remain open, no Lean. R349 establishes a minor/dual-closed lattice-modular class containing ACZ 1-base matroids and forbids O7, F7−, F7, their duals, V8 and P8; binary implies regular in the ACZ domain. Independent exact rank and Boolean witnesses, not minimal excluded-minor classification or proof of general Woodall. A/70. R350 adds AG(2,3)-e, its dual/Delta-Y and relaxed P8 obstructions; exact near-regular and quaternary minor characterizations within C_LM with explicit internal membership, not general Woodall or actual digraph realization of sharpness examples. A/72. R351 independently proves regular rank ≤4 two-base remainder and exact analogue threshold via graph/cographic structure; overlaps prior binary sector, A/72 unchanged. R353 proves genuine positive-weight dicut-flow exclusion of all simple 3-connected graphic candidates, including K6 at tau=3; no rank-five classification or full ACZ Q8.1 claim. A/74.",
+      "basis": "Restricted binary 1-base matroid dijoin packing at minimum dicut 3 and discrepancy 4; field-independent Fano-contraction exclusion in the twelve-element rank-four format. Exact classification and dual verification; general nonbinary and Woodall remain open, no Lean. R349 establishes a minor/dual-closed lattice-modular class containing ACZ 1-base matroids and forbids O7, F7−, F7, their duals, V8 and P8; binary implies regular in the ACZ domain. Independent exact rank and Boolean witnesses, not minimal excluded-minor classification or proof of general Woodall. A/70. R350 adds AG(2,3)-e, its dual/Delta-Y and relaxed P8 obstructions; exact near-regular and quaternary minor characterizations within C_LM with explicit internal membership, not general Woodall or actual digraph realization of sharpness examples. A/72. R351 independently proves regular rank ≤4 two-base remainder and exact analogue threshold via graph/cographic structure; overlaps prior binary sector, A/72 unchanged. R353 proves genuine positive-weight dicut-flow exclusion of all simple 3-connected graphic candidates, including K6 at tau=3; no rank-five classification or full ACZ Q8.1 claim. A/74. R354 answers the existential ACZ Question 8.1 negatively for every integer tau>=3 by an explicit simple unweighted family: every basis deletion retains a transversal with a forced symmetric-exchange collision. Independent extension constructs Woodall packings for every member via designated-occurrence bipartite edge coloring. General Woodall remains open; provisional E/77; no Lean.",
       "assessment_date": "2026-12-24",
       "evidence": [
         "papers/woodall-binary-1base-tau3-rho4/woodall_tau3_rho4_binary_consolidated_rev3.tex",
@@ -104,7 +104,11 @@
         "papers/woodall-binary-1base-tau3-rho4/regular-threshold/paper.tex",
         "papers/woodall-binary-1base-tau3-rho4/regular-threshold/independent351.py",
         "papers/woodall-binary-1base-tau3-rho4/dicut-flow-no-go/paper.tex",
-        "papers/woodall-binary-1base-tau3-rho4/dicut-flow-no-go/independent.py"
+        "papers/woodall-binary-1base-tau3-rho4/dicut-flow-no-go/independent.py",
+        "papers/woodall-binary-1base-tau3-rho4/acz-q81-counterexample/paper.tex",
+        "papers/woodall-binary-1base-tau3-rho4/acz-q81-counterexample/verify_r354_acz_q81_all_tau_refutation.py",
+        "papers/woodall-binary-1base-tau3-rho4/acz-q81-counterexample/verify_all_tau_packings.py",
+        "https://www.andrew.cmu.edu/user/gc0v/webpub/dijoins-SIDMA.pdf"
       ]
     },
     "papers/baca-2015-tk4-antimagic": {

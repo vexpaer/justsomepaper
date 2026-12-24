@@ -55,3 +55,8 @@ Requires only `sympy` and `numpy` (zero external solver or data files). The orig
 
 - **Not formalized in Lean 4** (`未形式化`); no Lean CI workflow or badge is claimed.
 - General Schatten $p$-norms ($p \ne 2$), operator norm at $m = 4$, and arbitrary PSD tuples at $m \ge 5$ outside the proved local, spin-factor and backtracking sufficient regimes remain open.
+
+
+## Sixth-order tight frames and arbitrary-order large redundancy (December 24)
+
+[LaTeX proof](order-six-tight-frames/paper.tex) · [finite interval certificate](order-six-tight-frames/verify_small.js) · [tail polynomial](order-six-tight-frames/verify_tail.js) · [independent identity replay](order-six-tight-frames/verify_identities.js). Explicit sufficient large frame length for every fixed order and dimension, plus sixth-order comparison for every complex qubit unit-norm tight frame with n≥8. The previous theorem handles dimension≥3, leaving only qubit n=6,7 in order six. Two simultaneous return losses with optimized cubic bound and rational partition into 7,168 intervals close n=8–14, and a loop-free collision polynomial proves n≥15. 25 exact Bloch cases and 1,530,420 partial words confirm the path identities. Squared Frobenius only; arbitrary PSD and the unsquared problem still open. Lean and PDF pending.

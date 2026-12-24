@@ -1,6 +1,6 @@
 # O.W.L. reassessment — 2026-12-18
 
-**Current:** 🐈 **E** / 85 (provisional, unchanged)  
+**Current:** 🐈 **E** / 86 (provisional; see latest reassessment)  
 **Previous O / 92:** preserved in [prior ratings](https://github.com/vexpaer/justsomepaper/blob/b60e36a8a1ba1f7c804b40eb4677d824600dfaf5/ratings.json).
 
 Component scores (difficulty / originality / importance / reach / history / method): **22 / 22 / 15 / 13 / 8 / 5**.
@@ -18,3 +18,8 @@ The [backtracking supplement](backtracking-losses/paper.tex) proves a dimension-
 ## Reassessment — completing order-five tight frames
 
 Exact rank-one qubit treatment closes n=5,6 and establishes the squared comparison for every unit-norm tight frame. The new analytic moment bound adds meaningful scope to the backtracking theorem but does not establish arbitrary PSD order five, so six component scores remain 22/22/15/13/8/5, E/85 provisional. [Proof](order-five-tight-frames/paper.tex) · [replay](order-five-tight-frames/verify.py). No Lean or external publication claim.
+
+
+## Reassessment — order six and all-order large redundancy
+
+**Provisional E / 86** (22 difficulty, 22 originality, 15 importance, 14 reach, 8 history, 5 methodology). Reach +1: the new all-order guarantee for arbitrary fixed order and dimension at sufficient redundancy, and order-six proof for qubit lengths at least eight, genuinely extend the completed fifth-order scope. The two small qubit lengths remain open, as do arbitrary PSD higher orders and the unsquared conjecture. No O gate, Lean or new PDF claim. [Proof](order-six-tight-frames/paper.tex) · [exact certificate](order-six-tight-frames/verify_small.js) · [tail](order-six-tight-frames/verify_tail.js).

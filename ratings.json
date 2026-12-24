@@ -722,13 +722,13 @@
     "papers/duchi-m4-frobenius-all-dimensions": {
       "grade": "E",
       "assessment": "provisional",
-      "total": 85,
+      "total": 86,
       "gate_checks": {
         "A": true,
         "E": true,
         "O": false
       },
-      "basis": "Independent replay confirms the order-four ncSOS and PSD-sandwich certificates. All-order progress includes exact local formulas, indefinite cycle obstructions, orthogonal and equicorrelated Clifford cases (including negative correlations), and ordered unequal boosts with nonconstant Gram profiles. Arbitrary PSD orders m>=5 and other Schatten norms remain open; the specialist E gate is retained. The December 24 backtracking loss recurrence adds a global dimension-free sufficient criterion for general PSD tuples and order-five/six tight projection families in explicit rank ranges. It is a substantial restricted extension, not an unrestricted higher-order solution or a new O-gate. Order-five tight rank-one completion: exact weighted simple-path identity, Bloch Gram rank-three cubic estimate and previous backtracking yield S5<=275145/38912<15/2 for five qubit vectors, <=65872/1875<45 for six. Combined with prior regime covers every finite complex unit-norm tight frame at m=5. 301 exact Gram cases, 234475 words and 5618 checks. E/85 retained; no arbitrary PSD order five, unsquared or Lean claim.",
+      "basis": "Independent replay confirms the order-four ncSOS and PSD-sandwich certificates. All-order progress includes exact local formulas, indefinite cycle obstructions, orthogonal and equicorrelated Clifford cases (including negative correlations), and ordered unequal boosts with nonconstant Gram profiles. Arbitrary PSD orders m>=5 and other Schatten norms remain open; the specialist E gate is retained. The December 24 backtracking loss recurrence adds a global dimension-free sufficient criterion for general PSD tuples and order-five/six tight projection families in explicit rank ranges. It is a substantial restricted extension, not an unrestricted higher-order solution or a new O-gate. Order-five tight rank-one completion: exact weighted simple-path identity, Bloch Gram rank-three cubic estimate and previous backtracking yield S5<=275145/38912<15/2 for five qubit vectors, <=65872/1875<45 for six. Combined with prior regime covers every finite complex unit-norm tight frame at m=5. 301 exact Gram cases, 234475 words and 5618 checks. E/85 retained; no arbitrary PSD order five, unsquared or Lean claim. Sixth-order tight-frame supplement: explicit all-order sufficient large frame length using collision trace and Bonferroni, loop-free sixth-order tail n≥15, and two-return exact Gram moment interval certificate for qubit n=8..14. Joint lag-one/lag-two losses close all lengths except d=2,n=6,7 (dimension≥3 from prior). 7,168 exact rational intervals, shifted polynomial certificate, 25 rational Bloch configurations/1,530,420 partial words/400 algebra checks. Reach +1; E/86 provisional, no general PSD or unsquared claim, no new Lean.",
       "evidence": [
         "papers/duchi-m4-frobenius-all-dimensions/paper.tex",
         "papers/duchi-m4-frobenius-all-dimensions/verify_all.py",
@@ -740,15 +740,20 @@
         "papers/duchi-m4-frobenius-all-dimensions/backtracking-losses/verify.py",
         "papers/duchi-m4-frobenius-all-dimensions/order-five-tight-frames/paper.tex",
         "papers/duchi-m4-frobenius-all-dimensions/order-five-tight-frames/verify.py",
-        "papers/duchi-m4-frobenius-all-dimensions/order-five-tight-frames/PRIORITY.md"
+        "papers/duchi-m4-frobenius-all-dimensions/order-five-tight-frames/PRIORITY.md",
+        "papers/duchi-m4-frobenius-all-dimensions/order-six-tight-frames/paper.tex",
+        "papers/duchi-m4-frobenius-all-dimensions/order-six-tight-frames/verify_small.js",
+        "papers/duchi-m4-frobenius-all-dimensions/order-six-tight-frames/verify_tail.js",
+        "papers/duchi-m4-frobenius-all-dimensions/order-six-tight-frames/verify_identities.js",
+        "papers/duchi-m4-frobenius-all-dimensions/order-six-tight-frames/PRIORITY.md"
       ],
       "assessment_date": "2026-12-24",
-      "assessment_scope": "Provisional E; unrestricted m=4 squared-Frobenius plus verified local, Clifford spin-factor and general-PSD backtracking sufficient regimes at all orders; tight projection order-five/six cases; no Lean formalization. Complete order-five squared-Frobenius comparison for unit-norm tight rank-one projectors (all dimensions and admissible lengths).",
+      "assessment_scope": "Provisional E; unrestricted m=4 squared-Frobenius plus verified local, Clifford spin-factor and general-PSD backtracking sufficient regimes at all orders; tight projection order-five/six cases; no Lean formalization. Complete order-five squared-Frobenius comparison for unit-norm tight rank-one projectors (all dimensions and admissible lengths). For m=6 covers every unit-norm tight frame except d=2,n=6,7; any fixed order sufficiently large frame length. PDF pending.",
       "scores": {
         "difficulty": 22,
         "originality": 22,
         "importance": 15,
-        "reach": 13,
+        "reach": 14,
         "history_attention": 8,
         "method_innovation": 5
       },

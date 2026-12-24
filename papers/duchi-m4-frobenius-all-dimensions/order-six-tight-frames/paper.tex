@@ -1,0 +1,134 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Long-Range Collision Losses for Tight Frames: Arbitrary-Order Large Redundancy and the Sixth-Order Qubit Range}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 24, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For complex unit-norm tight frames we prove the squared Frobenius with-replacement comparison at every fixed order once the redundancy exceeds an explicit threshold. For qubit tight frames, two simultaneous return losses and an exact finite rational certificate establish the order-six comparison for every \(n\ge8\). A sharper loop-free collision bound handles the entire tail \(n\ge15\); a one-variable certificate covers \(8\le n\le14\). Together with the preceding projection result, the sixth-order statement holds in every dimension other than the two unresolved qubit lengths \(n=6,7\). This is not the unsquared Duchi conjecture or a proof for arbitrary positive semidefinite matrices.
+\end{abstract}
+
+Let \(A_i=u_i u_i^*\) with \(\|u_i\|=1\), \(i=1,\dots,n\), and
+\(\sum_i A_i=(n/d)I_d\).
+Set \(B_{ij}=|\langle u_i,u_j\rangle|^2=\mathrm{Tr}(A_i A_j)\). This real symmetric positive semidefinite matrix has diagonal entries one, row sums \(n/d\), rank at most \(d^2\), and entries in \([0,1]\).
+Writing \(S_m\) for the sum of the squared Frobenius norms of products along distinct length-\(m\) words, and \(T_m\) for the unrestricted sum, the rank-one identity gives
+\[
+ \|A_{i_1}\cdots A_{i_m}\|_F^2=\prod_{j=1}^{m-1}B_{i_j i_{j+1}},
+ \qquad T_m=n(n/d)^{m-1}.
+\]
+The desired inequality is \(S_m/(n)_m\le T_m/n^m\), where \((n)_m=n(n-1)\cdots(n-m+1)\).
+Equivalently, the stationary uniform Markov chain with transition matrix \(P=dB/n\) has probability of a distinct word at most \((n)_m/n^m\).
+
+\begin{theorem}
+For \(d\ge2,m\ge2\), put \(C=\binom m2\) and
+\[
+ \Delta=\sum_{\ell=1}^{m-1}(m-\ell)
+ \frac{(d-1)^\ell}{(d^2-1)^{\ell-1}}.
+\]
+The comparison holds whenever \(n\ge m\) and
+\(n\Delta\ge d^2\binom C2\).
+In particular every fixed \(d,m\) has an explicit sufficient frame length. The case \(d=1\) is equality.
+\end{theorem}
+\begin{proof}
+For a pair of positions at gap \(\ell\), the collision probability is \(\mathrm{Tr}(P^\ell)/n\).
+The eigenvalues of \(P\) lie in \([0,1]\), include one eigenvalue one, sum to \(d\), and there are at most \(d^2-1\) others (zero padding permitted). Convexity of \(x^\ell\) on the nonnegative axis gives \(\mathrm{Tr}(P^\ell)\ge1+(d-1)^\ell/(d^2-1)^{\ell-1}\).
+For any two different collision pairs, the intersection probability is at most \((d/n)^2\): reveal sequentially and use the upper bound \(d/n\) for each forced matching position. If the pairs share their later endpoint both earlier positions must match, yielding two forced matches at different times; shared earlier endpoints or disjoint pairs are equally covered. Bonferroni therefore bounds the distinct probability by \(1-(C+\Delta)/n+d^2\binom C2/n^2\le1-C/n\), whereas the independent uniform distinct probability is at least \(1-C/n\) by the union bound.
+\end{proof}
+
+\begin{theorem}
+For qubit tight frames and \(n\ge8\), the sixth-order comparison holds.
+\end{theorem}
+\begin{proof}
+We divide the proof into a loop-free tail and finite-length interval certificate.
+
+\paragraph{The tail.}
+Let \(Q=(P-(2/n)I)/(1-2/n)=(B-I)/(n/2-1)\). It is symmetric stochastic, has diagonal zero, and entries bounded by \(q=2/(n-2)\). Because the probability of no consecutive repetition equals \((1-2/n)^5\), conditional on that event the six-position law is exactly the stationary chain \(Q\). Now collisions have gaps \(2,3,4,5\).
+The eigenvalues of \(Q\) consist of 1, \(n-4\) copies of \(-q\), and three additional numbers (padding with the same value when the rank is smaller), each at least \(-q\), with average \(a=(n-6)/(3(n-2))\). For \(n\ge12\), \(a\ge q\). For even \(\ell\), convexity gives a tangent lower bound at \(a\); for odd \(\ell\) this same tangent bounds \(x^\ell\) on \([-q,0]\) since for \(x=-b\), \(0\le b\le q\le a\),
+\[
+ -b^\ell+\ell a^{\ell-1}b+(\ell-1)a^\ell\ge0.
+\]
+Thus \(u_\ell=\mathrm{Tr}(Q^\ell)/n\ge [1+3a^\ell+(n-4)(-q)^\ell]/n\).
+
+For two different nonadjacent-position collision events, discard incompatible pairs (a forced equality between adjacent positions). Otherwise charge the intersection to the collision with earlier later endpoint. If both have the same later endpoint, charge it to equality of their two earlier endpoints. This is itself an allowed collision. In either case the intersection has probability at most \(q\) times the probability of the charged collision, by revealing the final match. The exact counts of charged pairs grouped by gap \(2,3,4,5\) are \(20,10,3,0\), respectively. For transparency the executable certificate enumerates the ten pairs of positions and all 45 unordered pairs of collision events.
+Hence by Bonferroni the conditional distinct probability is at most
+\[
+ 1-\sum_{\ell=2}^{5}(6-\ell-q c_\ell)u_\ell,\quad
+ (c_2,c_3,c_4,c_5)=(20,10,3,0).
+\]
+All coefficients are nonnegative for \(n\ge12\). Multiply by \((1-2/n)^5\) and use the trace lower bounds. Subtract this upper bound from \((n)_6/n^6\); multiplying by \(243n^6\) gives
+\[
+ 1641n^5-37521n^4+230229n^3-569754n^2+515160n .
+\]
+At \(n=15+x\) this polynomial has coefficients in increasing order
+\(3189375,47671740,14520951,1671219,85554,1641\).
+All are positive, proving the result for \(n\ge15\).
+
+\paragraph{Two simultaneous return losses.}
+Write the qubit Bloch Gram matrix \(G\), with diagonal one, rank at most three, and \(G\mathbf{1}=0\). Then \(B=(J+G)/2\), \(L=n/2-1\) is its off-diagonal row sum, and \(B-J/2\succeq0\).
+Let \(Q_j=\sum_{a\ne b}B_{ab}^j\) (these scalar moments are distinct from the loop-free matrix \(Q\)).
+For a distinct path, the possible next vertex contributes total off-diagonal weight \(L\) less all previously visited vertices other than the current one. In particular the immediate-predecessor loss in \(S_{k+1}\) is at least
+\[
+ \frac{S_k^2}{(n-k+1)S_{k-1}},
+\]
+by weighted Cauchy--Schwarz first over the eligible final transitions of each length-\((k-1)\) prefix, then over prefixes. This is the first loss.
+
+The vertex two steps before the current vertex gives a separate second loss. For a distinct length-\((k-2)\) prefix ending at \(a\), with eligible remaining set \(U\), let \(v=(B_{au})_{u\in U}\), \(s=\sum v_u\). Summing over distinct continuations \(u,v'\) gives the triangle loss \(v^\top B_Uv-\sum v_u^2\ge s^2/2-\sum v_u^2\), since \(B_U-J/2\succeq0\). Jensen over prefixes gives a lower bound \(S_{k-1}^2/(2S_{k-2})-Z_k\), where \(Z_k\) is the weighted sum of the eligible squared one-step weights. All actual losses are nonnegative, so negative bounds can be replaced by zero.
+
+For \(k=4\), summing the prefix edge and excluding its starting vertex proves \(Z_4=LQ_2-Q_3\).
+For \(k=5\), write \(c_a=\sum_{b\ne a}B_{ab}^2\). The unrestricted row-square contribution weighted by distinct three-position prefixes is \(L^2Q_2-\sum_a c_a^2\). Subtract the last-predecessor term \(LQ_3-Q_4\), and subtract the other visited vertex's squared overlap. The latter is at least \(H^2/S_3\) by weighted Cauchy--Schwarz, where
+\[
+ H=\sum_{\substack{a,b,c\\\rm distinct}}B_{ab}B_{bc}B_{ca}
+   =\mathrm{Tr}(B^3)-n-3Q_2 .
+\]
+Since \(Q_4\le Q_3\) and \(\sum c_a^2\ge Q_2^2/n\), this proves
+\[
+ Z_5\le L^2Q_2-\frac{Q_2^2}{n}-(L-1)Q_3-\frac{H^2}{S_3}.
+\]
+The immediate and second returns are to different vertices on a distinct path; therefore their lower bounds may be added. We obtain
+\[
+ S_{k+1}\le L S_k-\frac{S_k^2}{(n-k+1)S_{k-1}}
+  -\max\{0,S_{k-1}^2/(2S_{k-2})-Z_k\},\quad k=4,5 .
+\]
+
+\paragraph{Moment enclosure.}
+Let \(F=\mathrm{Tr}(G^2)\in[n^2/3,n^2]\), \(F_3=\mathrm{Tr}(G^3)\), and \(M_3=\sum_{ij}G_{ij}^3\). The entrywise third power of \(G\) is a Gram matrix, so \(M_3\ge0\). For any real \(a\), the inequality \((1-x)(x+a)^2\ge0\) for \(x\in[-1,1]\), summed over all entries of \(G\), yields \(M_3\le(1-2a)F+n^2a^2\). Choosing \(a=F/n^2\) gives \(M_3\le F-F^2/n^2\).
+The three nonnegative eigenvalues of \(G\) (zero padding when needed) sum to \(n\). Hence
+\[
+ \frac{F^2}{n}\le F_3\le
+ \min\left(nF,\frac{n^3}{9}+\frac{5n}{3}(F-n^2/3)\right).
+\]
+The second upper bound follows by writing each eigenvalue as \(n/3+\eta_i\), with \(\sum\eta_i=0\), \(\sum\eta_i^2=F-n^2/3\), and \(\eta_i\le2n/3\). The exact identities are
+\[
+ Q_2=(n^2+F)/4-n,\quad Q_3=(n^2+3F+M_3)/8-n,
+ \quad \mathrm{Tr}(B^3)=(n^3+F_3)/8 .
+\]
+Also \(Q_3\ge Q_2^2/(nL)\) by Cauchy--Schwarz.
+Removing the two-step returns and closed three-step paths by inclusion-exclusion gives
+\[
+ S_2=nL,\quad S_3=nL^2-Q_2,\quad
+ S_4=nL^3+(3-2L)Q_2+Q_3-\mathrm{Tr}(B^3)+n .
+\]
+In the last formula, the two predecessor repeats each cost \(LQ_2\), the closing repeat costs \(\mathrm{Tr}((B-I)^3)\) (the trace of the cubed off-diagonal matrix), and their unique nonzero intersection costs \(Q_3\).
+
+For each of the seven lengths \(8\le n\le14\) split \([n^2/3,n^2]\) into 1,024 equal rational intervals. Enclose the above expressions with outward rational endpoints; use lower \(S_3\)/upper \(Z_4\) in the first triangle loss and lower \(S_4\)/upper \(S_3\)/upper \(Z_5\) in the second. When bounding \(L S_k-S_k^2/((n-k+1)S_{k-1})\) use upper \(S_{k-1}\) and maximize the concave quadratic over \(0\le S_k\le S_k^{\rm upper}\) (the chosen argument is the smaller of the endpoint and the vertex). All denominators are strictly positive on these intervals. The accompanying \texttt{verify\_small.js} uses only exact BigInt rational comparisons and certifies each of the 7,168 interval inequalities \(S_6<(n)_6/32\). This is a finite proof over the full continuous Gram scope, not sampling. A separate exact arithmetic regression checks the return-loss and prefix-square identities on 25 rational Bloch configurations (including odd lengths), 1,530,420 distinct partial words, and 400 assertions. For readability, rounding the certified maxima outward to integers gives
+\[
+\begin{array}{c|rrrrrrr}
+n&8&9&10&11&12&13&14\\
+\lceil \text{upper}\rceil&624&1739&4201&9100&18086&33547&58794\\
+(n)_6/32&630&1890&4725&10395&20790&38610&67567.5
+\end{array}
+\]
+The exact polynomial and interval certificates prove all required lengths.
+\end{proof}
+
+For dimension \(d\ge3\), the preceding projection loss criterion in this repository already covers order six for all admissible lengths; \(d=1\) is equality. The two qubit lengths six and seven remain open in this proof. The elementary collision estimate does not establish arbitrary orders at small redundancy.
+
+\paragraph{Scope and prior work.} Recht and R\'e (COLT 2012) introduced the noncommutative AM--GM sampling comparison and studied tight frames. Georgiev et al., \emph{Mathematical exploration and discovery at scale}, arXiv:2511.02864v3, Section 28, discuss the unsquared Duchi problem, which is distinct. Prior fifth-order and one-return projection arguments in this project are credited. The new contributions are the arbitrary-order explicit sufficient redundancy and strengthened sixth-order tight-frame domain using joint return loss and exact interval certification. Priority is provisional; no general unsquared or general PSD theorem, Lean formalization, or external acceptance is claimed. AI assistance was used in proof exploration and independent certificate preparation.
+\end{document}

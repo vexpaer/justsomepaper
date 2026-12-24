@@ -23,3 +23,6 @@ The December 18 ordered-profile theorem is a separate all-order restricted resul
 
 
 December 24: the [backtracking-loss theorem](backtracking-losses/paper.tex) is separate from the order-four ncSOS, local and spin-factor regimes. Recht–Ré (2012) Section 3.3 already used harmonic tight frames as fixed-order examples; Georgiev et al. arXiv:2511.02864v3 Section 28 records the unsquared-norm problem. Targeted searches for Duchi, squared Frobenius and tight projection/frame without-replacement bounds found no identical ratio recurrence or these higher-order sufficient ranges. This is scoped provisional novelty, not an exclusive first-priority claim or resolution of Problem 6.47. The proof uses ordinary trace order and Cauchy–Schwarz; exact integer replay is corroboration only.
+
+
+December 24: [order-six and large-redundancy supplement](order-six-tight-frames/paper.tex), scoped provisional novelty; see [its priority note](order-six-tight-frames/PRIORITY.md).

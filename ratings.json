@@ -519,7 +519,7 @@
         "history_attention": null,
         "method_innovation": null
       },
-      "basis": "Pending: exact complete Tate-grid functional rank, including all stationary torsion labels, their primitive basis, and moving horizontal poles. This does not repair the false printed numerical field bound. December 24 supplement: gcd–lcm inclusion–exclusion and simultaneous support–invariance flag basis evaluate all complete positive moving slope ranks; pairwise distribution identities generate the entire kernel, arbitrary incomplete grids admit a projected relation rank formula. 302 exact independent checks. Functional scope only, no repair of the false general inequality. December 24: complete unweighted integral saturation, arbitrary finite Smith torsion after omissions, sharp four-coordinate-factor threshold in prime line model. No new numerical field bound.",
+      "basis": "Pending: exact complete Tate-grid functional rank, including all stationary torsion labels, their primitive basis, and moving horizontal poles. This does not repair the false printed numerical field bound. December 24 supplement: gcd–lcm inclusion–exclusion and simultaneous support–invariance flag basis evaluate all complete positive moving slope ranks; pairwise distribution identities generate the entire kernel, arbitrary incomplete grids admit a projected relation rank formula. 302 exact independent checks. Functional scope only, no repair of the false general inequality. December 24: complete unweighted integral saturation, arbitrary finite Smith torsion after omissions, sharp four-coordinate-factor threshold in prime line model. No new numerical field bound. For one explicit real Legendre multisection, the exact functional Serre rank specializes simultaneously to every finite selection outside a countable exceptional set. Each open subinterval contains a computable Liouville parameter with these numerical ranks and transcendental j. This depends on the pinned earlier functional rank theorem plus standard countable analytic zero avoidance; it neither solves the general numerical inequality nor treats an arbitrary prescribed modulus.",
       "evidence": [
         "papers/varying-moduli-non-split-semi-elliptic/paper.tex",
         "papers/varying-moduli-non-split-semi-elliptic/verify_varying_non_split_semi_elliptic.py",
@@ -535,9 +535,12 @@
         "papers/varying-moduli-non-split-semi-elliptic/complete-moving-tate-rank/verify.js",
         "papers/varying-moduli-non-split-semi-elliptic/integral-tate-grid-torsion/paper.tex",
         "papers/varying-moduli-non-split-semi-elliptic/integral-tate-grid-torsion/verify.js",
-        "papers/varying-moduli-non-split-semi-elliptic/integral-tate-grid-torsion/PRIORITY.md"
+        "papers/varying-moduli-non-split-semi-elliptic/integral-tate-grid-torsion/PRIORITY.md",
+        "papers/varying-moduli-non-split-semi-elliptic/numerical-serre-specialization/paper.tex",
+        "papers/varying-moduli-non-split-semi-elliptic/numerical-serre-specialization/verify.js",
+        "papers/varying-moduli-non-split-semi-elliptic/numerical-serre-specialization/PRIORITY.md"
       ],
-      "assessment_scope": "Reassessed corrected scoped functional-rank theorem separately; full project remains Pending because headline numerical field inequality is still false. No numerical specialization or Lean; new exact incidence theorem does not assert global priority. Integral incidence results separately verified, not an integral transcendence claim.",
+      "assessment_scope": "Pending because the printed general numerical field inequality remains false. The functional, integral and generic numerical specialization results are scoped independently; no prescribed-modulus claim, global priority claim or Lean formalization.",
       "gate_checks": {
         "A": null,
         "E": null,

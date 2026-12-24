@@ -8999,7 +8999,9 @@
         "papers/jordan-observable-algebras-albert-asymptotic-rank/crossed-zero-lift.tex",
         "papers/jordan-observable-algebras-albert-asymptotic-rank/verify_crossed_zero.py",
         "papers/jordan-observable-algebras-albert-asymptotic-rank/same-side-mixed-trace.md",
-        "papers/jordan-observable-algebras-albert-asymptotic-rank/verify_same_side_mixed.js"
+        "papers/jordan-observable-algebras-albert-asymptotic-rank/verify_same_side_mixed.js",
+        "papers/jordan-observable-algebras-albert-asymptotic-rank/same-side-mixed-trace.tex",
+        "papers/jordan-observable-algebras-albert-asymptotic-rank/same-side-mixed-trace.pdf"
       ]
     },
     "papers/exceptional-lie-algebras-asymptotic-rank": {

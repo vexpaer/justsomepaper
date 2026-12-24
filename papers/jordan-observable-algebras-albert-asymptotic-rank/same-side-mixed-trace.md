@@ -4,9 +4,9 @@
 
 **Theorem.** Let $U_a(A,S,T)=\operatorname{tr}(AST)$ for arbitrary $a$-square $A$ and symmetric $S,T$, and let $V_a$ be the analogous tensor for two skew-symmetric matrices, over $\mathbb C$. Both have asymptotic rank strictly above $a^2$ for every integer $a\ge 35$. At $a=35$ each rank is greater than $1230$, versus largest flattening dimension $1225$. At the common spectral point used below,
 
-$
+$$
 \liminf_{a\to\infty}a^{-9/4}\min\{\phi_0(U_a),\phi_0(V_a)\}>0.4147.
-$
+$$
 
 This improves the preceding range $a\ge46$ and coefficient $0.3841$; it does not determine either exact rank or a general tensor exponent.
 
@@ -16,26 +16,26 @@ Use a normalized third-order spectral point $\phi_0$ with three pair-label price
 
 Write $m_a=\min\{\phi_0(U_a),\phi_0(V_a)\}$. Let $b_j$ be the minimum of $\phi_0$ on either sign of the symmetric/exterior product tensor $B_j^\pm$ and over all six leg permutations. By the [previous recursive product bound](recursive-mixed-trace.tex), $b_2\ge 2^{3/4}$, $b_3\ge3\,2^{1/12}$, and
 
-$
+$$
 \liminf_{j\to\infty}b_j^2/j^3\ge2^{-625/483}>4078/10000
-$
+$$
 
 by the refined entropy choice in the [zero-grade companion](zero-grade-mixed.tex).
 
 We use the tight-block lift (Strassen's tight-support asymptotic subrank theorem, applied to scalar block support as in the preceding companion): if all nonzero block grades sum to zero, their joint distribution has marginal entropies $H_i$, and the marginals uniquely determine the joint distribution $P$, then
 
-$
+$$
 \phi_0(T)\ge 2^{\min_i H_i}\prod_\xi \phi_0(T_\xi)^{P(\xi)} .
-$
+$$
 
 Indeed, for rational masses restrict a high tensor power to the marginal type classes. The support obtained by encoding sequences of block grades in a sufficiently large base is tight; a uniform joint type gives uniform marginals over their respective classes. The tight-support theorem gives the smallest marginal type-class exponential cardinality worth of an induced matching, and the selected block products all have the same geometric-mean value because the joint frequency is fixed. This yields a direct sum of blocks in that power; apply additivity, multiplicativity and monotonicity. General limiting probabilities follow by continuity of the right side. This is an evaluation at one common spectral point.
 
 For exact finite recurrence, choose $j=d+e$, $d,e\ge2$, and masses $p,q,r,r$ on the two diagonal and two crossing product blocks, $p+q+2r=1$. The diagonal blocks are $B_d^\pm,B_e^\pm$; each crossing block has value $(de)^{3/4}$. Input marginals are $(p+r,q+r)$ and output is $(p,2r,q)$, and their entries fix the four masses uniquely. Therefore
 
-$
+$$
 b_j\ge 2^{\min(H(p+r,q+r), H(p,2r,q))}
  b_d^p b_e^q(de)^{3r/2}. \tag{1}
-$
+$$
 
 Here and below $H$ is base-two entropy and a zero mass contributes zero.
 
@@ -58,10 +58,10 @@ Give the four blocks in the displayed order masses $p,w/2,w/2,z$, where $p,w,z\g
 
 Consequently the unequal recursive split gives
 
-$
+$$
 m_a\ge 2^H m_e^p (b_e d^{3/4})^w(e^2d)^{3z/4},\qquad
 H=\min\{H(w/2,w/2,1-w),H(p+w/2,1-p-w/2)\}. \tag{2}
-$
+$$
 
 This is the new inequality. The prior zero-grade proof purposely used no all-equal block; (2) instead retains just the larger one while preserving the singleton fiber. No symmetry of the value of arbitrary tensors under leg permutations is used.
 
@@ -71,10 +71,10 @@ We start with $m_2\ge1$, since each tensor is nonzero, and $m_3\ge3$: restrict b
 
 For $a=4,5,6$ use the preceding zero-grade lift, based on the repeated-$d$, repeated-$e$, and crossed blocks with total masses $\alpha,\beta,v$, $\alpha+\beta+v=1$. Its certified lower value is
 
-$
+$$
 2^{H'}(b_d e^{3/4})^\alpha(b_e d^{3/4})^\beta(e^2d)^{3v/4},
 \quad H'=\min\{H(u,u,v),H(\alpha/2,\beta/2,1-u)\},\quad u=(\alpha+\beta)/2.
-$
+$$
 
 The all-equal blocks are excluded by the earlier marginal identity; this formula is independently proved in the linked companion. For $7\le a\le45$ apply (2), using the rational parameters in the verifier. No asymptotic or numerical extrapolation is needed.
 
@@ -100,18 +100,18 @@ Every value for $35\le a\le45$ exceeds $a^2$. For $a\ge46$ the [prior nested cro
 
 Let $L=\liminf m_a/a^{9/4}$, positive by the preceding crossed-zero theorem. If it is infinite, there is nothing to prove. Otherwise use $d=\lfloor\lambda a\rfloor,\ e=a-d,\ p=552/1000,\ w=203/1000,\ z=245/1000,\ \lambda=56/375=(1-p)/3$. Both parts tend to infinity. Dividing (2) by $a^{9/4}$ and taking the liminf gives
 
-$
+$$
 L\ge 2^H(4078/10000)^{w/2}\lambda^{3(1-p)/4}(1-\lambda)^{3/2+3p/4}L^p.
-$
+$$
 
 For rigor, first use $m_e/e^{9/4}\ge L-\epsilon>0$ eventually and the strict product-liminf lower bound, then let $\epsilon\downarrow0$. The positive limit $L$ cancels to give $L^{1-p}$ bounded below by the explicit other factors.
 
 With $M=4000$, the two entropy numerator vectors are $(406,406,3188)$ and $(2614,1386)$. If $D_H$ is the larger of their integer entropy denominators, the exact comparison
 
-$
+$$
 M^M 4078^{406}56^{1344}319^{7656}10000^{1792}
 >D_H\,10000^{406}375^{9000}4147^{1792}
-$
+$$
 
 establishes $L>4147/10000$. All comparison exponents are integers; this is the announced strict improvement.
 

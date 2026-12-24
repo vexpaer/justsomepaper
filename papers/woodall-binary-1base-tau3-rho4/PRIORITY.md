@@ -21,3 +21,7 @@ The near-regular excluded-minor theorem of [Hall–Mayhew–van Zwam](https://ar
 
 ## R356 priority
 [ACZ 2023](https://arxiv.org/abs/2202.00392), §8.2 asks when disjoint rounded-factor witnesses exist. [Eriksson Dec 6](https://airr.science/papers/ARR-2026-2X9SNW6SCQ801TVZ/) and [follow-up](https://airr.science/papers/ARR-2026-6ZHQCDBY409NXRZ7/versions/v1/) already show prescribed full color infeasibility in multiple regimes; no first-priority claim for that statement. The new result is a pairwise impossibility construction for every τ≥3 including M1 partitions, and its conditional and fractional extensions, while the same digraphs pack τ dijoins. Scoped search did not locate earlier equivalent all-τ every-pair witnesses. Revised proof avoids the full characterization claim; all-τ M0 single-cut threshold proven, M1 single-cut examples verified 4–30 only. Hakimi orientation criterion credited. No Lean or editorial validation.
+
+
+## R368 follow-up
+[Corrected non-twin boundary criteria](non-twin-boundary-deficits/PRIORITY.md) credit Frank's discrete separation and known weighted classes. Exact normalized deficit-envelope feasibility and two-vertex/common-terminal reductions, conditional recombination. No unsupported theta-spine closure or general weighted Woodall claim.

@@ -1,6 +1,6 @@
 # Woodall's conjecture at τ=3, ρ=4 for binary 1-base matroids
 
-**Ximing Wang** · [Manuscript PDF](woodall_tau3_rho4_binary_consolidated_rev3.pdf) · [TeX](woodall_tau3_rho4_binary_consolidated_rev3.tex) · [provisional O.W.L. E / 85](RATING.md).
+**Ximing Wang** · [Manuscript PDF](woodall_tau3_rho4_binary_consolidated_rev3.pdf) · [TeX](woodall_tau3_rho4_binary_consolidated_rev3.tex) · [provisional O.W.L. E / 87](RATING.md).
 
 **Scope.** A sink-regular (3,4)-bipartite digraph with minimum dicut 3, discrepancy 4, and a binary 1-base matroid has three disjoint dijoins. Separately, the proof excludes every rank-four, 12-element, three-base-partitionable candidate for this 1-base matroid that has a contraction whose simplification is the Fano matroid, without a representability assumption. General Woodall and general nonbinary (τ,ρ)=(3,4) remain open.
 
@@ -69,3 +69,7 @@ All 1-base matroids under the ACZ sink-regular hypotheses lie in the stated latt
 ## General oriented unicyclic packing and twin-boundary gluing (R366)
 
 [PDF](oriented-unicyclic-block-packing/paper.pdf) · [TeX](oriented-unicyclic-block-packing/paper.tex) · [independent audit](oriented-unicyclic-block-packing/audit.py) · [prior work](oriented-unicyclic-block-packing/PRIORITY.md). R366 corrected: all nonnegative integer weights on complete independent-block substitutions of oriented unicyclic skeletons with incoming trees at cycle sources and outgoing trees at cycle sinks admit weighted dijoin packing at the minimum dicut weight. Capped long-hop network and two-sided dual telescope validated; recursive closure requires a genuine sink/source twin-boundary separation order, including non-tight complete bipartite bridges. H1-only dummy augmentation is false (exact five-vertex example), corrected. Original 502 packings, 1,340 dijoins, 166 dual-level checks; independent 25,000 trial generator checked 12,841 full packings, with exhaustive cuts for small graphs. General Woodall remains open; not a solution of the false general weighted conjecture. Lean pending.
+
+## Exact non-twin boundary deficit criterion (corrected R368)
+
+[PDF](non-twin-boundary-deficits/paper.pdf) · [TeX](non-twin-boundary-deficits/paper.tex) · [independent replay](non-twin-boundary-deficits/verify_independent.py) · [priority](non-twin-boundary-deficits/PRIORITY.md). A normalized positive-intersecting partition-envelope proof characterizes common integral dummy-star capacities, with unconditional weakly connected two-vertex feasibility and independent common-terminal monotonicity characterization. Every given pair of augmented-side packings recombines; R367 is held and not assumed. Explicit counterexample to pre-normalization supermodularity. 2,506 exhaustive direct comparisons and 1,359,754 envelope assertions, plus original verifier pass. No general Woodall theorem, no Lean.

@@ -1,0 +1,107 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,hyperref}
+\hypersetup{pdfauthor={Ximing Wang},hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{An Exact Boundary-Deficit Criterion for Single-Dummy-Star Dijoin Gluing}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 24, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We characterize precisely when a non-twin directed separator admits a common integral dummy-star capacity preserving minimum dicut weight. A normalized positive-intersecting uncrossing argument turns the boundary deficits into supermodular partition envelopes, to which Frank's discrete separation theorem applies. Every pair of packings of the resulting augmented sides recombines. Weak connectivity suffices for a two-vertex boundary, and an explicit monotonicity test suffices and is necessary under common-terminal reachability and an independent boundary. The characterization is a reduction, not a proof of general Woodall packing or the false unrestricted weighted conjecture. Lean pending.
+\end{abstract}
+
+\section{Definitions}
+Let $D=D_1\cup_B D_2$ be a finite directed separator decomposition, with arc-disjoint sides, shared nonempty vertex set $B$, no arc leaving $B$ in $D_1$ and no arc entering $B$ in $D_2$ (arcs internal to $B$ are allowed). Nonnegative integer arc capacities are denoted by $w$; zero-capacity arcs are retained structurally. A dicut is a nonempty outgoing arc set of an ideal, i.e. a vertex subset with no incoming arc. Assume the minimum weight $\tau$ of such cuts in $D$ is positive and finite. A $\tau$-packing is a list of $\tau$ dijoins obeying the given arc capacities.
+For $i=1,2$, set
+\[
+ f_i(S)=\min\{w(\delta^+_{D_i}(U)): U\text{ ideal in }D_i,\ U\cap B=S\}.
+\]
+Empty cut sets are allowed in this auxiliary definition; use $+\infty$ for unrealizable $S$. In particular $f_i(\emptyset)=f_i(B)=0$. Both functions are submodular on their lattice domains: union and intersection of any two realizing ideals are ideals, with submodular outgoing cut weight. Any genuine nonempty side dicut with boundary intersection empty or full has weight at least $\tau$, by extending its shore by the whole other side in the full case, or keeping it in the empty case.
+
+For nonnegative integral $c$ on $B$, $c(B)=\tau$, add a dummy sink to $D_1$ with arcs of capacities $c_u$ from $u$, and a dummy source to $D_2$ with arcs of capacities $c_u$ to $u$. Retain dummy arcs of zero capacity. Call the augmented sides $D_i^+(c)$.
+\begin{lemma}
+Both augmented minimum dicut weights are $\tau$ if and only if
+\[
+  \tau-f_1(S)\le c(S)\le f_2(S)\qquad(\emptyset\ne S\subsetneq B).
+ \tag{1}
+\]
+\end{lemma}
+\begin{proof}
+The whole first side is a cut of weight $\tau$, as is the singleton dummy source in the second. An ideal containing the first dummy sink contains every boundary vertex, hence any nonempty remaining cut is a pure-side cut of weight at least $\tau$. An ideal without the sink has cut weight $w(\delta^+_{D_1}(U))+c(S)$; when $S=\emptyset$ the pure-side bound applies, when $S=B$ the dummy cut sum applies, and otherwise the lower bound in (1) is exact. Reverse the argument for the second side. The proof handles unrealizable $S$ by the infinite convention.
+\end{proof}
+
+\section{Normalized partition envelopes}
+Set $p_1(S)=\max(0,\tau-f_1(S))$, $p_2(S)=\max(0,\tau-f_2(B\setminus S))$ for nonempty proper $S$, and set $p_i(\emptyset)=p_i(B)=0$. Define
+\[
+ H_i(S)=\max_{\mathcal P\text{ partition of }S}\sum_{A\in\mathcal P}p_i(A),\quad H_i(\emptyset)=0.
+\]
+Since the functions are nonnegative the same maximum is obtained over pairwise disjoint subfamilies of subsets of $S$. This equivalence permits the removal of zero-weight parts.
+
+\begin{lemma}[Positive-intersecting uncrossing]
+If $H_i(B)\le\tau$, then $h_i(S)=H_i(S)$ for $S\subsetneq B$ and $h_i(B)=\tau$ is integer-valued, monotone and fully supermodular.
+\end{lemma}
+\begin{proof}
+Normalize the underlying $p_i$ at the full set to $\tau$, writing $p_i'$. For two intersecting sets with positive $p_i'$ values,
+\[
+ p_i'(A)+p_i'(C)\le p_i'(A\cup C)+p_i'(A\cap C).
+\]
+For proper sets with positive value, the two underlying cut minima are finite; union and intersection preserve feasibility. Apply boundary submodularity (for $i=2$, complement swaps union and intersection), then clamp negative deficits to zero and use the full-set value $\tau$ when appropriate. If nested, equality is immediate. The partition envelope of $p_i'$ agrees with $h_i$ at every set, because only a partition of $B$ into the single full set can use the new value; the old $H_i(B)\le\tau$.
+
+To prove supermodularity, choose optimal disjoint positive-block families inside sets $S,T$. Pool them as a multiset, with element multiplicity at most two and double coverage possible only in $S\cap T$. Among all multisets satisfying these same coverage bounds and having total value at least $h_i(S)+h_i(T)$, maximize $\sum_{A\in\mathcal F}3^{|A|}$. This finite maximum exists. If two positive blocks intersect and neither contains the other, replace them by their union and intersection, retaining even a zero-value new block in the potential maximization. The coverage bounds persist, total value does not decrease, and the potential strictly increases since $3^{|A\cup C|}>3^{|A|}+3^{|C|}$. The optimization permits nonempty blocks of zero value, but only positive blocks need to be uncrossed. After maximizing, discard all zero blocks. The remaining multiset is laminar, with nesting depth at most two and repeated blocks counted twice. Its maximal copies form a disjoint family in $S\cup T$; all remaining copies are disjoint in $S\cap T$. The total value is at most $h_i(S\cup T)+h_i(S\cap T)$, proving the result. Monotonicity follows from the disjoint-family definition.
+\end{proof}
+
+Without normalization the envelope need not be supermodular. For example, on boundary $B=\{0,1,2,3\}$, let first-side arcs (tail,head,weight) be $(4,0,5),(4,2,0),(4,3,0),(5,0,2),(5,1,1),(5,2,8)$, and second-side arcs $(0,6,2),(1,6,4),(1,7,7),(2,6,3),(2,7,2),(3,6,1)$. Then $\tau=5$, $H_2(14)=3,H_2(7)=4,H_2(6)=2,H_2(15)=4$, where numbers denote binary subsets. Thus $7>6$ violates supermodularity before raising the full-set value. The independent verifier reproduces this example.
+
+\begin{theorem}[Exact integral capacity characterization]
+A common integral nonnegative dummy-star capacity with total $\tau$ preserving both side minima exists if and only if
+\[
+ H_1(S)+H_2(B\setminus S)\le\tau\qquad(S\subseteq B).
+ \tag{2}
+\]
+When it exists, every pair of $\tau$-packings of the augmented sides can be recombined into a $\tau$-packing of $D$.
+\end{theorem}
+\begin{proof}
+Nonnegative additivity makes (1) equivalent to $c(S)\ge p_1(S), c(S)\ge p_2(S)$ for all proper subsets, which is equivalent to the same lower inequalities for the partition envelopes. Necessity of (2) follows by summing complementary sets. Conversely (2) ensures $H_i(B)\le\tau$. Normalize to $h_i$ just proved supermodular: the complementary inequalities persist, now with equality at both endpoints. Thus $h_1$ is integer supermodular and $g(S)=\tau-h_2(B\setminus S)$ integer submodular with $h_1\le g$, $h_1(\emptyset)=g(\emptyset)=0$ and $h_1(B)=g(B)=\tau$. Frank's integral discrete separation theorem \cite{frank} yields an integer modular $c$ between them. Singleton lower bounds give $c_u\ge0$, and the full-set equality gives $c(B)=\tau$. The lower inequalities yield (1).
+
+Each of the $\tau$ dijoins on the first side crosses the dummy-star cut. Thus it takes exactly one dummy arc, with each $u$ used exactly $c_u$ times. Likewise on the second side. Pair the lists by the common boundary endpoint $u$, discard dummy arcs, and unite real arcs. For a global dicut with shore $U$, if the matched $u$ lies outside $S=U\cap B$, use the first-side shore without its dummy sink: the chosen dummy arc does not cross; hence the first dijoin crosses a real arc unless that cut is empty. In the empty case $S=\emptyset$ and the second side has a genuine pure dicut, which the second dijoin crosses. If $u\in S$, apply the arc-reversed argument on the second side with the dummy source in its shore. The exceptional empty cut has $S=B$ and the first side has a nonempty pure dicut after including its sink. Real arc capacities are preserved.
+\end{proof}
+Criterion (2) is effectively testable by subset partition dynamic programming (at most $O(3^{|B|})$ arithmetic operations after evaluating $f_i$). No general strongly polynomial construction is asserted here. Pairing is linear in the explicit lists and boundary size, including the real-arc output.
+
+\section{Two-vertex boundary and common terminals}
+\begin{theorem}
+If $B=\{u,v\}$ and both sides are weakly connected, (1) always admits the integral solution
+\[
+ c_u=\max(0,\tau-f_1(\{u\}),\tau-f_2(\{v\})),\quad c_v=\tau-c_u.
+\]
+\end{theorem}
+\begin{proof}
+For finite minimizing ideals in the first side with boundary intersections $\{u\},\{v\}$, their union has full boundary and their intersection has empty boundary. If their union is proper it is a genuine nonempty cut by weak connectivity. If their union is full, their intersection is nonempty by weak connectivity: otherwise the two disjoint ideals would be disconnected. In the latter case the intersection is proper and is a genuine nonempty cut. In either case submodularity gives $f_1(u)+f_1(v)\ge\tau$; the same holds in side two. Also $f_1(S)+f_2(S)\ge\tau$ for either singleton if both finite, because the union of the minimizing ideals makes a proper global ideal with a nonempty cut by connectivity. These four inequalities give exactly the claimed lower and upper bounds in (1). Infinities correspond to absent constraints. The four min-cut evaluations can be done strongly polynomially: force boundary membership by terminals and forbid incoming arcs using a reverse arc with capacity exceeding the sum of original capacities.
+\end{proof}
+
+\begin{theorem}
+Suppose $B$ is independent in both sides, and there exists a vertex outside $B$ in $D_1$ reaching every boundary vertex, and a vertex outside $B$ in $D_2$ reached from every boundary vertex. Then a nonnegative integral capacity vector exists if and only if
+\[
+ f_1(S')+f_2(S)\ge\tau
+ \quad(\emptyset\ne S'\subseteq S\subsetneq B).
+ \tag{3}
+\]
+\end{theorem}
+\begin{proof}
+The independent boundary ensures all subsets are realizable. Let $g_1(S)=\tau-f_1(S)$ and $g_2(S)=\tau-f_2(B\setminus S)$ on nonempty sets, with empty value zero and full value $\tau$. They are fully supermodular: intersecting nonempty sets follow by ordinary submodularity. For disjoint nonempty sets, the two first-side minimizing ideals contain the common source, so their intersection has empty boundary but a genuine outgoing cut along a path from that vertex to the boundary. Its weight is at least $\tau$, yielding the needed extra $\tau$ in the supermodular inequality. Reverse arcs for $g_2$. For every disjoint family of positive proper subsets, sum of $p_i$ equals sum of $g_i$ and is at most $g_i$ of the union, hence at most $\tau$. Thus $H_i(B)\le\tau$.
+
+Necessity of (3) follows from nonnegative $c(S')\le c(S)$ in (1). Conversely, for partitions of $S$ and $B\setminus S$ discard zero-deficit parts; let their unions be $S',T'$. If either union is empty, the total is at most $\tau$ as above. Otherwise $S'\subseteq B\setminus T'$ and both sets in (3) are proper nonempty. Supermodularity bounds the sum of the deficits by $g_1(S')+g_2(T')\le\tau$ using (3). Maximizing over partitions proves (2).
+\end{proof}
+
+\section{Scope and verification}
+The reductions are unconditional in their specified graph classes, but the packing consequence is conditional on existence of both augmented-side packings. Recursive gluing is justified only along an explicit finite decomposition whose actual augmented leaves are in independently verified classes. We do not invoke the unverified general theta-spine packing claim or H1-only gluing. R368's initial blanket supermodularity claim before full-set normalization is false; the above uncrossing repairs it. The original verifier passed 1,000 exact feasibility tests, 394 weak-connectivity tests, 452 common-terminal tests, 300 recombinations and four witnesses (with arc reversal). The independent replay passes 2,506 exhaustive direct capacity comparisons (1,456 with internal boundary arcs), 1,359,754 exact envelope assertions, and the explicit counterexample. Neither test is a substitute for the analytic proof. Prior one-vertex reductions and known packing classes are credited; no unrestricted weighted claim.
+
+\begin{thebibliography}{9}
+\bibitem{frank} A. Frank, An algorithm for submodular functions on graphs, Annals of Discrete Mathematics 16 (1982), 97--120, \href{https://doi.org/10.1016/S0304-0208(08)72446-0}{DOI:10.1016/S0304-0208(08)72446-0}.
+\bibitem{acz} A. Abdi, G. Cornu\'ejols, and M. Zlatin, On packing dijoins in digraphs and weighted digraphs, \href{https://arxiv.org/abs/2202.00392}{arXiv:2202.00392}.
+\bibitem{lw} O. Lee and Y. Wakabayashi, Note on a min-max conjecture of Woodall, \href{https://doi.org/10.1002/jgt.1022}{DOI:10.1002/jgt.1022}.
+\bibitem{woodall} D. R. Woodall, Menger and K\"onig systems, Theory and Applications of Graphs (1978), 620--635.
+\end{thebibliography}
+\end{document}

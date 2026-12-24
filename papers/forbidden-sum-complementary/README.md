@@ -54,3 +54,7 @@ The known mathematical third conjecture of [A394576](https://oeis.org/A394576), 
 ## December 24: A394676 long-run scope and chronology
 
 The [long-run audit](A394676-LONG-RUN-AUDIT.md) supplies the explicit exhaustiveness deduction from the original Lean zero-set and maximality lemmas, records the unchanged November 28 source blob and credits Sardesai's December 14 independent proof. The [greedy replay](verify_long_runs.py) checks 2,800,000 indices and 46 complete long runs. No new compiled Lean declaration or OEIS acceptance is claimed.
+
+## Exact A394676 data extension (December 25, 2026)
+
+The [row data](a394676_data.txt) provide 10,000 terms at the original one-based indices (the public [OEIS b-file](https://oeis.org/A394676/b394676.txt) contains 80 terms). The [verifier](verify_a394676_data.py) independently computes the terms by forbidden-sum rejection and by binary rank selection on the sorted complementary sums. All 10,000 terms agree across the two algorithms and all 80 published terms match. The exact complementary partition through 12,499, the envelope, and the four complete long runs in this prefix are checked. Run `python verify_a394676_data.py b394676.txt` with the original public b-file. This is reproducibility data for the existing sequence, not a new sequence or submission; original OEIS authorship and Sardesai's independent proof are credited above. The pending OEIS revision is not duplicated.

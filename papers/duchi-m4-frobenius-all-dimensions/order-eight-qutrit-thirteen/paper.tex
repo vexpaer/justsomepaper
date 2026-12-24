@@ -1,0 +1,86 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.84in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={Ximing Wang}]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newcommand{\tr}{\operatorname{tr}}
+\title{Eighth-Order Qutrit Tight-Frame Sampling at Length Thirteen: A Traceless Covariance Restriction and Row-Cubic Envelopes}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the eighth-order squared-Frobenius sampling comparison for every complex unit-norm tight frame in dimension three with 13 vectors. A traceless Hermitian covariance identity bounds each spectral deviation by $\sqrt{27/40}$ times the Frobenius deviation, stronger than the general eight-eigenvalue variance bound. Exact capped row-cubic optimization gives tighter crossing-collision pair bounds. Spectral coupling bounds on return probabilities and signed moment intervals reduce the remaining comparison to 62 rational boxes and 54,374 integer partition inequalities. With the earlier results, dimension-three lengths 8,9 and all lengths at least 13 now hold. The general arbitrary-PSD or unsquared comparison is not asserted.
+\end{abstract}
+
+\begin{theorem}
+For any 13 unit vectors $u_i\in\mathbb C^3$ satisfying $\sum_i u_i u_i^*=(13/3)I$, put $B_{ij}=|\langle u_i,u_j\rangle|^2$. Then
+\[
+ \sum_{i_1,\ldots,i_8\ \mathrm{distinct}}\prod_{j=1}^7 B_{i_j i_{j+1}}
+ \le (13)_8/3^7.
+\]
+\end{theorem}
+Use the notation of \cite{short}: $L=n/3-1$, $q=1/L$, $Q=(B-I)/L$, $\mu_l=\tr(Q^l)/n$, $n=13$. The stationary $Q$-word already avoids adjacent repeats. The target nonadjacent collision probability is $1-(n)_8/[n(n-3)^7]$. We retain the preceding graph estimates and 877 admissible equality partitions. Its eight nonconstant, nonfixed spectral values $r_j$ have mean $a=(n-12)/(4(n-3))$, variance sum $F=\sum(r_j-a)^2$, $T=\sqrt{7F/8}$ and $R=\max r_j$.
+
+\section{A genuinely qutrit covariance restriction}
+Put $P_i=u_i u_i^*$ and $A_i=P_i-I/3$. View traceless Hermitian matrices as an eight-dimensional real Hilbert space with trace inner product. The covariance $S=\sum_i|A_i\rangle\langle A_i|$ has eigenvalues $\lambda_j=1+Lr_j$ because its Gram matrix is $B-J/3$ on the orthogonal complement of the constant vector, with zeros padded to dimension eight. Its mean eigenvalue is $n/12$. Let $E_j$ be an orthonormal eigenbasis and $\Delta_j=\lambda_j-n/12$. Since
+\[
+ A_i^2=\tfrac13 A_i+\tfrac29 I,\qquad \sum_i A_i=0,
+\]
+we obtain $\sum_j\lambda_j E_j^2=2n I/9$. Also $\sum_j E_j^2=8I/3$ by unitary invariance of the orthonormal-basis sum and taking traces. Thus $\sum_j\Delta_j=0$ and $\sum_j\Delta_j E_j^2=0$.
+
+For any fixed $k$, put $H=E_k^2-I/3$ and $c_j=\tr(H E_j^2)$. A traceless Hermitian $3\times3$ matrix with trace-square one satisfies $\tr E_k^4=1/2$ (Newton identities, or expand its three eigenvalues summing to zero). Hence $\tr H^2=1/6$ and $c_k=1/6$. The vector $c$ sums to zero and is orthogonal to $\Delta$. The real self-adjoint operator on traceless Hermitians
+\[
+ \mathcal L_H(X)=\mathrm{proj}_{\tr=0}\bigl((HX+XH)/2\bigr)
+\]
+has diagonal $c_j$ in the eigenbasis. Diagonalize $H$ with eigenvalues $h_i$ of sum zero. On the six off-diagonal real Hermitian basis vectors the eigenvalues of this operator are $(h_i+h_j)/2=-h_k/2$, each twice; their squared sum is $\frac12\tr H^2$. On the traceless diagonal two-space its squared Hilbert--Schmidt norm is
+$\tr(P\operatorname{diag}(h)P\operatorname{diag}(h)P)=\frac13\tr H^2$, where $P=I-J/3$. Thus
+\[
+ \sum_j c_j^2\le\|\mathcal L_H\|_{HS}^2=\tfrac56\tr H^2=5/36.
+\]
+Removing the constant and $c$ directions from the coordinate vector $e_k$, Cauchy--Schwarz yields
+\[
+ \Delta_k^2\le\left(1-\frac18-\frac{c_k^2}{\|c\|^2}\right)\sum_j\Delta_j^2
+ \le\frac{27}{40}\sum_j\Delta_j^2.
+\]
+Dividing by $L^2$, we have $|r_j-a|\le\sqrt{27/35}\,T$. We use the rational upper factor $879/1000$ (its square is strictly larger than $27/35$). This uses the rank-one qutrit identity and is not merely an inequality for arbitrary rank-nine Gram matrices.
+
+\section{Refined moments and diagonal couplings}
+Partition $[0,2]\times[a,1]$ for $(T,R)$ as in \cite{short}, now additionally cut by the qutrit bound. If $R$ is removed, the seven remaining values have mean $(8a-R)/7$ and variance sum $(8/7)(T^2-(R-a)^2)$. By Cauchy--Schwarz their individual deviations from that mean are at most
+$\sqrt{48(T^2-(R-a)^2)/49}$. Use the lower endpoint of $R$ and upper endpoint of $T$ and outward rational square root to bound all seven simultaneously. A box with an empty remaining-value interval is impossible. The former divided-difference and moment formulas \cite{short} apply on the resulting tighter supports. For odd-power lower moments use the chord on an all-negative interval (concavity) or the endpoint-checked tangent otherwise; use the lower possible mean for the seven remaining values. For upper moments use $\sum r_j^2\le8(a^2+T_+^2/7)$ times the maximum absolute eigenvalue power $l-2$ for even $l$, or maximum positive eigenvalue power for odd $l$. Splitting off $R$ similarly bounds the seven remaining moments by their smaller support and second-moment upper sum; their individual power upper and negative-interval concavity give additional valid estimates. Combine these with the fixed eigenvalue contributions and $0\le\mu_l\le1$, producing exact intervals $v_l\le\mu_l\le u_l$.
+
+We add a diagonal-pair upper option using the previous exact local mass identity. Write $C_0=q(1-1/n)-1/n$ and $f_l(r)=1/n+(n-1)(-q)^l/n+C_0\phi_l(r)$ with $\phi_l(r)=(r^l-(-q)^l)/(r+q)$ interpreted polynomially. With probabilities $p_{ij}=w_{ij}(r_j+q)/C_0$, the local return is $d_l(i)=\sum_j p_{ij} f_l(r_j)$. The marginal distribution for uniform $i$ is $\pi_j=(r_j+q)/(n C_0)$, because the coordinate masses in each spectral eigenvector sum to one. For a diagonal pair separated by $s$ steps, $n^{-1}d_l^\top Q^s d_g$ is therefore an expectation of $f_l(R_1)f_g(R_2)$ with both spectral marginals $\pi$. When $l=g$, Cauchy--Schwarz bounds it by $\sum_j\pi_j f_l(r_j)^2$. When $l,g$ are both even they are increasing functions of $r$: the rearrangement inequality for couplings (swap two out-of-order masses) gives the upper $\sum_j\pi_j f_l(r_j)f_g(r_j)$. Expanding this polynomial sum is affine in the actual $\mu_l$, since $\sum_j r_j^k=n\mu_k-1-(n-9)(-q)^k$ for $k\ge2$, with the zeroth and first moments known. All retained pair options have degree at most seven.
+
+\section{Exact row-cubic optimization for crossing pairs}
+For a row length $m$, cap $p>0$ with $mp\ge1$ and slope $A>0$, compute the exact finite maximum
+\[
+ K(m,p,A)=\max_{0\le x_i\le p,\ \sum_i x_i=1}
+       \sum_i(x_i^3-Ax_i^2).
+\]
+It is rational for rational inputs. At a maximizer the nonboundary positive coordinates all satisfy a common derivative $3x^2-2Ax$, so there are at most two distinct interior values $u,v$. If there are two, $u+v=2A/3$. Enumerate the count $k$ of cap coordinates, count $p_1$ of the first interior value and count $p_2$ of the second, the remaining coordinates being zero. With one interior value its mass equation determines it. With two and $p_1\ne p_2$, the two linear equations determine the values; if $p_1=p_2$ the mass equation must agree with their fixed sum and the objective $g(u)+g(v)$ is constant, so their midpoint suffices. Include the all-boundary cases. Evaluate all feasible candidates; any actual maximizer is included, and checking extra feasible candidates is harmless. This is implemented in \texttt{rowbounds.py} by exact fraction arithmetic.
+
+For a crossing pair with gaps $a_0,b_0,c_0$, Young's inequality $xyz\le (x^3+y^3+z^3)/3$ gives an upper bound from the three entry-cubic sums. For $Q^k$, $k=1,2,3$, apply the row bound with cap $p$ from the exact local return bounds (at least $1/n$) and $m=n-1$ for $k=1$, otherwise $m=n$. This gives
+\[
+ \frac1n\sum_{ij}(Q^k_{ij})^3\le A\mu_{2k}+K(m,p,A),
+\]
+since every row sums to one and $Q^k$ is symmetric. Use the fixed five slopes $A/p\in\{1,6/5,4/3,7/5,3/2\}$. For longer gap lengths drop to the bound $p^2$. These upper options are affine in the actual trace moments and are often substantially sharper than multiplying by a uniform worst entry cap.
+
+\section{Exact certificate}
+Retain the earlier 350 rank-three graph-intersection lower bounds \cite{short}, substituting the new interval lower moments. The pair menu now has 984 verified options. Each surviving spectral box has nonnegative integer single, pair and triple weights. Require for all 877 word-equality partitions
+\[
+ \sum_{e\in I}u_e-\sum_{p\subseteq I}b_p+\sum_{t\subseteq I}c_t
+ \le D\mathbf1_{I\ne\varnothing},
+\]
+where $D$ is the maximum of one and the largest left-hand side. Taking expectations and substituting pair upper, triple lower bounds yields an affine expression $\gamma_0+\sum_{l=2}^7\gamma_l\mu_l$. Unlike the previous certificate, use $v_l$ if $\gamma_l\ge0$ and $u_l$ if $\gamma_l<0$. This bounds it below exactly, without requiring nonnegative trace coefficients. Divide by $D$.
+
+\texttt{verify13.py} replays every rational spectral box, all 54,374 exact integer partition inequalities over 62 surviving leaves, and the signed moment bound. The resulting rational lower bound exceeds the target by at least $19/10^6$ in every box. The verifier does not need a numerical linear programming solver. The separate generator uses linear programming only to discover integer candidate rows. The independent tests in \texttt{audit13.py} replay all 984 pair options on an exact rational tight frame, 61,533 small-grid row comparisons against the exact row optimum and 1,680 fourth-power identities. These finite controls supplement, not replace, the rational proof over the full domain. This proves the theorem.
+
+\paragraph{Scope.}
+The existing complex dimension-three order-eight tight-frame range now covers $n=8,9$ and every $n\ge13$. Remaining tight-frame lengths are three-dimensional $n=10$--12 and two-dimensional $n=8$--17, not arbitrary PSD higher orders or unsquared comparison. The covariance diagonal identity is specific to rank-one qutrit projectors. We credit the prior qutrit local return and quotient graph inequalities and the Recht--Re/Lai--Lim sampling literature. No general conjecture, exclusive priority, Lean formalization, or external acceptance is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{short} X. Wang, \emph{Eighth-Order Qutrit Tight-Frame Sampling: Lengths Fourteen, Fifteen and Sixteen}, 2026. \href{https://github.com/vexpaer/justsomepaper/tree/44c17f9bd85de4298a50228b09500ff6013847cb/papers/duchi-m4-frobenius-all-dimensions/order-eight-qutrit-short}{Pinned proof and exact certificates}.
+\end{thebibliography}
+\end{document}

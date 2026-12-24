@@ -51,5 +51,7 @@ The [qutrit supplement](order-eight-qutrit-tail/paper.pdf) extends the dimension
 
 The [qutrit short-length supplement](order-eight-qutrit-short/paper.pdf) proves n=14–16 by fixed spectral mass elimination and exact variance/maximum boxes. 18,417 exact word inequalities and 1,737 independent pair checks. Remaining qutrit 10–13, qubit 8–17. All six scores re-evaluated and retained, E/87, no extra points for the overlapping extension. No unrestricted PSD, unsquared or Lean assertion.
 
+The [length-thirteen supplement](order-eight-qutrit-thirteen/paper.pdf) proves a new qutrit covariance deviation restriction and exact row-cubic envelope, with signed trace intervals and 54,374 verified inequalities. Only qutrit 10–12 and qubit 8–17 remain. Reassessed six scores unchanged 22/22/15/15/8/5, E/87; no additional grade points for overlapping progress. No arbitrary PSD/unsquared or Lean claim.
+
 
 

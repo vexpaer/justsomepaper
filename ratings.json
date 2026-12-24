@@ -19,8 +19,8 @@
   },
   "counts": {
     "O": 3,
-    "E": 32,
-    "A": 42,
+    "E": 33,
+    "A": 41,
     "P": 172,
     "D": 57,
     "T": 11,
@@ -52,18 +52,18 @@
       ]
     },
     "papers/wh29-order15-fusion-frames": {
-      "grade": "A",
+      "grade": "E",
       "assessment": "provisional",
-      "total": 69,
+      "total": 77,
       "dimensions": {
-        "difficulty": 18,
-        "originality": 18,
-        "importance": 11,
-        "reach": 12,
-        "history_attention": 6,
+        "difficulty": 19,
+        "originality": 20,
+        "importance": 13,
+        "reach": 14,
+        "history_attention": 7,
         "method_innovation": 4
       },
-      "basis": "Gemini1 R220 independently certified order-15 local branch of dimension-29 rank-14 WH tight fusion frames and rank-15 complements, exact projective Clifford stabilizer and nominal all-rank Zauner deficit. R221 independently replayed and strengthened: all-odd symplectic linear nominal deficit, affine criterion and explicit dimension-nine obstruction, split WH(31) local branch. Prior central-rank existence credited, no rank-one SIC theorem or Lean. R222/R223 independently reviewed: all-prime affine shear obstructions, exact torsion rank splits, local simple-spectrum purity and non-scalar qubit unitary restrictions; original parity construction credited and no general SIC theorem. A/65. R224 exact locally-fixed affine cohomology and Zak-fibre splitting: all-rank non-split anisotropic obstruction at p², odd-m restrictions, pure minimum. Provisional A/69, no general SIC solution.",
+      "basis": "Gemini1 R220 independently certified order-15 local branch of dimension-29 rank-14 WH tight fusion frames and rank-15 complements, exact projective Clifford stabilizer and nominal all-rank Zauner deficit. R221 independently replayed and strengthened: all-odd symplectic linear nominal deficit, affine criterion and explicit dimension-nine obstruction, split WH(31) local branch. Prior central-rank existence credited, no rank-one SIC theorem or Lean. R222/R223 independently reviewed: all-prime affine shear obstructions, exact torsion rank splits, local simple-spectrum purity and non-scalar qubit unitary restrictions; original parity construction credited and no general SIC theorem. A/65. R224 exact locally-fixed affine cohomology and Zak-fibre splitting: all-rank non-split anisotropic obstruction at p², odd-m restrictions, pure minimum. Provisional A/69, no general SIC solution. R233 independent repair and extension proves every odd-order subgroup of the projective unitary Clifford stabilizer of a cyclic rank-one WH SIC is abelian in all dimensions, cyclic in prime powers and two-factor dimensions outside the explicit 3-primary exception; elementary q-rank bounds. Sharp top layer 2p and exceptional d=9 treated by exact Fourier obstruction; elementary group orbit count. Credit Zhu prime results and AFK empirical full cyclicity. E/77 provisional; no full stabilizer cyclicity or rank-one existence theorem, no Lean.",
       "assessment_date": "2026-12-24",
       "evidence": [
         "papers/wh29-order15-fusion-frames/parity-affine/parity-affine.tex",
@@ -76,7 +76,10 @@
         "papers/wh29-order15-fusion-frames/torsion-affine/torsion-affine.tex",
         "papers/wh29-order15-fusion-frames/torsion-affine/verify_affine_torsion.py",
         "papers/wh29-order15-fusion-frames/zak-affine-cohomology/paper.tex",
-        "papers/wh29-order15-fusion-frames/zak-affine-cohomology/independent224.py"
+        "papers/wh29-order15-fusion-frames/zak-affine-cohomology/independent224.py",
+        "papers/wh29-order15-fusion-frames/odd-order-stabilizers/paper.tex",
+        "papers/wh29-order15-fusion-frames/odd-order-stabilizers/verify.py",
+        "papers/wh29-order15-fusion-frames/odd-order-stabilizers/PRIORITY.md"
       ]
     },
     "papers/woodall-binary-1base-tau3-rho4": {

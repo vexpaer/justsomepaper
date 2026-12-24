@@ -1,0 +1,150 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=.90in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,hyperref}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={Odd-Order Clifford Stabilizers of Cyclic Weyl-Heisenberg SIC Fiducials},hidelinks}
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\rk}{\operatorname{rank}}
+\title{Odd-Order Clifford Stabilizers of Cyclic Weyl--Heisenberg SIC Fiducials}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 24, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a rank-one cyclic Weyl--Heisenberg SIC fiducial in any dimension, we prove that every odd-order subgroup of its projective unitary Clifford stabilizer is abelian. In prime-power dimensions it is cyclic; in dimensions with two prime-power factors it is cyclic except possibly when one factor is a power of three larger than the complementary factor. We also bound the elementary abelian ranks in arbitrary composite dimensions. The proof combines local displacement character constraints, finite Fourier support, prime-power congruence arithmetic, and an elementary projective-line orbit count. In the exceptional local dimension nine a sharp quadratic-fibre bound is supplemented by its exact Fourier obstruction. These are restrictions on hypothetical or existing fiducials; neither the existence of SICs nor the full cyclic-stabilizer conjecture is asserted.
+\end{abstract}
+
+\section{Statement and conventions}
+Let $D_v$, $v\in (\Z/d)^2$, be the cyclic Weyl operators, normalized up to scalar phases, with $D_vD_wD_v^{-1}D_w^{-1}=\exp(2\pi i\langle v,w\rangle/d)I$ for a unimodular alternating form. A unit vector $\psi$ is a fiducial if
+\begin{equation}
+|\langle\psi,D_v\psi\rangle|^2=(d+1)^{-1}\qquad(v\ne0).
+\label{eq:sic}
+\end{equation}
+Write $S_\psi$ for its projective \emph{unitary} Clifford stabilizer, i.e.\ normalizers of the Weyl operators modulo scalar phases fixing the line $\C\psi$. We distinguish this from the extended antiunitary group and from the full symmetry group permuting all vectors of the SIC.
+
+\begin{theorem}\label{thm:main}
+For every $d\ge2$ and every cyclic WH SIC fiducial $\psi$, every subgroup $H\le S_\psi$ of odd order is abelian. If $d$ is a prime power it is cyclic. Write $d=\prod_{i=1}^s a_i$, where $a_i=p_i^{e_i}$ are distinct prime powers, $s\ge2$, and let $H[q]=\{h\in H:h^q=1\}$ for an odd prime $q$. Then
+\[
+\dim_{\F_q} H[q]\le s-1
+\]
+except possibly when $q=3$, $9\mid d$, and $a_i=3^{e_i}>d/a_i$. In that exceptional case the bound is $s$.
+Consequently if $s=2$ and this exception cannot occur, $H$ is cyclic. This includes all biprime dimensions with distinct prime factors and every $2^a p$ with $p$ odd prime.
+\end{theorem}
+
+Known odd-order cyclicity in prime dimensions (see Zhu~\cite{zhu}) is not claimed as new. The conclusion addresses only the odd-order portion of the cyclicity phenomenon described in Appleby--Flammia--Kopp~\cite{afk}, \S3.3.2.
+
+\section{Local constraints}
+Projective Clifford conjugation induces an element of $\SL(2,\Z/d)$ on the projective Weyl labels: conjugation preserves their nondegenerate commutator pairing. Its kernel consists precisely of projective displacements. Indeed, a unitary fixing all labels conjugates the Weyl operators by a character; that character is implemented by a unique displacement, after which the unitary commutes with an operator basis and is scalar. Conversely a displacement in the stabilizer must be trivial by \eqref{eq:sic}. Thus the symplectic map embeds $S_\psi$ into $\SL(2,\Z/d)$, without requiring a splitting for even $d$.
+
+For $d=ab$ with $\gcd(a,b)=1$, CRT identifies the cyclic Weyl representation with the tensor product of the local Weyl representations (each nondegenerate local pairing can be normalized by rescaling a coordinate). This follows by writing position indices using CRT and factoring the shift and modulation operators. Consequently the symplectic quotient is the product of local symplectic groups. A Clifford with symplectic action $(g,I)$ is projectively $V\otimes D_t$: choose a local Clifford implementing $g$, then use the kernel characterization. Here existence of a local implementing unitary follows from uniqueness of the irreducible representation of the finite Weyl relations, or equivalently from the Clifford constructions in Appleby~\cite{appleby}. If this Clifford stabilizes $\psi$, its action on every $I\otimes D_w$ fixes that label and multiplies it by the displacement character; \eqref{eq:sic} forces that character to be trivial. Hence $t=0$ and the symmetry is local. The same discussion allows $b=1$ with no complementary factor.
+
+When $a$ is odd, choose symmetric Weyl phases so that the exact multiplication uses the half-pairing modulo $a$. Exact covariance of an implementing unitary $U_g$ follows by sending each $D_v$ to $D_{gv}$, which preserves the multiplication law and involution and hence defines an inner automorphism of the full matrix algebra. For $V=D_tU_g$, the fixed labels $v\in\ker(g-I)$ have character $\exp(2\pi i\langle t,v\rangle/a)$. Their nonzero overlaps imply
+\[
+t\in\ker(g-I)^\perp=\operatorname{im}(g-I).
+\]
+Equality follows from symplectic adjointness and the size identity for annihilators in the finite nondegenerate pairing. Therefore conjugation by a local displacement removes $t$ for this individual symplectic element, preserving fiduciality. We do not assume a simultaneous removal for a subgroup.
+
+Let $\rho=\Tr_{\C^b}|\psi\rangle\langle\psi|$. Local Weyl orthogonality gives the familiar identity (cf.\ Zhu--Teo--Englert~\cite{zte})
+\begin{equation}
+\Tr(\rho^2)=\frac{a+b}{ab+1}.
+\label{eq:purity}
+\end{equation}
+In particular $\rk\rho>a/2$ if $a\le b$. For a local symmetry $V\otimes I$, $\rho$ is supported on a single eigenspace of $V$. If $b>1$, \eqref{eq:purity} also gives $\rk\rho>1$.
+
+More generally, let $T$ be a subgroup of local phase-space labels with $D_v$ forming a genuine commuting representation on it, and put $w_\chi=\langle\psi,(\Pi_\chi\otimes I)\psi\rangle$ for its character projectors. The finite Fourier transform and \eqref{eq:sic} give
+\begin{equation}
+ |T|\sum_\chi w_\chi^2=1+\frac{|T|-1}{d+1}.
+\label{eq:fourier}
+\end{equation}
+If only $k$ characters have positive mass, the left side is at least $|T|/k$, with equality precisely for uniform mass on those $k$ characters. This argument uses probabilities, not dimensions or integer ranks.
+
+\section{Odd prime elements on a prime-power factor}
+Consider a pure-local stabilizing symplectic element $g$ of odd prime order $q$ on $a=p^e$ (with all other factors trivial). Its projective lift has exact order $q$ by the kernel characterization, so choose the local unitary $V$ with $V^q=I$.
+
+\begin{lemma}\label{lem:semisimple}
+If $q\ne p$ and $a\le b$ then such a nonidentity element is impossible.
+\end{lemma}
+\begin{proof}
+The reduction kernel modulo $p$ is a $p$-group, by successive reduction whose kernels are additive matrix groups. Reduction of $g$ has order $q$. It is semisimple and cannot have eigenvalue one, since determinant one would force both eigenvalues one. Thus $g^j-I$ is invertible for $1\le j<q$. Conjugation by $V^j$ permutes the orthogonal Weyl basis up to phases; its trace is $|\Tr V^j|^2$, bounded by the number of fixed labels, namely one. Fourier projection onto a $q$th-root eigenvalue gives multiplicity at most $(a+q-1)/q$. For $a\ge4$ and $q\ge3$ this is at most $a/2$; for $a=2,3$ its integer floor is at most $\lfloor a/2\rfloor$. This contradicts \eqref{eq:purity}.
+\end{proof}
+
+\begin{lemma}\label{lem:prime}
+If $a=p$ is odd and $g$ has order $p$, then no such local symmetry exists except possibly in total dimension $d=3$.
+\end{lemma}
+\begin{proof}
+A nonidentity $p$-unipotent is conjugate in $\SL(2,\F_p)$ to a shear $\left(\begin{smallmatrix}1&0\\c&1\end{smallmatrix}\right)$, $c\ne0$ (there is no need to identify the two square classes). The preceding local displacement reduction removes the affine term. In a basis the corresponding unitary is the diagonal quadratic phase $\exp(2\pi i (2^{-1}c j^2)/p)$, where $2^{-1}$ is taken modulo $p$. Thus the position-character distribution is supported on at most two labels. Formula \eqref{eq:fourier} for the order-$p$ modulation subgroup implies
+\[
+p/2\le1+(p-1)/(d+1).
+\]
+This is impossible for $p\ge5$, since $d\ge p$, and for $p=3$, $d>3$ with $3\mid d$.
+\end{proof}
+
+\begin{lemma}[Top congruence layer]\label{lem:top}
+For odd $p$ and $e\ge2$, no nonidentity order-$p$ local symmetry with $g\equiv I\pmod p$ exists, for any complementary dimension $b\ge1$.
+\end{lemma}
+\begin{proof}
+Write $g=I+p^k A$ with $k\ge1$ maximal and $A\not\equiv0\pmod p$. If $k<e-1$, then
+$g^p\equiv I+p^{k+1}A\pmod{p^{k+2}}$ by binomial expansion (including $p=3,k=1$), a contradiction. Hence $k=e-1$. Set $T=p^{e-1}(\Z/a)^2\cong\F_p^2$. Its Weyl operators form a genuine abelian representation, since all pairings in $T$ vanish modulo $a$. Every character occurs with multiplicity $a/p^2$ by the trace of its character projector.
+
+The covariant unitary $U_g$ commutes with all $D_{pv}$, which span an algebra whose commutant is exactly $\operatorname{span}\{D_t:t\in T\}$: expansion in the Weyl basis shows that precisely the annihilator labels commute. The affine term lies in $T$ (or can be removed as above). Thus $V$ is scalar on each character space, with phase $\omega_p^{F(\chi)}$ for some function $F:\F_p^2\to\F_p$ after normalizing $V^p=I$, where $\omega_p=e^{2\pi i/p}$.
+
+For each $v$, $D_v$ translates character labels by the commutator character of $v$ on $T$, and every such translation is realized. The identity $V D_v V^{-1}=\text{scalar}\cdot D_{gv}$, together with $gv-v\in T$, implies that $F(\chi+h)-F(\chi)$ is affine linear in $\chi$, for each $h$. Indeed after writing $D_{gv}$ as a scalar times $D_vD_{gv-v}$, its action on a character vector multiplies by that character evaluated at $gv-v$. Constants in the ratio are $p$th roots because all the other phases are. This proves the affine-difference assertion on the whole character grid. In coordinate directions write the differences as $a_i+\sum_j B_{ij}\chi_j$; commuting differences imply $B_{ij}=B_{ji}$. Subtracting the quadratic $\tfrac12\chi^\mathsf{T}B\chi$ and a suitable linear form kills both coordinate differences, so $F$ is a polynomial of total degree at most two. It is not constant, since otherwise $V$ would be scalar and $g=I$.
+
+The distribution in \eqref{eq:fourier} is supported on one level set of $F$. A nonconstant polynomial of degree at most two over $\F_p$ has at most $2p$ points in any level, by the elementary degree-times-field-size root bound. Therefore $p/2\le 1+(p^2-1)/(d+1)$. For $p\ge5$, the right side is less than two, as $d\ge p^2$. For $p=3$ except $d=9$, $d\ge18$ and the right side is at most $1+8/19<3/2$.
+
+It remains to treat $p=3,d=9$. If the quadratic part has rank zero, the nonconstant linear phase has level size three. If it has rank one, diagonalize the form over $\F_3$; a nonzero affine term along its radical gives level size three. Otherwise the phase depends on one linear coordinate and the induced order-three character marginal is supported on at most two values, contradicting \eqref{eq:fourier} with $|T'|=3$ (left side at least $3/2$, right side $6/5$). If the form has rank two, complete the square. An anisotropic binary form has fibres of size at most four (it is a scalar multiple of the norm on $\F_9$), too small since \eqref{eq:fourier} now requires $9\sum w_\chi^2=9/5$. A split form is equivalent up to scale to $xy$; the maximum fibre consists of the five points of the two coordinate axes, and all other fibres have size two. Equality in the five-point support bound would force the uniform distribution on the translated axes. A character with both frequencies nonzero has Fourier modulus $1/5$: the sum over each axis is zero and the intersection was counted twice. Its square $1/25$ contradicts the required $1/10$. This covers every quadratic rank and completes the exclusion.
+\end{proof}
+
+\begin{lemma}\label{lem:lift}
+For odd $p$, $e\ge2$, an order-$p$ element of $\SL(2,\Z/p^e)$ nontrivial modulo $p$ is impossible if $p\ge5$. If $p=3$, its trace is $-1$ modulo $3^e$, and $\ker(g-I)$ has three elements.
+\end{lemma}
+\begin{proof}
+Put $A=g-I$. Reduction is nonidentity unipotent and Cayley--Hamilton gives $A^2=(\Tr g-2)g$, divisible by $p$. For $p\ge5$, expanding $(I+A)^p$ modulo $p^2$ gives $I+pA$ (all intermediate terms with degree at least two, and $A^p$, vanish modulo $p^2$). This is not the identity.
+For $p=3$, Cayley--Hamilton gives
+$g^3-I=(\Tr g+1)((\Tr g-1)g-I)$.
+The second matrix has a unit entry since its reduction is $g-I\ne0$. Hence $\Tr g=-1$ modulo $3^e$. Then $\det(g-I)=2-\Tr g=3$ and $g-I$ has a unit entry. Elementary row and column operations reduce it to diagonal entries $1,3$ up to units, giving the asserted kernel size.
+\end{proof}
+In the last case, if $a\le b$, the multiplicity estimate used in Lemma~\ref{lem:semisimple} is at most $(a+2\sqrt3)/3<a/2$ for $a=3^e\ge9$; the other nontrivial power has the same fixed labels. Thus this case is also excluded when $a\le b$.
+
+\section{An elementary finite-group observation}
+\begin{lemma}\label{lem:group}
+For an odd-order subgroup $G\le\SL(2,\F_p)$, its commutator is a $p$-group. If $p\nmid|G|$, $G$ is cyclic. For $p=2,3$ all odd-order subgroups are cyclic.
+\end{lemma}
+\begin{proof}
+For $p=2,3$ the group orders are $6,24$, respectively. Otherwise $p$ is odd and $G$ intersects the projective scalar kernel trivially. Let $h=|G|>1$ and act on the projective line over $\overline{\F_p}$. Only finitely many points have a nontrivial stabilizer. Nonidentity semisimple elements fix two points, unipotents one. A point stabilizer of order prime to $p$ is cyclic: in affine coordinates its map to the multiplicative group has kernel a group of translations of $p$-power order. Every orbit of points with nontrivial stabilizer contributes $h-h/l$ to the count of pairs $(x,g)$ with $g\ne1$ fixing $x$, where $l$ is the stabilizer order.
+
+If $p\nmid h$, this count is $2(h-1)$. Each contributing orbit supplies at least $2h/3$ and at most $h-1$, so there are exactly two, each of length one. The group fixes both points, hence is cyclic.
+
+If $p\mid h$, a Sylow $p$-subgroup has order $p$ and its unique fixed point is rational. The Sylow subgroups in $G$ correspond bijectively to the points with a stabilizer divisible by $p$, because the full stabilizer of a rational point has a unique Sylow $p$-subgroup. These points form one orbit of size $n$ (the Sylow number), with stabilizer order $pk$ where $k\mid p-1$ and $k$ is odd. Thus $h=npk$, $k\le(p-1)/2$. There are $n(p-1)$ nonidentity unipotents. The remaining special orbits contribute in total
+\[
+2(h-1)-n(p-1)-(h-n)=h-2-n(p-2)<h.
+\]
+There is at most one such orbit, as each contributes at least $2h/3$. If none, $n[p(k-1)+2]=2$ forces $n=1$. Otherwise its length is $L=2+n(p-2)$, dividing $h$. Since $n$ is odd, $\gcd(L,n)=1$; hence $L\mid pk$. But $n\equiv1\pmod p$. If $n>1$, then $n\ge p+1$ and $L\ge p(p-1)>pk$, impossible. Thus $n=1$ in either case. The normal Sylow subgroup fixes a point preserved by $G$, so the quotient by the translations is cyclic and the commutator is a $p$-group.
+\end{proof}
+
+\section{Proof of the main theorem}
+Embed $H$ in the CRT symplectic product. Under reduction at $a_i=p_i^{e_i}$, its commutator image is a $p_i$-group by Lemma~\ref{lem:group}; lifting through the $p_i$-group reduction kernel shows the same for the local commutator image. For $p_i=2$ it is trivial, since $H$ has odd order; for $p_i=3$ the reduced commutator is trivial. If $H'$ were nontrivial, Cauchy's theorem would give a prime-order element, necessarily odd order $p_i$, supported only on the factor with that prime. If $e_i=1$, Lemma~\ref{lem:prime} excludes it (for $p_i=3$ the commutator reduction was already trivial). If $e_i\ge2$ and $p_i\ge5$, Lemma~\ref{lem:lift} forces it into the top congruence layer; for $p_i=3$ it is already in the reduction kernel. Lemma~\ref{lem:top} excludes it. This contradiction proves that $H$ is abelian.
+
+For $d=p^e$, the reduction kernel intersects $H$ trivially: otherwise it contains an order-$p$ element, forbidden by Lemma~\ref{lem:top} if $p$ is odd (and impossible by parity if $p=2$). Abelian odd-order subgroups of $\SL(2,\F_p)$ are cyclic: prime-to-$p$ Sylows are cyclic by Lemma~\ref{lem:group}, and a $p$-Sylow has order at most $p$. This proves the prime-power result.
+
+Now $s\ge2$. For $q\nmid d$, restrict the projection of $H[q]$ to all but the smallest $a_i$. Its kernel is trivial by Lemma~\ref{lem:semisimple}, since that factor is smaller than its complement. Each remaining local $q$-group injects under reduction into a prime-to-characteristic odd group and is cyclic. Hence the rank is at most $s-1$. If $q\mid d$, omit the unique factor $a_i=q^{e_i}$. The other factors are again cyclic on $q$-torsion. The kernel is trivial if $e_i=1$ by Lemma~\ref{lem:prime}, or $q\ge5$ by Lemmas~\ref{lem:top} and \ref{lem:lift}. For $q=3,e_i\ge2$, the kernel still embeds into $\SL(2,\F_3)$ by Lemma~\ref{lem:top}, and has order at most three. It is trivial if $a_i\le d/a_i$ by the trace bound after Lemma~\ref{lem:lift}. This proves the two rank bounds. When $s=2$ outside the exception each odd Sylow is cyclic, so $H$ is cyclic.
+
+\section{Scope and verification}
+The proof uses the known cyclic WH representation and CRT purity, not a claim of novelty for those ingredients. The new scope is the odd-order stabilizer restriction, the prime-power and two-factor cyclicity consequences, and the indicated rank bounds. In particular this does not eliminate even-order nonabelian stabilizers, establish exact order three, or assume a global affine splitting. It does not apply to general noncyclic multi-qudit Weyl groups. The associated exact arithmetic script checks the congruence classifications, quadratic-fibre boundary and group-count inequalities in finite ranges; the proof above establishes the unbounded claims. No Lean formalization or external review is asserted.
+
+\paragraph{Acknowledgment.} AI-assisted research and manuscript preparation: Gemini1's R233 stabilizer route was independently reworked, including the sharp top-layer fibre bound, its exceptional dimension-nine analysis, and the finite-group argument. Previous rank-$r$ torsion and Zak-affine supplements provide background, but no prior finite computation is used as a proof of the general result.
+
+\begin{thebibliography}{9}
+\bibitem{appleby} D.~M.~Appleby, SIC-POVMs and the extended Clifford group, \emph{J. Math. Phys.} 46 (2005), 052107. \href{https://arxiv.org/abs/quant-ph/0412001}{arXiv:quant-ph/0412001}.
+\bibitem{zhu} H.~Zhu, SIC POVMs and Clifford groups in prime dimensions, \emph{J. Phys. A} 43 (2010), 305305. \href{https://arxiv.org/abs/1003.3591}{arXiv:1003.3591}.
+\bibitem{zte} H.~Zhu, Y.~S.~Teo and B.-G.~Englert, Structure of two-qubit symmetric informationally complete POVMs, \emph{Phys. Rev. A} 82 (2010), 042127. \href{https://arxiv.org/abs/1008.1138}{arXiv:1008.1138}.
+\bibitem{afk} D.~M.~Appleby, S.~T.~Flammia and G.~S.~Kopp, A constructive approach to Zauner's conjecture via the Stark conjectures, \S3.3.2. \href{https://gskopp.com/wp-content/uploads/2025/06/zaunerviastark_applebyflammiakopp.pdf}{June 2025 manuscript}.
+\end{thebibliography}
+\end{document}

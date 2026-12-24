@@ -5944,21 +5944,21 @@
     "papers/oeis-a382837-constellations": {
       "grade": "P",
       "assessment": "provisional",
-      "preliminary_total": 60,
+      "preliminary_total": 54,
       "dimensions": {
         "difficulty": 16,
-        "originality": 17,
-        "importance": 9,
-        "reach": 11,
+        "originality": 13,
+        "importance": 8,
+        "reach": 10,
         "history_attention": 3,
         "method_innovation": 4
       },
-      "basis": "Original even-gap solution credited. Prior finite constellations and quantitative lower/odd bounds accepted as scoped. December 24: proves atomless limiting normalized difference using Ford's divisor-window theorem and exact isolated-prime coupling; natural density exists, all finite shifted-pattern densities (including arithmetic progression restrictions) exist and are computable by certified rational enclosures. Exact lower >6.36%, coarse upper <29.1%, prior odd density bounds become actual. New mathematical proof of publicly recorded empirical density question; no exact density or new Lean.",
-      "total": 60,
+      "basis": "Priority correction: tharunekam's positive natural-density theorem and arbitrary-real-threshold shrinking-band proof were public and Lean-verified December 4 (PRs 85, 93, 103). This project's independent Ford-based isolated-prime coupling and quantitative enclosures retain original methodological value, including prior lower >6.36% and new conditional split upper <27.3818%, with joint shifted-pattern formulation. No first claim for qualitative density or atomlessness consequences, no new Lean.",
+      "total": 54,
       "gate_checks": {
         "A": false,
         "E": false,
-        "O": "resolves a specialist empirical density question, not comparable internationally major breakthrough"
+        "O": "Independent proof and quantitative improvements, not a first solution or internationally major breakthrough."
       },
       "evidence": [
         "https://github.com/vexpaer/justsomepaper/blob/dd1243272f2f9c448ff0f20e71b8aadc8e2c6879/README.md",
@@ -5970,12 +5970,17 @@
         "papers/oeis-a382837-constellations/natural-density/verify.py",
         "papers/oeis-a382837-constellations/natural-density/upper.py",
         "papers/oeis-a382837-constellations/natural-density/upper_independent.py",
-        "papers/oeis-a382837-constellations/natural-density/PRIORITY.md"
+        "papers/oeis-a382837-constellations/natural-density/PRIORITY.md",
+        "https://github.com/tharunekam/math-work/pull/93",
+        "https://github.com/tharunekam/math-work/pull/103",
+        "https://github.com/tharunekam/math-work/actions/runs/47279576129",
+        "papers/oeis-a382837-constellations/natural-density/upper_split.py",
+        "papers/oeis-a382837-constellations/natural-density/upper_split_independent.py"
       ],
       "assessment_date": "2026-12-24",
-      "assessment_scope": "Scope of new density theorem independently audited; formal proof is separate from existing Lean constellation audit. No global priority claim.",
+      "assessment_scope": "Corrected prior-art distinction and independently reproduced exact quantitative bounds; no new formal verification or external filing.",
       "previous_grade": "P",
-      "previous_preliminary_total": 51
+      "previous_preliminary_total": 60
     },
     "papers/oeis-a386970": {
       "grade": "P",

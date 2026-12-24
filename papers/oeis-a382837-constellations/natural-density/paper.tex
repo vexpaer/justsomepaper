@@ -1,18 +1,18 @@
 \documentclass[11pt]{article}
 \usepackage[margin=0.88in]{geometry}
 \usepackage{lmodern,amsmath,amssymb,amsthm,hyperref}
-\hypersetup{pdfauthor={Ximing Wang},hidelinks}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={An Isolated-Prime Proof and Quantitative Density Bounds for the Atanassov Counterexamples},hidelinks}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
 \newcommand{\Prob}{\mathbb P}
 \newcommand{\E}{\mathbb E}
-\title{Existence of the Natural Density of the Atanassov Counterexamples (OEIS A382837)}
+\title{An Isolated-Prime Proof and Quantitative Density Bounds for the Atanassov Counterexamples (OEIS A382837)}
 \author{Ximing Wang\\South China University of Technology}
 \date{December 24, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-The sequence A382837 consists of the integers \(n\) for which \(n-\chi(n)>\varphi(n)\), where \(\chi\) is the descending alternating divisor sum. The OEIS entry asks whether the observed positive natural density exists. We prove existence, and in fact existence of all finite shifted-pattern densities, in arithmetic progressions as well. The key is that the limiting distribution of the normalized difference is atomless. On the profinite probability space, couple two integers differing by exactly one large prime, while keeping all fixed finite prime data unchanged. Ford's divisor-in-dyadic-interval estimate makes the prime's insertion locally isolated with probability tending to one. An exact alternating-sum perturbation then separates any attempted atom. Finite cofactor truncations yield convergent certified rational intervals for the density and for shifted patterns. Earlier explicit lower and odd-part bounds turn into bounds on actual natural densities; no exact numerical density or new Lean verification is asserted.
+The sequence A382837 consists of the integers \(n\) for which \(n-\chi(n)>\varphi(n)\), where \(\chi\) is the descending alternating divisor sum. The qualitative positive natural-density question was already solved and Lean-verified by tharunekam on December 4, 2026. We give an independent analytic proof and a joint profinite formulation for finite shifted-pattern densities, including arithmetic progressions, together with explicit quantitative enclosures and an improved upper bound below $0.273818$. The key is that the limiting distribution of the normalized difference is atomless. On the profinite probability space, couple two integers differing by exactly one large prime, while keeping all fixed finite prime data unchanged. Ford's divisor-in-dyadic-interval estimate makes the prime's insertion locally isolated with probability tending to one. An exact alternating-sum perturbation then separates any attempted atom. Finite cofactor truncations yield convergent certified rational intervals for the density and for shifted patterns. Earlier explicit lower and odd-part bounds turn into bounds on actual natural densities; no exact numerical density or new Lean verification is asserted.
 \end{abstract}
 \section{Notation and limiting arithmetic functions}
 For a positive integer \(n\), arrange its divisors as \(1=d_0<d_1<\dots<d_s\). The reciprocals of these divisors, multiplied by \(n\), are the same divisors in descending order. Write
@@ -21,7 +21,7 @@ For a positive integer \(n\), arrange its divisors as \(1=d_0<d_1<\dots<d_s\). T
  S(n)=1-T(n),\quad \Phi(n)=\frac{\varphi(n)}n,\quad
  F(n)=S(n)-\Phi(n).
 \]
-Thus A382837 is \(\{n:F(n)>0\}\) \cite{oeis,atanassov,jaiswal}. The original even-gap conjecture has already been solved and formally verified \cite{lts}; the present result concerns the separate density question.
+Thus A382837 is \(\{n:F(n)>0\}\) \cite{oeis,atanassov,jaiswal}. The original even-gap conjecture has already been solved and formally verified \cite{lts}; the present result concerns the separate density question. The prior solution by tharunekam \cite{tharu} uses finite CRT cells, two disjoint prime blocks and shrinking-band removal; it handles arbitrary real thresholds. Its complete positive-density theorem was Lean-verified on December 4, 2026. The present proof uses a different large-prime coupling and Ford's divisor-window estimate. Joint patterns and certified numerical bounds are stated explicitly; the underlying qualitative density theorem is not claimed as a first result.
 
 Let \(\Omega=\prod_p\mathbb N_0\) with independent prime valuations \(V_p\) satisfying \(\Prob(V_p\ge j)=p^{-j}\) for \(j\ge0\); a formal integer \(N\) is an element of this space and \(d\mid N\) means all required valuations are present. Equivalently these are the valuations of a Haar-uniform variable in \(\widehat{\mathbb Z}\). Every finite set of bounded valuation data has exactly the corresponding natural density among positive integers by CRT. There are almost surely infinitely many prime divisors by independence and \(\sum_p1/p=\infty\). Order the ordinary positive divisors of \(N\) increasingly. The alternating reciprocal series defines \(T(N)\), because the reciprocal terms decrease to zero. The Euler product
 \[
@@ -125,12 +125,44 @@ The independent implementation uses coefficients of \(\exp(\sum_jM_jz^j/j!)\) an
 \]
 This supplies a rigorous, not tight, numerical enclosure with the previous lower bound; the convergence theorem rather than this coarse bound establishes existence and computability. The attached exact replays verify 10,000 cofactor truncation checks, 3,087 isolated-prime insertions, sample finite periodic enclosures and the exact full-density upper moment bound. Those finite tests illustrate the proof; the limiting result depends on the analytic Ford estimate and coupling argument, not on extrapolation from samples.
 
-The closest prior sources checked are the original Atanassov problem, Jaiswal's counterexample theorem, the OEIS empirical observation and gap conjecture, the formal gap solution, and the preceding quantitative certificates. Ford's dyadic divisor estimate and standard product/CRT probability facts are explicitly credited. The isolation-and-coupling argument proving atomlessness and hence existence of these natural densities is the contribution; the targeted search did not locate an earlier solution of this density question. Priority remains provisional. No Lean verification of this new analytic theorem, external submission or claim to the earlier gap solution is made. AI assisted proof development and verification.
+\subsection{Refined upper bound by conditioning on medium primes}
+The alternating-prefix error and the omitted totient factors are correlated. To exploit this, retain \(B=58\), set \(H=250\), and split on \(E_0\), the absence of prime divisors in \((B,H]\), and \(E_1=E_0^c\). The class \(g\) remains fixed. For each \(B<d\le H\), a cofactor is impossible if \(\gcd(d,L)\nmid g\), forced if \(d\mid g\), and otherwise optional. On \(E_0\), also exclude every \(d\) having a prime factor in \((B,H]\). These tests are only necessary for a possible cofactor set; treating optional choices as independent is a relaxation and therefore safe for an upper bound.
+
+Scale by \(D=\operatorname{lcm}(1,\ldots,H+1)\). At cutoff \(H\), the upper suffix contribution is \(D/(H+1)\) when parity is even and zero when odd. Traverse the possible cofactors backward: if \((e,o)\) are the two optimal suffix values and \(t=D/d\), including \(d\) replaces the pair by \((t+o,-t+e)\). For a forced cofactor use this pair; for an optional cofactor take its componentwise maximum with the old pair; for an impossible cofactor leave it unchanged. Starting at the actual prefix parity gives a scaled upper bound on \(S\), separately \(U_0(g),U_1(g)\) in the two arms. Intersect with the original bound \(U_g\). The class membership in arm \(i\) implies \(Y_B>1-U_i(g)/t_g\), unless this threshold is nonpositive, in which case use the entire arm probability.
+
+For the tail event, set \(G=10000\), \(P=2000\) and let
+\[
+ X=\sum_{B<p\le P}\left\lceil\frac Gp\right\rceil\mathbf 1_{p\mid N},\qquad
+ Z=\sum_{p>P}\frac{\mathbf 1_{p\mid N}}p.
+\]
+Then \(G Y_B\le X+G Z\). For any \(\delta>0\), \(k=\lfloor G\delta\rfloor\), and integer \(1\le j\le k\),
+\[
+ \Prob(E_i,Y_B>\delta)\le
+ \Prob(E_i,X>k-j)+\Prob(E_i)\Prob(GZ>j).
+\]
+Indeed, if both inequalities defining the two excluded events fail then \(GY_B\le k\). Independence in the second term follows from the disjoint prime ranges, and conditioning on \(g\) does not change either outside-prime arm law. The first term is computed by the Bernoulli polynomial \(\prod_{B<p\le P}((p-1)+z^{\lceil G/p\rceil})/p\), tagging whether a prime \(p\le H\) is selected. Its absence arm has probability \(\prod_{B<p\le H}(1-1/p)\). The second term is bounded by the Bell-moment method above with cutoff \(P\) in place of \(B\). Minimize over \(1\le j\le\min(k,250)\), cap at the arm probability, sum the two arms, and also cap by the previous unconditional moment bound evaluated at the improved unrestricted cofactor upper bound.
+
+All 884736 classes are enumerated exactly. One implementation propagates upward-rounded bin probabilities at scale \(10^{18}\) and uses backward cofactor recursion; the other convolves integer polynomial coefficients over their exact common denominator and rounds only once, using forward cofactor recursion instead. Their outward weighted sums are respectively
+\[
+\begin{split}
+ W_1&=44974287374525575155762472766188409685120,\\
+ W_2&=44974287374515822650345726657774244386896.
+\end{split}
+\]
+The tiny difference comes from outward rounding, and both certify
+\[
+ d(\mathrm{A382837})\le W_1/(10^{18}L)<0.273818.
+\]
+This is strictly stronger than the preceding bound \(0.291\) and does not use the empirical density estimate. The scripts \texttt{upper\_split.py} and \texttt{upper\_split\_independent.py} reproduce the exact values.
+
+\paragraph{Prior work and scope.}
+The qualitative existence and positivity assertion was publicly proved before this paper by tharunekam (GitHub handle), in the companion manuscript of PR 85 and the full Lean proof of PR 93 (merged December 4, 2026); PR 103 provides a separately verified standalone Lean proof \cite{tharu}. The prior argument establishes shrinking-band removal for arbitrary real thresholds, so zero mass of each level and joint-density consequences through periodic approximation are not claimed here as previously unknown phenomena. Our independent Ford-based isolated-prime argument gives a different analytic route, an explicit Haar model for joint shifted patterns, and the quantitative lower and upper enclosures. The earlier even-gap theorem remains credited separately. This work does not claim first priority for qualitative density existence, an exact density, or new Lean verification. AI assisted proof development and verification.
 \begin{thebibliography}{9}
 \bibitem{oeis} S. Jaiswal, OEIS \href{https://oeis.org/A382837}{A382837}, April 2025, including empirical natural-density question.
 \bibitem{atanassov} K. Atanassov, \emph{A remark on an arithmetic function. Part 2}, Notes on Number Theory and Discrete Mathematics 15 (2009), 21--22.
 \bibitem{jaiswal} S. Jaiswal, \emph{On two conjectures by Atanassov on the alternating sum-of-divisors function}, \href{https://oeis.org/A382837/a382837.pdf}{June 2025}.
 \bibitem{lts} KoaOkano/Codex, formally verified even-gap theorem, \href{https://github.com/lefttosolve2/open-math-agents/pull/20036}{Left to Solve PR 20036}, November 28, 2026.
+\bibitem{tharu} tharunekam (GitHub handle), \emph{Positive natural density of the A382837 inequality}, \href{https://github.com/tharunekam/math-work/pull/93}{PR 93}, merged December 4, 2026; \href{https://github.com/tharunekam/math-work/pull/85}{earlier companion manuscript PR 85}; \href{https://github.com/tharunekam/math-work/pull/103}{standalone Lean PR 103}, verified \href{https://github.com/tharunekam/math-work/actions/runs/47279576129}{run 47279576129}.
 \bibitem{ford} K. Ford, \emph{The distribution of integers with a divisor in a given interval}, Ann. of Math. 168 (2008), 367--433, \href{https://annals.math.princeton.edu/2008/168-2/p01}{article}.
 \bibitem{fordshort} K. Ford, \emph{Integers with a divisor in \((y,2y]\)}, \href{https://arxiv.org/abs/math/0607473}{arXiv:math/0607473}, equation (1.1).
 \bibitem{previous} X. Wang, \emph{Forced-cofactor dynamic program} and \emph{Quantitative rarity of odd terms in OEIS A382837}, \href{https://github.com/vexpaer/justsomepaper/tree/dd6b4c53ace101dac5f34b87def2bd820050d820/papers/oeis-a382837-constellations}{pinned sources}, December 24, 2026.

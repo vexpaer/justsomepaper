@@ -1,0 +1,106 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\Tr}{Tr}
+\title{Unconditional larger-factor kernel collapse for odd composite Weyl--Heisenberg SIC stabilizers}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For an odd-dimensional Weyl--Heisenberg SIC fiducial in dimension $d=DE>15$, where $3\le D<E$ are relatively prime odd integers, we show that the full projective unitary Clifford stabilizer has trivial projection kernel to the $E$ factor, except for a possible order-two partial parity when $E=D+2$. No coprimality of the stabilizer order with $d$ is required. The principal step excludes coupled prime-order local actions using a trace bound on the actual active support. In the two-prime coupled spectrum, we also obtain the corrected maximum multiplicity bound $q+1$ when the order-$p$ factor on $\mathbb C^p$ is not scalar. For a dominant prime $E=q>D$ the whole stabilizer is cyclic of odd order dividing $q-1$ or $q+1$ outside the square-discriminant exception. These results are structural restrictions on hypothetical or existing fiducials, not SIC existence results. No Lean formalization is claimed.
+\end{abstract}
+\section{Inputs and active support}
+Let $\psi$ be a unit Weyl--Heisenberg SIC fiducial in odd dimension $d$, so that its squared overlap with every nonidentity Weyl displacement equals $1/(d+1)$. Let $H$ be the projective unitary Clifford stabilizer, identified with its symplectic projection in $\mathrm{SL}(2,\mathbb Z/d\mathbb Z)$, since a nonidentity displacement cannot fix its ray. We use the CRT tensor decomposition with local phase-coordinate scalings by invertible residues, as in R267 and R268 \cite{r267,r268}. For a unitary divisor $A$ and $T=d/A$, the marginal $\rho_A$ has purity $(A+T)/(d+1)$ by orthogonal Weyl expansion. If a stabilizer acts only on $A$, its marginal support lies in one eigenspace and that eigenspace therefore has multiplicity
+\[
+M\ge \operatorname{rank}\rho_A\ge (AT+1)/(A+T).
+\]
+In particular $T>A$ implies $M>A/2$.
+
+\begin{lemma}[Vanishing on identity factors]
+As in R239 \cite{r239}, if the symplectic part of a stabilizer element is identity on a CRT factor, its affine unitary factor is scalar there, irrespective of its order.
+\end{lemma}
+\begin{proof}
+On that factor the unitary is a displacement up to scalar. Conjugating each supported local Weyl operator multiplies it by the displacement character. The expectation in $\psi$ is nonzero, so invariance of the ray forces every such character value to be $1$. Nondegeneracy of the local Weyl pairing forces the displacement label to vanish.
+\end{proof}
+
+The general CRT factorization is standard \cite{appleby,aligned}; the cited construction of aligned SICs has different hypotheses and does not establish our arbitrary stabilizer restrictions. For a projective order-$\ell$ unitary, rescale to order dividing $\ell$ and use Fourier inversion of the eigenvalue multiplicities. If the active support has dimension $A$ and $|\Tr U_A^k|\le L$ for $1\le k<\ell$, then
+\[
+M\le \frac{A+(\ell-1)L}{\ell}.
+\]
+For a nonidentity order-$\ell$ symplectic matrix on a CRT prime-power factor $r^a$, with $\ell$ prime and $\ell\ne r$, reduction modulo $r$ remains nonidentity: the congruence kernel is an $r$-group. Every nonidentity power has determinant one, is semisimple, and has no eigenvalue one modulo $r$. Thus its fixed labels over $\mathbb Z/r^a\mathbb Z$ are zero only. The Weyl adjoint trace identity $|\Tr U|^2=\sum_{v:Fv=v}\chi_b(v)$ gives $|\Tr U^k|=1$. This requires neither global centering nor a coprime stabilizer. These elementary facts follow by comparing traces of the adjoint action in the Weyl basis with the ordinary trace on endomorphisms.
+
+\section{Coupled primes}
+\begin{lemma}[Corrected two-prime convolution ceiling]
+Let $p<q$ be odd primes, $p\mid(q^2-1)$, and $U_p\otimes U_q$ an affine Clifford operator of projective order $p$ on $\mathbb C^p\otimes\mathbb C^q$, with $U_p$ nonscalar and its $q$-symplectic part of order $p$. Then its largest eigenspace multiplicity is at most $q+1$.
+\end{lemma}
+\begin{proof}
+On $\mathbb C^p$ the nonscalar affine factor is either a displacement or unipotent. The former has simple spectrum and the latter has multiplicities at most $2$ by R267 (quadratic phases or a single cycle). Let these multiplicities be $a_j$ with sum $p$. On $\mathbb C^q$, rescale to $U_q^p=I$. The preceding fixed-label trace argument gives $|\Tr U_q^k|=1$ for all $1\le k<p$. Parseval gives $\sum b_j=q$ and $\sum b_j^2=(q^2+p-1)/p$. Write $q=hp+r$, with $r=1$ or $p-1$. The minimal sum of squares of integer multiplicities with total $q$ is $r(h+1)^2+(p-r)h^2=(q^2+p-1)/p$, so exactly $r$ multiplicities equal $h+1$ and the rest equal $h$. In the tensor multiplicity convolution, each cyclic correlation is therefore $q-1+a_j\le q+1$ for $r=1$, or $q+1-a_j\le q+1$ for $r=p-1$.
+\end{proof}
+The nonscalar condition is essential. If $p=3,q=7$ and the $p$ factor is identity, the exact largest multiplicity is $3\cdot3=9>q+1=8$. Such a case must instead be considered on its actual support of dimension $q$.
+
+\begin{theorem}[Unconditional kernel coprimality]
+Let $d=DE>15$ be odd, $\gcd(D,E)=1$, $3\le D<E$. Then $K_E=H\cap\ker(\pi_E)$ has order coprime to $d$.
+\end{theorem}
+\begin{proof}
+Suppose a prime $p\mid d$ divides $|K_E|$. Take a stabilizer of order $p$. By the identity-factor lemma it acts on $D$ alone and has an active support $A$, the product of prime-power factors with nonidentity symplectic part. This support is nonempty, and $T=d/A>A$.
+
+If the $p$-power factor is absent from $A$, every active factor has nonidentity order-$p$ symplectic part in a characteristic different from $p$. Such an active prime $r$ satisfies $p\mid r^2-1$ and $r>p$ because both primes are odd. Hence $A\ge5$. The tensor trace on this support has modulus one at nonidentity powers, so $M\le(A+p-1)/p<A/2$, a contradiction.
+
+If $A=P B$, where $P=p^a$ and $B>1$ is the product of the other active factors, the traces on the $B$ factors have modulus one. On the $P$ factor use the trivial bound $|\Tr U_P^k|\le P$. Thus
+\[
+\frac M A\le\frac1p+\frac{p-1}{pB}.
+\]
+For $p=3$, $B\ge5$; for $p\ge5$, $B\ge3$. In either case the last bound is at most $7/15<1/2$, again contradicting the marginal rank. This argument applies to arbitrary prime powers in the coupled support.
+
+It remains that $A=P$ is a single fully active prime power. The R267 ceiling for $a=1$ is $M\le2$, which is excluded for $d>15$ since the complementary odd coprime factor is at least three. For $p\ge5$ and $a\ge2$ R267 gives $M\le2P/p<P/2$. For $p=3$, $a\ge2$, distinguish the R267 nonprincipal case $M\le P/3+1<P/2$ and the principal case $F=I+3^{a-1}B$. In the latter case the fixed Weyl-label subgroup $L=\ker(F-I)$ has size at least $P^2/9$. By R239's fixed-subgroup twirling theorem \cite{r239}, the twirled marginal remains in the occupied eigenspace and has purity $(P/|L|+T)/(d+1)$. The R267 principal ceiling $M\le2P/3$ would require
+\[
+(2P/3)(T+9/P)\ge PT+1,
+\]
+or $PT\le15$, impossible. Thus the single-support case is also impossible.
+\end{proof}
+Notice that $p\mid E$ causes no problem: it is absent from the active support, because the identity-factor lemma removes the complementary displacement even in this case.
+
+\begin{theorem}[Larger-factor kernel collapse]
+Under the preceding hypotheses, $K_E$ is trivial unless $E=D+2$. In that exceptional case $K_E$ is contained in the order-two subgroup generated by parity on all of $D$ and identity on $E$.
+\end{theorem}
+\begin{proof}
+By the preceding theorem every prime divisor of $|K_E|$ is coprime to $d$. If an odd prime $\ell$ divides $|K_E|$, choose an element of order $\ell$ and restrict to its actual active support $A$. Each active prime $r$ satisfies $\ell\mid r^2-1$ and hence $r>\ell$, so $A\ge5$. As before $M\le (A+\ell-1)/\ell<A/2$ is impossible.
+
+Thus $K_E$ is a $2$-group. In odd prime-power characteristic, the sole nonidentity determinant-one involution is $-I$ (diagonalize using the relatively prime factors of $x^2-1$). On its active support $A$, an involution has multiplicity at most $(A+1)/2$ since every nonidentity local parity lift is conjugate to ordinary parity. Marginal purity requires
+\[
+(A+1)(A+T)\ge2(AT+1),
+\qquad\text{equivalently}\qquad T\le A+2.
+\]
+If $A<D$, we have $T>E>D\ge3A$, contradiction. Therefore $A=D$ and $E=D+2$ is necessary; the unique possible involution is full partial parity on $D$. If an element of order four existed, its square would be that involution, and every local component on $D$ would have order four. The three nonidentity powers have invertible $F^k-I$ at the local primes, giving trace modulus one. Consequently $M\le(D+3)/4<(D+1)/2$, whereas $E=D+2$ requires $M\ge(D+1)/2$. This excludes order four and hence all higher $2$-powers. A group of exponent two with only one nonidentity involution has order at most two, as claimed.
+\end{proof}
+
+\section{Dominant prime and scope}
+\begin{corollary}
+If $E=q>D$ is prime, then $q\nmid |H|$. For $q\ne D+2$, the full stabilizer embeds in $\mathrm{SL}(2,\mathbb F_q)$, has odd order and is cyclic of order dividing $q-1$ or $q+1$. For $q=D+2$ its kernel is at most the order-two partial parity and $|H|\mid2(q^2-1)$. In either case, if every prime $p\mid D$ satisfies $p\nmid q^2-1$, then $\gcd(|H|,d)=1$.
+\end{corollary}
+\begin{proof}
+The largest prime $q$ is absent from the order of the complementary symplectic group. An order-$q$ element would thus be supported on the unitary prime $q$ alone; its multiplicity is at most two by R267, impossible since $d>15$. Apply the kernel theorem. For $q>D$ prime, $Dq+1=m^2$ can occur only for $q=D+2$: indeed $q$ divides $(m-1)(m+1)$ and $m-1<q$, hence $q$ divides $m+1$; also $m+1<2q$, so $m+1=q$. Conversely $q=D+2$ gives $(D+1)^2=Dq+1$. Outside that boundary the rank-one involution obstruction proved in R234 \cite{r234} implies that $H$ is odd. An odd $q'$ subgroup of $\mathrm{SL}(2,\mathbb F_q)$ is cyclic in a split or nonsplit torus by the finite-subgroup classification \cite{dickson}, yielding the claimed divisibility. In the exceptional case use the kernel size bound and Lagrange. The coprimality criterion follows from these order bounds.
+\end{proof}
+
+The complementary-prime exclusion and edgeless symplectic divisibility graph in the original Gemini1 R269 draft are restatements of R268, not additional novelty. The new kernel theorem combines the R239 twirl and R267 pure local exclusions with the new active-support trace bound, covering arbitrary odd relatively prime factors and arbitrary prime-power exponents, without assuming stabilizer-order coprimality. It makes no claim about attaining the allowed group orders.
+
+The independent arithmetic replay checks all eligible odd dimensions through $20000$: $14{,}560$ factor pairs over $7{,}684$ dimensions, including $2{,}295$ pairs where the smaller factor has at least two distinct primes, $8{,}747$ with nonprime larger factor, and $1{,}810$ with nonsquarefree smaller factor. It checks $16{,}874$ pure prime-power, $1{,}883$ coupled, $6{,}644$ inactive-prime, $19{,}158$ involution, and $68$ order-four inequalities. On odd primes through $251$ it checks $4{,}977{,}718$ exact cyclic convolutions of quadratic multiplicities or uniform multiplicities with the forced balanced spectrum. Arithmetic replays support the calculations but are not claims of SIC existence or exhaustive group realization.
+
+AI assistance was used in the derivation, independent review, and exact arithmetic checks. Formalization status: unformalized.
+\begin{thebibliography}{9}
+\bibitem{r267} X. Wang, R267, noncoprime CRT kernel collapse, \url{https://github.com/vexpaer/justsomepaper/blob/490ec228ecee1199c1684a0eccaa8244eb73c9f4/papers/wh29-order15-fusion-frames/coprime-kernel-collapse/r267.tex}.
+\bibitem{r268} X. Wang, R268, complementary-prime exclusion, \url{https://github.com/vexpaer/justsomepaper/blob/490ec228ecee1199c1684a0eccaa8244eb73c9f4/papers/wh29-order15-fusion-frames/coprime-kernel-collapse/r268.tex}.
+\bibitem{r239} X. Wang, R239, fixed-Weyl-subgroup twirling, \url{https://github.com/vexpaer/justsomepaper/blob/490ec228ecee1199c1684a0eccaa8244eb73c9f4/papers/wh29-order15-fusion-frames/fixed-weyl-twirl/paper.tex}.
+\bibitem{r234} X. Wang, R234, scalar involutions, \url{https://github.com/vexpaer/justsomepaper/blob/490ec228ecee1199c1684a0eccaa8244eb73c9f4/papers/wh29-order15-fusion-frames/scalar-involutions/paper.tex}.
+\bibitem{appleby} D. M. Appleby, SIC POVMs and the extended Clifford group, J. Math. Phys. 46 (2005), 052107.
+\bibitem{zhu} H. Zhu, SIC POVMs and Clifford groups in prime dimensions, J. Phys. A 43 (2010), 305305.
+\bibitem{aligned} I. Bengtsson and B. Srivastava, Dimension towers of SICs. II. Some constructions, J. Phys. A 55 (2022), 215302; arXiv:2202.00600, doi:10.1088/1751-8121/ac6402.
+\bibitem{dickson} L. E. Dickson, Linear Groups, Teubner, 1901.
+\end{thebibliography}
+\end{document}
+

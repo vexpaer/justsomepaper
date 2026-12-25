@@ -1,6 +1,6 @@
 # Exact Off-Mid-Rank Grassmannian Deficit Scaling and a Certified Order-15 WH(29) 14-SIC Family
 
-**Ximing Wang** · O.W.L. [provisional E / 87](RATING.md)
+**Ximing Wang** · O.W.L. [provisional E / 88](RATING.md)
 
 The [parity/affine and split WH(31) supplement](parity-affine/) extends the nominal deficit bound to all odd-dimensional pure symplectic subgroups, classifies equality and gives an explicit affine obstruction in dimension nine. It also certifies a split order-15 rank-15/16 local branch in dimension 31. Neither new result is Lean formalized.
 
@@ -83,3 +83,7 @@ Novelty is limited to the certified order-15 branch and exact stabilizer plus th
 ## Positive-parity sublattice and order-eight exclusion at d=63 (R252–R253)
 
 [Positive-parity obstruction](positive-sublattice-parity/paper.pdf) · [order-eight exclusion](order-eight-exclusion-d63/paper.pdf). For d=q²(q²−2), whenever q has a prime divisor ≡3 mod4, both joint CRT parity sectors are excluded. In prime-power factors all abelian 2-subgroups are cyclic. At d=63, the rank-four marginal classification in Q(zeta9) and extreme-point Parseval rigidity exclude cyclic order eight, so every projective unitary Clifford stabilizer 2-subgroup is cyclic of order dividing four. Affine centering explicit; no assertion that the cap is attained. Exact verifier replays: 1,084 (q,p) certificates, 104 abelian subgroups, 84 order-eight label elements, 1,460 sign vectors yielding two projectors. Prior aligned SIC results credited; E/87 unchanged; Lean pending. Not general SIC existence or unrestricted cyclicity.
+
+## Coprime and noncoprime CRT kernel collapse (R266–R267)
+
+[Square-discriminant coprime classification](coprime-kernel-collapse/r266.pdf) · [noncoprime unipotent exclusion](coprime-kernel-collapse/r267.pdf) · [R266 exact verifier](coprime-kernel-collapse/verify_round266.py) · [R267 exact verifier](coprime-kernel-collapse/verify_round267.py) · [scope and priority](coprime-kernel-collapse/PRIORITY.md). R266/R267 independently corrected and checked: for odd d=m²−1, even m≥8, coprime two-sided kernels are at most partial parity; two-prime-power Dickson alternatives are necessary only. Without coprimality, unitary prime-factor kernel p-elements excluded for d>15; prime-power local ceiling and full non-twin semiprime embedding, odd cyclic torus subgroup via R233/R234; twin kernel≤C2. Both original exact verifiers 5/5 passed; earlier R238 and aligned SIC literature credited. No unrestricted SIC/Zauner solution. Lean pending.

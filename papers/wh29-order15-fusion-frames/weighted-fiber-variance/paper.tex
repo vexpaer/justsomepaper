@@ -1,0 +1,92 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang}}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
+\newcommand{\F}{\mathbb F}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\rk}{\operatorname{rank}}
+\title{An Almost-Balanced Non-Dominant SIC Class and Near-Unity\\Aspect-Ratio Exclusions via Weighted Phase-Space Fibers}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 26, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+In the odd-dimensional WH SIC stabilizer problem we independently correct and improve the R274 handoff. For \(d=Aq\), \(q\) the largest prime occurring exactly once, all primes in \(A\) at least five, \(q+2<A\le2q-3\), every odd-order subgroup embeds in \(\mathrm{SL}_2(\F_q)\) and is cyclic toral. Genuine non-dominance additionally requires \(A\) to have at least two distinct prime divisors. For coupled \(p\)-rank two in \(d=LD\), \(L=p^e\), the exact fixed-Weyl compatible phase-fiber distributions and SIC block-weight variance sharpen the asymptotic sufficient aspect ratio from \(p^2/(p-1)^2\) to \(p^2/(p^2-1)\) as the two independent complementary prime-power factors grow. Exact finite exclusions reach \(L/D<1.007\). No universal cyclicity or SIC existence is claimed.
+\end{abstract}
+\section{A non-dominant class}
+We use the exact CRT purity \(\Tr\rho_M^2=(M+N)/(MN+1)\) when \(d=MN\) is coprime, the faithful projective symplectic representation of the stabilizer, the fixed-Weyl criterion, and the single-prime-power top-layer exclusion of R270. All are prior work \cite{r272}. For an odd prime \(\ell\), on a coprime active product \(B\) of prime-power dimensions, a nontrivial order-\(\ell\) symplectic component on each factor gives \(|\Tr U^j|=1\) for \(1\le j<\ell\), since each fixed-label group is trivial. Thus the largest eigenspace is at most \((B+\ell-1)/\ell\), by Fourier inversion. An order-\(p\) Clifford on dimension \(p\ge5\) has maximal eigenspace size at most two (a nontrivial unipotent produces a quadratic phase, a displacement has simple spectrum). On \(p^e\), \(e\ge2\), order-\(p\) symplectic elements lie in the top principal layer by the order-lifting lemma, and nonconstant quadratic-plus-linear block phases have fibers at most \(2p\); their maximal eigenspaces have size at most \(2p^{e-1}\).
+\begin{theorem}
+Let \(d=Aq\) be odd, \(q\parallel d\) its largest prime, all prime divisors of \(A\) at least five, and \(q+2<A\le2q-3\). Every odd-order stabilizer subgroup \(H\) of a rank-one WH SIC fiducial embeds faithfully in \(\mathrm{SL}_2(\F_q)\) and is cyclic of order dividing \((q-1)/2\) or \((q+1)/2\). If \(A\) has at least two distinct prime divisors, every prime-power factor is non-dominant. If \(d+1\) is nonsquare the oddness input R234 applies to the full unitary stabilizer, giving the corresponding full-group conclusion.
+\end{theorem}
+\begin{proof}
+If \(q\mid |H|\), a prime-order-\(q\) element is scalar on \(A\): no smaller odd prime \(r\) has \(q\mid r(r^2-1)\), and the higher principal kernels are \(r\)-groups. Its \(q\)-side maximal eigenspace size is at most two, which contradicts \(\rk\rho_q\ge(Aq+1)/(A+q)>2\). The fixed-Weyl criterion removes projective displacement-only factors.
+
+Suppose a nontrivial kernel of the projection onto \(q\) contains an element of odd prime order \(\ell\ne q\). The element acts on \(A\) alone. If \(\ell\nmid A\), let \(A_1\) be its active product and \(A_0=A/A_1\). For \(A_0>1\), \(A_1\le A/5<q<A_0q\) and the active factor rank is larger than \(A_1/2>(A_1+2)/3\), a contradiction. If \(A_1=A\), compare the rank to \((A+2)/3\). In the strict window \(A<2q-3\),
+\[
+3(Aq+1)-(A+2)(A+q)= A(2q-2-A)-(2q-3)>0
+\]
+by concavity and endpoint values at \(q+2,2q-4\). At \(A=2q-3\) equality is possible only for \(\ell=3\); it additionally requires the SIC marginal to be the normalized entire largest eigenspace projector \(\Pi/M\), \(M=(A+2)/3\) integer. Center the local affine action by Weyl conjugation (the order-three semisimple action has \(F-I\) invertible). The projector \(3\Pi=\sum_{j=0}^2\lambda^{-j}U^j\), with \(U^3=I\), has the property \(3\Tr(\Pi D_v)\) is an algebraic integer for every Weyl label \(v\): each \(D_v U^j\) has finite order, by the fixed-point-free geometric-series identity for nonidentity powers, and by finite WH order otherwise. The squared modulus of an algebraic integer is an algebraic integer. The nonzero Weyl expectation of the SIC marginal would imply the rational number
+\[
+ \frac{9M^2}{Aq+1}=\frac{2q-1}{q-1}=2+\frac1{q-1}
+\]
+is an integer, impossible. Thus this boundary is also excluded.
+
+If \(\ell=p\mid A\), write \(A=p^e B\). If the \(B\)-component is scalar, the single-prime-power stabilizer exclusion R270 already rules out the pure-local order-\(p\) element (for \(e=1\), use dimension \(p\) eigenspace size at most two and the complementary dimension \(Bq\); if \(B=1\), \(A=p>q\) contradicts largest prime). Otherwise let \(B_1\) be the nonempty active product in \(B\), \(B_0=B/B_1\). Every factor of \(B_1\) is a prime power on a prime \(r\equiv\pm1\bmod p\), so \(B_1\ge2p-1\). The maximal eigenspace of its Clifford action is at most \((B_1+p-1)/p<3B_1/(2p)\le 3B_1/10\). Tensor with the \(p^e\)-factor (whatever its spectrum): the whole selected eigenspace has rank less than \(3p^eB_1/10\), by convolution of local multiplicities. If \(B_0=1\) the purity requires rank at least \((A+2)/3\); if \(B_0>1\), then \(p^eB_1\le A/5<q<B_0q\) and requires rank larger than \(p^eB_1/2\). Both contradict the estimate.
+
+Thus there is no nontrivial odd-primary kernel. The subgroup embeds faithfully into \(\mathrm{SL}_2(\F_q)\) with odd order coprime to \(q\); Dickson's prime-field classification gives the stated odd torus conclusion. When \(A\) has at least two prime-power factors, each is at most \(A/5<q\); since \(q<A\), all factors are non-dominant. Without this additional hypothesis \(A\) itself could be a dominant prime power.
+\end{proof}
+
+\section{A stronger fiber second moment}
+For \(d=LD\), \(L=p^e,\ p\ge5,e\ge2,\gcd(L,D)=1\), suppose \(P\simeq C_p^2\) stabilizes a SIC and both CRT projections are faithful. The \(L\)-projection lies in the top principal layer. The previous exact quadratic value-set theorem \cite{r273} proves the fixed-Weyl constraints on its affine phase pencil: for every rank-one quadratic form the linear part annihilates its polar radical; split pencils center simultaneously. Let \(\Psi:\F_p^2\to\F_p^2\) be the joint phase map, with fiber sizes \(k_y\). Its three possibilities give:
+\[
+\begin{array}{c|cc}
+ &\sum_y k_y^2&\max_y k_y\\\hline
+\text{split}&(2p-1)^2&4\\
+\text{external}&2p^2-1&4\\
+\text{common root}&3p^2-2p&p+1\text{ (upper bound)}
+\end{array}
+\]
+For the split case the centered square map in each coordinate gives the product of the two moments \(2p-1\). For the external case, \(\Psi=z^2+c\bar z\) up to translation and target change. Every nonzero difference \(v\) determines exactly one midpoint of a collision, as in \cite{r273}; adding the diagonal pairs gives \(2p^2-1\), and the quartic argument gives the upper bound four (including \(c=0\)). For the common-root case, after translation \(\Psi=(x^2,xy+ax+by)\). Group the first coordinate by \(x\) and \(-x\). Each nonzero pair with both \(x+b,-x+b\ne0\) contributes \(4p\) to the second moment. If \(b\ne0\) there is one exceptional pair, which instead contributes \((p+1)^2+p-1=p^2+3p\), and the zero-coordinate row contributes \(p\). If \(b=0\) there is no exceptional nonzero pair but the zero-coordinate row contributes \(p^2\). Both give \(3p^2-2p\), with maximum fiber at most \(p+1\).
+
+\section{The weighted obstruction}
+Let \(w_x\) be the SIC probability on each of the \(p^2\) joint blocks of \(X^{p^{e-1}},Z^{p^{e-1}}\); let \(d=LD\). Exact Fourier Parseval using every nonidentity Weyl expectation yields
+\[
+ \sum_x (w_x-p^{-2})^2 = \sigma^2=\frac{p^2-1}{p^2(d+1)}.
+\]
+The complementary projection of \(P\) lies in a product of cyclic order-\(p\) toral groups. Choose two independent local characters on distinct prime-power factors \(Q_1,Q_2\) of \(D\). Write \(D_0=D/(Q_1Q_2)\) and define
+\[
+ m_* = D_0\,\left\lfloor\frac{Q_1+p-1}{p}\right\rfloor
+                 \left\lfloor\frac{Q_2+p-1}{p}\right\rfloor .
+\]
+The exact multiplicities for a single-factor prime-order operator are balanced, by trace Parseval, and this is a valid bound on each joint multiplicity on \(D\). To see this, for each residual character sector of dimension \(b\) there is exactly one ordered pair of character labels on the independent factors for the desired joint eigenvalue; sum the product bound over residual sectors. One must not multiply maximal multiplicities of \emph{all} coupled factors, since additional characters can be dependent.
+
+Set \(s_y=\sum_{\Psi(x)=y}w_x\). With \(\Delta_y=s_y-k_y/p^2\), Cauchy--Schwarz gives
+\[
+ \|\Delta\|_2\le\sqrt{\max_y k_y}\,\sigma,\qquad
+ \|s\|_2\ge p^{-2}\sqrt{\sum_y k_y^2}-\sqrt{\max_y k_y}\,\sigma.
+\]
+For the split and external pencils this is at least
+\(\sqrt{2p^2-1}/p^2-2\sigma\). For the common-root pencil it is also at least this value: since \(Q_1,Q_2\ge2p-1\) we have \(\sigma\le 1/(p(2p-1))\); the difference in the first terms is at least \((p-1)^2/(4p^3)\), while
+\[
+(\sqrt{p+1}-2)\sigma
+ \le \frac{p-3}{4p(2p-1)}
+ \le \frac{(p-1)^2}{4p^3}.
+\]
+The first inequality is the concavity tangent at \(4\), and the second is obtained by multiplication (the resulting difference is \(p^3-2p^2+4p-1>0\)).
+Since the state is a joint eigenvector, the marginal \(\rho_D\) is block diagonal on joint eigenvalue sectors of ranks at most \(m_*\) and traces \(s_y\), up to relabeling. Hence
+\[
+\boxed{\displaystyle
+ \sqrt{\frac{m_*(L+D)}{LD+1}}
+ \ \ge\ \frac{\sqrt{2p^2-1}}{p^2}
+          -2\sqrt{\frac{p^2-1}{p^2(LD+1)}} .}
+\]
+Violation excludes \(P\). This is an exact quantitative bound for every number of complementary factors. Under the dominance hypotheses of R272, rank three is already excluded by R273 and the noncyclic case requires such a \(P\); whenever the bound is violated the full odd group is cyclic.
+For fixed \(p\) and independent coupled factors \(Q_1,Q_2\to\infty\), \(m_*/D\to p^{-2}\) and the variance error tends to zero. For every fixed \(\varepsilon>0\), \(L/D\ge p^2/(p^2-1)+\varepsilon\) eventually contradicts the inequality. This is an asymptotic sufficient ratio, not an assertion that it suffices at all finite \(D\). The threshold \(p^2/(p^2-1)\) tends to one quadratically in \(1/p\), improving the incoming R274 \(p^2/(p-1)^2\).
+For actual finite examples, the exact radical test \(\sqrt X>\sqrt Y+\sqrt Z\) is equivalent to \(X-Y-Z>0\) and \((X-Y-Z)^2>4YZ\); here \(X=(2p^2-1)/p^4\), \(Y=4\sigma^2\), \(Z=m_*(L+D)/(LD+1)\). The attached verifier independently checks examples with two primes in \(D\), including \(p=23,e=5,D=2207\cdot2897\), \(L/D=6436343/6393679<1.007\).
+\section{Scope and evidence}
+Prior inputs are the single-factor exclusions, purity and group classification R270--R272 and the fixed-Weyl pencil theorem R273. The incoming R274 non-dominant result is corrected by separating the pure-prime-power cofactor case and retaining only odd-subgroup claims when oddness is not known. The boundary projector obstruction, exact compatible fiber moments and sharper variance threshold are the present new contributions. The exact verifier checks representative finite-field maps, all non-dominant dimensions through a fixed census, and the explicitly stated integer radical tests; neither enumeration nor primality of arbitrary SIC examples is substituted for proof. No universal cyclicity for \(L>D\), SIC existence, general Zauner theorem, first-priority certification or Lean formalization is claimed. AI assistance included Gemini R274 and independent mathematical reconstruction and verification.
+\begin{thebibliography}{9}
+\bibitem{r272} X. Wang, R270--R272, \href{https://github.com/vexpaer/justsomepaper/tree/758c4ab81bbf24799bfd54aecb7fca88bf3b4ad7/papers/wh29-order15-fusion-frames/coprime-kernel-collapse}{Dominant prime-power baselines}, Dec. 2026.
+\bibitem{r273} X. Wang, \emph{Fixed-Weyl Constraints, Exact Quadratic Value Sets, and Sharper Prime-Power SIC Stabilizer Obstructions}, \href{https://github.com/vexpaer/justsomepaper/commit/33f4c0a893a48843773a31034bf2fa95157bd7d6}{R273 baseline}, Dec. 2026.
+\bibitem{appleby} D. M. Appleby, Symmetric informationally complete-positive operator valued measures and the extended Clifford group, J. Math. Phys. 46 (2005), 052107.
+\end{thebibliography}
+\end{document}
+

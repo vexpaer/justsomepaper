@@ -182,3 +182,10 @@ Theorem 2.38 gives the same exact mixed-prime rank and signed omissions as Theor
 ### Sharp cyclic Smith entropy and universal initial interval
 
 [PDF](sharp-cyclic-smith-entropy/paper.pdf) · [TeX](sharp-cyclic-smith-entropy/paper.tex) · [cyclic verifier](sharp-cyclic-smith-entropy/verify.py) · [interval verifier](sharp-cyclic-smith-entropy/verify_universal.py) · [priority](sharp-cyclic-smith-entropy/PRIORITY.md). At fixed two-prime depth (2,2), the maximum cyclic Smith order, maximum exponent, and largest complete initial interval of realizable cyclic orders all have logarithm 0.5 P² log min(P,Q/P)+O(P²) with absolute error. Two-pool Sylvester Gram coupling with cyclic recurrence; reusable positive/negative reference leaves in existing second-pool blocks encode arbitrary mixed-radix digits without changing left-block supports. At level n=13225, one cyclic order 2^768−1 and every cyclic order 1≤N<2^704 are realized. 71 actual physical CRT selections, 43 direct Smith forms, 54 modular ranks, 416,784 brute congruence comparisons, 7,807,488 sparse incidence checks and 2,602,425 unit pivots pass. Scope-only A/66 (16/19/8/14/4/5); full numerical project remains Pending with null scores; no Lean, general numerical or global first claim.
+
+
+## Finite abelian Smith group rank entropy
+
+Sharp initial interval extended to finite abelian groups with bounded or growing generator rank h. Every group with at most h generators and |G|K^h<T realized at the same fixed depth-(2,2) level when t+2h+1≤P and 2tK+5h≤Q. Independent signed-reference chains and segmented radix recurrence preserve the leading 1/2 entropy coefficient for fixed h (and h=o(P) when aspect ratio diverges). At n=13225 every group of order <2^500 with at most four generators occurs. 21 actual CRT selections, six direct Smith forms, 72,012 brute comparisons, 3,580,272 sparse incidences, and 1,188,171 unit pivots passed. Scope-only A/66 retained; earlier cyclic universal interval credited; no numerical Schanuel resolution, global priority or Lean. Full project Pending.
+
+[PDF](abelian-smith-rank-entropy/paper.pdf) · [TeX](abelian-smith-rank-entropy/paper.tex)

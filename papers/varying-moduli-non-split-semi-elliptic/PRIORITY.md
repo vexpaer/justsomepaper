@@ -162,3 +162,6 @@ December 25 [Exact Smith-group saturation](cycle-replay-saturation/PRIORITY.md) 
 
 
 December 25 [Cyclic Smith entropy and universal interval](sharp-cyclic-smith-entropy/PRIORITY.md) credits earlier grounded cycles, mixed Hadamard direct sums, sharp total-order upper, and classical integer elimination. New scope is sharp cyclic/maximum exponent/initial interval at fixed depth; no exclusive global priority or numerical claim.
+
+
+December 25: [Finite abelian group rank entropy](abelian-smith-rank-entropy/PRIORITY.md) credits cyclic interval and total order bounds, and isolates independent reference segmentation.

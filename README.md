@@ -2,7 +2,7 @@
 
 Mathematical research by **Ximing Wang**, with AI assistance and reproducible Lean 4 proof artifacts.
 
-**282 research paper directories · 50 independent formalizations · 332 indexed projects**
+**283 research paper directories · 50 independent formalizations · 333 indexed projects**
 
 [Releases](https://github.com/vexpaer/justsomepaper/releases) · [Zenodo / DOIs](ZENODO.md) · [Priority and prior work](PRIORITY.md) · [CI dashboard](https://github.com/vexpaer/justsomepaper/actions) · [Publication workflow](PUBLICATION.md) · [Improvement backlog](improvement.md)
 
@@ -12,7 +12,7 @@ Mathematical research by **Ximing Wang**, with AI assistance and reproducible Le
 | --- | ---: | --- | ---: |
 | 🐦‍🔥 **O** | 90+ | **Outstanding** — Landmark open problem or deep breakthrough | 3 |
 | 🐈 **E** | 75–89 | **Exceeds Expectations** — Sharp new theorem or substantial resolution | 33 |
-| 🦌 **A** | 65–74 | **Acceptable** — Solid advance or verified formalization | 43 |
+| 🦌 **A** | 65–74 | **Acceptable** — Solid advance or verified formalization | 44 |
 | 🐇 **P** | 45–64 | **Poor** — Incremental progress or partial bound | 173 |
 | 🐕 **D** | 25–44 | **Dreadful** — Minor note or narrow observation | 56 |
 | 🧌 **T** | 0–24 | **Troll** — Routine exercise or elementary note | 11 |
@@ -349,10 +349,11 @@ Entries are grouped by subject rather than import date. Mathematical results, re
 | [Yanagi's density-matrix trace inequality conjecture](papers/yanagi-trace-inequality-conjecture/) | Explicit $3\times 3$ and all-$n\ge 3$ counterexamples disproving the conjecture, an $n=2$ exact identity with equality iff $[A,B]=0$, and an $\Omega(\log n)$ lower bound showing no dimension-free constant exists | [v1.0.1](https://github.com/vexpaer/justsomepaper/releases/tag/yanagi-trace-inequality-conjecture-v1.0.0) | [![Yanagi Trace](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/yanagi-trace-inequality-conjecture-lean.yml?branch=main&label=Yanagi%20Trace)](https://github.com/vexpaer/justsomepaper/actions/workflows/yanagi-trace-inequality-conjecture-lean.yml) | 🐇 **P** |
 | [q-commutator — parameter-uniform counterexamples](papers/q-commutator-parameter-counterexamples/) | All real q != 0,1 in n>=3; all negative q; both-traceless sufficient dimension | [v1.0.1](https://github.com/vexpaer/justsomepaper/releases/tag/q-commutator-parameter-counterexamples-v1.0.0) | [![q-Commutator](https://img.shields.io/badge/Matrix%20Lean%20audit-passed-brightgreen?label=q-Commutator)](https://github.com/vexpaer/justsomepaper/actions/runs/47043984638/job/144039071065) | 🐇 **P** |
 
-### Dynamical systems and fluid mechanics (32)
+### Dynamical systems and fluid mechanics (33)
 
 | Paper | Main result / scope | Release | Lean / verification | O.W.L. |
 | --- | --- | --- | --- | --- |
+| [Near-circular elliptic billiards — joint orbit-average surjectivity](papers/ellipse-orbit-average-joint-surjectivity/) | Unweighted joint L² surjectivity of triangle and quadrilateral orbit averages onto their invariant spaces for 0<κ≤0.001; right-inverse norms Θ(1/κ). Not nonlinear Birkhoff–Poritsky. | Preprint on main | Not Lean-formalized; [exact verifier](papers/ellipse-orbit-average-joint-surjectivity/verify_bounds.py). | 🦌 **A** |
 | [Round 91 — Hyperbolic geodesic three-vortex stability](papers/hyp3v-geodesic-stability/) | 🟡 Corrected isosceles rotation and threshold; exact nonlinear orbital stability on the open elliptic interval at nonzero momentum. All admissible degenerate endpoints classified: isosceles stable (quartic confinement), asymmetric unstable (cubic cusp). Ambient zero Jordan blocks classified, with an exact interval of discrepancy from the 2014 criterion. Critical reduced periods and both cusp passage times calculated. A two-parameter circulation unfolding gives the local cusp and exact leading fold law. Priority remains provisional. | [v0.1.0 (superseded by main)](https://github.com/vexpaer/justsomepaper/releases/tag/hyp3v-geodesic-stability-v0.1.0) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/hyp3v-geodesic-stability-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/hyp3v-geodesic-stability-lean.yml) Scoped Lean 4.36.0 algebra built locally; not end-to-end dynamics. | 🥚 Pending |
 | [Montaldi–Tokieda — complete lower-mode sign classification](papers/montaldi-tokieda-complete-classification/) | 🟡 Provisional novel global polynomial sign classification, ten exact strip thresholds and 223 finite pairs; Hamiltonian reduction and D4 branch analysis rely on Round 85. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/montaldi-tokieda-complete-classification-v1.0.0) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/montaldi-tokieda-complete-classification-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/montaldi-tokieda-complete-classification-lean.yml) Gemini-reported 14/14, 52 theorems; scoped integer certificates, not end-to-end vortex dynamics. Python 4/4; CI pending. | 🥚 Pending |
 | [Montaldi–Tokieda — general lower-mode vortex bifurcations](papers/montaldi-tokieda-general-lower-modes/) | 🟡 Provisional novel lower-mode quartic closed form and infinite-family sign classifications; primary-mode results prior. Hamiltonian-to-coefficient and D4 derivations need further review. | [v1.0.0](https://github.com/vexpaer/justsomepaper/releases/tag/montaldi-tokieda-general-lower-modes-v1.0.0) | [![Lean](https://img.shields.io/github/actions/workflow/status/vexpaer/justsomepaper/montaldi-tokieda-general-lower-modes-lean.yml?branch=main&label=Lean)](https://github.com/vexpaer/justsomepaper/actions/workflows/montaldi-tokieda-general-lower-modes-lean.yml) Gemini-reported Lean 4.36.0 14/14, 59 theorems, 0 sorry; scoped integer/fraction certificates; CI pending. | 🥚 Pending |

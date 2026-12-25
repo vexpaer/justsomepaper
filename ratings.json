@@ -20,13 +20,39 @@
   "counts": {
     "O": 3,
     "E": 33,
-    "A": 43,
+    "A": 44,
     "P": 173,
     "D": 56,
     "T": 11,
     "Pending": 13
   },
   "projects": {
+    "papers/ellipse-orbit-average-joint-surjectivity": {
+      "grade": "A",
+      "assessment": "provisional",
+      "total": 67,
+      "dimensions": {
+        "difficulty": 17,
+        "originality": 17,
+        "importance": 12,
+        "reach": 11,
+        "history_attention": 6,
+        "method_innovation": 4
+      },
+      "basis": "Gemini2 G2-04 independently repaired: joint triangle/quadrilateral orbit averages on near-circular ellipses 0<κ≤10^-3 surject unweighted L² onto invariant function ranges, with right inverse bound 12/κ and lower 1/(2κ). Exact weighted contraction and rotation-average weight identity bridge invariant dual norms; 38 exact inequalities and 3280 substitutions. Classical caustic coordinates credited, not nonlinear Birkhoff–Poritsky or Sobolev tame inverse. No Lean; priority provisional.",
+      "assessment_date": "2026-12-25",
+      "gate_checks": {
+        "A": true,
+        "E": false,
+        "O": false
+      },
+      "evidence": [
+        "papers/ellipse-orbit-average-joint-surjectivity/paper.tex",
+        "papers/ellipse-orbit-average-joint-surjectivity/paper.pdf",
+        "papers/ellipse-orbit-average-joint-surjectivity/verify_bounds.py",
+        "papers/ellipse-orbit-average-joint-surjectivity/PRIORITY.md"
+      ]
+    },
     "papers/catch-up-counter-translation": {
       "grade": "P",
       "assessment": "provisional",

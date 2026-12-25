@@ -7,3 +7,10 @@ Erdős–Selfridge odd distinct covering (Erdős #7), Gemini2 G2-02 R3 independe
 [PDF](paper.pdf) · [TeX](paper.tex) · [exact verifier](verify.py) · [independent verifier](verify_independent.py) · [priority](PRIORITY.md) · [rating](RATING.md)
 
 Run `python verify.py` then `python verify_independent.py`. All certificates use rational arithmetic; logs record exact fractions. No release or DOI.
+
+
+## Forced primes and joint valuation constraints
+
+For hypothetical odd distinct coverings with lcm Q, 7|Q when ω(Q)≤49, 11|Q when ω(Q)≤12, 13|Q when ω(Q)≤10. If ω(Q)≤10 and v₃(Q)=3, then 165375=27·125·49 divides Q. Additional joint valuation implications in the theorem. No numerical bound on Q or other heights. Prior Fang/Dai/Eriksson methods credited; independently corrected nonuniform two-tree four-branch bound and exact affine tails, all 67,116 scalar transitions, 195,328 branch integral comparisons and 21,504 tail checks pass. General conjecture open; no Lean.
+
+[PDF](forced-primes-joint-valuations/paper.pdf) · [TeX](forced-primes-joint-valuations/paper.tex) · [Verification files](forced-primes-joint-valuations/)

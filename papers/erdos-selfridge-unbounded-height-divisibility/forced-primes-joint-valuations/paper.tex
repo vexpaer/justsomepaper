@@ -1,0 +1,380 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Forced Small Primes and Joint Valuation Constraints\\in Odd Distinct Covering Systems}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 2026}
+\hypersetup{pdfauthor={Ximing Wang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a hypothetical odd distinct covering with period $Q$, we establish
+$7\mid Q$ when $\omega(Q)\le49$, $11\mid Q$ when $\omega(Q)\le12$,
+and $13\mid Q$ when $\omega(Q)\le10$. We also obtain joint valuation obstructions:
+if $\omega(Q)\le10$ and $v_3(Q)=3$, then $49\mid Q$; if
+$\omega(Q)\le10$ and $v_3(Q)=3$, then $125\mid Q$.
+All other prime-power heights remain unbounded.
+The proof applies exactly evaluated scalar and joint branch distortion bounds and
+requires neither a numerical bound on $Q$ nor an enumeration of residue classes.
+The general Erd\H{o}s--Selfridge conjecture remains open.
+\end{abstract}
+\section{The results}
+Let $Q$ be the least common multiple of the moduli of a finite covering of
+$\mathbb Z$ by residue classes with pairwise distinct, odd moduli greater
+than one. Write $r=\omega(Q)$.
+\begin{theorem}\label{thm}
+The following implications hold:
+\begin{align*}
+r\le49&\Longrightarrow 7\mid Q,\\
+r\le12&\Longrightarrow 11\mid Q,\\
+r\le10&\Longrightarrow 13\mid Q,\\
+r\le10,\ v_3(Q)\le3&\Longrightarrow v_7(Q)\ge2,\\
+r\le10,\ v_3(Q)\le3&\Longrightarrow v_5(Q)\ge3,\\
+r\le10,\ v_3(Q)\le4,\ v_5(Q)\le2&\Longrightarrow v_7(Q)\ge2,\\
+r\le9,\ v_3(Q)\le4&\Longrightarrow v_7(Q)\ge2.
+\end{align*}
+\end{theorem}
+The earlier unbounded-height note in this project establishes
+$27\mid Q$ for $r\le12$ and $675\mid Q$ for $r\le11$
+\cite{previous}. In conjunction with Theorem~\ref{thm}, if $r\le10$ and
+$v_3(Q)=3$ then $165375=27\cdot125\cdot49$ divides $Q$.
+The prime-presence claims do not assume the valuations of $3$ or $5$ are bounded.
+
+\section{Distortion and infinite heights}
+We use Fang's scalar comparison \cite[Section 2]{fang}, building upon
+the distortion method of Balister--Bollob\'as--Morris--Sahasrabudhe--Tiba
+\cite{bbmst} and the joint convex comparison of Dai--Li--Li--Yi
+\cite{dai}. Here is the relevant form and justification.
+For an ordered odd prime profile $(p_i,a_i)$, choose rational caps
+$1\le c_i\le p_i$. Set
+\[
+ \sigma_i=\sum_{e=1}^{a_i}p_i^{-e},\qquad
+ f_i(z)=(1-c_i+c_i z)_+,\qquad
+ \Pr(T_i\ge e)=c_i p_i^{-e}\ \ (1\le e\le a_i)
+\]
+with independent $T_i$, zero tails above $a_i$, and
+$U_i=\prod_{j<i}(1+T_j)$. Then
+\[
+ L=\sum_i\mathbf E f_i(\sigma_iU_i)<1
+ \tag{1}
+\]
+excludes coverage.
+Indeed, identify $\mathbb Z/Q\mathbb Z$ with the product of
+prime-power coordinates and sample the coordinates in order.
+For each preceding prefix, let $\alpha_i$ be the fraction of coordinate
+$i$ covered by classes whose largest prime is $p_i$. A probability
+density bounded by $c_i$ relative to uniform can place
+$f_i(\alpha_i)$ mass on that bad set: allocate as much mass as possible
+to its complement, uniformly on each part. Later choices preserve the
+marginal on that prefix. For a depth-$e$ cylinder in coordinate $j$,
+the conditional probability is at most $c_jp_j^{-e}$.
+For a convex increasing function of a nonnegative weighted sum of indicators,
+nested indicators with a common uniform parameter maximize the expectation
+among indicators with these upper probabilities: order the bounds decreasingly,
+telescope the increments of the function, and majorize each increment by
+the value with all preceding weights present. Iterating backwards over
+the earlier coordinates and filling out every possible exponent vector
+gives $\mathbf E f_i(\alpha_i)\le
+\mathbf E f_i(\sigma_iU_i)$. Distinctness is used because at
+most one congruence occurs per modulus. Therefore (1) follows by summing
+over stages and using the union bound.
+
+For fixed admissible caps, decreasing a prime or increasing its height
+can only increase the bound, by coupling the tails using common uniforms
+and using monotonicity of each $\sigma_i$. We may even set $a_i=\infty$,
+with $\sigma_i=1/(p_i-1)$; this gives a dominating bound for every finite
+height. The product $U_i$ has finite first moment, so the expectation is
+finite for this finite ordered support.
+
+For the prime-absence cases with $r\le R$, pad the actual support to $R$
+by adjoining larger unused odd primes, still excluding the missing prime.
+A cover with the original moduli remains a cover of the enlarged period.
+Compress the ordered support to the first $R$ odd primes omitting the
+specified missing prime, and set all heights to infinity.
+The caps are admissible for the compressed primes and hence for every
+actual prime. For joint-valuation cases, $3,5\mid Q$ by \cite{dai},
+and $7\mid Q$ by the first assertion of Theorem~\ref{thm}, proved
+independently of the other assertions. Thus they occupy the first three
+coordinates. As above, pad to the specified rank, compress to the first
+$R$ odd primes, and cap the stated valuations. These operations justify
+the reference profiles in Table~\ref{tab}. In particular, the positive
+height $a_7=1$ profile never stands for absence of $7$.
+
+\section{Exact finite evaluation}
+Write $\mu_i=\mathbf E U_i=\prod_{j<i}(1+c_j\sigma_j)$ and choose
+$B=1+\max_i\lceil1/\sigma_i\rceil$. For $u\ge B$ the following
+positive correction is zero. Directly from $x_+=x+(-x)_+$ we have
+\[
+ \mathbf E f_i(\sigma_iU_i)
+ = c_i\sigma_i\mu_i-(c_i-1)
+ +\sum_{1\le u<B}w_i(u)(c_i-1-c_i\sigma_i u)_+,
+ \tag{2}
+\]
+where $w_i(u)=\Pr(U_i=u)$. Thus all of the unbounded tail is accounted
+for exactly by the linear first-moment term.
+For $u<B$, initialize $w_1(1)=1$ and update
+\[
+ w_{i+1}(v)=\sum_{u(e+1)=v}w_i(u)
+   \big(\Pr(T_i\ge e)-\Pr(T_i\ge e+1)\big),\quad v<B.
+\]
+States outside the retained range cannot re-enter. This yields a finite
+rational computation even at infinite height.
+
+Every cap in the appendix is the indicated integer divided by $1000$.
+The accompanying \texttt{verify.js} implements (2) both with exact
+rational common denominators and by directed rounding at
+$10^{30}$ and $10^{40}$. In the exact recursion, the stage probability
+denominator is $1000p_i^E$, where $E=B-1$ at infinite height and
+$E=\min(a_i,B-1)$ at finite height. The integer denominator is
+sufficient for all transitions to $v<B$. The positive correction is
+evaluated with the exact probability numerators. There are $67116$
+retained state transitions across all seven profiles.
+
+\begin{table}[ht]
+\centering\small
+\caption{Certified scalar losses, strictly below the stated bound.}\label{tab}
+\begin{tabular}{clrr}
+\toprule
+Profile&Reference condition&$B$&$10^9$ times upper bound\\
+\midrule
+1&$R=49$, omit $7$&233&999279191\\
+2&$R=12$, omit $11$&43&980127814\\
+3&$R=10$, omit $13$&37&986757662\\
+4&$R=10$, $a_3=3,a_7=1$&31&976754295\\
+5&$R=9$, $a_3=3,a_5=2$&29&991395531\\
+6&$R=10$, $a_3=4,a_5=2,a_7=1$&31&991167911\\
+7&$R=9$, $a_3=4,a_7=1$&29&989355457\\
+\bottomrule
+\end{tabular}
+\end{table}
+Every unspecified height is infinite. All exact rational certificates
+are less than one, as are both independently rounded upper bounds.
+The omission results follow directly; the assertions about $v_7$ follow
+by separately excluding absence of $7$ via Profile 1, and positive
+height $1$ via the relevant capped reference profile.
+Profile 5 proves the weaker rank-nine $v_5$ implication independently.
+The next section proves the rank-ten $v_5$ implication.
+
+\section{Joint branch certificate for the rank-ten five-adic bound}
+By \cite{previous}, $27\mid Q$ and $25\mid Q$ for rank at most ten.
+It remains to exclude $v_3(Q)=3,v_5(Q)=2$.
+We use Fang's joint comparison \cite[Sections 3 and 5]{fang} with a
+nonuniform leaf distribution closing its remaining hard case in
+the unbounded-height rank-ten profile.
+
+\paragraph{The two trees.}
+Complete the classes of moduli $3,9,27$ to disjoint pure-power classes:
+a finer pure class which conflicts with an earlier fixed class is contained
+in it, and can be moved without losing coverage. Absent classes may be
+added. The complement has fourteen leaves out of twenty-seven.
+After deleting the depth-one and depth-two cylinders, the two surviving
+branches have size six and nine; the final single leaf is removed
+from either branch. Thus there are just two shapes, $(5,9)$ and $(6,8)$,
+up to swapping branches and permuting children. Label these trees $0$ and $1$.
+Write $m_b$ for the mass in branch $b$, $b=0,1$, and $u_{b,d}$
+for the maximum global mass of any depth-$d$ cylinder in that branch,
+$d=1,2,3$. Hence $u_{b,1}=m_b$. 
+
+On the five-adic coordinate, similarly complete the pure classes
+of moduli $5,25$ to disjoint classes, leaving nineteen out of
+twenty-five leaves. Also place a class of modulus fifteen avoiding
+the fixed pure classes of moduli three and five: if the original
+class intersects either it is contained therein and may be moved;
+if absent it may be added.
+Let $b_*$ denote the surviving ternary branch of the tagged class.
+On the untagged branch use uniform measure on the nineteen surviving
+five-adic leaves. On branch $b_*$ use a mixture, with weight
+$\theta$ on the further conditional measure away from the tagged
+five-adic digit. At most five leaves are removed in this additional
+conditioning, leaving at least fourteen. Thus individual leaf
+masses conditional on the branch are bounded by
+\[
+ \rho_{b_*}=(1-\theta)/19+\theta/14,\qquad
+ \rho_{1-b_*}=1/19.
+\]
+The union bound for all mixed $(3,5)$ classes is
+\begin{equation}
+ L_{35}=\frac{5(1-\theta)m_{b_*}}{19}
+       +\max_b\rho_bu_{b,1}
+       +6\sum_{d=2}^3\max_b\rho_bu_{b,d}.
+ \label{eq:35}
+\end{equation}
+The first term handles the tagged modulus fifteen, the second
+handles $3\cdot25$, and the last sums the two possible five-adic
+depths for each deeper ternary cylinder. Pure classes have mass zero.
+
+\paragraph{Subsequent stages.}
+For a later prime $p_i$ let $U=\prod_{7\le p_j<p_i}(1+T_j)$,
+using independent scalar comparison exponents as above.
+In the two branches use a common uniform parameter to couple
+$T_{5,b}$, with tails
+$\Pr(T_{5,b}\ge e)=\rho_b5^{2-e}$, $e=1,2$.
+Set $g_b=1+T_{5,b}$ and $g_*=\min(g_0,g_1)$.
+The later-stage bound, in the notation of Fang's joint formula, is
+\begin{equation}
+ \max_{A\in\{0,1\}^3}\mathbf E\max_{D\in\{0,1\}^3}
+ \sum_{b=0}^1\int_0^{m_b} f_i(\sigma_i Z_b(v))\,dv,
+ \label{eq:joint}
+\end{equation}
+where
+\[
+ Z_b(v)=g_bU+
+ \sum_{d=1}^3
+ \big((g_b-g_*)U+\mathbf 1_{A_d=b}
+ +(g_*U-1)\mathbf 1_{D_d=b}\big)\mathbf 1_{v\le u_{b,d}}.
+\]
+For clarity, after the backward convex comparison on nonternary
+coordinates the two available exponent-vector sets are nested
+because the five-adic bounds have a shared uniform parameter and
+the other comparison variables are common. Their sizes are $g_bU$,
+with intersection of size $g_*U$. For each positive ternary depth,
+the zero nonternary exponent vector has weight at most $\sigma_i$
+and its branch allocation is fixed before the state (encoded by $A$).
+The remaining shared nonzero vectors have total weight at most
+$\sigma_i(g_*U-1)$ and may be allocated adversarially after seeing
+the state (encoded by $D$); the exclusive vectors contribute to
+their own branch. At each depth convexity allows the allocations
+to be increased to these totals and maximized at endpoints.
+The maximum over variable allocations and the expectation preserve
+convexity in the fixed zero-vector allocation, so its endpoint
+maximum lies \emph{outside} the expectation. Nested cylinder bounds
+within branch $b$ give the indicated intervals of lengths $u_{b,d}$.
+This gives~\eqref{eq:joint}, the same structural comparison as
+\cite[Section 5]{fang}. No assumption of independent ternary branches is made.
+
+As before, decreasing later primes and increasing their heights
+only increases this upper bound, since the integrand is increasing
+in the available counts and in $\sigma_i$, and expectation and
+maxima preserve the comparison. We can pad to ten primes, take
+$7,11,13,17,19,23,29,31$ for the subsequent coordinates, and set
+their heights to infinity. All caps remain admissible.
+
+\paragraph{The exact tail.}
+Use a shared discrete coupling of the two five-adic exponents,
+obtained by partitioning the unit interval at their four tail
+thresholds. For $U\ge32$ and all later primes,
+$\sigma_iU\ge1$, so every positive part in~\eqref{eq:joint}
+is in its linear regime. Maximizing each $D_d$ then chooses
+the branch with greater $u_{b,d}$, independent of $U$.
+Put $M_d=\max_b u_{b,d}$ and define
+\begin{align*}
+ s&=\sum_bm_b g_b+\sum_d
+        ((g_0-g_*)u_{0,d}+(g_1-g_*)u_{1,d}+g_*M_d),\\
+ k_A&=\sum_d(u_{A_d,d}-M_d).
+\end{align*}
+For a fixed five-adic state and $A$, the tail contribution is exactly
+\[
+ (1-c_i)\Pr(U\ge32)+c_i\sigma_i
+  \big(s\,\mathbf E(U\mathbf1_{U\ge32})+
+       k_A\Pr(U\ge32)\big).
+\]
+The two quantities involving the tail are obtained by subtracting
+the retained mass and first moment from the exact total mass and
+first moment. Thus the finite recursion needs only product states
+$U<32$, with no positive-tail error. We add the tail before
+maximizing over $A$.
+
+\paragraph{Four verified profiles.}
+For tree $0$ and tag $0$, and for tree $1$ with either tag, take
+uniform surviving ternary leaves, $\theta=0$, and
+\[
+ c_{\rm old}=(3/2,13/8,3/2,13/8,29/16,35/16,37/16,35/16).
+\]
+For the hard case tree $0$, tag $1$, take
+\[
+ m=(43/100,57/100),\qquad \theta=3/5.
+\]
+The five-leaf branch contains second-level cylinders of sizes
+two and three. Give these cylinders equal mass (uniform within
+each). On the nine-leaf branch use uniform measure. Consequently
+\[
+ u_0=(43/100,43/200,43/400),\quad
+ u_1=(57/100,19/100,19/300).
+\]
+This is not the distribution proportional to surviving leaf counts;
+the altered cylinder maxima are crucial. Take
+\[
+ c_{\rm hard}=(3/2,5/3,3/2,8/5,9/5,13/7,7/3,15/7).
+\]
+All weights are explicit rationals. The exact integer-common-denominator
+recursion, with the integral computed by interval lengths and
+checked against the direct sum over cylinder depths, gives:
+\begin{table}[ht]
+\centering
+\begin{tabular}{ccrr}
+\toprule
+Tree & Tagged branch & $10^9 L_{35}$ upper & $10^9L$ upper\\
+\midrule
+0&0&218045113&974069970\\
+0&1&203233083&997035522\\
+1&0&233082707&950752121\\
+1&1&270676692&988346106\\
+\bottomrule
+\end{tabular}
+\caption{All four two-tree, two-tag profiles excluded.}
+\end{table}
+The companion \texttt{verify\_branch.js} verifies exact rational
+losses, with $195328$ independent direct finite-state integral
+comparisons and $21504$ direct affine-tail evaluations.
+All four losses are strictly less than one, contradicting coverage.
+Thus $r\le10$ and $v_3(Q)=3$ imply $v_5(Q)\ge3$.
+Together with the previously proved $27\mid Q$ this establishes
+the rank-ten $v_5$ implication in Theorem~\ref{thm}.
+
+\section{Scope and provenance}
+The cited scalar method and the first-moment correction are prior inputs.
+We use them only for new explicit rank and valuation profiles.
+Dai--Li--Li--Yi prove $45\mid Q$; Fang proves $Q>10^{15}$ with stronger
+divisibility constraints for a bounded-period range; Schroeder reports
+at least nine distinct prime divisors. Eriksson obtains a dichotomy:
+$315\mid Q$ or a stronger divisor when $7$ is absent, without excluding
+the latter branch in full. The present certificates directly exclude
+that branch for ranks up to $49$ with no bound on $Q$. Targeted searches
+did not identify identical prior rank thresholds; mathematical
+priority remains provisional. The general odd covering conjecture
+remains open, including ranks beyond the profiles here.
+The work used AI assistance (Gemini2 R4/R5 and independent Dot
+proof audit). The rank-ten five-adic claim repairs the fourth branch left open in
+the incoming draft by a modified ternary measure and exact affine
+tail evaluation. No Lean formalization is claimed.
+
+\appendix
+\section{Integer cap vectors}
+Cap entries below are in increasing prime order, with omitted primes
+excluded in Profiles 1--3. Every entry is divided by $1000$.
+\begin{enumerate}
+\item Profile 1: \texttt{2000, 1333, 1429, 1500, 1333, 1500, 1571, 1400, 1500, 1500, 1538, 1615}\\
+\texttt{1533, 1529, 1706, 1667, 1571, 1522, 1800, 1696, 1640, 1571, 1600, 1667}\\
+\texttt{1889, 1828, 1800, 1750, 1909, 1970, 1889, 1865, 1762, 1744, 1857, 1800}\\
+\texttt{1930, 2263, 2171, 2143, 2021, 2000, 1960, 1941, 2561, 2362, 2306, 2280}\\
+\texttt{2231}.
+\item Profile 2: \texttt{2000, 1333, 1500, 1500, 1600, 1800, 1692, 1750, 2143, 2000, 2500, 2333}.
+\item Profile 3: \texttt{2000, 1333, 1500, 1667, 1600, 1800, 1833, 2000, 2143, 3000}.
+\item Profile 4: \texttt{1929, 1333, 1400, 1667, 1500, 2000, 1800, 2200, 2333, 2143}.
+\item Profile 5: \texttt{1929, 1316, 1500, 1667, 1500, 2000, 1800, 2200, 2333}.
+\item Profile 6: \texttt{1976, 1316, 1400, 1667, 1500, 1600, 1800, 2200, 2333, 2143}.
+\item Profile 7: \texttt{1976, 1333, 1400, 1667, 1500, 2000, 1800, 2200, 2333}.
+\end{enumerate}
+\begin{thebibliography}{9}
+\bibitem{bbmst} P. Balister, B. Bollob\'as, R. Morris, J. Sahasrabudhe,
+and M. Tiba, On the Erd\H{o}s covering problem: the density of the uncovered set,
+Invent. Math. 228 (2022), 377--414.
+\bibitem{dai} X. Dai, H. Li, J. Li, and S. Yi, On the moduli of distinct
+covering systems, arXiv:2611.15110 (2026).
+\bibitem{fang} C. Fang, The least common multiple of an odd distinct covering
+exceeds $10^{15}$, Hexagon 2612.01077v1 (2026),
+\url{https://hexagonmath.org/2612.01077v1}.
+\bibitem{schroeder} M. Schroeder, Nine prime divisors in odd distinct covering
+systems, version 1.0.1 (2026), \url{https://doi.org/10.5281/zenodo.22759614}.
+\bibitem{eriksson} L. Eriksson, Prime and Prime-Power Divisibility Dichotomies
+and Minimum-Modulus Stratification for Erdos Problem \#7 via p-Adic Branch
+Averaging and Exact-Z Certificates, AIRR ARR-2026-10G9T07DNK8VT94F, v1 (2026).
+\bibitem{previous} X. Wang, Unbounded-height small-prime divisibility constraints
+for odd distinct coverings, justsomepaper,
+\url{https://github.com/vexpaer/justsomepaper/commit/0e217c4bb527e6283968578144525895db60a842}.
+\end{thebibliography}
+\end{document}
+

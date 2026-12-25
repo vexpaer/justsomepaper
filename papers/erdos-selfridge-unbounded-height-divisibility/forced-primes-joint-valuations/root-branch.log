@@ -1,0 +1,5 @@
+tree= 0 tag= 0 upper= 974069970/10^9 integral checks= 41856 tail checks= 4608
+tree= 0 tag= 1 upper= 997035522/10^9 integral checks= 69760 tail checks= 7680
+tree= 1 tag= 0 upper= 950752121/10^9 integral checks= 41856 tail checks= 4608
+tree= 1 tag= 1 upper= 988346106/10^9 integral checks= 41856 tail checks= 4608
+ALL PASS 195328 direct finite-state integral checks; 21504 tail evaluations.

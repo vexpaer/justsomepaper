@@ -1,0 +1,8 @@
+7 absent, r<=49 upper= 999279191/10^9 B= 233 transitions= 61567 denominator digits= 11593
+11 absent, r<=12 upper= 980127814/10^9 B= 43 transitions= 1722 denominator digits= 315
+13 absent, r<=10 upper= 986757662/10^9 B= 37 transitions= 1156 denominator digits= 237
+r<=10,v3<=3,v7=1 upper= 976754295/10^9 B= 31 transitions= 777 denominator digits= 147
+r<=9,v3<=3,v5<=2 upper= 991395531/10^9 B= 29 transitions= 591 denominator digits= 113
+r<=10,v3<=4,v5<=2,v7=1 upper= 991167911/10^9 B= 31 transitions= 688 denominator digits= 137
+r<=9,v3<=4,v7=1 upper= 989355457/10^9 B= 29 transitions= 615 denominator digits= 114
+ALL PASS 67116 product-state transitions; exact rational plus two independent directed grids.

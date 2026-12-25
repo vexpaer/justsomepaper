@@ -30,16 +30,16 @@
     "papers/erdos-selfridge-unbounded-height-divisibility": {
       "grade": "P",
       "assessment": "provisional",
-      "total": 59,
+      "total": 63,
       "dimensions": {
-        "difficulty": 14,
-        "originality": 14,
-        "importance": 10,
-        "reach": 10,
+        "difficulty": 15,
+        "originality": 15,
+        "importance": 11,
+        "reach": 11,
         "history_attention": 7,
         "method_innovation": 4
       },
-      "basis": "Erdős–Selfridge odd distinct covering (Erdős #7), Gemini2 G2-02 R3 independently extended: 27 divides the least common multiple Q whenever ω(Q)≤12; 25 divides Q whenever ω(Q)≤11; hence 675 divides Q for ω(Q)≤11. No bound on Q or other heights. Exact infinite-height scalar comparison by mean plus finite correction, five rational certificates, 5,475 product-state transitions and 20,844 independent recursive correction leaves. Dai et al. 45|Q, Fang finite-period result, Schroeder nine-prime result, and Eriksson's 7-absent branch credited. No full conjecture solution, no global priority, no Lean. P/59 provisional.",
+      "basis": "Erdős–Selfridge odd distinct covering (Erdős #7), Gemini2 G2-02 R3 independently extended: 27 divides the least common multiple Q whenever ω(Q)≤12; 25 divides Q whenever ω(Q)≤11; hence 675 divides Q for ω(Q)≤11. No bound on Q or other heights. Exact infinite-height scalar comparison by mean plus finite correction, five rational certificates, 5,475 product-state transitions and 20,844 independent recursive correction leaves. Dai et al. 45|Q, Fang finite-period result, Schroeder nine-prime result, and Eriksson's 7-absent branch credited. No full conjecture solution, no global priority, no Lean. P/59 provisional. For hypothetical odd distinct coverings with lcm Q, 7|Q when ω(Q)≤49, 11|Q when ω(Q)≤12, 13|Q when ω(Q)≤10. If ω(Q)≤10 and v₃(Q)=3, then 165375=27·125·49 divides Q. Additional joint valuation implications in the theorem. No numerical bound on Q or other heights. Prior Fang/Dai/Eriksson methods credited; independently corrected nonuniform two-tree four-branch bound and exact affine tails, all 67,116 scalar transitions, 195,328 branch integral comparisons and 21,504 tail checks pass. General conjecture open; no Lean. Provisional P/63.",
       "assessment_date": "2026-12-25",
       "gate_checks": {
         "A": false,
@@ -53,7 +53,17 @@
         "papers/erdos-selfridge-unbounded-height-divisibility/verify_independent.py",
         "papers/erdos-selfridge-unbounded-height-divisibility/verification.log",
         "papers/erdos-selfridge-unbounded-height-divisibility/independent.log",
-        "papers/erdos-selfridge-unbounded-height-divisibility/PRIORITY.md"
+        "papers/erdos-selfridge-unbounded-height-divisibility/PRIORITY.md",
+        "papers/erdos-selfridge-unbounded-height-divisibility/forced-primes-joint-valuations/paper.tex",
+        "papers/erdos-selfridge-unbounded-height-divisibility/forced-primes-joint-valuations/paper.pdf",
+        "papers/erdos-selfridge-unbounded-height-divisibility/forced-primes-joint-valuations/verify.js",
+        "papers/erdos-selfridge-unbounded-height-divisibility/forced-primes-joint-valuations/verification.log",
+        "papers/erdos-selfridge-unbounded-height-divisibility/forced-primes-joint-valuations/verify_branch.js",
+        "papers/erdos-selfridge-unbounded-height-divisibility/forced-primes-joint-valuations/branch_verification.log",
+        "papers/erdos-selfridge-unbounded-height-divisibility/forced-primes-joint-valuations/branch-proof.md",
+        "papers/erdos-selfridge-unbounded-height-divisibility/forced-primes-joint-valuations/root-scalar.log",
+        "papers/erdos-selfridge-unbounded-height-divisibility/forced-primes-joint-valuations/root-branch.log",
+        "papers/erdos-selfridge-unbounded-height-divisibility/forced-primes-joint-valuations/README.md"
       ]
     },
     "papers/ellipse-orbit-average-joint-surjectivity": {

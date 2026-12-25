@@ -1,0 +1,60 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Weighted Dijoin Packing in Dense Bipartite Orientations with Crossing-Free Deleted Bicliques}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 25, 2026}
+\hypersetup{pdfauthor={Ximing Wang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the integral weighted dijoin-packing conclusion for a family of complete source-to-sink bipartite orientations with clustered vertices and a bounded-degree bipartite deletion graph. The hypothesis is that incomparable maximal nonempty bicliques of the deletion graph cannot intersect on both shores. If both numbers of clusters are at least $8d+3$, where $d$ bounds deletion degrees, an integral circulation rounds a chain of low-weight cuts and all cluster totals, permitting one dijoin to be peeled while reducing the minimum cut by at most one. Comparable overlapping deletion bicliques are allowed. The result concerns the stated direct-arc family, not general Woodall or arbitrary hybrid graphs.
+\end{abstract}
+\section{Setup}
+Let $H$ be a bipartite graph on row labels $[p]$ and column labels $[q]$, with maximum degree at most $d\ge2$. A \emph{maximal nonempty biclique} is a pair $(I,J)$ with $I,J\ne\varnothing$, $I\times J\subseteq E(H)$, closed on both sides: $I=N(J)$ and $J=N(I)$, where $N$ denotes common neighbours. Order these pairs by increasing $I$ (equivalently decreasing $J$). We impose
+\[
+(I,J)\parallel(I',J')\ \Longrightarrow\ I\cap I'=\varnothing\quad\text{or}\quad J\cap J'=\varnothing.
+\tag{1}
+\]
+Replace each row by an arbitrary nonempty cluster $S_i$ and each column by an arbitrary nonempty cluster $T_j$. Between clusters put all arcs $S_i\to T_j$ exactly when $(i,j)\notin E(H)$; there are no other arcs. Each arc has a nonnegative integral weight, interpreted as capacity. Arcs of zero weight remain in the topology. A dicut is the set of arcs entering a nonempty proper successor-closed shore. A dijoin meets every nonempty dicut. Here every nonempty proper successor-closed shore has a nonempty dicut, since $p,q>2d$ ensures connectedness: two sources share a sink and two sinks share a source. Write $\tau$ for minimum dicut weight.
+\begin{theorem}
+Assume (1) and $p,q\ge8d+3$. Then there exist $\tau$ dijoins respecting all integral capacities. They can be found in time polynomial in the graph size and output size. In the stronger case when distinct maximal bicliques with both shores of size at least two are edge-disjoint, the rounding chain has at most three proper cuts.
+\end{theorem}
+\begin{proof}
+Let $O_i$ and $T_j^w$ denote total outgoing and incoming cluster weights respectively, and $W=\sum_i O_i=\sum_j T_j^w$. A mixed successor-closed shore has some sources inside and some sinks outside. Let $I$ and $J$ be the respective represented cluster indices. Then $I\times J\subseteq E(H)$. Enlarge to a maximal biclique and fill the corresponding source clusters inside and sink clusters outside. The resulting shore has a cut contained in the original: only arcs from row clusters outside the enlarged $I$ to column clusters outside the enlarged $J$ contribute. Its weight is
+\[
+ C(I,J)=W-O(I)-T^w(J).
+\]
+A pure-side shore's cut contains an individual terminal star. Thus it suffices to control maximal biclique cuts and individual terminal degrees, for all nonnegative weights on this fixed topology. Each such cut has weight at least $\tau$.
+
+Put $M=3d+2$. If two maximal bicliques are incomparable, (1) ensures disjoint row sets or disjoint column sets. In the first case their full-cluster shore intersection contains only sinks and omits at most $2d$ sink clusters; its cut has weight at least $(q-2d)\tau$ since every included individual sink has degree at least $\tau$. Their shore union is nonempty and proper (its row set has size at most $2d<p$). Submodularity of incoming cut weight gives
+\[
+ C(I,J)+C(I',J')\ge(q-2d+1)\tau.
+\]
+If their column sets are disjoint, the dual argument uses the shore union, which contains all sinks and omits at least $p-2d$ row clusters, giving $(p-2d+1)\tau$. Since both bounds are at least $2M\tau$, all maximal biclique cuts of weight strictly less than $M\tau$ lie on one chain.
+
+For $\tau=0$ the empty packing suffices. For $\tau=1$ the support itself is a dijoin. Suppose $\tau\ge2$. If the low chain is nonempty, choose $i$ in its smallest row set and $j$ in its smallest column set and append the endpoint cuts $U=(\{i\},N(i))$ and $V=(N(j),\{j\})$. Here the notation describes the endpoint biclique even if it is not closed; its full-cluster shore is proper and successor-closed. The augmented sequence is increasing by shore inclusion; omit repeated shores. A chain of distinct maximal low bicliques strictly increases row-set size, each at most $d$, hence has length at most $d$, plus two endpoints. In the edge-disjoint stronger case all non-endpoint maximal bicliques have both sides of size at least two, unless a singleton row or column gives precisely an endpoint; all share $(i,j)$. At most one large biclique then occurs.
+
+Construct an auxiliary directed hub path, with one bridge per chain shore. Assign each terminal to the first hub whose prefix contains that terminal (last hub for the remainder). The full-cluster shores make all terminals in a cluster share their assigned hub. Keep original arcs. Add arcs from each sink to its intermediate cluster vertex and from that vertex to its hub; for sources reverse these auxiliary arcs. Direct every bridge from its prefix to its suffix. Set lower/upper capacities as floor/ceiling of $1/\tau$ times the original arc weights, individual terminal degrees, cluster totals and chain cut weights, respectively. The real assignment $w/\tau$ to original arcs and the indicated degree and cut flows is a circulation: each prefix has excess sink inflow minus source outflow exactly equal to its dicut. Integral circulation feasibility for integral bounds gives an integral circulation $y$ on original arcs, $0\le y\le w$. All indicated quantities are rounded to within strict error $1$ of their scaled values.
+
+For every maximal biclique cut $C(I,J)$ not on the low chain, $C\ge M\tau$. By the first endpoint identity
+\[
+ W_y=y(C(U))+O_y(i)+\sum_{h\in N(i)}T^y_h,
+\]
+its rounded cut $y(C(I,J))=W_y-O_y(I)-T^y(J)$ is a signed sum of at most $1+1+d+d+d=M$ rounded terms. It differs from $C/\tau$ by strictly less than $M$, so it is positive. The residual satisfies
+\[
+ C-y(C)>(\tau-1) C/\tau-M\ge(\tau-2)M\ge\tau-2.
+\]
+Being integral, this residual is at least $\tau-1$. For each low bridge and each terminal star the direct floor/ceiling rounding guarantees the same two inequalities, since its weight is at least $\tau$. If the low chain is empty, use two hubs with sinks assigned first and sources second, and one bridge rounding $W$. The high cut identity then uses at most $2d+1$ terms and the same argument applies.
+
+The support of $y$ meets all dicuts; $w-y$ has minimum cut at least $\tau-1$. Remove its support as one dijoin, consuming at most $y$ in capacity, and iterate on $w-y$. This proves the packing.
+
+Maximal nonempty bicliques can be enumerated without listing all subsets of a neighbourhood: closed row sets under the double common-neighbour operation are reached by starting from the closure of the empty row set and adding one row and closing, retaining previously unseen closures. Every closed row set is reached by adding only rows in that set. Under (1), the maximal bicliques containing a fixed deleted edge form a chain of length at most $d$, so the number of nonempty maximal bicliques is at most $d|E(H)|$, plus the degenerate closures. The closure search, rounding network and integral flow feasibility are polynomial; iteration is polynomial in the output size.
+\end{proof}
+\section{Correction and scope}
+The initial R392 draft incorrectly claimed edge-disjoint maximal large bicliques were necessary for (1). The deletion graph on three rows and three columns with all edges except one corner has two comparable maximal overlapping bicliques, hence satisfies (1), disproving necessity. The original total-flow identity also omitted the outgoing weight of the row anchor. We explicitly retain that term and use $8d+3$ rather than the claimed $8d+1$. The proof above is standalone on the direct-arc family. No equality of literal cuts with arbitrary hybrid projected boundaries is asserted.
+\section{Independent checks and prior results}
+Two exact integer scripts independently tested 240 singleton-cluster instances, 1,200 circulation steps, 800 low-chain steps and 39,480 maximal cuts. In the second batch comparable overlapping deletion bicliques were included. The proof handles arbitrary nonempty clusters using the intermediate cluster nodes; the test scope is singleton clusters. The submodular-cut and integer-circulation tools are standard (Edmonds--Giles; Hoffman). See also Abdi--Cornu\'ejols--Zlatin on weighted dijoins and the chordal digraph literature, DOI 10.1002/jgt.70076. No global priority guarantee or general Woodall solution. AI-assisted research and independent review; not Lean formalized.
+\end{document}

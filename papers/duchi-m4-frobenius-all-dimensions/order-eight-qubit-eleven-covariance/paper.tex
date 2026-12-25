@@ -1,0 +1,73 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.82in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={Ximing Wang}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\tr}{\operatorname{tr}}
+\title{An Eight-Row Degree-Envelope and a Covariance Criterion for Eleven-Vector Qubit Sampling}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend the exact directed path, reciprocal-pair and triangle envelope to wider row-sum deviations. The result supplies an eighth-order squared-Frobenius sampling criterion for eleven-vector complex qubit unit-norm tight frames with sufficiently large Bloch covariance second moment. The remaining small-covariance case is not settled here.
+\end{abstract}
+\section{Five-degree envelope}
+For a loop-free eight-by-eight matrix $C$ with entries in $[0,1]$, put
+\[
+ J(C)=S(C)+24R(C)+2T(C),\quad R(C)=\sum_{i<j}C_{ij}C_{ji},\quad T(C)=\tr(C^3),
+\]
+where $S(C)$ is the oriented Hamiltonian path sum. As in the ten-vector proof, $J$ is separately affine in its rows and has nonnegative monomial coefficients. If row sums are prescribed integers, the maximum is attained by binary rows. Let $V(d)$ denote that maximum for a sorted degree list $d\in\{1,2,3,4,5\}^8$.
+\begin{theorem}\label{env}
+If $C$ has row sums $3+e_i$, with $|e_i|\le s/2$, $\sum_i e_i=s^2/2$, and $0\le s\le3$, then
+\[
+ J(C)\le472+20s^2+\tfrac{107}{20}s^4.
+\]
+\end{theorem}
+\begin{proof}
+The independently checked exact enumeration supplies $V(d)$ for 324 of the 495 unordered five-degree profiles. It extends the previous six-row canonical-prefix enumeration to degrees one and five; the last-two-row optimization is unchanged except that up to five coefficients are selected. Independently, direct subset DP and a triple-loop triangle count check all final-two-row completions for three prefixes per profile. All 1,601,565 comparisons pass.
+
+For an omitted profile $d$ and an enumerated profile $f$, fill rows of degree $d_i<f_i$ by adding edges, and uniformly retain $f_i$ of the edges in each row with $d_i>f_i$. Because each monomial uses at most one edge from each row and is nonnegative, the expected objective is at least $J(C)\prod_i\min(1,f_i/d_i)$. Hence
+\[
+ V(d)\le U(d):=\left\lceil\min_{f\text{ enumerated}} V(f)\prod_i\max(1,d_i/f_i)\right\rceil .
+\]
+This upper table is componentwise nondecreasing, since sorted degrees increase componentwise. The exact script checks every extremizer independently and confirms all 495 integer upper bounds and every adjacent monotonicity comparison. The frozen table has 337,752,680 canonical prefixes and 191,118,655,242 partial path completions.
+
+Round row sums independently to adjacent integers, decomposing a row in the unit cube with its fixed sum as a mixture of binary rows of those two degrees. Separate affinity preserves $J$ in expectation. For $s\le2$ only degrees two, three and four occur; the existing symmetric multiaffine equal-interior reduction and rational Bernstein conversion apply. The verifier covers 813 domains with 824 boxes and nonnegative coefficients.
+
+For $2\le s\le3$ the four intervals for deviations have endpoints $-s/2,-1,0,1,s/2$. On each interval the expectation is symmetric and separately affine in the probabilities of rounding up. At a maximum, select a maximizer minimizing the sum of squared deviations. Two unequal interior deviations in the same interval can be averaged at fixed sum: the function is affine in their product. If its coefficient is negative the interior pair is not maximal; otherwise averaging preserves or improves the objective and reduces the secondary criterion. Thus within each interval all interior deviations may be equal. Enumerate the five endpoint counts and four common interior counts, a total of $\binom{16}{8}=12870$ compositions, including zeros.
+
+For each composition, the four free rounding-up probabilities and $s$ are enclosed in dyadic boxes of mesh $2^{-13}$. Endpoint probabilities are $2-s/2$ and $s/2-1$ on the outer endpoints, with the three integer endpoints deterministic. The lower outer interval has up-probability at least $2-s/2$ and the upper outer interval at most $s/2-1$. The equality $\sum e_i=s^2/2$ is applied with outward floor/ceiling to tighten every probability and discard impossible boxes. Since $U$ is nondecreasing, replacing each probability by its upper bound gives a rigorous objective upper bound via the product of Bernoulli generating polynomials. Its integer numerator has denominator $Q^8$ for $Q=2^{13}$ and is compared to the polynomial at the lower endpoint of $s$ after multiplying both by $20Q^8$. All intermediate integers fit signed 128-bit arithmetic (even $20\max U\,Q^8<2^{127}$).
+
+The executable certificate checks 3,374,344 boxes, of which 1,544,055 verify the envelope directly and 149,552 are infeasible; maximal depth 27. Each bisection covers its parent, and all failed branches would abort with a nonzero exit status. No floating computation is used in certifying the inequalities. Together with the small-$s$ case this proves the asserted envelope.
+\end{proof}
+\section{Eleven-vector sampling}
+\begin{theorem}
+Let $u_1,\ldots,u_{11}$ be a complex qubit unit-norm tight frame, with Bloch vectors $g_i\in\mathbb R^3$, and $F=\tr (\sum_i g_i g_i^\top)^2$. If $F\ge 2461/50$, the eighth-order squared-Frobenius sampling inequality holds strictly.
+\end{theorem}
+\begin{proof}
+Set $B_{ij}=|\langle u_i,u_j\rangle|^2$ and $C=B-I$ in the full eleven-vertex matrix. For each omitted triple let $h$ be its Bloch sum and $s=\|h\|$. The remaining eight-vertex matrix has row deviations $e_i=-g_i\cdot h/2$ with sum $s^2/2$. Therefore Theorem~\ref{env} applies. Write $x=s^2$. Averaging over all $165$ omitted triples,
+\[
+ \mathbb E x=12/5,\qquad
+ \mathbb E x^2=367/45+\frac{14}{165}(F-121/3).
+\]
+Indeed, if $y$ is the sum of the three pairwise dot products in the omitted triple, $x=3+2y$. The mean of a pairwise dot product is $-1/10$, its squared mean is $(F-11)/110$, and the mean of a product of adjacent pairwise dot products is $(22-F)/990$, using $\sum_i g_i=0$. This gives both formulas.
+
+The full reciprocal count is $(77+F)/8$, by expanding the squared overlaps, so the average induced reciprocal count is $56(77+F)/880$. The eigenvalues of $C$ are $9/2$, $(\lambda_i-2)/2$ for the three covariance eigenvalues, and seven copies of $-1$, with $\sum\lambda_i=11$. Cauchy--Schwarz gives $\sum\lambda_i^3\ge F^2/11$. Thus the induced triangle count has mean at least
+\[
+ \frac{336}{990}\left((9/2)^3-7+\frac{F^2/11-6F+108}{8}\right).
+\]
+Each distinct eight-letter word appears in exactly one eight-element subset. The mean Hamiltonian path sum is bounded by
+\[
+\begin{split}
+H(F)={}&472+20(12/5)+\tfrac{107}{20}\left(367/45+\tfrac{14}{165}(F-121/3)\right)\\
+ &-24\frac{56(77+F)}{880}
+ -2\frac{336}{990}\left((9/2)^3-7+\frac{F^2/11-6F+108}{8}\right).
+\end{split}
+\]
+This quadratic strictly decreases for $F\ge121/3$. At the asserted threshold, $H(2461/50)=714651413/2268750<315$. Multiplying by $\binom{11}{8}$ gives a strict bound below $(11)_8/2^7$. The unrestricted product sum is $11(11/2)^7$, so this is the desired comparison. The condition is nonvacuous: four antipodal Bloch pairs along an axis together with an equatorial equilateral triple give $F=137/2$.
+\end{proof}
+\paragraph{Scope and prior work.}
+The eleven-vector case with $F<2461/50$ is unresolved here. The underlying sampling problem and tight-frame formulation are credited to Recht--R\'e (2012), Duchi's norm-inside-expectation formulation, and Georgiev et al., arXiv:2511.02864v3. This is a restricted extension of the preceding ten-vector triangle-penalty proof, not arbitrary PSD higher orders, the original unsquared conjecture, or global priority. No Lean or external acceptance claim.
+\end{document}

@@ -1,0 +1,3 @@
+# Scope and priority
+
+The five-degree directed envelope and the conditional eleven-vector qubit result extend the existing ten-vector proof. Recht–Ré's [2012 sampling formulation](https://proceedings.mlr.press/v23/recht12.html), Duchi's norm-inside-expectation problem and [Georgiev et al.](https://arxiv.org/abs/2511.02864) are credited. Targeted searches did not identify this explicit covariance threshold; priority is provisional rather than globally certified. The small-covariance eleven-vector case, general PSD higher orders and original unsquared problem are not solved by this supplement. Lean pending; no external acceptance.

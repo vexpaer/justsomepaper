@@ -110,3 +110,8 @@ Requires only `sympy` and `numpy` (zero external solver or data files). The orig
 ## Eighth-order qubit tight-frame length 10 (December 25)
 
 [PDF](order-eight-qubit-ten/paper.pdf) · [source](order-eight-qubit-ten/paper.tex) · [exact table](order-eight-qubit-ten/triangle_certificate.json) · [Bernstein verification](order-eight-qubit-ten/ten_expect.py) · [independent DP audit](order-eight-qubit-ten/audit_tri.cpp). December 25 qubit length ten proved via directed triangle and reciprocity penalty, exact 45-maxima table, 142101850 canonical prefixes, 61523498372 partial paths, 813 Bernstein boxes (minimum 167/20), and 640332 independent DP completions. Strict bound 13940<14175. Remaining d2 n11–16, d3 n10–12. Six components re-evaluated and retained 22/22/15/15/8/5, E/87. No unrestricted PSD higher-order or unsquared claim, Lean pending.
+
+
+## Eighth-order qubit length eleven: covariance criterion (December 25)
+
+[PDF](order-eight-qubit-eleven-covariance/paper.pdf) · [exact maxima](order-eight-qubit-eleven-covariance/exact5_certificate.json) · [finite verifier](order-eight-qubit-eleven-covariance/cert11smaller.cpp). Eleven-vector qubit eighth-order conditional theorem: F=tr(M²)≥2461/50 gives mean distinct eight-path bound 714651413/2268750<315. Five-degree directed triangle/reciprocity envelope verified with 324 exact maxima, 495 upper degree profiles, 337752680 canonical prefixes, 191118655242 partial paths, 1601565 independent DP checks, 824 Bernstein boxes and 3374344 exact dyadic boxes. Small-covariance n11 remains open; E/87, Lean pending.

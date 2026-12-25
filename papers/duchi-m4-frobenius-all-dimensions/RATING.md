@@ -61,3 +61,6 @@ The [length-nine qubit supplement](order-eight-qubit-nine/paper.pdf) proves n=9 
 
 
 The [length-ten qubit supplement](order-eight-qubit-ten/paper.pdf): December 25 qubit length ten proved via directed triangle and reciprocity penalty, exact 45-maxima table, 142101850 canonical prefixes, 61523498372 partial paths, 813 Bernstein boxes (minimum 167/20), and 640332 independent DP completions. Strict bound 13940<14175. Remaining d2 n11–16, d3 n10–12. Six components re-evaluated and retained 22/22/15/15/8/5, E/87. No unrestricted PSD higher-order or unsquared claim, Lean pending.
+
+
+[Eleven-vector covariance criterion](order-eight-qubit-eleven-covariance/paper.pdf): Eleven-vector qubit eighth-order conditional theorem: F=tr(M²)≥2461/50 gives mean distinct eight-path bound 714651413/2268750<315. Five-degree directed triangle/reciprocity envelope verified with 324 exact maxima, 495 upper degree profiles, 337752680 canonical prefixes, 191118655242 partial paths, 1601565 independent DP checks, 824 Bernstein boxes and 3374344 exact dyadic boxes. Small-covariance n11 remains open; E/87, Lean pending. Six evidence components re-evaluated unchanged, 22/22/15/15/8/5. No unrestricted PSD, unsquared or external acceptance claim.

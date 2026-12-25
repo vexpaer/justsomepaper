@@ -31,3 +31,6 @@ December 25: [seven-vector qubit case](order-six-seven-vector/paper.tex) uses a 
 
 
 December 25: [ten-vector qubit extension](order-eight-qubit-ten/PRIORITY.md), scoped priority; triangle/reciprocity penalty beyond the nine-vector proof, no global claim.
+
+
+December 25: [eleven-vector covariance criterion](order-eight-qubit-eleven-covariance/PRIORITY.md), restricted new five-degree envelope and strict high-covariance regime, no full n11 claim.

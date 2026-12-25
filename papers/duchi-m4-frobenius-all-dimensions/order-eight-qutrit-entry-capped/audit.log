@@ -1,0 +1,8 @@
+10 0 exact 90241 1300
+10 2 exact 90241 1300
+11 0 exact 126116 1573
+11 2 exact 126116 1573
+12 0 exact 168217 1872
+12 2 exact 168217 1872
+MUB exact 168217 1872 path 57472/27
+PASS 937365 mapped assignments 11362 matrix identities

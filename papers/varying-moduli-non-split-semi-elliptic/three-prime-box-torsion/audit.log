@@ -1,0 +1,11 @@
+RP2: 60 triangles, 90 lines, 10965 unit columns; 59 unit and one 2 Smith factors after elimination
+whole retained rank over Q/odd fields=11025, characteristic 2=11024; CRT cross-checks=27810, lifted rows=99225
+Moore wedge [2] flags 108 edges 162 class sizes (10, 27, 18) Smith [2]
+Moore wedge [3] flags 162 edges 240 class sizes (13, 39, 27) Smith [3]
+Moore wedge [4] flags 216 edges 318 class sizes (16, 51, 36) Smith [4]
+Moore wedge [5] flags 270 edges 396 class sizes (19, 63, 45) Smith [5]
+Moore wedge [6] flags 324 edges 474 class sizes (22, 75, 54) Smith [6]
+Moore wedge [2, 3] flags 270 edges 402 class sizes (22, 66, 45) Smith [6]
+Moore wedge [2, 4] flags 324 edges 480 class sizes (25, 78, 54) Smith [2, 4]
+Two-factor arbitrary box selections, integer Smith audit: 912
+PASS

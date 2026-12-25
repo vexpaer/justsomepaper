@@ -21,12 +21,92 @@
     "O": 3,
     "E": 33,
     "A": 43,
-    "P": 171,
+    "P": 172,
     "D": 56,
     "T": 11,
-    "Pending": 10
+    "Pending": 13
   },
   "projects": {
+    "papers/mohar-inertia-admissible-degree3-obstruction": {
+      "grade": "P",
+      "assessment": "provisional",
+      "total": 51,
+      "dimensions": {
+        "difficulty": 13,
+        "originality": 13,
+        "importance": 10,
+        "reach": 8,
+        "history_attention": 4,
+        "method_innovation": 3
+      },
+      "basis": "Gemini2 G2-01 original symmetrized LP is prior (Eriksson); independent full-support Boolean ring coefficient and exact layer-integrality budget exclude q≥10 for admissible polynomials with negative degree ≤3, a strengthening beyond prior continuous exclusion q≥13. Three exact human integer cases and 23,958 checks plus 100 Boolean transforms. Not an improvement of exponent 8/3 or general graph Problem 4.1. No Lean; priority provisional.",
+      "assessment_date": "2026-12-25",
+      "gate_checks": {
+        "A": false,
+        "E": false,
+        "O": false
+      },
+      "evidence": [
+        "papers/mohar-inertia-admissible-degree3-obstruction/paper.tex",
+        "papers/mohar-inertia-admissible-degree3-obstruction/paper.pdf",
+        "papers/mohar-inertia-admissible-degree3-obstruction/verify.py",
+        "papers/mohar-inertia-admissible-degree3-obstruction/PRIORITY.md"
+      ]
+    },
+    "papers/montaldi-tokieda-complete-classification": {
+      "grade": null,
+      "assessment": "pending",
+      "total": null,
+      "dimensions": {
+        "difficulty": null,
+        "originality": null,
+        "importance": null,
+        "reach": null,
+        "history_attention": null,
+        "method_innovation": null
+      },
+      "basis": "Existing README-indexed project already marked Pending; inventory alignment only, no new assessment or mathematical/Lean claim.",
+      "assessment_date": "2026-12-25",
+      "evidence": [
+        "papers/montaldi-tokieda-complete-classification/README.md"
+      ]
+    },
+    "papers/montaldi-tokieda-general-lower-modes": {
+      "grade": null,
+      "assessment": "pending",
+      "total": null,
+      "dimensions": {
+        "difficulty": null,
+        "originality": null,
+        "importance": null,
+        "reach": null,
+        "history_attention": null,
+        "method_innovation": null
+      },
+      "basis": "Existing README-indexed project already marked Pending; inventory alignment only, no new assessment or mathematical/Lean claim.",
+      "assessment_date": "2026-12-25",
+      "evidence": [
+        "papers/montaldi-tokieda-general-lower-modes/README.md"
+      ]
+    },
+    "papers/round74-odd-extended-gramian-obstruction": {
+      "grade": null,
+      "assessment": "pending",
+      "total": null,
+      "dimensions": {
+        "difficulty": null,
+        "originality": null,
+        "importance": null,
+        "reach": null,
+        "history_attention": null,
+        "method_innovation": null
+      },
+      "basis": "Existing README-indexed project already marked Pending; inventory alignment only, no new assessment or mathematical/Lean claim.",
+      "assessment_date": "2026-12-25",
+      "evidence": [
+        "papers/round74-odd-extended-gramian-obstruction/README.md"
+      ]
+    },
     "papers/two-paving-common-base-peeling": {
       "grade": "A",
       "assessment": "provisional",

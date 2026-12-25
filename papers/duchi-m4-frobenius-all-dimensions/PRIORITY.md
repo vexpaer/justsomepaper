@@ -47,3 +47,5 @@ December 25: [general-length colored covariance reduction](order-eight-qubit-nea
 December 25: [adaptive-center criterion](order-eight-qubit-sixteen-adaptive-center/PRIORITY.md): broad new spectral cap at n16, not whole length.
 
 December 25: [signed colored-graph and bipolar bounds](order-eight-qubit-signed-bipolar/PRIORITY.md), larger low-covariance and low/high spectral regions, no global priority or full length claim.
+
+December 25: [entry-capped qutrit regimes](order-eight-qutrit-entry-capped/PRIORITY.md), complementary Gram minors and entry-scaled quotient graph expansion; provisional restricted novelty, no full lengths.

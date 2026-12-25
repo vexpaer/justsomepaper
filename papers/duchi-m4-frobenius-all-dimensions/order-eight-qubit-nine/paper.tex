@@ -1,0 +1,120 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={Ximing Wang}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\tr}{\operatorname{tr}}
+\setlength{\emergencystretch}{3em}
+\title{Mixed-Degree Directed Path Penalties Close the Nine-Vector Qubit Case of Eighth-Order Sampling}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The ninth-length qubit case of the eighth-order squared-Frobenius sampling inequality is proved using a mixed-degree extension of the directed reciprocity-penalty technique. For eight-vertex directed graphs with row degrees two, three or four, fifteen exact maxima, combined with monotonicity and a symmetric multilinear degree-mixture bound, cover every induced eight-vertex submatrix of a nine-vector qubit tight frame. The resulting weighted path bound is $2754<2835$. Exact enumeration checks 79,147,227 canonical prefixes and over 37 billion partially constrained paths; 640,332 independent dynamic-programming comparisons and 240 rational Bernstein cases pass. The method is finite and does not require a numerical optimization solver. No general arbitrary-PSD higher-order or unsquared inequality is asserted.
+\end{abstract}
+
+\section{A directed penalty for mixed row degrees}
+
+For an $8\times8$ zero-diagonal matrix $C$ with entries in $[0,1]$, let
+\[
+ S(C)=\sum_{i_1,\ldots,i_8\ \mathrm{distinct}}\prod_{k=1}^7 C_{i_k i_{k+1}},
+ \qquad R(C)=\sum_{i<j}C_{ij}C_{ji}.
+\]
+Let $V(a,b)$ denote the maximum of $S(C)+24R(C)$ on binary matrices in which exactly $a$ rows have degree two, $b$ rows have degree four, and the other $8-a-b$ rows have degree three. By simultaneous relabelling rows and columns we may put the degrees in nondecreasing order. The argument of the previous sharp directed penalty \cite{eight} applies to arbitrary fixed integral row degrees: the objective is separately affine in each row and each row polytope has exactly the corresponding binary vertices. Here the larger reciprocal penalty $24$ is useful for the induced-submatrix average.
+
+\begin{lemma}
+For the fifteen degree patterns in the table, the exact maxima $V(a,b)$ are as follows:
+\[
+\begin{array}{c|rrrrrrrrr}
+a\backslash b&0&1&2&3&4&5&6&7&8\\\hline
+0&432&480&570&655&784&-&-&-&1560\\
+1&-&416&476&558&652&-&-&1016&-\\
+2&-&368&416&476&552&-&-&-&-
+\end{array}
+\]
+For all $a,b\ge0$, $a+b\le8$, a valid upper table $U(a,b)$ is obtained by taking the minimum of the displayed entries $V(i,j)$ with $i\le a$ and $j\ge b$.
+\end{lemma}
+\begin{proof}
+For a fixed degree pattern, use the bit-mask prefix enumerator from \cite{eight}, refining the future-label classes by prescribed degree as well as incoming signature. Permutations inside each class preserve the fixed row masks and degree pattern. In row $k$, choose only an initial segment of each future class for its outgoing neighbours inside that class. Every graph can be brought to a representative of this form, using such permutations successively.
+ 
+We use an additional symmetry rejection, justified here because it affects the size of the enumeration. Compare prefixes by reversing the bit order within each mask and comparing the resulting mask words lexicographically, preferring the larger word. A lexicographically maximal representative of any graph under degree-preserving relabelling necessarily has the initial-segment property above, at every prefix. At prefix length at least four, for each transposition of two already assigned labels of the same prescribed degree, transpose their rows and columns, and sort the remaining labels within each degree class in decreasing incoming-signature order. If the resulting prefix word is larger than the current word, reject the current prefix. This relabels the full graph without changing the degree pattern or objective; such a rejection cannot remove all representatives of any graph, since the maximal representative survives every compared relabelling. Using only transpositions rather than all permutations is safe because it may keep redundant representatives, but never rejects the maximal one.
+ 
+Fix the first six row masks. Enumerate every partially constrained directed Hamiltonian path exactly and record its last-two-row outgoing target array $D_{jk}$ ($j,k=8$ is the no-outgoing sentinel). Fix the mask of row 6, of size equal to its prescribed degree. The path count is $\sum_{j\in M_6\cup\{8\},k\in M_7\cup\{8\}} D_{jk}$. Reciprocity adds a fixed contribution and a linear coefficient for each potential row-7 neighbour. Select the prescribed number of largest row-7 coefficients, giving the exact best completion. Enumerate all legal row-6 masks.
+ 
+The integer C++ replay \texttt{mixed\_bound.cpp} verifies the fifteen displayed maxima. The output is captured in \texttt{mixed\_certificate.json}, including each maximum, prefix count, partial-path count and maximizing masks. Across these fifteen patterns there are 79,147,227 accepted six-row prefixes and 37,149,734,590 partially constrained paths, all counted exactly. Arrays and individual coefficient sums are bounded by the number $8!$ of ordered paths, plus the small reciprocity penalty; the cumulative counts use 64-bit integers. The independent \texttt{audit\_mixed.cpp} reconstructs the completion count by ordinary subset dynamic programming for every completion on 540 test prefixes across all degree patterns, 640,332 checks, and verifies the final-row optimization.
+ 
+For the upper table, decreasing $a$ replaces degree-two rows by degree-three rows, and increasing $b$ replaces rows of degree three by degree-four rows (or, if necessary, two by four). Sort both degree vectors. If $i\le a$ and $j\ge b$, the sorted degree vector for $(i,j)$ is coordinatewise at least that for $(a,b)$. Enlarge outgoing masks one row at a time; all summands of $S+24R$ are nonnegative. Thus $V(a,b)\le V(i,j)$, yielding the asserted minimum. The table has a valid upper entry for every admissible $(a,b)$, including through $(0,8)$.
+\end{proof}
+
+\section{Exact expectation bound on row mixtures}
+\begin{lemma}
+Suppose $C$ has row sums $3+e_i$ with $-1/2\le e_i\le1/2$ and $\sum_i e_i=1/2$. Then
+\[
+ S(C)+24R(C)\le474.
+\]
+\end{lemma}
+\begin{proof}
+In a row polytope with nonintegral row sum $r$, a vertex has $\lfloor r\rfloor$ entries one, one entry $r-\lfloor r\rfloor$, and the rest zero. This follows by perturbing two fractional entries, as before. It can be written as a mixture of binary rows of degrees $\lfloor r\rfloor,\lceil r\rceil$ with the indicated fractional probabilities. For integral row sums use binary rows of that fixed degree. Every row of $C$ has such a binary row decomposition, with the probability of the lower or higher integer degree independent of which particular row vertex is selected. Independent sampling of the eight rows preserves each separately affine term of the objective in expectation.
+ 
+For $e_i<0$ let the row independently have degree two with probability $p_i=-e_i$, else three; for $e_i>0$ let it have degree four with probability $q_i=e_i$, else three. Zero-probability rows have degree three. Let $A,B$ be the counts of degree-two and degree-four rows. The above degree-maxima lemma gives
+\[
+ S(C)+24R(C)\le\mathbb E[U(A,B)],\qquad
+ 0\le p_i,q_i\le1/2,\quad\sum_i q_i-\sum_i p_i=1/2.
+\]
+We bound this expectation over the entire probability domain, including both choices of sign group, without sampling.
+ 
+For any fixed numbers of probabilities of each type, the expectation is symmetric and separately affine in that type. At a maximizing point choose one minimizing the sum of squares of all probabilities. For two interior probabilities of the same type, fix their sum (the signed-total constraint is then preserved). Symmetry and separate affinity mean the objective is a constant plus a coefficient times their product. If the coefficient is negative, pushing a probability toward the boundary strictly increases the objective, impossible at an interior maximum. If the coefficient is nonnegative, averaging maximizes the product, and if unequal strictly decreases the sum of squares. Therefore all strictly interior probabilities of one type are equal at a selected maximizer.
+ 
+Write $a_0,b_0$ for the counts of probabilities exactly $1/2$ of degree two and degree four respectively, and $a_1,b_1$ for the counts of potentially interior probabilities, equal to $p$ and $q$ respectively. Zero probabilities are omitted. These counts sum to at most eight. The remaining constraint is
+\[
+ b_1 q-a_1 p=(1+a_0-b_0)/2,\qquad 0\le p,q\le1/2.
+\]
+If both interior counts are positive, eliminate $q$ and restrict $p$ to the exact intersection of the rational intervals. If one is zero, the other probability is fixed; if both are zero, retain only the compatible counts. Allowing the endpoints in the interior groups only enlarges the set of controls.
+ 
+For each resulting case, the laws of $A,B$ are obtained by multiplying Bernoulli probability-generating polynomials (first type and second type separately). The expected upper table value is a rational polynomial of degree at most eight on a rational interval, or a single exact value. The independent script \texttt{mix\_expect.py} forms each polynomial and converts it to Bernstein coefficients on its interval, using the identity
+\[
+ c_i=\sum_{j=0}^i a_j\binom{i}{j}/\binom{d}{j}
+\]
+for a degree-$d$ power-basis polynomial $\sum_j a_j t^j$ on $[0,1]$. Nonnegative Bernstein basis polynomials sum to one; the largest coefficient is therefore an upper bound. All 240 common-interior cases pass on their original intervals, without subdivision; the largest coefficient is $295642/625=473.0272<474$. These are exact rational inequalities. Together with the directed enumeration, they prove the lemma.
+\end{proof}
+
+\section{The nine-vector case}
+\begin{theorem}
+Let $u_1,\ldots,u_9\in\mathbb C^2$ be unit vectors satisfying $\sum_i u_i u_i^*=9I/2$. Put $B_{ij}=|\langle u_i,u_j\rangle|^2$. Then
+\[
+ \sum_{i_1,\ldots,i_8\ \mathrm{distinct}}\prod_{k=1}^7B_{i_k i_{k+1}}
+ \le2754<\frac{(9)_8}{2^7}=2835.
+\]
+\end{theorem}
+\begin{proof}
+Write $C=B-I$ and $B_{ij}=(1+g_i\cdot g_j)/2$ using unit Bloch vectors $g_i$ with zero sum. The full nonnegative symmetric matrix $C$ has row sums $7/2$. For each omitted vertex $k$, the remaining eight-vertex matrix $C^{(k)}$ has row sums
+\[
+ \frac72-C_{ik}=3-\tfrac12 g_i\cdot g_k,\qquad i\ne k.
+\]
+The deviations lie between $-1/2$ and $1/2$, and sum to $1/2$ because $\sum_{i\ne k}g_i\cdot g_k=-1$. Apply the expectation lemma to each induced matrix.
+ 
+Every reciprocal product of the full matrix appears in seven induced matrices. By the Bloch square identity and $\tr M=9$ for $M=\sum_i g_i g_i^\top$, we have
+\[
+ R(C)=\frac{81+\tr M^2}{8}-\frac92
+ \ge\frac{81+27}{8}-\frac92=9.
+\]
+Each distinct eight-letter path belongs to exactly one induced matrix; hence
+\[
+ \sum_k S(C^{(k)})\le9\cdot474-24\cdot7R(C)
+ \le4266-1512=2754.
+\]
+The distinct products for $C$ and $B$ agree. The unrestricted squared Frobenius product sum for the rank-one projections $u_i u_i^*$ is $9(9/2)^7$, so the desired expectation comparison is exactly the upper bound $(9)_8/2^7$.
+\end{proof}
+
+\paragraph{Scope and attribution.}
+This closes length nine in dimension two in the eighth-order complex unit-norm tight-frame theorem, together with previously proved qubit length eight and lengths at least seventeen; all qutrit lengths eight, nine and at least thirteen, and dimensions at least four, are already covered. The remaining qubit lengths are ten through sixteen and qutrit lengths ten through twelve. The present result extends \cite{eight}'s reciprocity penalty with mixed degrees and rational degree-mixture optimization; the classical sampling comparison is due to Recht and R\'e \cite{RR}, and the norm-inside-expectation question appears in \cite{GGTW}. No global first-priority assertion, arbitrary PSD higher-order comparison, unsquared inequality, Lean formalization, or external acceptance is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{eight} X. Wang, A sharp directed reciprocity penalty for eight-vertex path sums and the qubit tight-frame case, 2026. \href{https://github.com/vexpaer/justsomepaper/tree/1e11132767308cefa0a89dbed24d8907c1588348/papers/duchi-m4-frobenius-all-dimensions/order-eight-qubit-eight}{Pinned proof}.
+\bibitem{RR} B. Recht and C. R\'e, Toward a noncommutative arithmetic-geometric mean inequality, COLT 2012.
+\bibitem{GGTW} B. Georgiev, J. G\'omez-Serrano, T. Tao, A. Wagner, Mathematical exploration and discovery at scale, \href{https://arxiv.org/abs/2511.02864}{arXiv:2511.02864v3}.
+\end{thebibliography}
+\end{document}

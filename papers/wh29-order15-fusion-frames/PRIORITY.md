@@ -18,3 +18,6 @@ The [Zak-affine theorem](zak-affine-cohomology/) distinguishes exact obstruction
 
 ## R240/R241 follow-ups
 See [large-three-primary](large-three-primary/PRIORITY.md) and [full-parity order caps](full-parity-order-caps/PRIORITY.md): scoped new stabilizer obstructions, corrected prior-art and assumptions. No general SIC or Lean claim.
+
+
+R252–R253: see [positive parity](positive-sublattice-parity/PRIORITY.md) and [d63 cyclic ceiling](order-eight-exclusion-d63/PRIORITY.md) for the new scoped exclusion proofs. E/87 retained; Lean pending.

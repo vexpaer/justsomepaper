@@ -1,0 +1,195 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{A linear density threshold for integral weighted dijoin packing\\
+in bipartite blocks with unrestricted bounded-degree deletions}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 2026}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={A linear density threshold for integral weighted dijoin packing in bipartite blocks with unrestricted bounded-degree deletions}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider a direct source--sink orientation of a complete bipartite graph of clusters, with whole cluster pairs deleted according to a bipartite graph of maximum degree $d$. With arbitrary nonnegative integer arc capacities and arbitrary nonempty clusters, the minimum dicut capacity is attained by an integral packing of dijoins whenever both cluster counts are at least $9d$. We also give asymmetric linear cutoffs: counts at least $7d$ and $9d$, respectively, or at least $6d$ and $10d$, suffice. The proof replaces the earlier common-intersection, split-core, and forest-cancellation mechanisms by normalizing each source cluster to the minimum dicut weight for the sole purpose of estimating the union of low-cut supports. The actual circulation retains the original integer weights. A polynomial-time algorithm per packed dijoin follows via forced-edge bipartite min-cuts. The theorem is restricted to the stated direct blocks; the general unweighted Woodall conjecture \cite{woodall} remains open.
+\end{abstract}
+
+\section{Statement and scope}
+Let $H\subseteq[p]\times[q]$ be a deletion graph with maximum degree at most $d\ge1$. Take pairwise disjoint nonempty finite source clusters $S_i$ ($i\in[p]$) and sink clusters $T_j$ ($j\in[q]$). The arc set is
+\[
+ A=\{uv:u\in S_i,\ v\in T_j,\ (i,j)\notin H\}.
+\]
+Every arc points from a source to a sink. Let $w:A\to\mathbb Z_{\ge0}$. A dicut is the outgoing cut of a nonempty proper predecessor-closed vertex set; a dijoin meets every dicut. Denote the minimum weight of a dicut by $\tau$.
+
+\begin{theorem}\label{thm:main}
+Suppose there is an integer $E>3d$ such that
+\begin{equation}\label{eq:threshold}
+ \min(p,q)\ge E+2d,\qquad
+ \max(p,q)\ge
+ \left\lceil\frac{(E-2d)(E+d)}{E-3d}\right\rceil.
+\end{equation}
+Then there are $\tau$ dijoins in $A$ such that every arc belongs to at most $w(a)$ of them. A new dijoin can be constructed in polynomial time per iteration, including when $d$ is part of the input.
+\end{theorem}
+\begin{corollary}
+The symmetric cutoff $p,q\ge9d$ suffices. More generally $\min(p,q)\ge7d$ and $\max(p,q)\ge9d$ suffice (take $E=5d$). Alternatively $\min(p,q)\ge6d$, $\max(p,q)\ge10d$ suffice (take $E=4d$).
+\end{corollary}
+The earlier R395 proof in the same project used quadratic cutoff
+\[
+\max\{(d+1)(3d+2),\ (2d+6)d+2d+2\}.
+\]
+The submitted R397 split-core approach used an $O(d^{3/2})$ cutoff. The simple argument below instead gives a linear bound, and neither requires an intersection common to all low bicliques. It makes no claim for arbitrary orientations, partially filled cluster pairs, hybrid chains, or the false general weighted Edmonds--Giles conjecture.
+
+\section{Minimal shores and support compression}
+For any nonnegative arc function use the notation
+\[
+ O_i=\sum_{u\in S_i}w(\delta^+(u)),\quad
+ N_j=\sum_{v\in T_j}w(\delta^-(v)),\qquad
+ W=\sum_iO_i=\sum_jN_j.
+\]
+A deletion biclique is a pair of nonempty sets $(I,J)$ with $I\times J\subseteq H$. Write
+\begin{equation}\label{eq:cut}
+ C(I,J)=W-O(I)-N(J),
+ \quad O(I)=\sum_{i\in I}O_i,\quad N(J)=\sum_{j\in J}N_j .
+\end{equation}
+This is the weight of the dicut with all source clusters outside $I$ and all sink clusters in $J$ in its shore.
+
+\begin{lemma}\label{lem:cut}
+Every dicut contains either a source star, a sink star, or the dicut of a maximal nonempty deletion biclique. Consequently, for any nonnegative arc function, the minimum dicut weight is the minimum of these star weights and maximal-biclique weights.
+\end{lemma}
+\begin{proof}
+If a predecessor-closed shore contains no sinks it contains the outgoing star of one included source. If it omits no sources, it omits at least one sink and contains its incoming star. Otherwise let $I$ be the clusters containing an omitted source and $J$ the clusters containing an included sink. Both sets are nonempty and $I\times J\subseteq H$ by predecessor closure and the full-pair hypothesis. Upon replacing each partially omitted or included cluster by an entirely omitted or included cluster, respectively, and extending $(I,J)$ to a maximal deletion biclique, the corresponding cut is a subset of the original. In the present regime $p,q>d$, biclique shores are nonempty and proper. All candidate cuts in the claim are actual dicuts. This proves the minimum formula.
+\end{proof}
+
+A positive minimum dicut weight implies $O_i,N_j\ge\tau$ for every cluster. The cases $\tau=0,1$ are immediate. Assume $\tau\ge2$, and call a maximal deletion biclique \emph{low} if $C(I,J)<E\tau$. Let $\mathcal F$ be the family of low bicliques and put $I_h=\bigcup_{(I,J)\in\mathcal F}I$, $J_h=\bigcup_{(I,J)\in\mathcal F}J$.
+
+\begin{lemma}[Row-normalized low support]\label{lem:norm}
+Under \eqref{eq:threshold}, the support unions satisfy
+\[
+ I_h\subsetneq[p],\quad J_h\subsetneq[q],\qquad
+ \min(|I_h|,|J_h|)\le E-2d-1.
+\]
+\end{lemma}
+\begin{proof}
+If $\mathcal F$ is empty, the claims are immediate. Otherwise replace temporarily every weight leaving source cluster $i$ by its original weight times $\tau/O_i$. This nonnegative rational function, denoted $w'$, is pointwise at most $w$. Its total weight is $p\tau$ and every source cluster has outgoing weight $\tau$. Let $N'_j$ be its incoming sink-cluster totals.
+For every $(I,J)\in\mathcal F$, since $|I|\le d$,
+\[
+ p\tau-|I|\tau-N'(J)=C'(I,J)\le C(I,J)<E\tau,
+\]
+so $N'(J)>(p-d-E)\tau$. If $i\in I_h$, some such biclique contains $i$; then $J$ is a subset of the deletion neighborhood $N_H(i)$. Hence each term in the following sum is strictly greater than $(p-d-E)\tau$:
+\[
+ |I_h|(p-d-E)\tau
+ <\sum_{i\in I_h}N'(N_H(i))
+ =\sum_j N'_j|N_H(j)\cap I_h|
+ \le dp\tau .
+\]
+Therefore $|I_h|<dp/(p-d-E)$. Sink normalization independently gives $|J_h|<dq/(q-d-E)$. The denominators here are positive: both cluster counts are at least $E+2d$. This also makes each bound at most its corresponding cluster count, proving properness. For the larger of $p,q$, the second condition in \eqref{eq:threshold} makes the bound at most $E-2d$; strictness and integrality then give $\min(|I_h|,|J_h|)\le E-2d-1$.
+\end{proof}
+The scaled weights are only used in Lemma~\ref{lem:norm}. In particular, no rational scaling of capacities is used in the algorithm or in the conclusion.
+
+\section{The integral return backbone}
+Assume $\mathcal F\ne\varnothing$ and put
+\[
+ L=W-N(J_h),\qquad R=W-O(I_h).
+\]
+By Lemma~\ref{lem:norm} and the cluster star lower bounds, $L,R\ge\tau$.
+Use a directed acyclic graph $B$ with vertices $\ell,r$, $u_j$ for $j\in J_h$ and $v_i$ for $i\in I_h$. Its arcs are
+\[
+ e_*=(\ell,r),\quad (\ell,v_i),\quad (u_j,r),\quad
+ (u_j,v_i)\ \text{for }i\in I_h,j\in J_h,(i,j)\notin H.
+\]
+The net supplies (outflow minus inflow) at these vertices are $L,-R,N_j,-O_i$, respectively. The supplies sum to zero.
+
+\begin{lemma}\label{lem:backbone}
+The backbone admits a nonnegative integral flow $f$ with these supplies and $f(e_*)\ge\tau$.
+\end{lemma}
+\begin{proof}
+Reserve $\tau$ on $e_*$ and adjust supplies at $\ell,r$ to $L-\tau,-R+\tau$; call the adjusted supply vector $s'$. By the integral supply--demand flow criterion, it suffices that $s'(Y)\ge0$ for each predecessor-closed subset $Y$ of $B$. This criterion follows by adding a supersource for the positive supplies and a supersink for the negative supplies, with every original arc capacity $1+\sum_v|s'(v)|$; the only possible deficient cuts would be predecessor-closed negative-supply sets.
+If $\ell\notin Y$, all $v_i$ and $r$ are excluded, so the supply is nonnegative. If $r\in Y$, all $u_j$ and $\ell$ belong to $Y$, so the complement has nonpositive total supply. It remains to consider $\ell\in Y$, $r\notin Y$. Put $I=\{i:v_i\in Y\}$ and $J=\{j:u_j\notin Y\}$. Because no arc enters $Y$, $I\times J\subseteq H$. Direct calculation gives
+\[
+ s'(Y)=W-O(I)-N(J)-\tau .
+\]
+If both sets are nonempty this is nonnegative by the dicut bound. If one is empty, it follows from $L,R\ge\tau$. These cases exhaust predecessor-closed subsets. Thus a feasible integral flow exists after reserving the core amount, and restoring that amount proves the claim.
+\end{proof}
+
+\section{Integral circulation and peeling}
+We construct a bounded circulation on a larger network which contains the original arcs with bounds $[\lfloor w(a)/\tau\rfloor,\lceil w(a)/\tau\rceil]$. Before each source vertex $u\in S_i$ put a source-cluster router $r_i^+$, with arc $r_i^+\to u$ having bounds obtained by dividing the entire source-star weight by $\tau$ and rounding down/up. Similarly, after each sink vertex $v\in T_j$ put a sink-cluster router $r_j^-$ and give $v\to r_j^-$ the two rounded bounds from the sink-star weight.
+
+A return network connects the sink routers to the source routers. When $\mathcal F$ is empty, send all sink-cluster flows to one entry node, through a single link to an exit node, and then to the source-cluster routers. The sink and source router links have the floor/ceiling bounds on $N_j/\tau$ and $O_i/\tau$ and the total-flow link has the corresponding bounds on $W/\tau$.
+
+When $\mathcal F$ is nonempty, include $B$ with bounds $[\lfloor f(e)/\tau\rfloor,\lceil f(e)/\tau\rceil]$ on each of its arcs. Each sink router for $j\in J_h$ feeds $u_j$, with the bounds from $N_j/\tau$; the remaining sink routers feed a new hub $h_{\rm in}$ with individual rounded bounds, and its link to $\ell$ has bounds from $L/\tau$. Each $v_i$ feeds source router $r_i^+$ with bounds from $O_i/\tau$. All other source routers are supplied by another hub $h_{\rm out}$, connected from $r$ by a link bounded by the two roundings of $R/\tau$.
+
+Dividing the original weights and the integral return flow by $\tau$ gives a feasible fractional circulation: flow balances follow from the construction and the exact supplies in Lemma~\ref{lem:backbone}. Since every lower and upper bound is integral, integral bounded-circulation feasibility (Hoffman's theorem) gives an integral circulation $y$. Regard its restriction to $A$ as an integer arc function. It satisfies $0\le y\le w$, and on every source/sink star of weight $b\ge\tau$ its weight $b_y$ obeys
+\[
+ 1\le\lfloor b/\tau\rfloor\le b_y\le
+ \lceil b/\tau\rceil\le b-(\tau-1).
+\]
+The last inequality follows by monotonicity of $b-\lceil b/\tau\rceil$ on integer $b\ge\tau$.
+
+\paragraph{All low biclique cuts.}
+For $(I,J)\in\mathcal F$, set
+\[
+ X=\{\ell\}\cup\{u_j:j\in J_h\setminus J\}\cup\{v_i:i\in I\}.
+\]
+It is predecessor-closed in $B$: the only possible entering arcs from $u_j$ ($j\in J$) to $v_i$ ($i\in I$) are absent because $I\times J\subseteq H$. It contains the tail of $e_*$ but not its head. Conservation with the external router links gives
+\[
+ C_y(I,J)=W_y-O_y(I)-N_y(J)=\sum_{e\in\delta^+_B(X)}y(e),
+ \qquad
+ C(I,J)=\sum_{e\in\delta^+_B(X)}f(e).
+\]
+Because $f(e_*)\ge\tau$, the lower bound on $y(e_*)$ is at least $1$. Moreover $f(e)-\lceil f(e)/\tau\rceil\ge0$ for each backbone arc, and this difference is at least $\tau-1$ on $e_*$. It follows that
+\[
+ 1\le C_y(I,J)\le C(I,J)-(\tau-1).
+\]
+
+\paragraph{All other maximal biclique cuts.}
+For cluster totals $O_y(i),N_y(j)$, each rounding error relative to the scaled original total is less than $1$ in absolute value. Crucially, the small-support bound now also controls the \emph{total} rounding error. When $\mathcal F$ is nonempty, conservation at the external hubs gives exactly
+\[
+ W_y=y(h_{\rm in},\ell)+\sum_{j\in J_h}N_y(j)
+     =y(r,h_{\rm out})+\sum_{i\in I_h}O_y(i).
+\]
+Each external aggregate link itself has rounding error less than $1$. Consequently
+\[
+ |W_y-W/\tau|<1+\min(|I_h|,|J_h|).
+\]
+For the empty-family case the total-flow link directly implies $|W_y-W/\tau|<1$. For any maximal deletion biclique, regardless of whether it is low,
+\[
+ |C_y(I,J)-C(I,J)/\tau|
+   <1+\min(|I_h|,|J_h|)+|I|+|J|\le E
+\]
+by Lemma~\ref{lem:norm} and $|I|,|J|\le d$ (the empty-family case uses $1+2d\le E$). If the biclique is not low, $C(I,J)\ge E\tau$. Hence
+\[
+ C_y(I,J)> C(I,J)/\tau-E\ge0,
+\]
+and
+\[
+ C(I,J)-C_y(I,J)>
+ (1-1/\tau)C(I,J)-E\ge (\tau-2)E\ge\tau-2.
+\]
+Both left sides are integers, proving $C_y\ge1$ and $C-C_y\ge\tau-1$. This is why the strict low threshold $E\tau$, rather than $(E+1)\tau$, suffices.
+
+By Lemma~\ref{lem:cut}, the support of $y|_A$ is a dijoin. Subtract its indicator (not the possibly larger integer arc function $y|_A$) from $w$. The new nonnegative weight function has minimum dicut weight at least $\tau-1$, because it dominates $w-y|_A$. In fact a minimum-weight dicut of the original graph meets the support in one arc, by the tight lower/upper bounds and Lemma~\ref{lem:cut}, so the new minimum is precisely $\tau-1$. Repeating completes the proof of Theorem~\ref{thm:main}. No packing can exceed $\tau$ because it must meet a minimum-weight dicut.
+
+\section{Polynomial implementation and verification}
+The proof need not enumerate maximal bicliques. Compute $\tau$ by a minimum nonempty dicut algorithm (or minimize over star weights and the following oracle). For each deleted pair $(i,j)$ compute
+\[
+ m_{ij}=\min\{C(I,J):i\in I,j\in J, I\times J\subseteq H\}.
+\]
+This is a weighted bipartite maximum independent-set problem with two forced vertices in the \emph{allowed-pair} graph. Equivalently, use super-source edges to the source clusters of capacity $O_i$, allowed edges of capacity $2W+1$, and sink clusters to the super-sink of capacity $N_j$, replacing the two forced-edge terminal capacities by $2W+1$. A cut of capacity below $2W+1$ corresponds to an independent set containing the forced vertices: choose source clusters on the source side and sink clusters on the sink side. Its weight in this min-cut network is $W+C(I,J)$. Such a finite cut exists because the forced pair is deleted. Thus the minimum value minus $W$ gives $m_{ij}$. Extending a biclique to maximality cannot increase $C$. Therefore $m_{ij}<E\tau$ exactly when the pair belongs to some low maximal biclique. The incident endpoints of these marked pairs are precisely $I_h,J_h$. There are at most $pd$ queries.
+The return supply problem and the bounded circulation are ordinary integer max-flow feasibility problems with a polynomial number of vertices and arcs, including for variable $d$. Strongly polynomial algorithms solve each such flow problem. Explicitly outputting all $\tau$ supports requires time proportional to the packing output size, so no bit-polynomial output bound independent of $\tau$ is claimed.
+
+The independent companion verifier checks 107 full packings (349 dijoins), 13,132 forced-edge min-cut oracles, 7,066 exact rational low-support checks, 83,705 maximal-biclique cut audits and 20,882 star audits during nontrivial peeling. It additionally checks 8,860 predecessor-closed shores on small graph probes, including crown examples with up to 1,024 simultaneous low bicliques and three instances with both common intersections empty. The verifier enumerates the maximal bicliques on its finite tests, checks the exact normalized row bounds with rational arithmetic, independently runs the forced-edge min-cut oracle, constructs every return flow and bounded circulation, and checks every candidate dicut at each peeling step. It also compares the dicut formula against brute predecessor-closed shore enumeration on small graph probes. These finite tests supplement, rather than replace, the proof above.
+
+\section{Prior work and limitations}
+The backbone circulation and clustered dicut formula build on the independently repaired R395 argument in the author's project \cite{previous}, commit \texttt{86948f98}. The originating Gemini R397 manuscript attempted to reduce the quadratic threshold using a half-mass core, small-set intersection, split-core backbone and forest compression. Here the normalized-support lemma and the direct aggregate-link estimate remove these mechanisms altogether. In particular the new family includes all bounded-degree deletion graphs, not merely the square-sunflower and two-biclique-bounded families of R393/R394. It also extends beyond source--sink connected and chordal-graph guarantees: deleting from a core of size $d+2$ on each shore all edges outside a $2(d+2)$-cycle leaves an allowed induced cycle of length $2(d+2)$, with deletion degree $d$ in the core. Appending allowed outside clusters does not create chords on the core.
+
+Relevant established work includes the results on weighted and unweighted dijoins of Abdi--Cornu\'ejols--Zlatin \cite{acz}, and the weighted chordal-digraph theorem of Cornu\'ejols--Liu--Ravi \cite{chordal}. This is a narrow structural packing theorem, not a claim to the resolution of Woodall's unrestricted conjecture; no global first-priority certification is asserted. No Lean formalization is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{woodall} D. R. Woodall, Menger and K\H{o}nig systems, in \emph{Theory and Applications of Graphs}, Springer, 1978, 620--635.
+\bibitem{acz} A. Abdi, G. Cornu\'ejols and M. Zlatin, On Packing Dijoins in Digraphs and Weighted Digraphs, \emph{SIAM J. Discrete Math.}, DOI \href{https://doi.org/10.1137/22M1506511}{10.1137/22M1506511}.
+\bibitem{chordal} G. Cornu\'ejols, S. Liu and R. Ravi, A Min--Max Relation on Dicuts and Dijoins in Weighted Chordal Digraphs, DOI \href{https://doi.org/10.1002/jgt.70076}{10.1002/jgt.70076}; preprint \href{https://arxiv.org/abs/2501.10918}{arXiv:2501.10918}.
+\bibitem{previous} X. Wang, Arbitrary bounded-degree dense deletion packing (R394--R395), \href{https://github.com/vexpaer/justsomepaper/commit/86948f98}{justsomepaper, commit 86948f98}, December 2026.
+\end{thebibliography}
+\end{document}

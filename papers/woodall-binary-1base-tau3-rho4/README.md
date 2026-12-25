@@ -125,3 +125,10 @@ All 1-base matroids under the ACZ sink-regular hypotheses lie in the stated latt
 ## Arbitrary bounded-degree dense deletion packing (R394–R395)
 
 [Linear square-sunflower cutoff](dense-unrestricted-deletion-packing/r394.pdf) · [General quadratic cutoff](dense-unrestricted-deletion-packing/r395.pdf) · [R394 exact replay](dense-unrestricted-deletion-packing/verify_r394.py) · [R395 exact replay](dense-unrestricted-deletion-packing/verify_r395.py) · [scope and priority](dense-unrestricted-deletion-packing/VERIFICATION.md). R394 and R395 independently corrected and strengthened. R394: direct weighted bipartite clusters, max deletion degree d≥2, forbidden K2,3/K3,2, arbitrary overlapping square-sunflowers, linear cutoff p,q≥12d+1; all but tightest low square via dual rounding and one chain. 80 cases/738 peels. R395: arbitrary max-degree d≥1 deletion graph, no biclique restriction; compressed actual profiles≤2d, common intersections by d+1 witness subfamily, polynomial constrained min-cuts avoid enumerating all bicliques. Exact weighted packing at p,q≥max{(d+1)(3d+2),(2d+6)d+2d+2}, equals (d+1)(3d+2) for d≥3 (44 at d3), polynomial per peel even variable d; 80 cases,156 peels,19,916 cut checks,94 low cuts. R394 remains sharper in its restricted class. Direct arcs only, no arbitrary hybrid extension or general Woodall, no Lean. E/87 retained to avoid double-counting related structural methods.
+
+
+## Arbitrary bounded-degree deletions: linear cutoff (R397)
+
+Direct weighted source–sink clusters with arbitrary deletion graph of maximum degree d≥1 now admit τ disjoint dijoins with p,q≥9d (asymmetric min≥7d/max≥9d or min≥6d/max≥10d). Row-normalized low-support compression and integer return circulation replace the quadratic threshold; polynomial per peel. Independent replay 107 cases, 349 peels and 83,705 maximal-cut audits. General Woodall remains open and no Lean is claimed.
+
+[PDF](dense-linear-deletion-packing/paper.pdf) · [TeX](dense-linear-deletion-packing/paper.tex) · [Verification files](dense-linear-deletion-packing/)

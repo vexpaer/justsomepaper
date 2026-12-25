@@ -41,3 +41,5 @@ December 25: [complete eleven-vector supplement](order-eight-qubit-eleven-comple
 December 25: [sharper twelve-vector covariance criterion](order-eight-qubit-twelve-covariance/PRIORITY.md) improves the prior conditional threshold; original scope and credits preserved.
 
 December 25: [near-isotropic twelve-vector colored quotient reduction](order-eight-qubit-twelve-near-isotropic/PRIORITY.md). Scoped low-covariance result, distinct from high-covariance envelope; standard inversion and prior sampling problem credited.
+
+December 25: [general-length colored covariance reduction](order-eight-qubit-near-isotropic-13-16/PRIORITY.md) extends the prior n12 algebra to four additional explicit intervals, without claiming full lengths or global priority.

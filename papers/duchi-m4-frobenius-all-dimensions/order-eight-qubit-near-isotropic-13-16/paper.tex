@@ -1,0 +1,77 @@
+\documentclass[10pt]{article}
+\usepackage[hmargin=.8in,vmargin=.6in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,pdfauthor={Ximing Wang},pdftitle={Near-Isotropic Eighth-Order Sampling for Qubit Tight Frames of Lengths Thirteen to Sixteen}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\tr}{\operatorname{tr}}
+\title{Near-Isotropic Eighth-Order Sampling for Qubit Tight Frames of Lengths Thirteen to Sixteen}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend the colored graph reduction for twelve-vector qubit tight frames to four further lengths. All thirteen-, fourteen-, fifteen-, and sixteen-vector complex unit-norm qubit tight frames satisfy the strict eighth-order squared-Frobenius sampling inequality in the explicit low-covariance intervals below. The reduction is exact and the estimates are rational. This is not a proof for the unrestricted covariance range.
+\end{abstract}
+\section{Length-dependent multiplication algebra}
+Let $n\in\{13,14,15,16\}$ and $g_i\in S^2$ be the Bloch vectors of a complex unit-norm tight frame: $\sum_i g_i=0$. Put $M=\sum_i g_i g_i^\top$, $F=\tr(M^2)$, $\Delta=M-(n/3)I$ and $D_2=F-n^2/3$. Fix a positive rational $\delta$ such that $D_2\le3\delta^2/2$. Tracelessness gives $\|\Delta\|_{op}\le\delta$. Define
+\[
+ d=n/2-1,\quad q=n/6,\quad \beta=q-1,\quad \alpha=q-2,\quad
+ r_0=n/3-1,\quad r=r_0+\delta/4.
+\]
+The loop-free fidelity matrix is $C_{ij}=(1+g_i\cdot g_j)/2$ for $i\ne j$ and $C_{ii}=0$. Set $(E_p)_{ij}=g_i^\top\Delta^p g_j/4$ for $p\ge1$. The row sums of $C,E_p$ are respectively $d,0$; the same calculation as the twelve-vector case gives
+\[
+ C^2=qJ+\beta I+\alpha C+E_1,\quad
+ CE_p=\beta E_p+E_{p+1}/2,\quad
+ E_pE_t=(n/12)E_{p+t}+E_{p+t+1}/4.
+\]
+This exact generalization follows by replacing $M$ by $(n/3)I+\Delta$ in the Gram matrix. In particular $(C^2)_{ii}\le r$ and $|(E_p)_{ij}|\le\delta^p/4$. The eigenvalues of $C$ consist of $d$, three $\beta+\lambda_i(\Delta)/2$, and $n-4$ copies of $-1$, with the same decomposition valid when eigenvalues coincide. Thus
+\[
+ T:=\tr C^3\le T_*=d^3-(n-4)+3\beta^3+(3\beta/4)v+(\delta/8)v,\quad v=3\delta^2/2.
+\]
+We use only $\beta>0$ and the trace-free covariance bound.
+
+\section{Colored quotient expansion and bounds}
+For a colored multigraph, color zero is the kernel $C$ and color $p\ge1$ the kernel $E_p$. Its homomorphism weight is the sum over all vertex labels of the product of its edge entries. The distinct-eight path sum $S_8$ is obtained by set-partition inversion on the eight positions, with coefficient $\prod_B(-1)^{|B|-1}(|B|-1)!$. Discard the adjacent-identification partitions with a color-zero loop; 877 remain. Remove isolated vertices (factor $n$), degree-one vertices (factor $d$ or zero), and degree-two vertices with no loop by the three matrix products above. For two ordinary edges to the same neighbor, the constant factor is $q+\beta$, plus an $E_1$ loop; otherwise the four terms remove the path, identify its endpoints, or replace the path with $C$ or $E_1$, with coefficients $q,\beta,\alpha,1$. Each step removes at least one vertex. The exact rational enumeration yields 106 nonzero normal forms for each of the four lengths. The complete implementation is in \texttt{general\_colored.py}; it uses no numerical optimization.
+
+For an ordinary-only core, write $u_{n_0,\lambda}$ for the collected coefficient, where $n_0$ is its number of vertices and $\lambda$ the sorted multiplicities of its distinct edge pairs. The five four-vertex shapes with coefficients $(1,11,5,3,11)$ are the same as in the previous near-isotropic twelve-vector proof. The pair and triangle coefficients vary with $n$ and are generated exactly. For the pair terms let $H_k=\sum_{ij}C_{ij}^k$. Since $\sum C_{ij}=nd$ and $\sum C_{ij}^2\ge nr_0$, weighted Cauchy--Schwarz gives $H_3\ge nr_0^2/d$. Put $c=u_{2,(3)}+\sum_{k=4}^7\max(u_{2,(k)},0)$; the generated value is strictly negative for every $n$ considered. Since $H_k\le H_3$ for $k\ge3$, their combined contribution is at most $c nr_0^2/d$.
+
+For the two three-vertex star terms write $g=u_{3,(3,3)}$ and $b=-u_{3,(3,4)}>0$. Their contribution is $g\sum_i A_i^2-b\sum_i A_i B_i$, with $A_i=\sum_j C_{ij}^3$, $B_i=\sum_j C_{ij}^4$. By Cauchy--Schwarz $B_i\ge A_i^2/r$. Because $0\le A_i\le r$, the bound is
+\[
+ nr^2(ga^2-ba^3),\quad a=\min(1,2g/(3b)).
+\]
+For the six triangle forms, retain only positive coefficients and replace all edge multiplicities by one, giving at most $T_*$ times the sum of their positive coefficients. For the five four-vertex shapes use a spanning tree of two repeated and one single edge for the first, second and fourth; three repeated edges for the third; one repeated and two single edges for the fifth. The bound sums to $n(15r^2d+5r^3+11rd^2)$. These bounds, and the constant empty-core term, give the uncolored contribution.
+
+For every positive-color core, bound each $E_p$ entry by $\delta^p/4$, and take a spanning forest of its ordinary edge subgraph, preferring larger multiplicities. All other ordinary factors are at most one and may be discarded. Each isolated or forest component contributes $n$, each tree edge of multiplicity one contributes $d$, and a tree edge of multiplicity at least two contributes $r$, by summing toward a root. Hence the product times the absolute rational coefficient bounds each colored term. This is a valid upper bound irrespective of the sign of a kernel entry or a term, and the computation sums these bounds exactly.
+
+\begin{theorem}
+The eighth-order squared-Frobenius distinct-word inequality is strict for every complex unit-norm qubit tight frame of length $n$ in the following covariance ranges:
+\[
+\begin{array}{c|c|c}
+ n & \delta & F\le n^2/3+3\delta^2/2\\\hline
+13 & 27/20 & 141761/2400\\
+14 & 11/5 & 10889/150\\
+15 & 3 & 177/2\\
+16 & 37/10 & 63521/600
+\end{array}
+\]
+\end{theorem}
+\begin{proof}
+The exact evaluation gives the upper bounds in Table~\ref{tab}, all strictly below $(n)_8/2^7$. All inequalities above depend only on the asserted spectral cap, not on any particular frame. The independent verifier computes the kernel identities and checks the graph sum against ordinary exact subset dynamic programming on eight rational Gram tight frames, two at each length, with 2,788,144 mapped quotient assignments and 13,536 multiplication-identity controls. This confirms the graph reduction with a distinct computational method, while the analytic forest and covariance bounds prove the whole intervals.
+\end{proof}
+\begin{table}[!ht]
+\centering
+\caption{Exact upper bounds and strict comparisons.}
+\label{tab}
+\begin{tabular}{crr}\toprule
+$n$ & Ceiling of certified upper bound & $(n)_8/2^7$\\\midrule
+13 & 400573 & 405405\\
+14 & 937427 & 945945\\
+15 & 2008366 & 2027025\\
+16 & 4028191 & 4054050\\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Scope.}
+Run \texttt{python general\_colored.py} and \texttt{python audit\_general.py} for the exact proof reconstruction and independent audit. These four new low-covariance ranges do not establish the entire frame lengths; higher covariance remains open here. The earlier low- and high-covariance intervals at length twelve and complete length seventeen proof remain intact. No arbitrary PSD higher-order, unsquared conjecture, Lean formalization, external acceptance, or globally certified first-priority assertion. The parent problem is credited to Recht--R\'e (COLT 2012) and Duchi; see Georgiev et al., arXiv:2511.02864v3. The prior colored reduction is \href{https://github.com/vexpaer/justsomepaper/tree/1580473e92b6b1ed779a1e579ddc4b44b0d3f581/papers/duchi-m4-frobenius-all-dimensions/order-eight-qubit-twelve-near-isotropic}{pinned here}.
+\end{document}

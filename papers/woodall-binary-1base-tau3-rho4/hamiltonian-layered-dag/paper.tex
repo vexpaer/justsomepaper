@@ -25,6 +25,10 @@
 
 \begin{document}
 \maketitle
+\begin{quote}\small
+\textbf{Correction, December 25, 2026.} This earlier development is kept for the constructive SP/HP specialization, but its Type M endpoint interval list and projection proof as originally stated were incomplete. The complete corrected theorem and independent checks are in R380, \href{https://github.com/vexpaer/justsomepaper/tree/main/papers/woodall-binary-1base-tau3-rho4/two-terminal-layered-dag}{Weighted Woodall Packing in Arbitrary Two-Terminal Non-Singleton Layered Hybrid DAGs}. In particular, for every $0\le c\le r$ and $1\le d\le r$, the local interval cut of weight $W_c+V_d$ must be included, and the peeled and residual sums satisfy $1\le x_c+y_d\le W_c+V_d-q$. An all-singleton depth-two branch with totals $(1,10,10)$ and $(10,1)$ beside a direct arc of weight 10 has minimum dicut 2, not 11. The R380 all-pairs projection and signed port-flow proof establish the SP and HP conclusions by flattening the spined base blocks into a two-terminal DAG (merge parallel macro edges, preserving the physical arc identities). The uncorrected historical experimental counts below are not evidence for the omitted cases; use the corrected R380 verifier and regression. No general Woodall solution is claimed.
+\end{quote}
+
 
 \begin{abstract}
 Woodall's Conjecture (1976) asserts that in every finite directed graph, the minimum size $\tau$ of a directed cut (dicut) equals the maximum number of pairwise arc-disjoint directed joins (dijoins), and its weighted form (Edmonds--Giles, 1977) asks for a nonnegative integer packing of $\tau(D,w)$ dijoins under arbitrary nonnegative integer arc weights $w$. While classical and recent positive results cover source--sink connected digraphs (Schrijver, 1982), singleton series--parallel digraphs (Lee--Wakabayashi, 2001), non-singleton layered hybrid $\Theta$-chains (R375), oriented tree-shaped non-singleton separator skeletons (R377), and two-terminal series--parallel non-singleton networks (R378), all of those separator skeletons have treewidth at most~$2$ and exclude $K_4$-subdivisions such as the Wheatstone bridge.

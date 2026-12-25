@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
+\newcommand{\F}{\mathbb F}\newcommand{\im}{\operatorname{im}}\newcommand{\rank}{\operatorname{rank}}\newcommand{\Tr}{\operatorname{Tr}}
+\title{Fixed-Weyl Constraints, Exact Quadratic Value Sets, and Sharper Prime-Power SIC Stabilizer Obstructions}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 25, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For odd-dimensional Weyl--Heisenberg SIC fiducials with dimension \(d=LD\), \(L=p^e\), \(p\ge5\), \(e\ge2\), \(\gcd(L,D)=1\), we prove improved exclusions of elementary abelian \(p\)-subgroups whose projections onto the two CRT factors are injective. Rank three is excluded when \(L>(351/980)D\), and rank two is excluded when \(L>3D\), improving the incoming R273 sufficient ratio 20. Split rank-two pencils are excluded already for \(L>D\). The key is the fixed-Weyl constraint on affine phase polynomials and an exact value-set count for \(z^2+c z^p\) over \(\F_{p^2}\). We do not claim cyclicity for all dominant dimensions, existence of any SIC, or a formal Lean proof.
+\end{abstract}
+\section{Inputs and fixed-label constraints}
+We use the established top-layer diagonalization and single-factor exclusion in R270, exact reduced-state purity in R267, and dominant group classification R272 \cite{r272}. We state the actual dependencies. Let \(H\) be the projective unitary Clifford stabilizer of a WH SIC fiducial \(\psi\); its symplectic projection is faithful because no nontrivial displacement fixes its ray. An elementary abelian \(P\simeq \F_p^r\) projecting faithfully to both CRT factors has its \(L\)-projection in \(I+p^{e-1}\mathfrak{sl}_2(\F_p)\) by the order-lifting lemma. Write
+\[
+ \Tr(\rho_D^2)=\frac{L+D}{LD+1},\quad
+ \rank\rho_D\ge\frac{LD+1}{L+D}.
+\]
+The commuting operators \(X^{p^{e-1}}, Z^{p^{e-1}}\) partition the \(L\) space into \(p^2\) equal phase-space blocks indexed by \(x\in\F_p^2\). Their block phases for the top-layer stabilizer are \(Q_A(x)+\ell_A(x)\), up to constants, where \(A\mapsto Q_A\) is an isomorphism from traceless matrices to homogeneous binary quadratic forms. The assignment \(A\mapsto\ell_A\) is linear: normalized commuting lifts of a basis have additive projective block phases; constant terms do not affect image sizes. The affine displacement is in the top layer as well: the fixed Weyl labels divisible by \(p\) force it into their symplectic annihilator, by the nonzero SIC expectations.
+\begin{lemma}
+For every rank-one form \(Q_A\) in the pencil, the linear part \(\ell_A\) vanishes on the radical of its polar form.
+\end{lemma}
+\begin{proof}
+A local Weyl label \(v\) fixed by \(I+p^{e-1}A\) has nonzero expectation, also in the full state with identity on the other factor. The Clifford covariance phase must therefore equal one. Thus its Weyl operator commutes with the affine stabilizer lift. On the phase-space grid the Weyl operator translates by the symplectically dual reduction of \(v\), and the labels with \(Av=0\pmod p\) give a one-dimensional translation subspace for rank-one \(A\). Pure symplectic covariance gives the same invariance for \(Q_A\); consequently that subspace lies in its polar radical and equals it by dimensions. Invariance of \(Q_A+\ell_A\) under this subspace forces the stated vanishing.
+\end{proof}
+For rank three the pencil is all binary quadratic forms. Write \(\ell_{x^2}=a x,\ell_{y^2}=b y,\ell_{xy}=c x+d y\). Applying the lemma to \((x+t y)^2\) for every \(t\) yields \(2d=a,2c=b\). Hence all three linear terms are simultaneously obtained by translating by \((a/2,b/2)\). After this translation the image is that of the Veronese map; its fibers identify exactly the nonzero pairs \(\{x,-x\}\). Thus \(S_3=(p^2+1)/2\).
+
+For rank two, classify the two-dimensional pencil using the rank and discriminant of its annihilator under the perfect dual pairing with symmetric tensors (equivalently, the three orbits of nonzero binary quadratic forms up to scalar). Up to invertible variable and target changes the forms are \(x^2,xy\) (tangent/common root), \(x^2,y^2\) (secant/split), or \(x^2+\eta y^2,2xy\) with \(\eta\) nonsquare (external). The last has no rank-one member; the first has one and the second two. For the common-root pencil \(\ell_{x^2}\) is a multiple of \(x\), so the first coordinate takes at most \((p+1)/2\) values and the total image has size at most \(p(p+1)/2\). For the split pencil the two linear terms can be removed simultaneously, giving \(S_{\rm split}=(p+1)^2/4\). For the external pencil, regard \(z=x+y\sqrt\eta\) in \(K=\F_{p^2}\), so the combined homogeneous part is \(z^2\). Every \(\F_p\)-linear map \(K\to K\) has the form \(az+c\bar z\), where bar is Frobenius. Translation removes \(az\) and adds only a constant. We now count this image exactly.
+\section{An exact finite field value-set lemma}
+\begin{theorem}
+If \(p\ge5\) is prime and \(c\in K^\times\), then \(f(z)=z^2+c\bar z\) has exactly \((5p^2+3)/8\) distinct values. For \(c=0\) it has \((p^2+1)/2\).
+\end{theorem}
+\begin{proof}
+For unequal points \(u\pm v\), equality of their values is equivalent to
+\(u=-(c/2)\bar v/v\). Hence there are exactly \(p^2-1\) ordered distinct collisions. Put \(R=c\bar c/4\), \(C=cR/2\), and \(T=\{u:u\bar u=R\}\) of size \(n=p+1\).
+If three distinct points have the same value, their three pair-midpoints \(u_1,u_2,u_3\) are distinct members of \(T\). Conversely three distinct midpoints reconstruct the three points uniquely by \(z_1=u_1+u_2-u_3\), \(z_2=u_1+u_3-u_2\), \(z_3=u_2+u_3-u_1\). Using \(\overline{u_i-u_j}=-R(u_i-u_j)/(u_i u_j)\), the three collision equations hold precisely when \(u_1u_2u_3=C\). Let \(g\) be the number of \(u\in T\) with \(u^3=C\). There are \(n^2\) ordered triples in \(T\) of product \(C\), since \(C\bar C=R^3\). Inclusion-exclusion for the three equal-coordinate conditions gives \(n^2-3n+2g\) ordered distinct triples, so the number of unordered colliding triples is \((n^2-3n+2g)/6\).
+
+For a value \(w\), every actual preimage is a root of
+\[
+ (w-z^2)^2+c^2\bar c\,z-c^2\bar w=0.
+\]
+There are at most four. If three distinct roots are actual preimages, the fourth root (counting multiplicity) is also in \(K\) and actual: its value follows from the vanishing cubic coefficient and \(\sum_{i=1}^4 z_i^2=4w\). A repeated actual root is precisely a point of \(T\), by differentiating the quartic at a preimage. For \(z\in T\), a collision with another point is specified by a midpoint \(u\in T\setminus\{z\}\) satisfying \(zu^2=C\). The map \(u\mapsto C/u^2\) on the radius circle has image size \(n/2\), and each image point has two inverse images. Exactly \(g\) image points have \(u=z\) as one solution. The other \(n/2-g\) points have two genuine distinct collision partners; each is in a fiber of exactly three, and neither partner belongs to \(T\), since \(N(2u-z)=R\) would imply \(u/z+z/u=2\) and \(u=z\). Conversely every three-element fiber has a repeated root and hence one such point. Thus if \(n_j\) denotes the number of values with \(j\) preimages, \(n_3=n/2-g\), and
+\[
+ n_3+4n_4=(n^2-3n+2g)/6,\qquad
+ 2n_2+6n_3+12n_4=p^2-1.
+\]
+It follows that \(|\im f|=(p^2+1)/2+n_3+3n_4=(5p^2+3)/8\).
+The case \(c=0\) is the elementary square-map count.
+\end{proof}
+Since both the common-root and split estimates are at most \((5p^2+3)/8\), this is a universal ceiling \(S_2\) for SIC-compatible rank-two pencils; it is sharp as an algebraic image bound, not a realized SIC claim.
+\section{Combined eigenspace bounds}
+The faithful \(D\)-projection is a product of cyclic toral \(p\)-subgroups on distinct complementary prime powers. Choose \(r\) of their characters forming a basis, on factors \(Q_1,\ldots,Q_r\); put \(D_0=D/\prod Q_i\). The complementary single-factor multiplicities are \((Q-\epsilon)/p\) in \(p-1\) positions, with one exceptional \((Q-\epsilon)/p+\epsilon\), where \(Q\equiv\epsilon\bmod p\), \(\epsilon=\pm1\). This follows from \(|\Tr(U^j)|^2=1\) for nonidentity powers, Parseval and the integer minimum of the square sum. Since \(\gcd(D,p)=1\), the complementary affine cocycle is centered by averaging. The reduced density matrix is supported in the complementary joint eigenspaces indexed by the translated negative image of the phase map. For any residual factor character, its support mass is bounded by the sum \(M_S\) of the \(S\) largest products of the normalized multiplicities of the chosen factors; a convex combination over residual characters preserves the bound. Therefore
+\[
+ \frac{LD+1}{D(L+D)}\le \frac{\rank\rho_D}{D}\le M_{S_r}.
+\]
+For rank three each normalized multiplicity is at most \(3/(2p+1)\): split \(Q\ge2p+1\), nonsplit \(Q\ge2p-1\) (all factors odd). Consequently
+\[
+ M_{S_3}\le \frac{27(p^2+1)}{2(2p+1)^3}\le \frac{351}{1331}.
+\]
+The final expression decreases for \(p\ge5\) by differentiation. Rank three is impossible when \(L\ge351D/980\) (strictness also follows from the \(+1\) in the purity numerator).
+
+For rank two, the total variation of each normalized spectrum from the uniform distribution is \((p-1)/(pQ)\). For \(p\ge11\), the product TV triangle bound gives
+\[
+ M_{S_2}\le \frac58+\frac{3}{8p^2}+\frac{2(p-1)}{p(2p-1)}
+ <\frac58+\frac{3}{8p^2}+\frac1p<\frac34 .
+\]
+For \(p=5,7\) the following exact top-sum table uses only the smallest possible odd factors for their respective signs; for two equal signs the factors are distinct, hence the second is at least \(4p+\epsilon\). Distinct factors are necessarily different prime powers. The spectra become more uniform in majorization order as \(Q\) increases, and tensoring probability vectors preserves majorization (apply the doubly stochastic matrices). Thus the tabulated maxima bound all actual choices.
+\[
+\begin{array}{c|ccc|ccc}
+p &\multicolumn{3}{c|}{S_2}&\multicolumn{3}{c}{S_{\rm split}}\\
+&++&+-&--&++&+-&--\\\hline
+5&159/231&72/99&128/171&103/231&44/99&72/171\\
+7&291/435&136/195&248/351&171/435&76/195&128/351
+\end{array}
+\]
+All left entries are less than \(3/4\); all right entries less than \(1/2\). For \(p\ge11\), the split TV bound \((p+1)^2/(4p^2)+1/p<1/2\) likewise holds. Thus rank two is impossible when \(L\ge3D\), and split rank two is impossible whenever \(L>D\).
+\begin{theorem}
+Under the two faithful-projection hypotheses, the preceding exclusions hold for any WH SIC fiducial. In the dominant range \(L>D\), the \(p\)-side projection is faithful on odd \(p\)-subgroups by R269 (the boundary \(L=D+2\) permits only an order-two kernel), and the \(D\)-side projection is faithful by the R270 single-factor exclusion. In the R272 dominant classification range \(d>15,L>D,L\ne D+2\), the Sylow \(p\) rank drops to at most two; for \(L\ge3D\) the full odd stabilizer is cyclic. We retain the explicit R272 hypotheses for full-group conclusions.
+\end{theorem}
+\section{Scope and reproducibility}
+The accompanying independent exact verifier checks the image formulas, collision/fiber counts, affine constraints and the probability estimates. The proof of the value-set theorem is analytic, not an extrapolation of enumeration. The finite-field value-set literature is extensive (e.g.\ Valentini's quartic value-set analysis); we do not assert first priority for the isolated finite-field lemma. The new scoped application improves the prior R272 rank-three cap and the incoming R273 rank-two sufficient ratio 20; no unrestricted cyclicity claim or Lean formalization is made. AI assistance included the Gemini R273 manuscript and independent correction, strengthening and exact verification.
+\begin{thebibliography}{9}
+\bibitem{r272} X. Wang, R272, \emph{Coupled dominant prime-power stabilizers}, \href{https://github.com/vexpaer/justsomepaper/commit/758c4ab8}{repository baseline}, December 2026.
+\bibitem{val} R. C. Valentini, A note on value sets of quartic polynomials, \emph{Finite Fields Appl.} 40 (2016), 272--276. \href{https://www.sciencedirect.com/science/article/pii/S1071579716000216}{Source}.
+\bibitem{boss} H. Bos and S. Waldron, \emph{J. Phys. A: Math. Theor.} 52 (2019), 105301, \href{https://www.math.auckland.ac.nz/~waldron/Preprints/Clifford/Bos_2019_J._Phys._A._Math._Theor._52_105301.pdf}{preprint}.
+\end{thebibliography}
+\end{document}
+

@@ -108,3 +108,10 @@ Novelty is limited to the certified order-15 branch and exact stabilizer plus th
 ## Coupled dominant prime powers (R272)
 
 [PDF](coprime-kernel-collapse/r272.pdf) · [TeX](coprime-kernel-collapse/r272.tex) · [verifier](coprime-kernel-collapse/verify_r272.py) · [priority](coprime-kernel-collapse/R272-PRIORITY.md). R272 independently reconstructed and strengthened: for odd d=D·p^e>15 with p≥5,e≥2, p^e>D≥3 coprime and p^e≠D+2, the central Sylow p subgroup has rank≤min(3,k), where k counts coupled complementary primes; order divides p^(v1+v2+v3) for the three largest valuations of q²−1. Prime-to-p part is cyclic dividing p±1; if nontrivial or k≤1 the full group is cyclic. Strict entire complementary kernel bounds extend R271 to the prime-power setting for D>p+1. R233 odd abelianity and two-factor cyclicity, R239 fixed-label and R269/R270 credited; incoming even/displacement branches removed. 548,280 lifts, 3,232 centralizer tests, 1,916 dominant pairs, 204 coupled passed. E/88 retained; no general SIC/Zauner or Lean.
+
+
+## Exact quadratic value sets and fixed-Weyl obstructions
+
+R273 independently repaired and substantially strengthened: exact external binary-pencil quadratic value-set cardinality (5p²+3)/8 over F_(p²) for nonzero conjugate term; SIC fixed-Weyl constraints remove the linear perturbation on rank-one pencil members, and center every rank-three pencil. For faithful CRT projections rank three is excluded at L≥351D/980; rank two at L≥3D (improving incoming 20D), and split rank two already at L>D. Full odd cyclicity under R272 hypotheses at L≥3D; no unrestricted SIC or cyclicity claim. 2,170,713 exact finite-field evaluations and 46,228 centering checks passed. Earlier R267–R272 credited; no isolated value-set priority or Lean claim. E/88 retained without double-counting existing structural reach.
+
+[PDF](fixed-weyl-quadratic-value-sets/paper.pdf) · [TeX](fixed-weyl-quadratic-value-sets/paper.tex) · [Verification files](fixed-weyl-quadratic-value-sets/)

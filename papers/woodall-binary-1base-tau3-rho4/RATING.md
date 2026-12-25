@@ -57,3 +57,8 @@ December 25 R394/R395 reassessment: **provisional E / 87 retained** (22 difficul
 ## December 25 reassessment
 
 **Provisional E/89** (difficulty 23, originality 22, importance 15, reach 17, history_attention 6, method_innovation 6). Direct weighted source–sink clusters with arbitrary deletion graph of maximum degree d≥1 now admit τ disjoint dijoins with p,q≥9d (asymmetric min≥7d/max≥9d or min≥6d/max≥10d). Row-normalized low-support compression and integer return circulation replace the quadratic threshold; polynomial per peel. Independent replay 107 cases, 349 peels and 83,705 maximal-cut audits. General Woodall remains open and no Lean is claimed.
+
+
+## December 25–26 reassessment
+
+**Provisional E/89** (difficulty 23, originality 22, importance 15, reach 17, history_attention 6, method_innovation 6). R398 incoming 9d+2 cutoff held as weaker than merged 9d. Independent repair proves symmetric threshold p,q≥4d+ceil(2√[d(3d+1)])≈7.464d and asymmetric condition min≥E+2d,max≥d+E+ceil(d(d+E+1)/(E−2d)) for integer E>2d, by high-cut overlap accounting. Exact replay 111 cases, 382 dijoins/peels, 66,929 maximal-cut audits, 64,220 degree-budget checks and 12 actual high-rounding cuts passed. Scoped improvement retains E/89; general Woodall conjecture and Lean not solved.

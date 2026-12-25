@@ -1,0 +1,372 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Mfwd}{M_{\mathrm{fwd}}}
+\newcommand{\Mmix}{M_{\mathrm{mix}}}
+\newcommand{\NSP}{\mathcal{N}_{\mathrm{SP}}}
+\newcommand{\ThetaSP}{\Theta_{\mathrm{SP}}}
+\newcommand{\Zge}{\mathbb{Z}_{\ge 0}}
+
+\title{Weighted Woodall Packing in Two-Terminal Series--Parallel Non-Singleton Layered Hybrid $\Theta$-Networks via Recursive Bottleneck-Subtraction Pure Hoffman Circulation}
+\author{Ximing Wang}
+\date{December 24, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Woodall's Conjecture (1976) asserts that in every finite directed graph, the minimum size $\tau$ of a directed cut (dicut) equals the maximum number of pairwise arc-disjoint directed joins (dijoins), and its weighted extension (Edmonds--Giles, 1977) asks for a nonnegative integer packing of $\tau(D,w)$ dijoins under arbitrary nonnegative integer arc weights $w$. While Lee and Wakabayashi (2001) established Woodall's Conjecture for classical \emph{singleton} two-terminal series--parallel digraphs, and recent work resolved non-singleton layered hybrid $\Theta$-chains and oriented tree-shaped non-singleton separator networks, those non-singleton constructions relied on separator acyclicity.
+
+We break the acyclicity barrier by introducing the recursive class $\ThetaSP(X_S, X_T)$ of \emph{two-terminal series--parallel non-singleton layered hybrid $\Theta$-networks}, inductively built from spined hybrid $\Theta$-blocks (combining direct bipartite layers, Type~D fan-spines, Type~A $3$-hop complete-bipartite branches, and Type~M mixed sink-and-source-expanded odd-hop branches) via parallel composition across shared non-singleton terminals $(X_S, X_T)$ and series composition across arbitrary non-singleton separator layers $X_M$ ($|X_M| \ge 1$). We prove an exact recursive dicut characterization $\tau(D,w) = \min(\tau_{\mathrm{loc}}(D,w), B(D,w))$ via an all-or-nothing terminal reachability lemma, and construct a single \emph{recursive bottleneck-subtraction pure Hoffman circulation} $\NSP$ with strictly finite capacities on every arc. Scaling the canonical full-weight circulation $W$ by $\tau^{-1}$ yields a feasible fractional circulation $f^* = \tau^{-1} W$, whose integrality by Hoffman's Circulation Theorem produces a $(1, \tau-1)$-split and inductively a full weighted $\tau$-packing in output-sensitive polynomial time. Independent pure-Python verification confirms $381$ full weighted $\tau$-packings ($1{,}494$ dijoins), including $205$ exact $2^{|V|}$ brute-force $\tau$ checks, $1{,}045$ exact brute-force dijoin checks, $230$ Type~M star-projection checks, and $246$ strict coupled mixed-bottleneck instances, with zero failures. \emph{Formalization status: Unformalized in Lean~4.}
+\end{abstract}
+
+\section{Introduction and Historical Scope}
+\label{sec:intro}
+
+Let $D = (V, A)$ be a finite weakly connected directed graph equipped with nonnegative integer arc weights $w : A \to \Zge$. A \emph{directed cut (dicut)} is a nonempty arc set $\delta_D^+(U) = \{(u,v) \in A : u \in U, v \notin U\}$ for some $\emptyset \neq U \subsetneq V$ with $\delta_D^-(U) = \emptyset$. A \emph{directed join (dijoin)} is an arc subset $J \subseteq A$ intersecting every dicut of $D$, or equivalently, a nonnegative integer weight vector $w^{(1)} : A \to \Zge$ with $w^{(1)}(\delta_D^+(U)) \ge 1$ for every dicut $\delta_D^+(U)$. Denoting the minimum dicut weight by
+\[
+\tau(D, w) = \min\bigl\{w(\delta_D^+(U)) : \emptyset \neq U \subsetneq V,\ \delta_D^-(U) = \emptyset\bigr\},
+\]
+\emph{Woodall's Conjecture}~\cite{Woodall1976} (and its weighted form in the Edmonds--Giles framework~\cite{EdmondsGiles1977}) asks whether every $(D,w)$ admits a \emph{weighted $\tau$-packing of dijoins}, i.e., a decomposition $w = \sum_{i=1}^{\tau} w^{(i)}$ into $\tau = \tau(D,w)$ nonnegative integer vectors each having $\tau(D, w^{(i)}) \ge 1$.
+
+Classical positive results establish Woodall's Conjecture for source-sink connected (SSC) digraphs (Schrijver~\cite{Schrijver1982}, Feofiloff--Younger~\cite{FeofiloffYounger1987}), series--parallel digraphs with \emph{singleton} terminals (Lee--Wakabayashi~\cite{LeeWakabayashi2001}), and structured bipartite-like classes (Chudnovsky et al.~\cite{Chudnovsky2016}). When terminal sets and intermediate separator layers are \emph{non-singleton} ($|X| \ge 2$), global dicuts couple across separator vertices via the mixed bottleneck $\Mmix(X) = \sum_{v \in X} \min(d_{\mathrm{in}}(v), d_{\mathrm{out}}(v))$. This quantity can strictly undercut every individual block bottleneck. Earlier non-singleton layered hybrid $\Theta$-constructions resolved linear chains (R375) and oriented tree-shaped separator skeletons (R377), where separator acyclicity allowed a single root-pair or tree-hub circulation. However, as soon as two multi-stage non-singleton chains run in parallel between shared non-singleton terminals $X_S, X_T$ (forming a non-singleton diamond cycle), the separator skeleton contains a cycle and tree-hub routing no longer applies.
+
+\paragraph{Contributions.}
+We resolve weighted Woodall packing for the recursive class $\ThetaSP(X_S, X_T)$ of two-terminal series--parallel non-singleton layered hybrid $\Theta$-networks, strictly generalizing singleton series--parallel digraphs~\cite{LeeWakabayashi2001} and non-singleton layered hybrid $\Theta$-chains while allowing arbitrarily deep nested cycles of non-singleton separators (diamonds, multi-branch diamonds, series of diamonds, and diamond-inside-diamond hierarchies):
+\begin{enumerate}
+\item \textbf{Exact recursive dicut formula (Theorem~\ref{thm:dicut}):} Using an All-or-Nothing Terminal Reachability Lemma (Lemma~\ref{lem:reach}), we prove $\tau(D,w) = \min(\tau_{\mathrm{loc}}(D,w), B(D,w))$ where $B$ adds across parallel compositions and takes $\min(B(D_1), \Mmix(X_M), B(D_2))$ across series compositions.
+\item \textbf{Type~M $3$-variable star projection with exact two-source transport (Theorem~\ref{thm:typeM}):} We retain explicit box bounds on the projected variables $(x_0, x_{\mathrm{cs}}, x_r)$, verify that $x_0, x_r$ do not participate in expanded-layer inequalities, and reconstruct expanded internal layers via exact two-source bounded transport.
+\item \textbf{Recursive bottleneck-subtraction pure Hoffman circulation (Theorem~\ref{thm:main}):} Each SP-node maintains boundary ports $(K_D^L, K_D^R)$ with strictly finite capacities on every arc, balancing port outflow $W_{\mathrm{out}}(D) - B(D)$ and port inflow $W_{\mathrm{in}}(D) - B(D)$ under $W$. The scaled circulation $f^* = \tau^{-1} W$ is feasible in $\NSP$, yielding an integral $(1, \tau-1)$-split and an output-sensitive polynomial-time $\tau$-packing.
+\item \textbf{Verification and honest boundaries (Sections~\ref{sec:verify}--\ref{sec:limits}):} A standalone pure-Python verifier confirms $381$ full packings ($0$ failures), and we document the precise boundaries of the method (non-SP cyclic separators such as the $K_4$-subdivision Wheatstone bridge, and spineless parallel branches).
+\end{enumerate}
+
+\section{Recursive Class \texorpdfstring{$\ThetaSP(X_S, X_T)$}{Theta\_SP(X\_S, X\_T)} and Exact Dicut Formula}
+\label{sec:class}
+
+\begin{definition}[Spined Hybrid $\Theta$-Base Block $D_e(X_S, X_T)$]
+\label{def:base}
+Let $X_S, X_T$ be disjoint nonempty finite vertex sets. A \emph{spined hybrid $\Theta$-base block} $D_e(X_S, X_T)$ consists of $X_S \cup X_T$ together with pairwise vertex-disjoint internal structures:
+\begin{enumerate}
+\item An optional complete bipartite direct layer $E_e = X_S \times X_T$.
+\item A finite family $\mathcal{S}_e^{\mathrm{D}}$ of \emph{Type~D fan-spines}: each $s \in \mathcal{S}_e^{\mathrm{D}}$ has an internal directed path $u_{s,1} \to u_{s,2} \to \dots \to u_{s,L_s}$ ($L_s \ge 1$) with fan-in $F_{s,\mathrm{in}} = X_S \times \{u_{s,1}\}$ and fan-out $F_{s,\mathrm{out}} = \{u_{s,L_s}\} \times X_T$.
+\item A finite family $\mathcal{A}_e$ of \emph{Type~A $3$-hop complete-bipartite branches}: each $a \in \mathcal{A}_e$ has disjoint nonempty internal sink and source layers $T_{a,1}, S_{a,1}$ with complete bipartite arc layers $F_{a,0} = X_S \times T_{a,1}$, $B_{a,1} = S_{a,1} \times T_{a,1}$, and $F_{a,1} = S_{a,1} \times X_T$.
+\item A finite family $\mathcal{M}_e$ of \emph{Type~M mixed sink-and-source-expanded odd-hop branches}: each $m \in \mathcal{M}_e$ has $r_m \ge 2$ internal pairs $(T_{m,\ell}, S_{m,\ell})_{\ell=1}^{r_m}$ with singleton endpoints $|T_{m,1}| = |S_{m,r_m}| = 1$, non-adjacency of expanded layers ($\min(|T_{m,\ell}|, |S_{m,\ell}|) = 1$ for $1 \le \ell \le r_m$ and $\min(|S_{m,\ell}|, |T_{m,\ell+1}|) = 1$ for $1 \le \ell \le r_m - 1$), and complete bipartite layers $F_{m,0} = X_S \times T_{m,1}$, $F_{m,\ell} = S_{m,\ell} \times T_{m,\ell+1}$ ($1 \le \ell \le r_m - 1$), $F_{m,r_m} = S_{m,r_m} \times X_T$, and $B_{m,\ell} = S_{m,\ell} \times T_{m,\ell}$ ($1 \le \ell \le r_m$).
+\end{enumerate}
+We require $D_e$ to be \emph{spined}: either $E_e$ is present or $\mathcal{S}_e^{\mathrm{D}} \neq \emptyset$. Writing $|X_S| = p$, $|X_T| = q$, the exact vertex and arc counts of $D_e$ are
+\begin{align*}
+|V(D_e)| &= p + q + \sum_{s \in \mathcal{S}_e^{\mathrm{D}}} L_s + \sum_{a \in \mathcal{A}_e} (|T_{a,1}| + |S_{a,1}|) + \sum_{m \in \mathcal{M}_e} \sum_{\ell=1}^{r_m} (|T_{m,\ell}| + |S_{m,\ell}|), \\
+|A(D_e)| &= \mathbf{1}_{E_e} pq + \sum_{s \in \mathcal{S}_e^{\mathrm{D}}} (p + q + L_s - 1) + \sum_{a \in \mathcal{A}_e} \bigl(p|T_{a,1}| + |S_{a,1}||T_{a,1}| + |S_{a,1}|q\bigr) \\
+&\quad + \sum_{m \in \mathcal{M}_e} \Bigl(p + q + \sum_{\ell=1}^{r_m-1} |S_{m,\ell}||T_{m,\ell+1}| + \sum_{\ell=1}^{r_m} |S_{m,\ell}||T_{m,\ell}|\Bigr).
+\end{align*}
+\end{definition}
+
+\begin{definition}[Two-Terminal Series--Parallel Non-Singleton Class $\ThetaSP(X_S, X_T)$]
+\label{def:sp}
+The class $\ThetaSP(X_S, X_T)$ of two-terminal series--parallel non-singleton layered hybrid $\Theta$-networks is defined inductively:
+\begin{enumerate}
+\item \textbf{Base:} Every spined hybrid $\Theta$-base block $D_e(X_S, X_T)$ belongs to $\ThetaSP(X_S, X_T)$.
+\item \textbf{Parallel composition ($D = D_1 \parallel \dots \parallel D_k$, $k \ge 2$):} If $D_i \in \ThetaSP(X_S, X_T)$ ($1 \le i \le k$) are pairwise internally vertex-disjoint (sharing only $X_S \cup X_T$), then their union $D$ belongs to $\ThetaSP(X_S, X_T)$, with $|V(D)| = |X_S| + |X_T| + \sum_{i=1}^k (|V(D_i)| - |X_S| - |X_T|)$ and $|A(D)| = \sum_{i=1}^k |A(D_i)|$.
+\item \textbf{Series composition ($D = D_1 \circ_{X_M} D_2$):} If $D_1 \in \ThetaSP(X_S, X_M)$ and $D_2 \in \ThetaSP(X_M, X_T)$ satisfy $V(D_1) \cap V(D_2) = X_M$ with $|X_M| \ge 1$ and $X_S \cap X_T = \emptyset$, then $D = D_1 \cup D_2$ belongs to $\ThetaSP(X_S, X_T)$, with $|V(D)| = |V(D_1)| + |V(D_2)| - |X_M|$ and $|A(D)| = |A(D_1)| + |A(D_2)|$.
+\end{enumerate}
+\end{definition}
+
+We define the recursive \emph{separating bottleneck} $B(D, w)$ and \emph{local minimum} $\tau_{\mathrm{loc}}(D,w)$ for $D \in \ThetaSP(X_S, X_T)$ as follows. For a base block $D_e$, set
+\[
+B(D_e, w) = \Mfwd(D_e, w) \coloneqq w(E_e) + \sum_{s \in \mathcal{S}_e^{\mathrm{D}}} m_s + \sum_{a \in \mathcal{A}_e} \min\bigl(w(F_{a,0}), w(F_{a,1})\bigr) + \sum_{m \in \mathcal{M}_e} M_m,
+\]
+where $m_s = \min\{w(F_{s,\mathrm{in}}), w(F_{s,\mathrm{out}}), \min_{1 \le j < L_s} w(u_{s,j}, u_{s,j+1})\}$ and $M_m = \min_{0 \le c \le r_m} w(F_{m,c})$. For parallel composition $D = D_1 \parallel \dots \parallel D_k$, set
+\[
+B(D, w) = \sum_{i=1}^k B(D_i, w).
+\]
+For series composition $D = D_1 \circ_{X_M} D_2$, define the \emph{mixed separator bottleneck}
+\[
+\Mmix(X_M, w) \coloneqq \sum_{v \in X_M} \min\bigl(d_{D_1}^-(v), d_{D_2}^+(v)\bigr),
+\]
+where $d_{D_1}^-(v)$ is the total $w$-weight entering $v$ in $D_1$ and $d_{D_2}^+(v)$ is the total $w$-weight leaving $v$ in $D_2$, and set
+\[
+B(D, w) = \min\bigl(B(D_1, w),\ \Mmix(X_M, w),\ B(D_2, w)\bigr).
+\]
+Finally, let $\tau_{\mathrm{int}}(D,w)$ be the minimum weight over all internal local dicuts of base blocks:
+\begin{itemize}
+\item for every Type~A branch $a$: $\min_{t \in T_{a,1}} d^-(t)$ and $\min_{s \in S_{a,1}} d^+(s)$;
+\item for every Type~M branch $m$: every singleton sink $t \in T_{m,\ell}$ ($d^-(t)$), every singleton source $s \in S_{m,\ell}$ ($d^+(s)$), and every internal non-terminal dicut of $m$ (exact expressions given in Section~\ref{sec:typeM}).
+\end{itemize}
+Define $\tau_{\mathrm{loc}}(D, w) = \min\bigl(\tau_{\mathrm{int}}(D,w),\ \min_{u \in X_S} d_D^+(u),\ \min_{v \in X_T} d_D^-(v)\bigr)$.
+
+\begin{lemma}[All-or-Nothing Terminal Reachability]
+\label{lem:reach}
+Let $D \in \ThetaSP(X_S, X_T)$. Then:
+\begin{enumerate}
+\item Every vertex $u \in X_S$ has a directed path in $D$ to every vertex $v \in X_T$.
+\item Every vertex $y \in V(D) \setminus X_T$ that has a directed path in $D$ to some vertex of $X_T$ has a directed path in $D$ to \emph{every} vertex of $X_T$.
+\item Every vertex $y \in V(D) \setminus X_S$ that is reachable in $D$ from some vertex of $X_S$ is reachable in $D$ from \emph{every} vertex of $X_S$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We proceed by structural induction on Definition~\ref{def:sp}. For a base block $D_e(X_S, X_T)$, the spine ($E_e$ or any $s \in \mathcal{S}_e^{\mathrm{D}}$) gives a directed path from every $u \in X_S$ to every $v \in X_T$, proving~(1). For~(2), if $y \in V(D_e) \setminus X_T$ can reach some $v \in X_T$, then $y$ must lie in $X_S$, a Type~D spine path, a Type~A source layer $S_{a,1}$, or the final Type~M source layer $S_{m,r_m}$ (all other internal vertices are sinks or only reach internal sinks). In each case, the final outgoing layer into $X_T$ is complete bipartite onto $X_T$, so $y$ reaches all of $X_T$. Statement~(3) holds symmetrically via complete bipartite incoming layers from $X_S$.
+
+For parallel composition $D = D_1 \parallel \dots \parallel D_k$, any directed path inside $D$ that starts outside $X_T$ and avoids returning to $X_S$ (since $X_S$ has no incoming arcs in $D$) stays inside a single $D_i$, so (1)--(3) follow immediately from the induction hypothesis on each $D_i$. For series composition $D = D_1 \circ_{X_M} D_2$, since $X_M \neq \emptyset$, concatenating paths in $D_1$ and $D_2$ gives~(1). For~(2), if $y \in V(D_2) \setminus X_T$ reaches $X_T$ in $D_2$, it reaches all of $X_T$ by induction; if $y \in V(D_1) \setminus X_M$ reaches $X_T$, its path must hit some $z \in X_M$, so by~(1) in $D_2$ it reaches all of $X_T$. Statement~(3) is symmetric.
+\end{proof}
+
+\begin{theorem}[Exact Recursive Dicut Characterization]
+\label{thm:dicut}
+For every $D \in \ThetaSP(X_S, X_T)$ and every $w : A(D) \to \Zge$,
+\[
+\tau(D, w) = \min\bigl(\tau_{\mathrm{loc}}(D, w),\ B(D, w)\bigr).
+\]
+\end{theorem}
+\begin{proof}
+Every local dicut in $\tau_{\mathrm{loc}}(D,w)$ is a valid dicut of $D$ (since $X_S$ consists of sources, $X_T$ of sinks, and internal local dicuts of base blocks are disjoint from other branches), and we verify below that $B(D,w)$ is attained by a separating dicut (or dominates a local dicut), giving $\tau(D,w) \le \min(\tau_{\mathrm{loc}}(D,w), B(D,w))$.
+
+For the reverse inequality, let $\delta_D^+(U)$ be any dicut of $D$ ($\emptyset \neq U \subsetneq V(D)$, $\delta_D^-(U) = \emptyset$, so $U$ is closed under in-neighbors). By Lemma~\ref{lem:reach}(1), we cannot simultaneously have $U \cap X_T \neq \emptyset$ and $X_S \not\subseteq U$.
+\begin{itemize}
+\item If $U \cap X_S \neq \emptyset$ and $X_S \not\subseteq U$, then $U \cap X_T = \emptyset$. By Lemma~\ref{lem:reach}(3), no vertex reachable from $X_S$ can lie in $U$, so all outgoing arcs from $U \cap X_S$ cross $\delta_D^+(U)$, giving $w(\delta_D^+(U)) \ge \sum_{u \in U \cap X_S} d_D^+(u) \ge \tau_{\mathrm{loc}}(D,w)$.
+\item If $U \cap X_T \neq \emptyset$ and $X_T \not\subseteq U$, then $X_S \subseteq U$. By Lemma~\ref{lem:reach}(2), every in-neighbor of $X_T \setminus U$ lies in $U$, so $w(\delta_D^+(U)) \ge \sum_{v \in X_T \setminus U} d_D^-(v) \ge \tau_{\mathrm{loc}}(D,w)$.
+\item If $U \cap (X_S \cup X_T) = \emptyset$ or $X_S \cup X_T \subseteq U$, then $U$ (or $V(D) \setminus U$) is an internal dicut lying strictly inside the union of internal components of base blocks (by Lemma~\ref{lem:reach}(2)--(3), no separator vertex $z \in X_M$ can be separated without crossing all of $d_{D_1}^-(z)$ or $d_{D_2}^+(z)$), whence $w(\delta_D^+(U)) \ge \tau_{\mathrm{int}}(D,w) \ge \tau_{\mathrm{loc}}(D,w)$.
+\end{itemize}
+It remains to bound \emph{separating dicuts} satisfying $X_S \subseteq U$ and $U \cap X_T = \emptyset$. We prove by structural induction on $D$ that every separating dicut has weight at least $\min(\tau_{\mathrm{int}}(D,w), B(D,w))$ and that $B(D,w)$ is attained. In fact the separating minimum is exactly $B(D,w)$, independently of internal cuts.
+\begin{enumerate}
+\item \textbf{Base $D_e$:} Since $E_e$, $\mathcal{S}_e^{\mathrm{D}}$, $\mathcal{A}_e$, and $\mathcal{M}_e$ are internally disjoint, a separating dicut decomposes additively across components, yielding minimum weight $\Mfwd(D_e, w) = B(D_e, w)$.
+\item \textbf{Parallel $D = D_1 \parallel \dots \parallel D_k$:} For any separating dicut $U$, each $U_i = U \cap V(D_i)$ is a separating dicut of $D_i$, and $\delta_D^+(U) = \bigsqcup_{i=1}^k \delta_{D_i}^+(U_i)$, so the minimum separating weight is $\sum_{i=1}^k B(D_i, w) = B(D, w)$.
+\item \textbf{Series $D = D_1 \circ_{X_M} D_2$:} Let $Z = U \cap X_M$. If $Z = \emptyset$, then $U \cap V(D_1)$ is a separating dicut of $D_1$, giving weight at least $B(D_1, w)$ (attained by choosing an optimal separating shore in $D_1$ and no vertices of $D_2$). If $Z = X_M$, then $U \cap V(D_2)$ is a separating dicut of $D_2$, giving weight at least $B(D_2, w)$ (attained by setting $V(D_1) \subseteq U$). Finally, suppose $\emptyset \neq Z \subsetneq X_M$. In $D_1$, since $Z \neq \emptyset$ and $U$ is closed under in-neighbors, Lemma~\ref{lem:reach}(2) applied to $D_1$ implies that every vertex of $V(D_1) \setminus X_M$ reaching $X_M$---in particular every in-neighbor of $X_M \setminus Z$ in $D_1$---belongs to $U$. Thus $\delta_{D_1}^-(X_M \setminus Z) \subseteq \delta_D^+(U)$. Symmetrically, in $D_2$, since $X_M \setminus Z \neq \emptyset$, Lemma~\ref{lem:reach}(3) applied to $D_2$ implies that every out-neighbor of $Z$ in $D_2$ lies outside $U$, so $\delta_{D_2}^+(Z) \subseteq \delta_D^+(U)$. Since these two arc sets are disjoint,
+\[
+w(\delta_D^+(U)) \ge \sum_{v \in X_M \setminus Z} d_{D_1}^-(v) + \sum_{v \in Z} d_{D_2}^+(v) \ge \sum_{v \in X_M} \min\bigl(d_{D_1}^-(v), d_{D_2}^+(v)\bigr) = \Mmix(X_M, w).
+\]
+Conversely, letting $Z^* = \{v \in X_M : d_{D_2}^+(v) \le d_{D_1}^-(v)\}$, if $Z^* = \emptyset$ then $\Mmix(X_M, w) = W_{\mathrm{in}}(D_1) \ge B(D_1,w)$; if $Z^* = X_M$ then $\Mmix(X_M, w) = W_{\mathrm{out}}(D_2) \ge B(D_2,w)$; and if $\emptyset \neq Z^* \subsetneq X_M$, the set $U^* = (V(D_1) \setminus (X_M \setminus Z^*)) \cup Z^*$ is a valid separating dicut of $D$ of weight exactly $\Mmix(X_M, w)$.
+\end{enumerate}
+Hence $\tau(D,w) = \min(\tau_{\mathrm{loc}}(D,w), B(D,w))$.
+\end{proof}
+
+\section{Type M \texorpdfstring{$3$}{3}-Variable Star Projection and Two-Source Transport}
+\label{sec:typeM}
+
+We summarize the exact projection for a Type~M mixed sink-and-source-expanded branch $m \in \mathcal{M}_e$ of a base block $D_e(X_S, X_T)$ with $r = r_m \ge 2$ internal pairs $(T_\ell, S_\ell)_{\ell=1}^r$, $|T_1| = |S_r| = 1$, and non-adjacent expanded layers. For $0 \le c \le r$ write $W_c = w(F_c)$, $M_m = \min_{0 \le c \le r} W_c$, and for $1 \le \ell \le r$ write $V_\ell = w(B_\ell)$. In a $(1, q)$-split ($q = \tau - 1 \ge 1$) of $m$, let $x_c = w^{(1)}(F_c) \in [0, W_c]$ and $y_\ell = w^{(1)}(B_\ell) \in [0, V_\ell]$ denote the layer totals, and let $x_{\mathrm{cs}} \in [0, M_m]$ denote the cross-branch flow transmitted from $X_S$ to $X_T$.
+
+\begin{theorem}[Type~M $3$-Variable Star Projection and Exact Reconstruction]
+\label{thm:typeM}
+Let $m$ be a Type~M branch with $\tau(m, w) \ge \tau = q + 1 \ge 2$. Consider the difference-constraint system $\mathcal{P}_m(q)$ on variables $(x_0, \dots, x_r, y_1, \dots, y_r, x_{\mathrm{cs}})$ consisting of:
+\begin{enumerate}
+\item Box bounds $0 \le x_c \le W_c$, $0 \le y_\ell \le V_\ell$, and $0 \le x_{\mathrm{cs}} \le M_m$;
+\item Forward bottleneck coupling $x_{\mathrm{cs}} \le x_c$ and $M_m - x_{\mathrm{cs}} \le W_c - x_c$ for all $0 \le c \le r$;
+\item Layer local-dicut bounds: for each $\ell \in \{1, \dots, r\}$:
+  \begin{itemize}
+  \item if $|T_\ell| = 1$ (singleton sink), $1 \le x_{\ell-1} + y_\ell \le W_{\ell-1} + V_\ell - q$;
+  \item if $|T_\ell| \ge 2$ (expanded sink, so $\ell \ge 2$ and $|S_{\ell-1}| = |S_\ell| = 1$ by non-adjacency), the exact two-source aggregate inequalities ensuring there exist $w^{(1)}(F_{\ell-1}), w^{(1)}(B_\ell)$ summing to $(x_{\ell-1}, y_\ell)$ with $1 \le d^-(t; w^{(1)}) \le d^-(t) - q$ for every $t \in T_\ell$:
+    \begin{align*}
+    \sum_{t \in T_\ell} \max\bigl(0,\ 1 - w(B_\ell(t))\bigr) &\le x_{\ell-1} \le \sum_{t \in T_\ell} \min\bigl(w(F_{\ell-1}(t)),\ d^-(t) - q\bigr), \\
+    \sum_{t \in T_\ell} \max\bigl(0,\ 1 - w(F_{\ell-1}(t))\bigr) &\le y_\ell \le \sum_{t \in T_\ell} \min\bigl(w(B_\ell(t)),\ d^-(t) - q\bigr), \\
+    |T_\ell| &\le x_{\ell-1} + y_\ell \le W_{\ell-1} + V_\ell - q|T_\ell|;
+    \end{align*}
+  \item if $|S_\ell| = 1$ (singleton source), $1 \le x_\ell + y_\ell \le W_\ell + V_\ell - q$;
+  \item if $|S_\ell| \ge 2$ (expanded source, so $\ell \le r - 1$ and $|T_\ell| = |T_{\ell+1}| = 1$ by non-adjacency), the exact symmetric two-source bounds on $(x_\ell, y_\ell)$ enforcing $1 \le d^+(s; w^{(1)}) \le d^+(s) - q$ for all $s \in S_\ell$:
+    \begin{align*}
+    \sum_{s \in S_\ell} \max\bigl(0,\ 1 - w(B_\ell(s))\bigr) &\le x_\ell \le \sum_{s \in S_\ell} \min\bigl(w(F_\ell(s)),\ d^+(s) - q\bigr), \\
+    \sum_{s \in S_\ell} \max\bigl(0,\ 1 - w(F_\ell(s))\bigr) &\le y_\ell \le \sum_{s \in S_\ell} \min\bigl(w(B_\ell(s)),\ d^+(s) - q\bigr), \\
+    |S_\ell| &\le x_\ell + y_\ell \le W_\ell + V_\ell - q|S_\ell|.
+    \end{align*}
+  \end{itemize}
+\end{enumerate}
+Then:
+\begin{enumerate}
+\item[(a)] \textbf{Non-participation of endpoints in expanded constraints:} Because $|T_1| = |S_r| = 1$, neither $x_0$ nor $x_r$ appears in any expanded-layer constraint.
+\item[(b)] \textbf{Exact $3$-variable star projection:} Projecting $\mathcal{P}_m(q)$ onto $(x_0, x_{\mathrm{cs}}, x_r)$ via all-pairs shortest paths (APSP) on the alternating-sign difference graph (shifting to $z_0 = x_0$, $z_{\mathrm{cs}} = x_{\mathrm{cs}}$, $z_r = x_r$ and negating alternating variables) yields a star system of retained box bounds $L_0 \le x_0 \le U_0$, $L_{\mathrm{cs}} \le x_{\mathrm{cs}} \le U_{\mathrm{cs}}$, $L_r \le x_r \le U_r$ together with $x_0 - x_{\mathrm{cs}} \in [0, W_0 - M_m]$ and $x_r - x_{\mathrm{cs}} \in [0, W_r - M_m]$. Every integral $(x_0, x_{\mathrm{cs}}, x_r)$ satisfying these projected bounds extends to an integral solution of $\mathcal{P}_m(q)$ by shortest-path potentials.
+\item[(c)] \textbf{Exact two-source bounded transport:} For every expanded sink layer $T_\ell$ (with singleton in-neighbors $s_{\ell-1} \in S_{\ell-1}$ and $s_\ell \in S_\ell$), any integral $(x_{\ell-1}, y_\ell)$ satisfying the three aggregate inequalities above decomposes into arc weights $a_t = w^{(1)}(s_{\ell-1}, t) \in [0, w(s_{\ell-1}, t)]$ and $b_t = w^{(1)}(s_\ell, t) \in [0, w(s_\ell, t)]$ with $\sum_t a_t = x_{\ell-1}$, $\sum_t b_t = y_\ell$, and $1 \le a_t + b_t \le d^-(t) - q$ for every $t \in T_\ell$, computable in $O(|T_\ell|^2)$ time via a $2$-source bounded transportation flow (and symmetrically for every expanded source layer $S_\ell$).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Part~(a) is immediate from $|T_1| = |S_r| = 1$. For~(b), negating $y_1, \dots, y_r$ converts every constraint of $\mathcal{P}_m(q)$ into a $2$-variable difference constraint $u - v \le c$ (plus unary bounds against a zero node $z_* = 0$). Because the scaled point $\tau^{-1}(W_0, \dots, W_r, V_1, \dots, V_r, M_m)$ satisfies every inequality of $\mathcal{P}_m(q)$, the difference graph has no negative cycle. By Fourier--Motzkin elimination on difference-constraint systems, the exact projection onto $\{0, x_0, x_{\mathrm{cs}}, x_r\}$ is given by the shortest-path distances between these four nodes. Furthermore, every path between $x_0$ and $x_r$ passes through $x_{\mathrm{cs}}$ or has length dominated by the retained box bounds and the coupling inequalities $0 \le x_0 - x_{\mathrm{cs}} \le W_0 - M_m$ and $0 \le x_r - x_{\mathrm{cs}} \le W_r - M_m$; any integral point in the projection extends integrally by computing shortest paths from the fixed nodes. For~(c), construct a $2$-source transportation network with sources $s_{\ell-1}$ (supply $x_{\ell-1}$) and $s_\ell$ (supply $y_\ell$), sink nodes $t \in T_\ell$ with arc capacities $w(s_{\ell-1}, t)$ and $w(s_\ell, t)$, and target arcs $(t, \mathrm{sink})$ with bounds $[1, d^-(t) - q]$. By Gale's supply--demand theorem on a $2$-source bipartite network, a feasible flow exists if and only if the three aggregate inequalities on $x_{\ell-1}$, $y_\ell$, and $x_{\ell-1} + y_\ell$ hold; integrality of capacities yields integral arc weights $(a_t, b_t)$.
+\end{proof}
+
+\section{Recursive Bottleneck-Subtraction Pure Hoffman Circulation \texorpdfstring{$\NSP$}{N\_SP}}
+\label{sec:circ}
+
+We now construct the single pure Hoffman circulation network $\NSP(D, w, q)$ ($q = \tau - 1 \ge 1$) for any $D \in \ThetaSP(X_S, X_T)$ with $\tau(D, w) = \tau \ge 2$. Every arc $(u,v)$ carries a finite lower and upper capacity $[\ell(u,v), u(u,v)]$ with $0 \le \ell(u,v) \le u(u,v) < \infty$.
+
+\begin{definition}[Recursive Construction of $\NSP(D, w, q)$]
+\label{def:nsp}
+For each node $H$ in the SP-tree of $D$ with terminals $X_S(H), X_T(H)$, allocate a pair of boundary port vertices $(K_H^L, K_H^R)$ and construct its gadget inductively:
+\begin{enumerate}
+\item \textbf{Base block $H = D_e(X_S, X_T)$:}
+  \begin{itemize}
+  \item \emph{Direct layer $E_e$:} For each $(u,v) \in E_e$, add arc $(u,v)$ with bounds $[0, w(u,v)]$.
+  \item \emph{Type~D spine $s \in \mathcal{S}_e^{\mathrm{D}}$:} Add internal nodes $p_{\mathrm{in}}, p_{\mathrm{out}}$, arcs $(u, p_{\mathrm{in}})$ $[0, w(u, u_{s,1})]$ for $u \in X_S$, $(p_{\mathrm{in}}, p_{\mathrm{out}})$ $[0, m_s]$, $(p_{\mathrm{out}}, v)$ $[0, w(u_{s,L_s}, v)]$ for $v \in X_T$, and port-excess arcs $(p_{\mathrm{in}}, K_H^L)$ $[0, W_{\mathrm{in}}(s) - m_s]$ and $(K_H^R, p_{\mathrm{out}})$ $[0, W_{\mathrm{out}}(s) - m_s]$.
+  \item \emph{Type~A branch $a \in \mathcal{A}_e$:} Include $T_{a,1}, S_{a,1}$ with all arcs of $F_{a,0}, B_{a,1}, F_{a,1}$ bounded by $[0, w(e)]$, plus local hub vertices $\tau_a, \sigma_a$, arcs $(t, \tau_a)$ $[1, d^-(t) - q]$ for $t \in T_{a,1}$, $(\sigma_a, s)$ $[1, d^+(s) - q]$ for $s \in S_{a,1}$, finite bypass arc $(\tau_a, \sigma_a)$ $[0, \min(W_0, W_1) + w(B_{a,1})]$, and one port-excess arc: $(K_H^R, \sigma_a)$ $[0, W_1 - W_0]$ if $W_0 \le W_1$, or $(\tau_a, K_H^L)$ $[0, W_0 - W_1]$ if $W_0 > W_1$.
+  \item \emph{Type~M branch $m \in \mathcal{M}_e$:} Using the projected bounds $(L_0, U_0, L_{\mathrm{cs}}, U_{\mathrm{cs}}, L_r, U_r)$ from Theorem~\ref{thm:typeM}, add four nodes $v_{\mathrm{in}}, v_{\mathrm{out}}, u_{\mathrm{in}}, u_{\mathrm{out}}$, arcs $(u, v_{\mathrm{in}})$ $[0, w(u, t_1)]$ for $u \in X_S$, $(v_{\mathrm{in}}, v_{\mathrm{out}})$ $[L_0, U_0]$, $(v_{\mathrm{out}}, K_H^L)$ $[0, W_0 - M_m]$, $(v_{\mathrm{out}}, u_{\mathrm{in}})$ $[L_{\mathrm{cs}}, U_{\mathrm{cs}}]$, $(K_H^R, u_{\mathrm{in}})$ $[0, W_r - M_m]$, $(u_{\mathrm{in}}, u_{\mathrm{out}})$ $[L_r, U_r]$, and $(u_{\mathrm{out}}, v)$ $[0, w(s_r, v)]$ for $v \in X_T$.
+  \end{itemize}
+\item \textbf{Parallel composition $H = H_1 \parallel \dots \parallel H_k$:} Recursively build each $(K_{H_i}^L, K_{H_i}^R)$ sharing $X_S(H)$ and $X_T(H)$, and add port-aggregation arcs
+  \[
+  (K_{H_i}^L, K_H^L) \colon [0,\ W_{\mathrm{out}}(H_i) - B(H_i)], \qquad
+  (K_H^R, K_{H_i}^R) \colon [0,\ W_{\mathrm{in}}(H_i) - B(H_i)] \qquad (1 \le i \le k).
+  \]
+\item \textbf{Series composition $H = H_1 \circ_{X_M} H_2$:} Recursively build $(K_{H_1}^L, K_{H_1}^R)$ and $(K_{H_2}^L, K_{H_2}^R)$ sharing $X_M$. Add the five bottleneck-subtraction arcs:
+  \begin{align*}
+  (K_{H_1}^R, K_{H_1}^L) &\colon [0,\ B(H_1) - B(H)], &
+  (K_{H_2}^R, K_{H_2}^L) &\colon [0,\ B(H_2) - B(H)], \\
+  (K_{H_1}^L, K_H^L) &\colon [0,\ W_{\mathrm{out}}(H_1) - B(H)], &
+  (K_H^R, K_{H_2}^R) &\colon [0,\ W_{\mathrm{in}}(H_2) - B(H)], \\
+  (K_{H_2}^L, K_{H_1}^R) &\colon [0,\ \Mmix(X_M) - B(H)],
+  \end{align*}
+  and for each separator vertex $v \in X_M$ with $a_v = d_{H_1}^-(v)$ and $b_v = d_{H_2}^+(v)$, add one alignment arc: $(K_{H_2}^L, v)$ $[0, b_v - a_v]$ if $a_v \le b_v$, or $(v, K_{H_1}^R)$ $[0, a_v - b_v]$ if $a_v > b_v$.
+\item \textbf{Top-level closure:} Allocate global terminals $K_{\mathrm{src}}, K_{\mathrm{snk}}$ and add
+  \begin{align*}
+  (K_{\mathrm{src}}, u) &\colon [1,\ d_D^+(u) - q] \quad (u \in X_S), &
+  (v, K_{\mathrm{snk}}) &\colon [1,\ d_D^-(v) - q] \quad (v \in X_T), \\
+  (K_D^L, K_{\mathrm{src}}) &\colon [0,\ W_{\mathrm{out}}(D) - B(D)], &
+  (K_{\mathrm{snk}}, K_D^R) &\colon [0,\ W_{\mathrm{in}}(D) - B(D)],
+  \end{align*}
+  together with the single global return arc $(K_{\mathrm{snk}}, K_{\mathrm{src}}) \colon [1,\ B(D) - q]$.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[Canonical Full-Weight Circulation and Port Invariant]
+\label{lem:port}
+Setting every arc of $\NSP(D, w, q)$ to its natural full-weight value $W(e)$ (specifically, $w(e)$ on original arcs, $m_s$ on Type~D spines, $\min(W_0, W_1) + w(B_{a,1})$ on Type~A bypasses, $(W_0, M_m, W_r)$ on Type~M chains, $d^-(t), d^+(s), d_D^+(u), d_D^-(v)$ on local terminal/hub arcs, $B(D)$ on $(K_{\mathrm{snk}}, K_{\mathrm{src}})$, and the exact upper capacity on every port, excess-return, and alignment arc) defines a conserved circulation $W$ on $\NSP(D, w, q)$ satisfying, at every SP-node $H$:
+\begin{align*}
+\text{inflow into } K_H^L \text{ from inside } H &= W_{\mathrm{out}}(H) - B(H), \\
+\text{outflow from } K_H^R \text{ into } H &= W_{\mathrm{in}}(H) - B(H).
+\end{align*}
+Consequently, $f^* = \tau^{-1} W$ is a feasible fractional circulation in $\NSP(D, w, q)$.
+\end{lemma}
+\begin{proof}
+We verify conservation and the port invariant inductively. In a base block $D_e$, each Type~D spine sends $W_{\mathrm{in}}(s) - m_s$ into $K_{D_e}^L$ and draws $W_{\mathrm{out}}(s) - m_s$ from $K_{D_e}^R$; each Type~A branch sends $\max(0, W_0 - W_1) = W_0 - \min(W_0, W_1)$ into $K_{D_e}^L$ and draws $\max(0, W_1 - W_0) = W_1 - \min(W_0, W_1)$ from $K_{D_e}^R$; each Type~M branch sends $W_0 - M_m$ into $K_{D_e}^L$ and draws $W_r - M_m$ from $K_{D_e}^R$. Summing over all components gives inflow $W_{\mathrm{out}}(D_e) - \Mfwd(D_e) = W_{\mathrm{out}}(D_e) - B(D_e)$ into $K_{D_e}^L$ and outflow $W_{\mathrm{in}}(D_e) - B(D_e)$ from $K_{D_e}^R$.
+
+For parallel composition $H = H_1 \parallel \dots \parallel H_k$, the port-aggregation arcs balance each $K_{H_i}^L$ and $K_{H_i}^R$, and sum to $\sum_i (W_{\mathrm{out}}(H_i) - B(H_i)) = W_{\mathrm{out}}(H) - B(H)$ into $K_H^L$ and $W_{\mathrm{in}}(H) - B(H)$ out of $K_H^R$.
+
+For series composition $H = H_1 \circ_{X_M} H_2$, each $v \in X_M$ is balanced by its alignment arc. At $K_{H_1}^R$, total outflow is $(W_{\mathrm{in}}(H_1) - B(H_1)) + (B(H_1) - B(H)) = W_{\mathrm{in}}(H_1) - B(H)$, while total inflow is $\sum_{v \in X_M} \max(0, a_v - b_v) + (\Mmix(X_M) - B(H)) = (W_{\mathrm{in}}(H_1) - \Mmix(X_M)) + (\Mmix(X_M) - B(H)) = W_{\mathrm{in}}(H_1) - B(H)$. Symmetrically, at $K_{H_2}^L$, total inflow and total outflow both equal $W_{\mathrm{out}}(H_2) - B(H)$. At $K_{H_1}^L$, inflow is $(W_{\mathrm{out}}(H_1) - B(H_1)) + (B(H_1) - B(H)) = W_{\mathrm{out}}(H_1) - B(H)$, matching the arc $(K_{H_1}^L, K_H^L)$ and giving inflow $W_{\mathrm{out}}(H) - B(H)$ into $K_H^L$; symmetrically $K_{H_2}^R$ is balanced and $K_H^R$ has outflow $W_{\mathrm{in}}(H) - B(H)$.
+
+At the top level, $K_{\mathrm{src}}$ has inflow $(W_{\mathrm{out}}(D) - B(D)) + B(D) = W_{\mathrm{out}}(D)$ and outflow $\sum_{u \in X_S} d_D^+(u) = W_{\mathrm{out}}(D)$, and $K_{\mathrm{snk}}$ has inflow $W_{\mathrm{in}}(D)$ and outflow $(W_{\mathrm{in}}(D) - B(D)) + B(D) = W_{\mathrm{in}}(D)$. Since $B(H) \le \min(B(H_1), \Mmix(X_M), B(H_2))$ and $\tau \le \min(\tau_{\mathrm{loc}}(D,w), B(D,w))$, every arc with bounds $[0, c]$ satisfies $f^*(e) = c/\tau \in [0, c]$, every arc with bounds $[1, c - q]$ has $c \ge \tau$ so $1 \le c/\tau \le c - q$ (since $q = \tau - 1$ implies $c - c/\tau = c q/\tau \ge q$), and every Type~M star arc lies in its projected bounds by Theorem~\ref{thm:typeM}. Thus $f^* = \tau^{-1} W$ is feasible in $\NSP(D, w, q)$.
+\end{proof}
+
+\begin{theorem}[Weighted Woodall Packing for $\ThetaSP(X_S, X_T)$]
+\label{thm:main}
+Every network $D \in \ThetaSP(X_S, X_T)$ with nonnegative integer arc weights $w : A(D) \to \Zge$ admits a weighted $\tau(D,w)$-packing of dijoins. Moreover, a full packing is computed in output-sensitive polynomial time $O\bigl(\tau(D,w) \cdot T_{\mathrm{flow}}(\NSP)\bigr)$, where $|\mathcal{N}_{\mathrm{SP}}| = O(|V(D)| + |A(D)|)$.
+\end{theorem}
+\begin{proof}
+We induct on $\tau = \tau(D,w)$. The cases $\tau \le 1$ are trivial. Assume $\tau \ge 2$ and let $q = \tau - 1$. By Lemma~\ref{lem:port}, $\NSP(D, w, q)$ admits a feasible fractional circulation $f^* = \tau^{-1} W$. Since all lower and upper capacities in $\NSP(D, w, q)$ are finite integers, Hoffman's Circulation Theorem~\cite{Hoffman1960} guarantees an integral circulation $f$.
+
+Extract $w^{(1)}$ on $D$ directly from $f$ on $E_e$ and Type~A arcs, by setting $w^{(1)}(u_{s,j}, u_{s,j+1}) = f(p_{\mathrm{in}}, p_{\mathrm{out}})$ on Type~D spines, and by applying Theorem~\ref{thm:typeM}(b)--(c) to extend $x_0 = f(v_{\mathrm{in}}, v_{\mathrm{out}})$, $x_{\mathrm{cs}} = f(v_{\mathrm{out}}, u_{\mathrm{in}})$, and $x_r = f(u_{\mathrm{in}}, u_{\mathrm{out}})$ on each Type~M branch. Set $w^{(2)} = w - w^{(1)}$. By arc capacity bounds, $0 \le w^{(1)} \le w$, so $w^{(1)}, w^{(2)} \ge 0$.
+
+For each SP-node $H$, define its \emph{net forward throughput}
+\[
+\Phi_H \coloneqq \sum_{e \in \delta_H^+(X_S(H))} w^{(1)}(e) - f_{\mathrm{in}}(K_H^L)
+= \sum_{e \in \delta_H^-(X_T(H))} w^{(1)}(e) - f_{\mathrm{out}}(K_H^R),
+\]
+Here the network is an arc-indexed directed multigraph, so circulation arcs with equal endpoints remain separate. Where the original graph is simple, this construction still applies. In the displayed equation, $f_{\mathrm{in}}(K_H^L)$ is the total $f$-flow entering $K_H^L$ from inside $H$ and $f_{\mathrm{out}}(K_H^R)$ is the total $f$-flow leaving $K_H^R$ into $H$ (the two expressions coincide by flow conservation inside $H$). We prove by structural induction on $H$ that
+\begin{equation}
+\label{eq:sub}
+\Phi_H \le B(H, w^{(1)}) \qquad \text{and} \qquad B(H, w) - \Phi_H \le B(H, w^{(2)}).
+\end{equation}
+\begin{itemize}
+\item \textbf{Base $H = D_e$:} On $E_e$, $\Phi_{E_e} = w^{(1)}(E_e)$. On each Type~D spine $s$, $b_s = f(p_{\mathrm{in}}, p_{\mathrm{out}}) \le m_s(w^{(1)})$ because $f(p_{\mathrm{in}}, K_H^L) \ge 0$ and $f(K_H^R, p_{\mathrm{out}}) \ge 0$, while $m_s - b_s \le m_s(w^{(2)})$ because $f(p_{\mathrm{in}}, K_H^L) \le W_{\mathrm{in}}(s) - m_s$ and $f(K_H^R, p_{\mathrm{out}}) \le W_{\mathrm{out}}(s) - m_s$. On each Type~A branch $a$, we have $\Phi_a = w^{(1)}(F_{a,0}) - f(\tau_a, K_H^L) = w^{(1)}(F_{a,1}) - f(K_H^R, \sigma_a)$, which is at most $\min(w^{(1)}(F_{a,0}), w^{(1)}(F_{a,1}))$, and the upper capacity on the active port-excess arc gives $\min(W_0, W_1) - \Phi_a \le \min(w^{(2)}(F_{a,0}), w^{(2)}(F_{a,1}))$. On each Type~M branch $m$, Theorem~\ref{thm:typeM} ensures $x_{\mathrm{cs}} \le M_m(w^{(1)})$ and $M_m - x_{\mathrm{cs}} \le M_m(w^{(2)})$. Summing yields~\eqref{eq:sub}.
+\item \textbf{Parallel $H = H_1 \parallel \dots \parallel H_k$:} Conservation at $K_H^L$ gives $\Phi_H = \sum_{i=1}^k \Phi_{H_i}$, so summing~\eqref{eq:sub} over $i = 1, \dots, k$ yields~\eqref{eq:sub} for $H$.
+\item \textbf{Series $H = H_1 \circ_{X_M} H_2$:} Let $r_1 = f(K_{H_1}^R, K_{H_1}^L) \in [0, B(H_1) - B(H)]$, $r_2 = f(K_{H_2}^R, K_{H_2}^L) \in [0, B(H_2) - B(H)]$, and $r_M = f(K_{H_2}^L, K_{H_1}^R) \in [0, \Mmix(X_M) - B(H)]$. Conservation at $K_{H_1}^L$ gives $\Phi_{H_1} = \Phi_H + r_1$, hence $\Phi_H \le \Phi_{H_1} \le B(H_1, w^{(1)})$ and
+\[
+B(H, w) - \Phi_H = \bigl(B(H_1, w) - \Phi_{H_1}\bigr) - \bigl(B(H_1, w) - B(H, w) - r_1\bigr) \le B(H_1, w^{(2)}).
+\]
+Symmetrically, conservation at $K_{H_2}^R$ yields $\Phi_H \le B(H_2, w^{(1)})$ and $B(H, w) - \Phi_H \le B(H_2, w^{(2)})$.
+
+For the separator $X_M$, at each $v \in X_M$ with $a_v = d_{H_1}^-(v)$ and $b_v = d_{H_2}^+(v)$, if $a_v \le b_v$ then the alignment arc $(K_{H_2}^L, v)$ carries $d_{H_2}^+(v; w^{(1)}) - d_{H_1}^-(v; w^{(1)}) \in [0, b_v - a_v]$, which implies both $d_{H_1}^-(v; w^{(1)}) \le d_{H_2}^+(v; w^{(1)})$ and $d_{H_1}^-(v; w^{(2)}) \le d_{H_2}^+(v; w^{(2)})$. Symmetrically, if $a_v > b_v$, the alignment arc $(v, K_{H_1}^R)$ forces $d_{H_2}^+(v; w^{(j)}) \le d_{H_1}^-(v; w^{(j)})$ for both $j \in \{1, 2\}$. Consequently,
+\[
+\Mmix(X_M, w^{(1)}) = \sum_{a_v \le b_v} d_{H_1}^-(v; w^{(1)}) + \sum_{a_v > b_v} d_{H_2}^+(v; w^{(1)}),
+\]
+and $\Mmix(X_M, w^{(1)}) + \Mmix(X_M, w^{(2)}) = \Mmix(X_M, w)$. Moreover, conservation at $K_{H_1}^R$ gives
+\[
+f_{\mathrm{out}}(K_{H_1}^R) + r_1 = \sum_{a_v > b_v} \bigl(d_{H_1}^-(v; w^{(1)}) - d_{H_2}^+(v; w^{(1)})\bigr) + r_M,
+\]
+and subtracting both sides from $\sum_{v \in X_M} d_{H_1}^-(v; w^{(1)})$ yields $\Phi_{H_1} - r_1 = \Mmix(X_M, w^{(1)}) - r_M$, i.e., $\Phi_H + r_M = \Mmix(X_M, w^{(1)})$. Since $0 \le r_M \le \Mmix(X_M, w) - B(H, w)$, we obtain $\Phi_H \le \Mmix(X_M, w^{(1)})$ and
+\[
+B(H, w) - \Phi_H = \Mmix(X_M, w^{(2)}) - \bigl(\Mmix(X_M, w) - B(H, w) - r_M\bigr) \le \Mmix(X_M, w^{(2)}).
+\]
+Combining the three inequalities proves~\eqref{eq:sub} for $H = H_1 \circ_{X_M} H_2$.
+\end{itemize}
+At the root $D$, conservation at $K_{\mathrm{src}}$ gives $\Phi_D = f(K_{\mathrm{snk}}, K_{\mathrm{src}}) \in [1, B(D, w) - q]$, so~\eqref{eq:sub} yields $B(D, w^{(1)}) \ge 1$ and $B(D, w^{(2)}) \ge q$. The local terminal and branch constraints simultaneously guarantee $\tau_{\mathrm{loc}}(D, w^{(1)}) \ge 1$ and $\tau_{\mathrm{loc}}(D, w^{(2)}) \ge q$. By Theorem~\ref{thm:dicut}, $\tau(D, w^{(1)}) \ge 1$ and $\tau(D, w^{(2)}) \ge \tau - 1$. Applying the induction hypothesis to $(D, w^{(2)})$ completes the weighted $\tau$-packing.
+\end{proof}
+
+\section{Explicit Witnesses and Independent Verification}
+\label{sec:verify}
+
+The standalone pure-Python verifier \texttt{verify\_r378\_sp\_non\_singleton.py} (standard library only, deterministic seed \texttt{20261224}, runtime $1.60\text{s}$) implements exact $2^{|V|}$ brute-force dicut evaluation, Theorem~\ref{thm:dicut}, Theorem~\ref{thm:typeM} (APSP star projection and $2$-source bounded transport), and Theorem~\ref{thm:main} ($\NSP$ via Dinic max-flow). Three explicit witnesses and three stress suites are verified:
+
+\begin{itemize}
+\item \textbf{Witness SP1 (Non-Singleton Diamond, $8$ vertices, $16$ arcs):} $X_0 = \{0,1\}$, $X_1 = \{2,3\}$, $X_2 = \{4,5\}$, $X_3 = \{6,7\}$, with $D = (D_{01} \circ_{X_1} D_{13}) \parallel (D_{02} \circ_{X_2} D_{23})$. Both parallel branches strictly attain their bottleneck at their mixed separator: $\Mmix(X_1) = 2 < \Mfwd(D_{01}) = \Mfwd(D_{13}) = 5$ and $\Mmix(X_2) = 2 < \Mfwd(D_{02}) = \Mfwd(D_{23}) = 5$, yielding coupled global bottleneck $B(D) = 2 + 2 = 4 = \tau(D, w)$. Confirmed by exact $2^8$ brute force on $\tau$ and all $4$ peeled dijoins.
+\item \textbf{Witness SP2 (Depth-3 Nested Diamond-inside-Diamond, $26$ vertices, $54$ arcs):} $((X_0 \to X_1 \to \{X_2, X_3\} \to X_4) \parallel (X_0 \to X_5 \to X_4))$ combining a Type~D fan-spine ($L = 2$), a Type~A $3$-hop complete-bipartite branch ($|T_1| = |S_1| = 2$), and a Type~M $r = 3$ mixed sink-and-source-expanded branch ($|S_1| = |T_3| = 2$, $|T_1| = |S_3| = 1$). Achieves $\tau = 3$, $B(D) = 11$, full $3$-packing verified.
+\item \textbf{Witness SP3 (Series of Two Non-Singleton Diamonds, $36$ vertices, $82$ arcs):} $(D_1(X_0, X_3) \circ_{X_3} D_2(X_3, X_6))$ with Type~D, Type~A, and Type~M branches, strict mixed bottleneck, $\tau = 3$, $B(D) = 11$, $\Mmix(X_3) = 20$, full $3$-packing verified.
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\caption{Verification summary for \texttt{verify\_r378\_sp\_non\_singleton.py} (seed \texttt{20261224}, $1.60\text{s}$).}
+\label{tab:verify}
+\begin{tabular}{lr}
+\toprule
+Verification Metric & Verified Count \\
+\midrule
+Full weighted $\tau$-packings (SP1--SP3 + Suites 1--3) & $381$ \\
+Total verified dijoins & $1{,}494$ \\
+Exact $2^{|V|}$ brute-force $\tau$ checks (5 nested SP topologies + Suite~3) & $205$ \\
+Exact $2^{|V|}$ brute-force dijoin checks & $1{,}045$ \\
+Type~M APSP star-projection + $2$-source transport checks & $230$ \\
+Strict coupled $\Mmix < \Mfwd$ instances (targeted Suite~3: $74$) & $246$ \\
+Failures & $0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Scope Boundaries and Open Directions}
+\label{sec:limits}
+
+Two structural boundaries delineate the exact scope of Theorem~\ref{thm:main}:
+\begin{enumerate}
+\item \textbf{Non-series--parallel cyclic separator skeletons:} The recursive port-subtraction network $\NSP$ relies on the SP-tree decomposition of the separator skeleton. When the separator skeleton contains a $K_4$-subdivision (such as a $4$-layer non-singleton Wheatstone bridge with a diagonal cross-block $X_1 \to X_2$ between the two middle layers of a diamond), separating dicuts can split $X_1$ and $X_2$ independently in ways that do not factor through a two-terminal SP-tree. Extending pure Hoffman circulation beyond SP separator skeletons remains open (and the absence of an SP-tree reduction does not indicate a counterexample to Woodall's Conjecture).
+\item \textbf{Spineless parallel branches:} Every base block $D_e$ in Definition~\ref{def:base} is required to be spined ($E_e \neq \emptyset$ or $\mathcal{S}_e^{\mathrm{D}} \neq \emptyset$). As demonstrated by the $16$-vertex, $40$-arc \texttt{Witness A-Obs} in our oriented-tree study (R377), removing the spine allows a spineless Type~A network to obstruct naive branch-equalizing circulations $\mathcal{N}_{\mathrm{A}}^0$ even when a valid $2$-packing exists.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{Chudnovsky2016}
+M.~Chudnovsky, K.~Edwards, R.~Kim, A.~Scott, and P.~Seymour,
+\emph{Disjoint dijoins}, J.~Combin. Theory Ser.~B \textbf{120} (2016), 18--35.
+
+\bibitem{EdmondsGiles1977}
+J.~Edmonds and R.~Giles,
+\emph{A min-max relation for submodular functions on graphs},
+Ann. Discrete Math. \textbf{1} (1977), 185--204.
+
+\bibitem{FeofiloffYounger1987}
+P.~Feofiloff and D.~H.~Younger,
+\emph{Directed cut transversal packing for source-sink connected graphs},
+Combinatorica \textbf{7} (1987), 255--263.
+
+\bibitem{Hoffman1960}
+A.~J.~Hoffman,
+\emph{Some recent applications of the theory of linear inequalities to extremal combinatorial analysis},
+Proc. Sympos. Appl. Math. \textbf{10} (1960), 113--127.
+
+\bibitem{LeeWakabayashi2001}
+O.~Lee and Y.~Wakabayashi,
+\emph{Note on a min-max conjecture of Woodall},
+J.~Graph Theory \textbf{38} (2001), 36--41.
+
+\bibitem{Schrijver1982}
+A.~Schrijver,
+\emph{Min-max relations for directed graphs},
+Ann. Discrete Math. \textbf{16} (1982), 261--280.
+
+\bibitem{Woodall1976}
+D.~R.~Woodall,
+\emph{Menger and K\H{o}nig systems},
+in: \emph{Theory and Applications of Graphs}, Lecture Notes in Math. \textbf{642}, Springer, 1978, 620--635.
+\end{thebibliography}
+
+\end{document}

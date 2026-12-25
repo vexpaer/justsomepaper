@@ -25,3 +25,6 @@ The near-regular excluded-minor theorem of [Hall–Mayhew–van Zwam](https://ar
 
 ## R368 follow-up
 [Corrected non-twin boundary criteria](non-twin-boundary-deficits/PRIORITY.md) credit Frank's discrete separation and known weighted classes. Exact normalized deficit-envelope feasibility and two-vertex/common-terminal reductions, conditional recombination. No unsupported theta-spine closure or general weighted Woodall claim.
+
+
+R378/R379: [recursive SP](recursive-sp-separators/PRIORITY.md) and [HP layer DAG](hamiltonian-layered-dag/PRIORITY.md) extend the specified hybrid network classes, not arbitrary Woodall packing.

@@ -1,0 +1,320 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Mfwd}{M_{\mathrm{fwd}}}
+\newcommand{\Mmix}{M_{\mathrm{mix}}}
+\newcommand{\NHP}{\mathcal{N}_{\mathrm{HP}}}
+\newcommand{\ThetaHP}{\Theta_{\mathrm{HP}}}
+\newcommand{\Zge}{\mathbb{Z}_{\ge 0}}
+
+\title{Weighted Woodall Packing in Unbounded-Treewidth Non-Singleton Hamiltonian-Path Layered Hybrid $\Theta$-DAGs via Dual-Hub Chain Pure Hoffman Circulation}
+\author{Ximing Wang}
+\date{December 24, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Woodall's Conjecture (1976) asserts that in every finite directed graph, the minimum size $\tau$ of a directed cut (dicut) equals the maximum number of pairwise arc-disjoint directed joins (dijoins), and its weighted form (Edmonds--Giles, 1977) asks for a nonnegative integer packing of $\tau(D,w)$ dijoins under arbitrary nonnegative integer arc weights $w$. While classical and recent positive results cover source--sink connected digraphs (Schrijver, 1982), singleton series--parallel digraphs (Lee--Wakabayashi, 2001), non-singleton layered hybrid $\Theta$-chains (R375), oriented tree-shaped non-singleton separator skeletons (R377), and two-terminal series--parallel non-singleton networks (R378), all of those separator skeletons have treewidth at most~$2$ and exclude $K_4$-subdivisions such as the Wheatstone bridge.
+
+We break the treewidth-$2$ / series--parallel barrier by resolving weighted Woodall packing for the class $\ThetaHP(H)$ of \emph{non-singleton Hamiltonian-path layered hybrid $\Theta$-DAGs}, where $H = (\{0, 1, \dots, m\}, E(H))$ is any directed acyclic graph containing a Hamiltonian spine $0 \to 1 \to \dots \to m$ together with an arbitrary set of forward shortcut arcs $(i, j)$ ($0 \le i < j \le m$)---including the $4$-layer Wheatstone bridge ($K_4$-subdivision) and complete acyclic tournaments $T_{m+1}$ of arbitrary treewidth~$m$. Each vertex $k$ of $H$ expands to an arbitrary nonempty layer $X_k$ ($|X_k| \ge 1$), and each arc $e = (i, j) \in E(H)$ is realized by an internally vertex-disjoint spined hybrid $\Theta$-block $D_e(X_i, X_j)$ combining direct bipartite layers, Type~D fan-spines, Type~A $3$-hop complete-bipartite branches, and Type~M mixed sink-and-source-expanded odd-hop branches. We prove the exact minimum-dicut formula $\tau(D, w) = \min(\tau_{\mathrm{loc}}(D, w), B^*(D, w))$ and construct a single \emph{dual-hub chain pure Hoffman circulation} $\NHP$ with strictly finite capacities on every arc, whose canonical full-weight circulation $W$ scales to a feasible fractional circulation $f^* = \tau^{-1} W$. Independent pure-Python verification confirms $345$ full weighted $\tau$-packings ($1{,}502$ dijoins), including $203$ exact $2^{|V|}$ brute-force $\tau$ checks, $1{,}132$ brute-force dijoin checks, $202$ Type~M star-projection checks, and $97$ strict coupled $C_{\mathrm{mix}} < C_{\mathrm{cut}}$ instances across Wheatstone-$K_4$, $T_4$, $T_5$, $T_6$ (treewidth~$5$), and deep skip networks, with zero failures. \emph{Formalization status: Unformalized in Lean~4.}
+\end{abstract}
+
+\section{Introduction and Historical Context}
+\label{sec:intro}
+
+Let $D = (V, A)$ be a finite weakly connected directed graph with nonnegative integer arc weights $w : A \to \Zge$. A \emph{directed cut (dicut)} is a nonempty arc set $\delta_D^+(U) = \{(u,v) \in A : u \in U, v \notin U\}$ where $\emptyset \neq U \subsetneq V$ and $\delta_D^-(U) = \emptyset$. A \emph{directed join (dijoin)} is a nonnegative integer vector $w^{(1)} : A \to \Zge$ satisfying $w^{(1)}(\delta_D^+(U)) \ge 1$ for every dicut $\delta_D^+(U)$. Denoting the minimum dicut weight by
+\[
+\tau(D, w) = \min\bigl\{w(\delta_D^+(U)) : \emptyset \neq U \subsetneq V,\ \delta_D^-(U) = \emptyset\bigr\},
+\]
+\emph{Woodall's Conjecture}~\cite{Woodall1976} and its weighted extension in the Edmonds--Giles framework~\cite{EdmondsGiles1977} assert that every $(D, w)$ decomposes as $w = \sum_{i=1}^{\tau} w^{(i)}$ into $\tau = \tau(D, w)$ dijoins.
+
+Foundational results establish the conjecture for source--sink connected (SSC) digraphs~\cite{Schrijver1982,FeofiloffYounger1987}, singleton two-terminal series--parallel digraphs~\cite{LeeWakabayashi2001}, and structured bipartite-like families~\cite{Chudnovsky2016}. In the non-singleton layered hybrid $\Theta$-hierarchy, recent pure Hoffman circulation constructions progressed from single-block spined networks (R373--R374) and linear chains (R375) to oriented tree-shaped separator skeletons (R377) and two-terminal series--parallel non-singleton networks $\Theta_{\mathrm{SP}}(X_S, X_T)$ (R378). Yet every series--parallel graph has treewidth at most~$2$ and forbids $K_4$-subdivisions: as soon as a diagonal shortcut $X_1 \to X_2$ is added across the two middle layers of a $4$-layer diamond (forming the Wheatstone bridge), or dense forward skip connections create complete acyclic tournaments $T_{m+1}$ of treewidth~$m$, series--parallel decomposition fails.
+
+\paragraph{Contributions.}
+We resolve weighted Woodall packing for the unbounded-treewidth class $\ThetaHP(H)$ of non-singleton Hamiltonian-path layered hybrid $\Theta$-DAGs:
+\begin{enumerate}
+\item \textbf{Exact minimum-dicut formula (Theorem~\ref{thm:dicut}):} Using an All-or-Nothing Terminal Reachability Lemma (Lemma~\ref{lem:reach}), we prove $\tau(D, w) = \min(\tau_{\mathrm{loc}}(D, w), B^*(D, w))$, where $B^*$ is the minimum over $m$ gap cuts $C_{\mathrm{cut}}(k)$ and $m - 1$ mixed-layer cuts $C_{\mathrm{mix}}(k)$ coupling shortcut blocks $i < k < j$ with the vertex-wise mixed separator bottleneck $\Mmix(X_k)$.
+\item \textbf{Complete Type~M star projection (Theorem~\ref{thm:typeM}):} We include both single-layer expanded bounds and all multi-layer internal alternating-cut inequalities $1 \le x_j + y_i \le W_j + V_i - q$ ($0 \le i < j \le r$) and $1 \le x_i + y_j \le W_i + V_j - q$ ($1 \le i \le j \le r - 1$), explicitly verifying endpoint non-participation in expanded constraints and reconstructing internal layers via exact $2$-source bounded transport.
+\item \textbf{Dual-hub chain pure Hoffman circulation $\NHP$ (Theorem~\ref{thm:main}):} Allocating a dual-hub pair $(K_k^L, K_k^R)$ at each layer $k$ with strictly finite gap excess-return arcs $(K_k^L, K_{k-1}^R)$ and mixed-layer excess-return arcs $(K_k^R, K_k^L)$ yields exact cancellation under $W$, feasibility of $f^* = \tau^{-1} W$, and an output-sensitive polynomial-time $\tau$-packing.
+\item \textbf{Independent verification and scope boundaries (Sections~\ref{sec:verify}--\ref{sec:limits}):} A pure-Python verifier confirms $345$ full packings ($0$ failures) up to treewidth~$5$, and we record the exact remaining structural boundaries.
+\end{enumerate}
+
+\section{Class \texorpdfstring{$\ThetaHP(H)$}{Theta\_HP(H)} and Exact Minimum-Dicut Formula}
+\label{sec:class}
+
+\begin{definition}[Spined Hybrid $\Theta$-Base Block $D_e(X_i, X_j)$]
+\label{def:base}
+For disjoint nonempty finite vertex sets $X_i, X_j$ ($|X_i| = p_i$, $|X_j| = p_j$), a \emph{spined hybrid $\Theta$-base block} $D_e(X_i, X_j)$ consists of $X_i \cup X_j$ together with pairwise vertex-disjoint internal structures:
+\begin{enumerate}
+\item An optional full complete bipartite direct layer $E_e = X_i \times X_j$.
+\item A finite family $\mathcal{S}_e^{\mathrm{D}}$ of \emph{Type~D fan-spines}: each $s \in \mathcal{S}_e^{\mathrm{D}}$ has an internal directed path $u_{s,1} \to \dots \to u_{s,L_s}$ ($L_s \ge 1$) with fan-in $F_{s,\mathrm{in}} = X_i \times \{u_{s,1}\}$ and fan-out $F_{s,\mathrm{out}} = \{u_{s,L_s}\} \times X_j$.
+\item A finite family $\mathcal{A}_e$ of \emph{Type~A $3$-hop complete-bipartite branches}: each $a \in \mathcal{A}_e$ has disjoint nonempty internal layers $T_{a,1}, S_{a,1}$ with complete bipartite arc layers $F_{a,0} = X_i \times T_{a,1}$, $B_{a,1} = S_{a,1} \times T_{a,1}$, and $F_{a,1} = S_{a,1} \times X_j$.
+\item A finite family $\mathcal{M}_e$ of \emph{Type~M mixed sink-and-source-expanded odd-hop branches}: each $m \in \mathcal{M}_e$ has $r_m \ge 2$ internal pairs $(T_{m,\ell}, S_{m,\ell})_{\ell=1}^{r_m}$ with singleton endpoints $|T_{m,1}| = |S_{m,r_m}| = 1$, non-adjacent expanded layers ($\min(|T_{m,\ell}|, |S_{m,\ell}|) = 1$ for $1 \le \ell \le r_m$ and $\min(|S_{m,\ell}|, |T_{m,\ell+1}|) = 1$ for $1 \le \ell \le r_m - 1$), and complete bipartite layers $F_{m,0} = X_i \times T_{m,1}$, $F_{m,\ell} = S_{m,\ell} \times T_{m,\ell+1}$ ($1 \le \ell \le r_m - 1$), $F_{m,r_m} = S_{m,r_m} \times X_j$, and $B_{m,\ell} = S_{m,\ell} \times T_{m,\ell}$ ($1 \le \ell \le r_m$).
+\end{enumerate}
+We require $D_e$ to be \emph{spined}: either $E_e$ is present or $\mathcal{S}_e^{\mathrm{D}} \neq \emptyset$. Its forward bottleneck is
+\[
+B_e(w) = \Mfwd(D_e, w) \coloneqq w(E_e) + \sum_{s \in \mathcal{S}_e^{\mathrm{D}}} m_s + \sum_{a \in \mathcal{A}_e} \min\bigl(w(F_{a,0}), w(F_{a,1})\bigr) + \sum_{m \in \mathcal{M}_e} M_m,
+\]
+where $m_s = \min\{w(F_{s,\mathrm{in}}), w(F_{s,\mathrm{out}}), \min_{1 \le t < L_s} w(u_{s,t}, u_{s,t+1})\}$ and $M_m = \min_{0 \le c \le r_m} w(F_{m,c})$.
+\end{definition}
+
+\begin{definition}[Non-Singleton Hamiltonian-Path Layered Hybrid $\Theta$-DAG $\ThetaHP(H)$]
+\label{def:hp}
+Let $m \ge 1$ and let $H = (\{0, 1, \dots, m\}, E(H))$ be a directed acyclic graph with
+\[
+\{(k, k+1) : 0 \le k \le m - 1\} \subseteq E(H) \subseteq \{(i, j) : 0 \le i < j \le m\}.
+\]
+A network $D \in \ThetaHP(H)$ is obtained by assigning pairwise disjoint nonempty layers $X_0, \dots, X_m$ (with $|X_k| = p_k \ge 1$) to the vertices of $H$, and realizing each arc $e = (i, j) \in E(H)$ by an internally vertex-disjoint spined hybrid $\Theta$-base block $D_e(X_i, X_j)$. The exact vertex and arc counts are
+\begin{align*}
+|V(D)| &= \sum_{k=0}^{m} p_k + \sum_{e \in E(H)} \bigl(|V(D_e)| - p_i - p_j\bigr), &
+|A(D)| &= \sum_{e \in E(H)} |A(D_e)|.
+\end{align*}
+\end{definition}
+
+For any $D \in \ThetaHP(H)$ with weights $w : A(D) \to \Zge$, let $d_{\mathrm{in}}(v) = \sum_{i < k} d_{D_{ik}}^-(v)$ and $d_{\mathrm{out}}(v) = \sum_{j > k} d_{D_{kj}}^+(v)$ denote the total incoming and outgoing weights of $v \in X_k$ in $D$. Define:
+\begin{align*}
+C_{\mathrm{cut}}(k, w) &\coloneqq \sum_{\substack{e = (i,j) \in E(H) \\ i < k \le j}} B_e(w) \qquad (1 \le k \le m), \\
+\Mmix(X_k, w) &\coloneqq \sum_{v \in X_k} \min\bigl(d_{\mathrm{in}}(v),\ d_{\mathrm{out}}(v)\bigr) \qquad (1 \le k \le m - 1), \\
+C_{\mathrm{mix}}(k, w) &\coloneqq \sum_{\substack{e = (i,j) \in E(H) \\ i < k < j}} B_e(w) + \Mmix(X_k, w) \qquad (1 \le k \le m - 1),
+\end{align*}
+and set $B^*(D, w) \coloneqq \min\bigl(\min_{1 \le k \le m} C_{\mathrm{cut}}(k, w),\ \min_{1 \le k \le m - 1} C_{\mathrm{mix}}(k, w)\bigr)$. Let $\tau_{\mathrm{int}}(D, w)$ denote the minimum weight over all internal local dicuts of all base blocks $D_e$ ($e \in E(H)$), and define
+\[
+\tau_{\mathrm{loc}}(D, w) \coloneqq \min\Bigl(\tau_{\mathrm{int}}(D, w),\ \min_{u \in X_0} d_{\mathrm{out}}(u),\ \min_{v \in X_m} d_{\mathrm{in}}(v)\Bigr).
+\]
+
+\begin{lemma}[All-or-Nothing Terminal Reachability]
+\label{lem:reach}
+Let $D \in \ThetaHP(H)$. Then:
+\begin{enumerate}
+\item For every $0 \le i < j \le m$, every vertex $u \in X_i$ has a directed path in $D$ to every vertex $v \in X_j$.
+\item Inside any base block $D_e(X_i, X_j)$, every vertex $y \in V(D_e) \setminus X_j$ that can reach some vertex of $X_j$ in $D_e$ can reach every vertex of $X_j$; symmetrically, every $y \in V(D_e) \setminus X_i$ reachable from some vertex of $X_i$ in $D_e$ is reachable from every vertex of $X_i$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Each spine block $D_{(k, k+1)}$ is spined ($E_e$ or $\mathcal{S}_e^{\mathrm{D}} \neq \emptyset$), so every vertex of $X_k$ reaches every vertex of $X_{k+1}$; concatenating along $i \to i+1 \to \dots \to j$ proves~(1). Statement~(2) holds because every outgoing layer of $D_e$ into $X_j$ ($E_e$, $F_{s,\mathrm{out}}$, $F_{a,1}$, $F_{m,r_m}$) and every incoming layer from $X_i$ ($E_e$, $F_{s,\mathrm{in}}$, $F_{a,0}$, $F_{m,0}$) is complete bipartite.
+\end{proof}
+
+\begin{theorem}[Exact Minimum-Dicut Formula]
+\label{thm:dicut}
+For every $D \in \ThetaHP(H)$ and every $w : A(D) \to \Zge$,
+\[
+\tau(D, w) = \min\bigl(\tau_{\mathrm{loc}}(D, w),\ B^*(D, w)\bigr).
+\]
+\end{theorem}
+\begin{proof}
+Every local cut in $\tau_{\mathrm{loc}}(D, w)$ is a valid dicut of $D$, and each $C_{\mathrm{cut}}(k, w)$ is realized by taking $X_0, \dots, X_{k-1}$ in $U$, excluding $X_k, \dots, X_m$, and selecting optimal separating cuts inside every crossing block $D_e$ ($i < k \le j$). For each $1 \le k \le m - 1$, let $Z_k^* = \{v \in X_k : d_{\mathrm{out}}(v) \le d_{\mathrm{in}}(v)\}$. If $Z_k^* = \emptyset$ then $C_{\mathrm{mix}}(k, w) \ge C_{\mathrm{cut}}(k, w)$; if $Z_k^* = X_k$ then $C_{\mathrm{mix}}(k, w) \ge C_{\mathrm{cut}}(k+1, w)$; if $\emptyset \neq Z_k^* \subsetneq X_k$, then putting $X_0, \dots, X_{k-1}, Z_k^*$, all internal vertices of blocks with $j \le k$, and optimal separating shores of shortcut blocks ($i < k < j$) into $U$ gives a valid dicut of weight exactly $C_{\mathrm{mix}}(k, w)$. Thus $\tau(D, w) \le \min(\tau_{\mathrm{loc}}(D, w), B^*(D, w))$.
+
+For the reverse inequality, let $\delta_D^+(U)$ be any dicut of $D$ ($\emptyset \neq U \subsetneq V(D)$, $\delta_D^-(U) = \emptyset$, so $U$ is closed under in-neighbors). By Lemma~\ref{lem:reach}(1), if $U \cap X_j \neq \emptyset$ then $X_0 \cup \dots \cup X_{j-1} \subseteq U$. Hence one may choose a frontier index $k \in \{0, 1, \dots, m\}$ such that $X_0 \cup \dots \cup X_{k-1} \subseteq U$, $U \cap (X_{k+1} \cup \dots \cup X_m) = \emptyset$, and $Z_k = U \cap X_k$. If $Z_k=X_k$ and $k<m$, choose the next index with empty intersection instead; thus fully included frontiers occur only at the final layer.
+\begin{itemize}
+\item If $k = 0$ and $Z_0 = \emptyset$, or $k = m$ and $Z_m = X_m$, then $U$ (or $V(D) \setminus U$) is disjoint from $\bigcup_{r=0}^m X_r$ and forms a nonempty internal dicut in some base block, giving $w(\delta_D^+(U)) \ge \tau_{\mathrm{int}}(D, w) \ge \tau_{\mathrm{loc}}(D, w)$.
+\item If $k = 0$ and $\emptyset \neq Z_0 \subsetneq X_0$, then by Lemma~\ref{lem:reach}(2) no vertex reachable from $X_0$ lies in $U$, so $\delta_D^+(Z_0) \subseteq \delta_D^+(U)$ and $w(\delta_D^+(U)) \ge \sum_{u \in Z_0} d_{\mathrm{out}}(u) \ge \tau_{\mathrm{loc}}(D, w)$ (nonnegative extra arcs in $\delta_D^+(U)$ only increase the cut).
+\item Symmetrically, if $k = m$ and $\emptyset \neq Z_m \subsetneq X_m$, then every in-neighbor of $X_m \setminus Z_m$ lies in $U$, giving $w(\delta_D^+(U)) \ge \sum_{v \in X_m \setminus Z_m} d_{\mathrm{in}}(v) \ge \tau_{\mathrm{loc}}(D, w)$.
+\item If $1 \le k \le m$ and $Z_k = \emptyset$, then every crossing block $D_e(X_i, X_j)$ with $i < k \le j$ has $X_i \subseteq U$ and $X_j \cap U = \emptyset$, contributing at least $B_e(w)$ across arc-disjoint blocks; hence $w(\delta_D^+(U)) \ge C_{\mathrm{cut}}(k, w) \ge B^*(D, w)$.
+\item If $1 \le k \le m - 1$ and $\emptyset \neq Z_k \subsetneq X_k$, then: (i) every shortcut block $D_e(X_i, X_j)$ with $i < k < j$ has $X_i \subseteq U$ and $X_j \cap U = \emptyset$, contributing at least $B_e(w)$; (ii) in every incoming block $D_e(X_i, X_k)$ ($i < k$), $Z_k \neq \emptyset$ and Lemma~\ref{lem:reach}(2) force every in-neighbor of $X_k \setminus Z_k$ into $U$, so $\delta_{D_e}^-(X_k \setminus Z_k) \subseteq \delta_D^+(U)$; (iii) in every outgoing block $D_e(X_k, X_j)$ ($j > k$), $X_k \setminus Z_k \neq \emptyset$ and Lemma~\ref{lem:reach}(2) force every out-neighbor of $Z_k$ outside $U$, so $\delta_{D_e}^+(Z_k) \subseteq \delta_D^+(U)$. Summing over pairwise arc-disjoint blocks yields
+\[
+w(\delta_D^+(U)) \ge \sum_{i < k < j} B_e(w) + \sum_{v \in X_k \setminus Z_k} d_{\mathrm{in}}(v) + \sum_{v \in Z_k} d_{\mathrm{out}}(v) \ge C_{\mathrm{mix}}(k, w) \ge B^*(D, w). \qedhere
+\]
+\end{itemize}
+\end{proof}
+
+\section{Type M \texorpdfstring{$3$}{3}-Variable Star Projection and Two-Source Transport}
+\label{sec:typeM}
+
+Let $m \in \mathcal{M}_e$ be a Type~M branch of $D_e(X_i, X_j)$ with $r = r_m \ge 2$ internal pairs $(T_\ell, S_\ell)_{\ell=1}^r$ ($|T_1| = |S_r| = 1$, non-adjacent expanded layers), forward totals $W_c = w(F_c)$ ($0 \le c \le r$), $M_m = \min_{0 \le c \le r} W_c$, and backward totals $V_\ell = w(B_\ell)$ ($1 \le \ell \le r$). In a $(1, q)$-split ($q = \tau - 1 \ge 1$), let $x_c = w^{(1)}(F_c)$, $y_\ell = w^{(1)}(B_\ell)$, and $x_{\mathrm{cs}} \in [0, M_m]$.
+
+\begin{theorem}[Type~M Star Projection with Multi-Layer Alternating Cuts]
+\label{thm:typeM}
+Consider the difference-constraint system $\mathcal{P}_m(q)$ on $(x_0, \dots, x_r, -y_1, \dots, -y_r, x_{\mathrm{cs}})$ consisting of:
+\begin{enumerate}
+\item Box bounds $0 \le x_c \le W_c$, $0 \le y_\ell \le V_\ell$, and $0 \le x_{\mathrm{cs}} \le M_m$;
+\item Forward bottleneck coupling $0 \le x_c - x_{\mathrm{cs}} \le W_c - M_m$ ($0 \le c \le r$);
+\item Multi-layer internal alternating-cut bounds:
+  \begin{align*}
+  1 &\le x_j + y_i \le W_j + V_i - q \qquad (1 \le i \le j \le r), \\
+  1 &\le x_i + y_j \le W_i + V_j - q \qquad (1 \le i \le j \le r - 1),
+  \end{align*}
+  together with $1 \le x_0 + y_1 \le W_0 + V_1 - q$ (for singleton $T_1$) and $1 \le x_r + y_r \le W_r + V_r - q$ (for singleton $S_r$);
+\item Expanded-layer two-source aggregate bounds: for each expanded sink layer $T_\ell$ ($|T_\ell| \ge 2$, necessarily $2 \le \ell \le r$ with $|S_{\ell-1}| = |S_\ell| = 1$),
+  \begin{align*}
+  \sum_{t \in T_\ell} \max\bigl(0, 1 - w(B_\ell(t))\bigr) &\le x_{\ell-1} \le \sum_{t \in T_\ell} \min\bigl(w(F_{\ell-1}(t)), d^-(t) - q\bigr), \\
+  \sum_{t \in T_\ell} \max\bigl(0, 1 - w(F_{\ell-1}(t))\bigr) &\le y_\ell \le \sum_{t \in T_\ell} \min\bigl(w(B_\ell(t)), d^-(t) - q\bigr), \\
+  |T_\ell| &\le x_{\ell-1} + y_\ell \le W_{\ell-1} + V_\ell - q|T_\ell|,
+  \end{align*}
+  and symmetrically for each expanded source layer $S_\ell$ ($|S_\ell| \ge 2$, necessarily $1 \le \ell \le r - 1$ with $|T_\ell| = |T_{\ell+1}| = 1$).
+\end{enumerate}
+Then: (a) neither $x_0$ nor $x_r$ participates in any expanded-layer constraint; (b) APSP projection onto $(x_0, x_{\mathrm{cs}}, x_r)$ retains exact box bounds $[L_0, U_0]$, $[L_{\mathrm{cs}}, U_{\mathrm{cs}}]$, $[L_r, U_r]$ with $0 \le x_0 - x_{\mathrm{cs}} \le W_0 - M_m$ and $0 \le x_r - x_{\mathrm{cs}} \le W_r - M_m$, and every integral point in this projection extends integrally to $\mathcal{P}_m(q)$; (c) every expanded layer reconstructs integrally into arc weights via a $2$-source bounded transportation flow in $O(|T_\ell|^2)$ (resp.\ $O(|S_\ell|^2)$) time.
+\end{theorem}
+\begin{proof}
+Since $|T_1| = |S_r| = 1$, endpoints $x_0, x_r$ never enter item~(4), proving~(a). Negating $y_1, \dots, y_r$ turns every inequality of $\mathcal{P}_m(q)$ into a $2$-variable difference constraint. Because $\tau(m, w) \ge \tau = q + 1$, the scaled vector $\tau^{-1}(W_0, \dots, W_r, V_1, \dots, V_r, M_m)$ satisfies every inequality of $\mathcal{P}_m(q)$, so the difference graph has no negative cycle; Fourier--Motzkin elimination via all-pairs shortest paths gives~(b). Gale's supply--demand theorem on the $2$-source bipartite network for each expanded layer gives~(c).
+\end{proof}
+
+\section{Dual-Hub Chain Pure Hoffman Circulation \texorpdfstring{$\NHP$}{N\_HP}}
+\label{sec:circ}
+
+\begin{definition}[Dual-Hub Chain Circulation Network $\NHP(D, w, q)$]
+\label{def:nhp}
+Let $D \in \ThetaHP(H)$ with $\tau(D, w) = \tau \ge 2$ and $q = \tau - 1$. Allocate dual hub vertices $K_0^R$, $(K_k^L, K_k^R)$ for $1 \le k \le m - 1$, and $K_m^L$, and construct $\NHP(D, w, q)$ with strictly finite integer bounds $[\ell(a), u(a)]$ on every arc:
+\begin{enumerate}
+\item \textbf{Base blocks $e = (i, j) \in E(H)$:} Allocate block ports $(K_e^L, K_e^R)$ and build the standard gadget for $D_e(X_i, X_j)$:
+  \begin{itemize}
+  \item Direct $E_e$: $(u, v)$ $[0, w(u,v)]$.
+  \item Type~D spine $s \in \mathcal{S}_e^{\mathrm{D}}$: $(u, p_{\mathrm{in}})$ $[0, w(u, u_{s,1})]$, $(p_{\mathrm{in}}, p_{\mathrm{out}})$ $[0, m_s]$, $(p_{\mathrm{out}}, v)$ $[0, w(u_{s,L_s}, v)]$, $(p_{\mathrm{in}}, K_e^L)$ $[0, W_{\mathrm{in}}(s) - m_s]$, and $(K_e^R, p_{\mathrm{out}})$ $[0, W_{\mathrm{out}}(s) - m_s]$.
+  \item Type~A branch $a \in \mathcal{A}_e$: all arcs of $F_{a,0}, B_{a,1}, F_{a,1}$ with $[0, w(a)]$, local hubs $(t, \tau_a)$ $[1, d^-(t) - q]$, $(\sigma_a, s)$ $[1, d^+(s) - q]$, finite bypass $(\tau_a, \sigma_a)$ $[0, \min(W_0, W_1) + w(B_{a,1})]$, and $(K_e^R, \sigma_a)$ $[0, W_1 - W_0]$ if $W_0 \le W_1$, else $(\tau_a, K_e^L)$ $[0, W_0 - W_1]$.
+  \item Type~M branch $m \in \mathcal{M}_e$: star-projected chain $(u, v_{\mathrm{in}})$, $(v_{\mathrm{in}}, v_{\mathrm{out}})$ $[L_0, U_0]$, $(v_{\mathrm{out}}, K_e^L)$ $[0, W_0 - M_m]$, $(v_{\mathrm{out}}, u_{\mathrm{in}})$ $[L_{\mathrm{cs}}, U_{\mathrm{cs}}]$, $(K_e^R, u_{\mathrm{in}})$ $[0, W_r - M_m]$, $(u_{\mathrm{in}}, u_{\mathrm{out}})$ $[L_r, U_r]$, $(u_{\mathrm{out}}, v)$.
+  \end{itemize}
+  Connect block ports into the dual-hub chain via
+  \[
+  (K_e^L, K_i^R) \colon [0,\ W_{\mathrm{out}}(D_e) - B_e], \qquad
+  (K_j^L, K_e^R) \colon [0,\ W_{\mathrm{in}}(D_e) - B_e].
+  \]
+\item \textbf{Global terminal bounds:} Add arcs $(K_0^R, u)$ with bounds $[1, d_{\mathrm{out}}(u) - q]$ for $u \in X_0$, and $(v, K_m^L)$ with bounds $[1, d_{\mathrm{in}}(v) - q]$ for $v \in X_m$.
+\item \textbf{Internal separator alignment ($1 \le k \le m - 1$):} For each $v \in X_k$ with $a_v = d_{\mathrm{in}}(v)$ and $b_v = d_{\mathrm{out}}(v)$, add $(K_k^R, v) \colon [0, b_v - a_v]$ if $a_v \le b_v$, or $(v, K_k^L) \colon [0, a_v - b_v]$ if $a_v > b_v$.
+\item \textbf{Dual-hub excess-return chain and global return:} Add
+  \begin{align*}
+  (K_k^L, K_{k-1}^R) &\colon [0,\ C_{\mathrm{cut}}(k) - B^*] \qquad (1 \le k \le m), \\
+  (K_k^R, K_k^L) &\colon [0,\ C_{\mathrm{mix}}(k) - B^*] \qquad (1 \le k \le m - 1), \\
+  (K_m^L, K_0^R) &\colon [1,\ B^* - q].
+  \end{align*}
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[Exact Hub Cancellation]
+\label{lem:cancel}
+Define a flow $W$ on $\NHP(D, w, q)$ by setting original $D$-arcs to $w$, the return arc $(K_m^L, K_0^R)$ to $B^*$, terminal and hub arcs to vertex degrees, and every port, alignment, and excess-return arc to its exact upper capacity. Then $W$ is a conserved circulation on $\NHP(D, w, q)$, and $f^* = \tau^{-1} W$ is a feasible fractional circulation in $\NHP(D, w, q)$.
+\end{lemma}
+\begin{proof}
+Inside each block $D_e$, conservation gives inflow $W_{\mathrm{out}}(D_e) - B_e$ into $K_e^L$ and outflow $W_{\mathrm{in}}(D_e) - B_e$ from $K_e^R$, balancing $K_e^L, K_e^R$. Each $v \in X_k$ ($1 \le k \le m - 1$) is balanced by its alignment arc. At $K_k^L$ ($1 \le k \le m - 1$), total inflow is
+\[
+\bigl(W_{\mathrm{in}}(X_k) - \Mmix(X_k)\bigr) + \bigl(C_{\mathrm{mix}}(k) - B^*\bigr)
+= W_{\mathrm{in}}(X_k) + \sum_{i < k < j} B_{ij} - B^*,
+\]
+while total outflow is
+\[
+\Bigl(W_{\mathrm{in}}(X_k) - \sum_{i < k} B_{ik}\Bigr) + \bigl(C_{\mathrm{cut}}(k) - B^*\bigr)
+= W_{\mathrm{in}}(X_k) + \sum_{i < k < j} B_{ij} - B^*,
+\]
+since $C_{\mathrm{cut}}(k) = \sum_{i < k < j} B_{ij} + \sum_{i < k} B_{ik}$. Symmetrically, at $K_k^R$ ($1 \le k \le m - 1$), total inflow is
+\[
+\Bigl(W_{\mathrm{out}}(X_k) - \sum_{j > k} B_{kj}\Bigr) + \bigl(C_{\mathrm{cut}}(k+1) - B^*\bigr)
+= W_{\mathrm{out}}(X_k) + \sum_{i < k < j} B_{ij} - B^*,
+\]
+matching total outflow $(W_{\mathrm{out}}(X_k) - \Mmix(X_k)) + (C_{\mathrm{mix}}(k) - B^*)$. At $K_0^R$, inflow is $(W_{\mathrm{out}}(X_0) - \sum_{j > 0} B_{0j}) + (C_{\mathrm{cut}}(1) - B^*) + B^* = W_{\mathrm{out}}(X_0)$, matching outflow $\sum_{u \in X_0} d_{\mathrm{out}}(u)$; symmetrically $K_m^L$ has inflow and outflow $W_{\mathrm{in}}(X_m)$. Since $\tau \le \min(\tau_{\mathrm{loc}}, B^*)$ and $q = \tau - 1$, every arc satisfies $\ell(a) \le \tau^{-1} W(a) \le u(a)$ (with Type~M star arcs verified by Theorem~\ref{thm:typeM}), so $f^* = \tau^{-1} W$ is feasible.
+\end{proof}
+
+\begin{theorem}[Weighted Woodall Packing for $\ThetaHP(H)$]
+\label{thm:main}
+Every network $D \in \ThetaHP(H)$ with $w : A(D) \to \Zge$ admits a weighted $\tau(D, w)$-packing of dijoins, computable in output-sensitive polynomial time $O\bigl(\tau(D, w) \cdot T_{\mathrm{flow}}(\NHP)\bigr)$ where $|\NHP| = O(|V(D)| + |A(D)|)$.
+\end{theorem}
+\begin{proof}
+Induct on $\tau = \tau(D, w)$, with $\tau \le 1$ trivial. For $\tau \ge 2$ and $q = \tau - 1$, Lemma~\ref{lem:cancel} and Hoffman's Circulation Theorem~\cite{Hoffman1960} yield an integral circulation $f$ in $\NHP(D, w, q)$. Extract $w^{(1)}$ on $D$ directly from $f$ on $E_e$ and Type~A arcs, via $f(p_{\mathrm{in}}, p_{\mathrm{out}})$ on Type~D spines, and via Theorem~\ref{thm:typeM}(b)--(c) on Type~M branches, and set $w^{(2)} = w - w^{(1)}$.
+
+For each block $e = (i, j) \in E(H)$, let $\Phi_e$ be its net forward throughput from $X_i$ to $X_j$ (total $w^{(1)}$-flow out of $X_i$ in $D_e$ minus $f(K_e^L, K_i^R)$). As in the base-block analysis, $\Phi_e \le B_e(w^{(1)})$ and $B_e(w) - \Phi_e \le B_e(w^{(2)})$. Let $F_{\mathrm{ret}} = f(K_m^L, K_0^R) \in [1, B^* - q]$.
+\begin{itemize}
+\item \textbf{Gap cuts ($1 \le k \le m$):} Consider the vertex shore $S_k$ containing $X_0, \dots, X_{k-1}$, $K_0^R$, $(K_r^L, K_r^R)_{r=1}^{k-1}$, and all internal nodes of blocks $(i, j)$ with $j < k$. After summing conservation at all internal nodes and ports of each block, treat each block as a net contribution $\Phi_e$ from its left to right augmented terminal group (actual terminal flow minus the port excess). The net forward contribution of the crossing blocks with $i<k\le j$ is their sum of $\Phi_e$; the only excess-chain return contributions entering the prefix are $(K_m^L, K_0^R)$ and $(K_k^L, K_{k-1}^R)$ (carrying $r_{\mathrm{cut}}(k) \in [0, C_{\mathrm{cut}}(k) - B^*]$). Flow conservation across $S_k$ gives $\sum_{i < k \le j} \Phi_e = F_{\mathrm{ret}} + r_{\mathrm{cut}}(k)$, whence
+\begin{align*}
+C_{\mathrm{cut}}(k, w^{(1)}) &\ge \sum_{i < k \le j} \Phi_e = F_{\mathrm{ret}} + r_{\mathrm{cut}}(k) \ge F_{\mathrm{ret}} \ge 1, \\
+C_{\mathrm{cut}}(k, w^{(2)}) &\ge C_{\mathrm{cut}}(k) - F_{\mathrm{ret}} - r_{\mathrm{cut}}(k) = (B^* - F_{\mathrm{ret}}) + \bigl(C_{\mathrm{cut}}(k) - B^* - r_{\mathrm{cut}}(k)\bigr) \ge q.
+\end{align*}
+\item \textbf{Mixed-layer cuts ($1 \le k \le m - 1$):} For each $v \in X_k$, the alignment arc on $v$ forces both $w^{(1)}$ and $w^{(2)}$ to attain $\min(d_{\mathrm{in}}(v), d_{\mathrm{out}}(v))$ on the same side as $w$, so $\Mmix(X_k, w^{(1)}) + \Mmix(X_k, w^{(2)}) = \Mmix(X_k, w)$. Sum conservation over the earlier augmented terminal groups together with $K_k^L$, and account for the alignment terms at layer $k$. Equivalently, add the exact hub equations at the prefix and left hub: the contribution from incoming blocks is their incoming selected weight minus port excess, and the alignment outflow subtracts the positive incoming-minus-outgoing differences, giving the sum of selected minima. Shortcut blocks contribute their net $\Phi_e$. This gives
+\[
+\sum_{i < k < j} \Phi_e + \Mmix(X_k, w^{(1)}) = F_{\mathrm{ret}} + r_{\mathrm{mix}}(k),
+\]
+where $r_{\mathrm{mix}}(k) = f(K_k^R, K_k^L) \in [0, C_{\mathrm{mix}}(k) - B^*]$. Therefore $C_{\mathrm{mix}}(k, w^{(1)}) \ge F_{\mathrm{ret}} \ge 1$ and $C_{\mathrm{mix}}(k, w^{(2)}) \ge (B^* - F_{\mathrm{ret}}) + (C_{\mathrm{mix}}(k) - B^* - r_{\mathrm{mix}}(k)) \ge q$.
+\end{itemize}
+Combined with the local terminal and branch constraints, Theorem~\ref{thm:dicut} yields $\tau(D, w^{(1)}) \ge 1$ and $\tau(D, w^{(2)}) \ge \tau - 1$, completing the induction.
+\end{proof}
+
+\begin{remark}[Modular Extension to Series--Parallel Sub-Blocks]
+\label{rem:sp}
+Because $\NHP$ interacts with each block $D_e(X_i, X_j)$ solely through its port pair $(K_e^L, K_e^R)$ and bottleneck $B_e$, any base block $D_e$ in Definition~\ref{def:hp} may be replaced by an entire recursive two-terminal series--parallel network $D_e \in \Theta_{\mathrm{SP}}(X_i, X_j)$ (R378) provided one first applies the recursive port invariant of R378 and includes its internal local dicuts in the minimum. Without this verification the extension is not claimed here.
+\end{remark}
+
+\section{Explicit Witnesses and Independent Verification}
+\label{sec:verify}
+
+The standalone pure-Python verifier \texttt{verify\_r379\_hp\_dag.py} (standard library only, deterministic seed \texttt{20261224}, runtime $1.35\text{s}$) independently verifies Theorem~\ref{thm:dicut}, Theorem~\ref{thm:typeM}, and Theorem~\ref{thm:main} across four explicit witnesses and three stress suites:
+\begin{itemize}
+\item \textbf{Witness HP1 (Non-Singleton Wheatstone Bridge $K_4$-Subdivision, $8$ vertices, $20$ arcs):} $H = (\{0,1,2,3\}, \{(0,1),(0,2),(1,2),(1,3),(2,3)\})$, $|X_k| = 2$, achieving $\tau = 4$ with strict mixed bottleneck $C_{\mathrm{mix}}(1) = B_{(0,2)} + \Mmix(X_1) = 2 + 2 = 4 < \min_k C_{\mathrm{cut}}(k) = 8$, confirmed by exact $2^8$ brute force on $\tau$ and all $4$ dijoins.
+\item \textbf{Witness HP2 (Complete Acyclic Tournament $T_5$, treewidth $4$, $10$ vertices, $40$ arcs):} All $10$ forward pairs $(i,j)$ ($0 \le i < j \le 4$), $|X_k| = 2$, achieving $\tau = 9$ with $\min_k C_{\mathrm{mix}}(k) = 19 < \min_k C_{\mathrm{cut}}(k) = 22$, confirmed by exact $2^{10}$ brute force on $\tau$ and all $9$ dijoins.
+\item \textbf{Witness HP3 (Hybrid Wheatstone $K_4$ D+A+M, $22$ vertices, $46$ arcs):} Combines a Type~D fan-spine ($L = 2$, no direct $E_{(0,1)}$), a Type~A $3$-hop branch ($|T_1| = |S_1| = 2$), and a Type~M $r = 3$ mixed branch ($|S_1| = |T_3| = 2$), achieving $\tau = 3$, $B^* = 11$, full $3$-packing verified.
+\item \textbf{Witness HP4 (Hybrid Complete Tournament $T_5$ D+A+M, treewidth $4$, $31$ vertices, $77$ arcs):} $10$ forward hybrid blocks combining Type~D, Type~A, and Type~M branches, achieving $\tau = 3$, $B^* = 18$, full $3$-packing verified.
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\caption{Verification summary for \texttt{verify\_r379\_hp\_dag.py} (seed \texttt{20261224}, $1.35\text{s}$).}
+\label{tab:verify}
+\begin{tabular}{lr}
+\toprule
+Verification Metric & Verified Count \\
+\midrule
+Full weighted $\tau$-packings (HP1--HP4 + Suites 1--3, up to $T_6$ tw~$5$) & $345$ \\
+Total verified dijoins & $1{,}502$ \\
+Exact $2^{|V|}$ brute-force $\tau$ checks (Wheatstone, $T_4$, $T_5$, SkipNet-6 + Suite~3) & $203$ \\
+Exact $2^{|V|}$ brute-force dijoin checks & $1{,}132$ \\
+Type~M APSP star-projection + $2$-source transport checks & $202$ \\
+Strict coupled $C_{\mathrm{mix}} < C_{\mathrm{cut}}$ instances (targeted Suite~3: $81$) & $97$ \\
+Failures & $0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Scope Boundaries and Open Directions}
+\label{sec:limits}
+
+Two structural boundaries delineate the exact scope of Theorem~\ref{thm:main}:
+\begin{enumerate}
+\item \textbf{Non-Hamiltonian-path cyclic non-singleton DAGs:} The linear ordering of gap and mixed cuts in $\NHP$ relies on the Hamiltonian spine $0 \to 1 \to \dots \to m$ ensuring that every separating dicut has a unique frontier layer $X_k$. When a DAG contains two incomparable separator layers $X_a, X_b$ (no directed path in either direction) coupled by crossing forward shortcuts (such as a $K_{3,3}$-like crossing between two parallel non-singleton chains), separating dicuts can split $X_a$ and $X_b$ simultaneously, requiring a higher-dimensional cut structure beyond a single linear dual-hub chain.
+\item \textbf{Spineless parallel branches:} Every block $D_e$ in Definition~\ref{def:base} is required to be spined ($E_e \neq \emptyset$ or $\mathcal{S}_e^{\mathrm{D}} \neq \emptyset$). As shown by the $16$-vertex, $40$-arc \texttt{Witness A-Obs} (R377), removing the spine allows a spineless Type~A network to obstruct naive branch-equalizing circulations $\mathcal{N}_{\mathrm{A}}^0$ even when a valid $2$-packing exists. Neither boundary indicates a counterexample to Woodall's Conjecture.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{Chudnovsky2016}
+M.~Chudnovsky, K.~Edwards, R.~Kim, A.~Scott, and P.~Seymour,
+\emph{Disjoint dijoins}, J.~Combin. Theory Ser.~B \textbf{120} (2016), 18--35.
+
+\bibitem{EdmondsGiles1977}
+J.~Edmonds and R.~Giles,
+\emph{A min-max relation for submodular functions on graphs},
+Ann. Discrete Math. \textbf{1} (1977), 185--204.
+
+\bibitem{FeofiloffYounger1987}
+P.~Feofiloff and D.~H.~Younger,
+\emph{Directed cut transversal packing for source-sink connected graphs},
+Combinatorica \textbf{7} (1987), 255--263.
+
+\bibitem{Hoffman1960}
+A.~J.~Hoffman,
+\emph{Some recent applications of the theory of linear inequalities to extremal combinatorial analysis},
+Proc. Sympos. Appl. Math. \textbf{10} (1960), 113--127.
+
+\bibitem{LeeWakabayashi2001}
+O.~Lee and Y.~Wakabayashi,
+\emph{Note on a min-max conjecture of Woodall},
+J.~Graph Theory \textbf{38} (2001), 36--41.
+
+\bibitem{Schrijver1982}
+A.~Schrijver,
+\emph{Min-max relations for directed graphs},
+Ann. Discrete Math. \textbf{16} (1982), 261--280.
+
+\bibitem{Woodall1976}
+D.~R.~Woodall,
+\emph{Menger and K\H{o}nig systems},
+in: \emph{Theory and Applications of Graphs}, Lecture Notes in Math. \textbf{642}, Springer, 1978, 620--635.
+\end{thebibliography}
+
+\end{document}

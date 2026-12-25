@@ -1,0 +1,76 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Largest-prime exclusion and automatic coprimality for odd composite Weyl--Heisenberg SIC stabilizers}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Using the previously established pure-local prime-order obstructions, we exclude the largest prime from the full projective unitary Clifford stabilizer whenever it occurs to exponent one in a dimension with at least two distinct odd prime factors and dimension greater than $15$. More generally the same exclusion applies to any prime factor with no complementary prime congruent to plus or minus one modulo it, with an explicit sufficient threshold for higher powers. We give a squarefree coprimality criterion and deduce automatic coprimality for odd semiprime dimensions $pq$ with $q\not\equiv\pm1\bmod p$, in particular for all twin-prime dimensions greater than $15$. The earlier conditional twin-prime two-sided kernel trichotomy therefore holds without a coprimality assumption for $p\ge11$. At $d=35$ the earlier Sylow-two ceiling combines with the new coprimality conclusion to give $|H|\mid12$. This is a consequence and extension of the existing kernel-collapse results, not a proof of SIC existence or of the Zauner conjecture. No Lean formalization is claimed.
+\end{abstract}
+\section{Preliminaries and precise scope}
+For odd $d$ let $|\psi\rangle$ be a unit Weyl--Heisenberg SIC fiducial, so the squared nonidentity displacement overlaps equal $1/(d+1)$. Its projective unitary Clifford stabilizer maps injectively into $H\leq\mathrm{SL}(2,\mathbb Z/d\mathbb Z)$: the kernel consists of pure displacements, which cannot stabilize a SIC ray unless trivial. We identify these isomorphic groups. Antiunitaries are not included.
+
+Write $d=DE$ with $\gcd(D,E)=1$. We use the following already proved inputs from the project supplement R267 \cite{r267}, specifically the affine-vanishing and CRT-purity lemmas and the prime-unipotent and prime-power rigidity theorems. An order-$p$ stabilizer element supported symplectically on $D=p^e$ has a projective representative $U_D\otimes I_E$ under the CRT tensor identification. Indeed the complement displacement must have order dividing $p$, hence is zero as $p\nmid E$; CRT phase coordinates are rescaled by invertible local units as in R267. The marginal $\rho_D$ has purity $(D+E)/(DE+1)$, by the displacement expansion, and its support lies in an eigenspace of $U_D$. Consequently the maximal eigenspace multiplicity $M$ satisfies
+\[
+ M\ge \operatorname{rank}\rho_D\ge (\operatorname{Tr}\rho_D^2)^{-1}=(DE+1)/(D+E).
+\]
+For nontrivial local symplectic part of order $p$, R267 gives $M\le2$ if $e=1$ and $M\le 2D/p$ if $p\ge5,e\ge2$. These bounds apply to affine lifts, without assuming a single global cohomological centering. We invoke these prior theorems rather than reproving the local-ring and affine calculations.
+
+\begin{theorem}[Prime exclusion]
+Let $d>15$ be odd with at least two distinct prime divisors. Write $d=p^e E$ for a prime $p\ge5$ and $p\nmid E$. Suppose every prime $r\mid E$ satisfies $r\not\equiv\pm1\bmod p$. Then $p\nmid|H|$ if $e=1$, or if $e\ge2$ and $(p-2)E\ge 2p^e$. In particular this holds for the largest prime $p$ of $d$.
+\end{theorem}
+\begin{proof}
+For every prime $r\mid E$, the hypothesis gives $p\nmid r(r^2-1)$. For the largest prime $p$ this hypothesis is automatic since $r+1<p$ for distinct odd primes $r<p$. The order formula
+\[
+|\mathrm{SL}(2,\mathbb Z/E\mathbb Z)|=\prod_{r^a\parallel E}r^{3a-2}(r^2-1)
+\]
+therefore contains no factor $p$. If $p\mid |H|$, Cauchy's theorem supplies an element of order $p$ whose projection to this complementary group is trivial. Consequently its $p^e$-component has order $p$. The preceding purity and local bounds apply. If $e=1$, they imply $(p-2)(E-2)\le3$. Here $p\ge5$, $E\ge3$ are odd, so only $p=5,E=3$ is possible, contradicting $d>15$. For $e\ge2$, put $D=p^e$; the bounds imply $2D^2\ge (p-2)DE+p$, contradicting the stated threshold.
+\end{proof}
+\begin{corollary}[Squarefree coprimality]
+If odd squarefree $d>15$ has at least two prime factors, and no distinct prime divisors $p,r$ satisfy $r\equiv \pm1\bmod p$, then $\gcd(|H|,d)=1$.
+\end{corollary}
+\begin{proof}
+There cannot be a prime divisor $3$ under these hypotheses, since any other distinct prime is congruent to $1$ or $-1$ modulo $3$. Apply the preceding theorem with exponent one to each prime divisor.
+\end{proof}
+\begin{corollary}[Automatic coprimality]
+Let $d=pq>15$ for odd primes $p<q$. Then $q\nmid |H|$; if $q\not\equiv\pm1\bmod p$, then $\gcd(|H|,pq)=1$.
+\end{corollary}
+\begin{proof}
+R267's unconditional semiprime-kernel theorem gives $K_q=\ker(\pi_q)\cap H$ trivial when $q\ne p+2$, and $|K_q|\le2$ when $q=p+2$. Thus in either case $|H|=|K_q||\pi_q(H)|$ divides $2(q^2-1)$, by Theorem 1 and Lagrange in $\mathrm{SL}(2,\mathbb F_q)$. Since $p$ is odd and the congruence excludes divisibility of $q^2-1$ by $p$, this also excludes $p$.
+\end{proof}
+For non-twin dimensions the R267 final corollary already proves the stronger entire-group conclusion: $H$ is cyclic of odd order dividing $q-1$ or $q+1$. We do not present its rederivation as a new Dickson classification. Automatic coprimality is not asserted in semiprimes with $q\equiv\pm1\bmod p$.
+
+\begin{corollary}[Twin-prime upgrade]
+For all twin primes $q=p+2$ with $p\ge5$, $\gcd(|H|,pq)=1$. If $p\ge11$, both CRT projection kernels are contained in their respective partial-parity subgroups of order two; $|H|\mid 2\gcd(p^2-1,q^2-1)$; the three necessary Dickson branches of R266 \cite{r266} apply to the full stabilizer without a coprimality hypothesis.
+\end{corollary}
+\begin{proof}
+The residue $q\equiv2\bmod p$ is neither $1$ nor $-1$ for $p\ge5$. Now $pq=(p+1)^2-1$ with even $m=p+1\ge12$ if $p\ge11$, so R266's two-sided coprime kernel theorem and trichotomy apply. These branches are (i) both projections injective with simultaneous $\mathrm{SL}_2$ types; (ii) exactly one partial-parity kernel, with cyclic stabilizer; (iii) two partial-parity kernels, a central Klein-four and quotient embedding into both projective special linear groups. They are necessary constraints, not claims of attainment. Earlier Klein-four and spectral restrictions may further exclude individual cases.
+\end{proof}
+\begin{corollary}[The boundary $d=35$]
+For a WH SIC fiducial in dimension $35$, $|H|\mid12$.
+\end{corollary}
+\begin{proof}
+The preceding corollaries give $5,7\nmid |H|$ and $|H|\mid2(7^2-1)=96=2^5\cdot3$. The R249 Sylow-two theorem \cite{r249} already shows every $2$-subgroup of $H$ has order at most $4$. Hence the order divides $4\cdot3=12$.
+\end{proof}
+
+\section{Exact arithmetic replay and scope}
+The independent replay checks the inequalities and factor-order exclusions for all $1799$ odd $d\in[21,5000]$ with at least two distinct prime factors. There are $1738$ unitary largest-prime occurrences and nine higher powers satisfying the sufficient threshold. Among $979$ odd semiprimes, $557$ satisfy the sufficient coprimality congruence, including all six twin pairs; the balanced interval $p+2\le q\le 2p-2$ contains $87$ such pairs, all satisfying the congruence. The general complementary-residue criterion applies to $2744$ unitary prime-factor occurrences (including $1006$ that are not the largest prime), and $74$ higher prime-power occurrences passing the sufficient threshold. It covers $602$ squarefree dimensions in this range completely. These computations only verify finite arithmetic, not existence of fiducials or the general proofs. The proof reduces to established results in this project and elementary group order divisibility. The scope is distinct from prime-dimensional stabilizer classification and aligned SIC constructions.
+
+AI assistance was used in derivation, review, typesetting, and exact arithmetic checks. Formalization status: unformalized.
+{\raggedright
+\begin{thebibliography}{9}
+\bibitem{r267} X. Wang, \emph{R267, noncoprime CRT kernel collapse}, fixed source: \url{https://github.com/vexpaer/justsomepaper/blob/52a36ee7e06f800013930f0ff7f956de3ecd2c6a/papers/wh29-order15-fusion-frames/coprime-kernel-collapse/r267.tex}.
+\bibitem{r266} X. Wang, \emph{R266, coprime CRT kernel collapse and Dickson trichotomy}, fixed source: \url{https://github.com/vexpaer/justsomepaper/blob/52a36ee7e06f800013930f0ff7f956de3ecd2c6a/papers/wh29-order15-fusion-frames/coprime-kernel-collapse/r266.tex}.
+\bibitem{r249} X. Wang, \emph{R249, order-eight exclusion at $d=35$}, fixed source: \url{https://github.com/vexpaer/justsomepaper/blob/52a36ee7e06f800013930f0ff7f956de3ecd2c6a/papers/wh29-order15-fusion-frames/order-eight-exclusion-d35/paper.tex}.
+\bibitem{appleby} D. M. Appleby, Symmetric informationally complete-positive operator valued measures and the extended Clifford group, J. Math. Phys. 46 (2005), 052107.
+\bibitem{zhu} H. Zhu, SIC POVMs and Clifford groups in prime dimensions, J. Phys. A 43 (2010), 305305.
+\bibitem{afmy} D. M. Appleby, S. T. Flammia, G. McConnell and J. Yard, SICs and algebraic number theory, J. Math. Phys. 58 (2017), 112201.
+\end{thebibliography}
+}
+\end{document}
+

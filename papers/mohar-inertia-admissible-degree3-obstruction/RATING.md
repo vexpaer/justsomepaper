@@ -22,3 +22,8 @@ Gemini2 G2-01 original symmetrized LP is prior (Eriksson); independent full-supp
 ## December 25 R4 reassessment
 
 **Provisional P/62** (16 difficulty, 17 originality, 10 importance, 10 reach, 5 history attention, 4 methodology). For admissible Boolean polynomials with negative degree bound s, q≤s² for 5≤s≤14; q≤s²−1 for 15≤s≤19; q≤s²−2 for 20≤s≤23; q≤573 for s=24. Exact punctured Boolean identity and Lagrange budgets, 20 certificates and 1,466 checks. Finite range only; prior continuous relaxation credited; no general graph inertia exponent or Lean claim. Provisional P/62; independent proof and exact replay.
+
+
+## December 25 reassessment
+
+**Provisional A/68** (difficulty 18, originality 18, importance 10, reach 12, history_attention 5, method_innovation 5). For all sufficiently large integer negative-degree bounds s, admissible Boolean polynomials satisfy q<ceil(12s²/π²), asymptotic coefficient 1.216 versus prior continuous bound 25/9≈2.778. Rounded Chebyshev–Lobatto interpolation weights converge in ℓ¹, residual monotonicity and Boolean full-support degree identity exclude q; continuous symmetric relaxation is still feasible with top coefficient >1 at the same scale. No effective s threshold, general graph inertia bound, new graph exponent or Lean claim. Exact rational margin checks and independent mathematical proof audit pass.

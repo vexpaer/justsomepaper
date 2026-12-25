@@ -21,3 +21,10 @@ Prior work: arXiv:2609.06319v1, Section 4 (September 2026), reports a (32,12)-ad
 For admissible Boolean polynomials with negative degree bound s, q≤s² for 5≤s≤14; q≤s²−1 for 15≤s≤19; q≤s²−2 for 20≤s≤23; q≤573 for s=24. Exact punctured Boolean identity and Lagrange budgets, 20 certificates and 1,466 checks. Finite range only; prior continuous relaxation credited; no general graph inertia exponent or Lean claim.
 
 [PDF](degree5-through-24-obstruction/paper.pdf) · [TeX](degree5-through-24-obstruction/paper.tex) · [Verifier](degree5-through-24-obstruction/verify.py) · [Audit](degree5-through-24-obstruction/PRIORITY.md)
+
+
+## Asymptotic Boolean obstruction
+
+For all sufficiently large integer negative-degree bounds s, admissible Boolean polynomials satisfy q<ceil(12s²/π²), asymptotic coefficient 1.216 versus prior continuous bound 25/9≈2.778. Rounded Chebyshev–Lobatto interpolation weights converge in ℓ¹, residual monotonicity and Boolean full-support degree identity exclude q; continuous symmetric relaxation is still feasible with top coefficient >1 at the same scale. No effective s threshold, general graph inertia bound, new graph exponent or Lean claim. Exact rational margin checks and independent mathematical proof audit pass.
+
+[PDF](asymptotic-boolean-obstruction/paper.pdf) · [TeX](asymptotic-boolean-obstruction/paper.tex) · [Verification files](asymptotic-boolean-obstruction/)

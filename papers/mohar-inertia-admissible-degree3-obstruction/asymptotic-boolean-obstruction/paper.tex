@@ -1,0 +1,140 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={Ximing Wang},pdftitle={An asymptotic Boolean obstruction for admissible polynomials}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{An asymptotic Boolean obstruction for admissible polynomials}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We exclude admissible Boolean polynomials in the NEPS construction for Mohar's inertia problem whenever $q\ge\lceil 12s^2/\pi^2\rceil$ for all sufficiently large negative-degree bounds $s$. This improves the continuous Chebyshev--Markov upper bound in this restricted Boolean class. Our method combines rounded Chebyshev--Lobatto interpolation with a degree obstruction. The general graph inertia problem remains open.
+\end{abstract}
+\section{Statement and interpolation}
+Write $x_T=\prod_{i\in T}x_i$. Following \cite{elphick}, call $P=\sum_{T\subseteq[q]} c_Tx_T$ admissible with negative-degree bound $s$ when
+\[
+P(\{0,1\}^q)\subseteq\{0,1\},\quad P(\mathbf1)=0,\quad
+c_{[q]}>0,\quad c_T\ge0\ (|T|>s).
+\]
+Each $c_T$ is integral by Boolean-lattice M\"obius inversion.
+\begin{theorem}
+For all sufficiently large positive integers $s$, no admissible polynomial with negative-degree bound $s$ exists in dimension $q\ge\lceil12s^2/\pi^2\rceil$.
+\end{theorem}
+It suffices to exclude $q_s=\lceil12s^2/\pi^2\rceil$. Fixing one coordinate to one preserves admissibility when the new dimension exceeds $s$: the leading coefficient becomes $c_{[q]}+c_{[q]\setminus\{i\}}\ge1$, while coefficients above degree $s$ remain nonnegative.
+
+Let $H_t=\sum_{|T|=t}c_T$, and let $a_j$ be the average on the layer of weight $j$. Then
+\[
+a_j=\sum_{t=0}^q H_t\frac{\binom jt}{\binom qt},\qquad
+0\le a_j\le1,\qquad a_q=0
+\]
+with $\binom jt=0$ if $j<t$. For $s+1$ distinct integer nodes $J\subset\{0,\ldots,q-1\}$ write
+\[
+w_j=\prod_{l\in J\setminus\{j\}}\frac{q-l}{j-l},\qquad
+r_t=1-\sum_{j\in J}w_j\frac{\binom jt}{\binom qt},\qquad
+B=-1-\sum_{w_j<0}w_j.
+\]
+Lagrange interpolation gives $r_t=0$ for $t\le s$, $r_q=1$, and $\sum_jw_j=1$. Hence
+\begin{equation}\label{budget}
+H_q+\sum_{t=s+1}^{q-1}r_t H_t=-\sum_j w_j a_j\le1+B,\qquad
+B=\frac{\sum_j|w_j|-3}{2}.
+\end{equation}
+
+\begin{lemma}\label{mono}
+For any such integer nodes the residuals $r_t$ are nondecreasing.
+\end{lemma}
+\begin{proof}
+For $t<q$,
+\[
+r_{t+1}-r_t=
+\frac{\prod_{l\in J}(q-l)}{(q-t)\binom qt}
+\sum_{j\in J}\frac{\binom jt}{\prod_{l\in J\setminus\{j\}}(j-l)}.
+\]
+The last sum is an order-$s$ divided difference of $F(j)=\binom jt$. On a consecutive block starting at $a$ it equals $\Delta^s F(a)/s!=\binom a{t-s}/s!$ if $t\ge s$, and zero otherwise. For nonconsecutive nodes, insert a missing integer $k$ strictly between the extremes $a,b$. Writing $D_x$ for the order-$s$ divided difference omitting $x$ from the resulting $s+2$ nodes, the elementary divided-difference recurrence gives
+\[
+D_k=\frac{k-a}{b-a}D_b+\frac{b-k}{b-a}D_a.
+\]
+Both terms have smaller span. Induction gives nonnegativity.
+\end{proof}
+If $B<0$, \eqref{budget} immediately contradicts $H_q\ge1$. If $0\le B<1$, it forces $H_q=1$. Set $X=x_{[q]}$ and $Q=P-X$. In the Boolean ring $Q^2-Q=2X$, since $Q$ agrees with $P$ except at the all-ones point where $Q=-1$. Thus $2\deg Q\ge q$. Therefore, when $\lceil q/2\rceil>s$, it suffices to find
+\begin{equation}\label{target}
+B<1,\qquad r_{\lceil q/2\rceil}>B.
+\end{equation}
+By monotonicity and \eqref{budget}, all nonleading monomials of degree at least $\lceil q/2\rceil$ would then be absent, wrongly giving $2\deg Q<q$.
+
+\section{Rounded Chebyshev--Lobatto weights}
+Set $q=q_s$, $N=q-1$, and
+\[
+x_{k,s}=N\sin^2\frac{k\pi}{2s},\quad
+d_{k,s}=\left\lfloor x_{k,s}+\frac12\right\rfloor,\quad
+j_{k,s}=N-d_{k,s}\quad (0\le k\le s).
+\]
+Put $c=12/\pi^2>1$. Since $N/s^2\to c$, the minimum consecutive gap of $x_{k,s}$ is $N\sin^2(\pi/(2s))\to3$, so rounded nodes are distinct eventually. For fixed $k$, $x_{k,s}\to3k^2$ and $d_{k,s}=3k^2$ eventually.
+
+Let $w_{k,s}$ be the weight at $q$ for $j_{k,s}$, and $w^*_{k,s}$ the weight for its unrounded version $N-x_{k,s}$. By affine rescaling the latter are weights at $z_s=1+2/N=\cosh\eta_s$ for the nodes $\cos(k\pi/s)$. Let $\delta_k=1$ except at $k=0,s$, where $\delta_k=1/2$. The nodal polynomial is proportional to $(z^2-1)U_{s-1}(z)$, whose derivative at node $k$ equals $s(-1)^k/\delta_k$. Thus
+\[
+w^*_{k,s}=(-1)^k\delta_k
+\frac{\sinh\eta_s\,\sinh(s\eta_s)}
+{s(\cosh\eta_s-\cos(k\pi/s))}.
+\]
+Here $s\eta_s\to a=\pi/\sqrt3$, and for fixed $k$,
+\begin{equation}\label{weightslim}
+w^*_{0,s}\to W_0=\frac{\sinh a}{a},\qquad
+w^*_{k,s}\to W_k=(-1)^k\frac{2W_0}{1+3k^2}\quad(k\ge1).
+\end{equation}
+The absolute sum of the unrounded weights equals $T_s(z_s)=\cosh(s\eta_s)$ by interpolation of $T_s$, because their signs match $T_s(\cos(k\pi/s))=(-1)^k$.
+
+We show rounding changes the weights by $o(1)$ in absolute sum. Suppress the index $s$. The absolute weight ratio is
+\[
+\left|\frac{w_k}{w_k^*}\right|=
+\prod_{l\ne k}\frac{1+d_l}{1+x_l}
+\frac{|x_l-x_k|}{|d_l-d_k|}.
+\]
+Since $N/s^2\ge1$ eventually and $\sin(\pi u/2)\ge u$ on $[0,1]$, we have $x_l\ge l^2$. For $l\ne k$,
+\[
+|x_l-x_k|=N\left|\sin\frac{\pi(l+k)}{2s}
+ \sin\frac{\pi(l-k)}{2s}\right|
+\ge |l-k|\min(l+k,2s-l-k)\ge|l-k|^2 .
+\]
+Moreover the minimum gap is eventually at least $5/2$. Since $|d_l-x_l|\le1/2$, the absolute logarithms of numerator factors are bounded by $1/(1+l^2)$ and those of denominator factors by $2/|l-k|^2$. The latter bound follows from the minimum gap and $||d_l-d_k|-|x_l-x_k||\le1$. The logarithmic sum is uniformly bounded. For fixed $k$, every individual term tends to zero, and these summable bounds imply that the sum tends to zero. Rounding preserves the node order, so the weights retain their signs. Thus $w_{k,s}/w^*_{k,s}\to1$ for fixed $k$ and this ratio is uniformly bounded.
+
+The explicit unrounded formula also gives $|w^*_{k,s}|\le C/(1+k^2)$ for all sufficiently large $s$: its numerator divided by $s$ is $O(s^{-2})$, while the denominator is $2/N+2\sin^2(k\pi/(2s))\ge C'(1+k^2)/s^2$, with $C'>0$. Extending weights by zero for $k>s$, dominated convergence gives
+\[
+\sum_{k=0}^s|w_{k,s}-w^*_{k,s}|\to0,\quad
+\sum_{k=0}^s|w_{k,s}|\to\cosh a,\quad B\to B_\infty=\frac{\cosh a-3}{2}.
+\]
+
+\section{The half-degree residual}
+Let $t=\lceil q/2\rceil$. For fixed $k$, since $d_{k,s}=3k^2$ eventually,
+\[
+\frac{\binom{j_{k,s}}t}{\binom qt}
+=\prod_{\ell=0}^{d_{k,s}}\frac{q-t-\ell}{q-\ell}
+\to 2^{-(3k^2+1)}.
+\]
+The identity applies when $j_{k,s}\ge t$, and the ratio always belongs to $[0,1]$. Dominated convergence yields
+\[
+r_t\to r_\infty=1-\sum_{k=0}^{\infty}W_k2^{-(3k^2+1)}.
+\]
+Because $9/5<a<11/6$ (using $78/25<\pi<22/7$ and $12/7<\sqrt3<26/15$), elementary Taylor bounds give
+\[
+\frac{\sinh a}{a}<\frac{17}{10},\qquad 3<\cosh a<\frac{13}{4}.
+\]
+For the upper estimates, sum terms $n=0,\ldots,6$ of $\sum(11/6)^{2n}/(2n+r)!$, with $r=1$ and $0$ respectively, and bound the tail by $40/39$ times term $n=7$. Consecutive term ratios there are smaller than $1/40$; the accompanying rational checker confirms both inequalities. For the lower estimate use $1+(9/5)^2/2+(9/5)^4/24>3$. Thus $0<B_\infty<1/8$. Dropping the negative odd-$k$ contributions,
+\[
+\sum_k W_k2^{-(3k^2+1)}
+\le\frac{W_0}{2}+2W_0\sum_{k\ge2}2^{-(3k^2+1)}
+<\frac{17}{20}+\frac{17}{5\cdot4096}.
+\]
+The tail bound follows from the first term $2^{-13}$ and consecutive ratios at most $2^{-15}$. It follows that $r_\infty>1/8>B_\infty$, with strict rational margin. This proves \eqref{target} for all sufficiently large $s$, and hence the theorem.
+
+\section{Scope and distinction from the continuous law}
+Eriksson \cite{eriksson} identifies the exact extremum of the continuous symmetric layer relaxation via a discrete Chebyshev--Markov law and derives the bound $q<1+(25/9)s^2$. We do not claim originality for that law. At our chosen $q_s$, let $p(j)=T_s(2j/N-1)$, take $a_j=(1-p(j))/2$ for $j<q$, and set $a_q=0$. The polynomial $(1-p(j))/2$ has degree at most $s$ and can be expressed in the binomial basis through degree $s$. Correcting only its value at $q$ adds the full basis term with coefficient $H_q=(p(q)-1)/2$. All intermediate $H_t$ with $s<t<q$ therefore vanish and this is feasible for the continuous layer relaxation. Since $p(q)\to\cosh a>3$, its top coefficient is eventually larger than one. Our new obstruction therefore uses the Boolean degree identity essentially, not simply a stronger optimization of the continuous relaxation.
+
+This is an upper bound for a restricted polynomial class, not a sharp constant, not a new graph construction, and not an answer to general graph inertia Problem 4.1 in \cite{elphick}. No effective threshold in $s$ is claimed. Research and manuscript preparation were AI-assisted. No Lean formalization or external acceptance is claimed.
+\begin{thebibliography}{9}
+\bibitem{elphick} C. Elphick, H. Kumar, S. Pragada and T. J. Spier, \emph{Resolution of a problem of Mohar on non-positive inertia}, arXiv:2609.06319v1 (2026).
+\bibitem{eriksson} L. Eriksson, \emph{Surpassing the 7/3 exponent in Mohar's non-positive inertia problem: Non-Singular Omega(k$^{5/2}$) NEPS graphs, clique-splitting compression, and the discrete Chebyshev--Markov law}, AIRR ARR-2026-28S3JEY7CG9T0TQX, v1 (2026), working preprint.
+\end{thebibliography}
+\end{document}
+

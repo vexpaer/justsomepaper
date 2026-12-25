@@ -20,8 +20,8 @@
   "counts": {
     "O": 3,
     "E": 34,
-    "A": 43,
-    "P": 174,
+    "A": 44,
+    "P": 173,
     "D": 56,
     "T": 11,
     "Pending": 13
@@ -141,21 +141,21 @@
       ]
     },
     "papers/mohar-inertia-admissible-degree3-obstruction": {
-      "grade": "P",
+      "grade": "A",
       "assessment": "provisional",
-      "total": 62,
+      "total": 68,
       "dimensions": {
-        "difficulty": 16,
-        "originality": 17,
+        "difficulty": 18,
+        "originality": 18,
         "importance": 10,
-        "reach": 10,
+        "reach": 12,
         "history_attention": 5,
-        "method_innovation": 4
+        "method_innovation": 5
       },
-      "basis": "Gemini2 G2-01 original symmetrized LP is prior (Eriksson); independent full-support Boolean ring coefficient and exact layer-integrality budget exclude q≥10 for admissible polynomials with negative degree ≤3, a strengthening beyond prior continuous exclusion q≥13. Three exact human integer cases and 23,958 checks plus 100 Boolean transforms. Not an improvement of exponent 8/3 or general graph Problem 4.1. No Lean; priority provisional. Gemini2 R2 original symmetry-restricted floating MILP remains HOLD; independently derived exact negative-degree-four bound q≤16. Five-node Lagrange certificate at q=17 bounds top integer coefficient and residual budget; full-support Boolean identity forces complementary high-degree support pair (7,10) or (8,9); 12 remaining high-layer profiles and 29,592 exact integer layer vectors have zero survivors. Restriction excludes every q≥17. Prior Eriksson continuous relaxation and earlier q≤9 credited. No improved graph exponent or general polynomial-bound proof, no Lean. Provisional P/55. For admissible Boolean polynomials with negative degree bound s, q≤s² for 5≤s≤14; q≤s²−1 for 15≤s≤19; q≤s²−2 for 20≤s≤23; q≤573 for s=24. Exact punctured Boolean identity and Lagrange budgets, 20 certificates and 1,466 checks. Finite range only; prior continuous relaxation credited; no general graph inertia exponent or Lean claim. Provisional P/62; independent proof and exact replay.",
+      "basis": "Gemini2 G2-01 original symmetrized LP is prior (Eriksson); independent full-support Boolean ring coefficient and exact layer-integrality budget exclude q≥10 for admissible polynomials with negative degree ≤3, a strengthening beyond prior continuous exclusion q≥13. Three exact human integer cases and 23,958 checks plus 100 Boolean transforms. Not an improvement of exponent 8/3 or general graph Problem 4.1. No Lean; priority provisional. Gemini2 R2 original symmetry-restricted floating MILP remains HOLD; independently derived exact negative-degree-four bound q≤16. Five-node Lagrange certificate at q=17 bounds top integer coefficient and residual budget; full-support Boolean identity forces complementary high-degree support pair (7,10) or (8,9); 12 remaining high-layer profiles and 29,592 exact integer layer vectors have zero survivors. Restriction excludes every q≥17. Prior Eriksson continuous relaxation and earlier q≤9 credited. No improved graph exponent or general polynomial-bound proof, no Lean. Provisional P/55. For admissible Boolean polynomials with negative degree bound s, q≤s² for 5≤s≤14; q≤s²−1 for 15≤s≤19; q≤s²−2 for 20≤s≤23; q≤573 for s=24. Exact punctured Boolean identity and Lagrange budgets, 20 certificates and 1,466 checks. Finite range only; prior continuous relaxation credited; no general graph inertia exponent or Lean claim. Provisional P/62; independent proof and exact replay. For all sufficiently large integer negative-degree bounds s, admissible Boolean polynomials satisfy q<ceil(12s²/π²), asymptotic coefficient 1.216 versus prior continuous bound 25/9≈2.778. Rounded Chebyshev–Lobatto interpolation weights converge in ℓ¹, residual monotonicity and Boolean full-support degree identity exclude q; continuous symmetric relaxation is still feasible with top coefficient >1 at the same scale. No effective s threshold, general graph inertia bound, new graph exponent or Lean claim. Exact rational margin checks and independent mathematical proof audit pass. Provisional A/68.",
       "assessment_date": "2026-12-25",
       "gate_checks": {
-        "A": false,
+        "A": true,
         "E": false,
         "O": false
       },
@@ -176,7 +176,12 @@
         "papers/mohar-inertia-admissible-degree3-obstruction/degree5-through-24-obstruction/verification.log",
         "papers/mohar-inertia-admissible-degree3-obstruction/degree5-through-24-obstruction/exact-values.json",
         "papers/mohar-inertia-admissible-degree3-obstruction/degree5-through-24-obstruction/PRIORITY.md",
-        "papers/mohar-inertia-admissible-degree3-obstruction/degree5-through-24-obstruction/README.md"
+        "papers/mohar-inertia-admissible-degree3-obstruction/degree5-through-24-obstruction/README.md",
+        "papers/mohar-inertia-admissible-degree3-obstruction/asymptotic-boolean-obstruction/paper.tex",
+        "papers/mohar-inertia-admissible-degree3-obstruction/asymptotic-boolean-obstruction/paper.pdf",
+        "papers/mohar-inertia-admissible-degree3-obstruction/asymptotic-boolean-obstruction/asymptotic-verify.py",
+        "papers/mohar-inertia-admissible-degree3-obstruction/asymptotic-boolean-obstruction/verification.log",
+        "papers/mohar-inertia-admissible-degree3-obstruction/asymptotic-boolean-obstruction/README.md"
       ]
     },
     "papers/montaldi-tokieda-complete-classification": {

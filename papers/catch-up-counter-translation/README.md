@@ -13,3 +13,10 @@ Reproduce: `g++ -O3 -std=c++17 verify.cpp -o verify && ./verify`. The verifier e
 This is a mathematical subcase/method result, not a full first solution. The four-counter case is credited to prior work. See PRIORITY.md for distinctions from prior score-shift invariance and geometric pair-family results.
 
 A separate absolute-score minimax, [verify_independent.cpp](verify_independent.cpp), uses fixed first-player payoffs and explicit forced-sweep termination rather than the deficit/slope recurrence. Run `g++ -O3 -std=c++17 verify_independent.cpp -o verify_independent && ./verify_independent`. It independently checks lengths 4 through 16 at both the threshold and threshold+1: [26 exact comparisons and 7,051,470 memoized states passed](verify_independent.log).
+
+
+## Exact linear-threshold margins
+
+Priority correction: Cairn Commons C-154 (Dec 12) already proves the long-translation parity-compatible draw range, including the previous v20 length 8/12/16 draws; not new priority. New scoped result: for 2m consecutive counters and r≥m+1, the exact physical signed margin is m−r at a≥r+m−1 (linear sufficient shift, sharp uniformly at m=2). At a≥2m, 0≤r≤m and m−r odd, |M|=1; M=−1 on r=m−1 for m≥2. Both physical turn legality and fixed-seat strategy checked, >5.5 million transitions plus independent minimax cases. Original a=1 tied-start conjecture and general middle sign open; no Lean.
+
+[PDF](linear-threshold-exact-margins/paper.pdf) · [TeX](linear-threshold-exact-margins/paper.tex) · [Verification files](linear-threshold-exact-margins/)

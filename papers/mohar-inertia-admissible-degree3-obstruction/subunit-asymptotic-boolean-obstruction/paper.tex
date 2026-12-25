@@ -1,0 +1,189 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={Ximing Wang},pdftitle={A subunit asymptotic coefficient for admissible Boolean polynomials}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{A subunit asymptotic coefficient for admissible Boolean polynomials}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 26, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the admissible Boolean polynomials used in the NEPS construction of Elphick--Kumar--Pragada--Spier, let $q$ be the dimension and $s$ bound the degree of negative coefficients. We prove that, for all sufficiently large $s$, $q<\lceil 148s^2/(15\pi^2)\rceil$. The coefficient $148/(15\pi^2)=0.999702\ldots$ is strictly below one, improving the previous coefficient $12/\pi^2$ from our earlier note. We combine rounded Chebyshev--Lobatto interpolation with a punctured Boolean identity, and verify the limiting budget inequalities by exact outward-rounded rational arithmetic. This is not a resolution of the general graph inertia problem.
+\end{abstract}
+\section{Admissible polynomials and the budget}
+Write $x_T=\prod_{i\in T}x_i$. Following \cite{elphick}, a multilinear polynomial $P=\sum_{T\subseteq[q]}c_Tx_T$ is admissible with negative-degree bound $s$ if
+\[
+P(\{0,1\}^q)\subseteq\{0,1\},\quad P(\mathbf1)=0,\quad
+c_{[q]}>0,\quad c_T\ge0\quad(|T|>s).
+\]
+All coefficients are integers by Boolean-lattice M\"obius inversion.
+\begin{theorem}\label{main}
+For all sufficiently large positive integers $s$, there is no admissible polynomial with negative-degree bound $s$ in dimension $q\ge \lceil 148s^2/(15\pi^2)\rceil$.
+\end{theorem}
+It suffices to exclude the first dimension $q_s=\lceil148s^2/(15\pi^2)\rceil$. Fixing a variable to one preserves admissibility whenever the remaining dimension exceeds $s$: the new leading coefficient is the sum of the previous leading coefficient and a nonnegative one, and every new coefficient above degree $s$ is nonnegative.
+
+Let $H_t=\sum_{|T|=t}c_T$ and let $a_j$ denote the average of $P$ over weight-$j$ Boolean vectors. Then
+\[
+a_j=\sum_{t=0}^q H_t\frac{\binom jt}{\binom qt},\quad 0\le a_j\le1,\quad a_q=0,
+\]
+with the convention $\binom jt=0$ when $t>j$. For $s+1$ distinct integer nodes $J\subset[0,q-1]$, define
+\[
+w_j=\prod_{l\in J\setminus\{j\}}\frac{q-l}{j-l},\quad
+r_t=1-\sum_{j\in J}w_j\frac{\binom jt}{\binom qt},\quad
+B=-1-\sum_{w_j<0}w_j.
+\]
+Lagrange interpolation gives $r_t=0$ for $t\le s$, $r_q=1$, and $\sum_jw_j=1$. Substitution yields
+\begin{equation}\label{budget}
+H_q+\sum_{t=s+1}^{q-1}r_tH_t=-\sum_jw_ja_j\le1+B.
+\end{equation}
+The residuals are nondecreasing. Indeed,
+\[
+r_{t+1}-r_t=\frac{\prod_{l\in J}(q-l)}{(q-t)\binom qt}
+\sum_{j\in J}\frac{\binom jt}{\prod_{l\ne j}(j-l)}\qquad(0\le t<q).
+\]
+The sum is a divided difference of order $s$ of $j\mapsto \binom jt$. On consecutive nodes starting at $a$, this is $\binom a{t-s}/s!\ge0$ for $t\ge s$, and zero for $t<s$. For nonconsecutive nodes, insert a missing integer $k$ between the extreme nodes $a,b$. If $D_x$ denotes the divided difference of order $s$ obtained by omitting $x$ from the resulting $s+2$ nodes, then $D_k=((k-a)D_b+(b-k)D_a)/(b-a)$. Both right-hand differences have smaller span. Induction proves nonnegativity for arbitrary integer nodes.
+
+\section{Punctured Boolean obstruction}
+If $B<0$, \eqref{budget} already contradicts $H_q\ge1$. Suppose $0\le B<1$. Then $H_q=1$ and the remaining high-degree budget is at most $B$.
+
+Let $X=x_{[q]}$ and $Q=P-X$. In the Boolean ring (where $x_i^2=x_i$) we have
+\[
+Q^2-Q=2X
+\]
+because $Q=P$ except at the all-ones point where $Q=-1$. Suppose all nonleading degrees $\ge D_0$ vanish and $q-D_0>s$. Every pair of monomials of $Q$ whose union covers $[q]$ then has both degrees above $s$. Their coefficients are nonnegative integers. As $Q$ has no full monomial, extracting the full coefficient in $Q^2-Q$ shows there is exactly one unordered covering pair $U,V$, with coefficients one. Write $i=|U|\le j=|V|$, so $i+j\ge q$ and $i,j<D_0$. In particular $r_i+r_j\le B$.
+
+Write $Q=x_U+x_V+L$. Fix all coordinates of $U$ to one, leaving $m=q-i$ coordinates. The monomial $x_V$ becomes the full monomial $Y$ on these remaining coordinates, even if $U,V$ overlap. Define $f=-L|_{x_U=\mathbf1}$. At a proper support of the remaining coordinates, $Q=P\in\{0,1\}$ and $x_U+x_V=1$, so $f\in\{0,1\}$. At the all-ones point we instead have $Q=-1$ and $x_U+x_V=2$, so $f=3$. Therefore
+\[
+f^2-f=6Y,\qquad 2\deg L\ge 2\deg f\ge m.
+\]
+If $\lceil m/2\rceil>s$, there must be a remaining coefficient of $L$ with degree at least $\lceil m/2\rceil$. It is a positive integer and consumes at least $r_{\lceil m/2\rceil}$ of the residual budget, by monotonicity. We conclude
+\begin{equation}\label{triple}
+r_i+r_j+r_{\lceil(q-i)/2\rceil}\le B.
+\end{equation}
+This is the punctured-cube step proved in our earlier note \cite{wang}.
+
+\section{Rounded Chebyshev interpolation and limiting weights}
+Set $\alpha=37/15$, $c=4\alpha/\pi^2$, $q=q_s$, $N=q-1$, and
+\[
+x_{k,s}=N\sin^2\frac{k\pi}{2s}\qquad(0\le k\le s).
+\]
+Define integer distances $d_{1,s}=3$ and $d_{k,s}=\lfloor x_{k,s}+1/2\rfloor$ for $k\ne1$. Our interpolation nodes are $j_{k,s}=N-d_{k,s}$. Their order is strictly decreasing for all sufficiently large $s$: the minimum consecutive gap of the unrounded distances is $N\sin^2(\pi/(2s))\to\alpha>2$, while the forced first distance eventually lies strictly between $0$ and the second rounded distance, which tends to $10$.
+
+For each fixed $k$, the unrounded distance tends to $\alpha k^2$. There are no half-integer ties since the denominator of $\alpha$ is odd. Thus $d_{k,s}$ is eventually equal to the integer
+\[
+d_k=\begin{cases}3 & k=1,\\
+\lfloor(37k^2+7)/15\rfloor & k\ne1.
+\end{cases}
+\]
+Write $\varepsilon_k=d_k-\alpha k^2$. Then $|\varepsilon_k|\le8/15$, and $|\varepsilon_l-\varepsilon_k|\le1$, because $\varepsilon_1=8/15$ and all other errors have magnitude at most $7/15$.
+
+Let $w_{k,s}$ be the rounded interpolation weights at $q$, and $w^*_{k,s}$ the weights for the unrounded nodes. After affine rescaling the latter are weights for nodes $\cos(k\pi/s)$ at $z_s=1+2/N=\cosh\eta_s$. Using the nodal polynomial proportional to $(z^2-1)U_{s-1}(z)$, one obtains
+\[
+w^*_{k,s}=(-1)^k\delta_k
+\frac{\sinh\eta_s\,\sinh(s\eta_s)}
+{s(\cosh\eta_s-\cos(k\pi/s))},
+\]
+where $\delta_k=1/2$ for $k=0,s$, and $\delta_k=1$ otherwise. Here $s\eta_s\to a=\pi/\sqrt\alpha$. With $A=\sinh(a)/a$ we therefore have, for each fixed $k$,
+\[
+w^*_{0,s}\to A,\qquad
+w^*_{k,s}\to (-1)^k\frac{2A}{1+\alpha k^2}\quad(k\ge1).
+\]
+
+We justify convergence of the rounded weights, not just of the unrounded ones. Suppress $s$ temporarily. The positive ratio of the absolute weights is
+\[
+\frac{|w_k|}{|w^*_k|}
+=\prod_{l\ne k}\frac{1+d_l}{1+x_l}\frac{|x_l-x_k|}{|d_l-d_k|}.
+\]
+Since $N/s^2\to c>0$, there is a constant $b_0>0$ such that eventually $x_l\ge b_0l^2$ and
+\[
+|x_l-x_k|\ge b_0|l-k|\min(l+k,2s-l-k)\ge b_0|l-k|^2 .
+\]
+These follow from $\sin(\pi u/2)\ge u$ for $u\in[0,1]$ and the sine-squared difference formula. The minimum unrounded gap is eventually greater than $12/5$, while every rounding error has magnitude at most $3/5$, including the forced first distance. The absolute logarithms of the two factors in the ratio are therefore bounded respectively by $C/(1+l^2)$ and $C/|l-k|^2$ for a fixed constant $C$. Summation gives a uniform bound on the logarithmic ratio, and for each fixed $k$, dominated convergence on the index $l$ gives its limit. Denote that limiting ratio by
+\[
+R_k=\prod_{\substack{l\ge0\\l\ne k}}\frac{1+d_l}{1+\alpha l^2}
+\frac{\alpha|l^2-k^2|}{|d_l-d_k|}.
+\]
+The explicit unrounded formula gives $|w^*_{k,s}|\le C'/(1+k^2)$ uniformly because its numerator divided by $s$ is $O(s^{-2})$ and the denominator is at least a positive constant times $(1+k^2)/s^2$. The bounded ratio transfers this bound to the rounded weights. Extending the weights by zero past $s$, we have convergence in absolute sum to $(-1)^ku_k$, where
+\[
+u_0=AR_0,\qquad u_k=\frac{2A}{1+\alpha k^2}R_k\quad(k\ge1).
+\]
+In particular
+\begin{equation}\label{limits}
+B\to B_\infty=\sum_{\substack{k\ge1\\k\ {\rm odd}}}u_k-1,\qquad
+r_{\lceil vq\rceil}\to \mathcal R(v)=1-\sum_{k\ge0}(-1)^ku_k(1-v)^{d_k+1}\quad(0<v<1).
+\end{equation}
+The residual limit follows from dominated convergence using $0\le\binom{N-d_{k,s}}{\lceil vq\rceil}/\binom q{\lceil vq\rceil}\le1$ and the fixed-$k$ product limit $(1-v)^{d_k+1}$.
+
+\section{Rigorous rational bounds}
+We detail the estimates used to certify \eqref{limits}. For the infinite product $R_k$, the absolute logarithm of each numerator factor is at most $8/(37l^2)$ for $l\ge1$ (zero for $l=0$). For its denominator factor it is at most $15/(22|l^2-k^2|)$. Indeed, the changes in the distances are bounded by $8/15$ and the changes in their differences by one. The inequalities follow from $|\log(1+x)|\le |x|/(1-|x|)$ when $|x|<1$. Since $\sum_{l\ge1}l^{-2}<5/3$ and $\sum_{l\ne k}|l^2-k^2|^{-1}\le 2\sum_{l\ge1}l^{-2}$, this gives
+\[
+\log R_k\le \frac8{37}\frac53+\frac{15}{22}\frac{10}3<\frac83,\qquad R_k<15.
+\]
+The elementary exponential estimate $e^{8/3}<15$ is checked by rational Taylor bounds. Since $A<2$, we obtain $u_k<25/k^2$ for $k\ge1$.
+
+For $k>800$, a sharper estimate uses
+\[
+\sum_{l\ne k}\frac1{|l^2-k^2|}
+\le\frac{2H_k^{\rm harm}}k+\frac{2}{3k}
+\le\frac4{\sqrt k}+\frac1k
+<\frac4{28}+\frac1{800},
+\]
+where $H_k^{\rm harm}=\sum_{j=1}^k1/j\le2\sqrt k$. The first inequality bounds $0\le l\le2k$ by $1/(k|l-k|)$ and the rest by $4/(3l^2)$. Thus $\log R_k<1/2$, $R_k<2$, and $u_k<4/k^2$ for $k>800$. For even $K=800$, convexity of $x^{-2}$ gives $\sum_{k>K,\ k\ {\rm odd}} k^{-2}\le1/(2K)$ by integration over the adjacent intervals of length two.
+
+To bound the first $K+1$ weights, truncate $R_k$ after $M=1600=2K$. Denote the finite product by $R_{k,M}$. For $k\le K$ and $l>M$, the logarithmic bounds above and $|l^2-k^2|\ge3l^2/4$ show
+\[
+\left|\log\frac{R_k}{R_{k,M}}\right|
+\le\sum_{l>M}\left(\frac8{37}+\frac{10}{11}\right)\frac1{l^2}
+<\frac2M.
+\]
+Consequently
+\[
+(1-2/M)R_{k,M}\le R_k\le (1-2/M)^{-1}R_{k,M}.
+\]
+Here we used $e^{-x}\ge1-x$ and $e^x\le(1-x)^{-1}$ for $0\le x<1$.
+
+For completeness, the rational interval $200029/100000<a<200031/100000$ follows by squaring from $31415926/10^7<\pi<31415927/10^7$; the accompanying checker derives these bounds via Machin's formula and alternating Taylor sums. Bounds $A_-,A_+$ for $A=\sinh(a)/a$ follow by summing terms $n=0,\ldots,6$ of $\sum_{n\ge0}a^{2n}/(2n+1)!$, and for the upper bound adding $40/39$ times the $n=7$ term evaluated at the upper endpoint. The remaining ratios are less than $1/40$.
+
+All finite products are enclosed by rational intervals with denominator $10^{15}$: each multiplication by a positive rational factor rounds the lower endpoint down and upper endpoint up. Using the preceding tail factor and $A_-,A_+$ gives lower and upper weight bounds $L_k\le u_k\le U_k$. No floating-point arithmetic enters any comparison. Define the explicit rational bounds
+\[
+B_+=\sum_{\substack{1\le k\le K\\ k\ {\rm odd}}}U_k-1+\frac4{2K},
+\]
+\[
+R_-(v)=1-\sum_{\substack{0\le k\le6\\k\ {\rm even}}}U_k(1-v)^{d_k+1}
++\sum_{\substack{1\le k\le6\\k\ {\rm odd}}}L_k(1-v)^{d_k+1}
+-\frac{25(1-v)^{d_7+1}}{49v}.
+\]
+Then $B_\infty\le B_+$ and $\mathcal R(v)\ge R_-(v)$. The last error term bounds all remaining weights using $u_k<25/k^2$ and the fact that the increasing integer distances satisfy $d_k\ge d_7+k-7$ for $k\ge7$.
+
+The exact rational checker verifies
+\begin{align}
+B_+ &<103/250,\qquad R_-(66/100)>103/250,\label{r66}\\
+R_-(i/1000)+R_-(\max(1-(i+1)/1000,i/1000))&\notag\\
++R_-((1-(i+1)/1000)/2)&>103/250
+\quad(340\le i<660).\label{grid}
+\end{align}
+There are $1,281,600$ outward interval product-factor updates and $320$ grid intervals. For orientation only, the computed upper bound $B_+$ is below $0.411314$, the lower bound $R_-(66/100)$ exceeds $0.428096$, and the minimum lower sum in \eqref{grid} exceeds $0.413425$. These displayed decimals are not used to justify the inequalities.
+
+\section{Completion of the proof}
+By \eqref{limits} and the finite set of strict inequalities \eqref{r66}--\eqref{grid}, the analogous bounds on $B$ and the finite residuals at ceiling-rounded degrees hold for all sufficiently large $s$. In particular all nonleading degrees at least $D_0=\lceil 0.66q\rceil$ vanish by \eqref{budget}. Since $q/s\to\infty$, the hypotheses on $s$ in the punctured argument hold and we obtain a covering pair of sizes $i\le j<D_0$, $i+j\ge q$ satisfying \eqref{triple}.
+
+Write $u=i/q$. Then $0.34<u<0.66$, and $j/q\ge\max(u,1-u)$. Choose the grid interval $[h/1000,(h+1)/1000]$ containing $u$. The integers $i$, $j$, and $\lceil(q-i)/2\rceil$ are respectively at least
+\[
+\left\lceil\frac{hq}{1000}\right\rceil,\qquad
+\left\lceil q\max\left(1-\frac{h+1}{1000},\frac h{1000}\right)\right\rceil,\qquad
+\left\lceil\frac{q(1-(h+1)/1000)}2\right\rceil .
+\]
+By monotonicity and \eqref{grid}, their residual sum is greater than $B$, contradicting \eqref{triple}. This proves Theorem~\ref{main}.
+
+\section{Scope}
+The coefficient $148/(15\pi^2)$ is strictly smaller than one by the same rational lower bound on $\pi$. The result improves our previously proved asymptotic coefficient $12/\pi^2$ \cite{wang}; it does not determine the sharp asymptotic constant and provides no effective threshold in $s$. Eriksson's discrete Chebyshev--Markov law \cite{eriksson} identifies the symmetric continuous relaxation, whose top coefficient can still exceed one at our scale: taking $p(j)=T_s(2j/(q-1)-1)$, set $a_j=(1-p(j))/2$ for $j<q$, $a_q=0$. This gives nonnegative high-degree coefficients (only the top is nonzero), with $H_q=(p(q)-1)/2\to(\cosh a-1)/2>1$. Thus the present obstruction is genuinely Boolean. Research and manuscript preparation were AI-assisted; no Lean formalization, external acceptance, or solution of the full graph inertia conjecture is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{elphick} C. Elphick, H. Kumar, S. Pragada and T. J. Spier, \emph{Resolution of a problem of Mohar on non-positive inertia}, arXiv:2609.06319v1 (2026).
+\bibitem{eriksson} L. Eriksson, \emph{Surpassing the 7/3 exponent in Mohar's non-positive inertia problem: Non-Singular Omega(k$^{5/2}$) NEPS graphs, clique-splitting compression, and the discrete Chebyshev--Markov law}, AIRR ARR-2026-28S3JEY7CG9T0TQX, v1 (2026), working preprint.
+\bibitem{wang} X. Wang, \emph{Punctured Boolean identities and negative-degree bounds for admissible polynomials} and \emph{An asymptotic Boolean obstruction for admissible polynomials}, JustSomePaper, commit bacaa4ab (2026).
+\end{thebibliography}
+\end{document}
+

@@ -28,3 +28,10 @@ For admissible Boolean polynomials with negative degree bound s, q≤s² for 5�
 For all sufficiently large integer negative-degree bounds s, admissible Boolean polynomials satisfy q<ceil(12s²/π²), asymptotic coefficient 1.216 versus prior continuous bound 25/9≈2.778. Rounded Chebyshev–Lobatto interpolation weights converge in ℓ¹, residual monotonicity and Boolean full-support degree identity exclude q; continuous symmetric relaxation is still feasible with top coefficient >1 at the same scale. No effective s threshold, general graph inertia bound, new graph exponent or Lean claim. Exact rational margin checks and independent mathematical proof audit pass.
 
 [PDF](asymptotic-boolean-obstruction/paper.pdf) · [TeX](asymptotic-boolean-obstruction/paper.tex) · [Verification files](asymptotic-boolean-obstruction/)
+
+
+## Subunit asymptotic Boolean obstruction
+
+Incoming R5 held (q≤47 for s=6 weaker than q≤36; finite use of earlier asymptotics not justified). Independent strengthened theorem excludes q≥ceil(148s²/(15π²)) for all sufficiently large s, coefficient 0.999702345<1 vs earlier 12/π²≈1.215854, a 17.8% improvement. Rounded Chebyshev interpolation with forced first distance, punctured Boolean identity and rigorous limiting interval bounds; 1,281,600 arithmetic factor updates and 320 strict inequalities independently replayed. Proof is specific to admissible Boolean polynomial NEPS construction, not general inertia Problem 4.1; no effective s threshold or Lean. Difficulty and originality +1 each for genuinely new subunit reduction (A/70).
+
+[PDF](subunit-asymptotic-boolean-obstruction/paper.pdf) · [TeX](subunit-asymptotic-boolean-obstruction/paper.tex) · [Verification](subunit-asymptotic-boolean-obstruction/)

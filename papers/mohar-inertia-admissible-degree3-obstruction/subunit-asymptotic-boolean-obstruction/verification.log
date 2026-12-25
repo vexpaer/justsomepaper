@@ -1,0 +1,6 @@
+Independent BigInt JS outward interval replay: K=800, M=1600, 1,281,600 positive rational product-factor updates; 320 grid inequalities, all exact comparisons passed. W0 interval rounded for display: [1.813712797,1.813732303]; B upper = 0.411313506...; r(.66) lower = 0.428096934...; minimum grid lower = 0.413425507... at h=499. Exact stdlib Python replay on attached cloud completed exit 0:
+PASS: Machin, squared endpoints, Taylor, coefficient and analytic tail bounds.
+PASS: 1281600 outward product-factor updates; 320 strict grid inequalities.
+B_plus < 0.411314; R_-(0.66) > 0.428096; min grid > 0.413425.
+All exact comparisons pass at threshold 103/250.
+The comparison is analytic in the sufficiently-large-s limit; no finite threshold or Lean proof is claimed.

@@ -153,3 +153,6 @@ The [new supplement](multidirection-tate-rank/paper.pdf) separates the residues 
 [Scoped supplement](explicit-multidirection-cutoff/PRIORITY.md): the classical pole/zero and valence bounds, and the prior multidirection character theorem, are credited. The new recursive analytic leading-order bounds give explicit multivariable sufficient height and finite Fourier truncation, not prescribed-modulus numerical arithmetic or a general conjecture repair.
 
 December 25: [Three-prime box torsion](three-prime-box-torsion/PRIORITY.md) credits the former line-only result and classical graph/simplicial cohomology. The new theorem is a broader model-specific sharp threshold and common-slope lift; no universal prime-power or arithmetic priority claim.
+
+December 25: [Prime-power two-prime torsion](two-prime-power-box-torsion/PRIORITY.md) distinguishes the classical two-laminar-family TU criterion from the model-specific sharp prime-power threshold and staircase realization of arbitrary Smith torsion. It improves the number of distinct primes from three to two when prime powers are allowed, preserving both former restricted thresholds. No exclusive priority, unrestricted-support or numerical transcendence claim.
+

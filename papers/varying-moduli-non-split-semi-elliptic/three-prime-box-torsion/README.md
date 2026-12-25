@@ -10,3 +10,6 @@ Ximing Wang, South China University of Technology. [PDF](paper.pdf) · [TeX](pap
 - Exact independent replay: seven mapping-cone/wedge cases, 27,810 CRT and lifted-support checks, 912 two-factor arbitrary-box selections.
 
 Run `python verify.py` (requires SymPy). No numerical Schanuel claim, no Lean, no exclusive priority.
+
+**Prime-power extension:** [Two-prime prime-power box torsion](../two-prime-power-box-torsion/README.md) proves the sharp threshold after allowing prime powers and realizes arbitrary torsion at a fixed pair of primes. The squarefree theorem above is unchanged.
+

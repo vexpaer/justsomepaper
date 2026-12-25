@@ -1,0 +1,89 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang},pdftitle={Squarefree reduction and dominant prime-power Clifford stabilizers of odd Weyl--Heisenberg SICs}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\emergencystretch=2em
+\title{Squarefree reduction and dominant prime-power Clifford stabilizers of odd Weyl--Heisenberg SICs}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the full projective unitary Clifford stabilizer $H$ of a rank-one cyclic Weyl--Heisenberg SIC fiducial in any odd dimension $d$, the established local top-congruence-layer obstruction implies that simultaneous reduction modulo all primes dividing $d$ is injective. Every prime $p\ge5$ dividing $d$ which divides no $q^2-1$ for other primes $q\mid d$ is absent from $|H|$, with no restriction on its exponent or relative size. Combining these observations with the larger-factor kernel theorem R269 strengthens its dominant-prime corollary to dominant prime powers: if $d=DP$, $P=p^e>D$, $p\ge5$, $\gcd(D,P)=1$, and the stated prime-divisibility restriction holds, then outside $P=D+2$ the full stabilizer is cyclic of odd order dividing $p-1$ or $p+1$. The exceptional kernel is contained in partial parity and $|H|\mid2(p^2-1)$. These full-group consequences are distinguished from prior local obstructions. No existence or general SIC classification, antiunitary statement, or Lean formalization is claimed.
+\end{abstract}
+\section{Established local obstruction}
+Throughout $d$ is odd, $D_v$ denotes the cyclic WH displacement on $\mathbb C^d$, and a fiducial $\psi$ satisfies $|\langle\psi,D_v\psi\rangle|^2=1/(d+1)$ for every nonzero $v\in(\Z/d)^2$. A nonidentity displacement cannot fix a fiducial ray, so the projective unitary stabilizer $H$ embeds in $\SL(2,\Z/d)$. Write $D_{(u,v)}=\tau^{uv}X^u Z^v$, $ZX=\omega_d XZ$, $\tau=\omega_d^{(d+1)/2}$, $\omega_d=e^{2\pi i/d}$. Use exact odd-dimensional Weyl phases \cite{appleby} and CRT phase-coordinate scalings as in R267.
+
+For clarity recall R233's top-congruence lemma \cite{r233}: a symplectic part supported on a single odd prime power $p^e$ with order $p$ and trivial reduction modulo $p$ cannot stabilize the fiducial for any complementary dimension, including one. Here is an intrinsic equivalent formulation. If $p^2\mid d$, $s=d/p$ and $F=I+sA$ with nonzero $A\in\mathfrak{sl}_2(\F_p)$, then $F\notin H$. In fact, $F$ fixes all Weyl labels in $p(\Z/d)^2$. A stabilizing affine lift $D_bV_F$ has displacement character trivial on these labels (their SIC overlaps are nonzero), so $b\in s(\Z/d)^2$. The commutant of the fixed-label Weyl operators is the span of $X^{sa}Z^{sc}$ ($a,c\in\F_p$), by expansion in the orthogonal Weyl basis. These generators commute since $d\mid s^2$. If $w_{r,j}$ denotes the probabilities of their joint blocks labelled by $Z^s=\omega_p^r,X^s=\omega_p^j$, the SIC overlap magnitudes and finite Fourier Parseval give
+\[
+\sum_{r,j}w_{r,j}^2=\frac{d+p^2}{p^2(d+1)},\qquad
+\sum_i\Big(\sum_{L(r,j)=i}w_{r,j}\Big)^2=\frac{d+p}{p(d+1)}
+\]
+for every nonzero linear marginal $L$. These instantiate the general identity already in R233; the square-dimensional probability autocorrelations are classical \cite[eqs.~54--55]{monomial}. See R239 \cite{r239} for fixed-Weyl averaging.
+
+The lift is scalar on each joint block. If $A=\left(\begin{smallmatrix}a&b'\\c&-a\end{smallmatrix}\right)$ and $b=s(\beta_1,\beta_2)$, its phase up to a common scalar is $\omega_p^{Q(r,j)}$, where
+\[
+Q(r,j)=\tfrac12 cr^2+arj-\tfrac12 b'j^2+\beta_2r+\beta_1j.
+\]
+Indeed, exact covariance and the WH multiplication law give the two finite differences $c(r+\frac12)+aj$ under $r\mapsto r+1$, and $b'(j-\frac12)-ar$ under $j\mapsto j-1$ for the symplectic part; the displacement supplies the displayed linear phase. The polynomial fibre has at most $2p$ points, but Cauchy--Schwarz on the SIC block probabilities requires at least $p^2(d+1)/(d+p^2)>2p$ when $p\ge5$ or $p=3,d>15$. When $d=9$ the minimum is five. A rank-one fibre of at least five points occupies at most two parallel lines, violating the one-dimensional marginal ($1/2>2/5$). An anisotropic binary quadratic fibre has at most four points; a split quadratic reaches five only on two crossing lines. Equality forces uniform mass on the five points, whose marginal parallel to one of the lines has square sum $11/25\ne2/5$. This excludes the top layer. The global formulation is an alternative derivation of the earlier R233 obstruction, including its dimension-nine argument, not a new priority claim.
+\section{Full-group corollaries}
+\begin{theorem}[Simultaneous squarefree reduction]
+For every odd $d\ge3$, $H\longrightarrow\prod_{p\mid d}\SL(2,\F_p)$ is injective. In particular $|H|\mid\prod_{p\mid d}p(p^2-1)$, independent of prime exponents.
+\end{theorem}
+\begin{proof}
+The ambient kernel is the CRT direct product of the principal congruence kernels for $p^e\parallel d$, each a $p$-group. A nontrivial intersection with $H$ contains an element of prime order $p$, supported only on its $p$ component. Any order-$p$ element of the principal kernel is in its top layer: writing $g=I+p^kA$ with $k\ge1$ and $A\not\equiv0\bmod p$, binomial expansion gives $g^p\equiv I+p^{k+1}A\bmod p^{k+2}$, so $k=e-1$. Under CRT this is globally $I+(d/p)A'$ with nonzero $A'$, already excluded. Lagrange gives the bound.
+\end{proof}
+\begin{theorem}[Complementary prime-divisibility test]
+If $p\ge5$ divides odd $d$ and every other prime divisor $q$ satisfies $p\nmid q^2-1$, then $p\nmid|H|$ without any exponent threshold. In particular the largest prime $\ge5$ is absent. If $3\nmid d$ and there are no distinct primes $p,q\mid d$ with $p\mid q^2-1$, then $\gcd(d,|H|)=1$.
+\end{theorem}
+\begin{proof}
+The complementary symplectic CRT group has order prime to $p$. An order-$p$ element of $H$ would act on its $p^e$ factor alone. For $e=1$, R233's prime lemma excludes a local unipotent: its quadratic phase supports at most two character labels, but $ (d+p)/(p(d+1))<1/2$ for $d\ge p\ge5$. For $e\ge2$ use R233's lifting lemma: every order-$p$ element reduces to identity modulo $p$ for $p\ge5$. In fact if $g\not\equiv I\bmod p$, then $B=g-I$ is nonzero modulo $p$ and $B^2=(\operatorname{Tr}g-2)g$ is divisible by $p$, so $(I+B)^p\equiv I+pB\not\equiv I\bmod p^2$. This contradiction forces the element into the just excluded top layer. As smaller odd primes satisfy $q+1<p$ when $p$ is largest, the special case follows.
+\end{proof}
+This explicitly removes R268's exponent-dependent threshold \cite{r268}, using the earlier stronger R233 local conclusion, rather than proving a new local obstruction.
+
+\begin{corollary}[Pure odd prime powers]
+If $d=p^e$ is odd with $e\ge2$, the full $H$ is cyclic. For $p\ge5$ its odd order divides $p-1$ or $p+1$; for $p=3$ its order divides $3$.
+\end{corollary}
+\begin{proof}
+The equation $p^e+1=m^2$ implies $m$ even, and $m-1,m+1$ are coprime positive integers of product $p^e$, hence $m-1=1$ and $p^e=3$, excluded. Thus the rank-one involution obstruction R234 \cite{r234} implies odd order. Reduction is injective by Theorem 1. For $p\ge5$ Theorem 2 gives prime-to-$p$ order, and odd-order prime-to-characteristic subgroups of $\SL(2,\F_p)$ are cyclic in a split or nonsplit torus (R233 or Dickson \cite{dickson}). For $p=3$ the reduced group has order $24$, so its odd order divides $3$.
+\end{proof}
+
+\begin{theorem}[Dominant prime-power classification]
+Let $d=DP>15$, $P=p^e>D\ge3$, with odd coprime factors, $p\ge5$ and $e\ge1$. Suppose no prime $q\mid D$ satisfies $q\equiv\pm1\bmod p$, as when $p$ is largest. If $P\ne D+2$, the entire stabilizer is cyclic of odd order dividing $p-1$ or $p+1$. If $P=D+2$, the kernel to $P$ is contained in order-two partial parity and $|H|\mid2(p^2-1)$.
+\end{theorem}
+\begin{proof}
+By Theorem 2 the group has order prime to $p$. R269's larger-factor kernel theorem \cite{r269} gives $K_P=H\cap\ker(\pi_P)=1$ unless $P=D+2$, when $|K_P|\le2$. Its projected $p'$-image embeds upon reduction modulo $p$ since the principal congruence kernel is a $p$-group. Hence $|H|\mid |K_P|(p^2-1)$.
+
+If $d+1=m^2$, $m$ is even and $m+1\le P$ because $D<P$. The coprime factors $m-1,m+1$ have product $DP$, so the prime power $P$ divides one of them and necessarily $m+1=P$. Therefore $D=P-2$. Conversely at this boundary $d+1=(P-1)^2$. Off the boundary $d+1$ is nonsquare, so R234 makes $H$ odd. Its image is an odd $p'$ subgroup of $\SL(2,\F_p)$, cyclic of order dividing $p-1$ or $p+1$.
+\end{proof}
+R269 explicitly treated a larger prime; this corollary deals with arbitrary dominant prime powers under the complementary prime-divisibility test. No allowed order is asserted to occur; the coupled-prime case is not included.
+
+\paragraph{Three-primary threshold.}
+For $P=3^e$, $e\ge2$, the established local obstruction excludes congruence order-three elements in all dimensions. For a noncongruence local order-three symmetry on $P$, R233/R267 \cite{r233,r267} give largest eigenspace multiplicity at most $P/3+1$. The complementary marginal purity bound $(D+P)/(DP+1)$ from WH expansion thus requires
+\[
+(2P-3)D\le P(P+3)-3.
+\]
+This states the exact threshold from existing estimates; the window $D>P$ was already covered in R233. The local kernel $H\cap\ker(\pi_D)$ embeds into $\SL(2,\F_3)$ regardless of $D$. These restrictions allow Zauner noncongruence order-three symmetry.
+
+\section{Scope and verification}
+The independent exact arithmetic replay checks 9,999 odd dimensions through 20,000, 53 pure odd prime powers, 6,125 eligible dominant pairs (312 with higher powers and 34 parity boundaries), 1,111 three-primary threshold inequalities, 362,044 affine finite differences and 132 dimension-nine boundary fibres. Finite tests do not establish SIC existence or enumerate realizable stabilizers. The local Fourier and congruence obstructions, including their universal scope and dimension-nine proof, are credited to R233 and R239 and the earlier cited literature. The explicitly derived full-group embedding and dominant-prime-power consequence above are the extension of scope. No new credit is assigned to the overlapping local claims from the incoming R270 draft.
+
+AI-assisted research, independent review and typesetting. Formalization status: unformalized.
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{r233} X. Wang, R233, Odd-order Clifford stabilizers, \href{https://github.com/vexpaer/justsomepaper/blob/519674a06c6f712eb9dfe841769c24ec00a1de75/papers/wh29-order15-fusion-frames/odd-order-stabilizers/paper.tex}{fixed repository source}.
+\bibitem{r234} X. Wang, R234, Scalar involutions, \href{https://github.com/vexpaer/justsomepaper/tree/519674a06c6f712eb9dfe841769c24ec00a1de75/papers/wh29-order15-fusion-frames/scalar-involutions}{fixed repository source}.
+\bibitem{r239} X. Wang, R239, Fixed-Weyl twirl, \href{https://github.com/vexpaer/justsomepaper/tree/519674a06c6f712eb9dfe841769c24ec00a1de75/papers/wh29-order15-fusion-frames/fixed-weyl-twirl}{fixed repository source}.
+\bibitem{r267} X. Wang, R267, Noncoprime CRT kernel collapse, \href{https://github.com/vexpaer/justsomepaper/blob/519674a06c6f712eb9dfe841769c24ec00a1de75/papers/wh29-order15-fusion-frames/coprime-kernel-collapse/r267.tex}{fixed repository source}.
+\bibitem{r268} X. Wang, R268, Complementary-prime exclusion, \href{https://github.com/vexpaer/justsomepaper/blob/519674a06c6f712eb9dfe841769c24ec00a1de75/papers/wh29-order15-fusion-frames/coprime-kernel-collapse/r268.tex}{fixed repository source}.
+\bibitem{r269} X. Wang, R269, Larger-factor kernel collapse, \href{https://github.com/vexpaer/justsomepaper/blob/519674a06c6f712eb9dfe841769c24ec00a1de75/papers/wh29-order15-fusion-frames/coprime-kernel-collapse/r269.tex}{fixed repository source}.
+\bibitem{appleby} D. M. Appleby, SIC-POVMs and the extended Clifford group, J. Math. Phys. 46 (2005), 052107.
+\bibitem{monomial} D. M. Appleby, I. Bengtsson, S. Brierley, M. Grassl, D. Gross and J.-\AA. Larsson, The monomial representations of the Clifford group, \url{https://arxiv.org/abs/1102.1268}.
+\bibitem{dickson} L. E. Dickson, Linear Groups, Teubner, 1901.
+\end{thebibliography}
+\end{document}

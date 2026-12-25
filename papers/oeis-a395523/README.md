@@ -1,8 +1,6 @@
 # OEIS A395523: Complete Resolution & Lean 4 Formalization of Jianing Song's Conjecture 2
 
-**Author:** Ximing Wang.
-
-**Author:** Ximing Wang (`Ximing Wang@gmail.com`)  
+**Author:** Ximing Wang.  
 **Date:** November 27, 2026  
 **Target Conjecture:** [OEIS A395523](https://oeis.org/A395523) (Jianing Song, Apr 27, 2026), Conjecture 2
 
@@ -34,3 +32,7 @@ lake build FormalConjectures.OEIS.«395523»
 The December 22 verification used exact finite functional graphs modulo 24*5^e for e=0–6 (468,744 states across seven graphs). Fibonacci pair periodicity was verified modulo each modulus, so every integer input is represented. Cycles were exhaustively traversed and their projected word periods combined by lcm; all 56 divisor/exponent cases passed, including 42 values in the public [b-file](https://oeis.org/A395523/b395523.txt). The maximum transient depth in each graph was four. The [CI run](https://github.com/vexpaer/justsomepaper/actions/runs/46109710483) successfully audited eight named declarations in Lean 4.33.1. Source blob `bc1c2b79458564ec91447f06654e09f39219b32f` is identical on the release, CI commit and current branch. This verifies finite cases independently and confirms the earlier formal-check receipt, not a new proof of Conjecture 1.
 
 Run `python audit_a395523.py b395523.txt` with the original b-file downloaded from OEIS. The shared CI checkout was `670025e4e00f39c349112dcd7c012c5a868437bc`; the build script pins Formal Conjectures `f606af160664c5a10952e9a957b100a1cd45bbeb` and allows only propext, Classical.choice and Quot.sound in the named theorem audit. No new OEIS edit was submitted during this verification.
+
+## Fiber dynamics supplement (December 25, 2026)
+
+[Fiber covering, exact transient and projected image distributions](FIBER-DYNAMICS.md) derive an all-e corollary of the original affine-fiber theorem. The companion [exact audit](VERIFY-FIBER-DYNAMICS.py) checks 468,744 states and 80 matrix lifting congruences. This supplementary result has not been separately formalized; the original Lean proof and OEIS submission status are unchanged.

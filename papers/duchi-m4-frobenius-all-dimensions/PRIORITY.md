@@ -49,3 +49,5 @@ December 25: [adaptive-center criterion](order-eight-qubit-sixteen-adaptive-cent
 December 25: [signed colored-graph and bipolar bounds](order-eight-qubit-signed-bipolar/PRIORITY.md), larger low-covariance and low/high spectral regions, no global priority or full length claim.
 
 December 25: [entry-capped qutrit regimes](order-eight-qutrit-entry-capped/PRIORITY.md), complementary Gram minors and entry-scaled quotient graph expansion; provisional restricted novelty, no full lengths.
+
+December 25: [high-covariance qutrit n12](order-eight-qutrit-high-covariance/PRIORITY.md), variance split and first-crossing enumeration with the earlier directed bound, restricted high spectrum only.

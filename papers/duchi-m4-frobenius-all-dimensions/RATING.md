@@ -80,3 +80,6 @@ The [length-ten qubit supplement](order-eight-qubit-ten/paper.pdf): December 25 
 
 
 The [entry-capped qutrit supplement](order-eight-qutrit-entry-capped/paper.pdf) establishes six new strict spectral ranges at the three remaining qutrit lengths, with exact recomposition, entry-scaled Bernstein coefficients and complementary Gram positivity. 937,365 independent path assignments and 11,362 matrix-product controls. Reassessed under the current policy: the reusable technique and additional restricted scope justify retaining all six scores 22/22/15/15/8/5, **E/87**; no O significance gate or unrestricted higher-order PSD or unsquared solution. Lean pending.
+
+
+The [high-covariance supplement](order-eight-qutrit-high-covariance/paper.pdf) adds an independent n12 high-eigenvalue regime and sharper eigenvalue ceilings at n10,11, via the exact top-eigenmatrix variance and first-crossing count. Existing directed bound credited. 48 high-spectrum frames checked; no complete new length. All six scores remain 22/22/15/15/8/5, **E/87**; no O gate, Lean or external acceptance.

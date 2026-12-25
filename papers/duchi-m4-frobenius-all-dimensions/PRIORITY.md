@@ -45,3 +45,5 @@ December 25: [near-isotropic twelve-vector colored quotient reduction](order-eig
 December 25: [general-length colored covariance reduction](order-eight-qubit-near-isotropic-13-16/PRIORITY.md) extends the prior n12 algebra to four additional explicit intervals, without claiming full lengths or global priority.
 
 December 25: [adaptive-center criterion](order-eight-qubit-sixteen-adaptive-center/PRIORITY.md): broad new spectral cap at n16, not whole length.
+
+December 25: [signed colored-graph and bipolar bounds](order-eight-qubit-signed-bipolar/PRIORITY.md), larger low-covariance and low/high spectral regions, no global priority or full length claim.

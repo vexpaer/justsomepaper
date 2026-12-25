@@ -1,0 +1,91 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Exact Counter-Translation Stability in Catch-Up:\\ A Balanced-Count Threshold and Unbounded Draw Families}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the Catch-Up scoring game, let the available counters be $a+T$ for a fixed, finite nonempty set $T$ of nonnegative integer offsets, with the active player initially trailing by $d_0\geq0$. We prove an explicit threshold above which the pick-by-pick game tree is independent of the common counter translation $a$, and its minimax score margin is affine in $a$. For an interval of $2m$ counters the threshold is $a\geq m(m-1)+d_0$, much smaller than the sum-of-offsets bound. Its minimax margin is constant throughout this infinite range. An exhaustive integer recurrence gives draw families of lengths $8,12,16$ for $a\geq12,30,56$, respectively. These are restricted interval families, not a resolution of the original Catch-Up conjecture at $a=1$.
+\end{abstract}
+\section{Game and result}
+Catch-Up was introduced by Isaksen, Ismail, Brams and Nealen~\cite{catchup}. Players remove positive counters and add their values to their scores. The trailing (or tied) player chooses one counter at a time, must continue while behind, and passes the turn immediately upon catching up or overtaking. Initially both scores are zero in the usual game, and the first player is required to take exactly one counter. If catching up is impossible, the remaining counters go to the active player. We can expand that forced sweep into a path of picks with the same player; the terminal score margin is independent of their order. The positive-counter threshold established below also ensures that a first pick from the initial state with deficit $d_0$ catches up, so the special first-move rule is immaterial.
+
+Let $M(B,d)$ denote the optimal signed score margin of the acting player with counters $B$ remaining and deficit $d\geq0$. The margin game is zero-sum with terminal payoff the score difference. Its sign gives the ordinary win/draw/loss outcome: the monotonic sign map commutes with finite maximum and minimum. The recurrence is
+\[
+ M(\varnothing,d)=-d,\qquad
+ M(B,d)=\max_{x\in B}\begin{cases}
+ -M(B\setminus\{x\},x-d),&x\geq d,\\
+ M(B\setminus\{x\},d-x),&x<d.
+ \end{cases}
+\]
+The conjecture of~\cite{catchup} asserts $M(\{1,\ldots,N\},0)=0$ whenever $N\equiv0,3\pmod4$; this remains open in general.
+
+Write $T=\{t_1<\cdots<t_n\}$, $j=\lfloor(n-1)/2\rfloor$, and
+\[
+ H(T)=\sum_{i=n-j+1}^nt_i-\sum_{i=1}^{j+1}t_i,
+\]
+with the first sum empty if $j=0$.
+
+\begin{theorem}
+For every positive integer $a\geq d_0+H(T)$ the expanded game tree on $a+T$ with initial deficit $d_0$, labeled by the offset picked and the acting player, does not depend on $a$. There are integers $c,v$, depending only on $(T,d_0)$, such that throughout this range
+\[
+ M(a+T,d_0)=ca+v.
+\]
+Moreover $c=0$ if $n$ is even and $c\in\{-1,1\}$ if $n$ is odd. The threshold is sufficient, not asserted optimal.
+\end{theorem}
+\begin{proof}
+Start with zero counters assigned to each player and initial scores differing by $d_0$. After an even number $2h<n$ of picks we will have assigned exactly $h$ counters to each player and the active player has a nonnegative score deficit $r$ independent of $a$. For any available offset $i$,
+\[
+ r-i\le d_0+\sum_{k=n-h+1}^{n}t_k-\sum_{k=1}^{h+1}t_k
+ \le d_0+H(T).
+\]
+The first inequality holds because the active and opposing players' counter offsets form disjoint $h$-sets and $i$ is unused; subtracting $i$ adds one more distinct offset to the subtracted set, while the initial score contribution is at most $d_0$. The expression on the right before replacing $h$ by $j$ is nondecreasing for $0\le h\le j$, since the next largest offset dominates the next smallest. Thus $a+i\ge r$ for every possible pick. It catches up, and switches the active player. The new deficit is $a+i-r=a+r'$ where $r'=i-r$; now the active player has exactly one fewer counter than the opponent.
+
+At an odd number of picks the deficit is consequently $a+r'$ and the active player's next pick $a+i$ catches up precisely when $i\ge r'$. The counts then become equal. The next deficit is $|i-r'|$, with the player switched if and only if $i\ge r'$. All decisions about which player acts next are independent of $a$, including equality. This proves the invariant by induction from the root. If at an odd stage the last counter is insufficient to catch up, its forced assignment merely completes the path. In any other stage a catch-up sequence exists in at most two picks. This identifies both the expanded tree and all nontrivial choices without any forced-sweep ambiguity.
+
+At a terminal state, if $n$ is even the counts are equal and the signed payoff to the original player is independent of $a$. If $n=2m+1$, their count difference is $+1$ or $-1$. Terminal payoffs have forms $a+v_+$ and $-a+v_-$, respectively. The constant part is always a signed offset sum minus $d_0$. A leaf of the first type has $v_+\ge -H(T)-d_0$, and a leaf of the second type has $v_-\le H(T)-d_0$. It follows that $a+v_+\ge-a+v_-$, because $a\ge H(T)$. For equal slopes the order is determined by the intercepts alone. Thus lexicographic order of slope then intercept is consistent with payoff order at every permitted $a$ (ties can occur but do not change values). Backward minimax on the one fixed finite tree selects an affine pair $(c,v)$ that is valid for every such $a$. The possible slopes are exactly as asserted.
+\end{proof}
+\begin{corollary}
+For $T=\{0,\ldots,L-1\}$ the threshold is $a\ge\max(1,d_0+m(m-1))$ for $L=2m$, and $a\ge\max(1,d_0+m^2)$ for $L=2m+1$. In particular, the optimal margin at any fixed even length is exactly constant for all translations in this range.
+\end{corollary}
+\begin{proof}
+Compute the two arithmetic sums defining $H(T)$, and apply the theorem.
+\end{proof}
+
+\section{Exact finite recurrence for unbounded families}
+At every state write the deficit as $qa+r$, where $q$ is the parity of the number of selected counters. For an available offset $i$, put $b=(q=0\text{ or }i\ge r)$. The next state has $q'=1-q$, and residual $r'=i-r$ if $b$ and $r'=r-i$ otherwise. The symbolic value from the current player's perspective is an integer pair (slope, intercept). The leaf pair is $(-q,-r)$; on a move with $b$ negate both coordinates of the child's pair, otherwise retain them. Take the lexicographic maximum over the offsets. This finite recurrence is exact by the previous theorem. Memoization on the remaining subset and residual is valid because $q$ is determined by subset size and the root size. The accompanying C++ verifier uses only integer arithmetic and recomputes the following entries; these are exact results over the infinite translation range indicated, not simulations at particular large shifts.
+
+\begin{center}
+\begin{tabular}{r|r|r}
+$L$&minimum admitted $a$ for $d_0=0$&$M$\\\hline
+4&2&0\\
+5&4&$a-2$\\
+6&6&1\\
+7&9&$a-5$\\
+8&12&0\\
+9&16&$a-6$\\
+10&20&1\\
+11&25&$a-9$\\
+12&30&0\\
+13&36&$a-10$\\
+14&42&1\\
+15&49&$a-13$\\
+16&56&0
+\end{tabular}
+\end{center}
+The verifier also independently evaluates the concrete integer recurrence at four shifts for each of 1,200 pseudo-random finite offset sets and initial deficits, including the exact threshold, for 4,800 comparisons. These checks supplement rather than replace the proof. The four-counter draw family is known for all positive $a$~\cite{colle}; the table includes it as a check. A proof for every length $4k$, and extension down to $a=1$ at arbitrary lengths, are open in this work.
+
+\section{Position relative to earlier results}
+The original paper~\cite{catchup} computes initial intervals through $N=20$ and asks about general counter sets and unequal initial scores. Cowgill's two formally checked nonloss results~\cite{cowgill} apply to specific opening responses in the original interval. Coll\'e's formalized analysis~\cite{colle} includes arbitrary shifts of \emph{both players' scores}, scaling counters, complete three- and four-counter classification, and well-separated geometric pair families. Adding a common number to all counters is a different operation from shifting both scores; the contiguous translated sets here need not be geometrically separated. The theorem is a general large-counter-translation reduction; we make no assertion of resolving the full historical conjecture or exclusive global priority. The manuscript is not formalized in Lean. AI-assisted research and independent checking were used in its preparation.
+
+\begin{thebibliography}{9}
+\bibitem{catchup} A. Isaksen, M. Ismail, S. J. Brams and A. Nealen, Catch-Up: A Game in Which the Lead Alternates, \emph{Game \& Puzzle Design} 1(2), 38--49 (2015). \url{https://www.nealen.net/papers/catch-up-a-game-in-which-the-lead-alternates-2015.pdf}
+\bibitem{cowgill} B. Cowgill, Two Nonloss Theorems for Near-Largest Replies in Catch-Up, Palomar Registry, 2026. \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000083&version=1}{PALOMAR-2026-12-04-000083}.
+\bibitem{colle} A. Coll\'e et al., Catch-Up Game Analytical Theory, Open Proof Network, accessed Dec. 25, 2026. \url{https://mathematics.distributed.systems/problems/open-erdos-combinatorics.html}
+\end{thebibliography}
+\end{document}

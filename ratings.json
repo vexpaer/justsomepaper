@@ -21,12 +21,39 @@
     "O": 3,
     "E": 33,
     "A": 43,
-    "P": 172,
+    "P": 173,
     "D": 56,
     "T": 11,
     "Pending": 13
   },
   "projects": {
+    "papers/catch-up-counter-translation": {
+      "grade": "P",
+      "assessment": "provisional",
+      "total": 48,
+      "dimensions": {
+        "difficulty": 11,
+        "originality": 13,
+        "importance": 8,
+        "reach": 9,
+        "history_attention": 4,
+        "method_innovation": 3
+      },
+      "basis": "Gemini2 G2-03 v20 independently repaired and extended: for arbitrary finite offset set T, expanded game tree fixed and value affine above balanced-count H(T)+d0; even length constant, odd slope ±1. Exact unbounded interval draw families lengths 8,12,16 at thresholds 12,30,56. 4,800 comparisons plus 26 independent physical-score exact checks. Known four-counter result credited; not solution of original a=1 conjecture. No Lean; priority provisional.",
+      "assessment_date": "2026-12-25",
+      "gate_checks": {
+        "A": false,
+        "E": false,
+        "O": false
+      },
+      "evidence": [
+        "papers/catch-up-counter-translation/paper.tex",
+        "papers/catch-up-counter-translation/paper.pdf",
+        "papers/catch-up-counter-translation/verify.cpp",
+        "papers/catch-up-counter-translation/verify_independent.cpp",
+        "papers/catch-up-counter-translation/PRIORITY.md"
+      ]
+    },
     "papers/mohar-inertia-admissible-degree3-obstruction": {
       "grade": "P",
       "assessment": "provisional",

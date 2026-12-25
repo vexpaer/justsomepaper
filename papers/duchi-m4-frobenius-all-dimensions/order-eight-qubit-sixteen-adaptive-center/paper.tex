@@ -1,0 +1,46 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={Ximing Wang},pdftitle={An Adaptive-Center Spectral Criterion for Sixteen-Vector Qubit Sampling}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\tr}{\operatorname{tr}}
+\title{An Adaptive-Center Spectral Criterion for Sixteen-Vector Qubit Sampling}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{theorem}
+Let $g_1,\ldots,g_{16}\in S^2$ be the Bloch vectors of a complex unit-norm qubit tight frame. If $\lambda_{\max}(M)\le847/100$, $M=\sum_i g_i g_i^\top$, then the eighth-order squared-Frobenius sampling inequality is strict.
+\end{theorem}
+\begin{proof}
+Use the colored quotient reduction in the preceding general-length supplement, but choose the spectral center $c=847/200$ rather than the covariance mean $16/3$. Set $E_p(i,j)=g_i^\top(M-cI)^p g_j/4$, $p\ge1$, and $C_{ij}=(1+g_i\cdot g_j)/2$ off the diagonal, zero on the diagonal. Both extreme eigenvalues of $M-cI$ lie in $[-c,c]$, so $|E_p(i,j)|\le c^p/4$. Define $d=7$, $q=(16-c)/4$, $\beta=c/2-1$, $\alpha=c/2-2$ and $r=q+\beta+c/4$. The matrix product identities become
+\[
+ C^2=qJ+\beta I+\alpha C+E_1,\qquad
+ CE_p=\beta E_p+E_{p+1}/2,\qquad
+ E_pE_t=(c/4)E_{p+t}+E_{p+t+1}/4.
+\]
+The row sums of $C$ and $E_p$ are $d$ and zero. In particular every row sum of the entrywise powers $C_{ij}^k$ for $k\ge2$ is at most $r$.
+
+For $F=\tr M^2$ the sum of the three eigenvalues is 16, and all lie in $[0,U]$ for $U=847/100>8$. Maximizing their squared sum on the bounded simplex gives $F\le U^2+(16-U)^2$, attained at $(U,16-U,0)$. Also $\tr M^3\le UF$. Hence the exact triangle trace expansion gives
+\[
+ \tr C^3\le d^3-12+24-3+(U/8-3/4)(U^2+(16-U)^2).
+\]
+The coefficient $U/8-3/4$ is positive. The lower bound $\sum C_{ij}^2\ge16(16/3-1)$ follows from $F\ge16^2/3$.
+
+Substitute these constants in the previous quotient-graph reduction: perform set-partition inversion over the same 877 loop-free partitions, then eliminate isolated, degree-one, and loop-free degree-two vertices with the displayed matrix products. There are again 106 nonzero normal forms. Group two-vertex, three-vertex and four-vertex ordinary cores exactly as in the general-length proof, using $r$ for row-square upper bounds, the displayed triangle upper bound, and $H_3\ge16(16/3-1)^2/d$ for a negative combined parallel-core coefficient. For a positive combined parallel coefficient use $H_3\le16r$. The ordinary star terms are bounded by maximizing their same one-variable cubic on $[0,1]$. Each positive-color term is bounded in absolute value by the same spanning-forest rule, now with $|E_p(i,j)|\le c^p/4$.
+The resulting exact upper sums are
+\[
+ U_\mathrm{ordinary}=\frac{83979179926770273944273}{32256000000000000},
+ \quad U_\mathrm{colored}=\frac{740774400232459042527}{512000000000000}.
+\]
+Thus the eighth-order distinct path sum obeys
+\[
+ S_8\le \frac{65323983570707596811737}{16128000000000000}
+ <4054050=(16)_8/2^7.
+\]
+The inequalities and coefficient collection are reproduced by \texttt{adaptive\_center.py} and \texttt{audit\_adaptive.py}; the independent audit compares exact direct subset DP to all colored normal forms on four rational tight frames satisfying the spectral cap, covering 1,937,284 mapped core assignments and 8,192 matrix-identity controls. The proof is the analytic cap and exact rational bounds.
+\end{proof}
+\paragraph{Scope and prior work.}
+This spectral criterion includes every length-sixteen frame with $\lambda_{\max}(M)\le8.47$, including spectra with $F$ above the prior low-covariance cutoff $63521/600$. The previously proved low-covariance interval remains valid independently. Larger maximum eigenvalues and unrestricted n=16 remain open here. No arbitrary PSD higher-order, unsquared, Lean, external recognition or global priority certification. See Recht--R\'e COLT 2012 and Georgiev et al. arXiv:2511.02864v3; preceding proof is \href{https://github.com/vexpaer/justsomepaper/tree/a2c11b6af4d8f4e148fe66e2f021a74cc1cd83f2/papers/duchi-m4-frobenius-all-dimensions/order-eight-qubit-near-isotropic-13-16}{pinned here}.
+\end{document}

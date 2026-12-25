@@ -1,0 +1,137 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang},pdftitle={Sharp cyclic Smith torsion entropy in fixed-depth Tate grids}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Cyclic Smith Torsion Attains the Sharp Entropy Scale\\in Two-Prime Fixed-Depth Tate Grids}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the two-prime fixed-depth Tate grid with $P=p^2<Q=q^2$, the maximum finite Smith group order was previously shown to have logarithm $\tfrac12P^2\log\min(P,Q/P)+O(P^2)$. We prove that this same uniform estimate holds even if the group is required to be cyclic and hence also for the maximum largest invariant factor. Instead of the previous direct sum of Sylvester cokernels, we use two disjoint pools of left blocks to realize a Sylvester Gram product followed by a single cycle permutation. Its integral elimination produces a mixed-radix cyclic recurrence. A packing of the crossing relations into one right block achieves the required ambient-level scale. Reusable signed reference leaves in the second pool prove that the largest complete initial interval of cyclic orders also has logarithm $\tfrac12P^2\log\min(P,Q/P)+O(P^2)$. The result concerns integral incidence matrices, not a numerical transcendence conjecture.
+\end{abstract}
+\section{Model and the cyclic entropy theorem}
+Let $P=p^2$, $Q=q^2$ for distinct primes $p<q$. Put $n=PQ$. The rows of the Tate grid are $A\times B$, where $A=(\mathbb Z/P)^2$ and $B=(\mathbb Z/Q)^2$. The depth-one partition of $A$ has $P$ blocks of $P$ leaves each, and that of $B$ has $Q$ blocks of $Q$ leaves each. Allowed columns are singletons, left strips $\{x\}\times B$, right strips $A\times\{y\}$, and boxes $D\times F$ for depth-one blocks $D,F$. These are respectively cosets of the torsion subgroups with slopes $1,Q,P,pq$ in the earlier Tate model \cite{prior}. All entries are incidences, and no column may be selected twice.
+
+Let $M(P,Q)$ be the maximum order of the finite cokernel of a nonsingular square selection. Let $M_{\rm cyc}(P,Q)$ restrict to cyclic cokernels, and let $M_{\rm exp}(P,Q)$ be the maximum largest Smith factor, equivalently maximum exponent, of these finite groups.
+\begin{theorem}\label{thm:main}
+Uniformly for all distinct primes $p<q$,
+\[
+\log M_{\rm cyc}(P,Q)=\log M_{\rm exp}(P,Q)+O(P^2)
+=\tfrac12P^2\log\min(P,Q/P)+O(P^2).
+\]
+More precisely, write $B_0=\lfloor P/2\rfloor$. Choose any power of two $2\le K\le B_0$ and integer
+\[
+1\le t\le\min(P-1,\lfloor Q/(2K)\rfloor).
+\]
+Partition $B_0$ into copies of $K$ and the nonzero binary digits of the remainder, say $k_1,\ldots,k_b$. There is an actual nonsingular square selection whose only nonunit Smith factor is
+\[
+N=\prod_{g=1}^b k_g^{t k_g}-1.
+\]
+All estimates use natural logarithms and absolute implied constants. The construction does not assert that every order up to this maximum is realized at fixed $P,Q$.
+\end{theorem}
+
+\section{One signed relation per grounded cycle}
+We first recall the integral elimination mechanism and give the precise incidence embedding needed here. Select any left-strip variables, reserving an omitted anchor leaf in each used left block. A signed linear relation $\sum_{i=1}^h \epsilon_i X_i=0$, with $\epsilon_i\in\{-1,1\}$ and $h\ge1$ distinct left blocks, is realized as follows. In a fresh right block choose $h$ distinct right leaves $y_0,\ldots,y_{h-1}$, with $y_0$ omitted as a strip and all others selected. Select the $h$ boxes using the involved left blocks. In left block $i$ (cyclically indexed from $0$), retain the two points at right leaves $y_i,y_{i+1\bmod h}$: put the active strip leaf in the former and its anchor in the latter for $\epsilon_i=1$, reversing for $\epsilon_i=-1$. After pivoting singleton columns at all nonretained rows, the transpose has relations $X_x+Y_y-L_{D,F}=0$ (change the sign of box generators), with absent generators zero. Subtracting the two equations at each box and summing around the cyclic right leaves yields precisely $\sum\epsilon_iX_i=0$. Conversely the box variables and $h-1$ right-strip variables are eliminated by unit pivots along the path from $y_0$, leaving just this relation, up to sign. There are $2h$ retained rows and $2h-1$ selected local columns. When $h=1$, both points use the same omitted right leaf but different left leaves, and their difference after the box pivot is the single-variable relation.
+If several such relations involve disjoint sets of left blocks, they can share one right block with disjoint right-leaf sets. Each retained row then sees just its own box and right strip, if selected, and its left strip, if selected. No extra relations arise. The total number of needed right leaves is at most $P<Q$. The same cycle realizes a row with at most one positive and at most one negative variable in each left block: place the positive leaf at the former right leaf and the negative leaf at the latter. If either is absent, use the omitted anchor in its place. Unit elimination gives the difference of these leaves, so the proof and packing count are unchanged.
+
+\section{The Gram product and the cyclic coupling}
+Allocate $2k_g$ distinct left blocks to group $g$, split into two pools of $k_g$ blocks each. In each block choose $t$ active leaves and one omitted anchor. The two pools have variables $X_{g,j,a}, U_{g,j,a}$ where $1\le j\le t$ and $0\le a<k_g$. Use the same index set $I$ for both pools, of size $m=tB_0$. Let $H$ be block diagonal, with one Sylvester matrix $H_{k_g}$ for each pair $(g,j)$, entries $(-1)^{a\cdot a'}$ (binary dot product). Then
+\[
+H^{\mathsf T}H=D,\qquad D_{ii}=k_{g(i)}.
+\]
+Enumerate $I$ group by group, and within each group in any fixed order. Let $S$ be the cyclic successor permutation, so $(SX)_i=X_{i+1}$ with wraparound. Use the $2m$ relations
+\begin{equation}\label{eq:relations}
+ HX-U=0,\qquad H^{\mathsf T}U-SX=0 .
+\end{equation}
+Every row of either system involves exactly $k_g+1$ active variables in distinct left blocks: the dense Sylvester part uses one pool and the single extra variable uses the disjoint other pool, even across group boundaries. Thus each is a legitimate grounded cycle. The first group of equations eliminates $U$ by integral unit pivots. Substituting into the second group yields $(D-S)X=0$. All but the last of these relations eliminate $X_2,\ldots,X_m$ over the integers, using $X_{i+1}=D_{ii}X_i$. The last relation is $(\prod_i D_{ii}-1)X_1=0$. Hence the cokernel is cyclic of order $N$. Since at least one group has size $K\ge2$ and $t\ge1$, $N>0$.
+
+\paragraph{Right-block packing.}
+The first system has $tk_g$ rows in group $g$, supported only on that group's two pools. Give each group's successive rows successive right-block indices in a common bank of $tK$ blocks. At any index the participating groups have disjoint left blocks. For the second system, each group has $tk_g-1$ internal rows for which the successor lies in the same group. Pack these in a second, disjoint bank of $tK-1$ right blocks in the same manner. The remaining single closing row from each group uses only its own $U$ pool and one $X$ block of the next group (including wraparound). These supports are pairwise disjoint: the $U$ pools are distinct and the next-group $X$ pools are distinct. Thus all closing rows fit in one additional right block. This uses at most $2tK\le Q$ right blocks, each with at most $P$ distinct right leaves. The construction also works with a single group, whose closing row uses its own $X$ pool.
+
+The local incidence sets are distinct; choose singleton columns at every nonretained point. Since each of the $2m$ cycles has one more retained point than local columns, and there are exactly $2m$ global left-strip columns, the selection is square. Unimodular elimination gives the presentation \eqref{eq:relations} with precisely the claimed finite Smith group. Every point and strip is a genuine coset at level $n$; no multiplicities or artificial duplicate columns are used.
+
+\section{Uniform entropy and examples}
+There are inequalities
+\[
+1\le M_{\rm cyc}(P,Q)\le M_{\rm exp}(P,Q)\le M(P,Q).
+\]
+The preceding sharp uniform entropy theorem \cite{upper} proves
+$\log M(P,Q)\le \tfrac12P^2\log\min(P,Q/P)+O(P^2)$.
+For the cyclic lower bound put $R=\min(P,Q/P)$. If $R<8$, the trivial cyclic group satisfies the desired lower bound after enlarging the absolute constant. Otherwise choose the largest power of two
+\[
+K\le\min(B_0,\lfloor Q/(2(P-1))\rfloor),\qquad t=P-1.
+\]
+Here $K\ge R/4\ge2$. The binary remainder calculation from \cite{prior} gives
+\[
+\sum_g k_g\log k_g\ge B_0\log K-2K\log2,
+\]
+since $\sum_{j\ge1}j2^{-j}=2$. With $N>0$,
+\[
+\log N\ge (P-1)(B_0\log K-2K\log2)-\log2
+\ge\tfrac12P^2\log R-O(P^2).
+\]
+Together with the prior upper bound this proves Theorem~\ref{thm:main}. In particular the largest possible exponent is on the same entropy scale as the largest order, including when $Q/P$ diverges arbitrarily slowly. Even in the bounded-ratio regime, the explicit construction with $K=2$ and $t=\min(P-1,\lfloor Q/4\rfloor)$ gives $\log N\ge(\log2)P^2/8-O(P)$, so cyclic orders can be exponentially large there as well. These lower estimates do not determine the exact bounded-ratio leading constant.
+
+For example, at $(p,q)=(3,5)$, $P=9,Q=25,K=2,t=6$, the two groups each have size $2$. The actual level $n=225$ therefore realizes the cyclic group of order $2^{24}-1=16777215$. At $(p,q)=(5,23)$, $P=25,Q=529,K=8,t=24$, the sizes are $8,4$ and the level $13225$ realizes the cyclic group of order $2^{768}-1$. The earlier Sylvester direct-sum construction yields many factors rather than a single exponentially large factor; the coupled Gram construction is essential to the new cyclic statement.
+
+
+
+\section{The sharp universal initial interval}
+The previous construction gives very large cyclic orders of a special form. We now use signed reference leaves in the second pool itself, without consuming additional left blocks, to encode arbitrary mixed-radix digits. Write $L(P,Q)$ for the largest integer such that every cyclic group of order $1,2,\ldots,L(P,Q)$ occurs as a nonsingular square selection at the very same level.
+
+\begin{theorem}\label{thm:interval}
+Put $B_0=\lfloor P/2\rfloor$. Let $K$ be a power of two with $2\le K\le B_0$ and choose
+\[
+1\le t\le\min(P-3,\lfloor (Q-5)/(2K)\rfloor).
+\]
+Partition $B_0$ into group sizes $k_g$ as in Theorem~\ref{thm:main}. Then for every integer
+\[
+1\le N<T=\prod_g k_g^{tk_g}
+\]
+there is a nonsingular square incidence selection at the \emph{same} fixed level $n=PQ$ whose cokernel is cyclic of order $N$. In particular, uniformly with an absolute implied constant,
+\[
+ \boxed{\log L(P,Q)=\tfrac12P^2\log\min(P,Q/P)+O(P^2).}
+\]
+Thus even the requirement of realizing every smaller cyclic order costs no leading entropy coefficient when $Q/P$ diverges. The formula does not determine the exact bounded-ratio leading constant.
+\end{theorem}
+
+\begin{proof}
+Allocate the same $2k_g$ blocks for each group $g$ as before, in two pools. Keep $t$ active leaves per block for the variables $X,U$. In each $U$ block allocate two more active leaves $C^+_{g,a},C^-_{g,a}$, and an omitted anchor; this is possible since $t+3\le P$. Order the $B_0\ge2$ second-pool blocks by group and then by position. Equate consecutive $C^+$ variables by $B_0-1$ equations, and impose $C^-_b+C^+_{b+1}=0$ for every second-pool block $b$, taking the successor cyclically. These equations imply that all $C^+$ equal a single variable $C$ and all $C^-$ equal $-C$, and implement these substitutions by integral unit pivots. Their supports use two distinct blocks (also when $B_0=2$). The positive-reference equality path splits into two matchings by alternating edges; the negative-reference cycle splits into at most three matchings, including a length-two cycle with parallel edges. Hence the $2B_0-1$ reference equations fit in five dedicated right blocks, with at most $P$ leaves in each. Empty matchings may be ignored.
+
+Index $m=tB_0$ coordinates group by group and put $k_i=k_{g(i)}$. For a prescribed $1\le N<T$ choose digits $0\le d_i<k_i$ satisfying $N=\sum_{i=1}^m d_i\prod_{j=i+1}^m k_j$; these exist by Euclidean division from $k_m$ backwards, with a zero digit whenever $k_i=1$. Keep $HX-U=0$, and replace the second system with
+\[
+ (H^{\mathsf T}U)_i-X_{i+1}+d_iC=0\quad(1\le i<m),
+ \qquad (H^{\mathsf T}U)_m+d_mC=0,
+\]
+interpreting the digit term through the following physical row construction \emph{before} reference elimination. In the row with index $(g,j,a)$, the $k_g$ Sylvester terms have coefficients $\epsilon_c=\pm1$ on the $U$ variables in the $k_g$ second-pool blocks. For each of the first $d_i$ such blocks (say $0\le c<d_i$), replace the term $\epsilon_c U_{g,j,c}$ by
+\[
+ \epsilon_c U_{g,j,c}-\epsilon_c C^{-\epsilon_c}_{g,c}.
+\]
+Here $C^{-\epsilon_c}$ means $C^-$ if $\epsilon_c=1$, and $C^+$ if $\epsilon_c=-1$. After the reference substitutions the replacement equals $\epsilon_c U_{g,j,c}+C$. It uses two distinct leaves in its own left block with opposite coefficients, exactly as allowed by the extended grounded-cycle construction. All other blocks contribute a single variable; no row has more than one positive or one negative leaf per block. The digit sum therefore costs no additional left blocks. The successor term uses the first pool, even if it lies in the next group.
+
+The first system, internal second rows, and one closing row per group pack into $2tK$ right blocks exactly as in the preceding construction: the left-block supports did not increase at all when the digit terms were added. The final closing row has no successor, which only decreases its support. The reference equations occupy the five additional blocks; include the initial equation $X_1=0$ with either equality matching, since this left block belongs to the disjoint first pool. For $B_0=2$ there is just one equality edge, so the same packing applies. In all cases every used right block needs at most $P$ leaves, and $2tK+5\le Q$ ensures the desired finite level.
+
+There are $2m+2B_0$ global strip variables and $2m+(2B_0-1)+1$ residual relations. Adding the singleton complement yields a square incidence selection. Apply the integral reference substitutions, eliminate $U$ and then use $X_1=0$. The successive unit-pivot equations are $X_{i+1}=k_iX_i+d_iC$. The last row becomes $NC=0$ after all $X$ variables are eliminated. All eliminated variables are unit Smith factors; the only possible nonunit Smith factor is $N$. This also realizes the trivial group at $N=1$.
+
+For the uniform lower bound put $R=\min(P,Q/P)$. If $R<16$ use the trivial group and enlarge the absolute error constant. Otherwise choose $t=P-3$ and $K$ the largest power of two not exceeding $\min(B_0,\lfloor(Q-5)/(2(P-3))\rfloor)$. Then $K\ge R/8\ge2$. The binary remainder estimate gives
+\[
+\log T=(P-3)\sum_g k_g\log k_g
+\ge(P-3)(B_0\log K-2K\log2)
+\ge\tfrac12P^2\log R-O(P^2).
+\]
+Since $L(P,Q)\ge T-1$ and $L(P,Q)\le M_{\rm cyc}(P,Q)\le M(P,Q)$, the previous uniform upper bound yields the matching estimate for $\log L(P,Q)$. This completes the proof.
+\end{proof}
+
+For example, $(p,q)=(5,23)$ gives $P=25,Q=529$ and allows $K=8,t=22$ with group sizes $8,4$. At the same level $n=13225$, every cyclic order $1\le N<2^{704}$ is obtained by its mixed-radix digits; this is stronger than merely the special order $2^{768}-1$ from Theorem~\ref{thm:main}. The use of two signed reference leaves per second-pool block, rather than an additional pool of blocks, is what preserves the sharp coefficient $1/2$ in the universal initial interval.
+
+\section{Verification and scope}
+The companion exact verifiers build every retained point in ordinary modular CRT coordinates, constructs the selected incidences from coset congruences, then compares integral unit elimination with the specified signed rows and with the cyclic or mixed-radix recurrence. The two executable verifiers passed 71 actual CRT selections, including 43 direct Smith computations and 54 modular rank checks; 416,784 brute congruence comparisons, 7,807,488 sparse incidence checks and 2,602,425 unit pivots were recorded. They include a universal-interval example with capacity 26,432 bits; the boundary and random orders were checked by integral elimination and a single remaining integer relation. The computational checks supplement the proof. Standard Sylvester orthogonality and unit-pivot elimination are classical, and the earlier incidence cycle and total entropy results are credited. The new contributions are the cyclic coupling, its simultaneous right-block packing, and the reusable signed-reference construction for an entire interval of cyclic orders. Targeted prior-art search found no identical theorem in this fixed-depth model; priority remains provisional. AI assistance was used in mathematical research, independent checking and manuscript preparation. The theorem does not concern the numerical semi-elliptic Schanuel conjecture or all Tate slopes, and no Lean formalization is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{prior} X. Wang, \emph{Cycle replay and sharp saturated entropy for two-prime fixed-depth Tate grids}, JustSomePaper, December 2026, \href{https://github.com/vexpaer/justsomepaper/commit/519674a06c6f712eb9dfe841769c24ec00a1de75}{commit 519674a06c6f}.
+\bibitem{upper} X. Wang, \emph{Sharp uniform Smith entropy via cycle-space projection in two-prime fixed-depth Tate grids}, JustSomePaper, December 2026, \href{https://github.com/vexpaer/justsomepaper/commit/b65dbbae58220e4b801fa36ea702778569d27bfd}{commit b65dbbae5822}.
+\end{thebibliography}
+\end{document}

@@ -159,3 +159,6 @@ December 25: [Prime-power two-prime torsion](two-prime-power-box-torsion/PRIORIT
 December 25: [Sharp two-parameter torsion entropy](two-parameter-torsion-entropy/PRIORITY.md) credits the preceding packed-level theorem, classical graph cycle matrices and Sylvester–Hadamard bounds. New scope is uniform fixed-exponent two-factor CRT incidence maximum-order asymptotics and an unconditional logarithmic level lower bound, not general Schanuel, Tate–Shafarevich or arbitrary torsion realization at fixed primes.
 
 December 25 [Exact Smith-group saturation](cycle-replay-saturation/PRIORITY.md) credits prior two-parameter bound and classical integral graph elimination and Sylvester matrices. New exact nonsingular-square saturation and sharp saturated coefficient; not arbitrary rectangular presentations or numerical transcendence.
+
+
+December 25 [Cyclic Smith entropy and universal interval](sharp-cyclic-smith-entropy/PRIORITY.md) credits earlier grounded cycles, mixed Hadamard direct sums, sharp total-order upper, and classical integer elimination. New scope is sharp cyclic/maximum exponent/initial interval at fixed depth; no exclusive global priority or numerical claim.

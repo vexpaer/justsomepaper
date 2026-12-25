@@ -1,0 +1,12 @@
+lower p=2 q=3 k=2 g=2 m=3 n=36 h=60 log2ord=6 checks=180 brute=1200 reduced=12
+lower p=2 q=5 k=4 g=1 m=3 n=100 h=108 log2ord=12 checks=324 brute=2160 reduced=12
+lower p=3 q=5 k=2 g=4 m=8 n=225 h=320 log2ord=32 checks=960 brute=25600 reduced=64
+lower p=3 q=7 k=4 g=2 m=8 n=441 h=576 log2ord=64 checks=1728 brute=46080 reduced=64
+lower p=3 q=11 k=8 g=1 m=8 n=1089 h=1088 log2ord=96 checks=3264 brute=87040 reduced=64
+lower p=5 q=7 k=2 g=12 m=24 n=1225 h=2880 log2ord=288 checks=8640 brute=0 reduced=576
+lower p=5 q=13 k=4 g=6 m=24 n=4225 h=5184 log2ord=576 checks=15552 brute=0 reduced=576
+lower p=5 q=23 k=16 g=1 m=24 n=13225 h=12672 log2ord=768 checks=38016 brute=0 reduced=384
+lower p=7 q=11 k=2 g=24 m=48 n=5929 h=11520 log2ord=1152 checks=34560 brute=0 reduced=2304
+lower p=7 q=31 k=16 g=3 m=48 n=47089 h=76032 log2ord=4608 checks=228096 brute=0 reduced=2304
+random CRT graph selections=180, residue checks=14484, non-tree constraints=2491, all exact SNF matched
+TOTAL lower CRT label checks, independent full comparisons, residual relations 331320 162080 6360

@@ -39,3 +39,5 @@ December 25: [eleven-vector covariance criterion](order-eight-qubit-eleven-covar
 December 25: [complete eleven-vector supplement](order-eight-qubit-eleven-complete/PRIORITY.md) extends earlier covariance result by directed imbalance penalty, with a conditional twelve-vector result. Scoped original contribution and provisional priority only.
 
 December 25: [sharper twelve-vector covariance criterion](order-eight-qubit-twelve-covariance/PRIORITY.md) improves the prior conditional threshold; original scope and credits preserved.
+
+December 25: [near-isotropic twelve-vector colored quotient reduction](order-eight-qubit-twelve-near-isotropic/PRIORITY.md). Scoped low-covariance result, distinct from high-covariance envelope; standard inversion and prior sampling problem credited.

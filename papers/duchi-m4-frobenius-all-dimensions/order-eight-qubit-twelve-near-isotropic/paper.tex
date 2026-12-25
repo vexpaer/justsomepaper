@@ -1,0 +1,118 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,pdfauthor={Ximing Wang},pdftitle={Colored Quotient Reduction for Near-Isotropic Twelve-Vector Qubit Tight Frames}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\tr}{\operatorname{tr}}
+\title{Colored Quotient Reduction for Near-Isotropic Twelve-Vector Qubit Tight Frames}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a twelve-vector unit qubit tight frame, the eighth-order squared-Frobenius sampling inequality holds whenever the Bloch covariance satisfies $48\le F\le41667/800$ ($52.08375$). This resolves an explicit low-covariance interval disjoint from the previous high-covariance criterion $F>87.3633107\ldots$. The proof uses exact colored quotient-graph reduction with the special identity near $M=4I$, retaining signed cancellations between graph terms. The middle covariance regime remains open.
+\end{abstract}
+\section{A near-isotropic multiplication algebra}
+Let $g_1,\ldots,g_{12}\in S^2$ with $\sum_i g_i=0$, $M=\sum_i g_i g_i^\top$, $F=\tr(M^2)$ and $\Delta=M-4I$. Set $D_2=\tr(\Delta^2)=F-48$ and let $\delta=33/20$. Under the theorem's assumption, $D_2\le 3\delta^2/2$. Since $\Delta$ is a traceless real symmetric $3\times3$ matrix, each eigenvalue has magnitude at most $\sqrt{2D_2/3}\le\delta$. Write $h=\delta/4$, $r=3+h$, and let $C$ be the loop-free fidelity matrix $C_{ij}=(1+g_i\cdot g_j)/2$ for $i\ne j$, $C_{ii}=0$. For $p\ge1$ define the centered kernels
+\[
+ (E_p)_{ij}=\tfrac14 g_i^\top\Delta^p g_j.
+\]
+The row sums of $C$ and $E_p$ are 5 and 0, respectively. From the Gram representation one obtains the exact identities
+\[
+ C^2=2J+I+E_1,\qquad
+ CE_p=E_p+\tfrac12 E_{p+1},\qquad
+ E_p E_q=E_{p+q}+\tfrac14 E_{p+q+1},
+\]
+where $J$ is the all-ones matrix. In particular $(C^2)_{ii}\le r$, and $|(E_p)_{ij}|\le\delta^p/4$. Also $\tr C^3\le T_*=120+3D_2/4+\delta D_2/8$ because the eigenvalues of $C$ are 5, $1+\lambda_i(\Delta)/2$ ($1\le i\le3$), and eight copies of $-1$.
+
+\section{Exact colored graph identity}
+For a finite labeled multigraph $H$ with edges colored 0 (kernel $C$) or $p\ge1$ (kernel $E_p$), let $Z(H)$ be its homomorphism sum over all vertex labels in $\{1,\ldots,12\}$, with the product of the indicated edge entries. Loops colored 0 give zero. Other loops are allowed.
+By ordinary set-partition M\"obius inversion, the oriented distinct-eight path sum is the sum of $Z(P_8/\pi)$ with coefficient $\prod_{B\in\pi}(-1)^{|B|-1}(|B|-1)!$. Adjacent identifications have zero contribution. Exactly 877 partitions survive this loop check. Reduce each quotient as follows:
+\begin{itemize}
+\item An isolated vertex gives the factor 12. A degree-one vertex gives factor 5 for color 0 and zero for a positive color.
+\item A degree-two vertex with no loop is summed out by the matrix-product identities above. For two color-zero edges to distinct neighbors this gives 2 times the graph with the two edges removed, plus their identification, plus a color-1 edge. For the same neighbor the first two contributions combine to factor 3. For $C,E_p$ or $E_p,E_q$, use the latter two identities, allowing the new edge to be a loop when neighbors coincide.
+\end{itemize}
+Each reduction lowers the number of vertices, and exact rational coefficients are retained. Relabeling the small core graphs and collecting terms yields 106 nonzero colored normal forms, of which 19 have no positive color. The complete coefficient list is \texttt{normal\_forms.json}; \texttt{reduce\_full.py} computes it directly from partitions, without fitted coefficients or numerical optimization. Independently suppressing positive-color contributions reproduces the no-color expansion in \texttt{reduce.py}.
+
+\section{Bounds with cancellation}
+Let $T_*$ now use the upper bound $D_2\le3\delta^2/2$; similarly write $F_*=48+3\delta^2/2$. For an uncolored two-vertex core let $H_k=\sum_{i,j}C_{ij}^k$. We have $H_3\ge (\sum C_{ij}^2)^2/\sum C_{ij}\ge108/5$. Its combined polynomial is
+\[
+ -1390 H_3+660 H_4-24 H_5-120 H_6+36 H_7\le-838 H_3.
+\]
+Indeed the polynomial after factoring $z^3$ is increasing on $[0,1]$ and takes value $-838$ at 1. For the two three-vertex star cores, the terms are $40\sum_i A_i^2-36\sum_i A_i B_i$, where $A_i=\sum_j C_{ij}^3$ and $B_i=\sum_j C_{ij}^4$. Cauchy--Schwarz gives $B_i\ge A_i^2/r$, and $0\le A_i\le r$, so the contribution is at most $(16000/2187)12r^2$, by the cubic's one-variable maximum.
+
+The six triangle-core coefficients are $(72,240,-56,-68,80,-56)$ for the exponent triples
+$(1,2,2)$, $(1,2,3)$, $(1,2,4)$, $(1,3,3)$, $(2,2,2)$, $(2,2,3)$ respectively. Average over permutations of triangle edges $a,b,c\in[0,1]$ and factor $abc$. The resulting polynomial is
+\[
+ 24\sum_{\rm cyc}ab+40\sum_{a\ne b}ab^2-\tfrac{28}{3}\sum_{a\ne b}ab^3
+ -\tfrac{68}{3}\sum_{\rm cyc}a^2b^2+80abc-\tfrac{56}{3}abc(a+b+c).
+\]
+Each partial derivative is nonnegative: in the $a$ derivative the two terms involving a neighbor $b$ are bounded below by
+$b[24+(40-28/3)b+a(52-(136/3)b)]\ge0$, and the three-variable term by $bc[80-(56/3)(2a+b+c)]\ge0$. Hence its maximum is 212, attained at $(1,1,1)$. The summed triangle contribution is at most $212T_*$.
+
+There are five four-vertex uncolored cores with coefficients $1,11,5,3,11$. For the first, second and fourth, discard edges outside a spanning tree with two repeated edges and one single edge; this gives $12r^2\cdot5$. For the third use a spanning tree with three repeated edges, giving $12r^3$. For the fifth use the smaller of $12r\cdot25$ and the four-cycle trace bound $5^4+8+3(1+\delta/2)^4$. Thus the uncolored contribution, including the constant 83940, has the bound $U_0$ in Table~\ref{tab}.
+
+\subsection{Collecting all single color-one terms}
+There are 23 such normal forms. Put $v=3\delta^2/2$, so $D_2\le v$. The single isolated loop contributes at most $165v/4$.
+The four off-diagonal two-vertex cores combine into $\sum_{ij}(E_1)_{ij}P(C_{ij})$, with
+$P(z)=-943z^2-191z^3+220z^4-76z^5$.
+For $t=g_i\cdot g_j$, the coefficients of $P((1+t)/2)$ are
+\[
+ (-993/4,-500,-1989/8,59/8,15/8,-19/8).
+\]
+Let $Z_l=\sum_{ij}t_{ij}^l g_i^\top\Delta g_j$. The constant term vanishes. The linear term combines with removal of the artificial diagonal $P(1)$: $Z_1=\tr(\Delta M^2)\ge(8-\delta)D_2$, so this combination is nonpositive. For $l\ge2$, the matrix $\sum_{ij}t_{ij}^l g_i g_j^\top$ is positive semidefinite by the Schur product theorem and has trace $\sum t_{ij}^{l+1}\le F_*$. Hence $|Z_l|\le\delta F_*$; the remaining coefficient absolute sum is $1041/4$, giving bound $1041\delta F_*/16$.
+
+The three two-vertex loop terms combine into $\sum_i(E_1)_{ii}\sum_j f(C_{ij})$, where $f(z)/z^2=-72z+310z^2-72z^3\in[-6,166]$. The lower bound follows from $-72z+238z^2\ge-6$, and the upper bound from $166-f(z)/z^2=(1-z)(166+238z-72z^2)\ge0$. The inner row sum is between $-6r$ and $166r$. Subtract its midpoint $80r$ and use $\tr E_1=D_2/4$; this gives $80rv/4+86r\cdot12\delta/4$.
+
+For the eight three-vertex loop forms, denote the two edges incident with the loop vertex by $X,Y$ and the opposite edge by $Z$. By symmetry the combined polynomial multiplying the loop is
+\[
+ 16X^2Y^2Z+(32X-33)XYZ^2+13XYZ^3+(8X-22+4Z)XZ^3-4Z^3.
+\]
+The last contribution is nonpositive after summing the loop, since $\tr E_1\ge0$. The second term has magnitude at most $9YZ^2$ because $X(33-32X)\le1089/128<9$, and the fourth at most $22XZ^3$. Summing the tree or triangle monomials gives bound
+$\frac\delta4(16\cdot12r^2+31\cdot12\cdot5r+13T_*)$.
+
+For the seven three-vertex single off-diagonal forms, let $X$ denote the edge carrying $E_1$, $Y,Z$ the two other edge variables. Under interchange of the endpoints the combined polynomial is
+\[
+ XY^2Z(-176+72X+48Y+52Z)+24X^2Y^3+Y^2Z^2(24Y-44).
+\]
+The first term is nonpositive with magnitude at most $128XYZ$, since $Y(176-48Y)\le128$; the last has magnitude at most $44Y^2Z^2$. This gives $\frac\delta4(128T_*+68\cdot12r^2)$.
+These groupings follow from the exact coefficients and are also checked by \texttt{pointwise.py}.
+
+\subsection{Remaining colored terms}
+For every remaining normal form, bound each $E_p$ entry by $\delta^p/4$. For the subgraph of color-zero edges take a spanning forest, preferring higher multiplicities, discarding other factors since $0\le C_{ij}\le1$. Each tree edge of multiplicity one contributes row-sum bound 5, each tree edge of higher multiplicity at most $r$, and each component factor 12. This bounds the absolute homomorphism sum, including isolated vertices. The exact checker tightens the interval in the following elementary cases:
+\begin{itemize}
+\item A single positive-color loop sums to $\tr(\Delta^p)+\tr(\Delta^{p+1})/4$. Bound $|\tr\Delta^p|\le v\delta^{p-2}$ for $p\ge2$ and use positivity for even powers. Identical pairs of loops and all-even loops are nonnegative.
+\item For a two-vertex single $E_p$ edge multiplied by $C_{ij}^m$, expand $((1+t)/2)^m$ as above; the constant term is zero. For the linear term use $\tr(\Delta^p M^2)$, bounded by $(4+\delta)^2v\delta^{p-2}$ for $p\ge2$, and the bound $(8+\delta)v$ for $p=1$. Higher terms have absolute bound $\delta^pF_*$, and are nonnegative for even $p$. Subtract the artificial diagonal using the trace interval.
+\item A single loop times a parallel ordinary block of multiplicity $m$ uses the row-sum interval $[(3-h)^{m-1}/5^{m-2},r]$ for $m\ge2$, by weighted Jensen with weights $C_{ij}/5$, and the exact value 5 for $m=1$. Subtract the interval midpoint and bound the error using the pointwise loop bound.
+\item Two parallel positive-color edges have sum $\tr(E_pE_q)=\tr(M^2\Delta^{p+q})/16$, with magnitude at most $(4+\delta)^2v\delta^{p+q-2}/16$ and nonnegative for even $p+q$.
+\end{itemize}
+Use the smaller intersected upper bound or larger intersected lower bound, according to coefficient sign. Everything is rational for the fixed cap. The independent mesh checks are ancillary to the analytic inequalities, not the proof.
+
+\begin{table}[!ht]
+\centering
+\caption{Exact bounds at $\delta=33/20$ (integer ceilings shown).}
+\label{tab}
+\begin{tabular}{lr}\toprule
+Contribution & Ceil. of upper bound\\\midrule
+Uncolored $U_0$ & 113324\\
+Remaining colored forms & 20107\\
+Single isolated loop & 169\\
+Two-vertex pair & 5592\\
+Two-vertex loop & 1732\\
+Three-vertex loop & 4205\\
+Three-vertex pair & 10462\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}
+For each unit-norm complex qubit tight frame of twelve vectors with $48\le F\le41667/800$, the eighth-order squared-Frobenius sampling inequality is strict.
+\end{theorem}
+\begin{proof}
+The exact upper sum in the table before ceilings is $33037037698627711/212336640000<155925=(12)_8/2^7$. All hypotheses for the spectral cap were obtained from $F$ and the tight-frame identity. This gives the strict distinct-word comparison.
+Independent exact verification replays the 106 graph coefficients against the 19 uncolored forms, 46,368 pointwise rational mesh checks, and 171,673 mapped quotient assignments on each of six rational frames (including non-isotropic frames), matching direct subset dynamic programming. Thus the colored reduction and cap arithmetic are independently reproducible.
+\end{proof}
+
+\paragraph{Scope.}
+This covers a new explicit low-covariance interval, complementary to the high-covariance result in the previous supplement, not the intervening $52.08375<F\le87.3633107\ldots$. No arbitrary PSD or unsquared-conjecture claim, Lean formalization, external review, or certified first priority. Literature: Recht--R\'e, COLT 2012; Georgiev et al., arXiv:2511.02864v3; pinned previous qubit result \href{https://github.com/vexpaer/justsomepaper/tree/a5f60e0be576b46cfb638c1e5820a1acf9312e06/papers/duchi-m4-frobenius-all-dimensions/order-eight-qubit-twelve-covariance}{high-covariance supplement}. Run \texttt{python pointwise.py} and \texttt{python audit\_grouped.py} from the supplied proof directory.
+\end{document}

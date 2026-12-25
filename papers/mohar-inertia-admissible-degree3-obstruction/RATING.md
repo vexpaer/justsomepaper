@@ -17,3 +17,8 @@ Gemini2 G2-01 original symmetrized LP is prior (Eriksson); independent full-supp
 ## December 25 R2 reassessment
 
 **Provisional P/55** (14 difficulty,14 originality,10 importance,9 reach,4 history attention,4 methodology). Gemini2 R2 original symmetry-restricted floating MILP remains HOLD; independently derived exact negative-degree-four bound q≤16. Five-node Lagrange certificate at q=17 bounds top integer coefficient and residual budget; full-support Boolean identity forces complementary high-degree support pair (7,10) or (8,9); 12 remaining high-layer profiles and 29,592 exact integer layer vectors have zero survivors. Restriction excludes every q≥17. Prior Eriksson continuous relaxation and earlier q≤9 credited. No improved graph exponent or general polynomial-bound proof, no Lean. Difficulty, originality, reach and methodology +1 for the degree-four exact budget and reusable integer layer exclusion beyond the previous degree-three scope; no double-credit for the continuous bound or original graph importance.
+
+
+## December 25 R4 reassessment
+
+**Provisional P/62** (16 difficulty, 17 originality, 10 importance, 10 reach, 5 history attention, 4 methodology). For admissible Boolean polynomials with negative degree bound s, q≤s² for 5≤s≤14; q≤s²−1 for 15≤s≤19; q≤s²−2 for 20≤s≤23; q≤573 for s=24. Exact punctured Boolean identity and Lagrange budgets, 20 certificates and 1,466 checks. Finite range only; prior continuous relaxation credited; no general graph inertia exponent or Lean claim. Provisional P/62; independent proof and exact replay.

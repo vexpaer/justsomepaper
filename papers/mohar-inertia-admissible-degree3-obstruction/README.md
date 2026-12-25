@@ -14,3 +14,10 @@ Prior work: arXiv:2609.06319v1, Section 4 (September 2026), reports a (32,12)-ad
 ## Negative-degree-four obstruction
 
 [PDF](degree4-obstruction/paper.pdf) · [TeX](degree4-obstruction/paper.tex) · [exact verifier](degree4-obstruction/verify_degree4.py) · [priority](degree4-obstruction/PRIORITY.md). Gemini2 R2 original symmetry-restricted floating MILP remains HOLD; independently derived exact negative-degree-four bound q≤16. Five-node Lagrange certificate at q=17 bounds top integer coefficient and residual budget; full-support Boolean identity forces complementary high-degree support pair (7,10) or (8,9); 12 remaining high-layer profiles and 29,592 exact integer layer vectors have zero survivors. Restriction excludes every q≥17. Prior Eriksson continuous relaxation and earlier q≤9 credited. No improved graph exponent or general polynomial-bound proof, no Lean.
+
+
+## Degree-five through degree-24 bounds
+
+For admissible Boolean polynomials with negative degree bound s, q≤s² for 5≤s≤14; q≤s²−1 for 15≤s≤19; q≤s²−2 for 20≤s≤23; q≤573 for s=24. Exact punctured Boolean identity and Lagrange budgets, 20 certificates and 1,466 checks. Finite range only; prior continuous relaxation credited; no general graph inertia exponent or Lean claim.
+
+[PDF](degree5-through-24-obstruction/paper.pdf) · [TeX](degree5-through-24-obstruction/paper.tex) · [Verifier](degree5-through-24-obstruction/verify.py) · [Audit](degree5-through-24-obstruction/PRIORITY.md)

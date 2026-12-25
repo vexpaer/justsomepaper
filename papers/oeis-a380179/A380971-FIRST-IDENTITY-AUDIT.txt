@@ -1,0 +1,5 @@
+Conjugation: 24576 exact nonconstant coefficients; 4096 direct binary rows
+Corrected formula: 8704 top entries; 56576 full row entries
+All-ones identity: 403 exact entries; 30 literal counterexamples k=0
+Live OEIS data: 78 A380944 and 82 A380971 terms match
+PASS

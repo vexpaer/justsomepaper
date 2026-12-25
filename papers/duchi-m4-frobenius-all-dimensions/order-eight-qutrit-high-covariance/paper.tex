@@ -1,0 +1,107 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={Ximing Wang}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\tr}{\operatorname{tr}}
+\title{High-Covariance Qutrit Sampling at Length Twelve}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+Let $u_1,\ldots,u_n\in\mathbb C^3$ be unit vectors with
+$\sum_i u_iu_i^*=(n/3)I$. For the centered projectors $A_i=u_iu_i^*-I/3$,
+let $S=\sum_i |A_i\rangle\langle A_i|$, $h=\lambda_{\max}(S)$.
+Write $C_{ij}=|u_i^*u_j|^2$ off the diagonal and $C_{ii}=0$. Put $S_8=\sum_{i_1,\ldots,i_8\,\mathrm{distinct}}\prod_{j=1}^7 C_{i_j i_{j+1}}$.
+\begin{theorem}
+At $n=12$, the strict eighth-order squared-Frobenius sampling comparison
+$S_8<(12)_8/3^7$ holds whenever $h\ge38341/10000$.
+At $n=10,11$, every such frame has $h\le n/3-2/9$.
+\end{theorem}
+\begin{proof}
+Take a traceless Hermitian top eigenmatrix $E$ of $S$ with
+$\tr E^2=1$. If its eigenvalues are $x_1\le x_2\le x_3$, put
+$a=x_2-x_1,b=x_3-x_2$. Then
+$a^2+ab+b^2=3/2$, hence $a^2+b^2\ge1$ and $\max(a,b)^2\ge1/2$.
+For $p_{ij}=|\langle e_j,u_i\rangle|^2$ in the eigenbasis,
+$\sum_i p_{ij}=n/3$. The total variance identity is
+\[
+ \tau:=n/3-h
+ =\sum_i\left[a^2p_{i1}(1-p_{i1})+
+ b^2p_{i3}(1-p_{i3})+2abp_{i1}p_{i3}\right].
+\]
+For numbers in $[0,1]$ of fixed sum $s$, the minimum of the sum of
+$x(1-x)$ is $\{s\}(1-\{s\})$, by shifting mass to endpoints.
+For $n=10,11$ this is $2/9$ for each extreme eigendirection.
+The variance identity gives $\tau\ge(2/9)(a^2+b^2)\ge2/9$.
+
+Now $n=12$, $\tau\le1659/10000$. Choose the extreme eigenvector
+adjacent to the larger gap, and write $p_i$ for its squared overlap.
+Then $\tau\ge\frac12\sum_i p_i(1-p_i)$. Assign each vector to $A$
+if $p_i\ge1/2$, and $B$ otherwise. Put $\epsilon_i=\min(p_i,1-p_i)$.
+As $\epsilon_i\le2p_i(1-p_i)$, their sum is at most $4\tau<1$.
+Since $\sum_i p_i=4$, the counts must be $|A|=4,|B|=8$.
+Moreover the total error in each block is the same number $e$,
+and $e\le2\tau<1/2$. Each $\epsilon_i\le e$, so
+$\tau\ge e(1-e)$. Monotonicity on $[0,1/2]$ gives $e\le21/100$.
+
+With $P=\sum_{i\in A}u_i u_i^*$, $\tr P=4$, and its diagonal entry
+in the chosen eigendirection is $4-e$. The trace of its complementary
+two-dimensional compression is $e$. Consequently
+$\tr P^2\ge(4-e)^2+e^2/2$. Thus the total cross-block fidelity is
+\[
+ W:=\sum_{i\in A,j\in B}C_{ij}=\tr P(4I-P)
+ \le8e-3e^2/2\le32277/20000.
+\]
+
+\paragraph{Counting first-crossing paths.}
+Every row of $C$ sums to 3. For a block of size $k$, a two-step
+nonbacktracking extension from a fixed vertex has weighted sum at most
+$9(1-1/(k-1))$: if its within-block row sum is $r\le3$,
+the return deletion is at least $r^2/(k-1)$ by Cauchy--Schwarz,
+giving $3r-r^2/(k-1)\le9(1-1/(k-1))$ for $k\ge3$.
+Iterate these blocks, dropping conflicts between different blocks
+of two steps. The weighted sum of simple $l$-step rooted paths is
+therefore at most $N_k(l)=3^l(1-1/(k-1))^{\lfloor l/2\rfloor}$.
+
+A crossing path has a first crossing with $l$ preceding edges,
+$0\le l\le6$. Sum first over its ordered crossing edge. For direction
+$A\to B$, the prefix lies in the four-element block and its reverse
+weight sum is at most $(3)_l$, zero for $l>3$.
+For direction $B\to A$, the prefix is confined to eight elements:
+its weight sum is at most
+$M(l)=\min\{N_8(l),\prod_{j=0}^{l-1}\min(3,7-j)\}$.
+In both directions after the first crossing the suffix can be
+bounded by $N_{12}(6-l)$, ignoring conflicts with the prefix.
+The two directions each have total crossing-edge weight $W$.
+Thus the sum of all crossing paths is at most
+\[
+ W K,\qquad K=\sum_{l=0}^6((3)_l+M(l))N_{12}(6-l)
+ =\frac{2472279732}{456533}.
+\]
+A noncrossing eight-vertex path must lie entirely in $B$.
+Its directed loop-free $8\times8$ submatrix has row sums at most
+3; increase them independently to exactly 3 (still entries in
+$[0,1]$). The previously established directed eight-vertex
+envelope $S_8+12R\le368$ with $R\ge0$ bounds its original path sum
+by 368 by monotonicity. Hence
+\[
+ S_8\le368+WK\le\frac{2969923421063}{326095000}
+ <\frac{246400}{27}=\frac{(12)_8}{3^7}.
+\]
+Every calculation above is checked by the accompanying rational script; a separate exact dynamic program verifies 48 tight frames, separately counting crossing and noncrossing paths.
+\end{proof}
+This supplies the high-$h$ region for the twelve-vector qutrit problem,
+complementing the previously proved entry-capped near-isotropic
+regimes. The intervening spectra and the full lengths ten and eleven
+remain open, as do arbitrary PSD higher-order and unsquared sampling.
+No new Lean proof or global priority claim.
+\begin{thebibliography}{9}
+\bibitem{eight} X. Wang, \emph{Eighth-order qubit tight-frame length 8},
+2026, \href{https://github.com/vexpaer/justsomepaper/tree/1e11132767308cefa0a89dbed24d8907c1588348/papers/duchi-m4-frobenius-all-dimensions/order-eight-qubit-eight}{pinned directed-bound proof}.
+\bibitem{entry} X. Wang, \emph{Entry-Capped Colored Graph Bounds for
+Eighth-Order Qutrit Sampling}, 2026,
+\href{https://github.com/vexpaer/justsomepaper/tree/b7287181ea140acb985b73d9b75e1a72df834908/papers/duchi-m4-frobenius-all-dimensions/order-eight-qutrit-entry-capped}{pinned source}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,2 @@
+# Scope and priority
+The original Recht–Ré/Duchi conjectures and prior exact squared-Frobenius bounds are credited in the parent record. This supplement uses the previously verified directed n=8 bound as a lemma, not as a new theorem. The additional variance split and first-crossing count are scoped contributions; targeted related searches did not establish an earlier identical threshold. No global-first or full qutrit length claim, Lean or external acceptance.

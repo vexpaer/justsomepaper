@@ -1,0 +1,185 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,pdfauthor={Ximing Wang},pdftitle={Principal-Axis Row Caps and Anchored Path Bounds}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Principal-Axis Row Caps and Anchored Path Bounds\\for Eighth-Order Qubit Sampling}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+Let $g_1,\ldots,g_n\in\mathbb R^3$ with $\|g_i\|=1$ and $\sum_i g_i=0$ be the Bloch vectors of a unit-norm tight qubit frame. Write $M=\sum_i g_i g_i^\top$, $h=\lambda_{\max}(M)$ and $C_{ij}=(1+g_i\cdot g_j)/2$ for $i\ne j$, $C_{ii}=0$. Then $C$ is symmetric, has entries in $[0,1]$, and row sum $d=n/2-1$. Define
+\[
+ S_8=\sum_{i_1,\ldots,i_8\ {\rm distinct}}\prod_{j=1}^7 C_{i_j i_{j+1}}.
+\]
+\begin{theorem}
+The strict squared-Frobenius sampling inequality $S_8<(n)_8/128$ holds under the following high-spectrum thresholds, which improve the earlier bipolar regimes~\cite{bipolar}.
+\[
+\begin{array}{c|c|c|r|r}
+n& Z_0 & h\text{ lower bound}&\text{strict upper bound on }S_8 &(n)_8/128\\\midrule
+13&2841/500&1366281/125000&404234&405405\\
+14&1233/200&241089/20000&943743&945945\\
+15&33/5&318/25&2022820&2027025\\
+16&3547/500&1752209/125000&4048327&4054050
+\end{array}
+\]
+No complete new length or general PSD/unsquared theorem is asserted.
+\end{theorem}
+
+\section{Row-wise caps from the principal axis}
+Write $g_i=(z_i,u_i)$ in coordinates aligned with a top eigenvector;
+$u_i$ is its two-dimensional orthogonal component. Split by the sign,
+assigning any zero arbitrarily, into $A,B$ of sizes $a,b$. As in
+\cite{bipolar}, $Z=\sum_A z_i=-\sum_B z_i\le\min(a,b)$ and
+\[
+ h\le 2\lfloor Z\rfloor+2(Z-\lfloor Z\rfloor)^2.
+\]
+The right side is strictly increasing in $Z\ge0$, so the theorem's
+$h$ threshold forces $Z\ge Z_0$.
+Let $v=\sum_A g_i=(Z,v_\perp)$, $W=\sum_{i\in A,j\in B} C_{ij}$.
+Then $W=(ab-\|v\|^2)/2\le W_0=(ab-Z_0^2)/2$. The new ingredient is
+stronger row caps. Set $\epsilon=n/2-Z_0$, $z_A=\max(0,Z_0-a+1)$,
+$z_B=\max(0,Z_0-b+1)$.
+For any $i\in A$, write $\alpha_i=1-z_i$. The top eigenvector identity
+$\sum_i z_i u_i=0$ and $\sum_i u_i=0$ give
+\[
+ 2v_\perp=\sum_A(1-z_j)u_j-\sum_B(1+z_j)u_j .
+\]
+Since the total nonnegative coefficients on the right sum to
+$n-2Z\le2\epsilon$, retaining the term $i$ before applying
+Cauchy--Schwarz gives
+\[
+ u_i\cdot v_\perp\ge
+ \frac{(1-z_i)(1-z_i^2)}2-
+ \left(\epsilon-\frac{1-z_i}2\right)\sqrt{1-z_i^2}.
+\]
+Since $z_i\ge z_A$, the cross row sum therefore satisfies
+\begin{align}
+ c_i=\sum_{j\in B}C_{ij}&=(b-g_i\cdot v)/2\\
+ &\le\frac12\left[b-Z_0 z_A-\frac{(1-z_A)(1-z_A^2)}2
+       +\left(\epsilon-\frac{1-z_A}2\right)\sqrt{1-z_A^2}\right].
+ \label{cap}
+\end{align}
+The bound is decreasing as a function of $z_i\in[z_A,1]$:
+the derivative of the negative cubic term is at most $3/4$,
+and that of the last term is at most $1/2$
+(the latter coefficient is nonnegative because $1-z_A\le2\epsilon$);
+$Z_0>5$. Continuity handles $z_i=1$. The same argument with $A,B$
+swapped gives a cap for $B$. Denote the smaller of each cap in
+\eqref{cap}, $d$ and $W_0$ by $C_A,C_B$ respectively. We also have
+within-block row caps $D_A=d-\max(0,(b-a)/2)$ and
+$D_B=d-\max(0,(a-b)/2)$, since $c_i\ge(b-\|v\|)/2\ge(b-a)/2$
+on $A$ and $c_i\ge0$.
+
+\section{Anchored injections and expansion}
+Fix a sign pattern $s=(s_1,\ldots,s_8)$, with counts at most $a,b$.
+For a subset $U$ of labeled positions let $a_U,b_U$ be their counts.
+Define $R(U)$ recursively as $R(\{1,\ldots,8\})=1$, and otherwise
+\[
+ R(U)=\min_{\substack{i\notin U,\;|i-j|=1\\j\in U}}
+ \min\{N_{s_i}-N_{s_i,U},\, D_{s_j}\mathbf1_{s_i=s_j}
+                  +C_{s_j}\mathbf1_{s_i\ne s_j}\}\, R(U\cup\{i\}),
+\]
+where $N_A=a,N_B=b$ and $N_{A,U}=a_U,N_{B,U}=b_U$.
+This upper-bounds completion weights for \emph{any fixed admissible
+partial assignment}. Retain just the indicated edge to an already
+labeled neighbor, drop any other edge from that vertex to an already labeled position,
+and sum over its available distinct
+labels. The row cap and count bound are both uniform in existing
+labels. Induction proves the recursion, and every nonempty proper
+$U$ has an adjacent unlabeled position.
+
+Choose any matching of $t\ge1$ cross edges along the path, with
+endpoint set $U$. Write $(q)_t=q(q-1)\cdots(q-t+1)$ and
+\[
+ r_A=(a)_t(W_0/a)^t,\qquad r_B=(b)_t(W_0/b)^t.
+\]
+Their labeled injection sum is at most $\min(r_A,r_B)$:
+drop column or row distinctness respectively and apply Maclaurin
+to the distinct row or column cross sums, whose total is $W\le W_0$.
+Consequently $\min(r_A,r_B)R(U)$ bounds the pattern weight
+without attachments. The single-anchor bound $N_{s_i}R(\{i\})$
+is also available.
+
+\paragraph{Within-block attachments.}
+Suppose every matching endpoint on $A$ has a free adjacent
+within-$A$ vertex, these extra positions being distinct.
+Include all those edges and let $U'$ add their endpoints.
+For fixed matched row label $i$, summing the attached within-edge
+weight is bounded by $f(c_i)=\min(a-t,d-c_i)$; there are at most $a-t$
+unused row labels and the within row sum is $d-c_i$.
+Then drop distinctness of matched column labels and sum over
+distinct rows. By Maclaurin and concavity of
+$x\mapsto x\min(a-t,d-x)$ on $[0,d]$, this total is at most
+\[
+ (a)_t\left[\frac{W}{a}\min(a-t,d-W/a)\right]^t.
+\]
+Indeed the minimum of these two concave functions is concave.
+If $W_0/a\le d/2$, the bracket increases on $[0,W_0/a]$,
+so the corresponding bound is $r_A f(W_0/a)^t R(U')$.
+Otherwise replace the bracket by $(W_0/a)(a-t)$. Interchange
+$A,B$ for the other side.
+
+If both sides have distinct within attachments, keep both but
+apply Cauchy--Schwarz over the matching assignments with weight
+$\prod C_{ij}$ before applying Maclaurin on each side to the
+squared attachment factor. For $0\le x\le d$ and mean $\mu\le d/2$,
+the tangent remainder of $x(d-x)^2$ at $\mu$ is
+$(x-\mu)^2(x+2\mu-2d)\le0$. Hence Jensen's upper bound holds.
+Also $x(d-x)^2$ increases up to $d/3$. If $W_0/a\le d/3$,
+the squared factor is at most $\min(a-t,d-W_0/a)^2$
+in the row-weighted average; otherwise use $(a-t)^2$.
+Denote these respective unsquared factors by $f_A,f_B$.
+The resulting pattern bound is
+$\sqrt{r_A r_B(f_A f_B)^{2t}}\,R(U'')$,
+where $U''$ adds the attachments on both sides. The two added
+groups are disjoint because their signs differ.
+
+\paragraph{Cross attachments.}
+Any subset of the matched $A$ endpoints may instead attach
+distinct free adjacent cross-sign positions. Suppose there are $k$
+such attachments. For a given row $i$, summing first over its
+matched column $j$ and the extra column $j'\ne j$ gives at most
+\[
+ \sum_{j\ne j'} C_{ij}C_{ij'}
+ \le(1-1/b)c_i^2\le (1-1/b)C_A c_i.
+\]
+The alternative bound $(b-t)c_i$ follows by counting unused
+column labels. Drop column distinctness after applying these
+local bounds; retain distinct matched rows, and apply Maclaurin
+as before. Thus the pattern bound is
+$r_A\min(b-t,C_A(1-1/b))^k R(U')$, with the analogous $B$-side
+bound. Distinct free attachment positions can always be assigned
+to distinct anchors, since one path neighbor of each anchor
+endpoint is already occupied by its matched endpoint. Dropping
+other distinctness conditions to estimate the anchor sum only
+increases it; completion uses the count of labels in the actual
+admissible partial assignment.
+
+\section{Finite rational evaluation}
+For each sign pattern, take the minimum of the unrestricted
+injection count, all single-anchor and matching bounds, and the
+attachment bounds just proved. Sum the 256 values, for every group
+size with $Z_0\le a,b$ and $a+b=n$. In the supplied verifier every
+square root is rounded upward using integer arithmetic at scale
+$10^{12}$ (its multiplier in \eqref{cap} is nonnegative).
+All other operations are exact rational operations. The respective
+integer ceilings in the theorem are verified strictly below
+$(n)_8/128$. There are 75,456 cached completion states and 13,124
+matching choices across the six group-size cases.
+An independent exact integer mask DP replays 16 matrices
+(12 rational-fidelity Bloch tight frames and four convex,
+row-preserving controls), checking all caps and 11,446,292
+weighted path transitions. The earlier threshold values were
+$2289/200$, $7628/625$, $332/25$, $70729/5000$ respectively.
+The enlarged bands are nonempty in all four cases: the audit constructs tight frames from poles and opposite transverse pairs with principal eigenvalues $67/6$, $145/12$, $105/8$, and $225/16$, respectively, between the new and old high-spectrum thresholds. Their covariance and row bounds are checked exactly. Intermediate spectra and the general higher-order conjecture
+remain open; no Lean or external acceptance claim.
+
+\begin{thebibliography}{9}
+\bibitem{bipolar} X. Wang, \emph{Signed colored graphs and bipolar bounds for eighth-order qubit sampling}, 2026,
+\href{https://github.com/vexpaer/justsomepaper/tree/af3dac455a3c99f310a358f5b62dda3e466d9f9a/papers/duchi-m4-frobenius-all-dimensions/order-eight-qubit-signed-bipolar}{pinned source}.
+\bibitem{duchi} B. Recht and C. R\'e, \emph{Toward a noncommutative arithmetic-geometric mean inequality}, COLT 2012; B. Georgiev et al., arXiv:2511.02864v3, Section 28.
+\end{thebibliography}
+\end{document}
+

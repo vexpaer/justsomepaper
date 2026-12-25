@@ -1,0 +1,81 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ZZ}{\mathbb Z}
+\title{Cycle replay and sharp saturated entropy for two-prime fixed-depth Tate grids}
+\author{Ximing Wang\\South China University of Technology}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For two distinct primes $p<q$, write $P=p^2$ and $Q=q^2$. We study integral cokernels of fixed-depth box-incidence matrices on the two-prime Tate grid. Every finite Smith group realized by a nonsingular square selection at any right parameter $Q'>P$ is realized at every $Q\ge P^2$. The proof copies each residual fundamental-cycle relation into a separate right block, keeping all Smith factors. We also construct mixed-size Sylvester blocks, improving the uniform lower entropy bound to $\tfrac12P^2\log\min(P,Q/P)-O(P^2)$. Together with the cycle-norm upper bound this gives sharp leading coefficient $1/2$ in the saturated regime and, more generally, when $\log(Q/P)/\log P$ tends to at least one. These are integral incidence results, not a proof of the general numerical semi-elliptic Schanuel conjecture.
+\end{abstract}
+\section{Model and statements}
+Let $A$ have $P$ disjoint blocks $D$, each containing $P$ leaves $x$; let $B$ have $Q$ disjoint blocks $F$, each containing $Q$ leaves $y$. These are the residue-block partitions of $(\ZZ/P)^2$ and $(\ZZ/Q)^2$ at depth one. On the rows $A\times B$ allow point columns, left strips $\{x\}\times B$, right strips $A\times\{y\}$, and boxes $D\times F$. Each column is the incidence vector of its set. Selections have no repeated columns. We call a selection square if its column count equals $|A\times B|$; nonsingular means full rational rank. Write $\mathcal S(P,Q)$ for its attainable finite cokernel groups and $M(P,Q)$ for their maximum order. All logs are natural. This is the fixed-depth model of the preceding two-parameter entropy note~\cite{prior}.
+\begin{theorem}[Exact saturation]
+For every admissible $Q\ge P^2$ and every admissible $Q'>P$,
+\[
+\mathcal S(P,Q')\subseteq \mathcal S(P,Q).
+\]
+In particular the full collection of square finite Smith groups, and its maximum order, stabilize when $Q\ge P^2$.
+\end{theorem}
+\begin{theorem}[Mixed-size packing]
+Put $K=2^{\lfloor\log_2\min(P,\lfloor Q/(P-1)\rfloor)\rfloor}$. Partition $P$ into copies of $K$ and the nonzero binary digits of the remainder, with sizes $k_i$. Then
+\[
+\log M(P,Q)\ge \frac{P-1}{2}\sum_i k_i\log k_i
+\ge \frac{P-1}{2}(P\log K-2K\log2).
+\]
+In particular, with an absolute implied constant,
+\[
+\log M(P,Q)\ge \tfrac12 P^2\log\min(P,Q/P)-O(P^2).
+\]
+If $P\to\infty$ and $\log\min(P,Q/P)/\log P\to1$, then
+\[
+\log M(P,Q)=(\tfrac12+o(1))P^2\log P.
+\]
+\end{theorem}
+\section{Integral cycle reduction}
+Pivot every chosen point column against its unique row. Transpose the remaining presentation, and change the sign of box generators. A remaining point $(x,y)$ in blocks $D,F$ gives a relation
+\[
+ X_x+Y_y-L_{D,F}=0,
+\]
+where a missing strip or box generator is set to zero. The $X_x$ are shared across right blocks, whereas the other generators are local to $F$. For fixed $F$, form a directed multigraph with vertices the chosen $Y_y,L_{D,F}$ and a single ground vertex for all absent local generators. Each relation is an edge from the box endpoint to the right-strip endpoint with label $X_x$, zero if that left-strip generator is absent. Edges with both endpoints ground are loops. Distinct retained points give distinct edges even when their endpoints coincide.
+
+For a nonsingular square selection every selected local vertex must connect to ground: otherwise shifting all potentials in a component by one, while setting all $X_x=0$, gives a nonzero rational kernel. A rooted spanning tree for each local graph eliminates every local generator with unit pivots. Every non-tree edge leaves one residual relation in the $X_x$, obtained by its signed sum around the resulting simple fundamental cycle. Loops and two-edge cycles are permitted. If $r$ left strip generators remain, exactly $r$ residual relations remain after these unimodular eliminations; they form a nonsingular $r\times r$ integer matrix $C$ with the same finite cokernel, up to trivial Smith factors. In particular $r\le P^2$.
+
+For later use, each ordinary selected box appears at most once in a simple cycle, and its two incident traversals have opposite coefficients. There are at most $P$ selected boxes and at most two ground-incident edges. Hence the total number of edge labels is at most $2P+2$. Repeated occurrences of a given nonzero $X_x$ come from the same left block. When that box is a selected vertex they cancel if repeated, and when that box is absent they can only occur at two ground-incident edges, again with opposite coefficients. Thus every coordinate is $0,1,-1$ and the squared row norm is at most $2P+2$. Hadamard gives the useful bound from~\cite{prior}
+\[
+\log M(P,Q)\le \tfrac12 P^2\log(2P+2).
+\]
+\section{Replay lemma and proof of saturation}
+\begin{lemma}[Single-cycle replay]
+Fix the left-strip variables. Any simple residual cycle relation arising at a right block of any grid can be reproduced in a fresh right block containing at least $P+3$ right leaves, with exactly one more retained point than chosen local generators; its only residual relation is the original signed sum (up to sign).
+\end{lemma}
+\begin{proof}
+Keep the cycle's left leaves and their box-block identities. If the cycle contains ground, copy the cycle with precisely its non-ground selected local vertices. Preserve which original endpoints were omitted. All local labels can be copied: along the path between the ground endpoints the alternating selected vertices contain at most $P$ boxes and $P+1$ right strips; at most two additional omitted right leaves can occur at the ends. Use distinct new right leaves for distinct original right leaves on this cycle. This preserves distinct retained points, even for parallel edges. The ground loop case uses the original left block and one omitted right leaf, without any selected local vertices.
+
+If the cycle did not contain ground, its selected ordinary vertices alternate, with at most $P$ right leaves. Reproduce it but omit one of its right-strip generators, which converts that vertex to ground without changing the cycle sum. In either case the graph is a single cycle with ground (possibly a loop or two parallel edges). A spanning tree has one edge per local generator; eliminating it leaves exactly the desired row, with no additional relation. The choice of signed traversal only changes the final row by a unit.
+\end{proof}
+Apply the lemma to the $r$ fundamental cycles that produce $C$ in the source square selection. Allocate a separate right block of the target grid to each row. These blocks exist because $r\le P^2\le Q$; they have enough right leaves because $P\ge4$ and $Q\ge P^2\ge P+3$. Select exactly the original global left strip generators and the local columns of each replay. Take singleton columns at every point not retained by replay. The number of retained points equals the number of selected local generators plus $r$, so the new selection is square. Integral elimination yields precisely $C$ up to row signs, which proves nonsingularity and equality of finite cokernel groups. Equality of the stabilized sets follows by reversing the roles of any two saturated parameters. This assertion is for square nonsingular selections; a rectangular torsion presentation need not admit a basis extracted from its displayed relations.
+\section{Binary packing}
+For each group of $k_i$ left blocks, choose $P-1$ active left leaves per block and one omitted anchor. If $k_i=1$ discard that group, as its contribution to the claimed lower bound is zero. The Sylvester matrix $H_k$ has rows indexed by $s\in\{0,\ldots,k-1\}$ and entries $(-1)^{s\cdot t}$ in binary notation; $H_kH_k^T=kI$. For each $j=1,\ldots,P-1$ and $s=0,\ldots,K-1$, allocate a distinct right block. This needs $K(P-1)\le Q$ blocks. A group of size $k$ is used only when $s<k$.
+
+Inside a used right block, give each active group its own $k$ distinct right leaves indexed cyclically, with its first right leaf omitted as a strip generator and all others selected. This uses at most $P$ distinct right leaves across groups, so it fits. Select the $k$ group boxes in the right block. For group position $t$, use the two retained points in its left block at right positions $t,t+1$, taking the active left leaf $j$ in the first and the omitted anchor in the second when $H_k[s,t]=1$, and reversing when it is $-1$. The resulting grounded cycle eliminates its $2k-1$ local generators by unit pivots, leaving the signed row of $H_k$ in the active variables $X_{j,t}$. Sharing the ground does not couple cycles: within each group all other vertices are distinct, and each tree can independently be rooted there. Add singletons everywhere outside the retained points. The residual matrix is a direct sum of $P-1$ copies of $H_k$ for every group $k\ge2$. Hence its determinant magnitude is exactly $\prod_i k_i^{k_i(P-1)/2}$. In fact this realizes the direct sum of their finite Smith groups; the Smith factors of $H_{2^d}=H_2^{\otimes d}$ are $2^a$ with multiplicity $\binom da$, by tensoring the integral equivalence $H_2\sim\mathrm{diag}(1,2)$.
+
+Writing the remainder in binary, each smaller size $K/2^h$ occurs at most once. Consequently
+\[
+P\log K-\sum_i k_i\log k_i
+\le K\log2\sum_{h\ge1} h2^{-h}=2K\log2.
+\]
+Since $K\ge\tfrac12\min(P,Q/P)$ and $K\le P$, the stated uniform lower estimate follows (the factor $P-1$ costs only $O(P\log P)$). The sharp asymptotic is immediate by sandwiching with the cycle-norm upper bound. In particular it applies whenever $Q\ge cP^2$ for fixed $c>0$, and even for $Q=P^{2-o(1)}$.
+\section{Exact computational checks}
+The companion verifier constructs point-incidence presentations directly and independently eliminates local generators by integer unit pivots, then compares the residual Smith forms. It passes 300 random square comparisons (including singular controls), 150 further nonsingular examples with nontrivial finite groups, 20 direct full-matrix Smith comparisons, and eight mixed-binary size tests. The checks supplement but do not replace the proofs.
+\section{Scope}
+Saturation is an exact integral Smith-group statement for nonsingular square incidence selections in this fixed-depth box family, and the entropy estimate concerns the maximum order over those selections. Neither asserts a general number-field or numerical transcendence result, nor an exact intermediate-regime leading constant. Classical integer spanning-tree elimination and Sylvester--Hadamard identities are credited. The model is distinct from arbitrary topological torsion realization (cf. A. Newman, arXiv:1707.09271); no exhaustive global priority claim is made. AI assistance was used in mathematical research, independent checking and manuscript preparation. No Lean formalization is claimed.
+\begin{thebibliography}{9}
+\bibitem{prior} X. Wang, \emph{Two-parameter fixed-depth torsion entropy}, preceding repository note, fixed commit \href{https://github.com/vexpaer/justsomepaper/commit/5ea3803b90398629108844b1d26c196d2afbdff6}{5ea3803b9039}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,11 @@
+random exact original/replay Smith comparisons: 300 nonsingular: 3 cycles: {'grounded_cycle': 1887, 'parallel': 892, 'loop': 830, 'ungrounded_cycle': 33}
+constructed full rank comparisons: 150 nontrivial finite groups: 150 direct full-matrix SNF: 20 cycles: {'ungrounded_cycle': 389, 'grounded_cycle': 320}
+binary exact local construction: 4 9 [2, 2] active cycles: 12
+binary exact local construction: 4 25 [4] active cycles: 12
+binary exact local construction: 9 25 [2, 2, 2, 2, 1] active cycles: 64
+binary exact local construction: 9 49 [4, 4, 1] active cycles: 64
+binary exact local construction: 9 121 [8, 1] active cycles: 64
+binary exact local construction: 25 49 [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1] active cycles: 576
+binary exact local construction: 25 121 [4, 4, 4, 4, 4, 4, 1] active cycles: 576
+binary exact local construction: 25 841 [16, 8, 1] active cycles: 576
+PASS

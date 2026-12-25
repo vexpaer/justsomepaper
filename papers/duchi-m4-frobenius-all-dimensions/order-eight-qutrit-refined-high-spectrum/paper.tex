@@ -1,0 +1,207 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,pdfauthor={Ximing Wang}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\tr}{\operatorname{tr}}
+\title{Refined High-Spectrum Eighth-Order Qutrit Sampling}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+Let $u_i$ be $n$ unit vectors in $\mathbb C^3$, with
+$\sum_i P_i=mI$, $P_i=u_i u_i^*$ and $m=n/3$. Put
+$A_i=P_i-I/3$, $S=\sum_i |A_i\rangle\langle A_i|$ on the real space of
+traceless Hermitian matrices, $h=\lambda_{\max}(S)$.
+For $i\ne j$, let $C_{ij}=|u_i^*u_j|^2$, with $C_{ii}=0$.
+Then $C$ has row sum $r=m-1$, and $0\le C_{ij}\le1$. Define
+\[
+ T_8=\sum_{i_1,\ldots,i_8\,{\rm distinct}}\prod_{j=1}^7 C_{i_j i_{j+1}}.
+\]
+\begin{theorem}
+If $3\nmid n$, then $h\le m-(2n+1)/(9n)$. For $n=10,11,12$,
+the strict squared-Frobenius comparison $T_8<(n)_8/3^7$ holds
+whenever $m-h\le\tau_0$ in the following table.
+\[
+\begin{array}{c|ccc}
+ n&10&11&12\\ \midrule
+ \tau_0&19/80&533/2000&189/1000\\
+ \text{upper bound on } T_8&828&3031&9122
+\end{array}
+\]
+The $n=11$ high-spectrum region is attained by an explicit real frame.
+No complete new length or arbitrary PSD case is asserted.
+\end{theorem}
+
+\section{Fractional mass and spectral splitting}
+For any unit direction $e$, set $p_i=|\langle e,u_i\rangle|^2$,
+$V=\sum_i p_i(1-p_i)$, $\epsilon_i=\min(p_i,1-p_i)$, and
+$t=\max_i\epsilon_i$. The vector components
+$w_i=(I-ee^*)P_i e$ satisfy $\sum_i w_i=0$ and
+$\|w_i\|^2=p_i(1-p_i)$. If $3\nmid n$, rounding the $p_i$ to
+$0,1$ gives $\sum_i\epsilon_i\ge1/3$. Hence
+\[
+ V\ge(1-t)/3,\qquad
+ V\ge\frac{n}{n-1}t(1-t).
+\]
+The second inequality follows from $\|w_i\|^2\le(n-1)
+\sum_{j\ne i}\|w_j\|^2$ for an index with $\epsilon_i=t$.
+Splitting at $t=(n-1)/(3n)$, and using monotonicity of $t(1-t)$
+on $[0,1/2]$, proves $V\ge v_n:=(2n+1)/(9n)$.
+For $3\mid n$ use $v_n=0$.
+
+Choose a normalized top eigenmatrix $E$ of $S$ with eigenvalues
+$x_1\le x_2\le x_3$, $a=x_2-x_1$, $b=x_3-x_2$. As in
+the earlier high-covariance supplement \cite{high},
+$a^2+ab+b^2=3/2$ and $a^2+b^2\ge1$. In an eigenbasis of $E$,
+writing $p_{ij}=|\langle e_j,u_i\rangle|^2$, the exact variance identity is
+\[
+ \tau=m-h
+ =a^2 V_1+b^2 V_3+2ab\sum_i p_{i1}p_{i3}.
+\]
+Thus $\tau\ge v_n$ in the nonintegral case. Choose the extreme
+eigendirection adjacent to the larger gap (whose square is
+$g\ge1/2$). Its direction variance $V$ satisfies
+$g(V-v_n)\le\tau-v_n$, hence
+$V\le V_*:=2\tau_0-v_n$ for $\tau\le\tau_0$.
+
+Round the chosen overlaps $p_i$ into blocks $A=\{i:p_i\ge1/2\}$,
+$B=A^c$. We use $A,B$ also for their cardinalities.
+Since $\sum_i\epsilon_i\le2V_*$ and $\sum_i p_i=m$, the
+thresholds in the table force $A=3,4,4$ respectively:
+$2V_*<2/3$ for $n=10,11$ and $2V_*<1$ for $n=12$.
+Let $d_A=\max(A-m,0)$, $d_B=\max(m-A,0)$.
+The two error sums are necessarily $e_A=e+d_A$, $e_B=e+d_B$,
+where $e\ge0$ and $e\le V_*-(d_A+d_B)/2$. Both are below $1/2$.
+In each block $G$ with size $k$ and error sum $f$, its variance
+$V_G=\sum_{i\in G}\epsilon_i(1-\epsilon_i)$ lies between
+$f(1-f)$ and $f$.
+
+\section{Cross weight with the off-diagonal correction}
+Let $Q=\sum_{i\in A}P_i$. It has trace $A$, chosen diagonal entry
+$A-e_A$, and complementary two-dimensional compression of trace $e_A$.
+With $L=\|\sum_{i\in A}w_i\|=\|\sum_{i\in B}w_i\|$, we obtain
+\begin{equation}
+ W=\sum_{i\in A,j\in B}C_{ij}=\tr Q(mI-Q)
+ \le mA-(A-e_A)^2-e_A^2/2-2L^2.\label{W}
+\end{equation}
+For either block $G$, let $f$ be its error sum and $f'$ that of the
+other block. If $f>0$, the largest error in $G$ is at least
+\[
+ z=\max\left\{\frac f k,\ 1-\frac{V_*-f'(1-f')}{f}\right\}.
+\]
+Indeed $\max\epsilon_i\ge\sum \epsilon_i^2/f$ and
+$V_G\le V_*-f'(1-f')$. As $f<1/2$, the triangle and
+Cauchy--Schwarz inequalities imply
+\[
+ L\ge\left[\sqrt{z(1-z)}-\sqrt{(k-1)(f-z)}\right]_+.
+\]
+The square roots are not evaluated approximately in the proof.
+For each interval $e\in[l,u]$ of width at most $10^{-5}$,
+set $f_-=l+d_G$, $f_+=u+d_G$, $f'_- =l+d_{G^c}$.
+Discard it if $f_-(1-f_-)+f'_-(1-f'_-)>V_*$.
+Otherwise use
+$z_-=\max\{f_-/k,1-(V_*-f'_-(1-f'_-))/f_-\}$, interpreting
+the second term as zero if $f_-=0$. Discard infeasible
+$z_->f_+$. The lower bound on $L$ is obtained with
+$z_-$ and $f_+$ in the two square roots, respectively rounding
+the first down and the second up to multiples of $10^{-10}$
+by integer square roots. Substitution of $u+d_A$ for $e_A$
+in the increasing quadratic in \eqref{W} gives an exact
+rational upper bound on the whole interval. Use $G=B$ for
+$n=10$, $G=A$ otherwise. The supplied \texttt{verify.py} covers
+the entire closed error intervals, including endpoints, and yields
+\[
+\begin{array}{c|rr|c}
+ n&\text{retained intervals}&\text{excluded intervals}&W\text{ upper bound}\\\midrule
+ 10&1492&6008&5197/5000\\
+ 11&6523&6879&7443/5000\\
+ 12&25302&12498&2316/1250
+\end{array}
+\]
+
+\section{Prefix-aware first-crossing enumeration}
+Suppose a rooted extension has $q$ available unused vertices.
+For two steps with distinct new vertices, let $x$ be the total
+weight of its first choices. The second step must avoid returning
+to the root, so the sum is at most $rx-x^2/q$ by Cauchy--Schwarz.
+It is also at most $x\min(r,q-1)$, by counting available choices.
+Both bounds increase with $x$ on $0\le x\le\min(q,r)$
+for the three present values $r\ge2$. Put
+\[
+ R(q,t)=
+ \prod_{j=0}^{\lfloor t/2\rfloor-1}
+ \min\{rx_j-x_j^2/(q-2j),\ x_j\min(r,q-2j-1)\}
+ \begin{cases}1&t\ \mathrm{even},\\\min(r,q-t+1)&t\ \mathrm{odd},\end{cases}
+\]
+where $x_j=\min(r,q-2j)$ and $R(q,0)=1$.
+This bounds the total weight of simple rooted $t$-step
+extensions by iterating two-step bounds while deleting consumed vertices.
+
+A crossing path has a first crossing edge of weight $c$. If
+it starts in a block of size $k\in\{A,B\}$, with $l$ prior
+edges, the reverse prefix and subsequent suffix have bounds
+$R(k-1,l)$ and $R(n-l-2,6-l)$. In one of these two extensions,
+the first row has available row weight at most $r-c$, because
+the edge back across the chosen crossing is excluded.
+Choose the suffix when the start block is $A$ or $l=0$,
+and otherwise the prefix. This chosen extension has positive
+length and at least $q_0$ initial available vertices,
+where $q_0=6,6,7$ for $n=10,11,12$. In particular $q_0-1\ge r$.
+For at least two steps the first factor is decreased from
+$r^2(1-1/q)$ to at most $r(r-c)-(r-c)^2/q$.
+The ratio is at most $1-\gamma c$ with
+$\gamma=(q_0-2)/(r(q_0-1))$. For one step the same conclusion
+follows from the bound $r-c$. Discarding additional conflicts
+only enlarges the estimates. Therefore, writing
+\[
+ K=\sum_{k\in\{A,B\}}\ \sum_{l=0}^{\min(k-1,6)}
+ R(k-1,l)R(n-l-2,6-l),
+\]
+the total crossing-path weight is at most
+$K\sum_{i\in A,j\in B}C_{ij}(1-\gamma C_{ij})
+\le K(W-\gamma W^2/(AB))$.
+Here the two directions of every crossing appear in the two
+$k$ terms of $K$, not as an extra factor of two.
+For $n=10,11$ a noncrossing path of length eight cannot exist;
+for $n=12$ the eight-vertex block contributes at most $368$
+by padding its directed matrix to row sum $3$ and applying
+the earlier directed envelope \cite{directed}.
+The polynomial $W-\gamma W^2/(AB)$ is increasing on the
+certified interval starting at zero. Exact arithmetic gives
+\[
+\begin{array}{c|cc|c}
+n&K&\gamma&\text{strict upper bound (rounded up)}\\\midrule
+10&5904059/7290&12/35&828\\
+11&475077632/229635&3/10&3031\\
+12&3764637/784&5/18&9122
+\end{array}
+\]
+Each bound is strictly below $(n)_8/3^7$.
+This proves the comparison.
+
+\paragraph{Nonvacuity and verification.}
+For $n=11$, in each of the coordinate planes $(1,2)$ and
+$(3,2)$ take three copies of $(\sqrt{1-s},\sqrt{s})$
+and one $(\sqrt{1-t},-\sqrt{t})$, with the second component
+in the common direction $e_2$, $s=1/45$, $t=4/15$.
+Add three copies of $e_2$. Since $3s+t=1/3$ and
+$9s(1-s)=t(1-t)$, the frame operator is $(11/3)I$.
+The Rayleigh quotient of $\operatorname{diag}(1,0,-1)/\sqrt2$
+is $2299/675>11/3-533/2000$, proving that the new eleven-vector
+regime is nonempty. No attainment claim is made for the length-ten
+high band. The length-twelve band includes repeated orthonormal bases.
+An independent rational mask DP checks 29 matrices (including
+these tight-frame constructions and non-frame symmetric row-bounded
+controls), with 1,051,688 weighted path transitions.
+The remaining qutrit spectra, arbitrary-PSD higher-order and
+unsquared sampling remain unresolved. No Lean or global priority claim.
+
+\begin{thebibliography}{9}
+\bibitem{high} X. Wang, \emph{High-Covariance Qutrit Sampling at Length Twelve},
+2026, \href{https://github.com/vexpaer/justsomepaper/tree/cc9f110d73f4f397f232efe70b0d488697f3ee92/papers/duchi-m4-frobenius-all-dimensions/order-eight-qutrit-high-covariance}{pinned source}.
+\bibitem{directed} X. Wang, \emph{Eighth-order qubit tight-frame length 8},
+2026, \href{https://github.com/vexpaer/justsomepaper/tree/1e11132767308cefa0a89dbed24d8907c1588348/papers/duchi-m4-frobenius-all-dimensions/order-eight-qubit-eight}{pinned directed-bound proof}.
+\end{thebibliography}
+\end{document}

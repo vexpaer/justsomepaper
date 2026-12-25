@@ -1,0 +1,2 @@
+Explicit nonvacuous n=11 high-h frame: s= 1/45 t= 4/15 h>= 2299/675
+Exact independent path DP: 29 matrices; 1051688 weighted transitions; all crossing/noncrossing certificates PASS.

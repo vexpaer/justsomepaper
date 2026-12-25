@@ -15,3 +15,8 @@ Gemini2 G2-04 independently repaired: joint triangle/quadrilateral orbit average
 
 
 December 25 Sobolev reassessment: **Provisional A/68** (17 difficulty,17 originality,12 importance,12 reach,6 history,4 methodology). Gemini2 G2-04 follow-up independently corrected: for fixed finite integer s, degenerate weighted derivative norm admits zero-loss resolvent at 0<κ≤1/[2000(s+1)]; rotation-averaged weights give ordinary H^s adjoint coercivity and joint right inverse in H^{-s}. Explicit H^{-1} right inverse norm≤600/κ for κ≤1/2000. 22 rational inequalities and 101 exact integer-order coefficient checks pass. Prior L² identity and classical ellipse coordinates credited. No positive-regularity right inverse, nonlinear persistence, or full Birkhoff claim; weighted completion can contain poles. No Lean. Provisional A/68. Reach +1 for the rigorous negative-order joint operator result across finite Sobolev orders, no transfer of the nonlinear parent problem's significance.
+
+
+## December 25 reassessment
+
+**Provisional A/74** (difficulty 19, originality 18, importance 12, reach 14, history_attention 6, method_innovation 5). For every fixed real s>1, simultaneous triangular and quadrilateral orbit-average surjectivity on ordinary H^s with bounded right inverse O_s(κ⁻¹), order-dependent κ interval. Signed negative-order energy, corrected low-frequency edges, Fourier second-variation control. For each fixed N,k and sufficiently small κ(N,k), genuinely nonelliptic normal graphs give simultaneous reflection defects O(ε^(N+1)) in C^(k−1). Cyclic mean-phase constraint ensures exact invariance of Taylor residuals. Prior individual-resonance work credited; no exact nonlinear caustics, fixed-κ all-order or s=1 claim. Independent exact checks pass; no Lean.

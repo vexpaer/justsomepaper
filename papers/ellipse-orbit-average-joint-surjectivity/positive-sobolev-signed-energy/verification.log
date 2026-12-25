@@ -1,0 +1,9 @@
+Independent exact JavaScript BigInt/Fraction replay (same identities, separate implementation):
+diagonal Fourier identities: 610
+off-diagonal Fourier zeros: 4880
+rational finite-mode lower inequalities: 20010
+analytic polynomial inequalities: PASS (100 even orders and 10,000 n checks)
+fractional low-mode distinct edges/signs: 608 608
+fractional-order rational derivative inequalities: 6060
+all checks PASS
+

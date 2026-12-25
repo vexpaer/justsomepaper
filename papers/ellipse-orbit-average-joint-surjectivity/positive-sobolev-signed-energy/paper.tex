@@ -1,0 +1,358 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\T}{\mathbb T}
+\newcommand{\PF}{\mathcal T}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\title{Positive-Order Joint Sobolev Surjectivity for Two Ellipse Orbit Averages via a Signed Energy}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 25, 2026}
+\pdfinfo{/Author (Ximing Wang) /Title (Positive-Order Joint Sobolev Surjectivity for Two Ellipse Orbit Averages)}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the triangular and quadrilateral caustic orbit maps of a near-circular ellipse, we prove surjectivity of their simultaneous orbit-average operator on ordinary positive Sobolev spaces of every fixed real order \(s>1\), onto the product of the respective invariant ranges. A bounded linear right inverse has norm \(O_s(\kappa^{-1})\) for sufficiently small positive eccentricity parameter \(\kappa\), with a smallness threshold that may depend on \(s\). The proof uses a signed quadratic form on negative-order distributions rather than a singular weight. Averaging over the triangle rotation diagonalizes its infinitesimal commutator on all invariant Fourier modes, and changing finitely many matrix entries corrects the constant and, where needed, other low modes. A uniform quadratic-form Taylor estimate follows from elementary differential-resolvent and Fourier commutators, without an operator-norm Taylor expansion of pullbacks. We also derive finite-order simultaneous approximate reflection for nonelliptic perturbations, without asserting exact nonlinear caustics.
+\end{abstract}
+
+\section{Statement and geometric input}
+Let \(\T=\mathbb R/(2\pi\mathbb Z)\), with normalized Lebesgue measure. For the ellipse with squared semiaxes \(1+\kappa,1-\kappa\), work in triangular angular coordinates from \cite{base}. The forward caustic maps are
+\[
+R(t)=t+2\pi/3,\qquad T_\kappa=\Theta_\kappa S\Theta_\kappa^{-1},\qquad
+S(t)=t+\pi/2 .
+\]
+For clarity the exact smooth conjugacy may be defined by \(\Theta_\kappa(0)=0\),
+\[
+\Theta_\kappa'(\sigma)=c_\kappa q_\kappa(\sigma)^{-1/2},
+\quad q_\kappa(\sigma)=4(1+\kappa x)
+    (1-\kappa^2-\lambda(1+\kappa x)),\quad x=\cos(2\sigma),
+\quad
+\lambda=\frac{3(1-\kappa^2)}{2+2\sqrt{1+3\kappa^2}},
+\]
+with \(c_\kappa=(\operatorname{mean}q_\kappa^{-1/2})^{-1}\). These coordinates and \(T_\kappa\) use the classical caustic parameters and invariant density \cite{RR,Bialy}; the quadrilateral map in normal angle is exactly \(S\), as verified in \cite{base}. In particular \(R^3=T_\kappa^4=I\). Smoothness in \((\kappa,t)\), including \(\kappa=0\), follows from the displayed formulas and the smooth inverse theorem, since \(q_\kappa>0\) and \(\Theta'_\kappa>0\) on a compact interval about zero.
+
+For a smooth orientation-preserving circle diffeomorphism \(F\), write \(U_Fh=h\circ F\) and \(\PF_F\) for its adjoint under Lebesgue distribution pairing, i.e., on smooth densities,
+\[
+\PF_F f(y)=f(F^{-1}y)/F'(F^{-1}y).
+\]
+Let
+\[
+P_3=\tfrac13\sum_{j=0}^2 U_R^j,\qquad
+P_4=\tfrac14\sum_{j=0}^3 U_{T_\kappa}^j,
+\qquad Z_i^s=\operatorname{Ran}(P_i:H^s\to H^s).
+\]
+Both are bounded projections; their ranges are the respective invariant functions, not necessarily the same as the invariant densities. The Sobolev norm is \(\norm{f}_{H^u}^2=\sum_{n\in\mathbb Z}(1+n^2)^u|\widehat f_n|^2\).
+
+\begin{theorem}\label{thm:main}
+For every fixed real \(s>1\), there exist \(\delta_s>0\) and \(M_s<\infty\) such that for \(0<\kappa\le\delta_s\),
+\[
+(P_3,P_4):H^s(\T)\longrightarrow Z_3^s\times Z_4^s
+\]
+has a bounded linear right inverse of norm at most \(M_s/\kappa\), with the ordinary product Hilbert norm. The assertion concerns each fixed order separately; neither one common positive parameter interval for all orders nor compatibility of the right inverses between orders is claimed.
+\end{theorem}
+
+\section{A signed energy on negative-order distributions}
+We first give the even-integer proof with completely explicit Fourier lower bounds and differential-resolvent operators. Section~\ref{sec:fractional} extends these arguments to every real order \(s>1\).
+Use the near-identity commutator lift \(C_\kappa=R^{-1}T_\kappa^{-1}RT_\kappa\). Expansion of the above formula gives \(\Theta_\kappa(t)=t+\frac12\kappa\sin2t+O(\kappa^2)\), whence \(T_\kappa(t)=t+\pi/2-\kappa\sin2t+O(\kappa^2)\). Consequently
+\[
+C_\kappa(t)=t+\kappa g(t)+O(\kappa^2),\qquad
+g(t)=-\sqrt3\sin(2t+\pi/6).
+\]
+All expansions are smooth Taylor expansions in any fixed finite derivative order; they also follow from \cite[Sec.~2]{base}. A constant change of angle to \(x=t+\pi/12\) leaves \(R\) unchanged and makes \(g(x)=-\sqrt3\sin2x\). We use this angle henceforth. Let \(D_\kappa=\PF_{C_\kappa}\), \(D_0=I\). Its infinitesimal density generator is
+\[
+Xf=-\partial_x(gf).
+\]
+
+Put \(s=2m\) with \(m\ge1\). Let \(A=(I-\partial_x^2)^m\), \(J=A^{-1}\), and \(j_n=(1+n^2)^{-m}\), so \(J e^{inx}=j_n e^{inx}\).
+For the multiplication operator \(M_\phi\), \(\phi(x)=\cos2x\), and the orthogonal projection \(\Pi_0\) onto constant functions, define the bounded self-adjoint operator
+\[
+B=M_\phi-2(\Pi_0M_\phi+M_\phi\Pi_0),\qquad
+\mathcal E(f)=\langle Jf,BJf\rangle_{L^2}.
+\]
+This is a real signed quadratic form on \(H^{-s}\), not a positive norm or a singular weighted Hilbert space. The finite-rank change flips precisely the two couplings between mode zero and modes \(\pm2\). It is essential for the sign at zero.
+
+\begin{lemma}\label{lem:spectral}
+There exists \(d_s>0\) such that for every smooth \(R\)-invariant \(f\),
+\[
+-\left.\frac{d}{d\kappa}\mathcal E(D_\kappa f)\right|_{\kappa=0}
+ \ge d_s\norm{f}_{H^{-s}}^2.
+\]
+One may take
+\[
+ d_s=\min\left\{2\cdot5^{-m},\frac25(2m-1)(10/17)^m\right\}.
+\]
+\end{lemma}
+\begin{proof}
+Write \(f=\sum_{n\in3\mathbb Z}f_n e^{inx}\), since \(R\)-invariance is exactly this restriction on modes. In the orthonormal Fourier basis the nonzero entries of \(X\) on a single mode are
+\[
+X e^{inx}=\frac{\sqrt3}{2}
+   \bigl((n+2)e^{i(n+2)x}-(n-2)e^{i(n-2)x}\bigr).
+\]
+The matrix of \(B\) is supported on pairs whose indices differ by \(2\), with entries \(1/2\), except that pairs touching zero have entry \(-1/2\). Thus in
+\(-2\operatorname{Re}\langle Jf,BJXf\rangle\) all off-diagonal shifts are by \(4\) or \(-4\) and disappear on the \(3\mathbb Z\) subspace. The remaining coefficient relative to \(j_n^2|f_n|^2\) is
+\[
+a_0=2\sqrt3\,j_2,\qquad
+a_n=\frac{\sqrt3}{2j_n}\left((n-2)j_{n-2}-(n+2)j_{n+2}\right)
+\quad (n\in3\mathbb Z,\ n\ne0).
+\]
+For \(n<0\) this coefficient equals the one at \(-n\). For \(n\ge3\), set \(b(u)=u(1+u^2)^{-s/2}\). Then
+\[
+b(n-2)-b(n+2)=\int_{n-2}^{n+2}
+ ((s-1)u^2-1)(1+u^2)^{-s/2-1}\,du .
+\]
+The integrand is nonnegative for \(u\ge1\), \(s\ge2\). On \(u\in[n,n+1]\) we have
+\[
+\frac{(s-1)u^2-1}{1+u^2}\ge \frac45(s-1),
+\qquad \frac{(1+u^2)^{-m}}{j_n}\ge(10/17)^m.
+\]
+The first follows from \(9(s-1)\ge4s+1\), and the second follows from
+\(17(1+n^2)-10(1+(n+1)^2)=(n-3)(7n+1)\ge0\).
+Integrating over this subinterval gives the asserted lower bound for \(a_n\), using \(\sqrt3>1\). The zero coefficient obeys the stated lower bound as well. Parseval proves the result.
+\end{proof}
+
+\section{Uniform Taylor control of the conjugated quadratic form}
+A direct Taylor expansion \(D_\kappa=I+\kappa X+O(\kappa^2)\) in operator norm on \(H^{-s}\) is generally false for composition operators. We instead control the quadratic form itself, including high-frequency directions.
+
+\begin{lemma}\label{lem:taylor}
+There exist a compact interval \(0\le\kappa\le k_0\) and \(L_s<\infty\), depending only on \(s\) and the smooth family, such that for every smooth \(f\),
+\[
+\left|\frac{d^2}{d\kappa^2}\mathcal E(D_\kappa f)\right|
+\le L_s\norm{f}_{H^{-s}}^2
+\quad (0\le\kappa\le k_0).
+\]
+Consequently the first-order Taylor remainder of \(\mathcal E(D_\kappa f)\) is bounded by \(L_s\kappa^2\norm f_{H^{-s}}^2/2\), uniformly also after extension to distributions.
+\end{lemma}
+\begin{proof}
+Set \(v_\kappa=\partial_\kappa C_\kappa\circ C_\kappa^{-1}\), smooth in both variables. On smooth densities \(\partial_\kappa D_\kappa=X_\kappa D_\kappa\), where \(X_\kappa f=-\partial_x(v_\kappa f)\). This follows by differentiating the integral pairing of a test function with the pushed-forward density. Its Lebesgue formal adjoint is \(X_\kappa^\dagger=v_\kappa\partial_x\).
+
+We give details of the elementary commutator bounds. Let \(\mathcal A\) be the algebra of \(L^2\)-bounded operators obtained by finite sums, products, and adjoints from smooth multiplication operators, operators of finite rank with smooth kernels, and \(\partial^jJ\) for \(0\le j\le s\). For every smooth periodic \(v\), and every operator \(H\in\mathcal A\), \([v\partial,H]\) is bounded on \(L^2\), initially on smooth functions. For the multiplication and finite-rank generators this is immediate by Leibniz and integration by parts. For the remaining generator, use
+\[
+[v\partial,\partial^jJ]=[v\partial,\partial^j]J-\partial^jJ[v\partial,A]J.
+\]
+The two differential commutators have order at most \(j\) and \(s\), respectively; every differential operator of order at most \(s\) with smooth coefficients followed by \(J\) is bounded on \(L^2\) by Fourier multipliers and multiplication. This proves the claim for generators, hence for sums and products. For adjoints use \((v\partial)^\dagger=-v\partial-v'\) (real \(v\)) and the bounded multiplication by \(v'\). For the parameter family all bounds are uniform on a compact parameter interval because only finitely many derivatives of \(v_\kappa\) are involved.
+
+Write \(P=JBJ\) as the quadratic-form operator and use the identity
+\[
+ X_\kappa^\dagger J H J+J H J X_\kappa
+ =J\left(E_\kappa H+H E_\kappa^\dagger
+             +[v_\kappa\partial,H]-H M_{v_\kappa'}\right)J,
+\qquad E_\kappa=[A,X_\kappa^\dagger]J .
+\]
+Indeed \(A X_\kappa^\dagger J=X_\kappa^\dagger+E_\kappa\), \(J X_\kappa A=X_\kappa+E_\kappa^\dagger\). The differential operator \([A,X_\kappa^\dagger]\) has order at most \(s\), so \(E_\kappa\in\mathcal A\). For \(H=B\), the term \([v_\kappa\partial,B]\) is a smooth multiplication plus finite-rank smooth operator, and all the other terms are in \(\mathcal A\). Hence
+\(Q_\kappa=X_\kappa^\dagger P+P X_\kappa=J H_\kappa J\)
+with \(H_\kappa\in\mathcal A\) uniformly bounded. The same identity and the generator commutator bound show that \(X_\kappa^\dagger Q_\kappa+Q_\kappa X_\kappa\) is \(J\) times an \(L^2\)-bounded operator times \(J\), with uniform bound. Replacing \(v_\kappa\) by its parameter derivative gives the identical bounded-form statement for \(\dot Q_\kappa\).
+
+Now differentiate the quadratic form twice on smooth densities. The first derivative is \(\langle D_\kappa f,Q_\kappa D_\kappa f\rangle\), and the second is
+\[
+\left\langle D_\kappa f,
+ (X_\kappa^\dagger Q_\kappa+Q_\kappa X_\kappa+\dot Q_\kappa)
+ D_\kappa f\right\rangle .
+\]
+The transfers \(D_\kappa\) are uniformly bounded on \(H^{-s}\) by duality from the chain rule on \(H^s\) and smoothness on the compact family. The preceding algebra estimates prove the desired bound. Taylor's theorem for the scalar quadratic form and density of smooth functions in \(H^{-s}\) now give the uniform remainder, without differentiating arbitrary distributions in operator norm.
+\end{proof}
+
+\section{Coercivity and the right inverse}
+Let \(f\in H^{-s}\) satisfy \(\PF_R f=f\). Smooth Fourier truncation preserves this invariance. Lemmas \ref{lem:spectral} and \ref{lem:taylor} yield, for
+\(0<\kappa\le \min(k_0,d_s/(1+L_s))\),
+\[
+ \mathcal E(f)-\mathcal E(D_\kappa f)
+ \ge (d_s/2)\kappa\norm{f}_{H^{-s}}^2.
+\]
+Since \(B\) is bounded and \(D_\kappa\) is uniformly bounded on \(H^{-s}\), there is \(b_s<\infty\) with
+\[
+|\mathcal E(f)-\mathcal E(D_\kappa f)|
+ \le b_s\norm{f}_{H^{-s}}\norm{(I-D_\kappa)f}_{H^{-s}} .
+\]
+For example, \(\norm B(1+\sup_\kappa\norm{D_\kappa}_{H^{-s}\to H^{-s}})\) suffices, by the quadratic difference identity. Thus on the \(R\)-invariant distribution space,
+\[
+\norm f_{H^{-s}}\le \frac{2b_s}{d_s\kappa}
+                     \norm{(I-\PF_{C_\kappa})f}_{H^{-s}}. \tag{1}
+\]
+This bound is specifically on the rotation-invariant subspace; it does not assert a signed form is a norm or that the entire commutator transfer is invertible.
+
+For
+\[
+Y_3^{-s}=\{f\in H^{-s}:\PF_R f=f\},\qquad
+Y_4^{-s}=\{f\in H^{-s}:\PF_{T_\kappa} f=f\}
+\]
+let \(f_3\in Y_3^{-s}\), \(f_4\in Y_4^{-s}\), and \(r=f_3-f_4\). Put \(D=\PF_R\), \(V=\PF_{T_\kappa}\). The exact telescoping identity of \cite{base}, valid also on distributions, is
+\[
+(I-D^{-1}V^{-1}DV)f_3=
+ [D^{-1}(I-V^{-1})+D^{-1}V^{-1}D(I-V)]r .
+\]
+All transfers on the right are uniformly bounded in \(H^{-s}\) on the compact interval. The composition order gives \(D^{-1}V^{-1}DV=\PF_{C_\kappa}\). Applying (1), followed by the triangle inequality for \(f_4\), proves
+\[
+\norm{f_3}_{H^{-s}}+\norm{f_4}_{H^{-s}}
+ \le (M_s/\kappa)\norm{f_3-f_4}_{H^{-s}}
+\]
+for a finite \(M_s\) independent of \(\kappa\) on the indicated interval. The closed ranges of the dual projections are exactly the spaces \(Y_i^{-s}\), since averaging the finite-group transfer action projects onto its invariants.
+
+Given \((g_3,g_4)\in Z_3^s\times Z_4^s\), define on the difference space \(Y_3^{-s}-Y_4^{-s}\) the functional
+\[
+\Lambda(f_3-f_4)=\langle g_3,f_3\rangle-\langle g_4,f_4\rangle,
+\]
+using the duality \(H^s,H^{-s}\). The coercivity estimate makes this well defined and bounded by \(M_s\norm{(g_3,g_4)}_{H^s\oplus H^s}/\kappa\). It extends first to the closure, then by zero on the Hilbert orthogonal complement in \(H^{-s}\). By duality this yields \(h\in H^s\), depending linearly on the data, with the asserted norm bound. Testing on \(f_i=P_i^\dagger v\), where \(v\in H^{-s}\) is arbitrary and the other invariant dual variable is zero, gives \(P_i h=g_i\). This proves Theorem \ref{thm:main} for the even integer orders.
+
+
+\section{Extension to every real order \(s>1\)}\label{sec:fractional}
+For arbitrary real \(s>1\) let \(a(\xi)=(1+\xi^2)^{s/2}\), \(A=a(-i\partial_x)\), \(J=A^{-1}\), \(j_n=(1+n^2)^{-s/2}\). The low-mode correction is enlarged, and the differential commutator estimate is replaced by an elementary Fourier estimate.
+
+\subsection*{Positivity with finitely many corrected modes}
+Choose an integer \(N\ge3\) with \(N-2\ge1/\sqrt{s-1}\) and \(N^2\ge2s/(s-1)\). For every \(n\in3\mathbb Z\) with \(|n|\le N\), replace the entries of \(M_\phi\) at the indicated positions (and the transposed entries) by
+\[
+ B_{n,n+2}=-\tfrac12\operatorname{sgn}(n+2),
+ \qquad B_{n,n-2}=\tfrac12\operatorname{sgn}(n-2).
+\]
+No two such unordered edges coincide, because exactly one endpoint lies in \(3\mathbb Z\); and \(n\pm2\ne0\). This is a finite-rank smooth self-adjoint modification which still has bandwidth \(2\) in the same sense as above. The diagonal coefficient of \(-\frac{d}{d\kappa}\mathcal E(D_\kappa f)|_0\) relative to \(j_n^2|f_n|^2\) for these modes is now
+\[
+ \frac{\sqrt3}{2j_n}
+ \bigl(|n+2|j_{n+2}+|n-2|j_{n-2}\bigr)>0,
+\]
+by the explicit density generator. There is no cross-mode contribution on \(3\mathbb Z\). For \(|n|>N\) the unmodified formula of Lemma~\ref{lem:spectral} applies. For positive \(n>N\), the integral there is nonnegative throughout \([n-2,n+2]\) by choice of \(N\); on \([n,n+1]\),
+\[
+\frac{(s-1)u^2-1}{1+u^2}\ge\frac{s-1}{2},
+\qquad
+\frac{(1+u^2)^{-s/2}}{j_n}\ge (10/17)^{s/2}.
+\]
+The first inequality follows from \(u^2\ge2s/(s-1)\), the second from the same polynomial inequality as before. Hence all the unmodified diagonal coefficients are bounded below by
+\(\frac{\sqrt3}{4}(s-1)(10/17)^{s/2}>0\). The minimum of this number and the finitely many corrected positive coefficients is a valid \(d_s>0\). This proves the analogue of Lemma~\ref{lem:spectral} for all real \(s>1\).
+
+\subsection*{Fractional commutator and Taylor estimates}
+For smooth real \(v,w\), put \(E_v=[A,v\partial_x]J\). We prove both \(L^2\)-boundedness of \(E_v\) and of \([w\partial_x,E_v]\), with bounds controlled by finitely many derivatives of \(v,w\). The Fourier representation is
+\[
+ E_v=\sum_{r\in\mathbb Z}\widehat v_r\,M_{e^{irx}}\,e_r(-i\partial_x),
+ \qquad e_r(\xi)=i\xi\left(\frac{a(\xi+r)}{a(\xi)}-1\right).
+\]
+Write \(\langle\xi\rangle=(1+\xi^2)^{1/2}\).
+For \(j=0,1,2\), \(|a^{(j)}(\xi)|\le C_{s,j}\langle\xi\rangle^{s-j}\).
+The elementary inequality
+\(\langle x+t\rangle^\alpha\le C_\alpha\langle x\rangle^\alpha
+\langle t\rangle^{|\alpha|}\) for real \(\alpha\) follows by applying
+\(\langle x+t\rangle\le\sqrt2\langle x\rangle\langle t\rangle\)
+also to \(x=(x+t)-t\).
+The mean value theorem on \(a\), and then on \(a'\) in the identity
+\[
+\left(\frac{a(\xi+r)}{a(\xi)}\right)'=
+\frac{a'(\xi+r)-a'(\xi)}{a(\xi)}-
+\frac{a'(\xi)}{a(\xi)}
+  \left(\frac{a(\xi+r)}{a(\xi)}-1\right),
+\]
+therefore give bounds, for some finite \(C_s,k_s\),
+\[
+ \left|\frac{a(\xi+r)}{a(\xi)}-1\right|
+ \le C_s|r|\langle r\rangle^{k_s}/\langle\xi\rangle,\qquad
+ \left|\left(\frac{a(\xi+r)}{a(\xi)}\right)'\right|
+ \le C_s|r|\langle r\rangle^{k_s}/\langle\xi\rangle^2 .
+\]
+Consequently
+\[
+ |e_r(\xi)|\le C_s\langle r\rangle^{k_s+1},
+ \qquad |e_r'(\xi)|\le C_s\langle r\rangle^{k_s+1}/\langle\xi\rangle .
+\]
+The displayed Fourier-shift sum for \(E_v\) converges absolutely in \(L^2\) operator norm by rapid decay of \(\widehat v_r\).
+
+Expand \(w=\sum_{b\in\mathbb Z}\widehat w_b e^{ibx}\). The term of the commutator \([w\partial_x,E_v]\) with shifts \(b,r\) sends mode \(\ell\) to mode \(\ell+b+r\) with coefficient
+\[
+ i\widehat w_b\widehat v_r\left((\ell+r)e_r(\ell)-\ell e_r(\ell+b)\right).
+\]
+Split the bracket into \(r e_r(\ell)+\ell(e_r(\ell)-e_r(\ell+b))\).
+For the second term integrate the derivative bound, using
+\(|\ell|/\langle\ell+t\rangle\le\sqrt2\langle t\rangle\) for \(|t|\le|b|\). The supremum in \(\ell\) of the bracket is thus at most
+\[
+ C_s\langle r\rangle^{k_s+2}(1+|b|\langle b\rangle).
+\]
+The double sum of shift operator norms converges absolutely by smoothness of \(v,w\). These proofs give bounds in terms of finitely many derivatives, and thus uniform bounds for the compact smooth parameter families in question. The same commutator bound holds for \(E_v^\dagger\), by taking adjoints and using \((w\partial_x)^\dagger=-w\partial_x-M_{w'}\).
+
+For a bounded \(H\) built from smooth multiplication, smooth finite rank, \(E_v,E_v^\dagger\) by sums and products, it follows that \([w\partial_x,H]\) is \(L^2\)-bounded. The exact identity in Lemma~\ref{lem:taylor}
+\[
+X_\kappa^\dagger JHJ+JHJX_\kappa
+=J(E_{v_\kappa}H+HE_{v_\kappa}^\dagger+
+ [v_\kappa\partial_x,H]-H M_{v_\kappa'})J
+\]
+is still valid. For \(H=B\), the commutator with \(v_\kappa\partial_x\) is again smooth multiplication plus smooth finite rank. Thus the first-variation operator \(Q_\kappa=JH_\kappa J\) has \(H_\kappa\) in the described algebra. Applying the identity to \(H_\kappa\) gives precisely the bounded second-variation terms already used; replacing \(v_\kappa\) by \(\partial_\kappa v_\kappa\) treats \(\dot Q_\kappa\). Uniform boundedness of the pullbacks on any fixed real-order \(H^s\) follows by Sobolev interpolation from the chain-rule bounds on its adjacent integer spaces, and duality gives boundedness on \(H^{-s}\). Lemma~\ref{lem:taylor} therefore holds unchanged at real \(s>1\). The coercivity and duality argument from the preceding section proves Theorem~\ref{thm:main}.
+
+At \(s=1\), the high-mode infinitesimal diagonal coefficient of the unmodified signed form tends to zero from below as \(|n|\to\infty\): the derivative of \(u(1+u^2)^{-1/2}\) is \((1+u^2)^{-3/2}\), so the coefficient has magnitude \(O(n^{-2})\); any finite-rank correction leaves this obstruction intact. This is an obstruction to this particular proof, not a non-surjectivity result for the joint orbit-average operator on \(H^1\). That order is left unresolved here.
+
+\section{Finite-order nonlinear simultaneous reflection}\label{sec:finite}
+The positive-order inverse has a finite-order nonlinear consequence. This uses a cyclically symmetric choice of polygon phase, rather than fixing one vertex. It does not assert the existence of any exact nonlinear caustic. Compare the recursive persistence conditions for individual resonances near a circle in \cite{KR}.
+
+\begin{theorem}\label{thm:finite}
+Fix integers \(N\ge 1\) and \(k\ge 1\). For every sufficiently small \(\kappa>0\) (depending on \(N,k\)), there exist normal displacements \(u_1,\ldots,u_N\in C^{N+k+2}(\T)\), with \(u_1\ne0\), from the boundary of the ellipse, such that the normal graph with displacement
+\[
+u_\epsilon=\sum_{j=1}^N\epsilon^j u_j
+\]
+is strictly convex and nonelliptic for all sufficiently small nonzero real \(\epsilon\). It has families of closed triangular and quadrilateral polygons parametrized by every boundary starting point, with unit-tangent reflection residuals \(O(\epsilon^{N+1})\) in \(C^{k-1}\). Their phase-reduced perimeters differ from the respective unperturbed constant perimeters by \(O(\epsilon^{N+1})\) in \(C^k\). In particular this gives simultaneous finite-order approximate reflection to every prescribed finite order, not simultaneous exact caustics.
+\end{theorem}
+
+\begin{proof}
+Write \(\sigma\) for the physical normal angle, \(n(\sigma)=(\cos\sigma,\sin\sigma)\), and \(h_0(\sigma)=\sqrt{1+\kappa\cos2\sigma}\). The unperturbed boundary \(r_0=h_0 n+h'_0 n'\) is parametrized for perturbation purposes by
+\(r_u(\sigma)=r_0(\sigma)+u(\sigma)n(\sigma)\).
+For \(q=3,4\) use unperturbed action coordinates
+\(\theta_3=\Theta_\kappa,\ \theta_4=I\), and let \(d_q=2\pi/q\).
+In the appropriate action coordinate write the lifted polygon vertices as
+\[
+t_j=a+jd_q+z_j,\quad 0\le j<q,\qquad
+\sum_{j=0}^{q-1}z_j=0,\qquad t_q=t_0+2\pi .
+\]
+Define the perimeter
+\[
+\mathcal A_q(a,z;u)
+=\sum_{j=0}^{q-1}
+\left|r_u(\theta_q^{-1}(t_{j+1}))-r_u(\theta_q^{-1}(t_j))\right|.
+\]
+At \(u=0,z=0\) the vertices form the given reflecting polygon. At \(\kappa=0\), its perimeter Hessian on the zero-sum deviation space is the quadratic form
+\(-\frac12\sin(\pi/q)\sum_j(\dot z_{j+1}-\dot z_j)^2\).
+It is negative definite there. By continuity, compactness of the phase circle, and the finite set of \(q\), it stays uniformly negative definite for sufficiently small \(\kappa\). Hence, for any sufficiently small finite-dimensional smooth family of \(C^2\) displacements, there is a unique nearby stationary \(z=z_q(a,u)\) with respect to all zero-sum deviations, obtained by the finite-dimensional implicit function theorem with phase and the family parameters as external variables. All chords stay bounded away from zero. Higher regularity in the external variables follows from the same theorem when the displacements possess the corresponding higher derivative orders.
+
+Put \(\ell_q(a,u)=\mathcal A_q(a,z_q(a,u);u)\).
+Cyclic reindexing of the lifted vertices takes \(a\) to \(a+d_q\) and \(z_j\) to \(z_{j+1\bmod q}\). It preserves the zero-sum condition and the closed polygon perimeter, so uniqueness of the nearby stationary deviation gives the exact identities
+\(\ell_q(a+d_q,u)=\ell_q(a,u)\), and the corresponding cyclicity of the stationary vertices. Constrained stationarity means that the unconstrained partial derivatives \(\partial_{t_j}\mathcal A_q\) all equal one scalar \(\lambda_q(a,u)\). As the sum of phase derivatives of the deviations is zero,
+\[
+\partial_a\ell_q=q\lambda_q .
+\]
+The derivative of a perimeter with respect to a vertex parameter divided by the boundary speed in that parameter is its unit-tangent reflection residual. That speed is uniformly positive for small displacements. The starting-vertex map \(a\mapsto a+z_0(a,u)\) is a circle diffeomorphism close to the identity in \(C^1\) when the displacements are small in higher norms. All phases thus give the claimed family through every boundary point.
+
+The first variation of the reduced perimeter at \(u=0\) is computed holding the stationary deviations fixed, because their first contribution is annihilated by stationarity. At the reflecting vertices the edge variations give
+\[
+D\ell_q(a,0)[\eta]
+=2\sum_{j=0}^{q-1}\sin\beta_q(\sigma_j)\eta(\sigma_j),
+\qquad \sigma_j=\theta_q^{-1}(a+jd_q).
+\]
+Here \(\beta_q\) is the acute angle with the tangent, or equivalently its sine is the positive normal component of an incoming edge. The ellipse Joachimsthal integral gives \(\sin\beta_q(\sigma)=c_q h_0(\sigma)\) with \(c_q>0\) constant for this caustic (see \cite{Bialy,base}). Express both reduced perimeters in the common triangular coordinate \(t=\Theta_\kappa(\sigma)\), by pulling back \(\ell_4\) through \(a=\Theta_\kappa^{-1}(t)\). Their combined derivative is then
+\[
+\eta\longmapsto
+(6c_3P_3 w,8c_4P_4 w),\qquad
+w=(h_0\eta)\circ\Theta_\kappa^{-1}.
+\]
+The exact cyclicity identities show that their values lie respectively in \(Z_3^s,Z_4^s\) whenever sufficiently regular. Smooth composition and multiplication by \(h_0>0\) are Sobolev isomorphisms, so Theorem~\ref{thm:main} proves that this combined derivative is onto \(Z_3^s\times Z_4^s\) for each fixed \(s>1\) and its sufficiently small interval.
+
+Choose
+\[
+u_1(\sigma)=h_0(\sigma)^{-1}\cos(5\Theta_\kappa(\sigma)).
+\]
+The joint derivative vanishes on it: the triangle rotation kills frequency 5, and the quadrilateral average annihilates functions odd under the half-turn. Indeed \(\Theta_\kappa(\sigma+\pi)=\Theta_\kappa(\sigma)+\pi\) and \(T_\kappa^2(t)=t+\pi\).
+This displacement is not tangent to the local family of ellipses. At the base ellipse the normal displacement for varying center \(b\) and positive definite shape matrix \(Q\) is \(b\cdot n+(n^{\mathsf T}\dot Q n)/(2h_0)\). The second term is even under the half-turn and the first is in the two-dimensional translation span. Our displacement is odd, and at \(\kappa=0\) it tends to \(\cos5\sigma\), which is orthogonal to that span. It stays outside the span for small \(\kappa\). Ellipses form a smooth finite-dimensional embedded local manifold in normal graph coordinates: the center and positive definite matrix are recovered from the support function, and the independent displayed infinitesimal variations give an injective differential. Thus a curve in normal graph coordinates with initial tangent \(u_1\) cannot intersect that manifold at a sequence of nonzero parameters tending to zero (the normalized secants of an embedded smooth finite-dimensional manifold approach its tangent space). This proves nonellipticity for sufficiently small nonzero parameters, and convexity follows by \(C^2\) closeness.
+
+For clarity, the order-by-order construction uses only finitely many Sobolev orders and permits a shrinking eccentricity interval. For \(N\ge2\) choose integer \(s_N=N+k+4\), and recursively \(s_j=s_{j+1}+N+4\) for \(2\le j<N\). Restrict \(\kappa\) to the intersection of the finitely many intervals from Theorem~\ref{thm:main} and the preceding geometric smallness conditions. Suppose the coefficients through order \(j-1\) have already been chosen, with \(u_i\in H^{s_i}\) for \(2\le i<j\), and lower-order Taylor coefficients of the combined reduced perimeters vanish. For \(i<j\) the Sobolev embedding gives \(u_i\in C^{s_j+j+2}\), since \(s_i-1\ge s_j+N+3\ge s_j+j+2\); \(u_1\) is smooth. The stationary equation differentiates the perimeter once in vertex coordinates, so the implicit solution for this finite polynomial family is \(C^{s_j+j+1}\) jointly in phase and parameter. Therefore the order-\(j\) residual coefficient of the combined reduced perimeters lies in \(H^{s_j}\) and in the product invariant range. Select \(u_j\in H^{s_j}\) by applying a right inverse of the combined derivative to the negative of this pair. Appending \(\epsilon^j u_j\) leaves lower Taylor coefficients unchanged and adds precisely the linear derivative on \(u_j\) at order \(j\): this follows by introducing an independent scalar multiplying \(u_j\), using the chain rule at \((\epsilon,0)=(0,0)\), then substituting that scalar equal to \(\epsilon^j\). The displacement regularity suffices for these finitely many derivatives. In particular all coefficients through \(N\) now vanish, with no adjustment to the nonelliptic first tangent. For \(N=1\) only the first tangent is needed.
+
+All the chosen coefficients are at least \(C^{N+k+3}\) (for \(N\ge2\) by \(H^{s_N}\) embedding). The stationary family and its reduced perimeter are at least \(C^{N+k+2}\) in phase and parameter. Taylor's formula with bounded mixed derivatives yields the \(C^k\) perimeter remainder \(O(\epsilon^{N+1})\). The phase derivative identity and positive boundary speeds give the \(C^{k-1}\) reflection error of that order; changing to the starting-vertex parameter preserves this estimate, since its inverse has bounded derivatives at these orders. This proves the theorem.
+\end{proof}
+
+The symmetry used here is exact for the polygon with a zero-sum phase constraint, not for the arbitrary fixed-start reduced polygon. It does not supply a nonlinear inverse or a convergent infinite-order construction. The threshold for \(\kappa\) may shrink with \(N\) and \(k\); one cannot pass to all orders at a fixed nonzero \(\kappa\) from this argument.
+
+\paragraph{Scope and relationship to nonlinear billiards.}
+The method differs from the earlier degenerate weighted Sobolev estimate \cite{weighted}, which establishes an inverse in negative rather than positive Sobolev spaces. It avoids singular-weight matching entirely. The estimate holds for each fixed real \(s>1\) with an order-dependent parameter interval and non-explicit finite constants \(L_s,b_s\); no uniform tame inverse on a common interval or simultaneous smooth right inverse is established. Nor does it establish a neighborhood of nonlinear perturbations with two prescribed caustics. The nonlinear reduced polygon length in support-normal coordinates has a missing tangential term at the fixed starting vertex: reflection there holds only if the reduced length is stationary in that vertex. Thus an orbit-invariance or no-loss derivative argument valid at an exact caustic cannot be carried off it without additional analysis. The infinitesimal preservation of one prescribed elliptic caustic is classical \cite{BZ}; local Birkhoff rigidity results \cite{KKZ,KS} address different, richer caustic assumptions. OpenRSI PC-7649 and PC-6259 remain open here. No Lean formalization is claimed. AI-assisted research includes the review and independent reconstruction of a Gemini2 partial draft. The companion verifier checks exact Fourier arithmetic and the rational inequalities, not finite-dimensional inverse approximations.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{base} X. Wang, \emph{Unweighted Joint Surjectivity of the Triangle and Quadrilateral Orbit Averages on Near-Circular Ellipses}, December 25, 2026, JustSomePaper, commit 95b72be563cdbf8eab41ecf4b2d75a0353358015.
+\bibitem{weighted} X. Wang, \emph{A Weighted Sobolev Resolvent and Distributional Joint Surjectivity for Near-Circular Ellipse Orbit Averages}, December 25, 2026, JustSomePaper, commit 772cc4fc9d011885173659af274f53854b0fd267.
+\bibitem{RR} R. Ram\'irez-Ros, On Cayley conditions for billiards inside ellipsoids, \emph{Nonlinearity} 27 (2014), 1003--1028; arXiv:1211.6557.
+\bibitem{Bialy} M. Bialy, Mather $\beta$-Function for Ellipses and Rigidity, \emph{Entropy} 24 (2022), 1600, DOI:10.3390/e24111600.
+\bibitem{KR} C. E. Koudjinan and R. Ram\'irez-Ros, High-order persistence of resonant caustics in perturbed circular billiards, \emph{Ergodic Theory and Dynamical Systems}, published online October 23, 2025.
+\bibitem{BZ} Y. Baryshnikov and V. Zharnitsky, Billiards and nonholonomic distributions, \emph{J. Math. Sci.} 128 (2005), 2706--2710.
+\bibitem{KKZ} V. Kaloshin, C. E. Koudjinan, K. Zhang, Birkhoff Conjecture for Nearly Centrally Symmetric Domains, \emph{Geom. Funct. Anal.} (2024), DOI:10.1007/s00039-024-00695-6.
+\bibitem{KS} V. Kaloshin and A. Sorrentino, On the local Birkhoff conjecture for convex billiards, \emph{Ann. of Math.} 188 (2018), 315--380.
+\end{thebibliography}
+\end{document}
+

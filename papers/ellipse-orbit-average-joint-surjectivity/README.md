@@ -12,3 +12,10 @@ This is a scoped complete operator theorem on already-known ellipses, not a proo
 ## Weighted Sobolev and distributional joint surjectivity
 
 [PDF](sobolev-weighted-resolvent/paper.pdf) · [TeX](sobolev-weighted-resolvent/paper.tex) · [exact verifier](sobolev-weighted-resolvent/verify_weighted.py). Gemini2 G2-04 follow-up independently corrected: for fixed finite integer s, degenerate weighted derivative norm admits zero-loss resolvent at 0<κ≤1/[2000(s+1)]; rotation-averaged weights give ordinary H^s adjoint coercivity and joint right inverse in H^{-s}. Explicit H^{-1} right inverse norm≤600/κ for κ≤1/2000. 22 rational inequalities and 101 exact integer-order coefficient checks pass. Prior L² identity and classical ellipse coordinates credited. No positive-regularity right inverse, nonlinear persistence, or full Birkhoff claim; weighted completion can contain poles. No Lean. Provisional A/68.
+
+
+## Positive-order joint Sobolev surjectivity and finite-order reflection
+
+For every fixed real s>1, simultaneous triangular and quadrilateral orbit-average surjectivity on ordinary H^s with bounded right inverse O_s(κ⁻¹), order-dependent κ interval. Signed negative-order energy, corrected low-frequency edges, Fourier second-variation control. For each fixed N,k and sufficiently small κ(N,k), genuinely nonelliptic normal graphs give simultaneous reflection defects O(ε^(N+1)) in C^(k−1). Cyclic mean-phase constraint ensures exact invariance of Taylor residuals. Prior individual-resonance work credited; no exact nonlinear caustics, fixed-κ all-order or s=1 claim. Independent exact checks pass; no Lean.
+
+[PDF](positive-sobolev-signed-energy/paper.pdf) · [TeX](positive-sobolev-signed-energy/paper.tex) · [Verification files](positive-sobolev-signed-energy/)

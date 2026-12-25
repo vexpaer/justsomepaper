@@ -59,16 +59,16 @@
     "papers/ellipse-orbit-average-joint-surjectivity": {
       "grade": "A",
       "assessment": "provisional",
-      "total": 68,
+      "total": 74,
       "dimensions": {
-        "difficulty": 17,
-        "originality": 17,
+        "difficulty": 19,
+        "originality": 18,
         "importance": 12,
-        "reach": 12,
+        "reach": 14,
         "history_attention": 6,
-        "method_innovation": 4
+        "method_innovation": 5
       },
-      "basis": "Gemini2 G2-04 independently repaired: joint triangle/quadrilateral orbit averages on near-circular ellipses 0<κ≤10^-3 surject unweighted L² onto invariant function ranges, with right inverse bound 12/κ and lower 1/(2κ). Exact weighted contraction and rotation-average weight identity bridge invariant dual norms; 38 exact inequalities and 3280 substitutions. Classical caustic coordinates credited, not nonlinear Birkhoff–Poritsky or Sobolev tame inverse. No Lean; priority provisional. Gemini2 G2-04 follow-up independently corrected: for fixed finite integer s, degenerate weighted derivative norm admits zero-loss resolvent at 0<κ≤1/[2000(s+1)]; rotation-averaged weights give ordinary H^s adjoint coercivity and joint right inverse in H^{-s}. Explicit H^{-1} right inverse norm≤600/κ for κ≤1/2000. 22 rational inequalities and 101 exact integer-order coefficient checks pass. Prior L² identity and classical ellipse coordinates credited. No positive-regularity right inverse, nonlinear persistence, or full Birkhoff claim; weighted completion can contain poles. No Lean. Provisional A/68.",
+      "basis": "Gemini2 G2-04 independently repaired: joint triangle/quadrilateral orbit averages on near-circular ellipses 0<κ≤10^-3 surject unweighted L² onto invariant function ranges, with right inverse bound 12/κ and lower 1/(2κ). Exact weighted contraction and rotation-average weight identity bridge invariant dual norms; 38 exact inequalities and 3280 substitutions. Classical caustic coordinates credited, not nonlinear Birkhoff–Poritsky or Sobolev tame inverse. No Lean; priority provisional. Gemini2 G2-04 follow-up independently corrected: for fixed finite integer s, degenerate weighted derivative norm admits zero-loss resolvent at 0<κ≤1/[2000(s+1)]; rotation-averaged weights give ordinary H^s adjoint coercivity and joint right inverse in H^{-s}. Explicit H^{-1} right inverse norm≤600/κ for κ≤1/2000. 22 rational inequalities and 101 exact integer-order coefficient checks pass. Prior L² identity and classical ellipse coordinates credited. No positive-regularity right inverse, nonlinear persistence, or full Birkhoff claim; weighted completion can contain poles. No Lean. Provisional A/68. For every fixed real s>1, simultaneous triangular and quadrilateral orbit-average surjectivity on ordinary H^s with bounded right inverse O_s(κ⁻¹), order-dependent κ interval. Signed negative-order energy, corrected low-frequency edges, Fourier second-variation control. For each fixed N,k and sufficiently small κ(N,k), genuinely nonelliptic normal graphs give simultaneous reflection defects O(ε^(N+1)) in C^(k−1). Cyclic mean-phase constraint ensures exact invariance of Taylor residuals. Prior individual-resonance work credited; no exact nonlinear caustics, fixed-κ all-order or s=1 claim. Independent exact checks pass; no Lean. Provisional A/74.",
       "assessment_date": "2026-12-25",
       "gate_checks": {
         "A": true,
@@ -85,7 +85,16 @@
         "papers/ellipse-orbit-average-joint-surjectivity/sobolev-weighted-resolvent/verify_weighted.py",
         "papers/ellipse-orbit-average-joint-surjectivity/sobolev-weighted-resolvent/verification.log",
         "papers/ellipse-orbit-average-joint-surjectivity/sobolev-weighted-resolvent/PRIORITY.md",
-        "papers/ellipse-orbit-average-joint-surjectivity/sobolev-weighted-resolvent/README.md"
+        "papers/ellipse-orbit-average-joint-surjectivity/sobolev-weighted-resolvent/README.md",
+        "papers/ellipse-orbit-average-joint-surjectivity/positive-sobolev-signed-energy/paper.tex",
+        "papers/ellipse-orbit-average-joint-surjectivity/positive-sobolev-signed-energy/paper.pdf",
+        "papers/ellipse-orbit-average-joint-surjectivity/positive-sobolev-signed-energy/verify_signed_energy.py",
+        "papers/ellipse-orbit-average-joint-surjectivity/positive-sobolev-signed-energy/verification.log",
+        "papers/ellipse-orbit-average-joint-surjectivity/positive-sobolev-signed-energy/root-signed.log",
+        "papers/ellipse-orbit-average-joint-surjectivity/positive-sobolev-signed-energy/verify_finite_order.py",
+        "papers/ellipse-orbit-average-joint-surjectivity/positive-sobolev-signed-energy/finite-order-verification.log",
+        "papers/ellipse-orbit-average-joint-surjectivity/positive-sobolev-signed-energy/root-finite.log",
+        "papers/ellipse-orbit-average-joint-surjectivity/positive-sobolev-signed-energy/README.md"
       ]
     },
     "papers/catch-up-counter-translation": {

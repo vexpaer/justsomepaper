@@ -1,0 +1,5 @@
+# Scope and priority audit — December 25–26, 2026
+
+R9 independently strengthened: all finite simple ordinary line graphs of maximum degree Δ≥2 admit signing norm≤2√(Δ−1), without root regularity; every finite simple graph of Krausz dimension ≤3 and Δ≥58 also admits this bound without minimum or uniform clique sizes. Exact optimum signed K11 norm √13; local norm-sum method obstruction only. Paley and Cullinan–Hajir explicit interval credited, unrestricted counterexample literature distinguished. Exact 13,949 triples, 33,866 small-clique matrices and 200 irregular root PSD certificates pass; nonuniform and low-degree constructions are new scope (difficulty and originality +1 each, E/79). No unrestricted Bilu–Linial or Lean.
+
+The manuscript credits the preceding work and primary sources. Targeted literature comparison found no identical verified new scoped result; not an exhaustive priority certification. Authorship checked on the actual PDF first page: Ximing Wang, South China University of Technology. No release, external submission, or Lean verification claimed.

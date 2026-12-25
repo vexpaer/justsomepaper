@@ -27,3 +27,10 @@ G2-05 Round 7, independently reconstructed: for any odd composite or prime-power
 [PDF](regular-line-graphs/paper.pdf) · [TeX](regular-line-graphs/paper.tex) · [exact verifier](regular-line-graphs/verify.js) · [scope](regular-line-graphs/PRIORITY.md).
 
 G2-05 R8 independent major extension: every finite simple d-regular line graph (d≥2, simple root), whether or not the unsigned base is Ramanujan, admits an explicit signing of norm ≤2√(d−1). Root degree≥4 uses local conference matrices and prime intervals; cubic and (2,3) semiregular cases use locally maximal cuts and exact block quotients; all other semiregular cases closed. Generalizes to regular edge-clique partitions of membership at most three and clique order≥21, including linear 3-uniform regular hypergraph intersection graphs. Exact T(10) norm≤6 replaces floating greedy. 1,753 finite prime-power checks, eight conference identities, 28 exact PSD graph checks pass. Classical incidence/conference inputs credited, prior general counterexamples distinguished; general Ramanujan-base conjecture still open, no Lean. E/77 provisional.
+
+
+## Irregular ordinary line graphs and Krausz-three maximum degree
+
+R9 independently strengthened: all finite simple ordinary line graphs of maximum degree Δ≥2 admit signing norm≤2√(Δ−1), without root regularity; every finite simple graph of Krausz dimension ≤3 and Δ≥58 also admits this bound without minimum or uniform clique sizes. Exact optimum signed K11 norm √13; local norm-sum method obstruction only. Paley and Cullinan–Hajir explicit interval credited, unrestricted counterexample literature distinguished. Exact 13,949 triples, 33,866 small-clique matrices and 200 irregular root PSD certificates pass; nonuniform and low-degree constructions are new scope (difficulty and originality +1 each, E/79). No unrestricted Bilu–Linial or Lean.
+
+[PDF](irregular-line-graphs-and-krausz-three/paper.pdf) · [TeX](irregular-line-graphs-and-krausz-three/paper.tex) · [Verification](irregular-line-graphs-and-krausz-three/)

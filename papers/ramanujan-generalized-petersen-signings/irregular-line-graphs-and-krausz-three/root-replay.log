@@ -1,0 +1,16 @@
+888 exact affine prime-power inequalities PASS; equality at t=18
+6145 sorted triples, t<=57, load <=15; 7804 sorted triples, 58<=t<=76, Ramanujan load PASS
+Uniform clique sizes 6,9,10,12..18 and 21..888 pass
+K_3 normalized signings=2; squared norm <= 4: 2 exact PSD PASS
+K_4 normalized signings=8; squared norm <= 5: 6 exact PSD PASS
+K_5 normalized signings=64; squared norm <= 5: 12 exact PSD PASS
+K_6 normalized signings=1024; squared norm <= 5: 12 exact PSD PASS
+K_7 normalized signings=32768; squared norm <= 9: 840 exact PSD PASS
+8 conference identities; 11 exact additional clique witnesses PASS
+Cartesian K_1 x K_2 x K_58: d=58, n=116, exact support and load PASS
+Cartesian K_2 x K_2 x K_57: d=58, n=228, exact support and load PASS
+Cartesian K_3 x K_3 x K_55: d=58, n=495, exact support and load PASS
+Cartesian K_4 x K_5 x K_52: d=58, n=1040, exact support and load PASS
+49 exact two-clique pair checks and affine tail PASS
+Low-degree row weights and exact comparisons PASS
+200 deterministic irregular root graph exact PSD certificates; line maximum degrees 3,4,5,6 counts 50,50,50,50

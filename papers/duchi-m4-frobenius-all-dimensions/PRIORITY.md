@@ -54,3 +54,5 @@ December 25: [high-covariance qutrit n12](order-eight-qutrit-high-covariance/PRI
 
 
 December 25: [refined high-spectrum qutrit bounds](order-eight-qutrit-refined-high-spectrum/PRIORITY.md), off-diagonal cancellation and prefix-aware crossing counts; earlier directed and high-covariance results explicitly credited. Restricted theorem, provisional priority only.
+
+December 25: [principal-axis anchored paths](order-eight-qubit-anchored-path/PRIORITY.md), four strictly expanded high-covariance intervals; prior signed-bipolar bounds credited. No unrestricted or global priority claim.

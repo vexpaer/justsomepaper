@@ -34,3 +34,6 @@ December 25: [ten-vector qubit extension](order-eight-qubit-ten/PRIORITY.md), sc
 
 
 December 25: [eleven-vector covariance criterion](order-eight-qubit-eleven-covariance/PRIORITY.md), restricted new five-degree envelope and strict high-covariance regime, no full n11 claim.
+
+
+December 25: [complete eleven-vector supplement](order-eight-qubit-eleven-complete/PRIORITY.md) extends earlier covariance result by directed imbalance penalty, with a conditional twelve-vector result. Scoped original contribution and provisional priority only.

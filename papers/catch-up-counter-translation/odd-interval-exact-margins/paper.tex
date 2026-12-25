@@ -1,0 +1,77 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\title{Odd-Interval Catch-Up Margins from Highest-Counter Reductions}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the exact physical odd-interval Catch-Up margin in the entire low residual-deficit range at explicit linear translation thresholds. Further parity-compatible middle branches and the first parity-mismatched boundary are determined. The proof is a consequence and refinement of the previously established even-interval margin strategies, together with the earlier cut-scan nonloss construction of Cairn C-154. The proposed general infinite-shift duality and remaining middle signs are not proved. The finite physical duality can fail even where the odd-interval formula is exact.
+\end{abstract}
+\section{States and exact reductions}
+For a finite set $S$ of distinct positive integers and a designated player trailing by $d\ge0$, write $M(S,d)$ for that player's optimal final signed score margin. A pick $x<d$ leaves the same player on turn, now trailing by $d-x$. A pick $x\ge d$ passes the turn to the opponent, now trailing by $x-d$; at equality that opponent is the designated next picker. With no remaining counters the margin is $-d$. The recurrence is therefore
+\[
+ M(S,d)=\max_{x\in S}
+ \begin{cases}M(S\setminus\{x\},d-x)&x<d,\\
+ -M(S\setminus\{x\},x-d)&x\ge d.
+ \end{cases}
+\]
+Define
+\[
+ F_a(m,d)=M(\{a,\ldots,a+2m-1\},d),\quad
+ G_a(m,r)=M(\{a,\ldots,a+2m-2\},a+r).
+\]
+For $0\le r\le2m-1$, picking the largest counter in $F_a(m,2m-1-r)$ always passes the turn and leaves exactly the state $G_a(m,r)$. Consequently
+\begin{equation}\label{maxeven}
+ F_a(m,2m-1-r)\ge-G_a(m,r).
+\end{equation}
+Equality requires optimality of this particular opening, not merely its legality. When $0\le r\le2m-2$, choosing the largest counter in the odd interval similarly gives
+\begin{equation}\label{maxodd}
+ G_a(m,r)\ge-F_a(m-1,2m-2-r).
+\end{equation}
+Here $F_a(0,0)=0$.
+\section{Established strategies and a threshold refinement}
+We rely on the following earlier results. The parity-compatible even-interval draw theorem of Martinez~\cite{cairn} gives $F_a(m,d)=0$ for $0\le d\le m$, $d\equiv m\pmod2$, and $a\ge2m-1$. Its constructive nonloss strategy, when run by the initially active player, starts with the highest counter: if $d<m$, this follows from the ordinary first phase; if $d=m$, the signed margin of the active player is $D=-m<E=m$, also in the first phase. The sole exceptional response in that construction arises only when the opponent begins a later round, not at this opening.
+ 
+The prior manuscript~\cite{margin}, Theorem 1, gives $F_a(m,d)=m-d$ for $d\ge m+1$ and $a\ge d+m-1$. Its lower-bound strategy also opens the highest counter. We record an explicit relaxation for the lower-bound strategy alone: it is valid when $a\ge\max(d,2m)$, not necessarily $a\ge d+m-1$. Indeed, in its first phase the signed margin satisfies $-d\le D<E\le m$, from the invariant $D\ge P-q+c$ with $c=m-d$ and $q\le m$. The first pick of each ordinary round therefore catches up. The upward-scan exit has $D+E\le2m+1$, so for nonempty remainder $E\ge1$ implies $D\le2m\le a$. The ordinary exit has $D\le2m-1$ when the active player began the round, or $D\le m$ when the opponent began; both bounds suffice. The second phase checks legality using the evolving minimum of the remaining set and needs only this entry condition. The third phase uses $D+E\le2m+1$, again bounding $D$ by $2m$ on nonempty sets. All signed-potential, parity and cut identities are unchanged. The upper-bound pairing strategy, in contrast, still uses the bound $a\ge d+m-1$. This refinement is only a guaranteed one-strategy margin, not equality at the smaller translation.
+ 
+Theorem 2 of~\cite{margin} gives $|F_a(m,d)|=1$ for $0\le d\le m$ with $m-d$ odd, $a\ge2m$, and moreover $F_a(m,m-1)=-1$ when $m\ge2$. Its lower-bound strategy, with target $c=-1$, opens the highest counter whenever the initially active player uses it.
+\section{Exact odd-interval margins}
+\begin{theorem}\label{g}
+For $m\ge2$:
+\begin{enumerate}
+\item If $0\le r\le m-2$ and $a\ge\max(2m,3m-4-r)$, then
+\[
+ G_a(m,r)=m-1-r.
+\]
+\item If $m-1\le r\le2m-2$, $r-m+1$ is even, and $a\ge2m-1$, then $G_a(m,r)=0$.
+\item If $r=m$ and $a\ge2m$, then $G_a(m,m)=1$. For $m=2$ this holds already for every $a\ge1$.
+\end{enumerate}
+For $m=1$, $G_a(1,0)=0$ and $G_a(1,1)=-1$ for every $a\ge1$.
+\end{theorem}
+\begin{proof}
+For part (1), let $d=2m-1-r\ge m+1$. The lower strategy of the established even-interval theorem, with the relaxed threshold just explained, begins by picking the highest counter and guarantees final margin at least $m-d=r-m+1$. After this opening the odd game has value $G_a(m,r)$ from the other player's perspective. Thus $G_a(m,r)\le m-1-r$. For the reverse inequality, the highest odd opening leaves an even interval of $2(m-1)$ counters and deficit $d'=2m-2-r\ge m$. The earlier even-interval adjacent-pair upper bound applies to this state since $a\ge d'+(m-1)-1=3m-4-r$. Therefore (\ref{maxodd}) gives $G_a(m,r)\ge d'-(m-1)=m-1-r$.
+ 
+For part (2), $d=2m-1-r$ lies in $[1,m]$ and has the same parity as $m$. The first player's nonloss strategy of~\cite{cairn} starts highest, so the odd game remaining cannot have positive margin. Conversely the highest odd opening gives $d'=2m-2-r\in[0,m-1]$, with the same parity as $m-1$. That even interval is a draw by~\cite{cairn}. Hence the odd game's margin is zero.
+ 
+For part (3), use the target $c=-1$ lower strategy of~\cite{margin} on the even game with $d=m-1$; this strategy begins highest and guarantees margin at least $-1$. Thus $G_a(m,m)\le1$. If $m\ge3$, the highest odd opening gives the even game with $m-1$ pairs and deficit $m-2$, the negative-sign boundary of~\cite{margin}, so $G_a(m,m)\ge1$. For $m=2$, the state is the three counters $a,a+1,a+2$ with deficit $a+2$. Selecting $a+1$ and then $a+2$ wins by one; the other two possible opening counters give final margin no more than one (choosing $a+2$ leaves a tied two-counter game, while choosing $a$ leaves deficit two and counters $a+1,a+2$). The one-counter statements are immediate.
+\end{proof}
+\section{What duality does and does not say}
+The high-shift identity $F_a(m,2m-1-r)=-G_a(m,r)$ follows in all branches of Theorem~\ref{g} for sufficiently large $a$: for part (1), use the full earlier even-margin theorem at $a\ge3m-2-r$; for part (2), use the already established compatible draw; and for part (3), use the already established sign at $d=m-1$. Thus the conjectured limiting formula from the frozen v23 draft is established on these branches. The low-branch result closes the draft's previously open matching upper bound. The other parity-mismatched middle cases and the end branch $r=2m-1$ are not asserted.
+ 
+For clarity, the finite physical identity cannot simply be inferred from the odd formula at its own threshold. For $m=3,a=6,r=0$, we have $G_6(3,0)=2$ by Theorem~\ref{g}, but $F_6(3,5)=0$. The six possible opening values at counters $6,7,8,9,10,11$ are respectively $-4,-2,0,-2,-2,-2$ under the displayed exact recurrence. In particular opening the highest counter is not optimal here. The supplied independent verifier includes this and twenty other finite high-deficit cases where the proposed equality at the smaller threshold fails. This is an obstruction to a finite-shift reduction, not a counterexample to the proposed infinite-shift identity.
+\section{Exact checks, scope and priority}
+The supplied verifier evaluates the physical single-counter recurrence, not a formula evaluator. At $a=4m+1$ for $1\le m\le8$ it separately evaluates all $2m$ residual parameters of both the even and odd games: 216 comparisons (including actual duality), 5,235,082 memoized nonterminal states and 38,549,243 transitions, all agreeing with the proposed formulas on these finite cases. At the two stated odd-interval thresholds and their immediate successors for $m\le7$, its 208 additional comparisons, 5,198,738 memoized states and 32,034,065 transitions all pass; the one- and three-counter cases are checked at all $a=1,\ldots,20$. These computations are supporting checks, not proofs of the still-open branches. The five preserved counterexample/status controls were evaluated independently and pass.
+ 
+This is a refinement and corollary package, not an independent proof of the original Catch-Up conjecture. The long-shift parity-compatible draw and its cut-scan method come from Cairn C-154; the even large-deficit and parity-mismatch bounds come from the previously merged manuscript. Their priority is not claimed anew. The original tied-start conjecture on $[1,N]$ for even total counter sum remains open here. No Lean or universal first-priority claim is made. AI-assisted analysis and independent mathematical checking were used.
+\begin{thebibliography}{9}
+\bibitem{isaksen} A. Isaksen, M. Ismail, S. J. Brams, A. Nealen, \emph{Catch-Up: A Game in Which the Lead Alternates}, Game \& Puzzle Design 1(2) (2015), 38--49.
+\bibitem{cairn} gabrielmartinezwp, Cairn Commons claim C-154, December 12, 2026, \url{https://cairn-commons.com/claims/C-154}. Verified by reproduction.
+\bibitem{margin} X. Wang, \emph{Exact Large-Deficit and Parity-Mismatch Margins in Translated Catch-Up Intervals}, December 2026, \url{https://github.com/vexpaer/justsomepaper/tree/de087fd8/papers/catch-up-counter-translation}.
+\end{thebibliography}
+\end{document}
+

@@ -20,3 +20,10 @@ A separate absolute-score minimax, [verify_independent.cpp](verify_independent.c
 Priority correction: Cairn Commons C-154 (Dec 12) already proves the long-translation parity-compatible draw range, including the previous v20 length 8/12/16 draws; not new priority. New scoped result: for 2m consecutive counters and r≥m+1, the exact physical signed margin is m−r at a≥r+m−1 (linear sufficient shift, sharp uniformly at m=2). At a≥2m, 0≤r≤m and m−r odd, |M|=1; M=−1 on r=m−1 for m≥2. Both physical turn legality and fixed-seat strategy checked, >5.5 million transitions plus independent minimax cases. Original a=1 tied-start conjecture and general middle sign open; no Lean.
 
 [PDF](linear-threshold-exact-margins/paper.pdf) · [TeX](linear-threshold-exact-margins/paper.tex) · [Verification files](linear-threshold-exact-margins/)
+
+
+## Exact physical odd-interval margins
+
+v23 repaired and strengthened: exact low-deficit odd margin m−1−r at a≥max(2m,3m−4−r); parity-compatible middle margin zero; first mismatched r=m margin one. Earlier even strategies and C154 credited; finite-shift duality fails at 21 examples, while the high-shift identity follows on the proved branches. Over ten million states and 70.5 million transitions independently replayed, five status controls pass. Incremental corollaries retain P/54, general middle signs and original a=1 conjecture open; no Lean.
+
+[PDF](odd-interval-exact-margins/paper.pdf) · [TeX](odd-interval-exact-margins/paper.tex) · [Verification](odd-interval-exact-margins/)

@@ -9,3 +9,6 @@
 - Suggested internal rating P/48: difficulty 11, originality 13, importance 8, theoretical reach 9, history/attention 4, innovation 3. The result is a substantive reusable family of game-tree reductions, but its proof is an elementary counting and minimax argument, not an important conjecture resolution.
 
 Independent replay using direct scores for each player, fixed-player min/max, and explicit forced sweep also passed all 26 checks for lengths 4 through 16 at the exact threshold and threshold+1 (7,051,470 states), independently of the symbolic deficit computation.
+
+
+December 25–26: [Exact physical odd-interval margins](odd-interval-exact-margins/PRIORITY.md). v23 repaired and strengthened: exact low-deficit odd margin m−1−r at a≥max(2m,3m−4−r); parity-compatible middle margin zero; first mismatched r=m margin one. Earlier even strategies and C154 credited; finite-shift duality fails at 21 examples, while the high-shift identity follows on the proved branches. Over ten million states and 70.5 million transitions independently replayed, five status controls pass. Incremental corollaries retain P/54, general middle signs and original a=1 conjecture open; no Lean.

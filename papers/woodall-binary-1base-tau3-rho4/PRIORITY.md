@@ -28,3 +28,5 @@ The near-regular excluded-minor theorem of [Hall–Mayhew–van Zwam](https://ar
 
 
 R378/R379: [recursive SP](recursive-sp-separators/PRIORITY.md) and [HP layer DAG](hamiltonian-layered-dag/PRIORITY.md) extend the specified hybrid network classes, not arbitrary Woodall packing.
+
+R380: [corrected general two-terminal spined hybrid DAG packing](two-terminal-layered-dag/PRIORITY.md). The earlier R378/R379 incomplete Type M endpoint interval proof is superseded by the corrected all-pairs model and signed net port proof. Prior known weighted classes explicitly credited; general Woodall unresolved.

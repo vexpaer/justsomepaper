@@ -51,3 +51,6 @@ December 25: [signed colored-graph and bipolar bounds](order-eight-qubit-signed-
 December 25: [entry-capped qutrit regimes](order-eight-qutrit-entry-capped/PRIORITY.md), complementary Gram minors and entry-scaled quotient graph expansion; provisional restricted novelty, no full lengths.
 
 December 25: [high-covariance qutrit n12](order-eight-qutrit-high-covariance/PRIORITY.md), variance split and first-crossing enumeration with the earlier directed bound, restricted high spectrum only.
+
+
+December 25: [refined high-spectrum qutrit bounds](order-eight-qutrit-refined-high-spectrum/PRIORITY.md), off-diagonal cancellation and prefix-aware crossing counts; earlier directed and high-covariance results explicitly credited. Restricted theorem, provisional priority only.

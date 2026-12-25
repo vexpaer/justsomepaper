@@ -1,0 +1,102 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={Ximing Wang},pdftitle={An exact obstruction for admissible Boolean polynomials with negative degree four}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{An exact obstruction for admissible Boolean polynomials with negative degree four}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the admissible Boolean polynomials of Elphick--Kumar--Pragada--Spier, we show that if every negative coefficient has degree at most four, then the number of variables is at most sixteen. A five-node exact interpolation certificate, the full-support coefficient of a Boolean identity, and a finite integer layer check exclude seventeen variables. We provide a short solver-free exact verifier. Neither the cases below seventeen variables nor a general graph-inertia bound are asserted to be settled.
+\end{abstract}
+
+\section{Notation and statement}
+For $P=\sum_{T\subseteq[q]}c_T x_T$ multilinear, admissibility with negative-degree bound $s$ means
+\[
+P(\{0,1\}^q)\subseteq\{0,1\},\quad P(\mathbf{1})=0,
+\quad c_{[q]}>0,\quad c_T\ge0\ (|T|>s).
+\]
+The coefficients are integers by M\"obius inversion. The NEPS construction in \cite[Theorem 3.1]{elphick} motivates large $q/s$. We study only the polynomial obstruction.
+
+\begin{theorem}
+An admissible Boolean polynomial with negative-degree bound $4$ has $q\le16$.
+\end{theorem}
+
+\section{Exact interpolation and full-support budget}
+As in the previously established degree-three obstruction \cite{wang}, fixing any variable to $1$ preserves admissibility as long as the remaining variable count exceeds $4$: the leading coefficient becomes $c_{[q]\setminus\{i\}}+c_{[q]}\ge1$. Thus it suffices to exclude $q=17$.
+
+Set $A_j=\sum_{|S|=j} P(\mathbf 1_S)$, $H_t=\sum_{|T|=t}c_T$ and $a_j=A_j/\binom{17}{j}$. Then
+\begin{equation}\label{eq:trans}
+ A_j=\sum_{t\le j}\binom{17-t}{j-t}H_t,
+ \qquad H_t=\sum_{j\le t}(-1)^{t-j}\binom{17-j}{t-j}A_j,
+\end{equation}
+so $a_j=\sum_{t\le j}H_t\binom jt/\binom{17}t$, with $0\le a_j\le1$ and $a_{17}=0$.
+
+Use degree-four Lagrange interpolation at $J=(0,2,8,14,16)$ evaluated at $17$. Its signed weights are
+\[
+ (w_0,w_2,w_8,w_{14},w_{16})
+ =\left(\frac{405}{3584},-\frac{51}{224},
+ \frac{85}{256},-\frac{255}{224},\frac{6885}{3584}\right).
+\]
+Writing $r_t=1-\sum_{j\in J}w_j\binom jt/\binom{17}t$ and taking $\binom jt=0$ for $t>j$ yields $r_t=0$ for $t\le4$ and $r_{17}=1$. The following list is exact:
+\[
+\begin{array}{c|rrrrrrr}
+t&5&6&7&8&9&10&11\\\hline
+r_t&27/2912&27/832&9063/128128&31671/256256&
+85/448&137/512&91/256\\
+\end{array}
+\]
+For $t=12,\dots,16$ the respective values are $1619/3584,71/128,2375/3584,1387/1792,3179/3584$. Interpolating the normalized counts gives the exact identity
+\begin{align}
+H_{17}+\sum_{t=5}^{16}r_tH_t&=-\sum_{j\in J} w_j a_j\le153/112.\label{eq:dual}
+\end{align}
+All $r_t$ for $t>4$ are positive, and $H_{17}$ is a positive integer, hence $H_{17}=1$. Put $B=41/112$. The available budget is
+\begin{equation}\label{eq:budget}
+\sum_{t=5}^{16}r_tH_t+\sum_{w_j>0}w_j a_j+
+\sum_{w_j<0}(-w_j)(1-a_j)=B.
+\end{equation}
+In particular, $H_t=0$ for $12\le t\le16$. Nonnegativity of individual coefficients of these degrees implies that no such monomial occurs.
+
+Let $X=x_{[17]}$ and $Q=P-X$. In the Boolean polynomial ring (where $x_i^2=x_i$), $Q=P$ away from $\mathbf 1$ and $Q(\mathbf 1)=-1$, so
+\[
+Q^2-Q=2X.
+\]
+Because $\deg Q\le11$ and its full monomial is absent, the coefficient of $X$ on the left receives contributions only from pairs of supports with union $[17]$. Each such support has size at least six, so its coefficient is nonnegative. A positive contribution must exist from two distinct supports of sizes $i,j$ with $i+j\ge17$, $6\le i\le j\le11$. Equation \eqref{eq:budget} requires $r_i+r_j\le B$ (including $2r_i$ when their degrees agree). Substitution in the list shows that the only possibilities are
+\[
+(i,j)=(7,10)\quad\text{or}\quad(8,9).
+\]
+After paying either pair cost, the remaining budget is smaller than $\min_{7\le t\le16}r_t$, $w_0$, and $w_{16}/17$. Therefore exactly the two indicated high-degree coefficients contribute unit mass (all other $H_t$ for $7\le t\le16$ vanish), while $A_0=A_{16}=0$ and
+\[
+ H_5,H_6\ge0,\qquad r_5H_5+r_6H_6\le B-r_i-r_j.
+\]
+This leaves only twelve possibilities for $(i,j,H_5,H_6)$.
+
+\section{Finite integer layer contradiction}
+For each of these twelve possibilities, the only remaining choices to enumerate are $0\le A_1\le17$ and $0\le A_2\le136$. By \eqref{eq:trans}, the low layer coefficients satisfy
+$H_0=0$, $H_1=A_1$, $H_2=A_2-16A_1$. As $A_{17}=A_{16}=0$, the equations
+\[
+ \sum_{t=0}^{17}H_t=0,\qquad
+ \sum_{t=0}^{16}(17-t)H_t=0
+\]
+uniquely determine
+\[
+ H_3=13-3H_1-2H_2+\sum_{t=5}^{16}(t-4)H_t,
+ \qquad H_4=-\sum_{t\ne4} H_t.
+\]
+Then compute every $A_j$ via \eqref{eq:trans}; it is necessary that each lie between $0$ and $\binom{17}j$. The accompanying verifier enumerates all twelve possibilities and all $18\cdot137$ choices for $A_1,A_2$, using exact integers and rational numbers only. No vector satisfies the necessary bounds. This contradicts admissibility and proves the theorem.
+
+\section{Scope, priority and verification}
+The discrete Chebyshev--Markov dual law of Eriksson \cite{eriksson} covers the symmetric continuous relaxation (here the selected five-node functional is an instance of that approach). In particular, the continuous top bound $153/112>1$ does not exclude $H_{17}=1$. The new result is the integer Boolean-pair obstruction and finite layer contradiction for degree four; it extends the previous degree-three bound in \cite{wang} to a different negative-degree regime. The graph question (whether some polynomial bounds positive inertia in terms of negative inertia) remains open. The present argument supplies no improved graph construction, and neither the sixteen-variable frontier nor $q=8,9$ for negative degree three is resolved by it. The source search located no prior degree-four obstruction at seventeen; this is provisional, not certified exhaustive priority.
+
+\paragraph{Reproducibility.} The verifier checks the interpolation identity, positive rational budgets, pair restriction and all integer layer vectors, without numerical MILP or assumptions on permutation symmetry. The finite enumeration is part of the proof. No Lean formalization or external acceptance is claimed.
+
+\paragraph{AI disclosure.} AI-assisted research included Gemini2's Round 2 exploratory symmetry-restricted MILP search and independent OpenAI verification and development of this exact obstruction. No infeasibility claim from the exploratory floating-point search is relied upon.
+
+\begin{thebibliography}{9}
+\bibitem{elphick} C. Elphick, H. Kumar, S. Pragada and T. J. Spier, \emph{Resolution of a problem of Mohar on non-positive inertia}, arXiv:2609.06319v1 (2026).
+\bibitem{eriksson} L. Eriksson, \emph{Surpassing the 7/3 exponent in Mohar's non-positive inertia problem: Non-Singular Omega(k$^{5/2}$) NEPS graphs, clique-splitting compression, and the discrete Chebyshev--Markov law}, AIRR ARR-2026-28S3JEY7CG9T0TQX, v1 (2026), working preprint.
+\bibitem{wang} X. Wang, \emph{An integral obstruction to admissible Boolean polynomials with negative degree three}, JustSomePaper, commit a1f03aa2794a6791479e63af56db2217145d052e (2026).
+\end{thebibliography}
+\end{document}

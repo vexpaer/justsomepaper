@@ -10,3 +10,7 @@ For Elphick–Kumar–Pragada–Spier's admissible Boolean polynomials, if all n
 - No separate release or Zenodo record.
 
 Prior work: arXiv:2609.06319v1, Section 4 (September 2026), reports a (32,12)-admissible witness giving exponent 8/3; Eriksson, AIRR v1 ARR-2026-28S3JEY7CG9T0TQX (Dec 9), already establishes the full continuous symmetrized LP dual law. The novelty under review is the additional Boolean integrality exclusion at q=10, not the LP law or a new inertia exponent.
+
+## Negative-degree-four obstruction
+
+[PDF](degree4-obstruction/paper.pdf) · [TeX](degree4-obstruction/paper.tex) · [exact verifier](degree4-obstruction/verify_degree4.py) · [priority](degree4-obstruction/PRIORITY.md). Gemini2 R2 original symmetry-restricted floating MILP remains HOLD; independently derived exact negative-degree-four bound q≤16. Five-node Lagrange certificate at q=17 bounds top integer coefficient and residual budget; full-support Boolean identity forces complementary high-degree support pair (7,10) or (8,9); 12 remaining high-layer profiles and 29,592 exact integer layer vectors have zero survivors. Restriction excludes every q≥17. Prior Eriksson continuous relaxation and earlier q≤9 credited. No improved graph exponent or general polynomial-bound proof, no Lean.

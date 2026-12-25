@@ -12,3 +12,8 @@
 Gemini2 G2-01 original symmetrized LP is prior (Eriksson); independent full-support Boolean ring coefficient and exact layer-integrality budget exclude q≥10 for admissible polynomials with negative degree ≤3, a strengthening beyond prior continuous exclusion q≥13. Three exact human integer cases and 23,958 checks plus 100 Boolean transforms. Not an improvement of exponent 8/3 or general graph Problem 4.1. No Lean; priority provisional.
 
 [Priority](PRIORITY.md) · [Proof](paper.pdf). No external acceptance or Lean claim.
+
+
+## December 25 R2 reassessment
+
+**Provisional P/55** (14 difficulty,14 originality,10 importance,9 reach,4 history attention,4 methodology). Gemini2 R2 original symmetry-restricted floating MILP remains HOLD; independently derived exact negative-degree-four bound q≤16. Five-node Lagrange certificate at q=17 bounds top integer coefficient and residual budget; full-support Boolean identity forces complementary high-degree support pair (7,10) or (8,9); 12 remaining high-layer profiles and 29,592 exact integer layer vectors have zero survivors. Restriction excludes every q≥17. Prior Eriksson continuous relaxation and earlier q≤9 credited. No improved graph exponent or general polynomial-bound proof, no Lean. Difficulty, originality, reach and methodology +1 for the degree-four exact budget and reusable integer layer exclusion beyond the previous degree-three scope; no double-credit for the continuous bound or original graph importance.

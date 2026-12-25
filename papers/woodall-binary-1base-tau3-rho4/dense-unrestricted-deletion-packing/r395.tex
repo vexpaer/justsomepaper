@@ -1,0 +1,65 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\C}{\mathcal C}
+\title{Polynomial-size rounding for dense deleted source--sink blocks}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 25, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We prove weighted Woodall packing for source--sink complete bipartite cluster blocks with arbitrary bounded-degree deletion graphs, at a quadratic rather than exponential density cutoff. The proof compresses all small deleted-biclique cuts into a profile poset with at most twice the deletion degree many interior vertices. The profiles can be found by constrained minimum cuts without enumerating bicliques. This is a restricted family theorem, not the general Woodall conjecture.
+\end{abstract}
+\section{Statement}
+Let $D$ have $p$ nonempty source clusters and $q$ nonempty sink clusters; there are all directed arcs from a source cluster to a sink cluster unless their pair belongs to a bipartite graph $H$ of maximum degree $d\ge1$. There are no other arcs. Each arc has nonnegative integer weight. A dicut means the outgoing arc set of a nonempty proper predecessor-closed shore. Let $\tau$ be the minimum dicut weight. A weighted packing is a collection of dijoins (sets meeting every dicut) in which an arc occurs at most its weight many times.
+\begin{theorem}
+If $p,q\ge \max\{(d+1)(3d+2),(2d+6)d+2d+2\}$, then $D$ has a packing of $\tau$ dijoins. One packing step is polynomial in the input size, including when $d$ varies; the full explicit packing is output-sensitive polynomial. In particular for $d=3$ the cutoff is $44$.
+\end{theorem}
+\section{Cuts and one-step reduction}
+Write $O_i,N_j$ for total outgoing and incoming weight of clusters and $W$ for total arc weight. For nonempty $I,J$ with $I\times J\subseteq H$, let
+\[
+ C(I,J)=W-O(I)-N(J).
+\]
+This is the cut with all source clusters outside $I$ and all sink clusters in $J$ on the predecessor-closed shore; disjointness of the subtracted arc sets follows from deletion. Each vertex star and each such cluster cut has weight at least $\tau$. Conversely every dicut contains a vertex star or a cluster cut of this form: if its shore contains no sink, take an included source star; if its complement contains no source, take an excluded sink star. Otherwise the clusters of excluded sources and included sinks form a deleted biclique, and its cluster cut is contained in the dicut. Consequently it suffices to check vertex stars and deleted-biclique cuts (maximal ones would suffice). These statements hold for arbitrary nonnegative arc weights.
+For $\tau\ge2$, seek integral $0\le y(a)\le w(a)$ with each tested cut satisfying
+\[
+ 1\le y(C)\le w(C)-(\tau-1).
+ \tag{1}
+\]
+Its support is a dijoin, and $w-y$ has minimum dicut weight exactly $\tau-1$ (apply the upper and lower bounds to a minimum cut, or to its tested subset, also minimum). Repetition proves the assertion; $\tau=1$ is immediate from positive support, and $\tau=0$ is vacuous. We construct $y$ by simultaneous integral floor/ceiling rounding of a circulation at scale $1/\tau$.
+\section{Geometry of small cuts}
+Put $T=(2d+2)\tau$. Let $\mathcal F$ consist of \emph{all} nonempty deleted bicliques of cut weight $<T$. If $t$ bicliques have empty intersection of their source sets, every arc incident to a sink cluster outside the union of their sink sets is counted in at least one of their cuts. Therefore their summed cut weights are at least $(q-td)\tau$; the symmetric bound holds for an empty sink intersection. Any family of nonempty sets of size at most $d$ with empty total intersection has a subfamily of size at most $d+1$ with empty intersection: start with a set and choose a witness omitting each of its elements. The density bound now rules out either empty common intersection for $\mathcal F$, since for $t\le d+1$ we have $(\min(p,q)-td)\tau\ge tT$.
+Assume first $\mathcal F\ne\varnothing$. Let $I_0,J_0$ be the intersections and $I_h,J_h$ the unions. Since both intersections are nonempty, $|I_h|,|J_h|\le d$ and the anchor bicliques $(I_0,J_h),(I_h,J_0)$ are valid. Write $L=C(I_0,J_h)$ and $R=C(I_h,J_0)$. We have $L,R\ge\tau$. Moreover $L<dT$: select a member $I_r$, then one further member omitting each element of $I_r\setminus I_0$; at most $d$ members suffice. Every arc in the left anchor cut lies in a selected cut. 
+\section{Compressed profile flow}
+For each $i\in I_h\setminus I_0$, define a profile $P_i=\{r:i\in I_r\}$ where $r$ ranges over $\mathcal F$; for each $j\in J_h\setminus J_0$, define $Q_j=\{r:j\notin J_r\}$. Each is nonempty and proper. Merge equal profiles; for each actual profile $S$ let $A_S$ and $B_S$ be the clusters carrying it on the respective sides. There are at most $2d$ nonempty profile nodes. Introduce bottom and top nodes $b,t$; add edges $b\to t,b\to S,S\to t$, and $U\to S$ for strict inclusion $S\subset U$. Assign supplies $L$ at $b$, $-R$ at $t$ and $N(B_S)-O(A_S)$ at $S$, summing to zero.
+Every nonempty proper predecessor-closed shore contains $b$ and excludes $t$, and its interior profiles form an upper set. The corresponding biclique is
+\[
+ I=I_0\cup\bigcup_{S\text{ inside}}A_S,\qquad
+ J=J_0\cup\bigcup_{U\text{ outside}}B_U .
+\]
+For interior $i,j$ on these respective sets, if no member contains them together then $P_i\subseteq Q_j$, impossible by upper closure. Cluster pairs involving boundary sets are deleted by the definition of common intersections. Thus the biclique is valid, and the sum of its shore supplies equals $C(I,J)\ge\tau$. Subtract $\tau$ from the supply at $b$ and add it at $t$. All predecessor-closed shores now have nonnegative summed supply. The standard integral transshipment feasibility criterion for uncapacitated arcs (equivalently a super-source/super-sink maximum flow with capacity larger than total positive supply) gives a nonnegative integral flow; restoring $\tau$ on $b\to t$ gives a reference flow $f$ with backbone value at least $\tau$.
+For each original small biclique $r$, profiles containing $r$ form an upper set and recover exactly $(I_r,J_r)$. By conservation its cut flow is $C(I_r,J_r)$ and contains the backbone.
+\section{Simultaneous rounding}
+Construct a circulation with each original weighted arc at its reference value $w(a)$. The sink vertex and cluster routers collect incoming weights; source cluster and vertex routers distribute outgoing weights. A left hub collects all sinks outside $J_h$ and serves all sources in $I_0$, sending its excess $L$ to $b$. The right hub collects sinks in $J_0$ and receives $R$ from $t$, serving sources outside $I_h$. Interior profile nodes receive their $B_S$ sink totals and serve their $A_S$ source totals; the reference flow on profile arcs is $f$. These identities are exactly flow conservation. Give every arc, including routers and profile edges, lower and upper bounds the floor and ceiling of its reference value divided by $\tau$. The scaled reference flow is feasible, hence integral circulation feasibility gives an integer solution. Its original-arc restriction is $y$, with $0\le y\le w$. Star bounds in (1) follow from the corresponding rounded vertex routers. Every small cluster cut equals the sum of the rounded profile edges leaving its upper shore, by conservation. The backbone rounds to at least one; every edge has nonnegative residual and the backbone residual is at least $\tau-1$. This proves (1) for the small cuts. The anchor cut itself equals the rounded $L$ link, so its rounding error is strictly less than one.
+If $\mathcal F$ is empty, use just two hubs, the first collecting all sinks and the second serving all sources, connected by a link of reference value $W$. The total arc weight then has rounding error strictly less than one. 
+\section{Large cuts}
+For a cut $(I,J)$ compare its rounded value to the anchor via the cluster totals, whose errors are strictly less than one; hence its absolute error from $C(I,J)/\tau$ is strictly less than
+\[
+ 1+|I\triangle I_0|+|J\triangle J_h|.
+\]
+If both sets meet the corresponding anchor sets, each union has size at most $d$: a common sink bounds the union of source sets, and a common source bounds the union of sink sets. Thus the error is less than $2d+1$. If either intersection is empty, the two-cut bound and $L<dT$ imply
+\[
+ C(I,J)\ge(\min(p,q)-2d)\tau-L>(4d+2)\tau,
+\]
+and the error is less than $4d+1$. In the empty-family case comparison with the total-weight link also gives error less than $2d+1$. In all cases $C\ge(E+1)\tau$ with error less than $E$, where $E$ is respectively $2d+1$ or $4d+1$. Then $y(C)\ge1$ and $C-y(C)\ge\tau-1$, since $C/\tau-E\ge1$ and $(\tau-1)C/\tau-E\ge\tau-1$. This completes the proof.
+\section{Polynomial construction without enumerating the family}
+The minimum cut on the aggregated cluster DAG, restricted to a predecessor-closed shore, is computed by adding reverse arcs of capacity $W+1$ to every allowed cluster edge of aggregate capacity equal to its weight. Force inclusion or exclusion of any vertices using capacity-$W+1$ edges from the auxiliary source or to the auxiliary sink, respectively. To ensure a nonempty biclique, enumerate one excluded source and one included sink. Any feasible minimum below $T\le W$ exactly corresponds to a member of $\mathcal F$ satisfying the forced memberships.
+The intersection and union sets are found by asking whether some small biclique contains or omits each cluster on its respective side. On both sides, the profile membership is exactly the event that the cluster is outside the shore. To decide whether profile $P$ is contained in profile $Q$, ask if some small cut excludes the vertex associated with $P$ but includes that associated with $Q$. Equality is mutual containment. These polynomially many forced minimum-cut queries recover the entire compressed poset, including ties, without ever listing $\mathcal F$. The value $\tau$ is obtained by comparing all individual vertex stars with the minimum nonempty biclique cut, found by the same method. All subsequent transshipment and integral lower-bound circulation steps are polynomial. Each step emits a dijoin and decreases $\tau$ by one; the explicit packing therefore has output-sensitive complexity.
+\paragraph{Scope and related work.} This proof concerns only dense complete source--sink cluster blocks after bounded-degree deletion. It neither asserts the general weighted Woodall conjecture nor a first resolution of it. The cutoff improves the earlier Boolean-lattice argument for the same bounded-degree family: for cubic deletion it is $44$ rather than $92$, and for general $d$ it is quadratic rather than exponential. In the biclique-bounded special setting, earlier sharper special-case bounds can remain preferable.
+
+\paragraph{Proof provenance.} The preceding direct-block two-biclique bounded theorem R393 and square-sunflower R394 are separate restricted settings; the latter can use the lower linear cutoff $12d+1$ under the forbidden-$K_{2,3}$/$K_{3,2}$ condition. Neither is credited again as the arbitrary-deletion result here. The circulation integrality and transshipment criteria are classical (see Schrijver, \emph{Combinatorial Optimization: Polyhedra and Efficiency}, Springer, 2003). Results on modular-residue dijoin packing (\href{https://arxiv.org/abs/2202.00392}{arXiv:2202.00392}) and the distinct chordal-graph setting (\href{https://arxiv.org/abs/2501.10918}{arXiv:2501.10918}) do not by their stated hypotheses imply the present direct-block theorem. This is provisional priority, not an exhaustive global first claim. No general weighted Woodall conjecture is asserted.
+\paragraph{Verification and disclosure.} The accompanying independent integer max-flow replay checks all stars and enumerated bicliques, exact integral circulation bounds and the residual minimum after each peel. In 80 instances with $d=1,\ldots,4$ at the stated cutoff, 156 peels, 19,916 star/biclique checks and 94 low cuts passed; at most six actual profiles occurred. The finite tests support, but do not replace, the proof for arbitrary finite clusters. AI assistance was used in the research and independent checking. No Lean formalization is claimed.
+\end{document}
+

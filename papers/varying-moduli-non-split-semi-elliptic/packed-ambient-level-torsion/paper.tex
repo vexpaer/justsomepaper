@@ -1,0 +1,54 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{pdfauthor={Ximing Wang},hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Linear-Logarithmic Ambient Levels for Prescribed Smith Torsion in Fixed-Depth Tate Grids}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The preceding fixed-depth construction realizes any finite abelian torsion group by a logarithmic number of selected boxes but uses an ambient level quadratic in the logarithm as the group order grows. We compress the ambient level to $n=O(\log |G|)$, still at fixed exponents $n=p^2q^2$, with the three non-singleton slopes $p^2,q^2,pq$ and complement singletons. Bounded-occurrence integer presentations and bipartite edge coloring permit simultaneous use of the same right block without cross-relations. The level bound is optimal in order when $p/q$ is bounded above and below. Without balance one has $|G|\le n^n$. At $n=1225$ the construction realizes cyclic torsion of order $123456789$, replacing the earlier level $5929$ example. This is an integral incidence theorem, not a numerical Schanuel or Tate--Shafarevich theorem.
+\end{abstract}
+\section{Incidence and local relations}
+As in the fixed-depth logarithmic torsion supplement, let $P=p^2$, $Q=q^2$, $n=PQ$, and $Y=A\times B=X[n]$ with $A=(\mathbb Z/p^2)^2$, $B=(\mathbb Z/q^2)^2$. There are $P$ left depth-one blocks of $P$ leaves each and $Q$ right blocks of $Q$ leaves each. The slopes $q^2,p^2,pq$ correspond to a left strip, a right strip, and a product of depth-one blocks respectively. Retain certain rows in $Y$ and select singleton columns on every other row; integer elimination removes those singleton pivots. We work with the transpose of the retained matrix, whose Smith factors equal those of the original matrix.
+
+For a left block $D$, let $x_0$ be an omitted strip (the zero generator). Let $x_a,x_b$ be different leaves of $D$ (one may be $x_0$), and $u$ a selected strip in a different left block $E$ with an omitted anchor $u_0$. In a right block $F$, choose different leaves $y_0,y_1$. Select the right strip at $y_1$ and boxes $D\times F,E\times F$. The four rows $(x_a,y_1),(x_b,y_0),(u_0,y_1),(u,y_0)$ give relations
+\[
+X_a+Y+L=0,\quad X_b+L=0,\quad Y+R=0,\quad U+R=0.
+\]
+Unit elimination gives $X_b-X_a=U$. In particular $X_b=U$ is obtained with $a=0$. A terminal relation $X=0$ uses one box $D\times F$ with rows $(x_0,y_0),(x,y_0)$.
+
+\section{Packing a bounded-occurrence presentation}
+\begin{theorem}
+Write $G=\bigoplus_{i=1}^s\mathbb Z/k_i\mathbb Z$ with $k_i\ge2$. Let $L$ be the sum of the lengths (including the initial 1) of any addition chains for the $k_i$. For distinct primes $p,q$ with $P\ge6$, $P(P-1)\ge16L$, and $Q\ge3P$, there is a full-rank square incidence selection on $Y$ with cokernel $G$ and exactly $24L-22s$ non-singleton columns. In particular, primes can be chosen with $n=O(L)=O(\log |G|)$ for binary addition chains, and with $p/q$ bounded above and below.
+\end{theorem}
+\begin{proof}
+For each chain, use the presentation with one variable per chain value, one three-term relation for each addition, and one terminal relation killing the last variable. Replace every occurrence in these equations by a separate strip variable. There are $m=3(L-s)+s=3L-2s$ occurrence variables. For every original variable, impose equalities between consecutive occurrence copies in any list of its occurrences; this requires $m-L=2L-2s$ equalities. (Each original variable occurs at least once.) Each occurrence now participates in exactly one original equation, and at most two copy equalities.
+
+Allocate the three occurrences of each addition in the same left block of type X, and terminal occurrences in type X blocks as well, reserving one omitted anchor in every block. For each addition $X_x+X_y=X_z$, choose a fresh strip of type U in a different pool of blocks, and impose the two relations $X_y=U$ and $X_z-X_x=U$. For a copy equality $X_x=X_z$, similarly use a fresh U strip and two relations $X_x=U,X_z=U$. Thus $M=3L-3s$ U strips and $2M$ local relations suffice. Every X occurrence is used at most three times in these local or terminal relations (the two occurrences sharing a subtraction relation use that edge once). Each U strip is used exactly twice.
+
+Pack triples into X blocks of up to $3\lfloor(P-1)/3\rfloor$ strips, and terminals separately into blocks of up to $P-1$ strips. Pack U strips into separate blocks of up to $P-1$ strips. Since $\lfloor(P-1)/3\rfloor\ge(P-1)/5$, the combined number of X and U blocks is at most $8L/(P-1)+3\le P$ under the hypotheses. All have an omitted anchor.
+
+Make a bipartite multigraph of the X and U blocks. Every local relation is an edge between the two blocks it uses; a terminal relation is an edge to its own auxiliary dummy vertex (no actual left block is used at that endpoint). The maximum degree is at most $3(P-1)$ on X, at most $2(P-1)$ on U, and one on dummy vertices. By the bipartite edge-coloring theorem it decomposes into at most $3(P-1)$ matchings. For completeness, add edges and dummy vertices to regularize a bipartite multigraph to maximum degree; Hall's theorem supplies a perfect matching, remove it and repeat. Alternatively the ordinary alternating-path edge-coloring algorithm suffices.
+
+Assign a distinct right block to each matching. Within that right block use a common omitted leaf $y_0$, and a distinct $y_1$ per nonterminal edge. A matching contains at most the number of X blocks, at most $P$, so there are enough leaves since $Q\ge3P$. Every selected row sees only its own auxiliary boxes: other edges in its matching have disjoint left blocks, and all chosen right strips in that block use distinct $y_1$'s; other matchings use disjoint right blocks. The common $y_0$ never has a right strip. The X and U occurrence strips are distinct. Thus the four-row local relation and the two-row terminal relation above apply without any unintended entries.
+
+There are $m+M+6M+s=24L-22s$ non-singleton columns and $8M+2s=24L-22s$ retained rows. All are distinct. Eliminate unit auxiliary generators and U copies, then identify occurrence copies. The resulting presentation is the disjoint union of the addition chains, with only $k_i$ times the initial variable remaining as a relation for each chain. Hence its cokernel is exactly $G$, of finite order. The complement singleton columns recover the full square selection.
+
+For growing $L$, choose $p$ of order $L^{1/4}$ with $P(P-1)\ge16L$ (Bertrand's postulate supplies a prime within twice the chosen integer lower bound) and $q$ between $\lceil\sqrt3 p\rceil$ and twice that integer, with $q\ne p$. Then $n=O(L)$ with bounded ratio of the primes. Binary chains have length at most $2\log_2 k_i+1$, so $L=O(\log |G|)$.
+\end{proof}
+
+\section{Lower bounds and verification}
+\begin{corollary}
+In the same three-slope model, any full-rank square selection with cokernel $G$ satisfies $|G|\le n^n$. If the ratio $p/q$ stays in a fixed compact subinterval of $(0,\infty)$, then $n=\Omega(\log |G|)$.
+\end{corollary}
+\begin{proof}
+After singleton elimination let there be $b$ product-box columns. These are disjoint cosets of a common subgroup, at most $PQ=n$ of them, each supported on $PQ=n$ points. Change the sign of the right-strip columns; the strip-only matrix is a submatrix of the oriented edge-by-vertex incidence matrix of a bipartite graph, adding a ground vertex when only one strip is present on a row. Thus all square minors of the strip matrix have determinant in $\{0,\pm1\}$. Expand the determinant along the $b$ product-box columns: the number of possible row choices per box is at most $n$, and because the box supports are disjoint each row set determines at most one nonzero signed box term. It follows that $|\det|\le n^b\le n^n$. For balance, the number of all available non-singleton columns is at most $P^2+Q^2+PQ=O(n)$, and each retained row has at most three ones. Hadamard implies $\log|G|\le(P^2+Q^2+PQ)\log(3)/2=O(n)$.
+\end{proof}
+The checker constructs actual CRT points and uses global coordinate congruence modulo $n/m$ for every selected slope $m$. For $k=123456789$, binary chain length $42$, the explicit packing uses $p=5,q=7$, nine X blocks, eight U blocks, 32 right colors and 986 non-singleton columns; it verifies the sole nonunit factor $123456789$. The theorem's sufficient inequalities are not required by this smaller explicit certificate. For $k=123456789012345678901234567890123456789$ the checker uses $p=7,q=13$, $n=8281$, 4,514 non-singleton columns and the exact indicated factor. Across 43 direct CRT tests there are 24,159,348 comparisons and exact integer unit-pivot reductions. An independent Python script uses a separate randomized greedy coloring and global congruence construction, exact Smith normal forms for smaller cases, and a distinct sparse unit-pivot order, checking 18 matrices and 1,270,708 entries including the level-1225 example. No full ambient matrix is allocated.
+
+The preceding logarithmic-column construction is an input; bounded-occurrence conversion, bipartite edge coloring, network total unimodularity, Smith invariants and Hadamard are classical. The contribution is the simultaneous fixed-depth incidence encoding and its level asymptotics. Compare A. Newman, \emph{Small simplicial complexes with prescribed torsion in homology}, \href{https://arxiv.org/abs/1707.09271}{arXiv:1707.09271}, which concerns a different complexity parameter and simplicial complexes. No global novelty claim or general numerical Schanuel repair is made. Lean has not been completed. AI assistance was used in mathematical research and verification.
+\end{document}

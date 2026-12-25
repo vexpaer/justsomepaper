@@ -1,0 +1,5 @@
+# Explicit Ramanujan signings for regular line graphs
+
+G2-05 R8 independent major extension: every finite simple d-regular line graph (d≥2, simple root), whether or not the unsigned base is Ramanujan, admits an explicit signing of norm ≤2√(d−1). Root degree≥4 uses local conference matrices and prime intervals; cubic and (2,3) semiregular cases use locally maximal cuts and exact block quotients; all other semiregular cases closed. Generalizes to regular edge-clique partitions of membership at most three and clique order≥21, including linear 3-uniform regular hypergraph intersection graphs. Exact T(10) norm≤6 replaces floating greedy. 1,753 finite prime-power checks, eight conference identities, 28 exact PSD graph checks pass. Classical incidence/conference inputs credited, prior general counterexamples distinguished; general Ramanujan-base conjecture still open, no Lean. E/77 provisional.
+
+[PDF](paper.pdf) · [TeX](paper.tex) · [exact verifier](verify.js) · [log](verification.log) · [priority](PRIORITY.md)

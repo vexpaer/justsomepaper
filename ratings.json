@@ -19,8 +19,8 @@
   },
   "counts": {
     "O": 3,
-    "E": 33,
-    "A": 44,
+    "E": 34,
+    "A": 43,
     "P": 174,
     "D": 56,
     "T": 11,
@@ -9860,18 +9860,18 @@
       "assessment_scope": "Retain Pending until the concrete real-matrix spectral bridge, IVT existence step, and parameter-surjectivity argument are established in the manuscript or formalized."
     },
     "papers/ramanujan-generalized-petersen-signings": {
-      "grade": "A",
+      "grade": "E",
       "assessment": "provisional",
-      "total": 72,
+      "total": 77,
       "dimensions": {
-        "difficulty": 18,
-        "originality": 17,
-        "importance": 12,
-        "reach": 14,
+        "difficulty": 19,
+        "originality": 18,
+        "importance": 14,
+        "reach": 15,
         "history_attention": 7,
         "method_innovation": 4
       },
-      "basis": "Gemini2 G2-05 Round 2 even-step signing construction independently extended by Dot to exact finite reduction and all 460 Ramanujan generalized Petersen parameter pairs, with 198 nonbipartite pairs and 41,352 positive integer pivots. Exact norm sqrt(5+2sqrt2) for every even n, even k via anticommutation. Bipartite existence and unsigned Fourier formula credited to prior work; general Ramanujan-base conjecture remains open. No Lean. Provisional mathematical novelty for scoped construction and exact classification, not global priority certification. R3 sharp canonical modular-group Schreier signing bound sqrt7 and free-product norm formula; independent SOS and exact unsigned Ramanujan root-count verification corrects S4 and removes unsupported all-prime claims. P/62, no general Ramanujan-base theorem, no Lean. G2-05 Round 6 independent repair: an explicit scalar-normalized two-fold SL2 cover of every specified nonbipartite LPS graph is Ramanujan. Discriminant-form anti-invariance proves scalar-residue theta difference cusp at every cusp; Deligne and primitive quaternion nonbacktracking traces give the sharp 2√p signed norm. 54 exact count tests, 5,070,672 transition checks and 13,600 cusp exponent histograms. Classical projective LPS and recent arithmetic towers credited; no general Bilu–Linial solution or Lean. A/70 provisional. G2-05 Round 7, independently reconstructed: for any odd composite or prime-power modulus split for the prime norm, the full determinant-normalized quaternion Cayley graph and its projective quotient are connected nonbipartite Ramanujan graphs. Every nontrivial character of the multi-prime center yields a 2√p norm bound by simultaneous anti-invariant theta cancellation. When N>p/2 this gives 2^t−1 pairwise switching-inequivalent signings of the simple base. The earlier N>2√p sufficiency fails at p=149,N=35. 7,388,728 exact transitions and 106 central-return comparisons pass. Classical congruence Ramanujan theory credited; no global priority or general signing claim; no Lean. A/72 provisional.",
+      "basis": "Gemini2 G2-05 Round 2 even-step signing construction independently extended by Dot to exact finite reduction and all 460 Ramanujan generalized Petersen parameter pairs, with 198 nonbipartite pairs and 41,352 positive integer pivots. Exact norm sqrt(5+2sqrt2) for every even n, even k via anticommutation. Bipartite existence and unsigned Fourier formula credited to prior work; general Ramanujan-base conjecture remains open. No Lean. Provisional mathematical novelty for scoped construction and exact classification, not global priority certification. R3 sharp canonical modular-group Schreier signing bound sqrt7 and free-product norm formula; independent SOS and exact unsigned Ramanujan root-count verification corrects S4 and removes unsupported all-prime claims. P/62, no general Ramanujan-base theorem, no Lean. G2-05 Round 6 independent repair: an explicit scalar-normalized two-fold SL2 cover of every specified nonbipartite LPS graph is Ramanujan. Discriminant-form anti-invariance proves scalar-residue theta difference cusp at every cusp; Deligne and primitive quaternion nonbacktracking traces give the sharp 2√p signed norm. 54 exact count tests, 5,070,672 transition checks and 13,600 cusp exponent histograms. Classical projective LPS and recent arithmetic towers credited; no general Bilu–Linial solution or Lean. A/70 provisional. G2-05 Round 7, independently reconstructed: for any odd composite or prime-power modulus split for the prime norm, the full determinant-normalized quaternion Cayley graph and its projective quotient are connected nonbipartite Ramanujan graphs. Every nontrivial character of the multi-prime center yields a 2√p norm bound by simultaneous anti-invariant theta cancellation. When N>p/2 this gives 2^t−1 pairwise switching-inequivalent signings of the simple base. The earlier N>2√p sufficiency fails at p=149,N=35. 7,388,728 exact transitions and 106 central-return comparisons pass. Classical congruence Ramanujan theory credited; no global priority or general signing claim; no Lean. A/72 provisional. G2-05 R8 independent major extension: every finite simple d-regular line graph (d≥2, simple root), whether or not the unsigned base is Ramanujan, admits an explicit signing of norm ≤2√(d−1). Root degree≥4 uses local conference matrices and prime intervals; cubic and (2,3) semiregular cases use locally maximal cuts and exact block quotients; all other semiregular cases closed. Generalizes to regular edge-clique partitions of membership at most three and clique order≥21, including linear 3-uniform regular hypergraph intersection graphs. Exact T(10) norm≤6 replaces floating greedy. 1,753 finite prime-power checks, eight conference identities, 28 exact PSD graph checks pass. Classical incidence/conference inputs credited, prior general counterexamples distinguished; general Ramanujan-base conjecture still open, no Lean. E/77 provisional.",
       "assessment_date": "2026-12-25",
       "evidence": [
         "papers/ramanujan-generalized-petersen-signings/paper.tex",
@@ -9887,11 +9887,15 @@
         "papers/ramanujan-generalized-petersen-signings/lps-spin-signings/composite-moduli/paper.tex",
         "papers/ramanujan-generalized-petersen-signings/lps-spin-signings/composite-moduli/paper.pdf",
         "papers/ramanujan-generalized-petersen-signings/lps-spin-signings/composite-moduli/verify.js",
-        "papers/ramanujan-generalized-petersen-signings/lps-spin-signings/composite-moduli/PRIORITY.md"
+        "papers/ramanujan-generalized-petersen-signings/lps-spin-signings/composite-moduli/PRIORITY.md",
+        "papers/ramanujan-generalized-petersen-signings/regular-line-graphs/paper.tex",
+        "papers/ramanujan-generalized-petersen-signings/regular-line-graphs/paper.pdf",
+        "papers/ramanujan-generalized-petersen-signings/regular-line-graphs/verify.js",
+        "papers/ramanujan-generalized-petersen-signings/regular-line-graphs/PRIORITY.md"
       ],
       "gate_checks": {
         "A": true,
-        "E": false,
+        "E": true,
         "O": false
       }
     }

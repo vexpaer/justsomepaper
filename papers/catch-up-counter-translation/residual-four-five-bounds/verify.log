@@ -1,0 +1,6 @@
+P4,r=0 exhaustive small + wide spacing: 89 PASS
+Residual-four/five controls: 63 PASS
+Mixed ordered-pair residual-one controls: 117 PASS
+Auxiliary singleton controls: 122 PASS
+Independent physical threshold comparisons: 18 PASS
+Original finite-shift a=1 conjecture not asserted.

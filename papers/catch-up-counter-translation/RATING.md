@@ -29,3 +29,8 @@ Gemini2 G2-03 v20 independently repaired and extended: for arbitrary finite offs
 Independent Gemini2 v24/v25 reconstruction: symbolic infinite-translation Catch-Up value for arbitrary nonoverlapping adjacent unit pairs is bounded above by −1, 0, −1 at deficits r=m−1,m−2,m−3 with m≥2,2,4; m=3,r=0 at most 1. Exact boundary strategies and canonical gap correction, 150 boundary and 102 auxiliary exact minimax checks. Not equality at all spacings, finite physical a=1, or general middle sign; C-154 credited, no Lean. Provisional P/56 (difficulty and originality each +1).
 
 [PDF](adjacent-pair-residual-boundaries/paper.pdf) · [TeX](adjacent-pair-residual-boundaries/paper.tex) · [Scope and priority](adjacent-pair-residual-boundaries/PRIORITY.md) · [Verification](adjacent-pair-residual-boundaries/)
+
+## December 26 — P/58 reassessment
+
+**Provisional P/58** (15 difficulty,15 originality,9 importance,10 reach,5 history,4 method). Independent reconstruction of Gemini2 v26/v27: arbitrary separated unit pairs at residual m−r=4,5 have symbolic upper bounds 0 (m≥4) and −1 (m≥6); both all-spacing bases closed analytically by singleton strategies and mixed ordered-pair residual-one lemma. Valid physically at a>r+sum(S). 409 exact independent control cases; no general equality or original a=1 claim; C-154 credited, Lean pending. P/58 (difficulty and originality each +1).
+[Proof](residual-four-five-bounds/paper.pdf).

@@ -129,16 +129,16 @@
     "papers/catch-up-counter-translation": {
       "grade": "P",
       "assessment": "provisional",
-      "total": 56,
+      "total": 58,
       "dimensions": {
-        "difficulty": 14,
-        "originality": 14,
+        "difficulty": 15,
+        "originality": 15,
         "importance": 9,
         "reach": 10,
         "history_attention": 5,
         "method_innovation": 4
       },
-      "basis": "Gemini2 G2-03 v20 independently repaired and extended: for arbitrary finite offset set T, expanded game tree fixed and value affine above balanced-count H(T)+d0; even length constant, odd slope ±1. Exact unbounded interval draw families lengths 8,12,16 at thresholds 12,30,56. 4,800 comparisons plus 26 independent physical-score exact checks. Known four-counter result credited; not solution of original a=1 conjecture. No Lean; priority provisional. Priority correction: Cairn Commons C-154 (Dec 12) already proves the long-translation parity-compatible draw range, including the previous v20 length 8/12/16 draws; not new priority. New scoped result: for 2m consecutive counters and r≥m+1, the exact physical signed margin is m−r at a≥r+m−1 (linear sufficient shift, sharp uniformly at m=2). At a≥2m, 0≤r≤m and m−r odd, |M|=1; M=−1 on r=m−1 for m≥2. Both physical turn legality and fixed-seat strategy checked, >5.5 million transitions plus independent minimax cases. Original a=1 tied-start conjecture and general middle sign open; no Lean. Provisional P/54. v23 repaired and strengthened: exact low-deficit odd margin m−1−r at a≥max(2m,3m−4−r); parity-compatible middle margin zero; first mismatched r=m margin one. Earlier even strategies and C154 credited; finite-shift duality fails at 21 examples, while the high-shift identity follows on the proved branches. Over ten million states and 70.5 million transitions independently replayed, five status controls pass. Incremental corollaries retain P/54, general middle signs and original a=1 conjecture open; no Lean. Independent Gemini2 v24/v25 reconstruction: symbolic infinite-translation Catch-Up value for arbitrary nonoverlapping adjacent unit pairs is bounded above by −1, 0, −1 at deficits r=m−1,m−2,m−3 with m≥2,2,4; m=3,r=0 at most 1. Exact boundary strategies and canonical gap correction, 150 boundary and 102 auxiliary exact minimax checks. Not equality at all spacings, finite physical a=1, or general middle sign; C-154 credited, no Lean. Provisional P/56 (difficulty and originality each +1).",
+      "basis": "Gemini2 G2-03 v20 independently repaired and extended: for arbitrary finite offset set T, expanded game tree fixed and value affine above balanced-count H(T)+d0; even length constant, odd slope ±1. Exact unbounded interval draw families lengths 8,12,16 at thresholds 12,30,56. 4,800 comparisons plus 26 independent physical-score exact checks. Known four-counter result credited; not solution of original a=1 conjecture. No Lean; priority provisional. Priority correction: Cairn Commons C-154 (Dec 12) already proves the long-translation parity-compatible draw range, including the previous v20 length 8/12/16 draws; not new priority. New scoped result: for 2m consecutive counters and r≥m+1, the exact physical signed margin is m−r at a≥r+m−1 (linear sufficient shift, sharp uniformly at m=2). At a≥2m, 0≤r≤m and m−r odd, |M|=1; M=−1 on r=m−1 for m≥2. Both physical turn legality and fixed-seat strategy checked, >5.5 million transitions plus independent minimax cases. Original a=1 tied-start conjecture and general middle sign open; no Lean. Provisional P/54. v23 repaired and strengthened: exact low-deficit odd margin m−1−r at a≥max(2m,3m−4−r); parity-compatible middle margin zero; first mismatched r=m margin one. Earlier even strategies and C154 credited; finite-shift duality fails at 21 examples, while the high-shift identity follows on the proved branches. Over ten million states and 70.5 million transitions independently replayed, five status controls pass. Incremental corollaries retain P/54, general middle signs and original a=1 conjecture open; no Lean. Independent Gemini2 v24/v25 reconstruction: symbolic infinite-translation Catch-Up value for arbitrary nonoverlapping adjacent unit pairs is bounded above by −1, 0, −1 at deficits r=m−1,m−2,m−3 with m≥2,2,4; m=3,r=0 at most 1. Exact boundary strategies and canonical gap correction, 150 boundary and 102 auxiliary exact minimax checks. Not equality at all spacings, finite physical a=1, or general middle sign; C-154 credited, no Lean. Provisional P/56 (difficulty and originality each +1). Independent reconstruction of Gemini2 v26/v27: arbitrary separated unit pairs at residual m−r=4,5 have symbolic upper bounds 0 (m≥4) and −1 (m≥6); both all-spacing bases closed analytically by singleton strategies and mixed ordered-pair residual-one lemma. Valid physically at a>r+sum(S). 409 exact independent control cases; no general equality or original a=1 claim; C-154 credited, Lean pending. P/58 (difficulty and originality each +1).",
       "assessment_date": "2026-12-26",
       "gate_checks": {
         "A": false,
@@ -169,7 +169,13 @@
         "papers/catch-up-counter-translation/adjacent-pair-residual-boundaries/README.md",
         "papers/catch-up-counter-translation/adjacent-pair-residual-boundaries/PRIORITY.md",
         "papers/catch-up-counter-translation/adjacent-pair-residual-boundaries/verify.py",
-        "papers/catch-up-counter-translation/adjacent-pair-residual-boundaries/verify.log"
+        "papers/catch-up-counter-translation/adjacent-pair-residual-boundaries/verify.log",
+        "papers/catch-up-counter-translation/residual-four-five-bounds/paper.tex",
+        "papers/catch-up-counter-translation/residual-four-five-bounds/paper.pdf",
+        "papers/catch-up-counter-translation/residual-four-five-bounds/README.md",
+        "papers/catch-up-counter-translation/residual-four-five-bounds/PRIORITY.md",
+        "papers/catch-up-counter-translation/residual-four-five-bounds/verify.py",
+        "papers/catch-up-counter-translation/residual-four-five-bounds/verify.log"
       ]
     },
     "papers/mohar-inertia-admissible-degree3-obstruction": {

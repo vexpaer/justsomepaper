@@ -1,5 +1,7 @@
 # Sharper Slater stability and logarithmic strong converse
 
+The [December 26 refinement](../collective-rank-stability/) supersedes these constants in dimensions 3–8 and adds low-rank uniform bounds. Its [priority audit](../collective-rank-stability/PRIORITY.md) credits Liston's October 22 public endpoint proof and related phase/rank estimates; the current text is the historical December 24 refinement.
+
 **Ximing Wang**, December 24, 2026. [PDF](stability-refinement.pdf) · [LaTeX](stability-refinement.tex) · [Exact replay](verify_stability.py).
 
 For a local input marginal τ, the largest squared simple-wedge fidelity is at least Tr(τ²)−3p₀ = 1−2p₂−3p₀, by combining every eigenvector's Slater bound. It is also the largest purification overlap with a simple wedge times a companion vector.

@@ -1,5 +1,11 @@
 # Priority, scope, and verification
 
+## December 26, 2026: priority correction (supersedes earlier endpoint-priority wording)
+
+**December 26 priority and quantitative update.** Matthew Liston's [public October 22 manuscript](https://doi.org/10.5281/zenodo.23579771) already proves the one-ebit antisymmetric endpoint, exact all-copy purity/equality and arbitrary-CPTP companion statement. The December proof here is independent, not first public reporting of that endpoint. The [new collective-phase and rank-adaptive stability refinement](minimum-cost-locus/collective-rank-stability/) improves unrestricted constants in dimensions 3–8, supplies dimension-independent constants for local marginal rank at most five (d≥6), and strengthens the logarithmic cost gap. These new bounds are analytic, not newly Lean-formalized. See [priority audit](minimum-cost-locus/collective-rank-stability/PRIORITY.md) and [current rating](RATING.md).
+
+Liston's official version, DOI 10.5281/zenodo.23579771, was published October 22, 2026; the DataCite concept DOI registration is independently dated October 22 22:25:40 UTC. The actual manuscript contains Theorem 1, Theorem 10 and Corollaries 11–12 for the shared endpoint/companion results. This is not a mathematical retraction: the December four-plane proof and genuinely distinct quantitative and mixed-state developments are retained. The earlier sections below document historical search and scope, not the current priority judgment.
+
 ## Primary problem and previous work
 
 - [Christandl–Schuch–Winter, arXiv:0910.4151v5](https://arxiv.org/abs/0910.4151v5), Section IV and Section VI, developed the antisymmetric purity relaxation, proved a uniform lower bound, and asked whether the exact LOCC cost is one ebit. The proof here resolves its first dimension beyond the established d=2,3 values, not all d. The [current open-problem entry](https://qiqc-op.com/problem/op_0c23167deb384894/) identifies d=2,3 as the known exact antisymmetric endpoints and the higher-dimensional Werner problem as open, as checked December 10, 2026. [Yura, quant-ph/0302163](https://arxiv.org/abs/quant-ph/0302163) proves the d=3 theorem. [Hayden–Horodecki–Terhal, quant-ph/0008134](https://arxiv.org/abs/quant-ph/0008134) supplies the link to regularized entanglement of formation.

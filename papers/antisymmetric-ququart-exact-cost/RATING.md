@@ -1,32 +1,41 @@
 # O.W.L. independent reassessment (v1.3)
 
-**🐦‍🔥 O / 95 — provisional · 2026-12-24**
+**🐈 E / 89 — provisional · 2026-12-26**
 
-Previous: provisional O / 96 (December 24, corrected after internal overlap audit); O / 95 (December 12); earlier O / 98. [Previous assessment and files](https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/antisymmetric-ququart-exact-cost).
+Previous: provisional O / 95 (December 24), O / 96 before internal overlap correction, earlier O / 98. [Previous assessment at pinned main](https://github.com/vexpaer/justsomepaper/blob/9292d4f22449cbd337e6c839a3a85d0f4b6a7040/papers/antisymmetric-ququart-exact-cost/RATING.md).
 
 | Dimension | Score | Reference anchor |
 | --- | ---: | ---: |
-| difficulty | 24 | 25 |
-| originality | 24 | 25 |
-| importance | 19 | 20 |
+| difficulty | 23 | 25 |
+| originality | 20 | 25 |
+| importance | 18 | 20 |
 | reach | 14 | 15 |
 | history attention | 9 | 10 |
 | method innovation | 5 | 5 |
-| **Total** | **95** | 100 (reference only) |
+| **Total** | **89** | 100 (reference only) |
 
 ## Independent judgment
 
-A claimed exact one-ebit asymptotic LOCC entanglement cost for the normalized antisymmetric projector in every finite dimension, with all-copy purity, answers a longstanding published resource-theoretic endpoint. Mixed interior and distillation questions excluded. This is the strongest retained O candidate.
+The December independent four-plane proof of the one-ebit antisymmetric endpoint, all-copy purity and arbitrary companion is retained, but Liston's public October 22 2026 Zenodo v1.0 already establishes those endpoint results. Current credit is for the independent method and the distinct minimum-cost-locus, mixed-Werner endpoint, logarithmic strong-converse and quantitative Slater stability advances, including the December 26 collective-phase/rank-adaptive bounds. No first-resolution claim for the shared endpoint, unrestricted interior cost, or distillation.
 
-- **Problem significance:** 19 (importance reference 20); only the stated contribution is scored.
-- **Breakthrough significance:** Credit the exact new scope and exclude the parent problem's unresolved parts and prior results.
-- **Independent theoretical impact:** 14 (reach reference 15); O gate provisionally supported.
-- **A gate:** pass; **E gate:** pass; **O gate:** provisional pass.
+- **A gate:** pass; **E gate:** pass; **O gate:** not met on the corrected priority and current distinct contribution.
 
-The internal overlap audit found that the December 10 minimum-cost-locus manuscript already proved the arbitrary-linear-companion theorem in all dimensions. The December 24 explanatory note is corrected; the provisional extra reach point is removed to avoid double-counting. The genuinely new [stability refinement](minimum-cost-locus/stability-refinement/) gives sharper Slater fidelity and local constants and a logarithmic strong-converse gap. This strengthens the already scored research direction, not a new scope sufficient for a further rating increase. O/95 remains provisional. No new Lean or external review.
+December 26 primary-source priority audit and independent quantitative supplement, 13,640 exact phase assignments, 21 rational breakpoint checks, six symbolic identities and 48 dimension/rank controls. New analytic refinement not newly Lean formalized or externally reviewed. Prior Lean v1.10.0 and December independent community review retained in their original scope; neither establishes endpoint priority.
 
 ## Evidence and limits
 
+- https://doi.org/10.5281/zenodo.23579771
+- https://api.datacite.org/dois/10.5281/zenodo.23579770
+- https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-ququart-exact-cost/minimum-cost-locus/collective-rank-stability/README.md
+- https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-ququart-exact-cost/minimum-cost-locus/collective-rank-stability/PRIORITY.md
+- https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-ququart-exact-cost/minimum-cost-locus/collective-rank-stability/paper.tex
+- https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-ququart-exact-cost/minimum-cost-locus/collective-rank-stability/paper.pdf
+- https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-ququart-exact-cost/minimum-cost-locus/collective-rank-stability/verify.py
+- https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-ququart-exact-cost/minimum-cost-locus/collective-rank-stability/verify.log
+- https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-ququart-exact-cost/minimum-cost-locus/stability-refinement/README.md
+- https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-ququart-exact-cost/minimum-cost-locus/minimum-cost-slater-locus.tex
+- https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-ququart-exact-cost/arbitrary-companion/README.md
+- https://github.com/jpbruneton/open_quantum_problems/blob/main/docs/reviews/2026-12-10-literature-update.md
 - https://arxiv.org/abs/0910.4151v5
 - https://arxiv.org/abs/0707.1722
 - https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-ququart-exact-cost/PRIORITY.md
@@ -41,6 +50,4 @@ The internal overlap audit found that the December 10 minimum-cost-locus manuscr
 - https://github.com/vexpaer/justsomepaper/releases/tag/antisymmetric-ququart-exact-cost-lean-v1.10.0
 - https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/antisymmetric-ququart-exact-cost
 
-Independent conservative scope-and-evidence reassessment of repository claims; not a line-by-line mathematical proof audit, fresh Lean replay, exhaustive priority search, or external validation. For projects other than the two specifically identified priority corrections, existing priority evidence is retained and not independently certified.
-
-The original assessment and proof materials remain accessible in Git history. The grade evaluates the mathematical contribution described above and does not certify its correctness or priority.
+This is a conservative scope and evidence assessment, not a certificate of correctness or exhaustive priority. Historical versions and releases are unchanged.

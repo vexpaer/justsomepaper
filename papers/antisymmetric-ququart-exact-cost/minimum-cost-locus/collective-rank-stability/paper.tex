@@ -1,0 +1,125 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.83in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={Collective Phase Averaging and Rank-Adaptive Slater Stability}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\Tr}{Tr}
+\title{Collective Phase Averaging and Rank-Adaptive\\Slater Stability}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 26, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We improve the quantitative Slater stability bounds for antisymmetric support states from December 24. Collective phase averaging yields sharper stability for all finite-dimensional linear companions in dimensions three through eight. For local input marginal rank at most five we derive dimension-independent constants, including $198/37$ for rank two, $8$ for rank three, $44/3$ for rank four, and $104/3$ for rank five in dimension at least six. The unrestricted high-dimensional bound is unchanged. The improved unrestricted constants strengthen the previously established logarithmic LOCC strong-converse gap. We acknowledge Liston's October 22 preprint as an earlier publication of the one-ebit endpoint, all-copy purity, equality characterization and arbitrary-channel multiplicativity; our contribution here is the scoped quantitative stability refinement, not priority for those results.
+\end{abstract}
+
+\section{Collective phases and the three bounds}
+Retain the notation of \cite{locus,stability}: $K_d=\wedge^2\mathbb C^d$, $V_d$ its canonical embedding; $A$ any finite-dimensional linear bipartite companion with $N=\max_{\|u\|=1}\|Au\|_{\mathrm{mat},4}^4>0$. For a unit input $\psi$, let $\tau$ be the local marginal, $F=\|(V_d\otimes A)\psi\|_{\mathrm{mat},4}^4$, and $\delta=1/2-F/N$. Put $p_j=\Tr(P_j\tau^{\otimes2})$ for the exterior-fourth, remaining symmetric, and antisymmetric sectors $j=0,1,2$. In particular $2p_2=1-\Tr\tau^2$. The December 24 estimate gives
+\[
+ f:=\max_{s\text{ simple},\,\|s\|=1}\langle s,\tau s\rangle
+ \ge 1-3p_0-2p_2.
+\]
+The same $f$ is the maximal squared overlap of a purification with a simple wedge times a unit companion vector.
+
+\begin{lemma}[Collective phase bound]
+Writing the Schmidt expansion across the local input and companion with weights $\lambda_i$, let $X_i$ be the companion coefficient matrix of the $i$th orthonormal Schmidt vector. The companion-only marginal purities are $p_C,p_E$. Then
+\[
+ (p_C+p_E)/N\le1+\sum_i\lambda_i^2\|X_i\|_4^4/N
+ \le1+\Tr\tau^2=2-2p_2.
+\]
+\end{lemma}
+\begin{proof}
+Write $q_i=\|X_i\|_4^4$, $r_{ij}=\Tr(X_iX_i^*X_jX_j^*)$ and $w_{ij}=\Tr(X_i^*X_iX_j^*X_j)$. Independently uniform fourth roots $\zeta_i$ give an exact phase average
+\[
+ \mathbb E\left\|\sum_i\sqrt{\lambda_i}\zeta_iX_i\right\|_4^4
+ =\sum_i\lambda_i^2q_i+2\sum_{i<j}\lambda_i\lambda_j(r_{ij}+w_{ij})\le N.
+\]
+The sum of the two mixed marginal purities equals this average plus $\sum_i\lambda_i^2q_i$. This proves the inequality even for nonisometric $A$. The phase averaging is standard: Liston \cite[Lemma 3]{liston} already uses it for a symmetric replica kernel. The inequality is sharp for the companion $u_i\mapsto e_i\otimes e_1$.
+\end{proof}
+
+For $d=3$, the compressed swap identity is $4F=p_C+p_E$ and $p_0=0$, so $\delta\ge p_2/2$. In dimension four the signed transport gives $4F=p_C+p_E-6s_0$, with $s_0$ the companion swap expectation on sector zero, and $6s_0/N+4\delta\ge12p_0$ \cite{locus,stability}. Combining yields
+\[
+ \delta\ge\tfrac32p_0+\tfrac14p_2\qquad(d=4).
+\]
+Applying this to the unnormalized Haar four-plane slices in dimension five, $H/N\ge(3/10)p_0+(1/12)p_2$ with the notation of \cite{stability}. Its transport $\delta\ge5p_0/4+p_2/12+5H/(6N)$ gives $\delta\ge(3/2)p_0+(11/72)p_2$.
+
+For $d\ge6$ let $R=10(d-2)(d-3)/(d(d+1))$, $T=5(d-3)/(d+1)$, and $x=-s_0/N$. The earlier signed four-plane bound is
+\begin{equation}\label{signed}
+ R\delta\ge (R+5)p_0/2+(R-T)p_2/2-(R-5/2)x .
+\end{equation}
+Our improved dimension-four inequality transfers through the same Haar four-plane average, with ratios $(\alpha_0,R\alpha_0,T\alpha_0)$. Indeed the mean normalized deficit satisfies
+\[
+ H/(N\alpha_0)=R\delta-(R-1)p_0/2-(R-T)p_2/2+(R-1)x
+ \ge \tfrac32p_0+\tfrac14Tp_2 .
+\]
+Thus
+\begin{equation}\label{average}
+ R\delta\ge (R+2)p_0/2+(R/2-T/4)p_2-(R-1)x.
+\end{equation}
+The general compressed-copy swap is $4F=p_C+p_E-6s_0$: because the total two-copy state is symmetric, the local symmetric-sector companion swap expectation is $(p_C+p_E)/2$. The collective phase bound gives the third inequality
+\begin{equation}\label{direct}
+ R\delta\ge R p_2/2-3Rx/2 .
+\end{equation}
+All formulas use arbitrary linear companions and are homogeneous under unnormalized four-plane projections.
+
+\section{New local constants}
+Let $r=\operatorname{rank}\tau$ and $k=\min(r,6)-1$. For $r\ge2$, the rank-sensitive symmetric swap inequality already in \cite[Theorem 5]{liston} (also the rank argument in \cite{all,locus}) has coefficient $(r'-2)/(2(r'-1))$ for rank $r'\ge2$. To apply to an arbitrary linear companion, replace its output matrix $X$ by the block symmetric matrix
+\[
+ Y=\tfrac1{\sqrt2}\begin{pmatrix}0&X\\X^{\mathsf T}&0\end{pmatrix}.
+\]
+This has identical reduced spectra, pure cap $N/2$, and its companion swap form on symmetric input tensors is one half of the original. This is the linear version of Liston's symmetrized dilation; no normalization of $A$ is needed. The exterior-fourth contractions have rank at most $\min(r,6)$, and the existing projective-norm averaging bound gives
+\begin{equation}\label{rankcap}
+ x\le\min\left(\frac{k-1}{2}p_0,\frac{(k-1)T}{6k}p_2\right).
+\end{equation}
+For clarity, the first follows by the rank times Frobenius-norm bound on the squared projective norm; the second follows from the four-plane Gram purity inequality, which bounds the sum of the projective-norm excesses by $Tp_2/3$. Both are multiplied by the rank-sensitive coefficient $(k-1)/(2k)$. For rank one, the sector swap is nonnegative, and the input is a product.
+
+\begin{theorem}[Unrestricted and rank-adaptive Slater stability]
+For all $d\ge2$ and arbitrary linear companions, $f\ge1-C_d\delta$, where
+\[
+\begin{array}{c|ccccccc}
+ d&2&3&4&5&6&7&8\\\hline
+ C_d&0&4&8&144/11&264/29&145/14&266/23
+\end{array}
+\qquad
+ C_d=(3d-1)/2\quad(d\ge9).
+\]
+For $d\ge6$ and local marginal rank $r\le5$, the following additional dimension-independent constants are valid:
+\[
+ C_{d,1}=2,\quad C_{d,2}=198/37,\quad
+ C_{d,3}=8,\quad C_{d,4}=44/3,\quad C_{d,5}=104/3.
+\]
+One may use the smaller of the two applicable constants. No optimality is claimed except the elementary rank-one estimate when a two-pair wedge is available.
+\end{theorem}
+\begin{proof}
+For $d\le5$ use the displayed inequalities and $1-f\le3p_0+2p_2$. Dimension two is trivial. For $d\ge6$ substitute \eqref{rankcap} into the maximum of \eqref{signed}, \eqref{average}, \eqref{direct}. If $p_0>0$, write $z=p_2/p_0$; the upper bound on $x$ suffices, because each of the three right sides decreases with $x$. Their resulting maximum is piecewise affine in $z$, with a split at $b=3k/T$. Divide $R(3+2z)$ by that maximum; the ratio is fractional-linear on each segment. The exact finite checks for $k=5$ are at $0,b$, the nonnegative intersections in each half-line, and infinity. The largest ratios for $d=6,7,8$ are respectively $264/29,145/14,266/23$, at $z=42/5,36/5,162/25$. The case $p_0=0$ is the limit at infinity. For $d\ge9$ the previous signed bound alone gives $(3d-1)/2$ \cite{stability}.
+
+For rank one let the canonical Slater pair weights be $\mu_i$; $F/N\le\frac12\sum\mu_i^2$, so $1-f\le1-\sum\mu_i^2\le2\delta$. Rank two has $x\le0$. The normalized affine bounds in \eqref{average} and \eqref{direct} cross at $z=2(R+2)/T$. On the former the ratio is increasing (its derivative has the sign of $2-R/2+3T/4=3(d^2+21d-40)/(4d(d+1))>0$); on the latter it is decreasing. Thus the ratio is at most $4+3T/(R+2)=(21d^2-79d+80)/(4(d^2-4d+5))$. Its difference from $198/37$ is $5(d-8)(3d-25)/(148(d^2-4d+5))\ge0$ for integer $d\ge6$.
+
+For ranks three through five, use \eqref{signed} on $0\le z\le b$. Its endpoint ratios at zero and $b$ are $6R/(R+5)$ and, for $k=2,3,4$ respectively,
+\[
+ \frac{8(d-2)(9d-11)}{(d+1)(9d-16)},\quad
+ \frac{4(d-2)(11d-9)}{3d^2+11d-32},\quad
+ \frac{8(d-2)(13d-7)}{3d^2+51d-112}.
+\]
+Direct multiplication bounds them by $8,44/3,104/3$. For $k=4$ the right half-line's ratio from \eqref{signed} at infinity is $8(d-2)/(d-4)\le16<104/3$. For $k=3$ this is at most $44/3$ for $d\ge7$. For $d=6,k=3$, \eqref{direct} covers $z\ge75/16$ under constant $44/3$; on $[b,75/16]$ the signed ratio is at most $1584/235$ or its value at $b$, both smaller. Finally, for $k=2$ the signed bound on $z\ge b$ is at least $(3+2z)/8$ after normalization by $R$ whenever $z\le9(d-1)/(2(d-3))$. The direct bound covers $z\ge9/2$, and the two intervals overlap. This proves the stated uniform constants.
+\end{proof}
+
+\section{Cost-gap consequence and priority}
+For a fixed block of $m$ antisymmetric supports of dimensions $d_i$ set $C=\frac12\sum_i C_{d_i}$. If $C>0$, the logarithmic tilted-witness argument of \cite{stability} applies unchanged:
+\[
+ E_C(\rho)\ge m-\log_2\left(1-\frac{D(\rho)^2}{4C}\right),
+ \quad D(\rho)=\min_{\sigma\in\mathcal S}\|\rho-\sigma\|_1,
+\]
+with exponential trace-distance strong converse below this bound, where $\mathcal S$ is the convex hull of product Slater projectors. This is a strictly sharper unrestricted bound whenever any dimension is between three and eight and $D>0$. The rank-constrained local estimates do not by themselves imply a block cost bound for unrestricted filtered inputs. For example the dimension-four single-site denominator drops from 24 to 16. No claim of higher-dimensional interior Werner cost, new Lean formalization, or a first proof of the endpoint is made.
+
+We found Liston's earlier public October 22, 2026 manuscript \cite{liston} (Theorem 1, Theorem 10, Corollaries 11--12). It gives the same original one-ebit endpoint, purity and equality assertions, with an independent invariant Slater-square deficit argument, the refined mixed bound and a rank-sensitive Takagi inequality. Our December proof uses a different four-plane transport, but the endpoint is not a new first claim. We credit this antecedent explicitly. The current manuscript's contribution is the three-bound combination and stated improved constants, including the dimension-uniform bounded-rank applications and improved cost gap. We have not rerun Liston's Lean archive, and no universal priority certification is made. Exact supporting calculations are in the accompanying verifier.
+
+\begin{thebibliography}{9}
+\bibitem{liston} M. Liston, \emph{The entanglement cost of the antisymmetric state is one ebit: Sharp purity bounds for tensor products of antisymmetric pairs}, version 1.0, Oct. 22, 2026, \href{https://doi.org/10.5281/zenodo.23579771}{DOI:10.5281/zenodo.23579771}.
+\bibitem{CSW} M. Christandl, N. Schuch and A. Winter, Entanglement of the antisymmetric state, Commun. Math. Phys. 311 (2012), 397--422, \href{https://arxiv.org/abs/0910.4151}{arXiv:0910.4151}.
+\bibitem{all} X. Wang, The antisymmetric Werner state costs one ebit in every dimension, Dec. 2026, \href{https://github.com/vexpaer/justsomepaper/releases/tag/antisymmetric-ququart-exact-cost-v1.2.0}{v1.2.0}.
+\bibitem{locus} X. Wang, The minimum LOCC cost locus for antisymmetric support states, Dec. 10, 2026, \href{https://github.com/vexpaer/justsomepaper/blob/1bad4c4971848cf86f0e58d682cfa1eb5bc4c4a4/papers/antisymmetric-ququart-exact-cost/minimum-cost-locus/minimum-cost-slater-locus.tex}{pinned source}.
+\bibitem{stability} X. Wang, Sharper Slater stability and a logarithmic strong converse for antisymmetric support states, Dec. 24, 2026, \href{https://github.com/vexpaer/justsomepaper/tree/57501c50bc34de4a7738d5d63ae25a94501840a9/papers/antisymmetric-ququart-exact-cost/minimum-cost-locus/stability-refinement}{pinned source}.
+\end{thebibliography}
+\end{document}

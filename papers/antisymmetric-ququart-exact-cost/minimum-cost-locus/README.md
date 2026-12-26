@@ -1,5 +1,7 @@
 # The minimum LOCC cost locus for antisymmetric support states
 
+The [December 26 collective-phase/rank-adaptive refinement](collective-rank-stability/) improves the unrestricted local constants in dimensions 3–8, supplies dimension-independent bounded-rank constants and strengthens the logarithmic cost gap. [Liston (October 22, 2026)](https://doi.org/10.5281/zenodo.23579771) previously proved the shared endpoint/purity/arbitrary-channel theorem; this independent proof and distinct minimum-cost-locus results are retained, with corrected endpoint priority.
+
 **Ximing Wang** · December 2026. [Paper](minimum-cost-slater-locus.pdf) · [LaTeX](minimum-cost-slater-locus.tex) · [Priority and scope](PRIORITY.md).
 
 The [December 24 refinement](stability-refinement/) strengthens the local stability constants and gives the logarithmic cost-gap lower bound, with exponential strong converse.

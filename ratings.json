@@ -18,8 +18,8 @@
     "method_innovation": 5
   },
   "counts": {
-    "O": 3,
-    "E": 34,
+    "O": 2,
+    "E": 35,
     "A": 45,
     "P": 172,
     "D": 56,
@@ -8524,24 +8524,32 @@
       "assessment_scope": "Provisional six-component assessment of the complete universal graceful-labeling theorem, supplied Lean 4.36.0 Init-only package (reported 20/20 build, 0 sorry, core axioms), and locally rerun Python checks (1,305/1,305 finite instances, 6/6 large instances, 243/243 se_tail cases). Priority remains provisional pending independent external recognition and wider global search."
     },
     "papers/antisymmetric-ququart-exact-cost": {
-      "grade": "O",
+      "grade": "E",
       "assessment": "provisional",
       "dimensions": {
-        "difficulty": 24,
-        "originality": 24,
-        "importance": 19,
+        "difficulty": 23,
+        "originality": 20,
+        "importance": 18,
         "reach": 14,
         "history_attention": 9,
         "method_innovation": 5
       },
-      "basis": "A claimed exact one-ebit asymptotic LOCC entanglement cost for the normalized antisymmetric projector in every finite dimension, with all-copy purity, answers a longstanding published resource-theoretic endpoint. The December 10 minimum-cost-locus already established arbitrary-linear-companion strong output 2-norm multiplicativity in all dimensions. The December 24 refinement improves mixed-marginal Slater stability and the logarithmic strong-converse cost gap; the explanatory restatement is not counted as novelty. Mixed interior and distillation questions excluded.",
-      "total": 95,
+      "basis": "The December independent four-plane proof of the one-ebit antisymmetric endpoint, all-copy purity and arbitrary companion is retained, but Liston's public October 22 2026 Zenodo v1.0 already establishes those endpoint results. Current credit is for the independent method and the distinct minimum-cost-locus, mixed-Werner endpoint, logarithmic strong-converse and quantitative Slater stability advances, including the December 26 collective-phase/rank-adaptive bounds. No first-resolution claim for the shared endpoint, unrestricted interior cost, or distillation.",
+      "total": 89,
       "gate_checks": {
         "A": true,
         "E": true,
-        "O": "provisionally met, conditional on validity and priority"
+        "O": false
       },
       "evidence": [
+        "https://doi.org/10.5281/zenodo.23579771",
+        "https://api.datacite.org/dois/10.5281/zenodo.23579770",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-ququart-exact-cost/minimum-cost-locus/collective-rank-stability/README.md",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-ququart-exact-cost/minimum-cost-locus/collective-rank-stability/PRIORITY.md",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-ququart-exact-cost/minimum-cost-locus/collective-rank-stability/paper.tex",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-ququart-exact-cost/minimum-cost-locus/collective-rank-stability/paper.pdf",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-ququart-exact-cost/minimum-cost-locus/collective-rank-stability/verify.py",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-ququart-exact-cost/minimum-cost-locus/collective-rank-stability/verify.log",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-ququart-exact-cost/minimum-cost-locus/stability-refinement/README.md",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-ququart-exact-cost/minimum-cost-locus/minimum-cost-slater-locus.tex",
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/antisymmetric-ququart-exact-cost/arbitrary-companion/README.md",
@@ -8560,17 +8568,17 @@
         "https://github.com/vexpaer/justsomepaper/releases/tag/antisymmetric-ququart-exact-cost-lean-v1.10.0",
         "https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/antisymmetric-ququart-exact-cost"
       ],
-      "assessment_date": "2026-12-24",
-      "assessment_scope": "December 24 internal overlap correction restores O/95; sharper stability and cost-gap supplement locally checked exact algebra, not newly Lean formalized or externally reviewed. Independent conservative scope-and-evidence reassessment of repository claims; not a line-by-line mathematical proof audit, fresh Lean replay, exhaustive priority search, or external validation. For projects other than the two specifically identified priority corrections, existing priority evidence is retained and not independently certified. Previous scope: Analytic mathematical proof, independently replayed supporting algebra, and standalone zero-Mathlib Lean 4.33.1 formalization synced through v1.10.0 (13 library modules, 15 files, 9,401 lines, 406 theorems, 161 axiom-audited, 0 sorry, standard axioms only, with end-to-end matrix/Abel/Clifford/6-wedge bridges and dedicated GitHub Actions Lean CI); priority provisional, no external endorsement.",
+      "assessment_date": "2026-12-26",
+      "assessment_scope": "December 26 primary-source priority audit and independent quantitative supplement, 13,640 exact phase assignments, 21 rational breakpoint checks, six symbolic identities and 48 dimension/rank controls. New analytic refinement not newly Lean formalized or externally reviewed. Prior Lean v1.10.0 and December independent community review retained in their original scope; neither establishes endpoint priority.",
       "review": {
         "type": "independent_scope_evidence_rerating",
         "previous_grade": "O",
-        "previous_total": 96,
-        "previous_commit": "951bbe230c3d9b7eec880359233ea66c2b57ea54",
-        "problem_significance": "importance 19 / 20 reference; assessed only for the exact claimed problem",
-        "breakthrough_significance": "A claimed exact one-ebit asymptotic LOCC entanglement cost for the normalized antisymmetric projector in every finite dimension, with all-copy purity, answers a longstanding published resource-theoretic endpoint. The December 10 minimum-cost-locus already established arbitrary-linear-companion strong output 2-norm multiplicativity in all dimensions. The December 24 refinement improves mixed-marginal Slater stability and the logarithmic strong-converse cost gap; the explanatory restatement is not counted as novelty. Mixed interior and distillation questions excluded.",
-        "independent_impact": "reach 14 / 15 reference; comparable-impact gate provisionally supported",
-        "priority_status": "provisional; original priority record retained"
+        "previous_total": 95,
+        "previous_commit": "9292d4f22449cbd337e6c839a3a85d0f4b6a7040",
+        "problem_significance": "importance 18 / 20; separate independent and genuinely distinct contributions from shared endpoint",
+        "breakthrough_significance": "The December independent four-plane proof of the one-ebit antisymmetric endpoint, all-copy purity and arbitrary companion is retained, but Liston's public October 22 2026 Zenodo v1.0 already establishes those endpoint results. Current credit is for the independent method and the distinct minimum-cost-locus, mixed-Werner endpoint, logarithmic strong-converse and quantitative Slater stability advances, including the December 26 collective-phase/rank-adaptive bounds. No first-resolution claim for the shared endpoint, unrestricted interior cost, or distillation.",
+        "independent_impact": "reach 14 / 15; E gate supported, O not met",
+        "priority_status": "Earlier Liston public record confirmed; endpoint not first; distinct quantitative scope provisional."
       }
     },
     "papers/mo217457-bernoulli-geometric-determinants": {

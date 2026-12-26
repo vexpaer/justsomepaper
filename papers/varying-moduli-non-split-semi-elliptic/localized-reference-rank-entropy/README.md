@@ -1,0 +1,5 @@
+# Localized references and large-rank Tate-grid Smith groups
+
+A one-leaf signed-digit encoding and interval-colored local reference chains improve the fixed-depth (2,2) rank/order budget. With R=min(P,Q/P)→∞ and hR=o(P²), the complete initial interval for all finite abelian groups with at most h generators has log L_h=(1/2+o(1))P² log R. Explicitly at n=13225, all groups with at most four generators of order <2^624 occur (previous 2^500); at n=165649 every group with at most 200 generators of order <2^5880 occurs, by the proved theorem. Actual CRT verification includes rank 60 at P=49. The three rank-200 cases verify allocation/digits only. 22 genuine CRT selections, six direct Smith checks, 60,144 brute incidence comparisons, 264,936 sparse checks, 88,017 integral pivots PASS. Scoped A/68, full numerical project Pending; no Lean, universal numerical resolution, or global priority assertion.
+
+[Paper PDF](paper.pdf) · [TeX](paper.tex) · [Verifier](verify.py) · [Log](verify.log) · [Scope and priority](PRIORITY.md)

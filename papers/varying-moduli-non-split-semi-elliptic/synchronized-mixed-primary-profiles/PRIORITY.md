@@ -1,0 +1,9 @@
+# Prior work, novelty and limits
+
+This supplement uses the already merged grounded-cycle model (519674a0), sharp entropy bound (b65dbbae), exact low-half cyclotomic module (ed482614), and full-rank orthogonal-line star (9abc15a5). These inputs retain their own priority and limitations. Classical projective-incidence identities, tensoring Smith equivalences, convex separation and fractional knapsack are not claimed as original.
+
+The new mathematical scope is a synchronized-exponent mixture theorem: one global exponent per prime is chosen divisible by the common cyclotomic auxiliary half-length, then both high-rank stars and low-rank modules use that same exact finite exponent. The resulting sufficient convex hull is strictly larger than either prior simultaneous exact-primary theorem for some rank/scale data. At equal scale its exact toolkit characterization gives the full entropy region in every interval with fractional capacity ≤1/2, and an explicit restricted polytope otherwise. The earlier arbitrary-law result (6afdf336) established concentration, not exact equality of finite factors.
+
+Targeted source searches for signed matrices with homocyclic cokernels, bounded-entry two-factor Smith forms and projective-incidence Smith profiles did not establish a matching Tate-grid mixed synchronized theorem. This is not an exhaustive first-priority claim. General Smith and convex geometry results are established mathematics, and the result is an application of the preceding signed gadgets rather than a new general Smith classification.
+
+Exact arithmetic verifies all listed finite cases; no Lean, no claim to solve the original numerical Schanuel conjecture, and no exact intermediate high-scale single-primary result beyond the previous scope. Suggested local provisional A/68 (difficulty 17, originality 19, importance 8, reach 15, history/attention 4, method innovation 5), retaining global Pending.

@@ -1,0 +1,11 @@
+Eight universal local conference-matrix regimes PASS
+Unsigned spectrum window and trace obstruction arithmetic PASS
+Gram star: 16 pair patterns -> 6; all 46,656 four-pair patterns fail strict upper 3
+v=7 unique system exact two-sided PASS
+v=9 unique system exact two-sided PASS
+All 80 order-15 isomorphism representatives verified with mu=41/5 < sqrt(68)
+Total 82 exact certificates PASS; manifest SHA256 6c255118df0231ca5fd5fec7bb950f1a2360d8f5534cfdb6fd97547afcef6e50
+max seed 5
+Exact Bareiss regression checks PASS
+Non-Ramanujan Bose STS(39): exact 247-vertex norm <13 PASS; signing SHA256 c4be606a5cac857ce3a7ac81ad2cb7c3445a966f23473e3160b7448dae758b8f
+ALL CHECKS PASSED

@@ -1,0 +1,97 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Strict Ramanujan signings of every Ramanujan Steiner triple-system block graph},pdfauthor={Ximing Wang}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Strict Ramanujan signings of every Ramanujan Steiner triple-system block graph}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 26, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Every Steiner triple-system block graph that is unsigned Ramanujan has a signed adjacency matrix of norm strictly below its Ramanujan bound. The previous conference-matrix criterion covers eight of the eleven admissible Ramanujan orders uniformly; exact integer certificates close the unique systems of orders seven and nine, and all eighty isomorphism classes of order fifteen. In fact all admissible orders $v\ge7$ except possibly universal order $39$ satisfy the signing bound, and one Bose system of order $39$ has a strict signing of norm less than $13$. A separate four-block principal-matrix argument strengthens the obstruction to signings derived from signed point--block incidence matrices: their norm is at least the point replication number for replication at least four. The general Ramanujan graph signing question is not settled.
+\end{abstract}
+\section{Steiner triple-system block graphs}
+A Steiner triple system $\mathcal B$ on $v$ points is a collection of three-element blocks containing every pair of distinct points exactly once. Here $v\ge7$, $v\equiv1,3\pmod6$. Set
+\[
+ h=(v-1)/2,\qquad b=v(v-1)/6,\qquad d=3(h-1).
+\]
+Its block graph joins distinct blocks iff they intersect. Distinct blocks intersect in at most one point and each point lies in $h$ blocks. Consequently its adjacency edges partition into $v$ point cliques of order $h$, each block-vertex belonging to three cliques. The graph is simple, $d$-regular, nonbipartite, and connected: if two blocks are disjoint the unique block containing a chosen point of each gives a path of length two.
+
+Let $B$ be the unsigned $v$ by $b$ point--block incidence matrix. Then
+\[
+ B^\top B=3I_b+A_0,\qquad BB^\top=(h-1)I_v+J_v.
+\]
+The positive eigenvalues of $BB^\top$ are $3h$ once and $h-1$ with multiplicity $v-1$. Thus the block adjacency spectrum is $d$ once, $h-4$ of multiplicity $v-1$, and $-3$ of multiplicity $b-v$ (zero multiplicity when $v=7$). It follows that the block graph is Ramanujan exactly when $h\le18$. Indeed the condition for $h-4$ is $(h-4)^2\le4(3h-4)$, equivalently $h^2-20h+32\le0$; the positive root is $10+2\sqrt{17}$. The other eigenvalue, whenever present, satisfies the bound. The admissible Ramanujan orders are
+\[
+ v\in\{7,9,13,15,19,21,25,27,31,33,37\}.
+\]
+
+\begin{theorem}
+For every Steiner triple system of admissible order $7\le v\le37$, its block graph has an edge signing $A_\sigma$ with
+\[
+ \|A_\sigma\|<2\sqrt{d-1}=2\sqrt{3h-4}.
+\]
+The same conclusion holds for all admissible $v\ge43$. There is also an explicit Bose system of order $39$ with $\|A_\sigma\|<13$.
+\end{theorem}
+\begin{proof}
+The previous local-clique criterion~\cite{prior} gives $\|A_\sigma\|\le3\sqrt q$ when $q$ is a prime power congruent to one modulo four and $q+1\ge h$: the Paley conference matrix of order $q+1$ has square $qI$, so sign each point clique by any principal submatrix. For a real vector $x$ indexed by blocks, the absolute quadratic form is bounded by $\sqrt q$ times the sum of the squared restrictions of $x$ to each point clique; each coordinate occurs three times. The following choices satisfy $9q<12h-16$:
+\[
+\begin{array}{c|rrrrrrrr}
+ h&6&9&10&12&13&15&16&18\\\hline
+ q&5&9&9&13&13&17&17&17.
+\end{array}
+\]
+This proves every isomorphism class in eight Ramanujan orders, not just selected representatives. For larger admissible $v\ge43$, the earlier Krausz-dimension-three maximum-degree theorem applies. More directly the previous local estimate verifies $9q\le12h-16$ for every $h\ge21$ using its finite prime-power sieve and the Cullinan--Hajir interval~\cite{CH}. This inequality must be strict since the two integers differ modulo three.
+
+The remaining Ramanujan orders are $v=7,9,15$. The unique systems of orders seven and nine are the projective and affine planes, respectively: the first has triples $\{x,y,x\mathbin{\mathrm{xor}}y\}$ for distinct nonzero binary three-vectors, interpreted as integers $1$ through $7$; the second has triples $\{a,b,-a-b\}$ for distinct points of $\mathbb F_3^2$. The complete catalogue of order fifteen comprises eighty isomorphism classes~\cite{CCW,HS,Catalogue}. We used the primary machine-readable catalogue published by Pottonen (one block list per class).
+
+On every one of these 82 systems, the attached exact verifier checks the pair coverage and clique support against the block lists. It forms a signing by independently permuting and switching a Paley principal submatrix in each point clique (the choices are deterministic hashes of integer seeds and clique indices). It tests $\mu I\pm A_\sigma\succ0$ by clearing denominators and verifying all leading principal minors through exact fraction-free elimination. The rational targets
+\[
+ \mu=4,\quad 11/2,\quad 41/5
+ \qquad(v=7,9,15,\text{ respectively})
+\]
+satisfy $\mu^2<4(d-1)$. The verifier checks both signs for all representatives; all pass with chosen seeds at most five. No floating-point spectral assertion is used. Isomorphic systems induce isomorphic block graphs, so this exhausts the remaining Ramanujan orders.
+
+For order $39$, the explicit Bose system on $\mathbb Z_{13}\times\mathbb Z_3$ has the vertical triples $\{(x,0),(x,1),(x,2)\}$ and the triples
+\[
+ \{(x,i),(y,i),((x+y)/2,i+1)\},\qquad x<y,\quad i\in\mathbb Z_3,
+\]
+with field arithmetic in $\mathbb Z_{13}$ and $i+1$ modulo three. Every pair is covered exactly once (also checked explicitly). Its 247-vertex block graph has degree $54$ and is not unsigned Ramanujan. The same deterministic signing method, using $q=25$, seed zero and target $\mu=13$, verifies both strict positive-definiteness certificates. This is one system at order 39, not a proof for every such system.
+\end{proof}
+
+\section{A stronger signed-incidence obstruction}
+A signed-incidence matrix $W\in\{-1,0,1\}^{v\times b}$ has nonzero entries exactly where $B$ has ones. The transfer $A_W=W^\top W-3I_b$ is a signed block adjacency matrix. Each distinct intersecting block pair has Gram entry $+1$ or $-1$. Write $WW^\top=h I_v+S$ for a symmetric signed-complete matrix $S$ on the points, with diagonal zero. The unique block containing a pair $x,y$ gives $S_{xy}$ as the product of the two signed incidences; in particular each triple $\{x,y,z\}$ of the system has $S_{xy}S_{yz}S_{zx}=+1$. The spectrum of $W^\top W$ consists of all eigenvalues of $WW^\top$ and $b-v$ extra zeros, counting multiplicity; hence the block adjacency spectrum is their shifts by $-3$, with $b-v$ additional copies of $-3$. There is no need to assume full rank.
+\begin{lemma}
+If $h\ge4$, every such $S$ has $\lambda_{\max}(S)\ge3$.
+\end{lemma}
+\begin{proof}
+Choose one point $0$ and four distinct blocks containing it. Their other points form four disjoint pairs, so there are nine distinct selected points. Diagonal switching makes the signs incident to $0$ all positive. Block-balance then forces the internal sign of each of the four pairs positive. For any two pairs, the four signs between them form a word $p\in\{-1,+1\}^4$ (lexicographic order). If the selected signed matrix had largest eigenvalue strictly less than $3$, every principal submatrix would have $3I-S\succ0$.
+
+On the root plus two pairs, exact positive-definiteness elimination of $3I-S$ leaves precisely six possible cross-pair words:
+\[
+ (-,-,-,+),\quad(-,-,+,-),\quad(-,+,-,-),\quad(-,+,+,-),
+ \quad(+,-,-,-),\quad(+,-,-,+).
+\]
+Among the four pairs there are six pair-pair interactions. The attached verifier tests all $6^6=46{,}656$ resulting nine-point symmetric matrices (root and pair edges set to $+1$), and not one has $3I-S\succ0$. For clarity the finite test uses the following exact recipe: initialize all off-diagonal entries to one; assign each chosen word to the four cross entries and their transposes; subtract from $3I$; test all positive leading principal minors. The six-word filter itself checks all sixteen patterns by the same method. Since every pattern leading to a hypothetical strict upper bound occurs in this finite list, such a strict upper bound is impossible. Eigenvalue interlacing of the principal submatrix proves the assertion.
+\end{proof}
+\begin{theorem}
+For replication $h\ge4$, every signed-incidence transfer $\pm(W^\top W-3I_b)$ has norm at least $h$. In particular it cannot satisfy the Ramanujan signing bound whenever $h\ge11$, including the five Ramanujan orders $v=25,27,31,33,37$.
+\end{theorem}
+\begin{proof}
+The lemma gives $\lambda_{\max}(WW^\top)\ge h+3$, and the positive top singular eigenvalue agrees for $W^\top W$. Therefore $\lambda_{\max}(A_W)\ge h$. Overall sign does not affect norm. For $h\ge11$, $h^2>4(3h-4)$, proving the obstruction.
+\end{proof}
+This concerns signed-incidence transfer only. It does not contradict the edge-level signings constructed above. A simple trace bound $h-3$ is superseded here, and the strengthened obstruction makes no claim of optimality.
+
+\paragraph{Verification and scope.}
+All certificates use the standard exact Bareiss/Sylvester method: for a symmetric integer matrix the pivots (leading principal determinants) must all be positive, and updates $(p m_{ij}-m_{ik}m_{kj})/b$ use exact division by the preceding pivot $b$ (initially one). The verifier checks 82 principal finite certificates, the independent Bose 39 witness, all 46,656 Gram-star patterns, and three positive-definiteness regression cases. The published order-15 catalogue is cited and hash-pinned but not redistributed. Gemini-assisted Round 14 delivered fifteen representative systems and an incidence trace obstruction; this supplement independently closes all isomorphism classes of the Ramanujan orders, extends the obstruction, and includes the order-39 witness. The prior local theorem, classical incidence spectrum, conference matrices and finite classification are credited. Universal order 39 and broader nonrectangular Krausz-3 and Ramanujan signing problems remain outside the result. No Lean formalization is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{CCW} F. N. Cole, L. D. Cummings and H. S. White, Complete enumeration of triad systems in 15 elements, PNAS 3 (1917), 197--199.
+\bibitem{HS} M. Hall, Jr. and J. D. Swift, Determination of Steiner triple systems of order 15, MTAC 9 (1955), 146--152.
+\bibitem{Catalogue} P. Kaski, P. R. J. \"Osterg\aa rd, O. Pottonen and L. Kiviluoto, A catalogue of the Steiner triple systems of order 19, BICA 57 (2009), 35--41. Small-system companion data: \url{https://pottonen.kapsi.fi/sts19/}.
+\bibitem{CH} J. Cullinan and F. Hajir, Primes of prescribed congruence class in short intervals, Integers 12 (2012), \#A56.
+\bibitem{prior} X. Wang, Ramanujan signings for all line graphs and graphs of Krausz dimension at most three with large maximum degree, repository commit \texttt{3b20c527}.
+\end{thebibliography}
+\end{document}

@@ -38,3 +38,7 @@ Independent Gemini2 v24/v25 reconstruction: symbolic infinite-translation Catch-
 ## December 26 — Residual four and five
 
 [PDF](residual-four-five-bounds/paper.pdf) · [Source](residual-four-five-bounds/paper.tex) · [Priority](residual-four-five-bounds/PRIORITY.md) · [Exact checks](residual-four-five-bounds/verify.log). Independent reconstruction of Gemini2 v26/v27: arbitrary separated unit pairs at residual m−r=4,5 have symbolic upper bounds 0 (m≥4) and −1 (m≥6); both all-spacing bases closed analytically by singleton strategies and mixed ordered-pair residual-one lemma. Valid physically at a>r+sum(S). 409 exact independent control cases; no general equality or original a=1 claim; C-154 credited, Lean pending. P/58 (difficulty and originality each +1).
+
+## December 26 — All residuals and exact tied parity
+
+[PDF](all-residual-prefix-theorem/paper.pdf) · [TeX](all-residual-prefix-theorem/paper.tex) · [Priority](all-residual-prefix-theorem/PRIORITY.md) · [Verification](all-residual-prefix-theorem/). Independent Gemini2 v28 reconstruction: all residuals for arbitrary separated unit pairs with exact r=0 and r=1 parity, upper m−r at r≥m, 0 even positive residual, −1 odd positive residual r≥1. Acyclic simultaneous mixed-prefix/top-singleton induction and physical threshold a>r+D(S) for arbitrary even S. 1,760 exact controls; C-154, geometric-separated checkerboard results and LTS #373874 credited. Original a=1 remains open and no Lean. A/65 (17 difficulty,17 originality,9 importance,12 scope,5 history,5 method).

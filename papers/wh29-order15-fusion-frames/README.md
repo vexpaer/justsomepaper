@@ -1,6 +1,6 @@
 # Exact Off-Mid-Rank Grassmannian Deficit Scaling and a Certified Order-15 WH(29) 14-SIC Family
 
-**Ximing Wang** · O.W.L. [provisional E / 88](RATING.md)
+**Ximing Wang** · O.W.L. [provisional E / 89](RATING.md)
 
 The [parity/affine and split WH(31) supplement](parity-affine/) extends the nominal deficit bound to all odd-dimensional pure symplectic subgroups, classifies equality and gives an explicit affine obstruction in dimension nine. It also certifies a split order-15 rank-15/16 local branch in dimension 31. Neither new result is Lean formalized.
 
@@ -137,3 +137,7 @@ Independent repair of Gemini1 R282: for an odd dimension d=AQ, Q=q^e the full la
 ## December 26 — Exact all-frequency cosine obstruction
 
 [PDF](exact-divisor-cosine-obstruction/paper.pdf) · [TeX](exact-divisor-cosine-obstruction/paper.tex) · [Priority](exact-divisor-cosine-obstruction/PRIORITY.md) · [Verification](exact-divisor-cosine-obstruction/). Exact divisor-sum SIC obstruction extends R281/R285 to all Fourier frequencies, including nonunits. Uniform asymptotic sufficient ratio π²/4 with any fixed margin even for smallest prime 5; 1,171,482 direct quadratic pairs, 4,670 histogram entries and 63 additional dimensions d≤200000, exact outward rational checks. E/88 retained; no universal cyclicity or Lean.
+
+## December 26 — Parity-enhanced exact divisor obstruction
+
+[PDF](parity-enhanced-divisor-obstruction/paper.pdf) · [TeX](parity-enhanced-divisor-obstruction/paper.tex) · [Priority](parity-enhanced-divisor-obstruction/PRIORITY.md) · [Verification](parity-enhanced-divisor-obstruction/). Gemini1 R286 parity dual independently audited and advanced by exact all-frequency signed divisor sums and rational α=8712/60025. Odd stabilizer cyclicity for permitted non-dominant cofactors p_min(A)≥5 in Q<A<8Q/3 under exact finite criteria; uniform limiting sufficient A/Q>2.6234 window (any fixed margin below 2.6234), surpassing π²/4. 2,867/2,924 eligible dimensions d≤200000, 77 added to incoming degree-eight criterion within identical range. 175,164 phase completions, ten exact quadratic histograms, outward rational cosine bounds and identical full replay. E/89 (difficulty +1 for parity-coupled nonprojector obstruction beyond pure ℓ1 ceiling); general SIC/stabilizer conjecture remains open and no Lean.

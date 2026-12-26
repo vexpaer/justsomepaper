@@ -1,0 +1,239 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang},pdftitle={Parity-enhanced exact divisor bounds for odd Clifford stabilizers}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Z}{\mathbb Z}
+\title{Parity-enhanced exact divisor bounds beyond $\pi^2/4$ for odd WH SIC Clifford stabilizers}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 26, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We use parity-coupled dual test operators to improve the non-dominant
+odd-order stabilizer obstruction beyond the pure-projector $\ell_1$
+limit $\pi^2/4$. The exact all-frequency quadratic-value distribution
+turns the dual inequalities into finite signed divisor sums, with
+no polynomial-majorant degree restriction. A rational choice
+of the perturbation coefficient gives a uniform limiting sufficient
+ratio exceeding $2.6234$ for every permitted cofactor whose smallest
+prime is at least five. Exact outward rational evaluation certifies
+2,867 of 2,924 eligible dimensions $d\le200000$, including all 2,790
+certified by the incoming degree-eight parity majorants and 77 more.
+The criterion is conditional on existence of a WH SIC and concerns
+odd-order projective stabilizer subgroups only. AI-assisted
+research; Lean pending.
+\end{abstract}
+\section{Prime-order reduction}
+Let $d=AQ$ be odd, $Q=q^e$ the full power of the largest prime $q$,
+$p_{\min}(A)\ge5$, and $Q<A<8Q/3$. A WH SIC fiducial satisfies
+$|\Tr(\rho D_u)|^2=1/(d+1)$ for each nonzero displacement label $u$,
+including the labels of a reduced CRT factor. Let $H$ be an odd-order
+subgroup of the projective unitary Clifford stabilizer and $K$
+its kernel on $Q$ reduced modulo $q$.
+We record the required range of the prime-order reduction explicitly.
+For an element supported on a factor $C$ of $d=CD$, its eigenspace
+projection of rank $M$ containing $\rho_C$ satisfies
+\[
+(C-M)(d+1)\le sM,
+\]
+where $s$ bounds the number of nonzero off-identity displacement
+coefficients. This follows from Cauchy--Schwarz and Parseval, as in
+\cite{hermite}. Since $\Tr\rho_C^2=(C+D)/(d+1)$, the rank also satisfies
+$M\ge(d+1)/(C+D)$.
+For a prime-order $r$ affine symplectic action, on each nontrivial
+prime-to-$r$ CRT factor no eigenvalue one occurs and the nonidentity
+power traces have modulus one. On a characteristic-$r$ factor the
+nonidentity powers share a translated image support;
+if it does not contain zero the power traces vanish. If it contains
+zero, the support size is at most $C_r^2/r$ and trace modulus at most
+$C_r/\sqrt r$ on that factor, by displacement conjugation and
+Parseval. To see the common support assertion, $F$ is unipotent
+modulo $r$, so $I+F+\cdots+F^{j-1}$ is invertible modulo $r$
+for $1\le j<r$; image and translated-image zero membership agree
+across these powers. For pure translations the trace is zero
+for each nonidentity power. Tensor character multiplicities
+convolve, not multiply coordinatewise.
+
+The largest prime $q\ge7$ (since $A>Q$ and smaller prime factors
+are at least five). An order-$q$ element acts trivially on all
+smaller prime-power factors by their group orders. On $Q$ its
+eigenspace fraction is at most $1/q+(q-1)/(q\sqrt q)<1/2$,
+contradicting $M>Q/2$ from the rank bound. Thus $q\nmid |H|$.
+If $K$ contains an element of prime order $r\ge5$, take $C\mid A$
+the product of the active factors. In characteristic $r$ the
+zero-trace case has $M/C\le1/r$ and $s\le C^2$; the centered
+case has $M/C\le1/r+(r-1)/(r\sqrt r)<3/5$ and $s\le C^2/r$.
+The displayed support inequality forces $C/D>4$ or $C/D>10/3$
+respectively, impossible. If $r\nmid C$, then $C\ge11$
+(the prime-power groups of characteristics five and seven
+have no such other prime divisor); $M\le(C+r-1)/r$ and
+$M/(C-M)\le3/8$, forcing $C/D>8/3$. Hence $K$ is a 3-group.
+An order-three element in $K$ must be active on every prime-power
+factor of $A$: dropping an inactive factor gives $C\le A/5$,
+$D\ge5Q$, hence $C/D<8/75$, which contradicts the rank bound
+and $M\le(C+2)/3$. When $K=1$, Dickson's classification gives
+an odd cyclic group of order dividing $(q\pm1)/2$.
+\section{Parity traces}
+Center any remaining hypothetical order-three action on $A$ by
+displacement conjugation; the affine shift can be removed since
+$F^2+F+I=0$ and $\det(F-I)=3$ is a unit. The order-three lift $U$
+can be normalized with trace $\chi(A)=(-3/A)$ as in \cite{hermite}.
+With a consistent symplectic pairing and displacement convention
+one has
+\[
+\Tr(D_uU)=\chi(A)\omega^{L(u)},\qquad
+L(u)=\tfrac14\langle u,Su\rangle,quad
+S=(F-F^2)/3,\quad\omega=e^{2\pi i/A}.
+\]
+For instance if $v=(F-I)^{-1}u$, then
+$\langle u,Su\rangle=2\langle v,Fv\rangle$, giving the usual
+trace phase by covariance. The form is nondegenerate,
+locally equivalent to a unit multiple of $x^2+3y^2$.
+Let $P_k$ be the $\omega_3^k$ eigenspace projection for $U$.
+The parity operator $\Pi|x\rangle=|-x\rangle$ satisfies
+$\Tr(D_u\Pi)=1$ by its unique fixed diagonal label.
+It commutes with $U$: centrality of $-I$ gives commutation up
+to phase, then the nonzero trace of $U$ fixes that phase to one.
+
+For the parity-coupled trace, multiply the displacement expansions
+of $\Pi$ and $U$. The trace of three displacements is zero unless
+their labels sum to zero, with the usual symplectic phase; hence
+\[
+\Tr(D_u\Pi U)=\frac{\chi(A)}{A}
+ \sum_v\omega^{L(v)-\langle u,v\rangle/2}=\omega^{-3L(u)}.
+\]
+Indeed $S^2=-I/3$, and putting $h=S^{-1}u=-3Su$ gives
+$L(v+h)=L(v)-\langle u,v\rangle/2+L(h)$,
+$L(h)=3L(u)$. The remaining nondegenerate binary Gauss sum is
+$\chi(A)A$. The adjoint gives
+$\Tr(D_u\Pi U^2)=\omega^{3L(u)}$. This shows in particular
+$\Tr(\Pi P_0)=1$ and the other two parity-projector traces
+vanish. Our independent checker also directly completes the
+two Weyl trace exponents for the model order-three matrix
+$\left(\begin{smallmatrix}0&-1\\1&-1\end{smallmatrix}\right)$
+over ten prime-power and composite moduli.
+\section{Exact parity dual inequalities}
+Let $a=8/33$, choose
+\[
+ \alpha=\frac{a}{1+3a-4a^3}=\frac{8712}{60025},
+ \qquad \beta=\frac9{73}.
+\]
+The incoming R286 dual idea uses the universal parity correction;
+our exact evaluation also chooses a slightly different first coefficient.
+Define $Y_0=P_0-\alpha\chi(A)\Pi(I-P_0)$ and
+$Y_k=P_k+2\beta\chi(A)\Pi P_0$ for $k=1,2$.
+Every $P_kY_kP_k=P_k$. Thus the hypothesis that the SIC lies
+in the $k$-eigenspace forces $\Tr(\rho_A Y_k)=1$.
+Expansion in the displacement basis and the modulus constraint give
+\[
+ \tfrac32(A-\Tr Y_k)\sqrt{AQ+1}
+ \le \tfrac32\sum_{u\ne0}|\Tr(D_uY_k)|.
+\]
+For $\theta=2\pi L(u)/A-2\pi k/3$, use the traces proved above.
+For $u\ne0$ the normalized coefficient is $p_k(\cos\theta)$,
+where $p_0(x)=x-\alpha(1-4x^3+3x)$ and
+$p_1(x)=p_2(x)=x+\beta(1+8x^3-6x)$.
+The trace factor is $A-\chi(A)$ for $k=0$ and
+$A+(1/2-3\beta)\chi(A)$ for $k=1,2$.
+Define $z_0=|p_0(1)|=1$, $z_1=|p_1(-1/2)|=19/146$.
+
+For $b\mid A$ set
+$B_b=A\chi(b)\prod_{p\mid A/b}(1-\chi(p)/p)$.
+The exact quadratic residue histogram from \cite{divisor} is
+$N_A(t)=\sum_{b\mid\gcd(A,t)}B_b$.
+Briefly, the Fourier coefficient at $j$ is
+$A\gcd(A,j)\chi(A/\gcd(A,j))$ by reducing the modulus,
+counting lifts, and using the unit binary Gauss sum. Fourier
+inversion and $c_m(t)=\sum_{b\mid\gcd(m,t)}b\mu(m/b)$ prove the histogram.
+Thus for $k=0,1$ put
+\[
+ f_k(M)=\sum_{v=0}^{M-1}|p_k(\cos(2\pi v/M-2\pi k/3))|,
+ \qquad S_k(A)=\sum_{b\mid A}B_b f_k(A/b).
+\]
+These finite divisor formulas are exact, and $S_1=S_2$ by evenness.
+\begin{theorem}
+Under the hypotheses of Section 1, if
+\[
+\begin{aligned}
+(S_0-z_0)^2&<(AQ+1)(A-\chi(A))^2,\\
+(S_1-z_1)^2&<(AQ+1)(A+(1/2-3\beta)\chi(A))^2,
+\end{aligned}
+\]
+every odd-order projective unitary Clifford stabilizer subgroup
+is cyclic with order dividing $(q-1)/2$ or $(q+1)/2$.
+For every fixed $\eta>0$ this holds at all sufficiently large $A$
+with $1<A/Q\le2.6234-\eta$, uniformly in the permitted cofactor.
+\end{theorem}
+\begin{proof}
+The inequalities strictly contradict the necessary displacement
+bound for all possible $k$. Its two sides are nonnegative and
+$S_k-z_k$ removes precisely the zero label of the normalized
+off-zero phase expression. Thus $K$ has no order-three element;
+the reduction proves cyclicity.
+
+For the uniform assertion write $I_k$ for the circular mean of
+$|p_k(\cos\theta)|$. This function is Lipschitz, with constant
+at most $1+3\alpha$ or $1+6\beta$ respectively, by its derivative
+in $\theta$ before taking absolute value. A Riemann sum at
+$M$ equispaced points with any shift consequently differs from
+$MI_k$ by at most a constant independent of $M$.
+Also $\sum_{b\mid A}B_b A/b=A^2$ (sum of the residue counts).
+For $p^e\parallel A$,
+\[
+ \frac1A\sum_{b\mid A}|B_b|
+ \le\prod_{p^e\parallel A}\bigl(1+e(1+1/p)\bigr)\le\sqrt A .
+\]
+The last step follows from $p\ge5$ and
+$1+1.2e\le(2.2)^e\le p^{e/2}$. Hence
+$S_k(A)=A^2 I_k+O(A^{3/2})$ uniformly.
+
+The increasing cubic $p_0$ has its unique real zero in $[-1,1]$
+at $a$; the derivative is $1-3\alpha+12\alpha x^2>0$.
+The second cubic factors as $(3x+1)(24x^2-8x+9)/73$, so its
+sign switches only at $-1/3$. Integrate on the two signs:
+writing $x=a$ or $1/3$ and $t=\alpha$ or $\beta$, respectively,
+\[
+ I_k=\frac{(2+c_k t(4x^2-1))\sqrt{1-x^2}
+                 +2t\arcsin x}{\pi},
+ \qquad c_0=2/3,\quad c_1=4/3.
+\]
+Exact rational enclosures from the alternating Machin formula
+for $\pi$, integer square-root brackets, and the nonnegative
+arcsine power series certify $I_0^{-2}>2.6234$ and
+$I_1^{-2}>2.7826$. Dividing the necessary inequalities by $A^2$
+gives the required strict uniform contradiction. The reduction
+range $A/Q<8/3$ contains the entire asserted window.
+\end{proof}
+\section{Verification and scope}
+The verifier uses exact rational arithmetic, no floating-point
+spectral assertions. It checks 175,164 Weyl model trace
+completions and ten direct quadratic-value histograms.
+For the finite divisor-sum evaluations, cosine is bracketed
+by alternating Taylor sums at rational outward bounds for
+$\pi$, then polynomial values by a derivative bound; signed
+divisor coefficients always use the correct interval endpoint.
+It independently enumerates 2,924 eligible dimensions
+$d\le200000$, $Q<A<8Q/3$. Our criterion certifies 2,867;
+the incoming R286 degree-eight criterion certifies 2,790
+within that identical range, all also in the new list.
+Among the 77 additional dimensions the smallest is
+$d=5875=125\cdot47$, ratio $125/47$.
+These counts certify conditional stabilizer constraints, not
+existence of WH SICs. Previous Gauss and parity identities
+and the exact-divisor pure-projector criterion are credited;
+the improvement is the exact dual evaluation and uniform
+parity-enhanced range. No general stabilizer theorem, no
+factor-three extension, no unrestricted SIC existence, and
+no Lean claim.
+\begin{thebibliography}{9}
+\bibitem{hermite} X. Wang, Hermite majorants for non-dominant odd Clifford stabilizers of WH SIC fiducials, Dec. 26, 2026.
+\href{https://github.com/vexpaer/justsomepaper/commit/a69bb31f99c8ee234e56a0bba06b758b6b11dc54}{Fixed manuscript}.
+\bibitem{divisor} X. Wang, Exact divisor sums replace finite-degree majorants in the non-dominant WH SIC stabilizer obstruction, Dec. 26, 2026.
+\href{https://github.com/vexpaer/justsomepaper/commit/e5aa951f16287cb1d06c90e6c6b0ac1bcf1c0985}{Fixed manuscript}.
+\bibitem{appleby} D. M. Appleby, Symmetric informationally complete--positive operator valued measures and the extended Clifford group, J. Math. Phys. 46 (2005), 052107.
+\bibitem{bos} L. Bos and S. Waldron, SICs and the elements of order three in the Clifford group, J. Phys. A 52 (2019), 105301.
+\bibitem{zhu} H. Zhu, SIC POVMs and Clifford groups in prime dimensions, J. Phys. A 43 (2010), 305305.
+\end{thebibliography}
+\end{document}

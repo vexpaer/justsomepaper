@@ -1,0 +1,5 @@
+# Scope and prior art
+
+Prior repository triangle–quadrilateral theorem (main cb797e43aeff6b486ae7c6c09dc0c0efe523c1c5) supplies the weighted contraction and Riesz machinery for one pair. Gemini2 G2-04 proposed a distinct hexagonal–quadrilateral quantitative estimate and a fixed-quadrilateral first-order table. The independently reconstructed mathematical contribution here proves the exact hexagonal closure, gives uniform quantitative constants (slightly coarser than incoming), and proves actual all-distinct-fixed-order-pair surjectivity for sufficiently near-circular ellipses. The generalized theorem is not a numerical perturbation test.
+
+Classical confocal geometry and invariant density credited to Bialy DOI 10.3390/e24111600, Theorems 3–4. Targeted comparison with Kaloshin–Koudjinan–Zhang DOI 10.1007/s00039-024-00695-6, local Birkhoff theorem literature, and classical action-angle coordinates found no equivalent exact fixed-ellipse joint projection estimate; no exhaustive global priority guarantee. Nonlinear rigidity/persistence, perturbed-boundary inverses, and positive-order tame inverse remain open. No Lean claim.

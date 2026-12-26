@@ -1,0 +1,3 @@
+{'graphs': 65536, 'domino-free': 48160, 'bicliques': 189933, 'pairwise-closure-candidates': 189933, 'edge-charges': 353120}
+max charge: 1 max bicliques/edges: 1
+All exhaustive forbidden-pattern, chain, closure and charge checks PASS

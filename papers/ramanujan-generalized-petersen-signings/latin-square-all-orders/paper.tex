@@ -1,0 +1,94 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.80in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Strict two-sided Ramanujan signings of every Latin-square graph},pdfauthor={Ximing Wang}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\linespread{0.97}
+\title{Strict two-sided Ramanujan signings of every Latin-square graph}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 26, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every Latin square of every order $r\ge2$, its graph of cells sharing a row, column, or symbol has a signing with signed adjacency norm strictly less than $2\sqrt{3r-4}$. In particular this proves the two-sided Bilu--Linial bound for all unsigned Ramanujan Latin-square graphs, not just cyclic or group tables. A row--column Kronecker coordination bound closes orders $5,8,11,19,20$ uniformly without class enumeration. The remaining small cases use exact integer certificates, including all 147 published main classes of order seven. The other orders follow from the local conference-matrix criterion and an explicit prime interval. The general Ramanujan-base signing question of Bilu and Linial~\cite{BL} is not resolved.
+\end{abstract}
+
+\section{Graph and spectrum}
+For a Latin square $L$ of order $r\ge2$, define $G(L)$ on the cells $(i,j)$, with distinct cells adjacent if they share a row, column, or symbol. The row, column and symbol cliques each have order $r$; different cliques intersect in at most one vertex and their edges partition $E(G(L))$. Each vertex has degree $d=3(r-1)$ and the graph is connected by row and column moves.
+Let $W$ be the $r^2$ by $3r$ cell--clique incidence matrix. Then $WW^\top=3I+A(G(L))$ and $W^\top W$ has three diagonal blocks $rI_r$ and all six off-diagonal blocks $J_r$. The latter matrix has positive eigenvalues $3r$ (once) and $r$ (multiplicity $3(r-1)$). Thus the unsigned adjacency spectrum consists of $3(r-1)$ once, $r-3$ with multiplicity $3(r-1)$, and $-3$ with multiplicity $(r-1)(r-2)$ (the last multiplicity is zero for $r=2$). This immediately gives the unsigned Ramanujan range $2\le r\le16$, since $(r-3)^2\le12r-16$ in precisely that integer range and the additional eigenvalue $-3$ causes no exception.
+
+\begin{theorem}
+For every Latin square $L$ of order $r\ge2$, there is a signed adjacency matrix $A_\sigma$ of $G(L)$ satisfying
+\[
+\|A_\sigma\| < 2\sqrt{3r-4}.
+\]
+\end{theorem}
+
+\section{Coordinating the row and column cliques}
+\begin{lemma}
+Suppose $S$ is a real symmetric signing of $K_r$ with $\|S\|\le s$. Partition its coordinates into complementary sets $I,J$ so that both principal submatrices $S[I]$ and $S[J]$ have norm at most $a$. Then for every $L$ of order $r$, $G(L)$ has a signing satisfying
+\[
+\|A_\sigma\|\le s+\sqrt{2s^2+2sa}.
+\]
+\end{lemma}
+\begin{proof}
+Let $D$ be diagonal with entries $+1$ on $I$ and $-1$ on $J$. In row-major cell order, assign the row signing $R=I_r\otimes S$ and the column signing $C=S\otimes D$. These matrices have exactly the required signed supports: $R$ signs within each row, and $C$ signs within each column with a column-dependent overall sign. The supports are disjoint. The anti-commutator satisfies
+\[
+ (R+C)^2=I_r\otimes S^2+S^2\otimes I_r+S\otimes(SD+DS).
+\]
+After ordering the split sets consecutively, $SD+DS=2\operatorname{diag}(S[I],-S[J])$, so its norm is at most $2a$. Since $R+C$ is symmetric, the tensor-product norm identity and triangle inequality give the bound $\|R+C\|^2\le2s^2+2sa$. Finally sign each symbol clique by an arbitrary copy of $S$. The symbol cliques partition the vertex set, so their signed adjacency sum has norm at most $s$; it has support disjoint from the first two families. Adding these three matrices proves the result.
+\end{proof}
+The lemma depends on the full rectangular row--column structure but not on the symbol assignment: it works uniformly for every Latin square, regardless of associativity, isotopy class, or group origin. It also explains why treating all three clique norms independently can lose enough to fail the desired bound.
+
+\section{Exact split witnesses}
+Use the classical Paley conference matrix $P_q$ for $q$ a prime power congruent to one modulo four, with rows indexed by $\mathbb F_q\cup\{\infty\}$. Its finite off-diagonal entries are the quadratic character of the index difference, its infinity off-diagonal entries are one, and its diagonal is zero. Symmetry and $P_q^2=qI$ follow from the quadratic character sum $\sum_x\chi(x)\chi(x-u)=-1$ for $u\ne0$, obtained by counting $y^2=x(x-u)$ using $(2x-u-2y)(2x-u+2y)=u^2$. Therefore any principal $r$-by-$r$ submatrix has norm at most $\sqrt q$.
+
+For the following table, index the finite prime fields naturally by $0,\ldots,q-1$. For $q=p^2\in\{9,25\}$ use lexicographic $(a,b)$, with field element $a+b\xi$ and $\xi^2=2$ in $\mathbb F_p$. Infinity has final index $q$. Take $S$ to be the principal submatrix in the displayed index order and split it after the first $m$ entries.
+\begin{center}
+\begin{tabular}{rrrrll}
+\toprule
+$r$&$q$&$m$&$s$&$a$&index list\\\midrule
+5&5&2&$2237/1000$&$2$&$0,1,2,3,4$\\
+8&9&4&$3$&$9/4$&$1,5,3,6,0,7,2,8$\\
+11&13&5&$361/100$&$31/10$&$0,6,5,2,3,7,12,4,13,1,8$\\
+19&25&9&$5$&$33/8$&\shortstack[l]{$1,25,12,7,17,16,10,5,20,$\\$18,19,8,22,13,21,2,15,24,0$}\\
+20&25&10&$5$&$23/5$&\shortstack[l]{$24,14,17,13,5,2,25,1,22,8,$\\$3,19,7,23,4,18,11,16,21,6$}\\\bottomrule
+\end{tabular}
+\end{center}
+All $s^2\ge q$. The two blocks in order five have the required bound by row sums. For each other split the attached integer verifier checks that $aI\pm S[I]$ and $aI\pm S[J]$ are positive definite using exact fraction-free elimination (clear denominators first). For all five rows the exact rational tests
+\[
+ Z=2s^2+2sa,\qquad H=4(3r-4)-s^2-Z>0,\qquad H^2>4s^2Z
+\]
+give $s+\sqrt Z<2\sqrt{3r-4}$. No numerical-norm approximation enters these inequalities. This proves the theorem for orders $5,8,11,19,20$, including every non-cyclic and non-group table of those orders.
+
+\section{The orders covered by local signing}
+The older local clique estimate is $\|A_\sigma\|\le3\sqrt q$ whenever $q+1\ge r$ and $9q\le12r-16$. The inequality is strict because the right side is two modulo three. This covers $r=6,9,10,12,13,14,15,16,17,18$ using $q=5,9,9,13,13,13,17,17,17,17$, respectively. It also covers all $21\le r\le888$ by the attached finite exact prime-power sieve.
+For $r\ge889$ use Cullinan and Hajir~\cite{CH}, Theorem 1 and Table 1 ($N(4)=887$), with $x=r-2$. There is a prime $q\equiv1\pmod4$ with $r-2<q\le(131/125)(r-2)$. Consequently $q+1\ge r$ and
+\[
+ 9q\le\frac{1179}{125}(r-2)<12r-16.
+\]
+The analytic large-order argument agrees with the earlier Krausz-dimension-three result~\cite{previous}; it is not a new large-degree theorem.
+
+\section{Small finite cases with integer certificates}
+It remains to cover $r=2,3,4,7$. The standard reduction by row, column and symbol permutations makes the first row and first column the natural sequence; our exhaustive row-permutation recursion produces respectively 1, 1 and 4 reduced squares for the first three orders. For order seven we use McKay's published complete main-class catalogue~\cite{mc}. It contains 147 representatives. A main class permits permutation of the roles of row, column and symbol, in addition to separate permutations of their values; all such maps are graph isomorphisms on cell triples. Hence 147 main-class representatives suffice (there are 564 isotopy classes, not 147). As an independent redundant check, the verifier also accepts the 564-representative published isotopy catalogue.
+
+For each representative, form the three clique families explicitly and use independently switched Paley principal-submatrix signs. Candidate signs are generated deterministically by hashing the seed, clique number, and coordinate number; each graph support is checked literally against the cells of the Latin square. The searched seeds never exceed one in either catalogue. The bound is certified for the rational values
+\[
+\mu=14/5,\ 4,\ 11/2,\ 41/5
+\quad\text{for } r=2,3,4,7\text{ respectively}.
+\]
+For each $M=\mu I\pm A_\sigma$, clear denominators, then verify that all exact leading principal minors are positive by fraction-free Bareiss elimination. At step $k$ with current pivot $p$ and preceding pivot $b$ (initially one), replace each trailing entry $m_{ij}$ by $(p m_{ij}-m_{ik}m_{kj})/b$. Exact divisibility and all positive pivots are checked. This is Sylvester's positive-definiteness criterion: each pivot is the corresponding leading principal determinant and positive pivots prove positive definiteness. Both signs pass, and $\mu^2<4(3r-4)$ in each case. The verifier uses only the Python standard library; no floating-point eigensolver, randomized-probability inference or approximate LDL factorization certifies a bound. Thus the finite cases and the preceding uniform constructions exhaust every order and prove the theorem.
+
+\paragraph{Scope and attribution.}
+Earlier results concerned cyclic tables of all orders and arbitrary Latin squares in the local-criterion orders~\cite{previous}. Gemini-assisted Round 13 delivered eight concrete non-cyclic examples in the difficult orders; its Round 12 repaired a stale-triangle LDL read. The present coordinated construction replaces reliance on those selected large-order examples and extends the finite order-seven calculation to the complete main-class catalogue. The manuscript independently verifies the support, exact norms, and two-sided strict inequalities. The standard incidence-matrix identity, Paley matrices, finite classification and prime interval are credited; the new contribution is the exact coordination bound together with complete all-order coverage. Only $r\le16$ are unsigned Ramanujan bases; the general Bilu--Linial question for Ramanujan graphs is not settled. This is a mathematical and exact computational proof, not a Lean formalization. AI assistance was used in research and checking.
+
+\begin{thebibliography}{9}
+\bibitem{BL} Y. Bilu and N. Linial, \emph{Ramanujan signing of regular graphs}, Combinatorics, Probability and Computing 13 (2004), 911--912.
+\bibitem{Paley} R. E. A. C. Paley, \emph{On orthogonal matrices}, J. Math. Phys. 12 (1933), 311--320.
+\bibitem{CH} J. Cullinan and F. Hajir, \emph{Primes of prescribed congruence class in short intervals}, Integers 12 (2012), \#A56.
+\bibitem{mc} B. McKay, \emph{Latin squares}, primary combinatorial catalogues, \url{https://users.cecs.anu.edu.au/~bdm/data/latin.html}; data \texttt{latin\_mc7.txt} and \texttt{latin\_is7.txt}.
+\bibitem{previous} X. Wang, \emph{Ramanujan signings for all line graphs and graphs of Krausz dimension at most three with large maximum degree}, repository commit \texttt{3b20c527}; \emph{Two-sided Ramanujan signings of cyclic Latin-square graphs at every order}, repository commit \texttt{6b762dfa}.
+\end{thebibliography}
+\end{document}

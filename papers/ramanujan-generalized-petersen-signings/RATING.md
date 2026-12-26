@@ -27,3 +27,8 @@ December 24 R3 reassessment: **provisional P / 62** (15 difficulty, 17 originali
 Independent R11 reconstruction: every cyclic Latin-square graph of order r≥2 admits a signing of norm≤2√(3r−4), with unsigned Ramanujan range r≤16. Eight missing orders filled by exact integer PSD, K4 direct, plus three concrete cyclic Steiner block graphs; twelve exact witness matrices, repaired rational LDL and exact unsigned spectra, 1,458 length-four walk controls. Standard incidence Gram credited, mixed-clique moment corrected to odd incidence rather than all mixed walks. Not all Latin squares or general Bilu–Linial; no Lean. E/79 retained.
 
 [PDF](cyclic-latin-square-all-orders/paper.pdf) · [TeX](cyclic-latin-square-all-orders/paper.tex) · [Scope and priority](cyclic-latin-square-all-orders/PRIORITY.md) · [Verification](cyclic-latin-square-all-orders/)
+
+## December 26 — E/82 reassessment
+
+**Provisional E/82** (21 difficulty,20 originality,14 importance,16 reach,7 history,4 method). Independent reconstruction and substantial extension of Gemini2 R12/R13: every Latin square graph of every order r≥2 (not only cyclic or group tables) admits a strict two-sided signing norm<2√(3r−4); all order 2≤r≤16 are unsigned Ramanujan. New universal row-column Kronecker anticommutator bound solves r=5,8,11,19,20; exact 147 main classes and independent 564 isotopy classes of r=7, all reduced squares r=2,3,4; prior local criterion and 868 prime-power sieve rows cover remaining orders. Actual published McKay catalogues credited/not redistributed; exact Bareiss norm certificates, no numerical eigenvalue reliance. General Bilu–Linial open, no Lean. E/82 (+1 difficulty, originality and reach).
+[Proof](latin-square-all-orders/paper.pdf).

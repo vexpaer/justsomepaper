@@ -139,3 +139,10 @@ Direct weighted source–sink clusters with arbitrary deletion graph of maximum 
 R398 incoming 9d+2 cutoff held as weaker than merged 9d. Independent repair proves symmetric threshold p,q≥4d+ceil(2√[d(3d+1)])≈7.464d and asymmetric condition min≥E+2d,max≥d+E+ceil(d(d+E+1)/(E−2d)) for integer E>2d, by high-cut overlap accounting. Exact replay 111 cases, 382 dijoins/peels, 66,929 maximal-cut audits, 64,220 degree-budget checks and 12 actual high-rounding cuts passed. Scoped improvement retains E/89; general Woodall conjecture and Lean not solved.
 
 [PDF](dense-overlap-deletion-packing/paper.pdf) · [TeX](dense-overlap-deletion-packing/paper.tex) · [Verification](dense-overlap-deletion-packing/)
+
+
+## Mixed orientations, linear obstructions, and balanced bisection (R400/R402/R403)
+
+R400, R402, and R403 audited: bidirectional matching threshold 2d−1 for source–sink connectivity (sharp at 2d−2); explicit mixed weighted obstructions; exact direct linear obstruction family p=floor((6d_T+6)/5), q=floor((6d_S+6)/5), τ=2, ν=1, binary weights for d_S,d_T≥12 and scaled parity formula; balanced bisection at q≥floor(10d/3)+1,p≥p2(q,d), with τ≥3 reduction to base τ=2 at p≥p3(d), even τ≥4 halved at p,q≥3d+1. 5,436 exhaustive orientations, 98 sharpness families, 4,094 core subsets, 10,000 degree profiles, 75,800 integer threshold checks and 294 original bisections passed. Corrected full core, sharpness matching, recursion leaf count, output complexity and full-cluster sublattice scope; LP barrier withheld. Known weighted counterexamples credited, general Woodall open, no Lean. Provisional E/89 retained.
+
+[Mixed orientation PDF](mixed-orientation-matching-threshold/paper.pdf) · [Direct lower bound PDF](direct-linear-parity-obstructions/paper.pdf) · [Balanced bisection PDF](balanced-bisection-deletion-packing/paper.pdf)

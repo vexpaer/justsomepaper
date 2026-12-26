@@ -1,0 +1,4 @@
+{"dominoFree":48160,"bicliques":189933,"allGraphs":65536}
+{"instances":405,"repairs":406,"candidates":9061,"dijoins":1404,"blockers":0,"positiveWeightCopies":48011,"maxDegree":9}
+{"instances":360,"repairs":360,"candidates":2307,"dijoins":1440,"blockers":357,"positiveWeightCopies":54120,"maxDegree":9}
+PASS

@@ -1,0 +1,32 @@
+design 2 3 1 n 12 rank 6 factor 2 signed nnz 48
+design 2 4 1 n 28 rank 14 factor 4 signed nnz 224
+design 3 3 1 n 24 rank 12 factor 3 signed nnz 148
+design 5 3 1 n 60 rank 30 factor 5 signed nnz 618
+design 2 3 2 n 108 rank 72 factor 2 signed nnz 1422
+design 2 3 3 n 864 rank 648 factor 2 signed nnz 20628
+design 2 3 4 n 6480 rank 5184 factor 2 signed nnz 228096
+design 3 3 2 n 432 rank 288 factor 3 signed nnz 12656
+design 2 4 2 n 588 rank 392 factor 4 signed nnz 28126
+design 2 5 2 n 2700 rank 1800 factor 8 signed nnz 489150
+design 3 4 2 n 4563 rank 3042 factor 9 signed nnz 1058447
+signed nonzeros checked 1839563
+design 2 3 2 n 108 rank 72 factor 2 signed nnz 1422
+CRT replay 11 13 Counter({'points': 23328, 'pivots': 23220, 'rows': 108})
+design 3 3 2 n 432 rank 288 factor 3 signed nnz 12656
+CRT replay 23 29 Counter({'points': 3456, 'pivots': 3452, 'rows': 4})
+design 2 3 3 n 864 rank 648 factor 2 signed nnz 20628
+CRT replay 31 37 Counter({'points': 6912, 'pivots': 6908, 'rows': 4})
+composite alignment PASS
+orthogonal line star 2 3 (2, 3) [2] n 108 rank 72 s 2 nonzeros 1422 line intersections 36
+orthogonal line star 2 3 (2, 3) [3] n 144 rank 108 s 2 nonzeros 3420 line intersections 108
+orthogonal line star 2 3 (2, 3) [2, 1] n 180 rank 108 s 2 nonzeros 1710 line intersections 36
+orthogonal line star 2 3 (4, 3) [4] n 720 rank 576 s 2 nonzeros 25128 line intersections 864
+orthogonal line star 2 3 (4, 3) [3, 2] n 1008 rank 720 s 2 nonzeros 19368 line intersections 432
+orthogonal line star 2 4 (4, 7) [5] n 4704 rank 3920 s 4 nonzeros 939232 line intersections 7840
+orthogonal line star 3 3 (4, 3) [4] n 720 rank 576 s 3 nonzeros 61200 line intersections 864
+orthogonal line star 2 3 (2, 3) [3] n 144 rank 108 s 2 nonzeros 3420 line intersections 108
+orthogonal CRT replay 13 17 Counter({'points': 41472, 'pivots': 41328, 'rows': 144})
+orthogonal line star 2 3 (4, 3) [4] n 720 rank 576 s 2 nonzeros 25128 line intersections 864
+orthogonal CRT replay 29 31 Counter({'points': 5760, 'pivots': 5756, 'rows': 4})
+orthogonal line star 2 3 (2, 3) [2, 1] n 180 rank 108 s 2 nonzeros 1710 line intersections 36
+orthogonal CRT replay 17 19 Counter({'points': 1080, 'pivots': 1077, 'rows': 3})

@@ -129,3 +129,7 @@ R274 independent repair and strengthening: odd stabilizers embed and are odd cyc
 Independent repair of Gemini1 R282: for an odd dimension d=AQ, Q=q^e the full largest-prime power, A=3^a B, a≥1, B≥5, 3∤B and Q<A≤3Q, every odd-order projective unitary Clifford stabilizer subgroup of a WH SIC fiducial is cyclic with order dividing (q−1)/2 or (q+1)/2. Support Parseval and cosine majorant, 29,989 exact scalar comparisons. R283 rank-two claim withheld due to invalid product of tensor character multiplicities. No universal odd stabilizer or SIC existence claim, no Lean. E/88 retained.
 
 [PDF](factor-three-nondominant-cyclicity/paper.pdf) · [TeX](factor-three-nondominant-cyclicity/paper.tex) · [Scope and priority](factor-three-nondominant-cyclicity/PRIORITY.md) · [Verification](factor-three-nondominant-cyclicity/)
+
+## Hermite non-dominant cyclicity (R281 and extension)
+
+[Paper](hermite-nondominant-cyclicity/paper.pdf) · [Source](hermite-nondominant-cyclicity/paper.tex) · [Exact checks](hermite-nondominant-cyclicity/verify.log). Independent reconstruction of Gemini1 R281 plus new Hermite majorants: for odd-order subgroups in d=AQ, Q the full largest-prime power, p_min(A)≥5 and Q<A<5Q/2, the explicit prime-order criterion proves cyclicity; degree-12/20 rational certificates reach asymptotic ratios 2.426260/2.450667 for p_min≥7/11, exact-node even-degree limit π²/4. 36,637 quadratic pairs, 418 twists and exact interpolation replay. No reliance on R277/R280 or R283; no universal SIC or Lean. E/88 retained.

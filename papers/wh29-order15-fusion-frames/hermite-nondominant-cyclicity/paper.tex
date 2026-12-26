@@ -1,0 +1,247 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={Hermite majorants for odd Clifford stabilizers}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\title{Hermite majorants for non-dominant odd Clifford stabilizers of WH SIC fiducials}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 26, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We independently reconstruct the prime-order obstruction behind the R281
+cosine-majorant approach and extend it to arbitrary even Hermite degree.
+For odd dimension $d=AQ$, where $Q=q^e$ is the full power of the largest
+prime and $3\nmid A$, all odd-order projective unitary Clifford stabilizer
+subgroups are cyclic on explicit ranges $Q<A<\tfrac52 Q$.
+The degree-eight rational certificate has asymptotic ratio $2.387006$;
+new degree-twelve and degree-twenty certificates for smallest prime
+factor at least seven and eleven have ratios $2.426260$ and $2.450667$.
+The general interpolation formula approaches $\pi^2/4$.
+No assumption of a previously claimed kernel classification is needed.
+These are conditional-on-existence stabilizer theorems, not a proof of
+SIC existence or the general Zauner conjecture. AI-assisted research;
+Lean formalization pending.
+\end{abstract}
+\section{Prime-order reduction}
+In odd local dimension $C$, the displacement basis $D_u$ is orthogonal
+with squared Hilbert--Schmidt norm $C$; the projective unitary Clifford
+group is the affine symplectic group
+$(\Z/C\Z)^2\rtimes\mathrm{SL}_2(\Z/C\Z)$ \cite{appleby}.
+CRT tensor factors may have unit-rescaled displacement labels.
+For a fiducial in dimension $d=CD$, the reduction $\rho_C$ satisfies
+$|\Tr(D_u\rho_C)|=1/\sqrt{d+1}$ for $u\ne0$ and
+$\Tr\rho_C^2=(C+D)/(d+1)$.
+If an element acts on the $C$ factor alone, its supporting eigenspace
+projector $P$ of rank $M$ contains $\rho_C$. Thus
+\begin{equation}
+ C-M\le\frac{\sum_{u\ne0}|\Tr(D_uP)|}{\sqrt{d+1}},
+ \qquad (C-M)(d+1)\le sM,\qquad
+ M\ge\frac{d+1}{C+D},\label{eq:purity}
+\end{equation}
+where $s$ bounds the number of nonzero off-identity displacement
+coefficients of $P$. The middle inequality uses
+$\sum_{u\ne0}|\Tr(D_uP)|^2=CM-M^2$.
+
+For an affine lift $D_vU_F$, displacement conjugation shows its trace
+coefficients are supported on a single coset of $\operatorname{im}(F-I)$
+and have constant modulus $\sqrt{|\ker(F-I)|}$ there. Indeed,
+conjugation by all fixed displacements forces the label into the
+annihilator of $\ker(F-I)$, translated by $-v$; conjugation by arbitrary
+displacements moves transitively within this coset. Orthogonality
+fixes the modulus. In a local prime-power factor, a nontrivial
+prime-order $r$ action in characteristic $r$ has either $F=I$ and
+nonzero translation (all nonidentity power traces zero), or
+$|\ker(F-I)|\ge r$, $|\operatorname{im}(F-I)|\ge r$.
+For $1\le j<r$, the sum $I+F+\cdots+F^{j-1}$ is invertible modulo $r$
+as $F$ is unipotent modulo $r$. Thus all nonidentity powers have the
+same image; if translation lies outside that image, all their traces
+vanish. Otherwise conjugate by a displacement to center the action.
+The trace bound in the centered case is local dimension$/\sqrt r$,
+and all nonidentity power coefficients lie in the common image.
+
+Let $H$ be an odd-order subgroup of the projective stabilizer, $K$ the
+kernel of projection to $Q$, and assume $p_{\min}(A)\ge5$,
+$Q<A<5Q/2$. If $K$ has an element of prime order $r\ge5$, let $C\mid A$
+be the product of its active prime-power factors, $D=d/C$. If $r\mid C$,
+use the characteristic-$r$ factor just described. In the zero trace
+case the eigenspace fraction of that factor is $1/r$; in the centered
+case it is at most $1/r+(r-1)/(r\sqrt r)<2/3$.
+Tensor character multiplicities convolve, so a maximum normalized
+multiplicity is bounded by the maximum on any one factor. In the
+zero trace case $s\le C^2$, $M/(C-M)\le1/4$.
+In the centered case $s\le C^2/r$, $M/(C-M)<2$ by common-image
+support on the characteristic-$r$ factor. Either way
+\eqref{eq:purity} contradicts $C/D\le A/Q<5/2$.
+
+If $r\nmid C$, each active symplectic factor reduces to a nonidentity
+prime-to-characteristic order-$r$ matrix. It has no eigenvalue one,
+and the affine action can be centered. Each nonidentity power has
+trace of modulus one, including on their product. Necessarily $C\ge11$:
+the affine symplectic groups at powers of 5 or 7 have no prime divisor
+$r\ge5$ except the characteristic itself. Hence
+$M\le(C+r-1)/r$ and $M/(C-M)\le3/8$; using $s\le C^2$ gives
+$C/D>8/3$, impossible. Consequently $K$ is a 3-group.
+Any order-three element in $K$ acts on each active factor prime to 3
+with invertible $F-I$ and power trace modulus one.
+If $C$ is a proper divisor of $A$ formed by dropping an inactive
+prime-power factor, then $C\le A/5$, $D\ge5Q$, so $C/D<1/10$.
+The rank lower bound exceeds $10C/11$ but the character dimension
+is at most $(C+2)/3$; impossible. Every such order-three element
+must act actively on all of $A$.
+
+\section{Exact cosine bound}
+For an active order-three element on $A$, displacement conjugation
+centers it and $F^2+F+I=0$, $F-I$ invertible. Normalize the lift
+$U^3=I$. The trace of $U$ is in $\Z[\zeta_3]$, has modulus one,
+and so is a unit from $\{\pm1,\pm\zeta_3,\pm\zeta_3^2\}$.
+Choose cube-root phase so that $\Tr U=\epsilon=\pm1$;
+integral character dimension forces $\epsilon=\chi_{-3}(A)$, the
+Jacobi symbol. Conjugation by displacements gives
+$\Tr(D_uU)=\epsilon e^{2\pi i L(u)/A}$, with
+$L(u)=\frac12\langle(F-I)^{-1}u,F(F-I)^{-1}u\rangle$
+up to the sign convention for the symplectic pairing.
+The adjoint gives the conjugate trace for $U^2$.
+The projector on the $\zeta_3^k$ eigenspace has
+$M=(A+2\epsilon\cos(2\pi k/3))/3$ and off-zero displacement coefficient
+$\frac{2\epsilon}{3}\cos\theta_u$ where
+$\theta_u=2\pi L(u)/A-2\pi k/3$.
+
+For $j$ coprime to $A$ the quadratic sum equals
+$\sum_u e^{2\pi i j L(u)/A}=\epsilon A$.
+On each $p^a\parallel A$, a cyclic basis $(x,Fx)$ exists modulo $p$ and
+lifts to a basis. With a unit factor the form is $s^2-st+t^2$;
+completing the square gives $X^2+3Y^2$. Products of the two
+one-dimensional Gauss sums are $\chi_{-3}(p)p$ for $a=1$ and
+recur by $p^2$ for each increase by two in $a$. Unit CRT rescalings do
+not change this. This proves the exact sign, not just the modulus.
+If a polynomial $P_m$ of degree $m<p_{\min}(A)$ satisfies
+$P_m(x)\ge\sqrt x$ on $[0,1]$, put
+$T(\theta)=P_m(\cos^2\theta)=a_0+\sum_{j=1}^m a_j\cos(2j\theta)$.
+Then \eqref{eq:purity} and the Gauss identity show, for
+$k=0,1,2$, $t_k=T(2\pi k/3)$ and
+$\delta_k=\epsilon\cos(2\pi k/3)$, that
+\begin{equation}
+ \sqrt{AQ+1}(A-\delta_k)
+ \le a_0 A^2+\epsilon(t_k-a_0)A-t_k.       \label{eq:main}
+\end{equation}
+The subtraction of $t_k$ removes the identity label.
+This is the R281 criterion with a self-contained prime-order
+reduction, not dependent on a higher-order character classification.
+
+\section{Hermite certificate at arbitrary even degree}
+\begin{lemma}
+Let $m=2h\ge2$ and choose distinct $t_i\in(0,1)$ for $1\le i\le h$.
+There is a unique polynomial $P_m$ of degree at most $m$ with
+$P_m(1)=1$, $P_m(t_i^2)=t_i$, $P'_m(t_i^2)=1/(2t_i)$.
+It majorizes $\sqrt x$ on $[0,1]$.
+If all $t_i$ are rational then all coefficients and $a_0$ are rational.
+For $t_i=\cos(\pi i/(m+1))$ its constant Fourier coefficient equals
+$1/[(m+1)\sin(\pi/(2(m+1)))]$.
+\end{lemma}
+\begin{proof}
+Hermite interpolation is uniquely solvable (the homogeneous
+difference has $m+1$ roots counted with multiplicity).
+For $x>0$ not a node its remainder equals
+$f^{(m+1)}(\xi)(x-1)\prod_i(x-t_i^2)^2/(m+1)!$
+where $f(x)=\sqrt x$ and $f^{(m+1)}>0$.
+This is nonpositive; continuity includes zero and the nodes.
+The rational coefficient follows by solving the linear system.
+At the cosine nodes the discrete mean over
+$\theta=\pi j/(m+1)$, $0\le j\le m$, equals the constant Fourier
+coefficient, since all nonconstant Fourier frequencies average zero.
+The values there are $|\cos\theta|$; summing the finite cosine
+progression gives the stated cosecant expression.
+\end{proof}
+
+The rational interpolants used here are specified by their nodes:
+\begin{center}
+\begin{tabular}{c l c c}
+\toprule
+$m$ & $t_i$ & $a_0$ (approx.) & $a_0^{-2}$ (approx.)\\
+\midrule
+2 & $1/2$ & .66666667 & 2.250000\\
+4 & $4/5,3/10$ & .64725172 & 2.387006\\
+6 & $9/10,5/8,2/9$ & .64199451 & 2.426260\\
+10 & $24/25,21/25,13/20,5/12,1/7$ & .63878960 & 2.450667\\
+\bottomrule
+\end{tabular}
+\end{center}
+The degree 4 and 8 in $\cos\theta$ (respectively $m=2,4$) match
+the R281 interpolants. The latter has
+$a_0=125791621/194347296$.
+The new $m=6$ coefficient is given exactly by the rational solver in the supplement.
+All exact coefficients, including the longer $m=10$ rational value,
+are reproducible by the included pure-rational linear solve with
+$a_0=\sum_j [x^j]P_m\binom{2j}{j}/4^j$.
+For these four certificates $1/2\le P_m(1/4)\le1$ and $a_0\le1$.
+In \eqref{eq:main} divide by $A-\delta_k>0$.
+For $k=0$ the quotient is $a_0 A+\epsilon$.
+For $k=1,2$ it is
+$a_0 A+b+(b\delta_k-t_k)/(A-\delta_k)$, where
+$b=\epsilon(t_k-3a_0/2)$, $|b|\le1$ and
+$b\delta_k-t_k=3a_0/4-3t_k/2\le0$.
+So $\sqrt{AQ+1}\le a_0 A+1$ is necessary.
+
+\begin{theorem}
+Assume $d=AQ$ odd, $Q=q^e$ the entire largest-prime power,
+$p_{\min}(A)\ge5$, $Q<A<5Q/2$. Choose any of the four rows above
+with $m<p_{\min}(A)$. If
+\[
+                  (a_0 A+1)^2<AQ+1,
+\]
+or more generally both strict reverse inequalities in
+\eqref{eq:main} hold for $k=0,1$, every odd-order projective
+unitary Clifford stabilizer subgroup of any WH SIC fiducial is cyclic,
+of order dividing $(q-1)/2$ or $(q+1)/2$.
+For any fixed ratio below $a_0^{-2}$ the condition holds
+eventually as $Q$ grows. The exact-node majorants give thresholds
+tending to $\pi^2/4$ as the permitted degree grows, using the
+exact reverse inequalities rather than the simplified bound.
+\end{theorem}
+\begin{proof}
+Section 1 shows the local kernel is a 3-group and any prime-order
+element acts on every factor; the reverse inequalities contradict
+its supporting eigenspace by \eqref{eq:main}. Hence the kernel is
+trivial. An element of order $q$ would act trivially on all smaller
+prime-power factors: their affine symplectic group orders have
+prime factors dividing $p(p^2-1)$, none equal to $q$.
+On its nontrivial $Q$ factor the maximum eigenspace fraction is at
+most $1/q+(q-1)/(q\sqrt q)<1/2$ (the zero-trace translation case
+is even smaller). This contradicts the reduced rank $>Q/2$ from
+$A>Q$. Thus $q\nmid|H|$.
+Reduction of the affine symplectic group on $Q$ to
+$\mathrm{SL}_2(\mathbb F_q)$ has a $q$-group kernel.
+The odd-order image injects into the projective quotient;
+the classical subgroup classification \cite{dickson}
+makes its prime-to-$q$ odd part cyclic in a split or nonsplit
+torus of the stated size. The asymptotic assertion follows by
+dividing \eqref{eq:main} by $A^2$; the Hermite coefficient formula
+tends to $2/\pi$.
+\end{proof}
+
+\section*{Scope and sources}
+This improves the factor-free case without assuming the unaccepted
+order-nine or higher-power tensor multiplicity steps. It does not
+imply the entire stabilizer has odd order, determine stabilizers in
+all dimensions, or prove existence of WH fiducials. The companion
+script checks the interpolation, Fourier constants, prime-power
+quadratic-sum congruences and example thresholds; the analytic proof
+is necessary for the universal ranges. The trigonometric majorant
+technique and Gauss sums are classical; novelty is claimed only
+provisionally for this specific SIC stabilizer obstruction and
+the stated strengthened intervals.
+\begin{thebibliography}{9}
+\bibitem{appleby} D. M. Appleby, Symmetric informationally complete--positive operator valued measures and the extended Clifford group,
+J. Math. Phys. 46 (2005), 052107.
+\bibitem{dickson} L. E. Dickson, Linear Groups with an Exposition of the Galois Field Theory, 1901.
+\bibitem{zhu} H. Zhu, SIC POVMs and Clifford groups in prime dimensions,
+J. Phys. A 43 (2010), 305305.
+\bibitem{bos} L. Bos and S. Waldron, SICs and the elements of order three in the Clifford group, J. Phys. A 52 (2019), 105301.
+\bibitem{r282} X. Wang, A factor-three non-dominant interval for odd Clifford stabilizers of WH SIC fiducials, December 26, 2026.
+\end{thebibliography}
+\end{document}

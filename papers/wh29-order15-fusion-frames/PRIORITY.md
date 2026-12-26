@@ -21,3 +21,10 @@ See [large-three-primary](large-three-primary/PRIORITY.md) and [full-parity orde
 
 
 R252–R253: see [positive parity](positive-sublattice-parity/PRIORITY.md) and [d63 cyclic ceiling](order-eight-exclusion-d63/PRIORITY.md) for the new scoped exclusion proofs. E/87 retained; Lean pending.
+
+
+## December 26 — Factor-three non-dominant cyclicity
+
+Independent repair of Gemini1 R282: for an odd dimension d=AQ, Q=q^e the full largest-prime power, A=3^a B, a≥1, B≥5, 3∤B and Q<A≤3Q, every odd-order projective unitary Clifford stabilizer subgroup of a WH SIC fiducial is cyclic with order dividing (q−1)/2 or (q+1)/2. Support Parseval and cosine majorant, 29,989 exact scalar comparisons. R283 rank-two claim withheld due to invalid product of tensor character multiplicities. No universal odd stabilizer or SIC existence claim, no Lean. E/88 retained.
+
+[PDF](factor-three-nondominant-cyclicity/paper.pdf) · [TeX](factor-three-nondominant-cyclicity/paper.tex) · [Scope and priority](factor-three-nondominant-cyclicity/PRIORITY.md) · [Verification](factor-three-nondominant-cyclicity/)

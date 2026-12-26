@@ -10,3 +10,10 @@ Targeted searches for signed cubic modular-group Cayley/Schreier norm, √7 sign
 
 
 December 25–26: [Irregular ordinary line graphs and Krausz-three maximum degree](irregular-line-graphs-and-krausz-three/PRIORITY.md). R9 independently strengthened: all finite simple ordinary line graphs of maximum degree Δ≥2 admit signing norm≤2√(Δ−1), without root regularity; every finite simple graph of Krausz dimension ≤3 and Δ≥58 also admits this bound without minimum or uniform clique sizes. Exact optimum signed K11 norm √13; local norm-sum method obstruction only. Paley and Cullinan–Hajir explicit interval credited, unrestricted counterexample literature distinguished. Exact 13,949 triples, 33,866 small-clique matrices and 200 irregular root PSD certificates pass; nonuniform and low-degree constructions are new scope (difficulty and originality +1 each, E/79). No unrestricted Bilu–Linial or Lean.
+
+
+## December 26 — Cyclic Latin-square signing theorem
+
+Independent R11 reconstruction: every cyclic Latin-square graph of order r≥2 admits a signing of norm≤2√(3r−4), with unsigned Ramanujan range r≤16. Eight missing orders filled by exact integer PSD, K4 direct, plus three concrete cyclic Steiner block graphs; twelve exact witness matrices, repaired rational LDL and exact unsigned spectra, 1,458 length-four walk controls. Standard incidence Gram credited, mixed-clique moment corrected to odd incidence rather than all mixed walks. Not all Latin squares or general Bilu–Linial; no Lean. E/79 retained.
+
+[PDF](cyclic-latin-square-all-orders/paper.pdf) · [TeX](cyclic-latin-square-all-orders/paper.tex) · [Scope and priority](cyclic-latin-square-all-orders/PRIORITY.md) · [Verification](cyclic-latin-square-all-orders/)

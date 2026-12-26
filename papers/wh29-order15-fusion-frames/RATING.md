@@ -75,3 +75,10 @@ December 25 R268 reassessment: **provisional E / 88 retained** (21 difficulty, 2
 ## December 25 reassessment
 
 **Provisional E/88** (difficulty 21, originality 24, importance 13, reach 18, history_attention 7, method_innovation 5). R274 independent repair and strengthening: odd stabilizers embed and are odd cyclic toral at d=Aq with q largest prime occurring once, all primes in A≥5, q+2<A≤2q−3 (true non-dominance if A has ≥2 distinct primes); new equality boundary excluded algebraically. Exact SIC-compatible fiber second moments improve weighted rank-two obstruction asymptotic ratio to p²/(p²−1) as independent coupled factors grow, with explicit finite exclusions at L/D<1.007 (p=23). Correct dependent-character multiplicity bound, no all-dominant cyclicity claim. 4,344,771 field evaluations, 997 dimension census cases and eight radical tests pass. E/88 retained, no Lean; R270–R273 credited.
+
+
+## December 26 — Factor-three non-dominant cyclicity
+
+Independent repair of Gemini1 R282: for an odd dimension d=AQ, Q=q^e the full largest-prime power, A=3^a B, a≥1, B≥5, 3∤B and Q<A≤3Q, every odd-order projective unitary Clifford stabilizer subgroup of a WH SIC fiducial is cyclic with order dividing (q−1)/2 or (q+1)/2. Support Parseval and cosine majorant, 29,989 exact scalar comparisons. R283 rank-two claim withheld due to invalid product of tensor character multiplicities. No universal odd stabilizer or SIC existence claim, no Lean. E/88 retained.
+
+[PDF](factor-three-nondominant-cyclicity/paper.pdf) · [TeX](factor-three-nondominant-cyclicity/paper.tex) · [Scope and priority](factor-three-nondominant-cyclicity/PRIORITY.md) · [Verification](factor-three-nondominant-cyclicity/)

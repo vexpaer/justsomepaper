@@ -1,0 +1,33 @@
+=== PART 1: EXACT IFF ERRATUM FOR SEIDEL-SWITCHED PALEY WALKS ON L(H_3) ===
+  Total length-4 closed walks in L(H_3): 1458
+    Single-clique:  all-even=162 (E_D != 0), has-odd=0 (E_D = 0)
+    Cross-clique:   all-even=432 (E_D = +1 != 0!), has-odd=864 (E_D = 0)
+  Explicit cross-clique even backtracking witness: walk=(0, 1, 0, 3, 0), cliques=(0, 0, 3, 3), mult={(0, 0): 2, (0, 1): 2, (3, 0): 2, (3, 3): 2}
+  Verified: E_D[chi(gamma)] = 0 IFF some (K, v) has odd multiplicity m_{K,v}(gamma).
+
+  L(H_3) GramTransf  | n=  9 d= 6 hash=216d1ce33a9ece7d | rho= 2.8284 < mu=4    (BL= 4.4721) | PSD_margin=(0.0095, 0.0095) Q=10000 | FracLDLT=OK | CERT OK
+support, connected, exact cubic spectral identity; Ramanujan: True
+  STS(7)             | n=  7 d= 6 hash=8b2abf07b586ef45 | rho= 3.8627 < mu=4    (BL= 4.4721) | PSD_margin=(0.0097, 0.0094) Q=10000 | FracLDLT=OK | CERT OK
+support, connected, exact cubic spectral identity; Ramanujan: True
+  STS(13)            | n= 26 d=15 hash=1d0966f5164df195 | rho= 5.9933 < mu=7    (BL= 7.4833) | PSD_margin=(0.0077, 0.0078) Q=10000 | FracLDLT=OK | CERT OK
+support, connected, exact cubic spectral identity; Ramanujan: True
+  STS(19)            | n= 57 d=24 hash=9cada6f5f0d39014 | rho= 8.3454 < mu=9    (BL= 9.5917) | PSD_margin=(0.0050, 0.0050) Q=10000 | CERT OK
+support, connected, exact cubic spectral identity; Ramanujan: True
+  L(H_3)             | n=  9 d= 6 hash=b6105b7fc0f713b3 | rho= 3.4893 < mu=4    (BL= 4.4721) | PSD_margin=(0.0096, 0.0095) Q=10000 | FracLDLT=OK | CERT OK
+support, connected, exact cubic spectral identity; Ramanujan: True
+  L(H_4)             | n= 16 d= 9 hash=d1e9c4688b0675a9 | rho= 4.9577 < mu=5    (BL= 5.6569) | PSD_margin=(0.0088, 0.0089) Q=10000 | FracLDLT=OK | CERT OK
+support, connected, exact cubic spectral identity; Ramanujan: True
+  L(H_5)             | n= 25 d=12 hash=7e82ff57d243419f | rho= 5.6652 < mu=6    (BL= 6.6332) | PSD_margin=(0.0081, 0.0080) Q=10000 | FracLDLT=OK | CERT OK
+support, connected, exact cubic spectral identity; Ramanujan: True
+  L(H_7)             | n= 49 d=18 hash=727981c2a721886b | rho= 7.3763 < mu=8    (BL= 8.2462) | PSD_margin=(0.0059, 0.0057) Q=10000 | CERT OK
+support, connected, exact cubic spectral identity; Ramanujan: True
+  L(H_8)             | n= 64 d=21 hash=fa93845e056c1f3d | rho= 7.7550 < mu=8    (BL= 8.9443) | PSD_margin=(0.0046, 0.0047) Q=10000 | CERT OK
+support, connected, exact cubic spectral identity; Ramanujan: True
+  L(H_11)            | n=121 d=30 hash=cb9e3d041e81141b | rho= 9.4167 < mu=10   (BL=10.7703) | PSD_margin=(0.0089, 0.0089) Q=100000 | CERT OK
+support, connected, exact cubic spectral identity; Ramanujan: True
+  L(H_19)            | n=361 d=54 hash=5db231241991d093 | rho=12.7619 < mu=14   (BL=14.5602) | PSD_margin=(0.0063, 0.0063) Q=100000 | CERT OK
+support, connected, exact cubic spectral identity; Ramanujan: False
+  L(H_20)            | n=400 d=57 hash=a3219cf2697eb5cd | rho=13.0018 < mu=14   (BL=14.9666) | PSD_margin=(0.0059, 0.0059) Q=100000 | CERT OK
+support, connected, exact cubic spectral identity; Ramanujan: False
+r=2 K4 signed norm < sqrt(8) exact
+All cyclic Latin-square orders r>=2 covered using earlier theorem for r>=21.

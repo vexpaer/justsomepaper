@@ -12,11 +12,11 @@ We derive exact inertia, including nonsingularity for all seven possibly unequal
 \end{abstract}
 \section{Setup}
 Use the known seven-variable polynomial~\cite{EKPS}
-\[
+\begin{gather*}
  A=x_1+x_2-x_1x_2,\quad B=x_3+x_4-x_3x_4,\quad
- C=x_1x_2x_3x_4,\quad
+ C=x_1x_2x_3x_4,\\
  P=AB-C+x_5x_6(1-A)+x_5x_7(1-B)-x_5x_6x_7(1-C).
-\]
+\end{gather*}
 It is Boolean with \(P(1,\ldots,1)=0\). For \((m_1,\ldots,m_7)\in\mathbb Z_{\ge2}^7\) define the NEPS of \(K_{m_i}\) by the basis \(\{1_S:P(1_{[7]\setminus S})=1\}\), as in~\cite{EKPS} but with unequal orders. Let \(c_R\) denote the multilinear expansion coefficients. For each \(T\subseteq[7]\), the tensor product selecting the nonconstant eigenvectors of \(J_{m_i}-I_{m_i}\) on \(T\) has dimension \(w_T=\prod_{i\in T}(m_i-1)\) and eigenvalue
 \[
  L_T=\sum_{R\supseteq T}c_R\prod_{i\notin R}m_i.

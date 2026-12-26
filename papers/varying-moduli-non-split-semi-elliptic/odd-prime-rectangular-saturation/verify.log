@@ -1,0 +1,9 @@
+P 4 new threshold 32 complete odd-prime layers 1 partial 0
+P 9 new threshold 182 complete odd-prime layers 1 partial 20
+P 25 new threshold 1590 complete odd-prime layers 1 partial 340
+P 49 new threshold 6598 complete odd-prime layers 1 partial 1796
+P 121 new threshold 44227 complete odd-prime layers 2 partial 304
+P 169 new threshold 88712 complete odd-prime layers 2 partial 3029
+P 289 new threshold 270884 complete odd-prime layers 2 partial 20321
+P 529 new threshold 950970 complete odd-prime layers 2 partial 111447
+ALL PASS {'exact_cutoffs': 8, 'lattices': 451, 'odd_basis_checks': 451, 'witness_rows': 324, 'nontrivial_extra_sets': 194, 'essential_deletions': 1919, 'sharp_abstract_examples': 20, 'actual_rectangular_replays': 181, 'actual_witness_rows': 27}

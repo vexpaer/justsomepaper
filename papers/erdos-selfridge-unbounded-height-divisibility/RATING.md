@@ -33,3 +33,5 @@ December 26 reassessment: **provisional A/74 retained**. Gemini2 R13 independent
 ## December 26 — Rank-nine fourth and sixth ternary heights
 
 [PDF](ternary-sixth-layer-divisibility/paper.pdf) · [TeX](ternary-sixth-layer-divisibility/paper.tex) · [Priority](ternary-sixth-layer-divisibility/PRIORITY.md) · [Verification](ternary-sixth-layer-divisibility/). Gemini2 R14 independently reconstructed: for ω(Q)=9 and arbitrary finite v5≥2, v3=4 implies 121|Q or 23|Q; v3=6 implies 49·17|Q. 72 exact BigInt affine-tail comparisons (8+32+32), upward-rounded maxima .992932564,.993456913,.997180307. Retained A/74, no global period bound, no full solution or Lean.
+
+December 26 reassessment: **provisional A/74 retained** (20/20/11/12/7/4). Gemini2 R15: seven additional joint valuation exclusions for rank nine with arbitrary finite quinary height, 96 exact independent upper-bound certificates, worst 0.988310009. Reuses prior validated comparison; no general or global numerical bound claim. [Proof](three-layer-joint-valuation-masks/paper.tex).

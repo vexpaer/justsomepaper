@@ -48,3 +48,7 @@ Independent Gemini2 R7/R8 reconstruction: for an odd distinct cover with ω(Q)�
 ## December 26 — Rank-nine fourth and sixth ternary heights
 
 [PDF](ternary-sixth-layer-divisibility/paper.pdf) · [TeX](ternary-sixth-layer-divisibility/paper.tex) · [Priority](ternary-sixth-layer-divisibility/PRIORITY.md) · [Verification](ternary-sixth-layer-divisibility/). Gemini2 R14 independently reconstructed: for ω(Q)=9 and arbitrary finite v5≥2, v3=4 implies 121|Q or 23|Q; v3=6 implies 49·17|Q. 72 exact BigInt affine-tail comparisons (8+32+32), upward-rounded maxima .992932564,.993456913,.997180307. Retained A/74, no global period bound, no full solution or Lean.
+
+## December 26 — Seven joint masks at ternary heights four, five and six
+
+[Source](three-layer-joint-valuation-masks/paper.tex) · [Exact checker](three-layer-joint-valuation-masks/verify.js) · [Exact fractions](three-layer-joint-valuation-masks/certificate.json). Gemini2 R15 independently verified: seven further necessary joint prime-divisibility disjunctions for ω(Q)=9 and arbitrary finite v5≥2, across v3=4,5,6. 96 exact BigInt affine-tail/cumulative-state computations, maximum loss 0.988310009<1. Prior rank/prerequisite and joint-comparison methods credited. No global Q bound or full solution, no Lean; A/74 retained. PDF build pending.

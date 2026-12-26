@@ -1,0 +1,32 @@
+=== Part 1: Theorem 1 (G_even_pairing_exclusion) Exact Checks ===
+  m=1 exact iff M({u,v},d)<=0 (1<=u<v<=30): 14790 / 14790 (fails=0)
+  m=2 G<=d<=u_min-G+g_min (1<=a1<a2<a3<a4<=18): 1313 / 1313 (fails=0)
+  m=3 G<=d<=u_min-G+g_min (shifts 6,10,20; gaps 1..3): 312 / 312 (fails=0)
+
+=== Part 2: Corollary 1 (G_3element_window) Exact Checks ===
+  x+z-y <= d <= y => M({x,y,z},d)<=0 (1<=x<y<z<=25): 8086 / 8086 (fails=0)
+
+=== Part 3: Theorem 2 (G_quadratic_deficit_exclusion) Overlap & Exact Checks ===
+  Analytic zero-gap overlap & legality checks (N=7..500): 494 / 494 (fails=0)
+  Selected R*(N) / T_N values:
+    N=7 (M=1): R*=16 / T_N=28 (0.571429 T_N), excluded d >= 12 (0.428571 T_N)
+    N=12 (M=1): R*=31 / T_N=78 (0.397436 T_N), excluded d >= 47 (0.602564 T_N)
+    N=16 (M=2): R*=65 / T_N=136 (0.477941 T_N), excluded d >= 71 (0.522059 T_N)
+    N=20 (M=3): R*=111 / T_N=210 (0.528571 T_N), excluded d >= 99 (0.471429 T_N)
+    N=30 (M=4): R*=223 / T_N=465 (0.47957 T_N), excluded d >= 242 (0.52043 T_N)
+    N=50 (M=8): R*=691 / T_N=1275 (0.541961 T_N), excluded d >= 584 (0.458039 T_N)
+    N=100 (M=16): R*=2725 / T_N=5050 (0.539604 T_N), excluded d >= 2325 (0.460396 T_N)
+    N=200 (M=33): R*=11091 / T_N=20100 (0.551791 T_N), excluded d >= 9009 (0.448209 T_N)
+    N=500 (M=83): R*=69391 / T_N=125250 (0.55402 T_N), excluded d >= 55859 (0.44598 T_N)
+  Exact game checks M([1..N], T_N - r) >= 0 for ALL r in [0..R*(N)], N=7..12: 147 / 147 (fails=0)
+
+=== Part 4: Preserved Status Boundaries & Counterexamples ===
+  v6 (d=34, L* FALSE): -53
+  Odd-T_N: N=9 -> -1, N=10 -> -1
+  S0 (d=0) -> -3, v15 (d=6) -> 0
+
+OVERALL: ALL_PASS
+(NOTE: v30 is HOLD; 7th endpoint N-6 is NOT claimed proved. Cowgill 4th/5th & A/67
+ (N>=26, N-5) credited; Cairn C-154 covers long-shift parity draws; external unmerged
+ LTS PR #373874 is external context only. Global (L*) is FALSE per v6; odd-T_N N=9,10
+ give M=-1; original even-T_N conjecture (C) remains OPEN.)

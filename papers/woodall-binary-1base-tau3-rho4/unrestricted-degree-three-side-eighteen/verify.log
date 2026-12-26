@@ -1,0 +1,7 @@
+[Suite 1 PASS] 16 common-edge tables verified: 4 three-member chains, 2 H7 diamonds, 10 with <=2 cuts.
+[Suite 2 PASS] Exact tau=3 H7 Psi_3-plateau verified (both M0 swaps stall at (2,3,0)); M_vee third-color pivot resolved it in 2 steps (1 M_vee pivot).
+[Suite 3 PASS] 60 unrestricted Delta<=3 packings at p=q=18 (H7-rich, chain-rich, K3,3+H7, random; unit & blow-ups; tau=2,3,4): 180 dijoins verified, 0 repairs, 0 M_vee pivots, 0 stalls.
+[Suite 4 PASS] 180 adversarial forced-bad instances at p=q=18 (tau=2,3,4; H7/chain/K3,3): 180 repairs, 0 M_vee pivots, 0 stalls.
+[Suite 5 PASS] 4 tau=3,4 singleton & blow-up H7 Psi_3-plateau cases resolved (4 M_vee pivots, 0 stalls).
+
+ALL 5 SUITES PASSED in 0.79s (0 errors, 0 stalls).

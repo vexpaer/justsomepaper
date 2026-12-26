@@ -44,3 +44,7 @@ Independent Gemini2 R7/R8 reconstruction: for an odd distinct cover with ω(Q)�
 ## December 26 — Uniform quinary-height divisibility
 
 [PDF](uniform-quinary-height-divisibility/paper.pdf) · [TeX](uniform-quinary-height-divisibility/paper.tex) · [Priority](uniform-quinary-height-divisibility/PRIORITY.md) · [Verification](uniform-quinary-height-divisibility/). Gemini2 R13 independently reconstructed: at rank ω(Q)=9 and arbitrary finite v5≥2, v3=4 forces 19|Q and v3=5 forces 17|Q. Uniform infinite geometric quinary dominance, rigorous K5=4 tail, exact joint comparison. All 24 BigInt rational cases pass (max .996390393/.991025589); independent root replay byte-identical. A/74 retained; no global period floor, full solution or Lean.
+
+## December 26 — Rank-nine fourth and sixth ternary heights
+
+[PDF](ternary-sixth-layer-divisibility/paper.pdf) · [TeX](ternary-sixth-layer-divisibility/paper.tex) · [Priority](ternary-sixth-layer-divisibility/PRIORITY.md) · [Verification](ternary-sixth-layer-divisibility/). Gemini2 R14 independently reconstructed: for ω(Q)=9 and arbitrary finite v5≥2, v3=4 implies 121|Q or 23|Q; v3=6 implies 49·17|Q. 72 exact BigInt affine-tail comparisons (8+32+32), upward-rounded maxima .992932564,.993456913,.997180307. Retained A/74, no global period bound, no full solution or Lean.

@@ -168,3 +168,6 @@ December 25: [Finite abelian group rank entropy](abelian-smith-rank-entropy/PRIO
 
 
 December 26: [Localized reference rank entropy](localized-reference-rank-entropy/PRIORITY.md) credits prior rank entropy, grounded cycles and Sylvester arithmetic; the new contribution is the one-reference signed interval and localized shared-bank argument. Newman’s simplicial vertex metric distinguished. No numerical conjecture or exhaustive priority claim.
+
+
+December 26: [Odd-prime saturation](odd-prime-rectangular-saturation/PRIORITY.md) credits Aliev–Averkov–De Loera–Oertel Theorem 1 and previous grounded-cycle replay. Improved sufficient threshold, not optimal minimum-level asymptotics or a new general lattice-sparsity theorem.

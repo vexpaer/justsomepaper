@@ -195,3 +195,10 @@ Sharp initial interval extended to finite abelian groups with bounded or growing
 December 26: Localized signed-digit reference chains use one rather than two reference leaves per participating segment, two shared right-bank matchings per interval color, and a proved greedy allocation bound. For R=min(P,Q/P)→∞ and hR=o(P²), log L_h=(1/2+o(1))P² log R. At n=13225 all ≤4-generator groups of order <2^624 (previous <2^500); at n=165649 all ≤200-generator groups of order <2^5880. Rank 60>P=49 directly verified. 22 actual CRT selections, six direct Smith checks, 60,144 brute incidence checks, 264,936 sparse incidences and 88,017 unit pivots PASS; three rank-200 cases allocation only. Scope A/68 (17/20/8/14/4/5), parent Pending, false general numerical inequality unchanged, no Lean or global priority.
 
 [PDF](localized-reference-rank-entropy/paper.pdf) · [TeX](localized-reference-rank-entropy/paper.tex) · [verifier](localized-reference-rank-entropy/verify.py) · [priority](localized-reference-rank-entropy/PRIORITY.md)
+
+
+## Odd-prime rectangular saturation
+
+December 26: odd-prime compression improves the rectangular torsion-group sufficient saturation threshold to exact S_odd(P)=(1/2+o(1))P² log P/log log P, versus old O(P² log P). For P=25 the integer threshold falls 2406→1590, P=121 72697→44227. Aliev–Averkov–De Loera–Oertel's truncated-prime theorem credited; application uses a basis modulo 2 and actual Tate cycle replay. 451 lattice checks, 324 witness rows, 1,919 deletions, 181 actual rectangular replays and 8 exact integer cutoffs PASS. Scoped A/68 retained (17/20/8/14/4/5), as a model-specific application of prior lattice complexity and replay rather than independent scoring inflation. Parent numerical project Pending/null, no new Lean or global first claim.
+
+[PDF](odd-prime-rectangular-saturation/paper.pdf) · [TeX](odd-prime-rectangular-saturation/paper.tex) · [verifier](odd-prime-rectangular-saturation/verify.py) · [priority](odd-prime-rectangular-saturation/PRIORITY.md)

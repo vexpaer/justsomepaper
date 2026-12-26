@@ -1,0 +1,5 @@
+# Scope and priority (2026-12-26)
+
+Pinned input: Wang, arbitrary-primary-smith-laws, commit 6afdf336aa8a722cc4d012c3a638f8caca04aeb3; previous sliding-window corner and tensor entry support proof. Classical Smith equivalence, tensoring unimodular equivalences, and Chandler–Sin–Xiang's projective incidence factors (arXiv:math/0312506, Trans. AMS 358 (2006), 4935–4957) are credited.
+
+The new finite claim is the integer equivalence of the full Schur residual to its diagonal blocks, established by inverse-path window-count and parity, and hence its exact finite convolution spectrum and concentration without the previous m=o(√d) restriction. The independent reduction through two-by-two scalar-square Smith pairs is a replay, not a separate new result. Targeted literature search for scalar-square sliding-window Smith products found standard polynomial and incidence Smith results, not the same asserted integer equivalence; search is not exhaustive. No claim of novel standard Smith theory, unrestricted exact homocyclic realizability, numerical transcendence, external validation or Lean. Parent paper remains Pending; the previous general numerical inequality is false.

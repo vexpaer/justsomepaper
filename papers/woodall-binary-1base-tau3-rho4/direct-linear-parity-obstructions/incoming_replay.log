@@ -1,0 +1,17 @@
+=== PART 1: Direct S->T Linear Lower-Bound Family (Symmetric & Asymmetric) ===
+  [OK] Base d=7 (K_{9,9}-H_7): |F|=30 (w1=9, w2=6, w0=15), |H|=51, Delta(H)=7, 2^18-2 audit (2919 shores): exact tau=2, nu=1.
+  [OK] Peak ratio d=9 (K_{12,12}-H_9): p=q=12, Delta(H)=9, p/d=4/3=1.3333, exact tau=2, nu=1.
+  [OK] Binary base d=12 (K_{15,15}-H_12): |F|=66 (w1=33, w0=33), |H|=159, Delta(H)=12, exact tau=2, nu=1.
+  [OK] Peak binary ratio d=14 (K_{18,18}-H_14, w in {0,1}): p=q=18, Delta(H)=14, p/d=9/7=1.2857, exact tau=2, nu=1.
+  [OK] All symmetric d=7..16 (binary w in {0,1} for d=12..16) verified: p=q=floor((6d+6)/5), Delta(H)=d, exact tau=2, nu=1.
+  [OK] 4 asymmetric (dS, dT) instances verified (including binary dS=13, dT=19 -> p=24, q=16).
+
+=== PART 2: Exact Odd-Dicut Parity Dichotomy (tau=2r, nu=2r-1 for odd r) ===
+  [OK] Exhaustive 2^9=512 audit: 112 dijoins, exactly 4 tight-cut dijoins {(A,A,A),(A,B,B),(B,A,B),(B,B,A)}.
+  [OK] Exact r=2 packing verified (each of 9 arcs used twice); odd r=2m+1 forces 2*x_0 = r (impossible -> nu = 2r - 1).
+  [OK] Scaled K_{9,9}-H_7 verified via exact min-cut: tau(r*w) = 2r for r in {1, 2, 3, 5}.
+
+=== PART 3: Arbitrary SCC-Cluster Blow-Up Persistence ===
+  [OK] Non-uniform SCC-cluster blow-up of K_{9,9}-H_7 (sizes [1, 2, 3, 1, 2, 3, 1, 2, 3, 1, 2, 3, 1, 2, 3, 1, 2, 3], N=36 vertices): exact tau=2, nu=1 < 2.
+
+ALL_CHECKS_PASSED in 0.82s

@@ -165,3 +165,6 @@ December 25 [Cyclic Smith entropy and universal interval](sharp-cyclic-smith-ent
 
 
 December 25: [Finite abelian group rank entropy](abelian-smith-rank-entropy/PRIORITY.md) credits cyclic interval and total order bounds, and isolates independent reference segmentation.
+
+
+December 26: [Localized reference rank entropy](localized-reference-rank-entropy/PRIORITY.md) credits prior rank entropy, grounded cycles and Sylvester arithmetic; the new contribution is the one-reference signed interval and localized shared-bank argument. Newman’s simplicial vertex metric distinguished. No numerical conjecture or exhaustive priority claim.

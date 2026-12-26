@@ -189,3 +189,9 @@ Theorem 2.38 gives the same exact mixed-prime rank and signed omissions as Theor
 Sharp initial interval extended to finite abelian groups with bounded or growing generator rank h. Every group with at most h generators and |G|K^h<T realized at the same fixed depth-(2,2) level when t+2h+1≤P and 2tK+5h≤Q. Independent signed-reference chains and segmented radix recurrence preserve the leading 1/2 entropy coefficient for fixed h (and h=o(P) when aspect ratio diverges). At n=13225 every group of order <2^500 with at most four generators occurs. 21 actual CRT selections, six direct Smith forms, 72,012 brute comparisons, 3,580,272 sparse incidences, and 1,188,171 unit pivots passed. Scope-only A/66 retained; earlier cyclic universal interval credited; no numerical Schanuel resolution, global priority or Lean. Full project Pending.
 
 [PDF](abelian-smith-rank-entropy/paper.pdf) · [TeX](abelian-smith-rank-entropy/paper.tex)
+
+## Localized references and large-rank Smith groups
+
+December 26: Localized signed-digit reference chains use one rather than two reference leaves per participating segment, two shared right-bank matchings per interval color, and a proved greedy allocation bound. For R=min(P,Q/P)→∞ and hR=o(P²), log L_h=(1/2+o(1))P² log R. At n=13225 all ≤4-generator groups of order <2^624 (previous <2^500); at n=165649 all ≤200-generator groups of order <2^5880. Rank 60>P=49 directly verified. 22 actual CRT selections, six direct Smith checks, 60,144 brute incidence checks, 264,936 sparse incidences and 88,017 unit pivots PASS; three rank-200 cases allocation only. Scope A/68 (17/20/8/14/4/5), parent Pending, false general numerical inequality unchanged, no Lean or global priority.
+
+[PDF](localized-reference-rank-entropy/paper.pdf) · [TeX](localized-reference-rank-entropy/paper.tex) · [verifier](localized-reference-rank-entropy/verify.py) · [priority](localized-reference-rank-entropy/PRIORITY.md)

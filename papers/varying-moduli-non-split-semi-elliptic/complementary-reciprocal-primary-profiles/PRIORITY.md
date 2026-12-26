@@ -1,0 +1,7 @@
+# Scope and priority check (2026-12-26)
+
+The contribution is the complementary-reciprocal rank construction and sharp mixed feasibility result in this particular fixed-depth signed Tate-grid model. Prior work in this repository supplies the sharp entropy bound (b65dbbae), grounded-cycle grid realization and unit elimination (519674a0), primary incidence factors (c6177b0a), and reciprocal-rank tensor construction (69d2f8c). They are prerequisites, not new claims here.
+
+The classical projective incidence Smith formula is Chandler, Sin and Xiang, *The invariant factors of incidence matrices of points and subspaces in PG(n,q) and AG(n,q)*, Trans. AMS 358 (2006), 4935–4957: https://arxiv.org/abs/math/0312506 . Also checked Peter Sin's survey https://people.clas.ufl.edu/sin/files/snf.pdf . Symmetric incidence counting and integral Smith diagonalization are standard tools, not asserted novel. The present block product uses independent tensor axes: it stays signed and eliminates to an identity plus t residual tensor blocks, with a doubled factor that is exactly scalar when the symmetric incidence design is used. No matching complementary-reciprocal fixed-depth Tate-grid profile was identified in this targeted search; exhaustive first priority is not claimed.
+
+The proof does not resolve the general varying-moduli numerical transcendence conjecture. It does not claim arbitrary real rank fractions or exact finite homocyclicity. Local suggested rating A/68; broader manuscript remains Pending, Lean pending. No external submissions or archival identifiers.

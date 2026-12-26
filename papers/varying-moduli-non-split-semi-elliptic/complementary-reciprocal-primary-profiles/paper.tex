@@ -1,0 +1,195 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.68in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang},pdftitle={Complementary reciprocal rank profiles on fixed-depth Tate grids}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Sharp Complementary-Reciprocal Primary Rank Profiles\\on Fixed-Depth Tate Grids}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 26, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Previous continuous-scale Tate-grid constructions achieved primary rank
+fractions $1/s$ using unit-linked chains. We now achieve the distinct
+fractions $t/(t+1)$, $t\ge2$, with a single asymptotic logarithmic
+elementary-divisor scale at the sharp entropy budget. The key is a product
+of commuting-tensor block matrices with distinct adjacent unit edges:
+one corner pivot produces $t$ residual blocks with one doubled tensor
+factor each, and balanced projective dimensions equalize the scales.
+A symmetric point--hyperplane design makes the square of its
+augmentation matrix exactly scalar, yielding the full finite Smith profile
+without any assumption about ordinary multiplication of Smith factors. Different torsion primes
+can use either type of rank fraction simultaneously, with a complete
+sharp feasibility criterion in this enlarged class. This is a theorem
+about the fixed-depth signed grid model, not numerical transcendence.
+AI-assisted research; Lean pending.
+\end{abstract}
+\section{Statement and prior setup}
+Let $P=p^2<Q=q^2$ for distinct grid primes and $R=\min(P,Q/P)$.
+Use the fixed-depth $(2,2)$ grid with left vertices in $P$ blocks of
+$P$ leaves, right vertices in $Q$ blocks of $Q$ leaves, and singleton,
+strip and depth-one-box incidence columns. The earlier entropy theorem
+\cite{entropy} bounds the order of the torsion of any square selection
+by
+\[
+                 \log |G|\le\tfrac12P^2\log R+O(P^2).
+\]
+The grounded-cycle realization \cite{replay,tensor} embeds any square
+$0,\pm1$ matrix of size $2\le n\le U:=\min(P,\lfloor Q/(P-1)\rfloor)$
+in $(P-1)\lfloor P/n\rfloor$ copies, with only additional unit pivots.
+Here $U\sim R$ as $R\to\infty$. For a prime $\ell$, the primary rank
+is the number of nontrivial elementary divisors at $\ell$.
+\begin{theorem}
+Fix distinct torsion primes $E$, ranks
+\[
+  \rho_\ell\in\left\{1/s:s\in\mathbb Z_{\ge1}\right\}
+    \cup\left\{t/(t+1):t\in\mathbb Z_{\ge1}\right\},
+\]
+and real scales $\lambda_\ell>0$. Along every sequence of grids with
+$R\to\infty$, there exist nonsingular square selections with no torsion
+outside $E$, primary ranks $(\rho_\ell+o(1))P^2$, and all but $o(P^2)$
+nontrivial elementary divisors at $\ell$ having logarithm
+$(\lambda_\ell+o(1))\log R$, if and only if
+\[
+                     \sum_{\ell\in E}\rho_\ell\lambda_\ell\le1/2.
+\]
+Their log order is $(\sum\rho_\ell\lambda_\ell+o(1))P^2\log R$.
+In particular full entropy is attained at rank $2/3$ and scale $3/4$,
+or rank $3/4$ and scale $2/3$, at a single prime.
+\end{theorem}
+The necessity follows directly from the previous upper bound. The reciprocal
+ranks were already proved in \cite{tensor}; the complementary ranks are new.
+Neither arbitrary rank fractions nor exact finite homocyclicity of these
+new groups is claimed.
+\section{A signed fractional-length block construction}
+Let $B_j$ be square signed matrices of sizes $k_j$, $1\le j\le t$,
+and let $N=\prod_j k_j$. Regard $X_j$ as $B_j$ on tensor axis $j$
+and identities on the remaining axes, so $X_iX_j=X_jX_i$. Put
+$L=\prod_j X_j$ and $b=t+1$. Define
+\[
+  M=\prod_{j=1}^t(I_b\otimes X_j+E_{j,j+1}\otimes I_N)
+\]
+with factors ordered by increasing $j$. Every block in position $i\le j$
+is exactly $\prod_{k\notin[i,j-1]}X_k$ (empty product $I_N$);
+the lower blocks vanish. Indeed a path entering row $i$ and exiting
+column $j$ must take precisely the successive edges $i,i+1,\ldots,j-1$,
+and all other factors contribute diagonally. Each surviving product
+acts by at most one $B_k$ per tensor axis, hence consists of entries
+$0,\pm1$; there is no cancellation assumption.
+\begin{lemma}
+The signed matrix $M$ of size $(t+1)N$ is integrally equivalent to
+$I_N\oplus\bigoplus_{j=1}^t LX_j$.
+\end{lemma}
+\begin{proof}
+Move the $(1,b)$ identity block into the first pivot position. After
+eliminating its row and column the entry in old row $i\ge2$, column
+$j\le t$ equals
+\[
+ M_{ij}-M_{ib}M_{1j}=
+ \begin{cases}0&j\ge i,\\
+ -L\prod_{k=j}^{i-1}X_k&j<i.
+ \end{cases}
+\]
+Commutativity is sufficient; no inverse of $X_j$ is used. This is a
+lower-triangular array with diagonal $-LX_{i-1}$.
+Process its rows from bottom to top, subtracting $X_{i-1}$ times the
+preceding row from row $i$ to remove the strictly lower entries.
+The operations are integral unit shears and leave the displayed diagonal.
+Changes of row signs remove the minus signs. This gives the asserted
+equivalence, including the $N$ actual unit factors.
+\end{proof}
+The residual block $LX_j$ is a tensor product with $B_j^2$ in the $j$th
+position and $B_k$ in the others. Smith forms of these tensor products
+follow by tensoring unimodular equivalences; the squared factor needs
+separate treatment.
+\section{Symmetric augmentation and exact finite profile}
+Choose the same ordered representatives for projective points and
+hyperplane normals, using the nondegenerate standard dot product.
+The full incidence matrix $A$ is symmetric; incidence counting gives
+$A^2=\ell^{d-2}I+cJ$ for an integer $c$ (the number of hyperplanes
+through two distinct points). Since $A$ has constant column sum,
+it preserves the augmentation lattice $\sum x_i=0$, with basis
+$e_i-e_v$ for $1\le i<v$. Its restriction $B$ is represented by
+$B_{ij}=A_{ij}-A_{iv}$ and satisfies the exact identity
+\[
+                         B^2=\ell^{d-2}I.
+\]
+Thus each residual block of the previous lemma has exactly the Smith
+values of the tensor product of $t-1$ ordinary $B$ factors, multiplied
+by $\ell^{d-2}$ and repeated $k$ times, where $k$ is the size of $B$.
+In particular for identical factors and $d\ge3$, its primary rank is
+exactly $t k^t$, while the initial $k^t$ pivots are units.
+This is a literal scalar identity, not an assertion that Smith forms
+multiply under ordinary matrix multiplication.
+
+\section{Proof of the theorem}
+For each prime $\ell$, let $B=B_{\ell,d}$ be the projective
+point--hyperplane incidence map of $\mathrm{PG}(d-1,\ell)$ on the
+augmentation lattice in the symmetric design just described. Its size is
+$k=(\ell^d-\ell)/(\ell-1)$ and entries are $0,\pm1$.
+Classical incidence counting and the Chandler--Sin--Xiang Smith formula
+\cite{csx,primary} give determinant magnitude
+$\ell^{(d-2)k/2}$, with no other torsion primes, and exponents
+$d-1-s$ of multiplicity
+$[z^{(\ell-1)s}](1+z+\cdots+z^{\ell-1})^d$ for $1\le s<d$.
+For fixed $\ell$ these exponents concentrate at $d/2+o(d)$:
+the digit sum has variance $O(d)$, conditioning on a multiple of
+$\ell-1$ changes the probability by at most a fixed factor (the
+allowed count is exactly $k\sim\ell^d/(\ell-1)$).
+Take an interval $d/2\pm d^{3/4}+O(1)$; Chebyshev gives $e=o(k)$.
+The squared factor has every exponent exactly $d-2$.
+
+For a complementary rank $\rho=t/(t+1)$, use $t$ copies of this same
+$B$, on disjoint tensor axes. The block construction gives $n=(t+1)k^t$
+rows. Its Smith factors consist of $N=k^t$ units and $t$ residual
+blocks, each containing one squared and $t-1$ ordinary factors.
+Among each residual block's $N$ entries after tensor Smith reduction,
+all but $o(N)$ have exponent $(t+1)d/2+o(d)$, because the number of
+constituents is fixed. They are positive for large $d$.
+Thus rank fraction is exactly $t/(t+1)$ in each gadget for $d\ge3$ and the one-scale profile is
+concentrated. The determinant is exactly
+$\ell^{(t+1)N t(d-2)/2}$, with no other prime. Set
+$\theta=2\rho\lambda$, and choose $d$ maximal with
+$(t+1)k^t\le V^\theta$ for $V=U/\max(2,\lceil\log U\rceil)$.
+Then $td\log\ell=\theta\log R+o(\log R)$, so the common positive
+logarithmic scale is $\lambda\log R+o(\log R)$.
+
+For a reciprocal rank, use the previous length-$s$ construction with
+the same budget parameter $\theta=2\rho\lambda$ \cite{tensor}.
+For distinct primes tensor the selected signed matrices: their
+diagonal Smith factors multiply, and each prime-primary list is simply
+repeated by the product of the other sizes. Because
+$\sum\theta\le1$, the total dimension $n\le V=o(P)$ and
+$n(P-1)\lfloor P/n\rfloor=(1-o(1))P^2$ residual variables.
+The grounded-cycle realization and singleton completion of
+\cite{replay,tensor} apply. The exact determinant products give the
+stated total order to leading order. This proves sufficiency and
+finishes the theorem.
+
+\section*{Scope and verification}
+The accompanying checker constructs the signed block products using
+ordinary integer matrix multiplication, independently replays the corner
+and lower-triangular elimination, verifies local and integer Smith
+profiles (where feasible) against the actual squared constituent Smith
+forms, and performs literal CRT grid point selection and unit elimination.
+It also verifies the symmetric augmentation scalar identity exactly.
+The proof above, not the finite tests, establishes arbitrary scales.
+The classical projective formula, earlier grid realization and tensor
+identity are credited; the distinct contribution is the fractional-length
+product and its concentrated non-reciprocal rank profile in this model.
+No claim of the general numerical Schanuel bound, a new theorem about
+general Smith products, exhaustive priority, or Lean verification.
+
+\begin{thebibliography}{9}\small
+\bibitem{csx} D. B. Chandler, P. Sin and Q. Xiang, The invariant factors of incidence matrices of points and subspaces in PG(n,q) and AG(n,q), Trans. AMS 358 (2006), 4935--4957,
+\href{https://arxiv.org/abs/math/0312506}{arXiv:math/0312506}.
+\bibitem{entropy} X. Wang, Sharp uniform Smith entropy via cycle-space projection,
+\href{https://github.com/vexpaer/justsomepaper/commit/b65dbbae58220e4b801fa36ea702778569d27bfd}{b65dbbae}, Dec. 2026.
+\bibitem{replay} X. Wang, Cycle replay and sharp saturated entropy for two-prime fixed-depth Tate grids,
+\href{https://github.com/vexpaer/justsomepaper/commit/519674a06c6f712eb9dfe841769c24ec00a1de75}{519674a0}, Dec. 2026.
+\bibitem{primary} X. Wang, Prime-primary sharp Smith entropy via projective hyperplane designs,
+\href{https://github.com/vexpaer/justsomepaper/commit/c6177b0a74d85208d28c3cdb10d7adb7517deb1a}{c6177b0a}, Dec. 2026.
+\bibitem{tensor} X. Wang, Continuous mixed-primary Smith profiles and composite homocyclic groups via tensor products,
+\href{https://github.com/vexpaer/justsomepaper/commit/69d2f8c1661c55fcf13db6d68b22b94923866d95}{69d2f8c}, Dec. 2026.
+\end{thebibliography}
+\end{document}

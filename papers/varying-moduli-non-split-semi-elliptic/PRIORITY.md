@@ -174,3 +174,5 @@ December 26: [Odd-prime saturation](odd-prime-rectangular-saturation/PRIORITY.md
 
 
 December 26: [Prime-primary entropy and near-full rank](prime-primary-smith-entropy/PRIORITY.md) credits Chandler–Sin–Xiang projective incidence Smith factors, prior cycle replay, uniform upper bound and cyclic initial interval. The distinct conclusion is the near-full generator rank with concentrated prime-primary factors at sharp entropy; no unrestricted numerical or exclusive priority claim.
+
+December 26: [Multiscale primary Smith profiles](multiscale-primary-smith-profiles/PRIORITY.md) credits classical projective Smith factors, elementary unit-block elimination and the prior entropy/replay framework; the new result is the exact half-integer feasible profile region and entropy-sharp homocyclic branch, not numerical transcendence or exhaustive priority.

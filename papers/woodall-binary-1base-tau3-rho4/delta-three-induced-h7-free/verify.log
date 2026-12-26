@@ -1,0 +1,14 @@
+16 common-edge tables: four three-member chains, two H7 diamonds; all others <=2
+H7 parity witnesses 56 plateau witnesses 49 PASS
+1,944 normalized profiles; forced-core delta histogram {6: 6, 7: 412, 8: 1526}
+9x9 maximal safe cores of minimum cut >=2 {7: 2}
+delta6 arbitrary-size obstruction fff/egf/fgf/eff (269, 333, 1)
+delta6 arbitrary-size obstruction fff/ffe/fgf/fge (165, 421, 1)
+delta6 arbitrary-size obstruction fff/ffe/gfe/gff (166, 422, 1)
+delta6 arbitrary-size obstruction fff/ffg/efg/eff (267, 331, 1)
+delta6 arbitrary-size obstruction fff/ffg/fef/feg (275, 339, 1)
+delta6 arbitrary-size obstruction fff/gef/fef/gff (150, 406, 1)
+Degree-7 witness (9, 5, 3, 2, 8, 4, 6, 10, 12) (11, 13, 7, 6, 10, 12, 3, 5, 9) all 262144 shores checked, 512 F-colorings impossible
+Degree-7 witness (9, 5, 3, 4, 2, 8, 6, 10, 12) (13, 7, 11, 6, 10, 12, 3, 5, 9) all 262144 shores checked, 512 F-colorings impossible
+Arbitrary-size degree-six impossible in the specified architecture PASS
+ALL CHECKS PASSED

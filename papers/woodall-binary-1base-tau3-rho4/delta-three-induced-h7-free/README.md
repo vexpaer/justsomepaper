@@ -1,0 +1,9 @@
+# Degree-three packing without an induced double square; symmetry-free Schrijver lower bound
+
+Ximing Wang, South China University of Technology (December 26, 2026). **Provisional project rating E/89 retained; Lean pending.**
+
+The deterministic weighted block theorem requires maximum deletion degree at most three, **no induced H7** (the seven-edge double square) and both cluster counts at least 17. It permits overlapping four-cycles in larger complete deletion bicliques, and all nonnegative integer capacities / arbitrary nonempty blow-ups. It is not the unrestricted degree-three theorem. The full maximal-biclique two-component repair potential is used. The H7 examples obstruct arbitrary-subfamily repair and exhibit a plateau (not strict local minimum); the parity example has minimum cut one.
+
+For singleton-cluster direct bipartite Schrijver-type diagrams with three weight-one paths, six tight stars and four positive three-arc shore cuts representing all complementary choices, arbitrary auxiliary shore profiles and arbitrary side sizes imply deletion degree at least seven. There are 1,944 normalized four-shore patterns, six degree-six forced cores; every possible additional source must have mask 0, every additional target mask 15, and explicit weight-one cuts extend regardless of added vertex count. Two degree-seven cores (nine sources and nine sinks) have 51 deleted pairs, nine weight-one and six weight-two arcs, minimum cut two and packing number one. This does not imply all degree-six weighted blocks satisfy packing equality.
+
+Reproduce `python3 verify.py` (standard library, exact integer replay); compile `pdflatex paper.tex` twice. Full analytic universal proofs plus finite exact tables, all 16 local concept patterns, 56 parity and 49 plateau controls, 1,944 normalized profiles, 524,288 full-shore tests for the two degree-seven witnesses and 1,024 parity colorings. No author claim beyond specified theorems.

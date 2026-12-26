@@ -1,0 +1,542 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang},pdftitle={Degree-three packing without an induced overlapping double square and a symmetry-free Schrijver obstruction}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathcal E}
+\title{Degree-Three Weighted Dijoin Packing Without an Induced Double Square\\
+and a Symmetry-Free Schrijver Obstruction}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 26, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a direct source--sink cluster block with deletion maximum degree three,
+we prove the weighted dijoin packing equality at both side sizes at least 17
+provided the deletion graph has no induced pair of four-cycles sharing exactly
+one edge on six vertices. This condition is weaker than being four-cycle-free,
+allows complete bipartite deletion components, and improves the earlier
+unrestricted symmetric cutoff 23 on this class. The proof uses deterministic
+Kempe flips and a two-component potential with the entire maximal biclique
+family. The forbidden double square has an exact arbitrary-subfamily
+two-color obstruction and a plateau for defect-repair flips. Separately, we
+remove symmetry and side-size assumptions from a specified Schrijver-type
+three-path, four-shore certificate architecture: its minimum possible deletion
+degree is seven, attained on nine sources and nine sinks. The result is not a
+general exclusion of weighted counterexamples at deletion degree six and does
+not resolve Woodall's conjecture. Lean formalization pending; AI-assisted
+research.
+\end{abstract}
+
+\section{Setup and packing theorem}
+Take $p$ nonempty source clusters $S_i$ and $q$ nonempty sink
+clusters $T_j$, with all arcs $S_i\to T_j$ except for the deleted
+cluster pairs $(i,j)\in H$. Here $H$ is a simple bipartite deletion graph.
+A dicut is the set of arcs entering a nonempty proper sink-closed
+shore, equivalently leaving its predecessor-closed complement.
+For nonnegative integer capacities $w$, let $\tau$ be the minimum
+dicut weight and $\nu$ the maximum number of dijoins packable within
+capacities. A dijoin hits every dicut. The number of elementary
+operations below is polynomial in the explicitly expanded arc weight,
+not claimed polynomial in the binary encoding length of the capacities.
+
+For a maximal nonempty deletion biclique $C=(A,B)$ put
+\[
+ \E_C=E(S\setminus S_A,T\setminus T_B),\qquad
+ S_A=\bigcup_{i\in A} S_i,\quad T_B=\bigcup_{j\in B}T_j .
+\]
+The full family is $\mathcal M$. As in the previous work
+\cite{oldcut}, all vertex stars and $\E_C$ are dicuts, and
+every dicut contains such a cut: if there are both a source
+outside and a sink inside a predecessor-closed shore, their
+cluster pair is deleted, and the involved cluster sets extend to
+a maximal biclique. Otherwise the cut contains a vertex star.
+This criterion applies equally to any nonnegative capacities.
+
+Let $H_7$ be the bipartite graph with rows and columns indexed
+$0,1,2$ and edges
+\[
+ (0,0),(0,1),(0,2),(1,0),(1,1),(2,0),(2,2).
+\]
+It is the induced double square with seven edges.
+
+\begin{theorem}\label{main}
+If $\Delta(H)\le3$, $H$ contains no induced $H_7$ (up to row and
+column relabeling), and $p,q\ge17$, then $\nu(D,w)=\tau(D,w)$.
+A deterministic packing can be constructed in time polynomial in
+the expanded arc count and the number of physical vertices.
+\end{theorem}
+In particular this theorem permits $K_{2,3}$, $K_{3,3}$ and
+the six-edge common-edge chain deletion pattern. It does not
+claim the unrestricted degree-three cutoff 18 proposed in an
+incoming private draft. The earlier general cutoff
+$4d+\lceil2\sqrt{d(3d+1)}\rceil$ is 23 for $d=3$,
+and the four-cycle-free cutoff can be smaller; our result extends
+the permitted structural class, not the latter special bound.
+
+\subsection{Disjoint elementary repairs}
+Expand all weights into parallel edge copies. Cases $\tau\le1$
+are immediate. All vertex degrees and maximal cut sizes are at
+least $\tau$. Split each vertex into degree-$\tau$ copies and
+one possible smaller copy, apply K\"onig's bipartite edge-coloring
+theorem, and identify copies. This gives a $\tau$-coloring
+in which every vertex sees every color.
+
+A defect is a pair $(C,\alpha)$ for which no edge of color
+$\alpha$ belongs to $\E_C$. Choose the lexicographic potential
+\[
+ \Psi(c)=\left(\#\mathrm{bad}(c),
+                  \sum_{((A,B),\alpha)\in\mathrm{bad}(c)}|A|\right).
+\]
+If a defect exists, choose $(C_0,R)$ with $C_0=(A_0,B_0)$
+and $|A_0|$ maximal among all defects. Because $|\E_{C_0}|\ge\tau$,
+some other color $B$ has at least two copies in $\E_{C_0}$.
+All red edges belong to the vertex-disjoint regions
+\[
+ G_1=E(S\setminus S_{A_0},T_{B_0}),\qquad
+ G_2=E(S_{A_0},T\setminus T_{B_0}).
+\]
+For each blue base edge $e=uv\in\E_{C_0}$, flip $e$ and two
+alternating paths, one from $u$ in $G_1$, the other from
+$v$ in $G_2$. Specifically, if the endpoint has two blue
+copies stop immediately; otherwise follow a red edge, stop if
+the arrival has at least two red copies, else follow the unique
+blue edge, stopping at a vertex with at least two blue copies,
+and repeat. The source path stays in $G_1$: each red step from outside
+$S_{A_0}$ reaches $T_{B_0}$; any ensuing blue step from that
+sink reaches a source outside $S_{A_0}$ because
+$A_0\times B_0$ is deleted. The target path stays in $G_2$
+by the exact dual argument.
+
+Each internal arrival has entered color degree one; backwards
+uniqueness rules out repeated vertices, since repetition would
+propagate to the start whose unique blue edge is the base edge
+outside the region. The paths terminate, the swap preserves
+both colors at every vertex, and exactly one edge of
+$\E_{C_0}$ flips, so it repairs the selected defect and
+does not remove blue from that cut. For distinct blue base
+edges these swaps $F_e$ are edge-disjoint: a shared path edge
+propagates backwards to coincident starts, and two distinct
+base edges at the same start make both paths empty there.
+Denote the resulting coloring by $c_e$, and by $N_R(e),N_B(e)$
+the bicliques newly missing red or blue respectively.
+
+\begin{lemma}\label{red}
+No swap for a maximal-$|A_0|$ chosen defect creates a new red
+defect unless $H$ contains an induced $H_7$.
+\end{lemma}
+\begin{proof}
+Suppose $C_1=(A_1,B_1)\in N_R(e)$. Both $A_0\cap A_1$ and
+$B_0\cap B_1$ are nonempty. For example, if the latter is empty,
+choose a physical source outside $A_0\cup A_1$ and not $u$,
+possible because at most six clusters and one vertex are excluded.
+Every red edge there in $c_e$ lies in $G_1$, so meets $\E_{C_1}$,
+contradiction. The other assertion is its dual.
+
+The red new base edge must avoid $\E_{C_1}$. Either
+$u\in S_{A_1\setminus A_0}$ or $v\in T_{B_1\setminus B_0}$,
+not both since the pair would be deleted.
+In the first case the source path stays in $S_{A_1}$:
+a departing red edge from there cannot reach $B_1$;
+the following blue edge becomes red and thus its source
+is in $A_1$. Hence that path does not meet $\E_{C_1}$.
+Consider the maximal biclique
+$C_\wedge=(N(B_0\cap B_1),B_0\cap B_1)$, where $N$ denotes
+common neighbors. The intersection of two closed neighborhood
+sets is closed, so this is indeed maximal. Every original
+red edge in $\E_{C_\wedge}$ would lie in $G_1\cap\E_{C_1}$
+and would have to be removed by that source path, impossible.
+Thus $(C_\wedge,R)$ was already defective. Its source set
+contains $A_0\cup A_1$ strictly larger than $A_0$, impossible.
+In the second case the target path stays in $T_{B_1}$ by
+the dual propagation. The maximal biclique
+$C_\vee=(A_0\cap A_1,N(A_0\cap A_1))$ is already red-defective:
+any original red edge of its cut would lie in
+$G_2\cap\E_{C_1}$ and cannot be removed by that target path.
+Now $B_1\not\subseteq B_0$, and $B_0\subseteq B_1$
+would make $C_\vee=C_1$, contradicting that its defect is new.
+Therefore $B_0,B_1$ are incomparable. By closure the two source
+sets are incomparable as well. Their overlap on both sides and
+the degree-three limit imply $|A_0|=|A_1|=|B_0|=|B_1|=2$,
+with singleton common intersections. On their three-by-three
+union the seven edges of $H_7$ are present; each of the two
+remaining cross edges would enlarge one of these maximal
+bicliques, hence neither is present. This is an induced $H_7$.
+\end{proof}
+
+\subsection{Blue-defect overlap and the common-edge chain}
+Assume $H$ is induced-$H_7$-free, so Lemma~\ref{red} excludes
+all new red defects. Suppose no candidate swap decreases $\Psi$.
+Every candidate must therefore create a new blue defect (otherwise
+its first potential component would decrease).
+
+\begin{lemma}\label{overlap}
+New blue defects on distinct swaps have distinct bicliques and
+overlap on both sides. Two different new blue defects on a
+single swap also overlap on both sides.
+\end{lemma}
+\begin{proof}
+All original blue witnesses of a new blue defect must belong
+to the swap: these witnesses form a nonempty set, so disjoint
+swaps cannot create the same blue defect. Let $C_1,C_2$ be
+new blue defects on distinct swaps $e_1,e_2$. If $B_1\cap B_2$
+is empty, let $U=A_0\cup A_1\cup A_2$. An outside source
+not on either path and not either start has an unchanged blue
+edge, which would need its target in both $B_1$ and $B_2$.
+Along the first source path, at the first source outside $U$,
+a red step becomes blue in $c_{e_1}$, so its target belongs
+to $B_1$, outside $B_2$. The following original blue step stays
+blue in $c_{e_2}$, hence its source belongs to $A_2$.
+Since the rectangle $A_2\times B_2$ is deleted, this propagation
+keeps every subsequent source in $A_2$. If the path ends at
+the first outside source there is no subsequent source.
+Thus each path (including its start even if empty) visits
+at most one outside source. At least $p-|U|-2\ge6$ nonempty
+clusters still supply an outside source away from both paths,
+a contradiction. The source-separation case is symmetric.
+For two defects on the same swap with $B_1\cap B_2=\varnothing$,
+the new blue edges in $G_1$ from an outside source cannot be
+created there (a red flipped to blue would need a target in
+both $B_1,B_2$). All unchanged edges from such a source are
+equally impossible, so every outside source must be the base
+start or a terminal path source. There is at most one such
+source on this simple path: its first outside source cannot
+have a red departing step. Since $p-|U|>1$ this is impossible.
+The other side is dual.
+\end{proof}
+
+\begin{lemma}\label{triple}
+For new blue defects $C_1,C_2$ on distinct swaps, both
+$A_0\cap A_1\cap A_2$ and $B_0\cap B_1\cap B_2$ are nonempty.
+\end{lemma}
+\begin{proof}
+Assume the latter is empty. By Lemma~\ref{overlap},
+some column lies in $B_1\cap B_2$ and hence
+$|A_1\cup A_2|\le3$. Thus $|U|\le6$ for
+$U=A_0\cup A_1\cup A_2$. The same path propagation as
+in Lemma~\ref{overlap} works: a red step in $G_1$ becoming
+blue at an outside source reaches $B_0\cap B_1$,
+which is disjoint from $B_2$; after the next blue step all
+successive sources stay in $A_2$. Each of the two paths
+and its start visits at most one outside source.
+Choose an untouched source vertex from each of at least
+$p-|U|-2\ge9$ distinct outside clusters and any of its
+original blue edges. Each such edge is unchanged in both
+colorings and its target lies in $(B_1\cap B_2)\setminus B_0$.
+It is therefore another blue base edge. Because $C_1,C_2$
+are distinct and closed, $B_1\ne B_2$, so their intersection
+has size at most two. At least five selected edges from
+distinct source clusters have targets in the same cluster $j$.
+
+Every such edge $f$ creates some new blue defect $C_f=(A_f,B_f)$.
+The other four selected edges at cluster $j$ survive its
+swap, and $|A_f|\le3$, so at least one surviving edge has its
+source outside $A_f$, forcing $j\in B_f$. Hence all five
+$A_f$ are distinct nonempty subsets of $N(j)$, different from
+$A_1,A_2$, and meeting both $A_1$ and $A_2$ by Lemma~\ref{overlap}.
+(The original sets are also subsets of $N(j)$.)
+For two distinct intersecting nonempty subsets of a set of
+size at most three, at most six nonempty subsets meet both:
+at least one of the two is proper, leaving a singleton outside
+it. After excluding the original two there are at most four,
+contrary to five. The other triple intersection is symmetric.
+\end{proof}
+
+\begin{lemma}\label{chain}
+In an induced-$H_7$-free degree-three deletion graph, any three
+distinct maximal bicliques that contain a common edge belong to
+exactly a three-member chain
+\[
+ J=(\{a\},\{x,y,z\}),\quad
+ K=(\{a,b\},\{x,y\}),\quad
+ L=(\{a,b,c\},\{x\}).
+\]
+Here $a,x$ have degree three and, on these rows and columns,
+the only off-center edge in addition to the full central
+row and column is $(b,y)$.
+\end{lemma}
+\begin{proof}
+Any such biclique lies in the rectangle $N(x)\times N(a)$,
+and if either set has at most two vertices there are at most
+two distinct closed subsets containing its common vertex.
+Thus both sets have size three. After the common row and column
+are fixed, the remaining $2\times2$ entries give sixteen possibilities.
+Closed pairs containing the pivot are obtained by adjoining
+a subset of the two other rows, taking its common columns,
+then taking the common rows of these columns. Zero remaining
+ones gives two pairs; a single one gives exactly the three
+displayed pairs; two ones sharing a row or column give two pairs;
+two diagonal ones give four pairs, exactly the induced $H_7$.
+Three ones give at most two distinct pairs, and four give one.
+The sixteen cases are also exhaustively replayed in the checker.
+All closure calculations are global, since any enlargement
+must still contain $(a,x)$ and hence stay in this rectangle.
+\end{proof}
+
+\paragraph{Completion of Theorem~\ref{main}.}
+Choose two distinct blue base edges and one new blue defect
+$C_1,C_2$ for each. By Lemma~\ref{triple} the three bicliques
+$C_0,C_1,C_2$ share an edge. They are distinct: the repaired cut
+$C_0$ retains blue, and the other two are distinct by
+Lemma~\ref{overlap}. They form the chain of Lemma~\ref{chain}.
+
+If $C_0=L$, both new blue defects have smaller source sets.
+If a swap has only one new defect, then either its defect count
+decreases, or its second potential component decreases because
+the removed defect has source size three. Thus some chosen swap
+must create an additional new blue defect $C'$. It is distinct
+from $C_0,C_1,C_2$, by disjointness for defects on opposite swaps.
+By Lemma~\ref{triple} applied to $C'$ and the opposite swap's
+obstruction, $x\in B(C')$ since $B_0=\{x\}$. The overlap
+with $J$ (whether the same or opposite swap) forces $a\in A(C')$.
+This gives a fourth maximal biclique containing $(a,x)$,
+contradicting Lemma~\ref{chain}.
+
+If $C_0=K$, use the swap creating $J$; because its source size
+is smaller than two, the same potential argument requires a
+second newly blue-defective cut $C'$. Its overlap with $J$
+forces $a\in A(C')$, and its triple overlap with opposite
+cut $L$ forces $x\in B(C')$, again impossible.
+
+Finally let $C_0=J$. Name the swaps so that $C_1=K,C_2=L$.
+The base edge of the second swap stays blue in the first
+coloring; its sink is outside $B_0$, hence outside $B(K)$.
+Thus its source lies in $S_b$ (outside $A_0$ but in $A(K)$).
+Its source path in $G_1$ may visit only vertices of $S_b$
+on the source side: from $b$, the next sink must be in $T_z$
+because $bx,by$ are deleted; an ensuing original blue edge
+stays blue after the first swap and thus has its source in
+$A(K)$, necessarily $b$. The base edge, this path, and
+the target path in $G_2$ (whose sources are all in $S_a$)
+therefore avoid $\E_L$ entirely, contradicting the new blue
+defect on $L$. This completes all cases.
+
+The potential has polynomially many values: there are at most
+$7q$ maximal bicliques by enumerating nonempty subsets of
+each sink neighborhood, and every source set has size at most
+three. Searching all candidate base edges, constructing paths,
+and recalculating defects is deterministic polynomial time.
+Every nonterminal coloring has a strictly improving swap, so
+termination yields no defects. Each color meets all dicuts,
+and converting expanded edges back gives the stated packing.
+The reverse inequality follows from the minimum dicut.
+
+\section{Why the unrestricted arbitrary-subfamily induction fails}
+For $H=H_7$ and singleton clusters, write
+$M_0=(\{0,1\},\{0,1\})$, $M_1=(\{0,2\},\{0,2\})$,
+$J=(\{0\},\{0,1,2\})$ and $L=(\{0,1,2\},\{0\})$.
+For all $p\ge4,q\ge5$, let the expanded support contain the
+three single copies
+\[
+ (3,3),\quad (2,4),\quad(1,4)
+\]
+and double copies of $(1,2),(2,1)$ and all $(i,0)$ for $i\ge3$
+and $(0,j)$ for $j\ge3,j\ne4$. Every vertex has degree at least
+two. The cuts of $M_0,M_1$, and the target-4 star on support
+consist respectively of pairs of those three distinguished edges:
+$\{1,2\},\{1,3\},\{2,3\}$ in their written order.
+Each must see both colors, impossible. All four maximal
+biclique cuts are incomparable in the full unweighted graph
+because there exists a universal allowed external source and
+target, and hence containment would force inclusion of the
+two deletion biclique sides, contradicting maximality.
+This is an arbitrary-subfamily coloring obstruction, not a
+weighted counterexample (the untracked cut of $L$ has weight one).
+
+There is also a plateau for the full family at $p,q\ge5$.
+Let blue edges be $(2,4),(4,2),(2,1),(1,2)$ and all $(i,0),(0,j)$
+for external indices $i,j\ge3$; let red edges be
+$(1,4),(4,1),(2,1),(1,2)$ and the same external edges.
+Both colors cover every vertex. On support $M_0$ has two
+blue edges, $M_1$ two red edges, and $J,L$ each one of each.
+The four possible elementary flips repairing the two defects
+are single-edge flips because their endpoints each have at
+least two copies of the \emph{removed} color. Every such flip
+leaves two defects: it removes one of the two original
+defects but creates a new one at $J$ or $L$. This establishes
+a plateau for the specified repair rule, not a strict local
+minimum over all colorings or all possible swaps.
+
+\section{Symmetry-free Schrijver-type architecture}
+The classical three-path obstruction of Schrijver
+\cite{schrijver,acz} suggests the following precise
+certificate architecture. This subsection considers singleton
+clusters only, and arbitrary side sizes, not a restriction to
+cyclically symmetric profiles. Let distinct source vertices
+$x_i,y_i$ and sink vertices $u_i,v_i$, $i=0,1,2$, carry the
+nine weight-one arcs
+\[
+ e_i=x_i u_i,\quad f_i=y_i u_i,\quad g_i=y_i v_i.
+\]
+Assume the three $y_i$ source stars and three $u_i$ sink stars
+have weight exactly two. Suppose there are four sink-closed
+shores each with positive incoming cut exactly one selected
+arc per path, no other positive arc. The four triples of selected
+arcs must represent all four choices of binary patterns modulo
+complement, with middle choice $f$ mapped to one and outer
+choices $e,g$ to zero. Such a certificate precludes packing two
+dijoins: the stars force $e_i,g_i$ equal in a two-coloring and
+$f_i$ opposite, then one of the four triple cuts is monochromatic.
+This is a precise restricted architecture, not a classification of
+all Schrijver embeddings or all counterexamples.
+
+\begin{theorem}\label{seven}
+For this architecture in a direct bipartite singleton-cluster
+block, if every dicut has weight at least two, then $p,q\ge9$
+and the maximum deletion degree is at least seven. Equality in
+degree is attained at $p=q=9$, with 51 deleted pairs, the
+nine weight-one arcs and six weight-two arcs, giving
+$\tau=2,\nu=1$. No symmetry assumption or upper bound on the
+number of auxiliary vertices is required.
+\end{theorem}
+
+\begin{proof}
+Assign each vertex its four-bit membership mask in the selected
+sink-closed shores. For a single path the memberships
+$(x,y,u,v)$ are forced by the chosen crossing:
+\[
+ e:(0,1,1,1),\qquad f:(1,0,1,0),\qquad g:(0,0,0,1).
+\]
+In particular $v_i$ has complementary mask to $x_i$, and the
+mask of $x_i$ records exactly the middle selections. Since the
+four complementary classes are distinct and complete, the
+three $x_i$ masks are pairwise distinct and no two are complementary:
+for each pair of paths at least one class agrees on their
+middle-choice bits and at least one differs. The three $v_i$
+masks are consequently distinct, disjoint from the $x_i$ masks.
+
+An arc from source mask $s$ to target mask $t$ is forced
+absent if $s\not\subseteq t$, because a shore would have an
+outgoing arc. All positive arcs other than the nine specified
+ones must have equal endpoint masks, otherwise they contribute
+to a selected shore cut. Furthermore they avoid the $y_i$
+and $u_i$ stars already at weight two. Thus every $x_i$
+has weight-one degree needing an additional positive arc to an
+auxiliary target of its own mask, and each $v_i$ needs an
+auxiliary source of its own mask. At least three auxiliaries
+on each side are necessary. Choose one of each required mask,
+yielding a forced nine-by-nine profile core.
+
+Normalize the four shore labels by the pair of bits obtained
+from the middle-choice pattern by complementing its first bit
+to zero (equivalently, subtract each row's first bit mod two).
+There are 9 possible ternary triples for class $000$ (either
+$f f f$ or any outer triple), and 6 for each other class
+(choose one middle, four outer choices, or two middles,
+two outer choices). The four labeled choices therefore give
+exactly $9\cdot6^3=1944$ possibilities. For each one the six
+original masks, six forced auxiliary masks, and forced deleted
+pairs in the nine-by-nine core are obtained solely by the
+above endpoint table and subset test.
+The bundled integer verifier enumerates all possibilities
+and obtains the following complete histogram:
+\[
+\begin{array}{c|rrr}
+\max\text{ forced deletion degree}&6&7&8\\\hline
+\#\text{normalized patterns}&6&412&1526
+\end{array}
+\]
+In particular any realization with maximum deletion degree
+at most six must have exactly one of the six listed
+degree-six cores. For each of these cores its degree-six
+vertices are saturated. For an extra source of mask $s$,
+$s\subseteq t$ must hold for every saturated core sink $t$;
+for an extra target of mask $t$, $s\subseteq t$ must hold
+for every saturated core source $s$. Of the sixteen masks,
+in all six cases these necessary restrictions, together with
+at most six deletions against the core, leave only mask zero
+for extra sources and mask fifteen for extra targets.
+
+The following table gives an explicit deficient cut in each
+degree-six core. Rows display the four ternary choices in the
+canonical class order, and decimal bitsets for its source and
+target portions. Vertex order is $x_0,x_1,x_2,y_0,y_1,y_2$,
+then auxiliary masks sorted increasingly; targets similarly
+$u_0,u_1,u_2,v_0,v_1,v_2$, then sorted auxiliaries.
+\[
+\begin{array}{c|rr}
+\text{four choices}&\text{source bitset}&\text{target bitset}\\\hline
+fff/egf/fgf/eff &269&333\\
+fff/ffe/fgf/fge &165&421\\
+fff/ffe/gfe/gff &166&422\\
+fff/ffg/efg/eff &267&331\\
+fff/ffg/fef/feg &275&339\\
+fff/gef/fef/gff &150&406
+\end{array}
+\]
+The checker verifies sink-closure against the maximally allowed
+core graph, and that exactly one weight-one arc crosses while
+no allowed positive equal-mask arc crossed (the maximal safe
+set uses all equal-mask arcs avoiding the six tight stars).
+Every listed cut has all mask-fifteen sources inside and all
+mask-zero targets outside. Extend the shore by putting all
+extra mask-zero sources outside and all extra mask-fifteen
+targets inside. No outgoing arc is added (the new sources are
+outside and the new targets inside). No additional positive
+arc crosses: only equal-mask arcs avoiding the specified stars
+can be new positive arcs, and the placements just specified
+keep their endpoints together. The resulting cut has weight
+one, even if arbitrary integer weights are used on additional
+safe arcs. Additional deleted edges would only preserve this
+sink-closed shore and not increase its weight. This contradicts
+the required minimum cut two for all extra vertex counts.
+
+For attainment, take the first of the two admissible
+nine-by-nine profiles with maximum degree seven:
+\[
+ S=(9,5,3,2,8,4,6,10,12),\qquad
+ T=(11,13,7,6,10,12,3,5,9).
+\]
+Delete precisely the pairs with $s\not\subseteq t$, and put
+weight one on the nine original arcs and weight two on every
+equal-mask safe pair, other allowed arcs having weight zero.
+The deleted-edge count is 51, degrees on the two shores are
+$(6,6,6,4,4,4,7,7,7)$ and $(4,4,4,6,6,6,7,7,7)$.
+The six safe pairs (zero-based indices) are
+$(0,8),(1,7),(2,6),(6,3),(7,4),(8,5)$.
+The verifier tests every one of the $2^{18}$ choices of
+shore: it determines sink-closure by the subset relation,
+omits the empty and entire shore, and computes the positive
+incoming weight directly. Their minimum is two.
+The six tight stars and four three-arc cuts are checked
+explicitly, and all $2^9$ colorings fail to cover them.
+Since the minimum cut is positive, the complete positive
+support itself is one dijoin; hence $\nu=1$.
+The degree-seven lower bound is exact in the stated architecture.
+\end{proof}
+
+\paragraph{Scope and reproducibility.}
+The exact checker uses only the Python standard library:
+it exhausts all sixteen common-edge local tables,
+verifies the displayed $H_7$ obstruction and plateau on finite
+controls, and independently enumerates all 1944 normalized
+four-shore profile choices and their maximal safe cores.
+The six arbitrary-size extension impossibilities use the exact
+mask restrictions and the explicit deficient shores.
+The full cut test and nine-arc color test certify both
+degree-seven survivors; arbitrary-size conclusions follow
+from the preceding proofs. The structural theorem is a
+substantive restricted positive result; the symmetry-free
+obstruction is not a claim of universal minimum degree seven
+for any weighted counterexample. The incoming unrestricted
+degree-three proof is not relied upon. No Lean or general
+Woodall solution is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{schrijver} A. Schrijver, A counterexample to a conjecture of
+Edmonds and Giles, Discrete Mathematics 32 (1980), 213--214.
+\url{https://ir.cwi.nl/pub/9906/9906D.pdf}.
+\bibitem{acz} A. Abdi, G. Cornu\'ejols, M. Zlatin, On packing
+dijoins in digraphs and weighted digraphs, SIAM J. Discrete Math.
+38 (2024), 2178--2199. DOI 10.1137/22M1506511.
+\bibitem{oldcut} X. Wang, An improved overlap-sensitive threshold
+for integral weighted dijoin packing in bipartite blocks with
+unrestricted bounded-degree deletions, and Small-side weighted
+dijoin packing by disjoint deletions, circulations, and sign
+certificates (earlier justsomepaper supplements, 2026).
+\bibitem{woodall} D. R. Woodall, Menger and K\"onig systems,
+Theory and Applications of Graphs, LNM 642, Springer (1978), 620--635.
+\end{thebibliography}
+\end{document}

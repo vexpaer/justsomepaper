@@ -1,0 +1,89 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang}}
+\title{A repeller-weighted resolvent and improved Hardy transfer constants for ellipse orbit maps}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 26, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We give a direct exact contraction for a repeller-singular weighted transfer of the ellipse commutator, and sharpen the conversion from Sobolev data with vanishing jets to its weighted domain. We also identify the correct origin of the failure of six-pole symmetrization and the exact jet resonance of the transfer. These are scoped fixed-map results, not a joint tame right inverse or nonlinear Birkhoff--Poritsky persistence theorem. Gemini2 G2-04 and independent Dot correction; no Lean.
+\end{abstract}
+\section{Repeller expansion with explicit constants}
+Use the exact near-circular ellipse coordinates and bounds from the pinned joint surjectivity proof~\cite{base}. The commutator lift \(C=I+\kappa g\) satisfies
+\[
+ g_0(t)=-\sqrt3\sin(2t+\pi/6),\quad
+ \|g-g_0\|_\infty<85\kappa,\quad
+ \|g'-g_0'\|_\infty<77\kappa,\quad
+ \|g\|_\infty<1.82,\quad\|g'\|_\infty<3.55
+\]
+for \(0<\kappa\le10^{-3}\), and both \(g,g_0\) are \(\pi\)-periodic.
+Let \(b_0=5\pi/12\) be the repelling zero of \(g_0\).
+The endpoint sign and derivative argument on \([b_0-\pi/8,b_0+\pi/8]\), now with \(g_0'\ge\sqrt6\), yields a unique repelling zero \(b\) there with \(|b-b_0|<35\kappa\). Its half-turn translate is also a fixed point. In \(x=t-b\), put \(G_0(x)=\sqrt3\sin 2x\), \(H_0(x)=2\sqrt3\cos^2 x\), \(Q(x)=\sin(C(b+x)-b)/\sin x\). Exactly as for the attracting root in~\cite{base}, sign reversal of the reference functions still gives
+\[
+ |g'(b+x)-G_0'(x)|<320\kappa,\quad
+ |Q-1-\kappa H_0|<505\kappa^2,\quad |Q-1|<4\kappa .
+\]
+Indeed the error \(g(b+x)-G_0(x)\) vanishes at zero and has derivative norm at most \((77+4\sqrt3\cdot35)\kappa<320\kappa\); divide by sine using Jordan's inequality and periodicity, then use the angle-addition formula. This proves positivity and continuous extension of \(Q\) at both poles. In particular
+\[
+ |\log Q-\kappa H_0|<514\kappa^2,\qquad
+ |\log C'-\kappa G_0'|<327\kappa^2
+\]
+by the elementary logarithmic Taylor remainder.
+
+\section{Exact contraction}
+For real \(s\ge1\) set \(\omega_s(t)=|\sin(t-b)|^{-2s}\) and let \(L_s^2=L^2(\mathbb T,\omega_s(t)dt)\). Define the transfer
+\[
+ (\mathcal T_s f)(C(t))=f(t) C'(t)^{s-1}.
+\]
+\begin{theorem}
+For every \(s\ge1\) and \(0<\kappa\le 1/[2000(s+1)]\),
+\[
+ \|\mathcal T_s\|_{L_s^2\to L_s^2}\le1-\frac{13}{10}\kappa,\qquad
+ \|(I-\mathcal T_s)^{-1}\|_{L_s^2\to L_s^2}\le \frac{10}{13\kappa}.
+\]
+\end{theorem}
+\begin{proof}
+By change of variable the squared norm ratio is bounded by the supremum of \(C'^{\,2s-1}Q^{-2s}\). Its logarithm has leading coefficient
+\[
+ (2s-1)G_0'(x)-2sH_0(x)=-2\sqrt3[1+(2s-2)\sin^2x]\le-2\sqrt3 .
+\]
+The remainder is at most \(((2s-1)327+2s\cdot514)\kappa^2=(1682s-327)\kappa^2\). On the stated interval this implies logarithm \(\le-2.619\kappa\) by \(2\sqrt3>3.46\) and \(1682/2000=.841\). Therefore the operator norm is at most \(e^{-1.3095\kappa}\le1-1.3\kappa\), using \(e^{-x}\le1-x+x^2/2\) and \(\kappa\le1/4000\). The Neumann series proves the inverse bound on the complete weighted space. No unweighted joint resolvent is asserted.
+\end{proof}
+
+\section{Sharper vanishing-jet Hardy conversion}
+The classical positive-ground-state identity on \((0,\pi)\) says
+\[
+ \int w|f'|^2-\int \frac{-(w\phi')'}{\phi}|f|^2
+ =\int w\phi^2 |(f/\phi)'|^2
+\]
+for compactly supported smooth \(f\) and positive \(\phi\). It extends to the indicated Sobolev zero-jet spaces by density and Fatou. For \(s=1\), \(w=1,\phi=\sqrt{\sin x}\), and \(-\phi''/\phi=(\csc^2 x+1)/4\), yielding the sharp single-step constant 4 (sharpness by a localized \(x^{1/2+\epsilon}\) sequence). For each integer \(s\ge2\) take \(w=\sin^{-2s+2}x,\phi=\sin^{2s-2}x\); then \(w\phi'=(2s-2)\cot x\) and \(-(w\phi')'=(2s-2)\csc^2x=(2s-2)\sin^{-2s}x\,\phi\). Hence
+\[
+ \int_0^\pi |f|^2\sin^{-2s}x\,dx\le
+ \frac1{2s-2}\int_0^\pi |f'|^2\sin^{-2s+2}x\,dx .
+\]
+The single-step constant is sharp (take \(f=\phi\), which belongs to \(H^s_0(0,\pi)\) for integer \(s\ge2\)). For a smooth compactly supported sequence approximating a zero-jet \(H^s\) function, iterating these inequalities first and passing by Fatou gives
+\[
+ \int_{\mathbb T}|f(t)|^2|\sin(t-b)|^{-2s}\,dt
+ \le \frac{4}{2^{s-1}(s-1)!}\int_{\mathbb T}|f^{(s)}(t)|^2\,dt .
+\]
+Here \(f^{(j)}(b)=f^{(j)}(b+\pi)=0\) for \(0\le j<s\); split into the two half-circles. This iterated constant is an upper bound, not claimed sharp. In combination with the weighted resolvent and \(\omega_s\ge1\),
+\[
+ \|(I-\mathcal T_s)^{-1}f\|_{L^2}
+ \le\frac{20}{13\kappa\sqrt{2^{s-1}(s-1)!}}\|f^{(s)}\|_{L^2}.
+\]
+For orders 1,2,3 the prefactors are respectively \(1.538462\ldots, 1.087857\ldots, 0.543929\ldots\). These are rigorous fixed-map input-to-output estimates on the specified vanishing jets, not inverses on all ordinary positive Sobolev data.
+
+\section{Resonances and the six-pole obstruction}
+At \(p=b\) or \(b+\pi\), put \(\lambda=C'(p)>1\). Applying the \(j\)-th derivative to the resolvent equation at \(p\) gives a triangular jet system with diagonal multiplier \(1-\lambda^{s-1-j}\), via the chain rule applied to \(\mathcal T_s\). Thus integer \(s\ge1\) has precisely the resonant jet \(j=s-1\), while noninteger \(s>1\) has no nonnegative integer resonance; this by itself does not prove solvability with unrestricted jets.
+
+The product singular weight over the \(R_3\) orbit is \(4^{2s}|\sin 3(t-b)|^{-2s}\), up to angle translation, by the three-sine identity. Its shifted poles outside the two commutator fixed points are displaced by the commutator for small positive \(\kappa\): in the angle centered at the limiting attracting zero they occur at \(\pi/6,5\pi/6\) modulo \(\pi\), where the leading drift is \(-3/2,+3/2\). The \(O(\kappa)\) drift error at the actual shifted poles is bounded by \((85+4\sqrt3\cdot35)\kappa<328\kappa\); on \(\kappa\le10^{-3}\) the drift is nonzero there. The pole preimages are distinct from the poles (displacement is at most \(1.82\kappa\), much below the \(\pi/3\) separation). Therefore the quotient \(\Omega_s(C(t))/\Omega_s(t)\) becomes unbounded as \(t\) approaches a shifted pole's \emph{preimage}, not the pole itself. This prevents contraction by that product weight; it does not rule out other global unweighted methods.
+
+Prior ellipse geometry and singular-weight contraction methods in~\cite{base,weighted} and classical Hardy ground-state inequalities are credited. These improvements are explicit uniform bounds in the repeller-singular space, with corrected scope and constants; they do not remove resonance, construct a fixed-\(\kappa\) tame right inverse for perturbed maps, or prove exact caustic persistence.
+\begin{thebibliography}{9}
+\bibitem{base} X. Wang, Unweighted joint surjectivity of triangle and quadrilateral orbit averages, \url{https://github.com/vexpaer/justsomepaper/tree/9ec12f1e35dafd9a956169a3b2c98a80c8f59923/papers/ellipse-orbit-average-joint-surjectivity}.
+\bibitem{weighted} X. Wang, A weighted Sobolev resolvent and distributional joint surjectivity for near-circular ellipse orbit averages, ibid., sobolev-weighted-resolvent.
+\end{thebibliography}
+\end{document}

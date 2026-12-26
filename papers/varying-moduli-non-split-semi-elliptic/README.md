@@ -202,3 +202,10 @@ December 26: Localized signed-digit reference chains use one rather than two ref
 December 26: odd-prime compression improves the rectangular torsion-group sufficient saturation threshold to exact S_odd(P)=(1/2+o(1))P² log P/log log P, versus old O(P² log P). For P=25 the integer threshold falls 2406→1590, P=121 72697→44227. Aliev–Averkov–De Loera–Oertel's truncated-prime theorem credited; application uses a basis modulo 2 and actual Tate cycle replay. 451 lattice checks, 324 witness rows, 1,919 deletions, 181 actual rectangular replays and 8 exact integer cutoffs PASS. Scoped A/68 retained (17/20/8/14/4/5), as a model-specific application of prior lattice complexity and replay rather than independent scoring inflation. Parent numerical project Pending/null, no new Lean or global first claim.
 
 [PDF](odd-prime-rectangular-saturation/paper.pdf) · [TeX](odd-prime-rectangular-saturation/paper.tex) · [verifier](odd-prime-rectangular-saturation/verify.py) · [priority](odd-prime-rectangular-saturation/PRIORITY.md)
+
+
+## Prime-primary sharp Smith entropy and near-full rank
+
+December 26: projective hyperplane augmentation blocks give entirely ℓ-primary Smith groups with absolute-error log M_ℓ=0.5 P² log min(P,Q/P)+O(P² log ℓ). For each fixed ℓ and R→∞, the construction simultaneously has (1−o(1))P² nonunit factors and bulk log factors concentrated at 0.5 log R. Classical Chandler–Sin–Xiang multiplicities and prior cyclic interval credited; the substantive new contribution is high-rank concentration with sharp total entropy and variable-prime uniform error. 34,295 exact Gram checks, 13 direct and 14 local Smith matrices, 20 coefficient controls, 13 actual CRT grid selections, 145,178 membership comparisons, 141,189 pivots and 3,989 residual rows PASS. Scoped A/68 (17/20/8/14/4/5) retained due classical incidence input and overlap with the earlier cyclic scale; parent Pending/null, original numerical inequality false, no Lean or global first claim.
+
+[PDF](prime-primary-smith-entropy/paper.pdf) · [TeX](prime-primary-smith-entropy/paper.tex) · [verifier](prime-primary-smith-entropy/verify.py) · [priority](prime-primary-smith-entropy/PRIORITY.md)

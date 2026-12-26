@@ -171,3 +171,6 @@ December 26: [Localized reference rank entropy](localized-reference-rank-entropy
 
 
 December 26: [Odd-prime saturation](odd-prime-rectangular-saturation/PRIORITY.md) credits Aliev–Averkov–De Loera–Oertel Theorem 1 and previous grounded-cycle replay. Improved sufficient threshold, not optimal minimum-level asymptotics or a new general lattice-sparsity theorem.
+
+
+December 26: [Prime-primary entropy and near-full rank](prime-primary-smith-entropy/PRIORITY.md) credits Chandler–Sin–Xiang projective incidence Smith factors, prior cycle replay, uniform upper bound and cyclic initial interval. The distinct conclusion is the near-full generator rank with concentrated prime-primary factors at sharp entropy; no unrestricted numerical or exclusive priority claim.

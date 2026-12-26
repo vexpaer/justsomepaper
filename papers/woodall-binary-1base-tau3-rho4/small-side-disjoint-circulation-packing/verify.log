@@ -1,0 +1,13 @@
+(3, 3) {'disjoint': 5, 'TU': 2, 'partition': 2, 'zero': 4}
+(3, 4) {'disjoint': 6, 'unresolved': 3, 'TU': 3, 'partition': 1, 'zero': 1}
+(3, 5) {'disjoint': 4, 'unresolved': 4}
+(3, 6) {'disjoint': 2, 'unresolved': 1}
+(3, 7) {'disjoint': 1}
+(4, 4) {'disjoint': 10, 'unresolved': 17, 'TU': 1, 'zero': 1}
+(4, 5) {'disjoint': 10, 'unresolved': 21}
+(4, 6) {'disjoint': 7, 'unresolved': 13}
+(4, 7) {'disjoint': 4, 'unresolved': 5}
+(4, 8) {'disjoint': 2, 'unresolved': 1}
+(4, 9) {'disjoint': 1}
+{'disjoint': 52, 'TU': 6, 'partition': 3, 'zero': 6, 'unresolved': 65}
+PASS: 1216 partial endpoint-column checks; 512 parity colorings; min cut = 1

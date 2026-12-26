@@ -1,0 +1,9 @@
+# Scope and prior-art audit (2026-12-26)
+
+The previous R409 result establishes weighted packing for p,q >= 5 and degree <= 2 including four-cycles. Other prior work covers smaller side <=2. This supplement gives different sufficient conditions, including several smaller-side cases, without asserting all degree-two templates.
+
+A private subsequent draft proposed a universal result using inclusion-minimal mixed cuts. Its universal inference is not established by its argument: in particular, A2 not contained in A0 does not imply A0 is contained in A2. This supplement replaces that claim with explicit disjoint-biclique and integral-circulation arguments plus a sufficient sign certificate. The private original manuscript is not reproduced or distributed.
+
+The standard underlying tools (König edge colouring, integral circulation and Ghouila-Houri total-unimodularity criterion) are not novel. Abdi--Cornuéjols--Zlatin, https://doi.org/10.1137/22M1506511 (arXiv:2202.00392), provides general background; the direct deleted-pair template families and sufficient sign certificate are the scoped contribution. Related directed-cut and network-matrix literature includes Edmonds--Giles (1977), Schrijver (1980), and chordal digraph packing results (arXiv:2501.10918). The scope is not the same as source-sink complete reachability or a general fractional/quarter bound; no exhaustive literature priority or full Woodall resolution is claimed.
+
+Independent audit classification: 52 disjoint, 3 further partition, 6 further signed, 6 zero, 65 not certified. The six-cycle parity example only concerns unrestricted specified-cut constraints, not actual min-cut packing. Computational output validates template certificates and the finite obstruction; it is not used in place of the analytical packing proofs.

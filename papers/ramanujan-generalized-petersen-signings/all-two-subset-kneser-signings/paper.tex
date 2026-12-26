@@ -1,0 +1,123 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang}}
+\newtheorem{theorem}{Theorem}
+\title{Explicit strict Ramanujan signings of every two-subset Kneser graph}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 26, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We complete the two-subset Kneser family: every $K(N,2)$ for $N\ge5$ admits an explicit signing of norm strictly below $2\sqrt{d-1}$. We extend odd-prime Paley--Vieta signings to vertex sets containing zero, rigorously bound both square and nonsquare star types, and combine exact rational Fourier enclosures, finite integer matrix certificates and seven larger endpoint certificates with prior work. All 148 orders in the previous intermediate band are now covered. The restricted Bilu--Linial question on Ramanujan base graphs remains open. AI-assisted research (Gemini2 Round 20 and independent Dot correction and extension); no Lean.
+\end{abstract}
+\section{A corrected star bound}
+Let $p$ be an odd prime, $V\subseteq\mathbb F_p$ (now allowing $0$), and $A=\{a,b\}$ a two-element subset of $V$. For the quadratic character $\chi$ with $\chi(0)=0$, put $\eta_z(t)=\chi(t)$ for $t\ne0$, and $\eta_z(0)=z\in\{\pm1\}$. The complete matrix and disjointness-masked signing are
+\[
+ M_{A,B}=\eta_{z_1}(e_1(A)+e_1(B))\eta_{z_2}(e_2(A)+e_2(B)),
+ \qquad S_{A,B}=1_{A\cap B=\varnothing}M_{A,B},
+\]
+where $e_1(\{a,b\})=a+b$ and $e_2(\{a,b\})=ab$. The pair label is injective as it determines the roots of a monic quadratic.
+For $u,v\in\mathbb F_p$ set $Q_{u,v}=\chi(u+v)$, $R_{u,v}=1_{u+v=0}$ and $H_z=Q+zR$. The standard Gram identity is $Q^2=pI-J$. When $p\equiv3\pmod4$, the previously established identity~\cite{R19} $QR+RQ=0$ yields, for both zero signs,
+\[
+ H_z^2=(p+1)I-J,\qquad \|H_z\|=\sqrt{p+1}.
+\]
+For $p\equiv1\pmod4$, use $\|H_z\|\le\sqrt p+1$. Thus, with $h=\sqrt{p+1}$ or $\sqrt p+1$ respectively, $\|M\|\le h^2$ by compression of $H_{z_1}\otimes H_{z_2}$. This ambient Gram argument is not new relative to Round 19.
+
+For each $x\in V$, let $P_x$ project onto pairs containing $x$. At $x=0$ the star matrix is a compression of $z_2H_{z_1}$, hence has norm at most $h$.
+For $x\ne0$, the star entries are values of
+\[
+ h_x(t)=\eta_{z_1}(t+2x)\eta_{z_2}(xt),\qquad t=y+z.
+\]
+Under $t=xu$ the exact scaling identity is
+\[
+ h_x(xu)=\chi(x)\,\eta_{\chi(x)z_1}(u+2)\eta_{z_2}(u).
+\]
+Indeed the first factor incurs the square class of $x$ and its zero value must be adjusted, whereas the second factor is scaled by $x^2$ and retains its zero sign. This correction is essential: the original Round 20 reduction to just one Fourier kernel fails for nonsquare $x$.
+
+Define $g_{\epsilon,z}(u)=\eta_\epsilon(u+2)\eta_z(u)$ and
+\[
+ B_{p,z}=\max\left(h,\ \max_{\epsilon\in\{\pm1\},a\in\mathbb F_p}
+ \left|\sum_{u\in\mathbb F_p}g_{\epsilon,z}(u)e^{2\pi iau/p}\right|\right).
+\]
+Column reflection and field multiplication preserve singular values of the full Hankel kernels, which become circulants diagonalized by the finite Fourier transform.
+\begin{theorem}
+For every such $V$ and signing,
+\[
+ \|S\|\le h^2+1+2B_{p,z_2}.
+\]
+\end{theorem}
+\begin{proof}
+All star matrices have norm at most $B_{p,z_2}$ by the two cases above. Entrywise counting gives
+$S=M+\operatorname{diag}(M)-\sum_{x\in V}P_xMP_x$.
+Since each pair belongs to two stars, $\sum_x\|P_xv\|^2=2\|v\|^2$ and the symmetric star sum has norm at most $2B_{p,z_2}$. The diagonal contributes at most one, proving the claim. No assumed comparison between a numerical Fourier maximum and $h$ is needed.
+\end{proof}
+\section{Exact Fourier certificates}
+For $N\le p$, the Ramanujan target for $K(N,2)$ is $\sqrt{2(N-1)(N-4)}$, since $d=\binom{N-2}{2}$. Table~\ref{tab:range} records exact rational upper bounds $U$ for $h^2+1+2B_{p,z_2}$. A factor of $10^{10}$ in the denominator is common. The interval in the last column is obtained by comparing the squared rational bound strictly with $2(N-1)(N-4)$.
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrl}\toprule
+$p$ & $z_2$ & $10^{10}U$ & certified subinterval\\\midrule
+127&$-1$&1741956847072&126--127\\
+131&$+1$&1774642149398&128--131\\
+139&$+1$&1881828043922&136--139\\
+151&$-1$&2004308241132&145--151\\
+163&$-1$&2157607967798&156--163\\
+167&$+1$&2199402795596&159--167\\
+179&$-1$&2340385622526&168--179\\
+191&$+1$&2463980787642&177--180\\\bottomrule
+\end{tabular}
+\caption{Both nonzero-star square classes and the zero star are included. The intervals are bounded by $33\le N\le180$.}\label{tab:range}
+\end{table}
+All Fourier coefficients in the verifier are enclosed rigorously rather than merely evaluated by a floating FFT. Machin's rational arctangent series verifies the error $<10^{-20}$ of the rational approximation to $\pi$. Reducing angles to $[-\pi,\pi]$, the 24-term Taylor series for sine and cosine have errors bounded by $4^{49}/49!$ and $4^{48}/48!$, both $<10^{-20}$. Flooring the scaled rational values at $10^{10}$ gives coordinate errors $<2/10^{10}$, hence summed Fourier coordinate errors $<2p/10^{10}$. Taking an outward integer square root of the sum of squared coordinate enclosures proves the bound. The verifier checks 16,900 such coefficients through all odd primes up to 203, plus 24 exact Gram tables for $p\equiv3\pmod4$ up to 200 and 2,243,344 corrected star-entry scaling equalities.
+
+The union of certified intervals contains 42 orders, but 20 are already covered by R16/R19. The genuinely additional 22 are
+\[
+ 129\text{--}131,\quad136\text{--}139,\quad145\text{--}148,\quad151,\quad156\text{--}158,
+ \quad167\text{--}171,\quad179\text{--}180.
+\]
+The submitted 49-of-56 analytic claim used the incorrect one-star-type scaling and is not asserted.
+\section{Finite certificates and exact prior coverage}
+For each $33\le N\le59$ use $V=\{1,\ldots,N\}$, the least prime $p>N$, and both zero signs $+1$. Construct the integer signed adjacency exactly and use the rational bound $b=\lfloor\sqrt{4(d-1)-1}\rfloor$. Positive definiteness of $bI\pm S$ follows from exact integer certificates: an integer factor $L$ proposed by Cholesky and a positive scale $Q$ satisfy that the residual $Q^2(bI\pm S)-LL^t$ is strictly diagonally dominant and has positive diagonal. The verifier guards integral overflow and may accelerate integer matrix products by binary64 only if the sum of absolute products is strictly less than $2^{53}$ (so each integer product and every partial sum is exactly representable). Final residual comparisons are integer; no numerical eigenvalue is used as proof. All 27 cases pass both signs with the 13 incoming signed-matrix hashes reproduced. The additional 14 cases are independent extensions from 46 to 59.
+
+\section{Principal-submatrix interval certificates and full coverage}
+A further independent extension uses seven large endpoint certificates. Fix $p>N_{\max}$ and let $S$ be the above odd-prime signing on $V=\{1,\dots,N_{\max}\}$ with zero signs $+1$. For every $N\le N_{\max}$, the induced $K(N,2)$ on pairs in $\{1,\dots,N\}$ is a principal submatrix of $S$, with identical signing rule and norm no larger than $\|S\|$. The Ramanujan target increases with $N$. Consequently an exact certificate $\|S\|<b$ with $b^2<2(N_{\min}-1)(N_{\min}-4)$ proves all orders in $[N_{\min},N_{\max}]$.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{rrrrr}\toprule
+$N_{\min}$&$N_{\max}$&$p$&$b$& $\binom{N_{\max}}2$\\\midrule
+65&77&79&88&2926\\
+78&82&83&106&3321\\
+83&102&103&113&5151\\
+103&109&113&142&5886\\
+132&135&139&183&9045\\
+140&144&151&194&10296\\
+152&155&163&211&11935\\\bottomrule
+\end{tabular}
+\caption{The seven endpoint matrices provide all 58 otherwise-uncovered intermediate orders. The verifier uses blockwise exact integer Gram products to avoid excessive memory.}\label{tab:large}
+\end{table}
+Each endpoint is certified by the same positive-definiteness method, with exact integer Gram products evaluated in blocks under a proven bound $n\max_{ij}|L_{ij}|^2<2^{53}$. Such products in standard IEEE binary64 arithmetic are integer-exact: each elementary product and the absolute sum of all terms in every entry is less than $2^{53}$. All residuals and row-sum comparisons are performed with guarded integers. This yields an independently reproducible certificate without a floating-point spectral claim.
+
+Deduplication matters: the earlier R16 binary bound $q+2\sqrt q+1$ and R19 odd-prime bounds already cover 41 orders within $[33,180]$. The coverage verifier recalculates these using exact squared radical inequalities, takes the union with the 22 additional Fourier orders, the 27 disjoint finite orders, and the 58 further interval orders from Table~\ref{tab:large}. There are exactly $41+22+27+58=148$ distinct covered orders in $[33,180]$.
+
+\begin{theorem}
+Every $K(N,2)$, $N\ge5$, admits an explicit strict Ramanujan signing.
+\end{theorem}
+\begin{proof}
+R17's exact finite certificates cover $5\le N\le32$ (see the archived Vieta--Walsh finite signings at commit \texttt{cb797e43}). The complete finite union just verified covers $33\le N\le180$. For larger orders, R19 already proved the strict inequality for every $N\ge181$. To recall the argument, the quadratic-character kernel is a Kloosterman Fourier sum after split-hyperbola parametrization, plus two unit root corrections; the classical Weil bound~\cite{Weil} therefore gives $B_{p,z}\le2\sqrt p+2$. Theorem 1 recovers $p+4\sqrt p+6$ for $p\equiv3\pmod4$ and $p+6\sqrt p+6$ otherwise. The exact radical inequalities at $181\le N\le1028$ were checked in R19, while for $N\ge1029$ Nagura's prime interval~\cite{Nagura} gives $N<p<6N/5$ and the bound $6N/5+6\sqrt{6N/5}+6<\sqrt{2(N-1)(N-4)}$ (strict at 1029, increasing difference thereafter). The coverage verifier independently repeats these finite inequalities in union with the older binary bound as well as the Nagura endpoint. Therefore every order is covered. All unsigned $K(N,2)$ with $N\ge5$ are Ramanujan, from their standard eigenvalues $d,-(N-3),1$~\cite{KS}.
+\end{proof}
+
+The theorem concerns the two-subset Kneser family only, not the $k\ge3$ families or the full restricted Bilu--Linial conjecture on Ramanujan base graphs. The unrestricted regular-graph statement has counterexamples due to Xu~\cite{Xu} and Beiruty~\cite{Beiruty}; our scope is the still-open Ramanujan-base restriction. The paper's proofs deliberately separate the earlier analytic bounds from the new proof and finite interval certificates.
+
+\begin{thebibliography}{9}
+\bibitem{R16} X. Wang, Pair-label Walsh signings of Kneser graphs, December 26, 2026, justsomepaper, commit \texttt{8eb9b768}.
+\bibitem{R19} X. Wang, Odd-prime Paley--Vieta signings and the eventual full range of two-subset Kneser graphs, December 26, 2026, justsomepaper, commit \texttt{cb797e43}.
+\bibitem{Weil} A. Weil, On some exponential sums, Proc. Natl. Acad. Sci. USA 34 (1948), 204--207.
+\bibitem{Nagura} J. Nagura, On the interval containing at least one prime number, Proc. Japan Acad. 28 (1952), 177--181.
+\bibitem{KS} M. Krebs and A. Shaheen, On the spectra of Johnson graphs, Electronic Journal of Linear Algebra 17 (2008), 154--167.
+\bibitem{Xu} Z. Xu, A 3-regular counterexample to the Bilu--Linial signing conjecture, arXiv:2609.15591v4 (2026).
+\bibitem{Beiruty} J. Beiruty, Counterexamples to the Bilu--Linial signing conjecture in every degree $d\ge3$ and an improved upper bound, arXiv:2611.37383 (2026).
+\bibitem{BL} Y. Bilu and N. Linial, Ramanujan signing of regular graphs, Combinatorics, Probability and Computing 13 (2004), 911--912.
+\end{thebibliography}
+\end{document}

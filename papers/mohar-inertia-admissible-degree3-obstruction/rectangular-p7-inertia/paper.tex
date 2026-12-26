@@ -1,0 +1,70 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang}}
+\title{Exact rectangular inertia of the seven-variable admissible NEPS graph}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 26, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We derive exact inertia, including nonsingularity for all seven possibly unequal complete-graph orders at least two, of the NEPS construction of Elphick--Kumar--Pragada--Spier. A uniform bound of order \((n^-)^{7/3}\) shows that varying the seven orders cannot improve that construction's asymptotic exponent. The result is restricted to this explicit graph family. AI-assisted (Gemini2 G2-01 R6 and independent extension by Dot). No Lean.
+\end{abstract}
+\section{Setup}
+Use the known seven-variable polynomial~\cite{EKPS}
+\[
+ A=x_1+x_2-x_1x_2,\quad B=x_3+x_4-x_3x_4,\quad
+ C=x_1x_2x_3x_4,\quad
+ P=AB-C+x_5x_6(1-A)+x_5x_7(1-B)-x_5x_6x_7(1-C).
+\]
+It is Boolean with \(P(1,\ldots,1)=0\). For \((m_1,\ldots,m_7)\in\mathbb Z_{\ge2}^7\) define the NEPS of \(K_{m_i}\) by the basis \(\{1_S:P(1_{[7]\setminus S})=1\}\), as in~\cite{EKPS} but with unequal orders. Let \(c_R\) denote the multilinear expansion coefficients. For each \(T\subseteq[7]\), the tensor product selecting the nonconstant eigenvectors of \(J_{m_i}-I_{m_i}\) on \(T\) has dimension \(w_T=\prod_{i\in T}(m_i-1)\) and eigenvalue
+\[
+ L_T=\sum_{R\supseteq T}c_R\prod_{i\notin R}m_i.
+\]
+This follows by expanding the indicator \(P(1_{[7]\setminus S})\), inserting the constant eigenvalue \(m_i-1\) and the nonconstant value \(-1\), and summing the products in the complementary coordinates. Equivalently, the coefficient of a monomial of support \(R\) contributes zero unless \(T\subseteq R\), and contributes \(\prod_{i\notin R}m_i\) otherwise. This is the same elementary eigenvalue calculation as the equal-order result.
+
+\section{Exact sign table}
+Encode \(T\) by \(t=\sum_{i\in T}2^{i-1}\). Put \((a,b,c,d,e,f,g)=(m_1,\ldots,m_7)\), \(X=ef(c+d)-cd\) and \(Y=eg(a+b)-ab\).
+\begin{theorem}
+For all orders at least two, the following eighteen masks always have negative eigenvalue:
+\[
+ 7,11,13,14,17,18,20,24,33,34,49,50,68,72,84,88,96,112 .
+\]
+The ten variable masks have the following exact eigenvalues:
+\begin{align*}
+L_1&=1+g[(b-1)X-bef], & L_2&=1+g[(a-1)X-aef],\\
+L_3&=1-gX, & L_4&=1+f[(d-1)Y-deg],\\
+L_8&=1+f[(c-1)Y-ceg], & L_{12}&=1-fY,\\
+L_{32}=L_{48}&=1+cd[g(a-1)(b-1)-ab],\\
+L_{64}=L_{80}&=1+ab[f(c-1)(d-1)-cd].
+\end{align*}
+All other masks are positive. Thus \(n^0=0\) and \(n^-=\sum_{t:L_t<0}w_T\), \(n^+=\prod_i m_i-n^-\), for every rectangular order vector.
+\end{theorem}
+\begin{proof}
+The Boolean Möbius expansion for \(c_R\) has nonzero terms at 18 masks, equivalently the expansion in~\cite[Theorem 3.2]{EKPS}. For each mask substitute \(m_i=2+y_i\) into \(L_T\). Each resulting polynomial is multilinear. The accompanying exact certificate gives the shifted coefficients by distributing products (each original monomial \(\prod_{i\in A}m_i\) contributes \(2^{|A\setminus B|}\) at every subset \(B\subseteq A\)). The eighteen negative cases have strictly negative constant coefficient and all other coefficients nonpositive; the one hundred fixed positive cases have strictly positive constant and all other coefficients nonnegative. Direct grouping of the remaining ten formulas yields the displayed expressions. Each is \(1\) plus an integral multiple of \(g,f,cd\), or \(ab\), all at least two, so none can vanish. These finite symbolic coefficient comparisons are exact and independent of the magnitudes of the \(m_i\); they prove the all-order statement, not just a sample. The multiplicity formula completes the calculation.
+\end{proof}
+In the equal-order case \(m_i=m\), substitution gives \(n^-=24\) at \(m=2\), and \(n^-=9(m-1)^3+11(m-1)^2\) for every integer \(m\ge3\). For example the fixed negative masks contain nine triples and nine pairs; for \(m\ge3\) only the two additional pair masks \(3,12\) are negative among the variable masks. This recovers R6's exact all-order refinement of the prior asymptotic result.
+
+\section{Sharp obstruction to anisotropic exponent improvement}
+\begin{theorem}
+For every choice of rectangular orders, if \(k=n^-\), then
+\[
+ n^+\le\prod_{i=1}^7 m_i\le 384(k/7)^{7/3}.
+\]
+In particular this family alone cannot produce an asymptotic exponent above \(7/3\) by unbalancing its orders; the equal-order sequence attains exponent \(7/3\).
+\end{theorem}
+\begin{proof}
+Put \(u_i=m_i-1\ge1\), \(A_0=\sum_{T\subseteq[4], |T|=3}\prod_{i\in T}u_i\), \(B_0=u_5u_6u_7\). The masks \(7,11,13,14,112\) are among the fixed negative ones, so \(A_0+B_0\le k\). The product of the four positive triple products is \((u_1u_2u_3u_4)^3\). AM--GM gives
+\[
+ \prod_i m_i\le 2^7 \prod_i u_i
+ \le 128(A_0/4)^{4/3}B_0.
+\]
+On \(A_0+B_0\le k\), the last expression is maximized at \(A_0=4k/7\), \(B_0=3k/7\), giving the bound. The equal-order exact inertia shows sharpness of the exponent, not the displayed constant.
+\end{proof}
+
+\section{Independent verification and scope}
+The independent symbolic verifier builds all 128 eigenvalue polynomials from the truth table, compares the sign table using the shifted coefficients, and checks direct NEPS spectra via sums over the 65 adjacency basis elements in 2587 actual rectangular parameter vectors (all \(3^7\) vectors with entries \(2,3,4\), and 400 deterministic additional ones), totaling 331136 exact integer eigenvalue checks. The formulas were separately checked on the 19 diagonal orders \(2,\dots,20\). Exact arithmetic is used; the construction and the \(7/3\) lower exponent are established prior work. This is an exact rectangular classification and anisotropic no-go result, not a general graph inertia theorem or solution to the remaining admissible-polynomial problem. The incoming pure \(r=0\) Chebyshev--Lobatto LP is strictly weaker than the pinned stronger asymptotic obstruction and is not counted as a new bound.
+\begin{thebibliography}{9}
+\bibitem{EKPS} C. Elphick, H. Kumar, S. Pragada and T. Jung Spier, Resolution of a problem of Mohar on non-positive inertia, arXiv:2609.06319v1 (2026), \url{https://arxiv.org/abs/2609.06319}.
+\end{thebibliography}
+\end{document}

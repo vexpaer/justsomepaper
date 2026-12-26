@@ -1,0 +1,69 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\title{Explicit Strict Ramanujan Signings of Kneser Graphs from Pair-Label Walsh Matrices}
+\author{Ximing Wang\\ South China University of Technology}
+\date{December 26, 2026}
+\pdfinfo{/Author (Ximing Wang)}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct deterministic two-sided strict Ramanujan signings of $K(N,2)$ for infinitely many orders, including every $N=2^r$ with $r\ge6$. Our method uses the elementary symmetric pair labels in characteristic two and a symmetric nondegenerate bilinear form whose restriction to each star direction is nondegenerate. The resulting estimate is $q+2\sqrt q+1$ for every $N\le q=2^r$. This is an explicit infinite nonbipartite Ramanujan-base family, not a general signing theorem.
+\end{abstract}
+\section{Construction and estimate}
+Let $K(N,2)$ be the graph on two-element subsets of an $N$-element set, with adjacency meaning disjointness. For $N\ge5$, it is connected, nonbipartite and regular of degree $d=\binom{N-2}{2}$. Its unsigned Ramanujan property was already established by Krebs and Shaheen \cite{KS}, Theorem 5.8. We focus on the two-sided signing question of Bilu and Linial \cite{BL}.
+\begin{theorem}
+Let $q=2^r$ and $5\le N\le q$. There is an explicit signing $A$ of $K(N,2)$ satisfying
+\[
+\|A\|\le q+2\sqrt q+1.
+\]
+In particular it is strictly Ramanujan whenever
+\[
+(q+2\sqrt q+1)^2<2(N-2)(N-3)-4,
+\]
+including $N=q$ and $N=q-1$ for $q\ge64$.
+\end{theorem}
+\begin{proof}
+Take any $N$-element subset $X\subseteq\mathbb F_q$. For $e=\{x,y\}$ define $u_e=(x+y,xy)\in\mathbb F_q^2$. Distinct pairs have distinct labels, because they are the root sets of the monic quadratics $T^2+(x+y)T+xy$.
+Use the symmetric bilinear form
+\[
+B((a,b),(c,d))=ac+ad+bc.
+\]
+It is nondegenerate: the coefficient map $(a,b)\mapsto(a+b,a)$ is invertible. Let $\chi(t)=(-1)^{\operatorname{Tr}_{\mathbb F_q/\mathbb F_2}(t)}$. For all distinct or equal index pairs form the full real symmetric matrix
+\[
+W_{ef}=\chi(B(u_e,u_f)).
+\]
+It is a principal submatrix of the $q^2\times q^2$ character table with entries $\chi(B(u,v))$. Orthogonality of additive characters implies the square of the full table is $q^2I$. Thus $\|W\|\le q$.
+
+For each $x\in X$, let $P_x$ be the coordinate projection onto pairs incident to $x$. The labels in this star have the affine representation
+\[
+u_{\{x,y\}}=(x,0)+y(1,x),\qquad y\ne x.
+\]
+In characteristic two $B((1,x),(1,x))=1$ for every $x$. Consequently on the full affine line the bilinear character matrix differs from $\bigl(\chi(yz)\bigr)_{y,z\in\mathbb F_q}$ only by row signs, column signs and a constant sign: expand $B(u+yv,u+zv)=B(u,u)+zB(u,v)+yB(v,u)+yz$. The character orthogonality identity implies that the latter matrix has norm $\sqrt q$, so $\|P_xWP_x\|\le\sqrt q$. For every real vector $h$ indexed by the pairs,
+\[
+\left|h^\mathsf T\left(\sum_{x\in X}P_xWP_x\right)h\right|
+\le\sqrt q\sum_x\|P_xh\|^2=2\sqrt q\|h\|^2.
+\]
+Here each pair belongs to exactly two stars.
+
+Set $A=W-\sum_xP_xWP_x+\operatorname{diag}(W)$. For disjoint pairs the entry is $W_{ef}\in\{-1,1\}$; for distinct intersecting pairs it is zero. On the diagonal, two stars contribute, and the added diagonal cancels the remaining term. Therefore $A$ is a valid signing. The norm inequality follows from the triangle inequality and $\|\operatorname{diag}(W)\|=1$.
+
+For $N=q-1$ the difference $2(N-2)(N-3)-4-(q+2\sqrt q+1)^2$, setting $t=\sqrt q$, equals
+\[
+t^4-4t^3-20t^2-4t+19.
+\]
+For $t\ge8$, this is at least $12t^2-4t+19>0$, since $t^2-4t-20\ge12$ there. Increasing $N$ to $q$ only increases the Ramanujan threshold. This proves strictness and the infinite family.
+\end{proof}
+
+\paragraph{Unsigned base.}
+For completeness, writing $C$ for the vertex--pair incidence matrix, the unsigned adjacency equals $J-C^\mathsf TC+I$, and $CC^\mathsf T=(N-2)I+J$. Its eigenvalues are $d,-(N-3),1$, with multiplicities $1,N-1,\binom N2-N$. For $N\ge5$, $d>N-3$ and the latter absolute eigenvalues satisfy the Ramanujan bound; this also proves connectedness and nonbipartiteness. The unsigned theorem is classical, not part of our novelty claim.
+
+\paragraph{Scope.}
+The proof yields the stated interval in each binary field order, not every $N\ge5$. It does not rely on an optimizer or on floating-point spectral tests. The exact verifier tests the finite-field identities, star coefficient and entry masking independently. Round 16 supplied finite witnesses; the infinite Walsh construction is a separate extension, and the unsigned spectral calculations of that round are not claimed as new. The general Ramanujan-base signing problem remains open. No Lean formalization is claimed. AI-assisted research includes Google Gemini and OpenAI independent review and reconstruction.
+
+\begin{thebibliography}{9}
+\bibitem{BL} Y. Bilu and N. Linial, Ramanujan signing of regular graphs, \emph{Combinatorics, Probability and Computing} 13 (2004), 911--912, doi:10.1017/S0963548304006509.
+\bibitem{KS} M. Krebs and A. Shaheen, On the spectra of Johnson graphs, \emph{Electronic Journal of Linear Algebra} 17 (2008), 154--167.
+\end{thebibliography}
+\end{document}

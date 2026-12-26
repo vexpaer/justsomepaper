@@ -1,0 +1,5 @@
+## Scope and prior literature
+
+Bilu–Linial, *Ramanujan signing of regular graphs* (2004), DOI 10.1017/S0963548304006509 poses the general signing question. Krebs–Shaheen, *On the spectra of Johnson graphs*, ELA 17 (2008), 154–167, Theorem 5.8 (https://journals.uwyo.edu/index.php/ela/article/download/513/513/513) already proves unsigned Ramanujan K(N,2) and lists the small unsigned Johnson cases. These are cited as known rather than novel. Standard additive-character orthogonality is a classical ingredient. Searches for two-sided Ramanujan Kneser signings via pair-label Walsh/Hadamard and finite-field sum-product labels did not locate this specific construction; this is a bounded literature check, not exhaustive global priority.
+
+The new scope relative to previous R15 (odd graph signings) and R16 (finite examples) is an explicit infinite family K(2^r,2), K(2^r−1,2) for r≥6, and intermediate terminal intervals, with a uniform deterministic inequality. This does not cover all K(N,2) or the general problem. No Lean or claim of a complete conjecture solution.

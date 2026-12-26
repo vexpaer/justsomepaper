@@ -74,3 +74,8 @@ December 25 R394/R395 reassessment: **provisional E / 87 retained** (22 difficul
 Gemini1 R406/R408 independently audited and repaired: direct nonempty source–sink cluster blowups of K_{p,q}−H with arbitrary nonnegative integer arc weights admit exact weighted dijoin packing ν=τ for unrestricted Δ(H)≤2, p,q≥7 (including C4), and separately arbitrary H with min(p,q)≤2. For C4-free H with Δ(H)≤d, all p,q≥2d+2 suffice. Exact Kempe repair with weighted multigraph expansion, corrected small-side no-new-red-bad argument and phase-count/output-sensitive complexity. Two incoming verifiers and independent 9,977 forced-bad multigraphs / 30,318 candidate flips pass. General Woodall open, threshold not globally optimal, no Lean. Provisional E/89 retained.
 
 [Unrestricted degree two PDF](delta-two-kempe-packing/paper.pdf) · [C4-free cutoff PDF](c4free-kempe-packing/paper.pdf) · [Priority and verification](c4free-kempe-packing/)
+
+## December 26 — E/89 retained
+
+ Gemini1 R409 independently repaired: arbitrary degree-two deletion graph H (including C4), p,q≥5, nonempty clusters and arbitrary individual nonnegative integer arc weights give ν=τ, improving both prior unrestricted ≥7 and C4-free ≥6. New asymmetric five-cluster boundary proof with third base edge; only smaller side 3,4 remain within degree-two family. Complexity polynomial in explicit edge-copy expansion, not binary encoded weight alone. 11,679 color families, 31,294 flips, 35,643 pair comparisons and 28,520 physical shore checks pass. General Woodall open; no global sharpness claim or Lean. E/89 retained.
+[Proof](delta-two-five-cluster-packing/paper.pdf).

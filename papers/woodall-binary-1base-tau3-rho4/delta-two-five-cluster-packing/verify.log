@@ -1,0 +1,7 @@
+completed (5, 5) {'types': 92, 'families': 1176, 'flips': 3130, 'path_edges': 6634, 'parallel': 1173, 'tight': 860, 'pairs': 3492, 'proper_shores': 28520, 'skipped': 0}
+completed (5, 6) {'types': 214, 'families': 2865, 'flips': 7646, 'path_edges': 16465, 'parallel': 2859, 'tight': 2097, 'pairs': 8608, 'proper_shores': 28520, 'skipped': 0}
+completed (6, 5) {'types': 336, 'families': 4554, 'flips': 12191, 'path_edges': 26457, 'parallel': 4547, 'tight': 3341, 'pairs': 13851, 'proper_shores': 28520, 'skipped': 0}
+completed (6, 6) {'types': 536, 'families': 7773, 'flips': 20817, 'path_edges': 46035, 'parallel': 7765, 'tight': 5695, 'pairs': 23676, 'proper_shores': 28520, 'skipped': 0}
+completed (5, 7) {'types': 673, 'families': 9726, 'flips': 26078, 'path_edges': 57822, 'parallel': 9718, 'tight': 7117, 'pairs': 29723, 'proper_shores': 28520, 'skipped': 0}
+completed (7, 5) {'types': 810, 'families': 11679, 'flips': 31294, 'path_edges': 69219, 'parallel': 11668, 'tight': 8554, 'pairs': 35643, 'proper_shores': 28520, 'skipped': 0}
+ALL EXACT INTEGER CHECKS PASSED {'types': 810, 'families': 11679, 'flips': 31294, 'path_edges': 69219, 'parallel': 11668, 'tight': 8554, 'pairs': 35643, 'proper_shores': 28520, 'skipped': 0}

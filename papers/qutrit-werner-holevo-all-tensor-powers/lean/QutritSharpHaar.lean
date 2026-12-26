@@ -92,8 +92,8 @@ theorem cubeLift_traceD (O : R8Matrix) (hO : Oᵀ*O=1) (hO' : O*Oᵀ=1) (p : Adj
   intro b _
   apply Finset.sum_congr rfl
   intro c _
-  change _=O a i*O b j*O c k*normTraceRe a b c*(Real.sqrt (20/3))⁻¹
-  change O a i*(O b j*O c k)*(normTraceRe a b c*(Real.sqrt (20/3))⁻¹)=_
+  change O a i*(O b j*O c k)*(normTraceRe a b c*(Real.sqrt (20/3))⁻¹)=
+    O a i*O b j*O c k*normTraceRe a b c*(Real.sqrt (20/3))⁻¹
   ring
 
 theorem cubeLift_traceF (O : R8Matrix) (hO : Oᵀ*O=1) (hO' : O*Oᵀ=1) (p : AdjTriple) :
@@ -110,11 +110,28 @@ theorem cubeLift_traceF (O : R8Matrix) (hO : Oᵀ*O=1) (hO' : O*Oᵀ=1) (p : Adj
   intro b _
   apply Finset.sum_congr rfl
   intro c _
-  change O a i*(O b j*O c k)*(normTraceIm a b c*(Real.sqrt 12)⁻¹)=_
+  change O a i*(O b j*O c k)*(normTraceIm a b c*(Real.sqrt 12)⁻¹)=
+    O a i*O b j*O c k*normTraceIm a b c*(Real.sqrt 12)⁻¹
   ring
 
 noncomputable def frameCubicWeights (E : HermFrame) : MomTensor :=
   fun i j k => frameDWeight E i j k+frameFWeight E i j k
+
+private theorem pair_amgm_bound (c a1 b1 a2 b2 : ℝ) (hc : 0 ≤ c) :
+    c*a1*a2+c*b1*b2≤(c*(a1^2+b1^2)+c*(a2^2+b2^2))/2 := by
+  have h1 : 0≤(a1-a2)^2+(b1-b2)^2 := add_nonneg (sq_nonneg _) (sq_nonneg _)
+  have h2 : 0≤c*((a1-a2)^2+(b1-b2)^2) := mul_nonneg hc h1
+  have h3 : (c*(a1^2+b1^2)+c*(a2^2+b2^2))/2-(c*a1*a2+c*b1*b2)=
+      c*((a1-a2)^2+(b1-b2)^2)/2 := by ring
+  linarith [h2, h3]
+
+private theorem sum_bound_combine (x y b : ℝ) (hx : x ≤ b) (hy : y ≤ b) :
+    (x+y)*(2:ℝ)⁻¹≤b := by
+  have hxy : x+y≤b+b := add_le_add hx hy
+  have hmul : (x+y)*(2:ℝ)⁻¹≤(b+b)*(2:ℝ)⁻¹ :=
+    mul_le_mul_of_nonneg_right hxy (by norm_num)
+  have heq : (b+b)*(2:ℝ)⁻¹=b := by ring
+  rwa [heq] at hmul
 
 /-- Homogeneous sharp cubic weight inequality, without assuming the
 coefficient vector is nonzero or normalized. -/
@@ -145,13 +162,17 @@ theorem rotated_frame_sharp_homogeneous (O : R8Matrix) (hO : Oᵀ*O=1) (hO' : O*
       rw [← mul_assoc,mul_inv_cancel₀ hr,one_mul]
     have hb := rotated_frame_sharp_cubic O hO hO' v
       (fun i => mul_nonneg (inv_nonneg.mpr (Real.sqrt_nonneg d)) (hs i)) hv
-    change momTri (frameCubicWeights (rotatedHermFrame O hO hO')) v v v≤_ at hb
-    conv_lhs => rw [hscale,momTri_scale]
+    change momTri (frameCubicWeights (rotatedHermFrame O hO hO')) v v v≤1/(4*Real.sqrt 8) at hb
+    have hms : momTri (frameCubicWeights (rotatedHermFrame O hO hO')) s s s=
+        r^3*momTri (frameCubicWeights (rotatedHermFrame O hO hO')) v v v := by
+      conv_lhs => rw [hscale]
+      exact momTri_scale _ r v
+    rw [hms]
     have hmul := mul_le_mul_of_nonneg_left hb (pow_nonneg (Real.sqrt_nonneg d) 3)
-    change r^3*momTri (frameCubicWeights (rotatedHermFrame O hO hO')) v v v≤d*r/(4*Real.sqrt 8)
-    calc
-      _ ≤ r^3*(1/(4*Real.sqrt 8)) := hmul
-      _ = _ := by rw [pow_succ,hr2]; ring
+    have heq : r^3*(1/(4*Real.sqrt 8))=d*r/(4*Real.sqrt 8) := by
+      rw [pow_succ,hr2]
+      ring
+    rwa [heq] at hmul
 
 /-- Actual third Haar moment bound, using the SVD of the actual 8 by 8
 coefficient matrix. All hypotheses of the scalar certificate are now
@@ -160,34 +181,21 @@ theorem adjTest_sharp_third (H : R8Matrix) :
     (∫ U : U3,adjTest H U^3 ∂u3Haar)≤
       2*(frobSq H/8)*Real.sqrt (frobSq H/8) := by
   obtain ⟨L,R,s,hs,hL,hL',hR,hR',hH⟩ := real_svd_eight H
-  let EL := rotatedHermFrame L hL hL'
-  let ER := rotatedHermFrame R hR hR'
-  let D := fun (E : HermFrame) (p : AdjTriple) => frameD E p.1 p.2.1 p.2.2/Real.sqrt (20/3)
-  let F := fun (E : HermFrame) (p : AdjTriple) => frameF E p.1 p.2.1 p.2.2/Real.sqrt 12
   have he := adjTest_third_contractions H
   rw [cubeContraction_svd H L R s traceD hH,cubeContraction_svd H L R s traceF hH] at he
   simp_rw [cubeLift_traceD L hL hL',cubeLift_traceD R hR hR',
     cubeLift_traceF L hL hL',cubeLift_traceF R hR hR'] at he
   rw [he,← Finset.sum_add_distrib]
-  have hterm (p : AdjTriple) :
-      cubeS s p*D EL p*D ER p+cubeS s p*F EL p*F ER p≤
-        (cubeS s p*(D EL p^2+F EL p^2)+cubeS s p*(D ER p^2+F ER p^2))/2 := by
-    have hz : 0≤cubeS s p := mul_nonneg (hs _) (mul_nonneg (hs _) (hs _))
-    have ht : 0≤(D EL p-D ER p)^2+(F EL p-F ER p)^2 := by positivity
-    have hh := mul_nonneg hz ht
-    nlinarith only [hh]
-  have hsum := Finset.sum_le_sum (fun p (_ : p∈Finset.univ) => hterm p)
-  change (∑ p : AdjTriple,cubeS s p*D EL p*D ER p+cubeS s p*F EL p*F ER p)≤_ 
-  apply hsum.trans
-  have hsq (E : HermFrame) (p : AdjTriple) :
-      D E p^2+F E p^2=frameCubicWeights E p.1 p.2.1 p.2.2 := by
-    unfold D F frameCubicWeights frameDWeight frameFWeight
+  have hsq_step (E : HermFrame) (p : AdjTriple) :
+      (frameD E p.1 p.2.1 p.2.2/Real.sqrt (20/3))^2+
+        (frameF E p.1 p.2.1 p.2.2/Real.sqrt 12)^2=
+        frameCubicWeights E p.1 p.2.1 p.2.2 := by
+    unfold frameCubicWeights frameDWeight frameFWeight
     rw [div_pow,div_pow,Real.sq_sqrt (by norm_num : (0:ℝ)≤20/3),
       Real.sq_sqrt (by norm_num : (0:ℝ)≤12)]
-  have hsums (E : HermFrame) :
-      (∑ p : AdjTriple,cubeS s p*(D E p^2+F E p^2))=
+  have hsum_eq (E : HermFrame) :
+      (∑ p : AdjTriple,cubeS s p*frameCubicWeights E p.1 p.2.1 p.2.2)=
       momTri (frameCubicWeights E) s s s := by
-    simp_rw [hsq]
     simp only [Fintype.sum_prod_type,momTri,cubeS]
     apply Finset.sum_congr rfl
     intro i _
@@ -196,21 +204,35 @@ theorem adjTest_sharp_third (H : R8Matrix) :
     apply Finset.sum_congr rfl
     intro k _
     ring
-  conv_lhs => simp only [div_eq_mul_inv,← Finset.sum_mul,Finset.sum_add_distrib]
-  rw [hsums EL,hsums ER,frobSq_svd H L R s hL hR hH]
-  have hBL := rotated_frame_sharp_homogeneous L hL hL' s hs
-  have hBR := rotated_frame_sharp_homogeneous R hR hR' s hs
-  change momTri (frameCubicWeights EL) s s s≤_ at hBL
-  change momTri (frameCubicWeights ER) s s s≤_ at hBR
+  have hstep :
+      (∑ p : AdjTriple,
+        (cubeS s p*(frameD (rotatedHermFrame L hL hL') p.1 p.2.1 p.2.2/Real.sqrt (20/3))*
+          (frameD (rotatedHermFrame R hR hR') p.1 p.2.1 p.2.2/Real.sqrt (20/3))+
+         cubeS s p*(frameF (rotatedHermFrame L hL hL') p.1 p.2.1 p.2.2/Real.sqrt 12)*
+          (frameF (rotatedHermFrame R hR hR') p.1 p.2.1 p.2.2/Real.sqrt 12)))≤
+      (momTri (frameCubicWeights (rotatedHermFrame L hL hL')) s s s+
+       momTri (frameCubicWeights (rotatedHermFrame R hR hR')) s s s)*(2:ℝ)⁻¹ := by
+    have h1 := Finset.sum_le_sum (s := Finset.univ) (fun p _ =>
+      pair_amgm_bound (cubeS s p)
+        (frameD (rotatedHermFrame L hL hL') p.1 p.2.1 p.2.2/Real.sqrt (20/3))
+        (frameF (rotatedHermFrame L hL hL') p.1 p.2.1 p.2.2/Real.sqrt 12)
+        (frameD (rotatedHermFrame R hR hR') p.1 p.2.1 p.2.2/Real.sqrt (20/3))
+        (frameF (rotatedHermFrame R hR hR') p.1 p.2.1 p.2.2/Real.sqrt 12)
+        (mul_nonneg (hs p.1) (mul_nonneg (hs p.2.1) (hs p.2.2))))
+    simp_rw [hsq_step, div_eq_mul_inv] at h1
+    rw [← Finset.sum_mul, Finset.sum_add_distrib, hsum_eq, hsum_eq] at h1
+    exact h1
+  apply hstep.trans
+  rw [frobSq_svd H L R s hL hR hH]
   have hd : 0≤∑ i : Fin 8,s i^2 := Finset.sum_nonneg (fun i _ => sq_nonneg _)
   rw [Real.sqrt_div hd (8:ℝ)]
-  calc
-    (momTri (frameCubicWeights EL) s s s + momTri (frameCubicWeights ER) s s s) * (2 : ℝ)⁻¹
-      ≤ ((∑ i : Fin 8, s i ^ 2) * Real.sqrt (∑ i : Fin 8, s i ^ 2) / (4 * Real.sqrt 8) +
-          (∑ i : Fin 8, s i ^ 2) * Real.sqrt (∑ i : Fin 8, s i ^ 2) / (4 * Real.sqrt 8)) * (2 : ℝ)⁻¹ := by
-        linarith only [hBL, hBR]
-    _ = 2 * ((∑ i : Fin 8, s i ^ 2) / 8) * (Real.sqrt (∑ i : Fin 8, s i ^ 2) / Real.sqrt 8) := by
-        simp only [div_eq_mul_inv, mul_inv_rev]
-        ring
+  have hBL := rotated_frame_sharp_homogeneous L hL hL' s hs
+  have hBR := rotated_frame_sharp_homogeneous R hR hR' s hs
+  have hcomb := sum_bound_combine _ _ _ hBL hBR
+  have hrhs : (∑ i : Fin 8,s i^2)*Real.sqrt (∑ i : Fin 8,s i^2)/(4*Real.sqrt 8)=
+      2*((∑ i : Fin 8,s i^2)/8)*(Real.sqrt (∑ i : Fin 8,s i^2)/Real.sqrt 8) := by
+    simp only [div_eq_mul_inv, mul_inv_rev]
+    ring
+  rwa [hrhs] at hcomb
 
 end QutritWernerHolevo

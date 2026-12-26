@@ -40,3 +40,7 @@ Independent Gemini2 R7/R8 reconstruction: for an odd distinct cover with ω(Q)�
 ## December 26 — Fifth-layer joint valuation obstructions
 
 [PDF](fifth-layer-joint-valuation-obstructions/paper.pdf) · [TeX](fifth-layer-joint-valuation-obstructions/paper.tex) · [Priority](fifth-layer-joint-valuation-obstructions/PRIORITY.md) · [Verification](fifth-layer-joint-valuation-obstructions/). Gemini2 R12 independently extended: rank≤9, v3=5,v5=2 forces 11²·23, with eight joint low-valuation exclusions and four additional when 29 absent. v13=1 forces 7³·17²·19²; three joint low sets force 29². Conditional Q≥156,059,336,042,534,925 in this branch. 224 exact directed BigInt joint certificates (worst .999992435) and 96 mask checks, unbounded unrestricted heights. A/74 (difficulty, originality and reach +1); not a global Q bound or general conjecture solution, no Lean.
+
+## December 26 — Uniform quinary-height divisibility
+
+[PDF](uniform-quinary-height-divisibility/paper.pdf) · [TeX](uniform-quinary-height-divisibility/paper.tex) · [Priority](uniform-quinary-height-divisibility/PRIORITY.md) · [Verification](uniform-quinary-height-divisibility/). Gemini2 R13 independently reconstructed: at rank ω(Q)=9 and arbitrary finite v5≥2, v3=4 forces 19|Q and v3=5 forces 17|Q. Uniform infinite geometric quinary dominance, rigorous K5=4 tail, exact joint comparison. All 24 BigInt rational cases pass (max .996390393/.991025589); independent root replay byte-identical. A/74 retained; no global period floor, full solution or Lean.

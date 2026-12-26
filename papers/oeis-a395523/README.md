@@ -36,3 +36,10 @@ Run `python audit_a395523.py b395523.txt` with the original b-file downloaded fr
 ## Fiber dynamics supplement (December 25, 2026)
 
 [Fiber covering, exact transient and projected image distributions](FIBER-DYNAMICS.md) derive an all-e corollary of the original affine-fiber theorem. The companion [exact audit](VERIFY-FIBER-DYNAMICS.py) checks 468,744 states and 80 matrix lifting congruences. This supplementary result has not been separately formalized; the original Lean proof and OEIS submission status are unchanged.
+
+
+## Complete cycle spectrum (December 26, 2026)
+
+December 26: exact all-level individual cycle periods and cycle multiplicities over the mod-24 attractor; 949e−3304 cycles and 771 fixed vertices for e≥5. Rowland–Yassawi twisted interpolation and prior fiber proof credited; new displacement valuation and period-growth arguments. 2,343,744 residue-map vertices, 488,280 individual attractor periods, 6,325 fast-doubling displacement checks through e=80 PASS. New theorem not Lean-verified; previous verified Conjecture 2 unchanged, Conjecture 1 not solved, OEIS proposed status unchanged. Scoped project reassessment P/53.
+
+[New proof](CYCLE-SPECTRUM.md) · [Verifier](VERIFY-CYCLE-SPECTRUM.py) · [Audit](cycle-audit.log) · [Rating](RATING.md)

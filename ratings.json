@@ -6652,27 +6652,31 @@
     "papers/oeis-a395523": {
       "grade": "P",
       "assessment": "provisional",
-      "preliminary_total": 45,
+      "preliminary_total": 53,
       "dimensions": {
-        "difficulty": 13,
-        "originality": 15,
+        "difficulty": 15,
+        "originality": 16,
         "importance": 7,
-        "reach": 6,
-        "history_attention": 2,
-        "method_innovation": 2
+        "reach": 9,
+        "history_attention": 3,
+        "method_innovation": 3
       },
-      "basis": "Exact eventual period for stated divisors and powers on two domains.",
-      "total": 45,
+      "basis": "Exact eventual period for stated divisors and powers on two domains. December 26: exact all-level individual cycle periods and cycle multiplicities over the mod-24 attractor; 949e−3304 cycles and 771 fixed vertices for e≥5. Rowland–Yassawi twisted interpolation and prior fiber proof credited; new displacement valuation and period-growth arguments. 2,343,744 residue-map vertices, 488,280 individual attractor periods, 6,325 fast-doubling displacement checks through e=80 PASS. New theorem not Lean-verified; previous verified Conjecture 2 unchanged, Conjecture 1 not solved, OEIS proposed status unchanged.",
+      "total": 53,
       "gate_checks": {
         "E": false,
         "A": false,
         "O": "not assessed; total below threshold"
       },
       "evidence": [
-        "https://github.com/vexpaer/justsomepaper/blob/dd1243272f2f9c448ff0f20e71b8aadc8e2c6879/README.md"
+        "https://github.com/vexpaer/justsomepaper/blob/dd1243272f2f9c448ff0f20e71b8aadc8e2c6879/README.md",
+        "papers/oeis-a395523/CYCLE-SPECTRUM.md",
+        "papers/oeis-a395523/VERIFY-CYCLE-SPECTRUM.py",
+        "papers/oeis-a395523/cycle-audit.log",
+        "papers/oeis-a395523/RATING.md"
       ],
-      "assessment_date": "2026-12-04",
-      "assessment_scope": "Provisional six-component estimate from repository index scope and documented attribution; detailed source and proof review remains pending.",
+      "assessment_date": "2026-12-26",
+      "assessment_scope": "Provisional P/53 on actual Conjecture 2 proof plus exact all-e cycle-spectrum supplement. New cycle spectrum not separately Lean verified; prior Lean retained, general Conjecture 1 open.",
       "previous_grade": "D",
       "previous_preliminary_total": null
     },

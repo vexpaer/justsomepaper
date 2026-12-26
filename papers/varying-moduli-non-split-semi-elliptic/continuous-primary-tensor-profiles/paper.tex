@@ -1,0 +1,106 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.62in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang},pdftitle={Continuous mixed-primary Smith profiles from tensor products}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Continuous Mixed-Primary Smith Profiles and Composite\\Homocyclic Groups via Tensor Products}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 26, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We strengthen the discrete half-integer primary profile theorem for the fixed-depth two-prime Tate grid. A signed tensor-product construction makes several distinct prime-primary spectra coexist on the same integral residual variables rather than on disjoint left blocks. For any fixed finite set of torsion primes, reciprocal-integer rank fractions $1/t_\ell$ and positive real logarithmic scales $\lambda_\ell$ are simultaneously achievable precisely when $\sum_\ell\lambda_\ell/t_\ell\le1/2$. Equality attains the sharp unrestricted entropy. When all $t_\ell$ are even the primary groups are exactly homocyclic; equal lengths give an exactly homocyclic group of composite common factor and arbitrary asymptotic prime contribution ratios. More generally tensor chains produce continuous Bernoulli-convolution spectra, and direct sums produce their convex mixtures. The construction uses classical Smith diagonalization, dual augmentation chains, and actual grounded-cycle packing. It is an integral-incidence theorem, not numerical transcendence.
+\end{abstract}
+\section{Setup and continuous sharp rank--scale feasibility}
+Let $P=p^2<Q=q^2$ for distinct grid primes $p,q$, let $R=\min(P,Q/P)$, and use the fixed-depth $(2,2)$ grid incidence model from \cite{replay,entropy}. Rows are $A\times B$, where $A=(\mathbb Z/P)^2$ has $P$ blocks of $P$ leaves and $B=(\mathbb Z/Q)^2$ has $Q$ blocks of $Q$ leaves. Columns are singletons, left and right strips, and depth-one boxes. We consider finite cokernels of nonsingular square selections; the uniform bound \cite{entropy} also applies to rectangular torsion:
+\[
+                 \log |G|\le\tfrac12 P^2\log R+O(P^2).
+\]
+Write an elementary divisor at torsion prime $\ell$ as $\ell^a$ with $a\ge1$; the torsion primes need not coincide with the grid primes.
+
+\begin{theorem}[Continuous rank--scale feasibility for distinct primes]\label{main}
+Fix a finite nonempty set $E$ of primes. For each $\ell\in E$ fix an integer $t_\ell\ge1$ and a real number $\lambda_\ell>0$. Along every sequence with $R\to\infty$, there are square grid selections with no torsion outside $E$, such that at each $\ell$ the number of primary elementary divisors is $(1/t_\ell+o(1))P^2$ and the logarithms of all but $o(P^2)$ of them belong to a vanishing-relative-width window around $\lambda_\ell\log R$, if and only if
+\[
+                      \sum_{\ell\in E}\frac{\lambda_\ell}{t_\ell}\le\frac12.
+\]
+The construction attains $\log |G|=(\sum\lambda_\ell/t_\ell+o(1))P^2\log R$. For even $t_\ell$ the nonunit elementary divisors at $\ell$ are all exactly equal. If all lengths are the same even integer $t=2m$, the entire finite group is exactly $(\mathbb Z/N\mathbb Z)^h$, where $h\sim P^2/t$, $\log N\sim\sum_\ell\lambda_\ell\log R$ and the contribution of each prime is $\log\ell^{v_\ell(N)}\sim\lambda_\ell\log R$.
+\end{theorem}
+The necessity follows from the total-order bound; it does not depend on a tensor assumption. The sufficiency allows simultaneous primary ranks near $P^2$ at multiple primes when $t_\ell=1$. This is different from the earlier direct-sum half-integer profile feasibility theorem \cite{multi}, which allocates separate left-block shares to distinct prime factors. The theorem above characterizes this reciprocal-integer rank class at arbitrary positive real scales, not all possible rank fractions.
+
+\section{Integral tensor product and exact finite groups}
+For a prime $\ell$, dimension $d\ge3$, and length $t\ge1$, put
+\[
+ k_{\ell,d}=\frac{\ell^d-\ell}{\ell-1},\qquad n_{\ell,d,t}=t k_{\ell,d}.
+\]
+The prior square signed matrix $M_{\ell,d,t}$ of size $n_{\ell,d,t}$ is the block upper-bidiagonal chain with adjacent identity blocks, alternating restrictions $B,C$ of projective point--hyperplane incidence and its transpose to the augmentation lattices. Classical incidence counting gives $CB=BC=\ell^{d-2}I$. Integral unit elimination gives $(t-1)k_{\ell,d}$ unit factors and $k_{\ell,d}$ factors as follows \cite{multi,csx}:
+\[
+\begin{cases}
+ \ell^{m(d-2)} \text{ each} & t=2m,\\
+ \ell^{m(d-2)+d-1-s},\quad
+ [z^{(\ell-1)s}](1+z+\cdots+z^{\ell-1})^d\text{ copies},\ 1\le s<d
+ &t=2m+1 .
+\end{cases}
+\]
+Zeros in the exponent count as units. For fixed $\ell,t$, as $d\to\infty$ the latter $k_{\ell,d}$ entries have logarithms $(t/2+o(1))d\log\ell$ except in $o(k_{\ell,d})$ cases, by the digit-sum concentration in \cite{primary}. The determinant has magnitude $\ell^{t(d-2)k_{\ell,d}/2}$.
+
+\begin{lemma}[Tensor spectrum]\label{tensor}
+Given any finite list of triples $(\ell_j,d_j,t_j)$, the Kronecker product
+\[
+ T=\bigotimes_j M_{\ell_j,d_j,t_j}
+\]
+is a square signed matrix of size $n=\prod_j n_{\ell_j,d_j,t_j}$. It is integrally equivalent to a diagonal matrix whose entries are all products of one Smith factor (including units) from each constituent. Its exact log-order is
+\[
+              \log |\operatorname{coker}T|
+              =\frac n2\sum_j(d_j-2)\log\ell_j.
+\]
+For any torsion prime, its valuation histogram is the convolution of the constituent histograms at that prime, each with the standard product multiplicities.
+\end{lemma}
+\begin{proof}
+Each constituent has entries $0,\pm1$, hence so does $T$. If $U_j M_j V_j$ is its diagonal Smith form, Kronecker multiplication gives $(\otimes U_j)T(\otimes V_j)=\otimes(U_jM_jV_j)$. The two outer matrices have integral inverses (tensor the integral inverses), so this is integral equivalence. The tensor diagonal need not be ordered in the divisibility chain, but determines the same abelian group and its primary elementary divisors by factoring each entry. Taking the product of all diagonal entries gives the displayed log-order. This is ordinary unimodular diagonalization, not a new general Smith-product identity; the new use is within the restricted signed grid replay.
+\end{proof}
+
+\section{Grid packing and proof of Theorem~\ref{main}}
+Every square $0,\pm1$ matrix of size $n\ge2$ is realized by the earlier grounded-cycle construction \cite{replay,multi}. Select disjoint groups of $n$ left blocks, leaving one reference leaf per block. For each group row and active-leaf copy allocate a right block and cyclically ordered right leaves. In box $i$ retain two points, using active then reference, reference then active, or reference twice, according to the signed entry. Ground one of the right strips, select the other strips and the boxes. Subtracting the box equations and eliminating the local unit pivots leaves exactly that signed row. Across left-block groups sharing a right block the right leaves are disjoint, and unused points are filled with singleton columns. Thus for
+\[
+ U=\min(P,\lfloor Q/(P-1)\rfloor),\qquad 2\le n\le U,
+\]
+the direct sum of $(P-1)\lfloor P/n\rfloor$ copies of $T$ is realized by an actual nonsingular square selection. The active strip count equals the remaining cycle row count, so the complement singletons preserve squareness. If $n=o(P)$, then
+\[
+                 n(P-1)\lfloor P/n\rfloor=(1-o(1))P^2.
+\]
+
+For the theorem let $\theta_\ell=2\lambda_\ell/t_\ell$, and $V=U/\max(2,\lceil\log U\rceil)$. For each fixed prime $\ell$ choose the largest $d_\ell\ge3$ with $n_{\ell,d_\ell,t_\ell}\le V^{\theta_\ell}$. All choices exist and tend to infinity because $\theta_\ell>0$ and $V\to\infty$. Using $k_{\ell,d+1}=\ell k_{\ell,d}+\ell$ and $U=R+O(R/P+1)$ (or directly $R-1\le U\le(1+O(P^{-1}))R$) gives
+\[
+ d_\ell\log\ell=\theta_\ell\log R+o(\log R).
+\]
+If $\sum\theta_\ell\le1$, the product size $n\le V$ and $n=o(P)$, so the tensor construction fits. Let $N_0=n(P-1)\lfloor P/n\rfloor$. At prime $\ell$ all constituent factors from the other primes are units locally. Lemma~\ref{tensor} replicates each $\ell$-factor by the product of other dimensions and then by the number of grid copies. Therefore $N_0/t_\ell\sim P^2/t_\ell$ factors have logarithm $(t_\ell/2+o(1))d_\ell\log\ell=(\lambda_\ell+o(1))\log R$; units or exceptional entries in the odd case affect only $o(P^2)$. For even length the factors are exactly $\ell^{(t_\ell/2)(d_\ell-2)}$. These counts exhaust the primary torsion; the determinant formula gives the claimed log-order.
+
+If the lengths equal $2m$, every primary group has rank $h=N_0/(2m)$ exactly and uniform exponent $m(d_\ell-2)$. Chinese remaindering the cyclic summands gives the exact composite homocyclic group with $N=\prod_\ell\ell^{m(d_\ell-2)}$. Finally the stated rank and scale counts alone force at least $(\sum\lambda_\ell/t_\ell-o(1))P^2\log R$ total log-order even with any additional factors, and the existing upper bound completes necessity.
+
+\section{Continuous Bernoulli-convolution profiles}
+For a fixed list $(\ell_j,t_j,\theta_j)$ with $\theta_j>0$, integers $t_j\ge1$, not necessarily distinct primes, and $\sum_j\theta_j\le1$, make the same size choices $n_j\le V^{\theta_j}$ and form their tensor. Define a padded primary spectrum by appending units until it has $P^2$ entries, then place mass $1/P^2$ at each $\log(\ell^a)/\log R$ (including $a=0$). This padding is valid for the constructed square selection, whose residual presentation has at most $P^2$ rows. For the tensor construction the limiting law at each prime $\ell$ is
+\[
+             \nu_\ell=
+             \mathop{\ast}_{j:\ell_j=\ell}
+                \left[\left(1-\frac1{t_j}\right)\delta_0
+                  +\frac1{t_j}\delta_{t_j\theta_j/2}\right],
+\]
+where an empty convolution is $\delta_0$. Indeed a uniformly selected tensor diagonal entry chooses independently uniformly selected constituent entries; its primary log valuation is the sum of the selected local log valuations. Each factor converges in law to the indicated two-point measure by the chain spectrum (when $t_j=1$ this is a single atom). The list is finite, so the product distributions, sums, and limiting convolution follow, and padding contributes $o(1)$ mass. The exact determinant formula shows $\log |G|=(\frac12\sum_j\theta_j+o(1))P^2\log R$.
+
+More generally fix a finite family of such tensor profiles and weights $\alpha_i\ge0$ with $\sum_i\alpha_i\le1$. For profile $i$ of matrix dimension $n_i\le V$, allocate $\lfloor \alpha_i P/n_i\rfloor$ disjoint groups of left blocks. Their maximum right-block budget fits simultaneously, and the rounding loss in each family is $o(P)$. Consequently the limiting primary law at $\ell$ is the convex mixture $\sum_i\alpha_i\nu_{\ell,i}+(1-\sum_i\alpha_i)\delta_0$, and the entropy is $\frac12\sum_i\alpha_i\sum_j\theta_{ij}$ in units of $P^2\log R$. This gives a concrete continuous-scale family, not a claim that every probability measure of the correct mean can be realized.
+
+To recover the limiting logarithmic \emph{invariant factor} profile from these laws, take their generalized quantiles $Q_\ell(u)=\inf\{x:\nu_\ell([0,x])\ge u\}$ on $0<u<1$. In every finite group the ordered invariant factors are obtained by sorting each padded prime valuation list in increasing order and multiplying components at equal rank. Since all displayed limiting laws are finite atomic, their sorted empirical quantiles converge outside the finitely many cumulative-mass boundaries (and hence almost everywhere after ignoring endpoints). Thus the limiting log invariant-factor law is the image of uniform $u\in(0,1)$ under $\sum_\ell Q_\ell(u)$. The summands are ordered by rank, not independent once invariant factors are sorted. The tensor formula uses independence only for the primary histograms of the unsorted diagonal.
+
+\section{Examples and scope}
+At $P=289,Q=85849$, tensoring $(\ell,d,t)=(2,3,2)$ and $(3,3,2)$ gives dimension 288 and in one active-leaf copy exactly $(\mathbb Z/6\mathbb Z)^{144}$. At $P=169,Q=36481$, two binary length-two factors with two active-leaf copies yield $(\mathbb Z/2)^{144}\oplus(\mathbb Z/4)^{72}$. At $P=121,Q=9409$, factors $(2,3,1),(3,3,1)$ with three copies yield $(\mathbb Z/2)^{108}\oplus(\mathbb Z/3)^{108}$, equivalently $(\mathbb Z/6)^{108}$. The companion verifier checks 263,664 tensor matrix entries, eight direct integer Smith forms, sixteen local Smith forms, six actual CRT selections (449,568 retained points, 448,044 literal unit pivots, 1,524 residual rows, and 91 exact multiple-scale allocation controls). These are exact tests, separate from the analytic proof.
+
+The prior sharp order and the earlier half-integer direct-sum and homocyclic chain theorems, classical projective incidence Smith factors (Chandler--Sin--Xiang), and standard Kronecker unimodular equivalence are credited. The distinction is tensor realization at continuous real logarithmic scales with simultaneous high primary ranks, not a new general theorem about Smith forms of tensor products. No numerical Schanuel resolution, arbitrary prescribed modulus, full real-scale profile characterization, Lean verification or exhaustive priority claim. AI assistance was used for mathematical development, verification and manuscript preparation.
+\begin{thebibliography}{9}
+\bibitem{csx} D. B. Chandler, P. Sin and Q. Xiang, \emph{The invariant factors of incidence matrices of points and subspaces in PG(n,q) and AG(n,q)}, Trans. Amer. Math. Soc. 358 (2006), 4935--4957, \href{https://arxiv.org/abs/math/0312506}{arXiv:math/0312506}.
+\bibitem{replay} X. Wang, \emph{Cycle replay and sharp saturated entropy for two-prime fixed-depth Tate grids}, \href{https://github.com/vexpaer/justsomepaper/commit/519674a06c6f712eb9dfe841769c24ec00a1de75}{519674a0}, December 2026.
+\bibitem{entropy} X. Wang, \emph{Sharp uniform Smith entropy via cycle-space projection}, \href{https://github.com/vexpaer/justsomepaper/commit/b65dbbae58220e4b801fa36ea702778569d27bfd}{b65dbbae}, December 2026.
+\bibitem{primary} X. Wang, \emph{Prime-primary sharp Smith entropy via projective hyperplane designs}, \href{https://github.com/vexpaer/justsomepaper/commit/c6177b0a74d85208d28c3cdb10d7adb7517deb1a}{c6177b0a}, December 2026.
+\bibitem{multi} X. Wang, \emph{Sharp multiscale primary Smith profiles and high-rank homocyclic groups}, \href{https://github.com/vexpaer/justsomepaper/commit/0901d2ab51d5e6cc5311d75afbf089b0ac776830}{0901d2ab}, December 2026.
+\end{thebibliography}
+\end{document}

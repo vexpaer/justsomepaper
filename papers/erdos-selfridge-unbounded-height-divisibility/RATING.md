@@ -23,3 +23,5 @@ Independent Gemini2 R7/R8 reconstruction: for an odd distinct cover with ω(Q)�
 
 **Provisional A/69** (18 difficulty,18 originality,11 importance,11 reach,7 history,4 method). Independent Gemini2 R9/R10 reconstruction: for ω(Q)≤9, v3=4 forces 17|Q; if v5=2 also 19·23|Q, and v3=5,v5=2 forces 17·19|Q. Shifted actual support comparison without assuming a fixed first-nine-prime support, 28 exact rational BigInt certificates, worst upper bound .996282323. Higher exponent 7³/17² remain unproved; no general resolution, no novelty for global numerical Q floor, no Lean. A/69 (difficulty +1 and originality +1).
 [Proof](shifted-prime-support-divisibility/paper.pdf).
+
+December 26 reassessment: **provisional A/71**. Gemini2 R11 independently rebuilt: for ω(Q)≤9, v₃=4, v₅=2, both 7³ and 17² divide Q; combined exact divisor 1,793,785,471,753,275. Sixteen directed rational BigInt certificates, outward maxima .998110599/.999792589, comonotone branchwise 5-adic conditioning and exact affine tails. A/71 (difficulty +1, originality +1), no unrestricted conjecture or global numerical floor novelty; Lean pending. [Proof](further-fourth-layer-prime-powers/paper.pdf).

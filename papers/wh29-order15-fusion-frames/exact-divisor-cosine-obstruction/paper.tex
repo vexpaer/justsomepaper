@@ -1,0 +1,184 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang},pdftitle={Exact divisor-sum obstruction for odd WH SIC Clifford stabilizers}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Z}{\mathbb Z}
+\title{Exact divisor sums replace finite-degree majorants in the non-dominant WH SIC stabilizer obstruction}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 26, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For odd dimension $d=AQ$, with $Q=q^e$ the full highest-prime power,
+$p_{\min}(A)\ge5$ and $Q<A<5Q/2$, we evaluate the entire discrete cosine
+sum in the order-three stabilizer obstruction, including every
+nonunit Fourier frequency. The exact formula is a signed divisor sum
+of elementary cosecants. This removes the degree restriction
+$m<p_{\min}(A)$ from earlier polynomial majorants. Uniformly in
+all permitted cofactors $A$, the asymptotic sufficient threshold is
+$A/Q<\pi^2/4$ (with any fixed positive margin).
+An exact rational outward evaluation certifies 63 additional
+dimensions $d\le200000$ beyond the four previous Hermite certificates.
+The result concerns odd-order subgroups of existing WH SIC stabilizers,
+not SIC existence or the entire stabilizer.
+AI-assisted research; Lean formalization pending.
+\end{abstract}
+\section{Setting and previous reduction}
+Use the displacement orthogonality and notation of \cite{hermite}:
+if $H$ is an odd-order projective unitary Clifford subgroup stabilizing
+a WH SIC fiducial and $K$ is its kernel on the full largest-prime
+factor $Q$, then for $p_{\min}(A)\ge5$ and $Q<A<5Q/2$, $K$ is a
+3-group. Every element of order three in $K$ acts nontrivially on
+every prime-power factor of $A$.
+The proof there uses the support-restricted purity inequality
+$(C-M)(d+1)\le sM$ for the active factor $C$, an eigenspace of rank $M$
+and $s$ nonzero off-identity displacement coefficients; it excludes
+prime-order $r\ge5$ and any inactive factor for $r=3$.
+Also $q\nmid |H|$: $q\ge7$ in the stated non-dominant regime
+(the condition $p_{\min}(A)\ge5$ and the strictly smaller prime
+factors exclude $q=5$). An order-$q$ element acts only on $Q$, its
+normalized eigenspace rank at most
+$1/q+(q-1)/(q\sqrt q)<1/2$, whereas the SIC purity lower bound
+is $(AQ+1)/(A+Q)>Q/2$. Hence a trivial $K$ implies that $H$
+injects into the prime-to-$q$ odd subgroup of $\mathrm{SL}_2(\mathbb F_q)$,
+which is cyclic and has order dividing $(q-1)/2$ or $(q+1)/2$.
+
+For a hypothetical fully active element of order three in $K$,
+center it by displacement conjugation and normalize its unitary
+lift $U^3=I$. As in \cite{hermite}, its trace coefficients are
+$\Tr(D_uU)=\chi(A)e^{2\pi i L(u)/A}$, where
+$\chi(n)=(-3/n)$ for $(n,6)=1$ and $L$ is a nondegenerate
+binary form locally equivalent, up to a unit factor, to $x^2+3y^2$.
+In the $\zeta_3^k$ eigenspace of rank
+$M=(A+2\chi(A)\cos(2\pi k/3))/3$, the projector
+has off-zero displacement coefficient of magnitude
+$(2/3)|\cos(2\pi L(u)/A-2\pi k/3)|$.
+The SIC displacement expectation has modulus $1/\sqrt{AQ+1}$,
+so triangle inequality gives the necessary condition
+\begin{equation}
+ (A-\chi(A)\cos(2\pi k/3))\sqrt{AQ+1}
+ \le S_k(A)-c_k,\quad
+ S_k(A)=\sum_{u\in(\Z/A\Z)^2}|\cos(2\pi L(u)/A-2\pi k/3)|,
+ \label{eq:necess}
+\end{equation}
+where $c_0=1$ and $c_1=c_2=1/2$ subtract precisely the zero label.
+We now give a closed formula for $S_k$, rather than a majorant.
+
+\section{Exact all-frequency formula}
+For $n$ prime to 6, put $\chi(n)=1$ if $n\equiv1\pmod3$ and
+$-1$ otherwise. For each divisor $b\mid A$ define the integer
+\[
+ B_b=A\chi(b)\prod_{p\mid A/b}\left(1-\frac{\chi(p)}p\right).
+\]
+\begin{lemma}
+For each residue $t\pmod A$, the number of pairs with $L(u)=t$ is
+$N_A(t)=\sum_{b\mid\gcd(A,t)}B_b$.
+Consequently, put
+\[f_0(M)=\csc(\pi/(2M)),\qquad f_1(M)=f_2(M)=\cos(\pi/(3M))\csc(\pi/(2M)).\]
+Then
+\begin{equation}
+ S_k(A)=\sum_{b\mid A}B_b f_k(A/b).\label{eq:exact}
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $j\pmod A$, let $g=\gcd(j,A)$ (including $g=A$ for $j=0$).
+The complete sum of $e^{2\pi i jL(u)/A}$ is
+$Ag\chi(A/g)$. Indeed reducing to modulus $A/g$ gives exactly
+$g^2$ lifts of each pair. There the frequency is a unit, and the
+two one-dimensional quadratic Gauss sums multiply to
+$(A/g)\chi(A/g)$ by the local diagonalization and CRT.
+This also handles $j=0$. Fourier inversion groups by $m=A/g$:
+\[
+ N_A(t)=\sum_{m\mid A}(A/m)\chi(m)c_m(t),
+ \qquad c_m(t)=\sum_{b\mid\gcd(m,t)} b\mu(m/b),
+\]
+where the second equality follows by inserting the coprimality
+indicator $\sum_{r\mid\gcd(j,m)}\mu(r)$ in the reduced-residue
+sum. Interchanging divisors gives precisely $B_b$.
+A unit multiplier in the quadratic form leaves the same counts.
+For $M$ odd and coprime to three,
+$\sum_{v=0}^{M-1}|\cos(2\pi v/M-2\pi k/3)|=f_k(M)$:
+modulo the period $\pi$, the angles can be rearranged as an
+arithmetic progression of step $\pi/M$ centered about zero
+inside $[-\pi/2,\pi/2)$. For $k=0$ the center is zero;
+for $k=1,2$ it is $\pm\pi/(3M)$ because the shifted angle grid
+has fractional offset $\pm1/3$. Summing the finite real geometric
+progression proves the formulas (also $M=1$).
+The claimed identity follows by summing $N_A(t)$ against
+the absolute cosine.
+\end{proof}
+\begin{theorem}
+Suppose $Q<A<5Q/2$ under the assumptions of Section 1. If both
+\[
+ (S_k(A)-c_k)^2<(AQ+1)
+ (A-\chi(A)\cos(2\pi k/3))^2,\qquad k=0,1,
+\]
+with $S_k$ given by \eqref{eq:exact}, every odd-order subgroup
+$H$ is cyclic, of order dividing $(q-1)/2$ or $(q+1)/2$.
+For each fixed $\eta>0$, this holds for all sufficiently large
+$A$ satisfying $1<A/Q\le\pi^2/4-\eta$, uniformly even if
+$p_{\min}(A)=5$ or the number of prime factors grows.
+\end{theorem}
+\begin{proof}
+Both sides of \eqref{eq:necess} are nonnegative, and $S_1=S_2$.
+The two strict inequalities exclude every order-three element in $K$.
+By the previous reduction $K=1$ and the cyclicity conclusion follows.
+
+To prove the uniform assertion, set
+$E(A)=\sum_{M\mid A}M^{-1}\prod_{p\mid M}(1+1/p)$.
+For $x=\pi/(2M)$, the estimates
+$\sin x\ge x-x^3/6$ and $\cos(2x/3)\ge1-2x^2/9$
+give $|f_k(M)-1/x|\le1/M$ for both $k$:
+$1/\sin x-1/x\le x/[6(1-x^2/6)]<x/3$ for $x\le\pi/2$,
+while the lower deviation is at most $2x/9$.
+Using $\sum_{b\mid A}B_b(A/b)=A^2$ (sum of the counts) gives
+\[
+ |S_k(A)-2A^2/\pi|\le A E(A),\quad
+ E(A)\le\prod_{p\mid A}\left(1+\frac{1+1/p}{p-1}\right)
+ \le\sqrt A.
+\]
+The last inequality follows factorwise for every $p\ge5$.
+Hence the normalized right side in \eqref{eq:necess}, divided
+by $A^2$, is at most $2/\pi+A^{-1/2}$, uniformly.
+The normalized left side approaches $\sqrt{Q/A}$ with uniform
+error $O(A^{-1})$ in this range, and
+$1/\sqrt{\pi^2/4-\eta}>2/\pi$.
+This yields the strict contradiction for all sufficiently large $A$.
+\end{proof}
+\section{Exact reproducibility and boundary}
+The Python standard-library verifier independently counts
+1,171,482 quadratic pairs and 4,670 histogram entries across
+21 moduli and two distinct unit twists. It verifies the
+finite criterion using rational outward bounds for $\pi$ (Machin
+and alternating arctangent) and sine/cosine Taylor sums.
+Across 2,715 eligible dimensions $d\le200000$, previous exact
+degree $m\in\{2,4,6,10\}$ Hermite criteria certify 2,587;
+the exact formula certifies 2,650, including all 2,587 and 63 new.
+The smallest new case is $(d,A,Q)=(8845,145,61)$;
+$(56021,371,151)$ has the largest newly certified ratio
+$371/151$. All counts concern conditional stabilizer constraints,
+not existence of a SIC in those dimensions.
+The proof and code require no assumption about the existence
+of an order-three kernel element. They do not resolve
+$A/Q\ge\pi^2/4$, the factor-three case, or global stabilizer cyclicity.
+The discrete triangle-inequality obstruction cannot beat its
+uniform limiting threshold without using additional phase
+information. The Gauss and Ramanujan identities are classical;
+the new application is their exact combination in this stabilizer bound.
+\begin{thebibliography}{9}
+\bibitem{hermite} X. Wang, Hermite majorants for non-dominant odd
+Clifford stabilizers of WH SIC fiducials, Dec. 26, 2026.
+\href{https://github.com/vexpaer/justsomepaper/commit/a69bb31f99c8ee234e56a0bba06b758b6b11dc54}{Fixed manuscript}.
+\bibitem{appleby} D. M. Appleby, Symmetric informationally complete--positive operator valued measures and the extended Clifford group,
+J. Math. Phys. 46 (2005), 052107.
+\bibitem{bos} L. Bos and S. Waldron, SICs and the elements of order three
+in the Clifford group, J. Phys. A 52 (2019), 105301.
+\bibitem{zhu} H. Zhu, SIC POVMs and Clifford groups in prime dimensions,
+J. Phys. A 43 (2010), 305305.
+\bibitem{dickson} L. E. Dickson, Linear Groups with an Exposition
+of the Galois Field Theory, 1901.
+\end{thebibliography}
+\end{document}

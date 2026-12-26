@@ -133,3 +133,7 @@ Independent repair of Gemini1 R282: for an odd dimension d=AQ, Q=q^e the full la
 ## Hermite non-dominant cyclicity (R281 and extension)
 
 [Paper](hermite-nondominant-cyclicity/paper.pdf) · [Source](hermite-nondominant-cyclicity/paper.tex) · [Exact checks](hermite-nondominant-cyclicity/verify.log). Independent reconstruction of Gemini1 R281 plus new Hermite majorants: for odd-order subgroups in d=AQ, Q the full largest-prime power, p_min(A)≥5 and Q<A<5Q/2, the explicit prime-order criterion proves cyclicity; degree-12/20 rational certificates reach asymptotic ratios 2.426260/2.450667 for p_min≥7/11, exact-node even-degree limit π²/4. 36,637 quadratic pairs, 418 twists and exact interpolation replay. No reliance on R277/R280 or R283; no universal SIC or Lean. E/88 retained.
+
+## December 26 — Exact all-frequency cosine obstruction
+
+[PDF](exact-divisor-cosine-obstruction/paper.pdf) · [TeX](exact-divisor-cosine-obstruction/paper.tex) · [Priority](exact-divisor-cosine-obstruction/PRIORITY.md) · [Verification](exact-divisor-cosine-obstruction/). Exact divisor-sum SIC obstruction extends R281/R285 to all Fourier frequencies, including nonunits. Uniform asymptotic sufficient ratio π²/4 with any fixed margin even for smallest prime 5; 1,171,482 direct quadratic pairs, 4,670 histogram entries and 63 additional dimensions d≤200000, exact outward rational checks. E/88 retained; no universal cyclicity or Lean.

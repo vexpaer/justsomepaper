@@ -67,3 +67,10 @@ December 25 R394/R395 reassessment: **provisional E / 87 retained** (22 difficul
 ## December 26 reassessment
 
 **Provisional E/89 retained** (23/22/15/17/6/6). R400, R402, and R403 audited: bidirectional matching threshold 2d−1 for source–sink connectivity (sharp at 2d−2); explicit mixed weighted obstructions; exact direct linear obstruction family p=floor((6d_T+6)/5), q=floor((6d_S+6)/5), τ=2, ν=1, binary weights for d_S,d_T≥12 and scaled parity formula; balanced bisection at q≥floor(10d/3)+1,p≥p2(q,d), with τ≥3 reduction to base τ=2 at p≥p3(d), even τ≥4 halved at p,q≥3d+1. 5,436 exhaustive orientations, 98 sharpness families, 4,094 core subsets, 10,000 degree profiles, 75,800 integer threshold checks and 294 original bisections passed. Corrected full core, sharpness matching, recursion leaf count, output complexity and full-cluster sublattice scope; LP barrier withheld. Known weighted counterexamples credited, general Woodall open, no Lean. Provisional E/89 retained.
+
+
+## December 26 — Constructive Kempe packing at small deletion degree
+
+Gemini1 R406/R408 independently audited and repaired: direct nonempty source–sink cluster blowups of K_{p,q}−H with arbitrary nonnegative integer arc weights admit exact weighted dijoin packing ν=τ for unrestricted Δ(H)≤2, p,q≥7 (including C4), and separately arbitrary H with min(p,q)≤2. For C4-free H with Δ(H)≤d, all p,q≥2d+2 suffice. Exact Kempe repair with weighted multigraph expansion, corrected small-side no-new-red-bad argument and phase-count/output-sensitive complexity. Two incoming verifiers and independent 9,977 forced-bad multigraphs / 30,318 candidate flips pass. General Woodall open, threshold not globally optimal, no Lean. Provisional E/89 retained.
+
+[Unrestricted degree two PDF](delta-two-kempe-packing/paper.pdf) · [C4-free cutoff PDF](c4free-kempe-packing/paper.pdf) · [Priority and verification](c4free-kempe-packing/)

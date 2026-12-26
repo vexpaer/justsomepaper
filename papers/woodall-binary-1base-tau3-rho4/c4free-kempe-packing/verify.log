@@ -1,0 +1,91 @@
+Suite 1 (Thm 1 end-to-end at p=q=2d+2, d=2..6): 80/80 PASS, claim1_viols=0
+Suite 2 (Tight |E_{A0,B0}|=2 stress at p=q=2d+2, d=2..6): 1250/1250 PASS, flips=1267, claim1_viols=0
+Suite 3 (Multi-color Phi(c) at p=q=2d+2, d=2..5, tau=3..5): 96/96 PASS, repairs=100, flips=100, claim1_viols=0
+Suite 4 (Threshold domination d=2..500): 499/499 PASS
+ALL_CHECKS_PASSED in 0.50s
+[
+  {
+    "d": 2,
+    "c4": true,
+    "generated": 994,
+    "flips": 2772,
+    "badCuts": 1008,
+    "pathChecks": 5430,
+    "pairs": 3299,
+    "tight": 618,
+    "fullColorings": 0,
+    "failed": 0
+  },
+  {
+    "d": 3,
+    "c4": true,
+    "generated": 998,
+    "flips": 2934,
+    "badCuts": 1005,
+    "pathChecks": 5758,
+    "pairs": 3791,
+    "tight": 588,
+    "fullColorings": 0,
+    "failed": 0
+  },
+  {
+    "d": 4,
+    "c4": true,
+    "generated": 999,
+    "flips": 3082,
+    "badCuts": 1000,
+    "pathChecks": 6149,
+    "pairs": 4476,
+    "tight": 583,
+    "fullColorings": 0,
+    "failed": 0
+  },
+  {
+    "d": 5,
+    "c4": true,
+    "generated": 1000,
+    "flips": 3182,
+    "badCuts": 1002,
+    "pathChecks": 6377,
+    "pairs": 4860,
+    "tight": 570,
+    "fullColorings": 0,
+    "failed": 0
+  },
+  {
+    "d": 6,
+    "c4": true,
+    "generated": 1000,
+    "flips": 3173,
+    "badCuts": 1001,
+    "pathChecks": 6473,
+    "pairs": 4895,
+    "tight": 575,
+    "fullColorings": 0,
+    "failed": 0
+  },
+  {
+    "d": 7,
+    "c4": true,
+    "generated": 1000,
+    "flips": 3216,
+    "badCuts": 1000,
+    "pathChecks": 6577,
+    "pairs": 5117,
+    "tight": 573,
+    "fullColorings": 0,
+    "failed": 0
+  },
+  {
+    "d": 2,
+    "c4": false,
+    "generated": 3986,
+    "flips": 11959,
+    "badCuts": 4004,
+    "pathChecks": 23244,
+    "pairs": 16391,
+    "tight": 2353,
+    "fullColorings": 0,
+    "failed": 0
+  }
+]

@@ -37,3 +37,12 @@ December 26 reassessment: **provisional A/74 retained**. Gemini2 R13 independent
 December 26 reassessment: **provisional A/74 retained** (20/20/11/12/7/4). Gemini2 R15: seven additional joint valuation exclusions for rank nine with arbitrary finite quinary height, 96 exact independent upper-bound certificates, worst 0.988310009. Reuses prior validated comparison; no general or global numerical bound claim. [Proof](three-layer-joint-valuation-masks/paper.tex).
 
 December 26 reassessment: Gemini2 R16 independently extended to all five masks, including the two incoming failed fifth-layer comparisons: at ternary height5, 7³|Q or 19|Q and 17²|Q or 19|Q. At height4 two further masks, height6 13²|Q or 19|Q. Rank exactly9, arbitrary finite v5≥2. All 80 exact affine-tail BigInt checks, repaired maxima 0.999982952 and 0.999816185. Existing comparison credited, no global numerical floor or full conjecture, no Lean; A/74 retained. [Proof](five-further-valuation-masks/paper.pdf).
+
+## December 26 — Rank-ten fourth-layer masks
+
+[PDF](rank-ten-fourth-layer-masks/paper.pdf) · [TeX](rank-ten-fourth-layer-masks/paper.tex) · [Priority](rank-ten-fourth-layer-masks/PRIORITY.md) · [Verification](rank-ten-fourth-layer-masks/). Gemini2 R17 independently repaired and strengthened: ω(Q)=10, v3=4, every finite v5≥2. 17 absent forces 7³·11²·13²|Q; v7=1 forces 11²·13²·17²|Q. Six exact masks, 48/48 independent comparisons; two incoming rank-nine masks redundant and omitted. No global period or full conjecture, A/74 retained; no Lean.
+
+
+## December 26 — Seventh ternary layer
+
+[PDF](seventh-ternary-layer-divisibility/paper.pdf) · [TeX](seventh-ternary-layer-divisibility/paper.tex) · [Priority](seventh-ternary-layer-divisibility/PRIORITY.md) · [Verification](seventh-ternary-layer-divisibility/). Gemini2 R17 exploratory branch independently extended to all 64 exact cases: rank nine, v3=7, arbitrary finite v5≥2 implies 11²|Q or 17|Q, maximum 0.954744246. Prior infinite-height comparison credited. No global lower bound or full Erdős–Selfridge resolution; A/74 retained, no Lean.

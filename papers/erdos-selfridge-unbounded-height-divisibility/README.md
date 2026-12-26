@@ -28,3 +28,7 @@ R6 independently reconstructed and strengthened: every hypothetical finite odd d
 Independent Gemini2 R7/R8 reconstruction: for an odd distinct cover with ω(Q)≤9, v3(Q)=4 or 5 forces 49|Q; if v3=4 and v5=2, 11² and 13² also divide Q (2,029,052,025|Q). Twenty exact BigInt branch certificates, no bound on other heights. Excludes unsupported v17 support compression and stronger v7≥3 claims; Fang's stronger global Q lower bound credited. No general Erdős–Selfridge solution or Lean. Provisional A/67 (difficulty and originality each +1).
 
 [PDF](fourth-fifth-ternary-joint-valuations/paper.pdf) · [TeX](fourth-fifth-ternary-joint-valuations/paper.tex) · [Scope and priority](fourth-fifth-ternary-joint-valuations/PRIORITY.md) · [Verification](fourth-fifth-ternary-joint-valuations/)
+
+## December 26 — Shifted prime support
+
+[PDF](shifted-prime-support-divisibility/paper.pdf) · [Source](shifted-prime-support-divisibility/paper.tex) · [Priority](shifted-prime-support-divisibility/PRIORITY.md) · [Exact checks](shifted-prime-support-divisibility/verification.log). Independent Gemini2 R9/R10 reconstruction: for ω(Q)≤9, v3=4 forces 17|Q; if v5=2 also 19·23|Q, and v3=5,v5=2 forces 17·19|Q. Shifted actual support comparison without assuming a fixed first-nine-prime support, 28 exact rational BigInt certificates, worst upper bound .996282323. Higher exponent 7³/17² remain unproved; no general resolution, no novelty for global numerical Q floor, no Lean. A/69 (difficulty +1 and originality +1).

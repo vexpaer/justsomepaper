@@ -1,0 +1,243 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,pdfauthor={Ximing Wang},pdftitle={Shifted-Support Divisibility at Rank Nine}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Shifted-Support Divisibility at the Fourth and Fifth Ternary Levels of Odd Distinct Coverings}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 26, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For an odd distinct covering with period $Q$ and at most nine distinct prime
+divisors, we prove $17\mid Q$ at $v_3(Q)=4$, and
+$17\cdot19\cdot23\mid Q$ when in addition $v_5(Q)=2$.
+At $v_3(Q)=5$ and $v_5(Q)=2$ we prove $17\cdot19\mid Q$.
+The proofs compare shifted candidate prime supports by monotone coupling and
+certify finite-height nonuniform ternary branch losses by exact rational
+arithmetic, without a numerical bound on $Q$ or any conjectural prime support.
+\end{abstract}
+\begin{theorem}
+Let $\{a_d\bmod d\}$ be a finite cover of $\mathbb Z$ by distinct odd
+moduli $d>1$, let $Q=\operatorname{lcm}(d)$, and assume $r=\omega(Q)\le9$.
+Then
+\begin{enumerate}
+\item $v_3(Q)=4\Longrightarrow 17\mid Q$.
+\item $v_3(Q)=4,\ v_5(Q)=2\Longrightarrow17\cdot19\cdot23\mid Q$.
+\item $v_3(Q)=5,\ v_5(Q)=2\Longrightarrow17\cdot19\mid Q$.
+\end{enumerate}
+\end{theorem}
+Together with the earlier rank-conditioned restrictions
+\cite{earlier,rankbounds,rank9,rankjoint}, the second assertion gives
+$3^45^27^211^213^2\cdot17\cdot19\cdot23=15{,}073{,}827{,}493{,}725\mid Q$,
+and the third gives
+$3^55^27^2\cdot11\cdot13\cdot17\cdot19=13{,}749{,}310{,}575\mid Q$.
+The remaining rank-nine cases and the general problem are open.
+\section{General-height ternary branch comparison}
+The comparison below extends the earlier depth-three computation
+\cite{rank9}, following the distortion method of \cite{bbmst,dai,fang}.
+Write $h=v_3(Q)\in\{4,5\}$. Complete the pure ternary classes
+of moduli $3,9,\ldots,3^h$ to disjoint classes: a finer class which
+overlaps a preceding coarser class is contained in it, so moving it
+to an unused cylinder or inserting an absent class preserves coverage.
+The free depth-$h$ leaves after these disjoint removals number
+$L_h=(3^h+1)/2$. They occupy two surviving depth-one branches.
+At each depth $d=2,\ldots,h$, a disjoint removed cylinder removes
+$3^{h-d}$ leaves from one of these two branches. Thus up to exchange
+the surviving branch sizes $(l_0,l_1)$ are
+\[
+\begin{array}{c|l}
+h=4 &(14,27),(15,26),(17,24),(18,23)\\
+h=5 &(41,81),(42,80),(44,78),(45,77),\\
+& (50,72),(51,71),(53,69),(54,68).
+\end{array}
+\]
+These lists follow by subtracting every subset of
+$3^{h-2},\ldots,1$ from $3^{h-1}$ and sorting the two branches;
+the arrangement of cylinders within a branch is immaterial.
+
+Choose branch masses $m_0,m_1=1-m_0$, with uniform leaf weights
+within each branch. For depth $d$ the mass of any one cylinder
+in branch $b$ is bounded by
+\[
+u_{b,d}=\min\{m_b,\ m_b3^{h-d}/l_b\}.
+\]
+In particular $u_{b,1}=m_b$. This is a conservative capacity bound
+even if a cylinder has fewer than $3^{h-d}$ surviving leaves.
+
+For the sequence of primes following 3 write
+$p_i$ for the prime, $a_i$ for its exponent, $1\le c_i\le p_i$
+for a rational density cap, and put
+\[
+\sigma_i=\sum_{e=1}^{a_i}p_i^{-e},\quad
+f_i(z)=(1-c_i+c_iz)_+,\quad
+\Pr(T_i\ge e)=c_i p_i^{-e}\ (1\le e\le a_i),\quad
+U_i=\prod_{j<i}(1+T_j)
+\]
+with independent $T_j$, zero tail beyond a finite height, and
+$\sigma_i=1/(p_i-1)$ at infinite height. The joint branch comparison
+of \cite{rank9} is unchanged for any finite $h$:
+\begin{align}\label{bound}
+L_i&=\max_{A\in\{0,1\}^h}{\bf E}
+\max_{D\in\{0,1\}^h}
+\sum_b\int_0^{m_b} f_i(\sigma_i Z_b(v))\,dv,\nonumber\\
+Z_b(v)&=U_i+\sum_{d=1}^h
+(\mathbf1_{A_d=b}+(U_i-1)\mathbf1_{D_d=b})\mathbf1_{v\le u_{b,d}}.
+\end{align}
+For completeness, on each earlier prefix the distortion measure's
+conditional density in $p_i$ can be chosen at most $c_i$;
+a uniform bad fraction $\alpha$ then costs only $f_i(\alpha)$.
+Any earlier prime cylinder of depth $e$ has conditional mass at
+most $c_j p_j^{-e}$. Convex increasing functions of nonnegative
+weighted indicator sums have expectation maximized under such
+bounds by nesting the indicators according to decreasing caps.
+This follows by the rearrangement of convex increments and applies
+successively backwards in the earlier nonternary coordinates.
+The resulting geometric counts multiply to $U_i$. For ternary
+depth zero the number of available exponent vectors is bounded by
+$U_i$ in both branches. At each positive ternary depth the
+zero-nonternary exponent vector has total $p_i$-weight at most
+$\sigma_i$; its allocation between branches is fixed before the
+comparison variables are sampled. All other vectors weigh at most
+$\sigma_i(U_i-1)$ and may be allocated adversarially after sampling.
+Within each branch, convex comparison again nests the ternary
+cylinders using the bounds $u_{b,d}$. Convexity makes the endpoint
+assignments maximize the loss, yielding $A$ outside and $D$ inside
+the expectation in \eqref{bound}. The distortion measure gives zero
+mass to the completed pure ternary classes. The union bound therefore
+excludes coverage if $\sum_i L_i<1$.
+
+
+\section{Shifted supports}
+Increasing heights or decreasing primes increases the loss bound
+(monotone coupling of the geometric tails, and monotonicity of
+the integrand in $U_i$ and $\sigma_i$).
+Earlier rank-conditioned restrictions ensure $3,5,7,11,13\mid Q$ when
+$r\le9$. Let $P_{17}$ be the first nine odd primes with $17$ omitted;
+similarly for $P_{19}$ and $P_{23}$. In full, these are
+\[
+\begin{array}{c|l}
+P_{17}&3,5,7,11,13,19,23,29,31\\
+P_{19}&3,5,7,11,13,17,23,29,31\\
+P_{23}&3,5,7,11,13,17,19,29,31 .
+\end{array}
+\]
+If a prime $s\in\{17,19,23\}$ does not divide $Q$, then the sorted
+actual support is componentwise at least the corresponding prefix of $P_s$.
+Complete the list to nine coordinates, if needed, by adding dummy infinite
+height prime coordinates for this comparison. The bounded nonternary
+exponent in our profiles is always at the already-forced prime $5$.
+Fix caps by coordinate as in the next section. Replacing actual primes
+by the reference vector can only increase the bound. No replacement is
+asserted to preserve the original residues or the exponents of primes not
+forced into the support. This argument works directly for $r\le9$; the
+reported rank-nine theorem of Schroeder \cite{schroeder} is relevant context
+but not needed for the shift inequality.
+
+Specifically, to prove item 1 use $h=4$ and $P_{17}$ with all nonternary
+exponents infinite. To prove item 2 apply $P_{19}$ and $P_{23}$
+with $h=4,v_5=2$; item 1 already gives $17\mid Q$.
+For item 3 apply $P_{17}$ and $P_{19}$ with $h=5,v_5=2$.
+Each test is separate and does not require the missing prime to have
+been included in another comparison. For caps $c_i$ satisfying
+$1\le c_i\le$ the compressed prime, validity at the larger actual prime
+follows automatically. Because a cover would have loss at least one,
+strictly smaller rational upper bounds refute all five profiles.
+
+\section{Exact certificates}
+For every height-four profile use caps
+\[
+(11/8,3/2,13/8,3/2,13/8,29/16,35/16,37/16)
+\]
+on the eight nonternary coordinates in the displayed order.
+For the four branch pairs in Section 1 choose initial branch
+masses $3/8,41/100,9/20,9/20$, respectively.
+For height five use caps
+\[
+(23/16,49/32,13/8,53/32,59/32,17/8,35/16,73/32)
+\]
+and first-branch mass $3/8$ for the first four pairs, and $l_0/122$
+for the last four.
+We retain states $U_i<64$. Their exact probabilities
+$w_i(u)=\Pr(U_i=u)$ follow by convolution from $w_1(1)=1$,
+using adjacent differences of the given tail probabilities for $T_i$.
+Omitted product states cannot re-enter. Their mass and first moment
+are exactly $p_t=1-\sum_{u<64}w_i(u)$ and
+$m_t=\prod_{j<i}(1+c_j\sigma_j)-\sum_{u<64}u w_i(u)$.
+At $U_i\ge64$ all positive parts are affine for the stated
+profiles, since $64c_i\sigma_i\ge c_i-1$. Writing
+$M_d=\max_bu_{b,d}$, $s=1+\sum M_d$, and
+$k_A=\sum_d(u_{A_d,d}-M_d)$, the omitted contribution for a fixed $A$
+is exactly
+\[
+(1-c_i)p_t+c_i\sigma_i(sm_t+k_Ap_t).
+\]
+For finite states enumerate $D$, using the intervals of length
+$u_{b,d}-u_{b,d+1}$ (with $u_{b,h+1}=0$).
+The verifier adds the exact tail before taking the maximum over $A$;
+all arithmetic in certificates uses arbitrary-precision integers.
+
+
+Every table entry is an outward upper bound for the loss in units
+of $10^{-9}$. For the first column all nonternary heights are infinite;
+the next two columns and both height-five columns use $v_5=2$ and
+all remaining heights infinite.
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+$h=4$ & $P_{17}$ & $P_{19}$ & $P_{23}$\\\midrule
+14+27&989151652&961535769&996282323\\
+15+26&972542837&944936003&979978111\\
+17+24&940333874&914999823&949133250\\
+18+23&925997626&904375525&937143080\\\bottomrule
+\end{tabular}
+
+\begin{tabular}{lrr}\toprule
+$h=5$ & $P_{17}$ & $P_{19}$\\\midrule
+41+81&946901280&975374948\\
+42+80&947002846&975951081\\
+44+78&951502239&980578536\\
+45+77&955097674&984242362\\
+50+72&933394318&961737540\\
+51+71&927576435&955738259\\
+53+69&915940670&943739697\\
+54+68&910122787&937740416\\\bottomrule
+\end{tabular}
+\end{center}
+All 28 rational certificates have loss strictly below one. This
+proves the theorem.
+\section{Scope and priority}
+The underlying distortion approach is due to
+\cite{bbmst,dai,fang}, and the branch comparison and the low-prime
+restrictions used here are stated in \cite{earlier,rankbounds,rank9,rankjoint}.
+These shifted-support exclusions make exact divisibility statements
+without a ceiling on $Q$. They do not claim improvement on the prior
+global floor $Q>10^{15}$ of Fang \cite{fang}, a full rank-nine exclusion,
+or first resolution of the general Erd\H{o}s--Selfridge problem.
+The related public companion of Schroeder presents the rank lower bound
+without fixing the actual support. Searches of the project and public 
+related works did not locate these particular shifted valuation implications;
+priority is provisional, not exhaustive. The results originated in
+Gemini2 Rounds 9--10 research drafts; the certificates have been
+independently reconstructed with the pure ternary comparison,
+without relying on the draft's joint $(3,5)$ lemma, archived verifier
+hash checks, or earlier unadmitted higher exponents. In particular
+$v_7\ge3$ and $v_{17}\ge2$ are not established here. No Lean verification
+is claimed.
+\begin{thebibliography}{9}
+\bibitem{bbmst} P. Balister, B. Bollob\'as, R. Morris, J. Sahasrabudhe,
+and M. Tiba, On the Erd\H{o}s covering problem: the density of the uncovered set,
+Invent. Math. 228 (2022), 377--414.
+\bibitem{dai} X. Dai et al., On the moduli of distinct covering systems,
+arXiv:2611.15110 (2026).
+\bibitem{fang} C. Fang, The least common multiple of an odd distinct covering exceeds
+$10^{15}$, Hexagon 2612.01077v1 (2026), \url{https://hexagonmath.org/2612.01077v1}.
+\bibitem{schroeder} M. Schroeder, Nine prime divisors in odd distinct coverings,
+v1.0.1 (2026), \url{https://doi.org/10.5281/zenodo.22759614}.
+\bibitem{earlier} X. Wang, Unbounded-height small-prime divisibility constraints
+for odd distinct coverings, justsomepaper (2026), commit 0e217c4b.
+\bibitem{rankbounds} X. Wang, Forced Small Primes and Joint Valuation Constraints
+in Odd Distinct Covering Systems, justsomepaper (2026), commit 45970ab9.
+\bibitem{rank9} X. Wang, A Fourth Ternary Level at Rank Nine and Joint Prime-Power
+Obstructions at Rank Ten for Odd Distinct Coverings, justsomepaper (2026), commit 2067af1b.
+\bibitem{rankjoint} X. Wang, Joint Prime-Power Divisibility at the Fourth and Fifth Ternary Levels of Odd Distinct Coverings, justsomepaper (2026), commit f7b9a6b.
+\end{thebibliography}
+\end{document}

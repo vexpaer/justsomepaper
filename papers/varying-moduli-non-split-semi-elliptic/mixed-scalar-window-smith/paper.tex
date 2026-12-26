@@ -1,0 +1,195 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.65in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang},pdftitle={Mixed-scalar sliding-window Smith forms}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Mixed-Scalar Sliding-Window Smith Forms:\\Exact Local Splitting in Arbitrary Axis Order}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 26, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We remove the common scalar-square assumption in the earlier exact
+sliding-window Smith theorem. For commuting integral operators with
+arbitrary nonzero integral scalar squares, the residual has precisely
+the Smith form of its diagonal blocks, without an ordering assumption
+on the scalars. In fact a more general lower-triangular inverse
+matrix has the same Smith forms of all inverse powers as its diagonal
+blocks. The proof combines an explicit prime-local similarity splitting
+by valuations with a parity cancellation inside each equal-valuation
+block. It yields exact heterogeneous primary counting polynomials,
+including mixed primes, for signed tensor axes. This is a finite
+matrix theorem in the fixed-depth Tate-grid model, not a numerical
+transcendence theorem.
+\end{abstract}
+\small
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\section{A triangular matrix-power theorem}
+Let $X_0,\ldots,X_{m-1}$ be mutually commuting integral matrices of
+order $N$, with $X_i^2=s_iI_N$ for arbitrary nonzero integers $s_i$.
+Let $B$ be a strictly block-lower-triangular integral matrix of
+$m$ by $m$ blocks of size $N$, each block commuting with every
+$X_i$ (the blocks need not commute with one another). Define
+\[
+ A=\operatorname{diag}(-X_i^{-1})+B,\qquad L=\prod_i X_i .
+\]
+The inverse $A^{-1}$ is integral: factor out its diagonal and
+invert the resulting unit lower-triangular matrix by a finite
+nilpotent series.
+\begin{theorem}[Mixed-scalar inverse powers]
+For every $r\ge1$ and every integral matrix $Y$ of order $N$
+commuting with all $X_i$ and all blocks of $B$,
+\[
+ (I_m\otimes Y)A^{-r}\ \sim_{\mathbb Z}\ 
+ \operatorname{diag}_{i}((-1)^r YX_i^r).
+\]
+In particular this holds for $Y=L$ and $Y=I_N$.
+\end{theorem}
+\begin{proof}
+Fix a prime $p$ and work over the localization $\mathbb Z_{(p)}$.
+Write $a_i=v_p(s_i)$, $s_i=p^{a_i}u_i$ with $u_i$ a unit.
+If $a_i\ne a_j$, the inverse of the diagonal gap is
+\[
+ ((-X_i^{-1})-(-X_j^{-1}))^{-1}
+ =\frac{s_iX_j+s_jX_i}{s_i-s_j}.
+\]
+The denominator has valuation $\min(a_i,a_j)$, and the numerator
+is divisible by the same prime power entrywise, so this gap
+inverse is integral in $\mathbb Z_{(p)}$. This inverse
+operator commutes with the $X_h$ and the blocks of $B$.
+In increasing subdiagonal distance $i-j$, whenever $a_i\ne a_j$,
+conjugate the current matrix by $I+E_{ij}\otimes C$ with
+$C$ the negative gap inverse times the current $(i,j)$ block.
+Indeed the new $(i,j)$ block is the old block plus
+$(-X_i^{-1})C-C(-X_j^{-1})$, hence vanishes. The other changed
+strictly lower blocks are at larger distances and are sums of
+products of integral operators. Because the lower part is
+triangular, the quadratic elementary-conjugation term is zero.
+The diagonal remains unchanged; all strict lower blocks remain
+integral and commute with every $X_h$ and $Y$.
+Thus a product of unimodular integral similarities over
+$\mathbb Z_{(p)}$, commuting with $I\otimes Y$, splits $A$ by equal
+valuation classes after a simultaneous row and column permutation.
+
+Write $A'$ for the split matrix, retaining the original indices
+in each class. Consider one class of common valuation $a$.
+Each term of $(A'^r)_{ij}$ uses $t$ strictly lower steps and
+$r-t$ diagonal steps distributed over at most $t+1$ distinct
+vertices. If $k_h$ counts its diagonal steps at vertex $h$,
+then $\sum_h k_h=r-t$. Commuting the $X$ factors past the
+integral strict lower operators, the term is an integral
+operator times a prime-unit scalar and
+\[
+ p^{-a q}\prod_{h:k_h\ \mathrm{odd}}X_h,
+ \qquad q=\sum_h\lceil k_h/2\rceil\le\lfloor(r+1)/2\rfloor .
+\]
+For $r=2v$, left multiplication by $X_i^r=s_i^vI$
+cancels the denominator. For $r=2v+1$, the case $q\le v$
+is immediate. If $q=v+1$, equality in the bound forces all
+$t+1$ vertices to have a positive odd number of diagonal
+steps, including the endpoint $i$. Thus the additional outside
+factor $X_i$ multiplies the numerator's $X_i$ to
+$s_i=p^a u_i$ and cancels the last denominator. This proves
+that $Q=\operatorname{diag}((-1)^rX_i^r)A'^r$ is integral
+over $\mathbb Z_{(p)}$. Its diagonal blocks are identities,
+so its inverse is integral there as well.
+Since $Q$ commutes with $I\otimes Y$,
+$Q(I\otimes Y)A'^{-r}=\operatorname{diag}((-1)^rYX_i^r)$.
+The conclusion follows over every $\mathbb Z_{(p)}$.
+Both compared matrices are integral; equality of all local
+Smith lists (and rational ranks, also immediate from invertibility
+of $A$) implies equality of their integer Smith forms, even
+when $Y$ is singular.
+\end{proof}
+\section{Application to the sliding-window product}
+Let $b=m+r$, $N_j=\sum_{i=j}^{j+r-1}E_{i,i+1}$, and
+\[
+ M=\prod_{j=0}^{m-1}(I_b\otimes X_j+N_j\otimes I_N)
+\]
+in increasing order. The polynomial corner lemma of
+\cite{window} gives $M\sim I_{rN}\oplus K$ with
+$(K^{-1})_{ij}=(M^{-1})_{i,r+j}$.
+Put $A$ as above with $B_{i,i-1}=I_N$ and all other blocks zero.
+Then
+\[
+ K^{-1}=(I_m\otimes L^{-1})A^r.
+\]
+To see the identity, for $i\ge j$ let $\delta=i-j$.
+An inverse path must advance exactly $r-\delta$ edges, and
+its advancing windows have indices in $[j,i]$ (their endpoints
+are ordered decreasingly). Conversely every weak composition
+$(k_j,\ldots,k_i)$ of $r-\delta$ gives a valid path:
+when advancing in window $h$, the running index starts at least
+$i\ge h$ and ends at most $r+j\le r+h$.
+Such a path contributes the common $L^{-1}$ times
+$(-1)^{r-\delta}\prod_h X_h^{-k_h}$.
+The $(i,j)$ block of $A^r$ has precisely this expansion:
+$\delta$ subdiagonal steps and the remaining steps at the
+visited vertices. For negative $r-\delta$ both sides vanish;
+for $i<j$ they vanish by the corner lemma and lower triangularity.
+Apply the theorem with $Y=L$.
+\begin{corollary}[Arbitrary axis order]
+\[
+ M\sim_{\mathbb Z} I_{rN}\oplus
+ \bigoplus_{i=0}^{m-1}(-1)^r L X_i^r .
+\]
+The scalars need not be powers of the same prime, ordered by
+divisibility, or simultaneously ordered at different primes.
+\end{corollary}
+For independent tensor axes $C_i$ of orders $d_i$, with
+$C_i^2=s_iI$, set $X_i=I\otimes C_i\otimes I$ and $N=\prod_i d_i$.
+If the $C_i$ are signed with zero diagonal, the original $M$ is
+signed by the disjoint-support argument of \cite{window}.
+For each prime $p$, put $a_i=v_p(s_i)$ and let
+$F_i(z)$ count the Smith valuations of $C_i$ at $p$, including
+zeros. The exact $p$-primary counting polynomial of $M$ is
+\[
+ rN+
+ \begin{cases}
+ \displaystyle\sum_i z^{ra_i/2}\prod_jF_j(z),&r\ \text{even},\\
+ \displaystyle\sum_i d_i z^{(r+1)a_i/2}\prod_{j\ne i}F_j(z),
+ &r\ \text{odd}.
+ \end{cases}
+\]
+This follows by tensoring the integral Smith equivalences for
+each diagonal block, and summing over those blocks; no ordinary
+Smith multiplicativity for products is used. Each component is
+symmetric around $(\sum_j a_j+r a_i)/2$, but the complete mixture
+need not have a common reflection center. The $rN$ units are
+guaranteed, not necessarily all $p$-local zero exponents.
+The usual primewise sorting recovers the integer invariant factors;
+we do not prescribe arbitrary couplings across primes.
+The common-scalar result of \cite{previous} is recovered exactly.
+For a concrete mixed-prime example take $C_0=\left(\begin{smallmatrix}0&H\\H&0\end{smallmatrix}\right)$
+with $H=\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$,
+and $C_1=\left(\begin{smallmatrix}0&1&1&1\\-1&0&1&-1\\-1&-1&0&1\\-1&1&-1&0\end{smallmatrix}\right)$.
+Their scalar squares are respectively $2I_4$ and $-3I_4$;
+both have two unit and two nonunit factors at their respective primes.
+For $m=r=2$ the signed $64$ by $64$ matrix has
+$40$ unit factors, $16$ factors $6$, and $8$ factors $36$.
+This concrete spectrum uses both incompatible scalar signs and distinct primes.
+\section*{Scope and independent replay}
+The verifier directly constructs the original window matrices,
+computes their integral corner and compares it with the
+bidiagonal inverse-power identity. It verifies exact localized
+gap eliminations, integral similarities and the unit-diagonal
+parity transform, with arbitrary strict lower centralizer blocks
+and mixed signs. Independent modular Smith elimination and full
+integer Smith computations test the displayed equivalences; the
+tensor counting formula is separately compared with valuations of
+the actual matrices. The prior grounded-cycle replay permits
+these signed presentations on the same fixed-depth Tate grids;
+no new entropy inequality, arbitrary joint correlations, or
+numerical Schanuel result is claimed. The exact replay covers 116 operator cases, 613 local gap eliminations,
+216 local equivalences, 68 actual windows, 108 full integer Smith forms,
+8,946 local pivots, 18 mixed signed modular spectra and 40 additional
+singular or invertible multiplier Smith tests. AI-assisted proof and checks;
+no Lean formalization yet.
+\begin{thebibliography}{9}\small
+\bibitem{window} X. Wang, \emph{Arbitrary primary ranks and prescribed Smith laws on fixed-depth Tate grids}, 2026,
+\href{https://github.com/vexpaer/justsomepaper/tree/6afdf336aa8a722cc4d012c3a638f8caca04aeb3/papers/varying-moduli-non-split-semi-elliptic/arbitrary-primary-smith-laws}{fixed repository source}.
+\bibitem{previous} X. Wang, \emph{Exact finite Smith spectra of sliding-window signed products}, 2026,
+\href{https://github.com/vexpaer/justsomepaper/tree/347fe98b3621b2019abcb1309ab85ae22f46ee4a/papers/varying-moduli-non-split-semi-elliptic/exact-sliding-window-smith-spectra}{fixed repository source}.
+\end{thebibliography}
+\end{document}

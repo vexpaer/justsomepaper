@@ -1,0 +1,3 @@
+{'cases': 116, 'full integer Smith': 108, 'gap eliminations': 613, 'local equivalences': 216, 'local pivots': 8946, 'local spectra': 216, 'actual window corners': 68, 'actual signed matrices': 9, 'window modular spectra': 18, 'convolutions': 18, 'arbitrary Y Smith': 40}
+PASS mixed scalars, prime-local gap elimination, arbitrary centralizer lower blocks, original window corner, exact Smith spectra and convolution
+PASS actual signed 64x64 integer Smith: 40 units; 16 factors 6; 8 factors 36

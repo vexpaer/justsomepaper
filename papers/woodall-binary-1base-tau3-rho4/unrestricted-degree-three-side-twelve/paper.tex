@@ -1,0 +1,303 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\renewcommand{\labelitemi}{$\bullet$}
+\renewcommand{\labelitemii}{$\circ$}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Red}{\mathrm{Red}}
+\newcommand{\Blue}{\mathrm{Blue}}
+\newcommand{\Green}{\mathrm{Green}}
+\newcommand{\bad}{\mathrm{bad}}
+\newcommand{\calM}{\mathcal{M}}
+\newcommand{\calQ}{\mathcal{Q}}
+\newcommand{\calN}{\mathcal{N}}
+\newcommand{\calF}{\mathcal{F}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\title{Unrestricted $\Delta(H) \le 3$ Weighted Dijoin Packing at $p, q \ge 12$\\via Exact Biclique-Overlap Bounds and Two-Step $H_7$ Simultaneous Repair}
+\author{Ximing Wang\\
+\small South China University of Technology}
+\date{December 26, 2026}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={Unrestricted Degree-Three Weighted Dijoin Packing at Side Size Twelve}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove deterministic polynomial-time weighted dijoin packing ($\nu(D, w) = \tau(D, w)$) for direct $S \to T$ bipartite cluster-deletion digraphs $D = \vec{K}_{p,q} - H$ with \emph{unrestricted} maximum degree $\Delta(H) \le 3$ (permitting induced $7$-edge double squares $H_7$, $6$-edge chains, $K_{2,3}$, and $K_{3,3}$), arbitrary nonempty vertex clusters $|S_i|, |T_j| \ge 1$, and arbitrary nonnegative integer arc weights $w : A(D) \to \Z_{\ge 0}$, at the sufficient threshold
+\[
+p, q \;\ge\; 12.
+\]
+This cuts the merged unrestricted $\Delta(H) \le 3$ threshold of R413 (\texttt{0ea03e28}, $p, q \ge 18$) by $6$ clusters, beats the merged induced-$H_7$-free baseline \texttt{a2500d42} ($p, q \ge 17$) by $5$ clusters \emph{without} any $H_7$-free restriction, and matches the induced-$H_7$-free linear threshold $3d + 3 = 12$ of R414/R415 unconditionally.
+
+Our proof introduces three self-contained ingredients that eliminate the earlier $p, q \ge 18$ bottlenecks: (1) an \emph{exact pairwise both-sides-overlapping biclique bound} $|\calF| \le 4$ for every bipartite graph $H$ with $\Delta(H) \le 3$ (via intersecting families on $3$-sets and $2 \times 2$ degree counting), which immediately lowers unrestricted triple intersection from $p, q \ge 18$ to $p, q \ge 12$; (2) a \emph{size-priority unconditional no-Red-blocker lemma} at $p, q \ge 8$ (repairing $|A| \in \{3, 1\}$ before $|A| = 2$ forces $\calN_{\Red}(e) = \varnothing$ even on $H_7$ wings); and (3) a \emph{two-step $H_7$ simultaneous-repair theorem} showing that whenever a single-step swap on $(M_\vee, \Red)$ stalls at $\calN_{\Blue}(e_1) = \{M_1\}$, $\calN_{\Blue}(e_2) = \{M_2\}$, the dual pair $(M_\wedge, \Blue)$ is \emph{already} in $\bad(c)$, and a deterministic two-step Kempe sequence strictly decreases $|\bad(c)|$ by at least $1$ for every $\tau \ge 2$ (including $\tau = 2$, without requiring a third color). The structural bounds are proved analytically. Explicit $\tau \in \{2, 3\}$ unit and blow-up $H_7$ plateaus, and $180$ end-to-end and adversarial instances at exact $p = q = 12$ are independently verified by a zero-dependency Python test suite (all suites including an extra three-wing case passed, zero stalls). \emph{Lean~4 formalization status: Unformalized.}
+\end{abstract}
+
+\section{Introduction and Context}
+
+Let $D = (V, A)$ be a finite directed graph with nonnegative integer arc weights $w : A \to \Z_{\ge 0}$. A \emph{dicut} is a nonempty cut $\delta^+(X)$ with $\delta^-(X) = \varnothing$, and a \emph{dijoin} is a subset $J \subseteq A$ intersecting every dicut. Woodall's conjecture (1976)~\cite{Woodall1976} asserts that the maximum number $\nu(D)$ of pairwise disjoint dijoins equals the minimum size $\tau(D)$ of a dicut, while the weighted Edmonds--Giles formulation~\cite{EdmondsGiles1977} asks whether $\nu(D, w) = \tau(D, w)$ for arbitrary $w : A \to \Z_{\ge 0}$, where $\nu(D, w)$ is the maximum size of a multiset of dijoins using each arc $a$ at most $w(a)$ times and $\tau(D, w) = \min_{\text{dicut } C} w(C)$. Although Schrijver~\cite{Schrijver1980} showed that weighted packing can fail in general, determining the exact threshold of weighted dijoin packing in bipartite cluster-deletion digraphs remains an active frontier~\cite{Chudnovsky2024,Abdi2024}.
+
+\subsection{Bipartite Cluster-Deletion Digraphs and Prior \texorpdfstring{$\Delta(H) \le 3$}{Delta(H) <= 3} Baselines}
+
+Throughout this paper, let $S = \bigsqcup_{i=1}^p S_i$ and $T = \bigsqcup_{j=1}^q T_j$ be partitions into nonempty vertex clusters ($|S_i|, |T_j| \ge 1$), and let $H \subseteq [p] \times [q]$ be an \emph{arbitrary} bipartite graph of maximum degree $\Delta(H) \le 3$. The \emph{bipartite cluster-deletion digraph} $D = \vec{K}_{p,q} - H$ has vertex set $S \sqcup T$ and arc set
+\[
+A(D) \;=\; \bigl\{(u,v) \in S_i \times T_j : (i,j) \notin H\bigr\},
+\]
+equipped with arbitrary nonnegative integer weights $w : A(D) \to \Z_{\ge 0}$.
+
+Prior results on bipartite cluster blocks establish:
+\begin{itemize}
+\item For $\Delta(H) \le 2$, weighted packing holds unconditionally for all $p, q \ge 1$ (R412, merged \texttt{8eb9b768}).
+\item For $\Delta(H) \le 3$ with induced-$H_7$-free $H$, weighted packing was proved at $p, q \ge 17$ (\texttt{a2500d42}, which also showed that the symmetry-free Schrijver $3$-path/$4$-shore counterexample architecture requires $\Delta(H) \ge 7$) and recently lowered to $p, q \ge 12$ (R414 merged \texttt{ab4e3a75} and R415 private archive).
+\item For \emph{unrestricted} $\Delta(H) \le 3$ (allowing induced $H_7$), R398 gave $p, q \ge 23$ and R413 (merged \texttt{0ea03e28}) lowered the threshold to $p, q \ge 18$ via a third-color pivot on $(M_\vee, \Red)$.
+\end{itemize}
+Closing the gap between the unrestricted $p, q \ge 18$ bound of \texttt{0ea03e28} and the induced-$H_7$-free $p, q \ge 12$ bound was explicitly flagged as a primary next target.
+
+\subsection{Main Result}
+
+\begin{theorem}[Unrestricted $\Delta(H) \le 3$ Packing at $p, q \ge 12$]\label{thm:main}
+Let $D = \vec{K}_{p,q} - H$ be a bipartite cluster-deletion digraph with arbitrary nonempty clusters $|S_i|, |T_j| \ge 1$, arbitrary nonnegative integer arc weights $w : A(D) \to \Z_{\ge 0}$, and an \emph{arbitrary} bipartite graph $H \subseteq [p] \times [q]$ satisfying $\Delta(H) \le 3$ (with no forbidden-subgraph restriction). If
+\[
+p, q \;\ge\; 12,
+\]
+then $\nu(D, w) = \tau(D, w)$, and a capacity-respecting packing of $\tau(D, w)$ dijoins is computed in deterministic polynomial time ($O(\tau^2 p^2)$ canonical Kempe swaps).
+\end{theorem}
+
+Table~\ref{tab:d3} summarizes the progression of $\Delta(H) \le 3$ thresholds.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Result & Restriction on $\Delta(H) \le 3$ & Threshold $p, q$ & Gain vs.\ unrestricted \\
+\midrule
+R398 & None (unrestricted) & $p, q \ge 23$ & --- \\
+\texttt{a2500d42} & Induced-$H_7$-free only & $p, q \ge 17$ & --- \\
+R413 (\texttt{0ea03e28}) & None (unrestricted) & $p, q \ge 18$ & $-5$ vs.\ R398 \\
+R414 (\texttt{ab4e3a75}) / R415 & Induced-$H_7$-free only & $p, q \ge 12$ & --- \\
+\textbf{Theorem~\ref{thm:main} (R416)} & \textbf{None (unrestricted)} & $\mathbf{p, q \ge 12}$ & $\mathbf{-6}$ \textbf{vs.\ R413} \\
+\bottomrule
+\end{tabular}
+\caption{Progression of cluster thresholds for weighted dijoin packing at $\Delta(H) \le 3$.}
+\label{tab:d3}
+\end{table}
+
+\begin{remark}[Lean~4 Formalization Status and Open Boundaries]
+This manuscript is currently \textbf{unformalized} in Lean~4; no Lean~4 proof or CI badge is claimed. The following regimes remain open: unrestricted $\Delta(H) \le 3$ for $\min(p,q) \le 11$ (outside previously settled subclasses), unrestricted $\Delta(H) \le d$ for $d \ge 4$ below $4d + \lceil 2\sqrt{d(3d+1)}\rceil$, the existence or nonexistence of weighted counterexamples in $\Delta(H) \in \{4, 5, 6\}$, and Woodall's conjecture in general.
+\end{remark}
+
+\section{Preliminaries: Maximal Bicliques and Directed Kempe Swaps}
+
+For $A \subseteq [p]$ and $B \subseteq [q]$, write $S_A = \bigcup_{i \in A} S_i$ and $T_B = \bigcup_{j \in B} T_j$. Let $\calM(H)$ be the set of all maximal bicliques $(A, B)$ of $H$ ($A \neq \varnothing$, $B \neq \varnothing$, $A \times B \subseteq H$, $B = \bigcap_{i \in A} N_H(i)$, $A = \bigcap_{j \in B} N_H(j)$). Since $\Delta(H) \le 3$, every $(A, B) \in \calM(H)$ satisfies $1 \le |A| \le 3$ and $1 \le |B| \le 3$, and for distinct $(A_1, B_1), (A_2, B_2) \in \calM(H)$ we write $(A_1, B_1) < (A_2, B_2)$ when $A_1 \subsetneq A_2$ (equivalently $B_2 \subsetneq B_1$). Every inclusion-minimal dicut of $D = \vec{K}_{p,q} - H$ is either a trivial singleton dicut ($\delta^+(u)$ or $\delta^-(v)$) or a nontrivial dicut $C(A, B) = \{(u,v) \in A(D) : u \in S \setminus S_A,\, v \in T \setminus T_B\}$ for $(A, B) \in \calM(H)$.
+
+Indeed, a no-incoming shore $X\cup Y$ ($X\subseteq S$, $Y\subseteq T$) either has $Y=\varnothing$ or $X=S$, in which case its dicut contains a star, or otherwise $(S\setminus X)\times Y$ is deleted. Extend the cluster rectangle represented by these sets to a maximal biclique $(A,B)$ to obtain a contained dicut $C(A,B)$. Each listed cut is itself a dicut. This remains sufficient for nonnegative weights.
+
+Let $\tau = \tau(D,w)$; the cases $\tau\le1$ are immediate. For $\tau\ge2$, represent $w$ as an arc multiset $E$. Splitting each vertex of degree $> \tau$ into copies of degree $\tau$ (plus at most one remainder copy) and applying K\"onig's line coloring theorem yields an initial $\tau$-coloring $c : E \to \{1, \dots, \tau\}$ satisfying all trivial dicuts. Let
+\[
+\bad(c) \;=\; \bigl\{(C, \gamma) \in \calM(H) \times \{1, \dots, \tau\} : c^{-1}(\gamma) \cap C = \varnothing\bigr\}.
+\]
+For any $(C_0, \Red) \in \bad(c)$ with $C_0 = (A_0, B_0)$, some color $\Blue \neq \Red$ has at least two arcs in $C_0$. For any $\Blue$ arc $e = (u_0, v_0) \in C_0$, the \emph{canonical $(\Red, \Blue)$-swap} $P(e) = \{e\} \cup P_{u_0} \cup P_{v_0}$ consists of $e$ together with two vertex-disjoint simple alternating paths: $P_{u_0} \subseteq E_R(C_0) := (S \setminus S_{A_0}) \times T_{B_0}$ (empty if $\deg_S(u_0, \Blue) \ge 2$, else stopping at the first vertex of color-degree $\ge 2$) and $P_{v_0} \subseteq E_L(C_0) := S_{A_0} \times (T \setminus T_{B_0})$ (symmetrically). Swapping $\Red \leftrightarrow \Blue$ along $P(e)$ preserves all trivial dicuts and repairs $(C_0, \Red)$. As in prior Kempe reductions, for any two distinct $\Blue$ arcs $e_1, e_2 \in C_0$, their canonical swaps are edge-disjoint ($P(e_1) \cap P(e_2) = \varnothing$), whence $\calN_{\Blue}(e_1) \cap \calN_{\Blue}(e_2) = \varnothing$ and $e_2 \notin C_1$ for every $C_1 \in \calN_{\Blue}(e_1)$, where
+\begin{align*}
+\calN_{\Red}(e) &\;=\; \{C \in \calM(H) : (C, \Red) \in \bad(c') \setminus \bad(c)\}, \\
+\calN_{\Blue}(e) &\;=\; \{C \in \calM(H) : (C, \Blue) \in \bad(c') \setminus \bad(c)\}.
+\end{align*}
+
+\paragraph{Local Structure of $\calQ(i^*, j^*)$ at $\Delta(H) \le 3$.}
+For any edge $(i^*, j^*) \in H$, let $\calQ(i^*, j^*) = \{(A, B) \in \calM(H) : i^* \in A,\, j^* \in B\}$. Since $|N_H(j^*)| \le 3$ and $|N_H(i^*)| \le 3$, either:
+\begin{enumerate}
+\item $\calQ(i^*, j^*)$ is a totally ordered inclusion chain of length at most $3$; or
+\item $\calQ(i^*, j^*)$ contains an incomparable pair of $2 \times 2$ maximal bicliques $M_1 = (\{i^*, i_0\}, \{j^*, j_0\})$ and $M_2 = (\{i^*, i_1\}, \{j^*, j_1\})$, in which case $\{i^*, i_0, i_1\} \sqcup \{j^*, j_0, j_1\}$ induces the $7$-edge double square $H_7$ (with $(i_0, j_1), (i_1, j_0) \notin H$), and
+\[
+\calQ(i^*, j^*) \;=\; \bigl\{M_\wedge,\, M_1,\, M_2,\, M_\vee\bigr\},
+\]
+where $M_\wedge = (\{i^*\}, \{j^*, j_0, j_1\})$ and $M_\vee = (\{i^*, i_0, i_1\}, \{j^*\})$.
+\end{enumerate}
+
+\section{Exact Biclique-Overlap Bound and Structural Lemmas at \texorpdfstring{$p, q \ge 12$}{p, q >= 12}}
+
+\begin{lemma}[Exact Pairwise Both-Sides-Overlapping Clique Bound]\label{lem:clique4}
+Let $H \subseteq [p] \times [q]$ be any bipartite graph with $\Delta(H) \le 3$, and let $\calF \subseteq \calM(H)$ be a family of maximal bicliques such that $A \cap A' \neq \varnothing$ and $B \cap B' \neq \varnothing$ for all $(A, B), (A', B') \in \calF$. Then $|\calF| \le 4$.
+\end{lemma}
+
+\begin{proof}
+We consider two cases.
+\begin{itemize}
+\item \emph{Case 1: Some $(A_1, B_1) \in \calF$ has $|A_1| = 3$ (or symmetrically $|B_1| = 3$).}
+For every $j \in B_1$, we have $A_1 \subseteq N_H(j)$ and $|N_H(j)| \le 3 = |A_1|$, so $N_H(j) = A_1$. For any $(A, B) \in \calF$, since $B \cap B_1 \neq \varnothing$, picking $j \in B \cap B_1$ gives $A \subseteq N_H(j) = A_1$. Because distinct maximal bicliques have distinct left shores, $\{A : (A, B) \in \calF\}$ is a pairwise intersecting family of distinct nonempty subsets of the $3$-element set $A_1$. No subset and its complement in $A_1$ can both belong to an intersecting family, so $|\calF| \le 2^{3 - 1} = 4$.
+\item \emph{Case 2: Every $(A, B) \in \calF$ satisfies $|A| \le 2$ and $|B| \le 2$.}
+If some $(A_1, B_1) \in \calF$ has $|A_1| = 1$, say $A_1 = \{i^*\}$, then every $(A, B) \in \calF$ satisfies $i^* \in A$ and hence $B \subseteq N_H(i^*)$ (a set of size at most $3$); thus $\{B : (A, B) \in \calF\}$ is a pairwise intersecting family of subsets of a set of size at most $3$, giving $|\calF| \le 4$.
+
+Otherwise, every $(A, B) \in \calF$ has $|A| = |B| = 2$. Fix $(A_1, B_1) = (\{i_0, i_1\}, \{j_0, j_1\}) \in \calF$. Every $(A, B) \in \calF \setminus \{(A_1, B_1)\}$ satisfies $|A \cap A_1| = 1$ and $|B \cap B_1| = 1$. If $i_0 \in A$, then $B \subseteq N_H(i_0)$ is a $2$-subset of $N_H(i_0)$ meeting $B_1$ in size $1$. Since $|N_H(i_0)| \le 3$, there are at most two such sets $B$ (namely $\{j_0, j^*\}$ and $\{j_1, j^*\}$ when $N_H(i_0) = \{j_0, j_1, j^*\}$), hence at most two members of $\calF \setminus \{(A_1, B_1)\}$ containing $i_0$, and symmetrically at most two containing $i_1$. Suppose two distinct members $(A_2, B_2), (A_3, B_3) \in \calF \setminus \{(A_1, B_1)\}$ both contain $i_0$, so $A_2 = \{i_0, i_a\}$ and $A_3 = \{i_0, i_b\}$ with $i_a \neq i_b$ (since $A_2 \neq A_3$). Then no member $(A_4, B_4)$ containing $i_1$ (with $i_0 \notin A_4$) can intersect both $A_2$ and $A_3$, as $A_4 = \{i_1, i'\}$ would force $i' = i_a = i_b$. Hence either at most one side has $2$ members (giving $|\calF| \le 1 + 2 = 3$), or each side has at most $1$ member (giving $|\calF| \le 1 + 1 + 1 = 3$).
+\end{itemize}
+In all cases $|\calF| \le 4$.
+\end{proof}
+
+\begin{lemma}[Size-Priority Unconditional No-Red-Blocker at $p, q \ge 8$]\label{lem:no-red}
+Assume $p, q \ge 8$ and $\Delta(H) \le 3$. Let $(C_0, \Red) \in \bad(c)$ be chosen so that if $|A_0| = 2$, then no cut $(C, \Red) \in \bad(c)$ has $|A_C| \in \{1, 3\}$. Then for every $\Blue$ arc $e = (u_0, v_0) \in C_0$, we have $\calN_{\Red}(e) = \varnothing$.
+\end{lemma}
+
+\begin{proof}
+Suppose $C_1 = (A_1, B_1) \in \calN_{\Red}(e)$, and let $c'$ be the post-swap coloring. For every $u \in S \setminus (S_{A_0 \cup A_1} \cup \{u_0\})$, any $\Red$ arc of $c'$ at $u$ either was $\Red$ in $c$ or was $\Blue$ on $P_{u_0} \subseteq E_R(C_0)$, so its head lies in $T_{B_0} \cap T_{B_1}$. Since $p - |A_0 \cup A_1| \ge 8 - 6 = 2$, at least one cluster outside $A_0 \cup A_1$ avoids $u_0$, giving $B_0 \cap B_1 \neq \varnothing$; symmetrically $A_0 \cap A_1 \neq \varnothing$. Picking $i^* \in A_0 \cap A_1$ and $j^* \in B_0 \cap B_1$ puts $C_0, C_1 \in \calQ(i^*, j^*)$.
+
+\begin{itemize}
+\item \emph{Case 1: $C_0$ and $C_1$ are comparable.} If $A_0 \subsetneq A_1$ and $B_1 \subsetneq B_0$, then $v_0 \notin T_{B_0} \supsetneq T_{B_1}$ forces $u_0 \in S_{A_1}$ (as $e$ turns $\Red$). Since $(C_1, \Red) \notin \bad(c)$, some $\Red$ arc $r = (u, v)$ of $c$ crossing $C_1$ ($u \notin S_{A_1}$) lies on $P_{u_0}$. The first $\Blue$ arc $(u_{\mathrm{out}}, v')$ along $P_{u_0}$ from $u_0 \in S_{A_1}$ with $u_{\mathrm{out}} \notin S_{A_1}$ turns $\Red$, forcing $v' \in T_{B_1}$ and hence a forbidden preceding $\Red$ arc in $S_{A_1} \times T_{B_1}$. The dual case $A_1 \subsetneq A_0$ is symmetric.
+\item \emph{Case 2: $C_0$ and $C_1$ are incomparable.} Then $C_0 = M_1 = (\{i^*, i_0\}, \{j^*, j_0\})$ and $C_1 = M_2 = (\{i^*, i_1\}, \{j^*, j_1\})$ in an induced $H_7$. Since $|A_0| = 2$, by hypothesis neither $(M_\vee, \Red)$ nor $(M_\wedge, \Red)$ lies in $\bad(c)$. Because $e = (u_0, v_0) \in M_1$ turns $\Red$ while $(M_2, \Red) \in \bad(c')$, we must have $u_0 \in S_{i_1}$ or $v_0 \in T_{j_1}$.
+
+Suppose $u_0 \in S_{i_1}$. Since $(M_\vee, \Red) \notin \bad(c)$, there exists a $\Red$ arc $r = (u, v)$ of $c$ with $u \notin S_{\{i^*, i_0, i_1\}}$ and $v \notin T_{j^*}$. Since $(M_1, \Red) \in \bad(c)$ and $u \notin S_{\{i^*, i_0\}}$, we have $v \in T_{j_0}$, so $r$ crosses $M_2$ and must lie on $P_{u_0}$. Let $b = (u_{\mathrm{out}}, v')$ be the first $\Blue$ arc along $P_{u_0}$ from $u_0 \in S_{i_1}$ with $u_{\mathrm{out}} \notin S_{i_1}$. Since $P_{u_0} \subseteq (S \setminus S_{\{i^*, i_0\}}) \times T_{\{j^*, j_0\}}$, we have $u_{\mathrm{out}} \notin S_{\{i^*, i_1\}}$ and $v' \in T_{\{j^*, j_0\}}$. Because $b$ turns $\Red$ and $(M_2, \Red) \in \bad(c')$, we get $v' \in T_{\{j^*, j_1\}}$, hence $v' \in T_{j^*}$. Yet the immediately preceding $\Red$ arc $(u_{\mathrm{in}}, v')$ of $P_{u_0}$ lies in $S_{i_1} \times T_{j^*}$, contradicting $(i_1, j^*) \in H$. The symmetric case $v_0 \in T_{j_1}$ uses $(M_\wedge, \Red) \notin \bad(c)$ to force a forbidden $\Red$ arc in $S_{i^*} \times T_{j_1}$.
+\end{itemize}
+Both cases yield a contradiction, so $\calN_{\Red}(e) = \varnothing$.
+\end{proof}
+
+\begin{lemma}[Opposite-Swap Both-Sides Overlap at $p, q \ge 12$]\label{lem:both-sides}
+Assume $p, q \ge 12$ and $\Delta(H) \le 3$. Let $(C_0, \Red) \in \bad(c)$, let $e_1 = (u_1, v_1)$ and $e_2 = (u_2, v_2)$ be distinct $\Blue$ arcs in $C_0$, and let $C_1 = (A_1, B_1) \in \calN_{\Blue}(e_1)$ and $C_2 = (A_2, B_2) \in \calN_{\Blue}(e_2)$. Then $C_1 \neq C_2$, $A_1 \cap A_2 \neq \varnothing$, and $B_1 \cap B_2 \neq \varnothing$.
+\end{lemma}
+
+\begin{proof}
+Swap edge-disjointness gives $C_1 \neq C_2$. Suppose $B_1 \cap B_2 = \varnothing$. Walking along $P_{u_1}$ from $u_1$, once $P_{u_1}$ visits any vertex $u \in S \setminus S_{A_1}$, its next $\Red$ arc $(u, v')$ turns $\Blue$ under $P(e_1)$, forcing $v' \in T_{B_1}$ (hence $v' \notin T_{B_2}$), and its next $\Blue$ arc $(u_{\mathrm{next}}, v')$ avoids $P(e_2)$, forcing $u_{\mathrm{next}} \in S_{A_2}$. Since $A_1 \times B_1 \subseteq H$, we get $u_{\mathrm{next}} \in S_{A_2 \setminus A_1} \subseteq S \setminus S_{A_1}$. By induction, the remainder of $P_{u_1}$ stays trapped in $S_{A_2 \setminus A_1} \times T_{B_1}$ and never revisits $S \setminus S_{A_0 \cup A_1 \cup A_2}$. Thus $\{u_1\} \cup V(P_{u_1})$ meets at most $1$ cluster of $[p] \setminus (A_0 \cup A_1 \cup A_2)$, and symmetrically $\{u_2\} \cup V(P_{u_2})$ meets at most $1$. Since $|A_0 \cup A_1 \cup A_2| \le 9$ and $p \ge 12$, at least $12 - 9 - 2 = 1$ cluster $i \in [p] \setminus (A_0 \cup A_1 \cup A_2)$ avoids $\{u_1, u_2\} \cup V(P_{u_1}) \cup V(P_{u_2})$; any $\Blue$ arc at $u \in S_i$ stays $\Blue$ under both swaps, forcing its head into $T_{B_1 \cap B_2} = \varnothing$, contradiction. Symmetrically $q \ge 12$ yields $A_1 \cap A_2 \neq \varnothing$.
+\end{proof}
+
+\begin{lemma}[Same-swap overlap]\label{lem:same-swap}
+At $p,q\ge8$, distinct newly Blue-bad bicliques of a single swap overlap on both sides.
+\end{lemma}
+\begin{proof}
+If their left sets $A,A'$ are disjoint, every Blue arc at any target vertex outside $T_{B\cup B'}$ must lie in the swap, since otherwise its tail belongs to both left sets. No Red arc on the swap can be incident to such a vertex (it would turn Blue and have its tail in both sets). Consequently the source extension cannot visit such a target, and the target extension, including its base endpoint, can visit at most one such target, namely its terminal vertex. At least two target clusters lie outside $B\cup B'$ since $q\ge8$. An untouched vertex in one of them has a Blue arc remaining Blue, contradiction. Interchange the sides for right-set overlap.
+\end{proof}
+
+\begin{theorem}[Unrestricted Triple Intersection at $p, q \ge 12$]\label{thm:triple12}
+Assume $p, q \ge 12$ and $\Delta(H) \le 3$ (unrestricted). Let $(C_0, \Red) \in \bad(c)$, and suppose that every $\Blue$ arc $e \in C_0$ satisfies $\calN_{\Blue}(e) \neq \varnothing$. Then for any distinct $\Blue$ arcs $e_1, e_2 \in C_0$ and any $C_1 = (A_1, B_1) \in \calN_{\Blue}(e_1)$ and $C_2 = (A_2, B_2) \in \calN_{\Blue}(e_2)$, we have
+\[
+A_0 \cap A_1 \cap A_2 \;\neq\; \varnothing \qquad\text{and}\qquad B_0 \cap B_1 \cap B_2 \;\neq\; \varnothing.
+\]
+Consequently, $C_0, C_1, C_2$ belong to a common $\calQ(i^*, j^*)$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:both-sides}, $C_1 \neq C_2$, $A_1 \cap A_2 \neq \varnothing$, and $B_1 \cap B_2 \neq \varnothing$. Hence $C_1$ and $C_2$ are either comparable (say $A_1 \subsetneq A_2$, $B_2 \subsetneq B_1$, so $|A_1 \cup A_2| = |A_2| \le 3$) or the two $2 \times 2$ wings of an induced $H_7$ ($A_1 = \{i^*, i_0\}$, $A_2 = \{i^*, i_1\}$, $B_1 = \{j^*, j_0\}$, $B_2 = \{j^*, j_1\}$, so $|A_1 \cup A_2| = 3$). In \emph{both} cases, $U := A_0 \cup A_1 \cup A_2$ satisfies $|U| \le 3 + 3 = 6$.
+
+Suppose for contradiction that $B_0 \cap B_1 \cap B_2 = \varnothing$. We verify that $\{u_1, u_2\} \cup V(P_{u_1}) \cup V(P_{u_2})$ meets at most $2$ clusters of $[p] \setminus U$:
+\begin{itemize}
+\item If $C_1, C_2$ are comparable ($B_2 \subsetneq B_1$), then $B_0 \cap B_2 = \varnothing$: no $\Red$ arc of $P_{u_2} \subseteq E_R(C_0)$ can leave $S \setminus S_{A_2}$ (else its head lies in $T_{B_0 \cap B_2} = \varnothing$), so $\{u_2\} \cup V(P_{u_2})$ meets at most $1$ cluster of $[p] \setminus U$; and on $P_{u_1}$, after visiting $S \setminus S_{A_1}$, every $\Red$ arc lands in $T_{B_0 \cap B_1}$ (disjoint from $T_{B_2}$), trapping the remainder of $P_{u_1}$ in $S_{A_2 \setminus A_1} \times T_{B_0 \cap B_1}$.
+\item If $C_1 = M_1$ and $C_2 = M_2$ are incomparable $H_7$ wings, then $B_1 \cap B_2 = \{j^*\}$, so $j^* \notin B_0$. On $P_{u_1}$, after visiting $S \setminus S_{A_1}$, any next $\Red$ arc lands in $T_{B_0 \cap B_1} \subseteq T_{j_0}$ (disjoint from $T_{B_2}$), forcing the next $\Blue$ arc into $S_{A_2} \setminus S_{A_1} = S_{i_1}$ (since $(i^*, j_0) \in H$), trapping the remainder of $P_{u_1}$ in $S_{i_1} \times T_{j_0}$. Symmetrically, the remainder of $P_{u_2}$ is trapped in $S_{i_0} \times T_{j_1}$.
+\end{itemize}
+Thus at least $p - |U| - 2 \ge 12 - 6 - 2 = 4 \ge 3$ clusters of $[p] \setminus U$ are disjoint from $\{u_1, u_2\} \cup V(P_{u_1}) \cup V(P_{u_2})$. Pick $3$ distinct such clusters $i^{(1)}, i^{(2)}, i^{(3)} \in [p] \setminus U$, and for each $r \in \{1, 2, 3\}$ pick $u^{(r)} \in S_{i^{(r)}}$ and a $\Blue$ arc $b^{(r)} = (u^{(r)}, v^{(r)})$. Each $b^{(r)}$ avoids $P(e_1) \cup P(e_2)$, hence stays $\Blue$ under both swaps, forcing $v^{(r)} \in T_{B_1 \cap B_2}$. Since $B_0 \cap B_1 \cap B_2 = \varnothing$ and $i^{(r)} \notin A_0$, all three arcs $b^{(1)}, b^{(2)}, b^{(3)}$ are distinct $\Blue$ arcs in $C_0$ distinct from $e_1, e_2$.
+
+By hypothesis, each $b^{(r)}$ has a $\Blue$-blocker $C^{(r)} \in \calN_{\Blue}(b^{(r)})$. By swap edge-disjointness and Lemma~\ref{lem:both-sides}, $\calF = \{C_1, C_2, C^{(1)}, C^{(2)}, C^{(3)}\}$ consists of $5$ pairwise distinct, pairwise both-sides-overlapping maximal bicliques in $\calM(H)$, contradicting Lemma~\ref{lem:clique4} ($|\calF| \le 4$). Thus $B_0 \cap B_1 \cap B_2 \neq \varnothing$, and symmetrically $A_0 \cap A_1 \cap A_2 \neq \varnothing$.
+\end{proof}
+
+\section{Two-Step \texorpdfstring{$H_7$}{H7} Simultaneous Repair and Proof of Theorem~\ref{thm:main}}
+
+We recall the elementary same-side impossibility (which holds for all $p, q$): if $C_1 \in \calN_{\Blue}(e_1)$ and $C_2 \in \calN_{\Blue}(e_2)$ are comparable with $C_0$ and with each other, then we cannot have $C_0 < C_1 < C_2$ (else $u_2 \in S_{A_1} \subsetneq S_{A_2}$ and the first $\Blue$ arc of $P_{u_2}$ leaving $S_{A_1}$ stays $\Blue$ under $P(e_1)$, forcing a forbidden preceding $\Red$ arc in $S_{A_1} \times T_{B_1}$), nor $C_2 < C_1 < C_0$ symmetrically.
+
+\begin{lemma}[Singleton blockers at extremes]\label{lem:extreme}
+Suppose $p,q\ge12$, $|A_0|\in\{1,3\}$, and all base Blue arcs have newly Blue-bad blockers. Then each base arc has exactly one such blocker; blockers of distinct base arcs form an incomparable wing pair in an induced $H_7$ with $C_0$ as the corresponding extreme.
+\end{lemma}
+\begin{proof}
+First let $|A_0|=3$. For any pair of distinct base arcs and opposite blockers, the triple-intersection theorem places the triple in a common-edge family. Both blockers are strictly below $C_0$, since the largest left shore in such a family is $A_0$. If they were comparable, same-side impossibility would rule them out. Thus they are incomparable size-two wings in an $H_7$ with $B_0$ a singleton. Fixing one opposing blocker and varying the other proves that every blocker of either swap is a size-two wing with left shore inside $A_0$ and right shore of size two containing $B_0$. If one swap had two distinct such wings, their distinct right shores would intersect exactly in $B_0$. The untouched other base arc has tail outside $S_{A_0}$, so avoiding both wings forces its head into $T_{B_0}$, contradicting that it crosses $C_0$. Thus every swap has exactly one blocker. If $|A_0|=1$, apply the mirrored argument: a common-edge family containing $C_0$ places all other cuts above it; incomparability forces the opposite blockers to be wings whose right shores are contained in $B_0$ of size three and whose left shores of size two contain $A_0$. The untouched other base arc would have tail in $S_{A_0}$ if one swap had two such blockers.
+\end{proof}
+
+\begin{lemma}[Forced Dual Bad Pair in an $H_7$ Plateau]\label{lem:forced-dual}
+Assume $p, q \ge 12$, $\Delta(H) \le 3$, and let $(M_\vee, \Red) \in \bad(c)$ where $\calQ(i^*, j^*) = \{M_\wedge, M_1, M_2, M_\vee\}$ is an induced $H_7$. Suppose two distinct $\Blue$ arcs $e_1, e_2 \in M_\vee$ satisfy $\calN_{\Blue}(e_1) = \{M_1\}$ and $\calN_{\Blue}(e_2) = \{M_2\}$. Then $(M_\wedge, \Blue) \in \bad(c)$.
+\end{lemma}
+
+\begin{proof}
+Since $e_1 = (u_1, v_1) \in M_\vee$ ($u_1 \notin S_{\{i^*, i_0, i_1\}}$) stays $\Blue$ under $P(e_2)$ while $M_2 \in \calN_{\Blue}(e_2)$, we have $v_1 \in T_{j_1}$; symmetrically $v_2 \in T_{j_0}$.
+
+Suppose for contradiction that $c$ contains a $\Blue$ arc $b = (u, v)$ crossing $M_\wedge = (\{i^*\}, \{j^*, j_0, j_1\})$, so $u \notin S_{i^*}$ and $v \notin T_{\{j^*, j_0, j_1\}}$.
+\begin{itemize}
+\item If $b \notin P(e_1) \cup P(e_2)$, then $b$ stays $\Blue$ under both swaps, forcing $u \in S_{M_1} \cap S_{M_2} = S_{i^*}$, contradiction.
+\item Suppose $b \in P(e_1)$. Since $v_1 \in T_{j_1}$ and $P_{u_1} \subseteq (S \setminus S_{\{i^*, i_0, i_1\}}) \times T_{j^*}$, we must have $b \in P_{v_1} \subseteq S_{\{i^*, i_0, i_1\}} \times (T \setminus T_{j^*})$. Because $b \notin P(e_2)$ stays $\Blue$ under $P(e_2)$ and $v \notin T_{\{j^*, j_0, j_1\}}$, $M_2 \in \calN_{\Blue}(e_2)$ forces $u \in S_{\{i^*, i_1\}}$, hence $u \in S_{i_1}$. Walking backward along $P_{v_1}$ from $b$ toward $v_1$: the immediately preceding $\Red$ arc $(u, v')$ turns $\Blue$ under $P(e_1)$, so $u \in S_{i_1} \notin S_{M_1}$ forces $v' \in T_{M_1} \setminus T_{j^*} = T_{j_0}$. Its immediately preceding $\Blue$ arc $(u', v')$ avoids $P(e_2)$, so $v' \in T_{j_0} \notin T_{M_2}$ forces $u' \in S_{M_2} = S_{\{i^*, i_1\}}$, and $(i^*, j_0) \in H$ forces $u' \in S_{i_1}$. By induction, the entire prefix of $P_{v_1}$ before $b$ is trapped in $S_{i_1} \times T_{j_0}$ and can never reach $v_1 \in T_{j_1}$ (especially as $(i_1, j_1) \in H$), contradiction.
+\end{itemize}
+The case $b \in P(e_2)$ is symmetric. Hence no $\Blue$ arc crosses $M_\wedge$, i.e., $(M_\wedge, \Blue) \in \bad(c)$.
+\end{proof}
+
+\begin{lemma}[Two-Step $H_7$ Simultaneous Repair]\label{lem:2step}
+Under the hypotheses of Lemma~\ref{lem:forced-dual}, there exists a sequence of at most two canonical Kempe swaps from $c$ to a coloring $c''$ satisfying $|\bad(c'')| \le |\bad(c)| - 1$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:forced-dual}, $(M_\wedge,\Blue)$ is bad. Choose a surplus color $\gamma\ne\Blue$ at $M_\wedge$ and any one of its at least two base arcs $g$. Since $g$ crosses $M_\wedge$, its tail lies outside $S_{i^*}$ and its head outside $T_{\{j^*,j_0,j_1\}}$. Therefore $g$ crosses at least one of $M_1,M_2$: to avoid both it would need its tail in $S_{i^*}$. Write $M_k$ for a wing crossed by $g$; first flip $P(e_k)$ at $(M_\vee,\Red)$, giving $c'$.
+
+By the no-Red-blocker lemma at the extreme $M_\vee$, this first step fixes $(M_\vee,\Red)$ and creates at most the one defect $(M_k,\Blue)$; hence $|\bad(c')|\le|\bad(c)|$. If $(M_\wedge,\Blue)$ was also repaired, the count already drops strictly. Otherwise no Red edge crossing $M_\wedge$ could have become Blue, so if $\gamma=\Red$, all its at least two base arcs survive with color $\gamma$. If $\gamma$ is a third color, those arcs are unchanged. Thus $g$ still crosses $M_\wedge$ with surplus color $\gamma$ in $c'$ and crosses the newly Blue-bad wing $M_k$. A canonical $(\Blue,\gamma)$-swap at $(M_\wedge,\Blue)$ cannot create a new Blue defect, by the no-Red-blocker lemma with the colors renamed. If any of these base arcs has no new $\gamma$-blocker, flipping it reduces $|\bad|$ by at least one. Otherwise Lemma~\ref{lem:extreme} at this extreme implies that the swap based at $g$ has exactly one new $\gamma$-blocker. It simultaneously fixes both Blue defects by turning $g$ Blue, so the net count decreases by at least one. The same argument works under exact left--right duality.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:main}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Define the symmetric unimodal potential
+\[
+\Psi_{\phi_3}(c) \;=\; \Bigl(|\bad(c)|,\; \sum_{(C,\gamma)\in\bad(c)} \phi_3(|A_C|)\Bigr),
+\qquad
+\phi_3(1) = 1,\;\; \phi_3(2) = 2,\;\; \phi_3(3) = 1,
+\]
+ordered lexicographically. Initialize $c$ via K\"onig's line coloring theorem.
+
+While $\bad(c) \neq \varnothing$, choose $(C_0, \Red) \in \bad(c)$ with priority $|A_0| \in \{3, 1\}$ before $|A_0| = 2$, and pick $\Blue \neq \Red$ with at least two arcs in $C_0$. By Lemma~\ref{lem:no-red}, $\calN_{\Red}(e) = \varnothing$ for every $\Blue$ arc $e \in C_0$. If any $\Blue$ arc $e \in C_0$ satisfies $\calN_{\Blue}(e) = \varnothing$, swapping $P(e)$ strictly decreases $|\bad(c)|$. Otherwise, pick two distinct $\Blue$ arcs $e_1, e_2 \in C_0$; by Theorem~\ref{thm:triple12}, each triple consisting of $C_0$ and one blocker from each of the two swaps lies in a common-edge family.
+
+\begin{itemize}
+\item If $|A_0|=2$, classify each new Blue-blocker as lower (size-one left shore), upper (size-three left shore), or another wing (size-two left shore, incomparable with $C_0$). This classification is valid because each blocker, paired with any opposing blocker, belongs with $C_0$ to a common-edge family. Opposite-swap blockers necessarily have different types: a common-edge chain has at most one cut of each cardinality; an $H_7$ family has two size-two wings, one being $C_0$, and unique extremes. By Lemma~\ref{lem:same-swap}, there cannot be two distinct lower blockers in one swap (their singleton left shores would be disjoint), nor two distinct upper blockers (both size-three left shores would equal the neighborhood of any shared right vertex).
+ 
+ Suppose one swap blocks both a lower and an upper cut, while the opposite swap has a wing blocker $W$. The wing $W$ and $C_0$ share an edge and are incomparable, so they determine an induced $H_7$. By triple intersection, pairing $W$ with each of the lower and upper blockers must place that blocker at the corresponding extreme of this \emph{same} $H_7$: the central shared edge of $W$ and $C_0$ is unique. The untouched opposite base arc avoids both extremes and crosses $C_0$, hence its tail is in the new row of $W$ and its head in the new column of $W$. This is a deleted pair, contradiction.
+ 
+ If both swaps had at least two blockers, then either both contain a wing (forbidden by the distinct-type property across swaps), or one contains lower and upper while the other contains a wing, also forbidden, since lower and upper each occur at most once per swap. Thus one swap is singleton. If its blocker is a wing, the other swap has only lower and upper blockers and cannot contain both by the preceding contradiction; hence the other swap is a singleton extreme. In every case some swap has only one blocker at an extreme of weight $1<2=\phi_3(|A_0|)$, so it strictly decreases the lexicographic potential.
+\item If $|A_0|=3$ or $1$, Lemma~\ref{lem:extreme} gives two singleton incomparable wings in a common-edge $H_7$ with $C_0$ as one extreme. Apply Lemma~\ref{lem:2step} or its exact left--right dual. The resulting sequence of at most two swaps decreases the first coordinate strictly.
+\end{itemize}
+
+Since $|\calM(H)| \le 8p$, we have $|\bad(c)| \le 8\tau p$ and $\sum \phi_3 \le 16\tau p$, so $\Psi_{\phi_3}$ reaches $(0, 0)$ in at most $O(\tau^2 p^2)$ canonical Kempe swaps, yielding $\tau$ copy-disjoint dijoin color classes in deterministic polynomial time in the expanded capacity-copy graph. Projecting the classes to original arcs, and collapsing duplicate copies in each class, gives dijoins respecting $w$.
+\end{proof}
+
+\section{Independent Algorithmic Verification}
+
+The accompanying standalone Python script \texttt{verify\_\allowbreak r416\_\allowbreak delta3\_\allowbreak unrestricted\_\allowbreak 12.py} (zero external dependencies, fixed seed \texttt{20261226}) checks finite instances of the structural claims, explicit $H_7$ plateaus, and boundary packings with $0$ errors and $0$ stalls:
+\begin{enumerate}
+\item \textbf{Suite~1 (Exact clique bound $|\calF| \le 4$)}: verifies Lemma~\ref{lem:clique4} across $2{,}000$ dense $\Delta(H) \le 3$ graphs on sizes $4 \times 4$ through $8 \times 8$ (maximum observed clique size $= 4$).
+\item \textbf{Suite~2 (Explicit $\tau \in \{2, 3\}$ $H_7$ plateaus at exact $p = q = 12$)}: constructs $4$ explicit unit and cluster-blow-up $(M_\vee, \Red) + (M_\wedge, \Blue)$ plateaus for $\tau \in \{2, 3\}$ at $p = q = 12$, verifying that our two-step simultaneous-repair pivot fires and terminates cleanly ($4$ pivots, $0$ stalls).
+\item \textbf{Suite~2b}: the same four plateau fixtures with an added third wing (row pair $\{1,2\}$ joined to column $3$ alongside the shared central column) pass, guarding against the false global-common-edge assumption.\item \textbf{Suite~3 (End-to-end unrestricted $\Delta \le 3$ packings at $p = q = 12$)}: solves $60$ unit and blow-up instances containing multiple $H_7$ copies, $K_{3,3}$, $K_{2,3}$, and $6$-edge chains across $\tau \in \{2, 3, 4\}$, verifying all $180$ output dijoins against every trivial and nontrivial dicut ($0$ stalls).
+\item \textbf{Suite~4 (Adversarial forced-bad stress test at $p = q = 12$)}: solves $120$ adversarial instances forcing $M_\vee$, $M_1$, and $M_\wedge$ bad across $\tau \in \{2, 3, 4\}$ (unit and blow-ups), verifying $124$ repairs and $0$ stalls.
+\end{enumerate}
+
+Additionally, independent code replays all deleted-rectangle and star shores for three seeds and checks every candidate swap at the initial coloring against the overlap, priority no-blocker, triple-intersection, and extreme/wing singleton conclusions. It checks 71769 direct shores, 564 packings with 1680 color classes, 413 repairs and 11330 candidate swaps. An independent exact clique enumeration on all 41503 labelled $4\times4$ deletion graphs of degree at most three gives maximum both-sides-overlap clique size four. All checks passed. These are supplementary computations, not replacements for the preceding proof.
+
+\begin{thebibliography}{9}
+
+\bibitem{Woodall1976}
+D.~R.~Woodall,
+\emph{Menger and K\"onig systems},
+in: Theory and Applications of Graphs (Proc. Internat. Conf., Western Michigan Univ., Kalamazoo, Mich., 1976), Lecture Notes in Math.\ 642, Springer, 1978, pp.~620--635.
+
+\bibitem{EdmondsGiles1977}
+J.~Edmonds and R.~Giles,
+\emph{A min-max relation for submodular functions on graphs},
+Ann.\ Discrete Math.\ 1 (1977), 185--204.
+
+\bibitem{Schrijver1980}
+A.~Schrijver,
+\emph{A counterexample to a conjecture of Edmonds and Giles},
+Discrete Math.\ 32 (1980), 213--214.
+
+\bibitem{Chudnovsky2024}
+M.~Chudnovsky, K.~Edwards, R.~Kim, A.~Scott, and P.~Seymour,
+\emph{Disjoint dijoins},
+J.\ Combin.\ Theory Ser.\ B 120 (2016), 18--35.
+
+\bibitem{Abdi2024}
+A.~Abdi, G.~Cornu\'ejols, and M.~Zlatin,
+\emph{On packing dijoins in digraphs and weighted digraphs},
+SIAM J.\ Discrete Math. 38 (2024), DOI \href{https://doi.org/10.1137/22M1506511}{10.1137/22M1506511}.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,28 @@
+const P=[{"name":"u0","den":1000,"terms":[[0,-311,0,0,0],[6,1000,0,0,0],[18,311,0,0,0],[30,148,0,0,0],[2,106,0,0,0],[12,-254,0,0,0],[42,16,0,0,0],[3,-37,0,0,0],[10,21,0,0,0]]},{"name":"420","den":1000,"terms":[[0,-324,0,0,0],[420,1000,0,0,0],[1260,324,0,0,0],[2100,25,0,0,0],[140,325,0,0,0],[840,-350,0,0,0],[2940,-88,0,0,0],[210,-80,0,0,0],[700,168,0,0,0],[1680,-105,0,0,0],[84,-28,0,0,0],[980,133,0,0,0],[4620,72,0,0,0],[280,-122,0,0,0],[588,50,0,0,0],[5460,89,0,0,0],[300,13,0,0,0],[560,-102,0,0,0],[1540,32,0,0,0],[60,18,0,0,0],[1050,-50,0,0,0],[3780,-25,0,0,0],[252,41,0,0,0],[630,-16,0,0,0],[2380,18,0,0,0],[168,-25,0,0,0],[780,7,0,0,0],[2520,-32,0,0,0],[180,22,0,0,0],[756,10,0,0,0],[1820,18,0,0,0],[105,2,0,0,0],[924,-20,0,0,0],[6300,26,0,0,0],[315,-19,0,0,0],[540,-7,0,0,0],[1596,9,0,0,0],[70,-18,0,0,0],[1020,9,0,0,0],[1380,-6,0,0,0],[28,14,0,0,0],[1155,-8,0,0,0]]},{"name":"k12","den":2000,"terms":[[0,320,0,0,0],[6,-1000,0,0,1000],[18,640,0,0,0],[30,144,0,150,0],[12,70,-149,-149,-70],[2,2,-74,-74,-2],[42,24,0,-158,0],[10,6,75,75,-6],[3,6,-4,-4,-6]]},{"name":"k30","den":2000,"terms":[[0,350,0,0,0],[6,2,12,12,-2],[10,-65,-105,-105,65],[15,8,-6,-6,-8],[18,-20,14,14,20],[20,11,-1,-1,-11],[30,-1000,0,0,1000],[42,-21,-8,-8,21],[45,7,0,0,-7],[50,-32,75,75,32],[60,126,-125,-125,-126],[70,-21,43,43,21],[90,700,0,0,0],[120,-38,0,-62,0],[150,122,0,40,0],[210,-48,0,-162,0],[270,-26,0,28,0],[330,-20,0,14,0]]}];
+
+const S=10n**26n,piL=314159265358979323846264338n,piH=piL+1n;
+function floor(a,b){return a>=0n?a/b:-((-a+b-1n)/b)}
+function ceil(a,b){return -floor(-a,b)}
+function abs(x){return x<0n?-x:x}
+function sqrt(n){let lo=0n,hi=1n;while(hi*hi<=n)hi*=2n;while(hi-lo>1n){let m=(hi+lo)/2n;if(m*m<=n)lo=m;else hi=m}return lo}
+function smallTrig(hL,hH){let a2L=floor(hL*hL,S),a2H=ceil(hH*hH,S);function series(sin){let lo=sin?hL:S,hi=sin?hH:S,L=0n,H=0n;for(let k=0;k<9;k++){if(k%2===0){L+=lo;H+=hi}else{L-=hi;H-=lo}let d=BigInt(sin?(2*k+2)*(2*k+3):(2*k+1)*(2*k+2));lo=floor(lo*a2L,S*d);hi=ceil(hi*a2H,S*d)}return [L-hi,H+hi]}return [series(false),series(true)]}
+function table(M){let [ci,si]=smallTrig(floor(2n*piL,BigInt(M)),ceil(2n*piH,BigInt(M))),cs=(ci[0]+ci[1])/2n,ss=(si[0]+si[1])/2n,K=[abs(ci[0]-cs),abs(ci[1]-cs),abs(si[0]-ss),abs(si[1]-ss)].reduce((a,b)=>a>b?a:b)+1n,E=BigInt(M+1)*(4n*K+4n);if(4n*BigInt(M+1)*K>S)throw Error("recurrence");let C=new Array(M),Q=new Array(M),c=S,s=0n;for(let j=0;j<M;j++){C[j]=c;Q[j]=s;[c,s]=[floor(c*cs-s*ss,S),floor(s*cs+c*ss,S)]}return {C,Q,E,K,close:[String(c-S),String(s)]}}
+function cert(p,M){let {C,Q,E,K,close}=table(M),root=sqrt(3n*S*S),coeff=p.terms.map(([m,a,b,c,d])=>[m,BigInt(a)*S+BigInt(b)*root,BigInt(c)*S+BigInt(d)*root,BigInt(Math.abs(b)),BigInt(Math.abs(d))]),err=coeff.reduce((z,[m,a,b,e,f])=>z+(abs(a)+abs(b))*E+(e+f)*(S+E),0n);let total=0n;for(let r=0;r<M;r++){let f=0n;for(let [m,a,b] of coeff){let j=(m*r)%M;f+=a*C[j]+b*Q[j]}total+=abs(f)+err}let c2sum=coeff.filter(x=>x[0]).reduce((t,[m,a,b,e,f])=>t+BigInt(m)**4n*((abs(a)+e)**2n+(abs(b)+f)**2n),0n),den=BigInt(p.den),C2=sqrt(ceil(9n*c2sum,2n*den*den*S*S))+1n;let avg=ceil(total,BigInt(M)*den*S),alias=ceil(10n*C2*S,3n*BigInt(M)**2n),upper=avg+alias;return {M,K:String(K),E:String(E),close,C2:String(C2),average:String(avg),alias:String(alias),upper:String(upper),float:Number(upper)/Number(S),f0:String(coeff.reduce((s,[m,a])=>s+a,0n))}}
+function rt(n,k){let lo=0n,hi=1n;while(hi**BigInt(k)<=n)hi*=2n;while(hi-lo>1n){let m=(hi+lo)/2n;if(m**BigInt(k)<=n)lo=m;else hi=m}return lo}
+function piCheck(){let G=10n**42n;function atan(q){let lo=0n,hi=0n,p=q,k=0;while(true){let denom=BigInt(2*k+1)*p,n=G/denom,m=(G+denom-1n)/denom;if(k%2===0){lo+=n;hi+=m}else{lo-=m;hi-=n}p*=q*q;k++;if(G/(BigInt(2*k+1)*p)===0n){lo-=1n;hi+=1n;break}}return [lo,hi]}let a=atan(5n),b=atan(239n);if(!(16n*a[0]-4n*b[1]>piL*(G/S)&&16n*a[1]-4n*b[0]<piH*(G/S)))throw Error("pi");}
+function finite(A,Q,p){let {C,Q:SS,E}=table(A),counts=Array(A).fill(0),n=BigInt(A),q=BigInt(Q),root=sqrt(3n*S*S),coeff=p.terms.map(([m,a,b,c,d])=>[m,BigInt(a)*S+BigInt(b)*root,BigInt(c)*S+BigInt(d)*root,BigInt(Math.abs(b)),BigInt(Math.abs(d))]),err=coeff.reduce((z,[m,a,b,e,f])=>z+(abs(a)+abs(b))*E+(e+f)*(S+E),0n);for(let x=0;x<A;x++)for(let y=0;y<A;y++)counts[(x*x+3*y*y)%A]++;let total=0n;for(let r=0;r<A;r++){let z=0n;for(let [m,a,b] of coeff){let j=(m*r)%A;z+=a*C[j]+b*SS[j]}total+=BigInt(counts[r])*(abs(z)+err)}let L=ceil(total,n*n*BigInt(p.den)*S);
+let chi=1;let rem=A;for(let z=5;z*z<=rem;z+=2)while(rem%z===0){if(z%3===2)chi=-chi;rem/=z}if(rem>1&&rem%3===2)chi=-chi;
+let f0=coeff.reduce((z,[m,a])=>z+a,0n),f0err=coeff.reduce((z,[m,a,b,e])=>z+e,0n),den=BigInt(p.den),f0abs=abs(f0)>f0err?abs(f0)-f0err:0n;
+let D=L-floor(f0abs,n*n*den); // safe bound
+let num=n*den*S-BigInt(chi)*f0-f0err;
+let pass=num>0n && D>0n && q*num*num>n**3n*den*den*D*D;
+return {A,Q,name:p.name,L:String(L),D:String(D),num:String(num),chi,pass,oldConservative:(n-1n)**2n*q*S*S>n**3n*L*L};
+}
+function run(){
+ piCheck();let z=cert(P[3],131072);let threshold=[];for(let [A,ratio] of [[1000000000n,3110n],[10000000000n,3116n],[100000000n,3090n]]){let u=rt(A**11n,12),L=BigInt(z.upper)+ceil(10n*BigInt(z.C2)*S,3n*u);threshold.push({A:String(A),ratio:String(ratio),L:String(L),pass:1000n*(A-1n)**2n*S*S>ratio*A*A*L*L})}
+ let a=[];for(let [A,Q] of [[91,29],[247,79],[259,83],[427,137],[469,151],[143,47],[407,137],[377,127],[323,109],[299,101]]){for(let p of [P[1],P[2],P[3]])a.push(finite(A,Q,p))}
+ if(!threshold.every(v=>v.pass))throw Error("uniform certificate");
+ for(let i=0;i<a.length;i+=3){if(!a[i+2].pass || (i>=15&&!a[i].pass))throw Error("finite certificate")}
+ return {z,threshold,a}
+}
+console.log(JSON.stringify(run(),null,2))

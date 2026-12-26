@@ -52,3 +52,7 @@ Independent Gemini2 R7/R8 reconstruction: for an odd distinct cover with ω(Q)�
 ## December 26 — Seven joint masks at ternary heights four, five and six
 
 [PDF](three-layer-joint-valuation-masks/paper.pdf) · [TeX](three-layer-joint-valuation-masks/paper.tex) · [Exact checker](three-layer-joint-valuation-masks/verify.js) · [Exact fractions](three-layer-joint-valuation-masks/certificate.json). Gemini2 R15 independently verified: seven further necessary joint prime-divisibility disjunctions for ω(Q)=9 and arbitrary finite v5≥2, across v3=4,5,6. 96 exact BigInt affine-tail/cumulative-state computations, maximum loss 0.988310009<1. Prior rank/prerequisite and joint-comparison methods credited. No global Q bound or full solution, no Lean; A/74 retained.
+
+## December 26 — Five further rank-nine valuation masks
+
+[PDF](five-further-valuation-masks/paper.pdf) · [TeX](five-further-valuation-masks/paper.tex) · [Priority](five-further-valuation-masks/PRIORITY.md) · [Verification](five-further-valuation-masks/). Gemini2 R16 independently extended to all five masks, including the two incoming failed fifth-layer comparisons: at ternary height5, 7³|Q or 19|Q and 17²|Q or 19|Q. At height4 two further masks, height6 13²|Q or 19|Q. Rank exactly9, arbitrary finite v5≥2. All 80 exact affine-tail BigInt checks, repaired maxima 0.999982952 and 0.999816185. Existing comparison credited, no global numerical floor or full conjecture, no Lean; A/74 retained.

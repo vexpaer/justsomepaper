@@ -1,0 +1,263 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang},pdftitle={Arithmetic Gram rank obstructions for exact homocyclic Smith profiles}}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}\newtheorem{corollary}{Corollary}
+\title{Arithmetic Gram-Rank Obstructions for\\Exact Homocyclic Smith Profiles}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 26, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We prove a corner-free restriction on exact high-rank homocyclic
+Smith presentations. If a square integral matrix has only unit
+and $p^a$ primary factors, its Gram matrix cannot be a scalar plus
+a small-rank correction, except in explicitly described regimes.
+The obstruction is arithmetic: it follows from a rank-perturbation
+comparison between a matrix and its scaled inverse over the
+$p$-adic field. In particular at limiting rank fraction $\rho>1/2$
+and logarithmic scale $\lambda>1/2$, every scalar Gram correction
+with scalar of magnitude at most $n^{1+o(1)}$ has rank at least
+$(2\rho-1+o(1))n$, regardless of pivot geometry or real condition
+numbers. The same lower bounds persist for low-rank corrections
+modulo explicitly quantified prime powers and for scalar times
+unimodular Gram metrics. These exclude a class of design-based
+exact constructions not addressed by the earlier Schur-complement
+obstruction. The existence of general high-rank high-scale
+homocyclic signed presentations remains open.
+\end{abstract}
+\section{A non-Archimedean rank comparison}
+Fix a prime $p$. For an invertible matrix $X\in M_n(\mathbb Q_p)$,
+let its elementary valuations $x_1\le\cdots\le x_n$ be the unique
+integer exponents in a decomposition
+$X=L\operatorname{diag}(p^{x_i})R$ with $L,R\in GL_n(\mathbb Z_p)$.
+They may be negative. Put
+$N_X(t)=\#\{i:x_i\le t\}$ for integer $t$.
+The usual Smith decomposition over a discrete valuation ring,
+after multiplication by a suitable scalar power of $p$, supplies
+these exponents. We use the maximum coordinate $p$-adic norm;
+unimodular matrices preserve it because both they and their
+inverses have integral entries.
+
+\begin{lemma}[Rank perturbation, with modular noise]\label{rank}
+If $X-Y=R_0+E_0$ with $\operatorname{rank}R_0\le k$ and
+$\|E_0\|_p\le p^{-m}$ in the operator norm, then
+\[
+             |N_X(t)-N_Y(t)|\le k\quad(t<m).
+\]
+In the case $E_0=0$ the result holds for every integer $t$.
+\end{lemma}
+\begin{proof}
+For any integer $t$, the right Smith basis gives a subspace
+$V_X$ of dimension $N_X(t)$ on which
+$\|Xv\|_p\ge p^{-t}\|v\|_p$. The same basis construction for $Y$
+gives a subspace $W_Y$ of dimension $n-N_Y(t)$
+on which $\|Yv\|_p\le p^{-(t+1)}\|v\|_p$.
+If $N_X(t)-N_Y(t)>k$, dimension counting yields a nonzero
+$v\in V_X\cap W_Y\cap\ker R_0$.
+For $t<m$ we would then have
+\[
+ p^{-t}\|v\|_p\le\|Xv\|_p=\|Yv+E_0v\|_p
+       \le p^{-(t+1)}\|v\|_p,
+\]
+by the ultrametric inequality, a contradiction. Exchange $X,Y$
+for the other direction. This also proves the assertion without
+noise. No size or integrality restriction on $R_0$ is needed.
+\end{proof}
+The lemma is a direct local Smith analogue of rank interlacing;
+we use its explicit proof to include the noise threshold. Compare
+classical rank perturbation and invariant-factor interlacing
+\cite{thompson,thompsonsmith}.
+No claim of novelty for general rank interlacing or standard
+DVR linear algebra is intended.
+
+\section{Gram rank defect}
+Let $A$ be a nonsingular square integral matrix of order $n=h+r$
+with $p$-primary Smith list $(0^h,a^r)$, where $a\ge1$ and
+$h,r\ge1$. In particular $p^a A^{-1}$ is integral over $\mathbb Z_p$.
+This condition permits torsion at other primes; it holds for
+a purely homocyclic group $(\mathbb Z/p^a)^r$ with $h$ unit
+pivots. Let $c$ be a nonzero integer and $b=v_p(c)$.
+The two local lists of $A^T$ and $cA^{-1}$ are
+\[
+       (0^h,a^r),\qquad ((b-a)^r,b^h).
+\]
+The second list is in increasing order. The difference in their
+cumulative counts is computed directly.
+
+\begin{theorem}[Corner-free Gram rank and robustness]\label{gram}
+Suppose
+\[
+       AA^T-cT=R+E,
+\]
+where $T\in GL_n(\mathbb Z_p)$, $\operatorname{rank}_{\mathbb Q_p}R\le k$,
+and every entry of $E$ is in $p^m\mathbb Z_p$.
+Then
+\[
+ k\ge\max_{t<m-a}|N_{A^T}(t)-N_{cA^{-1}T}(t)|.
+\]
+If $E=0$, the following full lower bounds hold (for all $h,r$):
+\[
+\begin{array}{c|c|c}
+ b & \text{lower bound on }k & \text{threshold(s) giving this bound}\\ \hline
+ b=0<a & r & -a\\
+ 0<b<a & \max(r,|r-h|) & b-a,\ 0\\
+ b=a & |r-h| & 0\\
+ a<b<2a & \max(h,|r-h|) & 0,\ b-a\\
+ b=2a & h & 0,\ a\\
+ b>2a & n & a
+\end{array}
+\]
+These are the exact maximal cumulative-count discrepancies.
+The same displayed lower bounds persist in the noisy case
+if respectively $m>0$, $m>a$, $m>a$, $m>b$, $m>a$, $m>2a$.
+For $0<b<a$ the bound $r$ alone already holds when $m>b$.
+For $a<b<2a$, the weaker bound $k\ge h$ already holds
+when $m>a$.
+\end{theorem}
+\begin{proof}
+Left-multiply by $A^{-1}$:
+\[
+ A^T-cA^{-1}T=A^{-1}R+A^{-1}E.
+\]
+The first term has rank at most $k$. The second term has
+$p$-adic norm at most $p^{a-m}$, because the operator norm
+of $A^{-1}$ is $p^a$. Lemma~\ref{rank} proves the
+inequality. Right multiplication by $T$ preserves the
+elementary valuations, so the two lists just displayed apply.
+The thresholds in the table are obtained by directly comparing
+their counts. For $b<a$, at threshold $b-a<0$ the first count
+is zero and the second is $r$. If $0<b<a$, at zero the counts are $h,r$, giving the
+additional bound $|r-h|$. At $b=a$, at zero they are
+$h,r$. At $a<b<2a$ the two thresholds give respectively $h,0$
+and $h,r$. At $b=2a$, at zero they are $h,0$. At $b>2a$,
+at $a$ they are $n,0$. The indicated strict conditions on $m$
+ensure that the corresponding thresholds lie below $m-a$.
+\end{proof}
+The table gives lower bounds, not assertions about the existence
+of matrices realizing every row. All possible integer thresholds
+are covered because the counting functions are constant between
+their displayed valuation jumps.
+
+\begin{corollary}[High scale cannot use low-rank Gram corrections]
+Suppose $A_n$ is a family of signed integer matrices ($0,\pm1$ entries)
+with the above exact primary profile,
+$r/n\to\rho>1/2$ and $a\log p=(\lambda+o(1))\log n$
+for fixed $p$ and $\lambda>1/2$.
+If $0<|c_n|\le n^{1+o(1)}$ then, for any
+$p$-adically unimodular $T_n$,
+\[
+       \operatorname{rank}_{\mathbb Q_p}(A_nA_n^T-c_nT_n)
+       \ \ge\ (2\rho-1+o(1))n .
+\]
+If $v_p(c_n)<a$, the stronger lower bound is $r$.
+The same lower bound $r-h$ holds for a correction modulo
+$p^m$ provided $m>\max(a,v_p(c_n))$.
+\end{corollary}
+\begin{proof}
+The integer magnitude condition implies
+$b\log p\le\log|c_n|\le(1+o(1))\log n$,
+so $b<2a$ eventually. Since $r>h$ for sufficiently large $n$,
+the first four cases of Theorem~\ref{gram} give the result,
+including the modular version.
+\end{proof}
+This applies, for $T_n=I$, to any scalar-plus-low-rank Gram
+architecture with scalar bounded by the squared row norm
+scale. It also applies to elementary metrics unimodular over
+$\mathbb Z_p$ even when they are ill-conditioned over the reals.
+For example the scalar plus constant all-ones term typical
+of designs has rank-one correction; such a design cannot
+give an exact primary profile in the corollary's range.
+This does not exclude designs whose Gram error has linear
+rank, nor concentrated but unequal elementary valuations.
+It is independent of the earlier well-conditioned
+Schur-complement obstruction \cite{schur}, which assumes a
+unimodular corner and controls singular values of its residual
+multiplier. Neither result is a general nonexistence theorem.
+
+\section{General primary laws and design examples}
+The rank argument does not require the two-point profile. Let
+$x_i$ be arbitrary elementary valuations of an integral
+nonsingular $A$, and put $b=v_p(c)$ as above. For exact
+$AA^T-cT$ of rank at most $k$, Lemma~\ref{rank} gives
+\[
+  \left|\#\{i:x_i\le t\}-\#\{i:x_i\ge b-t\}\right|\le k
+             \quad(t\in\mathbb Z).
+\]
+In the noisy case with error divisible by $p^m$, this holds
+for $t<m-\max_i x_i$ by the same proof.
+In the exact case, the empirical distribution of the normalized
+elementary valuations differs from its reflection around $b/2$ (with the same
+normalization) by at most $k/n$ in Kolmogorov distance.
+In particular suppose $k=o(n)$, $x_i\log p/\log n$ has a weak
+limiting law $\mu$, and $b\log p/\log n\to\beta<\infty$.
+Reflection and translation preserve the corresponding convergence
+in law; the vanishing distance then forces
+$\mu$ to equal its reflection under $x\mapsto\beta-x$.
+Since the original valuations are nonnegative, this also forces
+support in $[0,\beta]$. A two-point law with positive mass at
+zero and another value is therefore either symmetric with equal
+masses about its midpoint, or degenerate. This gives a general
+law-level restriction within this Gram architecture.
+
+As a concrete geometry check, consider the symmetric projective
+point--hyperplane incidence matrix $A_0$ identified by the
+dot product, with $A_0^2=sI+gJ$ and constant row sum $q$.
+Let $H$ be its leading $(v-1)$-square block, $u$ its deleted
+last column above the final row, and $\mathbf1$ the all-ones vector
+of length $v-1$. The standard signed augmentation is
+$B=H-u\mathbf1^T$. Since
+$H^2=sI+gJ-uu^T$, $H\mathbf1=q\mathbf1-u$,
+calculation gives
+\[
+ BB^T=sI+gJ-q(u\mathbf1^T+\mathbf1u^T)+vuu^T.
+\]
+The Gram error has rank at most two. Tensoring such augmentations
+preserves the scalar-plus-relative-low-rank property:
+for factors $B_i$ of sizes $n_i$, a telescoping product yields
+\[
+ \frac{\operatorname{rank}((\otimes_i B_i)(\otimes_i B_i)^T
+                 -(\prod_i s_i)I)}{\prod_i n_i}
+ \le \sum_i \frac{2}{n_i}.
+\]
+The rank follows from rank multiplication for tensor products
+and subadditivity. This example illustrates the obstruction
+for a common design architecture, not a new projective incidence
+Smith formula: the exact square identity $B^2=sI$ already
+gives symmetry of its local valuations directly. The general
+law result covers Gram approximants for which that identity
+is unavailable.
+
+\section{Exact checks and limitations}
+The verifier tests the complete table on nonsingular signed
+three-by-three matrices with exact primary Smith factors and
+on larger random or structured matrices. It independently
+replays the rank/noise lemma with rational matrices, exact
+local pivot valuation computations, and low-rank perturbations.
+A sharp finite illustration at $b=2a$ is
+\[
+ A=\begin{pmatrix}1&1&1\\1&-1&1\\1&1&-1\end{pmatrix},
+ \quad\operatorname{SNF}(A)=(1,2,2),
+ \quad\operatorname{rank}(AA^T-4I)=1=h.
+\]
+Thus an exact high-rank finite presentation can have a low-rank
+Gram correction at scalar $p^{2a}$; the scalar magnitude
+hypothesis in the asymptotic corollary matters. The table is
+an arithmetic comparison, not an assertion of universal
+sharpness for signed matrices. No general numerical Schanuel
+result, exact intermediate high-scale construction, or Lean
+verification is claimed. AI assistance contributed to research,
+proof development and verification.
+
+\begin{thebibliography}{9}
+\bibitem{thompson} R. C. Thompson, The behavior of eigenvalues and
+singular values under perturbations of restricted rank,
+Linear Algebra and its Applications 13 (1976), 69--78.
+\bibitem{thompsonsmith} R. C. Thompson, Invariant factors under rank one perturbations,
+Canadian Journal of Mathematics 32 (1980), 240--245,
+\href{https://doi.org/10.4153/CJM-1980-018-9}{doi:10.4153/CJM-1980-018-9}.
+\bibitem{schur} X. Wang, Spectral constraints on exact high-scale
+homocyclic Smith presentations,
+\href{https://github.com/vexpaer/justsomepaper/commit/50c44cc4571e22ba192105ec6fe4ce0b20d6ddf7}{commit 50c44cc4},
+December 26, 2026.
+\end{thebibliography}
+\end{document}

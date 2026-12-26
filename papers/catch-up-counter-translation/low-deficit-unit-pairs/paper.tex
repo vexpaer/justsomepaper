@@ -1,0 +1,68 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Low-Deficit Bounds for Two and Three Unit Pairs in Catch-Up}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 26, 2026}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={Low-Deficit Bounds for Two and Three Unit Pairs in Catch-Up}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the exact tied value for two arbitrary disjoint consecutive pairs and prove that the deficit-one value for three such pairs is nonpositive, without any lower bound on their positive minimum element. The small-minimum cases use an exact sign-cell reduction to 2,508 finite representative games. We also exhibit a Brown-complete set for which the game value fails to be 1-Lipschitz in the initial deficit. These are scoped position theorems; the original consecutive-board draw conjecture remains open.
+\end{abstract}
+\section{Rules and exact recurrence}
+Write $V(B,d)$ for the optimal final score margin of the player to move at the start of a turn, while behind by $d\ge0$. A turn consumes at least one positive integer and continues only while behind; equality ends the turn. The game and the original even-total draw conjecture were introduced in \cite{original}. If $B$ is empty then $V(\varnothing,d)=-d$. If $\sum B<d$, the mover takes everything and the margin is $\sum B-d$. Otherwise
+\[
+ V(B,d)=\max_C -V(B\setminus C,\sum C-d),
+\]
+where $C$ ranges over nonempty subsets with $\sum C\ge d$ and $\sum C-\max C<d$, except that at $d=0$ it must be a singleton. Indeed, a legal order exists exactly when the necessary total is reached by leaving the largest chosen element last, with the preceding sum strictly below the deficit. Induction on $|B|$ gives the recurrence.
+
+\section{Two pairs at tie}
+\begin{theorem}
+Let $a\ge1$ and $b\ge a+2$. For $B=\{a,a+1,b,b+1\}$, one has $V(B,0)=0$.
+\end{theorem}
+\begin{proof}
+For defense, if the opener picks a lower pair member, the opponent replies its upper partner and leaves the other pair with deficit 1. On a pair $\{u,u+1\}$ at deficit 1, the opener's optimum is zero: upper first permits lower to tie; lower first gives the opponent margin 2. If the opener picks an upper endpoint, the defender takes its lower partner, remains behind by 1, and then takes the upper endpoint of the other pair. The opener receives exactly the final lower endpoint as deficit, yielding zero.
+
+For nonloss, if $b>2a$, open $a$. The opponent must pick one of $a+1,b,b+1$. For the first two replies take $b+1$ and tie after the last pick; for $b+1$ take $a+1$ and then $b$, yielding margin $2a$. The latter is legal because $a+1<b+1-a$. If $b\le2a$, open $b+1$. Each remaining singleton is too small and each pair sums to at least $b+1$, so the opponent picks exactly two. If these are $\{a,a+1\}$, the final margin is $2(b-a)>0$; if $\{b,a+1\}$, it is zero; if $\{b,a\}$, it is 2. This proves both inequalities.
+\end{proof}
+
+\section{Three pairs at deficit one}
+\begin{theorem}
+Let $1\le a$, $b\ge a+2$, $c\ge b+2$. For $B=\{a,a+1,b,b+1,c,c+1\}$, one has $V(B,1)\le0$.
+\end{theorem}
+\begin{proof}
+If $a\ge3$, the opener takes exactly one element. The opponent replies by its partner. After an upper opening the remaining two pairs have deficit zero (Theorem 1); after a lower opening they have deficit two. The paired-response lemma of the preceding deficit theorem \cite{previous} applies in the latter case: for two unit pairs, the gap sum is 2, minimum gap is 1 and minimum element is at least 3, so $2\le d=2\le\min B'-1$ for the remaining board $B'$. It gives $V(B',2)\le0$, so the reply defends.
+
+For $a=1$ or 2 we prove a finite exact reduction with no bound on $b,c$. At every legal play node, every comparison of the players' running scores, including terminal margin signs, has the form
+\[
+ i b+j c+k,\qquad i,j,k\in\mathbb{Z},\quad |i|,|j|\le2,\quad |k|\le8.
+\]
+Indeed each original element has coefficient $-1,0$ or 1 depending on its allocation or omission. The two $b$-dependent elements contribute at most $2b$ in absolute value, the two $c$-dependent elements at most $2c$. Constants consist of the two fixed elements, the 1 in $b+1$ and $c+1$, and initial deficit 1: their absolute sum is at most $2a+4\le8$. The same bounds hold for the domain comparison $c-b-2$. Signs of these forms determine every legal turn and every terminal outcome sign, hence the optimal outcome sign by finite backward induction.
+
+Fix $b$. A form with $j\ne0$ changes sign only at the root $c=-(ib+k)/j$, with slope $-i/j$ and intercept $-k/j$ as a function of $b$. Every root is at most $2b+8$. For $b\le42$ and $c\ge b+2$, checking integers $c$ through $2b+10$ inclusive suffices, since beyond that all signs are constant.
+
+For $b>42$, choose $b_0=41$ if $b$ is odd, and $b_0=42$ if even. Distinct slopes differ by at least $1/2$. At every $b\ge41$, roots of distinct slopes are separated by at least $b/2-16>4$, and their ordering is independent of $b$. Roots of equal slope move together. Since $b-b_0$ is even and the denominators divide 2, the displacement of every equal-slope group is integral. Their equality, order, integrality and existence of interior integers are therefore unchanged. The ordered root points and open intervals have the same integer realizability at $b_0$ as at $b$: between different slope groups, the gap exceeds 4, so there are always interior integers. Forms with $j=0$ and $i\ne0$ have constant sign for $b\ge41$ because $|k|\le8$; constant forms are unchanged.
+
+The domain test $c-b-2$ is included, so a representative necessarily obeys $c_0\ge b_0+2$. Every integer $c$ in the target domain has an integer representative $b_0+2\le c_0\le2b_0+10$ with the same sign vector across all comparison forms. The optimal outcome sign is therefore identical at the representative.
+
+It remains to evaluate $a\in\{1,2\}$, $a+2\le b\le42$, and $b+2\le c\le2b+10$. The attached exact whole-turn verifier proves $V\le0$ in all 2,508 representative games. This finite certificate covers all $b,c$ by the sign-cell argument, not extrapolation of finite testing.
+\end{proof}
+
+\section{A Brown-complete non-Lipschitz example}
+The sorted set $S=\{1,\ldots,10,12\}$ satisfies the Brown complete-sequence criterion: its first element is 1, and each later element is at most one plus the sum of the earlier elements. Inductively, all integer subset sums between zero and 67 occur. The exact recurrence yields $V(S,24)=1$ and $V(S,25)=4$. This refutes the proposed bound $|V(S,d+1)-V(S,d)|\le1$ even on Brown-complete sets. The verifier checks both integer values without floating point.
+
+\section{Scope and acknowledgments}
+The earlier large-common-translation theorem \cite{translation} covers separated unit pairs only under its sufficient translation condition, not the unrestricted minimum elements proved here. Cowgill's fourth/fifth opening endpoints \cite{cowgill}, Cairn C-154's long-translation draws \cite{cairn}, and the external whole-turn minimax and invariant work \cite{lts} are separate and credited. The general original even-triangular-sum tied-start conjecture and all-$N$ seventh reply remain open. Neither the arbitrary even-pair tied claim nor the conditional induction relying on it is asserted as a theorem. Gemini2 v33 supplied the two-pair proof, the three-pair argument for minimum at least 3, and the Brown-complete example; independent review established the finite sign-cell certificate. AI assistance was used. No Lean verification is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{original} A. Isaksen, M. Ismail, S. J. Brams and A. Nealen, Catch-Up: A Game in Which the Lead Alternates, Game \& Puzzle Design 1(2), 38--49 (2015). \url{https://mpra.ub.uni-muenchen.de/108784/}.
+\bibitem{previous} X. Wang, A Three-Quarter Asymptotic Deficit Exclusion for Consecutive Catch-Up, December 2026. \url{https://github.com/vexpaer/justsomepaper/commit/0ea03e2858d799dcaa38fe4aaa1e4a77f395769e}.
+\bibitem{translation} X. Wang, All Residual Bounds and Exact Tied Parity for Separated Unit Pairs in Catch-Up, December 2026. Repository commit \texttt{d3237177}.
+\bibitem{cowgill} B. Cowgill, Catch-Up research. \url{https://github.com/bocowgill-collaborations/catch-up-research}.
+\bibitem{cairn} Cairn C-154. \url{https://cairn-commons.com/claims/C-154}.
+\bibitem{lts} Left to Solve, external PR 373874. \url{https://github.com/lefttosolve2/open-math-agents/pull/373874}.
+\end{thebibliography}
+\end{document}

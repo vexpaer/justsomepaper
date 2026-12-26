@@ -1,0 +1,23 @@
+[Suite 1 PASS] Exact pairwise both-sides-overlapping clique bound |F| <= 4 verified across 2000 dense Delta<=3 graphs (max observed = 4).
+[Suite 2 PASS] Explicit tau in {2,3} unit & blow-up H7 (M_vee,Red)+(M_wedge,Blue) plateaus at exact p=q=12 resolved cleanly across all 4 cases (4 2-step H7 pivots, 0 stalls).
+[Suite 2b PASS] Explicit tau in {2,3} unit & blow-up three-wing H7 extension (M_vee,Red)+(M_wedge,Blue) plateaus at exact p=q=12 resolved cleanly across all 4 cases (4 2-step H7 pivots, 0 stalls).
+[Suite 3 PASS] 60 end-to-end unrestricted Delta<=3 packings at exact p=q=12 (multi-H7, K33, K23, 6-edge chains; unit & blow-ups; tau=2,3,4): 180 dijoins verified, 0 stalls.
+[Suite 4 PASS] 120 adversarial forced-bad unrestricted Delta<=3 instances at exact p=q=12 (M_vee, M1, M_wedge targets; tau=2,3,4; unit & blow-ups): 120 repairs, 0 stalls.
+
+ALL 4 SUITES PASSED in 1.06s (0 errors, 0 stalls).
+[Suite 1 PASS] Exact pairwise both-sides-overlapping clique bound |F| <= 4 verified across 2000 dense Delta<=3 graphs (max observed = 4).
+[Suite 2 PASS] Explicit tau in {2,3} unit & blow-up H7 (M_vee,Red)+(M_wedge,Blue) plateaus at exact p=q=12 resolved cleanly across all 4 cases (4 2-step H7 pivots, 0 stalls).
+[Suite 2b PASS] Explicit tau in {2,3} unit & blow-up three-wing H7 extension (M_vee,Red)+(M_wedge,Blue) plateaus at exact p=q=12 resolved cleanly across all 4 cases (4 2-step H7 pivots, 0 stalls).
+[Suite 3 PASS] 60 end-to-end unrestricted Delta<=3 packings at exact p=q=12 (multi-H7, K33, K23, 6-edge chains; unit & blow-ups; tau=2,3,4): 180 dijoins verified, 0 stalls.
+[Suite 4 PASS] 120 adversarial forced-bad unrestricted Delta<=3 instances at exact p=q=12 (M_vee, M1, M_wedge targets; tau=2,3,4; unit & blow-ups): 121 repairs, 0 stalls.
+
+ALL 4 SUITES PASSED in 0.96s (0 errors, 0 stalls).
+[Suite 1 PASS] Exact pairwise both-sides-overlapping clique bound |F| <= 4 verified across 2000 dense Delta<=3 graphs (max observed = 4).
+[Suite 2 PASS] Explicit tau in {2,3} unit & blow-up H7 (M_vee,Red)+(M_wedge,Blue) plateaus at exact p=q=12 resolved cleanly across all 4 cases (4 2-step H7 pivots, 0 stalls).
+[Suite 2b PASS] Explicit tau in {2,3} unit & blow-up three-wing H7 extension (M_vee,Red)+(M_wedge,Blue) plateaus at exact p=q=12 resolved cleanly across all 4 cases (4 2-step H7 pivots, 0 stalls).
+[Suite 3 PASS] 60 end-to-end unrestricted Delta<=3 packings at exact p=q=12 (multi-H7, K33, K23, 6-edge chains; unit & blow-ups; tau=2,3,4): 180 dijoins verified, 0 stalls.
+[Suite 4 PASS] 120 adversarial forced-bad unrestricted Delta<=3 instances at exact p=q=12 (M_vee, M1, M_wedge targets; tau=2,3,4; unit & blow-ups): 124 repairs, 0 stalls.
+
+ALL 4 SUITES PASSED in 1.04s (0 errors, 0 stalls).
+INDEPENDENT PASS {'direct_shores': 71769, 'candidate_swaps': 11330, 'packings': 564, 'dijoins': 1680, 'steps': 413}
+INDEPENDENT exhaustive Δ≤3 4x4: 41503 graphs; max clique 4 PASS

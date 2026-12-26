@@ -1,0 +1,78 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang}}
+\title{Odd-prime Paley--Vieta signings and the eventual full range of two-subset Kneser graphs}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 26, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We prove an explicit deterministic signing with norm strictly below the Ramanujan bound for $K(N,2)$ for every $N\ge181$. The odd-prime construction, using quadratic-character sum kernels and the classical Kloosterman bound, fills all sufficiently large non-dyadic gaps left by the earlier binary Walsh construction. It has a sharper norm bound for primes congruent to $3$ modulo $4$. The remaining small finite gap is not claimed closed, and general Bilu--Linial remains open. AI-assisted work (Gemini2 Round 19 and Dot independent correction and extension); no Lean formalization.
+\end{abstract}
+\section{Explicit signing and norm bound}
+Write $\chi$ for the Legendre symbol on $\mathbb F_p$, with $\chi(0)=0$, and $\eta$ for its extension given by $\eta(0)=1$, $\eta(t)=\chi(t)$ otherwise. For any odd prime $p$, choose $V\subseteq\mathbb F_p^\times$ with $|V|=N\ge5$. Label an unordered pair $A=\{a,b\}$ by $w(A)=(a+b,ab)$; the label is injective because it specifies the roots of a monic quadratic. Put
+\[
+ M_{A,B}=\eta(w_1(A)+w_1(B))\eta(w_2(A)+w_2(B)),\qquad
+ S_{A,B}=1_{A\cap B=\varnothing}M_{A,B}.
+\]
+Then $S$ is a symmetric signing of $K(N,2)$, with degree $d=\binom{N-2}{2}$.
+\begin{theorem}
+For every such $p,V$, the signing satisfies
+\[
+ \|S\|\le \begin{cases}p+4\sqrt p+6,&p\equiv3\pmod4,\\
+ p+6\sqrt p+6,&p\equiv1\pmod4.\end{cases}
+\]
+Consequently there is an explicit strict Ramanujan signing of $K(N,2)$ for every integer $N\ge181$.
+\end{theorem}
+\begin{proof}
+Set $Q_{u,v}=\chi(u+v)$, $R_{u,v}=1_{u+v=0}$ and $H=Q+R$, indexed by $\mathbb F_p$. The standard exact quadratic character identity gives $QQ^t=pI-J$: diagonal entries are $p-1$, and off-diagonal entries equal $-1$ by the count of solutions to a nonsingular split hyperbola. Thus $\|H\|\le\sqrt p+1$. If $p\equiv3\pmod4$, then $(QR^t)_{u,v}=\chi(u-v)$ is skew-symmetric, and
+\[
+ HH^t=(p+1)I-J,\qquad \|H\|^2=p+1.
+\]
+The complete matrix $M$ is a principal submatrix of $H\otimes H$, by injectivity of the labels, so $\|M\|\le\|H\|^2$.
+
+Let $P_x$ be the coordinate projection onto pairs containing $x\in V$. Each vertex belongs to two stars. Entrywise counting gives the exact identity
+\[
+ S=M+\operatorname{diag}(M)-\sum_{x\in V}P_xMP_x.
+\]
+For the star at $x$, label its pairs by $y\in V\setminus\{x\}$. Its submatrix is a principal submatrix of the Hankel kernel $h_x(y+z)$ where
+\[
+ h_x(t)=\eta(t+2x)\eta(xt).
+\]
+Importantly, this is not generally $\chi(x)\eta(t+2x)\eta(t)$ at $t=0$ when $x$ is nonsquare. The correct comparison is with $\chi(x)\chi(t(t+2x))$: the values agree except at the two distinct roots $0,-2x$, each discrepancy having magnitude one. Therefore every Fourier coefficient differs by at most two in absolute value from the corresponding coefficient of that quadratic-character sequence.
+
+For completeness, put $e_p(s)=\exp(2\pi i s/p)$. Upon writing $s=t+x$, the nonzero-frequency coefficient, up to a unit phase, is
+\[
+ \sum_s\chi(s^2-x^2)e_p(as)
+ =\sum_{u\ne0}e_p\bigl((a/2)(u+x^2/u)\bigr),\qquad a\ne0.
+\]
+Indeed $1+\chi(s^2-x^2)$ counts solutions $y$ to $s^2-y^2=x^2$, and $u=s-y\ne0$ parametrizes these by $s=(u+x^2/u)/2$; the plain additive sum vanishes for $a\ne0$. At frequency zero the character sum is $-1$ by the same parametrization. Weil's classical Kloosterman estimate~\cite{Weil} bounds the displayed sum by $2\sqrt p$ since both parameters are nonzero. Column reflection changes the Hankel matrix into a circulant with Fourier singular values, so $\|P_xMP_x\|\le2\sqrt p+2$. This also proves the bound for every nonzero $x$, not just square $x$.
+
+As $\sum_x\|P_xv\|^2=2\|v\|^2$, the sum of the symmetric star matrices has norm at most $4\sqrt p+4$. Adding the diagonal bound one gives
+$\|S\|\le\|H\|^2+4\sqrt p+5$, establishing the two claimed bounds.
+
+The target is $2\sqrt{d-1}=\sqrt{2(N-1)(N-4)}$. For $N\ge1029$, Nagura's theorem~\cite{Nagura} supplies $N<p<6N/5$. The inequality
+\[
+ 6N/5+6\sqrt{6N/5}+6<\sqrt{2(N-1)(N-4)}
+\]
+holds at $1029$ by squaring, and persists because the derivative of the left-hand side is below $7/5$ there and decreases, while the derivative of the right-hand side exceeds $\sqrt2>7/5$. For $181\le N\le1028$, check the least prime greater than $N$ with unrestricted congruence and the least such prime congruent to $3$ modulo $4$. For candidate bound $p+c+k\sqrt p$ with $c=6$, $k\in\{4,6\}$, the strict inequality follows exactly from
+\[
+ Y=2(N-1)(N-4)-(p+c)^2-k^2p>0,\quad
+ Y^2>4(p+c)^2k^2p.
+\]
+The included integer verifier confirms every one of these 848 consecutive integers (181 uses $p=191,k=4$), as well as the Nagura endpoint and the preceding Round 19 bound for $318\le N\le1028$. No floating-point inequalities are used in this range proof.
+\end{proof}
+\section{Scope and independent checks}
+The unsigned Kneser eigenvalues here are $d,-(N-3),1$ (R16 and standard Kneser theory~\cite{KS}), so every graph in the theorem is connected, nonbipartite and unsigned Ramanujan. The same odd-prime analytic criterion also succeeds at $149,150$, $159$--$166$, and $172$--$178$. These extra ranges supplement the binary terminal intervals from the preceding pair-label Walsh bound~\cite{R16}. We do not claim the entire lower finite band is solved. The 13 small finite certificates from Round 19 were independently reproduced, including the exact signed-matrix hashes; these are alternative signings for already-covered small orders, not new graph coverage.
+
+The original submitted proof's zero-extension factorization at the exceptional root was incorrect; the corrected proof above resolves it without weakening the result. The stronger $p\equiv3\pmod4$ bound is an independent refinement lowering the unconditional cutoff from $318$ to $181$. The verifier checks 7,013,422 exact star-entry comparisons, 21,526 hyperbola counts, seven exact Gram identities, all 711 original and 848 improved integer interval tests, and two strict integer positive-definiteness certificates for each of the 13 small examples. Run \texttt{python3 verify.py} with NumPy. Cholesky proposes an integer factor, and the exact symmetric strictly diagonally dominant residual certifies each finite test; overflow is guarded. The analytic theorem uses classical Weil and Nagura estimates, not the finite experiments.
+
+\begin{thebibliography}{9}
+\bibitem{BL} Y. Bilu and N. Linial, Ramanujan signing of regular graphs, Combinatorics, Probability and Computing 13 (2004), 911--912.
+\bibitem{Weil} A. Weil, On some exponential sums, Proc. Natl. Acad. Sci. USA 34 (1948), 204--207.
+\bibitem{Nagura} J. Nagura, On the interval containing at least one prime number, Proc. Japan Acad. 28 (1952), 177--181.
+\bibitem{KS} M. Krebs and A. Shaheen, On the spectra of Johnson graphs, Electronic Journal of Linear Algebra 17 (2008), 154--167.
+\bibitem{R16} X. Wang, Pair-label Walsh signings of Kneser graphs, December 26, 2026, justsomepaper, commit \texttt{8eb9b768}.
+\end{thebibliography}
+\end{document}

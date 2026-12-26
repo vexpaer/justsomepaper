@@ -1,0 +1,5 @@
+q=3: restricted cycle Laplacian leading minors [6, 27]
+q=4: restricted cycle Laplacian leading minors [6, 20, 64]
+exact cyclic phase checks: 2000 PASS
+frequency 5 exclusions: PASS
+finite order Sobolev regularity inequalities: 20300 PASS

@@ -54,3 +54,7 @@ Independent Gemini2 v24/v25 reconstruction: symbolic infinite-translation Catch-
 ## December 26 — Low-deficit two and three unit pairs
 
 [PDF](low-deficit-unit-pairs/paper.pdf) · [TeX](low-deficit-unit-pairs/paper.tex) · [Priority](low-deficit-unit-pairs/PRIORITY.md) · [Verification](low-deficit-unit-pairs/). Gemini2 v33 independently extended: arbitrary separated two unit pairs at tie have exact value zero; arbitrary three unit pairs at deficit one have mover value ≤0, including smallest element 1 or 2 via an exact affine sign-cell reduction to 2,508 representative games. Brown-complete set {1,…,10,12} disproves unit-Lipschitz deficit claim (margins 1 and 4). Prior high-translation and paired-response bounds credited, no general tied-start or seventh endpoint solution, no Lean; A/71 retained.
+
+## December 26 — Four unit pairs endpoint criterion
+
+[PDF](four-unit-pair-endpoint-criterion/paper.pdf) · [TeX](four-unit-pair-endpoint-criterion/paper.tex) · [Priority](four-unit-pair-endpoint-criterion/PRIORITY.md) · [Verification](four-unit-pair-endpoint-criterion/). Gemini2 v34 independently strengthened: four disjoint unit pairs with lower endpoints u1<u2<u3<u4 and gaps≥2 have exact tied value zero and maximal opening nonloss whenever 3u1≥2u4+1 (incoming 4u1≥3u4). New region beyond previous common-translation cutoff; 6,249 independent whole-turn games, 4,565 beyond incoming and 3,609 outside old translation, four exact auxiliary obstruction values. General four/all-even pairs and seventh endpoint still open, no Lean. A/71 retained.

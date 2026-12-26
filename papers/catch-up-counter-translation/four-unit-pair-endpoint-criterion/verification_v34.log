@@ -1,0 +1,28 @@
+=== Part 1: Theorem 1 (G_four_unit_pairs_zero_exact) — PROVED for ALL 4*u1 >= 3*u4 ===
+  M(B_4, 0) == 0 (4*u1 >= 3*u4, sampled u1=18..60): 1112 / 1112 (fails=0)
+  P1 opening u4+1 >= 0 on same instances: 1112 / 1112 (fails=0)
+
+=== Part 2: Large-Shift P2:M Defense on B_{2k} \ {x,y} at d''=2M-x-y (M=u_{2k}+2) ===
+  m=2 (4 gap profiles, u1=1000, M=u_m+2): 24 / 24 (fails=0)
+  m=4 (4 gap profiles, u1=1000, M=u_m+2): 112 / 112 (fails=0)
+  m=6 (4 gap profiles, u1=1000, M=u_m+2): 264 / 264 (fails=0)
+
+=== Part 3: Lemma 1 (m=2, d=2) Boundary & m=6, d=0 Finite Checks ===
+  m=2, d=2 <= 0 (u1=3..20, u2=u1+2..u1+12): 198 / 198 (fails=0)
+  Unique small-u1 exception M({2,3,4,5}, 2) = 2
+  m=6, d=0 == 0 (u1 in {1,2,3,5,10,50}, uniform gaps {1,2,3,5}): 24 / 24 (fails=0)
+
+=== Part 4: Exact Obstructions for Naive All-m Induction ===
+  Small-shift top-singleton: M({5,6,7,8,10}, 10) = 2 (> 0)
+  Q(r=2, b-a-1): M({1000,1003,1004,1009,1012,1013}, 8) = 1 (> 0)
+  Q(r=2, b-a-1): M({1000,1001,1004,1009,1012,1013}, 4) = 1 (> 0)
+
+=== Part 5: Preserved Status Boundaries & Counterexamples ===
+  v6 (d=34, L* FALSE): -53
+  Odd-T_N: N=9 -> -1, N=10 -> -1
+
+OVERALL: ALL_PASS
+(NOTE: v33 merged at main cb797e43; v31 merged as A/71; v29 merged as A/67;
+ v30 HOLD; v32 not merged. Cowgill 4th/5th, Cairn C-154, and external unmerged
+ LTS PR #373874 credited. Global (L*) FALSE per v6; odd-T_N N=9,10 -> -1;
+ all-even-pairs m>=6 proof, all-N N-6 forcing DAG, and original even-T_N (C) OPEN.)

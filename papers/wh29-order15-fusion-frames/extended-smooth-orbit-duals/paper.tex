@@ -1,0 +1,159 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+\newcommand{\Tr}{\operatorname{Tr}}
+
+\title{Extended smooth multi-coset quadratic Weyl duals for odd Clifford stabilizers}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 26, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Within the previously verified prime-order kernel reduction for an odd Weyl--Heisenberg SIC dimension $d=AQ$, we construct three rational $T$-orbit quadratic Weyl duals. For $p_{\min}(A)\ge7$ they exclude the two nonprincipal local eigenspaces up to $A/Q=3.098$ at $A\ge10^8$ and $3.115$ at $A\ge10^9$, and exclude all three up to $2.888$ at $A\ge10^{11}$ and $2.889$ at $A\ge10^{12}$. For $p_{\min}(A)\ge11$ the full-space bound improves the previous $2.950$ to $2.957$ for $A\ge10^{13}$. Six three-prime dimensions pass the new full-space test; three also strictly fail the corresponding preceding signed-trace principal test. These are comparisons with specified earlier certificates, not an exhaustive dimension-priority claim. The theorem is conditional on SIC existence, uses the fixed local kernel hypotheses, and does not establish universal cyclicity. AI-assisted research (Gemini1 R291, independently revised); not formalized in Lean.
+\end{abstract}
+
+\section{Scope, local reduction, and Weyl conventions}
+Throughout, let \(d=AQ\) be an odd WH SIC-POVM dimension where \(Q=q^e\) is the full power of the largest prime dividing \(d\), \(\gcd(A,Q)=1\), \(p_{\min}(A)\ge 5\), and
+\[
+ Q < A < 4Q - 5, \qquad 3A \le 10Q.
+\]
+We work strictly within the prime-order kernel reduction established in~\cite{r287,r289}: for any odd-order projective unitary Clifford stabilizer subgroup, its kernel on the largest-prime factor reduced modulo \(q\) is a \(3\)-group, and any element of order three in this kernel acts actively on every prime-power factor of \(A\) while acting trivially on \(Q\) (since the congruence kernel modulo \(q\) is a \(q\)-group and \(q\ge 7\)). Centering the local action via invertibility of \(F-I\) at every prime dividing \(A\), we obtain a normalized local unitary \(U\) with \(U^3=I\) such that the reduced density matrix \(\rho_A=\Tr_Q(|\psi\rangle\langle\psi|)\) is supported on a single local eigenspace \(E_k\) of \(U\) (\(k\in\{0,1,2\}\)), precisely because the global kernel element acts trivially on the complementary factor \(Q\). We do not assume single-eigenspace support for arbitrary global order-three Clifford eigenstates. By the WH SIC condition, the displacement expectations \(c_w=\Tr(\rho_A D_w)\) satisfy \(c_0=1\) and \(|c_w|=(AQ+1)^{-1/2}\) for all \(w\ne 0\). If all three eigenspaces \(E_0,E_1,E_2\) are excluded, the kernel is trivial and the odd subgroup of \(\mathrm{SL}_2(\mathbb{F}_q)\) is cyclic of order dividing \((q-1)/2\) or \((q+1)/2\).
+
+We use the exact Weyl conventions of~\cite{r287,r289}: \(\langle (x,y),(a,b)\rangle = ya - xb\), \(D_x D_y = \omega^{\langle x,y\rangle/2} D_{x+y}\) with \(\omega = e^{2\pi i/A}\), \(S=(F-F^2)/3\), \(L(w)=\langle w,Sw\rangle/4\), \(\chi=(-3/A)\), and
+\[
+ W_t = A^{-1}\sum_{w\in(\mathbb{Z}/A\mathbb{Z})^2} \omega^{t L(w)} D_w.
+\]
+Whenever \(t+v\) is a unit modulo \(A\), \(W_t W_v = \chi W_{(tv-3)/(t+v)}\), \(W_t^\dagger = W_{-t}\), \(U = \chi W_1\), and \(U W_t = W_{T(t)}\) where \(T(t)=(t-3)/(t+1)\) is a Möbius transformation of order three (\(T^3=\mathrm{id}\)).
+
+\section{Extended smooth multi-coset duals}
+For the principal eigenspace \(k=0\), given a finite collection of rational \(T\)-orbits \((u_j,v_j,w_j)\) ordered by \(v_j=T(u_j)\), \(w_j=T^2(u_j)\), we set
+\[
+ X_0 = \Re U + \chi\left\{\beta_0(W_0 - \Re W_3) + \sum_{j=1}^{J}\left[\beta_{2j-1}\Re(W_{u_j}-W_{v_j}) + \beta_{2j}\Re(W_{u_j}-W_{w_j})\right]\right\}.
+\]
+For the nonprincipal eigenspace \(k=1\), with \(\zeta=e^{2\pi i/3}\), \(Z_{1,j}=W_{u_j}-\zeta^2 W_{v_j}\), and \(Z_{2,j}=W_{u_j}-\zeta W_{w_j}\) (both commuting with \(U\) and vanishing on \(E_1\)), we set
+\[
+ X_1 = \Re(\zeta^{-1}U) + \chi\left[g_0(W_0+W_3+W_{-3}) + \sum_{j=1}^{J}\left(g_{4j-3}\Re Z_{1,j} + g_{4j-2}\Im Z_{1,j} + g_{4j-1}\Re Z_{2,j} + g_{4j}\Im Z_{2,j}\right)\right],
+\]
+and obtain \(X_2\) for \(k=2\) by conjugating scalar phases and negating imaginary-part weights, so \(f_2(x)=f_1(-x)\). Whenever every prime dividing any denominator of \(u_j,v_j,w_j\) or any numerator/denominator of \(u_j+1,v_j+1,w_j+1\) is strictly smaller than \(p_{\min}(A)\), all \(W_t\) and \(T\)-identities are well-defined modulo \(A\), \(X_k\) is Hermitian, \(X_k|_{E_k}=I_{E_k}\), and its Weyl symbol is \(c(w)=\chi f(2\pi D^{-1}L(w)/A)/A\) with \(D=\operatorname{lcm}_j\operatorname{denom}(u_j,v_j,w_j)\).
+
+We construct three explicit duals (all \(T\)-cycles and prime exclusions verified in exact integer rational arithmetic in \texttt{build\_coefficients.py}):
+\begin{enumerate}
+\item \textbf{Nonprincipal \(k\in\{1,2\}\), \(p_{\min}(A)\ge 7\), \(D=30\) (5 orbits):}
+\begin{gather*}
+(-5,\,2,\,-1/3),\quad (-7,\,5/3,\,-1/2),\quad (-4,\,7/3,\,-1/5),\\
+(-9,\,3/2,\,-3/5),\quad (-11,\,7/5,\,-2/3),
+\end{gather*}
+with
+\begin{align*}
+1000\,g &= (175, 125, -126, -63, 103, -31, 74, 9, 7, -21, 42,\\ 
+&\qquad 2, -11, 8, 1, -20, -14, -21, -8, 10, 1)
+\end{align*}
+and exact enclosure \(f_1(0)\in[-0.067201,-0.067200]\), so \(|f_1(0)|<1\).
+
+\item \textbf{Principal \(k=0\), \(p_{\min}(A)\ge 7\), \(D=180\) (9 orbits):}
+the 5 orbits above together with
+\[
+(-13/3,\,11/5,\,-1/4),\quad (-7/2,\,13/5,\,-1/9),\quad (-17,\,5/4,\,-7/9),\quad (-19,\,11/9,\,-4/5),
+\]
+ordered as \((-5,2,-1/3)\), \((-7,5/3,-1/2)\), \((-4,7/3,-1/5)\), \((-13/3,11/5,-1/4)\), \((-9,3/2,-3/5)\), \((-11,7/5,-2/3)\), \((-7/2,13/5,-1/9)\), \((-17,5/4,-7/9)\), \((-19,11/9,-4/5)\), with
+\begin{align*}
+1000\,\beta^{(180)} &= (-304, 320, -289, -136, 54, -105, 25, 20, 4, 25,\\
+&\qquad -60, -36, 26, -37, -3, -1, -1, -1, 3).
+\end{align*}
+
+\item \textbf{Principal \(k=0\), \(p_{\min}(A)\ge 11\), \(D=1260\) (18 orbits):}
+the 9 orbits above together with
+\begin{gather*}
+(-5/2,\,11/3,\,1/7),\quad (-19/5,\,17/7,\,-1/6),\quad (-17/3,\,13/7,\,-2/5),\\
+(-6,\,9/5,\,-3/7),\quad (-13,\,4/3,\,-5/7),\quad (-15,\,9/7,\,-3/4),\\
+(-23/5,\,19/9,\,-2/7),\quad (-8,\,11/7,\,-5/9),\quad (-11/4,\,23/7,\,1/15),
+\end{gather*}
+ordered as in \texttt{build\_coefficients.py}, with
+\begin{align*}
+1000\,\beta^{(1260)} &= (-333, 353, -315, -167, 78, -130, 39, 24, -9, 17, -42, -48, 120,\\
+&\qquad -36, -13, -6, 11, -5, 25, 2, -8, 102, -19, 4, 24, -4, -6, -5, 11,\\
+&\qquad 13, 16, 10, -8, -4, -1, 9, -14).
+\end{align*}
+\end{enumerate}
+
+\section{Certified uniform bounds via circular \texorpdfstring{$M$}{M}-grid Fourier aliasing}
+Write \(N_A(r)=\#\{w\in(\mathbb{Z}/A\mathbb{Z})^2 : D^{-1}L(w)\equiv r\pmod A\}\) and set \(B_A = A^{-2}\sum_r N_A(r)|f(2\pi r/A)|\). Since \(|f(0)|\le 1\) in all three cases, the WH SIC modulus identity gives
+\[
+ 1 - \frac{1}{A} \le |\Tr(X_k \rho_A) - c(0)| \le (AQ+1)^{-1/2}\sum_{w\ne 0}|c(w)| < \sqrt{A/Q}\, B_A,
+\]
+ruling out eigenspace \(E_k\) whenever \(A/Q \le (1-1/A)^2 / B_A^2\). The signed-trace refinement in~\cite{r290} uses the exact identity $c(0)=\chi f(0)/A$ and removes its absolute value from the sum:
+\[
+ 1-\chi f(0)/A < \sqrt{A/Q}\,\bigl(B_A-|f(0)|/A^2\bigr)
+\]
+as a necessary condition for support on $E_k$ (assuming the left-hand side is positive). This sharper condition is used in the finite comparisons.
+
+Let \(I=(2\pi)^{-1}\int_0^{2\pi}|f(x)|\,dx\). For \(f(x)=a_0+\sum_{m>0}(a_m\cos mx + b_m\sin mx)\), choose an integer \(C_2\ge 3\bigl(\frac{1}{2}\sum_{m>0}m^4(a_m^2+b_m^2)\bigr)^{1/2}\). As established in~\cite{r289}, distributional integration by parts gives \(|\widehat{|f|}(n)|\le C_2/n^2\) for \(n\ne 0\), yielding both the finite-to-continuous discrepancy bound and the circular equispaced \(M\)-grid aliasing bound:
+\[
+ |B_A - I| \le \frac{10\,C_2}{3}\,\frac{\sigma_1(A)}{A^2}, \qquad
+ I \le \frac{1}{M}\sum_{r=0}^{M-1}\left|f\!\left(\frac{2\pi r}{M}\right)\right| + \frac{10\,C_2}{3\,M^2}.
+\]
+Using pure-integer fixed-point arithmetic (scale \(S=10^{26}\), Machin rational bounds for \(\pi\), bidirectional alternating Taylor remainders \([L-\mathrm{rem}, H+\mathrm{rem}]\) after argument halving, and complex rotation recurrence with global Euclidean error control; all bounds and inequalities in integer arithmetic; decimal prints are explanatory), we obtain the following certified table:
+\begin{center}
+\small\begin{tabular}{lrrrr}
+\toprule
+Dual & Grid \(M\) & \(C_2\) & Upper bound on \(I\) & Lower bound \(I^{-2}\) \\
+\midrule
+Nonprincipal \(D=30\) (\(p_{\min}\ge 7\)) & \(65{,}536\) & \(11{,}467\) & \(0.566341394\) & \(3.117765\) \\
+Principal \(D=180\) (\(p_{\min}\ge 7\)) & \(262{,}144\) & \(433{,}924\) & \(0.588304774\) & \(2.889317\) \\
+Principal \(D=1260\) (\(p_{\min}\ge 11\)) & \(1{,}048{,}576\) & \(63{,}828{,}218\) & \(0.581437535\) & \(2.957970\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+For all primes \(p\ge 7\), monotonicity of \((p/(p-1))^{12}/p\) and \(7^{11} < 6^{12}\) give \(\sigma_1(A)/A < A^{1/12}\); similarly for \(p\ge 11\), \(11^{24} < 10^{25}\) gives \(\sigma_1(A)/A < A^{1/25}\). Substituting exact integer lower roots for \(A_0^{11/12}\) and \(A_0^{24/25}\) yields our main uniform theorem.
+
+\begin{theorem}\label{thm:uniform}
+Under the prime-order kernel reduction hypotheses of Section~1:
+\begin{enumerate}
+\item For \(p_{\min}(A)\ge 7\), nonprincipal local eigenspaces \(E_1,E_2\) are excluded whenever \(A\ge 10^8\) and \(A/Q\le 3.098\), or \(A\ge 10^9\) and \(A/Q\le 3.115\).
+\item For \(p_{\min}(A)\ge 7\), all three local eigenspaces \(E_0,E_1,E_2\) are excluded whenever \(A\ge 10^{11}\) and \(A/Q\le 2.888\), or \(A\ge 10^{12}\) and \(A/Q\le 2.889\).
+\item For \(p_{\min}(A)\ge 11\), all three local eigenspaces \(E_0,E_1,E_2\) are excluded whenever \(A\ge 10^{13}\) and \(A/Q\le 2.957\).
+\end{enumerate}
+In the full-space regimes~(2) and~(3), every odd-order projective unitary Clifford stabilizer subgroup is cyclic of order dividing \((q-1)/2\) or \((q+1)/2\).
+\end{theorem}
+
+\section{Finite separating dimensions}
+By the unit-scaled norm-form reduction in~\cite{r287,r289}, the quadratic histogram is the histogram of $x^2+3y^2$ modulo $A$. Multiplication by a unit preserves the histogram (the split norm and the unramified quadratic norm are surjective on units at each prime power). Direct enumeration and interval trigonometric summation verify six concrete three-prime dimensions in the reduction range where both new dual tests pass. The earlier displayed conservative tests fail in each, but the exact signed subtraction in~\cite{r290} already certifies three with the old principal dual.
+\begin{center}
+\small\begin{tabular}{rrrrrrr}
+\toprule
+Regime & \(d=AQ\) & \(A\) & \(Q\) & \(A/Q\) & New \(B_A^{\mathrm{hi}}\) & Prior~\cite{r289} \(B_A^{\mathrm{lo}}\) \\
+\midrule
+\(p_{\min}(A)=7\) & \(14{,}413\) & \(203\) & \(71\) & \(2.8592\) & \(0.587333\) & \(0.590785\) (\(D=6\)) \\
+\(p_{\min}(A)=7\) & \(85{,}981\) & \(497\) & \(173\) & \(2.8728\) & \(0.586953\) & \(0.591535\) (\(D=6\)) \\
+\(p_{\min}(A)=7\) & \(106{,}729\) & \(553\) & \(193\) & \(2.8653\) & \(0.589421\) & \(0.593330\) (\(D=6\)) \\
+\(p_{\min}(A)\ge 11\) & \(82{,}331\) & \(493\) & \(167\) & \(2.9521\) & \(0.580711\) & \(0.581642\) (\(D=420\)) \\
+\(p_{\min}(A)\ge 11\) & \(160{,}537\) & \(689\) & \(233\) & \(2.9571\) & \(0.580424\) & \(0.580978\) (\(D=420\)) \\
+\(p_{\min}(A)\ge 11\) & \(171{,}833\) & \(713\) & \(241\) & \(2.9585\) & \(0.580442\) & \(0.580779\) (\(D=420\)) \\
+\bottomrule
+\end{tabular}
+\end{center}
+For $d=85981,106729,82331$, the corresponding older $D=6$ or $D=420$ principal criterion fails even with signed trace subtraction; these are strict improvements over those particular prior duals. For $d=14413,160537,171833$, the old principal dual already passes signed subtraction, so these are controls, not new relative to that test. The $D=420$ dual is inapplicable when $7\mid A$. We do not assert that all three separating dimensions were unproved by every historical method. An independent fixed-point grid replay certifies all five uniform inequalities and 24 finite comparisons.
+
+\section*{Methodological boundary}
+For a fixed Weyl-symbol restriction map, the minimum $L^1$ norm among preimages of the identity tensorizes over its ordinary tensor powers: take a norming $L^\infty$ functional annihilating the kernel and tensor it. This elementary finite-dimensional quotient-norm observation is not counted as a new mathematical result, nor does it rule out other multi-copy phase or positivity constraints.
+
+\section*{Reproducibility and limitations}
+The coefficient reconstruction uses \texttt{build\_coefficients.py}. Independent fixed-point scripts \texttt{verify.js} and \texttt{finite.js} check all grid bounds and signed finite criteria. The exact coefficient list is in \texttt{coefficients.json}. The coefficient reconstruction was independently compared with the supplied rational orbit coefficients; all cycles checked exactly. This manuscript is unformalized in Lean. Public OpenRSI issue~\cite{op9161} contains a competing, not yet verified claim for two-prime-power and dominant-three cases. The present quantitative regime is of interest here for $A$ containing at least two distinct primes; no attribution of a general first solution is made.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{r287} X. Wang, \emph{A three-cycle of quadratic Weyl symbols extends odd WH SIC Clifford stabilizer bounds}, Dec. 26, 2026, \url{https://github.com/vexpaer/justsomepaper/tree/8eb9b768faea4784f3ccdd97afda96e94dc6bb17/papers/wh29-order15-fusion-frames/cayley-weyl-three-cycle-duals}.
+\bibitem{r289} X. Wang, \emph{Multi-coset quadratic Weyl duals and extended odd Clifford stabilizer bounds}, Dec. 26, 2026, \url{https://github.com/vexpaer/justsomepaper/tree/d5df80314272cb93b28b770a06542f0de72245b3/papers/wh29-order15-fusion-frames/multicoset-corrected-duals}.
+\bibitem{r290} X. Wang, \emph{Exact trace subtraction and five-cycle duals}, Dec. 26, 2026, \url{https://github.com/vexpaer/justsomepaper/tree/cb797e43aeff6b486ae7c6c09dc0c0efe523c1c5/papers/wh29-order15-fusion-frames/exact-traceless-five-cycle-duals}.
+\bibitem{op9161} Q. Qian, OpenRSI issue \#9161, Dec. 26, 2026, \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/9161}, pending review at time of writing.
+\bibitem{zauner} G. Zauner, \emph{Quantendesigns}, University of Vienna, 1999.
+\bibitem{appleby} D. M. Appleby, SIC-POVMs and the extended Clifford group, \emph{J. Math. Phys.} 46 (2005), 052107.
+\end{thebibliography}
+
+\end{document}

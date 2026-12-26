@@ -1,0 +1,311 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang},pdftitle={Continuous primary rank below one half via cyclotomic signed modules}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{Continuous Primary Rank below One Half via Cyclotomic Signed Modules\\and Simultaneous Local Tensor Values}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 26, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+The fixed-depth Tate-grid model previously achieved sharp single-scale
+primary Smith profiles for reciprocal and complementary-reciprocal rank
+fractions. We now achieve every real rank fraction in $(0,1/2]$ and
+simultaneously prescribed positive logarithmic scales at distinct primes,
+with the same sharp entropy criterion. A negacyclic auxiliary axis
+separates the spectra of commuting signed tensor factors. Their monic
+matrix polynomial divides a scalar binomial, while zero diagonals on the
+independent tensor axes make the polynomial coefficients signed even
+when many terms have the same degree. Monic module division then gives
+exact homocyclic torsion for each finite dyadic rank fraction.
+For equal ranks across primes the resulting group is exactly homocyclic
+over their product. This constructs entire simultaneous two-point
+arithmetic tensor functional profiles at rescaled local valuations in the
+sense of OpenAI's December 14 preprint, not merely rank or determinant
+values. No numerical Schanuel inequality or general tensor comparison
+theorem is claimed.
+\end{abstract}
+\section{Grid model and main statement}
+For distinct grid primes with squared sizes $P<Q$ put
+$R=\min(P,Q/P)$ and
+$U=\min(P,\lfloor Q/(P-1)\rfloor)$. We use the same fixed-depth
+$(2,2)$ incidence model as the previous papers: singleton columns,
+strips of the two coordinate leaf families and depth-one boxes. The
+prior entropy bound \cite{entropy} is
+\[
+\log |G|\le \tfrac12P^2\log R+O(P^2).
+\]
+The grounded cycle realization \cite{replay,tensor} embeds any square
+$0,\pm1$ matrix of size $2\le n\le U$ in
+$(P-1)\lfloor P/n\rfloor$ copies, with only additional unit pivots.
+Here $U\sim R$ as $R\to\infty$. Write $r_\ell(G)$ for the number of
+nontrivial $\ell$-primary elementary divisors.
+\begin{theorem}
+Fix a finite set $E$ of distinct torsion primes. Suppose
+$0<\rho_\ell\le1/2$ are arbitrary real numbers and
+$\lambda_\ell>0$. Along every sequence of grids with $R\to\infty$,
+square selections exist with no torsion outside $E$, with
+\[
+r_\ell(G)=(\rho_\ell+o(1))P^2,
+\qquad G_{(\ell)}\cong
+(\mathbb Z/\ell^{e_\ell}\mathbb Z)^{r_\ell(G)},
+\qquad e_\ell\log\ell=(\lambda_\ell+o(1))\log R
+\]
+if and only if $\sum_{\ell\in E}\rho_\ell\lambda_\ell\le1/2$.
+The log order is $(\sum\rho_\ell\lambda_\ell+o(1))P^2\log R$.
+If all rank fractions coincide, then the whole torsion group may be
+chosen exactly homocyclic of composite order. In particular rank $3/8$
+at logarithmic scale $4/3$ attains full entropy.
+\end{theorem}
+The prior theorem \cite{complement} permits $t/(t+1)$ above $1/2$ as
+well, with asymptotic scale concentration, so these fractions can be
+mixed with the new interval under the same sharp criterion if the
+requirement of exact homocyclicity at the former fractions is dropped.
+We do not claim arbitrary ranks above $1/2$.
+
+\section{Cyclotomic signed polynomial}
+Fix a prime $\ell$ and $d\ge3$. Let $B$ be the symmetric point--hyperplane
+incidence augmentation of $\mathrm{PG}(d-1,\ell)$ in the identification
+by the dot product used in \cite{complement}. Explicitly, for the
+symmetric incidence matrix $A$ with $v$ projective points, take
+$B_{ij}=A_{ij}-A_{iv}$ for $i,j<v$. The augmentation lattice is
+stable and $A^2=\ell^{d-2}I+cJ$ by the incidence counts; the latter term
+vanishes on augmentation. Hence $B$ is signed, has size
+$k=(\ell^d-\ell)/(\ell-1)$ and satisfies $B^2=sI_k$ with
+$s=\ell^{d-2}$. This input does not need the individual classical Smith
+multiplicities. Define the doubled signed matrix
+\[
+ C=\begin{pmatrix}0&B\\B&0\end{pmatrix},
+ \qquad C^2=sI_{2k},\qquad C_{ii}=0.
+\]
+Fix a power of two $b\ge2$, set $c=b/2$, and choose $1\le m\le c$.
+Let $Z$ be the signed cyclic shift on $\mathbb Z^c$ with
+$Z e_i=e_{i+1}$ for $i<c$ and $Z e_c=-e_1$. Then
+$Z^c=-I$ and $Z^b=I$; all its complex eigenvalues are primitive $b$th
+roots because $b$ is a power of two.
+On
+\[
+V=(\mathbb Z^{2k})^{\otimes m}\otimes \mathbb Z^c,\qquad
+N=\operatorname{rank}V=c(2k)^m,
+\]
+let $X_j$ act as $C$ on tensor axis $j$ and as identities elsewhere
+($j=0,\ldots,m-1$). Let $Y_j=X_j Z^j$ with $Z$ acting on the
+last axis. These integral operators commute and are simultaneously
+diagonalizable over $\mathbb C$: $C^2=sI$ with $s>0$ has no repeated
+root in its annihilating polynomial and $Z$ has distinct eigenvalues.
+Define the monic operator polynomial
+\[
+             F(t)=\prod_{j=0}^{m-1}(tI-Y_j).
+\]
+\begin{lemma}
+Every coefficient matrix of $F(t)$ is signed, and in the commutative
+integral coefficient ring generated by the $Y_j$ one has the exact
+monic divisibility
+\[
+                F(t)\mid (t^b-s^{b/2})I.
+\]
+\end{lemma}
+\begin{proof}
+For a subset $J$ of the factors, the corresponding coefficient term
+acts as $C$ on precisely the axes in $J$, identities on the other
+axes, and as the signed permutation $Z^{\sum_{j\in J}j}$ on the last.
+For a given row and column, every nonzero term must use $C$ on
+exactly those first $m$ axes where their labels differ:
+$C$ has zero diagonal, while the identity has zero off diagonal.
+Thus two distinct subsets never contribute to the same matrix entry,
+even if they have the same cardinality. All coefficient entries
+are $0,\pm1$.
+
+On a simultaneous complex eigenspace, write the eigenvalue of $Z$
+as $\zeta$, a primitive $b$th root. The roots of $F$ are
+$\varepsilon_j\sqrt{s}\,\zeta^j$ with $\varepsilon_j\in\{\pm1\}$.
+For $0\le i<j<m\le b/2$, the ratio $\zeta^{j-i}$ is neither $1$ nor
+$-1$, so these roots are pairwise distinct for every choice of signs.
+They are all roots of $t^b-s^{b/2}$. Divide that scalar binomial by
+the monic $F$ over the commutative integral operator ring. The
+remainder has zero evaluation on every simultaneous eigenspace, hence
+each of its coefficient matrices is zero. No denominators and no
+assumption that the ring is a domain are needed.
+\end{proof}
+
+\section{Exact Smith profile via monic module division}
+Let $S_b$ be the nilpotent shift implementing multiplication by $t$
+on coefficient vectors of degree below $b$, so $S_b^b=0$. Define
+the square integer matrix of size $n=bN$
+\[
+             M=F(S_b)=\sum_{i=0}^m S_b^i\otimes F_i,
+ \qquad F(t)=\sum_{i=0}^m t^iF_i.
+\]
+The different powers of $S_b$ have disjoint block supports; therefore
+$M$ is signed by the lemma. We claim
+\[
+\operatorname{SNF}(M)=\operatorname{diag}
+(1^{(b-m)N},(s^{b/2})^{mN}),
+\]
+where the superscripts denote multiplicities of diagonal entries,
+not powers of the entries.
+
+Indeed $V[t]$ is the module of polynomial vectors with coefficients in
+$V$, on which the commuting matrix coefficients act. Its quotient
+$V[t]/F(t)V[t]$ is a free abelian group of rank $mN$ represented uniquely
+by vector polynomials of degree below $m$: monic division works by
+subtracting leading vector coefficients, and every nonzero
+$F$-multiple has degree at least $m$. The preceding lemma makes
+$t^b$ act on this quotient as $s^{b/2}I$. On the other hand $M$ presents
+the cokernel
+\[
+\frac{V[t]}{t^bV[t]+F(t)V[t]}
+\cong
+\frac{V[t]/F(t)V[t]}{s^{b/2}(V[t]/F(t)V[t])}
+\cong(\mathbb Z/s^{b/2}\mathbb Z)^{mN}.
+\]
+Consequently the square matrix is nonsingular; its exact nonunit
+Smith entries are all $s^{b/2}$ and all other entries are units.
+This argument uses module division, not multiplication of Smith
+forms under ordinary matrix multiplication.
+For comparison with the classical companion-ring technique see
+\cite{companion}; the signedness through disjoint tensor support
+and spectral separation is the construction here.
+The exact finite rank fraction is $m/b$, and the logarithm of
+its elementary divisor is
+$(b/2)(d-2)\log\ell$.
+
+\section{Real-rank and mixed-prime limits}
+Set $V_0=U/\max(2,\lceil\log U\rceil)$, so
+$\log V_0\sim\log R$ and $V_0=o(P)$. For each prime put
+$\theta_\ell=2\rho_\ell\lambda_\ell>0$.
+Necessity of $\sum\theta_\ell\le1$ follows from the prior entropy
+bound. Conversely let $b$ be a power of two tending to infinity so
+slowly that $b=o(\log R)$, for example $b\asymp\sqrt{\log R}$.
+For each $\ell$, choose $m_\ell$ nearest to
+$\rho_\ell b$ among integers in $[1,b/2]$. Then
+$m_\ell/b\to\rho_\ell$. Choose $d_\ell\ge3$ maximal with
+\[
+ n_\ell=b(b/2)(2k(\ell,d_\ell))^{m_\ell}\le V_0^{\theta_\ell}.
+\]
+Such a $d_\ell$ exists for all large $R$ and tends to infinity for
+fixed $\ell$, since $m_\ell=O(b)=o(\log R)$.
+The step in log dimension as $d_\ell$ increases by one is
+$O(m_\ell\log\ell)$ and $\log k(\ell,d)=d\log\ell+O_\ell(1)$.
+Therefore
+\[
+m_\ell d_\ell\log\ell
+=\theta_\ell\log R+o(\log R),
+\quad
+(b/2)(d_\ell-2)\log\ell
+=(\lambda_\ell+o(1))\log R.
+\]
+Tensor the signed matrices over the distinct primes; they stay signed.
+Tensoring integral unimodular Smith equivalences is valid, so the
+$\ell$-primary Smith list of one factor is repeated by the product of
+the other sizes, and its finite rank fraction $m_\ell/b$ is retained.
+The total size $n=\prod n_\ell\le V_0=o(P)$, and the grounded cycle
+realization fills
+$n(P-1)\lfloor P/n\rfloor=(1-o(1))P^2$ residual rows, preserving
+the exact homocyclic primary factors. If the rank fractions are equal,
+choose the same $m_\ell=m$ for all primes. Their nonunit primary
+counts then coincide exactly after tensoring and replay, so their
+direct product is homocyclic over the product order by the CRT.
+This completes the theorem.
+The extension to mixed complementary-reciprocal ranks uses their
+previous signed gadgets \cite{complement} with budget
+$\theta_\ell=2\rho_\ell\lambda_\ell$. Only concentration rather than
+exact homocyclicity there is claimed.
+
+\section{Simultaneous arithmetic tensor functional profiles}
+We make the relationship with the new arithmetic tensor geometry
+explicit. In OpenAI's December 14 manuscript \cite{atg}, Section 1
+and Theorem 1.3, a placed two-index matrix $T$ with its two legs
+one unit apart has geometric value $H(T)=\log r$ and local
+value $P_{\ell,\eta}(T)=\log\sum_{j=1}^r|d_j|_\ell^\eta$,
+where $r$ is its rank and $d_j$ are its nonzero Smith factors.
+These values are independent of the local law in the matrix case:
+unimodular integral maps and their inverses preserve the local
+measurement and the direct sum rule gives the displayed formula.
+The quantity we prescribe is the entire local loss curve, not just
+its value at one scale or its limiting mod-$\ell$ rank.
+
+For the tensor gadget $M$ above and any real $\tau\ge0$, take
+$\eta=\tau/\log R$. Its local loss is exactly
+\[
+H(M)-P_{\ell,\eta}(M)
+=-\log\left(1-\frac{m_\ell}b+
+ \frac{m_\ell}b\exp\left[-\frac{\tau e_\ell\log\ell}{\log R}\right]\right).
+\]
+There is no loss at primes outside $E$. Consequently the simultaneous
+scaled local loss curves converge, uniformly on compact intervals
+of $\tau$, to
+\[
+          -\log(1-\rho_\ell+\rho_\ell e^{-\lambda_\ell\tau}).
+\]
+Take the normalized residual presentation of dimension $P^2$ obtained
+by repeating the signed gadgets and adjoining unit factors; its local
+loss curves have the same limit since the used row proportion tends to
+one. On the original full square grid incidence presentation of
+dimension $PQ$, unit pivots dilute the finite formula by replacing
+$m_\ell/b$ with the actual ratio $r_\ell(G)/(PQ)$; we do not confuse
+these different geometric ranks. The derivative at $\tau=0$ for the
+residual curve is $\rho_\ell\lambda_\ell$.
+
+For completeness the two-leg definitions admit the following
+elementary strengthened matrix comparison. For any nonzero integral
+matrix $T$ of rank $r$ and any $\eta>0$, Jensen's inequality gives
+\[
+\sum_\ell(H(T)-P_{\ell,\eta}(T))
+\le \frac{\eta}r\log\prod_j |d_j|
+\le \eta(\log\|T\|_F-\tfrac12\log r).
+\]
+The last inequality follows because the Smith product is the
+gcd of maximal minors and their Euclidean norm is the product
+of the nonzero singular values, bounded by
+$(\|T\|_F/\sqrt r)^r$ by AM--GM. Thus for square signed $M$ the
+right-hand side is at most $(\eta/2)\log n$.
+This is a classical matrix specialization of the new tensor
+functional framework (Jensen and Hadamard/Cauchy--Binet), not a novel
+general placed-tensor comparison. For our scaled local profiles
+it identifies the sharp tangent entropy budget; the geometry
+and prior grid entropy theorem then give the necessity at grid size.
+The signed cyclotomic module proves its sharpness on the stated family,
+including exact finite local power distributions, rather than assuming
+that all abstract local measurements can be realized on fixed-depth
+grids.
+
+\section*{Verification and scope}
+The independent exact checker computes signed tensor polynomial products,
+checks division and recomposition in the commuting matrix ring,
+and separately constructs the quotient companion and checks its
+$b$th power. It checks literal integer and local Smith forms on small
+cases; exact polynomial and companion identities give the larger
+Smith targets. Eight constructions inspect 139,802,176 matrix entry
+positions through sparse support, 832,136 actual nonzero entries,
+with four full and four local Smith checks. Actual projective CRT
+replay uses 36,864 points and 36,672 unit pivots; an independent
+$3/8$ construction with a Walsh scalar-square matrix tests eight
+selected physical CRT rows (32,768 points and 32,760 unit pivots),
+not a full-grid replay. The proof, not these finite tests, establishes
+the continuous asymptotic claim.
+The primary prior literature and earlier project have been checked
+for these profiles; no matching cyclotomic signed realization of the
+sharp continuous interval was found in the targeted search.
+This result does not cover arbitrary rank above one half or numerical
+Schanuel, and has not been Lean formalized. AI-assisted mathematics.
+
+\begin{thebibliography}{9}\small
+\bibitem{atg} OpenAI, Simultaneous adelic comparison and arithmetic tensor geometry,
+December 14, 2026, Section 1 and Theorem 1.3,
+\href{https://github.com/openai/math/tree/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026}{source}.
+\bibitem{companion} V. Noferini and G. J. Williams, Matrices in companion rings,
+Smith forms, and the homology of 3-dimensional Brieskorn manifolds,
+\href{https://arxiv.org/abs/1908.07331}{arXiv:1908.07331}.
+\bibitem{entropy} X. Wang, Sharp uniform Smith entropy,
+\href{https://github.com/vexpaer/justsomepaper/commit/b65dbbae58220e4b801fa36ea702778569d27bfd}{b65dbbae}, Dec. 2026.
+\bibitem{replay} X. Wang, Cycle replay and sharp saturated entropy,
+\href{https://github.com/vexpaer/justsomepaper/commit/519674a06c6f712eb9dfe841769c24ec00a1de75}{519674a0}, Dec. 2026.
+\bibitem{tensor} X. Wang, Continuous mixed-primary Smith profiles,
+\href{https://github.com/vexpaer/justsomepaper/commit/69d2f8c1661c55fcf13db6d68b22b94923866d95}{69d2f8c}, Dec. 2026.
+\bibitem{complement} X. Wang, Sharp complementary-reciprocal primary rank profiles on fixed-depth Tate grids,
+\href{https://github.com/vexpaer/justsomepaper/tree/main/papers/varying-moduli-non-split-semi-elliptic/complementary-reciprocal-primary-profiles}{repository supplement}, Dec. 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,54 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Three Residual Boundary Bounds for Adjacent-Pair Sets in Catch-Up}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 2026}
+\begin{document}
+\renewcommand{\labelitemi}{$\bullet$}
+\maketitle
+\begin{abstract}
+We prove upper bounds for arbitrary finite unions of adjacent integer pairs in the symbolic infinite-translation Catch-Up game: at deficit $r=m-1$ the value is at most $-1$, at $r=m-2$ at most zero, and at $r=m-3$ at most $-1$ for $m\ge4$. The latter uses exact boundary strategies, not an assumed parity bound for arbitrary gaps. These are scoped symbolic results; the original tied-start physical conjecture remains open.
+\end{abstract}
+\section{Rules and bounds}
+For finite offsets $S\subseteq\mathbb Z_{\ge0}$ consider the affine deficit $qa+r$ as the positive integer translation $a$ tends to infinity. Only $q=0,1$ occurs in the states below. At $q=0$ any pick $x$ passes the turn to the opponent at $(S-x,1,x-r)$. At $q=1$ a pick $x\ge r$ passes to $(S-x,0,x-r)$; otherwise the same player takes a second counter $y$ and passes to $(S-\{x,y\},1,x+y-r)$. With no offsets the affine payoff is $-qa-r$. The lone-counter $q=1$ payoff is the constant $x-r$ regardless of whether the offset catches up. These rules follow from the physical game for all sufficiently large $a$ since the game tree is finite; we use the fixed-seat payoff sign after every turn pass. In all $q=0$ even-cardinality states the value is constant: pairing answers below give useful explicit upper bounds. In particular, if $S=\{x,y\}$ with $x<y$ and $r\ge y-x$, its value is exactly $y-x-r$: answer either opening with its other counter. For any partition of $S$ into pairs of total gap $G$, deficit $r\ge G$ allows the same partner response to every first pick, since the current deficit remains at least the sum of remaining gaps after each reply. The final value of the first player is at most $G-r$. This argument does not require the partition to be the sorted adjacent pairing.
+\begin{theorem}\label{main}
+Write $P_m=\bigsqcup_{i=1}^m\{c_i,c_i+1\}$ with $c_{i+1}\ge c_i+2$. The symbolic first-player payoff at $(P_m,0,r)$ is bounded above by
+\[
+\begin{cases}
+-1,&r=m-1,\\
+0,&r=m-2,\\
+-1,&r=m-3,\\
+\end{cases}
+\]
+where the first two cases require $m\ge2$, and the third requires $m\ge4$. At $m=3,r=0$ the value is at most $1$.
+\end{theorem}
+\begin{proof}
+Whenever the first player picks the lower counter of a unit pair, the opponent replies with its upper counter; the deficit rises by one while the pair disappears. When the first player picks an upper counter at $r\ge1$, replying with its lower decreases the deficit by one, keeping the residual $m-r$ unchanged. Thus the first two assertions follow from the bases $m=2,r=0,1$, using the total-gap bound for lower openings. In those bases write the pairs as $\{c,c+1\},\{d,d+1\}$. Against an opening $c+1$, take $d+1$; the remaining pair is $\{c,d\}$, deficit $d-c+r$, value $-r$. Against $d+1$ take $c+1$ then $d$ (first strictly below $d+1-r$, hence the second pick is legal); the remaining singleton $c$ at $q=1$ has deficit $c+r$, value $-r$. The lower openings obey the same bound by pairing.
+ 
+For the residual-three case we need two elementary subgames. First, suppose $\{c,c+1\}$ lies below $u<v=u+g$, $g\ge1$, and the deficit is $g$. The following answers guarantee value at most $-1$:
+\begin{itemize}
+\item opening $v$: take $c+1$ then $u$ (first strictly below $u$), leaving singleton $c$ with $q=1$, deficit $c+1$;
+\item opening $u$: take $v$, leaving unit pair with deficit $2g$;
+\item opening $c$: take $c+1$, leaving gap-$g$ pair with deficit $g+1$;
+\item opening $c+1$: take $v$, leaving $\{c,u\}$ with deficit $u-c+2g-1$.
+\end{itemize}
+All listed pair states have deficit exceeding the remaining gap, so the claimed bound follows.
+ 
+Second, two unit pairs $\{a,a+1\}$ and $\{b,b+1\}$ below a top singleton $t$ at $q=1$, deficit $t+1$, have value at most $-1$. The first player must pick twice. If those picks are $t$ and a lower unit counter, the opponent's reply is the upper partner, leaving one unit pair with deficit two. If the picks are $t,b+1$, reply $b$ is not forced: instead take $a+1$ then $b$, leaving singleton $a$ with $q=1$, deficit $a+1$. If the picks are $t,a+1$, reply $b+1$, leaving pair $\{a,b\}$ with deficit $b-a+1$. If the picks are a whole unit pair, reply with $t$, leaving one unit pair with deficit $2(t-c)\ge4$, where $c$ is the lower picked counter. Finally, for cross-pair picks $x\in\{a,a+1\}$ and $y\in\{b,b+1\}$ reply with $t$. The remaining pair is $\{2a+1-x,2b+1-y\}$ at deficit $2t+1-x-y$. Its gap minus deficit equals $2(b-a)+2x-2t-1\le-3$. Every reply is legal under the displayed rules.
+ 
+At $m=4,r=1$, lower openings are handled by the gap bound or the earlier residual-one result. Against a nontop upper opening $c_k+1$, take the top $c_m+1$. Let $n=m-k-1$ be the number of complete intervening pairs. The two singletons are $c_k,c_m$ and the new deficit is $c_m-c_k+r$. The sorted adjacent gap sum is $(m-2)+(c_m-c_k)-2n$ (each intervening unit pair switches to a cross-gap, subtracting two). Therefore its gap sum minus deficit is $m-2-r-2n=1-2n$. For $n\ge1$ the ordinary gap bound suffices. For $n=0$ there are two unit pairs below a top gap-$g$ pair at deficit $g+1$. An opening at the top gap's upper counter, replied to by its lower, leaves two unit pairs at deficit one (the first assertion). A bottom opening of the gap, replied to by its upper, leaves two units at deficit $2g+1$. A lower-unit opening, replied to by its partner, leaves one unit and the big pair at deficit $g+2$, exceeding total gap $g+1$. An upper-unit opening, replied to by the lower partner, leaves exactly the first subgame. Against the top upper opening in the original $m=4$ state, reply by taking the previous pair's upper counter then the top pair's lower counter; this leaves the second subgame just proved.
+ 
+For $m=3,r=0$, the same nontop-upper reply has gap-minus-deficit $1-2n$: for $n\ge1$ use the total-gap bound, and for $n=0$ use the first subgame. Against the top upper opening, the same double reply leaves one unit $\{c,c+1\}$ and top singleton $t$ at deficit $t$ and $q=1$. Picking $t$ alone gives value $-1$, picking the unit pair gives value $-(2t-2c-1)$, picking $t,c$ gives $-1$, and picking $t,c+1$ gives $1$; hence value one. Lower openings leave two units at deficit one, already bounded above by $-1$.
+ 
+For $m\ge5,r=m-3$, the partner reduction for the upper opening reduces to $m-1$ pairs and deficit $m-4$, so induct down to $m=4,r=1$. The lower opening reduces to the residual-one case. This proves the theorem.
+\end{proof}
+The proof provides upper bounds only, not equality for all spacings. It corrects the frozen v25 gap cancellation to use the sorted adjacent gap: the natural pairing sum can overestimate it by $2n$. The original all-gap parity conjecture at other deficits, general two-singleton lemma, and the finite physical $a=1$ conjecture remain open. We credit the earlier C-154 long-translation parity draws for intervals and prior Catch-Up symbolic translation results; no universal priority claim. AI-assisted research and independent mathematical auditing were used.
+\begin{thebibliography}{9}
+\bibitem{game} A. Isaksen, M. Ismail, S. J. Brams, A. Nealen, Catch-Up: A Game in Which the Lead Alternates, Game \& Puzzle Design 1(2) (2015), 38--49.
+\bibitem{cairn} gabrielmartinezwp, Cairn Commons C-154, December 12, 2026, \url{https://cairn-commons.com/claims/C-154}.
+\bibitem{old} X. Wang, Exact Counter-Translation Stability in Catch-Up; prior manuscript, \url{https://github.com/vexpaer/justsomepaper/tree/1ca62f8/papers/catch-up-counter-translation}.
+\end{thebibliography}
+\end{document}

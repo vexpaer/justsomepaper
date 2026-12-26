@@ -27,3 +27,10 @@ Priority correction: Cairn Commons C-154 (Dec 12) already proves the long-transl
 v23 repaired and strengthened: exact low-deficit odd margin m−1−r at a≥max(2m,3m−4−r); parity-compatible middle margin zero; first mismatched r=m margin one. Earlier even strategies and C154 credited; finite-shift duality fails at 21 examples, while the high-shift identity follows on the proved branches. Over ten million states and 70.5 million transitions independently replayed, five status controls pass. Incremental corollaries retain P/54, general middle signs and original a=1 conjecture open; no Lean.
 
 [PDF](odd-interval-exact-margins/paper.pdf) · [TeX](odd-interval-exact-margins/paper.tex) · [Verification](odd-interval-exact-margins/)
+
+
+## December 26 — Three adjacent-pair residual boundaries
+
+Independent Gemini2 v24/v25 reconstruction: symbolic infinite-translation Catch-Up value for arbitrary nonoverlapping adjacent unit pairs is bounded above by −1, 0, −1 at deficits r=m−1,m−2,m−3 with m≥2,2,4; m=3,r=0 at most 1. Exact boundary strategies and canonical gap correction, 150 boundary and 102 auxiliary exact minimax checks. Not equality at all spacings, finite physical a=1, or general middle sign; C-154 credited, no Lean. Provisional P/56 (difficulty and originality each +1).
+
+[PDF](adjacent-pair-residual-boundaries/paper.pdf) · [TeX](adjacent-pair-residual-boundaries/paper.tex) · [Scope and priority](adjacent-pair-residual-boundaries/PRIORITY.md) · [Verification](adjacent-pair-residual-boundaries/)

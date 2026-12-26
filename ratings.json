@@ -30,17 +30,17 @@
     "papers/erdos-selfridge-unbounded-height-divisibility": {
       "grade": "A",
       "assessment": "provisional",
-      "total": 65,
+      "total": 67,
       "dimensions": {
-        "difficulty": 16,
-        "originality": 16,
+        "difficulty": 17,
+        "originality": 17,
         "importance": 11,
         "reach": 11,
         "history_attention": 7,
         "method_innovation": 4
       },
-      "basis": "Erdős–Selfridge odd distinct covering (Erdős #7), Gemini2 G2-02 R3 independently extended: 27 divides the least common multiple Q whenever ω(Q)≤12; 25 divides Q whenever ω(Q)≤11; hence 675 divides Q for ω(Q)≤11. No bound on Q or other heights. Exact infinite-height scalar comparison by mean plus finite correction, five rational certificates, 5,475 product-state transitions and 20,844 independent recursive correction leaves. Dai et al. 45|Q, Fang finite-period result, Schroeder nine-prime result, and Eriksson's 7-absent branch credited. No full conjecture solution, no global priority, no Lean. P/59 provisional. For hypothetical odd distinct coverings with lcm Q, 7|Q when ω(Q)≤49, 11|Q when ω(Q)≤12, 13|Q when ω(Q)≤10. If ω(Q)≤10 and v₃(Q)=3, then 165375=27·125·49 divides Q. Additional joint valuation implications in the theorem. No numerical bound on Q or other heights. Prior Fang/Dai/Eriksson methods credited; independently corrected nonuniform two-tree four-branch bound and exact affine tails, all 67,116 scalar transitions, 195,328 branch integral comparisons and 21,504 tail checks pass. General conjecture open; no Lean. Provisional P/63. R6 independently reconstructed and strengthened: every hypothetical finite odd distinct cover with ω(Q)≤9 forces 81|Q, without bounding other heights; at ω(Q)≤10 and (v₃,v₅,v₇)=(3,3,2), both 11² and 13² divide Q. Consequently at rank≤10 with v₃=3 at least one of 826875, 1157625 or 3381753375 divides Q. Six exact branch certificates, 150,016 finite comparisons and 9,984 tail checks pass. New unbounded-height rank constraints justify difficulty +1 and originality +1 (A/65); Fang's stronger global period bound and prior branch comparison credited. No general resolution or Lean.",
-      "assessment_date": "2026-12-25",
+      "basis": "Erdős–Selfridge odd distinct covering (Erdős #7), Gemini2 G2-02 R3 independently extended: 27 divides the least common multiple Q whenever ω(Q)≤12; 25 divides Q whenever ω(Q)≤11; hence 675 divides Q for ω(Q)≤11. No bound on Q or other heights. Exact infinite-height scalar comparison by mean plus finite correction, five rational certificates, 5,475 product-state transitions and 20,844 independent recursive correction leaves. Dai et al. 45|Q, Fang finite-period result, Schroeder nine-prime result, and Eriksson's 7-absent branch credited. No full conjecture solution, no global priority, no Lean. P/59 provisional. For hypothetical odd distinct coverings with lcm Q, 7|Q when ω(Q)≤49, 11|Q when ω(Q)≤12, 13|Q when ω(Q)≤10. If ω(Q)≤10 and v₃(Q)=3, then 165375=27·125·49 divides Q. Additional joint valuation implications in the theorem. No numerical bound on Q or other heights. Prior Fang/Dai/Eriksson methods credited; independently corrected nonuniform two-tree four-branch bound and exact affine tails, all 67,116 scalar transitions, 195,328 branch integral comparisons and 21,504 tail checks pass. General conjecture open; no Lean. Provisional P/63. R6 independently reconstructed and strengthened: every hypothetical finite odd distinct cover with ω(Q)≤9 forces 81|Q, without bounding other heights; at ω(Q)≤10 and (v₃,v₅,v₇)=(3,3,2), both 11² and 13² divide Q. Consequently at rank≤10 with v₃=3 at least one of 826875, 1157625 or 3381753375 divides Q. Six exact branch certificates, 150,016 finite comparisons and 9,984 tail checks pass. New unbounded-height rank constraints justify difficulty +1 and originality +1 (A/65); Fang's stronger global period bound and prior branch comparison credited. No general resolution or Lean. Independent Gemini2 R7/R8 reconstruction: for an odd distinct cover with ω(Q)≤9, v3(Q)=4 or 5 forces 49|Q; if v3=4 and v5=2, 11² and 13² also divide Q (2,029,052,025|Q). Twenty exact BigInt branch certificates, no bound on other heights. Excludes unsupported v17 support compression and stronger v7≥3 claims; Fang's stronger global Q lower bound credited. No general Erdős–Selfridge solution or Lean. Provisional A/67 (difficulty and originality each +1).",
+      "assessment_date": "2026-12-26",
       "gate_checks": {
         "A": true,
         "E": false,
@@ -70,7 +70,13 @@
         "papers/erdos-selfridge-unbounded-height-divisibility/rank-nine-fourth-ternary-level/verification.log",
         "papers/erdos-selfridge-unbounded-height-divisibility/rank-nine-fourth-ternary-level/root-replay.log",
         "papers/erdos-selfridge-unbounded-height-divisibility/rank-nine-fourth-ternary-level/README.md",
-        "papers/erdos-selfridge-unbounded-height-divisibility/rank-nine-fourth-ternary-level/PRIORITY.md"
+        "papers/erdos-selfridge-unbounded-height-divisibility/rank-nine-fourth-ternary-level/PRIORITY.md",
+        "papers/erdos-selfridge-unbounded-height-divisibility/fourth-fifth-ternary-joint-valuations/paper.tex",
+        "papers/erdos-selfridge-unbounded-height-divisibility/fourth-fifth-ternary-joint-valuations/paper.pdf",
+        "papers/erdos-selfridge-unbounded-height-divisibility/fourth-fifth-ternary-joint-valuations/README.md",
+        "papers/erdos-selfridge-unbounded-height-divisibility/fourth-fifth-ternary-joint-valuations/PRIORITY.md",
+        "papers/erdos-selfridge-unbounded-height-divisibility/fourth-fifth-ternary-joint-valuations/verify.js",
+        "papers/erdos-selfridge-unbounded-height-divisibility/fourth-fifth-ternary-joint-valuations/verification.log"
       ]
     },
     "papers/ellipse-orbit-average-joint-surjectivity": {
@@ -117,17 +123,17 @@
     "papers/catch-up-counter-translation": {
       "grade": "P",
       "assessment": "provisional",
-      "total": 54,
+      "total": 56,
       "dimensions": {
-        "difficulty": 13,
-        "originality": 13,
+        "difficulty": 14,
+        "originality": 14,
         "importance": 9,
         "reach": 10,
         "history_attention": 5,
         "method_innovation": 4
       },
-      "basis": "Gemini2 G2-03 v20 independently repaired and extended: for arbitrary finite offset set T, expanded game tree fixed and value affine above balanced-count H(T)+d0; even length constant, odd slope ±1. Exact unbounded interval draw families lengths 8,12,16 at thresholds 12,30,56. 4,800 comparisons plus 26 independent physical-score exact checks. Known four-counter result credited; not solution of original a=1 conjecture. No Lean; priority provisional. Priority correction: Cairn Commons C-154 (Dec 12) already proves the long-translation parity-compatible draw range, including the previous v20 length 8/12/16 draws; not new priority. New scoped result: for 2m consecutive counters and r≥m+1, the exact physical signed margin is m−r at a≥r+m−1 (linear sufficient shift, sharp uniformly at m=2). At a≥2m, 0≤r≤m and m−r odd, |M|=1; M=−1 on r=m−1 for m≥2. Both physical turn legality and fixed-seat strategy checked, >5.5 million transitions plus independent minimax cases. Original a=1 tied-start conjecture and general middle sign open; no Lean. Provisional P/54. v23 repaired and strengthened: exact low-deficit odd margin m−1−r at a≥max(2m,3m−4−r); parity-compatible middle margin zero; first mismatched r=m margin one. Earlier even strategies and C154 credited; finite-shift duality fails at 21 examples, while the high-shift identity follows on the proved branches. Over ten million states and 70.5 million transitions independently replayed, five status controls pass. Incremental corollaries retain P/54, general middle signs and original a=1 conjecture open; no Lean.",
-      "assessment_date": "2026-12-25",
+      "basis": "Gemini2 G2-03 v20 independently repaired and extended: for arbitrary finite offset set T, expanded game tree fixed and value affine above balanced-count H(T)+d0; even length constant, odd slope ±1. Exact unbounded interval draw families lengths 8,12,16 at thresholds 12,30,56. 4,800 comparisons plus 26 independent physical-score exact checks. Known four-counter result credited; not solution of original a=1 conjecture. No Lean; priority provisional. Priority correction: Cairn Commons C-154 (Dec 12) already proves the long-translation parity-compatible draw range, including the previous v20 length 8/12/16 draws; not new priority. New scoped result: for 2m consecutive counters and r≥m+1, the exact physical signed margin is m−r at a≥r+m−1 (linear sufficient shift, sharp uniformly at m=2). At a≥2m, 0≤r≤m and m−r odd, |M|=1; M=−1 on r=m−1 for m≥2. Both physical turn legality and fixed-seat strategy checked, >5.5 million transitions plus independent minimax cases. Original a=1 tied-start conjecture and general middle sign open; no Lean. Provisional P/54. v23 repaired and strengthened: exact low-deficit odd margin m−1−r at a≥max(2m,3m−4−r); parity-compatible middle margin zero; first mismatched r=m margin one. Earlier even strategies and C154 credited; finite-shift duality fails at 21 examples, while the high-shift identity follows on the proved branches. Over ten million states and 70.5 million transitions independently replayed, five status controls pass. Incremental corollaries retain P/54, general middle signs and original a=1 conjecture open; no Lean. Independent Gemini2 v24/v25 reconstruction: symbolic infinite-translation Catch-Up value for arbitrary nonoverlapping adjacent unit pairs is bounded above by −1, 0, −1 at deficits r=m−1,m−2,m−3 with m≥2,2,4; m=3,r=0 at most 1. Exact boundary strategies and canonical gap correction, 150 boundary and 102 auxiliary exact minimax checks. Not equality at all spacings, finite physical a=1, or general middle sign; C-154 credited, no Lean. Provisional P/56 (difficulty and originality each +1).",
+      "assessment_date": "2026-12-26",
       "gate_checks": {
         "A": false,
         "E": false,
@@ -151,7 +157,13 @@
         "papers/catch-up-counter-translation/odd-interval-exact-margins/verification.log",
         "papers/catch-up-counter-translation/odd-interval-exact-margins/root-replay.log",
         "papers/catch-up-counter-translation/odd-interval-exact-margins/README.md",
-        "papers/catch-up-counter-translation/odd-interval-exact-margins/PRIORITY.md"
+        "papers/catch-up-counter-translation/odd-interval-exact-margins/PRIORITY.md",
+        "papers/catch-up-counter-translation/adjacent-pair-residual-boundaries/paper.tex",
+        "papers/catch-up-counter-translation/adjacent-pair-residual-boundaries/paper.pdf",
+        "papers/catch-up-counter-translation/adjacent-pair-residual-boundaries/README.md",
+        "papers/catch-up-counter-translation/adjacent-pair-residual-boundaries/PRIORITY.md",
+        "papers/catch-up-counter-translation/adjacent-pair-residual-boundaries/verify.py",
+        "papers/catch-up-counter-translation/adjacent-pair-residual-boundaries/verify.log"
       ]
     },
     "papers/mohar-inertia-admissible-degree3-obstruction": {

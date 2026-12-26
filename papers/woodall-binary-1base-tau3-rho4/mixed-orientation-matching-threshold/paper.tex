@@ -1,0 +1,169 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\title{Mixed-orientation connectivity thresholds and non-direct cluster obstructions\\
+for integral weighted dijoin packing}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 2026}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={Mixed-orientation connectivity thresholds and non-direct cluster obstructions for integral weighted dijoin packing}}
+
+\renewcommand{\labelitemi}{$\bullet$}
+\renewcommand{\labelitemii}{$\circ$}
+\begin{document}
+\maketitle
+\begin{abstract}
+Prior results in this project establish exact integral weighted dijoin packing on \emph{direct} source--sink orientations of complete bipartite cluster blocks $K_{p,q}-H$ with arbitrary bounded-degree deletions $\Delta(H)\le d$. Here we determine what happens when the direct orientation hypothesis is relaxed to arbitrary mixed orientations or internal cluster arcs. First, we prove a sharp bidirectional matching threshold for condensation source--sink connectivity: for every $d\ge1$, $p,q\ge 2d+1$, and $\Delta(H)\le d$, if an orientation of $K_{p,q}-H$ contains a matching of at least $2d-1$ forward cluster pairs and a matching of at least $2d-1$ backward cluster pairs, then every nonempty cluster blow-up is source--sink connected and hence satisfies exact integral weighted dijoin packing for all nonnegative integer weights in time polynomial in the input and explicit packing size. For $d=1$ ($p,q\ge3$), every non-direct mixed orientation satisfies this condition automatically, and for $d=0$ ($p,q\ge1$) every orientation does; for every $d\ge2$ and $p,q\ge2d+1$, the matching threshold $2d-1$ is sharp at $2d-2$ via $H=K_{d,d}$. Second, we exhibit three explicit, exhaustively verified non-direct cluster obstructions with $\tau=2$ and $\nu=1<2$ ($w\in\{0,1\}$): (i) a purely bipartite acyclic mixed orientation of $K_{9,9}-H$ ($\Delta(H)=6$, $24$ forward and $12$ backward pairs, matching numbers $\nu(F)=\nu(R)=6<11$); (ii) a $36$-cluster purely bipartite mixed orientation on $K_{18,18}-H$ whose obstruction persists for \emph{all} arbitrary nonempty cluster sizes $|S_i|,|T_j|\ge1$; and (iii) a $12$-cluster block on $K_{6,6}-H$ ($\Delta(H)=4$) whose bipartite pairs are $100\%$ direct $S\to T$, broken by just six zero-weight $1$-regular internal arcs inside $S$ and $T$. The results are scoped strictly to bipartite cluster blocks; Woodall's unweighted conjecture \cite{woodall} remains open and no Lean formalization is claimed.
+\end{abstract}
+
+\section{Model and main results}
+Let $H\subseteq[p]\times[q]$ be a bipartite deletion graph with maximum degree $\Delta(H)\le d$ ($d\ge0$), and let $G=(S\cup T,F\cup R)$ be a simple orientation of $K_{p,q}-H$ into disjoint forward pairs $F\subseteq S\times T$ and backward pairs $R\subseteq T\times S$ (no antiparallel pairs). Given pairwise disjoint nonempty finite clusters $S_i$ ($i\in[p]$) and $T_j$ ($j\in[q]$), the \emph{cluster blow-up} $D=(V,A)$ has vertex set $V=(\bigcup_{i=1}^p S_i)\cup(\bigcup_{j=1}^q T_j)$ and arc set
+\[
+ A=\bigl\{uv : u\in S_i,\ v\in T_j,\ (i,j)\in F\bigr\}\cup\bigl\{vu : u\in S_i,\ v\in T_j,\ (j,i)\in R\bigr\}.
+\]
+For any nonnegative integer weight function $w:A\to\mathbb Z_{\ge0}$, a \emph{dicut} is $\delta^+(U)$ for a nonempty proper predecessor-closed set $U\subsetneq V$, a \emph{dijoin} is an arc set meeting every dicut, $\tau(D,w)$ is the minimum dicut weight, and $\nu(D,w)$ is the maximum number of dijoins such that every arc $a\in A$ belongs to at most $w(a)$ of them. Let $\nu(F)$ and $\nu(R)$ denote the maximum matching sizes of $F$ and $R$ as undirected bipartite graphs.
+
+\begin{theorem}[Sharp bidirectional matching threshold]\label{thm:matching}
+Let $d\ge1$, $p,q\ge 2d+1$, and $H\subseteq[p]\times[q]$ with $\Delta(H)\le d$. Let $G=(S\cup T,F\cup R)$ be a simple orientation of $K_{p,q}-H$.
+\begin{enumerate}
+\item[(a)] \emph{(Sufficiency.)} If $\nu(F)\ge 2d-1$ and $\nu(R)\ge 2d-1$, then the condensation DAG of every nonempty cluster blow-up $D$ of $G$ is source--sink connected. Consequently, for every $w:A(D)\to\mathbb Z_{\ge0}$, $\nu(D,w)=\tau(D,w)$ and an optimal packing of $\tau(D,w)$ dijoins can be constructed in time polynomial in the input and explicit packing size.
+\item[(b)] \emph{(Sharpness.)} For every $d\ge2$ and every $p,q\ge 2d+1$, there exists a deletion graph $H\subseteq[p]\times[q]$ with $\Delta(H)=d$ and a simple orientation $G=(S\cup T,F\cup R)$ of $K_{p,q}-H$ with $\nu(R)=2d-2$ and $\nu(F)\ge 2d-1$ whose condensation DAG is not source--sink connected.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Unconditional $d=0$ and $d=1$ mixed-orientation packing]\label{cor:d01}
+\leavevmode
+\begin{enumerate}
+\item[(a)] For $d=0$ ($H=\varnothing$) and all $p,q\ge1$, every orientation of $K_{p,q}$ and every nonempty cluster blow-up is source--sink connected, so $\nu(D,w)=\tau(D,w)$ for all $w\ge0$.
+\item[(b)] For $d=1$ ($\Delta(H)\le1$) and all $p,q\ge3$, every \emph{non-direct} simple orientation of $K_{p,q}-H$ (meaning $F\ne\varnothing$ and $R\ne\varnothing$) has $\nu(F),\nu(R)\ge 1=2d-1$, hence every nonempty cluster blow-up is source--sink connected and satisfies $\nu(D,w)=\tau(D,w)$ for all $w\ge0$. Combined with the direct $d=1$ threshold $p,q\ge5$ (or the merged threshold $p,q\ge8$ of \cite{overlap}), every orientation of $K_{p,q}-H$ with $\Delta(H)\le1$ and $p,q\ge8$ (and $p,q\ge5$ assuming the direct $5\times5$ bound) satisfies exact integral weighted dijoin packing.
+\end{enumerate}
+\end{corollary}
+
+In contrast to Theorem~\ref{thm:matching}, once $\min(\nu(F),\nu(R))<2d-1$ or internal arcs within $S$ and $T$ are permitted, weighted Edmonds--Giles fails on explicit cluster blocks:
+
+\begin{theorem}[Real non-direct cluster mixed obstructions]\label{thm:obstructions}
+There exist explicit finite cluster blocks with weights $w\in\{0,1\}$ satisfying $\tau(D,w)=2$ and $\nu(D,w)=1<2$ in each of the following regimes:
+\begin{enumerate}
+\item[(i)] \emph{(Purely bipartite acyclic mixed $K_{9,9}-H$.)} An acyclic simple orientation of $K_{9,9}-H$ with $|F|=24$, $|R|=12$, $\nu(F)=\nu(R)=6<11=2d-1$, $|H|=45$, $\Delta(H)=6$, $9$ weight-$1$ arcs (all in $F$), and $27$ weight-$0$ arcs.
+\item[(ii)] \emph{(Arbitrary nonempty cluster blow-ups.)} A purely bipartite simple orientation of $K_{18,18}-H$ ($36$ clusters, $60$ active cluster pairs) such that for \emph{every} choice of nonempty cluster sizes $|S_i|,|T_j|\ge1$, assigning weight $1$ to $9$ representative arcs and weight $0$ to all remaining arcs yields $\tau(D,w)=2$ and $\nu(D,w)=1<2$.
+\item[(iii)] \emph{(Direct bipartite plus $1$-regular internal zero-weight arcs.)} A $12$-cluster block on $K_{6,6}-H$ ($\Delta(H)=4$, $18$ active bipartite pairs, $100\%$ direct $S\to T$) augmented by six zero-weight internal arcs forming a $3$-matching inside $S$ and a $3$-matching inside $T$ (internal maximum degree $1$), yielding $\tau(D,w)=2$ and $\nu(D,w)=1<2$.
+\end{enumerate}
+\end{theorem}
+
+\section{Proof of Theorem~\ref{thm:matching} and Corollary~\ref{cor:d01}}
+Recall that contracting every strongly connected component (SCC) of a digraph $D$ into a single vertex (retaining cross-SCC arcs with their weights and discarding intra-SCC arcs) induces a bijection between predecessor-closed subsets of $V(D)$ and predecessor-closed subsets of the condensation DAG $D/\mathrm{SCC}$, preserving every dicut weight identically. By the theorem of Schrijver \cite{schrijver82} and Feofiloff--Younger \cite{fy87}, if a DAG is source--sink connected (every vertex of in-degree $0$ has a directed path to every vertex of out-degree $0$), then $\nu=\tau$ holds for every nonnegative integer weighting and an optimal packing can be found in time polynomial in the input and explicit packing size. Lifting the packed dijoins from $D/\mathrm{SCC}$ back to $D$ preserves the packing.
+
+\begin{lemma}[Cluster blow-up invariance of source--sink connectivity]\label{lem:blowup}
+Let $G$ be a digraph with no isolated vertices, and let $D$ be any nonempty cluster blow-up of $G$. Then $D/\mathrm{SCC}$ is source--sink connected if and only if $G/\mathrm{SCC}$ is source--sink connected.
+\end{lemma}
+\begin{proof}
+Each nontrivial SCC $C$ of $G$ ($|C|\ge2$) has a closed spanning directed walk; because every active cluster pair is completely filled and every cluster is nonempty, all vertices in $\bigcup_{x\in C} V_x$ lie in a single SCC of $D$. Each singleton SCC $\{x\}$ of $G$ splits into $|V_x|$ singleton SCCs $\{u\}$ ($u\in V_x$) of $D$, each having the exact same incoming and outgoing cluster-neighbors as $x$ in $G$. Thus $u\in V_x$ lies in a source (resp.\ sink) SCC of $D$ if and only if $x$ lies in a source (resp.\ sink) SCC of $G$, and reachability between distinct SCCs in $D$ coincides with reachability in $G$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:matching}]
+\textbf{Part (a).} Since $p,q\ge 2d+1>d\ge\Delta(H)$, every cluster in $G$ has degree at least $d+1\ge2$ (no isolated vertices). By Lemma~\ref{lem:blowup}, it suffices to show that every source SCC $A$ of $G$ reaches every sink SCC $B$ of $G$ ($A\ne B$).
+\begin{itemize}
+\item \emph{Case 1: $A\cap S\ne\varnothing$ and $B\cap S\ne\varnothing$.} Pick $a\in A\cap S$ and $b\in B\cap S$. Since $|N_H(a)\cup N_H(b)|\le 2d<q$, there exists $t\in T$ adjacent in $K_{p,q}-H$ to both $a$ and $b$. Because $A$ has no incoming arcs from $V(G)\setminus A$, either $t\in A$ (and then $t\to b$, since $b\notin A$) or $a\to t$. Symmetrically, because $B$ has no outgoing arcs to $V(G)\setminus B$, either $t\in B$ (so $a\to t$ reaches $B$) or $t\to b$. In all subcases $A$ reaches $B$.
+\item \emph{Case 2: $A\cap T\ne\varnothing$ and $B\cap T\ne\varnothing$.} Symmetrically, since $p\ge 2d+1>2d$, some $s\in S$ adjacent to both $a\in A\cap T$ and $b\in B\cap T$ connects $A$ to $B$.
+\item \emph{Case 3: Neither Case 1 nor Case 2 holds.} Since $G$ is bipartite, any SCC of size at least $2$ contains a directed cycle and therefore meets both $S$ and $T$. Hence $|A|=|B|=1$ with $A$ and $B$ on opposite sides. Suppose first that $A=\{s_i\}\subseteq S$ and $B=\{t_j\}\subseteq T$. If $(i,j)\notin H$, then $s_i\to t_j$ directly. If $(i,j)\in H$, then $s_i$ is a pure source (in-degree $0$) and $t_j$ is a pure sink (out-degree $0$), so no arc of the backward matching $M_R\subseteq R$ ($|M_R|\ge 2d-1$) can have head $s_i$ or tail $t_j$. At most $|N_H(s_i)\setminus\{t_j\}|\le d-1$ arcs of $M_R$ have tail in $N_H(s_i)$, and at most $|N_H(t_j)\setminus\{s_i\}|\le d-1$ arcs of $M_R$ have head in $N_H(t_j)$. Since $|M_R|\ge 2d-1>2d-2$, some reversed arc $t_{j'}\to s_{i'}\in M_R$ satisfies $(i,j')\notin H$ and $(i',j)\notin H$. Since $s_i$ is a source and $t_j$ is a sink, $s_i\to t_{j'}\to s_{i'}\to t_j$ connects $A$ to $B$. The symmetric subcase $A=\{t_j\}$, $B=\{s_i\}$ uses the forward matching $M_F$ of size at least $2d-1$.
+\end{itemize}
+Applying \cite{schrijver82,fy87} to $D/\mathrm{SCC}$ proves Part (a).
+
+\textbf{Part (b).} Fix $d\ge2$ and $p,q\ge 2d+1$. Index $S=\{0,\dots,p-1\}$ and $T=\{0,\dots,q-1\}$, set $H=\{0,\dots,d-1\}\times\{0,\dots,d-1\}\cong K_{d,d}$ (so $\Delta(H)=d$), and define the backward matching
+\[
+ R=\bigl\{(k,\,d-1+k),\ (d-1+k,\,k) : 1\le k\le d-1\bigr\}
+\]
+of size $|R|=\nu(R)=2d-2$ (disjoint from $H$, since $d-1+k\in\{d,\dots,2d-2\}\subseteq[p]\setminus\{0,\dots,d-1\}$), orienting all remaining pairs of $K_{p,q}-H$ forward in $F$. Then $\nu(F)\ge 2d-1$ (in fact the pairs $(i,d+i)$ and $(d+i,i)$ for $0\le i<d$ form a forward matching of size $2d$). Because $\{0\}\times\{0,\dots,d-1\}\subseteq H$, $S_0$ is a pure source with out-neighborhood $\{T_d,\dots,T_{q-1}\}$; the only backward arcs leaving $\{T_d,\dots,T_{q-1}\}$ enter $\{S_1,\dots,S_{d-1}\}$; and because $\{1,\dots,d-1\}\times\{0,\dots,d-1\}\subseteq H$, the out-neighborhood of $\{S_1,\dots,S_{d-1}\}$ lies entirely in $\{T_d,\dots,T_{q-1}\}$. Hence $S_0$ cannot reach the pure sink $T_0$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:d01}]
+For $d=0$ ($H=\varnothing$), Cases 1--2 of Theorem~\ref{thm:matching}(a) hold for all $p,q\ge1$ (since $2d=0<1$), and in Case 3 the pair $(i,j)\notin H$ gives a direct arc $s_i\to t_j$ or $t_j\to s_i$. For $d=1$ and $p,q\ge3=2d+1$, any non-direct orientation has $|F|\ge1$ and $|R|\ge1$, so $\nu(F),\nu(R)\ge1=2d-1$, and Theorem~\ref{thm:matching}(a) applies directly.
+\end{proof}
+
+\section{Explicit non-direct cluster obstructions (Proof of Theorem~\ref{thm:obstructions})}
+All three obstructions lift the $3$-path non-$2$-colorability core of Schrijver's counterexample \cite{schrijver80} into bipartite cluster architectures. Take three disjoint alternating weight-$1$ paths on $12$ vertices $S_{\mathrm{core}}=\{s_0,y_0,s_1,y_1,s_2,y_2\}=\{0,1,2,3,4,5\}$ and $T_{\mathrm{core}}=\{x_0,t_0,x_1,t_1,x_2,t_2\}=\{6,7,8,9,10,11\}$:
+\[
+ A_1=\bigl\{(0,6),(0,7),(1,7),\ (2,8),(2,9),(3,9),\ (4,10),(4,11),(5,11)\bigr\},
+\]
+so every arc of $A_1$ goes from $S_{\mathrm{core}}$ to $T_{\mathrm{core}}$ with weight $1$. Define the four weight-$3$ target shores on $\{0,\dots,11\}$:
+\begin{align*}
+ U_A&=\{0,6,\ 2,8,\ 4,10\}, & U_B&=\{0,6,\ 2,3,9,\ 5\},\\
+ U_C&=\{1,\ 2,8,\ 4,5,11\}, & U_D&=\{0,1,7,\ 3,\ 4,10\},
+\end{align*}
+together with the six weight-$2$ shores $\{0\},\{2\},\{4\}$ and $V\setminus\{7\},V\setminus\{9\},V\setminus\{11\}$.
+
+\begin{lemma}[Non-$2$-colorability of the $10$-shore system]\label{lem:non2col}
+In any digraph containing $A_1$ (weight $1$) and arbitrary weight-$0$ arcs for which the ten shores above (or their lifts containing the same crossing arcs of $A_1$) are predecessor-closed, there is no packing of $2$ dijoins ($\nu\le 1$).
+\end{lemma}
+\begin{proof}
+Suppose $A_1$ is partitioned into two dijoins (colors $0$ and $1$). For each $r\in\{0,1,2\}$, the weight-$2$ cuts $\delta^+(s_r)=\{(2r,6+2r),(2r,7+2r)\}$ and $\delta^-(t_r)=\{(2r,7+2r),(2r+1,7+2r)\}$ force the middle arc $e_r=(2r,7+2r)$ to have color $c_r\in\{0,1\}$, while both end arcs $e'_r=(2r,6+2r)$ and $e''_r=(2r+1,7+2r)$ receive the opposite color $\bar c_r=1-c_r$. The four weight-$3$ cuts meet $A_1$ in
+\begin{align*}
+ \delta^+(U_A)\cap A_1&=\{e_0,e_1,e_2\}, &
+ \delta^+(U_B)\cap A_1&=\{e_0,e'_1,e''_2\},\\
+ \delta^+(U_C)\cap A_1&=\{e''_0,e_1,e'_2\}, &
+ \delta^+(U_D)\cap A_1&=\{e'_0,e''_1,e_2\}.
+\end{align*}
+For $U_A$ to be bichromatic, $(c_0,c_1,c_2)$ cannot be $(0,0,0)$ or $(1,1,1)$. Up to swapping colors $0\leftrightarrow 1$, exactly one $c_r$ equals $1$ and the other two equal $0$; then $U_B$ (if $c_0=1$), $U_C$ (if $c_1=1$), or $U_D$ (if $c_2=1$) is monochromatic of color $1$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:obstructions}]
+\textbf{Part (iii) ($K_{6,6}-H$ direct + $1$-regular internal arcs).} On $S_{\mathrm{core}}\cup T_{\mathrm{core}}$, add the $9$ direct $S\to T$ zero-weight arcs
+\[
+ F_0=\{(0,9),(0,10),(1,11),(2,6),(2,11),(3,7),(4,7),(4,8),(5,9)\}
+\]
+and the $6$ internal zero-weight arcs forming $3$-matchings inside $S_{\mathrm{core}}$ and $T_{\mathrm{core}}$:
+\[
+ I_0=\{(0,3),(2,5),(4,1),\ (6,9),(8,11),(10,7)\}.
+\]
+The $18$ bipartite pairs $A_1\cup F_0$ are all directed $S\to T$, leaving $|H|=18$ missing pairs with $\Delta(H)=4$. Every arc in $F_0\cup I_0$ respects all $10$ target shores (no arc enters any shore), so $\nu\le 1$ by Lemma~\ref{lem:non2col}. Exhaustive audit over all $2^{12}-2=4,094$ nonempty proper subsets ($127$ predecessor-closed shores) certifies exact $\tau=2$, hence $\nu=1<2$.
+
+\textbf{Part (i) (Purely bipartite acyclic mixed $K_{9,9}-H$).} To eliminate the $6$ non-bipartite internal arcs in $I_0$, subdivide each $S\to S$ arc $(0,3),(2,5),(4,1)$ by a new $T$-vertex $12,13,14$ and each $T\to T$ arc $(6,9),(8,11),(10,7)$ by a new $S$-vertex $15,16,17$, placing $S=\{0,\dots,5,15,16,17\}$ and $T=\{6,\dots,11,12,13,14\}$. Extend each of $U_A,U_B,U_C,U_D$ by including each subdivision vertex $m$ of $u\to m\to v$ whenever $v$ lies in the shore; then neither $u\to m$ nor $m\to v$ enters any of the $10$ shores. Adding all remaining shore-compatible bipartite zero-weight arcs without antiparallel pairs (preferring $S\to T$) yields $36$ simple bipartite arcs ($|F|=24$, $|R|=12$, $\nu(F)=\nu(R)=6<11=2d-1$) with $|H|=45$ and $\Delta(H)=6$. The digraph is acyclic ($18$ singleton SCCs). Exhaustive audit over all $2^{18}-2=262,142$ subsets ($569$ predecessor-closed shores) certifies exact $\tau=2$, while Lemma~\ref{lem:non2col} certifies $\nu=1<2$.
+
+\textbf{Part (ii) (Arbitrary nonempty cluster blow-ups on $K_{18,18}-H$).} In Part (i), the $12$ internal vertices $\{1,3,5,6,8,10,12,\dots,17\}$ each have both incoming and outgoing arcs, whereas $\{0,2,4\}$ are pure sources and $\{7,9,11\}$ are pure sinks. Replace each $s\in\{0,2,4\}$ by a $4$-cluster bipartite zero-weight directed cycle $s\to a_s\to s'\to b_s\to s$ ($s'\in S$, $a_s,b_s\in T$) and each $t\in\{7,9,11\}$ by a $4$-cluster bipartite zero-weight directed cycle $t\to c_t\to t'\to d_t\to t$ ($t'\in T$, $c_t,d_t\in S$). This produces a simple purely bipartite mixed orientation on $18+18=36$ clusters ($60$ active pairs). Now take arbitrary nonempty cluster sizes $|S_i|,|T_j|\ge1$, place weight $1$ on the $9$ representative arcs of $A_1$ (one vertex per cluster), and weight $0$ on all other arcs. For every $x\in\{0,2,4,7,9,11\}$, all vertices of the $4$-cluster cycle containing $x$ merge into a single SCC; for every other cluster $C$, any non-representative vertex $u\in C$ has both incoming and outgoing arcs (so neither $\{u\}$ nor $V\setminus\{u\}$ is predecessor-closed) and all incident arcs of weight $0$. For any predecessor-closed nonempty proper shore, taking membership of one fixed representative per original cluster defines a predecessor-closed core shore, because each active cluster pair is complete. Every included vertex can be reached from a representative of a pure-source cycle, and every omitted vertex reaches a representative of a pure-sink cycle; the cycles are strongly connected. Thus at least one representative lies on each side of the shore. All nine positive arcs are representative arcs, so the core shore has identical outgoing weight, giving $\tau(D,w)=2$, while the lifted $10$ shores satisfy Lemma~\ref{lem:non2col}, giving $\nu(D,w)=1<2$.
+\end{proof}
+
+\section{Independent verification and scope}
+The standalone verifier \texttt{verify\_r400\_mixed\_dichotomy.py} (seed \texttt{20261225}, Python standard library only) runs in $0.25$\,s and independently certifies:
+\begin{itemize}
+\item Theorem~\ref{thm:matching}(a) and Corollary~\ref{cor:d01} across $360$ random $d=0$ orientations, $1,440$ random $d\in\{1,\dots,6\}$ cluster orientations with $\nu(F),\nu(R)\ge 2d-1$ at $p=q=2d+1$ and $(2d+1,2d+3)$, and $72$ non-singleton cluster blow-ups;
+\item Theorem~\ref{thm:matching}(b) sharpness at $\nu(R)=2d-2$ across $38$ instances ($d=2,\dots,20$);
+\item Theorem~\ref{thm:obstructions}(i)--(iii): exact exhaustive $2^{18}-2$ audit ($569$ shores, $\tau=2$) for Obstruction~1, exact condensation all-pairs min-cut audit ($\tau=2$) for Obstruction~2 blow-ups of uniform size $2$ ($72$ vertices, $240$ arcs) and heterogeneous sizes $1..4$ ($90$ vertices, $350$ arcs), exact exhaustive $2^{12}-2$ audit ($127$ shores, $\tau=2$) for Obstruction~3, and exhaustive $2^9=512$ coloring checks ($0$ valid $2$-packings) on all three obstructions.
+\end{itemize}
+Table~\ref{tab:summary} summarizes the dichotomy. This work complements the project's direct-orientation linear thresholds \cite{linear,overlap} by establishing both the exact mixed-orientation connectivity boundary ($2d-1$ vs.\ $2d-2$) and explicit non-direct cluster obstructions. Background on Woodall's conjecture and weighted Edmonds--Giles appears in \cite{woodall,schrijver80,acz,chordal}. No global priority certification is claimed, and no Lean formalization is claimed.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Summary of mixed-orientation connectivity and non-direct cluster obstructions.}
+\label{tab:summary}
+\begin{tabular}{lllll}
+\toprule
+Regime & Structure & Parameters & Outcome & Ref. \\
+\midrule
+$d=0$ mixed & $K_{p,q}$, any orientation & $p,q\ge1$, any clusters & $\nu=\tau$ (SSC) & Cor.~\ref{cor:d01}(a) \\
+$d=1$ mixed & $K_{p,q}-H$, $F,R\ne\varnothing$ & $p,q\ge3$, any clusters & $\nu=\tau$ (SSC) & Cor.~\ref{cor:d01}(b) \\
+$d\ge1$ mixed & $\nu(F),\nu(R)\ge 2d-1$ & $p,q\ge 2d+1$, any clusters & $\nu=\tau$ (SSC) & Thm.~\ref{thm:matching}(a) \\
+$d\ge2$ sharp & $H=K_{d,d}$, $\nu(R)=2d-2$ & $p,q\ge 2d+1$ & not SSC & Thm.~\ref{thm:matching}(b) \\
+Obstruction~1 & Bipartite acyclic mixed & $K_{9,9}-H$, $\Delta(H)=6$ & $\tau=2$, $\nu=1$ & Thm.~\ref{thm:obstructions}(i) \\
+Obstruction~2 & Bipartite mixed blow-up & $K_{18,18}-H$, $|S_i|,|T_j|\ge1$ & $\tau=2$, $\nu=1$ & Thm.~\ref{thm:obstructions}(ii) \\
+Obstruction~3 & Direct + $1$-reg.\ internal & $K_{6,6}-H$, $\Delta(H)=4$ & $\tau=2$, $\nu=1$ & Thm.~\ref{thm:obstructions}(iii) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{woodall} D. R. Woodall, Menger and K\H{o}nig systems, in \emph{Theory and Applications of Graphs}, Springer, 1978, 620--635.
+\bibitem{schrijver80} A. Schrijver, A counterexample to a conjecture of Edmonds and Giles, \emph{Discrete Math.} 32 (1980), 213--214.
+\bibitem{schrijver82} A. Schrijver, Min--max relations for directed graphs, \emph{Ann. Discrete Math.} 16 (1982), 261--280.
+\bibitem{fy87} P. Feofiloff and D. H. Younger, Directed cut transversal packing for source--sink connected graphs, \emph{Combinatorica} 7 (1987), 255--263.
+\bibitem{acz} A. Abdi, G. Cornu\'ejols and M. Zlatin, On Packing Dijoins in Digraphs and Weighted Digraphs, \emph{SIAM J. Discrete Math.}, DOI \href{https://doi.org/10.1137/22M1506511}{10.1137/22M1506511}.
+\bibitem{chordal} G. Cornu\'ejols, S. Liu and R. Ravi, A Min--Max Relation on Dicuts and Dijoins in Weighted Chordal Digraphs, DOI \href{https://doi.org/10.1002/jgt.70076}{10.1002/jgt.70076}; preprint \href{https://arxiv.org/abs/2501.10918}{arXiv:2501.10918}.
+\bibitem{linear} X. Wang, A linear density threshold for integral weighted dijoin packing in bipartite blocks with unrestricted bounded-degree deletions, \href{https://github.com/vexpaer/justsomepaper/commit/a3383a5f}{justsomepaper, commit a3383a5f}, December 2026.
+\bibitem{overlap} X. Wang, An improved overlap-sensitive threshold for integral weighted dijoin packing in bipartite blocks with unrestricted bounded-degree deletions, \href{https://github.com/vexpaer/justsomepaper/commit/b6cdbfec}{justsomepaper, commit b6cdbfec}, December 2026.
+\end{thebibliography}
+\paragraph{Disclosure.} AI-assisted research and proofreading; this scope was independently audited by dot after the Gemini handoff. The general Woodall conjecture is not resolved. No Lean verification is claimed.
+\end{document}

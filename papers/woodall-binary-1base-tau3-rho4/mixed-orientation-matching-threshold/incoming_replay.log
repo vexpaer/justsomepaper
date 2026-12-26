@@ -1,0 +1,12 @@
+=== PART 1: Mixed-Orientation Source-Sink Connectivity Threshold (2d - 1) ===
+  [OK] d=0 (H=empty): 360 random mixed orientations all source-sink connected.
+  [OK] d=1..6 sufficiency (nu(F), nu(R) >= 2d-1): 1440 cluster + 72 blow-up instances all source-sink connected.
+  [OK] d=2..20 sharpness (H=K_{d,d}, nu(R)=2d-2, nu(F)>=2d-1): 38 instances all NOT source-sink connected.
+
+=== PART 2: Real Non-Direct Cluster Mixed Obstructions (tau=2, nu=1) ===
+  [OK] Obstruction 1 (purely bipartite acyclic K_{9,9}-H): |A|=36 (|F|=24, |R|=12, nu(F)=6, nu(R)=6), |H|=45, Delta(H)=6, 18 SCCs, exhaustive 2^18-2 audit (569 shores): exact tau=2, exhaustive 2^9=512 colorings: 0 valid (nu=1 < 2).
+  [OK] Obstruction 2 blow-up (uniform_sz2, 18x18 clusters, 72 vertices, 240 arcs, 30 SCCs): exact min-cut tau=2, exhaustive 2^9=512 colorings: 0 valid (nu=1 < 2).
+  [OK] Obstruction 2 blow-up (hetero_sz1to4, 18x18 clusters, 90 vertices, 350 arcs, 34 SCCs): exact min-cut tau=2, exhaustive 2^9=512 colorings: 0 valid (nu=1 < 2).
+  [OK] Obstruction 3 (direct K_{6,6}-H, Delta(H)=4, + 6 internal 1-regular w=0 arcs): |A|=24, exhaustive 2^12-2 audit (127 shores): exact tau=2, exhaustive 2^9=512 colorings: 0 valid (nu=1 < 2).
+
+ALL_CHECKS_PASSED in 0.27s (seed=20261225).

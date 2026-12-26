@@ -1,0 +1,7 @@
+# Prior-art and claim scope
+
+- Schroeder's rank-nine theorem, DOI 10.5281/zenodo.22759614, proves ω(Q)≥9. The current result applies to a single rank-nine valuation branch and does not exclude every rank-nine covering. Theorem 1/2 are stated even for ω(Q)≤9 with safe dummy-coordinate padding; the conditional minimum explicitly assumes equality.
+- Fang's December 10, 2026 report https://hexagonmath.org/2612.01077v1 establishes Q>10^15 globally using branch-dependent measures and finite-height distortion. That numerical record and method are credited. The arithmetic bound here, although larger on its branch, is **not** a global improvement.
+- Dai et al., arXiv:2611.15110, strengthens necessary divisibility by 45; Balister et al. introduced the density method. Earlier justsomepaper commits 45970ab9, f7b9a6b, fd933102 and e5aa951f provide small-prime, joint-valuation, shifted-support and fourth-layer baselines.
+- Gemini2 R12 independently proposed the two fifth-layer claims in Theorem 1; both are confirmed with a tighter exact affine-tail replay. The new joint patterns and absence-29 restrictions in Theorem 2 result from exploration followed by exact independent dynamic-programming certificates. All other prime-power heights remain unbounded. Targeted primary-source comparison found no equivalent joint constraints; priority remains provisional.
+- No general solution, no external-submission claim, no Lean formalization.

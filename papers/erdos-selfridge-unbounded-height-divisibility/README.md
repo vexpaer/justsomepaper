@@ -36,3 +36,7 @@ Independent Gemini2 R7/R8 reconstruction: for an odd distinct cover with ω(Q)�
 ## December 26 — Further fourth-layer prime powers
 
 [PDF](further-fourth-layer-prime-powers/paper.pdf) · [TeX](further-fourth-layer-prime-powers/paper.tex) · [Priority](further-fourth-layer-prime-powers/PRIORITY.md) · [Verification](further-fourth-layer-prime-powers/). Gemini2 R11 independently rebuilt: for ω(Q)≤9, v₃=4, v₅=2, both 7³ and 17² divide Q; combined exact divisor 1,793,785,471,753,275. Sixteen directed rational BigInt certificates, outward maxima .998110599/.999792589, comonotone branchwise 5-adic conditioning and exact affine tails. A/71 (difficulty +1, originality +1), no unrestricted conjecture or global numerical floor novelty; Lean pending.
+
+## December 26 — Fifth-layer joint valuation obstructions
+
+[PDF](fifth-layer-joint-valuation-obstructions/paper.pdf) · [TeX](fifth-layer-joint-valuation-obstructions/paper.tex) · [Priority](fifth-layer-joint-valuation-obstructions/PRIORITY.md) · [Verification](fifth-layer-joint-valuation-obstructions/). Gemini2 R12 independently extended: rank≤9, v3=5,v5=2 forces 11²·23, with eight joint low-valuation exclusions and four additional when 29 absent. v13=1 forces 7³·17²·19²; three joint low sets force 29². Conditional Q≥156,059,336,042,534,925 in this branch. 224 exact directed BigInt joint certificates (worst .999992435) and 96 mask checks, unbounded unrestricted heights. A/74 (difficulty, originality and reach +1); not a global Q bound or general conjecture solution, no Lean.

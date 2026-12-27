@@ -11,7 +11,7 @@ noncomputable def frobSq (H : R8Matrix) : ℝ :=
   ∑ i : Fin 8,∑ j : Fin 8,H i j^2
 
 theorem frobSq_nonneg (H : R8Matrix) : 0≤frobSq H :=
-  Finset.sum_nonneg (fun i _ => Finset.sum_nonneg (fun j _ => sq_nonneg _))
+  Finset.sum_nonneg (fun _ _ => Finset.sum_nonneg (fun _ _ => sq_nonneg _))
 
 theorem frobSq_trace (H : R8Matrix) : frobSq H=Matrix.trace (Hᵀ*H) := by
   unfold frobSq Matrix.trace Matrix.diag
@@ -23,12 +23,12 @@ theorem frobSq_svd (H L R : R8Matrix) (s : MomVec)
     (h : H=L*Matrix.diagonal s*Rᵀ) :
     frobSq H=∑ i : Fin 8,s i^2 := by
   rw [frobSq_trace,h]
-  simp only [Matrix.transpose_mul,Matrix.transpose_transpose,Matrix.transpose_diagonal]
+  simp only [Matrix.transpose_mul,Matrix.transpose_transpose,Matrix.diagonal_transpose]
   have he : (R*(Matrix.diagonal s*Lᵀ))*(L*Matrix.diagonal s*Rᵀ)=
       R*(Matrix.diagonal s*Matrix.diagonal s)*Rᵀ := by
     simp only [Matrix.mul_assoc]
     rw [← Matrix.mul_assoc Lᵀ L,hL,Matrix.one_mul]
-  rw [he,Matrix.trace_mul_comm,Matrix.mul_assoc,← Matrix.mul_assoc Rᵀ R,hR,Matrix.one_mul]
+  rw [he,Matrix.trace_mul_comm,← Matrix.mul_assoc Rᵀ R,hR,Matrix.one_mul]
   simp only [Matrix.diagonal_mul_diagonal,Matrix.trace_diagonal,pow_two]
 
 noncomputable def cubeLift (H : R8Matrix) : Matrix AdjTriple AdjTriple ℝ :=
@@ -61,8 +61,9 @@ theorem cubeContraction_svd (H L R : R8Matrix) (s : MomVec) (v : AdjTriple → �
       ∑ p : AdjTriple,cubeS s p*((cubeLift L)ᵀ *ᵥ v) p*((cubeLift R)ᵀ *ᵥ v) p := by
   unfold cubeContraction
   rw [cubeLift_svd H L R s h,← Matrix.mulVec_mulVec,← Matrix.mulVec_mulVec]
-  rw [← Matrix.dotProduct_transpose_mulVec,Matrix.mulVec_diagonal]
+  rw [← Matrix.dotProduct_transpose_mulVec]
   unfold dotProduct
+  simp only [Matrix.mulVec_diagonal]
   apply Finset.sum_congr rfl
   intro p _
   ring
@@ -70,8 +71,9 @@ theorem cubeContraction_svd (H L R : R8Matrix) (s : MomVec) (v : AdjTriple → �
 theorem adjTest_third_contractions (H : R8Matrix) :
     (∫ U : U3,adjTest H U^3 ∂u3Haar)=cubeContraction H traceD+cubeContraction H traceF := by
   rw [adjTest_third_moment]
-  unfold cubeContraction cubeLift dotProduct Matrix.mulVec
-  simp only [Matrix.kronecker_apply,Finset.mul_sum,← Finset.sum_add_distrib]
+  unfold cubeContraction cubeLift
+  simp only [dotProduct,Matrix.mulVec,Matrix.kronecker_apply,Finset.mul_sum,
+    ← Finset.sum_add_distrib]
   apply Finset.sum_congr rfl
   intro p _
   apply Finset.sum_congr rfl
@@ -182,7 +184,7 @@ theorem rotated_frame_sharp_homogeneous (O : R8Matrix) (hO : Oᵀ*O=1) (hO' : O*
     have hms : momTri (frameCubicWeights (rotatedHermFrame O hO hO')) s s s=
         r^3*momTri (frameCubicWeights (rotatedHermFrame O hO hO')) v v v := by
       conv_lhs => rw [hscale]
-      exact momTri_scale _ r v
+      exact momTri_scale _ v r
     rw [hms]
     have hmul := mul_le_mul_of_nonneg_left hb (pow_nonneg (Real.sqrt_nonneg d) 3)
     have heq : r^3*(1/(4*Real.sqrt 8))=d*r/(4*Real.sqrt 8) := by
@@ -226,7 +228,6 @@ theorem adjTest_sharp_third (H : R8Matrix) :
     (fun p => frameD (rotatedHermFrame R hR hR') p.1 p.2.1 p.2.2 / Real.sqrt (20 / 3))
     (fun p => frameF (rotatedHermFrame R hR hR') p.1 p.2.1 p.2.2 / Real.sqrt 12)
     (fun p => mul_nonneg (hs p.1) (mul_nonneg (hs p.2.1) (hs p.2.2)))
-  dsimp only at hstep
   simp_rw [hsq_step] at hstep
   rw [hsum_eq, hsum_eq] at hstep
   apply hstep.trans

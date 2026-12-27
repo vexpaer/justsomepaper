@@ -1,0 +1,7 @@
+# Scope, priority and verification
+
+Complete exact finite theorem: all two-axis inverse powers have an integral permutation-orbit reduction; the quartic inverse power admits a local Smith formula on weighted cycle-with-leaves blocks, with the unique cycle determinant evaluated using actual signed coefficients. The width-four companion example is a real 120×120 integer product, not a simulated failure.
+
+Earlier cubic and scalar-square window theorems are fixed references. Classical determinantal divisors, matching uniqueness modulo alternating cycles, and one-variable companion ring reductions are credited; the novel part is the two-axis application and exact exceptional-minor treatment/DP. Targeted literature queries on Smith forms of cyclic bidiagonal matrices, determinants of unicyclic bipartite supports and companion inverse powers did not reveal this precise window reduction. Closest referenced sources include Stanley (2016, DOI 10.1016/j.jcta.2016.06.013), Noferini–Williams (2025, DOI 10.1016/j.laa.2024.12.003), and the Aalto-listed work on eventual periodicity of integer matrix power Smith forms (2026, concerns eventual behavior rather than this exact finite formula). No exhaustive global priority conclusion.
+
+Run verify.py, higher.py, example.py (Python + SymPy). No numerical Schanuel repair; no general higher-power Smith formula, no unrestricted signed-grid realization; unformalized.

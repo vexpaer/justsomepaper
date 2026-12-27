@@ -1,0 +1,84 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.78in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref,booktabs}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang},pdftitle={Quartic sliding-window Smith forms}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Z}{\mathbb Z}
+\title{Quartic Sliding-Window Smith Forms via Cyclic Matching Costs}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 27, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For two commuting nonsingular integral monomial axes, all triangular inverse powers admit an exact permutation-orbit decomposition. At the fourth power the local Smith problem reduces to weighted matchings of a cycle with a private leaf at each vertex, except for one explicit cycle determinant whose two signed terms must be combined. A quadratic arithmetic recurrence computes all determinantal divisors, with no genericity or noncancellation assumption. In independent companion axes the orbits have length the least common multiple of the two degrees. A width-four product on 120 rows supplies a new counterexample to the diagonal-power prediction. These are finite Smith theorems, not the original numerical Schanuel conjecture.
+\end{abstract}
+\section{Integral reduction and orbit decomposition}
+Let $X,Z,Y,B$ be nonsingular integral monomial matrices of order $N$, with $X,Z$ commuting and $B,Y$ in their common centralizer, and $YB=BY$. Here monomial means exactly one nonzero entry per row and column. Put
+\[
+ A=\begin{pmatrix}-X^{-1}&0\\B&-Z^{-1}\end{pmatrix},
+ \quad D=\operatorname{diag}(X,Z),\quad Y_2=\operatorname{diag}(Y,Y).
+\]
+As in the preceding cubic treatment \cite{cubic}, with $B_0$ the strictly lower block matrix, $P=(I-DB_0)^{-1}$ and $Q=(I-B_0D)^{-1}$ are integral unit triangular and $A^{-1}=-PD=-DQ$. For every integer $r\ge3$,
+\[
+ Y_2 A^{-r}\sim_{\Z}(-1)^r Y_2 D(-A^{-1})^{r-2}D
+ \sim_{\Z} \begin{pmatrix}
+ YX^r&0\\\displaystyle\sum_{t=0}^{r-3}YB X^{2+t}Z^{r-1-t}&YZ^r
+ \end{pmatrix}.\tag{1}
+\]
+The overall sign is a unit. Indeed remove outside factors $P,Q$, then use the lower triangular power formula for $-A^{-1}$, whose off-diagonal is $ZBX$.
+\begin{theorem}[All-power two-axis orbit decomposition]
+Write $C_t=YBX^{2+t}Z^{r-1-t}$ and let $\tau$ be the permutation of the rational monomial matrix $XZ^{-1}$. For every $r\ge3$, independent integral row and column permutations decompose (1) into blocks of order twice the lengths of the orbits of $\tau$. Inside each block the diagonal parts are nonsingular scalar diagonals, and the lower off-diagonal entries are the sum of $r-2$ cyclic offset matchings. Coincident offsets are added with their integer signs.
+\end{theorem}
+\begin{proof}
+Let $p_0$ be the permutation of $C_0$. The permutation of $C_t$ is $p_0\tau^t$. In the top input group label columns by $z$ and top rows by the image of $z$ under $YX^r$. In the bottom output group use row $p_0(z)$ and the unique input column mapped to it by $YZ^r$. Then both diagonal blocks are truly scalar diagonal; lower off-diagonal terms link only labels in the same $\tau$ orbit. All operations are permutations, not nonunit rescaling. The two diagonals ensure nonsingularity even if some off-diagonal sums vanish.
+\end{proof}
+For independent cyclic companions $C_k(s),C_l(t)$, with nonzero integral wrap weights and degrees $k,l\ge2$, $X=C_k(s)\otimes I_l$, $Z=I_k\otimes C_l(t)$, the permutation $\tau$ is translation $(1,-1)$ on $\Z/k\times\Z/l$. There are $\gcd(k,l)$ orbits each of length $\operatorname{lcm}(k,l)$, independent of signs, primes and $r$. For $r=4$ orient each orbit so its block takes the form
+\[
+ T=\begin{pmatrix}\operatorname{diag}(a_i)&0\\C&\operatorname{diag}(b_i)\end{pmatrix},
+ \quad C_{ii}=c_i,\quad C_{i,i+1\bmod L}=e_i,
+\]
+with nonzero integral weights. If $L=1$, combine the coincident entries $c_1+e_1$ before taking the ordinary two-by-two Smith form.
+\section{The exact quartic recurrence}
+For $L\ge2$, view nonzero entries as weighted edges between their row and column vertices. The off-diagonal core is a cycle of $2L$ vertices, in order top-column $i$, bottom-row $i$, top-column $i+1$ and so on. Each core vertex has one private leaf representing $a_i$ or $b_i$. At a prime $p$, weight each edge by the valuation of its (nonzero) coefficient. Let $M_h$ be minimum weight of a matching of $h$ edges, with $M_h^\ell$ the minimum among those containing a leaf edge. The minima of empty families and the valuation of zero are $+\infty$.
+\begin{theorem}[Quartic local Smith list]
+If $\Delta_h$ denotes the valuation of the $h$th determinantal divisor of $T$ (and $\Delta_0=0$), then
+\[
+ \Delta_h=\begin{cases}
+ M_h,&h\ne L,\\
+ \min\bigl(M_L^\ell,\,
+ v_p(\prod_{i=1}^L c_i+(-1)^{L-1}\prod_{i=1}^L e_i)\bigr),&h=L.
+ \end{cases}\tag{2}
+\]
+All $2L$ local Smith exponents are successive differences. All $M_h$ and $M_h^\ell$ are computed jointly in $O(L^2)$ arithmetic operations and $O(L)$ working storage.
+\end{theorem}
+\begin{proof}
+For each minor of order $h$, its determinant terms are precisely the perfect matchings in the induced subgraph on the selected rows and columns, each with its sign. The symmetric difference of two distinct perfect matchings is a union of alternating cycles. Our graph has exactly one cycle, its core. Thus two terms are possible only when all core vertices participate in the alternating cycle. No additional leaf can occur in the selected row/column sets in that situation: its only adjacent core vertex is already occupied by a cycle matching, and that leaf could not be matched. Hence the only minor with several terms is exactly the core minor, of order $L$. Its two matchings are the two cyclic permutations, with relative determinant sign $(-1)^{L-1}$. Every other nonzero minor has one term. Conversely a matching gives a minor on its endpoints; if a leaf participates it is not the exceptional one. If $h=L$ and a matching contains no leaf it is a perfect matching on the core, so one must use the true core determinant rather than its individual matching cost. These statements yield (2), including complete cancellation.
+
+For the recurrence enumerate the core vertices in cyclic order and condition on whether the closing cycle edge is selected. Count this edge initially when present. Sweep once around the remaining path, storing, for each $h$ and leaf-used flag, whether the current vertex has already been occupied by the preceding selected cycle edge. If occupied, pass to the next vertex without adding an edge. Otherwise it can remain unmatched, take its private leaf (increment $h$, set the flag), or take the next cycle edge (increment $h$ and mark the next vertex occupied). When the closing edge was selected, the last vertex must be reserved, and the penultimate choice cannot occupy it. Keep the minimum on each state. These transitions exhaust all matchings uniquely for each closing-edge choice. At the end minimize the two tables; restricting the flag to true gives $M_h^\ell$. There are two flags, two occupancy states, and $2L+1$ possible counts at each vertex. Rolling arrays give the stated bounds. Finally the standard determinantal-divisor characterization of Smith form applies \cite{stanley}.
+\end{proof}
+When $L=1$, the exponents are $v=\min(v_p(a_1),v_p(b_1),v_p(c_1+e_1))$ and $v_p(a_1b_1)-v$. Local lists concatenate across the permutation orbits and are sorted independently at each prime. Only primes dividing the nonzero diagonal determinant need be examined. Arithmetic operation counts exclude input factorization and bit lengths.
+\section{The width-four product and an obstruction}
+For two axes define $N_j=\sum_{i=j}^{j+3}E_{i,i+1}$ on six positions ($j=0,1$), and
+\[
+ W=(I_6\otimes X+N_0\otimes I_N)
+   (I_6\otimes Z+N_1\otimes I_N).
+\]
+The earlier inverse-path corner argument \cite{window,cubic} applies at width four: the first four rows and last four columns give a unit lower triangular corner. Eliminating it gives $I_{4N}\oplus K$; the inverse of the remaining two-block Schur residual is the first two rows, last two columns of $W^{-1}$. The reversed-product path coefficient equals $(I_2\otimes(XZ)^{-1})A^4$ for $B=I_N$. To see this directly, the two diagonal residual entries advance four steps entirely inside the corresponding window; the lower residual entry advances three steps distributed between the two admissible windows. Its signed coefficient is the sum of the four weak compositions of three and equals the binomial-free off-diagonal of the fourth triangular power. The upper entry would require five steps, hence vanishes. Thus $K=(I_2\otimes XZ)A^{-4}$ and the theorem computes the full integer Smith form of $W$.
+
+Take $k=4,l=5,s=t=2$, so $N=20$ and $W$ has order 120. Formula (2) and direct full integer Smith reduction agree:
+\[
+ \begin{array}{c|rrrr}
+ &1&2&4&8\\\hline
+ \text{quartic prediction from diagonal powers}&80&27&12&1\\
+ \text{actual}&81&25&13&1
+ \end{array}
+\]
+The difference preserves determinant valuation and contradicts the unrestricted diagonal-power conjecture for this architecture. It does not contradict the earlier scalar-square case.
+\section*{Independent verification and limits}
+The attached exact verifier checks 600 synthetic prime spectra (including three zero core determinants), 7,936 enumerated minors, 40 companion constructions and 120 prime-local comparisons against both the actual inverse fourth power and its reduced block, 25 full sliding-window Smith matrices, plus the explicit 120-by-120 counterexample. A separate script checks 60 higher-power reductions and relative-permutation orbit decompositions. The classical theory of minors, matching and companion matrices is credited. The new contribution is the two-axis orbit reduction and explicit one-cycle cancellation correction, with a quartic algorithm; no formula for all higher-power cyclic band minors, general nonmonomial family, or unrestricted signed-grid realization is asserted. The original numerical Schanuel claim remains false; parent Pending, no Lean. AI-assisted research and checking.
+\begin{thebibliography}{9}\small
+\bibitem{cubic} X. Wang, Cubic sliding-window Smith forms, 2026, \url{https://github.com/vexpaer/justsomepaper/tree/3f96d495872cf063d47cf753365ba2924d4fb0cb/papers/varying-moduli-non-split-semi-elliptic/cubic-window-smith}.
+\bibitem{window} X. Wang, Mixed-scalar sliding-window Smith forms, 2026, \url{https://github.com/vexpaer/justsomepaper/tree/5422bd335ca09878dee871c099f5a854de9b0067/papers/varying-moduli-non-split-semi-elliptic/mixed-scalar-window-smith}.
+\bibitem{stanley} R. P. Stanley, Smith normal form in combinatorics, JCTA 144 (2016), 476--495. \href{https://doi.org/10.1016/j.jcta.2016.06.013}{DOI}.
+\bibitem{noferini} V. Noferini and G. Williams, Smith forms of matrices in companion rings, LAA 708 (2025), 372--404. \href{https://doi.org/10.1016/j.laa.2024.12.003}{DOI}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,225 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\textbf{Complementary-Shore Mod-$3$ Residue Rounding for Unrestricted Bounded-Degree Deletions in Woodall's Conjecture:\\Breaking $\lfloor\frac{10d}{3}\rfloor+1$ to $(\frac{3}{2}+\sqrt{3})d$ for All $\tau\ge 1$ and $\frac{9+\sqrt{105}}{6}d$ for $\tau=3$}}
+\author{Ximing Wang\\
+\small South China University of Technology}
+\date{December 26, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We advance the universal unrestricted threshold for the weighted Edmonds--Giles / Woodall packing--covering conjecture ($\nu(D,w)=\tau(D,w)$ in output-sensitive time (polynomial in the explicit capacity expansion for fixed deletion degree)) on direct complete bipartite cluster blocks $D=\vec{K}_{p,q}-H$ with arbitrary nonempty clusters ($|S_r|,|T_c|\ge 1$), arbitrary integer arc weights $w:A(D)\to\mathbb Z_{\ge 0}$, and \emph{completely unrestricted} bounded-degree deletion graphs $\Delta(H)\le d$, breaking R426's $\lfloor\frac{10d}{3}\rfloor+1\approx 3.3333\,d$ barrier down to R426's $\tau=2$ staircase floor
+\[
+ 4m^2-(12d+2)m-3d^2+d > 0 \quad \bigl(m=\min(p,q),\; p_{\tau=2}(d)\le \lfloor(\tfrac{3}{2}+\sqrt{3})d\rfloor+2 \approx 3.2321\,d\bigr)
+\]
+for \emph{every} $d\ge 3$ and \emph{every} $\tau\ge 1$.
+
+In R426, iterative parity-adaptive staircase thresholding drove $\tau=2$ down to $p_{\tau=2}(d)\approx 3.2321\,d$, leaving $\tau=3$ ($\lfloor\frac{10d}{3}\rfloor+1$) as the sole remaining bottleneck above $3.2321\,d$ (since R425 already bisects all $\tau\ge 4$ at exact $3d+1$). Here we resolve $\tau=3$ below $p_{\tau=2}(d)$ via a four-line, zero-case-split algebraic mechanism: because every maximal biclique $(I_0,J_0)\subseteq H$ carries no arcs of $D$, the exact complementary-shore identity $C_{w_1}(I_0,J_0)=\sum_{r\notin I_0}O_{w_1}(r)-\sum_{c\in J_0}N_{w_1}(c)$ exploits the asymmetry of mod-$3$ rounding ($+\frac{2}{3}$ upward error on $I_0\cap S_1$ versus only $-\frac{1}{3}$ downward error on $(S\setminus I_0)\cap S_1$). Taking the $(\frac13,\frac23)$ convex combination with $W_y\ge\frac13 W$ eliminates $|I_0\cap S_1|$ identically and yields the exact residue-adaptive survival bound $E_S=\min(d+\min(d,p_1),\lfloor\frac{2p_1+4p_2}{3}\rfloor)$ satisfying $4p_{\mathrm{nz}}\ge 5E_S-2d$. Substituting this single linear relation into $(3,4,4)$-normalization certifies output-sensitive balanced bisection for $\tau=3$ whenever $3m^2-9dm-2d^2>0$, i.e., $p,q\ge p_{\tau=3}(d):=\lfloor\frac{9+\sqrt{105}}{6}d\rfloor+1\approx 3.2078\,d$, hitting exact $3d+1$ for $d\in\{3,4\}$ and satisfying $p_{\tau=3}(d)\le p_{\tau=2}(d)$ for every $d\ge 1$ by the one-line identity $4(3m^2-9dm-2d^2)=3(4m^2-(12d+2)m-3d^2+d)+6m+d^2-3d>0$. All algebraic certificates, $24$ constructive $\tau=3$ instances at exact $p_{\tau=3}(d)$, and $12$ full recursive $3$-dijoin packings at exact $p_{\tau=2}(d)$ are independently verified in \texttt{verify\_r427\_unrestricted\_\allowbreak comp\_shore\_323d.py} (\texttt{ALL\_CHECKS\_PASSED}, $0$ errors).
+\textbf{Lean~4 Formalization Status:} Unformalized.
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+Let $D=\vec{K}_{p,q}-H$ be a direct complete bipartite cluster block with nonempty source clusters $S_1,\dots,S_p$, nonempty sink clusters $T_1,\dots,T_q$, arc set $A(D)=\{(u,v)\in S_r\times T_c:(r,c)\notin H\}$, deletion graph $H\subseteq[p]\times[q]$ of maximum degree $\Delta(H)\le d$ ($d\ge 1$), and arbitrary integer arc weights $w:A(D)\to\mathbb Z_{\ge 0}$ of minimum dicut weight $\tau=\tau(D,w)$. We seek an integral packing of $\tau(D,w)$ dijoins respecting $w$ ($\nu(D,w)=\tau(D,w)$), resolving the weighted Edmonds--Giles / Woodall conjecture~\cite{woodall1978,edmondsgiles1977} on this class.
+
+Across the unrestricted $\Delta(H)\le d$ series, universal all-$\tau$ thresholds progressed from $\lfloor(4+\frac{\sqrt{3}}{6})d\rfloor+2\approx 4.2887\,d$ (R405~\cite{r405}), to $\lfloor\frac{21}{5}d\rfloor+1=4.2\,d$ (R421), to $\lfloor\frac{29}{7}d\rfloor+2\approx 4.1429\,d$ (R422), to $\lfloor\frac{19}{5}d\rfloor+2=3.8\,d$ (R424), to $\lfloor\frac{7d+3}{2}\rfloor=3.5\,d$ (R425~\cite{r425}, which also established exact $3d+1$ balanced bisection for all $\tau\ge 4$), and to $\lfloor\frac{10d}{3}\rfloor+1\approx 3.3333\,d$ (R426~\cite{r426}). In R426, iterative parity-adaptive staircase thresholding pushed $\tau=2$ all the way down to $p_{\tau=2}(d)\approx(\frac{3}{2}+\sqrt{3})d\approx 3.2321\,d$, leaving $\tau=3$ as the sole bottleneck between $3.2321\,d$ and $3.3333\,d$.
+
+In this paper, we eliminate that bottleneck completely by proving that $\tau=3$ bisects in output-sensitive time (polynomial in the explicit capacity expansion for fixed deletion degree) at $p_{\tau=3}(d)=\lfloor\frac{9+\sqrt{105}}{6}d\rfloor+1\approx 3.2078\,d\le p_{\tau=2}(d)$, immediately advancing the universal all-$\tau$ threshold to $p_{\tau=2}(d)\approx 3.2321\,d$ (Table~\ref{tab:compare}).
+
+\begin{theorem}[Unrestricted $(\frac{3}{2}+\sqrt{3})d$ universal packing theorem]\label{thm:main}
+Let $D=\vec{K}_{p,q}-H$ be a direct bipartite cluster block with $\Delta(H)\le d$ ($d\ge 1$), nonempty clusters, and arbitrary weights $w:A(D)\to\mathbb Z_{\ge 0}$, and set $m:=\min(p,q)$. Then $\nu(D,w)=\tau(D,w)$ holds and an optimal packing of $\tau(D,w)$ dijoins can be computed in output-sensitive time (polynomial in the explicit capacity expansion for fixed deletion degree) whenever $d\in\{1,2\}$ (all $p,q\ge 1$~\cite{r401,r412}) or $d\ge 3$ and
+\[
+ 4m^2 - (12d+2)m - 3d^2 + d \;>\; 0,
+\]
+equivalently
+\[
+ p,q \;\ge\; p_{\tau=2}(d) \;:=\; \left\lceil \frac{6d+1+\sqrt{48d^2+8d+1}}{4} \right\rceil \;\le\; \left\lfloor\left(\frac{3}{2}+\sqrt{3}\right)d\right\rfloor + 2 \;\approx\; 3.2321\,d.
+\]
+\end{theorem}
+
+\begin{theorem}[Complementary-shore mod-$3$ bisection theorem for $\tau=3$]\label{thm:tau3}
+Assume $\tau(D,w)=3$ and $\Delta(H)\le d$ ($d\ge 1$), and write $m:=\min(p,q)$. Then $(D,w)$ admits a output-sensitive balanced integral decomposition $w=w_1+w_2$ ($w_1,w_2\in\mathbb Z_{\ge 0}^{A(D)}$) with $\tau(D,w_1)\ge 1$ and $\tau(D,w_2)\ge 2$ whenever
+\begin{equation}\label{eq:tau3-quad}
+ 3m^2 - 9dm - 2d^2 \;>\; 0,
+\end{equation}
+equivalently
+\[
+ p,q \;\ge\; p_{\tau=3}(d) \;:=\; \left\lfloor \frac{9+\sqrt{105}}{6}\,d \right\rfloor + 1 \;\approx\; 3.2078\,d.
+\]
+In particular, $p_{\tau=3}(3)=10=3d+1$, $p_{\tau=3}(4)=13=3d+1$, and $p_{\tau=3}(d)\le p_{\tau=2}(d)$ for every $d\ge 1$.
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+$d$ & R405 & R424 & R425 & R426 All $\tau$ & \textbf{R427 All $\tau$} & \textbf{R427 $\tau=3$} & $\tau\ge 4$ \\
+ & ($4.29d$) & ($3.8d$) & ($3.5d$) & ($\lfloor\frac{10d}{3}\rfloor+1$) & \textbf{($p_{\tau=2}(d)$)} & \textbf{($p_{\tau=3}(d)$)} & ($3d+1$) \\
+\midrule
+ 3 & 15 & 13 & 12 & 11 & \textbf{11} (R420: 8) & \textbf{10} ($=3d+1$) & 10 \\
+ 4 & 20 & 17 & 15 & 14 & \textbf{14} & \textbf{13} ($=3d+1$) & 13 \\
+ 5 & 24 & 21 & 19 & 17 & \textbf{17} & \textbf{17} & 16 \\
+ 6 & 28 & 24 & 22 & 21 & \textbf{20} & \textbf{20} & 19 \\
+ 7 & 33 & 28 & 26 & 24 & \textbf{24} & \textbf{23} & 22 \\
+ 8 & 37 & 32 & 29 & 27 & \textbf{27} & \textbf{26} & 25 \\
+ 9 & 41 & 36 & 33 & 31 & \textbf{30} & \textbf{29} & 28 \\
+10 & 45 & 40 & 36 & 34 & \textbf{33} & \textbf{33} & 31 \\
+12 & 54 & 47 & 43 & 41 & \textbf{40} & \textbf{39} & 37 \\
+16 & 71 & 62 & 57 & 54 & \textbf{53} & \textbf{52} & 49 \\
+100 & 430 & 382 & 351 & 334 & \textbf{324} & \textbf{321} & 301 \\
+\bottomrule
+\end{tabular}
+\caption{Progression of completely unrestricted $\Delta(H)\le d$ thresholds from R405~\cite{r405} through R426~\cite{r426} to R427: universal all-$\tau$ threshold $p_{\tau=2}(d)\approx 3.2321\,d$ (Theorem~\ref{thm:main}), complementary-shore $\tau=3$ threshold $p_{\tau=3}(d)\approx 3.2078\,d$ (Theorem~\ref{thm:tau3}), and exact $3d+1$ bisection for all $\tau\ge 4$ (R425~\cite{r425}).}
+\label{tab:compare}
+\end{table}
+
+\section{Complementary-Shore Mod-\texorpdfstring{$3$}{3} Survival Lemma}
+
+Let $\tau(D,w)=3$, and write $O_r:=\sum_{u\in S_r,v\in T}w(uv)\ge 3$, $N_c:=\sum_{u\in S,v\in T_c}w(uv)\ge 3$, and $W:=\sum_{a\in A(D)}w(a)$. Partition $[p]$ and $[q]$ by residue modulo~$3$:
+\[
+ S_i := \{r\in[p] : O_r\equiv i\pmod 3\}, \qquad T_i := \{c\in[q] : N_c\equiv i\pmod 3\} \qquad (i\in\{0,1,2\}),
+\]
+with sizes $p_i:=|S_i|$, $q_i:=|T_i|$, $p_{\mathrm{nz}}:=p_1+p_2$, and $q_{\mathrm{nz}}:=q_1+q_2$. Define the two shore-residue caps
+\[
+ E_S \;:=\; \min\!\left(d+\min(d,p_1),\; \left\lfloor\frac{2p_1+4p_2}{3}\right\rfloor\right), \qquad
+ E_T \;:=\; \min\!\left(d+\min(d,q_1),\; \left\lfloor\frac{2q_1+4q_2}{3}\right\rfloor\right),
+\]
+and set $T_{\mathrm{surv}}:=1+E_S+E_T$.
+
+\begin{lemma}[Complementary-shore mod-$3$ survival]\label{lem:comp-shore}
+Assume $\tau(D,w)=3$, let $T\ge T_{\mathrm{surv}}$ satisfy $I_h(T)\subsetneq[p]$ and $J_h(T)\subsetneq[q]$, and let $y_{\max}$ be a maximum-forward-flow integral circulation in the Gale backbone $B_H$ for $\mathcal F(T)$ with edge bounds $[\lfloor x/3\rfloor,\lceil x/3\rceil]$; set $w_1:=y_{\max}|_A$. Then every $(I_0,J_0)\in\mathcal M(H)\setminus\mathcal F(T)$ satisfies $C_{w_1}(I_0,J_0)\ge 1$.
+\end{lemma}
+
+\begin{proof}
+Let $(I_0,J_0)\in\mathcal M(H)\setminus\mathcal F(T)$ with $C_0:=C(I_0,J_0)\ge T\ge 1+E_S+E_T$, and set $a_i:=|I_0\cap S_i|$ and $b_i:=|J_0\cap T_i|$ for $i\in\{1,2\}$. Because $O_{w_1}(r)\in\{\lfloor O_r/3\rfloor,\lceil O_r/3\rceil\}$, each $r\in S_0$ has $O_{w_1}(r)-\frac{O_r}{3}=0$, each $r\in S_1$ satisfies $-\frac13\le O_{w_1}(r)-\frac{O_r}{3}\le +\frac23$, and each $r\in S_2$ satisfies $-\frac23\le O_{w_1}(r)-\frac{O_r}{3}\le +\frac13$; the same holds for $N_{w_1}(c)-\frac{N_c}{3}$ on $T_0,T_1,T_2$.
+
+We bound $3(\frac13 C_0 - C_{w_1}(I_0,J_0))$ in two ways on the $S$-shore:
+\begin{enumerate}
+\renewcommand{\labelenumi}{(\roman{enumi})}
+\item By maximality of $W_y$ ($W_y\ge\frac13 W$) and $C_{w_1}(I_0,J_0)=W_y-\sum_{r\in I_0}O_{w_1}(r)-\sum_{c\in J_0}N_{w_1}(c)$,
+\[
+ 3\Bigl(\tfrac13 C_0 - C_{w_1}(I_0,J_0)\Bigr) \;\le\; (2a_1+a_2) + (2b_1+b_2).
+\]
+\item Because $(I_0,J_0)\subseteq H$ carries no arcs of $D$, every arc entering $J_0$ originates in $S\setminus I_0$, yielding the exact complementary-shore identities
+\[
+ C(I_0,J_0) = \sum_{r\notin I_0} O_r - \sum_{c\in J_0} N_c, \qquad
+ C_{w_1}(I_0,J_0) = \sum_{r\notin I_0} O_{w_1}(r) - \sum_{c\in J_0} N_{w_1}(c).
+\]
+Subtracting the second identity from $\frac13$ of the first gives
+\begin{align*}
+ 3\Bigl(\tfrac13 C_0 - C_{w_1}(I_0,J_0)\Bigr)
+ &= 3\sum_{c\in J_0}\Bigl(N_{w_1}(c)-\frac{N_c}{3}\Bigr) - 3\sum_{r\notin I_0}\Bigl(O_{w_1}(r)-\frac{O_r}{3}\Bigr) \\
+ &\le \bigl((p_1-a_1) + 2(p_2-a_2)\bigr) + (2b_1+b_2).
+\end{align*}
+\end{enumerate}
+Taking the $(\frac13,\frac23)$ convex combination of $(2a_1+a_2)$ and $((p_1-a_1)+2(p_2-a_2))$ cancels $a_1$ identically and leaves $-a_2\le 0$:
+\begin{align*}
+ \min\bigl(2a_1+a_2,\; (p_1-a_1)+2(p_2-a_2)\bigr)
+ &\;\le\; \frac13(2a_1+a_2)+\frac23\bigl((p_1-a_1)+2(p_2-a_2)\bigr) \\
+ &\;=\; \frac{2p_1+4p_2}{3}-a_2 \;\le\; \left\lfloor\frac{2p_1+4p_2}{3}\right\rfloor.
+\end{align*}
+Since also $2a_1+a_2=(a_1+a_2)+a_1\le d+\min(d,p_1)$, we obtain $\min(2a_1+a_2,(p_1-a_1)+2(p_2-a_2))\le E_S$. By $S\leftrightarrow T$ symmetry, the complementary $T$-shore identity $C_{w_1}(I_0,J_0)=\sum_{c\notin J_0}N_{w_1}(c)-\sum_{r\in I_0}O_{w_1}(r)$ simultaneously bounds the $T$-contribution by $E_T$. Hence
+\[
+ 3\Bigl(\tfrac13 C_0 - C_{w_1}(I_0,J_0)\Bigr) \;\le\; E_S + E_T,
+\]
+so $3\,C_{w_1}(I_0,J_0)\ge C_0 - (E_S+E_T) \ge 1$, and integrality yields $C_{w_1}(I_0,J_0)\ge 1$.
+\end{proof}
+
+\section{Proofs of Theorems~2 and~1}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tau3}]
+Let $\tau(D,w)=3$ and assume~\eqref{eq:tau3-quad} holds (note that at $m=3d$, $3(3d)^2-9d(3d)-2d^2=-2d^2<0$, so $m\ge 3d+1$). Set $T:=\max(T_{\mathrm{surv}},T_{w_2})$, where $T_{\mathrm{surv}}=1+E_S+E_T$ and
+\[
+ T_{w_2} \;:=\; 3 + \min\bigl(p_{\mathrm{nz}}+\min(d,q_{\mathrm{nz}}),\; q_{\mathrm{nz}}+\min(d,p_{\mathrm{nz}})\bigr).
+\]
+By Lemma~\ref{lem:comp-shore} and~\cite[Lemma~2(b)]{r425}, it suffices to verify properness ($I_h(T)\subsetneq[p]$ and $J_h(T)\subsetneq[q]$) via $(3,4,4)$-normalization~\cite[Lemma~1(b)]{r425}. By $S\leftrightarrow T$ symmetry, we check the $S$-side in two cases:
+\begin{itemize}
+\item \emph{Case~1 ($T=T_{w_2}$):} Here $T-1\le p_{\mathrm{nz}}+d+2$. Substituting into~\cite[Lemma~1(b)]{r425} at $\tau=3$ gives
+\[
+ p\bigl(3p+p_{\mathrm{nz}}-4d-(p_{\mathrm{nz}}+d+2)\bigr)-d(3p+p_{\mathrm{nz}}) \;=\; p(3p-8d-2)-d\,p_{\mathrm{nz}} \;\ge\; p(3p-9d-2) \;>\; 0
+\]
+since $p\ge m\ge 3d+1$ and $p_{\mathrm{nz}}\le p$.
+\item \emph{Case~2 ($T=T_{\mathrm{surv}}$):} Because $E_T\le 2d$, we have $T-1=E_S+E_T\le 2d+E_S$. By definition of $E_S$, we have both $E_S\le d+p_1$ (hence $2p_1\ge 2E_S-2d$) and $E_S\le \frac{2p_1+4p_2}{3}$ (hence $2p_1+4p_2\ge 3E_S$). Adding these two inequalities yields the exact linear bound
+\[
+ 4p_{\mathrm{nz}} \;=\; 4(p_1+p_2) \;\ge\; 5E_S - 2d.
+\]
+Substituting $T-1\le 2d+E_S$, $\min(d,p_{\mathrm{nz}})\le d$, and $4p_{\mathrm{nz}}\ge 5E_S-2d$ into $4$ times the $(3,4,4)$-normalization margin of~\cite[Lemma~1(b)]{r425} gives
+\begin{align*}
+ 4\Bigl[p\bigl(3p+p_{\mathrm{nz}}-4d-(2d+E_S)\bigr)-d(3p+p_{\mathrm{nz}})\Bigr]
+ &= 4p(3p-9d-E_S) + (p-d)(4p_{\mathrm{nz}}) \\
+ &\ge 4p(3p-9d-E_S) + (p-d)(5E_S-2d) \\
+ &= 12p^2 - 38dp + 2d^2 + (p-5d)E_S.
+\end{align*}
+If $p\le 5d$, then $p-5d\le 0$ and $E_S\le 2d$ give
+\[
+ 12p^2 - 38dp + 2d^2 + (p-5d)(2d) \;=\; 4(3p^2-9dp-2d^2) \;>\; 0.
+\]
+If $p>5d$, then $E_S\ge 0$ gives $12p^2-38dp+2d^2>(12\cdot 25-38\cdot 5+2)d^2=112d^2>0$.
+\end{itemize}
+In both cases~\cite[Lemma~1(b)]{r425} yields $I_h(T)\subsetneq[p]$, and symmetrically $J_h(T)\subsetneq[q]$. Solving $3m^2-9dm-2d^2>0$ gives $m>\frac{9+\sqrt{105}}{6}d$; because $\frac{9+\sqrt{105}}{6}d$ is irrational for every $d\ge 1$, the smallest integer satisfying~\eqref{eq:tau3-quad} is $p_{\tau=3}(d)=\lfloor\frac{9+\sqrt{105}}{6}d\rfloor+1$ (giving $p_{\tau=3}(3)=10$ and $p_{\tau=3}(4)=13$). Finally, for every $m\ge p_{\tau=2}(d)$ (so $m\ge 3d+1$ and $4m^2-(12d+2)m-3d^2+d>0$),
+\begin{align*}
+ 4(3m^2-9dm-2d^2)
+ &= 3\bigl(4m^2-(12d+2)m-3d^2+d\bigr) + 6m + d^2 - 3d \\
+ &> 6(3d+1)+d^2-3d \;=\; d^2+15d+6 \;>\; 0,
+\end{align*}
+proving $p_{\tau=3}(d)\le p_{\tau=2}(d)$ for every $d\ge 1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $d\in\{1,2\}$, all $p,q\ge 1$ are resolved by~\cite{r401,r412}. For $d\ge 3$ and $p,q\ge p_{\tau=2}(d)\ge 3d+1$: every $\tau\ge 4$ bisects in output-sensitive time (polynomial in the explicit capacity expansion for fixed deletion degree) by~\cite[Theorem~3]{r425}, $\tau=3$ bisects in output-sensitive time (polynomial in the explicit capacity expansion for fixed deletion degree) by Theorem~\ref{thm:tau3} (since $p_{\tau=3}(d)\le p_{\tau=2}(d)$), and $\tau=2$ packs in output-sensitive time (polynomial in the explicit capacity expansion for fixed deletion degree) by~\cite[Theorem~2]{r426}. Induction on $\tau$ completes the proof.
+\end{proof}
+
+\section{Independent Verification Summary}
+
+All algebraic certificates and constructive algorithms are independently audited by the standalone Python~3 script \texttt{verify\_r427\_unrestricted\_\allowbreak comp\_shore\_323d.py} (fixed seed \texttt{20261226}; runtime $0.44\,\text{s}$; \texttt{ALL\_CHECKS\_PASSED}, $0$ errors; \textbf{Lean~4 Status: Unformalized}):
+\begin{enumerate}
+\renewcommand{\labelenumi}{(\arabic{enumi})}
+\item \textbf{Suite~1 (Theorem~\ref{thm:tau3}):} Exhaustively certifies the $(\frac13,\frac23)$ convex-combination bound and $4p_{\mathrm{nz}}\ge 5E_S-2d$ ($d=1\dots 15$), exact $p_{\tau=3}(d)=\lfloor\frac{9+\sqrt{105}}{6}d\rfloor+1$ ($d=1\dots 500$, including $p_{\tau=3}(3)=10$ and $p_{\tau=3}(4)=13$), and exhaustive $(3,4,4)$-properness ($d=1\dots 30$, all $p_1+p_2\le p_{\tau=3}(d)$).
+\item \textbf{Suite~2 (Theorem~\ref{thm:main}):} Certifies the exact one-line identity $4(3m^2-9dm-2d^2)=3(4m^2-(12d+2)m-3d^2+d)+6m+d^2-3d>0$ and $p_{\tau=3}(d)\le p_{\tau=2}(d)$ for all $1\le d\le 1000$.
+\item \textbf{Suite~3 (Constructive $\tau=3$ at exact $p_{\tau=3}(d)$):} Runs exact maximal biclique enumeration, complementary-shore mod-$3$ thresholding, Dinic Gale backbone, and $y_{\max}$ rounding on $24$ dense unrestricted instances ($6$ each at $(d,p)=(3,10),(4,13),(6,20),(8,26)$, including cluster blowups, mod-$3$ residue perturbations, and $12$ with nonempty $\mathcal F$), verifying $\tau(D,w_1)\ge 1$ and $\tau(D,w_2)\ge 2$ with $0$ errors.
+\item \textbf{Suite~4 (End-to-End $3$-Dijoin Recursive Packing at exact $p_{\tau=2}(d)$):} Runs the full two-stage solver ($\tau=3\to 1+2$ via R427 Theorem~\ref{thm:tau3}, followed by $\tau=2\to 1+1$ via R426 iterative staircase) on $12$ dense unrestricted instances ($(d,p)=(4,14),(6,20),(8,27)$), verifying $w=w_1+w_{2a}+w_{2b}$ with $\tau(w_1),\tau(w_{2a}),\tau(w_{2b})\ge 1$ and $0$ errors.
+\end{enumerate}
+
+\begin{thebibliography}{10}
+\bibitem{woodall1978}
+D.~R. Woodall, Menger and K\"onig systems, in \emph{Theory and Applications of Graphs}, Lecture Notes in Mathematics 642, Springer, 1978, pp.~620--635.
+\bibitem{edmondsgiles1977}
+J.~Edmonds and R.~Giles, A min-max relation for submodular functions on graphs, \emph{Ann. Discrete Math.} \textbf{1} (1977), 185--204.
+\bibitem{r401}
+X.~Wang, Woodall's conjecture on complete bipartite cluster blocks minus a matching ($d=1$), \texttt{vexpaer/justsomepaper}, 2026.
+\bibitem{r405}
+X.~Wang, Dual-shore extremal Gale-backbone rounding for unrestricted bounded-degree deletions in Woodall's conjecture, \texttt{vexpaer/justsomepaper}, 2026.
+\bibitem{r412}
+X.~Wang, Complete resolution of Woodall's conjecture for $\Delta(H)\le 2$ on bipartite cluster blocks, \texttt{vexpaer/justsomepaper}, 2026.
+\bibitem{r420}
+X.~Wang, Unrestricted $\Delta(H)\le 3$ Woodall's conjecture at $p,q\ge 8$, Private Archive R420, 2026.
+\bibitem{r425}
+X.~Wang, Parity-adaptive and residue-adaptive Gale-backbone thresholding for unrestricted bounded-degree deletions in Woodall's conjecture ($\lfloor\frac{7d+3}{2}\rfloor$ and exact $3d+1$ for $\tau\ge 4$), repository baseline R425--426, commit 82ff5b2e, 2026.
+\bibitem{r426}
+X.~Wang, Iterative parity-adaptive staircase thresholding and mod-$3$ residue rounding for unrestricted bounded-degree deletions in Woodall's conjecture ($\lfloor\frac{10d}{3}\rfloor+1$ and $(\frac{3}{2}+\sqrt{3})d$), repository baseline R425--426, commit 82ff5b2e, 2026.
+\end{thebibliography}
+
+\section*{Scope}
+The recursion writes an explicit collection of dijoins; its size can be proportional to the total integer capacity, so no strong-polynomial total running-time assertion for binary-encoded weights is made. Enumeration of maximal deletion bicliques can also depend exponentially on the deletion-degree bound. This is a restricted direct cluster theorem, not the general Woodall conjecture or the false unrestricted weighted statement. AI assistance and prior R425--426 proof credited.
+\end{document}

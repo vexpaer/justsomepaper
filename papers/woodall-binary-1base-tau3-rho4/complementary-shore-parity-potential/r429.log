@@ -1,0 +1,10 @@
+=== R429 Verification Suite (Seed 20261228) ===
+Lean 4 Formalization Status: Unformalized.
+[Suite 1 PASS] Telescoping Potential & Algebraic Dominance:
+  244413 potential pairs (a<=b) verified (d=3..20), 260 exact DP matches (d=3..15), dominance p_tau2_new(d) <= p_tau3(d) & Pell boundary d=36->115 verified (d=3..500)
+[Suite 2 PASS] Completely Unrestricted tau=2 at Exact p_tau2_new(d) ((d,p) in {(3,10),(4,13),(7,23),(10,32)}):
+  12 full packings verified (nonempty F(T*): 12/12)
+[Suite 3 PASS] Universal Completely Unrestricted All-tau (tau in {2,3,4,5}) at Exact p_tau3(d) ((d,p) in {(3,10),(4,13),(7,23),(8,26)}):
+  16 full recursive packings verified (nonempty F(T*): 16/16)
+Elapsed: 1.20s
+ALL_CHECKS_PASSED

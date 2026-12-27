@@ -195,3 +195,8 @@ Gemini1 R406/R408 independently audited and repaired: direct nonempty source–s
 [Manuscript](residue-adaptive-staircase-rounding/paper.pdf) · [TeX](residue-adaptive-staircase-rounding/paper.tex) · [Scope and priority](residue-adaptive-staircase-rounding/PRIORITY.md) · [Verification](residue-adaptive-staircase-rounding/).
 
 Arbitrary deletion degree d in direct bipartite clusters: p,q≥floor(10d/3)+1, τ≥4 threshold 3d+1, τ=2 exact quadratic cutoff; 519,213 arithmetic checks, output-sensitive construction. E/89 retained. No Lean verification or general-conjecture claim.
+
+
+## Complementary-shore and parity-potential rounding (R427–429) — December 27, 2026
+
+[PDF](complementary-shore-parity-potential/paper.pdf) · [TeX](complementary-shore-parity-potential/paper.tex) · [Scope and verification](complementary-shore-parity-potential/). E/89 retained. Arbitrary bounded deletion degree in direct nonempty bipartite clusters: all-connectivity cutoff floor((9+sqrt(105))d/6)+1, τ=2 cutoff floor((3d+sqrt(11d²+4d))/2)+1. 244,413 exact potential pairs, 260 DP matches, 28 additional verified packings plus R427 checks. Output-sensitive, not strongly polynomial in binary weights; no general Woodall resolution or Lean.

@@ -1,0 +1,8 @@
+b380944.data official prefix entries matched: 78
+b380971.data official prefix entries matched: 82
+A380944-DATA.txt rows: 10000 index range: (0, 9999) last term: 1137
+A380971-DATA.txt rows: 11198 index range: (0, 11197) last term: 100
+A380971 complete integer rows 0..2047; empty rows: 12
+Exact direct and per-zero row coefficient comparisons: 64608
+Exact independent B/conjugation coefficient comparisons: 74608
+PASS

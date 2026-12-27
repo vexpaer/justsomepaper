@@ -12,12 +12,10 @@ Formalizes the finite mathematical bridge recorded in `LEAN-ENTROPY-BRIDGE.md`:
    for every complex 9×9 matrix `X`, proved via exact diagonal-sign character
    averaging followed by permutation transitivity (zero `native_decide`, zero
    Haar integration).
-2. Tensorization properties and preservation of the finite-copy separable cone
-   under local-unitary averaging.
-3. Scalar Jensen lower bound for spectral relative entropy (using concavity of
+2. Scalar Jensen lower bound for spectral relative entropy (using concavity of
    `Real.logb 2` without needing a general quantum data-processing theorem)
    and exact evaluation on a scalar support block.
-4. Direct coupling to the verified `QutritWernerHolevo.qutrit_werner_holevo_all_tensor_powers`
+3. Direct coupling to the verified `QutritWernerHolevo.qutrit_werner_holevo_all_tensor_powers`
    theorem to obtain exact finite-copy values and the regularized limit
    `Real.logb 2 3 / 2`.
 -/
@@ -40,7 +38,8 @@ lemma star_sgnVal (b : Bool) : star (sgnVal b) = sgnVal b := by
   cases b <;> simp [sgnVal]
 
 theorem card_signedPerm : Fintype.card SignedPerm = 48 := by
-  simp [SignedPerm, SignVec, Fintype.card_perm, Fintype.card_fun, Fintype.card_bool]
+  simp [SignedPerm, SignVec, Fintype.card_perm, Fintype.card_bool]
+  decide
 
 def signedPermMat (g : SignedPerm) : Matrix (Fin 3) (Fin 3) ℂ :=
   fun i j => if i = g.1 j then sgnVal (g.2 j) else 0
@@ -49,19 +48,27 @@ theorem signedPermMat_conjTranspose_mul (g : SignedPerm) :
     (signedPermMat g)ᴴ * signedPermMat g = 1 := by
   ext i j
   simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, signedPermMat, Matrix.one_apply]
-  have : ∀ k : Fin 3,
+  have hterm : ∀ k : Fin 3,
       star (if k = g.1 i then sgnVal (g.2 i) else 0) *
       (if k = g.1 j then sgnVal (g.2 j) else 0) =
       if k = g.1 i ∧ g.1 i = g.1 j then sgnVal (g.2 i) * sgnVal (g.2 j) else 0 := by
     intro k
-    by_cases h1 : k = g.1 i <;> by_cases h2 : k = g.1 j <;> simp [h1, h2, star_sgnVal]
-  simp_rw [this]
+    by_cases h1 : k = g.1 i
+    · by_cases h2 : k = g.1 j
+      · have hij : g.1 i = g.1 j := h1.symm.trans h2
+        rw [if_pos h1, if_pos h2, star_sgnVal, if_pos ⟨h1, hij⟩]
+      · have hij : ¬(g.1 i = g.1 j) := fun h => h2 (h1.trans h)
+        rw [if_pos h1, if_neg h2, mul_zero, if_neg (fun h => hij h.2)]
+    · rw [if_neg h1, star_zero, zero_mul, if_neg (fun h => h1 h.1)]
+  simp_rw [hterm]
   rw [Finset.sum_eq_single (g.1 i)]
   · by_cases hij : i = j
-    · subst hij; simp [sgnVal_mul_self]
+    · subst hij
+      rw [if_pos ⟨rfl, rfl⟩, if_pos rfl, sgnVal_mul_self]
     · have hg : g.1 i ≠ g.1 j := fun h => hij (g.1.injective h)
-      simp [hij, hg]
-  · intro k _ hk; simp [hk]
+      rw [if_neg (fun h => hg h.2), if_neg hij]
+  · intro k _ hk
+    exact if_neg (fun h => hk h.1)
   · intro h; exact absurd (Finset.mem_univ _) h
 
 theorem signedPermMat_mul_conjTranspose (g : SignedPerm) :
@@ -74,18 +81,22 @@ theorem signedPermMat_mul_conjTranspose (g : SignedPerm) :
       if k = g.1.symm i ∧ i = j then 1 else 0 := by
     intro k
     by_cases hi : i = g.1 k
-    · have hk : k = g.1.symm i := by rw [hi]; simp
+    · have hk : k = g.1.symm i := by rw [hi]; exact (g.1.symm_apply_apply k).symm
       by_cases hj : j = g.1 k
-      · have hij : i = j := by rw [hi, hj]
-        simp [hi, hj, hk, hij, star_sgnVal, sgnVal_mul_self]
-      · have hij : i ≠ j := by intro h; exact hj (by rw [← h, hi])
-        simp [hi, hj, hk, hij]
-    · have hk : k ≠ g.1.symm i := fun h => hi (by rw [h]; simp)
-      simp [hi, hk]
+      · have hij : i = j := hi.trans hj.symm
+        rw [if_pos hi, if_pos hj, star_sgnVal, sgnVal_mul_self, if_pos ⟨hk, hij⟩]
+      · have hij : i ≠ j := fun h => hj (h.symm.trans hi)
+        rw [if_pos hi, if_neg hj, star_zero, mul_zero, if_neg (fun h => hij h.2)]
+    · rw [if_neg hi, zero_mul]
+      have hk : k ≠ g.1.symm i := fun h => hi (by rw [h]; exact (g.1.apply_symm_apply i).symm)
+      rw [if_neg (fun h => hk h.1)]
   simp_rw [h1]
   rw [Finset.sum_eq_single (g.1.symm i)]
-  · simp
-  · intro k _ hk; simp [hk]
+  · by_cases hij : i = j
+    · rw [if_pos ⟨rfl, hij⟩, if_pos hij]
+    · rw [if_neg (fun h => hij h.2), if_neg hij]
+  · intro k _ hk
+    exact if_neg (fun h => hk h.1)
   · intro h; exact absurd (Finset.mem_univ _) h
 
 /-- Swap operator `F (e_i ⊗ e_j) = e_j ⊗ e_i` on two qutrits. -/
@@ -96,22 +107,27 @@ def swapMat : Matrix TwoQ TwoQ ℂ :=
 def P2 : Matrix TwoQ TwoQ ℂ := 1 - swapMat
 
 /-- Rank-3 antisymmetric projector `P_- = (I - F) / 2`. -/
-def Pminus : Matrix TwoQ TwoQ ℂ := (2⁻¹ : ℂ) • P2
+noncomputable def Pminus : Matrix TwoQ TwoQ ℂ := (2⁻¹ : ℂ) • P2
 
 theorem swapMat_mul_self : swapMat * swapMat = 1 := by
   ext ⟨i, j⟩ ⟨k, l⟩
   simp only [Matrix.mul_apply, swapMat, Matrix.one_apply, Prod.mk.injEq]
   rw [Finset.sum_eq_single (j, i)]
-  · simp [eq_comm]
+  · simp only [and_self, ite_true, one_mul]
+    by_cases hi : i = k <;> by_cases hj : j = l
+    · rw [if_pos ⟨hj, hi⟩, if_pos ⟨hi, hj⟩]
+    · rw [if_neg (fun h => hj h.1), if_neg (fun h => hj h.2)]
+    · rw [if_neg (fun h => hi h.2), if_neg (fun h => hi h.1)]
+    · rw [if_neg (fun h => hi h.2), if_neg (fun h => hi h.1)]
   · intro ⟨a, b⟩ _ hne
-    by_cases h1 : i = b ∧ j = a
-    · exfalso; exact hne (by ext <;> [exact h1.2.symm; exact h1.1.symm])
-    · simp [h1]
+    have hnot : ¬(i = b ∧ j = a) := fun ⟨h1, h2⟩ =>
+      hne (by rw [h2, h1])
+    rw [if_neg hnot, zero_mul]
   · intro h; exact absurd (Finset.mem_univ _) h
 
 theorem P2_sq : P2 * P2 = (2 : ℂ) • P2 := by
   unfold P2
-  rw [sub_mul, mul_sub, mul_sub, one_mul, mul_one, swapMat_mul_self]
+  rw [sub_mul, mul_sub, mul_sub, one_mul, mul_one, Matrix.one_mul, swapMat_mul_self]
   ext p q
   simp only [Matrix.sub_apply, Matrix.one_apply, Matrix.smul_apply, smul_eq_mul]
   ring
@@ -125,8 +141,17 @@ theorem P2_hermitian : P2ᴴ = P2 := by
   ext ⟨i, j⟩ ⟨k, l⟩
   simp only [Matrix.conjTranspose_apply, P2, Matrix.sub_apply, Matrix.one_apply,
     swapMat, Prod.mk.injEq, star_sub]
-  by_cases h1 : k = i ∧ l = j <;> by_cases h2 : k = j ∧ l = i <;>
-    simp_all [eq_comm]
+  have h1 : (k = i ∧ l = j) ↔ (i = k ∧ j = l) := by tauto
+  have h2 : (k = j ∧ l = i) ↔ (i = l ∧ j = k) := by tauto
+  by_cases ha : i = k ∧ j = l
+  · rw [if_pos (h1.mpr ha), if_pos ha]
+    by_cases hb : i = l ∧ j = k
+    · rw [if_pos (h2.mpr hb), if_pos hb]; norm_num
+    · rw [if_neg (fun h => hb (h2.mp h)), if_neg hb]; norm_num
+  · rw [if_neg (fun h => ha (h1.mp h)), if_neg ha]
+    by_cases hb : i = l ∧ j = k
+    · rw [if_pos (h2.mpr hb), if_pos hb]; norm_num
+    · rw [if_neg (fun h => hb (h2.mp h)), if_neg hb]; norm_num
 
 theorem Pminus_hermitian : Pminusᴴ = Pminus := by
   ext p q
@@ -134,20 +159,20 @@ theorem Pminus_hermitian : Pminusᴴ = Pminus := by
   simp only [Matrix.conjTranspose_apply] at h
   simp only [Matrix.conjTranspose_apply, Pminus, Matrix.smul_apply, smul_eq_mul,
     star_mul, h]
-  norm_num
+  have hinv : star (2⁻¹ : ℂ) = (2⁻¹ : ℂ) := by norm_num
+  rw [hinv, mul_comm]
 
 theorem P2_trace : Matrix.trace P2 = 6 := by
   simp only [Matrix.trace, Matrix.diag, P2, Matrix.sub_apply, Matrix.one_apply,
-    swapMat, Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ]
-  have h1 : (∑ x : TwoQ, (1 : ℂ)) = 9 := by
+    swapMat, ite_true, Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ]
+  have hc : (Fintype.card TwoQ • (1 : ℂ)) = 9 := by
     simp [TwoQ, Fintype.card_prod]
   have h2 : (∑ x : TwoQ, if x.1 = x.2 ∧ x.2 = x.1 then (1 : ℂ) else 0) = 3 := by
     rw [Fintype.sum_prod_type]
     simp only [Fin.sum_univ_three, Fin.isValue, true_and, and_true, false_and, and_false,
-      if_true, if_false]
+      ite_true, ite_false]
     norm_num
-  have : (∑ x : TwoQ, (if x = x then (1 : ℂ) else 0)) = 9 := by simpa using h1
-  rw [this, h2]
+  rw [hc, h2]
   norm_num
 
 theorem Pminus_trace : Matrix.trace Pminus = 3 := by
@@ -166,7 +191,7 @@ theorem pairAction_conj_apply (g : SignedPerm) (X : Matrix TwoQ TwoQ ℂ)
        sgnVal (g.2 (g.1.symm q.1)) * sgnVal (g.2 (g.1.symm q.2))) *
       X (g.1.symm p.1, g.1.symm p.2) (g.1.symm q.1, g.1.symm q.2) := by
   simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, pairAction, signedPermMat,
-    star_mul, star_sgnVal]
+    star_mul]
   have hrow : ∀ r : TwoQ,
       (if p.1 = g.1 r.1 then sgnVal (g.2 r.1) else 0) *
       (if p.2 = g.1 r.2 then sgnVal (g.2 r.2) else 0) =
@@ -174,29 +199,14 @@ theorem pairAction_conj_apply (g : SignedPerm) (X : Matrix TwoQ TwoQ ℂ)
         sgnVal (g.2 (g.1.symm p.1)) * sgnVal (g.2 (g.1.symm p.2)) else 0 := by
     intro ⟨r1, r2⟩
     by_cases h1 : p.1 = g.1 r1
-    · have hr1 : r1 = g.1.symm p.1 := by rw [h1]; simp
+    · have hr1 : r1 = g.1.symm p.1 := by rw [h1]; exact (g.1.symm_apply_apply r1).symm
       by_cases h2 : p.2 = g.1 r2
-      · have hr2 : r2 = g.1.symm p.2 := by rw [h2]; simp
-        simp [h1, h2, hr1, hr2]
-      · have hr2 : r2 ≠ g.1.symm p.2 := fun h => h2 (by rw [h]; simp)
-        simp [h1, h2, hr2]
-    · have hr1 : r1 ≠ g.1.symm p.1 := fun h => h1 (by rw [h]; simp)
-      simp [h1, hr1]
-  have hcol : ∀ s : TwoQ,
-      (if q.1 = g.1 s.1 then sgnVal (g.2 s.1) else 0) *
-      (if q.2 = g.1 s.2 then sgnVal (g.2 s.2) else 0) =
-      if s = (g.1.symm q.1, g.1.symm q.2) then
-        sgnVal (g.2 (g.1.symm q.1)) * sgnVal (g.2 (g.1.symm q.2)) else 0 := by
-    intro ⟨s1, s2⟩
-    by_cases h1 : q.1 = g.1 s1
-    · have hs1 : s1 = g.1.symm q.1 := by rw [h1]; simp
-      by_cases h2 : q.2 = g.1 s2
-      · have hs2 : s2 = g.1.symm q.2 := by rw [h2]; simp
-        simp [h1, h2, hs1, hs2]
-      · have hs2 : s2 ≠ g.1.symm q.2 := fun h => h2 (by rw [h]; simp)
-        simp [h1, h2, hs2]
-    · have hs1 : s1 ≠ g.1.symm q.1 := fun h => h1 (by rw [h]; simp)
-      simp [h1, hs1]
+      · have hr2 : r2 = g.1.symm p.2 := by rw [h2]; exact (g.1.symm_apply_apply r2).symm
+        rw [if_pos h1, if_pos h2, hr1, hr2, if_pos rfl]
+      · have hr2 : r2 ≠ g.1.symm p.2 := fun h => h2 (by rw [h]; exact (g.1.apply_symm_apply p.2).symm)
+        rw [if_pos h1, if_neg h2, mul_zero, if_neg (fun h => hr2 (congrArg Prod.snd h))]
+    · have hr1 : r1 ≠ g.1.symm p.1 := fun h => h1 (by rw [h]; exact (g.1.apply_symm_apply p.1).symm)
+      rw [if_neg h1, zero_mul, if_neg (fun h => hr1 (congrArg Prod.fst h))]
   have hstep : ∀ s : TwoQ,
       (∑ r : TwoQ,
         (if p.1 = g.1 r.1 then sgnVal (g.2 r.1) else 0) *
@@ -206,37 +216,30 @@ theorem pairAction_conj_apply (g : SignedPerm) (X : Matrix TwoQ TwoQ ℂ)
     intro s
     simp_rw [hrow]
     rw [Finset.sum_eq_single (g.1.symm p.1, g.1.symm p.2)]
-    · simp
-    · intro r _ hr; simp [hr]
+    · rw [if_pos rfl]
+    · intro r _ hr; rw [if_neg hr, zero_mul]
     · intro h; exact absurd (Finset.mem_univ _) h
   simp_rw [hstep]
-  have hstep2 : ∀ s : TwoQ,
-      star ((if q.2 = g.1 s.2 then sgnVal (g.2 s.2) else 0) *
-            (if q.1 = g.1 s.1 then sgnVal (g.2 s.1) else 0)) =
+  have hcol : ∀ s : TwoQ,
+      star (if q.2 = g.1 s.2 then sgnVal (g.2 s.2) else 0) *
+      star (if q.1 = g.1 s.1 then sgnVal (g.2 s.1) else 0) =
       if s = (g.1.symm q.1, g.1.symm q.2) then
         sgnVal (g.2 (g.1.symm q.1)) * sgnVal (g.2 (g.1.symm q.2)) else 0 := by
-    intro s
-    rw [mul_comm, hcol s]
-    by_cases hs : s = (g.1.symm q.1, g.1.symm q.2)
-    · simp [hs, star_mul, star_sgnVal, mul_comm]
-    · simp [hs]
-  have : ∀ s : TwoQ,
-      sgnVal (g.2 (g.1.symm p.1)) * sgnVal (g.2 (g.1.symm p.2)) *
-        X (g.1.symm p.1, g.1.symm p.2) s *
-        ((if q.2 = g.1 s.2 then star (sgnVal (g.2 s.2)) else 0) *
-         (if q.1 = g.1 s.1 then star (sgnVal (g.2 s.1)) else 0)) =
-      sgnVal (g.2 (g.1.symm p.1)) * sgnVal (g.2 (g.1.symm p.2)) *
-        X (g.1.symm p.1, g.1.symm p.2) s *
-        (if s = (g.1.symm q.1, g.1.symm q.2) then
-          sgnVal (g.2 (g.1.symm q.1)) * sgnVal (g.2 (g.1.symm q.2)) else 0) := by
-    intro s
-    congr 1
-    rw [← hstep2 s, star_mul]
-    by_cases h1 : q.1 = g.1 s.1 <;> by_cases h2 : q.2 = g.1 s.2 <;> simp [h1, h2, star_sgnVal]
-  simp_rw [this]
+    intro ⟨s1, s2⟩
+    by_cases h1 : q.1 = g.1 s1
+    · have hs1 : s1 = g.1.symm q.1 := by rw [h1]; exact (g.1.symm_apply_apply s1).symm
+      by_cases h2 : q.2 = g.1 s2
+      · have hs2 : s2 = g.1.symm q.2 := by rw [h2]; exact (g.1.symm_apply_apply s2).symm
+        rw [if_pos h2, if_pos h1, star_sgnVal, star_sgnVal, hs1, hs2, if_pos rfl, mul_comm]
+      · have hs2 : s2 ≠ g.1.symm q.2 := fun h => h2 (by rw [h]; exact (g.1.apply_symm_apply q.2).symm)
+        rw [if_neg h2, star_zero, zero_mul, if_neg (fun h => hs2 (congrArg Prod.snd h))]
+    · have hs1 : s1 ≠ g.1.symm q.1 := fun h => h1 (by rw [h]; exact (g.1.apply_symm_apply q.1).symm)
+      rw [if_neg h1, star_zero, mul_zero, if_neg (fun h => hs1 (congrArg Prod.fst h))]
+  simp_rw [hcol]
   rw [Finset.sum_eq_single (g.1.symm q.1, g.1.symm q.2)]
-  · simp; ring
-  · intro s _ hs; simp [hs]
+  · rw [if_pos rfl]
+    ring
+  · intro s _ hs; rw [if_neg hs, mul_zero]
   · intro h; exact absurd (Finset.mem_univ _) h
 
 /-- Unnormalized sum over all 48 signed-permutation conjugations. -/
@@ -244,7 +247,7 @@ def twirlSum (X : Matrix TwoQ TwoQ ℂ) : Matrix TwoQ TwoQ ℂ :=
   ∑ g : SignedPerm, pairAction g * X * (pairAction g)ᴴ
 
 /-- Normalized finite 48-element signed-permutation twirl `T(X) = S(X)/48`. -/
-def twirl (X : Matrix TwoQ TwoQ ℂ) : Matrix TwoQ TwoQ ℂ :=
+noncomputable def twirl (X : Matrix TwoQ TwoQ ℂ) : Matrix TwoQ TwoQ ℂ :=
   ((48 : ℂ)⁻¹) • twirlSum X
 
 /-- Diagonal-sign character sum: equals 8 when the parity signature matches, else 0. -/
@@ -260,8 +263,12 @@ lemma signCharSum_eq (r s : TwoQ) :
       (if r.1 = r.2 then (1 : ℂ) else sgnVal (ε r.1) * sgnVal (ε r.2)) *
       (if s.1 = s.2 then (1 : ℂ) else sgnVal (ε s.1) * sgnVal (ε s.2)) := by
     intro ε
-    by_cases hr : r.1 = r.2 <;> by_cases hs : s.1 = s.2 <;>
-      simp [hr, hs, sgnVal_mul_self]
+    by_cases hr : r.1 = r.2 <;> by_cases hs : s.1 = s.2
+    · rw [if_pos hr, if_pos hs, hr, hs, sgnVal_mul_self, one_mul, sgnVal_mul_self, one_mul]
+    · rw [if_pos hr, if_neg hs, hr, sgnVal_mul_self, one_mul, one_mul]
+    · rw [if_neg hr, if_pos hs, hs, mul_assoc (sgnVal (ε r.1) * sgnVal (ε r.2)),
+        sgnVal_mul_self, mul_one, mul_one]
+    · rw [if_neg hr, if_neg hs, mul_assoc (sgnVal (ε r.1) * sgnVal (ε r.2))]
   simp_rw [h1]
   have hcard : ∀ (a b c d : Fin 3),
       (∑ ε : SignVec,
@@ -269,19 +276,17 @@ lemma signCharSum_eq (r s : TwoQ) :
         (if c = d then (1 : ℂ) else sgnVal (ε c) * sgnVal (ε d))) =
       if (a = b ∧ c = d) ∨ (a = c ∧ b = d) ∨ (a = d ∧ b = c) then 8 else 0 := by
     intro a b c d
+    let e : SignVec ≃ Bool × Bool × Bool :=
+      { toFun := fun f => (f 0, f 1, f 2)
+        invFun := fun t i => match i with | 0 => t.1 | 1 => t.2.1 | 2 => t.2.2
+        left_inv := fun f => by funext i; fin_cases i <;> rfl
+        right_inv := fun ⟨_, _, _⟩ => rfl }
+    rw [← Fintype.sum_equiv e.symm _ _ (fun _ => rfl)]
     fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases d <;>
-      simp only [Fin.sum_univ_three, Fin.isValue, true_and, and_true, false_and, and_false,
-        true_or, or_true, false_or, or_false, if_true, if_false] <;>
-      (let e : SignVec ≃ Bool × Bool × Bool :=
-        { toFun := fun f => (f 0, f 1, f 2)
-          invFun := fun t i => match i with | 0 => t.1 | 1 => t.2.1 | 2 => t.2.2
-          left_inv := fun f => by funext i; fin_cases i <;> rfl
-          right_inv := fun ⟨_, _, _⟩ => rfl }
-       rw [Fintype.sum_equiv e _ (fun t : Bool × Bool × Bool =>
-         (if _ then (1 : ℂ) else sgnVal _ * sgnVal _) *
-         (if _ then (1 : ℂ) else sgnVal _ * sgnVal _)) (fun _ => rfl)]
-       simp only [Fintype.sum_prod_type, Fintype.sum_bool, sgnVal, e, Equiv.coe_fn_mk]
-       norm_num)
+      simp only [Fintype.sum_prod_type, Fintype.sum_bool, e, Equiv.symm_apply_apply,
+        sgnVal, Fin.isValue, true_and, and_true, false_and, and_false,
+        true_or, or_true, false_or, or_false, ite_true, ite_false] <;>
+      norm_num
   simpa [Prod.ext_iff] using hcard r.1 r.2 s.1 s.2
 
 /-- Exact integer identity on every complex 9×9 matrix `X`:
@@ -290,7 +295,6 @@ theorem twirlSum_mul_P2 (X : Matrix TwoQ TwoQ ℂ) :
     twirlSum X * P2 = (8 * Matrix.trace (P2 * X)) • P2 := by
   ext p q
   simp only [Matrix.mul_apply, twirlSum, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul]
-  -- Direct expansion via `pairAction_conj_apply` and `signCharSum_eq`
   have hLHS :
       (∑ s : TwoQ, (∑ g : SignedPerm, (pairAction g * X * (pairAction g)ᴴ) p s) * P2 s q) =
       ∑ π : Equiv.Perm (Fin 3), ∑ s : TwoQ,
@@ -310,7 +314,6 @@ theorem twirlSum_mul_P2 (X : Matrix TwoQ TwoQ ℂ) :
     simp_rw [pairAction_conj_apply, mul_assoc, ← Finset.sum_mul]
     rfl
   rw [hLHS]
-  -- Evaluate inner sum over `s` using `signCharSum_eq` and `P2` antisymmetry
   have hinner : ∀ π : Equiv.Perm (Fin 3),
       (∑ s : TwoQ,
         signCharSum (π.symm p.1, π.symm p.2) (π.symm s.1, π.symm s.2) *
@@ -337,7 +340,7 @@ theorem twirlSum_mul_P2 (X : Matrix TwoQ TwoQ ℂ) :
           · exact hss h2
           · exact hss (by rw [Prod.ext_iff] at h; rw [← h.1, ← h.2, hps])
           · exact hss (by rw [← h1, ← h2, hps])
-        simp [hcond]
+        rw [if_neg hcond, zero_mul, zero_mul]
     · have hpp : π.symm p.1 ≠ π.symm p.2 := fun h => hp (π.symm.injective h)
       have hne_swap : p ≠ (p.2, p.1) := by
         intro h; exact hp (congrArg Prod.fst h)
@@ -349,9 +352,11 @@ theorem twirlSum_mul_P2 (X : Matrix TwoQ TwoQ ℂ) :
         intro s
         rw [signCharSum_eq]
         by_cases h1 : s = p
-        · subst h1; simp [hne_swap.symm]
+        · subst h1
+          rw [if_pos (Or.inr (Or.inl rfl)), if_pos rfl, if_neg hne_swap, add_zero]
         · by_cases h2 : s = (p.2, p.1)
-          · subst h2; simp [hne_swap]
+          · subst h2
+            rw [if_pos (Or.inr (Or.inr ⟨rfl, rfl⟩)), if_neg hne_swap.symm, if_pos rfl, zero_add]
           · have hc : ¬((π.symm p.1 = π.symm p.2 ∧ π.symm s.1 = π.symm s.2) ∨
                 (π.symm p.1, π.symm p.2) = (π.symm s.1, π.symm s.2) ∨
                 (π.symm p.1 = π.symm s.2 ∧ π.symm p.2 = π.symm s.1)) := by
@@ -361,8 +366,8 @@ theorem twirlSum_mul_P2 (X : Matrix TwoQ TwoQ ℂ) :
               · exact h1 (Prod.ext (π.symm.injective (congrArg Prod.fst h)).symm
                   (π.symm.injective (congrArg Prod.snd h)).symm)
               · exact h2 (Prod.ext (π.symm.injective hb).symm (π.symm.injective ha).symm)
-            simp [h1, h2, hc]
-      simp_rw [hterm, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+            rw [if_neg hc, if_neg h1, if_neg h2, zero_mul, zero_mul, add_zero]
+      simp_rw [hterm, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
       have hP2_antisym : P2 (p.2, p.1) q = -P2 p q := by
         simp [P2, swapMat, Matrix.one_apply, Prod.ext_iff]
         by_cases ha : p.2 = q.1 ∧ p.1 = q.2 <;> by_cases hb : p.1 = q.1 ∧ p.2 = q.2 <;>
@@ -370,7 +375,6 @@ theorem twirlSum_mul_P2 (X : Matrix TwoQ TwoQ ℂ) :
       rw [hP2_antisym]
       ring
   simp_rw [hinner, ← Finset.sum_mul]
-  -- Evaluate `∑ π, (X (π.symm p) (π.symm p) - X (π.symm p) (swap (π.symm p))) = Tr(P₂ X)`
   have htr :
       (∑ π : Equiv.Perm (Fin 3),
         (X (π.symm p.1, π.symm p.2) (π.symm p.1, π.symm p.2) -
@@ -399,7 +403,6 @@ theorem twirlSum_mul_P2 (X : Matrix TwoQ TwoQ ℂ) :
             simp [this]
           · intro h; exact absurd (Finset.mem_univ _) h
       rw [htrace_eq]
-      -- Each ordered distinct pair (a, b) is hit by exactly 1 permutation in S₃!
       let f : TwoQ → ℂ := fun r => X r r - X r (r.2, r.1)
       have hsum_sym :
           (∑ r : TwoQ, (X r r - X (r.2, r.1) r)) =
@@ -408,8 +411,6 @@ theorem twirlSum_mul_P2 (X : Matrix TwoQ TwoQ ℂ) :
         congr 1
         exact Fintype.sum_equiv (Equiv.prodComm (Fin 3) (Fin 3)) _ _ (fun _ => rfl)
       rw [hsum_sym]
-      have hdiag_zero : ∀ a : Fin 3, X (a, a) (a, a) - X (a, a) (a, a) = 0 := fun _ => sub_self _
-      -- Bijection between `Perm (Fin 3)` and ordered distinct pairs `{r : TwoQ // r.1 ≠ r.2}`
       let offDiag : Finset TwoQ := Finset.univ.filter (fun r : TwoQ => r.1 ≠ r.2)
       have hsub : (∑ r : TwoQ, f r) = ∑ r ∈ offDiag, f r := by
         rw [← Finset.sum_filter_add_sum_filter_not Finset.univ (fun r : TwoQ => r.1 ≠ r.2)]
@@ -431,17 +432,17 @@ theorem twirlSum_mul_P2 (X : Matrix TwoQ TwoQ ℂ) :
         have h' : π₁.symm = π₂.symm := by
           apply Equiv.ext
           intro y
-          have hy : y = p.1 ∨ y = p.2 ∨ (y ≠ p.1 ∧ y ≠ p.2) := by tauto
-          rcases hy with rfl | rfl | ⟨hy1, hy2⟩
-          · exact h.1
-          · exact h.2
-          · have h1 : π₁.symm y ≠ π₁.symm p.1 := fun e => hy1 (π₁.symm.injective e)
-            have h2 : π₁.symm y ≠ π₁.symm p.2 := fun e => hy2 (π₁.symm.injective e)
-            have h3 : π₂.symm y ≠ π₁.symm p.1 := fun e => hy1 (π₂.symm.injective (e.trans h.1))
-            have h4 : π₂.symm y ≠ π₁.symm p.2 := fun e => hy2 (π₂.symm.injective (e.trans h.2))
-            have : ∀ (u v w z : Fin 3), u ≠ v → w ≠ u → w ≠ v → z ≠ u → z ≠ v → w = z := by decide
-            exact this (π₁.symm p.1) (π₁.symm p.2) (π₁.symm y) (π₂.symm y)
-              (fun e => hp (π₁.symm.injective e)) h1 h2 h3 h4
+          by_cases hy1 : y = p.1
+          · rw [hy1, h.1]
+          · by_cases hy2 : y = p.2
+            · rw [hy2, h.2]
+            · have h1 : π₁.symm y ≠ π₁.symm p.1 := fun e => hy1 (π₁.symm.injective e)
+              have h2 : π₁.symm y ≠ π₁.symm p.2 := fun e => hy2 (π₁.symm.injective e)
+              have h3 : π₂.symm y ≠ π₁.symm p.1 := fun e => hy1 (π₂.symm.injective (e.trans h.1))
+              have h4 : π₂.symm y ≠ π₁.symm p.2 := fun e => hy2 (π₂.symm.injective (e.trans h.2))
+              have : ∀ (u v w z : Fin 3), u ≠ v → w ≠ u → w ≠ v → z ≠ u → z ≠ v → w = z := by decide
+              exact this (π₁.symm p.1) (π₁.symm p.2) (π₁.symm y) (π₂.symm y)
+                (fun e => hp (π₁.symm.injective e)) h1 h2 h3 h4
         simpa using congrArg (fun e : Equiv.Perm (Fin 3) => e.symm x) h'
       · intro ⟨a, b⟩ hab
         simp only [offDiag, Finset.mem_filter, Finset.mem_univ, true_and] at hab
@@ -450,9 +451,8 @@ theorem twirlSum_mul_P2 (X : Matrix TwoQ TwoQ ℂ) :
               ∃ σ : Equiv.Perm (Fin 3), σ p1 = a ∧ σ p2 = b := by
             intro p1 p2 a b hp' hab'
             refine ⟨Equiv.swap p1 a * Equiv.swap (Equiv.swap p1 a p2) b, ?_, ?_⟩
-            all_goals
-              revert p1 p2 a b hp' hab'
-              decide
+            · revert p1 p2 a b hp' hab'; decide
+            · revert p1 p2 a b hp' hab'; decide
           obtain ⟨σ, hσ⟩ := this p.1 p.2 a b hp hab
           exact ⟨σ.symm, by simpa using hσ⟩
         obtain ⟨π, hπ⟩ := h_exists
@@ -514,7 +514,7 @@ theorem scalar_jensen_rel_entropy {ι : Type*} [Fintype ι]
       ∑ j ∈ s, a j * Real.logb 2 (lam j) ≤
       Real.logb 2 (∑ j ∈ s, a j * lam j) := by
     simpa only [smul_eq_mul] using hconc.le_map_sum
-      (fun j hj => ha_nonneg j) hs_sum
+      (fun j _ => ha_nonneg j) hs_sum
       (fun j hj => hsupp j (Finset.mem_filter.mp hj).2)
   have hw_pos : 0 < ∑ j ∈ s, a j * lam j := by
     have hne : s.Nonempty := by
@@ -561,7 +561,6 @@ theorem e9_finite_copy_odd (m : ℕ) :
 theorem e9_regularized_limit :
     Tendsto (fun n : ℕ => (-Real.logb 2 (whOperatorMax n)) / (n : ℝ))
       atTop (nhds (Real.logb 2 3 / 2)) := by
-  have hlog3 : 0 < Real.logb 2 3 := Real.logb_pos (by norm_num) (by norm_num)
   have hconst_pos : 0 < 1 - Real.logb 2 3 / 2 := by
     have : Real.logb 2 3 < 2 := by
       rw [Real.logb_lt_iff_lt_rpow (by norm_num) (by norm_num)]

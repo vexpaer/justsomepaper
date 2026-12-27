@@ -163,3 +163,8 @@ Independent repair of Gemini1 R282: for an odd dimension d=AQ, Q=q^e the full la
 [Manuscript](prime-order-multiphase-capacity/paper.pdf) · [TeX](prime-order-multiphase-capacity/paper.tex) · [Scope and priority](prime-order-multiphase-capacity/PRIORITY.md) · [Verification](prime-order-multiphase-capacity/).
 
 Centered prime-order kernel, exact covariance/Gauss reduction and cyclotomic torus bounds; p=3 nonprincipal and principal cases distinguished, no universal cyclicity. Five frozen verifiers, 28,680 exact coefficient checks and 7,020 independent modes. E/89 retained. No Lean verification or general-conjecture claim.
+
+
+## Finite-group projection rank and even-order capacity (R303–304) — December 27, 2026
+
+[PDF](finite-group-rank-even-order-capacity/paper.pdf) · [TeX](finite-group-rank-even-order-capacity/paper.tex) · [Scope and verification](finite-group-rank-even-order-capacity/). E/89 retained. Coprime local fixed-point-free group rank/support restrictions; centered unipotent endpoint credited. Locally primitive even C4/C6/C8, certified limiting thresholds 4.290791, 6.579237, 9.188866 and C4 exact limiting threshold 4.364545; not general odd cyclicity, no Lean. The precise local trace hypothesis and phase normalization are explicit; prior #9452 AI-checked credited. Two exact verifier replays PASS.

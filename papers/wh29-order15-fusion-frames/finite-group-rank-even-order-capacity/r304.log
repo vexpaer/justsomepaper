@@ -1,0 +1,24 @@
+[PASS] AST self-audit: zero float/complex, zero forbidden imports.
+[PASS] Matrix Cayley power laws verified for C_4 (A=5,7,15), C_6 (A=7,35), C_8 (A=7,17,119; t_3=1-2*t_2).
+[PASS] Fejer-Riesz SOS margins strictly positive:
+       C_4 (K=12, den 3*10^10): margin_- = 1391949, margin_+ = 2936216
+       P_4 (deg 8, den 10^10):  margin   = 419867
+       P_6 (deg 12, den 10^10): margin   = 431923
+
+=== ORDER 4 (C_4, S^1, ALL ODD A >= 3, ALL 4 EIGENSPACES) ===
+  K=12 (12 nz modes): I_4 = 0.482760, S_4 = 1.128290
+  > 2.47 (> pi^2/4) for A >= 12, > 4.0 for A >= 95, @1024 > 4.262933, asymp > 4.290791
+
+=== ORDER 6 (C_6, S^1, gcd(A,6)=1, ALL 6 EIGENSPACES, PHASE-UNIFORM) ===
+  P_4 (deg 8) (140 nz modes): I_6 <= 0.394086, S_6 = 2.140505
+    > 5.0 for A >= 49, > 6.0 for A >= 180, @1024 > 6.358777, asymp > 6.438983
+  P_6 (deg 12) (306 nz modes): I_6 <= 0.389863, S_6 = 2.853600
+    > 5.0 for A >= 58, > 6.0 for A >= 178, @1024 > 6.473518, asymp > 6.579237
+
+=== ORDER 8 (C_8, T^2 over Q(sqrt(2)), gcd(A,8)=1, ALL 8 EIGENSPACES, PHASE-UNIFORM) ===
+  P_4 (deg 8) (828 nz modes): I_8 <= 0.339182, S_8 = 6.476578
+    > 7.0 for A >= 177, > 8.0 for A >= 476, @1024 > 8.360599, asymp > 8.692278
+  P_6 (deg 12) (2618 nz modes): I_8 <= 0.329889, S_8 = 13.816411
+    > 7.0 for A >= 296, > 8.0 for A >= 599, @1024 > 8.464377, asymp > 9.188866
+
+ALL ROUND 304 CHECKS PASSED SUCCESSFULLY (PURE-INTEGER, ZERO FLOATS).

@@ -1,6 +1,142 @@
-name = "qutrit_wh"
-version = "0.1.0"
-defaultTargets = ["QutritWH"]
+name = "QutritWH"
+defaultTargets = ["QutritCore"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.36.0"
 
 [[lean_lib]]
-name = "QutritWH"
+name = "QutritCore"
+
+[[lean_lib]]
+name = "QutritInvariant"
+
+[[lean_lib]]
+name = "QutritMonogamy"
+
+[[lean_lib]]
+name = "QutritCalibration"
+
+[[lean_lib]]
+name = "QutritTensor"
+
+[[lean_lib]]
+name = "QutritMoment"
+
+[[lean_lib]]
+name = "QutritBanach"
+
+[[lean_lib]]
+name = "QutritHaar"
+
+[[lean_lib]]
+name = "QutritChannel"
+
+[[lean_lib]]
+name = "QutritParity"
+
+[[lean_lib]]
+name = "QutritExtremal"
+
+[[lean_lib]]
+name = "QutritEven"
+
+[[lean_lib]]
+name = "QutritGram"
+
+[[lean_lib]]
+name = "QutritLie"
+
+[[lean_lib]]
+name = "QutritUnitary"
+
+[[lean_lib]]
+name = "QutritCubicSplit"
+
+[[lean_lib]]
+name = "QutritHermitian"
+
+[[lean_lib]]
+name = "QutritAssembly"
+
+[[lean_lib]]
+name = "QutritStationarity"
+
+[[lean_lib]]
+name = "QutritAdjoint"
+
+[[lean_lib]]
+name = "QutritPhase"
+
+[[lean_lib]]
+name = "QutritOperator"
+
+[[lean_lib]]
+name = "QutritRowPolar"
+
+[[lean_lib]]
+name = "QutritResidual"
+
+[[lean_lib]]
+name = "QutritFixedCube"
+
+[[lean_lib]]
+name = "QutritTraceNorm"
+
+[[lean_lib]]
+name = "QutritActualCalibration"
+
+[[lean_lib]]
+name = "QutritHaarThird"
+
+[[lean_lib]]
+name = "QutritCalEval"
+
+[[lean_lib]]
+name = "QutritLowerInvariant"
+
+[[lean_lib]]
+name = "QutritHaarLower"
+
+[[lean_lib]]
+name = "QutritFramePair"
+
+[[lean_lib]]
+name = "QutritCasimirTrace"
+
+[[lean_lib]]
+name = "QutritSymmetricSum"
+
+[[lean_lib]]
+name = "QutritPointwise"
+
+[[lean_lib]]
+name = "QutritFrameTransport"
+
+[[lean_lib]]
+name = "QutritFrameCasimir"
+
+[[lean_lib]]
+name = "QutritSVD"
+
+[[lean_lib]]
+name = "QutritTraceCross"
+
+[[lean_lib]]
+name = "QutritGramAdjoint"
+
+[[lean_lib]]
+name = "QutritFrameRotate"
+
+[[lean_lib]]
+name = "QutritRotatedMarginals"
+
+[[lean_lib]]
+name = "QutritSharpHaar"
+
+[[lean_lib]]
+name = "QutritGateIntegrals"
+
+[[lean_lib]]
+name = "QutritFull"

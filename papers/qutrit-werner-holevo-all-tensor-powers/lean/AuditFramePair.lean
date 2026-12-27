@@ -1,0 +1,10 @@
+import QutritFramePair
+#print axioms QutritWernerHolevo.frame_trace_parseval
+#print axioms QutritWernerHolevo.frame_trace_star
+#print axioms QutritWernerHolevo.frame_trace_normSq
+#print axioms QutritWernerHolevo.frame_trace_cycle
+#print axioms QutritWernerHolevo.frame_trace_reverse
+#print axioms QutritWernerHolevo.frameD_swap12
+#print axioms QutritWernerHolevo.frameD_swap23
+#print axioms QutritWernerHolevo.frameF_swap23
+#print axioms QutritWernerHolevo.frameDF_pair_relation

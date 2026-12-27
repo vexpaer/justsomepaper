@@ -1,0 +1,15 @@
+import QutritHaarLower
+#print axioms QutritWernerHolevo.adjLin_apply
+#print axioms QutritWernerHolevo.adjLin_basis
+#print axioms QutritWernerHolevo.adjLin_invariant
+#print axioms QutritWernerHolevo.adjRep_fixed_zero
+#print axioms QutritWernerHolevo.actual_adjoint_first_moment
+#print axioms QutritWernerHolevo.adjBilin_apply
+#print axioms QutritWernerHolevo.adjBilin_basis
+#print axioms QutritWernerHolevo.adjRep2_entry
+#print axioms QutritWernerHolevo.adjBilin_invariant
+#print axioms QutritWernerHolevo.adjRep2_fixed_span
+#print axioms QutritWernerHolevo.adjDelta_fixed
+#print axioms QutritWernerHolevo.adjDelta_unit
+#print axioms QutritWernerHolevo.actual_adjoint_second_moment
+#print axioms QutritWernerHolevo.actual_adjoint_second_entry

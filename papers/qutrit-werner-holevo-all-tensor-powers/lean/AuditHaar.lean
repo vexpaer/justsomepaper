@@ -1,0 +1,14 @@
+import QutritHaar
+#print axioms QutritWernerHolevo.integrable_real_finSum
+#print axioms QutritWernerHolevo.integral_real_finSum
+#print axioms QutritWernerHolevo.haarAverage_left
+#print axioms QutritWernerHolevo.haarAverage_fixed
+#print axioms QutritWernerHolevo.haarAverage_column_fixed
+#print axioms QutritWernerHolevo.haarAverage_symmetric
+#print axioms QutritWernerHolevo.haarAverage_two_invariants
+
+#print axioms QutritWernerHolevo.haarAverage_no_invariants
+#print axioms QutritWernerHolevo.haarAverage_one_invariant
+#print axioms QutritWernerHolevo.haarAverage_fixed_column_dot
+#print axioms QutritWernerHolevo.haarAverage_two_invariants_left
+#print axioms QutritWernerHolevo.haarAverage_one_invariant_left

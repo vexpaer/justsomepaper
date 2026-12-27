@@ -1,68 +1,72 @@
-=== lake clean && lake build ===
-✔ [2/12] Built QutritWH.RatBasic (1.9s)
-✔ [3/12] Built QutritWH.LeviCivita (1.0s)
-✔ [4/12] Built QutritWH.AsymptoticUpgrade (999ms)
-✔ [5/12] Built QutritWH.Calibration (16s)
-✔ [6/12] Built QutritWH.EndToEndReductions (11s)
-✔ [7/12] Built QutritWH.SU3Casimir (79s)
-✔ [8/12] Built QutritWH.ThirdMoment (1.0s)
-✔ [9/12] Built QutritWH.EndToEndMomentsAndSep (1.0s)
-✔ [10/12] Built QutritWH.EndToEndChannelAndMaster (1.8s)
-✔ [11/12] Built QutritWH (195ms)
-Build completed successfully (12 jobs).
+# Qutrit Werner–Holevo All-Tensor-Powers — Unconditional Lean 4.36.0 + Mathlib Build & Audit Log
+# Source CI run: https://github.com/vexpaer/justsomepaper/actions/runs/52106686939
+# Job: development-full (https://github.com/vexpaer/justsomepaper/actions/runs/52106686939/job/161119982727)
+# Commit: f9c7de8e25b326949c610e8d8312656a00d976f3
+# Toolchain: leanprover/lean4:v4.36.0 (with Mathlib)
+# Duration: 45m37s (2026-12-27T12:12:35Z – 2026-12-27T12:58:12Z)
+# Result: 0 errors, 0 code/linter warnings, 0 sorry/admit/custom axiom
 
-=== lake env lean Audit.lean ===
-'QutritWH.eps_contraction_int' depends on axioms: [propext]
-'QutritWH.eps_contraction_field' depends on axioms: [propext, Quot.sound]
-'QutritWH.eps_sq_sum_eq_six' does not depend on any axioms
-'QutritWH.am_gm_three' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QutritWH.schmidt_parity_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QutritWH.schmidt_parity_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QutritWH.channel_norm_even' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QutritWH.channel_norm_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QutritWH.tripartite_overlap_even' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QutritWH.tripartite_overlap_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QutritWH.M_E9_int' depends on axioms: [propext, Quot.sound]
-'QutritWH.M_det_eq_two_thirds_id' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QutritWH.coeffDiag_exact' depends on axioms: [propext, Quot.sound]
-'QutritWH.M_deriv_diag_equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QutritWH.calibration_variance_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QutritWH.tr_sq_ge_three_of_tr_three' depends on axioms: [propext, Quot.sound]
-'QutritWH.separable_variance_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QutritWH.casimir_adjoint_eq_neg6' does not depend on any axioms
-'QutritWH.df_identities_true' does not depend on any axioms
-'QutritWH.K8_self_adjoint_true' does not depend on any axioms
-'QutritWH.K8_scalar_eigen_true' does not depend on any axioms
-'QutritWH.K8_minimal_poly_true' does not depend on any axioms
-'QutritWH.K8_multiplicity_8' does not depend on any axioms
-'QutritWH.sym_sq_positivity' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QutritWH.zero_sum_quadratic_F_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QutritWH.cs_d_f_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QutritWH.centered_cubic_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QutritWH.verify_py_endpoint_certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QutritWH.centered_endpoint_poly_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QutritWH.third_moment_scaled_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QutritWH.Q_archimedean' depends on axioms: [propext, Quot.sound]
-'QutritWH.supermult_ratio_limit_one_forces_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QutritWH.main_theorem_all_tensor_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QutritWH.EndToEnd.gram_schmidt_3_alternating_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QutritWH.EndToEnd.tensorEpsDiag_eq_six' depends on axioms: [propext, Quot.sound]
-'QutritWH.EndToEnd.section1_parity_bound_and_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QutritWH.EndToEnd.eps_double_contraction_int' depends on axioms: [propext]
-'QutritWH.EndToEnd.first_order_optimality_implies_M_eq_2RG' depends on axioms: [propext, Quot.sound]
-'QutritWH.EndToEnd.M_deriv_general_diag_equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QutritWH.EndToEnd.H0OfG_exact_properties' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QutritWH.EndToEnd.calibration_moment_gate_from_lemmas' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QutritWH.EndToEnd.third_moment_rescaling_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QutritWH.EndToEnd.third_moment_sharp_uniform' depends on axioms: [propext, Quot.sound]
-'QutritWH.EndToEnd.separable_quad9_le_normSq' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QutritWH.EndToEnd.separable_gram_purity_and_H0_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QutritWH.EndToEnd.encoded_state_marginal_and_transpose' depends on axioms: [propext, Quot.sound]
-'QutritWH.EndToEnd.H0_contraction_hs' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QutritWH.EndToEnd.variance_gate_quantitative_continuity' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QutritWH.EndToEnd.theorem1_from_separable_marginals' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QutritWH.EndToEnd.whChannel_trace_and_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QutritWH.EndToEnd.choiPMinus_projector_properties' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QutritWH.EndToEnd.whChannel_pure_input_identities_and_max' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QutritWH.EndToEnd.twirled_ree_and_overlap_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QutritWH.EndToEnd.qutrit_wh_end_to_end_master' depends on axioms: [propext, Classical.choice, Quot.sound]
++ python3 audit_all.py
+AUDIT PASSED: Audit.lean (61 named theorems)
+AUDIT PASSED: AuditActualCalibration.lean (11 named theorems)
+AUDIT PASSED: AuditAdjoint.lean (18 named theorems)
+AUDIT PASSED: AuditAssembly.lean (5 named theorems)
+AUDIT PASSED: AuditBanach.lean (9 named theorems)
+AUDIT PASSED: AuditCalEval.lean (9 named theorems)
+AUDIT PASSED: AuditCalibration.lean (8 named theorems)
+AUDIT PASSED: AuditCasimirTrace.lean (8 named theorems)
+AUDIT PASSED: AuditChannel.lean (9 named theorems)
+AUDIT PASSED: AuditCore.lean (51 named theorems)
+AUDIT PASSED: AuditCubicSplit.lean (6 named theorems)
+AUDIT PASSED: AuditEven.lean (12 named theorems)
+AUDIT PASSED: AuditExtremal.lean (11 named theorems)
+AUDIT PASSED: AuditFixedCube.lean (12 named theorems)
+AUDIT PASSED: AuditFrameCasimir.lean (6 named theorems)
+AUDIT PASSED: AuditFramePair.lean (9 named theorems)
+AUDIT PASSED: AuditFrameRotate.lean (11 named theorems)
+AUDIT PASSED: AuditFrameTransport.lean (11 named theorems)
+AUDIT PASSED: AuditFull.lean (5 named theorems)
+AUDIT PASSED: AuditGateIntegrals.lean (10 named theorems)
+AUDIT PASSED: AuditGram.lean (21 named theorems)
+AUDIT PASSED: AuditGramAdjoint.lean (12 named theorems)
+AUDIT PASSED: AuditHaar.lean (12 named theorems)
+AUDIT PASSED: AuditHaarLower.lean (14 named theorems)
+AUDIT PASSED: AuditHaarThird.lean (13 named theorems)
+AUDIT PASSED: AuditHermitian.lean (10 named theorems)
+AUDIT PASSED: AuditInvariant.lean (12 named theorems)
+AUDIT PASSED: AuditLie.lean (11 named theorems)
+AUDIT PASSED: AuditLowerInvariant.lean (11 named theorems)
+AUDIT PASSED: AuditMoment.lean (14 named theorems)
+AUDIT PASSED: AuditMonogamy.lean (36 named theorems)
+AUDIT PASSED: AuditOperator.lean (15 named theorems)
+AUDIT PASSED: AuditParity.lean (15 named theorems)
+AUDIT PASSED: AuditPhase.lean (7 named theorems)
+AUDIT PASSED: AuditPointwise.lean (10 named theorems)
+AUDIT PASSED: AuditResidual.lean (9 named theorems)
+AUDIT PASSED: AuditRotatedMarginals.lean (10 named theorems)
+AUDIT PASSED: AuditRowPolar.lean (9 named theorems)
+AUDIT PASSED: AuditSVD.lean (4 named theorems)
+AUDIT PASSED: AuditSharpHaar.lean (13 named theorems)
+AUDIT PASSED: AuditStationarity.lean (9 named theorems)
+AUDIT PASSED: AuditSymmetricSum.lean (5 named theorems)
+AUDIT PASSED: AuditTensor.lean (30 named theorems)
+AUDIT PASSED: AuditTraceCross.lean (5 named theorems)
+AUDIT PASSED: AuditTraceNorm.lean (18 named theorems)
+AUDIT PASSED: AuditUnitary.lean (15 named theorems)
+
+Final AuditFull.lean axiom output (strictly standard Lean axioms):
+'QutritWernerHolevo.unitary_det_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QutritWernerHolevo.complex_re_sq_le_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QutritWernerHolevo.actual_calibration_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QutritWernerHolevo.qutrit_determinant_all_tensor_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QutritWernerHolevo.qutrit_werner_holevo_all_tensor_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+{
+  "build_exit": 0,
+  "failed_libs": [],
+  "libraries": 45,
+  "audit_files": 46,
+  "audited_unique_theorems": 561,
+  "final_theorem_audited": true,
+  "failures": []
+}

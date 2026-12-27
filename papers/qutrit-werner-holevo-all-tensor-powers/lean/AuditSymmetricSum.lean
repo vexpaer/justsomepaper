@@ -1,0 +1,6 @@
+import QutritSymmetricSum
+#print axioms QutritWernerHolevo.symPair_sum
+#print axioms QutritWernerHolevo.symPair_metric_trace
+#print axioms QutritWernerHolevo.symPair_metric_norm
+#print axioms QutritWernerHolevo.symPair_trace_contraction
+#print axioms QutritWernerHolevo.trace_casimir_full_matrix

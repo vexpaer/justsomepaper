@@ -1,0 +1,11 @@
+import QutritGateIntegrals
+#print axioms QutritWernerHolevo.adjTest_first
+#print axioms QutritWernerHolevo.adjTest_second
+#print axioms QutritWernerHolevo.calEval_continuous
+#print axioms QutritWernerHolevo.calQuadratic_continuous
+#print axioms QutritWernerHolevo.twistedCubic_continuous
+#print axioms QutritWernerHolevo.twistedCubic_entry_orthogonal
+#print axioms QutritWernerHolevo.twistedCubic_mean_zero
+#print axioms QutritWernerHolevo.twistedCubic_quadratic_zero
+#print axioms QutritWernerHolevo.calResidual_real_mean
+#print axioms QutritWernerHolevo.calResidual_real_mixed

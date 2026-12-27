@@ -1,0 +1,12 @@
+import QutritLie
+#print axioms QutritWernerHolevo.complex_poly_zero_of_real
+#print axioms QutritWernerHolevo.cayley_adjoint
+#print axioms QutritWernerHolevo.cayley_numerator_product
+#print axioms QutritWernerHolevo.cayley_conjugation_polynomial
+#print axioms QutritWernerHolevo.cayleyCubicPoly_eval
+#print axioms QutritWernerHolevo.cayleyCubicPoly_coeff_one
+#print axioms QutritWernerHolevo.unitConj_skew_cayley
+#print axioms QutritWernerHolevo.skewReal_properties
+#print axioms QutritWernerHolevo.skewImag_properties
+#print axioms QutritWernerHolevo.skewDiag_properties
+#print axioms QutritWernerHolevo.unitConj_infinitesimal

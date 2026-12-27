@@ -1,0 +1,6 @@
+import QutritAssembly
+#print axioms QutritWernerHolevo.tSq_zero
+#print axioms QutritWernerHolevo.ratio_gate
+#print axioms QutritWernerHolevo.actual_norming_variance_nonneg
+#print axioms QutritWernerHolevo.actual_all_copy_of_calibration
+#print axioms QutritWernerHolevo.whRayleigh_all_copy_of_calibration

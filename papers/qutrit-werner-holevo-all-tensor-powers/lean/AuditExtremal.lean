@@ -1,0 +1,12 @@
+import QutritExtremal
+#print axioms QutritWernerHolevo.linear_functional_stationary
+#print axioms QutritWernerHolevo.determinantTri_third_dot
+#print axioms QutritWernerHolevo.norming_third_stationary
+#print axioms QutritWernerHolevo.odd_repeat_third_first
+#print axioms QutritWernerHolevo.odd_repeat_third_second
+#print axioms QutritWernerHolevo.odd_norming_third_orthogonal
+#print axioms QutritWernerHolevo.conjugate_dot_flip
+#print axioms QutritWernerHolevo.odd_norming_orthogonal
+#print axioms QutritWernerHolevo.vecSq_dot_complex
+#print axioms QutritWernerHolevo.odd_norming_reference_marginal
+#print axioms QutritWernerHolevo.odd_norming_good_site

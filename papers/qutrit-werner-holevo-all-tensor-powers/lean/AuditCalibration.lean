@@ -1,0 +1,9 @@
+import QutritCalibration
+#print axioms QutritWernerHolevo.ePair_swap
+#print axioms QutritWernerHolevo.eps_last_contraction
+#print axioms QutritWernerHolevo.eps_middle_contraction
+#print axioms QutritWernerHolevo.ePair_contract_middle
+#print axioms QutritWernerHolevo.ePair_contract_two
+#print axioms QutritWernerHolevo.cubicContract_det
+#print axioms QutritWernerHolevo.derivative_contract_component
+#print axioms QutritWernerHolevo.cubicContract_derivative

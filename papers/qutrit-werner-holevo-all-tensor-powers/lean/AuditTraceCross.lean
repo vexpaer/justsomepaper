@@ -1,0 +1,6 @@
+import QutritTraceCross
+#print axioms QutritWernerHolevo.reCrossRaw_offdiag
+#print axioms QutritWernerHolevo.imCrossRaw_offdiag
+#print axioms QutritWernerHolevo.cross_weight_real
+#print axioms QutritWernerHolevo.normTraceRe_cross_first
+#print axioms QutritWernerHolevo.normTraceIm_cross_first

@@ -1,0 +1,19 @@
+import QutritAdjoint
+#print axioms QutritWernerHolevo.adjEntry_complex
+#print axioms QutritWernerHolevo.adjEntry_expand
+#print axioms QutritWernerHolevo.u3Conj_sum
+#print axioms QutritWernerHolevo.trace_mul_ortho_sum
+#print axioms QutritWernerHolevo.adjEntry_one
+#print axioms QutritWernerHolevo.adjEntry_mul
+#print axioms QutritWernerHolevo.adjRep_apply
+#print axioms QutritWernerHolevo.trace_ortho_expansion
+#print axioms QutritWernerHolevo.adjRep_transpose_mul
+#print axioms QutritWernerHolevo.adjRep_inv
+#print axioms QutritWernerHolevo.adjEntry_continuous
+#print axioms QutritWernerHolevo.adjRep_integrable
+#print axioms QutritWernerHolevo.productRep_apply
+#print axioms QutritWernerHolevo.productRep_inv
+#print axioms QutritWernerHolevo.adjRep2_inv
+#print axioms QutritWernerHolevo.adjRep3_inv
+#print axioms QutritWernerHolevo.adjRep2_integrable
+#print axioms QutritWernerHolevo.adjRep3_integrable

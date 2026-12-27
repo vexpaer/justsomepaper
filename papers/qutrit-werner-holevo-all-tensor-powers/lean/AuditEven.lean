@@ -1,0 +1,13 @@
+import QutritEven
+#print axioms QutritWernerHolevo.determinantTri_add1
+#print axioms QutritWernerHolevo.determinantTri_add2
+#print axioms QutritWernerHolevo.determinantTri_add3
+#print axioms QutritWernerHolevo.determinantTri_scale1
+#print axioms QutritWernerHolevo.determinantTri_scale2
+#print axioms QutritWernerHolevo.determinantTri_scale3
+#print axioms QutritWernerHolevo.determinantTriLinear_apply
+#print axioms QutritWernerHolevo.determinantTriLinear_continuous
+#print axioms QutritWernerHolevo.vecSq_ofLp_unit
+#print axioms QutritWernerHolevo.norm_toLp_unit
+#print axioms QutritWernerHolevo.even_norming_diagonal
+#print axioms QutritWernerHolevo.odd_even_exact

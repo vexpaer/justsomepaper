@@ -1,0 +1,14 @@
+import QutritSharpHaar
+#print axioms QutritWernerHolevo.frobSq_nonneg
+#print axioms QutritWernerHolevo.frobSq_trace
+#print axioms QutritWernerHolevo.frobSq_svd
+#print axioms QutritWernerHolevo.cubeLift_mul
+#print axioms QutritWernerHolevo.cubeLift_transpose
+#print axioms QutritWernerHolevo.cubeLift_diag
+#print axioms QutritWernerHolevo.cubeLift_svd
+#print axioms QutritWernerHolevo.cubeContraction_svd
+#print axioms QutritWernerHolevo.adjTest_third_contractions
+#print axioms QutritWernerHolevo.cubeLift_traceD
+#print axioms QutritWernerHolevo.cubeLift_traceF
+#print axioms QutritWernerHolevo.rotated_frame_sharp_homogeneous
+#print axioms QutritWernerHolevo.adjTest_sharp_third

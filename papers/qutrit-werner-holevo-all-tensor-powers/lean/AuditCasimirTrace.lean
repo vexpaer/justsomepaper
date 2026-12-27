@@ -1,0 +1,9 @@
+import QutritCasimirTrace
+#print axioms QutritWernerHolevo.imagTraceTable_correct
+#print axioms QutritWernerHolevo.imagTraceTable_matrix
+#print axioms QutritWernerHolevo.symTraceKernel6_certificate
+#print axioms QutritWernerHolevo.six_div_weight
+#print axioms QutritWernerHolevo.traceKernel6_real
+#print axioms QutritWernerHolevo.symTraceKernel6_real
+#print axioms QutritWernerHolevo.symTraceKernel_eq_casimir
+#print axioms QutritWernerHolevo.actual_trace_casimir_bound

@@ -1,0 +1,16 @@
+import QutritOperator
+#print axioms QutritWernerHolevo.whKernel_adjoint
+#print axioms QutritWernerHolevo.whPure_hermitian
+#print axioms QutritWernerHolevo.whPure_normalization_real
+#print axioms QutritWernerHolevo.whChannel_pure_hermitian
+#print axioms QutritWernerHolevo.whChannel_pure_psd
+#print axioms QutritWernerHolevo.whChannel_add
+#print axioms QutritWernerHolevo.whChannel_smul
+#print axioms QutritWernerHolevo.whChannel_sum
+#print axioms QutritWernerHolevo.pureInput_trace
+#print axioms QutritWernerHolevo.pureInput_scale_real
+#print axioms QutritWernerHolevo.whPure_opNorm_bound
+#print axioms QutritWernerHolevo.whPure_opNorm_bound_homogeneous
+#print axioms QutritWernerHolevo.whMixed_opNorm_bound
+#print axioms QutritWernerHolevo.whOperator_greatest
+#print axioms QutritWernerHolevo.whOperatorMax_eq

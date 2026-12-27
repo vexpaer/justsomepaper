@@ -1,0 +1,13 @@
+import QutritFixedCube
+#print axioms QutritWernerHolevo.adjCoord_apply
+#print axioms QutritWernerHolevo.adjCoord_basis
+#print axioms QutritWernerHolevo.adjCoord_conj
+#print axioms QutritWernerHolevo.adjCubic_apply
+#print axioms QutritWernerHolevo.adjCubic_basis
+#print axioms QutritWernerHolevo.adjRep3_entry
+#print axioms QutritWernerHolevo.adjCubic_invariant
+#print axioms QutritWernerHolevo.traceCycle_reverse
+#print axioms QutritWernerHolevo.adjRep3_fixed_span
+#print axioms QutritWernerHolevo.traceCycle_transform
+#print axioms QutritWernerHolevo.traceCycleRe_fixed
+#print axioms QutritWernerHolevo.traceCycleIm_fixed

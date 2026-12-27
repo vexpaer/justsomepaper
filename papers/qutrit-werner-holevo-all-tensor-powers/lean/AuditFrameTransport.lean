@@ -1,0 +1,12 @@
+import QutritFrameTransport
+#print axioms QutritWernerHolevo.frameCoord_complex
+#print axioms QutritWernerHolevo.frame_expand
+#print axioms QutritWernerHolevo.frameCoord_cols
+#print axioms QutritWernerHolevo.frameCoord_rows
+#print axioms QutritWernerHolevo.frame_expand_raw
+#print axioms QutritWernerHolevo.frameRawCoord_cols
+#print axioms QutritWernerHolevo.frameRawSym_symmetric
+#print axioms QutritWernerHolevo.frameRawSym_trace
+#print axioms QutritWernerHolevo.frameRawSym_norm
+#print axioms QutritWernerHolevo.frame_imag_pair_independent
+#print axioms QutritWernerHolevo.frameF_pair_raw

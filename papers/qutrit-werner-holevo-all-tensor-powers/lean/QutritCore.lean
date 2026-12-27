@@ -76,7 +76,7 @@ theorem multiplicative_exact_of_small_log_increments (a : ℕ → ℝ)
 
 /-- Quantitative version of the separable variance gate. A variance excess
     delta forces at most delta/4 excess in the odd/even norm ratio. -/
-theorem near_separable_gate (R v delta : ℝ) (hR : 1 ≤ R) (hv : 0 ≤ v)
+theorem near_separable_gate (R v delta : ℝ) (_hR : 1 ≤ R) (hv : 0 ≤ v)
     (hd : 0 ≤ delta) (hv4 : v ≤ 1 / 4 + delta)
     (hgate : R^2 * (1 + 4*v) ≤ 1 + 3*v + 2*v*Real.sqrt v) :
     R ≤ 1 + delta/4 := by
@@ -113,7 +113,7 @@ theorem all_copy_from_parity_and_small_ratios
   have ht2 : t 2 = beta := by simpa [h1] using hparity 0
   have hlow (m : ℕ) : beta^m ≤ t (2*m) := by
     induction m with
-    | zero => simpa [h0]
+    | zero => simp [h0]
     | succ m ih =>
       have h := hsuper (2*m) 2
       rw [ht2] at h
@@ -132,7 +132,7 @@ theorem all_copy_from_parity_and_small_ratios
   have hratio (m : ℕ) : a (m+1) / a m = t (2*m+1)/t (2*m) := by
     dsimp [a]
     rw [show 2*(m+1) = 2*m+2 by omega, hparity m, pow_succ]
-    field_simp [hb0, ne_of_gt (hpos (2*m))] <;> ring
+    field_simp [hb0, ne_of_gt (hpos (2*m))]
   have hlogtail : ∀ e : ℝ, 0 < e → ∃ N : ℕ, ∀ m ≥ N,
       Real.log (a (m+1)) - Real.log (a m) ≤ e := by
     intro e he
@@ -234,12 +234,12 @@ theorem centered_cubic_unit (x y : ℝ) (hx : 0 < x) (hy : 0 ≤ y)
   have hleft : x^6 * (1+(3/10)*t^2+(4/Real.sqrt 15)*t^3)^2 =
       (x^3+(3/10)*x*y^2+(4/Real.sqrt 15)*y^3)^2 := by
     dsimp [t]
-    field_simp [ne_of_gt hx] <;> ring
+    field_simp [ne_of_gt hx]
   have hright : x^6 * (1+t^2)^3 = 1 := by
     calc
       x^6 * (1+t^2)^3 = (x^2+y^2)^3 := by
         dsimp [t]
-        field_simp [ne_of_gt hx] <;> ring
+        field_simp [ne_of_gt hx]
       _ = 1 := by rw [hunit]; norm_num
   rw [hleft,hright] at hmul
   by_contra! hn
@@ -710,7 +710,7 @@ theorem casimir_quadratic_bound (w : Fin 36 → ℝ)
           if i=j then (gram36 i.val:ℝ)*(w i)^2 else 0 := by
       by_cases h : i=j
       · subst j
-        simp [diag,pow_two] <;> ring
+        simp [diag,pow_two]; ring
       · have hv : i.val ≠ j.val := fun hh => h (Fin.ext hh)
         simp [diag,hv,h]
     simp_rw [hterm]
@@ -847,7 +847,7 @@ theorem calibrated_gate_integral {Ω : Type*} [MeasurableSpace Ω]
       integral_add' (((hf0.add hf1).add hf2).add hf3) hf4,
       integral_add' ((hf0.add hf1).add hf2) hf3,
       integral_add' (hf0.add hf1) hf2, integral_add' hf0 hf1]
-    simp [f0,f1,f2,f3,f4,f5,integral_const_mul,hm,hv,hqm,hYqm] <;> ring
+    simp [f0,f1,f2,f3,f4,f5,integral_const_mul,hm,hv,hqm,hYqm]; ring
   let u0 : Ω → ℝ := fun _ => 1
   let u1 : Ω → ℝ := fun x => 3*Y x
   let u2 : Ω → ℝ := fun x => 3*Y x^2
@@ -1018,8 +1018,8 @@ theorem tensor_isometry_coeff (n : ℕ) (c d : QWord n) :
           by_contra! hn
           exact h (funext hn)
         obtain ⟨i,hi⟩ := h'
-        rw [if_neg h]
-        exact Finset.prod_eq_zero (Finset.mem_univ i) (if_neg hi)
+        simp only [h, ↓reduceIte]
+        exact Finset.prod_eq_zero (Finset.mem_univ i) (by simp [hi])
 
 theorem tensorMap_adjoint_gram (n : ℕ) :
     (tensorMap n)ᴴ * tensorMap n =
@@ -1048,11 +1048,11 @@ noncomputable def vecSq (x : ι → ℂ) : ℝ := ∑ i, Complex.normSq (x i)
 theorem vecSq_l2 (x : ι → ℂ) :
     vecSq x = ‖(WithLp.toLp 2 x : EuclideanSpace ℂ ι)‖^2 := by
   rw [EuclideanSpace.norm_sq_eq]
-  simp only [vecSq,PiLp.toLp_apply,Complex.sq_norm]
+  simp only [vecSq,Complex.sq_norm]
 
 theorem inner_ofLp_dot (X Y : EuclideanSpace ℂ ι) :
     inner ℂ X Y = star (WithLp.ofLp X) ⬝ᵥ WithLp.ofLp Y := by
-  simp [PiLp.inner_apply,dotProduct,Pi.star_apply,Complex.star_def,mul_comm]
+  simp [PiLp.inner_apply,dotProduct,Pi.star_apply,mul_comm]
 
 theorem vecSq_dot (x : ι → ℂ) :
     (star x ⬝ᵥ x).re = vecSq x := by
@@ -1121,7 +1121,7 @@ theorem linear_functional_max [Nonempty ι] (w : ι → ℂ) :
           dsimp [Z]
           rw [inner_smul_right,inner_self_eq_norm_sq_to_K]
           have hh : (‖W‖:ℂ) ≠ 0 := by exact_mod_cast hnorm
-          field_simp <;> rfl
+          field_simp; rfl
         rw [hi,Complex.norm_real,Real.norm_eq_abs,abs_of_nonneg (norm_nonneg W)]
   · rintro r ⟨z,hz,rfl⟩
     let Z : EuclideanSpace ℂ ι := WithLp.toLp 2 z

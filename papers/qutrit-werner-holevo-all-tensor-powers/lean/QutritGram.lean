@@ -27,15 +27,15 @@ theorem secondMarginal_lift (B : Matrix (Fin 3) (Fin 3) ℂ) :
 theorem firstMarginal_lift (B : Matrix (Fin 3) (Fin 3) ℂ) :
     firstMarginal (liftSecond B)=Matrix.trace B • (1 : Matrix (Fin 3) (Fin 3) ℂ) := by
   ext i j
-  by_cases h : i=j <;> simp [firstMarginal,liftSecond,Matrix.one_apply,h,Matrix.trace,Matrix.diag]
+  by_cases h : i=j <;> simp [firstMarginal,liftSecond,h,Matrix.trace,Matrix.diag]
 
 theorem liftSecond_adjoint (B : Matrix (Fin 3) (Fin 3) ℂ) :
     (liftSecond B)ᴴ=liftSecond Bᴴ := by
   ext p q
   by_cases h : p.1=q.1
-  · simp only [liftSecond,Matrix.conjTranspose_apply,if_pos h,if_pos h.symm]
+  · simp [liftSecond,Matrix.conjTranspose_apply,h]
   · have h' : q.1≠p.1 := Ne.symm h
-    simp only [liftSecond,Matrix.conjTranspose_apply,if_neg h,if_neg h',star_zero]
+    simp only [liftSecond,Matrix.conjTranspose_apply,h,h',↓reduceIte,star_zero]
 
 theorem centeredGram_entry (G : CoordMatrix) (p q : Coord) :
     centeredGram G p q=G p q-(1/3:ℂ)*liftSecond (secondMarginal G) p q := rfl
@@ -44,9 +44,9 @@ theorem centeredGram_second (G : CoordMatrix) :
     secondMarginal (centeredGram G)=0 := by
   ext i j
   change (∑ a : Fin 3, centeredGram G (a,i) (a,j))=0
-  simp only [centeredGram_entry,liftSecond,if_pos rfl,Finset.sum_sub_distrib,← Finset.mul_sum]
+  simp only [centeredGram_entry,liftSecond,Finset.sum_sub_distrib,← Finset.mul_sum]
   change secondMarginal G i j-(1/3:ℂ)*(∑ a : Fin 3, secondMarginal G i j)=0
-  simp [Fin.sum_univ_three]
+  simp
 
 theorem centeredGram_first (G : CoordMatrix)
     (hG : firstMarginal G=1) :
@@ -178,7 +178,7 @@ theorem actualSiteGram_first {k : ℕ} (U : Matrix (Fin 3) (QWord k) ℂ) (j : F
   unfold firstMarginal actualSiteGram siteMap
   simp_rw [hr]
   rw [Finset.sum_comm]
-  simp only [Finset.sum_ite_eq,Finset.mem_univ,if_true]
+  simp only [Finset.sum_ite_eq,Finset.mem_univ,ite_true]
   have he : (∑ b : QWord k, star (U i b)*U l b) = ∑ b : QWord k, U l b*star (U i b) := by
     apply Finset.sum_congr rfl
     intro b _

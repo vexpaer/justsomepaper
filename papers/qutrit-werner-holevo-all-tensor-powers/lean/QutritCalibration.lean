@@ -81,7 +81,7 @@ theorem cubicContract_det :
   by_cases hh : k=l
   · subst l
     norm_num [Matrix.smul_apply,Matrix.one_apply]
-  · simp [hh,Matrix.smul_apply,Matrix.one_apply]
+  · simp [hh,Matrix.smul_apply]
 
 noncomputable def detDerivativeCoeffs (H : CoordMatrix) : CubicCoeffs :=
   fun r s l => ((∑ a : Coord, (ePair a s l:ℂ)*H a r) +
@@ -171,7 +171,7 @@ theorem cubicContract_derivative (H : CoordMatrix)
         ∑ a : Coord, (ePair r a l:ℂ)*H a s) +
        (∑ r : Coord, ∑ s : Coord, (ePair r s k:ℂ)*
         ∑ a : Coord, (ePair r s a:ℂ)*H a l))/6 := by
-    simp only [div_eq_mul_inv,← mul_assoc,mul_add,add_mul,
+    simp only [div_eq_mul_inv,mul_add,add_mul,
       Finset.sum_add_distrib,Finset.sum_mul]
     simp only [Finset.mul_sum,Finset.sum_mul,mul_assoc]
   rw [hsum,h₁,h₂,h₃]

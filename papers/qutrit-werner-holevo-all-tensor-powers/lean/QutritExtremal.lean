@@ -182,7 +182,7 @@ theorem odd_norming_reference_marginal (m : ℕ) (x y z : QWord (2*m+1) → ℂ)
       ring
     rw [he]
     fin_cases i <;> fin_cases j <;>
-      simp [U,normingRows,Matrix.one_apply,vecSq_dot_complex,hx,hy,hz,hxy,hxz,hyz,hyx,hzx,hzy]
+      simp [U,normingRows,vecSq_dot_complex,hx,hy,hz,hxy,hxz,hyz,hyx,hzx,hzy]
   let r : ℝ := (Real.sqrt 3)⁻¹
   change ((r:ℂ) • U)*(((r:ℂ) • U)ᴴ)=_
   have hr : r^2=1/3 := by

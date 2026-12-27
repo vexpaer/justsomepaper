@@ -95,7 +95,7 @@ theorem frameRawSym_trace (E : HermFrame) (w : Fin 8 → ℝ) :
       apply Finset.sum_congr rfl
       intro a _
       ring
-    _ = _ := by rw [frameRawCoord_cols,if_pos rfl,mul_one]
+    _ = _ := by rw [frameRawCoord_cols]; simp
 
 /-- Finite weighted Frobenius norm of the transported diagonal form. -/
 theorem frameRawSym_norm (E : HermFrame) (w : Fin 8 → ℝ) :

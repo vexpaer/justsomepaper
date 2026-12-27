@@ -180,9 +180,9 @@ theorem actualSiteGram_marginals (m : ℕ) (x y z : QWord (2*m+1) → ℂ)
     change (2*P)*secondMarginal G a b =
       (if a=b then (2*P)*secondMarginal G 0 0 else 0) at h
     by_cases he : a=b
-    · rw [if_pos he] at h ⊢
+    · simp only [he, ↓reduceIte] at h ⊢
       exact mul_left_cancel₀ (mul_ne_zero (by norm_num) hP) h
-    · rw [if_neg he] at h ⊢
+    · simp only [he, ↓reduceIte] at h ⊢
       exact (mul_eq_zero.mp h).resolve_left (mul_ne_zero (by norm_num) hP)
   have hdiag : secondMarginal G 0 0=1 := by
     have h := secondMarginal_trace G

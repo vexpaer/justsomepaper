@@ -44,7 +44,7 @@ theorem whChannel_one (X : Matrix (QWord 1) (QWord 1) ℂ) :
       (if a=c ∧ b=d then (1:ℂ) else 0)*X b d) =
       if a=c then Matrix.trace X else 0 := by
     by_cases h : a=c
-    · simp [h,ite_mul,Matrix.trace,Matrix.diag,eq_comm]
+    · simp [h,ite_mul,Matrix.trace,Matrix.diag]
     · simp [h]
   have h₂ : (∑ b : QWord 1, ∑ d : QWord 1,
       (if c=b ∧ d=a then (1:ℂ) else 0)*X b d) = X c a := by
@@ -53,13 +53,13 @@ theorem whChannel_one (X : Matrix (QWord 1) (QWord 1) ℂ) :
         apply Finset.sum_congr rfl
         intro b _
         by_cases h : c=b
-        · simp only [h,true_and,if_true,ite_mul,one_mul,zero_mul]
+        · simp only [h,true_and,ite_true,ite_mul,one_mul,zero_mul]
           rw [Finset.sum_ite_eq']
           simp
         · simp [h]
       _ = _ := by rw [Finset.sum_ite_eq]; simp
   rw [h₁,h₂]
-  by_cases h : a=c <;> simp [h] <;> ring
+  by_cases h : a=c <;> simp [h]
 
 /-- The unnormalized channel quadratic form is exactly the product
 tester of the unnormalized Choi matrix, including input conjugation. -/

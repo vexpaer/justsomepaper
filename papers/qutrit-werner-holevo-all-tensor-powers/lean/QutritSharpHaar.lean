@@ -72,12 +72,15 @@ theorem adjTest_third_contractions (H : R8Matrix) :
     (∫ U : U3,adjTest H U^3 ∂u3Haar)=cubeContraction H traceD+cubeContraction H traceF := by
   rw [adjTest_third_moment]
   unfold cubeContraction cubeLift
-  simp only [dotProduct,Matrix.mulVec,Matrix.kronecker_apply,Finset.mul_sum,
-    ← Finset.sum_add_distrib]
+  simp only [dotProduct,Matrix.mulVec,Finset.mul_sum,← Finset.sum_add_distrib]
   apply Finset.sum_congr rfl
   intro p _
   apply Finset.sum_congr rfl
   intro q _
+  rcases p with ⟨p1,p2,p3⟩
+  rcases q with ⟨q1,q2,q3⟩
+  dsimp only
+  simp only [Matrix.kroneckerMap_apply]
   ring
 
 theorem cubeLift_traceD (O : R8Matrix) (hO : Oᵀ*O=1) (hO' : O*Oᵀ=1) (p : AdjTriple) :

@@ -1,0 +1,51 @@
+=== G2-01 (neon6) Round 10: Pure-Integer 4-Block / 5-Block / R9-Closure Suite ===
+Dependencies: Python standard library only (zero numpy/scipy, zero floating point)
+
+[Part A] Exact integer Möbius verification of baseline EKPS P_7
+  PASS: P_7 verified EXACT: (q,s)=(7,3), c_top=1, |P_7^-1(1)|=65/128
+
+[Part B] 4-block asymmetric partitions (S_{n1} x ... x S_{n4})]
+  4blk(5, 1, 1, 1)   ( 8,3) r=2.667 = 8/3: INFEAS | vars= 47 cons=28 | nodes=   581 | time=0.023s
+  4blk(4, 2, 1, 1)   ( 8,3) r=2.667 = 8/3: INFEAS | vars= 59 cons=36 | nodes=  6639 | time=0.348s
+  4blk(3, 3, 1, 1)   ( 8,3) r=2.667 = 8/3: INFEAS | vars= 63 cons=39 | nodes= 30809 | time=2.080s
+  4blk(3, 2, 2, 1)   ( 8,3) r=2.667 = 8/3: LIMIT  | vars= 71 cons=44 | nodes= 80001 | time=7.694s
+  4blk(2, 2, 2, 2)   ( 8,3) r=2.667 = 8/3: LIMIT  | vars= 80 cons=50 | nodes= 80001 | time=10.601s
+  4blk(6, 1, 1, 1)   ( 9,3) r=3.000 > 8/3: INFEAS | vars= 55 cons=36 | nodes=   553 | time=0.112s
+  4blk(5, 2, 1, 1)   ( 9,3) r=3.000 > 8/3: INFEAS | vars= 71 cons=48 | nodes=  5169 | time=0.693s
+  4blk(4, 3, 1, 1)   ( 9,3) r=3.000 > 8/3: INFEAS | vars= 79 cons=55 | nodes=  7665 | time=1.120s
+  4blk(4, 2, 2, 1)   ( 9,3) r=3.000 > 8/3: INFEAS | vars= 89 cons=62 | nodes= 24303 | time=2.981s
+  4blk(3, 3, 2, 1)   ( 9,3) r=3.000 > 8/3: INFEAS | vars= 95 cons=67 | nodes= 38575 | time=7.870s
+  4blk(3, 2, 2, 2)   ( 9,3) r=3.000 > 8/3: LIMIT  | vars=107 cons=76 | nodes= 80001 | time=21.081s
+  4blk(7, 1, 1, 1)   (10,3) r=3.333 > 8/3: INFEAS | vars= 63 cons=44 | nodes=   553 | time=0.053s
+  4blk(6, 2, 1, 1)   (10,3) r=3.333 > 8/3: INFEAS | vars= 83 cons=60 | nodes=  5165 | time=0.573s
+  4blk(8, 1, 1, 1)   (11,4) r=2.750 > 8/3: INFEAS | vars= 71 cons=44 | nodes=   559 | time=0.071s
+  4blk(7, 2, 1, 1)   (11,4) r=2.750 > 8/3: INFEAS | vars= 95 cons=60 | nodes=  9161 | time=1.079s
+  4blk(9, 1, 1, 1)   (12,4) r=3.000 > 8/3: INFEAS | vars= 79 cons=52 | nodes=   559 | time=0.074s
+  4blk(10, 1, 1, 1)  (13,4) r=3.250 > 8/3: INFEAS | vars= 87 cons=60 | nodes=   565 | time=0.089s
+  4blk(11, 1, 1, 1)  (14,5) r=2.800 > 8/3: INFEAS | vars= 95 cons=60 | nodes=   569 | time=0.109s
+
+[Part C] 5-block asymmetric partitions (S_{n1} x ... x S_{n5})]
+  5blk(5, 1, 1, 1, 1) ( 9,3) r=3.000 > 8/3: LIMIT  | vars= 95 cons=64 | nodes= 80001 | time=6.073s
+  5blk(6, 1, 1, 1, 1) (10,3) r=3.333 > 8/3: LIMIT  | vars=111 cons=80 | nodes= 80001 | time=8.655s
+  5blk(7, 1, 1, 1, 1) (11,4) r=2.750 > 8/3: LIMIT  | vars=127 cons=80 | nodes= 80001 | time=12.725s
+  5blk(8, 1, 1, 1, 1) (12,4) r=3.000 > 8/3: LIMIT  | vars=143 cons=96 | nodes= 80001 | time=19.240s
+  5blk(4, 2, 1, 1, 1) ( 9,3) r=3.000 > 8/3: LIMIT  | vars=119 cons=83 | nodes= 80001 | time=10.433s
+
+[Part D] Previously LIMITed Round 9 classes]
+  Sk(3,1,2)          ( 8,3) r=2.667 = 8/3: INFEAS | vars= 59 cons=37 | nodes= 70127 | time=5.792s
+  Sk(2,2,2)          ( 8,3) r=2.667 = 8/3: INFEAS | vars= 62 cons=39 | nodes= 60295 | time=5.448s
+  3blk(7,3,1)        (11,4) r=2.750 > 8/3: INFEAS | vars= 63 cons=40 | nodes=   541 | time=0.049s
+  3blk(7,2,2)        (11,4) r=2.750 > 8/3: INFEAS | vars= 71 cons=45 | nodes=  1041 | time=0.101s
+  3blk(6,4,1)        (11,4) r=2.750 > 8/3: INFEAS | vars= 69 cons=45 | nodes=  1425 | time=0.147s
+  3blk(6,3,2)        (11,4) r=2.750 > 8/3: INFEAS | vars= 83 cons=54 | nodes=  4631 | time=0.527s
+  3blk(5,4,2)        (11,4) r=2.750 > 8/3: INFEAS | vars= 89 cons=59 | nodes=  4855 | time=0.859s
+
+=== SUMMARY ===
+Baseline witness verified: 1 (EKPS P_7, q=7, s=3, c_top=1)
+Total NEW EXACT_INFEAS classes certified: 22 (17 with q/s > 8/3, 5 with q/s = 8/3)
+  Part B (4-block): 15/18 certified
+  Part C (5-block): 0/5 certified
+  Part D (R9 closures): 7/7 certified
+Total exact integer B&B tree nodes (certified classes): 274340
+Total runtime: 126.731s
+ALL ASSERTIONS PASSED WITH ZERO FLOATING POINT.

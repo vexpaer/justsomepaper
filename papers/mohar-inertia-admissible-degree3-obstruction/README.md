@@ -49,3 +49,8 @@ Incoming R5 held (q≤47 for s=6 weaker than q≤36; finite use of earlier asymp
 [Manuscript](three-block-obstructions/paper.pdf) · [TeX](three-block-obstructions/paper.tex) · [Scope and priority](three-block-obstructions/PRIORITY.md) · [Verification](three-block-obstructions/).
 
 Twenty-six exact UNSAT classes, 20 beyond R8; deleting variables at one extends ≤3 blocks to s=3,q≤8 and s=4,q≤10. 90,891 nodes and 999,976 implications; no exponent improvement. A/70 retained. No Lean verification or general-conjecture claim.
+
+
+## Exact four-block obstructions (R10) — December 27, 2026
+
+[PDF](four-block-obstructions/paper.pdf) · [TeX](four-block-obstructions/paper.tex) · [Scope and verification](four-block-obstructions/). A/70 retained. 22 additional exact finite UNSAT classes, 15 four-block and 7 previous unresolved classes; 274,340 exact search nodes plus 1,070 independently reconstructed rows. Eight further LIMIT cases not certified. No exponent or general problem resolution; no Lean.

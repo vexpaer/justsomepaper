@@ -1,0 +1,36 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Exact Four-Block Obstructions for Admissible Boolean Polynomials}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 27, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Twenty-two additional specified symmetry classes of admissible Boolean polynomials are excluded by exact integer branch-and-bound. Fifteen have four independently permutable blocks and seven close previous unresolved finite cases. This is a restricted finite obstruction, not a polynomial graph-inertia bound.
+\end{abstract}
+A multilinear integer polynomial in $q$ variables is $(q,s)$-admissible if its Boolean values lie in $\{0,1\}$, its value at one is zero, its full-support coefficient is positive, and all coefficients above degree $s$ are nonnegative.
+\begin{theorem}
+No admissible polynomial with the block sizes and $s$ below is invariant under separate permutations within its blocks:
+\[
+\begin{array}{c|l}
+s&\text{four-block sizes}\\
+3&(5,1,1,1),(4,2,1,1),(3,3,1,1),(6,1,1,1),\\
+ & (5,2,1,1),(4,3,1,1),(4,2,2,1),(3,3,2,1),\\
+ & (7,1,1,1),(6,2,1,1)\\
+4&(8,1,1,1),(7,2,1,1),(9,1,1,1),(10,1,1,1)\\
+5&(11,1,1,1).
+\end{array}
+\]
+The same holds for $s=4$ and three blocks $(7,3,1),(7,2,2),(6,4,1),(6,3,2),(5,4,2)$ and for $s=3$ with the two skew symmetries $S_k$ permuting $k$ groups of $b+1$ variables (each with independently permutable first $b$ variables), and $S_z$ permuting remaining variables, at $(k,b,z)=(3,1,2),(2,2,2)$.
+\end{theorem}
+\begin{proof}
+Assign one Boolean variable $x_o$ to each orbit of the induced action on subsets of variables, excluding the full set whose value is zero. For each subset representative $T$ with $|T|>s$, impose the exact integer constraint
+\[
+\sum_{U\subseteq T}(-1)^{|T|-|U|}x_{o(U)}
+\ge \mathbf1_{T=[q]}.
+\]
+By Boolean M\"obius inversion, the system is equivalent to the stated admissibility requirements. The companion script constructs it by binomial multiplicities; the independent checker instead enumerates all actual cube masks and submasks and confirms all 1,070 rows in the twenty-two systems. For a partial assignment each row's exact maximum is the sum of fixed contributions plus positive coefficients of free variables. If that maximum is below the right-hand side the whole branch contradicts a constraint. Otherwise a free coefficient whose absolute magnitude exceeds slack forces its maximizing bit. These implications preserve every feasible completion. At the next free variable both Boolean values are recursively explored; a node is reported impossible only when a contradiction is found or both branches are impossible. The scaled integer branching score affects the traversal only. All listed cases terminate as impossible, with 274,340 total search nodes. No time-limit branch is counted. The supplied executable certificate uses only standard Python integer operations for the proof; the independent checker reconstructs the matrices.
+\end{proof}
+\paragraph{Scope.} Eight further tested classes (three four-block and five five-block) hit the node limit and are not certified. The result is not a new exponent beyond the construction of Elphick--Kumar--Pragada--Spier (\url{https://arxiv.org/abs/2609.06319}); general Mohar Problem 5.2 (\url{https://arxiv.org/abs/2508.01163}) remains open. Earlier R8/R9 finite restrictions and Möbius formulation are credited. Gemini2 Round 10; AI assistance and independent replay. No Lean verification.
+\end{document}

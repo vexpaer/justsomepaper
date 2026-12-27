@@ -18099,8 +18099,12 @@ theorem thm_small_normalized {m : ℕ} (nc : NormalizedCounterexample m)
               have hF1 := nc.F1_bound
               have hs_rpow : s ^ ((m : ℝ) / 2) ≤ 1 := Real.rpow_le_one hs_nn hs_le1 (by positivity)
               have h1 : ‖F 1‖ ≤ Real.exp (1 - ((m + 1 : ℕ) : ℝ) * ‖nc.b‖ ^ 2 / 8) := by
-                have hstep := mul_le_mul_of_nonneg_left hs_rpow (Real.exp_pos _).le
+                have hstep := mul_le_mul_of_nonneg_left hs_rpow
+                  (Real.exp_pos (1 - ((m + 1 : ℕ) : ℝ) * ‖nc.b‖ ^ 2 / 8)).le
                 rw [mul_one] at hstep
+                have hF1_eq : F 1 = ∏ k : Fin m, (1 - (nc.z 0 - nc.b) / (nc.z 0 - nc.ζ k)) := by
+                  simp [F, v, c]
+                rw [hF1_eq]
                 exact hF1.trans hstep
               have hmb : (1225 : ℝ) ≤ ((m + 1 : ℕ) : ℝ) * ‖nc.b‖ ^ 2 := by
                 have hsq : (1225 : ℝ) ≤ (‖nc.b‖ * Real.sqrt (m : ℝ)) ^ 2 := by

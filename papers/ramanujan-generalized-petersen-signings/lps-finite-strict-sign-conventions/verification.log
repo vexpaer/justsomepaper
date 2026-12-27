@@ -1,0 +1,7 @@
+(13,17): 2448 vertices, degree 36: signed norm^2 < 51 < 52 PASS
+(17,13): 1092 vertices, degree 22: signed norm^2 < 63 < 68 PASS
+(29,13): 1092 vertices, degree 20: signed norm^2 < 114 < 116 PASS
+(53,17): 2448 vertices, degree 36: signed norm^2 < 199 < 212 PASS
+(13,17): positive-scalar signing Rayleigh witness k=5, numerator=395773770729822840, denominator=7419362850153608: > 52 PASS
+(13,29): positive-scalar signing Rayleigh witness k=12, numerator=163486886449064284413814406886783575211362, denominator=3131270200879674908351754798234400586308: > 52 PASS
+All finite certificates passed (integer arithmetic only).

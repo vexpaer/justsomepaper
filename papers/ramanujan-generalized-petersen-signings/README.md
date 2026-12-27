@@ -79,3 +79,8 @@ K(8,3) explicit norm<5<6, 56 exact positive Bareiss minors, 2352 classification 
 ## Three sparse Hermitian Ramanujan signings (R23+) — December 27, 2026
 
 [PDF](sparse-hermitian-finite-signings/paper.pdf) · [TeX](sparse-hermitian-finite-signings/paper.tex) · [Scope and verification](sparse-hermitian-finite-signings/). Exact norm-squared upper bounds <17,73,162 for sparse NU(3,q) at q=3,5,7 (Ramanujan limits 20,76,164), n=63,525,2107; independent graph and integer congruence certificates. Dense weighing matrix classical; no infinite-family result. E/88 retained, no Lean.
+
+
+## lps finite strict sign conventions — December 27, 2026
+
+[PDF](lps-finite-strict-sign-conventions/paper.pdf) · [TeX](lps-finite-strict-sign-conventions/paper.tex) · [Verification and scope](lps-finite-strict-sign-conventions/). Four exact finite LPS strict signings (p,q)=(13,17),(17,13),(29,13),(53,17) with norm² <51,63,114,199, against 52,68,116,212; two exact Rayleigh counterexamples for positive-a0 convention. Existing nonstrict infinite LPS covers credited; purported R24 infinite central-character argument HOLD. E/88 retained, no Lean.

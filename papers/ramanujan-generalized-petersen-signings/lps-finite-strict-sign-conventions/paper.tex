@@ -1,0 +1,52 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,hyperref}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={Exact finite spectral certificates for two quaternionic sign conventions}}
+\title{Exact finite spectral certificates for two quaternionic sign conventions}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 27, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For four classical LPS graphs we give integer annihilating-polynomial certificates for strict two-sided Ramanujan signings. Two of the sign choices obtained by positive-real-part normalization instead violate the Ramanujan bound, also by exact integer certificates. These are finite graph results, not an infinite-family theorem or a solution of the general Ramanujan signing problem.
+\end{abstract}
+\section{Signed graphs}
+Let $p,q$ be distinct primes congruent to $1$ modulo $4$, with $p$ a quadratic residue modulo $q$ and $q>2\sqrt p$. Choose the least positive residues $i,r$ such that $i^2=-1$ and $r^2=p$ in $\mathbb F_q$. For each $(a,b,c,d)\in\mathbb Z^4$ of squared norm $p$ with $a$ odd and $b,c,d$ even, take exactly one of the two opposite vectors by either $a\equiv1\pmod4$ (the mod-four choice), or $a>0$ (the positive choice). Form
+\[
+g=r^{-1}\begin{pmatrix}
+ a+ib&c+id\\-c+id&a-ib
+\end{pmatrix}\in\mathrm{SL}_2(\mathbb F_q).
+\]
+The projective generators are independent of that choice. Their classical LPS graph has vertex set $\mathrm{PSL}_2(\mathbb F_q)$ and degree $p+1$ \cite{lps}. For each coset choose the lexicographically smaller of the two opposite matrices (entries are represented by residues $0,\ldots,q-1$). Give the edge from representative $u$ to representative $v$ sign $\epsilon$ when $ug=\epsilon v$. For all cases below the attached verifier explicitly checks the degree, absence of loops, distinct neighbours and symmetry. Inversion sends a quaternion to its conjugate divided by its norm, so the chosen lifts are themselves inverse closed. Changing the representative of a vertex switches its incident signs and leaves the spectrum invariant.
+
+\section{Integer certificate}
+Write $S$ for the signed adjacency. It acts on the odd functions $f(-u)=-f(u)$ on $\mathrm{SL}_2(\mathbb F_q)$, identified with values on the chosen projective representatives. It is the restriction of right convolution; therefore it commutes with left translations. Set $B=S^2$ and let $e$ be the coordinate vector at the identity coset. If an integer polynomial $P$ satisfies $P(B)e=0$, then translating this equality by every group element gives $P(B)=0$: these translates of $e$ are all the signed coordinate vectors, so span the space. Since $B$ is real symmetric positive semidefinite, each eigenvalue lies among the nonnegative real roots of $P$. If every coefficient of $P(t+x)$ is strictly positive, there is no root at or above $t$, and consequently $\|S\|^2<t$.
+
+The data file \texttt{certificates.json} contains the integer polynomials; the accompanying standard-library script performs Horner evaluation of $P(B)e$ exactly, and verifies every coefficient of each translated polynomial by binomial expansion. The certificates are:
+\[
+\begin{array}{c|r|r|r|r}
+(p,q)&|V|&\deg P&t&4p\\\hline
+(13,17)&2448&36&51&52\\
+(17,13)&1092&22&63&68\\
+(29,13)&1092&20&114&116\\
+(53,17)&2448&36&199&212
+\end{array}
+\]
+Thus each mod-four signing obeys the strict two-sided Ramanujan inequality $\|S\|<2\sqrt p$. This is a finite certificate for all eigenvalues of the signed adjacency, not a floating-point spectral estimate.
+
+\section{Positive normalization is not interchangeable}
+For the positive choice at $(p,q)=(13,17)$ and $(13,29)$, let $v=B^k e$. The verifier checks $\|Sv\|_2^2>52\|v\|_2^2$, with $k=5$ and $k=12$ respectively. In the first case the numerator and denominator are $395773770729822840$ and $7419362850153608$; in the second they are
+$163486886449064284413814406886783575211362$ and
+$3131270200879674908351754798234400586308$.
+The Rayleigh principle proves $\|S\|^2>52$ in each case. In particular the two sign conventions for $(13,17)$ cannot even be switching equivalent: their squared spectral norms lie on opposite sides of $52$. The result concerns these precise sign choices, not nonexistence of other signings of the same graph.
+
+\section{Scope and attribution}
+The unsigned LPS graph, arithmetic construction and its spectral result are classical. Recent Hilbert modular form constructions give other arithmetic binary lifts \cite{hilbert}. We isolate only the explicit finite certified signs, plus the separating witnesses above. The proposed general mod-four lift bound would require a precise identification of the odd part of the lifted graph adjacency with the spherical Hecke operator in a suitable automorphic quotient. Merely specifying locally compatible signs of central characters does not establish that identification; we make no claim about it here. Nor do these computations settle the Bilu--Linial question for arbitrary non-bipartite Ramanujan base graphs. No separate Lean formalization is claimed.
+
+AI-assisted mathematical investigation: Gemini Round 24 supplied the mod-four and positive choices and numerical targets; independent integer-polynomial and Rayleigh certificates establish the assertions and add the case $(53,17)$.
+
+\begin{thebibliography}{9}
+\bibitem{lps} A. Lubotzky, R. Phillips, and P. Sarnak. Ramanujan graphs. \emph{Combinatorica} 8 (1988), 261--277.
+\bibitem{hilbert} \emph{Strongly explicit Ramanujan 2-lift towers via Hilbert modular forms} (2026), \url{https://math.ucla.edu/~pak/papers/Ramanujan_Hilbert_Towers-arXiv.pdf}.
+\end{thebibliography}
+\paragraph{Repository precedence.} Earlier repository supplements \href{https://github.com/vexpaer/justsomepaper/tree/475a0149ab7b339e04034fd2371424aa1f2eca3d/papers/ramanujan-generalized-petersen-signings/lps-spin-signings}{R6 and R7} already state non-strict Ramanujan bounds for explicit scalar-normalized LPS covers. No new infinite-family or non-strict priority is claimed here; the new work is exact finite strict-norm certificates and exact failures of a different normalization.
+\end{document}

@@ -80,3 +80,8 @@ Eight new rank-ten exact masks (68 comparisons) and two redundant controls (12),
 ## Rank-twelve ternary-layer divisibility (R20+) — December 27, 2026
 
 [PDF](rank-twelve-third-ternary-layer/paper.pdf) · [TeX](rank-twelve-third-ternary-layer/paper.tex) · [Scope and verification](rank-twelve-third-ternary-layer/). ω(Q)=12, v3=3 ⇒25|Q,13|Q and (49|Q or121|Q), all finite remaining heights; original rank11 R20 redundant and omitted. Two independent 16/16 exact DP replays. No global period record or Lean; A/74 retained.
+
+
+## rank thirteen fourth ternary layer — December 27, 2026
+
+[PDF](rank-thirteen-fourth-ternary-layer/paper.pdf) · [TeX](rank-thirteen-fourth-ternary-layer/paper.tex) · [Verification and scope](rank-thirteen-fourth-ternary-layer/). Rank 13 v3=3 now forces 25,11,13 and 49 or17; rank12 v3=4 forces 13 and 49 or17 unconditionally, rank13 v3=4 forces 11, with additional v5=1 constraints. Dual exact DP/enumeration 88/88 and identical logs. No global lower-bound record or full conjecture; A/74 retained, no Lean.

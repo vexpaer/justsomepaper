@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Non-surjectivity of density-supercritical joint ellipse orbit averages}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 27, 2026}
+\hypersetup{pdfauthor={Ximing Wang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every fixed tuple of distinct caustic orders $q_j\geq3$, write $e_j=q_j$ for odd $q_j$ and $e_j=q_j/2$ for even $q_j$. If $\sum_j e_j^{-1}>1$, then the joint unweighted normal-angle orbit-average map from $L^2$ to the product of its invariant-function ranges is not surjective on any sufficiently near-circular ellipse. Unlike estimates for the norm of a hypothetical right inverse as the eccentricity vanishes, this is a fixed-ellipse obstruction: exponentially small adjoint test sums obstruct surjectivity for each sufficiently small positive eccentricity.
+\end{abstract}
+
+\section{Setting and conclusion}
+Let $E_\kappa$ have squared semiaxes $1\pm\kappa$; use normal angle $\sigma\in\mathbb R/2\pi\mathbb Z$ and normalized Lebesgue measure. For a fixed order $q\geq3$, the invariant normalized density and angle are
+\[
+\rho_q(\sigma)=
+\frac{[(1+\kappa\cos2\sigma)(1-v_q(\kappa)\kappa\cos2\sigma)]^{-1/2}}{\left\langle[(1+\kappa\cos2\sigma)(1-v_q(\kappa)\kappa\cos2\sigma)]^{-1/2}\right\rangle},
+\quad
+\Theta_q(\sigma)=\int_0^\sigma\rho_q(t)\,dt,
+\]
+where $v_q(\kappa)\to\tan^2(\pi/q)$ by the confocal parameter formula and near-circle regularity from the preceding fixed-pair manuscript \cite{pair}. The shift is conjugate by $\Theta_q$ to rotation by $2\pi/q$. Write $P_q$ for its unweighted orbit average and $Z_q=\operatorname{ran}P_q$ for the closed invariant-function subspace of $L^2$. The change of variable $t=\Theta_q(\sigma)$ makes the averaging orthogonal in the measure $\rho_q\,d\sigma/(2\pi)$. Consequently for $u\in Z_q$ and every $h\in L^2$,
+\begin{equation}
+ \langle P_q h,\rho_q u\rangle = \langle h,\rho_q u\rangle.
+ \label{eq:pair}
+\end{equation}
+These projections are bounded on unweighted $L^2$ since $\rho_q$ is bounded above and below by positive constants.
+
+\begin{theorem}
+Fix distinct $q_1,\ldots,q_N\geq3$. Set $e_j=q_j/\gcd(2,q_j)$ and suppose
+\[
+\delta=\sum_{j=1}^N\frac{1}{e_j}-1>0.
+\]
+There exists $\kappa_*>0$, depending on the tuple, such that for every fixed $0<\kappa<\kappa_*$,
+\[
+P=(P_{q_j})_{j=1}^N:L^2\longrightarrow\prod_{j=1}^N Z_{q_j}
+\]
+is not surjective.
+\end{theorem}
+
+\begin{proof}
+Choose $a=(\log2)/2$ and $\epsilon=\delta/2$. For all sufficiently small $\kappa$ the factors in the displayed density formula are uniformly close to one throughout $|\operatorname{Im}\sigma|\le a$. Indeed $|\cos2\sigma|\le\cosh(2a)=5/4$; the finitely many $v_q$ are bounded. Their principal inverse square roots are holomorphic on a neighborhood of this fixed strip, and the normalizing constant converges to one. Thus, by further reducing $\kappa_*$, throughout the strip
+\[
+ |\rho_q-1|\le\min(\epsilon,1/2),\qquad |\rho_q|\le2.
+\]
+The analytic primitive is well-defined on the strip, and $\Theta_q(\sigma+\pi)=\Theta_q(\sigma)+\pi$ because the density is $\pi$-periodic and normalized. It is odd since the density is even. For real $x$ and $|y|\le a$, vertical integration gives
+\[
+ |\operatorname{Im}\Theta_q(x+iy)|\le(1+\epsilon)|y|.
+\]
+The estimates are independent of frequency and of $\kappa$ in the interval in question.
+
+Set $L=\operatorname{lcm}(e_1,\ldots,e_N)$. For any positive integer $K$ put $M=LK$, and use the set of columns
+\[
+\mathcal B_K=\{(j,k):1\le j\le N,\; k\in e_j\mathbb Z_{\ge0},\; k\le M\}.
+\]
+Its cardinality is $d=(1+\delta)M+N$. Each $\cos(2k\Theta_{q_j})$ belongs to $Z_{q_j}$; the functions $\rho_{q_j}\cos(2k\Theta_{q_j})$ are also real, even and $\pi$-periodic.
+
+Choose real coefficients $c_{j,k}$ such that $\sum c_{j,k}^2=1$ and the sum
+\[
+u_j=\sum_{(j,k)\in\mathcal B_K}c_{j,k}\cos(2k\Theta_{q_j}),\qquad
+R=\sum_j\rho_{q_j}u_j
+\]
+has Fourier coefficients at frequencies $2s$, $s=0,\ldots,d-2$, equal to zero. These are $d-1$ real homogeneous equations on $d$ real variables, because $R$ is even; a nonzero solution exists at every fixed $\kappa$ and can be normalized. There is no reliance on a limiting determinant.
+
+On each strip boundary, $|\cos(2k\Theta_{q_j})|\le\exp(2k(1+\epsilon)a)$; Cauchy--Schwarz bounds the coefficient $\ell^1$ norm by $\sqrt d$. Thus $|R|\le2\sqrt d\,2^{(1+\epsilon)M}$. Shift the Fourier integral for $\widehat R(2s)$ to $\operatorname{Im}\sigma=-a$ for $s\ge0$. The vertical sides cancel by periodicity, giving
+\[
+ |\widehat R(2s)|\le 2\sqrt d\,2^{(1+\epsilon)M-s}.
+\]
+Odd harmonics vanish identically and the negative even coefficients equal their positive counterparts. Normalized Parseval and the geometric tail then imply
+\begin{align*}
+ \|R\|_2^2
+ &\le 8d\sum_{s=d-1}^\infty2^{2(1+\epsilon)M-2s}\\
+ &= \frac{32d}{3}\,2^{-\delta M-2(N-1)}\xrightarrow[K\to\infty]{}0.
+\end{align*}
+This is a fixed-$\kappa$ limit; the constants do not deteriorate with $K$.
+
+On the other hand, exact orthogonality of cosines after change of variable gives
+\[
+ \sum_j\langle u_j,\rho_{q_j}u_j\rangle
+ = \sum_j\left(c_{j,0}^2+\tfrac12\sum_{k>0}c_{j,k}^2\right)\ge\tfrac12,
+ \qquad \sum_j\|u_j\|_2^2\le2
+\]
+(the latter follows from $\rho_q\ge1/2$ on the real line).
+If $P$ were surjective, boundedness and the Hilbert-space orthogonal complement of its kernel would supply a bounded linear right inverse $J$. Taking $h=J(u_1,\ldots,u_N)$ and applying \eqref{eq:pair} termwise would give
+\[
+\frac12\le\langle h,R\rangle\le \sqrt2\,\|J\|\,\|R\|_2\to0,
+\]
+a contradiction. Hence no such surjectivity is possible.
+\end{proof}
+
+\paragraph{Examples and scope.}
+For $(3,4,6)$ and $(3,4,5)$, the density excesses are respectively $1/6$ and $1/30$. More generally the exact enumeration of triples of orders between 3 and 12 gives seven supercritical triples, checked by the accompanying integer/rational script. This result is compatible with the previous pair theorem because the largest distinct pair density is $1/2+1/3<1$ (among orders $\ge3$). No claim is made for critical or subcritical tuples, density of the range, closedness of the range, nonlinear persistence of caustics, or PC-6259 itself. The argument treats the unweighted joint map; it does not identify it with an arbitrary weighted shape derivative.
+
+\paragraph{Relation to earlier work.}
+The classical confocal geometry and billiard angle are not new; see \cite{bialy,pair}. The near-ellipse Birkhoff rigidity work \cite{avk} concerns rational integrability and is not a theorem of surjectivity of these unweighted finite families. The immediately preceding supplement \cite{three} proved finite-order lower bounds for a hypothetical right inverse. Gemini2 G2-04 Round 8 proposed a density count with a super-polynomial lower bound as $\kappa\to0$. The fixed-strip argument above replaces the shrinking annulus and frequency-dependent weights, obtains a uniform exponential-in-$K$ estimate at fixed $\kappa$, and strengthens the conclusion to actual failure of surjectivity. No separate Lean proof is asserted. AI assistance was used in discovery and independent proof reconstruction.
+
+\begin{thebibliography}{9}
+\bibitem{bialy} M. Bialy, Mather $\beta$-Function for Ellipses and Rigidity, Entropy 24 (2022), 1600, \href{https://doi.org/10.3390/e24111600}{doi:10.3390/e24111600}.
+\bibitem{avk} A. Avila, V. De Simoi and V. Kaloshin, An integrable deformation of an ellipse of small eccentricity is an ellipse, Ann. of Math. 184 (2016), 527--558, \href{https://annals.math.princeton.edu/wp-content/uploads/annals-v184-n2-p05-p.pdf}{paper}.
+\bibitem{pair} X. Wang, All distinct fixed-order pairs of near-circular ellipse orbit averages, 2026, \href{https://github.com/vexpaer/justsomepaper/tree/3665e11172d8b00ea9e4da6ab75eb1dec382b7d9/papers/ellipse-orbit-average-joint-surjectivity/all-fixed-order-pairs}{fixed manuscript}.
+\bibitem{three} X. Wang, Higher harmonic obstructions to three simultaneous ellipse orbit averages, 2026, \href{https://github.com/vexpaer/justsomepaper/tree/617b17aa5536af79711a37363045e19f5e7bf000/papers/ellipse-orbit-average-joint-surjectivity/three-order-higher-harmonic-obstructions}{fixed manuscript}.
+\end{thebibliography}
+\end{document}

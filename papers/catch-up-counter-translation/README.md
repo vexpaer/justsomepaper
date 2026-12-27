@@ -73,3 +73,8 @@ Repaired exact draw proof for u1≥3,u2≥u1+2,u3≥2u2+1,u4≥u3+2, arbitrary u
 ## Unified five-counter draw and expanded four-pair defense (v37) — December 27, 2026
 
 [PDF](unified-st-four-pair-defense/paper.pdf) · [TeX](unified-st-four-pair-defense/paper.tex) · [Scope and verification](unified-st-four-pair-defense/). Unified ST five-counter exact draw and expanded four-pair upper bound, repaired mandatory stops and equality branch. 940 whole-turn checks, 156 boundaries, 896 four-pair checks. No general lower bound or original conjecture; A/71 retained, no Lean.
+
+
+## expanded four pair draws — December 27, 2026
+
+[PDF](expanded-four-pair-draws/paper.pdf) · [TeX](expanded-four-pair-draws/paper.tex) · [Verification and scope](expanded-four-pair-draws/). Exact expanded four-pair draw equality for first gap≥3 under the v37 intermediate-band hypotheses; first gap=2 additionally under 2u3>3u1+3 and u3,u4≠2u1+4. Five-counter defense derived with equality stops; 4,101 cross-checks and sharp counterexample. A/71 retained; original interval conjecture still open; no Lean.

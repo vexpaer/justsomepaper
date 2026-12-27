@@ -1,0 +1,50 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.76in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Five-Counter Defense at Deficit Two Above the Singleton and Expanded Four-Pair Draws in Catch-Up}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 27, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We prove the reverse inequality for the recently established intermediate-band four-pair defense when the first gap is at least three, and extend it to a subregion with the first gap exactly two. The proof uses a five-counter defense at deficit two above the singleton, including a new almost-all-large-gap boundary at the first gap two. All equality stops are included. The original Catch-Up conjecture is not resolved.
+\end{abstract}
+Write $V(S,d)$ for the optimal final margin of the current mover, with remaining counters $S$ and deficit $d\ge0$; a turn takes at least one counter and stops at the first catch-up including equality, or exhaustion. At catch-up the surplus becomes the next mover's deficit. Let $P(t)=\{t,t+1\}$. A singleton has value $t-d$; a pair has value $1-d$ at $1\le d\le t$. If the total remaining is at most $d$, the value is that total minus $d$. We use the established three-pair deficit-one upper bound \cite{v33} and the unified ST result \cite{v37}. The latter says $V(\{x\}\cup P(a)\cup P(b),x)=0$ for $a\ge x+2$ and $b\ge\max(a+2,2x-1)$, $x\ge1$.
+\begin{lemma}
+If $x\ge1$ and $t\ge x+3$, then
+\[
+V(\{x,t,t+1\},x+3)\le0.
+\]
+For $t\ge x+2$ the analogous inequality at deficit $x+1$ holds.
+\end{lemma}
+\begin{proof}
+At deficit $x+j$ ($j=1,3$), taking $x$ leaves the same mover at deficit $j$ on $P(t)$, whose value is $1-j\le0$. Opening $t$ or $t+1$ reaches catch-up since $t\ge x+j$. The opponent can answer with the other endpoint: the remaining singleton $x$ then has deficit $x+j+1$ or $x+j-1$, respectively. These replies are legal including the equality opening $t=x+3$.
+\end{proof}
+\begin{theorem}[Five-counter defense R, with boundary extension]
+Suppose $x\ge1$, $a\ge x+2$, $b\ge a+2$. Then
+\[
+ V(\{x\}\cup P(a)\cup P(b),x+2)\le0
+\]
+if either (i) $a\ge x+3$, or (ii) $a=x+2$, $2b>3x+3$ and $b\ne2x+4$.
+\end{theorem}
+\begin{proof}
+Opening $x$ leaves deficit two on two pairs. The same mover must then take a member of one pair, to which the opponent responds with its mate, leaving the last pair at deficit one or three and value at most zero. All lower endpoints are at least $x+2\ge3$, so equality at deficit three causes no exception. An upper endpoint opening $t+1$ is answered by $t$, leaving deficit $x+1$ on the singleton and other pair; apply the lemma. A lower endpoint opening $t$ is answered by $t+1$, leaving deficit $x+3$. This proves (i), by the lemma. In (ii) the reply to the opening $a=x+2$ is still legal (equality stops the first turn), and the remaining pair is $P(b)$, so the lemma applies. Only opening $b$ remains.
+Set $a=x+2$. If $b>2a$, the opponent's deficit is $b-a>a$. Take $a$ and then $b+1$; the first is strictly short and the second strictly catches up, leaving $\{x,a+1\}$ at deficit $2a+1$. Its total $2a-1$ is smaller than the deficit. If $b<2a$, the opponent can take $a$ alone, transferring deficit $d=2a-b$ to $\{x,a+1,b+1\}$. Here $1\le d\le x$ by $b\ge a+2$. If the next mover takes $x$ or $a+1$, reply with $b+1$, leaving the singleton $a+1$ at deficit $x+5$ or $x$ at deficit $x+2$, respectively. The remaining opening $b+1$ transfers deficit $b+1-d=2b-2x-3$. This is strictly larger than $x$ by $2b>3x+3$, and at most $x+a+1=2x+3$ by $b\le2a-1$. Thus the opponent legally takes $x$ followed by $a+1$, exhausting the game with nonnegative surplus, including final equality. The excluded case $b=2a$ is essential for this lemma's boundary: for instance $V(\{1,3,4,6,7\},3)=2$ (exact evaluation).
+\end{proof}
+\begin{theorem}[Four-pair equality]
+Let $B=\bigcup_{i=1}^4P(u_i)$ with $u_1=x\ge1$, $u_2\ge x+2$,
+$u_3\ge\max(u_2+2,2x-1)$ and $u_4\ge\max(u_3+2,2u_2-1)$.
+Assume either $u_2\ge x+3$, or $u_2=x+2$, $2u_3>3x+3$ and $u_3,u_4\ne2x+4$. Then $V(B,0)=0$.
+\end{theorem}
+\begin{proof}
+The upper bound follows from \cite{v37}. For the reverse, take $x+1$. If the opponent takes $x$, the same opponent faces three pairs at deficit one, and \cite{v33} bounds its margin by zero. If the opponent takes $u_i+1$ ($i>1$), reply with $u_i$, leaving the opponent at deficit $x$ with the singleton $x$ and other two pairs. ST applies by the stated gaps. If the opponent takes $u_i$, reply with $u_i+1$, leaving the same type of residual at deficit $x+2$. Theorem 1 applies: in the first regime every residual lower endpoint is at least $x+3$; in the boundary regime, either $u_2$ was consumed or the remaining larger lower endpoint satisfies the new boundary condition. Each single reply reaches catch-up, so these strategies cover all possible opponent turns. Hence the opening secures a nonnegative margin.
+\end{proof}
+\section*{Scope and verification}
+The private Gemini2 v38 draft proposed (i) and the first four-pair regime. The present proof handles compulsory equality stops (especially $t=x+3$) and adds regime (ii), including first-gap-two four-pair draws. For example $(6,8,11,15)$ is covered by the new extension; it is outside the earlier separated and tight-endpoint criteria. Independent integer tests use the exact compulsory-turn game and cross-check the single-counter recursion. They support but do not replace the all-parameter strategy proofs. Cowgill endpoint results, the original 2015 paper (\url{https://www.nealen.net/papers/catch-up-a-game-in-which-the-lead-alternates-2015.pdf}), Cairn C-154 long-shift results and external LTS PR \#373874 on the whole-turn framework are acknowledged. No general even-total conjecture, exhaustive priority claim, or Lean completion is asserted. AI-assisted derivation and verification.
+\begin{thebibliography}{9}\small
+\bibitem{v33} X. Wang, Low-Deficit Bounds for Two and Three Unit Pairs in Catch-Up, December 2026. \url{https://github.com/vexpaer/justsomepaper/commit/cb797e43aeff6b486ae7c6c09dc0c0efe523c1c5}.
+\bibitem{v37} X. Wang, A Unified Five-Counter Draw and Four-Pair Defense in Catch-Up, December 2026. \url{https://github.com/vexpaer/justsomepaper/commit/617b17aa5536af79711a37363045e19f5e7bf000}.
+\end{thebibliography}
+\end{document}

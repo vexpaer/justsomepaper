@@ -37,3 +37,8 @@ Any fixed N≥2 distinct reciprocal caustics q_i≥3, necessary inverse norm Ω(
 ## Higher harmonic three-order obstructions (N3 R7) — December 27, 2026
 
 [PDF](three-order-higher-harmonic-obstructions/paper.pdf) · [TeX](three-order-higher-harmonic-obstructions/paper.tex) · [Scope and verification](three-order-higher-harmonic-obstructions/). Necessary inverse norms Ω(κ^-9) for (3,4,6), Ω(κ^-8) for (3,4,5); exact scaled determinants and repaired holomorphic Fourier tail, existential constants. No surjectivity, nonlinear persistence or general N claim. E/75 retained; no Lean.
+
+
+## density supercritical nonsurjectivity — December 27, 2026
+
+[PDF](density-supercritical-nonsurjectivity/paper.pdf) · [TeX](density-supercritical-nonsurjectivity/paper.tex) · [Verification and scope](density-supercritical-nonsurjectivity/). Actual fixed-ellipse nonsurjectivity for every fixed tuple with sum 1/(q/gcd(2,q))>1 at all sufficiently small positive κ. Fixed complex strip gives exponential adjoint cancellation as frequency cutoff tends to infinity; 8,668 integer/rational count checks. Not a nonlinear Birkhoff solution, no density/closed-range claim or Lean. E/78 (19/19/12/16/6/6).

@@ -102,3 +102,8 @@ December 26 reassessment: Gemini1 R290 independently repaired local kernel scope
 ## Centered prime-order multiphase capacity (R297–301) — December 27, 2026
 
 Centered prime-order kernel, exact covariance/Gauss reduction and cyclotomic torus bounds; p=3 nonprincipal and principal cases distinguished, no universal cyclicity. Five frozen verifiers, 28,680 exact coefficient checks and 7,020 independent modes. E/89 retained. [Evidence](prime-order-multiphase-capacity/). No Lean; no O admission or general conjecture resolution.
+
+
+## December 27 — diagonal clifford kernel obstruction
+
+All non-scalar diagonal Cliffords (including affine quadratic phases, even and composite local factors) excluded on any local SIC-overlap eigenspace unless (A,Q)=(3,1), exact qutrit exception; monomial projective stabilizer injects into permutation quotient outside this exception. 282,326 nonconstant periodic phases, 7,095,290 fibres, 10,727 primitive local polynomial checks; prior order-two/unipotent and qutrit subcases credited. E/89 retained; no Lean. [Proof](diagonal-clifford-kernel-obstruction/paper.tex) · [Evidence](diagonal-clifford-kernel-obstruction/).

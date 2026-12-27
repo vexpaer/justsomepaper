@@ -30,3 +30,8 @@ December 26 supplementary fixed-map assessment: **provisional A/74 retained**. R
 ## Simultaneous N-group right-inverse lower bound — December 27, 2026
 
 Any fixed N≥2 distinct reciprocal caustics q_i≥3, necessary inverse norm Ω(κ^{−(N−1)}) if inverse exists; triple (3,4,6) >4/(3κ²), κ≤.001. Conditional, no N≥3 surjectivity. Local A/68, parent E/75 retained. [Evidence](simultaneous-ngroup-lower-bound/). No Lean; no O admission or general conjecture resolution.
+
+
+## December 27 — density supercritical nonsurjectivity
+
+Actual fixed-ellipse nonsurjectivity for every fixed tuple with sum 1/(q/gcd(2,q))>1 at all sufficiently small positive κ. Fixed complex strip gives exponential adjoint cancellation as frequency cutoff tends to infinity; 8,668 integer/rational count checks. Not a nonlinear Birkhoff solution, no density/closed-range claim or Lean. E/78 (19/19/12/16/6/6). [Proof](density-supercritical-nonsurjectivity/paper.tex) · [Evidence](density-supercritical-nonsurjectivity/).

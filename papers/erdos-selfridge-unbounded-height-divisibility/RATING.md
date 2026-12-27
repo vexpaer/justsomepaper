@@ -50,3 +50,8 @@ December 26 reassessment: Gemini2 R16 independently extended to all five masks, 
 ## Rank-ten ternary layers (R18) — December 27, 2026
 
 Eight new rank-ten exact masks (68 comparisons) and two redundant controls (12), all finite v5≥2; v3=3 forces 17·19 and 11² or 13², additional constraints at v3=4,5. A/74 retained. [Evidence](rank-ten-ternary-layers/). No Lean; no O admission or general conjecture resolution.
+
+
+## December 27 — rank thirteen fourth ternary layer
+
+Rank 13 v3=3 now forces 25,11,13 and 49 or17; rank12 v3=4 forces 13 and 49 or17 unconditionally, rank13 v3=4 forces 11, with additional v5=1 constraints. Dual exact DP/enumeration 88/88 and identical logs. No global lower-bound record or full conjecture; A/74 retained, no Lean. [Proof](rank-thirteen-fourth-ternary-layer/paper.tex) · [Evidence](rank-thirteen-fourth-ternary-layer/).

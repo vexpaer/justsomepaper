@@ -46,3 +46,8 @@ Twenty-six exact UNSAT classes, 20 beyond R8; deleting variables at one extends 
 ## December 27 — sharp symmetric obstruction (R11+)
 
 **Provisional E/76** (19 difficulty, 21 originality, 12 importance, 14 reach, 5 history, 5 methodology). The independently reconstructed endpoint-sign variation separator closes the entire fully symmetric Boolean admissible-polynomial subclass: q/s≤2, sharp universally. Unbounded q and s, no finite enumeration hypothesis; 65,256 exact admissible-vector checks. Originality and reach rise for the all-parameter completion, importance for excluding the entire symmetric route beyond the published 8/3 witness. General nonsymmetric/graph problem remains open; no O or Lean. [Proof](sharp-universal-symmetric-obstruction/paper.pdf) · [Scope and evidence](sharp-universal-symmetric-obstruction/).
+
+
+## December 27 — asymmetric parity deficit
+
+Weighted local parity-deficit inequality for every (s+2)-face, top coefficient bound floor(s(2^s−1)/(s+1)), stronger asymmetric sensitivity. All 62 admissible q4,s2 tables in 8 orbits; q5 exclusion credited to Eriksson. 32,768 exhaustive truth tables, 1,488 permutation applications, 298 glue partials. E/76 retained; no graph exponent or Lean. [Proof](asymmetric-parity-deficit/paper.tex) · [Evidence](asymmetric-parity-deficit/).

@@ -52,3 +52,8 @@ December 26 reassessment: Gemini2 v33 independently extended: arbitrary separate
 ## Four unit pairs with separated gaps (v35) — December 27, 2026
 
 Repaired exact draw proof for u1≥3,u2≥u1+2,u3≥2u2+1,u4≥u3+2, arbitrary unbounded gaps; opening u1+1 nonloss. 560 games plus 560 openings. A/71 retained. [Evidence](four-unit-pair-separated-gap/). No Lean; no O admission or general conjecture resolution.
+
+
+## December 27 — expanded four pair draws
+
+Exact expanded four-pair draw equality for first gap≥3 under the v37 intermediate-band hypotheses; first gap=2 additionally under 2u3>3u1+3 and u3,u4≠2u1+4. Five-counter defense derived with equality stops; 4,101 cross-checks and sharp counterexample. A/71 retained; original interval conjecture still open; no Lean. [Proof](expanded-four-pair-draws/paper.tex) · [Evidence](expanded-four-pair-draws/).

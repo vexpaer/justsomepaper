@@ -107,3 +107,8 @@ December 26 reassessment: Gemini1 R416 independently repaired the invalid global
 ## Residue-adaptive staircase rounding (R425–426) — December 27, 2026
 
 Arbitrary deletion degree d in direct bipartite clusters: p,q≥floor(10d/3)+1, τ≥4 threshold 3d+1, τ=2 exact quadratic cutoff; 519,213 arithmetic checks, output-sensitive construction. E/89 retained. [Evidence](residue-adaptive-staircase-rounding/). No Lean; no O admission or general conjecture resolution.
+
+
+## December 27 — matching deleted tree exact packing
+
+Equal p≥4 bipartite-tree clusters with arbitrary matching deletion per block: exact min-dicut/pairwise disjoint dijoin count p−1 if a leaf block has deletions, p otherwise. Alternating defect palettes yield explicit polynomial packing, genuinely non-source-sink-connected classes with induced C6. 399 trees and 163,903 actual dicuts. Arbitrary unequal weights and general Woodall open; E/89 retained, no Lean. [Proof](matching-deleted-tree-exact-packing/paper.tex) · [Evidence](matching-deleted-tree-exact-packing/).

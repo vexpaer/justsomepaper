@@ -1,0 +1,1 @@
+PASS 200000 sequential rows, 199983 distinct nonzero rows, 1530060 positive coefficients; 1000 random up to 150 bits

@@ -54,3 +54,7 @@ Twenty-six exact UNSAT classes, 20 beyond R8; deleting variables at one extends 
 ## Exact four-block obstructions (R10) — December 27, 2026
 
 [PDF](four-block-obstructions/paper.pdf) · [TeX](four-block-obstructions/paper.tex) · [Scope and verification](four-block-obstructions/). A/70 retained. 22 additional exact finite UNSAT classes, 15 four-block and 7 previous unresolved classes; 274,340 exact search nodes plus 1,070 independently reconstructed rows. Eight further LIMIT cases not certified. No exponent or general problem resolution; no Lean.
+
+## Sharp universal symmetric obstruction (R11+) — December 27, 2026
+
+[PDF](sharp-universal-symmetric-obstruction/paper.pdf) · [TeX](sharp-universal-symmetric-obstruction/paper.tex) · [Scope and verification](sharp-universal-symmetric-obstruction/). All symmetric Boolean (q,s)-admissible polynomials satisfy s≥ceil(q/2), hence q/s≤2, sharp universally. Endpoint-sign variation and falling-factorial separator; 65,256 exact admissible vectors verified. Completely closes the fully symmetric Boolean subclass, not general graph inertia. E/76 provisional; no Lean.

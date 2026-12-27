@@ -1,0 +1,90 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title{Ramified Fourier and order-six eigenspace capacity bounds for cyclic Weyl--Heisenberg SICs}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 27, 2026}
+\hypersetup{pdfauthor={Ximing Wang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Under the explicit local tensor-eigenspace hypothesis in coprime dimensions $d=AQ$, we derive necessary lower bounds on $A/Q$ for the centered Fourier (order four) and centered parity--Zauner (order six) operators. For even $A$, Fourier support splits into disjoint or nested checkerboard strata, with certified bounds exceeding $4$ or $6$ and asymptotic lower bounds exceeding $4.5712$ or $8.6055$ respectively. For order six, all four residue regimes modulo six admit explicit quartic upper moments giving capacity greater than $5$ beyond a stated threshold. These are scoped necessary conditions, not a proof of SIC existence, classification of Clifford stabilizers, or the general odd-order cyclicity conjecture.
+\end{abstract}
+AI-assisted research and verification. This supplement is not formalized in Lean.
+
+\section{Capacity and conventions}
+Write $\omega=e^{2\pi i/A}$ and $\tau=-e^{i\pi/A}$ for even $A$, and $\tau=\omega^{2^{-1}\bmod A}$ for odd $A$. Let $D_{a,b}=\tau^{ab}X^aZ^b$ with $X|r\rangle=|r+1\rangle$, $Z|r\rangle=\omega^r|r\rangle$. For a projection $P$ of rank $R$ supporting the reduced SIC state on the first factor, assume the coprime CRT tensor identification and the usual flat nonzero displacement magnitudes $1/\sqrt{AQ+1}$. Then expanding $P=A^{-1}\sum c_wD_w$, $c_w=\Tr(PD_w^\dagger)$, gives
+\[
+ (A-R)\sqrt{AQ+1}\le \sum_{w\ne0}|c_w|,\quad
+ \frac A Q>\left(\frac{A(A-R)}{\sum_{w\ne0}|c_w|}\right)^2.
+\]
+This is the familiar projection-capacity argument, not claimed new. The centered local operator is an explicit hypothesis, not a consequence of global order.
+
+\section{Even Fourier strata}
+Let $U_F$ have entries $A^{-1/2}\omega^{rs}$ and $J=U_F^2$ be parity. For even $A$, $H=A/2$, $\epsilon=H\bmod2$, the trace of $U_FD_w^\dagger$ is
+\[
+ A^{-1/2}\tau^{ab}\sum_r\omega^{r^2-r(a+b)}.
+\]
+Pairing $r,r+H$ removes all but $\Lambda=\{a+b\equiv\epsilon\pmod2\}$; on $\Lambda$, shifting by $(a+b-\epsilon)/2$ gives $c_0\tau^{-(a^2+b^2-\epsilon)/2}$ with $|c_0|=\sqrt2$ by shift-squaring. Also $\Tr(JD_w^\dagger)=2$ on $\Lambda_{00}=2\mathbb Z_A^2$, zero elsewhere. This follows from $2r=a\bmod A$ and the two terms differing by $(-1)^b$.
+For even Fourier frequencies, the normalised sum over $\Lambda$ of $\omega^{-m(a^2+b^2-\epsilon)/2}$ has modulus at most $2m/A$: parametrise $(a,b)=(-u+2t+\epsilon,u)$, $u\bmod A,t\bmod H$. The linearised kernel conditions reduce by the unimodular matrix $\left(\begin{smallmatrix}1&-1\\-1&2\end{smallmatrix}\right)$ to $m\Delta u=m\Delta t=0\bmod H$. Kernel size is $2\gcd(m,H)^2$. For $4\mid A$ the even-even and odd-odd strata have normalised bounds respectively $2m/A$ for the ordinary phase and $4m/A$ for the doubled phase: in each coordinate their shift kernels have sizes $\gcd(m,H)$ and $\gcd(2m,H)$.
+
+Write $C(\theta)=a_0+\sum a_m\cos(2m\theta)>|\cos\theta|$, $B(\theta)=b_0+\sum b_m\cos(m\theta)>|1+\sqrt2\cos\theta|$. Let $S_a=\sum m|a_m|$, $S_b=\sum m|b_m|$, $s=141422/100000>\sqrt2$. The supplied rational certificates verify both inequalities by explicit square-autocorrelation subtraction with strictly positive residual coefficient margin; for $B$ the $10^{-5}$ slack covers replacement of $\sqrt2$ by its lower rational bracket $141421/100000$. The same bound after a phase shift controls the negative constant.
+For an eigenprojection of $U_F$, rank bounds are $R\le (A+2)/4$ for $A\equiv2\pmod4$ and $R<(A+5)/4$ for $4\mid A$. In the former case the strata are disjoint: nonidentity projector trace magnitudes are $1/2$ on $\Lambda_{00}$, $\sqrt2|\cos\theta|/2$ on $\Lambda$. In the latter case they are nested: $\sqrt2|\cos\theta|/2$ on the odd-odd stratum and $|\pm1+\sqrt2\cos\theta|/2$ on the even-even stratum. Averaging gives the following certified necessary bounds:
+\[
+ \frac A Q>
+ \begin{cases}
+ \left(\dfrac{(3A-2)/4}{A/8+s(a_0 A+2S_a)/4}\right)^2,&A\equiv2\bmod4,\\[6pt]
+ \left(\dfrac{(3A-5)/4}{(b_0 A+2S_b+s(a_0 A+4S_a))/8}\right)^2,&4\mid A .
+ \end{cases}
+\]
+The degree-eight cosine certificate gives $>4$ for $A\ge38$, $A\equiv2\bmod4$; cosine8+shift8 gives $>6$ for $4\mid A$, $A\ge36$; cosine16+shift16 gives $>8$ for $4\mid A$, $A\ge200$. The stronger degree24 combinations have respective asymptotic bound limits $>4.571248$ and $>8.605583$. These limits refer to the explicit necessary bound, not attainment by any SIC.
+
+\section{Centered order six}
+Take $U_Z$ with matrix entries proportional to $\tau^{r^2+2rs}/\sqrt A$ and normalise its scalar so $U_Z^3=I$; $U_Z$ commutes with $J$ and $U_6=JU_Z$. Its displacement trace exponent is $-r^2+2r(a-b)+ab$, giving a constant times $\tau^{q(w)}$, $q(a,b)=a^2-ab+b^2$, of magnitude $1$. The Zauner exponent $3r^2-2r(a+b)+ab$ gives constant times $\tau^{-3^{-1}q(w)}$ when $3\nmid A$; when $3\mid A$ it has support $L=\{a+b=0\bmod3\}$ and phase $\tau^{-q(w)/3}$ with trace magnitude $\sqrt3$. These follow by translating the summation index and squaring the resulting Gauss sum. Thus on its active support the two cosine phases satisfy the stated $3:1$ relation up to a fixed phase. For even $A$, outside $\Lambda_{00}$ the parity coefficient vanishes, so squaring and taking fourth powers only uses even harmonics. On $\Lambda_{00}$ the phase exponent is a multiple of four; every used average is a well-defined character sum even modulo $2A$. The rank $R$ of the local order-six eigenprojection satisfies $A-R\ge(5A-\ell)/6$, with $\ell=5,6,7,8$ in the four regimes below; weak inequality is required for the first two regimes. The projector coefficient at $w\ne0$, multiplied by six, is a real $f=s_0+2c\cos\theta+2\cos(-3\theta+\alpha)$ on the Zauner support, $s_0=0,\pm1,\pm2$, $c=1$ or $\sqrt3$. Off support only parity and order-six cosine remain.
+
+Here are explicit normalised Gauss-sum bounds used in the moment calculation. For $3\nmid A$, the Eisenstein form has Hessian determinant three, a unit. On $\Lambda_{00}$ rescale $(a,b)=(2x,2y)$ to modulus $H$. When $3\mid A$, parametrising $L$ by $(a,b)=(3x-y,y)$, $x\bmod A/3,y\bmod A$, gives $q/3=3x^2-3xy+y^2$. Its bilinear kernel for frequency $k$ reduces to $k(2\Delta x-\Delta y)=0\bmod A/3$, $k(-3\Delta x+2\Delta y)=0\bmod A$. The integer map has determinant one and an inverse preserving the mixed periods, giving kernel size $\gcd(k,A/3)\gcd(k,A)\le k^2$. Therefore the restricted mean modulus is at most $\sqrt3 |k|/A$ when the character uses order $A$; for even harmonics use $k/2$. On the even-even intersection use modulus $H$ instead. Inclusion--exclusion for the complement strata, using $\sqrt3<7/4$, now yields the error constants in the table (in the non-Zauner complement use the order-six phase). For the $6\mid A$ even-even non-Zauner piece the average of $|2s\!+\!2\cos\theta_1|$, $s=\pm1$, is at most $2+21/A$. For the piece outside both supports the doubled harmonics of $\theta_1$ have mean modulus at most $14m/A$, using four inclusion--exclusion terms each bounded by $\sqrt3m/A$ before dividing by the half-size fraction. These statements bound the absolute errors, uniformly in scalar phase.
+
+For $t=|f|\le M$, $0<t_0<M$, the identity
+\[
+(M-t)(t-t_0)^2(t+M+2t_0)\ge0
+\]
+gives $t\le c_0+c_1t^2-c_2t^4$, where
+\[
+ c_0=\frac{Mt_0(M+2t_0)}{2(M+t_0)^2},\ 
+ c_1=\frac{M^2+2Mt_0+3t_0^2}{2t_0(M+t_0)^2},\ 
+ c_2=\frac1{2t_0(M+t_0)^2}.
+\]
+For each stratum the moment expansion, with $|s_0|=s$ and $c$ given, has exact constant term $m_2=s^2+2c^2+2$, fourth-moment lower bound $m_4$ as listed ($c=0$ uses the single cosine directly). The weighted absolute nonconstant coefficients $E_2,E_4$ bound the errors by $C E_j/A$, with square and fourth powers respecting even-frequency restrictions.
+\begin{center}\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+stratum&$M$&$t_0$&$m_2$&$m_4$&$E_2$&$E_4$&$C$\\\midrule
+odd coprime&5&1.9&5&53&56&2000&1\\
+even coprime on 00&6&2.3&8&140&72&3760&2\\
+even coprime off 00&4&1.7&4&28&40&912&4/3\\
+odd ramified on L&6.5&2.7&9&139&85&5090&7/4\\
+odd ramified off L&3&1.2&3&19&8&104&21/4\\
+even ramified on both&7.5&2.9&12&298&104&8392&7/2\\
+even ramified on L only&5.5&2.6&8&90&66&2808&7/3\\
+\bottomrule
+\end{tabular}
+\end{center}
+Blend the bounds $c_0+c_1m_2-c_2m_4+(c_1E_2+c_2E_4)C/A$ by their exact stratum fractions. Odd coprime uses one stratum, even coprime $1/4,3/4$, odd ramified $1/3,2/3$, and even ramified $1/12,2/12,3/12,6/12$ (both, parity only, Zauner only, neither). For the parity-only piece use $2+21/A$ and for neither use the degree16 cosine certificate $2a_0+28S_a/A$. The exact rational $(I,E)$ thereby obtained satisfies $\frac1{A^2}\sum_{w\ne0}|f(w)|\le I+E/A$, allowing the nonnegative upper estimator on the artificially included zero index with the trigonometric expression omitting the identity term. In particular this yields $A/Q>((5A-\ell)/(IA+E))^2$ when $5A>\ell$:
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+$A$ modulo 6&Threshold $>5$&Threshold $>6$&Limit of bound\\\midrule
+1,5&$223,227$&--&$>5.667078$\\
+2,4&$266,268$&--&$>5.742273$\\
+3&183&999&$>6.258356$\\
+0&144&402&$>6.683593$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two entries for split residues are the actual first eligible integers in the two classes; the ratio increases with $A$ since $5E+\ell I>0$. Exact fraction values, 17,297 cyclotomic trace checks, independently recomputed Laurent moments and all positive rational square certificates are in \texttt{verification.txt} and \texttt{verify.py}. The original certificate constants are preserved in two standalone reference scripts.
+
+\section*{Prior work and limitations}
+Classical Weyl operators, symplectic/metaplectic trace formulae, CRT factorisation, and prior projection-rank and cosine arguments are background (Appleby, J. Math. Phys. 46, 052107, 2005; Kopp and Lagarias, \emph{SIC-POVMs and real quadratic orders}). The parent repository already proves the general rank/support bound and the odd-modulus finite-group and earlier cyclic bounds. The new scoped contributions here are the explicit even Fourier strata and their $L^1$ certificates, and the centered order-six combined phase calculation and moments in the ramified regimes. The odd coprime order-six bound is weaker than the earlier locally primitive R304 estimate and is included only for consistency. The December 26 competitor PC-90950 issue \#9452 is now accepted/AI-checked (not expert verified) for a different odd-order cyclicity statement, including $3\mid A$ and $A/Q\le7.2$ for $A\ge1024$. Thus the order-six thresholds in the divisible-by-three regimes are \emph{not} asserted to improve that cyclicity result or the prior stronger order-three capacity bound. Centered order-six is an even-order hypothesis; it does not establish odd-order cyclicity or global sharpness. No priority is claimed for Gaussian trace completion itself; targeted prior-art search did not identify identical even Fourier or centered order-six $L^1$ bounds, not an exhaustive priority guarantee.
+\end{document}

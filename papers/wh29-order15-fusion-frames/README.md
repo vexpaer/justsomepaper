@@ -168,3 +168,7 @@ Centered prime-order kernel, exact covariance/Gauss reduction and cyclotomic tor
 ## Finite-group projection rank and even-order capacity (R303–304) — December 27, 2026
 
 [PDF](finite-group-rank-even-order-capacity/paper.pdf) · [TeX](finite-group-rank-even-order-capacity/paper.tex) · [Scope and verification](finite-group-rank-even-order-capacity/). E/89 retained. Coprime local fixed-point-free group rank/support restrictions; centered unipotent endpoint credited. Locally primitive even C4/C6/C8, certified limiting thresholds 4.290791, 6.579237, 9.188866 and C4 exact limiting threshold 4.364545; not general odd cyclicity, no Lean. The precise local trace hypothesis and phase normalization are explicit; prior #9452 AI-checked credited. Two exact verifier replays PASS.
+
+## Ramified Fourier and order-six capacity (R313–314) — December 27, 2026
+
+[PDF](ramified-fourier-order-six-capacity/paper.pdf) · [TeX](ramified-fourier-order-six-capacity/paper.tex) · [Scope and verification](ramified-fourier-order-six-capacity/). Scoped even centered Fourier checkerboard and combined C6 phase estimates, 17,297 exact cyclotomic identities and independent SOS/moment checks. Even C4 limiting necessary bounds >4.571248 / >8.605583; C6 ramified strata, no improvement of prior stronger coprime C6 or 3-divisible odd cyclicity. No Lean; E/89 retained.

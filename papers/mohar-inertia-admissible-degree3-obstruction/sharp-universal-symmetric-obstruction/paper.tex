@@ -1,0 +1,56 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{A sharp universal symmetric obstruction for admissible Boolean polynomials}
+\author{Ximing Wang\\South China University of Technology}
+\date{}
+\usepackage{hyperref}
+\hypersetup{pdfauthor={Ximing Wang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every symmetric Boolean $(q,s)$-admissible polynomial satisfies $q/s\le2$. The bound is sharp as a universal constant. This excludes the entire symmetric class from improving the $(32,12)$ witness in the general admissible-polynomial problem.
+\end{abstract}
+\begin{theorem}
+Let $g:\{0,\ldots,q\}\to\{0,1\}$, $q\ge2$, satisfy $g(q)=0$ and $c_q>0$, where $c_k=\Delta^k g(0)$. Define $s=\max\{k:c_k<0\}$. Then $s\ge\lceil q/2\rceil$.
+\end{theorem}
+\begin{proof}
+Put $a=q-1$ and $E'=\{u:0\le u\le q-2,\ g(u)\ne g(u+1)\}$.
+For $0\le u\le q-1$, set $\sigma_u=(-1)^u(g(u)-g(u+1))$.
+Pascal's identity gives
+\[
+c_k=(-1)^k\sum_{u=0}^{q-1}\sigma_u {k-1\choose u}\quad(1\le k\le q),
+\]
+with out-of-range binomial coefficients zero. Remove the endpoint $q-1$, defining $\widetilde c_k$ by the resulting sum. Then $\widetilde c_k=c_k$ for $1\le k<q$, and $\widetilde c_q=c_q+g(q-1)>0$. In particular $E'$ is nonempty.
+The negative coefficient index $s$ exists and lies between $1$ and $q-1$ since $0=g(q)=\sum_{k=0}^q{q\choose k}c_k$, $c_0\ge0$, and $c_q>0$.
+
+For $u\in E'$, put $t=a-u$ and assign weight $w_t=(-1)^q\sigma_u{a\choose u}$. The support positions $t$ are distinct positive integers. Write $(t)_j=t(t-1)\cdots(t-j+1)$, with $(t)_0=1$. The binomial ratio identity yields
+\[
+\sum_t w_t(t)_j=(-1)^j(a)_j\widetilde c_{q-j}\quad(0\le j\le a).
+\]
+Let $d$ be the number of sign changes of the weights ordered by increasing $t$, and put $\epsilon=1$ if the first weight is positive and $\epsilon=0$ otherwise. We show $q-s\le k:=d+\epsilon$.
+
+Form a monic polynomial $p$ by placing a root at the midpoint of each adjacent pair of support positions with opposite-sign weights, and, if $\epsilon=1$, adding a root at $1/2$. Its $k$ increasing roots $r_i$ satisfy $r_i\ge i-1$ because the support positions are distinct positive integers: midpoint roots start at $\ge3/2$ and differ successively by at least one. No root lies at a support position. At the first support position and hence at all support positions the product $w_tp(t)$ has strict sign $(-1)^{k+1}$. This also holds for the empty product when $k=0$.
+
+Expand $p(t)=\sum_{j=0}^k b_j(t)_j$. We claim $(-1)^{k-j}b_j\ge0$.
+Starting with the empty product, multiplication by the $i$th factor $t-r_i$ sends the coefficient at position $j$ to $b_{j-1}+(j-r_i)b_j$, because $t(t)_j=(t)_{j+1}+j(t)_j$. For $j\le i-1$, one has $j-r_i\le0$, and the top coefficient comes solely from $b_{i-1}$. Thus induction proves the claimed signs.
+
+Assume $k<q-s$. All $\widetilde c_{q-j}\ge0$ for $0\le j\le k$, so the moment identities imply
+\[
+(-1)^k\sum_t w_tp(t)
+=\sum_{j=0}^k (-1)^{k-j}b_j(a)_j\widetilde c_{q-j}\ge0.
+\]
+This contradicts the strict opposite sign of each summand on the left. Therefore $q-s\le d+\epsilon$.
+
+The nonzero binary transitions $g(u)-g(u+1)$ alternate in sign at successive internal endpoints. Consequently two consecutive internal endpoints $u<v$ give weights of opposite sign exactly when $v-u$ is even. Every sign change uses a gap of at least two within a total span at most $q-2$, whence $2d\le q-2$. It follows that $q-s\le d+\epsilon\le\lfloor q/2\rfloor$.
+\end{proof}
+\begin{corollary}
+Every symmetric multilinear Boolean $(q,s)$-admissible polynomial has $q/s\le2$. The constant 2 is sharp.
+\end{corollary}
+\begin{proof}
+Its values are given by $g(|x|)$ and its symmetric coefficients are the finite differences $c_k$. For equality take $q=2$, $g=(1,0,0)$, giving $c_1=-1$, $c_2=1$. An alternative equality example is $q=4$, support $\{1,2\}$, giving $s=2$, $c_4=2$.
+\end{proof}
+\paragraph{Scope.} This extends the endpoint-count obstruction $q-s\le |E'|$ to the universal symmetric bound, since $d+\epsilon\le |E'|$. It does not solve the general nonsymmetric admissible-polynomial or inertia problem. See Mohar, arXiv:2508.01163v3, Section 5, and Elphick--Kumar--Pragada--Spier, arXiv:2609.06319v1, Sections 3--4, for the motivating problems and the general $(32,12)$ witness.
+\paragraph{Disclosure.} AI assistance (Gemini and OpenAI dot) contributed to the derivation, independent proof repair and finite verification. No Lean formalization or global priority claim is made.
+\end{document}

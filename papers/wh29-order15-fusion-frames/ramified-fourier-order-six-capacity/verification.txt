@@ -1,0 +1,15 @@
+Exact cyclotomic trace identities 17297 PASS
+Independent Laurent moment and positive SOS replays PASS
+C6 A I= 189995/90459 E= 845080/30153 limit> 5.667078513365608 [(5, {1: 223, 5: 227})]
+C6 B I= 4057870731/1944778478 E= 324454782980/8751503151 limit> 5.7422734814455705 [(5, {2: 266, 4: 268})]
+C6 C I= 89523145/44791488 E= 126150095/3199392 limit> 6.258356916167454 [(5, {3: 183}), (6, {3: 999})]
+C6 D I= 2287443984499/1182729600000 E= 126132257072017/3215546100000 limit> 6.683593147835385 [(5, {0: 144}), (6, {0: 402})]
+C4 disjoint Cos_deg8 38
+C4 nested Cos_deg8 Shift_deg8 [36, 224]
+C4 nested Cos_deg8 Shift_deg16 [36, 216]
+C4 disjoint Cos_deg16 38
+C4 nested Cos_deg16 Shift_deg8 [36, 208]
+C4 nested Cos_deg16 Shift_deg16 [40, 200]
+C4 disjoint Cos_deg24 42
+C4 nested Cos_deg24 Shift_deg8 [40, 212]
+C4 nested Cos_deg24 Shift_deg16 [40, 204]

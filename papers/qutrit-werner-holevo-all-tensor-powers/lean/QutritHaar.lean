@@ -26,6 +26,7 @@ theorem integrable_real_finSum {κ : Type*} (s : Finset κ) (f : κ → G → �
     exact (hf k (Finset.mem_insert_self _ _)).add
       (ih (fun j hj => hf j (Finset.mem_insert_of_mem hj)))
 
+omit [Group G] [MeasurableMul G] [MeasurableInv G] [μ.IsMulLeftInvariant] in
 theorem integral_real_finSum {κ : Type*} (s : Finset κ) (f : κ → G → ℝ)
     (hf : ∀ k ∈ s, Integrable (f k) μ) :
     (∫ g, ∑ k ∈ s, f k g ∂μ) = ∑ k ∈ s, ∫ g, f k g ∂μ := by

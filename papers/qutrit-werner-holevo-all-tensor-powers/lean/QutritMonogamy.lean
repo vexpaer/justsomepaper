@@ -24,7 +24,7 @@ theorem matchCount_update_pos {k : ℕ} (s : Finset (Fin k))
   have h := Finset.single_le_sum (f := fun i : Fin k =>
     if Function.update b j a i=a then (1:ℝ) else 0)
     (fun i hi => by split <;> norm_num) hj
-  simp only [Function.update_self,if_true] at h
+  simp only [Function.update_self,ite_true] at h
   exact lt_of_lt_of_le (by norm_num) h
 
 theorem matchCount_fiber_sum {k : ℕ} (s : Finset (Fin k)) (j : Fin k)
@@ -38,7 +38,7 @@ theorem matchCount_fiber_sum {k : ℕ} (s : Finset (Fin k)) (j : Fin k)
     by_cases h : i=j
     · subst i
       norm_num
-    · simp [Function.update_of_ne h,h,eq_comm]
+    · simp [h,eq_comm]
   simp_rw [he]
   rw [Finset.sum_add_distrib]
   simp [hj]
@@ -169,7 +169,7 @@ theorem frob_trace_complex (X : Matrix ι κ ℂ) :
   apply Finset.sum_congr rfl
   intro j _
   rw [Complex.sq_norm]
-  simp [Complex.mul_re,Complex.star_def,Complex.normSq_apply] <;> ring
+  simp [Complex.mul_re,Complex.normSq_apply]
 
 end FilteredBell
 
@@ -227,14 +227,14 @@ theorem finite_testers_good_site {k : ℕ} {ι : Type*} [Fintype ι]
     obtain ⟨a,ha⟩ := h j
     have hb := Finset.single_le_sum (f := I j)
       (fun b _ => by dsimp [I]; split <;> norm_num) (Finset.mem_univ a)
-    have hI : I j a=1 := if_pos ha
+    have hI : I j a=1 := by simp [I, ha]
     rw [hI] at hb
     exact hb
   have hcol (a : ι) : e*(∑ j : Fin k, I j a) ≤ 2/3 := by
     let s := Finset.univ.filter (fun j : Fin k => 1/3+e < f j a)
     have hc : (∑ j : Fin k, I j a) = (s.card:ℝ) := by
       calc
-        _ = ∑ j ∈ s, (1:ℝ) := by simp [I,s,Finset.sum_filter]
+        _ = ∑ j ∈ s, (1:ℝ) := by simp [I,s]
         _ = _ := by simp
     have hlow : (s.card:ℝ)*(1/3+e) ≤ ∑ j ∈ s, f j a := by
       calc
@@ -277,7 +277,7 @@ theorem compact_testers_good_site {X : Type*} [MetricSpace X]
   have hrEq : (L+1)*r=e/2 := by
     dsimp [r]
     have h : L+1 ≠ 0 := by linarith
-    field_simp <;> ring
+    field_simp
   have hLr : L*r ≤ e/2 := by nlinarith [hr.le]
   let U : K → Set X := fun a => Metric.ball a.val r
   have hcover : K ⊆ ⋃ a : K, U a := by
@@ -319,7 +319,7 @@ theorem filtered_bell_norm_general {k : ℕ}
       _ = _ := by rw [hΨ,Matrix.mul_smul,Matrix.smul_mul,Matrix.mul_one]
   rw [← frob_trace_complex,hp,Matrix.trace_smul,smul_eq_mul,Complex.mul_re,
     Matrix.trace_mul_comm ψᴴ ψ,frob_trace_complex]
-  norm_num <;> ring
+  norm_num; ring
 
 noncomputable def siteVec {k : ℕ}
     (Ψ : Matrix (Fin 3) (QWord k) ℂ) (ψ : Matrix (Fin 3) (Fin 3) ℂ)
@@ -370,7 +370,7 @@ theorem testerMatrix_diff_bound (x y : QTester) :
       apply Finset.sum_le_sum
       intro b _
       exact pow_le_pow_left₀ (norm_nonneg _) (norm_le_pi_norm (x-y) (a,b)) 2
-    _ = _ := by simp <;> ring
+    _ = _ := by simp; ring
 
 theorem siteTester_lipschitz {k : ℕ}
     (Ψ : Matrix (Fin 3) (QWord k) ℂ)
@@ -457,7 +457,7 @@ theorem siteTester_density_eq {k : ℕ} (Ψ : Matrix (Fin 3) (QWord k) ℂ)
   apply Finset.sum_congr rfl
   intro b _
   rw [site_contraction_eq,Complex.sq_norm]
-  simp [Complex.star_def,Complex.normSq_conj]
+  simp [Complex.normSq_conj]
 
 theorem siteMap_norm {k : ℕ} (Ψ : Matrix (Fin 3) (QWord k) ℂ)
     (j : Fin k) :

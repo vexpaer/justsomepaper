@@ -16,13 +16,13 @@ def restWordEquiv {n : ℕ} (j : Fin (n+1)) : BellRest j ≃ QWord n where
     by_cases h : i=j
     · subst i
       simpa using a.property.symm
-    · simp only [dif_neg h]
+    · simp only [h, ↓reduceDIte]
       have he := congrArg Subtype.val ((finSuccAboveEquiv j).apply_symm_apply ⟨i,h⟩)
       change j.succAbove ((finSuccAboveEquiv j).symm ⟨i,h⟩)=i at he
       rw [he]
   right_inv a := by
     funext i
-    simp only [dif_neg (j.succAbove_ne i)]
+    simp only [j.succAbove_ne i, ↓reduceDIte]
     exact congrArg a ((finSuccAboveEquiv j).symm_apply_apply i)
 
 theorem restTensor_reindex {n : ℕ} (j : Fin (n+1)) (a b c : BellRest j) :

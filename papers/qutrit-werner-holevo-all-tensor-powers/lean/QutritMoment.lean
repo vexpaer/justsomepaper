@@ -54,7 +54,7 @@ theorem momTri_add2 (L : MomTensor) (x y y' z : MomVec) :
 
 theorem momTri_add3 (L : MomTensor) (x y z z' : MomVec) :
     momTri L x y (z+z')=momTri L x y z+momTri L x y z' := by
-  simp [momTri,add_mul,mul_add,Finset.sum_add_distrib]
+  simp [momTri,mul_add,Finset.sum_add_distrib]
 
 theorem momTri_add_tensor (L M : MomTensor) (x y z : MomVec) :
     momTri (fun i j k => L i j k+M i j k) x y z =
@@ -215,7 +215,7 @@ theorem signed_cubic_general
       change w i^2 ≤ d at hle
       rw [h] at hle
       nlinarith [sq_nonneg (w i)]
-    simp [momTri,hz,show (∑ i : Fin 8, w i^2)=0 from h]
+    simp [momTri,hz]
   · have hp : 0 < d := lt_of_le_of_ne hd (Ne.symm h)
     let r := Real.sqrt d
     let z : MomVec := fun i => w i/r
@@ -405,13 +405,13 @@ theorem sharp_cubic_from_marginals
   have hre : (4*Real.sqrt 8)*
       (2*mu^3+(3/40)*mu*delta+delta*Real.sqrt delta/Real.sqrt 120) =
       x^3+(3/10)*x*y^2+(4/Real.sqrt 15)*y^3 := by
-    rw [hy2,show y^3=delta*Real.sqrt delta by rw [pow_succ,hy2] <;> rfl,hsprod]
+    rw [hy2,show y^3=delta*Real.sqrt delta by rw [pow_succ,hy2],hsprod]
     dsimp [x]
     have h8cube : (Real.sqrt 8)^3=8*Real.sqrt 8 := by rw [pow_succ,hs8]
     rw [mul_pow,h8cube]
     have h8n : Real.sqrt 8 ≠ 0 := by positivity
     have h15n : Real.sqrt 15 ≠ 0 := by positivity
-    field_simp [h8n,h15n] <;> ring
+    field_simp [h8n,h15n]; ring
   apply (le_div_iff₀ (by positivity : 0<4*Real.sqrt 8)).2
   have h := mul_le_mul_of_nonneg_left hbound (by positivity : 0≤4*Real.sqrt 8)
   rw [hre] at h

@@ -13,7 +13,7 @@ theorem determinantTester_eq_tri (n : ℕ) (x y z : QWord n → ℂ) :
     determinantTester n x y z=determinantTri n (star x) (star y) z := by
   unfold determinantTester determinantTri
   simp only [Matrix.mulVec,dotProduct,Pi.star_apply,Matrix.conjTranspose_apply,
-    tensorMap,qProduct,star_sum,star_mul,star_star,star_intCast,Fintype.sum_prod_type,
+    tensorMap,qProduct,star_sum,star_mul,star_intCast,Fintype.sum_prod_type,
     Finset.sum_mul]
   rw [Finset.sum_comm]
   apply Finset.sum_congr rfl
@@ -319,15 +319,10 @@ theorem tensorGram_one : tensorGramKernel 1 = 1-qSwap := by
   simp only [tensorGramKernel,Fintype.prod_unique,oneCopyKernel,Matrix.sub_apply,
     Matrix.one_apply,qSwap,Prod.mk.injEq]
   rw [show (default:Fin 1)=0 by decide]
-  simp only [qword_one_eq,Int.cast_sub,Int.cast_one,Int.cast_zero]
+  simp only [qword_one_eq,Int.cast_sub]
   have hs : (c=b ∧ d=a) ↔ (a=d ∧ b=c) := by
     constructor <;> rintro ⟨h₁,h₂⟩ <;> exact ⟨h₂.symm,h₁.symm⟩
-  by_cases h₁ : a=c ∧ b=d <;> by_cases h₂ : a=d ∧ b=c <;>
-    by_cases h₃ : c=b ∧ d=a <;>
-    (first | simp only [if_pos h₁] | simp only [if_neg h₁]) <;>
-    (first | simp only [if_pos h₂] | simp only [if_neg h₂]) <;>
-    (first | simp only [if_pos h₃] | simp only [if_neg h₃]) <;>
-    norm_num <;> tauto
+  split_ifs <;> norm_num <;> tauto
 
 theorem one_copy_product_bound (x y : QWord 1 → ℂ)
     (hx : vecSq x=1) (hy : vecSq y=1) :
@@ -342,7 +337,7 @@ theorem determinantTri_basis_eval (n : ℕ) (a b c : QWord n) :
       (fun i => if i=b then 1 else 0)
       (fun i => if i=c then 1 else 0) = (eTensor a b c:ℂ) := by
   classical
-  simp [determinantTri,mul_ite,ite_mul]
+  simp [determinantTri,mul_ite]
 
 theorem tSq_one : tSq 1=1 := by
   apply le_antisymm

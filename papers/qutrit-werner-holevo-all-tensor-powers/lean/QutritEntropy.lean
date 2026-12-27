@@ -142,7 +142,10 @@ theorem P2_trace : Matrix.trace P2 = 6 := by
   have h1 : (∑ x : TwoQ, (1 : ℂ)) = 9 := by
     simp [TwoQ, Fintype.card_prod]
   have h2 : (∑ x : TwoQ, if x.1 = x.2 ∧ x.2 = x.1 then (1 : ℂ) else 0) = 3 := by
-    decide +revert
+    rw [Fintype.sum_prod_type]
+    simp only [Fin.sum_univ_three, Fin.isValue, true_and, and_true, false_and, and_false,
+      if_true, if_false]
+    norm_num
   have : (∑ x : TwoQ, (if x = x then (1 : ℂ) else 0)) = 9 := by simpa using h1
   rw [this, h2]
   norm_num
@@ -287,12 +290,6 @@ theorem twirlSum_mul_P2 (X : Matrix TwoQ TwoQ ℂ) :
     twirlSum X * P2 = (8 * Matrix.trace (P2 * X)) • P2 := by
   ext p q
   simp only [Matrix.mul_apply, twirlSum, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul]
-  have hP2_col : ∀ s : TwoQ, P2 s q = (if s = q then (1 : ℂ) else 0) -
-      (if s = (q.2, q.1) then 1 else 0) := by
-    intro ⟨s1, s2⟩
-    simp [P2, swapMat, Matrix.one_apply, Prod.ext_iff]
-  have hP2_sym : ∀ r : TwoQ,
-      (pairAction_sum : ℂ) = 0 := by exact rfl
   -- Direct expansion via `pairAction_conj_apply` and `signCharSum_eq`
   have hLHS :
       (∑ s : TwoQ, (∑ g : SignedPerm, (pairAction g * X * (pairAction g)ᴴ) p s) * P2 s q) =
@@ -452,8 +449,6 @@ theorem twirlSum_mul_P2 (X : Matrix TwoQ TwoQ ℂ) :
           have : ∀ (p1 p2 a b : Fin 3), p1 ≠ p2 → a ≠ b →
               ∃ σ : Equiv.Perm (Fin 3), σ p1 = a ∧ σ p2 = b := by
             intro p1 p2 a b hp' hab'
-            let p3 : Fin 3 := if p1 ≠ 0 ∧ p2 ≠ 0 then 0 else if p1 ≠ 1 ∧ p2 ≠ 1 then 1 else 2
-            let c : Fin 3 := if a ≠ 0 ∧ b ≠ 0 then 0 else if a ≠ 1 ∧ b ≠ 1 then 1 else 2
             refine ⟨Equiv.swap p1 a * Equiv.swap (Equiv.swap p1 a p2) b, ?_, ?_⟩
             all_goals
               revert p1 p2 a b hp' hab'
@@ -578,9 +573,8 @@ theorem e9_regularized_limit :
     intro n hn
     have hn_pos : (0 : ℝ) < n := by positivity
     rcases Nat.even_or_odd n with ⟨m, rfl⟩ | ⟨m, rfl⟩
-    · have he : n = 2 * m := by omega
-      have h2m : 2 * m = m + m := by omega
-      rw [← h2m, e9_finite_copy_even m]
+    · have h2m : m + m = 2 * m := by omega
+      rw [h2m, e9_finite_copy_even m]
       have hval : ((m : ℝ) * Real.logb 2 3) / ((2 * m : ℕ) : ℝ) = Real.logb 2 3 / 2 := by
         have hm0 : (m : ℝ) ≠ 0 := by
           have : m ≠ 0 := by omega

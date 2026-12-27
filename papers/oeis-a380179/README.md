@@ -40,3 +40,7 @@ The corresponding Left to Solve statement already has [merged proof PR #56709](h
 ## Fixed-weight aggregate recurrence and extremal rows (December 27, 2026)
 
 [Exact rational generating function, minimal recurrence and extremal rows](A380971-WEIGHT-AGGREGATES.md) · [verifier](VERIFY-A380971-WEIGHT-AGGREGATES.py) · [audit](A380971-WEIGHT-AGGREGATES-AUDIT.txt). All fixed binary weights and zero counts: sharp minimal recurrence order, leading asymptotic and componentwise extrema with unique extremizing binary words. Exact checks: 17,010 aggregate coefficients, 1,540 poles, 32,767 words and 1,982 adjacent swaps. Mathematical supplement only; no separate Lean or OEIS submission.
+
+## Mixed moments and limiting logarithmic row simplex (December 27, 2026)
+
+[All mixed-moment rational generating functions, exact dominant asymptotics and limiting uniform simplex](A380971-MIXED-MOMENTS.md) · [verifier](VERIFY-A380971-MIXED-MOMENTS.py) · [audit](A380971-MIXED-MOMENTS-AUDIT.txt). For fixed weight, every nonnegative mixed moment has rational generating function and an explicit dominant positive rational constant; the normalized logarithmic row converges to a uniform simplex with determinant-one coordinate transform. Exact checks of 6,275 coefficients, 32,767 complete words, 245,760 inequalities, 1,496 aggregate moments and six limiting coefficient comparisons. Not separately Lean-formalized or submitted to OEIS.

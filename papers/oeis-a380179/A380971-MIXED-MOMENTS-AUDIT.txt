@@ -1,0 +1,4 @@
+exact mixed moment coefficients against independent unshifted recurrence: 6275
+complete binary words: 32767 log-product inequalities: 245760 enumerated mixed moment sums: 1496
+PASS
+exact dominant constants: 692/27, 20; six limiting coefficient checks PASS.

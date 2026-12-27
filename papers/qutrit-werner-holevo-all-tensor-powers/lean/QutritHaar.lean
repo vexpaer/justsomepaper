@@ -46,6 +46,7 @@ noncomputable def haarAverage (ρ : G →* Matrix ι ι ℝ) : Matrix ι ι ℝ 
 def RepFixed (ρ : G →* Matrix ι ι ℝ) (v : ι → ℝ) : Prop :=
   ∀ g : G, ρ g *ᵥ v=v
 
+omit [MeasurableInv G] in
 /-- Haar averaging is fixed under left multiplication by the actual
 matrix representation, proved by entrywise integration. -/
 theorem haarAverage_left (ρ : G →* Matrix ι ι ℝ)
@@ -60,6 +61,7 @@ theorem haarAverage_left (ρ : G →* Matrix ι ι ℝ)
   simp only [← map_mul]
   exact integral_mul_left_eq_self (fun g => ρ g i j) h
 
+omit [MeasurableMul G] [MeasurableInv G] [μ.IsMulLeftInvariant] in
 theorem haarAverage_fixed (ρ : G →* Matrix ι ι ℝ)
     (hInt : ∀ i j, Integrable (fun g => ρ g i j) μ)
     (v : ι → ℝ) (hv : RepFixed ρ v) :
@@ -185,6 +187,7 @@ variable {G : Type*} [Group G] [MeasurableSpace G] [MeasurableMul G]
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 variable (μ : Measure G) [IsProbabilityMeasure μ] [Measure.IsMulLeftInvariant μ]
 
+omit [MeasurableMul G] [MeasurableInv G] [μ.IsMulLeftInvariant] in
 /-- Orthogonality of a representation makes fixed vectors fixed under
 transpose, so a left-invariant average already has the required
 projection coefficients without assuming inversion invariance of μ. -/

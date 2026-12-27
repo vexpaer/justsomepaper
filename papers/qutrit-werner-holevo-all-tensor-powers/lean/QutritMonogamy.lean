@@ -227,7 +227,7 @@ theorem finite_testers_good_site {k : ℕ} {ι : Type*} [Fintype ι]
     obtain ⟨a,ha⟩ := h j
     have hb := Finset.single_le_sum (f := I j)
       (fun b _ => by dsimp [I]; split <;> norm_num) (Finset.mem_univ a)
-    have hI : I j a=1 := by simp [I, ha]
+    have hI : I j a=1 := by simp only [I, ha, ↓reduceIte]
     rw [hI] at hb
     exact hb
   have hcol (a : ι) : e*(∑ j : Fin k, I j a) ≤ 2/3 := by

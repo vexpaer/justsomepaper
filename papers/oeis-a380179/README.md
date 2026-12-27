@@ -36,3 +36,7 @@ The corresponding Left to Solve statement already has [merged proof PR #56709](h
 ## Exact binary reconstruction of A380971 rows (December 27, 2026)
 
 [Zero-run formula and both inverse constructions](A380971-ROW-RECOVERY.md) · [exact verifier](VERIFY-A380971-ROW-RECOVERY.py) · [audit](A380971-ROW-RECOVERY-AUDIT.txt). Every nonzero row determines its original positive integer, with a triangular geometric-sum formula and an independent last-digit decoder. A row is zero exactly at all-ones indices (and zero); its nonzero support and first nonzero coefficient are determined by the last nonempty zero run. Checked 200,000 consecutive rows and 1,000 random binary words. This new mathematical supplement is not separately Lean-formalized or externally submitted.
+
+## Fixed-weight aggregate recurrence and extremal rows (December 27, 2026)
+
+[Exact rational generating function, minimal recurrence and extremal rows](A380971-WEIGHT-AGGREGATES.md) · [verifier](VERIFY-A380971-WEIGHT-AGGREGATES.py) · [audit](A380971-WEIGHT-AGGREGATES-AUDIT.txt). All fixed binary weights and zero counts: sharp minimal recurrence order, leading asymptotic and componentwise extrema with unique extremizing binary words. Exact checks: 17,010 aggregate coefficients, 1,540 poles, 32,767 words and 1,982 adjacent swaps. Mathematical supplement only; no separate Lean or OEIS submission.

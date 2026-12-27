@@ -1,0 +1,3 @@
+rational coefficients 17010 noncancelled poles 1540
+binary words 32767 aggregate rows 120
+adjacent swaps 1982 ALL EXACT CHECKS PASSED

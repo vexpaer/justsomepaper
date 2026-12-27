@@ -1,0 +1,1 @@
+250 random oriented trees, 5386 actual dicuts, 186 positive-tau instances: all exact checks passed (including compressed packing at original and trillion-fold weights)

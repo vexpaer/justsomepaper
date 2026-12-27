@@ -1,0 +1,74 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A Direct Compressed Dijoin Packing Algorithm for Antichain Blow-ups of Oriented Trees}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 27, 2026}
+\hypersetup{pdfauthor={Ximing Wang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider an arbitrary orientation of a tree, replace its vertices by nonempty independent sets, and replace each directed tree edge by a complete bipartite block. Arbitrary forward shortcut arcs are allowed. For arbitrary nonnegative integral arc capacities we give a direct minimum-dicut formula and a path-circulation construction of a maximum integral dijoin packing. An additional compression argument gives a polynomial-size multiplicity representation by strongly polynomially many flow and arithmetic operations. This is an algorithmic special-family result, not a resolution of general Woodall's conjecture.
+\end{abstract}
+
+\section{Scope and related results}
+The weighted Edmonds--Giles min--max equality fails for general digraphs. Its restriction to source--sink connected digraphs is classical, due to Schrijver and Feofiloff--Younger \cite{Schrijver,FY,CGR}. Schrijver also established the equality for the transitive closure of an oriented tree. We do not claim either classical theorem as novel. Our construction permits arbitrary independent-set blow-ups and arbitrary orientations of the skeleton, including configurations which are not source--sink connected. It provides an explicit local formula, a direct circulation rounding procedure and a compressed full packing. Missing forward transitive arcs can always be inserted with weight zero without changing the dicuts; in particular singleton blow-ups fall within the classical oriented-tree closure case. The possible overlap with broader graph-class results does not affect the explicit construction here. In particular, the full transitive closure is 4-chordal: in an induced cycle of length at least five its comparability orientation must alternate; two cluster twins cannot both occur; the directed tree routes of nonincident cycle edges must be vertex-disjoint since a shared vertex yields the two cross-comparabilities (at least one a chord). The routes of incident cycle edges intersect at their endpoint. Consequently their subtree intersection graph would be an induced cycle of length at least five, impossible for subtrees of a tree. A recent preprint \cite{FiveChordal} proposes a broader 5-chordal theorem and strongly polynomial algorithm; we have not verified that proof. Our contribution here is the explicit min-dicut formula and elementary compressed path-circulation construction, not a claim of firstness of the min--max equality or of generic strongly polynomial solvability.
+
+Let $T$ be an oriented finite tree with at least two nodes, and let $C_r$ be a nonempty independent vertex set for each node $r$. Let $D$ contain every arc from $C_r$ to $C_s$ if $rs$ is an oriented tree edge, and any subset of additional arcs from $C_r$ to $C_s$ if the unique skeleton path from $r$ to $s$ is directed and has length at least two. Arc weights $w$ are nonnegative integers, including zero on structural arcs. A dicut is $\delta^+(U)$ for a nonempty proper $U\subset V(D)$ with $\delta^-(U)=\varnothing$. Its minimum weight is $\tau$. A dijoin meets every dicut. A packing permits integral multiplicities of dijoins and its sum of incidence vectors is bounded by $w$.
+
+For a skeleton edge $e$, write $F_e$ for the sum of weights of original arcs whose projected skeleton routes traverse $e$. At an internal node $r$ (one with both an in-neighbor and an out-neighbor), set
+\[
+ M_r=W_r+\sum_{x\in C_r}\min\{w(\delta^-(x)),w(\delta^+(x))\},
+\]
+where $W_r$ is the weight of shortcuts whose routes pass strictly through $r$.
+
+\begin{theorem}
+The minimum dicut weight equals the minimum of the values $F_e$, $M_r$, and the weighted degrees of physical vertices in pure source or pure sink layers. For $\tau>0$ and any integer $0\le k\le\tau$, a partition $w=w_1+w_2$ with minimum dicut weights at least $k,\tau-k$ is computable by one integral circulation after path decomposition. Moreover, one can construct a packing of $\tau$ dijoins compressed as $O(|A(D)|+|V(D)|)$ supports and binary-encoded multiplicities, by strongly polynomially many arithmetic operations and strongly polynomial flow calls. The explicit uncompressed list requires output-sensitive time.
+\end{theorem}
+
+\section{A tree-path representation}
+Introduce arc-copy multiplicities without expanding them. At every physical vertex pair incoming and outgoing copies maximally, so precisely the minimum of its in- and out-weights passes through it. The digraph is acyclic and the copies decompose into directed physical paths. Equivalently add a supersource/sink for every positive/negative imbalance, and greedily decompose this augmented integral flow into weighted paths. Removing the artificial edges gives at most $q=|A(D)|+|V(D)|$ positive-multiplicity physical paths $P$ with multiplicities $m_P$. Their projected routes are directed simple paths of $T$.
+
+Form an oriented tree $S$ by splitting each internal $r$ into $r^-\to r^+$, with incoming edges incident to $r^-$ and outgoing edges incident to $r^+$. At pure source/sink layers attach a separate leaf for every physical vertex, oriented toward its layer at sources and away at sinks. Lift every physical path to $S$ along the skeleton route, mapping internal endpoints to $r^+$ for starts and $r^-$ for ends, and terminal endpoints to their corresponding leaves. A path through an internal $r$, or a shortcut strictly skipping $r$, traverses $r^-\to r^+$. Let $A$ be the edge-by-path $0$--$1$ incidence matrix of these lifted directed paths and $L=Am$.
+
+Every edge load of $S$ is an actual dicut weight. At original edge $e$, take the union of clusters in the tail-side component of $T-e$, giving $F_e$. At a split of $r$, include all clusters in components of $T-r$ with an edge entering $r$, exclude the outgoing components, and include $x\in C_r$ if its out-weight is at most its in-weight. No arc enters this set: a shortcut across different components can travel only from an incoming component to an outgoing component via $r$. The leaving weight is $M_r$. On a source leaf use the singleton cut and on a sink leaf use its complement. The corresponding loads are the weighted degrees.
+
+Conversely, every dicut $\delta^+(U)$ is crossed by every lifted path through some common edge of $S$. If $C_r$ is partial, completeness forces all immediate predecessors wholly in $U$ and all immediate successors wholly outside $U$. Inductively all strict ancestors are in $U$ and strict descendants outside. If $r$ is internal, paths through its split edge travel from such an ancestor to such a descendant. If $r$ is a source choose a physical member in $U$ and use its leaf; if a sink choose a physical member outside $U$ and use its leaf. If no cluster is partial, connectedness gives a skeleton edge from an included cluster to an excluded cluster. Its orientation must leave the included cluster. Any physical path using its lifted edge crosses the dicut, even if the edge is traversed by a shortcut: the shortcut begins at an ancestor of the included endpoint and ends at a descendant of the excluded endpoint. A directed path can cross a dicut only once, as it cannot enter $U$. This proves $\tau=\min_e L_e$ and the following useful implication: for every nonnegative selection $z$ of the path multiplicities, if $(Az)_e\ge b$ on all tree edges, then the corresponding physical arc selection has minimum dicut weight at least $b$.
+
+\section{Circulation rounding}
+Add one reverse arc $\mathrm{end}(P)\to\mathrm{start}(P)$ to $S$ per lifted directed path. The values $m_P$ on reverse arcs and $L_e$ on tree arcs form a circulation. Conversely, taking the cut of either component of $S-e$ shows that every circulation has tree-edge values $Az$ if reverse-arc values are $z_P$. Thus any integral box constraints on $z$ and $Az$ admit an integral solution whenever a fractional one exists, by the integral circulation theorem.
+
+For $k\in[0,\tau]\cap\mathbb Z$, scale the circulation by $k/\tau$ and impose on each coordinate its floor and ceiling as lower and upper bounds. An integral feasible circulation gives $0\le z_P\le m_P$. For every tree edge
+\[
+ (Az)_e\ge\lfloor kL_e/\tau\rfloor\ge k,\qquad
+ (A(m-z))_e\ge\lfloor (\tau-k)L_e/\tau\rfloor\ge\tau-k.
+\]
+Assign the selected copies of each physical path to $w_1$ and the other copies to $w_2$. Shared physical arcs are partitioned by their multiplicities. The preceding implication proves the bisection theorem.
+
+\section{Compressed full packing}
+Set $y_P=\min\{m_P/\tau,1\}$ and
+\[
+ Q=\{x\in[0,1]^q: Ax\ge\mathbf1\}.
+\]
+Since $Am\ge\tau\mathbf1$, replacing any scaled coordinate exceeding one by one preserves the covering inequalities, so $y\in Q$. This polytope is integral by the circulation construction (box constraints $0\le x\le1$ and lower tree-edge bound one; its equality faces satisfy integral bounds as well). Its vertices are binary path covers.
+
+For completeness, decompose $y$ into at most $q+1$ binary covers without enumerating vertices. At a current point $u\in Q$, fix all its tight box and covering inequalities and find an integral point $v$ in this face by a bounded circulation. If $u=v$, stop. Otherwise choose maximum $\lambda\in(0,1)$ for which $u'=(u-\lambda v)/(1-\lambda)$ belongs to $Q$; it is the minimum of the linear slack ratios across inequalities with positive slack at $v$. This moves to a proper subface while maintaining previously tight inequalities. Iterate, accumulating coefficients via $u=\lambda v+(1-\lambda)u'$. The face dimension decreases strictly each time, so $y=\sum_{j=1}^h\theta_j v_j$ for $h\le q+1$, nonnegative coefficients, and sum one. All ratio computations and flow calls are polynomial in the number of rows and columns independently of capacities. In the equivalent unnormalized form the residual mass and vector are changed by subtracting a weight times a binary point; the ratios divide only by nonzero integers bounded by $q$, once per iteration, so rational bit lengths stay polynomial.
+
+Choose $n_j=\lfloor\tau\theta_j\rfloor$ copies of cover $v_j$. The uses are bounded by $\tau y\le m$. The residual vector $m'=m-\sum_j n_jv_j$ satisfies
+\[
+ Am'\ge\sum_j(\tau\theta_j-n_j)Av_j\ge t\mathbf1,
+ \qquad t=\tau-\sum_j n_j<h.
+\]
+Apply the circulation rounding construction to this residual path vector with target $t$ (if $t=0$ stop), selecting one integral path-cover vector at a time by scaling by $1/t$ and reducing $t$ by one. No more than $h-1$ additional covers are needed. Each selected positive path vector induces a dijoin in the physical graph by the implication above. Its support incidence vector is bounded by its physical arc usage, so multiplicities of the resulting supports give a valid packing. We use at most $2q+1$ supports. The path decomposition, face-peeling calls, and the bounded number of final circulation calls have strongly polynomial operation counts and polynomial bit complexity. This completes the proof. \qed
+
+\begin{thebibliography}{9}
+\bibitem{Schrijver} A. Schrijver, Min-max relations for directed graphs, 1982. \url{https://www.sciencedirect.com/science/article/pii/S0304020808724563}.
+\bibitem{FY} P. Feofiloff and D. H. Younger, Directed cut transversal packing for source-sink connected graphs, \emph{Combinatorica} 7 (1987), 255--263.
+\bibitem{CGR} G. Cornu\'ejols et al., A min--max relation on dicuts and dijoins in weighted chordal digraphs, \emph{Journal of Graph Theory}, \url{https://doi.org/10.1002/jgt.70076}.
+\bibitem{FiveChordal} Packing Dijoins in 5-Chordal Digraphs: A Weighted Min--Max Theorem and a Strongly Polynomial Algorithm (preprint), Zenodo, \url{https://zenodo.org/records/21695426}.
+\end{thebibliography}
+\paragraph{Disclosure.} AI-assisted derivation and exact verification (Gemini and OpenAI dot); not formalized in Lean. The positive-deletion claims of the incoming R440 draft are not adopted.
+\end{document}

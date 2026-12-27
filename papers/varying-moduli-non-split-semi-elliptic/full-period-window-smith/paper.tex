@@ -1,0 +1,109 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.78in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang},pdftitle={Full-period sliding-window Smith forms}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Z}{\mathbb Z}
+\title{Full-Period Sliding-Window Smith Forms via Complementary Cycle Minors}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 27, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We extend exact two-axis sliding-window Smith formulas beyond cubic and quartic powers to arbitrarily large powers for which the off-diagonal geometric sum makes an integral number of relative-permutation revolutions. Each orbit has zero, rank-one, or nonsingular coupling; in the nonsingular case the inverse is a weighted cyclic bidiagonal matrix. A complementary-minor identity gives all determinantal divisors from decorated cycle matchings without using a noncancellation hypothesis or expanding dense minors. The local recurrence requires cubic arithmetic time in the orbit size and no iteration proportional to the power. An actual width-eight, 60-row companion example disproves diagonal-power equivalence even in the full-period case.
+\end{abstract}
+\section{Full-period reduction}
+Use nonsingular integral monomial axes $X,Z$ of order $N$ which commute, and nonsingular integral monomial $B,Y$ in their common centralizer such that $BY=YB$. With
+\[
+ H=\begin{pmatrix}-X^{-1}&0\\B&-Z^{-1}\end{pmatrix},\qquad
+ C_t=YBX^{2+t}Z^{r-1-t},
+\]
+the preceding integer unit-triangular reduction \cite{quartic} gives, for $r\ge3$,
+\[
+ \operatorname{diag}(Y,Y)H^{-r}\sim_{\Z}
+ \begin{pmatrix}YX^r&0\\\sum_{t=0}^{r-3}C_t&YZ^r\end{pmatrix}
+\]
+(up to an overall unit sign). Put $A=XZ^{-1}$, a rational monomial matrix. As in \cite{quartic}, label top input columns by $i$, top output rows by their images under $YX^r$, bottom output rows by their images under $C_0$, and bottom input columns by their preimages under $YZ^r$. In these labels the diagonal blocks are scalar diagonals and the coupling has form $D\sum_{t=0}^{r-3} A^t$, where $D$ is the nonsingular scalar diagonal obtained by relabeling the rows of $C_0$. Thus relative-permutation orbits split the whole matrix by permutations.
+
+On an orbit of length $L$, write $A e_i=w_i e_{i+1}$ with indices modulo $L$ and nonzero rational $w_i$. Then $A^L=cI$, $c=\prod w_i$. Assume $r-2=qL$ for some positive integer $q$. Different orbits may have different $q$. The orbit block has the form
+\[
+ T=\begin{pmatrix}\operatorname{diag}(a_i)&0\\C&\operatorname{diag}(b_i)\end{pmatrix},
+ \quad C=D\,g_q(c) S_L,\quad
+ S_L=\sum_{t=0}^{L-1}A^t,\quad
+ g_q(c)=\sum_{j=0}^{q-1}c^j.
+\]
+Here $a_i,b_i$ are nonzero integers and $C$ integral. For $c=1$, $g_q=q$ and $(I-A)S_L=0$. The kernel of $I-A$ is one dimensional and $S_L$ has unit diagonal for $L\ge2$, so $C$ has rank one. For $c\ne1$ we have $(I-A)S_L=(1-c)I$ and $I-A$ invertible, so $C=0$ if $g_q(c)=0$; otherwise
+\[
+ C^{-1}=\frac{(I-A)D^{-1}}{g_q(c)(1-c)},\qquad
+ \det C=\det D\,g_q(c)^L(1-c)^{L-1}.
+ \tag{1}
+\]
+The zero case over $\mathbb Q$ occurs precisely when $c=-1$ and $q$ is even. For $L=1$ the ordinary two-by-two Smith formula applies directly, using the actual geometric sum.
+
+\section{Exact determinantal-divisor formulas}
+Fix a prime $p$ and write $v=v_p$, with $v(0)=+\infty$. On an orbit, define $u_j=v(a_j)$, $z_i=v(b_i)$, and let $F_h$ be the sum of the $h$ smallest entries of the combined list $u,z$, with $F_0=0$. Let $F^{I,J}_d$ be the sum of the $d$ smallest entries of the list after removing $z_i$ for $i\in I$ and $u_j$ for $j\in J$, with impossible counts assigned $+\infty$.
+\begin{theorem}[General cross-minor decomposition]
+For any integral coupling $C$, not necessarily of full period, the local $h$th determinantal-divisor valuation is
+\[
+ \Delta_h=\min_{0\le k\le L}\;\min_{|I|=|J|=k}
+ \left(v(\det C_{I,J})+F^{I,J}_{h-k}\right).
+ \tag{2}
+\]
+The empty determinant is one. In particular $C=0$ gives $\Delta_h=F_h$; if $\operatorname{rank}C=1$ only $k=0,1$ need be considered.
+\end{theorem}
+\begin{proof}
+Every chosen top row must use its unique corresponding top column; every chosen bottom column must use its unique corresponding bottom row. Expanding a minor along these forced diagonal entries gives, up to sign, the product of the selected diagonal entries and a cross minor on the unmatched bottom rows $I$ and unmatched top columns $J$. They must have equal size $k$. Conversely any such cross minor and any subset of the disjoint admissible diagonal positions determine exactly this minor. Minimizing the valuations yields (2). A zero minor contributes infinity.
+\end{proof}
+The nonzero-rank-one formula can be evaluated for every $h$ by sorting $u,z$ once, removing each pair of excluded positions in turn and taking prefix sums in $O(L^3)$ arithmetic operations. In the full-period rank-one case the nonzero entries are exact products of weights along the unique forward path between any pair of orbit indices, multiplied by $qD_{ii}$.
+
+\begin{theorem}[Decorated cycle recurrence]
+Suppose $L\ge2$, $r-2=qL$, $c\ne1$ and $g_q(c)\ne0$. Form the bipartite cycle of $2L$ vertices in the cyclic order
+\[
+  \text{top-column }0,\ \text{bottom-row }0,\
+  \text{top-column }1,\ \text{bottom-row }1,\ \dots .
+\]
+Its two types of edges carry $v((C^{-1})_{j,i})$ from the nonzero diagonal and cyclic shift of (1), with top vertex weight $u_j$ and bottom vertex weight $z_i$. For a matching $M$ of $m<L$ edges, decorate any $d$ of its $2m$ endpoints. Let $G_{m,d}$ be the minimum sum of matching-edge weights plus decorated-endpoint weights. Then
+\[
+ \Delta_h=\min\left\{F_h,\;
+ v(\det C)+\min_{\substack{0\le m<L,\ 0\le d\le2m\\L-m+d=h}}G_{m,d}\right\}.
+ \tag{3}
+\]
+All local Smith exponents are $\Delta_h-\Delta_{h-1}$, $1\le h\le2L$. All tables require $O(L^3)$ arithmetic operations and $O(L^2)$ working storage after valuations have been computed.
+\end{theorem}
+\begin{proof}
+For $k=0$, (2) contributes $F_h$. For $k>0$, Jacobi's complementary minor identity gives
+\[
+ \det C_{I,J}=\pm\det C\,\det (C^{-1})_{J^c,I^c}.
+\]
+The complementary minor has order $m=L-k<L$. The support of $C^{-1}$ is exactly the weighted cycle; any two distinct perfect matchings of an induced subgraph would differ on an alternating cycle. The only cycle is the full bipartite cycle, which cannot fit in a minor of order $m<L$. Thus a nonzero complementary determinant has exactly one term and valuation equal to the matching cost, even for negative valuations of rational entries. Conversely any matching of $m<L$ edges gives that complementary minor. Its endpoints are precisely $J^c,I^c$, the positions available for diagonal factors in (2). Decorate exactly $d=h-k$ endpoints and add their diagonal costs. This gives (3), including $m=0$ using the empty matching. The potentially cancelling full cycle is never treated as an individual determinant term: it has already been accounted for by using $F_h$ for $k=0$ and the exact determinant (1) for $k>0$.
+
+For the recurrence condition on selection of the closing cycle edge. If selected, reserve its two endpoints and initialize the count with that edge. Sweep the remaining path of edges, storing edge count $m<L$, decoration count $d\le2m$, and whether the immediately previous edge was taken. A skipped edge changes no counts. An eligible chosen edge can decorate neither endpoint, its cheaper endpoint, or both: the three costs are respectively its weight, that weight plus the smaller endpoint weight, and that weight plus both endpoint weights. Never select adjacent edges; if the closing edge was taken, forbid the first and last path edges. Retain the minimum for each state. The two closing-edge cases exhaust all matchings and decorations; rolling arrays have $O(L^2)$ states per edge and $2L-1$ path edges. This proves the recurrence bounds. Standard determinantal-divisor theory \cite{stanley} completes the Smith list.
+\end{proof}
+
+The closed scalar $g_q$ uses $(1-c^q)/(1-c)$ when $c\ne1$ and $q$ when $c=1$. Forming its value by repeated squaring does not require a loop of length $q$. Arithmetic complexity excludes bit lengths, prime factorization and computation of the input monomial powers. The formula handles arbitrary signs and all primes, including primes at which cyclic cancellation makes $v(g_q)$ large. Independent orbit spectra are concatenated and sorted at each prime; only primes dividing the triangular diagonal determinant matter.
+
+\section{Actual width-$r$ products and a new counterexample}
+Let $r\ge3$ and define $N_0=\sum_{i=0}^{r-1}E_{i,i+1}$, $N_1=\sum_{i=1}^{r}E_{i,i+1}$ on $r+2$ scalar positions. Consider
+\[
+ W=(I_{r+2}\otimes X+N_0\otimes I_N)
+    (I_{r+2}\otimes Z+N_1\otimes I_N).
+\]
+The first $r$ block rows and last $r$ block columns have an integral unit lower triangular corner since $N_0N_1$ gives the second superdiagonal. Eliminating it yields $I_{rN}\oplus K$. The inverse $K^{-1}$ is the first two block rows and last two block columns of $W^{-1}$. Expanding the inverse product as finite geometric series, the diagonal entries use $r$ consecutive steps from respectively the first and second window; the lower entry uses $r-1$ steps distributed in both windows, and the upper entry would need $r+1$ steps and vanishes. The signed coefficients are exactly $(I_2\otimes(XZ)^{-1})H^r$ with $B=I_N$ (the lower coefficient is $(-1)^{r-1}\sum_{j=0}^{r-1}Z^{-j-1}X^{-r+j}$). Hence $K=(I_2\otimes XZ)H^{-r}$, so the preceding formulas with $Y=XZ$ compute $W$ in the full-period case.
+
+For independent companions $X=C_2(2)\otimes I_3$, $Z=I_2\otimes C_3(8)$, where $C_k(s)$ advances one cyclic coordinate with wrap weight $s$, the relative orbit length is six and $r=8$. The actual order-60 width product has the following powers of two, versus the diagonal prediction $I_{rN}\oplus YX^r\oplus YZ^r$:
+\[
+\begin{array}{c|rrrrrrr}
+ \text{2-adic exponent}&0&4&5&7&8&9&10\\\hline
+ \text{actual}&48&2&2&2&0&2&4\\
+ \text{diagonal prediction}&48&2&2&1&1&3&3
+\end{array}
+\]
+The exact determinant valuation is 90 in both cases. This counterexample shows that completing a full relative orbit does not imply diagonal-power Smith equivalence, despite the simpler inverse support.
+
+\section*{Verification and scope}
+The exact verifier compares the local formulas with ordinary integer Smith reduction, brute enumerated minors and independent modular local elimination on actual window products. It includes rank-zero, rank-one and invertible full-period cases with signed and rational relative-axis weights, and independently checks the order-60 counterexample. Classical Jacobi complementary minors, Smith theory, and the earlier orbit reduction are credited. The new contribution is the exact arbitrary full-period three-case formula, decorated cycle recurrence and the width-eight obstruction, not a general all-power formula for incomplete periods, arbitrary nonmonomial axes, or a numerical Schanuel resolution. AI-assisted research and verification.
+\begin{thebibliography}{9}\small
+\bibitem{quartic} X. Wang, Quartic sliding-window Smith forms via cyclic matching costs, 2026, \url{https://github.com/vexpaer/justsomepaper/tree/7975a6cd1d06bdee4dbae45def6d41a96a046f4e/papers/varying-moduli-non-split-semi-elliptic/quartic-window-smith}.
+\bibitem{stanley} R. P. Stanley, Smith normal form in combinatorics, JCTA 144 (2016), 476--495. \href{https://doi.org/10.1016/j.jcta.2016.06.013}{DOI}.
+\bibitem{noferini} V. Noferini and G. Williams, Smith forms of matrices in companion rings, LAA 708 (2025), 372--404. \href{https://doi.org/10.1016/j.laa.2024.12.003}{DOI}.
+\end{thebibliography}
+\end{document}

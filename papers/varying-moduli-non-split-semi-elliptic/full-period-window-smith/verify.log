@@ -1,0 +1,25 @@
+synthetic rank 0,1,full: [13, 17, 95] prime spectra 375 enumerated minors 17856
+window passed 2 2 2 2 4 24
+window passed 2 2 2 2 6 32
+window passed 2 2 2 -2 4 24
+window passed 2 2 2 -2 6 32
+window passed 2 2 2 3 4 24
+window passed 2 2 2 3 6 32
+window passed 2 3 2 4 8 60
+window passed 2 3 2 4 14 96
+window passed 2 3 2 8 8 60
+window passed 2 3 2 8 14 96
+window passed 2 3 4 8 8 60
+window passed 2 3 4 8 14 96
+window passed 2 3 2 3 8 60
+window passed 2 3 2 3 14 96
+window passed 3 3 -2 2 5 63
+window passed 3 3 -2 2 8 90
+window passed 3 3 2 2 5 63
+window passed 3 3 2 2 8 90
+window passed 3 4 2 3 14 192
+window passed 3 4 2 3 26 336
+window passed 2 4 3 2 6 64
+window passed 2 4 3 2 10 96
+actual width products 22 matrix entries 243274 prime spectra 44 largest matrix 336 full integer Smith 7
+explicit width-8 full integer Smith counterexample {0: 48, 4: 2, 5: 2, 7: 2, 9: 2, 10: 4} vs {0: 48, 4: 2, 5: 2, 7: 1, 8: 1, 9: 3, 10: 3}

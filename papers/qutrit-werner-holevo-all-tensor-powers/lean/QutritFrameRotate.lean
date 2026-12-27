@@ -34,7 +34,7 @@ theorem rotateHerm_trace_pair (O : R8Matrix) (hO : Oᵀ*O=1) (i j : Fin 8) :
     simp only [↓reduceIte]
     exact_mod_cast h
   · rw [Matrix.one_apply_ne he] at h
-    simp only [if_neg he]
+    simp only [ite_eq_right he]
     exact_mod_cast h
 
 theorem rotateHerm_trace_coord (O : R8Matrix) (i : Fin 8) (A : H3) :
@@ -54,7 +54,7 @@ theorem rotateHerm_reconstruct (O : R8Matrix) (hO : O*Oᵀ=1)
       simp only [↓reduceIte]
       exact_mod_cast h
     · rw [Matrix.one_apply_ne he] at h
-      simp only [if_neg he]
+      simp only [ite_eq_right he]
       exact_mod_cast h
   ext r s
   have h := congrArg (fun M : H3 => M r s) (orthoHerm_reconstruct A hA)

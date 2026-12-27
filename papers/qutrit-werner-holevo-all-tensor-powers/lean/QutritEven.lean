@@ -16,7 +16,7 @@ theorem determinantTri_add2 (n : ℕ) (x y y' z : QWord n → ℂ) :
 
 theorem determinantTri_add3 (n : ℕ) (x y z z' : QWord n → ℂ) :
     determinantTri n x y (z+z')=determinantTri n x y z+determinantTri n x y z' := by
-  simp only [determinantTri,Pi.add_apply,mul_add,add_mul,Finset.sum_add_distrib]
+  simp only [determinantTri,Pi.add_apply,mul_add,Finset.sum_add_distrib]
 
 theorem determinantTri_scale1 (n : ℕ) (x y z : QWord n → ℂ) (r : ℂ) :
     determinantTri n (r • x) y z=r*determinantTri n x y z := by

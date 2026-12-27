@@ -53,7 +53,7 @@ theorem gramAdjCoeff_complex (H : CoordMatrix) (hH : Hᴴ=H) (i j : Fin 8) :
   have hi := congrArg Complex.im h
   rw [Complex.star_def, Complex.conj_im] at hi
   change (z.re:ℂ)=z
-  apply Complex.ext <;> simp <;> linarith
+  (apply Complex.ext <;> simp); linarith
 
 theorem gramBlock_reconstruct (H : CoordMatrix) (h : firstMarginal H=0) (i j : Fin 3) :
     gramBlock H i j=∑ k : Fin 8,gramBlockCoeff H k i j • (orthoHerm k)ᵀ := by
@@ -120,9 +120,9 @@ theorem gramAdj_trace_sq (H : CoordMatrix) (hH : Hᴴ=H)
   apply Finset.sum_congr rfl; intro i _
   apply Finset.sum_congr rfl; intro j _
   rw [Finset.sum_eq_single (i, j)]
-  · rw [gramTensorBasis_pair, if_pos rfl, mul_one, ← Complex.ofReal_mul, Complex.ofReal_re, pow_two]
+  · rw [gramTensorBasis_pair, ite_eq_left rfl, mul_one, ← Complex.ofReal_mul, Complex.ofReal_re, pow_two]
   · intro q _ hne
-    rw [gramTensorBasis_pair, if_neg (Ne.symm hne), mul_zero, mul_zero, Complex.zero_re]
+    rw [gramTensorBasis_pair, ite_eq_right (Ne.symm hne), mul_zero, mul_zero, Complex.zero_re]
   · intro h; exact absurd (Finset.mem_univ (i, j)) h
 
 theorem calQuadratic_kronecker (A B V : H3) :

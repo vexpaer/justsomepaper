@@ -90,7 +90,7 @@ theorem pureInput_trace {ι : Type*} [Fintype ι] (x : ι → ℂ) :
 theorem pureInput_scale_real {ι : Type*} (x : ι → ℂ) (r : ℝ) :
     pureInput (fun i => (r:ℂ)*x i)=(↑(r^2):ℂ) • pureInput x := by
   ext i j
-  simp [pureInput,star_mul,Complex.star_def,Complex.ofReal_pow]
+  simp [pureInput,star_mul,Complex.ofReal_pow]
   ring
 
 /-- Rayleigh maximum bounds the genuine L2 operator norm of every pure
@@ -101,7 +101,6 @@ theorem whPure_opNorm_bound (n : ℕ) (x : QWord n → ℂ) (hx : vecSq x=1) :
   let T := Matrix.toEuclideanCLM (𝕜:=ℂ) M
   have hHerm : M.IsHermitian := whChannel_pure_hermitian n x
   have hs : T.IsSymmetric := by
-    change (T.toLinearMap).IsSymmetric
     rw [Matrix.coe_toEuclideanCLM_eq_toEuclideanLin]
     exact Matrix.isSymmetric_toEuclideanLin_iff.mpr hHerm
   have hmax : 0≤whRayleighMax n := by rw [whRayleighMax_eq]; exact div_nonneg (tSq_nonneg n) (by positivity)

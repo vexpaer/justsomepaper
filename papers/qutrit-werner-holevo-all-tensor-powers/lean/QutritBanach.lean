@@ -43,7 +43,7 @@ theorem inner_rescale_sq (x z : E) (hx : x ≠ 0) :
   calc
     _ = ‖inner ℂ ((‖x‖:ℂ) • unitNormed x) z‖^2 := by rw [unitNormed_rescale x hx]
     _ = _ := by
-      simp only [inner_smul_left,Complex.star_def,Complex.conj_ofReal,norm_mul,
+      simp only [inner_smul_left,Complex.conj_ofReal,norm_mul,
         Complex.norm_real,Real.norm_eq_abs,abs_of_nonneg (norm_nonneg x),mul_pow]
 
 theorem cubic_pair_polarization (T : ComplexTri E)

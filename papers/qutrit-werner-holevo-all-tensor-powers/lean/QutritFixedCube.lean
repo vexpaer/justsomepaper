@@ -11,7 +11,7 @@ set_option maxHeartbeats 0
 noncomputable def adjCoord (i : Fin 8) : H3 →ₗ[ℂ] ℂ where
   toFun A := Matrix.trace (orthoHerm i*A)
   map_add' A B := by rw [Matrix.mul_add,Matrix.trace_add]
-  map_smul' r A := by simp [Matrix.mul_smul,Matrix.trace_smul]
+  map_smul' r A := by simp [Matrix.trace_smul]
 
 theorem adjCoord_apply (i : Fin 8) (A : H3) :
     adjCoord i A=Matrix.trace (orthoHerm i*A) := rfl
@@ -52,7 +52,7 @@ theorem adjCubic_basis (v : AdjTriple → ℝ) (i j k : Fin 8) :
     adjCubic v (orthoHerm i) (orthoHerm j) (orthoHerm k)= (v (i,j,k):ℂ) := by
   rw [adjCubic_apply]
   simp only [Fintype.sum_prod_type,adjCoord_basis]
-  simp [mul_ite,ite_mul,Finset.sum_ite_eq,Finset.sum_ite_eq']
+  simp [mul_ite,Finset.sum_ite_eq']
 
 theorem adjRep3_entry (U : U3) (p q : AdjTriple) :
     adjRep3 U p q=adjRep U p.1 q.1*

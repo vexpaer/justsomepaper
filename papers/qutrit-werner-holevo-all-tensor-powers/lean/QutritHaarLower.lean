@@ -118,12 +118,12 @@ theorem adjRep2_fixed_span (v : AdjPair → ℝ) (hv : RepFixed adjRep2 v) :
   rw [adjBilin_basis,orthoHerm_trace_pair] at h
   unfold adjDelta
   by_cases he : i=j
-  · rw [if_pos he] at h ⊢
+  · rw [ite_eq_left he] at h ⊢
     have hr := congrArg Complex.re h
     simp only [mul_one,Complex.ofReal_re] at hr
     rw [hr]
     field_simp [show Real.sqrt 8≠0 by positivity]
-  · rw [if_neg he] at h ⊢
+  · rw [ite_eq_right he] at h ⊢
     simp only [mul_zero] at h ⊢
     exact_mod_cast h
 
@@ -170,7 +170,7 @@ theorem actual_adjoint_second_entry (i j k l : Fin 8) :
   rw [h]
   unfold adjDelta
   by_cases he : i=k <;> by_cases hf : j=l <;>
-    simp only [he,hf,if_true,if_false,true_and,false_and,mul_zero,zero_mul]
+    simp only [he,hf,ite_true,ite_false,true_and,false_and,mul_zero,zero_mul]
   rw [← pow_two,inv_pow,Real.sq_sqrt (by norm_num : (0:ℝ)≤8)]
   norm_num
 

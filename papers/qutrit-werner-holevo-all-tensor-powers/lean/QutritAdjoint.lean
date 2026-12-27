@@ -17,9 +17,9 @@ theorem adjEntry_complex (U : U3) (i j : Fin 8) :
     (orthoHerm_hermitian i) (by rw [u3Conj_adjoint,orthoHerm_hermitian])
   change star z=z at h
   have hi := congrArg Complex.im h
-  simp [Complex.star_def] at hi
+  simp at hi
   change (z.re:ℂ)=z
-  apply Complex.ext <;> simp <;> linarith
+  (apply Complex.ext <;> simp); linarith
 
 theorem adjEntry_expand (U : U3) (j : Fin 8) :
     u3Conj U (orthoHerm j)=∑ i : Fin 8, (adjEntry U i j:ℂ) • orthoHerm i := by
@@ -70,7 +70,7 @@ theorem trace_ortho_expansion (a b : Fin 8 → ℂ) :
   apply Finset.sum_congr rfl
   intro i _
   rw [Finset.mul_sum]
-  simp [mul_ite,ite_mul]
+  simp [mul_ite]
   ring
 
 theorem adjRep_transpose_mul (U : U3) : (adjRep U)ᵀ*adjRep U=1 := by
@@ -80,7 +80,7 @@ theorem adjRep_transpose_mul (U : U3) : (adjRep U)ᵀ*adjRep U=1 := by
   change (∑ k : Fin 8, adjEntry U k i*adjEntry U k j)= (1 : Matrix (Fin 8) (Fin 8) ℝ) i j
   by_cases he : i=j
   · subst j
-    simp only [if_pos rfl] at h
+    simp only at h
     rw [Matrix.one_apply_eq]
     exact_mod_cast h
   · simp [he] at h

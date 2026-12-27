@@ -24,7 +24,7 @@ theorem unitary_extend_row (w : Fin 3 → ℂ) (hw : vecSq w=1) :
     intro i j
     have hij : i=j := Subtype.ext (i.property.trans j.property.symm)
     subst j
-    simp [v,Set.domRestrict,inner_self_eq_norm_sq,hn]
+    simp [v,Set.domRestrict,hn]
   obtain ⟨B,hB⟩ := hv.exists_orthonormalBasis_extension_of_card_eq
     (by simp : Module.finrank ℂ (EuclideanSpace ℂ (Fin 3))=Fintype.card (Fin 3))
   let C := (EuclideanSpace.basisFun (Fin 3) ℂ).toBasis.toMatrix B
@@ -116,7 +116,7 @@ theorem twistUnitRow_quadratic_integral (w : Fin 3 → ℂ) (hw : vecSq w=1)
         (V:U3Matrix).det*star (((V⁻¹:U3):U3Matrix) i r)*
           ((V⁻¹:U3):U3Matrix) j s*
           (twistRowCubic U a b c*star ((U:U3Matrix) r p)*(U:U3Matrix) s q) := by
-      simp [ite_mul,ite_and,Finset.sum_ite_eq,Finset.sum_ite_eq']
+      simp [ite_mul,ite_and,Finset.sum_ite_eq']
     simp only [Finset.mul_sum,Finset.sum_mul]
     calc
       _ = ∑ s : Fin 3,∑ r : Fin 3,

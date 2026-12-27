@@ -224,7 +224,7 @@ theorem calDerivativeFirst_adjugate (H : CoordMatrix) (U : U3Matrix) :
     calDerivativeFirst H U/2 =
       ∑ r : Coord,∑ a : Coord,calAdjugate U a.2 a.1*H a r*calVec U r := by
   unfold calDerivativeFirst calAdjugate
-  simp only [div_eq_mul_inv,Finset.sum_mul,Finset.mul_sum]
+  simp only [div_eq_mul_inv,Finset.sum_mul]
   calc
     _ = ∑ r : Coord,∑ s : Coord,∑ t : Coord,∑ a : Coord,
       ((ePair a s t:ℂ)*H a r*calVec U r*calVec U s*calVec U t)*(2:ℂ)⁻¹ := by

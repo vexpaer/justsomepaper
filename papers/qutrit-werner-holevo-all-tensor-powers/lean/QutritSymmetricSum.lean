@@ -119,14 +119,14 @@ theorem symPair_trace_contraction (W : Fin 8 → Fin 8 → ℝ)
   unfold symTraceKernel
   dsimp only
   by_cases hp : symLeft p=symRight p
-  · simp only [hp,if_true,add_zero,true_or,Finset.mul_sum]
+  · simp only [hp,ite_true,add_zero,true_or,Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro q _
-    by_cases hq : symLeft q=symRight q <;> simp only [hq,if_true,if_false,add_zero] <;> ring
-  · simp only [hp,if_false,false_or,← Finset.sum_add_distrib,Finset.mul_sum]
+    by_cases hq : symLeft q=symRight q <;> simp only [hq,ite_true,ite_false,add_zero] <;> ring
+  · simp only [hp,ite_false,false_or,← Finset.sum_add_distrib,Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro q _
-    by_cases hq : symLeft q=symRight q <;> simp only [hq,if_true,if_false,add_zero] <;> ring
+    by_cases hq : symLeft q=symRight q <;> simp only [hq,ite_true,ite_false,add_zero] <;> ring
 
 /-- Actual trace Casimir estimate for every symmetric real coefficient
 matrix in the rational Hermitian coordinates, with metric trace zero. -/

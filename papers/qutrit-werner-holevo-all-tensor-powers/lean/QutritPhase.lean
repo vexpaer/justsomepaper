@@ -39,7 +39,7 @@ theorem twistRowCubic_phase (U : U3) (a b c : Fin 3) :
     change ((rowPhaseUnit:U3Matrix)*(U:U3Matrix)).det=_
     rw [Matrix.det_mul,rowPhase_det]
   rw [hd,rowPhase_mul_entry,rowPhase_mul_entry,rowPhase_mul_entry]
-  simp only [rowPhase,if_pos rfl,star_mul,Complex.star_def,Complex.conj_I]
+  simp only [rowPhase,star_mul,Complex.star_def,Complex.conj_I]
   simp only [ite_true]
   ring_nf
   rw [show Complex.I^4=1 by calc

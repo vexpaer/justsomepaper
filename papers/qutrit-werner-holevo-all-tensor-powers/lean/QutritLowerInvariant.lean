@@ -112,7 +112,7 @@ theorem unitConj_bilinear_traceless (L : LieBilinear) (hL : BilinConjInvariant L
       (slBasisC_traceless _) (slBasisC_traceless _)
     rwa [slBasisC_bracket i] at h
   rw [sl_basis_reconstruct B hB]
-  simp only [map_sum,map_smul,smul_eq_mul,Matrix.mul_sum,Matrix.trace_sum,
+  simp only [map_sum,map_smul,smul_eq_mul,Matrix.trace_sum,
     Matrix.mul_smul,Matrix.trace_smul,Finset.mul_sum,hb]
   apply Finset.sum_congr rfl
   intro i _

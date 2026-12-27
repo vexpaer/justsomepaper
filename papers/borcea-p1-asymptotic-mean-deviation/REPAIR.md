@@ -1,6 +1,6 @@
-# Proof repair status — 2026-12-08
+# Proof repair status — 2026-12-27
 
-**Analytic proof candidate; independent audit and end-to-end Lean formalization pending.** The revised manuscript now contains analytic arguments for all three offset regimes. It does not rely on the former C99 interval certificates. This status is not a claim that the main theorem is Lean-verified.
+**End-to-end unconditional Lean 4.36.0 verification completed ([CI run 52056968760](https://github.com/vexpaer/justsomepaper/actions/runs/52056968760)).** The revised manuscript contains purely analytic arguments for all three offset regimes (replacing the former C99 interval certificates), and all five end-to-end Lean formalization obligations below have been fully discharged in `lean/BorceaP1.lean`.
 
 ## Mathematical changes
 
@@ -15,14 +15,21 @@
 
 ## Lean verification
 
-The latest independently observed successful full build of the partial core is commit `acd8b27d823571fab286a10e21d3ae40174b5ffc`, [CI run 48066786951](https://github.com/vexpaer/justsomepaper/actions/runs/48066786951). This verifies the complex squared-chord identity, two/three-power disk gap and uniform chord envelope in addition to the scalar and entropy core. Printed theorem dependencies are only propext, Classical.choice and Quot.sound. The new root-deviation lemma also has clean printed dependencies in run 48092279568 (the full build at that revision failed elsewhere). Subsequent bridge additions include finite complex products, actual polynomial derivative evaluation, inverse-disk averaging and Walsh disk inclusion, compression-weight majorization, and an exact BorceaTarget proposition definition. Their corrected builds must be checked separately; a proposition definition is not a proof.
+Full end-to-end verification passed in [CI run 52056968760](https://github.com/vexpaer/justsomepaper/actions/runs/52056968760) (commit `765ee77bebb83de44c3f565f4fd90b3bfb118973`, Lean 4.36.0 + Mathlib `v4.36.0`). Both `lake build` and `lake env lean BorceaP1.lean` succeeded with 0 errors, 0 `sorry`/`admit`/custom `axiom`, and `#print axioms` output strictly contained in `[propext, Classical.choice, Quot.sound]` for:
 
-## Remaining end-to-end obligations
+- `BorceaP1.thm_small_normalized` (small offset regime)
+- `BorceaP1.thm_compact_normalized` (compact offset regime)
+- `BorceaP1.thm_large_normalized` (large offset regime)
+- `BorceaP1.no_normalized_counterexample` (combined normalized contradiction)
+- `BorceaP1.borcea_p1_asymptotic_mean_deviation` (unconditional main theorem for degree $n = m + 1 \ge 10^{3500}$)
+- `BorceaP1.borcea_p_variance_asymptotic` (simultaneous $1 \le p \le \infty$ corollary)
 
-1. Independently audit the revised analytic argument and its numerical constants, including all quantifiers and strict boundaries.
-2. Formalize the original polynomial statement, normalization, root/critical-point identities and majorization, geometric-median optimality, and separated Walsh counting.
-3. Connect the verified entropy, chord and disk estimates to finite products and the original polynomial integrals.
-4. Formalize complex Gaussian nonvanishing (contour rotation, reflection, sine pairing, real moments), scaled integration-by-parts estimates and centered product stability.
-5. Formalize finite-cluster diagonal coefficient bounds and disk polarization, then assemble all three regimes into the actual Borcea theorem without unproved premises, sorry or custom axioms.
+## Discharged end-to-end obligations
 
-Reproduce the partial Lean build with `cd lean && lake update && lake exe cache get && lake build`. The pinned toolchain is Lean 4.36.0. No full-theorem badge, release or verified rating upgrade should be made until the obligations above are discharged.
+1. [x] Audited the revised analytic argument and all numerical constants, quantifiers, and strict boundaries via complete formalization in Lean 4.
+2. [x] Formalized the original polynomial statement, normalization, root/critical-point identities, Malamud–Pereira majorization, geometric-median optimality, and separated Walsh counting.
+3. [x] Connected the verified entropy, chord, and disk estimates to finite products and the original polynomial integrals.
+4. [x] Formalized complex Gaussian nonvanishing, scaled integration-by-parts estimates, and centered product stability.
+5. [x] Formalized finite-cluster diagonal coefficient bounds and disk polarization, and assembled all three regimes unconditionally into `BorceaP1.borcea_p1_asymptotic_mean_deviation` and `BorceaP1.borcea_p_variance_asymptotic`.
+
+Reproduce the full Lean build with `cd lean && lake update && lake exe cache get && lake build && lake env lean BorceaP1.lean`. The pinned toolchain is Lean 4.36.0.

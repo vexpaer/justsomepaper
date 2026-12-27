@@ -3,8 +3,8 @@
 - **Project**: `papers/borcea-p1-asymptotic-mean-deviation`
 - **Grade**: **O** (Outstanding)
 - **Provisional Total**: **95** (open-ended scale under `RATING_POLICY.md` v1.3)
-- **Assessment Date**: 2026-12-08
-- **Formalization**: Not Lean-formalized (未形式化); verified via analytic proof + reproducible C99 IEEE-754 `FE_UPWARD` hardware-rounded interval arithmetic + Python audits.
+- **Assessment Date**: 2026-12-27
+- **Formalization**: Full end-to-end unconditional Lean 4.36.0 verified (`lean/BorceaP1.lean`, [CI run 52056968760](https://github.com/vexpaer/justsomepaper/actions/runs/52056968760), commit `765ee77bebb83de44c3f565f4fd90b3bfb118973`, 0 errors, 0 `sorry`/`admit`/custom `axiom`, axioms strictly `[propext, Classical.choice, Quot.sound]`).
 
 ## Component Breakdown (Legacy Reference Anchors)
 

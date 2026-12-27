@@ -1,0 +1,49 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Strict Ramanujan signings of three sparse Hermitian orthogonality graphs}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 27, 2026}
+\hypersetup{pdfauthor={Ximing Wang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give explicit finite computational certificates for strict two-sided Ramanujan signings of the sparse non-isotropic Hermitian orthogonality graphs $NU(3,q)$ for $q=3,5,7$. In particular the squared signed spectral radii are strictly below $17,73,162$, respectively. The verification uses integer congruences and strict diagonal dominance, not floating-point eigenvalue tests. We make no claim for general $q$ or the full Ramanujan-base signing conjecture.
+\end{abstract}
+\begin{theorem}
+For $q\in\{3,5,7\}$ let $A_q$ be the adjacency matrix of the graph whose vertices are the non-isotropic projective lines in $\mathbb F_{q^2}^3$ and whose edges join distinct orthogonal lines for the standard Hermitian form. There is a real symmetric signing $S_q$, satisfying $|S_q|=A_q$ entrywise, with
+\[
+\|S_3\|^2<17,\quad \|S_5\|^2<73,\quad \|S_7\|^2<162.
+\]
+Each bound is strictly below $4(d_q-1)$, where $d_q=q(q-1)$. The base graphs are connected, non-bipartite, simple Ramanujan graphs.
+\end{theorem}
+\begin{proof}
+The accompanying verifier constructs the graphs over $\mathbb F_q[t]/(t^2-c)$ with the least positive nonsquare $c\ge2$, conjugation $t\mapsto-t$, canonical leading coordinate $1$, and lexicographic ordering of pairs of field coefficients. It checks the adjacency independently by two exact implementations of the Hermitian product. Direct integer matrix identities give
+\[
+n_q=q^2(q^2-q+1),\quad A_q\mathbf1=d_q\mathbf1,\qquad
+(A_q^2-q^2I)(A_q+I)=q(q-2)J.
+\]
+The adjacency is symmetric with zero diagonal and the verifier detects a triangle. Since $d_q>q$, the identity on $\mathbf1^\perp$ makes $d_q$ simple, proves connectedness, and bounds every other eigenvalue in absolute value by $q<2\sqrt{d_q-1}$. The existence of a triangle proves non-bipartiteness.
+
+The attached JSON files specify each sign in the lexicographically ordered strict upper-triangular edge list, then reflected symmetrically. Write $M_q=T_q I-S_q^2$ for $T_3=17,T_5=73,T_7=162$. For each pinned signing the verifier constructs an integer lower-triangular matrix $C$ with strictly positive diagonal and verifies, using exact integer arithmetic, that the symmetric matrix $G=CM_qC^\top$ obeys
+\[
+2G_{ii}-\sum_j|G_{ij}|>0
+\]
+in every row. Hence $G$ is positive definite by strict diagonal dominance, and $M_q$ is positive definite by invertible congruence. This proves the asserted norm bounds. Approximate Cholesky decomposition only proposes $C$; the verifier cannot accept a witness except by exact matrix products and inequalities with explicit integer-overflow guards. Representative checked minima are as follows.
+\[
+\begin{array}{rrrrrr}
+\toprule
+q&n_q&d_q&T_q&\min_i (2G_{ii}-\sum_j|G_{ij}|)&\max|C_{ij}|\\
+\midrule
+3&63&6&17&99393298&4448\\
+5&525&20&73&89549619&2178\\
+7&2107&42&162&39574626&1221\\
+\bottomrule
+\end{array}
+\]
+\end{proof}
+\paragraph{Scope and precedent.}
+The unsigned spectrum is classical, e.g. Piterman--Welker, arXiv:2208.12626, Theorem 1.3. The projective quadratic-character weighing-matrix construction for dense complements is also classical; it is not claimed here. The present result deals only with three explicitly certified finite sparse graphs, improves the preceding $q=3$ bound of $19$, and does not resolve the infinite family $NU(3,q)$. A targeted literature check found no matching explicit sparse signings for these parameters, but absence of a search hit is not priority proof.
+\paragraph{Reproducibility and assistance.}
+Run \texttt{python verify.py} in the directory containing the three signs files. NumPy and SciPy are required. The author acknowledges AI assistance in certificate discovery and verification (Gemini and OpenAI dot).
+\end{document}

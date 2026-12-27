@@ -1,0 +1,3 @@
+q=3 n=63 d=6 edges=189 bound sqrt(17), integer congruence positive margin 99393298, largest abs C=4448
+q=5 n=525 d=20 edges=5250 bound sqrt(73), integer congruence positive margin 89549619, largest abs C=2178
+q=7 n=2107 d=42 edges=44247 bound sqrt(162), integer congruence positive margin 39574626, largest abs C=1221

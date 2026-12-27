@@ -75,3 +75,7 @@ Independent R11 reconstruction: every cyclic Latin-square graph of order r≥2 a
 [Manuscript](ramanujan-kneser-k3/paper.pdf) · [TeX](ramanujan-kneser-k3/paper.tex) · [Scope and priority](ramanujan-kneser-k3/PRIORITY.md) · [Verification](ramanujan-kneser-k3/).
 
 K(8,3) explicit norm<5<6, 56 exact positive Bareiss minors, 2352 classification controls. Combined previous families closes ordinary Ramanujan Kneser bases k≥2, not general Bilu–Linial. Local P/46; parent E/88 retained. Prior symplectic construction credited. No Lean verification or general-conjecture claim.
+
+## Three sparse Hermitian Ramanujan signings (R23+) — December 27, 2026
+
+[PDF](sparse-hermitian-finite-signings/paper.pdf) · [TeX](sparse-hermitian-finite-signings/paper.tex) · [Scope and verification](sparse-hermitian-finite-signings/). Exact norm-squared upper bounds <17,73,162 for sparse NU(3,q) at q=3,5,7 (Ramanujan limits 20,76,164), n=63,525,2107; independent graph and integer congruence certificates. Dense weighing matrix classical; no infinite-family result. E/88 retained, no Lean.

@@ -398,8 +398,14 @@ theorem twirlSum_mul_P2 (X : Matrix TwoQ TwoQ ℂ) :
     rw [Finset.sum_comm]
     apply Finset.sum_congr rfl
     intro s _
-    simp_rw [pairAction_conj_apply, mul_assoc]
-    rw [← Finset.sum_mul]
+    rw [show (∑ ε : SignVec, (pairAction (π, ε) * X * (pairAction (π, ε))ᴴ) p s * P2 s q) =
+        (∑ ε : SignVec, sgnVal (ε (π.symm p.1)) * sgnVal (ε (π.symm p.2)) *
+          sgnVal (ε (π.symm s.1)) * sgnVal (ε (π.symm s.2))) *
+          X (π.symm p.1, π.symm p.2) (π.symm s.1, π.symm s.2) * P2 s q by
+      rw [Finset.sum_mul, Finset.sum_mul]
+      apply Finset.sum_congr rfl
+      intro ε _
+      rw [pairAction_conj_apply]]
     rfl
   rw [hLHS]
   have hinner : ∀ π : Equiv.Perm (Fin 3),
@@ -411,7 +417,8 @@ theorem twirlSum_mul_P2 (X : Matrix TwoQ TwoQ ℂ) :
     intro π
     by_cases hp : p.1 = p.2
     · have hP2pq : P2 p q = 0 := by
-        simp [P2, swapMat, Matrix.one_apply, hp, Prod.ext_iff, and_comm]
+        simp only [P2, swapMat, Matrix.sub_apply, Matrix.one_apply, Prod.ext_iff, hp]
+        by_cases h1 : p.2 = q.1 <;> by_cases h2 : p.2 = q.2 <;> simp [h1, h2]
       rw [hP2pq, mul_zero]
       apply Finset.sum_eq_zero
       intro s _
@@ -419,7 +426,8 @@ theorem twirlSum_mul_P2 (X : Matrix TwoQ TwoQ ℂ) :
       have hps : π.symm p.1 = π.symm p.2 := by rw [hp]
       by_cases hs : s.1 = s.2
       · have hP2sq : P2 s q = 0 := by
-          simp [P2, swapMat, Matrix.one_apply, hs, Prod.ext_iff, and_comm]
+          simp only [P2, swapMat, Matrix.sub_apply, Matrix.one_apply, Prod.ext_iff, hs]
+          by_cases h1 : s.2 = q.1 <;> by_cases h2 : s.2 = q.2 <;> simp [h1, h2]
         simp [hP2sq]
       · have hss : π.symm s.1 ≠ π.symm s.2 := fun h => hs (π.symm.injective h)
         have hcond : ¬((π.symm p.1 = π.symm p.2 ∧ π.symm s.1 = π.symm s.2) ∨
@@ -431,7 +439,7 @@ theorem twirlSum_mul_P2 (X : Matrix TwoQ TwoQ ℂ) :
           · simp only [Prod.mk.injEq] at h
             exact hss (by rw [← h.1, ← h.2, hps])
           · exact hss (by rw [← h1, ← h2, hps])
-        rw [if_neg hcond, zero_mul, zero_mul]
+        rw [ite_eq_right hcond, zero_mul, zero_mul]
     · have hpp : π.symm p.1 ≠ π.symm p.2 := fun h => hp (π.symm.injective h)
       have hne_swap : p ≠ (p.2, p.1) := by
         intro h; exact hp (congrArg Prod.fst h)
@@ -460,9 +468,10 @@ theorem twirlSum_mul_P2 (X : Matrix TwoQ TwoQ ℂ) :
             rw [if_neg hc, if_neg h1, if_neg h2, zero_mul, zero_mul, add_zero]
       simp_rw [hterm, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
       have hP2_antisym : P2 (p.2, p.1) q = -P2 p q := by
-        simp only [P2, swapMat, Matrix.sub_apply, Matrix.one_apply, Matrix.of_apply, Prod.ext_iff]
-        by_cases ha : p.2 = q.1 ∧ p.1 = q.2 <;> by_cases hb : p.1 = q.1 ∧ p.2 = q.2 <;>
-          simp [ha, hb]
+        simp only [P2, swapMat, Matrix.sub_apply, Matrix.one_apply, Prod.ext_iff]
+        by_cases h1 : p.1 = q.1 <;> by_cases h2 : p.2 = q.2 <;>
+          by_cases h3 : p.1 = q.2 <;> by_cases h4 : p.2 = q.1 <;>
+          simp [h1, h2, h3, h4]
       rw [hP2_antisym]
       ring
   simp_rw [hinner, ← Finset.sum_mul]
@@ -473,7 +482,8 @@ theorem twirlSum_mul_P2 (X : Matrix TwoQ TwoQ ℂ) :
       Matrix.trace (P2 * X) * P2 p q := by
     by_cases hp : p.1 = p.2
     · have hP2pq : P2 p q = 0 := by
-        simp [P2, swapMat, Matrix.one_apply, hp, Prod.ext_iff, and_comm]
+        simp only [P2, swapMat, Matrix.sub_apply, Matrix.one_apply, Prod.ext_iff, hp]
+        by_cases h1 : p.2 = q.1 <;> by_cases h2 : p.2 = q.2 <;> simp [h1, h2]
       rw [hP2pq, mul_zero, mul_zero]
     · congr 1
       have htrace_eq : Matrix.trace (P2 * X) =

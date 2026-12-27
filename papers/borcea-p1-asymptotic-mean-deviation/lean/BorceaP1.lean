@@ -18103,7 +18103,7 @@ theorem thm_small_normalized {m : ℕ} (nc : NormalizedCounterexample m)
                   (Real.exp_pos (1 - ((m + 1 : ℕ) : ℝ) * ‖nc.b‖ ^ 2 / 8)).le
                 rw [mul_one] at hstep
                 have hF1_eq : F 1 = ∏ k : Fin m, (1 - (nc.z 0 - nc.b) / (nc.z 0 - nc.ζ k)) := by
-                  simp [F, v, c]
+                  simp [F, v, c, a]
                 rw [hF1_eq]
                 exact hF1.trans hstep
               have hmb : (1225 : ℝ) ≤ ((m + 1 : ℕ) : ℝ) * ‖nc.b‖ ^ 2 := by

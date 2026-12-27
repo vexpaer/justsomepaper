@@ -76,3 +76,7 @@ Eight new rank-ten exact masks (68 comparisons) and two redundant controls (12),
 ## Rank-eleven and additional rank-ten masks (R19) — December 27, 2026
 
 [PDF](rank-eleven-ternary-masks/paper.pdf) · [TeX](rank-eleven-ternary-masks/paper.tex) · [Scope and verification](rank-eleven-ternary-masks/). A/74 retained. Rank 11, finite v5≥2, heights 3/4 give six new nonredundant masks; rank 10, v3=3, v5≥2 four more masks, 56 exact comparisons (one redundant control). No global lower bound, general conjecture, or Lean.
+
+## Rank-twelve ternary-layer divisibility (R20+) — December 27, 2026
+
+[PDF](rank-twelve-third-ternary-layer/paper.pdf) · [TeX](rank-twelve-third-ternary-layer/paper.tex) · [Scope and verification](rank-twelve-third-ternary-layer/). ω(Q)=12, v3=3 ⇒25|Q,13|Q and (49|Q or121|Q), all finite remaining heights; original rank11 R20 redundant and omitted. Two independent 16/16 exact DP replays. No global period record or Lean; A/74 retained.

@@ -1,0 +1,96 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Higher harmonic obstructions to three simultaneous ellipse orbit averages}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 27, 2026}
+\hypersetup{pdfauthor={Ximing Wang}}
+\begin{document}\maketitle
+\begin{abstract}
+For near-circular ellipses with squared semiaxes $1\pm\kappa$, every bounded right inverse of the simultaneous unweighted normal-angle orbit-average operators for orders $(3,4,6)$ and $(3,4,5)$ has norm at least of order $\kappa^{-9}$ and $\kappa^{-8}$, respectively, as $\kappa\downarrow0$. The proof uses exact finite algebraic cancellation and a uniform complex-annulus Fourier-tail estimate. This strengthens the preceding $\kappa^{-2}$ necessary bounds. It makes no assertion of existence of a right inverse or of nonlinear caustic persistence.
+\end{abstract}
+Use the normal angle $\sigma$ on the circle with normalized Lebesgue measure. The established confocal geometry and analytic parameter regularity from the fixed-pair theorem give
+\[
+ \rho_q={[(1+\kappa x)(1-v_q(\kappa)\kappa x)]^{-1/2}\over
+ \langle [(1+\kappa x)(1-v_q(\kappa)\kappa x)]^{-1/2}\rangle},
+ \quad x=\cos2\sigma,\quad v_q(0)=\tau_q=\tan^2(\pi/q).
+\]
+The invariant angle $\Theta_q(\sigma)=\int_0^\sigma\rho_q(t)\,dt$ conjugates the orbit shift to rotation by $2\pi/q$. The orbit average $P_q$ has invariant function range $Z_q$ and its Lebesgue adjoint fixes $\rho_q u$ for every $u\in Z_q$. In particular, for even nonnegative $f$ divisible by $q$ the functions
+\[
+ V_{q,f}=\rho_q\cos(f\Theta_q)
+\]
+are adjoint-invariant, real, even and $\pi$-periodic. Their normalized means equal one for $f=0$ and zero otherwise, by change of variable to $\Theta_q$.
+
+\begin{theorem}
+For $Q=(3,4,6)$ and $Q=(3,4,5)$ there exist constants $c_Q,\epsilon_Q>0$ such that any bounded linear right inverse of $(P_q)_{q\in Q}:L^2\to\prod_{q\in Q} Z_q$ has norm at least $c_Q\kappa^{-9}$ and $c_Q\kappa^{-8}$, respectively, for $0<\kappa<\epsilon_Q$.
+\end{theorem}
+\begin{proof}
+Set $z=e^{2i\sigma}$, and introduce independent variables $X=\kappa z$, $Y=\kappa/z$. For sufficiently small fixed $r>0$ and all sufficiently small positive $\kappa$, the density extends to a holomorphic function of $X,Y$ on a bidisc of radius $2r$:
+\[
+ H_{\kappa,q}(X,Y)=
+ \frac{[(1+(X+Y)/2)(1-v_q(\kappa)(X+Y)/2)]^{-1/2}}{\mu_q(\kappa)},
+\]
+where $\mu_q$ is the real-angle normalization above. Both factors stay within a disc centered at one of radius less than $1/2$ by choosing $r$ small, since the finitely many $v_q$ stay bounded; $\mu_q\to1$. Thus the Taylor coefficients $a_{mn}(\kappa)$ of $H$ are bounded by $C(2r)^{-m-n}$ uniformly. On the annulus $|X|,|Y|\le r$, the absolutely convergent series
+\[
+ B_{\kappa,q}(X,Y)=
+ \sum_{m\ne n}a_{mn}(\kappa)\frac{X^mY^n-\kappa^{m+n}}{m-n}
+\]
+is uniformly bounded. The diagonal terms of $H(\kappa z,\kappa/z)$ sum exactly to one (normalization), so differentiation along real $\sigma$ yields
+\[
+ 2i(\Theta_q(\sigma)-\sigma)=B_{\kappa,q}(\kappa z,\kappa/z).
+\]
+This also supplies a single-valued holomorphic representation of the required even-frequency powers on the annulus, without an arbitrary complex integral path. Write $k=f/2$. On $z=w/\kappa$ with $|w|=r$,
+\[
+ \kappa^k V_{q,f}(w/\kappa)=\frac{H_{\kappa,q}(w,\kappa^2/w)}2
+ \big[w^k e^{kB_{\kappa,q}}+\kappa^{2k}w^{-k}e^{-kB_{\kappa,q}}\big].
+\]
+For $k=0$ the right-hand side is $H$. Uniform dominated convergence of the bidisc series on this contour shows that $H\to R_q(w)$ and $B\to\sum_{j\ge1}r_{q,j}w^j/j$, where
+\[
+ R_q(w)=(1+w/2)^{-1/2}(1-\tau_q w/2)^{-1/2}=\sum_{j\ge0}r_{q,j}w^j,\quad
+ E_q(w)=\exp\Big(\sum_{j\ge1}r_{q,j}w^j/j\Big).
+\]
+In fact the limiting scaled Fourier coefficients follow directly by the contour formula. If $M_{s,(q,f)}$ is the coefficient of $z^s$ in $V_{q,f}$, then
+\[
+ \lim_{\kappa\to0}\kappa^{k-s}M_{s,(q,f)}
+ =
+ \begin{cases}
+ [w^s]R_q,& f=0,\\
+ \frac12[w^{s-k}](R_qE_q^k),&f>0,
+ \end{cases}
+\]
+with negative power coefficients zero. The same formula gives boundedness of the entire scaled function on the contour.
+
+For $(3,4,6)$ choose the ten columns
+\[
+(3,0),(4,0),(6,0),(4,4),(3,6),(6,6),(4,8),
+(3,12),(4,12),(6,12),
+\]
+and for $(3,4,5)$ choose the nine columns
+\[
+(3,0),(4,0),(5,0),(4,4),(3,6),(4,8),(5,10),(3,12),(4,12).
+\]
+Let $d$ be the number of columns. In each case the scaled limit matrix with rows $s=0,\ldots,d-2$ and first column removed has nonzero determinant, respectively
+$175/3456$ and $7(\sqrt5-2)/256$. These values can be reproduced by the accompanying exact script via binomial convolution, the recurrence $e_j=k\sum_{i=1}^j r_{q,i}e_{j-i}/j$ for the coefficients of $E_q^k$, and exact field determinants. Thus the scaled finite matrix remains invertible for sufficiently small $\kappa$. Set $c_1=1$ and solve for coefficients $c_j=\kappa^{f_j/2}b_j$ for the other columns, making rows $0,\ldots,d-2$ vanish exactly. The $b_j$ are bounded because the scaled system converges to an invertible system. No approximate cancellation is used.
+
+Let $r_\kappa=\sum_j c_jV_{q_j,f_j}$; the sum of the scaled functions is uniformly bounded on $|w|=r$. Consequently its original Fourier coefficient at $z^s$ is bounded by $C(\kappa/r)^s$ for every $s\ge0$. The low coefficients vanish exactly; negative coefficients equal the positive because the functions are even. Parseval now gives
+\[
+ \|r_\kappa\|_2^2\le 2C^2\frac{(\kappa/r)^{2(d-1)}}{1-(\kappa/r)^2}
+ =O(\kappa^{2(d-1)}).
+\]
+Write $r_\kappa=\sum_{q\in Q}r_q$ by collecting columns. Each $P_q^*r_q=r_q$, and the first component has mean one. If $h=J(1,0,0)$ then
+\[
+ 1=\sum_q\langle P_qh,r_q\rangle=\langle h,r_\kappa\rangle
+ \le\|J\|\,\|r_\kappa\|_2.
+\]
+This gives the claimed powers for $d=10,9$. All thresholds and constants here are existential, not a certified numerical interval.
+\end{proof}
+
+\paragraph{Scope and provenance.}
+The invariant density and parameter regularity are inherited from the classical ellipse geometry and the preceding fixed-pair manuscript; the constant-density Vandermonde argument of the earlier simultaneous-$N$ supplement provides only exponent $N-1$. Gemini2 G2-04 proposed the extra invariant trigonometric modes and exact matrices; independent review reconstructed the determinants and repaired the annulus proof by using two independent complex variables and an absolutely convergent, normalized Laurent primitive. This is a mathematical strengthening of the necessary bound only, not a solution to PC-6259, existence of a right inverse, nor an all-degree superpolynomial claim. No Lean formalization. AI assistance in discovery, reconstruction and verification.
+\begin{thebibliography}{9}
+\bibitem{bialy} M. Bialy, Mather $\beta$-Function for Ellipses and Rigidity, Entropy 24 (2022), 1600, DOI:10.3390/e24111600.
+\bibitem{prior} X. Wang, All distinct fixed-order pairs of near-circular ellipse orbit averages, 2026, \href{https://github.com/vexpaer/justsomepaper/tree/3665e11172d8b00ea9e4da6ab75eb1dec382b7d9/papers/ellipse-orbit-average-joint-surjectivity/all-fixed-order-pairs}{fixed version}.
+\bibitem{ngroup} X. Wang, A hierarchy of necessary right-inverse bounds for simultaneous caustic averages, 2026, \href{https://github.com/vexpaer/justsomepaper/tree/7c2d77b/papers/ellipse-orbit-average-joint-surjectivity/simultaneous-ngroup-lower-bound}{preceding supplement}.
+\end{thebibliography}
+\end{document}

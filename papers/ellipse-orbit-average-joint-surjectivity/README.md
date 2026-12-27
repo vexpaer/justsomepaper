@@ -33,3 +33,7 @@ For every fixed real s>1, simultaneous triangular and quadrilateral orbit-averag
 [Manuscript](simultaneous-ngroup-lower-bound/paper.pdf) · [TeX](simultaneous-ngroup-lower-bound/paper.tex) · [Scope and priority](simultaneous-ngroup-lower-bound/PRIORITY.md) · [Verification](simultaneous-ngroup-lower-bound/).
 
 Any fixed N≥2 distinct reciprocal caustics q_i≥3, necessary inverse norm Ω(κ^{−(N−1)}) if inverse exists; triple (3,4,6) >4/(3κ²), κ≤.001. Conditional, no N≥3 surjectivity. Local A/68, parent E/75 retained. No Lean verification or general-conjecture claim.
+
+## Higher harmonic three-order obstructions (N3 R7) — December 27, 2026
+
+[PDF](three-order-higher-harmonic-obstructions/paper.pdf) · [TeX](three-order-higher-harmonic-obstructions/paper.tex) · [Scope and verification](three-order-higher-harmonic-obstructions/). Necessary inverse norms Ω(κ^-9) for (3,4,6), Ω(κ^-8) for (3,4,5); exact scaled determinants and repaired holomorphic Fourier tail, existential constants. No surjectivity, nonlinear persistence or general N claim. E/75 retained; no Lean.

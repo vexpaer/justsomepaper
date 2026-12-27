@@ -1,0 +1,2 @@
+# Higher harmonic three-order inverse obstructions
+Gemini2 R7 independently repaired. For fixed orders (3,4,6) or (3,4,5), every bounded right inverse, if it exists, has norm Omega(kappa^-9) or Omega(kappa^-8) respectively as kappa→0. Exact scaled determinants 175/3456 and 7(sqrt(5)−2)/256, with uniform holomorphy and Fourier-tail control; no numerical cutoff claimed. Improves earlier general N−1 lower exponent for these two triples; neither surjectivity nor nonlinear caustics follows. Run verify.py (SymPy); unformalized, priority provisional.

@@ -1,0 +1,50 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.76in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A Unified Five-Counter Draw and Four-Pair Defense in Catch-Up}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 27, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We establish an exact five-counter draw requiring only that the larger lower endpoint is at least twice the singleton minus one. This combines and strictly extends the two earlier sufficient regimes. As a consequence we prove a nonpositive margin for four unit-gap pairs on an expanded intermediate-gap band. The reverse four-pair inequality and the original Catch-Up conjecture remain open.
+\end{abstract}
+Let $V(S,d)$ be the current mover's optimal final score margin with remaining positive integer counters $S$ and deficit $d\ge0$. A turn takes at least one counter, stopping on first catch-up (including equality) or exhaustion. At catch-up the resulting surplus becomes the opponent's deficit. Write $P(t)=\{t,t+1\}$. We use the already proved two-pair tie $V(P(a)\cup P(b),0)=0$ for positive $a,b\ge a+2$, and three disjoint unit pairs at deficit one have nonpositive value for all positive lower endpoints \cite{v33}. For a singleton $\{t\}$ the value is $t-d$; for one pair and $1\le d\le t$ it is $1-d$ (take one counter, after which the opponent takes the other); a game exhausted with total at most $d$ has value $\sum S-d$.
+
+\begin{lemma}
+For $x\ge1$, $t\ge x+2$, $V(\{x,t,t+1\},x+1)\le0$. If additionally $t\ge2x-1$, then $V(\{x,t,t+1\},x-1)\le0$.
+\end{lemma}
+\begin{proof}
+At deficit $x+1$, opening $x$ forces the same mover to take $t$ or $t+1$; the opponent takes its mate, yielding margin $-2$ or $0$. Opening $t$ alone, reply $t+1$, leaving $x$ at deficit $x+2$; opening $t+1$, reply $t$, leaving $x$ at deficit $x$. At deficit $x-1$ opening $x$ leaves a pair at deficit one, a tie. Opening $t$ is answered by $t+1$, leaving $x$ at deficit $x$. Opening $t+1$ gives the opponent deficit $t-x+2>x$; the legal reply $x$ then $t$ exhausts the game with opponent surplus $2x-2\ge0$.
+\end{proof}
+
+\begin{theorem}[Unified ST]
+For all integers $x\ge1$, $a\ge x+2$ and $b\ge\max(a+2,2x-1)$,
+\[
+ V(\{x\}\cup P(a)\cup P(b),x)=0.
+\]
+\end{theorem}
+\begin{proof}
+Taking $x$ gives a tied two-pair position and thus ensures at least zero. For the upper bound respond to each possible opening. The first is $x$: use the same tied-pair result. A lower endpoint $a$ or $b$ is answered by its upper mate, leaving a three-counter position at deficit $x+1$, covered by the lemma. Opening $a+1$ is answered by $a$, leaving the triple $\{x,b,b+1\}$ at deficit $x-1$, covered by the second half of the lemma.
+
+Opening $b+1$ gives the opponent deficit $b+1-x$. If $b>a+x$, the opponent takes $a+1$ then $b$, leaving $\{x,a\}$ at deficit $x+a$, a tie. If $b=a+x$, the opponent takes $a+1$ alone, as equality stops the turn: the next position $\{x,a,b\}$ is tied, because $b=x+a$. More explicitly, opening $b$ leaves total $b$ at deficit $b$; opening $x$ permits reply $b$, leaving $a$ at deficit $a$; opening $a$ permits reply $b$, leaving $x$ at deficit $x$.
+
+If $b<a+x$, the opponent takes $a+1$ alone, leaving $\{x,a,b\}$ at deficit $a+x-b$. This is positive and strictly less than $x$ (since $b>a$). Opening $x$ yields surplus $b-a$, answered by $b$, then $a$ at deficit $a$; opening $a$ yields $b-x$, answered by $b$, then $x$ at deficit $x$. Opening $b$ yields $d'=2b-a-x$. Since $b\ge a+2$ and $b\ge2x-1$, we have $2b\ge a+2x+1$, so $d'>x$. Also $d'<a+x$ by $b<a+x$. The opponent legally takes $x$ then $a$ to exhaust the game with positive surplus $2(a+x-b)$. All branches therefore have value at most zero.
+\end{proof}
+
+\begin{theorem}
+Let $B_4=\bigcup_{i=1}^4P(u_i)$, with $u_1\ge1$, $u_2\ge u_1+2$, $u_3\ge\max(u_2+2,2u_1-1)$, $u_4\ge\max(u_3+2,2u_2-1)$. Then $V(B_4,0)\le0$.
+\end{theorem}
+\begin{proof}
+On an opening $u_i$ reply $u_i+1$, leaving three unit pairs at deficit one, covered by \cite{v33}. On opening $u_1+1$, reply $u_1$ then $u_2+1$, leaving singleton $u_2$ and pairs $P(u_3),P(u_4)$ at deficit $u_2$. The unified ST theorem applies. On opening $u_i+1$ for $i=2,3,4$, reply $u_i$ then $u_1+1$. The resulting state has singleton $u_1$ and the remaining two upper pairs at deficit $u_1$. The first pair is always at least $u_1+2$, the second at least $2u_1-1$, with disjointness, by the displayed assumptions. ST again applies. In each two-counter reply the first counter falls one short, so the second is legal. Consequently the opponent prevents any positive margin.
+\end{proof}
+
+\section*{Scope, independent verification and attribution}
+The previous manuscript \cite{v36} proved four-pair draws with $u_3\ge2u_2+1$ and arbitrary positive minimum, using two different sufficient regimes for the five-counter state. The new unified bound covers e.g. $x=6,a=8,b=11$, not satisfying either former ST regime. The expanded four-pair upper bound alone includes e.g. $u=(6,8,11,15)$ outside both the earlier separated and tight-endpoint criteria. No four-pair lower bound for the expanded band is claimed. The independent whole-turn verifier checks finite instances, legal reply paths and equality boundaries; the analytic proofs above—not the finite strings—establish the all-parameter claims. The private v37 Gemini2 draft had illegal intermediate stops in triple states and an equality case; the present argument repairs these. Cowgill endpoint work, Cairn C-154 long-shift results, and external LTS PR \#373874 whole-turn framework credited. No exhaustive first-priority claim, no Lean proof, no general original even-total conjecture solution. AI-assisted derivation and verification.
+\begin{thebibliography}{9}\small
+\bibitem{v33} X. Wang, Low-Deficit Bounds for Two and Three Unit Pairs in Catch-Up, December 2026. \url{https://github.com/vexpaer/justsomepaper/commit/cb797e43aeff6b486ae7c6c09dc0c0efe523c1c5}.
+\bibitem{v36} X. Wang, Four Separated Unit Pairs in Catch-Up with Arbitrary Positive Minimum, December 2026. \url{https://github.com/vexpaer/justsomepaper/commit/d5352febe334e47431d681b127bf88d75a14a136}.
+\end{thebibliography}
+\end{document}

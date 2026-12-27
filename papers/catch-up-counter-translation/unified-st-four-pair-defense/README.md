@@ -1,0 +1,2 @@
+# Unified five-counter draw and expanded four-pair defense
+Gemini2 v37 independently repaired. Unified ST gives exact draw for {x,a,a+1,b,b+1}, x>=1, a>=x+2, b>=max(a+2,2x−1). Expanded four-pair P2 upper defense covers u3>=max(u2+2,2u1−1), u4>=max(u3+2,2u2−1). Corrected mandatory stops and equality at b=a+x; no lower bound on the expanded band. Exact independent 940 ST cases, 156 equality boundaries and 896 four-pair defenses PASS. No general or Lean claim. Run verify.py.

@@ -1,0 +1,36 @@
+=== rank12 h3=3 h5=1 13 absent (v5=eq1, K5=1, ms=40) ===
+  h3_(5+9) b*=0 (m0=5/14, th=0): L=0.69406589 1-L=+0.30593411 (91/91d) PASS=True
+  h3_(5+9) b*=1 (m0=25/58, th=1): L=0.68413556 1-L=+0.31586444 (92/92d) PASS=True
+  h3_(6+8) b*=0 (m0=3/7, th=0): L=0.68742367 1-L=+0.31257633 (90/90d) PASS=True
+  h3_(6+8) b*=1 (m0=45/89, th=1): L=0.66878693 1-L=+0.33121307 (92/92d) PASS=True
+  => CERTIFIED: True (max L = 0.69406589 at h3_(5+9), b*=0 (m0=5/14, th=0))
+
+=== rank12 h3=3 h5=1 13 present (v5=eq1, K5=1, ms=40) ===
+  h3_(5+9) b*=0 (m0=5/14, th=0): L=0.90585739 1-L=+0.09414261 (86/86d) PASS=True
+  h3_(5+9) b*=1 (m0=25/58, th=1): L=0.92239492 1-L=+0.07760508 (86/86d) PASS=True
+  h3_(6+8) b*=0 (m0=3/7, th=0): L=0.88830957 1-L=+0.11169043 (85/85d) PASS=True
+  h3_(6+8) b*=1 (m0=45/89, th=1): L=0.89730064 1-L=+0.10269936 (87/87d) PASS=True
+  => CERTIFIED: True (max L = 0.92239492 at h3_(5+9), b*=1 (m0=25/58, th=1))
+
+=== rank12 h3=3 h5>=2 13 absent (v5=ge2, K5=5, ms=35) ===
+  h3_(5+9) b*=0 (m0=5/14, th=0): L=0.88821516 1-L=+0.11178484 (94/94d) PASS=True
+  h3_(5+9) b*=1 (m0=25/58, th=1): L=0.91999362 1-L=+0.08000638 (93/93d) PASS=True
+  h3_(6+8) b*=0 (m0=3/7, th=0): L=0.86989939 1-L=+0.13010061 (89/89d) PASS=True
+  h3_(6+8) b*=1 (m0=45/89, th=1): L=0.88692650 1-L=+0.11307350 (96/96d) PASS=True
+  => CERTIFIED: True (max L = 0.91999362 at h3_(5+9), b*=1 (m0=25/58, th=1))
+
+=== rank12 h3=3 h5>=2 h7=h11=1 (v5=ge2, K5=5, ms=35) ===
+  h3_(5+9) b*=0 (m0=5/14, th=0): L=0.95363540 1-L=+0.04636460 (78/78d) PASS=True
+  h3_(5+9) b*=1 (m0=25/58, th=1): L=0.99979328 1-L=+0.00020672 (78/78d) PASS=True
+  h3_(6+8) b*=0 (m0=3/7, th=0): L=0.93195654 1-L=+0.06804346 (78/78d) PASS=True
+  h3_(6+8) b*=1 (m0=45/89, th=1): L=0.96049626 1-L=+0.03950374 (81/81d) PASS=True
+  => CERTIFIED: True (max L = 0.99979328 at h3_(5+9), b*=1 (m0=25/58, th=1))
+
+=== SUMMARY (NO GLOBAL Q LOWER-BOUND RECORD CLAIMED) ===
+  Passed 16/16 exact integer/Fraction checks (elapsed 1.36s).
+  Certified theorems (4/4):
+    - rank12 h3=3 h5=1 13 absent
+    - rank12 h3=3 h5=1 13 present
+    - rank12 h3=3 h5>=2 13 absent
+    - rank12 h3=3 h5>=2 h7=h11=1
+SCRIPT_SHA256=ca111cd3459cfca3f2a466ba11b0b27e3a31e8cae77261cf59d6f6465e9f2cf5

@@ -69,3 +69,7 @@ Repaired exact draw proof for u1≥3,u2≥u1+2,u3≥2u2+1,u4≥u3+2, arbitrary u
 ## Four separated pairs, arbitrary positive minimum (v36) — December 27, 2026
 
 [PDF](four-pair-small-start-closure/paper.pdf) · [TeX](four-pair-small-start-closure/paper.tex) · [Scope and verification](four-pair-small-start-closure/). A/71 retained. Extends four-pair separated-gap draw to u1=1,2, using earlier already-proved all-positive three-pair sign-cell lemma; 720 new whole-turn boards and 720 fixed openings. u3≥2u2+1, otherwise arbitrary gaps. General conjecture open, no Lean.
+
+## Unified five-counter draw and expanded four-pair defense (v37) — December 27, 2026
+
+[PDF](unified-st-four-pair-defense/paper.pdf) · [TeX](unified-st-four-pair-defense/paper.tex) · [Scope and verification](unified-st-four-pair-defense/). Unified ST five-counter exact draw and expanded four-pair upper bound, repaired mandatory stops and equality branch. 940 whole-turn checks, 156 boundaries, 896 four-pair checks. No general lower bound or original conjecture; A/71 retained, no Lean.

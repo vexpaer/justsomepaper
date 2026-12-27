@@ -140,3 +140,6 @@ name = "QutritGateIntegrals"
 
 [[lean_lib]]
 name = "QutritFull"
+
+[[lean_lib]]
+name = "QutritEntropy"

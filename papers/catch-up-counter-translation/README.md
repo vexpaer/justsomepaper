@@ -64,3 +64,8 @@ Independent Gemini2 v24/v25 reconstruction: symbolic infinite-translation Catch-
 [Manuscript](four-unit-pair-separated-gap/paper.pdf) · [TeX](four-unit-pair-separated-gap/paper.tex) · [Scope and priority](four-unit-pair-separated-gap/PRIORITY.md) · [Verification](four-unit-pair-separated-gap/).
 
 Repaired exact draw proof for u1≥3,u2≥u1+2,u3≥2u2+1,u4≥u3+2, arbitrary unbounded gaps; opening u1+1 nonloss. 560 games plus 560 openings. A/71 retained. No Lean verification or general-conjecture claim.
+
+
+## Four separated pairs, arbitrary positive minimum (v36) — December 27, 2026
+
+[PDF](four-pair-small-start-closure/paper.pdf) · [TeX](four-pair-small-start-closure/paper.tex) · [Scope and verification](four-pair-small-start-closure/). A/71 retained. Extends four-pair separated-gap draw to u1=1,2, using earlier already-proved all-positive three-pair sign-cell lemma; 720 new whole-turn boards and 720 fixed openings. u3≥2u2+1, otherwise arbitrary gaps. General conjecture open, no Lean.

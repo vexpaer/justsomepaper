@@ -38,10 +38,10 @@ theorem hermBasis_reconstruct (A : H3) (hA : Matrix.trace A=0) :
   ext a b
   fin_cases a <;> fin_cases b <;>
     simp only [Matrix.sum_apply,Matrix.smul_apply,smul_eq_mul,Matrix.trace,Matrix.diag,
-      Matrix.mul_apply,Fin.sum_univ_succ,Fin.sum_univ_zero,hermBasis,br,bi,g,h22] <;>
+      Matrix.mul_apply,Fin.sum_univ_succ,Fin.sum_univ_zero,hermBasis,br,bi,g] <;>
     norm_num <;> try rw [h22]
   all_goals ring_nf
-  all_goals rw [Complex.I_sq] <;> ring
+  all_goals (rw [Complex.I_sq]; ring)
 
 
 /-- Trace of the product of two Hermitian matrices is real. -/
@@ -71,7 +71,7 @@ theorem orthoHerm_trace_pair (i j : Fin 8) :
     Matrix.trace_smul,smul_eq_mul,hermBasis_trace_pair]
   by_cases h : i=j
   · subst j
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     let r : ℝ := Real.sqrt (g i.val:ℝ)
     have hr : r^2=(g i.val:ℝ) := Real.sq_sqrt (hermWeight_pos i).le
     have hr0 : r≠0 := ne_of_gt (Real.sqrt_pos.2 (hermWeight_pos i))
@@ -106,6 +106,6 @@ theorem orthoHerm_reconstruct (A : H3) (hA : Matrix.trace A=0) :
       change Matrix.trace (hermBasis i*A)/(r:ℂ)^2 = (↑(r⁻¹):ℂ)*Matrix.trace (hermBasis i*A)*(↑(r⁻¹):ℂ)
       have hrc : (r:ℂ)≠0 := by exact_mod_cast hr0
       push_cast
-      field_simp <;> ring
+      field_simp
 
 end QutritWernerHolevo

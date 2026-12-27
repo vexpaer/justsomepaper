@@ -172,7 +172,6 @@ theorem cubic_kernel_columns_quadratic_integral (T : CubicCoeffs)
     calc
       _ = d*(6*(∑ r : Fin 3,∑ s : Fin 3,∑ t : Fin 3,
         T (r,a) (s,b) (t,c)*((U:U3Matrix) r a*(U:U3Matrix) s b*(U:U3Matrix) t c))) := by
-        change 6*f U=_
         have hf : (∑ r : Fin 3,∑ s : Fin 3,∑ t : Fin 3,
           T (r,a) (s,b) (t,c)*(U:U3Matrix) r a*(U:U3Matrix) s b*(U:U3Matrix) t c)=
           ∑ r : Fin 3,∑ s : Fin 3,∑ t : Fin 3,

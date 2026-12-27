@@ -57,7 +57,7 @@ theorem frame_trace_normSq (E : HermFrame) (Z : H3) :
   simp_rw [← frame_trace_star E Z] at h
   rw [Matrix.trace_conjTranspose] at h
   have hmul (z : ℂ) : (z*star z).re=Complex.normSq z := by
-    simp [Complex.star_def,Complex.mul_re,Complex.normSq_apply]
+    simp [Complex.mul_re,Complex.normSq_apply]
   -- The real part of division by the real scalar three is exact.
   have hd (z : ℂ) : (z/3).re=z.re/3 := by
     norm_num [Complex.div_re,Complex.normSq_apply]
@@ -133,7 +133,7 @@ theorem frameDF_pair_relation (E : HermFrame) (i j : Fin 8) :
     exact frame_trace_cycle E i j k
   simp_rw [he,Complex.normSq_apply] at hn
   rw [ht,show Matrix.trace Z=(r:ℂ) from hr] at hn
-  simp only [Complex.ofReal_re,Complex.ofReal_im,mul_zero,zero_add,add_zero] at hn
+  simp only [Complex.ofReal_re,Complex.ofReal_im,mul_zero,add_zero] at hn
   change (∑ k : Fin 8,(frameD E i j k*frameD E i j k+frameF E i j k*frameF E i j k))=p-r*r/3 at hn
   have hq := frame_trace_parseval E Z Z
   simp_rw [he] at hq

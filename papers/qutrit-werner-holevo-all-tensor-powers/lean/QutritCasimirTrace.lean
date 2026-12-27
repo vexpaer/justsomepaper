@@ -152,8 +152,8 @@ theorem symTraceKernel6_real (p q : Fin 36) :
       ⟨fun h => Fin.ext h,fun h => congrArg Fin.val h⟩
     have hq' : (symLeft q).val=(symRight q).val ↔ symLeft q=symRight q :=
       ⟨fun h => Fin.ext h,fun h => congrArg Fin.val h⟩
-    simp only [hp',hq',hp,hq,if_true,if_false,true_or,false_or,or_true,or_false,
-      Int.cast_zero,traceKernel6_real]
+    simp only [hp',hq',hp,hq,ite_true,ite_false,or_true,or_false,
+      traceKernel6_real]
     ring
 
 theorem symTraceKernel_eq_casimir (p q : Fin 36) :

@@ -85,7 +85,7 @@ theorem u3Conj_add (U : U3) (A B : U3Matrix) :
 
 theorem u3Conj_smul (U : U3) (r : ℂ) (A : U3Matrix) :
     u3Conj U (r • A)=r • u3Conj U A := by
-  simp [u3Conj,Matrix.mul_smul,Matrix.smul_mul]
+  simp [u3Conj]
 
 theorem u3Conj_continuous (A : U3Matrix) :
     Continuous (fun U : U3 => u3Conj U A) := by

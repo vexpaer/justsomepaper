@@ -56,8 +56,8 @@ theorem adjTest_second (H : R8Matrix) :
           rw [integral_const_mul,actual_adjoint_second_entry]
           rcases p with ⟨i,j⟩
           rcases q with ⟨k,l⟩
-          by_cases he : i=k <;> by_cases hf : j=l <;>
-            simp [he,hf,pow_two] <;> ring
+          (by_cases he : i=k <;> by_cases hf : j=l <;>
+            simp [he,hf,pow_two]); ring
         simp_rw [hk]
         simp
       · exact fun q _ => hi p q

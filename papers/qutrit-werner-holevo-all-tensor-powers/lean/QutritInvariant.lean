@@ -510,62 +510,62 @@ theorem sl_cubic_invariant_classification
   · have hcase := sl_zero_weight_cases a b c hz
     simp only [slZeroTriples,List.mem_cons,List.not_mem_nil,or_false,Prod.mk.injEq] at hcase
     rcases hcase with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT016
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT017
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT025
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT052
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT061
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT071
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT106
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT107
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT134
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT143
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT160
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT170
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT205
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT236
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT237
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT250
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT263
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT273
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT314
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT326
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT327
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT341
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT362
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT372
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT413
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT431
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT456
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT457
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT465
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT475
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT502
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT520
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT546
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT547
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT564
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT574
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT601
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT610
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT623
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT632
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT645
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT654
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT666
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT667
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT676
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT677
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT701
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT710
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT723
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT732
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT745
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT754
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT766
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT767
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT776
-    · norm_num [slTraceF] <;> simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT777
+    · norm_num [slTraceF]; simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT016
+    · norm_num [slTraceF]; simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT017
+    · norm_num [slTraceF]
+    · norm_num [slTraceF]
+    · norm_num [slTraceF]; simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT061
+    · norm_num [slTraceF]; simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT071
+    · norm_num [slTraceF]; simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT106
+    · norm_num [slTraceF]; simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT107
+    · norm_num [slTraceF]; simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT134
+    · norm_num [slTraceF]; simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT143
+    · norm_num [slTraceF]; simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT160
+    · norm_num [slTraceF]; simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT170
+    · norm_num [slTraceF]; simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT205
+    · norm_num [slTraceF]; simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT236
+    · norm_num [slTraceF]; simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT237
+    · norm_num [slTraceF]; simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT250
+    · norm_num [slTraceF]; simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT263
+    · norm_num [slTraceF]; simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT273
+    · norm_num [slTraceF]; simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT314
+    · norm_num [slTraceF]; simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT326
+    · norm_num [slTraceF]; simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT327
+    · norm_num [slTraceF]; simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT341
+    · norm_num [slTraceF]; simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT362
+    · norm_num [slTraceF]; simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT372
+    · norm_num [slTraceF]; simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT413
+    · norm_num [slTraceF]; simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT431
+    · norm_num [slTraceF]; simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT456
+    · norm_num [slTraceF]; simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT457
+    · norm_num [slTraceF]; simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT465
+    · norm_num [slTraceF]; simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT475
+    · norm_num [slTraceF]; simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT502
+    · norm_num [slTraceF]; simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT520
+    · norm_num [slTraceF]; simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT546
+    · norm_num [slTraceF]; simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT547
+    · norm_num [slTraceF]; simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT564
+    · norm_num [slTraceF]; simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT574
+    · norm_num [slTraceF]; simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT601
+    · norm_num [slTraceF]; simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT610
+    · norm_num [slTraceF]; simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT623
+    · norm_num [slTraceF]; simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT632
+    · norm_num [slTraceF]; simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT645
+    · norm_num [slTraceF]; simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT654
+    · norm_num [slTraceF]; simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT666
+    · norm_num [slTraceF]; simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT667
+    · norm_num [slTraceF]; simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT676
+    · norm_num [slTraceF]; simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT677
+    · norm_num [slTraceF]; simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT701
+    · norm_num [slTraceF]; simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT710
+    · norm_num [slTraceF]; simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT723
+    · norm_num [slTraceF]; simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT732
+    · norm_num [slTraceF]; simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT745
+    · norm_num [slTraceF]; simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT754
+    · norm_num [slTraceF]; simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT766
+    · norm_num [slTraceF]; simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT767
+    · norm_num [slTraceF]; simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT776
+    · norm_num [slTraceF]; simpa only [zero_mul,one_mul,zero_add,add_zero,neg_one_mul] using hT777
   · have hne : slWeightSum 0 a b c ≠ 0 ∨ slWeightSum 1 a b c ≠ 0 := by tauto
     have hT : T a b c=0 := by
       rcases hne with h | h
@@ -587,8 +587,8 @@ theorem sl_basis_reconstruct (X : M3) (hX : Matrix.trace X=0) :
     X = ∑ b : Fin 8, slCoords X b • slBasisC b := by
   simp only [Matrix.trace,Matrix.diag,Fin.sum_univ_three] at hX
   ext i j
-  fin_cases i <;> fin_cases j <;>
-    norm_num [slCoords,slBasisC,slBasisEntry,Fin.sum_univ_succ,Matrix.sum_apply,Matrix.smul_apply] <;>
+  (fin_cases i <;> fin_cases j <;>
+    norm_num [slCoords,slBasisC,slBasisEntry,Fin.sum_univ_succ,Matrix.sum_apply,Matrix.smul_apply]);
     linear_combination hX
 
 theorem sl_basis_commutator (r b : Fin 8) :
@@ -726,7 +726,7 @@ theorem sl_matrix_invariant_traceless (T : CubicLinear)
       Matrix.trace (A*B*C)=∑ i : Fin 8,∑ j : Fin 8,∑ k : Fin 8,
         a i*b j*c k*Matrix.trace (slBasisC i*slBasisC j*slBasisC k) := by
     conv_lhs => rw [ha,hb,hc]
-    simp only [Matrix.sum_mul,Matrix.mul_sum,Matrix.smul_mul,Matrix.mul_smul,
+    simp only [Matrix.sum_mul,Matrix.smul_mul,Matrix.mul_smul,
       Matrix.trace_sum,Matrix.trace_smul,smul_eq_mul,Finset.mul_sum]
     calc
       _ = ∑ k : Fin 8, ∑ j : Fin 8, ∑ i : Fin 8, a i*b j*c k*Matrix.trace (slBasisC i*slBasisC j*slBasisC k) := by
@@ -742,7 +742,7 @@ theorem sl_matrix_invariant_traceless (T : CubicLinear)
       Matrix.trace (A*C*B)=∑ i : Fin 8,∑ j : Fin 8,∑ k : Fin 8,
         a i*b j*c k*Matrix.trace (slBasisC i*slBasisC k*slBasisC j) := by
     conv_lhs => rw [ha,hb,hc]
-    simp only [Matrix.sum_mul,Matrix.mul_sum,Matrix.smul_mul,Matrix.mul_smul,
+    simp only [Matrix.sum_mul,Matrix.smul_mul,Matrix.mul_smul,
       Matrix.trace_sum,Matrix.trace_smul,smul_eq_mul,Finset.mul_sum]
     calc
       _ = ∑ j : Fin 8, ∑ k : Fin 8, ∑ i : Fin 8,

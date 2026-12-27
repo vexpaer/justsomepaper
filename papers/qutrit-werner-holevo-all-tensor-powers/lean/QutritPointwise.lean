@@ -16,13 +16,13 @@ def restWordEquiv {n : ℕ} (j : Fin (n+1)) : BellRest j ≃ QWord n where
     by_cases h : i=j
     · subst i
       simpa using a.property.symm
-    · simp only [dif_neg h]
+    · simp only [dite_eq_right h]
       have he := congrArg Subtype.val ((finSuccAboveEquiv j).apply_symm_apply ⟨i,h⟩)
       change j.succAbove ((finSuccAboveEquiv j).symm ⟨i,h⟩)=i at he
       rw [he]
   right_inv a := by
     funext i
-    simp only [dif_neg (j.succAbove_ne i)]
+    simp only [dite_eq_right (j.succAbove_ne i)]
     exact congrArg a ((finSuccAboveEquiv j).symm_apply_apply i)
 
 theorem restTensor_reindex {n : ℕ} (j : Fin (n+1)) (a b c : BellRest j) :
@@ -238,6 +238,6 @@ theorem actual_calibration_pointwise (m : ℕ) (x y z : QWord (2*m+1) → ℂ)
   change ((vecSq (siteCombination U j V):ℝ):ℂ).re=(1+calQuadratic H V).re at he
   simp only [Complex.ofReal_re,Complex.add_re,Complex.one_re] at he
   rw [he] at h
-  convert h using 1 <;> ring
+  convert h using 1; ring
 
 end QutritWernerHolevo

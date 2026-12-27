@@ -16,9 +16,9 @@ theorem frameCoord_complex (E : HermFrame) (a i : Fin 8) :
   have h := herm_trace_real (orthoHerm a) (E.e i) (orthoHerm_hermitian a) (E.herm i)
   change star z=z at h
   have hi := congrArg Complex.im h
-  simp [Complex.star_def] at hi
+  simp at hi
   change (z.re:ℂ)=z
-  apply Complex.ext <;> simp <;> linarith
+  (apply Complex.ext <;> simp); linarith
 
 theorem frame_expand (E : HermFrame) (i : Fin 8) :
     E.e i=∑ a : Fin 8,(frameCoord E a i:ℂ) • orthoHerm a := by
@@ -95,7 +95,7 @@ theorem frameRawSym_trace (E : HermFrame) (w : Fin 8 → ℝ) :
       apply Finset.sum_congr rfl
       intro a _
       ring
-    _ = _ := by rw [frameRawCoord_cols,if_pos rfl,mul_one]
+    _ = _ := by rw [frameRawCoord_cols,ite_eq_left rfl,mul_one]
 
 /-- Finite weighted Frobenius norm of the transported diagonal form. -/
 theorem frameRawSym_norm (E : HermFrame) (w : Fin 8 → ℝ) :

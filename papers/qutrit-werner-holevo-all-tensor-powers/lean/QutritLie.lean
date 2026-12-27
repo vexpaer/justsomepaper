@@ -27,7 +27,7 @@ theorem complex_poly_zero_of_real (p : ℂ[X]) (h : ∀ t : ℝ, p.eval (t:ℂ)=
   have hf : Function.Injective f := by
     intro a b hab
     exact Complex.ofReal_injective (congrArg Subtype.val hab)
-  letI : Finite ℝ := Finite.of_injective f hf
+  let : Finite ℝ := Finite.of_injective f hf
   exact not_finite ℝ
 
 /-- Real-parameter polynomial numerator of a unitary Cayley curve.
@@ -41,23 +41,21 @@ theorem cayley_adjoint (X : LieMatrix) (hX : Xᴴ=-X) (t : ℝ) :
   unfold cayleyNumerator
   simp only [Matrix.conjTranspose_add,Matrix.conjTranspose_smul,Matrix.conjTranspose_one,
     Matrix.conjTranspose_mul,hX,star_add,star_mul,star_pow,star_one,star_ofNat,
-    Complex.star_def,Complex.conj_ofReal,neg_mul_neg,Complex.ofReal_neg,neg_sq,
+    Complex.star_def,Complex.conj_ofReal,Complex.ofReal_neg,neg_sq,
     mul_neg,neg_smul,smul_neg]
   simp only [neg_mul,smul_neg,neg_neg]
   rw [mul_comm (↑t:ℂ) 2,mul_comm ((↑t:ℂ)^2) 2]
 
 theorem cayley_numerator_product (X : LieMatrix) (hX : X*X*X=-X) (t : ℂ) :
     cayleyNumerator X t*cayleyNumerator X (-t)=(1+t^2)^2 • (1:LieMatrix) := by
-  have h4 : X*X*(X*X)=-(X*X) := by
-    rw [← Matrix.mul_assoc,hX,neg_mul]
   unfold cayleyNumerator
   simp only [neg_sq,mul_neg,Matrix.add_mul,Matrix.mul_add,Matrix.smul_mul,
-    Matrix.mul_smul,smul_smul,Matrix.one_mul,Matrix.mul_one,Matrix.mul_assoc]
+    Matrix.mul_smul,Matrix.one_mul,Matrix.mul_one,Matrix.mul_assoc]
   -- Normalize each matrix coordinate after reducing the degree-three and
   -- degree-four products.
-  simp only [← Matrix.mul_assoc,hX,h4]
+  simp only [← Matrix.mul_assoc,hX]
   ext i j
-  simp only [Matrix.add_apply,Matrix.smul_apply,Matrix.neg_apply,Pi.neg_apply,smul_eq_mul]
+  simp only [Matrix.add_apply,Matrix.smul_apply,Matrix.neg_apply,smul_eq_mul]
   have hh : (X*(-X)) i j= -((X*X) i j) := by rw [Matrix.mul_neg]; rfl
   rw [hh]
   ring
@@ -90,12 +88,12 @@ theorem cayley_conjugation_polynomial (X A : LieMatrix) (t : ℂ) :
       ∑ i : Fin 5, t^i.val • cayleyCoeff X A i := by
   unfold cayleyNumerator cayleyCoeff
   simp only [Fin.sum_univ_succ,Fin.sum_univ_zero,Matrix.cons_val_zero,
-    Matrix.cons_val_succ,neg_sq,Matrix.add_mul,Matrix.mul_add,Matrix.sub_mul,
-    Matrix.mul_sub,Matrix.smul_mul,Matrix.mul_smul,smul_smul,Matrix.one_mul,
+    Matrix.cons_val_succ,neg_sq,Matrix.add_mul,Matrix.mul_add,
+    Matrix.smul_mul,Matrix.mul_smul,Matrix.one_mul,
     Matrix.mul_one,Matrix.mul_assoc]
   ext i j
   simp only [Matrix.add_apply,Matrix.sub_apply,Matrix.smul_apply,smul_eq_mul,
-    Matrix.neg_apply,Matrix.zero_apply]
+    Matrix.zero_apply]
   norm_num
   ring
 

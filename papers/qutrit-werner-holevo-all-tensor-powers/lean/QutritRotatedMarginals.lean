@@ -67,7 +67,7 @@ theorem rotateTensor_slice (O : R8Matrix) (hO : Oᵀ*O=1) (hO' : O*Oᵀ=1)
     ext c d
     change (∑ p : Fin 8 × Fin 8,T p.1 p.2 c*T p.1 p.2 d)=_
     rw [Fintype.sum_prod_type,hT]
-    by_cases h : c=d <;> simp [Matrix.one_apply,h]
+    by_cases h : c=d <;> simp [h]
   have hv : v ⬝ᵥ v=1 := by
     have h := congrArg (fun A : R8Matrix => A k k) hO
     change (∑ c : Fin 8,O c k*O c k)=(1:R8Matrix) k k at h

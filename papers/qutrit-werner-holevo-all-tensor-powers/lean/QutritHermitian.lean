@@ -71,7 +71,7 @@ theorem orthoHerm_trace_pair (i j : Fin 8) :
     Matrix.trace_smul,smul_eq_mul,hermBasis_trace_pair]
   by_cases h : i=j
   · subst j
-    rw [ite_eq_left rfl]
+    rw [if_pos rfl]
     let r : ℝ := Real.sqrt (g i.val:ℝ)
     have hr : r^2=(g i.val:ℝ) := Real.sq_sqrt (hermWeight_pos i).le
     have hr0 : r≠0 := ne_of_gt (Real.sqrt_pos.2 (hermWeight_pos i))

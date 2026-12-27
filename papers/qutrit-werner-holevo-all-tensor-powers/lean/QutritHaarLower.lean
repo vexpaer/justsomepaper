@@ -118,12 +118,12 @@ theorem adjRep2_fixed_span (v : AdjPair → ℝ) (hv : RepFixed adjRep2 v) :
   rw [adjBilin_basis,orthoHerm_trace_pair] at h
   unfold adjDelta
   by_cases he : i=j
-  · rw [ite_eq_left he] at h ⊢
+  · rw [if_pos he] at h ⊢
     have hr := congrArg Complex.re h
     simp only [mul_one,Complex.ofReal_re] at hr
     rw [hr]
     field_simp [show Real.sqrt 8≠0 by positivity]
-  · rw [ite_eq_right he] at h ⊢
+  · rw [if_neg he] at h ⊢
     simp only [mul_zero] at h ⊢
     exact_mod_cast h
 

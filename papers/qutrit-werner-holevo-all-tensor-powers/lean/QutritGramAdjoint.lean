@@ -120,9 +120,9 @@ theorem gramAdj_trace_sq (H : CoordMatrix) (hH : Hᴴ=H)
   apply Finset.sum_congr rfl; intro i _
   apply Finset.sum_congr rfl; intro j _
   rw [Finset.sum_eq_single (i, j)]
-  · rw [gramTensorBasis_pair, ite_eq_left rfl, mul_one, ← Complex.ofReal_mul, Complex.ofReal_re, pow_two]
+  · rw [gramTensorBasis_pair, if_pos rfl, mul_one, ← Complex.ofReal_mul, Complex.ofReal_re, pow_two]
   · intro q _ hne
-    rw [gramTensorBasis_pair, ite_eq_right (Ne.symm hne), mul_zero, mul_zero, Complex.zero_re]
+    rw [gramTensorBasis_pair, if_neg (Ne.symm hne), mul_zero, mul_zero, Complex.zero_re]
   · intro h; exact absurd (Finset.mem_univ (i, j)) h
 
 theorem calQuadratic_kronecker (A B V : H3) :

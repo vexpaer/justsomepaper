@@ -81,9 +81,9 @@ theorem haarAverage_column_fixed (ρ : G →* Matrix ι ι ℝ)
   funext i
   exact congrArg (fun A : Matrix ι ι ℝ => A i j) (haarAverage_left μ ρ hInt h)
 
+omit [MeasurableMul G] [IsProbabilityMeasure μ] [μ.IsMulLeftInvariant] in
 /-- Orthogonal representations make the Haar average symmetric, using
 inversion invariance of Haar measure. -/
-omit [MeasurableMul G] [IsProbabilityMeasure μ] [μ.IsMulLeftInvariant] in
 theorem haarAverage_symmetric [Measure.IsInvInvariant μ] (ρ : G →* Matrix ι ι ℝ)
     (hInv : ∀ g, ρ g⁻¹=(ρ g)ᵀ) :
     (haarAverage μ ρ)ᵀ=haarAverage μ ρ := by

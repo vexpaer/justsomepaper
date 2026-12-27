@@ -1,0 +1,2 @@
+Counterexample 80x80: {1: 49, 2: 22, 4: 9}
+PASS {'gauge cases': 83, 'gauge entries': 102209, 'interval criteria': 2049, 'minor tests': 28082, 'scalar Smith': 2049, 'local pivots': 1832, 'full modular cubes': 74, 'full integer cubes': 146, 'residue theorem spectra': 50, 'full window spectra': 28, 'actual windows': 18, 'degree <=3 windows': 9, 'two-axis closed corrections': 5120, 'arbitrary-length residue checks': 2400}

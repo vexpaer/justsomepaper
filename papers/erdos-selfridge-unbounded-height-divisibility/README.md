@@ -71,3 +71,8 @@ Independent Gemini2 R7/R8 reconstruction: for an odd distinct cover with ω(Q)�
 [Manuscript](rank-ten-ternary-layers/paper.pdf) · [TeX](rank-ten-ternary-layers/paper.tex) · [Scope and priority](rank-ten-ternary-layers/PRIORITY.md) · [Verification](rank-ten-ternary-layers/).
 
 Eight new rank-ten exact masks (68 comparisons) and two redundant controls (12), all finite v5≥2; v3=3 forces 17·19 and 11² or 13², additional constraints at v3=4,5. A/74 retained. No Lean verification or general-conjecture claim.
+
+
+## Rank-eleven and additional rank-ten masks (R19) — December 27, 2026
+
+[PDF](rank-eleven-ternary-masks/paper.pdf) · [TeX](rank-eleven-ternary-masks/paper.tex) · [Scope and verification](rank-eleven-ternary-masks/). A/74 retained. Rank 11, finite v5≥2, heights 3/4 give six new nonredundant masks; rank 10, v3=3, v5≥2 four more masks, 56 exact comparisons (one redundant control). No global lower bound, general conjecture, or Lean.

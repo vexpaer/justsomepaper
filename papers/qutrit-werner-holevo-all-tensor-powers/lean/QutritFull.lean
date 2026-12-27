@@ -103,9 +103,7 @@ theorem actual_calibration_gate : ActualCalibrationGate := by
       ring
     have hcalRe : (s*twistedCubic T V).re=R*(1+2*Y V)+q V := by
       rw [hcal,hreal V]
-      simp only [Complex.add_re,Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,
-        Complex.one_re,Complex.one_im,Complex.ofNat_re,Complex.ofNat_im,zero_mul,mul_zero,
-        sub_zero,add_zero,zero_add,Y,q]
+      simp [Y,q]
     have hp := actual_calibration_pointwise m x y z hx hy hz hmax j V
     change ‖calEval T V‖^2≤d*(1+Y V)^3 at hp
     have hnorm : ‖s*twistedCubic T V‖^2=(1/d)*‖calEval T V‖^2 := by

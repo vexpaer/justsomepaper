@@ -42,3 +42,7 @@ December 26 supplementary exact rectangular inertia (Gemini2 R6 + independent ex
 ## Three-block obstructions (R9) — December 27, 2026
 
 Twenty-six exact UNSAT classes, 20 beyond R8; deleting variables at one extends ≤3 blocks to s=3,q≤8 and s=4,q≤10. 90,891 nodes and 999,976 implications; no exponent improvement. A/70 retained. [Evidence](three-block-obstructions/). No Lean; no O admission or general conjecture resolution.
+
+## December 27 — sharp symmetric obstruction (R11+)
+
+**Provisional E/76** (19 difficulty, 21 originality, 12 importance, 14 reach, 5 history, 5 methodology). The independently reconstructed endpoint-sign variation separator closes the entire fully symmetric Boolean admissible-polynomial subclass: q/s≤2, sharp universally. Unbounded q and s, no finite enumeration hypothesis; 65,256 exact admissible-vector checks. Originality and reach rise for the all-parameter completion, importance for excluding the entire symmetric route beyond the published 8/3 witness. General nonsymmetric/graph problem remains open; no O or Lean. [Proof](sharp-universal-symmetric-obstruction/paper.pdf) · [Scope and evidence](sharp-universal-symmetric-obstruction/).

@@ -5,7 +5,7 @@ open scoped BigOperators Matrix Kronecker
 open MeasureTheory
 namespace QutritWernerHolevo
 set_option maxRecDepth 8192
-set_option maxHeartbeats 0
+set_option maxHeartbeats 800000
 
 noncomputable def frobSq (H : R8Matrix) : ℝ :=
   ∑ i : Fin 8,∑ j : Fin 8,H i j^2
@@ -125,6 +125,22 @@ private theorem pair_amgm_bound (c a1 b1 a2 b2 : ℝ) (hc : 0 ≤ c) :
       c*((a1-a2)^2+(b1-b2)^2)/2 := by ring
   linarith [h2, h3]
 
+private theorem adjTriple_amgm_sum
+    (c a1 b1 a2 b2 : AdjTriple → ℝ) (hc : ∀ p, 0 ≤ c p) :
+    (∑ p : AdjTriple, (c p * a1 p * a2 p + c p * b1 p * b2 p)) ≤
+      ((∑ p : AdjTriple, c p * (a1 p ^ 2 + b1 p ^ 2)) +
+       (∑ p : AdjTriple, c p * (a2 p ^ 2 + b2 p ^ 2))) * (2 : ℝ)⁻¹ := by
+  calc (∑ p : AdjTriple, (c p * a1 p * a2 p + c p * b1 p * b2 p))
+      ≤ ∑ p : AdjTriple,
+          (c p * (a1 p ^ 2 + b1 p ^ 2) + c p * (a2 p ^ 2 + b2 p ^ 2)) * (2 : ℝ)⁻¹ := by
+        apply Finset.sum_le_sum
+        intro p _
+        simpa only [div_eq_mul_inv] using
+          pair_amgm_bound (c p) (a1 p) (b1 p) (a2 p) (b2 p) (hc p)
+    _ = ((∑ p : AdjTriple, c p * (a1 p ^ 2 + b1 p ^ 2)) +
+         (∑ p : AdjTriple, c p * (a2 p ^ 2 + b2 p ^ 2))) * (2 : ℝ)⁻¹ := by
+        rw [← Finset.sum_mul, Finset.sum_add_distrib]
+
 private theorem sum_bound_combine (x y b : ℝ) (hx : x ≤ b) (hy : y ≤ b) :
     (x+y)*(2:ℝ)⁻¹≤b := by
   have hxy : x+y≤b+b := add_le_add hx hy
@@ -204,24 +220,15 @@ theorem adjTest_sharp_third (H : R8Matrix) :
     apply Finset.sum_congr rfl
     intro k _
     ring
-  have hstep :
-      (∑ p : AdjTriple,
-        (cubeS s p*(frameD (rotatedHermFrame L hL hL') p.1 p.2.1 p.2.2/Real.sqrt (20/3))*
-          (frameD (rotatedHermFrame R hR hR') p.1 p.2.1 p.2.2/Real.sqrt (20/3))+
-         cubeS s p*(frameF (rotatedHermFrame L hL hL') p.1 p.2.1 p.2.2/Real.sqrt 12)*
-          (frameF (rotatedHermFrame R hR hR') p.1 p.2.1 p.2.2/Real.sqrt 12)))≤
-      (momTri (frameCubicWeights (rotatedHermFrame L hL hL')) s s s+
-       momTri (frameCubicWeights (rotatedHermFrame R hR hR')) s s s)*(2:ℝ)⁻¹ := by
-    have h1 := Finset.sum_le_sum (s := Finset.univ) (fun p _ =>
-      pair_amgm_bound (cubeS s p)
-        (frameD (rotatedHermFrame L hL hL') p.1 p.2.1 p.2.2/Real.sqrt (20/3))
-        (frameF (rotatedHermFrame L hL hL') p.1 p.2.1 p.2.2/Real.sqrt 12)
-        (frameD (rotatedHermFrame R hR hR') p.1 p.2.1 p.2.2/Real.sqrt (20/3))
-        (frameF (rotatedHermFrame R hR hR') p.1 p.2.1 p.2.2/Real.sqrt 12)
-        (mul_nonneg (hs p.1) (mul_nonneg (hs p.2.1) (hs p.2.2))))
-    simp_rw [hsq_step, div_eq_mul_inv] at h1
-    rw [← Finset.sum_mul, Finset.sum_add_distrib, hsum_eq, hsum_eq] at h1
-    exact h1
+  have hstep := adjTriple_amgm_sum (cubeS s)
+    (fun p => frameD (rotatedHermFrame L hL hL') p.1 p.2.1 p.2.2 / Real.sqrt (20 / 3))
+    (fun p => frameF (rotatedHermFrame L hL hL') p.1 p.2.1 p.2.2 / Real.sqrt 12)
+    (fun p => frameD (rotatedHermFrame R hR hR') p.1 p.2.1 p.2.2 / Real.sqrt (20 / 3))
+    (fun p => frameF (rotatedHermFrame R hR hR') p.1 p.2.1 p.2.2 / Real.sqrt 12)
+    (fun p => mul_nonneg (hs p.1) (mul_nonneg (hs p.2.1) (hs p.2.2)))
+  dsimp only at hstep
+  simp_rw [hsq_step] at hstep
+  rw [hsum_eq, hsum_eq] at hstep
   apply hstep.trans
   rw [frobSq_svd H L R s hL hR hH]
   have hd : 0≤∑ i : Fin 8,s i^2 := Finset.sum_nonneg (fun i _ => sq_nonneg _)

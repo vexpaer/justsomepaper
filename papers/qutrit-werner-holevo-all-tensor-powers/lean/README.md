@@ -1,6 +1,6 @@
-# Unconditional End-to-End Lean 4 Formalization — Exact All-Copy Qutrit Werner–Holevo Output Norm
+# Unconditional End-to-End Main-Norm Lean 4 Formalization — Exact All-Copy Qutrit Werner–Holevo Output Norm
 
-**Status:** Full-paper unconditional Lean Verified under Lean `v4.36.0` + Mathlib.
+**Status:** Unconditional main-norm theorems Lean Verified under Lean `v4.36.0` + Mathlib.
 
 - **Libraries built:** 45 declared Lean libraries (`lakefile.toml`), culminating in `QutritFull.lean`.
 - **Axiom audits passed:** 46 `Audit*.lean` files covering **561 unique named theorems** (including `AuditFull.lean`).
@@ -12,6 +12,8 @@
 1. `QutritWernerHolevo.actual_calibration_gate : ActualCalibrationGate` — discharges the calibrated SU(3) Haar moment gate unconditionally for every extremal odd-copy triple and every physical site, with no moment, orthogonality, or separability hypotheses.
 2. `QutritWernerHolevo.qutrit_determinant_all_tensor_powers` — proves for every copy count $n = 2m$ or $2m+1$ that the squared injective norm of the unnormalized grouped qutrit determinant tensor is exact: `tSq (2*m) = (4/3)^m` and `tSq (2*m+1) = (4/3)^m`.
 3. `QutritWernerHolevo.qutrit_werner_holevo_all_tensor_powers` — proves for every copy count $n$ that the unrestricted mixed-input maximal output operator norm `whOperatorMax` of the $n$-copy qutrit Werner–Holevo channel $\Phi_{\mathrm{WH}}^{\otimes n}$ equals `(1/3)^m` on $2m$ copies and `(1/3)^m / 2` on $2m+1$ copies.
+
+The finite-copy relative-entropy equality and regularized entropy limits are not separate Lean declarations yet. See the [finite entropy bridge](../LEAN-ENTROPY-BRIDGE.md) for the remaining mathematical steps.
 
 ## Architecture (45 Libraries)
 

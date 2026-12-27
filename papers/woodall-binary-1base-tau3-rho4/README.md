@@ -204,3 +204,8 @@ Arbitrary deletion degree d in direct bipartite clusters: p,q≥floor(10d/3)+1, 
 ## Direct compressed dijoin packing for oriented-tree blowups (R440 audit) — December 27, 2026
 
 [PDF](oriented-tree-compressed-dijoin-packing/paper.pdf) · [TeX](oriented-tree-compressed-dijoin-packing/paper.tex) · [Scope and verification](oriented-tree-compressed-dijoin-packing/). Deletion-free arbitrary oriented tree antichain blowups with forward shortcuts; explicit minimum-dicut formula, integral circulation bisection and ≤2q+1-support compressed packing. 250 random trees/5,386 actual dicuts plus trillion-fold weights. Prior min-max and algorithmic claims credited, no generic firstness or positive-deletion result; E/89 retained, no Lean.
+
+
+## matching deleted tree exact packing — December 27, 2026
+
+[PDF](matching-deleted-tree-exact-packing/paper.pdf) · [TeX](matching-deleted-tree-exact-packing/paper.tex) · [Verification and scope](matching-deleted-tree-exact-packing/). Equal p≥4 bipartite-tree clusters with arbitrary matching deletion per block: exact min-dicut/pairwise disjoint dijoin count p−1 if a leaf block has deletions, p otherwise. Alternating defect palettes yield explicit polynomial packing, genuinely non-source-sink-connected classes with induced C6. 399 trees and 163,903 actual dicuts. Arbitrary unequal weights and general Woodall open; E/89 retained, no Lean.

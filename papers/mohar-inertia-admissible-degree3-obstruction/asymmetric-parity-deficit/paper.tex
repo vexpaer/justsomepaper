@@ -1,0 +1,78 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A local parity-deficit inequality for admissible Boolean polynomials, and the degree-two boundary}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 27, 2026}
+\hypersetup{pdfauthor={Ximing Wang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the Boolean-polynomial construction of graphs with large positive inertia, we give a weighted local parity-deficit certificate without a symmetry hypothesis. In particular, if the negative degree is bounded by $s$ and $q\ge s+2$, the top coefficient satisfies $c_{[q]}\le\lfloor s(2^s-1)/(s+1)\rfloor$, with a further subtraction controlled by the near-top truth table. We also classify the degree-two boundary on four variables: exactly 62 labeled admissible truth tables, in eight permutation classes. The known five-variable exclusion is independently replayed by overlapping upper faces. These results restrict the polynomial construction, not general graph inertia.
+\end{abstract}
+Let $P=\sum_{U\subseteq[q]}c_U x_U$ be multilinear and integer-valued on the Boolean cube, with values in $\{0,1\}$, $P(\mathbf1)=0$, $C=c_{[q]}>0$, and $c_U\ge0$ whenever $|U|>s\ge1$. This is the admissibility framework of Elphick--Kumar--Pragada--Spier \cite{ekps}. Write $F(U)=P(\mathbf1-\mathbf1_U)$ and let
+\[
+e(U)=\left|F(U)-\mathbf1_{\{|U|\text{ positive even}\}}\right|,\qquad D_j=\sum_{|U|=j}e(U).
+\]
+Thus $e(\varnothing)=0$, $D_1$ is the sensitivity at $\mathbf1$, and $e(U)$ records a discrepancy from the positive-even ideal.
+
+\begin{theorem}
+Suppose $q\ge s+2$, and put $t=s+2$ and $M=2^s-1$. Every $t$-set $T\subseteq[q]$ satisfies
+\[
+(s+1)C+\sum_{\substack{U\subseteq T\\1\le |U|\le s}}(s+1-|U|)e(U)\le sM.
+\]
+Consequently
+\[
+(s+1)C+\sum_{j=1}^s(s+1-j)
+\frac{\binom{q-j}{s+2-j}}{\binom{q}{s+2}}D_j\le s(2^s-1).
+\]
+In particular $C\le\lfloor sM/(s+1)\rfloor$ and
+$(s+1)C+s(s+2)D_1/q\le sM$.
+\end{theorem}
+\begin{proof}
+Fix $T$ of size $t$. Restrict all coordinates outside $T$ to one. The restricted top coefficient $C_T=\sum_{V\supseteq T}c_V\ge C$. Every $S\subseteq T$ of size $s+1$ likewise has upper-face alternating coefficient $C_S=\sum_{V\supseteq S}c_V\ge C_T$, since every summand has degree greater than $s$. M\"obius inversion gives
+\[
+C_S=\sum_{U\subseteq S}(-1)^{|U|}F(U)
+=M-\sum_{U\subseteq S}e(U).
+\]
+The last equality follows because the positive-even ideal maximizes the alternating sum termwise, with the empty value fixed to zero. On $T$ the same equality gives $C_T=2M+1-\sum_{U\subseteq T}e(U)$. Summing the facet deficits,
+\[
+\begin{split}
+t(M-C_T)&\ge\sum_{\substack{S\subset T\\|S|=t-1}}\sum_{U\subseteq S}e(U)\\
+&=\sum_{U\subsetneq T}(t-|U|)e(U)\\
+&=2M+1-C_T-e(T)\\
+&\qquad+\sum_{\substack{U\subseteq T\\1\le |U|\le s}}(s+1-|U|)e(U).
+\end{split}
+\]
+Rearrange and use $e(T)\le1$, $C_T\ge C$. Summing over all $T$ counts each $j$-set $\binom{q-j}{t-j}$ times, giving the global inequality. No averaging of the Boolean constraint or symmetry is assumed.
+\end{proof}
+For comparison, the single upper-face argument yields only $C+(s+1)D_1/q\le M$: there are $M$ favorable nonempty even subsets, and every selected singleton contributes an error. The new two-dimensional descent (from dimension $s+2$ to $s+1$) retains the weighted errors on all lower layers. For $s=1$ this immediately rules out every $q\ge3$; for $q=2$ direct inversion gives $(1-x_1)(1-x_2)$.
+
+\begin{theorem}
+For $s=2$, $q\le4$. Exactly 62 labeled tables occur at $q=4$, forming the following eight permutation classes. Encode a truth table as $\sum_{U\subseteq[4]} F(U)2^{\sum_{i\in U}2^{i-1}}$, and choose its lexicographically least Boolean vector in increasing zero-set-mask order among coordinate permutations.
+\[
+\begin{array}{c|r|r|r}
+\text{representative (hex)}&\text{orbit size}&|F^{-1}(1)|&C\\\hline
+7240&12&5&1\\
+7e40&12&7&1\\
+6e60&12&7&1\\
+eee0&3&9&1\\
+7ee0&6&9&1\\
+77e0&12&9&1\\
+7ee8&1&10&2\\
+7fe8&4&11&1
+\end{array}
+\]
+In particular the unique top-coefficient-two example is symmetric.
+\end{theorem}
+\begin{proof}
+The bound $q\le4$ also follows from Eriksson's previously published $(5,2)$ obstruction \cite{eriksson} by setting $q-5$ variables to one. We give an independent exact finite certificate and classify the boundary. Assign the 15 nonempty zero-set entries of $F$ freely, keeping $F(\varnothing)=0$. The exact coefficient recurrence initializes $a(S)=F([4]\setminus S)$, then for $i=1,\ldots,4$ replaces each $a(S)$ with $i\in S$ by $a(S)-a(S\setminus\{i\})$. This gives the unique M\"obius coefficients. Retain tables precisely when $a([4])>0$ and all coefficients of degree exceeding two are nonnegative. The accompanying pure-integer verifier enumerates all $32768$ tables, obtains 62 retained tables, and checks all 24 permutations for each. It verifies the stated representative list and sizes.
+
+For the independent exclusion at five variables, every upper facet has dimension four and belongs to the list of 62 labeled tables. Glue the five ordered facet tables, requiring pointwise agreement at every shared zero set. The successive numbers of compatible partial assignments are $62,424,636,455,298$. This procedure is exhaustive by induction on the number of facets: any global admissible table restricts to a retained four-dimensional table on each facet, and the pairwise agreement is checked at insertion. Conversely every compatible assignment covers all proper zero sets, leaving only the full set unspecified. For each of the 298 assignments, try both last values and run the same coefficient recurrence in dimension five. No survivor occurs. The executable certificate contains no floating-point or optimization solver. Restriction of every higher-dimensional admissible table to five free coordinates preserves admissibility, as its top sum contains $C$ and only positive-degree-above-two coefficients. Thus no higher-dimensional solution exists. This establishes the independent classification, and does not claim priority for the earlier $(5,2)$ exclusion.
+\end{proof}
+\paragraph{Scope and priority.} The proof uses the elementary restriction and layer-count identities arising in Gemini2 round 12, independently strengthened by the paired facet-deficit argument. The graph construction and exponent $8/3$ reported by EKPS are prior work; Eriksson's continuous symmetrized LP law and five-dimensional exclusion are prior work. The contribution here is the pointwise two-level weighted deficit inequality, together with the complete exact four-dimensional orbit classification. It does not improve any known graph exponent, settle the general polynomial growth question, or claim Lean verification.
+\begin{thebibliography}{9}
+\bibitem{ekps} Clive Elphick, Hitesh Kumar, Shivaramakrishna Pragada and Thom\'as Jung Spier, Resolution of a problem of Mohar on non-positive inertia, arXiv:2609.06319v1, Sec. 3--4, 2026. \url{https://arxiv.org/html/2609.06319v1}
+\bibitem{eriksson} L. Eriksson, Surpassing the 7/3 Exponent in Mohar's Non-Positive Inertia Problem, AIRR v1, Theorem 1.6, 2026. \url{https://airr.science/papers/ARR-2026-28S3JEY7CG9T0TQX/versions/v1/}
+\end{thebibliography}
+\end{document}

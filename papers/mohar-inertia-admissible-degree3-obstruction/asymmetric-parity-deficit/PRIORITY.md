@@ -1,0 +1,4 @@
+- Source and prior problem: https://arxiv.org/html/2609.06319v1, §§3–4 (EKPS framework and 8/3 reported exponent).
+- Explicit overlapping prior: https://airr.science/papers/ARR-2026-28S3JEY7CG9T0TQX/versions/v1/, Theorem 1.6(i) excludes (5,2). Its continuous law and graph construction are not novel here.
+- The R12 incoming coordinate restriction, coefficient-layer sums, and s=1 proof are elementary. The added contribution is the two-level pointwise weighted parity-deficit inequality (not just a symmetric averaged coefficient bound), plus explicit eight permutation classes and full top-coefficient extremizer classification at q=4,s=2. Targeted searches did not identify those exact local statements or orbit classification; no exhaustive priority assurance is claimed.
+- No new graph exponent, full conjecture resolution, or Lean claim.

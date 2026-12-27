@@ -58,3 +58,8 @@ Twenty-six exact UNSAT classes, 20 beyond R8; deleting variables at one extends 
 ## Sharp universal symmetric obstruction (R11+) — December 27, 2026
 
 [PDF](sharp-universal-symmetric-obstruction/paper.pdf) · [TeX](sharp-universal-symmetric-obstruction/paper.tex) · [Scope and verification](sharp-universal-symmetric-obstruction/). All symmetric Boolean (q,s)-admissible polynomials satisfy s≥ceil(q/2), hence q/s≤2, sharp universally. Endpoint-sign variation and falling-factorial separator; 65,256 exact admissible vectors verified. Completely closes the fully symmetric Boolean subclass, not general graph inertia. E/76 provisional; no Lean.
+
+
+## asymmetric parity deficit — December 27, 2026
+
+[PDF](asymmetric-parity-deficit/paper.pdf) · [TeX](asymmetric-parity-deficit/paper.tex) · [Verification and scope](asymmetric-parity-deficit/). Weighted local parity-deficit inequality for every (s+2)-face, top coefficient bound floor(s(2^s−1)/(s+1)), stronger asymmetric sensitivity. All 62 admissible q4,s2 tables in 8 orbits; q5 exclusion credited to Eriksson. 32,768 exhaustive truth tables, 1,488 permutation applications, 298 glue partials. E/76 retained; no graph exponent or Lean.

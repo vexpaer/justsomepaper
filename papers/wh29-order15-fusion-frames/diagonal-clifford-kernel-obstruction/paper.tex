@@ -1,0 +1,46 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{pdfauthor={Ximing Wang}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Diagonal Clifford Stabilizers of Weyl--Heisenberg SIC Fiducials: An Exact Composite-Dimension Obstruction}
+\author{Ximing Wang \\ South China University of Technology}
+\date{December 27, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We strengthen the canonical shear obstruction to every diagonal Clifford, including affine quadratic phases in even and composite dimensions. Under the local Weyl overlap equations of an $AQ$-dimensional SIC, no non-scalar diagonal Clifford on the $A$ factor can fix a fiducial line unless $(A,Q)=(3,1)$. The exception is exactly the familiar equal-weight two-coordinate qutrit family. In all other dimensions the projective line stabilizer inside the computational monomial Clifford group injects into its permutation quotient.
+\end{abstract}
+\section{Local overlap assumption}
+Put $X e_r=e_{r+1}$ and $Z e_r=\omega^r e_r$ on $\mathbb C^A$, $\omega=e^{2\pi i/A}$ and indices modulo $A$. Assume a unit vector $\psi\in\mathbb C^A\otimes\mathbb C^Q$ satisfies
+\[
+ |\langle\psi,(X^u Z^v\otimes I_Q)\psi\rangle|^2=\frac1{AQ+1}\quad ((u,v)\ne(0,0)).
+\]
+This is the local necessary condition in a Weyl tensor-factor reduction (in particular the ordinary cyclic case $Q=1$ and the coprime CRT factorization). We do not assert that arbitrary noncoprime tensor decompositions realize the cyclic Weyl group.
+\begin{lemma}
+If a computational-basis support projector $P$ of rank $R<A$ contains $\psi$ in $P\otimes I_Q$ and its nonconstant diagonal Fourier support has cardinality $s$, then
+\[
+ AQ+1\le \frac{sR}{A-R}.
+\]
+In particular $R\le A/2$ is impossible.
+\end{lemma}
+\begin{proof}
+Expand $P$ in the orthogonal $Z^v$ basis. The identity term contributes $R/A$; every other expectation has modulus $1/\sqrt{AQ+1}$. Parseval for the indicator gives the squared sum of the nonconstant unnormalized coefficients $R(A-R)$. The triangle inequality and Cauchy--Schwarz then yield $(A-R)\sqrt{AQ+1}\le\sqrt{sR(A-R)}$. For $s\le A-1$ and $R\le A/2$ this contradicts $AQ+1\ge A+1$.
+\end{proof}
+\begin{theorem}
+Every diagonal Clifford $U$ on $\mathbb C^A$ which is not scalar and for which $(U\otimes I_Q)\psi$ is proportional to $\psi$ requires $A=3$, $Q=1$. Its supporting eigenspace is one of the two-coordinate planes, and the fiducial has equal coordinate moduli there. Conversely every vector of that form in dimension three with arbitrary relative phase satisfies the cyclic Weyl overlap equations and admits a non-scalar diagonal Clifford stabilizer.
+\end{theorem}
+\begin{proof}
+A diagonal Clifford sends $X$ to $\lambda XZ^t$ and fixes $Z$. Thus its diagonal entries are proportional to $\lambda^r\omega^{tr(r-1)/2}$, where cyclicity implies $\lambda^A\omega^{tA(A-1)/2}=1$. For odd $A$ the phase is $\exp(2\pi i(ar^2+br)/A)$ for integers $a,b$; for even $A$ it is $\exp(2\pi i(ar^2+br)/(2A))$ with integers $a,b$ and the resulting function is $A$-periodic. Let $M=A$ or $2A$ accordingly. Divide $a,b,M$ by their common gcd, leaving a primitive polynomial modulo $m\mid M$; CRT makes the fibre density a product of its local densities. This density on $\mathbb Z_M$ equals that on $\mathbb Z_A$, by periodicity.
+
+For an odd prime power $p^e\mid m$, at least one coefficient is a unit. If only the linear coefficient is a unit, the fibre fixes a residue mod $p$ and has density at most $1/p$. Otherwise complete the square. A square fibre of zero modulo $p^e$ has $p^{\lfloor e/2\rfloor}$ roots. A nonzero square of valuation $2j<e$ has $2p^j$ roots, by elementary lifting of unit square roots. These densities are at most $1/2$ except $p=3,e=1$ with a nonzero square, when the density is $2/3$.
+
+For $2^e\mid m$, if the coefficients have opposite parity, the fibre fixes parity. If both are odd, the polynomial vanishes identically modulo two. For $e\ge2$ its derivative is odd, so each of the two residue classes modulo two has at most one lift to any fibre modulo $2^e$ (expand $f(r+2^j)$ and use the odd derivative). Its density is at most $2/2^e\le1/2$. Only the inactive constant mod-two factor may be discarded.
+
+If any active local density is at most $1/2$, the entire fibre has rank at most $A/2$, contradicting the lemma. Since $U$ is not scalar, the sole remaining possibility is an active mod-three factor of density $2/3$ and no other active factors. Its eigenspace indicator has period three on $\mathbb Z_A$, rank $2A/3$ and at most two nonconstant Fourier coefficients. The lemma now gives $AQ+1\le 4$. As $3\mid A$, $A=3,Q=1$.
+
+The two positive probabilities $p,1-p$ on the two coordinates have squared $Z$ overlap $1-3p(1-p)$, which equals $1/4$ exactly at $p=1/2$. For $u\ne0$ the support and its shift intersect in exactly one coordinate, so the overlap modulus is $1/2$ for all $v$, independently of the relative phase. For any two coordinate indices, a shifted quadratic over $\mathbb F_3$ is constant on that pair and different on the third, and its phase defines a diagonal Clifford. This proves the converse.
+\end{proof}
+\section{Consequence and relation to previous work}
+For $(A,Q)\ne(3,1)$, the map from the projective stabilizer subgroup of computational monomial Cliffords to permutations of the computational basis is injective: its kernel consists precisely of projective diagonal operators, which the theorem excludes. In particular, this treats all noncentral phase powers of a monomial stabilizer; it does not prove that general Clifford stabilizers are cyclic. Prime-dimensional background and known qutrit families are classical, e.g. Zhu, \emph{SIC POVMs and Clifford groups in prime dimensions}, J. Phys. A 43 (2010), \href{https://arxiv.org/abs/1003.3591}{arXiv:1003.3591}; see also Appleby, \emph{SIC-POVMs and the extended Clifford group}, J. Math. Phys. 46 (2005). The contribution here is the explicit all-composite and local-factor obstruction, strengthening the private Gemini Round 315 canonical shear result with linear phase, projective kernel, and the full exclusion of $A=3g>3$. The earlier repository torsion-affine and coprime-kernel-collapse supplements already contain special order-two and odd-prime unipotent exclusions; the present statement concerns the whole diagonal Clifford kernel and all quadratic phases, not priority for those subcases. No priority is claimed for prime-dimensional or qutrit classification. Gemini assisted initial discovery and Dot independently reconstructed the proof and exact replay.
+\end{document}

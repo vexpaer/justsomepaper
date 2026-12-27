@@ -172,3 +172,8 @@ Centered prime-order kernel, exact covariance/Gauss reduction and cyclotomic tor
 ## Ramified Fourier and order-six capacity (R313–314) — December 27, 2026
 
 [PDF](ramified-fourier-order-six-capacity/paper.pdf) · [TeX](ramified-fourier-order-six-capacity/paper.tex) · [Scope and verification](ramified-fourier-order-six-capacity/). Scoped even centered Fourier checkerboard and combined C6 phase estimates, 17,297 exact cyclotomic identities and independent SOS/moment checks. Even C4 limiting necessary bounds >4.571248 / >8.605583; C6 ramified strata, no improvement of prior stronger coprime C6 or 3-divisible odd cyclicity. No Lean; E/89 retained.
+
+
+## diagonal clifford kernel obstruction — December 27, 2026
+
+[PDF](diagonal-clifford-kernel-obstruction/paper.pdf) · [TeX](diagonal-clifford-kernel-obstruction/paper.tex) · [Verification and scope](diagonal-clifford-kernel-obstruction/). All non-scalar diagonal Cliffords (including affine quadratic phases, even and composite local factors) excluded on any local SIC-overlap eigenspace unless (A,Q)=(3,1), exact qutrit exception; monomial projective stabilizer injects into permutation quotient outside this exception. 282,326 nonconstant periodic phases, 7,095,290 fibres, 10,727 primitive local polynomial checks; prior order-two/unipotent and qutrit subcases credited. E/89 retained; no Lean.

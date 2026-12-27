@@ -1,0 +1,43 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amsthm,amssymb,hyperref}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={Exact dijoin packing in matching-deleted bipartite tree blowups}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Exact Dijoin Packing in Matching-Deleted Bipartite Tree Blowups}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 27, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let a bipartite tree with at least one edge be oriented from its first part to its second. Inflate every vertex to an independent set of the same size $p\ge4$ and replace every base edge by a complete directed bipartite block minus an arbitrary matching. We establish the exact unweighted Woodall min--max relation for this genuinely non-source--sink-connected class. The minimum dicut size and maximum number of disjoint dijoins both equal $p-1$ when a leaf block has any deletion, and otherwise equal $p$. The construction is polynomial, gives explicit color classes, and uses two alternating pairs of defect colors to coordinate even complete matching deletions on interior edges. Arbitrary integer arc weights and general Woodall remain open here.
+\end{abstract}
+\paragraph{Definitions.} A dicut is $\delta^+(U)$ for $\emptyset\ne U\subsetneq V$ with $\delta^-(U)=\emptyset$. A dijoin intersects every dicut. Write $\tau$ for the minimum dicut cardinality and $\nu$ for the maximum number of edge-disjoint dijoins. A block incident to a degree-one base vertex is a leaf block. No arc is assigned more than one color.
+\begin{lemma}
+In a directed $K_{p,p}$ minus a matching, every retained perfect matching is a dijoin for $p\ge3$.
+\end{lemma}
+\begin{proof}
+If a dicut avoids the matching, neither direction of crossing can occur on a matching edge: incoming edges are excluded by definition, outgoing matching edges by avoidance. Thus the two endpoints of every matched pair lie on the same side. If the cut is nontrivial, both sides contain matched pairs. All arcs from outside source vertices to inside sink vertices must have been deleted. As deletions have maximum degree one, each side has at most one pair, contradicting $p\ge3$.
+\end{proof}
+\begin{theorem}
+For the tree blowup described above,
+\[
+\tau=\nu=\begin{cases}
+p-1,&\text{some leaf block has a deleted edge},\\
+p,&\text{no leaf block has a deleted edge}.
+\end{cases}
+\]
+The result also holds for a common positive integer weight $w$ on all retained arcs, multiplying both sides by $w$ (use $w$ copies of a color class, encoded by multiplicity).
+\end{theorem}
+\begin{proof}
+Extend the deleted matching in each complete block to a perfect matching $M$ by pairing its unmatched vertices arbitrarily. Its complement in $K_{p,p}$ is regular of degree $p-1$ and decomposes into $p-1$ perfect matchings by successive applications of Hall's theorem. Assign corresponding colors across all blocks. For any nontrivial dicut, at least one block is split nontrivially: otherwise all clusters are homogeneous and, along a connected base tree, some edge must join clusters on opposite sides, splitting its block. The cut restricted to that block is a nontrivial dicut there, so each full matching meets it by the lemma. Consequently the $p-1$ global colors are disjoint dijoins. If a leaf block has any deleted edge, a vertex in its leaf cluster incident to the deletion has degree $p-1$. As it is a source or sink, it gives a dicut of size $p-1$ (using the complementary shore for a sink). This proves the first case.
+
+Now suppose no leaf block has a deletion. Root the tree at a leaf, and color its edges of even parent depth with palette $\{1,2\}$, odd parent depth with palette $\{3,4\}$. Every non-leaf vertex has a parent and a child and hence incident edges of both palettes. For each deletion-free block, use an arbitrary one-factorization into $p$ perfect matchings. For each block with deletions, name its two palette colors $a,b$. Use the extension $M$ of the deleted matching as above. Label the two parts in matched order. Choose another matching $N$ corresponding to a derangement on $p$ labels with two cycles of lengths $2,p-2$, which exists for every $p\ge4$. The two matchings are disjoint; the remaining graph is $(p-2)$-regular and decomposes into perfect matchings carrying the remaining $p-2$ colors. Initially color $M$ by $a$ and $N$ by $b$. Interchange their colors on the alternating cycle corresponding to the 2-cycle. Each of the two resulting matchings contains an edge originally in $N$ and hence not deleted, since both cycles are nonempty and all deletions lie in $M$. Remove the deleted edges. Each palette color therefore remains nonempty, while all colors outside the palette remain full perfect matchings.
+
+For any fixed color and any dicut avoiding it, every cluster is incident to a block in which that color is full: leaf blocks are undeleted, and an internal vertex has both palettes, at least one of which does not contain this color. By the lemma, such a full block cannot be split nontrivially by this dicut. In particular every cluster is homogeneous. A nontrivial cut must therefore cross some base edge. Since it is directed, all edges of the corresponding block cross outwards; every color in this block is nonempty, contradiction. We have constructed $p$ disjoint dijoins, implying $\tau\ge p$. A leaf vertex has degree exactly $p$, so $\tau\le p$. This finishes both cases.
+\end{proof}
+The color assignments are obtained by at most $p$ bipartite perfect matching calls per block, and output $O(p^2|E(T)|)$ arcs. Leftover arcs in the first case may be assigned arbitrarily to existing colors without affecting the guarantee. Equal weights use multiplicities; there is no claim of a unary-output strongly polynomial algorithm for arbitrary binary weights.
+
+\paragraph{Scope and priority.} This is a scoped constructive supplement to the Woodall program and G1 R442, not a proof of its weighted or arbitrary-deletion conjecture. The earlier deletion-free oriented-tree result does not cover these deletions. If the base tree has diameter at least three, some source cluster does not reach some sink cluster, so the classical source--sink-connected theorem of Schrijver (1982) and Feofiloff--Younger (1987) does not apply. A fully matching-deleted interior $p\times p$ block contains an induced six-cycle (choose three matched labels); the construction is thus not restricted to chordal or 5-chordal underlying graphs. Blocks with no deletions can alternatively supply induced four-cycles. We credit general classical packing theorems and Hall's matching theorem. A focused literature search found no exact statement of this two-palette construction; this is not an exhaustive priority determination. The general conjecture remains open, as recorded in the \href{https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/Other/WoodallConjecture/}{Formal Conjectures entry}. See also \href{https://arxiv.org/abs/2501.10918}{Packing Dijoins in Weighted Chordal Digraphs} for a broader but different structural class.
+
+\paragraph{Independent verification.} The companion script enumerates actual vertex shores for small trees, verifies the exact minimum dicut and every color on every cut, and uses the standard bidirected reachability criterion in larger trees. The proof above is independent of finite verification. No Lean formalization is claimed. Gemini-assisted draft, independently reconstructed and checked.
+\end{document}

@@ -293,7 +293,7 @@ lemma signCharSum_eq (r s : TwoQ) :
         calc ∑ ε : SignVec, f ε
             = ∑ ε : SignVec, f (inv ε) := (Fintype.sum_equiv inv _ _ (fun _ => rfl)).symm
           _ = ∑ ε : SignVec, -f ε := Finset.sum_congr rfl (fun ε _ => hf ε)
-          _ = -(∑ ε : SignVec, f ε) := Finset.sum_neg_distrib
+          _ = -(∑ ε : SignVec, f ε) := by rw [Finset.sum_neg_distrib]
       linear_combination hsum / 2
     intro a b c d
     by_cases hab : a = b
@@ -341,7 +341,8 @@ lemma signCharSum_eq (r s : TwoQ) :
                 (if a = b then (1 : ℂ) else sgnVal (ε a) * sgnVal (ε b)) *
                 (if c = d then (1 : ℂ) else sgnVal (ε c) * sgnVal (ε d)) = 1 := by
               intro ε
-              simp only [if_neg hab, if_neg hcd, ← had, ← hbc]
+              have hba : b ≠ a := Ne.symm hab
+              simp only [if_neg hab, if_neg hcd, ← had, ← hbc, if_neg hba]
               calc sgnVal (ε a) * sgnVal (ε b) * (sgnVal (ε b) * sgnVal (ε a))
                   = (sgnVal (ε a) * sgnVal (ε a)) * (sgnVal (ε b) * sgnVal (ε b)) := by ring
                 _ = 1 * 1 := by rw [sgnVal_mul_self, sgnVal_mul_self]
@@ -353,7 +354,7 @@ lemma signCharSum_eq (r s : TwoQ) :
               · exact hab h
               · exact h1 h
               · exact h2 h
-            rw [if_neg hcond]
+            rw [ite_eq_right hcond]
             by_cases ha : a ≠ c ∧ a ≠ d
             · apply hflip a
               intro ε
@@ -397,7 +398,8 @@ theorem twirlSum_mul_P2 (X : Matrix TwoQ TwoQ ℂ) :
     rw [Finset.sum_comm]
     apply Finset.sum_congr rfl
     intro s _
-    simp_rw [pairAction_conj_apply, mul_assoc, ← Finset.sum_mul]
+    simp_rw [pairAction_conj_apply, mul_assoc]
+    rw [← Finset.sum_mul]
     rfl
   rw [hLHS]
   have hinner : ∀ π : Equiv.Perm (Fin 3),
@@ -408,14 +410,16 @@ theorem twirlSum_mul_P2 (X : Matrix TwoQ TwoQ ℂ) :
            X (π.symm p.1, π.symm p.2) (π.symm p.2, π.symm p.1)) * P2 p q := by
     intro π
     by_cases hp : p.1 = p.2
-    · have hP2pq : P2 p q = 0 := by simp [P2, swapMat, Matrix.one_apply, hp, Prod.ext_iff]
+    · have hP2pq : P2 p q = 0 := by
+        simp [P2, swapMat, Matrix.one_apply, hp, Prod.ext_iff, and_comm]
       rw [hP2pq, mul_zero]
       apply Finset.sum_eq_zero
       intro s _
       rw [signCharSum_eq]
       have hps : π.symm p.1 = π.symm p.2 := by rw [hp]
       by_cases hs : s.1 = s.2
-      · have hP2sq : P2 s q = 0 := by simp [P2, swapMat, Matrix.one_apply, hs, Prod.ext_iff]
+      · have hP2sq : P2 s q = 0 := by
+          simp [P2, swapMat, Matrix.one_apply, hs, Prod.ext_iff, and_comm]
         simp [hP2sq]
       · have hss : π.symm s.1 ≠ π.symm s.2 := fun h => hs (π.symm.injective h)
         have hcond : ¬((π.symm p.1 = π.symm p.2 ∧ π.symm s.1 = π.symm s.2) ∨
@@ -424,7 +428,8 @@ theorem twirlSum_mul_P2 (X : Matrix TwoQ TwoQ ℂ) :
           intro h
           rcases h with ⟨_, h2⟩ | h | ⟨h1, h2⟩
           · exact hss h2
-          · exact hss (by rw [Prod.ext_iff] at h; rw [← h.1, ← h.2, hps])
+          · simp only [Prod.mk.injEq] at h
+            exact hss (by rw [← h.1, ← h.2, hps])
           · exact hss (by rw [← h1, ← h2, hps])
         rw [if_neg hcond, zero_mul, zero_mul]
     · have hpp : π.symm p.1 ≠ π.symm p.2 := fun h => hp (π.symm.injective h)
@@ -455,9 +460,9 @@ theorem twirlSum_mul_P2 (X : Matrix TwoQ TwoQ ℂ) :
             rw [if_neg hc, if_neg h1, if_neg h2, zero_mul, zero_mul, add_zero]
       simp_rw [hterm, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
       have hP2_antisym : P2 (p.2, p.1) q = -P2 p q := by
-        simp [P2, swapMat, Matrix.one_apply, Prod.ext_iff]
+        simp only [P2, swapMat, Matrix.sub_apply, Matrix.one_apply, Matrix.of_apply, Prod.ext_iff]
         by_cases ha : p.2 = q.1 ∧ p.1 = q.2 <;> by_cases hb : p.1 = q.1 ∧ p.2 = q.2 <;>
-          simp_all
+          simp [ha, hb]
       rw [hP2_antisym]
       ring
   simp_rw [hinner, ← Finset.sum_mul]
@@ -467,26 +472,29 @@ theorem twirlSum_mul_P2 (X : Matrix TwoQ TwoQ ℂ) :
          X (π.symm p.1, π.symm p.2) (π.symm p.2, π.symm p.1))) * P2 p q =
       Matrix.trace (P2 * X) * P2 p q := by
     by_cases hp : p.1 = p.2
-    · have hP2pq : P2 p q = 0 := by simp [P2, swapMat, Matrix.one_apply, hp, Prod.ext_iff]
-      simp [hP2pq]
+    · have hP2pq : P2 p q = 0 := by
+        simp [P2, swapMat, Matrix.one_apply, hp, Prod.ext_iff, and_comm]
+      rw [hP2pq, mul_zero, mul_zero]
     · congr 1
       have htrace_eq : Matrix.trace (P2 * X) =
           ∑ r : TwoQ, (X r r - X (r.2, r.1) r) := by
-        simp only [Matrix.trace, Matrix.diag, Matrix.mul_apply, P2, Matrix.sub_apply,
-          Matrix.one_apply, swapMat, sub_mul, Finset.sum_sub_distrib]
+        rw [Matrix.trace]
         apply Finset.sum_congr rfl
         intro r _
+        change (P2 * X) r r = X r r - X (r.2, r.1) r
+        rw [Matrix.mul_apply]
+        simp_rw [P2, Matrix.sub_apply, sub_mul, Finset.sum_sub_distrib]
         congr 1
         · rw [Finset.sum_eq_single r]
-          · simp
-          · intro s _ hs; simp [hs.symm]
+          · simp [Matrix.one_apply]
+          · intro s _ hs; simp [Matrix.one_apply, hs.symm]
           · intro h; exact absurd (Finset.mem_univ _) h
         · rw [Finset.sum_eq_single (r.2, r.1)]
-          · simp
+          · simp [swapMat]
           · intro ⟨s1, s2⟩ _ hs
             have : ¬(r.1 = s2 ∧ r.2 = s1) := fun h =>
               hs (Prod.ext h.2.symm h.1.symm)
-            simp [this]
+            simp [swapMat, this]
           · intro h; exact absurd (Finset.mem_univ _) h
       rw [htrace_eq]
       let f : TwoQ → ℂ := fun r => X r r - X r (r.2, r.1)
@@ -579,7 +587,7 @@ theorem scalar_jensen_rel_entropy {ι : Type*} [Fintype ι]
     rw [← ha_sum]
     apply Finset.sum_subset (Finset.filter_subset _ _)
     intro j _ hj
-    simp only [s, Finset.mem_filter, Finset.mem_univ, true_and, not_lt] at hj
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, not_lt] at hj
     exact le_antisymm hj (ha_nonneg j)
   have hsum_lam : ∑ j ∈ s, a j * lam j = ∑ j : ι, a j * lam j := by
     apply Finset.sum_subset (Finset.filter_subset _ _)
@@ -676,8 +684,10 @@ theorem e9_regularized_limit :
         ring
       rw [hdiff, abs_of_nonneg (div_nonneg hconst_pos.le hn_pos.le)]
   have hzero : Tendsto (fun n : ℕ => (1 - Real.logb 2 3 / 2) / (n : ℝ)) atTop (nhds 0) := by
-    simpa [div_eq_mul_inv] using ((tendsto_const_nhds (x := 1 - Real.logb 2 3 / 2)).mul
-      tendsto_inv_atTop_zero).comp tendsto_natCast_atTop_atTop
+    have hc : Tendsto (fun x : ℝ => (1 - Real.logb 2 3 / 2) / x) atTop (nhds 0) := by
+      simpa [div_eq_mul_inv] using (tendsto_const_nhds (x := 1 - Real.logb 2 3 / 2)).mul
+        tendsto_inv_atTop_zero
+    exact hc.comp tendsto_natCast_atTop_atTop
   refine tendsto_iff_norm_sub_tendsto_zero.mpr ?_
   refine squeeze_zero' (Eventually.of_forall fun _ => abs_nonneg _)
     (eventually_atTop.mpr ⟨1, fun n hn => by simpa [Real.norm_eq_abs] using hbound n hn⟩) hzero

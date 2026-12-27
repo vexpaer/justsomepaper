@@ -1,0 +1,4 @@
+q=3 upper: 43 open phase cells and 46 open target cells; all 4096 residues
+q=3 lower: residue 59943 mod 2^18 dies in all 45 phase cases, latest row depth 17
+q=7: exact inequalities and the residue 7 mod 32 obstruction checked
+q=15: exact two-short and two-good-long inequalities checked

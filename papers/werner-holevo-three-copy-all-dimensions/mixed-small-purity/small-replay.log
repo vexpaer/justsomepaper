@@ -1,0 +1,5 @@
+4 7/12 dual (Fraction(1, 1), Fraction(1, 2), Fraction(1, 2)) beats 39/64
+5 3/5 dual (Fraction(1, 1), Fraction(1, 2), Fraction(8, 15)) beats 31/48
+6 12/19 dual (Fraction(1, 1), Fraction(10, 19), Fraction(11, 19)) beats 183/274
+All small-dimensional absolute-dominance certificates pass.
+Primal witnesses and both exact relaxation exponents pass.

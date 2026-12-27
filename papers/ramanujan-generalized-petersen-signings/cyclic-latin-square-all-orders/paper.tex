@@ -1,0 +1,58 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\newtheorem{theorem}{Theorem}
+\title{Two-sided Ramanujan signings of cyclic Latin-square graphs at every order}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We complete the two-sided signing bound for the cyclic Latin-square graph of every order $r\ge2$, combining an earlier uniform clique bound with independently reproduced exact integer positive-definiteness certificates for the eight missing orders and a direct $K_4$ certificate. Three concrete cyclic Steiner triple-system block graphs also have certified signings. The result is not a claim about all Latin squares or the general Bilu--Linial problem.
+\end{abstract}
+\section{Graph families and exact spectrum}
+For $r\ge2$ let $G_r$ have vertices $(i,j)\in(\mathbb Z/r\mathbb Z)^2$, adjacent when distinct cells agree in row, column, or sum $i+j$. These three families of $r$-cliques partition the edges. Every vertex has degree $d=3(r-1)$; connectedness follows from row and column moves. The incidence matrix $W$ between the $r^2$ cells and $3r$ cliques obeys $WW^\top=3I+A(G_r)$. The matrix $W^\top W$ has diagonal blocks $rI_r$ and off-diagonal blocks $J_r$ (any two cliques of distinct families meet once). Its spectrum is $3r$ once, $r$ with multiplicity $3(r-1)$, and zero twice. Therefore the unsigned adjacency has eigenvalues $3(r-1),r-3,-3$ with multiplicities $1,3(r-1),(r-1)(r-2)$, respectively. For $r=2$ the last multiplicity vanishes. In particular $G_r$ is Ramanujan precisely for $2\le r\le16$.
+
+\begin{theorem}
+Every $G_r$, $r\ge2$, admits a signing $S$ of its edges with $\|S\|\le2\sqrt{3r-4}$.
+\end{theorem}
+\begin{proof}
+We use the prior result in this project, \emph{Ramanujan signings for all line graphs and graphs of Krausz dimension at most three with large maximum degree} (commit $3b20c527$): every graph of Krausz dimension at most three and maximum degree $\Delta\ge58$ has a signing of norm $\le2\sqrt{\Delta-1}$. This covers $r\ge21$. Its local proof also applies when $9q\le12r-16$ for a prime power $q\equiv1\pmod4$ with $q+1\ge r$: each of the three cliques through a vertex receives a principal $r$-by-$r$ submatrix of the Paley conference matrix of order $q+1$, of norm at most $\sqrt q$. The sum of the three local norms bounds the global norm by $3\sqrt q$. This covers $r=6,9,10,12,13,14,15,16,17,18$ using respectively $q=5,9,9,13,13,13,17,17,17,17$.
+For $r=2$ the graph is $K_4$; a signing with one negative edge satisfies $8I-S^2\succ0$, as checked by exact rational elimination. For the remaining orders the accompanying verifier constructs the following signed adjacency matrices. Each listed integer $\mu$ satisfies $\mu^2\le4(d-1)$, and it verifies both $\mu I+S\succ0$ and $\mu I-S\succ0$ by the exact method below.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$r$&$d$&$\mu$&matrix SHA-256 prefix\\\midrule
+3&6&4&\texttt{b6105b7fc0f713b3}\\
+4&9&5&\texttt{d1e9c4688b0675a9}\\
+5&12&6&\texttt{7e82ff57d243419f}\\
+7&18&8&\texttt{727981c2a721886b}\\
+8&21&8&\texttt{fa93845e056c1f3d}\\
+11&30&10&\texttt{cb9e3d041e81141b}\\
+19&54&14&\texttt{5db231241991d093}\\
+20&57&14&\texttt{a3219cf2697eb5cd}\\\bottomrule
+\end{tabular}\end{center}
+This exhausts all orders. The last two graphs are not Ramanujan unsigned, but their signings meet the same norm bound.
+\end{proof}
+\section{Exact certificates and further examples}
+For a symmetric integer matrix $M=\mu I\pm S$, the algorithm uses a numerical Cholesky candidate only to propose an integer matrix $B$ obtained by rounding a scaled factor. It then checks the certificate
+\[
+Q^2M=B^\top B+E,\qquad E_{ii}>\sum_{j\ne i}|E_{ij}|.
+\]
+All residual margins are computed in integers. Since the symmetric matrix $E$ is strictly diagonally dominant with positive diagonal, it is positive definite; thus $M\succ0$. For the actual matrices, the verifier bounds every entry of the integer residual by $n(\max|B_{ij}|)^2+Q^2\max|M_{ij}|<2^{62}$ before using signed 64-bit matrix arithmetic, and evaluates row margins in arbitrary-precision Python integers. It also independently verifies positive Schur pivots with exact rational arithmetic for matrices of order at most 26, updating both triangular entries. Floating point selects witnesses but never certifies an inequality. All supports are rechecked against the literal clique edge partition, and connectivity and the exact unsigned spectral polynomial are verified.
+
+The same method applies to the block intersection graphs of the cyclic translates of the following difference triples in $\mathbb Z/v\mathbb Z$. Distinct blocks share at most one point, and every vertex has three clique memberships.
+\begin{center}
+\begin{tabular}{rllr}
+\toprule
+$v$&base triples&signed adjacency order&$\mu$\\\midrule
+7&$(0,1,3)$&7&4\\
+13&$(0,1,4),(0,2,7)$&26&7\\
+19&$(0,1,4),(0,2,9),(0,5,11)$&57&9\\\bottomrule
+\end{tabular}\end{center}
+For all three, $d=3((v-1)/2-1)$ and $\mu^2\le4(d-1)$; exact certificates pass. Their unsigned spectra are contained in $\{d,(v-1)/2-4,-3\}$ by the point--block Gram matrix, and connectedness and the corresponding cubic polynomial are checked directly. Thus these concrete instances (not all Steiner triple systems of those orders) are Ramanujan. Standard signed incidence Gram transfer is not claimed as a new theorem.
+\section{Switching moment correction}
+For an edge-disjoint clique partition, choose independent Rademacher variables $d_{K,v}$ for each incidence $(K,v)$ and switch local signings by $d_{K,u}d_{K,v}$. A closed walk contributes the base sign multiplied by $\prod_{K,v} d_{K,v}^{m_{K,v}}$, with $m_{K,v}$ counting incident traversals in clique $K$. Its expected sign vanishes if and only if at least one $m_{K,v}$ is odd. Hence mixed-clique walks do not necessarily vanish: $v,u,v,w,v$, with the two edges in different cliques, has all-even incidences and positive contribution. In $G_3$ the exact length-four census gives 162 single-clique all-even walks, 432 mixed all-even walks and 864 mixed odd-incidence walks. This corrects a provisional argument; the elementary independence identity carries no priority claim and is not used in the signing proof.
+
+\paragraph{Scope and provenance.}
+The finite certificates and their combination with the earlier uniform theorem are the contribution. The proof applies to cyclic Latin-square graphs, not arbitrary Latin-square graphs in the missing orders, and does not resolve the restricted general Ramanujan-base conjecture. Bilu and Linial's original problem is discussed in their \emph{Lifts, discrepancy and nearly optimal spectral gap}, Combinatorica 26 (2006), 495--519. Paley conference matrices, Gram transfer and Gershgorin diagonal dominance are standard. The mathematical preparation and independent computation used Gemini and ChatGPT assistance. No Lean formalization is claimed.
+\end{document}

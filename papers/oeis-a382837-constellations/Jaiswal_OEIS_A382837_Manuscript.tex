@@ -20,7 +20,7 @@
 
 
 \title{Arbitrary Finite Constellations and Odd Terms in OEIS A382837:\\
-Resolution of Jaiswal's Conjecture on Atanassov's Alternating Sum-of-Divisors Function}
+Strengthenings of Jaiswal's Conjecture on Atanassov's Alternating Sum-of-Divisors Function}
 \author{Ximing Wang\thanks{This research was AI-assisted.}}
 \date{November 30, 2026}
 
@@ -33,7 +33,7 @@ Resolution of Jaiswal's Conjecture on Atanassov's Alternating Sum-of-Divisors Fu
 Let $\chi(k) = \sum_{i=0}^{\tau(k)-1} (-1)^i d_{\tau(k)-i}$ denote Atanassov's alternating sum-of-divisors function (OEIS \href{https://oeis.org/A071324}{A071324}), where $1 = d_1 < d_2 < \dots < d_{\tau(k)} = k$ are the positive divisors of $k$, and let $\A = \{k \ge 1 : k - \chi(k) > \varphi(k)\}$ be the sequence of counterexamples to Atanassov's second conjecture (OEIS \href{https://oeis.org/A382837}{A382837}). In OEIS A382837, Shreyansh Jaiswal conjectured that for every even natural number $n$, there exist infinitely many pairs $(k, k+n)$ with both $k \in \A$ and $k+n \in \A$.
 
 
-We resolve Jaiswal's conjecture in a substantially stronger form. Using an elementary alternating-sum lower bound $p(p+1)(k - \chi(k)) \ge k$ valid for every prime divisor $p \mid k$, monotonicity of the Euler totient ratio $\varphi(k)/k$, an elementary finite Euler-product argument avoiding analytic number theory, and the Chinese Remainder Theorem, we prove that for \emph{every} finite set of integer shifts $H = \{h_1, \dots, h_r\} \subset \Z$---whether even, odd, or mixed---there exist positive integers $M$ and $k_0$ such that $k_0 + tM + h_i \in \A$ for all $t \ge 0$ and all $1 \le i \le r$. In particular, Jaiswal's pair conjecture holds for every nonnegative integer $n$ (both even and odd) with positive lower natural density, $\A$ contains arbitrarily long arithmetic progressions and arbitrarily long runs of consecutive integers, and $\A$ contains infinitely many odd integers (indeed, positive-density families of odd terms and odd even-shift constellations), addressing Jaiswal's remark on the rarity of odd terms. All main theorems are accompanied by a complete, zero-\texttt{sorry} Lean~4 formalization (\texttt{A382837Constellations.lean}) and an independent Python verification script (\texttt{verify\_a382837.py}).
+We establish a substantially stronger form of Jaiswal's conjecture (the original even-gap conjecture has an earlier proof; see Section 4). Using an elementary alternating-sum lower bound $p(p+1)(k - \chi(k)) \ge k$ valid for every prime divisor $p \mid k$, monotonicity of the Euler totient ratio $\varphi(k)/k$, an elementary finite Euler-product argument avoiding analytic number theory, and the Chinese Remainder Theorem, we prove that for \emph{every} finite set of integer shifts $H = \{h_1, \dots, h_r\} \subset \Z$---whether even, odd, or mixed---there exist positive integers $M$ and $k_0$ such that $k_0 + tM + h_i \in \A$ for all $t \ge 0$ and all $1 \le i \le r$. In particular, Jaiswal's pair conjecture holds for every nonnegative integer $n$ (both even and odd) with positive lower natural density, $\A$ contains arbitrarily long arithmetic progressions and arbitrarily long runs of consecutive integers, and $\A$ contains infinitely many odd integers (indeed, positive-density families of odd terms and odd even-shift constellations), addressing Jaiswal's remark on the rarity of odd terms. All main theorems are accompanied by a complete, zero-\texttt{sorry} Lean~4 formalization (\texttt{A382837Constellations.lean}) and an independent Python verification script (\texttt{verify\_a382837.py}).
 \end{abstract}
 
 
@@ -66,7 +66,7 @@ In his accompanying note~\cite{Jaiswal2025}, Jaiswal proved Atanassov's Conjectu
 \section{Main Results}
 
 
-We establish a general constellation theorem for $\A$ that resolves Jaiswal's conjecture, removes the parity restriction on $n$, upgrades infinitude to positive lower natural density (via explicit arithmetic progressions), and settles the infinitude of odd terms in $\A$.
+We establish a general constellation theorem for $\A$ that strengthens the earlier even-gap result, removes the parity restriction on $n$, upgrades infinitude to positive lower natural density (via explicit arithmetic progressions), and settles the infinitude of odd terms in $\A$.
 
 
 \begin{theorem}[Arbitrary Finite Constellations in $\A$]\label{thm:constellations}
@@ -259,7 +259,7 @@ Prior to proving and formalizing these results, we searched for any existing pro
     \item arXiv (\texttt{math.NT}, \texttt{math.CO}, \texttt{math.GM}), Zenodo, and Hexagon (\texttt{hexagonmath.org});
     \item GitHub, specifically \texttt{google-deepmind/formal-conjectures}, \texttt{the-omega-institute/trureturing}, \texttt{lefttosolve2/open-math-agents}, \texttt{mathesis-papers}, and Palomar registry queries.
 \end{itemize}
-No prior proof, counterexample, Lean formalization, or active registration of Jaiswal's conjecture in A382837 was found.
+Subsequent priority review established an earlier proof and Lean formalization of Jaiswal's original even-gap conjecture in Left to Solve PR 20036 (merged November 28, 2026), credited to KoaOkano/Codex. See \url{https://github.com/lefttosolve2/open-math-agents/pull/20036}. No priority is claimed for the original even-gap conjecture; priority of the finite-constellation, odd-gap and positive-density strengthenings remains unestablished.
 
 
 \subsection{Lean 4 Formalization Summary}
@@ -273,7 +273,7 @@ The file \texttt{A382837Constellations.lean} targets Lean~\texttt{v4.24.0} with 
     \item \texttt{jaiswal\_conjecture\_strong} and \texttt{jaiswal\_conjecture\_even} (Corollary~\ref{cor:jaiswal});
     \item \texttt{infinitely\_many\_odd\_inA382837} and \texttt{exists\_odd\_even\_constellation} (Theorem~\ref{thm:odd}).
 \end{itemize}
-\textbf{Build Status Disclosure:} Due to a container environment limitation (\texttt{docker: command not found} in the execution sandbox), neither \texttt{lake build} nor \texttt{python3} could be executed locally during authoring. Accordingly, \texttt{A382837Constellations.lean} is delivered as a complete, hand-audited zero-\texttt{sorry} Lean~4 draft awaiting local \texttt{lake build} verification.
+\textbf{Build Status Disclosure:} Due to a container environment limitation (\texttt{docker: command not found} in the execution sandbox), neither \texttt{lake build} nor \texttt{python3} could be executed locally during authoring. Subsequent independent GitHub Actions replay on November 30, 2026 (commit \texttt{849ff0aaac}) passed the Lean build, no-sorry check, and selected-declaration axiom audit for the constellation theorem and strong pair theorem. The historical authoring limitation is not the current verification status.
 
 
 \subsection{AI Tools Used}

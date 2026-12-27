@@ -1,0 +1,422 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.78in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang},pdftitle={Arbitrary primary rank and local Smith laws on fixed depth Tate grids}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{Arbitrary Primary Rank and Prescribed Smith Laws\\on Fixed-Depth Tate Grids via Sliding-Window Signed Products}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 26, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We complete the continuous primary rank--scale problem in the fixed-depth
+Tate-grid incidence model: every rank fraction $0<\rho\le1$, including
+all previously missing fractions above one half, has a concentrated
+single-scale primary Smith profile at the sharp entropy budget.
+A sliding-window product on independent signed tensor axes has a unit
+corner of arbitrary size; its residual Schur complement is lower
+triangular over the integral polynomial ring, with each nonzero entry
+of degree at least the block length. Projective-incidence Smith
+concentration and scalar-square identities yield a large direct summand
+of uniformly high divisibility, and the exact determinant forces
+concentration without asserting ordinary Smith multiplicativity.
+A mean-preserving mixture argument then realizes arbitrary prescribed
+marginal probability laws of scaled valuations at finitely many primes,
+with the sum of their means bounded by one half. This gives their entire
+simultaneous normalized local tensor loss curves, with no claim of
+arbitrary joint correlations or a numerical Schanuel inequality.
+\end{abstract}
+\section{Model and conclusions}
+For distinct grid primes with squared sizes $P<Q$, set
+$R=\min(P,Q/P)$ and $U=\min(P,\lfloor Q/(P-1)\rfloor)$.
+We work in the previous fixed-depth $(2,2)$ incidence model with
+singletons, strips and depth-one boxes. The established entropy bound
+\cite{entropy} on torsion $G$ of a nonsingular square selection is
+\[
+             \log|G|\le \tfrac12P^2\log R+O(P^2).
+\]
+The grounded-cycle realization \cite{replay,tensor} embeds every signed
+square matrix of order $2\le n\le U$ in
+$(P-1)\lfloor P/n\rfloor$ copies, with only additional unit pivots.
+Here $U\sim R$ as $R\to\infty$.
+For a primary Smith list, we normalize by $P^2$: include all its positive
+valuation entries, divided by $\log R$ after multiplying by $\log\ell$,
+and fill the remaining $P^2$ slots with zeros. These are the lists on the
+normalized residual presentation, not on the full $PQ$-row presentation.
+For our construction the number of positive entries is at most $P^2$;
+the necessity statements below concern selections admitting this
+normalization. Earlier constructions achieved reciprocal and
+complementary-reciprocal fractions \cite{tensor,complement}, and the
+full lower-half interval with exact homocyclicity \cite{cyclo}.
+\begin{theorem}[Full rank--scale region]\label{thm:rank}
+Fix a finite set $E$ of distinct torsion primes. For arbitrary real
+$0<\rho_\ell\le1$ and $\lambda_\ell>0$ at these primes, along every
+sequence of grids with $R\to\infty$, there exist square selections
+with no torsion outside $E$, with primary ranks
+$(\rho_\ell+o(1))P^2$ and all but $o(P^2)$ nontrivial factors at
+$\ell$ having logarithm $(\lambda_\ell+o(1))\log R$, if and only if
+\[
+                  \sum_{\ell\in E}\rho_\ell\lambda_\ell\le1/2.
+\]
+Their normalized first moments tend to $\rho_\ell\lambda_\ell$.
+The positive factors need not be exactly equal at finite size.
+In particular all ranks in the interval $(1/2,1)$ are now possible.
+\end{theorem}
+Necessity follows because the positive factors contribute at least
+$(\sum_\ell\rho_\ell\lambda_\ell+o(1))P^2\log R$ to the logarithmic
+torsion order. Sufficiency is proved below.
+
+\begin{theorem}[Arbitrary marginal Smith laws]\label{thm:law}
+Fix probability laws $\mu_\ell$ on $[0,\infty)$ for a finite set $E$
+of distinct primes, with finite first moments $M_\ell$.
+There exist square selections with no torsion outside $E$ whose
+normalized residual primary laws converge weakly and in first moment
+to $\mu_\ell$, and whose primary rank fractions converge to
+$1-\mu_\ell(\{0\})$, whenever $\sum_\ell M_\ell\le1/2$.
+Conversely weak convergence of normalized laws along such selections
+already requires this mean bound. Hence it is sharp.
+This is a statement about all the marginal lists simultaneously, not
+about arbitrary coupling of the prime-primary lists.
+\end{theorem}
+
+\section{Sliding-window block product}
+Let $b\ge2$, $1\le m<b$, and $r=b-m$. All block indices are zero-based.
+With $E_{i,j}$ denoting a matrix unit, set
+\[
+        N_j=\sum_{i=j}^{j+r-1} E_{i,i+1}\quad(0\le j<m),
+        \qquad M(x)=\prod_{j=0}^{m-1}(x_j I_b+N_j),
+\]
+in the indicated increasing order, over the ring
+$\mathbb Z[x_0,\ldots,x_{m-1}]$. Write $L=\prod_j x_j$.
+\begin{lemma}[Integral corner elimination]\label{lem:corner}
+The top $r$ rows, last $r$ columns of $M(x)$ form a lower triangular
+unit-diagonal corner $P_0$. After moving this corner to the top left
+and performing block unit eliminations, $M(x)$ is integrally equivalent
+over the polynomial ring to $I_r\oplus K(x)$.
+The residual $m$ by $m$ matrix $K$ is lower triangular, with
+\[
+ K_{ii}=(-1)^r Lx_i^r,\qquad
+ K_{ij}\text{ homogeneous of degree }b+i-j\text{ whenever nonzero}.
+\]
+Thus all nonzero entries of $K$ have degree at least $b$.
+\end{lemma}
+\begin{proof}
+Every path of a product term advances by one on choosing an $N_j$ and
+stays at its current index on choosing $x_jI$. Thus an entry at $(i,j)$
+is homogeneous of degree $m+i-j$, and vanishes if this degree
+is negative. In the top-right corner the degree at $(i,m+j)$ is $i-j$.
+The product of all the $N_j$ is exactly $\sum_{i=0}^{r-1} E_{i,i+m}$:
+a path of $m$ advances from $i$ uses edge $i+j\to i+j+1$ at step $j$,
+allowed precisely for $0\le i<r$. Hence $P_0$ has unit diagonal
+and is lower triangular. Its inverse is integral, since a strictly
+lower-triangular matrix is nilpotent; each inverse entry has degree
+$i-j$ when nonzero. For the other three corner blocks, put
+$T=M_{[0,r),[0,m)}$, $D=M_{[r,b),[m,b)}$ and
+$C=M_{[r,b),[0,m)}$. Ordinary block unit elimination gives
+$K=C-DP_0^{-1}T$. All products in its $(i,j)$ entry have degree
+$b+i-j$ by cancellation of the intermediate indices
+(in particular $D_{ia}$ has degree $r+i-a$, and $T_{cj}$ degree $m+c-j$).
+This establishes the homogeneity without division by any variable.
+
+To prove triangularity and compute the diagonal, temporary inversion
+over $\mathbb Q(x_0,\ldots,x_{m-1})$ is convenient. Each factor inverse is
+\[
+ (x_j I+N_j)^{-1}=x_j^{-1}\sum_{a=0}^{r}(-x_j^{-1} N_j)^a,
+\]
+since $N_j^{r+1}=0$. In the reversed product of inverses a nontrivial
+advancing path first advances in some window $[j_0,j_0+r]$.
+All subsequent windows have smaller left endpoints and right endpoints
+at most $j_0+r$. The path starts at an index at least $j_0$ and can
+therefore advance by at most $r$. To advance exactly $r$ from index
+$i$ to $i+r$, the first nonzero window must be $j_0=i$; later windows
+cannot contain the final index, so all $r$ advances lie in that first
+window. Consequently $(M^{-1})_{ij}=0$ for $j-i>r$ and
+$(M^{-1})_{i,i+r}=(-1)^r L^{-1}x_i^{-r}$ for $0\le i<m$.
+Block inversion of the reordered original matrix
+$\begin{pmatrix}P_0&T\\D&C\end{pmatrix}$ identifies
+$(K^{-1})_{ij}$ with $(M^{-1})_{i,r+j}$.
+It follows that $K^{-1}$ is lower triangular, and its diagonal is the
+stated reciprocal. Its inverse $K$ is lower triangular with the asserted
+diagonal; these identities descend to the integral polynomial ring
+since its entries were already obtained by the unit elimination.
+\end{proof}
+
+\section{Signed specialization and concentration}
+Fix a prime $\ell$ and $d\ge3$. Let $B$ be the symmetric
+point--hyperplane incidence augmentation of $\mathrm{PG}(d-1,\ell)$
+in the basis $e_i-e_v$, as in \cite{complement,cyclo};
+explicitly $B_{ij}=A_{ij}-A_{iv}$ for $i,j<v$ of the symmetric incidence
+matrix $A$ obtained by using identical lists of projective representatives
+for points and hyperplane normals. The constant column sum preserves
+the augmentation lattice, and incidence counting gives
+$A^2=\ell^{d-2}I+cJ$ for an integer $c$. Hence $B$ is signed
+of size $k=(\ell^d-\ell)/(\ell-1)$, with $B^2=\ell^{d-2}I$.
+Double it:
+\[
+ C=\begin{pmatrix}0&B\\B&0\end{pmatrix},\qquad
+ C^2=\ell^{d-2}I_{2k},\qquad C_{ii}=0.
+\]
+Put $N=(2k)^m$ and let $X_j$ act as $C$ on tensor axis $j$
+and identities otherwise. Substitute $x_j=X_j$ into the preceding
+matrix. This is an integral specialization through a commutative ring
+of operators: the $X_j$ commute, so all polynomial identities and
+unit row/column operations hold in the block lattice, regardless of
+the temporary rational-function inverse in the proof.
+The resulting square matrix $M$ has size $n=bN$.
+\begin{lemma}[Exact primary rank and mean]\label{lem:matrix}
+The matrix $M$ is signed and nonsingular. Its Smith factors are all
+$\ell$-powers, exactly $rN$ are units, and the mean valuation of
+its $mN$ positive factors is $b(d-2)/2$.
+\end{lemma}
+\begin{proof}
+A product term chooses a subset of the tensor axes on which it uses $C$;
+all other axes use identity matrices and the block-index contribution
+is a product of the partial shifts $N_j$. Each such product is a partial
+permutation matrix. Two distinct subsets cannot be nonzero in the
+same entry: the tensor row and column labels differ exactly on those
+axes using $C$, since $C$ has zero diagonal. Thus all entries are signed.
+
+The triangular block factor in each step has $X_j$ on the diagonal;
+$\det C$ is a sign times $\ell^{k(d-2)}$ from the scalar square.
+Each $X_j$ has determinant a sign times $\ell^{N(d-2)/2}$.
+Thus
+\[
+                 |\det M|=\ell^{bmN(d-2)/2},
+\]
+so no other prime occurs. Lemma~\ref{lem:corner} exhibits the $rN$ unit
+pivots and specializes $K$. Every nonzero monomial in $K$ has degree
+at least $b>m$; some variable must occur with exponent at least two.
+The factor $X_j^2=\ell^{d-2}I$ implies that every entry of $K$ is
+divisible by $\ell$. It is nonsingular (the original determinant
+is nonzero), so all of its $mN$ factors are positive powers.
+Division of the determinant exponent by this count gives the stated
+mean exactly.
+\end{proof}
+
+\begin{lemma}[Large direct summand and concentration]\label{lem:conc}
+If $d\to\infty$ and $m=o(\sqrt d)$, the positive Smith exponents of
+$M$ concentrate at $b(d-2)/2$: divided by this quantity their empirical
+law tends weakly and in first moment to $\delta_1$.
+\end{lemma}
+\begin{proof}
+For the classical augmentation $B$, the projective Smith formula
+\cite{csx,complement} gives valuation $d-1-h$ with multiplicity the
+coefficient of $z^{(\ell-1)h}$ in
+$(1+z+\cdots+z^{\ell-1})^d$, for $1\le h<d$.
+These are the digit-sum counts of $d$ independent uniform base-$\ell$
+digits with sum a non-extreme multiple of $\ell-1$.
+The conditioning probability tends to $1/(\ell-1)$, since the
+number of admissible strings is $k$.
+Their unconditioned sum has mean $d(\ell-1)/2$ and variance $O_\ell(d)$.
+Chebyshev's inequality therefore shows that, for
+$a=\max(0,\lfloor(d-2)/2-d^{3/4}\rfloor)$, the fraction of Smith
+exponents below $a$ is $O_\ell(d^{-1/2})$. The doubling $C$ repeats
+the Smith list twice. By its integral Smith equivalence, there is a
+direct summand $W_0\subseteq\mathbb Z^{2k}$ of rank
+$2k(1-O_\ell(d^{-1/2}))$ whose image under $C$ lies in
+$\ell^a\mathbb Z^{2k}$; take the domain basis vectors belonging to
+the high exponents. In particular no invariance of this summand under
+$C$ is assumed. For every integer $h\ge0$,
+\[
+                  C^h W_0\subseteq \ell^{ha}\mathbb Z^{2k}.
+\]
+For even $h$ this follows from the scalar-square identity; for odd $h$
+it follows by multiplying that scalar power by $C W_0$,
+and using $2a\le d-2$.
+
+The tensor product $W=W_0^{\otimes m}$ is a direct summand of the
+tensor lattice (tensor the split bases). Its relative rank is at least
+$1-O_\ell(m/\sqrt d)=1-o(1)$.
+Every specialized monomial of total degree $t$ in the $X_j$
+maps $W$ into $\ell^{ta}\mathbb Z^N$, by the preceding power bound
+on each independent axis. Lemma~\ref{lem:corner} has $t\ge b$
+for all residual monomials. Consequently the block map $K$ sends
+$W^{\oplus m}$ into $\ell^{ba}\mathbb Z^{mN}$.
+The number of Smith exponents of $K$ below $ba$ is at most
+the codimension of this direct summand: choose a split domain basis,
+reduce modulo $\ell^{ba}$, and observe that its image is generated
+by the complementary columns. By the diagonal Smith description
+over $\mathbb Z/\ell^{ba}\mathbb Z$ and reduction modulo $\ell$ of
+the image module itself, its minimal number of generators equals
+the number of diagonal exponents below $ba$.
+This proves that all but $o(mN)$ exponents are at least $ba$
+(the assertion is trivial for $ba=0$).
+
+Let $Z$ be the positive valuation divided by its exact mean
+$b(d-2)/2$. It has mean $1$ by Lemma~\ref{lem:matrix}; the
+preceding bound gives $Z\ge1-o(1)$ except on an $o(1)$ fraction.
+As $Z\ge0$, it implies $\mathbb E(1-Z)_+\to0$,
+and the mean identity implies
+$\mathbb E(Z-1)_+=\mathbb E(1-Z)_+\to0$.
+Thus $\mathbb E|Z-1|\to0$, proving both assertions.
+\end{proof}
+
+\section{Grid limits and arbitrary primary ranks}
+Let $V=U/\max(2,\lceil\log U\rceil)$,
+so $V=o(P)$ and $\log V\sim\log R$.
+For each prime set $\theta_\ell=2\rho_\ell\lambda_\ell>0$.
+Assume $\sum\theta_\ell\le1$. Choose an integer $b\to\infty$
+at rate $b\asymp(\log V)^{1/10}$; choose $m_\ell$ nearest to
+$\rho_\ell b$ in $[1,b-1]$, allowing the endpoint $\rho_\ell=1$.
+Then $m_\ell/b\to\rho_\ell$.
+For each prime choose $d_\ell\ge3$ maximal with
+$n_\ell=b(2k(\ell,d_\ell))^{m_\ell}\le V^{\theta_\ell}$.
+For all sufficiently large $V$ this is possible,
+$d_\ell\asymp\log V/b\to\infty$ and
+$m_\ell=o(\sqrt{d_\ell})$.
+Since $\log k(\ell,d)=d\log\ell+O_\ell(1)$ and a change of
+$d$ by one changes $\log n$ by $O_\ell(m_\ell)$,
+\[
+ m_\ell d_\ell\log\ell=(\theta_\ell+o(1))\log R,
+ \qquad
+ \tfrac12 b(d_\ell-2)\log\ell=(\lambda_\ell+o(1))\log R.
+\]
+By Lemmas~\ref{lem:matrix}--\ref{lem:conc}, these signed matrices
+have exact positive-primary fractions $m_\ell/b$, concentration
+on the desired logarithmic scale, and the correct limiting mean.
+
+Take their tensor product over distinct primes.
+Tensoring integral unimodular Smith equivalences is valid:
+each local valuation list is repeated by the product of the other sizes.
+Thus normalization and rank are preserved, and no extra
+primes occur. The total size $n=\prod n_\ell\le V=o(P)$,
+so the grounded-cycle realization fills
+$n(P-1)\lfloor P/n\rfloor=(1-o(1))P^2$ slots, with only
+unit pivots in addition. This proves Theorem~\ref{thm:rank}.
+The prior exact homocyclic construction \cite{cyclo} for ranks at most
+one half remains stronger in its exact finite profile; no such equality
+is asserted for the new upper-half construction.
+
+\section{All marginal laws at the entropy boundary}
+Here is a slightly stronger formulation of the budget argument used
+above: for any positive assigned budget $\theta\le1$ one can construct
+a signed matrix of size at most $V^\theta/g(V)$, where
+$g(V)\to\infty$ and $\log g=o(\log V)$, with a target Bernoulli law
+$(1-\rho)\delta_0+\rho\delta_\lambda$ provided $2\rho\lambda\le\theta$.
+Indeed choose the maximal $d$ using $V^{2\rho\lambda}/g(V)$
+instead of $V^{2\rho\lambda}$.
+For a positive point law $\delta_a$ use $\rho=1$.
+The zero point law is the unit matrix.
+
+Fix one prime and a finite-support probability law $\mu$ with mean
+$M>0$. Let $W_\ell=\lfloor V^{2M}\rfloor$. We need a matrix of size
+at most $W_\ell$; we may assume $2M\le1$.
+The finite probability simplex with the additional linear equation
+of mean $M$ has extreme points supported on at most two points:
+if three distinct positive masses occur, a nonzero perturbation on
+these three solving two homogeneous equations preserves both constraints
+in each direction for sufficiently small size, so that point is not
+extreme. The polytope is compact; thus the law is a finite mixture
+of masses supported on at most two points with mean exactly $M$
+(equivalently, transport deficit mass $(M-x)\mu(x)$ below $M$
+to excess mass $(y-M)\mu(y)$ above $M$).
+A two-point law at $0\le a<c$ has mass $\rho=(M-a)/(c-a)$ at $c$.
+It is the convolution
+$\delta_a*[(1-\rho)\delta_0+\rho\delta_{c-a}]$.
+Tensor the two signed gadgets at the same prime, ignoring degenerate
+factors. This adds valuations in their local Smith lists, exactly
+by the tensoring of integral unimodular equivalences (not ordinary
+matrix products), with sum of allocated budgets
+$2a+2\rho(c-a)=2M$. Each component matrix has size
+$n_i\le W_\ell/g(V)$, for suitably chosen slack $g$ as above,
+and its law and mean converge to the component law and mean.
+If $a>0$, its shifted positive point factor has rank fraction tending
+to $1$, so the tensor has zero-atom mass tending to $0$.
+If $a=0$, no extraneous factor is added, and the zero fraction
+tends exactly to $1-\rho$ via the Bernoulli construction.
+
+For fixed mixture weights $w_i$, take
+$\lfloor w_iW_\ell/n_i\rfloor$ copies of each component in direct
+sum, completing to size $W_\ell$ with identity entries. The omitted
+size is less than $\sum_i n_i=o(W_\ell)$; the relative row counts
+therefore tend to $w_i$. This gives the requested law, mean, and
+zero mass. If $M=0$ the entire target is a unit law and needs no
+gadget. Tensor the matrices for the finitely many distinct primes;
+$\prod W_\ell\le V$ when $\sum M_\ell\le1/2$.
+Replay on the grid as above. This proves the finite-law case.
+
+For general $\mu$ of finite mean, retain the exact zero atom, partition
+the bounded positive interval into finitely many shrinking bins,
+and represent each nonempty bin by its conditional mean; replace the
+remaining upper tail by its conditional mean. These finite laws
+preserve the mean exactly, preserve the zero atom exactly (positive
+bins have strictly positive conditional means), and converge weakly
+and in first moment by finite-mean tail control.
+Apply the finite construction to each approximant, choosing the
+approximation index tending to infinity sufficiently slowly along
+the given sequence of grids. More explicitly for each fixed index
+all finite margins, weak-law distances, first moments and rank errors
+eventually lie below the reciprocal index; use increasing thresholds
+and the largest eligible index. Since the prime set is finite, take
+the largest threshold across its members. This diagonalization proves
+the existence along every given sequence. Necessity follows from
+the entropy bound and the lower semicontinuity of the mean under weak
+convergence of nonnegative variables (apply convergence of bounded
+continuous truncations, then monotone convergence).
+This proves Theorem~\ref{thm:law}.
+
+\section{Connection to local tensor values}
+In the matrix specialization of the December 14 arithmetic tensor
+geometry manuscript \cite{atg}, with two legs one unit apart,
+$H(T)=\log n$ and
+$P_{\ell,\eta}(T)=\log\sum_{j=1}^{n}|d_j|_\ell^\eta$
+for a full-rank square integral matrix of size $n$ and Smith factors
+$d_j$. This is the unit-distance two-leg formula already used
+in \cite{cyclo}; no new general tensor inequality is claimed.
+For our normalized residual presentation of size $P^2$ let
+$\nu_{\ell,R}$ be its empirical law of
+$e_j\log\ell/\log R$. At $\eta=\tau/\log R$ the local loss is
+\[
+ H-P_{\ell,\eta}=-\log\int_0^\infty e^{-\tau x}\,d\nu_{\ell,R}(x).
+\]
+Theorem~\ref{thm:law} realizes simultaneously all curves
+$-\log\int e^{-\tau x}\,d\mu_\ell(x)$ under the sharp mean budget.
+Convergence is uniform on compact $\tau$-intervals: the Laplace
+transforms have Lipschitz constants at most their uniformly bounded
+first moments, and their positive limits have a positive minimum on
+each compact interval. The derivative of the limiting curve at zero
+is $M_\ell$ by dominated convergence of
+$(1-e^{-\tau x})/\tau\le x$. The full $PQ$-row presentation
+contains extra unit pivots: its corresponding local transform inserts
+additional mass at zero, so should not be identified with the
+normalized residual curve. These are marginal spectra only.
+Joint sorted Smith invariant factors can be assembled by the usual
+primewise order, not arbitrary independently chosen joint couplings.
+
+\section*{Verification and scope}
+The accompanying verifier independently performs exact symbolic
+polynomial corner elimination, checks every nonzero homogeneous
+residual monomial, constructs integer signed tensor products and
+replays block eliminations, verifies local Smith valuations and
+determinant means, and performs actual selected CRT-grid row replays.
+Exact finite mixture and rounding identities are also tested.
+The asymptotic theorems follow from the proofs, not numerical fitting.
+The underlying projective incidence Smith formula, ordinary tensor Smith
+operation, and previous entropy and replay are credited. The new
+contribution is the arbitrary sliding-window residual-degree bound and
+its use to prescribe all marginal local laws in the fixed-depth model.
+No numerical Schanuel conjecture, arbitrary placed-tensor comparison,
+exact upper-half homocyclicity, priority guarantee or Lean proof
+is claimed. AI-assisted mathematics.
+
+\begin{thebibliography}{9}\small
+\bibitem{csx} D. B. Chandler, P. Sin and Q. Xiang,
+The invariant factors of the incidence matrices of points and subspaces
+in PG$(n,q)$ and AG$(n,q)$, Trans. AMS 358 (2006), 4935--4957,
+\href{https://arxiv.org/abs/math/0312506}{arXiv:math/0312506}.
+\bibitem{entropy} X. Wang, Sharp uniform Smith entropy via cycle-space projection,
+\href{https://github.com/vexpaer/justsomepaper/commit/b65dbbae58220e4b801fa36ea702778569d27bfd}{fixed commit b65dbbae}, Dec. 2026.
+\bibitem{replay} X. Wang, Cycle replay and sharp saturated entropy,
+\href{https://github.com/vexpaer/justsomepaper/commit/519674a06c6f712eb9dfe841769c24ec00a1de75}{fixed commit 519674a0}, Dec. 2026.
+\bibitem{tensor} X. Wang, Continuous mixed-primary Smith profiles,
+\href{https://github.com/vexpaer/justsomepaper/commit/69d2f8c1661c55fcf13db6d68b22b94923866d95}{fixed commit 69d2f8c}, Dec. 2026.
+\bibitem{complement} X. Wang, Sharp complementary-reciprocal primary rank profiles,
+\href{https://github.com/vexpaer/justsomepaper/commit/0c4e63109484e75b573def038ea93882db697dd6}{fixed commit 0c4e6310}, Dec. 2026.
+\bibitem{cyclo} X. Wang, Continuous primary rank below one half via cyclotomic signed modules,
+\href{https://github.com/vexpaer/justsomepaper/commit/ed4826144dee75a3c3243e761ea90c1a302568db}{fixed commit ed482614}, Dec. 2026.
+\bibitem{atg} OpenAI, Simultaneous adelic comparison and arithmetic tensor geometry,
+Dec. 14, 2026, Section 1 and Theorem 1.3,
+\href{https://github.com/openai/math/tree/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026}{public manuscript}.
+\end{thebibliography}
+\end{document}

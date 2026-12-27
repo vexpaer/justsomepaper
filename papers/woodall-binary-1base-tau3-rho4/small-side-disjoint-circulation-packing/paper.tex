@@ -1,0 +1,115 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{Small-side weighted dijoin packing by disjoint deletions, circulations, and sign certificates}
+\author{Ximing Wang\\\small South China University of Technology}
+\date{December 26, 2026}
+\hypersetup{pdfauthor={Ximing Wang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend the previously established five-cluster threshold for direct bipartite cluster-deletion digraphs with deletion degree two. We prove weighted packing equality for all side sizes when deletion maximal bicliques are pairwise vertex-disjoint, a private/common-target partition theorem by integral circulation, and a signed-row sufficient condition for arbitrary nonempty blow-ups and weights. These criteria certify 67 of 132 reduced degree-two deletion templates having smaller side three or four, including zero-cut cases (31 of 39 three-cluster-side templates). We exhibit a six-cycle deletion obstruction to the stronger specified-cut two-color lemma over the full maximal-biclique family. We do not claim universal degree-two packing or a resolution of Woodall's general conjecture. Lean formalization is not claimed.
+\end{abstract}
+\section{Cut characterization}
+Let $S_i$ ($1\le i\le p$) and $T_j$ ($1\le j\le q$) be nonempty source and target clusters. Include every arc from $S_i$ to $T_j$ except when $(i,j)\in H$, a bipartite deletion graph. A directed cut is $\delta^+(U)$ for a proper nonempty shore with no incoming arcs; a dijoin hits every directed cut. An empty directed cut makes both the minimum cut weight $\tau(D,w)$ and maximum packing size $\nu(D,w)$ zero. We allow nonnegative integer individual-arc capacities.
+
+For a maximal nonempty deletion biclique $C=(A,B)$, write $E_C=E(S\setminus S_A,T\setminus T_B)$, with $S_A=\bigcup_{i\in A}S_i$ and similarly $T_B$. A dijoin must meet every vertex star and every $E_C$, since these are directed cuts. These conditions suffice: a shore contained in the sources or containing all sources contains a vertex star in its outgoing cut; otherwise the indices meeting the outside sources and inside targets form a deletion biclique, which extends to a maximal one whose $E_C$ lies in the given cut. Write
+\[
+ P=\{(i,j):(i,j)\notin H\},\quad
+ P_C=\{(i,j)\in P:i\notin A,\ j\notin B\}.
+\]
+Retaining distinct inclusion-minimal $P_C$ suffices; we may also omit any containing a whole cluster star, since each physical vertex in that cluster has its star contained in the cut. These reductions hold for every nonempty blow-up and weighting.
+
+\section{Pairwise disjoint maximal deletion bicliques}
+\begin{theorem}\label{disjoint}
+If the maximal nonempty deletion bicliques are pairwise disjoint on both sides, then $\nu(D,w)=\tau(D,w)$ for arbitrary $p,q$, nonempty clusters and integer capacities. In particular, no side-size restriction is needed for degree-two $H$ that are disjoint unions of edges, stars, and four-cycles.
+\end{theorem}
+\begin{lemma}\label{two}
+For any supported bipartite multigraph of minimum degree at least two, and any subset $\mathcal R$ of the maximal bicliques with $|E_C|\ge2$ for each $C\in\mathcal R$, there is a two-coloring in which every vertex and every required $E_C$ sees both colors, under the disjointness assumption of Theorem~\ref{disjoint}.
+\end{lemma}
+\begin{proof}
+Split each vertex into a degree-two copy and degree-one leaves, edge-color by K\"onig's theorem and identify copies. Every vertex sees both colors. Minimize the number of absent cut-color incidences among such colorings. Suppose red is absent at $C_0=(A_0,B_0)$. All red edges lie in the two vertex-disjoint regions
+\[
+G_1=E(S\setminus S_{A_0},T_{B_0}),\qquad
+G_2=E(S_{A_0},T\setminus T_{B_0}).
+\]
+For any blue base edge $e_k=(u_k,v_k)$ in $E_{C_0}$, flip it together with alternating paths from its source and target, in $G_1,G_2$ respectively. A path is empty if its start has blue degree at least two. Otherwise follow a red edge, stop if the arrival has red degree at least two, or follow a blue edge, stop at blue degree at least two, and repeat. Every internal arrival has entered color degree one. A repeated vertex would, by backwards uniqueness, force repetition to the start where the unique blue edge is the base edge outside the region. Thus the paths are simple and terminate; the flip preserves both colors at all vertices. It repairs $C_0$ since exactly one of its at least two edges changes. Denote the resulting coloring by $c_k$ and flip by $F_k$. Distinct base edges give edge-disjoint flips: a shared path edge forces coincident preceding edges backwards to the start; different base edges incident to the same start would make that path empty.
+
+\paragraph{No newly absent red incidence.}
+Suppose $C_1\ne C_0$ becomes newly red-absent after $F_1$. Then $A_0\cap A_1=B_0\cap B_1=\varnothing$. A source outside $S_{A_0\cup A_1}$ other than $u_1$ would have a surviving red edge in $E_{C_1}$, so the outside source set is empty or $\{u_1\}$. In the singleton case $v_1\in T_{B_1}$ since the base edge turns red but cannot hit $E_{C_1}$. The target path stays in $T_{B_1}$: every original blue edge along it turns red from $S_{A_0}$ disjoint from $S_{A_1}$. Consequently only the source path can remove an original red witness of $C_1$; it must be nonempty, so $u_1$ has blue degree one. Another base edge must originate in $S_{A_1}$ and end outside $T_{B_0\cup B_1}$, since $A_1\times B_1\subseteq H$. Its target has red from $S_{A_0}$; that edge survives the first flip and hits $C_1$, contradiction. If the outside source set is empty, all base edges start in $S_{A_1}$ and end outside $T_{B_0\cup B_1}$. Only the target path can remove a red witness; it is nonempty, so $v_1$ has blue degree one. All targets of this path after the start belong to $T_{B_1}$, since every original blue step turns red from $S_{A_0}$. Another base edge ends at a different target outside $T_{B_0\cup B_1}$; its red edge from $S_{A_0}$ therefore survives and hits $C_1$, again impossible.
+
+\paragraph{No two persistent blue obstructions.}
+At a minimum, every flip must now create a newly absent blue incidence $C_k$ distinct from $C_0$. Different flips give different $C_k$, since disjoint flips cannot remove the same originally nonempty witness set. Pick two base edges $e_1,e_2$ and their distinct cuts. All three bicliques are disjoint on both sides. Every original blue edge at $T_{B_0}$ lies on the two source paths; otherwise it stays blue after both flips, forcing its source in $S_{A_1}\cap S_{A_2}$. Whenever the first source path traverses a red edge followed by a blue edge, the first turns blue in $c_1$ and the second stays blue in $c_2$. Their source clusters lie respectively in $A_1,A_2$. The next red edge cannot turn blue in $c_1$, so each source path contains at most one original blue edge, at a target of red degree one. Every vertex of $T_{B_0}$ has blue degree at least one, hence the total red degree on $T_{B_0}$ is at most two. Every outside source has a red edge there, so there are at most two outside source vertices. If there is just one, no simple source path can have a blue step to a different outside source. If there are two, both paths must have a blue step and their starting vertices must be distinct (otherwise both paths are empty). The blue step of one path arrives at the other start, which then has blue degree at least two from that step and its base edge. Its own path is empty, a contradiction. Thus an improving flip always exists, and at most $|\mathcal R|$ improving flips (found by trying the base edges) suffice.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{disjoint}]
+The cases $\tau=0,1$ are immediate. Otherwise expand arc weights into copies. Every vertex and mixed cut has at least $\tau$ copies. A vertex split and K\"onig coloring give $\tau$ colors at every vertex. At a missing incidence choose a second color appearing at least twice in that cut, and apply Lemma~\ref{two} to the two-color subgraph, requiring the selected cut and all previously double-covered cuts. At least one additional incidence is covered, with no net loss elsewhere. At most $|\mathcal M|\tau$ phases suffice, each with at most $|\mathcal M|$ elementary flips, where $\mathcal M$ is the maximal-biclique family. The work is polynomial in the explicit edge-copy expansion, not asserted polynomial in binary encoded weight length. Each final color hits every cut. The opposite inequality follows from the minimum cut.
+\end{proof}
+
+\section{Private/common-target structure}
+\begin{theorem}\label{partition}
+Partition physical source vertices into groups $S_i$. Suppose every target is either adjacent to all sources (common targets $T_*$) or adjacent to all sources in one group alone (private targets $T_i$). Then weighted packing equality holds for arbitrary group sizes and integer capacities. The transpose also satisfies this theorem.
+\end{theorem}
+\begin{proof}
+Besides vertex stars, the needed cuts are $E_i=E(S_i,T_*)$ for groups with a nonempty private target set and a source outside that group. These are cuts of the shores $S_i\cup T_i$. If a directed cut has a source outside and a target inside, every inside target must be private and all sources in its group must be inside, while every common target is outside. Thus the cut contains the corresponding $E_i$. The one-group complete bipartite case has only the star requirements.
+
+Expand weights into edge copies. Suppose all listed cut sizes and vertex degrees are at least $k\ge1$. Construct a circulation network with row roots $r_i$ and common root $r_*$. Each $r_i\to u$ for $u\in S_i$, each private $v\to r_i$, and each common $v\to r_*$ has lower and upper bounds $1,d(v)-(k-1)$ (using $d(u)$ for a source). Original copies are directed arcs with unit capacity. Add $r_*\to r_i$ with bounds $1,|E_i|-(k-1)$ for every required mixed cut and bounds $0,|E_i|$ otherwise. Flow conservation makes the latter arcs count selected common-target edges from each group. Sending $1/k$ on every original copy, $d(v)/k$ on degree arcs and $|E_i|/k$ on root arcs is feasible, since $1\le m/k\le m-(k-1)$ for $m\ge k$. Integral circulation supplies an integer selection. It is a dijoin leaving at least $k-1$ copies on each listed cut. Inductively repeat; standard integral circulation algorithms are polynomial in the expanded size. Reversal proves the transpose statement.
+\end{proof}
+For example, when $p=3$ and $H$ is a six-cycle occupying all three source clusters and three target clusters plus arbitrarily many isolated targets, each cycle target is private to the unique nondeleted source cluster; all remaining targets are common. This solves the six-cycle small-side case with arbitrary nonempty blow-ups and weights.
+
+\section{A signed-template sufficient criterion}
+\begin{theorem}\label{TU}
+Let $\mathcal F$ be the reduced mixed-cut pair sets of Section 1. Suppose each subfamily $\mathcal Q\subseteq\mathcal F$ admits signs $\epsilon_C\in\{-1,1\}$ and cluster signs $\sigma_i,\eta_j\in\{-1,1\}$ such that for each allowed pair, $s_{ij}=\sum_{C\in\mathcal Q:(i,j)\in C}\epsilon_C\in\{-1,0,1\}$ and
+\[
+s_{ij}=0\Rightarrow\sigma_i=-\eta_j,\qquad
+s_{ij}\ne0\Rightarrow\sigma_i=\eta_j=-s_{ij}.
+\]
+Then $\nu=\tau$ for every nonempty blow-up and integer weighting of this template.
+\end{theorem}
+\begin{proof}
+The matrix of all physical vertex-star rows and retained mixed-cut rows is totally unimodular by Ghouila-Houri's signing criterion. For any subset of rows, sign its mixed rows using the hypothesis and its present vertex rows by their cluster signs. The signed sum in the column of an edge is $s_{ij}$ plus zero, one, or both endpoint signs. If $s_{ij}=0$, the two signs cancel when both present. If $s_{ij}=\pm1$, every present endpoint contributes $-s_{ij}$, so all three possibilities lie in $\{-1,0,1\}$. This treats arbitrary cluster sizes and parallel copies.
+
+For listed cut weights at least $k$, let edge variables lie in $[0,w(e)]$ and require each row of weight $m$ to have selected total in $[1,m-(k-1)]$. The fractional $w(e)/k$ is feasible, so total unimodularity and integral bounds give an integer feasible vertex of this bounded polytope. Consume its selected copies as one dijoin; each cut retains weight at least $k-1$. Repeat inductively. Exact rational LP optimization suffices per output round.
+\end{proof}
+For any fixed signing of the mixed rows, test the endpoint constraints by graph traversal: a pair with signed sum zero needs opposite signs; a pair with sum $\pm1$ fixes both signs. Enumerate the mixed-row signs, fixing an initial sign by global symmetry.
+
+\section{Small-side classification and parity obstruction}
+Isolated clusters on the same side have identical allowed neighborhoods and may be merged without changing the physical digraph. For reduced degree-two templates having smaller side $p\in\{3,4\}$ we may assume $p\le q\le2p+1$ and at most one isolated cluster on either side. Every degree-two bipartite graph is a disjoint union of paths and even cycles. Exact enumeration of component multisets then gives the following counts by the indicated criteria, tested in order. The partition test uses pairwise disjoint distinct proper nonempty allowed source-neighborhoods of target clusters (or their transpose). The signed certificates are checked directly on all allowed pairs. Not certified does not mean a counterexample.
+\[
+\begin{array}{crrrrr}
+(p,q)&\text{zero}&\text{disjoint}&\text{partition}&\text{signed}&\text{not certified}\\\hline
+(3,3)&4&5&2&2&0\\
+(3,4)&1&6&1&3&3\\
+(3,5)&0&4&0&0&4\\
+(3,6)&0&2&0&0&1\\
+(3,7)&0&1&0&0&0\\
+(4,4)&1&10&0&1&17\\
+(4,5)&0&10&0&0&21\\
+(4,6)&0&7&0&0&13\\
+(4,7)&0&4&0&0&5\\
+(4,8)&0&2&0&0&1\\
+(4,9)&0&1&0&0&0\\\hline
+\text{total}&6&52&3&6&65
+\end{array}
+\]
+This is an exact finite certification of templates for \emph{arbitrary} positive cluster sizes and weights, not finite enumeration of those weights. Some shapes also reduce to previously resolved cases by other neighborhood identifications. The numbers classify by these specific criteria, not a count of globally new results.
+
+\begin{proposition}
+The stronger two-color specified-cut lemma cannot in general use all maximal deletion bicliques at smaller side three.
+\end{proposition}
+\begin{proof}
+Take unit clusters, sources $0,1,2$, targets $0,1,2,3$, and deletions $(0,0),(0,1),\allowbreak(1,1),(1,2),(2,2),(2,0)$. Take two copies each of $(0,2),(1,0),(2,1)$ and one copy each of $(0,3),(1,3),(2,3)$. Every vertex has degree at least two. The three maximal bicliques centered at source singletons give cuts consisting of two of the three global-target edges, one for each pair. Requiring both colors on all three pairs forces three edges to have pairwise different colors, impossible with two colors. These constraints are redundant for actual packing: each contains a singleton mixed cut. The minimum directed-cut weight is one, so this is not a weighted-packing counterexample. The verifier also exhausts all $2^9$ colorings.
+\end{proof}
+No universal degree-two result is asserted beyond the certified families; the original general unweighted conjecture remains open.
+
+\begin{thebibliography}{9}
+\bibitem{acz} A. Abdi, G. Cornu\'ejols, M. Zlatin, \emph{On packing dijoins in digraphs and weighted digraphs}, SIAM J. Discrete Math., DOI \href{https://doi.org/10.1137/22M1506511}{10.1137/22M1506511}.
+\bibitem{gh} A. Ghouila-Houri, \emph{Caract\'erisation des matrices totalement unimodulaires}, C. R. Acad. Sci. Paris 254 (1962), 1192--1194.
+\bibitem{eg} J. Edmonds, R. Giles, \emph{A min-max relation for submodular functions on graphs}, Ann. Discrete Math. 1 (1977), 185--204.
+\bibitem{sch} A. Schrijver, \emph{A counterexample to a conjecture of Edmonds and Giles}, Discrete Math. 32 (1980), 213--214.
+\bibitem{wood} D. R. Woodall, \emph{Menger and K\"onig systems}, Lecture Notes in Mathematics 642 (1978).
+\end{thebibliography}
+\end{document}

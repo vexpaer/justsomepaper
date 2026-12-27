@@ -1,0 +1,3 @@
+T(10): 45 vertices, exact squared norm <=36; negative-star obstruction 64>60
+Finite prime-power intervals: 885 + 868 cases PASS
+Eight conference identities, quotient tests, 28 exact signed-line-graph cases PASS

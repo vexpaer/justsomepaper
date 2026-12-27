@@ -1,0 +1,7 @@
+n=7: 31824 direct boxes, 0 split-bound boxes of which 0 have a tail; minimum split-bound pair None
+n=8: 75582 direct boxes, 0 split-bound boxes of which 0 have a tail; minimum split-bound pair None
+n=9: 167960 direct boxes, 0 split-bound boxes of which 0 have a tail; minimum split-bound pair None
+n=10: 352710 direct boxes, 6 split-bound boxes of which 0 have a tail; minimum split-bound pair 8607303/6189800
+n=11: 705406 direct boxes, 26 split-bound boxes of which 0 have a tail; minimum split-bound pair 958778613/619134976
+n=12: 1351963 direct boxes, 115 split-bound boxes of which 5 have a tail; minimum split-bound pair 5371759701/4249147396
+n=13: 2495569 direct boxes, 575 split-bound boxes of which 90 have a tail; minimum split-bound pair 961487653/705302208

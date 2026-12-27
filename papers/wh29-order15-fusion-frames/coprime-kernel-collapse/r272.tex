@@ -1,0 +1,94 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=.94in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={Ximing Wang},pdftitle={Coupled dominant prime-power rigidity for Weyl--Heisenberg SIC stabilizers}]{hyperref}
+\renewcommand{\labelitemi}{$\bullet$}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\Tr}{Tr}
+\title{Coupled dominant prime-power rigidity for odd Weyl--Heisenberg SIC stabilizers}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $d=DL>15$ be odd, with $L=p^e>D\ge3$, $p\ge5$ prime, $e\ge2$, $\gcd(L,D)=1$, and $L\ne D+2$. For a rank-one Weyl--Heisenberg SIC fiducial we sharpen the established odd abelian stabilizer theorem in \emph{all} coupled cases $p\mid q^2-1$ for primes $q\mid D$. The central Sylow $p$ subgroup has rank at most three and explicit order constraints. If the prime-to-$p$ part is nontrivial, or at most one complementary prime couples to $p$, then $H$ is cyclic, extending the known two-factor case to arbitrary complementary spectra. We also obtain an entire complementary-kernel sieve with strict purity bounds for $D>p+1$. The results concern actual stabilizers of arbitrary SIC fiducials, not existence of SICs or the full Zauner conjecture. No Lean formalization is claimed.
+\end{abstract}
+\section{Inputs and notation}
+Use the cyclic odd-dimensional Weyl--Heisenberg group and its projective Clifford action. A unit fiducial $\psi$ satisfies $|\langle\psi,D_v\psi\rangle|^2=1/(d+1)$ for every nonzero Weyl label $v$. Its full projective unitary stabilizer embeds in $\mathrm{SL}(2,\mathbb Z/d\mathbb Z)$, since no nontrivial displacement stabilizes its ray. The CRT splitting into prime-power components uses invertible local phase-coordinate rescalings. The existing results below are inputs, not claimed anew:
+\begin{itemize}
+\item R233/R270: an order-$p$ principal top-congruence matrix supported on one prime power, trivial on its complement, cannot stabilize a SIC; simultaneous squarefree reduction of $H$ is injective.
+\item R239: a stabilizing affine lift with identity symplectic part on a CRT factor is scalar there. Indeed, conjugating each local Weyl multiplies its nonzero expectation by the displacement character; hence that character is trivial.
+\item R269: if $L>D$, the projection $\pi_L:H\to\mathrm{SL}(2,\mathbb Z/L)$ is injective except when $L=D+2$; there the kernel is contained in the order-two partial parity.
+\item R233 and R234: odd-order stabilizers are abelian in every dimension, cyclic for the stated two-factor range; if $d+1$ is nonsquare, the full unitary stabilizer has odd order (rank-one involution obstruction). R267 gives $\Tr\rho_L^2=(D+L)/(DL+1)$ for the reduced state.
+\end{itemize}
+These inputs are cited as fixed, independently reviewed sources \cite{r233,r234,r239,r267,r269,r270}. In our setting $d+1$ is nonsquare: if $DL+1=b^2$, then $b$ is even and the coprime odd numbers $b-1,b+1$ have product $DL$. One is divisible by the prime power $L$; since $D<L$ and $b+1\le L$, necessarily $b+1=L$, $D=L-2$, excluded. Thus $H$ has odd order.
+
+\begin{lemma}[Non-split order lifting, recalled]
+For $p\ge5$ and $e\ge2$, a determinant-one matrix over $\mathbb Z/p^e$ reducing to a nontrivial unipotent modulo $p$ has order $p^e$. An order-$p$ matrix lies in the top principal layer.
+\end{lemma}
+\begin{proof}
+For $F$ reducing to a nontrivial unipotent, put $N=F-I$; Cayley--Hamilton gives $N^2=(\Tr F-2)F\equiv0\pmod p$. Binomial expansion for $p\ge5$ gives $F^p\equiv I+pN\pmod {p^2}$ (the last power has at least two factors of $p$). Thus $F^p-I$ has valuation exactly one. The binomial identity
+$(I+p^aB)^p\equiv I+p^{a+1}B\pmod {p^{a+2}}$ for $a\ge1$ gives the exact order by induction, and shows that an order-$p$ element of the principal kernel lies in the top layer. A nontrivial mod-$p$ reduction of an order-$p$ element is unipotent and has just been excluded. This argument is the standard non-splitting mechanism also used in R233/R270; the new contribution uses it for the full coupled group.
+\end{proof}
+
+\section{Full group, including multiple coupled primes}
+For each prime $q\mid D$, let $v_q^*=v_p(q^2-1)$, and let $v_1\ge v_2\ge\cdots$ be these valuations sorted (pad by zeros). Set $k=\#\{q\mid D:v_q^*>0\}$.
+\begin{theorem}[Coupled full-stabilizer rigidity]\label{main}
+Under the hypotheses of the abstract:
+\begin{enumerate}
+\item $H=A\times C_h$, where $A$ is its central Sylow $p$ subgroup and $h$ is odd and divides $p-1$ or $p+1$. The rank of $A$ is at most $\min(3,k)$, and $|A|\mid p^{v_1+v_2+v_3}$.
+\item If $h>1$ or $k\le1$, the entire group is cyclic, with $|A|\mid p^{v_1}$. In particular one recovers R233 cyclicity in the two-factor case with dominant $p^e$, even when the primes couple. The new criterion applies across arbitrarily many complementary primes.
+\item In every case $p^e\nmid |H|$. If $k=0$ then the known uncoupled conclusion $h\mid p\pm1$ and $A=1$ is recovered; the new case is $k\ge1$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Let $A_0$ be any Sylow $p$ subgroup. Its projection on $D$ is injective; otherwise a nontrivial kernel contains an order-$p$ element supported only on $L$, and by the lemma its symplectic component is in the forbidden top principal layer. For every $q^f\parallel D$, a $p$ subgroup of $\mathrm{SL}(2,\mathbb Z/q^f)$ injects upon reduction modulo $q$ because the principal kernel is a $q$ group. Sylow $p$ subgroups of $\mathrm{SL}(2,\mathbb F_q)$, $p\ne q$ odd, lie in the split or nonsplit torus and are cyclic of order $p^{v_p(q^2-1)}$. Indeed a nonidentity central element of a $p$ group is semisimple with distinct eigenvalues, and its centralizer is such a torus. Thus $A_0$ is abelian and $|A_0|\mid\prod_{q\mid D}p^{v_q^*}$. Each $p^{v_q^*}$ is an odd divisor of one of $q-1,q+1$, and so is at most $(q+1)/2<q$. Therefore $|A_0|<D<L=p^e$.
+
+The mod-$p$ reduction $\rho_p(H)$ of the injective projection $\pi_L$ must have order prime to $p$: if it contains an order-$p$ element, any preimage in $H$ has $L$ projection of order $p^e$ by the lemma, impossible. Hence the kernel of $\rho_p$ is a normal $p$ group of $p'$ index (since $\pi_L$ is injective and the principal kernel is a $p$ group). In particular $A=A_0=\ker\rho_p$ is the unique Sylow $p$ subgroup.
+
+For each $q\mid D$, the mod-$q$ image $A_q$ of $A$ is a cyclic normal $p$ subgroup in the projected $H$. If it is nontrivial, the normalizer of its torus acts on it by identity or inversion: a generator has an unordered pair of distinct eigenlines over the quadratic extension, so a normalizer preserves or swaps the eigenlines. Since $H$ has odd order, conjugation on every $A_q$ is trivial. The combined reduction map of $A$ to these complementary factors is injective, as above, so $A$ is central.
+
+The quotient $H/A$ embeds in $\mathrm{SL}(2,\mathbb F_p)$ with odd order prime to $p$. By the finite-field subgroup classification it is cyclic of order $h\mid p-1$ or $p+1$. A central subgroup with cyclic quotient makes the whole group abelian (write every element as power of a quotient lift times a central element). The primary decomposition now gives $H=A\times C_h$.
+
+The elements of $A$ annihilated by $p$ embed, by the order-lifting lemma and injective $\pi_L$, into the top layer $I+p^{e-1}\mathfrak{sl}_2(\mathbb F_p)$. Hence the rank is at most three. Complementary projections also bound the rank by $k$. The embedding into the product of cyclic $p$ groups bounds its elementary divisors: for any $j\ge1$, $p^{j-1}A[p^j]$ embeds into $p^{j-1}(\prod C_{p^{v_q^*}})[p^j]$; its dimension is at most the number of valuations at least $j$. Summing over $j$ and using rank three gives the asserted order bound.
+
+If $h>1$, a generator of the complement has mod-$p$ image $F_0$ of odd order $h>1$ prime to $p$, hence with distinct eigenvalues. Since $A$ centralizes it, the image of $A[p]$ in $\mathfrak{sl}_2(\mathbb F_p)$ commutes with $F_0$. The centralizer algebra of a nonscalar such $F_0$ is the span of $I,F_0$, whose traceless subspace has dimension one (as $p$ is odd). Therefore $\dim A[p]\le1$, so $A$ is cyclic. This also follows when $k\le1$ from the complementary rank bound. Coprime cyclic factors give a cyclic $H$; a cyclic $A$ embedded in the product has order dividing its exponent $p^{v_1}$.
+\end{proof}
+
+\section{Strict bound on the other projection}
+Let $K=H\cap\ker\pi_D$ and $m=|K|>1$. It intersects $A$ trivially by the argument above, so it is cyclic of odd order dividing $h$. We restrict to $D>p+1$, which includes every coupled case (a coupled odd prime is greater than $p$ and at least $p+2$). Then $m<D<L$.
+\begin{theorem}[Strict entire-kernel bound]
+For the hypotheses above with $D>p+1$, if $m\mid p-1$ then
+\[
+m<\frac{D+L}{D-1}.
+\]
+If $m\mid p+1$ the same bound holds when $e$ is even, while for odd $e$,
+\[
+m<\frac{(L+1)(D+L)}{DL+1}.
+\]
+In both cases $L>(m-1)D-m$. In particular $L\le2D-3$ forces $K=1$.
+\end{theorem}
+\begin{proof}
+A generator of $K$ has identity action on $D$ by the fixed-label input. On $L$ its symplectic matrix $F$ reduces to a semisimple element of order $m$, since reduction is injective on $p'$ subgroups. Every nonidentity power has $F^j-I$ invertible over $\mathbb Z/L$; center the local affine displacement by Weyl conjugation and normalize $U^m=I$. The adjoint permutation on the Weyl basis gives $|\Tr U^j|^2=1$ for $1\le j<m$ (only the zero label is fixed). If $b_i$ are eigenvalue multiplicities, then Parseval yields $\sum b_i=L$ and $\sum b_i^2=(L^2+m-1)/m$. The remainder of $L$ modulo $m$ is $1$ or $-1$, as in the two cases. The displayed square sum is exactly the minimum for integers with that total, so the multiplicities are balanced. Their maximum $M$ is $(L-1)/m+1$ when $L\equiv1$, and $(L+1)/m$ when $L\equiv-1\pmod m$.
+
+The reduced state $\rho_L$ is supported in one eigenspace, so $M(D+L)\ge DL+1$. This gives the non-strict versions of the stated bounds. Equality would require $\rho_L=\Pi/M$ for the full spectral projector $\Pi$ of a largest eigenspace. For a nonzero Weyl label $v$, $m\Tr(\Pi D_v)$ is an algebraic integer: expand $m\Pi=\sum_{j=0}^{m-1}\lambda^{-j}U^j$, where $\lambda^m=1$. Each $D_v U^j$ has finite order: for $j\ne0$ the orbit sum $\sum_{i=0}^{m-1}F^{ij}v$ vanishes because $F^j-I$ is invertible, and the Weyl multiplication phases are roots of unity; for $j=0$ it is a displacement. The traces are sums of roots of unity. Thus the rational SIC magnitude $m^2 M^2/(DL+1)$ would have to be an integer.
+
+For remainder $1$, equality gives $L=(m-1)D-m$, $mM=(m-1)D-1$, $DL+1=(D-1)((m-1)D-1)$. The rational magnitude equals $(m-1)+(m-2)/(D-1)$, nonintegral since $3\le m<D$. For remainder $-1$, equality gives $m(DL+1)=(L+1)(D+L)$, which modulo $L$ forces $m=D$ since both are between 1 and $L$, contradiction. Both inequalities are strict. Finally $(L+1)/(DL+1)<1/(D-1)$, so either branch implies $L>(m-1)D-m$. Since $m$ is odd, $m\ge3$, the last assertion follows.
+\end{proof}
+
+The proof of Theorem 2 supplies a short alternative derivation of odd abelianity and two-factor cyclicity already established in R233; those statements are not recounted as novel. Its new restrictions are the rank-three cap, valuation-dependent order bound, prime-to-$p$ type and cyclicity criterion across the coupled dominant prime-power class. This extends the prime-dominant strict bound R271 \cite{r271} to prime powers including even nonsplit residue and the coupled prime case. The incoming R272's displacement-only branch is impossible by R239, and the even binary polyhedral classes in its draft are already absent in this range by R234. They are not credited as separate exclusions. The conforming cyclic symmetry of Stark-constructed examples in Appleby--Flammia--Kopp, Section 7.4 \cite{stark}, is distinct from the unconditional arbitrary-fiducial statement here. In the other aspect-ratio regime with dominant prime $q$, R269/R271 already give the odd cyclic classification; no repeat novelty is claimed. Standard non-splitting and finite-field torus classification are prior. These results constrain possible stabilizers; neither SIC existence nor realization of any allowed order is implied. The independent integer verifier checks 548,280 determinant-one unipotent lifts modulo $p^2$ for $p=5,7,11,13$, and 3,232 traceless centralizer tests. Its census of odd dimensions through $200,000$ finds 1,916 eligible dominant pairs, including 204 coupled pairs (202 with exactly one coupled complementary prime, two with more than one) and 61 coupled balanced pairs. These are necessary arithmetic candidate counts and matrix checks, not enumeration of actual SICs. AI assistance included the Gemini R272 draft and independent reconstruction, strengthening and exact verification. 
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{r233} X. Wang, R233, \href{https://github.com/vexpaer/justsomepaper/tree/0e217c4bb527e6283968578144525895db60a842/papers/wh29-order15-fusion-frames/odd-order-stabilizers}{Odd-order stabilizers}.
+\bibitem{r234} X. Wang, R234, \href{https://github.com/vexpaer/justsomepaper/tree/0e217c4bb527e6283968578144525895db60a842/papers/wh29-order15-fusion-frames/scalar-involutions}{Scalar involutions}.
+\bibitem{r239} X. Wang, R239, \href{https://github.com/vexpaer/justsomepaper/tree/0e217c4bb527e6283968578144525895db60a842/papers/wh29-order15-fusion-frames/fixed-weyl-twirl}{Fixed Weyl twirl}.
+\bibitem{r267} X. Wang, R267, \href{https://github.com/vexpaer/justsomepaper/blob/0e217c4bb527e6283968578144525895db60a842/papers/wh29-order15-fusion-frames/coprime-kernel-collapse/r267.tex}{Noncoprime CRT kernel collapse}.
+\bibitem{r269} X. Wang, R269, \href{https://github.com/vexpaer/justsomepaper/blob/0e217c4bb527e6283968578144525895db60a842/papers/wh29-order15-fusion-frames/coprime-kernel-collapse/r269.tex}{Unconditional larger-factor kernel collapse}.
+\bibitem{r270} X. Wang, R270, \href{https://github.com/vexpaer/justsomepaper/blob/0e217c4bb527e6283968578144525895db60a842/papers/wh29-order15-fusion-frames/coprime-kernel-collapse/r270.tex}{Squarefree reduction and dominant prime powers}.
+\bibitem{r271} X. Wang, R271, \href{https://github.com/vexpaer/justsomepaper/blob/0e217c4bb527e6283968578144525895db60a842/papers/wh29-order15-fusion-frames/coprime-kernel-collapse/r271.tex}{Strict whole-kernel torus bounds}.
+\bibitem{zhu} H. Zhu, SIC POVMs and Clifford groups in prime dimensions, J. Phys. A 43 (2010), 305305.
+\bibitem{stark} M. Appleby, S. Flammia, G. Kopp, A constructive approach to Zauner's conjecture via the Stark conjectures, Section 7.4 (2025).
+\end{thebibliography}
+\end{document}

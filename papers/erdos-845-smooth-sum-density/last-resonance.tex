@@ -1,0 +1,145 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Z}{\mathbb Z}
+\title{A single possible natural-density resonance for Erd\H{o}s Problem 845}
+\author{Ximing Wang (with AI assistance)}
+\date{9 December 2026}
+\begin{document}
+\maketitle
+
+Let $R_C(X)$ count the positive integers up to $X$ representable
+as a sum of distinct $2^i3^j$ with $i,j\ge0$ and largest-to-smallest
+ratio at most $C$. Van Doorn--Everts' strict-$6$ construction
+answered Erd\H{o}s's original question in the negative
+\cite{erdos,vd}. Our question is whether $R_C(X)/X$ converges
+at intermediate ratios.
+
+\begin{theorem}
+For every $3<C<2^{21}/3^{12}$, natural density fails except
+possibly at
+\[
+ C_\dagger=1+\sqrt{275/32}=3.93150984988\ldots .
+\]
+The existence or nonexistence of natural density at $C_\dagger$
+is not decided here. Neither optimal coverage threshold is changed.
+\end{theorem}
+
+\begin{proof}
+Put $A=3^{29}/2^{44}$ and $B=2^{21}/3^{12}$.
+The preceding supplement \cite{oriented} excludes the full
+range $3<C\le A$. It suffices to treat $A<C<B$.
+In the scale profile of \cite{profiles}, a Haar ternary residue
+$r$ is covered at target $t$ if some phase
+$x\in[t/(C-2),t]$ survives all ternary congruence tests
+in the window $[x,Cx]$. Weights in this model have
+$i\in\Z$ and $j\ge0$. Natural density exists exactly
+when the averaged profile is constant almost everywhere.
+Individual target-set component starts and ends are supported
+on $w/C$ and $(C-2)w$ respectively, with $w=2^i3^j$;
+a jump at one of these knots can cancel only against a
+jump of the opposite orientation at the same knot
+\cite{jumps,golden}.
+
+Use the single prefix $R_6\bmod3^{447}$ from the near-four
+supplement \cite{near}. The weights for the two tests are
+\[
+ w_+=3^{31}/2^{48},\qquad w_-=9/32.
+\]
+The replay uses the inclusive lower and strict upper window
+$[x,Bx)$ for competing phases and both closed endpoints for
+each winning phase:
+\[
+\begin{array}{c|c|r|c|r}
+&\text{competing phases at }B &\text{tests}&
+ \text{winning phase at }A&\text{population}\\ \hline
++&[w_+/[B(B-2)],\,w_+/B)&880&w_+/A&76\\
+-& (w_-,\,(B-2)w_-]&882&w_-&134
+\end{array}
+\]
+Every competing finite test fails through height $447$.
+The tests exhaust all phase walls except the indicated open
+endpoint and include a midpoint in every open cell, so the
+exclusion holds on the entire displayed phase intervals.
+Exact subset propagation clears dyadic denominators and
+filters by successive ternary residues. The winning phases
+have the displayed positive population in the same cylinder.
+
+For the upward knot set $t_+=w_+/C$. At a target $t<t_+$ close
+enough to $t_+$, every eligible phase $x$ gives
+\[
+ \frac{1}{B-2}\ \le\ y=\frac{Cx}{w_+}\ < 1,
+\]
+because $t$ approaches $w_+/C$ from below
+and $1/(C-2)>1/(B-2)$. Choose $y'$ strictly between $y$
+and $\min(1,(B/C)y)$, and put $x'=w_+y'/B$.
+Then $x'<x$ and $Bx'>Cx$; the smaller closed window
+$[x,Cx]$ is contained in the open-upper window $[x',Bx')$.
+The phase $x'$ belongs to the tested competing interval.
+Thus targets just below $t_+$ cannot be covered by any lift
+of the prefix. At phase $w_+/C$ the winning window
+$[w_+/C,w_+]$ contains the one at~$A$ and survives
+the prefix. There is a positive conditional measure of lifts
+surviving forever at this fixed phase: the positive drift and
+successive upper rounding bring it to a height with
+strictly positive survival probability \cite{profiles}.
+Each surviving lift covers a target interval starting at
+$t_+$ and hence gives an upward jump.
+
+For the downward knot put $t_-=(C-2)w_-$. At targets just
+above $t_-$, every eligible $x$ satisfies
+$w_-<x\le t<(B-2)w_-$. Therefore $[x,Cx]\subset[x,Bx)$,
+and the second finite exclusion applies. The fixed
+phase $w_-$ survives the prefix by inclusion of its
+winning window at~$A$. A positive measure of its lifts
+survives and covers a target interval ending at $t_-$,
+giving a downward jump.
+
+These two positive orientation masses need not be net
+jumps at a coincident knot. At a nonresonance the two
+knot lattices are disjoint. At a resonance write
+$C(C-2)=2^a3^b$. Cancelling $w_+/C$ requires an opposite
+weight $w_+/[C(C-2)]$, whose ternary exponent is $31-b$,
+so it requires $b\le31$. Cancelling $(C-2)w_-$ requires an
+opposite weight $C(C-2)w_-$ of ternary exponent $2+b$,
+so it requires $b\ge-2$. If both jumps cancel, there must
+therefore be a pair $(a,b)$ in the finite range
+$-2\le b\le31$. For each $b$ the condition
+$4<C(C-2)<8$ leaves at most one choice of $a$. Comparing
+the normalized rational value $2^a3^b$ to
+$A(A-2)$ and $B(B-2)$ with exact integers, the only
+pair in the interval is $(a,b)=(-5,5)$. Solving
+$C(C-2)=243/32$ gives the stated $C_\dagger$.
+\end{proof}
+
+\paragraph{Replay.}
+Run \texttt{python3 verify\_last\_resonance.py} from the
+source directory. The modular checks are exact and independently
+replayed by carry intervals and by explicit subset sums.
+Neither these checks nor the new infinite statements add
+Lean coverage.
+
+\begin{thebibliography}{9}
+\bibitem{erdos} T. F. Bloom, \emph{Erd\H{o}s Problem 845},
+\url{https://www.erdosproblems.com/845}.
+\bibitem{vd} W. van Doorn and A. R. F. Everts,
+\emph{Smooth sums with small spacings}, arXiv:2511.04585.
+\bibitem{profiles} X. Wang (with AI assistance),
+\emph{The distribution of short smooth sums},
+\texttt{populations.tex}.
+\bibitem{jumps} X. Wang (with AI assistance),
+\emph{Log-periodic jumps and nonexistence of natural density},
+\texttt{phase-jumps.tex}.
+\bibitem{near} X. Wang (with AI assistance),
+\emph{Positive-density obstructions near spread four},
+\texttt{near-four-obstruction.tex}.
+\bibitem{golden} X. Wang (with AI assistance),
+\emph{A resonant obstruction to natural density},
+\texttt{golden-resonance.tex}.
+\bibitem{oriented} X. Wang (with AI assistance),
+\emph{Oriented endpoint certificates},
+\texttt{oriented-jumps.tex}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,169 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+
+\title{Complete Resolution of Conjecture 13 and Table 5 of Fl\'orez, Higuita, and Junes (2014) on Generalized Stars of David in the Generalized Hosoya Triangle}
+\author{Ximing Wang\\[3pt]{\small Formalized in Pure Lean 4.36.0}}
+\date{December 2026}
+
+
+\begin{document}
+\maketitle
+
+
+\begin{abstract}
+We completely resolve Conjecture~13 (and the accompanying empirical Table~5) of Fl\'orez, Higuita, and Junes (2014) concerning the GCD property of the generalized Star of David of length $l$ in the generalized Hosoya triangle. First, we prove that the literal statement of Conjecture~13 is false for \emph{every} $l \ge 2$ and \emph{every} integer $Q \ge 1$. Second, even when the divisibility condition is restricted to the two endpoint indices $i \in \{0, 2(l-1)\}$ (matching Theorem~12 for $l=3$), we prove that no integer $Q \ge 1$ works at $l=7$, refuting the endpoint-amended conjecture and Table~5 ($Q = 18$ fails at $(a,b,m,n) = (1,1,12,24)$); we also document the exact discrepancies in Table~5 at $l=10, 11, 12, 13$. On the positive side, we prove a Universal Non-Divisor Theorem showing that for every prime $p \nmid L_{l-1}$ and every $l \ge 2$, the $p$-adic valuations of the two Star-of-David triple GCDs always agree. This yields unconditional exact characterizations for every $l \ge 3$ where $L_{l-1}$ is an odd prime (covering $l \in \{3, 5, 6, 8, 9, 12\}$ with $Q = L_{l-1}^2$), as well as for $l = 4$ ($L_3 = 4$, $Q = 16$). All main theorems are formally verified in pure Lean~4.36.0 without Mathlib, with zero \texttt{sorry} and core axioms only.
+\end{abstract}
+
+
+\section{Preliminaries and Problem Statement}
+
+
+Let $\{G_n(a,b)\}_{n \ge 0}$ be the generalized Fibonacci sequence defined by $G_0 = 0$, $G_1 = a$, $G_2 = b$, and $G_{n+2} = G_{n+1} + G_n$ for $n \ge 1$, where $a, b \ge 1$. Let $d = \gcd(a,b)$, $a' = a/d$, $b' = b/d$, and $G'_n = G_n(a',b')$. In particular, $G_n(1,1) = F_n$ (Fibonacci numbers, $F_0=0, F_1=1$) and $G_n(1,3) = L_n$ for $n \ge 1$ (Lucas numbers, $L_0=2, L_1=1$).
+
+
+For $l \ge 2$, set $k = l - 1$, and for integers $m \ge 1$ and $n > 2k$, the two triangles of the generalized Star of David of length $l$ in the generalized Hosoya triangle have vertex products:
+\begin{align*}
+a_1 &= G_{m+k} G_{n-2k}, & a_2 &= G_m G_n, & a_3 &= G_{m+2k} G_{n-k}, \\
+b_1 &= G_m G_{n-k}, & b_2 &= G_{m+2k} G_{n-2k}, & b_3 &= G_{m+k} G_n.
+\end{align*}
+We say that $(a,b,l,m,n)$ satisfies the \emph{Star-of-David GCD property} if
+\[
+\gcd(a_1, a_2, a_3) = \gcd(b_1, b_2, b_3).
+\]
+In \cite[p.~15]{FHJ2014}, Fl\'orez, Higuita, and Junes stated:
+\begin{itemize}
+\item \textbf{Conjecture 13 (Literal):} For each $l \ge 4$, there exists an integer $Q \ge 1$ depending only on $l$ such that
+\[
+\gcd(G'_{m+i}, G'_{n-i}, Q) \neq Q \quad \text{for all } 0 \le i \le 2(l-1)
+\iff \gcd(a_1, a_2, a_3) = \gcd(b_1, b_2, b_3).
+\]
+\item \textbf{Endpoint-Amended Condition:} Matching Theorem~12 ($l=3$, $i \in \{0,4\}$, $Q = L_2^2 = 9$), the condition is restricted to the two endpoints $i \in \{0, 2(l-1)\}$:
+\[
+\gcd(G'_m, G'_n, Q) \neq Q \quad \text{and} \quad \gcd(G'_{m+2k}, G'_{n-2k}, Q) \neq Q.
+\]
+\end{itemize}
+
+
+\section{Universal Disproof of Literal Conjecture 13}
+
+
+\begin{theorem}[Universal Refutation of Literal Conjecture 13]
+For every integer $l \ge 2$ and every integer $Q \ge 1$, the literal equivalence of Conjecture~13 fails.
+\end{theorem}
+
+
+\begin{proof}
+If $Q = 1$, take $(a,b,m,n) = (1,1,1,2l-1)$. Then $m+k = n-k = l$ and $n-2k = 1 = m$, so $(a_1,a_2,a_3) = (F_l F_1, F_1 F_{2l-1}, F_{2l-1} F_l)$ is a permutation of $(b_1,b_2,b_3)$, giving $\gcd(a_1,a_2,a_3) = \gcd(b_1,b_2,b_3)$, while $\gcd(F_1, F_{2l-1}, 1) = 1 = Q$ at $i = 0$.
+
+
+If $Q \ge 2$, by the Pigeonhole Principle on pairs $(F_t \bmod Q, F_{t+1} \bmod Q)$ for $0 \le t \le Q^2$, there exists $p \ge 1$ such that $Q \mid F_p$. Set $r = lp > l-1 = k$, $m = r - k \ge 1$, and $n = r + k > 2k$, with $(a,b) = (1,1)$. Then $m+k = r = n-k$, $n-2k = m$, and $m+2k = n$, so $(a_1, a_2, a_3)$ and $(b_1, b_2, b_3)$ are permutations of $(F_r F_m, F_m F_n, F_n F_r)$, whence $\gcd(a_1, a_2, a_3) = \gcd(b_1, b_2, b_3)$ holds. On the other hand, at the midpoint $i = k \le 2k$, we have $m + i = r = n - i$ and $F_p \mid F_{lp} = F_r$, so $Q \mid F_r$, yielding $\gcd(G'_{m+k}, G'_{n-k}, Q) = \gcd(F_r, F_r, Q) = Q$, a contradiction.
+\end{proof}
+
+
+\section{Disproof of Endpoint-Amended Conjecture 13 at $l=7$ and Table 5 Audit}
+
+
+\begin{theorem}[Refutation of Endpoint-Amended Conjecture 13 at $l=7$]
+For $l = 7$ ($k = 6$), there exists \emph{no} integer $Q \ge 1$ such that the endpoint-amended condition is equivalent to $\gcd(a_1,a_2,a_3) = \gcd(b_1,b_2,b_3)$ for all $a,b,m \ge 1$ and $n > 12$.
+\end{theorem}
+
+
+\begin{proof}
+Suppose such an integer $Q \ge 1$ exists. We evaluate three explicit witnesses:
+\begin{enumerate}
+\item At $(a,b,m,n) = (1,1,12,24)$: $\gcd(a_1,a_2,a_3) = 1152 = \gcd(b_1,b_2,b_3)$. Hence $\gcd(F_{12}, F_{24}, Q) \neq Q$, so $Q \nmid \gcd(144, 46368) = 144$.
+\item At $(a,b,m,n) = (1,1,12,36)$: $\gcd(a_1,a_2,a_3) = 2304 \neq 1152 = \gcd(b_1,b_2,b_3)$. Thus $Q \mid \gcd(F_{12}, F_{36}) = 144$ or $Q \mid \gcd(F_{24}, F_{24}) = 46368$. Since $Q \nmid 144$, we must have $Q \mid 46368$.
+\item At $(a,b,m,n) = (1,3,18,18)$ (so $G'_r = L_r$): $\gcd(a_1,a_2,a_3) \neq \gcd(b_1,b_2,b_3)$. Thus $Q \mid \gcd(L_{18}, L_{18}) = 5778$ or $Q \mid \gcd(L_{30}, L_6) = 18$.
+\end{enumerate}
+Since $\gcd(46368, 5778) = 18$ and $\gcd(46368, 18) = 18$, it follows that $Q \mid 18$. Because $18 \mid 144$, this implies $Q \mid 144$, contradicting (1).
+\end{proof}
+
+
+\begin{table}[h]
+\centering
+\caption{Audit of Table~5 in \cite[p.~16]{FHJ2014} under the endpoint-amended condition.}
+\label{tab:table5}
+\begin{tabular}{@{}clll@{}}
+\toprule
+$l$ & $L_{l-1}$ & Table 5 $Q$ & Status \\
+\midrule
+$3$ & $3$ (odd prime) & $3^2 = 9$ & Exact equivalence (Theorem~12 \& Theorem~\ref{thm:oddprime}) \\
+$4$ & $4 = 2^2$ & $4^2 = 16$ & Exact equivalence (Theorem~\ref{thm:l4}) \\
+$5$ & $7$ (odd prime) & $7^2 = 49$ & Exact equivalence (Theorem~\ref{thm:oddprime}) \\
+$6$ & $11$ (odd prime) & $11^2 = 121$ & Exact equivalence (Theorem~\ref{thm:oddprime}) \\
+$7$ & $18 = 2 \cdot 3^2$ & $18$ & \textbf{Refuted}: $Q=18$ fails at $(1,1,12,24)$; no $Q$ works \\
+$8$ & $29$ (odd prime) & $29^2 = 841$ & Exact equivalence (Theorem~\ref{thm:oddprime}) \\
+$9$ & $47$ (odd prime) & $47^2 = 2209$ & Exact equivalence (Theorem~\ref{thm:oddprime}) \\
+$10$ & $76 = 4 \cdot 19$ & $76^2$ & Fails ($L_9$ composite, $2^2 \cdot 19$) \\
+$11$ & $123 = 3 \cdot 41$ & $123^2$ & Fails ($L_{10}$ composite, $3 \cdot 41$) \\
+$12$ & $199$ (odd prime) & $119^2$ (typo) & Typo in Table~5 ($119^2$ vs.\ $L_{11}^2 = 199^2$); $199^2$ is exact \\
+$13$ & $322 = 2 \cdot 7 \cdot 23$ & $322$ & Fails ($L_{12}$ composite, $2 \cdot 7 \cdot 23$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{Positive Universal and Exact Classifications}
+
+
+The algebraic engine behind all positive results is the three-term Lucas shift identity:
+\begin{lemma}
+For all $a,b \ge 1$ and $r, k \ge 1$,
+\[
+G_{r+2k}(a,b) + (-1)^k G_r(a,b) = L_k G_{r+k}(a,b), \qquad \gcd(G'_r, G'_{r+k}) \mid F_k, \qquad \gcd(L_k, F_k) \mid 2.
+\]
+\end{lemma}
+
+
+\begin{theorem}[Universal Non-Divisor Theorem]
+For every $l \ge 2$, every prime $p \nmid L_{l-1}$, every $a,b,m \ge 1$, every $n > 2(l-1)$, and every $e \ge 0$,
+\[
+p^e \mid \gcd(a_1, a_2, a_3) \iff p^e \mid \gcd(b_1, b_2, b_3).
+\]
+\end{theorem}
+
+
+\begin{proof}[Proof sketch]
+By the Lucas shift identity with $p \nmid L_k$, if $p^u$ divides any two of $(G_r, G_{r+k}, G_{r+2k})$, it divides the third. Splitting $p^e \mid a_i$ into $(u_i, v_i)$ with $u_i + v_i = e$, the medians $U = \mathrm{med}(u_1,u_2,u_3)$ and $V = \mathrm{med}(v_1,v_2,v_3)$ satisfy $U + V = e$, while $p^U$ divides all three $G_{m+jk}$ and $p^V$ divides all three $G_{n-jk}$, forcing $p^e \mid \gcd(b_1,b_2,b_3)$.
+\end{proof}
+
+
+\begin{theorem}[Odd-Prime Lucas Classification]\label{thm:oddprime}
+Suppose $l \ge 3$ and $p = L_{l-1}$ is an odd prime. Then for all $a,b,m \ge 1$ and $n > 2(l-1)$, the endpoint-amended condition with $Q = p^2$ is equivalent to $\gcd(a_1, a_2, a_3) = \gcd(b_1, b_2, b_3)$.
+\end{theorem}
+
+
+\begin{theorem}[Exact Classification for $l=4$]\label{thm:l4}
+For $l = 4$ ($k=3, L_3 = 4$), the endpoint-amended condition with $Q = 16$ is equivalent to $\gcd(a_1,a_2,a_3) = \gcd(b_1,b_2,b_3)$ for all $a,b,m \ge 1$ and $n > 6$.
+\end{theorem}
+
+
+\section{Lean 4.36.0 Formalization and Verification}
+
+
+All five main theorems (\texttt{conjecture13\_refuted\_universal}, \texttt{endpoint\_amended\_refuted\_at\_7}, \texttt{prime\_not\_dvd\_luc\_prime\_pow\_iff}, \texttt{odd\_prime\_luc\_endpoint\_iff}, and \texttt{l4\_endpoint\_iff}) are formalized in pure Lean~4.36.0 (\texttt{leanprover/lean4:v4.36.0}) with zero Mathlib dependencies, zero \texttt{sorry}, zero \texttt{native\_decide}, zero compiler warnings, and core axioms \texttt{[propext, Classical.choice, Quot.sound]} only. An independent Python~3 script \texttt{verify.py} confirms all refutations and classifications computationally.
+
+
+\begin{thebibliography}{1}
+\bibitem{FHJ2014}
+R.~Fl\'orez, R.~A.~Higuita, and L.~Junes,
+\emph{GCD property of the generalized Star of David in the generalized Hosoya triangle},
+Journal of Integer Sequences \textbf{17} (2014), Article 14.3.6.
+\end{thebibliography}
+
+
+\end{document}

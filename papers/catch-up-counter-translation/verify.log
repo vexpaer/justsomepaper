@@ -1,0 +1,14 @@
+L 4 slope 0 value 0 calls 19
+L 5 slope 1 value -2 calls 70
+L 6 slope 0 value 1 calls 209
+L 7 slope 1 value -5 calls 571
+L 8 slope 0 value 0 calls 1499
+L 9 slope 1 value -6 calls 3829
+L 10 slope 0 value 1 calls 9593
+L 11 slope 1 value -9 calls 23634
+L 12 slope 0 value 0 calls 57381
+L 13 slope 1 value -10 calls 137475
+L 14 slope 0 value 1 calls 325346
+L 15 slope 1 value -13 calls 761315
+L 16 slope 0 value 0 calls 1763121
+4800 exact comparisons passed; total recursive states 15754896

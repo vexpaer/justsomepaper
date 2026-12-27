@@ -1,0 +1,28 @@
+uniform n>=4000 simplex 2
+All exact finite flat-six mixtures pass: {0: 1, 1: 6, 2: 3988}
+exact four-copy Schmidt-number-six global saturation verified [0.763804472038599, 0.01420006206715696, 0.0043852587641893944, 0.21761020712990659]
+Rmask [Fraction(1, 1), Fraction(8, 15), Fraction(8, 15), Fraction(6, 25), Fraction(0, 1), Fraction(2, 15), Fraction(2, 15), Fraction(32, 75), Fraction(1, 1), Fraction(8, 15), Fraction(8, 15), Fraction(6, 25), Fraction(0, 1), Fraction(2, 15), Fraction(2, 15), Fraction(32, 75)]
+exact mask completion: inverse row norm 1275/7 basis [0, 1, 2, 6, 8, 9, 12, 24, 48, 72, 73, 74, 75, 76, 84]
+Exact n=4 coherence-number-six exceptional cutoff checked. [0.8810850843515146, 0.05388633205298836, 0.0650285835949765]
+uniform n>=1800 (1, 0.00027890026746785505)
+5 0 0.06309033012401546
+100 1 0.0059157809643419455
+200 1 0.006263619463870831
+300 1 0.006379298986057134
+400 1 0.006436961143806056
+500 1 0.006471428889365786
+600 1 0.006494316003172511
+700 1 0.006510587285617449
+800 1 0.006522722515889502
+900 1 0.006532098022666155
+1000 1 0.006539551552423794
+1100 1 0.006545613678708345
+1200 1 0.006550619170709903
+1300 1 0.006554803926316805
+1400 1 0.006558357787906491
+1500 1 0.0065614075717202545
+1600 1 0.006564051823593692
+1700 1 0.0065663598191488485
+All exact finite rank-seven mixtures pass.
+n=4, rank seven exact root contraction and all 56 orbit inertia checks pass.
+Certified rank seven at F=203/250; all five rational weights are positive.

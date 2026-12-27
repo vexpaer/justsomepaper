@@ -1,0 +1,185 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{colorlinks=true,pdfauthor={Ximing Wang}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{An Asymmetric Spectral Lift for Symmetric and Exterior Mixed Traces}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 24, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+At an explicitly feasible asymmetric third-order spectral point, we prove that both
+mixed trace tensors $U_a(A,S,T)=\operatorname{tr}(AST)$ with symmetric $S,T$ and
+$V_a$ with skew-symmetric $S,T$ have asymptotic rank strictly larger than $a^2$
+for every integer $a\ge22$. The smallest certified case $a=22$ has lower bound
+$484.024639>484$. This improves the preceding threshold $a\ge35$. We combine
+orientation-specific product bounds, an exact rank-nine three-dimensional
+restriction, and a recursive tight-support lift. All finite comparisons use exact
+integer powers. The earlier balanced-point asymptotic coefficient is unchanged.
+\end{abstract}
+\begin{theorem}
+Over $\mathbb C$, for every integer $a\ge22$,
+$\min\{\widetilde R(U_a),\widetilde R(V_a)\}>a^2$, the largest flattening
+dimension of the two mixed-trace families.
+\end{theorem}
+\section{A fixed asymmetric spectral point}
+Zhou's Theorem 1.6 \cite{zhou} identifies the third-order spectral region with
+$J-2P\succeq0$, $P_{ii}=0$, and $\sum_{i<j}P_{ij}\ge2$.
+Order the legs as $(A,S,T)$ and choose
+\[
+ P_{AS}=P_{AT}=x=7/8,\qquad P_{ST}=y=7/16 .
+\]
+Writing $t=2x-1=3/4$, the matrix $J-2P$ is the Gram matrix of
+the unit vectors
+\[ (1,0),\qquad (-t,\sqrt{1-t^2}),\qquad(-t,-\sqrt{1-t^2}). \]
+Moreover $2x+y=35/16\ge2$. Thus one common spectral point $\phi$ exists, with
+pair-label values $n^x,n^x,n^y$. It is additive, multiplicative and monotone under restrictions.
+No symmetry under arbitrary leg permutation is assumed; only the two prices
+from $A$ are equal.
+
+Let $m_a=\min\{\phi(U_a),\phi(V_a)\}$. Define $b_j$ as the minimum
+value for the two signs of the symmetric/exterior product tensor, in either
+orientation in which the output is $S$ or $T$ and the remaining inputs are
+$A$ and the other leg. The shared input pair therefore has price $x$.
+Restricting the two-dimensional output to an invertible pairing gives
+$b_2\ge2^x$. For $b_3$, split $1+2$, retain the large diagonal product and
+the two cross blocks with equal masses $1/3$. The large block has value
+at least $2^x$, the cross blocks have values $2^x$ and $2^y$.
+The input entropies are $h(1/3)=\log_2 3-2/3$, and the output entropy
+is the same. The block frequencies are fixed by marginals. The tight-support
+lift \cite{strassen} gives $b_3\ge3\,2^{(2x+y-2)/3}=3\,2^{1/16}$.
+
+For $j=d+e$ with $d,e\ge2$, use the four product blocks with masses
+$p,q,r,r$ ($p+q+2r=1$). The cross values are $d^x e^y$ and
+$d^y e^x$; their equal masses yield the combined factor $(de)^{r(x+y)}$.
+The input marginals are $(p+r,q+r)$, the output $(p,2r,q)$; they
+determine the four frequencies. Consequently
+\[
+ b_j\ge 2^{\min(H(p+r,q+r),H(p,2r,q))}
+ b_d^p b_e^q(de)^{r(x+y)}.\tag{1}
+\]
+Here $H$ is binary-base entropy. The tight-support lift means restricting
+large powers to marginal type classes and using an asymptotic induced
+matching on their tight scalar support: the marginal types force the
+chosen block products to have the same asymptotic geometric mean.
+This supplies the stated lower bound at the single common spectral
+point, rather than multiplying unrelated rank estimates.
+
+\section{Rank-nine restriction in dimension three}
+Clearly $m_2\ge1$. For $m_3$, restrict both $S,T$ to their three
+off-diagonal basis matrices $E_{ij}+\epsilon E_{ji}$, $i<j$, with
+$\epsilon=1$ or $-1$. For three distinct indices, a product of basis
+matrices on $(i,j)$ and $(j,k)$ is a nonzero scalar multiple of
+$E_{ik}$. At size three this yields all six off-diagonal matrix units from ordered
+distinct pairs. The squares, equal to $\epsilon(E_{ii}+E_{jj})$,
+are three independent diagonal matrices in characteristic zero.
+The nine products span $\operatorname{Mat}_3$ and are independent,
+so the trace pairing with unrestricted $A$ realizes the rectangular
+pair-label tensor of dimensions $3,3$ shared with $A$. Hence
+\[
+ m_3\ge3^{2x}=3^{7/4}.\tag{2}
+\]
+This replaces the earlier diagonal-only bound $m_3\ge3$. The same product argument with any three distinct indices spans all off-diagonal units and all diagonal units for arbitrary $a\ge3$, so the largest flattening dimension really is $a^2$.
+
+\section{Orientation-specific outer lifts}
+Split indices into $d\le e$, with grades $g=0,1$ respectively.
+For the term $A_{ki}S_{ij}T_{jk}$ the grades are
+$(g(k)-g(i),g(i)+g(j),-g(j)-g(k))$.
+The crossed zero-grade tensor restricts the arbitrary leg to the
+$e$-square summand, giving a full rectangular multiplication tensor with
+two $e$ labels shared by $A$ and the last legs, and one $d$ label
+shared by $S,T$. Its value is
+\[
+ Z_{d,e}\ge e^{2x}d^y.
+\]
+It is not assumed to be a direct sum with the $d$-square summand.
+Nonzero first-grade repeated-$d$ terms factor into the orientation-specific
+product tensor and a shared $e$ label connecting $A$ to a last leg,
+so their value is at least $b_d e^x$; repeated-$e$ terms give $b_e d^x$.
+The transpose/sign coordinate adjustments for skew matrices are invertible.
+
+Use the previously proved zero-grade lift with repeated-$d$ and repeated-$e$
+total masses $\alpha,\beta$, and crossed mass $z=1-\alpha-\beta$.
+Write $u=(\alpha+\beta)/2$. First marginal $(u,u,z)$ and other marginals
+$(\alpha/2,\beta/2,1-u)$ (after reordering) fix the retained frequencies.
+Indeed their total diagonal mass equals the nonzero first-grade mass;
+an all-equal small or large block adds two such diagonal occurrences,
+so their masses must vanish. Therefore
+\[
+ m_{d+e}\ge 2^{H_0}(b_d e^x)^\alpha(b_e d^x)^\beta
+ (e^{2x}d^y)^z,
+\quad H_0=\min\{H(u,u,z),H(\alpha/2,\beta/2,1-u)\}.
+ \tag{3}
+\]
+In the same-side lift, delete the grade-zero spaces on both $S,T$, not
+on $A$. The surviving grade blocks (negating the last grade for its label)
+are $(0,2,2),(1,1,2),(-1,2,1),(0,1,1)$.
+Their values are at least $m_e,b_e d^x,b_e d^x,e^{2x}d^y$.
+Give them masses $p,w/2,w/2,z$ with $p+w+z=1$; the first marginal
+$(w/2,w/2,1-w)$ and the other marginals $(p+w/2,1-p-w/2)$ fix them.
+The same tight-support argument consequently proves
+\[
+ m_{d+e}\ge 2^{H_1}m_e^p(b_e d^x)^w(e^{2x}d^y)^z,
+\quad H_1=\min\{H(w/2,w/2,1-w),H(p+w/2,1-p-w/2)\}.
+ \tag{4}
+\]
+Equations (3)--(4) use the previous structural decompositions, but at a
+different fixed spectral point. The asymmetric pair prices cannot be
+inserted into a permutation-minimized bound; the two orientations in (1)
+are precisely the ones required by these lifts.
+
+\section{Exact finite certificate and scope}
+The accompanying \texttt{params.json} fixes rational distributions with
+denominator 200 and valid splits. The dependency-free Python verifier
+uses downward grid numerators of size $10^6$, checking each recursive
+inequality raised to the common exponent $6400$.
+For counts $n_i$ summing to $6400$, the entropy power is
+$6400^{6400}/\prod_i n_i^{n_i}$. The other rational exponents likewise
+become integers. Floating estimates only propose conservative numerators;
+every lower bound is accepted by an integer comparison, not floating
+arithmetic. The exact base restrictions in dimension three are also
+replayed by rational elimination of the nine products of basis matrices.
+
+\begin{center}
+\begin{tabular}{r r r}
+\toprule
+$a$ & certified lower bound & $a^2$\\
+\midrule
+22 & 484.024639 & 484\\
+23 & 533.796423 & 529\\
+24 & 586.126513 & 576\\
+25 & 641.031953 & 625\\
+26 & 698.414886 & 676\\
+27 & 758.507893 & 729\\
+28 & 821.623268 & 784\\
+29 & 887.521023 & 841\\
+30 & 955.958844 & 900\\
+31 & 1027.032118 & 961\\
+32 & 1101.173044 & 1024\\
+33 & 1178.159371 & 1089\\
+34 & 1257.413192 & 1156\\
+\bottomrule
+\end{tabular}
+\end{center}
+All 65 exact power comparisons and both rank-nine product checks pass.
+For $a\ge35$ the previously established balanced-point same-side bound
+and its preceding crossed-zero companion already give strict rank
+separation. This proves the asserted unbounded range. No claim is made
+about $a<22$, exact rank, or the general matrix multiplication exponent.
+The earlier balanced-point asymptotic coefficient remains $>0.4147$;
+the asymmetric choice has $2x+y=35/16<9/4$ and is used only for the
+finite threshold. AI assistance was used in derivation and verification.
+A targeted literature check found Zhou's prior general spectral region;
+the specialization and threshold here are provisional original contributions.
+
+\begin{thebibliography}{9}
+\bibitem{zhou} H. Zhou, Asymptotic spectral geometry and the complexity of tensors,
+\href{https://arxiv.org/abs/2611.38525}{arXiv:2611.38525v3}, Theorem 1.6.
+\bibitem{strassen} V. Strassen, Degeneration and complexity of bilinear maps:
+some asymptotic spectra, J. Reine Angew. Math. 413 (1991), 127--180.
+\bibitem{wang} X. Wang, Recursive same-side spectral lift and preceding
+mixed-trace companions, JustSomePaper, December 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,113 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Tr}{\operatorname{Tr}}
+
+\title{\textbf{Parity-Boosted Even-Order Torus Equidistribution for Weyl--Heisenberg SIC Stabilizers: Sharp $L^1$ Laws and Pure-Integer Fej\'er--Riesz Certificates Past $4.29$ ($C_4$), $6.57$ ($C_6$), and $9.18$ ($C_8$)}}
+
+\author{Ximing Wang\thanks{South China University of Technology. Status: \textbf{Unformalized} (no Lean~4 formalization is claimed; verified by a standalone pure-integer, AST-audited Python certificate). AI-assisted research and drafting disclosure: large language models assisted in symbolic exploration, Fej\'er--Riesz certificate synthesis, and manuscript preparation; all mathematical proofs and exact rational certificates were independently checked.}}
+
+\date{December 26, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For even-order unitary Clifford stabilizers $U$ of Weyl--Heisenberg (WH) covariant SIC-POVMs in odd dimension $d = AQ$ ($\gcd(A,Q)=1$, $\gcd(A, n) = 1$, locally primitive kernel reduction acting faithfully as $F \in \SL(2,\Z_A)$ of even order $n = 2m$ and trivially on $\C^Q$), the Cauchy--Schwarz projection-rank law of Round~303 gives the asymptotic barrier $A/Q \gtrsim n - 1$ ($3$, $5$, and $7$ for $C_4$, $C_6$, and $C_8$). Here we break this $n - 1$ Cauchy--Schwarz barrier by exploiting the exact \emph{parity-boosted torus equidistribution} of the full non-identity subgroup operator $H_s = (n-1)^{-1}\bigl(\varepsilon_s P + \sum_{k=1}^{m-1}(\zeta_n^{-ks}U^k + \zeta_n^{ks}U^{-k})\bigr)$, where $P$ is the parity operator and $U^m=\chi_m P$ ($t_m = 0$) and the remaining Cayley phase ratios $t_k = \cot(k\pi/n)/\cot(\pi/n)$ collapse onto a low-dimensional algebraic torus $\T^r$ ($r = \varphi(n)/2$). Specifically: (1)~for $C_4$ ($r = 1$, all odd $A \ge 3$), $X_4(\theta) = \frac{1}{3}(\varepsilon_s + 2\cos\theta)$ is completely phase-independent on $S^1$ with exact limiting capacity threshold $9/(1/3 + 2\sqrt{3}/\pi)^2 \approx 4.364545$, and a pure-integer $K = 12$ Fej\'er--Riesz SOS certificate certifies $A/Q > 2.47 > \pi^2/4$ for all odd $A \ge 13$, $A/Q > 4.0$ ($A \ge 95$), $A/Q > 4.262933$ ($A \ge 1024$), and $\liminf A/Q \ge 4.290791$ across all four eigenspaces; (2)~for $C_6$ ($r = 1$, $\gcd(A,6)=1$, $t_2 = 1/3$), $X_6(\theta) = \frac{1}{5}(\varepsilon_s + 2\cos\theta + 2\cos(3\theta-\alpha))$ on $S^1$ satisfies exact symbolic phase-uniform Fej\'er--Riesz bounds ($P_4$ and $P_6$) certifying $A/Q > 5.0$ for all admissible $A \ge 49$, $A/Q > 6.0$ ($A \ge 178$), $A/Q > 6.473518$ ($A \ge 1024$), and $\liminf A/Q \ge 6.579237$ across all six eigenspaces; and (3)~for $C_8$ ($r = 2$, $\gcd(A,8)=1$, $K_8 = \Q(\sqrt{2})$, $t_2 = \sqrt{2}-1$, $t_3 = 1 - 2t_2$), Pell-quadratic norm equidistribution $|(m_u - m_v)^2 - 2m_v^2| > 0$ on $\T^2$ certifies $A/Q > 7.0$ for all admissible $A \ge 177$, $A/Q > 8.0$ ($A \ge 476$), $A/Q > 8.464377$ ($A \ge 1024$), and $\liminf A/Q \ge 9.188866$ across all eight eigenspaces.
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+In odd dimension $d = AQ$, a WH SIC-POVM fiducial $|\psi\rangle \in \C^d$ stabilized by a cyclic even-order-$n$ ($n = 2m \ge 4$, $\gcd(A,n)=1$) unitary Clifford operator whose kernel reduction acts faithfully as $F \in \SL(2,\Z_A)$ ($\Tr(F) = \tau$, $\Psi_n(\tau) \equiv 0 \pmod{A}$) and trivially on $\C^Q$ has reduced state $\rho_A = \Tr_{\C^Q}(|\psi\rangle\langle\psi|)$ supported on a single eigenspace $P_s$ ($s \in \{0,\dots,n-1\}$) of $U$. In Round~303, the universal projection-rank--support inequality gave the Cauchy--Schwarz bound $A/Q > (n-1)A^2/((A+1)(A+n-1)) \to n - 1$, yielding asymptotic ceilings $3$, $5$, and $7$ for $C_4$, $C_6$, and $C_8$ (compared to the single-operator ceiling $\pi^2/4 \approx 2.467401$; cf.\ external $p = 3$ formulations in OpenRSI PC-90950 issues~\#9161 and~\#9452 (latter AI-checked December 27)).
+
+Unlike prime odd orders $p$, where the $(p-1)/2$ Cayley ratios $t_k = \cot(k\pi/p)/\cot(\pi/p)$ are $\Q$-linearly independent (Round~301), even orders $n = 2m$ exhibit two structural features: (a)~the half-order element $F^m = -I$ yields the Hermitian metaplectic parity operator $U^m = \chi_m P$ ($\chi_m \in \{\pm 1\}$, $t_m = 0$), contributing a constant term $\varepsilon_s = (-1)^s \chi_m \in \{\pm 1\}$ to the WH symbol of $H_s = (n-1)^{-1}\sum_{k=1}^{n-1}\zeta_n^{-ks} U^k$; and (b)~for $C_6$ and $C_8$, the remaining ratios collapse onto a low-dimensional torus $\T^r$ ($r = \varphi(n)/2 \in \{1, 2\}$) with exact linear relations ($t_2 = 1/3$ for $C_6$; $t_3 = 1 - 2t_2$ in $\Z[\sqrt{2}]$ for $C_8$). Pairing this parity-boosted torus collapse with pure-integer Fej\'er--Riesz sum-of-squares (SOS) certificates and exact symbolic phase-elimination in $\Z[e^{\pm i\theta}, e^{\pm i\alpha}]$ breaks the Round~303 Cauchy--Schwarz barrier by $+31\%$ to $+43\%$ across all eigenspaces.
+
+\begin{theorem}[Parity-Boosted $L^1$ Obstructions for $C_4$, $C_6$, and $C_8$]\label{thm:main}
+Let $d = AQ$ be odd with $\gcd(A,Q)=1$ and let $|\psi\rangle \in \C^d$ be a WH SIC-POVM fiducial stabilized by a cyclic order-$n$ unitary Clifford operator whose kernel reduction acts faithfully as $F \in \SL(2,\Z_A)$ ($\gcd(A,n) = 1$, $\Psi_n(\Tr F)=0\pmod A$) and trivially on $\C^Q$. Uniformly across all $n$ eigenspaces $P_0, \dots, P_{n-1}$ (under the locally primitive, centered kernel hypotheses):
+\begin{enumerate}
+\item \textbf{Order $4$ ($C_4$, all odd $A \ge 3$):} $\liminf_{A\to\infty} A/Q \ge 9/(1/3 + 2\sqrt{3}/\pi)^2 \approx 4.364545$. Explicitly, by a pure-integer $K = 12$ Fej\'er--Riesz SOS certificate, $A/Q > 2.47 > \pi^2/4$ for all odd $A \ge 13$, $A/Q > 4.0$ for all odd $A \ge 95$, $A/Q > 4.262933$ for $A \ge 1024$, and $\liminf A/Q \ge 4.290791$.
+\item \textbf{Order $6$ ($C_6$, $\gcd(A,6)=1$):} By exact phase-uniform Fej\'er--Riesz SOS certificates ($P_4$ and $P_6$), $A/Q > 5.0$ for all admissible $A \ge 49$, $A/Q > 6.0$ for $A \ge 178$, $A/Q > 6.473518$ for $A \ge 1024$, and $\liminf A/Q \ge 6.579237$.
+\item \textbf{Order $8$ ($C_8$, $\gcd(A,8)=1$):} By exact phase-uniform Pell-norm $\T^2$ Fej\'er--Riesz SOS certificates ($P_4$ and $P_6$), $A/Q > 7.0$ for all admissible $A \ge 177$, $A/Q > 8.0$ for $A \ge 476$, $A/Q > 8.464377$ for $A \ge 1024$, and $\liminf A/Q \ge 9.188866$.
+\end{enumerate}
+\end{theorem}
+
+\section{Parity-Boosted Torus Collapse and Algebraic-Norm Discrepancy}
+
+\begin{proposition}[Even-Order Cayley Collapse for $C_4$, $C_6$, and $C_8$]\label{prop:collapse}
+Let $F \in \SL(2,\Z_A)$ ($A$ odd, $\gcd(A,n)=1$) have primitive order $n = 2m \in \{4,6,8\}$ with $\Tr(F) = \tau$ ($\Psi_4(\tau) = \tau$, $\Psi_6(\tau) = \tau - 1$, $\Psi_8(\tau) = \tau^2 - 2$). Then $F^m = -I$, $U^m = \chi_m P$ with $\chi_m \in \{\pm 1\}$ ($P = A^{-1}\sum_{w\in\Z_A^2} D_w$), and for $1 \le k \le m - 1$, $U^k = \chi_k W_{t_k}$ ($W_t = A^{-1}\sum_w \omega^{t L_F(w)} D_w$, $L_F(w) = \langle w, S_F w\rangle/4$, $S_F = (I+F)(I-F)^{-1}$) with:
+\begin{enumerate}
+\item $C_4$: $t_1 = 1$, $H_s = A^{-1}\sum_w X_4(\theta(w)) D_w$ where $X_4(\theta) = \frac{1}{3}(\varepsilon_s + 2\cos\theta)$ and $\theta(w) = 2\pi L_F(w)/A - \phi_1$.
+\item $C_6$: $t_1 = 1$, $t_2 = 1/3 \in \Z[1/3]^\times$, $H_s = A^{-1}\sum_w X_6(\theta(w)) D_w$ where $X_6(\theta) = \frac{1}{5}(\varepsilon_s + 2\cos\theta + 2\cos(3\theta - \alpha))$ and $\theta(w) = 2\pi t_2 L_F(w)/A - \phi_2$, $\alpha = \phi_1 - 3\phi_2$.
+\item $C_8$: $t_1 = 1$, $t_2 = \tau - 1$, and $t_3 = 3 - 2\tau = 1 - 2t_2$ in $\Z[\tau]^\times$, with $u(w) = 2\pi L_F(w)/A - \phi_1$, $v(w) = 2\pi t_2 L_F(w)/A - \phi_2$, $\alpha = \phi_3 - \phi_1 + 2\phi_2$, and
+\[H_s = A^{-1}\sum_{w\in\Z_A^2} X_8(u(w), v(w)) D_w,\quad X_8(u,v) = \tfrac{1}{7}\bigl(\varepsilon_s + 2\cos u + 2\cos v + 2\cos(u - 2v - \alpha)\bigr).\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Since $F$ has eigenvalues $\zeta_{2m}^{\pm 1}$, $F^m = -I$ and $U^m D_w (U^m)^\dagger = D_{-w} = P D_w P^\dagger$, so $U^m = \chi_m P$ by Schur's lemma, and $(U^m)^2 = U^{2m} = I$ forces $\chi_m^2 = 1$, i.e., $\chi_m \in \{\pm 1\}$. For $1 \le k \le m - 1$, evaluating $(I+F^k) - t_k(I+F)Q_k$ ($Q_k = \sum_{j=0}^{k-1} F^j$) on $\zeta_{2m}^{\pm 1}$ yields $t_k = \cot(k\pi/n)/\cot(\pi/n)$: for $C_6$, $\cot(\pi/3)/\cot(\pi/6) = 1/3$; for $C_8$, $\tau = \sqrt{2}$, $\cot(\pi/4)/\cot(\pi/8) = \sqrt{2} - 1 = \tau - 1$ and $\cot(3\pi/8)/\cot(\pi/8) = (\sqrt{2}-1)^2 = 3 - 2\tau = 1 - 2t_2$. Since $\gcd(A, n) = 1$, $\det(I-F^k)$ and $t_k$ are units in $\Z_A^\times$, giving $S_{F^k} = t_k S_F$ and $U^k = \chi_k W_{t_k}$. Setting $\varepsilon_s = (-1)^s \chi_m \in \{\pm 1\}$ yields the stated formulas for $H_s = (n-1)^{-1}\sum_{k=1}^{n-1}\zeta_n^{-ks} U^k$.
+\end{proof}
+
+\begin{lemma}[Quadratic Gauss-Sum Discrepancy on $S^1$ and $\T^2$]\label{lem:disc}
+For every odd admissible $A$ with $\gcd(A, n) = 1$:
+\begin{enumerate}
+\item For $C_4$ ($n=4$) and $C_6$ ($n=6$), every nonzero frequency $m \in \Z \setminus \{0\}$ of $\theta(w)$ satisfies $|A^{-2}\sum_{w\in\Z_A^2} e^{im\theta(w)}| \le m_{\mathrm{adm}}(n)/A$, where $m_{\mathrm{adm}}(n)$ is the $\{q \equiv \pm 1 \pmod{n}\}$-part of $|m|$.
+\item For $C_8$ ($n=8$), every prime $q \mid A$ satisfies $q \equiv \pm 1 \pmod{8}$, and every nonzero frequency $(m_u, m_v) \in \Z^2 \setminus \{0\}$ has $u_{m_u, m_v} = m_u + m_v(\tau - 1) \pmod{A}$ with $\gcd(u_{m_u,m_v},A)$ dividing the nonzero Pell norm $N(m_u, m_v) = (m_u - m_v)^2 - 2m_v^2 \in \Z \setminus \{0\}$ of $m_u + m_v(\sqrt{2}-1)$ in $\Q(\sqrt{2})/\Q$. Thus $|A^{-2}\sum_{w\in\Z_A^2} e^{i(m_u u(w) + m_v v(w))}| \le N_{\mathrm{adm}}(m_u, m_v)/A$, where $N_{\mathrm{adm}}(m_u, m_v)$ is the $\{q \equiv \pm 1 \pmod{8}\}$-part of $|N(m_u, m_v)|$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Since $\gcd(A,n) = 1$, $L_F$ is non-degenerate modulo $A$, so $|G(u)|/A^2 = \gcd(u, A)/A$ for every $u \in \Z_A$. Every prime $q \mid A$ splits completely in $K_n = \Q(\cos(2\pi/n))$, hence $q \equiv \pm 1 \pmod{n}$. For $C_4$ and $C_6$, $u_m \equiv m t_2 \pmod{A}$ (with $t_2 = 1$ or $1/3 \in \Z_A^\times$), so $\gcd(u_m, A) \mid m_{\mathrm{adm}}(n)$. For $C_8$, $(m_u - m_v + m_v\tau)(m_u - m_v - m_v\tau) \equiv (m_u - m_v)^2 - 2m_v^2 \pmod{A}$; because $\sqrt{2} \notin \Q$, this integer is nonzero for all $(m_u, m_v) \neq (0,0)$, forcing $\gcd(u_{m_u, m_v}, A) \mid N_{\mathrm{adm}}(m_u, m_v)$.
+\end{proof}
+
+\section{Proof of \texorpdfstring{Theorem~\ref{thm:main}}{Theorem 1.1} and Pure-Integer Certification}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Since $\Tr(\rho_A H_s) = 1$, $|X(0)| \le 1$, and $|\Tr(\rho_A D_w)| = (AQ+1)^{-1/2}$ for $w \neq 0$, the capacity inequality gives $\frac{A}{Q} > \frac{A}{Q+1/A} \ge (1 - 1/A)^2 / \mathbb{E}_w[|X(w)|]^2$.
+
+For $C_4$, shifting $\theta \mapsto \theta + \pi$ maps $\varepsilon_s = -1$ to $\varepsilon_s = +1$, so $\int_0^{2\pi} |X_4(\theta)|\frac{d\theta}{2\pi} = \frac{1}{3\pi}\bigl(\int_0^{2\pi/3}(1+2\cos\theta)\,d\theta - \int_{2\pi/3}^\pi(1+2\cos\theta)\,d\theta\bigr) = \frac{1}{9} + \frac{2\sqrt{3}}{3\pi}$, giving the exact limiting lower-bound threshold $9/(1/3 + 2\sqrt{3}/\pi)^2 \approx 4.364545$ by Weierstrass approximation and Lemma~\ref{lem:disc}(1). Explicitly, the pure-integer $K = 12$ trigonometric polynomial $Q_{12}(\theta) = \sum_{m=0}^{12} c_m \cos(m\theta)$ (denominator $D_c = 10^5$) is certified to satisfy $Q_{12}(\theta) \pm \frac{1}{3}(1+2\cos\theta) = |q_\pm(e^{i\theta})|^2 + \Delta_\pm(\theta) \ge 0$ via strictly positive integer diagonal-dominance margins $\Delta_-(0) - \sum_{m=1}^{12}|\Delta_-(m)| = 1391949$ and $\Delta_+(0) - \sum_{m=1}^{12}|\Delta_+(m)| = 2936216$ (in denominator $3\cdot 10^{10}$).
+
+For $C_6$ and $C_8$, we certify two shared even Chebyshev polynomials $P_D(x) = \sum_{d=0}^D a_d T_{2d}(x)$ ($D \in \{4, 6\}$, denominator $D_c = 10^5$) satisfying $P_D(\cos\phi) - \cos\phi = |q_D(e^{i\phi})|^2 + \Delta_D(\phi) \ge 0$ via strictly positive integer margins $419867$ ($D = 4$) and $431923$ ($D = 6$) in denominator $10^{10}$; by evenness, $P_D(x) \ge |x|$ holds on all of $[-1, 1]$. Substituting $x = X_6(\theta, \alpha)$ or $x = X_8(u, v, \alpha)$ in exact integer Laurent-polynomial arithmetic (keeping the relative phase $\alpha$ symbolic) and summing absolute values over all $m_\alpha$ yields phase- and sign-uniform bounds $I_n$ and exact Gauss-sum discrepancies $S_n$ via Lemma~\ref{lem:disc}, whence $\frac{A}{Q} > (1 - 1/A)^2 / (I_n + S_n/A)^2$.
+
+All algebraic checks, Fej\'er--Riesz SOS margins, Laurent expansions, Pell norms, and rational capacity bounds are independently verified by the standalone pure-integer, AST-audited script \texttt{verify\_round304.py} (zero floats or external numerical libraries, passing $3/3$ byte-identical runs; SHA-256 \texttt{\small 2395\allowbreak 6452\allowbreak 5dcd\allowbreak e5d9\allowbreak eede\allowbreak b8d2\allowbreak e62a\allowbreak d097\allowbreak 99e5\allowbreak 8818\allowbreak 7033\allowbreak 10c8\allowbreak d9a5\allowbreak 026c\allowbreak 3557\allowbreak 60ba}). Table~\ref{tab:even} summarizes the certified bounds.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Certified pure-integer even-order capacity bounds on $A/Q$ across all $n$ eigenspaces (breaking Round~303 Cauchy--Schwarz ceilings $3.0$, $5.0$, $7.0$ and single-operator $\pi^2/4 \approx 2.467401$).}\label{tab:even}
+\setlength{\tabcolsep}{3.5pt}\footnotesize\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Group / Cert. & Modes & $I_n$ & $S_n$ & Cutoff vs.\ CS & $A = 1024$ & Asymptotic \\
+\midrule
+$C_4$ ($K=12$) & $12$ & $0.482760$ & $1.128290$ & $>4.0$ ($A\ge 95$) & $>4.262933$ & $>4.290791$ \\
+$C_6$ ($P_4$, deg $8$) & $140$ & $0.394086$ & $2.140505$ & $>5.0$ ($A\ge 49$) & $>6.358777$ & $>6.438983$ \\
+$C_6$ ($P_6$, deg $12$) & $306$ & $0.389863$ & $2.853600$ & $>6.0$ ($A\ge 178$) & $>6.473518$ & $>6.579237$ \\
+$C_8$ ($P_4$, deg $8$) & $828$ & $0.339182$ & $6.476578$ & $>7.0$ ($A\ge 177$) & $>8.360599$ & $>8.692278$ \\
+$C_8$ ($P_6$, deg $12$) & $2618$ & $0.329889$ & $13.816411$ & $>8.0$ ($A\ge 599$) & $>8.464377$ & $>9.188866$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Scope and audit}
+The trace-polynomial condition is required in every CRT component; a global order condition by itself does not imply it. Under it, $I-F$ is invertible, so an affine generator can be centered by Weyl conjugation, preserving the SIC magnitude condition. We use this centered lift. The Cayley quadratic form is nondegenerate because $I+F$ is invertible for these primitive orders. Uniform discrepancy follows by completing the square locally and multiplying the prime-power sums. For $C_4$ the negative parity sign is handled by the phase shift by $\pi$, which preserves the Fourier absolute bounds. The asymptotic statements are lower-bound thresholds, not realized SIC sequences; only the certified finite and limiting inequalities are asserted. The numerical phase-minimization estimates in the incoming draft are omitted. The odd-order PC-90950 question is not solved by this even-order result. Standard Weil sums, Cayley transforms, and SOS identities are credited as background, not new theory.
+\end{document}

@@ -1,0 +1,1 @@
+Wider band: 1324 weights, 903 phases, strict death by 447, closed lock 35.

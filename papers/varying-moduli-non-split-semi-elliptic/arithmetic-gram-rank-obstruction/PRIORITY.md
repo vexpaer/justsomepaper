@@ -1,0 +1,9 @@
+# Scope and priority
+
+The prior local spectral obstruction (50c44cc4) assumes a unimodular corner and well-conditioned residual multiplier; it controls singular values through real low-rank approximation. This supplement is a separate arithmetic obstruction: it makes no corner or real conditioning assumption, works for scalar times any p-adically unimodular metric, and persists modulo explicit prime powers. It also controls general primary laws, not just two-point homocyclic profiles.
+
+Invariant-factor rank perturbation is classical. Explicit primary reference: Robert C. Thompson, "Invariant Factors Under Rank One Perturbations," Canadian Journal of Mathematics 32 (1980), 240–245, DOI 10.4153/CJM-1980-018-9; and his 1976 real restricted-rank perturbation paper. The elementary DVR ultrametric proof here includes the precise noise cutoff. No claim is made that the rank-interlacing principle or projective incidence identities are new.
+
+The new model-specific theorem is the scalar Gram rank obstruction and exact valuation-discrepancy table (and modular cutoffs), with its limiting high-rank high-scale restriction and general-law symmetry. Targeted source searches for Gram/design Smith profile restrictions and invariant-factor rank perturbation identified the classical interlacing results, not the particular application to exact high-rank Tate-grid signed matrix presentation architectures. No exhaustive global priority claim.
+
+A search for a positive high-scale construction via a unimodular shear yielded no valid instance. The theorem does not rule out arbitrary high-rank exact homocyclic matrices, only a low-rank Gram correction architecture. Existing strongest A/74 rating and global Pending should remain. Local note P/61 (difficulty 15, originality 14, importance 7, reach 12, history/attention 8, method innovation 5) or conservative parent unchanged. No Lean; no numerical Schanuel resolution.

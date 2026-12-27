@@ -1,0 +1,55 @@
+name: Werner-Holevo all ordered paired five-factor PPT profiles
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/werner-holevo-three-copy-all-dimensions/mixed-ppt-paired-qubit/**'
+      - '.github/workflows/werner-holevo-mixed-ppt-paired-qubit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recheck the nonqubit atlas and the qubit endpoint
+        working-directory: papers/werner-holevo-three-copy-all-dimensions
+        run: |
+          set -euo pipefail
+          python3 -m pip install 'sympy==1.14.0'
+          a=mixed-ppt-paired-atlas
+          b=mixed-ppt-paired-qubit
+          (cd "$a"; sha256sum -c SHA256SUMS; python3 verify_atlas.py; python3 evaluate.py --verify)
+          (cd "$b"; sha256sum -c SHA256SUMS; python3 verify_qubit.py; python3 evaluate_qubit.py --verify)
+          mkdir paired-ppt-complete-release
+          cp "$a"/paired-ppt-atlas.pdf "$b"/paired-ppt-qubit-endpoint.pdf paired-ppt-complete-release/
+          zip -qr paired-ppt-complete-release/werner-holevo-three-copy-all-dimensions-v1.31.0-source.zip "$a" "$b"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wh-complete-paired-ppt
+          if-no-files-found: error
+          path: papers/werner-holevo-three-copy-all-dimensions/paired-ppt-complete-release/*
+  release:
+    if: github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: wh-complete-paired-ppt
+      - name: Publish the verified complete atlas
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=werner-holevo-three-copy-all-dimensions-v1.31.0
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 0; fi
+          gh release create "$tag" paired-ppt-atlas.pdf paired-ppt-qubit-endpoint.pdf "$tag-source.zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Werner-Holevo tensor norms v1.31.0: complete ordered paired PPT atlas" --notes "Exact PPT overlap and PPT relative entropy for every (D,b,b,d,d) with D >= b >= d >= 2. The d=2 endpoint uses an isotropic reduction and four rational chambers with 202 exact finite exceptions. Both proofs and full-sector checkers are included. No separable optimum or new Lean claim."

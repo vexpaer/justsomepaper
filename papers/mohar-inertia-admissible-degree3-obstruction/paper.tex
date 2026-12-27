@@ -1,0 +1,92 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\title{An integral obstruction to admissible Boolean polynomials with negative degree three}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the admissible Boolean polynomials of Elphick--Kumar--Pragada--Spier, we prove that if every negative coefficient has degree at most three, then the number of variables is at most nine. The proof combines an exact symmetric linear inequality with the full-support coefficient of the Boolean identity and three elementary integer cases. This excludes $(q,3)$ for $q\ge10$ without relying on numerical mixed-integer optimization. It does not establish an upper bound for general graph inertia or improve the best known lower exponent $8/3$.
+\end{abstract}
+
+\section{Statement and notation}
+Following \cite{elphick}, call a multilinear real polynomial $P=\sum_{T\subseteq[q]}c_Tx_T$, where $x_T=\prod_{i\in T}x_i$, admissible with negative-degree bound $s$ when $P$ is Boolean on $\{0,1\}^q$, $P(\mathbf{1})=0$, $c_{[q]}>0$, and $c_T\ge0$ for $|T|>s$. The coefficients are integers by Boolean-lattice M\"obius inversion. The graph construction of \cite[Theorem 3.1]{elphick} makes large $q/s$ interesting; its concluding remarks report $(32,12)$, giving exponent $8/3$. Here we investigate a necessary constraint on a restricted polynomial class, not the full graph question in Problem 4.1 of that paper.
+
+\begin{theorem}
+If $P$ is admissible with negative-degree bound $3$, then $q\le9$.
+\end{theorem}
+
+\section{Proof}
+It suffices to exclude $q=10$: for $q>10$, setting any variable to $1$ preserves Boolean values, the value zero at the all-ones point, and nonnegativity of coefficients of degrees greater than three. The new full coefficient is $c_{[q]\setminus\{i\}}+c_{[q]}\ge1$, so the restriction remains admissible. Repeat until ten variables remain.
+
+Assume $q=10$. Define the integer layer totals
+\[
+ A_j=\sum_{|S|=j}P(\mathbf{1}_S),\qquad H_t=\sum_{|T|=t}c_T.
+\]
+The binomial transforms are
+\begin{equation}\label{bin}
+ A_j=\sum_{t=0}^j\binom{10-t}{j-t}H_t,\qquad
+ H_t=\sum_{j=0}^t(-1)^{t-j}\binom{10-j}{t-j}A_j.
+\end{equation}
+Thus $0\le A_j\le\binom{10}{j}$, $A_{10}=0$, $H_{10}\ge1$, and $H_t\ge0$ for $4\le t\le9$.
+
+The following exact identity is a linear functional of \eqref{bin}:
+\begin{align}
+105 H_{10}+5H_4+15H_5+29H_6+46H_7+65H_8+85H_9
+ =20A_0-A_2+A_7-20A_9.\label{dual}
+\end{align}
+For example, this can be checked coefficient by coefficient in the second transform of \eqref{bin}; the only nonzero coefficients on its left after expansion are $20,-1,1,-20,105$ at $j=0,2,7,9,10$, respectively, with $A_{10}=0$. Since the right-hand side of \eqref{dual} is at most $20+120=140$, integrality implies $H_{10}=1$, $H_7=H_8=H_9=0$ and
+\begin{equation}\label{budget}
+5H_4+15H_5+29H_6+20(1-A_0)+A_2+(120-A_7)+20A_9=35.
+\end{equation}
+Every summand here is nonnegative. As the individual coefficients for degrees $4$ through $9$ are nonnegative integers, the vanishing layer sums imply all coefficients in degrees $7,8,9$ vanish.
+
+Write $X=x_{[10]}$ and $Q=P-X$. On the Boolean cube, $Q$ agrees with $P$ except that $Q(\mathbf{1})=-1$. Consequently the identity
+\begin{equation}\label{boolid}
+ Q^2-Q=2X
+\end{equation}
+holds in the Boolean polynomial ring (reduce $x_i^2$ to $x_i$). In particular, the coefficient of $X$ on the left must be two. We have $\deg Q\le6$ and no term of degree ten, so the coefficient in question comes entirely from pairs of monomials of $Q$ whose supports together cover $[10]$. Each member of such a pair has size at least four, hence the corresponding coefficients are nonnegative.
+
+Let $(u,v,w)=(H_4,H_5,H_6)$. By \eqref{budget}, $w\le1$.
+If $w=0$, only two size-five supports could cover all ten variables. They must be distinct, complementary and have positive coefficients. Thus $v\ge2$; the budget forces $v=2$ and $u\in\{0,1\}$. If $w=1$, there is precisely one size-six support with coefficient one; the budget forces $v=0$ and $u\le1$. Since squaring that monomial cannot give full support, \eqref{boolid} requires a size-four partner, so $u=1$. Therefore the only possible triples are
+\[
+ (u,v,w)\in\{(0,2,0),(1,2,0),(1,0,1)\}.
+\]
+Their costs in the budget are $30,35,34$, respectively. Hence in every case $A_0=1$, $A_9=0$, and the remaining allowance for $A_2$ is $5,0,1$, respectively.
+
+Set $a=A_1$, $b=A_2$, $c=A_3$. The second transform in \eqref{bin} gives
+\[
+ H_0=1,\quad H_1=a-10,\quad H_2=45-9a+b,\quad
+ H_3=-120+36a-8b+c.
+\]
+Substituting these into the first transform at $j=9,10$ gives, since $A_9=A_{10}=0$,
+\begin{align*}
+0&=189a-48b+7c+6u+5v+4w-560,\\
+0&=28a-7b+c+u+v+w-83.
+\end{align*}
+Eliminating $c$ yields $b=7a-21+u+2v+3w$. For $(u,v,w)=(1,2,0)$, $b\equiv5\pmod7$ but $b\le0$; for $(1,0,1)$, $b\equiv4\pmod7$ but $b\le1$. Neither is possible. For $(0,2,0)$, $0\le b\le5$ and $b\equiv4\pmod7$, so $b=4$ and $a=3$. Then $c=25$. The layer sums at degrees zero through ten are forced:
+\[
+ (H_0,\ldots,H_{10})=(1,-7,22,-19,0,2,0,0,0,0,1).
+\]
+The first transform in \eqref{bin} now gives
+\[
+ A_6=\binom{10}{6}-7\binom{9}{5}
+       +22\binom{8}{4}-19\binom{7}{3}+2\binom{5}{1}=213,
+\]
+This contradicts $A_6\le\binom{10}{6}=210$ and proves the theorem.\hfill$\square$
+
+\section{Scope and prior work}
+Eriksson's discrete Chebyshev--Markov law \cite{eriksson} already identifies the continuous symmetrized relaxation and treats integrality gaps in smaller examples. The linear inequality \eqref{dual} is an explicit instance of that relaxation, not a new general dual law; its bound $H_{10}\le4/3$ alone cannot exclude an integer value of one. The additional full-support Boolean identity, nonnegative integer coefficient budget, and exact three-case exclusion above are the contribution here. The $s=3$ polynomial frontier $q=8,9$ is not resolved, and admissible polynomials with larger negative degree are not constrained by this theorem. No assertion of a general graph inertia bound is made.
+
+\paragraph{Reproducibility.} The accompanying independent integer-only script checks \eqref{dual}, the budget triples, both triangular transforms, and every admissible initial count triple in the three cases. It does not use a numerical solver. The proof above is self-contained.
+
+\paragraph{AI disclosure.} Research and manuscript preparation were AI-assisted, including a Gemini symmetrization study and an independent OpenAI audit and proof refinement. No Lean formalization is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{elphick} C. Elphick, H. Kumar, S. Pragada, and T. J. Spier. Resolution of a problem of Mohar on non-positive inertia. \texttt{arXiv:2609.06319v1}, September 2026.
+\bibitem{eriksson} L. Eriksson. Surpassing the 7/3 exponent in Mohar's non-positive inertia problem: non-singular $\Omega(k^{5/2})$ NEPS graphs, clique-splitting compression, and the discrete Chebyshev--Markov law. AIRR working preprint ARR-2026-28S3JEY7CG9T0TQX, v1, December 9, 2026 (not peer reviewed).
+\end{thebibliography}
+\end{document}

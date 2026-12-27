@@ -1,0 +1,10 @@
+gadget 2 1 dimension 12 unit 4 nonunit 8 scale modulus 2 product entries 64 full Smith True
+gadget 2 2 dimension 48 unit 16 nonunit 32 scale modulus 4 product entries 1024 full Smith True
+gadget 2 3 dimension 192 unit 64 nonunit 128 scale modulus 8 product entries 16384 full Smith False
+gadget 3 1 dimension 32 unit 8 nonunit 24 scale modulus 2 product entries 576 full Smith True
+gadget 4 1 dimension 80 unit 16 nonunit 64 scale modulus 2 product entries 4096 full Smith True
+gadget 5 1 dimension 192 unit 32 nonunit 160 scale modulus 2 product entries 25600 full Smith True
+CRT base Counter({'points': 288, 'pivots': 276, 'rows': 12})
+CRT tensor sample Counter({'points': 672, 'pivots': 665, 'rows': 7})
+length identity exact endpoint and adjacent checks 20
+small two/three modulus checks PASS

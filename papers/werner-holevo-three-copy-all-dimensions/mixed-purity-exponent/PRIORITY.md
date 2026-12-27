@@ -1,0 +1,13 @@
+# Mathematical priority and scope (2026-12-10 UTC)
+
+## Primary problem and closest prior work
+
+- [Christandl–Schuch–Winter, arXiv:0910.4151v5](https://arxiv.org/abs/0910.4151v5), Section IV Lemma 9 and Eqs. (14)–(16), defines this partial-transpose LP. Lemma 12 derives its dimension-independent upper base 3/4; Appendix B reports finite numerical optima for up to twelve copies, not a closed-form finite-dimension asymptotic rate. Section VI leaves the exact physical entanglement cost open.
+- [Fang–Fawzi–Fawzi, arXiv:2502.15659v2](https://arxiv.org/abs/2502.15659v2), §4.2, concerns regularized relative-entropy bounds and lists unresolved LOCC costs. That is not an exact solution of this purity LP. [Hayden–Horodecki–Terhal](https://arxiv.org/abs/quant-ph/0008134) supplies the regularization theorem used for the entropic corollary.
+- [v1.36.0](https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.36.0) gives a finite-dimensional signed upper estimate; [v1.37.0](https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.37.0) proves the exact uniform exponent 3/4; [v1.38.0](https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.38.0) gives the exact d=4,5 exponents and the smaller-branch tensor lower witness. Those results are not asserted to be new here.
+
+## New statements and verification
+
+The new work matches the upper and lower tensor certificates for every finite d ≥ 6 and all heterogeneous profiles. In the large-dimension branch the lower certificate uses the partial-transpose row sign flip and a separate copy-parity reflection. It closes the exponential-rate calculation for the published two-copy relaxation, not the physical entanglement-cost conjecture. The mixed-dimension theorem is quantitative, with absolute constant 4, and gives geometric convergence to the leading prefactor for each fixed repeated profile.
+
+Targeted searches of arXiv, publications citing the CSW result, and public code/links used “antisymmetric purity PPT relaxation exact exponential”, “Christandl Schuch Winter purity finite dimension”, and the exact rational values 11/18 and 17/27. The original equations and the immediately preceding repository supplements were checked. No matching earlier proof of the new regime was located in sources checked; mathematical priority is provisional rather than a claim of exhaustive global coverage. Lean novelty is not assessed and no Lean proof of this supplement is claimed. Existing project-level O.W.L. grade is not a separate award for this supplement.

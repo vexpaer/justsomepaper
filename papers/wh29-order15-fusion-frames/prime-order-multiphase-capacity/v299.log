@@ -1,0 +1,17 @@
+/tmp/sic-0105/v299.py:19: SyntaxWarning: invalid escape sequence '\ '
+  for m = k+j, n = k-j and non-vanishing j^2 + k*j - k^2 != 0 on [-12, 12]^2 \ {(0,0)}.
+/tmp/sic-0105/v299.py:19: SyntaxWarning: invalid escape sequence '\ '
+  for m = k+j, n = k-j and non-vanishing j^2 + k*j - k^2 != 0 on [-12, 12]^2 \ {(0,0)}.
+[PASS] AST purity self-audit CLEAN (SHA-256: a4212bd377d121105c0fd9a36c47ebbecee3d71c7d38bb08d5ec7d28f70b1208)
+[PASS] Verified sqrt(5) < 2236068/1000000
+[PASS] Exact Order-5 Cayley squaring, 25 nmid A, index-5 lattice, quadratic-norm, and cyclotomic-ring Gauss proofs
+[PASS] K= 2 (N= 4) SOS: diag_M=+1111499935/10000000000, diag_P=+910803/10000000000 | c0=0.666860, S_nmid=0.790507, S_div=1.827399
+       5 nmid A: asymp>5.056631, @1024>5.029284, @55>4.573983, @11>3.097148
+       5 | A:    asymp>25.283158, @1024>24.972034, @55>20.146264
+[PASS] K=12 (N=24) SOS: diag_M=+24582080719/1000000000000, diag_P=+6274347/1000000000000 | c0=0.638222, S_nmid=2.955646, S_div=6.944339
+       5 nmid A: asymp>6.027162, @1024>5.931042, @55>4.534561, @11>1.808391
+       5 | A:    asymp>30.135813, @1024>29.029669, @55>16.162433
+[PASS] Exact unconditional cutoffs (all 5 eigenspaces P_0..P_4):
+       5 nmid A: >3.09 (>pi^2/4) for ALL A>=11; >5.0 for A>=87; >6.0 for A>=3653
+       5 | A:    >20.14 (>5*pi^2/4) for ALL A>=55; >25.0 for A>=201; >30.0 for A>=8533
+ALL ROUND 299 CHECKS PASSED.

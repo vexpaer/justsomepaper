@@ -1,0 +1,30 @@
+design 2 2 2 [(1, 2)]
+design 2 3 6 [(1, 3), (2, 3)]
+design 2 4 14 [(1, 4), (2, 6), (4, 4)]
+design 2 5 30 [(1, 5), (2, 10), (4, 10), (8, 5)]
+design 2 6 62 [(1, 6), (2, 15), (4, 20), (8, 15), (16, 6)]
+design 3 2 3 [(1, 3)]
+design 3 3 12 [(1, 6), (3, 6)]
+design 3 4 39 [(1, 10), (3, 19), (9, 10)]
+design 3 5 120 [(1, 15), (3, 45), (9, 45), (27, 15)]
+design 5 2 5 [(1, 5)]
+design 5 3 30 [(1, 15), (5, 15)]
+design 5 4 155 [(1, 35), (5, 85), (25, 35)]
+design 7 3 56 [(1, 28), (7, 28)]
+design 11 3 132 [(1, 66), (11, 66)]
+exact Gram entries 34295 direct Smith matrices 13 local Smith matrices 14
+bulk profile exact coefficient identities and Chebyshev controls 20
+grid {'P': 4, 'Q': 9, 'ell': 2, 'copies': 3, 'groups': [(2, 2), (2, 2)], 'discard': 0, 'rows': 12, 'points': 48, 'pivots': 36, 'CRT': 48, 'order_exponent': 0}
+grid {'P': 9, 'Q': 49, 'ell': 2, 'copies': 8, 'groups': [(6, 3), (2, 2)], 'discard': 1, 'rows': 64, 'points': 640, 'pivots': 576, 'CRT': 640, 'order_exponent': 24}
+grid {'P': 25, 'Q': 169, 'ell': 2, 'copies': 24, 'groups': [(6, 3), (6, 3), (6, 3), (6, 3)], 'discard': 1, 'rows': 576, 'points': 6912, 'pivots': 6336, 'CRT': 6912, 'order_exponent': 288}
+grid {'P': 25, 'Q': 289, 'ell': 3, 'copies': 24, 'groups': [(12, 3), (12, 3)], 'discard': 1, 'rows': 576, 'points': 13824, 'pivots': 13248, 'CRT': 13824, 'order_exponent': 288}
+grid {'P': 49, 'Q': 1681, 'ell': 5, 'copies': 7, 'groups': [(30, 3), (5, 2), (5, 2), (5, 2)], 'discard': 4, 'rows': 315, 'points': 13650, 'pivots': 13335, 'CRT': 13650, 'order_exponent': 105}
+grid {'P': 49, 'Q': 1849, 'ell': 3, 'copies': 7, 'groups': [(12, 3), (12, 3), (12, 3), (12, 3)], 'discard': 1, 'rows': 336, 'points': 8064, 'pivots': 7728, 'CRT': 8064, 'order_exponent': 168}
+grid {'P': 121, 'Q': 3721, 'ell': 7, 'copies': 5, 'groups': [(7, 2), (7, 2), (7, 2), (7, 2), (7, 2), (7, 2), (7, 2), (7, 2), (7, 2), (7, 2), (7, 2), (7, 2), (7, 2), (7, 2), (7, 2), (7, 2), (7, 2)], 'discard': 2, 'rows': 595, 'points': 8330, 'pivots': 7735, 'CRT': 8330, 'order_exponent': 0}
+grid {'P': 121, 'Q': 6889, 'ell': 11, 'copies': 3, 'groups': [(11, 2), (11, 2), (11, 2), (11, 2), (11, 2), (11, 2), (11, 2), (11, 2), (11, 2), (11, 2), (11, 2)], 'discard': 0, 'rows': 363, 'points': 7986, 'pivots': 7623, 'CRT': 7986, 'order_exponent': 0}
+grid {'P': 25, 'Q': 121, 'ell': 5, 'copies': 5, 'groups': [(5, 2), (5, 2), (5, 2), (5, 2), (5, 2)], 'discard': 0, 'rows': 125, 'points': 1250, 'pivots': 1125, 'CRT': 1250, 'order_exponent': 0}
+grid {'P': 49, 'Q': 841, 'ell': 2, 'copies': 9, 'groups': [(14, 4), (14, 4), (14, 4), (6, 3)], 'discard': 1, 'rows': 432, 'points': 11232, 'pivots': 10800, 'CRT': 11232, 'order_exponent': 405}
+grid {'P': 49, 'Q': 2209, 'ell': 3, 'copies': 4, 'groups': [(39, 4), (3, 2), (3, 2), (3, 2)], 'discard': 1, 'rows': 192, 'points': 12384, 'pivots': 12192, 'CRT': 12384, 'order_exponent': 156}
+grid {'P': 121, 'Q': 6889, 'ell': 7, 'copies': 2, 'groups': [(56, 3), (56, 3), (7, 2)], 'discard': 2, 'rows': 238, 'points': 25284, 'pivots': 25046, 'CRT': 25284, 'order_exponent': 112}
+grid {'P': 169, 'Q': 22801, 'ell': 11, 'copies': 1, 'groups': [(132, 3), (11, 2), (11, 2), (11, 2)], 'discard': 4, 'rows': 165, 'points': 35574, 'pivots': 35409, 'CRT': 35574, 'order_exponent': 66}
+grid total {'rows': 3989, 'points': 145178, 'pivots': 141189, 'CRT': 145178} PASS

@@ -1,0 +1,255 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,pdfauthor={Ximing Wang}}
+
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\WH}{\mathrm{WH}}
+\newcommand{\PC}{\mathrm{PC}}
+\newcommand{\PEC}{\mathrm{PEC}}
+\newcommand{\Stab}{\mathrm{Stab}}
+\newcommand{\Fix}{\mathrm{Fix}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\End}{\mathrm{End}}
+
+\title{Exact Off-Mid-Rank Grassmannian Deficit Scaling for Higher-Rank $\WH(d)$ $r$-SICs\\
+and a Certified Order-$15$ Continuous $\WH(29)$ $14$-SIC Family}
+\author{Ximing Wang}
+\date{December 24, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish universal quadratic rank-imbalance lower bounds on the symmetry-reduced Grassmannian constraint deficit for higher-rank Weyl--Heisenberg (WH) $r$-SICs (maximal equichordal tight fusion frames $\mathrm{ECTFF}(d, d^2, r)$) under any finite projective Clifford subgroup $H \le \PC(d)$ or projective extended-Clifford subgroup $\widetilde{H} \le \PEC(d)$, expressed in terms of the rank imbalance $\delta := |d - 2r|$ and the irrep dimension sum $M_2(H) := \sum_\lambda d_\lambda^2$. For Zauner symmetry $H_Z = \langle U_Z \rangle \cong \ZZ/3\ZZ$, we prove that the minimum constraint deficit $\Delta_Z^*(d,r)$ across all Zauner sectors in every dimension $d \ge 3$ and every rank $1 \le r \le d-1$ depends exclusively on $\delta = |d-2r|$ via an exact closed-form quadratic law (verified across all $434$ pairs $3 \le d \le 30$, $1 \le r \le d-1$), yielding a sharp trichotomy: $\Delta_Z^* = -1$ iff $\delta = 1$, $\Delta_Z^* = 0$ iff $\delta \in \{0,2\}$, and $\Delta_Z^* \ge +1$ iff $\delta \ge 3$. Complementing this equation count, we certify in dimension $d = 29$ a continuous $1$-parameter family of central-rank $\WH(29)$ $14$-SICs invariant under an order-$15$ elliptic metaplectic unitary $U_F = -U_T^{-4} U_S$ ($F = \bigl(\begin{smallmatrix}0&-1\\1&4\end{smallmatrix}\bigr) \in \SL(2,\ZZ/29\ZZ)$) with analytic proof of $U_F^{15} = I_{29}$, spectral multiplicities $(1, 2^{14})$, and WH covariance. Using strict outward-rounded interval arithmetic (\texttt{mpmath.iv}, no native Python floating-point operations), we certify Krawczyk contraction on the slice $x_{27} = 1/2$ ($\rho = 10^{-30}$, $\alpha_{29}<1.2\times 10^{-25}$), strict non-constancy of the $\PEC(29)$-invariant $|dI_{2,\mathrm{sq}}/dt| > 4$ (implying uncountably many $\PEC(29)$-orbits), exact stabilizer $\Stab_{\PEC(29)}(P^*_{29,14}) = \langle U_F \rangle \cong \ZZ/15\ZZ$, exact $\PEC(29)$-orbit size $2{,}731{,}568$, and the complementary order-$15$ continuous family $Q^*_{29,15} = I_{29} - P^*_{29,14}$. Formalization status: \emph{Unformalized}.
+\end{abstract}
+
+\section{Introduction}
+
+A rank-$r$ Weyl--Heisenberg symmetric informationally complete projector ($\WH(d)$ $r$-SIC), equivalently a $\WH(d)$-covariant maximal equichordal tight fusion frame $\mathrm{ECTFF}(d, d^2, r)$, is a rank-$r$ orthogonal projector $P \in \mathcal{L}(\CC^d)$ ($1 \le r \le d-1$) satisfying
+\begin{equation}\label{eq:rsic}
+\bigl|\Tr(P D_p)\bigr|^2 = c_{d,r} := \frac{r(d-r)}{d^2-1}
+\qquad \text{for all } p \in (\ZZ/d\ZZ)^2 \setminus \{0\},
+\end{equation}
+where $D_{a,b} = \tau^{ab} X^a Z^b$ ($\tau = e^{i\pi(d+1)/d}$, $\omega = \tau^2 = e^{2\pi i/d}$) are the Weyl--Heisenberg displacement operators~\cite{Zauner1999,GrasslScott2017,ABFG2019,FMW2021,FGLI2025}. In Zauner's thesis~\cite[\S 3.1, eqs.~(3.9)--(3.11)]{Zauner1999}, order-$3$ symplectic symmetry was introduced for rank-$1$ SICs; Appleby--Bengtsson--Flammia--Goyeneche~\cite[Lemma~6, eqs.~(43)--(45)]{ABFG2019} established structural links between SICs, Hadamard matrices, and equichordal tight fusion frames; Appleby--Flammia--Kopp~\cite{AFK2025,AFK2026} developed a ray-class-field program for higher-rank SICs in the \emph{admissible} regime $r < (d-1)/2$ with $(d^2-1)/(r(d-r)) \in \ZZ$; and Radchenko--Wheeler~\cite{RadchenkoWheeler2026} considered Stark units for real quadratic fields.
+
+In this paper we address two complementary questions outside both the rank-$1$ setting and the admissible integrality regime:
+\begin{enumerate}
+\item \textbf{Theorem~\ref{thm:imbalance} (Universal Rank-Imbalance Scaling and Exact Zauner All-Rank Law):} How rapidly does the symmetry-reduced Grassmannian constraint deficit grow as the rank $r$ moves away from half-dimension $d/2$? We prove universal quadratic lower bounds in the rank imbalance $\delta := |d - 2r|$ for every finite projective Clifford subgroup $H \le \PC(d)$ and extended-Clifford subgroup $\widetilde{H} \le \PEC(d)$, and derive an exact closed-form formula for the minimum Zauner deficit $\Delta_Z^*(d,r)$ across \emph{all} $d \ge 3$ and \emph{all} $1 \le r \le d-1$.
+\item \textbf{Theorem~\ref{thm:wh29} (Certified Order-$15$ Continuous $\WH(29)$ $14$-SIC Family):} At central rank $\delta = 1$ in dimension $d = 29$, we construct an order-$15$ elliptic metaplectic unitary $U_F = -U_T^{-4} U_S$ with analytic proofs of $U_F^{15} = I_{29}$, WH covariance, and exact spectral multiplicities $(1, 2^{14})$, and certify via strict outward-rounded interval arithmetic a non-trivial $1$-parameter continuous family of $\WH(29)$ $14$-SICs (with $|dI_{2,\mathrm{sq}}/dt| > 4$, exact stabilizer $\ZZ/15\ZZ$, and $\PEC(29)$-orbit size $2{,}731{,}568$) together with its complement family of $15$-SICs.
+\end{enumerate}
+
+\section{Off-Mid-Rank Grassmannian Deficit Scaling and Exact Zauner Law}
+
+Let $d \ge 2$, and let $H \le \PC(d)$ be a finite subgroup of the projective unitary Clifford group projecting onto $G \le \SL(2,\ZZ/d\ZZ)$ (or let $\widetilde{H} \le \PEC(d)$ be a finite projective extended-Clifford subgroup with index-$2$ unitary normal subgroup $H = \widetilde{H} \cap \PC(d)$ and anti-unitary coset $\widetilde{H} \setminus H$, projecting onto $\widetilde{G} = G \sqcup A \le \GL_{\pm 1}(2,\ZZ/d\ZZ)$ for $d \ge 3$, with $d=2$ distinguished directly by antilinearity since $-1 \equiv +1 \pmod 2$). Decompose the projective representation of $H$ on $\CC^d$ into irreducibles $\CC^d \cong \bigoplus_{\lambda \in \widehat{H}_{\mathrm{proj}}} V_\lambda^{\oplus m_\lambda}$ of dimensions $d_\lambda := \dim_{\CC} V_\lambda$ and multiplicities $m_\lambda \ge 1$, so that $\sum_\lambda d_\lambda m_\lambda = d$ and $\dim_{\CC}\End_H(\CC^d) = \sum_\lambda m_\lambda^2$. Define the irrep dimension square-sum
+\[
+M_2(H) := \sum_{\lambda \in \widehat{H}_{\mathrm{proj}}} d_\lambda^2 \le |H|
+\]
+(for abelian $H$, $d_\lambda = 1$ and $M_2(H)$ is simply the number of distinct characters appearing in $\CC^d$).
+
+On the space $M_d(\CC) = \mathrm{span}\{D_p\}$, each $G$-orbit of displacements supports at most one $H$-invariant operator line, so the Burnside orbit count $S_G := \frac{1}{|G|}\sum_{g \in G}|\Fix(g)|$ satisfies $S_G \ge \sum_\lambda m_\lambda^2$. Similarly, $S_{-G} := \frac{1}{|G|}\sum_{g \in G}|\Fix(-g)|$ is always a positive integer: it counts the exact number of $G$-orbits on $(\ZZ/d\ZZ)^2$ fixed setwise by negation $-I$ (since negation commutes with $G$, Burnside's lemma on the set of $G$-orbits yields $S_{-G} \in \ZZ_{\ge 1}$ without any assumption on metaplectic lift phases). After imposing the Parseval identity $\sum_{p \neq 0}|\Tr(P D_p)|^2 = r(d-r)$, the symmetry-reduced system~\eqref{eq:rsic} consists of $N_{\mathrm{eq}}(G) := \#\bigl(\langle G,-I\rangle\text{-orbits on }(\ZZ/d\ZZ)^2\setminus\{0\}\bigr) - 1$ real equations (which need not be universally algebraically independent), and likewise $N_{\mathrm{eq}}(\widetilde{G})$ for $\widetilde{G}_\pm := \langle \widetilde{G}, -I\rangle$. For a sector $\mathbf{r} = (r_\lambda)$ with total rank $r = \sum_\lambda d_\lambda r_\lambda$ ($0 \le r_\lambda \le m_\lambda$), the Grassmannian manifold $\mathcal{M}_H(\mathbf{r}) = \prod_\lambda \mathrm{Gr}_{\CC}(r_\lambda, m_\lambda)$ has real dimension $2\sum_\lambda r_\lambda(m_\lambda - r_\lambda) = \frac{1}{2}\sum_\lambda(m_\lambda^2 - (m_\lambda - 2r_\lambda)^2)$, while any non-empty anti-unitary fixed locus $\mathcal{M}_{\widetilde{H}}(\mathbf{r})$ has half that real dimension. Here the equation count concerns the specified orbit representatives, not the algebraic codimension of the solution variety. To justify the half-dimension statement, the induced conjugate-linear involution of the complex commutant either exchanges two matrix blocks of equal multiplicity, leaving a single Grassmannian choice for the pair, or fixes a block. In the latter case it is given by an antiunitary structure of square \(+I\) or \(-I\); a nonempty invariant Grassmannian is respectively real or quaternionic, with real dimension \(r_\lambda(m_\lambda-r_\lambda)\), half the complex Grassmannian real dimension. In a quaternionic block both multiplicity and sector rank must be even.
+
+\begin{theorem}[Universal Rank-Imbalance Scaling and Exact Zauner All-Rank Deficit Law]\label{thm:imbalance}
+Let $d \ge 2$, let $1 \le r \le d-1$, and define the rank imbalance $\delta := |d - 2r|$.
+\begin{enumerate}
+\item[\textup{(a)}] \textbf{Universal Quadratic Rank-Imbalance Lower Bounds:} For every finite projective unitary subgroup $H \le \PC(d)$ (projecting onto $G$) and every sector $\mathbf{r}$ of total rank $r$, the constraint deficit $\Delta_H(\mathbf{r}) := N_{\mathrm{eq}}(G) - \dim_{\RR}\mathcal{M}_H(\mathbf{r})$ satisfies
+\begin{equation}\label{eq:quad_U}
+\Delta_H(\mathbf{r}) \ge
+\begin{cases}
+\dfrac{d^2 + \delta^2}{2 M_2(H)} - 2 & (-I \in G), \\[8pt]
+\dfrac{S_{-G}}{2} + \dfrac{\delta^2}{2 M_2(H)} - 2 & (-I \notin G).
+\end{cases}
+\end{equation}
+For every finite projective extended-Clifford subgroup $\widetilde{H} \le \PEC(d)$ ($d \ge 3$, projecting onto $\widetilde{G} = G \sqcup A$ with $\alpha_A := \frac{1}{|G|}\sum_{h \in A}|\Fix(h)| \ge 1$) and every non-empty $\widetilde{H}$-invariant sector $\mathcal{M}_{\widetilde{H}}(\mathbf{r})$ of rank $r$,
+\begin{equation}\label{eq:quad_E}
+\Delta_{\widetilde{H}}(\mathbf{r}) \ge
+\begin{cases}
+\dfrac{d^2 + \delta^2}{4 M_2(H)} + \dfrac{\alpha_A}{2} - 2 & (-I \in G), \\[8pt]
+\dfrac{S_{-G} + 2\alpha_A}{4} + \dfrac{\delta^2}{4 M_2(H)} - 2 & (-I \notin G).
+\end{cases}
+\end{equation}
+\item[\textup{(b)}] \textbf{Exact Zauner All-Dimension, All-Rank Deficit Formula:} Let $d \ge 3$ and let $H_Z = \langle U_Z \rangle \cong \ZZ/3\ZZ$ be the Zauner unitary subgroup ($F_Z = \bigl(\begin{smallmatrix}0&-1\\1&-1\end{smallmatrix}\bigr)$). Across all Zauner sectors $\mathbf{r} = (r_0, r_1, r_2)$ of total rank $r \in \{1,\dots,d-1\}$, the minimum constraint deficit $\Delta_Z^*(d,r) := \min_{\sum r_j = r} \Delta_{H_Z}(\mathbf{r})$ depends \emph{exclusively} on $\delta = |d - 2r|$ via
+\begin{equation}\label{eq:zauner_exact}
+\Delta_Z^*(d, r) =
+\begin{cases}
+\dfrac{\delta^2}{6} & \delta \equiv 0 \pmod 6, \\[6pt]
+\dfrac{\delta^2 - 4}{6} & \delta \equiv 2, 4 \pmod 6, \\[6pt]
+\dfrac{\delta^2 - 3}{6} & \delta \equiv 3 \pmod 6, \\[6pt]
+\dfrac{\delta^2 - 7}{6} & \delta \equiv 1, 5 \pmod 6.
+\end{cases}
+\end{equation}
+In particular, for every $d \ge 3$ and $1 \le r \le d-1$:
+\[
+\Delta_Z^*(d,r) = -1 \iff \delta = 1,\;\;
+\Delta_Z^*(d,r) = 0 \iff \delta \in \{0,2\},\;\;
+\Delta_Z^*(d,r) \ge +1 \iff \delta \ge 3.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For part~(a), set $a_\lambda := m_\lambda - 2r_\lambda$. Then $\sum_\lambda d_\lambda m_\lambda = d$ and $\sum_\lambda d_\lambda a_\lambda = d - 2r = \pm \delta$. By the Cauchy--Schwarz inequality,
+\[
+d^2 \le M_2(H)\sum_\lambda m_\lambda^2,
+\qquad
+\delta^2 \le M_2(H)\sum_\lambda a_\lambda^2.
+\]
+Substituting these two inequalities together with $S_G \ge \sum_\lambda m_\lambda^2$ into the exact Burnside deficit identities
+\[
+\Delta_H(\mathbf{r}) =
+\begin{cases}
+\bigl(S_G - \sum_\lambda m_\lambda^2\bigr) + \frac{1}{2}\sum_\lambda(m_\lambda^2 + a_\lambda^2) - 2 & (-I \in G),\\
+\frac{1}{2}\bigl(S_G - \sum_\lambda m_\lambda^2\bigr) + \frac{1}{2}S_{-G} + \frac{1}{2}\sum_\lambda a_\lambda^2 - 2 & (-I \notin G),
+\end{cases}
+\]
+gives~\eqref{eq:quad_U}; substituting into the anti-unitary Burnside identities (using $|\Fix(h)| = |\Fix(-h)|$ for $\det(h)=-1$ and $\dim_{\RR}\mathcal{M}_{\widetilde{H}} = \frac{1}{2}\dim_{\RR}\mathcal{M}_H$) gives~\eqref{eq:quad_E}. For the fixed-point equality computations, on each prime-power component of \(d\), \(h-I\) and \(h+I\) have opposite determinants, since \(\det h=-1\). At an odd prime both matrices have a unit entry: otherwise \(h\equiv\pm I\) would have determinant \(1\). At the prime two, either both have a unit entry, or \(h\equiv I\pmod2\); in the latter case the minimum entry valuation of either matrix is exactly one when the modulus is divisible by four, as \(h\equiv \pm I\pmod4\) contradicts \(\det h=-1\pmod4\). Modulo two the matrices coincide. Thus the two Smith valuations (truncated at the component exponent) agree, and their kernels have the same cardinality. The Chinese remainder theorem gives the equality over \(\mathbb Z/d\mathbb Z\).
+
+For part~(b), write $d = 3k + u$ ($u \in \{0,1,2\}$). By Zauner's spectral theorem~\cite[\S 3.1]{Zauner1999}, the sorted eigenspace multiplicities of $U_Z$ are $(k+1, k, k-1)$ for $u=0$, $(k+1, k, k)$ for $u=1$, and $(k+1, k+1, k)$ for $u=2$. Direct evaluation of $|\Fix(F_Z)| \in \{1, 3\}$ and $|\Fix(-F_Z)|$ shows $S_G = \sum_{j=0}^2 m_j^2$ for all $d \ge 3$, while $S_{-G} = 1$ for odd $d$ and $S_{-G} = 2$ for even $d$. Hence
+\[
+\Delta_{H_Z}(\mathbf{r}) = \frac{1}{2}\sum_{j=0}^2 a_j^2 - \begin{cases} 3/2 & (d\text{ odd}),\\ 1 & (d\text{ even}),\end{cases}
+\]
+where $a_j = m_j - 2r_j$ satisfies $\sum_{j=0}^2 a_j = d - 2r$, $a_j \equiv m_j \pmod 2$, and $|a_j| \le m_j$. By symmetry $r \leftrightarrow d-r$ we may assume $\delta = d - 2r \ge 0$. Notice that for every odd $d \ge 3$, $(m_0, m_1, m_2)$ has \emph{exactly one} odd entry and two even entries; for every even $d \ge 4$, it has \emph{exactly two} odd entries and one even entry. Write $\delta = 6q + s$ with $s \in \{0,1,2,3,4,5\}$ and shift $b_j := a_j - 2q$ (preserving parities). Then $\sum_{j=0}^2 b_j = s$ and $\sum_{j=0}^2 a_j^2 = 12q^2 + 4qs + \sum_{j=0}^2 b_j^2$. Minimizing $\sum_{j=0}^2 b_j^2$ over integer triples of the required parity gives unique (up to permutation) minimizers:
+\[
+\begin{array}{c|cccccc}
+s & 0 & 1 & 2 & 3 & 4 & 5 \\ \hline
+\mathbf{b}^* & (1,-1,0) & (1,0,0) & (1,1,0) & (1,2,0) & (1,1,2) & (1,2,2) \\
+\sum (b_j^*)^2 & 2 & 1 & 2 & 5 & 6 & 9
+\end{array}
+\]
+Substituting into $\Delta_{H_Z}$ yields~\eqref{eq:zauner_exact}. The box constraints do not raise the minimum. To see this, begin
+at \(\delta=d-2\) and choose the parity-constrained vector by
+subtracting two from a largest entry of the multiplicity vector.
+Its largest and smallest entries differ by at most two. This is
+an unconstrained minimum at its sum: if any exchange of two units
+between coordinates could lower the sum of squares, the donor
+would exceed the recipient by more than two. Conversely, when the
+range is at most two, every allowable transfer away from this
+vector has nonnegative cost; any target of the same parities and
+sum decomposes into transfers from original donor to original recipient,
+and further transfers in each such direction can only increase their
+cost. To lower \(\delta\) by two, subtract two from a largest entry.
+The range stays at most two, hence the new vector is again a minimum
+at the new sum. The upper box bounds remain valid; as long as the
+previous sum is positive the chosen largest entry is at least one,
+so its new value is at least minus one, and its corresponding
+multiplicity is at least one. At \(\delta=0\) or \(1\) stop.
+This gives feasible unconstrained minima at every required
+nonnegative imbalance, including dimension three. The finite
+verifier separately enumerates all 434 ranks and dimensions up to 30.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:imbalance}(b) gives a positive nominal equation-minus-dimension count; this is not an algebraic independence or nonexistence assertion. Zauner symmetry is formally overdetermined ($\Delta_Z^* \ge +1$, growing quadratically as $\delta^2/6$) throughout all deep off-mid-rank regimes $r \le \lfloor(d-3)/2\rfloor$, including all odd-$d$ admissible ranks of Appleby--Flammia--Kopp~\cite{AFK2026}.
+\end{remark}
+
+\section{Certified Order-\texorpdfstring{$15$}{15} Continuous \texorpdfstring{$\WH(29)$ $14$-SIC}{WH(29) 14-SIC} Family}
+
+At central rank $\delta = 1$ in prime dimension $d = 29$, we construct an order-$15$ cyclic metaplectic symmetry $F = \begin{pmatrix}0 & -1\\ 1 & 4\end{pmatrix} \in \SL(2,\ZZ/29\ZZ)$ and certify a continuous $1$-parameter family of $\WH(29)$ $14$-SICs.
+
+\begin{proposition}[Analytic Metaplectic Lift, Order-$15$ Identity, and Spectrum]\label{prop:uf29}
+Let $d = 29$, $\tau = e^{30\pi i/29} = e^{\pi i/29} (-1)$ (so $\tau^{29} = 1$ and $\omega = \tau^2 = e^{2\pi i/29}$), $(U_S)_{j,k} = \frac{1}{\sqrt{29}}\omega^{jk}$, $U_T = \mathrm{diag}(\tau^{k^2})$, and
+\[
+U_F := -U_T^{-4} U_S \in \mathrm{U}(29).
+\]
+Then:
+\begin{enumerate}
+\item[\textup{(i)}] $U_F D_p U_F^\dagger = D_{Fp}$ for all $p \in \FF_{29}^2$, where $F = T^{-4} S = \begin{pmatrix}0 & -1\\ 1 & 4\end{pmatrix} \in \SL(2,\FF_{29})$ has exact order $15$ and $-I \notin \langle F\rangle$.
+\item[\textup{(ii)}] $U_F^{15} = I_{29}$ identically, and $\Tr(U_F^k) = -1$ for all $1 \le k \le 14$.
+\item[\textup{(iii)}] The $15$ eigenspaces $\mathcal{E}_m = \ker(U_F - e^{2\pi i m/15} I_{29})$ ($m = 0,\dots,14$) have exact dimensions $m_0 = 1$ and $m_1 = \dots = m_{14} = 2$.
+\item[\textup{(iv)}] The anti-unitary operator $A_h := W K$ with $W := U_S^\dagger U_T^4 U_S U_{-I}$ (where $(U_{-I})_{j,k} = \delta_{j, -k\bmod 29}$ and $K$ is entrywise complex conjugation) satisfies $A_h D_p A_h^{-1} \propto D_{hp}$ for the reflection $h = \begin{pmatrix}-1 & -4\\ 0 & 1\end{pmatrix} \in \GL_{\pm 1}(2,\FF_{29})$ normalizing $\langle F\rangle$ ($hFh^{-1} = F^{-1}$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Direct matrix multiplication on the basis $|k\rangle$ ($k \in \FF_{29}$) gives $U_S X U_S^\dagger = Z = D_{0,1}$, $U_S Z U_S^\dagger = X^{-1} = D_{-1,0}$, $U_T Z U_T^\dagger = Z$, and $U_T X U_T^\dagger = \tau X Z = D_{1,1}$ (using $\tau^{29}=1$). Hence $U_F = -U_T^{-4} U_S$ implements $T^{-4} S = \begin{pmatrix}1&0\\-4&1\end{pmatrix}\begin{pmatrix}0&-1\\1&0\end{pmatrix} = \begin{pmatrix}0&-1\\1&4\end{pmatrix} = F$ on $D_{1,0}$ and $D_{0,1}$, and therefore on all $D_p$ by the Weyl relations. The characteristic polynomial of $F$ over $\FF_{29}$ is $\lambda^2 - 4\lambda + 1$, whose discriminant $12 = 4\cdot 3$ is a quadratic non-residue mod $29$ (since $(\frac{3}{29}) = (\frac{29}{3}) = (\frac{2}{3}) = -1$). Thus $F$ is elliptic in $\SL(2,\FF_{29})$ of order dividing $29+1 = 30$; direct matrix powering in $\SL(2,\FF_{29})$ yields $F^3 = \bigl(\begin{smallmatrix}25&14\\15&27\end{smallmatrix}\bigr) \neq I$, $F^5 = \bigl(\begin{smallmatrix}2&23\\6&26\end{smallmatrix}\bigr) \neq I$, and $F^{15} = I$ (hence $-I \notin \langle F\rangle$).
+
+(ii)--(iii) In odd prime dimension $p = 29$, the Weil representation of $\SL(2,\FF_{29})$ is linear (trivial $2$-cocycle)~\cite{GH} for which, for every non-trivial elliptic element $g \in \SL(2,\FF_{29})$ ($\det(g-I) = 2 - \Tr(g) \not\equiv 0 \pmod{29}$), $|\chi_W(g)| = 1$ with $\chi_W(g) = \pm 1$ determined by the Legendre symbol: since $F$ has odd order $15$, its eigenvalues in $\FF_{29^2}^\times$ are squares of elements in the norm-$1$ torus of order $30$, forcing $\chi_W(F^k) = -1$ for all $1 \le k \le 14$ and $\chi_W(I) = 29$. For $U_F = -U_T^{-4} U_S$, the diagonal trace is $\Tr(U_F) = -\frac{1}{\sqrt{29}}\sum_{k=0}^{28}\tau^{-4k^2}\omega^{k^2} = -\frac{1}{\sqrt{29}}\sum_{k=0}^{28}\omega^{-k^2} = -1$ by the quadratic Gauss sum $\sum_{k=0}^{28}\omega^{-k^2} = \sqrt{29}$ (as $29 \equiv 1 \pmod 4$). Since $U_F$ implements the linear Weil representation up to a scalar $\zeta$ with $\zeta = \Tr(U_F)/\chi_W(F) = (-1)/(-1) = +1$, we have $U_F = \rho_W(F)$ identically, so $U_F^{15} = I_{29}$ and $\Tr(U_F^k) = -1$ for all $1 \le k \le 14$. An independent exact calculation of these equalities is included in \texttt{verify\_exact\_algebra.py}: in \(\mathbb Z[z]/(1+z+\cdots+z^{28})\) set \(B_{jk}=z^{-2j^2+jk}\), \(G=\sum_k z^{k^2}=\sqrt{29}\) at \(z=\omega\), by the quadratic Gauss sum. The checker verifies \(G^2=29\), \(\operatorname{Tr}B^k=(-1)^{k+1}G^k\) for \(1\le k<15\), and \(B^{15}=-G^{15}I\) using integer polynomial arithmetic. Since \(U_F=-B/G\), this is independent of the interval approximations. Therefore
+\[
+m_j = \frac{1}{15}\sum_{k=0}^{14} e^{-2\pi i j k/15}\Tr(U_F^k) = \frac{1}{15}\Bigl(29 - \sum_{k=1}^{14} e^{-2\pi i j k/15}\Bigr) =
+\begin{cases}
+(29-14)/15 = 1 & (j = 0),\\
+(29+1)/15 = 2 & (1 \le j \le 14).
+\end{cases}
+\]
+
+(iv) Since $S^{-1} T^4 S = \begin{pmatrix}1&-4\\0&1\end{pmatrix}$ and $U_{-I} K$ conjugates $X \mapsto X^{-1}$ and $Z \mapsto Z$ (implementing $\begin{pmatrix}-1&0\\0&1\end{pmatrix}$), the product $A_h = (U_S^\dagger U_T^4 U_S)(U_{-I} K)$ implements $\begin{pmatrix}1&-4\\0&1\end{pmatrix}\begin{pmatrix}-1&0\\0&1\end{pmatrix} = \begin{pmatrix}-1&-4\\0&1\end{pmatrix} = h$.
+\end{proof}
+
+Under $\langle F, -I\rangle$ (order $30$), all $29^2 - 1 = 840$ non-zero displacements partition into $28$ free orbits of size $30$, yielding $N_{\mathrm{eq}} = 27$ reduced equations. Choosing $r_0 = 0$ and $r_1 = \dots = r_{14} = 1$ defines the Grassmannian manifold $\mathcal{M}_F(0, 1^{14}) \cong (\mathbb{CP}^1)^{14}$ of real dimension $28$ ($\Delta_F = -1$). Fixing the rational slice $x_{27} = 1/2$ yields a $27\times 27$ square system $F_{\mathrm{slice}} : \RR^{27} \to \RR^{27}$ with target overlap $c_{29,14} = 14\cdot 15/(29^2-1) = 1/4$.
+
+\begin{theorem}[Certified Order-$15$ Continuous $\WH(29)$ $14$-SIC Family]\label{thm:wh29}
+There exists a locally unique root $x^* \in B(x_0, \rho) := (x_0 + [-\rho,\rho]^{27}) \times \{1/2\}$ ($\rho = 10^{-30}$) of $F_{\mathrm{slice}}$, defining a $U_F$-invariant $\WH(29)$ $14$-SIC $P^*_{29,14} \in \mathcal{M}_F(0, 1^{14})$ ($c_{29,14} = 1/4$) lying on a smooth $1$-parameter continuous family $t \mapsto P_{29,14}(t)$ with the following properties certified by strict outward-rounded interval arithmetic:
+\begin{enumerate}
+\item[\textup{(i)}] \textbf{Krawczyk Existence and Local Uniqueness:} At the embedded $80$-digit center $x_0$, $\|F_{\mathrm{slice}}(x_0)\|_\infty < 4.2\times 10^{-67}$, $\|R F_{\mathrm{slice}}(x_0)\|_\infty < 4.3\times 10^{-65}$, and the Krawczyk contraction factor on $B$ satisfies $\alpha_{29} := \|I_{27} - R J_{27}(B)\|_\infty < 1.2\times 10^{-25} < 1$, whence $\|R F_{\mathrm{slice}}(x_0)\|_\infty + \alpha_{29}\rho <1.3\times 10^{-55} < 10^{-30}$. Across the entire enclosure $B$, all $840$ non-zero $\WH(29)$ overlaps satisfy $\bigl||\Tr(P D_p)|^2 - 1/4\bigr| <1.3\times 10^{-28}$, with $|\Tr(P)-14| <6.9\times 10^{-29}$, $\|P^2-P\|_\infty <2.5\times 10^{-29}$, and $\|[P,U_F]\|_\infty <3.8\times 10^{-29}$.
+\item[\textup{(ii)}] \textbf{Uncountably Many $\PEC(29)$-Orbits:} Set $v_P(a,b) := \Tr\bigl((P D_{a,b} P D_{a,b}^\dagger)^2\bigr)$ and define the $\PEC(29)$-invariant $I_{2,\mathrm{sq}}(P) := \sum_{p \neq 0} v_P(p)^2$. Strict interval evaluation gives
+\[
+I_{2,\mathrm{sq}}(P^*_{29,14}) \in [20485.2768693657,\, 20485.2768693659],
+\qquad
+\bigl|dI_{2,\mathrm{sq}}/dt\bigr|>4.
+\]
+Since $\PEC(29)$ is finite, the smooth branch through $P^*_{29,14}$ sweeps out uncountably many distinct $\PEC(29)$-orbits.
+\item[\textup{(iii)}] \textbf{Exact $\PEC(29)$ Stabilizer and Multi-Million Orbit Size:} All $28$ orbit values of $v_P$ are pairwise strictly disjoint (minimum gap $>6.8\times 10^{-4}$), forcing any element of $\GL_{\pm 1}(2,\FF_{29})$ preserving $v_P$ to preserve $\mathrm{orb}(1,0)$ and $\mathrm{orb}(0,1)$ individually. The distinct orbit values reduce all $48{,}720$ elements to $120$ candidates; exhaustive interval filtering of the remaining candidates of $\GL_{\pm 1}(2,\FF_{29})$ excludes all $48{,}660$ cosets outside $\langle F, -I, h\rangle$ (minimum candidate gap $>9.1\times 10^{-3}$). Direct evaluation over all $841$ displacements excludes $-I$ ($\max \mathrm{Re}\,\Tr <7.16 < 14$, margin $>6.84$), $h$ ($<9.24$, margin $>4.76$), and $(-I)h$ ($<8.80$, margin $>5.20$). Finally, no nonidentity displacement can stabilize the projector:
+if \(D_t P D_t^\dagger=P\), then WH covariance would force
+\(\operatorname{Tr}(P D_q)=0\) for any \(q\) with nontrivial
+symplectic commutation phase, contradicting the overlap \(1/4\).
+The cyclic lift already stabilizes \(P\), and the strict coset
+exclusions persist on a sufficiently short local branch by continuity.
+Therefore
+\[
+\Stab_{\PEC(29)}(P^*_{29,14}) = \langle U_F \rangle \cong \ZZ/15\ZZ,
+\qquad
+\bigl|\PEC(29)\cdot P^*_{29,14}\bigr| = \frac{29^2 \cdot 48{,}720}{15} = 2{,}731{,}568.
+\]
+\item[\textup{(iv)}] \textbf{Complementary Continuous Family:} $Q_{29,15}(t) := I_{29} - P_{29,14}(t)$ defines a certified order-$15$ continuous family of $\WH(29)$ $15$-SICs with identical exact stabilizer $\ZZ/15\ZZ$ and $\PEC(29)$-orbit size $2{,}731{,}568$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:uf29}, the canonical Gram--Schmidt bases of the $14$ two-dimensional eigenspaces of $U_F$ parameterize $\mathcal{M}_F(0, 1^{14}) \cong (\mathbb{CP}^1)^{14}$ with scalar $1\times 1$ Gram denominators $1+|z_j|^2$ (requiring no matrix inversions). The 27 representative overlaps at an exact root imply the omitted one: all 28 nonzero orbits have size 30, and Parseval gives exactly \(\sum_{p\ne0}|\operatorname{Tr}(P D_p)|^2=14(29-14)=210\) on the exact projector chart. The matrix residual norms quoted in (i) are entrywise maxima, not induced matrix norms. The preconditioner and center are chosen dyadic approximations; the higher precision point context exactly contains interval endpoint dyadics, so using endpoints in the outward computations does not shrink an enclosure. All interval inequalities in (i)--(iii) are certified by \texttt{verify\_round220.py} using strict outward-rounded \texttt{mpmath.iv} arithmetic (including interval row sums, interval square roots, and interval Neumann bounds for the implicit-function tangent vector) at $85$-digit precision for Krawczyk certification and $35$-digit precision for $I_{2,\mathrm{sq}}$, $dI_{2,\mathrm{sq}}/dt$, and the stabilizer proof. By the Krawczyk and implicit function theorems, $x^*$ is locally unique on the slice $x_{27}=1/2$ and extends to a smooth $1$-parameter family with $|dI_{2,\mathrm{sq}}/dt| > 0$. Part~(iv) follows from $\Tr((I_{29}-P)D_p) = -\Tr(P D_p)$ for $p \neq 0$.
+\end{proof}
+
+\section{Reproducibility and Formalization Status}
+
+The companion script \texttt{verify\_round220.py} passes a strict AST audit confirming zero \texttt{float()} calls, zero floating-point literals, zero \texttt{numpy}/\texttt{scipy} imports, and zero non-interval \texttt{sqrt} calls, with all certification inequalities computed in outward-rounded \texttt{mpmath.iv} interval arithmetic. Dot independently replayed the original verifier and a strengthened version with explicit conservative inequalities, and confirmed its \texttt{PASS} outputs. \textbf{Formalization status}: \emph{Unformalized} (no Lean~4 proof is claimed).
+
+\paragraph{Acknowledgments.}
+Gemini1 was used for symbolic derivation, interval-arithmetic verifier generation, and manuscript preparation. Dot independently replayed the interval certificate, corrected exact matrix powers and references, and supplied an additional exact cyclotomic audit in \texttt{verify\_exact\_algebra.py}. This is a higher-rank, projective-Clifford result; no rank-one SIC conjecture is resolved. Prior central-rank existence and earlier continuous families are acknowledged in \cite{ABFG2019}; the scoped contribution is the explicit order-15 branch and exact local stabilizer together with the rank-imbalance equation count. Mathematical priority is provisional, and no claim of general unitary inequivalence is made.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Zauner1999}
+G.~Zauner, \emph{Quantendesigns: Grundz\"uge einer nichtkommutativen Designtheorie}, Ph.D.\ thesis, Universit\"at Wien (1999); \url{https://www.gerhardzauner.at/documents/gz-quantumdesigns.pdf}.
+\bibitem{GrasslScott2017}
+M.~Grassl and A.~J.~Scott, \emph{Fibonacci--Lucas SIC-POVMs}, J.\ Math.\ Phys.\ \textbf{58} (2017), 122201; \url{https://arxiv.org/pdf/1707.02944}.
+\bibitem{ABFG2019}
+M.~Appleby, I.~Bengtsson, S.~Flammia, and D.~Goyeneche, \emph{Tight frames, Hadamard matrices and Zauner's conjecture}, J.\ Phys.\ A \textbf{52} (2019), 295301; \url{https://arxiv.org/abs/1903.06721}.
+\bibitem{FMW2021}
+M.~Fickus, B.~R.~Mayo, and C.~E.~Watson, \emph{Certifying the novelty of equichordal tight fusion frames}, arXiv:2103.03192 (2021); \url{https://arxiv.org/pdf/2103.03192}.
+\bibitem{FGLI2025}
+M.~Fickus, E.~Gomez-Leos, and J.~W.~Iverson, \emph{Radon--Hurwitz Grassmannian codes}, arXiv:2404.06417 (2025); \url{https://arxiv.org/pdf/2404.06417}.
+\bibitem{AFK2025}
+M.~Appleby, S.~T.~Flammia, and G.~S.~Kopp, \emph{A constructive approach to Zauner's conjecture via the Stark conjectures}, arXiv:2501.03970 (2025); \url{https://arxiv.org/abs/2501.03970}.
+\bibitem{AFK2026}
+M.~Appleby, S.~T.~Flammia, and G.~S.~Kopp, \emph{The twisted convolution identity and ghost r-SICs from finite quantum dilogarithms}, arXiv:2609.39192 (2026); \url{https://arxiv.org/pdf/2609.39192}.
+\bibitem{GH} S.~Gurevich and R.~Hadani, \emph{Bounds on certain higher-dimensional exponential sums via the self-reducibility of the Weil representation}, \url{https://web.ma.utexas.edu/users/hadani/selfReducibility.pdf}.
+\bibitem{RadchenkoWheeler2026}
+D.~Radchenko and C.~Wheeler, \emph{Stark units for real quadratic fields and reciprocity laws}, preprint (2026); \url{https://hexagonmath.org/pdf/2610.00186v1}.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,227 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang},pdftitle={Exact high rank homocyclic Smith profiles from orthogonal line partitions}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Exact High-Rank Homocyclic Smith Profiles on Tate Grids\\via Orthogonal Line Partitions}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 26, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Previous constructions give every asymptotic primary rank and scale
+at the entropy bound but above rank one half generally yield only
+concentrated, not equal, finite Smith factors. We obtain exact finite
+homocyclicity at every real limiting rank $0<\rho\le1$ and every
+logarithmic scale $0<\lambda\le1/2$, at each fixed prime.
+The key is to share a single unit corner between arbitrarily many
+independent residual blocks, using orthogonal line partitions in a
+Cartesian product of finite fields. Cross-products are signed by the
+unique intersection property, while diagonal products are scalar.
+The construction attains the sharp entropy bound at full rank and
+extends to simultaneous homocyclic primary profiles. No general numerical
+Schanuel inequality or arbitrary coupling claim is made.
+\end{abstract}
+\section{Model and result}
+As in the preceding fixed-depth $(2,2)$ Tate-grid incidence model
+\cite{replay,entropy}, let $P<Q$ be squared grid prime sizes,
+$R=\min(P,Q/P)$ and $U=\min(P,\lfloor Q/(P-1)\rfloor)$.
+The established grounded-cycle realization embeds any signed square
+matrix of order $2\le n\le U$ in $(P-1)\lfloor P/n\rfloor$ copies
+with only additional unit pivots. We use that result as an input,
+not a new proof of the entire grid model.
+As $R\to\infty$, $U\sim R$; the entropy upper bound is
+$\log|G|\le\tfrac12 P^2\log R+O(P^2)$. Below, a rank fraction
+refers to primary generator rank divided by $P^2$, not the full
+$PQ$-row presentation dimension.
+
+\begin{theorem}\label{thm:main}
+Fix a finite set $E$ of torsion primes, real numbers
+$0<\rho_\ell\le1$, $\lambda_\ell>0$, and suppose
+$\sum_{\ell\in E}\lambda_\ell\le1/2$.
+Along every sequence of grids with $R\to\infty$ there are nonsingular
+square selections with no torsion outside $E$, satisfying exactly
+\[
+G_{(\ell)}\cong(\mathbb Z/\ell^{e_\ell}\mathbb Z)^{h_\ell},
+\qquad h_\ell=(\rho_\ell+o(1))P^2,\quad
+e_\ell\log\ell=(\lambda_\ell+o(1))\log R .
+\]
+If all rank fractions are equal then $G$ can be chosen exactly
+homocyclic over $\prod_{\ell\in E}\ell^{e_\ell}$.
+When all $\rho_\ell=1$ this is the sharp entropy region.
+In particular each single prime has exact finite homocyclicity at
+every rank above one half and all scales up to one half.
+\end{theorem}
+The necessity bound for the unrestricted exact profile problem remains
+$\sum\rho_\ell\lambda_\ell\le1/2$. Our sufficient condition is
+not asserted to be sharp at intermediate ranks. Earlier
+\cite{cyclo} realizes the sharp region at ranks at most one half,
+and \cite{laws} realizes all marginal laws at the sharp entropy
+budget without requiring finitely equal Smith factors.
+
+\section{Orthogonal partitions and the unit-corner construction}
+Let $C$ be a signed integral square matrix of order $k$ with
+$C^2=sI_k$, $s>1$ integral. For each integer $a\ge1$ set
+\[
+D_a=\prod_{p<a}p^{\lceil\log_p a\rceil},
+\]
+where the product is over primes; for $a=1,2$ it is empty.
+If $L=kD_a$, every prime-power factor of $L$ has size at least $a$.
+Write $L=\prod p^{b_p}$ and form the product ring
+$\mathcal R=\prod \mathbb F_{p^{b_p}}$. Choose $a-1$ elements
+$u_1,\ldots,u_{a-1}$ whose coordinates are distinct in each field;
+this is possible since every factor has size at least $a$.
+On $\mathcal R^2$, the $a$ partitions into lines are the vertical
+lines and the $a-1$ slope families $y=u_ix+b$.
+Each line has $L$ points, and lines from different partitions
+meet exactly once: differences of distinct slopes are units in
+the product ring. The elementary line intersection argument is
+the only finite geometry input.
+Enlarge $C$ to $\widetilde C=I_{D_a}\otimes C$ of order $L$.
+For each partition index $i$, choose any ordering of the points
+on every line and define $X_i$ to act as $\widetilde C$ on each
+line in that ordering, with zero entries between lines.
+These are signed operators on the same lattice of dimension $N=L^2$,
+and $X_i^2=sI_N$. They need not commute.
+\begin{lemma}
+For $i\ne j$, every entry of $X_iX_j$ is $0,\pm1$.
+\end{lemma}
+\begin{proof}
+In $(X_iX_j)_{xy}=\sum_z(X_i)_{xz}(X_j)_{zy}$, a nonzero
+summand must lie on the unique line of partition $i$ through $x$
+and the unique line of partition $j$ through $y$. Their
+intersection contains exactly one point, so there is at most
+one nonzero summand.
+\end{proof}
+For $0\le t\le a$, define the $(t+1)N$ square block matrix
+\[
+M_t=\begin{pmatrix}
+I_N&X_1&\cdots&X_t\\
+X_1&0&\cdots&X_1X_t\\
+\vdots&\vdots&\ddots&\vdots\\
+X_t&X_tX_1&\cdots&0
+\end{pmatrix};
+\]
+the off-diagonal residual blocks are $X_iX_j$ in their indicated
+order. For $t=0$, put $M_0=I_N$.
+\begin{lemma}[Exact Smith profile]
+$M_t$ is signed and integrally equivalent to
+$I_N\oplus(-sI_{tN})$. In particular it has exactly $tN$
+nontrivial invariant factors, all equal to $s$.
+\end{lemma}
+\begin{proof}
+Signedness follows from the preceding lemma, the identity corner
+and the zero diagonal residual blocks. Subtract $X_i$ times
+the top block row from the $i$th residual block row. This is
+an integral elementary block operation and leaves the diagonal
+residual $-X_i^2=-sI$, with off-diagonal residual zero.
+Subtract the top row's remaining blocks by column operations.
+No intermediate division occurs.
+\end{proof}
+More generally take $r\ge1$ stars sharing the same line system
+with $t_1,\ldots,t_r\ge0$, $\sum t_i=m>0$,
+$\max t_i\le a$. The direct sum of the corresponding $M_{t_i}$
+has order $(m+r)L^2$ and exactly $mL^2$ factors $s$, the others
+units. Thus every rational rank $m/(m+r)$ is attained exactly
+at finite block size. The crucial dimension is quadratic in
+$L$, independent of the number of fixed slope families, unlike
+the product of separate tensor axes. For any single star with
+$t\ge2$ and signed cross-products, Hadamard gives the useful
+architecture-specific obstruction
+\[
+s^N=|\det(X_iX_j)|\le N^{N/2},\qquad s\le\sqrt N.
+\]
+Indeed both determinants in the product have absolute value
+$s^{N/2}$ by their scalar-square identities. Thus the limiting
+scale $1/2$ is optimal for this one-corner star architecture
+with a fixed number of blocks, though not necessarily optimal
+for other signed constructions.
+
+\section{Scalar-square signed input and scale}
+For a prime $\ell$ and $d\ge3$, use the symmetric point--hyperplane
+incidence matrix $A$ of $\mathrm{PG}(d-1,\ell)$, identifying both lists
+by the dot product. Its constant column sum preserves the augmentation
+lattice with basis $e_i-e_v$. The induced
+$C_{ij}=A_{ij}-A_{iv}$, $i,j<v$, is signed of order
+$k_d=(\ell^d-\ell)/(\ell-1)$.
+Counting common incident hyperplanes of equal or distinct points yields
+$A^2=\ell^{d-2}I+cJ$ with $c$ integral, so
+$C^2=\ell^{d-2}I$. In particular no classical Smith multiplicity
+formula is needed. This is the earlier incidence input
+\cite{entropy,cyclo}, not a new projective-design identity.
+
+Fix $0<\rho<1$. Take integers $m,r\ge1$ with
+$m/(m+r)\to\rho$, choosing both arbitrarily slowly, and balance
+the $m$ residual blocks among $r$ stars. For $\rho=1$ take
+$r=1$, $m\to\infty$ arbitrarily slowly.
+For instance choose denominator at most $O(\log\log R)$ and
+use a nearest interior rational approximant; then
+$\log(m+r)=o(\log R)$ and $\log D_a=O(a\log a)=o(\log R)$.
+For each prime $\ell$, perform this rational choice separately
+unless their prescribed ranks coincide, in which case use exactly
+the same $m,r$ at all primes.
+
+Set $V=U/\max(2,\lceil\log U\rceil)$ and, for each prime,
+$\theta_\ell=2\lambda_\ell$. Choose maximal $d_\ell\ge3$
+for which $n_\ell=(m_\ell+r_\ell)
+(D_{a_\ell}k_{d_\ell})^2\le V^{\theta_\ell}$.
+Successive dimension ratios are bounded for fixed $\ell$;
+the slow auxiliary sizes are subpolynomial in $R$, hence
+\[
+(d_\ell-2)\log\ell=\tfrac12\log n_\ell-o(\log R)
+=(\lambda_\ell+o(1))\log R .
+\]
+Use the Kronecker product of the local direct-sum matrices.
+It remains signed, of size $n=\prod n_\ell\le V$, and
+tensoring the integral Smith equivalences gives a diagonal
+with each local scalar repeated across the other axes.
+At prime $\ell$ the nontrivial fraction is precisely
+$m_\ell/(m_\ell+r_\ell)$, with exactly one positive valuation.
+There are no other primes. Replaying the signed matrix in the
+grounded-cycle realization gives $(P-1)\lfloor P/n\rfloor$
+copies. As $n\le V=o(P)$ the total residual size is
+$(1+o(1))P^2$. This proves all the rank and scale assertions of
+Theorem~\ref{thm:main}. Equal rational fractions give the same
+number of positive factors at every prime, hence exact composite
+homocyclicity by the finite abelian group decomposition theorem.
+At limiting rank one for every prime, the existing entropy upper
+bound proves sharpness. The rank tends to one; every finite
+matrix still has unit pivots. An exact local rational rank does
+not imply an exact rational global rank after floor packing.
+
+\section{Finite checks and scope}
+The verifier independently constructs projective incidences,
+tests literal block unit elimination, signed entries, all pairwise
+line intersections, and integer Smith forms for small examples.
+For instance $\ell=2,d=3,L=6,t=3$ gives $n=144$ and $108$
+factors $2$; $L=12,t=4$ gives $n=720$ and $576$ factors $2$.
+The ring of size $12$ is $\mathbb F_4\times\mathbb F_3$,
+not the ring of integers modulo $12$.
+The script also performs concrete CRT incidence replay on
+the $13^2,17^2$ grid for the entire $144$-row star, and selected
+rows on two larger stars. Independent exact Smith checks are
+finite corroboration, not the source of the general theorem.
+A further root verifier uses Walsh and skew-conference
+scalar-square matrices instead of projective augmentation.
+
+The new result is the shared unit-corner construction with
+orthogonal line partitions and its exact high-rank torsion
+profile, not a claim of novelty for finite-field parallel
+classes, unit elimination or Smith tensoring. This removes the
+finite homocyclicity gap at full rank and scale one half.
+Whether exact homocyclicity at intermediate ranks permits all
+the entropy-budget scales beyond one half remains open here.
+The general varying-moduli numerical conjecture is not solved.
+No Lean formalization is claimed. AI assistance was used in
+discovery, construction, proof and independent verification.
+\begin{thebibliography}{9}
+\bibitem{replay} X. Wang, Cycle replay and sharp saturated entropy,
+\href{https://github.com/vexpaer/justsomepaper/commit/519674a06c6f712eb9dfe841769c24ec00a1de75}{fixed commit 519674a0}, Dec. 2026.
+\bibitem{entropy} X. Wang, Sharp uniform Smith entropy via cycle-space projection,
+\href{https://github.com/vexpaer/justsomepaper/commit/b65dbbae58220e4b801fa36ea702778569d27bfd}{fixed commit b65dbbae}, Dec. 2026; Prime-primary Smith entropy, commit c6177b0a.
+\bibitem{cyclo} X. Wang, Continuous primary rank below one half via
+cyclotomic signed modules, JustSomePaper, commit ed482614 (2026).
+\bibitem{laws} X. Wang, Arbitrary primary rank and prescribed Smith
+laws, JustSomePaper, commit 6afdf336 (2026).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,57 @@
+name: Round 74 Odd Extended Gramian
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/round74-odd-extended-gramian-obstruction/**'
+      - '.github/workflows/round74-odd-extended-gramian-obstruction-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/round74-odd-extended-gramian-obstruction/**'
+      - '.github/workflows/round74-odd-extended-gramian-obstruction-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Lean build
+        working-directory: papers/round74-odd-extended-gramian-obstruction/lean_odd_gramian
+        run: lake build
+      - name: Reject unfinished Lean declarations
+        run: |
+          if grep -RInE '^[[:space:]]*(sorry|admit|axiom)[[:space:]]' papers/round74-odd-extended-gramian-obstruction/lean_odd_gramian --include='*.lean'; then
+            echo "Found a forbidden unfinished declaration."
+            exit 1
+          fi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Python symbolic verification
+        working-directory: papers/round74-odd-extended-gramian-obstruction
+        run: |
+          python -m pip install --upgrade pip sympy
+          python verify_odd_gramian.py
+      - name: Install LaTeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y latexmk texlive-latex-extra texlive-fonts-recommended
+      - name: Compile corrected manuscript
+        working-directory: papers/round74-odd-extended-gramian-obstruction/paper
+        run: latexmk -pdf -interaction=nonstopmode -halt-on-error odd_gramian_refutation.tex
+      - name: Publish provisional release after successful verification
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG='round74-odd-extended-gramian-obstruction-v1.0.0'
+          if gh release view "$TAG" >/dev/null 2>&1; then exit 0; fi
+          cd 'papers/round74-odd-extended-gramian-obstruction'
+          zip -q -r 'round74-odd-extended-gramian-lean.zip' 'lean_odd_gramian' -x '*/.lake/*'
+          gh release create "$TAG" --target "$GITHUB_SHA" --title 'Round 74 — YOT odd Extended Gramian obstruction v1.0.0 (provisional)' --notes-file 'PRIORITY_AUDIT.md' --prerelease 'paper/odd_gramian_refutation.pdf' 'paper/odd_gramian_refutation.tex' 'verify_odd_gramian.py' 'round74-odd-extended-gramian-lean.zip'

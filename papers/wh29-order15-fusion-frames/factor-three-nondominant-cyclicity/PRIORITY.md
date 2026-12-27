@@ -1,0 +1,3 @@
+# Scope and priority
+
+Appleby (JMP 46, 052107, 2005) supplies the affine Clifford description, Dickson supplies the finite projective linear group classification. The CRT purity method and previous scoped SIC work in this repository are antecedents. This supplement adds the interval Q<A≤3Q under the explicit factor-three hypotheses by combining support Parseval and a quadratic Gauss sum cosine majorant; it makes no blanket historical first-priority claim. R283's general order-nine argument is withheld because maximum joint character multiplicities of diagonal tensor representations need not multiply. AI-assisted Gemini1 R282 and independent Dot reconstruction; mathematics not Lean verified.

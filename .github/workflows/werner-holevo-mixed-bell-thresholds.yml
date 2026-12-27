@@ -1,0 +1,50 @@
+name: Werner-Holevo exact Bell thresholds
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/werner-holevo-three-copy-all-dimensions/mixed-bell-thresholds/**'
+      - '.github/workflows/werner-holevo-mixed-bell-thresholds.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify the sharp PPT/SEP gap certificates
+        working-directory: papers/werner-holevo-three-copy-all-dimensions/mixed-bell-thresholds
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS
+          python3 verify.py
+          mkdir release
+          cp werner-bell-thresholds.pdf release/
+          zip -q release/werner-holevo-three-copy-all-dimensions-v1.33.0-source.zip SHA256SUMS README.md PRIORITY.md werner-bell-thresholds.pdf werner-bell-thresholds.tex verify.py replay.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wh-bell-thresholds
+          if-no-files-found: error
+          path: papers/werner-holevo-three-copy-all-dimensions/mixed-bell-thresholds/release/*
+  release:
+    if: github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: wh-bell-thresholds
+      - name: Publish verified supplement
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=werner-holevo-three-copy-all-dimensions-v1.33.0
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 0; fi
+          gh release create "$tag" werner-bell-thresholds.pdf "$tag-source.zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Werner-Holevo tensor norms v1.33.0: exact heterogeneous Bell thresholds" --notes "Exact Bell-rank thresholds for arbitrary heterogeneous Werner products, an exact PPT phase below saturation for antisymmetric factors, and the sharp 27/25 PPT-to-separable ratio for six non-all-qubit factors. Analytic proofs with rational replay; no new Lean claim."

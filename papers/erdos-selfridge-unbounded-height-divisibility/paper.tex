@@ -1,0 +1,106 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Unbounded-height small-prime divisibility constraints for odd distinct coverings}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 2026}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={Unbounded-height small-prime divisibility constraints for odd distinct coverings}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $Q$ be the least common multiple of the moduli of a hypothetical odd distinct covering system. We prove that $27\mid Q$ whenever $Q$ has at most twelve distinct prime divisors, and that $25\mid Q$ whenever it has at most eleven. In particular $675\mid Q$ in the latter range. No bound on $Q$ or on the remaining prime-power exponents is assumed. The finite-height distortion comparison of Fang is evaluated exactly at infinite height using the first moment and a finite correction to a linear function. The certificate consists of explicit rational caps and a finite recurrence.
+\end{abstract}
+\section{Introduction}
+A distinct odd covering system is a finite collection of residue classes modulo pairwise distinct odd integers greater than one that covers $\mathbb Z$. Its nonexistence is Erd\H{o}s--Selfridge's conjecture (Erd\H{o}s Problem 7). Dai, Li, Li and Yi \cite[Theorem 1.1]{DLLY} prove $45\mid Q$. Fang \cite{Fang}, building on their convex comparison and earlier distortion methods, proves a numerical lower bound $Q>10^{15}$, with additional divisibility constraints in that bounded range. Schroeder \cite{Schroeder} excludes support on fewer than nine distinct primes. Eriksson \cite{Eriksson} has obtained the unbounded alternative $315\mid Q$, or a stronger divisibility constraint when $7\nmid Q$. The result below has a different scope: a bound on the number, not the magnitudes or heights, of primes.
+\begin{theorem}
+For every distinct odd cover with period $Q$ and $r=\omega(Q)$,
+\[
+\begin{array}{ll}
+r\le12&\Longrightarrow v_3(Q)\ge3,\\
+r\le11&\Longrightarrow v_5(Q)\ge2.
+\end{array}
+\]
+Consequently $675\mid Q$ when $r\le11$.
+\end{theorem}
+These conditions do not rule out all odd covers, and no new lower bound on $r$ alone or on the numerical size of $Q$ is asserted.
+\section{A comparison evaluated without a height cutoff}
+Write the prime-power coordinates of the period as $p_i^{a_i}$ with increasing $p_i$. Stage $i$ consists of all residue classes whose modulus has largest prime $p_i$. Use rational caps $1\le c_i\le p_i$. On a fibre of coordinate $i$ after earlier coordinates have been fixed, write $\alpha_i$ for the uniform proportion covered at the current stage. A probability density bounded by $c_i$ can put mass
+\[
+f_i(\alpha_i)=(1-c_i+c_i\alpha_i)_+
+\]
+on the covered portion: distribute uniformly on the uncovered portion if its measure is at least $1/c_i$, and otherwise saturate that portion at density $c_i$ and fill the remaining mass on the covered portion. Each subsequent conditional measure leaves preceding marginals unchanged. Therefore the mass of the union of all classes is bounded by the sum of the stage losses.
+
+For completeness, the following is the scalar convex comparison of \cite[Section 2, Eq.~(1)]{Fang}. Given indicators $Z_1,\dots,Z_k$ of events of probabilities at most $\lambda_j$, sort the bounds in decreasing order. For nonnegative coefficients and increasing convex $f$, telescoping the increments of $f$ as the indicators are added bounds each increment by its value when all the earlier indicators are present, times $\lambda_j$. The nested indicators $1_{V\le\lambda_j}$ for one uniform $V$ attain that telescoping bound. At each prime-power coordinate, conditional mass of a depth-$e$ residue cylinder is at most $c_i/p_i^e$. Apply the comparison backwards through the earlier coordinates for a given stage, holding all other factors fixed; each coefficient is nonnegative. Distinctness of moduli allows at most one summand for each exponent vector. Filling in all such vectors yields a bound on the expected stage loss by $\mathbb E f_i(\sigma_i U_i)$, where
+\[
+\sigma_i=\sum_{e=1}^{a_i}p_i^{-e},\quad U_i=\prod_{j<i}(1+T_j),\quad
+\mathbb P(T_j\ge e)=c_jp_j^{-e}\quad (1\le e\le a_j),
+\]
+with independent $T_j$ and zero tails beyond the respective heights. The empty product is one. Hence a sufficient condition for noncoverage is
+\begin{equation}\label{loss}
+ L=\sum_i\mathbb E f_i(\sigma_i U_i)<1.
+\end{equation}
+By coupling the tails with common uniforms, $L$ for fixed admissible caps is nondecreasing as any prime decreases or height increases. We can thus use an infinite height $a_i=\infty$ in the comparison, with $\sigma_i=1/(p_i-1)$. The sum in \eqref{loss} remains finite since every factor has finite first moment. This infinite-height substitution is a bound on every finite profile, not a claim about an infinite covering system.
+
+\begin{lemma}
+Let all heights be finite positive integers or infinity. Set $B=\max_i\lceil1/\sigma_i\rceil$. Then all stage losses in \eqref{loss} can be evaluated exactly using a mean and the distribution of $U_i$ on the integers $1,\dots,B-1$.
+\end{lemma}
+\begin{proof}
+Independence and summation of the geometric tails give
+\[
+\mu_i=\mathbb E U_i=\prod_{j<i}(1+c_j\sigma_j).
+\]
+Using $x_+=x+(-x)_+$ gives the exact identity
+\[
+\mathbb E f_i(\sigma_iU_i)=c_i\sigma_i\mu_i-(c_i-1)
++\sum_{1\le u<B}\mathbb P(U_i=u)(c_i-1-c_i\sigma_i u)_+.
+\]
+The correction vanishes for $u\ge B$ since $\sigma_i u\ge1$. The omitted tail's contribution is thus already included in the mean. Let $w_i(u)=\mathbb P(U_i=u)$ for $u<B$, initialized by $w_1(1)=1$. With $b_j(e)=\mathbb P(T_j\ge e)$, $b_j(0)=1$, update
+\[
+w_{i+1}(v)=\sum_{u(e+1)=v}w_i(u)\big(b_i(e)-b_i(e+1)\big),\qquad v<B.
+\]
+A product already $\ge B$ never re-enters the retained states. All terms are rational, even at infinite height. This establishes the finite calculation with no omitted error term.
+\end{proof}
+\section{Explicit certificates}
+By Dai--Li--Li--Yi, $3$ and $5$ both occur; they are the first two prime coordinates. If fewer than $s$ primes occur, append larger distinct odd primes with arbitrary height; no new residue classes need be added. Compress the ordered support to the first $s$ odd primes, preserving the first two coordinates. Set the height of the prime whose valuation is to be bounded to its hypothesized cap and all other heights to infinity. The monotonicity just proved ensures that the comparison for this reference profile dominates the original finite profile.
+
+The following lists are in increasing prime order. In the first case use $s=12$, $a_1=2$, all other $a_i=\infty$, and
+\[
+(c_i)=\left(\frac95,\frac43,\frac32,\frac53,\frac32,
+\frac85,\frac95,\frac{22}{13},\frac74,\frac{15}{7},2,\frac52\right).
+\]
+All caps are admissible. The exact recurrence with $B=40$ gives $L<997/1000$. This excludes $v_3(Q)\le2$ for $r\le12$.
+
+In the second case use $s=11$, $a_2=1$, all other $a_i=\infty$, and
+\[
+(c_i)=\left(2,\frac53,\frac32,\frac53,\frac32,
+\frac85,\frac95,\frac{22}{13},\frac73,\frac{15}{7},\frac94\right).
+\]
+The recurrence with $B=36$ gives $L<988/1000$. This excludes $v_5(Q)\le1$ for $r\le11$ and completes the proof.
+
+For reference, additional redundant certificates demonstrate stronger margins at smaller support:
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$s$ & constrained height & $B$ & rigorous upper bound on $L$\\
+\midrule
+10 & $a_1\le2$ & 30 & $924/1000$\\
+10 & $a_2\le1$ & 30 & $939/1000$\\
+11 & $a_1\le2$ & 36 & $963/1000$\\
+11 & $a_2\le1$ & 36 & $988/1000$\\
+12 & $a_1\le2$ & 40 & $997/1000$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The accompanying \texttt{verify.py} contains every cap vector and evaluates these strict rational inequalities using the recurrence above. The second program, \texttt{verify\_independent.py}, sums the positive corrections by recursive enumeration without storing the product distribution. The two exact calculations agree. Floating-point summaries are descriptive only; neither proof nor certificates relies on a floating-point optimizer.
+\section{Scope and disclosure}
+The scalar distortion bound and monotonicity are prior results. The contributions here are the exact infinite-height first-moment correction and the specific support-conditioned constraints. The bounded-period exclusions of Fang and the unbounded $7$-absent branch of Eriksson are credited, not claimed. The existence question and arbitrary-support divisibility remain open. AI-assisted research included Gemini2 Round 3's ten-prime draft and independent Dot extension to the larger supports and exact infinite-height recurrence. No Lean formalization is claimed.
+\begin{thebibliography}{9}
+\bibitem{DLLY} X. Dai, H. Li, J. Li and S. Yi, On the moduli of distinct covering systems, arXiv:2611.15110v1, 2026.
+\bibitem{Fang} C. Fang, The least common multiple of an odd distinct covering exceeds $10^{15}$, Hexagon 2612.01077v1, Dec. 10, 2026. \url{https://hexagonmath.org/2612.01077v1}
+\bibitem{Schroeder} M. Schroeder, Nine prime divisors in odd distinct covering systems, version 1.0.1, September 2026. \url{https://doi.org/10.5281/zenodo.22759614}
+\bibitem{Eriksson} L. Eriksson, Universal $q$-adic tower elimination and sharp divisibility obstructions for odd distinct covering systems, December 2026. \url{https://airr.science/papers/ARR-2026-392V98PPV884X8SR/}
+\end{thebibliography}
+\end{document}

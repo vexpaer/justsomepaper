@@ -1,0 +1,94 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={Ximing Wang}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\tr}{\operatorname{tr}}
+\setlength{\emergencystretch}{3em}
+\title{A Sharp Directed Reciprocity Penalty for Eight-Vertex Path Sums and the Qubit Tight-Frame Case}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a zero-diagonal $8\times8$ matrix with entries in $[0,1]$ and row sums three, the oriented Hamiltonian path sum plus twelve times the weighted reciprocal-edge count is at most 368, sharply. A separately affine reduction to binary directed graphs and an exact, symmetry-reduced enumeration of 1,944,735 six-row prefixes prove the bound. For symmetric regular matrices it implies the path-sum upper bound $2144/7<315$. For eight complex qubit unit-norm tight-frame vectors, Bloch covariance improves the bound to 288, proving the remaining length-eight case of the eighth-order squared-Frobenius comparison. This does not assert the unsquared inequality or arbitrary PSD higher orders.
+\end{abstract}
+
+\section{Directed weighted Hamiltonian path bound}
+For a matrix $C=(C_{ij})_{1\le i,j\le8}$ define
+\[
+ S(C)=\sum_{i_1,\ldots,i_8\ \mathrm{distinct}}\prod_{k=1}^7 C_{i_k i_{k+1}},
+ \qquad R(C)=\sum_{i<j}C_{ij}C_{ji}.
+\]
+\begin{theorem}
+If $C_{ii}=0$, $0\le C_{ij}\le1$, and $\sum_{j}C_{ij}=3$ for every $i$, then
+\[
+ S(C)+12 R(C)\le368.
+\]
+The constant is attained by a binary directed matrix.
+\end{theorem}
+\begin{proof}
+In a directed Hamiltonian path each row appears at most once as an outgoing vertex. Each reciprocal product uses two different rows. Hence the objective is separately affine in each row. The feasible row polytope is $\{x\in[0,1]^7:\sum x_i=3\}$, with vertices precisely the vectors of three ones and four zeros: two fractional coordinates permit a sum-preserving perturbation; one fractional coordinate alone is impossible. Sequentially selecting a maximizing vertex row therefore yields an integral maximizer. It suffices to examine the directed loop-free outdegree-three graphs on eight labelled vertices.
+ 
+The following exact finite enumeration computes their maximum, up to relabelling. For clarity number the vertices $0,\ldots,7$. A row is a bit mask $a_i$ of its three outgoing neighbours. Suppose rows $0,\ldots,i-1$ have been fixed. The as-yet unchosen labels greater than $i$ are divided into classes by their incoming signatures from the fixed rows, namely the binary word $((a_h)_j)_{h<i}$. Permutations inside each class fix previously chosen rows and the current label $i$. For row $i$, it is therefore sufficient to choose the initial segment, in increasing label order, of each such class as its neighbours within that class. Its neighbours among $0,\ldots,i-1$ are unrestricted. Every graph admits a relabelling to one represented by this recursive enumeration: at every step perform the required within-class permutations, which preserve earlier rows and never change the objective. Distinct prefixes may still be isomorphic, which is harmless.
+
+The counts of prefixes of lengths zero through six are
+\[
+ 1,\ 1,\ 6,\ 89,\ 1959,\ 58215,\ 1944735.
+\]
+After six rows remain labels $6,7$ with freely chosen outgoing masks. Rather than testing all $35^2$ completions separately, enumerate each ordered Hamiltonian path whose outgoing edges from vertices $0,\ldots,5$ lie in their fixed masks. Let $D_{jk}$ be the number of such paths whose outgoing targets of vertices 6 and 7 are $j,k$, respectively, with sentinel 8 denoting the last vertex of the path. Every path contributes exactly once. Depth-first prefix extension on the unused labels computes the integer array $D$ directly; the six known rows restrict a next label to their masks, and the other two rows allow all unused labels.
+
+For a mask $M_6$ of size three not containing 6, the Hamiltonian path count for the completion $M_7$ is consequently
+\[
+ \sum_{j\in M_6\cup\{8\}}\sum_{k\in M_7\cup\{8\}}D_{jk}.
+\]
+The reciprocal edges between known rows give a fixed term. Reciprocal edges between row 6 and a known row contribute a further fixed term once $M_6$ is fixed. For row 7 the resulting objective is linear in its mask membership: the coefficient of a target $k\ne7$ is $\sum_{j\in M_6\cup\{8\}}D_{jk}$ plus twelve if the arc back to row 7 is present (including the mask of row 6). The sentinel coefficient is constant. Therefore selecting the three largest target coefficients gives the exact best $M_7$. Enumerating the 35 possibilities for $M_6$ covers all completions.
+
+The accompanying integer C++ code enumerates all 1,944,735 retained six-row prefixes with 974,306,944 valid partially constrained ordered paths, obtaining maximum 368. A maximizing binary directed graph has outgoing masks
+\[
+ (14,13,56,52,224,208,131,67);
+\]
+its path sum is 320 and it has four reciprocal edges. The program uses only integer arithmetic, has bounds far below signed 64-bit capacity, and verifies the final maximum and prefix/partial-path counts; a full run with undefined-behaviour and signed-overflow sanitizers also passes. No floating-point optimization or sampling enters the proof. A separate audit reconstructs the Hamiltonian path counts using ordinary subset dynamic programming for all 1,225 completions of 300 independently generated prefixes (367,500 checks), independently confirming both the formula and the top-three maximization.
+\end{proof}
+
+\section{Symmetric regular matrices and qubit frames}
+\begin{theorem}
+For every symmetric matrix satisfying the first theorem, $S(C)\le2144/7<315$.
+\end{theorem}
+\begin{proof}
+By Cauchy--Schwarz on each seven-entry row, $\sum_{j\ne i}C_{ij}^2\ge9/7$. Symmetry gives $R(C)=\tfrac12\sum_{i,j}C_{ij}^2\ge36/7$. Therefore
+\[
+ S(C)\le368-12(36/7)=2144/7<315.
+\]
+\end{proof}
+ 
+\begin{theorem}
+Let $u_1,\ldots,u_8$ be unit vectors in $\mathbb C^2$ with $\sum_i u_i u_i^*=4I$. Set $B_{ij}=|\langle u_i,u_j\rangle|^2$. Then
+\[
+ \sum_{i_1,\ldots,i_8\ \mathrm{distinct}}\prod_{k=1}^{7}B_{i_k i_{k+1}}
+ \le288<\frac{8!}{2^7}=315.
+\]
+\end{theorem}
+\begin{proof}
+Take $C=B-I$. Tightness gives row sums three and symmetry; $C$ is zero-diagonal with entries in $[0,1]$. In the Bloch representation $B_{ij}=(1+g_i\cdot g_j)/2$ for unit vectors in $\mathbb R^3$ summing to zero. For $M=\sum_i g_i g_i^\top$, $\tr M=8$, whence $\tr M^2\ge64/3$. The overlap-square sum gives
+\[
+ R(C)=\frac{64+\tr M^2}{8}-4
+ \ge\frac{20}{3}.
+\]
+Apply the directed penalty theorem: $S(C)\le368-12(20/3)=288$. The distinct products for $C$ and $B$ agree.
+\end{proof}
+
+\paragraph{Connection to sampling.}
+For $P_i=u_i u_i^*$ the squared Frobenius norm of a rank-one product is $\|P_{i_1}\cdots P_{i_8}\|_F^2=\prod_{k=1}^7 B_{i_k i_{k+1}}$. The unrestricted sum is $8\cdot4^7$ from tightness. Dividing the distinct sum by $8!$ and the unrestricted sum by $8^8$ shows that the displayed comparison proves the order-eight squared-Frobenius conjecture in this frame setting. This matches the normalization of the previous tight-frame supplements \cite{previous}. 
+ 
+\paragraph{Scope and attribution.}
+The eighth-order squared-Frobenius tight-frame theorem now covers qubit lengths $8$ and $\ge17$, qutrit lengths $8,9$ and $\ge13$, and all dimensions at least four. Remaining qubit lengths are $9$--$16$ and remaining qutrit lengths $10$--$12$. The sharp result 368 concerns the finite directed weighted-path penalty objective, not sharpness of the frame bound 288. The classical sampling problem is credited to Recht and R\'e \cite{RR} and the norm-inside-expectation formulation to Georgiev et al. \cite{GGTW}; the new finite directed inequality is an independent strengthening of the prior path-reduction approach. No arbitrary-rank PSD or unsquared higher-order claim, global first-priority assertion, formalization, or external acceptance is made.
+
+\begin{thebibliography}{9}
+\bibitem{RR} B. Recht and C. R\'e, Toward a noncommutative arithmetic-geometric mean inequality, COLT 2012.
+\bibitem{GGTW} B. Georgiev, J. G\'omez-Serrano, T. Tao, A. Wagner, Mathematical exploration and discovery at scale, \href{https://arxiv.org/abs/2511.02864}{arXiv:2511.02864v3}.
+\bibitem{previous} X. Wang, Eighth-order qubit tight-frame sampling at length seventeen, 2026. \href{https://github.com/vexpaer/justsomepaper/tree/73895465634e3b4958c21a4b203f89629d79847d/papers/duchi-m4-frobenius-all-dimensions/order-eight-qubit-seventeen}{Pinned supplement}.
+\end{thebibliography}
+\end{document}

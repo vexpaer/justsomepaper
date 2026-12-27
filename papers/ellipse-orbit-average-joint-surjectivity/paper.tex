@@ -1,0 +1,196 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\PF}{\mathcal T}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\title{Unweighted Joint Surjectivity of the Triangle and Quadrilateral Orbit Averages on Near-Circular Ellipses}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let the ellipse have squared semiaxes $1+\kappa,1-\kappa$, with $0<\kappa\le 10^{-3}$. We prove that the simultaneous unweighted $L^2$ orbit averages over its $1/3$ and $1/4$ confocal caustics, considered as bounded projections onto their respective function-invariant subspaces, have a surjective joint map. A bounded linear right inverse has norm at most $12/\kappa$ in the product Hilbert norm, and inverse norms necessarily have order at least $1/\kappa$. The key is that the commutator transfer operator contracts in an explicitly degenerate weight, but the average of this weight over the order-three rotation is constant. Thus on the invariant adjoint subspace its norm is exactly a fixed multiple of the unweighted norm. All constants below follow from elementary estimates and exact rational inequalities. This is an operator result, not a solution of the nonlinear Birkhoff--Poritsky conjecture.
+\end{abstract}
+
+\section{Definitions and geometric input}
+Write $\T=\R/(2\pi\mathbb Z)$, with Lebesgue measure, and put
+\[
+ A=1+\kappa,\quad B=1-\kappa,\quad h(\sigma)^2=1+\kappa\cos(2\sigma).
+\]
+The normal angle of the boundary is $\sigma$. The confocal elliptic caustic of rotation number $1/3$ has parameter
+\[
+ \lambda=\frac{3AB}{A+B+2\sqrt{A^2-AB+B^2}}
+ =\frac{3(1-\kappa^2)}{2+2\sqrt{1+3\kappa^2}},
+\]
+by Ram\'irez-Ros, Proposition 17 and Table 1 \cite{RR}. Bialy's Theorems 3--4 \cite{Bialy} give its invariant density proportional to
+\[
+ \frac{1}{h(\sigma)\sqrt{1-\lambda h(\sigma)^2/(AB)}}.
+\]
+Consequently, define the normalized conjugacy $\Theta(0)=0$ by
+\[
+ \Theta'=\rho=c q^{-1/2},\quad
+ q=4(1+\kappa x)(1-\kappa^2-\lambda(1+\kappa x)),
+ \quad x=\cos(2\sigma),\quad c=(\operatorname{mean}q^{-1/2})^{-1}.
+\]
+The two densities are proportional by a factor constant in the normal angle, which cancels on normalization. The invariant density is positive and the normalized angle $t=\Theta(\sigma)$ conjugates the forward triangular map to $R(t)=t+2\pi/3$. For the $1/4$ caustic, the parameter is $AB/(A+B)$ \cite{RR}. By the Joachimsthal identity (Theorem 3 of \cite{Bialy}), the reflection angle $d$ satisfies $\sin d=h/\sqrt{A+B}$. The change from one boundary normal angle $\sigma$ to the next $\sigma'$ obeys $\sigma'-d(\sigma')=\sigma+d(\sigma)$. Since $h(\sigma+\pi/2)^2=(A+B)-h(\sigma)^2$, one has $d(\sigma+\pi/2)=\pi/2-d(\sigma)$. Also $|d'|=|\kappa\sin 2\sigma|/\sqrt{1-\kappa^2\cos^2 2\sigma}<1$. Hence the unique next point is $S(\sigma)=\sigma+\pi/2$. In triangular coordinates this map is $T=\Theta S\Theta^{-1}$. In particular $R^3=T^4=I$ on the circle, and $\Theta$, its inverse, $T$ and $R$ commute with half-turns.
+
+For an orientation-preserving smooth circle diffeomorphism $F$ let $U_Fv=v\circ F$, and its Lebesgue-adjoint transfer
+\[
+ \PF_F f=(f\circ F^{-1})/(F'\circ F^{-1}).
+\]
+Define the bounded orbit-average projections
+\[
+ P_3=\tfrac13\sum_{j=0}^2 U_R^j,\quad P_4=\tfrac14\sum_{j=0}^3 U_T^j.
+\]
+Their respective closed function-invariant ranges are $Z_3$ and $Z_4$; their adjoints have ranges $Y_3=\{f:\PF_R f=f\}$ and $Y_4=\{f:\PF_T f=f\}$. Do not identify $Z_4$ with $Y_4$; the fourth-order average need not be orthogonal.
+
+\begin{theorem}
+For every $0<\kappa\le 1/1000$ and every $f_3\in Y_3,f_4\in Y_4$,
+\[
+ \norm{f_3-f_4}_2\ \ge\ \frac{\kappa}{12}
+ (\norm{f_3}_2+\norm{f_4}_2).
+\]
+The operator $L:L^2(\T)\to Z_3\times Z_4$, $Lh=(P_3h,P_4h)$, is surjective and has a bounded linear right inverse in the product Hilbert norm of norm at most $12/\kappa$. All right inverses have operator norm at least $1/(2\kappa)$. The map is onto the product of invariant spaces, not onto the entire product $L^2\times L^2$.
+\end{theorem}
+
+\section{Explicit estimates for the commutator}
+All estimates in this section hold for $0<k=\kappa\le 10^{-3}$. Decimal constants are terminating rationals. To bound the conjugacy, set $b=(3/4-\lambda)/k^2$. The displayed caustic formula gives
+\[
+16k^4 b^2-(16+8k^2)b+21-12k^2=0.
+\]
+The polynomial in $b$ is positive at $1$, negative at $3/2$ for $0\le k\le 1/2$, and strictly decreasing on that interval of $b$. The physical branch is continuous at zero with value $21/16$, hence $1\le b\le 3/2$. Expand
+\[
+q=1-2kx+k^2 r,\quad r=4(b-1)-3x^2+4k(2b-1)x+4k^2 b x^2.
+\]
+Thus $|r|\le 6$, $q>0.997$, and $|q-1|\le 2.006k$. Taylor's theorem for $z^{-1/2}$ gives
+\[
+ \left|q^{-1/2}-(1+kx)\right|
+ \le \left(3+\tfrac38(0.997)^{-5/2}(2.006)^2\right)k^2<5k^2.
+\]
+It follows that $|c-1|<6k^2$ and $|\rho-(1+kx)|<12k^2$, since $q^{-1/2}<1.002$.
+
+Write $\Theta(t)=t+k\eta(t)$ with $\eta_0(t)=\frac12\sin(2t)$. By normalization $\eta-\eta_0$ is $\pi$-periodic and vanishes at zero; consequently
+\[
+ \norm{\eta'-\eta_0'}_\infty\le12k,\quad
+ \norm{\eta-\eta_0}_\infty\le 12(\pi/2)k<19k,
+ \quad \norm{\eta}_\infty<0.52,\quad\norm{\eta'}_\infty\le1.012.
+\]
+For $\psi=\Theta^{-1}$, $|\psi(t)-t|\le0.52k$, $\psi'\le1.002$ and $|\psi'-1|\le1.014k$ follow directly from the inverse equation.
+Now $T(t)=t+s+ku(t)$ where $s=\pi/2$, $u(t)=\eta(\psi(t)+s)-\eta(\psi(t))$ and $u_0(t)=-\sin 2t$. In particular
+\[
+\begin{split}
+ |u-u_0|&\le 2(19+0.52)k<40k,\\
+ |u'-u_0'|&\le [(24+4\cdot0.52)1.002+2\cdot1.014]k<30k,\\
+ \norm{u}_\infty&\le1.04,\qquad \norm{u'}_\infty\le2.03.
+\end{split}
+\]
+In the first line the bound $\norm{\eta_0'}_\infty=1$ controls shifts. In the second line the difference of the two $\eta_0'$ terms has Lipschitz constant at most $4$.
+
+Let $w(t)=T^{-1}RT(t)$, $C=R^{-1}T^{-1}RT$,
+and $g(t)=(C(t)-t)/k$, using the near-identity lift of $C$. The equation $T(w(t))=R(T(t))$ shows
+\[
+ w(t)=t+2\pi/3+k(u(t)-u(w(t))),\quad
+ w'(t)=\frac{1+ku'(t)}{1+ku'(w(t))}.
+\]
+Hence $|w-t-2\pi/3|\le2.08k$ and $|w'-1|<4.07k$. Since $g=u-u\circ w$ and
+\[
+ g_0(t)=u_0(t)-u_0(t+2\pi/3)=-\sqrt3\sin(2t+\pi/6),
+\]
+the same composition estimates give
+\[
+ |g-g_0|\le(80+2\cdot2.08)k<85k,\qquad
+ |g'-g_0'|\le(60+4\cdot2.08+2.03\cdot4.07)k<77k.
+\]
+All these inequalities hold on the entire circle, and $g$ is $\pi$-periodic. Put $a_0=-\pi/12$. On $[a_0-\pi/8,a_0+\pi/8]$, the endpoint values of $g_0$ have opposite signs and magnitudes $\sqrt6/2$, while $g_0'\le-\sqrt6$. The errors above ensure that $g$ has one zero $a$ there, and this is attracting. Periodicity provides another zero $a+\pi$. Moreover $|a-a_0|\le85k/\sqrt6<35k$ by the mean value theorem.
+
+\section{A degenerate weight and an exact coercivity upgrade}
+Set $\omega(t)=\sin^2(t-a)$ and $\norm{f}_{\omega}^2=\int |f|^2\omega$. The zeros of the weight have measure zero, so the weighted space is a Hilbert space. The change of variables $y=C(t)$ yields the exact weighted norm formula
+\[
+ \norm{\PF_C f}_{\omega}^2=
+ \int |f(t)|^2\omega(t) W(t)\,dt,\quad
+ W(t)=\frac{\omega(C(t))}{\omega(t) C'(t)}.
+\]
+We next prove $W\le1-2k$ almost everywhere. For $x=t-a$ let
+\[
+ G_0(x)=g_0(a_0+x)=-\sqrt3\sin 2x,
+ \quad H_0(x)=\cos x\,G_0(x)/\sin x=-2\sqrt3\cos^2x.
+\]
+The error $f(x)=g(a+x)-G_0(x)$ is $\pi$-periodic with $f(0)=0$ and
+\[
+ \norm{f'}_\infty\le (77+4\sqrt3\cdot35)k<320k.
+\]
+On $[-\pi/2,\pi/2]$, $|\sin x|\ge 2|x|/\pi$; by periodicity this gives
+\[
+ |f/\sin x|<503k.
+\]
+We also have $\norm{g}_\infty<1.82$ and $\norm{g'}_\infty<3.55$. Define $H=\cos x\,g(a+x)/\sin x$; then $|H-H_0|<503k$ and $|H|<4$. The angle-addition identity is
+\[
+ Q=\frac{\sin(x+kg(a+x))}{\sin x}
+ =\cos(kg(a+x))+k\operatorname{sinc}(kg(a+x)) H.
+\]
+Using $|1-\cos y|\le y^2/2$, $|1-\operatorname{sinc}(y)|\le y^2/6$, we obtain
+\[
+ |Q-1-kH_0|\le[1.82^2/2+503+0.001(1.82)^2\cdot4/6]k^2<505 k^2.
+\]
+Squaring and expanding shows $|Q^2-1-2kH_0|<1026 k^2$; indeed the coefficient is at most
+$12+2(1+0.003466)505+(0.505)^2<1026$.
+Since $C'=1+kg'(a+x)$, $|C'-1-kG_0'|\le320k^2$ and $C'>0.996$. The exact cancellation $2H_0-G_0'=-2\sqrt3$ therefore proves
+\[
+ W=Q^2/C'\le 1-2\sqrt3 k+
+ \frac{1026+12+320}{0.996}k^2
+ \le1-2\sqrt3 k+1364 k^2<1-2k .
+\]
+This is a pointwise bound wherever $\omega$ is positive and suffices for the operator norm. In particular $\norm{\PF_C}_{\omega\to\omega}\le\sqrt{1-2k}\le1-k$ and
+$\norm{(I-\PF_C)^{-1}}_{\omega\to\omega}\le1/k$ by the Neumann series.
+
+\medskip
+For the joint adjoint, let $D=\PF_R$, $V=\PF_T$ and $r=f_3-f_4$. The transfer composition order is $\PF_{F\circ G}=\PF_F\PF_G$; since $Df_3=f_3$, $Vf_4=f_4$, direct telescoping gives
+\[
+ (I-D^{-1}V^{-1}DV)f_3=B_0r,
+ \quad B_0=D^{-1}(I-V^{-1})+D^{-1}V^{-1}D(I-V).
+\]
+Indeed $Vf_3=f_3+(V-I)r$ and $V^{-1}f_3=f_3+(V^{-1}-I)r$, so expanding the commutator yields the formula. As $D$ is unitary and $1-2.03k\le T'\le1+2.03k$, both $\norm{V}_2,\norm{V^{-1}}_2\le1.002$ by change of variables; hence
+\[
+ \norm{B_0}_{2\to2}\le(1+1.002)^2<4.01 .
+\]
+The weighted resolvent and $\omega\le1$ imply $\norm{f_3}_\omega\le4.01\norm r_2/k$. But \emph{on $Y_3$} the weight is equivalent to the unweighted norm, because
+\[
+ \frac13\sum_{j=0}^2\sin^2(t+2\pi j/3-a)=\tfrac12,
+ \qquad \norm{f_3}_\omega^2=\tfrac12\norm{f_3}_2^2.
+\]
+Therefore
+\[
+ \norm{f_3}_2+\norm{f_4}_2
+ \le 2\norm{f_3}_2+\norm r_2
+ \le(2\sqrt2\cdot4.01+k)\norm r_2/k<12\norm r_2/k .
+\]
+This is the claimed unweighted estimate. No assertion of contraction of $\PF_C$ on unweighted $L^2$, or that all transfers preserve the degenerate weighted space, was used.
+
+\section{Right inverse and circle-limit order}
+Take $(g_3,g_4)\in Z_3\times Z_4$. The linear functional on $Y_3-Y_4$ given by
+\[
+ \Lambda(f_3-f_4)=\langle g_3,f_3\rangle-\langle g_4,f_4\rangle
+\]
+is well defined and bounded by $12\norm{(g_3,g_4)}_{2\oplus2}\norm{f_3-f_4}_2/k$. Extend continuously to the closure, then by zero on its orthogonal complement and apply Riesz (use the conjugate-linear convention if complex); this gives $h$ depending linearly on the data, with $\norm h_2\le 12\norm{(g_3,g_4)}_{2\oplus2}/k$. For any $v\in L^2$, take $f_j=P_j^*v\in Y_j$ and the other dual variable zero. Since $P_jg_j=g_j$, the defining equality implies $P_jh=g_j$. This proves surjectivity with the asserted norm.
+
+For the lower bound take $f_3=1$, $f_4=P_4^*1=(1+\PF_T1)/2$, using $T^2$ equal to the half-turn. Then $\norm{f_3-f_4}_2\le 1.02k\norm{1}_2$, since
+$|\PF_T 1-1|\le 2.03k/(1-2.03k)<2.04k$. For any bounded right inverse $J$ of $L$, apply the identity
+\[
+ \langle J(1,0), f_3-f_4\rangle
+ =\langle1,f_3\rangle=\norm1_2^2.
+\]
+Cauchy--Schwarz implies $\norm{J}\ge1/(1.02 k)>1/(2k)$, as claimed. At $k=0$, the rotations commute and their averages have a common constant component, so the map is not onto the product.
+
+\paragraph{Scope and context.}
+The result controls orbit averages on a known ellipse in unweighted $L^2$. It does not give nonlinear deformational rigidity, a tame Sobolev inverse of the full rational-integrability equations, or rational-caustic persistence for a perturbed boundary. Kaloshin, Koudjinan and Zhang \cite{KKZ} prove nonlinear rigidity under different hypotheses: a foliation from the boundary to the fourth caustic and a third rational caustic near centrally symmetric domains. Classical caustic coordinates are used here as input; the contribution is the quantitative simultaneous projection estimate, particularly the finite orbit identity that removes the degeneracy of the weight on the invariant dual subspace. The arithmetic verifier checks the rational inequalities in this proof, not a numerical truncation of the operator. No Lean formalization is claimed.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{RR} R. Ram\'irez-Ros, On Cayley conditions for billiards inside ellipsoids, \emph{Nonlinearity} 27 (2014), 1003--1028; arXiv:1211.6557, Proposition 17 and Table 1.
+\bibitem{Bialy} M. Bialy, Mather $\beta$-Function for Ellipses and Rigidity, \emph{Entropy} 24 (2022), 1600, DOI:10.3390/e24111600, Theorems 3--4.
+\bibitem{KKZ} V. Kaloshin, C. E. Koudjinan, K. Zhang, Birkhoff Conjecture for Nearly Centrally Symmetric Domains, \emph{Geom. Funct. Anal.} (2024), DOI:10.1007/s00039-024-00695-6; arXiv:2306.12301.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,3 @@
+Exact truncated/full prefixes checked: 4614
+Exact martingale transition states checked: 1750328
+Exact residue-fiber, gap and complement replays: 21456

@@ -1,0 +1,244 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={Cyclotomic marginal obstruction R242}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Gal}{\operatorname{Gal}}
+
+\title[Cyclotomic Parity-Purity Disjointness and Sylow-$2$ Cyclicity at $d=143$]{Cyclotomic Parity-Purity Disjointness, Marginal Flatness on $11 \parallel (m^2 - 1)$, and Unconditional Sylow-$2$ Cyclicity at $d = 143$}
+
+\author{Ximing Wang}
+\address{South China University of Technology, Guangzhou, China}
+\date{December 24, 2026}
+
+\begin{document}
+
+\begin{abstract}
+We introduce a cyclotomic Galois obstruction for parity-invariant cyclic Weyl--Heisenberg (WH) SIC-POVMs in composite odd square-discriminant dimensions $d = m^2 - 1 = AB$ ($\gcd(A,B)=1$, $A, B \ge 3$, $m \ge 4$ even). Whenever a WH SIC fiducial $|\psi\rangle \in \C^d \cong \C^A \otimes \C^B$ satisfies $P_d|\psi\rangle = \epsilon|\psi\rangle$ ($\epsilon \in \{\pm 1\}$), simultaneous Schmidt diagonalization of $P_d = P_A \otimes P_B$ yields $\Tr(P_A \rho_A^r) = \epsilon \Tr(P_B \rho_B^r)$ for every $r \ge 1$. Because the two sides lie in the linearly disjoint cyclotomic fields $\Q(\zeta_A)$ and $\Q(\zeta_B)$, every signed marginal purity must be rational: $m^r \Tr(P_A \rho_A^r) \in \Z$. For $r = 2$, this forces the symplectic quadratic form $T_A(s) = \sum_{\mathbf{u},\mathbf{v} \ne 0} \tau_A^{\langle \mathbf{u}, \mathbf{v} \rangle} s_{\mathbf{u}} s_{\mathbf{v}}$ of the real overlap signs $s : (\Z/A\Z)^2 \setminus \{0\} \to \{\pm 1\}$ to be $\Gal(\Q(\zeta_A)/\Q)$-invariant.
+
+Applying this criterion to the unique Sylow-$2$ conjugacy class $Q_8 \le \SL(2,\F_{11})$ ($|\SL(2,\F_{11})|_2 = 8$), an exact exhaustive integer classification over all $2^{15} = 32{,}768$ $Q_8$-invariant sign functions on $\F_{11}^2 \setminus \{0\}$ proves that exactly $8$ satisfy $T_{11}(s) \in \Q$: precisely the $2^3$ functions constant on each of the $3$ projective-line $Q_8$-orbits in $\PP^1(\F_{11})$, forcing $\Sigma_{11} \in \{-120, -40, +40, +120\}$. Combined with $11 \mid (m + \Sigma_{11})$, this eliminates the intermediate weights $\pm 40$ across the entire infinite family $11 \parallel (m^2 - 1)$ ($m \ge 10$ even), forcing identically constant local overlap signs on $\C^{11}$ and exact two-level marginal flatness $\rho_{11} = \frac{m \pm 10}{11m} P_{11}^+ + \frac{m \mp 12}{11m} P_{11}^-$. As immediate corollaries: (i) at $d = 143 = 11 \cdot 13$ ($m = 12$), full-parity $Q_8$ is unconditionally eliminated, so every Sylow-$2$ subgroup of the symplectic stabilizer is unconditionally cyclic; and (ii) at $d = 99 = 9 \cdot 11$ ($m = 10$), even $Q_8$ unconditionally forces full Klein-four maximal entanglement. This completes the resolution of full-parity $Q_8$ across all five smallest odd square-discriminant dimensions $d \in \{15, 35, 63, 99, 143\}$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+The label map on the ray stabilizer has trivial displacement kernel: a nontrivial displacement stabilizing the SIC ray would have overlap of modulus one. In odd dimension conjugation by one displacement centers any lift of $-I_d$. After centering, projective commutation of every other stabilizing lift with parity forces its displacement part to vanish (otherwise the commutator is a nontrivial displacement, since $2$ is invertible modulo $d$). Thus the parity and local sign assertions below refer to the centered fiducial, without changing the symplectic label subgroup. Under CRT we use invertible rescaling of the local phase coordinates, so the symmetric Weyl operators factor exactly and parity factors. The sign convention of the Weyl product may reverse the alternating pairing; the quadratic sign sum is unaffected by replacing one variable by its negative.
+
+
+Let $d \ge 3$ be odd, $\omega_d = e^{2\pi i/d}$, $\tau_d = \omega_d^{(d+1)/2}$, and let $D_{\mathbf{u}} = \tau_d^{u_1 u_2} X^{u_1} Z^{u_2}$ ($\mathbf{u} = (u_1, u_2) \in (\Z/d\Z)^2$) be the cyclic Weyl--Heisenberg (WH) displacement operators on $\C^d$, with parity operator $P_d |x\rangle = |-x \bmod d\rangle = \frac{1}{d}\sum_{\mathbf{u}} D_{\mathbf{u}}$ \cite{appleby05,zhu10}. A unit vector $|\psi\rangle \in \C^d$ is a WH SIC fiducial if $|\langle \psi | D_{\mathbf{u}} | \psi \rangle|^2 = 1/(d+1)$ for all $\mathbf{u} \ne 0$, and its symplectic stabilizer $G \le \SL(2,\Z/d\Z)$ consists of those $g$ whose metaplectic lift $V_g$ stabilizes the ray $\C|\psi\rangle$.
+
+Whenever $-I_d \in G$, the parity relation $P_d|\psi\rangle = \epsilon|\psi\rangle$ ($\epsilon \in \{\pm 1\}$) forces every overlap $\langle \psi | D_{\mathbf{u}} | \psi \rangle$ to be real, hence $\pm 1/\sqrt{d+1}$ for $\mathbf{u} \ne 0$; summing over $(\Z/d\Z)^2$ immediately forces $d + 1 = m^2$ to be a perfect square ($m \ge 4$ even for composite odd $d$). Recent stabilizer obstructions \cite{k4,r241} established Klein-four rigidity for odd $d = m^2 - 1$, proved that every $Q_8 \le G$ forces negative global parity $\epsilon = -1$, and derived sharp $2$-adic order caps from orbit counting on $(\Z/(m-1)\Z)^2$ and $(\Z/(m+1)\Z)^2$, eliminating $Q_8$ at $d = 15$ and $d = 63$ (where Sylow-$2$ is unconditionally cyclic) and eliminating $Q_{16}$ at $d = 143$. However, orbit counting alone left two concrete cases open among the five smallest odd square-discriminant dimensions:
+\begin{itemize}
+  \item at $d = 143 = 11 \cdot 13$ ($m = 12$), $Q_8$ survived with unique parity trace $q = -4$ ($p_- = 2/3$);
+  \item at $d = 99 = 9 \cdot 11$ ($m = 10$), $Q_8$ survived on a non-Klein-four branch $q_9 = -6$ alongside the Klein-four maximal-entanglement branch $q_9 = +10$.
+\end{itemize}
+
+In this paper we introduce a higher-moment \emph{cyclotomic parity-purity disjointness} obstruction (Theorem~\ref{thm:disjoint}) that moves strictly beyond first-moment orbit counting. Using $\Q(\zeta_A) \cap \Q(\zeta_B) = \Q$ for $\gcd(A,B) = 1$, we prove that the quadratic symplectic form $T_A(s)$ of the real overlap signs on any coprime factor $A \mid d$ must be rational. Applying this to $A = 11$ yields an exact classification of $Q_8$-invariant rational sign functions (Theorem~\ref{thm:p11}), an infinite-family marginal-flatness theorem for all $11 \parallel (m^2 - 1)$ (Theorem~\ref{thm:flat}), and the stated full-parity subgroup restrictions at $d = 143$ and $d = 99$ (Theorem~\ref{thm:143_99}).
+
+\section{Cyclotomic Parity-Purity Disjointness}
+
+Let $d = m^2 - 1 = AB$ be an odd composite square-discriminant dimension ($m \ge 4$ even) with $\gcd(A,B) = 1$ and $A, B \ge 3$. Under the Chinese Remainder Theorem isomorphism $\C^d \cong \C^A \otimes \C^B$, after the local phase-coordinate rescaling described above, the Weyl--Heisenberg operators factor as $D_{\mathbf{u}} = D_{\mathbf{u}_A}^{(A)} \otimes D_{\mathbf{u}_B}^{(B)}$ and the parity operator factors as $P_d = P_A \otimes P_B$. Denote the reduced density matrices by $\rho_A = \Tr_B(|\psi\rangle\langle\psi|)$ and $\rho_B = \Tr_A(|\psi\rangle\langle\psi|)$, and for a parity-invariant fiducial $P_d|\psi\rangle = \epsilon|\psi\rangle$ ($\epsilon \in \{\pm 1\}$) write
+\[
+  \langle \psi | D_{\mathbf{u}} | \psi \rangle = \frac{s_{\mathbf{u}}}{m}, \qquad s_{\mathbf{u}} \in \{+1, -1\} \quad (\mathbf{u} \ne 0),
+\]
+with $s_{-\mathbf{u}} = s_{\mathbf{u}}$. On the factor $\C^A$, set $\Sigma_A := \sum_{\mathbf{u} \in (\Z/A\Z)^2 \setminus \{0\}} s_{\mathbf{u}, 0}$ and define the symplectic quadratic form
+\begin{equation}\label{eq:TA}
+  T_A(s) := \sum_{\mathbf{u}, \mathbf{v} \in (\Z/A\Z)^2 \setminus \{0\}} \tau_A^{\langle \mathbf{u}, \mathbf{v} \rangle} s_{\mathbf{u}, 0} s_{\mathbf{v}, 0},
+\end{equation}
+where $\langle \mathbf{u}, \mathbf{v} \rangle = u_1 v_2 - u_2 v_1 \bmod A$ and $\tau_A = \omega_A^{(A+1)/2}$.
+
+\begin{theorem}[Cyclotomic Parity-Purity Disjointness]\label{thm:disjoint}
+Let $|\psi\rangle \in \C^d$ be a WH SIC fiducial in an odd composite square-discriminant dimension $d = m^2 - 1 = AB$ ($\gcd(A,B) = 1$, $A, B \ge 3$) satisfying $P_d|\psi\rangle = \epsilon|\psi\rangle$ ($\epsilon \in \{\pm 1\}$). Then:
+\begin{enumerate}
+  \item For every integer $r \ge 1$,
+  \[
+    \Tr(P_A \rho_A^r) = \epsilon \Tr(P_B \rho_B^r) \in \Q(\zeta_A) \cap \Q(\zeta_B) = \Q,
+    \qquad
+    m^r \Tr(P_A \rho_A^r) \in \Z.
+  \]
+  \item For $r = 2$,
+  \begin{equation}\label{eq:r2}
+    A^2 \Tr(P_A \rho_A^2) = 1 + \frac{2}{m} \Sigma_A + \frac{1}{m^2} T_A(s).
+  \end{equation}
+  Consequently, $T_A(s) \in \Z$ (equivalently, $T_A(s)$ is invariant under $\Gal(\Q(\zeta_A)/\Q)$), $A^2 \mid (m^2 + 2m\Sigma_A + T_A(s))$, and
+  \[
+    \frac{m^2 + 2m\Sigma_A + T_A(s)}{A^2} = \epsilon\,\frac{m^2 + 2m\Sigma_B + T_B(s)}{B^2} \in \Z.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Because $(P_A \otimes P_B)|\psi\rangle = \epsilon|\psi\rangle$, the local parity operators commute with $\rho_A$ and $\rho_B$, and $|\psi\rangle$ admits a simultaneous parity-adapted Schmidt decomposition $|\psi\rangle = \sum_i \sqrt{\lambda_i} |e_i\rangle \otimes |f_i\rangle$ with $P_A |e_i\rangle = \sigma_i |e_i\rangle$ and $P_B |f_i\rangle = \epsilon \sigma_i |f_i\rangle$ ($\sigma_i \in \{\pm 1\}$). Hence for every $r \ge 1$,
+\[
+  \Tr(P_A \rho_A^r) = \sum_i \sigma_i \lambda_i^r = \epsilon \sum_i (\epsilon \sigma_i) \lambda_i^r = \epsilon \Tr(P_B \rho_B^r).
+\]
+On the other hand, expanding $\rho_A$ in the local Weyl--Heisenberg basis gives
+\[
+  \rho_A = \frac{1}{A}\left(I_A + \frac{1}{m} \sum_{\mathbf{u} \ne 0} s_{\mathbf{u}, 0} D_{\mathbf{u}}^{(A)}\right),
+\]
+so $A^r m^r \rho_A^r$ has entries in the cyclotomic ring $\Z[\zeta_A]$ (since $D_{\mathbf{u}}^{(A)}$ has entries in $\Z[\zeta_A]$), and likewise $P_A$ has integer entries. Thus $A^r m^r \Tr(P_A \rho_A^r) \in \Z[\zeta_A]$, and symmetrically $B^r m^r \Tr(P_B \rho_B^r) \in \Z[\zeta_B]$. Since $\gcd(A,B) = 1$, the cyclotomic fields $\Q(\zeta_A)$ and $\Q(\zeta_B)$ are linearly disjoint over $\Q$, so $\Q(\zeta_A) \cap \Q(\zeta_B) = \Q$. Therefore $\Tr(P_A \rho_A^r) \in \Q$, and since $\Z[\zeta_A] \cap \Q = \Z$, both $A^r m^r \Tr(P_A \rho_A^r)$ and $B^r m^r \Tr(P_A \rho_A^r)$ are integers. Because $\gcd(A^r, B^r) = 1$, it follows that $m^r \Tr(P_A \rho_A^r) \in \Z$, proving~(1).
+
+For~(2), multiply $\rho_A^2$ by $P_A$ and use $D_{\mathbf{u}}^{(A)} D_{\mathbf{v}}^{(A)} = \tau_A^{\langle \mathbf{u}, \mathbf{v} \rangle} D_{\mathbf{u}+\mathbf{v}}^{(A)}$ together with $\Tr(P_A D_{\mathbf{w}}^{(A)}) = 1$ for every $\mathbf{w} \in (\Z/A\Z)^2$ (since $A P_A = \sum_{\mathbf{z}} D_{\mathbf{z}}^{(A)}$ and $\Tr(D_{\mathbf{z}}^{(A)} D_{\mathbf{w}}^{(A)}) = A \delta_{\mathbf{z}, -\mathbf{w}}$):
+\begin{align*}
+  A^2 \Tr(P_A \rho_A^2)
+  &= \Tr(P_A) + \frac{2}{m} \sum_{\mathbf{u} \ne 0} s_{\mathbf{u}, 0} \Tr(P_A D_{\mathbf{u}}^{(A)}) \\
+  &\quad + \frac{1}{m^2} \sum_{\mathbf{u}, \mathbf{v} \ne 0} \tau_A^{\langle \mathbf{u}, \mathbf{v} \rangle} s_{\mathbf{u}, 0} s_{\mathbf{v}, 0} \Tr(P_A D_{\mathbf{u}+\mathbf{v}}^{(A)}),
+\end{align*}
+which is~\eqref{eq:r2}. Multiplying~\eqref{eq:r2} by $m^2$ gives $T_A(s) = A^2 (m^2 \Tr(P_A \rho_A^2)) - m^2 - 2m\Sigma_A \in \Z$, and the divisibility and equality follow immediately from~(1).
+\end{proof}
+
+\begin{corollary}[Integral marginal characteristic polynomials]
+Under the same hypotheses, the characteristic polynomials of $m\rho_A$ and $m\rho_B$, and of their restrictions to each local parity eigenspace, have integer coefficients. Their roots are totally nonnegative algebraic integers.
+\end{corollary}
+\begin{proof}
+The nonzero spectra of the two reduced matrices match through the parity-adapted Schmidt decomposition, with the sign on the second parity block multiplied by $\epsilon$. After removing zero roots, each matched characteristic polynomial has coefficients in both $\Q(\zeta_A)$ and $\Q(\zeta_B)$, hence rational. The eigenvalues $\lambda$ of the $m$-scaled nonzero matched spectra have $A\lambda$ and $B\lambda$ algebraic integral by the displayed Weyl expansion (the parity restrictions can be expressed on the full space using the projector, or obtained from the full integral matrix). B\'ezout and $\gcd(A,B)=1$ imply $\lambda$ is algebraic integral. Hence the rational elementary symmetric coefficients are integers; appending zero roots does not affect integrality. Each rational polynomial splits into nonnegative real roots, so each conjugate is nonnegative as well.
+\end{proof}
+
+\begin{remark}
+When $A = p$ is an odd prime, write $T_p(s) = \sum_{r=0}^{p-1} c_r(s) \omega_p^r$, where each $c_r(s) \in \Z$ is the sum of $s_{\mathbf{u}} s_{\mathbf{v}}$ over all $\mathbf{u},\mathbf{v} \in \F_p^2 \setminus \{0\}$ with $\frac{p+1}{2}\langle \mathbf{u},\mathbf{v}\rangle \equiv r \pmod p$. Since $s_{-\mathbf{v}} = s_{\mathbf{v}}$, we have $c_{p-r}(s) = c_r(s)$ for all $1 \le r \le (p-1)/2$. Because $\{\omega_p^r : 1 \le r \le p-1\}$ is a $\Q$-basis of $\Q(\zeta_p)$ with $\sum_{r=1}^{p-1} \omega_p^r = -1$, we have
+\[
+  T_p(s) \in \Q \iff c_1(s) = c_2(s) = \dots = c_{(p-1)/2}(s),
+\]
+in which case $T_p(s) = c_0(s) - c_1(s) \in \Z$.
+\end{remark}
+
+\section{Exact Classification of \texorpdfstring{$Q_8$}{Q8}-Invariant Rational Sign Functions on \texorpdfstring{$\F_{11}^2 \setminus \{0\}$}{F11\^{}2 minus 0}}
+
+We now specialize to the prime factor $A = 11$. Because $|\SL(2,\F_{11})| = 11(11^2 - 1) = 1320 = 2^3 \cdot 165$, every quaternion subgroup $Q_8 \le \SL(2,\F_{11})$ is a Sylow-$2$ subgroup and is therefore \emph{unique up to $\SL(2,\F_{11})$-conjugacy}. Explicitly, we may take
+\[
+  i = \begin{pmatrix} 0 & 10 \\ 1 & 0 \end{pmatrix}, \qquad
+  j = \begin{pmatrix} 1 & 3 \\ 3 & 10 \end{pmatrix} \in \SL(2,\F_{11}),
+\]
+satisfying $i^2 = j^2 = (ij)^2 = -I_{11}$ and $ji = -ij$. Since $-I_{11}$ fixes only $0$, $Q_8$ acts freely on $\F_{11}^2 \setminus \{0\}$, partitioning its $120$ vectors into $15$ orbits of size $8$. Moreover, because $11 \equiv 3 \pmod 4$, $-1$ is a non-square in $\F_{11}$, so $Q_8/\{\pm I_{11}\} \cong V_4$ acts freely on the $12$ projective lines of $\PP^1(\F_{11})$, grouping the $15$ orbits into $3$ projective-line $Q_8$-orbits of $(11-1)/2 = 5$ scaling orbits each (under $(\F_{11}^\times)^2 = \langle 4 \rangle \cong C_5$).
+
+Any $Q_8$-invariant sign function $s : \F_{11}^2 \setminus \{0\} \to \{\pm 1\}$ is determined by a sign vector $\mathbf{x} \in \{\pm 1\}^{15}$ on the $15$ $Q_8$-orbits, with weight $k_{11} = |\{a : x_a = +1\}| \in \{0, 1, \dots, 15\}$ and sum $\Sigma_{11} = 16 k_{11} - 120$.
+
+\begin{theorem}[Scaling-Invariance Rigidity on $\F_{11}^2 \setminus \{0\}$]\label{thm:p11}
+For any $Q_8 \le \SL(2,\F_{11})$, out of all $2^{15} = 32{,}768$ $Q_8$-invariant sign functions $s : \F_{11}^2 \setminus \{0\} \to \{\pm 1\}$, \textbf{exactly $8$} satisfy $T_{11}(s) \in \Q$: namely, the $2^3 = 8$ functions that are constant on each of the $3$ projective-line $Q_8$-orbits in $\PP^1(\F_{11})$. In particular, $T_{11}(s) \in \Q$ forces
+\[
+  k_{11} \in \{0, 5, 10, 15\}, \qquad \Sigma_{11} \in \{-120, -40, +40, +120\}.
+\]
+\end{theorem}
+
+\begin{proof}
+Since $Q_8$ is unique up to $\SL(2,\F_{11})$-conjugacy and $\SL(2,\F_{11})$ preserves the symplectic pairing $\langle \mathbf{u}, \mathbf{v} \rangle$, the multiset of solutions is independent of the choice of $Q_8$. Because $c_r(s) = \mathbf{x}^\top C_r \mathbf{x}$ ($1 \le r \le 5$) is invariant under $\mathbf{x} \mapsto -\mathbf{x}$ and every entry of the symmetric integer matrices $C_r$ is divisible by $8$ (by $Q_8$-invariance of $\langle \mathbf{u}, \mathbf{v} \rangle$), the condition $T_{11}(s) \in \Q$ is equivalent to the four exact integer quadratic equations
+\[
+  \mathbf{x}^\top \Big(\tfrac{1}{8}(C_r - C_1)\Big) \mathbf{x} = 0 \qquad (r = 2, 3, 4, 5)
+\]
+over the $2^{14} = 16{,}384$ sign vectors with $x_1 = +1$.
+
+First, any sign function constant on each projective-line $Q_8$-orbit is invariant under scalar multiplication $\mathbf{u} \mapsto \lambda \mathbf{u}$ ($\lambda \in \F_{11}^\times$). Since $\langle \lambda \mathbf{u}, \mathbf{v} \rangle = \lambda \langle \mathbf{u}, \mathbf{v} \rangle$, this directly forces $c_1(s) = c_2(s) = c_3(s) = c_4(s) = c_5(s)$, giving $2^3 = 8$ rational solutions with weight distribution $(k_{11}, \text{count}) = (0,1), (5,3), (10,3), (15,1)$.
+
+Second, exhaustive exact integer Gray-code evaluation of the four quadratic forms over all $16{,}384$ vectors with $x_1 = +1$ (independently verified in \texttt{verify\_round242.py} using pure exact integer arithmetic) finds precisely $4$ solutions (hence $8$ in total), coinciding set-for-set with the $8$ scaling-invariant functions above.
+\end{proof}
+
+\begin{remark}[Contrast with smaller primes]
+For $p \in \{3, 5, 7\}$, the same exhaustive count yields $2/2$, $8/8$, and $28/64$ rational $Q_8$-invariant sign functions, respectively (spanning every possible weight). Thus $p = 11$---where $p \equiv 3 \pmod 4$ and $(p-1)/2 = 5$ is an odd prime so $\Q(\zeta_{11})^+$ has no proper intermediate subfields---is the minimal prime exhibiting strict scaling-invariance rigidity for $T_p(s) \in \Q$.
+\end{remark}
+
+\section{Infinite-Family Marginal Flatness and Unconditional Sylow-\texorpdfstring{$2$}{2} Cyclicity at \texorpdfstring{$d = 143$}{d=143}}
+
+\begin{theorem}[Infinite-Family Marginal Flatness on $11 \parallel (m^2 - 1)$]\label{thm:flat}
+Let $m \ge 10$ be an even integer such that $11 \parallel (m^2 - 1)$, i.e., $m \equiv \pm 1 \pmod{11}$ and $m \not\equiv \pm 1 \pmod{121}$, and set $d = m^2 - 1 = 11 B$ ($\gcd(11, B) = 1$). Suppose a cyclic WH SIC fiducial $|\psi\rangle \in \C^d$ is stabilized by a full-parity quaternion subgroup $Q_8 \le G$ (unique involution $-I_d$). Then all local overlap signs on the factor $\C^{11}$ are identically constant:
+\begin{enumerate}
+  \item If $m \equiv +1 \pmod{11}$, then $s_{\mathbf{u}, 0} = +1$ for all $\mathbf{u} \in \F_{11}^2 \setminus \{0\}$, and
+  \[
+    \rho_{11} = \frac{m - 1}{11 m} I_{11} + \frac{1}{m} P_{11} = \frac{m + 10}{11 m} P_{11}^+ + \frac{m - 12}{11 m} P_{11}^-.
+  \]
+  \item If $m \equiv -1 \pmod{11}$, then $s_{\mathbf{u}, 0} = -1$ for all $\mathbf{u} \in \F_{11}^2 \setminus \{0\}$, and
+  \[
+    \rho_{11} = \frac{m + 1}{11 m} I_{11} - \frac{1}{m} P_{11} = \frac{m - 10}{11 m} P_{11}^+ + \frac{m + 12}{11 m} P_{11}^-.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $d = m^2 - 1 \equiv 3 \pmod 4$, the full-parity commutator theorem of \cite{r241} forces negative global parity $P_d|\psi\rangle = -|\psi\rangle$ ($\epsilon = -1$). Because $-I_d$ is the unique involution of $Q_8$, the projection $Q_8 \to \SL(2,\F_{11})$ is injective, so the local sign function $s_{\mathbf{u}, 0}$ is $Q_8$-invariant for a Sylow-$2$ subgroup $Q_8 \le \SL(2,\F_{11})$. By Theorem~\ref{thm:disjoint}, $T_{11}(s) \in \Q$, and $q_{11} := m \Tr(P_{11} \rho_{11}) = (m + \Sigma_{11})/11 \in \Z$, so $11 \mid (m + \Sigma_{11})$.
+
+By Theorem~\ref{thm:p11}, $\Sigma_{11} \in \{-120, -40, +40, +120\}$, whose residues modulo $11$ are $\{+1, +4, +7, -1\}$. Since $m \equiv \pm 1 \pmod{11}$, the intermediate values $\Sigma_{11} = \pm 40$ satisfy $m + \Sigma_{11} \equiv \pm 1 \pm 4 \not\equiv 0 \pmod{11}$ and are unconditionally impossible. Thus:
+\begin{itemize}
+  \item if $m \equiv +1 \pmod{11}$, only $\Sigma_{11} = +120$ ($k_{11} = 15$, all $s_{\mathbf{u},0} = +1$) survives;
+  \item if $m \equiv -1 \pmod{11}$, only $\Sigma_{11} = -120$ ($k_{11} = 0$, all $s_{\mathbf{u},0} = -1$) survives.
+\end{itemize}
+Substituting $\sum_{\mathbf{u} \ne 0} D_{\mathbf{u}}^{(11)} = 11 P_{11} - I_{11}$ into $\rho_{11} = \frac{1}{11}(I_{11} \pm \frac{1}{m}\sum_{\mathbf{u} \ne 0} D_{\mathbf{u}}^{(11)})$ and decomposing $I_{11} = P_{11}^+ + P_{11}^-$, $P_{11} = P_{11}^+ - P_{11}^-$ yields the stated closed-form expressions.
+\end{proof}
+
+\begin{theorem}[Unconditional Sylow-$2$ Cyclicity at $d = 143$ and Klein-Four Forcing at $d = 99$]\label{thm:143_99}
+Let $G \le \SL(2,\Z/d\Z)$ be the symplectic stabilizer of a cyclic WH SIC fiducial $|\psi\rangle \in \C^d$.
+\begin{enumerate}
+  \item \textbf{At $d = 143 = 11 \cdot 13$ ($m = 12$):} No full-parity quaternion subgroup $Q_8$ can occur in $G$. Consequently, \textbf{every Sylow-$2$ subgroup of $G$ is unconditionally cyclic} (and of order at most $4$ if it contains $-I_{143}$).
+  \item \textbf{At $d = 99 = 9 \cdot 11$ ($m = 10$):} Every full-parity $Q_8 \le G$ unconditionally forces the entire canonical Klein-four subgroup to lie in $G$, with exact maximal entanglement $\rho_9 = \frac{1}{5} P_9^+$, $\rho_{11} = \frac{1}{5} P_{11}^-$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), at $m = 12 \equiv +1 \pmod{11}$, Theorem~\ref{thm:flat}(1) forces $\rho_{11} = \frac{22}{132} P_{11}^+ + 0 \cdot P_{11}^- = \frac{1}{6} P_{11}^+$. Hence $P_{11}|\psi\rangle = +|\psi\rangle$ and $P_{13}|\psi\rangle = -|\psi\rangle$, placing the canonical Klein-four subgroup inside $G$. Since $m = 12 \equiv 0 \pmod 4$, this contradicts the Klein-four rigidity theorem of \cite{k4}. Thus $Q_8 \not\le G$, and therefore no generalized quaternion subgroup $Q_{2^k}$ ($k \ge 3$) can lie in $G$. By the twin-prime Sylow structure theorem of \cite{k4} (for odd prime-power pairs $(11, 13)$ with $m \equiv 0 \pmod 4$), every Sylow-$2$ subgroup of $G$ is trivial, cyclic, or generalized quaternion; excluding $Q_{2^k}$ leaves only trivial or cyclic Sylow-$2$ subgroups.
+
+For~(2), at $m = 10 \equiv -1 \pmod{11}$, Theorem~\ref{thm:flat}(2) forces $\rho_{11} = 0 \cdot P_{11}^+ + \frac{22}{110} P_{11}^- = \frac{1}{5} P_{11}^-$. Hence $P_{11}|\psi\rangle = -|\psi\rangle$ and (since $P_{99}|\psi\rangle = -|\psi\rangle$) $P_9|\psi\rangle = +|\psi\rangle$, placing the canonical Klein-four subgroup inside $G$ and forcing $\rho_9 = \frac{1}{5} P_9^+$ by the Klein-four rigidity theorem of \cite{k4}.
+\end{proof}
+
+Combining \cite{k4,r241} with Theorem~\ref{thm:143_99} establishes the listed restrictions on full-parity $Q_8$ across all five smallest odd square-discriminant dimensions:
+
+\begin{center}
+{\small\setlength{\tabcolsep}{5pt}%
+\begin{tabular}{@{}rrrrll@{}}
+\toprule
+$m$ & $d = m^2-1$ & $A \cdot B$ & Full-parity $Q_8$ status & Sylow-$2$ / Entanglement consequence & Source \\
+\midrule
+$4$ & $15$ & $3 \cdot 5$ & Excluded & No full-parity $C_4, Q_8$ & \cite{r241} \\
+$6$ & $35$ & $5 \cdot 7$ & Forces Klein-four & $Q_8 \implies \rho_5 = \frac{1}{3}P_5^+,\ \rho_7 = \frac{1}{3}P_7^-$ & \cite{r241} \\
+$8$ & $63$ & $7 \cdot 9$ & Excluded & \textbf{Sylow-$2$ unconditionally cyclic} & \cite{r241} \\
+$10$ & $99$ & $9 \cdot 11$ & Forces Klein-four & $Q_8 \implies \rho_9 = \frac{1}{5}P_9^+,\ \rho_{11} = \frac{1}{5}P_{11}^-$ & Thm.~\ref{thm:143_99} \\
+$12$ & $143$ & $11 \cdot 13$ & Excluded & \textbf{Sylow-$2$ unconditionally cyclic} & Thm.~\ref{thm:143_99} \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\section{Verification and Scope}
+
+The companion script \texttt{verify\_round242.py} independently verifies every theorem with zero floating-point literals, zero native \texttt{float}/\texttt{complex} calls, and zero floating-point libraries (enforced by a built-in AST audit):
+\begin{enumerate}
+  \item $100$-digit outward-rounded \texttt{mpmath.iv} verification of the exact matrix identity~\eqref{eq:r2} on explicit Weyl--Heisenberg operators for $A \in \{3, 5, 7, 11\}$.
+  \item Exact Sylow-$2$ uniqueness audit for $\SL(2,\F_{11})$ ($|\SL(2,\F_{11})| = 1320 = 8 \cdot 165$) and exact integer Gray-code exhaustive audit over all $32{,}768$ $Q_8$-invariant sign functions on $\F_{11}^2 \setminus \{0\}$ (plus contrast audits for $p \in \{3, 5, 7\}$), confirming Theorem~\ref{thm:p11}.
+  \item Exact rational verification of Theorem~\ref{thm:flat} and Theorem~\ref{thm:143_99} across all $42$ even integers $m \in [10, 500]$ with $11 \parallel (m^2 - 1)$.
+\end{enumerate}
+
+\noindent\textbf{Scope and disclosure.} These results are stabilizer obstructions for rank-$1$ cyclic WH SICs in composite odd square-discriminant dimensions $d = m^2 - 1$; they do not exclude $Q_8$ for general $m \ge 16$ (such as $d = 255$) or prove general SIC existence. This manuscript is currently \emph{Unformalized} (no Lean~4 proof is claimed). AI assistance was used during exploration, verification, and drafting; all mathematical proofs and computations were independently verified against exact arithmetic.
+
+\begin{thebibliography}{9}
+\bibitem{appleby05}
+D.~M. Appleby, \emph{Symmetric informationally complete--positive operator valued measures and the extended Clifford group}, J. Math. Phys. \textbf{46} (2005), 052107, \href{https://arxiv.org/abs/quant-ph/0412001}{arXiv:quant-ph/0412001}.
+
+\bibitem{zhu10}
+H.~Zhu, \emph{SIC POVMs and Clifford groups in prime dimensions}, J. Phys. A \textbf{43} (2010), 305305, \href{https://arxiv.org/abs/1009.3025}{arXiv:1009.3025}.
+
+\bibitem{k4}
+X.~Wang, \emph{Klein-four parity rigidity and order-four stabilizer exclusions in square-discriminant WH SICs}, \href{https://github.com/vexpaer/justsomepaper/tree/dd6b4c53ace101dac5f34b87def2bd820050d820/papers/wh29-order15-fusion-frames/klein-four-rigidity}{pinned supplement}, December 2026.
+
+\bibitem{r241}
+X.~Wang, \emph{Weil-commutator parity forcing and sharp $2$-adic order caps for full-parity $2$-subgroups of square-discriminant WH SIC stabilizers}, Round 241 manuscript (archived pending review), December 2026.
+\end{thebibliography}
+
+\par\medskip\noindent\textbf{Scope and verification.} Gemini~1 assisted with the draft and finite enumeration. Dot independently reviewed the centered-lift and CRT conventions, the cyclotomic argument, and exact integer orbit histograms; the separate verifier covers all five listed classifications (2,658,304 sign configurations). These are limited stabilizer and marginal results, not a proof of general SIC existence or general stabilizer cyclicity. Mathematical priority is provisional; no Lean formalization is claimed.
+\end{document}

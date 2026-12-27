@@ -1,0 +1,409 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{geometry}
+\geometry{margin=1in}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\spec}{\sigma}
+
+\title{\textbf{Resolution of the Cassano--Lotoreichik Conjecture for the MIT Bag Model on Non-Convex Cones}}
+\author{Ximing Wang}
+\date{December 12, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve the open conjecture of B.~Cassano and V.~Lotoreichik (\emph{Mathematische Nachrichten} \textbf{297} (2024), 1006--1041, Remark~2.4) on the essential self-adjointness and $H^1$-domain characterization of the three-dimensional MIT bag Dirac operator $D_\omega$ on arbitrary unbounded circular cones $\mathcal{C}_\omega \subset \R^3$ of half-aperture $\omega \in (\pi/2, \pi)$. By deriving a first-order Riccati differential equation for the Ferrers associated Legendre ratio
+\[
+  R(\theta) = \frac{(\lambda + k + 1)\,P_\lambda^{-k-1}(\cos\theta)}{P_{\lambda-1}^{-k}(\cos\theta)},
+\]
+we establish an exact barrier formula at $R = 1$:
+\[
+  \left. R'(\theta) \right|_{R(\theta)=1} = \frac{(\sin\theta - 1)\bigl(2k + 1 - 2\lambda\sin\theta\bigr)}{\sin\theta\cos\theta}.
+\]
+Combined with positivity on $(0,\pi)$ and the exact equatorial values $R(\pi/2) = 1$, $R'(\pi/2) > 0$, this yields a unified elementary proof that the angular spin--orbit operator $K_\omega$ satisfies $\spec(K_\omega) \cap [-1/2, 1/2] = \emptyset$ for \emph{all} $\omega \in (0,\pi)\setminus\{\pi/2\}$ (simultaneously covering both convex and non-convex cones), together with the stronger gap $\spec(\widetilde{T}_k) \cap [-1,1] = \emptyset$ for all azimuthal modes $k \notin \{0,-1\}$. For every non-convex cone $\omega \in (\pi/2,\pi)$, we further prove that the lowest positive angular eigenvalue satisfies $\lambda_{\min}(\omega) \in (1/2, 1)$, obeys $\lim_{\omega \to (\pi/2)^+}\lambda_{\min}(\omega) = \lim_{\omega \to \pi^-}\lambda_{\min}(\omega) = 1$, and admits a strictly positive uniform gap $\lambda_* := \inf_{\omega \in (0,\pi)\setminus\{\pi/2\}} \lambda_{\min}(\omega) > 1/2$ (numerically $\lambda_* \approx 0.791527$ at $\omega_* \approx 0.782361\,\pi$). Consequently, $D_\omega$ is essentially self-adjoint with $\dom(\overline{D_\omega}) = H^1_{\mathrm{MIT}}(\mathcal{C}_\omega;\C^4)$ for every $\omega \in (0,\pi)$, extending automatically to the quantum-dot boundary condition and yielding a uniform Hardy-type inequality and Coulomb stability margin across all circular cones.
+\end{abstract}
+
+\noindent\textbf{MSC 2020:} 81Q10, 35Q40, 47B25, 33C05.\\
+\textbf{Keywords:} MIT bag model, Dirac operator, non-convex cones, essential self-adjointness, associated Legendre functions, Riccati barrier.
+
+\section{Introduction and Main Results}
+
+Let $\mathcal{C}_\omega \subset \R^3$ be the unbounded circular cone of half-aperture $\omega \in (0,\pi)\setminus\{\pi/2\}$:
+\[
+  \mathcal{C}_\omega := \bigl\{(x_1,x_2,x_3) \in \R^3 : x_3 > \cot\omega\,(x_1^2 + x_2^2)^{1/2}\bigr\}.
+\]
+The cone $\mathcal{C}_\omega$ is convex for $\omega \in (0,\pi/2)$ and non-convex for $\omega \in (\pi/2,\pi)$. Let $\alpha = (\alpha_1,\alpha_2,\alpha_3)$ and $\beta$ be the standard $4\times 4$ Hermitian Dirac matrices satisfying $\alpha_j\alpha_k + \alpha_k\alpha_j = 2\delta_{jk} I_4$, $\alpha_j\beta + \beta\alpha_j = 0$, and $\beta^2 = I_4$. For mass $m \in \R$, the minimal MIT bag Dirac operator $D_\omega$ in $L^2(\mathcal{C}_\omega;\C^4)$ is defined by
+\[
+  D_\omega u := -i(\alpha\cdot\nabla)u + m\beta u,
+\]
+on the domain
+\[
+  \dom(D_\omega) := \bigl\{u \in C_0^\infty(\overline{\mathcal{C}_\omega}\setminus\{0\};\C^4) : u + i\beta(\alpha\cdot\nu_\omega)u = 0 \text{ on } \partial\mathcal{C}_\omega\setminus\{0\}\bigr\},
+\]
+where $\nu_\omega$ denotes the outward unit normal to $\partial\mathcal{C}_\omega\setminus\{0\}$.
+
+In \cite{CassanoLotoreichik2024}, B.~Cassano and V.~Lotoreichik analyzed $D_\omega$ by separating variables in spherical coordinates $(r,\theta,\varphi) \in (0,\infty) \times (0,\omega) \times [0,2\pi)$. They reduced essential self-adjointness and the $H^1$-domain characterization of $D_\omega$ to a spectral-gap condition for the self-adjoint angular spin--orbit operator $K_\omega$ on the spherical cap $\Sigma_\omega = \{(\theta,\varphi) \in (0,\omega)\times [0,2\pi)\}$:
+\begin{equation}\label{eq:spectral-gap}
+  \spec(K_\omega) \cap \bigl[-\tfrac{1}{2}, \tfrac{1}{2}\bigr] = \emptyset.
+\end{equation}
+Specifically, by \cite[Theorem~2.1 and Theorem~2.3]{CassanoLotoreichik2024}, whenever \eqref{eq:spectral-gap} holds, the operator $D_\omega$ is essentially self-adjoint in $L^2(\mathcal{C}_\omega;\C^4)$ and its closure has the $H^1$-regular domain
+\[
+  \dom(\overline{D_\omega}) = H^1_{\mathrm{MIT}}(\mathcal{C}_\omega;\C^4) := \bigl\{u \in H^1(\mathcal{C}_\omega;\C^4) : u|_{\partial\mathcal{C}_\omega} + i\beta(\alpha\cdot\nu_\omega)u|_{\partial\mathcal{C}_\omega} = 0\bigr\}.
+\]
+Cassano and Lotoreichik proved \eqref{eq:spectral-gap} for all convex cones $\omega \in (0,\pi/2)$ (showing $\spec(K_\omega)\cap[-1,1] = \emptyset$), and explicitly posed as an open conjecture in \cite[Remark~2.4]{CassanoLotoreichik2024} that \eqref{eq:spectral-gap}---and hence essential self-adjointness and $H^1$-regularity of $D_\omega$---continues to hold for all non-convex cones $\omega \in (\pi/2,\pi)$. Subsequent work by Pankrashkin \cite{Pankrashkin2025} established self-adjointness and $H^1$-regularity for MIT bag operators on general non-smooth \emph{convex} domains, leaving the non-convex conical case open.
+
+By \cite[Proposition~4.5 and Corollary~4.6]{CassanoLotoreichik2024}, decomposing $K_\omega$ into azimuthal angular-momentum fibers $k \in \Z$ gives $\spec(K_\omega) = \overline{\bigcup_{k\in\Z} \spec(\widetilde{T}_k)}$, where each fiber operator $\widetilde{T}_k$ has purely discrete spectrum symmetric about $0$ with $0 \notin \spec(\widetilde{T}_k)$, characterized by the transcendental equations in terms of Ferrers associated Legendre functions $P_\nu^{-\mu}(\cos\omega)$:
+\begin{itemize}
+  \item For $k \ge 0$, $\lambda \in \spec(\widetilde{T}_k)$ if and only if $\lambda$ satisfies either
+  \begin{equation}\label{eq:422a}
+    (\lambda + k + 1)\,P_\lambda^{-k-1}(\cos\omega) = P_{\lambda-1}^{-k}(\cos\omega)
+  \end{equation}
+  or
+  \begin{equation}\label{eq:422b}
+    (\lambda + k + 1)\,P_\lambda^{-k-1}(\cos\omega) = -P_{\lambda-1}^{-k}(\cos\omega).
+  \end{equation}
+  \item For $k \le -1$, $\lambda \in \spec(\widetilde{T}_k)$ if and only if $\lambda$ satisfies either
+  \begin{equation}\label{eq:424a}
+    (\lambda + k)\,P_{\lambda-1}^{k}(\cos\omega) = -P_{\lambda}^{k+1}(\cos\omega)
+  \end{equation}
+  or
+  \begin{equation}\label{eq:424b}
+    (\lambda + k)\,P_{\lambda-1}^{k}(\cos\omega) = P_{\lambda}^{k+1}(\cos\omega).
+  \end{equation}
+\end{itemize}
+Moreover, $\lambda$ solves \eqref{eq:422a} if and only if $-\lambda$ solves \eqref{eq:422b}.
+
+In this paper, we give a completely elementary, self-contained proof of \eqref{eq:spectral-gap} for all $\omega \in (0,\pi)\setminus\{\pi/2\}$, together with sharp global bounds on the lowest positive eigenvalue $\lambda_{\min}(\omega) := \min\{\lambda > 0 : \lambda \in \spec(K_\omega)\}$.
+
+\begin{theorem}[Unified Riccati Barrier and Spectral Gap]\label{thm:main-gap}
+For every half-aperture $\omega \in (0,\pi)\setminus\{\pi/2\}$ and every integer $k \in \Z$:
+\begin{enumerate}
+  \item $\spec(\widetilde{T}_k) \cap [-1/2, 1/2] = \emptyset$, and hence $\spec(K_\omega) \cap [-1/2, 1/2] = \emptyset$.
+  \item If $k \notin \{0, -1\}$, then in fact $\spec(\widetilde{T}_k) \cap [-1, 1] = \emptyset$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Sharp Spectral Bracket, Boundary Limits, and Uniform Gap]\label{thm:bracket}
+For every non-convex cone $\omega \in (\pi/2,\pi)$:
+\begin{enumerate}
+  \item The lowest positive eigenvalue $\lambda_{\min}(\omega)$ of $K_\omega$ lies strictly in $(1/2, 1)$ and is attained in the azimuthal modes $k \in \{0, -1\}$ as the smallest positive root of $(\lambda+1)P_\lambda^{-1}(\cos\omega) = P_{\lambda-1}^0(\cos\omega)$.
+  \item At both endpoints of the non-convex regime,
+  \[
+    \lim_{\omega \to (\pi/2)^+} \lambda_{\min}(\omega) = 1 \qquad\text{and}\qquad \lim_{\omega \to \pi^-} \lambda_{\min}(\omega) = 1.
+  \]
+  \item The global infimum across all circular cones is strictly above $1/2$:
+  \[
+    \lambda_* := \inf_{\omega \in (0,\pi)\setminus\{\pi/2\}} \lambda_{\min}(\omega) = \inf_{\omega \in (\pi/2,\pi)} \lambda_{\min}(\omega) > \tfrac{1}{2}.
+  \]
+\end{enumerate}
+High-precision numerical evaluation yields $\lambda_* \approx 0.791527176811$, attained at $\omega_* \approx 0.782361464715\,\pi$.
+\end{theorem}
+
+Combining Theorem~\ref{thm:main-gap} and Theorem~\ref{thm:bracket} with \cite[Theorem~2.1, Theorem~2.3, and Proposition~2.8]{CassanoLotoreichik2024} immediately resolves the Cassano--Lotoreichik Conjecture in full generality.
+
+\begin{corollary}[Resolution of Cassano--Lotoreichik Remark~2.4]\label{cor:self-adjoint}
+For every half-aperture $\omega \in (0,\pi)$ and every mass $m \in \R$:
+\begin{enumerate}
+  \item The minimal MIT bag Dirac operator $D_\omega$ is essentially self-adjoint in $L^2(\mathcal{C}_\omega;\C^4)$, and its closure satisfies $\dom(\overline{D_\omega}) = H^1_{\mathrm{MIT}}(\mathcal{C}_\omega;\C^4)$.
+  \item The same essential self-adjointness and $H^1$-domain characterization hold for the quantum-dot Dirac operators $D_\omega^\theta$ of \cite[Proposition~2.8]{CassanoLotoreichik2024}.
+\end{enumerate}
+\end{corollary}
+
+\begin{corollary}[Uniform Hardy Inequality and Coulomb Stability]\label{cor:hardy}
+Let $c_* := (\lambda_* - 1/2)^2 > 0$ (numerically $c_* \approx 0.084988094819$). For every $\omega \in (0,\pi)\setminus\{\pi/2\}$ and every $u \in \dom(\overline{D_\omega})$ with $m = 0$, the angular gap $\lambda_{\min}(\omega) \ge \lambda_* > 1/2$ yields the uniform radial Hardy bound
+\[
+  \|D_\omega u\|_{L^2(\mathcal{C}_\omega;\C^4)}^2 \ge c_* \int_{\mathcal{C}_\omega} \frac{|u(x)|^2}{|x|^2}\,dx,
+\]
+and the Coulomb-perturbed MIT bag operator $D_\omega - \nu |x|^{-1}$ remains essentially self-adjoint on $\dom(D_\omega)$ for all $|\nu| < \lambda_* - 1/2 \approx 0.291527$, uniformly in $\omega \in (0,\pi)$.
+\end{corollary}
+
+\section{Symmetry Reduction and Elementary Hypergeometric Identities}
+
+For $\nu \in \R$ and $\mu \in \Z_{\ge 0}$, the Ferrers associated Legendre function on $(-1,1)$ is given in terms of the Gauss hypergeometric function ${}_2F_1$ and $t := \sin^2(\theta/2) \in (0,1)$ ($\theta \in (0,\pi)$) by \cite[14.3.1]{DLMF}:
+\begin{equation}\label{eq:ferrers-def}
+  P_\nu^{-\mu}(\cos\theta) = \frac{1}{\mu!}\left(\tan\frac{\theta}{2}\right)^\mu {}_2F_1(-\nu, \nu+1; 1+\mu; t).
+\end{equation}
+Since the pair $\{-\nu, \nu+1\}$ is invariant under $\nu \mapsto -\nu - 1$, \eqref{eq:ferrers-def} immediately yields the reflection identity
+\begin{equation}\label{eq:reflection}
+  P_{-\nu-1}^{-\mu}(\cos\theta) = P_\nu^{-\mu}(\cos\theta) \qquad \forall \nu \in \R,\ \mu \in \Z_{\ge 0},\ \theta \in (0,\pi).
+\end{equation}
+
+\begin{lemma}[Azimuthal Symmetry Reduction]\label{lem:symmetry}
+For every $k \le -1$ and every $\omega \in (0,\pi)$, setting $m := -k - 1 \ge 0$, we have $\spec(\widetilde{T}_k) = \spec(\widetilde{T}_m)$. Consequently, $\spec(K_\omega) \cap [-M, M] = \emptyset$ holds if and only if for every $k \in \Z_{\ge 0}$ and every $\lambda \in (0, M]$, neither \eqref{eq:422a} nor \eqref{eq:422b} holds.
+\end{lemma}
+
+\begin{proof}
+Let $k \le -1$, $m = -k - 1 \ge 0$, and $\mu = -\lambda$. Then $k = -(m+1)$, $k+1 = -m$, and by \eqref{eq:reflection},
+\[
+  P_{\lambda-1}^k(\cos\omega) = P_{-\mu-1}^{-m-1}(\cos\omega) = P_\mu^{-m-1}(\cos\omega), \qquad
+  P_\lambda^{k+1}(\cos\omega) = P_{-\mu}^{-m}(\cos\omega) = P_{\mu-1}^{-m}(\cos\omega).
+\]
+Since $\lambda + k = -(\mu + m + 1)$, equations \eqref{eq:424a}--\eqref{eq:424b} become
+\[
+  -(\mu + m + 1) P_\mu^{-m-1}(\cos\omega) = \mp P_{\mu-1}^{-m}(\cos\omega),
+\]
+which are identical to \eqref{eq:422a}--\eqref{eq:422b} for $(m,\mu)$. Since $\spec(\widetilde{T}_m)$ is symmetric about $0$ and $0 \notin \spec(\widetilde{T}_m)$, $\spec(\widetilde{T}_k) = -\spec(\widetilde{T}_m) = \spec(\widetilde{T}_m)$.
+\end{proof}
+
+Fix $k \in \Z_{\ge 0}$ and $\lambda \in \R$, and define on $(0,\pi)$ the three smooth functions
+\[
+  f(\theta) := (\lambda + k + 1)\,P_\lambda^{-k-1}(\cos\theta), \qquad
+  g(\theta) := P_{\lambda-1}^{-k}(\cos\theta), \qquad
+  P(\theta) := P_\lambda^{-k}(\cos\theta).
+\]
+
+\begin{lemma}[Three Exact Ferrers Identities]\label{lem:identities}
+For all $k \in \Z_{\ge 0}$, $\lambda \in \R$, and $\theta \in (0,\pi)$, the following identities hold identically:
+\begin{align}
+  f'(\theta) + (k+1)\cot\theta\,f(\theta) &= (\lambda + k + 1)\,P(\theta), \tag{A}\label{eq:idA} \\
+  g(\theta) &= \cos\theta\,P(\theta) + \sin\theta\,f(\theta), \tag{B}\label{eq:idB} \\
+  \sin\theta\,g'(\theta) + \lambda\cos\theta\,g(\theta) &= (\lambda + k)\,P(\theta). \tag{C}\label{eq:idC}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Set $t = \sin^2(\theta/2) \in (0,1)$, so that $\sin\theta = 2\sqrt{t(1-t)}$, $\cos\theta = 1 - 2t$, $\tan(\theta/2) = \sqrt{t/(1-t)}$, $\cot\theta = \frac{1-2t}{2\sqrt{t(1-t)}}$, and $\frac{d}{d\theta} = \sqrt{t(1-t)}\frac{d}{dt}$. Write
+\begin{align*}
+  F_1(t) &:= {}_2F_1(-\lambda, \lambda+1; k+2; t) = \sum_{m=0}^\infty c_1(m) t^m, \\
+  F_0(t) &:= {}_2F_1(-\lambda, \lambda+1; k+1; t) = \sum_{m=0}^\infty c_0(m) t^m, \\
+  G_0(t) &:= {}_2F_1(1-\lambda, \lambda; k+1; t) = \sum_{m=0}^\infty g_0(m) t^m,
+\end{align*}
+where $c_1(m) = \frac{(-\lambda)_m(\lambda+1)_m}{(k+2)_m m!}$, $c_0(m) = \frac{(-\lambda)_m(\lambda+1)_m}{(k+1)_m m!}$, and $g_0(m) = \frac{(1-\lambda)_m(\lambda)_m}{(k+1)_m m!}$, with $(a)_m = a(a+1)\cdots(a+m-1)$ the Pochhammer symbol. Notice that for every $m \ge 1$ (and for $\lambda \notin \Z$, hence by polynomiality for all $\lambda \in \R$), the ratios to $c_0(m)$ are elementary rational functions:
+\begin{align*}
+  \frac{c_1(m)}{c_0(m)} &= \frac{k+1}{k+1+m}, &
+  \frac{c_0(m-1)}{c_0(m)} &= \frac{m(k+m)}{(m-1-\lambda)(m+\lambda)}, \\
+  \frac{c_1(m-1)}{c_0(m)} &= \frac{m(k+1)}{(m-1-\lambda)(m+\lambda)}, &
+  \frac{g_0(m)}{c_0(m)} &= -\frac{m-\lambda}{m+\lambda}, \\
+  \frac{g_0(m-1)}{c_0(m)} &= -\frac{m(k+m)}{(m-1+\lambda)(m+\lambda)}.
+\end{align*}
+Let $u_k(t) := \frac{1}{k!}(t/(1-t))^{k/2}$, so $P = u_k F_0$, $g = u_k G_0$, and $f = \frac{\lambda+k+1}{k+1}\sqrt{\frac{t}{1-t}}\,u_k F_1$.
+
+\emph{Proof of \eqref{eq:idA}.} For $v(t) = (t/(1-t))^{(k+1)/2}$, we have $\sqrt{t(1-t)}\,v'(t) + (k+1)\cot\theta\,v(t) = \frac{k+1}{2\sqrt{t(1-t)}}(1 + (1-2t))v(t) = (k+1)(t/(1-t))^{k/2}$. Adding $\sqrt{t(1-t)}\,v(t)F_1'(t) = t(t/(1-t))^{k/2} F_1'(t)$ and dividing by $(\lambda+k+1)u_k(t)$, \eqref{eq:idA} is equivalent to $F_1(t) + \frac{t}{k+1}F_1'(t) = F_0(t)$. At $t^m$, this reads $(1 + \frac{m}{k+1})c_1(m) = c_0(m)$, which is immediate from $(k+1)(k+2)_m = (k+1+m)(k+1)_m$.
+
+\emph{Proof of \eqref{eq:idB}.} Dividing by $u_k(t)$ and using $\sin\theta\sqrt{t/(1-t)} = 2t$, \eqref{eq:idB} is equivalent to $G_0(t) = (1-2t)F_0(t) + \frac{2(\lambda+k+1)}{k+1}t F_1(t)$. At $t^0$ both sides equal $1$; for $m \ge 1$, dividing by $c_0(m)$ gives
+\begin{align*}
+  1 - 2\frac{m(k+m)}{(m-1-\lambda)(m+\lambda)} + 2\frac{(\lambda+k+1)m}{(m-1-\lambda)(m+\lambda)}
+  &= 1 + \frac{2m(\lambda + 1 - m)}{(m-1-\lambda)(m+\lambda)} \\
+  &= 1 - \frac{2m}{m+\lambda}
+   = -\frac{m-\lambda}{m+\lambda} = \frac{g_0(m)}{c_0(m)}.
+\end{align*}
+
+\emph{Proof of \eqref{eq:idC}.} Since $\sin\theta\,\frac{d}{d\theta} = 2t(1-t)\frac{d}{dt}$ and $2t(1-t)u_k'(t) = k u_k(t)$, dividing \eqref{eq:idC} by $u_k(t)$ gives $2t(1-t)G_0'(t) + (k + \lambda(1-2t))G_0(t) = (\lambda+k)F_0(t)$. At $t^0$ both sides equal $\lambda+k$; for $m \ge 1$, the coefficient of $t^m$ on the left-hand side divided by $c_0(m)$ is
+\begin{align*}
+  &(2m+k+\lambda)\left(-\frac{m-\lambda}{m+\lambda}\right)
+   - 2(m-1+\lambda)\left(-\frac{m(k+m)}{(m-1+\lambda)(m+\lambda)}\right) \\
+  &\qquad = \frac{-(2m+k+\lambda)(m-\lambda) + 2m(k+m)}{m+\lambda}
+   = \frac{(\lambda+k)(m+\lambda)}{m+\lambda} = \lambda+k. \qedhere
+\end{align*}
+\end{proof}
+
+\section{Positivity, Equatorial Values, and the Riccati Barrier}
+
+\begin{lemma}[Positivity and Equatorial Behavior]\label{lem:positivity}
+Let $k \in \Z_{\ge 0}$ and either $\lambda \in (0,1)$, or ($k \ge 1$ and $\lambda = 1$). Then:
+\begin{enumerate}
+  \item $f(\theta) > 0$ and $g(\theta) > 0$ for all $\theta \in (0,\pi)$. Consequently, the ratio
+  \[
+    R(\theta) := \frac{f(\theta)}{g(\theta)} = \frac{(\lambda+k+1)\,P_\lambda^{-k-1}(\cos\theta)}{P_{\lambda-1}^{-k}(\cos\theta)}
+  \]
+  is real-analytic and strictly positive on $(0,\pi)$, so equation \eqref{eq:422b} has no solution on $(0,\pi)$.
+  \item As $\theta \to 0^+$, $R(\theta) \to 0$.
+  \item At $\theta = \pi/2$, $R(\pi/2) = 1$ and
+  \[
+    R'(\pi/2) = \frac{P_\lambda^{-k}(0)}{P_{\lambda-1}^{-k}(0)} > 0.
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) For $\lambda \in (0,1)$, every Taylor coefficient $g_0(m) = \frac{(1-\lambda)_m(\lambda)_m}{(k+1)_m m!}$ is strictly positive, so $G_0(t) > 1$ and $g(\theta) > 0$ on $(0,\pi)$. When $k \ge 1$ and $\lambda = 1$, $G_0(t) \equiv 1$ so $g(\theta) = \frac{1}{k!}\tan^k(\theta/2) > 0$.
+
+For $f(\theta)$, we have $c_1(0) = 1$ and for all $m \ge 1$,
+\[
+  c_1(m) = \frac{(-\lambda)(1-\lambda)\cdots(m-1-\lambda)(\lambda+1)_m}{(k+2)_m m!} \le 0
+\]
+(strictly negative for $\lambda \in (0,1)$, and for $\lambda = 1$ only $c_1(1) = -\frac{2}{k+2}$ is nonzero while $c_1(m) = 0$ for $m \ge 2$). Thus $F_1(t)$ is strictly decreasing on $[0,1]$. Since $(k+2) - (-\lambda) - (\lambda+1) = k+1 \ge 1 > 0$, Gauss's summation theorem \cite[15.4.20]{DLMF} yields
+\begin{equation}\label{eq:gauss-F1}
+  F_1(t) > F_1(1) = \frac{\Gamma(k+2)\Gamma(k+1)}{\Gamma(k+2+\lambda)\Gamma(k+1-\lambda)} > 0 \qquad \forall t \in (0,1),
+\end{equation}
+because $k+1-\lambda > 0$ under both $\lambda \in (0,1)$ and ($k \ge 1, \lambda = 1$). Hence $f(\theta) > 0$ on $(0,\pi)$, and $R(\theta) > 0$ rules out $R(\omega) = -1$ (equation \eqref{eq:422b}).
+
+(2) From \eqref{eq:ferrers-def}, $R(\theta) = \frac{\lambda+k+1}{k+1}\tan(\theta/2)\,\frac{F_1(t)}{G_0(t)} \to 0$ as $\theta \to 0^+$.
+
+(3) Evaluating \eqref{eq:idB} at $\theta = \pi/2$ gives $g(\pi/2) = f(\pi/2)$, so $R(\pi/2) = 1$. Evaluating \eqref{eq:idA} and \eqref{eq:idC} at $\theta = \pi/2$ gives $f'(\pi/2) = (\lambda+k+1)P(\pi/2)$ and $g'(\pi/2) = (\lambda+k)P(\pi/2)$, whence
+\[
+  R'(\pi/2) = \frac{f'(\pi/2) - R(\pi/2)g'(\pi/2)}{g(\pi/2)} = \frac{P(\pi/2)}{g(\pi/2)} = \frac{P_\lambda^{-k}(0)}{P_{\lambda-1}^{-k}(0)}.
+\]
+By the equatorial Legendre formula \cite[14.5.1]{DLMF},
+\[
+  P_\lambda^{-k}(0) = \frac{2^{-k}\sqrt{\pi}}{\Gamma\bigl(\frac{k+1-\lambda}{2}\bigr)\Gamma\bigl(\frac{k+2+\lambda}{2}\bigr)} > 0,
+\]
+since $k + 1 - \lambda > 0$ and $k + 2 + \lambda > 0$ in both regimes. Since $g(\pi/2) > 0$, we conclude $R'(\pi/2) > 0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-gap}]
+By Lemma~\ref{lem:symmetry} and the symmetry of $\spec(\widetilde{T}_k)$ about $0$ with $0 \notin \spec(\widetilde{T}_k)$, it suffices to show that for every $k \in \Z_{\ge 0}$ and every $\lambda \in (0, k+1/2]$ with $\lambda \le 1$ (which covers $\lambda \in (0, 1/2]$ for all $k \ge 0$, and $\lambda \in (0, 1]$ for all $k \ge 1$), neither \eqref{eq:422a} nor \eqref{eq:422b} has a solution $\omega \in (0,\pi)\setminus\{\pi/2\}$.
+
+By Lemma~\ref{lem:positivity}(1), $R(\theta) = f(\theta)/g(\theta) > 0$ is smooth on $(0,\pi)$, so \eqref{eq:422b} ($R(\omega) = -1$) has no solution. For \eqref{eq:422a} ($R(\omega) = 1$), solve \eqref{eq:idB} for $P/g$ on $(0,\pi)\setminus\{\pi/2\}$:
+\[
+  \frac{P(\theta)}{g(\theta)} = \frac{1 - R(\theta)\sin\theta}{\cos\theta}.
+\]
+Substituting this into \eqref{eq:idA} and \eqref{eq:idC} gives
+\begin{align*}
+  \frac{f'(\theta)}{g(\theta)} &= (\lambda+k+1)\frac{1 - R(\theta)\sin\theta}{\cos\theta} - (k+1)\cot\theta\,R(\theta), \\
+  \frac{g'(\theta)}{g(\theta)} &= \frac{1}{\sin\theta}\left((\lambda+k)\frac{1 - R(\theta)\sin\theta}{\cos\theta} - \lambda\cos\theta\right).
+\end{align*}
+Hence $R'(\theta) = f'(\theta)/g(\theta) - R(\theta)\,g'(\theta)/g(\theta)$ satisfies a first-order Riccati ODE on $(0,\pi)\setminus\{\pi/2\}$. Evaluating at $R(\theta) = 1$:
+\begin{align*}
+  \left. R'(\theta) \right|_{R=1}
+  &= (\lambda+k+1)\frac{1-\sin\theta}{\cos\theta} - (k+1)\frac{\cos\theta}{\sin\theta}
+     - (\lambda+k)\frac{1-\sin\theta}{\sin\theta\cos\theta} + \lambda\frac{\cos\theta}{\sin\theta} \\
+  &= \frac{(\lambda+k+1)\sin\theta(1-\sin\theta) - (k+1-\lambda)(1-\sin^2\theta) - (\lambda+k)(1-\sin\theta)}{\sin\theta\cos\theta} \\
+  &= \frac{(1-\sin\theta)\bigl[(\lambda+k+1)\sin\theta - (k+1-\lambda)(1+\sin\theta) - (\lambda+k)\bigr]}{\sin\theta\cos\theta} \\
+  &= \frac{(\sin\theta - 1)\bigl(2k + 1 - 2\lambda\sin\theta\bigr)}{\sin\theta\cos\theta}.
+\end{align*}
+Since $0 < \sin\theta < 1$ on $(0,\pi)\setminus\{\pi/2\}$ and $\lambda \le k + 1/2$, we have
+\[
+  2k + 1 - 2\lambda\sin\theta \ge (2k + 1)(1 - \sin\theta) > 0, \qquad \sin\theta - 1 < 0.
+\]
+We now treat the two regimes separately:
+\begin{itemize}
+  \item \emph{Non-convex cones $\omega \in (\pi/2, \pi)$:} Here $\cos\theta < 0$, so $R'(\theta)|_{R=1} > 0$ for all $\theta \in (\pi/2,\pi)$. By Lemma~\ref{lem:positivity}(3), $R(\pi/2) = 1$ and $R'(\pi/2) > 0$, so $R(\theta) > 1$ for all $\theta$ in a right neighborhood of $\pi/2$. If $R(\theta) = 1$ had any solution in $(\pi/2,\pi)$, then at the smallest such $\theta_0 \in (\pi/2,\pi)$ we would have $R(\theta) > 1$ on $(\pi/2,\theta_0)$ and $R(\theta_0) = 1$, forcing $R'(\theta_0) \le 0$, a contradiction. Therefore $R(\omega) > 1$ for all $\omega \in (\pi/2,\pi)$.
+  \item \emph{Convex cones $\omega \in (0, \pi/2)$:} Here $\cos\theta > 0$, so $R'(\theta)|_{R=1} < 0$ for all $\theta \in (0,\pi/2)$. By Lemma~\ref{lem:positivity}(2), $R(0^+) = 0 < 1$. If $R(\theta) = 1$ had any solution in $(0,\pi/2)$, then at the smallest such $\theta_0 \in (0,\pi/2)$ we would have $R'(\theta_0) \ge 0$, a contradiction. Therefore $R(\omega) < 1$ for all $\omega \in (0,\pi/2)$.
+\end{itemize}
+In both cases $R(\omega) \ne 1$, completing the proof.
+\end{proof}
+
+\section{Sharp Bracket, Endpoint Limits, and Uniform Spectral Gap}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bracket}]
+Write $R_0(\theta;\lambda)$ for the ratio $R(\theta)$ at $k = 0$:
+\[
+  R_0(\theta;\lambda) = \frac{(\lambda+1)\tan(\theta/2)\,{}_2F_1(-\lambda, \lambda+1; 2; \sin^2(\theta/2))}{{}_2F_1(1-\lambda, \lambda; 1; \sin^2(\theta/2))}.
+\]
+(1) Fix $\omega \in (\pi/2,\pi)$. By Theorem~\ref{thm:main-gap}(2), every fiber with $k \notin \{0,-1\}$ has no eigenvalues in $[-1,1]$, while by Lemma~\ref{lem:symmetry} we have $\spec(\widetilde{T}_{-1}) = \spec(\widetilde{T}_0)$. By the proof of Theorem~\ref{thm:main-gap}, $R_0(\omega; 1/2) > 1$. On the other hand, at $\lambda = 1$ we have $P_1^{-1}(\cos\omega) = \frac{1}{2}\sin\omega$ and $P_0^0(\cos\omega) = 1$, so
+\[
+  R_0(\omega; 1) = \frac{2 P_1^{-1}(\cos\omega)}{P_0^0(\cos\omega)} = \sin\omega < 1.
+\]
+Since $\lambda \mapsto R_0(\omega;\lambda)$ is continuous on $[1/2, 1]$, the Intermediate Value Theorem gives a root of $R_0(\omega;\lambda) = 1$ in $(1/2, 1)$. Because $\spec(\widetilde{T}_0)$ is discrete and disjoint from $[0, 1/2]$, we conclude $\lambda_{\min}(\omega) \in (1/2, 1)$ and $\lambda_{\min}(\omega)$ is the smallest positive root of $R_0(\omega;\lambda) = 1$.
+
+(2) Fix any $\lambda_0 \in (1/2, 1)$.
+\begin{itemize}
+  \item \emph{Limit as $\omega \to (\pi/2)^+$:} The function $(\theta,\lambda) \mapsto \partial_\theta R_0(\theta;\lambda)$ is continuous on $[\pi/2, 3\pi/4] \times [1/2, \lambda_0]$, and by Lemma~\ref{lem:positivity}(3) it is strictly positive on the compact segment $\{\pi/2\} \times [1/2, \lambda_0]$. Hence there exists $\delta_1 = \delta_1(\lambda_0) > 0$ such that $\partial_\theta R_0(\theta;\lambda) > 0$ on $[\pi/2, \pi/2 + \delta_1] \times [1/2, \lambda_0]$. Integrating in $\theta$ from $\pi/2$ yields $R_0(\omega;\lambda) > R_0(\pi/2;\lambda) = 1$ for all $\omega \in (\pi/2, \pi/2 + \delta_1]$ and all $\lambda \in [1/2, \lambda_0]$. Thus $\lambda_{\min}(\omega) > \lambda_0$ for all $\omega \in (\pi/2, \pi/2 + \delta_1]$. Since $\lambda_{\min}(\omega) < 1$ and $\lambda_0 \in (1/2,1)$ was arbitrary, $\lim_{\omega\to(\pi/2)^+}\lambda_{\min}(\omega) = 1$.
+
+  \item \emph{Limit as $\omega \to \pi^-$:} For any $\lambda \in (0,1)$ and $m \ge 1$, the coefficients of $G_0(t) = {}_2F_1(1-\lambda,\lambda;1;t)$ satisfy
+  \[
+    g_0(m) = \frac{(1-\lambda)_m(\lambda)_m}{(m!)^2}
+    = \frac{\lambda(m-\lambda)}{m^2} \prod_{j=1}^{m-1} \left(1 - \frac{\lambda^2}{j^2}\right)
+    < \frac{\lambda}{m} < \frac{1}{m},
+  \]
+  so for all $t = \sin^2(\omega/2) \in (0,1)$,
+  \[
+    0 < G_0(t) < 1 + \sum_{m=1}^\infty \frac{t^m}{m} = 1 - \log(1 - t) = 1 - 2\log\cos(\omega/2).
+  \]
+  Meanwhile, for the numerator, \eqref{eq:gauss-F1} at $k = 0$ and Euler's reflection formula $\Gamma(1+\lambda)\Gamma(1-\lambda) = \pi\lambda/\sin(\pi\lambda)$ give
+  \[
+    (\lambda+1) F_1(t) > \frac{\lambda+1}{\Gamma(2+\lambda)\Gamma(1-\lambda)} = \frac{1}{\Gamma(1+\lambda)\Gamma(1-\lambda)} = \frac{\sin(\pi\lambda)}{\pi\lambda}.
+  \]
+  Consequently, for every $\omega \in (\pi/2,\pi)$ and every $\lambda \in [1/2, \lambda_0]$,
+  \[
+    R_0(\omega;\lambda) > \frac{\sin(\pi\lambda_0)}{\pi\lambda_0} \cdot \frac{\tan(\omega/2)}{1 - 2\log\cos(\omega/2)}.
+  \]
+  Since $\tan(\omega/2)/(1 - 2\log\cos(\omega/2)) \to +\infty$ as $\omega \to \pi^-$, there exists $\delta_2 = \delta_2(\lambda_0) > 0$ such that $R_0(\omega;\lambda) > 1$ for all $\omega \in [\pi - \delta_2, \pi)$ and $\lambda \in [1/2, \lambda_0]$. Hence $\lambda_{\min}(\omega) > \lambda_0$ on $[\pi - \delta_2, \pi)$, proving $\lim_{\omega\to\pi^-}\lambda_{\min}(\omega) = 1$.
+\end{itemize}
+
+(3) Applying part (2) with $\lambda_0 = 3/4$ yields $\delta \in (0, \pi/8)$ such that $\lambda_{\min}(\omega) > 3/4$ for all $\omega \in (\pi/2, \pi/2 + \delta] \cup [\pi - \delta, \pi)$. On the compact interval $I := [\pi/2 + \delta, \pi - \delta]$, the continuous function $\omega \mapsto R_0(\omega; 1/2)$ is strictly greater than $1$ by Theorem~\ref{thm:main-gap}, so $\min_{\omega \in I} R_0(\omega; 1/2) > 1$. By uniform continuity of $(\omega,\lambda) \mapsto R_0(\omega;\lambda)$ on $I \times [1/2, 3/4]$, there exists $\varepsilon \in (0, 1/4)$ such that $R_0(\omega;\lambda) > 1$ on $I \times [1/2, 1/2+\varepsilon]$, whence $\lambda_{\min}(\omega) > 1/2 + \varepsilon$ for all $\omega \in (\pi/2,\pi)$. Since $\lambda_{\min}(\omega) > 1$ for all convex cones $\omega \in (0,\pi/2)$ by \cite[Theorem~2.3]{CassanoLotoreichik2024}, we obtain $\lambda_* = \inf_{\omega \in (\pi/2,\pi)}\lambda_{\min}(\omega) \ge 1/2 + \varepsilon > 1/2$.
+\end{proof}
+
+\begin{proof}[Proof of Corollaries~\ref{cor:self-adjoint} and \ref{cor:hardy}]
+Corollary~\ref{cor:self-adjoint} follows directly from Theorem~\ref{thm:main-gap} combined with \cite[Theorem~2.1, Theorem~2.3, and Proposition~2.8]{CassanoLotoreichik2024} (the half-space case $\omega = \pi/2$ being classical).
+
+For Corollary~\ref{cor:hardy}, in the unitary spherical-coordinate decomposition of \cite[Section~3]{CassanoLotoreichik2024}, the massless operator $D_\omega$ is unitarily equivalent to $\bigoplus_{\lambda \in \spec(K_\omega)} \mathsf{d}_\lambda$ on $L^2(\R_+; \C^2)$, where
+\[
+  \mathsf{d}_\lambda = \begin{pmatrix} 0 & -\partial_r + \frac{\lambda}{r} \\ \partial_r + \frac{\lambda}{r} & 0 \end{pmatrix}.
+\]
+For every $\psi = (\psi_1,\psi_2)^T \in C_0^\infty(\R_+;\C^2)$, the classical one-dimensional Hardy inequality on $\R_+$ gives $\int_0^\infty |\psi_j'(r)|^2\,dr \ge \frac{1}{4}\int_0^\infty r^{-2}|\psi_j(r)|^2\,dr$, and integrating by parts yields
+\[
+  \|\mathsf{d}_\lambda \psi\|^2 = \int_0^\infty \left(|\psi_1'|^2 + |\psi_2'|^2 + \frac{\lambda^2 + \lambda}{r^2}|\psi_1|^2 + \frac{\lambda^2 - \lambda}{r^2}|\psi_2|^2\right) dr
+  \ge \bigl(|\lambda| - \tfrac{1}{2}\bigr)^2 \int_0^\infty \frac{|\psi(r)|^2}{r^2}\,dr,
+\]
+using $\frac{1}{4} + \lambda^2 \pm \lambda = (|\lambda| \pm 1/2)^2 \ge (|\lambda| - 1/2)^2$. Taking the infimum over $|\lambda| \ge \lambda_{\min}(\omega) \ge \lambda_* > 1/2$ yields $\|D_\omega u\|^2 \ge c_* \||x|^{-1} u\|^2$ with $c_* = (\lambda_* - 1/2)^2$. By the Kato--Rellich theorem, adding $-\nu|x|^{-1}$ with $|\nu| < \sqrt{c_*} = \lambda_* - 1/2$ preserves essential self-adjointness on $\dom(D_\omega)$ (with $D_\omega$-bound $|\nu|/\sqrt{c_*} < 1$).
+\end{proof}
+
+\section{High-Precision Numerical Verification}
+
+An accompanying script \texttt{verify\_cassano\_lotoreichik.py} independently verifies:
+\begin{enumerate}
+  \item Exact symbolic derivation of the Riccati barrier derivatives $R'(\theta)|_{R=\pm 1}$ and exact symbolic proofs of Identities~\eqref{eq:idA}--\eqref{eq:idC} for general $m \ge 1$ and explicitly for $m = 0,\dots,15$ in \texttt{SymPy}.
+  \item 50-digit \texttt{mpmath} verification (error $< 10^{-40}$) of all identities, positivity bounds, equatorial values, the $k \le -1 \leftrightarrow k \ge 0$ symmetry reduction, and the $k \ge 1$ gap at $\lambda = 1$.
+  \item High-precision root-finding for $\lambda_{\min}(\omega)$ across $\omega \in (\pi/2,\pi)$ (Table~\ref{tab:lambda-min}), locating the global minimum at $\omega_*/\pi = 0.782361464715$ with $\lambda_* = 0.791527176811$ and $c_* = 0.084988094819$.
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\caption{Lowest positive angular eigenvalue $\lambda_{\min}(\omega)$ and Hardy constant $c(\omega) = (\lambda_{\min}(\omega) - 1/2)^2$ on non-convex cones $\mathcal{C}_\omega$.}
+\label{tab:lambda-min}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+$\omega/\pi$ & $\lambda_{\min}(\omega)$ & $c(\omega) = (\lambda_{\min}(\omega) - 1/2)^2$ \\
+\midrule
+$0.501$ & $0.9984331786$ & $0.2484356335$ \\
+$0.550$ & $0.9306605899$ & $0.1854685437$ \\
+$0.600$ & $0.8773169356$ & $0.1423680699$ \\
+$0.700$ & $0.8099212695$ & $0.0960511933$ \\
+$0.782361$ ($\omega_*/\pi$) & $0.7915271768$ ($\lambda_*$) & $0.0849880948$ ($c_*$) \\
+$0.850$ & $0.8068895341$ & $0.0941811861$ \\
+$0.900$ & $0.8435918568$ & $0.1180553641$ \\
+$0.950$ & $0.9105854565$ & $0.1685804171$ \\
+$0.999$ & $0.9984044181$ & $0.2484069640$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Formalization status.} This proof is currently \emph{not} formalized in Lean~4 (not yet formalized); all symbolic derivations and 50-digit numerical checks are independently reproduced in \texttt{verify\_cassano\_lotoreichik.py}.
+
+\begin{thebibliography}{9}
+
+\bibitem{CassanoLotoreichik2024}
+B.~Cassano and V.~Lotoreichik,
+\emph{Self-adjointness for the MIT bag model on an unbounded cone},
+Mathematische Nachrichten \textbf{297} (2024), no.~3, 1006--1041.
+DOI: \href{https://doi.org/10.1002/mana.202200386}{10.1002/mana.202200386},
+\href{https://arxiv.org/abs/2201.08192}{arXiv:2201.08192}.
+
+\bibitem{DLMF}
+NIST Digital Library of Mathematical Functions,
+\url{https://dlmf.nist.gov/}, Release 1.2.0 (Chapters 14 and 15).
+
+\bibitem{Pankrashkin2025}
+K.~Pankrashkin,
+\emph{MIT bag in non-smooth convex domains},
+Preprint HAL \href{https://hal.science/hal-05283031v1}{hal-05283031v1} (2025).
+
+\end{thebibliography}
+
+\end{document}

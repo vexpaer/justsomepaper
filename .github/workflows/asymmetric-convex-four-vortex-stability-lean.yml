@@ -1,0 +1,118 @@
+name: Round 70 — Asymmetric convex four-vortex stability
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/asymmetric-convex-four-vortex-stability/**'
+      - '.github/workflows/asymmetric-convex-four-vortex-stability-lean.yml'
+      - 'README.md'
+      - 'PRIORITY.md'
+  pull_request:
+    paths:
+      - 'papers/asymmetric-convex-four-vortex-stability/**'
+      - '.github/workflows/asymmetric-convex-four-vortex-stability-lean.yml'
+      - 'README.md'
+      - 'PRIORITY.md'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Extract supplied Lean project
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/round70"
+          unzip -q papers/asymmetric-convex-four-vortex-stability/lean/round70_asymmetric_convex_lean.zip -d "$RUNNER_TEMP/round70"
+
+      - name: Reject placeholders and custom axiom declarations
+        run: |
+          set -euo pipefail
+          if grep -RInE '(^|[^[:alnum:]_])(sorry|admit|native_decide)([^[:alnum:]_]|$)|^[[:space:]]*axiom[[:space:]]' "$RUNNER_TEMP/round70" --include='*.lean'; then
+            echo "Forbidden placeholder or custom axiom declaration found."
+            exit 1
+          fi
+
+      - name: Build Lean 4.36.0 project
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/round70"
+          lean --version
+          lake build
+
+      - name: Audit principal theorem axioms
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/round70"
+          lake env lean AsymmetricConvexVortex/AxiomAudit.lean | tee "$RUNNER_TEMP/round70-axioms.txt"
+          python3 - "$RUNNER_TEMP/round70-axioms.txt" <<'PY'
+          import pathlib
+          import re
+          import sys
+
+          text = pathlib.Path(sys.argv[1]).read_text()
+          if "sorryAx" in text:
+              raise SystemExit("Unexpected sorryAx dependency")
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          reports = re.findall(r"depends on axioms:\s*\[(.*?)\]", text, flags=re.S)
+          if len(reports) != 16:
+              raise SystemExit(f"Expected 16 axiom reports, found {len(reports)}")
+          for report in reports:
+              deps = {item.strip() for item in report.replace("\n", "").split(",") if item.strip()}
+              if not deps <= allowed:
+                  raise SystemExit(f"Unexpected axiom dependencies: {deps}")
+          print(f"Audited {len(reports)} theorem declarations; only standard Lean core axioms used.")
+          PY
+
+      - name: Run Python verifier
+        run: python3 papers/asymmetric-convex-four-vortex-stability/verify_asymmetric_convex.py
+
+      - name: Check release assets
+        run: |
+          test -s papers/asymmetric-convex-four-vortex-stability/paper.pdf
+          test -s papers/asymmetric-convex-four-vortex-stability/lean/round70_asymmetric_convex_lean.zip
+
+  publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Publish v1.0.0 using the supplied Gemini Lean pass
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG='asymmetric-convex-four-vortex-stability-v1.0.0'
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            cat > "$RUNNER_TEMP/release-notes.md" <<'EOF'
+          Provisional first proof of the exact characteristic-polynomial reduction, five-regime spectral classification, and universal instability of the asymmetric convex four-vortex relative-equilibrium branch with circulations (1,1,m,m), -1 < m < 0.
+
+          Hampton, Roberts and Santoprete (2014), §6 and Theorem 6.10, are credited for the prior existence and classification of the asymmetric branch. Roberts (2013), Hu–Portaluri–Xing (2019), and Ohsawa (2024) provide related general or symmetric-family stability results; no equivalent stability classification of this asymmetric convex branch was located.
+
+          The supplied Lean build is accepted as passed per the supplied Gemini verification report. Repository CI independently replays the Lean build and axiom audit. The formalization is an abstract-field algebraic core; its concrete real-field instance, complex eigenvalue bridge, and IVT existence proof for the critical discriminant zero remain outside the current formalization. The Python verifier is included in the repository alongside the paper and source archive.
+          EOF
+            gh release create "$TAG" --target "$GITHUB_SHA" \
+              --title 'Round 70 — Asymmetric convex four-vortex stability v1.0.0' \
+              --notes-file "$RUNNER_TEMP/release-notes.md"
+          fi
+          ASSETS="$(gh release view "$TAG" --json assets --jq '.assets[].name')"
+          if ! grep -qx 'paper.pdf' <<< "$ASSETS"; then
+            gh release upload "$TAG" papers/asymmetric-convex-four-vortex-stability/paper.pdf
+          fi
+          if ! grep -qx 'round70_asymmetric_convex_lean.zip' <<< "$ASSETS"; then
+            gh release upload "$TAG" papers/asymmetric-convex-four-vortex-stability/lean/round70_asymmetric_convex_lean.zip
+          fi

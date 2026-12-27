@@ -1,0 +1,205 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{graphicx}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{A New Obstruction to the Figueroa-Centeno--Ichishima--Muntaner-Batle Conjecture for Multiple Triangles}
+\author{Ximing Wang}
+\date{December 14, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Figueroa-Centeno, Ichishima, and Muntaner-Batle (2005, Conjecture~3) conjectured that $\mu_s(mC_n)=1$ whenever $m\ge1$, $n\ge3$, and $mn\equiv0\pmod4$. We prove a new obstruction for triangle unions: for every even $m\ge2$ and every $k\ge0$, the graph $mC_3\cup kK_1$ admits no super edge-magic total (SEMT) labeling. In particular, $\mu_s(4rC_3)=+\infty\ne1$ for every $r\ge1$, refuting Conjecture~3 on an infinite family. The new mathematical contribution is the previously open branch $m\equiv0\pmod4$. The other two branches are prior: Theorem~7 of the 2005 paper states that $mC_n$ is super edge-magic exactly when $m$ and $n$ are odd, and its Lemma~3 gives $\mu_s(G)=+\infty$ for even graphs with $q/2$ odd, which covers $mC_3$ when $m\equiv2\pmod4$. Combining these results yields the complete classification of $\mu_s(mC_3)$. We include an explicit closed-form labeling for odd $m$ as an alternative construction; its existence statement is already known. We also formalize the general $2$-regular parity obstructions and give explicit SEMT witnesses for $4C_4\cup K_1$, $4C_5\cup K_1$, and $4C_7\cup K_1$. The Lean development uses Lean~4.36.0 and pure \texttt{Init}; the supplied verification report records a successful build, zero \texttt{sorry}, and core axioms only.
+\end{abstract}
+
+\section{Introduction and Preliminaries}
+
+A graph $G = (V, E)$ with $p = |V|$ vertices and $q = |E|$ edges is \emph{super edge-magic total} (SEMT), introduced by Enomoto, Llad\'o, Nakamigawa, and Ringel~(1998), if there exists a bijection $f : V \cup E \to \{1, 2, \dots, p + q\}$ such that $f(V) = \{1, 2, \dots, p\}$ and $f(u) + f(v) + f(uv) = \kappa$ is constant over all edges $uv \in E$. The \emph{super edge-magic deficiency} $\mu_s(G)$, introduced by Figueroa-Centeno, Ichishima, and Muntaner-Batle~(2005), is the minimum nonnegative integer $k$ such that $G \cup kK_1$ is SEMT, or $+\infty$ if no such $k$ exists.
+
+\begin{lemma}[Figueroa-Centeno, Ichishima, and Muntaner-Batle, 2001]\label{lem:consec}
+A graph $G = (V, E)$ with $p$ vertices and $q$ edges is SEMT if and only if there exists a bijection $f_V : V \to \{1, 2, \dots, p\}$ such that the induced edge sums $\{f_V(u) + f_V(v) : uv \in E\}$ form a set of $q$ consecutive integers $\{s, s + 1, \dots, s + q - 1\}$. In that case, $f_E(uv) = p + q + s - (f_V(u) + f_V(v))$ and $\kappa = p + q + s$.
+\end{lemma}
+
+The 2005 paper~\cite{Figueroa2005} records several results on $2$-regular graphs and states Conjecture~3 below. Two results settle parameter branches for $mC_3$ before the present work. Its Theorem~7 (restating the result of Figueroa-Centeno et al.~\cite{Figueroa2002}) states that $mC_n$ is super edge-magic if and only if both $m$ and $n$ are odd, so $\mu_s(mC_3)=0$ for odd $m$. Its Lemma~3 states that $\mu_s(G)=+\infty$ whenever $G$ is an even graph of size $q$ with $q/2$ odd. Since every vertex of $mC_3$ has degree $2$ and $q=3m$, Lemma~3 gives $\mu_s(mC_3)=+\infty$ when $m\equiv2\pmod4$. Consequently, the only branch of the $mC_3$ classification not settled by those prior results is $m\equiv0\pmod4$. The same paper posed the following conjecture, which Gallian's 29th-edition survey~\cite{Gallian2026} (2026, \S5.2) still lists as open:\medskip
+\noindent\textbf{Conjecture (Figueroa-Centeno, Ichishima, and Muntaner-Batle, 2005, Conjecture~3).}
+\emph{For every two integers $m \ge 1$ and $n \ge 3$ with $mn \equiv 0 \pmod 4$, $\mu_s(mC_n) = 1$.}
+\medskip
+
+For $n=3$, the conjectured condition $mn\equiv0\pmod4$ is equivalent to $m\equiv0\pmod4$. In Section~\ref{sec:refutation}, we prove the stronger statement that no even $m$ admits a SEMT labeling after adjoining any finite number of isolated vertices; the new consequence is the refutation for every $m=4r$. Section~\ref{sec:odd} combines this obstruction with the prior odd-$m$ result to state the complete classification, and supplies an explicit odd-$m$ construction. Section~\ref{sec:parity} records the general parity obstructions and sharpness witnesses for $n\ge4$.
+
+\section{Universal Refutation for Even Triangle Unions}\label{sec:refutation}
+
+The key mechanism is an exact quadratic identity relating the edge sums of $K_3$ to its vertex labels and triangle sum.
+
+\begin{lemma}[Triangle Sum-of-Squares Identity]\label{lem:tri_sq}
+For any $a, b, c \in \mathbb{Z}$,
+\[
+(a+b)^2 + (b+c)^2 + (c+a)^2 = (a^2 + b^2 + c^2) + (a+b+c)^2.
+\]
+\end{lemma}
+
+\begin{lemma}[Lagrange's Variance Identity]\label{lem:lagrange}
+For any $N \ge 1$ and any sequence $x_0, \dots, x_{N-1} \in \mathbb{Z}$,
+\[
+2\!\left(N \sum_{i=0}^{N-1} x_i^2 - \Big(\sum_{i=0}^{N-1} x_i\Big)^{\!2}\right) = \sum_{i=0}^{N-1}\sum_{j=0}^{N-1} (x_i - x_j)^2.
+\]
+Moreover, if $y_0 < y_1 < \dots < y_{N-1}$ are strictly increasing integers, then $|y_i - y_j| \ge |i - j|$ for all $i, j$, so
+\[
+\sum_{i,j=0}^{N-1} (y_i - y_j)^2 \ge \sum_{i,j=0}^{N-1} (i - j)^2,
+\]
+with equality if and only if $y_i = y_0 + i$ for all $0 \le i < N$.
+\end{lemma}
+
+\begin{theorem}[Universal Refutation for Even $m \ge 2$]\label{thm:even_mC3}
+For every even integer $m \ge 2$ and every $k \ge 0$, the graph $mC_3 \cup kK_1$ has no SEMT labeling. Hence $\mu_s(mC_3) = +\infty$. In particular, for every $r \ge 1$, $(m, n) = (4r, 3)$ satisfies $mn \equiv 0 \pmod 4$ while $\mu_s(4rC_3) = +\infty \neq 1$.
+\end{theorem}
+
+\begin{proof}
+Suppose $mC_3 \cup kK_1$ has an SEMT labeling. By Lemma~\ref{lem:consec}, there is an injective vertex labeling $f_V$ on $V(mC_3 \cup kK_1)$ whose $N = 3m$ edge sums $e_0, \dots, e_{N-1}$ are consecutive integers $\{s, s+1, \dots, s+N-1\}$. Let $v_0, \dots, v_{N-1}$ be the vertex labels of the $m$ triangles $(v_{3i}, v_{3i+1}, v_{3i+2})$ ($0 \le i < m$), and set $T_i = v_{3i} + v_{3i+1} + v_{3i+2}$.
+
+Summing over all $m$ triangles gives $\sum_{r=0}^{N-1} e_r = 2 \sum_{r=0}^{N-1} v_r = 2 \sum_{i=0}^{m-1} T_i$. Applying Lemma~\ref{lem:tri_sq} to each triangle yields
+\[
+\sum_{r=0}^{N-1} e_r^2 = \sum_{r=0}^{N-1} v_r^2 + \sum_{i=0}^{m-1} T_i^2.
+\]
+Multiplying by $2N = 6m$ and subtracting $2(\sum e_r)^2 = 8(\sum v_r)^2 = 2(\sum v_r)^2 + 6(\sum T_i)^2$, Lemma~\ref{lem:lagrange} yields the exact variance decomposition:
+\[
+\sum_{r,r'=0}^{N-1} (e_r - e_{r'})^2 = \sum_{r,r'=0}^{N-1} (v_r - v_{r'})^2 + 3 \sum_{i,j=0}^{m-1} (T_i - T_j)^2.
+\]
+Because $\{e_r\}$ is a permutation of $\{s, \dots, s+N-1\}$, the left-hand side equals $\sum_{r,r'=0}^{N-1} (r - r')^2$. Because the vertex labels $v_r$ are distinct integers, sorting them as $v'_0 < v'_1 < \dots < v'_{N-1}$ and applying Lemma~\ref{lem:lagrange} gives $\sum (v_r - v_{r'})^2 \ge \sum (r - r')^2$. Since $3\sum (T_i - T_j)^2 \ge 0$, both inequalities must be equalities:
+\begin{enumerate}
+\item $T_i = T_0$ for all $0 \le i < m$, and
+\item $v'_r = v'_0 + r$ for all $0 \le r < 3m$.
+\end{enumerate}
+Summing the vertex labels in two ways gives
+\[
+m T_0 = \sum_{i=0}^{m-1} T_i = \sum_{r=0}^{3m-1} v'_r = 3m v'_0 + \frac{3m(3m-1)}{2}.
+\]
+Multiplying by $2$ and dividing by $m \ge 2$ produces
+\[
+2 T_0 = 6 v'_0 + 3(3m - 1).
+\]
+When $m$ is even, $3(3m - 1)$ is odd, so the right-hand side is odd while the left-hand side is even, a contradiction.
+\end{proof}
+
+\section{Complete Characterization Combining the Prior Cases}\label{sec:odd}
+
+For odd $m$, the existence of a SEMT labeling already follows from Theorem~7 of Figueroa-Centeno, Ichishima, and Muntaner-Batle (2005). We give an explicit closed-form partition of $\{1,\dots,6t+3\}$ into $2t+1$ triangles as an alternative constructive witness; this odd-$m$ existence result is not claimed as new.
+
+\begin{theorem}[Complete Characterization of $\mu_s(mC_3)$]\label{thm:char_mC3}
+For every integer $m \ge 1$,
+\[
+\mu_s(mC_3) =
+\begin{cases}
+0 & \text{if } m \text{ is odd}, \\
++\infty & \text{if } m \text{ is even}.
+\end{cases}
+\]
+\end{theorem}
+
+\begin{proof}
+The even case is Theorem~\ref{thm:even_mC3}. For $m = 2t + 1$ ($t \ge 0$), define $2t + 1$ triangles in two groups:
+\begin{align*}
+\text{Group 1 } (0 \le i \le t): &\quad (1 + i,\; 3t + 2 + i,\; 6t + 3 - 2i), \\
+\text{Group 2 } (0 \le j \le t - 1): &\quad (t + 2 + j,\; 2t + 2 + j,\; 6t + 2 - 2j).
+\end{align*}
+The vertex labels partition $\{1, \dots, 6t+3\}$ into six pairwise disjoint blocks: $[1, t+1]$, $[t+2, 2t+1]$, $[2t+2, 3t+1]$, $[3t+2, 4t+2]$, the odd integers in $[4t+3, 6t+3]$, and the even integers in $[4t+4, 6t+2]$. The induced edge sums are:
+\begin{itemize}
+\item Group~1, edge~0: $3t + 3 + 2i \in \{3t + 3, 3t + 5, \dots, 5t + 3\}$;
+\item Group~2, edge~0: $3t + 4 + 2j \in \{3t + 4, 3t + 6, \dots, 5t + 2\}$;
+\item Group~1, edge~2: $6t + 4 - i \in [5t + 4, 6t + 4]$;
+\item Group~2, edge~2: $7t + 4 - j \in [6t + 5, 7t + 4]$;
+\item Group~2, edge~1: $8t + 4 - j \in [7t + 5, 8t + 4]$;
+\item Group~1, edge~1: $9t + 5 - i \in [8t + 5, 9t + 5]$.
+\end{itemize}
+These six sets form a disjoint partition of $\{3t + 3, \dots, 9t + 5\}$, which has length $6t + 3$. By Lemma~\ref{lem:consec}, $(2t+1)C_3$ is SEMT with $s = 3t+3$ and $\kappa = 15t+9$, so $\mu_s((2t+1)C_3) = 0$.
+\end{proof}
+
+\section{General \texorpdfstring{$2$}{2}-Regular Parity Obstructions and Sharpness for \texorpdfstring{$n \ge 4$}{n >= 4}}\label{sec:parity}
+
+For general $mC_n$ ($m \ge 1, n \ge 3$), summing over all $q = mn$ edges of $mC_n \cup kK_1$ gives $\sum_e (f_V(u_e) + f_V(v_e)) = 2 \sum_{v \in V(mC_n)} f_V(v)$. Comparing with Lemma~\ref{lem:consec}, where $2 \sum_e (f_V(u_e) + f_V(v_e)) = q(2s + q - 1)$, yields two standard parity obstructions. The first is precisely the 2005 Lemma~3 specialized to $mC_n$; we restate it here in a form convenient for the formalization. The second follows from the total vertex-label sum:
+
+\begin{proposition}\label{prop:parity}
+Let $m \ge 1$ and $n \ge 3$.
+\begin{enumerate}
+\item If $mn \equiv 2 \pmod 4$, then $4 \mid q(2s + q - 1)$ is impossible since $2s + q - 1$ is odd; hence $\mu_s(mC_n) = +\infty$.
+\item If $2 \mid mn$, then for $k = 0$ one obtains $2q(q + 1) = q(2s + q - 1)$, i.e.\ $2s = q + 3$, which is impossible; hence $\mu_s(mC_n) \ge 1$.
+\end{enumerate}
+\end{proposition}
+
+Finally, $n = 3$ is the \emph{unique} cycle length where Theorem~\ref{thm:even_mC3} applies: for $n \ge 4$, the sum-of-squares identity of Lemma~\ref{lem:tri_sq} fails because opposite vertices of $C_n$ do not share an edge. Table~\ref{tab:witnesses} records explicit $\mu_s(mC_n) = 1$ witnesses for $n \in \{4, 5, 7\}$ with $mn \equiv 0 \pmod 4$.
+
+\begin{table}[h]
+\centering
+\caption{Explicit SEMT witnesses for $mC_n \cup K_1$ with $mn \equiv 0 \pmod 4$ and $n \ge 4$.}
+\label{tab:witnesses}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Graph & $(s, \kappa)$ & $K_1$ label & Cycle vertex labels \\
+\midrule
+$4C_4 \cup K_1$ & $(11, 44)$ & $5$ & $[1,11,3,17],\; [2,13,12,14],\; [15,8,16,6],\; [7,10,9,4]$ \\
+$4C_5 \cup K_1$ & $(12, 53)$ & $16$ & $[1,15,2,10,20],\; [11,18,13,14,8],\; [3,17,7,6,12],\; [19,9,5,21,4]$ \\
+$4C_7 \cup K_1$ & $(17, 74)$ & $8$ & $[1,19,22,17,11,23,21],\; [2,24,18,15,28,12,25],\; [3,16,13,5,20,4,27],\; [6,26,10,7,14,9,29]$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Lean 4.36.0 Formalization and Verification Summary}
+\begingroup\sloppy
+
+All results are formally verified in pure \texttt{Init}-only Lean~4.36.0 (five substantive modules plus the root aggregator; six Lean source files and 1,514 total lines; 92 declarations; zero Mathlib, zero \texttt{sorry}, zero \texttt{native\_decide}, zero warnings, depending only on the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}):
+\begin{itemize}
+\item \texttt{MC3SuperEdgeMagic/Defs.lean} (216 lines): \texttt{IsSuperEdgeMagicTotal}, \texttt{isSEMT\_iff\_consecutive} (Lemma~\ref{lem:consec}), \texttt{mCnEndpoints}, and deficiency predicates \texttt{MuSZero}, \texttt{MuSOne}, \texttt{MuSInfinite}.
+\item \texttt{MC3SuperEdgeMagic/Lagrange.lean} (258 lines): \texttt{lagrange\_identity}, \texttt{strictMono\_lagrange\_lb}, and \texttt{strictMono\_lagrange\_rigidity} (Lemma~\ref{lem:lagrange}).
+\item \texttt{MC3SuperEdgeMagic/EvenTriangles.lean} (553 lines): \texttt{even\_mC3\_no\_SEMT}, \texttt{muSInfinite\_even\_mC3}, and \texttt{refutation\_4r\_C3} (Theorem~\ref{thm:even_mC3}).
+\item \texttt{MC3SuperEdgeMagic/OddTriangles.lean} (176 lines): \texttt{muSZero\_odd\_mC3}, \texttt{mC3\_complete\_characterization}, and \texttt{mC3\_muSZero\_iff\_odd} (Theorem~\ref{thm:char_mC3}).
+\item \texttt{MC3SuperEdgeMagic/ParityAndWitnesses.lean} (299 lines): \texttt{muSInfinite\_mod4\_eq\_2}, \texttt{even\_edges\_not\_muSZero} (Proposition~\ref{prop:parity}), and \texttt{decide}-checked witnesses \texttt{witness\_4C4\_K1\_muSOne} and \texttt{witness\_4C5\_K1\_muSOne}.
+\end{itemize}
+An independent zero-dependency Python~3 script (\texttt{verify\_mC3\_super\_edge\_magic.py}) additionally checks all $3{,}600$ edge-sum partitions for $4C_3$ (1,800 in each parity class; max distinct vertices $= 11 < 12$), the exact variance identity for $m = 2 \dots 40$, the closed-form $(2t+1)C_3$ construction for $t = 0 \dots 200$, and all three witnesses in Table~\ref{tab:witnesses}.
+
+\endgroup
+
+\begin{thebibliography}{9}
+\bibitem{Enomoto1998}
+H.~Enomoto, A.~S.~Llad\'o, T.~Nakamigawa, and G.~Ringel,
+\emph{Super edge-magic graphs},
+SUT J.\ Math.\ \textbf{34} (1998), 105--109.
+
+\bibitem{Figueroa2001}
+R.~M.~Figueroa-Centeno, R.~Ichishima, and F.~A.~Muntaner-Batle,
+\emph{The place of super edge-magic labelings among other classes of labelings},
+Discrete Math.\ \textbf{231} (2001), 153--168.
+
+\bibitem{Figueroa2002}
+R.~M.~Figueroa-Centeno, R.~Ichishima, and F.~A.~Muntaner-Batle,
+\emph{On super edge-magic graphs},
+Ars Combin.\ \textbf{64} (2002), 81--95.
+
+\bibitem{Figueroa2005}
+R.~M.~Figueroa-Centeno, R.~Ichishima, and F.~A.~Muntaner-Batle,
+\emph{Some new results on the super edge-magic deficiency of graphs},
+J.\ Combin.\ Math.\ Combin.\ Comput.\ \textbf{55} (2005), 17--31.
+Available at \url{https://combinatorialpress.com/article/jcmcc/Volume\%20055/vol-055-paper\%202.pdf}.
+
+\bibitem{Gallian2026}
+J.~A.~Gallian,
+\emph{A Dynamic Survey of Graph Labeling},
+Electron.\ J.\ Combin.\ (2026), \#DS6, 29th edition.
+Available at \url{https://www.combinatorics.org/files/Surveys/ds6/ds6v29-2026.pdf}.
+
+\end{thebibliography}
+
+\end{document}

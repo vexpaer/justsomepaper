@@ -1,0 +1,5 @@
+PASS: all 1296 Hilbert–Schmidt Gram entries of the pure Hodge reduction
+PASS: both chiral Clifford relations for the six Hodge matrices
+PASS: direct physical purity and all phased two-slice identities on four exact complex samples
+PASS: adjacent signed pair certificates through dimension 64, including odd sizes
+PASS: exact polarized Gram identities and nonnegative surplus

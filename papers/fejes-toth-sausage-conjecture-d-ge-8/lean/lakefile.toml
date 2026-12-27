@@ -1,0 +1,6 @@
+name = "FejesTothSausageD8"
+version = "0.1.0"
+defaultTargets = ["FejesTothSausageD8"]
+
+[[lean_lib]]
+name = "FejesTothSausageD8"

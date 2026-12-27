@@ -1,0 +1,262 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Complete Resolution and Lean 4 Formalization of Conjecture 21\\
+on $(a,1)$-Vertex-Antimagic Edge Labelings of $tK_4$}
+\author{Ximing Wang}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a complete, constructive proof of Conjecture~21 of Ba\v{c}a, Semani\v{c}ov\'a-Fe\v{n}ov\v{c}\'ikov\'a, Wang, and Zhang (\emph{J.\ Appl.\ Math.}, 2015, Art.\ ID 320616), which asserts that $tK_4$---the disjoint union of $t$ copies of the complete graph $K_4$---admits an $(a,1)$-vertex-antimagic edge labeling for every $t \ge 2$. Ba\v{c}a et al.\ previously established that $t=1$ is impossible and verified $2 \le t \le 9$ by computer search; those cases are not new results of this note and are included solely for completeness and uniform formalization. The new contribution here is a closed-form affine-interval family with offset $a = 7t + 2$ covering every even $t = 2m$ ($m \ge 1$) and every odd $t = 2m + 3$ ($m \ge 1$), resolving the entire infinite range $t \ge 10$ (and uniformly reproducing $t = 2, 4, 5, 6, 7, 8, 9$, plus an explicit witness for $t = 3$). By the standard duality between $(a,1)$-vertex-antimagic edge labelings and $E$-super vertex-magic total ($E$-SVMT, or strong vertex-magic total) labelings, this also resolves Conjecture~2 of Tao-Ming Wang (\emph{Mathematics} 13(24), 3969, December 2025): $tK_4$ admits an $E$-SVMT labeling with magic constant $k = 17t + 2$ if and only if $t \ge 2$. All statements are formally verified in pure \texttt{Init}-only Lean~4.36.0 with zero \texttt{sorry}, zero \texttt{native\_decide}, zero warnings, no Mathlib dependency, and only standard core axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), supplemented by a reproducible Python~3 verification script for $t = 1$ (exhaustive 720-permutation check) and $2 \le t \le 500$.
+\end{abstract}
+
+\section{Problem Statement, Prior Results, and Literature Search}
+
+\begin{definition}
+Let $G = (V, E)$ be a finite simple graph with $|V| = p$ vertices and $|E| = q$ edges. An \emph{$(a,d)$-vertex-antimagic edge labeling} ($(a,d)$-VAE labeling) is a bijection $f : E \to \{1, 2, \dots, q\}$ such that the induced vertex weights
+\[
+  w_f(u) := \sum_{e \ni u} f(e), \qquad u \in V,
+\]
+form the arithmetic progression $\{a, a + d, a + 2d, \dots, a + (p-1)d\}$ for some integer $a$. We focus on $d = 1$, i.e., $(a,1)$-VAE labelings.
+\end{definition}
+
+\begin{definition}
+A bijection $\lambda : V \cup E \to \{1, 2, \dots, p + q\}$ is an \emph{$E$-super vertex-magic total labeling} ($E$-SVMT labeling; also called a \emph{strong vertex-magic total labeling}) with magic constant $k$ if $\lambda(E) = \{1, 2, \dots, q\}$ and for every $u \in V$,
+\[
+  \lambda(u) + \sum_{e \ni u} \lambda(e) = k.
+\]
+\end{definition}
+
+On any finite graph $G$ with $p$ vertices and $q$ edges, an $(a,1)$-VAE labeling $f : E \to \{1, \dots, q\}$ with weights $\{a, a+1, \dots, a+p-1\}$ is equivalent to an $E$-SVMT labeling $\lambda$ with $\lambda|_E = f$, vertex labels $\lambda(u) = (a + q + p) - w_f(u) \in \{q+1, \dots, q+p\}$, and magic constant $k = a + q + p$. (Swaminathan and Jeyanthi, 2003; restated as Theorem~2 in Wang, 2025.) For $G = tK_4$, we have $p = 4t$ and $q = 6t$, so $a = 7t + 2$ corresponds to $k = 7t + 2 + 6t + 4t = 17t + 2$.
+
+\begin{conjecture}[Ba\v{c}a, Semani\v{c}ov\'a-Fe\v{n}ov\v{c}\'ikov\'a, Wang, and Zhang, 2015, Conjecture~21]
+For every integer $t \ge 2$, the graph $tK_4$ admits an $(a,1)$-vertex-antimagic edge labeling.
+\end{conjecture}
+
+\paragraph{Literature Location and Prior Status.}
+The conjecture appears as Conjecture~21 in M.\ Ba\v{c}a, A.\ Semani\v{c}ov\'a-Fe\v{n}ov\v{c}\'ikov\'a, T.-M.\ Wang, and G.-H.\ Zhang, ``On $(a,1)$-Vertex-Antimagic Edge Labeling of Regular Graphs,'' \emph{Journal of Applied Mathematics}, Vol.~2015, Article ID~320616, 7~pages (\href{https://doi.org/10.1155/2015/320616}{DOI: 10.1155/2015/320616}; indexed on Project Euclid, IDEAS/RePEc, and ResearchGate). It is cited as reference \texttt{[425]} in Joseph A.\ Gallian's \emph{A Dynamic Survey of Graph Labeling}, 29th edition (\emph{The Electronic Journal of Combinatorics}, \texttt{\#DS6}, November~6, 2026).
+
+\medskip
+\noindent\textbf{Distinction between prior results and new contribution.}
+\begin{itemize}
+  \item \emph{Previously known (not new results of this paper):} Ba\v{c}a et al.\ (2015) proved that $t=1$ ($K_4$) admits no $(a,1)$-VAE labeling and verified computationally that $tK_4$ admits an $(a,1)$-VAE labeling for $2 \le t \le 9$.
+  \item \emph{New contribution of this paper:} We provide explicit, uniform closed-form affine-interval families proving existence for all even $t = 2m$ ($m \ge 1$) and all odd $t = 2m + 3$ ($m \ge 1$), thereby settling the entire open infinite range $t \ge 10$ (and uniformly reproving $t \in \{2, 4, 5, 6, 7, 8, 9\}$). We also include a short algebraic proof of $t=1$ and an explicit witness for $t=3$ so that the Lean~4 formalization yields a self-contained characterization for all $t \ge 1$.
+\end{itemize}
+
+\paragraph{Nearest-Precedent Literature Search (Including $E$-SVMT Synonyms).}
+To confirm that no synonymous $E$-super vertex-magic total ($E$-SVMT) or strong VMTL solution existed for $tK_4$ ($t \ge 10$), we searched across Gallian's 29th edition survey (\texttt{ds6v29-2026.pdf}), arXiv, Project Euclid, IDEAS/RePEc, ResearchGate, MDPI, Combinatorial Press, OEIS, Palomar, \texttt{google-deepmind/formal-conjectures}, \texttt{qed.bot}, and \texttt{lefttosolve}. The closest precedents in the literature are:
+\begin{itemize}
+  \item \textbf{Wang (December 12, 2025):} T.-M.\ Wang, ``On Vertex Magic 3-Regular Graphs with a Perfect Matching,'' \emph{Mathematics} 13(24), 3969 (\href{https://doi.org/10.3390/math13243969}{DOI: 10.3390/math13243969}). In Section~5 (\emph{Concluding Remarks}), noting $H_{3,4} = K_4$, the original coauthor explicitly restates the exact problem as open in $E$-SVMT form (\textbf{Conjecture~2}: ``The disjoint union $tK_4$ admits an $E$-super vertex magic labeling for each $t \ge 2$''), again citing only computer checks for $2 \le t \le 9$.
+  \item \textbf{Swaminathan and Jeyanthi (2003):} ``Super vertex magic labeling,'' \emph{Indian J.\ Pure Appl.\ Math.}\ 34(6), 935--939, which introduced $E$-SVMT labelings and established their equivalence with $(a,1)$-VAE labelings.
+  \item \textbf{Marimuthu and Balakrishnan (2012); Wang and Zhang (2014, 2015); Marimuthu and Kumar (2015):} Studied $E$-SVMT labelings of even-regular graphs, circulants, Harary graphs, and odd-regular graphs with special 3-factors (quasi-prisms of type~I), leaving $tK_4$ ($t \ge 10$) unresolved (\emph{Discrete Appl.\ Math.}\ 160, 1766--1774; \emph{Discrete Appl.\ Math.}\ 178, 160--162; \emph{Electron.\ Notes Discret.\ Math.}\ 48, 49--56; \emph{Appl.\ Math.\ Comput.}\ 268, 657--663). Note that Wang (2025) introduces type~II quasi-prisms to cover even copies of certain graphs, which applies to $K_{4s}$ for $s \ge 2$ (using $GP(2s,1)$) rather than $K_4$.
+  \item \textbf{Distinction from $V$-super VMTL and ordinary VMTL:} For the \emph{dual} condition $\lambda(V) = \{1,\dots,p\}$ ($V$-super VMTL), MacDougall, Miller, and Sugeng (2004) showed $2K_4$ admits a super VMTL, which lifts to even $2mK_4$ (and does not exist for odd $t$); for ordinary (non-super) VMTL, Gray and MacDougall (2009, 2012, \emph{Discrete Math.}\ 309, 5986--5999; \emph{Discrete Appl.\ Math.}\ 160, 1114--1125) studied disjoint unions and assemblages. Neither resolves $E$-SVMT (strong VMTL, where $\lambda(E) = \{1,\dots,6t\}$) for $tK_4$.
+\end{itemize}
+No published proof for $t \ge 10$, no prior Lean formalization, and no open registry entry were found.
+
+\section{Main Results}
+
+In each copy $i \in \{0, \dots, t-1\}$ of $K_4$, label the four vertices $v_{i,0}, v_{i,1}, v_{i,2}, v_{i,3}$ and order the six edges as
+\[
+  e_{i,0} = v_{i,0}v_{i,1}, \quad
+  e_{i,1} = v_{i,2}v_{i,3}, \quad
+  e_{i,2} = v_{i,0}v_{i,2}, \quad
+  e_{i,3} = v_{i,1}v_{i,3}, \quad
+  e_{i,4} = v_{i,0}v_{i,3}, \quad
+  e_{i,5} = v_{i,1}v_{i,2}.
+\]
+Here $(e_{i,0}, e_{i,1})$, $(e_{i,2}, e_{i,3})$, and $(e_{i,4}, e_{i,5})$ are the three opposite edge pairs in copy $i$, and the four vertex weights are
+\begin{align*}
+  w(v_{i,0}) &= g(i,0) + g(i,2) + g(i,4), &
+  w(v_{i,1}) &= g(i,0) + g(i,3) + g(i,5), \\
+  w(v_{i,2}) &= g(i,1) + g(i,2) + g(i,5), &
+  w(v_{i,3}) &= g(i,1) + g(i,3) + g(i,4).
+\end{align*}
+
+\begin{theorem}[Impossibility for $t=1$; prior result of Ba\v{c}a et al., 2015]\label{thm:t1}
+$K_4$ does not admit an $(a,1)$-VAE labeling for any integer $a$.
+\end{theorem}
+
+\begin{theorem}[Existence for all $t \ge 2$; new for all $t \ge 10$]\label{thm:tge2}
+For every integer $t \ge 2$, $tK_4$ admits an $(a,1)$-VAE labeling with $a = 7t + 2$.
+\end{theorem}
+
+\begin{corollary}[Complete Characterization]\label{cor:char}
+For every integer $t \ge 1$, the following are equivalent:
+\begin{enumerate}
+  \item $t \ge 2$;
+  \item $tK_4$ admits an $(a,1)$-VAE labeling (achieved with $a = 7t + 2$);
+  \item $tK_4$ admits an $E$-SVMT labeling (achieved with magic constant $k = 17t + 2$).
+\end{enumerate}
+\end{corollary}
+
+\section{Proof of Theorem~\ref{thm:t1} (\texorpdfstring{$t = 1$}{t = 1})}
+
+Suppose $g : \{0,\dots,5\} \to \{1,\dots,6\}$ is a bijection giving an $(a,1)$-VAE labeling of $K_4$. Each edge contributes to two vertex weights, so
+\[
+  \sum_{r=0}^3 w(v_{0,r}) = 2 \sum_{k=0}^5 g(0,k) = 2(1 + 2 + 3 + 4 + 5 + 6) = 42.
+\]
+On the other hand, the four vertex weights form $\{a, a+1, a+2, a+3\}$, whose sum is $4a + 6$. Hence $4a + 6 = 42$, forcing $a = 9$ and $\{w(v_{0,0}), w(v_{0,1}), w(v_{0,2}), w(v_{0,3})\} = \{9, 10, 11, 12\}$.
+
+Among the three partitions of $\{9, 10, 11, 12\}$ into two disjoint pairs:
+\begin{itemize}
+  \item $\{9, 12\}$ and $\{10, 11\}$ have equal sums $21 = 21$;
+  \item $\{9, 11\}$ and $\{10, 12\}$ have sum difference $\pm 2$;
+  \item $\{9, 10\}$ and $\{11, 12\}$ have sum difference $\pm 4$.
+\end{itemize}
+In particular, one of the three partitions must yield equal sums $21 = 21$. However, for the three natural pairings of vertices in $K_4$:
+\begin{align*}
+  (w(v_{0,0}) + w(v_{0,1})) - (w(v_{0,2}) + w(v_{0,3})) &= 2\bigl(g(0,0) - g(0,1)\bigr) \neq 0, \\
+  (w(v_{0,0}) + w(v_{0,2})) - (w(v_{0,1}) + w(v_{0,3})) &= 2\bigl(g(0,2) - g(0,3)\bigr) \neq 0, \\
+  (w(v_{0,0}) + w(v_{0,3})) - (w(v_{0,1}) + w(v_{0,2})) &= 2\bigl(g(0,4) - g(0,5)\bigr) \neq 0,
+\end{align*}
+since $g$ is injective. Thus no partition of the four vertex weights can have equal sums, contradicting $\{9, 10, 11, 12\}$. \qed
+
+\section{Explicit Construction for Even \texorpdfstring{$t = 2m$ ($m \ge 1$)}{t = 2m (m >= 1)}}
+
+For $t = 2m$ ($m \ge 1$), define $g(i,k)$ on copies $0 \le i < 2m$ in two halves:
+\begin{itemize}
+  \item For $0 \le i < m$:
+  \[
+    g(i, 0..5) = (i+1,\; m+1+i,\; 10m+1+i,\; 8m+1+i,\; 10m-i,\; 7m-i).
+  \]
+  \item For $m \le i < 2m$, setting $j = i - m \in \{0, \dots, m-1\}$:
+  \[
+    g(i, 0..5) = (2m+1+j,\; 5m+1+j,\; 4m+1+j,\; 3m+1+j,\; 8m-j,\; 12m-j).
+  \]
+\end{itemize}
+\begin{itemize}
+  \item \textbf{Edge intervals (12 blocks of length $m$):}
+  $[1,m]$ ($0 \le i < m, k=0$), $[m+1,2m]$ ($k=1$), $[2m+1,3m]$ ($m \le i < 2m, k=0$), $[3m+1,4m]$ ($k=3$), $[4m+1,5m]$ ($k=2$), $[5m+1,6m]$ ($k=1$), $[6m+1,7m]$ ($0 \le i < m, k=5$), $[7m+1,8m]$ ($m \le i < 2m, k=4$), $[8m+1,9m]$ ($0 \le i < m, k=3$), $[9m+1,10m]$ ($0 \le i < m, k=4$), $[10m+1,11m]$ ($0 \le i < m, k=2$), and $[11m+1,12m]$ ($m \le i < 2m, k=5$). These 12 intervals are pairwise disjoint and partition $\{1, \dots, 12m\} = \{1, \dots, 6t\}$, and each block is strictly monotone in $i$ (step $+1$ or $-1$).
+  \item \textbf{Vertex weights (8 blocks of length $m$):}
+  Direct summation gives:
+  \begin{align*}
+    \text{For } 0 \le i < m:\quad w(v_{i,0..3}) &= (20m+2+i,\; 15m+2+i,\; 18m+2+i,\; 19m+2+i), \\
+    \text{For } m \le i < 2m:\quad w(v_{i,0..3}) &= (14m+2+j,\; 17m+2+j,\; 21m+2+j,\; 16m+2+j).
+  \end{align*}
+  These 8 intervals are $[14m+2, 15m+1], [15m+2, 16m+1], \dots, [21m+2, 22m+1]$, which are pairwise disjoint and partition $\{14m+2, \dots, 22m+1\} = \{7t+2, \dots, 11t+1\}$.
+\end{itemize}
+Thus $g$ is a $(7t+2, 1)$-VAE labeling of $tK_4$ for all even $t \ge 2$. \qed
+
+\section{Explicit Construction for Odd \texorpdfstring{$t \ge 3$}{t >= 3}}
+
+\subsection{Base Case \texorpdfstring{$t = 3$}{t = 3}}
+For $t = 3$ ($a = 7(3)+2 = 23$, previously covered by Ba\v{c}a et al.'s $2 \le t \le 9$ search), the explicit edge labeling
+\[
+  g(0, 0..5) = (12, 18, 10, 13, 3, 1), \quad
+  g(1, 0..5) = (2, 7, 6, 9, 16, 17), \quad
+  g(2, 0..5) = (4, 11, 5, 8, 14, 15)
+\]
+uses every label in $\{1, \dots, 18\}$ once and produces vertex weights
+\[
+  w(v_{0,0..3}) = (25, 26, 29, 34), \quad
+  w(v_{1,0..3}) = (24, 28, 30, 32), \quad
+  w(v_{2,0..3}) = (23, 27, 31, 33),
+\]
+which cover $\{23, 24, \dots, 34\}$ bijectively.
+
+\subsection{General Odd Case \texorpdfstring{$t = 2m + 3$ ($m \ge 1$, i.e., $t \ge 5$)}{t = 2m + 3 (m >= 1)}}
+For $t = 2m + 3$ ($m \ge 1$), define $g(i, k)$ on $0 \le i < 2m + 3$ across five branches:
+\begin{itemize}
+  \item \textbf{Branch 0 ($0 \le i < m$):}
+  $g(i, 0..5) = (2+i,\; m+2+i,\; 9m+14+i,\; 11m+18+i,\; 9m+13-i,\; 5m+7-i)$.
+  \item \textbf{Branch 1 ($m \le i < 2m$, $j = i - m$):}
+  $g(i, 0..5) = (7m+12+j,\; 5m+8+j,\; 6m+12+j,\; 10m+18+j,\; 4m+3-j,\; 3m+3-j)$.
+  \item \textbf{Branch 2 ($i = 2m$):}
+  $g(2m, 0..5) = (1,\; 4m+7,\; 4m+4,\; 6m+8,\; 12m+18,\; 10m+17)$.
+  \item \textbf{Branch 3 ($i = 2m+1$):}
+  $g(2m+1, 0..5) = (4m+5,\; 2m+2,\; 6m+11,\; 8m+13,\; 10m+16,\; 8m+12)$.
+  \item \textbf{Branch 4 ($i = 2m+2$):}
+  $g(2m+2, 0..5) = (10m+15,\; 10m+14,\; 6m+10,\; 4m+6,\; 6m+9,\; 2m+3)$.
+\end{itemize}
+
+The 30 edge-label pieces (12 linear intervals of length $m$ from Branches~0 and~1, interleaved with 18 singletons from Branches~2, 3, and~4) form a strictly increasing partition of $\{1, 2, \dots, 12m + 18\} = \{1, \dots, 6t\}$:
+\begin{align*}
+  &\{1\},\; [2, m+1],\; [m+2, 2m+1],\; \{2m+2\},\; \{2m+3\},\; [2m+4, 3m+3],\; [3m+4, 4m+3], \\
+  &\{4m+4\},\; \{4m+5\},\; \{4m+6\},\; \{4m+7\},\; [4m+8, 5m+7],\; [5m+8, 6m+7],\; \{6m+8\}, \\
+  &\{6m+9\},\; \{6m+10\},\; \{6m+11\},\; [6m+12, 7m+11],\; [7m+12, 8m+11],\; \{8m+12\}, \\
+  &\{8m+13\},\; [8m+14, 9m+13],\; [9m+14, 10m+13],\; \{10m+14\},\; \{10m+15\},\; \{10m+16\}, \\
+  &\{10m+17\},\; [10m+18, 11m+17],\; [11m+18, 12m+17],\; \{12m+18\}.
+\end{align*}
+Since every interval piece has step $+1$ or $-1$ in $i$ (or $j$), $g$ is injective and hence a bijection onto $\{1, \dots, 6t\}$.
+
+Direct summation of the three incident edges gives the vertex weights:
+\begin{align*}
+  \text{Branch 0 ($0 \le i < m$):}\quad & (18m+29+i,\; 16m+27+i,\; 15m+23+i,\; 21m+33+i), \\
+  \text{Branch 1 ($m \le i < 2m$):}\quad & (17m+27+j,\; 20m+33+j,\; 14m+23+j,\; 19m+29+j), \\
+  \text{Branch 2 ($i = 2m$):}\quad & (16m+23,\; 16m+26,\; 18m+28,\; 22m+33), \\
+  \text{Branch 3 ($i = 2m+1$):}\quad & (20m+32,\; 20m+30,\; 16m+25,\; 20m+31), \\
+  \text{Branch 4 ($i = 2m+2$):}\quad & (22m+34,\; 16m+24,\; 18m+27,\; 20m+29).
+\end{align*}
+These 20 pieces (8 intervals of length $m$ and 12 singletons) form the strictly increasing partition
+\begin{align*}
+  &[14m+23, 15m+22],\; [15m+23, 16m+22],\; \{16m+23\},\; \{16m+24\},\; \{16m+25\},\; \{16m+26\}, \\
+  &[16m+27, 17m+26],\; [17m+27, 18m+26],\; \{18m+27\},\; \{18m+28\},\; [18m+29, 19m+28], \\
+  &[19m+29, 20m+28],\; \{20m+29\},\; \{20m+30\},\; \{20m+31\},\; \{20m+32\},\; [20m+33, 21m+32], \\
+  &[21m+33, 22m+32],\; \{22m+33\},\; \{22m+34\}
+\end{align*}
+of $\{14m+23, \dots, 22m+34\} = \{7t+2, \dots, 11t+1\}$. Hence $g$ is a $(7t+2, 1)$-VAE labeling for every odd $t \ge 5$, completing the proof of Theorem~\ref{thm:tge2} and Corollary~\ref{cor:char}. \qed
+
+\section{Lean 4 Formalization and Computational Verification}
+
+\paragraph{Lean 4 Formalization.}
+The complete proof has been formalized in Lean~4.36.0 using only the core \texttt{Init} library (no Mathlib dependency), with zero \texttt{sorry}, zero \texttt{native\_decide}, and zero compiler warnings. Every main theorem depends solely on the three standard Lean axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+\begin{table}[!ht]
+\centering
+\small
+\begin{tabular}{@{}l p{8.4cm} r@{}}
+\toprule
+File & Role & Lines \\
+\midrule
+\texttt{TK4VAE/Defs.lean} & Graph model, $(a,1)$-VAE \& $E$-SVMT definitions, duality lemma & 83 \\
+\texttt{TK4VAE/Impossibility.lean} & Proof of Theorem~\ref{thm:t1} ($t=1$ impossibility) & 84 \\
+\texttt{TK4VAE/EvenCase.lean} & Proof of Theorem~\ref{thm:tge2} for even $t = 2m$ ($m \ge 1$) & 192 \\
+\texttt{TK4VAE/OddCase.lean} & Proof of Theorem~\ref{thm:tge2} for $t=3$ and odd $t = 2m+3$ ($m \ge 1$) & 617 \\
+\texttt{TK4VAE/Main.lean} & Combined theorems and $E$-SVMT characterization & 61 \\
+\texttt{TK4VAE.lean} & Root module and \texttt{\#print axioms} audit & 17 \\
+\midrule
+\textbf{Total} & & \textbf{1,054} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent The main formalized theorems are:
+\begin{itemize}
+  \item \texttt{TK4VAE.not\_exists\_a1vae\_one} (Theorem~\ref{thm:t1}),
+  \item \texttt{TK4VAE.exists\_a1vae\_of\_ge\_two} (Theorem~\ref{thm:tge2}),
+  \item \texttt{TK4VAE.conjecture21\_complete\_characterization} (Corollary~\ref{cor:char}, $(a,1)$-VAE equivalence),
+  \item \texttt{TK4VAE.conjecture21\_esvmt\_characterization} (Corollary~\ref{cor:char}, $E$-SVMT equivalence, $k = 17t+2$).
+\end{itemize}
+
+\paragraph{Computational Verification.}
+The accompanying script \texttt{verify\_tk4\_vae.py} exhaustively checks all $6! = 720$ edge labelings for $t=1$ and verifies exact edge bijectivity onto $\{1,\dots,6t\}$, vertex-weight bijectivity onto $\{7t+2,\dots,11t+1\}$, and $E$-SVMT duality ($k = 17t+2$) for every $2 \le t \le 500$ (499/499 instances pass; certificate recorded in \texttt{verify\_tk4\_vae\_certificate.txt}).
+
+\paragraph{AI Assistance Disclosure.}
+Literature retrieval, closed-form discovery, Lean~4.36.0 formalization, Python~3 verification scripting, and manuscript drafting were carried out with Gemini (Google) as an AI research assistant under the author's direction. All mathematical claims and code were deterministically verified by the Lean~4.36.0 compiler (\texttt{lake build}) and Python~3.
+
+\end{document}

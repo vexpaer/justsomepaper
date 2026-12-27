@@ -1,0 +1,105 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,hyperref}
+\hypersetup{pdfauthor={Ximing Wang},hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A Quantitative Mixing Remainder for the Wigner--Husimi Inequality}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 24, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We quantify the known pure-to-mixed reduction of the conjectured sharp one-mode Wigner--Husimi inequality by a squared pairwise total-variation remainder between normalized Husimi square roots. The coefficient in the abstract density inequality is sharp. In particular every probability mixture of coherent projectors has an explicit Gaussian error-function gap, bounded below also by its linear entropy divided by \(\pi\). These refinements are unconditional on coherent mixtures and conditional on the component inequalities for unrestricted ensembles; they do not establish F19 for arbitrary pure states.
+\end{abstract}
+
+\section{Sharp abstract remainder}
+Let \(f_i\ge0\) be probability densities on a measure space and let \(\alpha_i\) be probability weights on a finite or countable index set. Discard zero weights. The following holds also for a jointly measurable probability-indexed family, with sums replaced by integrals.
+\begin{lemma}
+\[
+ \left(\int\sqrt{\sum_i\alpha_i f_i^2}\right)^2
+ \ge 1+\frac12\sum_{i,j}\alpha_i\alpha_j\|f_i-f_j\|_1^2.
+ \tag{1}
+\]
+The coefficient \(1/2\) is sharp for general densities.
+\end{lemma}
+\begin{proof}
+Put \(\mu=\sum_i\alpha_i f_i\) and \(v=\tfrac12\sum_{ij}\alpha_i\alpha_j(f_i-f_j)^2\). Whenever the left side is finite, the pointwise variance identity gives \(\sum_i\alpha_i f_i^2=\mu^2+v\) almost everywhere; this follows by Tonelli and Cauchy--Schwarz, including the infinite case. Hilbert-space triangle inequality for the two-vector \((\mu,\sqrt v)\) gives
+\[
+ \int\sqrt{\mu^2+v}\ge \sqrt{1+(\int\sqrt v)^2}.
+\]
+The same inequality for the vector of weighted absolute differences gives
+\[
+ \int\sqrt v\ \ge\
+ \left(\frac12\sum_{ij}\alpha_i\alpha_j
+       (\int |f_i-f_j|)^2\right)^{1/2}.
+\]
+For countable indices one can first take finite collections of difference coordinates and pass to the limit by monotonicity; for probability-indexed families the second inequality is integral Minkowski in \(L^2(\alpha\times\alpha)\) (equivalently, scalar Cauchy--Schwarz and Tonelli applied twice). An infinite left side is trivial. For sharpness take two equally weighted densities on two points, \(f_1=(1/2+t,1/2-t)\) and \(f_2=(1/2-t,1/2+t)\) with \(0<t\le1/2\). The square on the left equals \(1+4t^2\), and \(\sum_{ij}\alpha_i\alpha_j\|f_i-f_j\|_1^2=8t^2\).
+\end{proof}
+
+\section{Quantitative pure-to-mixed transfer}
+Use the normalization of Gagatsos \cite{gagatsos}: \(r=(x,p)\), \([\hat x,\hat p]=i\), \(\int W_\rho=\int Q_\rho=1\), and
+\[
+ M(\rho)=\int_{\mathbb R^2}\sqrt{Q_\rho(r)}\,dr,\qquad
+ \Delta(\rho)=\frac{M(\rho)^2}{8\pi}-\|W_\rho\|_1 .
+\]
+The general conjecture F19 requires \(\Delta\ge0\) and characterizes equality. Gagatsos's Proposition 1 already proves qualitative concavity of \(M^2\) and the strict pure-to-mixed transfer. The next theorem strengthens the transfer quantitatively.
+\begin{theorem}
+For a probability ensemble \(\rho=\sum_i p_i\rho_i\) with \(M(\rho)<\infty\), put
+\[
+ a_i=M(\rho_i),\quad A=\sum_i p_i a_i^2,\quad
+ \alpha_i=\frac{p_i a_i^2}{A},\quad f_i=\frac{\sqrt{Q_{\rho_i}}}{a_i}.
+\]
+Then, without assuming F19 for the components,
+\[
+ \Delta(\rho) \ge
+ \sum_i p_i\Delta(\rho_i)
+ +\frac{A}{16\pi}\sum_{i,j}\alpha_i\alpha_j\|f_i-f_j\|_1^2.
+ \tag{2}
+\]
+\end{theorem}
+\begin{proof}
+Positive-weight \(a_i\) are finite and positive. By Minkowski for the vector \((\sqrt{p_iQ_{\rho_i}})_i\), \(A\le M(\rho)^2\), so \(A\) is finite. Proposition 2 of \cite{gagatsos} gives \(\|W_{\rho_i}\|_1\le a_i^2/(4\pi)\); consequently the sum of weighted absolute Wigner norms is finite. Linearity and the triangle inequality give \(\|W_\rho\|_1\le\sum_i p_i\|W_{\rho_i}\|_1\), with the countable integral justified by absolute summability. Apply (1) using the identity \(Q_\rho=A\sum_i\alpha_i f_i^2\). Division by \(8\pi\) and the Wigner triangle bound yield (2).
+\end{proof}
+When all component deficits are nonnegative the theorem gives an explicit nonnegative mixture remainder, and if two positive-weight normalized root densities differ it is strictly positive. It also applies to the already established phase-invariant and squeezed sectors \cite{wang}. No arbitrary pure-state inequality is inferred.
+
+\section{Explicit coherent-state mixtures}
+\begin{theorem}
+Let \(\nu\) be any Borel probability on \(\mathbb R^2\), and let \(\rho=\int|u\rangle\langle u|\,d\nu(u)\) be its incoherent mixture of coherent projectors in the preceding phase coordinates. Then
+\[
+ \Delta(\rho)\ \ge\
+ 2\iint\operatorname{erf}\!\left(\frac{|u-v|}{4}\right)^2\,d\nu(u)d\nu(v)
+ \ \ge\ \frac{1-\operatorname{Tr}\rho^2}{\pi}. \tag{3}
+\]
+The gap is zero precisely when \(\nu\) is concentrated at one point. If \(M(\rho)\) is infinite the inequality holds in extended values.
+\end{theorem}
+\begin{proof}
+Here \(W_u=\pi^{-1}e^{-|r-u|^2}\) is nonnegative, so \(\|W_\rho\|_1=1\) by Tonelli. Also \(Q_u=(2\pi)^{-1}e^{-|r-u|^2/2}\), \(M(u)=\sqrt{8\pi}\), and the normalized root \(f_u=(4\pi)^{-1}e^{-|r-u|^2/4}\) is a Gaussian density with covariance \(2I\). The two densities \(f_u,f_v\) cross on their perpendicular bisector; projecting onto the line joining the centers and integrating each half-space gives
+\[
+ \|f_u-f_v\|_1=4\Phi(|u-v|/(2\sqrt2))-2
+ =2\operatorname{erf}(|u-v|/4),
+\]
+where \(\Phi\) is the standard normal distribution function. Equation (1) with index probability \(\nu\) yields the first bound.
+
+For \(t\ge0\), \(\operatorname{erf}(t)\ge 2t e^{-t^2}/\sqrt\pi\), directly by integrating its decreasing integrand. Hence
+\[
+ \frac{d}{dt}\operatorname{erf}(t)^2
+ \ge\frac{8t}{\pi}e^{-2t^2}.
+\]
+Integrate from zero and use \(1-z^4\le4(1-z)\) for \(z=e^{-2t^2}\) to get
+\[
+ \operatorname{erf}(t)^2\ge\frac2\pi(1-e^{-2t^2})
+ \ge\frac1{2\pi}(1-e^{-8t^2}).
+\]
+Since \(|\langle u|v\rangle|^2=e^{-|u-v|^2/2}\), the second inequality of (3) follows by the trace-product identity for the probability mixture, justified by the bounded nonnegative overlap. For non-Dirac \(\nu\), two independent samples differ with positive probability, giving a strict first remainder. If \(\nu\) is Dirac the coherent projector attains zero.
+\end{proof}
+The result applies to mixtures, not coherent superpositions. The qualitative F19 assertion for these Wigner-positive states was already known (Lieb--Solovej; Gagatsos's observation in Section II). The contribution here is the explicit pairwise quantitative remainder and consequent purity bound. The underlying Hilbert-space triangle inequality and Gaussian total variation are classical. A targeted search found no matching remainder in the F19 literature; no global priority claim is made.
+
+\section{Reproducibility}
+The accompanying JavaScript checks 2,000 discrete density examples via exact integer lower and upper square-root enclosures and 101 sharp two-point equality instances, supplementing the analytic proofs. This does not constitute Lean verification. No general F19 solution or new external submission is asserted. AI-assisted mathematical exploration and verification were used.
+
+\begin{thebibliography}{9}
+\bibitem{gagatsos} C. N. Gagatsos, \emph{Wigner negativity costs phase-space area: A conjectured refinement of the Lieb--Solovej inequality at R\'enyi order one half}, arXiv:2611.30969, Sections II--III, Proposition 1 and Proposition 2, \href{https://arxiv.org/abs/2611.30969}{source}.
+\bibitem{wang} X. Wang, \emph{A Sharp Wigner--Husimi Inequality for Phase-Invariant Bosonic States}, and the all-mode squeezing supplement, \href{https://github.com/vexpaer/justsomepaper/tree/a91439e43b6f60b790473448c7c7a5c564b17859/papers/f19}{pinned repository}.
+\end{thebibliography}
+\end{document}

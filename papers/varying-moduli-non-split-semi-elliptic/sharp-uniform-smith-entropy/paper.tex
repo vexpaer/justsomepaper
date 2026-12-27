@@ -1,0 +1,102 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang},pdftitle={Sharp Uniform Smith Entropy via Cycle-Space Projection}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\title{Sharp Uniform Smith Entropy via Cycle-Space Projection\\in Two-Prime Fixed-Depth Tate Grids}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the fixed-depth two-prime box-incidence model, write $P=p^2<Q=q^2$ and let $M(P,Q)$ be the largest Smith torsion order. We prove the uniform leading-order law
+$\log M(P,Q)=\frac12 P^2\log\min(P,Q/P)+O(P^2)$ with an absolute error constant. This strengthens the previous order-of-growth estimate and the sharp coefficient previously known only in the saturated logarithmic regime. The key is a transfer-current sign inequality for the orthogonal cycle-space projector: the labels on edges incident to each box vertex have nonpositive cross terms. The resulting determinant bound is the square root of a spanning-tree count, times $2^{r/2}$. We also show that rectangular selections give exactly the same maximum order as square selections, and the entire set of rectangular torsion groups stabilizes at $Q\ge P^2+\lfloor\tfrac12P^2\log_2(2P+2)\rfloor$. These statements concern integral incidence matrices, not numerical semi-elliptic Schanuel assertions.
+\end{abstract}
+\section{Model and results}
+Let $p<q$ be distinct primes, $P=p^2$, $Q=q^2$, and $n=PQ$. As in the previous fixed-depth and replay notes~\cite{entropy,replay}, the grid $X[n]=A\times B$ has $A=(\Z/P)^2$ partitioned into $P$ blocks $D$ of $P$ leaves $x$, and $B=(\Z/Q)^2$ into $Q$ blocks $F$ of $Q$ leaves $y$. The allowed incidence columns on the entire point set are left strips $\{x\}\times B$, right strips $A\times\{y\}$, boxes $D\times F$, and singletons. All selections are subsets of these columns. Define $M(P,Q)$ initially using nonsingular square selections, as in~\cite{replay}. All unspecified logs are natural.
+\begin{theorem}[Sharp uniform entropy]
+For every admissible $P<Q$,
+\[
+ M(P,Q)\le\min\left\{(2P+2)^{P^2/2},\quad
+ 2^{P^2/2}\sqrt{\binom{(P+1)Q+P^2-1}{P^2}}\right\}.
+\]
+Consequently, with one absolute implied constant,
+\[
+ \boxed{\log M(P,Q)=\tfrac12P^2\log\min(P,Q/P)+O(P^2).}
+\]
+In particular, along $P\to\infty$ with $Q/P\to\infty$, the leading coefficient is $1/2$. For $Q=P^{1+\alpha+o(1)}$, fixed $\alpha>0$, the leading term is $\frac12\min(\alpha,1)P^2\log P$. The formula does not determine the leading constant at a bounded prime-square ratio.
+\end{theorem}
+\begin{corollary}[Rectangular maximum]
+The same $M(P,Q)$ equals the maximum order of the torsion subgroup over \emph{all} selections, square or rectangular, of arbitrary rank.
+\end{corollary}
+\begin{theorem}[Rectangular group saturation]
+Put $S(P)=P^2+\lfloor\frac12 P^2\log_2(2P+2)\rfloor$. For fixed $P$, every torsion subgroup arising from any selection at any admissible $Q'>P$ arises at every admissible $Q\ge S(P)$. This concerns isomorphism of the finite torsion subgroup, not the free rank of the full cokernel.
+\end{theorem}
+\section{A determinant estimate with local endpoint labels}
+Let $G$ be a connected finite multigraph, allowing loops, with $v$ vertices, $m$ edges and cycle rank $t=m-v+1$. Orient each edge, let $D$ be the full vertex-by-edge incidence matrix (tail $+1$, head $-1$), and let $B$ be the $t\times m$ signed fundamental cycle matrix for any spanning tree. Then
+\[
+ \det(BB^T)=\tau(G),\qquad
+ \Pi=B^T(BB^T)^{-1}B=I-D^T(DD^T)^+D,                 \tag{1}
+\]
+where $\tau(G)$ counts spanning trees and the superscript $+$ denotes the Moore--Penrose inverse. For $t=0$ interpret the Gram determinant as $1$ and $\Pi=0$. Indeed the fundamental cycle rows are an integral basis of $\ker D\cap\Z^m$: off-tree coordinates form the identity, and a cycle vector supported on a tree is zero. For a size-$t$ column subset of $B$, the determinant is a unit if its complement is a tree, by changing to the integral fundamental basis for that complement; otherwise the complement has a nonzero cycle, so restriction to the chosen coordinates has a kernel. Cauchy--Binet proves the first identity. Both formulas for $\Pi$ are the orthogonal projection onto $\ker D$.
+
+Suppose edge $e$ has a label vector formed from at most one $+1$ symbol at its tail and at most one $-1$ symbol at its head, absent labels permitted. A symbol may occur more than once, but only at one vertex of this graph. Let $Z$ be the edge-by-symbol matrix formed by summing these contributions (the same symbol at both ends of a loop cancels).
+\begin{lemma}[Endpoint projection inequality]
+Under these hypotheses, $\operatorname{tr}(Z^T\Pi Z)\le 2t$.
+\end{lemma}
+\begin{proof}
+For distinct nonloop edges $e,f$ incident to the same vertex $u$, reorient both away from $u$ for the following calculation. If $d_e=\mathbf e_u-\mathbf e_w$, the potential $\phi=(DD^T)^+d_e$ has $u$ as a maximum: the Laplace equation is harmonic at all vertices other than $u,w$, and at $w$ it has right-hand side $-1$. A maximum at any other vertex propagates along neighbors until it reaches one of the two exceptional vertices, so it reaches $u$ (or, equivalently, the maximum principle applies to this finite connected network). Thus $d_f^T\phi=\phi(u)-\phi(\operatorname{head} f)\ge0$. By (1) this gives $\Pi_{ef}\le0$ in these orientations. In fixed original orientations the same inequality holds after multiplying by the outward incidence signs at $u$.
+
+For any one symbol $a$, its column $z_a$ is supported by edges incident to its single vertex. On nonloops the nonzero coefficient equals the outward incidence sign. Consequently every cross term between distinct nonloops of $z_a^T\Pi z_a$ is nonpositive. Loops have $d_e=0$, so their projection diagonal is $1$ and all their cross terms vanish. The canceled same-symbol loop contributes zero, and every remaining coefficient is $\pm1$. Therefore $z_a^T\Pi z_a\le\sum_{e:z_a(e)\ne0}\Pi_{ee}$. Summing over symbols counts each edge at most twice and gives $2\operatorname{tr}\Pi=2t$.
+\end{proof}
+This elementary transfer-current sign property is the only extra real-linear ingredient; the integral cycle basis remains essential to (1). See~\cite{bp} for the classical transfer-current/spanning-tree context.
+\section{Reduction of the grid to endpoint-labeled graphs}
+Starting from a nonsingular square selection, use every selected singleton as a unit pivot and transpose the residual matrix. Give selected boxes negative sign. The remaining point $(x,y)$ has relation
+\[
+ X_x+Y_y-L_{D,F}=0,
+\]
+with missing variables set to zero. Let $r\le P^2$ be the number of selected left strips. Every selected $Y_y$ has a retained row (otherwise nonsingularity fails). Pivot it using one retained point $(x_0,y)$, subtracting that row from all other rows at $y$. The residual relation at $(x,y)$ for this selected $y$ is
+\[
+ (X_x-X_{x_0})-L_{D,F}+L_{D_0,F}=0.
+\]
+If $Y_y$ is absent, the unchanged relation is $X_x-L_{D,F}=0$. All these operations are integral unit eliminations. In every right block $F$ form the oriented multigraph $G_F$ with selected box vertices and a common ground vertex for absent boxes. The first type of residual row is an edge from $L_{D,F}$ (or ground) to $L_{D_0,F}$ (or ground), with symbol $X_x$ at its tail and $-X_{x_0}$ at its head. The second type points to ground, with only the tail label. Loops and parallel edges are retained. Each left symbol in this local graph occurs only at its unique block vertex, or at ground when that block's box was not selected. There are $v_F\le P+1$ vertices.
+
+Every selected local box vertex connects to ground: if not, adding a common potential to all boxes of an ungrounded component would preserve the residual equations with all $X=0$, contradicting nonsingularity. Thus each $G_F$ is connected, including the trivial graph when no box vertices occur. Write its cycle rank as $r_F$. Eliminate a spanning tree by unit pivots in its $v_F-1$ local box variables. The remaining $r_F$ relations in the left variables are $B_F Z_F$, with $B_F$ and $Z_F$ as in Section 2. Since the pre-pivot presentation is square, $\sum_F r_F=r$. Their stacked matrix is the nonsingular square residual core $C$; its determinant magnitude equals the original torsion order.
+
+Let $B=\operatorname{diag}_F B_F$ and stack the label matrices vertically to form $Z$. Then $C=BZ$. Set $U=(BB^T)^{-1/2}B$ for $r>0$. Its rows are orthonormal. The lemma shows
+\[
+ \|UZ\|_F^2=\sum_F\operatorname{tr}(Z_F^T\Pi_F Z_F)\le 2r.
+\]
+The arithmetic--geometric mean inequality for the squares of the singular values of the square $UZ$ gives $|\det(UZ)|\le 2^{r/2}$. Using (1), we obtain the sharper exact determinant inequality
+\begin{equation}
+ |\det C|\le 2^{r/2}\sqrt{\prod_F\tau(G_F)}.             \tag{2}
+\end{equation}
+For $r=0$ the original group is trivial, also consistent with (2).
+\section{Uniform asymptotics}
+Since $m_F=v_F-1+r_F\le P+r_F$, a tree complement has $r_F$ edges, so $\tau(G_F)\le\binom{P+r_F}{r_F}$. Summing over all allocations of a total $r$ via the power series $(1-z)^{-(P+1)}$ yields
+\[
+ \prod_F \binom{P+r_F}{r_F}\le
+ \binom{(P+1)Q+r-1}{r}.
+\]
+This proves the finite bound of Theorem 1 after $r\le P^2$ and monotonicity. The independent bound $(2P+2)^{P^2/2}$ from~\cite{entropy,replay} follows by taking original alternating simple cycles of length at most $2P+2$; their labels have coefficients $0,\pm1$, and Hadamard applies. The binomial bound $\binom{a+b-1}{b}\le (e(a+b)/b)^b$ and $Q/P>1$ turn the new bound into $\log M(P,Q)\le\frac12P^2\log(Q/P)+O(P^2)$. Combining the two gives the desired upper estimate. The mixed-size packed Sylvester lower bound of~\cite{replay}, using $K$ the largest power of two at most $\min(P,\lfloor Q/(P-1)\rfloor)$ and binary partition of $P$, already gives $\log M(P,Q)\ge\tfrac12P^2\log\min(P,Q/P)-O(P^2)$. This proves the uniform formula and all stated asymptotics. In particular, no factor $\log\log P$ in the error and no lower bound on the growth rate of $Q/P$ beyond divergence are needed for the leading coefficient as $P\to\infty$.
+\section{Rectangular presentations}
+For any selection, let its positive rational rank be $s$. The torsion order is the gcd of its nonzero $s\times s$ minors. Choose one such minor, with point rows $R$ and incidence columns $J$. A singleton in $J$ must have its point in $R$, because the minor is nonsingular. Add the singleton columns at every point outside $R$ to $J$. The augmented selection is nonsingular square, with determinant magnitude equal to the chosen minor by unit pivots. Thus every rectangular torsion order is bounded by $M(P,Q)$; rank zero gives order one, and the reverse inequality is immediate.
+
+To preserve a full torsion group rather than merely bound its order, start with the original alternating local graphs before eliminating right strips. Eliminate singleton columns, then a spanning forest in every right block, leaving a free root potential for each component not attached to ground. A tree relation eliminates one local potential with a unit pivot, and a non-tree edge gives its signed simple cycle sum in the common $X$ variables. The free roots do not affect torsion. Let $W\subseteq\Z^r$ be the lattice generated by these residual rows, of rank $s\le r\le P^2$. Each row has coefficients $0,\pm1$ and squared norm at most $2P+2$ by the original alternating-cycle estimate~\cite{entropy}. Choose $s$ independent rows spanning $W\otimes\mathbb Q$, and let $W_0$ be their integer span. Their index in $W$ is at most their index in the saturation $W_{\mathrm{sat}}=(W\otimes\mathbb Q)\cap\Z^r$, which is the gcd of the nonzero $s$-minors of those rows. In particular
+\[
+ [W:W_0]\le (2P+2)^{s/2}.
+\]
+Whenever the current row span is not $W$, add an original residual row outside it. This decreases the finite index by an integer factor at least two. At most $\lfloor\frac12 s\log_2(2P+2)\rfloor$ additions suffice. Thus $W$ is generated by at most $S(P)$ of the actual displayed cycle rows. For $s=0$, no rows are required.
+
+Replay these rows individually into distinct right blocks at any $Q\ge S(P)$, with the same choice of left strip variables, as in the single-cycle replay lemma of~\cite{replay}: copy each original cycle with its label points, retaining its local non-ground vertices; for an ungrounded cycle omit one right-strip vertex to make it grounded without changing its signed sum. At most $P+3$ distinct right leaves suffice for each replay, and $Q\ge S(P)\ge P+3$. Each replay adds exactly one residual relation and no additional constraints. Choose singletons everywhere else. The resulting selection need not be square; after local unit pivots it presents exactly $\Z^r/W$ up to free or trivial factors, hence has precisely the original finite torsion subgroup. This proves Theorem 3; the sharper $P^2$ threshold for the square case remains as in~\cite{replay}.
+\section{Verification and scope}
+The companion exact verifier constructs original point relations, pivots right strips independently, forms cycle bases, calculates rational projectors and verifies the signed endpoint inequality and determinant bounds. It also uses direct Smith calculations to check rectangular augmentation and greedy lattice compression. The run passed 691 rational projectors, 9,140 endpoint cross-term inequalities, 5,701 symbol projection inequalities, 3,693 explicit tree-subset checks, 120 grid matrix comparisons (65 nonsingular), 60 direct full determinants, and 134 rectangular lattice replay and augmentation comparisons (49 extra lattice rows). These computational checks supplement the proofs. The transfer-current and cycle-spanning-tree identities are classical; the contribution is their label-sensitive application to this specific two-prime incidence model and the resulting uniform entropy estimate. No unrestricted-support, global first-priority, Lean, or numerical transcendence claim is made. AI-assisted research, independent verification, and manuscript preparation were used.
+\begin{thebibliography}{9}
+\bibitem{entropy} X. Wang, \emph{Sharp Two-Parameter Growth of Smith Torsion in Fixed-Depth Tate Grids}, repository note, commit \href{https://github.com/vexpaer/justsomepaper/commit/5ea3803b90398629108844b1d26c196d2afbdff6}{5ea3803b9039}.
+\bibitem{replay} X. Wang, \emph{Cycle replay and sharp saturated entropy for two-prime fixed-depth Tate grids}, repository note, commit \href{https://github.com/vexpaer/justsomepaper/commit/519674a06c6f712eb9dfe841769c24ec00a1de75}{519674a06c6f}.
+\bibitem{bp} R. Burton and R. Pemantle, Local characteristics, entropy and limit theorems for spanning trees and domino tilings via transfer-impedances, \emph{Ann. Probab.} 21 (1993), 1329--1371, \href{https://arxiv.org/abs/math/0404048}{arXiv:math/0404048}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,124 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Analytic Repairs and Explicit Geometric-Median Bounds for Borcea's Mean-Deviation Approach}
+\author{Ximing Wang\thanks{AI-assisted mathematical audit and repair. Neither this supplement nor its finite checks is an end-to-end Lean proof.}}
+\date{December 24, 2026}
+\ifdefined\pdfmapfile
+\pdfmapfile{+cm.map}
+\pdfmapfile{+cmextra.map}
+\pdfmapfile{+symbols.map}
+\pdfmapfile{+latxfont.map}
+\fi
+\begin{document}
+\maketitle
+\begin{abstract}
+We give rigorous replacements for four steps in the December 8 asymptotic manuscript: an outer-root reduction without an unverified disjoint-circle assumption, root-product suppression from geometric-median stationarity, the scalar logarithmic maximum, and a uniformly sharp small-offset kernel estimate. We also strengthen moment estimates used in the integration-by-parts argument. These results correct concrete proof gaps and are independent of hardware floating-point assumptions. The full asymptotic proof still requires a separate audit of the remaining contour and interval closures.
+\end{abstract}
+\section{Normalization and the outer-root reduction}
+Normalize a geometric median to $0$ and the mean deviation to $1$, then rotate the distinguished simple root to $a=r>0$. Thus $a+\sum_{j\ne a}|z_j|=n$. The centroid need not be the origin in this section.
+\begin{theorem}[Outer root]
+For $n\ge2000$, if $a>n/2$ then $P'$ has a zero in $|z-a|\le1$.
+\end{theorem}
+\begin{proof}
+Put $b=\max_{j\ne a}|z_j|$. First suppose $b<a-1$, and let $D$ be the closed disk with diameter $[0,1]$. Write $\delta_j=a-z_j$. For $t\in D$, set $e_j=-z_j$. Then $|e_j/(a-t)|<1$. The maximum real part of $x/(1+x)$ on $|x|\le h<1$ is $h/(1+h)$ (by the Möbius image of a circle, or direct squaring). Hence
+\[
+\Re\frac{\delta_j-a}{\delta_j-t}
+\le\frac{|z_j|}{a-1+|z_j|}\le |z_j|.
+\]
+Consequently $\Phi(t)=a/(n-\sum_{j\ne a}(\delta_j-a)/(\delta_j-t))$ has $\Re(1/\Phi(t))\ge1$, so it maps $D$ continuously into $D$. By Brouwer's fixed-point theorem there is $t=\Phi(t)$, with $t\ne0,a$. Rearrangement gives $1/t=\sum_{j\ne a}1/(\delta_j-t)$, precisely $P'(a-t)=0$.
+
+For $b\ge a-1$, select a root $z_*$ of modulus $b$ and put $\delta=a-z_*$. Since $a+b\le n$, $n/2<a\le(n+1)/2$ and the remaining $n-2$ roots have total modulus $B=n-a-b<1$. Put $w_j=a-z_j$ for these remaining roots. On $|t|\le1$ they have $|w_j|>1$. For $k=n-2$,
+\[
+S(t)=\sum_j\frac1{w_j-t}=\frac{k}{a-t}+E(t),\qquad
+|E(t)|\le\frac{B}{(a-1)(a-2)}.
+\]
+Differentiate the factored polynomial at $a-t$; after multiplying by the nonvanishing factor $(a-t)/\prod_j(w_j-t)$ and dropping a scalar sign, its critical-point equation becomes
+\[
+G(t)=n t^2-((n-1)\delta+2a)t+a\delta-t(\delta-t)(a-t)E(t)=0.
+\]
+The unperturbed quadratic $G_0$ has a zero of modulus less than $4/5$. To see this, set $\beta=2a/n$, $\gamma=a/(n-1)$; for any zero $u$ of $G_0$ with $|u|\ge4/5$, its other zero is $v=(\beta-u)/(1-u/\gamma)$ (Vieta). For $n\ge100$, $1\le\beta\le1.01$, $1/2<\gamma\le101/198$. For $x=|u|\ge4/5$,
+\begin{align*}
+|\beta-u|^2-\tfrac{16}{25}|1-u/\gamma|^2
+&\le .3801-1.45x^2+.56x<0.
+\end{align*}
+The coefficient bounds follow by monotonicity in $\beta,\gamma$, and the displayed quadratic is negative at $x=.8$ and decreasing thereafter. Thus $|v|<4/5$.
+
+Choose one of radii $.85,.95$ at distance at least $.05$ from the modulus of the other quadratic zero. On this circle, $|G_0|\ge n(.05)^2\ge5$. Meanwhile $|\delta|\le n$ gives
+\[
+|G-G_0|\le\frac{(n+1)(a+1)}{(a-1)(a-2)}
+\le\frac{(2a+1)(a+1)}{(a-1)(a-2)}<3
+\]
+for $a>1000$. Rouch\'e's theorem yields a zero of $G$ inside the chosen circle, hence a critical point within one of $a$. This avoids the missing disjoint-disk hypothesis in the earlier Walsh invocation. Zhang's later all-degree manuscript \cite{Zhang} also treats the largest-root regime by a separate-root winding argument; the elementary quadratic perturbation above only needs the weaker range relevant to the earlier asymptotic manuscript.
+\end{proof}
+
+\section{Geometric-median product suppression}
+Restore the centroid to $0$, keep $\sigma_1=1$, let $b$ be a geometric median, $\rho=|b|$, and $d_j=|z_j-b|$. Thus $\sum d_j=n$. At a median the subgradient condition provides vectors $u_j$ satisfying $|u_j|\le1$, $u_j=(z_j-b)/d_j$ for $d_j>0$, and $\sum_j u_j=0$; this holds even with roots at the median.
+\begin{theorem}
+If $n\ge17$ and $t=\rho\sqrt{n-2}\ge2$, then for each omitted index $i$,
+\[
+\prod_{j\ne i}d_j\le
+\exp\left(1-d_i-\frac{9}{128}t^2\right).
+\]
+In particular, under the normalized counterexample condition $|a-\zeta_j|>1$ and $m=n-1$,
+\begin{align*}
+\frac{|P'(b)|}{|P'(a)|}&\le e\,e^{-9t^2/128}s^{m/2},\\
+\frac{|P(b)|}{r_1|P'(a)|}&\le\frac{e^{1-r_1}}{n}\,e^{-9t^2/128}s^{m/2},
+\end{align*}
+where $r_1=|a-b|$ and $s=\frac1m\sum|a-\zeta_j|^{-2}$.
+\end{theorem}
+\begin{proof}
+Because $\sum d_j u_j=-nb$, one has $n\rho\le\sum|d_j-1|=2\sum(1-d_j)_+$. Omit any radius $d_i$; the remaining total negative deviation is at least $n\rho/2-1$. Since $m\ge16$ and $t\ge2$, this is at least $3t\sqrt m/8$. For $x>0$, $\log x\le x-1-(1-x)_+^2/2$; the bound extends to a zero factor by continuity. Summing, using Cauchy--Schwarz, gives
+\[
+\sum_{j\ne i}\log d_j\le 1-d_i-\frac{(\sum_{j\ne i}(1-d_j)_+)^2}{2m}
+\le1-d_i-\tfrac9{128}t^2.
+\]
+The derivative at the median is a sum of $n$ products omitting one root; the product for $P(b)/r_1$ omits the distinguished root. And $|P'(a)|=n\prod|a-\zeta_j|\ge n s^{-m/2}$. This proves both claims. Since $9t^2/128\ge9t/64>.13t$, it rigorously supplies the old linear-exponential suppression and strengthens it to quadratic decay. No geometric-median condition on critical points is required.
+\end{proof}
+\section{Exact small-offset moment and kernel inequalities}
+Rotate $c=a-b$ to $r=|c|$. Write $w_j=a-\zeta_j$ in these coordinates, so $|w_j|>1$, $\mathbb E|w_j-r|\le1$, $\mathbb E\Re w_j=\alpha$, and $\mu=\mathbb E(1/w_j)$. Throughout, the rotated projection is $\alpha=\Re(\overline{c}a/r)$.
+\begin{lemma}
+For $0<r<1$,
+\[
+\mathbb E(|w_j|-1)\le\frac{r\alpha}{1-r},\qquad
+1-s\le\frac{2r\alpha}{1-r},\qquad
+\Re(r\mu)\ge r\alpha\left(1-\frac{2r}{1-r}\right).
+\]
+\end{lemma}
+\begin{proof}
+For $w=R e^{i\theta}$, projection onto its radial direction gives $|w-r|\ge R-r\cos\theta\ge1-r\Re w+(1-r)(R-1)$. Average and use the mean bound. Next $1-R^{-2}\le2(R-1)$ and $|1/w-\bar w|=R-R^{-1}\le2(R-1)$. These yield the other two inequalities. In particular $\alpha>0$. Jensen also gives $s\ge(1+r)^{-2}$. If $r>1$, the pointwise identity $R^{-2}-r^{-2}=(r-R)(r+R)/(r^2R^2)$ yields $s\le(r+2)/r^2$ because $R\ge1$ and $\mathbb E|w-r|\le1$.
+\end{proof}
+\begin{lemma}[Uniform kernel]
+For $0<r<1/3$, $0\le t\le1$ and $|w|\ge1$,
+\[
+\log|1-rt/w|-t(|w-r|-1)
+\le-\frac{r^2\min(t^2,t(1-t))}{2(1+r)^2}.
+\]
+\end{lemma}
+\begin{proof}
+For $t>0$, the radial derivative of the logarithm is at most $rt/(R^2(1-rt/R))\le rt/(1-r)$ and that of $t|w-r|$ at least $t(1-r)/(1+r)$. The difference is negative for $r<1/3$, reducing to $R=1$. Put $x=|w-r|-1\in[-r,r]$. The squared modulus is
+\[
+|1-rt/w|^2=(1+tx)^2-t(1-t)(r^2-x^2).
+\]
+Now $\log(1+y)-y\le-y^2/(2(1+r)^2)$ for $|y|\le r$ by integration of its derivative, and $\log(1-u)\le-u$ for $0\le u<1$. Apply these with $y=tx$, $u=t(1-t)(r^2-x^2)/(1+tx)^2$. Combine the two negative terms and minimize over $x^2\in[0,r^2]$. The case $t=0$ is equality. Averaging using $\mathbb E|w-r|\le1$ proves the corresponding mean log bound. At $r\le1/2000$, the constant exceeds $.4995$. Unlike an additive $O(r^3)$ expansion, the inequality is uniform at both endpoints.
+\end{proof}
+
+\section{Scalar logarithmic maximum}
+For $0<r\le.04$, $w=x+iy$, $d=|w|$, define
+\[
+f(d,x)=\tfrac12\log(d^2-2rx+r^2)-(d-1)+rx.
+\]
+Its maximum over $d\ge0$, $|x|\le d$ is
+$-\log(1-r)-r(1-r) = c_+(r)r^2$.
+Indeed, for fixed $d$ the second derivative in $x$ is negative, not positive. A critical point has $d^2-2rx+r^2=1$, with $d\in[1-r,1+r]$, and value $((d-1)^2+r^2)/2\le r^2$. At $x=-d$, the endpoint function of $d$ is $\log(d+r)-(1+r)d+1$, maximized at $d=(1+r)^{-1}-r$, with value $r(1+r)-\log(1+r)$. At $x=d$ and $d>r$, the endpoint function is $\log(d-r)-(1-r)d+1$, maximized at $d=(1-r)^{-1}+r$, with the stated value. For $0\le d<r$ the same endpoint function uses $\log(r-d)$ and is decreasing, with maximum $\log r+1<0$. The endpoint comparison follows because the difference of the two maxima is $\log((1+r)/(1-r))-2r\ge0$ from the positive odd-power expansion. Finally $3/2\le c_+(r)\le3/2+r/[3(1-r)]$ by its exact series. This supplies the old Theorem 53 inequality with its actual interior critical point addressed.
+
+\section{Scope and current literature}
+The December 8 public manuscript \cite{Wang} precedes the later full-range claim \cite{Zhang} (posted December 18). The latter uses geometric-median normalization, reciprocal derivatives, oblique projections, a winding argument and explicit integral inequalities; it is a substantially stronger claimed theorem. We have not independently refereed all 89 pages. Eriksson's December 10 preprint \cite{Eriksson} reports structural cases and logarithmic upper bounds. The proof repairs above do not certify the remaining contour estimates, local stability in the singular near-unit-root regime, or directed-rounding certificate semantics. They establish precise local and outer-regime steps, not a new claim to the full theorem or proof priority.
+\begin{thebibliography}{9}
+\bibitem{Wang} Ximing Wang, asymptotic Borcea $p=1$ manuscript, December 8, 2026, \href{https://github.com/vexpaer/justsomepaper/commit/91e824fa69072b936d1edff4b1932caebfd85c03}{dated repository snapshot}; \href{https://doi.org/10.5281/zenodo.25126306}{Zenodo v1.0.0}.
+\bibitem{Zhang} Teng Zhang, \emph{Borcea's variance conjecture for complex polynomials}, Hexagon 2612.04066v1, posted December 18, 2026, \url{https://hexagonmath.org/2612.04066v1}.
+\bibitem{Eriksson} Lluis Eriksson, \emph{Sharp phase transitions, universal logarithmic bounds, and exact structural resolutions of Borcea's L1-variance conjecture}, AIRR, December 10, 2026, \url{https://airr.science/papers/ARR-2026-6G4VMGFC1Z9SVA3M/}.
+\end{thebibliography}
+\end{document}

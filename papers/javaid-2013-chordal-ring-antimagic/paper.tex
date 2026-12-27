@@ -1,0 +1,111 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\title{\textbf{Complete Resolution of the Javaid--Ismail--Salman--Ahmad--Slamin (2013) Antimagic Labeling Conjecture for Chordal Rings $CR_n(1, \Delta, n-1)$}}
+\author{Ximing Wang}
+\date{December 11, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the general $(a,d)$-antimagic statement for chordal rings recorded as a conjecture by Javaid, Ismail, Salman, Ahmad, and Slamin (\emph{Utilitas Mathematica} \textbf{90} (2013), 61--75; J.~A.~Gallian's \emph{Dynamic Survey of Graph Labeling}, 20th ed. (2017), \S6.2, and 27th ed. (2024), \S6.2): for every integer $n \equiv 0 \pmod{4}$ with $n = 4m \ge 8$ and every odd integer $\Delta$ with $3 \le \Delta \le n - 3$, the cubic chordal ring $CR_n(1, \Delta, n-1)$ admits a $\bigl(\frac{7n+8}{4}, 1\bigr)$-antimagic labeling. Our proof reduces the problem via a two-parameter linear template and cycle-reversal duality $\Delta \leftrightarrow n - \Delta$ to an explicit closed-form partition $P_1 \sqcup P_2 \sqcup P_3 = \{1, \dots, 2m\}$ governed by a parity-of-quotient rule modulo $s = (\Delta + 1)/2$. The entire theorem is formalized in pure Lean~4.36.0 (\texttt{Init}-only, zero \texttt{Mathlib}, zero \texttt{sorry}, zero \texttt{native\_decide}) across 7~files (1,496 lines, 87 declarations) and verified independently in Python~3 across 600 graph instances.
+\end{abstract}
+\section{Problem Statement and Literature Context}
+\begin{definition}[Chordal Ring $CR_n(1, \Delta, n-1)$]
+Let $n = 4m \ge 8$ ($m \ge 2$) and let $\Delta$ be an odd integer with $3 \le \Delta \le n - 3$. The \emph{chordal ring} $CR_n(1, \Delta, n-1)$ is the simple $3$-regular graph on vertex set $\mathbb{Z}_n = \{0, 1, \dots, n-1\}$ whose $6m$ edges are indexed by $j \in \{0, 1, \dots, 2m-1\}$ (corresponding to the even vertex $2j$):
+\[
+  e_+(j) = \{2j,\, (2j+1) \bmod n\}, \quad
+  e_-(j) = \{2j,\, (2j-1) \bmod n\}, \quad
+  e_c(j) = \{2j,\, (2j+\Delta) \bmod n\}.
+\]
+\end{definition}
+\begin{definition}[$(a, d)$-Antimagic Labeling]
+Let $G = (V, E)$ be a graph with $|V| = n$ and $|E| = q$. An \emph{$(a, d)$-antimagic labeling} of $G$ is a bijection $f : E \to \{1, 2, \dots, q\}$ such that the induced vertex weights $w(v) = \sum_{e \ni v} f(e)$ are pairwise distinct and form the arithmetic progression $\{a, a+d, \dots, a+(n-1)d\}$.
+\end{definition}
+\begin{theorem}[Javaid--Ismail--Salman--Ahmad--Slamin 2013 Conjecture]\label{thm:main}
+For every integer $n = 4m \ge 8$ ($m \ge 2$) and every odd integer $\Delta$ with $3 \le \Delta \le n - 3$, the chordal ring $CR_n(1, \Delta, n-1)$ admits a $\bigl(\frac{7n+8}{4}, 1\bigr)$-antimagic labeling (i.e., $a = 7m + 2$ and $d_{\mathrm{step}} = 1$).
+\end{theorem}
+\paragraph{Literature Location and Novelty Search.}
+The conjecture was posed by M.~Javaid, R.~Ismail, A.~N.~M.~Salman, A.~Ahmad, and Slamin in \emph{Utilitas Mathematica} \textbf{90} (2013), 61--75 (where they proved the cases $CR_n(1,3,7)$ and $CR_n(1,5,n-1)$ for $n \equiv 0 \pmod 4$) and is explicitly listed as a conjecture in J.~A.~Gallian, \emph{A Dynamic Survey of Graph Labeling}, 20th edition (2017), \S6.2, and 27th edition (2024), \S6.2. The 29th edition (2026) does not list this $(a,d)$-antimagic conjecture: its \S5.3, ref.~[1576], instead records a distinct super vertex-magic total conjecture for the same graph family, with magic constant $23n/4+2$. Searches of public mathematical sources and GitHub repositories found no intervening general proof or public Lean~4 formalization; this supports provisional priority rather than certified global novelty.
+\section{Cycle-Reversal Duality and Algebraic Reduction}
+\begin{lemma}[Cycle-Reversal Isomorphism]\label{lem:duality}
+For $n = 4m \ge 8$ and odd $\Delta \in [3, 4m-3]$, the reflection $\phi(v) = (-v) \bmod 4m$ is a graph isomorphism $CR_{4m}(1, \Delta, 4m-1) \xrightarrow{\sim} CR_{4m}(1, 4m - \Delta, 4m-1)$ mapping $e_+(j) \mapsto e_-(j')$, $e_-(j) \mapsto e_+(j')$, and $e_c(j) \mapsto e_c(j')$ where $j' = (-j) \bmod 2m$. Consequently, it suffices to prove Theorem~\ref{thm:main} for $3 \le \Delta \le 2m - 1$.
+\end{lemma}
+Write $\Delta = 2d + 1$ with $1 \le d \le m - 1$, and set $s = d + 1 \in [2, m]$. Fix the following labels on the $e_-$ and $e_c$ edges for $j \in \{0, \dots, 2m-1\}$:
+\[
+  f(e_-(j)) = 6m - j \in \{4m+1, \dots, 6m\}, \qquad
+  f(e_c(j)) = \bigl((j + m) \bmod 2m\bigr) + 1 \in \{1, \dots, 2m\}.
+\]
+For any bijection $j \mapsto y_j$ from $\{0, \dots, 2m-1\}$ onto $\{1, \dots, 2m\}$, set $f(e_+(j)) = 2m + y_j \in \{2m+1, \dots, 4m\}$. Then $f$ is automatically a bijection onto $\{1, \dots, 6m\}$. Partition $\{0, \dots, 2m-1\}$ into three index sets:
+\[
+  I_1 = \{0, \dots, m-1\}, \qquad
+  I_2 = \{m, \dots, m+d-1\} \cup \{2m-1\}, \qquad
+  I_3 = \{m+d, \dots, 2m-2\},
+\]
+of sizes $m$, $s$, and $m - s$, respectively, and let $P_r = \{y_j : j \in I_r\}$ for $r \in \{1, 2, 3\}$.
+\begin{lemma}[Exact Vertex-Weight Formula]\label{lem:weights}
+For every vertex $v \in \mathbb{Z}_{4m}$, $w(v) = (7m + 1) + \mathrm{val}(v)$, where:
+\begin{itemize}
+  \item For even vertices $v = 2j$: $\mathrm{val}(2j) = 2m + y_j$ if $j \in I_1$, and $\mathrm{val}(2j) = y_j$ if $j \in I_2 \cup I_3$.
+  \item For odd vertices $v = 2k+1$: $\mathrm{val}(2k+1) = 2m - s + y_k$ if $k \in I_1 \cup I_2$, and $\mathrm{val}(2k+1) = y_k - s$ if $k \in I_3$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+At an even vertex $2j$, the incident edges are $e_+(j), e_-(j), e_c(j)$, summing to $(2m+y_j) + (6m-j) + (((j+m)\bmod 2m)+1)$, which equals $9m+1+y_j$ for $j < m$ and $7m+1+y_j$ for $j \ge m$. At an odd vertex $2k+1$, the incident edges are $e_+(k)$, $e_-((k+1) \bmod 2m)$, and $e_c((k + 2m - d) \bmod 2m)$. Evaluating the modular shifts across the cases $k = 2m-1$, $0 \le k \le m+d-1$, and $m+d \le k \le 2m-2$ yields $(7m+1) + (2m - s + y_k)$ in the first two cases and $(7m+1) + (y_k - s)$ in the third.
+\end{proof}
+\section{Closed-Form Partition and Proof of Theorem~\ref{thm:main}}
+Let $q = \lfloor m / s \rfloor \ge 1$ and $t = m \bmod s \in [0, s-1]$, so $2m = 2qs + 2t$. Define $P_1 \subseteq \{1, \dots, 2m\}$ by:
+\[
+  y \in P_1 \iff
+  \begin{cases}
+    t < y & \text{if } y \le 2t, \\
+    \bigl\lfloor (2m - y)/s \bigr\rfloor \equiv 0 \pmod{2} & \text{if } y > 2t.
+  \end{cases}
+\]
+Define $P_3 = \{y \in \{s+1, \dots, 2m\} : y - s \in P_1\}$ and $P_2 = \{1, \dots, 2m\} \setminus (P_1 \cup P_3)$.
+\begin{lemma}[Key Structural Properties of $P_1, P_2, P_3$]\label{lem:partition}
+For all $m \ge 2$ and $2 \le s \le m$:
+\begin{enumerate}
+  \item \textbf{Top inclusion:} $\{2m - s + 1, \dots, 2m\} \subseteq P_1$ (since $q \ge 1 \implies 2t < 2m - s$, and $\lfloor(2m-z)/s\rfloor = 0$).
+  \item \textbf{Step-$s$ independence:} For all $1 \le z \le 2m - s$, $z \in P_1 \implies z + s \notin P_1$. (If $z + s \le 2t$, then $z > t \implies z+s > t+s > 2t$; if $z \le 2t < z+s$, then $(2q-1)s \le 2m - (z+s) < 2qs$, so $\lfloor(2m-(z+s))/s\rfloor = 2q-1$ is odd; if $z > 2t$, then $\lfloor(2m-z)/s\rfloor = \lfloor(2m-(z+s))/s\rfloor + 1$ flips parity.)
+  \item \textbf{Exact sizes:} $|P_1| = m$, $|P_3| = m - s$, and $|P_2| = s$, with $P_1 \cap P_3 = \emptyset$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Lemma~\ref{lem:duality}, assume $\Delta = 2d + 1$ with $1 \le d \le m - 1$ and $s = d + 1$. Map $I_1 \to P_1$, $I_2 \to P_2$, and $I_3 \to P_3$ bijectively via $y_j$. By Lemma~\ref{lem:weights}, $w(v) = 7m + 1 + \mathrm{val}(v)$. Every $\mathrm{val}(v)$ lies in $\{1, \dots, 4m\}$ (for $k \in I_3$, $y_k \in P_3 \implies y_k > s$, so $y_k - s \ge 1$). It remains to check injectivity of $\mathrm{val}$:
+\begin{itemize}
+  \item Two even vertices (or two odd vertices) with equal $\mathrm{val}$ yield $y_{j_1} \equiv y_{j_2} \pmod{2m}$ or $y_{j_1} - y_{j_2} = \pm 2m$, impossible for $y \in \{1,\dots,2m\}$ unless $j_1 = j_2$ (for odd vertices, note $2m - s + y_1 = y_2 - s \implies y_2 - y_1 = 2m$, impossible).
+  \item Suppose $\mathrm{val}(2j) = \mathrm{val}(2k+1)$.
+    If $j \in I_1$, then $y_j \in P_1$ and $\mathrm{val}(2j) = 2m + y_j > 2m$, forcing $k \in I_1 \cup I_2$ and $2m + y_j = 2m - s + y_k$, so $y_k = y_j + s \in P_3$ by definition of $P_3$, contradicting $k \in I_1 \cup I_2$ ($P_1 \cap P_3 = \emptyset$ and $P_2 \cap P_3 = \emptyset$).
+    If $j \in I_2 \cup I_3$, then $y_j \notin P_1$ and $\mathrm{val}(2j) = y_j \le 2m$. If $k \in I_3$, then $y_k - s = y_j \implies y_j = y_k - s \in P_1$, contradiction. If $k \in I_1 \cup I_2$, then $y_j = 2m - s + y_k > 2m - s \implies y_j \in P_1$ by Lemma~\ref{lem:partition}(1), again a contradiction.
+\end{itemize}
+Thus $\mathrm{val}$ is a bijection onto $\{1, \dots, 4m\}$, and $w$ is a bijection onto $\{7m+2, \dots, 11m+1\}$.
+\end{proof}
+\section{Lean 4.36.0 Formalization and Computational Verification}
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Attribute} & \textbf{Verified Value} \\
+\midrule
+Lean / Dependencies & Lean \texttt{v4.36.0}, pure \texttt{Init}-only (0 \texttt{Mathlib}) \\
+Build & \texttt{lake build} 16/16 jobs passed, 0 errors, 0 warnings \\
+Metrics & 7 files, 1,496 lines, 87 declarations, 0 \texttt{sorry}, 0 \texttt{native\_decide} \\
+Main Theorem & \texttt{ChordalRing.javaid\_2013\_chordal\_ring\_antimagic} \\
+Axioms & \texttt{[propext, Classical.choice, Quot.sound]} \\
+Python Verification & \texttt{verify\_crn\_antimagic.py}: \texttt{ALL\_PASS} (600 graph instances, $2 \le m \le 25$) \\
+\bottomrule
+\end{tabular}
+\caption{Summary of formalization and independent computational verification.}
+\end{table}
+\paragraph{AI Tools Used.}
+The mathematical proof discovery, closed-form partition reduction, Lean~4.36.0 formalization, Python~3 verification script, and \LaTeX{} manuscript were produced with Gemini.
+\end{document}

@@ -1,4 +1,4 @@
-﻿Formal Resolution of Kurkov's Conjecture on OEIS A369425
+Formal Resolution of Kurkov's Conjecture on OEIS A369425
 Author: Ximing Wang (Ximing Wang@gmail.com)
 Date: November 27, 2026
 Overview
@@ -31,3 +31,10 @@ All 5 public theorems (A142978_cayley_spec, one_sub_X_sq_mul_BSeries_eq_aSeries,
 ## Attribution and verification scope
 
 The Cayley-transform coefficient identity is already recorded by Peter Bala in [OEIS A142978](https://oeis.org/A142978) (September 27, 2021); no mathematical priority is claimed for that auxiliary identity. The main contribution is the general threshold identity and its specialization to Kurkov's conjecture on [A369425](https://oeis.org/A369425). Priority remains provisional. The build and axiom audit above are reported by the supplied artifact and have not been independently reproduced for this publication.
+
+
+## Reproducible audit (December 22, 2026)
+
+The December 22 verification compared 300 initial terms of the public [b-file](https://oeis.org/A369425/b369425.txt) against the threshold generating function and the independently computed binomial convolution from [A142978](https://oeis.org/A142978). Every threshold difference matched. The [CI run](https://github.com/vexpaer/justsomepaper/actions/runs/46109710441) successfully built and audited five named declarations with Lean 4.33.1. The original Lean source (blob `988f75a027f55e2e7f556d27d9c80efa727926c0`) is byte-identical on the release, CI commit and current branch. OEIS [public revision history](https://oeis.org/history?seq=A369425) records editorial approval on December 22, 2026; the public entry now includes the proof link. That is an OEIS editorial approval, not journal peer review.
+
+Run `python audit_a369425.py b369425.txt` with the original b-file downloaded from OEIS. The shared CI checkout was `670025e4e00f39c349112dcd7c012c5a868437bc`; the build script pins Formal Conjectures `f606af160664c5a10952e9a957b100a1cd45bbeb` and allows only propext, Classical.choice and Quot.sound in the named theorem audit. No new OEIS edit was submitted during this verification.

@@ -1,0 +1,6 @@
+name = "antisym_two_copy_sep"
+version = "0.1.0"
+defaultTargets = ["AntisymTwoCopySep"]
+
+[[lean_lib]]
+name = "AntisymTwoCopySep"

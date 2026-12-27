@@ -1,0 +1,3 @@
+'TanakaLinearArboricity.prism_matching_acyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TanakaLinearArboricity.problem42a_two_single_rung_color' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TanakaLinearArboricity.problem42a_two_exact_odd' depends on axioms: [propext, Classical.choice, Quot.sound]

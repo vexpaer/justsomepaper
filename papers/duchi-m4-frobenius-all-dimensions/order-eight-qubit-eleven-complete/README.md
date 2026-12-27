@@ -1,0 +1,7 @@
+# Complete eleven-vector qubit sampling, plus a twelve-vector covariance criterion
+
+Ximing Wang · [PDF](paper.pdf) · [source](paper.tex) · [priority](PRIORITY.md)
+
+Complete eleven-vector eighth-order qubit sampling via new separately affine directed imbalance penalty. Corrected signed last-row optimizer: 57 exact degree maxima, 169782534 canonical prefixes and 71757440420 partial paths, 1601565 independent DP checks. 495 rigorous upper table entries via exact row deletion/addition and monotone hull; 837 Bernstein boxes and 929488 exact dyadic boxes, 3960 independent subset moment checks; S8 mean <=84659/270<315. Extended triangle envelope to s<=4 (3824200 exact boxes), also proving twelve-vector qubit case for covariance F>=95, mean bound 1247011/3960<315. Remaining d2 n12 low-covariance and n13–16, d3 n10–12. E/87 retained; no general PSD higher-order, unsquared, Lean or external acceptance.
+
+`python3 upper_g2.py`, `python3 g2small283.py`, compile and run `g2cert.cpp`, then `python3 global_g2.py` for the full eleven-vector certificate. `audit_g2.cpp` independently checks the signed last-two-row optimizer. For the twelve-vector extension compile and run `cert12.cpp` with the frozen `upper5.txt` (identical to the [preceding verified table](../order-eight-qubit-eleven-covariance/upper5.txt)); `audit_frame11.py`/`audit_frame12.py` independently check subset moments. `sh replay.sh` regenerates all exact maxima and repetitions (long). All C++ programs use C++17 and OpenMP. Lean pending.

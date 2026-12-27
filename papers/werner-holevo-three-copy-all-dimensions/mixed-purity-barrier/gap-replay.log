@@ -1,0 +1,3 @@
+Compressed tail (14, 14, 14, 14, 14, 14, 3, 3, 3, 3, 3, 3, 3, 3) 532012480296381/422592082284544
+Compressed tail (14, 14, 14, 14, 14, 14, 4, 3, 3, 3, 3, 3, 3, 3) 3517014154128993/2706837634023424
+n=14: 4453022 direct boxes, 4378 split-bound boxes of which 662 have a tail; minimum split-bound pair 217456226086176/191618414112593

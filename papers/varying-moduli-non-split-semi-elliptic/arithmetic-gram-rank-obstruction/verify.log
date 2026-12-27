@@ -1,0 +1,5 @@
+signed exact {'signed matrices': 19683, 'Smith checks': 23616, 'nontrivial homocyclic': 4848, 'Gram rank checks': 29088, 'equal bounds': 7728}
+local perturbations {'noisy perturbations': 2198, 'thresholds': 4743, 'exact perturbations': 2197}
+Gram metrics {'exact metric': 800, 'modular metrics': 3200}
+design arithmetic {'designs': 6, 'Gram entries': 3697}
+sharp example and all checks PASS

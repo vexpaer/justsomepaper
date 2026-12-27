@@ -1,0 +1,10 @@
+n=4: 0.953032168 < F_(D-2,n) < 0.953036582 [rational]
+n=5: 0.972621766462 < F_(D-2,n) < 0.972621775893 [rational]
+n=6: 0.9821124489665 < F_(D-2,n) < 0.9821124491154 [rational]
+n=8: 0.99066657738444613 < F_(D-2,n) < 0.99066657738444743 [rational]
+heterogeneous 1:1:4880352081389/5000000000000: parity root excluded
+heterogeneous 1:1:488035208139/500000000000: parity root sharp
+heterogeneous 1:1:99/100: parity root sharp
+heterogeneous 1:1:97/100: parity root excluded
+split witness: five exact diagonal seeds, two distinct norms
+two-equal non-parity branch: two exact rational slope enclosures

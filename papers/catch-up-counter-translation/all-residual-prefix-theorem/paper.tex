@@ -1,0 +1,147 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\parity}[1]{\epsilon(#1)}
+\title{All Residual Bounds and Exact Tied Parity\\for Separated Unit Pairs in Catch-Up}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 2026}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={All Residual Bounds and Exact Tied Parity for Separated Unit Pairs in Catch-Up}}
+\begin{document}
+\maketitle
+\renewcommand{\labelitemi}{$\bullet$}
+\begin{abstract}
+For arbitrary disjoint consecutive pairs of integers, with unrestricted spacing between the pairs, we give all-residual upper bounds in the large-common-translation Catch-Up game. At deficit zero the payoff is exactly the parity of the number of pairs; at deficit one it is exactly the negative of the parity of one fewer pair. A simultaneous induction using mixed ordered gaps and a top singleton replaces separate residual-boundary calculations. We also sharpen the finite physical translation threshold using the difference of the upper and lower half-sums. The original tied-start consecutive-integer conjecture at translation one remains open.
+\end{abstract}
+\section{Game and finite translation}
+The payoff of a state is the current player's eventual score minus the opponent's under optimal play. For positive counters, the current player takes them one at a time until catching up (including equality) or until no counter remains. A player who cannot catch up receives the remainder. This yields the same payoff as continuing until exhaustion. In the symbolic large-common-translation game, remaining counters are $a+S=\{a+x:x\in S\}$, with $S$ a finite set of nonnegative integral offsets, and the current deficit is represented by $qa+r$. We use states with $q=0,1$. The rules are:
+\begin{itemize}
+\item At $(S,0,r)$, picking $x$ passes to the opponent at $(S\setminus\{x\},1,x-r)$.
+\item At $(S,1,r)$, a pick $x\ge r$ passes to $(S\setminus\{x\},0,x-r)$; if $x<r$, take a second $y$ and pass to $(S\setminus\{x,y\},1,x+y-r)$ when one remains.
+\item With a lone counter $x$ at $q=1$, the payoff is $x-r$ (whether it catches up or not). With an empty set the payoff is minus the deficit. Passing the turn reverses the sign.
+\end{itemize}
+Write $V(S,q,r)$ for the symbolic value, interpreting any affine payoff in eventual order as $a\to\infty$.
+
+\begin{lemma}[Refined physical threshold]\label{threshold}
+Let initially $S=\{x_1<\cdots<x_{2m}\}\subset\mathbb Z_{\ge0}$, $r_0\ge0$, and put
+\[
+ D(S)=\sum_{i=m+1}^{2m}x_i-\sum_{i=1}^{m}x_i.
+\]
+For every positive integer $a>r_0+D(S)$, the physical game on $a+S$ at deficit $r_0$ follows the symbolic rules throughout its game tree.
+\end{lemma}
+\begin{proof}
+The coefficient $q$ at each turn boundary is the difference between the numbers of counters already acquired by the opponent and the current player; the affine offset $r$ is the corresponding difference of sums of chosen offsets, plus either sign of $r_0$. The difference of two sums of disjoint sets of equally many offsets is bounded in absolute value by $D(S)$: for $k\le m$ terms on each side the largest possible difference is the sum of the largest $k$ minus the smallest $k$, itself at most $D(S)$. If one side has an additional nonnegative offset, the difference with that side positive is bounded below by $-D(S)$, and the difference with that side negative is bounded above by $D(S)$, by discarding its extra term.
+
+Induct along symbolic moves. At $q=0$ the deficit is nonnegative and at most $r_0+D(S)<a$, so one pick catches up and the turn changes with $q=1$. At $q=1$ the opponent has one additional counter; hence $r\ge-r_0-D(S)$, and the physical deficit is positive. One pick catches up precisely if $x\ge r$. Otherwise, if a second counter $y$ remains, $r-x-y\le r_0+D(S)$: the two picks make the negative side have one extra offset, so the preceding bound applies. Thus the two picks catch up, since $a>r-x-y$, and leave coefficient one after role reversal. With only one counter, the stated terminal payoff holds directly. The induction establishes the claim for every legal play.
+\end{proof}
+Because the initial cardinality is even, an empty set reached at a turn boundary has coefficient zero. If the final counter is taken without catching up in a $q=1$ state, its payoff is constant by the singleton rule. Thus the symbolic value at the initial even state is constant and agrees exactly with the physical value at this threshold. Note that $D(S)\le\sum S$; the earlier threshold $a>r_0+\sum S$ is also sufficient.
+
+\section{Main statements}
+Let $P_m$ denote an arbitrary union of $m$ separated unit pairs $\{c_i,c_i+1\}$, where $c_{i+1}\ge c_i+2$. No upper bound on the gaps between pairs is imposed. Let $\epsilon(z)=z\bmod 2$ for nonnegative integers $z$.
+
+\begin{theorem}[All residuals]\label{main}
+For every $m\ge1$ and every integer $r\ge0$:
+\[
+ V(P_m,0,r)\le
+ \begin{cases}
+ m-r,&r\ge m,\\
+ 0,&r<m,\ m-r\text{ even},\\
+ -1,&0<r<m,\ m-r\text{ odd},\\
+ 1,&r=0,\ m\text{ odd}.
+ \end{cases}
+\]
+Furthermore the following two values are exact:
+\[
+ V(P_m,0,0)=\epsilon(m),\qquad
+ V(P_m,0,1)=-\epsilon(m-1).
+\]
+Both inequalities and equalities transfer to the physical game at $a>r+D(P_m)$, by Lemma~\ref{threshold}.
+\end{theorem}
+
+We prove the result by a simultaneous induction including two stronger state descriptions. For ordered pairs $u_1<v_1<\cdots<u_\ell<v_\ell$, let $g_j=v_j-u_j$, $G=\sum_jg_j$, and $k$ be a number of initial unit pairs (the first $k$ gaps are one). Define the residual $s=G-r$ at $q=0$.
+
+\begin{lemma}[Mixed ordered-gap prefix]\label{prefix}
+In such a mixed state the following upper bounds hold, with $r\ge0$:
+\[
+\begin{array}{c|c|c}
+s&\text{condition}&\text{upper bound}\\\hline
+s\le0&\text{none}&s\\
+s>0\text{ even}&k\ge s&0\\
+s>0\text{ odd}&k\ge s&1\\
+s>0\text{ odd}&k\ge s+1&-1 .
+\end{array}
+\]
+\end{lemma}
+
+\begin{lemma}[Top singleton]\label{top}
+Let $B_{p,R}$ consist of $p\ge0$ unit pairs strictly below a singleton $t$, at $q=1,r=t+R$, with $R\in\{0,1\}$. Its payoff is at most $\epsilon(p)-R$.
+\end{lemma}
+
+\section{Inductive mechanisms}
+\subsection{Mixed states}
+First, at $q=0,r\ge G$ the opponent may always answer each opening by its partner. The new gap sum decreases by the pair gap, and the deficit increases or decreases by that gap; thus the condition is preserved and final first-player payoff is at most $G-r$. In fact this applies to any pairing, not necessarily sorted.
+
+Here is the cross-gap identity used in all three proofs. If a non-top upper endpoint $v_j$ is picked and answered with top upper $v_\ell$, the remaining sorted pairing replaces the intervening pairs by cross-gaps joining $u_j$ to $u_\ell$. With $I=\sum_{j<i<\ell}g_i$, their sum is $u_\ell-u_j-I$, rather than $u_\ell-u_j+I$ for the pairing that keeps the intervening pairs and pairs the new singleton endpoints. Since the new deficit is $r+v_\ell-v_j$, the new residual is
+\begin{equation}\label{cross}
+ s'=s-2(g_\ell+I).
+\end{equation}
+The pairs strictly before $j$ are unchanged. This is why a natural pairing calculation alone does not suffice.
+
+To prove Lemma~\ref{prefix} at $\ell$ pairs, assume the main theorem's pure unit bounds and the mixed lemma are available for smaller pair counts, and also that the pure unit bounds hold at the current count. For positive $s$, set $k_0=s$ in the even and weak odd cases, and $k_0=s+1$ in the strong odd case. Assume $k\ge k_0$. If $\ell=k_0$, all pairs are unit. We are exactly at the pure unit base: $r=0$ with parity $s$, or $r=1$ for the strong odd case. Otherwise $\ell>k_0$. Use the following replies:
+\begin{itemize}
+\item Lower opening: answer the partner, so $s'=s-2g_j$ and at least $k-1$ initial units remain.
+\item Top upper: answer its lower partner. This is legal: the sum of the other gaps is at least $s$, because there are $k\ge k_0\ge s$ initial units or, when all pairs are unit, $\ell-1\ge k_0$. Thus $r=G-s\ge g_\ell$. Removing the last pair leaves at least $k_0$ initial units with residual unchanged.
+\item Non-top upper: answer top upper; equation~\eqref{cross} gives $s'=s-2(g_\ell+I)$. If the opening is after the initial units, all $k$ initial units remain; if $j=k$ at least $k-1$ remain. If $j<k$, then $g_\ell+I\ge k-j$ and at least $j-1$ initial units remain. Consequently the new threshold $k'_0=k_0-2(g_\ell+I)$, when needed for positive residual, is at most $2j-k\le j-1$.
+\end{itemize}
+In the first and third cases $s'\equiv s\pmod2$ and the required initial-unit threshold decreases by at least two. For positive $s'$ the smaller mixed induction applies with the same type of desired bound. For $s'\le0$ the total-gap bound suffices (in the strong odd case $s'\le-1$ by parity). This proves the mixed step.
+
+\subsection{Top singleton}
+We now derive the top-singleton step for $p$ assuming the pure unit bounds and tied value at size $p$ and below, the mixed bounds at all sizes at most $p-1$, and the top-singleton bounds for fewer than $p$ units. At $p=0$ the lone singleton has payoff $-R$. For $p\ge1$ and $R=0$ the only one-pick opening is $t$, after which the opponent receives $P_p$ tied and has payoff $\epsilon(p)$; the opening player gets $-\epsilon(p)\le\epsilon(p)$. All other openings consist of two picks. We exhibit a reply by the opening player's opponent guaranteeing payoff at most $b=\epsilon(p)-R$ for the opener.
+
+\paragraph{Top plus one unit counter.}
+If the picks include $t$ and a lower unit counter $c$, reply with $c+1$. This leaves $P_{p-1}$ at deficit $R+1$. The pure bounds give at most $b$: its residual is $p-R-2$, of parity $p-R$, and the deficit is positive (the total-gap bound handles nonpositive residual).
+
+If the picks include $t,c+1$ with $c$ not the highest unit's lower endpoint, reply with the highest unit upper $d+1$. The reply catches up since the deficit is $c+1-R$. The remaining singletons $c,d$ and $p-2$ intact units have deficit $d-c+R$. If $n$ intact pairs lie between $c,d$, the sorted residual is
+\[
+ s=p-2-R-2n,\qquad k\ge p-n-2=s+n+R
+\]
+initial unit pairs. The identity follows by replacing the intervening $n$ unit gaps with cross-gaps as in~\eqref{cross}. For $R=0$ use even or weak odd mixed bounds; for $R=1$ the extra initial unit ensures the strong odd bound when needed. This yields at most $b$; if $s\le0$, use the total-gap bound. If $c$ is the highest unit's lower endpoint and $p\ge2$, reply with the preceding upper $d+1<c$ and then $c$. The first pick is below the deficit $c+1-R$ and the remaining state is $B_{p-2,R}$, already bounded. If $p=1$, the remaining lone counter $c$ at deficit $c+1-R$ gives the opponent payoff $R-1$, so the opener gets $1-R=b$.
+
+\paragraph{Two picks excluding the top.}
+If an entire unit pair $\{c,c+1\}$ was picked, reply $t$. The remaining $P_{p-1}$ has deficit $2(t-c)-1+R\ge3+R$ and residual of parity $p-R$. The pure bounds again give at most $b$.
+
+Otherwise the picked offsets $x<y$ belong to distinct units. Let their partners be $x+e_x,y+e_y$, with $e_x,e_y\in\{-1,1\}$; let $h$ be the number of units above the unit containing $y$, and $n$ the number strictly between the two picked units. The opponent replies $t$, legal since the deficit is $x+y-t-R<t$. The natural residual for the two singleton partners and the other $p-2$ units is
+\[
+ p-2+2y+e_y-e_x-2t-R.
+\]
+If $e_y=1$, then $t-y\ge2h+2$, and if $e_y=-1$, then $t-y\ge2h+1$. In the latter case $e_y-e_x\le0$; in the former $e_y-e_x\le2$. Sorting the remaining pairing reduces the above residual by $2n$. Hence its residual $s$ and initial-unit count $k$ satisfy
+\[
+ s\le p-4-4h-2n-R,\qquad
+ k\ge p-h-n-2\ge s+2+3h+n+R.
+\]
+Its residual has parity $p-R$. The mixed lemma applies whenever $s>0$ (including the strong odd case); if $s\le0$ the total-gap bound suffices. All branches yield at most $b$, proving the singleton step.
+
+\subsection{Pure units}
+The empty tied position has value zero. For $m=1$ at deficit zero, opening the upper counter gives payoff $1$, while opening the lower gives $-1$; at deficit one, opening the upper counter gives zero, also the total-gap upper bound. For $r\ge m$ the total-gap bound applies at every size. Suppose $m\ge2$ and $r<m$. Answer a lower opening with its upper partner. The remaining $P_{m-1}$ has deficit $r+1$, and residual $m-r-2$; the smaller pure bounds (or total-gap bound) give the desired bound. An upper opening answered with its lower partner is legal when $r\ge1$. This gives $P_{m-1}$ at deficit $r-1$ and the same residual. It suffices when $r\ge2$, or when $r=1$ and the residual is even.
+
+The exceptional upper openings occur at $r=0$ or at $r=1$ with odd residual. Against a non-top upper opening $c_j+1$, answer top upper $c_m+1$; if $n=m-j-1$, the new sorted residual is $s'=m-2-r-2n$ and there are at least $k=m-n-2=s'+r+n$ initial unit pairs. This meets the smaller mixed lemma's threshold for the appropriate even, weak odd or strong odd bound. If $s'\le0$ use the total-gap bound. Against top upper, take the preceding upper then the top lower. The first is strictly below the deficit $c_m+1-r$, the second catches up, and the remaining state for the original player is $B_{m-2,r}$. Its upper bound is $\epsilon(m-2)-r=\epsilon(m)-r$, exactly what is required at these exceptional states.
+
+For the reverse bound at $r=0$ or $r=1$, open the top upper. This passes to the opponent at $B_{m-1,1-r}$, so the original player can guarantee at least $-\epsilon(m-1)+1-r$. The expression is $\epsilon(m)$ when $r=0$, and $-\epsilon(m-1)$ when $r=1$, matching the established upper bounds. This establishes the pure step for size $m$.
+
+\paragraph{Induction order.}
+There is no cyclic use of an unproved state. At each size $m$, first prove the pure step using mixed bounds at sizes at most $m-1$ and singleton bounds at sizes at most $m-1$. Then prove the mixed step for all ordered sets of $m$ pairs, using the just-proved pure bounds at size $m$ and smaller mixed bounds. Finally prove the singleton step for $p=m$, using the tied value at size $m$, smaller pure/mixed bounds, and smaller singleton bounds. Start at size zero with the empty pure/mixed state and $B_{0,R}$ a lone singleton. This proves all statements simultaneously.
+
+\section{Scope, relation to earlier work, and replay}
+This proves arbitrary-spacing results for every residual, including the two previously open v28 base cases $P_6,r=0$ and $P_8,r=1$, superseding earlier separate residual bounds~\cite{earlier}. In particular the exact tied value is zero for every union of an even number of separated unit pairs at sufficient common translation, even with irregular gaps. The upper bound for larger deficits is not asserted as equality: for $P_6$ with pair bases $0,50,100,150,200,250$, the exact symbolic value at deficit $2$ is $-2$, strictly below the displayed bound zero.
+
+Cairn C-154~\cite{cairn} establishes the parity-compatible draw for shifted consecutive intervals already at its own translation threshold; no priority is claimed for that special case. The separate geometric-pair checkerboard result~\cite{geometric} imposes a strong multiplicative separation on the \emph{actual} pair bases: for a nonnegative separation parameter $M$, its stated conditions include $a_j>2a_i+3M+4$ for $i<j$. These are not satisfied in general by arbitrarily spaced pairs after large common translation. The present result removes that geometric requirement for the stated high-translation conclusions (not for an identical checkerboard formula at all deficits). Recent whole-turn minimax reductions in Left to Solve PR 373874~\cite{lts} concern the original opening-one problem and do not supply this arbitrary-spacing bound. The finite replay tests the symbolic and physical games separately and checks cross-gap identities; the universal proof is the induction above, not finite enumeration. AI-assisted research and independent proof reconstruction were used. No Lean formalization, original $a=1$ conjecture solution, or exhaustive global priority claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{game} A. Isaksen, M. Ismail, S. J. Brams, A. Nealen, Catch-Up: A Game in Which the Lead Alternates, Game \& Puzzle Design 1(2) (2015), 38--49. \href{https://mpra.ub.uni-muenchen.de/108784/}{MPRA archive}.
+\bibitem{cairn} gabrielmartinezwp, Cairn Commons C-154, Dec. 12, 2026. \url{https://cairn-commons.com/claims/C-154}.
+\bibitem{geometric} Mathematics Distributed Systems, Catch-Up Game Analytical Theory, theorem \texttt{valueAux\_pairSet\_exact}, public research page. \href{https://mathematics.distributed.systems/problems/open-erdos-combinatorics.html}{Research page and Lean source}.
+\bibitem{lts} I. Sokoliuk, Left to Solve PR 373874, Dec. 26, 2026. \href{https://github.com/lefttosolve2/open-math-agents/pull/373874}{Seven reductions and companion proofs}.
+\bibitem{earlier} X. Wang, Two Further Residual Bounds for Separated Unit Pairs in Catch-Up, Dec. 26, 2026. \href{https://github.com/vexpaer/justsomepaper/commit/3dca5d256cd21fe75b64a9eefa62f138cc77f783}{Repository commit 3dca5d2}.
+\end{thebibliography}
+\end{document}

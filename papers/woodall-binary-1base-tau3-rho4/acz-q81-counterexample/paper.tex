@@ -1,0 +1,391 @@
+\documentclass[11pt]{article}
+\ifdefined\pdfmapfile\pdfmapfile{+cm.map}\pdfmapfile{+cmextra.map}\pdfmapfile{+symbols.map}\pdfmapfile{+latxfont.map}\pdfmapfile{+euler.map}\fi
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{construction}[theorem]{Construction}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\disc}{\operatorname{disc}}
+
+\title{Refuting Abdi--Cornu\'ejols--Zlatin Question 8.1 for Every $\tau \ge 3$\\
+via Simple Sink-Regular $(\tau,\tau+1)$-Bipartite Digraphs}
+\author{Ximing Wang}
+\date{December 23, 2026}
+
+\begin{document}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={Refuting Abdi-Cornuejols-Zlatin Question 8.1 for every tau >= 3}}
+\renewcommand{\labelitemi}{$\bullet$}
+\renewcommand{\labelitemii}{$\circ$}
+\maketitle
+
+\begin{abstract}
+Abdi, Cornu\'ejols, and Zlatin (2023) reduced Woodall's Conjecture (1976) on packing dijoins in unweighted digraphs to sink-regular $(\tau,\tau+1)$-bipartite digraphs $D=(V,A)$ and introduced the $1$-base matroid $M_1(D,\mathbf{1})$ of rank $\rho(\tau,D)$ over the set of active sources. They proved that if the active sources can be partitioned into $\tau$ disjoint bases $Q_1,\dots,Q_\tau$ of $M_1(D,\mathbf{1})$ such that the restriction $M_1(D,\mathbf{1})\mid(Q_1\cup\dots\cup Q_{\tau-1})$ is strongly base orderable, then $A$ can be partitioned into $\tau$ disjoint dijoins; they proved the two-base restriction can be made strongly base orderable when $\rho(\tau,D)=3$ (which suffices for $\tau=3$), and asked in Question~8.1 whether it holds for every sink-regular $(\tau,\tau+1)$-bipartite digraph with $\tau\ge 3$.
+
+We answer Question~8.1 in the negative for \emph{every} integer $\tau\ge 3$. Explicitly, for each $\tau\ge 3$ we construct a simple, weakly connected, unweighted, sink-regular $(\tau,\tau+1)$-bipartite digraph $D_\tau$ on $6\tau^2+3\tau+3$ vertices and $3\tau^2(\tau+1)$ arcs with minimum dicut size $\tau(D_\tau,\mathbf{1})=\tau$ and discrepancy $\rho(\tau,D_\tau)=3(\tau-1)$ such that for \emph{every} partition of the active sources into $\tau$ disjoint bases $Q_1,\dots,Q_\tau$ of $M_1(D_\tau,\mathbf{1})$, the restriction $M_1(D_\tau,\mathbf{1})\mid(Q_1\cup\dots\cup Q_{\tau-1})$ is not strongly base orderable. The construction and dicut proof are elementary: $M_1(D_\tau,\mathbf{1})$ has $3\tau$ parallel classes of size $\tau-1\ge 2$, so every basis complement $Q_1\cup\dots\cup Q_{\tau-1}$ retains a full transversal of all $3\tau$ classes, inside which two explicit bases fail the symmetric base-exchange condition via a Pasch ($M(K_4)$) exchange obstruction. At $\tau=3$ this yields a $66$-vertex, $108$-arc counterexample at $\rho=6$. Moreover, we exhibit explicit partitions of $A(D_\tau)$ into $\tau$ disjoint dijoins for every $\tau\ge 3$, showing that these digraphs satisfy Woodall's Conjecture even though the strong-base-orderability sufficient condition of Question~8.1 fails.
+
+\medskip
+\noindent\textbf{Formalization status:} Unformalized (no Lean~4 formalization is claimed; an independent zero-float pure-integer Python verifier \nolinkurl{verify_r354_acz_q81_all_tau_refutation.py} accompanies this manuscript).
+\end{abstract}
+
+\section{Introduction}
+
+Let $D=(V,A)$ be a digraph. A \emph{dicut} is a cut $\delta^+(U)\subseteq A$ for a nonempty proper vertex subset $U\subsetneq V$ with $\delta^-(U)=\emptyset$, and a \emph{dijoin} is an arc subset intersecting every dicut. Woodall's Conjecture~\cite{Woodall1976} asserts that if every dicut of $D$ has size at least $\tau$, then $A$ can be partitioned into $\tau$ disjoint dijoins.
+
+In their landmark study of dijoin packings, Abdi, Cornu\'ejols, and Zlatin~\cite{ACZ2023} (Section~2) reduced Woodall's Conjecture for $\tau\ge 3$ to \emph{sink-regular $(\tau,\tau+1)$-bipartite digraphs} $D=(V,A)$: bipartite digraphs with bipartition $(S\cup P, T)$, all arcs directed from $S\cup P$ to $T$, every sink $t\in T$ having $\deg^-(t)=\tau$, every \emph{active source} $s\in S$ having $\deg^+(s)=\tau+1$, every \emph{inactive (passive) source} $p\in P$ having $\deg^+(p)=\tau$, and every dicut having size at least $\tau$. For any vertex subset $U\subseteq V$, its \emph{discrepancy} is
+\[
+\disc(U) := |U\cap T| - |U\cap (S\cup P)|,
+\]
+and the global discrepancy $\rho(\tau,D) := \disc(V) = |T|-|S|-|P|$ satisfies $|S|=\tau\cdot\rho(\tau,D)$. For every dicut $\delta^+(U)$ of $D$, counting arcs leaving $U$ minus arcs entering $U$ yields
+\begin{equation}\label{eq:dicut-disc}
+|\delta^+(U)| = |U\cap S| - \tau\cdot\disc(U).
+\end{equation}
+Abdi, Cornu\'ejols, and Zlatin~\cite[Definition~4.7 and Theorem~4.8]{ACZ2023} showed that
+\[
+\mathcal{B}\bigl(M_1(D,\mathbf{1})\bigr)
+:= \bigl\{Q\subseteq S : |Q|=\rho(\tau,D),\; |Q\cap U|\ge 1+\disc(U)
+\text{ for every dicut }\delta^+(U)\text{ of }D\bigr\}
+\]
+is the basis family of a matroid $M_1(D,\mathbf{1})$ on ground set $S$ whose ground set can always be partitioned into $\tau$ disjoint bases. Recall that a matroid $M$ is \emph{strongly base orderable} (SBO) if for every pair of bases $B_1,B_2$ of $M$, there exists a bijection $\pi:B_1\setminus B_2\to B_2\setminus B_1$ such that $B_1\triangle(X\cup\pi(X))$ and $B_2\triangle(X\cup\pi(X))$ are bases for all $X\subseteq B_1\setminus B_2$~\cite{Brualdi1969}. By~\cite[Theorem~6.5]{ACZ2023}, if $S$ can be partitioned into $\tau$ disjoint bases $Q_1,\dots,Q_\tau$ of $M_1(D,\mathbf{1})$ such that the restriction $M_1(D,\mathbf{1})\mid(Q_1\cup\dots\cup Q_{\tau-1})$ is strongly base orderable, then $A$ can be partitioned into $\tau$ disjoint dijoins. They established the two-base version for all $\rho(\tau,D)=3$ (sufficient when $\tau=3$)~\cite[Theorem~6.8]{ACZ2023} and posed the following open problem~\cite[Question~8.1]{ACZ2023}:
+
+\medskip
+\noindent\textbf{Question 8.1 (\cite{ACZ2023}).} \emph{Let $\tau\ge 3$ be an integer, and $D=(V,A)$ a sink-regular $(\tau,\tau+1)$-bipartite digraph. Are there disjoint bases $Q_1,\dots,Q_\tau$ of $M_1(D,\mathbf{1})$ such that $M_1(D,\mathbf{1})\mid(Q_1\cup\dots\cup Q_{\tau-1})$ is strongly base orderable?}
+\medskip
+
+Our main theorem resolves Question~8.1 negatively for every integer $\tau\ge 3$.
+
+\begin{theorem}\label{thm:main}
+For every integer $\tau\ge 3$, there exists an explicit, simple, weakly connected, unweighted, sink-regular $(\tau,\tau+1)$-bipartite digraph $D_\tau=(V_\tau,A_\tau)$ with
+\[
+|S_\tau|=3\tau(\tau-1),\quad |P_\tau|=3(\tau+1),\quad |T_\tau|=3\tau(\tau+1),\quad |V_\tau|=6\tau^2+3\tau+3,\quad |A_\tau|=3\tau^2(\tau+1),
+\]
+minimum dicut size $\tau(D_\tau,\mathbf{1})=\tau$, and discrepancy $\rho(\tau,D_\tau)=3(\tau-1)$, such that for \emph{every} partition of $S_\tau$ into $\tau$ disjoint bases $Q_1,\dots,Q_\tau$ of $M_1(D_\tau,\mathbf{1})$, the restriction $M_1(D_\tau,\mathbf{1})\mid(Q_1\cup\dots\cup Q_{\tau-1})$ is not strongly base orderable.
+\end{theorem}
+
+At $\tau=3$, Theorem~\ref{thm:main} gives a $66$-vertex, $108$-arc simple counterexample $D_3$ with $\rho(3,D_3)=6$. Furthermore, we show that the failure of Question~8.1 does not obstruct Woodall's Conjecture itself:
+
+\begin{proposition}\label{prop:woodall-holds}
+For each integer $\tau\ge 3$, the arc set $A(D_\tau)$ of the counterexample $D_\tau$ in Theorem~\ref{thm:main} admits an explicit partition into $\tau$ disjoint dijoins, each a rounded $1$-factor of size $3\tau(\tau+1)$.
+\end{proposition}
+
+\section{The Infinite Family \texorpdfstring{$D_\tau$ ($\tau\ge 3$)}{D\_tau (tau >= 3)}}
+
+Fix an integer $\tau\ge 3$ and set $m:=3\tau-6\ge 3$. Let $E := K\cup F$ be an index set of size $3\tau$, partitioned into the six-element \emph{Pasch core} $K=\{0,1,2,3,4,5\}$ and the $m$-element \emph{free tail} $F=\{f_0,f_1,\dots,f_{m-1}\}$. Denote the four \emph{Pasch lines} on $K$ by
+\[
+L_1=\{0,1,2\},\qquad L_2=\{0,3,4\},\qquad L_3=\{1,3,5\},\qquad L_4=\{2,4,5\},
+\]
+and the two disjoint non-Pasch triples by
+\[
+C_1=\{0,1,5\},\qquad C_2=\{2,3,4\}.
+\]
+
+\begin{construction}[The digraph $D_\tau$]\label{const:Dtau}
+We construct a bipartite digraph $D_\tau=(S_\tau\cup P_\tau, T_\tau; A_\tau)$ with all arcs directed from $S_\tau\cup P_\tau$ to $T_\tau$ as follows:
+\begin{enumerate}
+\item \textbf{Active sources and dedicated sink blocks.} For each $i\in E$, create a class $P_i=\{s_{i,1},\dots,s_{i,\tau-1}\}$ of $\tau-1$ active sources and a block $T_i=\{t_{i,1},\dots,t_{i,\tau+1}\}$ of $\tau+1$ sinks. Add all $(\tau-1)(\tau+1)$ directed arcs from $P_i$ to $T_i$. Thus $S_\tau=\bigsqcup_{i\in E} P_i$ has size $3\tau(\tau-1)$, $T_\tau=\bigsqcup_{i\in E} T_i$ has size $3\tau(\tau+1)$, every $s\in S_\tau$ has $\deg^+(s)=\tau+1$, and every $t\in T_\tau$ receives $\tau-1$ active arcs.
+
+\item \textbf{Passive-source hypergraph $\mathcal{H}_\tau$.} Create $3(\tau+1)$ passive sources $P_\tau = \mathcal{S}\cup\mathcal{H}\cup\mathcal{R}$, each specified as a multiset of size $\tau$ over $E$ (where $x^{(r)}$ denotes multiplicity $r$):
+\begin{itemize}
+\item Four \emph{star multisets} $\mathcal{S}=\{S_1,S_2,S_3,S_4\}$:
+\begin{align*}
+S_1 &= \{0,1,3\}\cup\{f_j : 2\le j\le m-2,\; j\equiv 1\pmod 3\},\\
+S_2 &= \{0,2,4\}\cup\{f_j : 2\le j\le m-2,\; j\equiv 2\pmod 3\},\\
+S_3 &= \{1,2,5\}\cup\{f_j : 2\le j\le m-2,\; j\equiv 0\pmod 3\},\\
+S_4 &= \{3,4,5\}\cup\{f_{m-1}^{(\tau-3)}\}.
+\end{align*}
+Since $|\{2,\dots,m-2\}|=m-3=3(\tau-3)$, each of $S_1,S_2,S_3,S_4$ has size $3+(\tau-3)=\tau$. (For $\tau=3$, no padding elements are added.)
+\item Six \emph{heavy multisets} $\mathcal{H}=\{H_0,H_1,H_2,H_3,H_4,H_5\}$:
+\[
+H_0=\{0^{(\tau-1)},f_0\},\quad H_5=\{5^{(\tau-1)},f_0\},\quad H_3=\{3^{(\tau-1)},f_1\},
+\]
+\[
+H_1=\{1^{(\tau-1)},f_{m-1}\},\quad H_2=\{2^{(\tau-1)},f_{m-1}\},\quad H_4=\{4^{(\tau-1)},f_{m-1}\}.
+\]
+\item $m-1=3\tau-7$ \emph{path multisets} $\mathcal{R}=\{R_0,R_1,\dots,R_{m-2}\}$:
+\[
+R_j = \{f_j^{(\tau-1)}, f_{j+1}\}\qquad (0\le j\le m-2).
+\]
+\end{itemize}
+\item \textbf{Passive arcs.} Direct counting shows that every $i\in E$ has total multiplicity exactly $\tau+1$ across $\mathcal{H}_\tau$:
+\begin{itemize}
+\item each $i\in K$: $2$ in $\mathcal{S}$ plus $\tau-1$ in $H_i$;
+\item $f_0$: $2$ in $\{H_0,H_5\}$ plus $\tau-1$ in $R_0$;
+\item $f_1$: $1$ in $H_3$ plus $1$ in $R_0$ plus $\tau-1$ in $R_1$;
+\item each $f_j$ ($2\le j\le m-2$): $1$ in $\mathcal{S}$ plus $1$ in $R_{j-1}$ plus $\tau-1$ in $R_j$;
+\item $f_{m-1}$: $\tau-3$ in $S_4$ plus $3$ in $\{H_1,H_2,H_4\}$ plus $1$ in $R_{m-2}$.
+\end{itemize}
+For each $i\in E$, assign the $\tau+1$ occurrences of $i$ in $\mathcal{H}_\tau$ bijectively to the $\tau+1$ distinct sinks of $T_i$, adding a directed arc $(p,t)$ for each occurrence of $i$ in $p$.
+\end{enumerate}
+\end{construction}
+
+\begin{lemma}\label{lem:basic}
+For every $\tau\ge 3$, $D_\tau$ is a simple, weakly connected bipartite digraph with $\deg^+(s)=\tau+1$ for all $s\in S_\tau$, $\deg^+(p)=\tau$ for all $p\in P_\tau$, $\deg^-(t)=\tau$ for all $t\in T_\tau$, $|V_\tau|=6\tau^2+3\tau+3$, $|A_\tau|=3\tau^2(\tau+1)$, and $\rho(\tau,D_\tau)=3(\tau-1)$.
+\end{lemma}
+\begin{proof}
+Every active block $P_i\to T_i$ is a simple complete bipartite digraph $K_{\tau-1,\tau+1}$. For passive arcs, multiple occurrences of an index $i$ within a single passive source $p\in\mathcal{H}_\tau$ are mapped to \emph{distinct} sinks in $T_i$, so no parallel arcs occur. The degree and cardinality identities follow directly from Construction~\ref{const:Dtau}, giving $\rho(\tau,D_\tau)=|T_\tau|-|S_\tau|-|P_\tau|=3\tau(\tau+1)-3\tau(\tau-1)-3(\tau+1)=3(\tau-1)$. For weak connectivity, each block $P_i\cup T_i$ is connected; the path multisets $R_0,\dots,R_{m-2}$ link $T_{f_0},T_{f_1},\dots,T_{f_{m-1}}$ into a single component; and the heavy multisets $H_0,\dots,H_5$ attach every $T_i$ ($i\in K$) to $T_{f_0}$, $T_{f_1}$, or $T_{f_{m-1}}$.
+\end{proof}
+
+\section{Reduction of Dicuts to Hypergraph Incidences}
+
+For any subset $A\subseteq E$, let
+\[
+c(A) := \bigl|\{p\in\mathcal{H}_\tau : p\cap A\neq\emptyset\}\bigr|, \qquad
+\Delta(A) := c(A) - |A|.
+\]
+The next lemma reduces all $2^{|S_\tau|+|P_\tau|}$ dicuts of $D_\tau$ to the single quantity $\Delta(A)$.
+
+\begin{lemma}\label{lem:dicut-reduction}
+Let $\delta^+(U)$ be any nontrivial dicut of $D_\tau$ ($\emptyset\neq U\subsetneq V_\tau$, $\delta^-(U)=\emptyset$). Set $X=U\cap(S_\tau\cup P_\tau)$, $Y=U\cap T_\tau$, $A=\{i\in E : P_i\subseteq X\}$, $H=(X\cap S_\tau)\setminus\bigcup_{i\in A}P_i$, and $Q=X\cap P_\tau$.
+\begin{enumerate}
+\item If $A=\emptyset$, then $|\delta^+(U)|\ge\tau$ (with equality for $U=\{p\}$, $p\in P_\tau$) and $1+\disc(U)\le 0$.
+\item If $A=E$, then $|\delta^+(U)|\ge\tau$ and $1+\disc(U)\le \rho(\tau,D_\tau)$.
+\item If $\emptyset\neq A\subsetneq E$, then
+\begin{equation}\label{eq:disc-bound}
+\disc(U) \le |A| - \Delta(A) - |H|
+\end{equation}
+and consequently
+\begin{equation}\label{eq:dicut-lb}
+|\delta^+(U)| \ge \tau\,\Delta(A) - |A| + (\tau+1)|H|.
+\end{equation}
+Moreover, equality holds in~\eqref{eq:disc-bound} when $H=\emptyset$, $Q=Q^*(A):=\{p\in\mathcal{H}_\tau : |p\cap A|\ge 2\}$ (counting multiplicity in $p$), and $Y=\{t\in\bigcup_{i\in A}T_i : p(t)\in Q^*(A)\}$, where $p(t)$ denotes the unique passive in-neighbor of $t$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Since $\delta^-(U)=\emptyset$, a sink $t\in T_i$ can belong to $Y$ only if all $\tau$ of its in-neighbors lie in $X$, i.e., $P_i\subseteq X$ (so $i\in A$) and $p(t)\in Q$.
+\begin{enumerate}
+\item If $A=\emptyset$, then $Y=\emptyset$ and $X\neq\emptyset$ (since $U\neq\emptyset$), so $\disc(U)=-|H|-|Q|\le -1$, giving $1+\disc(U)\le 0$ and $|\delta^+(U)|=|H|-\tau(-|H|-|Q|)=(\tau+1)|H|+\tau|Q|\ge\tau$, with equality when $H=\emptyset$ and $|Q|=1$.
+\item If $A=E$, then $H=\emptyset$. If $Q=P_\tau$, then $U\neq V_\tau$ forces $|Y|\le |T_\tau|-1$, so $\disc(U)\le\rho(\tau,D_\tau)-1$ and $|\delta^+(U)|=|S_\tau|-\tau\disc(U)\ge \tau$. If $|P_\tau\setminus Q|=r\ge 1$, then at least $\tau r$ sinks have passive in-neighbor outside $Q$, so $|Y|\le |T_\tau|-\tau r$, giving $\disc(U)\le\rho(\tau,D_\tau)-(\tau-1)r\le\rho(\tau,D_\tau)-2$ and $|\delta^+(U)|\ge\tau(\tau-1)r\ge 2\tau>\tau$.
+\item Suppose $\emptyset\neq A\subsetneq E$. Letting $|p\cap A|$ denote the multiplicity of $A$ in $p\in\mathcal{H}_\tau$, we have $|Y|\le\sum_{p\in Q}|p\cap A|$ and $|X|=(\tau-1)|A|+|H|+|Q|$, whence
+\[
+\disc(U) \le \sum_{p\in Q}(|p\cap A|-1) - (\tau-1)|A| - |H|
+\le \sum_{p\in\mathcal{H}_\tau}\max(0,|p\cap A|-1) - (\tau-1)|A| - |H|,
+\]
+with equality at $Q=Q^*(A)$ and $Y=\{t\in\bigcup_{i\in A}T_i : p(t)\in Q^*(A)\}$. Since $\max(0,|p\cap A|-1)=|p\cap A|-\mathbf{1}[p\cap A\neq\emptyset]$ and every element of $A$ has total multiplicity $\tau+1$ across $\mathcal{H}_\tau$,
+\[
+\sum_{p\in\mathcal{H}_\tau}\max(0,|p\cap A|-1) = (\tau+1)|A| - c(A).
+\]
+Substituting this identity gives $\disc(U)\le 2|A|-c(A)-|H|=|A|-\Delta(A)-|H|$, proving~\eqref{eq:disc-bound}. Combining~\eqref{eq:disc-bound} with~\eqref{eq:dicut-disc} yields
+\[
+|\delta^+(U)| = (\tau-1)|A|+|H|-\tau\disc(U) \ge \tau\Delta(A)-|A|+(\tau+1)|H|. \qedhere
+\]
+\end{enumerate}
+\end{proof}
+
+\section{The All-\texorpdfstring{$\tau$}{tau} Incidence Excess Theorem}
+
+We now prove the exact lower bound on $\Delta(A)$ for every integer $\tau\ge 3$ and every nonempty proper subset $A\subsetneq E$.
+
+\begin{lemma}[Incidence excess]\label{lem:delta}
+For every integer $\tau\ge 3$ and every nonempty proper subset $A\subsetneq E$,
+\begin{equation}\label{eq:delta-bound}
+\Delta(A) \ge
+\begin{cases}
+2 & \text{if } |A|=1,\\
+3 & \text{if } |A|\in\{2,3\},\\
+4 & \text{if } 4\le |A|\le 3\tau-1.
+\end{cases}
+\end{equation}
+Moreover, $\Delta(L_r)=3$ (i.e., $c(L_r)=6$) for each Pasch line $r\in\{1,2,3,4\}$, and $\Delta(C_1)=\Delta(C_2)=4$ (i.e., $c(C_1)=c(C_2)=7$).
+\end{lemma}
+
+\begin{proof}
+Write $A=A_K\cup A_F$ with $A_K=A\cap K$, $A_F=A\cap F$, $k=|A_K|$, and $q=|A_F|$. Because $\mathcal{S},\mathcal{H},\mathcal{R}$ are pairwise disjoint, $c(A)=c_{\mathcal{S}}(A)+c_{\mathcal{H}}(A)+c_{\mathcal{R}}(A)$, where $c_{\mathcal{X}}(A)=|\{p\in\mathcal{X}:p\cap A\neq\emptyset\}|$. Observe that:
+\begin{itemize}
+\item $c_{\mathcal{H}}(A) = k + \mathbf{1}[f_0\in A_F]\,|\{0,5\}\setminus A_K| + \mathbf{1}[f_1\in A_F,3\notin A_K] + \mathbf{1}[f_{m-1}\in A_F]\,|\{1,2,4\}\setminus A_K|$.
+\item The supports of $R_0,\dots,R_{m-2}$ are the edges of the path $P_m$ on $f_0\text{-}f_1\text{-}\dots\text{-}f_{m-1}$. If $q=0$, then $c_{\mathcal{R}}(A)=0$. If $q\ge 1$ and $A_F$ has $b\ge 1$ connected components (maximal contiguous intervals) in $P_m$, then each interval of length $\ell$ touches $\ell+1$ edges of $P_m$, minus $1$ if it contains $f_0$ and minus $1$ if it contains $f_{m-1}$, and distinct intervals touch disjoint edge sets because at least one vertex outside $A_F$ separates them. Thus
+\[
+c_{\mathcal{R}}(A) = q + b - \mathbf{1}[f_0\in A_F] - \mathbf{1}[f_{m-1}\in A_F]\qquad (q\ge 1).
+\]
+\end{itemize}
+Therefore, when $q\ge 1$,
+\begin{equation}\label{eq:delta-exact}
+\Delta(A) = c_{\mathcal{S}}(A) + \Phi(A),
+\end{equation}
+where
+\[
+\Phi(A) := b + \mathbf{1}[f_1\in A_F,3\notin A_K]
++ \mathbf{1}[f_0\in A_F]\bigl(|\{0,5\}\setminus A_K|-1\bigr)
++ \mathbf{1}[f_{m-1}\in A_F]\bigl(|\{1,2,4\}\setminus A_K|-1\bigr).
+\]
+We also note the elementary star-incidence counts on $K$ for $\mathcal{S}_K=\{\{0,1,3\},\allowbreak\{0,2,4\},\allowbreak\{1,2,5\},\allowbreak\{3,4,5\}\}$:
+\begin{itemize}
+\item every $1$-subset of $K$ touches $2$ stars;
+\item every $2$-subset of $K$ touches at least $3$ stars (and $\{0,5\},\{1,4\},\{2,3\}$ each touch all $4$ stars);
+\item among $3$-subsets of $K$, the four Pasch lines $L_1,L_2,L_3,L_4$ touch $3$ stars, while all other $16$ triples (including $C_1,C_2$ and $\{1,2,4\}$) touch all $4$ stars;
+\item every subset of $K$ of size $\ge 4$ touches all $4$ stars.
+\end{itemize}
+In particular, whenever $c_{\mathcal{S}}(A_K)\le 3$, neither $\{0,5\}$ nor $\{1,2,4\}$ is contained in $A_K$, so both $|\{0,5\}\setminus A_K|-1\ge 0$ and $|\{1,2,4\}\setminus A_K|-1\ge 0$, which forces $\Phi(A)\ge b\ge 1$.
+
+We now check all cases for $A\subsetneq E$.
+
+\medskip
+\noindent\textbf{Case 0 ($q=0$, so $A=A_K\subseteq K$).} Here $\Delta(A)=c_{\mathcal{S}}(A_K)$. The star-incidence counts immediately give $\Delta=2$ for $k=1$, $\Delta\ge 3$ for $k=2$, $\Delta(L_r)=3$ for the four Pasch lines, $\Delta(C_1)=\Delta(C_2)=4$, and $\Delta=4$ for $k\ge 4$.
+
+\medskip
+\noindent\textbf{Case 1 ($q\ge 1$ and $c_{\mathcal{S}}(A)=4$).} We claim $\Phi(A)\ge 0$, whence $\Delta(A)=4+\Phi(A)\ge 4$. Since $b\ge 1$ and each bracketed term in $\Phi(A)$ is at least $-1$, we could have $\Phi(A)<0$ only if $b=1$, $f_0\in A_F$, $f_{m-1}\in A_F$, $\{0,5\}\subseteq A_K$, and $\{1,2,4\}\subseteq A_K$. Because $A_F$ is a single connected interval of $P_m$ containing both endpoints $f_0$ and $f_{m-1}$, we must have $A_F=F$ (in particular $f_1\in A_F$). Since $A\neq E$ and $\{0,1,2,4,5\}\subseteq A_K$, we must have $3\notin A_K$, so $\mathbf{1}[f_1\in A_F,3\notin A_K]=1$ and $\Phi(A)=1+1-1-1=0$.
+
+\medskip
+\noindent\textbf{Case 2 ($q\ge 1$ and $c_{\mathcal{S}}(A)=3$).} Since $c_{\mathcal{S}}(A_K)\le 3$, we have $\Phi(A)\ge b\ge 1$, so $\Delta(A)=3+\Phi(A)\ge 4$.
+
+\medskip
+\noindent\textbf{Case 3 ($q\ge 1$ and $c_{\mathcal{S}}(A)=2$).} Here $\Phi(A)\ge b\ge 1$, so $\Delta(A)\ge 3$, which suffices whenever $k+q\le 3$. Assume $k+q\ge 4$; we must show $\Phi(A)\ge 2$. This is immediate if $b\ge 2$, so assume $b=1$. Since $c_{\mathcal{S}}(A_K)\le 2$, we have $k\le 1$, hence $q\ge 3$. Thus $A_F$ is a contiguous interval of length $q\ge 3$ in $P_m$. By the mod-$3$ interleaving of $\{f_2,\dots,f_{m-2}\}$ across $\{S_1,S_2,S_3\}$, any $3$ consecutive vertices in $\{f_2,\dots,f_{m-2}\}$ touch all $3$ stars $S_1,S_2,S_3$, contradicting $c_{\mathcal{S}}(A)=2$. Hence $A_F$ contains at most $2$ vertices of $\{f_2,\dots,f_{m-2}\}$, so $A_F$ must contain either $\{f_0,f_1\}$ or $f_{m-1}$.
+\begin{itemize}
+\item If $f_{m-1}\in A_F$, then since $k\le 1$ we have $|\{1,2,4\}\setminus A_K|-1\ge 2-1=1$, so $\Phi(A)\ge b+1=2$.
+\item If $\{f_0,f_1\}\subseteq A_F$, then either $3\notin A_K$ (giving $\mathbf{1}[f_1\in A_F,3\notin A_K]=1$), or $A_K=\{3\}$ (giving $|\{0,5\}\setminus A_K|-1=2-1=1$). In both cases $\Phi(A)\ge b+1=2$.
+\end{itemize}
+
+\medskip
+\noindent\textbf{Case 4 ($q\ge 1$ and $c_{\mathcal{S}}(A)\le 1$).} Since every element of $K$ touches $2$ stars, we must have $k=0$ ($A=A_F\subseteq F$), so
+\[
+\Phi(A_F) = b + \mathbf{1}[f_0\in A_F] + \mathbf{1}[f_1\in A_F] + 2\mathbf{1}[f_{m-1}\in A_F].
+\]
+Let $q_{\mathrm{mid}} := |A_F\cap\{f_2,\dots,f_{m-2}\}|$ and $q_{\mathrm{end}} := |A_F\cap\{f_0,f_1,f_{m-1}\}| = q - q_{\mathrm{mid}}$. Because consecutive vertices of $\{f_2,\dots,f_{m-2}\}$ touch distinct stars in $\{S_1,S_2,S_3\}$ and $c_{\mathcal{S}}(A_F)\le 1$, all $q_{\mathrm{mid}}$ vertices of $A_F\cap\{f_2,\dots,f_{m-2}\}$ lie in the same residue class modulo $3$, so they are pairwise at distance at least $3$ in $P_m$ and hence belong to $q_{\mathrm{mid}}$ \emph{distinct} connected components of $A_F$. Thus $b\ge\max(1,q_{\mathrm{mid}})$, while $c_{\mathcal{S}}(A_F)\ge\mathbf{1}[q_{\mathrm{mid}}\ge 1]$ and $\mathbf{1}[f_0\in A_F]+\mathbf{1}[f_1\in A_F]+2\mathbf{1}[f_{m-1}\in A_F]\ge q_{\mathrm{end}}$.
+\begin{itemize}
+\item If $q=1$: either $q_{\mathrm{mid}}=1$ (giving $c_{\mathcal{S}}=1,b=1\implies\Delta=2$) or $q_{\mathrm{end}}=1$ (giving $b=1$ and $\ge 1$ from endpoints $\implies\Delta\ge 2$).
+\item If $q=2$: if $q_{\mathrm{mid}}=0$ then $q_{\mathrm{end}}=2, b\ge 1\implies\Delta\ge 3$; if $q_{\mathrm{mid}}=1$ then $c_{\mathcal{S}}=1, b\ge 1, q_{\mathrm{end}}=1\implies\Delta\ge 3$; if $q_{\mathrm{mid}}=2$ then $c_{\mathcal{S}}=1, b=2\implies\Delta=3$.
+\item If $q=3$: if $q_{\mathrm{mid}}=0$ then $q_{\mathrm{end}}=3, b\ge 1\implies\Delta\ge 4$; if $q_{\mathrm{mid}}\ge 1$ then $c_{\mathcal{S}}=1$ and $\Phi\ge q_{\mathrm{mid}}+q_{\mathrm{end}}=3$, so $\Delta\ge 4$.
+\item If $q\ge 4$: since $q_{\mathrm{end}}\le 3$, we have $q_{\mathrm{mid}}\ge 1$, so $c_{\mathcal{S}}=1$ and $\Delta(A_F)\ge 1+q_{\mathrm{mid}}+q_{\mathrm{end}}=q+1\ge 5>4$.
+\end{itemize}
+This exhausts all cases and completes the proof of Lemma~\ref{lem:delta}.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main} and Proposition~\ref{prop:woodall-holds}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix $\tau\ge 3$ and let $D_\tau$ be the digraph of Construction~\ref{const:Dtau}. By Lemma~\ref{lem:basic}, $D_\tau$ is simple, weakly connected, and has the stated vertex degrees, cardinalities, and discrepancy $\rho(\tau,D_\tau)=3(\tau-1)$.
+
+\medskip
+\noindent\textbf{Step 1: $\tau(D_\tau,\mathbf{1})=\tau$.}
+Let $\delta^+(U)$ be any nontrivial dicut of $D_\tau$. By Lemma~\ref{lem:dicut-reduction}, if $A=\emptyset$ or $A=E$ then $|\delta^+(U)|\ge\tau$, with equality attained at $U=\{p\}$ for any $p\in P_\tau$. If $\emptyset\neq A\subsetneq E$, then by~\eqref{eq:dicut-lb} and Lemma~\ref{lem:delta}:
+\begin{itemize}
+\item $|A|=1$: $|\delta^+(U)|\ge 2\tau-1>\tau$;
+\item $|A|=2$: $|\delta^+(U)|\ge 3\tau-2>\tau$;
+\item $|A|=3$: $|\delta^+(U)|\ge 3\tau-3\ge 2\tau>\tau$ (since $\tau\ge 3$);
+\item $4\le|A|\le 3\tau-1$: $|\delta^+(U)|\ge 4\tau-|A|\ge \tau+1>\tau$.
+\end{itemize}
+Hence every dicut has size at least $\tau$, and $\tau(D_\tau,\mathbf{1})=\tau$. Thus $D_\tau$ is a sink-regular $(\tau,\tau+1)$-bipartite digraph.
+
+\medskip
+\noindent\textbf{Step 2: Parallel classes of size $\tau-1$.}
+For each $i\in E$, consider the dicut $U_i$ with $X_i=(S_\tau\setminus P_i)\cup P_\tau$ and $Y_i=T_\tau\setminus T_i$. Every sink in $T_\tau\setminus T_i$ has all $\tau$ in-neighbors in $X_i$, so $\delta^-(U_i)=\emptyset$, and
+\[
+\disc(U_i) = (|T_\tau|-(\tau+1)) - (|S_\tau|-(\tau-1)+|P_\tau|) = \rho(\tau,D_\tau) - 2.
+\]
+Hence every basis $Q$ of $M_1(D_\tau,\mathbf{1})$ satisfies $|Q\cap(S_\tau\setminus P_i)|\ge 1+\disc(U_i)=\rho(\tau,D_\tau)-1$, i.e.,
+\begin{equation}\label{eq:parallel}
+|Q\cap P_i|\le 1 \qquad\text{for every basis } Q\in\mathcal{B}(M_1(D_\tau,\mathbf{1}))\text{ and every } i\in E.
+\end{equation}
+
+\medskip
+\noindent\textbf{Step 3: Pasch cut constraints.}
+For each Pasch line $L_r$ ($r\in\{1,2,3,4\}$), every passive source $p\in\mathcal{H}_\tau$ touching $L_r$ meets $L_r$ with multiplicity at least $2$ (each of the $3$ stars touching $L_r$ meets $L_r$ in $2$ elements, and each of the $3$ heavy multisets $H_i$ with $i\in L_r$ meets $L_r$ in $\tau-1\ge 2$ elements). By Lemma~\ref{lem:dicut-reduction}(3) and Lemma~\ref{lem:delta}, the dicut $U_{L_r}$ with $A=L_r, H=\emptyset, Q=Q^*(L_r)$ satisfies $\disc(U_{L_r})=3-\Delta(L_r)=0$, so every basis $Q$ of $M_1(D_\tau,\mathbf{1})$ satisfies
+\begin{equation}\label{eq:pasch}
+\Bigl|Q\cap\bigcup_{i\in L_r} P_i\Bigr| \ge 1 \qquad (r=1,2,3,4).
+\end{equation}
+
+\medskip
+\noindent\textbf{Step 4: Explicit bases inside every transversal.}
+Let $\{e_i : i\in E\}$ be \emph{any} transversal with $e_i\in P_i$ for all $i\in E$, and let $C\in\{C_1,C_2\}$. Set $B_C := \{e_i : i\in E\setminus C\}$. Clearly $|B_C|=3\tau-3=\rho(\tau,D_\tau)$. For any nontrivial dicut $\delta^+(U)$ with parameters $(A,H,Q)$:
+\begin{itemize}
+\item if $A=\emptyset$ or $A=E$, Lemma~\ref{lem:dicut-reduction}(1)--(2) gives $|B_C\cap U|\ge 1+\disc(U)$ automatically;
+\item if $\emptyset\neq A\subsetneq E$, then $|B_C\cap U|\ge |A\setminus C|=|A|-|A\cap C|$, while~\eqref{eq:disc-bound} gives $1+\disc(U)\le 1+|A|-\Delta(A)$. Thus $|B_C\cap U|\ge 1+\disc(U)$ follows from $\Delta(A)\ge |A\cap C|+1$, which holds by Lemma~\ref{lem:delta} in every size range: $|A|=1$ ($\Delta\ge 2\ge |A\cap C|+1$), $|A|=2$ ($\Delta\ge 3\ge |A\cap C|+1$), $|A|=3$ with $A\neq C$ ($\Delta\ge 3\ge 2+1$), $A=C$ ($\Delta(C)=4$), and $|A|\ge 4$ ($\Delta\ge 4\ge |C|+1$).
+\end{itemize}
+Hence both $B_1:=B_{C_1}=\{e_i : i\in E\setminus\{0,1,5\}\}$ and $B_2:=B_{C_2}=\{e_i : i\in E\setminus\{2,3,4\}\}$ are bases of $M_1(D_\tau,\mathbf{1})$.
+
+\medskip
+\noindent\textbf{Step 5: Failure of strong base orderability for every basis partition.}
+Let $Q_1,\dots,Q_\tau$ be \emph{any} partition of $S_\tau$ into $\tau$ disjoint bases of $M_1(D_\tau,\mathbf{1})$, and set $Q':=Q_1\cup\dots\cup Q_{\tau-1}=S_\tau\setminus Q_\tau$. By~\eqref{eq:parallel}, $|Q_\tau\cap P_i|\le 1$ for every $i\in E$. Because $|P_i|=\tau-1\ge 2$, every class $P_i$ contains at least one element $e_i\in Q'\cap P_i$. By Step~4, both $B_1$ and $B_2$ are bases of $M_1(D_\tau,\mathbf{1})\mid Q'$, with
+\[
+B_2\setminus B_1 = \{e_0,e_1,e_5\},\qquad B_1\setminus B_2 = \{e_2,e_3,e_4\}.
+\]
+Suppose for contradiction that $M_1(D_\tau,\mathbf{1})\mid Q'$ is strongly base orderable. Then there exists a bijection $\pi:\{e_0,e_1,e_5\}\to\{e_2,e_3,e_4\}$ such that $B_2\triangle\{x,\pi(x)\}$ and $B_1\triangle\{x,\pi(x)\}$ are both bases for every $x\in\{e_0,e_1,e_5\}$. Checking $x=e_0$ and $x=e_5$ against~\eqref{eq:pasch}:
+\begin{itemize}
+\item $\pi(e_0)\neq e_2$ because $B_2\triangle\{e_0,e_2\}=\{e_i : i\in E\setminus\{0,3,4\}\}$ is disjoint from $\bigcup_{i\in L_2}P_i$;
+\item $\pi(e_0)\neq e_3$ because $B_1\triangle\{e_0,e_3\}=\{e_i : i\in E\setminus\{1,3,5\}\}$ is disjoint from $\bigcup_{i\in L_3}P_i$;
+\item hence $\pi(e_0)=e_4$.
+\item $\pi(e_5)\neq e_2$ because $B_1\triangle\{e_5,e_2\}=\{e_i : i\in E\setminus\{0,1,2\}\}$ is disjoint from $\bigcup_{i\in L_1}P_i$;
+\item $\pi(e_5)\neq e_3$ because $B_2\triangle\{e_5,e_3\}=\{e_i : i\in E\setminus\{2,4,5\}\}$ is disjoint from $\bigcup_{i\in L_4}P_i$;
+\item hence $\pi(e_5)=e_4$.
+\end{itemize}
+Thus $\pi(e_0)=e_4=\pi(e_5)$, contradicting the injectivity of $\pi$. Therefore $M_1(D_\tau,\mathbf{1})\mid(Q_1\cup\dots\cup Q_{\tau-1})$ is not strongly base orderable.
+\end{proof}
+
+\begin{remark}[Explicit $66$-vertex counterexample at $\tau=3, \rho=6$]
+For $\tau=3$, $D_3$ has $|S_3|=18$, $|P_3|=12$, $|T_3|=36$, $|V_3|=66$, $|A_3|=108$, and $\rho(3,D_3)=6$. The $12$ passive-source triples on $E=\{0,1,\dots,8\}$ (writing $f_0=6,f_1=7,f_2=8$) are
+\begin{gather*}
+(0,1,3),\;(0,2,4),\;(1,2,5),\;(3,4,5),\\
+(0,0,6),\;(1,1,8),\;(2,2,8),\;(3,3,7),\;(4,4,8),\;(5,5,6),\;(6,6,7),\;(7,7,8).
+\end{gather*}
+Exhaustive verification confirms that $M_1(D_3,\mathbf{1})$ has exactly $5{,}120=80\cdot 2^6$ bases, obtained by doubling every element of the dual of the $9$-element rank-$3$ sparse paving matroid whose only four circuit-hyperplanes are $L_1,L_2,L_3,L_4$.
+\end{remark}
+
+\begin{proof}[Proof of Proposition~\ref{prop:woodall-holds}]
+By~\cite[Lemma~4.5]{ACZ2023}, given a partition of $S_\tau$ into $\tau$ disjoint bases $Q_0,\dots,Q_{\tau-1}$ of $M_1(D_\tau,\mathbf{1})$, any partition of $A(D_\tau)$ into $\tau$ rounded $1$-factors $J_0,\dots,J_{\tau-1}$ (meaning each $t\in T_\tau$ has in-degree $1$, each $p\in P_\tau$ has out-degree $1$, and each $s\in S_\tau$ has out-degree $2$ in $J_k$ if $s\in Q_k$ and $1$ otherwise) is automatically a partition of $A(D_\tau)$ into $\tau$ disjoint dijoins.
+
+
+We give a construction for every $\tau\ge3$, rather than the finite cases alone.
+View the passive occurrences as a bipartite multigraph between passive sources and the indices $i\in E$. Left degrees are $\tau$; right degrees are $\tau+1$. Designate one occurrence at every right vertex for temporary deletion. For the core, designate the occurrences of $0,1,3$ at $S_1$, of $2,4$ at $S_2$, and of $5$ at $S_4$. For each interior tail $f_j$, $2\le j\le m-2$, designate its unique occurrence at a star. Choose any occurrence at the three remaining tail endpoints. After deletion the maximum degree is $\tau$. By K\H{o}nig's bipartite edge-coloring theorem, including parallel edges, color the remaining occurrences properly with $\tau$ colors. At each passive source reinsert its deleted occurrences using distinct missing colors. Thus each passive source uses each color once, while each index receives each color once and one duplicate color $k^*(i)$. There are exactly three duplicated indices of every color, because each color has $3(\tau+1)$ occurrences and $|E|=3\tau$. Write $C_k=\{i:k^*(i)=k\}$.
+
+We claim $\Delta(C_k)\ge4$. Every triple $A$ with $\Delta(A)\le3$ has two designated occurrences sharing a passive source, and so cannot be a duplicate-color triple. For $A\subseteq K$, the only such triples are the four Pasch lines. Lines $L_1,L_2,L_3$ contain respectively pairs $\{0,1\},\{0,3\},\{1,3\}$ designated at $S_1$; $L_4$ contains $\{2,4\}$ designated at $S_2$. For a triple meeting the tail, cases 1, 2 and 4 of Lemma~\ref{lem:delta} already exclude $\Delta\le3$. In case 3, the core has at most one index, and $\Phi=1$ requires exactly one tail interval, with no positive endpoint contributions. If the core is empty, a length-three interval either meets three consecutive interior stars (contradiction) or has an endpoint contribution (contradiction). With one core index and two adjacent tail indices, inclusion of $f_{m-1}$ has a positive endpoint contribution. Inclusion of $f_0$ entails $f_1$, which contributes positively unless the core is $3$, in which case $f_0$ contributes positively. Inclusion of $f_1$ without $f_0$ requires the core to be $3$ to avoid its endpoint contribution, but $f_2$ belongs to $S_2$ (if not the excluded last endpoint), while $3$ meets $S_1,S_4$, giving three stars. The two tail indices must therefore both be interior. Their stars are distinct and both are incident to the core index (because $c_{\mathcal S}(A)=2$). The designated occurrence of the core index belongs to one of its incident stars, so agrees with one of the two designated tail stars. This proves the claim.
+
+As in the proof of Step~4, Lemma~\ref{lem:delta} now implies that any transversal omitting $C_k$ is a basis. Assign the $\tau-1$ active sources of each $P_i$ bijectively to the colors $k\ne k^*(i)$, giving disjoint bases $Q_k$ whose union is $S_\tau$. Label the sinks of $T_i$ by $t_{i,0},\dots,t_{i,\tau-1},t_i^*$ where $t_{i,r}$ has passive color $r$ and $t_i^*$ has the duplicate passive color $k^*(i)$. Coloring the active arcs in $P_i\to T_i$ by assigning $(s_{i,k},t_i^*)$ color $k$ and $(s_{i,k},t_{i,r})$ color $(r+k-k^*(i))\bmod\tau$ (for each $k\ne k^*(i)$) yields rounded $1$-factors $J_k$ with discrepancy set $Q_k$. At a nonextra sink the active colors are all colors except $r$; at the extra sink they are all colors except $k^*(i)$. Every active source receives each color once with its assigned color repeated, and every passive source and sink has exactly one edge of every color. ACZ Lemma~4.5 therefore gives the desired $\tau$-dijoin packing. No assertion about Woodall's conjecture outside this family follows.
+\end{proof}
+
+\begin{table}[h]
+\centering
+\caption{Parameters of the simple counterexample family $D_\tau$ ($\tau\ge 3$) and verification summary.}
+\label{tab:params}
+\begin{tabular}{@{}rrrrrrc@{}}
+\toprule
+$\tau$ & $|S_\tau|$ & $|P_\tau|$ & $|T_\tau|$ & $|V_\tau|$ & $|A_\tau|$ & $\rho(\tau,D_\tau)$ \\
+\midrule
+$3$ & $18$ & $12$ & $36$ & $66$ & $108$ & $6$ \\
+$4$ & $36$ & $15$ & $60$ & $111$ & $240$ & $9$ \\
+$5$ & $60$ & $18$ & $90$ & $168$ & $450$ & $12$ \\
+$6$ & $90$ & $21$ & $126$ & $237$ & $756$ & $15$ \\
+$\tau$ & $3\tau(\tau-1)$ & $3(\tau+1)$ & $3\tau(\tau+1)$ & $6\tau^2+3\tau+3$ & $3\tau^2(\tau+1)$ & $3(\tau-1)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Computational Verification}
+
+The proof of Theorem~\ref{thm:main} is analytical, using the cited ACZ basis characterization, for all $\tau\ge 3$. As an independent sanity check and to verify Proposition~\ref{prop:woodall-holds}, the accompanying zero-float pure-integer Python script \nolinkurl{verify_r354_acz_q81_all_tau_refutation.py} (standard library only, runtime $<0.5$\,s) executes four exact checks:
+\begin{enumerate}
+\item Direct construction, simplicity, degree regularity, weak connectivity, and $\rho=3(\tau-1)$ of $D_\tau$ for all $\tau\in\{3,\dots,12\}$.
+\item Exact verification of the $64$-subset $K$-core star-incidence counts and exhaustive verification of Lemma~\ref{lem:delta} across all $2^{3\tau}-2$ nonempty proper subsets of $E$ for $\tau\in\{3,4,5,6\}$ ($299{,}512$ subsets in total).
+\item Direct enumeration of all $5{,}120$ bases of $M_1(D_3,\mathbf{1})$, verification of the matroid basis-exchange axiom on the $80$-basis simple quotient, and exhaustive verification that $M_1(D_3,\mathbf{1})\mid(S_3\setminus Q_3)$ fails strong base orderability for all $5{,}120$ choices of $Q_3$.
+\item Exact verification of explicit $\tau$-dijoin partitions of $A(D_\tau)$ for $\tau=3$ ($3\times 36=108$ arcs), $\tau=4$ ($4\times 60=240$ arcs), and $\tau=5$ ($5\times 90=450$ arcs). The companion \nolinkurl{verify_all_tau_packings.py} additionally replays the constructive packing algorithm for all $3\le\tau\le30$ and independently checks triples for $\tau\le18$.
+\end{enumerate}
+
+\section*{Scope and provenance}
+This resolves the actual existential Question~8.1, not the 1976 Woodall conjecture. The earlier ACZ example in Section~7 shows failure for a specified partition, whereas here every partition fails. Theorem~6.8 of ACZ establishes a two-base restriction at discrepancy three. The December 6, 2026 preprints by Lluis Eriksson concern unrealizability of prescribed dicut-base partitions (\url{https://airr.science/papers/ARR-2026-2X9SNW6SCQ801TVZ/} and \url{https://airr.science/papers/ARR-2026-6ZHQCDBY409NXRZ7/versions/v1/}); their stated results do not exclude every possible SBO restriction. Targeted search did not find an earlier equivalent all-partition counterexample, but priority remains provisional. AI assistance (Gemini and OpenAI dot) was used in mathematical exploration, proof development and independent verification. No Lean formalization is claimed.
+\begin{thebibliography}{9}
+\bibitem{ACZ2023}
+A.~Abdi, G.~Cornu\'ejols, and M.~Zlatin,
+\emph{On packing dijoins in digraphs and weighted digraphs},
+SIAM Journal on Discrete Mathematics \textbf{37} (2023), no.~4, 2417--2461.
+\url{https://epubs.siam.org/doi/10.1137/22M1506511}
+
+\bibitem{Brualdi1969}
+R.~A.~Brualdi,
+\emph{Comments on bases in dependence structures},
+Bulletin of the Australian Mathematical Society \textbf{1} (1969), 161--167.
+
+\bibitem{Woodall1976}
+D.~R.~Woodall,
+\emph{Menger and K\"onig systems},
+in: Theory and Applications of Graphs, Lecture Notes in Mathematics, vol.~642, Springer, 1978, pp.~620--635.
+\end{thebibliography}
+
+\end{document}

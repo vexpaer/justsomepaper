@@ -1,0 +1,526 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\mathrm d}
+\title{The distribution of short smooth sums:\\ a radix population process and an almost-everywhere obstruction}
+\author{Ximing Wang\quad(with AI assistance)}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For coprime bases $p,q>1$ and each fixed $C>p$, we characterize
+the limiting multiplicative density profile of integers expressible
+as sums of $q^ip^j$ with spread at most $C$, each denomination used at
+most $q-1$ times. The profile is given by survival of an elementary
+randomly rounded population on the inverse limit of residues modulo
+$p^h$. This representation gives a quadratic lower bound for
+the lower density immediately above $p$ and shows that the upper
+density tends to zero as $C\downarrow p$. For distinct $3$-smooth
+summands, a finite residue certificate at $3^{31}$ shows that every closed
+spread $C<1+\sqrt{593}/9=3.705732\ldots$ excludes a positive
+proportion of integers. This refutes the proposed optimum
+$59049/16384=3.604064\ldots$. We also give explicit integers with
+exact optimal spreads larger than the proposed value. The new lower
+endpoint and the optimal universal upper constant are not determined.
+\end{abstract}
+
+\section{Statement and conventions}
+Fix coprime integers $p,q>1$. Let $R_C(X)$ count positive integers
+$n\le X$ expressible as sums of positive $q^ip^j$ ($i,j\ge0$),
+each denomination at most $q-1$ times, with largest term at most
+$C$ times the least. Denote the analogous strict count by $R_{<C}$.
+Set
+\[
+ a=\frac{(p-1)(q-1)}{2\log p\log q},\qquad
+ b=b_C=a+\frac{(q-1)(C-p)}{\log p\log q},\qquad
+ Y_k=q^k\log(q^k).
+\]
+The original Erdős \#845 bounded-spread existence question for $(3,2)$
+was answered by van Doorn and Everts with constant $6$ \cite{de}.
+The companion papers in \cite{base} obtain a universal strict upper
+bound $4$, the zero-density threshold $3$, and an infinite family of
+exact optimum $C_*=59049/16384$ proposed in the public discussion
+\cite{discussion}. Here we study the distribution above the
+zero-density threshold, not the old existence question.
+
+Let $\Z_p=\varprojlim_h\Z/p^h\Z$ with Haar probability $\mu$; this
+notation works for composite $p$ too. The fractions with denominator a
+power of $q$ define elements of this ring. For $x>0$, consider the
+scaled annulus $[x,Cx]$ using weights $q^ip^j$ with $i\in\Z$ and
+$j\ge0$. For a residue $r\in\Z_p$ let $S_C(r,x)$ be the event that
+for every $h\ge1$, $r\pmod{p^h}$ is attained by selecting the
+allowed digits from the first $h$ rows $j=0,\dots,h-1$ of this scaled
+annulus. Define
+\[
+ \theta_C(t)=\mu\{r:\ \exists x>0:\ ax<t< b x
+                  \text{ and } S_C(r,x)\}.
+\]
+A closed formulation $ax\le t\le bx$ gives the same function almost
+everywhere in $t$, as proved below.
+
+\begin{theorem}[Multiplicative profile]\label{thm:profile}
+For $C>p$ and $z>0$,
+\[
+ \lim_{k\to\infty}\frac{R_C(zY_k)}{Y_k}
+       =\int_0^z\theta_C(t)\dd t .
+\]
+The convergence is uniform on compact $z$ intervals, and
+$\theta_C(qt)=\theta_C(t)$. The lower and upper densities are the
+minimum and maximum, respectively, over $1\le z\le q$ of
+$z^{-1}\int_0^z\theta_C(t)\dd t$. In particular, natural density
+exists exactly when $\theta_C$ is constant almost everywhere.
+For fixed phase $x$, the corresponding local density in the interior
+$ax<t<b x$ is exactly $\mu\{r:S_C(r,x)\}$, bounded below by a positive constant uniform in $x$ for fixed $p,q,C$.
+\end{theorem}
+
+\begin{theorem}[Effective onset]\label{thm:onset}
+Put $\epsilon=C-p$. For $0<\epsilon$ sufficiently small (depending
+on $p,q$),
+\[
+ \liminf_{X\to\infty}R_{<C}(X)/X\gg_{p,q}\epsilon^2,
+ \qquad
+ \limsup_{X\to\infty}R_C(X)/X
+ \ll_{p,q}\sqrt{\frac{\log\log(1/\epsilon)}{\log(1/\epsilon)}} .
+\]
+Also $R_{<p}(X)\gg_{p,q}X/\sqrt{\log X}$, removing the
+logarithmic loss from the critical lower bound in \cite{base}.
+\end{theorem}
+
+\begin{theorem}[A macroscopic hole for distinct $3$-smooth sums]\label{thm:hole}
+For $(p,q)=(3,2)$ let $C_0=1+\sqrt{593}/9=3.7057\ldots$.
+For every fixed $C<C_0$ the upper density of integers with
+closed spread at most $C$ is strictly less than $1$. In particular,
+at $C=3.7057$ it is at most $1-1/(200000\cdot3^{31})$.
+This refutes $C_*=59049/16384$ as the infimum of universal
+or eventual universal spreads, and as the almost-everywhere threshold.
+\end{theorem}
+
+\section{The low-row interval and its population}
+For a scaled annulus let $s_j=q^{e_j}$ be the least integral power of $q$
+allowed below in row $j$, so $L_j=p^j s_j\in[x,qx)$. Let $Q_j$ be
+$q$ to the power of the number of allowed denominations in that row.
+Its digit sums fill $\{0,L_j,\ldots,(Q_j-1)L_j\}$.
+Put $r_j=s_{j-1}/s_j$ for $j\ge1$ and set $s_{-1}=s_0$, $r_0=1$.
+For $j\ge1$, the identity $r_jL_j=pL_{j-1}$ implies $Q_j\ge r_j$:
+if $r_j>1$, the required last denomination is
+$(r_j/q)L_j=pL_{j-1}/q<px$. This also applies to a half-open annulus
+$[x,Cx)$ when $C\ge p$.
+
+For a prescribed residue modulo $p^j$, the sums from the first $j$
+rows form either an empty set or an arithmetic interval with spacing
+$p^j s_{j-1}$ (for $j=0$, take the singleton $\{0\}$).
+Indeed a digit interval of length $Q_j\ge r_j$ in units $L_j$ bridges
+all consecutive previous positions, spaced $r_j L_j$ apart.
+Among these new consecutive positions, the residue modulo $p^{j+1}$
+selects exactly one offset modulo $p$ since $s_j$ is a unit.
+If $N_j$ is the number of previous positions, the new number
+$N_{j+1}$ is the stochastic rounding of
+\[
+ \frac{r_j N_j+Q_j-r_j}{p},
+\]
+for a uniform next digit of the residue. That is, it is the floor or
+ceiling, with probabilities making its expectation equal to the
+displayed fraction; stop at zero. The law is driven by independent
+uniform digits of a Haar residue in the sense that these small
+conditional rounding probabilities are exact at every step.
+It is unnecessary to enumerate the actual subset sums.
+
+Normalize population length by physical spacing:
+$Z_j=N_j p^j s_{j-1}/x$. While alive it has conditional drift
+\[
+ d_j=(Q_j-r_j)L_j/x\ge0 .
+\]
+Its centered increment has absolute value at most $pq$, since the
+new grid has spacing $pL_j$. At death the length is zero.
+For $j\ge1$, $d_j>0$ precisely when $pL_{j-1}$ is allowed in row $j$;
+then $d_j\ge p$. The phase of $L_{j-1}/x$ is an irrational
+circle rotation by $\log_q p$, up to the sign convention for
+rounding. Its equidistribution is uniform in the starting phase:
+for intervals this follows by bounding indicators above and below
+by continuous trigonometric approximation, and averaging each
+nonconstant Fourier mode as a geometric sum. The same argument
+applies to bounded functions with finitely many jump discontinuities,
+including either value at a boundary.
+
+\section{From surviving residues to physical sums}
+The following argument also gives finite approximation to the profile.
+Fix a compact phase interval $[\ell,u]\subset(0,\infty)$ and consider
+actual cutoffs $xq^k$ with $x$ in this interval. All rows except a
+bounded number at the top coincide, after scaling by $q^k$, with
+their scaled infinite counterparts. Indeed only rows for which the
+scaled $s_j$ would turn into an actual power less than $1$ or whose
+least term exceeds $Cxq^k$ need truncation. The actual highest
+row is $J=\lfloor\log_p(Cxq^k)\rfloor$ for closed windows.
+Its grid has $s_J=1$, and the final spacing is $p^{J+1}$, so an
+integer in the prescribed residue is attained if and only if the
+interval survives and the integer lies between its endpoints.
+For half-open windows with boundary at a pure $p$-power, omit the
+empty top row; the spacing remains of this form. For the fixed
+phase range, window configurations through row $j$ number $O(j+1)$:
+each row contributes a bounded number of boundary events, each
+an equality $x=L$ or $Cx=L$. Include the isolated event cells for
+closed windows.
+
+Endpoint concentration holds even on virtual trajectories that have
+died. If $A_j,B_j$ are the bottom and top of the previous interval,
+adjoin the digit box, then round $A_j$ up and $B_j+(Q_j-1)L_j$ down to
+the required residue in the new grid. Continue the two rounding
+operations formally even if the endpoints cross. Conditional on the
+previous digits, each rounding amount is uniform among
+$0,L_j,\dots,(p-1)L_j$ because the old endpoints are congruent to
+the prescribed older residue. Thus the conditional endpoint means
+per row are $(p-1)L_j/2$ and
+$(Q_j-1)L_j-(p-1)L_j/2$. Here for actual weights the $L_j$ are
+on the actual scale. The fluctuations after centering have bounded
+increments $O_{p,q,C,u}(q^k)$. Irrational equidistribution gives
+uniformly on the chosen phase interval
+\[
+ \E A_{J+1}=a xY_k+o(Y_k),\qquad
+ \E B_{J+1}=b xY_k+o(Y_k).
+\]
+Indeed the mean of $L_j/(xq^k)$ is $(q-1)/\log q$;
+the mean total row mass divided by $xq^k$ is
+\[
+ (q-1)\sum_{i\ge0}\int_0^1
+       1_{q^{i+v}\le C}q^{i+v}\dd v
+   =\frac{(q-1)(C-1)}{\log q}.
+\]
+There are $\log(q^k)/\log p+O(1)$ rows.
+Azuma's inequality and the $O(k+1)$ window configurations
+show that both endpoints are within $\eta Y_k$ of their stated
+limits for every phase in the compact range, outside an event of
+probability $o(1)$ for each $\eta>0$.
+
+Late loss of survival is uniformly unlikely. For either scaled or
+actual windows, through step $j$ the total drift is at least
+$c j-O(1)$ for sufficiently large $j$, for a positive constant
+depending on $p,q,C$. Indeed the positive-width extra-capacity phase
+interval is hit with positive uniform frequency, and actual terminal
+rows cause only a bounded change. Express $Z_j$ on the event
+of first death at $j$ as the starting value plus this total drift
+plus a bounded-increment martingale stopped at the first death.
+Azuma therefore bounds probability of first death at $j$ by
+$O(e^{-c'j})$. There are only $O(j+1)$ configurations through that
+row, so the probability that some phase in the compact interval has
+first death after $h$ is $O(e^{-c''h})$. This applies also to a
+window with endpoint coincidences. In particular the infinite
+test can be approximated by its first $h$ rows, uniformly on phase
+ranges, with exponentially small probability of disagreement.
+
+Here and below, for actual intervals of integers of length
+$\asymp Y_k$ the uniform-residue analysis applies with an additional
+$o(1)$ error. Every event concerning the actual windows depends
+on residues modulo $p^{J_{\max}+1}=O(q^k)$, where $J_{\max}$ is
+the largest possible terminal row; the residues on such an
+integer interval differ from uniform in total variation by $O(1/k)$.
+The residue for the scaled window is $nq^{-k}$, which is Haar
+when $n$ is uniform modulo a power of $p$.
+
+For completeness, cutoffs outside a compact range may be ignored
+when $t=n/Y_k$ ranges over any compact interval in $(0,\infty)$.
+At sufficiently small $x$ the sum of all allowable digits is at
+most $O_{p,q,C}(xq^k(1+\log(xq^k)))$, too small. At sufficiently
+large $x$ use the canonical minimum with lower cutoff $u q^k$
+and no upper cutoff \cite{base}. Any representation with larger
+least summand has sum at least this minimum. Its $q$-ary residue
+digits are independent uniform, its mean is $a uY_k+o(Y_k)$,
+and its deviations by a fixed fraction of $Y_k$ have exponentially
+small residue probability by Hoeffding's inequality. This also
+holds for uniform integers on our interval, since the
+$q$-power modulus is $O(q^k)$. Choose $u$ so this mean is beyond
+the target range.
+
+To make the limit precise, for fixed $h$ and residue modulo $p^h$,
+the phases with first $h$ tests successful form a finite union of
+closed intervals and points for closed windows. For $t$ in a
+compact interval, project the test in $[\ell,u]$ to $t$ by
+$a x\le t\le b x$, allowing either a fixed inner margin or a fixed
+outer margin. It is again a finite union of intervals, so the
+empirical joint distribution of $t$ and the first $h$ scaled
+residue digits converges to Lebesgue measure times uniform
+residue. With probability $1-o(1)-O(e^{-c''h})$, endpoint
+concentration and late-loss control sandwich actual representability
+between these two finite tests. Closed phase sets are nested and
+compact; thus existence of a phase in all finite closed tests
+is equivalent to existence of a single phase in the infinite test.
+For an open $t$ band we may first use a closed inner margin and
+then let the margin tend to zero. Taking $k\to\infty$, then
+$h\to\infty$, and then the margins to zero gives the closed and
+open profile bounds.
+
+They agree in the integral: for each residue, the closed surviving
+phase set is compact, and the union over that set of the open
+intervals $(ax,bx)$ has only finitely many components in the
+fixed compact phase range. Each entire interval has length at least
+$(b-a)\ell$, and all lie in a bounded segment. By compactness, the
+closed union is its closure, which differs by finitely many boundary
+points. The sets are measurable, using the finite tests and
+compact projection, so Fubini gives equality almost everywhere.
+This proves the limit on compact positive $t$ intervals. Discarding
+$0<t<\eta$ costs at most $\eta Y_k+1$ integers. Uniform
+convergence in $z$ on compact intervals follows by monotonicity
+and continuity of the limit (or by the uniform counting Lipschitz
+bound with rounding error $1/Y_k$).
+Multiplying phase $x$ and residue by $q$ leaves all scaled
+tests equivalent, and multiplication by $q$ preserves Haar measure.
+Hence $\theta_C(qt)=\theta_C(t)$. Interpolate arbitrary $X$ by
+$X=zY_k$ with $1\le z\le Y_{k+1}/Y_k\to q$. The extremum
+and constancy statements follow; a constant ratio integral has
+constant integrand almost everywhere. This proves
+Theorem~\ref{thm:profile}, including the same one-phase assertion by
+using just a single phase in the proof.
+
+\section{Density near the critical ratio}
+For a lower bound we may use half-open windows throughout. Put
+$\delta=\min\{1/(2p),\tfrac14\log_q(C/p)\}$.
+Select a single phase for which every prefix of rows $1,2,\dots$
+contains at least $\delta$ times its length extra-capacity rows.
+To see this, consider rotation visits to the interior of the
+extra-capacity interval of length $\log_q(C/p)$ (for $C$ close to $p$).
+The partial sums of its indicator minus $\delta$ tend to $+\infty$,
+so their global minimum occurs at a finite index. Shift the
+phase to start immediately there. This choice is independent of the
+diverging scale $q^k$. The first row has
+$d_0=(Q_0-1)L_0/x\ge q-1$, so the deterministic drift through
+$t$ steps satisfies $D_t=\sum_{j<t}d_j\ge p\delta t$.
+
+Let $\tau$ be the first death time. The centered increments
+of $Z_t-D_t$ before death are bounded and have conditional
+mean zero. For $0<\lambda\le c_{p,q}\delta$ sufficiently small,
+the process
+\[
+ \exp\{-\lambda[Z_{t\wedge\tau}-D_{t\wedge\tau}
+                            +p\delta(t\wedge\tau)]\}
+\]
+is a nonnegative supermartingale by conditional Hoeffding
+(the drift $p\delta$ dominates the exponential moment cost).
+At any death its value is at least $1$. Thus
+$\Prob(\tau<\infty)\le e^{-\lambda Z_0}$, and the selected
+phase has infinite survival probability $\gg_{p,q}\delta$.
+No uniform Diophantine recurrence bound is required here.
+
+For clarity, all phases have positive survival probability, uniformly
+for each fixed $C>p$. By uniform rotation averaging there are
+constants $d>0,B$ such that every later run of $m$ rows has drift
+at least $d m-B$. Starting above a fixed $H>B$, the same
+exponential supermartingale bounds the probability of subsequent
+death by $exp(-lambda(H-B))<1$. The starting population can reach
+$H$ with positive probability uniformly in phase: always choose the
+ceiling in the stochastic rounding. Length does not decrease and
+each nonintegral rounding at critical capacity increases it by at
+least one. Between increases, the critical process has at most
+$O(1+log H)$ integral steps below $H$, as shown below. This
+critical comparison is valid since the maximal rounded count is
+monotone in the previous count and in $Q_j$. Thus at most
+$O_{p,q}(H(1+log H))$ prescribed choices suffice, with each
+conditional probability at least $1/p$ (or one when integral).
+In that fixed strict window the normalized target band has width
+$(b-a)x\asymp_{p,q}\epsilon x$. Counting on its middle half,
+using one-phase convergence, gives $\gg_{p,q}\epsilon^2 q^k\log q^k$
+represented integers. The phase may be rescaled to $[1,q]$ and the
+bands at consecutive $k$ have bounded scale ratio. Thus the same
+order holds for the lower density as $X$ tends to infinity.
+This strengthens the fourth-power estimate of \cite{base}.
+
+For the complementary upper estimate, at critical $C=p$,
+$Q_j=r_j$ for $j\ge1$ in half-open windows.
+For $C=p+\epsilon$, among the first $m$ rows there is at most
+one extra-capacity row other than the initial row, uniformly in
+the phase, if $m=\lfloor c_p\log(1/\epsilon)\rfloor$ with
+$c_p>0$ sufficiently small. This remains true with closed
+windows. Indeed two hits into the small closed extra-capacity
+interval would require $\|h\log_q p\|=O_{p,q}(\epsilon)$ for
+$1\le h\le m$, whereas $p^h$ and the nearest integral power of
+$q$ are distinct integers. Taking their logarithms gives
+$\|h\log_q p\|\gg_{p,q}p^{-h}$ (the nearest power can be
+larger by at most a fixed factor). The total positive drift of
+these at most two rows is bounded by a constant.
+
+Up to step $m$ stop at zero or first height $H$ as well.
+Then $\E Z_{\rm stop}=O_{p,q}(1)$, so hitting $H$ has probability
+$O_{p,q}(H^{-1})$. The expected stopped square is $O_{p,q}(H)$
+because jumps have bounded size, and its increments in expectation
+dominate the conditional variances (the extra drift is nonnegative).
+On an ordinary row with nonintegral rounding the variance is at
+least $p-1$ in length units, since $L_j/x\ge1$.
+On an ordinary row with integral rounding and positive $N_j$,
+the exact update is $N_{j+1}=r_j N_j/p$, so the largest exponent
+of $p$ dividing the positive integer $N_j$ falls by one.
+This is valid for composite $p$ because $r_j$ is a unit.
+Below $H$, $N_j\le H$, so each run of ordinary integral
+rounding has length $O(1+\log H)$. On survival to $m$ below $H$,
+at least $\gg m/(1+\log H)$ rows must therefore have nonintegral
+rounding, for sufficiently large $m$ with the chosen $H$.
+These facts yield
+\[
+ \Prob(N_m>0)\ll_{p,q}H^{-1}+H(1+\log H)/m
+ \ll_{p,q}\sqrt{\log m/m}
+\]
+on taking $H$ of order $\sqrt{m/\log m}$.
+In the profile at target $t$, every allowed phase lies between
+$t/b$ and $t/a$. All its coins lie in the single enlarged
+window $[t/b,Ct/a]$, of ratio $Cb/a=p+O_{p,q}(\epsilon)$.
+Its survival probability bounds $\theta_C(t)$ uniformly in $t$.
+This proves the claimed upper density estimate using
+Theorem~\ref{thm:profile}.
+
+For the critical lower bound alone, use the bounded-jump
+nonnegative martingale comparing consecutive canonical minima
+in the proof of the companion critical count \cite{base}.
+It starts at a value $z_0$ bounded above and (on a fixed
+positive fraction of initial digits) bounded away from zero, and
+is absorbed at zero. For horizon $m$, stop at zero, at the
+first height $H$, or at $m$, with $H$ a sufficiently large
+constant times $\sqrt{m+1}$. Optional stopping gives
+$\Prob(\text{hit }H\text{ by }m\text{ or survive to }m)
+\ge z_0/(H+B)$ for the fixed jump bound $B$.
+Conditional on hitting $H$, maximal Azuma bounds the chance
+of hitting zero in the at most $m$ remaining steps by $1/2$,
+by the choice of constant in $H$. Hence survival to $m$
+has probability $\gg_{p,q}(m+1)^{-1/2}$.
+The strictly increasing changes of the minima within a $q$-adic
+octave give distinct integers within each residue, and their
+size is $O_{p,q}(q^K K)$ in octave $K$ \cite{base}.
+There are $\asymp_{p,q} K$ event cutoffs with horizons at most $K$
+and $q^K$ residues per octave. Therefore at least
+$\gg_{p,q}q^K\sqrt K$ strict short sums are counted there.
+Choose $q^K K$ below and comparable to $X$ to obtain
+$R_{<p}(X)\gg_{p,q}X/\sqrt{\log X}$.
+
+\section{A residue obstruction with proportional gaps}
+Now put $(p,q)=(3,2)$, $L=81/256$, $U=32768/59049=2/C_*$, and
+$r_0=859430\pmod {3^{14}}$. The exact finite fact is
+\[
+ \begin{gathered}
+ \text{For every } L<x<U,\quad
+ r_0 \text{ is not a subset sum modulo }3^{14}\\
+ \text{of the coins }2^i3^j\in[x,C_*x),\quad j<14,\ i\in\Z.
+ \end{gathered}
+ \tag{*}
+\]
+Here is the complete finite certificate specification. Enumerate
+$0\le j<14$ and $-32\le i\le1$ and keep weights in
+$[L,C_*U]$. No other exponent can qualify, since
+$2^{-33}3^{13}<L$ and $2^2>C_*U$. This yields 38 coins.
+Sort the distinct interior events $w,w/C_*$ and add the two
+outer limits. Test the midpoints of the consecutive event cells
+and the interior event points separately (37 tests in all).
+For each coin in $[x,C_*x)$ set $m_w=w\pmod{3^{14}}$, by inverting
+its dyadic denominator. Starting at $T=\{0\}$, update
+$T\gets T\cup(T+m_w)$ in the finite residue ring.
+None of the 37 final sets contains $r_0$. The accompanying script
+replays the cyclic bitset computation and separately checks the
+same exclusions with interval rounding. If the upper endpoint is
+allowed, exactly two tested phases, $3/8$ and $27/64$,
+do admit the residue; the strict/closed distinction is essential.
+
+Let $V_k=Y_k/(\log2\log3)=k2^k/\log3$ and take
+$n\in[0.52 V_k,0.54 V_k]$. According to the endpoint concentration
+proof (valid uniformly for half-open windows), outside $o(V_k)$
+exceptions every possible phase of a representation with ratio
+strictly smaller than $C_*$ lies in $(L,U)$. Indeed the
+limiting endpoints in units $V_k$ are $x$ and $(C_*-2)x$,
+and $L(C_*-2)<0.52<0.54<U$ gives a fixed margin;
+extreme phases are excluded as in the proof of the profile.
+If the residue of $n2^{-k}$ is $r_0$ modulo $3^{14}$, the
+higher rows have zero residue and (*) rules out the representation,
+regardless of the restriction $i\ge0$ before scaling.
+Thus at least $0.02 V_k/3^{14}-o(V_k)$ integers in that band
+are missing. For arbitrary large $X$, choose the last completed
+such band, so $X<0.54V_{k+1}$ and $V_{k+1}/V_k\to2$.
+The missing fraction has liminf at least
+$0.02/(1.08\cdot3^{14})>1/(100\cdot3^{14})$,
+proving a preliminary bound for the strict ratio $C_*$. This
+smaller certificate by itself makes no claim at closed $C_*$;
+the next certificate proves a strictly stronger result.
+
+
+\subsection*{A stronger certificate that breaks the proposed endpoint}
+The preceding small certificate is useful for identifying the effect
+of an exactly closed endpoint, but it is not the strongest one.
+Keep $L=81/256$, and set
+\[
+ U^+=11/20,\qquad C^+=371/100,\qquad
+ R=305980924526120\pmod{3^{31}} .
+\]
+For each phase $L<x<U^+$, $R$ is absent from the subset sums of
+the low rows $j<31$ of the capped window
+\[
+        \{w=2^i3^j:\ x\le w\le C^+x,\quad w<2\},\qquad i\in\Z .
+ \tag{**}
+\]
+The certificate is fully specified as follows. Enumerate
+$0\le j<31$, $-52\le i\le0$, and keep weights in $[L,2)$.
+Others cannot occur since $2^{-53}3^{30}<L$ and $2^1=2$.
+This gives 83 weights. Use the event partition by $w,w/C^+$,
+including both cell midpoints and interior event points (97 tests).
+Scale by $2^{52}$ to use integers. In row $j$ add the subset
+sums of that row to the surviving lower sums and keep just those
+congruent to $2^{52}R$ modulo $3^{j+1}$; later rows are divisible
+by $3^{j+1}$. The final list is empty in all tests. The paper
+archive includes independent explicit-set and interval implementations
+and a Lean kernel verification of all the finite cases.
+
+Now assume $3<C<C_0$. Since
+$C_0(C_0-2)=2/L$, there is a nonempty open band of targets
+\[
+              L(C-2)<t<\min\{U^+,2/C\}.
+\]
+For any fixed compact subinterval $[t_1,t_2]$ of this band,
+consider $n\in[t_1V_k,t_2V_k]$. Outside $o(V_k)$ exceptions,
+endpoint localization implies any feasible cutoff phase for
+closed spread $C$ lies strictly between $L$ and $\min(U^+,2/C)$.
+Every eligible term then lies in the capped window (**), since
+$C_0<C^+$, and the high rows disappear modulo $3^{31}$.
+All integers in the chosen band with $n2^{-k}\equiv R\pmod{3^{31}}$,
+except the $o(V_k)$ exceptions, are therefore missing. As before,
+the missing fraction has liminf at least
+$(t_2-t_1)/(2t_2\,3^{31})>0$. For $C=3.7057$ one can use
+$t_1=0.539697,\ t_2=0.539705$, giving the stated explicit
+bound. At $C=C_0$ this phase band shrinks to a point, so this
+argument does not decide the new endpoint. Ratios $C\le3$
+were covered by the previous zero-density theorem.
+
+There are also explicit finite counterexamples to the proposed
+universal optimum. The supplied exact replay checks, by the
+low-row interval rule, all potential least terms of each integer:
+\[
+\begin{array}{c|c}
+ n & \text{exact least possible closed spread}\\ \hline
+ 575996750590649236700 & 3^{22}/2^{33}=3.653236\ldots\\
+ 105035213191700448659483446801189619301627743903
+    & 3^{34}/2^{52}=3.703078\ldots
+\end{array}
+\]
+For each entry no window with the stated strict ratio works,
+and a closed window at that ratio does. The large integer in
+the table is not needed for the stronger asymptotic obstruction.
+
+\paragraph{Verification scope.}
+The supplemental certificate and randomized-rounding identities
+are independently replayed by exact integer computations.
+\texttt{Snug845PopulationSeed.lean} verifies the 37 and 97 listed
+finite-window exclusions for all row sublists by a sound
+ternary-pruned checker in the Lean kernel. The event partition,
+explicit-integer search and analytic arguments are on paper
+or in the separate executable replay. The separate Lean file in the companion release
+covers the older finite seed and local arithmetic, not the full
+density theorems.
+
+\begin{thebibliography}{9}
+\bibitem{de} W. van Doorn and A. R. F. Everts.
+\emph{Smooth sums with small spacings}.
+\href{https://arxiv.org/abs/2511.04585}{arXiv:2511.04585}, 2025.
+\bibitem{discussion} T. Bloom, B. Alexeev, S. Cambie and contributors.
+\href{https://www.erdosproblems.com/forum/thread/845}{Erdős Problem \#845 discussion},
+2025--26.
+\bibitem{base} X. Wang (with AI assistance).
+\emph{The exact density threshold for short smooth sums},
+\href{https://github.com/vexpaer/justsomepaper/releases/tag/erdos-845-smooth-sum-density-v1.1.0}{version 1.1.0}, 2026.
+\end{thebibliography}
+\end{document}

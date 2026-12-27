@@ -1,0 +1,5 @@
+name = "Conjecture384b"
+version = "0.1.0"
+defaultTargets = ["Conjecture384b"]
+[[lean_lib]]
+name = "Conjecture384b"

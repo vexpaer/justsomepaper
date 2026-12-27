@@ -1,0 +1,120 @@
+\documentclass[11pt]{article}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={Ximing Wang},pdftitle={The exact four-factor Werner--Holevo norm in unequal dimensions}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\hs}{h_{\mathrm{sep}}}
+\title{The exact four-factor Werner--Holevo norm\\in unequal dimensions}
+\author{Ximing Wang\\[-2pt]\small with AI assistance}
+\date{9 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every $a\ge b\ge c\ge d\ge2$, the product of four
+antisymmetric Werner--Holevo channels has maximum output
+operator norm $4/[bd(a-1)(c-1)]$. The separable support of the
+corresponding product of antisymmetric projectors is
+$(b-1)(d-1)/(4bd)$. The three-factor unequal-dimension
+bound implies this theorem by tracing out the smallest site.
+The proof of the transfer is analytic; the three-factor input
+is computer-assisted.
+\end{abstract}
+\begin{theorem}\label{thm}
+Let $P_k=(I-F_k)/2$, for the flip $F_k$ exchanging the two
+copies of $\mathbb C^k$. For any $a\ge b\ge c\ge d\ge2$,
+\begin{equation}\label{result}
+\hs(P_a\otimes P_b\otimes P_c\otimes P_d)
+=\frac{(b-1)(d-1)}{4bd}.
+\end{equation}
+Here $\hs$ is the maximum expectation on a product of unit
+vectors across the two four-site bundles, with arbitrary
+entanglement within each bundle.
+\end{theorem}
+\begin{proof}
+Let $R=P_a\otimes P_b\otimes P_c$ and $M=R\otimes P_d$.
+The bilinear map $(u,v)\mapsto M(u\otimes v)$ is symmetric:
+each factor contributes a minus sign under the bundle flip.
+For every unit vector $z$ the scalar form
+$B_z(u,v)=\langle z,M(u\otimes v)\rangle$ is therefore
+symmetric, taking the inner product to be linear in its
+second argument. If
+$K_z=\sup_{\|w\|=1}|B_z(w,w)|$, polarization yields
+\[
+4|B_z(u,v)|\le K_z(\|u+v\|^2+\|u-v\|^2)=4K_z
+\]
+for unit $u,v$. Taking the supremum over $z$ gives that
+the maximum of $\|M(u\otimes v)\|^2$ is attained at $u=v$.
+This is the required maximum because $M$ is a projection.
+
+On $u\otimes u$, the last-site flip $F_d$ can be replaced by
+the first three simultaneous flips: the product of all four flips
+fixes that state. The first three flips act as $-1$ after $R$.
+Thus
+\[
+\langle u\otimes u,M(u\otimes u)\rangle
+=\Tr\,R(\sigma\otimes\sigma),\qquad
+\sigma=\Tr_{\mathbb C^d}|u\rangle\langle u|.
+\]
+The state $\sigma$ has rank at most $d$. Conversely every
+state of rank at most $d$ on the three remaining sites admits
+such a purification. Write its spectral decomposition as
+$\sigma=\sum_i\lambda_i|e_i\rangle\langle e_i|$.
+The diagonal terms in the last trace vanish because $R$
+has odd global parity; every off-diagonal term is an expectation
+of $R$ on a product of unit vectors. The exact mixed three-factor
+formula~\cite{three} gives $\hs(R)=(b-1)/(4b)$.
+Therefore
+\[
+\Tr\,R(\sigma\otimes\sigma)
+\le \frac{b-1}{4b}\left(1-\sum_i\lambda_i^2\right)
+\le \frac{(b-1)(d-1)}{4bd}.
+\]
+The lower bound is attained by taking $u=v$ to be the
+tensor product of a maximally entangled rank-$b$ vector on
+the first two sites and a maximally entangled rank-$d$ vector
+on the last two. Each such pair gives overlap
+$(k-1)/(2k)$ when its smaller dimension is $k$: the single
+flips have expectations $1/k$ and the double flip has
+expectation one.
+\end{proof}
+
+The unnormalized Choi matrix of the channel
+$\Phi_k(X)=(\Tr(X)I-X^{\mathsf T})/(k-1)$ is
+$2P_k/(k-1)$. Testing the product Choi matrix on product
+vectors across input and output bundles gives the maximum
+output operator norm, conjugating the input vector in the
+chosen basis. Hence \eqref{result} gives
+$4/[bd(a-1)(c-1)]$. Among identical bundle testers,
+equality in the proof is equivalent to the reduced state on
+the first three sites being maximally mixed on a $d$-dimensional
+subspace whose every pair of orthogonal unit vectors attains
+$\hs(R)$. This follows by applying the same spectral expansion
+in any orthonormal basis of the support. It characterizes
+the equality condition in terms of the three-factor problem;
+we do not classify those subspaces here.
+
+The transfer applies verbatim to any odd product of
+antisymmetric projections followed by one more factor of
+dimension $d$, giving upper multiplier $1-1/d$ for the
+separable overlap. The equal-dimension transfer was already
+recorded in the earlier project~\cite{prior}. The new input is
+the all-dimension three-factor result, and the new consequence
+is exactness for all four-factor dimension profiles, not a new
+construction of the Werner--Holevo two-site witness~\cite{WH}.
+Neither an unrestricted fifth power nor all mixed products
+are claimed. There is no Lean verification of this supplement.
+
+\begin{thebibliography}{9}
+\bibitem{three} X. Wang. The exact three-factor Werner--Holevo
+norm in unequal dimensions (2026).
+\href{https://github.com/vexpaer/justsomepaper/tree/7c769479e2c1219663a976563c7e7c96ebb38e72/papers/werner-holevo-three-copy-all-dimensions/mixed-three}{Proof and exact verifier}.
+\bibitem{prior} X. Wang. Exact Werner--Holevo tensor-power
+norms and higher-power bounds. Version 1.18.0 (2026).
+\href{https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.18.0}{Manuscript and code}.
+\bibitem{WH} R. F. Werner and A. S. Holevo.
+Counterexample to an additivity conjecture for output purity of
+quantum channels. \emph{J. Math. Phys.} 43, 4353--4357 (2002).
+\href{https://arxiv.org/abs/quant-ph/0203003}{arXiv:quant-ph/0203003}.
+\end{thebibliography}
+\end{document}

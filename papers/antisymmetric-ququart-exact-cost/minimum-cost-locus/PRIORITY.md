@@ -1,0 +1,9 @@
+# Priority and scope
+
+- [Schliemann–Cirac–Kuś–Lewenstein–Loss, PRA 64, 022303 (2001)](https://doi.org/10.1103/PhysRevA.64.022303) defines Slater number and characterizes the Slater-number-one class for two fermions in four local modes. Neither that class nor the existence of corresponding witness operators is claimed here.
+- [Yura, quant-ph/0302163](https://arxiv.org/abs/quant-ph/0302163) proves exact cost for a single three-level antisymmetric state. In that case every one-site state is in the simple-wedge hull. It is not a characterization for correlated blocks.
+- [Christandl–Schuch–Winter, arXiv:0910.4151](https://arxiv.org/abs/0910.4151) explicitly leaves the one-ebit value of the antisymmetric normalized projector open. The same project's v1.2.0 treats that endpoint; v1.3.0 treats its exponent and irreversibility. The present result concerns arbitrary supported mixed states and gives an if-and-only-if equality criterion even after regularizing the LOCC cost.
+- [D’Ariano et al., arXiv:1403.2674](https://arxiv.org/abs/1403.2674) analyzes operations with fermionic superselection, which is distinct from ordinary bipartite LOCC across the physical particles used here.
+- [The general Werner question](https://qiqc-op.com/problem/op_0c23167deb384894/) also permits positive symmetric-sector weight. That case is not settled by the support characterization.
+
+Targeted searches used combinations of “antisymmetric subspace,” “Slater determinant,” “Slater number,” “entanglement cost,” “regularized,” and “strong converse,” including papers, preprints and repository sources. The nearest results found are listed above. No matching proof of the regularized equality locus or its quantitative gap was found; this is a bounded priority check, not an assertion of an exhaustive search. No Lean-first claim.

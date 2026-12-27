@@ -1,0 +1,154 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=0.8in]{geometry}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\newtheorem{theorem}{Theorem}
+\DeclareMathOperator{\Tr}{Tr}
+\title{Exponential strong-converse irreversibility under LOCC for antisymmetric states}
+\author{Ximing Wang}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a strict separation between exponential strong-converse
+formation and distillation rates under local operations and classical
+communication. For the normalized antisymmetric projector in
+local dimension $d\ge3$, the formation threshold is exactly one ebit
+and the distillation threshold is at most $\log_2(1+2/d)<1$.
+This addresses the LOCC separation singled out by Kondra et al.
+The argument also determines the large-dimension formation error
+exponent at each input rate, and the large-dimension limit of
+regularized relative entropy to separable states, equal to half
+a bit.
+\end{abstract}
+
+All logarithms are base two. Put $P_d=(I-F_d)/2$ for the usual
+two-particle antisymmetric projector, $\alpha_d=P_d/\Tr P_d$,
+and $P=P_d^{\otimes n}$. Write
+$h_K(P)=\max_{\mathrm{SR}(\phi)\le K}\langle\phi,P\phi\rangle$
+on unit bipartite vectors across the output bipartition;
+$h_1$ is the separable support value.
+
+\section{Formation and distillation thresholds}
+The exact antisymmetric purity theorem \cite{All} says that for
+any unit $\psi\in\mathrm{ran}(P)$,
+$\Tr\psi_A^2\le2^{-n}$. Maximizing first over such $\psi$ and
+then over rank-$K$ vectors (or in reverse order) gives
+\begin{equation}
+ h_K(P)=\max_{\psi\in\mathrm{ran}P,\,\|\psi\|=1}
+               \sum_{i=1}^{K}\lambda_i(\psi_A)
+       \le\sqrt{K\, 2^{-n}}.                             \tag{1}
+\end{equation}
+The equality follows from Schmidt truncation, with the eigenvalues
+in decreasing order, and the inequality is Cauchy--Schwarz.
+Zeros may be appended if $K$ is larger than the Schmidt dimension.
+
+Use trace-distance error $\varepsilon=T(\sigma,\rho)
+=\|\sigma-\rho\|_1/2$, as in the exponential strong-converse
+definitions of \cite[Appendix A]{Kondra}. For formation of
+$\alpha_d^{\otimes n}$ from a maximally entangled state of
+Schmidt rank $K$, every LOCC output has Schmidt number at most $K$,
+by the product Kraus descriptions and convexity.
+The measurement $\{P,I-P\}$ gives
+$1-\varepsilon\le\Tr(P\sigma)\le h_K(P)$.
+
+The reverse equality for optimized formation success is available:
+prepare a maximizing rank-$K$ vector by teleporting a $K$-dimensional
+Schmidt subsystem, then apply the independent original-particle
+$U\otimes U$ twirl. This twirl is LOCC, fixes the target,
+and makes the output a mixture of normalized projectors on the
+mutually orthogonal tensor sectors. Its component on $P$ is exactly
+$h_K(P)\alpha_d^{\otimes n}$, so the trace distance is
+$1-h_K(P)$. Ideal Haar twirls may also be realized by a finite
+convex mixture of the same unitary channels in finite dimension.
+
+For distillation to $\Phi_K$, the target maximally entangled
+projector, the analogous measurement gives
+\[
+ 1-\varepsilon\le\Tr(\Phi_K\sigma)
+ \le\|\Phi_K^\Gamma\|_\infty\,\|\sigma^\Gamma\|_1
+ \le K^{-1}(1+2/d)^n .
+\]
+The conjugated map of an LOCC channel under partial transpose
+is completely positive and trace preserving; hence the trace norm
+is contractive on the partially transposed Hermitian input.
+Here $\Phi_K^\Gamma=F_K/K$ and
+$\|\alpha_d^\Gamma\|_1=1+2/d$, directly from
+$\alpha_d^\Gamma=(I-d\Phi_d)/(d(d-1))$.
+These estimates apply also to limits of LOCC protocols.
+
+\begin{theorem}
+For every $d\ge3$, $\alpha_d$ exhibits strict exponential
+strong-converse irreversibility under LOCC:
+\[
+ E_{d,\mathrm{LOCC}}^{\exp(\dagger)}(\alpha_d)
+ \le \log_2(1+2/d)<1
+ =E_{c,\mathrm{LOCC}}^{\exp(\dagger)}(\alpha_d).
+\]
+\end{theorem}
+\begin{proof}
+The distillation bound above is exponential whenever
+$\liminf n^{-1}\log K_n>\log_2(1+2/d)$.
+For formation, (1) is exponentially small whenever
+$\limsup n^{-1}\log K_n<1$. One ebit per copy achieves
+zero error by the uniform simple-wedge ensemble, so no
+larger rate can be a formation threshold. This is exactly the
+threshold convention of \cite[Appendix A]{Kondra}, restricted
+to LOCC rather than completely PPT-preserving operations.
+\end{proof}
+
+\section{A large-dimension exponent and a relative entropy limit}
+Let $0\le R\le1$ be a formation rate, $K_n=2^{\lfloor nR\rfloor}$,
+and $f_{n,d}(R)$ the optimum $1-\varepsilon$.
+As shown above this is $h_{K_n}(P)$.
+It is supermultiplicative in $n$ at fixed $R,d$ because
+$\lfloor(n+m)R\rfloor\ge\lfloor nR\rfloor+\lfloor mR\rfloor$.
+Hence $e_d(R)=\lim_n -n^{-1}\log f_{n,d}(R)$ exists.
+
+Pair the copies that do not receive an ebit. On each pair,
+use the product
+$|\Phi_d\rangle_{A_1A_2}|\Phi_d\rangle_{B_1B_2}$.
+Its two individual real swaps have expectation $1/d$ and
+their product has expectation one. Thus its overlap with
+$P_d^{\otimes2}$ is $\beta_d=(d-1)/(2d)$.
+Any unpaired unassisted copy can have overlap $1/2$ by choosing
+orthogonal local vectors. Form the supported target exactly on
+the other $\lfloor nR\rfloor$ copies, and twirl. Together with
+(1) this gives
+\[
+ \frac{1-R}{2}\le e_d(R)\le
+          \frac{1-R}{2}\log_2\frac{2d}{d-1}.
+\]
+In particular the limiting exponent as $d\to\infty$ is exactly
+$(1-R)/2$.
+
+Finally for relative entropy to separable states, twirling the
+competitor gives block weights on the same tensor sectors.
+Data processing and the expression for the supported target
+show $E_{R,\mathrm{SEP}}(\alpha_d^{\otimes n})=-\log h_1(P)$,
+as in \cite[Proposition 20]{CSW}. At rate zero this is the
+exponent above, so
+\[
+ \frac12\le E_{R,\mathrm{SEP}}^\infty(\alpha_d)
+          \le\frac12\log_2\frac{2d}{d-1},
+ \qquad
+ \lim_{d\to\infty}E_{R,\mathrm{SEP}}^\infty(\alpha_d)=\frac12 .
+\]
+Neither the exact finite-dimensional distillation rate nor the
+exact $E_{R,\mathrm{SEP}}^\infty$ at fixed $d$ is claimed in
+general. No Lean formalization is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{Kondra} T. V. Kondra, R. Brinster, H. Kampermann,
+D. Bru\ss{} and N. Wyderka,
+\emph{Very Strong Irreversibility of Quantum Entanglement},
+\href{https://arxiv.org/abs/2607.27195}{arXiv:2607.27195}.
+\bibitem{All} X. Wang,
+\emph{The antisymmetric Werner state costs one ebit in every dimension},
+December 2026, \href{https://github.com/vexpaer/justsomepaper/tree/7c1038fc25fb859c9000a41139704880708e249b/papers/antisymmetric-ququart-exact-cost/all-dimensions}{versioned proof}.
+\bibitem{CSW} M. Christandl, N. Schuch and A. Winter,
+\emph{Entanglement of the Antisymmetric State},
+Commun. Math. Phys. 311 (2012), 397--422.
+\href{https://arxiv.org/abs/0910.4151}{arXiv:0910.4151}.
+\end{thebibliography}
+\end{document}

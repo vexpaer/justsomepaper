@@ -1,0 +1,10 @@
+/tmp/gemini-0205/R403/verify_r403_balanced_bisection.py:186: SyntaxWarning: invalid escape sequence '\ '
+  Put S_cand = N_H(j0) \ {i0}, T_cand = N_H(i0) \ {j0}.
+[PASS] Check 1: Algebraic certification for all 1 <= d <= 500 (Theorems 1, 2, 3).
+[PASS] Check 2: Theorem 1 (q < 4d) — 54 instances, 285 dijoins packed, 157 exhaustive biclique audits.
+[PASS] Check 3: Theorem 2 (3.5d reduction to tau=2) — 28 instances reduced to 64 verified tau=2 leaves.
+[PASS] Check 4: Theorem 3 (3d+1 even-tau bisection) — 17 instances verified.
+[PASS] Check 5: Theorem 4 (submodular tight-shore collapse at 2d+2) — 30 nontrivial tight sublattices audited.
+
+SUMMARY: bisections=294 (backbone_used=149, empty=145), oracle_calls=33150
+ALL_CHECKS_PASSED in 1.35s

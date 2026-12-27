@@ -1,0 +1,398 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.76in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\ketbra}[1]{|#1\rangle\!\langle #1|}
+\title{Identical-copy additivity of two-qubit relative entropy of entanglement at every rank}
+\author{Ximing Wang (with AI assistance)}
+\date{9 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an explicit all-rank classification of two-qubit states for which
+the relative entropy of entanglement is additive on identical copies.
+An entangled state is additive if and only if it is locally unitarily
+equivalent to a Bell-diagonal, generalized Horodecki, or maximally
+correlated state. Every other state is strictly subadditive already on
+two copies. The same classification holds for the PPT-relative entropy
+and the Rains bound. The new boundary argument uses a circle of product
+rays in a rank-three supporting face; a reciprocal-polynomial identity
+rules out loss of detection at a repeated logarithmic eigenvalue gap.
+\end{abstract}
+
+\begin{theorem}\label{thm:main}
+Let $\rho$ be any two-qubit state. Let $F$ be any of the relative
+entropy distances to normalized separable states (SEP), normalized
+positive-partial-transpose states (PPT), or the positive Rains set
+$\{T\succeq0:\|T^\Gamma\|_1\le1\}$. Here $\Gamma$ is partial
+transpose, and we group the copies by party. The following are equivalent:
+\begin{enumerate}
+\item $F(\rho^{\otimes2})=2F(\rho)$;
+\item $F(\rho^{\otimes n})=nF(\rho)$ for all $n\ge1$;
+\item $F^\infty(\rho)=F(\rho)$;
+\item $\rho$ is separable or, up to local unitaries, belongs to at least
+one of these three classes:
+\begin{enumerate}
+\item Bell diagonal;
+\item diagonal in $|00\rangle,|11\rangle,
+(|01\rangle+|10\rangle)/\sqrt2,(|01\rangle-|10\rangle)/\sqrt2$
+(generalized Horodecki);
+\item supported on $\operatorname{span}\{|00\rangle,|11\rangle\}$
+(maximally correlated).
+\end{enumerate}
+\end{enumerate}
+If any closest separable state commutes with $\rho$, then the
+conclusion of (2) holds. Outside the separable and maximally correlated
+classes, (2) holds exactly when any chosen closest separable state
+commutes with $\rho$.
+\end{theorem}
+
+\paragraph{Scope and prior work.}
+The historical question about failure of additivity in arbitrary
+dimensions already has a negative answer; see the QIQCOP record
+\cite{zoo}. Miranowicz--Ishizaka \cite{mi} and Friedland--Gour
+\cite{fg} give the optimizer's inverse supporting equation and
+commuting sufficient conditions. Rains \cite{rains} proved
+identical-copy additivity for maximally correlated states, and
+Rubboli--Tomamichel \cite{rt} prove a stronger heterogeneous SEP
+statement for them. A general modular-additivity criterion of
+Beigi--Rubboli--Tomamichel \cite{brt} applies to Rains but assumes
+tensor stability of positive polar sets, which fails for SEP and PPT. Neither of those conclusions supplies the
+converse for arbitrary rank-deficient inputs. The companion paper
+\cite{companion} treated heterogeneous products of full-rank states;
+its proof also works when the chosen optimizers, rather than the
+inputs, are full rank. The theorem here classifies identical-copy
+additivity for \emph{every} rank. It does not assert a heterogeneous
+necessity theorem for all singular factors, or a general forward
+formula for the entanglement value.
+
+\section{Supporting matrices on the support}
+Use natural logarithms. Choose a closest separable state $\sigma$ to
+$\rho$. Its support $S$ contains $\ran\rho$. All inverses and
+logarithmic derivatives at $\sigma$ below act on $S$, extended by
+zero on $S^\perp$. Put $A=D\log_\sigma(\rho)$. It is positive, and
+$\Tr A\sigma=1$. For a feasible direction from $\sigma$ toward $T$,
+the right derivative of $-\Tr\rho\log$ is $1-\Tr AT$. For
+singular $\sigma$ one can first use $T>0$, then use density of those
+directions for necessity. This is the singular support derivative of
+\cite[Lemma 6]{fg}: the overlap of an analytic small-eigenvalue branch
+with $S$ is $O(t)$, so its log contribution is $O(t^2|\log t|)$.
+For sufficiency, the same linear supporting inequality extends to
+all $T$ by mixing $T$ with a fixed positive definite feasible state
+and taking a limit. If a proposed singular $T$ has derivative
+pairing larger than 1, mixing it slightly with the maximally mixed
+state preserves that strict inequality, so a strictly improving
+feasible direction exists. These arguments apply equally on tensor
+products. By two-qubit PPT=SEP \cite{peres,hhh}, $\Tr AT\le1$ on
+the one-copy trace-one PPT set. Semidefinite duality on the PPT cone
+gives
+\begin{equation}\label{eq:normal}
+ I-A=Z+Y^\Gamma,\qquad Z,Y\succeq0,\quad
+ \ran Z\subseteq\ker\sigma,\quad \ran Y\subseteq\ker\sigma^\Gamma.
+\end{equation}
+Indeed, $I-A$ is in the dual of the intersection of the two
+positive cones. Their common interior contains $I$, so the sum of
+their dual cones is closed. Pairing with $\sigma$ makes both
+nonnegative slack pairings zero.
+
+If an entangled input has $\operatorname{rank}\sigma\ge3$, then
+$\operatorname{rank}\sigma^\Gamma=3$. A rank-two separable state has
+either two product rays in its range, or a range with a common local
+factor; in both cases its partial transpose has the same rank. This
+follows by spanning the range with product vectors: if both local
+pairs are independent, in those local bases a combination is a
+product only when one of the coefficients vanishes. This observation
+also rules out partial-transpose rank one here. If
+$\sigma^\Gamma>0$, then $Y=0$ and $A|_S=I_S$, so inversion of the
+logarithmic derivative gives $\rho=\sigma$, a contradiction.
+Consequently $Y=\lambda\ketbra{w}$ for a unit vector $w$, with
+$\lambda>0$ for the same reason. Write $W=(\ketbra{w})^\Gamma$,
+where the partial transpose acts on the projector.
+
+In rank three, neither kernel vector can be a product: a product
+kernel of one of the two matrices gives the conjugated product
+kernel of the other by positivity. Equation \eqref{eq:normal} would
+then give $A|_S=I_S$. In rank four, $w$ is entangled because a
+partial-transpose product kernel would give a kernel for $\sigma$.
+If $\sigma$ has rank three, write its unit kernel vector as $v$.
+Then $Z=z\ketbra v$, $z\ge0$, and \eqref{eq:normal} implies that
+$Wv$ is a scalar multiple of $v$.
+
+In either rank-three or rank-four case,
+\begin{equation}\label{eq:dom}
+ 0\preceq A\preceq C:=I-\lambda W,\qquad \|C^\Gamma\|_\infty\le1.
+\end{equation}
+Indeed, $C=A+Z\succeq0$, while $\lambda_{\max}(W)\ge1/2$ by the
+two Schmidt coefficients of $w$; hence $\lambda\le2$.
+Thus $\Tr AT\le1$ for any positive $T$ with
+$\|T^\Gamma\|_1\le1$. In particular all three one-copy values agree.
+
+For the product derivative (cf. \cite[Eq.~(39)]{brt}) we use the probability density
+$\beta(t)=\pi/(2+2\cosh\pi t)$, whose Fourier transform is
+$\varphi(x)=x/\sinh x$ with value 1 at zero. For
+\[
+ A_t=\sigma^{-(1+it)/2}\rho\sigma^{-(1-it)/2}
+\]
+on $S$, direct comparison of the logarithm's divided differences
+gives $A=\int A_t\beta(t)\,dt$. In a product the support is the
+product of the supports and the same integral uses the \emph{same}
+$t$ for its factors. In particular, if $[\rho,\sigma]=0$, then
+$A_t=A$ and the product derivative is $A^{\otimes n}$. By
+\eqref{eq:dom} it is dominated by $C^{\otimes n}$, whose partial
+transpose has norm at most 1. This proves additivity even for Rains.
+If a normalized separable state $\tau$ satisfies
+$\Tr A\tau=1$ and $t\mapsto \Tr A_t\tau$ is nonconstant, then the
+derivative on the separable direction $\tau^{\otimes2}$ has pairing
+$\int(\Tr A_t\tau)^2\beta(t)\,dt>1$. This is strict two-copy
+subadditivity for all three references.
+
+For a rank-four $\sigma$ and $[\rho,\sigma]\ne0$, the witness
+$\tau=(I-W)/3$ from \cite{companion} gives this strict inequality
+also for singular inputs. For clarity, $\tau,\tau^\Gamma\succeq0$
+and $\Tr A\tau=1$. Off the equal-eigenvalue blocks of $\sigma$,
+the entries of $A_t$ are $-\lambda W_{ij}$ times
+$e^{-itd/2}/\varphi(d/2)$, $d=\log s_i-\log s_j$. In the trace
+against $\tau$, every positive frequency has a coefficient
+proportional to the sum of $|W_{ij}|^2$ at that frequency.
+Noncommutation means one nonzero coefficient.
+
+\section{Singular closest separable states}
+\subsection*{Rank two: only the maximally correlated case}
+A rank-one closest separable state cannot support an entangled input.
+A rank-two one must span two product rays with both local pairs
+independent, since otherwise every state in its range is separable.
+Write normalized generators as $p=a\otimes b$ and $q=c\otimes d$.
+The state $\sigma$ is a strictly positive mixture of their projectors.
+Since each product expectation of $A$ is at most 1, the expectations
+at $p,q$ are both 1. The vanishing first derivative for local
+variations gives
+\[
+ (I-A)p\in\operatorname{span}\{a^\perp\otimes b^\perp\}
+ \cap S.
+\]
+Here varying either local factor in real and imaginary directions
+eliminates the two single-factor tangent components, and the radial
+component is already zero. If the product ray on the right is not
+$q$, it is outside $S$, and the same argument at $q$ gives
+$(I-A)|_S=0$. This would force $\rho=\sigma$. Thus the local
+factors of $p,q$ are orthogonal on both sides and $\rho$ is maximally
+correlated up to local unitaries.
+
+Conversely a maximally correlated input has the
+separable candidate $\sigma=\sum_j\rho_{jj}\ketbra{jj}$, with
+zero diagonal entries omitted. Each $A_t$ on the maximally
+correlated support is positive and has diagonal 1 there. Its
+partial transpose has scalar blocks 1 and two-by-two blocks with
+eigenvalues $\pm |(A_t)_{ij}|$, each in $[-1,1]$ by positivity.
+Hence the partial transpose of the integral of $A_t^{\otimes n}$
+has operator norm at most 1 for every $n$, proving that
+$\sigma^{\otimes n}$ minimizes even over the Rains set and giving
+all repeated-copy equalities.
+
+\subsection*{Rank three: a circle witnesses every noncommuting case}
+Choose invertible local maps sending the symmetric subspace onto
+$S=v^\perp$. Such maps exist since the coefficient matrix of the
+entangled $v$ is invertible; take inverse adjoints mapping $v$ to
+the singlet. In the resulting coordinates all product rays in $S$
+are $a\otimes a$. Requiring the partial conjugate to be orthogonal
+to the transformed $w$ says $a^\dagger H a=0$ for some complex
+two-by-two $H$. There are at least three distinct such product rays
+because a separable decomposition of $\sigma$ spans $S$, and
+pairing with $W$ is zero termwise. The real and imaginary parts of
+this constraint are real affine equations on the Bloch sphere. Two
+independent affine equations would cut out at most two sphere
+points (or be inconsistent), so $H$ is Hermitian up to a nonzero
+scalar. It is indefinite: a nonzero semidefinite $H$ gives at most
+one ray. Congruence via another common invertible local map reduces
+it to $\operatorname{diag}(1,-1)$. We have proved that for some
+invertible product map $L$, the simultaneous product rays are
+\[
+ f(z)=L(1,z,z,z^2)^T,\qquad |z|=1.
+\]
+The transformed partial-transpose kernel is a multiple of
+$|00\rangle-|11\rangle$. Thus, if $F$ is the $4$-by-$3$ matrix
+with columns $L|00\rangle,L(|01\rangle+|10\rangle),L|11\rangle$,
+\begin{equation}\label{eq:J}
+ F^\dagger W F=cJ,\qquad J=\operatorname{diag}(1,-2,1),\quad c>0.
+\end{equation}
+This follows also by taking the partial transpose of the rank-one
+projector onto $|00\rangle-|11\rangle$ in the filtered coordinates.
+Each normalized projector $\tau_z$ onto $f(z)$ is separable and
+$\Tr A\tau_z=1$ by \eqref{eq:normal}.
+
+Work in an orthonormal eigenbasis of $\sigma|_S$. Let $P$ be the
+invertible matrix of $F$ in that basis, and write $p_i(z)$ for the
+three entries of $P(1,z,z^2)^T$. The $p_i$ form a basis of
+polynomials of degree at most two. If no $\Tr A_t\tau_z$ is
+nonconstant in $t$, then at each nonzero gap the grouped Fourier
+coefficient of $f(z)^\dagger A_t f(z)$ vanishes identically in
+$z$. At a fixed gap, all off-diagonal entries of $A_t$ are the same
+nonzero multiplier times the respective $W_{ij}$ (excluding the
+common oscillatory factor). For two distinct eigenvalues with
+one repeated, the coefficient is a singleton polynomial times a
+linear combination of two others, conjugating one side on the
+circle; independence forces every cross-block entry to vanish.
+With three distinct eigenvalues and distinct adjacent log gaps,
+each frequency is unique, with the same conclusion. If all
+eigenvalues coincide there is nothing to prove.
+
+It remains to treat three distinct eigenvalues in geometric
+progression. The largest gap is unique, so $W_{13}=0$. The only
+possible cancellation is
+\begin{equation}\label{eq:cancel}
+ W_{12}p_1^\#p_2+W_{23}p_2^\#p_3=0,
+ \qquad p^\#(z)=z^2\overline{p(1/\bar z)}.
+\end{equation}
+Here $\#$ is coefficient reversal and conjugation on degree-two
+homogeneous forms (including possible infinity roots). If just
+one of the two coefficients is zero, both are zero. Suppose both
+are nonzero. If $p_2$ and $p_2^\#$ are coprime then $p_2$ divides
+$p_3$, impossible. If their gcd has degree one then the common
+factor $\ell$ is self-reciprocal up to phase, for $\#$ interchanges
+their factorizations. Write $p_2=\ell m$,
+$p_2^\#\propto\ell m^\#$; the two remaining linear factors are
+coprime. Then $m$ divides $p_3$ and $m^\#$ divides $p_1^\#$,
+so all three $p_i$ share $m$, also impossible. Thus the gcd has
+degree two. By rephasing the eigenvectors we may assume
+$p_2^\#=p_2$ and $p_3=k p_1^\#$ for $k>0$.
+With $K$ the matrix reversing three coefficients,
+\[
+ \overline P K=DP,\qquad
+ D=\begin{pmatrix}0&0&1/k\\0&1&0\\k&0&0\end{pmatrix}.
+\]
+Equation \eqref{eq:J}, written $P^\dagger W|_S P=cJ$, and
+$KJK=J$ imply $D^\dagger\overline{W|_S}D=W|_S$. In particular
+$W_{12}=k W_{23}$, by Hermiticity. Equation \eqref{eq:cancel}
+instead gives $W_{12}=-k W_{23}$, the contradiction. This accounts
+for every multiplicity of logarithmic gaps.
+
+We conclude that constancy for all the circle projectors forces
+$W$ to have no matrix entries between distinct eigenspaces on
+$S$. By inversion of the divided differences this is precisely
+$[\rho,\sigma]=0$. Otherwise one of the $\tau_z$ gives a strictly
+improving two-copy separable direction by the variance argument.
+
+\section{Recognizing the commuting families}
+Let $\operatorname{rank}\sigma\ge3$ and
+$[\rho,\sigma]=0$ for an entangled input. The off-diagonal
+conditions give $[\sigma,W]=0$ (and $W$ preserves $S$).
+If the Schmidt coefficients of $w$ are unequal, $W$ has a simple
+spectrum in the product/Bell basis of class (b), after local
+unitaries. Both $\sigma$ and $\rho$ are diagonal there.
+If the coefficients are equal, write
+$W=I/2-\ketbra u$ for a maximally entangled $u$.
+Every normalized product vector $ab$ in a separable decomposition
+of $\sigma$ saturates $|\langle u|ab\rangle|^2\le1/2$, by
+$\Tr W\sigma=0$. Taking $u=(|00\rangle+|11\rangle)/\sqrt2$
+fixes $b=\bar a$ up to phase. Moreover
+$\sigma u=u/2$ by commutation and $\Tr\sigma\ketbra u=1/2$.
+Vectorizing $|a\rangle\!\langle a|$ identifies this vector
+equation with $\sum p_a |a\rangle\!\langle a|=I/2$.
+Thus both marginals of $\sigma$ are maximally mixed; the same is
+true of $\rho=(1-\lambda/2)\sigma+(\lambda/2)\ketbra u$,
+obtained by inverting the logarithmic derivative on $S$.
+A two-qubit state with maximally mixed marginals is locally
+Bell diagonal, by real singular-value diagonalization of its
+Pauli correlation matrix with proper rotations.
+
+Conversely, twirling by bilateral Pauli conjugations yields a
+commuting closest separable state for a Bell-diagonal input.
+For class (b), averaging the common local phase and then the party
+swap dephases in the four stated eigenvectors. The swap preserves
+separability and the objective for these inputs; the averaged
+candidate is still closest by convexity. Together with the
+rank-two and variance arguments, this proves the equivalence of
+(1), (2) and (4). Subadditivity and nonnegativity imply that
+$F^\infty=\inf_n F(\rho^{\otimes n})/n$; strict two-copy
+subadditivity then implies a strict regularization gap. This proves
+Theorem~\ref{thm:main}.
+
+\paragraph{Heterogeneous products of additive states.}
+If each factor satisfies Theorem~\ref{thm:main}(4), the product
+is additive for each of the three distances. Each such factor
+admits a closest state whose $A_t$ is, for every $t$, dominated
+by a positive operator with partial-transpose norm at most 1:
+take $I$ for a separable input, the $C$ of \eqref{eq:dom} for
+the commuting case of rank at least three, and $A_t$ itself for
+the maximally correlated case. The pointwise tensor and then the
+average have pairing at most 1 against the larger Rains set.
+By contrast, a product containing two copies of the same
+outside-class state already has a strict gap by grouping that
+pair and using subadditivity. For a product with a single
+outside-class factor, sufficiency also follows if all other
+factors are separable or have commuting optimizers of rank at
+least three: the other modular matrices are constant, so the
+integral factors and the one-copy bounds tensor. None of these
+arguments decides all mixed single-copy products of distinct
+outside-class states with singular optimizers.
+
+\paragraph{A genuine rank-three example.}
+In the symmetric basis $|00\rangle,(|01\rangle+|10\rangle)/\sqrt2,
+|11\rangle$, extended by zero on the singlet, take
+\[
+ \sigma=\frac14
+ \begin{pmatrix}1&\sqrt2/4&0\\\sqrt2/4&2&\sqrt2/4\\0&\sqrt2/4&1\end{pmatrix},
+ \quad w=(|00\rangle-|11\rangle)/\sqrt2,
+ \quad \rho=\sigma-\tfrac18(D\log_\sigma)^{-1}(W|_S).
+\]
+The matrix $\sigma$ is a mixture of normalized equatorial
+$|aa\rangle$ with angular density $(1+\tfrac12\cos\theta)/(2\pi)$.
+Its least eigenvalue is greater than $1/8$ by Gershgorin.
+The norm of the subtracted term is at most
+$\tfrac18\|\sigma\|_\infty\|W|_S\|_F<1/8$, by the logarithmic
+mean formula for inverse divided differences. Thus $\rho$ is
+positive definite on $S$, and its trace is 1 because
+$\Tr\sigma W=0$. Its derivative supports $\sigma$ via
+$I-A=\tfrac18 W+\tfrac{15}{16}\ketbra{v}$ for the singlet $v$.
+Hence $\sigma$ is a closest separable state. The two matrices
+do not commute since $[\sigma,W|_S]\ne0$. In particular $\rho$
+is entangled and strictly subadditive, illustrating the singular
+optimizer argument independently of the full-rank case. The
+equatorial product projector at $z=1$ gives a closed-form
+derivative gap. On the even block spanned by
+$(|00\rangle+|11\rangle)/\sqrt2,(|01\rangle+|10\rangle)/\sqrt2$,
+the optimizer eigenvalues are $s_\pm=(3\pm\sqrt2)/8$.
+The magnitudes of the off-diagonal entry of $W$ and the product of
+the two witness coordinates are both $1/(2\sqrt2)$. With
+$a=\tfrac12\log(s_+/s_-)$ the gap is therefore
+\[
+ \frac1{1024}\left(\frac{1+\varphi(2a)}{2\varphi(a)^2}-1\right)>0,
+\]
+approximately $5.56\cdot10^{-6}$ in the two-copy direction.
+The strict sign follows from the nonzero cosine variance, not the
+decimal approximation.
+
+\small
+\begin{thebibliography}{99}
+\bibitem{zoo} QIQCOP, \emph{Additivity of the relative entropy of
+entanglement}, \url{https://qiqc-op.com/problem/op_a381e2ccd80cec9c/}.
+\bibitem{mi} A. Miranowicz and S. Ishizaka,
+\emph{Closed formula for the relative entropy of entanglement},
+Phys. Rev. A 78, 032310 (2008), \url{https://arxiv.org/abs/0805.3134}.
+\bibitem{fg} S. Friedland and G. Gour,
+\emph{An explicit expression for the relative entropy of
+entanglement in all dimensions}, J. Math. Phys. 52, 052201 (2011),
+\url{https://arxiv.org/abs/1007.4544}.
+\bibitem{rains} E. M. Rains, \emph{Bound on distillable entanglement}, Phys. Rev. A 60,
+179--184 (1999), \url{https://arxiv.org/abs/quant-ph/9809082}.
+\bibitem{rt} R. Rubboli and M. Tomamichel, \emph{New additivity
+properties of the relative entropy of entanglement and its
+generalizations}, Commun. Math. Phys. 405, 162 (2024),
+\url{https://arxiv.org/abs/2211.12804}.
+\bibitem{brt} S. Beigi, R. Rubboli and M. Tomamichel,
+\emph{Additivity of quantum relative entropies as a single-copy
+criterion}, \url{https://arxiv.org/abs/2507.05696}.
+\bibitem{companion} X. Wang, \emph{Exact product additivity of the
+relative entropy of entanglement for two qubits}, v1.0.0 (2026),
+\href{https://github.com/vexpaer/justsomepaper/releases/tag/two-qubit-ree-additivity-v1.0.0}{Version 1.0.0 on GitHub}.
+\bibitem{peres} A. Peres, \emph{Separability criterion for density
+matrices}, Phys. Rev. Lett. 77, 1413--1415 (1996).
+\bibitem{hhh} M. Horodecki, P. Horodecki and R. Horodecki,
+\emph{Separability of mixed states: necessary and sufficient
+conditions}, Phys. Lett. A 223, 1--8 (1996).
+\end{thebibliography}
+\end{document}

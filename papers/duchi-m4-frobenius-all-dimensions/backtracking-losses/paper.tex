@@ -1,0 +1,239 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={Ximing Wang},pdftitle={Backtracking losses in the squared-Frobenius sampling inequality}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\F}{\mathrm F}
+\title{Backtracking losses in the squared-Frobenius\\sampling inequality}
+\author{Ximing Wang\\\small South China University of Technology}
+\date{December 24, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a dimension-free scalar recurrence bounding every distinct-index
+squared-Frobenius product average of positive semidefinite matrices. The
+bound uses the upper and lower eigenvalues of the sum of their squares,
+the minimum nonzero squared eigenvalue, and the sum of squared operator
+norms. A two-step Cauchy--Schwarz estimate quantifies a lost return to the
+previous support; a concave ratio optimization gives an explicit
+all-order certificate. In particular, arbitrary tight families of
+orthogonal projections of average rank at most half the ambient
+dimension satisfy the order-five inequality for every tuple length at
+least seven. At average rank at most one third, orders five and six
+hold for all admissible tuple lengths. Nonprojector and nontight
+families are also covered by the certificate. We address the squared
+Frobenius variant only, not the general norm-inside-expectation problem.
+\end{abstract}
+
+\section{A scalar certificate}
+Let $A_1,\ldots,A_n$ be nonzero complex Hermitian positive semidefinite
+$d\times d$ matrices, and let
+\[
+ S_k=\sum_{i_1,\ldots,i_k\text{ distinct}}
+       \|A_{i_1}\cdots A_{i_k}\|_{\F}^2,
+ \qquad T_k=\sum_{i_1,\ldots,i_k}\|A_{i_1}\cdots A_{i_k}\|_{\F}^2 .
+\]
+Write
+\[
+ G=\sum_i A_i^2,\quad R=\lambda_{\max}(G),\quad
+ \mu=\lambda_{\min}(G),\quad
+ \gamma=\min_i\lambda_{\min}^+(A_i^2),\quad
+ B=\sum_i\|A_i\|_{\mathrm{op}}^2 .
+\]
+Here $\lambda_{\min}^+$ is the smallest strictly positive eigenvalue.
+Set $L=R-\gamma$ and $N=B/\gamma\ge n$.
+For $2\le m\le n$ define $x_2=1$ and
+\[
+ x_{k+1}=1-\frac{x_k}{N-k+1}\quad(2\le k<m),\qquad
+ P_m(N)=\prod_{k=2}^{m}x_k .
+\]
+The factors lie in $[1/2,1]$.
+\begin{theorem}
+For all $2\le m\le n$,
+\[
+ S_m\le S_1 L^{m-1}P_m(N),\qquad
+ T_m\ge S_1\mu^{m-1}.
+\]
+Consequently $T_m/n^m\ge S_m/(n)_m$ whenever
+\begin{equation}\label{eq:criterion}
+ L^{m-1}P_m(N)\le \mu^{m-1}\frac{(n)_m}{n^m},
+\end{equation}
+where $(n)_m=n(n-1)\cdots(n-m+1)$.
+For $m\ge3$ one may use the simpler sufficient bound
+\[
+ P_m(N)\le \frac{(N-2)(N-m+2)}{(N-1)^2}.
+\]
+\end{theorem}
+The certificate permits singular matrices, heterogeneous spectra and
+noncommuting supports. For tight $G=RI$ we have exact $T_m=dR^m$.
+If $G$ is singular, one may first compress to its support: its
+kernel is the common kernel of the $A_i$, and this does not change any
+product Frobenius norm.
+
+\section{Lost backtracking and the ratio recurrence}
+Let $P_i$ be the orthogonal support projection of $A_i$, and set
+$c_i=\|A_i\|_{\mathrm{op}}$. Then
+\[
+ A_i^2\succeq\gamma P_i,\qquad A_i^2\preceq c_i A_i.
+\]
+For a product $W$ ending in $A_i$ we have $WP_i=W$. With $s=\|W\|_{\F}^2$,
+\[
+ \sum_j\|WA_j\|_{\F}^2=\tr(W^*WG)\le Rs,\qquad
+ \|WA_i\|_{\F}^2\ge\gamma s .
+\]
+Removing the last used index already gives $S_{k+1}\le LS_k$.
+A second loss can be quantified without any rank-one assumption.
+
+Consider a distinct prefix $W$ of length $k-1$, $2\le k<m$, with last
+index $i$, and let $J$ be its eligible indices. Put
+\[
+ A=\sum_{j\in J}\|WA_j\|_{\F}^2 .
+\]
+The notation $A$ here is a scalar. A two-step distinct continuation
+cannot use $i$ or $j$ in the second step. Consequently
+\begin{align*}
+ \sum_{j\in J}\sum_{h\in J\setminus\{j\}}\|WA_jA_h\|_{\F}^2
+ &\le (R-\gamma)A-\gamma\sum_{j\in J}\|WA_jP_i\|_{\F}^2.
+\end{align*}
+For each $j$, the real nonnegative trace
+\[
+ \langle WA_jP_i,W\rangle_{\F}=\tr(W^*WA_j)
+\]
+follows from $WP_i=W$ (we use the real part of the trace inner
+product). The inequality $A_j^2\preceq c_j A_j$ and
+Cauchy--Schwarz imply
+\[
+ A^2\le
+ \left(\sum_{j\in J}c_j^2\right)
+ s\sum_{j\in J}\|WA_jP_i\|_{\F}^2
+ \le [B-(k-1)\gamma]s\sum_{j\in J}\|WA_jP_i\|_{\F}^2.
+\]
+Every previously used index has $c_i^2\ge\gamma$. Sum over all prefixes,
+omitting zero products; a second Cauchy--Schwarz inequality gives
+\begin{equation}\label{eq:rec}
+ S_{k+1}\le LS_k-
+      \frac{\gamma S_k^2}{[B-(k-1)\gamma]S_{k-1}}.
+\end{equation}
+If some $S_j=0$, all subsequent distinct sums vanish, so this involves
+no division by zero in the nontrivial case. For $L=0$ the conclusion
+is immediate.
+
+Assume $L>0$ and all the relevant $S_k>0$. Write
+$y_k=S_k/(LS_{k-1})$. Then $0<y_2\le1$, and \eqref{eq:rec} gives
+\[
+ y_{k+1}+\frac{y_k}{N-k+1}\le1.
+\]
+To maximize $\prod_{k=2}^{m}y_k$ under these restrictions, the
+stated $x_k$ is feasible and optimal. In fact define backward
+multipliers
+\[
+ \ell_m=1/x_m,\qquad
+ \ell_k=1/x_k-\ell_{k+1}/(N-k+1).
+\]
+All are nonnegative, since inductively $0\le\ell_{k+1}\le1/x_{k+1}\le2$,
+$N-k+1\ge2$ and $1/x_k\ge1$. Also
+$\ell_k\le1/x_k$. The tangent inequality for the concave logarithm
+now yields
+\[
+ \sum_k(\log y_k-\log x_k)
+ \le\sum_k\frac{y_k-x_k}{x_k}
+ =\ell_2(y_2-1)+\sum_{k=2}^{m-1}\ell_{k+1}
+ \left(y_{k+1}+\frac{y_k}{N-k+1}-1\right)\le0 .
+\]
+This proves the distinct-sum bound. For $k\ge4$, the lower bound
+$x_{k-1}\ge1-1/(N-k+3)$ gives
+$x_k\le1-1/(N-k+3)$. Together with
+$x_3=(N-2)/(N-1)$ this telescopes to the displayed simple bound.
+The unrestricted bound follows by iterating the completely positive
+map $X\mapsto\sum_j A_j X A_j$ and its trace estimate
+$\tr(XG)\ge\mu\tr X$ on $X\succeq0$. This completes the proof.
+
+\section{Tight projection families}
+Assume $A_i=P_i$ are arbitrary nonzero self-adjoint projections, not
+necessarily of the same rank, such that
+$\sum_iP_i=(n\bar r/d)I$, where
+$\bar r=n^{-1}\sum_i\tr P_i$. Set $h=d/\bar r$.
+Then $N=n$, $\gamma=1$, $R=\mu=n/h$ and the exact sufficient test is
+\begin{equation}\label{eq:proj}
+ (1-h/n)^{m-1}P_m(n)\le\prod_{j=1}^{m-1}(1-j/n).
+\end{equation}
+This applies to unit-norm tight frames by taking the rank-one
+projectors; it does not assume equiangularity, commuting or a common
+spectrum beyond projection eigenvalues.
+
+For an elementary closed cutoff, let
+$g=h(m-1)+(m-2)-m(m-1)/2>0$.
+Since $x_k\le1-1/n$ for $3\le k\le m$, the logarithm of the
+left-hand side of \eqref{eq:proj} is at most
+$-[h(m-1)+(m-2)]/n$ (the case $h=n$ has zero left-hand side).
+For $0\le z<1$, $\log(1-z)\ge-z-z^2/[2(1-z)]$.
+The right-hand logarithm is therefore at least
+\[
+ -\frac{m(m-1)}{2n}-\frac{\sum_{j=1}^{m-1}j^2}{2n(n-m+1)} .
+\]
+It follows that \eqref{eq:proj} holds if
+\begin{equation}\label{eq:cutoff}
+ n\ge m-1+\frac{(m-1)m(2m-1)}{12g}.
+\end{equation}
+For each integer $h_0\ge2$, at $m=2h_0+1$ and $h\ge h_0$ this
+gives the explicit cutoff
+\[
+ n\ge 2h_0+\left\lceil
+ \frac{h_0(2h_0+1)(4h_0+1)}{6(h_0-1)}
+ \right\rceil.
+\]
+
+\begin{samepage}
+\begin{corollary}
+For any such tight projection tuple:
+\begin{itemize}
+ \item $\bar r\le d/2$, $n\ge7$: order $m=5$ holds.
+ \item $\bar r\le d/3$: orders $m=5$ and $m=6$ hold for every
+ admissible $n$.
+\end{itemize}
+\end{corollary}
+\end{samepage}
+\noindent
+For $m=5,h=2$, \eqref{eq:cutoff} gives $n\ge19$; direct rational
+substitution in \eqref{eq:proj} covers $7\le n\le18$.
+For $m=5,h=3$, it gives $n\ge7$, with $n=5,6$ covered by the exact
+test. For $m=6,h=3$, it gives $n\ge12$, with $6\le n\le11$
+covered by the same test. Larger $h$ only decreases the left side.
+For example, all complex rank-one unit-norm tight frames in dimension
+two are thus covered at order five when $n\ge7$, and tight frames in
+dimension at least three are covered at orders five and six in
+their entire admissible length ranges. No conclusion here is claimed
+for the remaining two-dimensional order-five lengths $5,6$.
+
+\section{Scope and independent checks}
+The norm-inside-expectation question originated as a distinct variant
+of the Recht--R\'e problem and is recorded as Problem 6.47 in
+\cite{GGTW}. The harmonic tight-frame example of \cite{RR} shows why
+fixed-order products cannot simply replace this averaged comparison.
+We develop only the squared-Frobenius variant studied in the parent
+manuscript. For rank-one products any normalized unitarily invariant
+norm has the same value as the Frobenius norm, but squaring is still
+essential here. The argument does not establish the unsquared mean
+inequality, nor arbitrary PSD tuples at orders above four.
+
+The accompanying exact integer/rational verifier checks the ratio
+multipliers, the finite cutoffs and the full recurrence on noncommuting
+tight and nontight integer PSD examples, including singular, weighted
+and full-rank examples. These checks corroborate the analytic proof;
+they do not replace it. No new Lean verification is claimed. The
+proof was developed with AI assistance.
+
+\begin{thebibliography}{9}
+\bibitem{RR} B. Recht and C. R\'e,
+\emph{Toward a noncommutative arithmetic-geometric mean inequality:
+conjectures, case-studies, and consequences}, COLT (2012),
+\href{https://proceedings.mlr.press/v23/recht12/recht12.pdf}{PMLR 23, 11.1--11.24}.
+\bibitem{GGTW} B. Georgiev, J. G\'omez-Serrano, T. Tao, and A. Z. Wagner,
+\emph{Mathematical exploration and discovery at scale},
+\href{https://arxiv.org/abs/2511.02864}{arXiv:2511.02864v3}, Section 28.
+\end{thebibliography}
+\end{document}

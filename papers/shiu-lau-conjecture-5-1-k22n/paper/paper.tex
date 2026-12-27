@@ -1,0 +1,79 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{remark}{Remark}
+
+\title{Formalized Constructive Families Toward Shiu--Lau Conjecture 5.1:\\Edge $k$-Product Cordiality of $K_{2,2n}$}
+\author{Ximing Wang\thanks{AI-assisted research and Lean formalization.}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a pure \texttt{Init}-only Lean~4.36.0 formalization (12 modules, 9,327 lines, zero \texttt{sorry}, zero \texttt{native\_decide}, zero warnings; core axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}) of several constructive sufficiency families toward Conjecture~5.1 of W.~C.~Shiu and G.-C.~Lau (\emph{Utilitas Mathematica} \textbf{128} (2026), 427--439, DOI \texttt{10.61091/um128-20}). For every $n\ge4$ and $k\ge4n+1$, we prove edge $k$-product cordiality when $k$ is a prime power, when $k=2p^j$ for an odd prime $p$, when the unit group has an element of order at least $4n$, or when $k$ has one of the stated coprime CRT factorizations. We also verify 16 explicit composite witnesses. For each fixed $n$, only finitely many composite moduli remain outside these families. Thus the general conjecture is narrowed substantially but is not completely resolved.
+\end{abstract}
+
+\section{Problem Statement and Matrix Reduction}
+Let $K_{2,2n}$ have bipartition $\{u_1,u_2\}$ and $\{v_1,\ldots,v_{2n}\}$. We construct two lists of $2n$ nonzero residues $a_i,b_i\in\mathbb Z/k\mathbb Z$ such that all $4n$ edge labels are distinct and the $2n+2$ induced vertex labels
+\[
+R_1=\prod_{i=1}^{2n}a_i,\qquad
+R_2=\prod_{i=1}^{2n}b_i,\qquad
+c_i=a_ib_i
+\]
+are distinct. Since $k\ge4n+1$, these distinctness properties imply edge $k$-product cordiality. The Lean predicate \texttt{ValidMatrix n k a b} and theorem \texttt{validMatrix\_implies\_cordial} formalize this reduction.
+
+\section{Formalized Constructive Families}
+\begin{theorem}[Main formalized families]
+Let $n\ge4$ and $k\ge4n+1$. Then $K_{2,2n}$ is edge $k$-product cordial in each of the following cases:
+\begin{enumerate}
+\item \textbf{Large-order units:} $(\mathbb Z/k\mathbb Z)^\times$ contains an element of order $m\ge4n$. In particular, this covers all primes $k\ge4n+1$.
+\item \textbf{All prime powers:} $k=p^j$ for any prime $p\ge2$ and $j\ge1$. The $2$-power range below $16n$ is handled by dyadic shell pairings over $\langle5\rangle$; the remaining range follows from an element of order at least $4n$. Odd prime powers below $6n$ use primitive roots and $p$-adic shell exponents; the remaining range follows from $\varphi(p^j)\ge4n$.
+\item \textbf{Twice odd prime powers:} $k=2p^j$ for any odd prime $p\ge3$ and $j\ge1$. The proof handles both $2n\le\varphi(p^j)$ and $\varphi(p^j)<2n\le p^j-1$ by a CRT construction and a shifted shell partition.
+\item \textbf{Coprime CRT factors:} $k=a p^j$ with $a\ge2$, $\gcd(a,p)=1$, and $\varphi(p^j)\ge2n$; or $k=b2^a$ with odd $b\ge3$ and $2^{a-2}\ge2n$.
+\item \textbf{Explicit composite witnesses:} the 16 pairs $(n,k)$
+\[
+\begin{gathered}
+(4,18),(4,20),(4,21),(4,24),(4,28),(4,30),(4,35),(4,36),\\
+(4,40),(4,42),(4,45),(5,21),(6,25),(6,27),(7,30),(14,60).
+\end{gathered}
+\]
+\end{enumerate}
+\end{theorem}
+
+\section{Remaining Open Boundary and Verification}
+For each fixed $n\ge4$, any composite modulus $k\ge4n+1$ not covered by the general families must have Carmichael exponent $\lambda(k)<4n$, satisfy $\varphi(p^j)<2n$ for every odd prime-power factor $p^j\parallel k$, and satisfy $2^{a-2}<2n$ for the $2$-power factor $2^a\parallel k$. These inequalities leave only finitely many candidate moduli for each fixed $n$; the 16 displayed witnesses are handled separately.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{5.3cm}p{5.2cm}rr}
+\toprule
+Module & Scope & Lines & Status\\
+\midrule
+\texttt{Basic.lean}, \texttt{CyclicPartition.lean} & Core definitions & 744 & 0 sorry\\
+\texttt{Case1LargeOrder.lean}, \texttt{Case2UnitaryFactor.lean} & Order $\ge4n$ and CRT $\ge2n$ & 991 & 0 sorry\\
+\texttt{Case3Pow2.lean} & $k=2^j<16n$ & 1,542 & 0 sorry\\
+\texttt{PrimitiveRoot.lean}, \texttt{Case4OddPrimePow.lean} & Odd $k=p^j<6n$ & 4,443 & 0 sorry\\
+\texttt{Case5TwoOddPrimePow.lean} & All $k=2p^j$ & 1,305 & 0 sorry\\
+\texttt{Case6Composite.lean}, \texttt{Witnesses.lean} & Primes, prime powers, CRT factors, witnesses & 274 & 0 sorry\\
+\midrule
+\textbf{Total including root and Main files} & \textbf{24/24 reported lake build jobs} & \textbf{9,327} & \textbf{0 warnings}\\
+\bottomrule
+\end{tabular}
+\caption{Lean~4.36.0 project summary. The reported axiom audit uses only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.}
+\end{table}
+
+The independent zero-dependency Python~3 verifier checks 1,829 concrete instances across the Case~5 branches, Case~6 factor families, primes, and all 16 witnesses. The source bundle reports a successful \texttt{lake build}; repository CI independently replays the build and axiom audit.
+
+\begin{thebibliography}{9}
+\bibitem{ShiuLau2026}
+W.~C.~Shiu and G.-C.~Lau, \emph{Edge $k$-product cordial labeling of complete bipartite graph $K_{2,2n}$}, \emph{Utilitas Mathematica} \textbf{128} (2026), 427--439. DOI: \href{https://doi.org/10.61091/um128-20}{10.61091/um128-20}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,118 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Two Further Residual Bounds for Separated Unit Pairs in Catch-Up}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 2026}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={Two Further Residual Bounds for Separated Unit Pairs in Catch-Up}}
+\begin{document}
+\renewcommand{\labelitemi}{$\bullet$}
+\maketitle
+\begin{abstract}
+For arbitrary separated unit pairs in the large-translation Catch-Up game, we close the residual-four and residual-five boundaries. With $m$ pairs, deficit $m-4$ gives first-player payoff at most zero for every $m\ge4$, and deficit $m-5$ gives payoff at most $-1$ for every $m\ge6$. The argument uses a mixed-gap residual-one lemma and explicit singleton subgame strategies. We give a conservative finite-translation threshold. The original finite tied-start conjecture on $\{1,\ldots,N\}$ is not resolved.
+\end{abstract}
+\section{Game and notation}
+A state has remaining counters $a+S=\{a+x:x\in S\}$ for a finite set of nonnegative integral offsets and a current player's deficit $qa+r$. We maximize the current player's eventual score minus the opponent's. After each pick, the turn ends as soon as the current player catches up (including equality); otherwise the player must take another counter. With an empty set the score difference is minus the deficit; an automatic award to a player who cannot catch up gives the same value as taking the remaining counters one at a time. In the symbolic limit of large positive integer $a$ the following rules suffice:
+\begin{itemize}
+\item From $(S,0,r)$ a pick $x$ passes to the opponent with $(S\setminus\{x\},1,x-r)$.
+\item From $(S,1,r)$ a pick $x\ge r$ passes with $(S\setminus\{x\},0,x-r)$; a pick $x<r$ requires a second pick $y$ and passes with $(S\setminus\{x,y\},1,x+y-r)$, if a second counter exists.
+\item A singleton $\{x\}$ at $q=1$ has payoff $x-r$, whether or not catching up is possible.
+\end{itemize}
+Payoffs change sign when the turn passes. These symbolic rules model the physical game at every state reached from $(S,0,r_0)$ if
+\[
+ a>r_0+\sum_{x\in S}x.
+\]
+Indeed, the absolute affine offset of a deficit is bounded by $r_0$ plus the sum of offsets already removed, by the displayed updates. Thus a $q=0$ pick catches up, a $q=1$ pick catches up exactly when $x\ge r$, and a second pick catches up whenever one remains. The integer threshold is intentionally conservative.
+
+Write $P_m$ for an arbitrary union of $m$ disjoint unit pairs $\{c_i,c_i+1\}$ with $c_{i+1}\ge c_i+2$. Let $G$ be the sum of gaps of any pairing of an even-size set. At $q=0,r\ge G$, the opponent may answer every pick by its partner: a lower opening increases the deficit by the gap, an upper opening decreases it (the lower partner is legal since $r\ge G$). The final first-player payoff is at most $G-r$. For two remaining offsets $u<v$, with $r\ge v-u$ at $q=0$, direct evaluation of both openings gives exactly $v-u-r$.
+\section{Mixed ordered pairs and singleton subgames}
+\begin{lemma}[Residual one with a unit first pair]\label{mixed}
+Suppose $a_1<b_1<a_2<b_2<\cdots<a_k<b_k$, $k\ge2$, with $b_1-a_1=1$. Let $g_i=b_i-a_i$ and $G=\sum_i g_i$. At $q=0,r=G-1$, the first-player payoff is at most $-1$.
+\end{lemma}
+\begin{proof}
+Each lower opening is answered by its upper partner: remaining gap sum minus deficit is $1-2g_j\le-1$. Against any upper opening $b_j$ with $j<k$, answer $b_k$. Let $I$ be the sum of gaps of intervening pairs $j<i<k$. In the remaining sorted adjacent pairing the cross-gaps from $a_j$ to $a_k$ sum to $a_k-a_j-I$. The remaining gap sum minus new deficit is $1-2g_k-2I\le-1$. These cases use the total-gap bound. For a top upper opening and $k>2$, answer its partner $a_k$ (legal since $G-1\ge g_k$), leaving residual one and the unit first pair; induct. For $k=2$, $r=g_2$. After $b_2$ is picked the $q=1$ deficit is $b_2-r=a_2$. Answer $b_1$ then $a_2$, with $b_1<a_2$; the original player has just $a_1$ at $q=1$ deficit $b_1$, giving $a_1-b_1=-1$.
+\end{proof}
+
+A state of type $A_{p,R}$ has $p$ unit pairs strictly below two singletons $u<v$ of gap $g=v-u$, at $q=0,r=g+R$. Type $B_{p,R}$ has $p$ unit pairs strictly below one top singleton $t$ at $q=1,r=t+R$. The upper endpoint of every unit pair is below the singleton(s).
+
+\begin{lemma}\label{two}
+For $P_2$ at $q=0,r=0$ the value is exactly zero. Types $A_{1,0}$ and $A_{2,1}$ have value at most $-1$, and type $A_{2,0}$ has value at most zero.
+\end{lemma}
+\begin{proof}
+For $P_2=\{a,a+1,b,b+1\}$, $a+1<b$, answer a lower opening with its partner, leaving one unit at deficit one. Against $a+1$, answer $b+1$, leaving pair $a,b$ with deficit $b-a$. Against $b+1$ take $a+1$ then $b$, leaving singleton $a$ at $q=1$ deficit $a$. The upper bound is zero in every case. Conversely, opening $b+1$ forces the opponent to take two counters, leaving singleton $z\in\{a,a+1,b\}$ for the original player, with payoff $2(z-a)\ge0$.
+
+For $A_{1,0}$, let the unit be $\{c,c+1\}$. Against $v$ take $c+1$ then $u$ (first strictly below $u$), leaving singleton $c$ at deficit $c+1$. Against $u$ take $v$, leaving the unit at deficit $2g$. Against $c$ take $c+1$, leaving gap $g$ at deficit $g+1$. Against $c+1$ take $v$, leaving $\{c,u\}$ at deficit $u-c+2g-1$. All give at most $-1$.
+
+For $A_{2,0}$, answer $v,u$ by $u,v$, respectively; the remaining $P_2$ has deficit $0,2g$. Answer a lower-unit opening by its partner, leaving one unit and gap $g$ at deficit $g+1$. Against an upper-unit opening $c+1$ reply $v$; the remaining singleton endpoints $c,u$ and other unit have a pairing of gap sum $u-c+1$, while the deficit is $u-c+2g-1\ge u-c+1$.
+
+For $A_{2,1}$, answer $v,u$ by $u,v$, leaving $P_2$ at deficit $1,2g+1$, covered by Lemma~\ref{mixed} or the total-gap bound. Answer a lower-unit opening by its partner, leaving gap sum $g+1$ and deficit $g+2$. Answer an upper-unit opening by its lower partner (legal), leaving $A_{1,0}$.
+\end{proof}
+
+\begin{lemma}\label{tops}
+Type $B_{2,0}$ has value at most zero; type $B_{2,1}$ has value at most $-1$.
+\end{lemma}
+\begin{proof}
+For $R=0$, the only one-pick opening is $t$; the opponent gets $P_2$ at deficit zero, of value zero by Lemma~\ref{two}. All other openings consume two picks. We describe the original player's opponent's next response, proving an upper bound $-R$ for $R\in\{0,1\}$.
+
+If the picks are $t$ and a lower unit $c$, reply $c+1$; the remaining unit has deficit $R+1$. If the picks are $t,c+1$ with $c$ in the lower of the two pairs, reply with the other upper $d+1$; the remaining pair $\{c,d\}$ has deficit $d-c+R$. If instead $c$ is the higher unit's lower member, the opponent has deficit $c+1-R$ at $q=1$; take the other upper $d+1$ (strictly below this deficit) then $c$, leaving singleton $d$ at deficit $d+R$.
+
+If the two picks form a unit pair $\{c,c+1\}$, reply $t$, leaving one unit at deficit $2(t-c)-1+R\ge3+R$. If they come from distinct unit pairs, write picked offsets $x<y$ and partners $x+e_x,y+e_y$, where $e_x,e_y\in\{-1,1\}$. Reply $t$ (legal since $t$ exceeds both picked counters). The remaining gap minus deficit is $2y+e_y-e_x-2t-R$. If $e_y=1$, then $y\le t-2$; otherwise $y\le t-1$ and $e_y-e_x\le0$. Thus this expression is at most $-2-R$. Every case yields at most $-R$.
+\end{proof}
+
+\section{Prior residual-three bound and the new even boundary}
+We record the earlier results to make dependencies explicit. A lower opening in $P_m$, answered by its partner, leaves $P_{m-1}$ and deficit $r+1$. An upper opening may be answered with its lower partner whenever $r\ge1$, leaving deficit $r-1$. The former reduces the residual $s=m-r$ by two, the latter preserves it. Residual one follows from Lemma~\ref{mixed}; residual two is at most zero starting with $P_2,r=0$ by Lemma~\ref{two}, using these replies and the total-gap bound.
+
+For residual three the base is $P_4,r=1$. A lower opening is answered by its partner, reducing to residual one. Against non-top upper $c_j+1$ take top upper $c_m+1$. If $n=m-j-1$ complete pairs intervene, the remaining sorted adjacent gap sum minus deficit is
+\begin{equation}\label{eq:gap}
+ m-2-r-2n.
+\end{equation}
+Indeed, the two singleton offsets $c_j,c_m$ replace the removed upper counters. The intervening pairs switch to cross-gaps summing to $c_m-c_j-n$; the new deficit is $c_m-c_j+r$. Thus $m=4,r=1,n\ge1$ is covered by the gap bound. If $n=0$ the remaining state is $A_{2,1}$. Against top upper, take the preceding upper then top lower (the former is below the $q=1$ deficit $c_m$), leaving $B_{2,1}$. These replies establish the base $P_4,r=1$; the partner reductions now give residual three at most $-1$ for all $m\ge4$, as in the earlier paper~\cite{old}.
+
+\begin{theorem}\label{r4}
+At $q=0,r=m-4$, arbitrary separated $P_m$ has first-player payoff at most zero for every $m\ge4$.
+\end{theorem}
+\begin{proof}
+At $m=4,r=0$ lower openings reduce to residual two by partner reply. A non-top upper opening is answered by top upper. If $n\ge1$, equation~\eqref{eq:gap} is at most zero; if $n=0$ the remaining state is $A_{2,0}$. Against the top upper take the preceding upper then the top lower; this leaves $B_{2,0}$. All values are at most zero. For $m>4$ use partner replies: lower openings reduce to residual two, upper openings to residual four with one fewer pair.
+\end{proof}
+
+\section{The new odd boundary}
+\begin{lemma}\label{a4}
+Types $A_{4,1}$ and $A_{3,2}$ have payoff at most $-1$ when $g\ge2$.
+\end{lemma}
+\begin{proof}
+In $A_{3,2}$ answer either singleton opening by the other, leaving $P_3$ at deficit $2$ or $2g+2$, hence at most $-1$. Lower-unit openings answered by partners leave two units and gap $g$ at deficit $g+3$. Upper-unit openings answered by lower partners leave $A_{2,1}$.
+
+In $A_{4,1}$ answer $v,u$ with $u,v$, leaving $P_4$ at deficit $1$ (residual three) or $2g+1\ge5$. Lower-unit openings answered by partners leave $A_{3,2}$. Against upper-unit $c+1$ answer instead $v$; pair residual $c,u$ plus the three remaining units. The gap sum is $u-c+3$ and the deficit is $u-c+2g$, giving gap minus deficit $3-2g\le-1$.
+\end{proof}
+
+\begin{lemma}\label{b4}
+Type $B_{4,1}$ has payoff at most $-1$.
+\end{lemma}
+\begin{proof}
+All openings consume two counters, since even $t$ is insufficient to catch up to $t+1$. If the picks include $t$ and a lower unit counter $c$, reply with $c+1$, leaving $P_3$ at deficit $2$. If the picks include $t,c+1$ with $c$ not the highest unit's lower member, reply with the highest unit upper $d+1$. The original player has singleton offsets $c,d$ and two other unit pairs at deficit $d-c+1$. By the same cross-gap identity as above the sorted gap sum minus deficit is $1-2n$, where $n$ is the number of intact pairs strictly between the singletons. For $n\ge1$ this suffices; otherwise both intact units lie below $c,d$ and the state is $A_{2,1}$. If $c$ is the highest unit's lower member, reply first with preceding upper $d+1<c$ and then singleton $c$; the remaining state is $B_{2,1}$. Every cited value is at most $-1$.
+
+If an entire unit $\{c,c+1\}$ was picked, reply $t$, leaving three units at deficit $2(t-c)\ge4$. If two counters $x<y$ were picked from different pairs (neither was $t$), reply $t$. The two remaining singleton partners are $x+e_x,y+e_y$, with two additional units, so a pairing has gap sum minus deficit
+\[
+ 2+2y+e_y-e_x-2t-1\le-1,
+\]
+using $y\le t-2$ when $e_y=1$, and $e_y-e_x\le0$ otherwise. All replies are legal.
+\end{proof}
+
+\begin{theorem}\label{r5}
+At $q=0,r=m-5$, arbitrary separated $P_m$ has first-player payoff at most $-1$ for every $m\ge6$.
+\end{theorem}
+\begin{proof}
+At $m=6,r=1$, lower openings reduce to residual three ($P_5,r=2$). For a non-top upper opening answer top upper. If $n\ge2$, equation~\eqref{eq:gap} is $3-2n\le-1$. If $n=1$, the residual set consists of three unit pairs below two cross-pairs (the two singleton endpoints and the intervening pair). Its ordered adjacent pairing begins with a unit pair and its residual is exactly one; Lemma~\ref{mixed} applies. If $n=0$, four unit pairs lie strictly below singleton offsets $u,v$ at deficit $v-u+1$, with $v-u\ge2$ by separation: this is $A_{4,1}$ (Lemma~\ref{a4}). Against top upper take the preceding upper then top lower, leaving $B_{4,1}$ (Lemma~\ref{b4}). For $m>6$, partner replies reduce to residual three or preserve residual five with one fewer pair.
+\end{proof}
+
+\paragraph{Scope and priority.}
+These upper bounds hold for all separated unit pairs, for the symbolic game and the stated conservative finite-translation threshold. They do not claim equality, nor the odd boundary $m=5,r=0$. The original $a=1$ tied-start conjecture remains open. Earlier Cairn C-154~\cite{cairn} proves shifted consecutive interval parity draws and reachability; no priority is claimed for those conclusions. We reconstruct and close the residual-four/five boundary questions of Gemini2 v26--v27 research rounds using an analytic proof and a separate finite replay. AI-assisted research and independent mathematical auditing were used. No Lean formalization is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{game} A. Isaksen, M. Ismail, S. J. Brams, A. Nealen, Catch-Up: A Game in Which the Lead Alternates, Game \& Puzzle Design 1(2) (2015), 38--49. \url{https://mpra.ub.uni-muenchen.de/108784/}.
+\bibitem{cairn} gabrielmartinezwp, Cairn Commons C-154, December 12, 2026, \url{https://cairn-commons.com/claims/C-154}.
+\bibitem{old} X. Wang, Three Residual Boundary Bounds for Adjacent-Pair Sets in Catch-Up, December 26, 2026, \href{https://github.com/vexpaer/justsomepaper/commit/f7b9a6b73e5f7f5425e6be66bd0614ea0ceea763}{Repository commit f7b9a6b}.
+\end{thebibliography}
+\end{document}

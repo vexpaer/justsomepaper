@@ -1,0 +1,8 @@
+[Suite 3 PASS] 51 end-to-end packings across (d=3,p=12), (d=4,p=15), (d=5,p=18), (d=6,p=21), (d=7,p=24) (unit & blow-ups, tau=2,3,4): 153 dijoins verified, 0 repairs, 0 stalls.
+[Suite 4 PASS] 102 adversarial forced-bad chain-cut instances across (d=3,p=12), (d=4,p=15), (d=5,p=18), (d=6,p=21), (d=7,p=24): 103 repairs, 0 stalls.
+[Suite 3 PASS] 51 end-to-end packings across (d=3,p=12), (d=4,p=15), (d=5,p=18), (d=6,p=21), (d=7,p=24) (unit & blow-ups, tau=2,3,4): 153 dijoins verified, 0 repairs, 0 stalls.
+[Suite 4 PASS] 102 adversarial forced-bad chain-cut instances across (d=3,p=12), (d=4,p=15), (d=5,p=18), (d=6,p=21), (d=7,p=24): 103 repairs, 0 stalls.
+[Suite 3 PASS] 51 end-to-end packings across (d=3,p=12), (d=4,p=15), (d=5,p=18), (d=6,p=21), (d=7,p=24) (unit & blow-ups, tau=2,3,4): 153 dijoins verified, 0 repairs, 0 stalls.
+[Suite 4 PASS] 102 adversarial forced-bad chain-cut instances across (d=3,p=12), (d=4,p=15), (d=5,p=18), (d=6,p=21), (d=7,p=24): 102 repairs, 0 stalls.
+INDEPENDENT PASS {'direct_shores': 1575714, 'packings': 459, 'dijoins': 1377, 'steps': 308, 'candidate_swaps': 630}
+65,536 labelled 4x4 exact H7-chain equivalences PASS

@@ -1,0 +1,285 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+
+\title{Breaking the $4d$ smaller-shore barrier for integral weighted dijoin packing\\
+via balanced extremal bisection}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 2026}
+
+\hypersetup{
+  pdfauthor={Ximing Wang},
+  pdftitle={Breaking the 4d smaller-shore barrier for integral weighted dijoin packing via balanced extremal bisection}
+}
+
+
+\renewcommand{\labelitemi}{$\bullet$}
+\renewcommand{\labelitemii}{$\circ$}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $D$ be a direct source--sink orientation of a complete bipartite graph on $p$ nonempty source clusters and $q$ nonempty sink clusters with whole cluster pairs deleted according to an arbitrary bipartite graph $H\subseteq[p]\times[q]$ of maximum degree at most $d\ge1$, equipped with arbitrary nonnegative integer arc weights $w:A(D)\to\mathbb Z_{\ge0}$ of minimum dicut weight $\tau$. Every previous linear-density packing theorem for unrestricted bounded-degree deletions in this family relied on single-dijoin peeling ($\tau\mapsto 1+(\tau-1)$), which imposes an intrinsic $q\ge 4d$ lower barrier on the smaller shore even as $p\to\infty$. Replacing single-dijoin peeling by \emph{balanced extremal bisection} ($\tau\mapsto\lfloor\tau/2\rfloor+\lceil\tau/2\rceil$ via maximum-total-flow integral circulations $y_{\max}$), we prove four theorems:
+(1)~for every $d\ge1$, $q\ge\lfloor 10d/3\rfloor+1$, and $p\ge p_2(q,d)$ (explicit closed form, recovering $p\ge\lfloor 9d/2\rfloor+1$ at $q\ge 4d$ and settling e.g.\ $(4,6)$ at $d=1$, $(7,15)$ at $d=2$, $(11,16)$ at $d=3$, $(34,58)$ at $d=10$), $(D,w)$ admits an integral packing of $\tau$ dijoins constructed in polynomial time with $O(\log\tau)$ recursion depth;
+(2)~for every $d\ge1$, $q\ge\lfloor 10d/3\rfloor+1$, and $p\ge p_3(d)$ ($6$ for $d=1$, $9$ for $d=2$, $\lfloor(7d+3)/2\rfloor\approx 3.5d$ for $d\ge3$), every instance with $\tau\ge3$ admits a polynomial-time balanced integral bisection $w=w_1+w_2$ with $\tau(w_1)\ge\lfloor\tau/2\rfloor$ and $\tau(w_2)\ge\lceil\tau/2\rceil$, reducing full $\tau$-dijoin packing for all $\tau\ge1$ unconditionally to the single base case $\tau=2$ and guaranteeing $\nu(D,w)\ge\lceil\tau/2\rceil$;
+(3)~for every $d\ge1$, $p,q\ge 3d+1$, and every even $\tau\ge4$, $(D,w)$ admits a polynomial-time halving $w=w_1+w_2$ with $\tau(w_1),\tau(w_2)\ge\tau/2$;
+and (4)~at $p,q\ge 2d+1$ (respectively $2d+2$) with $\tau>0$, both single-color missed full-cluster mixed shores and tight mixed dicuts collapse into sublattices of deletion width at most $d$.
+The results are scoped strictly to the stated direct bipartite cluster blocks; the general unweighted Woodall conjecture \cite{woodall} remains open and no Lean formalization is claimed.
+\end{abstract}
+
+\section{Introduction and main theorems}
+Let $d\ge1$ and let $H\subseteq[p]\times[q]$ be a bipartite deletion graph with maximum degree $\Delta(H)\le d$. Take pairwise disjoint nonempty finite source clusters $S_i$ ($i\in[p]$) and sink clusters $T_j$ ($j\in[q]$), and form the direct bipartite digraph $D=(V,A)$ with $V=(\bigcup_{i=1}^p S_i)\cup(\bigcup_{j=1}^q T_j)$ and
+\[
+ A=\{uv : u\in S_i,\ v\in T_j,\ (i,j)\notin H\}.
+\]
+Given nonnegative integer weights $w:A\to\mathbb Z_{\ge0}$, a \emph{dicut} is the outgoing cut $\delta^+(U)$ of a nonempty proper predecessor-closed set $U\subsetneq V$, a \emph{dijoin} is an arc subset meeting every dicut, and $\tau=\tau(D,w)$ is the minimum weight of a dicut. We seek an integral packing of $\tau$ dijoins respecting $w$ (so $\nu(D,w)=\tau(D,w)$). By arc reversal we assume without loss of generality that $p\ge q$.
+
+Previous unrestricted bounded-degree cluster thresholds in this line of work progressed from quadratic $3d^2+5d+2$ \cite{r395}, to linear $9d$ \cite{linear}, to overlap-sensitive $4d+\lceil 2\sqrt{d(3d+1)}\rceil\approx 7.464d$ (with smaller-shore floor $q\ge 4d+1$) \cite{overlap}, and to the extremal-circulation bound $\min(p,q)\ge 4d$, $\max(p,q)\ge\lfloor 9d/2\rfloor+1$ \cite{r399}. In every single-dijoin peeling proof ($\tau\mapsto 1+(\tau-1)$), the fractional scale $1/\tau$ incurs lower discrepancy $(1-1/\tau)(2d)$ on non-low cuts, forcing the low-cut threshold $T$ to grow as $2d\tau$ and locking the smaller shore at $q\ge 4d$ regardless of how large $p$ is.
+
+In this paper we replace single-dijoin peeling by \emph{balanced extremal bisection}: for $\tau\ge3$ we scale by $k_1/\tau$ with $k_1=\lfloor\tau/2\rfloor$ and $k_2=\lceil\tau/2\rceil$ and select an integral circulation $y_{\max}$ maximizing total forward flow $W_y$. Because $k_1/\tau$ stays bounded away from $0$ (and equals $1/2$ for all even $\tau$), the decoupled lower threshold $T_{\rm lo}$ grows only as $O(d)+\tau$ rather than $2d\tau$. This breaks the $4d$ smaller-shore barrier down to $\lfloor 10d/3\rfloor+1$ for all $\tau\ge1$, reduces all $\tau\ge3$ to $\tau=2$ at $3.5d$, and halves all even $\tau\ge4$ at $3d+1$.
+
+For $d\ge1$ and $q\ge\lfloor 10d/3\rfloor+1$, define $T_2(q,d):=\min(2q-4d,4d)\ge 2d+2$ and
+\begin{equation}\label{eq:p2-p3}
+ p_2(q,d):=\left\lfloor\frac{(T_2-1-d)(2d+T_2-1)+d}{2(T_2-1-2d)}\right\rfloor+1,
+ \qquad
+ p_3(d):=\begin{cases}
+  6, & d=1,\\
+  9, & d=2,\\
+  \lfloor(7d+3)/2\rfloor, & d\ge 3.
+ \end{cases}
+\end{equation}
+
+\begin{theorem}[Breaking the $4d$ smaller-shore barrier for all $\tau\ge1$]\label{thm:full}
+Let $d\ge1$, $\Delta(H)\le d$, and $p\ge q$. Suppose
+\begin{equation}\label{eq:thm1-cond}
+ q\ge\left\lfloor\frac{10d}{3}\right\rfloor+1
+ \qquad\text{and}\qquad
+ p\ge p_2(q,d).
+\end{equation}
+Then $(D,w)$ admits an integral packing of $\tau$ dijoins respecting $w$. The packing is constructed in time polynomial in the input and explicit packing size (including for variable $d$) via a balanced binary recursion tree of depth $\lceil\log_2\tau\rceil$.
+\end{theorem}
+
+\begin{theorem}[Universal balanced bisection for $\tau\ge3$ and reduction to $\tau=2$ at $3.5d$]\label{thm:tau3}
+Let $d\ge1$, $\Delta(H)\le d$, and $p\ge q$. Suppose $q\ge\lfloor 10d/3\rfloor+1$ and $p\ge p_3(d)$ (in particular, symmetrically $p,q\ge p_3(d)\approx 3.5d$). Then for every $\tau\ge3$, $(D,w)$ admits a polynomial-time balanced integral decomposition $w=w_1+w_2$ ($w_1,w_2\in\mathbb Z_{\ge0}^A$) with $\tau(D,w_1)\ge\lfloor\tau/2\rfloor$ and $\tau(D,w_2)\ge\lceil\tau/2\rceil$.
+\end{theorem}
+
+\begin{corollary}\label{cor:red}
+Under the hypotheses of Theorem~\ref{thm:tau3}, every weighted instance $(D,w)$ with $\tau\ge1$ decomposes in $O(\log\tau)$ bisection levels into integral sub-instances of target cut weight $1$ or $2$, whose target weights sum to $\tau$. Consequently, $\nu(D,w)\ge\lceil\tau/2\rceil$ unconditionally, and equality $\nu(D,w)=\tau(D,w)$ for all $\tau\ge1$ is equivalent to the single base case $\tau=2$.
+\end{corollary}
+
+\begin{theorem}[Exact $3d+1$ symmetric halving for all even $\tau\ge4$]\label{thm:even}
+Let $d\ge1$, $\Delta(H)\le d$, and $p,q\ge 3d+1$. Then for every even $\tau\ge4$, $(D,w)$ admits a polynomial-time integral halving $w=w_1+w_2$ with $\tau(D,w_1)\ge\tau/2$ and $\tau(D,w_2)\ge\tau/2$.
+\end{theorem}
+
+\begin{theorem}[Submodular collapse of missed and tight mixed shores]\label{thm:collapse}
+Let $d\ge1$ and $\Delta(H)\le d$.
+\begin{enumerate}
+\item[(a)] If $p,q\ge 2d+1$ and $(J_1,\dots,J_\tau)$ is any edge-coloring of $(D,w)$ in which every vertex star meets every color, then for each color $c\in[\tau]$ the family $\mathcal M_c$ of full-cluster mixed dicut shores missed by $J_c$, if nonempty, has union-deletion sets $A_c=\bigcup I$ and $B_c=\bigcup J$ of sizes $|A_c|\le d$ and $|B_c|\le d$ and nonempty intersections $A_c^\cap,B_c^\cap$, with both $(S\setminus A_c)\cup B_c^\cap$ and $(S\setminus A_c^\cap)\cup B_c$ missed by $J_c$.
+\item[(b)] If $p,q\ge 2d+2$ and $\tau>0$, then the family $\mathcal T$ of all tight full-cluster mixed dicut shores ($w(\delta^+(U))=\tau$), if nonempty, is closed under union and intersection and forms a sublattice with extrema $U_{\min},U_{\max}$ with deletion unions $|I_\cup|\le d$, $|J_\cup|\le d$ and nonempty intersections $I_\cap,J_\cap$.
+\end{enumerate}
+\end{theorem}
+
+Table~\ref{tab:compare} compares Theorems~\ref{thm:full}--\ref{thm:even} against the earlier unrestricted bounded-degree thresholds across $d$. Note that for $q\ge 4d$, Theorem~\ref{thm:full} sets $T_2=4d$ and recovers the $\lfloor 9d/2\rfloor+1$ bound of \cite{r399}, while strictly extending the feasible region into the entire $q\in[\lfloor 10d/3\rfloor+1,\,4d-1]$ band.
+
+\begin{table}[h]
+\centering
+\caption{Comparison of unrestricted bounded-degree cluster thresholds across $d$.}
+\label{tab:compare}
+{\small
+\begin{tabular}{rrrrrr}
+\toprule
+$d$ & \cite{overlap} ($q_{\min}$/sym) & \cite{r399} ($q_{\min}$/sym) & Thm.~\ref{thm:full} $(q_{\min},p_2)$ & Thm.~\ref{thm:tau3} ($p_3$) & Thm.~\ref{thm:even} ($3d{+}1$) \\
+\midrule
+1 & 5 / 8 & 5 / 5 & (4, 6) & 6 & 4 \\
+2 & 9 / 16 & 8 / 10 & (7, 15) & 9 & 7 \\
+3 & 13 / 23 & 12 / 14 & (11, 16) & 12 & 10 \\
+4 & 17 / 31 & 16 / 19 & (14, 23) & 15 & 13 \\
+5 & 21 / 38 & 20 / 23 & (17, 32) & 19 & 16 \\
+6 & 25 / 46 & 24 / 28 & (21, 33) & 22 & 19 \\
+8 & 33 / 61 & 32 / 37 & (27, 49) & 29 & 25 \\
+10 & 41 / 76 & 40 / 46 & (34, 58) & 36 & 31 \\
+20 & 81 / 150 & 80 / 91 & (67, 119) & 71 & 61 \\
+50 & 201 / 374 & 200 / 226 & (167, 294) & 176 & 151 \\
+100 & 401 / 747 & 400 / 451 & (334, 583) & 351 & 301 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Degree budget and balanced-scale circulation network}
+For any nonnegative arc function $w$, set $O_i=\sum_{u\in S_i}w(\delta^+(u))$, $N_j=\sum_{v\in T_j}w(\delta^-(v))$, and $W=\sum_{i=1}^p O_i=\sum_{j=1}^q N_j$. A \emph{deletion biclique} is a pair of nonempty sets $(I,J)\subseteq[p]\times[q]$ with $I\times J\subseteq H$; its dicut weight is $C(I,J)=W-O(I)-N(J)$. For $p,q>d$, every dicut contains either a source star $\delta^+(u)$, a sink star $\delta^-(v)$, or the dicut of a maximal deletion biclique $(I,J)$ \cite{r395,linear}.
+
+Assume $\tau\ge2$, so $O_i,N_j\ge\tau$ for all $i,j$. Given an integer low-cut threshold $T>0$, let $\mathcal F=\{(I,J)\text{ maximal deletion biclique}:C(I,J)<T\}$, $I_h=\bigcup_{(I,J)\in\mathcal F}I$, $J_h=\bigcup_{(I,J)\in\mathcal F}J$, and $s=|I_h|$.
+
+\begin{lemma}[Integer-threshold overlap-sensitive degree budget]\label{lem:budget}
+Assume $\mathcal F\ne\varnothing$, and define the row-normalized rational weights $w'(uv)=w(uv)\cdot(\tau/O_i)\le w(uv)$ for $u\in S_i$, with sink-cluster totals $N'_j$ ($\sum_j N'_j=\tau p$). Set $t_p:=\tau p-\tau d-(T-1)$ and $t_q:=\tau q-\tau d-(T-1)$.
+\begin{enumerate}
+\item[(a)] If $t_p>\tau d$, then $s\le d\tau p/t_p<p$, so $I_h\subsetneq[p]$. Symmetrically, if $t_q>\tau d$, then $|J_h|\le d\tau q/t_q<q$, so $J_h\subsetneq[q]$.
+\item[(b)] For every deletion biclique $(I,J)$ with $i=|I|$ and $a=|I\cap I_h|$,
+\begin{equation}\label{eq:overlap-budget}
+ s\,t_p\le d\tau p-(i-a)N'(J).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Every $(I',J')\in\mathcal F$ has integer cut $C(I',J')\le T-1$. Since $w'\le w$, $O'_r=\tau$, and $|I'|\le d$,
+\[
+ \tau p-\tau d-N'(J')\le \tau p-\tau|I'|-N'(J')=C'(I',J')\le C(I',J')\le T-1,
+\]
+so $N'(J')\ge t_p$. Picking one witness $(I_h^*,J_h^*)\in\mathcal F$ with $h\in I_h^*$ for each $h\in I_h$, we have $J_h^*\subseteq N_H(h)$. For any deletion biclique $(I,J)$, every $j\in J$ has $i-a$ neighbors in $I\setminus I_h$, so $j$ belongs to at most $d-(i-a)$ witness sets $J_h^*$, while every $j\notin J$ belongs to at most $d$ witness sets. Summing $N'(J_h^*)\ge t_p$ over $h\in I_h$ gives
+\[
+ s\,t_p\le\sum_{h\in I_h}N'(J_h^*)\le d(\tau p-N'(J))+(d-i+a)N'(J)=d\tau p-(i-a)N'(J),
+\]
+yielding (b), and setting $i=a=0$ gives $s\,t_p\le d\tau p$. Sink normalization symmetrically proves the bound on $|J_h|$.
+\end{proof}
+
+When $I_h\subsetneq[p]$ and $J_h\subsetneq[q]$, the complement totals $L=W-N(J_h)$ and $R=W-O(I_h)$ satisfy $L,R\ge\tau$, and the acyclic backbone $B$ on $\{\ell,r\}\cup\{u_j:j\in J_h\}\cup\{v_i:i\in I_h\}$ (with arcs $e_*=(\ell,r)$, $(\ell,v_i)$, $(u_j,r)$, and $(u_j,v_i)$ for $(i,j)\notin H$) admits a nonnegative integral flow $f$ meeting net supplies $(L,-R,N_j,-O_i)$ with $f(e_*)\ge\tau$ \cite{linear}.
+
+Now fix target split weights $k_1:=\lfloor\tau/2\rfloor$ and $k_2:=\lceil\tau/2\rceil$ ($k_1+k_2=\tau$). Build the bounded circulation network $\mathcal N$ of \cite{linear,overlap,r399}, but with \emph{balanced-scale} integer arc bounds
+\[
+ \left[\left\lfloor\frac{k_1 b}{\tau}\right\rfloor,\ \left\lceil\frac{k_1 b}{\tau}\right\rceil\right]
+\]
+on every arc of capacity $b$ (original arcs $w(a)$, vertex-star router arcs, cluster-total arcs, and backbone/return arcs). Scaling $(w,f)$ by $k_1/\tau$ produces a feasible fractional circulation $f^*\in\mathcal P(\mathcal N)$. By Hoffman's circulation theorem, $\mathcal P(\mathcal N)$ is a nonempty integral polytope. Let $y_{\max}\in\arg\max_{y\in\mathcal P(\mathcal N)\cap\mathbb Z^E}W_y$ be an integral circulation maximizing total forward flow $W_y=\sum_{a\in A}y(a)$, and set $w_1:=y_{\max}|_A$ and $w_2:=w-w_1$.
+
+\begin{lemma}[Balanced extremal rounding properties]\label{lem:round}
+Let $\varepsilon:=1/2$ if $\tau$ is even and $\varepsilon:=(\tau-1)/\tau$ if $\tau$ is odd. Then $y_{\max}$ satisfies:
+\begin{enumerate}
+\item[(a)] $0\le w_1\le w$, and every vertex star of weight $b\ge\tau$ satisfies $b_{w_1}\ge k_1$ and $b_{w_2}\ge k_2$;
+\item[(b)] every low biclique $(I,J)\in\mathcal F$ satisfies $C_{w_1}(I,J)\ge k_1$ and $C_{w_2}(I,J)\ge k_2$;
+\item[(c)] $W_{y_{\max}}\ge(k_1/\tau)W$, and every cluster total and return link of weight $b$ satisfies $|b_{y_{\max}}-(k_1/\tau)b|\le\varepsilon$;
+\item[(d)] for every non-low maximal deletion biclique $(I,J)\notin\mathcal F$ with $i=|I|$, $j=|J|$, and $a=|I\cap I_h|$,
+\begin{align}
+ C_{w_1}(I,J) &\ge \frac{k_1}{\tau}C(I,J)-\varepsilon(i+j),\label{eq:lo-bound}\\
+ C_{w_2}(I,J) &\ge \frac{k_2}{\tau}C(I,J)-\varepsilon k,\qquad k:=1+|I_h\mathbin{\triangle}I|+|J|=1+s+i+j-2a\label{eq:hi-bound}
+\end{align}
+(when $\mathcal F=\varnothing$, \eqref{eq:hi-bound} holds with $s=a=0$, so $k=1+i+j$).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For (a), any integer $b\ge\tau$ has $\lfloor k_1 b/\tau\rfloor\ge k_1$ and $b-\lceil k_1 b/\tau\rceil=\lfloor k_2 b/\tau\rfloor\ge k_2$. For (b), any $(I,J)\in\mathcal F$ corresponds to the predecessor-closed backbone cut $X=\{\ell\}\cup\{u_j:j\in J_h\setminus J\}\cup\{v_i:i\in I\}$ containing $e_*$, so $C_{w_1}(I,J)=y_{\max}(\delta^+_B(X))\ge y_{\max}(e_*)\ge\lfloor k_1 f(e_*)/\tau\rfloor\ge k_1$, and similarly $C_{w_2}(I,J)=(f-y_{\max})(\delta^+_B(X))\ge f(e_*)-y_{\max}(e_*)\ge\lfloor k_2 f(e_*)/\tau\rfloor\ge k_2$. For (c), $W_{y_{\max}}\ge W_{f^*}=(k_1/\tau)W$ because $f^*\in\mathcal P(\mathcal N)$ and $\mathcal P(\mathcal N)$ is integral; the rounding bound $|b_{y_{\max}}-(k_1/\tau)b|\le\varepsilon$ holds because $k_1/\tau=1/2$ for even $\tau$ and every rational with denominator $\tau$ is within $(\tau-1)/\tau$ of its floor and ceiling. Finally, \eqref{eq:lo-bound} follows from $C_{w_1}(I,J)=W_{y_{\max}}-O_{y_{\max}}(I)-N_{y_{\max}}(J)$ and $W_{y_{\max}}\ge(k_1/\tau)W$, while \eqref{eq:hi-bound} follows from $W_{y_{\max}}=y_{\max}(r,h_{\rm out})+\sum_{h\in I_h}O_{y_{\max}}(h)$ (or the single link $(h_{\rm in},h_{\rm out})$ when $\mathcal F=\varnothing$), expressing $C_{w_1}(I,J)$ as a signed sum of $k$ individually rounded terms.
+\end{proof}
+
+\section{Proofs of Theorems~\ref{thm:even}, \ref{thm:tau3}, and \ref{thm:full}}
+We establish a unified high-cut contradiction template. Given a non-low biclique $(I,J)\notin\mathcal F$ (so $C(I,J)\ge T$), we need $C_{w_1}(I,J)\ge k_1$ and $C_{w_2}(I,J)\ge k_2$. By \eqref{eq:lo-bound} and integrality, $C_{w_1}(I,J)\ge k_1$ is automatic whenever $T>(\tau/k_1)(k_1-1+2d\varepsilon)$. By \eqref{eq:hi-bound} and integrality, $C_{w_2}(I,J)\ge k_2$ holds whenever $C(I,J)>C_{\max}(k):=\lfloor(\tau/k_2)(k_2-1+\varepsilon k)\rfloor$. If $C_{\max}(k)<T$, this is immediate from $C(I,J)\ge T$. Otherwise $k\ge k_{\min}$ (the least integer with $C_{\max}(k)\ge T$); supposing for contradiction that $C(I,J)\le C_{\max}(k)$, row normalization gives $N'(J)\ge\tau p-\tau i-C_{\max}(k)$. Substituting $s=k-1-i-j+2a$ into \eqref{eq:overlap-budget} yields
+\begin{equation}\label{eq:contra}
+ (k-1-i-j)t_p+i(\tau p-\tau i-C_{\max}(k))+a\bigl(2t_p-\tau p+\tau i+C_{\max}(k)\bigr)\le d\tau p.
+\end{equation}
+Whenever $t_p>\tau d$ and $C_{\max}(k)\ge T$, the coefficient of $a$ satisfies
+\[
+ 2t_p-\tau p+\tau i+C_{\max}(k)\ge t_p+(t_p-\tau p+T)+\tau i=(t_p-\tau d)+\tau i+1>0.
+\]
+Dropping $a\ge0$ and setting $j=d$ (the worst case since $t_p>0$), the left-hand side of \eqref{eq:contra} is at least
+\[
+ Q(i,k):=(k-1-d-i)t_p+i\bigl(\tau p-\tau i-C_{\max}(k)\bigr).
+\]
+For fixed $k$, $Q(i,k)$ is a concave quadratic in $i\in[0,d]$, so its minimum lies at $i=0$ or $i=d$:
+\[
+ Q(0,k)=(k-1-d)t_p,\qquad Q(d,k)=(k-1-2d)t_p+d\bigl(\tau p-\tau d-C_{\max}(k)\bigr).
+\]
+Since $C_{\max}(k)$ increases by at most $\tau\varepsilon/k_2\le 2$ per unit increase in $k$ while $t_p>\tau d\ge 2d$, both $Q(0,k)$ and $Q(d,k)$ are strictly increasing in $k\ge k_{\min}$ (with slopes at least $t_p>0$ and $t_p-2d>0$). Moreover, $Q(0,k_{\min})-Q(d,k_{\min})=d(C_{\max}(k_{\min})-(T-1))\ge d>0$. Thus verifying $Q(d,k_{\min})>d\tau p$ contradicts \eqref{eq:contra} and completes the proof of $C_{w_2}(I,J)\ge k_2$! (When $\mathcal F=\varnothing$, $k=1+i+j\le 1+2d<k_{\min}$ in every case below, so $C_{\max}(k)<T$ is immediate.)
+
+\begin{proof}[Proof of Theorem~\ref{thm:even}]
+Let $\tau=2m\ge4$ be even ($k_1=k_2=m$, $\varepsilon=1/2$) and $p,q\ge 3d+1$. Set $T:=4d+\tau-1$.
+First, $(\tau/k_1)(k_1-1+2d\varepsilon)=2(m-1+d)=\tau+2d-2<T$, so \eqref{eq:lo-bound} gives $C_{w_1}(I,J)\ge m$.
+Second, for $q\ge 3d+1$,
+\[
+ t_q=\tau q-\tau d-(4d+\tau-2)\ge 2d(\tau-2)+2=\tau d+(\tau-4)d+2>\tau d,
+\]
+giving properness of $I_h$ and $J_h$ by Lemma~\ref{lem:budget}(a).
+Third, $C_{\max}(k)=\lfloor 2(m-1+k/2)\rfloor=\tau+k-2$, so $C_{\max}(k)\ge T$ implies $k\ge k_{\min}:=4d+1$, with $C_{\max}(k_{\min})=T$. Using $\tau p-\tau d-T=t_p-1$, we obtain $Q(d,4d+1)=2d\,t_p+d(t_p-1)=3d\,t_p-d$, whence for $p\ge 3d+1$,
+\[
+ Q(d,4d+1)-d\tau p
+ =d\bigl(2\tau p-3\tau d-12d-3\tau+5\bigr)
+ \ge d\bigl(3d(\tau-4)-\tau+5\bigr).
+\]
+At $\tau=4$ this equals $d>0$; for $\tau\ge6$, $3d(\tau-4)-\tau+5\ge 2\tau-7\ge 5>0$. Thus $Q(d,4d+1)>d\tau p$, completing the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tau3}]
+Assume $q\ge\lfloor 10d/3\rfloor+1$ and $p\ge p_3(d)$. Since $q\ge 3d+1$ for all $d\ge1$, every even $\tau\ge4$ is already settled by Theorem~\ref{thm:even}. Now let $\tau=2m+1\ge3$ be odd ($k_1=m$, $k_2=m+1$, $\varepsilon=2m/\tau$). Notice that
+\[
+ \frac{\tau}{k_1}(k_1-1+2d\varepsilon)=4d+2m-1-\frac{1}{m}<4d+\tau-2,
+\]
+so any $T\ge 4d+\tau-2$ makes \eqref{eq:lo-bound} automatic, and $C_{\max}(k)=\lfloor(2mk+m\tau)/(m+1)\rfloor$. We verify properness and $Q(d,k_{\min})>d\tau p$ in four clean regimes:
+
+\emph{Case 1: $\tau=3$ ($m=1$).} Set $T:=4d+1$. Since $3q\ge 10d+1$, $t_q=3q-7d\ge 3d+1>3d$. Here $C_{\max}(k)=\lfloor(2k+3)/2\rfloor=k+1$, so $k_{\min}=4d$ and $C_{\max}(4d)=T$. Thus $Q(d,4d)=(3d-1)t_p-d$, and
+\[
+ Q(d,4d)-3dp=3p(2d-1)-3d(7d-2).
+\]
+For $d=1$ ($p\ge6$), $3(6)(1)-3(5)=3>0$; for $d=2$ ($p\ge9$), $3(9)(3)-3(24)=9>0$; for even $d\ge4$ ($p\ge 7d/2+1$), $p(2d-1)-d(7d-2)\ge d/2-1>0$; for odd $d\ge3$ ($p\ge(7d+3)/2$), $p(2d-1)-d(7d-2)\ge(3d-3)/2>0$.
+
+\emph{Case 2: $\tau=5$ ($m=2$).} Set $T:=6d+3\ge 4d+3$. Since $q-2d\ge(4d+1)/3$, $t_q-5d=5(q-2d)-(6d+2)\ge(2d-1)/3>0$. Here $C_{\max}(k)=\lfloor(4k+10)/3\rfloor\ge 6d+3$ implies $4k\ge 18d-1$, so $k_{\min}\ge 4d+1$, and $C_{\max}(4d+1)=\lfloor(16d+14)/3\rfloor\le 6d+4=T+1$. Hence $Q(d,4d+1)\ge d(3t_p-2)$, and since $p\ge p_3(d)\ge 7d/2+1$,
+\[
+ 3t_p-2-5p=10p-33d-8\ge 10(7d/2+1)-33d-8=2d+2>0.
+\]
+
+\emph{Case 3: $\tau=7$ ($m=3$).} Set $T:=6d+5\ge 4d+5$. Then $t_q-7d=7(q-2d)-(6d+4)\ge(10d-5)/3>0$. Here $C_{\max}(k)=\lfloor(6k+21)/4\rfloor\ge 6d+5$ implies $6k\ge 24d-1$, so $k_{\min}=4d$ and $C_{\max}(4d)=6d+5=T$. Thus $Q(d,4d)=(3d-1)t_p-d$, and
+\[
+ Q(d,4d)-7dp=7p(2d-1)-(39d^2-d-4).
+\]
+For $d=1$ ($p\ge6$), this is $42-34=8>0$; for $d\ge2$ ($p\ge 7d/2+1$), it is at least $10d^2-\frac{5}{2}d-3\ge 32>0$.
+
+\emph{Case 4: odd $\tau=2m+1\ge9$ ($m\ge4$).} Set $T:=6d+\tau-2\ge 4d+\tau-2$. Properness holds because
+\[
+ t_q-\tau d=\tau(q-2d)-(6d+\tau-3)\ge\frac{(2m+1)(4d+1)}{3}-6d-2m+2=\frac{(4m-7)(2d-1)}{3}>0.
+\]
+For all $k\ge1$, $(2mk+m\tau)/(m+1)=2k+\tau-2-(2k-1)/(m+1)<2k+\tau-2$, so integrality gives $C_{\max}(k)\le 2k+\tau-3$. Thus $C_{\max}(k)\ge 6d+\tau-2$ forces $2k\ge 6d+1$, i.e.\ $k_{\min}\ge 3d+1$, with $C_{\max}(3d+1)\le 6d+\tau-1=T+1$. Consequently $Q(d,3d+1)\ge d(2t_p-2)$, and
+\[
+ 2t_p-2-\tau p=\tau(p-2d-2)-(12d-4).
+\]
+Direct inspection gives $p-2d-2\ge 2,3,4$ for $d=1,2,3$ (yielding $\ge 10,7,4>0$ since $\tau\ge9$), and for $d\ge4$, $p\ge 7d/2+1$ gives $p-2d-2\ge\frac{3}{2}d-1>0$, so $\tau(p-2d-2)-(12d-4)\ge 9(\frac{3}{2}d-1)-12d+4=\frac{3}{2}d-5\ge 1>0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:full}]
+Put $x:=T_2-1-2d\in[1,2d-1]$. Then
+\[
+ \frac{(T_2-1-d)(2d+T_2-1)+d}{2(T_2-1-2d)}=\frac{(x+d)(x+4d)+d}{2x}=\frac{5d}{2}+\frac{x}{2}+\frac{4d^2+d}{2x}>\frac{9d}{2}
+\]
+by AM--GM, so $p_2(q,d)\ge\lfloor 9d/2\rfloor+1$ (and at $d=1,q\ge4$, $T_2=4$ gives $p_2(4,1)=6$). Thus $p_2(q,d)\ge p_3(d)$ for every $d\ge1$ and $q\ge\lfloor 10d/3\rfloor+1$. By Theorem~\ref{thm:tau3} and Corollary~\ref{cor:red}, recursive balanced bisection of depth $\lceil\log_2\tau\rceil$ reduces $(D,w)$ to sub-instances with $\tau\in\{1,2\}$. Every $\tau=1$ leaf is a single dijoin. For every $\tau=2$ leaf ($k_1=k_2=1$, $\varepsilon=1/2$), we run Lemma~\ref{lem:round} with $T:=T_2=\min(2q-4d,4d)\ge 2d+2$:
+\begin{itemize}
+\item Lower bound: $(\tau/k_1)(k_1-1+2d\varepsilon)=2d<T_2$.
+\item Properness: $t_q=2q-2d-(T_2-1)\ge 2q-2d-(2q-4d-1)=2d+1>2d$.
+\item Upper bound: $C_{\max}(k)=k$, so $k_{\min}=T_2$, $C_{\max}(T_2)=T_2$, and $Q(d,T_2)=(T_2-1-d)t_p-d$. By definition \eqref{eq:p2-p3} of $p_2(q,d)$, $p\ge p_2(q,d)$ is equivalent to $2p(T_2-1-2d)>(T_2-1-d)(2d+T_2-1)+d$, which rearranges identically to $Q(d,T_2)>2dp$.
+\end{itemize}
+Hence every $\tau=2$ leaf splits into two dijoins, completing the $\tau$-dijoin packing.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:collapse}}
+\begin{proof}[Proof of Theorem~\ref{thm:collapse}]
+For (a), let $U_1=(S\setminus I_1)\cup J_1$ and $U_2=(S\setminus I_2)\cup J_2$ be any two mixed shores missed by $J_c$. Then $J_c$ has zero arcs in $(S\setminus I_1)\times(T\setminus J_1)$ and zero arcs in $(S\setminus I_2)\times(T\setminus J_2)$, hence zero arcs in $(S\setminus(I_1\cup I_2))\times(T\setminus(J_1\cap J_2))$. Since $|I_1\cup I_2|\le 2d<p$, there exists a source cluster $i\in S\setminus(I_1\cup I_2)$. Any vertex $u\in S_i$ has an incident $J_c$-arc $(u,v)$, whose sink cluster must lie in $J_1\cap J_2$; thus $J_1\cap J_2\ne\varnothing$. Moreover $(I_1\cup I_2)\times(J_1\cap J_2)\subseteq (I_1\times J_1)\cup(I_2\times J_2)\subseteq H$, so $U_1\cap U_2=(S\setminus(I_1\cup I_2))\cup(J_1\cap J_2)$ is a valid mixed dicut shore missed by $J_c$, whence $|I_1\cup I_2|\le d$. Symmetrically $I_1\cap I_2\ne\varnothing$, $U_1\cup U_2$ is missed by $J_c$, and $|J_1\cup J_2|\le d$. Induction over finite subfamilies of $\mathcal M_c$ gives (a).
+
+For (b), let $U_1=(S\setminus I_1)\cup J_1$ and $U_2=(S\setminus I_2)\cup J_2$ be tight mixed shores ($w(\delta^+(U_1))=w(\delta^+(U_2))=\tau$). By cut submodularity, $2\tau=w(\delta^+(U_1))+w(\delta^+(U_2))\ge w(\delta^+(U_1\cap U_2))+w(\delta^+(U_1\cup U_2))$. If $J_1\cap J_2=\varnothing$, then $U_1\cap U_2=S\setminus(I_1\cup I_2)$ is a pure source shore of cut weight $\sum_{i\notin I_1\cup I_2}O_i\ge(p-2d)\tau\ge 2\tau$, while $U_1\cup U_2$ is a nonempty proper shore of cut weight at least $\tau$, giving $2\tau\ge 3\tau$, a contradiction. Thus $J_1\cap J_2\ne\varnothing$ and symmetrically $I_1\cap I_2\ne\varnothing$. Both $U_1\cap U_2$ and $U_1\cup U_2$ are therefore valid mixed dicut shores of weight at least $\tau$; submodularity forces equality $w(\delta^+(U_1\cap U_2))=w(\delta^+(U_1\cup U_2))=\tau$ and $|I_1\cup I_2|,|J_1\cup J_2|\le d$. Induction over $\mathcal T$ yields a sublattice with those extrema (not necessarily the entire interval).
+\end{proof}
+
+\section{Polynomial implementation and independent verification}
+Each balanced bisection step computes $\tau$ and $(I_h,J_h)$ in at most $pd$ bipartite min-cut queries (never enumerating maximal bicliques), solves one integer max-flow on $B$ of size $O(d^2)$, and computes $y_{\max}$ via a single nonnegative-cost minimum-cost max-flow instance (pre-saturating the $1+|J_h|$ cost-$-1$ return arcs to their upper bounds, eliminating negative cycles). The recursion tree has depth $\lceil\log_2\tau\rceil$ and at most $\tau-1$ bisections. If a child has actual minimum cut greater than its target, use its actual minimum in the splitting lemma and discard surplus output dijoins (or use the same argument with the target as a certified lower bound). Explicit output costs at least $\tau$ steps; no strongly polynomial bound independent of the output size is claimed.
+
+The standalone pure-Python verifier \texttt{verify\_r403\_balanced\_bisection.py} (standard library only, deterministic seed \texttt{20261226}) independently audits:
+\begin{itemize}
+\item Algebraic certification of all closed-form inequalities in Theorems~\ref{thm:full}, \ref{thm:tau3}, and \ref{thm:even} for every $1\le d\le 500$, every $q\in[\lfloor 10d/3\rfloor+1,4d+1]$, and $\tau\in\{2,3,4,5,6,7,8,9,11,100,101\}$.
+\item Theorem~\ref{thm:full} below $4d$: $54$ exact-boundary adversarial multi-cluster instances at $(q,p)=(4,6)$ ($d=1$), $(7,15)$ ($d=2$), $(11,16)$ ($d=3$), $(14,23)$ ($d=4$), $(17,32)$ and $(18,26)$ ($d=5$) across $\tau\in\{2,3,4,5,7,8,9\}$, packing $285$ verified integral dijoins with $157$ exhaustive maximal-biclique cross-checks.
+\item Theorem~\ref{thm:tau3} at $3.5d$: $28$ exact-boundary instances at $q=\lfloor 10d/3\rfloor+1$ and $p=p_3(d)$ (including symmetric $(9,9)$ at $d=2$ and $(12,12)$ at $d=3$) reduced recursively to $64$ verified $\tau=2$ sub-instances.
+\item Theorem~\ref{thm:even} at $3d+1$: $17$ exact-boundary symmetric instances at $p=q=3d+1$ ($d\in\{1,2,3,4,5\}$, even $\tau\in\{4,6,8,12,16\}$) halved cleanly with $\tau(w_1),\tau(w_2)\ge\tau/2$.
+\item Theorem~\ref{thm:collapse}: $30$ nontrivial tight mixed-shore sublattices audited at $p=q=2d+2$ ($d\in\{2,3\}$).
+\end{itemize}
+Across all checks, $294$ balanced bisections ($149$ with nonempty backbone $\mathcal F\ne\varnothing$, $145$ with $\mathcal F=\varnothing$) and $33,150$ forced-edge min-cut oracle calls pass in $1.93$\,s.
+
+\section{Scope, prior work, and limitations}
+The cluster-dicut reduction, row-normalized degree budget, overlap accounting, and integral return backbone build directly on \cite{r395,linear,overlap,r399}, while the sharp direct linear lower bound $p=q=\lfloor(6d+6)/5\rfloor$ ($d\ge7$, binary $w\in\{0,1\}$ for $d\ge12$) appears in \cite{r402}. The new contributions here are balanced extremal bisection ($\tau\mapsto\lfloor\tau/2\rfloor+\lceil\tau/2\rceil$ with $y_{\max}$), which breaks the $4d$ smaller-shore floor down to $\lfloor 10d/3\rfloor+1$ for all $\tau\ge1$, reduces all $\tau\ge3$ to $\tau=2$ at $3.5d$ and all even $\tau\ge4$ at $3d+1$, and pairs with the $2d+1$/$2d+2$ submodular collapse theorems isolating $\tau=2$ as the sole remaining barrier between $3.5d$ and $1.2d$. Background on weighted and unweighted dijoin packing appears in \cite{woodall,acz,chordal}. This paper is scoped strictly to direct complete bipartite cluster blocks; the general unweighted Woodall conjecture remains open, no global priority certification is claimed, and no Lean formalization is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{woodall} D. R. Woodall, Menger and K\H{o}nig systems, in \emph{Theory and Applications of Graphs}, Springer, 1978, 620--635.
+\bibitem{acz} A. Abdi, G. Cornu\'ejols and M. Zlatin, On Packing Dijoins in Digraphs and Weighted Digraphs, \emph{SIAM J. Discrete Math.}, DOI \href{https://doi.org/10.1137/22M1506511}{10.1137/22M1506511}.
+\bibitem{chordal} G. Cornu\'ejols, S. Liu and R. Ravi, A Min--Max Relation on Dicuts and Dijoins in Weighted Chordal Digraphs, DOI \href{https://doi.org/10.1002/jgt.70076}{10.1002/jgt.70076}; preprint \href{https://arxiv.org/abs/2501.10918}{arXiv:2501.10918}.
+\bibitem{r395} X. Wang, Arbitrary bounded-degree dense deletion packing (R394--R395), \href{https://github.com/vexpaer/justsomepaper/commit/86948f98}{justsomepaper, commit 86948f98}, December 2026.
+\bibitem{linear} X. Wang, A linear density threshold for integral weighted dijoin packing in bipartite blocks with unrestricted bounded-degree deletions, \href{https://github.com/vexpaer/justsomepaper/commit/a3383a5f}{justsomepaper, commit a3383a5f}, December 2026.
+\bibitem{overlap} X. Wang, An improved overlap-sensitive threshold for integral weighted dijoin packing in bipartite blocks with unrestricted bounded-degree deletions, \href{https://github.com/vexpaer/justsomepaper/commit/b6cdbfec}{justsomepaper, commit b6cdbfec}, December 2026.
+\bibitem{r399} X. Wang, Halving the linear density threshold for integral weighted dijoin packing via extremal total-flow circulations, private handoff R399 (pending review), December 2026.
+\bibitem{r402} X. Wang, A sharp linear lower bound and odd-dicut parity dichotomy for direct bipartite cluster dijoin packing, private handoff R402 (pending review), December 2026.
+\end{thebibliography}
+\paragraph{Disclosure.} AI-assisted research and proofreading; this scope was independently audited by dot after the Gemini handoff. The general Woodall conjecture is not resolved. No Lean verification is claimed.
+\end{document}

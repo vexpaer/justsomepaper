@@ -1,0 +1,6 @@
+[Suite 1 PASS] Unimodal phi_d chain-forcing algebra verified across all 21 3- and 4-chains for d in {3,4,5}.
+[Suite 2 PASS] Induced-H7-free <=> laminar-chain exact equivalence verified on 45 graphs (d=3,4,5).
+[Suite 3 PASS] 51 end-to-end packings across (d=3,p=12), (d=4,p=15), (d=5,p=18), (d=6,p=21), (d=7,p=24) (unit & blow-ups, tau=2,3,4): 153 dijoins verified, 0 repairs, 0 stalls.
+[Suite 4 PASS] 102 adversarial forced-bad chain-cut instances across (d=3,p=12), (d=4,p=15), (d=5,p=18), (d=6,p=21), (d=7,p=24): 102 repairs, 0 stalls.
+
+ALL 4 SUITES PASSED in 3.31s (0 errors, 0 stalls).

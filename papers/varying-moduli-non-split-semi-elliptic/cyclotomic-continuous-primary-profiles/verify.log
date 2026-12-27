@@ -1,0 +1,12 @@
+projective 2 3 2 1 size 24 nonzeros 96 Smith target [(1, 12), (2, 12)]
+projective 2 3 4 1 size 96 nonzeros 408 Smith target [(1, 72), (4, 24)]
+projective 3 3 4 1 size 192 nonzeros 1232 Smith target [(1, 144), (9, 48)]
+projective 2 3 4 2 size 1152 nonzeros 20736 Smith target [(1, 576), (4, 576)]
+walsh 2 3 4 2 size 128 nonzeros 960 Smith target [(1, 64), (4, 64)]
+walsh 2 3 8 3 size 2048 nonzeros 48384 Smith target [(1, 1280), (16, 768)]
+walsh 2 3 8 4 size 8192 nonzeros 552960 Smith target [(1, 4096), (16, 4096)]
+walsh 2 3 16 3 size 8192 nonzeros 207360 Smith target [(1, 6656), (256, 1536)]
+matrix checks {'signed_entries': 139802176, 'nonzero_entries': 832136, 'exact_polynomial_and_companion_identities': 8, 'direct_smith': 4, 'local_smith': 4} PASS
+full projective physical grid {'points': 36864, 'pivots': 36672, 'rows': 192}
+new 3/8 rank actual physical grid selected eight rows only {'points': 32768, 'pivots': 32760, 'rows': 8}
+ALL CHECKS PASS

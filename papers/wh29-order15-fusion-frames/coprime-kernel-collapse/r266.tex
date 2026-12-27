@@ -1,0 +1,412 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\PSL}{PSL}
+\DeclareMathOperator{\Dic}{Dic}
+\DeclareMathOperator{\End}{End}
+
+\title{\textbf{Unconditional Two-Sided Coprime Kernel Collapse and Dickson Classification for Weyl--Heisenberg SIC Stabilizers Across All Square-Discriminant Odd Dimensions \texorpdfstring{$d = m^2 - 1$}{d = (m-1)(m+1)}}}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 25, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish an unconditional full-coprime structural classification for Weyl--Heisenberg (WH) symmetric informationally complete positive operator-valued measure (SIC-POVM) stabilizers $H \le \SL(2,\mathbb{Z}/d\mathbb{Z})$ with $\gcd(|H|,d)=1$ across all square-discriminant odd composite dimensions $d = m^2 - 1 = (m-1)(m+1)$ for every even integer $m \ge 8$. Unlike non-square-discriminant odd composite dimensions where every unitary divisor $E > \sqrt{d}$ yields trivial kernel, the balanced factorization $A = m-1$, $B = m+1$ admits exact boundary equality $A(A+2)=d$ for central partial parities. By combining affine lift centering ($H^1(H,(\mathbb{Z}/d\mathbb{Z})^2)=0$), Chinese Remainder Theorem (CRT) phase scaling, partial-trace purity lower bounds, and exact metaplectic eigenspace ceilings for order-$2$, order-$4$, and all odd-prime-order $\ell \ge 3$ elements, we prove that for every even $m \ge 8$ the two-sided kernels $K_B = \ker(\pi_B)\cap H$ and $K_A = \ker(\pi_A)\cap H$ collapse unconditionally to at most the central partial parities $\langle P_{A,B}\rangle \cong C_2$ and $\langle P_{B,A}\rangle \cong C_2$. This yields the universal order divisibility
+\[
+|H| \;\Big|\; 2\gcd\!\left(\prod_{p_i \mid A} (p_i^2 - 1),\; \prod_{q_j \mid B} (q_j^2 - 1)\right)
+\]
+for arbitrarily composite $A$ and $B$, together with an exact algebraic identity $2d - B(B+3) = (m-6)(m+1)$ identifying $m=6$ ($d=35=5\cdot 7$) as the unique odd-prime boundary equality. In the two-prime-power specialization $A=p^e$, $B=q^f$, we obtain an unconditional Dickson trichotomy: (a) simultaneous $\SL_2$-Dickson $H \in \{C_n,\Dic_n,2T,2O,2I\}$ when $K_A=K_B=\{I_d\}$; (b) forced cyclic $H \cong C_n$ ($n$ even) when $\{|K_A|,|K_B|\}=\{1,2\}$, proven by central-quotient involution counting; and (c) $V_4$-extension $\PSL_2$-Dickson $H/V_4^{(A,B)} \in \{C_n,D_{2n},A_4,S_4,A_5\}$ when $|K_A|=|K_B|=2$, which splits as a central direct product $H \cong V_4^{(A,B)} \times C_n$ ($n$ odd) whenever $V_4^{(A,B)}$ is a Sylow-$2$ subgroup of $H$. As immediate corollaries, every odd-order coprime stabilizer subgroup $H_{\mathrm{odd}}$ is unconditionally cyclic, and every two-prime-power square-discriminant dimension divisible by $3$ ($d=63,99,675,783,\dots$) forces $H$ to be a pure $2$-group of order dividing $16$. The finite arithmetic consequences are checked using exact integer arithmetic across all $97$ square-discriminant dimensions with even $m \in [8,200]$ (zero floating-point operations). \emph{Formalization status: Unformalized.}
+\end{abstract}
+
+\section{Introduction}
+
+The existence and symmetry structure of Weyl--Heisenberg (WH) symmetric informationally complete positive operator-valued measures (SIC-POVMs) in finite dimension $d$, formulated in Zauner's conjecture~\cite{Zauner1999} and systematically investigated through the Clifford group framework of Appleby~\cite{Appleby2005} and Scott--Grassl~\cite{ScottGrassl2010}, remains a central open problem in quantum information theory and algebraic number theory. A WH SIC fiducial vector $|\psi\rangle \in \mathbb{C}^d$ generates $d^2$ equiangular lines $\{D_{\mathbf{u}}|\psi\rangle\}_{\mathbf{u} \in (\mathbb{Z}/d\mathbb{Z})^2}$ satisfying
+\begin{equation}\label{eq:sic-overlap}
+|\langle \psi | D_{\mathbf{u}} | \psi \rangle|^2 = \frac{1}{d+1} \qquad \text{for all } \mathbf{u} \in (\mathbb{Z}/d\mathbb{Z})^2 \setminus \{\mathbf{0}\}.
+\end{equation}
+Understanding the unitary Clifford stabilizer of $|\psi\rangle$---and in particular its symplectic projection $H \le \SL(2,\mathbb{Z}/d\mathbb{Z})$---is essential both for narrowing computational searches and for uncovering the arithmetic constraints linking SICs to real quadratic fields $\mathbb{Q}(\sqrt{(d+1)(d-3)})$~\cite{Appleby2017}.
+
+When $d$ is odd and composite, the Chinese Remainder Theorem (CRT) decomposes both the Hilbert space $\mathbb{C}^d$ and the symplectic group $\SL(2,\mathbb{Z}/d\mathbb{Z})$ across coprime unitary factors $d = DE$ ($\gcd(D,E)=1$). Recent unconditional analyses of coprime stabilizers ($\gcd(|H|,d)=1$) in non-square-discriminant odd composite dimensions $d \neq m^2 - 1$ show that every unitary divisor $E > \sqrt{d}$ satisfies $\ker(\pi_E)\cap H = \{I_d\}$, collapsing $H$ directly into Dickson's list $\{C_n,\Dic_n,2T,2O,2I\}$ for two-prime-power dimensions. However, the infinite family of \emph{square-discriminant} odd composite dimensions
+\[
+d = m^2 - 1 = (m-1)(m+1) = AB \qquad (m \ge 4 \text{ even})
+\]
+behaves fundamentally differently: here $A = m-1$ and $B = m+1$ are coprime odd integers with $A(A+2) = m^2 - 1 = d$, so the partial-trace purity obstruction hits exact equality at $D_1 = A$ for the central partial parity $P_{A,B} = (-I_2^{(A)}, I_2^{(B)})$, and is strictly satisfied at $D_1 = B$ for $P_{B,A} = (I_2^{(A)}, -I_2^{(B)})$. Consequently, the kernels $K_B = \ker(\pi_B)\cap H$ and $K_A = \ker(\pi_A)\cap H$ are \emph{not} forced to be trivial, and the kernel bounds alone do not exclude the central Klein four-group $V_4^{(A,B)} = \langle P_{A,B}, P_{B,A}\rangle$.
+
+In this paper, we constrain the coprime stabilizer structure ($\gcd(|H|,d)=1$, encompassing all primes simultaneously) across every square-discriminant odd dimension $d = m^2 - 1$ with even $m \ge 8$. Our main contributions are:
+\begin{enumerate}
+\item \textbf{Unconditional Two-Sided Coprime Kernel Collapse (Theorem~\ref{thm:kernel-collapse}):} For every even $m \ge 8$ and arbitrarily composite $A = m-1$ and $B = m+1$, we prove that $K_B \le \langle P_{A,B}\rangle \cong C_2$ and $K_A \le \langle P_{B,A}\rangle \cong C_2$, ruling out all proper unitary partial parities, all order-$4$ kernel elements, and all odd-prime-order $\ell \ge 3$ kernel elements simultaneously. The odd-prime obstruction reduces to the exact factorization $2d - B(B+3) = (m-6)(m+1)$, explaining why $m=6$ ($d=35=5\cdot 7$) is the unique boundary equality. This gives the universal order bound $|H| \mid 2\gcd\bigl(\prod_{p_i \mid A}(p_i^2-1),\,\prod_{q_j \mid B}(q_j^2-1)\bigr)$.
+\item \textbf{Unconditional Dickson Trichotomy for Two-Prime-Power $d = p^e q^f = m^2 - 1$ (Theorem~\ref{thm:dickson-trichotomy}):} For every even $m \ge 8$ with $A=p^e$ and $B=q^f$, we classify $H$ into three mutually exclusive branches: simultaneous $\SL_2$-Dickson ($K_A=K_B=\{I_d\}$), forced cyclic $C_n$ ($n$ even) when $\{|K_A|,|K_B|\}=\{1,2\}$ via central-quotient involution counting, and $V_4$-extension $\PSL_2$-Dickson $H/V_4^{(A,B)} \in \{C_n,D_{2n},A_4,S_4,A_5\}$ when $|K_A|=|K_B|=2$.
+\item \textbf{Odd-Order Cyclicity, Pure $2$-Group Collapse, and Central Direct-Product Splitting (Corollaries~\ref{cor:odd-cyclic}--\ref{cor:v4-split}):} We prove unconditionally that every odd-order subgroup $H_{\mathrm{odd}} \le H$ is cyclic, that every two-prime-power square-discriminant dimension with $3 \mid d$ forces $H$ to be a pure $2$-group of order dividing $16$, and that under Sylow-$2$ $V_4$-rigidity, Branch~(c) splits uniquely as $H \cong V_4^{(A,B)} \times C_n$ ($n$ odd).
+\end{enumerate}
+
+\section{Preliminaries: Affine Lift Centering, CRT Phase Scaling, and Partial-Trace Purity}
+
+Let $d \ge 3$ be an odd integer, $\omega_d = e^{2\pi i/d}$, and let $\{|x\rangle : x \in \mathbb{Z}/d\mathbb{Z}\}$ be the standard orthonormal basis of $\mathbb{C}^d$. Define the Weyl--Heisenberg shift and clock operators $X|x\rangle = |x+1\rangle$ and $Z|x\rangle = \omega_d^x |x\rangle$, and for $\mathbf{u} = (u_1,u_2) \in (\mathbb{Z}/d\mathbb{Z})^2$ the displacement operator
+\[
+D_{\mathbf{u}}^{(d)} = \tau_d^{u_1 u_2} X^{u_1} Z^{u_2}, \qquad \tau_d = \omega_d^{(d+1)/2},
+\]
+where $(d+1)/2 \equiv 2^{-1} \pmod d$ since $d$ is odd. The unitary Clifford group $\mathrm{C}(d)$ is the normalizer of the WH group in $\mathrm{U}(d)$; modulo global phases, $\mathrm{C}(d)/\mathrm{U}(1) \cong \SL(2,\mathbb{Z}/d\mathbb{Z}) \ltimes (\mathbb{Z}/d\mathbb{Z})^2$~\cite{Appleby2005}. Specifically, each $F \in \SL(2,\mathbb{Z}/d\mathbb{Z})$ lifts to a canonical metaplectic unitary $V_F^{(d)} \in \mathrm{U}(d)$ satisfying
+\[
+V_F^{(d)} D_{\mathbf{u}}^{(d)} (V_F^{(d)})^\dagger = D_{F\mathbf{u}}^{(d)} \qquad \text{for all } \mathbf{u} \in (\mathbb{Z}/d\mathbb{Z})^2,
+\]
+and every Clifford unitary can be written uniquely (up to $\theta$) as $U = e^{i\theta} D_{\mathbf{b}}^{(d)} V_F^{(d)}$ with $F \in \SL(2,\mathbb{Z}/d\mathbb{Z})$ and $\mathbf{b} \in (\mathbb{Z}/d\mathbb{Z})^2$.
+
+\begin{lemma}[Affine Lift Centering]\label{lem:centering}
+Let $|\psi\rangle \in \mathbb{C}^d$ be a WH SIC fiducial vector, and let $\widetilde{H} \le \mathrm{C}(d)/\mathrm{U}(1)$ be a finite subgroup stabilizing the ray $\mathbb{C}|\psi\rangle$ whose symplectic projection $H \le \SL(2,\mathbb{Z}/d\mathbb{Z})$ satisfies $\gcd(|H|,d)=1$. Then $\widetilde{H}$ projects isomorphically onto $H$, and there exists a displacement vector $\mathbf{c}_0 \in (\mathbb{Z}/d\mathbb{Z})^2$ such that the displaced fiducial $|\psi'\rangle = D_{\mathbf{c}_0}^{(d)}|\psi\rangle$ is stabilized by the pure metaplectic operators $\{V_F^{(d)} : F \in H\}$ up to scalar phases.
+\end{lemma}
+
+\begin{proof}
+Because $|\langle\psi|D_{\mathbf{u}}^{(d)}|\psi\rangle|^2 = (d+1)^{-1} < 1$ for every $\mathbf{u} \neq \mathbf{0}$, no non-trivial displacement stabilizes $|\psi\rangle$, so the projection $\widetilde{H} \to H$ is injective and hence an isomorphism. Write each element of $\widetilde{H}$ as $(F, \mathbf{b}_F) \in H \ltimes (\mathbb{Z}/d\mathbb{Z})^2$. The group law $(F_1,\mathbf{b}_{F_1})(F_2,\mathbf{b}_{F_2}) = (F_1 F_2, \mathbf{b}_{F_1} + F_1 \mathbf{b}_{F_2})$ shows that $F \mapsto \mathbf{b}_F$ is a $1$-cocycle in $Z^1(H,(\mathbb{Z}/d\mathbb{Z})^2)$. Since $\gcd(|H|,d)=1$, the integer $|H|$ is invertible modulo $d$, and setting
+\[
+\mathbf{c}_0 = -|H|^{-1} \sum_{G \in H} \mathbf{b}_G \in (\mathbb{Z}/d\mathbb{Z})^2
+\]
+yields, for every $F \in H$,
+\[
+(F - I_2)\mathbf{c}_0 = -|H|^{-1}\sum_{G \in H} (F\mathbf{b}_G - \mathbf{b}_G) = -|H|^{-1}\sum_{G \in H} (\mathbf{b}_{FG} - \mathbf{b}_F - \mathbf{b}_G) = \mathbf{b}_F.
+\]
+Hence $H^1(H,(\mathbb{Z}/d\mathbb{Z})^2) = 0$. Conjugating $(F,\mathbf{b}_F)$ by $(I_2,\mathbf{c}_0)$ yields $(F, \mathbf{c}_0 + \mathbf{b}_F - F\mathbf{c}_0) = (F,\mathbf{0})$, so $|\psi'\rangle = D_{\mathbf{c}_0}^{(d)}|\psi\rangle$ is a common eigenvector of $\{V_F^{(d)} : F \in H\}$.
+\end{proof}
+
+\begin{lemma}[CRT Phase Scaling and Metaplectic Factorization]\label{lem:crt}
+Let $d = DE$ be odd with $\gcd(D,E)=1$, and choose integers $e_D, e_E$ such that $e_D E \equiv 1 \pmod D$ and $e_E D \equiv 1 \pmod E$. Under the CRT basis isomorphism $\Phi : \mathbb{C}^d \xrightarrow{\sim} \mathbb{C}^D \otimes \mathbb{C}^E$ defined by $|x \bmod d\rangle \mapsto |x \bmod D\rangle \otimes |x \bmod E\rangle$:
+\begin{enumerate}
+\item The primitive roots satisfy $\omega_d^a = \omega_D^{a e_D}\omega_E^{a e_E}$ and $\tau_d^a = \tau_D^{a e_D}\tau_E^{a e_E}$ for all $a \in \mathbb{Z}$, yielding
+\[
+\Phi D_{(u_1,u_2)}^{(d)} \Phi^\dagger = D_{(u_1,\, e_D u_2)}^{(D)} \otimes D_{(u_1,\, e_E u_2)}^{(E)}.
+\]
+\item Letting $S_D = \mathrm{diag}(1, e_D) \in \mathrm{GL}(2,\mathbb{Z}/D\mathbb{Z})$ and $S_E = \mathrm{diag}(1, e_E) \in \mathrm{GL}(2,\mathbb{Z}/E\mathbb{Z})$, the CRT isomorphism $\SL(2,\mathbb{Z}/d\mathbb{Z}) \xrightarrow{\sim} \SL(2,\mathbb{Z}/D\mathbb{Z}) \times \SL(2,\mathbb{Z}/E\mathbb{Z})$ given by $F \mapsto (F_D, F_E) = (S_D (F \bmod D) S_D^{-1},\; S_E (F \bmod E) S_E^{-1})$ satisfies
+\[
+\Phi V_F^{(d)} \Phi^\dagger = \eta(F)\, V_{F_D}^{(D)} \otimes V_{F_E}^{(E)}
+\]
+for a global scalar phase $\eta(F) \in \mathrm{U}(1)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $e_D E + e_E D \equiv 1 \pmod{DE}$, we have $a/d \equiv a e_D/D + a e_E/E \pmod 1$, giving $\omega_d^a = \omega_D^{a e_D}\omega_E^{a e_E}$ and similarly for $\tau_d = \omega_d^{(d+1)/2}$ (as $D,E$ are odd). Direct action on $|x\rangle \mapsto |x \bmod D\rangle \otimes |x \bmod E\rangle$ confirms $\Phi X_d^{u_1} \Phi^\dagger = X_D^{u_1} \otimes X_E^{u_1}$ and $\Phi Z_d^{u_2}\Phi^\dagger = Z_D^{e_D u_2}\otimes Z_E^{e_E u_2}$, establishing~(1). For~(2), conjugating $\Phi D_{\mathbf{u}}^{(d)}\Phi^\dagger$ by $V_{F_D}^{(D)}\otimes V_{F_E}^{(E)}$ sends $(u_1, e_D u_2)$ to $F_D(u_1, e_D u_2) = S_D (F\mathbf{u} \bmod D)$ and $(u_1, e_E u_2)$ to $S_E (F\mathbf{u} \bmod E)$, matching $\Phi D_{F\mathbf{u}}^{(d)}\Phi^\dagger$. By irreducibility of the WH group on $\mathbb{C}^D \otimes \mathbb{C}^E$, Schur's lemma forces $\Phi V_F^{(d)}\Phi^\dagger$ and $V_{F_D}^{(D)}\otimes V_{F_E}^{(E)}$ to agree up to a scalar phase $\eta(F) \in \mathrm{U}(1)$.
+\end{proof}
+
+\begin{lemma}[Partial-Trace Purity and Support Dimension Floor]\label{lem:purity}
+Let $|\psi\rangle \in \mathbb{C}^d \cong \mathbb{C}^D \otimes \mathbb{C}^E$ be a WH SIC fiducial vector for odd $d = DE$ with $\gcd(D,E)=1$, and let $\rho_D = \Tr_E(|\psi\rangle\langle\psi|)$. Then
+\begin{equation}\label{eq:purity}
+\Tr(\rho_D^2) = \frac{D + E}{d + 1}.
+\end{equation}
+Consequently, if $W \subseteq \mathbb{C}^D$ is any subspace containing $\supp(\rho_D)$, then
+\begin{equation}\label{eq:dim-floor}
+\dim W \ge \frac{d + 1}{D + E} = \frac{D(d+1)}{D^2 + d}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $\{D_{\mathbf{v}}^{(D)}\}_{\mathbf{v}\in(\mathbb{Z}/D\mathbb{Z})^2}$ is an orthogonal basis of $\End(\mathbb{C}^D)$ with $\Tr((D_{\mathbf{v}}^{(D)})^\dagger D_{\mathbf{w}}^{(D)}) = D\delta_{\mathbf{v},\mathbf{w}}$, expanding $\rho_D = \frac{1}{D}\sum_{\mathbf{v}} \Tr(\rho_D (D_{\mathbf{v}}^{(D)})^\dagger) D_{\mathbf{v}}^{(D)}$ yields
+\[
+\Tr(\rho_D^2) = \frac{1}{D}\sum_{\mathbf{v}\in(\mathbb{Z}/D\mathbb{Z})^2} |\langle\psi| D_{\mathbf{v}}^{(D)} \otimes I_E |\psi\rangle|^2.
+\]
+By Lemma~\ref{lem:crt}(1), as $\mathbf{v}$ ranges over $(\mathbb{Z}/D\mathbb{Z})^2$, the operators $D_{\mathbf{v}}^{(D)}\otimes I_E$ correspond bijectively to the $D^2$ displacements $D_{\mathbf{u}}^{(d)}$ with $\mathbf{u} \equiv \mathbf{0} \pmod E$. Applying~\eqref{eq:sic-overlap} to the $D^2 - 1$ non-zero displacements gives
+\[
+\Tr(\rho_D^2) = \frac{1}{D}\left(1 + \frac{D^2 - 1}{d+1}\right) = \frac{D^2 + d}{D(d+1)} = \frac{D + E}{d + 1}.
+\]
+Finally, since $\rho_D$ is positive semidefinite with $\Tr(\rho_D)=1$ and $\supp(\rho_D)\subseteq W$, Cauchy--Schwarz on the eigenvalues of $\rho_D$ gives $\Tr(\rho_D^2) \ge (\dim W)^{-1}$, yielding~\eqref{eq:dim-floor}.
+\end{proof}
+
+\section{Unified Metaplectic Eigenspace Ceilings}
+
+To rule out elements of order $2$, order $4$, and odd prime order $\ell \ge 3$ in the CRT kernels simultaneously, we derive self-contained exact eigenspace dimension ceilings from the metaplectic trace identity.
+
+\begin{lemma}[Metaplectic Character Identity]\label{lem:char-id}
+Let $D \ge 3$ be odd and $g \in \SL(2,\mathbb{Z}/D\mathbb{Z})$. If $\det(g - I_2) \in (\mathbb{Z}/D\mathbb{Z})^\times$, then $|\Tr(V_g^{(D)})| = 1$.
+\end{lemma}
+
+\begin{proof}
+In the standard basis of $\mathbb{C}^D$, the displacement operators satisfy the completeness relation $\sum_{\mathbf{u}\in(\mathbb{Z}/D\mathbb{Z})^2} (D_{\mathbf{u}}^{(D)})_{ab} (D_{\mathbf{u}}^{(D)\dagger})_{kj} = D\delta_{aj}\delta_{bk}$. Contracting with $(V_g^{(D)})_{ja}(V_g^{(D)\dagger})_{bk}$ yields
+\[
+\sum_{\mathbf{u}\in(\mathbb{Z}/D\mathbb{Z})^2} \Tr\!\left(V_g^{(D)} D_{\mathbf{u}}^{(D)} (V_g^{(D)})^\dagger (D_{\mathbf{u}}^{(D)})^\dagger\right) = D |\Tr(V_g^{(D)})|^2.
+\]
+On the other hand, $V_g^{(D)} D_{\mathbf{u}}^{(D)} (V_g^{(D)})^\dagger = D_{g\mathbf{u}}^{(D)}$, and $\Tr(D_{g\mathbf{u}}^{(D)} (D_{\mathbf{u}}^{(D)})^\dagger) = 0$ unless $(g - I_2)\mathbf{u} = \mathbf{0}$, in which case the trace equals $D$. Since $\det(g - I_2)$ is a unit modulo $D$, the unique solution is $\mathbf{u} = \mathbf{0}$, so the sum equals $D$ and $|\Tr(V_g^{(D)})|^2 = 1$.
+\end{proof}
+
+\begin{proposition}[Unified Eigenspace Ceilings and Support Obstructions]\label{prop:obstructions}
+Let $d = D_1 E_1$ be odd with $1 < D_1 < d$ and $\gcd(D_1, E_1)=1$, and let $|\psi\rangle \in \mathbb{C}^d \cong \mathbb{C}^{D_1}\otimes \mathbb{C}^{E_1}$ be a WH SIC fiducial vector stabilized (up to phase) by $V_g^{(D_1)} \otimes I_{E_1}$ for some $g \in \SL(2,\mathbb{Z}/D_1\mathbb{Z})$.
+\begin{enumerate}
+\item \textbf{Parity ($g = -I_2$):} The maximum eigenspace dimension of $V_{-I_2}^{(D_1)}$ is $(D_1+1)/2$, forcing
+\begin{equation}\label{eq:obs-2}
+D_1(D_1 + 2) \ge d.
+\end{equation}
+\item \textbf{Order-$4$ ($g^2 = -I_2$):} The maximum eigenspace dimension of $V_g^{(D_1)}$ is $\lfloor (D_1 + 3)/4\rfloor$, forcing
+\begin{equation}\label{eq:obs-4}
+\left\lfloor\frac{D_1 + 3}{4}\right\rfloor (D_1 + E_1) \ge d + 1.
+\end{equation}
+\item \textbf{Odd prime order $\ell \ge 3$ ($\gcd(\ell, D_1) = 1$, acting non-trivially modulo every prime dividing $D_1$):} The maximum eigenspace dimension of $V_g^{(D_1)}$ is at most $\lfloor (D_1 + \ell - 1)/\ell\rfloor$, forcing
+\begin{equation}\label{eq:obs-ell}
+D_1(D_1 + \ell) \ge (\ell - 1)d.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Since $(V_g^{(D_1)} \otimes I_{E_1})|\psi\rangle = \lambda|\psi\rangle$, the reduced state $\rho_{D_1} = \Tr_{E_1}(|\psi\rangle\langle\psi|)$ satisfies $V_g^{(D_1)}\rho_{D_1} = \lambda\rho_{D_1}$, so $\supp(\rho_{D_1})$ lies inside the $\lambda$-eigenspace $W_\lambda$ of $V_g^{(D_1)}$. By Lemma~\ref{lem:purity}, $\dim W_\lambda \ge D_1(d+1)/(D_1^2 + d)$.
+
+\medskip\noindent
+\textbf{(1)} For $g = -I_2$, $V_{-I_2}^{(D_1)}|x\rangle = |-x\rangle$ has trace $1$ and eigenvalues $\pm 1$ with multiplicities $(D_1+1)/2$ and $(D_1-1)/2$. Hence $(D_1+1)/2 \ge D_1(d+1)/(D_1^2+d)$. Cross-multiplying gives
+\[
+(D_1+1)(D_1^2+d) - 2D_1(d+1) = (D_1 - 1)\bigl(D_1(D_1+2) - d\bigr) \ge 0.
+\]
+Dividing by $D_1 - 1 > 0$ yields~\eqref{eq:obs-2}.
+
+\medskip\noindent
+\textbf{(2)} For $g^2 = -I_2$, Cayley--Hamilton on each prime-power factor of $D_1$ gives $\Tr(g) \equiv 0 \pmod{D_1}$, so $\det(g - I_2) \equiv 2 \pmod{D_1}$ is a unit (as $D_1$ is odd). Rescaling $V_g^{(D_1)}$ by a phase so that $(V_g^{(D_1)})^2 = V_{-I_2}^{(D_1)}$, its eigenvalues lie in $\{1,-1,i,-i\}$ with multiplicities $m_1, m_{-1}, m_i, m_{-i}$ satisfying $m_1 + m_{-1} + m_i + m_{-i} = D_1$ and $(m_1 + m_{-1}) - (m_i + m_{-i}) = \Tr(V_{-I_2}^{(D_1)}) = 1$, hence $m_1 + m_{-1} = (D_1+1)/2$ and $m_i + m_{-i} = (D_1-1)/2$. By Lemma~\ref{lem:char-id}, $|(m_1 - m_{-1}) + i(m_i - m_{-i})| = |\Tr(V_g^{(D_1)})| = 1$, so one of $|m_1-m_{-1}|, |m_i-m_{-i}|$ is $1$ and the other is $0$. Checking $D_1 \equiv 1,3 \pmod 4$ gives $\max\{m_1,m_{-1},m_i,m_{-i}\} = \lfloor(D_1+3)/4\rfloor$. Substituting into~\eqref{eq:dim-floor} gives~\eqref{eq:obs-4}.
+
+\medskip\noindent
+\textbf{(3)} Suppose $g$ has odd prime order $\ell$ with $\gcd(\ell,D_1)=1$ and projects non-trivially modulo every prime $p \mid D_1$. For any $1 \le k \le \ell - 1$ and any $p \mid D_1$, $g^k \bmod p$ has order $\ell$ in $\SL(2,\mathbb{F}_p)$; if $1$ were an eigenvalue of $g^k \bmod p$, then $\det(g^k)=1$ would force both eigenvalues to be $1$, making $g^k \bmod p$ unipotent of order dividing $p$, contradicting $\gcd(\ell,p)=1$. Hence $\det(g^k - I_2) \in (\mathbb{Z}/D_1\mathbb{Z})^\times$ for all $1 \le k \le \ell - 1$, so $|\Tr((V_g^{(D_1)})^k)| = 1$ by Lemma~\ref{lem:char-id}. Rescaling $V_g^{(D_1)}$ to have order $\ell$ with eigenvalue multiplicities $m_0,\dots,m_{\ell-1}$, discrete Parseval gives
+\[
+\sum_{j=0}^{\ell-1} m_j^2 = \frac{1}{\ell}\sum_{k=0}^{\ell-1} |\Tr((V_g^{(D_1)})^k)|^2 = \frac{D_1^2 + \ell - 1}{\ell}.
+\]
+Setting $M = \max_j m_j$, Cauchy--Schwarz on the remaining $\ell - 1$ multiplicities yields
+\[
+M^2 + \frac{(D_1 - M)^2}{\ell - 1} \le \frac{D_1^2 + \ell - 1}{\ell}
+\iff (\ell M - D_1)^2 \le (\ell - 1)^2
+\implies M \le \left\lfloor\frac{D_1 + \ell - 1}{\ell}\right\rfloor.
+\]
+Applying~\eqref{eq:dim-floor}, $(D_1+\ell-1)/\ell \ge M \ge D_1(d+1)/(D_1^2+d)$. Cross-multiplying gives
+\[
+(D_1+\ell-1)(D_1^2+d) - \ell D_1(d+1) = (D_1 - 1)\bigl(D_1(D_1+\ell) - (\ell - 1)d\bigr) \ge 0.
+\]
+Dividing by $D_1 - 1 > 0$ establishes~\eqref{eq:obs-ell}.
+\end{proof}
+
+\section{Unconditional Two-Sided Coprime Kernel Collapse for \texorpdfstring{$d = m^2 - 1$}{d = (m-1)(m+1)}}
+
+Let $m \ge 8$ be even, $A = m - 1 = \prod_{i=1}^{r_A} p_i^{e_i}$, $B = m + 1 = \prod_{j=1}^{r_B} q_j^{f_j}$, and $d = m^2 - 1 = AB$. Because $m$ is even, $A$ and $B$ are coprime odd integers. Let $\pi_A : \SL(2,\mathbb{Z}/d\mathbb{Z}) \to \SL(2,\mathbb{Z}/A\mathbb{Z})$ and $\pi_B : \SL(2,\mathbb{Z}/d\mathbb{Z}) \to \SL(2,\mathbb{Z}/B\mathbb{Z})$ denote the CRT projections (after the diagonal scaling of Lemma~\ref{lem:crt}), and define the central partial parities
+\[
+P_{A,B} = (-I_2^{(A)},\; I_2^{(B)}), \qquad P_{B,A} = (I_2^{(A)},\; -I_2^{(B)}), \qquad V_4^{(A,B)} = \langle P_{A,B}, P_{B,A}\rangle \cong C_2 \times C_2.
+\]
+
+\begin{theorem}[Unconditional Two-Sided Coprime Kernel Collapse]\label{thm:kernel-collapse}
+Let $d = m^2 - 1 = AB$ with $m \ge 8$ even, $A = m-1 = \prod_{i=1}^{r_A} p_i^{e_i}$, and $B = m+1 = \prod_{j=1}^{r_B} q_j^{f_j}$. Let $H \le \SL(2,\mathbb{Z}/d\mathbb{Z})$ be any coprime WH SIC stabilizer ($\gcd(|H|,d)=1$), and set $K_B = \ker(\pi_B)\cap H$ and $K_A = \ker(\pi_A)\cap H$. Then:
+\begin{enumerate}
+\item $K_B \le \langle P_{A,B}\rangle \cong C_2$ and $K_A \le \langle P_{B,A}\rangle \cong C_2$.
+\item The order of $H$ satisfies the unconditional divisibility
+\begin{equation}\label{eq:universal-order}
+|H| \;\Big|\; 2\gcd\!\left(\prod_{i=1}^{r_A} (p_i^2 - 1),\; \prod_{j=1}^{r_B} (q_j^2 - 1)\right),
+\end{equation}
+and moreover $|H| \mid \gcd\bigl(\prod_{i=1}^{r_A}(p_i^2-1),\,\prod_{j=1}^{r_B}(q_j^2-1)\bigr)$ whenever $K_A = K_B = \{I_d\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:centering}, replace $|\psi\rangle$ by its centered fiducial stabilized by $\{V_F^{(d)} : F \in H\}$. Let $E \in \{A, B\}$ and $D = d/E \in \{B, A\}$, and consider any element $h \in K_E = \ker(\pi_E)\cap H$. By Lemma~\ref{lem:crt}(2), $V_h^{(d)}$ acts as $V_{\pi_D(h)}^{(D)} \otimes I_E$ up to phase.
+
+\medskip\noindent
+\emph{Step 1: No element of odd prime order $\ell \ge 3$ lies in $K_E$.}
+Suppose $h \in K_E$ has odd prime order $\ell \ge 3$ (with $\gcd(\ell,d)=1$). Let $D_1 \mid D$ ($1 < D_1 \le D$) be the product of all prime-power factors of $D$ on which $\pi_D(h)$ acts non-trivially. Since $\gcd(\ell, D_1)=1$, the kernel of $\SL(2,\mathbb{Z}/p^e\mathbb{Z}) \to \SL(2,\mathbb{F}_p)$ is a $p$-group, so $\pi_D(h)$ acts non-trivially modulo every prime dividing $D_1$. By Proposition~\ref{prop:obstructions}(3), $D_1(D_1+\ell) \ge (\ell-1)d$. However, $D_1 \le D \le B = m+1$, and for every $\ell \ge 3$ and even $m \ge 8$,
+\begin{align}
+(\ell - 1)d - D_1(D_1 + \ell) &\ge (\ell - 1)d - B(B + \ell) \nonumber\\
+&= (\ell - 3)(d - B) + \bigl(2d - B(B + 3)\bigr) \nonumber\\
+&= (\ell - 3)(m - 2)(m + 1) + (m - 6)(m + 1) > 0, \label{eq:ell-identity}
+\end{align}
+a contradiction. Thus $K_E$ is a $2$-group.
+
+\medskip\noindent
+\emph{Step 2: Unique possible involution in $K_E$.}
+Suppose $h \in K_E$ has order $2$. In $\SL(2,\mathbb{Z}/p^e\mathbb{Z})$ ($p$ odd), $-I_2$ is the unique involution. Hence $\pi_D(h)$ acts as $-I_2$ on some unitary divisor $D_1 \mid D$ ($1 < D_1 \le D$) and as $+I_2$ on $D/D_1$. If $D_1 < D$ is a \emph{proper} unitary divisor of $D$, then $D$ is odd composite and $D_1 \le D/3 \le (m+1)/3$, giving
+\[
+d - D_1(D_1 + 2) \ge (m^2 - 1) - \frac{(m+1)(m+7)}{9} = \frac{8(m - 2)(m + 1)}{9} > 0,
+\]
+contradicting Proposition~\ref{prop:obstructions}(1). Hence $D_1 = D$, so $h = P_{D,E}$ is the unique possible involution in $K_E$.
+
+\medskip\noindent
+\emph{Step 3: No element of order $4$ lies in $K_E$.}
+Suppose $h \in K_E$ has order $4$. Then $h^2 \in K_E$ has order $2$, so by Step~2 we must have $h^2 = P_{D,E}$, i.e., $\pi_D(h)^2 = -I_2^{(D)}$. By Proposition~\ref{prop:obstructions}(2), $\lfloor(D+3)/4\rfloor(A+B) \ge d+1$. Since $D \le B = m+1$, $A+B = 2m$, and $d+1 = m^2$, this requires
+\[
+\frac{m+4}{4} \ge \left\lfloor\frac{m+4}{4}\right\rfloor \ge \frac{m^2}{2m} = \frac{m}{2} \implies m \le 4,
+\]
+contradicting $m \ge 8$. Combining Steps~1--3, the $2$-group $K_E$ has no element of order $4$ and at most one involution $P_{D,E}$, forcing $K_E \le \langle P_{D,E}\rangle \cong C_2$.
+
+\medskip\noindent
+\emph{Step 4: Universal order divisibility.}
+Since the reduction $\SL(2,\mathbb{Z}/p_i^{e_i}\mathbb{Z}) \to \SL(2,\mathbb{F}_{p_i})$ has a $p_i$-group kernel and $\gcd(|H|,d)=1$, the image $\pi_A(H)$ embeds faithfully into $\prod_{i=1}^{r_A} \SL(2,\mathbb{F}_{p_i})$ with order coprime to $\prod_i p_i$, whence $|\pi_A(H)| \mid \prod_{i=1}^{r_A} (p_i^2 - 1)$. Symmetrically, $|\pi_B(H)| \mid \prod_{j=1}^{r_B} (q_j^2 - 1)$. Since $|H| = |K_A|\cdot|\pi_A(H)| = |K_B|\cdot|\pi_B(H)|$ with $|K_A|,|K_B| \in \{1,2\}$, we obtain $|H| \mid 2\prod_i(p_i^2-1)$ and $|H| \mid 2\prod_j(q_j^2-1)$, yielding~\eqref{eq:universal-order} (and dropping the factor $2$ when $|K_A|=|K_B|=1$).
+\end{proof}
+
+\begin{remark}[Exact Boundary Equality at $m = 6$, $d = 35$]\label{rem:m6}
+Identity~\eqref{eq:ell-identity} shows that $2d - B(B+3) = (m-6)(m+1)$ vanishes identically at $m=6$, where $d=35=5\cdot 7$, $B=7$, and $7(7+3) = 70 = 2d$. Thus $m=6$ ($d=35$) is the exact arithmetic threshold for the $\ell=3$ Parseval support obstruction on the $B$-factor, while $m=4$ ($d=15=3\cdot 5$) violates both the order-$4$ and odd-prime bounds. Every even $m \ge 8$ lies strictly inside the unconditional collapse regime.
+\end{remark}
+
+\section{Unconditional Dickson Trichotomy for Two-Prime-Power \texorpdfstring{$d = p^e q^f = m^2 - 1$}{d = (m-1)(m+1)}}
+
+When $A = m - 1 = p^e$ and $B = m + 1 = q^f$ are prime powers (for instance, twin prime products $d = pq$ or prime-power neighbors such as $d = 63 = 7\cdot 3^2$, $99 = 3^2\cdot 11$, $575 = 23\cdot 5^2$, $2303 = 47\cdot 7^2$), Theorem~\ref{thm:kernel-collapse} upgrades directly to a necessary structural trichotomy via Dickson's theorem on finite subgroups of $\SL(2,\mathbb{F}_r)$ and $\PSL(2,\mathbb{F}_r)$~\cite{Dickson1901,Suzuki1982}.
+
+\begin{theorem}[Unconditional Dickson Trichotomy]\label{thm:dickson-trichotomy}
+Let $d = m^2 - 1 = p^e q^f$ with $m \ge 8$ even, $A = m-1 = p^e$, and $B = m+1 = q^f$ ($p,q$ distinct odd primes). Every coprime WH SIC stabilizer $H \le \SL(2,\mathbb{Z}/d\mathbb{Z})$ ($\gcd(|H|,pq)=1$) falls into exactly one of the following three mutually exclusive branches:
+\begin{enumerate}
+\item[\textbf{(a)}] \textbf{Simultaneous $\SL_2$-Dickson ($K_A = K_B = \{I_d\}$):} The group $H$ embeds faithfully into both $\SL(2,\mathbb{F}_p)$ and $\SL(2,\mathbb{F}_q)$, so
+\[
+H \in \{C_n,\; \Dic_n,\; 2T,\; 2O,\; 2I\}
+\]
+with $|H| \mid \gcd(p^2-1,q^2-1)$. Specifically, $C_n$ requires $n \mid (p\pm 1)$ and $n \mid (q\pm 1)$; $\Dic_n$ (order $4n$, $n\ge 2$) requires $2n \mid (p\pm 1)$ and $2n \mid (q\pm 1)$; $2T$ (order $24$) requires $p,q \ge 5$; $2O$ (order $48$) requires $p,q \equiv \pm 1 \pmod 8$; and $2I$ (order $120$) requires $p,q \equiv \pm 1 \pmod 5$.
+\item[\textbf{(b)}] \textbf{One-Sided Partial-Parity Cyclic ($\{|K_A|,|K_B|\} = \{1,2\}$):} The stabilizer $H$ is unconditionally cyclic, $H \cong C_n$ with $n$ even. If $|K_B|=2$ and $|K_A|=1$, then $n \mid (p\pm 1)$ and $(n/2) \mid (q\pm 1)$; symmetrically, if $|K_A|=2$ and $|K_B|=1$, then $n \mid (q\pm 1)$ and $(n/2) \mid (p\pm 1)$.
+\item[\textbf{(c)}] \textbf{$V_4$-Extension $\PSL_2$-Dickson ($|K_A|=|K_B|=2$):} The central subgroup $V_4^{(A,B)} = K_A \times K_B$ lies in $Z(H)$, and the quotient $H/V_4^{(A,B)}$ embeds faithfully into both $\PSL(2,\mathbb{F}_p)$ and $\PSL(2,\mathbb{F}_q)$ with order coprime to $pq$, giving
+\[
+H / V_4^{(A,B)} \in \{C_n,\; D_{2n},\; A_4,\; S_4,\; A_5\}, \qquad |H| \;\Big|\; 2\gcd(p^2-1,q^2-1).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:kernel-collapse}(1), both $|K_A|$ and $|K_B|$ lie in $\{1,2\}$. Because $\gcd(|H|,pq)=1$, the reductions $\SL(2,\mathbb{Z}/p^e\mathbb{Z}) \to \SL(2,\mathbb{F}_p)$ and $\SL(2,\mathbb{Z}/q^f\mathbb{Z}) \to \SL(2,\mathbb{F}_q)$ are injective on $\pi_A(H)$ and $\pi_B(H)$, respectively.
+
+\medskip\noindent
+\textbf{Branch (a):} When $K_A = K_B = \{I_d\}$, both $\pi_A$ and $\pi_B$ are injective on $H$, embedding $H$ into $\SL(2,\mathbb{F}_p)$ and $\SL(2,\mathbb{F}_q)$ with order coprime to $pq$. Dickson's classification of $r'$-subgroups of $\SL(2,\mathbb{F}_r)$~\cite{Dickson1901,Suzuki1982} gives $H \in \{C_n,\Dic_n,2T,2O,2I\}$ together with the stated congruence and divisibility conditions simultaneously for $r=p$ and $r=q$.
+
+\medskip\noindent
+\textbf{Branch (b):} Without loss of generality, suppose $K_B = \langle P_{A,B}\rangle \cong C_2$ and $K_A = \{I_d\}$ (the symmetric case swaps $p$ and $q$). Since $\pi_A : H \hookrightarrow \SL(2,\mathbb{F}_p)$ is injective, $H$ is a $p'$-subgroup of $\SL(2,\mathbb{F}_p)$, so $H \in \{C_n, \Dic_n (n\ge 2), 2T, 2O, 2I\}$, and $P_{A,B}$ must be the unique involution of $H$ (mapping to $-I_2 \in \SL(2,\mathbb{F}_p)$). Simultaneously, $\pi_B$ induces an embedding
+\[
+H / \langle P_{A,B}\rangle \cong \pi_B(H) \hookrightarrow \SL(2,\mathbb{F}_q).
+\]
+However, for every non-abelian Dickson group, the central quotient $H/\langle P_{A,B}\rangle$ contains at least three involutions: $\Dic_n/\langle -I_2\rangle \cong D_{2n}$ has $3$ involutions for $n=2$ ($D_4 \cong V_4$) and at least $n \ge 3$ reflections for $n \ge 3$; $2T/\langle -I_2\rangle \cong A_4$ has $3$ involutions; $2O/\langle -I_2\rangle \cong S_4$ has $9$ involutions; and $2I/\langle -I_2\rangle \cong A_5$ has $15$ involutions. Since $\SL(2,\mathbb{F}_q)$ has only a single involution ($-I_2$), no group with $\ge 3$ involutions embeds into $\SL(2,\mathbb{F}_q)$. Hence $H$ cannot be non-abelian, forcing $H \cong C_n$ with $n$ even, $n \mid (p\pm 1)$ (from $C_n \hookrightarrow \SL(2,\mathbb{F}_p)$), and $(n/2) \mid (q\pm 1)$ (from $C_{n/2} \hookrightarrow \SL(2,\mathbb{F}_q)$).
+
+\medskip\noindent
+\textbf{Branch (c):} When $|K_A|=|K_B|=2$, $K_A = \langle P_{B,A}\rangle$ and $K_B = \langle P_{A,B}\rangle$ are distinct central subgroups of order $2$, generating $V_4^{(A,B)} = K_A \times K_B \le Z(H)$. Under $\pi_A : H \to \SL(2,\mathbb{F}_p)$, the image of $V_4^{(A,B)}$ is $\langle -I_2\rangle = Z(\SL(2,\mathbb{F}_p))$, and $\pi_A^{-1}(\langle -I_2\rangle) = K_A K_B = V_4^{(A,B)}$. Thus $\pi_A$ induces an injection $H/V_4^{(A,B)} \hookrightarrow \PSL(2,\mathbb{F}_p)$, and symmetrically $\pi_B$ induces $H/V_4^{(A,B)} \hookrightarrow \PSL(2,\mathbb{F}_q)$. Dickson's classification of $r'$-subgroups of $\PSL(2,\mathbb{F}_r)$ yields $H/V_4^{(A,B)} \in \{C_n, D_{2n}, A_4, S_4, A_5\}$, and $|H| \mid 2\gcd(p^2-1,q^2-1)$ follows from Theorem~\ref{thm:kernel-collapse}(2).
+\end{proof}
+
+\begin{corollary}[Unconditional Odd-Order Cyclicity]\label{cor:odd-cyclic}
+For any two-prime-power dimension $d = p^e q^f = m^2 - 1$ ($m \ge 8$ even), every odd-order coprime subgroup $H_{\mathrm{odd}} \le H$ is unconditionally cyclic, $H_{\mathrm{odd}} \cong C_n$, with $n$ odd dividing both $p \pm 1$ and $q \pm 1$.
+\end{corollary}
+
+\begin{proof}
+Since $|H_{\mathrm{odd}}|$ is odd, $H_{\mathrm{odd}} \cap K_A = H_{\mathrm{odd}} \cap K_B = \{I_d\}$, so $H_{\mathrm{odd}}$ falls in Branch~(a) of Theorem~\ref{thm:dickson-trichotomy}. Every non-cyclic group in $\{C_n,\Dic_n,2T,2O,2I\}$ has even order, so $H_{\mathrm{odd}} \cong C_n$ with $n$ odd dividing both $p \pm 1$ and $q \pm 1$.
+\end{proof}
+
+\begin{corollary}[Pure $2$-Group Collapse for $3 \mid d$]\label{cor:div3}
+If $d = p^e q^f = m^2 - 1$ ($m \ge 8$ even) is divisible by $3$ (so $p=3$ or $q=3$, e.g.\ $d = 63, 99, 675, 783, 6399, 6723$), then $\gcd(p^2-1, q^2-1) = 8$, $H_{\mathrm{odd}} = \{I_d\}$, and every coprime WH SIC stabilizer $H$ is unconditionally a pure $2$-group of order dividing $16$ (and of order at most $8$ in Branches~(a) and~(b)).
+\end{corollary}
+
+\begin{proof}
+Without loss of generality $p=3$, so $p^2 - 1 = 8$. Since $q \ge 5$ is odd, $8 \mid (q^2 - 1)$, hence $\gcd(p^2-1,q^2-1) = 8$. Theorem~\ref{thm:kernel-collapse}(2) gives $|H| \mid 16$, so $H$ is a $2$-group with $H_{\mathrm{odd}}=\{I_d\}$. In Branch~(a), $|H| \mid 8$; in Branch~(b), $H \cong C_n$ with either $n \mid (3\pm 1)$ (so $n \le 4$) or $n/2 \mid (3\pm 1)$ (so $n \le 8$).
+\end{proof}
+
+\begin{corollary}[Central Direct-Product Splitting Under Sylow-$2$ $V_4$-Rigidity]\label{cor:v4-split}
+In Branch~(c) of Theorem~\ref{thm:dickson-trichotomy}, if $V_4^{(A,B)}$ is a Sylow-$2$ subgroup of $H$, then $H$ splits uniquely as a central direct product
+\[
+H \cong V_4^{(A,B)} \times C_n,
+\]
+where $n$ is odd and divides both $p \pm 1$ and $q \pm 1$. In particular, when $3 \mid d$, $n = 1$ and $H = V_4^{(A,B)}$ has order $4$.
+\end{corollary}
+
+\begin{proof}
+If $V_4^{(A,B)}$ is a Sylow-$2$ subgroup of $H$, then $Q = H/V_4^{(A,B)}$ has odd order. Among the $\PSL_2$-Dickson groups $\{C_n, D_{2n}, A_4, S_4, A_5\}$, only $C_n$ ($n$ odd) has odd order, so $Q \cong C_n$ with $n \mid (p\pm 1)$ and $n \mid (q\pm 1)$. Because $V_4^{(A,B)} \le Z(H)$ and $\gcd(4,n)=1$, the Schur--Zassenhaus theorem implies that $H$ contains a subgroup $K \cong C_n$ with $H = V_4^{(A,B)} \cdot K$ and $V_4^{(A,B)}\cap K = \{I_d\}$; since $V_4^{(A,B)}$ is central, $H \cong V_4^{(A,B)} \times C_n$. When $3 \mid d$, Corollary~\ref{cor:div3} forces $n = 1$.
+\end{proof}
+
+\begin{remark}[Complete Odd Two-Prime-Power Landscape]
+Together with the non-square-discriminant Dickson classification ($d \neq m^2-1$, where every unitary $E > \sqrt{d}$ has trivial kernel), Theorems~\ref{thm:kernel-collapse} and~\ref{thm:dickson-trichotomy} establish an unconditional full-coprime Dickson classification across \emph{every} odd two-prime-power dimension $d = p^e q^f \ge 21$ except the single boundary dimension $d = 35 = 5\cdot 7$ ($m=6$, Remark~\ref{rem:m6}); $d = 15 = 3\cdot 5$ ($m=4$) is the only smaller odd composite dimension.
+\end{remark}
+
+\section{Exact Integer Computational Verification}
+
+The script \texttt{verify\_round266.py} performs five exact integer verification checks using strictly arbitrary-precision Python integers (zero floating-point operations, zero complex arithmetic, and zero external numerical libraries, confirmed by an internal AST self-audit):
+\begin{enumerate}
+\item \textbf{Universal Square-Discriminant Kernels ($m \in [8,200]$ even):} Verifies all $97$ square-discriminant dimensions ($23$ two-prime-power and $74$ multi-factor) with $0$ exceptions for proper unitary divisor exclusion $D_1(D_1+2)<d$, order-$4$ exclusion $(d+1) > \lfloor(D+3)/4\rfloor(A+B)$, and odd-prime exclusion $B(B+3)<2d$, plus exact boundary equality $7(7+3)=70=2\cdot 35$ at $m=6$. Table~\ref{tab:multi} reports representative multi-factor collapse ratios relative to the full coprime symplectic order $\prod_{p_i \mid A}(p_i^2-1)\prod_{q_j \mid B}(q_j^2-1)$.
+\item \textbf{Two-Prime-Power Dickson Trichotomy ($23$ dimensions, $m \in [8,200]$):} Computes the exact maximal orders across Branches~(a),~(b), $H_{\mathrm{odd}}$, and $V_4\times C_n$ (Table~\ref{tab:two-pp}), confirming pure $2$-group collapse ($\gcd=8$, $|H|\mid 16$, $H_{\mathrm{odd}}=1$, $V_4\times C_n \le 4$) for all $6$ dimensions divisible by $3$: $d \in \{63, 99, 675, 783, 6399, 6723\}$.
+\item \textbf{Direct $\SL(2,\mathbb{F}_q)$ Element Enumeration:} Enumerates all elements of $\SL(2,\mathbb{F}_q)$ for $q \in \{3,5,7,11\}$ (orders $24, 120, 336, 1320$), verifying that every odd $q'$-element order ($\{1\}$, $\{1,3\}$, $\{1,3\}$, $\{1,3,5\}$) divides $q-1$ or $q+1$.
+\item \textbf{Central Direct-Product Splitting:} Directly verifies the Sylow-$2$ and Hall-$2'$ decomposition of $V_4\times C_n$ at $d=143$ ($n\in\{1,3\}$) and $d=323$ ($n\in\{1,3,9\}$).
+\item \textbf{AST Self-Audit:} Parses \texttt{verify\_round266.py} and confirms zero forbidden imports and zero floating-point/complex literals or calls.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Multi-factor square-discriminant dimensions $d = m^2 - 1 = AB$ ($m \ge 8$ even): unconditional coprime order bound $|H| \mid 2\gcd(\prod(p_i^2-1),\prod(q_j^2-1))$ versus full coprime $|\SL_2|$.}
+\label{tab:multi}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$d$ & $m$ & $A \cdot B$ & $\gcd$ & Unc.\ $|H| \mid$ & Coprime $|\SL_2|$ & Collapse Factor \\
+\midrule
+$195$   & $14$ & $13 \cdot 15$ & $24$  & $48$  & $32{,}256$     & $\ge 672\times$ \\
+$255$   & $16$ & $15 \cdot 17$ & $96$  & $192$ & $55{,}296$     & $\ge 288\times$ \\
+$399$   & $20$ & $19 \cdot 21$ & $24$  & $48$  & $138{,}240$    & $\ge 2{,}880\times$ \\
+$483$   & $22$ & $21 \cdot 23$ & $48$  & $96$  & $202{,}752$    & $\ge 2{,}112\times$ \\
+$1{,}155$ & $34$ & $33 \cdot 35$ & $192$ & $384$ & $1{,}105{,}920$ & $\ge 2{,}880\times$ \\
+$1{,}295$ & $36$ & $35 \cdot 37$ & $72$  & $144$ & $1{,}575{,}936$ & $\ge 10{,}944\times$ \\
+$1{,}443$ & $38$ & $37 \cdot 39$ & $24$  & $48$  & $1{,}838{,}592$ & $\ge 38{,}304\times$ \\
+$1{,}935$ & $44$ & $43 \cdot 45$ & $24$  & $48$  & $354{,}816$    & $\ge 7{,}392\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Two-prime-power square-discriminant dimensions $d = p^e q^f = m^2 - 1$: unconditional order caps across Branches~(a),~(b), odd-order $H_{\mathrm{odd}}$, and Sylow-$2$ rigid Branch~(c) ($V_4 \times C_n$).}
+\label{tab:two-pp}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+$d$ & $A \cdot B$ & $(p,q)$ & $\gcd$ & Unc.\ $|H| \mid$ & $\max$(a) & $\max$(b) & $\max(H_{\mathrm{odd}})$ & $V_4\times C_n \le$ \\
+\midrule
+$63$      & $7 \cdot 9$   & $(7,3)$   & $8$   & $16$  & $8$   & $8$  & $1$  & $4$ \\
+$99$      & $9 \cdot 11$  & $(3,11)$  & $8$   & $16$  & $8$   & $4$  & $1$  & $4$ \\
+$143$     & $11 \cdot 13$ & $(11,13)$ & $24$  & $48$  & $24$  & $12$ & $3$  & $12$ \\
+$323$     & $17 \cdot 19$ & $(17,19)$ & $72$  & $144$ & $36$  & $18$ & $9$  & $36$ \\
+$575$     & $23 \cdot 25$ & $(23,5)$  & $24$  & $48$  & $24$  & $12$ & $3$  & $12$ \\
+$899$     & $29 \cdot 31$ & $(29,31)$ & $120$ & $240$ & $120$ & $30$ & $15$ & $60$ \\
+$1{,}763$ & $41 \cdot 43$ & $(41,43)$ & $168$ & $336$ & $84$  & $42$ & $21$ & $84$ \\
+$2{,}303$ & $47 \cdot 49$ & $(47,7)$  & $48$  & $96$  & $48$  & $16$ & $3$  & $12$ \\
+$3{,}599$ & $59 \cdot 61$ & $(59,61)$ & $120$ & $240$ & $120$ & $60$ & $15$ & $60$ \\
+$5{,}183$ & $71 \cdot 73$ & $(71,73)$ & $144$ & $288$ & $144$ & $72$ & $9$  & $36$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Scope and Prior Work}
+The earlier R234 and R238 supplements in this project constrain scalar and partial-parity involutions; in particular R238 excludes the joint Klein four when $m\equiv0\pmod4$. The present trichotomy gives necessary structural alternatives under the stated coprimality assumption, not existence or attainment of every alternative. Aligned-SIC work (arXiv:1707.09911) and Zhu's prime-dimensional Clifford analysis (arXiv:1003.3591) do not assert this two-sided conditional classification. No claim of global SIC existence or unrestricted cyclicity is made.
+
+\section{Acknowledgments and Formalization Status}
+
+AI assistance was used in mathematical development, proof review, typesetting, and exact integer verification. Finite arithmetic checks are not a substitute for the symbolic proofs. \textbf{Formalization status: Unformalized} (no Lean~4 formalization is claimed or included in this submission).
+
+{\raggedright
+\begin{thebibliography}{9}
+
+\bibitem{Appleby2005}
+D.~M. Appleby, ``Symmetric informationally complete-positive operator valued measures and the extended Clifford group,'' \emph{J. Math. Phys.} \textbf{46} (2005), 052107.
+
+\bibitem{Appleby2017}
+M.~Appleby, S.~Flammia, G.~McConnell, and J.~Yard, ``SICs and algebraic number theory,'' \emph{Found. Phys.} \textbf{47} (2017), 1042--1059.
+
+\bibitem{Dickson1901}
+L.~E. Dickson, \emph{Linear Groups: With an Exposition of the Galois Field Theory}, Teubner, Leipzig, 1901.
+
+\bibitem{ScottGrassl2010}
+A.~J. Scott and M.~Grassl, ``Symmetric informationally complete positive-operator-valued measures: A new computer study,'' \emph{J. Math. Phys.} \textbf{51} (2010), 042203.
+
+\bibitem{Suzuki1982}
+M.~Suzuki, \emph{Group Theory I}, Grundlehren der mathematischen Wissenschaften \textbf{247}, Springer-Verlag, Berlin, 1982.
+
+\bibitem{Zauner1999}
+G.~Zauner, \emph{Quantendesigns: Grundz\"uge einer nichtkommutativen Designtheorie}, Ph.D. thesis, Universit\"at Wien, 1999; English translation in \emph{Int. J. Quantum Inf.} \textbf{9} (2011), 445--507.
+
+\end{thebibliography}
+}
+
+\end{document}
+

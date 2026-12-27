@@ -1,0 +1,54 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{pdfauthor={Ximing Wang}}
+\newtheorem{theorem}{Theorem}
+\title{Exact three-block obstructions to admissible Boolean polynomials at negative degrees three and four}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 27, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For the admissible Boolean-polynomial graph construction of Elphick--Kumar--Pragada--Spier, exact integer branching excludes all three-block invariant polynomials on nine variables at negative-degree bound three, and all three-block invariant polynomials on eleven variables at bound four. Restriction to ones extends these exclusions to arbitrary orders, giving $q\le8$ and $q\le10$ respectively for at most three symmetric blocks. Five additional paired-block symmetry classes on eight and nine variables are excluded. The original graph-exponent problem remains open.
+\end{abstract}
+
+Write $P(x)=\sum_{T\subseteq[q]}c_T\prod_{i\in T}x_i$. We use admissibility in the broad sense $P(\{0,1\}^q)\subseteq\{0,1\}$, $P(\mathbf1)=0$, $c_{[q]}>0$ and $c_T\ge0$ for $|T|>s$. No value is imposed at the zero input. The original source \cite{EKPS}, Section 4, already reports the ratio $32/12=8/3$; no improvement to this lower exponent is claimed.
+
+\begin{theorem}
+If an admissible polynomial is invariant under independent permutations within at most three nonempty coordinate blocks, then $q\le8$ for $s=3$ and $q\le10$ for $s=4$.
+\end{theorem}
+\begin{proof}
+The complete exact finite cases for $(q,s)=(9,3)$ have block sizes
+\[
+(7,1,1),(6,2,1),(5,3,1),(5,2,2),(4,4,1),(4,3,2),(3,3,3).
+\]
+For $(q,s)=(11,4)$ the complete list is
+\[
+\begin{gathered}
+(9,1,1),(8,2,1),(7,3,1),(7,2,2),(6,4,1),(6,3,2),\\
+(5,5,1),(5,4,2),(5,3,3),(4,4,3).
+\end{gathered}
+\]
+The finite certificate construction described below excludes every listed case. Fewer than three blocks can be regarded as a refinement into three blocks, preserving the required invariance. For larger $q$, set variables to one until the respective excluded order is reached. The new full coefficient is a sum of original coefficients containing the retained variables, including $c_{[q]}>0$; all summands are nonnegative since the retained size exceeds $s$. The same argument preserves every nonnegative coefficient above $s$. The restriction is Boolean, vanishes at its all-ones point and is invariant on the remaining blocks. This proves the general bounds.
+\end{proof}
+\begin{theorem}
+The five additional paired-block cases
+\[
+(q,s;k,b,z)=(8,3;4,1,0),(8,3;3,1,2),(8,3;2,2,2),
+(9,3;4,1,1),(9,3;3,1,3)
+\]
+are impossible. Here there are $k$ disjoint size-$b$ blocks, each matched to one of $k$ singleton coordinates; there is one further size-$z$ block if $z>0$. Invariance means independent within-block permutations and simultaneous permutations of the matched pairs (with the further block fixed as a set).
+\end{theorem}
+The proof is the same exact finite test below, with the orbit key given by the sorted multiset of matched block-count/singleton-count pairs and the extra block count.
+
+\section*{Finite proof and independent replay}
+For an orbit-invariant Boolean function $f$, assign one free binary variable to each subset orbit other than the full set, fixed to zero. Orbit keys for independent blocks are the ordered vector of intersection sizes. For paired blocks they are the sorted count pairs specified above. Every coefficient equals the explicit M\"obius sum $c_T=\sum_{U\subseteq T}(-1)^{|T|-|U|}f(U)$. The verifier enumerates actual subsets and submasks rather than accepting supplied orbit coefficient tables. There is one inequality per orbit with degree $>s$; the full-set row has lower bound one and the rest zero.
+
+For a row $\sum a_j x_j\ge b$, complement variables with negative coefficients in that row, giving a nonnegative weighted-literal inequality and an adjusted right side. The upper bound for a partial assignment is the sum of weights of true or unassigned literals. An upper bound below the right side is a contradiction. A free literal with weight larger than the remaining slack must be true, since assigning it false makes the maximum too small. Propagating this deduction until no further forced variables exist and then branching on both values of a free variable gives a complete exact binary decision tree. An unexhausted tree is never an infeasibility assertion. The code uses Number integers for these quantities; every row comes from at most $2^{11}$ signed contributions, and all accumulated row weights and bounds are integers of absolute value at most $2^{12}$, exactly representable. Floating scores select branch ordering only.
+
+Run \texttt{node verify.js}. Across 26 tested cases it produces 90,891 exhaustive branch nodes, 90,917 contradiction leaves and 999,976 forced assignments. The new set is twenty cases relative to the earlier repository audit: five newly covered three-block partitions at $(9,3)$, ten three-block partitions at $(11,4)$, and five paired-block cases. All other tested cases are controls/redundancies, not counted as new. In particular the two paired-block $(8,3)$ cases originally marked LIMIT now close; the five initially unfinished $(11,4)$ triple cases and the two missing partitions are certified. No general unrestricted exclusions, upper inertia exponent or Lean result follows.
+
+\begin{thebibliography}{1}
+\bibitem{EKPS} C. Elphick, H. Kumar, S. Pragada and T. J. Spier, Resolution of a problem of Mohar on non-positive inertia, arXiv:2609.06319v1, Sections 3--4.
+\end{thebibliography}
+\end{document}
+

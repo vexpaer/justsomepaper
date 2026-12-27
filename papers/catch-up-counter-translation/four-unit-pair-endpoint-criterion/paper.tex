@@ -1,0 +1,86 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A Two-Thirds Minimum-Endpoint Criterion for Four Unit Pairs in Catch-Up}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 26, 2026}
+\hypersetup{pdfauthor={Ximing Wang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For four arbitrary disjoint consecutive pairs with lower endpoints $u_1<u_2<u_3<u_4$, we prove that the tied Catch-Up value is zero if $3u_1\ge2u_4+1$. Opening at the largest element guarantees nonloss. This improves the earlier private $4u_1\ge3u_4$ threshold and applies outside the previously proved common-translation regime. We also record exact counterexamples to two attempted extensions. The general Catch-Up conjecture remains open.
+\end{abstract}
+\section{Preliminaries}
+Let $V(B,d)$ denote the optimal final margin of the player starting a turn with remaining board $B$ and deficit $d\ge0$. A turn contains at least one pick and stops as soon as the mover catches up (including equality), or the board is exhausted. This is the game introduced in \cite{original}. We use the exact two-pair tied result and three-pair deficit-one bound \cite{v33}. We also use the paired-response lemma \cite{v31}: for a partition into pairs of positive gaps $g_i$, let $G=\sum g_i$. If $G\le d\le\min B-G+\min_i g_i$, then $V(B,d)\le0$. For a single pair $\{w,w+1\}$, $V(B,1)=0$.
+
+\begin{theorem}
+Let $u_1\ge1$ and $u_{i+1}\ge u_i+2$ for $1\le i<4$. Set $B=\bigcup_{i=1}^4\{u_i,u_i+1\}$. If
+\[
+ 3u_1\ge 2u_4+1,
+\]
+then $V(B,0)=0$, and the opening $u_4+1$ guarantees nonloss.
+\end{theorem}
+The assumption implies $u_1\ge13$ and $2u_1>u_4$. For example $(u_1,u_2,u_3,u_4)=(13,15,17,19)$ lies outside both the private $4u_1\ge3u_4$ condition and the earlier sufficient translation condition $u_1>2(u_3+u_4-u_1-u_2)$ \cite{translation}.
+
+\section{Second-player defense}
+If the opener takes $u_i$, reply $u_i+1$. By \cite{v33}, the opener has nonpositive value at deficit one on the remaining three pairs.
+
+If the opener takes $u_i+1$, choose $j=4$ for $i<4$ and $j=3$ otherwise. Reply with $u_i$ then $u_j+1$. The opener now faces deficit $M=u_j$ on two complete lower pairs $C=\{v_1,v_1+1,v_2,v_2+1\}$ and singleton $M$, where $v_2+2\le M$.
+
+If the next pick is $M$, the defender receives the two complete pairs tied, of value zero. Otherwise the opener must pick two elements. If these are $x\in C$ and $M$, the defender receives deficit $x$ on the remaining three elements. If $x$ is a lower endpoint, taking its upper partner passes deficit one to the opener on the other pair. If $x$ is an upper endpoint, take its lower partner and then the upper endpoint $w+1$ of the other pair; the opener faces exactly $w$ as deficit on the last element $w$. Either gives nonpositive value to the opener.
+
+If the two picks $x,y$ lie in $C$, their sum strictly exceeds $M$ because $x+y\ge2u_1+1>M$, and is less than $2M$. The defender replies $M$, handing back deficit
+\[
+ D=2M-x-y
+\]
+on the two residual elements $a<b$. We have $D\le2u_4-2u_1-1<u_1\le a$; hence the opener takes exactly one of the two elements. Further, $D>b-a$: for the two same-pair choices this follows from $M\ge v_2+2$ and $b-a=1$; for cross-pair choices, write the selected elements as $v_1+\epsilon_1$, $v_2+\epsilon_2$ with $\epsilon_i\in\{0,1\}$. Then
+\[
+ D-(b-a)=2(M-v_2)-2\epsilon_1\ge2.
+\]
+The final margin is at most $(b-a)-D<0$ for the opener. All legal openings have been handled, proving $V(B,0)\le0$.
+
+\section{First-player nonloss}
+Open $u_4+1$. Every remaining singleton is smaller than the deficit and every remaining pair of distinct elements sums to more than the deficit. Thus the opponent must choose two elements $x,y$. If one is $u_4$ and the other is $z$ in a lower pair, the opener faces deficit $z-1$ and responds with the partner of $z$. This hands the opponent deficit two on two complete pairs when $z$ is lower, and deficit zero when $z$ is upper. The paired-response lemma (minimum at least 13) and the two-pair tied theorem imply nonloss.
+
+Otherwise $x,y$ belong to the three lower pairs. The resulting deficit $x+y-u_4-1$ is strictly less than $u_4$, so reply $u_4$. The opponent now faces
+\[
+ D=2u_4+1-x-y
+\]
+on the remaining four elements. If $x,y$ were from the same pair $t$, these elements are two complete pairs and $D=2(u_4-u_t)\ge4$, while $D\le2(u_4-u_1)\le u_1-1$. The paired-response lemma applies.
+
+If $x,y$ were from two different lower pairs, with indices $t_1<t_2$, their residual mates $a<b$ form a pair along with the one complete residual pair. Write $a=u_{t_1}+\alpha$, $b=u_{t_2}+\beta$, with $\alpha,\beta\in\{0,1\}$. Since $x+y+a+b=2(u_{t_1}+u_{t_2})+2$, we have
+\[
+\begin{aligned}
+D-(b-a)&=2(u_4-u_{t_2})+2\alpha-1\ge3,\\
+D+(b-a)&=2(u_4-u_{t_1})+2\beta-1\\
+ &\le2(u_4-u_1)+1\le u_1.
+\end{aligned}
+\]
+Here the gap sum is $1+b-a$, and minimum gap is one. The two inequalities give exactly the paired-response window $1+b-a\le D\le\min S-(b-a)$ on the remaining set $S$. Hence the opponent's value is nonpositive also in this case. This proves first-player nonloss and the theorem. The second identity is the sharper bound absent from the incoming v34 analysis.
+
+\section{Computational controls and limits}
+The supplied independent whole-turn solver uses the exact subset-turn recurrence recalled in \cite{v33}; finite controls supplement the proof and are not used to extrapolate the theorem. It also verifies
+\[
+\begin{array}{c|r|r}
+S&d& V(S,d)\\\hline
+\{5,6,7,8,10\}&10&2\\
+\{1000,1003,1004,1009,1012,1013\}&8&1\\
+\{1000,1001,1004,1009,1012,1013\}&4&1\\
+\{2,3,4,5\}&2&2
+\end{array}
+\]
+The first three are obstructions to attempted top-singleton and low-deficit parity inductions; the fourth shows that the two-pair window at deficit two cannot ignore the minimum. They do not refute the unrestricted four-pair tied conjecture or the general even-number-of-pairs conjecture. The proposed all-even-pair defense has only finite supporting evidence. No Lean proof is claimed. The all-$N$ seventh reply and the original even-total draw conjecture remain open. Cowgill's opening endpoint work \cite{cowgill}, Cairn C-154 (long-translation draws), and the external whole-turn minimax work \cite{lts} are distinct.
+
+\paragraph{Acknowledgments.} Gemini2 v34 supplied the initial large-shift theorem, defense and obstruction examples. Independent review strengthened its threshold by the exact residual-gap identity. AI assistance was used.
+
+\begin{thebibliography}{9}
+\bibitem{original} A. Isaksen, M. Ismail, S. J. Brams and A. Nealen, Catch-Up: A Game in Which the Lead Alternates, Game \& Puzzle Design 1(2), 38--49 (2015). \url{https://mpra.ub.uni-muenchen.de/108784/}.
+\bibitem{v33} X. Wang, Low-Deficit Bounds for Two and Three Unit Pairs in Catch-Up, December 2026. \url{https://github.com/vexpaer/justsomepaper/commit/cb797e43aeff6b486ae7c6c09dc0c0efe523c1c5}.
+\bibitem{v31} X. Wang, A Three-Quarter Asymptotic Deficit Exclusion for Consecutive Catch-Up, December 2026. Repository commit \texttt{0ea03e28}.
+\bibitem{translation} X. Wang, All Residual Bounds and Exact Tied Parity for Separated Unit Pairs in Catch-Up, December 2026. Repository commit \texttt{d3237177}.
+\bibitem{cowgill} B. Cowgill, Catch-Up research. \url{https://github.com/bocowgill-collaborations/catch-up-research}.
+\bibitem{lts} Left to Solve, external PR 373874. \url{https://github.com/lefttosolve2/open-math-agents/pull/373874}.
+\end{thebibliography}
+\end{document}

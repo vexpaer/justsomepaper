@@ -1,0 +1,4 @@
+PASS: 666 literal rational entries, 3321 r-Stirling entries
+PASS: 16384 binary polynomials, 91 corrected coefficients from direct enumeration
+PASS: 3240 corrected coefficients from independent weight grouping
+PASS: 1035 fixed public-repository entries; literal counterexample n=2,k=0: 1 != 3

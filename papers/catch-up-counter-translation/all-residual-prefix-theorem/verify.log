@@ -1,0 +1,7 @@
+All residual/parity bounds, exact r=0,1: 574 PASS; strict upper bounds 213
+Top-singleton general bounds: 92 PASS
+Mixed ordered-gap prefix controls: 184 PASS
+Independent finite physical threshold comparisons: 150 PASS
+Mixed cross-gap algebra controls: 760 PASS
+Non-equality at r>1 witness: six unit pairs, consecutive bases 50 apart, r=2, value -2.
+No original a=1 conjecture or Lean claim.

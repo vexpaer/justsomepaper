@@ -1,0 +1,220 @@
+import IsotropicZeroErrorSchmidt
+
+/-!
+# Axiom & Soundness Audit (`Audit.lean`)
+
+Verifies that every main theorem in `IsotropicZeroErrorSchmidt` depends strictly
+on standard Lean 4 axioms (`propext`, `Classical.choice`, `Quot.sound`, or a subset /
+axiom-free) with zero custom axioms, zero `sorryAx`, and zero `Lean.ofReduceBool`.
+-/
+
+-- Theorems 2, 3 & Corollary 4 (§2)
+#print axioms IsotropicZeroErrorSchmidt.factorCapacity_eq_dF
+#print axioms IsotropicZeroErrorSchmidt.isotropicSingletFraction_coherenceFromFidelity
+#print axioms IsotropicZeroErrorSchmidt.coherenceFromFidelity_isotropicSingletFraction
+#print axioms IsotropicZeroErrorSchmidt.tiltedProb_ge_r
+#print axioms IsotropicZeroErrorSchmidt.tiltedProb_le_one
+#print axioms IsotropicZeroErrorSchmidt.bernoulli_size_tilt_product_identity
+#print axioms IsotropicZeroErrorSchmidt.imbalance_sum_zero
+#print axioms IsotropicZeroErrorSchmidt.transport_imbalance_matching
+#print axioms IsotropicZeroErrorSchmidt.transport_quotient_autocorrelation_exact
+#print axioms IsotropicZeroErrorSchmidt.transport_shell_conservation
+#print axioms IsotropicZeroErrorSchmidt.randomized_rounding_affine_invariance
+#print axioms IsotropicZeroErrorSchmidt.overhead_support_lt_two_Q
+#print axioms IsotropicZeroErrorSchmidt.ceil_lt_two_Q
+#print axioms IsotropicZeroErrorSchmidt.equal_dim_divisible_threshold
+#print axioms IsotropicZeroErrorSchmidt.common_base_divisible_threshold
+
+-- Theorems 5, 6, 7 (§§3–5)
+#print axioms IsotropicZeroErrorSchmidt.fsum_weighted_cauchy_schwarz
+#print axioms IsotropicZeroErrorSchmidt.subsetSum_prod
+#print axioms IsotropicZeroErrorSchmidt.deleted_vertex_gap_from_resolvent
+#print axioms IsotropicZeroErrorSchmidt.deleted_vertex_full_fidelity_lt_one
+#print axioms IsotropicZeroErrorSchmidt.full_threshold_necessity_core
+#print axioms IsotropicZeroErrorSchmidt.full_threshold_fourier_norm_identity
+#print axioms IsotropicZeroErrorSchmidt.full_threshold_boundary_seed_zero_at_origin
+#print axioms IsotropicZeroErrorSchmidt.full_threshold_boundary_seed_pos_away_from_origin
+#print axioms IsotropicZeroErrorSchmidt.full_threshold_identical_copy_formula
+#print axioms IsotropicZeroErrorSchmidt.low_rank_moment_recovery
+#print axioms IsotropicZeroErrorSchmidt.low_rank_feasibility_iff
+
+-- Theorem 1 (§§1 & 6)
+#print axioms IsotropicZeroErrorSchmidt.star3_eigenvector
+#print axioms IsotropicZeroErrorSchmidt.star3_rayleigh_upper_bound
+#print axioms IsotropicZeroErrorSchmidt.quarter_disk_cauchy_schwarz_iff
+#print axioms IsotropicZeroErrorSchmidt.quarter_circle_seed_moments
+#print axioms IsotropicZeroErrorSchmidt.two_qubit_identical_rank3_transition
+
+-- Theorem 8 (§8)
+#print axioms IsotropicZeroErrorSchmidt.three_copy_coherence_quartic_iff
+#print axioms IsotropicZeroErrorSchmidt.three_copy_triangle_witness_exact
+#print axioms IsotropicZeroErrorSchmidt.triangle_rayleigh_upper_bound
+#print axioms IsotropicZeroErrorSchmidt.krawtchouk_seed_transform
+#print axioms IsotropicZeroErrorSchmidt.three_copy_lower_endpoint_cert
+#print axioms IsotropicZeroErrorSchmidt.three_copy_lower_endpoint_identities
+#print axioms IsotropicZeroErrorSchmidt.pauli_layer_inequality_case1
+#print axioms IsotropicZeroErrorSchmidt.pauli_layer_inequality_case2
+#print axioms IsotropicZeroErrorSchmidt.three_copy_upper_endpoint_cert
+
+-- Theorems 9, 10, 11 (§§9–11)
+#print axioms IsotropicZeroErrorSchmidt.parity_sum_identity
+#print axioms IsotropicZeroErrorSchmidt.parity_diff_identity
+#print axioms IsotropicZeroErrorSchmidt.parity_hyperbola_identity
+#print axioms IsotropicZeroErrorSchmidt.rank4_plane_mixture_conservation
+#print axioms IsotropicZeroErrorSchmidt.dual_code_fourier_incidence
+#print axioms IsotropicZeroErrorSchmidt.rank8_high_distance_contraction_int
+#print axioms IsotropicZeroErrorSchmidt.rank16_high_distance_contraction_int
+
+-- Theorems 12 & 13 (§3 Correlated Dephasing)
+#print axioms IsotropicZeroErrorSchmidt.one_le_condOrder
+#print axioms IsotropicZeroErrorSchmidt.expectedOrder_eq_condOrder_univ
+#print axioms IsotropicZeroErrorSchmidt.Q_le_Lminus_le_Lplus
+#print axioms IsotropicZeroErrorSchmidt.downset_product_upper_bound
+#print axioms IsotropicZeroErrorSchmidt.subset_product_exact
+#print axioms IsotropicZeroErrorSchmidt.downset_coincidence_of_domination
+#print axioms IsotropicZeroErrorSchmidt.domination_of_nonneg_covariance
+#print axioms IsotropicZeroErrorSchmidt.markovTransferOrder_one
+#print axioms IsotropicZeroErrorSchmidt.markovTransferOrder_two
+#print axioms IsotropicZeroErrorSchmidt.antichain_ppt_feasibility
+#print axioms IsotropicZeroErrorSchmidt.full_rank_admixture_gap
+#print axioms IsotropicZeroErrorSchmidt.six_coord_nonmatching_example
+
+-- Theorems 14 & 15 (§4 Coherence Spectral)
+#print axioms IsotropicZeroErrorSchmidt.support_cauchy_schwarz
+#print axioms IsotropicZeroErrorSchmidt.single_vector_abs_sq_le
+#print axioms IsotropicZeroErrorSchmidt.factor_width_ge_perron_radius
+#print axioms IsotropicZeroErrorSchmidt.perron_eigenvalue_tensor_mul
+#print axioms IsotropicZeroErrorSchmidt.edge_mixture_decomposition
+#print axioms IsotropicZeroErrorSchmidt.bipartite_side_weights_half
+#print axioms IsotropicZeroErrorSchmidt.io_vs_dio_separation
+#print axioms IsotropicZeroErrorSchmidt.separable_limit_trace_bound
+
+-- Projector Near-Free (§5)
+#print axioms IsotropicZeroErrorSchmidt.elementary_tensor_support_eq
+#print axioms IsotropicZeroErrorSchmidt.tensor_support_lower_bound
+#print axioms IsotropicZeroErrorSchmidt.lagrange_rank1_decomp
+#print axioms IsotropicZeroErrorSchmidt.minor3_as_dot
+#print axioms IsotropicZeroErrorSchmidt.projector_two_copy_lower_bound
+#print axioms IsotropicZeroErrorSchmidt.nearfree_half_diamond_distance
+#print axioms IsotropicZeroErrorSchmidt.nearfree_ratio_le_four_thirds
+#print axioms IsotropicZeroErrorSchmidt.parseval_ppt_abs_sum_sq_le
+#print axioms IsotropicZeroErrorSchmidt.contiguous_fourier_first_block_le
+#print axioms IsotropicZeroErrorSchmidt.signed_minor_ensemble_sum
+
+-- Two-Qutrit Staircase (§6)
+#print axioms IsotropicZeroErrorSchmidt.rearrangement_pairwise_gain
+#print axioms IsotropicZeroErrorSchmidt.top_k_objective_monotone
+#print axioms IsotropicZeroErrorSchmidt.cross_t_quad_eq
+#print axioms IsotropicZeroErrorSchmidt.cross_311_eigenvector
+#print axioms IsotropicZeroErrorSchmidt.cross_moments_u_sq_eq_q
+#print axioms IsotropicZeroErrorSchmidt.rankfive_strictly_below_sqrt5_third
+#print axioms IsotropicZeroErrorSchmidt.symm3_psd_of_sylvester
+#print axioms IsotropicZeroErrorSchmidt.orbit_32_sylvester_minors
+#print axioms IsotropicZeroErrorSchmidt.golden_phi_sq
+#print axioms IsotropicZeroErrorSchmidt.rankseven_orbit_eigenvector
+#print axioms IsotropicZeroErrorSchmidt.two_qutrit_staircase_strict_chain
+
+-- Theorems 16 & 17 & §16.2 (Finite PPT Dilution)
+#print axioms IsotropicZeroErrorSchmidt.schur_ppt_rank_lower_bound
+#print axioms IsotropicZeroErrorSchmidt.schur_ppt_q_partial_trace_le
+#print axioms IsotropicZeroErrorSchmidt.schur_ppt_upper_slack_psd
+#print axioms IsotropicZeroErrorSchmidt.schur_ppt_lower_slack_psd
+#print axioms IsotropicZeroErrorSchmidt.flagged_single_branch_min_trace
+#print axioms IsotropicZeroErrorSchmidt.flagged_ppt_dilution_iff
+#print axioms IsotropicZeroErrorSchmidt.erasure_integer_expectation_threshold
+#print axioms IsotropicZeroErrorSchmidt.schur_nearfree_diff_bound
+#print axioms IsotropicZeroErrorSchmidt.sherman_morrison_asymmetric_bounds
+
+-- Theorem thm:threequarters (v2.5.0 Three-Quarter Parity Threshold)
+#print axioms IsotropicZeroErrorSchmidt.weighted_witness_params_pos
+#print axioms IsotropicZeroErrorSchmidt.weighted_witness_denom_pos
+#print axioms IsotropicZeroErrorSchmidt.weighted_witness_norm_bound
+#print axioms IsotropicZeroErrorSchmidt.weighted_witness_mixture_rigidity
+#print axioms IsotropicZeroErrorSchmidt.three_quarter_params_exact
+#print axioms IsotropicZeroErrorSchmidt.three_quarter_rigid_schmidt_spectrum
+#print axioms IsotropicZeroErrorSchmidt.three_quarter_diagonal_seed_pointwise
+#print axioms IsotropicZeroErrorSchmidt.three_quarter_root_identities
+#print axioms IsotropicZeroErrorSchmidt.three_quarter_E_lt_one_ninth
+#print axioms IsotropicZeroErrorSchmidt.three_quarter_weight_matching_feasibility
+#print axioms IsotropicZeroErrorSchmidt.three_quarter_n2_exact
+#print axioms IsotropicZeroErrorSchmidt.three_quarter_n3_cubic
+#print axioms IsotropicZeroErrorSchmidt.three_quarter_rational_brackets_cert
+
+-- Heterogeneous n = 3 Parity Classification & Theorem thm:two-equal-three (v2.6.0)
+#print axioms IsotropicZeroErrorSchmidt.hetero_parity_feasibility_equiv
+#print axioms IsotropicZeroErrorSchmidt.hetero_parity_six_edge_distribution
+#print axioms IsotropicZeroErrorSchmidt.hetero_two_equal_slope_reduction
+#print axioms IsotropicZeroErrorSchmidt.two_equal_split_witness_kernel_bound
+#print axioms IsotropicZeroErrorSchmidt.two_equal_five_seeds_symbolic
+#print axioms IsotropicZeroErrorSchmidt.two_equal_parameter_matching
+#print axioms IsotropicZeroErrorSchmidt.hetero_critical_slope_cert
+
+-- Theorem thm:penultimate & Unified v2.6.0 Master (v2.6.0)
+#print axioms IsotropicZeroErrorSchmidt.penultimate_ensemble_sufficiency
+#print axioms IsotropicZeroErrorSchmidt.penultimate_weighted_cauchy_schwarz
+#print axioms IsotropicZeroErrorSchmidt.penultimate_necessary_ineq
+#print axioms IsotropicZeroErrorSchmidt.penultimate_deficit_decomp
+#print axioms IsotropicZeroErrorSchmidt.penultimate_last_sector_absorption
+#print axioms IsotropicZeroErrorSchmidt.penultimate_two_sided_gap_extraction
+#print axioms IsotropicZeroErrorSchmidt.krawtchouk_core_identities_cert
+#print axioms IsotropicZeroErrorSchmidt.penultimate_finite_boxes_cert
+#print axioms IsotropicZeroErrorSchmidt.isotropic_v260_end_to_end_master
+
+-- Theorem thm:rank6-general: Arbitrary Three-Factor Rank-Six Threshold (v2.7.0)
+#print axioms IsotropicZeroErrorSchmidt.all_18_vertices_feasible
+#print axioms IsotropicZeroErrorSchmidt.physical_mean_strictly_interior
+#print axioms IsotropicZeroErrorSchmidt.extra_vertex_dominated_generic
+#print axioms IsotropicZeroErrorSchmidt.all_six_extra_vertices_dominated
+#print axioms IsotropicZeroErrorSchmidt.product_odds_gd_le_gi
+#print axioms IsotropicZeroErrorSchmidt.general_rank6_weighted_cs
+#print axioms IsotropicZeroErrorSchmidt.general_rank6_attaining_ensemble
+#print axioms IsotropicZeroErrorSchmidt.two_equal_middle_phase_exact
+#print axioms IsotropicZeroErrorSchmidt.two_equal_small_c_phase_exact
+#print axioms IsotropicZeroErrorSchmidt.asymmetric_ray_1_certified
+#print axioms IsotropicZeroErrorSchmidt.asymmetric_ray_2_certified
+#print axioms IsotropicZeroErrorSchmidt.asymmetric_ray_3_certified
+#print axioms IsotropicZeroErrorSchmidt.asymmetric_ray_4_certified
+#print axioms IsotropicZeroErrorSchmidt.asymmetric_ray_5_certified
+#print axioms IsotropicZeroErrorSchmidt.asymmetric_ray_6_certified
+#print axioms IsotropicZeroErrorSchmidt.general_rank6_v270_certificates
+
+-- Theorems thm:rank-five-all, thm:rank-five-three & Three-Copy Quantum Brackets (v2.8.0)
+#print axioms IsotropicZeroErrorSchmidt.rank5_parity_root_existence_algebra
+#print axioms IsotropicZeroErrorSchmidt.rank5_parity_witness_eigenvalue
+#print axioms IsotropicZeroErrorSchmidt.rank5_barycentric_triangle_exact
+#print axioms IsotropicZeroErrorSchmidt.rank5_n3_rayleigh_identity
+#print axioms IsotropicZeroErrorSchmidt.rank5_n3_witness_monotonicity
+#print axioms IsotropicZeroErrorSchmidt.quantum_rank3_enhanced_moment_envelope
+#print axioms IsotropicZeroErrorSchmidt.quantum_rank3_A3_lower_bound
+#print axioms IsotropicZeroErrorSchmidt.rank5_seed_profiles_verified
+#print axioms IsotropicZeroErrorSchmidt.rank5_asymptotic_and_replay_verified
+#print axioms IsotropicZeroErrorSchmidt.rank5_n3_rational_enclosure_verified
+#print axioms IsotropicZeroErrorSchmidt.quantum_rank3_and_rank5_upper_certs
+#print axioms IsotropicZeroErrorSchmidt.quantum_rank3_lower_radical_bracket
+#print axioms IsotropicZeroErrorSchmidt.isotropic_v280_end_to_end_master
+
+-- Theorems thm:rank-six-all & thm:rank-seven-all (v2.9.0)
+#print axioms IsotropicZeroErrorSchmidt.walsh_parity_total_identities
+#print axioms IsotropicZeroErrorSchmidt.flat6_descending_ratio_lt_one
+#print axioms IsotropicZeroErrorSchmidt.coh6_n4_witness_strictly_increasing
+#print axioms IsotropicZeroErrorSchmidt.rank7_parity_root_existence_algebra
+#print axioms IsotropicZeroErrorSchmidt.rank7_parity_witness_eigenvalue
+#print axioms IsotropicZeroErrorSchmidt.rank7_n4_witness_strictly_increasing
+#print axioms IsotropicZeroErrorSchmidt.flat6_seeds_and_templates_verified
+#print axioms IsotropicZeroErrorSchmidt.flat6_asymptotic_constants_verified
+#print axioms IsotropicZeroErrorSchmidt.flat6_n4_quantum_and_heterogeneous_verified
+#print axioms IsotropicZeroErrorSchmidt.coh6_n4_certificate_verified
+#print axioms IsotropicZeroErrorSchmidt.rank7_templates_and_constants_verified
+#print axioms IsotropicZeroErrorSchmidt.rank_six_seven_v290_master
+
+-- Theorem thm:odd-saturation & Unified v2.10.0 Master (v2.10.0)
+#print axioms IsotropicZeroErrorSchmidt.odd_rank_residual_parity_totals
+#print axioms IsotropicZeroErrorSchmidt.rank3_analytic_n_ge_10_slack
+#print axioms IsotropicZeroErrorSchmidt.parity_split_constant_diff_zero
+#print axioms IsotropicZeroErrorSchmidt.witness_linear_functional_walsh_identity
+#print axioms IsotropicZeroErrorSchmidt.strict_quantum_advantage_witness_gap
+#print axioms IsotropicZeroErrorSchmidt.rank3_global_certs_verified
+#print axioms IsotropicZeroErrorSchmidt.odd_rank5_and_rank7_projectors_verified
+#print axioms IsotropicZeroErrorSchmidt.odd_rank5_and_rank7_uniform_constants_verified
+#print axioms IsotropicZeroErrorSchmidt.odd_rank_saturation_v2100_master
+#print axioms IsotropicZeroErrorSchmidt.isotropic_v2100_end_to_end_master

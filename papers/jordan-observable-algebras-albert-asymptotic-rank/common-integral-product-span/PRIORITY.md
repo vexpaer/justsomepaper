@@ -1,0 +1,2 @@
+# Scope and prior work
+Prior complex separate-subspace product-span and size-four skew rectangular supplements in this project are credited. Classical quaternionic matrix basis: N. Mackey, SIAM J. Matrix Anal. Appl. 16 (1995), 421–435. New scope is common integral bases and trace-even lattice, all fields and characteristic-two classification, including all rectangular dimension pairs in size four. Targeted prior-art search found no exact equivalent; priority provisional. No Lean, exact asymptotic rank or universal exponent claim.

@@ -1,0 +1,354 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[hypertexnames=false]{hyperref}
+
+\geometry{margin=1in}
+\hypersetup{pdfauthor={Ximing Wang},hidelinks}
+\emergencystretch=2em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Cfam}{\mathcal{C}}
+\newcommand{\Cmin}{\mathcal{C}_{\min}}
+\newcommand{\Tnet}{T_{\mathrm{net}}}
+
+\title{Minimal-Dicut Matrices of Polytree-Reachability Digraphs and Two Polyhedral Boundaries}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Woodall's conjecture asks for equality of the maximum number of arc-disjoint dijoins and the minimum size of a nonempty dicut. We prove a scoped structural result for bipartite digraphs obtained from directed reachability in an oriented tree, with arbitrary disjoint sets of source and sink leaves associated to tree vertices. Every inclusion-minimal nonempty dicut of a weakly connected such digraph is a source star, a sink star, or a fundamental cut of the oriented tree. Consequently the minimal-dicut matrix is a row-submatrix of a network matrix, and is totally unimodular. This implies weighted dijoin packing equality, peeling-polytope integrality, integer decomposition, box-TDI, and an output-sensitive packing algorithm, including minimum total linear cost. Ferrers digraphs and bipartite false-twin blowups of trees are special cases. We explain the standard closure operations and the elementary complete-join/cograph consequence of the established source-sink-connected packing theorem, without claiming novelty for these consequences. Two explicit finite boundaries illustrate the limitations of the matrix approach: a determinant-two minor of the minimal-dicut matrix of the bipartite cube, and a fractional peeling-polytope vertex on a weighted source-sink-connected triangular prism even though its packing attains the cut bound. The general Woodall conjecture is not resolved. Lean status: unformalized. The appended verifier uses exact integer/rational arithmetic for its finite checks.
+\end{abstract}
+
+\section{Introduction}
+
+Let $D=(V,A)$ be a finite directed graph (possibly with parallel arcs or directed cycles) equipped with nonnegative integer arc weights $w\in\Z_{\ge 0}^A$. A nonempty proper vertex subset $U\subsetneq V$ with $\delta^-(U)=\emptyset$ and $\delta^+(U)\ne\emptyset$ is a \emph{dicut shore}, and the nonempty set of leaving arcs $\delta^+(U)$ is a \emph{directed cut} (or \emph{dicut}). Empty crossing sets between separate weak components are excluded throughout. A multiset of arcs represented by $J\in\Z_{\ge 0}^A$ is a \emph{dijoin} if $J(\delta^+(U)) := \sum_{a\in\delta^+(U)} J_a \ge 1$ for every dicut $\delta^+(U)$ of $D$. Let $\tau(D,w) := \min_{\delta^+(U)} w(\delta^+(U))$ be the minimum weight of a dicut (assuming $D$ has at least one dicut), and let $\nu(D,w)$ be the maximum integer $k$ such that there exist $k$ dijoins $J^{(1)},\dots,J^{(k)}\in\Z_{\ge 0}^A$ satisfying $\sum_{i=1}^k J^{(i)} \le w$. We use the convention $\tau(D,w)=\nu(D,w)=+\infty$ when there are no nonempty dicuts (the zero vector is then a vacuous dijoin, and arbitrarily many copies are possible). All finite optimization statements below assume at least one nonempty dicut.
+
+Woodall~\cite{Woodall1976} conjectured that $\nu(D,\mathbf{1}) = \tau(D,\mathbf{1})$ for every digraph $D$. Edmonds and Giles~\cite{EdmondsGiles1977} conjectured the weighted strengthening $\nu(D,w)=\tau(D,w)$ for all $w\in\Z_{\ge 0}^A$, which Schrijver~\cite{Schrijver1980} refuted via a $6$-vertex weighted digraph with $\tau=2$ and $\nu=1$. Despite decades of work (see~\cite{ACZ2023} and references therein), Woodall's Conjecture remains open in general, and identifying broad, structurally natural digraph classes that satisfy the full weighted Edmonds--Giles minimax relation for all $\tau\ge 1$ remains a central theme.
+
+Two landmark positive classes are:
+\begin{itemize}
+\item \emph{Source-sink connected (SSC) digraphs}, in which every source of the condensation DAG reaches every sink: Schrijver~\cite{Schrijver1982} and Feofiloff--Younger~\cite{FeofiloffYounger1987} proved $\nu(D,w)=\tau(D,w)$ for all $w\in\Z_{\ge 0}^A$.
+\item \emph{Chordal digraphs} (orientations of chordal graphs): Cornu\'ejols, Liu, and Ravi~\cite{CLR2026} recently proved $\nu(D,w)=\tau(D,w)$ for all $w\in\Z_{\ge 0}^A$ by simplicial vertex elimination, noting that Schrijver's counterexample contains an induced $6$-cycle and posing digraphs with no induced cycle longer than four as a natural frontier.
+\end{itemize}
+
+In this work we introduce a polyhedral and structural mechanism---directed network-matrix total unimodularity of the minimal-dicut incidence matrix---that establishes all-$\tau$ weighted Edmonds--Giles and stronger polyhedral integrality properties on an infinite family of bipartite digraphs defined by reachability in arbitrary oriented trees (\emph{polytrees}), together with standard SCC-blowup and series-subdivision extensions. We also record an elementary complete-join consequence of the existing SSC theorem and two explicit polyhedral boundaries. The novelty scope asserted here is the polytree-reachability structural characterization and its matrix consequence, not the general conjecture, known closure principles, or SSC theorem.
+
+\section{Preliminaries}
+
+Let $D=(V,A)$ be a digraph. Denote by $\Cfam(D)$ the family of all dicuts $\delta^+(U)$ of $D$, and by $\Cmin(D)\subseteq \Cfam(D)$ the subfamily of inclusion-minimal dicuts. Since every dicut contains a minimal dicut, $J\in\Z_{\ge 0}^A$ is a dijoin if and only if $J(C)\ge 1$ for all $C\in\Cmin(D)$, and $\tau(D,w)=\min_{C\in\Cmin(D)} w(C)$.
+
+Let $M_{\min}(D)\in\{0,1\}^{\Cmin(D)\times A}$ denote the incidence matrix of minimal dicuts versus arcs. For any $w\in\Z_{\ge 0}^A$ and integer $\tau\ge 1$, define the \emph{peeling polytope}
+\begin{equation}\label{eq:peeling}
+P(D,w,\tau) := \bigl\{x\in\R^A : 0\le x\le w,\; 1\le x(C)\le w(C)-(\tau-1)\;\; \forall C\in\Cmin(D)\bigr\}.
+\end{equation}
+Observe that whenever $\tau \le \tau(D,w)$, the uniform fractional vector $x = \frac{1}{\tau}w$ belongs to $P(D,w,\tau)$, because $x(C) = \frac{1}{\tau}w(C) \ge 1$ and $w(C)-x(C) = \frac{\tau-1}{\tau}w(C) \ge \tau-1$ for every $C\in\Cmin(D)$. Moreover, an integer vector $x\in P(D,w,\tau)\cap\Z^A$ is a dijoin such that the residual weight $w' = w-x\in\Z_{\ge 0}^A$ satisfies $\tau(D,w')\ge \tau-1$. Thus, if $P(D,w,\tau)$ is integral for all $w\in\Z_{\ge 0}^A$ and all $\tau\ge 1$, then induction on $\tau$ immediately yields $\nu(D,w)=\tau(D,w)$ for all $w\in\Z_{\ge 0}^A$ and proves that the dijoin covering polyhedron $Q(D)=\{x\ge 0: M_{\min}(D)x\ge \mathbf{1}\}$ has the \emph{Integer Decomposition Property (IDP)}: every $w\in (\tau Q(D))\cap\Z^A$ is the sum of $\tau$ vectors in $Q(D)\cap\Z^A$. Indeed the final residual is itself a dijoin and is used as the last summand; this gives equality, not merely a packing bounded by $w$.
+
+Recall that a matrix $N\in\{0,\pm 1\}^{F\times A}$ is a \emph{network matrix} if there exists a directed tree $T=(W,F)$ such that each column $a\in A$ corresponds to an ordered pair of tree vertices $(u_a,v_a)$ and $N_{f,a}$ is $+1$ (resp.\ $-1$) if the unique undirected path in $T$ from $u_a$ to $v_a$ traverses $f\in F$ in the forward (resp.\ backward) direction, and $0$ otherwise. Laminar dicut-shore incidence systems are also known to be TU (see~\cite{ACZ2023} and its references); below we give a direct, explicit network representation rather than claiming a new general TU criterion. By Tutte's theorem (see Schrijver~\cite[Theorem~19.3]{Schrijver1986}), every network matrix is \emph{totally unimodular} (every square submatrix has determinant in $\{-1,0,1\}$), and by the Hoffman--Kruskal theorem~\cite{HoffmanKruskal1956}, for every totally unimodular matrix $M$ and all integer vectors $b_1,b_2,l,u$, the polytope $\{x : l\le x\le u,\; b_1\le Mx\le b_2\}$ is integral.
+
+For any digraph $D$, its \emph{condensation} $\bar{D}$ is the directed acyclic graph (DAG) obtained by contracting each strongly connected component (SCC) of $D$ to a single vertex. Because no dicut can separate two vertices of the same SCC, the dicuts of $D$ are in weight-preserving bijection with the dicuts of $\bar{D}$, and arcs internal to any SCC never belong to any dicut.
+
+\section{Polytree-Reachability Bipartite Digraphs and Total Unimodularity}
+
+\begin{definition}[Polytree-Reachability Bipartite Digraph]
+Let $T=(W,F)$ be a finite oriented tree (a \emph{polytree}, i.e., a digraph whose underlying undirected graph is a tree). For each node $x\in W$, let $S_x$ and $T_x$ be finite (possibly empty) sets, pairwise disjoint across all $x\in W$ and between $S := \bigsqcup_{x\in W} S_x$ and $T_{\mathrm{sink}} := \bigsqcup_{x\in W} T_x$. The \emph{polytree-reachability bipartite digraph} $D = D(T;\{S_x\},\{T_x\})$ has vertex set $V = S\sqcup T_{\mathrm{sink}}$ and arc set
+\[
+A := \bigl\{(u,v)\in S\times T_{\mathrm{sink}} : u\in S_x,\; v\in T_y,\; x\leadsto_T y\bigr\},
+\]
+where $x\leadsto_T y$ denotes the existence of a directed path from $x$ to $y$ in $T$ (including the length-$0$ path $x=y$).
+\end{definition}
+
+For each tree arc $e=(a,b)\in F$, deleting $e$ from the underlying tree of $T$ partitions $W$ into two connected components $W_a(e)$ (containing $a$) and $W_b(e)$ (containing $b$). Define the vertex set and fundamental tree-arc cut
+\[
+U_e := \bigcup_{x\in W_a(e)} (S_x\cup T_x), \qquad
+E_T(e) := \bigl\{(u,v)\in A : u\in S_x,\; v\in T_y,\; x\leadsto_T a,\; b\leadsto_T y\bigr\}.
+\]
+
+\begin{theorem}[Network-Matrix Total Unimodularity for Polytree-Reachability Digraphs]\label{thm:polytree-tu}
+Let $D = D(T;\{S_x\},\{T_x\})$ be a polytree-reachability bipartite digraph with $A\neq\emptyset$.
+\begin{enumerate}
+\item If $D$ is weakly connected, then every minimal dicut $C\in\Cmin(D)$ is either a source star $\delta^+(u)$ ($u\in S$), a sink star $\delta^-(v)$ ($v\in T_{\mathrm{sink}}$), or a nonempty fundamental tree-arc cut $E_T(e)$ ($e\in F$).
+\item For every (not necessarily connected) polytree-reachability bipartite digraph $D$, the minimal-dicut incidence matrix $M_{\min}(D)$ is a row-submatrix of a directed network matrix and is therefore totally unimodular.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Suppose first that $D$ is weakly connected with $A\neq\emptyset$. Then every $u\in S$ has $\delta^+(u)\neq\emptyset$ and every $v\in T_{\mathrm{sink}}$ has $\delta^-(v)\neq\emptyset$, so $S$ is the exact set of sources and $T_{\mathrm{sink}}$ is the exact set of sinks.
+
+\emph{Step 1: Every nonempty $E_T(e)$ is a dicut.} Fix $e=(a,b)\in F$ and consider any arc $(u,v)\in A$ with $u\in S_x, v\in T_y$ ($x\leadsto_T y$). Because $T$ is a tree and $e=(a,b)$ is the unique edge between $W_a(e)$ and $W_b(e)$, oriented from $W_a(e)$ to $W_b(e)$, no directed path in $T$ can travel from $W_b(e)$ to $W_a(e)$. Hence $\delta^-_D(U_e)=\emptyset$. Moreover, a directed path from $x\in W_a(e)$ to $y\in W_b(e)$ must traverse $e=(a,b)$, which occurs if and only if $x\leadsto_T a$ and $b\leadsto_T y$. Therefore $\delta^+_D(U_e) = E_T(e)$. Whenever $E_T(e)\neq\emptyset$, $U_e$ is a nonempty proper subset of $V$ and $E_T(e)$ is a dicut of $D$.
+
+\emph{Step 2: Every dicut contains a source star, a sink star, or a nonempty $E_T(e)$.} Let $U\subsetneq V$ be any nonempty dicut shore ($\delta^-_D(U)=\emptyset$ and $\delta^+_D(U)\ne\emptyset$).
+\begin{itemize}
+\item \emph{Case 1 ($U\cap T_{\mathrm{sink}}=\emptyset$):} Then $\emptyset\neq U\subseteq S$. Picking any $u\in U$, every arc leaving $u$ enters $T_{\mathrm{sink}}\subseteq V\setminus U$, so $\delta^+(u)\subseteq \delta^+(U)$.
+\item \emph{Case 2 ($S\subseteq U$):} Then $\emptyset\neq V\setminus U\subseteq T_{\mathrm{sink}}$. Picking any $v\in T_{\mathrm{sink}}\setminus U$, every arc entering $v$ comes from $S\subseteq U$, so $\delta^-(v)\subseteq \delta^+(U)$.
+\item \emph{Case 3 ($U\cap T_{\mathrm{sink}}\neq\emptyset$ and $S\setminus U\neq\emptyset$):} Set
+\[
+X := \{x\in W : U\cap T_x\neq\emptyset\}\neq\emptyset, \qquad
+Y := \{y\in W : (S\setminus U)\cap S_y\neq\emptyset\}\neq\emptyset,
+\]
+and let $W_{\mathrm{in}} := \{w\in W : \exists x\in X,\; w\leadsto_T x\}$. For every $w\in W_{\mathrm{in}}$ and $u\in S_w$, there exist $x\in X$ and $v\in U\cap T_x$ with $w\leadsto_T x$, whence $(u,v)\in A$; since $\delta^-_D(U)=\emptyset$, we obtain $u\in U$. Thus $S_w\subseteq U$ for all $w\in W_{\mathrm{in}}$, which implies $W_{\mathrm{in}}\cap Y = \emptyset$.
+
+Pick $x_0\in X\subseteq W_{\mathrm{in}}$ and $y_0\in Y\subseteq W\setminus W_{\mathrm{in}}$, and let $P$ be the unique undirected path in $T$ from $x_0$ to $y_0$. Let $e$ be the first edge along $P$ crossing from $a\in W_{\mathrm{in}}$ to $b\in W\setminus W_{\mathrm{in}}$. If $e$ were oriented $(b,a)\in F$, then $b\to a\leadsto_T x$ for some $x\in X$ would place $b\in W_{\mathrm{in}}$, a contradiction. Hence $e=(a,b)\in F$.
+
+Because $e$ lies on the unique path $P$ from $x_0$ to $y_0$ in the tree $T$, we have $x_0\in W_a(e)$ (so $\emptyset\neq T_{x_0}\subseteq U_e$) and $y_0\in W_b(e)$ (so $\emptyset\neq S_{y_0}\subseteq V\setminus U_e$). Since $D$ is weakly connected, at least one arc of $D$ must connect $U_e$ and $V\setminus U_e$. By Step~1, $\delta^-_D(U_e)=\emptyset$ and $\delta^+_D(U_e)=E_T(e)$, so $E_T(e)\neq\emptyset$.
+
+Finally, let $(u,v)\in E_T(e)$ be arbitrary, with $u\in S_w$, $v\in T_z$, $w\leadsto_T a$, and $b\leadsto_T z$. Since $w\leadsto_T a$ and $a\in W_{\mathrm{in}}$, transitivity gives $w\in W_{\mathrm{in}}$, so $u\in S_w\subseteq U$. If $z\in X$, then $b\leadsto_T z$ would imply $b\in W_{\mathrm{in}}$, a contradiction; hence $z\notin X$, so $U\cap T_z=\emptyset$ and $v\notin U$. Thus $(u,v)\in\delta^+(U)$, proving $E_T(e)\subseteq \delta^+(U)$.
+\end{itemize}
+This establishes Assertion~(1).
+
+\emph{Step 3: Directed network-matrix representation.} Form the extended oriented tree $\Tnet = (V_{\mathrm{net}}, F_{\mathrm{net}})$ from $T=(W,F)$ by attaching every vertex of $S\sqcup T_{\mathrm{sink}}$ as a leaf via the leaf arcs $e_u=(u,x)$ for $u\in S_x$ ($x\in W$) and $e_v=(y,v)$ for $v\in T_y$ ($y\in W$). Then $\Tnet$ is an oriented tree. For every arc $a=(u,v)\in A$ with $u\in S_x, v\in T_y$ and $x\leadsto_T y$, the unique undirected path in $\Tnet$ from $u$ to $v$ is the directed path
+\[
+P_a:\; u \xrightarrow{e_u} x \leadsto_T y \xrightarrow{e_v} v,
+\]
+which traverses all its tree arcs in the forward direction. Let $N\in\{0,1\}^{F_{\mathrm{net}}\times A}$ be the resulting directed network matrix ($N_{f,a}=1$ iff $f\in P_a$). Then row $e_u$ is the incidence vector of $\delta^+(u)$, row $e_v$ is the incidence vector of $\delta^-(v)$, and row $e\in F$ is the incidence vector of $E_T(e)$. By Assertion~(1), every row of $M_{\min}(D)$ appears as a row of $N$.
+
+If $D$ is disconnected, each weak component inherits an oriented-tree representation by restricting its terminal sets (the same underlying $T$ suffices). Every nonempty dicut is the disjoint union of its crossing sets in the weak components; any nonempty component crossing set is itself a dicut of $D$ by taking the corresponding component shore. Thus every minimal nonempty dicut lies entirely in one component, and the global minimal-dicut matrix is the direct sum of the component matrices. Components without arcs contribute no rows. The separate network matrices can be represented by connecting disjoint copies of their trees with unused bridge edges, so the direct sum is again a row-submatrix of a network matrix. By Tutte's theorem~\cite[Theorem~19.3]{Schrijver1986}, every network matrix---and hence every row-submatrix $M_{\min}(D)$---is totally unimodular.
+\end{proof}
+
+\begin{corollary}[Peeling Integrality, IDP, and Output-Sensitive Minimum-Cost Packing]\label{cor:polytree-eg}
+Let $D = D(T;\{S_x\},\{T_x\})$ be any polytree-reachability bipartite digraph with $A\neq\emptyset$, and let $w\in\Z_{\ge 0}^A$.
+\begin{enumerate}
+\item For every integer $\tau\ge 1$, the peeling polytope $P(D,w,\tau)$ in~\eqref{eq:peeling} is integral, and is nonempty if and only if $\tau\le \tau(D,w)$.
+\item The dijoin polyhedron $Q(D)=\{x\ge 0: M_{\min}(D)x\ge\mathbf{1}\}$ has the Integer Decomposition Property (IDP) and is box-TDI.
+\item Both the weighted Edmonds--Giles relation $\nu(D,w)=\tau(D,w)$ and Woodall's Conjecture $\nu(D)=\tau(D)$ hold for all $\tau\ge 1$.
+\item Given $T,w$ and an integer $1\le\tau\le\tau(D,w)$, a minimum-total-cost $\tau$-dijoin packing for any common linear arc costs $c\in\Z^A$ is computable by one strongly polynomial minimum-cost circulation and at most $\tau-1$ strongly polynomial feasibility circulations on the extended tree. This is output-sensitive in $\tau$; an explicit packing of $\tau$ vectors need not have size polynomial in the binary encoding of $w$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:polytree-tu}, $M_{\min}(D)$ is totally unimodular. By the Hoffman--Kruskal theorem~\cite{HoffmanKruskal1956}, $P(D,w,\tau)$ is integral for every $\tau\ge 1$ and $Q(D)$ is box-TDI. If $\tau\le\tau(D,w)$, then $\frac{1}{\tau}w\in P(D,w,\tau)$, so $P(D,w,\tau)$ is a nonempty integral polytope and therefore contains an integer point $J^{(1)}\in P(D,w,\tau)\cap\Z^A$. Then $J^{(1)}$ is a dijoin with $0\le J^{(1)}\le w$, and $w' := w - J^{(1)}\in\Z_{\ge 0}^A$ satisfies $\tau(D,w')\ge \tau-1$. By induction on $\tau$, and by using the final residual as the last summand, $w$ decomposes exactly into $\tau$ integral dijoins. Taking $\tau=\tau(D,w)$ if this is positive, and noting that each dijoin meets every dicut, proves $\nu(D,w)=\tau(D,w)$ and IDP; if $\tau(D,w)=0$, the upper bound already gives $\nu=0$.
+
+For minimum total cost, first minimize $c^{\mathsf T}y$ over
+\[
+0\le y\le w,\qquad M_{\min}(D)y\ge\tau\mathbf 1 .
+\]
+This polytope is integral by TU and is nonempty since $y=w$ is feasible. Every packing yields a feasible aggregate $y$, and every integral feasible aggregate decomposes exactly into $\tau$ dijoins by IDP; thus an integral minimum-cost aggregate is sufficient. Do not optimize successive peels greedily: their individual optima need not imply a global optimum. After finding the optimal aggregate, perform at most $\tau-1$ feasible integral peeling steps on its residual and take the final residual as the last dijoin.
+
+For an explicit circulation reduction use the extended tree with each tree arc reversed and a chord $u\to v$ for each original arc $a=(u,v)$ carrying flow $x_a$. The unique undirected tree path from $u$ to $v$ was directed forward before reversal, so conservation uniquely forces the reversed tree-arc flow on $f$ to be $\sum_{a:f\in P_a}x_a=(Nx)_f$. The full family of nonempty source stars, sink stars and fundamental tree cuts consists of dicuts and contains every minimal dicut. Hence lower bounds for all nonempty network rows are equivalent to those on the minimal rows. For peeling, upper bounds $(Nx)_f\le (Nw)_f-(\tau-1)$ similarly follow from the minimal-cut residual lower bounds and residual nonnegativity; zero rows are unconstrained. Place the lower and upper bounds on the reversed tree arcs, capacities on the chords, costs $c$ on the chords in the first optimization (zero costs on tree arcs), and use circulation feasibility for peeling. This uses an explicit polynomial-size network and standard strongly polynomial circulation algorithms per call. The total time is polynomial in the network dimensions and the explicit number of output vectors, not strongly polynomial in the binary capacity input alone.
+\end{proof}
+
+\begin{corollary}[Unified Subsumed Infinite Classes]\label{cor:subsumed}
+Theorem~\ref{thm:polytree-tu} and Corollary~\ref{cor:polytree-eg} hold for all members of the following infinite families:
+\begin{enumerate}
+\item \textbf{Bipartite Ferrers ($2K_2$-free / chain) digraphs:} take $T$ to be the directed path $p_1\to p_2\to\dots\to p_k$ (for any $k\ge 1$), so $u\in S_i$ has an arc to $v\in T_j$ iff $i\le j$.
+\item \textbf{Bipartite Tree-of-Blocks (false-twin blowups of arbitrary trees):} take $T=(\mathcal{S},\mathcal{T};F)$ to be any alternating bipartite tree (every node in $\mathcal{S}$ has $T_x=\emptyset$, every node in $\mathcal{T}$ has $S_y=\emptyset$, and all tree arcs go $\mathcal{S}\to\mathcal{T}$). In particular, this includes all twin-blowups of paths $P_r(a_1,\dots,a_r)$ (such as $P_6(a_1,\dots,a_6)$), stars, and caterpillars.
+\item \textbf{Arborescence / laminar bipartite digraphs:} take $T$ to be any in-arborescence or out-arborescence.
+\end{enumerate}
+\end{corollary}
+
+\begin{remark}
+Even within the alternating path blowups $P_6(a_1,\dots,a_6)$ with $a_i\ge 3$, the underlying graph is non-chordal (contains induced $4$-cycles), non-planar (contains $K_{3,3}$), has vertex-connectivity $\ge 3$ (no $2$-vertex cuts and no $3$-clique cuts), and is neither SSC nor Ferrers. Thus Corollary~\ref{cor:polytree-eg} covers examples outside the SSC and chordal classes, with no 2-vertex separator or 3-clique separator.
+\end{remark}
+
+\section{Structural Closures and Cograph Digraphs}
+
+Theorem~\ref{thm:polytree-tu} applies directly to bipartite digraphs. We now show that weighted Edmonds--Giles extends immediately to non-bipartite, cyclic digraphs via SCC-blowups and directed series subdivisions, and as a consequence of SSC to all orientations of cographs ($P_4$-free graphs).
+
+\begin{theorem}[SCC-Blowup, Series-Subdivision, and Parallel-Duplication Closure]\label{thm:closures}
+Let $\mathcal{E}$ be the class of all digraphs $D$ satisfying $\nu(D,w)=\tau(D,w)$ for every $w\in\Z_{\ge 0}^A$. Then $\mathcal{E}$ is closed under:
+\begin{enumerate}
+\item \textbf{SCC vertex-blowup:} replacing any vertex $v\in V(D)$ by an arbitrary strongly connected digraph $H_v$ (assigning each arc incident to $v$ to an arbitrary vertex of $H_v$).
+\item \textbf{Directed series subdivision:} replacing any arc $a=(u,v)\in A(D)$ by a directed path $P_a: u=z_0\to z_1\to\dots\to z_r=v$ ($r\ge 2$) with internal vertices $z_1,\dots,z_{r-1}$ of in-degree $1$ and out-degree $1$.
+\item \textbf{Parallel arc duplication:} replacing any arc $a=(u,v)$ by parallel copies $a_1,\dots,a_s$ with the same endpoints.
+\end{enumerate}
+In particular, weighted Edmonds--Giles ($\nu=\tau$ for all $w\ge 0$) holds for every non-bipartite, cyclic digraph obtained from any polytree-reachability bipartite digraph via any sequence of these operations.
+\end{theorem}
+
+\begin{proof}
+(1) Let $D'$ be obtained from $D$ by replacing $v$ with a strongly connected digraph $H_v$, and let $w'\in\Z_{\ge 0}^{A(D')}$. Since $H_v$ is strongly connected, any dicut shore $U'$ of $D'$ satisfies either $V(H_v)\subseteq U'$ or $V(H_v)\cap U'=\emptyset$. Hence no arc of $A(H_v)$ crosses any dicut of $D'$, and the dicuts of $D'$ coincide with the dicuts of $D$ under the same weights $w = w'|_{A(D)}$. Thus $\tau(D',w')=\tau(D,w)$, and any $\tau$-dijoin packing of $(D,w)$ extends to $(D',w')$ by assigning weight $0$ to all arcs of $A(H_v)$.
+
+(2) Let $D'$ be obtained from $D$ by subdividing $a=(u,v)$ into the directed path $P_a$ with arcs $e_1,\dots,e_r$ ($e_j=(z_{j-1},z_j)$), and let $w'\in\Z_{\ge 0}^{A(D')}$. Define $w\in\Z_{\ge 0}^{A(D)}$ by setting $w(a) := \min_{1\le j\le r} w'(e_j)$ and $w(b):=w'(b)$ for all $b\neq a$. Take any dicut shore $U'$ of $D'$ ($\delta^-_{D'}(U')=\emptyset$):
+\begin{itemize}
+\item If $u,v\in U'$, then $v=z_r\in U'\implies z_{r-1}\in U'\implies\dots\implies z_1\in U'$, so no arc of $P_a$ crosses $\delta^+_{D'}(U')$.
+\item If $u,v\notin U'$, then no $z_j$ can lie in $U'$ (otherwise $z_j\in U'\implies\dots\implies u\in U'$), so again no arc of $P_a$ crosses $\delta^+_{D'}(U')$.
+\item We cannot have $u\notin U'$ and $v\in U'$ (since $v\in U'\implies u\in U'$).
+\item If $u\in U'$ and $v\notin U'$, then $U'\cap\{z_0,\dots,z_r\} = \{z_0,\dots,z_{j-1}\}$ for a unique index $j\in\{1,\dots,r\}$, so $P_a$ crosses $\delta^+_{D'}(U')$ in the single arc $e_j$.
+\end{itemize}
+Conversely, for any dicut shore $U$ of $D$ with $u\in U, v\notin U$, choosing $j^*\in\arg\min_{1\le j\le r} w'(e_j)$ and setting $U' := U\cup\{z_1,\dots,z_{j^*-1}\}$ yields a dicut shore of $D'$ with $w'(\delta^+_{D'}(U')) = w(\delta^+_D(U))$. Hence $\tau(D',w')=\tau(D,w)$. Now let $J^{(1)},\dots,J^{(\tau)}$ be a $\tau$-dijoin packing of $(D,w)$. Define $J'^{(k)}\in\Z_{\ge 0}^{A(D')}$ by setting $J'^{(k)}(e_j) := J^{(k)}(a)$ for every $j=1,\dots,r$ and $J'^{(k)}(b):=J^{(k)}(b)$ for all $b\neq a$. Then for every $j$,
+\[
+\sum_{k=1}^\tau J'^{(k)}(e_j) = \sum_{k=1}^\tau J^{(k)}(a) \le w(a) = \min_{1\le l\le r} w'(e_l) \le w'(e_j),
+\]
+and for every dicut shore $U'$ of $D'$, $J'^{(k)}(\delta^+_{D'}(U')) = J^{(k)}(\delta^+_D(U'\cap V(D))) \ge 1$. Thus $J'^{(1)},\dots,J'^{(\tau)}$ is a valid $\tau$-dijoin packing of $(D',w')$.
+
+(3) Merging parallel copies $a_1,\dots,a_s$ into a single arc $a$ of weight $w(a)=\sum_{l=1}^s w'(a_l)$ preserves all dicut weights identically, and any integer decomposition $\sum_{k=1}^\tau J^{(k)}(a)\le \sum_{l=1}^s w'(a_l)$ lifts greedily to nonnegative integers $J'^{(k)}(a_l)$ with $\sum_k J'^{(k)}(a_l)\le w'(a_l)$ and $\sum_l J'^{(k)}(a_l) = J^{(k)}(a)$.
+\end{proof}
+
+Next we record a useful elementary consequence of the already established SSC packing theorem for orientations of complete joins and cographs ($P_4$-free graphs). The closure facts just proved and the following consequence are not asserted as independent novelty.
+
+\begin{theorem}[Complete Joins, Complete Multipartite Digraphs, and Cographs]\label{thm:cographs}
+Let $D=(V,A)$ be any orientation of a complete join $G_1\vee G_2$ ($V=V_1\sqcup V_2$ with $V_1,V_2\neq\emptyset$ and an arc in at least one direction between every $u\in V_1$ and every $v\in V_2$). Then the condensation DAG $\bar{D}$ is source-sink connected, with directed distance at most $2$ from every source to every sink.
+
+Consequently, weighted Edmonds--Giles ($\nu(D,w)=\tau(D,w)$ for all $w\in\Z_{\ge 0}^A$) and Woodall's Conjecture ($\nu(D)=\tau(D)$) hold for all orientations of:
+\begin{enumerate}
+\item every complete join $G_1\vee G_2$ ($V_1,V_2\neq\emptyset$),
+\item every complete multipartite graph, and
+\item every cograph ($P_4$-free graph), with arbitrary directed cycles and arbitrary arc weights.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $s$ be any source and $t$ any sink of $\bar{D}$ (viewed as SCCs of $D$). If $s=t$, then $s$ reaches $t$ at distance $0$. Assume $s\neq t$, and pick arbitrary vertices $u\in s$ and $v\in t$.
+\begin{itemize}
+\item \emph{Case 1 ($u$ and $v$ lie in different sides of $V_1\sqcup V_2$):} By definition of the complete join, there is an arc between $u$ and $v$ in $D$, inducing an arc between $s$ and $t$ in $\bar{D}$. Because $s$ has in-degree $0$ and $t$ has out-degree $0$ in $\bar{D}$, this arc must be oriented $s\to t$, giving distance $1$.
+\item \emph{Case 2 ($u$ and $v$ lie in the same side, say $u,v\in V_1$):} Pick any vertex $z\in V_2\neq\emptyset$, and let $c(z)$ be the SCC of $z$ in $\bar{D}$. Since $u\in V_1, z\in V_2$, there is an arc between $u$ and $z$, so in $\bar{D}$ either $c(z)=s$ or $s\to c(z)$ (as $s$ is a source). Similarly, since $v\in V_1, z\in V_2$, either $c(z)=t$ or $c(z)\to t$ (as $t$ is a sink). In every subcase, $s\leadsto c(z)\leadsto t$ in $\bar{D}$ with distance at most $2$.
+\end{itemize}
+Thus $\bar{D}$ is source-sink connected, so, when a nonempty dicut exists, $\nu(D,w)=\tau(D,w)$ follows from Schrijver's theorem~\cite{Schrijver1982} (and Feofiloff--Younger~\cite{FeofiloffYounger1987}); otherwise our no-dicut convention applies. Every connected cograph on at least $2$ vertices is a complete join $G_1\vee G_2$ (by the cotree characterization of $P_4$-free graphs), every complete multipartite graph with $\ge 2$ parts is a complete join, and disconnected digraphs decompose independently across connected components.
+\end{proof}
+
+\section{Polyhedral Sharpness Boundaries}
+
+We now establish two exact polyhedral boundaries showing that (a) total unimodularity of $M_{\min}(D)$ does not extend to general bipartite digraphs---failing already on the $3$-cube $Q_3$---and (b) integrality of the peeling polytope $P(D,w,\tau)$ fails even inside the SSC class on a $6$-vertex triangular prism.
+
+\begin{theorem}[Sharpness of Minimal-Dicut TU and Peeling Integrality]\label{thm:sharpness}
+\leavevmode
+\begin{enumerate}
+\item \textbf{Failure of TU on the Bipartite $3$-Cube $Q_3$:} Let $Q_3$ be the $8$-vertex, $12$-arc bipartite $3$-cube on $\{0,\dots,7\}$ with all arcs oriented from even-parity sources $\{0,3,5,6\}$ to odd-parity sinks $\{1,2,4,7\}$. Then $Q_3$ has $12$ minimal dicuts ($4$ source stars, $4$ sink stars, and $4$ size-$6$ dicuts), and $M_{\min}(Q_3)$ contains the $3\times 3$ submatrix
+\[
+\begin{pmatrix} 1 & 0 & 1 \\ 1 & 1 & 0 \\ 0 & 1 & 1 \end{pmatrix}
+\]
+of determinant $2$. Hence $M_{\min}(Q_3)$ is not totally unimodular.
+\item \textbf{Failure of Peeling-Polytope Integrality Inside SSC Digraphs:} Let $D_{\mathrm{prism}}$ be the $6$-vertex, $9$-arc acyclic orientation of the triangular prism with arc list
+\[
+A = \bigl[(0,1),\,(2,1),\,(0,2),\,(3,4),\,(4,5),\,(3,5),\,(3,0),\,(4,1),\,(5,2)\bigr]
+\]
+and weight vector $w = (0,1,1,1,0,1,1,1,1)$. Then:
+\begin{itemize}
+\item $D_{\mathrm{prism}}$ is source-sink connected (unique source $3$, unique sink $1$);
+\item $\tau(D_{\mathrm{prism}}, w) = \nu(D_{\mathrm{prism}}, w) = 2$, witnessed by the explicit arc-disjoint $2$-dijoin packing $J^{(1)} = \{(3,0),(0,2),(2,1)\}$ and $J^{(2)} = \{(3,4),(4,1),(3,5),(5,2)\}$;
+\item Yet the peeling polytope $P(D_{\mathrm{prism}}, w, 2)$ is non-integral: the rational point
+\[
+x^* = \Bigl(0,\,\tfrac{1}{2},\,1,\,0,\,0,\,\tfrac{1}{2},\,\tfrac{1}{2},\,\tfrac{1}{2},\,0\Bigr)
+\]
+is a fractional extreme point of $P(D_{\mathrm{prism}}, w, 2)$, uniquely determined by $9$ linearly independent active constraints over $\Q$.
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) The $12$ arcs of $Q_3$ are $a_0=(0,1)$, $a_1=(0,2)$, $a_2=(0,4)$, $a_3=(3,2)$, $a_4=(3,1)$, $a_5=(3,7)$, $a_6=(5,4)$, $a_7=(5,7)$, $a_8=(5,1)$, $a_9=(6,7)$, $a_{10}=(6,4)$, $a_{11}=(6,2)$. For each sink $t\in\{2,4,7\}$, the set $U_t := \{t\}\cup N^-(t)$ satisfies $\delta^-(U_t)=\emptyset$ and produces a minimal dicut of size $6$:
+\begin{align*}
+C^{(2)} &= \delta^+(\{2,0,3,6\}) = \{a_0,a_2,a_4,a_5,a_9,a_{10}\},\\
+C^{(4)} &= \delta^+(\{4,0,5,6\}) = \{a_0,a_1,a_7,a_8,a_9,a_{11}\},\\
+C^{(7)} &= \delta^+(\{7,3,5,6\}) = \{a_3,a_4,a_6,a_8,a_{10},a_{11}\}.
+\end{align*}
+Restricting rows $(C^{(2)}, C^{(7)}, C^{(4)})$ to the three arcs entering sink $1$, namely $(a_4, a_8, a_0)$, yields
+\[
+\begin{pmatrix}
+1 & 0 & 1 \\
+1 & 1 & 0 \\
+0 & 1 & 1
+\end{pmatrix},
+\]
+whose determinant is $2$.
+
+(2) In $D_{\mathrm{prism}}$, vertex $3$ has in-degree $0$, vertex $1$ has out-degree $0$, and every other vertex has both positive in-degree and positive out-degree; moreover, $3\to 4\to 5\to 2\to 1$ and $3\to 0\to 2\to 1$ show acyclicity and SSC. Since $J^{(1)}$ is a directed $3\to 1$ path and $J^{(2)}$ contains the directed $3\to 4\to 1$ path, both hit every dicut separating $3$ from $1$, and $J^{(1)}+J^{(2)}\le w$, so $\nu(D_{\mathrm{prism}}, w) \ge 2$. Conversely, $\delta^-(\{1\}) = \{a_0,a_1,a_7\}$ has weight $0+1+1=2$, so $\tau(D_{\mathrm{prism}}, w) = \nu(D_{\mathrm{prism}}, w) = 2$.
+
+For $x^* = (0,\tfrac{1}{2},1,0,0,\tfrac{1}{2},\tfrac{1}{2},\tfrac{1}{2},0)$, exact evaluation over all dicuts of $D_{\mathrm{prism}}$ confirms $0\le x^*_i\le w_i$ and $1\le x^*(C)\le w(C)-1$ for every $C\in\Cfam(D_{\mathrm{prism}})$. Five coordinates are tight at box bounds ($x^*_0=x^*_3=x^*_4=x^*_8=0$, $x^*_2=1$). On the remaining four coordinates $(x_1, x_5, x_6, x_7)$, four dicut constraints are tight at $x^*$:
+\begin{align*}
+U_1=\{3\},\;\; \delta^+(U_1)=\{a_3,a_5,a_6\}\; (w=3,\text{ lower bound }1):&\quad x_5 + x_6 = 1,\\
+U_2=\{0,3,4\},\;\; \delta^+(U_2)=\{a_0,a_2,a_4,a_5,a_7\}\; (w=3,\text{ upper bound }2):&\quad x_5 + x_7 = 1,\\
+U_3=\{3,4,5\},\;\; \delta^+(U_3)=\{a_6,a_7,a_8\}\; (w=3,\text{ lower bound }1):&\quad x_6 + x_7 = 1,\\
+U_4=\{0,2,3,4,5\},\;\; \delta^+(U_4)=\{a_0,a_1,a_7\}\; (w=2,\text{ lower/upper bound }1):&\quad x_1 + x_7 = 1.
+\end{align*}
+The resulting $4\times 4$ coefficient matrix on $(x_1,x_5,x_6,x_7)$ is
+\[
+\begin{pmatrix}
+0 & 1 & 1 & 0 \\
+0 & 1 & 0 & 1 \\
+0 & 0 & 1 & 1 \\
+1 & 0 & 0 & 1
+\end{pmatrix},
+\]
+whose determinant is $2\neq 0$. Together with the $5$ tight box equations, these form $9$ linearly independent active constraints over $\Q$, uniquely determining $x^*$. Hence $x^*$ is a fractional extreme point of $P(D_{\mathrm{prism}}, w, 2)$.
+\end{proof}
+
+\section{Deterministic Verification and Open Directions}
+\paragraph{Research disclosure.} Assisted by Gemini and independently reviewed and corrected by dot. Targeted checks found no equivalent statement of the explicit polytree-reachability structural theorem; priority is provisional. The general TU and network-matrix facts, known packing classes, and standard closure operations are not new contributions.
+
+The accompanying pure-Python-stdlib script \texttt{verify.py} checks all cut memberships, packing feasibility, determinants, and ranks with exact integer and rational (\texttt{fractions.Fraction}) arithmetic. It also samples finite graph orientations pseudorandomly; these tests supplement the proofs and do not establish the general structural theorem:
+\begin{enumerate}
+\item Verifies Theorem~\ref{thm:polytree-tu} across $60$ weakly connected polytree-reachability bipartite digraphs ($10$ structured families---bipartite Ferrers $k=2,3,4$, alternating path/star/$Y$-tree block blowups including $P_4(2,2,2,2)$ and $P_6(2,2,2,2,2,2)$, in- and out-arborescences, and a mixed polytree---plus $50$ deterministic pseudo-random polytrees): $100\%$ of minimal dicuts lie in $N(\Tnet)$, and $800/800$ exact integer submatrix determinants lie in $\{-1,0,1\}$.
+\item Verifies Theorem~\ref{thm:closures} on an explicit non-bipartite cyclic SCC-blowup and series-subdivision extension ($\tau=\nu=2$) and on a non-trivial $0/1$-weighted Ferrers digraph ($\tau=\nu=2$).
+\item Verifies Theorem~\ref{thm:cographs} on $100$ deterministic connected cographs ($n\in\{6,7,8\}$, $90$ containing directed cycles): every condensation DAG is SSC with source-to-sink distance at most $2$.
+\item Verifies Theorem~\ref{thm:sharpness}(1) on $Q_3$ ($12$ minimal dicuts, exact determinant $|\det|=2$) and Theorem~\ref{thm:sharpness}(2) on $D_{\mathrm{prism}}$ (SSC, explicit $2$-dijoin packing, exact active-constraint rank $9/9$ over $\Q$).
+\end{enumerate}
+
+Two natural open directions emerge from these results: (i) determining whether weighted Edmonds--Giles holds for all \emph{distance-hereditary} digraphs (which generalize both cographs and tree-of-blocks via splits/$1$-joins), and (ii) determining whether weighted Edmonds--Giles holds for all \emph{non-bipartite Ferrers-reachable} digraphs (arbitrary condensation DAGs whose source-to-sink reachability is $2K_2$-free), which would bridge SSC digraphs ($k=1$) and Guenin--Williams's Conjecture~1.5~\cite{GueninWilliams2005}.
+
+\begin{thebibliography}{9}
+
+\bibitem{ACZ2023}
+A.~Abdi, G.~Cornu\'ejols, and M.~Zlatin,
+\emph{On packing dijoins in digraphs and weighted digraphs},
+SIAM J.\ Discrete Math.\ \textbf{37} (2023), no.~4, 2417--2461.
+
+\bibitem{CLR2026}
+G.~Cornu\'ejols, S.~Liu, and R.~Ravi,
+\emph{A min-max relation on dicuts and dijoins in weighted chordal digraphs},
+J.\ Graph Theory \textbf{113} (2026), no.~3, arXiv:2501.10918.
+
+\bibitem{EdmondsGiles1977}
+J.~Edmonds and R.~Giles,
+\emph{A min-max relation for submodular functions on graphs},
+Ann.\ Discrete Math.\ \textbf{1} (1977), 185--204.
+
+\bibitem{FeofiloffYounger1987}
+P.~Feofiloff and D.~H.~Younger,
+\emph{Directed cut transversal packing for source-sink connected graphs},
+Combinatorica \textbf{7} (1987), 255--263.
+
+\bibitem{GueninWilliams2005}
+B.~Guenin and A.~Williams,
+\emph{Advances in packing directed joins},
+Electron.\ Notes Discrete Math.\ \textbf{19} (2005), 249--255.
+
+\bibitem{HoffmanKruskal1956}
+A.~J.~Hoffman and J.~B.~Kruskal,
+\emph{Integral boundary points of convex polyhedra},
+in \emph{Linear Inequalities and Related Systems}, Ann.\ of Math.\ Stud.\ \textbf{38}, Princeton Univ.\ Press, 1956, pp.~223--246.
+
+\bibitem{Schrijver1980}
+A.~Schrijver,
+\emph{A counterexample to a conjecture of Edmonds and Giles},
+Discrete Math.\ \textbf{32} (1980), no.~2, 213--214.
+
+\bibitem{Schrijver1982}
+A.~Schrijver,
+\emph{Min-max relations for directed graphs},
+Ann.\ Discrete Math.\ \textbf{16} (1982), 261--280.
+
+\bibitem{Schrijver1986}
+A.~Schrijver,
+\emph{Theory of Linear and Integer Programming},
+Wiley, Chichester, 1986.
+
+\bibitem{Woodall1976}
+D.~R.~Woodall,
+\emph{Menger and K\"onig systems},
+in \emph{Theory and Applications of Graphs}, Lecture Notes in Math.\ \textbf{642}, Springer, 1978, pp.~620--635.
+
+\end{thebibliography}
+
+\end{document}
+

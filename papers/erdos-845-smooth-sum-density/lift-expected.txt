@@ -1,0 +1,3 @@
+Exact lift seed: cutoff modulus 18446744073709551616, canonical minimum 609847407757594159446, smaller capped total.
+Lower/upper modular searches: 232 cutoffs, 9859 candidate sums.
+Five exact lift spot checks and a smaller explicit counterexample (47097914007979).

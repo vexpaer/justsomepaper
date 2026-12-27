@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Exact Evaluation of the CAT(0)-SPN Geometric-Median Relaxation, Sharp Odd-Order Asymptotic Rank Bounds, and a Geodesic-Hull Barrier for Problem 8.3"
+authors:
+  - family-names: Wang
+    given-names: Ximing
+date-released: 2026-12-13
+version: "1.0.0"
+repository-code: "https://github.com/vexpaer/justsomepaper/tree/main/papers/odd-order-asymptotic-rank-cat0-spn-barrier"

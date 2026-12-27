@@ -1,0 +1,276 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Atoms in the optimal-spread law for smooth sums}
+\author{Ximing Wang\quad(with AI assistance)}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two exact spreads, $3^{10}/2^{14}$ and $3^{22}/2^{33}$, each occur as
+the optimum for a positive proportion of all integers in the distinct
+$3$-smooth sum problem. Thus the counting densities have actual upward
+jumps at these ratios, even though both ratios are too small for
+almost-everywhere representation. More generally, the limiting law
+of the optimum on every macroscopic scaling band for coprime bases
+is absolutely continuous off a countable set of possible atoms at
+ratios of denominations. Finally, density-one coverage is equivalent
+to closed modular feasibility for every residue in the radix inverse
+limit, and the density-one threshold is the monotone limit of explicitly
+computable algebraic finite thresholds of degree at most two.
+\end{abstract}
+
+\section{A deterministic survival lock}
+We use the scaled congruence process and cutoff-localization theorem
+of the radix-population supplement \cite{profile}. In a window
+$[x,Cx]$ with weights $2^ip^j$, $p=3$, $i\in\mathbb Z$, $j\ge0$,
+let $L_j=3^j s_j$ be the least weight in row $j$ at least $x$.
+Here $s_j$ is a power of $2$, and $L_j/x\in[1,2)$. For $j\ge1$
+write $r_j=s_{j-1}/s_j\in\{2,4\}$ and let $Q_j$ be one more
+than the largest row digit. For a fixed ternary residue through row
+$j-1$, let $N_j$ be the number of compatible partial sums;
+reaching zero is irreversible. The least possible population
+after the next residue digit is
+\[
+         \left\lfloor(r_j N_j+Q_j-r_j)/3\right\rfloor.
+\]
+This is an exact lower bound for all extensions of the already
+specified residue because the ascending carry image is an arithmetic
+interval and the new residue chooses one offset modulo $3$.
+
+\begin{lemma}[Lock at four]\label{lem:lock}
+Suppose $32/9\le C<4$. At any row with $r_j=2$, having
+population $N_{j+1}\ge4$ guarantees survival in that window for
+every further extension of the ternary residue.
+\end{lemma}
+\begin{proof}
+Immediately after an $r_j=2$ row the phase $t=L_j/x$ lies in
+$[3/2,2)$. A row with $r_j=4$ multiplies the phase by $3/4$;
+a row with $r_j=2$ multiplies it by $3/2$. Between successive
+$r_j=2$ rows there is one $r=4$ row if $t<16/9$, and two
+otherwise. The corresponding return phases are $(9/8)t$ and
+$(27/32)t$. These statements include the equality $t=16/9$ in
+the double-$4$ case, since $L_j/x$ is always strictly below $2$.
+
+A row is bad if it permits only one denomination ($Q=2$ rather
+than $4$), which occurs only at phase $>C/2$. Thus all $r=4$ rows
+are good, and the $r=2$ row of a double-$4$ block is good
+(phase at most $27/16$). Any bad $r=2$ row must have phase
+$>16/9$, hence is immediately followed by a double-$4$ block.
+Put $f(N)=\lfloor4N/3\rfloor$, $g(N)=\lfloor(2N+2)/3\rfloor$,
+$k(N)=\lfloor2N/3\rfloor$. A good single block has worst map
+$g f$, a good double block $g f^2$, and a bad block $k f$.
+Now $g f(4)=g f^2(4)=4$ and $k f(4)=3$, while
+$g f^2(3)=4$. All maps are monotone.
+Pair each bad block with its following double good block;
+the population remains at least four at the ends of these
+combined blocks and at least three at all intermediate block ends.
+The intervening $r=4$ steps cannot reduce the population.
+\end{proof}
+
+\section{Two atoms}
+Let $\rho(n)$ be the optimal spread using distinct $3$-smooth
+summands. Denote the lower natural density of a set $S$ by
+$\underline d(S)$.
+\begin{theorem}\label{thm:atoms}
+The following explicit lower bounds hold:
+\[
+\begin{aligned}
+\underline d\{n:\rho(n)=3^{10}/2^{14}\}&\ge 1/(100\cdot3^{19}),\\
+\underline d\{n:\rho(n)=3^{22}/2^{33}\}&\ge 1/(200\cdot3^{29}).
+\end{aligned}
+\]
+For each displayed ratio, both upper and lower densities of
+$\{n:\rho(n)\le C\}$ jump upward at that value of $C$.
+\end{theorem}
+\begin{proof}
+Use $L=81/256$, $U=2/C$ and $V_k=k2^k/\log3$.
+The following data specify the exact residue checks. The first
+assertion in each row is: $R$ is absent from every strict
+window $[y,Cy)$, $L<y<U$, through the first $h$ rows modulo
+$3^h$. The second assertion is: the lift $R'$ modulo $3^{h'}$
+has reached population four after a radix-two row in the
+closed window with phase $x$.
+\[
+\begin{array}{c|r|r|c|r|r}
+ C&h&R&x&h'&R'\\\hline
+3^{10}/2^{14}&14&859430&27/64&19&5642399\\
+3^{22}/2^{33}&24&109736517197&3/8&29&674595590159
+\end{array}
+\]
+The first checks are finite. Enumerate weights through row $h-1$
+in $[L,CU]$, partition the phase interval at the events $w,w/C$,
+and test each interior event and each interval midpoint. There
+are 37 and 71 cells/points respectively. Keep the exact set of
+selected sums meeting the required residue through each row,
+with denominators dyadic and inverted modulo $3^j$; all final
+strict sets are empty. These replays are cross-checked by the
+ternary interval rule. At the fixed closed windows, direct
+subset enumeration with the same residue pruning gives the
+listed locked populations. Note that $R'\equiv R\pmod{3^h}$.
+
+In units of $V_k$, the physical endpoint band of a window
+with phase $y$ is $[y,(C-2)y]$. Take target interval $[a,b]$
+equal to $[.52,.54]$ in the first case and $[.53,.54]$ in the
+second. Both satisfy $L(C-2)<a<b<U$ and $x<a<b<(C-2)x$.
+The phase-localization theorem and endpoint concentration
+\cite{profile} imply, except for $o(V_k)$ integers in each
+target band, that any strict presentation has phase in $(L,U)$,
+and that a surviving closed representation in the fixed phase
+$x$ reaches the desired integer. The strict statement follows
+from the same virtual endpoints and concentration, which apply
+unaltered to strict windows with fixed $C>3$.
+For integers $n\equiv2^k R'\pmod{3^{h'}}$, the strict certificate
+rules out every strict window, whereas Lemma~\ref{lem:lock}
+ensures the closed one survives. This yields
+$(b-a)V_k/3^{h'}-o(V_k)$ exact optima in each scale band.
+Since the ratio $V_{k+1}/V_k$ tends to two, the lower density is
+at least $(b-a)/(2b\,3^{h'})$, exceeding the stated constants.
+Finally for every $C'<C$, the count at $C$ exceeds the count
+at $C'$ by at least the count of these exact optima; take
+upper and lower asymptotic densities and then $C'\uparrow C$.
+\end{proof}
+
+\section{Structure of the limiting law}
+For arbitrary coprime bases $p,q>1$ with multiplicity cap $q-1$,
+use the notation of \cite{profile}:
+\[
+ \kappa=\frac{q-1}{\log p\log q},\quad
+ a=\frac{p-1}{2}\kappa,\quad b(C)=a+(C-p)\kappa,\quad
+ Y_k=q^k\log(q^k).
+\]
+Let $r$ be Haar on $\mathbb Z_p$ and $t$ be independent and
+uniform on a fixed compact interval of positive length in
+$(0,\infty)$. Define a limiting optimum by minimizing $C$ for
+which there is a phase $x$ admitting the closed residue
+survival test and $ax\le t\le b(C)x$.
+
+\begin{theorem}\label{thm:law}
+For integers sampled uniformly on the corresponding interval
+at scale $Y_k$, optimal spreads converge weakly to this law.
+The law has an absolutely continuous part and at most countably
+many atoms, all at ratios $p^i q^j$ with integral $i,j$.
+In particular it has no singular-continuous part.
+\end{theorem}
+\begin{proof}
+Fix a compact ratio range $[C_1,C_2]$ with $p<C_1<C_2$;
+we may take $C_2$ above a known universal bound. Restrict
+phase $x$ to the compact range forced by $ax\le t\le b(C)x$.
+The endpoint variables $(x,y)=(x,Cx)$ meet only $O(h+1)$
+coin thresholds each through row $h$, hence $O((h+1)^2)$
+different configurations including boundaries.
+In the proof of the profile theorem the positive drift and
+Azuma bound for first death at row $h$ are uniform in all such
+phases and all $C$ here, because the extra-capacity window
+contains a fixed interval of positive rotation frequency.
+A union bound over configurations gives
+$O((h+1)^2 e^{-c h})$ for first death at that row in any such
+window. This is summable. Consequently for Haar almost every
+$r$ there is a single finite $H(r)$ such that survival through
+$H(r)$ is equivalent to infinite survival \emph{simultaneously}
+for all parameters in the compact range.
+
+We can increase $H(r)$ to make $r\not\equiv0\pmod{p^{H(r)}}$,
+except for the null singleton $r=0$. Enumerate the finitely
+many nonempty low-row subsets (with bounded multiplicity)
+in the allowed compact weight range that give this residue.
+A subset with least and greatest weights $l,u$ fits the
+annulus and the closed endpoint band exactly when
+\[
+             \max(u/C,t/b(C))\le \min(l,t/a).
+\]
+Thus its least possible admissible ratio, above $p$, is
+\[
+              \max\left\{u/l,quad a u/t,quad
+                   p+(t/l-a)/\kappa\right\}.
+\]
+Taking the minimum over the finite list gives the optimum
+on the interior of the chosen ratio range, with clipping at
+artificial range boundaries irrelevant. For fixed $r$ this is
+a function made of finitely many pieces, each constant, linear
+with nonzero slope, or of the form $a u/t$ with nonzero derivative.
+Finiteness follows because such curves have at most finitely
+many intersections unless identical. The pushforward of
+Lebesgue measure on $t$ is therefore absolutely continuous
+away from the constants $u/l$, and these constants are ratios of
+denominations. Mixture in $r$ preserves absolute continuity
+off the common countable set by Fubini. Countable compact
+exhaustion accounts for all $C>p$, and no mass is at $p$ or
+below: the critical count is $o(X)$ and the near-critical
+upper density tends to zero as $C\downarrow p$.
+
+At each fixed $C>p$ the distribution function of the proposed
+law agrees with the integrated profile in \cite{profile};
+the closed endpoint condition and its open counterpart agree
+in the integral. Closed feasibility on compact phase ranges
+also implies that the optimum, when positive, is attained.
+The profile theorem thus gives convergence at all continuity
+points of the distribution, hence weak convergence. The same
+arguments apply to a bin extending to zero by discarding an
+arbitrarily short initial segment.
+\end{proof}
+
+\section{Computable finite thresholds for density one}
+\begin{theorem}\label{thm:compact}
+For closed ratios, the density-one threshold $C_{\rm ae}$
+is attained and is the increasing limit of explicitly
+computable algebraic lower bounds of degree at most two.
+For fixed $C>p$, density one holds if and only if for every
+$(r,t)\in \mathbb Z_p\times[1,q]$ there is a phase with closed
+residue survival and target band
+\[
+        \tfrac{p-1}{2}x\le t\le
+        \big(C-\tfrac{p+1}{2}\big)x .
+\]
+\end{theorem}
+\begin{proof}
+Here $t$ has been rescaled by $1/\kappa$ and is confined to
+one $q$-adic period. Phase ranges are compact, uniformly for
+$C$ up to a fixed universal bound. Closed finite-stage tests
+are compact, and nested projection gives compact feasibility
+for infinite survival. Therefore failure of the stated closed
+condition at any $(r,t)$ persists in a product-open neighborhood
+of positive measure (at endpoints use the interval's relative
+topology or the scaling identity). By the profile theorem such a
+failure prevents density one. Conversely, if there is no
+failure, the open-band profile agrees with closed feasibility
+almost everywhere and yields density one.
+
+Let $C_h$ be the smallest ratio making the finite test through
+$h$ valid for all $p^h$ residues and all $t\in[1,q]$. It is
+monotone increasing in $h$. For an enumerated nonempty subset
+of the first $h$ rows with endpoints $l,u$, its contribution
+at ratio $C$ activates when $C\ge u/l$ and is the interval
+\[
+       \left[\frac{(p-1)u}{2C},                    \left(C-\frac{p+1}{2}\right)l\right]
+                    \cap[1,q].
+\]
+For a residue zero the empty subset imposes no restriction in
+a finite test. All coin weights that can qualify are in a fixed
+compact range and rational. For each residue covering $[1,q]$
+by this finite union can change only at a rational activation
+threshold, at a rational equality of an interval endpoint with
+$1$ or $q$, or when a right endpoint coincides with a left
+endpoint. The latter gives a quadratic with rational coefficients.
+Thus $C_h$ is exactly computable by finite enumeration and
+has degree at most two. The same argument allows an initial
+lower clipping value $p$, which is rational.
+
+Finally take $C=\sup_h C_h$ (finite by the known upper bound).
+For each residue and target all finite tests succeed at this
+closed ratio, and nested compactness gives one phase satisfying
+them all. This proves density one at $C$ and identifies it as the
+threshold.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{profile} X. Wang (with AI assistance).
+\emph{The distribution of short smooth sums: a radix population process
+and an almost-everywhere obstruction}. Supplement to the Erdős \#845
+density threshold, version 1.2.0, 2026.
+\end{thebibliography}
+\end{document}
+

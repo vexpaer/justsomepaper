@@ -1,0 +1,315 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.78in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang},pdftitle={Nested-lattice tensor gadgets for exact Smith profiles}}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}\newtheorem{corollary}{Corollary}
+\title{Nested-Lattice Tensor Gadgets for Exact Homocyclic Smith Profiles:\\A Construction Criterion and Small-Modulus Obstructions}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 26, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We isolate a nonorthogonal triangular block construction for exact
+homocyclic signed presentations. Its conditions are preserved by taking
+Kronecker powers of the individual signed blocks, so a finite gadget
+of order $d$ and modulus $s>\sqrt d$ would yield a genuine exact
+high-rank, high-scale family. We prove a necessary nested-lattice
+length inequality, valid for prime powers as well as primes, that
+bounds the signed modular ranks of the endpoint and adjacent-cross
+matrices. It rules out high-scale gadgets for moduli two and three
+at every block count. Exact enumeration of ternary evaluation
+patterns over $\mathbb F_5$ gives additional finite exclusions.
+A dyadic partition construction supplies true boundary-scale
+gadgets, with nonorthogonal unimodular residual multipliers,
+demonstrating that the criterion is not vacuous. No exact
+high-scale witness beyond one half is claimed.
+\end{abstract}
+\section{Triangular block criterion}
+A \emph{signed} matrix has entries in $\{0,\pm1\}$.
+Fix integers $m\ge2,d\ge1,s>1$ and signed nonsingular
+$d$-square matrices $X_i,Y_i$, $1\le i\le m$, satisfying
+\begin{align}
+ X_iY_i&=s B_i,\quad B_i\in GL_d(\mathbb Z),\label{diag}\\
+ X_iY_j&\text{ is signed}\quad(i<j),\label{upper}\\
+ X_iY_j&\in sM_d(\mathbb Z)\quad(i>j).\label{lower}
+\end{align}
+In contrast to the previous orthogonal-line star
+\cite{star}, the diagonal residual multiplier need not
+be scalar or orthogonal, and lower residual blocks are allowed.
+\begin{theorem}[Tensor-amplifiable criterion]\label{criterion}
+For every integer $t\ge1$, there is a signed square matrix of
+size $(m+1)d^t$ whose Smith form has exactly $d^t$ unit
+factors and $md^t$ factors all equal to $s^t$.
+If $s=p^a$ for a fixed prime $p$, the grounded-cycle Tate-grid
+replay gives exact primary homocyclicity at rank fraction
+$m/(m+1)$ and every limiting positive logarithmic scale
+$\lambda\le\log_d s$, as $R=\min(P,Q/P)\to\infty$ in the
+fixed-depth $(2,2)$ model. All smaller limiting rank fractions
+at the same scales follow by unit padding. Thus a finite
+gadget with $s>\sqrt d$ would cross the existing one-half
+scale boundary.
+\end{theorem}
+\begin{proof}
+Write $D=d^t$, $\widehat X_i=X_i^{\otimes t}$,
+$\widehat Y_i=Y_i^{\otimes t}$. Form the $(m+1)$-square
+matrix of $D$-blocks with top-left block $I_D$, top row
+$\widehat Y_j$, left column $\widehat X_i$, and residual
+blocks $W_{ij}=\widehat X_i\widehat Y_j$ if $i<j$,
+$W_{ij}=0$ otherwise. All entries are signed by
+\eqref{upper} and tensor multiplication. Elimination of the
+unit corner leaves $S_{ij}=W_{ij}-\widehat X_i\widehat Y_j$.
+This is $-s^t K$, where $K$ is block lower triangular and
+has unimodular diagonal blocks $B_i^{\otimes t}$.
+All its lower blocks are integral by \eqref{lower}.
+Hence $K$ is unimodular and the asserted Smith form is exact.
+
+As in the established replay \cite{replay,entropy}, a
+signed matrix of size $n\le U=\min(P,\lfloor Q/(P-1)\rfloor)$
+has $(P-1)\lfloor P/n\rfloor$ realizable copies with only unit
+pivots added. Choose
+$t=\lfloor\lambda\log R/\log s-\sqrt{\log R}\rfloor$,
+positive eventually. Then $n=(m+1)d^t=o(U)$ for all
+$\lambda\le\log_d s$ and
+$t\log s=(\lambda+o(1))\log R$. Packing the copies gives
+the asserted rank fraction and exponent; to decrease the rank,
+allocate the desired fixed share of left blocks and fill the
+rest with unit relations. No nontrivial factors of other orders
+are introduced.
+\end{proof}
+This is a conditional construction criterion at high scale,
+not a claim that a witness above scale one half has been found.
+The ordinary entropy bound forces
+$\log_d s\le(m+1)/(2m)$, by taking determinants of the
+matrices in Theorem~\ref{criterion} and using Hadamard.
+
+\section{The nested local-lattice obstruction}
+Fix a prime power $p^a\Vert s$. Let $\nu(M)$ denote the
+nondecreasing local Smith valuations of a nonsingular integral
+matrix $M$ over $\mathbb Z_p$, and define
+\[
+    w_a(M)=\sum_{e\in\nu(M)}(a-e).
+\]
+In the uses below all valuations lie in $[0,a]$.
+\begin{theorem}[Length budget]\label{budget}
+The following exact identity holds:
+\[
+ ad=w_a(Y_1)+\sum_{i=1}^{m-1}w_a(X_iY_{i+1})+w_a(X_m).
+\]
+All $m+1$ matrices in the right side are signed nonsingular.
+For odd $p$, if $k_p(d)$ is any lower bound on the mod-$p$
+rank of a nonsingular signed $d$-square matrix, then
+\[
+                 d\ge (m+1)k_p(d).
+\]
+For $1\le u\le a$ with $p^u\ge3$, the uniform bound
+\[
+    ad\ge(m+1)(a-u+1)\lceil\log_3(2d+1)\rceil
+\]
+also holds. In particular for odd $p$ one may take
+$k_p(d)=\lceil\log_3(2d+1)\rceil$.
+\end{theorem}
+\begin{proof}
+In the free $\mathbb Z_p$ module $V=\mathbb Z_p^d$, let
+$L_i=Y_iV$. Equation \eqref{diag} says
+$X_iL_i=sV$, so $L_i=X_i^{-1}(sV)$. Integrality of $X_i,Y_i$
+gives $sV\subseteq L_i\subseteq V$. By \eqref{lower},
+$L_j\subseteq L_i$ whenever $j<i$. Thus
+\[
+ sV\subseteq L_1\subseteq L_2\subseteq\cdots\subseteq L_m\subseteq V.
+\]
+Let $\operatorname{len}$ be composition length over $\mathbb Z_p$.
+The first interval has length $ad-\nu_p(\det Y_1)=w_a(Y_1)$;
+the last has length $\nu_p(\det Y_m)=ad-\nu_p(\det X_m)=w_a(X_m)$.
+The map $X_i$ sends $L_i$ to $sV$ and
+$L_{i+1}$ to $X_iY_{i+1}V$, so the intermediate interval
+has length $ad-\nu_p(\det(X_iY_{i+1}))=w_a(X_iY_{i+1})$.
+These images lie between $sV$ and $V$, hence all the relevant
+valuations belong to $[0,a]$. Summing the interval lengths proves
+the identity. Each unit local elementary divisor contributes
+$a$; this gives the mod-$p$ rank inequality.
+
+More generally let $M$ be any one of the signed matrices,
+and let $z$ count its valuations below $u$. Its image modulo
+$p^u$ is generated, in a Smith left basis, by the first $z$
+basis columns multiplied by their respective powers of $p$.
+The first $z$ such basis columns have a $z$-square coordinate
+minor invertible over $\mathbb Z_p$ (choose independent rows
+modulo $p$). Projection to those $z$ coordinates is therefore
+injective on this image modulo $p^u$: equality after projection
+implies equality of the $z$ coefficient residues after inverting
+the minor, and hence equality in the full module. The $2d+1$
+vectors consisting of zero and the signed columns of $M$ with
+both signs are distinct modulo $p^u$ when $p^u\ge3$, because
+distinct entries in $\{0,\pm1\}$ have distinct residues and the
+columns are independent over $\mathbb Q$. After projection
+they are ternary vectors of length $z$, so $3^z\ge2d+1$.
+Each of these $z$ local valuations contributes at least
+$a-u+1$ to $w_a$. Apply this to all $m+1$ matrices in the
+length identity.
+\end{proof}
+This argument uses ordinary Smith diagonalization and module
+length, not any claim of novelty for lattice additivity or
+rank over finite fields.
+
+\begin{corollary}[No small prime high-scale gadgets]\label{small}
+There is no triangular gadget satisfying $s>\sqrt d$
+with $s=2$ or $s=3$, for any $m\ge2$.
+\end{corollary}
+\begin{proof}
+For $s=3$ high scale means $d\le8$.
+The bound $d\ge3\lceil\log_3(2d+1)\rceil$ fails for every
+$1\le d\le8$ (for $d\ge5$ its right side is $9$).
+For $s=2$ only $d\le3$ are possible. Hadamard excludes
+$d=1,2$ because $2>d^{(m+1)/(2m)}$.
+For $d=3$, every signed factor $X_i,Y_i$ has determinant
+power of two in magnitude, and determinant at most $3^{3/2}$,
+so its determinant exponent lies in $\{1,2\}$ by
+$|\det X_i\det Y_i|=8$. The upper signed products force
+strictly increasing exponents for the $X_i$: a product
+$X_iY_j$ of determinant $2^{3+e_i-e_j}$ is at most $4$.
+This excludes $m\ge3$. At $m=2$ the only choice has
+$|\det X_2|=|\det Y_1|=4$. By \eqref{diag} their elementary
+valuations at two are at most one, so both have rank one
+modulo two. A rank-one mod-two reduction of a nonsingular
+signed matrix has no zero rows or columns: an all-even row
+or column would be literally zero. Thus the two reductions
+are the all-ones three-square matrix. Their product is odd
+entrywise, contrary to \eqref{lower}.
+\end{proof}
+
+\section{Finite ternary-pattern exclusions at five}
+We give a reproducible finite refinement over $\mathbb F_5$,
+using a general systematic-coordinate characterization.
+\begin{lemma}
+For a signed nonsingular $d$-square matrix of rank at most
+$k$ modulo an odd prime $p$, one can find $d$ distinct
+nonzero ternary row patterns up to sign in length $k$ and
+$d$ nonzero field linear forms up to sign on $\mathbb F_p^k$
+such that their evaluation table is ternary and has rational
+rank $d$ (allowing zero coordinates to pad rank below $k$).
+\end{lemma}
+\begin{proof}
+Select systematic independent columns over $\mathbb F_p$.
+Restriction to those columns injects the row space, and
+the entries of the original rows on them are ternary.
+Each other column is a field linear form in those coordinates.
+Choosing signs makes row patterns and linear forms canonical
+up to sign. Because $p$ is odd, each ternary residue has a
+unique ternary lift, and two rows (or columns) that coincide
+modulo $p$ up to sign coincide as integer vectors up to sign,
+contradicting real nonsingularity. Padding the systematic
+coordinates by zeros if necessary gives length $k$.
+Consequently the evaluations are exactly the signed matrix
+up to row and column signs.
+\end{proof}
+For $p=5,k=3$, there are 13 canonical input lines and 62
+canonical nonzero forms. No ternary evaluation rectangle
+has both at least seven rows and at least seven columns.
+For $p=5,k=4$, there are 40 input lines and 312 nonzero
+forms. No ternary rectangle with both sides at least twelve
+has real rank twelve or greater. The exact verifier
+enumerates these rectangles via the following finite
+closure method. Each form is represented by a bit mask of
+input lines on which it takes ternary values. Start at the full
+set of input lines and repeatedly intersect with one of
+the masks, retaining only sets of cardinality at least the
+cutoff. For any ternary rectangle, the intersection of the
+column masks contains its row set, and hence is retained.
+At that intersection take all columns whose masks contain
+it; the resulting rectangle contains the original.
+This explores every possible relevant rectangle up to
+enlargement without an assumption about its rank.
+All ranks used in the certificate are rational exact.
+
+The $k=3$ run has 97 retained closures and no rectangle
+with both sides at least seven. The $k=4$ run has 631,516
+retained closures, including 11,373 with both sides at least
+twelve; the largest exact rational rank among these
+rectangles is four. Accordingly any nonsingular signed
+$d$-square matrix has mod-five rank at least four for
+$d\ge7$, and at least five for $d\ge12$.
+The length budget therefore excludes every high-scale
+modulus-five gadget with $d\le14$: for $d\le6$ Hadamard
+already fails ($5>d^{3/4}$), for $7\le d\le11$ one
+needs $d\ge4(m+1)\ge12$, and for $12\le d\le14$
+one needs $d\ge5(m+1)\ge15$. More generally, among the
+remaining high-scale sizes $15\le d\le24$, one requires
+$d\ge5(m+1)$, so $m\le3$ there.
+For modulus $5^a$ with larger $a$, the same local-rank
+restriction applies to any gadget (but the size cutoff
+$d<s^2$ changes). No exclusion is claimed for every
+modulus-five high-scale size.
+
+\section{A true boundary-scale family}
+We conclude with an explicit witness showing the criterion
+is nonempty and can have nonorthogonal residual blocks.
+For an even integer $q\ge2$, let $C_q=I_q+Z_q$, where
+$Z_q$ is the signed cyclic permutation with superdiagonal
+ones and bottom-left $-1$. Then
+$\det C_q=2$, and every row has two nonzero entries.
+Let $J_q$ in this section denote the dense signed matrix
+with first row and first column all ones, all other entries
+one except the diagonal entries numbered $2,\ldots,q$
+which are $-1$. Subtract the first row from each subsequent
+row to obtain $|\det J_q|=2^{q-1}$.
+All entries of $C_qJ_q$ are even, and its determinant
+magnitude equals $2^q$. Hence $(C_qJ_q)/2$ is an integral
+unimodular matrix.
+
+Take $s=2,d=4,m=2$. Put $X_1=C_4$, $Y_1=J_4$.
+Let $X_2,Y_2$ be block direct sums of two copies of
+$C_2,J_2$, respectively, embedded on the even and odd
+coordinates of the $4$-cycle. The products on the diagonal
+are twice unimodular matrices as just shown.
+Each row of $X_1$ has its nonzeros in opposite parity
+classes, so $X_1Y_2$ is signed. Every row of $X_2$
+has even sum and $Y_1$ is dense odd, so $X_2Y_1$ is even.
+Thus the conditions hold, giving $2/3$ exact homocyclic
+rank and scale $\log_4 2=1/2$ under tensor amplification.
+Unlike the scalar star, its residual multipliers are
+not required to commute or be orthogonal.
+
+More generally on $d=2^m$ cyclically indexed coordinates,
+use the nested partitions into residue classes modulo
+$2^{i-1}$, $i=1,\ldots,m$. On every block of level $i$
+put a signed cycle $C_q$ and dense parity generator $J_q$,
+where $q=2^{m-i+1}$ and the cyclic order runs through the
+block in steps of $2^{i-1}$. Every edge splits across the
+children of that block, including the wrap edge. For $j>i$,
+columns of $Y_j$ are supported in a single child of each
+level-$i$ block, so products $X_iY_j$ are signed.
+For $j<i$, the two entries of any row of $X_i$ lie in one
+level-$j$ block, and multiplication by any column of $Y_j$
+gives an even entry. Diagonal products are twice integral
+unimodular block matrices. This supplies a family for all $m$,
+with scale $1/m$ and rank $m/(m+1)$. The $m=2$ case reaches
+one half; for $m>2$ the prior orthogonal-line construction is
+stronger in scale. These witnesses verify the new
+triangular amplification mechanism, not a new range beyond
+one half.
+
+\section{Scope}
+The main advance is the tensor-amplifiable nonorthogonal
+criterion and its rigorous lattice-length and small-base
+obstructions. Nonorthogonal residual multipliers evade the
+scalar-star determinant obstruction, but there is still no
+known finite witness in the high-scale region from this
+work. The preliminary search for nested ternary lattices
+over $\mathbb F_3$ cannot succeed by the proved obstruction.
+The exact finite checks cover the modular-rank certificates,
+the partition family, and actual grounded-cycle row replay.
+No general Schanuel result, exact high-scale construction
+or Lean verification is claimed. AI assistance contributed
+to the mathematical development, verification, and manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{replay} X. Wang, Cycle replay and sharp saturated entropy,
+\href{https://github.com/vexpaer/justsomepaper/commit/519674a06c6f712eb9dfe841769c24ec00a1de75}{commit 519674a0},
+Dec. 2026.
+\bibitem{entropy} X. Wang, Sharp uniform Smith entropy via cycle-space projection,
+\href{https://github.com/vexpaer/justsomepaper/commit/b65dbbae58220e4b801fa36ea702778569d27bfd}{commit b65dbbae},
+Dec. 2026.
+\bibitem{star} X. Wang, Exact high-rank homocyclic Smith profiles via orthogonal line partitions,
+\href{https://github.com/vexpaer/justsomepaper/commit/9abc15a506efdbcc1c31dca335caff106bc8b988}{commit 9abc15a5},
+Dec. 2026.
+\end{thebibliography}
+\end{document}

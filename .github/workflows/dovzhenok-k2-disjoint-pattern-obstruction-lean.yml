@@ -1,0 +1,137 @@
+name: Dovzhenok K2-disjoint obstruction — Lean CI and release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/dovzhenok-k2-disjoint-pattern-obstruction/**'
+      - '.github/workflows/dovzhenok-k2-disjoint-pattern-obstruction-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/dovzhenok-k2-disjoint-pattern-obstruction/**'
+      - '.github/workflows/dovzhenok-k2-disjoint-pattern-obstruction-lean.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify source archive and overlay corrected files
+        run: |
+          set -euo pipefail
+          cd papers/dovzhenok-k2-disjoint-pattern-obstruction
+          sha256sum -c source-package.sha256
+          mkdir -p "$RUNNER_TEMP/dovzhenok-src"
+          unzip -q source-package.zip -d "$RUNNER_TEMP/dovzhenok-src"
+          cp dovzhenok_total_irregular.tex "$RUNNER_TEMP/dovzhenok-src/"
+          cp verify_dovzhenok_irregular.py "$RUNNER_TEMP/dovzhenok-src/"
+          cp README.md PRIORITY.md "$RUNNER_TEMP/dovzhenok-src/"
+          python3 - "$RUNNER_TEMP/dovzhenok-src/DovzhenokTotalIrregular/MainTheorem.lean" <<'PY'
+          from pathlib import Path
+          import sys
+          p=Path(sys.argv[1]); s=p.read_text(encoding="utf-8"); tick=chr(96)
+          s=s.replace("at most "+tick+"2"+tick+" pairwise non-isomorphic graphs",
+                      "at most "+tick+"3"+tick+" color-isomorphism types if the empty graph is admitted")
+          s=s.replace("namely the two 1-vertex colorings of "+tick+"K_1"+tick,
+                      "including the empty graph and the two 1-vertex colorings of "+tick+"K_1"+tick)
+          s=s.replace("at most "+tick+"2"+tick+" pairwise non-isomorphic",
+                      "at most "+tick+"3"+tick+" color-isomorphism types")
+          p.write_text(s,encoding="utf-8")
+          PY
+      - name: Build Lean project and audit axioms
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/dovzhenok-src"
+          if grep -R -nE '(^|[^[:alnum:]_])(sorry|admit|native_decide)([^[:alnum:]_]|$)|^[[:space:]]*axiom([[:space:]]|$)' --include='*.lean' .; then
+            echo "Forbidden placeholder, native_decide, or custom axiom found"
+            exit 1
+          fi
+          lake build
+          cat > "$RUNNER_TEMP/axiom-audit.lean" <<'EOF'
+          import DovzhenokTotalIrregular
+          #print axioms DovzhenokTotalIrregular.exists_eq_deg_of_two_le
+          #print axioms DovzhenokTotalIrregular.fDegree_eq_g1Deg_mul_countH
+          #print axioms DovzhenokTotalIrregular.k2_disjoint_H_no_irregular_ge2
+          #print axioms DovzhenokTotalIrregular.k2_disjoint_k2_no_irregular_ge2
+          #print axioms DovzhenokTotalIrregular.k2_disjoint_k2_strict_only_order_le_1
+          #print axioms DovzhenokTotalIrregular.k1_is_vacuously_irregular
+          EOF
+          lake env lean "$RUNNER_TEMP/axiom-audit.lean" | tee "$RUNNER_TEMP/axioms.txt"
+          python3 - "$RUNNER_TEMP/axioms.txt" <<'PY'
+          import sys
+          s=open(sys.argv[1],encoding="utf-8").read()
+          rows=[line.split("depends on axioms: [",1)[1].split("]",1)[0]
+                for line in s.splitlines() if "depends on axioms: [" in line]
+          checked=len(rows)+s.count("does not depend on any axioms")
+          assert checked==6, f"expected 6 audited declarations, got {checked}: {s}"
+          allowed={"propext","Classical.choice","Quot.sound"}
+          assert all(set(x.strip() for x in row.split(",") if x.strip())<=allowed for row in rows),s
+          PY
+      - name: Run Python verification
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/dovzhenok-src"
+          python3 verify_dovzhenok_irregular.py
+      - name: Compile manuscript PDF
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y texlive-latex-recommended
+          cd "$RUNNER_TEMP/dovzhenok-src"
+          pdflatex -interaction=nonstopmode -halt-on-error dovzhenok_total_irregular.tex
+          pdflatex -interaction=nonstopmode -halt-on-error dovzhenok_total_irregular.tex
+          test -s dovzhenok_total_irregular.pdf
+      - name: Prepare release assets
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/release-assets"
+          cp "$RUNNER_TEMP/dovzhenok-src/dovzhenok_total_irregular.pdf" "$RUNNER_TEMP/release-assets/"
+          cd "$RUNNER_TEMP/dovzhenok-src"
+          zip -qr "$RUNNER_TEMP/release-assets/dovzhenok-k2-disjoint-pattern-obstruction-source.zip" .
+          cat > "$RUNNER_TEMP/release-assets/release-notes.md" <<'EOF'
+          This release publishes the parameterized obstruction for totally colored patterns F = K₂ ⊔ H.
+
+          Priority is provisional and limited to the arbitrary-H theorem and its Init-only Lean formalization. The exact refutation of Dovzhenok Problem 1(2) using a fixed 2K₂ witness, together with its Lean formalization, is prior art: TrureTuring issue #39677 / PR #39693 (merged 2026-12-04).
+
+          The strict two-color palette leaves at most three color-isomorphism types when the empty graph is admitted. For infinite palettes, singleton colored hosts can yield infinitely many types; the theorem rules out hosts of order at least two. The oriented-graph analogue remains informal.
+          EOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dovzhenok-k2-disjoint-pattern-obstruction-release-assets
+          path: ${{ runner.temp }}/release-assets/*
+          if-no-files-found: error
+  publish:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: dovzhenok-k2-disjoint-pattern-obstruction-release-assets
+          path: ${{ runner.temp }}/release-assets
+      - name: Publish versioned GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=dovzhenok-k2-disjoint-pattern-obstruction-v1.0.0
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag already exists; leaving it unchanged."
+            exit 0
+          fi
+          gh release create "$tag" "$RUNNER_TEMP/release-assets/dovzhenok_total_irregular.pdf" "$RUNNER_TEMP/release-assets/dovzhenok-k2-disjoint-pattern-obstruction-source.zip" --target "$(git rev-parse HEAD)" --title "A General Obstruction for Totally Colored (F, φ)-Irregular Graphs v1.0.0" --notes-file "$RUNNER_TEMP/release-assets/release-notes.md" --latest=false

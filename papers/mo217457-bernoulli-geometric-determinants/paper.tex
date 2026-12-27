@@ -1,0 +1,189 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  urlcolor=blue,
+  citecolor=blue
+}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\title{\textbf{Exact Bernoulli Laws for Three-Seasonal Determinant Recurrences}\\[4pt]
+\large A Scoped Refinement of MathOverflow 217457}
+\author{Ximing Wang}
+\date{December 10, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the $2\times 2$ determinant sequences arising from the three-seasonal risk recurrences associated with MathOverflow 217457. The original MathOverflow question asks only whether $D_{n+1}>D_n>0$; its author separately reported a numerical conjecture for the companion sequence $\widetilde D_n$. The unrestricted strict-increase assertion for $D_n$ is already known to be false: a Lean-checked result posted on November 28, 2026 gives a counterexample and also proves positivity and weak monotonicity of $D_n$ for independent claims. We do not claim priority for that refutation or for the general independent weak-monotonicity result.
+
+The principal contribution here is an exact closed-form theorem for the independent Bernoulli specialization of the three-seasonal recurrence. For $X_i\in\{0,1\}$, with $p=a_0$, $q=b_0$, and $r=c_0$, we prove for every $n\ge 1$ that
+\[
+D_n = \frac{1}{qr} R^{n-1}, \qquad -\widetilde{D}_n = \frac{s_0+s_1}{s_0qr}R^{n-1}, \qquad R=\frac{s_0+s_1+s_2}{s_0}.
+\]
+If $qr<1$, then $R>1$ and both determinant sequences have the corresponding strict monotonicity for all $n\ge0$. We also record a dependent period-three counterexample, generating-function identities, and exact low-order formulas. A related Bernoulli determinant theorem is known for a different homogeneous risk model with income rate $2$; the theorem here concerns the three-seasonal recurrence and its second determinant sequence.
+
+The Lean 4.36.0 package formalizes the counterexamples and the complete Bernoulli theorem. It formalizes only the $D_0,D_1,\widetilde D_0$ portion of the low-order theorem; the generating-function proposition and the two low-order difference identities are not formalized. The supplied build report records 14/14 successful build jobs and zero \texttt{sorry}; the accompanying exact-rational Python audit passes all five test suites. Priority for the three-seasonal Bernoulli closed-form theorem is provisional.
+\end{abstract}
+
+\section{Prior Work and Contribution Scope}
+Grigutis, Korvel, and \v{S}iaulys introduced the three-seasonal discrete-time risk model and the recurrences used here in 2015. Their work supplies the underlying probabilistic framework and recurrence relations, not the determinant monotonicity theorem studied on MathOverflow.
+
+The unrestricted MathOverflow question was already refuted before this manuscript: the public Lean-checked result at \href{https://github.com/lefttosolve2/open-math-agents/pull/28432}{open-math-agents PR \#28432} (November 28, 2026) gives an independent degenerate counterexample. Its proof file also establishes $D_n>0$ and $D_n\le D_{n+1}$ for independent claims. Accordingly, the general negative answer and that independent weak-monotonicity theorem are prior results. The dependent periodic example below is an additional explicit witness, not the first refutation.
+
+Grigutis and Jankauskas proved a Bernoulli determinant monotonicity result for a homogeneous discrete-time risk model with income rate $2$ (arXiv:2102.06987, 2022). That model has a different recurrence and determinant construction. The provisional new scope claimed here is the exact geometric law for the three-seasonal Bernoulli recurrence, including the strict monotonicity of $\widetilde D_n$ under $b_0c_0<1$. The generating-function and low-order formulas are included as supplementary identities, with their formalization scope stated separately below.
+
+\section{Problem Formulation and Generating Functions}
+Let $X_1,X_2,X_3$ be non-negative integer-valued random variables with probability mass functions $a_k=\mathbb{P}(X_1=k)$, $b_k=\mathbb{P}(X_2=k)$, $c_k=\mathbb{P}(X_3=k)$ satisfying $a_0,b_0,c_0>0$, and let $s_k=\mathbb{P}(X_1+X_2+X_3=k)$ (with $s_0>0$). Following \href{https://mathoverflow.net/questions/217457}{MathOverflow 217457}, define $(\alpha_n)_{n\ge 0}$ and $(\beta_n)_{n\ge 0}$ by
+\begin{align*}
+\alpha_0 &= 1, \quad \alpha_1 = 0, \quad \alpha_2 = -\frac{1}{b_0c_0}, \\
+\alpha_{n+3} &= \frac{1}{s_0}\!\left(\alpha_n - a_{n+1} - \sum_{k=0}^{n+1} s_{k+1}\alpha_{n+2-k}\right) \qquad (n\ge 0),
+\end{align*}
+and
+\begin{align*}
+\beta_0 &= 0, \quad \beta_1 = 1, \quad \beta_2 = -\frac{c_1}{c_0} - \frac{1}{b_0}, \\
+\beta_{n+3} &= \frac{1}{s_0}\!\left(\beta_n - \sum_{k=0}^{n+1} s_{k+1}\beta_{n+2-k} - a_{n+1}c_0 + c_0\sum_{k=0}^{n+2} a_k b_{n+2-k}\right) \qquad (n\ge 0).
+\end{align*}
+The $2\times 2$ determinant sequences are
+\[
+D_n := \alpha_n\beta_{n+1} - \alpha_{n+1}\beta_n, \qquad
+\widetilde{D}_n := \alpha_n\beta_{n+2} - \alpha_{n+2}\beta_n, \qquad
+E_n := -\widetilde{D}_n \qquad (n\ge 0).
+\]
+The original question asks whether $D_{n+1}>D_n>0$ for every $n\ge0$. The post also records numerical evidence for the separate companion conjecture $\widetilde D_{n+1}<\widetilde D_n<0$; we study that sequence as an additional question.
+\begin{proposition}[Exact Generating Functions under Independence]
+Suppose $X_1,X_2,X_3$ are independent, so that $S(z)=A(z)B(z)C(z)$ where $A(z)=\sum_{k\ge 0} a_k z^k$, $B(z)=\sum_{k\ge 0} b_k z^k$, $C(z)=\sum_{k\ge 0} c_k z^k$, and $S(z)=\sum_{k\ge 0} s_k z^k$. Then the formal power series $\Phi(z)=\sum_{n\ge 0}\alpha_n z^n$ and $\Psi(z)=\sum_{n\ge 0}\beta_n z^n$ satisfy
+\[
+\Phi(z) = \frac{S(z) - z^2 A(z)}{S(z) - z^3}, \qquad
+\Psi(z) = \frac{c_0 z A(z)(B(z) - z)}{S(z) - z^3}.
+\]
+\end{proposition}
+\begin{proof}
+Multiplying the recurrence for $\alpha_{n+3}$ by $s_0 z^{n+3}$ and summing over $n\ge 0$ gives
+\[
+\sum_{n\ge 0} s_0 \alpha_{n+3} z^{n+3} = z^3 \Phi(z) - z^2(A(z) - a_0) - \sum_{m\ge 3}\Big(\sum_{k=0}^{m-2} s_{k+1}\alpha_{m-1-k}\Big) z^m.
+\]
+Combining the Cauchy product $S(z)\Phi(z)$ with the initial conditions $\alpha_0=1$, $\alpha_1=0$, $\alpha_2=-1/(b_0c_0)$ and using $s_0=a_0b_0c_0$ collapses $(S(z)-z^3)\Phi(z) = S(z) - z^2 A(z)$. Similarly, multiplying the $\beta_{n+3}$ recurrence by $s_0 z^{n+3}$ and summing over $n\ge 0$ yields $(S(z)-z^3)\Psi(z) = c_0 z A(z)(B(z)-z)$.
+\end{proof}
+\section{Counterexamples and Previously Known Refutations}
+The MathOverflow statement does not specify independence of $(X_1,X_2,X_3)$, nor does it exclude degenerate marginals. The first independent degenerate example below is already present in the earlier Lean-checked refutation; we reproduce it to record the precise assumptions. The dependent period-three example and the second independent equality case are additional explicit witnesses. The companion inequality for $\widetilde D_n$ is treated separately from the original question.
+\begin{theorem}[Coupled Counterexample]\label{thm:coupled}
+Let $X_1=X_2=X_3\in\{0,1\}$ be a single fair coin: $a_k=b_k=c_k=\tfrac{1}{2}\mathbf{1}_{\{0,1\}}(k)$ and $s_0=s_3=\tfrac{1}{2}$, $s_1=s_2=0$. Then:
+\begin{enumerate}
+\item $\alpha_{n+3}=\alpha_n$ for all $n\ge 0$, with $(\alpha_0,\alpha_1,\alpha_2)=(1,0,-4)$;
+\item $\beta_{n+3}=\beta_n$ for all $n\ge 1$, with $\beta_0=0$ and $(\beta_1,\beta_2,\beta_3)=(1,-3,-\tfrac{1}{4})$;
+\item $D_0=1$, $D_{n+3}=D_n$ for all $n\ge 1$ with $(D_1,D_2,D_3)=(4,4,1)$, and $\widetilde{D}_0=-3 < -1 = \widetilde{D}_1$.
+\end{enumerate}
+Hence both $D_{n+1}>D_n$ and $\widetilde{D}_{n+1}<\widetilde{D}_n$ fail.
+\end{theorem}
+\begin{proof}
+Direct evaluation gives $\alpha_3=1=\alpha_0$ and $\beta_3=-\tfrac{1}{4}$. For $n\ge 1$, $a_{n+1}=0$ and $s_{k+1}\ne 0$ only at $k=2$ ($s_3=\tfrac{1}{2}$), so the recurrences reduce to
+\[
+\alpha_{n+3} = \frac{\alpha_n - \tfrac{1}{2}\alpha_n}{1/2} = \alpha_n, \qquad
+\beta_{n+3} = \frac{\beta_n - \tfrac{1}{2}\beta_n}{1/2} = \beta_n,
+\]
+since $\sum_{k=0}^{n+2} a_k b_{n+2-k}=0$ for all $n\ge 1$. Periodicity of $D_n$ for $n\ge 1$ follows immediately, giving $D_1=D_2=4$ and $D_3=1$, while $\widetilde{D}_0=\alpha_0\beta_2-\alpha_2\beta_0=-3$ and $\widetilde{D}_1=\alpha_1\beta_3-\alpha_3\beta_1=-1$.
+\end{proof}
+\begin{theorem}[Independent Degenerate Counterexamples]\label{thm:indep-deg}
+Even when $X_1,X_2,X_3$ are independent with $s_0\in(0,1)$:
+\begin{enumerate}
+\item If $a=(\tfrac{1}{2},\tfrac{1}{2})$, $b=(1)$, $c=(1)$, then $D_0=D_1=1$.
+\item If $a=(1)$, $b=(\tfrac{9}{10},0,0,\tfrac{1}{10})$, $c=(1)$ (so $s_0=\tfrac{9}{10}\in(0,1)$), then $D_2=D_3=\tfrac{100}{81}$ and $\widetilde{D}_0=\widetilde{D}_1=-\tfrac{10}{9}$.
+\end{enumerate}
+\end{theorem}
+\section{Unconditional Low-Order Formulas and Bounds}
+Under independence with $a_0,b_0,c_0>0$, the first few determinants admit exact rational expressions. The resulting weak inequalities are consistent with, and are weaker than, the previously established general weak monotonicity of $D_n$ for independent claims.
+\begin{theorem}[Low-Order Exact Identities]\label{thm:low}
+For any independent non-negative integer distributions $a,b,c$ with $a_0,b_0,c_0>0$ and $s=a*b*c$:
+\begin{align*}
+D_0 &= 1 > 0, \qquad D_1 = \frac{1}{b_0 c_0} \ge D_0, \\
+D_2 - D_1 &= \frac{c_0(1 - a_0 b_0) + b_0 c_1 + a_0 b_1 c_1 + a_0 b_0 c_2}{a_0 b_0^2 c_0^2} \ge 0, \\
+\widetilde{D}_0 &= -\frac{b_0 c_1 + c_0}{b_0 c_0} < 0, \\
+\widetilde{D}_0 - \widetilde{D}_1 &= \frac{a_0 b_0 c_1(1 - b_0 c_0) + b_0 c_0(1 - a_0 c_0) + a_0 b_1 c_0}{a_0 b_0^2 c_0^2} \ge 0.
+\end{align*}
+\end{theorem}
+\section{Exact Bernoulli Theorem for the Three-Seasonal Recurrence}
+We now prove an exact all-index formula for independent Bernoulli random variables $X_i\in\{0,1\}$. This is a scoped specialization of the original problem, not a new refutation of its unrestricted conjecture.
+\begin{theorem}[Bernoulli Geometric Law and Global Strict Monotonicity]\label{thm:bernoulli}
+Let $X_1,X_2,X_3\in\{0,1\}$ be independent Bernoulli random variables with $p=a_0\in(0,1]$, $q=b_0\in(0,1]$, $r=c_0\in(0,1]$, and $a_1=1-p$, $b_1=1-q$, $c_1=1-r$. Set $s_k=\mathbb{P}(X_1+X_2+X_3=k)$ and $R := (s_0+s_1+s_2)/s_0$. Then:
+\begin{enumerate}
+\item For all $n\ge 1$, the determinants satisfy the exact geometric formulas
+\[
+D_n = \frac{1}{qr} R^{n-1}, \qquad E_n = -\widetilde{D}_n = \frac{s_0+s_1}{s_0 qr} R^{n-1}.
+\]
+\item Whenever $qr < 1$ (equivalently, $X_2$ and $X_3$ are not both identically $0$), we have $R>1$, and consequently
+\[
+0 < D_n < D_{n+1} \qquad \text{and} \qquad \widetilde{D}_{n+1} < \widetilde{D}_n < 0 \qquad \text{for all } n\ge 0.
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Since $a_k=b_k=c_k=0$ for $k\ge 2$, we have $s_k=0$ for $k\ge 4$ and $s_0+s_1+s_2+s_3=1$, so $1-s_3 = s_0+s_1+s_2$. For every $n\ge 1$, $a_{n+1}=0$ and $\sum_{k=0}^{n+2} a_k b_{n+2-k}=0$; thus both $\alpha$ and $\beta$ obey the same homogeneous $3$-step recurrence
+\[
+u_{n+3} = \frac{(1-s_3)u_n - s_2 u_{n+1} - s_1 u_{n+2}}{s_0} \qquad (n\ge 1).
+\]
+Substituting this into $E_{n+1} = \alpha_{n+3}\beta_{n+1} - \alpha_{n+1}\beta_{n+3}$ cancels the $s_2\alpha_{n+1}\beta_{n+1}$ cross-terms, and substituting into $D_{n+2} = \alpha_{n+2}\beta_{n+3} - \alpha_{n+3}\beta_{n+2}$ cancels the $s_1\alpha_{n+2}\beta_{n+2}$ cross-terms, yielding the coupled determinant recurrence for all $n\ge 1$:
+\[
+E_{n+1} = R D_n + \frac{s_1}{s_0} D_{n+1}, \qquad D_{n+2} = R E_n + \frac{s_2}{s_0} D_{n+1}.
+\]
+For the base cases at $n=1$ and $n=2$: $D_1 = 1/(qr)$ by Theorem~\ref{thm:low}; since $\alpha_1=0$ and $\beta_1=1$, we have $E_1 = \alpha_3 = (p + s_1/(qr))/s_0 = (s_0+s_1)/(s_0 qr)$; and direct expansion of $D_2 = \alpha_2\beta_3 - \alpha_3\beta_2$ cancels the $s_1\beta_2$ terms to give
+\[
+D_2 = \frac{s_2 + (1-p)qr - s_0\beta_2}{s_0 qr} = \frac{s_0+s_1+s_2}{s_0 qr} = \frac{1}{qr} R.
+\]
+Two-step induction on $n\ge 1$ then gives $D_n = \frac{1}{qr}R^{n-1}$ and $E_n = \frac{s_0+s_1}{s_0 qr}R^{n-1}$ for all $n\ge 1$.
+Finally, if $qr < 1$, then either $q<1$ or $r<1$, so $s_1 \ge p(1-q)r + pq(1-r) > 0$, whence $s_1+s_2 > 0$ and $R = (s_0+s_1+s_2)/s_0 > 1$. Moreover, $D_0 = 1 < 1/(qr) = D_1$, and
+\[
+E_1 - E_0 = \frac{(s_0+s_1) - s_0(q(1-r)+r)}{s_0 qr} = \frac{s_0(1-q)(1-r) + s_1}{s_0 qr} > 0,
+\]
+so $\widetilde{D}_1 < \widetilde{D}_0 < 0$. For all $n\ge 1$, $D_{n+1} = R D_n > D_n > 0$ and $E_{n+1} = R E_n > E_n > 0$, giving $\widetilde{D}_{n+1} < \widetilde{D}_n < 0$.
+\end{proof}
+\section{Formal Verification and Computational Audit}
+The supplied Lean~4.36.0 archive is \texttt{Init}-only, uses \texttt{-DautoImplicit=false}, and reports zero Mathlib dependencies, zero \texttt{sorry}, zero warnings, zero \texttt{native\_decide}, and 14/14 successful build jobs. Its coverage is deliberately narrower than the full manuscript: the coupled and independent counterexamples and the Bernoulli theorem are formalized; the low-order file proves only $D_0$, $D_1$, and $\widetilde D_0$, while the generating-function proposition and the two low-order difference identities are not formalized. The exact-rational Python script independently checks all five suites. The Lean build count is the supplied report; the repository CI added with this paper replays the build.
+\begin{center}
+\begin{tabular}{llrr}
+\toprule
+Module / Artifact & Contents & Lines & Declarations \\
+\midrule
+\texttt{MO217457/RatQ.lean} & Self-contained rational field $\mathbb{Q}$ & 468 & 69 \\
+\texttt{MO217457/Sequence.lean} & Definitions of $\alpha_n, \beta_n, D_n, \widetilde{D}_n, E_n$ & 69 & 12 \\
+\texttt{MO217457/Counterexamples.lean} & Theorems~\ref{thm:coupled} and~\ref{thm:indep-deg} & 244 & 29 \\
+\texttt{MO217457/LowOrderBounds.lean} & Theorem~\ref{thm:low} ($D_0,D_1,\widetilde{D}_0$) & 196 & 9 \\
+\texttt{MO217457/BernoulliTheorem.lean} & Theorem~\ref{thm:bernoulli} (all $n\ge 0$) & 1{,}295 & 36 \\
+\texttt{MO217457.lean} & Root module \& axiom audit & 20 & -- \\
+\midrule
+\textbf{Total (Lean 4.36.0)} & \textbf{14/14 \texttt{lake build} jobs passed} & \textbf{2{,}292} & \textbf{155} \\
+\texttt{verify\_mo217457.py} & 5 exact rational test suites (5/5 PASS) & 218 & -- \\
+\bottomrule
+\end{tabular}
+\end{center}
+The source archive's axiom audit reports only standard Lean axioms: \texttt{[propext, Quot.sound]} for the formalized counterexamples and low-order lemmas, and \texttt{[propext, Classical.choice, Quot.sound]} for the Bernoulli theorem. These audit statements apply only to declarations actually present in the Lean source; they do not extend to the unformalized parts listed above.
+
+
+\begin{thebibliography}{9}
+\bibitem{GKS2015}
+A. Grigutis, A. Korvel, and J. \v{S}iaulys,
+\emph{Ruin probability in the three-seasonal discrete-time risk model},
+Modern Stochastics: Theory and Applications 2 (2015), 421--441.
+\href{https://doi.org/10.15559/15-VMSTA45}{doi:10.15559/15-VMSTA45};
+\href{https://arxiv.org/abs/1601.01153}{arXiv:1601.01153}.
+
+\bibitem{GJ2022}
+A. Grigutis and J. Jankauskas,
+\emph{On $2\times2$ determinants originating from survival probabilities in homogeneous discrete time risk model},
+2022, \href{https://arxiv.org/abs/2102.06987}{arXiv:2102.06987}.
+
+\bibitem{OMA2026}
+Left to Solve contributors,
+\emph{Refutation of \textquotedblleft Is this $2\times2$ determinant sequence positive and increasing?\textquotedblright},
+November 28, 2026,
+\href{https://github.com/lefttosolve2/open-math-agents/pull/28432}{open-math-agents PR \#28432}.
+\end{thebibliography}
+\end{document}

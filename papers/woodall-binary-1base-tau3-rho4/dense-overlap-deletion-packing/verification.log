@@ -1,0 +1,14 @@
+completed d 1
+completed d 2
+completed d 3
+completed d 4
+completed d 5
+completed d 6
+completed d 8
+completed d 11
+completed many-low d 2
+completed many-low d 3
+completed many-low d 5
+completed many-low d 8
+completed many-low d 11
+PASS {'asymmetric_cases': 44, 'brute_shores': 8860, 'cases': 111, 'degree_budget_audits': 64220, 'dijoins': 382, 'empty_both_intersections_cases': 3, 'empty_low_peels': 59, 'forced_oracles': 11523, 'fraction_cut_checks': 7180, 'high_cut_audits': 63339, 'high_k_gt_E': 12, 'integer_budget_checks': 19200, 'low_cut_audits': 3590, 'many_low_cases': 8, 'max_d': 11, 'max_low_bicliques': 1024, 'max_low_sinks': 12, 'max_low_sources': 21, 'maximal_cut_audits': 66929, 'multicluster_cases': 66, 'nonempty_low_peels': 212, 'overlap_sensitive_cases': 4, 'peels': 382, 'positive_backflow_peels': 28, 'star_audits': 19161}

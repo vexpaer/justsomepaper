@@ -1,0 +1,3 @@
+Full-rank mixed input: outer determinant > 1/1000; middle entries 1/640.
+Pure-factor Rains directional pairing before normalization > 1003/1000.
+Exact PPT dual certificate: P^Gamma <= I, and P +/- C K > 0.

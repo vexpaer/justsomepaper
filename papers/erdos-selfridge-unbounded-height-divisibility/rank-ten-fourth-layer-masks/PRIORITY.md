@@ -1,0 +1,5 @@
+# Scope and priority
+
+Earlier rank-ten work at commit 45970ab9 and the rank-nine fourth-ternary-level paper establishes rank≤10 small primes and rank≤10 ternary height three joint valuations, not these rank-ten height-four implications. The pinned R16 (cb797e43aeff6b486ae7c6c09dc0c0efe523c1c5) masks have rank nine. Incoming Gemini2 R17 gave five rank-ten masks and two redundant rank-nine sixth-layer masks. Four rank-ten masks retained, one strengthened (7³ rather than 7² when 17 is absent), and a further repaired mask forces 17² when v7=1 and 17 present. The latter together with the strengthened mask covers absence as well. Independent exact arithmetic verifies all 48 comparisons. The rank-nine masks 23f/g are excluded as prior R15 already proves v3=6 ⇒ 11²|Q or 19|Q. No global Q claim.
+
+Credit Schroeder's rank-nine result DOI 10.5281/zenodo.22759614 and Fang's reported global Q>10^15 floor at https://hexagonmath.org/pdf/2612.01077v1; prior repository joint convex comparison and geometric domination are reused. Targeted literature searches find no equivalent rank-ten masks; not an exhaustive priority guarantee. Erdős #7 remains open. No Lean claim.

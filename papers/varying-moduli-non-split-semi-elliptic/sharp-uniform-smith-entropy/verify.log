@@ -1,0 +1,11 @@
+explicit_tree_subset_checks 3693
+endpoint_pair_inequalities 9140
+label_projection_inequalities 5701
+rational_projectors 691
+square_grid_comparisons 120
+nonsingular_grid_comparisons 65
+direct_full_determinants 60
+rectangular_exact_lattice_replays 134
+extra_rows_needed 49
+rectangular_augmentation_checks 134
+PASS

@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang}}
+\title{Seventh-ternary-layer divisibility at rank nine in odd distinct covering systems}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 26, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+At rank nine and ternary height seven, the uniform-height convex
+joint comparison proves that every hypothetical odd distinct covering
+has period divisible by $11^2$ or by 17, for arbitrary finite quinary
+height at least two. All 64 exact rational comparisons are certified.
+No claim is made for the unrestricted problem.
+\end{abstract}
+\begin{theorem}
+Suppose finitely many pairwise distinct odd moduli exceeding one
+cover the integers by residue classes, and let $Q$ be their least
+common multiple. If $\omega(Q)=9$, $v_3(Q)=7$ and $v_5(Q)\ge2$, then
+\[
+11^2\mid Q\quad\text{or}\quad17\mid Q.
+\]
+\end{theorem}
+\section{Prime compression and joint comparison}
+The earlier small-prime results~\cite{forced} force $3,5,7,11,13\mid Q$.
+Assume for contradiction $v_{11}=1$ and $17\nmid Q$. The seven
+ascending primes other than 3 and 5 coordinatewise dominate
+$(7,11,13,19,23,29,31)$, with the second coordinate actually 11.
+We cap only that exponent at one and enlarge all other exponents
+to infinity, by monotonicity of the geometric count and stage
+coefficient bounds. No rank-nine sixth-layer assumption is reused
+in the seventh layer.
+Use the established convex joint bound of~\cite{prior} with the
+uniform quinary domination from~\cite{uniform}. For height $h=7$,
+the surviving ternary branch sizes start at
+$(2\cdot3^{h-2},3^{h-1})$ and subtract each of
+$3^{h-3},\ldots,1$ from one branch. The $2^{h-2}=32$ possibilities
+and both shifted/unshifted cases cover all pure-cylinder configurations.
+In the two cases respectively choose $m_0=l_0/(l_0+l_1)$ and
+$m_0=15l_0/(15l_0+11l_1)$, with $m_1=1-m_0$ and
+$u_{b,d}=\min(m_b,m_b3^{h-d}/l_b)$.
+Use the cap vector
+\[
+(c_1,\ldots,c_7)=(3/2,53/32,3/2,7/4,15/8,35/16,37/16).
+\]
+The preceding nonternary, nonquinary counts $T_j$ have tails
+$c_jp_j^{-e}$, and their product $u=\prod_{j<i}(1+T_j)$ is independent
+of the common-uniform quinary counts with geometric thresholds
+$r_b5^{-e}$ ($r_0=4/3$ and $r_1=4/3$ or $20/11$).
+Writing $U_b=(1+T_{5,b})u$, $U_*=\min(U_0,U_1)$ and
+$\sigma_i=\sum_{e=1}^{a_i}p_i^{-e}$, the stage formula is
+\begin{align*}
+ L_i &=\max_{A\in\{0,1\}^h}\mathbb E\max_{D\in\{0,1\}^h}
+ \sum_{b=0}^1\int_0^{m_b} (1-c_i+c_i\sigma_iZ_b(v))_+\,dv,\\
+ Z_b(v)&=U_b+\sum_{d=1}^h[U_b-U_*+\mathbf1_{A_d=b}
+ +(U_*-1)\mathbf1_{D_d=b}]\mathbf1_{v\le u_{b,d}}.
+\end{align*}
+The comparison proof in~\cite{prior} uses nonnegative convex
+rearrangement and fixed/adaptive prefix allocation, valid at arbitrary
+finite $h$. The two-coordinate loss bound is
+\[
+ L_{35}=\mathbf1_{\text{unshifted}}\tfrac4{15}m_0+
+ \max_b(r_bu_{b,1}/20)+\sum_{d=2}^h\max_b(r_bu_{b,d}/4).
+\]
+A covering requires $L_{35}+\sum L_i\ge1$. The exact checker computes
+the adaptive maximum by dynamic programming over the cumulative
+depth bits and maximizes the fixed mask outside the expectation.
+It retains product states $u<64$ and computes the omitted affine
+tail exactly using the checked inequality $64c_i\sigma_i\ge c_i-1$.
+Truncate geometric quinary thresholds at $K_5=5$ only; the exact
+upper bound for the omitted quinary contribution at stage $i$ is
+\[
+ c_i\sigma_i(1+h)\prod_{j<i}(1+c_j\sigma_j)
+ \left(\frac{m_0}{3\cdot5^5}+\frac{m_1r_1}{4\cdot5^5}\right).
+\]
+These dominating infinite-height bounds, derived in~\cite{prior,uniform},
+apply to all finite quinary heights, not just to a finite scan.
+
+\section{Exact replay and scope}
+The companion integer-only arithmetic checks every one of the
+64 cases. The maximum loss upper bound, rounded upward, is $0.954744246$;
+all exact fractions are strictly less than one. This excludes the
+assumed mask and proves the theorem. Gemini2 Round 17 proposed this
+seventh-layer case as an exploratory floating-point candidate; the
+independent exact replay completes it. Earlier rank-nine height-four,
+height-five and height-six certificates do not imply this seventh-layer
+conclusion. Schroeder's rank-nine result and Fang's reported global
+floor are credited; no global floor improvement or full conjecture
+claim is made. No Lean verification. AI assistance was used in
+discovery and proof checking.
+\begin{thebibliography}{9}
+\bibitem{forced} X. Wang, Forced Small Primes and Joint Valuation
+Constraints in Odd Distinct Covering Systems, commit 45970ab9, 2026.
+\bibitem{uniform} X. Wang, Uniform Quinary Height Divisibility at Rank
+Nine, commit 7c74a1e6, 2026.
+\bibitem{prior} X. Wang, Further Rank-Nine Divisibility at Ternary
+Heights Four and Six, commit 0ea03e2858d799dcaa38fe4aaa1e4a77f395769e, 2026.
+\bibitem{schroeder} M. Schroeder, Nine prime divisors in odd distinct
+coverings, \url{https://doi.org/10.5281/zenodo.22759614}, 2026.
+\bibitem{fang} C. Fang, The least common multiple of an odd distinct
+covering exceeds $10^{15}$, \url{https://hexagonmath.org/pdf/2612.01077v1}, 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,36 @@
+name: SO2 Lindblad algebraic witnesses (Lean)
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/so2-lindblad-witnesses/**'
+      - '.github/workflows/so2-lindblad-witnesses-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: so2-lindblad-witnesses-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify supplied algebraic Lean artifact
+        working-directory: papers/so2-lindblad-witnesses
+        run: |
+          set -o pipefail
+          lean +leanprover/lean4:v4.36.0 SO2_Lindblad_Witnesses.lean | tee lean-check.log
+      - name: Publish scoped release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view so2-lindblad-witnesses-v1.0.0 >/dev/null 2>&1; then
+            tar -czf so2-lindblad-witnesses.tar.gz -C papers so2-lindblad-witnesses
+            gh release create so2-lindblad-witnesses-v1.0.0 so2-lindblad-witnesses.tar.gz --target "$GITHUB_SHA" --title "SO2 Lindblad witnesses v1.0.0" --notes "Provisional first explicit analytic witnesses for the specified model family. Lean CI verifies the algebraic artifact only; the full physical bridge is not formalized."
+          fi

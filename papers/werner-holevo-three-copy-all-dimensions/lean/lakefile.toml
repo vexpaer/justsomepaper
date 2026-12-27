@@ -1,0 +1,6 @@
+name = "WHTensorNorm"
+version = "0.1.0"
+defaultTargets = ["WHTensorNorm"]
+
+[[lean_lib]]
+name = "WHTensorNorm"

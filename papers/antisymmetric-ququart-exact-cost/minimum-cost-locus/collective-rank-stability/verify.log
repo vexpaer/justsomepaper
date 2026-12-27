@@ -1,0 +1,6 @@
+Collective phase: 50 Gaussian integer matrix families, 13640 exact phase assignments PASS
+d=6: exact C=264/29, breakpoint z=42/5, 7 checks PASS
+d=7: exact C=145/14, breakpoint z=36/5, 7 checks PASS
+d=8: exact C=266/23, breakpoint z=162/25, 7 checks PASS
+Six symbolic rational identities for dimension-uniform proofs PASS
+48 independent rational dimension/rank control points PASS

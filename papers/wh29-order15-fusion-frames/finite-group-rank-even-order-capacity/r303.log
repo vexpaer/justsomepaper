@@ -1,0 +1,43 @@
+[PASS] AST self-audit: zero float/complex, zero forbidden imports.
+
+=== PART 1: EXACT PARSEVAL-SECOND-MOMENT EQUIVALENCE ===
+[PASS] Exact Parseval identity verified: E[|X|^2] = (A+n-2)/((n-1)A) attained at D=(A+n-1)/n.
+
+=== PART 2: NON-ABELIAN SL(2,3) & CYCLIC EVEN/ODD SUBGROUPS IN SL(2, Z_A) ===
+[PASS] Non-abelian SL(2,3) (|G|=24) in SL(2, Z_  5): all 23 non-id det(I-g) units; D <= 1, A/(Q+1/A) >= 4.166666, Q <= 1.000000 => FORCED Q = 1!
+[PASS] Non-abelian SL(2,3) (|G|=24) in SL(2, Z_  7): all 23 non-id det(I-g) units; D <= 1, A/(Q+1/A) >= 6.125000, Q <= 1.000000 => FORCED Q = 1!
+[PASS] Non-abelian SL(2,3) (|G|=24) in SL(2, Z_ 11): all 23 non-id det(I-g) units; D <= 1, A/(Q+1/A) >= 10.083333, Q <= 1.000000 => FORCED Q = 1!
+[PASS] Non-abelian SL(2,3) (|G|=24) in SL(2, Z_ 13): all 23 non-id det(I-g) units; D <= 1, A/(Q+1/A) >= 12.071428, Q <= 1.000000 => FORCED Q = 1!
+[PASS] Non-abelian SL(2,3) (|G|=24) in SL(2, Z_ 25): all 23 non-id det(I-g) units; D <= 2, A/(Q+1/A) >= 11.518429, Q <= 2.130434
+[PASS] Non-abelian SL(2,3) (|G|=24) in SL(2, Z_ 35): all 23 non-id det(I-g) units; D <= 2, A/(Q+1/A) >= 16.513480, Q <= 2.090909
+[PASS] Non-abelian SL(2,3) (|G|=24) in SL(2, Z_143): all 23 non-id det(I-g) units; D <= 6, A/(Q+1/A) >= 22.834449, Q <= 6.255474
+[PASS] Cyclic C_ 4 in SL(2, Z_  5) (tau= 0): all  3 non-id det(I-g) units; D <=  2, A/(Q+1/A) >= 1.562500
+[PASS] Cyclic C_ 6 in SL(2, Z_  7) (tau= 1): all  5 non-id det(I-g) units; D <=  2, A/(Q+1/A) >= 2.552083
+[PASS] Cyclic C_ 6 in SL(2, Z_ 35) (tau= 1): all  5 non-id det(I-g) units; D <=  6, A/(Q+1/A) >= 4.837282
+[PASS] Cyclic C_ 8 in SL(2, Z_ 17) (tau= 6): all  7 non-id det(I-g) units; D <=  3, A/(Q+1/A) >= 4.682870
+[PASS] Cyclic C_ 9 in SL(2, Z_ 17) (tau= 7): all  8 non-id det(I-g) units; D <=  2, A/(Q+1/A) >= 7.526041
+[PASS] Cyclic C_10 in SL(2, Z_ 11) (tau= 4): all  9 non-id det(I-g) units; D <=  2, A/(Q+1/A) >= 4.537500
+[PASS] Cyclic C_12 in SL(2, Z_ 13) (tau= 4): all 11 non-id det(I-g) units; D <=  2, A/(Q+1/A) >= 5.532738
+[PASS] Cyclic C_12 in SL(2, Z_143) (tau=17): all 11 non-id det(I-g) units; D <= 12, A/(Q+1/A) >= 10.917200
+[PASS] Cyclic C_15 in SL(2, Z_ 29) (tau= 4): all 14 non-id det(I-g) units; D <=  2, A/(Q+1/A) >= 13.516071
+
+=== PART 3: ZERO-CUTOFF PROJECTION-RANK BOUNDS (INCLUDING (|G|, A) = (6, 7)) ===
+[PASS] |G|=5, A>=11:  A/Q > 121/45 = 2.688888 > 2.47 > pi^2/4 (ZERO CUTOFF)
+[PASS] |G|>=6, A>=7:  A/Q > 245/96 = 2.552083 > 2.47 > pi^2/4 (ZERO CUTOFF, incl. (6,7)!)
+       C_6          (|G|=  6): forced Q=1 for all odd A <=   6; @1024 > 4.970850, asymp >= 5
+       C_12 / 2D_6  (|G|= 12): forced Q=1 for all odd A <=  12; @1024 > 10.872474, asymp >= 11
+       SL(2,3)      (|G|= 24): forced Q=1 for all odd A <=  24; @1024 > 22.472800, asymp >= 23
+       2O           (|G|= 48): forced Q=1 for all odd A <=  48; @1024 > 44.893600, asymp >= 47
+       2I           (|G|=120): forced Q=1 for all odd A <= 120; @1024 > 106.506663, asymp >= 119
+
+=== PART 4: ONE-LINE UNIPOTENT PRIME-ORDER-p NON-EXISTENCE (Q <= 1/(p-2)) ===
+[PASS] p= 3 (A=p unipotent): exact max eigenspace rank D=2, S<=p-1= 2 => Q <= 1/1 = 1.000000
+[PASS] p= 5 (A=p unipotent): exact max eigenspace rank D=2, S<=p-1= 4 => Q <= 1/3 = 0.333333
+[PASS] p= 7 (A=p unipotent): exact max eigenspace rank D=2, S<=p-1= 6 => Q <= 1/5 = 0.200000
+[PASS] p=11 (A=p unipotent): exact max eigenspace rank D=2, S<=p-1=10 => Q <= 1/9 = 0.111111
+[PASS] p=13 (A=p unipotent): exact max eigenspace rank D=2, S<=p-1=12 => Q <= 1/11 = 0.090909
+[PASS] p=17 (A=p unipotent): exact max eigenspace rank D=2, S<=p-1=16 => Q <= 1/15 = 0.066666
+[PASS] p=19 (A=p unipotent): exact max eigenspace rank D=2, S<=p-1=18 => Q <= 1/17 = 0.058823
+[PASS] p=23 (A=p unipotent): exact max eigenspace rank D=2, S<=p-1=22 => Q <= 1/21 = 0.047619
+
+ALL ROUND 303 CHECKS PASSED SUCCESSFULLY (PURE-INTEGER, ZERO FLOATS).

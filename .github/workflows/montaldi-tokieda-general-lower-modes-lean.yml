@@ -1,0 +1,31 @@
+name: Round 85 Montaldi-Tokieda scoped Lean
+on:
+  push:
+    paths:
+      - 'papers/montaldi-tokieda-general-lower-modes/**'
+      - '.github/workflows/montaldi-tokieda-general-lower-modes-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/montaldi-tokieda-general-lower-modes/**'
+      - '.github/workflows/montaldi-tokieda-general-lower-modes-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract original proof package
+        run: |
+          mkdir -p "$RUNNER_TEMP/mt85"
+          tar -xzf 'papers/montaldi-tokieda-general-lower-modes/round85_mt_general_lean.tar.gz' -C "$RUNNER_TEMP/mt85"
+      - name: Install Lean and build
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd "$RUNNER_TEMP/mt85/round85_mt_general"
+          lake build
+          if grep -REn '^[[:space:]]*(sorry|admit|axiom)[[:space:]]*' --include='*.lean' .; then exit 1; fi
+          lake env lean MTGeneral.lean

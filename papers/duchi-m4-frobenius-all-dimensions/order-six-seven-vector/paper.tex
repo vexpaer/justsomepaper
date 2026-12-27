@@ -1,0 +1,96 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks,pdfauthor={Ximing Wang}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A Fifth-Path Identity and the Seven-Vector Qubit Case of the Squared-Frobenius Sampling Comparison}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An exact inclusion-exclusion identity for weighted five-vertex simple paths improves the previous sixth-order tight-frame bound. A continuous rational moment enclosure proves the squared-Frobenius sampling inequality for every complex unit-norm tight frame of seven qubit vectors. With the preceding results this leaves only the six-vector qubit case at order six. The argument does not settle general positive semidefinite tuples or the unsquared norm conjecture.
+\end{abstract}
+Let \(A_i=u_i u_i^*\) be unit-norm rank-one projectors in dimension two with \(\sum_i A_i=(n/2)I\). Let \(G\) be their real Bloch Gram matrix, so \(G\succeq0\), \(\operatorname{rank}G\le3\), \(G_{ii}=1\), and \(G\mathbf1=0\). Write \(B=(J+G)/2\) and \(C=B-I\), with constant off-diagonal row sum \(L=n/2-1\). Put
+\[
+ S_m=\sum_{i_1,\ldots,i_m\ \mathrm{distinct}}\prod_{j=1}^{m-1}B_{i_ji_{j+1}}.
+\]
+The unrestricted sum is \(n(n/2)^{m-1}\), so the comparison is \(S_m\le(n)_m/2^{m-1}\). We prove a strict inequality for \(m=6,n=7\).
+\begin{theorem}
+For every such frame with seven vectors, \(S_6<145<315/2\).
+\end{theorem}
+\section{Exact weighted path identity}
+Set \(Q_j=\sum_{a,b}C_{ab}^j\), \(q_a=\sum_bC_{ab}^2\), \(T_j=\operatorname{Tr}(C^j)\), and \(U=\sum_{a,b}C_{ab}^2(C^2)_{ab}\), where \(C^2\) in the last term is matrix multiplication.
+For every symmetric nonnegative loop-free matrix \(C\) with constant row sum \(L\), the following identity holds:
+\begin{equation}
+\begin{split}
+ S_5={}&nL^4-3L^2Q_2-2LT_3-T_4\\
+ &+2LQ_3+3\sum_a q_a^2+3U-2Q_4 . \label{eq:s5}
+\end{split}
+\end{equation}
+Indeed use partition-lattice inclusion-exclusion on the five positions of a path. A block of size \(s\) contributes \((-1)^{s-1}(s-1)!\); quotients with consecutive positions in the same block vanish since \(C_{aa}=0\). The nine resulting multigraphs (after grouping isomorphism classes) have weights in the table. Summing a leaf gives \(L\). Multiple edges use pointwise powers, not matrix powers.
+\begin{center}
+\begin{tabular}{rlr}
+\toprule
+Coefficient& Quotient edge multiset & Homomorphism sum\\ \midrule
+\(1\)&\(01,02,13,24\)&\(nL^4\)\\
+\(-2\)&\(01,01,02,23\)&\(L^2 Q_2\)\\
+\(-1\)&\(01,01,02,03\)&\(L^2 Q_2\)\\
+\(-2\)&\(01,02,03,12\)&\(L T_3\)\\
+\(-1\)&\(01,02,13,23\)&\(T_4\)\\
+\(2\)&\(01,01,01,02\)&\(L Q_3\)\\
+\(3\)&\(01,01,02,02\)&\(\sum_a q_a^2\)\\
+\(3\)&\(01,01,02,12\)&\(U\)\\
+\(-2\)&\(01,01,01,01\)&\(Q_4\)\\ \bottomrule
+\end{tabular}
+\end{center}
+The companion \texttt{verify\_identities.js} enumerates all partitions and independently replays \eqref{eq:s5} on scaled integer matrices, avoiding reliance on floating-point graph homomorphism counts.
+\section{Moment enclosure}
+Write \(F=\operatorname{Tr}G^2\), \(H=\operatorname{Tr}G^3\), \(M=\sum_{ij}G_{ij}^3\), and \(K=\operatorname{Tr}G^4\). The preceding sixth-order supplement established
+\[
+\begin{gathered}
+ n^2/3\le F\le n^2,\qquad 0\le M\le F-F^2/n^2,\\
+ F^2/n\le H\le \min\{nF,n^3/9+(5n/3)(F-n^2/3)\},\\
+ Q_2=(n^2+F)/4-n,\quad Q_3=(n^2+3F+M)/8-n,\\
+ T_3=(n^3+H)/8-n-3Q_2,\quad Q_3\ge Q_2^2/(nL).
+\end{gathered}
+\]
+For completeness \(M\ge0\) follows from the Schur cube being positive semidefinite; its upper bound follows from summing \((1-x)(x+a)^2\ge0\) for \(x=G_{ij}\) and setting \(a=F/n^2\). The stated spectral moment bounds use the three nonnegative eigenvalues of \(G\) of sum \(n\), padded with zeros. Cauchy--Schwarz gives \(K\ge\max\{F^2/3,H^2/F\}\) and \(Q_4\ge Q_3^2/Q_2\). Expanding \(C=B-I\) yields
+\[
+ T_4=L^4+K/16-H/2+3F/2-n-1 .
+\]
+Put \(b=n/4-1\). If \(r_a\) is the unit Bloch vector and \(D=\sum_a r_a r_a^\top\), then \(q_a=b+r_a^\top D r_a/4\). Jensen gives
+\(\sum_a(r_a^\top D r_a)^2\le\sum_a r_a^\top D^2r_a=H\).
+Thus \(\sum q_a^2\le nb^2+bF/2+H/16\).
+Since \(0\le C_{ab}\le1\), \(U\le T_3\). A second bound follows by expanding the Hadamard square \(B^{\circ2}=(J+2G+G^{\circ2})/4\):
+\[
+\begin{split}
+ U&=\operatorname{Tr}(B^{\circ2}B^2)-\operatorname{Tr}(B^2)-2Q_3\\
+ &=\frac{n^3+nF+2H+\operatorname{Tr}(G^{\circ2}G^2)}{16}
+     -\frac{n^2+F}{4}-2Q_3\\
+ &\le\frac{n^3+nF+2H+\Lambda M}{16}
+     -\frac{n^2+F}{4}-2Q_3,\quad
+ \Lambda=\min\{n,n/3+\sqrt{2(F-n^2/3)/3}\}.
+\end{split}
+\]
+The last step uses \(G^2\preceq\lambda_{\max}(G)G\), \(G^{\circ2}\succeq0\), and \(\operatorname{Tr}(G^{\circ2}G)=M\). The eigenvalue estimate follows because the other two deviations from \(n/3\) sum to the negative of the largest deviation.
+\section{Sixth-order certificate}
+We retain the two simultaneous return losses from the preceding supplement. In its notation,
+\[
+\begin{split}
+ S_2&=nL,\quad S_3=nL^2-Q_2,\\
+ S_4&=nL^3+(3-2L)Q_2+Q_3-(n^3+H)/8+n,\\
+ S_5&\le LS_4-\frac{S_4^2}{(n-3)S_3}
+ -\max\{0,S_3^2/(2S_2)-LQ_2+Q_3\},\\
+ Z_5&\le L^2Q_2-Q_2^2/n-(L-1)Q_3-T_3^2/S_3,\\
+ S_6&\le LS_5-\frac{S_5^2}{(n-4)S_4}
+ -\max\{0,S_4^2/(2S_3)-Z_5\}.
+\end{split}
+\]
+These follow by subtracting separately the returns to the previous vertex and to the vertex two steps earlier, using weighted Cauchy--Schwarz and \(B-J/2\succeq0\). When \(S_4=0\), every five- and six-vertex path has zero weight and the desired assertion follows immediately. Otherwise the positive upper enclosures of denominators are valid. At each stage the concave quadratic \(Lw-w^2/(d\,s)\) is maximized over a nonnegative interval with given upper \(w,s\) by replacing \(s\) by its upper bound and clipping \(w\) to the vertex.
+For \(n=7\) divide the full \(F\)-interval into 128 equal rational pieces. For each piece \([l,h]\) enclose \(H\) by the corresponding bounds at \(l,h\), and divide that enclosure into 16 equal pieces. Enclose \(M\) by \([0,\min(n^2/4,h-l^2/n^2)]\) and divide into 16 pieces. These 32,768 boxes cover all admissible Bloch matrices, possibly including non-realizable moments. In each box evaluate the displayed bounds with outward endpoints, including the exact expression \eqref{eq:s5}; take the smaller of its upper enclosure and the two-return upper enclosure for \(S_5\). The only square root, in \(\Lambda\), is rounded upward by integer square root at denominator \(10^6\). Apply the concave clipping procedure with lower \(S_4\), upper \(S_3\), and upper \(Z_5\) in the second return deduction.
+The attached \texttt{verify\_seven.js} performs every operation of the certificate with exact rational BigInt arithmetic. All 32,768 upper bounds are strictly below \(315/2\); the largest is below 145 (approximately 144.768827), proving the theorem. The separate replay covers nine quotient patterns, 214 integer matrix cases, and 1,239,840 simple paths, including exact rationalized trine-plus-antipodal Bloch examples. The proof is a continuous enclosure, not a numerical test over sample frames.
+\paragraph{Scope.}
+Recht and R\'e (COLT 2012) introduced the sampling problem; the present squared norm-inside-expectation statement is distinct from the unsquared and norm-outside variants. We credit the earlier backtracking and sixth-order supplements in this repository. The remaining length-six qubit case and general PSD higher orders are not settled here. No claim of Lean formalization or external acceptance is made. AI assistance was used for proof exploration and certificate preparation.
+\end{document}

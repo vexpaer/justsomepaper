@@ -1,0 +1,334 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathcal{N}}
+\newcommand{\ThetaHyb}{\Theta_{\mathrm{hyb}}}
+\newcommand{\dist}{\mathrm{dist}}
+
+\title{\textbf{Weighted Woodall Packing in Hybrid Both-Ends-Non-Singleton Complete-Bipartite and Double-Fan $\Theta$-Digraphs via Unified Split-Root Pure Hoffman Circulation}}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 24, 2026}
+
+\hypersetup{pdfauthor={Ximing Wang}}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Woodall's conjecture (1976) asserts that in every directed graph $D = (V, A)$, the maximum number of pairwise arc-disjoint dijoins equals the minimum size $\tau(D)$ of a non-empty directed cut (dicut); its weighted extension (Edmonds and Giles, 1977), false in general by Schrijver (1980), asks whether every nonnegative integer arc weighting $w \in \Z_{\ge 0}^A$ admits a packing of $\tau(D, w)$ dijoins. Prior both-ends-non-singleton results for odd-hop double-fan $\Theta$-digraphs (with arbitrary terminal sets $|S_0| = h \ge 1$ and $|T_0| = k \ge 1$) required every internal source layer $S_{i,\ell}$ and the first internal sink layer $T_{i,1}$ of every alternating branch to be singletons, and could not mix sink-expanded and source-expanded branches in the same digraph.
+
+We introduce the unified hybrid family $\ThetaHyb(S_0, T_0)$ of both-ends-non-singleton $\Theta$-digraphs, combining an optional direct complete bipartite layer $E_0 = S_0 \times T_0$ and arbitrary multi-hop directed fan-spines (Type~D, with $E_0 \neq \emptyset$ or at least one spine) with three parallel alternating branch families simultaneously:
+(i)~Type~A $3$-hop complete-bipartite alternating branches $S_0 \to T_{i,1} \leftarrow S_{i,1} \to T_0$ with \emph{both} internal layers $|T_{i,1}| \ge 1$ and $|S_{i,1}| \ge 1$ of arbitrary size;
+(ii)~Type~B arbitrary-length odd-hop sink-expanded branches ($r_i \ge 1$, arbitrary $|T_{i,\ell}| \ge 1$ for $2 \le \ell \le r_i$); and
+(iii)~Type~C arbitrary-length odd-hop source-expanded branches ($r_i \ge 1$, arbitrary $|S_{i,\ell}| \ge 1$ for $1 \le \ell \le r_i - 1$).
+We classify all six minimal dicut families (Theorem~\ref{thm:dicut}), prove symmetric bottleneck-aligned $3$-variable star projections for both Type~B and Type~C branches (Theorem~\ref{thm:proj}), and construct a single unified split-root pure Hoffman circulation network $\N_{\mathrm{hyb}}$ that embeds Type~A branches directly via an alternating hub-transfer gadget alongside Type~B, Type~C, and Type~D branches (Theorem~\ref{thm:main}). Feasibility of the scaled fractional witness $f^* = \tau^{-1} w$ and total unimodularity yield an explicit $(1, \tau-1)$-split in strongly polynomial time, closing peeling induction unconditionally while retaining all zero-weight structural arcs. Independent pure-Python exact-integer verification (seed~\texttt{20261224}) confirms $431$ full weighted $\tau$-packings, $1{,}037$ dijoins ($464$ by $2^{|V|}$ brute force), $180$ exact $2^{|V|}$ brute-force $\tau$ checks, and $1{,}014$ star-projection checks with $0$~failures. All results in this paper are \textbf{unformalized in Lean~4}.
+\end{abstract}
+
+\section{Introduction}
+
+Let $D = (V, A)$ be a finite directed graph (possibly with parallel arcs) equipped with nonnegative integer arc weights $w \in \Z_{\ge 0}^A$. A non-empty set of arcs $C = \delta^+(U)$ with $\emptyset \neq U \subsetneq V$ and $\delta^-(U) = \emptyset$ is a \emph{directed cut} (\emph{dicut}). Let $\tau(D, w)$ denote the minimum weight $w(C) := \sum_{e \in C} w(e)$ over all non-empty dicuts $C$ of $D$ (assuming $D$ is not strongly connected). A \emph{dijoin} is a set of arcs intersecting every non-empty dicut. Woodall's conjecture~\cite{Woodall1976} states that for $w \equiv 1$, $D$ admits $\tau(D)$ pairwise arc-disjoint dijoins; the weighted formulation (Edmonds--Giles~\cite{EdmondsGiles1977}, Schrijver~\cite{Schrijver1980,Schrijver2003}) asks whether every $(D, w)$ admits a weighted packing of $\tau(D, w)$ dijoins, i.e., a decomposition $w = \sum_{j=1}^{\tau(D, w)} y^{(j)}$ with $y^{(j)} \in \Z_{\ge 0}^A$ and $y^{(j)}(C) \ge 1$ for every non-empty dicut $C$. Although the weighted packing conjecture is false in general~\cite{Schrijver1980} and open for unweighted digraphs, major structural classes have been settled, including source-sink connected digraphs~\cite{Schrijver1982}, series-parallel digraphs~\cite{LeeWakabayashi2001}, and recent weighted subclasses~\cite{Chudnovsky2016,Abdi2024,Meszaros2025}.
+
+By peeling induction, proving weighted Woodall packing for a structural class $\mathcal{C}$ closed under arbitrary nonnegative integer arc weightings (retaining zero-weight structural arcs so the underlying dicut hypergraph is invariant) reduces to finding, for every $(D, w)$ with $\tau := \tau(D, w) \ge 2$ and $q := \tau - 1$, an integral \emph{$(1, q)$-split} $y \in \Z_{\ge 0}^A$ with $0 \le y \le w$ satisfying
+\begin{equation}\label{eq:split_cond}
+  1 \le y(C) \le w(C) - q \qquad \text{for every non-empty dicut } C \text{ of } D.
+\end{equation}
+
+In both-ends-non-singleton $\Theta$-digraphs (where both terminal sets $S_0$ and $T_0$ have arbitrary sizes $|S_0| = h \ge 1$ and $|T_0| = k \ge 1$), previous work on odd-hop double-fan $\Theta$-digraphs enforced a strong asymmetry on every alternating branch: the first internal sink layer $T_{i,1} = \{v_{i,1}\}$ and every internal source layer $S_{i,\ell} = \{s_{i,\ell}\}$ had to be singletons, permitting only internal sink layers $T_{i,\ell}$ ($2 \le \ell \le r_i$) to be non-singleton. Moreover, global arc-reversal duality could convert a sink-expanded digraph into a source-expanded digraph, but could never allow sink-expanded and source-expanded branches to coexist inside the \emph{same} digraph, nor could it handle a branch where \emph{both} internal sink and internal source layers are simultaneously non-singleton.
+
+This paper removes both limitations in the spined setting ($E_0 \neq \emptyset$ or at least one directed fan-spine) via a single unified split-root pure Hoffman circulation network $\N_{\mathrm{hyb}}$:
+\begin{itemize}
+  \item \textbf{Type~A ($3$-hop complete-bipartite alternating branches):} $S_0 \to T_{i,1} \leftarrow S_{i,1} \to T_0$ with \emph{arbitrary} $|T_{i,1}| \ge 1$ and $|S_{i,1}| \ge 1$ simultaneously. We embed Type~A branches directly into $\N_{\mathrm{hyb}}$ without any difference-constraint projection by introducing two layer hubs $(\tau_{i,1}, \sigma_{i,1})$, an unbounded transfer arc $\tau_{i,1} \to \sigma_{i,1}$, and a single side-selected alignment arc ($K_R \to \sigma_{i,1}$ if $W_{i,0} \le W_{i,1}$, or $\tau_{i,1} \to K_L$ if $W_{i,1} < W_{i,0}$).
+  \item \textbf{Type~B and Type~C (coexisting sink-expanded and source-expanded odd-hop branches):} arbitrary-length odd-hop branches ($r_i \ge 1$) with either non-singleton internal sink layers $T_{i,\ell}$ ($2 \le \ell \le r_i$, Type~B) or non-singleton internal source layers $S_{i,\ell}$ ($1 \le \ell \le r_i - 1$, Type~C). Both admit symmetric bottleneck-aligned $3$-variable star projections onto $(x_{i,0}, x_{i,c_i^*}, x_{i,r_i})$ and plug identically into $\N_{\mathrm{hyb}}$.
+  \item \textbf{Type~D (multi-hop directed fan-spines):} arbitrary-length directed paths $S_0 \to u_{j,1} \to \dots \to u_{j,\ell_j} \to T_0$ ($\ell_j \ge 1$) fanning out to all of $S_0$ and $T_0$, eliminating global backward dicuts and embedding into $\N_{\mathrm{hyb}}$ via three arcs.
+\end{itemize}
+
+\section{The Hybrid Family \texorpdfstring{$\ThetaHyb(S_0, T_0)$}{Theta\_hyb(S0, T0)} and Minimal Dicuts}\label{sec:dicut}
+
+\begin{definition}[Hybrid Both-Ends-Non-Singleton $\Theta$-Digraph $\ThetaHyb(S_0, T_0)$]\label{def:hyb}
+Let $S_0$ ($|S_0| = h \ge 1$) and $T_0$ ($|T_0| = k \ge 1$) be disjoint finite terminal sets. A digraph $D = (V, A) \in \ThetaHyb(S_0, T_0)$ consists of $S_0 \cup T_0$ together with pairwise internally vertex-disjoint components of the following types:
+\begin{enumerate}
+  \item \emph{Direct bipartite layer:} optionally $E_0 := S_0 \times T_0$ (or $E_0 = \emptyset$).
+  \item \emph{Type~D (multi-hop directed fan-spines):} $s \ge 0$ directed paths $u_{j,1} \to u_{j,2} \to \dots \to u_{j,\ell_j}$ ($\ell_j \ge 1$), equipped with complete bipartite attachments $L_{j,0} := S_0 \times \{u_{j,1}\}$, intermediate spine arcs $L_{j,p} := \{(u_{j,p}, u_{j,p+1})\}$ ($1 \le p \le \ell_j - 1$), and $L_{j,\ell_j} := \{u_{j,\ell_j}\} \times T_0$. We require the \emph{spined condition}: $E_0 \neq \emptyset$ or $s \ge 1$.
+  \item \emph{Type~A ($3$-hop complete-bipartite alternating branches):} $m_A \ge 0$ branches $B_i$, each having a non-empty sink layer $T_{i,1}$ ($|T_{i,1}| \ge 1$) and a non-empty source layer $S_{i,1}$ ($|S_{i,1}| \ge 1$) with complete bipartite arc layers
+  \[
+    F_{i,0} := S_0 \times T_{i,1}, \qquad B_{i,1} := S_{i,1} \times T_{i,1}, \qquad F_{i,1} := S_{i,1} \times T_0.
+  \]
+  \item \emph{Type~B (odd-hop sink-expanded branches):} $m_B \ge 0$ branches $B_i$ with hop parameter $r_i \ge 1$, singleton sources $s_{i,1}, \dots, s_{i,r_i}$, singleton first sink $v_{i,1}$ ($T_{i,1} := \{v_{i,1}\}$), and non-empty internal sink layers $T_{i,\ell}$ ($|T_{i,\ell}| \ge 1$, $2 \le \ell \le r_i$), with arc layers $F_{i,0} := S_0 \times \{v_{i,1}\}$, $B_{i,1} := \{(s_{i,1}, v_{i,1})\}$, $F_{i,\ell} := \{s_{i,\ell}\} \times T_{i,\ell+1}$ ($1 \le \ell \le r_i - 1$), $B_{i,\ell} := \{s_{i,\ell}\} \times T_{i,\ell}$ ($2 \le \ell \le r_i$), and $F_{i,r_i} := \{s_{i,r_i}\} \times T_0$.
+  \item \emph{Type~C (odd-hop source-expanded branches):} $m_C \ge 0$ branches $B_i$ with hop parameter $r_i \ge 1$, singleton sinks $v_{i,1}, \dots, v_{i,r_i}$, singleton last source $s_{i,r_i}$ ($S_{i,r_i} := \{s_{i,r_i}\}$), and non-empty internal source layers $S_{i,\ell}$ ($|S_{i,\ell}| \ge 1$, $1 \le \ell \le r_i - 1$), with arc layers $F_{i,0} := S_0 \times \{v_{i,1}\}$, $B_{i,\ell} := S_{i,\ell} \times \{v_{i,\ell}\}$ ($1 \le \ell \le r_i - 1$), $F_{i,\ell} := S_{i,\ell} \times \{v_{i,\ell+1}\}$ ($1 \le \ell \le r_i - 1$), $B_{i,r_i} := \{(s_{i,r_i}, v_{i,r_i})\}$, and $F_{i,r_i} := \{s_{i,r_i}\} \times T_0$.
+\end{enumerate}
+\end{definition}
+
+Let $\mathcal{I}_A, \mathcal{I}_B, \mathcal{I}_C$ index the Type~A, B, C branches, and let $\mathcal{I} := \mathcal{I}_A \sqcup \mathcal{I}_B \sqcup \mathcal{I}_C$. For any arc weighting $w \in \Z_{\ge 0}^A$, write $d^+(u) := w(\delta^+(u))$, $d^-(u) := w(\delta^-(u))$, $W_{E_0} := w(E_0)$ ($0$ if $E_0 = \emptyset$), $W_{j,p}^{\mathrm{sp}} := w(L_{j,p})$ and $M_j^{\mathrm{sp}} := \min_{0 \le p \le \ell_j} W_{j,p}^{\mathrm{sp}}$ for each spine $j$, and for each alternating branch $i \in \mathcal{I}$ (with $r_i := 1$ for $i \in \mathcal{I}_A$), write
+\[
+  W_{i,c} := w(F_{i,c}) \;\; (0 \le c \le r_i), \qquad
+  V_{i,d} := w(B_{i,d}) \;\; (1 \le d \le r_i), \qquad
+  M_i := \min_{0 \le c \le r_i} W_{i,c} = W_{i,c_i^*}.
+\]
+Set the global forward bottleneck weight
+\[
+  M_{\mathrm{tot}} := W_{E_0} + \sum_{j=1}^s M_j^{\mathrm{sp}} + \sum_{i \in \mathcal{I}} M_i.
+\]
+
+\begin{theorem}[Minimal Dicut Classification]\label{thm:dicut}
+For every $D \in \ThetaHyb(S_0, T_0)$, every inclusion-minimal non-empty dicut of $D$ belongs to one of six families:
+\begin{enumerate}
+  \item Terminal source stars $\delta^+(a)$ ($a \in S_0$).
+  \item Terminal sink stars $\delta^-(t)$ ($t \in T_0$).
+  \item Internal sink stars $\delta^-(v)$ for $v \in T_{i,1}$ ($i \in \mathcal{I}_A$) or $v \in T_{i,\ell}$ ($i \in \mathcal{I}_B$, $2 \le \ell \le r_i$).
+  \item Internal source stars $\delta^+(s)$ for $s \in S_{i,1}$ ($i \in \mathcal{I}_A$) or $s \in S_{i,\ell}$ ($i \in \mathcal{I}_C$, $1 \le \ell \le r_i - 1$).
+  \item Internal alternating dicuts $F_{i,c} \cup B_{i,d}$ ($0 \le c \le r_i$, $1 \le d \le r_i$) for $i \in \mathcal{I}_B \cup \mathcal{I}_C$.
+  \item Global forward dicuts $E_0 \cup \bigcup_{j=1}^s L_{j,p_j} \cup \bigcup_{i \in \mathcal{I}} F_{i,c_i}$ ($0 \le p_j \le \ell_j$, $0 \le c_i \le r_i$).
+\end{enumerate}
+Consequently, for every $w \in \Z_{\ge 0}^A$,
+\begin{align*}
+  \tau(D, w) = \min\Bigl\{&\min_{a \in S_0} d^+(a),\; \min_{t \in T_0} d^-(t),\;
+  \min_{v \in T_{\mathrm{int}}} d^-(v),\; \min_{s \in S_{\mathrm{int}}} d^+(s), \\
+  &\min_{i \in \mathcal{I}_B \cup \mathcal{I}_C} \min_{c,d} (W_{i,c} + V_{i,d}),\; M_{\mathrm{tot}}\Bigr\},
+\end{align*}
+where $T_{\mathrm{int}}$ and $S_{\mathrm{int}}$ denote the internal sink and source vertices of families~(3) and~(4).
+\end{theorem}
+
+\begin{proof}
+Each of the six families is realized as $\delta^+(U)$ for a non-empty proper shore $U$ with $\delta^-(U) = \emptyset$: families~(1)--(4) by $\{a\}$, $V \setminus \{t\}$, $V \setminus \{v\}$, and $\{s\}$; family~(5) by the standard alternating interval shore inside $B_i$ (using $U = \{s_{i,d}, \dots, s_{i,c}\} \cup \bigcup_{\ell=d+1}^c T_{i,\ell}$ for $d \le c$, or $V \setminus W$ for $c < d$, and symmetrically on Type~C); and family~(6) by $U := S_0 \cup \bigcup_{j=1}^s \{u_{j,1}, \dots, u_{j,p_j}\} \cup \bigcup_{i \in \mathcal{I}} U_i(c_i)$, where $U_i(0) := \emptyset$ and $U_i(c_i)$ is the prefix of branch $B_i$ up to layer $S_{i,c_i}$.
+
+Conversely, let $\delta^+(U)$ be any inclusion-minimal non-empty dicut ($\delta^-(U) = \emptyset$).
+\begin{itemize}
+  \item If $\emptyset \neq U \cap S_0 \subsetneq S_0$, then no out-neighbor of $S_0$ can lie in $U$ (every such vertex receives arcs from all of $S_0$), so for any $a \in U \cap S_0$, $\delta^+(a) \subseteq \delta^+(U)$, giving family~(1).
+  \item If $\emptyset \neq U \cap T_0 \subsetneq T_0$, pick $t \in U \cap T_0$ and $t' \in T_0 \setminus U$; since $\delta^-(U) = \emptyset$, every in-neighbor of $t$ lies in $U$, and every in-neighbor of $t$ is also an in-neighbor of $t'$, so $\delta^-(t') \subseteq \delta^+(U)$, giving family~(2).
+  \item Can $T_0 \subseteq U$ and $S_0 \cap U = \emptyset$? No: by the spined condition, either $E_0 = S_0 \times T_0 \subseteq A$ or some directed fan-spine $S_0 \to u_{j,1} \to \dots \to u_{j,\ell_j} \to T_0$ exists, so $T_0 \subseteq U$ and $\delta^-(U) = \emptyset$ force $S_0 \subseteq U$, a contradiction.
+  \item If $S_0 \cap U = \emptyset$ and $T_0 \cap U = \emptyset$, then no spine vertex $u_{j,p}$ can lie in $U$ (forcing $S_0 \subseteq U$), so $U$ decomposes across the alternating branches $B_i$; by minimality $U$ lies in a single branch $B_i$. Inside $B_i$:
+  \begin{itemize}
+    \item If $i \in \mathcal{I}_A$, then $S_0 \cap U = \emptyset$ forces $T_{i,1} \cap U = \emptyset$ (as $S_0 \times T_{i,1} \subseteq A$), so $U \subseteq S_{i,1}$; picking $s \in U$ gives $\delta^+(s) \subseteq \delta^+(U)$ (family~4).
+    \item If $i \in \mathcal{I}_B$, minimality yields either an internal sink star $\delta^-(v)$ (family~3) or an alternating interval $B_{i,d} \cup F_{i,c}$ (family~5).
+    \item If $i \in \mathcal{I}_C$, if $\emptyset \neq U \cap S_{i,\ell} \subsetneq S_{i,\ell}$ then neither $v_{i,\ell}$ nor $v_{i,\ell+1}$ can lie in $U$, giving $\delta^+(s) \subseteq \delta^+(U)$ (family~4); otherwise $U$ respects full layers $S_{i,\ell}$, giving $B_{i,d} \cup F_{i,c}$ (family~5).
+  \end{itemize}
+  \item If $S_0 \subseteq U$ and $T_0 \subseteq U$, then $W := V \setminus U$ is disjoint from $S_0 \cup T_0$ with $\delta^+(W) = \emptyset$. No spine vertex $u_{j,p}$ can lie in $W$ (as $u_{j,\ell_j} \to T_0$ forces $W \cap T_0 \neq \emptyset$), so $W$ lies in a single alternating branch $B_i$. For $i \in \mathcal{I}_A$, $T_0 \cap W = \emptyset$ forces $S_{i,1} \cap W = \emptyset$, so $W \subseteq T_{i,1}$ and $\delta^-(v) \subseteq \delta^+(U)$ for $v \in W$ (family~3). For $i \in \mathcal{I}_B \cup \mathcal{I}_C$, minimality yields family~(3), (4), or~(5).
+  \item Finally, if $S_0 \subseteq U$ and $T_0 \cap U = \emptyset$, then $\delta^+(U)$ contains $E_0$, crosses at least one layer $L_{j,p_j}$ of each spine $j$, and crosses at least one forward layer $F_{i,c_i}$ (or an internal star) of each branch $i \in \mathcal{I}$; minimality yields family~(6) (or family~3/4). \qedhere
+\end{itemize}
+\end{proof}
+
+\section{Symmetric Bottleneck-Aligned Star Projections for Types~B and~C}\label{sec:proj}
+
+Fix $(D, w)$ with $D \in \ThetaHyb(S_0, T_0)$ and $\tau := \tau(D, w) \ge 2$, and set $q := \tau - 1$ and $\theta := 1/\tau \in (0, 1/2]$.
+
+For any internal sink layer $T_{i,\ell}$ ($i \in \mathcal{I}_B$, $2 \le \ell \le r_i$) with arc weights $w_F(v) := w(s_{i,\ell-1}, v)$ and $w_B(v) := w(s_{i,\ell}, v)$, an integer pair $(x_{i,\ell-1}, y_{i,\ell})$ lifts via $2$-source transportation to integral arc weights satisfying family~(3) on $T_{i,\ell}$ if and only if
+\begin{equation}\label{eq:mink_B}
+\begin{aligned}
+  \sum_{v \in T_{i,\ell}} \max(0, 1 - w_B(v)) &\le x_{i,\ell-1} \le \sum_{v \in T_{i,\ell}} \min(w_F(v), d^-(v) - q), \\
+  \sum_{v \in T_{i,\ell}} \max(0, 1 - w_F(v)) &\le y_{i,\ell} \le \sum_{v \in T_{i,\ell}} \min(w_B(v), d^-(v) - q), \\
+  |T_{i,\ell}| &\le x_{i,\ell-1} + y_{i,\ell} \le W_{i,\ell-1} + V_{i,\ell} - q |T_{i,\ell}|.
+\end{aligned}
+\end{equation}
+Symmetrically, for any internal source layer $S_{i,\ell}$ ($i \in \mathcal{I}_C$, $1 \le \ell \le r_i - 1$) with arc weights $w_B(s) := w(s, v_{i,\ell})$ and $w_F(s) := w(s, v_{i,\ell+1})$, an integer pair $(x_{i,\ell}, y_{i,\ell})$ lifts via $2$-sink transportation to integral arc weights satisfying family~(4) on $S_{i,\ell}$ if and only if
+\begin{equation}\label{eq:mink_C}
+\begin{aligned}
+  \sum_{s \in S_{i,\ell}} \max(0, 1 - w_B(s)) &\le x_{i,\ell} \le \sum_{s \in S_{i,\ell}} \min(w_F(s), d^+(s) - q), \\
+  \sum_{s \in S_{i,\ell}} \max(0, 1 - w_F(s)) &\le y_{i,\ell} \le \sum_{s \in S_{i,\ell}} \min(w_B(s), d^+(s) - q), \\
+  |S_{i,\ell}| &\le x_{i,\ell} + y_{i,\ell} \le W_{i,\ell} + V_{i,\ell} - q |S_{i,\ell}|.
+\end{aligned}
+\end{equation}
+Crucially, \eqref{eq:mink_B} touches only $x_{i,1}, \dots, x_{i,r_i-1}$ and $y_{i,2}, \dots, y_{i,r_i}$, while \eqref{eq:mink_C} touches only $x_{i,1}, \dots, x_{i,r_i-1}$ and $y_{i,1}, \dots, y_{i,r_i-1}$: \emph{neither touches the boundary variables $x_{i,0}$ or $x_{i,r_i}$.}
+
+For every $i \in \mathcal{I}_B \cup \mathcal{I}_C$, define the \emph{forward-bottleneck-aligned difference-constraint system} $G_i$ on $\{0, x_{i,0}, \dots, x_{i,r_i}, \tilde{y}_{i,1}, \dots, \tilde{y}_{i,r_i}\}$ ($\tilde{y}_{i,d} := -y_{i,d}$) by collecting:
+(1)~layer bounds $0 \le x_{i,c} \le W_{i,c}$ and $-V_{i,d} \le \tilde{y}_{i,d} \le 0$;
+(2)~internal dicuts $1 \le x_{i,c} - \tilde{y}_{i,d} \le W_{i,c} + V_{i,d} - q$ ($\forall c, d$);
+(3)~Minkowski bounds~\eqref{eq:mink_B} (if $i \in \mathcal{I}_B$) or~\eqref{eq:mink_C} (if $i \in \mathcal{I}_C$); and
+(4)~forward bottleneck alignment $0 \le x_{i,c} - x_{i,c_i^*} \le W_{i,c} - M_i$ ($0 \le c \le r_i$).
+
+\begin{theorem}[Symmetric $3$-Variable Star Projection for Types~B and~C]\label{thm:proj}
+For every branch $i \in \mathcal{I}_B \cup \mathcal{I}_C$:
+\begin{enumerate}
+  \item $G_i$ has no negative-weight directed cycle, witnessed by the fractional potential $\pi(0) := 0$, $\pi(x_{i,c}) := \theta W_{i,c}$, $\pi(\tilde{y}_{i,d}) := -\theta V_{i,d}$.
+  \item Shortest-path distances $\dist(\cdot, \cdot)$ in $G_i$ among $\{x_{i,0}, x_{i,c_i^*}, x_{i,r_i}\}$ factor through $x_{i,c_i^*}$:
+  \begin{align*}
+    \dist(x_{i,0}, x_{i,c_i^*}) &= 0, \qquad \dist(x_{i,c_i^*}, x_{i,0}) = W_{i,0} - M_i, \\
+    \dist(x_{i,r_i}, x_{i,c_i^*}) &= 0, \qquad \dist(x_{i,c_i^*}, x_{i,r_i}) = W_{i,r_i} - M_i, \\
+    \dist(x_{i,0}, x_{i,r_i}) &= W_{i,r_i} - M_i, \qquad \dist(x_{i,r_i}, x_{i,0}) = W_{i,0} - M_i.
+  \end{align*}
+  \item Setting $L_{i,0} := -\dist(x_{i,0}, 0)$, $U_{i,0} := \dist(0, x_{i,0})$, $L_i^* := -\dist(x_{i,c_i^*}, 0)$, $U_i^* := \dist(0, x_{i,c_i^*})$, $L_{i,r} := -\dist(x_{i,r_i}, 0)$, and $U_{i,r} := \dist(0, x_{i,r_i})$, an integral triple $(x_{i,0}, x_{i,c_i^*}, x_{i,r_i})$ extends (via Bellman--Ford in $G_i$) to an integral solution of $G_i$ with $\min_c x_{i,c} = x_{i,c_i^*}$ and $\min_c (W_{i,c} - x_{i,c}) = M_i - x_{i,c_i^*}$ if and only if
+  \begin{align*}
+    x_{i,0} &\in [L_{i,0}, U_{i,0}], \qquad x_{i,c_i^*} \in [L_i^*, U_i^*], \qquad x_{i,r_i} \in [L_{i,r}, U_{i,r}], \\
+    0 &\le x_{i,0} - x_{i,c_i^*} \le W_{i,0} - M_i, \qquad 0 \le x_{i,r_i} - x_{i,c_i^*} \le W_{i,r_i} - M_i.
+  \end{align*}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)~The potential $\pi$ satisfies all layer, internal dicut, and alignment constraints directly since $\theta = 1/\tau \in (0, 1)$, and satisfies~\eqref{eq:mink_B} or~\eqref{eq:mink_C} by summing the valid vertex-level pairs $(\theta w_F, \theta w_B)$.
+(2)~Because neither~\eqref{eq:mink_B} nor~\eqref{eq:mink_C} touches $x_{i,0}$ or $x_{i,r_i}$, for $a \in \{0, r_i\}$ (with $a \neq c_i^*$) the only arcs leaving $x_{i,a}$ in $G_i$ are $x_{i,a} \to 0$ (weight $0$), $x_{i,a} \to x_{i,c_i^*}$ (weight $0$), and $x_{i,a} \to \tilde{y}_{i,d}$ (weight $-1$), each matching $w_{\mathrm{arc}}(x_{i,a}, x_{i,c_i^*}) + w_{\mathrm{arc}}(x_{i,c_i^*}, w)$; symmetrically, every arc entering $x_{i,a}$ matches $w_{\mathrm{arc}}(w, x_{i,c_i^*}) + w_{\mathrm{arc}}(x_{i,c_i^*}, x_{i,a})$ with $w_{\mathrm{arc}}(x_{i,c_i^*}, x_{i,a}) = W_{i,a} - M_i$. Thus the shortest-path distances between the distinct endpoint variables can be realized through $x_{i,c_i^*}$ (if an endpoint is the bottleneck the identity is tautological).
+(3)~Follows immediately from Fourier--Motzkin elimination on the negative-cycle-free difference system $G_i$ and~(2).
+\end{proof}
+
+\section{Unified Split-Root Pure Hoffman Circulation \texorpdfstring{$\N_{\mathrm{hyb}}$}{N\_hyb}}\label{sec:main}
+
+We now construct the \emph{unified split-root pure Hoffman circulation network} $\N_{\mathrm{hyb}}$ for $(D, w)$ with $D \in \ThetaHyb(S_0, T_0)$ and $\tau := \tau(D, w) \ge 2$ ($q := \tau - 1$).
+
+Split the circulation root into two vertices $K_L, K_R$, and partition $V(\N_{\mathrm{hyb}}) = V_L \sqcup V_R$ as follows:
+\begin{itemize}
+  \item \emph{Terminals and return arc:} $K_L \in V_L$, $S_0 \subseteq V_L$, $T_0 \subseteq V_R$, $K_R \in V_R$. Add $K_L \to a$ with $[1, d^+(a) - q]$ ($\forall a \in S_0$), $t \to K_R$ with $[1, d^-(t) - q]$ ($\forall t \in T_0$), and the split-root return arc $K_R \to K_L$ with bounds $[1, M_{\mathrm{tot}} - q]$.
+  \item \emph{Direct bipartite layer $E_0$:} if $E_0 \neq \emptyset$, add $a \to t$ with $[0, w(a, t)]$ ($\forall a \in S_0, t \in T_0$), crossing $V_L \to V_R$.
+  \item \emph{Type~D (directed fan-spines, $1 \le j \le s$):} introduce $p_j^{\mathrm{in}} \in V_L$ and $p_j^{\mathrm{out}} \in V_R$. Add $a \to p_j^{\mathrm{in}}$ with $[0, w(a, u_{j,1})]$ ($\forall a \in S_0$), $p_j^{\mathrm{in}} \to K_L$ with $[0, W_{j,0}^{\mathrm{sp}} - M_j^{\mathrm{sp}}]$ (inside $V_L$), $p_j^{\mathrm{in}} \to p_j^{\mathrm{out}}$ with $[0, M_j^{\mathrm{sp}}]$ (crossing $V_L \to V_R$), $K_R \to p_j^{\mathrm{out}}$ with $[0, W_{j,\ell_j}^{\mathrm{sp}} - M_j^{\mathrm{sp}}]$ (inside $V_R$), and $p_j^{\mathrm{out}} \to t$ with $[0, w(u_{j,\ell_j}, t)]$ ($\forall t \in T_0$).
+  \item \emph{Type~A ($3$-hop complete-bipartite branches, $i \in \mathcal{I}_A$):} include all original vertices $T_{i,1}, S_{i,1}$ plus two layer hubs $\tau_{i,1}, \sigma_{i,1}$. Add all original arcs $a \to v$ ($[0, w(a, v)]$), $s \to v$ ($[0, w(s, v)]$), and $s \to t$ ($[0, w(s, t)]$), internal star arcs $v \to \tau_{i,1}$ ($[1, d^-(v) - q]$ for $v \in T_{i,1}$) and $\sigma_{i,1} \to s$ ($[1, d^+(s) - q]$ for $s \in S_{i,1}$), and the unbounded hub transfer arc $\tau_{i,1} \to \sigma_{i,1}$ with $[0, \infty)$. Then place all four sets $T_{i,1}, \{\tau_{i,1}\}, S_{i,1}, \{\sigma_{i,1}\}$ on one side of $(V_L, V_R)$ according to the forward bottleneck:
+  \begin{itemize}
+    \item If $W_{i,0} \le W_{i,1}$ ($c_i^* = 0$): place $T_{i,1}, \tau_{i,1}, S_{i,1}, \sigma_{i,1}$ in $V_R$ and add $K_R \to \sigma_{i,1}$ with $[0, W_{i,1} - W_{i,0}]$ (inside $V_R$).
+    \item If $W_{i,1} < W_{i,0}$ ($c_i^* = 1$): place $T_{i,1}, \tau_{i,1}, S_{i,1}, \sigma_{i,1}$ in $V_L$ and add $\tau_{i,1} \to K_L$ with $[0, W_{i,0} - W_{i,1}]$ (inside $V_L$).
+  \end{itemize}
+  \item \emph{Type~B and Type~C (odd-hop branches, $i \in \mathcal{I}_B \cup \mathcal{I}_C$):} introduce $v_i^{\mathrm{in}}, v_i^{\mathrm{out}} \in V_L$ and $u_i^{\mathrm{in}}, u_i^{\mathrm{out}} \in V_R$. Add $a \to v_i^{\mathrm{in}}$ ($[0, w(a, v_{i,1})]$), $v_i^{\mathrm{in}} \to v_i^{\mathrm{out}}$ ($[L_{i,0}, U_{i,0}]$), $v_i^{\mathrm{out}} \to K_L$ ($[0, W_{i,0} - M_i]$), the bottleneck arc $v_i^{\mathrm{out}} \to u_i^{\mathrm{in}}$ ($[L_i^*, U_i^*]$, crossing $V_L \to V_R$), $K_R \to u_i^{\mathrm{in}}$ ($[0, W_{i,r_i} - M_i]$), $u_i^{\mathrm{in}} \to u_i^{\mathrm{out}}$ ($[L_{i,r}, U_{i,r}]$), and $u_i^{\mathrm{out}} \to t$ ($[0, w(s_{i,r_i}, t)]$).
+\end{itemize}
+
+\begin{theorem}[Unconditional Hybrid Weighted Woodall Packing]\label{thm:main}
+Let $D \in \ThetaHyb(S_0, T_0)$ and $w \in \Z_{\ge 0}^A$ with $\tau := \tau(D, w) \ge 2$ ($q := \tau - 1$).
+\begin{enumerate}
+  \item $\N_{\mathrm{hyb}}$ admits an integral circulation $f$, computable in strongly polynomial time by a single maximum-flow call.
+  \item Every integral circulation $f$ of $\N_{\mathrm{hyb}}$ lifts in strongly polynomial time to an integral $(1, q)$-split $y \in \Z_{\ge 0}^A$ satisfying~\eqref{eq:split_cond} on every non-empty dicut of $D$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)~Define the fractional circulation $f^*$ by scaling every original arc weight by $\theta = 1/\tau$:
+\begin{itemize}
+  \item $f^*(K_L, a) := \theta d^+(a)$, $f^*(t, K_R) := \theta d^-(t)$, $f^*(K_R, K_L) := \theta M_{\mathrm{tot}}$, and $f^*(a, t) := \theta w(a, t)$ on $E_0$.
+  \item On each spine $j$: $f^*(a, p_j^{\mathrm{in}}) := \theta w(a, u_{j,1})$, $f^*(p_j^{\mathrm{in}}, K_L) := \theta(W_{j,0}^{\mathrm{sp}} - M_j^{\mathrm{sp}})$, $f^*(p_j^{\mathrm{in}}, p_j^{\mathrm{out}}) := \theta M_j^{\mathrm{sp}}$, $f^*(K_R, p_j^{\mathrm{out}}) := \theta(W_{j,\ell_j}^{\mathrm{sp}} - M_j^{\mathrm{sp}})$, and $f^*(p_j^{\mathrm{out}}, t) := \theta w(u_{j,\ell_j}, t)$.
+  \item On each Type~A branch $i$: $f^* := \theta w$ on $F_{i,0}, B_{i,1}, F_{i,1}$; $f^*(v, \tau_{i,1}) := \theta d^-(v)$; $f^*(\sigma_{i,1}, s) := \theta d^+(s)$; $f^*(\tau_{i,1}, \sigma_{i,1}) := \theta(V_{i,1} + M_i)$; and $f^*(K_R, \sigma_{i,1}) := \theta(W_{i,1} - W_{i,0})$ if $W_{i,0} \le W_{i,1}$, or $f^*(\tau_{i,1}, K_L) := \theta(W_{i,0} - W_{i,1})$ if $W_{i,1} < W_{i,0}$.
+  \item On each Type~B or Type~C branch $i$: assign $f^*(a, v_i^{\mathrm{in}}) := \theta w(a, v_{i,1})$, $f^*(v_i^{\mathrm{in}}, v_i^{\mathrm{out}}) := \theta W_{i,0}$, $f^*(v_i^{\mathrm{out}}, K_L) := \theta(W_{i,0} - M_i)$, $f^*(v_i^{\mathrm{out}}, u_i^{\mathrm{in}}) := \theta M_i$, $f^*(K_R, u_i^{\mathrm{in}}) := \theta(W_{i,r_i} - M_i)$, $f^*(u_i^{\mathrm{in}}, u_i^{\mathrm{out}}) := \theta W_{i,r_i}$, and finally $f^*(u_i^{\mathrm{out}}, t) := \theta w(s_{i,r_i}, t)$.
+\end{itemize}
+Flow conservation holds at every vertex of $\N_{\mathrm{hyb}}$: in particular, on a Type~A branch with $W_{i,0} \le W_{i,1}$, $\tau_{i,1}$ has inflow $\theta(W_{i,0} + V_{i,1}) = \theta(M_i + V_{i,1}) = f^*(\tau_{i,1}, \sigma_{i,1})$, and $\sigma_{i,1}$ has inflow $\theta(M_i + V_{i,1}) + \theta(W_{i,1} - W_{i,0}) = \theta(W_{i,1} + V_{i,1}) = \sum_{s \in S_{i,1}} \theta d^+(s)$ (and symmetrically when $W_{i,1} < W_{i,0}$). Every lower and upper arc bound is satisfied since $\tau = 1 + q$ gives $\theta d \in [1, d - q]$ for every $d \ge \tau$, $\theta M_{\mathrm{tot}} \in [1, M_{\mathrm{tot}} - q]$, and Theorem~\ref{thm:proj}(1) verifies all projection intervals on Types~B and~C. By Hoffman's Circulation Theorem (total unimodularity of directed incidence matrices), $\N_{\mathrm{hyb}}$ admits an integral circulation $f$.
+
+(2)~Given any integral circulation $f$ of $\N_{\mathrm{hyb}}$, lift $f$ to $y \in \Z_{\ge 0}^A$ as follows:
+\begin{itemize}
+  \item On $E_0$, set $y(a, t) := f(a, t)$.
+  \item On each Type~D spine $j$, set $y(a, u_{j,1}) := f(a, p_j^{\mathrm{in}})$, $y(u_{j,\ell_j}, t) := f(p_j^{\mathrm{out}}, t)$, and $y(u_{j,p}, u_{j,p+1}) := x_j^* := f(p_j^{\mathrm{in}}, p_j^{\mathrm{out}}) \in [0, M_j^{\mathrm{sp}}]$ for all $1 \le p \le \ell_j - 1$. Flow conservation at $p_j^{\mathrm{in}}$ and $p_j^{\mathrm{out}}$ yields $0 \le y(L_{j,0}) - x_j^* \le W_{j,0}^{\mathrm{sp}} - M_j^{\mathrm{sp}}$ and $0 \le y(L_{j,\ell_j}) - x_j^* \le W_{j,\ell_j}^{\mathrm{sp}} - M_j^{\mathrm{sp}}$, so every layer $L_{j,p}$ satisfies $y(L_{j,p}) \ge x_j^*$ and $w(L_{j,p}) - y(L_{j,p}) \ge M_j^{\mathrm{sp}} - x_j^*$.
+  \item On each Type~A branch $i$, read $y := f$ directly on all arcs of $F_{i,0}, B_{i,1}, F_{i,1}$, and write $x_{i,0} := y(F_{i,0})$, $y_{i,1} := y(B_{i,1})$, $x_{i,1} := y(F_{i,1})$. The arcs $v \to \tau_{i,1}$ and $\sigma_{i,1} \to s$ directly enforce families~(3) and~(4) on $T_{i,1}$ and $S_{i,1}$. If $W_{i,0} \le W_{i,1}$, conservation at $\tau_{i,1}$ gives $f(\tau_{i,1}, \sigma_{i,1}) = x_{i,0} + y_{i,1}$, and conservation at $\sigma_{i,1}$ gives
+  \[
+    x_{i,1} - x_{i,0} = (x_{i,1} + y_{i,1}) - (x_{i,0} + y_{i,1}) = f(K_R, \sigma_{i,1}) \in [0, W_{i,1} - W_{i,0}],
+  \]
+  while the only arcs of branch $i$ crossing $(V_L, V_R)$ are $F_{i,0}$ (carrying total flow $x_{i,0} = x_{i,c_i^*}$). Symmetrically, if $W_{i,1} < W_{i,0}$, conservation gives $x_{i,0} - x_{i,1} = f(\tau_{i,1}, K_L) \in [0, W_{i,0} - W_{i,1}]$, and the only arcs of branch $i$ crossing $(V_L, V_R)$ are $F_{i,1}$ (carrying total flow $x_{i,1} = x_{i,c_i^*}$). In both cases, $y(F_{i,c}) \ge x_{i,c_i^*}$ and $W_{i,c} - y(F_{i,c}) \ge M_i - x_{i,c_i^*}$ for $c \in \{0, 1\}$.
+  \item On each Type~B or Type~C branch $i$, set $y(a, v_{i,1}) := f(a, v_i^{\mathrm{in}})$, $y(s_{i,r_i}, t) := f(u_i^{\mathrm{out}}, t)$, pin $(x_{i,0}, x_{i,c_i^*}, x_{i,r_i}) := (f(v_i^{\mathrm{in}}, v_i^{\mathrm{out}}), f(v_i^{\mathrm{out}}, u_i^{\mathrm{in}}), f(u_i^{\mathrm{in}}, u_i^{\mathrm{out}}))$ in $G_i$, solve single-source Bellman--Ford (Theorem~\ref{thm:proj}(3)), and lift every internal layer $T_{i,\ell}$ (Type~B) or $S_{i,\ell}$ (Type~C) via $2$-source / $2$-sink transportation. This enforces families~(3), (4), and~(5) together with $y(F_{i,c}) \ge x_{i,c_i^*}$ and $W_{i,c} - y(F_{i,c}) \ge M_i - x_{i,c_i^*}$.
+\end{itemize}
+Families~(1) and~(2) hold by the bounds on $K_L \to a$ and $t \to K_R$. Finally, summing the flow across the cut $(V_L, V_R)$ of $\N_{\mathrm{hyb}}$ gives
+\[
+  y(E_0) + \sum_{j=1}^s x_j^* + \sum_{i \in \mathcal{I}} x_{i,c_i^*} = f(K_R, K_L) \in [1, M_{\mathrm{tot}} - q].
+\]
+Hence every global forward dicut $C = E_0 \cup \bigcup_{j=1}^s L_{j,p_j} \cup \bigcup_{i \in \mathcal{I}} F_{i,c_i}$ satisfies
+\begin{align*}
+  y(C) &\ge y(E_0) + \sum_{j=1}^s x_j^* + \sum_{i \in \mathcal{I}} x_{i,c_i^*} = f(K_R, K_L) \ge 1, \\
+  w(C) - y(C) &\ge (W_{E_0} - y(E_0)) + \sum_{j=1}^s (M_j^{\mathrm{sp}} - x_j^*) + \sum_{i \in \mathcal{I}} (M_i - x_{i,c_i^*}) = M_{\mathrm{tot}} - f(K_R, K_L) \ge q.
+\end{align*}
+Thus all six minimal dicut families of Theorem~\ref{thm:dicut} satisfy~\eqref{eq:split_cond}.
+\end{proof}
+
+\begin{corollary}[Explicit Packing and Verified Closures]\label{cor:closures}
+Every $(D, w)$ with $D \in \ThetaHyb(S_0, T_0)$ and $w \in \Z_{\ge 0}^A$ admits a packing of $\tau(D, w)$ dijoins, computable in time $O(\tau(D, w)\,\mathrm{poly}(|V|, |A|))$ by peeling $\tau(D, w) - 1$ splits via Theorem~\ref{thm:main} while retaining every zero-weight structural arc. Weighted Woodall packing extends unconditionally under:
+\begin{enumerate}
+  \item \emph{Arc-reversal duality:} reversing all arcs preserves all dicuts and swaps Type~B with Type~C while mapping Type~A and Type~D to themselves.
+  \item \emph{Lossless SCC expansion:} replacing any vertex by an arbitrary weighted strongly connected digraph preserves all non-empty dicuts.
+  \item \emph{$1$-cut polytree attachment:} any digraph whose block-cut tree consists of blocks from $\ThetaHyb$ (or their arc-reversals and SCC expansions) joined at cut-vertices decomposes into independent dicut systems on each block.
+\end{enumerate}
+\end{corollary}
+
+\begin{remark}[Scope Boundaries]\label{rem:scope}
+Two natural frontiers remain outside the scope of Theorem~\ref{thm:main}:
+(i)~We do \emph{not} claim unconditional gluing across general non-singleton separators ($|X| \ge 2$).
+(ii)~In the \emph{spineless} case ($E_0 = \emptyset$ and $s = 0$) with Type~A branches ($|T_{i,1}|, |S_{i,1}| \ge 2$), adding the global backward dicut constraint $1 \le y(\bigcup_i B_{i,1}) \le N_{\mathrm{tot}} - q$ to the incidence matrix of $\N_{\mathrm{hyb}}$ destroys total unimodularity for arbitrary integer bounds, so establishing a full spineless Type~A theorem requires an additional cycle-augmentation or rounding argument and is left for future work.
+\end{remark}
+
+\section{Explicit Witnesses and Independent Verification}\label{sec:witnesses}
+
+\begin{proposition}[Separation Witnesses]\label{prop:witnesses}\leavevmode
+\begin{enumerate}
+  \item \textbf{Witness~H1} ($12$ vertices, $28$ structural arcs, $h = k = 2$, $E_0 = \begin{psmallmatrix}1 & 0\\ 0 & 1\end{psmallmatrix}$, two Type~A branches with $|T_{i,1}| = |S_{i,1}| = 2$): set $F_{1,0} = \begin{psmallmatrix}2 & 1\\ 0 & 1\end{psmallmatrix}$, $B_{1,1} = \begin{psmallmatrix}1 & 1\\ 1 & 1\end{psmallmatrix}$, $F_{1,1} = \begin{psmallmatrix}1 & 1\\ 1 & 0\end{psmallmatrix}$, and $F_{2,0} = \begin{psmallmatrix}0 & 1\\ 2 & 0\end{psmallmatrix}$, $B_{2,1} = \begin{psmallmatrix}1 & 1\\ 1 & 1\end{psmallmatrix}$, $F_{2,1} = \begin{psmallmatrix}2 & 0\\ 0 & 2\end{psmallmatrix}$. Then $\tau(D, w) = 3$ (verified by $2^{12}$ brute force), both branches have simultaneously non-singleton internal sink and source layers (strictly outside all prior singleton-layer double-fan classes), and Theorem~\ref{thm:main} yields a $2^{12}$ brute-force verified $3$-packing.
+  \item \textbf{Witness~H2} ($20$ vertices, $35$ structural arcs, $h = k = 2$, $E_0 = \emptyset$, $\tau = 3$): combines one $2$-hop Type~D directed fan-spine ($w_{\mathrm{in}} = [1,1]$, $w_{\mathrm{mid}} = [1]$, $w_{\mathrm{out}} = [1,1]$), one Type~A branch ($|T_{1,1}| = |S_{1,1}| = 2$), one Type~B sink-expanded branch ($r_2 = 2$, $|T_{2,2}| = 2$), and one Type~C source-expanded branch ($r_3 = 2$, $|S_{3,1}| = 2$) in a single digraph (impossible to obtain from any purely sink-expanded class by global arc reversal). Theorem~\ref{thm:main} yields an explicit verified $3$-packing.
+\end{enumerate}
+\end{proposition}
+
+\begin{table}[ht]
+\centering
+\caption{Independent exact-integer verification summary (seed~\texttt{20261224}, $0$~failures; script \texttt{verify\_r374\_hybrid\_cb\_double\_fan.py}).}
+\label{tab:verif}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Verification Suite & Count & Failures \\
+\midrule
+Theorem~\ref{thm:proj} Type~B $3$-variable star-projection checks & $503$ & $0$ \\
+Theorem~\ref{thm:proj} Type~C $3$-variable star-projection checks & $511$ & $0$ \\
+Full weighted $\tau$-packings (Witnesses~H1, H2, random hybrid suites) & $431$ & $0$ \\
+Total verified dijoins ($464$ verified by $2^{|V|}$ brute force) & $1{,}037$ & $0$ \\
+Exact $2^{|V|}$ brute-force $\tau(D, w)$ checks (Theorem~\ref{thm:dicut}) & $180$ & $0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:verif} summarizes the independent pure-Python exact-integer verification ($2.65\,\mathrm{s}$ total runtime, zero external dependencies). All claims in this paper are \textbf{unformalized in Lean~4}.
+
+\begin{thebibliography}{9}
+\bibitem{Abdi2024}
+A.~Abdi, G.~Cornu\'ejols, and M.~Zlatin,
+\emph{On packing dijoins in digraphs and weighted digraphs},
+SIAM Journal on Discrete Mathematics \textbf{38} (2024), 1656--1679.
+
+\bibitem{Chudnovsky2016}
+M.~Chudnovsky, K.~Edwards, R.~Kim, A.~Scott, and P.~Seymour,
+\emph{Disjoint dijoins},
+Journal of Combinatorial Theory, Series~B \textbf{120} (2016), 18--35.
+
+\bibitem{EdmondsGiles1977}
+J.~Edmonds and R.~Giles,
+\emph{A min-max relation for submodular functions on graphs},
+Annals of Discrete Mathematics \textbf{1} (1977), 185--204.
+
+\bibitem{LeeWakabayashi2001}
+O.~Lee and Y.~Wakabayashi,
+\emph{Note on a min-max conjecture of Woodall},
+Journal of Graph Theory \textbf{38} (2001), 36--41.
+
+\bibitem{Meszaros2025}
+T.~M\'esz\'aros,
+\emph{On Woodall's conjecture and weighted packing of dijoins},
+Combinatorica (2025).
+
+\bibitem{Schrijver1980}
+A.~Schrijver,
+\emph{A counterexample to a conjecture of Edmonds and Giles},
+Discrete Mathematics \textbf{32} (1980), 213--214.
+
+\bibitem{Schrijver1982}
+A.~Schrijver,
+\emph{Min-max relations for directed graphs},
+Annals of Discrete Mathematics \textbf{16} (1982), 261--280.
+
+\bibitem{Schrijver2003}
+A.~Schrijver,
+\emph{Combinatorial Optimization: Polyhedra and Efficiency},
+Springer, Berlin, 2003.
+
+\bibitem{Woodall1976}
+D.~R.~Woodall,
+\emph{Menger and K\"onig systems},
+in: \emph{Theory and Applications of Graphs}, Lecture Notes in Mathematics \textbf{642}, Springer, 1978, pp.~620--635.
+\end{thebibliography}
+
+\noindent Prior weighted series-parallel packing is due to Lee and Wakabayashi (2001), DOI \href{https://doi.org/10.1002/jgt.1022}{10.1002/jgt.1022}, and source--sink connected packing to Younger (1987). The present results concern the specified fan families, including non-series-parallel examples; overlapping known cases are not asserted novel. The general weighted conjecture is false (Schrijver, Discrete Math. 32 (1980), 213--214).
+\end{document}

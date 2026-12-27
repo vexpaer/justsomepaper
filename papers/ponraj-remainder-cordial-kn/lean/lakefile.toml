@@ -1,0 +1,6 @@
+name = "remainder_cordial"
+version = "1.0.0"
+defaultTargets = ["RemainderCordial"]
+
+[[lean_lib]]
+name = "RemainderCordial"

@@ -1,0 +1,51 @@
+name: Werner-Holevo sharp five-factor PPT/SEP separation
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/werner-holevo-three-copy-all-dimensions/mixed-ppt-sharp-gap/**'
+      - '.github/workflows/werner-holevo-mixed-ppt-sharp-gap.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify the sharp PPT/SEP gap certificates
+        working-directory: papers/werner-holevo-three-copy-all-dimensions/mixed-ppt-sharp-gap
+        run: |
+          set -euo pipefail
+          python3 -m pip install 'sympy==1.14.0'
+          sha256sum -c SHA256SUMS
+          python3 verify_gap.py
+          mkdir release
+          cp sharp-five-factor-ppt-gap.pdf release/
+          zip -q release/werner-holevo-three-copy-all-dimensions-v1.32.0-source.zip SHA256SUMS README.md PRIORITY.md sharp-five-factor-ppt-gap.pdf sharp-five-factor-ppt-gap.tex verify_gap.py replay.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wh-sharp-gap
+          if-no-files-found: error
+          path: papers/werner-holevo-three-copy-all-dimensions/mixed-ppt-sharp-gap/release/*
+  release:
+    if: github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: wh-sharp-gap
+      - name: Publish verified supplement
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=werner-holevo-three-copy-all-dimensions-v1.32.0
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 0; fi
+          gh release create "$tag" sharp-five-factor-ppt-gap.pdf "$tag-source.zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Werner-Holevo tensor norms v1.32.0: sharp five-factor PPT to separable ratio" --notes "For all non-all-qubit five-factor dimension profiles the PPT/SEP overlap ratio is at least 96/89, with equality only at (3,3,2,2,2). The PPT and separable values at equality are 4/89 and 1/24. Exact rational replay; no new Lean claim."

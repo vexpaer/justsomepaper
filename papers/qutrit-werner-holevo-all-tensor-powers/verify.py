@@ -42,3 +42,18 @@ for a,b,c,d in product(range(3),repeat=4):
 z=sum(eps(a,b,c)**2 for a,b,c in product(range(3),repeat=3))
 assert z==6 and F(z*z,27)==F(4,3)
 print("Exact checks passed: symmetric-square Casimir, cubic endpoint, wedge normalization")
+
+# General matrix-unit check of the new calibration contraction (all 9x9 H).
+# Indices k,l,a,r are pairs; verify the coefficient of each H[a,r].
+coords=list(product(range(3),repeat=2))
+for (i,b),(j,c),(w,z),(u,v) in product(coords,repeat=4):
+ lhs=sum(eps(u,x,i)*eps(v,y,b)*eps(w,x,j)*eps(z,y,c)
+         for x,y in coords)
+ rhs=(int(u==w and i==j)-int(u==j and i==w))*(int(v==z and b==c)-int(v==c and b==z))
+ assert lhs==rhs
+ # Four terms: trace, two partial traces, identity map on H.
+ assert rhs==(int(u==w and v==z and i==j and b==c)
+             -int(u==j and i==w and v==z and b==c)
+             -int(u==w and i==j and v==c and b==z)
+             +int(u==j and i==w and v==c and b==z))
+print("General calibration contraction: 6561 exact matrix-unit coefficients passed")

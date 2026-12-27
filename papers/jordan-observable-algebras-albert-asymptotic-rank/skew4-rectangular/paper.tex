@@ -1,0 +1,117 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{pdfauthor={Ximing Wang},hidelinks}
+\newtheorem{theorem}{Theorem}
+\title{Exact Rectangular Product-Span Ranks for Four-Dimensional Skew Matrices}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 24, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We resolve the exceptional dimension four in the rectangular product-span
+construction for exterior mixed traces. For any two subspaces of
+$4\times4$ complex skew-symmetric matrices of dimensions $p,q\le6$,
+write $h_0=\max(0,p+q-6)$. The maximum dimension of the span of their
+ordered products is exactly $pq-\max(0,h_0(h_0+1)/2-1)$.
+In particular the maximum at $p=q=4$ is 14, not 16. Full injectivity
+holds for some such subspaces precisely when $p+q\le7$ (with positive
+dimensions). This is an exact obstruction to a particular rectangular
+restriction of the exterior mixed-trace tensor, not an upper bound on
+its asymptotic rank.
+\end{abstract}
+\begin{theorem}
+Let $\mathcal S=\{A\in M_4(\mathbb C):A^t=-A\}$. For $0\le p,q\le6$,
+\[
+\max_{\substack{L,R\subseteq\mathcal S\\\dim L=p,\ \dim R=q}}
+\dim\operatorname{span}\{AB:A\in L,\ B\in R\}
+=pq-\max\{0,h_0(h_0+1)/2-1\}.
+\]
+\end{theorem}
+Here $h_0=\max(0,p+q-6)$.
+\begin{proof}
+Use coordinates $0,1,2,3$, write $F_{ij}=E_{ij}-E_{ji}$, and set
+\[
+\begin{array}{lll}
+L_1=F_{01}+F_{23},&L_2=F_{02}-F_{13},&L_3=F_{03}+F_{12},\\
+R_1=F_{01}-F_{23},&R_2=F_{02}+F_{13},&R_3=F_{03}-F_{12}.
+\end{array}
+\]
+These six signed self-dual and anti-self-dual generators form a basis
+of $\mathcal S$. Direct matrix multiplication gives $L_i^2=R_i^2=-I$,
+$L_iL_j=-L_jL_i$ and $R_iR_j=-R_jR_i$ for $i\ne j$, each product
+being up to sign the remaining generator of its own triple.
+Every $L_i$ commutes with every $R_j$.
+The sixteen matrices $I,L_i,R_j,L_iR_j$ form a basis of $M_4(\mathbb C)$:
+they are pairwise orthogonal for the real Frobenius inner product,
+each with squared norm four, by the displayed matrix units.
+Consequently modulo the scalar line, ordered multiplication is
+linearly equivalent to a twisted exterior product.
+More explicitly, put $W=\mathbb C^3\oplus\mathbb C^3$ and use
+coordinates $u=(a,b)$, $v=(c,d)$ in the displayed basis.
+For $J(c,d)=(c,-d)$, the same-side nonscalar terms are invertible
+linear images of $a\wedge c$ and $b\wedge d$, and the cross coefficients
+are $a\otimes d+c\otimes b$. These are, up to fixed signs, the
+three components of $u\wedge Jv$ in
+$\bigwedge^2W=\bigwedge^2\mathbb C^3\oplus
+(\mathbb C^3\otimes\mathbb C^3)\oplus\bigwedge^2\mathbb C^3$.
+The scalar coefficient of multiplication is $-a\cdot c-b\cdot d$.
+
+Identify $L,R$ with their coordinate subspaces and let
+$H=L\cap JR$, $h=\dim H$. After applying $J$ to the second input,
+wedge restricted to $L\otimes JR$ has kernel exactly
+$\operatorname{Sym}^2 H$. To verify this, extend a basis of $H$
+separately to bases of $L$ and $JR$. The two lists of new vectors are
+jointly independent modulo $H$, since $H$ is the intersection.
+Ordered basis wedges with at least one vector outside $H$ are independent
+in the ambient exterior square. Within $H\otimes H$ the kernel is
+the symmetric tensors, of dimension $h(h+1)/2$.
+Thus the nonscalar image has dimension $pq-h(h+1)/2$.
+Adding the scalar coordinate adds at most one dimension, and it
+adds exactly one if the functional on $\operatorname{Sym}^2 H$
+is nonzero. In these twisted coordinates its value on $u\otimes u$
+is $-a\cdot a+b\cdot b$.
+It follows that the exact product rank for any fixed pair of subspaces
+is $pq-h(h+1)/2+\varepsilon$, with $\varepsilon=1$ if this quadratic
+form is not identically zero on $H$, and $0$ otherwise.
+
+Every possible $h$ is at least $h_0$, and the preceding bound is
+nonincreasing in $h$ (using $\varepsilon=0$ for $h=0$).
+The maximum is attained by choosing $L$ to be the span of the first
+$p$ displayed generators in the order $(L_1,L_2,L_3,R_1,R_2,R_3)$ and
+$R$ the span of the last $q$. The involution $J$ preserves all these
+coordinate subspaces, so the intersection has dimension exactly $h_0$.
+When $h_0>0$, any shared coordinate generator has nonzero scalar
+quadratic form. Therefore the scalar term adds one, as required.
+The formula also covers either zero-dimensional subspace.
+\end{proof}
+\paragraph{Consequence and scope.}
+For the exterior mixed trace $V_4(A,S,T)=\operatorname{tr}(AST)$ with
+arbitrary $A$ and skew $S,T$, restriction to $p$ and $q$ input directions
+in the two skew legs can realize an independent pair-label tensor of
+format $(pq,p,q)$ exactly when the product map is injective.
+Thus for positive $p,q$ this is possible if and only if $p+q\le7$.
+At $p=q=4$ every such product image has dimension at most 14, and
+14 is attained by the displayed lists. This completes the dimension-four
+exception omitted in the preceding full-product-span theorem
+\cite{previous}. It does not rule out other restrictions, degenerations,
+or tensor powers yielding stronger lower bounds on asymptotic rank.
+The all-dimension $a\ge21$ strict separation threshold and the previously
+certified balanced limiting coefficient remain unchanged.
+\paragraph{Reproducibility and priority.}
+The companion \texttt{verify\_independent.py} checks generator relations,
+the sixteen-element basis, and all 49 rectangular dimension pairs
+using exact rational elimination. These finite checks verify the explicit
+witnesses; the upper bound follows from the exterior-square kernel proof.
+The classical self-dual decomposition and quaternionic matrix basis (see \cite{mackey}) are not claimed as novel.
+The specific sharp rectangular product-span formula was not found
+in the targeted prior-art search; priority is provisional.
+No Lean formalization, general asymptotic rank equality or new
+matrix multiplication exponent is claimed. AI assistance was used
+in mathematical exploration and verification.
+\begin{thebibliography}{9}
+\bibitem{mackey} N. Mackey, \emph{Hamilton and Jacobi Meet Again: Quaternions and the Eigenvalue Problem}, SIAM J. Matrix Anal. Appl. 16 (1995), 421--435, Sections 4--5.
+\bibitem{previous} X. Wang, \emph{Full Product-Span Restrictions and a Sharper Finite Spectral Lift for Mixed Traces},
+\href{https://github.com/vexpaer/justsomepaper/tree/33f8cc5d23cde3c8f5c731ef2f3e5aeb7f3ec673/papers/jordan-observable-algebras-albert-asymptotic-rank/full-product-span}{pinned proof}, December 24, 2026.
+\end{thebibliography}
+\end{document}

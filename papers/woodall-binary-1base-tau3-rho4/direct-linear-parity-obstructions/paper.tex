@@ -1,0 +1,257 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Linear Lower Bounds, Odd-Dicut Parity Gaps,  for Direct Bipartite Weighted Edmonds-Giles Packing},
+  pdfauthor={Ximing Wang}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Linear Lower Bounds, Odd-Dicut Parity Gaps,  for Direct Bipartite Weighted Edmonds--Giles Packing on $K_{p,q} - H$}
+\author{Ximing Wang\\
+\small South China University of Technology}
+\date{December 25, 2026}
+
+
+\renewcommand{\labelitemi}{$\bullet$}
+\renewcommand{\labelitemii}{$\circ$}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $D = (S \cup T, F)$ be a direct bipartite digraph obtained from the complete bipartite digraph $\vec{K}_{p,q}$ (all arcs oriented from $S$ to $T$) by deleting a subgraph $H \subseteq S \times T$ with bounded side-deletion degrees $\Delta_S(H) \le d_S$ and $\Delta_T(H) \le d_T$ (and $\Delta(H) = \max(d_S, d_T) \le d$). Prior positive results establish the weighted Edmonds--Giles min--max identity $\nu(D, w) = \tau(D, w)$ for all nonnegative integer weights $w : F \to \mathbb{Z}_{\ge 0}$ whenever $p, q \ge c\, d$ for an explicit linear constant $c$ (specifically $c = 4 + 2\sqrt{3} \approx 7.464$ in the merged baseline and $c \approx 4.5$ in subsequent refinements), while $d = 1$ holds universally for all $p, q \ge 1$. However, no direct $S \to T$ obstruction family with $p, q = \Omega(d)$ had been established to test whether the linear threshold $p, q = \Theta(d)$ is necessary.
+
+In this paper, we prove three complementary results. First (Theorem~\ref{thm:direct-linear}), for every pair of integers $d_S, d_T \ge 7$, we construct an explicit direct $S \to T$ bipartite digraph $D_{d_S, d_T} = \vec{K}_{p,q} - H$ with exact side-deletion maxima $\Delta_S(H) = d_S$, $\Delta_T(H) = d_T$, part sizes
+\[
+p = \left\lfloor \frac{6 d_T + 6}{5} \right\rfloor, \qquad q = \left\lfloor \frac{6 d_S + 6}{5} \right\rfloor,
+\]
+and weights $w : F \to \{0,1,2\}$ satisfying $\tau(D_{d_S, d_T}, w) = 2$ and $\nu(D_{d_S, d_T}, w) = 1 < 2$; moreover, for all $d_S, d_T \ge 12$, the same exact parameters are realized with binary weights $w : F \to \{0,1\}$. In the symmetric case $d_S = d_T = d$, this yields $p = q = \lfloor (6d+6)/5 \rfloor \sim 1.2\,d$ (peaking at $p/d = 12/9 = 4/3$ for $d = 9$, and binary $p/d = 18/14 = 9/7$ for $d = 14$), proving that the linear regime $p, q = \Theta(d)$ is unavoidable even for direct $S \to T$ binary-weighted instances. Second (Theorem~\ref{thm:odd-parity}), we prove an exact parity dichotomy for scaled weights $r \cdot w$: $\tau(D_{d_S,d_T}, r w) = \nu^*(D_{d_S,d_T}, r w) = 2r$ for every $r \ge 1$, whereas $\nu(D_{d_S,d_T}, r w) = 2r - 1 < 2r$ for every odd $r \ge 1$ and $\nu(D_{d_S,d_T}, r w) = 2r$ for every even $r \ge 2$, extending the linear lower bound to arbitrarily large minimum dicut weight. Third (Theorem~\ref{thm:scc-blowup}), we prove persistence under arbitrary nonempty strongly connected cluster blow-ups.
+
+\medskip
+\noindent\textbf{Formalization Status:} Unformalized (Lean~4 formalization has not been carried out for this manuscript; all algebraic and combinatorial claims are proved analytically and independently audited by a deterministic Python verification script).
+\end{abstract}
+
+\section{Introduction}
+
+Let $D = (V, A)$ be a digraph with nonnegative integer arc weights $w : A \to \mathbb{Z}_{\ge 0}$. A nonempty proper subset $U \subsetneq V$ is a \emph{dicut shore} (predecessor-closed) if $\delta^-(U) = \emptyset$; its \emph{directed cut} (dicut) is $\delta^+(U) = \{(u,v) \in A : u \in U,\, v \notin U\}$. A \emph{dijoin} is an arc set $J \subseteq A$ meeting every dicut of $D$. The minimum dicut weight is $\tau(D, w) = \min \{ w(\delta^+(U)) : \emptyset \neq U \subsetneq V,\, \delta^-(U) = \emptyset \}$, and the maximum size of a $w$-packing of dijoins is $\nu(D, w)$, i.e., the largest $k$ for which there exist dijoins $J_1, \dots, J_k$ with $|\{i : a \in J_i\}| \le w(a)$ for every $a \in A$.
+
+Woodall's conjecture (1976)~\cite{Woodall1978} asserts that $\nu(D, \mathbf{1}) = \tau(D, \mathbf{1})$ for every digraph $D$. Large-$\tau$ weighted counterexamples are already known (Harvey, Kir\'aly and Lau, 2011); the new feature here is the explicit direct dense-deletion family and its exact parity formula. The weighted generalization conjectured by Edmonds and Giles (1977)~\cite{EdmondsGiles1977} fails in general, as first shown by Schrijver (1980)~\cite{Schrijver1980} and later expanded by Cornu\'ejols and Guenin (2002)~\cite{CornuejolsGuenin2002}, Williams (2004)~\cite{Williams2004}, and Younger. On the positive side, weighted Edmonds--Giles packing holds for source--sink connected digraphs~\cite{Schrijver1982}, series--parallel digraphs~\cite{LeeWakabayashi2001}, chordal digraphs~\cite{CornuejolsLiuRavi2025}, and dense direct bipartite cluster blocks $\vec{K}_{p,q} - H$ with $\Delta(H) \le d$ and $p, q \ge c\, d$ (with $c = 4 + 2\sqrt{3} \approx 7.464$ established in prior dense-deletion work).
+
+A fundamental structural question remained open for the dense direct bipartite model $\vec{K}_{p,q} - H$ (where all arcs are oriented directly from $S$ to $T$, with $|S| = p$, $|T| = q$, and $\Delta(H) \le d$): \emph{is a linear threshold $p, q = \Omega(d)$ genuinely necessary for weighted Edmonds--Giles packing in direct $S \to T$ bipartite digraphs, or could sublinear $p, q = o(d)$ suffice?} Mixed orientations admit related finite obstructions; the direct-orientation restriction here is essential. In direct $S \to T$ digraphs, however, every singleton $\{s\}$ ($s \in S$) and every complement $V \setminus \{t\}$ ($t \in T$) is a dicut shore, and every mixed dicut shore $U$ corresponds to a complete bipartite subgraph $(S \setminus U, U \cap T) \subseteq H$ of size at most $d \times d$.
+
+We resolve this question by constructing an explicit, exact, infinite linear family of direct $S \to T$ weighted Edmonds--Giles counterexamples covering every $d_S, d_T \ge 7$ (and binary weights $w \in \{0,1\}$ for every $d_S, d_T \ge 12$), proving an exact odd-dicut parity dichotomy for arbitrarily large $\tau = 2r$, establishing persistence under arbitrary strongly connected cluster blow-ups.
+
+\section{Preliminaries and the 12-Vertex Schrijver Core}
+
+Let $D_0 = (V_0, A_0)$ denote the $12$-vertex acyclic Schrijver core on $V_0 = \{0,1,\dots,11\}$, partitioned into three pure sources $S_{\mathrm{pure}} = \{0, 2, 4\}$, six internal vertices $I_0 = \{1, 3, 5, 6, 8, 10\}$, and three pure sinks $T_{\mathrm{pure}} = \{7, 9, 11\}$. Its nine weight-$1$ arcs are
+\[
+W_1 = \bigl\{(0,6),(0,7),(1,7),\,(2,8),(2,9),(3,9),\,(4,10),(4,11),(5,11)\bigr\},
+\]
+indexed $e_0, e_1, \dots, e_8$ in the order listed, and its four distinguished mixed dicut shores are
+\begin{align*}
+U_A^0 &= \{0,6,2,8,4,10\}, & U_B^0 &= \{0,6,2,3,9,5\},\\
+U_C^0 &= \{1,2,8,4,5,11\}, & U_D^0 &= \{0,1,7,3,4,10\}.
+\end{align*}
+Together with the six vertex shores $\{0\}, \{2\}, \{4\}, V_0 \setminus \{7\}, V_0 \setminus \{9\}, V_0 \setminus \{11\}$, these ten shores induce the ten cuts on $W_1$:
+\begin{equation}\label{eq:ten-cuts}
+\begin{aligned}
+C_0 &= \{e_0, e_1\}, & C_1 &= \{e_3, e_4\}, & C_2 &= \{e_6, e_7\},\\
+C_3 &= \{e_1, e_2\}, & C_4 &= \{e_4, e_5\}, & C_5 &= \{e_7, e_8\},\\
+C_6 &= \{e_1, e_4, e_7\}, & C_7 &= \{e_1, e_3, e_8\}, & C_8 &= \{e_2, e_4, e_6\}, \quad C_9 = \{e_0, e_5, e_7\}.
+\end{aligned}
+\end{equation}
+
+For each $v \in V_0$, define its \emph{shore signature} $\sigma(v) = \{j \in \{0,1,2,3\} : v \in U_j^0\} \subseteq \{0,1,2,3\}$, where $(U_0^0, U_1^0, U_2^0, U_3^0) = (U_A^0, U_B^0, U_C^0, U_D^0)$. Direct inspection gives the exact bijection between $V_0$ and the $12$-element subset
+\[
+\mathcal{L}_{12} = 2^{\{0,1,2,3\}} \setminus \bigl\{\emptyset,\, \{0\},\, \{1,2,3\},\, \{0,1,2,3\}\bigr\},
+\]
+grouped into four symmetric orbits of size $3$:
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Layer & Vertices & Shore Signatures $\sigma(v)$ & Size $|\sigma(v)|$ \\
+\midrule
+Pure sources $S_{\mathrm{pure}}$ & $0, 2, 4$ & $\{0,1,3\},\, \{0,1,2\},\, \{0,2,3\}$ & $3$ \\
+Internal layer $I_1$ & $1, 3, 5$ & $\{2,3\},\, \{1,3\},\, \{1,2\}$ & $2$ \\
+Internal layer $I_2$ & $6, 8, 10$ & $\{0,1\},\, \{0,2\},\, \{0,3\}$ & $2$ \\
+Pure sinks $T_{\mathrm{pure}}$ & $7, 9, 11$ & $\{3\},\, \{1\},\, \{2\}$ & $1$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Observe that a directed arc $(x, y)$ is \emph{shore-compatible} with all four shores $U_A^0, U_B^0, U_C^0, U_D^0$ (i.e., never enters any $U_j^0$ from outside) if and only if $\sigma(y) \subseteq \sigma(x)$. Every arc in $W_1$ satisfies $\sigma(y) \subsetneq \sigma(x)$, and $D_0$ is completed by all fifteen strict-signature-compatible zero-weight arcs (the six $(0,3)$, $(2,5)$, $(4,1)$, $(6,9)$, $(8,11)$, $(10,7)$ and the nine $(0,9)$, $(0,10)$, $(1,11)$, $(2,6)$, $(2,11)$, $(3,7)$, $(4,7)$, $(4,8)$, $(5,9)$), which likewise satisfy $\sigma(y) \subsetneq \sigma(x)$.
+
+\paragraph{Full core certificate.}\mbox{}\par With these fifteen zero arcs, the independent finite verifier enumerates all $2^{12}-2$ shores: $127$ are predecessor-closed, the minimum positive cut size is $2$, and each of the four tight-cut sets listed in Lemma~\ref{lem:parity-core} meets every one of those $127$ cuts. This finite certificate is used below. The six zero arcs alone would not give this conclusion.
+
+\section{Direct \texorpdfstring{$S \to T$}{S -> T} Linear Obstruction Family}
+
+\begin{theorem}[Direct $S \to T$ Linear Lower Bound and Binary-Weight Family]\label{thm:direct-linear}
+For every pair of integers $d_S, d_T \ge 7$, there exists a direct $S \to T$ bipartite digraph $D_{d_S, d_T} = (S \cup T, F) = \vec{K}_{p,q} - H$ with exact side-deletion maxima $\Delta_S(H) = d_S$, $\Delta_T(H) = d_T$, part sizes
+\[
+p = |S| = \left\lfloor \frac{6 d_T + 6}{5} \right\rfloor, \qquad
+q = |T| = \left\lfloor \frac{6 d_S + 6}{5} \right\rfloor,
+\]
+and arc weights $w : F \to \{0,1,2\}$ such that $\tau(D_{d_S, d_T}, w) = 2$ and $\nu(D_{d_S, d_T}, w) = 1 < 2$. Moreover, whenever $d_S, d_T \ge 12$, the same parameters $(p, q, d_S, d_T)$ are achieved with binary weights $w : F \to \{0,1\}$.
+\end{theorem}
+
+\begin{proof}
+We construct $D_{d_S, d_T}$ by splitting each internal vertex $v \in I_0 = \{1,3,5,6,8,10\}$ into $a_v \ge 1$ source copies $v_{s,1}, \dots, v_{s,a_v} \in S$ and $b_v \ge 1$ sink copies $v_{t,1}, \dots, v_{t,b_v} \in T$, while keeping the three pure sources $S_{\mathrm{pure}} \subseteq S$ and three pure sinks $T_{\mathrm{pure}} \subseteq T$ as singletons. Thus
+\[
+p = |S| = 3 + \sum_{v \in I_0} a_v, \qquad q = |T| = 3 + \sum_{v \in I_0} b_v.
+\]
+Assign every vertex copy the shore signature of its parent in $V_0$: $\sigma(v_{s,i}) = \sigma(v_{t,j}) = \sigma(v)$. For each $U^0 \in \{U_A^0, U_B^0, U_C^0, U_D^0\}$, define its lifted shore
+\[
+\widehat{U} = \bigl\{x \in S \cup T : \text{parent}(x) \in U^0\bigr\}.
+\]
+We place direct $S \to T$ arcs in three disjoint groups:
+\begin{enumerate}
+\item \emph{Core weight-$1$ arcs:} For each $(u,v) \in W_1$, add a weight-$1$ arc $(\hat{u}, \hat{v})$, where $\hat{u} = u$ if $u \in S_{\mathrm{pure}}$ and $\hat{u} = u_{s,1}$ if $u \in I_1$, and $\hat{v} = v$ if $v \in T_{\mathrm{pure}}$ and $\hat{v} = v_{t,1}$ if $v \in I_2$.
+\item \emph{Internal split blocks:} For each $v \in I_0$, add all $a_v b_v$ arcs $(v_{s,i}, v_{t,j})$ ($1 \le i \le a_v$, $1 \le j \le b_v$), giving each weight $w_v = 1$ if $a_v \ge 2$ and $b_v \ge 2$, and weight $w_v = 2$ if $\min(a_v, b_v) = 1$.
+\item \emph{Shore-compatible saturation:} Add weight-$0$ arcs $(x, y) \in S \times T$ for all remaining pairs satisfying $\sigma(y) \subseteq \sigma(x)$.
+\end{enumerate}
+
+\noindent\textbf{Step 1: Exact deletion degrees.}
+Let $A = \sum_{v \in I_0} a_v$ and $B = \sum_{v \in I_0} b_v$. A pair $(x, y) \in S \times T$ belongs to the deleted subgraph $H$ if and only if $\sigma(y) \not\subseteq \sigma(x)$. Checking each signature class in $\mathcal{L}_{12}$:
+\begin{itemize}
+\item Each $u \in S_{\mathrm{pure}}$ has $|\sigma(u)| = 3$ and misses exactly $1$ pure sink, $2$ classes in $I_1$, and $1$ class in $I_2$; e.g., $d_H(0) = 1 + b_1 + b_5 + b_8$.
+\item Since all six signatures in $I_0$ have size $2$, they form an antichain: each $v_{s,i}$ ($v \in I_1$) misses $1$ pure sink plus all $5$ other classes in $I_0$, giving $d_H(v_{s,i}) = 1 + B - b_v$; each $v_{s,i}$ ($v \in I_2$) misses $2$ pure sinks plus all $5$ other classes in $I_0$, giving $d_H(v_{s,i}) = 2 + B - b_v$.
+\item Symmetrically on $T$, each $u \in T_{\mathrm{pure}}$ misses $1$ pure source, $2$ classes in $I_2$, and $1$ class in $I_1$; each $v_{t,j}$ ($v \in I_1$) has $d_H(v_{t,j}) = 2 + A - a_v$; and each $v_{t,j}$ ($v \in I_2$) has $d_H(v_{t,j}) = 1 + A - a_v$.
+\end{itemize}
+Because $a_v, b_v \ge 1$ for all $v \in I_0$, we have $1 + b_1 + b_5 + b_8 \le 2 + B - b_v$ for $v \in I_2$ whenever the multiplicities differ by at most $1$. Thus
+\begin{equation}\label{eq:exact-delta}
+\begin{aligned}
+\Delta_S(H) &= \max\Bigl(\max_{v \in I_2}(2 + B - b_v),\; \max_{v \in I_1}(1 + B - b_v)\Bigr),\\
+\Delta_T(H) &= \max\Bigl(\max_{v \in I_1}(2 + A - a_v),\; \max_{v \in I_2}(1 + A - a_v)\Bigr).
+\end{aligned}
+\end{equation}
+
+For any integer $d \ge 7$, write $m = \lfloor (d+1)/5 \rfloor$ and $r = (d+1) \bmod 5 \in \{0,1,2,3,4\}$. Define the multiplicity vector $\mu(d)$ on $I_0$, prioritizing the three $+2$-offset vertices ($I_1$ for $a_v$, $I_2$ for $b_v$), by setting
+\[
+(\text{base}, \text{bumped}) = \begin{cases}
+(m,\, 0) & \text{if } r = 3 \text{ ($d = 5m+2$)},\\
+(m,\, 1) & \text{if } r = 4 \text{ ($d = 5m+3$)},\\
+(m-1,\, 3 + r) & \text{if } r \in \{0,1,2\} \text{ ($d = 5m-1+r$)},
+\end{cases}
+\]
+assigning $\text{base}+1$ to the first $\text{bumped}$ vertices in priority order and $\text{base}$ to the remaining $6 - \text{bumped}$. Checking all five residues via~\eqref{eq:exact-delta}:
+\begin{itemize}
+\item $r = 3$ ($d = 5m+2$): sum is $6m$, $\max = 2 + 6m - m = 5m+2 = d$, part size $= 6m+3 = \lfloor (6d+6)/5 \rfloor$.
+\item $r = 4$ ($d = 5m+3$): sum is $6m+1$, $\max = 2 + (6m+1) - m = 5m+3 = d$, part size $= 6m+4 = \lfloor (6d+6)/5 \rfloor$.
+\item $r \in \{0,1,2\}$ ($d = 5(m-1)+4+r$): all three $+2$-offset vertices receive $m$, and $r$ of the three $+1$-offset vertices receive $m$ while $3-r \ge 1$ receive $m-1$. The sum is $6(m-1) + 3 + r = 6m - 3 + r$, so both $\max_{I_{\text{off2}}}(2 + \text{sum} - m)$ and $\max_{I_{\text{off1}}}(1 + \text{sum} - (m-1))$ equal $5m - 1 + r = d$, and the part size is $3 + (6m - 3 + r) = 6m + r = \lfloor (6d+6)/5 \rfloor$.
+\end{itemize}
+Moreover, $\text{base} \ge 1$ for all $d \ge 7$, and $\text{base} \ge 2$ for all $d \ge 12$, so $d_S, d_T \ge 12$ yields $a_v, b_v \ge 2$ for all $v \in I_0$ and hence $w_v = 1$ everywhere (binary weights $w : F \to \{0,1\}$).
+
+\noindent\textbf{Step 2: Exact minimum dicut $\tau(D_{d_S, d_T}, w) = 2$.}
+Every singleton $\{u\}$ ($u \in S_{\mathrm{pure}}$) has out-weight $2$, so $\tau \le 2$. Let $U \subsetneq S \cup T$ be any nonempty predecessor-closed shore. Suppose first that for some $v \in I_0$, the block $B_v = \{v_{s,1},\dots,v_{s,a_v}\} \cup \{v_{t,1},\dots,v_{t,b_v}\}$ is split by $U$ (i.e., $U \cap B_v \neq \emptyset$ and $B_v \setminus U \neq \emptyset$). Because every arc $(v_{s,i}, v_{t,j})$ is present in $F$:
+\begin{itemize}
+\item If any $v_{t,j} \in U$, predecessor-closure forces all $a_v$ vertices $v_{s,1}, \dots, v_{s,a_v} \in U$; since $B_v \setminus U \neq \emptyset$, some $v_{t,j'} \notin U$, so all $a_v$ arcs $(v_{s,i}, v_{t,j'})$ cross $U$, contributing weight $a_v w_v \ge 2$.
+\item Otherwise $U \cap \{v_{t,1}, \dots, v_{t,b_v}\} = \emptyset$, so some $v_{s,i} \in U$, and all $b_v$ arcs $(v_{s,i}, v_{t,j})$ cross $U$, contributing weight $b_v w_v \ge 2$.
+\end{itemize}
+Now suppose $U$ splits no block $B_v$. Then $U$ is the exact lift $\widehat{U}_0$ of a nonempty proper subset $U_0 \subsetneq V_0$. For every arc $(x, y) \in A(D_0)$ (both the nine arcs of $W_1$ and all fifteen weight-$0$ arcs of $D_0$), we have $\sigma(y) \subseteq \sigma(x)$, so the corresponding arc $(\hat{x}, \hat{y})$ is present in $F$. Hence $U_0$ is predecessor-closed in $D_0$, and every weight-$1$ arc of $D_0$ leaving $U_0$ lifts to a weight-$1$ arc of $F$ leaving $U$. Since $\tau(D_0, w_0) = 2$, it follows that $w(\delta^+(U)) \ge w_0(\delta_{D_0}^+(U_0)) \ge 2$. Thus $\tau(D_{d_S, d_T}, w) = 2$.
+
+\noindent\textbf{Step 3: Non-packability $\nu(D_{d_S, d_T}, w) = 1 < 2$.}
+By construction, all ten lifted shores $\widehat{U}_A, \widehat{U}_B, \widehat{U}_C, \widehat{U}_D$, $\{0\}, \{2\}, \{4\}$, and $(S \cup T) \setminus \{7\}$, $(S \cup T) \setminus \{9\}$, $(S \cup T) \setminus \{11\}$ are predecessor-closed in $D_{d_S, d_T}$, and no internal block arc $(v_{s,i}, v_{t,j})$ crosses any of them. Therefore, the positive-weight arcs crossing these ten shores are precisely the nine lifted core arcs $\widehat{W}_1$, forming the ten cuts~\eqref{eq:ten-cuts}. Any packing of two dijoins must induce a $2$-coloring of $\widehat{W}_1$ hitting all ten cuts in both colors, which is impossible by Lemma~\ref{lem:parity-core} below (taking $r = 1$). Hence $\nu(D_{d_S, d_T}, w) = 1 < 2$.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Selected verified instances from Theorem~\ref{thm:direct-linear} (all 100\% direct $S \to T$, $\tau = 2$, $\nu = 1$).}
+\label{tab:instances}
+\small\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$(d_S, d_T)$ & Weights & $(p, q)$ & $|F|$ & $|H|$ & Ratio $p/d_T$ & Highlight \\
+\midrule
+$(7, 7)$ & $\{0,1,2\}$ & $(9, 9)$ & $30$ & $51$ & $9/7 \approx 1.2857$ & Base $K_{9,9}-H_7$ ($2^{18}-2$ audit) \\
+$(9, 9)$ & $\{0,1,2\}$ & $(12, 12)$ & $57$ & $87$ & $4/3 \approx 1.3333$ & Peak symmetric ratio \\
+$(12, 12)$ & $\{0,1\}$ & $(15, 15)$ & $66$ & $159$ & $5/4 = 1.2500$ & Base binary $K_{15,15}-H_{12}$ \\
+$(14, 14)$ & $\{0,1\}$ & $(18, 18)$ & $111$ & $213$ & $9/7 \approx 1.2857$ & Peak binary ratio \\
+$(7, 14)$ & $\{0,1,2\}$ & $(18, 9)$ & $54$ & $108$ & $9/7 \approx 1.2857$ & Asymmetric ($d_S=7, p=18$) \\
+$(13, 19)$ & $\{0,1\}$ & $(24, 16)$ & $118$ & $266$ & $24/19 \approx 1.2632$ & Asymmetric binary \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Odd-Dicut Parity Dichotomy and Cluster Persistence}
+
+\begin{lemma}[Exact $4 \times 4$ Parity System on $W_1$]\label{lem:parity-core}
+Let $\mathcal{C} = \{C_0, \dots, C_9\}$ be the ten cuts on $W_1 = \{e_0, \dots, e_8\}$ in~\eqref{eq:ten-cuts}, and let $r \ge 1$ be an integer. A collection of $2r$ hitting sets $J_1, \dots, J_{2r} \subseteq W_1$ covering every $C_i \in \mathcal{C}$ such that each $e \in W_1$ belongs to at most $r$ of the $J_k$ exists if and only if $r$ is even.
+\end{lemma}
+
+\begin{proof}
+Suppose $J_1, \dots, J_{2r}$ is such a packing. Because each of the six $2$-element cuts $C_0 = \{e_0, e_1\}$, $C_3 = \{e_1, e_2\}$, $C_1 = \{e_3, e_4\}$, $C_4 = \{e_4, e_5\}$, $C_2 = \{e_6, e_7\}$, $C_5 = \{e_7, e_8\}$ has total capacity $r + r = 2r$ and must be hit at least once by each of the $2r$ sets $J_k$, every $J_k$ hits each of these six cuts \emph{exactly once}. Consequently, on the triple $(e_0, e_1, e_2)$, each $J_k$ uses either $\{e_1\}$ (type $A_1$) or $\{e_0, e_2\}$ (type $B_1$); on $(e_3, e_4, e_5)$, either $\{e_4\}$ (type $A_2$) or $\{e_3, e_5\}$ (type $B_2$); and on $(e_6, e_7, e_8)$, either $\{e_7\}$ (type $A_3$) or $\{e_6, e_8\}$ (type $B_3$).
+
+Among the eight resulting combinations $(X_1, X_2, X_3) \in \{A, B\}^3$, the four $3$-element cuts forbid exactly four: $C_6 = \{e_1, e_4, e_7\}$ forbids $(B,B,B)$; $C_7 = \{e_1, e_3, e_8\}$ forbids $(B,A,A)$; $C_8 = \{e_2, e_4, e_6\}$ forbids $(A,B,A)$; and $C_9 = \{e_0, e_5, e_7\}$ forbids $(A,A,B)$. Let $x_0, x_1, x_2, x_3 \in \mathbb{Z}_{\ge 0}$ denote the counts of the four surviving types $(A,A,A)$, $(A,B,B)$, $(B,A,B)$, and $(B,B,A)$, respectively. Because $e_1, e_4, e_7$ each appear in exactly $r$ of the $2r$ sets (since each $2$-element cut is tight), we obtain the exact linear system
+\[
+x_0 + x_1 = r, \qquad x_0 + x_2 = r, \qquad x_0 + x_3 = r, \qquad x_0 + x_1 + x_2 + x_3 = 2r.
+\]
+Summing the first three equations gives $3x_0 + x_1 + x_2 + x_3 = 3r$; subtracting the fourth yields $2x_0 = r$, and hence the unique solution $x_0 = x_1 = x_2 = x_3 = r/2$. This is integral if and only if $r$ is even. When $r = 2m$ is even, taking $m$ copies each of the four dijoins $\{e_1, e_4, e_7\}$, $\{e_1, e_3, e_5, e_6, e_8\}$, $\{e_0, e_2, e_4, e_6, e_8\}$, and $\{e_0, e_2, e_3, e_5, e_7\}$ uses every $e \in W_1$ exactly $2m = r$ times.
+\end{proof}
+
+\begin{theorem}[Arbitrarily Large Odd-Dicut Parity Dichotomy]\label{thm:odd-parity}
+For every $D_{d_S, d_T}$ from Theorem~\ref{thm:direct-linear} and every integer $r \ge 1$, the scaled weight function $r \cdot w$ satisfies $\tau(D_{d_S, d_T}, r w) = \nu^*(D_{d_S, d_T}, r w) = 2r$, and
+\[
+\nu(D_{d_S, d_T}, r w) = \begin{cases}
+2r - 1 < 2r & \text{if } r \text{ is odd,}\\
+2r & \text{if } r \text{ is even.}
+\end{cases}
+\]
+\end{theorem}
+
+\begin{proof}
+Scaling all weights by $r$ multiplies every dicut weight by $r$, so $\tau(D_{d_S, d_T}, r w) = 2r$. For any odd $r = 2m+1$, Lemma~\ref{lem:parity-core} rules out $2r$ dijoins on the ten target shores, so $\nu \le 2r - 1$. Conversely, at $r = 2$, we extend the four tight dijoins of Lemma~\ref{lem:parity-core} to full dijoins of $(D_{d_S, d_T}, 2w)$: in every internal split block $B_v$ ($v \in I_0$), each arc $(v_{s,i}, v_{t,j})$ has capacity $2w_v \ge 2$ (and every vertex in $B_v$ has total incident capacity $\ge 4$ in $B_v$), so the complete bipartite multigraph on $B_v$ decomposes by K\"onig's edge-coloring theorem into $4$ edge covers of $B_v$, one assigned to each of the four dijoins. Any shore splitting $B_v$ is therefore hit by all four dijoins, while any unsplit shore is a lift of a dicut of $D_0$, which is hit by all four dijoins on $\widehat{W}_1$. Repeating this $4$-dijoin packing $m$ times handles every even $r = 2m$, gives $\nu^*(D_{d_S, d_T}, r w) = 2r$ (putting weight $r/2$ on each of the four dijoins), and for odd $r = 2m+1$ combines with a single dijoin of $(D_{d_S, d_T}, w)$ to achieve $\nu = 4m + 1 = 2r - 1$.
+\end{proof}
+
+\begin{theorem}[Arbitrary Strongly Connected Cluster Blow-Up Persistence]\label{thm:scc-blowup}
+Let $D = D_{d_S, d_T}$ be as in Theorem~\ref{thm:direct-linear}, and let $\widetilde{D}$ be obtained by replacing each macro-vertex $x \in S \cup T$ with an arbitrary nonempty strongly connected digraph $C_x$ (all internal arcs of weight $0$), adding all cross-cluster arcs $C_x \times C_y$ whenever $(x, y) \in F$, and assigning weight $r \cdot w(x, y)$ to a single representative arc $(u_x, v_y) \in C_x \times C_y$ and weight $0$ to all remaining cross-cluster arcs. Then $\widetilde{D}$ is a direct $S \to T$ cluster blow-up of $\vec{K}_{p,q} - H$ with macro-deletion degrees $(\Delta_S(H), \Delta_T(H)) = (d_S, d_T)$, $\tau(\widetilde{D}, \widetilde{w}) = 2r$, and $\nu(\widetilde{D}, \widetilde{w}) = 2r - 1 < 2r$ for every odd $r \ge 1$.
+\end{theorem}
+
+\begin{proof}
+Because every cluster $C_x$ is strongly connected, any predecessor-closed shore $\widetilde{U}$ of $\widetilde{D}$ must either contain all of $C_x$ or be disjoint from $C_x$. Thus the map $U \mapsto \bigcup_{x \in U} C_x$ is a weight-preserving bijection between the dicut shores of $D$ and those of $\widetilde{D}$, preserving both $\tau = 2r$ and the exact obstruction of Theorem~\ref{thm:odd-parity}.
+\end{proof}
+
+\section{Computational Verification and Concluding Remarks}
+
+All theorems above are proved analytically; in addition, a standalone deterministic Python verification script (\texttt{verify\_r402\_direct\_linear\_lower.py}, standard library only, completing in $1.14\,\text{s}$) independently audits: (i) an exhaustive $2^{18} - 2$ shore enumeration on the base direct instance $K_{9,9} - H_7$ ($2{,}919$ predecessor-closed shores, exact $\tau = 2$, $0$ valid $2$-colorings); (ii) exact all-pairs $s$--$t$ min-cut verification of $\tau = 2$ and target-shore invariance across all symmetric orders $d = 7, \dots, 16$ (binary weights $w \in \{0,1\}$ for $d = 12, \dots, 16$) and four asymmetric $(d_S, d_T)$ instances; (iii) exhaustive $2^9 = 512$ subset enumeration confirming the $112$ dijoins and $4$ tight-cut dijoins of Lemma~\ref{lem:parity-core}, explicit $r = 2$ packing, and scaled min-cut audits $\tau(r w) = 2r$ for $r \in \{1,2,3,5\}$; (iv) a $36$-vertex non-uniform SCC-cluster blow-up of $K_{9,9} - H_7$. The separate independent core certificate checks all full-core shores and every one of the four tight patterns.
+
+Together with the known linear upper bounds for direct $\vec{K}_{p,q} - H$, Theorem~\ref{thm:direct-linear} brackets the true asymptotic linear threshold $c^*$ for direct bipartite weighted Edmonds--Giles packing within $1.2 \le c^* \le 4 + 2\sqrt{3}$ (and $c^* \le 4.5$ under pending upper-bound refinements). Two natural open problems remain: narrowing the constant gap between $1.2$ and $4.5$, and determining whether any direct $S \to T$ obstruction exists for small deletion degrees $d \in \{2,3,4,5,6\}$.
+
+\begin{thebibliography}{9}
+\bibitem{Woodall1978}
+D.~R.~Woodall, \emph{Menger and K\"onig systems}, in Theory and Applications of Graphs, Lecture Notes in Math.\ 642, Springer, 1978, pp.~620--635.
+
+\bibitem{EdmondsGiles1977}
+J.~Edmonds and R.~Giles, \emph{A min-max relation for submodular functions on graphs}, Ann.\ Discrete Math.\ 1 (1977), 185--204.
+
+\bibitem{Schrijver1980}
+A.~Schrijver, \emph{A counterexample to a conjecture of Edmonds and Giles}, Discrete Math.\ 32 (1980), 213--214.
+
+\bibitem{Schrijver1982}
+A.~Schrijver, \emph{Min-max relations for directed graphs}, Ann.\ Discrete Math.\ 16 (1982), 261--280.
+
+\bibitem{LeeWakabayashi2001}
+O.~Lee and Y.~Wakabayashi, \emph{Note on a min-max conjecture of Woodall}, J.\ Graph Theory 38 (2001), 36--41.
+
+\bibitem{CornuejolsGuenin2002}
+G.~Cornu\'ejols and B.~Guenin, \emph{A note on dijoins}, Discrete Math.\ 243 (2002), 213--216.
+
+\bibitem{Williams2004}
+A.~Williams, \emph{Packing Directed Joins}, Master's thesis, University of Waterloo, 2004.
+
+\bibitem{CornuejolsLiuRavi2025}
+G.~Cornu\'ejols, S.~Liu, and R.~Ravi, \emph{A min-max relation on dicuts and dijoins in weighted chordal digraphs}, arXiv:2501.10918v2, 2025.
+\end{thebibliography}
+
+\paragraph{Disclosure.} AI-assisted research and proofreading; this scope was independently audited by dot after the Gemini handoff. The general Woodall conjecture is not resolved. No Lean verification is claimed.
+\end{document}

@@ -1,0 +1,17 @@
+cff-version: 1.6.0
+message: "Please cite this specific version."
+title: "Exponential Strong-Converse Irreversibility Under LOCC for Antisymmetric States"
+type: software
+authors:
+  - family-names: Wang
+    given-names: Ximing
+version: 1.3.0
+date-released: "2026-12-10"
+repository-code: "https://github.com/vexpaer/justsomepaper/tree/main/papers/antisymmetric-ququart-exact-cost/strong-converse"
+preferred-citation:
+  type: manuscript
+  title: "Exponential Strong-Converse Irreversibility Under LOCC for Antisymmetric States"
+  authors:
+    - family-names: Wang
+      given-names: Ximing
+  year: 2026

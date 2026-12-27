@@ -1,0 +1,748 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+
+\title{\textbf{Exact Spectral Invariants of Geodesic Three-Vortex Relative Equilibria on the Hyperbolic Plane}}
+\author{Ximing Wang}
+\date{December 18, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We derive the exact characteristic polynomial for the rotating-frame tangent linearization of geodesic three-vortex relative equilibria on the hyperbolic plane. The sign of an explicit scalar determines whether the nontrivial pair is imaginary, zero, or real. We give an exact isosceles counterexample to the stability claim in Montaldi and Nava-Gaxiola's Theorem~14 and show exponential instability for every fixed three-vortex geodesic equilibrium. For the rotating family, we derive the completed square directly from the physical Jacobian, identify its vertex with zero momentum, and prove semisimplicity of the repeated nonzero imaginary pair there. At nonzero momentum, the two-dimensional reduced Hamiltonian gives nonlinear orbital stability on the open elliptic interval and instability outside its closure. At the degenerate isosceles threshold the reduced energy is strictly confining at fourth order, proving nonlinear orbital stability. Both degenerate endpoints are nonlinearly unstable for unequal spacings, by a nonvanishing cubic in the restricted energy. We calculate the leading critical period at equal spacing and both cusp passage-time constants at unequal spacing, whose ratio is $\sqrt{3}$. We classify every ambient zero Jordan block for the admissible fixed and rotating geodesic families. Selected algebraic statements are formalized in Lean; the new physical Jacobian identities are checked symbolically over a rational function field.
+\end{abstract}
+
+\section{Setup and Equations of Motion}
+
+Consider the hyperboloid model of the hyperbolic plane,
+\begin{equation}
+  \mathbb{H}^2 = \{(x,y,z) \in \mathbb{R}^3 : z^2 - x^2 - y^2 = 1,\ z > 0\},
+\end{equation}
+equipped with the Minkowski inner product $\langle X_p, X_r \rangle_H = x_p x_r + y_p y_r - z_p z_r = -\cosh d(X_p, X_r)$ and Lorentzian cross product $X_p \times_H X_r = (y_p z_r - z_p y_r,\, z_p x_r - x_p z_r,\, -x_p y_r + y_p x_r)$. Omitting the positive factor $1/\pi$, the point-vortex equations of motion (Montaldi--Nava-Gaxiola~\cite{MNG2014}, Eq.~(9)) for three vortices with nonzero circulations $(\Gamma_1,\Gamma_2,\Gamma_3)$ are
+\begin{equation}\label{eq:ode}
+  \dot{X}_r = \sum_{p \neq r} \Gamma_p \frac{X_p \times_H X_r}{L_{pr}}, \qquad
+  c_{pr} = \langle X_p, X_r \rangle_H, \qquad L_{pr} = c_{pr}^2 - 1 = \sinh^2 d(X_p, X_r).
+\end{equation}
+By Theorem~5 of~\cite{MNG2014}, every geodesic three-vortex relative equilibrium has elliptic (or zero) momentum $\mu = \sum_{r=1}^3 \Gamma_r X_r$. Applying an $SL(2,\mathbb{R})$ isometry, we place the vortices on the geodesic $y = 0$:
+\begin{equation}
+  X_r = (x_r, 0, z_r) = (\sinh\alpha_r, 0, \cosh\alpha_r), \qquad \alpha_1 > \alpha_2 > \alpha_3,
+\end{equation}
+rotating with angular velocity $\xi = (0,0,\omega)$. Writing $u = \alpha_1 - \alpha_2 > 0$, $v = \alpha_2 - \alpha_3 > 0$, $w = u+v = \alpha_1 - \alpha_3 > 0$, and $s_t = \sinh t$, $c_t = \cosh t$, the relative equilibrium equations reduce to the skew-symmetric linear system $S\Gamma = \omega x$:
+\begin{equation}\label{eq:eqsys}
+  \frac{\Gamma_2}{s_u} + \frac{\Gamma_3}{s_w} = \omega x_1, \qquad
+  -\frac{\Gamma_1}{s_u} + \frac{\Gamma_3}{s_v} = \omega x_2, \qquad
+  -\frac{\Gamma_1}{s_w} - \frac{\Gamma_2}{s_v} = \omega x_3.
+\end{equation}
+The kernel of $S$ is one-dimensional and spanned by $k = (s_u s_w,\, -s_u s_v,\, s_v s_w)$. Multiplying~\eqref{eq:eqsys} by $\Gamma$ yields $\omega(\Gamma\cdot x) = 0$, and solvability requires $k\cdot x = 0$ whenever $\omega \neq 0$.
+
+\section{Main Theorems}
+
+\begin{theorem}[Universal Bipartite Linearization]\label{thm:1}
+For any geodesic three-vortex relative equilibrium $(X_1,X_2,X_3,\Gamma_1,\Gamma_2,\Gamma_3,\omega)$ satisfying~\eqref{eq:eqsys}, the tangent linearization of~\eqref{eq:ode} in the rotating frame splits identically into bipartite form $\delta\dot{x} = A_{xy}\delta y$, $\delta\dot{y} = A_{yx}\delta x$, with entries
+\begin{align}
+  (A_{xy})_{rp} &= \frac{\Gamma_p z_r}{L_{pr}} \ (p\neq r), &
+  (A_{xy})_{rr} &= \omega - \sum_{p\neq r}\frac{\Gamma_p z_p}{L_{pr}}, \\
+  (A_{yx})_{rp} &= -\frac{\Gamma_p c_{pr}}{z_p L_{pr}} \ (p\neq r), &
+  (A_{yx})_{rr} &= -\omega + \sum_{p\neq r}\frac{\Gamma_p c_{pr}}{z_r L_{pr}}.
+\end{align}
+Let $M = A_{xy}A_{yx}$. Then $\det M = 0$, $s_2(M) + \omega^2\operatorname{tr}(M) + \omega^4 = 0$, and the full $6\times 6$ characteristic polynomial factors identically as
+\begin{equation}
+  P(\lambda) = \lambda^2(\lambda^2 + \omega^2)(\lambda^2 - \Lambda), \qquad \Lambda = \operatorname{tr}(M) + \omega^2.
+\end{equation}
+Consequently, the equilibrium is spectrally elliptic in the nontrivial pair (purely imaginary pair $\pm i\sqrt{-\Lambda}$) iff $\Lambda < 0$, degenerate iff $\Lambda = 0$, and exponentially unstable (real pair $\pm\sqrt{\Lambda}$) iff $\Lambda > 0$.
+\end{theorem}
+
+\begin{proof}[Proof outline]
+Linearizing~\eqref{eq:ode} around $y_r = 0$ using $\delta z_r = (x_r/z_r)\delta x_r$ yields $\delta\dot{x}_r$ purely linear in $\delta y$ and $\delta\dot{y}_r$ purely linear in $\delta x$, because every term in $\dot{x}_r$ is linear in $y$ while $\dot{y}_r$ depends on $y$ only quadratically via $z_r = \sqrt{1+x_r^2+y_r^2}$. The off-diagonal product satisfies $(A_{xy})_{rp}(A_{yx})_{pr} = -\Gamma_r\Gamma_p c_{pr}/L_{pr}^2$, independent of $z_r$. Equivariance implies that the rotating-frame linearization restricts on the tangent space of the group orbit to $-\operatorname{ad}_\xi$. The infinitesimal action is injective at distinct vortices because an orientation-preserving hyperbolic isometry fixing two distinct interior points is the identity. Thus the orbit supplies $0,\pm i\omega$; the bipartite determinant is even, so when $\omega\ne0$ these supply the factors $\lambda^2$ and $\lambda^2+\omega^2$. If $\omega=0$ the orbit gives three zero eigenvectors and evenness forces multiplicity at least four. These give $\det M = 0$ and $s_2(M) = -\omega^2(\operatorname{tr} M + \omega^2)$ and hence the exact cubic factorization in $\mu = \lambda^2$.
+\end{proof}
+
+\begin{theorem}[Isosceles Family and Refutation of MNG Eq.~(23) and Theorem~14]\label{thm:2}
+Set $u = v$ with $c = \cosh u = -a > 1$, $s = \sinh u$, $\Gamma_1 = \Gamma_3 = 1$, and $\Gamma_2 \in \mathbb{R}\setminus\{0\}$, with $\omega = (2c\Gamma_2+1)/(2c(c^2-1))$. Then:
+\begin{enumerate}
+  \item The nontrivial eigenvalue squared is affine in $\Gamma_2$:
+  \begin{equation}
+    \Lambda_{\mathrm{iso}}(c,\Gamma_2) = \frac{(4c^2-1)(4c^2+4c\Gamma_2+1)}{4c^2(c^2-1)^2}.
+  \end{equation}
+  Since $4c^2-1>0$ for all $c>1$, the equilibrium is spectrally elliptic in the nontrivial pair iff $\Gamma_2 < \Gamma_2^*(c)$, degenerate at $\Gamma_2 = \Gamma_2^*(c)$, and exponentially unstable iff $\Gamma_2 > \Gamma_2^*(c)$, where
+  \begin{equation}
+    \Gamma_2^*(c) = -c-\frac{1}{4c}, \qquad \lim_{c\to 1^+} \Gamma_2^*(c) = -\frac{5}{4}.
+  \end{equation}
+  \item \emph{Refutation of Eq.~(23) of~\cite{MNG2014}.} Substituting the published fixed-equilibrium formula $\Gamma_2 = \Gamma_1 a/(1-a) = -c/(1+c)$ (with $\Gamma_1=1$) yields
+  \begin{equation}
+    \omega = -\frac{(2c+1)(c-1)}{2c(c^2-1)(1+c)} < 0 \qquad \forall\, c > 1,
+  \end{equation}
+  so it is not a fixed equilibrium. The true fixed-equilibrium condition ($\omega=0$) is $\Gamma_2 = \Gamma_1/(2a) = -\Gamma_1/(2c)$.
+  \item \emph{Refutation of Theorem~14 of~\cite{MNG2014}.} At the true fixed equilibrium $\Gamma_2 = -1/(2c)$,
+  \begin{equation}
+    \Lambda_{\mathrm{iso}}\!\left(c,-\frac{1}{2c}\right) = \frac{(4c^2 - 1)^2}{4c^2(c^2 - 1)^2} > 0 \qquad \forall\, c > 1,
+  \end{equation}
+  so every fixed isosceles equilibrium is exponentially unstable, refuting the claim of stability for $a \notin (-1.191,-1.106)$. Moreover, at the exact rational point $c = 7/6$ ($a = -7/6$), $\Gamma_1=\Gamma_3=1$, $\Gamma_2=-1$, the Theorem~14 polynomial evaluates to $A = +83319845/314928 > 0$ (predicting stability), whereas the exact ODE linearization gives $\Lambda_{\mathrm{iso}} = +92160/8281 > 0$ (exponentially unstable).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Verification of the isosceles formula]
+The first equation in \eqref{eq:eqsys} gives $\omega s=\Gamma_2/s+1/(2cs)$; the sign is fixed by the rotating-frame convention in Theorem~\ref{thm:1}.
+In arclength and transverse coordinates, let $P,Q$ denote the two physical blocks as in the proof below. For $g=\Gamma_2\ne0$ put
+$r=(1,-2c/g,1)$ and $y=(1,-2/g,1)$. Direct substitution gives
+\[
+  P y=-\frac{4c^2-1}{2c^2(c^2-1)}r,\qquad
+  Q r=-\frac{4c^2+4cg+1}{2(c^2-1)}y.
+\]
+Their product gives the claimed value; the companion certificate also checks it against $\operatorname{tr}(PQ)+\omega^2$ for the full blocks. The preceding version used the opposite sign for $\omega$ only in the isosceles calculation, thereby evaluating a frame in which the configuration was not stationary. This correction changes the curved threshold and the exact unstable eigenvalue in the counterexample, but not the counterexample's sign, the fixed case, the planar limit, or the general-family formula.
+\end{proof}
+
+\begin{theorem}[Universal Instability of All Fixed Three-Length Geodesic Equilibria]\label{thm:3}
+For arbitrary distinct geodesic separations $u,v>0$ ($w=u+v$, $s_u=\sinh u$, $s_v=\sinh v$, $c_u=\cosh u$, $c_v=\cosh v$, $s_w=s_u c_v+s_v c_u$, $c_w=c_u c_v+s_u s_v$), the fixed-equilibrium vorticities ($\omega=0$) form the one-dimensional subspace spanned by $k = (s_u s_w, -s_u s_v, s_v s_w)$. Normalizing $\Gamma = k$, the exact nontrivial eigenvalue squared satisfies
+\begin{equation}\label{eq:lameq}
+  \Lambda_{\mathrm{eq}}(u,v) = (s_u s_v + 3c_u c_v)^2 - \left(\frac{s_u^2 - s_v^2}{s_w}\right)^2.
+\end{equation}
+For all $u,v>0$,
+\begin{equation}
+  \Lambda_{\mathrm{eq}}(u,v) > 8 c_u^2 c_v^2 > 8 > 0,
+\end{equation}
+with planar limit $\lim_{u,v\to 0^+} \Lambda_{\mathrm{eq}}(u,v) = 9$. Consequently, every fixed geodesic three-vortex equilibrium on $\mathbb{H}^2$ is exponentially unstable.
+\end{theorem}
+
+\begin{proof}[Proof outline]
+Boosting so that $\alpha_2 = 0$, substituting $\Gamma = k$ and $\omega = 0$ into Theorem~\ref{thm:1} simplifies the diagonal products to $s_v^4/(s_u^2 s_w^2) + s_w^4/(s_u^2 s_v^2) + s_u^4/(s_v^2 s_w^2)$ (the factors $c_u,c_v$ cancel identically) and yields the exact polynomial numerator identity
+\[
+  s_u^6 + s_v^6 + s_w^6 + 2s_u^3 s_v^3 c_w - 2s_v^3 s_w^3 c_u - 2s_u^3 s_w^3 c_v
+  = s_u^2 s_v^2\bigl(s_w^2(s_u s_v + 3c_u c_v)^2 - (s_u^2 - s_v^2)^2\bigr),
+\]
+which gives~\eqref{eq:lameq}. Since $s_u < c_u < c_u c_v$, $s_v < c_v < c_u c_v$, and $s_w > s_u + s_v$, we have $|s_u^2 - s_v^2| < s_w c_u c_v$, hence $((s_u^2 - s_v^2)/s_w)^2 < c_u^2 c_v^2$, while $(s_u s_v + 3c_u c_v)^2 > 9c_u^2 c_v^2$. Subtracting gives $\Lambda_{\mathrm{eq}}(u,v) > 8c_u^2 c_v^2 > 8$.
+\end{proof}
+
+\begin{theorem}[General Three-Length Geodesic Relative Equilibria]\label{thm:4}
+For any $u,v>0$ and $\omega \neq 0$, the solvability condition $k\cdot x = 0$ uniquely determines the rotation center $\alpha_2$ via
+\begin{equation}
+  \tanh\alpha_2 = -\frac{B}{A}, \qquad
+  A = s_u s_w c_u + s_v s_w c_v - s_u s_v, \qquad
+  B = s_w(s_u^2 - s_v^2),
+\end{equation}
+where $A-B>0$ and $A+B>0$ hold universally for all $u,v>0$ (hence $|B|<A$). Every solution of~\eqref{eq:eqsys} takes the form $\Gamma = \omega\Gamma^{(0)} + \lambda k$ with $\Gamma^{(0)} = (-s_w x_3, 0, s_w x_1)$ and $\lambda \in \mathbb{R}$. The stability invariant is quadratic in $\lambda$ with leading coefficient $\Lambda_{\mathrm{eq}}(u,v) > 8c_u^2 c_v^2 > 0$, taking the exact $1\mathord{:}-1$ resonance form
+\begin{equation}
+  \Lambda_{\mathrm{gen}}(u,v,\omega,\lambda) = \Lambda_{\mathrm{eq}}(u,v)\,(\lambda - \lambda_0(u,v)\omega)^2 - \omega^2.
+\end{equation}
+Its discriminant is $4\Lambda_{\mathrm{eq}}(u,v)\omega^2 > 0$, so for every pair of distinct lengths $(u,v)$ there is a unique nonempty open stability interval
+\begin{equation}
+  \lambda \in \left(\lambda_0(u,v)\omega - \frac{|\omega|}{\sqrt{\Lambda_{\mathrm{eq}}(u,v)}},\;
+                     \lambda_0(u,v)\omega + \frac{|\omega|}{\sqrt{\Lambda_{\mathrm{eq}}(u,v)}}\right)
+\end{equation}
+of exact width $2|\omega|/\sqrt{\Lambda_{\mathrm{eq}}(u,v)}$, with an imaginary nontrivial pair inside, a zero nontrivial pair at either endpoint, and exponential instability outside. The interval is restricted to parameters for which all three circulations are nonzero.
+\end{theorem}
+
+
+\begin{proof}[Derivation of the physical trace in Theorem~\ref{thm:4}]
+Both $A+B$ and $A-B$ are positive: they equal $s_w(s_u e^{\pm u}+s_v e^{\mp v})-s_u s_v$, and the positively exponentiated term alone gives a strict lower bound above zero. Let $D=A^2-B^2>0$, $\widehat x_r=\sqrt D\,x_r$, and
+$\widehat z_r=\sqrt D\,z_r$. Thus the three pairs $(\widehat x_r,\widehat z_r)$ are
+\[
+(A s_u-Bc_u,Ac_u-Bs_u),\quad (-B,A),\quad
+(-As_v-Bc_v,Ac_v+Bs_v).
+\]
+Put $h=\omega/\sqrt D$ and $g=(-s_w\widehat x_3,0,s_w\widehat x_1)$,
+so $\Gamma=h g+\lambda k$. Change the first three tangent coordinates from
+$\delta x_r$ to $\delta x_r/z_r$. For either direction $(f,j)=(k,0)$ or
+$(g,1)$ define two $3\times3$ matrices $P(f,j),Q(f,j)$ by the off-diagonal
+entries $f_p/L_{pr}$ and $-f_p c_{pr}/L_{pr}$, respectively, and by the diagonals
+\[
+ P_{rr}=j\widehat z_r+\sum_{p\ne r}f_p c_{pr}/L_{pr},\qquad
+ Q_{rr}=-j\widehat z_r+\sum_{p\ne r}f_p c_{pr}/L_{pr}.
+\]
+For the first diagonal, substitute
+$z_p=-c_{pr}z_r+x_r\sinh(\alpha_p-\alpha_r)$ and apply
+the equilibrium equation. The second diagonal follows directly. Write
+$(P_0,Q_0)=(P(k,0),Q(k,0))$ and $(P_1,Q_1)=(P(g,1),Q(g,1))$.
+The physical trace is consequently
+\begin{align*}
+ \Lambda={}&\lambda^2\operatorname{tr}(P_0Q_0)
+ +h\lambda\operatorname{tr}(P_0Q_1+P_1Q_0)
+ +h^2\{\operatorname{tr}(P_1Q_1)+D\},\\
+ \operatorname{tr}(P_0Q_0)={}&T,\qquad
+ \operatorname{tr}(P_0Q_1+P_1Q_0)=2s_w^2T,\\
+ \operatorname{tr}(P_1Q_1)={}&s_w^4T-2D,
+\end{align*}
+where, for $a=e^u$, $b=e^v$,
+\[
+ T=\frac{(a^2b^2+a^2+1)(a^2b^2+b^2+1)}{a^2b^2}
+   =\Lambda_{\mathrm{eq}}(u,v).
+\]
+These three trace identities follow by substitution of
+$s_u=(a-a^{-1})/2$, $c_u=(a+a^{-1})/2$, and similarly for $v,w$,
+and collecting numerator coefficients. The companion
+\path{physical_resonance.py} verifies the coefficient identities exactly
+in $\mathbb Q(a,b)$, without evaluating a sample grid. It follows that
+$\lambda_0=-s_w^2/\sqrt D$. The same substitution gives
+$k\cdot\widehat z=D$ and $g\cdot\widehat z=s_w^2D$, so that
+$\mu_z=\sqrt D(\lambda+h s_w^2)$; its other components vanish at a rotating
+relative equilibrium. In particular the vertex is exactly the
+zero-momentum member. This identifies the physical parameter at the vertex,
+not a new claim of nonlinear stability at zero momentum.
+\end{proof}
+
+\paragraph{Repeated nonzero eigenvalues.}
+At the vertex let $R=(P_1-s_w^2P_0)(Q_1-s_w^2Q_0)+DI_3$.
+The nine two-by-two minors of $R$ vanish identically over $\mathbb Q(a,b)$;
+the same certificate checks each numerator. The trace identities give
+$\operatorname{tr}R=D>0$, so $R$ has rank one. In the full bipartite
+Jacobian, each of the eigenspaces at $\pm i\omega$ is isomorphic to the
+two-dimensional kernel of $R$ by elimination of the complementary block.
+The characteristic polynomial gives algebraic multiplicity two at each,
+so both are semisimple. This argument does not assess the zero eigenvalues
+or claim nonlinear orbital stability or priority over subsequent work.
+
+\paragraph{Nonlinear stability at nonzero momentum.}
+Let $G=\mathrm{PSL}(2,\mathbb R)$ act on the six-dimensional collision-free configuration space. Its diagonal action is proper and free, since distinct ordered points have trivial common stabilizer. Nonzero circulations make the vortex symplectic form nondegenerate. Surjectivity of $dJ$ follows from injectivity of the infinitesimal action by symplectic duality. With $\mu\ne0$ elliptic, $\ker dJ$ has dimension three, and its radical is the one-dimensional tangent to the $G_\mu$ orbit. The reduced tangent has dimension two. The linearization preserves this filtration by momentum equivariance, acts on the one-dimensional orbit tangent by zero, and induces $-\operatorname{ad}_\xi^*$ on the three-dimensional momentum variations, with characteristic factors $\rho(\rho^2+\omega^2)$. Multiplication of characteristic polynomials on these successive quotients then gives exactly $\rho^2-\Lambda$ on the reduced tangent, including the static case $\omega=0$. This identifies the reduced pair without assuming a splitting or ruling out zero Jordan blocks in the ambient space.
+
+For $\Lambda<0$, the determinant of the symmetric reduced augmented-Hamiltonian Hessian is positive: in any symplectic basis its Hamiltonian matrix is a symplectic matrix times this Hessian and has determinant $-\Lambda$. In two dimensions the Hessian is therefore definite. The formal stability criterion and the compactness of the elliptic stabilizer give nonlinear $G_\mu$-stability (Montaldi--Nava-Gaxiola, Theorem~7, using Patrick--Roberts--Wulff). For $\Lambda>0$, a real pair in the reduced dynamics gives a hyperbolic saddle on the fixed-momentum reduced surface, hence leafwise instability and failure of orbital stability. At $\Lambda=0$ the Hessian test gives no conclusion. At $\mu=0$ the preceding semisimplicity calculation concerns only nonzero ambient modes; we do not claim a new nonlinear result there.
+
+
+\begin{theorem}[Nonlinear stability at the isosceles threshold]\label{thm:isocritical}
+Let the outer strengths be \(1,1\), and put \(c=\cosh u>1\) for the common distance \(u\) from the middle vortex. At the threshold \(g=-c-1/(4c)\) for the middle strength, the isosceles geodesic relative equilibrium is nonlinearly \(G_\mu\)-stable. Its reduced energy, up to a nonzero overall normalization, has a strict local minimum, with quartic rather than quadratic growth in the geodesic direction.
+\end{theorem}
+
+\begin{proof}
+Put \(M=2c+g=c-1/(4c)>0\). Write \(x,y\) for the distance cosines of the adjacent pairs, \(z\) for that of the outer pair, and \(w\) for the signed determinant of the ordered vortex positions. With \(f(t)=\log((t+1)/(t-1))\), the normalized Hamiltonian of \cite{MNG2014} is \(E=g(f(x)+f(y))+f(z)\). On the fixed-momentum reduced surface we have
+\[
+z=(M^2-2-g^2)/2-g(x+y),\qquad
+w^2=1+2xyz-x^2-y^2-z^2 .
+\]
+The first identity fixes the Lorentz norm of the momentum, which locally fixes its coadjoint orbit because the momentum is future timelike. The determinant identity is the Gram relation. Write \(q=(x+y)/2\) and \(d=(x-y)/2\), so the right-hand side of the Gram relation is
+\[
+\Delta(q,d)=(z-1)(2q^2-z-1)-2(z+1)d^2.
+\]
+At the equilibrium, \(q=c,\ d=w=0,\ z_0=2c^2-1\), and \(\partial_q\Delta=2M(z_0-1)>0\). Thus \(q\) is a smooth function of \(d,w^2\). These are actual shape coordinates \((d,w)\): place the outer vortices at opposite rapidities \(R,-R\) with \(\cosh(2R)=z\); then \(q,d\) determine the time and longitudinal components of the middle vortex, and \(w\) fixes its signed transverse component. The Gram relation gives its unit hyperboloid norm. This determines the triple up to the connected orientation-preserving group; restricting to momentum \(\mu\) then leaves only \(G_\mu\). At \(d=w=0\),
+\[
+\partial_{w^2} E
+=\frac{2g(f'(c)-f'(z_0))}{2M(z_0-1)}>0,
+\]
+since \(g<0\), \(z_0>c>1\), and \(f'(t)=-2/(t^2-1)\). By continuity the energy is locally bounded below by its restriction to \(w=0\) plus a positive constant times \(w^2\).
+
+On \(w=0\), let \(a\) be the signed rapidity of the middle vortex from the outer midpoint, with \(C=\cosh R\). Then \(x,y=\cosh(R\pm a)\), \(z=2C^2-1\), and
+\[
+ M^2=4C^2+g^2+4gC\cosh a,\qquad
+ E=2g\log\frac{C+\cosh a}{C-\cosh a}
+       +\log\frac{C^2}{C^2-1}.
+\]
+The second equation follows from \(xy=C^2+\sinh^2a\) and \(x+y=2C\cosh a\). Let \(U=C^2\), \(K=M^2-g^2\). Eliminating \(\cosh a\) makes the first logarithm a logarithm of \((4(g-1)U+K)/(4(g+1)U-K)\). Differentiation at \(U=c^2\), holding \(g,M\) fixed at their threshold values, gives
+\[
+ E_U(c^2)=0,\qquad
+ E_{UU}(c^2)=
+ \frac{4c^2-1}{(4c^2+1)c^4(c^2-1)^2}>0 .
+\]
+Also \(U=c^2-(gc^2/M)a^2+O(a^4)\) and \(d=\sinh R\sinh a\), up to the labeling sign. The resulting geodesic energy difference has leading term
+\[
+ E(a,0)-E(0,0)=\frac{-g}{2M(c^2-1)^2}a^4+O(a^6).
+\]
+The two estimates give \(E(d,w)-E(0,0)\ge k(d^4+w^2)\) on a small reduced neighborhood for some \(k>0\).
+
+This proves fixed-momentum Lyapunov stability. It also proves full \(G_\mu\)-orbital stability: the elliptic \(G_\mu\)-orbit is compact. Take a small relatively compact neighborhood of that orbit with boundary in the local region of strict reduced minimality on \(J^{-1}(\mu)\). No boundary point has both the equilibrium energy and momentum. By compactness and joint continuity, the conserved pair \((E,J)\) for initial data sufficiently near the orbit cannot occur on the boundary, so those trajectories cannot leave.
+\end{proof}
+
+\begin{theorem}[Asymmetric endpoints are nonlinearly unstable]\label{thm:asymcritical}
+For \(u\ne v\), both endpoints of the interval in Theorem~\ref{thm:4}
+have nonzero circulations and are nonlinearly \(G_\mu\)-unstable. For \(u=v\)
+the only admissible endpoint is the stable threshold of
+Theorem~\ref{thm:isocritical}; the other branch has zero outer circulations.
+\end{theorem}
+
+\begin{proof}
+Scale strengths and rotation together to set \(h=1\); this only rescales
+time, and the instability argument below applies in either time direction.
+Write \(s=(s_u,s_v,s_w)\), \(c=(c_u,c_v,c_w)\),
+and \(\ell=\lambda+s_w^2=\pm\sqrt{D/T}\).
+Substitution in the preceding formulas gives, with \(\Gamma=(\Gamma_1,\Gamma_2,\Gamma_3)\),
+\[
+ \Gamma_1=s_us_w(\ell-s_v^2),\qquad
+ \Gamma_2=s_us_v(s_w^2-\ell),\qquad
+ \Gamma_3=s_vs_w(\ell-s_u^2).
+\]
+Put \(X=e^{2u}\), \(Y=e^{2v}\), \(T_0=(XY+X+1)(XY+Y+1)\), and define
+\begin{align*}
+ A_1&=X^2Y^2-XY^2-XY+Y^2-Y+1,\\
+ A_2&=X^2Y^2-X^2Y+X^2-XY-X+1,\\
+ K(X,Y)&=X^3Y^2+X^3Y-X^2Y^2-2X^2Y+X^2+XY^2-2XY-X+Y+1.
+\end{align*}
+Then \(Q=D/T=A_1A_2/(16XYT_0)\) and
+\[
+ Q-s_u^4=-\frac{(X-Y)(X^2Y-1)K(X,Y)}{16X^2YT_0},
+ \qquad
+ Q-s_v^4=\frac{(X-Y)(XY^2-1)K(Y,X)}{16XY^2T_0}.
+\]
+The polynomials \(A_1,A_2,K\) have strictly positive nonzero coefficients
+after \(X=1+x,\ Y=1+y\), so they are positive for \(X,Y>1\).
+For \(u<v\), \(s_u^2<\sqrt Q<s_v^2<s_w^2\), which proves the
+circulation claim at both endpoints; reversing the outer labels covers \(v<u\).
+At \(u=v\), \(Q=s_u^4\); the positive branch has \(\Gamma_1=\Gamma_3=0\).
+The negative branch has \(\Gamma_2/\Gamma_1=-c_u-1/(4c_u)\).
+
+Hereafter \(u\ne v\). Let \(p=(\Gamma_1\Gamma_2,\Gamma_2\Gamma_3,
+\Gamma_1\Gamma_3)\) and \(P=\Gamma_1\Gamma_2\Gamma_3\).
+On the geodesic locus the fixed-momentum equation fixes the value of
+\[
+ C=p_1\cosh u+p_2\cosh v+p_3\cosh(u+v).
+\]
+Its reduced energy is the restriction of
+\(E=p_1f(\cosh u)+p_2f(\cosh v)+p_3f(\cosh(u+v))\),
+with the same \(f\) as above. We use hats for the equilibrium coordinates in the physical trace calculation. At the endpoint,
+\[
+ \nabla C=\ell(\Gamma_1\widehat x_1,-\Gamma_3\widehat x_3),
+ \qquad \nabla E=-2\nabla C/\ell.
+\]
+The first follows by inserting the centered momentum; the second uses
+the rotation equations. Also \(\widehat x_3=-s_u^2\sinh(u+2v)<0\).
+Consequently \(C_v\ne0\).
+
+These formulas give a smooth two-dimensional reduced chart at the
+equilibrium: in the distance cosines \(x=\cosh u,\ y=\cosh v,\ z\)
+use the signed volume \(\tau\), the Gram equation \(\Delta(x,y,z)=\tau^2\),
+and the linear momentum equation \(p_1x+p_2y+p_3z=C\).
+At the geodesic point \(\Delta_z=-2s_us_v\ne0\);
+after solving for \(z\), \(C_v\ne0\) lets us solve for \(v\).
+As in Theorem~\ref{thm:isocritical}, the signed Gram data reconstruct the
+shape locally, and the sign of the nonzero timelike momentum is fixed.
+The energy in \((u,\tau)\) is even in \(\tau\). Its \(\tau^2\) coefficient
+does not vanish: otherwise \(dE\) would vanish on the momentum plane
+in \((x,y,z)\), since the geodesic derivative vanishes by equilibrium
+and \((u,\tau^2)\) is a nonsingular coordinate change on that plane
+when the second argument is treated as a real variable.
+This would force \(f'(x)=f'(y)=f'(z)\) because every \(p_i\ne0\),
+impossible since \(z>x,y\) and \(f'\) is strictly increasing.
+The reduced linear determinant is zero at the endpoints, so the
+geodesic quadratic term vanishes.
+
+For the cubic let \(r=(-\Gamma_3\widehat x_3,-\Gamma_1\widehat x_1,
+\Gamma_2\widehat x_2)\) and \(q=(-\widehat x_3,-\widehat x_1,\widehat x_2)\).
+We have \(r_3=r_1+r_2\) and \(p_i r_i=Pq_i\). Parametrize the geodesic
+level of \(C\) with \(u'(0)=r_1,\ v'(0)=r_2,\ u''(0)=0\), giving
+\(v''(0)=-P\sum_i q_ic_ir_i/C_v\).
+Differentiate \(E+(2/\ell)C\), which has vanishing first derivative.
+If \(\mathcal C\) denotes the third derivative of the restricted energy,
+the resulting expression is
+\begin{align*}
+ H(\ell):=\frac{C_v\ell}{2P}\mathcal C
+  &= C_v \sum_{i=1}^3 q_i
+      \left(s_i-\ell\frac{s_i^2+2}{s_i^3}\right) r_i^2\\
+  &\quad-3P\left(\sum_{i=1}^3 q_ic_ir_i\right)
+               \left(\sum_{i=2}^3q_ic_i(1+\ell/s_i^2)\right),
+ \qquad C_v=\ell r_1.
+\end{align*}
+It is enough to compute the product over the two roots of \(\ell^2=Q\).
+The exact identity is
+\[
+ H(\sqrt Q)H(-\sqrt Q)
+ = F^2\frac{(XY^2-1)^2(X-Y)^3(X^2Y-1)^3 K(X,Y)}{YT_0},
+\]
+where
+\[
+ F=\frac{3(X-1)^5(X-Y)(Y-1)^4(XY-1)^4
+             (XY^2-1)^2(X^2Y-1) A_1A_2}
+            {2^{24} X^{10}Y^9 T_0^2}.
+\]
+For reproduction, \path{check_asymmetric_endpoints.py} reduces the displayed
+contraction in the quadratic algebra \(\mathbb Q(e^u,e^v)[\ell]/(\ell^2-Q)\)
+and verifies the resulting polynomial norm and its nonvanishing factors
+with exact arithmetic. All denominators and the normalization of \(\mathcal C\)
+are nonzero for \(u,v>0,\ u\ne v\). This proves \(\mathcal C\ne0\).
+
+The equilibrium energy level therefore has two cusp branches: if \(x_0\) is the
+geodesic chart displacement, solve the energy equation for \(\tau^2\) by
+the implicit function theorem, giving \(\tau^2=\kappa x_0^3+O(x_0^4)\)
+with \(\kappa\ne0\). On the side where this is positive, the equation for
+\(\dot x_0\) is a nonvanishing smooth multiple of \(\tau\), with opposite
+signs on the two branches. One branch runs outward from arbitrarily near
+the equilibrium and exits a fixed neighborhood. This proves instability on
+the fixed-momentum reduced surface and hence failure of orbital stability.
+\end{proof}
+\section{Time scales at the degenerate endpoints}
+\label{sec:critical-time}
+
+We use the time of~\eqref{eq:ode}, without its omitted factor \(1/\pi\).
+For the displayed logarithmic energy \(E\), the effective symplectic
+form is twice the vortex area form weighted by the circulations, up
+to simultaneous orientation. Indeed, for a pair on the standard
+geodesic the derivative of its energy with respect to arclength is
+\(-2\Gamma_r\Gamma_p/\sinh(\alpha_r-\alpha_p)\), whereas the transverse
+component of~\eqref{eq:ode} is
+\(\Gamma_p/\sinh(\alpha_r-\alpha_p)\). The signed area in arclength
+and transverse tangent coordinates at that geodesic is
+\(d\alpha_r\wedge dy_r\). Equivariance transfers the pair identity
+to every pair and summation yields \(i_{\dot X}(2\Omega)=dE\), for
+\(\Omega\) the weighted area form with that orientation. The same
+normalization descends to the fixed-momentum reduced surface. Thus
+the reciprocal of the absolute reduced bracket of two shape
+coordinates gives their positive symplectic density.
+
+\begin{theorem}[Critical periods and passage times]\label{thm:critical-time}
+At the isosceles threshold there is a family of small periodic
+\emph{reduced} orbits. Put \(s=\sqrt{c^2-1}\) and keep the notation
+\(g=-c-1/(4c)\), \(M=2c+g\) of Theorem~\ref{thm:isocritical}.
+Their periods at excess energy \(\varepsilon>0\) satisfy
+\[
+ {\cal T}(\varepsilon)=
+ \frac{2^{1/4}s^2\sqrt c\,(-g)^{1/4}}{M^{3/4}}\,
+ {\rm B}\!\left(\tfrac14,\tfrac12\right)
+ \varepsilon^{-1/4}+O(\varepsilon^{1/4}).
+\]
+This is a shape period; it does not assert periodicity after
+reconstruction of the full vortex motion.
+
+At either asymmetric endpoint choose the sign of the energy so the
+transverse quadratic term is positive, and orient the geodesic
+coordinate to point toward the cusp opening. Write \(A>0\) for the
+transverse quadratic coefficient, \(B>0\) for the magnitude of the
+geodesic cubic coefficient, and \(\rho_0>0\) for the symplectic density
+in those coordinates at the origin. On the zero energy separatrix
+the outward time from a small geodesic displacement \(q>0\) to a
+fixed nearby section is \(\rho_0(AB)^{-1/2}q^{-1/2}+O(1)\).
+For signed energy levels \(\pm\varepsilon\), let \(T_\pm(\varepsilon)\)
+be the elapsed time from the incoming to the outgoing crossing of
+the same small positive geodesic section. Then
+\[
+ T_\pm(\varepsilon)=\frac{\rho_0 I_\pm}{\sqrt A\,B^{1/3}}\,
+                      \varepsilon^{-1/6}+O(1),\qquad
+ \frac{T_+(\varepsilon)}{T_-(\varepsilon)}\longrightarrow\sqrt3 ,
+\]
+where \(I_+=\int_{-1}^\infty (1+y^3)^{-1/2}\,dy\) and
+\(I_-=\int_1^\infty (y^3-1)^{-1/2}\,dy\).
+\end{theorem}
+
+\begin{proof}
+In each chart used in the stability proofs the energy is even in the
+signed transverse coordinate \(w\). After subtracting the critical
+level, changing its sign if necessary, and orienting the geodesic
+displacement \(q\), write it as \(V(q)+w^2 b(q,w^2)\) with \(b(0,0)=A>0\).
+The transformation \(P=w\sqrt{b(q,w^2)/A}\) absorbs the transverse
+term exactly. If \(V(q)=Bq^4+O(q^6)\), set
+\(Q=q[V(q)/(Bq^4)]^{1/4}\); if \(V(q)=-Bq^3+O(q^4)\), set
+\(Q=q[-V(q)/(Bq^3)]^{1/3}\). In each expression fill the removable
+value by one before taking the power. These are smooth local
+coordinates with identity derivative, not necessarily a canonical
+chart. The energy is exactly \(AP^2+BQ^4\) or \(AP^2-BQ^3\),
+and the positive symplectic density is a smooth function
+\(\rho(Q,P)\) with value \(\rho_0\) at the origin.
+Changing the sign of energy only reverses the direction of traversal.
+On either branch of an energy level,
+\(\lvert dt/dQ\rvert=\rho(Q,P)/(2A|P|)\).
+
+For the quartic case, the previous energy calculation gives in the
+coordinates \((d,w)\)
+\[
+ A=-\frac{g}{c s^4},\qquad B=-\frac{g}{2M s^8}.
+\]
+In the standard geodesic frame, the arclength gradient of \(d\)
+is \(s(1,-2,1)/2\), and the transverse gradient of \(w\)
+is \(s(-1,2c,-1)\), up to the chosen determinant sign. The other
+two gradients vanish. The absolute reduced bracket, computed by
+the ambient bracket of these invariant functions, is therefore
+\(s^2M/(2|g|)\). Hence \(\rho_0=2|g|/(s^2 M)\).
+Use the two branches \(P=\pm\sqrt{(\varepsilon-BQ^4)/A}\)
+and \(Q=(\varepsilon/B)^{1/4}y\).
+Averaging the density over the two branches removes its term
+linear in \(P\); integration over \(-1\le y\le1\) removes its
+term linear in \(Q\). The error in the period after the leading
+term is \(O(\varepsilon^{1/4})\), since the remaining error in
+the density is \(O(Q^2+P^2)\).
+The leading integral is
+\(\int_{-1}^1(1-y^4)^{-1/2}\,dy={\rm B}(1/4,1/2)/2\).
+Substituting \(A,B,\rho_0\) proves the period formula.
+
+For the asymmetric chart \((u,\tau)\) of
+Theorem~\ref{thm:asymcritical}, the same bracket calculation uses
+arclength gradient \((1,-1,0)\) of \(u\) and transverse gradient
+\((-s_v,s_w,-s_u)\) of \(\tau\).
+In terms of the notation of that proof,
+\[
+ \rho_0=\frac{2|P_\Gamma|}{|C_v|},\qquad
+ A=\left|\frac{p_2p_3(f'(y)-f'(z))}{2s_u C_v}\right|,
+ \qquad P_\Gamma=\Gamma_1\Gamma_2\Gamma_3 .
+\]
+The second identity follows by fixing \(u\) on the momentum plane:
+\(dz/dy=-p_2/p_3\) and \(d\Delta/dy=2s_u C_v/p_3\).
+Here \(B\) is the absolute third derivative of the restriction
+to \(\tau=0\) in coordinate \(u\), divided by six. In the strength
+normalization of that proof this is
+\(B=|\mathcal C|/(6|r_1|^3)\).
+On the separatrix \(P=\pm\sqrt{B/A}\,Q^{3/2}\);
+\(\rho(Q,P)=\rho_0+O(Q)\) gives the claimed escape time,
+with \(Q=q+O(q^2)\).
+
+For nonzero signed energy \(\pm\varepsilon\), the branches meet in
+a simple turning point at \(Q=(\varepsilon/B)^{1/3}y_\pm\), with
+\(y_+=-1\) and \(y_-=1\). This point is regular since the geodesic
+energy derivative is nonzero there. Integrate between the turning
+point and the fixed positive section along both branches.
+Replacing \(\rho\) by \(\rho_0\) costs \(O(1)\):
+its error is bounded by a constant times \(|Q|+|P|\);
+the \(|P|\) term cancels the denominator and the \(|Q|\) term is
+integrable uniformly by rescaling near the turning point and using
+\(O(Q^{-1/2})\) farther away. With
+\(Q=(\varepsilon/B)^{1/3}y\), extending the upper scaled limit to
+infinity likewise costs \(O(1)\). This proves the asserted asymptotics.
+The substitution into beta integrals gives
+\[
+ I_+=\tfrac13[{\rm B}(1/3,1/2)+{\rm B}(1/3,1/6)],\qquad
+ I_-=\tfrac13{\rm B}(1/6,1/2).
+\]
+Euler's reflection identity makes the first beta term in \(3I_+\)
+equal to \(3I_-/\sqrt3\) and the second to \(6I_-/\sqrt3\).
+Thus \(I_+/I_-=\sqrt3\), independent of strengths and of the
+choice of a fixed local section.
+\end{proof}
+
+\section{The ambient zero eigenvalue}
+
+Use $h=\omega/\sqrt D$ and the notation of Theorem~\ref{thm:4}.
+For $h\ne0$ let $t=\lambda/h+s_w^2$ and $t_0=\sqrt{D/T}>0$, with
+$T=\Lambda_{\rm eq}$. Thus the nontrivial pair is elliptic
+exactly when $|t|<t_0$. Only points where all three circulations
+are nonzero are considered.
+
+\begin{theorem}[Zero Jordan blocks]\label{thm:zero-jordan}
+The zero eigenvalue of the full rotating-frame tangent matrix
+has the following Jordan blocks; $J_r$ denotes one nilpotent
+block of size $r$.
+\begin{itemize}
+\item Every fixed equilibrium ($\omega=0$) has $J_2\oplus J_1\oplus J_1$.
+\item For a rotating equilibrium with $|t|\ne t_0$ its zero part is
+$J_2$, except at the real roots of the quadratic $F(t)$ below,
+where it is $J_1\oplus J_1$.
+\item For $u\ne v$ each degenerate endpoint $t=\pm t_0$ has $J_4$.
+For $u=v$ the only admissible endpoint is $t=-t_0$, and it
+has $J_2\oplus J_2$.
+\end{itemize}
+The quadratic $F$ has two distinct negative roots. For
+$u\ne v$ both lie strictly below $-t_0$. For $u=v$ the larger
+root is $-t_0$ and the smaller lies below it. In particular the
+rotating semisimple zero modes away from degeneracy occur only
+on the exponentially unstable side. These ambient conclusions
+do not change the fixed-momentum nonlinear stability statements.
+\end{theorem}
+
+\begin{proof}
+Write the tangent matrix in arclength and transverse coordinates
+as $\left(\begin{smallmatrix}0&P\\Q&0\end{smallmatrix}\right)$.
+For a fixed equilibrium normalize the circulations to $k$.
+The first block is the outer product
+\[
+ P_0=(s_v^2,s_w^2,s_u^2)^{\mathsf T}
+       (1/(s_us_w),-1/(s_us_v),1/(s_vs_w)).
+\]
+For the second block $Q_0{\bf1}=0$, and the first principal
+$2$-by-$2$ minor of $\operatorname{diag}(k)Q_0$ equals
+$-s_u^2s_v^2s_w^2$. For example the latter is the sum of pairwise
+products of the three edge weights
+\[
+  -s_ws_vc_u,\quad -s_us_wc_v,\quad s_us_vc_w.
+\]
+Thus the two ranks are $1,2$, giving three zero eigenvectors
+and algebraic multiplicity four, by Theorem~\ref{thm:1}.
+
+For the rotating family, use scaled blocks $P^\circ=P/h$ and
+$Q^\circ=Q/h$. Their circulations, divided by $h$, are
+\[
+ \gamma_1=s_us_w(t-s_v^2),\quad
+ \gamma_2=s_us_v(s_w^2-t),\quad
+ \gamma_3=s_vs_w(t-s_u^2).
+\]
+Here $\widehat x_3=-s_u(s_w^2-s_v^2)$, as follows from the
+definitions of $A,B$. The $(1,2)$ principal minor of $P^\circ$
+is $-\gamma_3\widehat x_3^2/(s_u^2s_v^2s_w^2)$.
+It is nonzero on the admissible family, and $\det P^\circ=0$,
+so $P^\circ$ has rank two. Define
+\[
+ F(t)=-\det Q^\circ(t)=Dt^2+Rt+DH,\qquad
+ H=F(0)/D,\qquad R=F(1)-F(0)-D .
+\]
+These definitions are explicit rational expressions in
+$a=e^u,b=e^v$ through the blocks in Theorem~\ref{thm:4}.
+
+Here are the sign details. In the rational function field
+$\mathbb Q(a,b)$ the determinant, minor, and leading coefficient
+are exact identities. The following five quantities are positive
+for all $a,b>1$:
+\[
+ H,\quad R,\quad R^2-4D^2H,\quad R^2T-4D^3,\quad
+ \frac{D(D+HT)^2-R^2T}{(a^2-b^2)^2}.
+\]
+In the last expression the removable factor is canceled first.
+For reproducibility, \path{check_zero_modes.py} recomputes the
+rational expressions from the blocks, cancels factors, and
+expands their integer numerators and denominators after
+$a=1+x,b=1+y$. The numbers of nonzero numerator coefficients,
+in the displayed order, are $74,159,589,805,786$; every one
+is positive, and each denominator has the same sign by its
+positive coefficients. This is a finite exact coefficient
+certificate, not a numerical sign test.
+Since $D>0$, the discriminant and the positive product and
+negative sum of the roots give two distinct negative roots.
+The derivative $F'(-t_0)$ is positive by $R^2T>4D^3$.
+Squaring the two positive terms $D(D+HT)/T$ and $Rt_0$ in
+$F(-t_0)$ shows $F(-t_0)\ge0$, with equality only at $a=b$.
+This places the roots as stated. At a simple root the matrix
+$Q^\circ$ has rank two, since rank at most one would make
+all cofactors, and hence the determinant derivative, zero.
+
+Off the degenerate endpoints the zero algebraic multiplicity
+is two, so the ranks of $P^\circ,Q^\circ$ give the stated
+zero partitions. At an asymmetric endpoint $Q^\circ$ is
+invertible; the zero algebraic multiplicity is four but
+the kernel is one-dimensional, hence $J_4$.
+For $u=v$, $t_0=s_u^2$ and $t=+t_0$ has vanishing outer
+circulations. At $t=-t_0$, reflection swapping vortices
+1 and 3 splits each block into its odd line and even plane.
+The odd $P$ entry vanishes and the odd $Q$ entry is
+$-(4c^3g+3c^2-1)/(2c^2(c^2-1))$, nonzero when
+$g=-c-1/(4c)$. So the odd two-dimensional tangent block
+is $J_2$. The remaining even part has two zero eigenvalues
+and a one-dimensional zero kernel, giving the other $J_2$.
+\end{proof}
+
+\paragraph{Extent of the earlier isosceles discrepancy.}
+At outer strengths $1,1$ and middle strength $-1$, the
+corrected eigenvalue square is positive for every $c>1$.
+Putting $x=c-1$, the polynomial $8A(1,-1,-c)$ in
+Theorem~14 of~\cite{MNG2014} has coefficients, in ascending
+powers,
+\[
+\begin{split}
+  (&3912,9466,-51647,-290902,-626988,\\
+   &-745480,-525312,-216064,-47104,-4096).
+\end{split}
+\]
+It has exactly one positive
+root by Descartes' rule and its opposite signs at zero and
+infinity. Thus the earlier criterion predicts stability
+throughout $1<c<c_*$, where
+$1.201807546810<c_*<1.201807546811$, not just at the
+single rational example. These endpoints are checked by exact
+integer polynomial evaluation. The precursor thesis
+\cite[\S7.2.3]{Nava2013} also gives the earlier criterion and
+the numerical classification framework. We do not make a
+priority claim against the inaccessible full 2018 article.
+
+\section{Formalization and Independent Verification}
+
+Selected algebraic identities, positivity bounds and rational counterexamples are formalized in pure \texttt{Init}-only Lean~4.36.0 (\texttt{Hyp3VGeodesic}) without Mathlib, \texttt{sorry}, \texttt{admit}, or \texttt{native\_decide}. The archived package includes the corresponding algebraic identities and an axiom audit.
+
+The existing Lean model does not derive the physical Jacobian or its new trace and rank certificates, and does not formalize Theorems~\ref{thm:isocritical}, \ref{thm:asymcritical}, \ref{thm:critical-time} or \ref{thm:zero-jordan}. The exact coefficient and Gram derivative of the threshold calculation are checked in \path{physical_resonance.py}. Every audited Lean theorem depends solely on the standard core axioms \texttt{propext}, \texttt{Classical.choice}, and \allowbreak\texttt{Quot.sound}. An independent zero-dependency Python~3 script (in \path{verify_hyp3v_geodesic.py}, using only standard library modules) cross-checks all four theorems directly against the finite-difference $6\times 6$ ODE Jacobian of~\eqref{eq:ode}, confirming bipartite block agreement to $<10^{-6}$, exact rational matches on all test points, and the quadratic $1\mathord{:}-1$ resonance law across general $(u,v,\omega,\lambda)$ with maximum relative error $5.77\times 10^{-12}$.
+
+\section{Physical unfolding of the stable quartic endpoint}
+
+\begin{theorem}[Circulation cusp]\label{thm:circ-cusp}
+Fix \(c>1\), \(s=\sqrt{c^2-1}\), \(g_0=-c-1/(4c)\), and \(M_0=2c+g_0\).
+Perturb the circulations to \((1+\eta,g_0+\delta,1-\eta)\) and take the
+timelike momentum length to be \(2c+g_0+\delta\). In a neighborhood
+of the symmetric shape, the fold curves for relative equilibria are
+\[
+ \eta=\pm\frac{8B}{L}\left(\frac{-\kappa}{6B}\right)^{3/2}
+                  \delta^{3/2}+O(\delta^{5/2}),\qquad \delta>0,
+\]
+where
+\[
+ B=\frac{-g_0}{2M_0s^8},\qquad
+ \kappa=\frac{4cg_0}{M_0s^4},\qquad
+ L=\frac{2g_0(1-4c^2)}{cM_0s^2}.
+\]
+Between the folds there are two orbitally stable minima and one saddle;
+off the closed cusp there is one orbitally stable minimum. These counts
+are local, on the stated momentum family. Along \(\eta=0\), as
+\(\delta\downarrow0\), the energy barrier is
+\(\kappa^2\delta^2/(4B)+O(\delta^3)\) and the ratio of the small-oscillation
+frequency at a minimum to the saddle's growth rate tends to \(\sqrt2\).
+\end{theorem}
+\begin{proof}
+Write \(g=g_0+\delta\). In geodesic midpoint coordinates let the outer
+arclengths be \(-R,R\), the middle arclength be \(a\), and \(U=\cosh^2R\).
+The fixed squared momentum and energy are
+\begin{align*}
+ C&=4U+g^2+4g\sqrt U\cosh a
+       +4\eta g\sqrt{U-1}\sinh a-4\eta^2(U-1)=(2c+g)^2,\\
+ E&=g(1+\eta)f(\cosh(R+a))+g(1-\eta)f(\cosh(R-a))
+       +(1-\eta^2)f(2U-1),
+\end{align*}
+where here \(f(x)=\log((x+1)/(x-1))\).
+At \(a=\eta=0,\ U=c^2\) the derivative \(C_U=2(2c+g)/c\)
+is positive. Thus \(U\) is analytic in \(a,\delta,\eta\). The same
+implicit equation in a signed-volume shape chart supplies the
+nearby reduced surfaces, with energy even in the signed transverse
+coordinate; its positive transverse stiffness at the reference shape
+persists. Consequently all nearby reduced critical points are geodesic.
+
+Set \(q=sa\), and let \(V\) be this geodesic energy less its value at
+\(q=0\). Along \(\eta=0\) eliminate \(\cosh a\) as in
+Theorem~\ref{thm:isocritical}. At \(U=c^2\) this gives
+\[
+ \frac{dE}{dU}=-\frac{4c(g+c)+1}{c^2s^2},\qquad
+ U=c^2-\frac{gc^2}{2c+g}a^2+O(a^4).
+\]
+The exact quadratic coefficient in \(q\) is therefore
+\(g[4c(g+c)+1]/((2c+g)s^4)\), whose \(\delta\)-derivative at
+zero is \(\kappa\). For the mixed derivative use instead the original
+two-variable energy at fixed \(U\):
+\[
+ E_{a\eta}=-4g/s,\quad E_U=-(2gc+1)/(c^2s^2),\quad
+ U_a=U_\eta=0,\quad U_{a\eta}=-2gcs/(2c+g).
+\]
+The resulting derivative \(V_{q\eta}\) is \(L\) at the reference
+point. Together with the already computed quartic coefficient \(B\),
+this gives \(Bq^4+\kappa\delta q^2+L\eta q\) plus higher weighted terms,
+with weights \(1,2,3\) for \(q,\delta,\eta\), respectively.
+The exact reflection is \((q,\eta)\mapsto(-q,-\eta)\).
+
+Analytic preparation of \(V_q\) gives a cubic in \(q\) times a positive
+analytic unit. The equations \(V_q=V_{qq}=0\) have an analytic
+parametrization solving for \(\eta,\delta\) in terms of \(q\), since
+the relevant Jacobian at the origin has diagonal entries \(L,2\kappa\)
+and vanishing off-diagonal entries. Expansion gives
+\(\delta=-6Bq^2/\kappa+O(q^4)\) and
+\(\eta=8Bq^3/L+O(q^5)\); reflection removes the other parity.
+This proves the fold formula. On the symmetric slice with
+\(\delta>0\), the nonzero roots are
+\(q_\pm=\pm\sqrt{-\kappa\delta/(2B)}+O(\delta^{3/2})\).
+Thus the inside of the cusp is the three-root region of the cubic.
+The derivative alternates across the three simple roots; the positive
+transverse stiffness gives the claimed minima and saddle.
+Compact elliptic momentum stabilizers upgrade strict reduced minimality
+to orbital stability as in Theorem~\ref{thm:isocritical}.
+
+Substitution gives the stated energy barrier. The absolute geodesic
+curvatures at the minima and central saddle are \(-4\kappa\delta+O(\delta^2)\)
+and \(-2\kappa\delta+O(\delta^2)\), respectively. The transverse
+curvatures and symplectic densities converge to common positive
+limits, so the linear Hamiltonian frequency-to-rate ratio tends
+to \(\sqrt2\).
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{MNG2014}
+J.~Montaldi and C.~Nava-Gaxiola,
+\emph{Point vortices on the hyperbolic plane},
+J.\ Math.\ Phys.\ \textbf{55}, 102702 (2014),
+\href{https://arxiv.org/abs/1403.2138}{arXiv:1403.2138v2}.
+
+\bibitem{Nava2013}
+C.~Nava-Gaxiola, \emph{Point vortices on the hyperboloid},
+PhD thesis, University of Manchester (2013),
+\href{https://eprints.maths.manchester.ac.uk/2022/}{MIMS EPrints 2022}.
+
+\bibitem{BMB2018}
+A.~V.~Borisov, I.~S.~Mamaev, and I.~A.~Bizyaev,
+\emph{Three vortices in spaces of constant curvature: reduction, Poisson geometry, and stability},
+Regul.\ Chaotic Dyn.\ \textbf{23}(5), 613--636 (2018).
+\end{thebibliography}
+
+\end{document}

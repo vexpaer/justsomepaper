@@ -1,0 +1,273 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{lmodern}
+\usepackage{microtype}
+\geometry{margin=1in}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\U}{\mathrm{U}}
+\newcommand{\Pf}{\mathrm{Pf}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Rtilde}{\widetilde{R}}
+\newcommand{\Qtilde}{\widetilde{Q}}
+\newcommand{\ket}[1]{\lvert #1 \rangle}
+\newcommand{\bra}[1]{\langle #1 \rvert}
+
+\title{\textbf{Asymptotic Rank and Asymptotic SLOCC Irreversibility Across the Three-Fermion Entanglement Classification}}
+\author{Ximing Wang}
+\date{December 13, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine unconditional super-flattening asymptotic tensor rank lower bounds and strict asymptotic SLOCC irreversibility across the classical classification of three-fermion pure quantum states $\ket{\Psi} \in \bigwedge^3 \F^d$ (Schouten 1931; Gurevich 1935; Vinberg--\'Elashvili 1978; L\'evay--Vrana 2008; S\'arosi--L\'evay 2014). Relying solely on the Euclidean spectral point $\phi_*$ with matrix multiplication exponent $\omega_{\phi_*} \ge 9/4$ and exact rectangular exponent curve from the Euclidean geometry of the asymptotic spectrum of tensors (OpenAI Preprint 379, Nov.~24, 2026), we establish four main theorems. First, we prove a universal Pfaffian-slice degeneration theorem over every field $\F$: every odd-dimensional three-form $\Phi \in \bigwedge^3 \F^{2k+1}$ outside the Pfaffian hypersurface $\Pf(\iota_{v^*}(\Phi)) \equiv 0$ degenerates in one line to the skew-symmetric small Coppersmith--Winograd tensor $T_{\mathrm{skewcw},2k}$ and satisfies $\Rtilde_{\F}(\Phi) > 2k+1$. Second, we prove that \emph{every single concise three-fermion SLOCC orbit} in $\bigwedge^3 \C^d$ for $d \le 7$ (all $9$ concise classes across $d \in \{3,5,6,7\}$, including the $6$-mode $W$-type state $W_3 \boxtimes \ket{A_3}$ with $\Rtilde_{\F} \ge 9\cdot 2^{-7/12} \approx 6.00678 > 6$ and all $5$ concise $7$-mode orbits topped by the $G_2$-invariant octonionic Fano state $\ket{\Phi_{G_2}}$ with $\Rtilde_{\F} \ge 3\cdot 2^{-2/3} 6^{3/4} \approx 7.24516 > 7 = F_\theta(\ket{\Phi_{G_2}})$) satisfies $\Qtilde_{\C}(\Phi) \le d < \Rtilde_{\C}(\Phi)$. Third, in $\bigwedge^3 \C^8$ we certify explicit universal integer monomial degenerations proving $\Rtilde_{\F} > 8$ for $11$ of the $13$ concise SLOCC orbits (orbits XVI--XXIII via $\ket{A_3} \oplus T_{\mathrm{skewcw},4}$ giving $\ge 8.52378$, and orbits XIII--XV via $\mathcal{A}(\langle 2,2,1\rangle)$ giving $\ge 6\sqrt{2} \approx 8.48528$), leaving only the two deepest nilpotent orbits XI--XII open. Fourth, for the $E_8$-graded $9$-mode classification $\bigwedge^3 \C^9$ of Vinberg--\'Elashvili, we prove that every semisimple canonical form $Q_0(a,b,c,d)$ ($(a,b,c,d)\neq 0$) has exact maximally mixed one-particle marginals $\rho_A = \rho_B = \rho_C = \frac{1}{9}I_9$ (from the unique-line axiom of the affine plane $\mathrm{AG}(2,3)$), and that \emph{every non-nilpotent $9$-mode three-fermion state} $P = Q + R$ (all $6$ non-nilpotent families, including all non-nilpotent embedded three-qutrit states) satisfies $\Rtilde_{\C}(P) \ge 9.0927802156\ldots > 9 \ge \Qtilde_{\C}(P)$. Finally, skew-symmetrizing $\langle m,m,m\rangle$ yields explicit maximally mixed three-fermion states $\ket{\mathcal{A}_m} \in \bigwedge^3 \C^{3m^2}$ with $\Rtilde_{\F}(\ket{\mathcal{A}_m}) \ge 3^{-1/8} d^{9/8}$ and polynomial asymptotic SLOCC irreversibility $\Rtilde_{\C}/\Qtilde_{\C} \ge 3^{-1/8} d^{1/8} \to \infty$, which by Zariski-closedness of asymptotic-rank sublevel sets extends to Zariski-generic three-fermion states in every dimension $d \ge 3$. All proofs are accompanied by an independent SymPy and $60$-digit \texttt{mpmath} verification suite; this work is unformalized in Lean~4.
+\end{abstract}
+
+\section{Introduction and Five-Step Reduction Chain}
+
+A pure quantum state of three indistinguishable fermions occupying $d$ single-particle modes is represented up to normalization by an alternating trilinear tensor (a trivector) $\Phi \in \bigwedge^3 \C^d \subset (\C^d)^{\otimes 3}$. Two states are interconvertible with nonzero probability under stochastic local operations and classical communication (SLOCC) preserving fermionic statistics if and only if they lie in the same $\GL_d(\C)$-orbit, while asymptotic multi-copy conversion between distinguishable copies of tripartite states is governed by Strassen's asymptotic restriction preorder $\Phi^{\otimes n} \ge \Psi^{\otimes (m - o(m))}$ and its two extremal invariants: the \emph{asymptotic subrank} $\Qtilde_{\F}(\Phi)$ and the \emph{asymptotic rank} $\Rtilde_{\F}(\Phi)$ \cite{Strassen1988,CVZ2018}.
+
+The orbit classification of $\GL_d(\C)$ acting on $\bigwedge^3 \C^d$ is a landmark of classical invariant theory and fermionic entanglement theory:
+\begin{itemize}
+\item For $d \le 7$, Schouten \cite{Schouten1931} and Gurevich \cite{Gurevich1934,Gurevich1964} proved that there are finitely many orbits ($9$ nonzero orbits total, comprising $1$ concise orbit in $d=3$, $0$ in $d=4$, $1$ in $d=5$, $2$ in $d=6$, and $5$ in $d=7$, topped by the unique $G_2$-invariant associative $3$-form $\ket{\Phi_{G_2}}$). L\'evay and Vrana \cite{LevayVrana2008,VranaLevay2009} gave the physical entanglement classification for $d=6,7$.
+\item For $d=8$, Gurevich \cite{Gurevich1935,Gurevich1964} enumerated all $23$ orbits ($13$ concise orbits XI--XXIII, topped by the open dense $\SL_3$-adjoint orbit XXIII), and Djokovi\'c \cite{Djokovic1983} determined their closure Hasse diagram.
+\item For $d=9$, the number of $\GL_9(\C)$-orbits becomes infinite, and Vinberg and \'Elashvili \cite{VinbergElashvili1978} classified all orbits via the $\Z_3$-grading $\mathfrak{e}_8 = \mathfrak{sl}_9 \oplus \bigwedge^3 \C^9 \oplus \bigwedge^3 (\C^9)^*$ into $7$ families ($6$ non-nilpotent families parametrized by a $4$-dimensional Cartan subspace $Q_0(a,b,c,d)$, plus nilpotent orbits), with full quantum-information reformulation by S\'arosi and L\'evay \cite{SarosiLevay2014}.
+\end{itemize}
+
+Despite a century of invariant-theoretic study and nearly two decades of fermionic entanglement classification, the asymptotic tensor rank $\Rtilde_{\F}(\Phi)$ and asymptotic SLOCC irreversibility $\Qtilde_{\C}(\Phi) < \Rtilde_{\C}(\Phi)$ of these orbits remained open beyond the trivial flattening bound $\Rtilde_{\F}(\Phi) \ge d$ (and the single base case $d=3$, $\ket{A_3} = e_1\wedge e_2\wedge e_3$).
+
+\paragraph{Explicit Five-Step Reduction Chain.}
+Every theorem in this paper follows an explicit, strictly verified five-step chain separating finite-copy algebraic identities from asymptotic spectral bounds:
+\begin{equation}\label{eq:chain}
+\ket{\Psi} \in \bigwedge^3 \F^d
+\;\xrightarrow{(1)}\;
+\Phi \in (\F^d)^{\otimes 3}
+\;\xrightarrow{(2)}\;
+\Phi \unrhd S
+\;\xrightarrow{(3)}\;
+\bar{\phi}_*(S) \text{ via } \omega_{\phi_*} \ge \tfrac{9}{4}
+\;\xrightarrow{(4)}\;
+\Rtilde_{\F}(\Phi) > d
+\;\xrightarrow{(5)}\;
+\Qtilde_{\C}(\Phi) \le F_\theta(\Phi) \le d < \Rtilde_{\C}(\Phi).
+\end{equation}
+\begin{enumerate}
+\item \emph{Tensor object}: Embed $\ket{\Psi} \in \bigwedge^3 \F^d$ as a skew-symmetric $3$-tensor $\Phi \in (\F^d)^{\otimes 3}$ with local flattening ranks $(d,d,d)$ whenever $\Phi$ is concise.
+\item \emph{Admissible transformations}: Apply exact $\GL_d(\F)$-equivalences, local restrictions, $\GL_d(\F)$-orbit closures (Jordan--Chevalley semisimple part $P = Q + R \unrhd Q$), and explicit integer-weighted monomial degenerations $\Phi \unrhd S$.
+\item \emph{Euclidean spectral inequality}: Evaluate the $S_3$-symmetrized Euclidean spectral functional $\bar{\phi}_*(T) = (\prod_{\pi\in S_3} \phi_*(\pi\cdot T))^{1/6}$ from OpenAI Preprint 379 \cite{OpenAI379} (whose only external inputs used here are $\omega_{\phi_*} \ge 9/4$, i.e., $\phi_*(\langle m,m,m\rangle) \ge m^{9/4}$ over every field $\F$, together with the rectangular exponent $\phi_*(\langle q^t, q^{(1-t)/2}, q^{(1-t)/2}\rangle) \ge q^{\frac{(2-3t)^2}{4(1-2t)}}$ for $0 < t \le 1/3$ \cite{OpenAI379,Zhou2026}) via Strassen's tight-support laser extraction \cite{Strassen1991}.
+\item \emph{Asymptotic rank conclusion}: Since $\phi_* \in \Delta(\F,3)$ is monotone under degeneration, additive under direct sum, multiplicative under Kronecker product, and bounded above by $\Rtilde_{\F}$, we obtain $\Rtilde_{\F}(\Phi) \ge \bar{\phi}_*(S) > d$. We never conflate $\Rtilde_{\F}$ with finite-copy tensor rank $R(\Phi^{\otimes N})$ for fixed $N$.
+\item \emph{Asymptotic SLOCC irreversibility over $\C$}: Every concise $\Phi \in (\C^d)^{\otimes 3}$ satisfies $\Qtilde_{\C}(\Phi) \le F_\theta(\Phi) \le d$ for every Christandl--Vrana--Zuiddam (CVZ) quantum functional $F_\theta$ \cite{CVZ2018}, with exact equality $F_\theta(\Phi) = d$ whenever $\Phi$ has maximally mixed one-particle marginals $\rho_A = \rho_B = \rho_C = d^{-1} I_d$. Thus $\Rtilde_{\C}(\Phi) > d$ immediately establishes strict asymptotic SLOCC irreversibility $\Qtilde_{\C}(\Phi) < \Rtilde_{\C}(\Phi)$.
+\end{enumerate}
+
+\section{Preliminaries and Universal Lifting Theorems}
+
+Throughout, $\F$ is an arbitrary field (with $\mathrm{char}(\F) \neq 2$ only where explicitly noted for Pfaffian reductions, and $\F = \C$ for quantum marginals and complex orbit classifications). For $u_1,\dots,u_k \in \F^d$, we write $E_{i_1\cdots i_k} = e_{i_1} \wedge \cdots \wedge e_{i_k}$, embedded in $(\F^d)^{\otimes k}$ as $\sum_{\pi \in S_k} \operatorname{sgn}(\pi) e_{i_{\pi(1)}} \otimes \cdots \otimes e_{i_{\pi(k)}}$.
+
+\begin{lemma}[Base Spectral Evaluations from $\omega_{\phi_*} \ge 9/4$]\label{lem:base}
+Over every field $\F$, the Euclidean spectral point $\phi_* \in \Delta(\F,3)$ of \cite{OpenAI379} and its $S_3$-geometric mean $\bar{\phi}_*$ satisfy:
+\begin{enumerate}
+\item $\bar{\phi}_*(\langle a,b,c\rangle) \ge (abc)^{3/4}$ for all $a,b,c \ge 1$; in particular $\bar{\phi}_*(\langle 2,2,1\rangle) \ge 2^{3/2} = 2\sqrt{2}$ and $\bar{\phi}_*(\langle 1,q,1\rangle) \ge q^{3/4}$.
+\item $\bar{\phi}_*(W_3) \ge 2^{h(1/3)} = 3\cdot 2^{-2/3} = 1.8898815748\ldots$, where $h(t) = -t\log_2 t - (1-t)\log_2(1-t)$.
+\item $\bar{\phi}_*(\ket{A_3}) = \bar{\phi}_*(E_{123}) \ge 3\cdot 2^{1/12} = 3.1783892830\ldots > 3$.
+\item For every even integer $q = 2k \ge 2$, the skew-symmetric small Coppersmith--Winograd tensor $T_{\mathrm{skewcw},q} = e_0 \wedge (e_1\wedge e_2 + \cdots + e_{q-1}\wedge e_q) \in \bigwedge^3 \F^{q+1}$ satisfies
+\begin{equation}\label{eq:skewcw}
+\Rtilde_{\F}(T_{\mathrm{skewcw},q}) \ge \sup_{0 < t \le 1/3} 2^{h(t)}\, q^{\frac{(2-3t)^2}{4(1-2t)}} \ge \max\!\left\{\frac{3}{2^{2/3}}\, q^{3/4},\; (q+1)\,q^{\frac{1}{4(q^2-1)}}\right\} > q+1.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Item (1) follows from $\bar{\phi}_*(\langle a,b,c\rangle)^3 = \phi_*(\langle abc, abc, abc\rangle) \ge (abc)^{9/4}$. Item (2) is Strassen's tight-support laser bound on $W_3 = e_{001}+e_{010}+e_{100}$ with uniform marginals $(1/3,2/3)$ \cite{Strassen1991}. For (3), observe that $E_{123} = T_{\mathrm{skewcw},2}$ is obtained by taking $q=2$ and $t=1/3$ in (4): $2^{h(1/3)} \cdot 2^{3/4} = 3\cdot 2^{-2/3}\cdot 2^{3/4} = 3\cdot 2^{1/12}$. For (4), grading $\F^{q+1} = \mathrm{span}(e_0) \oplus \mathrm{span}(e_1,\dots,e_q)$ gives a tight $W_3$-glued tensor whose three blocks on $(0,1,1), (1,0,1), (1,1,0)$ are skew-symmetric matrices of rank $q$, hence equivalent to $\langle 1,q,1\rangle$, $\langle q,1,1\rangle$, $\langle 1,1,q\rangle$. Applying Strassen's laser method with asymmetric block weights $(t, \frac{1-t}{2}, \frac{1-t}{2})$ ($0 < t \le 1/3$) yields $2^{(h(t)-o(1))N}$ disjoint copies of $\langle q^{tN}, q^{\frac{1-t}{2}N}, q^{\frac{1-t}{2}N}\rangle$, whose $\phi_*$-exponent is $\frac{(2-3t)^2}{4(1-2t)}$ by the rectangular Euclidean spectral formula of \cite{OpenAI379,Zhou2026}. Evaluating at $t = 1/3$ gives $\frac{3}{2^{2/3}} q^{3/4}$, while evaluating at $t = \frac{1}{q+1} \le \frac{1}{3}$ yields $2^{h(\frac{1}{q+1})} q^{\frac{(2q-1)^2}{4(q^2-1)}} = \frac{q+1}{q^{q/(q+1)}} q^{\frac{q}{q+1} + \frac{1}{4(q^2-1)}} = (q+1) q^{\frac{1}{4(q^2-1)}} > q+1$ for all $q \ge 2$.
+\end{proof}
+
+\begin{theorem}[Universal Pfaffian-Slice Degeneration and Skew-Symmetrization Lifting]\label{thm:universal}
+Let $\F$ be any field.
+\begin{enumerate}
+\item[\textup{(a)}] \textbf{Odd-dimensional Pfaffian-slice theorem.} Let $d = 2k+1 \ge 3$ be odd, and let $\Phi \in \bigwedge^3 \F^d$ admit at least one covector $v^* \in (\F^d)^*$ whose contraction $\iota_{v^*}(\Phi) \in \bigwedge^2 \F^d$ has maximal rank $2k$ (a non-empty Zariski-open locus in $\bigwedge^3 \F^d$). Then $\Phi \unrhd T_{\mathrm{skewcw},2k}$, and hence $\Rtilde_{\F}(\Phi)$ satisfies \eqref{eq:skewcw} with $q = 2k$, strictly exceeding $d = 2k+1$.
+\item[\textup{(b)}] \textbf{Skew-symmetrization lifting and superlinear generic bound.} For any $n_1,n_2,n_3 \ge 1$ and any $3$-tensor $T \in V_1 \otimes V_2 \otimes V_3$ ($\dim V_r = n_r$), define its skew-symmetrization
+\[
+\mathcal{A}(T) := \sum_{\pi \in S_3} \operatorname{sgn}(\pi)\,\pi \cdot T \;\in\; \bigwedge^3 (V_1 \oplus V_2 \oplus V_3) \cong \bigwedge^3 \F^{n_1+n_2+n_3}.
+\]
+Then $\bar{\phi}_*(\mathcal{A}(T)) \ge 3\,\bar{\phi}_*(T)$. In particular, for every integer $m \ge 1$ and $d = 3m^2$, the explicit three-fermion state $\ket{\mathcal{A}_m} := \mathcal{A}(\langle m,m,m\rangle) \in \bigwedge^3 \C^d$ has exact maximally mixed one-particle marginals $\rho_A = \rho_B = \rho_C = d^{-1} I_d$, exact CVZ quantum functionals $F_\theta(\ket{\mathcal{A}_m}) = d$, and
+\begin{equation}\label{eq:superlinear}
+\Rtilde_{\F}(\ket{\mathcal{A}_m}) \ge 3\,m^{9/4} = 3^{-1/8}\, d^{9/8}, \qquad
+\frac{\Rtilde_{\C}(\ket{\mathcal{A}_m})}{\Qtilde_{\C}(\ket{\mathcal{A}_m})} \ge 3^{-1/8}\, d^{1/8} \longrightarrow \infty.
+\end{equation}
+Consequently, for every $d \ge 3$, a Zariski-generic three-fermion state $\Phi \in \bigwedge^3 \C^d$ satisfies $\Rtilde_{\C}(\Phi) \ge 3^{-1/8}\,(3\lfloor\sqrt{d/3}\rfloor^2)^{9/8} = (3^{-1/8} - o(1))\,d^{9/8}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textup{(a)} Since $\iota_{v^*}(\iota_{v^*}(\Phi)) = 0$, the alternating $2$-form $\omega = \iota_{v^*}(\Phi)$ restricts to a non-degenerate symplectic form on $\ker(v^*) \cong \F^{2k}$. Choose $e_0 \in \F^d$ with $v^*(e_0) = 1$ and a symplectic Darboux basis $e_1,\dots,e_{2k}$ of $\ker(v^*)$ such that $\omega = e_1\wedge e_2 + \cdots + e_{2k-1}\wedge e_{2k}$. Then $\Phi = e_0 \wedge \omega + \Psi$ for some $\Psi \in \bigwedge^3 \ker(v^*)$. Scaling $e_0 \mapsto e_0$ and $e_i \mapsto t\, e_i$ ($1 \le i \le 2k$) scales $e_0 \wedge \omega$ by $t^2$ and $\Psi$ by $t^3$; dividing by $t^2$ and sending $t \to 0$ yields the monomial degeneration $\Phi \unrhd e_0 \wedge \omega = T_{\mathrm{skewcw},2k}$. Lemma~\ref{lem:base}(4) completes the proof.
+
+\textup{(b)} Under the grading $V = V_1 \oplus V_2 \oplus V_3$, the support of $\mathcal{A}(T)$ in $\{1,2,3\}^3$ is the tight $S_3$-orbit $S = \{(\pi(1),\pi(2),\pi(3)) : \pi \in S_3\}$ (every triple sums to $6$), and the block on $(V_{\pi(1)}, V_{\pi(2)}, V_{\pi(3)})$ is $\operatorname{sgn}(\pi)\,\pi\cdot T$, which is equivalent to $\pi\cdot T$. Applying Strassen's tight-support laser method \cite{Strassen1991} with the uniform distribution $P(\pi) = 1/6$ (whose marginals are $(1/3,1/3,1/3)$ on each leg, and which uniquely maximizes entropy among distributions on $S$ with those marginals) produces $2^{(H(1/3,1/3,1/3) - o(1))N} = 3^{(1-o(1))N}$ vertex-disjoint copies of $\bigotimes_{\pi \in S_3} (\pi\cdot T)^{\otimes N/6}$. Applying $\phi_*$ and taking $N$-th roots gives $\bar{\phi}_*(\mathcal{A}(T)) \ge 3\,\bar{\phi}_*(T)$.
+
+For $T = \langle m,m,m\rangle$ ($n_1=n_2=n_3=m^2$, $d=3m^2$), $\bar{\phi}_*(\langle m,m,m\rangle) \ge m^{9/4}$ yields $\Rtilde_{\F}(\ket{\mathcal{A}_m}) \ge 3 m^{9/4} = 3^{-1/8} d^{9/8}$. Over $\C$, each basis vector $(i,j) \in V_1$ participates in exactly $m$ triples $((i,j), (j,k), (k,i))$ ($k \in [m]$) of $\langle m,m,m\rangle$, and no two distinct basis vectors $(i,j) \neq (i',j')$ in $V_1$ share a pair $((j,k), (k,i))$ (since $j$ and $i$ are uniquely recovered from the other two legs); furthermore, cross-terms between distinct $V_r \neq V_s$ vanish because $V_1, V_2, V_3$ are orthogonal and every triple contains one index from each. Hence $\rho_A = \rho_B = \rho_C = d^{-1} I_d$, which implies $F_\theta(\ket{\mathcal{A}_m}) = d$ for all $\theta$ \cite{CVZ2018} and $\Qtilde_{\C}(\ket{\mathcal{A}_m}) \le d$. Finally, for any $d \ge 3$, embedding $\ket{\mathcal{A}_m}$ ($m = \lfloor\sqrt{d/3}\rfloor$) into $\bigwedge^3 \C^d$ exhibits a point with $\Rtilde_{\C} \ge 3 m^{9/4}$; since sublevel sets $\{\Phi \in \bigwedge^3 \C^d : \Rtilde_{\C}(\Phi) \le r\}$ are Zariski-closed \cite{Strassen1988,Zuiddam2024}, the complement is non-empty Zariski-open.
+\end{proof}
+
+\section{Complete Classification for $d \le 7$ Single-Particle Modes}
+
+We now resolve \emph{every single concise SLOCC orbit} in the classical Schouten--Gurevich--L\'evay--Vrana classification of $\bigwedge^3 \C^d$ for $d \le 7$ \cite{Schouten1931,Gurevich1964,LevayVrana2008,SarosiLevay2014}. Recall that $\bigwedge^3 \C^d = 0$ for $d \le 2$, and for $d = 4$, $\bigwedge^3 \C^4 \cong (\C^4)^*$ has no concise elements.
+
+\begin{theorem}[Complete Super-Flattening and SLOCC Irreversibility for $d \le 7$]\label{thm:d7}
+Over $\C$, \emph{every concise three-fermion state} $\ket{\Psi} \in \bigwedge^3 \C^d$ with $d \le 7$ ($d \in \{3,5,6,7\}$, exhausting all $9$ concise SLOCC orbits) satisfies $\Qtilde_{\C}(\ket{\Psi}) \le d < \Rtilde_{\C}(\ket{\Psi})$, with the explicit field-independent lower bounds summarized in Table~\ref{tab:d7}. In particular, the $G_2$-invariant octonionic Fano state $\ket{\Phi_{G_2}}$ (Orbit~X) has exact maximally mixed marginals $\rho_A = \rho_B = \rho_C = \frac{1}{7}I_7$, exact CVZ quantum functionals $F_\theta(\ket{\Phi_{G_2}}) = 7$, and $\Rtilde_{\F}(\ket{\Phi_{G_2}}) \ge 3\cdot 2^{-2/3} 6^{3/4} = 7.2451608005\ldots > 7$.
+\end{theorem}
+
+\begin{table}[h]
+\centering
+\caption{Exact lower bounds for all $9$ concise three-fermion SLOCC orbits in $\bigwedge^3 \C^d$, $d \le 7$ (S\'arosi--L\'evay \cite{SarosiLevay2014}, Table~II). Every orbit satisfies $\Qtilde_{\C} \le d < \Rtilde_{\F}$.}
+\label{tab:d7}
+\small
+\begin{tabular}{@{}clllc@{}}
+\toprule
+$d$ & Orbit & Canonical form (S\'arosi--L\'evay) & Algebraic identification / degeneration & $\Rtilde_{\F}$ lower bound \\
+\midrule
+$3$ & II (SEP) & $E_{123}$ & $\ket{A_3} = T_{\mathrm{skewcw},2}$ & $3\cdot 2^{1/12} \approx 3.178389 > 3$ \\
+$5$ & III (BISEP) & $E_1\wedge(E_{23}+E_{\bar 2\bar 3})$ & $T_{\mathrm{skewcw},4}$ & $3\cdot 2^{5/6} \approx 5.345392 > 5$ \\
+$6$ & IV (W) & $E_{12\bar 3} + E_{1\bar 2 3} + E_{\bar 1 2 3}$ & $W_3 \boxtimes \ket{A_3}$ & $9\cdot 2^{-7/12} \approx 6.006779 > 6$ \\
+$6$ & V (GHZ) & $E_{123} + E_{\bar 1\bar 2\bar 3}$ & $\ket{A_3} \oplus \ket{A_3}$ & $6\cdot 2^{1/12} \approx 6.356779 > 6$ \\
+$7$ & VI--X & $(E_{1\bar 1}+E_{2\bar 2}+E_{3\bar 3})\wedge E_7 + \Psi_{1\dots 6}$ & $\unrhd T_{\mathrm{skewcw},6}$ ($w(E_7)=0, w_{\text{else}}=1$) & $3\cdot 2^{-2/3} 6^{3/4} \approx 7.245161 > 7$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+Cases $d=3$ (Orbit~II) and $d=5$ (Orbit~III) follow directly from Lemma~\ref{lem:base}(3)--(4). For $d=6$, L\'evay--Vrana \cite{LevayVrana2008} showed there are exactly two concise orbits:
+\begin{itemize}
+\item Orbit~V ($E_{123} + E_{\bar 1\bar 2\bar 3} = \ket{A_3} \oplus \ket{A_3}$) satisfies $\bar{\phi}_*(\text{V}) = 2\,\bar{\phi}_*(\ket{A_3}) \ge 6\cdot 2^{1/12} = 6.3567785661\ldots > 6$.
+\item Orbit~IV ($E_{12\bar 3} + E_{1\bar 2 3} + E_{\bar 1 2 3}$): under the basis identification $\F^6 \cong \F^2 \otimes \F^3$ mapping $e_i \mapsto \ket{0}\otimes \ket{i}$ and $e_{\bar i} \mapsto \ket{1}\otimes \ket{i}$ ($i=1,2,3$), a direct expansion verifies
+\[
+W_3 \boxtimes \ket{A_3} = (\ket{001}+\ket{010}+\ket{100}) \otimes \sum_{\pi \in S_3}\operatorname{sgn}(\pi)\ket{\pi(1)\pi(2)\pi(3)} = E_{12\bar 3} + E_{1\bar 2 3} + E_{\bar 1 2 3}.
+\]
+By multiplicativity of $\bar{\phi}_*$ and Lemma~\ref{lem:base}(2)--(3),
+\[
+\Rtilde_{\F}(\text{IV}) \ge \bar{\phi}_*(W_3)\,\bar{\phi}_*(\ket{A_3}) \ge (3\cdot 2^{-2/3})(3\cdot 2^{1/12}) = 9\cdot 2^{-7/12} = 6.0067793437\ldots > 6.
+\]
+\end{itemize}
+For $d=7$, every one of the $5$ concise orbits VI--X in Schouten--Gurevich--S\'arosi--L\'evay (\cite{SarosiLevay2014}, Table~II) has canonical representative $(E_{1\bar 1}+E_{2\bar 2}+E_{3\bar 3})\wedge E_7 + \Psi_{1\dots 6}$ with $\Psi_{1\dots 6} \in \bigwedge^3 \mathrm{span}(E_1,\dots,E_{\bar 3})$. Thus $\iota_{E_7^*}$ has rank $6$ on all $5$ orbits, so Theorem~\ref{thm:universal}(a) gives $\Phi \unrhd T_{\mathrm{skewcw},6}$ and $\Rtilde_{\F}(\Phi) \ge 3\cdot 2^{-2/3} 6^{3/4} = 7.2451608005\ldots > 7$. Finally, for Orbit~X ($\ket{\Phi_{G_2}}$), the complex simple group $G_2(\C)$ acts irreducibly on $\C^7$ and fixes $\ket{\Phi_{G_2}}$ (equivalently, in its compact real form, the $7$ lines of the Fano plane $\mathrm{PG}(2,2)$ form a Steiner triple system $\mathrm{STS}(7)$ where every pair of points lies on a unique line), so Schur's lemma gives $\rho_A = \rho_B = \rho_C = \frac{1}{7} I_7$ and $F_\theta(\ket{\Phi_{G_2}}) = 7$.
+\end{proof}
+
+\section{Eight Single-Particle Modes ($\bigwedge^3 \C^8$): 11 of 13 Concise Orbits}
+
+In $\bigwedge^3 \C^8$, Gurevich \cite{Gurevich1935,Gurevich1964} proved there are $23$ orbits total, comprising the $10$ orbits in $d \le 7$ plus $13$ concise orbits XI--XXIII encoded in S\'arosi--L\'evay \cite[Eq.~(143) and Table~III]{SarosiLevay2014} as
+\begin{equation}\label{eq:d8}
+\Lambda(\alpha,\beta,\gamma,\delta,\epsilon,\lambda,\mu)
+= \alpha E_{123} + \beta E_{567} + \gamma E_{154} + \delta E_{264} + \epsilon E_{374} + \lambda E_{278} + \mu E_{368},
+\end{equation}
+where we note that row XIX in \cite[Table~III]{SarosiLevay2014} contains a typographical duplicate of row XI's bitstring and corresponds to $(\alpha,\beta,\gamma,\delta,\epsilon,\lambda,\mu) = (0,0,1,1,1,1,1)$ in Gurevich--Djokovi\'c \cite{Djokovic1983}.
+
+\begin{theorem}[Super-Flattening Bounds for 11 of 13 Concise Orbits in $\bigwedge^3 \C^8$]\label{thm:d8}
+Among the $13$ concise SLOCC orbits XI--XXIII of $\bigwedge^3 \C^8$:
+\begin{enumerate}
+\item[\textup{(a)}] \textbf{Orbits XVI--XXIII ($8$ orbits, including the generic $\SL_3$-adjoint orbit XXIII).} The single universal integer weight vector $w_{\mathrm{XVI}} = (0,1,1,0,0,1,1,-2)$ on $(e_1,\dots,e_8)$ certifies the monomial degeneration $\Lambda \unrhd \Lambda_{\mathrm{XVI}} = E_{154} + E_{278} + E_{368} \cong \ket{A_3} \oplus T_{\mathrm{skewcw},4}$ simultaneously for all $8$ orbits XVI--XXIII, giving over every field $\F$:
+\[
+\Rtilde_{\F}(\Lambda) \ge 3\cdot 2^{1/12} + 3\cdot 2^{5/6} = 8.5237815919\ldots > 8 \ge \Qtilde_{\C}(\Lambda).
+\]
+\item[\textup{(b)}] \textbf{Orbits XIII--XV ($3$ orbits).} The single universal integer weight vector $w_{\mathrm{XIII}} = (-2,0,2,1,1,0,-1,-2)$ certifies $\Lambda \unrhd \Lambda_{\mathrm{XIII}} = E_{123} + E_{567} + E_{154} + E_{368}$ simultaneously for all $3$ orbits XIII--XV. Under the partition $G_0 = \{2,4,7,8\}$, $G_1 = \{1,6\}$, $G_2 = \{3,5\}$, $\Lambda_{\mathrm{XIII}}$ is isomorphic to the skew-symmetrization $\mathcal{A}(\langle 2,2,1\rangle)$, giving over every field $\F$:
+\[
+\Rtilde_{\F}(\Lambda) \ge 3\,\bar{\phi}_*(\langle 2,2,1\rangle) \ge 6\sqrt{2} = 8.4852813742\ldots > 8 \ge \Qtilde_{\C}(\Lambda).
+\]
+\item[\textup{(c)}] \textbf{Remaining $2$ nilpotent orbits (XI and XII).} Neither XI nor XII degenerates to XIII or XVI (since $\rk F(\mathrm{XI}), \rk F(\mathrm{XII}) \le 4$ while $\rk F(\mathrm{XVI}) = 8$ and $\rk \kappa^{(1)}(\mathrm{XI}) = 6, \rk \kappa^{(1)}(\mathrm{XII}) = 7 < 8 = \rk \kappa^{(1)}(\mathrm{XIII})$ \cite{SarosiLevay2014}). A $5$-group tight laser decomposition of $\Lambda_{\mathrm{XI}}$ yields $\Rtilde_{\F}(\Lambda_{\mathrm{XI}}) \ge 7.79972\ldots$; whether $\Rtilde_{\C}(\Lambda_{\mathrm{XI}}), \Rtilde_{\C}(\Lambda_{\mathrm{XII}}) > 8$ remains open.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textup{(a)} For $w_{\mathrm{XVI}} = (0,1,1,0,0,1,1,-2)$, the $7$ terms of \eqref{eq:d8} have weights $w(E_{154}) = w(E_{278}) = w(E_{368}) = 0$, while $w(E_{123}) = w(E_{567}) = w(E_{264}) = w(E_{374}) = 2 > 0$. Since all $8$ orbits XVI--XXIII have $\gamma = \lambda = \mu = 1$, scaling $e_i \mapsto t^{w_i} e_i$ and sending $t \to 0$ degenerates every one of them to $\Lambda_{\mathrm{XVI}} = E_{154} + E_8 \wedge (E_{27} + E_{36})$. Because $\{1,4,5\}$ and $\{2,3,6,7,8\}$ are disjoint, $\Lambda_{\mathrm{XVI}} \cong \ket{A_3} \oplus T_{\mathrm{skewcw},4}$, and additivity of $\bar{\phi}_*$ with Lemma~\ref{lem:base}(3)--(4) gives $3\cdot 2^{1/12} + 3\cdot 2^{5/6} > 8$.
+
+\textup{(b)} For $w_{\mathrm{XIII}} = (-2,0,2,1,1,0,-1,-2)$, the $4$ terms of $\Lambda_{\mathrm{XIII}}$ have weights $w(E_{123}) = w(E_{567}) = w(E_{154}) = w(E_{368}) = 0$, while the two additional terms present in XIV and XV have strictly positive weights $w(E_{264}) = 1 > 0$ and $w(E_{374}) = 2 > 0$. Thus XIII, XIV, and XV all degenerate to $\Lambda_{\mathrm{XIII}}$. Writing $G_0 = \mathrm{span}(e_2,e_4,e_7,e_8)$, $G_1 = \mathrm{span}(e_1,e_6)$, $G_2 = \mathrm{span}(e_3,e_5)$, every term of $\Lambda_{\mathrm{XIII}}$ pairs one basis vector from each of $G_0, G_1, G_2$:
+\[
+e_1\wedge e_3 \mapsto -e_2,\quad e_1\wedge e_5 \mapsto e_4,\quad e_6\wedge e_3 \mapsto -e_8,\quad e_6\wedge e_5 \mapsto -e_7,
+\]
+which is a bijection $G_1 \times G_2 \to G_0$, i.e., the $(4,2,2)$ matrix multiplication tensor $\langle 2,2,1\rangle$. Hence $\Lambda_{\mathrm{XIII}} \cong \mathcal{A}(\langle 2,2,1\rangle)$, and Theorem~\ref{thm:universal}(b) with Lemma~\ref{lem:base}(1) gives $\bar{\phi}_*(\Lambda_{\mathrm{XIII}}) \ge 3\cdot 2^{3/2} = 6\sqrt{2} > 8$.
+
+\textup{(c)} Grouping $\Lambda_{\mathrm{XI}} = E_4\wedge(E_{15}+E_{26}+E_{37}) + E_8\wedge E_{36}$ into $5$ blocks $\{4\},\{8\},\{1,5\},\{2,7\},\{3,6\}$ with distinct integer weights $(0,4,3,5,1)$ (every block summing to $6$ and realizing a $1\times 2\times 2$ wire) gives an asymmetric rectangular laser lower bound of $7.79972\ldots$; we do not claim $>8$ for XI or XII.
+\end{proof}
+
+\section{Nine Single-Particle Modes ($\bigwedge^3 \C^9$): All Non-Nilpotent Vinberg--\'Elashvili Families}
+
+In $\bigwedge^3 \C^9$, the $\Z_3$-grading $\mathfrak{e}_8 = \mathfrak{sl}_9 \oplus \bigwedge^3 \C^9 \oplus \bigwedge^3(\C^9)^*$ furnishes a Jordan--Chevalley decomposition $P = Q + R$ for every three-fermion state $P \in \bigwedge^3 \C^9$, where $Q$ is semisimple, $R$ is nilpotent, $[Q,R]=0$, and $Q$ lies in the $\SL_9(\C)$-orbit closure of $P$ ($P \unrhd Q$) \cite{VinbergElashvili1978,SarosiLevay2014}. Every semisimple element $Q$ is $\SL_9(\C)$-equivalent to a canonical Cartan element
+\begin{equation}\label{eq:ve}
+Q_0(a,b,c,d) = a\, q_1 + b\, q_2 + c\, q_3 + d\, q_4, \qquad (a,b,c,d) \in \C^4,
+\end{equation}
+where the $12$ Slater determinants forming $q_1,q_2,q_3,q_4$ are precisely the $4$ parallel classes of $3$ lines in the affine plane $\mathrm{AG}(2,3) \cong \F_3^2$ (indexing $(x,y) \in \F_3^2$ by $i = 3x+y+1 \in \{1,\dots,9\}$):
+\begin{align*}
+q_1 &= E_{123} + E_{456} + E_{789}, &
+q_2 &= E_{147} + E_{258} + E_{369}, \\
+q_3 &= E_{159} + E_{267} + E_{348}, &
+q_4 &= E_{168} + E_{249} + E_{357}.
+\end{align*}
+
+\begin{theorem}[All Non-Nilpotent $9$-Mode Three-Fermion States]\label{thm:d9}
+Let $P = Q + R \in \bigwedge^3 \C^9$ be any non-nilpotent three-fermion state ($Q \neq 0$, covering all $6$ non-nilpotent families of Vinberg--\'Elashvili \cite{VinbergElashvili1978} and all non-nilpotent embedded three-qutrit states \cite{SarosiLevay2014}).
+\begin{enumerate}
+\item[\textup{(a)}] \textbf{Exact maximally mixed marginals.} For every $(a,b,c,d) \in \C^4 \setminus \{0\}$, the normalized semisimple state $\ket{Q_0(a,b,c,d)}$ has exact maximally mixed one-particle marginals $\rho_A = \rho_B = \rho_C = \frac{1}{9} I_9$ and exact CVZ quantum functionals $F_\theta(Q_0) = 9$.
+\item[\textup{(b)}] \textbf{Universal super-flattening and strict SLOCC irreversibility.} Every non-nilpotent state $P = Q + R \in \bigwedge^3 \C^9$ satisfies either $Q \cong \ket{A_3}^{\oplus 3}$ (giving $\Rtilde_{\C}(P) \ge 9\cdot 2^{1/12} = 9.5351678492\ldots > 9$), or $Q \unrhd T_{\mathrm{skewcw},8}$ via an explicit rank-$8$ contraction $\iota_{v^*}(Q_0)$. In every case, evaluating \eqref{eq:skewcw} at $q=8$ and the certified rational witness $t = 17/125$ yields
+\[
+\Rtilde_{\C}(P) \ge 2^{h(17/125)}\, 8^{\frac{(2 - 51/125)^2}{4(1 - 34/125)}} = 9.0927802156\ldots > 9 \ge \Qtilde_{\C}(P)
+\]
+(with optimum $9.0927802156205\ldots$ at $t^* \approx 0.135999$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textup{(a)} Because the $12$ triples of $q_1,q_2,q_3,q_4$ are the $12$ lines of $\mathrm{AG}(2,3)$, any two distinct points $j, k \in \{1,\dots,9\}$ determine a unique line $\{i,j,k\}$. Consequently, for $i \neq i'$, no pair $(j,k)$ can simultaneously satisfy $(Q_0)_{ijk} \neq 0$ and $(Q_0)_{i'jk} \neq 0$, so $(\rho_A)_{i,i'} = 0$. On the diagonal, every point $i$ lies on exactly one line of each parallel class $q_r$, giving $(\rho_A)_{i,i} \propto 2(|a|^2+|b|^2+|c|^2+|d|^2)$ independent of $i$. Thus $\rho_A = \rho_B = \rho_C = \frac{1}{9}I_9$, and $F_\theta(Q_0) = 9$ by \cite{CVZ2018}.
+
+\textup{(b)} Since $P \unrhd Q \cong Q_0(a,b,c,d)$, it suffices to bound $\Rtilde_{\C}(Q_0(a,b,c,d))$ for all $(a,b,c,d) \in \C^4 \setminus \{0\}$. Observe first that $\GL_2(\F_3)$ acting linearly on $\F_3^2$ induces the full symmetric group $S_4$ (all $24$ permutations, verified explicitly in \texttt{verify\_round20.py}) on the $4$ parallel classes $\{q_1,q_2,q_3,q_4\}$ up to signs. Hence up to $\GL_9(\C)$-equivalence and sign flips of $(a,b,c,d)$, it suffices to treat the four support sizes of $(a,b,c,d)$:
+\begin{enumerate}
+\item \emph{$1$-term} $(a,0,0,0)$, $a \neq 0$: $Q_0 = a\,q_1 \cong \ket{A_3}^{\oplus 3}$, so $\bar{\phi}_*(Q_0) \ge 9\cdot 2^{1/12} = 9.53516784\ldots > 9$.
+\item \emph{$4$-term} $abcd \neq 0$: Taking $v = e_1$, the $8\times 8$ principal minor of $\iota_{e_1}(Q_0)$ on $\{2,\dots,9\}$ has exact determinant $a^2 b^2 c^2 d^2 \neq 0$, so $\rk(\iota_{e_1}(Q_0)) = 8$.
+\item \emph{$2$-term} $ab \neq 0$, $c=d=0$: Taking $v = e_1 + e_2 + e_3$, the $8\times 8$ minor of $\iota_v(Q_0)$ on $\{2,\dots,9\}$ has exact determinant $a^2 b^6 \neq 0$, so $\rk(\iota_v(Q_0)) = 8$ for \emph{all} $ab \neq 0$.
+\item \emph{$3$-term} $abc \neq 0$, $d=0$: Taking $v_1 = e_1 + e_5 + e_9$ and $v_2 = e_1 + e_2 + e_3 + e_4$, the $8\times 8$ minors on $\{2,\dots,9\}$ have exact determinants
+\[
+\det\bigl(\iota_{v_1}(Q_0)|_{\{2,\dots,9\}}\bigr) = c^2 (a^3 - b^3)^2, \qquad
+\det\bigl(\iota_{v_2}(Q_0)|_{\{2,\dots,9\}}\bigr) = a^2 (b^3 + c^3)^2.
+\]
+Whenever $(a^3 - b^3) \neq 0$ or $(b^3 + c^3) \neq 0$, one of $\iota_{v_1}(Q_0), \iota_{v_2}(Q_0)$ has rank $8$. In the sole remaining locus $a^3 = b^3 = -c^3$, write $b = \omega^r a$ and $c = -\omega^s a$ with $\omega = e^{2\pi i/3}$ and $r, s \in \{0,1,2\}$. Define the quadratic-phase diagonal unitary $D_{r,s} = \mathrm{diag}\bigl(\omega^{r x^2 + (s-r)xy}\bigr)_{(x,y)\in \F_3^2}$ and let $U_{r,s} = (F_3 \otimes F_3)^\dagger D_{r,s} \in \U(9)$, where $(F_3)_{jk} = \frac{1}{\sqrt{3}}\omega^{jk}$. Since $\sum_{y=0}^2 (r x^2 + (s-r)xy) \equiv 0 \pmod 3$, $\sum_{x=0}^2 (r x^2 + (s-r)xy) \equiv 2r \equiv -r \pmod 3$, and $\sum_{x=0}^2 (r x^2 + (s-r)x(x+k)) \equiv 2s \equiv -s \pmod 3$, the diagonal matrix $D_{r,s}$ maps $Q_0(a, \omega^r a, -\omega^s a, 0)$ to $a(q_1 + q_2 - q_3)$, and $(F_3 \otimes F_3)^\dagger$ then maps $a(q_1 + q_2 - q_3)$ unitarily onto $\sqrt{3}\,a\,\ket{A_3}^{\oplus 3}$ (verified directly for all $9$ pairs $(r,s)$ in \texttt{verify\_round20.py}). Thus on this locus $\Rtilde_{\C}(Q_0) \ge 9\cdot 2^{1/12} > 9.09278$.
+\end{enumerate}
+In all rank-$8$ cases, Theorem~\ref{thm:universal}(a) gives $Q_0 \unrhd T_{\mathrm{skewcw},8}$, and Lemma~\ref{lem:base}(4) at $t = 17/125$ gives $\Rtilde_{\C}(P) \ge 9.0927802156\ldots > 9$.
+\end{proof}
+
+\section{Independent Verification and Scope}
+
+The accompanying Python script \texttt{verify\_round20.py} independently verifies all four theorems in four automated suites: (1) $60$-digit \texttt{mpmath} certification of all $9$ concise orbits in $d \le 7$, exact conciseness and $w$-degeneration of orbits VI--X, and exact marginal verification $\|\rho_A - I_7/7\|_\infty = 0.00\times 10^0$ for $\ket{\Phi_{G_2}}$; (2) exact conciseness of all $13$ orbits in $d=8$, universal integer weight checks for $w_{\mathrm{XVI}}$ and $w_{\mathrm{XIII}}$, and direct block verification of $\Lambda_{\mathrm{XIII}} = \mathcal{A}(\langle 2,2,1\rangle)$; (3) exact SymPy symbolic factorizations of $\det_4, \det_2, \det_{3a}, \det_{3b}$, full $S_4$ verification of $\GL_2(\F_3)$ on $\{q_1,q_2,q_3,q_4\}$, explicit unitary diagonalization $U_{r,s}$ for all $9$ cube-root loci, and $60$-digit certification of $T_{\mathrm{skewcw},8}$ at $t = 17/125$; (4) direct $12\times 12\times 12$ marginal verification $\|\rho_A - I_{12}/12\|_\infty = 0.00\times 10^0$ for $\ket{\mathcal{A}_2} = \mathcal{A}(\langle 2,2,2\rangle)$. This paper is unformalized in Lean~4.
+
+\begin{thebibliography}{10}
+\bibitem{CVZ2018} M.~Christandl, P.~Vrana, and J.~Zuiddam, \emph{Universal points in the asymptotic spectrum of tensors}, J.~Amer.~Math.~Soc.~\textbf{36} (2023), 31--79 (arXiv:1709.07851).
+\bibitem{Djokovic1983} D.~\v{Z}.~Djokovi\'c, \emph{Closures of equivalence classes of trivectors of an eight-dimensional complex vector space}, Canad.~Math.~Bull.~\textbf{26} (1983), 92--100.
+\bibitem{Gurevich1934} G.~B.~Gurevich, \emph{Sur les trivecteurs dans l'espace \`a sept dimensions}, Dokl.~Akad.~Nauk SSSR \textbf{3} (1934), 567--569.
+\bibitem{Gurevich1935} G.~B.~Gurevich, \emph{Classification des trivecteurs ayant le rang huit}, Dokl.~Akad.~Nauk SSSR \textbf{2} (1935), 353--356.
+\bibitem{Gurevich1964} G.~B.~Gurevich, \emph{Foundations of the Theory of Algebraic Invariants}, P.~Noordhoff, Groningen, 1964.
+\bibitem{LevayVrana2008} P.~L\'evay and P.~Vrana, \emph{Three fermions with six single-particle states can be entangled in two inequivalent ways}, Phys.~Rev.~A \textbf{78} (2008), 022305.
+\bibitem{OpenAI379} OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors}, preprint (Nov.~24, 2026), \url{https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}.
+\bibitem{SarosiLevay2014} G.~S\'arosi and P.~L\'evay, \emph{Entanglement classification of three fermions with up to nine single-particle states}, Phys.~Rev.~A \textbf{89} (2014), 042310 (arXiv:1312.2786).
+\bibitem{Schouten1931} J.~A.~Schouten, \emph{Klassifizierung der alternierenden Gr\"o{\ss}en dritten Grades in $7$ Dimensionen}, Rend.~Circ.~Mat.~Palermo \textbf{55} (1931), 137--156.
+\bibitem{Strassen1988} V.~Strassen, \emph{The asymptotic spectrum of tensors}, J.~Reine Angew.~Math.~\textbf{384} (1988), 102--152.
+\bibitem{Strassen1991} V.~Strassen, \emph{Degeneration and complexity of bilinear maps: some asymptotic spectra}, J.~Reine Angew.~Math.~\textbf{413} (1991), 127--180.
+\bibitem{VinbergElashvili1978} \`E.~B.~Vinberg and A.~G.~\'Elashvili, \emph{A classification of the three-vectors of nine-dimensional space}, Trudy Sem.~Vektor.~Tenzor.~Anal.~\textbf{18} (1978), 197--233.
+\bibitem{VranaLevay2009} P.~Vrana and P.~L\'evay, \emph{Special entangled quantum systems and the Freudenthal construction}, J.~Phys.~A \textbf{42} (2009), 285303.
+\bibitem{Zhou2026} H.~Zhou, \emph{Asymptotic spectral geometry and the complexity of tensors}, arXiv:2611.38525v3 (Dec.~2026).
+\bibitem{Zuiddam2024} J.~Zuiddam, \emph{Asymptotic tensor rank is characterized by polynomials}, arXiv:2411.15789v2 (2024/2026).
+\end{thebibliography}
+
+\end{document}

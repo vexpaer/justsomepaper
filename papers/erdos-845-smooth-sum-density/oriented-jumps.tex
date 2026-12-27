@@ -1,0 +1,262 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.87in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Ccut}{C_{\rm cut}}
+\title{Oriented endpoint certificates for Erd\H{o}s Problem 845}
+\author{Ximing Wang (with AI assistance)}
+\date{9 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $D=2^{21}/3^{12}$. For distinct $3$-smooth sums of spread at
+most $C$, a finite modular certificate proves that natural density
+fails for every $3<C\le\Ccut$ without any arithmetic exceptions.
+For the remaining interval $\Ccut<C<D$, an exact enumeration
+bounds the number of possible natural-density ratios by
+\(363\); none is asserted to have a density.
+The two optimal coverage thresholds are unchanged.
+\end{abstract}
+
+Write $R_C(X)$ for the number of integers up to $X$ which are
+sums of distinct $2^i3^j$, $i,j\ge0$, with ratio of greatest
+to least summand at most $C$. Van Doorn--Everts' strict-$6$
+bound disproved Erd\H{o}s's original all-$C$ density-zero
+question \cite{erdos,vd}. We address the separate existence
+of natural density. The profile theorem \cite{profiles} gives
+\[
+ R_C(zV_k)/V_k\ \longrightarrow\ \int_0^z\theta_C(t)\,dt,
+ \qquad V_k=k2^k/\log3 .
+\]
+For Haar $r\in\Z_3$, $\theta_C(t)$ is the probability that
+some phase $x\in[t/(C-2),t]$ survives all congruence tests
+in the window $[x,Cx]$. In these tests $i$ may be any integer
+but $j$ is nonnegative. Natural density exists exactly when
+the profile is constant almost everywhere. Its jumps are
+supported at component starts $w/C$ and ends $(C-2)w$, where
+$w=2^i3^j$; only opposite orientations at the same knot can
+cancel \cite{jumps,golden}. Write $C_g=1+\sqrt5$.
+
+\begin{lemma}\label{lem:certificate}
+Let $3<A<B<4$ and let $C\in[A,B]$ with $C>C_g$.
+Fix a ternary residue prefix $R\equiv2\pmod3$ of height $h$.
+\begin{enumerate}
+\item If the prefix survives at phase $2/A$ and ratio $A$,
+but dies at ratio $B$ at every phase in
+\[
+ \left[\frac{2}{B(B-2)},\frac12\right],
+\]
+then a positive Haar measure of individual profiles has
+an upward jump at $t=2/C$.
+\item If the prefix survives at phase $1/2$ and ratio $A$,
+but dies at ratio $B$ at every phase in
+\[
+ \left[\frac2B,\frac{B-2}{2}\right],
+\]
+then a positive Haar measure of individual profiles has
+a downward jump at $t=(C-2)/2$.
+\end{enumerate}
+With half-open competing windows $[x,Bx)$ instead, the same
+conclusions hold for $C<B$.
+\end{lemma}
+
+\begin{proof}
+For the first case put $R_C^*=2/C$ and $L_C^*=2/[C(C-2)]$.
+Since $C>C_g$, $1/4<L_C^*<1/2<R_C^*<1$. For a target
+just less than $R_C^*$, the eligible phases approach
+$[L_C^*,R_C^*]$ from below. In $(1/2,R_C^*)$
+the zeroth row contains only the weight~$1$, so the
+prefix digit $2$ is impossible. For $x\le1/2$ the limiting
+eligible range is contained in $[2/(B(B-2)),1/2]$.
+Every finite prefix test for the smaller closed window
+$[x,Cx]$ is contained in that for $[x,Bx]$.
+For the half-open variant the inclusion still holds at $C<B$,
+since $Cx<Bx$. This excludes all the latter phases, and also all eligible
+phases just below the target knot: otherwise a sequence of
+successful phases would have a limit in the excluded
+closed interval, contrary to closedness of the finite
+prefix test at the fixed smaller ratio $C$. In the former range prefix death holds
+directly for every $x<R_C^*$, including approaches to
+$R_C^*$ from below.
+
+At $x=R_C^*$ the window $[2/C,2]$ contains $[2/A,2]$,
+so the prefix survives there. A positive conditional mass
+of lifts survives forever at this fixed phase. Indeed,
+choosing successive upper rounding can raise the normalized
+population arbitrarily high by positive drift, and from
+sufficient height the chance of eventual death is less
+than one \cite{profiles}. The phase $R_C^*$ covers targets
+immediately to the right of itself. Each surviving lift
+therefore contributes an upward jump.
+
+For the second case put $t_R=(C-2)/2$. For targets just
+above $t_R$, the eligible phases lie strictly above $1/2$.
+Where $x<2/C$, digit $2$ is again impossible. The only
+other limiting phases lie in $[2/C,t_R]\subset[2/B,(B-2)/2]$
+and are excluded by the closed test at $B$.
+The fixed $x=1/2$ phase survives the prefix at $C$ by
+inclusion of its window at $A$; a positive measure of
+lifts survives and covers targets immediately below $t_R$.
+\end{proof}
+
+\begin{theorem}\label{th:nod}
+Natural density does not exist for any $3<C\le\Ccut$,
+where $\Ccut=3^{29}/2^{44}=3.901185287\ldots$ is the cutoff reproduced by the
+paired certificate table. In particular the intervals do not
+omit resonant ratios.
+\end{theorem}
+
+\begin{proof}
+The strict interval $3<C<C_g$ was settled in \cite{near},
+and the coincident knot $C=C_g$ in \cite{golden}.
+The exact table in \texttt{jump-intervals.tsv} covers
+$[C_g,\Ccut)$ for each orientation. The last interval in each
+orientation uses half-open competitors at $B=\Ccut$. The
+endpoint $\Ccut$ itself is rational, hence nonresonant by
+\cite{golden}, and has a positive deficit since it is below $D$. For a row of the table,
+list every weight through height $h$ in the compact annulus
+of possible coin values. Include both phase endpoints,
+every internal wall $w$ or $w/B$, and one midpoint per
+open cell. This lists all relevant first-$h$ configurations.
+For each phase use independent integer subset propagation,
+filtering partial sums by the prescribed residue modulo
+$3^{j+1}$ after row $j$. All denominators are powers of two,
+cleared exactly, and the congruence can be tested directly
+since the multiplier is a unit modulo three. The verifier
+checks every competing phase fails with the stated endpoint
+convention, and checks the
+winning phase independently. Both orientations of
+Lemma~\ref{lem:certificate} now hold.
+
+Write a resonant ratio as $C(C-2)=2^\alpha3^\beta$.
+If $\beta>0$, cancelling the upward knot $2/C$ would require
+an end weight $2/[C(C-2)]$ with negative ternary exponent.
+If $\beta<0$, cancelling the downward knot $(C-2)/2$
+would require a start weight $C(C-2)/2$, also with
+negative ternary exponent. If $\beta=0$, the only
+possibility in $[C_g,4)$ is $C_g$, as $C_g(C_g-2)=4$
+and $C(C-2)<8$. At a nonresonant ratio the two global knot
+sets are disjoint. In every case covered by the table,
+at least one jump cannot be cancelled.
+\end{proof}
+
+\begin{theorem}\label{th:finite}
+If $\Ccut<C<D$ has natural density, then
+\[
+ C(C-2)=2^a3^b,\qquad 0<|b|<3660.
+\]
+The exact arithmetic enumeration of these pairs in this interval
+gives $363$ possible ratios.
+\end{theorem}
+
+\begin{proof}
+Use the residue $R_6\bmod3^{447}$ from \cite{near}. Its
+wider strict-$D$ certificate excludes all targets
+$[.5481,.5547]$ for every extension in the cylinder and
+every $C<D$. In that same cylinder, the replay finds
+population $38$ after $447$ rows at $x=15/16$ and
+$C_*=161/50<C_g$. Normalized length is
+$38\cdot3^{447}2^{-706}/(15/16)>200$.
+The uniform $24$-step rotation estimate of \cite{golden}
+still applies, since $C_*/3>2187/2048$. Hence its bound
+$\exp(-(200-6)/20)<1/2$ for subsequent death guarantees
+that at least $\delta=1/(2\cdot3^{447})$ of the full Haar
+measure consists of residues covered on a positive-measure
+target interval by this phase but uncovered on the narrower
+band above. Both bands lie in the same fixed $I=[1/2,2]$,
+and both properties hold uniformly for $\Ccut\le C<D$.
+
+For every ratio considered here $C\ge39/10$. We use
+weighted rotation bounds, rather than the maximum
+per-row increment range. Let $y=L_j/x\in[1,2)$.
+The drift is at least $2y$ on $3/2\le y\le39/20$
+and nonnegative elsewhere. The squared conditional
+increment range is at most $9y^2$.
+For any $41$ consecutive rows and any starting phase,
+the exact verifier gives total drift greater than
+$41\cdot1.24$ and total squared range less than
+$41\cdot20.03$. For clarity, normalize the first $41$
+powers of $3$ to $u_j\in[1,2)$ by powers of two.
+Multiply all by a common $v\in[1,2]$, reducing each
+at $2$. The drift bound is piecewise linear in $v$
+and the squared range is piecewise quadratic, with
+positive coefficients; the relevant walls before or after
+one reduction are $vu_j=3/2,39/20,2,3,39/10$.
+Exact evaluations at all walls and at the one-sided
+limits give the stated bounds. Splitting $m-1$ rows
+into $41$-row blocks leaves at most $40$ rows; use
+nonnegative drift and squared range at most $36$ there.
+Including the initial normalized length at least $3$,
+for $m\ge3500$ the required negative deviation at first
+death is at least $1.226m$ and the sum of squared
+ranges at most $20.22m$. Hoeffding therefore gives
+first death probability at most $e^{-29m/200}$.
+The eligible phases lie in $[1/4,2]$ and all relevant
+coins lie in $[1/4,8]$, at most six weights per row.
+In the coordinates $(x,Cx)$ both boundaries use these
+weights, giving at most $(12m+1)^2\le169m^2$
+configurations including equalities. Thus the uniform
+finite-determination height $H$ satisfies
+\[
+ \Pr(H>h)\le169\sum_{m\ge h-1}m^2 e^{-29m/200}
+ \le 169\cdot8(h-1)^2e^{-29(h-1)/200}\qquad(h\ge3501).
+\]
+For the last inequality, bound the ratio of squared
+indices by $\exp((m-h+1)/1000)$ and sum geometrically.
+
+At $H_0=3600$ this bound is less than $\delta/4$.
+Among the residues with both covered and uncovered
+positive measure, those with $H\le H_0$ therefore give
+genuine component jumps of total oriented weight at
+least $\delta/2$. They use at most $2N_0$ distinct
+oriented knots, where $N_0\le6H_0$ is the number of
+weights below this height in the annulus. Some one
+oriented knot has mass at least $\delta/(4N_0)$.
+At $H_1=3660$ the same tail bound is less than
+$\delta/(8N_0)$. For these heights the prefactor is below
+$e^{24}$; also $\delta/4>e^{-494}$ and
+$\delta/(8N_0)>e^{-505}$, using $N_0\le21600$. Cancellation of the selected jump
+would require an opposing knot from a residue with
+$H\le H_1$. Therefore the ratio $C(C-2)$ must be
+a quotient of two weights with ternary exponents below
+$H_1$, giving the asserted bound on $b$. The case $b=0$
+is excluded as above. Since $C(C-2)\in[4,8)$, for each
+$b$ there is at most one integer $a$, found by a binary
+normalization of $3^b$. Testing the two strict bounds on
+$C(C-2)$ needs only integer comparisons. One additional downward certificate, with $h=397$, covers the
+resonance $(a,b)=(14,-7)$ in the rational interval
+$[3.91401,3.91404]$. Its knot cannot be cancelled by the same
+negative-valuation argument, so it is removed from the list.
+The finite enumeration makes no assertion of existence of such a density.
+\end{proof}
+
+\paragraph{Replay.} From the source directory run
+\texttt{python3 verify\_jump\_intervals.py}. The table contains
+both orientations, rational ratio intervals, horizons, exact
+ternary residues, endpoint conventions, and winning populations. The candidate
+list \texttt{remaining-resonances.tsv} records $(a,b)$, not
+exceptions known to have density. The analytic
+steps and new finite calculations are not formalized in Lean.
+
+\begin{thebibliography}{9}
+\bibitem{erdos} T. F. Bloom, \emph{Erd\H{o}s Problem 845},
+\url{https://www.erdosproblems.com/845}.
+\bibitem{vd} W. van Doorn and A. R. F. Everts,
+\emph{Smooth sums with small spacings}, arXiv:2511.04585.
+\bibitem{profiles} X. Wang (with AI assistance),
+\emph{The distribution of short smooth sums},
+\texttt{populations.tex}.
+\bibitem{jumps} X. Wang (with AI assistance),
+\emph{Log-periodic jumps and nonexistence of natural density
+for short smooth sums}, \texttt{phase-jumps.tex}.
+\bibitem{near} X. Wang (with AI assistance),
+\emph{Positive-density obstructions near spread four},
+\texttt{near-four-obstruction.tex}.
+\bibitem{golden} X. Wang (with AI assistance),
+\emph{A resonant obstruction to natural density},
+\texttt{golden-resonance.tex}.
+\end{thebibliography}
+\end{document}

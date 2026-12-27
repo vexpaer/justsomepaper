@@ -1,0 +1,332 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\renewcommand{\labelitemi}{$\bullet$}
+\renewcommand{\labelitemii}{$\circ$}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Red}{\mathrm{Red}}
+\newcommand{\Blue}{\mathrm{Blue}}
+\newcommand{\bad}{\mathrm{bad}}
+\newcommand{\calM}{\mathcal{M}}
+\newcommand{\calQ}{\mathcal{Q}}
+\newcommand{\calN}{\mathcal{N}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\title{Laminar-Chain Kempe Packing for Induced-$H_7$-Free\\Bipartite Cluster Blocks in Woodall's Conjecture}
+\author{Ximing Wang\\
+\small South China University of Technology}
+\date{December 26, 2026}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={Laminar-Chain Kempe Packing for Domino-Free Bipartite Cluster Blocks}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove deterministic polynomial-time weighted dijoin packing ($\nu(D,w) = \tau(D,w)$) for direct $S \to T$ bipartite cluster-deletion digraphs $D = \vec{K}_{p,q} - H$ with arbitrary nonempty vertex clusters, arbitrary nonnegative integer arc weights $w : A(D) \to \Z_{\ge 0}$, and induced-$H_7$-free forbidden bipartite graphs $H$ of maximum degree $\Delta(H) \le d$, establishing the following new thresholds:
+\begin{itemize}
+\item $d = 3$ (induced-$H_7$-free): $p, q \ge 12$ (improving the prior $p, q \ge 17$ bound of \texttt{a2500d42} by $5$ clusters);
+\item $d = 4$ (induced-$H_7$-free): $p, q \ge 15$ (improving the prior unrestricted $d = 4$ threshold $p, q \ge 31$ by $16$ clusters, permitting $C_4$, $K_{2,3}$, $K_{3,3}$, $K_{3,4}$, $K_{4,4}$, and $4$-member biclique chains);
+\item Every $d\ge 5$ (induced-$H_7$-free and $5$-chain-free): $p,q\ge 3d+3$, in particular $18$ at $d=5$ rather than the prior unrestricted threshold $38$.
+\end{itemize}
+Our proof rests on three general structural results valid for all $d \ge 1$. First, we use the classical domino-free biclique-order characterization of Amilhastre, Vilarem and Janssen~\cite{Amilhastre1998} in the equivalent \emph{laminar-chain property}: $H$ is induced-$H_7$-free if and only if for every edge $(i^*,j^*) \in H$, the maximal bicliques containing $(i^*,j^*)$ form a totally ordered inclusion chain, equivalently for every $j^* \in [q]$ the left shores $\{A : (A,B) \in \calM(H),\, j^* \in B\}$ form a laminar family on $N_H(j^*)$. Second, using this laminar-chain structure we prove an unconditional no-Red-blocker lemma and same-swap co-blocker comparability for $p,q \ge 2d+2$, a both-sides overlap lemma for $p,q \ge 3d+3$, and a laminar-chain triple-intersection theorem for $p,q \ge 3d+3$ that forces any two opposite-swap Blue-blockers to share an edge of $H$ with the repaired cut. Third, we introduce the symmetric unimodal potential
+\[
+\Psi_{\phi_4}(c) \;=\; \Bigl(|\bad(c)|,\; \sum_{(C,\gamma)\in\bad(c)} \phi_4(\ell(C))\Bigr), \qquad \phi_4(a) = \min(a,\,5-a),
+\]
+where $\ell(C)$ is the longest-chain rank of $C$ in the maximal-biclique poset. Since every chain of nonempty maximal bicliques shares an edge, the $5$-chain-free hypothesis bounds the global height by four, independently of $d$. This eliminates all two-sided blockers using the same four-rank potential. The case of common-edge chains of length at least five, unrestricted $d\ge4$, and general Woodall's conjecture remain open. The structural characterization is checked by exact finite enumeration and algorithmic invariants are tested by a standalone zero-dependency Python test suite (4/4 suites passed, 0 stalls). \emph{Lean~4 formalization status: Unformalized.}
+\end{abstract}
+
+\section{Introduction and Context}
+
+Let $D = (V, A)$ be a finite directed graph with nonnegative integer arc weights $w : A \to \Z_{\ge 0}$. A \emph{dicut} is a nonempty cut $\delta^+(X)$ with $\delta^-(X) = \varnothing$, and a \emph{dijoin} is a subset $J \subseteq A$ intersecting every dicut. Woodall's conjecture (1976)~\cite{Woodall1976} asserts that the maximum number $\nu(D)$ of pairwise disjoint dijoins equals the minimum size $\tau(D)$ of a dicut, while the weighted Edmonds--Giles formulation~\cite{EdmondsGiles1977} asks whether $\nu(D, w) = \tau(D, w)$ for arbitrary $w : A \to \Z_{\ge 0}$, where $\nu(D, w)$ is the maximum size of a multiset of dijoins using each arc $a$ at most $w(a)$ times and $\tau(D, w) = \min_{\text{dicut } C} w(C)$. Although Schrijver~\cite{Schrijver1980} showed that the weighted equality can fail in general, the exact structural boundary separating weighted packing from counterexamples in bipartite cluster-deletion digraphs remains an active frontier~\cite{Chudnovsky2024,Abdi2024}.
+
+\subsection{Bipartite Cluster-Deletion Digraphs and Prior Baselines}
+
+Throughout this paper, let $S = \bigsqcup_{i=1}^p S_i$ and $T = \bigsqcup_{j=1}^q T_j$ be partitions into nonempty vertex clusters ($|S_i|, |T_j| \ge 1$), and let $H \subseteq [p] \times [q]$ be a bipartite graph of maximum degree $\Delta(H) \le d$ ($d \ge 1$). The \emph{bipartite cluster-deletion digraph} $D = \vec{K}_{p,q} - H$ has vertex set $S \sqcup T$ and arc set
+\[
+A(D) \;=\; \bigl\{(u,v) \in S_i \times T_j : (i,j) \notin H\bigr\},
+\]
+equipped with arbitrary weights $w : A(D) \to \Z_{\ge 0}$.
+
+To situate our contribution cleanly within the existing line of results on bipartite cluster blocks:
+\begin{itemize}
+\item For $C_4$-free $H$ of maximum degree $\Delta(H) \le d$, weighted packing holds for $p, q \ge 2d+2$, and unconditionally whenever $\min(p,q) \le 2$ (R406/R408).
+\item For $\Delta(H) \le 2$, weighted packing holds unconditionally for all $p,q \ge 1$ (R412, merged \texttt{8eb9b768}, completing R409 and the 65 open templates of \texttt{e598a8c0}).
+\item For unrestricted $\Delta(H) \le d$, the general quadratic-radical sufficient cutoff $p, q \ge 4d + \lceil 2\sqrt{d(3d+1)}\rceil$ gives $p, q \ge 23$ at $d = 3$, $31$ at $d = 4$, $38$ at $d = 5$, and $46$ at $d = 6$ (R398).
+\item For $\Delta(H) \le 3$, the merged baseline \texttt{a2500d42} proves weighted packing for induced-$H_7$-free $H$ at $p, q \ge 17$ (and shows that the symmetry-free Schrijver $3$-path/$4$-shore counterexample architecture requires $\Delta(H) \ge 7$), while R413 (independently audited) removes the induced-$H_7$-free hypothesis at $p, q \ge 18$.
+\end{itemize}
+For $d \ge 4$, however, no prior result broke the unrestricted $4d + \lceil 2\sqrt{d(3d+1)}\rceil$ barrier once $C_4$ is allowed, and even at $d = 3$ the induced-$H_7$-free threshold stood at $p, q \ge 17$.
+
+\subsection{Main Results}
+
+Let $H_7$ denote the $7$-edge \emph{double square} bipartite graph on $3 + 3$ vertices $\{i^*, i_0, i_1\} \sqcup \{j^*, j_0, j_1\}$ with edge set
+\[
+E(H_7) \;=\; \bigl\{(i^*, j^*),\, (i^*, j_0),\, (i^*, j_1),\, (i_0, j^*),\, (i_1, j^*),\, (i_0, j_0),\, (i_1, j_1)\bigr\},
+\]
+equivalently $K_{3,3}$ minus the two non-incident edges $(i_0, j_1)$ and $(i_1, j_0)$. We say $H$ is \emph{induced-$H_7$-free} if no $3+3$ induced subgraph of $H$ is isomorphic to $H_7$. We say $H$ is \emph{$k$-chain-free} if no edge $(i,j) \in H$ belongs to at least $k$ distinct maximal bicliques of $H$.
+
+\begin{theorem}[Main Packing Theorem]\label{thm:main}
+Let $D = \vec{K}_{p,q} - H$ be a bipartite cluster-deletion digraph with arbitrary nonempty clusters $|S_i|, |T_j| \ge 1$, arbitrary nonnegative integer arc weights $w : A(D) \to \Z_{\ge 0}$, and $\Delta(H) \le d$. Assume $d\ge3$, that $H$ is induced-$H_7$-free and $5$-chain-free, and that $p,q\ge 3d+3$. For $d\le4$ the $5$-chain-free condition is automatic. 
+Then $\nu(D, w) = \tau(D, w)$, and a packing of $\tau(D,w)$ dijoins is computed in deterministic polynomial time in $|S| + |T| + \sum_{a \in A(D)} w(a)$.
+\end{theorem}
+
+Table~\ref{tab:thresholds} summarizes the threshold improvements relative to the prior baselines.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Degree $d$ & Structural class & Prior threshold & Theorem~\ref{thm:main} & Gain \\
+\midrule
+$d = 3$ & induced-$H_7$-free & $p, q \ge 17$ (\texttt{a2500d42}) & $p, q \ge 12$ & $-5$ \\
+$d = 4$ & induced-$H_7$-free & $p, q \ge 31$ (R398, unrestricted) & $p, q \ge 15$ & $-16$ \\
+$d = 5$ & induced-$H_7$-free, $5$-chain-free & $p, q \ge 38$ (R398, unrestricted) & $p, q \ge 18$ & $-20$ \\
+\bottomrule
+\end{tabular}
+\caption{Comparison of cluster thresholds $p, q$ for weighted dijoin packing in $D = \vec{K}_{p,q} - H$.}
+\label{tab:thresholds}
+\end{table}
+
+\begin{remark}[Lean~4 Formalization Status and Open Boundaries]
+This manuscript is currently \textbf{unformalized} in Lean~4; no Lean~4 proof or CI badge is claimed. The following cases remain open: induced-$H_7$-free graphs containing a common-edge chain of length at least five, unrestricted $\Delta(H) \le d$ for $d \ge 4$ below $4d + \lceil 2\sqrt{d(3d+1)}\rceil$, and Woodall's conjecture in general.
+\end{remark}
+
+\section{Preliminaries: Maximal Bicliques and Directed Kempe Swaps}
+
+For $A \subseteq [p]$ and $B \subseteq [q]$, write $S_A = \bigcup_{i \in A} S_i$ and $T_B = \bigcup_{j \in B} T_j$. A pair $(A, B)$ with $\varnothing \neq A \subseteq [p]$ and $\varnothing \neq B \subseteq [q]$ is a \emph{maximal biclique} of $H$ if $A \times B \subseteq H$, $B = \bigcap_{i \in A} N_H(i)$, and $A = \bigcap_{j \in B} N_H(j)$. Let $\calM(H)$ denote the set of all maximal bicliques of $H$. Since $\Delta(H) \le d$, every $(A, B) \in \calM(H)$ satisfies $1 \le |A| \le d$ and $1 \le |B| \le d$, and for any two distinct $(A_1, B_1), (A_2, B_2) \in \calM(H)$,
+\[
+A_1 \subsetneq A_2 \;\iff\; B_2 \subsetneq B_1.
+\]
+We write $(A_1, B_1) < (A_2, B_2)$ whenever $A_1 \subsetneq A_2$ (equivalently $B_2 \subsetneq B_1$), and say $(A_1, B_1)$ and $(A_2, B_2)$ are \emph{comparable} if $A_1 \subseteq A_2$ or $A_2 \subseteq A_1$.
+
+Every inclusion-minimal dicut of $D = \vec{K}_{p,q} - H$ is either a \emph{trivial singleton dicut} ($\delta^+(u)$ for $u \in S$ or $\delta^-(v)$ for $v \in T$) or a \emph{nontrivial dicut}
+\[
+C(A, B) \;=\; \bigl\{(u,v) \in A(D) : u \in S \setminus S_A,\; v \in T \setminus T_B\bigr\}, \qquad (A, B) \in \calM(H).
+\]
+The cut description follows by taking any no-incoming shore $X\cup Y$ ($X\subseteq S$, $Y\subseteq T$). When $Y=\varnothing$ it contains a source star; when $X=S$ it contains a sink star. Otherwise $(S\setminus X)\times Y$ consists entirely of deleted pairs. The represented cluster-index rectangle extends to some maximal biclique $(A,B)$, and $C(A,B)$ lies in the original dicut. Each listed cut is itself a dicut, so the list suffices even for weights zero. We identify $(A, B) \in \calM(H)$ with the dicut $C(A, B)$. Let $\tau = \tau(D, w)$. Cases $\tau\le1$ are immediate (all positive-capacity arcs form one dijoin when $\tau=1$). Representing $w$ as a multiset $E$ of arcs (each $a \in A(D)$ with multiplicity $w(a)$), a packing of $\tau$ dijoins is equivalent to a $\tau$-coloring $c : E \to \{1, \dots, \tau\}$ such that every dicut contains at least one arc of each color.
+
+\paragraph{Initialization and Trivial-Dicut Invariant.}
+Split each $u \in S$ into $\lfloor \deg_E^+(u)/\tau \rfloor$ copies of degree $\tau$ plus at most one remainder copy of degree $\deg_E^+(u) \bmod \tau$, and similarly split each $v \in T$. Since every trivial dicut has weight at least $\tau$, each original vertex has at least one copy of degree exactly $\tau$. The split bipartite multigraph $\widetilde{G}$ has maximum degree $\tau$, so K\"onig's line coloring theorem produces a proper $\tau$-edge-coloring of $\widetilde{G}$ in polynomial time. Projecting back to $E$ yields an initial coloring $c$ in which every $u \in S$ and every $v \in T$ is incident to at least one arc of every color $\gamma \in \{1, \dots, \tau\}$. Let
+\[
+\bad(c) \;=\; \bigl\{(C, \gamma) \in \calM(H) \times \{1, \dots, \tau\} : c^{-1}(\gamma) \cap C = \varnothing\bigr\}.
+\]
+Clearly $c$ defines $\tau$ pairwise copy-disjoint dijoin color classes if and only if $\bad(c) = \varnothing$.
+
+\paragraph{Canonical Directed Kempe Swaps.}
+Suppose $(C_0, \Red) \in \bad(c)$ with $C_0 = (A_0, B_0)$. Because $w(C_0) \ge \tau$ and $C_0$ has no $\Red$ arc, the pigeonhole principle yields a color $\Blue \neq \Red$ with at least two arcs in $C_0$. For any $\Blue$ arc $e = (u_0, v_0) \in C_0$ (so $u_0 \in S \setminus S_{A_0}$ and $v_0 \in T \setminus T_{B_0}$), define the \emph{canonical $(\Red, \Blue)$-swap} $P(e) = \{e\} \cup P_{u_0} \cup P_{v_0}$ as follows:
+\begin{itemize}
+\item If $\deg_S(u_0, \Blue) \ge 2$, set $P_{u_0} = \varnothing$. Otherwise ($\deg_S(u_0, \Blue) = 1$), walk from $u_0$ alternating $\Red$ and $\Blue$ arcs: from the current $u \in S \setminus S_{A_0}$ take a $\Red$ arc $(u, v')$ (necessarily $v' \in T_{B_0}$ since $(C_0, \Red) \in \bad(c)$); stop if $\deg_T(v', \Red) \ge 2$, else take a $\Blue$ arc $(u', v')$ (necessarily $u' \in S \setminus S_{A_0}$ since $A_0 \times B_0 \subseteq H$); stop if $\deg_S(u', \Blue) \ge 2$, else repeat.
+\item Symmetrically, if $\deg_T(v_0, \Blue) \ge 2$, set $P_{v_0} = \varnothing$; otherwise walk from $v_0$ alternating $\Red$ and $\Blue$ arcs inside $S_{A_0} \times (T \setminus T_{B_0})$ until reaching a vertex of color-degree at least $2$.
+\end{itemize}
+Because every intermediate vertex on $P_{u_0}$ has $\deg_S(u, \Blue) = 1$ or $\deg_T(v, \Red) = 1$, and the unique $\Blue$ arc at $u_0$ is $e$ whose head $v_0$ lies outside $T_{B_0}$, the walk $P_{u_0}$ cannot revisit any vertex. Thus $P_{u_0}$ is a finite simple alternating path contained in $E_R(C_0) := (S \setminus S_{A_0}) \times T_{B_0}$, and $P_{v_0}$ is a finite simple alternating path contained in $E_L(C_0) := S_{A_0} \times (T \setminus T_{B_0})$. In particular, $P_{u_0}$ and $P_{v_0}$ are vertex-disjoint, and swapping $\Red \leftrightarrow \Blue$ along $P(e)$ preserves the trivial-dicut invariant while placing the $\Red$ arc $e$ into $C_0$.
+
+Moreover, for any two distinct $\Blue$ arcs $e_1, e_2 \in C_0$, their canonical swaps are edge-disjoint:
+\begin{lemma}[Swap Edge-Disjointness]\label{lem:disjoint}
+Let $(C_0, \Red) \in \bad(c)$ and let $e_1, e_2 \in C_0$ be distinct $\Blue$ arcs. Then $P(e_1) \cap P(e_2) = \varnothing$.
+\end{lemma}
+\begin{proof}
+Since $e_1, e_2 \in C_0$ and $P_{u_k} \cup P_{v_k} \subseteq E_R(C_0) \cup E_L(C_0)$ is disjoint from $C_0$, neither $e_1$ nor $e_2$ belongs to the other swap. Suppose $P_{u_1}$ and $P_{u_2}$ share an arc; let $a$ be an arc in $P_{u_1} \cap P_{u_2}$. Because every intermediate vertex $v \in T_{B_0}$ has $\deg_T(v, \Red) = 1$ and every intermediate vertex $u \in S \setminus S_{A_0}$ has $\deg_S(u, \Blue) = 1$, tracing backward from $a$ along the unique preceding arc forces $P_{u_1}$ and $P_{u_2}$ to share their initial vertex $u_1 = u_2$. Since $P_{u_1} \neq \varnothing$, we have $\deg_S(u_1, \Blue) = 1$, forcing $e_1 = e_2$, a contradiction. Symmetrically $P_{v_1} \cap P_{v_2} = \varnothing$.
+\end{proof}
+
+Let $c'$ be the coloring obtained by swapping $P(e)$. Define the \emph{newly created bad sets}
+\begin{align*}
+\calN_{\Red}(e) &\;=\; \{C \in \calM(H) : (C, \Red) \in \bad(c') \setminus \bad(c)\}, \\
+\calN_{\Blue}(e) &\;=\; \{C \in \calM(H) : (C, \Blue) \in \bad(c') \setminus \bad(c)\}.
+\end{align*}
+Any $C \in \calN_{\Red}(e)$ is a \emph{$\Red$-blocker} of $P(e)$, and any $C \in \calN_{\Blue}(e)$ is a \emph{$\Blue$-blocker} of $P(e)$. By Lemma~\ref{lem:disjoint}, if $e_1, e_2 \in C_0$ are distinct $\Blue$ arcs, then $e_2$ remains $\Blue$ after swapping $P(e_1)$, so $e_2 \notin C_1$ for every $C_1 \in \calN_{\Blue}(e_1)$; moreover, since every $C \in \calN_{\Blue}(e_1)$ has at least one $\Blue$ arc in $c$ and all its $\Blue$ arcs lie in $P(e_1)$, we have $\calN_{\Blue}(e_1) \cap \calN_{\Blue}(e_2) = \varnothing$.
+
+\section{The Laminar-Chain Characterization of Induced-\texorpdfstring{$H_7$}{H7}-Free Graphs}
+
+The graph $H_7$ is the classical induced domino. The equivalence of (a) and (b) below is Theorem 3.1 of Amilhastre, Vilarem and Janssen~\cite{Amilhastre1998}, also reproduced as Property 2 in Otsuki--Hirata~\cite{Otsuki2015}. We include a short argument and the immediate laminar reformulation for use in the packing proof; this characterization is not a novelty claim.
+
+\begin{theorem}[Laminar-Chain Equivalence]\label{thm:laminar}
+Let $H \subseteq [p] \times [q]$ be a bipartite graph (of any maximum degree $d \ge 1$). The following three conditions are equivalent:
+\begin{enumerate}
+\item[(a)] $H$ is induced-$H_7$-free.
+\item[(b)] For every edge $(i^*, j^*) \in H$, the set $\calQ(i^*, j^*) = \{(A, B) \in \calM(H) : i^* \in A,\; j^* \in B\}$ is totally ordered by inclusion on $A$ (equivalently, reverse inclusion on $B$).
+\item[(c)] For every $j^* \in [q]$, the family $\calL(j^*) = \{A : (A, B) \in \calM(H),\; j^* \in B\}$ is a \emph{laminar family} on $N_H(j^*)$ (any two sets in $\calL(j^*)$ are either disjoint or comparable), and symmetrically $\{B : (A, B) \in \calM(H),\; i^* \in A\}$ is laminar on $N_H(i^*)$ for every $i^* \in [p]$.
+\end{enumerate}
+Moreover, when (a)--(c) hold and $\Delta(H) \le d$, every chain $\calQ(i^*, j^*)$ has length at most $d$.
+\end{theorem}
+
+\begin{proof}
+\emph{(b) $\iff$ (c).} Two sets $A_1, A_2 \in \calL(j^*)$ fail to be disjoint if and only if there exists $i^* \in A_1 \cap A_2$, in which case $(A_1, B_1), (A_2, B_2) \in \calQ(i^*, j^*)$. Thus every pair in $\calL(j^*)$ is disjoint or comparable if and only if every $\calQ(i^*, j^*)$ is totally ordered. The symmetric statement on $N_H(i^*)$ is identical.
+
+\emph{(a) $\implies$ (b).} Suppose $(A_1, B_1), (A_2, B_2) \in \calQ(i^*, j^*)$ are incomparable. Pick $i_0 \in A_1 \setminus A_2$ and $i_1 \in A_2 \setminus A_1$. Because $i_0 \notin A_2 = \bigcap_{j \in B_2} N_H(j)$, there exists $j_1 \in B_2$ with $(i_0, j_1) \notin H$; since $A_1 \times B_1 \subseteq H$, we have $j_1 \notin B_1$. Symmetrically, there exists $j_0 \in B_1 \setminus B_2$ with $(i_1, j_0) \notin H$. Now $i^*, i_0, i_1$ are pairwise distinct (as $i^* \in A_1 \cap A_2$) and $j^*, j_0, j_1$ are pairwise distinct (as $j^* \in B_1 \cap B_2$). Moreover:
+\begin{itemize}
+\item $(i^*, j^*), (i^*, j_0), (i_0, j^*), (i_0, j_0) \in A_1 \times B_1 \subseteq H$;
+\item $(i^*, j_1), (i_1, j^*), (i_1, j_1) \in A_2 \times B_2 \subseteq H$;
+\item $(i_0, j_1) \notin H$ and $(i_1, j_0) \notin H$.
+\end{itemize}
+Hence $\{i^*, i_0, i_1\} \sqcup \{j^*, j_0, j_1\}$ induces $H_7$ in $H$, contradicting (a).
+
+\emph{(b) $\implies$ (a).} Suppose $\{i^*, i_0, i_1\} \sqcup \{j^*, j_0, j_1\}$ induces $H_7$ with $(i_0, j_1), (i_1, j_0) \notin H$. Extending the bicliques $\{i^*, i_0\} \times \{j^*, j_0\}$ and $\{i^*, i_1\} \times \{j^*, j_1\}$ to maximal bicliques $(A_1, B_1), (A_2, B_2) \in \calM(H)$, both belong to $\calQ(i^*, j^*)$. Since $(i_0, j_1) \notin H$ and $j_1 \in B_2$, we have $i_0 \in A_1 \setminus A_2$; symmetrically $i_1 \in A_2 \setminus A_1$. Thus $(A_1, B_1)$ and $(A_2, B_2)$ are incomparable in $\calQ(i^*, j^*)$, contradicting (b).
+
+Finally, if $\calQ(i^*, j^*)$ is a chain $A_1 \subsetneq A_2 \subsetneq \dots \subsetneq A_k$, then $1 \le |A_1| < |A_2| < \dots < |A_k| \le |N_H(j^*)| \le d$, so $k \le d$.
+\end{proof}
+
+\section{General Structural Lemmas for Induced-\texorpdfstring{$H_7$}{H7}-Free Blocks}
+
+Throughout this section, assume $H$ is induced-$H_7$-free with $\Delta(H) \le d$ ($d \ge 1$), and $(C_0, \Red) \in \bad(c)$ with $C_0 = (A_0, B_0)$.
+
+\begin{lemma}[Unconditional No-Red-Blocker]\label{lem:no-red}
+Assume $p, q \ge 2d + 2$. For every $\Blue$ arc $e = (u_0, v_0) \in C_0$, we have $\calN_{\Red}(e) = \varnothing$.
+\end{lemma}
+
+\begin{proof}
+Suppose for contradiction that $C_1 = (A_1, B_1) \in \calN_{\Red}(e)$, and let $c'$ be the post-swap coloring. For every vertex $u \in S \setminus (S_{A_0 \cup A_1} \cup \{u_0\})$, any $\Red$ arc of $c'$ incident to $u$ either was $\Red$ in $c$ (so its head lies in $T_{B_0}$ since $(C_0, \Red) \in \bad(c)$) or was $\Blue$ on $P_{u_0} \subseteq (S \setminus S_{A_0}) \times T_{B_0}$ (so its head again lies in $T_{B_0}$). Because $(C_1, \Red) \in \bad(c')$ and $u \notin S_{A_1}$, its head also lies in $T_{B_1}$, hence in $T_{B_0 \cap B_1}$. Since $|[p] \setminus (A_0 \cup A_1)| \ge p - 2d \ge 2$, there exists a cluster $i \in [p] \setminus (A_0 \cup A_1)$ not containing $u_0$; picking any $u \in S_i$ yields $B_0 \cap B_1 \neq \varnothing$. Symmetrically, from $q \ge 2d + 2$ we obtain $A_0 \cap A_1 \neq \varnothing$.
+
+Choose $i^* \in A_0 \cap A_1$ and $j^* \in B_0 \cap B_1$. Then $(i^*, j^*) \in H$ and $C_0, C_1 \in \calQ(i^*, j^*)$, so $C_0$ and $C_1$ are comparable by Theorem~\ref{thm:laminar}(b).
+\begin{itemize}
+\item \emph{Case 1: $A_0 \subsetneq A_1$ and $B_1 \subsetneq B_0$.} Since $v_0 \notin T_{B_0} \supsetneq T_{B_1}$ and $e = (u_0, v_0)$ turns $\Red$ while $(C_1, \Red) \in \bad(c')$, we must have $u_0 \in S_{A_1}$. Because $(C_1, \Red) \notin \bad(c)$ and $(C_1, \Red) \in \bad(c')$, some $\Red$ arc $r = (u, v)$ of $c$ crossing $C_1$ ($u \notin S_{A_1}$, $v \notin T_{B_1}$) must lie on $P(e)$. Since $u \notin S_{A_1} \supsetneq S_{A_0}$, we have $r \notin P_{v_0} \subseteq S_{A_0} \times (T \setminus T_{B_0})$, so $r \in P_{u_0}$. Thus $P_{u_0}$ starts at $u_0 \in S_{A_1}$ and visits $u \notin S_{A_1}$. Let $b = (u_{\mathrm{out}}, v')$ be the first $\Blue$ arc along $P_{u_0}$ (walking from $u_0$) with $u_{\mathrm{out}} \notin S_{A_1}$. Since $b$ turns $\Red$ in $c'$ and $u_{\mathrm{out}} \notin S_{A_1}$, $(C_1, \Red) \in \bad(c')$ forces $v' \in T_{B_1}$. However, the $\Red$ arc immediately preceding $b$ on $P_{u_0}$ is $(u_{\mathrm{in}}, v')$ with $u_{\mathrm{in}} \in S_{A_1}$ (by minimality of $b$) and $v' \in T_{B_1}$, contradicting $A_1 \times B_1 \subseteq H$.
+\item \emph{Case 2: $A_1 \subsetneq A_0$ and $B_0 \subsetneq B_1$.} By exact left--right duality, $u_0 \notin S_{A_0} \supsetneq S_{A_1}$ forces $v_0 \in T_{B_1}$, any $\Red$ arc of $c$ crossing $C_1$ lies on $P_{v_0}$, and the first $\Blue$ arc $(u', v_{\mathrm{out}})$ along $P_{v_0}$ leaving $T_{B_1}$ turns $\Red$, forcing $u' \in S_{A_1}$ and a forbidden preceding $\Red$ arc in $S_{A_1} \times T_{B_1}$.
+\end{itemize}
+In both cases we obtain a contradiction, so $\calN_{\Red}(e) = \varnothing$.
+\end{proof}
+
+\begin{lemma}[Same-Swap Co-Blocker Comparability]\label{lem:coblocker}
+Assume $p, q \ge 2d + 2$. For any $\Blue$ arc $e = (u_0, v_0) \in C_0$ and any two cuts $C_1 = (A_1, B_1)$ and $C'_1 = (A'_1, B'_1)$ in $\calN_{\Blue}(e)$, we have $A_1 \cap A'_1 \neq \varnothing$ and $B_1 \cap B'_1 \neq \varnothing$. Consequently, $\calN_{\Blue}(e)$ is totally ordered by inclusion on $A$.
+\end{lemma}
+
+\begin{proof}
+Suppose $A_1 \cap A'_1 = \varnothing$. Consider any vertex $v \in T \setminus T_{B_1 \cup B'_1}$. Every $\Blue$ arc $b = (u, v)$ at $v$ must belong to $P(e)$: otherwise $b$ stays $\Blue$ after swapping $P(e)$, forcing $u \in S_{A_1} \cap S_{A'_1} = \varnothing$. Similarly, no $\Red$ arc $r = (u', v)$ on $P(e)$ can be incident to $v$: otherwise $r$ turns $\Blue$ after swapping $P(e)$, again forcing $u' \in S_{A_1} \cap S_{A'_1} = \varnothing$. Therefore, a vertex $v \in T \setminus T_{B_1 \cup B'_1}$ can appear on $\{v_0\} \cup V(P_{v_0})$ only as its unique terminal vertex (or $v_0$ itself if $P_{v_0} = \varnothing$). Hence $\{v_0\} \cup V(P_{v_0})$ meets at most $1$ cluster of $[q] \setminus (B_1 \cup B'_1)$. Since $q \ge 2d + 2$, $|[q] \setminus (B_1 \cup B'_1)| \ge 2$, leaving a cluster $j \in [q] \setminus (B_1 \cup B'_1)$ completely disjoint from $P(e)$, whose $\Blue$ arcs remain $\Blue$ under $P(e)$ and force $A_1 \cap A'_1 \neq \varnothing$, contradiction.
+
+Symmetrically, $p \ge 2d + 2$ yields $B_1 \cap B'_1 \neq \varnothing$. Picking $i^* \in A_1 \cap A'_1$ and $j^* \in B_1 \cap B'_1$ puts $C_1, C'_1 \in \calQ(i^*, j^*)$, so they are comparable by Theorem~\ref{thm:laminar}(b).
+\end{proof}
+
+\begin{lemma}[Both-Sides Overlap for Opposite Swaps]\label{lem:both-sides}
+Assume $p, q \ge 3d + 3$. Let $e_1 = (u_1, v_1)$ and $e_2 = (u_2, v_2)$ be two distinct $\Blue$ arcs in $C_0$, and let $C_1 = (A_1, B_1) \in \calN_{\Blue}(e_1)$ and $C_2 = (A_2, B_2) \in \calN_{\Blue}(e_2)$. Then $C_1 \neq C_2$, $A_1 \cap A_2 \neq \varnothing$, and $B_1 \cap B_2 \neq \varnothing$. In particular, $C_1$ and $C_2$ are comparable.
+\end{lemma}
+
+\begin{proof}
+We already noted $C_1 \neq C_2$ from Lemma~\ref{lem:disjoint}. Suppose for contradiction that $B_1 \cap B_2 = \varnothing$. We claim that $\{u_1\} \cup V(P_{u_1})$ intersects at most $1$ cluster of $[p] \setminus (A_0 \cup A_1 \cup A_2)$.
+
+Indeed, walk along $P_{u_1}$ starting from $u_1$, and suppose $P_{u_1}$ reaches a vertex $u \in S \setminus S_{A_1}$. If $u$ is not the terminal vertex of $P_{u_1}$, the next arc of $P_{u_1}$ is a $\Red$ arc $r = (u, v')$. Because $r$ turns $\Blue$ under $P(e_1)$, $u \notin S_{A_1}$, and $C_1 \in \calN_{\Blue}(e_1)$, we must have $v' \in T_{B_1}$. If $v'$ is not the terminal vertex of $P_{u_1}$, the next arc of $P_{u_1}$ is a $\Blue$ arc $b = (u_{\mathrm{next}}, v')$. By Lemma~\ref{lem:disjoint}, $b \notin P(e_2)$, so $b$ stays $\Blue$ under swapping $P(e_2)$. Since $v' \in T_{B_1}$ and $B_1 \cap B_2 = \varnothing$, we have $v' \notin T_{B_2}$, so $C_2 \in \calN_{\Blue}(e_2)$ forces $u_{\mathrm{next}} \in S_{A_2}$. Crucially, because $b = (u_{\mathrm{next}}, v') \in A(D)$ and $v' \in T_{B_1}$, we cannot have $u_{\mathrm{next}} \in S_{A_1}$ (as $A_1 \times B_1 \subseteq H$). Hence $u_{\mathrm{next}} \in S_{A_2 \setminus A_1} \subseteq S \setminus S_{A_1}$. By induction, the entire remainder of $P_{u_1}$ after $u$ stays trapped in $S_{A_2 \setminus A_1} \times T_{B_1}$ and never visits $S \setminus S_{A_0 \cup A_1 \cup A_2}$ again. Thus $\{u_1\} \cup V(P_{u_1})$ meets at most $1$ cluster of $[p] \setminus (A_0 \cup A_1 \cup A_2)$ (either the cluster of $u_1$ if $u_1 \notin S_{A_1}$, or the cluster of the first vertex of $P_{u_1}$ outside $S_{A_1}$).
+
+Symmetrically, $\{u_2\} \cup V(P_{u_2})$ meets at most $1$ cluster of $[p] \setminus (A_0 \cup A_1 \cup A_2)$. Since $|A_0 \cup A_1 \cup A_2| \le 3d$ and $p \ge 3d + 3$, there exists a cluster $i \in [p] \setminus (A_0 \cup A_1 \cup A_2)$ completely disjoint from $\{u_1, u_2\} \cup V(P_{u_1}) \cup V(P_{u_2})$. Pick any $u \in S_i$ and any $\Blue$ arc $b = (u, v)$ at $u$. Then $b \notin P(e_1) \cup P(e_2)$, so $b$ stays $\Blue$ under both swaps, forcing $v \in T_{B_1 \cap B_2}$, contradicting $B_1 \cap B_2 = \varnothing$.
+
+By exact left--right duality, $q \ge 3d + 3$ yields $A_1 \cap A_2 \neq \varnothing$. Picking $i^* \in A_1 \cap A_2$ and $j^* \in B_1 \cap B_2$ puts $C_1, C_2 \in \calQ(i^*, j^*)$, so $C_1$ and $C_2$ are comparable by Theorem~\ref{thm:laminar}(b).
+\end{proof}
+
+\begin{theorem}[Laminar-Chain Triple Intersection]\label{thm:triple}
+Assume $d \ge 3$, $H$ is induced-$H_7$-free with $\Delta(H) \le d$, and $p, q \ge 3d + 3$. Let $(C_0, \Red) \in \bad(c)$, and suppose that every $\Blue$ arc $e \in C_0$ satisfies $\calN_{\Blue}(e) \neq \varnothing$. Then for any two distinct $\Blue$ arcs $e_1, e_2 \in C_0$ and any $C_1 = (A_1, B_1) \in \calN_{\Blue}(e_1)$ and $C_2 = (A_2, B_2) \in \calN_{\Blue}(e_2)$, we have
+\[
+A_0 \cap A_1 \cap A_2 \;\neq\; \varnothing \qquad\text{and}\qquad B_0 \cap B_1 \cap B_2 \;\neq\; \varnothing.
+\]
+Consequently, $C_0, C_1, C_2$ belong to a common inclusion chain $\calQ(i^*, j^*)$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:both-sides}, $C_1 \neq C_2$ and $C_1, C_2$ are comparable. Without loss of generality assume $A_1 \subsetneq A_2$ and $B_2 \subsetneq B_1$; in particular $|A_2| \ge 2$ and $|B_2| \le |B_1| - 1 \le d - 1$.
+
+We prove $B_0 \cap B_1 \cap B_2 = B_0 \cap B_2 \neq \varnothing$. Suppose for contradiction that $B_0 \cap B_2 = \varnothing$. Set $U = A_0 \cup A_2$ (note $A_0 \cup A_1 \cup A_2 = U$ and $|U| \le 2d$). We bound the number of clusters of $[p] \setminus U$ met by $\{u_1, u_2\} \cup V(P_{u_1}) \cup V(P_{u_2})$:
+\begin{itemize}
+\item On $P_{u_2}$, no $\Red$ arc $r = (u, v')$ can leave any vertex $u \in S \setminus S_{A_2}$: $r \in P_{u_2} \subseteq E_R(C_0)$ implies $v' \in T_{B_0}$, while $r$ turning $\Blue$ under $P(e_2)$ with $C_2 \in \calN_{\Blue}(e_2)$ forces $v' \in T_{B_2}$, contradicting $B_0 \cap B_2 = \varnothing$. Hence $\{u_2\} \cup V(P_{u_2})$ meets at most $1$ cluster of $[p] \setminus U$ (either $u_2$ itself if $P_{u_2} = \varnothing$, or the terminal vertex of $P_{u_2}$).
+\item On $P_{u_1}$, as soon as $P_{u_1}$ visits a vertex $u \in S \setminus S_{A_1}$ (which includes all of $S \setminus S_U$), any next $\Red$ arc $(u, v')$ has $v' \in T_{B_0 \cap B_1}$ (turning $\Blue$ under $P(e_1)$). Since $B_0 \cap B_2 = \varnothing$, we have $v' \notin T_{B_2}$, so the subsequent $\Blue$ arc $(u_{\mathrm{next}}, v') \in P_{u_1}$ (which avoids $P(e_2)$ by Lemma~\ref{lem:disjoint}) forces $u_{\mathrm{next}} \in S_{A_2}$. Since $v' \in T_{B_1}$ and $A_1 \times B_1 \subseteq H$, we have $u_{\mathrm{next}} \in S_{A_2 \setminus A_1} \subseteq S \setminus S_{A_1}$. By induction, the remainder of $P_{u_1}$ stays trapped in $S_{A_2 \setminus A_1} \times T_{B_0 \cap B_1}$ and never visits $S \setminus S_U$ again. Hence $\{u_1\} \cup V(P_{u_1})$ meets at most $1$ cluster of $[p] \setminus U$.
+\end{itemize}
+Therefore, at least $p - |U| - 2 \ge p - 2d - 2$ clusters $i \in [p] \setminus U$ are completely disjoint from $\{u_1, u_2\} \cup V(P_{u_1}) \cup V(P_{u_2})$. For each such cluster $i$, pick $u_i \in S_i$ and a $\Blue$ arc $b_i = (u_i, v_i)$ incident to $u_i$. Since $b_i \notin P(e_1) \cup P(e_2)$, $b_i$ stays $\Blue$ under both swaps, forcing $v_i \in T_{B_1 \cap B_2} = T_{B_2}$. Because $B_0 \cap B_2 = \varnothing$, we have $v_i \notin T_{B_0}$, and since $i \notin U \supseteq A_0$, every $b_i$ is a $\Blue$ arc in $C_0$.
+
+Since $p\ge 3d+3$, the untouched base arcs above number at least $p-2d-2\ge d+1$. For each of these arcs choose a Blue-blocker, possible by the hypothesis. By Lemma~\ref{lem:both-sides}, blockers for distinct base arcs are distinct and pairwise comparable by inclusion on the left side. Thus these $d+1$ blockers form a strictly increasing chain of nonempty left shores of size at most $d$, which is impossible. Notice that this global comparability already bounds the total number of blocked base arcs by $d$; no pigeonhole argument on target clusters is required. This proves $B_0\cap B_1\cap B_2\ne\varnothing$ at the same threshold as the opposite-swap overlap lemma.
+
+By exact left--right duality (swapping the roles of $S, A, p$ and $T, B, q$), we also obtain $A_0 \cap A_1 \cap A_2 \neq \varnothing$. Picking $i^* \in A_0 \cap A_1 \cap A_2$ and $j^* \in B_0 \cap B_1 \cap B_2$ places $C_0, C_1, C_2 \in \calQ(i^*, j^*)$.
+\end{proof}
+
+\section{Same-Side Elimination and the Symmetric Unimodal Potential}
+
+We next rule out two opposite-swap blockers lying on the same side of $C_0$ in the chain $\calQ(i^*, j^*)$.
+
+\begin{lemma}[Same-Side Blocker Impossibility]\label{lem:same-side}
+Let $(C_0, \Red) \in \bad(c)$, let $e_1 = (u_1, v_1)$ and $e_2 = (u_2, v_2)$ be distinct $\Blue$ arcs in $C_0$, and let $C_1 = (A_1, B_1) \in \calN_{\Blue}(e_1)$ and $C_2 = (A_2, B_2) \in \calN_{\Blue}(e_2)$ be comparable with $C_0$ and with each other. Then it is impossible that both $C_1 > C_0$ and $C_2 > C_0$, and symmetrically impossible that both $C_1 < C_0$ and $C_2 < C_0$.
+\end{lemma}
+
+\begin{proof}
+Suppose $C_1 > C_0$ and $C_2 > C_0$. Since $C_1 \neq C_2$ (Lemma~\ref{lem:disjoint}) and $C_1, C_2$ are comparable, assume without loss of generality that $C_0 < C_1 < C_2$, i.e., $A_0 \subsetneq A_1 \subsetneq A_2$ and $B_2 \subsetneq B_1 \subsetneq B_0$.
+
+Because $e_2 = (u_2, v_2) \in C_0$, we have $v_2 \notin T_{B_0} \supsetneq T_{B_1}$. Since $e_2$ stays $\Blue$ under $P(e_1)$ and $C_1 \in \calN_{\Blue}(e_1)$, we must have $u_2 \in S_{A_1} \subsetneq S_{A_2}$. Now $(C_2, \Blue) \notin \bad(c)$ and $(C_2, \Blue) \in \bad(c')$ (where $c'$ is the result of swapping $P(e_2)$), so some $\Blue$ arc $b = (u, v)$ of $c$ crossing $C_2$ ($u \notin S_{A_2}$, $v \notin T_{B_2}$) must belong to $P(e_2)$. Since $u_2 \in S_{A_2}$, we have $b \neq e_2$; since $P_{v_2} \subseteq S_{A_0} \times (T \setminus T_{B_0})$ and $A_0 \subsetneq A_2$, we have $b \notin P_{v_2}$. Therefore $b \in P_{u_2}$.
+
+Thus $P_{u_2}$ starts at $u_2 \in S_{A_1}$ and reaches $u \notin S_{A_2} \supsetneq S_{A_1}$. Let $b^* = (u_{\mathrm{out}}, v')$ be the first $\Blue$ arc along $P_{u_2}$ (walking from $u_2$) whose tail satisfies $u_{\mathrm{out}} \notin S_{A_1}$. By Lemma~\ref{lem:disjoint}, $b^* \notin P(e_1)$, so $b^*$ stays $\Blue$ under $P(e_1)$; since $u_{\mathrm{out}} \notin S_{A_1}$ and $C_1 \in \calN_{\Blue}(e_1)$, we must have $v' \in T_{B_1}$. However, the $\Red$ arc immediately preceding $b^*$ on $P_{u_2}$ is $(u_{\mathrm{in}}, v')$ with $u_{\mathrm{in}} \in S_{A_1}$ (by minimality of $b^*$) and $v' \in T_{B_1}$, contradicting $A_1 \times B_1 \subseteq H$.
+
+The dual case $C_1 < C_0$ and $C_2 < C_0$ is identical under left--right reversal.
+\end{proof}
+
+\subsection{A Global Four-Rank Potential}
+Every chain $C_1<\cdots<C_k$ of nonempty maximal bicliques shares every edge of $A(C_1)\times B(C_k)$, which is nonempty. Hence the $5$-chain-free assumption implies that the whole maximal-biclique inclusion poset has height at most four. Define $\ell(C)$ as the maximal length of an inclusion chain ending at $C$. It satisfies $1\le\ell(C)\le4$ and $\ell(C)<\ell(C')$ whenever $C<C'$ (extend a longest chain by $C'$). Define $\phi_4(a)=\min(a,5-a)$ for $1\le a\le4$ and
+\[
+\Psi_{\phi_4}(c)=\Bigl(|\bad(c)|,\sum_{(C,\gamma)\in\bad(c)}\phi_4(\ell(C))\Bigr).
+\]
+For every $1\le a_1<a_0<a_2\le4$, at least one of $\phi_4(a_1)$ or $\phi_4(a_2)$ is strictly smaller than $\phi_4(a_0)$; indeed the sequence is $(1,2,2,1)$. For the only possible strict four-tuple $(x_1,x_2,x_3,x_4)=(1,2,3,4)$, both $\phi_4(x_1)<\phi_4(x_2)$ and $\phi_4(x_4)<\phi_4(x_3)$ hold. These properties depend on poset height, not the deletion-degree bound or shore cardinalities.
+\subsection{Proof of Theorem~\ref{thm:main}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Initialize $c$ via K\"onig's line coloring theorem on the split multigraph $\widetilde{G}$ so that every trivial dicut contains all $\tau$ colors. Note that for $d = 3, 4, 5$, the threshold $3d + 3$ equals $12, 15, 18$ respectively (and $12 \ge 8 = 2\cdot 3 + 2$, $15 \ge 10$, $18 \ge 12$).
+
+While $\bad(c) \neq \varnothing$, select any $(C_0, \Red) \in \bad(c)$ and any color $\Blue$ having at least two arcs in $C_0$. We show that some $\Blue$ arc $e \in C_0$ produces a canonical swap $P(e)$ that strictly decreases $\Psi_{\phi_4}(c)$.
+
+Suppose for contradiction that no $\Blue$ arc $e \in C_0$ strictly decreases $\Psi_{\phi_4}(c)$. By Lemma~\ref{lem:no-red}, $\calN_{\Red}(e) = \varnothing$ for every $\Blue$ arc $e \in C_0$. Thus every $\Blue$ arc $e \in C_0$ has $\calN_{\Blue}(e) \neq \varnothing$. Pick two distinct $\Blue$ arcs $e_1, e_2 \in C_0$. By Theorem~\ref{thm:triple} and Lemma~\ref{lem:same-side}, every cut in $\calN_{\Blue}(e_1)$ lies strictly on one side of $C_0$ and every cut in $\calN_{\Blue}(e_2)$ lies strictly on the opposite side of $C_0$. Without loss of generality,
+\[
+C < C_0 \quad (\forall C \in \calN_{\Blue}(e_1)), \qquad C > C_0 \quad (\forall C \in \calN_{\Blue}(e_2)).
+\]
+By Lemma~\ref{lem:coblocker}, $\calN_{\Blue}(e_1)$ is a chain $C_1^{(1)} < \dots < C_1^{(r)}$ ($r \ge 1$) and $\calN_{\Blue}(e_2)$ is a chain $C_2^{(1)} < \dots < C_2^{(s)}$ ($s \ge 1$). Choosing $i^* \in A(C_1^{(1)})$ and $j^* \in B(C_2^{(s)})$, every cut in $\mathcal{C} := \calN_{\Blue}(e_1) \cup \{C_0\} \cup \calN_{\Blue}(e_2)$ contains $i^*$ in its left shore and $j^*$ in its right shore, so $\mathcal{C} \subseteq \calQ(i^*, j^*)$ is a strictly increasing chain of length $r + 1 + s \le4$.
+
+\begin{itemize}
+\item If $r = s = 1$, let $a_1 = \ell(C_1^{(1)})$, $a_0 = \ell(C_0)$, and $a_2 = \ell(C_2^{(1)})$, so $1 \le a_1 < a_0 < a_2 \le4$. By the three-rank inequality, either $\phi_4(a_1) < \phi_4(a_0)$ (so $P(e_1)$ strictly decreases $\Psi_{\phi_4}(c)$) or $\phi_4(a_2) < \phi_4(a_0)$ (so $P(e_2)$ strictly decreases $\Psi_{\phi_4}(c)$), a contradiction.
+\item Otherwise $r + 1 + s \ge 4$. The global height is at most $4$, forcing $r + 1 + s = 4$, so $(r, s) \in \{(2, 1), (1, 2)\}$. Let $1 \le x_1 < x_2 < x_3 < x_4 \le4$ be the increasing longest-chain ranks of $\mathcal{C}$.
+  \begin{itemize}
+  \item If $(r, s) = (2, 1)$, then $\ell(C_0) = x_3$ and $\calN_{\Blue}(e_2) = \{C_2^{(1)}\}$ has rank $x_4$. By the four-rank inequality, $\phi_4(x_4) < \phi_4(x_3)$, so swapping $P(e_2)$ either decreases $|\bad|$ or keeps it unchanged and strictly decreases the second coordinate of $\Psi_{\phi_4}(c)$, a contradiction.
+  \item If $(r, s) = (1, 2)$, then $\ell(C_0) = x_2$ and $\calN_{\Blue}(e_1) = \{C_1^{(1)}\}$ has rank $x_1$. By the four-rank inequality, $\phi_4(x_1) < \phi_4(x_2)$, so swapping $P(e_1)$ strictly decreases $\Psi_{\phi_4}(c)$, a contradiction.
+  \end{itemize}
+\end{itemize}
+
+Hence every iteration strictly decreases $\Psi_{\phi_4}(c)\in\Z_{\ge0}^2$. To obtain a uniform polynomial algorithm even when $d$ varies, we explicitly enumerate the maximal bicliques without exponential subset enumeration. For each nonempty $B_0\subseteq[q]$ of size at most four, compute $A_0=\bigcap_{j\in B_0}N_H(j)$ and, if nonempty, close $B_0$ to $B'=\bigcap_{i\in A_0}N_H(i)$. This yields a maximal biclique. Conversely, every maximal biclique $(A,B)$ occurs: start with any $j\in B$ and its neighborhood, then intersect another neighborhood from $B$ whenever the current intersection strictly contains $A$. Every nonempty intermediate intersection is itself a closed left shore with a nonempty right shore, so the strictly descending chain has length at most four. Thus at most four selected neighborhoods suffice. This enumerates all bicliques in polynomial time using $O(q^4)$ candidate sets and ordinary set operations. Moreover, each edge of $H$ belongs to at most four maximal bicliques, so $|\calM(H)|\le4|E(H)|$. Dynamic programming over inclusions computes $\ell(C)$ in polynomial time. Both coordinates of the potential are bounded by $2\tau|\calM(H)|$, hence at most $O(\tau^2|E(H)|^2+1)$ swaps are needed. Every path search and verification is polynomial in the expanded multigraph size; this gives a polynomial running time in $|S|+|T|+\sum_a w(a)$, uniformly in $d$. The final color classes are copy-disjoint dijoins; discarding duplicate copies within each color gives original-arc dijoins whose total uses respect $w$.
+\end{proof}
+
+\section{Independent Algorithmic Verification}
+The accompanying standard-library Python script verifies the four-rank potential and checks the algorithm at the boundary $p=q=3d+3$ for degrees $3,4,5,6,7$, including both singleton and nontrivial clusters, ordinary and adversarial forced-bad instances. Its fixtures include actual degree-$d$ complete bicliques and common-edge chains of length four when $d\ge4$. The auxiliary verification independently checks all deleted-rectangle and star shores in all degree regimes (1575714 shores, 459 packings, 1377 color classes, 308 repairs, 630 candidate-swap checks), plus polynomial biclique enumeration and rank invariants, and exhaustively compares the classical domino/chain equivalence over all 65536 labelled $4\times4$ matrices. These are complementary computations, not substitutes for the analytic proof.
+\begin{thebibliography}{9}
+
+\bibitem{Woodall1976}
+D.~R.~Woodall,
+\emph{Menger and K\"onig systems},
+in: Theory and Applications of Graphs (Proc. Internat. Conf., Western Michigan Univ., Kalamazoo, Mich., 1976), Lecture Notes in Math.\ 642, Springer, 1978, pp.~620--635.
+
+\bibitem{EdmondsGiles1977}
+J.~Edmonds and R.~Giles,
+\emph{A min-max relation for submodular functions on graphs},
+Ann.\ Discrete Math.\ 1 (1977), 185--204.
+
+\bibitem{Schrijver1980}
+A.~Schrijver,
+\emph{A counterexample to a conjecture of Edmonds and Giles},
+Discrete Math.\ 32 (1980), 213--214.
+
+\bibitem{Chudnovsky2024}
+M.~Chudnovsky, K.~Edwards, R.~Kim, A.~Scott, and P.~Seymour,
+\emph{Disjoint dijoins},
+J.\ Combin.\ Theory Ser.\ B 120 (2016), 18--35.
+
+\bibitem{Abdi2024}
+A.~Abdi, G.~Cornu\'ejols, and M.~Zlatin,
+\emph{On packing dijoins in digraphs and weighted digraphs},
+SIAM J.\ Discrete Math.\ (2024).
+
+\bibitem{Amilhastre1998}
+J. Amilhastre, M. Vilarem, P. Janssen, \emph{Complexity of minimum biclique cover and minimum biclique decomposition for bipartite domino-free graphs}, Discrete Appl. Math. 86 (1998), 125--144, Theorem 3.1.
+\bibitem{Otsuki2015}
+H. Otsuki and T. Hirata, \emph{The biclique cover problem and the modified Galois lattice}, IEICE Trans. Inf. Syst. E98-D (2015), Property 2, \href{https://www.jstage.jst.go.jp/article/transinf/E98.D/3/E98.D_2014FCP0019/_pdf}{full text}.
+\end{thebibliography}
+
+\end{document}

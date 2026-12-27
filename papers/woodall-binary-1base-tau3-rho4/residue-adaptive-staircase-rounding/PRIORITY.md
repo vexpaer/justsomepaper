@@ -1,0 +1,2 @@
+# Scope and priority
+R425/R426 residue-adaptive staircase improvements use the prior R403 Gale-backbone rounding lemma and weighted direct bipartite cluster model. Earlier R418–R424 not individually asserted first; strongest proven threshold and parity/modular split refinements audited. Related weighted chordal theorem arXiv:2501.10918 and Abdi et al. SIDMA DOI 10.1137/22M1506511 do not supply the same arbitrary deletion-density result in targeted review. No exhaustive priority, general Woodall solution or Lean claim. Single split polynomial, explicit output sensitive.

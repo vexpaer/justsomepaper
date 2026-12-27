@@ -1,0 +1,22 @@
+s= 5 q= 26 D= 16 first-index candidates= 2 PASS
+s= 6 q= 37 D= 23 first-index candidates= 2 PASS
+s= 7 q= 50 D= 32 first-index candidates= 3 PASS
+s= 8 q= 65 D= 42 first-index candidates= 2 PASS
+s= 9 q= 82 D= 53 first-index candidates= 3 PASS
+s=10 q=101 D= 65 first-index candidates= 2 PASS
+s=11 q=122 D= 78 first-index candidates= 3 PASS
+s=12 q=145 D= 93 first-index candidates= 3 PASS
+s=13 q=170 D=109 first-index candidates= 2 PASS
+s=14 q=197 D=127 first-index candidates= 1 PASS
+s=15 q=225 D=146 first-index candidates=15 PASS
+s=16 q=256 D=166 first-index candidates=15 PASS
+s=17 q=289 D=188 first-index candidates=16 PASS
+s=18 q=324 D=210 first-index candidates=16 PASS
+s=19 q=361 D=234 first-index candidates=18 PASS
+s=20 q=399 D=260 first-index candidates=27 PASS
+s=21 q=440 D=287 first-index candidates=28 PASS
+s=22 q=483 D=314 first-index candidates=29 PASS
+s=23 q=528 D=343 first-index candidates=30 PASS
+s=24 q=574 D=374 first-index candidates=39 PASS
+ALL 20 CERTIFICATES PASS; 1466 first-index checks
+

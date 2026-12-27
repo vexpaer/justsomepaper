@@ -1,0 +1,3 @@
+# Priority and scope
+
+Gagatsos [arXiv:2611.30969](https://arxiv.org/abs/2611.30969), Proposition 1 gives qualitative concavity/pure-to-mixed transfer and Proposition 2 the weak absolute norm estimate; the Wigner-positive sector is prior. Minkowski and Gaussian total variation are classical. New contribution: sharp pairwise quantitative L1 remainder and explicit coherent-mixture error-function/purity gap, not qualitative concavity or the arbitrary-pure-state conjecture. Targeted search located no matching stated remainder in this F19 setting; no global priority claim. Exact 2,000 discrete tests and 101 sharp equality checks, plus 28 independently rerun coherent quadrature diagnostics (not proof). No Lean or external submission.

@@ -1,0 +1,32 @@
+Independent finite high-shift controls m=1..8: 216 checks, 5235082 states, 38549243 edges, all PASS.
+  m=1: 0 -1
+  m=2: 1 0 1 0
+  m=3: 2 1 0 1 0 -1
+  m=4: 3 2 1 0 1 0 1 0
+  m=5: 4 3 2 1 0 1 0 1 0 -1
+  m=6: 5 4 3 2 1 0 1 0 1 0 1 0
+  m=7: 6 5 4 3 2 1 0 1 0 1 0 1 0 -1
+  m=8: 7 6 5 4 3 2 1 0 1 0 1 0 1 0 1 0
+Finite duality not automatic: m=3 rOdd=0 a=6 f=0 -g=-2
+Finite duality not automatic: m=4 rOdd=0 a=8 f=-1 -g=-3
+Finite duality not automatic: m=4 rOdd=0 a=9 f=-1 -g=-3
+Finite duality not automatic: m=5 rOdd=0 a=11 f=-2 -g=-4
+Finite duality not automatic: m=5 rOdd=0 a=12 f=-2 -g=-4
+Finite duality not automatic: m=5 rOdd=1 a=10 f=-1 -g=-3
+Finite duality not automatic: m=5 rOdd=1 a=11 f=-1 -g=-3
+Finite duality not automatic: m=6 rOdd=0 a=14 f=-3 -g=-5
+Finite duality not automatic: m=6 rOdd=0 a=15 f=-3 -g=-5
+Finite duality not automatic: m=6 rOdd=1 a=13 f=-2 -g=-4
+Finite duality not automatic: m=6 rOdd=1 a=14 f=-2 -g=-4
+Finite duality not automatic: m=6 rOdd=2 a=12 f=-1 -g=-3
+Finite duality not automatic: m=6 rOdd=2 a=13 f=-1 -g=-3
+Finite duality not automatic: m=7 rOdd=0 a=17 f=-4 -g=-6
+Finite duality not automatic: m=7 rOdd=0 a=18 f=-4 -g=-6
+Finite duality not automatic: m=7 rOdd=1 a=16 f=-3 -g=-5
+Finite duality not automatic: m=7 rOdd=1 a=17 f=-3 -g=-5
+Finite duality not automatic: m=7 rOdd=2 a=15 f=-2 -g=-4
+Finite duality not automatic: m=7 rOdd=2 a=16 f=-2 -g=-4
+Finite duality not automatic: m=7 rOdd=3 a=14 f=-1 -g=-3
+Finite duality not automatic: m=7 rOdd=3 a=15 f=-1 -g=-3
+Proven physical threshold controls m<=7 (+ two small cases families a<=20): 208 checks, 5198738 states, 32034065 edges, all PASS.
+Preserved status controls: 5/5 PASS. Original even-sum a=1 conjecture remains OPEN.

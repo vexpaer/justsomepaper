@@ -1,0 +1,313 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{microtype}
+\emergencystretch=2em
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Half-Integral Integrality Gaps and NP-Completeness for Prescribed Base-Partition Realizability in Sink-Regular Bipartite Digraphs},
+  pdfauthor={Ximing Wang}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\dc}{dc}
+\DeclareMathOperator{\disc}{disc}
+
+\title{\textbf{Half-Integral Integrality Gaps and NP-Completeness for Prescribed Base-Partition Realizability in Sink-Regular Bipartite Digraphs}}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 24, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Abdi, Cornu\'ejols, and Zlatin (2023) reduced Woodall's Conjecture (1976) on packing dijoins to sink-regular $(\tau,\tau+1)$-bipartite digraphs $D=(V,A)$ with $\tau(D,\mathbf{1})=\tau \ge 3$, and posed Question~8.2: given a partition of the source set $S$ into $\tau$ disjoint bases $Q_1,\dots,Q_\tau$ of the rounded $1$-factor matroid $M_0(D,\mathbf{1})$, when do there exist pairwise disjoint rounded $1$-factors realizing a triple $(Q_i,Q_j,Q_k)$ (Part~(1)) or all $\tau$ bases $(Q_1,\dots,Q_\tau)$ (Part~(2))?
+
+In a companion work, cut-excess and directed-metric necessary conditions were established together with all-$\tau \ge 3$ obstructions violating the directed-metric (linear-programming) relaxation. Here we settle both remaining structural questions---whether the linear-programming relaxation is sufficient, and whether realizability admits a polynomial-time characterization---in the negative for every fixed $\tau \ge 3$:
+\begin{enumerate}
+  \item \textbf{All-$\tau \ge 3$ Half-Integral $M_1$-Integrality Gap (Theorem~\ref{thm:integrality-gap}).} For every integer $\tau \ge 3$, we construct an explicit simple, weakly connected, sink-regular $(\tau,\tau+1)$-bipartite digraph $G_\tau$ on $14(2\tau+1)$ vertices and $14\tau(\tau+1)$ arcs ($98$ vertices and $168$ arcs at $\tau=3$) that admits an explicit $\tau$-dijoin packing (so $\tau(G_\tau,\mathbf{1})=\tau$ and Woodall's Conjecture holds on $G_\tau$) together with a partition $S = Q_0 \sqcup \dots \sqcup Q_{\tau-1}$ into $\tau$ disjoint bases of the stronger dijoin-basis matroid $M_1(G_\tau,\mathbf{1})$ such that:
+  \begin{itemize}
+    \item $(G_\tau; Q_0,\dots,Q_{\tau-1})$ admits a \emph{half-integral} realization $x^{(0)},\dots,x^{(\tau-1)} \in \{0,\tfrac{1}{2},1\}^A$ summing to $\mathbf{1}_A$, so every single-cut and directed-metric inequality $\sum_{i \in I} \mathrm{opt}_\ell(Q_i) \le \sum_{a \in A} \ell(a)$ holds for all $\ell \ge 0$ and all $I \subseteq \{0,\dots,\tau-1\}$;
+    \item yet \emph{no} integral pair $(J_0,J_1)$ of disjoint rounded $1$-factors realizing $(Q_0,Q_1)$ exists.
+  \end{itemize}
+  \item \textbf{NP-Completeness for Every Fixed $\tau \ge 3$ (Theorem~\ref{thm:np-complete}).} Using a universal block-substitution gadget together with a closed-form ring-insertion induction (Lemma~\ref{lem:block-extension}), we reduce the simple directed cycle problem through two prescribed vertices (Fortune, Hopcroft, and Wyllie, 1980), via a capacity-one vertex-splitting transformation, to Question~8.2. For every fixed $\tau \ge 3$, deciding realizability of a prescribed pair $(Q_0,Q_1)$, a prescribed triple $(Q_0,Q_1,Q_2)$ (Part~(1), and the existential form at $\tau=3$), or the full $\tau$-tuple $(Q_0,\dots,Q_{\tau-1})$ (Part~(2)) is NP-complete, even when restricted to simple, weakly connected, sink-regular $(\tau,\tau+1)$-bipartite digraphs admitting a $\tau$-dijoin packing.
+\end{enumerate}
+\noindent\textbf{Formalization status:} Unformalized. The $46$ base-case block extensions and the finite cases of the connectivity proof are verified by exact integer searches. The ring insertion is proved inductively; a separate general connectivity argument handles every $\tau\ge7$. Supplementary zero-float Python and JavaScript verifiers reproduce the constructions and the base cases. No Lean formalization is claimed.
+\end{abstract}
+
+\section{Introduction}
+
+Let $D=(V,A)$ be a weakly connected digraph. A \emph{dicut} is a nonempty arc set $\delta^+(U)$ with $\delta^-(U)=\emptyset$ for $\emptyset \neq U \subsetneq V$, and a \emph{dijoin} is an arc set $J \subseteq A$ intersecting every dicut (equivalently, $D + J^{-1}$ is strongly connected, where $J^{-1}$ reverses the arcs of $J$). Woodall's Conjecture~\cite{woodall1976} posits that the maximum number of pairwise disjoint dijoins in $D$ equals the minimum dicut size $\tau(D,\mathbf{1})$.
+
+Abdi, Cornu\'ejols, and Zlatin~\cite{acz2023} reduced Woodall's Conjecture to \emph{sink-regular $(\tau,\tau+1)$-bipartite digraphs} $D=(S \sqcup T, A)$ (all arcs oriented from $S$ to $T$, every $s \in S$ having out-degree $\tau+1$, every $t \in T$ having in-degree $\tau$, and $\tau(D,\mathbf{1})=\tau$). A \emph{rounded $1$-factor} is an arc set $J \subseteq A$ with $|\delta^-_J(t)|=1$ for all $t \in T$ and $|\delta^+_J(s)| \in \{1,2\}$ for all $s \in S$; its \emph{double-cover set} is $\dc(J) \coloneqq \{s \in S : |\delta^+_J(s)|=2\}$. The sets $\dc(J)$ over all rounded $1$-factors form the bases of a gammoid $M_0(D,\mathbf{1})$ on $S$~\cite[Theorem~4.8, Definition~5.1]{acz2023}, and the subfamily over rounded $1$-factors that are also dijoins forms the bases of the dijoin-basis matroid $M_1(D,\mathbf{1})$~\cite[Theorem~5.2]{acz2023}.
+
+\medskip
+\noindent\textbf{Question 8.2 (Abdi--Cornu\'ejols--Zlatin~\cite[p.~40]{acz2023}).}
+\emph{Let $\tau \ge 3$ be an integer, let $D=(V,A)$ be a sink-regular $(\tau,\tau+1)$-bipartite digraph, and let $Q_1,\dots,Q_\tau$ be disjoint bases of $M_0(D,\mathbf{1})$.
+\begin{enumerate}
+  \item[(1)] When are there disjoint rounded $1$-factors $J_i,J_j,J_k$ with $\dc(J_i)=Q_i$, $\dc(J_j)=Q_j$, and $\dc(J_k)=Q_k$, for distinct $i,j,k \in [\tau]$?
+  \item[(2)] When are there disjoint rounded $1$-factors $J_1,\dots,J_\tau$ with $\dc(J_i)=Q_i$ for all $i \in [\tau]$?
+\end{enumerate}}
+
+\medskip
+For any subset $R \subseteq V$ and rounded $1$-factor $J$ with $Q = \dc(J)$, flow conservation gives
+\begin{equation}\label{eq:flow}
+  |J \cap \delta^+(R)| - |J \cap \delta^-(R)| = |R \cap Q| - \bigl(|R \cap T| - |R \cap S|\bigr) \eqqcolon f_Q(R).
+\end{equation}
+The natural linear-programming relaxation of Question~8.2(2) asks for fractional vectors $x^{(1)},\dots,x^{(\tau)} \in [0,1]^A$ satisfying
+\begin{equation}\label{eq:lp}
+  \sum_{c=1}^\tau x^{(c)}_a = 1\ (\forall a \in A), \quad
+  x^{(c)}(\delta^-(t)) = 1\ (\forall t \in T), \quad
+  x^{(c)}(\delta^+(s)) = 1 + \mathbf{1}_{s \in Q_c}\ (\forall s \in S).
+\end{equation}
+Feasibility of~\eqref{eq:lp} implies the directed-metric inequality $\sum_{c \in I} \mathrm{opt}_\ell(Q_c) \le \sum_{a \in A} \ell(a)$ for all $\ell : A \to \mathbb{R}_{\ge 0}$ and all $I \subseteq [\tau]$, as well as every single-cut excess inequality $\sum_{c \in I} \max(0, f_{Q_c}(R)) \le |\delta^+(R)|$. Conversely, the metric inequalities for the full color set suffice by separation: the individual prescribed-degree bipartite factor polytopes are integral, every factor has $|T|$ arcs, and the sum of all color totals is $|A|$. A separating cost vector can therefore be shifted by a constant to be nonnegative without changing its separating property.
+
+The main results of this paper show that Question~8.2 cannot be characterized by~\eqref{eq:lp} or by any polynomial-time-checkable condition (unless $\mathrm{P}=\mathrm{NP}$): even when~\eqref{eq:lp} has an explicit half-integral solution and $Q_0,\dots,Q_{\tau-1}$ are bases of $M_1(D,\mathbf{1})$ in a digraph satisfying Woodall's Conjecture, realizability still fails pairwise for every $\tau \ge 3$ (Theorem~\ref{thm:integrality-gap}), and the general decision problem is NP-complete for every fixed $\tau \ge 3$ (Theorem~\ref{thm:np-complete}).
+
+\section{Universal Block Gadgets and Ring-Insertion Induction}
+
+We define four families of simple bipartite blocks parametrized by $\tau \ge 3$, indexed by their boundary cross-arc degree pair $(\deg^-, \deg^+) \in \{(2,2), (1,1), (1,2), (2,1)\}$. Each block $B$ has $N$ sources $s_0,\dots,s_{N-1}$ and $N+e$ sinks consisting of $N$ ring sinks $t_0,\dots,t_{N-1}$ and $e \in \{1,2\}$ extra sinks $t_N, \dots, t_{N+e-1}$, with its internal arcs partitioned directly into $\tau$ pairwise disjoint matchings/rounded factors $F_0(B), F_1(B), \dots, F_{\tau-1}(B)$:
+
+\begin{itemize}
+  \item \textbf{Type $(2,2)$} ($N=\tau$, $e=1$; outgoing cross-slots $s_0, s_1$; incoming cross-slots $t_0, t_1$):
+  \begin{align*}
+    F_0(B) &= \{(s_0, t_N)\} \cup \{(s_j, t_j) : 2 \le j \le N-1\}, \\
+    F_k(B) &= \{(s_j, t_{(j+k)\bmod N}) : 0 \le j \le N-1\} \cup \{(s_k, t_N)\} \qquad (1 \le k \le \tau-1).
+  \end{align*}
+  \item \textbf{Type $(1,1)$} ($N=\tau$, $e=1$; outgoing cross-slot $s_0$; incoming cross-slot $t_0$):
+  same $F_k(B)$ for $1 \le k \le \tau-1$, and $F_0(B) = \{(s_0, t_N)\} \cup \{(s_j, t_j) : 1 \le j \le N-1\}$.
+  \item \textbf{Type $(1,2)$} ($N=\tau+1$, $e=1$; outgoing cross-slots $s_0, s_1$; incoming cross-slot $t_0$):
+  \begin{align*}
+    F_0(B) &= \{(s_0, t_N)\} \cup \{(s_j, t_j) : 1 \le j \le N-1\}, \\
+    F_k(B) &= \{(s_j, t_{(j+k)\bmod N}) : 0 \le j \le N-1\} \cup \{(s_{k+1}, t_N)\} \qquad (1 \le k \le \tau-1).
+  \end{align*}
+  \item \textbf{Type $(2,1)$} ($N=2\tau-1$, $e=2$; outgoing cross-slot $s_0$; incoming cross-slots $t_0, t_1$):
+  \begin{align*}
+    F_0(B) &= \{(s_j, t_j) : 2 \le j \le N-1\} \cup \{(s_1, t_N), (s_1, t_{N+1})\}, \\
+    F_k(B) &= \{(s_j, t_{(j+k)\bmod N}) : 0 \le j \le N-1\} \cup \{(s_{u_1(k)}, t_N), (s_{u_2(k)}, t_{N+1})\},
+  \end{align*}
+  where $u_1(1)=0$, $u_1(k)=2k-1$ ($k \ge 2$), and $u_2(k)=2k$ ($1 \le k \le \tau-1$).
+\end{itemize}
+
+For every block $B$ and every $k \in \{3,\dots,\tau-1\}$, set $Q_k(B) \coloneqq \dc(F_k(B))$. The remaining sources $\dc(F_0(B)) \sqcup \dc(F_1(B)) \sqcup \dc(F_2(B))$ are partitioned into $(Q_0(B), Q_1(B), Q_2(B))$ according to the block's desired balance vector $\mathrm{bal}(B) = (f_0, f_1, f_2)$:
+\begin{itemize}
+  \item Types $(2,2)$ and $(1,1)$: $(\{s_0,s_1\}, \emptyset, \{s_2\})$ for $(+1,-1,0)$; $(\emptyset, \{s_0,s_1\}, \{s_2\})$ for $(-1,+1,0)$; and $(\{s_0\}, \{s_1\}, \{s_2\})$ for $(0,0,0)$.
+  \item Type $(1,2)$ (balance $(0,0,+1)$): $(\{s_2\}, \{s_3\}, \{s_0,s_1\})$.
+  \item Type $(2,1)$ (balance $(0,0,-1)$): $(\{s_0,s_2\}, \{s_3,s_4\}, \{s_1\})$.
+\end{itemize}
+
+\begin{lemma}[Universal Block Extension via Ring-Insertion Induction]\label{lem:block-extension}
+Let $\tau \ge 3$ and let $B$ be any block of type $(2,2)$, $(1,1)$, $(1,2)$, or $(2,1)$ with balance vector $\mathrm{bal}(B) = (f_0, f_1, f_2)$ as above. For \emph{every} assignment of colors in $\{0,1,2\}$ to the incident cross-arcs of $B$ satisfying
+\[
+  \#\{\text{outgoing cross-arcs of color } c\} - \#\{\text{incoming cross-arcs of color } c\} = f_c \qquad (c \in \{0,1,2\}),
+\]
+the internal arc set $F_0(B) \cup F_1(B) \cup F_2(B)$ admits a $3$-coloring $(J_0(B), J_1(B), J_2(B))$ that matches all boundary colors, gives every sink in-degree $1$ in each color, and gives every source $s \in B$ out-degree $2$ in color $c$ if $s \in Q_c(B)$ and $1$ otherwise.
+\end{lemma}
+
+\begin{proof}
+Consider the three crossing arcs $e_1 = (s_{N-2}, t_0)$, $e_2 = (s_{N-1}, t_0)$, and $e_3 = (s_{N-1}, t_1)$ of $F_0(B) \cup F_1(B) \cup F_2(B)$ (all three belong to $F_1(B) \cup F_2(B)$, hence are present for every block type). Let $(c_1, c_2, c_3) \in \{0,1,2\}^3$ be their colors. Since $e_1$ and $e_2$ share head $t_0$, every valid $3$-coloring automatically satisfies $c_1 \neq c_2$.
+
+\emph{Base case ($\tau = 3$).} There are $8+8+15=31$ valid boundary patterns for type $(2,2)$, $1+1+3=5$ for type $(1,1)$, $5$ for type $(1,2)$, and $5$ for type $(2,1)$ ($46$ patterns in total). Exhaustive deterministic backtracking (Check~1 of the companion verifier) confirms that every one of these $46$ patterns admits a valid $3$-coloring of $F_0(B) \cup F_1(B) \cup F_2(B)$ satisfying the invariant $c_2 \neq c_3$.
+
+\emph{Inductive step ($N \to N+1$).} Increasing $\tau$ by $1$ increases the ring size $N$ of $F_0(B) \cup F_1(B) \cup F_2(B)$ by $1$ for types $(2,2),(1,1),(1,2)$ and by $2$ for type $(2,1)$, without changing $Q_0(B), Q_1(B), Q_2(B)$ or the extra-sink incidences. To lift a valid $3$-coloring from ring size $N$ to $N+1$, shift the extra-sink indices by $+1$, insert a new ring pair $(s_N, t_N)$, delete $\{e_1, e_2, e_3\}$, and add the $6$ arcs $(s_{N-2}, t_N)$, $(s_{N-1}, t_0)$, $(s_{N-1}, t_N)$, $(s_N, t_N)$, $(s_N, t_0)$, $(s_N, t_1)$ colored as follows:
+\begin{itemize}
+  \item \emph{Case A ($c_1, c_2, c_3$ pairwise distinct):} set
+  \begin{align*}
+    (s_{N-2},t_N) &\mapsto c_1, & (s_{N-1},t_0) &\mapsto c_2, & (s_{N-1},t_N) &\mapsto c_3, \\
+    (s_N,t_N) &\mapsto c_2, & (s_N,t_0) &\mapsto c_1, & (s_N,t_1) &\mapsto c_3.
+  \end{align*}
+  The new crossing triple $((s_{N-1}, t_0), (s_N, t_0), (s_N, t_1))$ receives $(c_2, c_1, c_3)$, remaining pairwise distinct.
+  \item \emph{Case B ($c_3 = c_1 \neq c_2$, with $c^* \coloneqq 3 - c_1 - c_2$):} set
+  \begin{align*}
+    (s_{N-2},t_N) &\mapsto c_1, & (s_{N-1},t_0) &\mapsto c_1, & (s_{N-1},t_N) &\mapsto c_2, \\
+    (s_N,t_N) &\mapsto c^*, & (s_N,t_0) &\mapsto c_2, & (s_N,t_1) &\mapsto c_1.
+  \end{align*}
+  The new crossing triple receives $(c_1, c_2, c_1)$, preserving $c_1' \neq c_2'$ and $c_2' \neq c_3'$.
+\end{itemize}
+In both cases, the color multiplicities at $s_{N-2}, s_{N-1}, t_0, t_1$ are identically preserved, and both $s_N$ and $t_N$ receive each of the three colors $\{0,1,2\}$ exactly once. Repeating the insertion step yields the extension for every $\tau \ge 3$.
+\end{proof}
+
+\begin{lemma}[Block-Lift Dijoin Packing]\label{lem:dijoin-packing}
+Let $H = (V_H, E_H)$ be any strongly connected multidigraph in which every vertex $v \in V_H$ has $(\deg^-_H(v), \deg^+_H(v)) \in \{(2,2), (1,1), (1,2), (2,1)\}$ (and parallel arcs have multiplicity at most $2$). For any $\tau \ge 3$, let $D_\tau(H)$ be the digraph obtained by replacing each $v \in V_H$ with a block $B_v$ of the matching type and routing each arc $(u,w) \in E_H$ from a distinct outgoing cross-slot of $B_u$ to a distinct incoming cross-slot of $B_w$. Then $D_\tau(H)$ is a simple, weakly connected, sink-regular $(\tau,\tau+1)$-bipartite digraph, and
+\[
+  F_0 \coloneqq E_H \cup \bigcup_{v \in V_H} F_0(B_v), \qquad
+  F_k \coloneqq \bigcup_{v \in V_H} F_k(B_v) \quad (1 \le k \le \tau-1)
+\]
+is a partition of $A(D_\tau(H))$ into $\tau$ pairwise disjoint dijoins. In particular, $\tau(D_\tau(H), \mathbf{1}) = \tau$ and $D_\tau(H)$ satisfies Woodall's Conjecture.
+\end{lemma}
+
+\begin{proof}
+Simplicity follows because each cross-slot is used once and parallel arcs of $H$ use distinct source and sink slots. Exact $(\tau, \tau+1)$-regularity and disjointness of $F_0,\dots,F_{\tau-1}$ hold by construction. We verify that $D_\tau(H) + F_k^{-1}$ is strongly connected for every $k \in \{0,\dots,\tau-1\}$:
+\begin{itemize}
+  \item For $k \in \{1,\dots,\tau-1\}$, inside each block $B_v$ (ring size $N$), every source $s_u$ has forward arcs $(s_u, t_{(u+m)\bmod N})$ for all $m \in \{1,\dots,\tau-1\}$, followed by $(t_{(u+m)\bmod N}, s_{(u+m-k)\bmod N}) \in F_k^{-1}$. Taking $m = k-1$ when $k \ge 2$ gives step $-1$, and taking $m = 2 \in \{1,\dots,\tau-1\}$ (since $\tau \ge 3$) when $k=1$ gives step $+1$. Hence all $N$ sources of $B_v$ lie on a single directed cycle, and every sink in $B_v$ attaches directly to it. Since $H$ is strongly connected, the forward cross-arcs $E_H$ connect all blocks into one strong component.
+  \item For $k=0$, the local core of a block of type $(2,2)$ consists of $s_0,s_2,\dots,s_{N-1}$: each of these sources can reach $s_0$ through the extra sink $t_N$ and its $F_0$-reverse arc, and $s_0$ reaches all these sources through ring sinks. For type $(1,1)$ the same argument includes $s_1$. For type $(1,2)$, $s_0$ reaches $s_j$ for $1\le j\le \tau-1$ through $t_j$; it reaches $s_\tau$ via $s_{\tau-1}\to t_\tau\to s_\tau$. Every source reaches $s_0$ through $t_N$. For type $(2,1)$ the core consists of $s_1,\dots,s_{N-1}$, joined by the cycle of shift-$1$ forward arcs and the corresponding diagonal reverse arcs, completed via $s_{N-1}\to t_{N+1}\to s_1$. The source $s_0$ reaches $s_1$ via $t_N$.
+  
+  In every block, each outgoing cross-slot source reaches the core, and each incoming cross-slot sink is reachable from the core: for $t_0,t_1$ that may lack an internal diagonal, a ring source in the core has a positive shift into that sink. The reversed $F_0$ cross-arcs thus join all cores along the reverse of the strongly connected skeleton $H$. Every outgoing cross-slot source is reachable via its corresponding reverse cross-arc; all other sources are already in the core, and every sink is reached via a forward arc from a source. This proves global strong connectivity, including sources not in the local core.
+\end{itemize}
+Thus $F_0,\dots,F_{\tau-1}$ are $\tau$ disjoint dijoins, forcing $\tau(D_\tau(H), \mathbf{1}) = \tau$.
+\end{proof}
+
+\section{All-\texorpdfstring{$\tau \ge 3$}{tau >= 3} Half-Integral \texorpdfstring{$M_1$}{M1}-Integrality Gap}
+
+Define the $10$-vertex, $16$-arc directed skeleton $H_{10}$ on vertex set $\{0,1,\dots,9\}$ with arc set
+\begin{align*}
+  E(H_{10}) = \bigl\{&(0,2), (0,8), (1,4), (1,6), (2,3), (3,0), (3,4), (4,5), \\
+                     &(5,1), (5,8), (6,7), (7,1), (7,2), (8,9), (9,0), (9,6)\bigr\}.
+\end{align*}
+Vertices $0$ and $1$ have $(\deg^-, \deg^+) = (2,2)$; vertices $2,4,6,8$ have $(2,1)$; and vertices $3,5,7,9$ have $(1,2)$. Let $E_{\mathrm{sh}} \coloneqq \{(2,3),(4,5),(6,7),(8,9)\}$.
+
+\begin{theorem}[All-$\tau \ge 3$ Half-Integral $M_1$-Integrality Gap]\label{thm:integrality-gap}
+For every integer $\tau \ge 3$, let $G_\tau \coloneqq D_\tau(H_{10})$ (so $|V(G_\tau)| = 14(2\tau+1)$ and $|A(G_\tau)| = 14\tau(\tau+1)$; at $\tau=3$, $|V|=98$ and $|A|=168$), with source partition $S = Q_0 \sqcup \dots \sqcup Q_{\tau-1}$ defined by balances $(+1,-1,0)$ at $B_0$, $(-1,+1,0)$ at $B_1$, $(0,0,-1)$ at $B_2,B_4,B_6,B_8$, $(0,0,+1)$ at $B_3,B_5,B_7,B_9$, and $Q_k = \dc(F_k)$ for $3 \le k \le \tau-1$. Then:
+\begin{enumerate}
+  \item $G_\tau$ is simple, weakly connected, sink-regular $(\tau,\tau+1)$-bipartite, and admits the $\tau$-dijoin packing $F_0,\dots,F_{\tau-1}$ (hence $\tau(G_\tau,\mathbf{1})=\tau$).
+  \item $Q_0,\dots,Q_{\tau-1}$ are pairwise disjoint bases of the dijoin-basis matroid $M_1(G_\tau,\mathbf{1})$.
+  \item $(G_\tau; Q_0,\dots,Q_{\tau-1})$ admits an explicit \emph{half-integral} joint realization $x^{(0)},\dots,x^{(\tau-1)} \in \{0,\tfrac{1}{2},1\}^A$ solving~\eqref{eq:lp}; in particular, every single-cut and every directed-metric inequality $\sum_{c \in I} \mathrm{opt}_\ell(Q_c) \le \sum_{a \in A} \ell(a)$ ($\ell \ge 0$, $I \subseteq \{0,\dots,\tau-1\}$) holds.
+  \item Yet for \emph{every} pair of rounded $1$-factors $(J_0, J_1)$ realizing $(Q_0, Q_1)$, we have $J_0 \cap J_1 \neq \emptyset$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(1)} $H_{10}$ is strongly connected (e.g., via $0 \to 2 \to 3 \to 4 \to 5 \to 1 \to 6 \to 7 \to 2$ and $5 \to 8 \to 9 \to 0$), so Lemma~\ref{lem:dijoin-packing} applies directly.
+
+\medskip
+\noindent\textbf{(2)} For $k\ge3$, $F_k$ witnesses $Q_k\in\mathcal B(M_1(G_\tau,\mathbf1))$. For $c=0,1,2$, prescribe respectively the following three sets of skeleton arcs:
+\[
+ C_0=\{(0,2),(2,3),(3,4),(4,5),(5,1)\},\quad
+ C_1=\{(1,4),(4,5),(5,8),(8,9),(9,0)\},
+\]
+\[
+ C_2=E(H_{10})\setminus\{(0,2),(2,3),(3,0),(1,4),(4,5),(5,1)\}.
+\]
+For each fixed $c$, at each block choose a valid boundary coloring in which the arcs of color $c$ are exactly the prescribed incident arcs of $C_c$. Existence is a finite check over the at most four incident slots (performed in both verifiers); the other colors need not agree across blocks for this individual witness. Lemma~\ref{lem:block-extension} extends this pattern locally. Take the color-$c$ internal arcs and the cross arcs $C_c$ to obtain the rounded factor $J_c$ realizing $Q_c$. The verifier checks all three $J_c$ to be dijoins for $\tau=3,4,5,6$, by direct graph reachability with their reversals added. For $\tau\ge7$ we prove strong connectivity as follows.
+
+Fix a block, and write $R$ for its sources having at least one selected internal arc of $J_c$. Each source has at most one outgoing cross arc, and there are at most two such slots, so at most two sources lie outside $R$. On $R$, consider the directed two-step transition $s\to t\to s'$ using an internal forward arc and then a reverse of an internal $J_c$ arc. We show that this transition digraph is strongly connected. Suppose a nonempty $X\subseteq R$ is closed under these transitions. The union of ring neighbors of $X$ using forward shifts $1,\dots,\tau-1$ has cardinality at least
+\[
+ \min(N,|X|+\tau-2).
+\]
+Indeed, for a nonempty subset of the cyclic group, successive addition of the next shift increases the interval-neighborhood union by at least one until it is the whole group: a proper nonempty cyclic subset has a point whose successor is outside it. Each neighboring ring sink whose selected predecessor is internal must have that predecessor in $X$. At most two ring sinks can have a selected external predecessor, and the entire block has at most two doubled sources in color $c$. Therefore the displayed number of ring neighbors is at most $|X|+4$. When $\tau\ge7$, the alternative $|X|+\tau-2<N$ is impossible; it follows that all $N$ ring sinks are reached and $|X|\ge N-4$. Every extra sink has $\tau$ internal neighbors; at most four sources of the block lie outside $X$, so every extra sink is reached as well. All internal selected predecessors, hence all of $R$, must then be in $X$. No proper nonempty closed subset exists. The transition digraph on $R$ is strongly connected.
+
+Every sink is reachable from this core, since its internal indegree is at least $\tau-1$ and at most two sources are outside $R$. Every source reaches the core: its forward shifts give at least $\tau-1$ distinct ring sink neighbors, at most two of which have external selected predecessors. Hence it can reach an internal selected predecessor in $R$. Now an unselected cross arc $u\to v$ joins the core of block $u$ to the core of block $v$: its source has a selected internal arc (its sole cross arc is not selected), and its sink has an internal selected predecessor. A selected cross arc joins the core of block $v$ to that of block $u$ in the reverse direction, because its sink is reached from the core of $v$, its reverse is available, and its source reaches the core of $u$. Thus the directed graph of cores contains the skeleton with precisely $C_c$ reversed. Direct breadth-first searches from vertex $0$ in each of these three reorientations and its reverse visit all $10$ vertices (included in the independent verifier). Therefore the cores are globally strongly connected. Every sink is reachable and reaches a core through its selected reverse (possibly cross-block); every source outside a core is reached through its selected cross reverse and reaches its local core. This proves that $G_\tau+J_c^{-1}$ is strongly connected. All three prescribed bases are in $M_1$ for all $\tau\ge3$.
+
+\medskip
+\noindent\textbf{(3)} On $H_{10}$, define the four directed paths
+\begin{align*}
+  P_1 &: 0 \to 2 \to 3 \to 4 \to 5 \to 1, &
+  P_1' &: 0 \to 8 \to 9 \to 6 \to 7 \to 1, \\
+  P_2 &: 1 \to 4 \to 5 \to 8 \to 9 \to 0, &
+  P_2' &: 1 \to 6 \to 7 \to 2 \to 3 \to 0.
+\end{align*}
+Assign cross-arc flow $x^{(0)} = \frac{1}{2}(\mathbf{1}_{P_1} + \mathbf{1}_{P_1'})$, $x^{(1)} = \frac{1}{2}(\mathbf{1}_{P_2} + \mathbf{1}_{P_2'})$, and $x^{(2)} = \mathbf{1}_{E(H_{10})} - x^{(0)} - x^{(1)}$ (which takes value $0$ on $E_{\mathrm{sh}}$ and $\frac{1}{2}$ on the other $12$ arcs). At every block $B_v$, this boundary flow vector is the exact midpoint $\frac{1}{2}(\chi^{(A)}_v + \chi^{(B)}_v)$ of two valid integral boundary $3$-colorings:
+\begin{itemize}
+  \item at $B_0$: $\mathrm{out}=(0,2), \mathrm{in}=(1,2)$ and $\mathrm{out}=(2,0), \mathrm{in}=(2,1)$;
+  \item at $B_1$: $\mathrm{out}=(1,2), \mathrm{in}=(0,2)$ and $\mathrm{out}=(2,1), \mathrm{in}=(2,0)$;
+  \item at each $(2,1)$-block $B_v$ ($v \in \{2,4,6,8\}$): $\mathrm{out}=0$ with $\mathrm{in}$ colored $\{0,2\}$, and $\mathrm{out}=1$ with $\mathrm{in}$ colored $\{1,2\}$;
+  \item at each $(1,2)$-block $B_v$ ($v \in \{3,5,7,9\}$): $\mathrm{in}=0$ with $\mathrm{out}$ colored $\{0,2\}$, and $\mathrm{in}=1$ with $\mathrm{out}$ colored $\{1,2\}$.
+\end{itemize}
+Applying Lemma~\ref{lem:block-extension} to both $\chi^{(A)}_v$ and $\chi^{(B)}_v$ inside each block $B_v$, averaging the two extensions, and setting $x^{(k)} = \mathbf{1}_{F_k}$ for $k \ge 3$ produces an exact half-integral solution to~\eqref{eq:lp}.
+
+\medskip
+\noindent\textbf{(4)} Suppose $J_0$ and $J_1$ are rounded $1$-factors with $\dc(J_0)=Q_0$ and $\dc(J_1)=Q_1$. By~\eqref{eq:flow}, projecting $J_0 \cap E(H_{10})$ onto $H_{10}$ gives an integral unit flow from $0$ to $1$, which contains a simple directed $0 \leadsto 1$ path $R_0$; symmetrically, $J_1 \cap E(H_{10})$ contains a simple directed $1 \leadsto 0$ path $R_1$.
+
+Inspecting $H_{10}$:
+\begin{itemize}
+  \item If $R_0$ leaves $0$ via $(0,2)$, it must traverse $(2,3)$, then $(3,4)$ (since $R_0$ cannot revisit $0$), and then $(4,5)$, hence contains $\{(2,3),(4,5)\}$. If $R_0$ leaves $0$ via $(0,8)$, it must traverse $(8,9) \to (9,6) \to (6,7)$, hence contains $\{(6,7),(8,9)\}$.
+  \item If $R_1$ leaves $1$ via $(1,4)$, it must traverse $(4,5) \to (5,8) \to (8,9)$, hence contains $\{(4,5),(8,9)\}$. If $R_1$ leaves $1$ via $(1,6)$, it must traverse $(6,7) \to (7,2) \to (2,3)$, hence contains $\{(6,7),(2,3)\}$.
+\end{itemize}
+Every pair in $\{\{(2,3),(4,5)\},\, \{(6,7),(8,9)\}\}$ meets every pair in $\{\{(4,5),(8,9)\},\, \{(6,7),(2,3)\}\}$ at an arc of $E_{\mathrm{sh}}$. Thus $R_0 \cap R_1 \neq \emptyset$, so $J_0 \cap J_1 \neq \emptyset$.
+\end{proof}
+
+\section{NP-Completeness of Question 8.2 for Every Fixed \texorpdfstring{$\tau \ge 3$}{tau >= 3}}
+
+\begin{theorem}[NP-Completeness for Every Fixed $\tau \ge 3$]\label{thm:np-complete}
+For every fixed integer $\tau \ge 3$, given a simple, weakly connected, sink-regular $(\tau,\tau+1)$-bipartite digraph $D=(S \sqcup T, A)$ admitting a $\tau$-dijoin packing (so $\tau(D,\mathbf{1})=\tau$) and a partition $S = Q_0 \sqcup \dots \sqcup Q_{\tau-1}$ into $\tau$ disjoint bases of $M_0(D,\mathbf{1})$, each of the following decision problems is \textup{NP}-complete:
+\begin{enumerate}
+  \item[(a)] deciding whether there exist disjoint rounded $1$-factors $(J_0, J_1)$ realizing $(Q_0, Q_1)$;
+  \item[(b)] deciding whether there exist disjoint rounded $1$-factors $(J_0, J_1, J_2)$ realizing the prescribed triple $(Q_0, Q_1, Q_2)$ (Question~8.2(1), and its existential form at $\tau=3$);
+  \item[(c)] deciding whether there exist disjoint rounded $1$-factors $(J_0,\dots,J_{\tau-1})$ realizing all $\tau$ bases (Question~8.2(2)).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Membership in NP follows by verifying disjoint rounded factors and their prescribed double-cover sets in linear time for fixed $\tau$. We give a promise-preserving reduction: all output instances, including NO instances, have the displayed dijoin packing and disjoint $M_0$ bases. If the packing and basis property are treated as part of the language rather than promises, they have polynomially checkable certificates (the individual rounded factors and the packing).
+
+Start from the NP-complete problem of finding a simple directed cycle through two distinct designated vertices $v_0,v_1$ in a digraph, the fixed-vertex directed cycle homeomorphism problem of Fortune, Hopcroft, and Wyllie~\cite{fhw1980}. Delete loops and redundant parallel copies, which do not affect a simple cycle containing both vertices. If the vertices lie in distinct strong components, return the fixed NO instance of Theorem~\ref{thm:integrality-gap} for the chosen $\tau$. Otherwise restrict to their common strong component $K$; all simple cycles containing them stay inside this component.
+
+We make an explicitly degree-bounded antiparallel two-edge-disjoint-path instance from $K$, without assuming that arbitrary arc-disjoint paths survive a tree splitting. Replace each vertex $v$ of $K$ by a directed binary in-tree whose leaves correspond to its incoming arcs and whose arcs run toward its root $r_v^-$, and a disjoint directed binary out-tree with root $r_v^+$ whose leaves correspond to its outgoing arcs. Connect these roots by the single directed bridge $r_v^-\to r_v^+$. For a singleton incoming or outgoing set, the corresponding one-vertex tree is permitted. Each original arc connects its corresponding out-tree leaf to its corresponding in-tree leaf. For $v_0,v_1$, subdivide their bridges once, and call the resulting intermediate vertices $0,1$. All vertices have degree pair $(1,1)$, $(2,1)$, or $(1,2)$; in particular $0,1$ have type $(1,1)$. The split graph $H$ is strongly connected: every vertex communicates forward with the outgoing connections of its block and is reachable from some incoming connection, and $K$ is strongly connected (equivalently, each original directed walk lifts through its blocks). Its size is linear in the original graph size.
+
+A simple cycle of $K$ through $v_0,v_1$ lifts to a simple cycle of $H$ through $0,1$, and splits at them into arc-disjoint paths $0\leadsto1$ and $1\leadsto0$. Conversely, take any two simple arc-disjoint paths of these directions in $H$. Their concatenation is a closed directed trail that traverses each nonterminal bridge at most once because the bridge is a single arc. A passage through a nonterminal block must traverse its bridge. The two subdivided terminal bridges are traversed once (the paths meet the designated intermediate vertices only at their endpoints); no further passage through either terminal block is possible since it would revisit a designated vertex. Contracting the blocks now yields a simple directed cycle in $K$ containing both designated vertices. Thus the reduction is equivalent, with no assumption about arbitrary arc-disjoint paths through unsplit vertices.
+
+Construct $D=D_\tau(H)$ using Lemma~\ref{lem:dijoin-packing}. Assign the terminal balances $(+1,-1,0)$ and $(-1,+1,0)$ at $0$ and $1$, respectively, balance $(0,0,0)$ to all other balanced-degree blocks, $(0,0,+1)$ to type $(1,2)$ blocks, and $(0,0,-1)$ to type $(2,1)$ blocks. For $k\ge3$ use $Q_k=\dc(F_k)$. The block formulas partition the source set; the construction is polynomial for fixed $\tau$. Lemma~\ref{lem:dijoin-packing} guarantees the promised $\tau$-packing, independently of YES or NO.
+
+We verify the $M_0$ base promise independently of the unknown answer. For $Q_0$ choose any one simple path $0\leadsto1$ in $H$, which exists by strong connectivity, and select its edges as color-$0$ cross arcs. At the two terminal type-$(1,1)$ blocks the boundary has outgoing color $0$, incoming color $1$ at terminal $0$, and the reversed colors at terminal $1$. At each nonterminal, assign all cross arcs not prescribed to be color $0$ to color $2$ (the path has one incoming and one outgoing arc at each traversed nonterminal, and none at the others). This satisfies all local balance vectors; unused colors may disagree between endpoints of a cross arc because we are constructing only an individual color-$0$ witness. Apply Lemma~\ref{lem:block-extension} at each block and retain color-$0$ internal arcs together with the chosen path cross arcs. The resulting rounded factor witnesses $Q_0$. Reversing roles and using any individual $1\leadsto0$ path gives a witness for $Q_1$, without requiring the two paths to be disjoint. For $Q_2$ start from $F_0$ and in \emph{every} balanced-degree block (both terminals and any nonterminal of type $(1,1)$ or $(2,2)$) replace its internal extra-sink arc $(s_0,t_N)$ by $(s_2,t_N)$ in $F_2(B)$. This preserves each sink coverage and replaces the unique doubled source $s_0$ by $s_2$. Types $(1,2)$ and $(2,1)$ already have the desired $Q_2(B)$ as the double-cover set of $F_0$. Thus $Q_2$ is a base as well. All remaining $Q_k$ are witnessed by $F_k$. These arguments establish the promise on all instances.
+
+Finally, we verify equivalence:
+\begin{itemize}
+  \item \emph{(YES in \textup{2-EDP} $\implies$ (c) $\implies$ (b) $\implies$ (a)):} If $P_0 : 0 \leadsto 1$ and $P_1 : 1 \leadsto 0$ are arc-disjoint in $H$, color $P_0$ with $0$, $P_1$ with $1$, and $E(H) \setminus (P_0 \cup P_1)$ with $2$. This satisfies the exact balance vector $\mathrm{bal}(B_v)$ at every block $B_v$. By Lemma~\ref{lem:block-extension}, it extends inside every block $B_v$ to a $3$-coloring $(J_0, J_1, J_2)$ of $E(H) \cup \bigcup_v (F_0(B_v) \cup F_1(B_v) \cup F_2(B_v))$, and setting $J_k \coloneqq F_k$ for $3 \le k \le \tau-1$ yields a full disjoint realization $(J_0,\dots,J_{\tau-1})$.
+  \item \emph{((a) $\implies$ YES in \textup{2-EDP}):} If $J_0, J_1$ are disjoint rounded $1$-factors realizing $(Q_0, Q_1)$, then by~\eqref{eq:flow}, $J_0 \cap E(H)$ is an integral unit $0 \leadsto 1$ flow in $H$ and $J_1 \cap E(H)$ is an integral unit $1 \leadsto 0$ flow in $H$, disjoint from $J_0 \cap E(H)$. Decomposing each flow yields arc-disjoint directed paths $P_0 : 0 \leadsto 1$ and $P_1 : 1 \leadsto 0$ in $H$. \qedhere
+\end{itemize}
+\end{proof}
+
+\section{Computational Verification}
+
+The original deterministic Python standard-library verifier (\nolinkurl{verify.py}) checks the finite constructions using exact integers. It passed all five checks, and the same test range extended through $\tau=60$ also passed (finite regression, not a replacement for the general proof). The additional independent JavaScript verifier \nolinkurl{verify_independent.js} constructs the four block types directly, searches all $46$ valid boundary assignments with the invariant $c_2\ne c_3$, and checks the three reorientations of $H_{10}$. It independently found a solution to every boundary assignment in $491$ search nodes. As a finite regression of the corrected reduction, it also enumerated all $2^{12}$ loopless digraphs on four vertices, restricted to the $2306$ inputs with terminals in a common strong component, and checked splitting preserves the decision in all $2172$ YES and $134$ NO cases, including the degree bounds and strong connectivity. The finite base checks used in the argument are covered by these verifiers; the general connectivity and complexity proofs above do not rely on extrapolating numerical checks.
+
+\begin{center}
+\small
+\begin{tabular}{@{}clll@{}}
+\toprule
+Check & Component / Statement & Verified Scope & Status \\
+\midrule
+1 & Base-case block extensions (Lem.~\ref{lem:block-extension}) & $\tau=3$: all $46/46$ patterns, $c_2 \neq c_3$ & Pass \\
+2 & Ring-Insertion induction lifts (Lem.~\ref{lem:block-extension}) & All $46$ patterns lifted to $\tau=4,\dots,8$ & Pass \\
+3 & $10$-block skeleton $H_{10}$ (Thm.~\ref{thm:integrality-gap}) & $4 \times 4$ path pairs collide; half-int.\ flow & Pass \\
+4 & $M_1$-integrality gap $G_\tau$ (Thm.~\ref{thm:integrality-gap}) & $\tau=3,\dots,60$ (regression) & Pass \\
+5 & YES-instance lift $D_3(H_{\mathrm{yes}})$ (Thm.~\ref{thm:np-complete}) & $35$v, $60$a: exact $3$-dijoin realization & Pass \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\textbf{Scope and research disclosure.}
+The packing witnesses are for the constructed graph families, not a proof of Woodall's Conjecture. The complexity theorem concerns prescribed $M_0$ bases, not the stronger general $M_1$ promise. The present argument was developed with Gemini assistance and independently checked and corrected with OpenAI dot assistance. Literature checks found the original ACZ question and related general prescribed-degree edge-coloring hardness results, but no equivalent proof for the precise sink-regular, known-packing, prescribed-base promise; this is a bounded literature search, not an exhaustive priority assertion.
+
+\begin{thebibliography}{9}
+
+\bibitem{acz2023}
+A.~Abdi, G.~Cornu\'ejols, and M.~Zlatin,
+\emph{On packing dijoins in digraphs and weighted digraphs},
+SIAM Journal on Discrete Mathematics \textbf{37} (2023), no.~4, 2417--2461.
+\href{https://epubs.siam.org/doi/10.1137/22M1506511}{doi:10.1137/22M1506511};
+\href{https://arxiv.org/abs/2202.00392}{arXiv:2202.00392}.
+
+\bibitem{fhw1980}
+S.~Fortune, J.~Hopcroft, and J.~Wyllie,
+\emph{The directed subgraph homeomorphism problem},
+Theoretical Computer Science \textbf{10} (1980), no.~2, 111--121.
+\href{https://doi.org/10.1016/0304-3975(80)90009-2}{doi:10.1016/0304-3975(80)90009-2}.
+
+\bibitem{woodall1976}
+D.~R.~Woodall,
+\emph{Menger and K\"onig systems},
+in \emph{Theory and Applications of Graphs} (Proc.\ Internat.\ Conf., Western Michigan Univ., 1976),
+Lecture Notes in Mathematics, vol.~642, Springer, 1978, pp.~620--635.
+
+\end{thebibliography}
+
+\end{document}
+

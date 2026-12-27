@@ -1,0 +1,23 @@
+=== Pillar 1: Exact (PS1)-(PS2) Equivalence & Frank Sandwich (|B0|=2,3,4) ===
+  NonCTR_B2    (|B0|=2): 250 checked (feas=250, infeas=  0), 100% exact [PASS]
+  NonCTR_B3    (|B0|=3): 400 checked (feas=384, infeas= 16), 100% exact [PASS]
+  Disconn_B3   (|B0|=3): 200 checked (feas=  0, infeas=200), 100% exact [PASS]
+  NonCTR_B4    (|B0|=4): 150 checked (feas=150, infeas=  0), 100% exact [PASS]
+=== Pillar 2: |B0|=2 Weak-Connectivity Theorem + Double-Polytree Packing ===
+  Random weakly-connected |B0|=2 (incl. cycles & 0-wt): 394 tested, 0 failures [PASS]
+  Double-polytree non-twin gluing (|V|=10, |A|=10, 2^|V| BF): 120 packings, 156 dijoins [PASS]
+=== Pillar 3: Unconditional Arbitrary-|B0| CTR Theorem (|B0|=3,4) ===
+  CTR |B0|=3 (incl. cycles & 0-wt): 262 tested, p_tilde supermod + (PS2) + (MON)<=>c>=0 100% [PASS]
+  CTR |B0|=4 (incl. cycles & 0-wt): 190 tested, p_tilde supermod + (PS2) + (MON)<=>c>=0 100% [PASS]
+=== Pillar 4: Non-Twin |B0|=3 Multi-Cycle Stack (beta_1=4, L=3) & 2-Stage Gluing ===
+  Non-twin |B0|=3 stack (|V|=10, |A|=13, beta_1=4, 2^|V| BF): 100 packings, 316 dijoins [PASS]
+  2-stage recursive non-twin gluing (|V|=10, |A|=12, 2^|V| BF): 80 packings, 203 dijoins [PASS]
+=== Pillar 5: Four Exact Necessity & Sharpness Witnesses ===
+  Witness 1 (dot 4-arc |B0|=2): tau=2, p_hat(B0)=4>2, no c; 2-packing verified [PASS]
+  Witness 2 (8-vert WC |B0|=3): tau=4, p1_hat(B0)=6>4 (rev: p2_hat(B0)=6>4); 4-packing verified [PASS]
+  Witness 3 (9-vert WC |B0|=3 (PS1)-only): w1=[3, 1, 3, 1, 2, 2], w2=[2, 3, 2, 1, 3, 1], tau=3, p1_hat(B0)=2<=3, p2_hat(B0)=3<=3, (PS1) fails at S=[1, 3] (p1_hat+p2_hat=4>3); 3-packing verified [PASS]
+  Witness 4 (9-vert CTR-1+CTR-2 (MON)-fail): tau=4, signed c=[3, -1, 2] exists, f1({u1})+f2({u1,u2})=1+2<4 => no c>=0; valid 4-packing verified [PASS]
+==============================================================================
+ALL 5 PILLARS PASSED (0 failures) in 0.77s
+Totals: 1000 exact (PS1)-(PS2) checks (784 feas, 216 infeas), 394 |B0|=2 WC tests, 452 CTR tests, 300 end-to-end recombined packings (675 BF-verified dijoins), 4 sharpness witnesses (+ reversal)
+==============================================================================

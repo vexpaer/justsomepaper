@@ -1,0 +1,201 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\T}{\mathbb T}
+\newcommand{\PF}{\mathcal T}
+\title{A Weighted Sobolev Resolvent and Distributional Joint Surjectivity for Near-Circular Ellipse Orbit Averages}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 25, 2026}
+\pdfinfo{/Author (Ximing Wang) /Title (Weighted Sobolev Resolvent and Distributional Joint Surjectivity)}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the triangle and quadrilateral billiard orbit maps on a near-circular ellipse, we establish a zero-loss resolvent in a degenerate weighted Sobolev completion, of any fixed finite integer order. With an explicit smallness condition depending on the order, a Neumann series gives a uniform \(O(\kappa^{-1})\) bound. Rotation averaging removes the degenerate weights on the triangle-invariant adjoint space, proving joint coercivity in ordinary positive Sobolev spaces and consequently a joint orbit-average right inverse in negative Sobolev spaces. At order one, an explicit right inverse on \(H^{-1}\) has norm at most \(600/\kappa\) for \(0<\kappa\le1/2000\). The result is linear and distributional; it does not imply a positive-regularity right inverse or nonlinear persistence of two caustics.
+\end{abstract}
+
+\section{Maps and previous estimates}
+We use the exact geometric coordinates and independently checked \(C^1\) estimates of our earlier \(L^2\) result \cite{previous}, not a numerical truncation of the operators. Write \(k=\kappa\), \(\T=\mathbb R/2\pi\mathbb Z\), \(R(t)=t+2\pi/3\), \(S(t)=t+\pi/2\) and \(T=\Theta S\Theta^{-1}\).
+For ellipse squared semiaxes \(1+k,1-k\), put
+\begin{gather*}
+ \lambda=\frac{3(1-k^2)}{2+2\sqrt{1+3k^2}},\qquad \Theta'=c q^{-1/2},\\
+ q=4(1+kx)(1-k^2-\lambda(1+kx)),\quad
+ x=\cos(2t),\quad c=(\operatorname{mean}q^{-1/2})^{-1}.
+\end{gather*}
+These coordinates follow from the classical ellipse caustic parameters and density \cite{RR,Bialy}; the order-three and order-four maps commute with half-turns. Use the near-identity lift \(C=R^{-1}T^{-1}RT=I+kg\), and let \(a\) be its attracting fixed point defined near \(a_0=-\pi/12\).
+For \(0<k\le1/1000\), the estimates from \cite{previous}, Secs.\ 2--3, give
+\[
+ \|g\|_\infty<1.82,\quad\|g'\|_\infty<3.55,\quad
+ |a-a_0|<35k,\quad
+ |g'(a+x)+2\sqrt3\cos2x|<320k.
+\]
+Set
+\[
+ Q(x)=\frac{\sin(C(a+x)-a)}{\sin x},\qquad
+ H_0(x)=-2\sqrt3\cos^2x,\qquad G_0'(x)=-2\sqrt3\cos2x .
+\]
+The quotient is continuous at \(0,\pi\), positive, and satisfies
+\[
+ |Q-1-kH_0|<505k^2,\quad |Q-1|<4k,\quad
+ |C'(a+x)-1-kG_0'|<320k^2.
+\]
+All rational inequalities below are recorded in the accompanying verifier. The maps depend smoothly on \((k,t)\), including \(k=0\), because the displayed formulas have positive radicands for this compact parameter interval, \(\Theta'>0\), and the smooth inverse theorem applies. The root \(a(k)\) has a smooth continuation at zero by applying the implicit function theorem to the smooth difference quotient \((C-I)/k\), whose limit has a simple attracting zero.
+
+\section{All-order diagonal contraction and the triangular estimates}
+Write \(\omega_j(t)=\sin^{2j+2}(t-a)\). For a smooth orientation-preserving diffeomorphism \(F\), its Lebesgue-adjoint transfer is
+\(\PF_F f(y)=f(F^{-1}y)/F'(F^{-1}y)\).
+For integer \(s\ge1\) and positive constants \(\gamma_j\) with \(\gamma_0=1\), let \(\mathcal H_k^s\) denote the completion of \(C^\infty(\T)\) in
+\[
+ \|f\|_{k,s}^2=\sum_{j=0}^s\gamma_j\int_\T
+                     |f^{(j)}(t)|^2\omega_j(t)\,dt.
+\]
+This definition specifies the closed graph of the derivatives in the weighted product space. In particular it is a Hilbert space; it is not assumed to embed into unweighted Sobolev spaces or even \(L^1\).
+
+\begin{theorem}\label{thm:weighted}
+For each fixed integer \(s\ge1\), one can choose positive weights \(\gamma_1,\dots,\gamma_s\le1\) independent of \(k\), for which on \(0<k\le[2000(s+1)]^{-1}\) the transfer extends to a bounded operator on \(\mathcal H_k^s\) with
+\[
+ \|\PF_C\|_{k,s\to k,s}\le 1-\tfrac45 k,\qquad
+ \|(I-\PF_C)^{-1}\|_{k,s\to k,s}\le \tfrac5{4k}.
+\]
+These are separate estimates at each order; no claim of a common fixed parameter interval or uniform constants in \(s\) is made.
+\end{theorem}
+
+\begin{proof}
+The \(j\)-th derivative of \(\PF_C f\), evaluated at \(C(t)\), is
+\[
+ \sum_{l=0}^j b_{j,l}(t) f^{(l)}(t),\quad
+ b_{0,0}=(C')^{-1},\quad
+ b_{j+1,l}=\frac{b'_{j,l}+b_{j,l-1}}{C'},
+\]
+where absent coefficients are zero. Thus \(b_{j,j}=(C')^{-j-1}\). Changing variables \(y=C(t)\), the squared diagonal factor in the \(j\)-th weighted norm is exactly
+\[
+ W_j(x)=Q(x)^{2j+2}/C'(a+x)^{2j+1}.
+\]
+Using \(|\log(1+v)-v|\le v^2/(2(1-|v|))\), the preceding rational bounds give
+\[
+ |\log Q-kH_0|<514k^2,\qquad
+ |\log C'-kG_0'|<327k^2.
+\]
+The exact identity
+\[
+ (2j+2)H_0-(2j+1)G_0'=-2\sqrt3(1+2j\sin^2x)
+\]
+implies \(\log W_j\le-2\sqrt3 k+1682(j+1)k^2\).
+In the stated interval this is \(\le-2k\), so the diagonal operator norm is at most \(e^{-k}\le1-0.9k\).
+
+For \(l<j\) the recurrence shows \(b_{j,l}=0\) at \(k=0\) and smooth dependence on \(k\). By the mean value theorem, \(|b_{j,l}|\le M_{j,l}k\) with finite constants on the full compact interval; the recurrence above together with the explicit formula for \(\Theta\) supplies these constants. The factor after change of variables satisfies
+\[
+ \sqrt{\frac{\omega_j(C(t))C'(t)}{\omega_l(t)}}=
+ Q(t-a)^{j+1}|\sin(t-a)|^{j-l}\sqrt{C'(t)}.
+\]
+The weight ratio therefore introduces no singular loss and gives constants \(B_{j,l}\) with lower-order operator norms \(\le B_{j,l}k\).
+Choose decreasing positive \(\sqrt{\gamma_j}\le1\) recursively so that
+\[
+ \sqrt{\gamma_j/\gamma_l}\,(1+B_{j,l})
+       \le 1/[5s(s+1)] \quad(0\le l<j\le s).
+\]
+The strictly lower-triangular contribution, acting on the product of the weighted derivative spaces, has norm at most the sum of its block norms, \(\le k/10\). Together with the diagonal estimate this proves the asserted contraction for smooth functions. Continuity extends it to the completion. The Neumann series in this Hilbert space gives the inverse bound.
+\end{proof}
+
+\section{Explicit first-order interval}
+\begin{theorem}\label{thm:explicit}
+For \(0<k\le1/2000\), the choice \(\gamma_1=1/400\) gives
+\[
+  \|\PF_C\|_{k,1\to k,1}\le1-\tfrac{12}{25}k,\qquad
+  \|(I-\PF_C)^{-1}\|_{k,1\to k,1}\le\tfrac{25}{12k}.
+\]
+\end{theorem}
+\begin{proof}
+For \(j=0,1\) the separate logarithmic remainder coefficients are \(1355,3037\), respectively. For \(k\le1/2000\), they give \(\log W_j<-1.94k\), hence separately diagonal norm \(\le e^{-0.97k}\le1-0.9k\).
+
+We give elementary second-derivative estimates, avoiding the unsupported numerical remainders in the initial handoff. Set \(b=(3/4-\lambda)/k^2\in[1,3/2]\) as in \cite{previous}. Then \(q=1-2kx+k^2r\) with
+\(r=4(b-1)-3x^2+4k(2b-1)x+4k^2bx^2\).
+Here \(|r_x|<6.009\), \(|q'|<4.013k\) and \(q>0.997\). Thus
+\[
+ \|\Theta''\|_\infty\le \tfrac12(1+6k^2)(.997)^{-3/2}4.013k
+                  <2.02k,\quad
+ \|\psi''\|_\infty<2.03k,\ \psi=\Theta^{-1}.
+\]
+As in \cite{previous}, write \(\Theta(t)=t+k\eta(t)\), \(T(t)=t+\pi/2+ku(t)\),
+\(u=\eta(\psi(t)+\pi/2)-\eta(\psi(t))\), \(w=T^{-1}RT\) and \(g=u-u\circ w\).
+Use \(\|\eta'\|\le1.012\), \(\|\psi'\|\le1.002\), \(\|u'\|\le2.03\), \(\|w'\|\le1.00407\) from that paper. Hence
+\[
+ \|u''\|\le4.04(1.002)^2+2.024(2.03)k<4.062,\quad
+ \|w''\|\le\frac{k\,4.062(1+1.00407^2)}{1-2.03k}<8.18k,
+\]
+\[
+ \|g''\|<4.062(1+1.00407^2)+2.03(8.18)k<8.2
+\]
+on the larger interval \(0<k\le1/1000\).
+Explicitly
+\[
+ (\PF_Cf)'(C(t))=\frac{f'}{C'^2}-\frac{f C''}{C'^3}.
+\]
+The off-diagonal operator norm from \(L^2_{\omega_0}\) to \(L^2_{\omega_1}\) is bounded by
+\[
+  \|C''\|_\infty\frac{\|Q\|_\infty^2}{(\min C')^{5/2}}
+  \le k\,8.2\frac{(1+4/2000)^2}{(1-3.55/2000)^{5/2}}
+  <8.3 k.
+\]
+After multiplying by \(\sqrt{\gamma_1}=1/20\), the contribution is at most \(0.415k\), and \(0.9-0.415=0.485>12/25\). The same completion and Neumann argument proves the theorem.
+\end{proof}
+
+\section{Adjoint coercivity and negative Sobolev right inverses}
+Define the orbit-average projections \(P_3=\frac13\sum_{j=0}^2 U_R^j\) and \(P_4=\frac14\sum_{j=0}^3 U_T^j\), where \(U_F f=f\circ F\). On each ordinary \(H^s\), their Lebesgue-pairing adjoint projections have ranges \(Y_3^s=\{f:\PF_Rf=f\}\) and \(Y_4^s=\{f:\PF_Tf=f\}\). Define \(Z_j^{-s}=\operatorname{Ran}(P_j:H^{-s}\to H^{-s})\), using the standard pullback extension to distributions.
+
+\begin{theorem}
+For every fixed integer \(s\ge1\), in the interval of Theorem~\ref{thm:weighted}, there exists \(A_s<\infty\), independent of \(k\), such that for \(f_3\in Y_3^s,f_4\in Y_4^s\),
+\[
+  \|f_3\|_{H^s}+\|f_4\|_{H^s}
+       \le (A_s/k)\|f_3-f_4\|_{H^s}.
+\]
+Consequently \((P_3,P_4):H^{-s}\to Z_3^{-s}\times Z_4^{-s}\) has a bounded linear right inverse of norm \(\le A_s/k\), using the product norm. For \(s=1\) the larger interval of Theorem~\ref{thm:explicit} is valid and \(A_1=600\) suffices.
+\end{theorem}
+\begin{proof}
+Let \(D=\PF_R,\ V=\PF_T,\ r=f_3-f_4\). The same exact telescoping identity as in \cite{previous} is
+\[
+ (I-\PF_C)f_3=B_0r,\qquad
+ B_0=D^{-1}(I-V^{-1})+D^{-1}V^{-1}D(I-V).
+\]
+All transfers here are bounded on ordinary \(H^s\), with constants uniform on \(0\le k\le1/1000\), by the chain rule and the smooth parameter dependence of the maps. No such assertion is needed on the weighted completions. With \(M_s=\sup_k\|B_0\|_{H^s\to H^s}<\infty\),
+\(\|B_0r\|_{k,s}\le M_s\|r\|_{H^s}\) since \(\gamma_j\le1\).
+The completion contains \(H^s\) continuously by smooth approximation.
+
+For \(f_3\) all weak derivatives through order \(s\) are invariant under \(R\).
+The exact identity
+\[
+ \frac13\sum_{m=0}^2\sin^2(x+2\pi m/3)=1/2
+\]
+and Jensen's inequality imply
+\[
+ \tfrac13\sum_{m=0}^2\sin^{2j+2}(x+2\pi m/3)\ge2^{-(j+1)}.
+\]
+Thus \(\|f_3\|_{k,s}^2\ge d_s\|f_3\|_{H^s}^2\), with
+\(d_s=\min_{0\le j\le s}\gamma_j 2^{-(j+1)}>0\).
+Theorem~\ref{thm:weighted}, followed by the triangle inequality for \(f_4\), gives the assertion for \(A_s=2d_s^{-1/2}(5/4)M_s+1\).
+
+For \(s=1\), the average of \(\sin^4\) under the same rotations is \(3/8\), so \(d_1=3/3200\) with the explicit weight.
+Both \(\PF_T\) and \(\PF_{T^{-1}}\) have ordinary \(H^1\) norm \(<1.01\) on \(0<k\le1/2000\): the diagonal norms are at most the larger of \((\min F')^{-1/2},(\min F')^{-3/2}\), and the off-diagonal norm is at most \(\|F''\|_\infty/(\min F')^{5/2}\).
+For \(T=I+\pi/2+ku\), \(T'\in[1-2.03k,1+2.03k]\), \(\|T''\|\le4.062k\); the inverse differentiation formulas give the same coarse bounds \(\min F'>.998\), \(\|F''\|<4.1k\) for either map. Hence \(M_1<(1+1.01)^2=4.0401\). The explicit weighted resolvent gives
+\[
+ 2\sqrt{3200/3}\,(25/12)\,4.0401+1<600.
+\]
+
+For the last assertion apply Hilbert duality to the closed subspace
+\(Y_3^s-Y_4^s\subset H^s\). Given \((g_3,g_4)\in Z_3^{-s}\times Z_4^{-s}\), the functional
+\(\Lambda(f_3-f_4)=\langle g_3,f_3\rangle-\langle g_4,f_4\rangle\)
+is bounded by \(A_s/k\) times the product data norm. Extend it by zero on the \(H^s\)-orthogonal complement and identify \((H^s)'=H^{-s}\) by the distribution pairing. This yields a linear \(h\in H^{-s}\) of the desired norm. Testing against the adjoint projections gives \(P_jh=g_j\). All identities extend through these continuous dual pairings.
+\end{proof}
+
+\paragraph{Scope.} The transfer contraction is not an estimate on ordinary unweighted \(H^s\), and the final inverse acts on negative Sobolev spaces. The weighted completion may contain locally nonintegrable functions: cutoffs of \(1/(t-a)\), with smoothly regularized cutoff at scale \(\varepsilon\), are Cauchy for the weighted norm since every differentiated weighted square integral of the difference near \(a\) is \(O(\varepsilon)\). Hence no positive-regularity or nonlinear implicit function theorem follows. The nearby nonlinear billiard rigidity results \cite{KKZ} concern different hypotheses, including much richer caustic families. Classical ellipse geometry and the \(L^2\) commutator are prior inputs; the new content is the arbitrary fixed positive-order weighted resolvent, finite-rotation derivative coercivity, and negative-Sobolev right inverse. No Lean formalization or external acceptance is claimed.
+
+\paragraph{AI assistance.} This independent revision of the initial Gemini2 handoff was prepared and mathematically checked with AI assistance. The arithmetic verifier checks analytic bounds, not a finite-dimensional approximation of the infinite-dimensional operator.
+\begin{thebibliography}{9}\raggedright
+\bibitem{previous} X. Wang, \emph{Unweighted Joint Surjectivity of the Triangle and Quadrilateral Orbit Averages on Near-Circular Ellipses}, December 25, 2026, JustSomePaper, commit 95b72be563cdbf8eab41ecf4b2d75a0353358015, Secs.\ 2--3.
+\bibitem{RR} R. Ram\'irez-Ros, On Cayley conditions for billiards inside ellipsoids, \emph{Nonlinearity} 27 (2014), 1003--1028; arXiv:1211.6557.
+\bibitem{Bialy} M. Bialy, Mather $\beta$-Function for Ellipses and Rigidity, \emph{Entropy} 24 (2022), 1600, DOI:10.3390/e24111600.
+\bibitem{KKZ} V. Kaloshin, C. E. Koudjinan and K. Zhang, Birkhoff Conjecture for Nearly Centrally Symmetric Domains, \emph{Geom. Funct. Anal.} (2024), DOI:10.1007/s00039-024-00695-6; arXiv:2306.12301.
+\end{thebibliography}
+\end{document}
+

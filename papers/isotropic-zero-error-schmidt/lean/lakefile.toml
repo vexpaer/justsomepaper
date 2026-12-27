@@ -1,0 +1,6 @@
+name = "IsotropicZeroErrorSchmidt"
+version = "2.0.0"
+defaultTargets = ["IsotropicZeroErrorSchmidt"]
+
+[[lean_lib]]
+name = "IsotropicZeroErrorSchmidt"

@@ -1,0 +1,71 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{pdfauthor={Ximing Wang},hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Logarithmic-Size Smith Torsion at Fixed Depth in Two-Prime Tate Box Grids}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every finite abelian group occurs as the exact Smith torsion of a support-restricted incomplete moving Tate grid of level $n=p^2q^2$ with sufficiently large distinct primes. Unlike the earlier nested staircase construction, both prime-power exponents are fixed at two. An addition-chain gadget realizes cyclic torsion of order $k$ with $O(\log k)$ non-singleton boxes, using only slopes $p^2,q^2,pq$ and singleton columns. This order of growth is optimal within this three-slope model. In particular, $n=5929$ realizes $\mathbb Z/123456789\mathbb Z$ with 334 non-singleton boxes. The result concerns integral incidence, not the general numerical Schanuel conjecture or a Tate--Shafarevich group.
+\end{abstract}
+
+\section{The fixed-depth model}
+We use the support-restricted unweighted moving Tate indicators from the preceding grid and box supplements. Let $n=p^2q^2$ with distinct primes and $Y=X[n]$, where $X=(\mathbb Z/L)^2$ and $L=n\operatorname{lcm}(M)$ for selected slopes $M$. By CRT,
+\[
+Y=A\times B,\qquad A=(\mathbb Z/p^2)^2,\quad B=(\mathbb Z/q^2)^2.
+\]
+A box of slope $p^i q^j$ is a product of cosets of $A[p^i]$ and $B[q^j]$. Its support in $Y$ is permitted, since $Y\subseteq X[nm]$ for every $m=p^iq^j$. The depth-one blocks are the cosets of $A[p]$ and $B[q]$; the $A$ side has $p^2$ blocks with $p^2$ leaves each, and similarly on the $B$ side. Only four slopes are used: $q^2$ gives a leaf times all of $B$, $p^2$ gives all of $A$ times a leaf, $pq$ gives a product of depth-one blocks, and $1$ gives a singleton.
+
+For a selected set of retained rows, choose singleton columns outside those rows. Reorder the columns and rows so that the complement singleton block is an identity matrix. Integral elimination removes all other entries on its rows. The remaining matrix is exactly the incidence of the non-singleton columns on the retained rows. All ambient rows outside $Y$ are zero and do not affect torsion.
+\section{Addition-chain construction}
+\begin{theorem}\label{main}
+Let $k\ge2$ and let $1=v_1,v_2,\ldots,v_\ell=k$ be an addition chain, with each $v_b=v_a+v_d$ using earlier elements. If $p^2\ge\ell+1$, $q^2\ge2\ell$, there is a full-rank square selection on $Y$ with cokernel $\mathbb Z/k\mathbb Z$ and precisely $8\ell-2$ non-singleton boxes. The binary doubling/add-one chain gives
+\[
+\ell=\lfloor\log_2 k\rfloor+\operatorname{popcount}(k)
+\le2\lfloor\log_2 k\rfloor+1.
+\]
+\end{theorem}
+\begin{proof}
+Choose two disjoint left blocks $P,U$ and distinct leaves $x_0,\ldots,x_\ell$ in $P$, $u_0,\ldots,u_\ell$ in $U$. Select strips $X_i=\{x_i\}\times B$ and $U_i=\{u_i\}\times B$ for $1\le i\le \ell$. In the column presentation the symbols $X_0,U_0$ are set to zero by omitting these two strips.
+
+To impose one relation $X_b-X_a=U_d$ (with $b\ne a$, $d\ge1$) allocate a fresh right block $Q$ with distinct leaves $y_0,y_1$. Select three auxiliary boxes
+\[
+Y_Q=A\times\{y_1\},\qquad L_Q=P\times Q,\qquad R_Q=U\times Q.
+\]
+Retain the four point rows $(x_a,y_1),(x_b,y_0),(u_0,y_1),(u_d,y_0)$. Distinct right blocks ensure that these rows see only their own auxiliary boxes. Reading each point row as a relation on the selected column generators gives
+\[
+ X_a+Y_Q+L_Q=0,\quad X_b+L_Q=0,\quad
+ Y_Q+R_Q=0,\quad U_d+R_Q=0 .
+\]
+Integral unit elimination of $L_Q,R_Q,Y_Q$ leaves exactly $X_b-X_a=U_d$. This works when $a=d$ as well, since the left blocks differ.
+
+Use $\ell$ copy constraints $X_i-X_0=U_i$ and $\ell-1$ addition constraints $X_b-X_a=U_d$. Allocate one more right block $Q_*$ with a leaf $z$, the box $C=P\times Q_*$ and rows $(x_0,z),(x_\ell,z)$. Their relations $C=0$, $X_\ell+C=0$ impose $X_\ell=0$. There are precisely $2\ell$ right blocks. The number of retained rows is $4(2\ell-1)+2$, and the number of non-singleton columns is $2\ell+3(2\ell-1)+1$, both $8\ell-2$. They are distinct. Eliminate all auxiliary generators, identify $U_i=X_i$, then eliminate $X_b$ in increasing addition-chain order. This gives $X_i=v_i X_1$ and the sole relation $kX_1=0$. This computes the cokernel of the transpose of the retained matrix; transposition preserves Smith invariants. The remaining singleton pivots yield a full-rank selection on $Y$ with the claimed exact torsion.
+\end{proof}
+
+\begin{corollary}
+For a finite abelian group $G=\bigoplus_{t=1}^s\mathbb Z/k_t\mathbb Z$, $k_t\ge2$, with chain lengths $\ell_t$, it suffices to choose distinct primes satisfying
+\[
+p^2\ge\max(2s,1+\max_t\ell_t),\qquad q^2\ge2\sum_t\ell_t.
+\]
+The full square incidence selection has cokernel exactly $G$ and $\sum_t(8\ell_t-2)$ non-singleton columns.
+\end{corollary}
+\begin{proof}
+Use distinct pairs of left blocks and distinct sets of right blocks for the gadgets. Every column of one gadget vanishes on retained rows of another: different strips use different leaves and different auxiliary products use disjoint block labels. Complement singleton elimination removes possible overlaps outside retained rows. The retained matrix is block diagonal, so torsion is the direct sum of the cyclic groups. For the trivial group take all singleton columns.
+\end{proof}
+
+\begin{corollary}[Optimal logarithmic order in the three-slope model]
+If the non-singleton boxes in any square full-rank selection use only slopes $p^2,q^2,pq$ and there are $h$ such columns, its Smith torsion group $G$ satisfies $|G|\le3^{h/2}$. Consequently $h\ge2\log_3|G|$, and the constructions have asymptotically optimal logarithmic order in $|G|$ in this restricted model.
+\end{corollary}
+\begin{proof}
+After complement singleton elimination, each point belongs to at most one selected box of each of the three slopes: for each fixed slope, the supports are cosets of the same subgroup and are pairwise disjoint. Repeated supports are incompatible with full rank. Each retained row has at most three ones, so the Euclidean norm of each row is at most $\sqrt3$. Hadamard's inequality gives $|\det|\le3^{h/2}$, which is the order of the finite cokernel. The binary construction uses $O(\sum_t\log k_t)$ columns, and the sum equals $\log|G|$.
+\end{proof}
+
+\section{Explicit certificate and context}
+For $k=123456789$, the binary chain has $\ell=42$; take $p=7$, $q=11$. Then $n=5929$ and $h=334$. There are $35{,}153{,}041$ rows in $Y$ and $35{,}152{,}707$ complement singleton columns. The nonunit Smith factor is exactly $123456789$; over any field, rank drops by one precisely when the characteristic divides this number. The full matrix is not allocated in the checker. An exact integer JavaScript replay constructs actual two-coordinate CRT points and tests $444{,}260$ global/local incidence entries across 72 matrices, reducing the non-singleton blocks by unit pivots. A separate Python script constructs the global congruence matrix independently and uses exact Smith normal form over $\mathbb Z$ in 18 tests covering $303{,}664$ matrix entries, including the large cyclic example and direct sums.
+
+The earlier two-prime prime-power supplement established the sharp universal saturation threshold and arbitrary finite torsion at fixed primes with increasing exponents. Here distinct primes may grow while depth stays two, with explicit logarithmic branching. No claim of an arbitrary unbounded torsion group at one fixed finite level is made. Integer presentations, addition chains and Hadamard's inequality are classical; this is a model-specific construction, not a general numerical Schanuel repair or a global priority assertion. AI assistance was used in the research and independent audit. Lean formalization is pending.
+\end{document}

@@ -1,0 +1,231 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.78in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang},pdftitle={Synchronized exact mixed primary Smith profiles on Tate grids}}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}\newtheorem{corollary}{Corollary}
+\title{Synchronized Exact Mixed-Primary Smith Profiles\\on Fixed-Depth Tate Grids}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 26, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We enlarge the exact finite homocyclic region for simultaneous primary
+torsion on fixed-depth Tate grids. At prescribed positive scales the
+convex hull of a finite union of truncated knapsack polytopes is
+realizable with exactly equal nonunit elementary divisors at each
+prime, not only asymptotically equal logarithms. The new technical
+step is to synchronize the exponents across signed modules of different
+types before packing their direct sums; rounding each module independently
+does not preserve exact homocyclicity. For equal scales we compute the
+resulting polytope explicitly, proving the sharp entropy region at
+every reciprocal scale and throughout the intervals with fractional
+capacity at most one half. In particular arbitrarily many fixed primes
+can have rank exceeding one half simultaneously even when the sum of
+their scales exceeds one half. No claim is made for a single primary
+rank above one half at scale above one half, or for a general numerical
+Schanuel inequality.
+\end{abstract}
+\section{Model and theorem}
+Let $P<Q$ be squared distinct grid primes, $R=\min(P,Q/P)$ and
+$U=\min(P,\lfloor Q/(P-1)\rfloor)$. The established fixed-depth
+$(2,2)$ entropy bound and grounded-cycle replay
+\cite{replay,entropy} give
+\[
+ \log|G|\le\tfrac12P^2\log R+O(P^2).
+\]
+A signed square matrix of size $n\le U$ is realizable in
+$(P-1)\lfloor P/n\rfloor$ copies, with only additional unit pivots.
+The proof of that existing statement also permits disjoint left
+groups of different sizes $n_i\le U$, as long as their sum is at most
+$P$: each group uses its own left labels, and $n_i(P-1)\le Q$
+right blocks may be reused across distinct left groups with disjoint
+right-leaf intervals (total width at most $P\le Q$). Unused labels
+are filled by unit relations. See also the previous variable-group
+packing in \cite{variable}. We use this established
+replay, not a new proof of the underlying geometric model.
+
+Fix distinct torsion primes indexed by a finite set $E$ and prescribed
+scales $\lambda_i>0$. Write $C=1/2$ and define
+\[
+ \mathcal D=\{z\in([0,\tfrac12]\cup\{1\})^E:
+                    \sum_i\lambda_i z_i\le C\},\qquad
+ \mathcal K=\operatorname{conv}(\mathcal D).
+\]
+Here $z_i=1$ is a limiting full-rank block, not a finite matrix
+having no unit entries.
+\begin{theorem}[Synchronized exact mixed region]\label{main}
+For every $\rho\in\mathcal K$ and every sequence of grids with
+$R\to\infty$, there are square selections with no torsion outside
+$E$ and exactly
+\[
+  G_{(\ell_i)}\cong
+      (\mathbb Z/\ell_i^{e_i}\mathbb Z)^{h_i},\qquad
+ h_i=(\rho_i+o(1))P^2,\quad
+ e_i\log\ell_i=(\lambda_i+o(1))\log R .
+\]
+Consequently the global entropy necessity
+$\sum_i\lambda_i\rho_i\le1/2$ is sufficient on $\mathcal K$.
+Endpoints $\rho_i=0$ can be realized with $h_i=0$ exactly.
+\end{theorem}
+The previous exact low-half construction \cite{cyclo} covered vectors
+with every coordinate at most one half, and the previous shared-corner
+line construction \cite{star} covered arbitrary ranks when
+$\sum_i\lambda_i\le1/2$. The theorem strictly enlarges their union.
+The definition specifies a sufficient region, not a necessary
+condition for all possible signed constructions.
+
+\section{Synchronizing the exponents}
+We recall only the size/Smith statements needed from the preceding
+two constructions. The scalar-square signed augmentation of the
+projective incidence of dimension $d$ over $\mathbb F_\ell$
+has size $k=(\ell^d-\ell)/(\ell-1)$ and square
+$\ell^{d-2}I$. For the low-half cyclotomic module with power of two
+$b$, integer $1\le m\le b/2$, its signed matrix has size
+\[
+ n_L=b(b/2)(2k)^m,\qquad
+ \text{nonunit fraction }m/b,\qquad e_L=(b/2)(d-2).
+\]
+The monic division proof in \cite{cyclo} gives exactly one positive
+valuation $e_L$. For the orthogonal-line star with $a$ residual
+blocks and one unit corner, \cite{star} gives size
+\[
+ n_H=(a+1)(D_a k)^2,\qquad
+ D_a=\prod_{p<a}p^{\lceil\log_p a\rceil},\qquad
+ \text{nonunit fraction }a/(a+1),\qquad e_H=d-2.
+\]
+Both produce no unwanted torsion primes.
+
+By the definition of a convex hull, write
+$\rho=\sum_{v=1}^s w_v z^{(v)}$ with $z^{(v)}\in\mathcal D$,
+$w_v\ge0$, $\sum_v w_v=1$, and $s$ finite independent of grid size.
+Carath\'eodory permits $s\le |E|+1$.
+Choose powers of two $b\to\infty$ with $b=o(\log R)$ and
+integers $a\to\infty$ with $a\log a=o(\log R)$,
+for example both of order at most $\sqrt{\log\log R}$.
+Let $\eta\to0$ sufficiently slowly (e.g. $(\log R)^{-1/4}$ with
+these choices), and define once per prime
+\[
+ e_i=\frac b2\left\lfloor
+   \frac{2(1-\eta)\lambda_i\log R}{b\log\ell_i}\right\rfloor .
+\]
+These are common exponents across \emph{all} mixture blocks,
+and tend to infinity. For a local coordinate $0<z_i\le1/2$ set
+$m=\lfloor b z_i\rfloor$ and $d=2+2e_i/b$; for fixed positive $z_i$,
+$m\ge1$ eventually. Then the low-half module has exponent exactly
+$e_i$, rank fraction $m/b\to z_i$, and
+\[
+ \log n_L=2(m/b)e_i\log\ell_i+O_i(b+\log b).
+\]
+For $z_i=1$, use the star with $d=e_i+2$ and $a$ residual blocks.
+Its exponent is again exactly $e_i$, rank fraction $a/(a+1)\to1$,
+and $\log n_H=2e_i\log\ell_i+O_i(a\log a)$.
+For $z_i=0$ use the one-by-one identity. Tensor these signed modules
+within each type $v$; their integral Smith equivalences tensor, so
+primary counts multiply by the other dimensions and their exponents
+remain unchanged. The type size $n_v$ obeys
+\[
+ \log n_v\le(1-\eta)
+        \Bigl(2\sum_i\lambda_i z^{(v)}_i\Bigr)\log R
+           +o(\eta\log R)\le(1-\eta/2)\log R
+\]
+for all sufficiently large $R$. (The identity type is immediate.)
+Thus every nontrivial $n_v=o(U)$; the same holds for the identity.
+
+Now allocate $\lfloor w_vP/n_v\rfloor$ left groups of type $v$.
+Their total width is at most $P$, and
+$n_v\lfloor w_vP/n_v\rfloor=w_vP-O(n_v)=w_vP-o(P)$.
+Replay each nontrivial group with $P-1$ copies, respecting $n_v(P-1)\le Q$,
+and leave identity groups to unit fillers.
+No divisibility losses occur between distinct groups, since their
+presentations are direct sums. For prime $i$ every nonunit primary
+entry, anywhere in the global presentation, is exactly
+$\ell_i^{e_i}$. Its count divided by $P^2$ tends to the stated
+convex average. This proves Theorem~\ref{main}.
+
+\section{Equal scales: explicit sharp polytope}
+Let $|E|=J$ and $\lambda_i=\lambda>0$. Write
+$t=1/(2\lambda)=k+\alpha$ with $k=\lfloor t\rfloor$ and
+$0\le\alpha<1$. Define a decreasing finite vector $u$ by truncating
+the sequence
+\[
+  (\underbrace{1,\ldots,1}_{k},
+   \min(\alpha,1/2),\max(\alpha-1/2,0),0,\ldots)
+\]
+to length $J$.
+\begin{theorem}[Exact toolkit polytope]
+For equal scales, $\mathcal K$ consists exactly of the nonnegative
+vectors $\rho$ such that
+\[
+  \sum_{i\in S}\rho_i\le\sum_{j=1}^{|S|}u_j
+            \qquad(S\subseteq E).
+\]
+In particular, if $\alpha\le1/2$ the full sharp entropy region
+$0\le\rho_i\le1$, $\sum_i\rho_i\le t$ is attainable.
+If $\alpha>1/2$, the toolkit has just the additional constraints
+$\sum_{i\in S}\rho_i\le k+1/2$ for $|S|=k+1$ (when such subsets
+exist), together with the coordinate and total bounds.
+\end{theorem}
+\begin{proof}
+The vector $u$ and every permutation of it belong to $\mathcal D$.
+For $|S|\le k$, the bound is the coordinate cap. For $|S|=k+1$,
+if all coordinates there are one then the capacity is violated;
+otherwise at least one coordinate is at most one half. This proves
+the smaller of $k+1/2$ and $t$. For $|S|\ge k+2$, use the
+capacity $t$. The inequalities therefore hold on the convex hull.
+
+Conversely let $\rho$ satisfy them. For any linear functional with
+nonnegative coefficients, sort the coefficients $c_1\ge\cdots\ge c_J$,
+and set $c_{J+1}=0$. Summation by parts gives
+\[
+ c\cdot\rho\le\sum_{r=1}^J(c_r-c_{r+1})\sum_{j\le r}u_j
+                  =c\cdot u .
+\]
+For any negative coefficients set the corresponding coordinates of
+the maximizing permutation of $u$ to zero. This stays in
+$\mathcal D$, since lowering a full coordinate to zero or lowering
+a low coordinate is allowed. The same bound applies with all
+negative coefficients replaced by zero. Thus every linear functional
+on $\rho$ is bounded by its maximum on $\mathcal D$; separation
+gives $\rho\in\mathcal K$.
+\end{proof}
+For example $\lambda=1/4$ allows three distinct primes each with
+rank $2/3$, attaining the entropy boundary despite $\sum\lambda_i=3/4$.
+At $\lambda=1/5$ it allows four primes each with rank $5/8$ at
+full entropy. At $\lambda=2/7$ ($t=7/4$), three ranks
+$(7/12,7/12,7/12)$ attain full entropy, but $(1,3/4,0)$
+is outside this toolkit; no impossibility for arbitrary constructions
+is inferred.
+
+For unequal scales, the support function of $\mathcal K$ is also
+explicit: enumerate subsets $F$ of full coordinates with
+$\sum_{i\in F}\lambda_i\le1/2$, then fill the residual capacity by
+the ordinary fractional knapsack among the other coordinates,
+each capped at $1/2$, in decreasing order of positive coefficient
+per unit scale. Take the maximum over $F$. This is a finite exact
+membership/separation criterion for fixed rational data.
+For example $(\lambda_1,\lambda_2)=(3/10,1/2)$ and ranks $(4/5,2/5)$
+are realized by mixing $(1,2/5)$ with weight $4/5$ and
+$(0,2/5)$ with weight $1/5$. The old sum-of-scales criterion fails.
+
+\section{Verification and scope}
+The accompanying exact replay checks the convex support inequalities,
+signed modules with identical prime exponents across differing
+block types, and actual grounded-cycle row eliminations. This is a
+constructive application of standard convex hull separation, not a
+new claim about general knapsack polytopes or classical Smith theory.
+The new content is the simultaneous exact primary realization and
+synchronization. The general numerical conjecture remains unresolved;
+no Lean verification is claimed. AI assistance was used in research,
+proof development and verification.
+\begin{thebibliography}{9}
+\bibitem{replay} X. Wang, Cycle replay and sharp saturated entropy,
+\href{https://github.com/vexpaer/justsomepaper/commit/519674a06c6f712eb9dfe841769c24ec00a1de75}{commit 519674a0}, Dec. 2026.
+\bibitem{entropy} X. Wang, Sharp uniform Smith entropy via cycle-space projection,
+\href{https://github.com/vexpaer/justsomepaper/commit/b65dbbae58220e4b801fa36ea702778569d27bfd}{commit b65dbbae}, Dec. 2026.
+\bibitem{cyclo} X. Wang, Continuous primary rank below one half via cyclotomic signed modules,
+\href{https://github.com/vexpaer/justsomepaper/commit/ed4826144dee75a3c3243e761ea90c1a302568db}{commit ed482614}, Dec. 2026.
+\bibitem{star} X. Wang, Exact high-rank homocyclic Smith profiles via orthogonal line partitions,
+\href{https://github.com/vexpaer/justsomepaper/commit/9abc15a506efdbcc1c31dca335caff106bc8b988}{commit 9abc15a5}, Dec. 2026.
+\bibitem{variable} X. Wang, Sharp multiscale primary Smith profiles and high-rank homocyclic groups,
+\href{https://github.com/vexpaer/justsomepaper/commit/0901d2ab51d5e6cc5311d75afbf089b0ac776830}{commit 0901d2ab}, Dec. 2026.
+\end{thebibliography}
+\end{document}

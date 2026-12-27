@@ -1,0 +1,6 @@
+Finite-field cyclic torus checks: 228 generators, 5046 nonidentity powers PASS
+General Dq <= 20000: 5782 splits, 37926 torus orders, 629 balanced; split/nonsplit equality candidates eliminated [21, 8] PASS
+Semiprimes d <= 20000: 3808 non-twin pairs, baseline 30175 dimension-order and 47916 dimension-(n,h) candidates.
+Odd-prime-only filter leaves 41467; strict full-kernel leaves 24767 dimension-order and 36528 (n,h) candidates; 2645 dimensions lose orders, 2377 lower max order.
+Both projections necessarily injective in 280 dimensions by candidate sieve; 63 automatically mixed coupled dimensions; 4655 composite/power assignments excluded beyond prime-only and 20 strict-equality assignment exclusions (counts may overlap).
+Examples (p,q,old max,new max,old count,new count): [(3, 13, 7, 3, 3, 2), (3, 37, 19, 9, 4, 3), (3, 61, 31, 15, 5, 4), (3, 73, 37, 9, 4, 3), (3, 97, 49, 7, 4, 3), (3, 109, 55, 27, 7, 6), (3, 157, 79, 39, 5, 4), (3, 181, 91, 45, 9, 8), (3, 193, 97, 3, 3, 2), (3, 229, 115, 57, 7, 6), (3, 241, 121, 15, 6, 5), (3, 277, 139, 69, 5, 4)]

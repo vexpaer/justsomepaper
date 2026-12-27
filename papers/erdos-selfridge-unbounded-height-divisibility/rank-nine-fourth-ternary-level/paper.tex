@@ -1,0 +1,264 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A Fourth Ternary Level at Rank Nine and\\Joint Prime-Power Obstructions at Rank Ten\\for Odd Distinct Coverings}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a hypothetical finite odd distinct covering of the integers with period
+$Q$, we prove that $\omega(Q)\le9$ implies $81\mid Q$ with no restriction
+on other prime powers. For $\omega(Q)\le10$ and $v_3(Q)=3$, we prove
+that at least one of $3^35^47^2$, $3^35^37^3$, or
+$3^35^37^2 11^2 13^2$ divides $Q$. These strengthen existing
+unbounded-height divisibility obstructions. The proof completes the
+two possible depth-three ternary survivor trees, uses a nonuniform
+measure on their leaves, and computes a convex joint branch bound by
+exact rational arithmetic with an exact affine tail. The general
+Erd\H{o}s--Selfridge problem remains open.
+\end{abstract}
+\section{Statements}
+A finite odd distinct covering means a family of congruences
+$a_d\bmod d$ covering $\mathbb Z$, with all $d>1$ odd and pairwise
+distinct. Let $Q=\operatorname{lcm}(d)$ and $r=\omega(Q)$.
+We use the earlier results \cite{earlier,rankbounds}: $27\mid Q$ for
+$r\le12$, and for $r\le10$, the primes $3,5,7,11,13$ all divide
+$Q$; moreover if $r\le10$ and $v_3(Q)=3$, then
+$3^35^37^2=165375\mid Q$.
+\begin{theorem}
+Every such covering satisfies the following:
+\begin{enumerate}
+\item If $r\le9$, then $81\mid Q$.
+\item If $r\le10$ and $(v_3,v_5,v_7)=(3,3,2)$,
+then $v_{11},v_{13}\ge2$.
+\item Consequently, if $r\le10$ and $v_3=3$, at least one of
+\[
+ 826875=3^35^47^2,\qquad 1157625=3^35^37^3,\qquad
+ 3381753375=3^35^37^2 11^2 13^2
+\]
+divides $Q$.
+\end{enumerate}
+\end{theorem}
+For rank ten and $v_3=3$, the smallest numerical bound given by
+these alternatives is
+$Q\ge 789706929886875$; the first alternative gives five times the
+previous rank-conditioned minimum. This is not an improvement on
+Fang's global period bound $Q>10^{15}$ \cite{fang}; the contribution
+is the unbounded-height divisibility information.
+\section{A convex branch bound}
+Suppose $v_3=3$. Complete the classes of moduli $3,9,27$ to disjoint
+pure-power classes. In increasing order of depth an overlapping finer
+class is contained in an earlier class, so can be moved without losing
+coverage; an absent class can be added. There are fourteen surviving
+leaves of the ternary depth-three tree, partitioned into two depth-one
+branches of sizes $(5,9)$ or $(6,8)$. In the first tree the five-leaf
+branch splits at depth two into cylinders with two and three leaves;
+the nine-leaf branch is complete. In the second tree the six-leaf
+branch splits into two three-leaf cylinders and the eight-leaf branch
+into one two-leaf and two three-leaf cylinders. Call these trees
+$0$ and $1$. Assign arbitrary nonnegative probabilities on the
+surviving leaves summing to one. Write $u_{b,d}$ for the largest
+mass of a depth-$d$ cylinder in branch $b\in\{0,1\}$ and
+$m_b=u_{b,1}$, so $m_0+m_1=1$. Pure ternary classes have zero mass.
+
+For subsequent primes $p_i$ with height $a_i$ and rational caps
+$1\le c_i\le p_i$, write
+\[
+ \sigma_i=\sum_{e=1}^{a_i}p_i^{-e},\quad
+ f_i(z)=(1-c_i+c_i z)_+,\quad
+ \Pr(T_i\ge e)=c_i p_i^{-e}\quad(1\le e\le a_i),
+ \quad U_i=\prod_{j<i}(1+T_j).
+\]
+The variables $T_i$ are independent and have zero tails above
+$a_i$, and the indexing starts with the first prime after $3$.
+At infinite height use $\sigma_i=1/(p_i-1)$.
+By the joint convex branch comparison of Fang \cite[Sections 3 and 5]{fang},
+which builds on the distortion method \cite{bbmst,dai}, the loss at
+stage $i$ is bounded by
+\begin{equation}\label{eq:bound}
+ L_i=\max_{A\in\{0,1\}^3}\mathbf E\max_{D\in\{0,1\}^3}
+ \sum_{b=0}^1\int_0^{m_b} f_i(\sigma_i Z_b(v))\,dv ,
+\quad
+ Z_b(v)=U_i+\sum_{d=1}^3
+   (\mathbf1_{A_d=b}+(U_i-1)\mathbf1_{D_d=b})
+       \mathbf1_{v\le u_{b,d}}.
+\end{equation}
+We recall the comparison to specify the role of the nonuniform measure.
+On each earlier prefix, the conditional density in prime $p_i$
+relative to uniform can be chosen at most $c_i$, giving bad-set mass
+$f_i(\alpha_i)$ where $\alpha_i$ is its uniform bad fraction.
+The conditional probability of every earlier depth-$e$ cylinder in
+prime $p_j$ is at most $c_jp_j^{-e}$. In a nonnegative weighted sum
+of indicators, the expectation of a convex increasing function is
+maximized under these probability bounds by nesting indicators using
+a shared uniform coordinate. This follows by telescoping the convex
+increments in order of decreasing bounds. Successively compare the
+nonternary coordinates backwards; the same geometric count $U_i$
+then bounds the available exponent vectors in both branches.
+For zero ternary depth, we may count all available vectors in both
+branches. For each positive ternary depth, the total $p_i$-weight of
+the zero nonternary exponent vector is at most $\sigma_i$, with a
+fixed allocation between branches before the comparison variables
+are sampled. All other available vectors have total weight at most
+$\sigma_i(U_i-1)$ and may be allocated adversarially after sampling.
+The within-branch convex comparison nests the ternary cylinders
+of masses at most $u_{b,d}$ using intervals of length $u_{b,d}$ in
+$[0,m_b]$. Positive weights and convexity allow the adversarial
+allocations at each depth to be maximized at endpoints, yielding
+$D$. Taking the expectation preserves convexity in the fixed
+zero-vector allocations, so their maximum also lies at endpoints,
+encoded by $A$ outside the expectation. This gives
+\eqref{eq:bound} without assuming independence between ternary branches.
+The union bound shows that $\sum_i L_i<1$ excludes coverage.
+
+For fixed caps and ternary measure the bound is increasing as a
+prime is decreased or its height increased: $\sigma_i$, the coupled
+geometric tail variables, and every integrand are monotone. Thus we
+may pad the prime support by adjoining larger unused primes, then
+compress to the first $r$ odd primes (or to the first nine or ten
+when using the asserted rank upper bound). The bounded small-prime
+coordinates in the profiles below are present and in the indicated
+positions by \cite{rankbounds}; the admissible caps in the compressed
+profile also work for the original one. Heights not explicitly
+bounded may be set to infinity. This comparison does not put an
+upper bound on $Q$.
+
+\section{Measures and finite exact evidence}
+For the first certificate we use the incoming Round 6 tree measures
+\[
+\begin{array}{c|cc}
+ & u_0 & u_1\\ \hline
+0 &(2/5,6/25,2/25)&(3/5,1/5,1/15)\\
+1 &(3/7,3/14,1/14)&(4/7,3/14,1/14).
+\end{array}
+\]
+Here the measure is uniform within each depth-one branch. For the
+two strengthened certificates choose a different pair:
+\[
+\begin{array}{c|cc}
+ & u_0 & u_1\\ \hline
+0 &(33/80,33/160,33/320)&(47/80,47/240,47/720)\\
+1 &(9/20,9/40,3/40)&(11/20,33/160,11/160).
+\end{array}
+\]
+These maxima are attained by actual measures: in the five-leaf
+branch of tree 0 put equal mass on the two surviving depth-two
+cylinders and distribute uniformly within each; the nine-leaf
+branch is uniform. In tree 1 the six-leaf branch is uniform; in
+the eight-leaf branch give relative masses $1/4,3/8,3/8$ to
+cylinders of sizes $2,3,3$, respectively, with uniform leaves
+inside each cylinder.
+
+For an exact finite evaluation retain product states $U_i<64$.
+The probability masses $w_i(u)=\Pr(U_i=u)$ are initialized by
+$w_1(1)=1$, and recursively convolved with
+$\Pr(1+T_i=e+1)=\Pr(T_i\ge e)-\Pr(T_i\ge e+1)$, with
+$\Pr(T_i\ge0)=1$. The total first moment is
+$\mu_i=\prod_{j<i}(1+c_j\sigma_j)$. The tail mass and tail first
+moment are therefore exactly
+\[
+ p_{\rm tail}=1-\sum_{u<64}w_i(u),\qquad
+ m_{\rm tail}=\mu_i-\sum_{u<64}u w_i(u).
+\]
+The states outside the cutoff cannot re-enter. For $U_i\ge64$ all
+positive parts in \eqref{eq:bound} are affine, since
+$\sigma_iU_i\ge1$ in every reference profile. For a fixed $A$,
+maximizing $D_d$ chooses the branch of greater $u_{b,d}$ at each
+depth independently. Set $M_d=\max_b u_{b,d}$,
+$s=1+\sum_d M_d$, $k_A=\sum_d(u_{A_d,d}-M_d)$.
+The omitted contribution for fixed $A$ is exactly
+\[
+ (1-c_i)p_{\rm tail}+c_i\sigma_i(s m_{\rm tail}+k_A p_{\rm tail}).
+\]
+For each retained state, maximize over all eight $D$ and sum the
+integral over the three interval lengths
+$u_{b,1}-u_{b,2},u_{b,2}-u_{b,3},u_{b,3}$.
+Add the exact tail before maximizing over $A$.
+
+There are three reference profiles:
+\begin{description}
+\item[V11.] Ten primes $3,5,7,11,13,17,19,23,29,31$;
+heights $a_3=3,a_5=3,a_7=2,a_{11}=1$, otherwise infinite.
+Use the first pair of measures and caps
+$(11/8,\allowbreak 3/2,\allowbreak 13/8,\allowbreak 3/2,\allowbreak 13/8,\allowbreak 29/16,\allowbreak 35/16,\allowbreak 37/16,\allowbreak 35/16)$
+for primes starting with $5$.
+\item[R9.] Nine primes $3,5,7,11,13,17,19,23,29$;
+heights $a_3=3$, all others infinite. Use the second pair of measures;
+tree 0 caps $(1380/1000,\allowbreak 3/2,\allowbreak 5/3,\allowbreak 3/2,\allowbreak 194/100,\allowbreak 9/5,\allowbreak 11/5,\allowbreak 7/3)$;
+tree 1 caps $(1393/1000,\allowbreak 3/2,\allowbreak 5/3,\allowbreak 1557/1000,\allowbreak 1820/1000,\allowbreak 9/5,\allowbreak 11/5,\allowbreak 7/3)$.
+\item[V13.] Ten primes as in V11; heights $a_3=3,a_5=3,a_7=2,a_{13}=1$,
+otherwise infinite. Use second pair of measures;
+tree 0 caps $(1375/1000,\allowbreak 1485/1000,\allowbreak 5/3,\allowbreak 1515/1000,\allowbreak 8/5,\allowbreak 9/5,\allowbreak 2053/1000,\allowbreak 7/3,\allowbreak 15/7)$;
+tree 1 caps $(1386/1000,\allowbreak 1485/1000,\allowbreak 5/3,\allowbreak 1507/1000,\allowbreak 8/5,\allowbreak 9/5,\allowbreak 11/5,\allowbreak 7/3,\allowbreak 15/7)$.
+\end{description}
+The accompanying exact integer verifier evaluates every bound.
+\begin{center}\begin{tabular}{cccc}
+\toprule
+Profile&Tree&$10^9\sum_iL_i$ upper&Result\\
+\midrule
+V11&0&999779132&excluded\\
+V11&1&972448323&excluded\\
+R9&0&999180646&excluded\\
+R9&1&966625288&excluded\\
+V13&0&995400345&excluded\\
+V13&1&962205570&excluded\\
+\bottomrule
+\end{tabular}\end{center}
+The code compares the direct branch-depth integral to an independent
+population-count implementation for $150016$ finite state/assignment
+combinations, and compares the affine tail formula directly against
+all allocations at $U=64,65,127$ for $9984$ checks. Each certified upper
+bound is below one. Exact numerator and denominator for each total
+are printed in the verification log.
+
+R9 rules out $v_3=3$ when $r\le9$; the earlier result $27\mid Q$
+therefore gives $81\mid Q$. V11 and V13 exclude the positive heights
+$v_{11}=1$ and $v_{13}=1$, respectively, in the stated rank-ten
+profile. Absence of either prime was already excluded in
+\cite{rankbounds}. Together with the prior constraints
+$v_5\ge3,v_7\ge2$ for $v_3=3$ this proves the theorem.
+
+\section{Scope}
+Schroeder's unrestricted support theorem forces at least nine distinct
+primes \cite{schroeder}; it does not exclude all rank-nine covers.
+Eriksson's divisibility dichotomy \cite{eriksson} forces
+$315\mid Q$ or another divisor with additional ternary rigidity,
+not a fourth power of three in all rank-nine covers. Fang's
+bounded-period exclusion and his branch comparison are essential
+prior inputs. The present proofs handle arbitrary heights outside
+the displayed constraints, so the assertions do not merely exclude
+small periods. Targeted comparison has not identified identical
+unbounded-height rank-nine/fourth-level or rank-ten joint constraints;
+priority remains provisional.
+The work used AI assistance (Gemini2 Round 6, independent Dot exact
+verification and strengthened ternary measures). There is no Lean
+formalization here. Neither rank nine in full nor the general
+Erd\H{o}s--Selfridge problem is resolved.
+
+\begin{thebibliography}{9}
+\bibitem{bbmst} P. Balister, B. Bollob\'as, R. Morris, J. Sahasrabudhe,
+and M. Tiba, On the Erd\H{o}s covering problem: the density of the uncovered set,
+Invent. Math. 228 (2022), 377--414.
+\bibitem{dai} X. Dai, H. Li, J. Li, and S. Yi, On the moduli of distinct
+covering systems, arXiv:2611.15110 (2026).
+\bibitem{fang} C. Fang, The least common multiple of an odd distinct covering
+exceeds $10^{15}$, Hexagon 2612.01077v1 (2026),
+\url{https://hexagonmath.org/2612.01077v1}.
+\bibitem{schroeder} M. Schroeder, Nine prime divisors in odd distinct covering
+systems, v1.0.1 (2026), \url{https://doi.org/10.5281/zenodo.22759614}.
+\bibitem{eriksson} L. Eriksson, Universal q-Adic Tower Elimination and Sharp
+Divisibility Obstructions for Odd Distinct Covering Systems (2026),
+\url{https://airr.science/papers/ARR-2026-392V98PPV884X8SR/versions/v1/}.
+\bibitem{earlier} X. Wang, Unbounded-height small-prime divisibility constraints
+for odd distinct coverings, justsomepaper (2026),
+\url{https://github.com/vexpaer/justsomepaper/commit/0e217c4bb527e6283968578144525895db60a842}.
+\bibitem{rankbounds} X. Wang, Forced Small Primes and Joint Valuation Constraints
+in Odd Distinct Covering Systems, justsomepaper (2026),
+\url{https://github.com/vexpaer/justsomepaper/commit/45970ab97fac4a5d98bdf1ef20f9fd0d143c737f}.
+\end{thebibliography}
+\end{document}
+

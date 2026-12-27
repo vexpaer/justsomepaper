@@ -1,0 +1,106 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\ifdefined\pdfmapfile\pdfmapfile{+cm.map}\pdfmapfile{+cmextra.map}\pdfmapfile{+symbols.map}\pdfmapfile{+latxfont.map}\pdfmapfile{+euler.map}\fi
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={A nested crossed-zero spectral lift for mixed traces}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{A Nested Crossed-Zero Spectral Lift for Mixed Traces}
+\author{Ximing Wang}
+\date{December 24, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We strengthen the lower bound on the crossed zero-grade block of the symmetric and exterior mixed trace tensors by retaining both arbitrary-matrix components before a second tight-block lift. The resulting bound proves asymptotic rank strictly above the largest flattening for both families at every matrix size $a\ge46$, improving the prior threshold $47$. At $a=46$ both spectral values exceed $2120$, while the largest flattening dimension is $2116$. The liminf coefficient in the $a^{9/4}$ lower bound increases from $0.3814$ to greater than $0.3841$. No exact rank, matrix multiplication exponent, or unrestricted angular bound is asserted.
+\end{abstract}
+
+\section{The crossed block}
+Retain the common balanced tripod spectral point $\phi_0$ and notation $U_a,V_a,C_j$ of the preceding zero-grade companion \cite{prior}. The value of a rectangular multiplication tensor on dimensions $x,y,z$ is $(xyz)^{3/4}$ at this point. The controlled-fiber tight-block inequality used there follows from Strassen's tight-support asymptotic subrank theorem, and applies to every leg permutation without assuming arbitrary spectral symmetry.
+
+For an outer part split $d+e=a$, with $d\le e$, the crossed zero-grade block of $\operatorname{tr}(AST)$ is a tensor $Z_{d,e}$ whose arbitrary-matrix leg is the direct sum of the $d$-square and $e$-square coordinate spaces, and whose two other legs are rectangular $d$-by-$e$ cross coordinates. In either sign, after removing an invertible global sign, its trilinear polynomial is
+\[
+\sum_{i,k\in[d],j\in[e]} A^{(d)}_{ki}X_{ij}Y_{kj}
+ +\sum_{i,k\in[e],j\in[d]} A^{(e)}_{ki}X_{ji}Y_{jk}.
+\]
+The preceding proof restricted to the second sum, obtaining $(e^2d)^{3/4}$. Here the two sums are not a direct sum of tensors (they share the last two coordinate spaces), so additivity cannot be applied to the displayed expression.
+
+\begin{lemma}
+For $d=s+t$, $s,t\ge1$, put $q=483/625$. Then
+\[
+\phi_0(Z_{d,e})\ge
+2 e^{3(1+q)/4}(st)^{3(1-q/2)/4}.
+\tag{1}
+\]
+\end{lemma}
+\begin{proof}
+Partition the row labels $[d]$ into subparts of sizes $s,t$ with grades $0,1$. Give $X$ its row grade and $Y$ the negative of its row grade. For $A^{(d)}$ use the difference between its output row and input row grades, and for all $A^{(e)}$ use zero. The contraction polynomial is tight. The two opposite nonzero differences have disjoint prescribed row orientations, and each block is precisely rectangular multiplication on $s,t,e$, with value $(ste)^{3/4}$. Each same-side block has first grade zero and two second/third grades on the corresponding row subpart. Restrict its first leg to $A^{(e)}$, obtaining multiplication on $e,e,s$ or $e,e,t$. Thus their values are at least $(e^2s)^{3/4}$ and $(e^2t)^{3/4}$.
+
+Put mass $q/2$ on each same-side block and $(1-q)/2$ on each opposite-side block. The last two marginals are uniform on two labels; the first has masses $(q,(1-q)/2,(1-q)/2)$. The first entropy is $h(q)+1-q>1$, by the exact integer comparison
+\[
+1250^{142}625^{483}>2^{625}142^{142}483^{483}.
+\]
+The first marginal fixes each opposite-side mass; the other two marginals then fix each same-side mass. Consequently the entire fiber is a singleton. The tight-block lift gives the factor $2$ times the geometric mean of the four indicated block values, which is (1).
+\end{proof}
+For a balanced split $st=\lfloor d/2\rfloor\lceil d/2\rceil$, divide (1) by $(e^2d)^{3/4}$ to get
+\[
+2^{199/2500}(d/e)^{3(1-q)/4}
+\left(4st/d^2\right)^{3(1-q/2)/4}.
+\tag{2}
+\]
+This is strictly greater than one in the limit of balanced outer parts; the improvement is not obtained by illegally adding the two competing crossed orientations.
+
+\section{Finite threshold and asymptotic bound}
+The preceding zero-grade outer lift, with masses $\alpha/2$ on each repeated-$d$ orientation, $\beta/2$ on each repeated-$e$ orientation, and $v=1-\alpha-\beta$ on the crossed zero-grade block, gives
+\begin{align*}
+\min(\phi_0(U_a),\phi_0(V_a))
+\ge{}&2^{H_*}
+ C_d^{\alpha/2} C_e^{\beta/2}
+ d^{3\alpha/2+3\beta/4}e^{3\alpha/4+3\beta/2}
+ \phi_0(Z_{d,e})^v ,
+\end{align*}
+where $u=(\alpha+\beta)/2$ and
+\[
+H_*=\min\{H(u,u,v),H(\alpha/2,\beta/2,1-u)\}.
+\]
+The outer whole-fiber justification remains unchanged: each nonzero first grade contributes exactly one other diagonal, and the total prescribed diagonal mass equals the nonzero first mass; all-equal blocks contribute two and hence have zero mass in every joint law. The four repeated orientations and the crossed mass are individually fixed. In the nested lift (1), only the crossed block is further restricted.
+
+\begin{theorem}
+For all integers $a\ge46$, both asymptotic ranks exceed $a^2$, with spectral values greater than $2120$ at $a=46$. Moreover
+\[
+\liminf_{a\to\infty}
+\frac{\min(\phi_0(U_a),\phi_0(V_a))}{a^{9/4}}>0.3841.
+\]
+\end{theorem}
+\begin{proof}
+For $a=46$ take $d=22,e=24,s=t=11$, and
+$(\alpha,\beta,v)=(386,441,173)/1000$. The previous exact recurrence yields $C_{22}\ge4069/10000$ and $C_{24}\ge4073/10000$ (the exact grid floors are $406974465/10^9$ and $407318335/10^9$).
+Equation (1) gives $\phi_0(Z_{22,24})>1243$ by
+\[
+2^{2500}(24^2\cdot11)^{1449}(11^2\cdot24)^{426}>1243^{2500}.
+\]
+To verify the outer bound with integer arithmetic, put $M=4000$, and write
+$D_H=\max\{\prod_i n_i^{n_i},\prod_i m_i^{m_i}\}$ with
+$n=(1654,1654,692)$ and $m=(772,882,2346)$.
+Then $2^{MH_*}=M^M/D_H$. The exact comparison
+\[
+M^M4069^{772}4073^{882}22^{3639}24^{3804}1243^{692}
+>D_H\,10000^{1654}\,2120^M
+\]
+proves the claim. The previous theorem already covers every $a\ge47$.
+
+For the limiting coefficient use balanced outer and inner splits. The previous recurrence has $\liminf C_j\ge2^{-625/483}>4078/10000$. Formula (2) has limiting factor $2^{199/2500}>1056/1000$, verified by $1056^{2500}<1000^{2500}2^{199}$. With $\alpha=\beta=436/1000$, $v=128/1000$, the limiting lower coefficient is at least
+\[
+\frac{2^{H_*}(4078/10000)^{436/1000}(1056/1000)^{128/1000}}{2^{9/4}}
+>0.3841 .
+\]
+The final comparison is exact: use $M=2000$ and raise to $4M$ to remove all rational exponents. Since $\phi_0\le\widetilde R$, this completes the proof.
+\end{proof}
+
+\section{Scope and verification}
+The accompanying \texttt{verify\_crossed\_zero.py} imports the preceding exact recurrence verifier, independently checks all displayed powers and replays 97,608 signed contraction coefficients across both signs, unequal sizes and all internal row splits. Numeric optimization was used only to locate rational masses; no floating-point comparisons are needed for the certificate. The analytic proof is over $\mathbb C$, at the common balanced point. No claim for sizes below 46, exact ranks, all spectral points, general tensor exponent, or unrestricted incidence angle. Targeted literature search found no equivalent nested crossed-zero refinement; the underlying spectral point and tight-support theorem are prior. AI assistance was used in proof exploration, drafting and verification. No Lean formalization is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{zhou} H. Zhou, \emph{Asymptotic spectral geometry and the complexity of tensors}, \url{https://arxiv.org/abs/2611.38525}.
+\bibitem{prior} X. Wang, \emph{Zero-Grade Block Lifts for Symmetric and Exterior Mixed Traces}, preceding companion, December 24, 2026.
+\bibitem{strassen} V. Strassen, Degeneration and complexity of bilinear maps: some asymptotic spectra, J. Reine Angew. Math. 413 (1991), 127--180.
+\end{thebibliography}
+\end{document}

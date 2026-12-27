@@ -1,0 +1,2 @@
+import ChordalRing
+#print axioms ChordalRing.javaid_2013_chordal_ring_antimagic

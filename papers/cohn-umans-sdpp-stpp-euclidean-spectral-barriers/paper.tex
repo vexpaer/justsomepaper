@@ -1,0 +1,392 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\geometry{margin=1in}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\SLOCC}{\mathrm{SLOCC}}
+\newcommand{\LU}{\mathrm{LU}}
+\newcommand{\EPR}{\mathrm{EPR}}
+\newcommand{\GHZ}{\mathrm{GHZ}}
+\newcommand{\USP}{\mathrm{USP}}
+\newcommand{\sUSP}{\mathrm{sUSP}}
+\newcommand{\TPP}{\mathrm{TPP}}
+\newcommand{\STPP}{\mathrm{STPP}}
+\newcommand{\SDPP}{\mathrm{SDPP}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Rtilde}{\widetilde{R}}
+
+\title{\textbf{Euclidean-Spectral Bounds for the Cohn--Umans Framework}}
+
+\author{Ximing Wang}
+\date{December 13, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We derive quantitative upper bounds from the cited spectral theorems across the Cohn--Umans (FOCS 2003) and Cohn--Kleinberg--Szegedy--Umans (CKSU, FOCS 2005) group-theoretic framework for fast matrix multiplication by combining group-algebra tensor restrictions with the Euclidean geometry of Strassen's asymptotic spectrum of tensors ($\omega_{\F} = 9/4$ and the exact third-order spectrahedral edge-weight region $\mathcal{P}_{3,\F}$ established in November--December 2026). Our results hold with \emph{no bounded-exponent or bounded-rank hypothesis} on the underlying finite groups and separate single-copy exact finite-group inequalities from asymptotic capacity barriers:
+\begin{enumerate}
+  \item \textbf{Exact Spectrahedral STPP \& Non-Abelian QFT SLOCC Barrier (Theorem~\ref{thm:stpp-spectrahedron}):} For every finite group $G$ and every field $\F$ with $\operatorname{char}(\F)\nmid |G|$ over which $\F[G] \cong \bigoplus_{\rho \in \widehat{G}} M_{d_\rho}(\F)$ splits (in particular $\F=\C$, where the group-algebra tensor $T_{\C[G]}$ is the tripartite quantum state decomposed by the non-abelian Quantum Fourier Transform), any simultaneous triple product property (STPP) realization of $\langle a_1,b_1,c_1\rangle,\dots,\langle a_n,b_n,c_n\rangle$ in $G$ satisfies the exact single-copy inequality
+  \[\sum_{i=1}^n a_i^{\theta_1} b_i^{\theta_2} c_i^{\theta_3} \le \sum_{\rho\in\widehat{G}} d_\rho^{\theta_1+\theta_2+\theta_3} \qquad \text{for all } (\theta_1,\theta_2,\theta_3) \in \mathcal{P}_{3,\F}.\]
+  When $G=H$ is abelian, the right-hand side is identically $|H|$, yielding the exact rectangular barrier $n \cdot 2^{\Psi(\log_2 a,\log_2 b,\log_2 c)} \le |H|$ for uniform STPP constructions.
+  \item \textbf{Unconditional Refutation of CKSU (FOCS 2005) Conjecture 4.7 (Theorem~\ref{thm:sdpp-refutation}):} For every finite group $H$ and any $n$ pairs $(A_i,B_i)_{i=1}^n$ satisfying the simultaneous double product property (SDPP), $\sum_{i=1}^n (|A_i||B_i|)^{9/8} \le (\sum_{\rho\in\widehat{H}} d_\rho^{9/4})^{3/2}$. For arbitrary finite abelian groups $H$ (including cyclic groups $\Z_N$ of unbounded exponent, where the slice-rank/cap-set barriers of Blasiak et al.\ 2017 fail and Pratt's 2023 skew-corner route was blocked by Beker 2024/2025), this forces the exact linear facet $9\alpha \le 12\beta - 8$, truncating the CKSU Proposition~4.6 polytope across $\beta \in (5/3, 8/3)$ and forcing $\alpha \le 16/9 < 2$ at $\beta=2$ (an explicit $2/9$ exponent gap).
+  \item \textbf{Composition-Dependent Strong USP \& $H$-Chart Bounds Beating Cap-Set Barriers (Theorem~\ref{thm:usp-skew}):} For local strong USPs $U \subseteq \{1,2,3\}^k$ of symbol composition $p=(p_1,p_2,p_3)$ with $p_1 \ge p_2 \ge p_3 > 0$, the rectangular spectral bound yields $C_{\sUSP}(p) \le \min_{m \ge 3} m / (m-1)^{\Psi(p_1,p_2,p_3)}$. Whereas the tricolored cap-set bound degrades as $p_1$ grows, $\Psi(p)$ strictly increases, giving a sharp phase transition at $p_1^* \approx 0.348577$ beyond which the Euclidean-spectral bound strictly dominates the best known cap-set/slice-rank bound. The same mechanism yields universal rectangular capacity bounds for arbitrary $H$-charts (CKSU Definition~6.5).
+  \item \textbf{Non-Abelian TPP Capacity Phase Diagram (Theorem~\ref{thm:nonabelian-tpp}):} For every finite group $G$, $\beta(G) \le (\sum_{\rho\in\widehat{G}} d_\rho^{9/4})^{4/3} \le D(G)^{1/3}|G|^{4/3}$, strictly beating Neumann's (2011) refined bound $2^{-3/2}|G|^{3/2}$ whenever $D(G) < 2^{-9/2}|G|^{1/2}$, and beating Neumann's general, coset, and Sawin's (2022) quasirandom bounds simultaneously on all extraspecial $p$-groups $p^{1+2k}$ (including the Heisenberg groups $H_3(\F_p)$) for every prime $p \ge 509$ and $k \ge 1$.
+\end{enumerate}
+\end{abstract}
+
+\noindent\textbf{Verification and Formalization Status.} All symbolic identities, sum-of-squares positivity certificates, polytope vertices, and 55-digit numerical bounds are independently verified by the companion Python script \texttt{verify\_round13.py} (SymPy + \texttt{mpmath}, 5/5 suites passing). \emph{Formalization status: Unformalized} (no Lean~4 formalization is claimed for this note). All results depend explicitly on the Euclidean asymptotic-spectrum theorems of OpenAI~\cite{OpenAI379} and Zhou~\cite{Zhou2026}.
+
+\section{Introduction and Historical Context}
+
+In 2003, Cohn and Umans~\cite{CU03} introduced a group-theoretic framework for fast matrix multiplication by embedding matrix multiplication into the multiplication of a finite group algebra $\C[G]$ via triples of subsets $(S,T,U)$ satisfying the \emph{triple product property} (TPP). In 2005, Cohn, Kleinberg, Szegedy, and Umans (CKSU)~\cite{CKSU05} developed this framework into a systematic theory encompassing the \emph{simultaneous triple product property} (STPP), the \emph{simultaneous double product property} (SDPP), \emph{uniquely solvable puzzles} (USPs), \emph{strong USPs}, and general \emph{$H$-charts}, obtaining $\omega < 2.41$ and advancing two flagship conjectures---each of which would imply $\omega = 2$:
+\begin{itemize}
+  \item \textbf{CKSU Conjecture 3.4 (Combinatorial / Strong USP Conjecture):} The strong USP capacity equals $3/2^{2/3} \approx 1.88988$.
+  \item \textbf{CKSU Conjecture 4.7 (Algebraic / ``Two Families'' Abelian SDPP Conjecture):} For arbitrarily large $n$, there exists a finite abelian group $H$ of order $|H| = n^{2+o(1)}$ and $n$ pairs of subsets $(A_i,B_i)_{i=1}^n$ satisfying the SDPP such that $|A_i||B_i| \ge n^{2-o(1)}$ for all $i$.
+\end{itemize}
+
+Following the polynomial-method breakthrough on cap sets by Croot--Lev--Pach~\cite{CLP17} and Ellenberg--Gijswijt~\cite{EG17}, Blasiak, Church, Cohn, Grochow, Naslund, Sawin, and Umans~\cite{BCC+17} used Tao's slice rank and quantitative GIT instability to bound tricolored sum-free sets in abelian groups of \emph{bounded exponent}. That breakthrough disproved CKSU Conjecture~3.4 (since strong USPs embed into $\F_3^k$, which has exponent $3$) and ruled out achieving $\omega = 2$ via STPP constructions in any family of abelian groups of bounded exponent. Crucially, however, Blasiak et al.~\cite[Section~2, p.~5]{BCC+17} emphasized that their slice-rank barrier does \emph{not} apply to abelian groups with large cyclic factors (such as $\Z_N$), because Behrend's construction~\cite{Beh46} yields $3$-AP-free (hence tricolored sum-free) subsets of size $|H|^{1-o(1)}$; consequently, CKSU Conjecture~4.7 remained completely open.
+
+In 2023, Pratt~\cite{Pratt23} launched a new additive-combinatorial attack on CKSU Conjecture~4.7 via \emph{skew corner-free sets} in $[n]^2$, proving that an upper bound of $O(n^{4/3-\varepsilon})$ on skew corner-free sets would refute CKSU Conjecture~4.7 across all abelian groups (including cyclic groups). However, in 2024--2025, Pohoata--Zakharov and Beker~\cite{Beker25} constructed skew corner-free sets of size $n^2 \exp(-O(\sqrt{\log n})) \gg n^{4/3}$, closing off the skew-corner route and leaving CKSU Conjecture~4.7 unresolved after two decades.
+
+\subsection{The Five-Step Euclidean-Spectral Reduction Chain}
+In November--December 2026, the Euclidean-geometry program for Strassen's asymptotic spectrum of tensors~\cite{OpenAI379,Zhou2026} established that over every field $\F$, the matrix multiplication exponent is $\omega_{\F} = 9/4$ and characterized the exact third-order spectral edge-weight region $\mathcal{P}_{3,\F}$ as a $3 \times 3$ spectrahedron whose support function is the exact rectangular matrix multiplication exponent $\Psi(r_1,r_2,r_3)$. Our paper executes the following five-step reduction chain cleanly and explicitly:
+\begin{enumerate}
+  \item \textbf{Original Problem:} Combinatorial/algebraic capacity problems in finite groups and puzzles: CKSU Conjecture~4.7 (abelian SDPP), arbitrary-group STPP/TPP capacities $\beta(G)$, composition-dependent strong USP capacity $C_{\sUSP}(p)$, and $H$-chart capacities.
+  \item \textbf{Tensor / Quantum Object:} The structure tensor $T_{\F[G]} = \sum_{g,h\in G} e_g \otimes e_h \otimes e_{gh}$ of the group algebra $\F[G]$ (over $\C$, the tripartite quantum state $|\Psi_G\rangle$), and the direct sum of matrix multiplication tensors $\bigoplus_{i=1}^n \langle a_i,b_i,c_i\rangle$ (equivalently, tripartite EPR-triangle entangled states).
+  \item \textbf{Admissible Transformations:} By Maschke's theorem and the Wedderburn--Artin decomposition (quantumly, the non-abelian Quantum Fourier Transform, which is a local unitary equivalence $\LU \subset \SLOCC$), $T_{\F[G]} \cong \bigoplus_{\rho \in \widehat{G}} \langle d_\rho, d_\rho, d_\rho\rangle$ whenever $\operatorname{char}(\F)\nmid |G|$ and $\F[G]$ splits. Any STPP realization of $(a_i,b_i,c_i)_{i=1}^n$ in $G$ induces an exact \emph{single-copy restriction} (combinatorial zero-error SLOCC projection) $\bigoplus_{i=1}^n \langle a_i,b_i,c_i\rangle \le T_{\F[G]}$; any SDPP realization in $H$ induces an asymptotic wreath-product restriction via CKSU Theorems~4.3--4.4.
+  \item \textbf{Specific Geometric Inequality:} Evaluating spectral points $\phi_\theta \in \Delta(\mathcal{T}_3(\F))$ parameterized by the Euclidean elliptope spectrahedron $\mathcal{P}_{3,\F} = \{P \in \mathbb{S}^3 : P_{ii}=0,\ J - 2P \succeq 0,\ \sum_{i<j} P_{ij} \ge 2\}$ (where $\theta_{jk} = \frac{1}{4}\|u_j - u_k\|_2^2$ for unit vectors $u_1,u_2,u_3 \in \mathbb{S}^2$) yields additivity on direct sums, monotonicity under single-copy restriction, and the exact rectangular support function $\Psi(r_1,r_2,r_3) = \sup_{\theta \in \mathcal{P}_{3,\F}} \sum_j r_j \theta_j$.
+  \item \textbf{Conclusions for Original Problems:} Exact single-copy spectrahedral STPP inequalities (Theorem~\ref{thm:stpp-spectrahedron}), unconditional refutation of CKSU Conjecture~4.7 with the exact facet $9\alpha \le 12\beta - 8$ (Theorem~\ref{thm:sdpp-refutation}), composition-dependent strong USP and $H$-chart bounds that beat the cap-set/slice-rank bound for all skewed profiles with $p_1 > 0.348577$ (Theorem~\ref{thm:usp-skew}), and an exact non-abelian TPP capacity phase diagram beating Neumann and Sawin on extraspecial $p$-groups for all primes $p \ge 509$ (Theorem~\ref{thm:nonabelian-tpp}).
+\end{enumerate}
+
+\section{Preliminaries: Group-Algebra Tensors and the Third-Order Spectrahedron}
+
+\subsection{TPP, STPP, SDPP, and Strong USPs}
+We recall the standard definitions from~\cite{CU03,CKSU05}. For a subset $S$ of a finite group $G$, let $Q(S) = \{s_1 s_2^{-1} : s_1,s_2 \in S\}$ denote its right quotient set.
+\begin{definition}[TPP, STPP, SDPP~\cite{CU03,CKSU05}]
+Let $G$ be a finite group.
+\begin{enumerate}
+  \item Non-empty subsets $S,T,U \subseteq G$ satisfy the \emph{triple product property} (TPP) if for all $q_1 \in Q(S)$, $q_2 \in Q(T)$, $q_3 \in Q(U)$, $q_1 q_2 q_3 = 1 \implies q_1 = q_2 = q_3 = 1$. The \emph{TPP capacity} of $G$ is $\beta(G) := \max\{|S||T||U| : (S,T,U) \text{ satisfies TPP in } G\}$.
+  \item Triples $(S_i,T_i,U_i)_{i=1}^n$ in $G$ satisfy the \emph{simultaneous triple product property} (STPP) if each $(S_i,T_i,U_i)$ satisfies the TPP and, for all $i,j,k \in [n]$ and $s_i \in S_i, s'_j \in S_j, t_j \in T_j, t'_k \in T_k, u_k \in U_k, u'_i \in U_i$,
+  \[s_i (s'_j)^{-1} t_j (t'_k)^{-1} u_k (u'_i)^{-1} = 1 \implies i = j = k.\]
+  \item Pairs $(A_i,B_i)_{i=1}^n$ in $G$ satisfy the \emph{simultaneous double product property} (SDPP) if for each $i$, $q_1 q_2 = 1$ ($q_1 \in Q(A_i), q_2 \in Q(B_i)$) implies $q_1=q_2=1$, and for all $i,j,k \in [n]$ and $a_i \in A_i, a'_j \in A_j, b_j \in B_j, b'_k \in B_k$,
+  \[a_i (a'_j)^{-1} b_j (b'_k)^{-1} = 1 \implies i = k.\]
+\end{enumerate}
+\end{definition}
+
+For positive integers $a,b,c$, let $\langle a,b,c\rangle \in \F^{ab} \otimes \F^{bc} \otimes \F^{ca}$ denote the matrix multiplication tensor. In quantum information terminology over $\F=\C$, $\langle a,b,c\rangle = \EPR_a(1,2) \otimes \EPR_b(2,3) \otimes \EPR_c(3,1)$ is the tripartite EPR-triangle state. A tensor $T$ \emph{restricts} to $T'$ (written $T' \le T$) if $T' = (A \otimes B \otimes C)\cdot T$ for linear maps $A,B,C$ (equivalently, $T \to T'$ is achievable by single-copy deterministic SLOCC).
+
+\begin{lemma}[Single-Copy Group-Algebra Restriction~\cite{CU03,CKSU05}]
+\label{lem:group-restriction}
+Let $G$ be a finite group and let $\F$ be a field with $\operatorname{char}(\F)\nmid |G|$ over which the group algebra splits as $\F[G] \cong \bigoplus_{\rho \in \widehat{G}} M_{d_\rho}(\F)$ (in particular, $\F = \C$ with character degrees $\{d_\rho\}_{\rho\in\widehat{G}}$ satisfying $\sum_\rho d_\rho^2 = |G|$).
+\begin{enumerate}
+  \item The structure tensor $T_{\F[G]}$ is isomorphic under invertible local maps to $\bigoplus_{\rho \in \widehat{G}} \langle d_\rho, d_\rho, d_\rho\rangle$.
+  \item If $(S_i,T_i,U_i)_{i=1}^n$ satisfy the STPP in $G$ with $(a_i,b_i,c_i) = (|S_i|,|T_i|,|U_i|)$, then we have the exact single-copy restriction
+  \[\bigoplus_{i=1}^n \langle a_i, b_i, c_i\rangle \le T_{\F[G]} \cong \bigoplus_{\rho \in \widehat{G}} \langle d_\rho, d_\rho, d_\rho\rangle.\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Part~(1) is the Wedderburn--Artin algebra isomorphism. For clarity, the complex \emph{unitary} Fourier transform, with the counting inner product and the Frobenius metric on each block, gives the weighted block tensor $\bigoplus_\rho\sqrt{|G|/d_\rho}\,\langle d_\rho,d_\rho,d_\rho\rangle$. In fact $\widehat{f*h}_\rho=\sqrt{|G|/d_\rho}\,\widehat f_\rho\widehat h_\rho$. Removing the block scalars is invertible local rescaling, not generally a local unitary. For example, for $S_3$ the normalized unweighted block tensor has one-leg eigenvalues $1/10$ twice and $1/5$ four times, whereas the group tensor has six copies of $1/6$. Part~(2) is the tensor reformulation of CKSU~\cite[Theorem~5.3]{CKSU05}: embedding the $i$-th pair of matrices $(M^{(i)}, N^{(i)})$ via $\sum_{i=1}^n \sum_{s\in S_i, t\in T_i} M^{(i)}_{s,t} s^{-1}t$ and $\sum_{i=1}^n \sum_{t'\in T_i, u\in U_i} N^{(i)}_{t',u} (t')^{-1}u$ in $\F[G]$ and reading off the coefficients of $s^{-1}u$ ($s\in S_i, u\in U_i$) defines explicit linear maps on the three tensor factors realizing $\bigoplus_{i=1}^n \langle a_i,b_i,c_i\rangle$ as a single-copy restriction of $T_{\F[G]}$.
+\end{proof}
+
+\subsection{The Exact Third-Order Spectral Edge-Weight Spectrahedron}
+Let $\Delta(\mathcal{T}_3(\F))$ denote Strassen's asymptotic spectrum of order-$3$ tensors over $\F$~\cite{Strassen88}: every $\phi \in \Delta(\mathcal{T}_3(\F))$ is a map to $\R_{\ge 0}$ that is additive under direct sums, multiplicative under Kronecker products, monotone under single-copy restriction ($T' \le T \implies \phi(T') \le \phi(T)$), and normalized by $\phi(\langle 1,1,1\rangle) = 1$ and $\phi(\GHZ_d) = d$.
+
+\begin{proposition}[Euclidean Geometry of the Third-Order Spectrum~\cite{OpenAI379,Zhou2026}]
+\label{prop:spectrahedron}
+For every field $\F$, define the spectrahedron of $3\times 3$ symmetric edge-weight matrices
+\begin{equation}
+\label{eq:P3F}
+\mathcal{P}_{3,\F} := \left\{ P = \begin{pmatrix} 0 & \theta_1 & \theta_3 \\ \theta_1 & 0 & \theta_2 \\ \theta_3 & \theta_2 & 0 \end{pmatrix} \in \mathbb{S}^3 \;\middle|\; J - 2P \succeq 0, \quad \theta_1 + \theta_2 + \theta_3 \ge 2 \right\},
+\end{equation}
+where $J$ is the $3\times 3$ all-ones matrix. Then:
+\begin{enumerate}
+  \item (\cite[Theorem~1.6]{Zhou2026}, \cite{OpenAI379}) For every $\theta = (\theta_1,\theta_2,\theta_3) \in \mathcal{P}_{3,\F}$, there exists a spectral point $\phi_\theta \in \Delta(\mathcal{T}_3(\F))$ such that for all positive integers $a,b,c$,
+  \[\phi_\theta(\langle a, b, c\rangle) = a^{\theta_1} b^{\theta_2} c^{\theta_3}.\]
+  \item Every $\theta \in \mathcal{P}_{3,\F}$ satisfies $\theta_1 + \theta_2 + \theta_3 \le \frac{9}{4}$, with equality uniquely at $\theta = (\frac{3}{4}, \frac{3}{4}, \frac{3}{4})$ (corresponding to $\omega_{\F} = 9/4$).
+  \item For all real $r_1 \ge r_2 \ge r_3 > 0$, the support function of $\mathcal{P}_{3,\F}$ is the exact rectangular matrix multiplication exponent
+  \begin{equation}
+  \label{eq:Psi}
+  \Psi(r_1,r_2,r_3) := \max_{\theta \in \mathcal{P}_{3,\F}} (r_1 \theta_1 + r_2 \theta_2 + r_3 \theta_3) = r_1 + r_2 + \frac{[(r_1 + r_2)r_3 - r_1 r_2]_+^2}{4 r_1 r_2 r_3},
+  \end{equation}
+  where $[x]_+ := \max(x,0)$.
+  \item For all $r_1 \ge r_2 \ge r_3 > 0$, $\Psi(r_1,r_2,r_3) \ge \frac{3}{4}(r_1+r_2+r_3)$, with equality if and only if $r_1 = r_2 = r_3$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Part~(1) is Theorem~1.6 of~\cite{Zhou2026} (building on the Euclidean Hilbert-space placement construction of~\cite{OpenAI379}). For Part~(2), let $\mathbf{1} = (1,1,1)^\top$. Since $J - 2P \succeq 0$, we have $0 \le \mathbf{1}^\top (J - 2P) \mathbf{1} = 9 - 4(\theta_1+\theta_2+\theta_3)$, giving $\theta_1+\theta_2+\theta_3 \le 9/4$; equality holds iff $(J - 2P)\mathbf{1} = 0$, which forces $3 - 2\theta_1 - 2\theta_3 = 3 - 2\theta_1 - 2\theta_2 = 3 - 2\theta_2 - 2\theta_3 = 0$, i.e., $\theta_1=\theta_2=\theta_3=3/4$.
+
+For Part~(3), when $(r_1+r_2)r_3 \le r_1 r_2$, the vertex $\theta = (1,1,0) \in \mathcal{P}_{3,\F}$ (where $J - 2P$ has rows $(1,-1,1),(-1,1,-1),(1,-1,1)$, rank $1$, PSD) achieves $r_1 + r_2$, matching~\eqref{eq:Psi}. In the active regime $(r_1+r_2)r_3 > r_1 r_2$, direct differentiation of $\Psi$ yields
+\[\theta_1^* = \frac{(r_1 r_2 + r_1 r_3 - r_2 r_3)(r_1 r_2 + r_1 r_3 + r_2 r_3)}{4 r_1^2 r_2 r_3}, \quad \theta_2^* = \frac{(r_1 r_2 - r_1 r_3 + r_2 r_3)(r_1 r_2 + r_1 r_3 + r_2 r_3)}{4 r_1 r_2^2 r_3},\]
+\[\theta_3^* = \frac{((r_1+r_2)r_3 - r_1 r_2)(r_1 r_2 + r_1 r_3 + r_2 r_3)}{4 r_1 r_2 r_3^2}.\]
+By Euler's identity for positively $1$-homogeneous functions, $r_1\theta_1^* + r_2\theta_2^* + r_3\theta_3^* = \Psi(r_1,r_2,r_3)$, and a direct symbolic calculation (verified in \texttt{verify\_round13.py}, Suite~1) shows $\det(J - 2P^*) = 0$ with all $2\times 2$ principal minors nonnegative, so $\theta^* \in \partial \mathcal{P}_{3,\F}$.
+
+For Part~(4), if $(r_1+r_2)r_3 \le r_1 r_2$, then $r_3 \le \frac{r_1 r_2}{r_1+r_2} \le \frac{r_1+r_2}{4}$, so $\frac{3}{4}(r_1+r_2+r_3) \le \frac{15}{16}(r_1+r_2) < r_1+r_2 = \Psi(r_1,r_2,r_3)$. In the active regime, $4r_1r_2r_3(\Psi-\tfrac34\sum_i r_i)$ is one half of the sum of squared pairwise differences of $r_1r_2,r_1r_3,r_2r_3$, which is nonnegative with equality exactly when all three $r_i$ coincide.
+\end{proof}
+
+\section{Exact Spectrahedral STPP Inequalities and QFT SLOCC Barriers}
+
+\begin{theorem}[Single-Copy Spectrahedral STPP Inequality]
+\label{thm:stpp-spectrahedron}
+Let $G$ be any finite group and $\F$ any field with $\operatorname{char}(\F)\nmid |G|$ such that $\F[G] \cong \bigoplus_{\rho\in\widehat{G}} M_{d_\rho}(\F)$ (in particular $\F=\C$). If $(S_i,T_i,U_i)_{i=1}^n$ satisfy the STPP in $G$ with $(a_i,b_i,c_i) = (|S_i|,|T_i|,|U_i|)$, then for every $\theta = (\theta_1,\theta_2,\theta_3) \in \mathcal{P}_{3,\F}$,
+\begin{equation}
+\label{eq:stpp-spec}
+\sum_{i=1}^n a_i^{\theta_1} b_i^{\theta_2} c_i^{\theta_3} \le \sum_{\rho \in \widehat{G}} d_\rho^{\theta_1 + \theta_2 + \theta_3}.
+\end{equation}
+In particular, if $G = H$ is any finite abelian group (of arbitrary exponent and arbitrary rank), then
+\begin{equation}
+\label{eq:abelian-stpp-spec}
+\sup_{\theta \in \mathcal{P}_{3,\F}} \sum_{i=1}^n a_i^{\theta_1} b_i^{\theta_2} c_i^{\theta_3} \le |H|.
+\end{equation}
+For a uniform STPP construction ($a_i = a, b_i = b, c_i = c$ for all $i \in [n]$) in any finite abelian group $H$, this specializes to the exact rectangular barrier
+\begin{equation}
+\label{eq:abelian-uniform-stpp}
+n \cdot 2^{\Psi(\log_2 a,\, \log_2 b,\, \log_2 c)} \le |H|.
+\end{equation}
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:group-restriction}(2), $\bigoplus_{i=1}^n \langle a_i,b_i,c_i\rangle \le \bigoplus_{\rho\in\widehat{G}} \langle d_\rho, d_\rho, d_\rho\rangle$ as a single-copy tensor restriction over $\F$. For any $\theta \in \mathcal{P}_{3,\F}$, applying the spectral point $\phi_\theta \in \Delta(\mathcal{T}_3(\F))$ of Proposition~\ref{prop:spectrahedron}(1) and using monotonicity under single-copy restriction together with additivity on direct sums gives
+\[\sum_{i=1}^n a_i^{\theta_1} b_i^{\theta_2} c_i^{\theta_3} = \phi_\theta\!\left(\bigoplus_{i=1}^n \langle a_i,b_i,c_i\rangle\right) \le \phi_\theta\!\left(\bigoplus_{\rho\in\widehat{G}} \langle d_\rho,d_\rho,d_\rho\rangle\right) = \sum_{\rho\in\widehat{G}} d_\rho^{\theta_1+\theta_2+\theta_3}.\]
+When $G = H$ is abelian, $d_\rho = 1$ for all $\rho \in \widehat{H}$ and $|\widehat{H}| = |H|$, so the right-hand side equals $|H|$ identically for every $\theta \in \mathcal{P}_{3,\F}$. Taking the supremum over $\theta \in \mathcal{P}_{3,\F}$ gives~\eqref{eq:abelian-stpp-spec}, and in the uniform case Proposition~\ref{prop:spectrahedron}(3) yields~\eqref{eq:abelian-uniform-stpp}.
+\end{proof}
+
+
+\paragraph{Nonuniform families.} In the abelian case the full spectral inequality is equivalently
+\[
+ \log_2 |H|\ge \max_{p\in\Delta_n}\left[H_2(p)+\Psi\!\left(\sum_i p_i(\log_2 a_i,\log_2 b_i,\log_2 c_i)\right)\right].
+\]
+This follows from the Gibbs variational identity for $\log_2\sum_i2^{u_i}$ and interchanging the two maxima. In the nonabelian case the same expression is bounded above by $\log_2\sum_\rho d_\rho^{9/4}$. This is not an extra hypothesis on the compositions.
+\begin{remark}[Quantum Information Interpretation and Modular Characteristic]
+Over $\F = \C$, Theorem~\ref{thm:stpp-spectrahedron} is an exact single-copy SLOCC entanglement-routing ceiling: no combinatorial projection of the tripartite group-algebra state $|\Psi_G\rangle$ (or its locally invertible, unweighted block representation) can distill $n$ independent tripartite EPR-triangle states $\langle a_i,b_i,c_i\rangle$ violating~\eqref{eq:stpp-spec}. Moreover, even when $\operatorname{char}(\F) = p \mid |G|$ (modular representation theory, where $\F[G]$ is not semisimple), Lemma~\ref{lem:group-restriction}(2) still yields the single-copy restriction $\bigoplus_{i=1}^n \langle a_i,b_i,c_i\rangle \le T_{\F[G]}$, and hence $\sum_{i=1}^n a_i^{\theta_1} b_i^{\theta_2} c_i^{\theta_3} \le \phi_\theta(T_{\F[G]})$ for all $\theta \in \mathcal{P}_{3,\F}$.
+\end{remark}
+
+\section{Quantitative Consequences for CKSU (FOCS 2005) Conjecture 4.7}
+
+The refutation follows from CKSU's original theorem and the published matrix exponent, not from a new independent refutation. We record the explicit exponent gap. We now apply the Euclidean spectral point $\theta = (3/4, 3/4, 3/4) \in \mathcal{P}_{3,\C}$ to the simultaneous double product property (SDPP) of CKSU~\cite[Section~4]{CKSU05}.
+
+\begin{theorem}[Universal SDPP Barrier and Refutation of CKSU Conjecture 4.7]
+\label{thm:sdpp-refutation}
+Let $H$ be any finite group with complex character degrees $\{d_\rho\}_{\rho\in\widehat{H}}$, and let $(A_i,B_i)_{i=1}^n$ be any $n$ pairs of subsets of $H$ satisfying the SDPP.
+\begin{enumerate}
+  \item \emph{(Exact Finite-Group Inequality.)} For every finite $n \ge 1$ and every finite group $H$,
+  \begin{equation}
+  \label{eq:sdpp-general}
+  \sum_{i=1}^n (|A_i||B_i|)^{9/8} \le \left(\sum_{\rho \in \widehat{H}} d_\rho^{9/4}\right)^{3/2}.
+  \end{equation}
+  In particular, for every finite abelian group $H$ (with no restriction on its exponent or rank),
+  \begin{equation}
+  \label{eq:sdpp-abelian}
+  \sum_{i=1}^n (|A_i||B_i|)^{9/8} \le |H|^{3/2}.
+  \end{equation}
+  \item \emph{(Exact Truncation of the CKSU $(\alpha,\beta)$ Feasible Polytope.)} If $H$ is abelian with $|H| = n^\beta$ and $|A_i||B_i| \ge n^\alpha$ for all $i \in [n]$, then $(\alpha,\beta)$ must satisfy the linear inequality
+  \begin{equation}
+  \label{eq:sdpp-facet}
+  9\alpha \le 12\beta - 8 \quad\Longleftrightarrow\quad \alpha \le \frac{4}{3}\beta - \frac{8}{9}.
+  \end{equation}
+  Combined with CKSU Proposition~4.6 ($\alpha \le \beta$ and $\alpha \le 2\beta - 2$), the new facet~\eqref{eq:sdpp-facet} strictly cuts off the upper corner of the feasible region across the entire interval $\beta \in (5/3, 8/3)$, intersecting $\alpha = 2\beta - 2$ at $(\beta,\alpha) = (5/3, 4/3)$ and $\alpha = \beta$ at $(\beta,\alpha) = (8/3, 8/3)$, and removing a triangle of area $1/9$ containing the apex $(2,2)$.
+  \item \emph{(Unconditional Refutation of CKSU Conjecture 4.7.)} Whenever $|H| = n^{2 + o(1)}$, every abelian SDPP family of $n$ pairs satisfies $\min_{i\in[n]} |A_i||B_i| \le n^{16/9 + o(1)}$. In particular, CKSU~\cite[Conjecture~4.7]{CKSU05} is unconditionally false, with an explicit $2/9$ exponent gap below $\alpha = 2$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+By CKSU~\cite[Theorem~4.4]{CKSU05}, which lifts an SDPP construction $(A_i,B_i)_{i=1}^n$ in $H$ to its $N$-fold direct product and applies the wreath-product TPP construction in $(H^3)^{\Delta_M}\rtimes \Sym(\Delta_M)$ (CKSU Theorem~4.3) together with Lemma~1.2 and Theorem~1.8 as $N \to \infty$, we have
+\[\sum_{i=1}^n (|A_i||B_i|)^{\omega/2} \le \left(\sum_{\rho \in \widehat{H}} d_\rho^{\omega}\right)^{3/2}\]
+for every finite group $H$ and every finite $n \ge 1$. Substituting $\omega_{\C} = 9/4$ from~\cite{OpenAI379} (Proposition~\ref{prop:spectrahedron}(2)) gives~\eqref{eq:sdpp-general} directly, and setting $d_\rho = 1$ for all $\rho \in \widehat{H}$ gives~\eqref{eq:sdpp-abelian}. Notice that although the proof of CKSU Theorem~4.4 passes through an $N \to \infty$ tensor-power amplification, the resulting inequality~\eqref{eq:sdpp-general}--\eqref{eq:sdpp-abelian} is \emph{exact} for every fixed finite group $H$ and finite $n$, with zero $o(1)$ error term.
+
+For Part~(2), substituting $|A_i||B_i| \ge n^\alpha$ and $|H| = n^\beta$ into~\eqref{eq:sdpp-abelian} yields $n \cdot n^{9\alpha/8} \le n^{3\beta/2}$, i.e., $1 + \frac{9}{8}\alpha \le \frac{3}{2}\beta$, which rearranges to $9\alpha \le 12\beta - 8$. The line $\alpha = \frac{4}{3}\beta - \frac{8}{9}$ meets $\alpha = 2\beta - 2$ at $\beta = 5/3, \alpha = 4/3$ and meets $\alpha = \beta$ at $\beta = 8/3, \alpha = 8/3$; the removed triangle with vertices $(5/3,4/3), (2,2), (8/3,8/3)$ has area $\frac{1}{2}|\det(\begin{smallmatrix} 1/3 & 1 \\ 2/3 & 4/3 \end{smallmatrix})| = 1/9$. At $\beta = 2 + o(1)$, \eqref{eq:sdpp-abelian} forces $\min_i |A_i||B_i| \le (|H|^{3/2}/n)^{8/9} = n^{16/9 + o(1)}$, contradicting $|A_i||B_i| \ge n^{2-o(1)}$ and refuting CKSU Conjecture~4.7.
+\end{proof}
+
+\begin{remark}[Why Symmetric $\theta = (3/4,3/4,3/4)$ is Exact for CKSU Theorem~4.3]
+In CKSU's triangle-wreath construction (Theorem~4.3), the lifted triples in $H^3$ are $\widehat{A}_v = A_{v_1}\times\{1\}\times B_{v_3}$, $\widehat{B}_v = B_{v_1}\times A_{v_2}\times\{1\}$, and $\widehat{C}_v = \{1\}\times B_{v_2}\times A_{v_3}$. Even if $|A_i| \ne |B_i|$, the three modes of every uniform slice have identical cardinality $|A||B|$, so $\Psi(\log_2(|A||B|),\log_2(|A||B|),\log_2(|A||B|)) = \frac{9}{4}\log_2(|A||B|)$ and the symmetric point $\theta = (3/4,3/4,3/4)$ is already optimal for the triangle-wreath lifting. By contrast, direct STPP constructions (such as skewed local strong USPs and $H$-charts in Section~\ref{sec:usp}) break mode symmetry and strictly gain from the full spectrahedron $\mathcal{P}_{3,\F}$.
+\end{remark}
+
+\begin{table}[h]
+\centering
+\caption{Comparison of CKSU Proposition~4.5 abelian SDPP constructions in $\Z_m^{2l}$ ($\beta = \log_2 m$, $\alpha = \log_2(m-1)$) against the pre-2026 CKSU Proposition~4.6 ceiling $\min(\beta, 2\beta-2)$ and our new Euclidean-spectral ceiling $\min(\beta, 2\beta-2, \frac{4}{3}\beta - \frac{8}{9})$.}
+\label{tab:sdpp}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$m$ & $\beta = \log_2 m$ & CKSU Prop.~4.5 $\alpha$ & Old UB (Prop.~4.6) & New UB (Theorem~\ref{thm:sdpp-refutation}) \\
+\midrule
+$3$ & $1.5850$ & $1.0000$ & $1.1699$ & $1.1699$ \\
+$4$ & $2.0000$ & $1.5850$ & $2.0000$ & $\mathbf{1.7778}$ ($16/9$) \\
+$5$ & $2.3219$ & $2.0000$ & $2.3219$ & $\mathbf{2.2070}$ \\
+$6$ & $2.5850$ & $2.3219$ & $2.5850$ & $\mathbf{2.5577}$ \\
+$7$ & $2.8074$ & $2.5850$ & $2.8074$ & $2.8074$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Composition-Dependent Strong USP and $H$-Chart Barriers: Dominance Over Cap-Set Bounds}
+\label{sec:usp}
+
+A \emph{local strong USP} of width $k$ is a subset $U \subseteq \{1,2,3\}^k$ such that for any ordered triple $(u,v,w) \in U^3$ not all equal, there exists $i \in [k]$ with $(u_i,v_i,w_i) \in \{(1,2,1),(1,2,2),(1,1,3),(1,3,3),(2,2,3),(3,2,3)\}$~\cite[Section~6.1]{CKSU05}. Every local strong USP is a strong USP, and by CKSU Proposition~6.3 local strong USPs achieve the full strong USP capacity $C_{\sUSP}$.
+
+For a probability vector $p = (p_1,p_2,p_3)$ with $p_1 \ge p_2 \ge p_3 > 0$ and $p_1+p_2+p_3=1$, let $C_{\sUSP}(p)$ denote the \emph{composition-$p$ local strong USP capacity}, i.e., the largest constant $C$ such that there exist local strong USPs $U \subseteq \{1,2,3\}^k$ of size $(C-o(1))^k$ in which every row has symbol frequencies $(p_1 k, p_2 k, p_3 k)$ (up to rounding).
+
+\begin{theorem}[Rectangular Spectral Bounds for Strong USPs and $H$-Charts]
+\label{thm:usp-skew}
+\begin{enumerate}
+  \item \emph{(Finite-Width and Balanced Strong USP Bound.)} Every strong USP $U \subseteq \{1,2,3\}^k$ of width $k$ satisfies the exact non-asymptotic factorial bound
+  \begin{equation}
+  \label{eq:finite-susp}
+  \frac{\log(|U|!)}{|U|} \le k \log\!\left(\frac{4}{3^{3/4}}\right),
+  \end{equation}
+  and hence $C_{\sUSP} \le 4/3^{3/4} \approx 1.75476535 < 3/2^{2/3} \approx 1.88988157$ (an independent Euclidean-geometric refutation of CKSU Conjecture~3.4).
+  \item \emph{(Exact Composition-Dependent Rectangular Bound.)} Every local strong USP $U \subseteq \{1,2,3\}^k$ whose rows all have symbol counts $(p_1 k, p_2 k, p_3 k)$ satisfies, for every integer $m \ge 3$ (not restricted to prime powers),
+  \begin{equation}
+  \label{eq:skew-susp}
+  |U| \le \left(\frac{m}{(m-1)^{\Psi(p_1,p_2,p_3)}}\right)^k,
+  \end{equation}
+  and consequently
+  \[C_{\sUSP}(p_1,p_2,p_3) \le \min_{m \in \Z_{\ge 3}} \frac{m}{(m-1)^{\Psi(p_1,p_2,p_3)}},\]
+  where the unconstrained continuous minimizer is $m^*(\Psi) = \frac{1}{1-\Psi(p_1,p_2,p_3)}$.
+  \item \emph{(Phase-Transition Dominance Over Cap-Set / Slice-Rank Bounds.)} On the symmetric-tail family $p = (p_1, \frac{1-p_1}{2}, \frac{1-p_1}{2})$ ($p_1 \in [1/3, 1)$), the Blasiak et al.~\cite{BCC+17} tricolored cap-set bound gives $C_{\sUSP}(p) \le \inf_{q\ \text{prime power}} \frac{q J(q)}{(q-1)^{1-p_1}}$, which degrades monotonically with $p_1$, whereas~\eqref{eq:skew-susp} improves monotonically with $p_1$. There is a unique crossover threshold
+  \[p_1^* = 0.348576723840895\ldots\]
+  such that for all $p_1 > p_1^*$, the Euclidean-spectral bound~\eqref{eq:skew-susp} strictly improves upon the tricolored cap-set/slice-rank bound.
+  \item \emph{(Universal $H$-Chart Capacity Barrier.)} Let $H$ be any finite abelian group and $\mathcal{C} = (\Gamma, A, B, C)$ any $H$-chart in the sense of CKSU~\cite[Definition~6.5]{CKSU05}. For any local $\mathcal{C}$-USP $U \subseteq \Gamma^k$ of constant symbol composition $p \in \Delta(\Gamma)$, let $\alpha_A(p) := \sum_{x\in\Gamma} p_x \log_2|A(x)|$ and define $\alpha_B(p), \alpha_C(p)$ analogously. Then
+  \begin{equation}
+  \label{eq:h-chart}
+  |U| \le |H|^k \cdot 2^{-k\,\Psi(\alpha_A(p),\, \alpha_B(p),\, \alpha_C(p))}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For Part~(1), CKSU~\cite[Corollary~3.6]{CKSU05} proves that for any strong USP $U$ of width $k$ and any integer $m \ge 3$, $\omega \le \frac{3\log m}{\log(m-1)} - \frac{3\log(|U|!)}{|U|k\log(m-1)}$. Setting $\omega = 9/4$ gives $\frac{\log(|U|!)}{|U|} \le k\log(m/(m-1)^{3/4})$. The function $f(x) = x/(x-1)^{3/4}$ satisfies $f'(x) = (x-4)/(4(x-1)^{7/4})$, so $x = 4$ is the unique global minimizer over $x > 1$, yielding~\eqref{eq:finite-susp} and $C_{\sUSP} \le 4/3^{3/4}$.
+
+For Part~(2), given a local strong USP $U \subseteq \{1,2,3\}^k$ of composition $(p_1,p_2,p_3)$ and any integer $m \ge 3$, CKSU~\cite[Theorem~6.2]{CKSU05} constructs an STPP family $(A_u,B_u,C_u)_{u\in U}$ in the abelian group $H = \Z_m^k$ with $|A_u| = (m-1)^{p_1 k}$, $|B_u| = (m-1)^{p_2 k}$, $|C_u| = (m-1)^{p_3 k}$ (uniform across $u \in U$). Applying Theorem~\ref{thm:stpp-spectrahedron}, eq.~\eqref{eq:abelian-uniform-stpp}, gives
+\[|U| \cdot 2^{\Psi(p_1 k \log_2(m-1),\, p_2 k \log_2(m-1),\, p_3 k \log_2(m-1))} \le m^k.\]
+Since $\Psi$ is positively $1$-homogeneous, the exponent equals $k\log_2(m-1)\cdot\Psi(p_1,p_2,p_3)$, proving~\eqref{eq:skew-susp}. Differentiating $g(x) = x/(x-1)^\psi$ gives $g'(x) = 0 \iff x = 1/(1-\psi)$.
+
+For Part~(3), applying Blasiak et al.~\cite[Theorems~3.3 and~4.14]{BCC+17} to the same STPP construction in $\Z_q^k$ ($q$ a prime power) yields a border tricolored sum-free set of size at least $|U|\cdot \frac{(q-1)^k}{(q-1)^{p_1 k}+(q-1)^{p_2 k}+(q-1)^{p_3 k}} = \Theta(|U|(q-1)^{(1-p_1)k})$, which is bounded above by $(q J(q))^k$ after tensor-power amplification (Lemma~3.4 of~\cite{BCC+17}), giving $C_{\sUSP}(p) \le \inf_q q J(q)/(q-1)^{1-p_1}$. As $p_1$ increases from $1/3$, $1-p_1$ decreases (weakening the cap-set bound), while $\Psi(p_1, \frac{1-p_1}{2}, \frac{1-p_1}{2})$ strictly increases (strengthening~\eqref{eq:skew-susp}). The integer and rational certificates in \texttt{SPECTRAL-AUDIT.md} establish that $q=3$ minimizes the cap-set expression over all prime powers throughout the symmetric-tail interval, and certify opposite comparison signs at $p_1=.348$ and $.349$. Strict monotonicity then proves a unique crossover; numerical evaluation gives $p_1^*\approx 0.348576723840895$.
+
+For Part~(4), CKSU~\cite[Theorem~6.6]{CKSU05} associates to any local $\mathcal{C}$-USP $U \subseteq \Gamma^k$ an STPP family in $H^k$ with $|A_u| = \prod_{i=1}^k |A(u_i)| = 2^{k\alpha_A(p)}$ (and similarly for $B_u, C_u$). Applying~\eqref{eq:abelian-uniform-stpp} in $H^k$ immediately yields~\eqref{eq:h-chart}.
+\end{proof}
+
+\begin{table}[h]
+\centering
+\caption{Comparison of our rectangular Euclidean-spectral upper bound~\eqref{eq:skew-susp} against the tricolored cap-set/slice-rank upper bound~\cite{BCC+17} on local strong USPs of composition $(p_1,p_2,p_3)$ (verified to 55 digits in \texttt{verify\_round13.py}).}
+\label{tab:usp}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Profile $(p_1,p_2,p_3)$ & $\Psi(p_1,p_2,p_3)$ & Spectral UB ($m^*$) & Cap-Set UB ($q^*$) & Tighter Bound \\
+\midrule
+$(1/3,1/3,1/3)$ & $0.750000$ & $1.754765$ ($m=4$) & $\mathbf{1.735607}$ ($q=3$) & Cap-Set \\
+$(0.36,0.32,0.32)$ & $0.751111$ & $\mathbf{1.752625}$ ($m=4$) & $1.767986$ ($q=3$) & \textbf{Spectral} \\
+$(0.40,0.30,0.30)$ & $0.756250$ & $\mathbf{1.742758}$ ($m=4$) & $1.817691$ ($q=3$) & \textbf{Spectral} \\
+$(0.45,0.30,0.25)$ & $0.770417$ & $\mathbf{1.715844}$ ($m=4$) & $1.881792$ ($q=3$) & \textbf{Spectral} \\
+$(0.50,0.25,0.25)$ & $0.781250$ & $\mathbf{1.692819}$ ($m=5$) & $1.948153$ ($q=3$) & \textbf{Spectral} \\
+$(0.50,0.40,0.10)$ & $0.900000$ & $\mathbf{1.384145}$ ($m=10$) & $1.948153$ ($q=3$) & \textbf{Spectral} \\
+$(0.60,0.20,0.20)$ & $0.816667$ & $\mathbf{1.611713}$ ($m=5$) & $2.087979$ ($q=3$) & \textbf{Spectral} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Non-Abelian TPP Capacity Phase Diagram}
+
+Finally, we specialize Theorem~\ref{thm:stpp-spectrahedron} to single TPP triples ($n=1$) in arbitrary finite non-abelian groups and map precisely where the Euclidean-spectral bound beats existing combinatorial and quasirandom bounds.
+
+\begin{theorem}[Universal Non-Abelian TPP Capacity Barrier and Phase Diagram]
+\label{thm:nonabelian-tpp}
+Let $G$ be any finite group with complex character degrees $\{d_\rho\}_{\rho\in\widehat{G}}$ and $D(G) := \max_{\rho\in\widehat{G}} d_\rho$.
+\begin{enumerate}
+  \item Every TPP triple $(S,T,U)$ in $G$ satisfies the exact rectangular bound
+  \begin{equation}
+  \label{eq:nonabelian-rect}
+  2^{\Psi(\log_2|S|,\, \log_2|T|,\, \log_2|U|)} \le \sum_{\rho\in\widehat{G}} d_\rho^{9/4} \le D(G)^{1/4} |G|,
+  \end{equation}
+  and hence the TPP capacity $\beta(G)$ satisfies
+  \begin{equation}
+  \label{eq:nonabelian-beta}
+  \beta(G) \le \left(\sum_{\rho\in\widehat{G}} d_\rho^{9/4}\right)^{4/3} \le D(G)^{1/3} |G|^{4/3}.
+  \end{equation}
+  \item \emph{(Comparison with Neumann~\cite{Neumann11}.)} Neumann's general upper bound is $\beta(G) \le \bigl(\frac{1+\sqrt{1+8|G|}}{4}\bigr)^3 \sim 2^{-3/2}|G|^{3/2}$, while Neumann's coset bound for a group with an abelian subgroup of index $m$ is $\beta(G) \le m^2 |G|$. Our bound~\eqref{eq:nonabelian-beta} strictly beats Neumann's general bound asymptotically whenever $D(G) < 2^{-9/2}|G|^{1/2} = |G|^{1/2}/(16\sqrt{2})$, and strictly beats the coset bound whenever $m > D(G)^{1/6}|G|^{1/6}$.
+  \item \emph{(Extraspecial $p$-Groups and Heisenberg Groups $H_3(\F_p)$.)} Let $G = p^{1+2k}$ ($p$ prime, $k \ge 1$, $|G| = p^{2k+1}$, including the Heisenberg group $H_3(\F_p)$ at $k=1$). Because $G$ has nontrivial abelianization $\F_p^{2k}$, its minimum nontrivial character degree is $n(G) = 1$, so Sawin's quasirandom bound~\cite{Sawin22} $|G|^{3/2}/n(G)^{1/2} + |G|$ gives no improvement over $|G|^{3/2}$, and Neumann's coset bound gives $p^{4k+1} \ge |G|^{3/2}$. By contrast,~\eqref{eq:nonabelian-beta} gives
+  \[\beta(p^{1+2k}) \le \bigl(p^{2k} + (p-1)p^{9k/4}\bigr)^{4/3} \sim (p-1)^{4/3} p^{3k} \sim p^{3k + 4/3},\]
+  which strictly beats Neumann's refined bound $\bigl(\frac{1+\sqrt{1+8p^{2k+1}}}{4}\bigr)^3$ for every prime $p \ge 509$ and every $k \ge 1$, with a polynomial savings factor $2\sqrt{2}\,p^{-1/6} \to 0$ as $p \to \infty$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For Part~(1), by Proposition~\ref{prop:spectrahedron}(2) every $\theta \in \mathcal{P}_{3,\C}$ has $\theta_1+\theta_2+\theta_3 \le 9/4$, and since $d_\rho \ge 1$, $\sum_\rho d_\rho^{\theta_1+\theta_2+\theta_3} \le \sum_\rho d_\rho^{9/4}$. Taking $\sup_{\theta\in\mathcal{P}_{3,\C}}$ on the left-hand side of~\eqref{eq:stpp-spec} at $n=1$ gives~\eqref{eq:nonabelian-rect}, while $\sum_\rho d_\rho^{9/4} \le D(G)^{1/4}\sum_\rho d_\rho^2 = D(G)^{1/4}|G|$. Evaluating at $\theta = (3/4,3/4,3/4)$ yields $(|S||T||U|)^{3/4} \le \sum_\rho d_\rho^{9/4}$, proving~\eqref{eq:nonabelian-beta}.
+
+Part~(2) follows directly from comparing $D(G)^{1/3}|G|^{4/3}$ against $2^{-3/2}|G|^{3/2}$ and $m^2|G|$. For Part~(3), an extraspecial $p$-group $p^{1+2k}$ has $p^{2k}$ linear characters ($d_\rho=1$) and $p-1$ faithful irreducible characters of degree $d_\rho = p^k$ (so $p^{2k}\cdot 1^2 + (p-1)p^{2k} = p^{2k+1} = |G|$). Substituting into~\eqref{eq:nonabelian-beta} gives $\beta(p^{1+2k}) \le (p^{2k} + (p-1)p^{9k/4})^{4/3}$. The ratio to Neumann's bound is bounded above by $2\sqrt{2}(p-1)^{4/3}/p^{3/2} \cdot (1 + O(p^{-k/4}))$; the exact, uniform comparison in \texttt{SPECTRAL-AUDIT.md} proves strict improvement if and only if $p\ge509$ for every $k\ge1$. For the positive direction divide the spectral estimate by $N_0=|G|^{3/2}/2^{3/2}$: the ratio is $2^{3/2}p^{-1/6}(1-1/p+p^{-1-k/4})^{4/3}$, below one for $p\ge512$. At $p=509$, using $p^{-k/4}<1/4$ reduces it to the exact integer comparison $512(4p-3)^8<p(4p)^8$. Since Neumann's exact estimate is greater than $N_0$, this suffices for all primes at least $509$.
+\end{proof}
+
+\begin{remark}[Honest Comparison on Quasirandom Simple Groups]
+On quasirandom finite simple groups such as $\mathrm{PSL}_2(q)$ ($|G| \approx q^3/2$, $D(G) = q+1$, $n(G) = (q-1)/2$), Sawin's bound~\cite{Sawin22} yields $\beta(\mathrm{PSL}_2(q)) \le O(|G|^{4/3})$, whereas~\eqref{eq:nonabelian-beta} yields $O(|G|^{13/9})$. Thus the Euclidean-spectral bound~\eqref{eq:nonabelian-beta} and Sawin's quasirandom bound are genuinely complementary: Sawin dominates when $n(G)$ is large (quasirandom groups), whereas~\eqref{eq:nonabelian-beta} dominates when $D(G) \ll |G|^{1/2}$ even when $n(G)=1$ (nilpotent, extraspecial, and central-extension families) and yields exact rectangular improvements via~\eqref{eq:nonabelian-rect}.
+\end{remark}
+
+\section{Conclusion}
+
+We have shown that the Euclidean geometry of Strassen's asymptotic spectrum of tensors~\cite{OpenAI379,Zhou2026} resolves the twenty-one-year-old abelian SDPP conjecture of Cohn, Kleinberg, Szegedy, and Umans (CKSU, FOCS 2005, Conjecture~4.7) unconditionally across all finite abelian groups, provides exact single-copy spectrahedral STPP and QFT SLOCC entanglement-routing barriers, strictly improves upon cap-set/slice-rank bounds for all skewed local strong USPs beyond $p_1^* \approx 0.348577$, and establishes a new non-abelian TPP capacity regime beating Neumann and Sawin on extraspecial $p$-groups for all primes $p \ge 509$.
+
+\begin{thebibliography}{99}
+
+\bibitem{Beker25}
+A.~Beker, \emph{Improved bounds for skew corner-free sets}, Math.\ Proc.\ Cambridge Philos.\ Soc.\ \textbf{178} (2025), 177--192, \href{https://arxiv.org/abs/2402.19169}{arXiv:2402.19169}.
+
+\bibitem{Beh46}
+F.~A.~Behrend, \emph{On sets of integers which contain no three terms in arithmetical progression}, Proc.\ Natl.\ Acad.\ Sci.\ USA \textbf{32} (1946), 331--332.
+
+\bibitem{BCC+17}
+J.~Blasiak, T.~Church, H.~Cohn, J.~A.~Grochow, E.~Naslund, W.~F.~Sawin, and C.~Umans, \emph{On cap sets and the group-theoretic approach to matrix multiplication}, Discrete Anal.\ 2017:3, 27~pp., \href{https://arxiv.org/abs/1605.06702}{arXiv:1605.06702}.
+
+\bibitem{CKSU05}
+H.~Cohn, R.~Kleinberg, B.~Szegedy, and C.~Umans, \emph{Group-theoretic algorithms for matrix multiplication}, Proc.\ 46th Annual IEEE Symposium on Foundations of Computer Science (FOCS 2005), pp.~379--388.
+
+\bibitem{CU03}
+H.~Cohn and C.~Umans, \emph{A group-theoretic approach to fast matrix multiplication}, Proc.\ 44th Annual IEEE Symposium on Foundations of Computer Science (FOCS 2003), pp.~438--449.
+
+\bibitem{CLP17}
+E.~Croot, V.~Lev, and P.~Pach, \emph{Progression-free sets in $\Z_4^n$ are exponentially small}, Ann.\ of Math.\ (2) \textbf{185} (2017), 331--337.
+
+\bibitem{EG17}
+J.~S.~Ellenberg and D.~Gijswijt, \emph{On large subsets of $\F_q^n$ with no three-term arithmetic progression}, Ann.\ of Math.\ (2) \textbf{185} (2017), 339--343.
+
+\bibitem{Neumann11}
+P.~M.~Neumann, \emph{A note on the triple product property for subsets of finite groups}, LMS J.\ Comput.\ Math.\ \textbf{14} (2011), 232--237.
+
+\bibitem{OpenAI379}
+OpenAI Math, \emph{Euclidean geometry in the asymptotic spectrum of tensors} (Preprint 379, November 24, 2026), \url{https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}.
+
+\bibitem{Pratt23}
+K.~Pratt, \emph{On generalized corners and matrix multiplication}, \href{https://arxiv.org/abs/2309.03878}{arXiv:2309.03878} (2023).
+
+\bibitem{Sawin22}
+W.~Sawin, \emph{Bounds for matchings in nonabelian groups}, Electron.\ J.\ Combin.\ \textbf{25} (2018), Paper 4.23; and \emph{Bounds for the triple product property in quasirandom groups}, \href{https://arxiv.org/abs/2204.03826}{arXiv:2204.03826} (2022).
+
+\bibitem{Strassen88}
+V.~Strassen, \emph{The asymptotic spectrum of tensors}, J.\ Reine Angew.\ Math.\ \textbf{384} (1988), 102--152.
+
+\bibitem{Zhou2026}
+H.~Zhou, \emph{Asymptotic spectral geometry and the complexity of tensors}, \href{https://arxiv.org/abs/2611.38525}{arXiv:2611.38525v3} (December 7, 2026).
+
+\end{thebibliography}
+
+\end{document}

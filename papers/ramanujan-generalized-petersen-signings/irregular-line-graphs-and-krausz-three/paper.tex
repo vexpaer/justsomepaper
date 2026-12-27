@@ -1,0 +1,152 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{Ramanujan signings for all line graphs and graphs of Krausz dimension at most three with large maximum degree}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We show that every finite simple ordinary line graph of maximum degree $\Delta\ge2$ has a signing of adjacency norm at most $2\sqrt{\Delta-1}$. The same bound holds for any finite simple graph of maximum degree $\Delta\ge58$ admitting an edge partition into cliques in which each vertex belongs to at most three cliques. Neither regularity, uniform clique size, lower bound on clique size, nor a coloring of the clique partition is needed. We also give an exact small-degree local criterion and show that the minimum norm of a signed $K_{11}$ is $\sqrt{13}$, excluding one additional uniform clique size from the local norm-sum certification method. The proof uses Paley conference matrices, an effective arithmetic-progression prime interval, and finite integer inequalities; it concerns the stated graph classes rather than the unrestricted Bilu--Linial problem.
+\end{abstract}
+
+\section{Clique partition and local matrices}
+A clique partition of a finite simple graph $G$ consists of cliques whose edge sets partition $E(G)$. The multiplicity is the maximum number of cliques containing a vertex. The minimum possible multiplicity is called Krausz dimension. Ignore singleton cliques. Write $t_C=|C|-1$. At every vertex $v$, the incident cliques satisfy
+\[
+\deg(v)=\sum_{C\ni v} t_C.
+\]
+For a signing $A$ of adjacency edges, all nonzero entries are $\pm1$, the diagonal is zero, and $A$ is symmetric. A signing on each clique is freely chosen, with zero extension outside the clique. If $S_C$ is a local signed adjacency, the resulting $A$ obeys
+\begin{equation}
+\|A\|\le\max_v\sum_{C\ni v}\|S_C\|.\label{eq:localsum}
+\end{equation}
+Indeed, for any vector $x$, $|x^TAx|\le\sum_C\|S_C\|\|x_C\|^2$, and collecting coefficients of $x_v^2$ proves the bound.
+
+Set $F(0)=0$, $F(1)=1$, $F(2)=4$. For integral $t\ge3$, let $F(t)$ be the smallest prime power $q\ge t$ with $q\equiv1\bmod4$. The Paley conference matrix $C_q$ of order $q+1$ is indexed by $\mathbb F_q\cup\{\infty\}$; its finite off-diagonal entries are $\chi(a-b)$ for the quadratic character, its infinity off-diagonal entries are $1$, and its diagonal is zero. It is symmetric and satisfies $C_q^2=qI$. For completeness, use $\chi(-1)=1$, $\sum_x\chi(x)=0$, and $\sum_x\chi(x)\chi(x-u)=-1$ for $u\ne0$. The last identity follows by counting solutions of $y^2=x(x-u)$ via $(2x-u-2y)(2x-u+2y)=u^2$; there are $q-1$ solutions. Thus each principal submatrix of order $t+1$ is a signing of $K_{t+1}$ with norm at most $\sqrt{F(t)}$. The same statement for $t=0,1,2$ follows by the unsigned adjacency matrix.
+
+\section{An effective degree threshold}
+\begin{lemma}\label{lem:load}
+For integers $t\ge0$,
+\[
+7F(t)\le 8t+31.
+\]
+For nonnegative integers $a\le b\le c$, write $s=a+b+c$ and $w=\sqrt{F(a)}+\sqrt{F(b)}+\sqrt{F(c)}$. Then
+\[
+w\le\begin{cases}
+15,&0\le s\le57,\\
+2\sqrt{s-1},&s\ge58.
+\end{cases}
+\]
+\end{lemma}
+\begin{proof}
+For $0\le t\le887$, the affine inequality is verified by an integer prime sieve through $2000$; equality is attained at $t=18$. The sieve includes all prime powers congruent to $1$ modulo $4$. For $t\ge888$, apply Theorem 1 and Table 1 of Cullinan--Hajir \cite{CH}, with modulus $4$ and $x=t-1\ge887$, to obtain a prime $q\equiv1\bmod4$ satisfying
+\[
+t\le q\le\frac{131}{125}(t-1).
+\]
+Since $7(131/125)<8$, the affine inequality follows.
+
+For $s\ge77$, Cauchy--Schwarz gives
+\[
+w^2\le3(F(a)+F(b)+F(c))\le(24s+279)/7\le4(s-1).
+\]
+It remains to verify the finite range $s\le76$. To avoid floating point, put $M=10^6$, $u(t)=\lceil\sqrt{M^2F(t)}\rceil$. We check $u(a)+u(b)+u(c)\le15M$ for $s\le57$ and $(u(a)+u(b)+u(c))^2\le4(s-1)M^2$ for $58\le s\le76$. The complete bounded loop below suffices; the accompanying \texttt{verify.js} implements it with integer square-root bisection.
+\begin{verbatim}
+for s in 0..76:
+  for a in 0..s:
+    for b in a..s:
+      c = s-a-b
+      if c < b: continue
+      w = u(a)+u(b)+u(c)
+      if s <= 57: assert w <= 15*M
+      else: assert w*w <= 4*(s-1)*M*M
+\end{verbatim}
+There are exactly $6145$ sorted triples in the first range and $7804$ in the second. Both tests pass, proving the lemma.
+\end{proof}
+
+\begin{theorem}
+Every finite simple graph $G$ of maximum degree $\Delta\ge58$ and Krausz dimension at most three has an explicit signing $A$ with $\|A\|\le2\sqrt{\Delta-1}$.
+\end{theorem}
+\begin{proof}
+For each clique $C$, choose the Paley principal submatrix or small-order matrix above. A vertex belonging to fewer than three cliques is padded by zero sizes. At a vertex of degree $s\le57$, Lemma \ref{lem:load} bounds the local norm sum by $15<2\sqrt{57}\le2\sqrt{\Delta-1}$. At a vertex of degree $s\ge58$, the sum is bounded by $2\sqrt{s-1}\le2\sqrt{\Delta-1}$. Apply \eqref{eq:localsum}.
+\end{proof}
+This theorem includes intersection graphs of arbitrary finite linear hypergraphs with hyperedge sizes at most three, provided the intersection graph has maximum degree at least $58$. Linearity ensures that distinct intersecting hyperedges share a unique vertex. The cliques indexed by hypergraph vertices partition all intersection edges, and each intersection-graph vertex has membership at most its hyperedge size. No root degree regularity or partiteness is required. For the specific local bound using $F$, the degree-only threshold $58$ cannot be reduced to $57$: the triple $(19,19,19)$ has $F(19)=25$, yielding local estimate $15>2\sqrt{56}$. This observation concerns the estimate, not a lower bound on attainable signed global norm.
+
+\section{Uniform clique sizes below the large-degree threshold}
+When every graph vertex belongs to exactly three cliques of order $r$, the valency is $3(r-1)$. Hence \eqref{eq:localsum} proves the Ramanujan bound if $9F(r-1)\le12r-16$. The exact sieve verifies all
+\[
+r\in\{6,9,10,12,13,14,15,16,17,18\}\cup[21,888].
+\]
+For $r\ge889$, the same Cullinan--Hajir interval proves the latter inequality. (Alternatively the main theorem covers $r\ge21$.) These statements do not assert that the maximum clique size alone determines the valency; replacing $d$ by $3(r-1)$ requires exact uniform sizes and memberships.
+
+\section{Exact local obstructions}
+Let $\rho_*(r)$ denote the minimum operator norm among symmetric zero-diagonal $\pm1$ off-diagonal matrices of order $r$.
+
+\begin{lemma}
+For $r\ge3$ odd, $\rho_*(r)^2\ge r$; if additionally $r\equiv3\bmod4$ and $r\ge7$, then $\rho_*(r)^2\ge r+2$. For $r\equiv0\bmod4$, $\rho_*(r)^2\ge r+1$.
+\end{lemma}
+\begin{proof}
+Fix a signing $S$, and let $\delta_i$ count negative entries in row $i$. For distinct rows,
+\[
+(S^2)_{ij}\equiv r-2-2(\delta_i+\delta_j)\pmod4.
+\]
+Indeed, the number of disagreeing signs outside $i,j$ has parity $\delta_i+\delta_j$. Also $(S^2)_{ii}=r-1$. Let $B=\|S\|^2 I-S^2\succeq0$. Its two-by-two principal minors give $|(S^2)_{ij}|\le\|S\|^2-(r-1)$. For odd $r$ these entries are odd, proving $\|S\|^2\ge r$.
+
+If $r\equiv3\bmod4$ and $\|S\|^2<r+2$, these entries have magnitude strictly less than $3$, so each equals $\pm1$. The congruence forces $(S^2)_{ij}=(-1)^{\delta_i+\delta_j}$. With $D=\mathrm{diag}((-1)^{\delta_i})$, this yields $DS^2D=(r-2)I+J$ and largest eigenvalue $2r-2$. This contradicts $\|S\|^2<r+2$ for $r\ge7$.
+
+For $r\equiv0\bmod4$, assuming $\|S\|^2<r+1$ forces every even off-diagonal entry of $S^2$ to vanish. The congruence would then require $\delta_i+\delta_j$ odd for every distinct pair, impossible for three indices.
+\end{proof}
+
+The trace identity $\operatorname{tr}(S^2)=r(r-1)$ always gives $\rho_*(r)^2\ge r-1$. Together with the lemma and explicit Paley upper bounds this establishes
+\[
+\begin{array}{c|rrrrrrrrrrrrrrrr}
+r&3&4&5&6&7&8&9&10&11&12&13&14&15&16&17&18\\\hline
+\rho_*(r)^2&4&5&5&5&9&9&9&9&13&13&13&13&17&17&17&17.
+\end{array}
+\]
+For $r=3$ all signings have norm $2$, because a signed triangle is switching-equivalent to the all-positive or all-negative triangle. In particular, $r=11$ is now excluded from local norm-sum certification with uniform multiplicity three, along with the smaller $r=2,3,4,5,7,8$: for these sizes $9\rho_*(r)^2>12r-16$. This does not exclude coordinated edge signings achieving the Ramanujan bound by other arguments. For $r=19,20$ the lemma provides $\rho_*^2\ge21$ and Paley provides $\rho_*^2\le25$; the uniform local criterion remains undecided here. For general $k\ge4$, uniform local norm-sum certification cannot succeed since
+\[
+k^2(r-1)-4(k(r-1)-1)=k(k-4)(r-1)+4>0.
+\]
+Again, this is a limitation of the norm-sum argument, not of the class of signings it constructs.
+
+\section{All ordinary line graphs, without regularity}
+\begin{theorem}
+Let $H$ be any finite simple graph such that $G=L(H)$ has maximum degree $\Delta\ge2$. Then $G$ has a signing of norm at most $2\sqrt{\Delta-1}$.
+\end{theorem}
+\begin{proof}
+For $\Delta=2$ the unsigned row sum suffices. If $\Delta\ge6$, use the local clique signs of Section 1 and note that each line-graph vertex belongs to at most two cliques, with local parameters $a,b\ge0$ summing to its degree $s$. For $s\ge13$,
+\[
+(\sqrt{F(a)}+\sqrt{F(b)})^2\le2(F(a)+F(b))
+\le(16s+124)/7\le4(s-1).
+\]
+For $s\le12$, the 49 pairs $0\le a\le b$, $a+b=s$ satisfy
+\[
+(\sqrt{F(a)}+\sqrt{F(b)})^2\le4(\max(s,6)-1).
+\]
+This is verified exactly by testing $R=4(\max(s,6)-1)-F(a)-F(b)\ge0$ and $R^2\ge4F(a)F(b)$, not by rounded radicals. Equation \eqref{eq:localsum} now gives the conclusion.
+
+It remains to handle $\Delta=3,4,5$. For each root edge $uv$, $\deg_H(u)+\deg_H(v)\le\Delta+2$. Root isolated vertices are irrelevant. Any root vertex of degree $\Delta+1$ has only leaf neighbors, so is a star component; its line graph $K_{\Delta+1}$ is signed by the above local clique matrix. Such components may be discarded.
+
+For $\Delta=5$, sign every root star of size three positively and every star of size four negatively. Their signed adjacency intervals are $[-1,2]$ and $[-3,1]$, respectively. Other stars have order at most five and use conference or elementary signs. No adjacent root vertices have orders summing to more than seven. For the possible adjacent pairs of sizes $(3,4)$, $(4,2)$, $(3,3)$, the sum of the two local upper endpoints and the sum of the absolute local lower endpoints are both at most four. All other possible size pairs give at most four as well: a size-five clique meets only size one or two, and a size-two clique has norm one. Applying the local quadratic-form estimate separately above and below gives $\|A\|\le4$.
+
+For $\Delta=4$, the subgraph induced by the degree-three root vertices has maximum degree at most three. Choose a locally maximal cut thereof (repeatedly flip a vertex if it increases the cut size). Same-side edges form a matching. Sign root triangles all positive on one side and all negative on the other. Sign degree-two stars positively and degree-four stars using a conference principal submatrix with norm at most $\sqrt5$. The negative triangles have Loewner upper bound $I$ on their coordinates, and degree-four stars have upper bound $\sqrt5 I$. Therefore $A\preceq B$ for a nonnegative matrix $B$ consisting of positive triangle adjacencies, degree-two-star edges, and the specified diagonal contributions. Use the positive vector with value $6/5$ on line vertices corresponding to root edges between two positive degree-three vertices, and value one elsewhere. Each such center belongs to precisely two positive triangles, with four other neighbors of weight one. Its row quotient is $4/(6/5)=10/3$. A positive triangle vertex outside such centers belongs to exactly one positive triangle, which has at most one center, and at most one additional contribution of weight one: either a negative triangle diagonal or a degree-two-star edge. Its row quotient is at most $6/5+2=16/5$. Other line vertices have either degree-two-star adjacency contributions (at most two), a negative-star diagonal contribution (at most two, or one with a degree-two-star edge), or a $\sqrt5$ diagonal from a degree-four root with at most one degree-two-star edge. Their row quotients are at most $\sqrt5+1<10/3$. Thus $\lambda_{\max}(B)\le10/3$ by diagonal similarity and the maximum row sum. For $-A$, exchange the cut colors and replace negative degree-two-star entries by their absolute values when bounding the quadratic form on absolute coordinates. The same argument bounds $\lambda_{\max}(-A)$ by $10/3<2\sqrt3$.
+
+For $\Delta=3$, after deleting isolated degree-four star components, degree-three root vertices are independent. Their line-graph triangles are pairwise disjoint. Each triangle vertex has at most one external neighbor, and other line vertices have degree at most two. Direct external edges between triangles define a loopless multigraph on the triangles, of degree at most three; loops cannot occur because the root is simple. Choose a locally maximal cut in this multigraph (counting parallel edges). Its same-side direct edges form a matching on the triangles. Sign each triangle by its cut color and all external edges positively. Replace all negative triangle matrices by $I$ on their coordinates in the Loewner upper bound $A\preceq B$. The resulting $B$ is nonnegative. Give weight $11/10$ to the endpoints of direct edges joining two positive triangles; give weight one to all other vertices in positive triangles; and give weight $71/100$ to all remaining line vertices. A positive central vertex has one positive central mate and two neighbors of weight one; its row quotient is at most $141/50$. A positive noncentral vertex has at most one central neighbor, another triangle neighbor of weight one, and at most one external neighbor of weight $71/100$ (no other direct positive-positive edges are possible); the sum is at most $281/100<141/50$. A noncentral vertex in an unpaired positive triangle has two neighbors of weight one and at most one external neighbor of weight $71/100$. All nonpositive or nontriangle vertices have either a diagonal of one and at most one external edge, or at most two external edges, whose neighbors have weight at most one. Their weighted row quotient is at most $2/(71/100)<141/50$. Consequently $\lambda_{\max}(B)\le141/50$. Exchanging colors and taking absolute values of the negative external edges in the corresponding quadratic-form bound gives the same estimate for $-A$. Since $(141/50)^2<8$, the result follows.
+\end{proof}
+
+Thus the earlier result for regular line graphs extends to arbitrary ordinary line graphs. The proof does not require that the root be regular, bipartite semiregular, connected, or Ramanujan. The exact verifier includes 200 deterministic irregular roots with line-graph maximum degrees $3,4,5,6$, all certified by checking $4(\Delta-1)I-A^2\succeq0$ via integer fraction-free elimination.
+
+\section*{Verification, provenance, and scope}
+The integer-only verifier uses exact prime sieving, square-root ceilings, and fraction-free positive semidefinite elimination. It independently enumerates all switching-normalized signed cliques of orders $3$ through $7$ and finds counts $2,6,12,12,840$ meeting the proven optimal squared norms, respectively. Eleven further Paley clique witnesses and eight conference identities are checked exactly. Four unequal Cartesian products of cliques illustrate the nonuniform construction, with exact adjacency support degrees and load inequalities. The proof is not a claim about unrestricted Bilu--Linial signing. In fact, recent preprints of Xu \cite{Xu} and Beiruty \cite{Beiruty} report counterexamples for cubic and all higher regular degrees, respectively; our positive results are restricted to two precisely described graph classes.
+
+Previous work in this project handled all regular ordinary line graphs and clique partitions of multiplicity at most three with minimum clique size at least $21$. The new maximum-degree theorem removes both regularity and minimum-size assumptions, the ordinary line graph theorem removes regularity at every degree, and the exact local obstruction adds $K_{11}$. The Paley construction and prime interval are classical. The novelty of the combined statements remains subject to independent literature verification. This is a mathematical draft, not a Lean-verified result. AI assistance was used in proof development and computational checks.
+\begin{thebibliography}{9}
+\bibitem{CH} J. Cullinan and F. Hajir, \emph{Primes of prescribed congruence class in short intervals}, INTEGERS 12 (2012), \#A56. \texttt{https://math.colgate.edu/~integers/m56/m56.pdf}.
+\bibitem{BL} Y. Bilu and N. Linial, \emph{Lifts, discrepancy and nearly optimal spectral gap}, Combinatorica 26 (2006), 495--519.
+\bibitem{Paley} R. E. A. C. Paley, \emph{On orthogonal matrices}, J. Math. Phys. 12 (1933), 311--320.
+\bibitem{Xu} Z. Xu, \emph{A 3-regular counterexample to the Bilu--Linial signing conjecture}, arXiv:2609.15591 (2026).
+\bibitem{Beiruty} J. Beiruty, \emph{Counterexamples to the Bilu--Linial signing conjecture in every degree $d\ge3$ and an improved upper bound}, arXiv:2611.37383 (2026).
+\end{thebibliography}
+\end{document}

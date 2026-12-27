@@ -1,0 +1,71 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={Ximing Wang}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\tr}{\operatorname{tr}}
+\title{A Directed Triangle Penalty Closes Eighth-Order Sampling for Ten-Vector Qubit Tight Frames}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the eighth-order squared-Frobenius sampling inequality for ten complex qubit unit-norm tight-frame vectors. Adding a directed triangle-count penalty to the preceding mixed-degree Hamiltonian-path bound enables an exact polynomial envelope on every induced eight-vertex submatrix. All 45 mixed integer degree maxima and 813 rational bivariate Bernstein domains are verified; the resulting bound $13940<14175$ establishes the comparison. No arbitrary PSD higher-order or unsquared claim is made.
+\end{abstract}
+\section{Directed triangle and reciprocity penalty}
+For an eight-vertex loop-free matrix $C$ with entries in $[0,1]$, let $S(C)$ be the oriented Hamiltonian path sum, $R(C)=\sum_{i<j}C_{ij}C_{ji}$ and $T(C)=\tr(C^3)$. The quantity $J(C)=S(C)+24R(C)+2T(C)$ is separately affine in each row, since every triangle monomial uses three distinct rows. By the same row-vertex reduction as in \cite{nine}, for fixed integer degrees its maximum is attained by a binary directed graph. Let $V(a,b)$ denote this maximum with $a$ rows of degree two, $b$ rows of degree four, and $8-a-b$ rows of degree three.
+ 
+The exact enumeration in \texttt{mixed\_tri\_bound.cpp} applies the degree-preserving canonical prefix and transposition reductions of \cite{nine}; every lexicographically maximal representative survives. It retains six rows and counts the Hamiltonian partial paths by the array of the two remaining outgoing targets, with 8 as sentinel. The additional triangle contribution is also separately affine. Triangles among the six fixed rows give a fixed trace. For fixed row-6 mask $M_6$, the extra triangles through row 6 and two known rows contribute
+\[
+ 3\sum_{j\in M_6,\,j<6}\sum_{k<6}C_{jk}C_{k6}.
+\]
+With row 6 fixed, the coefficient of a row-7 edge to $j<7$ in $T$ is $3\sum_{k<7}C_{jk}C_{k7}$. Multiply these contributions by two, and add the path and reciprocity coefficients. Selecting the prescribed number of largest row-7 coefficients exactly optimizes that row; all legal row-6 masks are tested. The complete table of 45 maxima, prefix counts, path counts and extremizer masks is in \texttt{triangle\_certificate.json}; the replay checks the table, not a floating-point optimization. Separate subset dynamic programming and direct triangle enumeration independently verify 640,332 completions on 540 test prefixes over all degree patterns.
+ 
+\section{Continuous eight-row envelope}
+\begin{theorem}
+If $C$ has row sums $3+e_i$, with $|e_i|\le s/2$, $\sum_i e_i=s^2/2$, and $0\le s\le2$, then, writing $g=s^2/2-1$,
+\[
+ J(C)\le545+87g+14g^2 .
+\]
+\end{theorem}
+\begin{proof}
+Round rows independently as in \cite{nine}. A negative deviation yields a degree-two row with probability $p_i=-e_i$ or degree three otherwise; a positive deviation yields degree four with probability $q_i=e_i$ or degree three otherwise. The binary row decompositions preserve the separately affine objective in expectation. Hence $J$ is at most the expectation of the tabulated upper degree maximum with random counts $(A,B)$, and
+$\sum q_i-\sum p_i=s^2/2$.
+ 
+At a maximum of the expectation at fixed $s$, choose a maximizer minimizing the sum of squared probabilities. The expression is symmetric and separately affine within each type, so at fixed sum of two interior probabilities of the same type it is affine in their product. Negative coefficient forces a boundary; nonnegative coefficient permits averaging, strictly decreasing the secondary criterion if unequal. All interior probabilities of each type may thus be taken equal. Let $a_0,b_0$ count probabilities equal to $s/2$ of the two types, and $a_1,b_1$ count the common interior values $p,q$. Their sum is at most eight. For $s>0$, $a_1,b_1>0$, set
+\[
+ p=sw/2,\qquad q=s(s+a_0-b_0+a_1w)/(2b_1).
+\]
+The feasible $w$ interval is
+$[\max(0,(b_0-a_0-s)/a_1),\min(1,(b_1+b_0-a_0-s)/a_1)]$.
+All breakpoints occur at integer $s$; on each of $[0,1]$ and $[1,2]$ the endpoints are affine. Parametrize $w$ by linear interpolation with a second variable in $[0,1]$. If one interior count is zero, solve the other probability directly; if both vanish, check the compatible fixed $s$. At $s=0$ all probabilities vanish. Interval endpoints are also checked separately.
+ 
+The law of each count is the product of its Bernoulli generating polynomials, and the expectation of $V(A,B)$ is a polynomial in the two rectangle coordinates. The code \texttt{ten\_expect.py} constructs it by exact rational arithmetic, subtracts it from the displayed quadratic in $g$, maps to the unit rectangle, and converts in each variable to Bernstein coefficients. Nonnegative coefficients imply nonnegativity throughout the rectangle. All 813 domains pass, with minimum coefficient $167/20>0$. No numerical optimizer is required.
+\end{proof}
+\section{Ten-vector case}
+\begin{theorem}
+For a complex qubit unit-norm tight frame $u_1,\ldots,u_{10}$, write $B_{ij}=|\langle u_i,u_j\rangle|^2$. Then
+\[
+ \sum_{i_1,\ldots,i_8\ \mathrm{distinct}}\prod_{k=1}^7 B_{i_k i_{k+1}}
+ \le13940<\frac{(10)_8}{2^7}=14175.
+\]
+\end{theorem}
+\begin{proof}
+Take $C=B-I$ on ten vertices. In the Bloch representation the $g_i$ are units with zero sum, $M=\sum_i g_i g_i^\top$, $F=\tr M^2\ge100/3$. Omit two vertices $a,b$. On the remaining eight, the row deviations from 3 are $e_i=-g_i\cdot(g_a+g_b)/2$, since the full sum vanishes. Their sum is $s^2/2$, where $s=\|g_a+g_b\|\le2$, and $g=s^2/2-1=g_a\cdot g_b$. Apply the envelope above.
+ 
+Average over the 45 omitted pairs. The mean of $g$ is $-1/9$ and the mean of $g^2$ is $(F-10)/90$. Each reciprocal edge of the full matrix occurs in 28 subsets, hence the average reciprocal penalty statistic is $(28/45)R(C)=7(60+F)/90$, by the overlap-square identity. Each triangle occurs in 21 subsets. The eigenvalues of $C$ are $4$, $(\lambda_i-2)/2$ for the three covariance eigenvalues (including padded zeros), and six copies of $-1$. Since $\sum_i(\lambda_i-2)=4$, $\lambda_i\ge0$, the tangent to $x^3$ at $4/3$ is a lower bound on $x\ge-2$, by the factorization $(x-4/3)^2(x+8/3)$. Thus $T(C)\ge64-6+8/9=530/9$; its mean on induced matrices is at least $742/27$.
+ 
+Each distinct eight-letter word occurs in exactly one induced subset. The mean path sum is bounded above by
+\[
+ 545-87/9+14(F-10)/90 -24\cdot7(60+F)/90-2\cdot742/27.
+\]
+This is decreasing in $F$ and at $F=100/3$ is $8364/27$. Multiply by 45 to obtain $13940$. The distinct products for $C$ and $B$ are equal, and the unrestricted squared-Frobenius product sum is $10\cdot5^7$, giving the stated comparison.
+\end{proof}
+\paragraph{Scope.}
+Order eight for complex unit-norm tight frames now includes qubit lengths 8--10 and at least 17, qutrit lengths 8,9 and at least 13, and dimensions at least four. Qubit 11--16 and qutrit 10--12 remain. No arbitrary PSD higher-order or unsquared claim, global first-priority assertion, Lean proof, or external acceptance. The underlying sampling conjecture is credited to Recht and R\'e and the norm-inside-expectation formulation in Georgiev et al., arXiv:2511.02864v3.
+\begin{thebibliography}{9}
+\bibitem{nine} X. Wang, Mixed-degree directed path penalties close the nine-vector qubit case of eighth-order sampling, 2026. \href{https://github.com/vexpaer/justsomepaper/tree/e34e595f51e1532db83ca8abd1f5386f518d694d/papers/duchi-m4-frobenius-all-dimensions/order-eight-qubit-nine}{Pinned proof}.
+\end{thebibliography}
+\end{document}
+

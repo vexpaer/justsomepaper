@@ -1,0 +1,235 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Common-Base Peeling of Two 2-Paving Matroids:\\
+The Four-Base Threshold in Every Rank at Least Five}
+\author{Ximing Wang}
+\date{December 24, 2026}
+\hypersetup{pdfauthor={Ximing Wang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We strengthen the bounded-loss common-base theorem to all ranks
+\(\rho\ge5\) and all numbers of bases \(\tau\ge4\). Two separately
+\(\tau\)-packable \(2\)-paving matroids on the same ground set admit a
+common basis whose deletion preserves both residual partitions, hence
+at least \(\tau-2\) disjoint common bases. The new proof excludes every
+external bad corank-two flat, strengthens the four-hyperplane
+exclusion by counting all three members of a pencil, and resolves
+the non-pencil triangles at both \(\tau=4\) and \(\tau=5\).
+This is a scoped matroid result, not a resolution of Woodall's conjecture.
+\end{abstract}
+
+\paragraph{Terminology.}
+Use the companion manuscript~\cite{prior}: a rank-\(\rho\)
+matroid on \(\tau\rho\) elements is \(\tau\)-packable if its ground
+set is partitionable into \(\tau\) bases; it is \(2\)-paving
+if every circuit has size at least \(\rho-1\). Every flat of
+rank at most \(\rho-3\) is therefore independent. A flat \(X\)
+is bad if \(|X|>(\tau-1)r(X)\), and a basis \(Q\) fails it if
+\(|X\setminus Q|>(\tau-1)r(X)\). Only hyperplanes and corank-two
+flats can be bad. A bad hyperplane has at least
+\(b=(\tau-1)(\rho-1)+1\) elements; a bad corank-two flat has
+at least \(a=(\tau-1)(\rho-2)+1\).
+
+\begin{lemma}[Bad-flat geometry]
+Suppose \(\tau\ge4,\rho\ge5\). If there is no bad hyperplane,
+there are at most two bad corank-two flats. If exactly one
+bad hyperplane exists, at most one bad corank-two flat exists.
+If at least two bad hyperplanes exist, either all lie in one
+pencil with a common corank-two axis, and no other corank-two
+flat is bad, or there are exactly three non-pencil bad
+hyperplanes and no bad corank-two flat. The non-pencil
+alternative is possible only for \(\tau=4\), or \(\tau=5\) with
+\(\rho=5,6\).
+\end{lemma}
+\begin{proof}
+Distinct corank-two flats intersect in at most \(\rho-3\) elements,
+so three such bad flats would have union of size at least
+\(3a-3(\rho-3)=(3\tau-6)\rho-6\tau+18>\tau\rho\).
+This proves the first assertion. A bad corank-two flat not
+contained in a bad hyperplane has intersection with it at
+most \(\rho-3\). Their union would have size at least
+\[
+a+b-(\rho-3)=(2\tau-3)\rho-3\tau+8>\tau\rho ,
+\]
+since \((\tau-3)\rho>3\tau-8\) in the stated range. Therefore
+every bad corank-two flat lies in \emph{every} bad hyperplane.
+Two such flats in one hyperplane would have union of size at
+least \(2a-(\rho-3)\), exceeding the hyperplane's packing
+capacity \(\tau(\rho-1)\) by \((\tau-3)(\rho-3)>0\).
+
+Every pair of distinct bad hyperplanes intersects in a
+corank-two flat of cardinality at least
+\(B=(\tau-2)(\rho-2)\), by the companion argument.
+If four bad hyperplanes have no three sharing a corank-two axis,
+let \(N_j\) count elements occurring in exactly \(j\) of them.
+The double count gives
+\[
+  N_3+2N_4\ge 4b-2\tau\rho=(2\tau-4)\rho-4\tau+8,
+  \qquad N_3+4N_4\le4(\rho-3).
+\]
+The lower expression exceeds the upper by
+\((2\tau-8)\rho-4\tau+20>0\).
+If three bad hyperplanes \(H_1,H_2,H_3\) share an axis \(F\)
+but a fourth \(H_4\) does not contain it, counting their union
+gives the strengthened bound
+\[
+ |F|\ge(3b-\tau\rho)/2.
+\]
+The three corank-two flats \(H_i\cap H_4\) all have size at least
+\(B\) and meet pairwise in \(F\cap H_4\) of size at most
+\(\rho-3\). Hence \(|H_4|\ge3B-2(\rho-3)\).
+It follows that
+\[
+ |F\cup H_4|\ge(3b-\tau\rho)/2+3B-3(\rho-3)
+ =\tau\rho+\frac{(6\tau-21)\rho-15\tau+48}{2}>\tau\rho,
+\]
+a contradiction. (At \(\tau=4\) the numerator is \(3\rho-12\);
+it increases with \(\tau\) for \(\rho\ge5\).)
+Any non-pencil triple must thus be the entire family of bad
+hyperplanes. Since every bad corank-two flat is contained in
+every bad hyperplane, its existence would force such a triple
+to share an axis.
+
+For a non-pencil triple the pairwise intersections are
+three distinct corank-two flats, all meeting in a flat of size
+at most \(\rho-3\). Their union has size at least
+\(3B-2(\rho-3)\), so necessarily
+\((2\tau-8)\rho\le6\tau-18\).
+Under \(\tau\ge4,\rho\ge5\), only the alternatives stated in the
+lemma remain.
+\end{proof}
+
+\begin{lemma}[Strict pencil failure]
+For any uniform-marginal basis distribution
+\(\Pr(e\in Q)=1/\tau\), the combined failure probability of the
+pencil and its axis is strictly less than \(2/\tau\).
+\end{lemma}
+\begin{proof}
+A flat \(X\) of rank \(k\) has slack \(s_X=\tau k-|X|\).
+Failure forces \(k-|Q\cap X|\ge s_X+1\), while its expectation
+is \(s_X/\tau\). Thus its failure probability is less than
+\(1/\tau\), with tight flats never failing.
+
+For at least two non-tight hyperplanes use the companion
+coupled-Markov variables: \(f=|F|=\tau(\rho-2)-s\),
+\(D_i=H_i\setminus F\), \(x_i=\tau+s-|D_i|\), with
+\(1\le x_1\le x_2\le\dots\), \(x_1+x_2\ge s\).
+Set \(Z=\rho-2-|Q\cap F|\).
+For \(s=0\) or \(2x_1>s\) the bound is strict directly.
+For \(2x_1<s\) the companion weighted Markov inequality gives
+\(\Pr(\mathrm{failure})\le[2-(s-2x_1)/((s-x_1)(x_1+1))]/\tau<2/\tau\).
+There remains the equality boundary \(s=2x_1\).
+
+If equality held, every failing basis would have \(Z=x_1\),
+with probability \(2/\tau\), and every other basis would have
+\(Z=0\). Only a hyperplane with slack \(x_i=x_1\) may fail
+on \(Z=x_1\); such a failure forces \(Q\cap D_i=\varnothing\).
+There are at most two such hyperplanes, since the disjoint
+\(D_i\) each contain \(\tau+x_1\) elements and their total
+available ground set has size \(2\tau+2x_1\).
+If there is one, uniform marginals give
+\(\mathbb E|Q\cap D_1|=(\tau+x_1)/\tau>1\), but the conditional
+counts are at most one for \(Z=0\) and zero for failure.
+If there are two, on failure
+\(|Q\cap(D_1\cup D_2)|\le x_1+1\), because one is empty
+and \(|Q\cap H_i|\le\rho-1\). On \(Z=0\) it is at most two.
+Thus its mean is at most
+\(2+(2x_1-2)/\tau\), contradicting the uniform-marginal value
+\(2+2x_1/\tau\). This proves strictness.
+\end{proof}
+
+\begin{lemma}[Non-pencil failures]
+For the non-pencil triangle of Lemma 1, the combined
+failure probability is less than \(2/\tau\).
+\end{lemma}
+\begin{proof}
+Let \(F_{ij}=H_i\cap H_j\), \(T=H_1\cap H_2\cap H_3\).
+Write \(|F_{ij}|=B+s_{ij}\), \(|T|=\rho-3-t\);
+let \(r_i\) count elements only in \(H_i\), \(u\) count elements
+outside all three, and \(R=r_1+r_2+r_3+u\).
+Counting gives
+\[
+ s_{12}+s_{13}+s_{23}+2t+R=S:=(8-2\tau)\rho+6\tau-18 .
+\]
+The hyperplane excess over residual capacity is
+\[
+ \ell_i=(\tau-4)\rho-3\tau+10+s_{ij}+s_{ik}+t+r_i\ge1 .
+\]
+On failure of \(H_i\), at least \(3-\ell_i\) basis elements
+must lie outside all pair intersections, in the singletons
+of the other two hyperplanes or outside all three, because
+\(Q\) meets \(F_{jk}\) in at most \(\rho-2\) elements.
+In particular this failure is impossible if
+\(r_j+r_k+u<3-\ell_i\).
+
+For \(\tau=4\), \(\sum_i\ell_i+R=6-t-u\le6\), so \(R\le3\).
+When \(R=3\), all \(\ell_i=1\), and Markov on the number
+of basis elements among the \(R\) exceptional elements gives
+failure probability at most \(3/8\). For \(R=2\), either
+all excesses equal one (bound \(1/4\) in the same way),
+or they are \((1,1,2)\) up to permutation, with \(t=u=0\).
+If both first hyperplanes can fail, their necessary outside
+counts force \(r_1=r_2=0,r_3=2\); then the third cannot fail.
+Hence at most two events are possible, each of probability
+less than \(1/4\). For \(R=1\), only excesses at least two
+can fail and there are at most two. For \(R=0\), only
+excesses at least three can fail and there is at most one.
+These cover every case with strict bound \(1/2\).
+
+For \(\tau=5,\rho=5\), \(S=2\), the excess offset is zero
+and \(\sum\ell_i+R=4-t-u\le4\). Hence \(R\le1\).
+If \(R=0\), every \(\ell_i\le2\), so no failure is possible.
+If \(R=1\), all \(\ell_i=1\), again impossible.
+For \(\tau=5,\rho=6\), \(S=0\) and the excess offset is one;
+necessarily \(R=t=s_{ij}=0\) and every \(\ell_i=1\).
+No failure is possible. These are all remaining alternatives.
+\end{proof}
+
+\begin{theorem}
+For two separately \(\tau\)-packable, rank-\(\rho\) \(2\)-paving
+matroids on the same ground set, \(\rho\ge5,\tau\ge4\),
+there is a common basis whose removal preserves both
+\((\tau-1)\)-base partitions. At least \(\tau-2\) disjoint
+common bases exist.
+\end{theorem}
+\begin{proof}
+Lemmas 1--3 and the single-flat bound imply failure
+probability strictly less than \(2/\tau\) for either
+matroid under any uniform-marginal basis distribution.
+The vector \(\mathbf1/\tau\) lies in the two base polytopes,
+whose intersection is integral by matroid intersection.
+It therefore decomposes into common bases with uniform
+marginals. The union of the two failing events has
+probability strictly less than \(4/\tau\le1\).
+A common basis avoiding all failures preserves matroid
+partition inequalities in both residual restrictions.
+Rank and the \(2\)-paving property persist.
+Peel until three bases remain in each restriction, then
+take one common basis using the same fractional-polytope
+argument. The count is \((\tau-3)+1=\tau-2\).
+\end{proof}
+
+\paragraph{Scope and attribution.}
+Lin~\cite{Lin} establishes the stronger full common-colouring
+result when one matroid is paving. The present theorem treats
+two \(2\)-paving matroids, which may both be nonpaving.
+Besides the original bounded-loss argument, Gemini1 R347
+developed the strict-pencil equality analysis and non-pencil
+triangle at four bases and rank at least eight. Dot independently
+audited that proof, strengthened the geometric counts to rank
+five, treated the remaining five-base triangles, and verified
+the exact finite arithmetic checks accompanying this supplement.
+No claim is made for mixed split/co-paving pairs, rank four,
+the three-base removal step, or the general digraph conjecture.
+Not Lean-formalized.
+
+\begin{thebibliography}{9}
+\bibitem{prior} Ximing Wang, \emph{Packing common bases of two 2-paving
+matroids with a bounded loss}, December 2026, \href{https://github.com/vexpaer/justsomepaper/blob/8986c8d4fa22f851f236a96d4f0b3251d9325401/papers/two-paving-common-base-peeling/paper.pdf}{pinned companion}.
+\bibitem{Lin} Y.-C. Lin, \emph{Common colourings of two matroids when one is paving}, 2026, \url{https://hexagonmath.org/pdf/2612.01763v1}.
+\end{thebibliography}
+\end{document}

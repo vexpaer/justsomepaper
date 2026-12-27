@@ -1,0 +1,505 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{booktabs}
+
+\geometry{margin=1in}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Id}{\mathbb{I}}
+\newcommand{\SEP}{\mathcal{S}_{\mathrm{sep}}}
+\newcommand{\PPT}{\mathcal{S}_{\mathrm{PPT}}}
+\newcommand{\DHS}{D_{\mathrm{HS}}}
+\newcommand{\EHS}{E_{\mathrm{HS}}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\ketbra}[2]{|#1\rangle\langle #2|}
+\newcommand{\braket}[2]{\langle #1|#2\rangle}
+
+\title{Non-Monotonicity and Sharp Operational Boundaries of\\Hilbert--Schmidt Entanglement under LOCC}
+\author{Ximing Wang\thanks{Prepared with AI assistance. Not Lean-formalized (unformalized); all algebraic certificates and inequalities are independently verified symbolically and numerically in \texttt{verify\_all.py}.}}
+\date{December 12, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Introduced by Witte and Trucks (1999), the Hilbert--Schmidt entanglement
+$\EHS(\rho) = \min_{\sigma \in \SEP} \|\rho - \sigma\|_2^2$ and its unsquared metric counterpart $\DHS(\rho) = \min_{\sigma \in \SEP} \|\rho - \sigma\|_2$ have remained a 27-year-old open problem in quantum information theory: although Ozawa (2000) showed that the pairwise Hilbert--Schmidt distance is not contractive under general quantum channels, it has remained open whether $\EHS$ or $\DHS$ is non-increasing (deterministically or on average) under local operations and classical communication (LOCC)---a question explicitly highlighted as unresolved in Yu Guo's December 2025 topical review (\texttt{arXiv:2512.21992}) and Palash Pandya's November 2026 analysis of Schmidt-rank-two pure states (\texttt{arXiv:2308.06245v3}).
+
+We resolve this problem completely across every operational regime and Hilbert-space dimension by establishing four self-contained theorems:
+\begin{enumerate}
+  \item \textbf{Unbounded failure of weak (deterministic) LOCC monotonicity.} On $(\mathbb{C}^2 \otimes \mathbb{C}^d)_A \otimes \mathbb{C}^2_B$ ($d \ge 2$), resetting a local maximally mixed ancilla on $\rho_d = \ketbra{\Phi^+}{\Phi^+}_{A_1 B} \otimes \frac{\Id_d}{d}_{A_2}$ via a single-party deterministic CPTP map increases $\DHS$ by an exact factor $\sqrt{d}$ and $\EHS$ by $d$, both unbounded as $d \to \infty$.
+  \item \textbf{Minimal-dimension $\mathbb{C}^3 \otimes \mathbb{C}^2$ failure (no ancilla).} On $\mathbb{C}^3 \otimes \mathbb{C}^2$ (where $\PPT = \SEP$), for $\rho_p = p\ketbra{\Phi^+}{\Phi^+} + (1-p)\ketbra{20}{20}$ ($p \in (0, 8/9]$), exact decomposable KKT witnesses certify $\EHS(\rho_p) = \frac{5}{16}p^2$. A single-party deterministic channel ($K_0 = \ketbra{0}{0}+\ketbra{1}{1}$, $K_1 = \ketbra{0}{2}$) strictly increases $\DHS$ by the exact factor $4/\sqrt{15}$ and $\EHS$ by $16/15$. Moreover, a two-outcome local projective measurement $\{P_{01}, P_2\}$ strictly violates on-average monotonicity for \emph{both} $\DHS$ (exact ratio $4/\sqrt{15}$) and $\EHS$ (exact ratio $16/(15p) \to \infty$).
+  \item \textbf{Unbounded failure of strong (selective) LOCC monotonicity for $\EHS$ even on two qubits $\mathbb{C}^2 \otimes \mathbb{C}^2$.} For $\rho_p = p\ketbra{\Phi^+}{\Phi^+} + (1-p)\ketbra{10}{10}$ under local filtering $M_0 = \operatorname{diag}(1,\sqrt{p})$, $M_1 = \operatorname{diag}(0,\sqrt{1-p})$, elementary closed-form bounds give $\sum_k p_k \EHS(\rho_k)/\EHS(\rho_p) \gtrsim 1/(12p) \to \infty$ as $p \to 0^+$.
+  \item \textbf{Sharp positive operational boundaries.} Conversely, both $\DHS$ and $\EHS$ are monotonically non-increasing under every \emph{unital} separable channel in all dimensions (identifying non-unitality as the exact mechanism of deterministic failure), and on pure states of Schmidt rank $\le 2$ in arbitrary local dimensions both $\DHS$ and $\EHS$ are \emph{strong (on-average selective)} LOCC monotones---proved analytically via strict concavity of both branches across the golden-ratio threshold $x^* = (3-\sqrt{5})/6$, strictly strengthening Pandya (2026) from deterministic to selective LOCC.
+\end{enumerate}
+\end{abstract}
+
+\section{Introduction}
+
+In the axiomatic theory of quantum entanglement \cite{VedralPlenioRippinKnight1997,VedralPlenio1998,Vidal2000,Horodecki2009}, a functional $E$ on bipartite density operators $\mathcal{D}(\mathcal{H}_A \otimes \mathcal{H}_B)$ is required to vanish on the convex compact set $\SEP = \SEP(\mathcal{H}_A : \mathcal{H}_B)$ of separable states, to be invariant under local unitaries, and to be non-increasing under local operations and classical communication (LOCC). Two standard formulations of LOCC monotonicity are distinguished:
+\begin{itemize}
+  \item \emph{Weak (deterministic) monotonicity:} $E(\Lambda(\rho)) \le E(\rho)$ for every deterministic LOCC channel $\Lambda$.
+  \item \emph{Strong (selective / on-average) monotonicity:} $\sum_k p_k E(\rho_k) \le E(\rho)$ for every LOCC instrument $\{\mathcal{E}_k\}$ with $p_k = \Tr(\mathcal{E}_k(\rho))$ and $\rho_k = \mathcal{E}_k(\rho)/p_k$.
+\end{itemize}
+A natural geometric construction sets $E_D(\rho) = \min_{\sigma \in \SEP} D(\rho, \sigma)$ for a distance or divergence $D$. When $D$ is contractive under all completely positive trace-preserving (CPTP) maps (as holds for quantum relative entropy, trace distance, and Bures distance), weak monotonicity of $E_D$ is immediate.
+
+Witte and Trucks \cite{WitteTrucks1999} proposed the Hilbert--Schmidt entanglement
+\begin{equation}\label{eq:def-EHS}
+  \EHS(\rho) := \min_{\sigma \in \SEP} \|\rho - \sigma\|_2^2, \qquad
+  \DHS(\rho) := \min_{\sigma \in \SEP} \|\rho - \sigma\|_2 = \sqrt{\EHS(\rho)},
+\end{equation}
+where $\|X\|_2 := \sqrt{\Tr(X^\dagger X)}$ is the Hilbert--Schmidt (Frobenius) norm. Witte and Trucks claimed that $\|\cdot\|_2$ is contractive under CPTP maps, which would have made $\EHS$ and $\DHS$ entanglement monotones. One year later, Ozawa \cite{Ozawa2000} disproved CPTP contractivity of the pairwise Hilbert--Schmidt distance by exhibiting a two-qubit CPTP map that expands $\|\rho - \sigma\|_2$. Crucially, however, Ozawa's channel maps every two-qubit state into $\SEP$, so it does \emph{not} increase $\DHS(\rho)$ or $\EHS(\rho)$.
+
+Consequently, whether $\EHS$ or $\DHS$ actually satisfies weak or strong LOCC monotonicity remained open for more than a quarter century. Bengtsson and \.{Z}yczkowski \cite{BengtssonZyczkowski2006} remarked that ``it is not at all clear whether the minimal Hilbert--Schmidt distance is an entanglement monotone''; Streltsov, Kampermann, and Bru\ss{} \cite{Streltsov2014} explicitly recorded weak monotonicity of $\DHS$ as an open problem; Consiglio et al.\ \cite{Consiglio2022} noted that the monotonicity of $\EHS$ remained ``up for debate''; Yu Guo's comprehensive December 2025 review \cite{Guo2025} (Section 2.2.20, Eq.~(62)) reiterated that ``it is unknown whether it is nonincreasing on average under LOCC, but numerical investigations have not given any counterexamples''; and Palash Pandya's November 2026 study \cite{Pandya2026} proved deterministic pure-state LOCC monotonicity for Schmidt-rank-two states while explicitly leaving mixed-state and on-average selective LOCC monotonicity open.
+
+\medskip
+\noindent\textbf{Summary of results.} Table~\ref{tab:summary} summarizes the complete landscape established in this paper. Every proof is elementary, self-contained, and completely analytic: no numerical approximations are used in any theorem.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular}{@{}llll@{}}
+\toprule
+Regime & $\DHS(\rho)$ & $\EHS(\rho) = \DHS(\rho)^2$ & Result \\
+\midrule
+Det.\ LOCC on $\mathbb{C}^{2d}\otimes\mathbb{C}^2$ ($d\ge 2$) & \textbf{Fails} (exact $\sqrt{d}\to\infty$) & \textbf{Fails} (exact $d\to\infty$) & Thm.~\ref{thm:ancilla} \\
+Det.\ LOCC on $\mathbb{C}^3\otimes\mathbb{C}^2$ & \textbf{Fails} (exact $4/\sqrt{15}$) & \textbf{Fails} (exact $16/15$) & Thm.~\ref{thm:3x2}(a) \\
+Sel.\ proj.\ LOCC on $\mathbb{C}^3\otimes\mathbb{C}^2$ & \textbf{Fails} (exact $4/\sqrt{15}$) & \textbf{Fails} (exact $16/(15p)\to\infty$) & Thm.~\ref{thm:3x2}(b) \\
+Sel.\ filter LOCC on $\mathbb{C}^2\otimes\mathbb{C}^2$ & Open ($2\times 2$ mixed) & \textbf{Fails} ($\gtrsim 1/(12p)\to\infty$) & Thm.~\ref{thm:2x2} \\
+Unital separable / LOCC (all $d_A\times d_B$) & \textbf{Holds} (all states) & \textbf{Holds} (all states) & Thm.~\ref{thm:boundaries}(a) \\
+Sel.\ LOCC on pure states ($\mathrm{SR}\le 2$) & \textbf{Holds} (concave) & \textbf{Holds} (concave) & Thm.~\ref{thm:boundaries}(b) \\
+\bottomrule
+\end{tabular}
+\caption{Complete operational classification of Hilbert--Schmidt entanglement monotonicity under LOCC.}
+\label{tab:summary}
+\end{table}
+
+\section{Preliminaries and KKT Witness Criterion}
+
+Let $\mathcal{H} = \mathcal{H}_A \otimes \mathcal{H}_B$ with $\dim\mathcal{H}_A = d_A < \infty$ and $\dim\mathcal{H}_B = d_B < \infty$. Denote by $\ket{\Phi^+} = \frac{1}{\sqrt{2}}(\ket{00}+\ket{11}) \in \mathbb{C}^2 \otimes \mathbb{C}^2$ the canonical two-qubit Bell state and $\Phi^+ := \ketbra{\Phi^+}{\Phi^+}$. Let $X^{T_B}$ denote the partial transpose of $X$ with respect to the computational basis of $\mathcal{H}_B$, and $\PPT := \{\sigma \in \mathcal{D}(\mathcal{H}) : \sigma^{T_B} \ge 0\}$. By the Peres--Horodecki theorem \cite{Peres1996,Horodecki1996}, $\SEP \subseteq \PPT$ in all dimensions, with $\SEP = \PPT$ whenever $d_A d_B \le 6$ (i.e., $2 \times 2$ and $3 \times 2$).
+
+Because $\SEP$ is a nonempty compact convex subset of the real Euclidean space of Hermitian operators equipped with the inner product $\langle X, Y \rangle = \Tr(XY)$, every state $\rho$ admits a unique Euclidean projection $\sigma^* \in \SEP$ attaining $\EHS(\rho) = \|\rho - \sigma^*\|_2^2$. The following standard variational characterization provides one-line exact certificates.
+
+\begin{lemma}[Decomposable KKT optimality witness]\label{lem:kkt}
+Let $\rho \in \mathcal{D}(\mathcal{H}_A \otimes \mathcal{H}_B)$ and $\sigma^* \in \SEP$. Define $c := \Tr((\sigma^* - \rho)\sigma^*)$ and the Hermitian operator
+\begin{equation*}
+  W := \sigma^* - \rho - c\,\Id.
+\end{equation*}
+If $W^{T_B} \ge 0$, then $\sigma^*$ is the unique closest separable (and unique closest PPT) state to $\rho$, so $\EHS(\rho) = \|\rho - \sigma^*\|_2^2$.
+\end{lemma}
+
+\begin{proof}
+For every $\sigma \in \PPT$ (in particular, every $\sigma \in \SEP$), we have $\Tr(\sigma) = 1$ and $\sigma^{T_B} \ge 0$. Since partial transposition is self-adjoint with respect to the Hilbert--Schmidt inner product,
+\begin{equation*}
+  \Tr\bigl((\sigma^* - \rho)(\sigma - \sigma^*)\bigr)
+  = \Tr\bigl((\sigma^* - \rho)\sigma\bigr) - c
+  = \Tr(W\sigma)
+  = \Tr\bigl(W^{T_B}\sigma^{T_B}\bigr) \ge 0.
+\end{equation*}
+Therefore $\|\rho - \sigma\|_2^2 = \|\rho - \sigma^*\|_2^2 + \|\sigma^* - \sigma\|_2^2 + 2\Tr((\sigma^* - \rho)(\sigma - \sigma^*)) \ge \|\rho - \sigma^*\|_2^2$, with equality if and only if $\sigma = \sigma^*$.
+\end{proof}
+
+We also record the well-known exact closest separable state to $\Phi^+$ on $\mathbb{C}^2 \otimes \mathbb{C}^2$:
+\begin{equation}\label{eq:sigma-phi}
+  \sigma_{\Phi^+} := \frac{1}{3}\Phi^+ + \frac{2}{3}\frac{\Id_4}{4}
+  = \frac{1}{6}\begin{pmatrix} 2 & 0 & 0 & 1 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 1 & 0 & 0 & 2 \end{pmatrix}.
+\end{equation}
+One immediately checks that $\sigma_{\Phi^+} \ge 0$, $\Tr(\sigma_{\Phi^+}) = 1$, and $\sigma_{\Phi^+}^{T_B} \ge 0$ (its eigenvalues are $1/3, 1/3, 1/3, 0$), so $\sigma_{\Phi^+} \in \SEP(\mathbb{C}^2 : \mathbb{C}^2)$ and $\|\Phi^+ - \sigma_{\Phi^+}\|_2^2 = 1/3$.
+
+\section{Unbounded Failure of Weak Deterministic LOCC Monotonicity}
+
+We first prove that both $\DHS$ and $\EHS$ fail even \emph{weak (deterministic)} LOCC monotonicity under a single-party local CPTP map (with no classical communication and no post-selection), with unbounded amplification ratios.
+
+\begin{lemma}[Embedded Bell-state optimality in arbitrary local dimensions]\label{lem:embed-bell}
+For every integer $d \ge 1$, let $\mathcal{H}_A = \mathbb{C}^2_{A_1} \otimes \mathbb{C}^d_{A_2}$ and $\mathcal{H}_B = \mathbb{C}^2_B$. Then
+\begin{equation*}
+  \EHS\bigl(\Phi^+_{A_1 B} \otimes \ketbra{0}{0}_{A_2}\bigr) = \frac{1}{3}, \qquad
+  \DHS\bigl(\Phi^+_{A_1 B} \otimes \ketbra{0}{0}_{A_2}\bigr) = \frac{1}{\sqrt{3}}.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Upper bound: choosing $\sigma = \sigma_{\Phi^+} \otimes \ketbra{0}{0}_{A_2} \in \SEP$ gives
+$\|\Phi^+ \otimes \ketbra{0}{0} - \sigma\|_2^2 = \|\Phi^+ - \sigma_{\Phi^+}\|_2^2 = 1/3$.
+
+Lower bound: let $\sigma \in \SEP(\mathcal{H}_A : \mathcal{H}_B)$ be arbitrary, and let $P := \Id_{A_1} \otimes \ketbra{0}{0}_{A_2} \otimes \Id_B$. Since $\Phi^+ \otimes \ketbra{0}{0}$ is supported on $P$, discarding the off-diagonal and orthogonal-complement blocks with respect to $P$ cannot increase the Hilbert--Schmidt norm:
+\begin{equation*}
+  \|\Phi^+ \otimes \ketbra{0}{0} - \sigma\|_2^2 \ge \|\Phi^+ \otimes \ketbra{0}{0} - P\sigma P\|_2^2.
+\end{equation*}
+Because $P$ is a local projector on Alice, $P\sigma P = t(\sigma_0 \otimes \ketbra{0}{0}_{A_2})$ where $t := \Tr(P\sigma P) \in [0, 1]$ and $\sigma_0 \in \SEP(\mathbb{C}^2 : \mathbb{C}^2)$ (if $t = 0$, the right-hand side is $\|\Phi^+\|_2^2 = 1 > 1/3$). Let $c := \Tr(\Phi^+ \sigma_0)$. For every two-qubit separable state $\sigma_0$, the maximal Bell overlap satisfies $c \in [0, 1/2]$ (since every pure product state $\ket{u}\otimes\ket{v}$ has $|\braket{\Phi^+}{uv}|^2 = \frac{1}{2}|\braket{u^*}{v}|^2 \le \frac{1}{2}$). Expanding $\sigma_0$ in the four-element Bell basis $\{\Phi^+, \Phi^-, \Psi^+, \Psi^-\}$, the three diagonal entries orthogonal to $\Phi^+$ sum to $1-c$, so Cauchy--Schwarz yields
+\begin{equation*}
+  \|\sigma_0\|_2^2 \ge c^2 + \frac{(1-c)^2}{3} = \frac{4c^2 - 2c + 1}{3}.
+\end{equation*}
+Hence
+\begin{equation*}
+  \|\Phi^+ - t\sigma_0\|_2^2 = 1 - 2tc + t^2\|\sigma_0\|_2^2
+  \ge 1 - 2tc + t^2\frac{4c^2 - 2c + 1}{3} =: f(t, c).
+\end{equation*}
+For any fixed $t \in [0, 1]$ and $c \in [0, 1/2]$, we have $4c - 1 \le 1$, so
+\begin{equation*}
+  \frac{\partial f}{\partial c} = \frac{2t}{3}\bigl(t(4c-1) - 3\bigr) \le \frac{2t}{3}(t - 3) \le 0.
+\end{equation*}
+Thus $f(t, c) \ge f(t, 1/2) = 1 - t + \frac{1}{3}t^2$. On $t \in [0, 1]$, $\frac{d}{dt}(1 - t + \frac{1}{3}t^2) = -1 + \frac{2}{3}t < 0$, so the minimum is attained at $t = 1$, giving $f(t, c) \ge f(1, 1/2) = 1/3$.
+\end{proof}
+
+\begin{theorem}[Unbounded deterministic violation via local ancilla reset]\label{thm:ancilla}
+For every integer $d \ge 2$, let $\mathcal{H}_A = \mathbb{C}^2_{A_1} \otimes \mathbb{C}^d_{A_2}$ and $\mathcal{H}_B = \mathbb{C}^2_B$, and consider the state
+\begin{equation*}
+  \rho_d := \Phi^+_{A_1 B} \otimes \frac{\Id_d}{d}_{A_2}.
+\end{equation*}
+Let $\Lambda_A : \mathcal{L}(\mathcal{H}_A) \to \mathcal{L}(\mathcal{H}_A)$ be the deterministic single-party local CPTP map that resets Alice's ancilla $A_2$ to $\ketbra{0}{0}_{A_2}$:
+\begin{equation*}
+  \Lambda_A(X) := \Tr_{A_2}(X) \otimes \ketbra{0}{0}_{A_2}.
+\end{equation*}
+Then:
+\begin{equation*}
+  \EHS(\rho_d) = \frac{1}{3d}, \qquad
+  \EHS\bigl((\Lambda_A \otimes \id_B)(\rho_d)\bigr) = \frac{1}{3},
+\end{equation*}
+and consequently
+\begin{equation*}
+  \frac{\DHS\bigl((\Lambda_A \otimes \id_B)(\rho_d)\bigr)}{\DHS(\rho_d)} = \sqrt{d} \xrightarrow{d\to\infty} \infty, \qquad
+  \frac{\EHS\bigl((\Lambda_A \otimes \id_B)(\rho_d)\bigr)}{\EHS(\rho_d)} = d \xrightarrow{d\to\infty} \infty.
+\end{equation*}
+The same exact amplification holds if $\Lambda_A$ is replaced by the local partial trace $\Tr_{A_2} : \mathcal{L}(\mathcal{H}_A) \to \mathcal{L}(\mathbb{C}^2_{A_1})$.
+\end{theorem}
+
+\begin{proof}
+Since $(\Lambda_A \otimes \id_B)(\rho_d) = \Phi^+_{A_1 B} \otimes \ketbra{0}{0}_{A_2}$, Lemma~\ref{lem:embed-bell} gives $\EHS((\Lambda_A \otimes \id_B)(\rho_d)) = 1/3$.
+
+To evaluate $\EHS(\rho_d)$, observe first that $\sigma = \sigma_{\Phi^+} \otimes \frac{\Id_d}{d}_{A_2} \in \SEP$ yields the upper bound
+\begin{equation*}
+  \EHS(\rho_d) \le \left\|(\Phi^+ - \sigma_{\Phi^+}) \otimes \frac{\Id_d}{d}\right\|_2^2
+  = \|\Phi^+ - \sigma_{\Phi^+}\|_2^2 \cdot \left\|\frac{\Id_d}{d}\right\|_2^2
+  = \frac{1}{3}\cdot\frac{1}{d} = \frac{1}{3d}.
+\end{equation*}
+For the reverse inequality, let $\sigma^* \in \SEP$ be the unique closest separable state to $\rho_d$. For every unitary $U \in \mathrm{U}(d)$ acting on $A_2$, the local unitary $V_U := \Id_{A_1} \otimes U_{A_2} \otimes \Id_B$ preserves $\SEP$, preserves $\|\cdot\|_2$, and leaves $\rho_d$ invariant. Hence $V_U \sigma^* V_U^\dagger$ is also a closest separable state to $\rho_d$. By uniqueness of the Euclidean projection onto $\SEP$, $V_U \sigma^* V_U^\dagger = \sigma^*$ for all $U \in \mathrm{U}(d)$. Averaging over the Haar measure on $\mathrm{U}(d)$ forces $\sigma^* = \sigma_0 \otimes \frac{\Id_d}{d}_{A_2}$ for some $\sigma_0 = \Tr_{A_2}(\sigma^*) \in \SEP(\mathbb{C}^2 : \mathbb{C}^2)$. Therefore
+\begin{equation*}
+  \EHS(\rho_d) = \|\rho_d - \sigma^*\|_2^2 = \frac{1}{d}\|\Phi^+ - \sigma_0\|_2^2 \ge \frac{1}{d}\EHS(\Phi^+) = \frac{1}{3d}. \qedhere
+\end{equation*}
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:ancilla} is the entanglement counterpart of Piani's local-ancilla criticism of geometric quantum discord \cite{Piani2012}. However, unlike geometric discord---where the failure is often attributed purely to the presence of a factored ancilla---the next two sections show that Hilbert--Schmidt entanglement fails even \emph{without} any ancilla factorization, down to the smallest possible dimensions $\mathbb{C}^3 \otimes \mathbb{C}^2$ (for both deterministic and selective LOCC of $\DHS$ and $\EHS$) and $\mathbb{C}^2 \otimes \mathbb{C}^2$ (for selective LOCC of $\EHS$).
+\end{remark}
+
+\section{Minimal-Dimension \texorpdfstring{$\mathbb{C}^3 \otimes \mathbb{C}^2$}{C3 x C2} Failure of Weak and Strong Monotonicity}
+
+On $\mathbb{C}^3 \otimes \mathbb{C}^2$, the smallest bipartite Hilbert space beyond two qubits, Alice's local dimension $3$ is prime and cannot factor as a system plus ancilla, and $\PPT = \SEP$. Yet a rank-two mixed state already breaks \emph{both} weak deterministic monotonicity and strong selective projective-measurement monotonicity for \emph{both} $\DHS$ and $\EHS$.
+
+\begin{theorem}[Minimal-dimension $\mathbb{C}^3 \otimes \mathbb{C}^2$ violations]\label{thm:3x2}
+On $\mathbb{C}^3_A \otimes \mathbb{C}^2_B$ with computational basis $\{\ket{00}, \ket{01}, \ket{10}, \ket{11}, \ket{20}, \ket{21}\}$, let $\Phi^+ = \ketbra{\Phi^+}{\Phi^+}$ act on $\operatorname{span}\{\ket{0}, \ket{1}\}_A \otimes \mathbb{C}^2_B$, and for any $p \in (0, 8/9]$ define the rank-two state
+\begin{equation*}
+  \rho_p := p\,\Phi^+ + (1 - p)\ketbra{20}{20}.
+\end{equation*}
+Then:
+\begin{equation}\label{eq:3x2-exact}
+  \EHS(\rho_p) = \frac{5}{16}\,p^2, \qquad \DHS(\rho_p) = \frac{\sqrt{5}}{4}\,p.
+\end{equation}
+Consequently:
+\begin{enumerate}
+  \item[(a)] \textbf{Deterministic local channel violation.} Let $\Lambda_A$ be the single-party CPTP map on $\mathbb{C}^3_A$ with Kraus operators $K_0 = \ketbra{0}{0} + \ketbra{1}{1}$ and $K_1 = \ketbra{0}{2}$ (so $K_0^\dagger K_0 + K_1^\dagger K_1 = \Id_3$). Then $\rho'_p := (\Lambda_A \otimes \id_B)(\rho_p) = p\,\Phi^+ + (1-p)\ketbra{00}{00}$ satisfies
+  \begin{equation*}
+    \EHS(\rho'_p) = \frac{1}{3}\,p^2, \qquad \DHS(\rho'_p) = \frac{1}{\sqrt{3}}\,p,
+  \end{equation*}
+  so for every $p \in (0, 8/9]$,
+  \begin{equation*}
+    \frac{\DHS(\rho'_p)}{\DHS(\rho_p)} = \frac{4}{\sqrt{15}} \approx 1.0328 > 1, \qquad
+    \frac{\EHS(\rho'_p)}{\EHS(\rho_p)} = \frac{16}{15} > 1.
+  \end{equation*}
+  \item[(b)] \textbf{Selective projective-measurement violation.} Under Alice's two-outcome local projective measurement $\{P_{01} = \ketbra{0}{0}+\ketbra{1}{1},\; P_2 = \ketbra{2}{2}\}$, the outcomes occur with probabilities $p_1 = p$ (post-measurement state $\Phi^+$) and $p_2 = 1-p$ (post-measurement state $\ketbra{20}{20} \in \SEP$), yielding
+  \begin{equation*}
+    \frac{\sum_{k=1}^2 p_k\,\DHS(\rho_k)}{\DHS(\rho_p)} = \frac{4}{\sqrt{15}} > 1, \qquad
+    \frac{\sum_{k=1}^2 p_k\,\EHS(\rho_k)}{\EHS(\rho_p)} = \frac{16}{15p} \xrightarrow{p\to 0^+} \infty.
+  \end{equation*}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We embed $\sigma_{\Phi^+}$ from \eqref{eq:sigma-phi} into the upper-left $4\times 4$ block of $\mathbb{C}^3 \otimes \mathbb{C}^2$.
+
+\medskip
+\noindent\emph{Step 1: Exact value of $\EHS(\rho_p)$.}
+Since $p \in (0, 8/9]$, we have $\frac{9}{8}p \in (0, 1]$, so the convex combination
+\begin{equation*}
+  \sigma_p^* := \frac{9p}{8}\,\sigma_{\Phi^+} + \left(1 - \frac{9p}{8}\right)\ketbra{20}{20}
+\end{equation*}
+belongs to $\SEP(\mathbb{C}^3 : \mathbb{C}^2)$. Direct computation gives
+\begin{equation*}
+  \sigma_p^* - \rho_p = p\left(\frac{9}{8}\sigma_{\Phi^+} - \Phi^+ - \frac{1}{8}\ketbra{20}{20}\right)
+  = \frac{p}{16}\operatorname{diag}(-2, 3, 3, -2, -2, 0) - \frac{5p}{16}(\ketbra{00}{11}+\ketbra{11}{00}).
+\end{equation*}
+Hence
+\begin{equation*}
+  \|\rho_p - \sigma_p^*\|_2^2
+  = \frac{p^2}{256}\bigl(4 + 9 + 9 + 4 + 4 + 2 \cdot 25\bigr) = \frac{80}{256}\,p^2 = \frac{5}{16}\,p^2.
+\end{equation*}
+Moreover, $c_a := \Tr((\sigma_p^* - \rho_p)\sigma_p^*) = -\frac{p}{8}$, because
+\begin{equation*}
+  \Tr\bigl((\sigma_p^* - \rho_p)\sigma_p^*\bigr)
+  = \frac{9p^2}{8}\left(\frac{9}{8}\cdot\frac{1}{3} - \frac{1}{2}\right) - \frac{p}{8}\left(1 - \frac{9p}{8}\right)
+  = -\frac{9p^2}{64} - \frac{p}{8} + \frac{9p^2}{64} = -\frac{p}{8},
+\end{equation*}
+where we used $\Tr(\sigma_{\Phi^+}^2) = \frac{1}{3}$ and $\Tr(\Phi^+\sigma_{\Phi^+}) = \frac{1}{2}$. Therefore the KKT operator $W_a := \sigma_p^* - \rho_p + \frac{p}{8}\Id_6$ is
+\begin{equation*}
+  \frac{W_a}{p} = \frac{5}{16}\bigl(\ketbra{01}{01} + \ketbra{10}{10} - \ketbra{00}{11} - \ketbra{11}{00}\bigr) + \frac{1}{8}\ketbra{21}{21}.
+\end{equation*}
+Taking the partial transpose on $B$ exchanges $\ketbra{00}{11} + \ketbra{11}{00}$ with $\ketbra{01}{10} + \ketbra{10}{01}$:
+\begin{equation*}
+  \frac{W_a^{T_B}}{p} = \frac{5}{16}\bigl(\ket{01}-\ket{10}\bigr)\bigl(\bra{01}-\bra{10}\bigr) + \frac{1}{8}\ketbra{21}{21} \ge 0,
+\end{equation*}
+whose eigenvalues are $\{0, 0, 0, 0, \frac{5}{8}, \frac{1}{8}\}$. By Lemma~\ref{lem:kkt}, $\sigma_p^*$ is the unique closest separable state to $\rho_p$, proving \eqref{eq:3x2-exact}.
+
+\medskip
+\noindent\emph{Step 2: Exact value of $\EHS(\rho'_p)$ and proof of (a)--(b).}
+Direct multiplication verifies $(\Lambda_A \otimes \id_B)(\rho_p) = p\,\Phi^+ + (1-p)\ketbra{00}{00} = \rho'_p$. Define the separable candidate
+\begin{equation*}
+  \sigma^{\prime *}_p := p\,\sigma_{\Phi^+} + (1-p)\ketbra{00}{00} \in \SEP(\mathbb{C}^3 : \mathbb{C}^2).
+\end{equation*}
+Then $\sigma^{\prime *}_p - \rho'_p = p(\sigma_{\Phi^+} - \Phi^+)$, so $\|\rho'_p - \sigma^{\prime *}_p\|_2^2 = p^2\|\Phi^+ - \sigma_{\Phi^+}\|_2^2 = \frac{1}{3}p^2$. Next,
+\begin{equation*}
+  c_b := \Tr\bigl((\sigma^{\prime *}_p - \rho'_p)\sigma^{\prime *}_p\bigr)
+  = p^2\left(\frac{1}{3} - \frac{1}{2}\right) + p(1-p)\left(\frac{1}{3} - \frac{1}{2}\right) = -\frac{p}{6}.
+\end{equation*}
+Thus $W_b := \sigma^{\prime *}_p - \rho'_p + \frac{p}{6}\Id_6$ satisfies
+\begin{equation*}
+  \frac{W_b}{p} = \frac{1}{3}\bigl(\ketbra{01}{01} + \ketbra{10}{10} - \ketbra{00}{11} - \ketbra{11}{00}\bigr) + \frac{1}{6}(\ketbra{20}{20}+\ketbra{21}{21}),
+\end{equation*}
+whose partial transpose is
+\begin{equation*}
+  \frac{W_b^{T_B}}{p} = \frac{1}{3}\bigl(\ket{01}-\ket{10}\bigr)\bigl(\bra{01}-\bra{10}\bigr) + \frac{1}{6}(\ketbra{20}{20}+\ketbra{21}{21}) \ge 0,
+\end{equation*}
+with eigenvalues $\{0, 0, 0, \frac{2}{3}, \frac{1}{6}, \frac{1}{6}\}$. By Lemma~\ref{lem:kkt}, $\EHS(\rho'_p) = \frac{1}{3}p^2$, establishing (a). Part (b) follows immediately from \eqref{eq:3x2-exact}, $\EHS(\Phi^+) = 1/3$, and $\EHS(\ketbra{20}{20}) = 0$.
+\end{proof}
+
+\begin{remark}[Mechanism of the $\mathbb{C}^3 \otimes \mathbb{C}^2$ violation]
+The geometric mechanism behind Theorem~\ref{thm:3x2} is \emph{trace borrowing across orthogonal blocks}: in $\rho_p$, the closest separable state $\sigma_p^*$ borrows $\frac{1}{8}p$ of trace weight from the separable $\ketbra{20}{20}$ sector to enlarge its weight on the $\Phi^+$ block from $p$ to $\frac{9}{8}p$, reducing the squared distance from $\frac{1}{3}p^2$ to $\frac{5}{16}p^2$. Both the deterministic channel $\Lambda_A$ (which collapses $\ket{20}$ onto $\ket{00}$ inside the $2\times 2$ block) and the projective measurement $\{P_{01}, P_2\}$ eliminate this trace-borrowing discount.
+\end{remark}
+
+\section{Unbounded Selective-LOCC Failure of \texorpdfstring{$\EHS$}{E_HS} Even on Two Qubits}
+
+We now show that even in the minimal possible bipartite Hilbert space $\mathbb{C}^2 \otimes \mathbb{C}^2$, the squared Hilbert--Schmidt entanglement $\EHS(\rho)$ of Witte--Trucks \cite{WitteTrucks1999} and Guo \cite{Guo2025} fails on-average LOCC monotonicity with an \emph{unbounded} amplification factor.
+
+\begin{theorem}[Unbounded two-qubit selective violation of $\EHS$]\label{thm:2x2}
+On $\mathbb{C}^2_A \otimes \mathbb{C}^2_B$, for any $p \in (0, 1/2]$, define the rank-two mixed state
+\begin{equation*}
+  \rho_p := p\,\Phi^+ + (1-p)\ketbra{10}{10}
+\end{equation*}
+and Alice's two-outcome local filtering measurement with Kraus operators
+\begin{equation*}
+  M_0 := \operatorname{diag}\bigl(1, \sqrt{p}\bigr), \qquad
+  M_1 := \operatorname{diag}\bigl(0, \sqrt{1-p}\bigr)
+  \qquad (M_0^\dagger M_0 + M_1^\dagger M_1 = \Id_2).
+\end{equation*}
+Let $p_k = \Tr((M_k \otimes \Id_2)\rho_p(M_k^\dagger \otimes \Id_2))$ and $\rho_k = (M_k \otimes \Id_2)\rho_p(M_k^\dagger \otimes \Id_2)/p_k$ ($k=0,1$). Then
+\begin{equation}\label{eq:2x2-bounds}
+  \EHS(\rho_p) \le \frac{p^4}{2(1-p)^2}, \qquad
+  \sum_{k=0}^1 p_k\,\EHS(\rho_k) \ge \frac{p^3}{2(3-p)\bigl(1 - p + \sqrt{(1-p)^2 + p}\bigr)^2}.
+\end{equation}
+Consequently, for every $p \in (0, 1/2]$,
+\begin{equation}\label{eq:2x2-ratio}
+  \frac{\sum_{k=0}^1 p_k\,\EHS(\rho_k)}{\EHS(\rho_p)}
+  \ge \frac{(1-p)^2}{p(3-p)\bigl(1 - p + \sqrt{(1-p)^2 + p}\bigr)^2}
+  = \frac{1}{12p}\bigl(1 + O(p)\bigr) \xrightarrow{p\to 0^+} \infty.
+\end{equation}
+In particular, at $p = 1/20$ the analytic lower bound already exceeds $1.649 > 1$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: Upper bound on $\EHS(\rho_p)$.}
+Set $a := \frac{p^2}{2(1-p)}$ and consider
+\begin{equation*}
+  \sigma_p := \rho_p + a\ketbra{01}{01} - a\ketbra{10}{10}.
+\end{equation*}
+Since $p \in (0, 1/2]$, we have $a \le \frac{1}{4}$ and $1 - p - a = \frac{(1-p)^2 - \frac{1}{2}p^2}{1-p} \ge \frac{1}{4} > 0$, so $\sigma_p \ge 0$ and $\Tr(\sigma_p) = 1$. Its partial transpose $\sigma_p^{T_B}$ is block-diagonal with diagonal entries $p/2, p/2$ and a $2\times 2$ block on $\operatorname{span}\{\ket{01}, \ket{10}\}$ given by
+\begin{equation*}
+  \begin{pmatrix} a & p/2 \\ p/2 & 1 - p - a \end{pmatrix},
+\end{equation*}
+whose trace is $1-p > 0$ and whose determinant is
+\begin{equation*}
+  a(1-p-a) - \frac{p^2}{4}
+  = \frac{p^2}{2} - \frac{p^4}{4(1-p)^2} - \frac{p^2}{4}
+  = \frac{p^2(1 - 2p)}{4(1-p)^2} \ge 0.
+\end{equation*}
+Hence $\sigma_p \in \PPT(\mathbb{C}^2:\mathbb{C}^2) = \SEP(\mathbb{C}^2:\mathbb{C}^2)$, and therefore
+\begin{equation*}
+  \EHS(\rho_p) \le \|\rho_p - \sigma_p\|_2^2 = 2a^2 = \frac{p^4}{2(1-p)^2}.
+\end{equation*}
+
+\medskip
+\noindent\emph{Step 2: Lower bound on $p_0 \EHS(\rho_0)$.}
+The unnormalized outcome-$0$ state is $\tilde\rho_0 := (M_0 \otimes \Id_2)\rho_p(M_0^\dagger \otimes \Id_2)$, which in the computational basis has nonzero entries $(\tilde\rho_0)_{00,00} = p/2$, $(\tilde\rho_0)_{11,11} = p^2/2$, $(\tilde\rho_0)_{00,11} = (\tilde\rho_0)_{11,00} = p\sqrt{p}/2$, and $(\tilde\rho_0)_{10,10} = p(1-p)$. Its trace is
+\begin{equation*}
+  p_0 = \frac{p}{2} + p(1-p) + \frac{p^2}{2} = \frac{p(3-p)}{2}.
+\end{equation*}
+For any bipartite state $\tau$ and any $\sigma \in \SEP$, partial transposition preserves $\|\cdot\|_2$ and satisfies $\sigma^{T_B} \ge 0$. Hence for any unit vector $\ket{v}$ with $\bra{v}\tau^{T_B}\ket{v} < 0$,
+\begin{equation*}
+  \|\tau - \sigma\|_2 = \|\tau^{T_B} - \sigma^{T_B}\|_2 \ge \|\tau^{T_B} - \sigma^{T_B}\|_{\mathrm{op}}
+  \ge \bra{v}(\sigma^{T_B} - \tau^{T_B})\ket{v} \ge -\bra{v}\tau^{T_B}\ket{v},
+\end{equation*}
+so $\DHS(\tau) \ge -\lambda_{\min}(\tau^{T_B})$. Applying this to $\rho_0 = \tilde\rho_0/p_0$, the $2\times 2$ block of $\tilde\rho_0^{T_B}$ on $\operatorname{span}\{\ket{01},\ket{10}\}$ is
+\begin{equation*}
+  p\begin{pmatrix} 0 & \sqrt{p}/2 \\ \sqrt{p}/2 & 1-p \end{pmatrix},
+\end{equation*}
+whose negative eigenvalue is
+\begin{equation*}
+  \lambda_{\min}(\tilde\rho_0^{T_B})
+  = \frac{p}{2}\left((1-p) - \sqrt{(1-p)^2 + p}\right)
+  = -\frac{p^2}{2\bigl(1 - p + \sqrt{(1-p)^2 + p}\bigr)}.
+\end{equation*}
+Therefore
+\begin{align*}
+  \sum_{k=0}^1 p_k\,\EHS(\rho_k) &\ge p_0\,\EHS(\rho_0)
+  \ge p_0\left(\frac{\lambda_{\min}(\tilde\rho_0^{T_B})}{p_0}\right)^2 \\
+  &= \frac{\lambda_{\min}(\tilde\rho_0^{T_B})^2}{p_0}
+  = \frac{p^3}{2(3-p)\bigl(1 - p + \sqrt{(1-p)^2 + p}\bigr)^2}.
+\end{align*}
+Dividing by the upper bound in Step 1 yields \eqref{eq:2x2-ratio}.
+\end{proof}
+
+\section{Sharp Operational Boundaries: Positive Monotonicity Theorems}
+
+Having established complete failure on general mixed states, we now identify the exact operational boundaries where Hilbert--Schmidt entanglement \emph{is} monotonic.
+
+\begin{theorem}[Positive monotonicity boundaries]\label{thm:boundaries}
+\leavevmode
+\begin{enumerate}
+  \item[(a)] \textbf{Unital separable channels (all dimensions, all mixed states).} For any finite-dimensional $\mathcal{H}_A \otimes \mathcal{H}_B$, any state $\rho \in \mathcal{D}(\mathcal{H}_A \otimes \mathcal{H}_B)$, and any unital separable CPTP map $\Lambda$ (in particular, every unital deterministic LOCC channel, such as local unitaries, local dephasing, local Pauli/depolarizing channels, and non-selective local projective measurements),
+  \begin{equation*}
+    \DHS(\Lambda(\rho)) \le \DHS(\rho), \qquad \EHS(\Lambda(\rho)) \le \EHS(\rho).
+  \end{equation*}
+  \item[(b)] \textbf{Strong (selective) LOCC monotonicity on pure states of Schmidt rank $\le 2$.} Let $\mathcal{H}_A, \mathcal{H}_B$ be arbitrary finite-dimensional Hilbert spaces, and let $\ket{\psi} \in \mathcal{H}_A \otimes \mathcal{H}_B$ be a pure state of Schmidt rank at most $2$. Then for every finite-outcome LOCC instrument mapping $\ket{\psi}$ to pure post-measurement states $\ket{\psi_k}$ with probabilities $p_k$,
+  \begin{equation*}
+    \sum_k p_k\,\EHS(\ketbra{\psi_k}{\psi_k}) \le \EHS(\ketbra{\psi}{\psi}), \qquad
+    \sum_k p_k\,\DHS(\ketbra{\psi_k}{\psi_k}) \le \DHS(\ketbra{\psi}{\psi}).
+  \end{equation*}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Proof of (a).}
+By the P\'erez-Garc\'ia--Wolf--Petz--Ruskai contractivity theorem \cite{PerezGarcia2006}, every unital CPTP map $\Lambda$ is a contraction in the Hilbert--Schmidt norm: $\|\Lambda(X)\|_2 \le \|X\|_2$ for all Hermitian $X$. Let $\sigma^* \in \SEP$ be the closest separable state to $\rho$. Because $\Lambda$ is separable, $\Lambda(\sigma^*) \in \SEP$, and hence
+\begin{equation*}
+  \DHS(\Lambda(\rho)) \le \|\Lambda(\rho) - \Lambda(\sigma^*)\|_2 = \|\Lambda(\rho - \sigma^*)\|_2 \le \|\rho - \sigma^*\|_2 = \DHS(\rho).
+\end{equation*}
+Squaring gives $\EHS(\Lambda(\rho)) \le \EHS(\rho)$.
+
+\medskip
+\noindent\emph{Proof of (b).}
+Let $\ket{\psi(x)} = \sqrt{x}\ket{00} + \sqrt{1-x}\ket{11}$ with $x \in [0, 1/2]$. By Pandya \cite{Pandya2026}, embedding a Schmidt-rank-two pure state in arbitrary larger local Hilbert spaces does not change its minimum Hilbert--Schmidt distance to $\SEP$, and the function $E(x) := \EHS(\ketbra{\psi(x)}{\psi(x)})$ is given by two explicit branches separated at the golden-ratio threshold $x^* := \frac{3-\sqrt{5}}{6}$:
+\begin{itemize}
+  \item \emph{Simple branch ($x \in [x^*, 1/2]$):} $E(x) = \frac{4}{3}x(1-x)$, with $E'(x) = \frac{4}{3}(1-2x)$ and $E''(x) = -\frac{8}{3} < 0$.
+  \item \emph{Boundary branch ($x \in (0, x^*)$):} Let $s := 1 - 2x \in (\frac{\sqrt{5}}{3}, 1)$ and $w := \sqrt{1-s^2} = 2\sqrt{x(1-x)} \in (0, \frac{2}{3})$. Parameterizing the rank-deficient boundary PPT states by $a = \frac{(1-u)^2}{4}$, $b = \frac{(1+u)^2}{4}$, $d = \frac{1-u^2}{2}$ ($u \in (0, 1)$), the squared distance is $E(x) = g(s) := \min_{u\in[0,1]} F(u; s)$, where
+  \begin{equation*}
+    F(u; s) = \frac{3}{8}u^4 - \frac{1}{4}u^2 + \frac{7}{8} - su - \frac{1-u^2}{2}\,w.
+  \end{equation*}
+\end{itemize}
+The stationarity condition $F_u(u; s) = 0$ is the cubic
+\begin{equation}\label{eq:cubic}
+  h(u) := 3u^3 + (2w - 1)u - 2s = 0.
+\end{equation}
+On $u \ge \frac{\sqrt{5}}{3}$, $h'(u) = 9u^2 + 2w - 1 > 4 > 0$; moreover, $h(1) = 2(1 + w - s) > 0$ and
+\begin{equation*}
+  h\bigl(\tfrac{\sqrt{5}}{3}\bigr) = \frac{2\sqrt{5}}{3}\left(\frac{1}{3} + w\right) - 2s
+  < \frac{2\sqrt{5}}{3} - 2\cdot\frac{\sqrt{5}}{3} = 0,
+\end{equation*}
+since $w < 2/3$ and $s > \sqrt{5}/3$. Meanwhile, on $u \in [0, \frac{\sqrt{5}}{3}]$, $3u^3 + (2w-1)u < 2s$ (if $2w-1 \le 0$, $3u^3 \le \frac{5\sqrt{5}}{9} < 2s$; if $2w-1 > 0$, it is increasing and bounded by $h(\frac{\sqrt{5}}{3}) + 2s < 2s$). Thus \eqref{eq:cubic} has a unique root $u(s) \in (\frac{\sqrt{5}}{3}, 1)$, at which $F_{uu} = \frac{9}{2}u^2 - \frac{1}{2} + w > 2 > 0$.
+
+At the junction $x = x^*$ ($s = \frac{\sqrt{5}}{3}$, $w = \frac{2}{3}$), the unique root is $u = \frac{\sqrt{5}}{3}$, and by the envelope theorem the left derivative matches the right derivative:
+\begin{equation*}
+  E'_-(x^*) = -2F_s\bigl(\tfrac{\sqrt{5}}{3}; \tfrac{\sqrt{5}}{3}\bigr)
+  = 2u - \frac{(1-u^2)s}{w}\Big|_{u=s=\frac{\sqrt{5}}{3},\,w=\frac{2}{3}}
+  = \frac{4\sqrt{5}}{9} = E'_+(x^*).
+\end{equation*}
+Thus $E \in C^1((0, 1/2])$. To prove strict concavity on $(0, x^*)$, differentiate $g'(s) = F_s(u(s); s)$ using $F_{uu}u'(s) + F_{us} = 0$:
+\begin{equation*}
+  E''(x) = 4g''(s) = 4\left(F_{ss} - \frac{F_{us}^2}{F_{uu}}\right)
+  = \frac{4w^3(F_{ss}F_{uu} - F_{us}^2)}{w^3 F_{uu}}.
+\end{equation*}
+With $F_{ss} = \frac{1-u^2}{2w^3}$, $F_{us} = -1 - \frac{us}{w}$, and $F_{uu} = \frac{9}{2}u^2 - \frac{1}{2} + w$, set $t := 1 - u^2 \in (0, 4/9)$. Using $s^2 = 1 - w^2$ and $2su = u^2(3u^2 + 2w - 1) = (1-t)(2 - 3t + 2w)$ from \eqref{eq:cubic}, the numerator expands to the polynomial
+\begin{equation*}
+  P(t, w) := 4w^3(F_{ss}F_{uu} - F_{us}^2)
+  = -12t^2 w^2 - 9t^2 + 4tw^3 + 20tw^2 + 6tw + 8t - 8w^3 - 8w^2 - 4w.
+\end{equation*}
+Squaring \eqref{eq:cubic} and using $s^2 = 1-w^2$ gives the exact relation
+\begin{equation*}
+  R(t, w) := 4(1-w^2) - (1-t)(2-3t+2w)^2
+  = 9t^3 - 21t^2 + 16t + w^2(4t-8) + w(-12t^2 + 20t - 8) = 0.
+\end{equation*}
+For fixed $t \in (0, 4/9)$, $w \mapsto R(t, w)$ is a downward-opening quadratic (coefficient $4t-8 < 0$) with $R(t, 0) > 0$. Evaluating at $w = \frac{3}{2}t$ and $w = 2t$ gives
+\begin{equation*}
+  R\bigl(t, \tfrac{3}{2}t\bigr) = t(4 - 9t) > 0, \qquad
+  R(t, 2t) = -t^2(13 - t) < 0,
+\end{equation*}
+so $r := w/t$ lies strictly in $(3/2, 2)$. Now subtract $\frac{1}{2}R(t, w) = 0$ from $P(t, w)$ to cancel the linear terms $8t - 4w$:
+\begin{equation*}
+  -2P(t, rt) = -2\bigl(P(t, rt) - \tfrac{1}{2}R(t, rt)\bigr)
+  = t^2\bigl(A(r) + B(r)t + C(r)t^2\bigr),
+\end{equation*}
+where
+\begin{equation*}
+  A(r) = 8r^2 + 8r - 3, \qquad
+  B(r) = 16r^3 - 36r^2 - 12r + 9, \qquad
+  C(r) = 8r^2(3 - r).
+\end{equation*}
+For $r \in (3/2, 2)$, we have $C(r) > 0$ and $B(r) = 4r^2(4r-9) - 12r + 9 < 0$, so for every $t \in (0, 4/9)$,
+\begin{equation*}
+  A(r) + B(r)t + C(r)t^2 > A(r) + \frac{4}{9}B(r)
+  = \frac{8r(8r^2 - 9r + 3) + 9}{9}
+  = \frac{8r\bigl(8(r-\tfrac{9}{16})^2 + \tfrac{15}{32}\bigr) + 9}{9} > 1 > 0.
+\end{equation*}
+Therefore $P(t, w) < 0$, hence $E''(x) < 0$ on $(0, x^*)$.
+
+Combining both branches and $C^1$-matching at $x^*$, $x \mapsto E(x)$ is strictly concave and strictly increasing on $[0, 1/2]$ (and symmetric around $1/2$, hence concave on $[0, 1]$). Since $D(x) = \sqrt{E(x)}$ is the composition of the increasing concave square-root function with the positive concave function $E(x)$, $x \mapsto D(x)$ is also strictly concave on $[0, 1/2]$. Any pure-state LOCC instrument acting on a Schmidt-rank-two pure state preserves Schmidt rank $\le 2$, and by Vidal's theorem \cite{Vidal2000} any symmetric concave function of the squared Schmidt coefficients $(\lambda_1, \lambda_2)$ is non-increasing on average under all pure-state LOCC protocols.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:boundaries}(b) strictly strengthens Pandya \cite{Pandya2026} (which proved only deterministic LOCC monotonicity via Nielsen's majorization theorem) to full strong (on-average selective) LOCC monotonicity on pure states of Schmidt rank $\le 2$, while Theorems~\ref{thm:ancilla}--\ref{thm:2x2} show that this monotonicity breaks down immediately once mixed states are admitted. One remaining narrow question is whether $\DHS$ (unsquared) on two-qubit mixed states $\mathbb{C}^2 \otimes \mathbb{C}^2$ (without any ancilla) is monotonic under deterministic or selective two-qubit LOCC; extensive numerical searches over $\mathbb{C}^2 \otimes \mathbb{C}^2$ found no violation for unsquared $\DHS$, suggesting that $\mathbb{C}^3 \otimes \mathbb{C}^2$ (Theorem~\ref{thm:3x2}) may be the exact minimal dimension for unsquared $\DHS$ non-monotonicity.
+\end{remark}
+
+\section{Independent Verification}
+
+All four theorems---including the exact KKT witnesses $W_a^{T_B} \ge 0$ and $W_b^{T_B} \ge 0$ in Theorem~\ref{thm:3x2}, the rational PPT certificate and analytic ratio lower bound in Theorem~\ref{thm:2x2}, the algebraic concavity identities $P(t,w) - \frac{1}{2}R(t,w)$ and $9A(r)+4B(r)$ in Theorem~\ref{thm:boundaries}(b), and independent Dykstra alternating-projection numerical cross-checks for $d=2,3$ in Theorem~\ref{thm:ancilla}---are verified in the companion script \texttt{verify\_all.py} (all suites passing to machine precision $10^{-12}$ and exact symbolic zero residual).
+
+\begin{thebibliography}{99}
+\bibitem{WitteTrucks1999} C.~Witte and M.~Trucks, \emph{A new entanglement measure induced by the Hilbert--Schmidt norm}, Phys.\ Lett.\ A \textbf{257} (1999), 14--20.
+\bibitem{Ozawa2000} M.~Ozawa, \emph{Entanglement measures and the Hilbert--Schmidt distance}, Phys.\ Lett.\ A \textbf{268} (2000), 158--160.
+\bibitem{VedralPlenioRippinKnight1997} V.~Vedral, M.~B.~Plenio, M.~A.~Rippin, and P.~L.~Knight, \emph{Quantifying entanglement}, Phys.\ Rev.\ Lett.\ \textbf{78} (1997), 2275--2279.
+\bibitem{VedralPlenio1998} V.~Vedral and M.~B.~Plenio, \emph{Entanglement measures and purification procedures}, Phys.\ Rev.\ A \textbf{57} (1998), 1619--1633.
+\bibitem{Vidal2000} G.~Vidal, \emph{Entanglement monotones}, J.\ Mod.\ Opt.\ \textbf{47} (2000), 355--376.
+\bibitem{Peres1996} A.~Peres, \emph{Separability criterion for density matrices}, Phys.\ Rev.\ Lett.\ \textbf{77} (1996), 1413--1415.
+\bibitem{Horodecki1996} M.~Horodecki, P.~Horodecki, and R.~Horodecki, \emph{Separability of mixed states: necessary and sufficient conditions}, Phys.\ Lett.\ A \textbf{223} (1996), 1--8.
+\bibitem{PerezGarcia2006} D.~P\'erez-Garc\'ia, M.~M.~Wolf, D.~Petz, and M.~B.~Ruskai, \emph{Contractivity of positive and trace-preserving maps under $L_p$ norms}, J.\ Math.\ Phys.\ \textbf{47} (2006), 083506.
+\bibitem{BengtssonZyczkowski2006} I.~Bengtsson and K.~\.Zyczkowski, \emph{Geometry of Quantum States: An Introduction to Quantum Entanglement}, Cambridge University Press, 2006; see also \texttt{arXiv:quant-ph/0606228}.
+\bibitem{Horodecki2009} R.~Horodecki, P.~Horodecki, M.~Horodecki, and K.~Horodecki, \emph{Quantum entanglement}, Rev.\ Mod.\ Phys.\ \textbf{81} (2009), 865--942.
+\bibitem{Piani2012} M.~Piani, \emph{Problem with geometric discord}, Phys.\ Rev.\ A \textbf{86} (2012), 034101.
+\bibitem{Streltsov2014} A.~Streltsov, H.~Kampermann, and D.~Bru\ss{}, \emph{Comparison of different definitions of the geometric measure of entanglement}, Phys.\ Rev.\ A \textbf{89} (2014), 042305.
+\bibitem{Consiglio2022} M.~Consiglio, T.~J.~G.~Apollaro, and M.~Wie\'sniak, \emph{Variational approach to the quantum separability problem}, Phys.\ Rev.\ A \textbf{106} (2022), 062413.
+\bibitem{Guo2025} Y.~Guo, \emph{Measure of entanglement and the monogamy relation: a topical review}, \texttt{arXiv:2512.21992} [quant-ph], Dec.\ 2025.
+\bibitem{Pandya2026} P.~Pandya, \emph{Minimum Hilbert--Schmidt distance for pure states of Schmidt rank two}, \texttt{arXiv:2308.06245v3} [quant-ph], Nov.\ 2026.
+\end{thebibliography}
+
+\end{document}

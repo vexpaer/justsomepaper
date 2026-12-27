@@ -1,0 +1,4 @@
+PASS: Machin, squared endpoints, Taylor, coefficient and analytic tail bounds.
+PASS: 1281600 outward product-factor updates; 320 strict grid inequalities.
+B_plus < 0.411314; R_-(0.66) > 0.428096; min grid > 0.413425.
+All exact comparisons pass at threshold 103/250.

@@ -1,0 +1,5 @@
+300 exact lower-construction trace and flag-label budget checks
+600 concavity spot checks for the rank-budget function
+260 orthogonal column-dilation checks
+600 complex compression leakage and Ky Fan stability checks
+Four Gaussian whitening constructions; 48 square Wishart edge diagnostics

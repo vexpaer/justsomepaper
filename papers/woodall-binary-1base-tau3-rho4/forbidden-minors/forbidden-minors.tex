@@ -1,0 +1,206 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\si}{\operatorname{si}}
+\newcommand{\CLM}{\mathcal{C}_{\mathrm{LM}}}
+
+\title{\textbf{Forbidden Minor Certificates for Woodall $1$-Base Matroids:\\
+$O_7$, $F_7^-$, $F_7$, V\'amos $V_8$, $P_8$, and Regularity of All Binary $M_1(D,w)$}}
+\author{Ximing Wang\thanks{AI-assisted research and drafting; independent arithmetic and mathematical review by Dot. Lean not formalized.}}
+\date{December 23, 2026}
+
+\ifdefined\pdfmapfile
+\pdfmapfile{+cm.map}
+\pdfmapfile{+cmextra.map}
+\pdfmapfile{+symbols.map}
+\pdfmapfile{+latxfont.map}
+\fi
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In the Abdi--Cornu\'ejols--Zlatin (2023) framework for Woodall's Conjecture (1976), every sink-regular weighted $(\tau, \tau+1)$-bipartite digraph $(D = (V, A), w)$ with weakly connected underlying graph, nonnegative integral weights, minimum dicut weight $\tau \ge 2$ and discrepancy $\rho = \rho(\tau, D, w) \ge 1$ defines a $\tau$-base-partitionable $1$-base matroid $M_1(D, w)$ of rank $\rho$ on the active source set $S$.
+We introduce the class $\CLM$ of \emph{lattice-modular matroids}, whose base polytopes are cut out by $x(U \cap S) \ge 1 + f(U)$ over a lattice (ring) family $\mathcal{U} \subseteq 2^V \setminus \{\emptyset, V\}$ and an affine-modular set function $f : 2^V \to \mathbb{R}$, and prove that $\CLM$ contains $M_1(D, w)$ for \emph{all} $\tau \ge 2$, $\rho \ge 1$, and $w \in \mathbb{Z}_{\ge 0}^A$ and is closed under \emph{minors} (deletion, contraction) and \emph{duality} (Theorem~\ref{thm:closure}).
+Via explicit balanced pointwise indicator identities on the Boolean lattice of flacet witnesses, we prove that no matroid in $\CLM$---and hence no Woodall $1$-base matroid $M_1(D, w)$ for any $\tau \ge 2$, $\rho \ge 1$, or $w \in \mathbb{Z}_{\ge 0}^A$---can have a minor isomorphic to:
+\begin{enumerate}
+\item $O_7$ ($F_7^{--}$, obtained by adding one diagonal line to $M(K_4)$), the non-Fano matroid $F_7^-$, the Fano matroid $F_7$, or their exact duals $O_7^*$, $(F_7^-)^*$, $F_7^*$, via a single $5$-set unit-coefficient uncrossing identity $\sum_{j=1}^5 \mathbf{1}_{W_j} \equiv \sum_{i=0}^4 \mathbf{1}_{U_i}$ yielding $0 \le -1$ (Theorem~\ref{thm:O7});
+\item the self-dual V\'amos matroid $V_8$, via an explicit $11$-set, weight-$13$ balanced integer identity yielding $0 \le -1$ (Theorem~\ref{thm:V8});
+\item the self-dual ternary matroid $P_8$ (which contains none of $O_7, F_7^-, F_7$, their duals, or $V_8$ as a minor), via an explicit $29$-set, weight-$33$ balanced integer identity on $6$ circuit-hyperplanes yielding $0 \le -1$ (Theorem~\ref{thm:P8}).
+\end{enumerate}
+By Tutte's characterization of regular matroids (1958), it follows immediately that \emph{every binary Woodall $1$-base matroid $M_1(D, w)$ is regular} for all $\tau \ge 2$, $\rho \ge 1$, and $w \in \mathbb{Z}_{\ge 0}^A$ (Corollary~\ref{cor:regular}), replacing the $203$-orbit connected and $60$-orbit disconnected computer-generated Hasse-flow $F_7$-exclusion at $(\tau=3,\rho=4)$ with a five-line unconditional proof valid at all parameters.
+Lean~4 formalization status: \textbf{Unformalized}. All identities, minor/duality equivalences, and independence checks are verified by a zero-float pure-Python integer script (6/6 checks).
+\end{abstract}
+
+\section{Scope, Literature Positioning, and Open Boundary}
+This self-contained note advances Target~\#47 (Woodall's Conjecture, 1976; Abdi--Cornu\'ejols--Zlatin \cite{ACZ2023}) directly at the digraph $1$-base matroid interface, strictly without repeating the merged $2$-paving common-base peeling results in \nolinkurl{papers/two-paving-common-base-peeling} (commits \texttt{4b522a59}, \texttt{3dd5df6b}).
+We cite Tutte \cite{Tutte1958} for the excluded-minor characterization of regular matroids ($\{F_7, F_7^*\}$ within binary matroids) and Yan-cheng Lin \cite{Lin2026} (Theorem~1.1: $\nu = \tau$ for $\tau \ge 3$ when one matroid is $1$-paving and the other is arbitrary).
+The full excluded-minor characterization of $\CLM$ and of $M_1(D, w)$, general and planar Woodall's Conjecture ($\nu = \tau$ for $\tau \ge 3$), and Question~8.1 of \cite{ACZ2023} for regular $M_1(D, \mathbf{1})$ at $\rho \ge 5$ remain open.
+
+\section{Lattice-Modular Matroids: Minor and Duality Closure}
+
+\begin{definition}[Lattice-Modular Matroid Class $\CLM$]\label{def:CLM}
+A matroid $M$ of rank $\rho$ on a finite ground set $S$ is \emph{lattice-modular} ($M \in \CLM$) if there exist a finite ambient set $V \supseteq S$, a \emph{lattice (ring) family} $\mathcal{U} \subseteq 2^V \setminus \{\emptyset, V\}$ (closed under $A \cup B$ and $A \cap B$ whenever the result is nonempty and proper in $V$), and an \emph{affine-modular} function $f : 2^V \to \mathbb{R}$ of the form $f(U) = c + \sum_{v \in U} \phi(v)$ ($c \in \mathbb{R}$, $\phi : V \to \mathbb{R}$) such that the base polytope $B(M) \subseteq \mathbb{R}^S$ satisfies
+\begin{equation}\label{eq:CLM}
+B(M) = \left\{ x \in [0, 1]^S : x(S) = \rho,\; x(U \cap S) \ge 1 + f(U) \ \forall U \in \mathcal{U} \right\}.
+\end{equation}
+\end{definition}
+
+\begin{theorem}[Woodall Realization, Minor Closure, Duality Closure, and Flacet Witnesses]\label{thm:closure}
+The class $\CLM$ satisfies:
+\begin{enumerate}
+\item \textbf{Inclusion of all Woodall $1$-base matroids:} For every integer $\tau \ge 2$ and every sink-regular weighted $(\tau, \tau+1)$-bipartite digraph $(D = (V, A), w)$ with weakly connected underlying graph, minimum dicut weight at least $\tau$, nonnegative integral weights and discrepancy $\rho = \rho(\tau, D, w) \ge 1$, the $1$-base matroid $M_1(D, w)$ belongs to $\CLM$.
+\item \textbf{Minor closure:} If $M \in \CLM$ and $e \in S$, then $M \setminus e \in \CLM$ (if $e$ is not a coloop) and $M / e \in \CLM$ (if $e$ is not a loop).
+\item \textbf{Duality closure:} If $M \in \CLM$, then its dual matroid $M^*$ belongs to $\CLM$.
+\item \textbf{Valid upper bounds and flacet witnesses:} If $N \in \CLM$ on $S_N$ of rank $r_N$ is represented by $(V, \mathcal{U}, f)$, then every $W \in \mathcal{U}$ satisfies
+\begin{equation}\label{eq:valid}
+f(W) \le r_N - r_N(S_N \setminus W) - 1.
+\end{equation}
+Moreover, if $N$ is connected, then for every non-box flacet $F \subsetneq S_N$ (a proper nonempty flat with $N|F$ and $N/F$ both connected, $2 \le |S_N \setminus F| \le |S_N| - 2$), there exists a witness $U_F \in \mathcal{U}$ such that $U_F \cap S_N = S_N \setminus F$ and $f(U_F) = r_N - r_N(F) - 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Let $V = S_{\mathrm{all}} \sqcup T$ be the bipartition of $D$ and $S \subseteq S_{\mathrm{all}}$ the set of sources of weighted degree $\tau + 1$. For the $\{0,1\}$-weighted setting with weak connectivity and minimum dicut weight at least $\tau$, by \cite[Theorem~4.3, Definition~4.7, Theorem~4.8]{ACZ2023}, $B(M_1(D, w))$ has the exact form~\eqref{eq:CLM} with $\mathcal{U} = \mathcal{U}(D) := \{U \subseteq V : \emptyset \neq U \subsetneq V,\; \delta^-(U) = \emptyset\}$ and strictly modular discrepancy $f(U) = \disc(U) := |U \cap T| - |U \cap S_{\mathrm{all}}|$. For nonnegative integral weights, replace each positive-weight arc by its number of parallel unit-weight arcs, keeping zero-weight arcs; this preserves vertex weighted degrees, dicut constraints, and active sources. For any $A, B \in \mathcal{U}(D)$, no arc enters $A \cup B$ or $A \cap B$, so $\mathcal{U}(D)$ is a lattice family.
+
+(2) Let $M \in \CLM$ be represented by $(V, \mathcal{U}, f)$. For deletion ($M \setminus e$, $e$ non-coloop), $B(M \setminus e)$ is the projection of $B(M) \cap \{x_e = 0\}$ onto $\mathbb{R}^{S \setminus \{e\}}$, represented by the same $(V, \mathcal{U}, f)$. For contraction ($M / e$, $e$ non-loop), $B(M / e)$ is the projection of $B(M) \cap \{x_e = 1\}$ onto $\mathbb{R}^{S \setminus \{e\}}$, where $x(U \cap S) = y(U \cap (S \setminus \{e\})) + \mathbf{1}_{e \in U} \ge 1 + f(U)$ gives $y(U \cap (S \setminus \{e\})) \ge 1 + f'(U)$ with $f'(U) := f(U) - \mathbf{1}_{e \in U}$, which remains affine-modular on $V$.
+
+(3) For $M^*$ on $S$ (rank $|S| - \rho$), the bijection $z = \mathbf{1}_S - x$ maps $B(M)$ onto $B(M^*)$. For any $U \in \mathcal{U}$ and its complement $W := V \setminus U$, we have $x(U \cap S) = |U \cap S| - z(U \cap S) = z(W \cap S) - |W \cap S| + \rho$, while $f(U) = 2c + \phi(V) - f(W)$. Hence $x(U \cap S) \ge 1 + f(U)$ is equivalent to $z(W \cap S) \ge 1 + g(W)$ where $g(W) := |W \cap S| - \rho + 2c + \phi(V) - f(W)$ is affine-modular on $V$, and $\mathcal{U}^c := \{V \setminus U : U \in \mathcal{U}\}$ is a lattice family on $V$.
+
+(4) For any $W \in \mathcal{U}$, every basis $B \in \mathcal{B}(N)$ satisfies $|B \cap (W \cap S_N)| \ge 1 + f(W)$, so $1 + f(W) \le \min_{B \in \mathcal{B}(N)} |B \cap (W \cap S_N)| = r_N - r_N(S_N \setminus W)$, giving~\eqref{eq:valid}. If $N$ is connected, then $\dim B(N) = |S_N| - 1$ (affine hull solely $y(S_N) = r_N$). Each non-box flacet $F$ defines a facet $y(S_N \setminus F) \ge r_N - r_N(F)$ whose normal vector modulo $\mathbf{1}_{S_N}$ is unique up to positive scaling and cannot match any box inequality $0 \le y_e \le 1$; therefore~\eqref{eq:CLM} must include a witness $U_F \in \mathcal{U}$ with $U_F \cap S_N = S_N \setminus F$ and $1 + f(U_F) = r_N - r_N(F)$.
+\end{proof}
+
+\begin{lemma}[Balanced Indicator Uncrossing Principle]\label{lem:balanced}
+Suppose $f : 2^V \to \mathbb{R}$ is affine-modular, and let $U_0, \dots, U_{k-1} \in \mathcal{U}$ and $W_1, \dots, W_m \in \mathcal{U}$ satisfy the pointwise identity
+\[
+\sum_{j=1}^m c_j \mathbf{1}_{W_j}(v) = \sum_{i=0}^{k-1} \alpha_i \mathbf{1}_{U_i}(v) \qquad (\forall v \in V)
+\]
+with positive integers $c_j,\alpha_i$ satisfying the \emph{balance condition}
+\[
+\sum_{j=1}^m c_j=\sum_{i=0}^{k-1}\alpha_i.
+\]
+Then $\sum_{j=1}^m c_j f(W_j) = \sum_{i=0}^{k-1} \alpha_i f(U_i)$.
+\end{lemma}
+
+\begin{proof}
+Write $f(X) = c + \sum_{v \in X} \phi(v)$. Summing over $W_j$ and $U_i$ yields
+$\sum_j c_j f(W_j) = c \sum_j c_j + \sum_{v \in V} \phi(v) \sum_j c_j \mathbf{1}_{W_j}(v) = c \sum_i \alpha_i + \sum_{v \in V} \phi(v) \sum_i \alpha_i \mathbf{1}_{U_i}(v) = \sum_i \alpha_i f(U_i)$.
+\end{proof}
+
+\section{The 5-Set Uncrossing Obstruction: \texorpdfstring{$O_7, F_7^-, F_7$}{O7, F7-, F7} and Duals}
+
+Let $S_7 = \{0, 1, 2, 3, 4, 5, 6\}$. Consider the five $3$-element lines
+\[
+L_0 = \{0, 1, 3\}, \quad L_1 = \{1, 2, 4\}, \quad L_2 = \{2, 3, 5\}, \quad L_3 = \{3, 4, 6\}, \quad L_4 = \{4, 5, 0\}.
+\]
+The rank-$3$ simple matroid $O_7$ (also denoted $F_7^{--}$, obtained by adding the diagonal line $L_3 = \{3, 4, 6\}$ to $M(K_4)$ on $\{0,1,2,3,4,5\}$) has precisely $\{L_0, \dots, L_4\}$ as its $3$-point lines; the non-Fano matroid $F_7^-$ adds $L_5 = \{5, 6, 1\}$; and the Fano matroid $F_7$ adds both $L_5$ and $L_6 = \{6, 0, 2\}$. In all three matroids, $L_0, \dots, L_4$ are rank-$2$ flacets and $\{0, 2, 5\}$ is a basis (rank $3$).
+
+\begin{theorem}[5-Set Exclusion of $O_7, F_7^-, F_7$ and Their Duals]\label{thm:O7}
+No matroid $M \in \CLM$---and in particular no Woodall $1$-base matroid $M_1(D, w)$ under the sink-regular hypotheses of \cite{ACZ2023}, with $w\in\{0,1\}^A$ (or nonnegative integer weights after a parallel-unit-arc expansion)---has a minor isomorphic to $O_7$, $F_7^-$, $F_7$, $O_7^*$, $(F_7^-)^*$, or $F_7^*$.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:closure}(2)--(3), it suffices to show $N \notin \CLM$ for $N \in \{O_7, F_7^-, F_7\}$. Suppose $N \in \CLM$ is represented by $(V, \mathcal{U}, f)$. Because $N$ is connected of rank $3$ and $L_0, \dots, L_4$ are non-box rank-$2$ flacets, Theorem~\ref{thm:closure}(4) yields five witnesses $U_0, \dots, U_4 \in \mathcal{U}$ with $U_i \cap S_7 = S_7 \setminus L_i$ and $f(U_i) = 3 - 2 - 1 = 0$. Define five monotone lattice combinations:
+\begin{align*}
+W_1 &:= (U_0 \cap U_1 \cap U_3) \cup (U_1 \cap U_2 \cap U_3) \cup (U_0 \cap U_3 \cap U_4), & S_7 \setminus W_1 &= \{1, 3, 4, 6\} \quad (r_N = 3), \\
+W_2 &:= (U_0 \cap U_2) \cup (U_1 \cap U_4) \cup (U_2 \cap U_3 \cap U_4), & S_7 \setminus W_2 &= \{0, 2, 5\} \quad (r_N = 3), \\
+W_3 &:= U_1 \cup U_4 \cup (U_0 \cap U_3) \cup (U_2 \cap U_3), & S_7 \setminus W_3 &= \{4\} \quad (r_N = 1), \\
+W_4 &:= U_0 \cup U_2 \cup U_3, & S_7 \setminus W_4 &= \{3\} \quad (r_N = 1), \\
+W_5 &:= U_0 \cap U_1 \cap U_2 \cap U_4, & S_7 \setminus W_5 &= \{0, 1, 2, 3, 4, 5\} \quad (r_N = 3).
+\end{align*}
+Adjoin $\emptyset,V$ temporarily to the lattice family to permit trivial intermediate expressions. Each $W_j$ has both $W_j \cap S_7 \neq \emptyset$ and $(V \setminus W_j) \cap S_7 \neq \emptyset$ (indeed $W_5 \cap S_7 = \{6\}$, $W_1 \cap S_7 = \{0, 2, 5\}$, $W_2 \cap S_7 = \{1, 3, 4, 6\}$), so every $W_j$ is nonempty and proper in $V$, hence $W_j \in \mathcal{U}$ because $\mathcal{U}$ is a lattice family. Direct inspection over all $2^5 = 32$ membership profiles in $(U_0, \dots, U_4)$ verifies the balanced ($5 = 5$) pointwise identity
+\[
+\mathbf{1}_{W_1} + \mathbf{1}_{W_2} + \mathbf{1}_{W_3} + \mathbf{1}_{W_4} + \mathbf{1}_{W_5} \equiv \mathbf{1}_{U_0} + \mathbf{1}_{U_1} + \mathbf{1}_{U_2} + \mathbf{1}_{U_3} + \mathbf{1}_{U_4}.
+\]
+Applying Lemma~\ref{lem:balanced} and~\eqref{eq:valid} (with $r_N(\{0,2,5\}) = 3$ in all three of $O_7, F_7^-, F_7$) gives
+\[
+0 = \sum_{i=0}^4 f(U_i) = \sum_{j=1}^5 f(W_j) \le (-1) + (-1) + (+1) + (+1) + (-1) = -1,
+\]
+a contradiction.
+\end{proof}
+
+\begin{corollary}[Regularity of All Binary Woodall $1$-Base Matroids]\label{cor:regular}
+For every integer $\tau \ge 2$ and every sink-regular weighted $(\tau, \tau+1)$-bipartite digraph $(D, w)$ of arbitrary discrepancy $\rho \ge 1$, if $M_1(D, w)$ is binary, then $M_1(D, w)$ is \textbf{regular}.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:O7}, $M_1(D, w)$ has no $F_7$-minor and no $F_7^*$-minor. By Tutte's characterization \cite{Tutte1958}, a binary matroid with no $F_7$- or $F_7^*$-minor is regular.
+\end{proof}
+
+\begin{remark}
+In \nolinkurl{papers/woodall-binary-1base-tau3-rho4}, proving $\nu(D) = 3$ for binary $M_1(D, \mathbf{1})$ at $(\tau = 3, \rho = 4)$ required excluding $203$ connected and $60$ disconnected $F_7$-contraction orbits via computer-generated Hasse-flow Farkas certificates. Corollary~\ref{cor:regular} replaces that entire $F_7$-exclusion with the five-line proof of Theorem~\ref{thm:O7}, and extends it unconditionally to all $\tau \ge 2$, $\rho \ge 1$, and $w \in \mathbb{Z}_{\ge 0}^A$.
+\end{remark}
+
+\section{Higher-Rank Obstructions: V\'amos \texorpdfstring{$V_8$}{V8} and Ternary \texorpdfstring{$P_8$}{P8}}
+
+\begin{theorem}[11-Set Weight-13 Exclusion of V\'amos $V_8$]\label{thm:V8}
+No matroid $M \in \CLM$ (hence no $M_1(D, w)$) has a minor isomorphic to the self-dual V\'amos matroid $V_8$.
+\end{theorem}
+
+\begin{proof}
+Let $V_8$ be the connected rank-$4$ sparse paving matroid on $S_8 = \{0, \dots, 7\}$ with five circuit-hyperplanes $H_0 = \{0,1,2,3\}$, $H_1 = \{0,1,4,5\}$, $H_2 = \{2,3,4,5\}$, $H_3 = \{2,3,6,7\}$, $H_4 = \{4,5,6,7\}$ (and $\{0,1,6,7\}$ independent, rank $4$). Each $H_i$ is a non-box rank-$3$ flacet, so Theorem~\ref{thm:closure}(4) yields witnesses $U_0, \dots, U_4 \in \mathcal{U}$ with $U_i \cap S_8 = S_8 \setminus H_i$ and $f(U_i) = 4 - 3 - 1 = 0$. Consider the $11$ monotone lattice sets in Table~\ref{tab:V8} (total weight $\sum c_j = 13$). Adjoin $\emptyset,V$ temporarily to the lattice family; this makes every lattice expression well-defined even if an intermediate union/intersection is trivial. Every $W_j$ has nonempty $W_j \cap S_8$ and nonempty $S_8 \setminus W_j$, hence $W_j \in \mathcal{U}$. Checking all $2^5 = 32$ Boolean cells verifies the balanced ($13 = 13$) pointwise identity
+\[
+\sum_{j=1}^{11} c_j \mathbf{1}_{W_j} \equiv 3\mathbf{1}_{U_0} + 2\mathbf{1}_{U_1} + 3\mathbf{1}_{U_2} + 3\mathbf{1}_{U_3} + 2\mathbf{1}_{U_4}.
+\]
+By Lemma~\ref{lem:balanced} and~\eqref{eq:valid}, $0 = \sum_{i=0}^4 \alpha_i f(U_i) = \sum_{j=1}^{11} c_j f(W_j) \le 6(+1) + 7(-1) = -1$, a contradiction.
+\end{proof}
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Exact $11$-set, weight-$13$ balanced uncrossing certificate for V\'amos $V_8$ ($\alpha = (3,2,3,3,2)$).}
+\label{tab:V8}
+\begin{tabular}{cccc l}
+\toprule
+$j$ & $c_j$ & $S_8 \setminus W_j$ & $3 - r_{V_8}$ & Lattice expression in $U_0, \dots, U_4$ \\
+\midrule
+1 & 1 & $\{4,5\}$ & $+1$ & $U_1 \cup U_2 \cup U_4$ \\
+2 & 1 & $\{2,3\}$ & $+1$ & $U_0 \cup U_3 \cup (U_1 \cap U_2 \cap U_4)$ \\
+3 & 1 & $\{4,5\}$ & $+1$ & $U_1 \cup (U_0 \cap U_2) \cup (U_2 \cap U_3) \cup (U_2 \cap U_4)$ \\
+4 & 1 & $\{0,1,2,3,4,5\}$ & $-1$ & $(U_0 \cap U_1 \cap U_2) \cup (U_0 \cap U_1 \cap U_3 \cap U_4)$ \\
+5 & 1 & $\{4,5\}$ & $+1$ & $(U_0 \cap U_2) \cup (U_1 \cap U_2) \cup (U_2 \cap U_3) \cup U_4$ \\
+6 & 1 & $\{0,1,2,3,4,5\}$ & $-1$ & $(U_0 \cap U_1 \cap U_2) \cup (U_1 \cap U_2 \cap U_3)$ \\
+7 & 2 & $\{2,3\}$ & $+1$ & $U_0 \cup U_2 \cup U_3$ \\
+8 & 2 & $\{2,3,4,5,6,7\}$ & $-1$ & $U_2 \cap U_3 \cap U_4$ \\
+9 & 1 & $\{0,1,2,3,6,7\}$ & $-1$ & $U_0 \cap U_3$ \\
+10 & 1 & $\{0,1,6,7\}$ & $-1$ & $(U_0 \cap U_3) \cup (U_1 \cap U_2 \cap U_3) \cup (U_1 \cap U_4) \cup (U_0 \cap U_2 \cap U_4)$ \\
+11 & 1 & $\{0,1,2,3,6,7\}$ & $-1$ & $(U_0 \cap U_3) \cup (U_0 \cap U_2 \cap U_4)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[29-Set Weight-33 Exclusion of Self-Dual Ternary $P_8$]\label{thm:P8}
+No matroid $M \in \CLM$ (hence no $M_1(D, w)$) has a minor isomorphic to the self-dual ternary rank-$4$ matroid $P_8$. Moreover, $P_8$ contains none of $O_7, F_7^-, F_7, O_7^*, (F_7^-)^*, F_7^*$, or $V_8$ as a minor, so the $P_8$ obstruction is not implied by the other listed forbidden minors. Minimality as an excluded minor of $\CLM$ is not asserted.
+\end{theorem}
+
+\begin{proof}
+Represent $P_8$ over $\mathrm{GF}(3)$ by $[I_4 \mid A]$ with columns $A = \bigl[\begin{smallmatrix} 0&1&1&2\\ 1&0&1&1\\ 1&1&0&1\\ 2&1&1&0 \end{smallmatrix}\bigr]$ on $S_8 = \{0,\dots,7\}$. Then $P_8$ is a connected self-dual sparse paving rank-$4$ matroid with $10$ circuit-hyperplanes; take the first six: $H_0 = \{0,1,2,7\}$, $H_1 = \{0,1,3,6\}$, $H_2 = \{0,2,3,5\}$, $H_3 = \{0,3,4,7\}$, $H_4 = \{0,4,5,6\}$, $H_5 = \{1,2,3,4\}$. Each $H_i$ is a non-box rank-$3$ flacet with witness $U_i \in \mathcal{U}$ and $f(U_i) = 0$. The accompanying zero-float script \nolinkurl{verify_r349_woodall_excluded_minors_O7_F7_V8_P8.py} stores $29$ explicit nonempty proper monotone lattice combinations $W_1, \dots, W_{29} \in \mathcal{U}$ with positive integer weights $c_j$ ($\sum c_j = 33$) satisfying the balanced ($33 = 33$) pointwise identity
+\[
+\sum_{j=1}^{29} c_j \mathbf{1}_{W_j} \equiv 7\mathbf{1}_{U_0} + 6\mathbf{1}_{U_1} + 5\mathbf{1}_{U_2} + 5\mathbf{1}_{U_3} + 5\mathbf{1}_{U_4} + 5\mathbf{1}_{U_5}
+\]
+on all $2^6 = 64$ Boolean cells, with $\sum_{j=1}^{29} c_j (3 - r_{P_8}(S_8 \setminus W_j)) = -1$, contradicting Lemma~\ref{lem:balanced}. Finally, $P_8$ has $10 \neq 5$ circuit-hyperplanes (so $P_8 \not\cong V_8$), and every single-element contraction $P_8 / e$ (and dual contraction $P_8^* / e$) has line-incidence degree sequence $(2,2,2,2,2,2,3)$, whereas $O_7$, $F_7^-$, and $F_7$ have degree sequences $(1,2,2,2,2,3,3)$, $(2,2,2,3,3,3,3)$, and $(3,3,3,3,3,3,3)$.
+\end{proof}
+
+\section{Verification and scope}
+The original Gemini1 R349 script \nolinkurl{verify_r349_woodall_excluded_minors_O7_F7_V8_P8.py} passes all six exact checks of the displayed identities and subsidiary arithmetic. The independent script \texttt{verify\_independent.py} recomputes ranks by enumerating bases, checks connected restriction and contraction for every witness flacet, verifies the 192 Boolean cells across the five matroids, and independently verifies the ternary ranks by exhaustive finite-field dependence tests. We do not infer membership in $\CLM$ from feasibility of a finite necessary relaxation; a full representation would be required. We do not claim a list of minimal excluded minors, membership of arbitrary regular matroids in $\CLM$, or a solution of Woodall's general conjecture.
+
+\begin{thebibliography}{9}
+\bibitem{ACZ2023} A.~Abdi, G.~Cornu\'ejols, and M.~Zlatin, \emph{On packing dijoins in digraphs and weighted digraphs}, SIAM J. Discrete Math. \textbf{37}(4) (2023), 2417--2461, \texttt{arXiv:2202.00392}.
+\bibitem{Lin2026} Y.-c.~Lin, \emph{Common colourings of two matroids when one is paving}, Dec.~13, 2026, \texttt{hexagon:2612.01763v1}.
+\bibitem{Tutte1958} W.~T.~Tutte, \emph{A homotopy theorem for matroids, I, II}, Trans. Amer. Math. Soc. \textbf{88} (1958), 144--174.
+\bibitem{Woodall1976} D.~R.~Woodall, \emph{Menger and K\"onig systems}, in \emph{Theory and Applications of Graphs}, Lecture Notes in Math. \textbf{642}, Springer, 1978, pp.~620--635.
+\end{thebibliography}
+
+\end{document}

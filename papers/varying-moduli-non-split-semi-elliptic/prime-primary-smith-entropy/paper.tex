@@ -1,0 +1,94 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.75in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang},pdftitle={Prime-primary sharp Smith entropy in fixed-depth Tate grids}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Prime-Primary Sharp Smith Entropy via Projective\\Hyperplane Designs in Fixed-Depth Tate Grids}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 26, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every prime $\ell$, we give a uniform error bound showing that the maximum order of an entirely $\ell$-primary finite Smith group in the two-prime fixed-depth Tate grid has the same uniform leading entropy as the unrestricted maximum. The construction removes the constant direction from a projective point--hyperplane incidence matrix to obtain an integral signed matrix with determinant a pure $\ell$-power. Grounded cycles realize its cokernel, and mixed-size packing fills the grid with these blocks. We also identify the elementary-divisor multiplicities using the classical point--hyperplane Smith formula. For fixed $\ell$ and diverging aspect parameter, the construction simultaneously has near-full generator rank and concentrates the logarithms of almost all its nonunit factors at half the logarithmic aspect parameter. This is a result about integral incidence matrices, not a numerical transcendence assertion.
+\end{abstract}
+\section{Statement}
+Write $P=p^2<Q=q^2$ for distinct grid primes $p,q$. As in \cite{uniform,replay}, the rows are $A\times B$, where $A=(\mathbb Z/P)^2$ has $P$ blocks of $P$ leaves and $B=(\mathbb Z/Q)^2$ has $Q$ blocks of $Q$ leaves. The allowed columns are singletons, left and right strips, and boxes $D\times F$ for depth-one blocks $D,F$. Selections are subsets of these columns. Let $M_\ell(P,Q)$ be the maximum order of the cokernel over nonsingular square selections whose finite cokernel is an $\ell$-group (the trivial group is allowed). The torsion prime $\ell$ is independent of $p,q$.
+\begin{theorem}\label{main}
+For all primes $\ell$, with an absolute implied constant,
+\[
+ \log M_\ell(P,Q)=\tfrac12 P^2\log\min(P,Q/P)+O(P^2\log\ell).
+\]
+The same leading law holds if arbitrary rectangular selections with entirely $\ell$-primary torsion are allowed. In particular, along $P\to\infty$ and $Q/P\to\infty$, the leading coefficient is $1/2$ even when \emph{all} nonunit Smith factors are powers of a prescribed prime, including every odd prime.
+\end{theorem}
+\begin{theorem}[Near-full rank and concentrated factors]\label{bulk}
+Fix $\ell$ and put $R=\min(P,Q/P)$. As $R\to\infty$, there are nonsingular square selections whose cokernels are entirely $\ell$-primary, have $(1-o(1))P^2$ nonunit invariant factors, and achieve the leading maximum-order entropy. For every fixed $\varepsilon>0$, all but $o(P^2)$ of those factors lie in $[R^{1/2-\varepsilon},R^{1/2+\varepsilon}]$.
+\end{theorem}
+The unrestricted upper bound is the sharp uniform estimate of \cite{uniform}. The earlier full initial interval of cyclic orders \cite{cyclic} already implies the leading pure-primary order scale when $\ell$ is fixed. That argument uses one generator, whereas Theorem~\ref{bulk} achieves the same entropy with near-maximal rank and explicit Smith profiles. The projective-design construction gives a separate variable-prime bound and does not merely measure the $\ell$-part of an arbitrary group's order.
+\section{Pure-primary projective blocks}
+For $d\ge2$, put
+\[
+ v_d=1+\ell+\cdots+\ell^{d-1},\qquad k_d=v_d-1,
+ \quad w_d=1+\ell+\cdots+\ell^{d-2}.
+\]
+Index rows and columns of the square matrix $A_d$ by hyperplanes and points, respectively, of the projective space of $\mathbb F_\ell^d$. Its entries are the point--hyperplane incidences. Fix any ordering of both sets, number each by $1,\dots,v_d$ and define the $k_d\times k_d$ integer matrix
+\[
+ B_d[i,j]=A_d[i,j]-A_d[i,v_d],\qquad 1\le i,j<v_d.
+\]
+All entries of $B_d$ are $0,\pm1$.
+\begin{lemma}\label{design}
+The finite cokernel of $B_d$ is an $\ell$-group of order $\ell^{(d-2)k_d/2}$. Its Smith factors are precisely $\ell^{d-1-s}$ with multiplicity
+\[
+ [z^{(\ell-1)s}](1+z+\cdots+z^{\ell-1})^d,
+ \qquad 1\le s\le d-1,
+\]
+including the unit factors. The total multiplicity is $k_d$.
+\end{lemma}
+\begin{proof}
+Two distinct hyperplanes meet in a vector subspace of dimension $d-2$. Thus, with $\lambda_d=(\ell^{d-2}-1)/(\ell-1)$, both row and column sums equal $w_d$, and
+\[
+ A_d A_d^T=\ell^{d-2}I+\lambda_d J.
+\]
+The eigenvalue on the all-ones vector is $w_d^2$ and on its perpendicular space is $\ell^{d-2}$. Therefore $|\det A_d|=w_d\ell^{(d-2)k_d/2}$. The same formula covers $d=2$, where incidence is a permutation matrix.
+
+Let $H=\ker(\sum:\mathbb Z^{v_d}\to\mathbb Z)$. The column-sum condition gives $A_d(H)\subseteq H$ in the target, and on the quotient by $H$ multiplication is $w_d$. In the basis $e_j-e_{v_d}$ of the source and target augmentation lattices, the restriction is exactly $B_d$, since the first $k_d$ coordinates give the coordinates in this basis. Extending both bases by $e_{v_d}$ gives integral bases, with a block triangular matrix. Consequently $|\det B_d|=|\det A_d|/w_d=\ell^{(d-2)k_d/2}$. No other prime divides its determinant.
+
+For the complete Smith factors, over $\mathbb Z_{(\ell)}$ the constant and augmentation directions split directly because $v_d\equiv1\pmod\ell$. On the constant direction $A_d$ acts as multiplication by $w_d\equiv1\pmod\ell$. Chandler--Sin--Xiang \cite[Theorem 3.3]{csx}, specialized to prime field and hyperplanes, gives elementary divisors of $A_d$ with multiplicities stated above and one additional unit. Removing that unit gives the localized Smith factors of $B_d$. Since its determinant is an $\ell$-power these are also its entire integral Smith factors. In particular the design Smith formula itself is prior work, not claimed as new here.
+\end{proof}
+For example $\ell=3,d=4$ gives $k_d=39$, with factors $1^{10},3^{19},9^{10}$ (superscripts indicate multiplicities), and order $3^{39}$. The exponent multiplicities are symmetric in $s$ and $d-s$, as also follows from the design Gram identity.
+\section{Cycle realization and mixed-size packing}
+We use the integral elimination described in \cite{replay}. Retain a point in blocks $D,F$ exactly when its singleton column is omitted. With left-strip, right-strip and box variables respectively $X_x,Y_y,L_{D,F}$, the transposed presentation has one relation $X_x+Y_y-L_{D,F}=0$ per retained point; a missing strip or box means its variable is zero.
+
+For a group of $k=k_d$ distinct left blocks, choose $P-1$ active left leaves and one omitted anchor in each. For one row of a signed matrix $B_d$, choose $k$ distinct right leaves in a common right block, indexed $0,\dots,k-1$ cyclically. Omit the strip at position zero; select the other $k-1$ strips and these $k$ boxes. In left block $i$, retain two points at right positions $i,i+1$. For the entry $+1$ use active leaf $j$ then anchor, for $-1$ reverse them, and for $0$ use the anchor twice at the two distinct right leaves. All retained points are distinct, as $k\ge2$. Subtracting the two relations for each box and summing along the cycle telescopes the $Y$ variables, leaving precisely the signed row in the active variables for this group and $j$. Equivalently the local grounded cycle admits $2k-1$ integral unit pivots, leaving exactly one residual row. Zero entries do not create extra local generators or relations.
+
+Put $R=\min(P,Q/P)$, $U=\min(P,\lfloor Q/(P-1)\rfloor)$ and let $K$ be the largest $k_d\le U$ if such a size exists. Greedily partition the $P$ left blocks into groups of sizes $k_d\le K$, discarding a remainder of fewer than $\ell$ blocks. For each active leaf copy $j=1,\dots,P-1$ and each row position $0\le s<K$, allocate one right block. This uses $K(P-1)\le Q$ blocks. A group of size $k_d$ is active there exactly when $s<k_d$; give different active groups disjoint right leaves, at most $P$ altogether. Each group's local cycles share only ground with other groups, so unit elimination produces their rows independently. Select singletons everywhere else. The residual matrix is the direct sum of $P-1$ copies of $B_d$ per group; it is nonsingular and the column count is square because each local cycle has one excess point. The resulting cokernel is entirely $\ell$-primary, with exact order
+\[
+ \ell^{\frac{P-1}{2}\sum_g(d_g-2)k_{d_g}}.
+\]
+This is an actual square selection, not an abstract determinant upper estimate.
+
+The recurrence $k_{d+1}=\ell k_d+\ell$ implies $\ell k_d\le k_{d+1}\le(\ell+1)k_d$. The greedy partition uses at most $\ell$ copies of each size below $K$. If $k_d$ is $h$ levels below $K$, then $k_d\le K\ell^{-h}$ and $\log(K/k_d)\le h\log(\ell+1)$. Hence
+\[
+ P\log K-\sum_g k_{d_g}\log k_{d_g}
+ \le \ell K\log(\ell+1)\sum_{h\ge1}h\ell^{-h}
+       +\ell\log K=O(P\log\ell).
+\]
+The implied constant is absolute: $\ell\sum_{h\ge1}h\ell^{-h}=\ell^2/(\ell-1)^2\le4$, and $\ell\log K\le P\log\ell$ for $2\le\ell\le P$ and $P\ge4$. Moreover $(d-2)\log\ell\ge\log k_d-2\log\ell$, and $K\ge U/(\ell+1)\ge R/(2(\ell+1))$ whenever it exists. If it does not exist, $U<\ell$ and $R<\ell+1$, so the unit-only selection suffices for an additive $O(P^2\log\ell)$ lower bound. Otherwise the displayed order is at least
+\[
+ \log M_\ell(P,Q)\ge\tfrac12(P-1)(P\log R-O(P\log\ell))
+ =\tfrac12 P^2\log R-O(P^2\log\ell).
+\]
+The unrestricted bound in \cite{uniform} applies to every rectangular torsion group, proving Theorem~\ref{main} in both versions.
+\section{Concentration of the invariant-factor profile}
+For fixed $\ell$, let $m=d$ in a projective block. A uniform $m$-tuple of digits from $\{0,\ldots,\ell-1\}$ has sum of mean $m(\ell-1)/2$ and variance $O_\ell(m)$. Among all $\ell^m$ digit tuples, exactly $k_m=(\ell^m-\ell)/(\ell-1)$ have sum $(\ell-1)s$, $1\le s\le m-1$, counted by the coefficients in Lemma~\ref{design}. Since $k_m/\ell^m$ is bounded below by a positive constant depending only on $\ell$, Chebyshev's inequality implies that the fraction of these coefficients outside $|s-m/2|\le\eta m$ is $O_\ell(1/(\eta^2m))$ for each $\eta>0$. Thus the elementary-divisor exponents $m-1-s$ concentrate at $m/2+O(1)$ with sublinear relative error; in particular the unit fraction tends to zero.
+
+Let $D$ be the dimension corresponding to the largest packed size $K$. For fixed $\ell$, $D=\log_\ell R+O_\ell(1)$. For any $a\ge1$, the total number of left blocks in groups with dimensions at most $D-a$ is at most $\ell K\sum_{h\ge a}\ell^{-h}=O_\ell(P\ell^{-a})$. Take $a=\lfloor\sqrt D\rfloor$. The discarded groups and the fewer than $\ell$ unused left blocks account for $o(P)$ blocks. In all the other groups, dimensions are $(1+o(1))\log_\ell R$ and diverge uniformly. Their exponent concentration therefore implies that among the $(P-1)\sum_g k_{d_g}=(1-o(1))P^2$ residual variables, all but $o(P^2)$ contribute a nonunit factor with logarithm within $\varepsilon\log R$ of $\tfrac12\log R$. The remaining trivial pivots do not contribute to the finite group, and prior cycle elimination bounds the generator rank above by $P^2$ for any selection. This proves Theorem~\ref{bulk}. The conclusion is a simultaneous high-rank and large-order statement, not a universal realization of every group of this rank.
+\section{Verification and scope}
+The companion verifier enumerates projective points and hyperplanes using normalized nonzero vectors over the prime field. It checks the design Gram identity entrywise, the augmentation coordinate identity, 13 direct integer Smith normal forms and 14 local Smith eliminations, and the coefficient multiplicities in Lemma~\ref{design}, with 20 large-size independent exact coefficient and concentration controls. Separate sparse integral unit elimination reconstructs signed rows in actual grid selections, with CRT membership checks and exact column counts after singleton elimination. These tests verify the construction; the analytic entropy estimate is proved above. Projective incidence Smith forms are classical \cite{csx}; the contribution is their pure-primary augmentation realization and packing in the Tate-grid incidence model. No claim about unrestricted numerical semi-elliptic Schanuel conjectures, all slope families, sharp bounded-ratio constants, or global first priority is made. AI assistance was used in proof development, verification and manuscript preparation. No Lean formalization is claimed.
+\begin{thebibliography}{9}
+\bibitem{csx} D. B. Chandler, P. Sin and Q. Xiang, \emph{The invariant factors of the incidence matrices of points and subspaces in PG(n,q) and AG(n,q)}, Trans. Amer. Math. Soc. 358 (2006), 4935--4957, \href{https://arxiv.org/abs/math/0312506}{arXiv:math/0312506}.
+\bibitem{replay} X. Wang, \emph{Cycle replay and sharp saturated entropy for two-prime fixed-depth Tate grids}, fixed repository commit \href{https://github.com/vexpaer/justsomepaper/commit/519674a06c6f712eb9dfe841769c24ec00a1de75}{519674a0}, December 2026.
+\bibitem{cyclic} X. Wang, \emph{Sharp cyclic Smith entropy and universal initial interval}, repository supplement \href{https://github.com/vexpaer/justsomepaper/tree/d7f2bc9cb4cf4e57d3aa02df21363d855f037f74/papers/varying-moduli-non-split-semi-elliptic/sharp-cyclic-smith-entropy}{sharp cyclic Smith entropy}, December 2026.
+\bibitem{uniform} X. Wang, \emph{Sharp uniform Smith entropy via cycle-space projection}, fixed repository commit \href{https://github.com/vexpaer/justsomepaper/commit/b65dbbae58220e4b801fa36ea702778569d27bfd}{b65dbbae}, December 2026.
+\end{thebibliography}
+\end{document}

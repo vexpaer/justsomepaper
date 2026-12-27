@@ -1,0 +1,41 @@
+{
+  "problem": "Cahit's Conjecture (1990) on 3-equitable triangular cacti",
+  "necessity": {
+    "triangle_combinations_checked": 27,
+    "odd_n_checked": [
+      1,
+      3,
+      5
+    ]
+  },
+  "invariant_closure": {
+    "B0_sizes": [
+      21,
+      10,
+      16,
+      17,
+      21,
+      22
+    ],
+    "B1_sizes": [
+      3,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "M0_sizes": [
+      12,
+      11,
+      14,
+      17,
+      18,
+      17
+    ],
+    "total_states": 204,
+    "even_targets_verified": true
+  },
+  "constructive_even_instances_verified": 120,
+  "status": "ALL_PASSED"
+}

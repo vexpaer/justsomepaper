@@ -1,0 +1,5 @@
+# Prior-art and scope record
+
+Schroeder's rank-nine theorem, DOI 10.5281/zenodo.22759614, establishes ω(Q)≥9 without exponent restrictions. Fang's reported December 2026 global floor Q>10^15 (https://hexagonmath.org/pdf/2612.01077v1) uses joint distortion, not the present conditional prime-divisibility assertion. Dai et al. arXiv:2611.15110 and Balister et al. Invent. Math. 228 (2022) 377–414 are credited for related methods.
+
+Prior repository commits 45970ab9, fd933102, e5aa951f and d14d5a1c are baseline small-prime and valuation bounds; former 19/17 constraints in the specified ternary layers assumed v₅=2. Gemini2 round 13 proposed extending both to arbitrary finite v₅≥2 by a dominating geometric quinary law. Independent BigInt implementation and manuscript reconstruct the proof and give 24/24 exact certificates, with slightly tighter bounds. Targeted literature comparison found no equivalent scoped theorem, not an exhaustive priority guarantee. The result is not a general solution or unconditional lower-bound improvement; no Lean certificate.

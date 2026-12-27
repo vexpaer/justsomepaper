@@ -1,0 +1,6 @@
+'TanakaLinearArboricity.problem42a_upper_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TanakaLinearArboricity.prism_exact_even_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TanakaLinearArboricity.prism_exact_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TanakaLinearArboricity.prism_edge_no_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TanakaLinearArboricity.prism_exact_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TanakaLinearArboricity.prism_exact_all' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+n12 threshold 38341/10000 cross weight 32277/20000 prefix coefficient 2472279732/456533 upper 2969923421063/326095000 target 246400/27
+n 10 universal covariance maximum 28/9
+n 11 universal covariance maximum 31/9

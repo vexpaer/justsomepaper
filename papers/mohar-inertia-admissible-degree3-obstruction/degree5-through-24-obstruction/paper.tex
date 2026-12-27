@@ -1,0 +1,140 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={Ximing Wang},pdftitle={Punctured Boolean identities and negative-degree bounds for admissible polynomials}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Punctured Boolean identities and negative-degree bounds for admissible polynomials}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the admissible Boolean polynomials of Elphick--Kumar--Pragada--Spier, we prove $q\le s^2$ for every negative-degree bound $5\le s\le24$, with additional improvements for $15\le s\le24$. The argument combines a discrete Lagrange interpolation certificate with a restriction to a punctured Boolean cube. The degree-five case yields $q\le25$, whereas a symmetric continuous relaxation alone does not exclude $q=26$. All twenty finite interpolation certificates are given explicitly and checked in rational arithmetic. No bound for arbitrary $s$ or general graph inertia is asserted.
+\end{abstract}
+
+\section{Statement}
+Write $x_T=\prod_{i\in T}x_i$. Following \cite{elphick}, we call a multilinear polynomial $P=\sum_{T\subseteq[q]}c_Tx_T$ admissible with negative-degree bound $s$ if
+\[
+ P(\{0,1\}^q)\subseteq\{0,1\},\quad P(\mathbf1)=0,\quad
+ c_{[q]}>0,\quad c_T\ge0\quad (|T|>s).
+\]
+Each $c_T$ is an integer by Boolean-lattice M\"obius inversion. The NEPS construction in \cite[Theorem 3.1]{elphick} makes the ratio $q/s$ (when $s$ is the actual maximal negative degree) of interest. Here we give an obstruction for this polynomial class.
+
+\begin{theorem}
+An admissible polynomial with negative-degree bound $s$ satisfies
+\[
+\begin{array}{ll}
+ q\le s^2,&5\le s\le14,\\
+ q\le s^2-1,&15\le s\le19,\\
+ q\le s^2-2,&20\le s\le23,\\
+ q\le573,&s=24.
+\end{array}
+\]
+\end{theorem}
+
+We prove nonexistence at the first excluded dimension $q=q_s$ in each row of the certificate table in Section~\ref{certs}. The restriction obtained by fixing any variable to one remains admissible provided the remaining dimension exceeds $s$: the new leading coefficient is $c_{[q]\setminus\{i\}}+c_{[q]}\ge1$, and every new coefficient of degree greater than $s$ is a sum of nonnegative coefficients. Thus the exclusion at $q_s$ propagates to every larger $q$.
+
+\section{The interpolation budget}
+For a putative admissible polynomial, define the integer layer totals and normalized values
+\[
+ H_t=\sum_{|T|=t}c_T,\qquad A_j=\sum_{|S|=j}P(\mathbf1_S),
+ \qquad a_j=\frac{A_j}{\binom qj}.
+\]
+Counting each monomial's contributions gives
+\[
+ a_j=\sum_{t=0}^j H_t\frac{\binom jt}{\binom qt},\qquad
+ 0\le a_j\le1,\qquad a_q=0.
+\]
+For $s+1$ distinct integer nodes $J\subset[0,q-1]$, define
+\[
+ w_j=\prod_{\substack{k\in J\\k\ne j}}\frac{q-k}{j-k},
+ \qquad r_t=1-\sum_{j\in J}w_j\frac{\binom jt}{\binom qt},
+ \qquad B=-1-\sum_{j\in J:w_j<0}w_j.
+\]
+We use $\binom jt=0$ for $t>j$. Interpolation of the polynomial in $j$ of degree $t\le s$ gives $r_t=0$ for these $t$. Also $r_q=1$. In our certificates $r_t>0$ for $t>s$, the sequence $(r_t)$ is nondecreasing, and $0<B<1$. Substituting the normalized values into the weighted sum and using $a_q=\sum_tH_t=0$ gives
+\[
+ H_q+\sum_{t=s+1}^{q-1}r_tH_t=-\sum_{j\in J}w_ja_j\le1+B.
+\]
+Hence $H_q=1$ and the nonnegative integer high-degree layer totals satisfy $\sum_{t=s+1}^{q-1}r_tH_t\le B$. Set $D=\max\{t<q:r_t\le B\}$. Nonnegativity of all coefficients above degree $s$ forces every nonleading monomial of degree greater than $D$ to vanish. In our certificates $q-D>s$.
+
+\section{A punctured Boolean cube}
+Let $X=x_{[q]}$ and $Q=P-X$. Its values agree with $P$ except $Q(\mathbf1)=-1$. In the Boolean polynomial ring, where $x_i^2=x_i$, the multilinear identity
+\[
+ Q^2-Q=2X
+\]
+holds by equality on the cube. The coefficient of $X$ on the left is contributed only by pairs of supports covering $[q]$. Since $\deg Q\le D$ and $q-D>s$, both supports in any contributing pair have degree greater than $s$. Their coefficients are nonnegative integers; the supports are distinct as $Q$ has no full monomial. Thus there is a pair $U,V$ with $U\cup V=[q]$, both coefficients one; indeed, the total of the unordered pair products is one. Set $i=|U|\le j=|V|$. The budget gives
+\[
+ q-D\le i\le j\le D,\qquad i+j\ge q,\qquad
+ r_i+r_j\le B.
+\]
+Remove the two monomials and write $Q=x_U+x_V+L$. The remaining coefficient masses over degrees $>s$ have budget at most $B-r_i-r_j$.
+
+Here is the key improvement over only considering full-support pairs. Fix all coordinates in $U$ to one and write $m=q-i$ for the number of remaining coordinates. The monomial $x_V$ becomes the full monomial $Y$ in those $m$ variables, regardless of whether $U$ and $V$ overlap. Put $f=-L|_{x_U=\mathbf1}$. On every proper Boolean support of the remaining variables, $Q=P\in\{0,1\}$ and $x_U+x_V=1$, so $f\in\{0,1\}$. At the all-ones point $Q=-1$, $x_U+x_V=2$, whence $f(\mathbf1)=3$. Consequently,
+\begin{equation}\label{punct}
+f^2-f=6Y.
+\end{equation}
+In particular, $2\deg f\ge m$. Because fixing coordinates cannot increase the multilinear degree, the same holds with $\deg L$.
+
+\begin{lemma}\label{criterion}
+Under the interpolation conditions above, suppose that for every integer $i$ with $q-D\le i\le D$ and $j_0=\max(i,q-i)\le D$, either $r_i+r_{j_0}>B$, or
+\[
+ 2s<q-i,\qquad
+ r_{\lceil(q-i)/2\rceil}>B-r_i-r_{j_0}.
+\]
+Then no admissible polynomial exists at $q$.
+\end{lemma}
+\begin{proof}
+Take the pair $i,j$ forced above. Since $j\ge j_0$ and $r_t$ is nondecreasing, the first alternative is impossible, and the remaining mass budget is at most $B-r_i-r_{j_0}$. Every nonzero coefficient of $L$ at degree $t\ge\lceil(q-i)/2\rceil$ would be a positive integer, has degree $>s$, and would exceed that budget by the second alternative and monotonicity. Thus $2\deg L<q-i=m$, contradicting \eqref{punct}.
+\end{proof}
+
+\section{The exceptional degree-five certificate}
+At $s=5,q=26$ take $J=(0,2,8,16,22,25)$. Exact interpolation gives $B=139/340$, $D=16$, $r_6=24/8855$, $r_7=468/44275$, and $r_8=4206/168245$. The only pairs of integers $i\le j\le D$ satisfying $i+j\ge26$ and $r_i+r_j\le B$ are $(12,14)$ and $(13,13)$.
+
+For $(12,14)$, the residual budget is $25617/2600150<r_7$, so $\deg L\le6$ and $m=14$, contradicting \eqref{punct}. For $(13,13)$ it is $14853/1040060<\min(r_8,2r_7)$. Hence $\deg L\le7$ and there is at most one degree-seven monomial, with coefficient one. If absent, $2\deg L\le12<13$. If present, the residual budget after its removal is smaller than $2r_6$, so there is at most one degree-six monomial of $L$, also with coefficient one. In order for $f$ to contain a degree-seven monomial, that unique degree-seven support must survive entirely among the $13$ remaining variables; it cannot then contribute any degree-six term. The only possible degree-six monomial of $f$ derives from the unique degree-six monomial of $L$. Terms of degree at most five cannot cover $13$ variables together with a term of degree at most seven. Thus the coefficient of $Y$ in $f^2-f$ is at most two (the two orderings of the only possible pair of distinct degrees six and seven, each of coefficient $-1$), contradicting \eqref{punct}. This excludes $q=26$.
+
+\section{Exact finite certificates}\label{certs}
+The following table supplies all node sets. For each row with $s\ge6$ the exact rational checker evaluates the Lagrange weights and residuals, and checks Lemma~\ref{criterion} for every permitted first degree $i$. For $s=5$ it checks the complete pair list and residual inequalities used in the preceding section. There are $1466$ first-index checks over the twenty rows. The data and checker use only integer arithmetic and rational fractions; the proof does not depend on optimizing nodes or trusting a floating-point solver.
+
+{\small
+\begin{center}
+\begin{tabular}{r r p{0.72\textwidth}}
+$s$ & $q_s$ & $J$\\ \hline
+5 & 26 & 0, 2, 8, 16, 22, 25 \\
+6 & 37 & 0, 2, 9, 18, 27, 33, 36 \\
+7 & 50 & 0, 2, 9, 19, 30, 39, 46, 49 \\
+8 & 65 & 0, 2, 9, 20, 32, 44, 54, 61, 64 \\
+9 & 82 & 0, 2, 9, 20, 33, 47, 60, 71, 78, 81 \\
+10 & 101 & 0, 2, 10, 21, 34, 50, 65, 79, 90, 97, 100 \\
+11 & 122 & 0, 2, 10, 21, 35, 52, 69, 85, 100, 111, 118, 121 \\
+12 & 145 & 0, 2, 10, 21, 36, 53, 72, 90, 108, 122, 134, 141, 144 \\
+13 & 170 & 0, 2, 10, 21, 36, 54, 74, 94, 114, 132, 147, 159, 166, 169 \\
+14 & 197 & 0, 2, 10, 21, 37, 55, 76, 98, 119, 140, 159, 174, 186, 193, 196 \\
+15 & 225 & 0, 2, 10, 21, 37, 56, 77, 100, 123, 146, 168, 186, 202, 214, 221, 224 \\
+16 & 256 & 0, 2, 10, 21, 37, 57, 79, 102, 127, 152, 176, 198, 217, 233, 245, 252, 255 \\
+17 & 289 & 0, 2, 10, 22, 38, 57, 80, 104, 130, 157, 183, 208, 230, 250, 266, 278, 285, 288 \\
+18 & 324 & 0, 2, 10, 22, 38, 58, 81, 106, 133, 161, 189, 216, 242, 265, 285, 301, 313, 320, 323 \\
+19 & 361 & 0, 2, 10, 22, 38, 58, 81, 108, 136, 165, 195, 224, 252, 278, 301, 321, 338, 350, 357, 360 \\
+20 & 399 & 0, 2, 10, 22, 38, 58, 82, 109, 137, 168, 199, 230, 260, 289, 315, 339, 359, 376, 388, 395, 398 \\
+21 & 440 & 0, 2, 10, 22, 38, 59, 83, 110, 139, 170, 203, 236, 268, 299, 329, 356, 380, 400, 417, 429, 436, 439 \\
+22 & 483 & 0, 2, 10, 22, 38, 59, 83, 111, 141, 173, 206, 241, 275, 308, 341, 371, 398, 423, 443, 460, 472, 479, 482 \\
+23 & 528 & 0, 2, 10, 22, 38, 59, 84, 111, 142, 175, 210, 245, 281, 317, 351, 384, 415, 443, 467, 488, 505, 517, 524, 527 \\
+24 & 574 & 0, 2, 10, 22, 38, 59, 84, 112, 143, 177, 212, 249, 286, 324, 360, 396, 429, 460, 489, 513, 534, 551, 563, 570, 573 \\
+\end{tabular}
+\end{center}
+}
+
+\section{Scope and prior work}
+Eriksson's discrete Chebyshev--Markov law \cite{eriksson} identifies the continuous symmetric linear relaxation, so the Lagrange interpolation inequalities themselves are not claimed novel. The earlier degree-three and degree-four Boolean obstructions \cite{wang3,wang4} use the integer full-support identity. The additional step here is the restriction after removing a covering pair, yielding the new punctured Boolean identity \eqref{punct}; it excludes the indicated dimensions, using an additional Boolean identity beyond the symmetric relaxation; at degree five that relaxation admits $q=26$. The result has finite negative-degree scope only, does not establish sharpness, does not construct a new graph or improve the known lower growth exponent, and does not settle Problem 4.1 of \cite{elphick}, namely whether some polynomial bounds positive graph inertia in terms of negative inertia. No claim is made for arbitrary $s>24$.
+
+\paragraph{Reproducibility and AI disclosure.} The accompanying standalone Python verifier reproduces every arithmetic certificate in exact rational arithmetic. Research and manuscript preparation were AI-assisted, including Gemini's exploratory symmetric-LP calculation and independent OpenAI auditing and the new punctured-cube argument. No Lean formalization or external acceptance is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{elphick} C. Elphick, H. Kumar, S. Pragada and T. J. Spier, \emph{Resolution of a problem of Mohar on non-positive inertia}, arXiv:2609.06319v1 (2026).
+\bibitem{eriksson} L. Eriksson, \emph{Surpassing the 7/3 exponent in Mohar's non-positive inertia problem: Non-Singular Omega(k$^{5/2}$) NEPS graphs, clique-splitting compression, and the discrete Chebyshev--Markov law}, AIRR ARR-2026-28S3JEY7CG9T0TQX, v1 (2026), working preprint.
+\bibitem{wang3} X. Wang, \emph{An integral obstruction to admissible Boolean polynomials with negative degree three}, JustSomePaper, commit a1f03aa2794a6791479e63af56db2217145d052e (2026).
+\bibitem{wang4} X. Wang, \emph{An exact obstruction for admissible Boolean polynomials with negative degree four}, JustSomePaper, commit 957ef9286f3a48d07927b0e7796901de8e5314eb (2026).
+\end{thebibliography}
+\end{document}
+

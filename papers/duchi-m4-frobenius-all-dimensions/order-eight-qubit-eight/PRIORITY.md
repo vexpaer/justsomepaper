@@ -1,0 +1,3 @@
+# Scope and attribution
+
+This supplement proves the new eight-vertex directed path penalty bound, which transfers by a separately affine argument to real row-regular weighted matrices. The user repository's earlier length-seventeen qubit proof and previous alternating-path/collision bounds are credited. The classical problem originates in Recht–Ré; see also Georgiev–Gómez-Serrano–Tao–Wagner (arXiv:2511.02864v3). Targeted prior search found general Hamiltonian path counting and cubic graph bounds, but no equivalent weighted directed reciprocity penalty with this constant, or this specific use to close the eight-vector qubit case. This is not a certified global novelty claim. No external acceptance or Lean assertion.

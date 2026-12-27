@@ -1,0 +1,23 @@
+Even k 2 10 signed cubic identity PASS
+Even k 4 126 signed cubic identity PASS
+Even k 6 1716 signed cubic identity PASS
+Odd k 1 (3, 4) matching/compression polynomial PASS
+Odd k 3 (35, 200) matching/compression polynomial PASS
+Odd k 5 (462, 6552) matching/compression polynomial PASS
+Lift k 1 negative hexagons 1 PASS
+Lift k 2 negative hexagons 20 PASS
+Lift k 3 negative hexagons 210 PASS
+Lift k 4 negative hexagons 1680 PASS
+Lift k 5 negative hexagons 11550 PASS
+Clebsch n=16 d=5: exact SRG, strict two-sided 3/1 PASS
+Shrikhande n=16 d=6: exact SRG, strict two-sided 4/1 PASS
+K(6,2) n=15 d=6: exact SRG, strict two-sided 4/1 PASS
+K(7,2) n=21 d=10: exact SRG, strict two-sided 5/1 PASS
+K(8,2) n=28 d=15: exact SRG, strict two-sided 7/1 PASS
+Schlafli n=27 d=16: exact SRG, strict two-sided 7/1 PASS
+Hoffman-Singleton n=50 d=7: exact SRG, strict two-sided 96/20 PASS
+Gewirtz n=56 d=10: exact SRG, strict two-sided 5/1 PASS
+M22 n=77 d=16: exact SRG, strict two-sided 7/1 PASS
+Higman-Sims n=100 d=22: exact SRG, strict two-sided 9/1 PASS
+10 fixed signings, 20 exact integer PD certificates PASS
+ALL CHECKS PASS

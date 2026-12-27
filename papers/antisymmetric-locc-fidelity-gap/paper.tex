@@ -1,0 +1,769 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\LOCC}{\operatorname{LOCC}}
+\newcommand{\SEP}{\operatorname{SEP}}
+\newcommand{\PPT}{\operatorname{PPT}}
+\newcommand{\SW}{\mathsf{S}}
+\title{A Single-Copy Fidelity Gap Between Separable Operations\\ and the Closure of LOCC}
+\author{Ximing Wang}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Chitambar and Duan showed in 2009 that a mixed two-qutrit state can be
+converted to a pure entangled state by a separable channel but not exactly
+by local operations and classical communication (LOCC). We prove a
+positive fidelity gap for their original example that is uniform over
+the number of LOCC rounds and persists in the closure. A sufficient
+condition on the input is that its support contain the wedges
+\(e\wedge v\), \(v\perp e\), in any common local dimension at least three.
+The proof cuts a normalized tree of local effects using a separately
+concave logarithmic barrier, and uses an entanglement witness selected
+at the cut. For the full antisymmetric state we also determine the exact
+separable success probability for every pure target and the optimal
+one-way probability. Two-way communication strictly improves on the
+latter for every nonmaximal entangled rank-two target. For PPT instruments,
+we also characterize when average negativity is a sharp bound on
+heralded distillation of any tensor product of antisymmetric states,
+give the full two-copy curve, and optimize the expected pure entanglement
+over all flagged outputs. The asymptotic LOCC rate is not evaluated.
+\end{abstract}
+
+\section{Setting and main theorem}
+Write \(u\wedge v=(u\otimes v-v\otimes u)/\sqrt{2}\). Thus
+\(u\wedge v\) has norm one for orthonormal vectors. We use squared
+fidelity to a pure target, \(F_\phi(\tau)=\langle\phi|\tau|\phi\rangle\).
+There is no preshared entanglement. Let \(\overline{\LOCC}\) be the
+diamond-norm closure of all finite-round LOCC channels between the
+specified finite-dimensional input and output spaces. An upper bound
+uniform over all such finite protocols extends to this closure by
+continuity; it also covers LOCC instruments realized as limits of
+finite-round instruments \cite{CLMOW,CohenLimit}.
+
+For a unit \(e\in\mathbb C^d\), let \(\SW_e=\{e\wedge
+v:v\perp e\}\) and \(P_e\) be its orthogonal projector. Write
+\(\lambda_{\max}(\phi)\) for the largest squared Schmidt coefficient.
+Our result is robust under arbitrary changes to the spectrum of the
+source as long as its density matrix dominates a positive multiple of
+\(P_e\).
+\begin{theorem}\label{t:gap}
+Suppose \(d\ge3\), \(\rho\ge\mu P_e\) for some \(\mu>0\), and
+\(\phi\) is any entangled pure target. Set
+\[
+\begin{gathered}
+ \ell=1-\lambda_{\max}(\phi),\qquad
+ \eta=\min(\ell/2,1/4),\qquad c_0=2\sqrt{\eta(1-\eta)},\\
+ B=8d,\qquad L=1+12/c_0^2,\qquad
+ H_0=2d\log B+dL(L-1),\qquad
+ \delta=\tfrac12\exp(-4H_0).
+\end{gathered}
+\]
+Then every \(\Lambda\in\overline{\LOCC}\) obeys
+\[
+ F_\phi(\Lambda(\rho))\ \le\ 1-\tfrac12\mu\delta^2(\ell-\eta)^2. \tag{1}
+\]
+The same upper bound holds for the probability of a heralded exact
+conversion. No optimality of the constant in (1) is claimed.
+\end{theorem}
+
+\(P_e\) may be embedded into larger local spaces. In that case, apply
+the proof to the restriction of the channel to the \(d\)-dimensional
+spaces. An identified local change of basis on either side does not
+affect the hypothesis after conjugating the source and protocol.
+
+\section{A cut in a two-party measurement tree}
+Refine a finite LOCC protocol into a tree with one product Kraus
+operator \(A\otimes B'\) at each node, including Kraus refinements of
+any final discarding steps. A local split can be made binary by
+grouping positive effects and then refining the group. Use the
+product input \(|ee\rangle\langle ee|\) as a reference law on the
+transcript. On a positive-weight node let
+\[
+ w=\|Ae\|^2\|B'e\|^2,\qquad
+ M=A^\dagger A/\|Ae\|^2,\quad
+ N=(B')^\dagger B'/\|B'e\|^2.
+\]
+The updated matrix has conditional mean equal to the parent when
+both children have positive reference weight. Indeed the child raw
+effects sum to the parent raw effect, and the conditional weights
+are the ratios of the corresponding expectations in \(e\).
+The other matrix does not change.
+
+Consider the safe region
+\[
+ M,N\succeq\delta I,\qquad \tr M,\tr N\le B,\qquad
+ L^{-1}N\preceq M\preceq LN. \tag{2}
+\]
+The root is strictly inside. We can cut the tree at first contact
+with the boundary, or at a terminal node if it does not reach the
+boundary. For completeness, the following interpolation ensures
+that a jump of a local measurement cannot miss the boundary.
+
+Take a single original binary split with raw local effects \(E_1,E_2\)
+on the input space of that party. Express its parent trace-normalized
+effect as a convex combination of
+\(\widehat E_j=E_j/\tr E_j\), discarding an identically zero child. With
+the other normalized effect fixed, the safe subset of the segment
+between the two \(\widehat E_j\) is a closed interval. Indeed, if
+\(\widehat M\) is the trace normalization, its reference normalization
+is \(\widehat M/\langle e|\widehat M|e\rangle\). The trace constraint
+forces \(\langle e|\widehat M|e\rangle\ge1/B\), and all other
+constraints in that local slice are linear inequalities after
+multiplication by this positive scalar. In particular any zero-reference
+end is cut before it is reached.
+
+Express the original parent as the convex combination of the two
+endpoints of this safe interval, and rescale to the original parent
+trace. This yields intermediate raw effects \(F_\sigma\) summing to the
+parent. Each \(F_\sigma\) is \(\sum_j b_{\sigma j}E_j\) with
+\(b_{\sigma j}\ge0\), and the segment construction gives
+\(\sum_\sigma b_{\sigma j}=1\) for each \(j\). If the two original
+trace-normalized ends coincide, no interpolation is needed. Each
+intermediate outcome can be refined to the raw effects
+\(b_{\sigma j}E_j\), with its cumulative output operator chosen
+to be \(\sqrt{b_{\sigma j}}\) times the original child operator.
+To see physical implementability, realize each \(F_\sigma\) by a
+positive square root on the parent support; the subsequent local
+operators are the desired cumulative operators times its inverse
+on its range. Their squares sum to the support projector, and an
+arbitrary completion on its orthogonal complement is irrelevant.
+The first measurement is implemented on the parent support in the
+same way using the polar decomposition of the parent filter. The
+overall instrument is unchanged when the intermediate label is
+forgotten. If an endpoint is an original child not on the boundary,
+there is no additional refinement on that arm. This procedure
+therefore provides a finite cut made of genuine LOCC nodes, all of
+positive reference weight. The continuation on each cut node is
+still a valid LOCC channel. The argument is related to interpolation
+in asymptotic LOCC discrimination
+\cite{Kleinmann,CohenApprox}; here the cut also carries a quantitative
+potential bound.
+
+\section{The round-independent bound}
+We first give a budget for the possible cut nodes. Define on (2)
+\[
+ H(M,N)=-\log(\det M\det N)+2d\log B+
+  \tfrac{L}{2}\bigl(2dL-\tr(M^{-1}N+N^{-1}M)\bigr).
+ \tag{3}
+\]
+Both grouped terms are nonnegative: all eigenvalues are at most
+\(B\), and each relative matrix has eigenvalues at most \(L\).
+For a Hermitian direction \(U\) in the first variable put
+\(K=M^{-1/2}UM^{-1/2}\), \(D=M^{-1/2}NM^{-1/2}\).
+The second derivative of \(H(M+tU,N)\) at zero is
+\[
+ \tr K^2 - L\tr(DK^2)\ \le\ 0
+\]
+because \(D\succeq I/L\). The other direction follows by symmetry.
+Thus \(H\) is concave along each local slice, so the reference
+expectation on the cut is at most \(H(I,I)=H_0\).
+If a smallest eigenvalue hits \(\delta\), all remaining eigenvalues
+are at most \(B\), and (3) is at least \(\log(B/\delta)\).
+The reference probability of such a spectral-boundary node is
+at most \(H_0/\log(B/\delta)\le1/4\).
+
+There is a separate bound for trace-boundary nodes. The positive
+product effects of the full cut sum to the identity; therefore
+\(\sum w\tr M=d\) by computing their sum against
+\(I\otimes |e\rangle\langle e|\), and \(\sum w\tr N=d\) by symmetry.
+Trace-boundary nodes have total reference mass at most \(2d/B=1/4\).
+Consequently at least half the reference mass is on comparison
+boundaries or terminals that have not hit a boundary. Intersections
+may be assigned to a trace or spectral boundary first.
+
+At a comparison boundary there must be a witness \(e\wedge v\) whose
+normalized filtered image has smaller squared Schmidt coefficient
+less than \(\eta\). To prove this, use normalized local operators,
+so that \(\|Ae\|=\|B'e\|=1\) in this calculation. Write
+\[
+ Av=mAe+a_\perp,\qquad B'v=nB'e+b_\perp,\qquad
+ a=\|a_\perp\|^2,\quad b=\|b_\perp\|^2 .
+\]
+For nonzero \(v\perp e\), \(a,b>0\). The image of the wedge has, up to
+the common \(1/\sqrt2\) and in orthonormal two-dimensional bases,
+coefficient matrix
+\(\left(\begin{smallmatrix}n-m&\sqrt b\\-\sqrt a&0\end{smallmatrix}\right)\).
+Its normalized concurrence is \(2\sqrt{ab}/(a+b+|m-n|^2)\).
+If this were at least \(c_0\) for every \(v\), then
+\(b\le4a/c_0^2\) and \(|m-n|^2\le4a/c_0^2\), and likewise with
+\(a,b\) exchanged. On a test vector \(ze+v\), the two quadratic
+forms are \(|z+m|^2+a\) and \(|z+n|^2+b\). The latter is bounded
+by \(2|z+m|^2+12a/c_0^2\), and conversely. Hence
+\((12/c_0^2)^{-1}N\preceq M\preceq(12/c_0^2)N\), strictly
+inside the allowed comparison inequalities. This contradiction
+proves the witness claim.
+
+For a unit pure state \(\psi\), write \(e_2(\psi)=1-\lambda_{\max}(\psi)\).
+It cannot increase on average in a pure-state LOCC tree: the
+unmeasured party's marginal is unchanged on average and the largest
+eigenvalue is convex. For any pure output \(\psi\) with fidelity
+\(f=|\langle\phi|\psi\rangle|^2\),
+\(e_2(\psi)\ge\ell-\sqrt{1-f}\). This follows by contraction of trace
+distance under a partial trace, and the variational characterization
+of the largest eigenvalue. Thus the continuation from the normalized
+witness has average infidelity at least \((\ell-\eta)^2\), by Jensen's
+inequality. The witness input has norm one after normalizing it in
+the source space. Its unnormalized branch weight is at least
+\(\delta^2 w\) by (2). Since \(\rho\) dominates \(\mu\) times its
+projector, the actual contribution to infidelity is at least
+\(\mu\delta^2w(\ell-\eta)^2\).
+
+At any terminal inside (2), the contribution to the output from
+\(\mu P_e\) alone has rank \(d-1\ge2\) and all its nonzero eigenvalues
+at least \(\mu\delta^2w\). Indeed, the squared singular values of the
+restricted product filter on \(\SW_e\) dominate \(\delta^2 w\)
+by (2). Even a best rank-one target therefore leaves infidelity
+at least \(\mu\delta^2w\). Summing the contributions over the
+cut proves (1) for finite trees; continuity proves the closure
+statement. A heralded exact protocol can replace its failure output
+by a product state and forget the flag, with fidelity at least its
+success probability. This completes the proof of
+Theorem~\ref{t:gap}.
+
+\begin{corollary}
+Chitambar and Duan's original two-qutrit states in
+\cite[Theorem 2(b)]{CD} admit a deterministic separable conversion to
+their specified pure target, but are bounded away in target fidelity
+from all LOCC channels, even in the closure. This holds for every
+strictly positive mixture of the two input projectors.
+\end{corollary}
+\begin{proof}
+The two input vectors are \((|01\rangle+|10\rangle)/\sqrt2\) and
+\((|02\rangle+|20\rangle)/\sqrt2\). A sign on Bob's \(|0\rangle\)
+maps their span to \(\SW_{|0\rangle}\). Take \(\mu\) to be the lesser
+mixture weight. The deterministic separable construction is due to
+Chitambar and Duan. It also follows from the explicit construction
+below applied to the two-qutrit antisymmetric state: the successful
+operator spans are the same for every vector in that support, and
+their prescribed target has concurrence \(1/2\).
+\end{proof}
+
+\section{Exact probabilities on the full antisymmetric state}
+Let \(P_-=(I-F_{\rm swap})/2\) and
+\(\alpha_d=P_-/\binom d2\). Use an instrument whose success output
+is exactly a specified pure state, with arbitrarily many resolved
+success transcripts. A one-way instrument allows Alice to announce
+her outcome, after which Bob completes the protocol and may report
+the success flag; Alice makes no conditional quantum operation after
+Bob's decision.
+\begin{theorem}\label{t:sep}
+For \(d\ge3\) and a rank-two entangled target of concurrence \(c\),
+\[
+ p_{\SEP}(\alpha_d\to\phi)=\min\{1,1/((d-1)c)\},\qquad
+ p_{\to}(\alpha_d\to\phi)=1/(d-1).
+\]
+The exact success probability is zero for any target of Schmidt
+rank greater than two under either class. For every \(0<c<1\),
+some two-way LOCC protocol has strictly higher success probability
+than \(p_{\to}\). For \(c=1\) the unrestricted LOCC optimum equals
+the one-way value. If \(c\le1/(d-1)\) the separable success probability
+is one whereas the closure of LOCC has success probability bounded
+strictly below one. At \(c=2(d-1)/(1+(d-1)^2)\), two-way LOCC
+achieves the separable value.
+\end{theorem}
+
+\begin{proof}
+Refine a successful separable outcome into product operators \(A\otimes
+B'\). If a nonzero summand contributes, each wedge image belongs to
+the target line. Choose \(u,v\) with a nonzero wedge image. Both local
+image pairs are independent since the image is entangled. Projecting
+the image of \(u\wedge w\) off the span of \(Au,Av\) on Alice's side
+shows that \(Aw\) is in that span; similarly for Bob. If \(Aw=0\),
+then the wedge image for \(u,w\) is a product and must be zero,
+which forces \(B'w=0\). Interchanging sides, the kernels coincide.
+Thus \(A^\dagger A=M\) and \((B')^\dagger B'=N\) are supported on
+one common two-plane \(T\), and no rank-three output is possible.
+
+For this summand, \(p=\tr(M\otimes N\,P_-)/\binom d2\), and
+\(pc=\sqrt{\det_T M\det_T N}/\binom d2\), by the determinant of
+the filtered two-qubit singlet coefficient matrix. The
+arithmetic-geometric mean on the positive eigenvalues of
+\(M^{1/2}NM^{1/2}|_T\) gives
+\(\sqrt{\det_T M\det_T N}\le\tr(MN)/2\).
+The failure effect is PPT, as are all separable effects.
+Testing the partially transposed completeness relation on
+\(\Phi_d=d^{-1/2}\sum_i|ii\rangle\) gives
+\(\sum_{\rm success}\tr(MN)\le d\), hence the upper bound.
+
+For attainability let \(r\ge1\) be the target Schmidt amplitude
+ratio; \(c=2r/(r^2+1)\). For each ordered pair \(i\ne j\)
+use a product Kraus operator with local effects
+\(\operatorname{diag}(r,1)\) and \(\operatorname{diag}(1,r)\)
+on \((i,j)\), and weight its effect by
+\(w=\min\{1/(r^2+1),1/[2(d-1)r]\}\). Include local output
+isometries and signs so every success output aligns with the
+target. The sum of the product effects is diagonal, with entries
+\(2w(d-1)r\) on \(|ii\rangle\), and \(w(r^2+1)\) on \(|ij\rangle\)
+for \(i\ne j\). Its complement is a diagonal separable effect
+which can be completed using product-output failure Kraus operators.
+The success probability on \(\alpha_d\) is \(w(r^2+1)\),
+as asserted.
+
+For one-way LOCC, refine Alice's operation locally if needed.
+Only rank-two Alice effects can contribute. For any such \(M\),
+all successful conditional Bob effects are supported on \(T\)
+and sum to at most \(P_T\). Its contribution is at most
+\(\tr(M)/(2\binom d2)\), since
+\(\tr((M\otimes P_T)P_-)=\tr M/2\). Sum over Alice's outcomes.
+The matched-plane protocol reaches equality: Alice measures the
+POVM \(P_{\{i,j\}}/(d-1)\) over all unordered coordinate pairs
+and Bob projects to the matching plane. Successful outputs are
+singlets. To get any rank-two target, Alice can run her part of a
+deterministic pure-state dilution after her measurement and
+before Bob's projection. She communicates both outcomes, and
+Bob projects then applies the appropriate correction. The
+dilution on Alice commutes with Bob's projection, so no feedback
+to Alice is required.
+
+For the two-way lower bound, denote the target amplitude ratio by
+\(s>1\). Choose a scalar \(r\) with \(1<r<s^2\) and
+\(r\ge s^2/(d-1)\), and put \(a=s^2/((d-1)r)\),
+\(b=1/(d-1)\). Alice selects a marked coordinate \(i\) by a POVM
+whose \(i\)-th effect has diagonal entry \(r/(r+d-1)\) at \(i\)
+and \(1/(r+d-1)\) elsewhere. She tells Bob \(i\).
+For each \(j\ne i\) Bob has an effect with entries \(b,a\) on
+\((i,j)\). His remaining effect is split over all low-low
+pairs with weight \((1-a)/(d-2)\) on each of the two coordinates.
+The sum is the identity. Bob announces the realized pair, and
+Alice checks membership in its plane. A successful marked pair
+gives squared Schmidt ratio \(ra/b=s^2\). A low-low success gives
+a singlet, which can be deterministically diluted. Summing
+successful probabilities yields
+\[
+ \frac{1+(r-1)a+1/(d-1)}{r+d-1}
+ > \frac1{d-1},
+\]
+where the strict difference is
+\((r-1)(a-1/(d-1))/(r+d-1)\). For \(s=r=d-1\),
+\(a=1\) and the expression equals \(1/((d-1)c)\).
+The cases \(c=1\) and \(c\le1/(d-1)\) follow respectively
+from the separable bound and Theorem~\ref{t:gap}.
+\end{proof}
+
+By the same determinant bound, the maximum expected entanglement
+entropy in exactly pure entangled outcomes, with other outcomes
+counted as zero, is \(1/(d-1)\) bits under both SEP and LOCC.
+Indeed binary entropy on normalized rank-two pure states is
+bounded above by concurrence
+\cite{Wootters}, and the matched-plane protocol attains the bound
+with singlet outcomes.
+
+\section{When the negativity bound is attained under PPT instruments}
+\label{s:cpp}
+A separate question concerns the completely PPT-preserving (CPP)
+operation class. Here a success/failure instrument must have
+completely positive maps before and after conjugating by the partial
+transpose on Bob's input and output, and their sum must preserve trace.
+The success probability is \(p\), the target is maximally entangled
+of local dimension \(k\), and the required conditional squared fidelity
+is \(f\). Set \(m=kf>1\). Exact distillation means \(m=k\).
+Rains gave the unconditional deterministic fidelity of antisymmetric
+inputs \cite{Rains}; Ishizaka and Plenio gave the exact heralded
+conversion of a single antisymmetric state \cite{IP}.
+The following theorem characterizes equality in the average-negativity
+bound for every number of copies, also allowing unequal input dimensions
+and imperfect conditional fidelity.
+
+\begin{theorem}\label{t:ppt}
+For input \(\bigotimes_{i=1}^n\alpha_{d_i}\), \(d_i\ge2\), set
+\[
+ T=\prod_{i=1}^n(1+2/d_i),\qquad
+ A=\prod_{i=1}^n\frac{(d_i-2)(d_i+1)}{d_i(d_i-1)},\qquad
+ K=\frac{T-A}{1-A}.
+\]
+Then \(p\le \min\{1,(T-1)/(m-1)\}\), and this ceiling is attained
+if and only if \(m\le K\). For \(m>K\) the gap is strict.
+For \(T\ge2\), uniformly over \(k\ge m\ge T\),
+\[
+ (1-2/T)\,\frac{T-1}{m-1}\ \le\ p_{\rm opt}\
+ \le\ \frac{T-1}{m-1}.
+\]
+\end{theorem}
+\begin{proof}
+Apply independent Werner twirls to the inputs and an isotropic twirl
+to the success output. The success map is specified by a total effect
+\(U\) and a target effect \(V/k\), both in the tensor Werner algebra.
+Specifically, its output is \(\tr(VX/k)\Phi_k+
+\tr((U-V/k)X)(I-\Phi_k)/(k^2-1)\) on input \(X\). Its failure
+can prepare a fixed product output. The CP and CPP constraints for the
+instrument are exactly
+\[
+ 0\preceq V\preceq kU\preceq kI,\qquad
+ -U^\Gamma\preceq V^\Gamma\preceq U^\Gamma\preceq I. \tag{4}
+\]
+Indeed the success Choi matrix is block diagonal after output
+partial transpose in the symmetric and antisymmetric swap sectors.
+Its positivity there is equivalent to \(U^\Gamma\pm V^\Gamma\succeq0\).
+The ordinary failure effect is \(I-U\), whose partial transpose must
+also be positive. Conversely these conditions implement both maps.
+The trace expressions refer to effects rather than transpose-Choi
+matrices; full transposition makes no further constraint.
+
+Let \(-\) denote the all-antisymmetric input eigenvalue and \(+\) the
+all-symmetric one. A partially transposed Werner operator is diagonal
+in the sectors indexed by subsets \(J\) of inputs with a maximally
+entangled projector (the complementary local partial-transpose block
+is \(I-\Phi_{d_i}\)). Taking partial transpose back and restricting to
+the all-antisymmetric sector uses the signed weights
+\[
+ w_J=\prod_{i\in J}(-1/d_i)\prod_{i\notin J}(1+1/d_i).
+\]
+Define \(G=\bigotimes_i(I-2F_i/d_i)\), where \(F_i\) is input swap \(i\).
+Then \(G^\Gamma\) has values \((-1)^{|J|}\), and \(G_-=T\).
+Since \(V_-\ge mU_-=mp\), (4) yields
+\[
+ mp\le V_-\le \sum_J |w_J|U^\Gamma_J
+ = U_-+2\sum_{|J|\ {\rm odd}}|w_J|U^\Gamma_J
+ \le p+(T-1). \tag{5}
+\]
+For \(m\le T\) take \(U=I,\ V=(m/T)G\). This directly realizes
+\(p=1\).
+
+For \(m>T\), equality in (5) forces
+\(V^\Gamma_J=(-1)^{|J|}U^\Gamma_J\) and
+\(U^\Gamma_J=1\) on every odd sector. Write \(D=I-U^\Gamma\); it
+is nonnegative, supported on even sectors, and \(V=G-D^\Gamma\).
+In particular \(D^\Gamma\preceq G\) and
+\[
+ (D^\Gamma)_-=\frac{m-T}{m-1}.
+\]
+For every even \(J\), the all-antisymmetric inverse weight divided by
+the all-symmetric inverse weight is
+\(\prod_{i\notin J}(d_i+1)/(d_i-1)\). This is bounded above by its
+value for the empty subset. Positivity of every even component
+gives
+\[
+ (D^\Gamma)_-\le
+ \left(\prod_i\frac{d_i+1}{d_i-1}\right)(D^\Gamma)_+
+ \le \left(\prod_i\frac{d_i+1}{d_i-1}\right)G_+ = A. \tag{6}
+\]
+This proves necessity of \(m\le K\); compactness of the effect
+program gives a strict gap beyond \(K\).
+
+To attain the ceiling when \(T<m\le K\), take
+\(D=\gamma\bigotimes_i(I-\Phi_{d_i})\) with
+\(\gamma=(m-T)/((m-1)\prod_i(1+1/d_i))\). Thus \(0\le D\le I\)
+and \(D^\Gamma\) is positive. The ratios of its eigenvalues to
+those of \(G\) are largest at the all-symmetric sector, so
+\(D^\Gamma\preceq G\) follows from \((D^\Gamma)_-\le A\);
+there is no nontrivial interval \(T<m\le K\) if any \(d_i=2\).
+The matrices \(G,D^\Gamma\) each have their largest eigenvalue at
+the all-antisymmetric sector. Hence
+\(kU-V=kI-G-(k-1)D^\Gamma\succeq0\) because the eigenvalue there
+is nonnegative for \(k\ge m\).
+The remaining conditions in (4) follow from
+\(U^\Gamma=I-D,\ V^\Gamma=G^\Gamma-D\).
+This realizes equality.
+
+For the uniform approximation let \(r=\lfloor T\rfloor\ge2\) and
+first prepare \(\Phi_r\) deterministically. From \(\Phi_r\),
+an isotropic-input instrument can use the success effect with values
+\(p_0\) on \(\Phi_r\) and \(q\) on the complement, and \(V\) with
+values \(mp_0,0\). The inequalities in (4) are satisfied with
+\[
+ p_0=\frac{r(r-1)}{(r+1)m-2r},\qquad
+ q=\frac{(m-1)p_0}{r-1}=\frac{r+p_0}{r+1}.
+\]
+To check, input partial transpose has two swap sectors. Success
+requires \(q\ge (m-1)p_0/(r-1)\) and
+\(q\ge(m+1)p_0/(r+1)\); the first is stronger for \(m\ge r\).
+Failure requires \(q\le(r+p_0)/(r+1)\) and
+\(q\le (r-p_0)/(r-1)\); the first is stronger for \(p_0\le1\).
+This is the amplification construction of \cite{IP} at \(m=k\).
+Finally
+\[
+ \frac{(m-1)p_0}{T-1}\ \ge\
+ \frac{r(r-1)}{(r+1)(T-1)}\ \ge\ 1-2/T,
+\]
+using \(r\ge T-1\) and \(r+1\ge T\).
+\end{proof}
+
+For equal dimensions \(d\ge3\), the saturation window \(K-T\) grows
+exponentially with \(n\) at fixed \(d\): \(K-T=(T-1)A/(1-A)\)
+and the base of \(TA\) is strictly greater than one. In the scaling
+\(n/d\to\tau>0\), \(K/d\to(e^{2\tau}-1)/(2\tau)\).
+In particular the usual negativity upper bound is not merely an
+asymptotic exponent in this task: it is an exact finite-block
+probability over an explicit interval of effective output sizes.
+
+\begin{corollary}\label{c:two}
+For two identical copies and \(d\ge3\), the complete optimum is
+\[
+ p_{\rm opt}=\min\left\{1,\frac{4(d+1)}{d^2(m-1)},
+ \frac{4d}{(d-1)((d+1)m-2d)}\right\}.
+\]
+\end{corollary}
+\begin{proof}
+By copy symmetry there are three sectors indexed by the number of
+maximally entangled blocks in partial-transpose space, and the number
+of antisymmetric blocks in physical space. In that order the inverse
+spectral transform has rows
+\[
+ \frac1{d^2}\begin{pmatrix}
+ (d-1)^2&2(d-1)&1\\
+ d^2-1&2&-1\\
+ (d+1)^2&-2(d+1)&1
+ \end{pmatrix}.
+\]
+Let \(x,y\) be the partial-transpose eigenvalue vectors of \(U,V\).
+The first row for \(V\succeq0\) gives
+\(y_1\ge(- (d-1)^2y_0-y_2)/(2(d-1))\).
+Using the third row, \(y_0\le x_0,y_2\le x_2\) gives
+\(m p\le 2((d+1)x_0+x_2/(d-1))/d\).
+Eliminate \(x_0\) via \(d^2p=(d+1)^2x_0-2(d+1)x_1+x_2\).
+The coefficients of \(x_1,x_2\) in the resulting upper bound are
+positive, so \(x_1,x_2\le1\) gives the third bound in the minimum.
+It crosses the negativity bound at \(K=d+1+1/(d^2-d-1)\).
+Below that crossing achievability follows from Theorem~\ref{t:ppt}.
+
+For \(m\ge K\), put \(S=(d+1)m-2d\) and choose the physical eigenvalues
+\[
+ U=\left(\frac{4d(m-1)}{(d+1)S},\frac{2m}{S},
+              \frac{4d}{(d-1)S}\right),\qquad
+ V=\left(0,\frac{2((d^2-2d-1)m+2d)}{(d^2-1)S},
+              \frac{4dm}{(d-1)S}\right).
+\]
+All entries are nonnegative, \(U\le I\), and \(V\le mU\le kU\):
+use \(d\ge3,\ m\ge K>d+1\). The partial-transpose transform gives
+\(x_1=x_2=y_2=1,\ y_0=x_0\), and
+\[
+ y_1+1=\frac{2((d^2-d-1)m-d^3+2d)}{(d^2-1)S}\ge0,\qquad
+ y_1<0 .
+\]
+Also \(0\le x_0\le1\) by its expression as the convex average of the
+physical \(U\) values. Thus (4) holds and \(V_-=mU_-\) with the
+desired success value.
+\end{proof}
+
+\section{Optimal expected pure entanglement over all flags}
+
+One can allow many success flags with different output ranks, or even
+arbitrary pure target states, and maximize the probability-weighted
+entropy of entanglement. Mixed or unsuccessful outputs count as zero.
+This objective is different from optimizing a fixed target and its
+success probability separately.
+
+\begin{theorem}\label{t:avg}
+For every tensor product \(\bigotimes_i\alpha_{d_i}\), \(d_i\ge2\),
+let \(T=\prod_i(1+2/d_i)\), \(r=\lfloor T\rfloor\), and
+\(\theta=T-r\). The optimal expected pure-state entropy in bits under
+a CPP instrument is
+\[
+ (1-\theta)\log_2 r+\theta\log_2(r+1).
+\]
+It is attained by adjacent maximally entangled ranks, with probabilities
+\(1-\theta,\theta\), and no other outcome.
+\end{theorem}
+
+We first give the entropy estimate required for the converse.
+\begin{lemma}\label{l:entropy}
+Let \(J\) be the continuous piecewise linear function joining
+\((j,\log j)\) for integers \(j\ge1\). For any finite probability vector
+\(p\), with \(s=(\sum_i\sqrt{p_i})^2\), one has \(H(p)\le J(s)\).
+\end{lemma}
+\begin{proof}
+The entropy-pair boundary has the familiar adjacent-uniform
+structure \cite{Harremoes}; the following calculation proves the
+particular linear bound directly. Fix a positive slope \(u\) and
+maximize \(H(p)-u(\sum_i\sqrt{p_i})^2\) in a finite simplex.
+Within the positive support of a maximizer, the Lagrange condition
+is that \(-2\log z-uS/z\) is constant at
+\(z=\sqrt{p_i}\), where \(S=\sum_i\sqrt{p_i}\).
+This function is strictly increasing then strictly decreasing,
+with its maximum at \(z=uS/2\). Thus a nonuniform maximizer has
+two positive coordinate sizes, and the smaller square-root size
+is below \(uS/2\). It occurs at most once: otherwise swapping
+probability infinitesimally between two such equal entries kills
+the rank-one part of the Hessian, and the remaining second
+derivative has the sign of
+\(-1/z^2+uS/(2z^3)>0\), a contradiction.
+
+Consequently a nonuniform maximizer must have the form
+\((1,\ldots,1,t^2)/(j+t^2)\) for some \(j\ge1,\ 0<t<1\).
+Here \(s=(j+t)^2/(j+t^2)\) increases from \(j\) to \(j+1\), and
+\[
+ \frac{dH}{ds}=\frac{-2t\log t}{(j+t)(1-t)}
+\]
+is strictly increasing. For \(j=1\) this follows by differentiation
+from \(-\log t>(1-t^2)/(1+t^2)\), which in turn follows by
+integrating \(1/(1-x^2)>1\) between \(0\) and
+\((1-t^2)/(1+t^2)\). For general \(j\), the derivative sign is
+that of \((j+t)g'(t)-g(t)\) with \(g(t)=-t\log t/(1-t)\), and
+\(g'(t)>0\). Thus \(H-us\) on this curve is strictly convex and its
+maximum is at one endpoint. Every global maximizer is therefore
+uniform on its positive support. Taking the supporting slopes
+\(u=\log(1+1/j)\) gives the stated piecewise linear bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:avg}]
+A CPP instrument, with the classical flag present on both sides,
+is trace-norm contractive after partial transpose on Hermitian inputs.
+A normalized pure output with Schmidt probabilities \(\lambda\) has
+partial-transpose norm \(s=(\sum_i\sqrt{\lambda_i})^2\), and every
+other normalized output has norm at least \(1\). Assign \(s=1\) to
+unscored outputs. The mean of \(s\) is at most \(T\).
+Lemma~\ref{l:entropy} and concavity and monotonicity of \(J\) give the
+converse after changing logarithm base.
+
+If \(\theta=0\), deterministic preparation of rank \(T\) suffices.
+Suppose \(\theta>0\). Separate the \(d_i=2\) factors, which together
+are a maximally entangled state of rank \(R\), from the factors of
+dimension at least three. Write \(T=RT_0\), and let \(G_0,A_0,K_0\)
+denote the quantities \(G,A,K\) of Theorem~\ref{t:ppt} for the
+latter factors. There must be at least one such factor.
+Set \(a=r/R,\ b=(r+1)/R\), \(p=1-\theta\). Then \(1\le a<T_0<b\)
+and \(p a+(1-p)b=T_0\). Every \(d_i\ge3\) factor contributes
+\((1+2/d_i)(d_i-2)(d_i+1)/(d_i(d_i-1))>1\) to \(T_0A_0\).
+It follows that \(K_0\ge T_0+1\ge b\).
+
+On the factors of dimension at least three, let
+\(H=(\bigotimes_i(I-\Phi_{d_i}))^\Gamma\) and \(h_*=H_-\).
+For the first outcome take
+\[
+ U_1=qI+\gamma H,\qquad W_1=qG_0+\gamma H,\qquad
+ q=\frac{p(a-1)}{T_0-1},\quad
+ \gamma h_*=\frac{p(T_0-a)}{T_0-1}.
+\]
+For the second use \(U_2=I-U_1,\; W_2=G_0-W_1\).
+They have \((U_1)_-=p,\ (W_1)_-=a p,\ (W_2)_-=b(1-p)\).
+In partial-transpose space both \(W_j^\Gamma=G_0^\Gamma U_j^\Gamma\),
+where \(G_0^\Gamma\) has sign values \(\pm1\), and \(U_j^\Gamma\ge0\):
+indeed \(0\le q+\gamma\le q+\gamma h_*=p\).
+For ordinary positivity, \(W_1\ge0\). As in (6), the largest
+eigenvalue ratio \(H/G_0\) is attained at the all-symmetric sector.
+Thus \(W_2\ge0\) follows from \(\gamma h_*\le(1-q)A_0\),
+equivalent to \((b-T_0)/(b-1)\le A_0\), which holds since \(b\le K_0\).
+The pointwise inequality \(g/T_0\le h/h_*\) between any sector's
+\(G_0,H\) eigenvalues gives \(W_1\le aU_1\):
+if \(g>a\), use \(g-a\le(h/h_*)(T_0-a)\), and if \(g\le a\)
+the inequality is immediate. Also \(bU_2-W_2\) has its smallest
+eigenvalue at the all-antisymmetric sector, where it vanishes.
+So \(W_2\le bU_2\).
+
+On the full input use total effects \(I\otimes U_j\) and scaled
+target effects \(V_j=R\Phi_R\otimes W_j\), with respective output
+dimensions \(r,r+1\). The ordinary bounds just proved give
+\(0\le V_j\le k_j(I\otimes U_j)\). In partial transpose
+\(V_j^\Gamma=F_R\otimes W_j^\Gamma\) and the absolute value is
+\(I\otimes U_j^\Gamma\). Thus each individual outcome is CPP,
+and together the total effects sum to the identity. On the actual
+input they produce exactly the two claimed ranks; if \(r=1\) the
+rank-one outcome simply prepares a product state. This attains the
+bound.
+\end{proof}
+
+\section{Scope and relation to earlier work}
+The finite deterministic separation in the original two-qutrit
+example is due to Chitambar and Duan \cite{CD}. Bounds derived from
+failure at a first strict rank reduction do not, by themselves,
+rule out convergence with an increasing number of rounds.
+The new assertion in Theorem~\ref{t:gap} is a fidelity gap uniform
+in branch structure and round count, for a full family including
+that same example. Other exact single-copy mixed-to-pure questions
+were studied by Biswas, Bhunia, Chattopadhyay and Sarkar \cite{BBCS}.
+Asymptotic LOCC measurement obstructions and gaps in local
+discrimination \cite{Kleinmann,CohenApprox,CH} address a different
+task; a fixed separated implementation does not itself bound all
+channels taking one mixed state to a target. Liu, George and
+Chitambar \cite{LGC} study communication rounds in a tripartite
+random-party setting. The present comparison is between bipartite
+channels without a preshared resource beyond the input state.
+
+For the antisymmetric state, Rains's deterministic one-shot
+PPT fidelity \cite[Corollary 5.6]{Rains} uses an unconditional average target overlap; it is not the exact
+heralded probability. Ishizaka and Plenio already computed the
+exact single-copy CPP probability and noted the Schmidt-rank
+obstruction above rank two under LOCC \cite[Sec.~VIII]{IP}.
+Theorem~\ref{t:ppt} identifies sharpness and its failure across all
+copy counts in the heralded problem; Corollary~\ref{c:two} solves the
+full two-copy tradeoff. The one-copy
+entropy bound does not constrain arbitrary branches' eventual
+yield from many copies. In particular, we make no claim to settle
+the asymptotic LOCC distillation benchmark for the antisymmetric
+state \cite{E17}.
+
+\begin{thebibliography}{12}
+\small
+\setlength{\itemsep}{2pt}
+\bibitem{CD}
+E. Chitambar and R. Duan,
+Nonlocal entanglement transformations achievable by separable operations,
+\emph{Phys. Rev. Lett.} \textbf{103}, 110502 (2009).
+\href{https://arxiv.org/abs/0811.3739}{arXiv:0811.3739}.
+
+\bibitem{CLMOW}
+E. Chitambar, D. Leung, L. Man\v{c}inska, M. Ozols and A. Winter,
+Everything you always wanted to know about LOCC (but were afraid to ask),
+\emph{Commun. Math. Phys.} \textbf{328}, 303--326 (2014).
+\href{https://arxiv.org/abs/1210.4583}{arXiv:1210.4583}.
+
+\bibitem{CohenLimit}
+S. M. Cohen, Structure of local quantum operations and classical
+communication: finite versus infinite rounds,
+\emph{Phys. Rev. A} \textbf{91}, 042106 (2015).
+\href{https://doi.org/10.1103/PhysRevA.91.042106}{DOI}.
+
+\bibitem{Kleinmann}
+M. Kleinmann, H. Kampermann and D. Bru{\ss},
+Asymptotically perfect discrimination in the
+local-operation-and-classical-communication paradigm,
+\emph{Phys. Rev. A} \textbf{84}, 042326 (2011).
+\href{https://arxiv.org/abs/1105.5132}{arXiv:1105.5132}.
+
+\bibitem{CohenApprox}
+S. M. Cohen, Local approximation of multipartite quantum measurements,
+\emph{Phys. Rev. A} \textbf{105}, 022207 (2022).
+\href{https://arxiv.org/abs/1912.02330}{arXiv:1912.02330}.
+
+\bibitem{CH}
+E. Chitambar and M.-H. Hsieh, Asymptotic state discrimination and
+a strict hierarchy in distinguishability norms,
+\emph{Phys. Rev. Lett.} \textbf{112}, 130502 (2014).
+\href{https://arxiv.org/abs/1311.1536}{arXiv:1311.1536}.
+
+\bibitem{BBCS}
+I. Biswas, A. Bhunia, I. Chattopadhyay and D. Sarkar,
+Entangled state distillation from single copy mixed states beyond LOCC,
+\emph{Phys. Lett. A} \textbf{458}, 128610 (2023).
+\href{https://arxiv.org/abs/2212.10664}{arXiv:2212.10664}.
+
+\bibitem{LGC}
+G. Liu, I. George and E. Chitambar, The round complexity of local
+operations and classical communication (LOCC) in random-party
+entanglement distillation,
+\emph{Quantum} \textbf{7}, 1104 (2023).
+\href{https://doi.org/10.22331/q-2023-09-07-1104}{DOI}.
+
+\bibitem{Wootters}
+W. K. Wootters, Entanglement of formation of an arbitrary state of two
+qubits, \emph{Phys. Rev. Lett.} \textbf{80}, 2245--2248 (1998).
+\href{https://arxiv.org/abs/quant-ph/9709029}{arXiv:quant-ph/9709029}.
+
+\bibitem{Rains}
+E. M. Rains, A semidefinite program for distillable entanglement,
+\emph{IEEE Trans. Inf. Theory} \textbf{47}, 2921--2933 (2001).
+\href{https://arxiv.org/abs/quant-ph/0008047}{arXiv:quant-ph/0008047}.
+
+\bibitem{IP}
+S. Ishizaka and M. B. Plenio, Multi-particle entanglement
+manipulation under positive partial transpose preserving operations,
+\emph{Phys. Rev. A} \textbf{71}, 052303 (2005).
+\href{https://arxiv.org/abs/quant-ph/0412193}{arXiv:quant-ph/0412193}.
+
+\bibitem{Harremoes}
+P. Harremo\"es, Joint range of R\'enyi entropies,
+\emph{Kybernetika} \textbf{45}, 901--911 (2009).
+\href{https://www.kybernetika.cz/content/2009/6/901}{Journal link}.
+
+\bibitem{E17}
+Open Problems in Quantum Mechanics, E17:
+\href{https://openquantumproblems.com/p/E17}{antisymmetric state benchmark}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,2 @@
+# Scope and prior work
+Classical quaternionic/self-dual matrix basis: N. Mackey, *Hamilton and Jacobi Meet Again*, SIAM J. Matrix Anal. Appl. 16 (1995), 421–435, [PDF](https://pages.mtu.edu/~struther/Courses/OLD/Other/Older/4610_09/ProjectPlans/Jacobi%20Stuff/4By4JacobiSIAMMatAnal_p421_16_2_1995_Mackey.pdf). The preceding full-product-span supplement left n=4 skew open. The new exact dimension-pair maximum and actual subspace-pair kernel formula were not found in targeted review; priority remains provisional. No claim on general tensor rank, asymptotic rank or Lean.

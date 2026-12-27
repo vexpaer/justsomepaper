@@ -1,0 +1,130 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang},pdftitle={Coherent Type Correction for the Entanglement Cost of Werner and Isotropic States}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TV}{\mathrm{TV}}
+\title{Coherent Type Correction for the Entanglement Cost of Werner and Isotropic States}
+\author{Ximing Wang}
+\date{December 2026}
+\emergencystretch=1.4em
+\begin{document}
+\maketitle
+\begin{abstract}
+For bipartite states fixed by a local twirl with a finite orthogonal sector simplex, we replace the full tensor-power density constraint in entanglement cost by a constraint on the mean sector frequencies of a pure block. The reduction uses coherent, distributed approximate counting and costs only sublinear extra entanglement. It applies in every dimension to both Werner and isotropic states: a single finite pure block with the correct mean and low entropy suffices, even if its sector counts are correlated and have excess variance. We obtain an exact unrestricted variational formula for the one-sided antisymmetric Werner endpoint slope, and a finite-pure-witness criterion for strict formation nonadditivity at any interior Werner parameter. The isotropic endpoint slope equals the inverse of the limiting tracial log-Sobolev constant, making exact qudit tensorization equivalent to formation additivity near the pure endpoint. We do not evaluate the outstanding higher-dimensional variational optima.
+\end{abstract}
+
+\section{Mean-sector principle}
+Let a finite-dimensional bipartite system have a twirl by shared random local unitaries of the form
+\[
+  \mathcal T(X)=\sum_{j=1}^r \Tr(P_jX)\sigma_j,
+  \qquad \sigma_j=P_j/\Tr P_j ,
+\]
+where the nonzero orthogonal projectors \(P_j\) resolve the identity. The dimension and number of sectors are fixed. Write \(\rho(q)=\sum_j q_j\sigma_j\), where \(q\) is a probability vector, and \(J=\supp q\). For a pure \(n\)-site seed \(\psi\), let
+\[
+  x_j(\psi)=n^{-1}\sum_{i=1}^n\langle\psi|P_{j,i}|\psi\rangle,
+  \qquad y(\psi)=n^{-1}S(\psi_{A^n}).
+\]
+Entropy and rates are in bits. Only seeds in \((\sum_{j\in J}P_j)^{\otimes n}\) are used on the face \(J\).
+
+\begin{theorem}[Pure-block variational principle]\label{main}
+For every \(q\),
+\[
+ E_C(\rho(q))=\inf_{n\ge1}\ \inf_{\psi:\, x(\psi)=q} y(\psi).
+ \tag{1}\label{eq:main}
+\]
+Equivalently, this cost is the lower boundary at \(q\) of the closed convex hull of the points \((x(\psi),y(\psi))\) on its sector face. The pure-block infimum is also a limit as \(n\to\infty\).
+\end{theorem}
+
+For the lower boundary, let \(K_J\) denote that closed convex hull and \(L_J(q)=\min\{z:(q,z)\in K_J\}\). The set is compact and all frequencies are possible already for a one-site superposition of sector vectors. Any pure-state decomposition of \(\rho(q)^{\otimes n}\) stays on face \(J\) by positivity and has expected frequency \(q\). Thus each normalized ensemble entropy is at least \(L_J(q)\). The finite-dimensional entanglement-cost theorem of Hayden, Horodecki and Terhal \cite{HHT} gives \(E_C(\rho(q))\ge L_J(q)\).
+
+For use in the other direction, the infimum of pure-block rates at exactly \(q\) equals \(L_J(q)\). Indeed choose a finite convex combination of seed points approaching \((q,L_J(q))\). Tensor finite numbers of copies of these blocks so that their site-length proportions approximate the coefficients; entropy and expected counts add exactly. For any fixed small \(\delta>0\), choose this approximant with frequency sufficiently near \(q\). Tile it to occupy a fraction near \(1-\delta\) and fill the remaining fraction with copies of a one-site pure seed of the corrective frequency. The latter frequency is in the face (each active \(q_j>0\)), and any such frequency is realized by a normalized superposition of sector vectors. The added normalized entropy is at most \(\delta\log_2\dim A+o(1)\). Take \(\delta\downarrow0\). This works also on a singleton face. Finally, unnormalized minimum entropy at exact \(q\) is a finite subadditive sequence, since two admissible seeds tensor to another one. The limit assertion follows from the subadditive lemma. It remains to prove the nontrivial operational upper bound for a pure block.
+
+\section{A distributed measurement of sector counts}
+\begin{lemma}\label{count}
+For \(L\le N\) sites, one can estimate all their commuting sector counts to additive \(O(N^{1/3})\), with uniform failure probability \(o(1)\), by a nondemolition instrument using \(O(N^{2/3}(\log N)^2)\) additional ebits. Its classical outcomes and subsequent sector labels admit the joint law obtained by first sampling the exact sector string by the Born rule and then running classical-outcome approximate counting on that string.
+\end{lemma}
+\begin{proof}
+For a fixed label \(j\), use the phase oracle \(\sum_i |i\rangle\langle i|\otimes(I-2P_{j,i})\). Alice holds a coherent address. She coherently selects her addressed site into a fixed local register by controlled swaps, and copies the address in the computational basis into an auxiliary quantum register using controlled addition. Teleport this copy and her selected subsystem to Bob, who coherently selects his corresponding subsystem, applies the reflection on the two selected registers, and unselects. Return the copy and the subsystem by teleportation and reverse Alice's selection and copy. The procedure is exact on superpositions; all teleports have their usual correction. A control bit for controlled-oracle calls can be teleported along with the address. Entanglement per call is \(O(\log N)\) at fixed dimension; no correlated classical access to individual actual sector labels is assumed.
+
+On any simultaneous sector eigenspace the oracle is the usual Boolean phase oracle for that string, and it is the identity on the sector data apart from the marked phase. Apply quantum approximate counting \cite[Theorem~12]{BHMT} with a power-of-two query parameter \(M=\Theta(N^{2/3})\). For count \(a\in[0,L]\), the deviation bound is \(2\pi\sqrt{a(L-a)}/M+\pi^2L/M^2=O(N^{1/3})\), with a uniform probability at least \(8/\pi^2>1/2\). Round and take the median of \(O(\log N)\) runs for each of the fixed number of labels. Because all operations of the counting routine act as identity on each fixed sector register space, outcome operators are diagonal scalars on joint sector spaces (unobserved readout registers may be discarded). Thus a subsequent sector-label Born measurement has the asserted joint law, even for a coherent superposition or a mixed input. The protocol need not perform that latter measurement physically.
+\end{proof}
+
+\section{Protocol and error audit}
+Fix a pure \(n\)-site seed with mean \(q\), and fix \(0<\delta<1\). For a total of \(N\) sites, use \(m=\lfloor(1-\delta)N/n\rfloor\) independent copies of the seed and \(R=N-mn\) spectator sites. Ordinary pure-state entanglement dilution at rate \(S(\psi_{A^n})\) per block costs \(my(\psi)n+o(N)\) ebits and has vanishing trace error \cite{BBPS,HHT}; all later operations contract that error. We analyze the ideal product seed.
+
+Let \(Y\) be the sector-count vector for its \(mn\) sites. By Lemma~\ref{count}, get an estimate \(\widehat Y\) by LOCC with sublinear entanglement. Round and adjust one active component by the sum error so that \(\sum_j\widehat Y_j=mn\); this preserves the \(O(N^{1/3})\) bound for all active components. Inactive components are set to zero. Independently sample \(B\sim\operatorname{Multinomial}(N,q)\), and fill the spectators with \(B_j-\widehat Y_j\) copies of \(\sigma_j\). Use a fixed fallback output if any count is negative. For bounding worst-case cost one may also fall back when \(\max_j|B_j-\widehat Y_j-Rq_j|>cN^{2/3}\) with any fixed sufficiently large \(c\). These fallbacks have probability \(o(1)\), since \(Y\) is a sum of independent bounded \emph{block} counts with mean \(mnq\), \(B\) is independent, and \(Rq_j\) is of order \(N\) for each active label. There is no variance bound relative to the target. Spectator preparation costs at most \(R\lceil\log_2\min(\dim A,\dim B)\rceil\) ebits via local preparation and teleportation.
+
+Apply the one-site twirl independently at every site and uniformly permute sites by shared randomness. The output is uniform over sector strings for each type and has the product normalized state conditional on each string. Thus comparison with \(\rho(q)^{\otimes N}\) is exactly comparison of the two count laws (orthogonal support and the same states within each count). Before fallbacks the resulting count is
+\[
+  B+(Y-\widehat Y).
+\]
+The shift is independent of \(B\), sums to zero, vanishes off the active face, and is \(O(N^{1/3})\) in one-norm with probability \(1-o(1)\).
+
+For completeness a deterministic shift \(e_j-e_k\) changes the multinomial law in total variation by \(O_q(N^{-1/2})\): condition on all other counts, then the remaining split is binomial with fixed parameter \(q_j/(q_j+q_k)\). Its one-step shift changes it by its maximum atom (unimodality), at most \(C_q/\sqrt{1+M}\) if the remaining total is \(M\). The random \(M\) has binomial concentration about \(N(q_j+q_k)\). By telescoping and shift invariance on the whole integer lattice the law shifted by any active zero-sum vector \(u\) differs by at most \(O_q(\|u\|_1/\sqrt N)\). A singleton face has no shift. Mixing over shifts, and paying the fallback and estimation failure probabilities, the total trace error tends to zero. This verifies the upper rate \((1-\delta)y(\psi)+\delta\lceil\log_2\min(\dim A,\dim B)\rceil\). Send \(\delta\downarrow0\), proving Theorem~\ref{main}.
+
+\section{Two applications to long-standing problems}
+For Werner states the sectors are the symmetric and antisymmetric projectors, and local shared \(U\otimes U\) implements the twirl. For isotropic states they are the maximally entangled line and its orthogonal complement, and the twirl uses \(U\otimes\overline U\). In each case (1) replaces the full \(n\)-site state constraint, including every higher sector correlation, by one scalar pure-state constraint. See \cite{VW,FFF,Fang,QW,QI} for one-copy formulas, prior bounds, the qubit result and problem statements.
+
+Write \(q=\epsilon\) for the Werner symmetric weight and \(f(\epsilon)=E_C(\rho(\epsilon))\). For these two sectors the closed convex hull can be taken over both labels throughout the open interval. At \(\epsilon=0\), the known antisymmetric-support minimum per site is one ebit \cite{Support}. The following endpoint conclusion uses also the affine lower bound of \cite{Endpoint}, which implies for every pure \(n\)-site state \(S(\psi_{A^n})\ge n-C_d\langle N_s\rangle\) with a finite constant depending only on dimension. Here \(N_s=\sum_i P_{s,i}\). In particular, no discontinuous low-cost point enters the convex hull at zero.
+\begin{corollary}[Unrestricted endpoint slope]\label{slope}
+For all \(d\ge2\),
+\[
+\lim_{\epsilon\downarrow0}\frac{1-f(\epsilon)}{\epsilon}
+=\sup_{n\ge1}\ \sup_{\psi:\langle N_s\rangle>0}
+\frac{n-S(\psi_{A^n})}{\langle N_s\rangle}.
+\]
+The supremum needs no restriction on the count variance or support beyond the fixed local dimension.
+\end{corollary}
+\begin{proof}
+Call the supremum \(\Gamma\). The affine bound \(y\ge1-\Gamma x\) holds for each seed, including \(x=0\), so also for its closed convex hull. Conversely, for any seed point \((x,y)\) with \(x>0\), the segment from \((0,1)\) to \((x,y)\) gives \(f(\epsilon)\le1-\epsilon(1-y)/x\) for \(0<\epsilon<x\), by Theorem~\ref{main}. The upper and lower bounds give the stated limit. One-site Slater perturbations have limiting ratio \(2/\ln2\), by \cite{VW}. Equality of the slope to \(2/\ln2\) is therefore equivalent to the entropy inequality \(S(\psi_{A^n})+(2/\ln2)\langle N_s\rangle\ge n\) on every finite pure seed.
+\end{proof}
+
+Fix \(0<\epsilon_0<1/2\) and let \(g\) be the known single-copy formation function \cite{VW}. Strict inequality \(E_C(\rho(\epsilon_0))<g(\epsilon_0)\) is equivalent to the existence of a finite seed with
+\[
+ y(\psi)<g(\epsilon_0)+g'(\epsilon_0)(x(\psi)-\epsilon_0).
+\]
+Indeed, if all seeds are above the tangent, their convex hull is too. If a seed lies below it, form a chord with a one-site point of the formation graph on the opposite side of \(\epsilon_0\), approaching \(\epsilon_0\). One-site graph points belong to the hull by the formation convex roof. The tangent violation yields a linearly negative contribution of the seed as the balancing weight tends to zero; the graph's differentiability gives an error of smaller order. For a seed at exactly \(\epsilon_0\) equation (1) suffices directly. Identical reasoning applies to differentiable interior points of the isotropic one-copy formation curve. No violating seed in higher dimension is asserted here.
+
+\section{An equivalence with exact qudit log-Sobolev tensorization}
+For the isotropic family set \(\epsilon=1-F\) and \(f_{\rm iso}(\epsilon)=E_C(\rho_{\rm iso}(1-\epsilon))\). Under vectorization of a coefficient matrix \(C\) with \(\Tr C^*C=1\), projection onto the local Bell line becomes the conditional expectation \(\mathcal E_i(C)=I_i\otimes\Tr_i C/d\), up to ordering tensor factors. The Bell-defect count is
+\[
+  Q(C)=\sum_i\|C-\mathcal E_i(C)\|_2^2
+\]
+with ordinary Hilbert--Schmidt norms. Let \(\alpha_n\) be the sharp tracial 2-log-Sobolev constant on \(n\) qudits for generator \(\sum_i(I-\mathcal E_i)\), in the convention \(Q(C)\ge\alpha_n(n\ln d-S_{\rm nat}(C^*C))\) for positive \(C\). This is also the optimal constant for arbitrary \(C\). Indeed the polar decomposition gives a positive block matrix with diagonals \(|C^*|,|C|\) and off-diagonal \(C\). Applying the completely positive expectations to its blocks and factoring the off-diagonal through a contraction gives
+\[
+ \|\mathcal E_i(C)\|_2^2\le
+ \|\mathcal E_i(|C^*|)\|_2\,\|\mathcal E_i(|C|)\|_2.
+\]
+By arithmetic--geometric mean and orthogonality of each expectation, \(Q(C)\ge (Q(|C|)+Q(|C^*|))/2\), while both entropies are unchanged.
+
+\begin{corollary}[Isotropic slope and exact tensorization]
+\[
+ \lim_{\epsilon\downarrow0}\frac{\log_2 d-f_{\rm iso}(\epsilon)}{\epsilon}
+ =\frac{1}{\ln 2\,\inf_n\alpha_n}.
+\]
+For \(d\ge3\) this slope equals the one-copy slope if and only if \(\alpha_n=\alpha_1\) for every \(n\). Moreover, if exact tensorization holds, then cost equals formation throughout the linear part \(F\ge4(d-1)/d^2\); if it fails at any finite \(n\), cost is strictly below formation for all \(F<1\) sufficiently near one.
+\end{corollary}
+\begin{proof}
+The same affine bound and seed-chord argument as in Corollary~\ref{slope} applies with intercept \(\log_2d\) and count \(Q\). Finiteness follows from \(\inf_n\alpha_n\ge[2/(3\ln2)]\alpha_1>0\) by Dong, Gao, Ou, Yao and Zhou \cite[Theorem~1.2]{DOYZ}. Their one-site constant is \(\alpha_1=(1-2/d)/\ln(d-1)\), and \(\alpha_n\le\alpha_1\) by tensoring with normalized identity. The one-site seed with Schmidt weights \((d-1)/d\) and \(1/[d(d-1)]\) repeated \(d-1\) times has Bell fidelity \(4(d-1)/d^2\) and attains the one-copy slope \(1/(\ln2\,\alpha_1)\). Applying the one-site entropy inequality and mixing that seed's twirl with the pure Bell state yields precisely the one-copy linear segment. If \(\inf_n\alpha_n=\alpha_1\), the same lower line holds for the cost; otherwise the strict slope gap proves the claimed strict inequality near one.
+\end{proof}
+The lower-bound use of log-Sobolev inequalities for isotropic cost is prior work \cite{Fang}. The reverse direction here, turning any finite log-Sobolev violation into an achievable asymptotic formation-rate improvement, uses Theorem~\ref{main}. Exact qudit tensorization itself is left open in \cite[Section~1.4]{DOYZ}, and is not claimed here.
+
+\begin{thebibliography}{11}
+\bibitem{BHMT} G. Brassard, P. H\o yer, M. Mosca, and A. Tapp, Quantum amplitude amplification and estimation, \href{https://arxiv.org/abs/quant-ph/0005055}{arXiv:quant-ph/0005055}.
+\bibitem{BBPS} C. H. Bennett, H. J. Bernstein, S. Popescu, and B. Schumacher, Concentrating partial entanglement by local operations, \href{https://arxiv.org/abs/quant-ph/9511030}{arXiv:quant-ph/9511030}.
+\bibitem{HHT} P. M. Hayden, M. Horodecki, and B. M. Terhal, The asymptotic entanglement cost of preparing a quantum state, \href{https://arxiv.org/abs/quant-ph/0008134}{arXiv:quant-ph/0008134}.
+\bibitem{VW} K. G. H. Vollbrecht and R. F. Werner, Entanglement measures under symmetry, \href{https://arxiv.org/abs/quant-ph/0010095}{arXiv:quant-ph/0010095}.
+\bibitem{FFF} K. Fang, H. Fawzi, and O. Fawzi, Efficient approximation of regularized relative entropies and applications, \href{https://arxiv.org/abs/2502.15659}{arXiv:2502.15659}, Section 4.2.
+\bibitem{DOYZ} Y. Dong, L. Gao, F. Ou, P. Yao, and H. Zhou, Dimension-free approximate tensorization of quantum hypercontractivity for qudit depolarizing semigroups, \href{https://arxiv.org/abs/2606.17729}{arXiv:2606.17729}.
+\bibitem{Fang} K. Fang, Entanglement cost of quantum depolarization, \href{https://arxiv.org/abs/2610.00187}{arXiv:2610.00187}.
+\bibitem{QW} QIQCOP Zoo, \href{https://qiqc-op.com/problem/op_0c23167deb384894/}{LOCC entanglement cost of Werner states}.
+\bibitem{QI} QIQCOP Zoo, \href{https://qiqc-op.com/problem/op_27b7826ed57e893a/}{LOCC entanglement cost of isotropic states}.
+\bibitem{Support} X. Wang, The minimum-cost locus in antisymmetric support, \href{https://github.com/vexpaer/justsomepaper/releases/tag/antisymmetric-ququart-exact-cost-v1.4.0}{release v1.4.0}.
+\bibitem{Endpoint} X. Wang, Linear endpoint law for mixed Werner states, \href{https://github.com/vexpaer/justsomepaper/releases/tag/antisymmetric-ququart-exact-cost-v1.5.0}{release v1.5.0}.
+\end{thebibliography}
+\end{document}

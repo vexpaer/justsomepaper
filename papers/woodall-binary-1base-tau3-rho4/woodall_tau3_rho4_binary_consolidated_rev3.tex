@@ -1,0 +1,279 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=20mm]{geometry}
+\usepackage{mathptmx}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{24,68,118}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary
+}
+
+\setlength{\parskip}{3.5pt plus 1pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\si}{\operatorname{si}}
+\newcommand{\PG}{\operatorname{PG}}
+\newcommand{\GL}{\operatorname{GL}}
+
+\newcommand{\scopebox}[2]{%
+  \vspace{4pt}\noindent\colorbox{primary!7}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{3pt}\textbf{\color{primary}#1}\par\vspace{2pt}#2\vspace{3pt}%
+    }%
+  }\vspace{6pt}%
+}
+
+\title{\textbf{Woodall's Conjecture at $\tau = 3, \rho = 4$ for All Binary $1$-Base Matroids:\\
+Exhaustive Classification and Exact Rational Farkas Certificates}}
+\author{Ximing Wang}
+\date{December 19, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that every sink-regular $(3,4)$-bipartite digraph $D = (V, A)$ with minimum dicut size $\tau(D) = 3$ and discrepancy $\rho = \disc(V) = 4$ whose $1$-base matroid $M_1(D, \mathbf{1})$ is binary admits a packing of $3$ disjoint dijoins ($\nu(D) = 3$). Following the Abdi--Cornu\'ejols--Zlatin (2022) framework, we establish two ingredients: (i) an exhaustive $\GL(4,2)$ classification of all $361$ isomorphism classes of $12$-element rank-$4$ binary matroids partitionable into $3$ disjoint bases, showing that $358$ satisfy the strong basis-orderable (SBO) decomposition criterion of Question~8.1 directly while the remaining $3$ classes are all connected ($\dim B(M) = 11$) and admit an $F_7$-contraction; and (ii) a complete, field-independent exclusion of all $205$ $F_7$-contraction orbits via exact rational Farkas certificates on the vertex-cell routed Hasse-flow system---covering both the $203$ connected orbits and, via an explicit affine-hull witness dichotomy across all $2 \times 2^7 = 256 \to 60$ dual-support orbits, the $2$ disconnected \texttt{all-7-lines} orbits unconditionally. We also distinguish our binary $1$-base matroid theorem from Eriksson's (2026) ``binary'' fixed-base potential obstruction. Every step is verified by zero-dependency pure-Python exact rational (\texttt{fractions.Fraction}) scripts ($4.24\,\mathrm{s}$ for the binary classification and $203$ connected orbits; $0.61\,\mathrm{s}$ for the $256 \to 60$ disconnected orbits).
+\end{abstract}
+
+\scopebox{Scope, Open Boundary, and Formalization Status}{%
+\textbf{Public Main Conjecture:} Woodall's Conjecture (1976) asserts $\nu(D) = \tau(D)$ for every digraph $D$.\\
+\textbf{Proved Theorem (Scoped):} Every sink-regular $(3,4)$-bipartite digraph $D$ ($\tau = 3$, $\rho = 4$, $|a(V)| = 12$) with binary $M_1(D,\mathbf{1})$ satisfies $\nu(D) = 3$; moreover, no $12$-element rank-$4$ matroid (connected or disconnected, over any field or non-representable) partitionable into $3$ disjoint bases and containing an $F_7$-contraction is realizable as $M_1(D,\mathbf{1})$ of a sink-regular $(3,4)$-bipartite digraph.\\
+\textbf{Open Boundary:} General non-binary $(3,4)$-bipartite digraphs (such as ternary matroids without $F_7$-contractions) remain open.\\
+\textbf{Lean Formalization Status:} Unformalized (machine-verified via exact rational arithmetic in pure Python).
+}
+
+\section{Introduction and Main Theorem}
+
+Let $D = (V, A)$ be a digraph with minimum dicut size $\tau(D)$, and let $\nu(D)$ denote the maximum number of pairwise arc-disjoint dijoins. Woodall's Conjecture~\cite{Woodall1976} asserts that $\nu(D) = \tau(D)$ for all digraphs. In the framework of Abdi, Cornu\'ejols, and Zlatin~\cite{ACZ2022}, a central reduction for $\tau(D) = 3$ concerns sink-regular $(3,4)$-bipartite digraphs $D = (V, A)$ with bipartition $V = S_{\mathrm{all}} \sqcup T$, where every sink $t \in T$ has in-degree $3$, every source $s \in S_{\mathrm{all}}$ has out-degree $3$ (inactive) or $4$ (active), and the minimum dicut size is $\tau(D) = 3$.
+
+For any $U \subseteq V$, define its discrepancy $\disc(U) := |U \cap T| - |U \cap S_{\mathrm{all}}|$ (\cite[Definition~3.6]{ACZ2022}) and set $\rho := \disc(V)$. Within the ACZ discrepancy hierarchy for sink-regular $(3,4)$-bipartite digraphs, the cases $\rho \in \{1, 2, 3\}$ are settled in~\cite{ACZ2022}, making $\rho = 4$ the first open frontier in ACZ's discrepancy parameter. At $\tau = 3, \rho = 4$, the active source set $S := a(V) = \{s \in S_{\mathrm{all}} : |\delta^+(s)| = 4\}$ has cardinality $|S| = \tau \rho = 12$ (\cite[Lemma~3.7(1)]{ACZ2022}), and the $1$-base matroid $M_1(D, \mathbf{1})$ is a $12$-element rank-$4$ matroid on $S$ partitionable into $3$ disjoint bases. By \cite[Theorem~6.5]{ACZ2022}, if $M_1(D, \mathbf{1})$ decomposes into a basis $B_3$ and a complement $S \setminus B_3$ whose restriction is strong basis-orderable (SBO) and partitionable into $2$ bases (the $\tau = 3$ instance of \cite[Question~8.1]{ACZ2022}), then $\nu(D) = 3$.
+
+\begin{remark}[Distinction from Eriksson~\cite{Eriksson2026}]
+In related work on Woodall's Conjecture at the $(\tau, \rho)$ realizability boundary, Eriksson~\cite{Eriksson2026} studies ``binary'' tropical Farkas obstructions. We emphasize that ``binary'' in~\cite{Eriksson2026} refers to a \emph{$0$--$1$ potential for a fixed-base obstruction}, whereas ``binary'' in Theorem~\ref{thm:main} refers to \emph{representability of the $1$-base matroid $M_1(D, \mathbf{1})$ over $\mathrm{GF}(2)$}. These are distinct mathematical objects and conclusions: a binary $1$-base matroid places a structural matroidal restriction on all bases simultaneously (requiring $\GL(4,2)$ classification and $F_7$-contraction exclusion), rather than a $0$--$1$ potential attached to a single fixed base.
+\end{remark}
+
+\begin{theorem}[Main Theorem — Binary Scope and Complete $F_7$-Contraction Exclusion]\label{thm:main}
+Let $D = (V, A)$ be a sink-regular $(3,4)$-bipartite digraph with $\tau(D) = 3$ and $\rho = \disc(V) = 4$.
+\begin{enumerate}
+  \item No $12$-element rank-$4$ matroid $M$ (connected or disconnected, over any field or non-representable) partitionable into $3$ disjoint bases and containing a non-loop element $p_0$ with $\si(M / p_0) \cong F_7$ can be realized as $M_1(D, \mathbf{1})$.
+  \item If $M_1(D, \mathbf{1})$ is binary, then $M_1(D, \mathbf{1})$ satisfies the SBO decomposition criterion of~\cite[Question~8.1]{ACZ2022}, and therefore $\nu(D) = 3$.
+\end{enumerate}
+\end{theorem}
+
+\section{First-Principles ACZ Vertex-Cell and Routed Hasse-Flow Bridge}\label{sec:bridge}
+
+We derive the exact linear feasibility system directly from~\cite[Lemma~3.7, Theorem~4.3, Definition~4.7, Proof of Theorem~4.8]{ACZ2022}.
+
+\paragraph{1. Active source ground set ($|S| = 12$, unconstrained $|A|$).}
+By~\cite[Lemma~3.7(1)]{ACZ2022}, $|S| = |a(V)| = \tau \cdot \disc(V) = 12$. The number of inactive degree-$3$ sources, the number of sinks, and the total arc count $|A|$ are completely unconstrained.
+
+\paragraph{2. Facet-defining dicut witness for connected $M$.}
+Let $\mathcal{U} := \{U \subseteq V : \emptyset \neq U \subsetneq V,\; \delta^-(U) = \emptyset\}$ be the crossing family of proper non-empty dicut vertex sets. By Fujishige's box-TDI theorem (\cite[Theorem~4.3]{ACZ2022}), Definition~4.7, and the proof of Theorem~4.8 in~\cite{ACZ2022}, the base polytope $B(M_1(D,\mathbf{1})) \subseteq \mathbb{R}^S$ is the integral polytope defined by
+\begin{equation}\label{eq:basepoly}
+  x(S) = 4, \qquad x(U \cap S) \ge 1 + \disc(U) \quad (\forall U \in \mathcal{U}), \qquad 0 \le x_s \le 1 \quad (\forall s \in S).
+\end{equation}
+When $M = M_1(D, \mathbf{1})$ is \emph{connected}, $\dim B(M) = |S| - 1 = 11$ and its affine hull is solely $x(S) = 4$. Consequently, every non-box flacet $F \subsetneq S$ (i.e., a proper non-empty flat for which $M|F$ and $M/F$ are both connected) defines a $10$-dimensional facet $x(F) \le r_M(F) \iff x(S \setminus F) \ge 4 - r_M(F)$ whose normal vector is unique up to positive scaling modulo $x(S) = 4$. Therefore, the defining system~\eqref{eq:basepoly} must contain \emph{at least one} inequality with this same normal vector---that is, there exists at least one (not necessarily unique) witness dicut vertex set $U_F \in \mathcal{U}$ such that
+\begin{equation}\label{eq:flacet}
+  U_F \cap S = S \setminus F \qquad \text{and} \qquad \disc(U_F) = \rho - r_M(F) - 1 = 3 - r_M(F).
+\end{equation}
+In particular, $\disc(U_F) = 0$ for every rank-$3$ flacet $F$, and $\disc(U_F) = 1$ for every rank-$2$ flacet $F$.
+
+\paragraph{3. Vertex-cell partition, modular discrepancy, and routed Hasse flows.}
+Given $k = 7$ witnessing dicut vertex sets $U_0, \dots, U_6 \in \mathcal{U}$ with fixed active-source intersections $U_i \cap S$ and fixed discrepancies $\disc(U_i) = c_i$, partition $V$ into the $2^7 = 128$ Boolean cells
+\[
+  V_m := \Bigl(\bigcap_{i : m_i = 1} U_i\Bigr) \cap \Bigl(\bigcap_{i : m_i = 0} (V \setminus U_i)\Bigr), \qquad m \in \{0,1\}^7.
+\]
+Let $n_4(m) := |V_m \cap S|$ (fixed by $U_i \cap S$, with $\sum_m n_4(m) = 12$) and $d_m := \disc(V_m) = |V_m \cap T| - |V_m \cap S_{\mathrm{all}}|$. Because $\disc$ is modular on disjoint vertex sets,
+\begin{equation}\label{eq:flacet_cell}
+  \sum_{m \in \{0,1\}^7 :\, m_i = 1} d_m = c_i \qquad (i = 0, \dots, 6),
+\end{equation}
+where $c_i = 3 - r_M(F_i)$ in the connected case~\eqref{eq:flacet}.
+Since $\delta^-(U_i) = \emptyset$, every arc $(u,v) \in A$ from $V_{m_1}$ to $V_{m_2}$ satisfies $m_1 \ge m_2$ coordinatewise in $\{0,1\}^7$. By~\cite[Lemma~3.7(2)]{ACZ2022} summed over $V_m$,
+\[
+  |\delta^+(V_m)| - |\delta^-(V_m)| = \sum_{u \in V_m}\bigl(|\delta^+(u)| - |\delta^-(u)|\bigr) = n_4(m) - 3 d_m.
+\]
+Internal arcs inside $V_m$ cancel identically. Routing every inter-cell arc count $a(m_1, m_2) \ge 0$ ($m_1 > m_2$) along an arbitrary directed path from $m_1$ down to $m_2$ in the $448$-edge Hasse diagram $H = (\{0,1\}^7, E_H)$ yields non-negative edge flows $f_e \ge 0$ ($e \in E_H$) satisfying exact conservation at every cell $m \in \{0,1\}^7$:
+\begin{equation}\label{eq:conservation}
+  3 d_m + \sum_{e \in \delta^+_H(m)} f_e - \sum_{e \in \delta^-_H(m)} f_e = n_4(m).
+\end{equation}
+
+\paragraph{4. Proper upper-set dicut inequalities and Farkas infeasibility.}
+For any upper-set $\mathcal{M} \subseteq \{0,1\}^7$ ($m \in \mathcal{M},\, m' > m \implies m' \in \mathcal{M}$) with $0 < n_4(\mathcal{M}) < 12$, the union $W := \bigsqcup_{m \in \mathcal{M}} V_m$ belongs to $\mathcal{U}$ (as $\delta^-(W) = \emptyset$, $W \cap S \neq \emptyset$, and $(V \setminus W) \cap S \neq \emptyset$). Summing~\eqref{eq:conservation} over $\mathcal{M}$ yields $|\delta^+(W)| = n_4(\mathcal{M}) - 3 \sum_{m \in \mathcal{M}} d_m \ge \tau(D) = 3$, and~\eqref{eq:basepoly} gives $\min_{B \in \mathcal{B}(M)} |B \cap (W \cap S)| \ge 1 + \disc(W)$. Hence every proper upper-set $\mathcal{M}$ satisfies
+\begin{equation}\label{eq:upperset}
+  \sum_{m \in \mathcal{M}} d_m \;\le\; \min\biggl(\frac{n_4(\mathcal{M}) - 3}{3},\;\; \min_{B \in \mathcal{B}(M)} |B \cap (W \cap S)| - 1\biggr).
+\end{equation}
+Note that the continuous rational bound $(n_4(\mathcal{M}) - 3)/3$ requires zero integrality assumptions. Any Farkas certificate records a finite \emph{active inequality subsystem}: dual multipliers $\alpha \in \mathbb{Q}^7$ on~\eqref{eq:flacet_cell} and $\beta_{\mathcal{M}} > 0$ on selected proper upper-sets~\eqref{eq:upperset}, with $\pi_m := -\frac{1}{3}\bigl(\sum_{i : m_i=1} \alpha_i + \sum_{\mathcal{M} \ni m} \beta_{\mathcal{M}}\bigr)$ making the coefficient of every $d_m$ vanish identically. Dual feasibility reduces to $\pi_{m_1} - \pi_{m_2} \ge 0$ on all $448$ Hasse edges $(m_1, m_2) \in E_H$ and strict contradiction $\sum_m \pi_m n_4(m) + \sum_i \alpha_i c_i + \sum_{\mathcal{M}} \beta_{\mathcal{M}} \operatorname{rhs}(\mathcal{M}) < 0$.
+
+\section{Rank-\texorpdfstring{$2$}{2} Flacet Substitution and the \texorpdfstring{$6$}{6} Orbits of \texorpdfstring{$L_2$}{L2}}\label{sec:rank2}
+
+Let $M$ be a $12$-element rank-$4$ matroid on $S$ (no field assumptions) that is partitionable into $3$ disjoint bases and has a non-loop element $p_0 \in S$ with $\si(M / p_0) \cong F_7$. Because $M$ partitions into $3$ bases, the parallel class $P_0 := \cl_M(\{p_0\})$ has size $a_0 := |P_0| \in \{1, 2, 3\}$, and let $A_0, \dots, A_6$ be the $7$ fibers of $S \setminus P_0$ mapping to the $7$ points of $F_7$ with $a_p := |A_p| \ge 1$ and $a_0 + \sum_{p=0}^6 a_p = 12$. For each of the $7$ lines $L \in \mathcal{L}(F_7)$, define
+\[
+  F_L := \bigcup_{p \in L} A_p \qquad \text{and} \qquad H_L := P_0 \cup F_L.
+\]
+Since $r_{M/p_0}(F_L) = r_{F_7}(L) = 2$ and $L$ is closed in $F_7$, $H_L$ is a rank-$3$ flat of $M$, and $r_M(F_L) \in \{2, 3\}$.
+
+\begin{lemma}[Rank-$2$ Flacet Substitution]\label{lem:rank2_sub}
+Suppose $M$ is connected and $\si(M / p_0) \cong F_7$. For every line $L \in \mathcal{L}(F_7)$:
+\begin{enumerate}
+  \item $M / H_L$ is always connected. Consequently, $H_L$ is a rank-$3$ flacet of $M$ if and only if $M | H_L$ is connected.
+  \item $M | H_L$ is disconnected if and only if $r_M(F_L) = 2$.
+  \item Whenever $r_M(F_L) = 2$, $F_L$ is a \textbf{rank-$2$ flacet} of $M$ (both $M | F_L$ and $M / F_L$ are connected).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Because $L$ is a line of $F_7$, $\si(M / H_L) \cong F_7 / L \cong U_{1,1}$, so $M / H_L \cong U_{1, |S \setminus H_L|}$. Since $4$ non-empty fibers lie outside $L$, $|S \setminus H_L| \ge 4 \ge 2$, hence $M / H_L$ is connected.
+
+(2) If $r_M(F_L) = 2$, then $r_M(P_0) + r_M(F_L) = 1 + 2 = 3 = r_M(H_L)$, so $M | H_L = (M | P_0) \oplus (M | F_L)$ is disconnected. Conversely, suppose $M | H_L = (M | C_1) \oplus (M | C_2)$ is a non-trivial separation with $r_M(C_1) + r_M(C_2) = 3$. Since $P_0$ is a rank-$1$ parallel class (hence connected), we may assume $P_0 \subseteq C_1$. If $r_M(C_1) = 1$, then $C_1 = P_0$ (as $P_0$ is a flat) and $C_2 = F_L$, giving $r_M(F_L) = 2$. If instead $r_M(C_1) = 2$ and $r_M(C_2) = 1$, then $C_2 \subseteq F_L$ is a single fiber $A_p$ for some $p \in L$, and $C_1 = P_0 \cup A_q \cup A_r$ (where $L = \{p,q,r\}$) has rank $2$, forcing $r_{M/p_0}(A_q \cup A_r) = r_M(C_1) - 1 = 1$. This implies $q$ and $r$ are parallel in $M / p_0$, contradicting that $q \neq r$ are distinct points of $\si(M/p_0) \cong F_7$.
+
+(3) Assume $r_M(F_L) = 2$. First, $F_L$ is a flat of $M$: $\cl_M(F_L) \subseteq H_L$, and no element of $P_0$ lies in $\cl_M(F_L)$ because $r_M(F_L \cup P_0) = r_M(H_L) = 3 > 2$. Second, $M | F_L$ has rank $2$ and its three fibers $A_p, A_q, A_r$ ($L = \{p,q,r\}$) are pairwise non-parallel in $M$ (as they are distinct in $M / p_0$), so $\si(M | F_L) \cong U_{2,3}$ and $M | F_L$ is connected. Third, consider the rank-$2$ contraction $M / F_L$. Because $M$ is connected, $P_0$ is not a separator of $M$, so $r_M(S \setminus P_0) = 4$. Thus
+\[
+  r_{M / F_L}(S \setminus H_L) = r_M\bigl(F_L \cup (S \setminus H_L)\bigr) - r_M(F_L) = r_M(S \setminus P_0) - 2 = 2,
+\]
+meaning $S \setminus H_L$ contains at least two distinct parallel classes in $M / F_L$. Moreover, $P_0$ is non-loop in $M / F_L$ (as $r_M(F_L \cup P_0) = 3 > 2$) and cannot be parallel to any $u \in S \setminus H_L$ in $M / F_L$ (otherwise $r_M(H_L \cup \{u\}) = 3$, contradicting that $H_L$ is a flat and $u \notin H_L$). Hence $M / F_L$ is a rank-$2$ matroid with at least $3$ distinct parallel classes, so $M / F_L$ is connected. Therefore $F_L$ is a rank-$2$ flacet of $M$.
+\end{proof}
+
+By Lemma~\ref{lem:rank2_sub}, setting $L_2 := \{L \in \mathcal{L}(F_7) : r_M(F_L) = 2\}$, every connected $M$ with $\si(M / p_0) \cong F_7$ yields $7$ genuine flacets $\widetilde{F}_i = H_{L_i}$ ($L_i \notin L_2$, rank $3$, $P_0 \notin U_i \cap S$, $\disc(U_i) = 0$) and $\widetilde{F}_i = F_{L_i}$ ($L_i \in L_2$, rank $2$, $P_0 \subseteq U_i \cap S$, $\disc(U_i) = 1$). Crucially, for every fiber $A_p$ ($p \in \{0,\dots,6\}$), membership $A_p \subseteq U_i \cap S \iff p \notin L_i$ is identical in both cases; only $P_0$'s bitmask and the flacet RHS $3 - r_M(\widetilde{F}_i)$ depend on $L_2$.
+
+\begin{lemma}[Closure of $L_2$ and Exhaustive $6$-Orbit Classification]\label{lem:L2_orbits}
+For any $12$-element rank-$4$ matroid $M$ (connected or disconnected) that is \textbf{partitionable into three disjoint bases} and satisfies $\si(M / p_0) \cong F_7$, every parallel class has size at most $3$ (in particular $a_0 = |P_0| \in \{1, 2, 3\}$), and the subset $L_2 \subseteq \mathcal{L}(F_7)$ falls into exactly $6$ orbits under $\GL(3,2)$: five connected configurations (\texttt{0-lines}, \texttt{1-line}, \texttt{2-lines}, \texttt{3-concurrent}, \texttt{4-lines-M(K4)-plane}, yielding $203$ multiplicity orbits) and one disconnected configuration (\texttt{all-7-lines}, yielding $2$ multiplicity orbits with $M = U_{1,3} \oplus (M | (S \setminus P_0))$ and $\dim B(M) = 10$).
+\end{lemma}
+
+\begin{proof}
+In $F_7$, any two lines $L_1, L_2 \in L_2$ meet in a unique point $p$, so submodularity gives $r_M(F_{L_1} \cup F_{L_2}) \le 2 + 2 - 1 = 3$; since $r_{M/p_0}(F_{L_1} \cup F_{L_2}) = 3$, $\Pi := \cl_M(F_{L_1} \cup F_{L_2})$ is a rank-$3$ flat of $M$ not containing $P_0$.
+If $L_2$ contains three non-concurrent lines $L_1, L_2, L_3$, then $L_3$ meets $L_1$ and $L_2$ at two points in $\Pi$, so its third point lies in $\cl_M(F_{L_1} \cup F_{L_2}) = \Pi$; thus all $6$ fibers of $F_7 \setminus \{s\}$ lie in $\Pi$ for a unique seventh point $s$. For the fourth line $L_4 \subset F_7 \setminus \{s\}$, $F_{L_4} \subseteq H_{L_4} \cap \Pi$, and the intersection of two distinct rank-$3$ flats in a rank-$4$ matroid has rank at most $2$, forcing $r_M(F_{L_4}) = 2$ and hence $L_4 \in L_2$ (\texttt{4-lines-M(K4)-plane}).
+If $L_2$ contains a fifth line $L_5$ (necessarily through $s$), then $L_5$ meets $F_7 \setminus \{s\} \subset \Pi$ in two points, forcing $A_s \subseteq \Pi$, hence $S \setminus P_0 \subseteq \Pi$ and $r_M(S \setminus P_0) = 3$. Then every line $L \in \mathcal{L}(F_7)$ satisfies $F_L \subseteq H_L \cap \Pi \implies r_M(F_L) = 2$, so $L_2 = \mathcal{L}(F_7)$ (\texttt{all-7-lines}) and $M = (M | P_0) \oplus (M | \Pi)$ is disconnected; partitionability into $3$ bases forces $a_0 = |P_0| = 3$ and $|S \setminus P_0| = 9$, leaving only the $2$ multiplicity profiles $(3,1^6)$ and $(2^2,1^5)$ on $F_7$. Since $M$ is partitionable into $3$ disjoint bases, no parallel class can exceed size $3$, so $a_0 \in \{1, 2, 3\}$ (and every fiber $A_p$ has $a_p \ge 1$). Counting $\mathrm{Stab}_{\GL(3,2)}(L_2)$-orbits of $(a_0; a_0',\dots,a_6')$ with $a_0 \in \{1,2,3\}$ across the $5$ connected $L_2$ types gives $13 + 38 + 76 + 38 + 38 = 203$ connected orbits.
+\end{proof}
+
+\section{Exhaustive Binary Classification and Exclusion of \texttt{all-7-lines}}\label{sec:binary}
+
+Under $\GL(4,2)$ (order $20{,}160$) acting on $\PG(3,2)$ ($15$ points, $35$ lines, $15$ planes), there are $33$ isomorphism classes of rank-$4$ simple binary supports of size $4 \le s \le 12$. Assigning multiplicities $1 \le m_p \le 3$ summing to $12$ subject to Edmonds' matroid-partitioning conditions ($m(L) \le 6$ for all lines $L$ and $m(P) \le 9$ for all planes $P$) produces exactly \textbf{$361$} isomorphism classes of $12$-element rank-$4$ binary matroids partitionable into $3$ disjoint bases.
+
+Testing every class directly for a basis $B_3$ whose complement $M \setminus B_3$ is partitionable into $2$ bases and SBO (verified directly from the SBO definition with zero mismatches against $M(K_4)$-minor-freeness) yields:
+\begin{itemize}
+  \item \textbf{$358/361$ classes pass Question~8.1 directly} (implying $\nu(D) = 3$ by~\cite[Theorem~6.5]{ACZ2022}).
+  \item \textbf{Exactly $3/361$ classes fail Question~8.1}: $\PG(3,2) \setminus \text{line}$, $\PG(3,2) \setminus \text{triangle}$, and \texttt{NonSimple9}.
+\end{itemize}
+
+\begin{proposition}[Why None of the $3$ Failing Binary Classes Lies in \texttt{all-7-lines}]\label{prop:no_all7}
+None of the $3$ Q8.1-failing binary classes belongs to either of the $2$ disconnected \texttt{all-7-lines} orbits, for three independent reasons:
+\begin{enumerate}
+  \item \textbf{Connectedness and multiplicity obstruction:} Every \texttt{all-7-lines} matroid is disconnected ($\dim B(M) = 10$) with a rank-$1$ separator $P_0$ of multiplicity $a_0 = 3$. In contrast, all $3$ failing binary classes are \textbf{connected} ($\dim B(M) = 11$, no rank-$1+3$ or rank-$2+2$ separation) and have maximum point multiplicity at most $2$ (Table~\ref{tab:3fails}).
+  \item \textbf{Direct $L_2$-orbit membership:} Every $F_7$-contraction $M / p_0$ of the $3$ failing binary classes has $|L_2| \in \{0, 1\}$, and all $3$ classes already lie inside the $13$ connected \texttt{0-lines} orbits.
+  \item \textbf{Direct Q8.1 passage of both binary \texttt{all-7-lines} classes:} The two disconnected binary matroids $U_{1,3} \oplus F_7^{(3,1^6)}$ and $U_{1,3} \oplus F_7^{(2^2,1^5)}$ \emph{both pass Question~8.1 directly} (removing $1$ element from $U_{1,3}$ and a rank-$3$ basis hitting the high-multiplicity points of $F_7$ leaves $U_{1,2} \oplus H_6$ supported on $\le 5$ points of $F_7$, which is $M(K_4)$-minor-free and hence SBO). Thus they belong to the $358$ passing classes and never require Farkas exclusion for Theorem~\ref{thm:main}(2).
+\end{enumerate}
+\end{proposition}
+
+\begin{table}[!htbp]
+\centering
+\caption{Exact structural audit of the $3$ binary classes failing ACZ Question~8.1 (out of $361$).}
+\label{tab:3fails}
+\begin{tabularx}{\linewidth}{lccccX}
+\toprule
+Binary Class & Support & $|\mathcal{B}(M)|$ & $\max m_p$ & $\dim B(M)$ & $F_7$-Contraction $(a_0, |L_2|)$ Counts \\
+\midrule
+$\PG(3,2) \setminus \text{line}$ & $12$ pts & $312$ & $1$ & $11$ (conn.) & $12 \times (1, 0)$ (\texttt{0-lines}) \\
+$\PG(3,2) \setminus \text{triangle}$ & $12$ pts & $304$ & $1$ & $11$ (conn.) & $8 \times (1, 0)$ (\texttt{0-lines}), $1 \times (1, 1)$ (\texttt{1-line}) \\
+\texttt{NonSimple9} & $9$ pts & $236$ & $2$ & $11$ (conn.) & $6 \times (1, 0)$ (\texttt{0-lines}), $2 \times (2, 0)$ (\texttt{0-lines}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Exact Rational Farkas Certificates and Disconnected Closure}\label{sec:verify}
+
+\subsection{The \texorpdfstring{$203$}{203} Connected \texorpdfstring{$F_7$}{F7}-Contraction Orbits}
+
+For all $203$ connected $F_7$-contraction orbits across the $5$ connected $L_2$ configurations (Table~\ref{tab:203orbits}), the certificate file \texttt{cert\_\allowbreak f7\_\allowbreak all205\_\allowbreak unified.json} stores exact rational Farkas multipliers on the active inequality subsystems of~\eqref{eq:flacet_cell}--\eqref{eq:upperset}. For any proper upper-set $\mathcal{M}$, the contraction bound $\min_{B \in \mathcal{B}(M)} |B \cap (W \cap S)| \le \mathbf{1}_{P_0 \subseteq W} + \min_{B' \in \mathcal{B}(F_7)} |B' \cap \{p : A_p \subseteq W\}|$ is valid unconditionally for every matroid with $\si(M / p_0) \cong F_7$ (every basis of $M / p_0$ extends with $p_0$ to a basis of $M$).
+
+\begin{table}[!htbp]
+\centering
+\caption{Summary of the $203$ connected $F_7$-contraction orbits certified in \texttt{cert\_\allowbreak f7\_\allowbreak all205\_\allowbreak unified.json}.}
+\label{tab:203orbits}
+\begin{tabularx}{\linewidth}{lcccX}
+\toprule
+Connected $L_2$ Configuration & $|L_2|$ & $|\mathrm{Stab}_{\GL(3,2)}(L_2)|$ & Orbits & Role in Theorem~\ref{thm:main} \\
+\midrule
+\texttt{0-lines} & $0$ & $168$ & $13$ & Covers all $3$ Q8.1-failing binary classes \\
+\texttt{1-line} & $1$ & $24$ & $38$ & Rank-$2$ substitution on $1$ line (incl.\ $\PG(3,2)\setminus\triangle$) \\
+\texttt{2-lines} & $2$ & $8$ & $76$ & Rank-$2$ substitution on $2$ intersecting lines \\
+\texttt{3-concurrent} & $3$ & $24$ & $38$ & Rank-$2$ substitution on $3$ concurrent lines \\
+\texttt{4-lines-M(K4)-plane} & $4$ & $24$ & $38$ & Rank-$2$ substitution on an $M(K_4)$-plane \\
+\midrule
+\textbf{Total Connected Scope} & --- & --- & \textbf{203} & \textbf{All $203/203$ exact \texttt{Fraction} certified} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Unconditional Disconnected \texorpdfstring{\texttt{all-7-lines}}{all-7-lines} Closure (\texorpdfstring{$256 \to 60$}{256 to 60} Dual-Support Orbits)}
+
+To complete Theorem~\ref{thm:main}(1) unconditionally without assuming connectedness, consider the $2$ disconnected \texttt{all-7-lines} matroids $M = U_{1,3}(P_0) \oplus H_9$, where $H_9 := M | H$ ($H := S \setminus P_0$, $|H| = 9$) has $\si(H_9) \cong F_7$ and multiplicity profile $(3,1^6)$ or $(2^2,1^5)$.
+
+\begin{proposition}[Disconnected Affine-Hull Witness Dichotomy and $60$-Orbit Exclusion]\label{prop:all7_closure}
+Let $M = U_{1,3}(P_0) \oplus H_9$ be either disconnected \texttt{all-7-lines} matroid.
+\begin{enumerate}
+  \item The base polytope $B(M) = B(U_{1,3}) \times B(H_9)$ has $\dim B(M) = 10$ and affine hull $\{x \in \mathbb{R}^S : x(P_0) = 1,\; x(H) = 3\}$. For each of the $7$ lines $L_i \in \mathcal{L}(F_7)$, $F_i := F_{L_i}$ is a rank-$2$ flacet of $H_9$, inducing a $9$-dimensional facet $x(F_i) \le 2$ of $B(M)$. Any $0$--$1$ defining inequality $x(U_i \cap S) \ge 1 + \disc(U_i)$ in~\eqref{eq:basepoly} inducing this facet modulo $\operatorname{span}\{\mathbf{1}_{P_0}, \mathbf{1}_H\}$ must satisfy the exact dichotomy:
+  \[
+    \bigl(U_i \cap S = S \setminus F_i,\; \disc(U_i) = 1\bigr) \quad [\epsilon_i = 0]
+    \qquad \text{or} \qquad
+    \bigl(U_i \cap S = H \setminus F_i,\; \disc(U_i) = 0\bigr) \quad [\epsilon_i = 1].
+  \]
+  \item Under the multiplicity stabilizer $\mathrm{Stab}_{\GL(3,2)}(\text{mults})$ (order $24$ for $(3,1^6)$ and order $8$ for $(2^2,1^5)$), the $2 \times 2^7 = 256$ dual-support direction vectors $\epsilon \in \{0,1\}^7$ collapse into exactly $22 + 38 = 60$ orbits, and every one of these $60$ orbits is strictly LP-infeasible under~\eqref{eq:flacet_cell}--\eqref{eq:upperset} using the continuous rational upper-set bound $(n_4(\mathcal{M}) - 3)/3$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Since $B(M) = B(U_{1,3}) \times B(H_9)$ and both factors are connected, the affine hull of $B(M)$ is spanned by $\mathbf{1}_{P_0}$ and $\mathbf{1}_H$. On $B(M)$, the inequality $x(F_i) \le 2$ has outward normal $\mathbf{1}_{F_i}$, so an inward normal $\mathbf{1}_{A}$ ($A = U_i \cap S \subseteq S$) induces the same facet modulo $\operatorname{span}\{\mathbf{1}_{P_0}, \mathbf{1}_H\}$ if and only if $\mathbf{1}_A = \lambda (-\mathbf{1}_{F_i}) + \mu \mathbf{1}_{P_0} + \nu \mathbf{1}_H$ for $\lambda > 0$ and $\mu, \nu \in \mathbb{R}$. Since $F_i \subsetneq H$ is non-empty and disjoint from $P_0$, evaluating on $F_i$, $H \setminus F_i$, and $P_0$ yields $\nu - \lambda \in \{0,1\}$, $\nu \in \{0,1\}$, and $\mu \in \{0,1\}$. As $\lambda > 0$, this forces $\nu = 1$, $\lambda = 1$, and $\mu \in \{0,1\}$, giving precisely $A = S \setminus F_i$ ($\mu = 1$, $\epsilon_i = 0$, tightness $x(S \setminus F_i) \ge 2 \implies \disc(U_i) = 1$) or $A = H \setminus F_i$ ($\mu = 0$, $\epsilon_i = 1$, tightness $x(H \setminus F_i) \ge 1 \implies \disc(U_i) = 0$).
+
+(2) Verified exhaustively across all $256$ direction vectors and $60$ canonical orbits by exact rational Farkas certificates in \texttt{cert\_\allowbreak all7lines\_\allowbreak 60orbits\_\allowbreak exact.json} (see Section~\ref{sec:replay}).
+\end{proof}
+
+\subsection{Independent Exact Rational Replay}\label{sec:replay}
+
+Both proof components are independently verified by standalone pure-Python scripts (\texttt{fractions.Fraction}):
+\begin{enumerate}
+  \item \textbf{Binary classification and $203$ connected orbits:} Running \texttt{verify\_\allowbreak binary\_\allowbreak theorem\_\allowbreak consolidated.\allowbreak py} under Python~3 ($4.24\,\mathrm{s}$, exit code $0$) independently regenerates $\GL(4,2)$, all $361$ binary classes, direct SBO proofs on all $358$ passing classes (including both disconnected \texttt{all-7-lines} binary classes), connectedness and $L_2$-orbit checks on the $3$ failing classes, all $203$ connected $F_7$-contraction orbits, and exact Farkas checks on \texttt{cert\_\allowbreak f7\_\allowbreak all205\_\allowbreak unified.json}:
+  \[
+    \min_{\text{203 orbits},\, e \in E_H} (\pi_{m_1} - \pi_{m_2}) = \frac{16{,}351}{3{,}000{,}000} \ge 0,
+    \qquad
+    \max_{\text{203 orbits}} \mathrm{RHS}_{\text{Farkas}} = -\frac{999{,}981}{1{,}000{,}000} < 0.
+  \]
+  \item \textbf{Disconnected \texttt{all-7-lines} $256 \to 60$ closure:} Running \texttt{verify\_\allowbreak all7lines\_\allowbreak 60orbits\_\allowbreak exact.\allowbreak py} under Python~3 ($0.61\,\mathrm{s}$, exit code $0$) independently verifies the $\mathrm{Stab}_{\GL(3,2)}(\text{mults})$ orbit partition ($128 \to 22$ for $(3,1^6)$ with stabilizer order $24$; $128 \to 38$ for $(2^2,1^5)$ with stabilizer order $8$), checks the explicit $256$-direction mapping, and verifies all $60/60$ exact rational Farkas certificates in \texttt{cert\_\allowbreak all7lines\_\allowbreak 60orbits\_\allowbreak exact.json} (with continuous rational RHS $(n_4(\mathcal{M}) - 3)/3$):
+  \[
+    \min_{\text{60 orbits},\, e \in E_H} (\pi_{m_1} - \pi_{m_2}) = 0 \ge 0,
+    \qquad
+    \max_{\text{60 orbits}} \mathrm{RHS}_{\text{Farkas}} = -\frac{443}{300{,}000} < 0.
+  \]
+\end{enumerate}
+Together, Proposition~\ref{prop:no_all7}, Proposition~\ref{prop:all7_closure}, and the $203 + 60$ exact Farkas certificates prove Theorem~\ref{thm:main}. General non-binary $(3,4)$-bipartite digraphs remain open.
+
+\begin{thebibliography}{9}
+\bibitem{Woodall1976}
+D.~R.~Woodall, \emph{Menger and K\"onig systems}, in Theory and Applications of Graphs (Proc. Internat. Conf., Western Mich. Univ., Kalamazoo, Mich., 1976), Lecture Notes in Math.\ 642, Springer, 1978, pp.~620--635.
+
+\bibitem{ACZ2022}
+A.~Abdi, G.~Cornu\'ejols, and M.~Zlatin, \emph{On packing dijoins in digraphs and weighted digraphs}, SIAM J.\ Discrete Math.\ \textbf{36} (2022), no.~4, 2409--2451. Preprint: \url{https://ahmadabdi.com/papers/dijoins.pdf}.
+
+\bibitem{Eriksson2026}
+L.~Eriksson, \emph{Automatic Hall Surplus, Exact Tropical Farkas Duality, and the Sharp $(\tau,\rho)$ Realizability Phase Boundary for Woodall's Conjecture}, AIRR \texttt{ARR-2026-2X9SNW6SCQ801TVZ}, December~6, 2026. \url{https://airr.science/papers/ARR-2026-2X9SNW6SCQ801TVZ/}.
+\end{thebibliography}
+
+\end{document}

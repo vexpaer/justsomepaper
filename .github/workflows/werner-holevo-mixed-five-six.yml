@@ -1,0 +1,92 @@
+name: Exact mixed Werner-Holevo five and six factors
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/werner-holevo-three-copy-all-dimensions/mixed-five-six/**'
+      - '.github/workflows/werner-holevo-mixed-five-six.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: 1
+concurrency:
+  group: werner-holevo-mixed-five-six-portable-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Independently replay the exact proofs
+        run: |
+          set -euo pipefail
+          python3 -m pip install 'numpy==2.2.2' 'sympy==1.13.3' 'python-flint==0.7.1'
+          path=papers/werner-holevo-three-copy-all-dimensions
+          python3 "$path/mixed-five-six/verify_mixed5_fixed.py"
+          pids=()
+          for shard in 0 1; do
+            WH_VERIFY=polynomial WH_SHARDS=2 WH_SHARD="$shard" \
+              python3 "$path/mixed-five-six/verify_mixed5_all.py" &
+            pids+=("$!")
+            WH_VERIFY=coverage WH_DIM_SHARDS=2 WH_DIM_SHARD="$shard" \
+              python3 "$path/mixed-five-six/verify_mixed5_all.py" &
+            pids+=("$!")
+          done
+          for pid in "${pids[@]}"; do wait "$pid"; done
+      - name: Inspect the title page and package the exact source
+        run: |
+          set -euo pipefail
+          python3 -m pip install 'pypdf==5.4.0'
+          cd papers/werner-holevo-three-copy-all-dimensions
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          from hashlib import sha256
+          from shutil import copyfile
+          from zipfile import ZipFile, ZIP_DEFLATED
+          from pypdf import PdfReader
+          work = Path('mixed-five-six')
+          pdf = work / 'mixed-five-six.pdf'
+          note = PdfReader(pdf)
+          assert note.metadata.author == 'Ximing Wang'
+          assert sha256(pdf.read_bytes()).hexdigest() == 'cb960443349bda0fd6b5538b8c91fa2f412b8df75e0a2da0de45c5fbba482c4d'
+          assert len(note.pages) == 6
+          out = Path('mixed-release')
+          out.mkdir()
+          copyfile(pdf, out / pdf.name)
+          tag = 'werner-holevo-three-copy-all-dimensions-v1.22.0'
+          with ZipFile(out / f'{tag}-mixed-five-six.zip', 'w', ZIP_DEFLATED) as archive:
+              archive.write('mixed-three/verify_mixed_three.py')
+              for name in (
+                  'README.md', 'PRIORITY.md', 'mixed-five-six.tex',
+                  'verify_mixed5_fixed.py', 'verify_mixed5_all.py',
+                  'mixed5-fixed-certificate.json', 'mixed5-all-certificate.json.gz',
+              ):
+                  archive.write(work / name)
+          PYTHON
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wh-mixed-five-six
+          if-no-files-found: error
+          path: papers/werner-holevo-three-copy-all-dimensions/mixed-release/*
+  release:
+    if: github.ref == 'refs/heads/main'
+    needs: verify
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: wh-mixed-five-six
+      - name: Publish the exact supplement
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=werner-holevo-three-copy-all-dimensions-v1.22.0
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 0; fi
+          gh release create "$tag" mixed-five-six.pdf "$tag-mixed-five-six.zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Werner-Holevo tensor norms v1.22.0: mixed five and six factors" --notes "Exact for every finite profile (a,b,b,b,d) and (a,b,b,b,d,e) with a >= b >= d >= e >= 2, including the optimizer characterization. Exact rational integer and interval coverage is included. This is not a claim for general unequal five or six factors and is not a new Lean result. Earlier releases remain unchanged."

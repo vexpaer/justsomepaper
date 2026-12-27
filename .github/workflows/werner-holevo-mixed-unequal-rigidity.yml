@@ -1,0 +1,61 @@
+name: Exact unequal Werner-Holevo optimizer rigidity
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/werner-holevo-three-copy-all-dimensions/mixed-unequal-optimizer-rigidity/**'
+      - '.github/workflows/werner-holevo-mixed-unequal-rigidity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: 1
+  OMP_NUM_THREADS: 1
+concurrency:
+  group: werner-holevo-mixed-unequal-rigidity-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: true
+      matrix:
+        d: [3, 4]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check all strict margins and benchmark identities
+        run: |
+          set -euo pipefail
+          python3 -m pip install 'numpy==2.3.5' 'python-flint==0.9.0'
+          cd papers/werner-holevo-three-copy-all-dimensions/mixed-unequal-optimizer-rigidity
+          python3 verify_rigidity.py "${{ matrix.d }}" "${{ matrix.shard }}"
+  release:
+    if: github.ref == 'refs/heads/main'
+    needs: verify
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Package proof, audit and value certificates
+        run: |
+          set -euo pipefail
+          python3 -m pip install 'pypdf==5.4.0'
+          cd papers/werner-holevo-three-copy-all-dimensions/mixed-unequal-optimizer-rigidity
+          python3 package_release.py
+      - name: Publish exact source and paper
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd papers/werner-holevo-three-copy-all-dimensions/mixed-rigidity-release
+          tag=werner-holevo-three-copy-all-dimensions-v1.26.0
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 0; fi
+          gh release create "$tag" unequal-optimizer-rigidity.pdf "$tag-source.zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Werner-Holevo tensor norms v1.26.0: sharp unequal optimizer rigidity" --notes "Full maximizing tester classification for the qutrit and ququart fourth-site slices, including exact dimension-two singlet equality conditions. Analytic rectangular-Bell obstruction plus strict rational certificate audit. No new Lean or general mixed-copy claim."

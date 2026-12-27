@@ -1,0 +1,91 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Mc}{\mathcal{M}}
+\newcommand{\Nc}{\mathcal{N}}
+\title{Uniform Polynomial Repair for Domino-Free Weighted Dijoin Packing}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 26, 2026}
+\hypersetup{pdfauthor={Ximing Wang}}
+\begin{document}
+
+\renewcommand{\labelitemi}{$\bullet$}
+\maketitle
+\begin{abstract}
+For direct bipartite cluster-deletion digraphs with domino-free deletion graph $H$ of maximum degree at most $d$, the previously established threshold $p,q\ge3d+3$ guarantees weighted dijoin packing. We improve the repair complexity at this same threshold from a bound exponential in variable $d$ to at most $\tau |\Mc(H)|\le\tau |E(H)|$ canonical Kempe swaps, where $\tau$ is the minimum weighted dicut and $\Mc(H)$ is the set of maximal bicliques of $H$. A harmonic charging argument bounds the biclique count, and pairwise intersections give deterministic polynomial enumeration. The running time is polynomial in the explicitly expanded arc multigraph, not in the bit length of arbitrary binary weights. The general Woodall conjecture remains open.
+\end{abstract}
+
+\section{Setup and previous structural inputs}
+Let $S=\bigsqcup_{i=1}^{p}S_i$, $T=\bigsqcup_{j=1}^{q}T_j$ with nonempty clusters. The digraph has all arcs from $S_i$ to $T_j$ unless $(i,j)\in H$, with nonnegative integer arc weights. Expand each arc into $w(a)$ copies, and write $W=\sum_a w(a)$, $n=|S|+|T|$. A dijoin meets every nonempty directed cut with no entering arc. This is the weighted setting of the Woodall and Edmonds--Giles problems \cite{woodall,edmonds}; weighted equality fails generally \cite{schrijver}.
+
+Assume throughout that $H$ is induced-domino-free, $\Delta(H)\le d$ and $p,q\ge3d+3$. The structural theorem in the pinned R415 result \cite{r415} proves $\nu(D,w)=\tau(D,w)$ at this threshold (arbitrary chain height and nonempty clusters). We use its following precise ingredients, not claim a new threshold or re-prove its structural argument.
+\begin{itemize}
+\item The inclusion-minimal nontrivial dicuts are indexed by nonempty maximal bicliques $(A,B)\in\Mc(H)$ via arcs from $S\setminus S_A$ to $T\setminus T_B$, with all other inclusion-minimal dicuts trivial singletons. The bicliques satisfy $1\le |A|,|B|\le d$. For any deletion edge $(i,j)$, the maximal bicliques containing it form a chain of increasing $A$ and decreasing $B$.
+\item A K\"onig-type initialization colors the expanded arcs with $\tau$ colors, each present on every trivial dicut. A bad pair $(C_0,R)$ consists of a nontrivial cut with missing color $R$. If $\tau>1$, some other color $B$ has at least two cut arcs, since the cut contains at least $\tau$ copies. Canonical alternating-path swaps along any such arc preserve trivial cuts and repair $(C_0,R)$.
+\item R415's No-Red-Blocker lemma says no newly bad pair of color $R$ appears. Canonical swaps for distinct $B$ arcs in $C_0$ are edge-disjoint; thus no new $B$-blocker can equal $C_0$, and their blocker sets are disjoint.
+\item R415's Linear-Threshold Triple Intersection theorem and Same-Side Blocker Impossibility lemma give the following dichotomy. Either some $B$ arc has no new $B$-blockers, or for any distinct $B$ arcs $e_1,e_2$ and blockers $C_i\in\Nc_B(e_i)$, the cuts $C_0,C_1,C_2$ lie in one common chain, and $C_1,C_2$ cannot both lie strictly above or both strictly below $C_0$.
+\end{itemize}
+The hypothesis and these structural inputs are exactly those of \cite{r415}, including its careful induced-domino characterization. No assertion here extends them to unrestricted $H$.
+
+\section{Descending-level repair}
+\begin{theorem}
+At the stated threshold, a level-by-level repair computes $\tau$ weighted disjoint dijoins in at most
+\[
+ \tau |\Mc(H)|\le\tau |E(H)|\le\tau d\min(p,q)
+\]
+canonical swaps. In particular its expanded-input running time is polynomial uniformly in variable $d$.
+\end{theorem}
+\begin{proof}[Repair argument]
+For $\tau=0$ output the empty family; for $\tau=1$ no missing color is possible on a cut. Otherwise process levels $k=d,d-1,\ldots,1$, always repairing a missing color on a biclique with $|A_0|=k$ until the current level is clean.
+
+Choose a bad pair $(C_0,R)$ and color $B$ occurring twice or more on its cut. If a canonical swap has no new $B$-blockers, use it. Otherwise all their blocker sets are nonempty. Pick two distinct eligible arcs $e_1,e_2$. If all blockers of $e_1$ have left shore size less than $k$, use $e_1$. Otherwise take $C_1$ with $|A_1|\ge k$. For every blocker $C_2$ of $e_2$, the structural dichotomy puts $C_0,C_1,C_2$ in a chain. Since $C_1\ne C_0$, necessarily $C_1>C_0$. The impossibility of two blockers on the same side proves $C_2<C_0$, hence $|A_2|<k$. Use $e_2$.
+
+Neither this swap nor any other selected in the same phase creates new bad pairs at level $k$ or higher: $R$ has no blockers, $B$ has only strictly lower ones, and all other colors are unchanged. At least the selected bad pair disappears. Thus phase $k$ needs at most $\tau|\{C:|A_C|=k\}|$ swaps, regardless of how many lower-level blockers a repair creates. Higher levels remain clean. Summing over all phases gives $\tau|\Mc(H)|$ swaps. On termination all colors meet every inclusion-minimal dicut, hence every dicut. The coloring is exactly a weighted packing of disjoint arc copies.
+\end{proof}
+The argument turns the explicit exponential scalar bound of \cite{r415} into a polynomial swap bound by selecting a descending order, not by bounding the weighted exponential potential more tightly.
+
+\section{Harmonic biclique count}
+\begin{lemma}
+For domino-free $H$, $|\Mc(H)|\le|E(H)|$.
+\end{lemma}
+\begin{proof}
+For any edge $(i,j)$, let $(A_r,B_r)$, $1\le r\le m$, be the chain of maximal bicliques containing it, in increasing left-shore order. Strict increase and decrease imply $|A_r|\ge r$ and $|B_r|\ge m+1-r$. Assign charge $1/(|A||B|)$ to every edge of maximal biclique $(A,B)$, so its total charge is one. The total charge on $(i,j)$ is bounded by
+\[
+ \sum_{r=1}^m\frac1{r(m+1-r)}
+ =\frac{2H_m}{m+1}\le1,
+ \qquad H_m=\sum_{r=1}^m\frac1r\le1+\frac{m-1}{2}.
+\]
+Sum the charges over edges. The degree bound also gives $|E(H)|\le d\min(p,q)$.
+\end{proof}
+This is a short independent counting proof, not an assertion that all biclique-count results in the domino-free literature are new; related algorithmic work includes \cite{amilhastre}.
+
+\section{Enumeration and running time}
+\begin{lemma}
+Every maximal biclique $(A,B)$ is obtained as $B=N(i)\cap N(i')$, $A=\bigcap_{j'\in B}N(j')$, for some pair $i,i'$ sharing a neighbor (possibly $i=i'$).
+\end{lemma}
+\begin{proof}
+Fix $i\in A$ and $j\in B$. For each $i'\in A$, the nonempty intersection $B_{i'}=N(i)\cap N(i')$ is Galois-closed: it is an intersection of neighborhoods, so taking all common left neighbors and then their common right neighbors returns $B_{i'}$. Thus its closure biclique contains $(i,j)$. By the chain theorem these right shores are nested; their intersection equals the smallest. But $\bigcap_{i'\in A}B_{i'}=B$, proving the claim.
+\end{proof}
+
+Let $h=|E(H)|$. Isolated vertices cannot appear in a nonempty maximal biclique. After building adjacency lists, use sorted, compressed active-vertex IDs. Enumerate at most $dh$ candidates by choosing $(i,j)\in E(H)$ and $i'\in N(j)$; each intersection needs $O(d)$ operations. A naive implementation that closes every occurrence incurs up to $O(d^3h)$ intersection work, not $O(d^2h)$.
+
+For a deterministic $O(d^2h)$ word-operation enumeration after adjacency preprocessing, instead store each candidate $B$ as a sorted right-ID vector padded to length $d$ with a reserved zero. Radix sort these vectors using $d$ stable counting-sort passes; the nonzero alphabet has at most $h$ active IDs, so all passes require $O(d(dh+h))=O(d^2h)$ time. Deduplicate adjacent equal vectors in $O(d^2h)$ time. Each distinct $B$ corresponds to exactly one maximal biclique, because every nonempty intersection of left neighborhoods is closed. The charge lemma bounds their number by $h$. Compute the corresponding left common neighborhood in $O(d^2)$ operations per distinct candidate. This gives total $O(d^2h)$ enumeration, plus preprocessing to read the graph and sort adjacency lists. In the degenerate case $h=0$ there are no bicliques.
+
+Compute $\tau$ by evaluating singleton and enumerated nontrivial cuts (inclusion-minimal cuts suffice, since weights are nonnegative). Initialization by splitting the vertices of the explicitly expanded bipartite multigraph and applying a constructive bipartite edge coloring is polynomial in $n+W$. Implement each repair by scanning the current coloring, constructing candidate alternating paths, and testing the missing colors on enumerated cuts. Even a full rescan of all $W$ copies for each of at most $W$ candidate paths and each of $|\Mc(H)|$ cuts gives a polynomial overhead per repair; the phase counts and $\tau\le W$ yield the stated polynomial bound. No strongly polynomial or binary-weight polynomial-time claim is made: the arc-copy representation can be exponential in the bit length of the original weights.
+
+\section{Verification and scope}
+Independent exhaustive enumeration of all $65,536$ labelled $4\times4$ deletion graphs checked the induced-domino test against the chain characterization. Among $48,160$ domino-free graphs, $189,933$ maximal bicliques matched pairwise-closure enumeration exactly; all $353,120$ edge charges passed, with exact maximum charge one. The original R417 replay also passed all five suites: 1,000 graph instances, 80 verified dijoins in 32 ordinary instances (zero repair required), 20 forced repairs and eight actual cascade swaps correcting 24 downward blockers, and 1,000 harmonic checks. These are finite controls supplementing, not replacing, the proof.
+
+This paper establishes an algorithmic improvement at the existing domino-free threshold; unrestricted degree and the general Woodall conjecture are not solved. Lean status: unformalized. Gemini1 R417 supplied the top-down repair and harmonic argument; independent review corrected the enumeration and complexity model and supplied exhaustive checks. AI assistance was used.
+
+\begin{thebibliography}{9}
+\bibitem{woodall} D. R. Woodall, Menger and K\"onig systems, Lecture Notes in Math. 642 (1978), 620--635.
+\bibitem{edmonds} J. Edmonds and R. Giles, A min-max relation for submodular functions on graphs, Ann. Discrete Math. 1 (1977), 185--204.
+\bibitem{schrijver} A. Schrijver, A counterexample to a conjecture of Edmonds and Giles, Discrete Math. 32 (1980), 213--214.
+\bibitem{amilhastre} J. Amilhastre, M.-C. Vilarem and P. Janssen, Complexity of minimum biclique cover and minimum biclique decomposition for bipartite domino-free graphs, Discrete Appl. Math. 86 (1998), 125--144.
+\bibitem{r415} X. Wang, Universal Linear-Threshold Weighted Dijoin Packing for All Induced-Domino-Free Bipartite Cluster Blocks in Woodall's Conjecture, December 2026. \url{https://github.com/vexpaer/justsomepaper/commit/089eb96e9ec3392e1142eaa62d435a087d814d7c}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,401 @@
+\documentclass[11pt]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={Ximing Wang},pdftitle={The exact three-factor Werner--Holevo norm in unequal dimensions}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\hs}{h_{\mathrm{sep}}}
+\newcommand{\ones}{\mathbf{1}}
+\title{The exact three-factor Werner--Holevo norm\\in unequal dimensions}
+\author{Ximing Wang\\[-2pt]\small with AI assistance}
+\date{9 December 2026}
+\raggedbottom
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $a\ge b\ge c\ge2$. We determine the maximum output
+operator norm of the product of the three antisymmetric
+Werner--Holevo channels in dimensions $a,b,c$: it is
+$2/[b(a-1)(c-1)]$. Equivalently, the separable support of the
+product of the three antisymmetric projectors is $(b-1)/(4b)$.
+A maximally entangled pair between the two largest local systems,
+and orthogonal tests on the third, attain the bound. The upper
+bound is dimension-uniform: reduce to an infinite-largest-dimension
+limit, then apply a rational Bernstein certificate in
+$2/(b-1)$. The certificate is replayable using only integer and
+rational arithmetic. We also give an exact piecewise formula for
+the PPT relaxation, strictly larger except when all three factors
+are qubits. This is a three-factor result, not an all-copy formula.
+\end{abstract}
+
+\section{Statement and reduction}
+For a positive operator $M$ on $H_A\otimes H_B$ write
+\[
+\hs(M)=\max_{\|u\|=\|v\|=1}\langle u\otimes v,M(u\otimes v)\rangle.
+\]
+The three local dimensions refer to the factors inside each of the
+bundles $A$ and $B$; the maximization does not impose any
+factorization inside either bundle. Write $F_d$ for the two-copy
+flip on $\mathbb C^d$ and $P_d=(I-F_d)/2$.
+\begin{theorem}
+For all integers $a\ge b\ge c\ge2$,
+\begin{equation}\label{eq:main}
+\hs(P_a\otimes P_b\otimes P_c)=\frac{b-1}{4b}.
+\end{equation}
+For $\Phi_d(X)=(\Tr(X)I-X^{\mathsf T})/(d-1)$ this gives
+\[
+\max_{\rho\text{ a state}}
+\big\|(\Phi_a\otimes\Phi_b\otimes\Phi_c)(\rho)\big\|_\infty
+=\frac{2}{b(a-1)(c-1)}.
+\]
+\end{theorem}
+The unnormalized Choi matrix of $\Phi_d$ is $(I-F_d)/(d-1)$.
+Testing the output on a unit vector and the input on a pure state
+gives the corresponding product expectation in the Choi
+matrix, with conjugation on the input vector. This proves the
+equivalence. On the two largest sites use the same rank-$b$
+maximally entangled vector in both bundles. The single flips
+have expectation $1/b$, and their product has expectation one,
+so the first two projectors yield $(b-1)/(2b)$. Orthogonal local
+vectors on the remaining site yield $1/2$.
+
+If a site has dimension two, contract it against its singlet.
+For bundle vectors with slices $u_0,u_1$ and $v_0,v_1$, its
+contraction against a remaining positive operator $M$ is bounded by
+\[
+\tfrac12\|M^{1/2}(u_0\otimes v_1-u_1\otimes v_0)\|^2
+\le\tfrac12\hs(M)(\|u_0\|\|v_1\|+\|u_1\|\|v_0\|)^2
+\le\tfrac12\hs(M).
+\]
+Thus $b=2$ costs two factors $1/2$ and then the one-site
+bound $1/2$, giving $1/8$ as required.
+
+For $b\ge3$, compression to local subspaces commutes with the
+flips in the sense that $(J\otimes J)^*P_d(J\otimes J)$ is
+the smaller antisymmetric projector for every isometry $J$.
+The overlap is therefore nondecreasing in each dimension.
+Replacing $c$ by $b$ leaves the target unchanged, and it suffices to
+bound the limit for dimensions $(a,b,b)$ as $a\to\infty$.
+In particular the proof must retain the bounds at fixed $b$ and
+cannot substitute a common three-site large-dimension limit.
+
+\section{A compact family of limiting coefficients}
+We use three replicas, labelled $0,1,2$, of each site. Let $V_p$
+be the permutation action $|(x_r)_r\rangle\mapsto
+|(x_{p^{-1}(r)})_r\rangle$ for $p\in S_3$. Put $A=(01)$,
+$B=(12)$, and $C=(012)$. Products of permutations act from
+right to left. Let $V_{\boldsymbol p}=\bigotimes_i V_{p_i}$,
+$G=\frac16\sum_s V_{(s,s,s)}$ and
+$Q=(I+V_{(B,B,B)})/2$.
+
+The three-projector product is supported in the globally
+antisymmetric two-bundle subspace. Replacing $v$ by its normalized
+component orthogonal to $u$ cannot decrease a nonzero objective.
+For such $u,v$, Haar-average $|u,v,v\rangle\langle u,v,v|$
+under $U(2)$ on their logical plane. The objective on replicas
+$0,1$ is unchanged: the exterior product of any two
+orthonormal logical vectors changes by just a phase. Denote
+the resulting state by $\rho_0$. Within the logical plane,
+all operators below act on its threefold tensor product. The weight
+of the initial vector on the symmetric subspace is $1/3$, since
+its symmetrization is one third of the sum of three mutually
+orthogonal vectors; the weight on the other part of the
+Bob-symmetric subspace is $2/3$. Those two subspaces are irreducible
+$U(2)$ spaces of dimensions four and two. Thus
+\[
+\rho_0=G/12+(Q-G)/3
+\quad\text{on the logical threefold space,}
+\]
+and it is zero on the orthogonal complement. This identity implies
+$[G,\rho_0]=0$. Its trace against $V_{(A,A,A)}$ is zero
+already on every original orthogonal product in the average.
+
+Twirl $\rho_0$ by independent physical local unitaries acting
+identically on the three replicas; also average over exchange
+of the two smaller sites and entrywise conjugation in the
+standard physical basis. Write the resulting operator as
+$\rho$. All these operations preserve the objective, trace,
+commutation with $G$ and the zero flip moment. Also
+$Q\rho=\rho Q=\rho$. By Schur--Weyl duality $\rho$ lies
+in the span of the $V_{\boldsymbol p}$. They are linearly independent:
+at each dimension $d\ge3$ the orbit of a tensor with three
+distinct entries carries the regular representation of $S_3$.
+The coefficients in this basis are real by entrywise conjugation,
+and invariant under simultaneous inversion by self-adjointness.
+They are also invariant under the exchange of the two smaller
+sites and under left and right multiplication by $(B,B,B)$.
+Let $\mathcal O$ denote the resulting 28 coefficient orbits,
+indexed by their lexicographically least representatives.
+
+Scale the coefficients by $(ab^2)^3$ and call the normalized
+vector $\xi$. To justify passage to the limit, for each local $d$
+let $L_d$ have entries $d^{\#\mathrm{cyc}(p^{-1}q)-3}$.
+Each is a positive definite Gram matrix and $L_a\to I$.
+The normalized coefficient vector on all 216 labels is
+$(L_a^{-1}\otimes L_b^{-1}\otimes L_b^{-1})$ applied to
+the vector of unitary moments $\Tr(V_{\boldsymbol p}^*\rho)$.
+Since every moment has modulus at most one, $\xi$ is
+bounded at fixed $b$ and a subsequence of maximizing tests
+has a convergent coefficient vector $\xi_\infty$. All
+normalized equality and positivity constraints used below
+are continuous along this limit.
+
+Put $y=2/(b-1)$ and $t=y+2$. Define $T_0(p)=\ones_{p=1}$
+for the first site and $T_i(p)=t^{\#\mathrm{cyc}(p)}
+y^{3-\#\mathrm{cyc}(p)}$ on sites $i=1,2$. These are the
+limiting normalized one-site permutation traces multiplied by
+$t^3$ at each of sites 1 and 2. Write
+$D_i(p)=T_i(p)-T_i(Ap)$ and
+\[
+ H_O(y)=\sum_{\boldsymbol p\in O}
+ \left[4\prod_i T_i(p_i)-t\prod_i D_i(p_i)\right].
+\]
+If $h$ denotes the limiting separable overlap, then
+\begin{equation}\label{eq:obj}
+\sum_O \xi_{\infty,O} H_O(y)=8t^7\left(\frac{b-1}{4b}-h\right).
+\end{equation}
+Indeed the first product has normalized expectation $t^6$ and
+the second product without its leading $t$ has expectation
+$8t^6 h$. We used $(b-1)/(4b)=1/(2t)$. The orthogonality
+equality has orbit entries
+$\sum_{\boldsymbol p\in O}\prod_i T_i(Ap_i)$.
+The commutator equality is obtained by comparing coefficient vectors
+after summing all simultaneous left and all simultaneous right
+multiplications by $s\in S_3$.
+
+\section{Positivity probes}
+\paragraph{Untransposed and partially transposed compressions.}
+The states $\rho,\rho^{\Gamma_0},\rho^{\Gamma_1}$ are
+positive semidefinite, since the unaveraged state was a product
+of pure states of the three replica bundles. Each ensemble
+operation, including physical twirling and conjugation,
+preserves this positivity. Here $\Gamma_r$ transposes
+the whole replica-bundle $r$ in the physical basis.
+At each site choose one of three local column spaces.
+For the untransposed operator, use trivial and sign unit
+columns in the regular representation, or the zero-sum plane in
+the three-dimensional permutation action, with column matrix
+$E=((2,0),(-1,1),(-1,-1))$ (rows shown).
+The local matrices are $1$, $\operatorname{sgn}(p)$,
+and $E^{\mathsf T}\Pi_p E$, respectively.
+
+For $\Gamma_0$, at local dimension $d$, the scalar columns
+are $|0\rangle(|1,2\rangle\pm|2,1\rangle)/\sqrt2$.
+They annihilate operators from permutations moving 0, which
+contract 0 with 1 or 2. For the two-column test, fix $w$ a
+unit basis vector and let
+$i_1=d^{-1/2}\sum_j|j,j,w\rangle$ and
+$i_2=d^{-1/2}\sum_j|j,w,j\rangle$. Use
+$(i_1\pm i_2)/(\sqrt d(1\pm1/d))$.
+With $z=2/(d-1)$, write
+$D=\operatorname{diag}(z/(1+z),z)$,
+$u=(1,1)^{\mathsf T}$ and $v=(1,-1)^{\mathsf T}$.
+In lexical order $012,021,102,120,201,210$ the compressed
+matrices are
+\[
+D,\quad \operatorname{diag}(1,-1)D,\quad
+uu^{\mathsf T},\quad uv^{\mathsf T},\quad
+vu^{\mathsf T},\quad vv^{\mathsf T}.
+\]
+For the first two entries use $\langle i_1,i_2\rangle=1/d$ and
+the exchange of $i_1,i_2$ by $B$. The next four
+uncompressed terms are respectively
+$d|i_1\rangle\langle i_1|$,
+$d|i_1\rangle\langle i_2|$,
+$d|i_2\rangle\langle i_1|$,
+$d|i_2\rangle\langle i_2|$, by transposing the matrix
+units on slot 0. The compression for $\Gamma_1$ is obtained
+by conjugating the permutation label by $A$ before using this
+table. Multiply all local matrices, including the scalar and
+untransposed ones, by $1+z$; this clears the denominator and
+preserves each inequality. At the first site take $z=0$ in
+the resulting polynomials. Summing over each orbit and taking
+the real symmetric part yields the matrices in the verifier.
+
+\paragraph{A positive partially transposed complementary lift.}
+In addition to ordinary partial transpose, the operator
+$(9\rho G-\rho)^{\Gamma_0}$ is positive semidefinite. For
+$\rho_0$ on the logical tensor space, $9\rho_0G-\rho_0=G-Q/3$.
+On the Bob spin-one sector the full symmetric projector is
+$G=\frac23(I+\boldsymbol S_0\cdot\boldsymbol S_{12})$,
+since the dot product has eigenvalues $1/2,-1$ in the
+spin-$3/2$ and spin-$1/2$ summands. On the Bob singlet sector
+both $G$ and $Q$ vanish. Spin flip on logical replica 0
+(unitarily conjugated partial transpose on that replica) changes
+the sign of its three spin operators and leaves $Q$ fixed.
+Consequently it sends $G-Q/3$ to $Q-G$, which is a projection.
+Embedding the logical plane is compatible with partial
+transpose, using the conjugate embedding on replica 0.
+The same conclusion holds after physical twirling, site
+exchange and entrywise conjugation, which commute with $G$
+and preserve positivity after partial transpose. The verifier
+uses $2(9\rho G-\rho)$; its coefficient routing is three times
+the sum over simultaneous left multiplications minus
+twice the original coefficients. The equality $G\rho=\rho G$
+justifies using left multiplication.
+
+\paragraph{Conditioned spectral inequalities.}
+The positive lift $3\rho G$ is a mixture of identical-copy pure
+products across replicas: before physical twirling it is $G/4$
+on the logical space, the Haar mean of $|w\rangle\langle w|^{\otimes3}$
+there. The operation of taking $3\rho G$ commutes with the
+physical twirl and other averages. At site $i\in\{1,2\}$
+let $T$ be the marginal of one pure vector in this mixture.
+Optionally contract that vector on one other site against a
+unit vector before taking the marginal, and then Haar-average
+over the conditioning vector. In either case $T$ is positive
+semidefinite, with no normalization required. For its
+eigenvalues $\lambda_r$, writing $s_j=\Tr(T^j)$,
+\[
+(b+1)s_1s_2-s_1^3-bs_3
+=\sum_{r<s}(\lambda_r-\lambda_s)^2(s_1-\lambda_r-\lambda_s)
+\ge0.
+\]
+The three traces on three replicas use labels $B$, identity,
+and $C$ on site $i$, and identity on unconditioned other sites.
+Haar-conditioning inserts $\sum_{s\in S_3}V_s$ at the
+conditioned site, up to a strictly positive dimension-dependent
+scalar, by the symmetric third-moment formula.
+Multiply the inequality by $y$, so the coefficients become
+$t+y,-y,-t$. Right-multiplying each label by a simultaneous
+global permutation inserts $G$ up to a positive scalar.
+The local trace normalizations are common positive factors,
+as in \eqref{eq:obj}. This yields all used scalar probes.
+
+\section{Exact finite certificate}
+The data file \verb|mixed-three-certificate.json| specifies an
+identity of orbit vectors. The constant multiple $H(y)/5$ is a
+sum of 164 positive-weight terms, and terms lying in the
+equality rowspace. A positivity term is the quadratic form of
+one of the probes on an explicitly supplied polynomial column,
+divided by its positive scalar polynomial, multiplied by a
+positive rational number and a degree-four Bernstein basis
+polynomial $\binom4k y^k(1-y)^{4-k}$. All are nonnegative
+on $[0,1]$ after pairing with $\xi_\infty$.
+The divisors divide $(1+y)^2(y+2)^2$, which is positive
+throughout that interval. The 5 commutator rows are checked
+by exact row reduction against the label-space commutator, and
+the remaining row is polynomially proportional to the zero
+global flip moment (the latter row contains a positive component
+throughout the interval). Neither positivity nor equality
+checks assume any optimality property of the lower-bound state.
+
+Run \verb|python3 verify_mixed_three.py| with normal assertion
+checking and the data file alongside it. It constructs the
+permutation and positivity probes from scratch. After
+clearing the common denominator, every component of the
+claimed identity has degree at most 13; the program checks all
+28 components at 14 distinct rational arguments. This is
+polynomial identity verification, not extrapolation from
+finitely many local dimensions. No optimizer, floating-point
+tolerances or external packages enter the verifier.
+Equation \eqref{eq:obj} then gives the upper bound, including
+$b=3$ at $y=1$. The singlet argument already treated $b=2$.
+
+
+\section{Exact PPT comparison}
+The PPT support is obtained by replacing separable states by
+positive trace-one states with positive partial transpose across
+the two bundles. The local simultaneous two-copy twirl preserves
+this cone and the objective, so each feasible test can be
+expressed as a probability vector $x_s$ over the eight tensor
+products of the normalized symmetric and antisymmetric
+projectors. Index columns by $s\in\{+1,-1\}^3$ in lexical
+order with $+1$ first. The objective is $x_7$ (zero-based).
+After partial transpose, a normalized one-site Werner projector
+has trace $s_i/d_i$ in the one-dimensional maximally entangled
+sector and trace $1-s_i/d_i$ in its orthogonal complement.
+Consequently the eight inequalities are $Mx\ge0$, with
+rows $e\in\{0,1\}^3$ sorted lexicographically,
+\[
+ M_{e,s}=\prod_{e_i=1} s_i\prod_{e_i=0}(d_i-s_i).
+\]
+The omitted $abc$ factor is positive. Because the blocks are
+scalar on orthogonal sectors this condition is both necessary
+and sufficient.
+
+\begin{theorem}
+Put $D_1=a(bc+b+c+2)-bc$ and
+\[
+ D_0=(a-1)b^2c^2-a(b^2+c^2+b+c)+(a+1)bc+bc(b+c).
+\]
+For $a\ge b\ge c\ge2$ the PPT support is
+\[
+\begin{cases}
+ bc(a-1)/(2D_1),& a\ge bc,\\
+ bc(a-1)(b-1)(c-1)/(2D_0),&
+        b\le a<bc \text{ and }(c\ge3\text{ or }b\ge4),\\
+ 1/8,\,3/20,\,4/23,\,18/95,\,120/599,
+   &\text{for }(2,2,2),(3,2,2),(3,3,2),(4,3,2),(5,3,2)\text{ respectively}.
+\end{cases}
+\]
+It exceeds the separable support unless $a=b=c=2$.
+\end{theorem}
+To verify this formula, use the column and row sets $(I,J)$
+below, indexed from zero.
+\[
+\begin{array}{c|c|c}
+\text{chart} & I & J\\ \hline
+a<bc\text{, general} & 0,1,2,7 & 1,2,4\\
+a\ge bc & 0,1,2,3,7 & 1,2,4,7\\
+\text{five exceptions} & 0,1,2,4,7 & 1,2,4,7
+\end{array}
+\]
+Form $E$ by appending a row of ones to $M_{J,I}$.
+Initialize $x$ to zero off $I$ and set
+$x_I=E^{-1}(0,\ldots,0,1)^{\mathsf T}$.
+Let $(u,v)=E^{-\mathsf T}(\mathbf{1}_{i=7})_{i\in I}$.
+Set $y_J=-u$, with zero entries outside $J$.
+The required inequalities are $x\ge0$, $Mx\ge0$,
+$y\ge0$, and $v\ones-M^{\mathsf T}y-\mathrm e_7\ge0$.
+Then $x$ is primal feasible and each feasible test $\widetilde x$
+satisfies $\widetilde x_7\le v-y^{\mathsf T}M\widetilde x\le v$.
+The defining linear equations give $x_7=v$.
+
+The exact algebra for all charts can be replayed with
+\verb|python3 verify_mixed_ppt.py| (SymPy, no optimizer).
+For the first chart set $a=b(1+cw)/(1+w)$, covering
+$b\le a<bc$ as $w\ge0$. Use $(b,c)=(4+p,2)$
+or $(3+p+q,3+q)$ for nonnegative $p,q$.
+For the second chart use $a=bc+w$, $(b,c)=(2+p+q,2+q)$.
+After these substitutions and clearing positive powers of
+$1+w$ where applicable, each listed inequality is a ratio
+of polynomials with nonnegative coefficients and a positive denominator constant term. The gap above $(b-1)/(4b)$
+has a strictly positive numerator constant term on each
+chart. Direct substitution checks the five exceptions. For example at $(4,3,3)$ the PPT value is $9/41$,
+whereas the separable value is $1/6$.
+
+\section*{Scope and attribution}
+The antisymmetric channel and paired lower-bound mechanism
+are due to Werner and Holevo~\cite{WH}; see also
+Montanaro~\cite{Mont}. Chitambar et al.~\cite{CGDJ}
+derive an LP for the PPT relaxation for identical dimensions and
+note that it can be generalized to unequal dimensions. We use the
+three-factor LP explicitly; the separable upper bound needs the
+stronger extension proved above. The equal-dimension
+three-factor formula is part of the previous companion
+manuscript~\cite{companion}. The new statement here is the
+matching upper bound for arbitrary unequal finite dimensions,
+including unbounded disparity. The source search did not
+find this exact formula in the papers examined; priority is
+provisional. This manuscript does not address higher mixed
+products, Schatten norms other than the operator norm, NPT
+distillability, or a Lean formalization.
+
+\begin{thebibliography}{9}
+\bibitem{WH} R. F. Werner and A. S. Holevo.
+Counterexample to an additivity conjecture for output purity of
+quantum channels. \emph{J. Math. Phys.} 43, 4353--4357 (2002).
+\href{https://arxiv.org/abs/quant-ph/0203003}{arXiv:quant-ph/0203003}.
+\bibitem{Mont} A. Montanaro. Weak multiplicativity for random
+quantum channels. \emph{Comm. Math. Phys.} 319, 535--555 (2013).
+\href{https://arxiv.org/abs/1112.5271}{arXiv:1112.5271}.
+\bibitem{CGDJ} E. Chitambar, I. George, B. Doolittle and M. Junge.
+The communication value of a quantum channel.
+\emph{IEEE Trans. Inf. Theory} 69 (2023).
+\href{https://arxiv.org/abs/2109.11144}{arXiv:2109.11144}.
+\bibitem{companion} X. Wang. Exact Werner--Holevo tensor-power
+norms and higher-power bounds. Version 1.18.0 (2026).
+\href{https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.18.0}{Source and proofs}.
+\end{thebibliography}
+\end{document}

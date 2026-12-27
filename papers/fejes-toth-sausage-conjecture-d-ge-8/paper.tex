@@ -1,0 +1,389 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\geometry{margin=1in}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\pos}{\operatorname{pos}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\spann}{\operatorname{span}}
+
+\title{A Purely Analytic Proof of L.\ Fejes T\'oth's Sausage Conjecture\\for All Dimensions $d \ge 8$}
+\author{Ximing Wang\thanks{With AI research assistance; manuscript and verification scripts archived at \url{https://github.com/vexpaer/justsomepaper}.}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In 1975, L\'aszl\'o Fejes T\'oth conjectured that for every dimension $d \ge 5$ and every finite packing of $n \ge 1$ unit balls in $\R^d$, the volume of the convex hull of the balls is minimized when their centers lie equally spaced on a straight line (a ``sausage''). Previous general results established the conjecture for $d \ge 13{,}387$ (Betke--Henk--Wills, 1994), $d \ge 42$ (Betke--Henk, 1998), and $d \ge 40$ with equality characterization (Chun--Henk, 2026), alongside a computer-certified proof for the isolated dimension $d = 24$ (Stolzenberg, Dec.\ 2026).
+
+We give a completely self-contained, purely analytic, zero-computer-aid proof of L.\ Fejes T\'oth's Sausage Conjecture, together with its exact equality characterization, for \emph{all dimensions $d \ge 8$}. Our proof introduces three new ingredients within the local Voronoi-cell framework:
+\begin{enumerate}
+\item A $2$-dimensional polar-slicing lower bound (Theorem~\ref{thm:B}) on the near-neighbor Voronoi cap ($\|x_j - x_i\| \le 2\sqrt{2}$) that avoids spherical rearrangement altogether, reduces to a unimodal $1$-dimensional angular average $\Phi_d(\Theta; d_j)$, and yields the closed-form analytic bound $\Phi_d(\Theta_{\min}(d_j); d_j) \ge (4/3)^{(d-2)/2} > 2\kappa_{d-1}/\kappa_d$ for every $d \ge 8$.
+\item A Moreau orthogonal decomposition wall-free exterior lemma (Theorem~\ref{thm:CD}) showing that inside $B^d(x_i, \sqrt{2})$, every point outside the $1$-neighborhood of the near-neighbor cone $K_1$ automatically lies strictly inside the full Voronoi cell $D_i$.
+\item A telescoping star-of-rays decomposition coupled with a Single-Ray Conic Extrusion Theorem (Theorem~\ref{thm:Eprime}) proved for all $d \ge 3$ via $2$-dimensional cylindrical slicing, a two-halfspace outer wedge bound, and strict $\mathrm{TP}_2$ (monotone likelihood ratio) first-order stochastic dominance.
+\end{enumerate}
+The threshold $d = 8$ is sharp for the single-facet near-neighbor bound $\Phi_d(\pi/6; 1) \ge 2\kappa_{d-1}/\kappa_d$, leaving only $d \in \{5, 6, 7\}$ open.
+\end{abstract}
+
+\section{Introduction}
+
+Let $B^d = \{x \in \R^d : \|x\| \le 1\}$ denote the closed Euclidean unit ball in $\R^d$, and let $\kappa_d = \vol_d(B^d) = \pi^{d/2}/\Gamma(d/2 + 1)$ be its $d$-dimensional volume, with $\kappa_0 = 1$. A finite set $C = \{x_1, \dots, x_n\} \subset \R^d$ is a \emph{unit-ball packing} if $\|x_i - x_j\| \ge 2$ for all $1 \le i < j \le n$. The convex hull of the packed balls $\bigcup_{i=1}^n (x_i + B^d)$ is the Minkowski sum $P + B^d$, where $P = \conv(C)$.
+
+When $C$ consists of $n$ points arranged along a straight line at consecutive distance $2$ (a \emph{linear sausage}), $P + B^d$ is a capsule of volume $\kappa_d + 2(n-1)\kappa_{d-1}$. While linear sausages are non-optimal for sufficiently large $n$ in dimensions $d \in \{2, 3, 4\}$ (the ``sausage catastrophe''), L.\ Fejes T\'oth \cite{FejesToth1975} formulated the celebrated \emph{Sausage Conjecture} (Croft--Falconer--Guy Problem D9 \cite{CFG1991}): for every $d \ge 5$ and every $n \ge 1$, a linear sausage minimizes $\vol_d(\conv(C) + B^d)$.
+
+Betke, Henk, and Wills \cite{BHW1994} introduced the local Voronoi-cell and parametric-density framework and proved the conjecture for $d \ge 13{,}387$. Betke and Henk \cite{BH1998} refined the local cap estimates using Rogers's simplex bounds to prove the inequality for all $d \ge 42$, which stood as the general benchmark for nearly three decades; Chun and Henk \cite{CH2026} recently improved the general threshold to $d \ge 40$ including the equality case, and Stolzenberg \cite{Palomar2026} posted a Lean-checked, computer-assisted proof specifically for $d = 24$.
+
+In this paper we prove L.\ Fejes T\'oth's Sausage Conjecture with full equality rigidity for all $d \ge 8$ by a short, elementary, entirely analytic argument requiring no computer assistance.
+
+\begin{theorem}[Main Theorem]\label{thm:main}
+Let $d \ge 8$ and $n \ge 1$. For every finite unit-ball packing $C = \{x_1, \dots, x_n\} \subset \R^d$ with $P = \conv(C)$,
+\begin{equation}\label{eq:sausage}
+\vol_d(P + B^d) \ge \kappa_d + 2(n - 1)\kappa_{d-1}.
+\end{equation}
+Equality holds if and only if $n = 1$ or the points of $C$ are collinear and equally spaced at consecutive distance $2$.
+\end{theorem}
+
+\section{Local Voronoi Reduction and the Near-Neighbor Gabriel Property}
+
+Let $C = \{x_1, \dots, x_n\} \subset \R^d$ be a unit-ball packing and $P = \conv(C)$. For each $i \in \{1, \dots, n\}$, define the Dirichlet--Voronoi cell
+\[
+D_i := \big\{y \in \R^d : \|y - x_i\| \le \|y - x_j\| \text{ for all } j \in \{1, \dots, n\}\big\}
+\]
+and the outer normal cone of $P$ at $x_i$,
+\[
+N_i := \big\{u \in \R^d : \langle u, x_j - x_i \rangle \le 0 \text{ for all } j \in \{1, \dots, n\}\big\}.
+\]
+For any measurable cone $M \subset \R^d$, let $\sigma(M) := \mathcal{H}^{d-1}(M \cap S^{d-1}) / (d\kappa_d)$ denote its normalized solid angle, so $\sigma(\R^d) = 1$ and $\sigma(H) = 1/2$ for any half-space $H$. Set $\alpha_i := \sigma(N_i)$.
+
+\begin{lemma}[Local Voronoi Reduction]\label{lem:reduction}
+For every finite set $C = \{x_1, \dots, x_n\} \subset \R^d$ (even if $P = \conv(C)$ is lower-dimensional), $\sum_{i=1}^n \alpha_i = 1$. Consequently, if
+\begin{equation}\label{eq:local}
+\vol_d\big((P + B^d) \cap D_i\big) \ge \alpha_i \kappa_d + 2(1 - \alpha_i)\kappa_{d-1} \qquad \text{for every } i \in \{1, \dots, n\},
+\end{equation}
+then \eqref{eq:sausage} holds, with equality in \eqref{eq:sausage} if and only if equality holds in \eqref{eq:local} for every $i$.
+\end{lemma}
+
+\begin{proof}
+For every direction $u \in S^{d-1}$ outside the finite union of great subspheres $\bigcup_{i \neq j} (x_i - x_j)^\perp \cap S^{d-1}$ (which has $\mathcal{H}^{d-1}$-measure $0$), the linear functional $x \mapsto \langle u, x \rangle$ attains its maximum on $C$ at a unique point $x_i$, so $u \in N_i$ uniquely. Hence $\sum_{i=1}^n \alpha_i = 1$. Since the Voronoi cells $D_i$ cover $\R^d$ with pairwise intersections of Lebesgue measure $0$, summing \eqref{eq:local} over $i = 1, \dots, n$ yields
+\[
+\vol_d(P + B^d) = \sum_{i=1}^n \vol_d\big((P + B^d) \cap D_i\big) \ge \Big(\sum_{i=1}^n \alpha_i\Big)\kappa_d + 2\Big(n - \sum_{i=1}^n \alpha_i\Big)\kappa_{d-1} = \kappa_d + 2(n - 1)\kappa_{d-1}. \qedhere
+\]
+\end{proof}
+
+Fix an arbitrary index $i$ and translate $C$ so that $x_i = 0$. Partition $C \setminus \{0\}$ into near and far neighbors:
+\[
+C_{\mathrm{near}} := \big\{x \in C \setminus \{0\} : \|x\| \le 2\sqrt{2}\big\}, \qquad C_{\mathrm{far}} := \big\{x \in C \setminus \{0\} : \|x\| > 2\sqrt{2}\big\}.
+\]
+Define the near-neighbor Voronoi polyhedron
+\[
+D_0^{\mathrm{near}} := \Big\{y \in \R^d : \langle y, x_j \rangle \le \tfrac{1}{2}\|x_j\|^2 \text{ for all } x_j \in C_{\mathrm{near}}\Big\},
+\]
+the closed convex cones $K_1 := \pos(C_{\mathrm{near}})$ and $K_2 := \pos(C \setminus \{0\})$ (with $\pos(\emptyset) = \{0\}$), and their polar cones $N_1 := K_1^\circ$ and $N_2 := K_2^\circ = N_i$, with normalized solid angles $\alpha_1 := \sigma(N_1)$ and $\alpha_2 := \sigma(N_2) = \alpha_i$. Clearly $K_1 \subseteq K_2$, $N_2 \subseteq N_1$, and $0 \le \alpha_2 \le \alpha_1 \le 1$.
+
+For each $x_j \in C_{\mathrm{near}}$, set $d_j := \frac{1}{2}\|x_j\| \in [1, \sqrt{2}]$, $u_j := x_j / \|x_j\| \in S^{d-1}$, $p_j := \frac{1}{2}x_j = d_j u_j$, $H_j := \{y \in \R^d : \langle y, u_j \rangle = d_j\}$, and $F_j := D_0^{\mathrm{near}} \cap H_j$.
+
+\begin{lemma}[Near-Neighbor Localization and Gabriel Property]\label{lem:gabriel}
+The following hold for every unit-ball packing $C$ with $0 \in C$:
+\begin{enumerate}
+\item[(a)] $D_0 \cap B^d(0, \sqrt{2}) = D_0^{\mathrm{near}} \cap B^d(0, \sqrt{2})$.
+\item[(b)] For every $x_j \in C_{\mathrm{near}}$, the midpoint $p_j = \frac{1}{2}x_j$ belongs to $F_j$. Moreover, if $d_j < \sqrt{2}$, then $p_j$ lies strictly in the relative interior of $F_j$ within $H_j$.
+\item[(c)] For every $x_j \in C_{\mathrm{near}}$ and every $y \in \partial_{H_j} F_j$ (the relative boundary of $F_j$ inside $H_j$),
+\begin{equation}\label{eq:circumradius}
+\|y\| \ge \frac{2}{\sqrt{4 - d_j^2}}, \qquad \text{and hence} \qquad \angle(y, u_j) \ge \Theta_{\min}(d_j) := \arccos\!\left(d_j\sqrt{1 - \frac{d_j^2}{4}}\right).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $y \in B^d(0, \sqrt{2})$ and $x_k \in C_{\mathrm{far}}$, then $\|x_k\| > 2\sqrt{2}$, so $\langle y, x_k \rangle \le \|y\|\|x_k\| \le \sqrt{2}\|x_k\| < \frac{1}{2}\|x_k\|^2$. Hence the bisector constraints of $C_{\mathrm{far}}$ are automatically satisfied on $B^d(0, \sqrt{2})$.
+
+(b) For any $x_k \in C \setminus \{0, x_j\}$, $\|x_k\| \ge 2$ and $\|x_j - x_k\| \ge 2$. By the parallelogram law,
+\[
+\|p_j - x_k\|^2 = \tfrac{1}{2}\|x_k\|^2 + \tfrac{1}{2}\|x_j - x_k\|^2 - \tfrac{1}{4}\|x_j\|^2 \ge 2 + 2 - d_j^2 = 4 - d_j^2 \ge 2 \ge d_j^2 = \|p_j\|^2,
+\]
+with strict inequality whenever $d_j < \sqrt{2}$. Thus $p_j \in D_0 \cap H_j \subseteq F_j$, and $p_j$ is strictly in the relative interior of $F_j$ when $d_j < \sqrt{2}$.
+
+(c) If $y \in \partial_{H_j} F_j$, then $y$ lies on $H_j \cap H_k$ for some $x_k \in C_{\mathrm{near}} \setminus \{x_j\}$, so $\|y\| = \|y - x_j\| = \|y - x_k\|$. Thus $0, x_j, x_k$ lie on the sphere of radius $\|y\|$ centered at $y$, so $\|y\|$ is at least the circumradius $R$ of the triangle $\triangle(0, x_j, x_k)$ with side lengths $a = 2d_j \in [2, 2\sqrt{2}]$, $b = \|x_k\| \ge 2$, and $c = \|x_j - x_k\| \ge 2$. Let $\alpha$ be the angle opposite $a$. By the law of cosines and AM--GM,
+\[
+\cos\alpha = \frac{b^2 + c^2 - a^2}{2bc} = \frac{1}{2}\!\left(\frac{b}{c} + \frac{c}{b}\right) - \frac{2d_j^2}{bc} \ge 1 - \frac{d_j^2}{2} \ge 0.
+\]
+Therefore $\sin^2\alpha = 1 - \cos^2\alpha \le 1 - (1 - d_j^2/2)^2 = d_j^2(1 - d_j^2/4)$, and hence
+\[
+\|y\|^2 \ge R^2 = \frac{a^2}{4\sin^2\alpha} = \frac{d_j^2}{\sin^2\alpha} \ge \frac{1}{1 - d_j^2/4} = \frac{4}{4 - d_j^2}.
+\]
+Since $y \in H_j$, $\cos\angle(y, u_j) = d_j/\|y\| \le d_j\sqrt{1 - d_j^2/4} = \cos\Theta_{\min}(d_j)$, proving \eqref{eq:circumradius}.
+\end{proof}
+
+\section{Near-Neighbor Voronoi Cap Bound (Theorem B)}
+
+For each $x_j \in C_{\mathrm{near}}$, let $C_j := \pos(F_j) = \{t y : t \ge 0,\ y \in F_j\}$. Notice that $\R^d \setminus N_1 = \bigcup_{x_j \in C_{\mathrm{near}}} C_j$ up to measure zero: indeed, for every $u \in S^{d-1} \setminus N_1$, $\max_{x_j \in C_{\mathrm{near}}} \langle u, x_j \rangle > 0$, so the ray $\R_{\ge 0} u$ starts in the interior of $D_0^{\mathrm{near}}$ and exits $\partial D_0^{\mathrm{near}}$ at a unique finite radius on some facet $F_j$. Moreover, the cones $C_j$ have pairwise intersections of measure zero (contained in $H_j \cap H_k$), so $\sum_{x_j \in C_{\mathrm{near}}} \sigma(C_j) = 1 - \alpha_1$.
+
+Define the near-neighbor cap region
+\[
+A_1 := (N_1 \cap B^d) \;\cup\; \bigcup_{x_j \in C_{\mathrm{near}}} A_{1, j}, \qquad A_{1, j} := C_j \cap ([0, x_j] + B^d) \cap D_0^{\mathrm{near}} \cap B^d(0, \sqrt{2}).
+\]
+Since $[0, x_j] \subseteq P$ and $[0, x_j] \subseteq K_1$, we have $A_1 \subseteq (P + B^d) \cap (K_1 + B^d) \cap D_0^{\mathrm{near}} \cap B^d(0, \sqrt{2}) = (P + B^d) \cap (K_1 + B^d) \cap D_0 \cap B^d(0, \sqrt{2})$ by Lemma~\ref{lem:gabriel}(a).
+
+\begin{theorem}[Near-Neighbor Cap Bound]\label{thm:B}
+For every $d \ge 8$,
+\begin{equation}\label{eq:thmB}
+\vol_d(A_1) \ge \alpha_1 \kappa_d + 2(1 - \alpha_1)\kappa_{d-1}.
+\end{equation}
+Equality holds if and only if for every $x_j \in C_{\mathrm{near}}$ with $\mathcal{H}^{d-1}(F_j) > 0$, we have $d_j = 1$ and $F_j = H_j$.
+\end{theorem}
+
+\begin{proof}
+Since $N_1 \cap B^d$ and the sets $A_{1, j}$ are pairwise disjoint up to measure zero and $\vol_d(N_1 \cap B^d) = \alpha_1 \kappa_d$, it suffices to show that for every $x_j \in C_{\mathrm{near}}$ with $\sigma(C_j) > 0$,
+\begin{equation}\label{eq:facet_goal}
+\vol_d(A_{1, j}) \ge 2\kappa_{d-1}\,\sigma(C_j),
+\end{equation}
+with strict inequality unless $d_j = 1$ and $F_j = H_j$.
+
+Fix $x_j \in C_{\mathrm{near}}$ with $\sigma(C_j) > 0$. For any $\omega \in C_j \cap S^{d-1}$ with $\theta := \angle(\omega, u_j) \in [0, \pi/2)$:
+\begin{itemize}
+\item $r\omega \in D_0^{\mathrm{near}} \iff 0 \le r \le d_j/\cos\theta$ (by convexity of $D_0^{\mathrm{near}}$ and the fact that $\R_{\ge 0}\omega$ exits $D_0^{\mathrm{near}}$ at $F_j \subset H_j$).
+\item For $0 \le r \le d_j/\cos\theta$, we have $0 \le \langle r\omega, u_j \rangle = r\cos\theta \le d_j < 2d_j = \|x_j\|$, so the orthogonal projection of $r\omega$ onto the line $\R u_j$ lies strictly on $[0, x_j]$. Hence $\dist(r\omega, [0, x_j]) = r\sin\theta$, so $r\omega \in [0, x_j] + B^d \iff r \le 1/\sin\theta$.
+\end{itemize}
+Thus $r\omega \in A_{1, j}$ if and only if $0 \le r \le R_j(\theta) := \min(d_j/\cos\theta,\; 1/\sin\theta,\; \sqrt{2})$.
+
+By Lemma~\ref{lem:gabriel}(b), $p_j \in F_j$. Since $F_j \subset H_j$ is convex, for every unit vector $v \in S^{d-2} \subset u_j^\perp$, the intersection of $F_j$ with the ray $\{p_j + tv : t \ge 0\}$ is a closed interval $[0, t(v)]$ (with $t(v) \in [0, \infty]$). Passing to spherical coordinates $\omega = \cos\theta\,u_j + \sin\theta\,v$ around $u_j$, we have
+\[
+C_j \cap S^{d-1} = \big\{\cos\theta\,u_j + \sin\theta\,v : v \in S^{d-2},\; 0 \le \theta \le \Theta(v)\big\},
+\]
+where $\Theta(v) = \arctan(t(v)/d_j) \in [0, \pi/2]$. By Lemma~\ref{lem:gabriel}(c), whenever $t(v) > 0$ (and for all $v$ if $d_j < \sqrt{2}$), we have $\Theta(v) \in [\Theta_{\min}(d_j), \pi/2]$. Integrating in polar coordinates slice-by-slice over $v \in S^{d-2}$ gives
+\[
+\vol_d(A_{1, j}) = \frac{1}{d}\int_{S^{d-2}} \left(\int_0^{\Theta(v)} R_j(\theta)^d \sin^{d-2}\theta\,d\theta\right) d\mathcal{H}^{d-2}(v),
+\quad
+\sigma(C_j) = \frac{1}{d\kappa_d}\int_{S^{d-2}} \left(\int_0^{\Theta(v)} \sin^{d-2}\theta\,d\theta\right) d\mathcal{H}^{d-2}(v).
+\]
+Hence \eqref{eq:facet_goal} follows immediately once we show that for every $d_j \in [1, \sqrt{2}]$ and every $\Theta \in (0, \pi/2]$ with $\Theta \ge \Theta_{\min}(d_j)$,
+\begin{equation}\label{eq:Phi_bound}
+\Phi_d(\Theta; d_j) := \frac{\int_0^\Theta R_j(\theta)^d \sin^{d-2}\theta\,d\theta}{\int_0^\Theta \sin^{d-2}\theta\,d\theta} \ge \frac{2\kappa_{d-1}}{\kappa_d},
+\end{equation}
+with strict inequality unless $d_j = 1$ and $\Theta = \pi/2$.
+
+\medskip\noindent\textbf{Step 1: Unimodality of $\Phi_d(\Theta; d_j)$.}
+Let $g(\theta) := R_j(\theta)^d$ and $w(\theta) := \sin^{d-2}\theta$. Set $\theta_* := \arccos(d_j/\sqrt{2}) \in [0, \pi/4]$. Then $g(\theta) = (d_j/\cos\theta)^d$ is non-decreasing on $[0, \theta_*]$, $g(\theta) = 2^{d/2}$ is constant on $[\theta_*, \pi/4]$, and $g(\theta) = (1/\sin\theta)^d$ is strictly decreasing on $[\pi/4, \pi/2]$. Since
+\[
+\Phi_d'(\Theta; d_j) = \frac{w(\Theta)}{\int_0^\Theta w(\theta)\,d\theta}\,\big(g(\Theta) - \Phi_d(\Theta; d_j)\big),
+\]
+on $(0, \pi/4]$ we have $g(\Theta) \ge g(\theta)$ for all $\theta \le \Theta$, so $\Phi_d'(\Theta; d_j) \ge 0$. On $[\pi/4, \pi/2]$, $g$ is strictly decreasing; hence once $\Phi_d(\Theta_1; d_j) \ge g(\Theta_1)$ at some $\Theta_1 \in [\pi/4, \pi/2]$, for every $\Theta_2 > \Theta_1$ we have $\int_{\Theta_1}^{\Theta_2} g(\theta)w(\theta)\,d\theta < g(\Theta_1)\int_{\Theta_1}^{\Theta_2} w(\theta)\,d\theta \le \Phi_d(\Theta_1; d_j)\int_{\Theta_1}^{\Theta_2} w(\theta)\,d\theta$, so $\Phi_d(\Theta_2; d_j) < \Phi_d(\Theta_1; d_j)$. Thus $\Phi_d(\cdot; d_j)$ is unimodal on $(0, \pi/2]$ and attains its minimum on $[\Theta_{\min}(d_j), \pi/2]$ at an endpoint:
+\[
+\min_{\Theta \in [\Theta_{\min}(d_j),\, \pi/2]} \Phi_d(\Theta; d_j) = \min\!\Big(\Phi_d(\Theta_{\min}(d_j); d_j),\; \Phi_d(\pi/2; d_j)\Big),
+\]
+with strict inequality in the interior $(\Theta_{\min}(d_j), \pi/2)$.
+
+\medskip\noindent\textbf{Step 2: Right endpoint $\Theta = \pi/2$.}
+At $d_j = 1$, $\min(1/\cos\theta, 1/\sin\theta) \le \sqrt{2}$ for all $\theta \in [0, \pi/2]$, so $\{r\omega : \theta \in [0, \pi/2],\, 0 \le r \le R_1(\theta)\} = \{y \in H_{u_j}^+ : \langle y, u_j \rangle \le 1,\; \|y_\perp\| \le 1\}$ is the unit-height right circular cylinder $[0, 1]u_j + (B^d \cap u_j^\perp)$ of volume $\kappa_{d-1}$. Since $\sigma(H_{u_j}^+) = 1/2$,
+\[
+\Phi_d(\pi/2; 1) = \frac{\kappa_{d-1}}{\frac{1}{2}\kappa_d} = \frac{2\kappa_{d-1}}{\kappa_d}.
+\]
+For $d_j > 1$, $R_j(\theta) \ge R_1(\theta)$ everywhere and $R_j(\theta) > R_1(\theta)$ strictly on $(0, \pi/4)$, so $\Phi_d(\pi/2; d_j) > 2\kappa_{d-1}/\kappa_d$.
+
+\medskip\noindent\textbf{Step 3: Left endpoint $\Theta = \Theta_{\min}(d_j)$ and analytic threshold $d \ge 8$.}
+When $d_j = \sqrt{2}$, $\Theta_{\min}(\sqrt{2}) = 0$ and $\lim_{\Theta \to 0^+} \Phi_d(\Theta; \sqrt{2}) = 2^{d/2}$. For $d_j \in [1, \sqrt{2})$, at $\Theta_{\min} = \Theta_{\min}(d_j)$ we have $\cos\Theta_{\min} = d_j\sqrt{1 - d_j^2/4}$ and $\sin\Theta_{\min} = 1 - d_j^2/2$, so
+\[
+\frac{d_j}{\cos\Theta_{\min}} = \frac{2}{\sqrt{4 - d_j^2}} < \sqrt{2}, \qquad \frac{d_j\sin\Theta_{\min}}{\cos\Theta_{\min}} = \frac{1 - d_j^2/2}{\sqrt{1 - d_j^2/4}} < 1.
+\]
+Hence $R_j(\theta) = d_j/\cos\theta$ identically on $[0, \Theta_{\min}]$. Using the exact identity
+\[
+\int_0^{\Theta_{\min}} \frac{\sin^{d-2}\theta}{\cos^d\theta}\,d\theta = \frac{\tan^{d-1}\Theta_{\min}}{d - 1}
+\]
+and the elementary upper bound (since $\cos\theta \ge \cos\Theta_{\min}$ on $[0, \Theta_{\min}]$)
+\[
+\int_0^{\Theta_{\min}} \sin^{d-2}\theta\,d\theta \le \frac{1}{\cos\Theta_{\min}}\int_0^{\Theta_{\min}} \sin^{d-2}\theta\cos\theta\,d\theta = \frac{\sin^{d-1}\Theta_{\min}}{(d-1)\cos\Theta_{\min}},
+\]
+we obtain the closed-form lower bound
+\begin{equation}\label{eq:analytic_B}
+\Phi_d(\Theta_{\min}; d_j) \ge d_j^d \cdot \frac{\tan^{d-1}\Theta_{\min} / (d-1)}{\sin^{d-1}\Theta_{\min} / ((d-1)\cos\Theta_{\min})} = \frac{d_j^d}{\cos^{d-2}\Theta_{\min}} = d_j^2\left(\frac{4}{4 - d_j^2}\right)^{\!(d-2)/2} \ge \left(\frac{4}{3}\right)^{\!(d-2)/2}.
+\end{equation}
+We verify $(4/3)^{(d-2)/2} > 2\kappa_{d-1}/\kappa_d$ for all $d \ge 8$ by two-step induction using $\frac{2\kappa_{d+1}/\kappa_{d+2}}{2\kappa_{d-1}/\kappa_d} = \frac{d+2}{d+1}$:
+\begin{itemize}
+\item Base $d = 8$: $(4/3)^3 = \frac{64}{27} \approx 2.37037 > \frac{256}{35\pi} = \frac{2\kappa_7}{\kappa_8} \approx 2.32821$ (equivalently $35\pi > 108$, since $\pi > 3.1415 \implies 35\pi > 109.95 > 108$).
+\item Base $d = 9$: $(4/3)^{7/2} = \frac{128}{27\sqrt{3}} \approx 2.73707 > \frac{315}{128} = \frac{2\kappa_8}{\kappa_9} \approx 2.46094$ (squaring: $\frac{16384}{2187} \approx 7.4915 > \frac{99225}{16384} \approx 6.0562$).
+\item Induction step $d \to d + 2$ ($d \ge 8$): the left-hand side multiplies by $4/3$, while the right-hand side multiplies by $\frac{d+2}{d+1} \le \frac{10}{9} < \frac{4}{3}$.
+\end{itemize}
+Thus $\Phi_d(\Theta_{\min}(d_j); d_j) > 2\kappa_{d-1}/\kappa_d$ strictly for all $d \ge 8$ and all $d_j \in [1, \sqrt{2}]$. Combining Steps 1--3 establishes \eqref{eq:Phi_bound} and the equality characterization.
+\end{proof}
+
+\section{Moreau Wall-Free Exterior Lemma (Theorems C \& D)}
+
+We next show that outside the $1$-neighborhood $K_1 + B^d$ of the near-neighbor cone $K_1 = \pos(C_{\mathrm{near}})$, the Voronoi cell $D_0$ imposes \emph{no constraints whatsoever} inside $B^d(0, \sqrt{2})$.
+
+\begin{theorem}[Wall-Free Exterior]\label{thm:CD}
+For every $d \ge 2$ and every unit-ball packing $C$ with $0 \in C$,
+\[
+B^d(0, \sqrt{2}) \setminus (K_1 + B^d) \;\subseteq\; D_0 \cap B^d(0, \sqrt{2}).
+\]
+\end{theorem}
+
+\begin{proof}
+Let $y \in B^d(0, \sqrt{2}) \setminus (K_1 + B^d)$. By Moreau's orthogonal cone decomposition for the mutually polar closed convex cones $K_1$ and $N_1 = K_1^\circ$, we have $y = y_{K_1} + y_{N_1}$ with $y_{K_1} = \Pi_{K_1}(y) \in K_1$, $y_{N_1} = \Pi_{N_1}(y) \in N_1$, $\langle y_{K_1}, y_{N_1} \rangle = 0$, and $\|y_{K_1}\|^2 + \|y_{N_1}\|^2 = \|y\|^2 \le 2$. Since $y \notin K_1 + B^d$, we have $\|y_{N_1}\| = \dist(y, K_1) > 1$, and therefore
+\[
+\|y_{K_1}\|^2 = \|y\|^2 - \|y_{N_1}\|^2 < 2 - 1 = 1 \implies \|y_{K_1}\| < 1.
+\]
+Now let $x_j \in C_{\mathrm{near}}$ be arbitrary. Since $x_j \in K_1$, $y_{N_1} \in N_1 = K_1^\circ$, and $\|x_j\| \ge 2$, we have $\langle y_{N_1}, x_j \rangle \le 0$ and therefore
+\[
+\langle y, x_j \rangle = \langle y_{K_1}, x_j \rangle + \langle y_{N_1}, x_j \rangle \le \|y_{K_1}\|\|x_j\| < \|x_j\| \le \tfrac{1}{2}\|x_j\|^2.
+\]
+Hence $y \in D_0^{\mathrm{near}} \cap B^d(0, \sqrt{2}) = D_0 \cap B^d(0, \sqrt{2})$ by Lemma~\ref{lem:gabriel}(a).
+\end{proof}
+
+\section{Telescoping Star-of-Rays and Single-Ray Conic Extrusion}
+
+To account for the solid-angle drop $\alpha_1 - \alpha_2 = \sigma(N_1 \setminus N_2)$ caused by far neighbors $C_{\mathrm{far}}$, we avoid any assumption on $\dist(0, \conv(C \setminus \{0\}))$ by adding the far rays \emph{one at a time} and working exclusively inside the star of segments $\bigcup_{x_j \in C_{\mathrm{far}}} [0, x_j] \subseteq P$.
+
+Let $C_{\mathrm{far}} = \{x_1, \dots, x_m\}$ (if $C_{\mathrm{far}} = \emptyset$, then $\alpha_2 = \alpha_1$ and Theorem~\ref{thm:B} already completes the proof). Set $u_j := x_j / \|x_j\| \in S^{d-1}$, $K^{(0)} := K_1$, $K^{(j)} := \pos(K^{(j-1)} \cup \{u_j\})$ for $j = 1, \dots, m$, and $N^{(j)} := (K^{(j)})^\circ$. Then $K^{(0)} \subseteq K^{(1)} \subseteq \dots \subseteq K^{(m)} = K_2$, $N_1 = N^{(0)} \supseteq N^{(1)} \supseteq \dots \supseteq N^{(m)} = N_2$, and for each $j$,
+\[
+N^{(j-1)} \setminus N^{(j)} = N^{(j-1)} \cap H_{u_j}^+, \qquad \text{where } H_u^+ := \{y \in \R^d : \langle y, u \rangle > 0\}.
+\]
+For each $j \in \{1, \dots, m\}$, define the single-ray extrusion slice
+\begin{equation}\label{eq:Ej}
+E_j := \Big(\big(\R_{\ge 0} u_j + B^d\big) \setminus \big(K^{(j-1)} + B^d\big)\Big) \cap B^d(0, \sqrt{2}).
+\end{equation}
+
+\begin{lemma}[Disjointness and Containment of the Telescoping Star]\label{lem:star}
+The sets $A_1, E_1, \dots, E_m$ are pairwise disjoint subsets of $(P + B^d) \cap D_0 \cap B^d(0, \sqrt{2})$, and $\sum_{j=1}^m \sigma(N^{(j-1)} \cap H_{u_j}^+) = \alpha_1 - \alpha_2$.
+\end{lemma}
+
+\begin{proof}
+Since $A_1 \subseteq K_1 + B^d = K^{(0)} + B^d$ and $E_j \cap (K^{(j-1)} + B^d) = \emptyset$, every $E_j$ is disjoint from $A_1$. For $1 \le i < j \le m$, we have $\R_{\ge 0} u_i \subseteq K^{(i)} \subseteq K^{(j-1)}$, so $E_i \subseteq K^{(j-1)} + B^d$ while $E_j$ is disjoint from $K^{(j-1)} + B^d$; hence $E_i \cap E_j = \emptyset$.
+
+For containment: fix $y \in E_j$. Since $y \in B^d(0, \sqrt{2}) \setminus (K_1 + B^d)$, Theorem~\ref{thm:CD} gives $y \in D_0$. Since $y \in \R_{\ge 0} u_j + B^d$ and $\|y\| \le \sqrt{2} < 2\sqrt{2} < \|x_j\|$, the nearest point on $\R_{\ge 0} u_j$ to $y$ is $\max(0, \langle y, u_j \rangle) u_j$, which satisfies $0 \le \max(0, \langle y, u_j \rangle) \le \|y\| < \|x_j\|$ and hence lies on $[0, x_j] \subseteq P$. Therefore $y \in [0, x_j] + B^d \subseteq P + B^d$. Finally, the sets $N^{(j-1)} \setminus N^{(j)}$ partition $N_1 \setminus N_2$, so their solid angles sum to $\alpha_1 - \alpha_2$.
+\end{proof}
+
+We now bound $\vol_d(E_j)$ for an arbitrary closed convex cone $K$ and unit vector $u$. Denote by
+\[
+W_{d, 1}^{\mathrm{one}} := \vol_d\big((\R_{\ge 0} u + B^d) \cap B^d(0, \sqrt{2})\big)
+\]
+the one-sided $\sqrt{2}$-truncated ray-sausage volume (independent of $u \in S^{d-1}$).
+
+\begin{lemma}[Cylinder Lower Bound on $W_{d, 1}^{\mathrm{one}}$]\label{lem:W1}
+For every $d \ge 2$,
+\[
+2\big(W_{d, 1}^{\mathrm{one}} - \kappa_d\big) > 2\kappa_{d-1} - \kappa_d.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $S_1 := [0, 1] u + (B^d \cap u^\perp)$ be the right circular cylinder of height $1$ and radius $1$ in $H_u^+$. Every $y = t u + v \in S_1$ ($0 \le t \le 1$, $\|v\| \le 1$, $v \perp u$) satisfies $\|y\|^2 = t^2 + \|v\|^2 \le 2$ and $\dist(y, \R_{\ge 0} u) = \|v\| \le 1$, so $S_1 \subseteq (\R_{\ge 0} u + B^d) \cap B^d(0, \sqrt{2}) \cap H_u^+$. Moreover, this inclusion is strict on a set of positive measure (all $t u + v$ with $1 < t < \sqrt{2}$ and $\|v\| < \sqrt{2 - t^2}$). Since $B^d \cap H_u^+ \subseteq S_1$ and $(\R_{\ge 0} u + B^d) \cap \{y : \langle y, u \rangle \le 0\} = B^d \cap \{y : \langle y, u \rangle \le 0\}$, we have
+\[
+W_{d, 1}^{\mathrm{one}} - \kappa_d = \vol_d\Big(\big((\R_{\ge 0} u + B^d) \cap B^d(0, \sqrt{2}) \cap H_u^+\big) \setminus B^d\Big) > \vol_d(S_1 \setminus B^d) = \kappa_{d-1} - \tfrac{1}{2}\kappa_d.
+\]
+Multiplying by $2$ yields $2(W_{d, 1}^{\mathrm{one}} - \kappa_d) > 2\kappa_{d-1} - \kappa_d$.
+\end{proof}
+
+\begin{theorem}[Single-Ray Conic Extrusion]\label{thm:Eprime}
+Let $d \ge 3$, let $K \subset \R^d$ be any closed convex cone with polar $N = K^\circ$, and let $u \in S^{d-1}$. Set $E := \big((\R_{\ge 0} u + B^d) \setminus (K + B^d)\big) \cap B^d(0, \sqrt{2})$. Then
+\begin{equation}\label{eq:Eprime}
+\vol_d(E) \ge 2\big(W_{d, 1}^{\mathrm{one}} - \kappa_d\big)\,\sigma(N \cap H_u^+).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Observe first that $E \subseteq H_u^+$, because if $\langle y, u \rangle \le 0$ and $y \in \R_{\ge 0} u + B^d$, then $y \in B^d \subseteq K + B^d$ (as $0 \in K$), so $y \notin E$. Parameterize $H_u^+$ by $(r, \theta, v) \in (0, \infty) \times (0, \pi/2) \times S^{d-2}$ ($v \in S^{d-2} \subset u^\perp$) via $y = r(\cos\theta\,u + \sin\theta\,v)$, with volume element $r^{d-1}\sin^{d-2}\theta\,dr\,d\theta\,d\mathcal{H}^{d-2}(v)$.
+
+Fix $v \in S^{d-2}$ and consider the $2$-dimensional quarter-plane $P_v^+ := \{r(\cos\theta\,u + \sin\theta\,v) : r > 0,\, \theta \in (0, \pi/2)\}$. Because $N$ is a closed convex cone, $N \cap P_v^+$ is either empty (contributing $0$ to both sides) or a closed angular sector $\{\theta \in [\theta_1, \theta_2]\}$ for some $0 \le \theta_1 \le \theta_2 \le \pi/2$. If $\theta_1 = \theta_2$, the slice contributes $0$ to $\sigma(N \cap H_u^+)$, so assume $0 \le \theta_1 < \theta_2 \le \pi/2$.
+
+Set $\omega_i := \cos\theta_i\,u + \sin\theta_i\,v \in N$ for $i = 1, 2$. Since $\omega_1, \omega_2 \in K^\circ$, we have
+\[
+K \subseteq W(\theta_1, \theta_2) := \{x \in \R^d : \langle x, \omega_1 \rangle \le 0,\; \langle x, \omega_2 \rangle \le 0\} = W_{2\mathrm{D}}(\theta_1, \theta_2) \oplus \spann(u, v)^\perp,
+\]
+where $W_{2\mathrm{D}}(\theta_1, \theta_2) \subset \spann(u, v)$ is the $2$-dimensional polar cone of $\pos(\omega_1, \omega_2)$. By Moreau's decomposition in $\spann(u, v)$, for every $y = r(\cos\theta\,u + \sin\theta\,v) \in P_v^+$,
+\[
+\dist(y, K) \ge \dist\big(y, W(\theta_1, \theta_2)\big) = \big\|\Pi_{\pos(\omega_1, \omega_2)}(y)\big\| = r\cos\big(\dist(\theta, [\theta_1, \theta_2])\big).
+\]
+Consequently, $y \in E \cap P_v^+$ whenever $\sec(\dist(\theta, [\theta_1, \theta_2])) < r \le r_{\mathrm{hi}}(\theta) := \min(\sqrt{2}, 1/\sin\theta)$. Integrating over $r$ yields a slice contribution of at least $\frac{1}{d} I_d(\theta_1, \theta_2)$, where
+\[
+I_d(\theta_1, \theta_2) := \int_0^{\pi/2} \Big(r_{\mathrm{hi}}(\theta)^d - \sec^d\!\big(\dist(\theta, [\theta_1, \theta_2])\big)\Big)_+ \sin^{d-2}\theta\,d\theta.
+\]
+Let $J_d(\theta_1, \theta_2) := \int_{\theta_1}^{\theta_2} \sin^{d-2}\theta\,d\theta$ and $C_W := I_d(0, \pi/2) / J_d(0, \pi/2)$. Notice that $C_W = \frac{2(W_{d,1}^{\mathrm{one}} - \kappa_d)}{\kappa_d}$, since $I_d(0, \pi/2)$ is the radial integral of $((\R_{\ge 0} u + B^d) \cap B^d(0, \sqrt{2}) \cap H_u^+) \setminus B^d$ and $\sigma(H_u^+) = 1/2$. We prove that
+\begin{equation}\label{eq:slice_ineq}
+I_d(\theta_1, \theta_2) \ge C_W\, J_d(\theta_1, \theta_2) \qquad \text{for all } 0 \le \theta_1 < \theta_2 \le \pi/2.
+\end{equation}
+
+First, dropping the nonnegative integral over $(\theta_2, \pi/2]$ gives
+\[
+\frac{I_d(\theta_1, \theta_2)}{J_d(\theta_1, \theta_2)} \ge \frac{\int_0^{\theta_1} (r_{\mathrm{hi}}(\theta)^d - \sec^d(\theta_1 - \theta))_+ \sin^{d-2}\theta\,d\theta}{J_d(\theta_1, \theta_2)} + \frac{\int_{\theta_1}^{\theta_2} (r_{\mathrm{hi}}(\theta)^d - 1)\sin^{d-2}\theta\,d\theta}{J_d(\theta_1, \theta_2)}.
+\]
+As $\theta_2$ increases to $\pi/2$, $J_d(\theta_1, \theta_2)$ increases (decreasing the first term) and the weighted average of the non-increasing function $r_{\mathrm{hi}}(\theta)^d - 1$ over $[\theta_1, \theta_2]$ is non-increasing. Thus $I_d(\theta_1, \theta_2) / J_d(\theta_1, \theta_2) \ge I_d(\theta_1, \pi/2) / J_d(\theta_1, \pi/2)$, reducing \eqref{eq:slice_ineq} to the case $\theta_2 = \pi/2$.
+
+At $\theta_2 = \pi/2$: for every $0 \le \theta \le \theta_1 \le \pi/2$, we have $\theta_1 - \theta \le \pi/2 - \theta$, so $\cos(\theta_1 - \theta) \ge \sin\theta$ and hence $\sec(\theta_1 - \theta) \le 1/\sin\theta$. Therefore $\min(r_{\mathrm{hi}}(\theta), \sec(\theta_1 - \theta)) = \min(\sqrt{2}, \sec(\theta_1 - \theta))$, and
+\[
+\big(r_{\mathrm{hi}}(\theta)^d - \sec^d(\theta_1 - \theta)\big)_+ = \big(r_{\mathrm{hi}}(\theta)^d - 1\big) - h(\theta_1 - \theta), \qquad h(\phi) := \min(2^{d/2}, \sec^d\phi) - 1.
+\]
+Setting $\phi = \theta_1 - \theta$ gives
+\[
+I_d(\theta_1, \pi/2) = I_d(0, \pi/2) - \int_0^{\theta_1} h(\phi)\sin^{d-2}(\theta_1 - \phi)\,d\phi.
+\]
+Since $I_d(0, \pi/2) = C_W J_d(0, \pi/2) = C_W J_d(\theta_1, \pi/2) + C_W \int_0^{\theta_1} \sin^{d-2}(\theta_1 - \phi)\,d\phi$, the inequality $I_d(\theta_1, \pi/2) \ge C_W J_d(\theta_1, \pi/2)$ is identically equivalent to
+\begin{equation}\label{eq:R_mono}
+R(\theta_1) := \frac{\int_0^{\theta_1} h(\phi)\sin^{d-2}(\theta_1 - \phi)\,d\phi}{\int_0^{\theta_1} \sin^{d-2}(\theta_1 - \phi)\,d\phi} \le C_W = R(\pi/2),
+\end{equation}
+where the equality $R(\pi/2) = C_W$ follows from the substitution $\theta = \pi/2 - \phi$ (noting $h(\pi/2 - \theta) = r_{\mathrm{hi}}(\theta)^d - 1$).
+
+Finally, for $0 < \theta_1 < \pi/2$, let $p_{\theta_1}(\phi) \propto \sin^{d-2}(\theta_1 - \phi)\mathbf{1}_{[0, \theta_1]}(\phi)$ and $p_{\pi/2}(\phi) \propto \cos^{d-2}(\phi)\mathbf{1}_{[0, \pi/2]}(\phi)$ be probability densities on $[0, \pi/2]$. On $[0, \theta_1)$,
+\[
+\frac{d}{d\phi}\log\frac{p_{\pi/2}(\phi)}{p_{\theta_1}(\phi)} = (d - 2)\big(-\tan\phi + \cot(\theta_1 - \phi)\big) = (d - 2)\,\frac{\cos\theta_1}{\cos\phi\sin(\theta_1 - \phi)} > 0
+\]
+because $d \ge 3$ and $\theta_1 \in (0, \pi/2)$. Hence $p_{\pi/2}/p_{\theta_1}$ is strictly increasing on $[0, \theta_1)$ (and $p_{\theta_1} = 0$ on $(\theta_1, \pi/2]$), so $p_{\pi/2}$ strictly first-order stochastically dominates $p_{\theta_1}$. Since $h(\phi)$ is non-decreasing on $[0, \pi/2]$, we conclude $R(\theta_1) = \mathbb{E}_{p_{\theta_1}}[h] \le \mathbb{E}_{p_{\pi/2}}[h] = R(\pi/2) = C_W$, proving \eqref{eq:R_mono} and \eqref{eq:slice_ineq}. Integrating \eqref{eq:slice_ineq} over $v \in S^{d-2}$ yields \eqref{eq:Eprime}.
+\end{proof}
+
+\section{Proof of the Main Theorem and Equality Characterization}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix $d \ge 8$ and any $x_i \in C$; translate so $x_i = 0$. By Lemma~\ref{lem:star}, Theorem~\ref{thm:B}, Theorem~\ref{thm:Eprime}, and Lemma~\ref{lem:W1},
+\begin{align}
+\vol_d\big((P + B^d) \cap D_0\big) &\ge \vol_d(A_1) + \sum_{j=1}^m \vol_d(E_j) \notag\\
+&\ge \alpha_1 \kappa_d + 2(1 - \alpha_1)\kappa_{d-1} + 2\big(W_{d, 1}^{\mathrm{one}} - \kappa_d\big)\sum_{j=1}^m \sigma(N^{(j-1)} \cap H_{u_j}^+) \notag\\
+&= \alpha_1 \kappa_d + 2(1 - \alpha_1)\kappa_{d-1} + 2\big(W_{d, 1}^{\mathrm{one}} - \kappa_d\big)(\alpha_1 - \alpha_2) \label{eq:local_chain}\\
+&\ge \alpha_1 \kappa_d + 2(1 - \alpha_1)\kappa_{d-1} + (2\kappa_{d-1} - \kappa_d)(\alpha_1 - \alpha_2) \notag\\
+&= \alpha_2 \kappa_d + 2(1 - \alpha_2)\kappa_{d-1}. \notag
+\end{align}
+Since $\alpha_2 = \alpha_i$, Lemma~\ref{lem:reduction} yields \eqref{eq:sausage}.
+
+Now suppose $n \ge 2$ and equality holds in \eqref{eq:sausage}. By Lemma~\ref{lem:reduction}, equality must hold in \eqref{eq:local_chain} at every point $x_i \in C$. Because $2(W_{d, 1}^{\mathrm{one}} - \kappa_d) > 2\kappa_{d-1} - \kappa_d$ strictly by Lemma~\ref{lem:W1}, equality forces $\alpha_1 = \alpha_2$ at every $x_i$. If $C_{\mathrm{near}}(x_i) = \emptyset$, then $\alpha_2 = \alpha_1 = 1$, impossible for $n \ge 2$. By the equality condition of Theorem~\ref{thm:B}, every positive-area facet $F_j$ of $D_i^{\mathrm{near}}$ must be a full hyperplane $H_j$ at distance $d_j = 1$ (so $\|x_j - x_i\| = 2$). Two non-parallel hyperplanes intersect and truncate each other, so each $x_i$ has at most two positive-area near facets, and if it has two they must be parallel and opposite ($x_j - x_i = -(x_k - x_i)$). Thus the distance-$2$ graph on $C$ is a disjoint union of collinear paths of equally spaced points at distance $2$. If any point $x_k \in C$ did not lie on the line of a component containing an endpoint $x_i$ (whose near normal cone $N_1(x_i)$ is a half-space of solid angle $1/2$), then $\langle u, x_k - x_i \rangle > 0$ on a nonempty open cone inside $N_1(x_i)$, forcing $\alpha_2(x_i) < \alpha_1(x_i)$, a contradiction. Hence all $n$ points of $C$ are collinear; since $\vol_d(P + B^d) = \kappa_d + \operatorname{diam}(P)\kappa_{d-1} = \kappa_d + 2(n-1)\kappa_{d-1}$ and consecutive distances are at least $2$, they must be equally spaced at distance $2$.
+\end{proof}
+
+\section{Sharpness of the Threshold $d = 8$}
+
+The dimension threshold $d \ge 8$ is sharp for the single-facet near-neighbor bound of Theorem~\ref{thm:B}: at $d = 7$, even the exact integral gives $\Phi_7(\pi/6; 1) \approx 2.13388 < 2.18750 = 2\kappa_6/\kappa_7$, whereas at $d = 8$ our elementary bound already gives $(4/3)^3 \approx 2.37037 > 2.32821 \approx 2\kappa_7/\kappa_8$ (with exact $\Phi_8(\pi/6; 1) \approx 2.45391$). By contrast, Theorems~\ref{thm:CD} and \ref{thm:Eprime} hold unconditionally for all $d \ge 3$. Closing the remaining three dimensions $d \in \{5, 6, 7\}$ will therefore require a multi-facet or global packing estimate for near neighbors (beyond the single-facet $2$-dimensional slice bound).
+
+\begin{thebibliography}{9}
+\bibitem{FejesToth1975}
+L.\ Fejes T\'oth, \emph{Research Problem 13}, Period.\ Math.\ Hungar.\ \textbf{6} (1975), 197--199.
+
+\bibitem{CFG1991}
+H.\ T.\ Croft, K.\ J.\ Falconer, and R.\ K.\ Guy, \emph{Unsolved Problems in Geometry}, Problem D9, Springer-Verlag, New York, 1991.
+
+\bibitem{BHW1994}
+U.\ Betke, M.\ Henk, and J.\ M.\ Wills, \emph{Finite and infinite packings}, J.\ Reine Angew.\ Math.\ \textbf{453} (1994), 165--191.
+
+\bibitem{BH1998}
+U.\ Betke and M.\ Henk, \emph{Finite packings of spheres}, Discrete Comput.\ Geom.\ \textbf{19} (1998), 197--227.
+
+\bibitem{CH2026}
+J.\ Chun and M.\ Henk, \emph{Fejes T\'oth's sausage conjecture for $d \ge 40$}, 2026 (cited in \cite{Palomar2026}).
+
+\bibitem{Palomar2026}
+R.\ Stolzenberg, \emph{Fejes T\'oth's sausage conjecture in dimension 24}, Palomar Registry, entry \texttt{PALOMAR-2026-12-03-000076} (Dec.\ 2, 2026).
+\end{thebibliography}
+
+\end{document}

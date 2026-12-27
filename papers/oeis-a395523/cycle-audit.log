@@ -1,0 +1,9 @@
+e 0 even {1: 1} odd {1: 1} total cycles 4
+e 1 even {1: 1, 4: 1} odd {1: 5} total cycles 17
+e 2 even {1: 1, 4: 1, 20: 1} odd {1: 15, 5: 2} total cycles 54
+e 3 even {1: 1, 4: 6, 100: 1} odd {1: 35, 5: 8, 25: 2} total cycles 143
+e 4 even {1: 1, 4: 31, 500: 1} odd {1: 135, 5: 8, 25: 8, 125: 2} total cycles 492
+e 5 even {1: 1, 4: 31, 20: 25, 2500: 1} odd {1: 385, 5: 58, 25: 8, 125: 8, 625: 2} total cycles 1441
+e 6 even {1: 1, 4: 31, 20: 25, 100: 25, 12500: 1} odd {1: 385, 5: 308, 25: 58, 125: 8, 625: 8, 3125: 2} total cycles 2390
+e 7 even {1: 1, 4: 31, 20: 25, 100: 25, 500: 25, 62500: 1} odd {1: 385, 5: 308, 25: 308, 125: 58, 625: 8, 3125: 8, 15625: 2} total cycles 3339
+ALL PASS 2343744 full graph vertices; 488280 attractor period checks; 6325 large independent fast-doubling displacement checks

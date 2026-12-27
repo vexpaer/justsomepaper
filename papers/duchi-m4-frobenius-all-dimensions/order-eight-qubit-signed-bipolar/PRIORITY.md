@@ -1,0 +1,7 @@
+# Priority and proof scope
+
+December 25, 2026. This supplement develops signed Bernstein grouping for the existing colored quotient reduction, sharper spectral/row/trace and cycle-forest estimates, and a separate sign-block matching bound for the high maximum-eigenvalue regime. The strict new explicit ranges are given in README.md and paper.tex; they extend the previous conditional results without resolving the remaining intermediate spectra.
+
+The underlying sampling question is due to Recht and Ré, [COLT 2012 proceedings](https://proceedings.mlr.press/v23/recht12.html), and Duchi's expectation-of-norm variant is discussed in Georgiev, Gómez-Serrano, Tao and Wagner, [arXiv:2511.02864](https://arxiv.org/abs/2511.02864). Prior JSP colored coefficients and adaptive spectral center are credited to the pinned [earlier supplement](https://github.com/vexpaer/justsomepaper/tree/5b4fc9ec7c4d425b6bd043680bd6d61bd97c8742/papers/duchi-m4-frobenius-all-dimensions/order-eight-qubit-sixteen-adaptive-center). Partition inversion, Bernstein conversion, Schur positivity, majorization and Maclaurin inequalities are standard tools, not claimed as new.
+
+The mathematical comparison was verified by exact rational reconstruction; the independent finite frame tests are ancillary, not a proof by sampling. No globally certified first-priority, arbitrary PSD, unsquared, Lean, or external acceptance claim. No historical release is altered.

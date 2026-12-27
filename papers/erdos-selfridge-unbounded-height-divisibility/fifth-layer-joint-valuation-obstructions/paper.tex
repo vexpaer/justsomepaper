@@ -1,0 +1,359 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,pdfauthor={Ximing Wang},pdftitle={Fifth-Layer Joint Valuation Obstructions at Rank Nine}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Fifth-Layer Joint Valuation Obstructions at Rank Nine in Odd Distinct Covering Systems}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 26, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a hypothetical odd distinct covering with period $Q$,
+$\omega(Q)\le9$, $v_3(Q)=5$ and $v_5(Q)=2$, we prove
+$11^2\cdot23\mid Q$. We additionally exclude several simultaneous
+low valuations at the remaining primes, with unbounded heights at all
+unrestricted primes. In particular, $v_{13}(Q)=1$ forces
+$7^3\cdot17^2\cdot19^2\mid Q$. The argument uses a branch-dependent
+measure and an exact joint convex comparison; a cumulative-state
+dynamic program and exact affine tails certify the obstructions.
+This is a restricted rank-nine branch, not a resolution of the odd
+covering problem or an unconditional global lower-bound improvement.
+\end{abstract}
+\begin{theorem}\label{thm:main}
+Let a finite family of residue classes with distinct odd moduli $d>1$
+cover $\mathbb Z$ and let $Q$ be their least common multiple.
+Assume $\omega(Q)\le9$, $v_3(Q)=5$, and $v_5(Q)=2$.
+Then $11^2\cdot23\mid Q$. In particular,
+\[
+3^55^27^211^2\cdot13\cdot17\cdot19\cdot23
+=3{,}478{,}575{,}575{,}475\mid Q.
+\]
+\end{theorem}
+Call a prime $p$ low if $v_7(Q)=2$
+for $p=7$, or $v_p(Q)=1$ for any other indicated prime.
+A low prime is necessarily present, including 29 when mentioned.
+\begin{theorem}\label{thm:joint}
+Under the assumptions of Theorem~\ref{thm:main}, none of the following
+sets may consist entirely of low primes:
+\begin{gather*}
+\{7,13\},\ \{13,17\},\ \{13,19\},\ \{7,17,19\},\ \{7,17,23\},\\
+\{13,23,29\},\ \{7,19,23,29\},\ \{17,19,23,29\}.
+\end{gather*}
+If $29\nmid Q$, the following additional sets may not be entirely low:
+\[
+\{7,17\},\quad\{13,23\},\quad\{7,19,23\},\quad\{17,19,23\}.
+\]
+Consequently $v_{13}=1$ implies $7^3\cdot17^2\cdot19^2\mid Q$.
+Moreover, each of the simultaneous low-prime conditions
+$\{13,23\}$, $\{7,19,23\}$, and $\{17,19,23\}$
+forces $29^2\mid Q$.
+\end{theorem}
+The scope is important. Earlier results \cite{rankbounds,rankjoint,shifted}
+ensure $3,5,7,11,13,17,19\mid Q$ and $7^2\mid Q$ in this branch.
+To prove Theorem~\ref{thm:main}, first test $v_{11}=1$ with the
+remaining nonternary, nonquinary primes in positions $P=(7,11,13,17,19,23,29)$;
+the last two positions represent at most two remaining distinct primes,
+not a presumption that the actual primes are 23 and 29.
+For the test $23\nmid Q$ use $P=(7,11,13,17,19,29,31)$.
+In Theorem~\ref{thm:joint}, 23 is already forced. The one remaining
+prime is at least 29, or at least 31 if 29 is absent. If a bounded
+29-valuation is mentioned, 29 is required to be present. Otherwise,
+decrease any unknown prime to its lower bound; if it is absent, insert
+a dummy unconstrained coordinate. The estimates below are monotone
+in geometric tail capacities and thus safe under these changes.
+Unconstrained heights may be increased to infinity; no actual
+bounded-height coordinate is compressed from an unknown prime.
+\section{Measures on the first two coordinates}
+Write the CRT space with ternary depth $5$ and quinary depth $2$.
+Within each prime tree one may arrange one pure class at every positive
+depth disjointly: process depths in increasing order. Any overlap with a
+previous, coarser cylinder makes the new class redundant, so it may be
+moved to an unused cylinder without losing coverage. An absent pure
+class can be inserted. The total removed size at any step is below the
+size of the whole coordinate, hence there is always room. The moduli
+stay distinct and divide $Q$. The remaining number of ternary leaves is
+$122$ in two surviving depth-one branches. Label branch 0 to contain
+the removed depth-two class. The initial surviving branch sizes after
+the depth-one and depth-two removals are $54$ and $81$, and the
+remaining removals have sizes $9,3,1$.
+The possible pairs are exactly among
+\[
+(41,81),(42,80),(44,78),(45,77),(50,72),(51,71),(53,69),(54,68).
+\]
+Choose masses $m_0+m_1=1$ with each branch uniform on its surviving
+leaves. Its depth-$d$ cylinder has mass at most
+$u_{b,d}=\min\{m_b,m_b3^{5-d}/l_b\}$, $1\le d\le5$.
+
+After pure quinary classes of depths 1 and 2 have been removed, at
+least $25-5-1=19$ quinary leaves remain. There are two cases according
+to the depth-one ternary digit of the unique possible modulus 15.
+If the class is absent, lies in the removed branch, or lies in branch
+0, use in both branches the uniform measure on surviving quinary
+leaves; set $\rho_0=\rho_1=1/19$. Its contribution is at most
+$5m_0/19$.
+If the class lies in branch 1, condition the quinary measure in that
+branch to avoid the quinary depth-one digit of the class. This leaves
+at least $19-5=14$ leaves, so $\rho_0=1/19$, $\rho_1=1/14$;
+modulus 15 now has zero mass.
+In both cases a quinary depth-$e$ cylinder conditional on any ternary
+leaf of branch $b$ has probability at most $5^{2-e}\rho_b$.
+The measure depends only on the branch, not on the ternary leaf within
+it. In particular all pure ternary and quinary classes have mass zero.
+By summing the capacities of the distinct mixed moduli $3^d5^e$
+($1\le d\le5,1\le e\le2$), their total mass is at most
+\begin{align*}
+L_{35}={}&\mathbf1_{\text{case }0}\,5m_0/19
+ + \max_b\rho_b u_{b,1}
+ +6\sum_{d=2}^5 \max_b\rho_bu_{b,d}.
+\end{align*}
+Here the middle term is for $d=1,e=2$; the last term uses
+$5+1=6$ at every other ternary depth.
+
+\section{Convex joint comparison}
+For each remaining prime $p_i$ let $a_i$ be its height,
+$\sigma_i=\sum_{e=1}^{a_i}p_i^{-e}$ and choose a rational cap
+$1\le c_i\le p_i$. At infinite height use
+$\sigma_i=1/(p_i-1)$. Set $f_i(x)=(1-c_i+c_ix)_+$.
+For a fixed prefix of the CRT coordinates, let $\alpha$ be
+the uniform fraction of $p_i$-adic residues covered by classes
+whose largest prime is $p_i$. One can choose conditional density
+at most $c_i$ relative to the uniform measure, putting mass
+only on the complement as far as the capacity permits, so
+their conditional mass is at most $f_i(\alpha)$.
+Taking these choices successively constructs a probability measure
+and suffices for the contradiction when the sum of upper bounds
+for the largest-prime stages and $L_{35}$ is less than one.
+
+We detail the rearrangement used to bound a stage.
+For a finite weighted sum of indicators of nonnegative weights,
+with individual probability ceilings $s_e$, its expectation
+under any convex increasing function is largest if each indicator
+is the event that a single uniform variable lies in $[0,s_e]$.
+To see this, decompose the joint law into atoms indexed by the
+subset of active indicators. For two incomparable active subsets
+move the smaller atom mass from these subsets to their intersection
+and union. The one-dimensional marginals stay fixed and the
+convex objective cannot decrease, by increasing convex increments.
+A maximizing law chosen to maximize also the sum of squared active
+subset sizes is supported on a chain, since a positive incomparable
+pair would strictly improve this secondary objective. Increasing
+marginals to the ceilings only increases the objective, and the
+chain distribution is the common-uniform one. The same comparison
+extends to nonnegative finite sums of convex increasing functions.
+Use this comparison successively backwards in the preceding
+nonternary coordinates, conditional on each earlier prefix.
+The cylinder capacity on preceding prime $p_j$ is at most
+$c_jp_j^{-e}$, independent of the prefix, so the resulting
+artificial uniforms can be taken independent.
+For the quinary coordinate its threshold is
+$5^{2-e}\rho_b$, depending only on the ternary branch $b$.
+The two branch estimates are sums, so couple their artificial
+uniforms by using the same uniform value for the quinary thresholds.
+This is just a coupling of the two rearranged upper bounds; no
+restriction on the actual CRT law is imposed.
+
+Let $T_j$ be independent counts with
+$\Pr(T_j\ge e)=c_jp_j^{-e}$, $1\le e\le a_j$.
+Let
+\[
+u=\prod_{j<i}(1+T_j),\qquad
+T_{5,b}=\sum_{e=1}^2\mathbf1_{t\le5^{2-e}\rho_b},\qquad
+U_b=(1+T_{5,b})u,\quad U_*=\min(U_0,U_1),
+\]
+where $t$ is a separate uniform variable on $[0,1]$.
+For either branch there are $U_b$ upper-bound active exponent
+vectors of the preceding nonternary coordinates, including zero.
+The sets of such vectors are nested across the branches because
+the quinary thresholds for one branch dominate those of the other
+for both exponents, while the remaining factors are common.
+Consequently there are $U_*$ shared active vectors, of which exactly
+one is the zero vector, and $U_b-U_*$ additional vectors in branch $b$.
+
+For each fixed ternary depth $d$ and each preceding nonternary
+exponent vector, the sum of the $p_i$ cylinder fractions over all
+allowed positive exponents of $p_i$ is at most $\sigma_i$.
+With $d>0$, each such modulus belongs to at most one ternary branch;
+the total of its normalized weights in the two branches is at
+most one. The weight allocation for the zero preceding vector is fixed
+before the artificial uniforms are sampled. In bounding the remaining
+vectors we may relax their branch allocations to arbitrary functions
+of the sampled uniforms, thereby only increasing the bound. For the
+additional vectors we can grant their whole mass to the larger branch.
+For the shared nonzero vectors, each has total weight at most one and
+nonnegative weights. The convex integrand is increasing in these weights,
+so the aggregate allocation at depth $d$ lies in the segment
+with endpoints assigning all $U_*-1$ units to one branch. Convexity
+makes the maximum occur at such endpoints. Similarly the zero-vector
+allocation can be maximized over endpoints, outside the expectation:
+the expected maximum over adaptive allocations of the other vectors
+is convex in the fixed zero-vector allocation.
+For ternary depth zero, grant at most $U_b$ weight to either branch;
+for each positive depth, nest all ternary cylinders within the branch,
+using the same rearrangement comparison with capacities $u_{b,d}$.
+Thus the stage has an upper bound
+\begin{align}
+L_i&=\max_{A\in\{0,1\}^5}\mathbb E\max_{D\in\{0,1\}^5}
+\sum_{b=0}^1\int_0^{m_b} f_i(\sigma_i Z_b(v))\,dv,\label{eq:loss}\\
+Z_b(v)&=U_b+\sum_{d=1}^5\left[
+ U_b-U_*+\mathbf1_{A_d=b}+(U_*-1)\mathbf1_{D_d=b}
+ \right]\mathbf1_{v\le u_{b,d}}.\nonumber
+\end{align}
+This formula uses the nested artificial active labels to retain the
+global restriction that a shared modulus cannot be assigned to both
+branches. The two maxima must be in the displayed order. The conditional
+construction, rearrangements and allocation relaxations are all upper
+bounds, not assumptions on the original covering.
+A covering would necessarily satisfy $L_{35}+\sum_iL_i\ge1$.
+
+\section{Exact rational certificates}
+In case 0 choose $m_0=l_0/122$ for each branch pair; in case 1 use
+$m_0=19l_0/(19l_0+14l_1)$, a balance of the two depth-two
+quinary-weighted cylinder capacities.
+For each of the tests use cap vector in the given order on $P$:
+\[
+(3/2,53/32,3/2,7/4,15/8,35/16,37/16).
+\]
+The tested low-prime exponents are fixed at 2 for prime 7 and 1 for
+every other specified prime; in the first theorem test $v_{11}=1$,
+and in the support exclusion use no bounded nonternary height.
+Every unspecified height is infinite. Evaluate $T_{5,b}$ by its finite
+common-uniform distribution from the union of its four threshold
+endpoints and $0,1$. For $u<64$, convolve the independent count
+distributions exactly; their common denominator may be maintained as
+an integer product. The conditional maximum over the adaptive mask
+$D$ in \eqref{eq:loss} is computed by a cumulative-state dynamic program.
+For fixed $A$, $U_0,U_1$, define $a_d$ to count the first $d$ bits
+of $A$ assigned to branch 1 and let $t_d$ count the first $d$ bits
+of $D$ assigned to branch 1. The mass-length contribution from
+depth interval $d$ depends on the latter mask only through $t_d$:
+the total from shared active vectors at branch 1 is
+$a_d+(U_*-1)t_d$, and at branch 0 it is
+$dU_*-a_d-(U_*-1)t_d$. The two branch interval lengths are
+$u_{b,d}-u_{b,d+1}$, with $u_{b,6}=0$.
+If that contribution is $g_d(t)$, use
+$F_0(0)=0$,
+\[
+F_d(t)=g_d(t)+\max(F_{d-1}(t),F_{d-1}(t-1)),\qquad 0\le t\le d,
+\]
+where out-of-range entries are omitted. The maximum of $F_5$
+equals the exact maximum over $D$. This is a different implementation
+from enumerating adaptive masks and involves only integer operations
+after clearing the interval and positive-part denominators.
+The omitted states $u\ge64$ never return; their mass $p_t$ and first
+moment $m_t$ are obtained by subtraction from the exact total mass 1
+and mean $\prod_{j<i}(1+c_j\sigma_j)$. They are treated as follows
+rather than using a finite-height approximation.
+
+For a fixed value of $(T_{5,0},T_{5,1})$, write $k_b=1+T_{5,b}$,
+$k=\min_bk_b$, $M_d=\max_bu_{b,d}$. For every omitted state all
+positive parts in \eqref{eq:loss} are affine, since the certificate
+parameters satisfy $64c_i\sigma_i\ge c_i-1$ and $Z_b\ge u$.
+Define
+\[
+s=\sum_b m_bk_b+\sum_b(k_b-k)\sum_du_{b,d}+k\sum_dM_d,\quad
+j_A=\sum_du_{A_d,d}-\sum_dM_d.
+\]
+Maximizing over $D$ in the affine regime selects the largest
+$u_{b,d}$ separately at each depth. This gives the exact omitted
+contribution $(1-c_i)p_t+c_i\sigma_i(sm_t+j_Ap_t)$,
+added before taking the outer maximum. This step is valid with infinite
+heights as well. The standalone verifier uses arbitrary-precision integers
+and rational arithmetic throughout, retaining the exact fractions and
+rounding only the printed upper bound.
+
+\paragraph{Verification table.}
+The largest upward-rounded bound over all eight tree pairs and both
+cases (sixteen per row), in units of $10^{-9}$, is:
+\begin{center}
+\begin{tabular}{lr}\toprule
+Obstruction tested & largest upper numerator \\ \midrule
+$v_{11}=1$ & 998292032 \\
+$23\nmid Q$ & 998267686 \\
+\multicolumn{2}{l}{Simultaneous low primes, unrestricted support} \\
+\quad $7,13$ & 993254938 \\
+\quad $13,17$ & 994014976 \\
+\quad $13,19$ & 999096428 \\
+\quad $7,17,19$ & 992898557 \\
+\quad $7,17,23$ & 998561843 \\
+\quad $13,23,29$ & 999992435 \\
+\quad $7,19,23,29$ & 998846225 \\
+\quad $17,19,23,29$ & 999651338 \\
+\multicolumn{2}{l}{With $29\nmid Q$} \\
+\quad $7,17$ & 997923033 \\
+\quad $13,23$ & 995803171 \\
+\quad $7,19,23$ & 994662295 \\
+\quad $17,19,23$ & 995498596 \\ \bottomrule
+\end{tabular}
+\end{center}
+Every value is strictly below one. This proves both theorems.
+The last conclusions of Theorem~\ref{thm:joint} simply combine
+the excluded sets: for each of the three conditions forcing $29^2$,
+29 is neither absent nor present at exponent one.
+A numerical corollary is entirely conditional on the rank-nine,
+fifth-layer profile. If $\omega(Q)=9$, put
+$D=3{,}478{,}575{,}575{,}475$.
+The ninth prime is either 29 or at least 31. If it is 29,
+write $Q\ge 29D\prod p$ where the product ranges over
+$p\in\{7,13,17,19,23,29\}$ whose valuations exceed their low values.
+If 29 is absent, replace the initial factor 29 by 31,
+and use the remaining five possible exponent increments.
+Theorem~\ref{thm:joint} eliminates each mask whose set of low primes
+contains a forbidden set. Exact enumeration leaves 27 of 64 masks
+when 29 is present, and 11 of 32 when it is absent.
+The independent minimum over the two surviving sets is
+$156{,}059{,}336{,}042{,}534{,}925$ in the first case and
+$166{,}822{,}048{,}873{,}054{,}575$ in the second. Hence
+\[
+\omega(Q)=9,\ v_3(Q)=5,\ v_5(Q)=2
+\quad\Longrightarrow\quad Q\ge156{,}059{,}336{,}042{,}534{,}925 .
+\]
+This is a consequence of the joint valuation obstructions, not an
+unconditional lower bound for arbitrary hypothetical coverings.
+
+The full exact fractions are recorded in the verification log.
+A finite search suggested the test patterns, but the integral
+conditional-measure proof and the exact certificates, rather than
+the search, are the justification.
+
+\section{Priority and limitations}
+This result advances the fifth-layer branch of the earlier
+shifted-support and valuation obstructions \cite{rankbounds,rankjoint,shifted}.
+The classical distortion method is credited to Balister et al.\
+\cite{bbmst} and its subsequent developments \cite{dai,fang}.
+The Gemini2 R12 input proposed the two assertions in
+Theorem~\ref{thm:main}; the proof reconstruction uses the established
+fourth-layer joint comparison \cite{fourth} with eight fifth-layer
+trees and exact affine tails, and the independent extension
+Theorem~\ref{thm:joint} provides the new joint constraints.
+No claim of global priority is made beyond provisional targeted
+comparison. Schroeder's rank-nine theorem \cite{schroeder} and
+Fang's reported global numerical floor $Q>10^{15}$ are credited.
+The results are confined to one valuation profile; they are neither
+an unconditional global bound improvement, nor a resolution of
+rank nine or Erd\H{o}s--Selfridge. Lean formalization is not claimed.
+AI assistance was used in discovery, proof reconstruction and verification.
+
+\begin{thebibliography}{9}
+\bibitem{bbmst} P. Balister, B. Bollob\'as, R. Morris, J. Sahasrabudhe,
+and M. Tiba, On the Erd\H{o}s covering problem: the density of the
+uncovered set, Invent. Math. 228 (2022), 377--414.
+\bibitem{dai} X. Dai et al., On the moduli of distinct covering systems,
+arXiv:2611.15110 (2026).
+\bibitem{fang} C. Fang, The least common multiple of an odd distinct
+covering exceeds $10^{15}$, Hexagon 2612.01077v1 (2026),
+\url{https://hexagonmath.org/2612.01077v1}.
+\bibitem{schroeder} M. Schroeder, Nine prime divisors in odd distinct coverings,
+\url{https://doi.org/10.5281/zenodo.22759614}, 2026.
+\bibitem{rankbounds} X. Wang, Forced Small Primes and Joint Valuation Constraints
+in Odd Distinct Covering Systems, justsomepaper (2026), commit 45970ab9.
+\bibitem{rankjoint} X. Wang, Joint Prime-Power Divisibility at the Fourth
+and Fifth Ternary Levels of Odd Distinct Coverings, justsomepaper (2026),
+commit f7b9a6b.
+\bibitem{shifted} X. Wang, Shifted-Support Divisibility at the Fourth and
+Fifth Ternary Levels of Odd Distinct Coverings, justsomepaper (2026),
+commit fd933102.
+\bibitem{fourth} X. Wang, Two Further Prime-Power Obstructions at Rank Nine
+in Odd Distinct Covering Systems, justsomepaper (2026), commit e5aa951f.
+\end{thebibliography}
+\end{document}

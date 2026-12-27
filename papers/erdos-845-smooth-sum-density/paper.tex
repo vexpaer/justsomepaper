@@ -1,0 +1,201 @@
+\documentclass[11pt]{article}
+\usepackage[margin=29mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\title{The exact density threshold for short smooth sums}
+\author{Ximing Wang\\[-1mm]\small with AI assistance}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A short smooth sum represents an integer by distinct numbers $2^i3^j$ whose largest-to-smallest ratio is at most $C$. We determine exactly for which $C$ the representable integers have density zero: the threshold is $3$, with the endpoint on the zero-density side and positive lower natural density for every $C>3$. At $C=3$ the count up to $X$ is $X(\log X)^{-1/2+o(1)}$. For $1<C<3$ its power exponent is $\log_3 C$. The proof extends to $q^ip^j$ for arbitrary coprime bases, allowing each denomination at most $q-1$ times. A digit-coalescence martingale gives the critical law; an exponentially decaying genealogy of carry gaps gives positive density immediately above the threshold. We also improve the known universal strict ratio bound from $6$ to $4$, solve the linear-order question for odd $p$, and prove that Alexeev's proposed sequence has optimal ratio $59049/16384$ at every index. The unrestricted optimal universal ratio remains open.
+\end{abstract}
+
+\section{Statement and relation to prior work}
+Fix coprime integers $p,q>1$. Denominations are $q^ip^j$, $i,j\geq 0$, with at most $q-1$ copies of each. Define $R_C(X)$ to count positive $n\leq X$ expressible as a nonempty sum of these denominations with largest term at most $C$ times the smallest. Let $R_{<C}(X)$ use the strict ratio instead. The case $(p,q)=(3,2)$ is the distinct $3$-smooth problem in Erd\H{o}s's question~\cite{erdos,bloom}.
+
+\begin{theorem}[Exact density transition]\label{thm:transition}
+For fixed coprime $p,q>1$:
+\begin{enumerate}
+\item If $1<C<p$, then $R_C(X)=X^{\log_p C+o(1)}$, also with a strict ratio.
+\item For sufficiently large $X$,
+\[
+ \frac{X}{\sqrt{\log X\log\log X}}\ll_{p,q} R_{<p}(X)
+ \le R_p(X)\ll_{p,q} X\sqrt{\frac{\log\log X}{\log X}}.
+\]
+In particular the critical set has density zero, and both counts have logarithmic exponent $-1/2$ relative to $X$.
+\item If $C>p$, then $\liminf_{X\to\infty}R_{<C}(X)/X>0$.
+\end{enumerate}
+\end{theorem}
+
+Van Doorn and Everts~\cite{vde} disproved the original assertion of zero density for \emph{all} fixed $C$ by proving a universal strict bound $6$ for $3$-smooth sums. They obtained density zero for ratios below the odd base $p$ in their generalization to $2^ip^j$, and asked whether the universal bound for odd $p$ can be linear in $p$. Their original existence theorem has a Lean formalization by Alexeev and by van Doorn, as recorded in~\cite{formal,discussion}. Here the zero-density region is determined exactly, including its boundary. Positive lower density above the boundary does not assert density one, existence of a limiting density, or coverage of every sufficiently large integer.
+
+Let $M_{p,q}(n)$ be the greatest possible least term in a representation of $n$, without a ratio restriction. Such a representation exists because base-$q$ expansion is allowed. Let $P$ be the least power of $q$ greater than $p$.
+\begin{theorem}[Uniform construction and its sharp constrained constant]\label{thm:uniform}
+Every $n\ge1$ admits a representation with least term $M_{p,q}(n)$ and largest term strictly less than $P M_{p,q}(n)$. No smaller uniform constant works under this maximum-least-term constraint. In particular distinct $3$-smooth summands have universal strict bound $4$, and for every odd $p$ the distinct $2^ip^j$ ratio is uniformly less than $2p$.
+\end{theorem}
+
+Finally, set $n_0=353515$, $b_*=59049$, and $a_*=16384$. Let $x_t$ be the largest power of $3$ at most $2^t b_*$, and put $n_t=2n_{t-1}+x_t$ for $t\ge1$. Alexeev proposed this explicit sequence and reported extensive computational evidence for tightness~\cite{discussion}.
+\begin{theorem}[An infinitely attained unrestricted lower bound]\label{thm:alex}
+The optimal ratio for $n_t$ in distinct $3$-smooth summands is $59049/16384$ for every $t\ge0$. Thus the infimum of eventual uniform ratio bounds is in $[59049/16384,4]$.
+\end{theorem}
+The infinite assertion is proved by a parity descent and a fixed finite seed. It does not identify the exact unrestricted bound.
+
+\section{Least representatives and carries}\label{sec:canon}
+For a real cutoff $x\ge1$ let $J$ be the least index with $p^J\ge x$. Let $s_j$ be the least nonnegative power of $q$ at least $x/p^j$, and let $L_j=p^j s_j$ for $0\le j\le J$. Thus $s_J=1$, $r_j=s_{j-1}/s_j$ is a power of $q$, and $r_j L_j=p L_{j-1}$. For $j<J$, $x\le L_j<q x$. All denominations at least $x$ generate the same additive semigroup as the $L_j$: every denomination in row $j$ is a multiple of $L_j$, and rows above $J$ are multiples of $L_J$. Unrestricted nonnegative row coefficients are valid without an upper cutoff, by base-$q$ expansion.
+
+Each residue $r$ modulo $s_0$ has unique digits $c_j\in\{0,\ldots,r_j-1\}$, $1\le j\le J$, with $m_x(r)=\sum_{j=1}^J c_j L_j\equiv r$. Determine them downwards: after subtracting higher rows, the next equation modulo $s_{j-1}$ divides by $s_j$ and uses the unit $p^j$ modulo $r_j$. This also shows that the $c_j$ are independent uniform digits when $r$ is uniform. The sum $m_x(r)$ is the \emph{least} admissible sum for its residue: reduce each row coefficient modulo $r_j$, moving $r_j$ copies of $L_j$ to $p$ copies of $L_{j-1}$. The reduced number is the canonical digits plus a nonnegative multiple of $s_0$. Moreover, the largest possible base-$q$ place in a nonzero $c_j$ is at most $r_j/q$, so every term in $m_x(r)$ is at most $p L_{j-1}/q< p x$.
+
+Write $s_0=q^K$. In $[x,px)$ there is exactly one denomination $w_i$ of $q$-adic valuation $i$ for $0\le i<K$; valuation here means the largest exponent of the integer base $q$ that divides the denomination. In fact $w_i=q^ip^{j_i}$ for the least $j_i$ with $q^ip^{j_i}\ge x$. The $j_i$ are nonincreasing. Low sums $\sum_{i<K} d_i w_i$ with $0\le d_i<q$ are in bijection with residues modulo $q^K$: the digit of smallest differing valuation is detected because $p$ is a unit modulo $q$. These sums are therefore precisely the canonical minima. This also shows independence of the $q$-adic digits $d_i$ for uniform $r$.
+
+We will use the following stronger truncation property. For any $\ell\le K$, the low prefix $\sum_{i<\ell}d_iw_i$ is the least sum with terms at least $x$ in its residue modulo $q^\ell$. Indeed, take any competing sum, replace it by the least sum modulo $q^K$, and then delete terms with valuation at least $\ell$. This does not increase the sum and yields the unique low prefix for the competing residue. Thus truncated minima are monotone as the cutoff increases while $K$ is fixed.
+
+For a window $[x,Cx)$, row $j$ has coefficient capacity $B_j=q^{k_j}-1$, where $k_j$ is the number of allowed powers in the row (zero if empty). For $C\ge p$ and $1\le j\le J$, we have $B_j\ge r_j-1$: when $r_j>1$, $(r_j/q)L_j=pL_{j-1}/q<p x$ is an allowed term. Set $b_j=(B_j+1)/r_j\in\N$. Reducing row $j$, an input carry $u$ from above permits the output carries $v$ such that
+\[
+ d_j+pu=c_j+r_j v,\qquad 0\le d_j\le B_j .
+\]
+They form exactly the integer interval
+\begin{equation}\label{eq:row}
+ [F_j(u),F_j(u)+b_j-1],\qquad
+ F_j(u)=\left\lceil\frac{pu-c_j}{r_j}\right\rceil .
+\end{equation}
+It consists of nonnegative values. The initial carry above $J$ is zero. After row $1$, the sum is $m_x(r)+s_0(d_0+pv)$.
+
+\section{The subcritical and critical counts}
+If $1<C<p$, a window $[x,Cx]$ has at most one denomination per $q$-adic valuation. The number of denominations is
+\[
+ \left(\frac{\log C}{\log p}+o(1)\right)\log_q x.
+\]
+Indeed, for $i<\log_q x$ the condition on the unique candidate is that an iterate of the irrational rotation by $\log_p q$ fall in an interval of length $\log_p C$; the higher valuations make only $O_C(1)$ difference. Equidistribution is uniform in starting phase, by approximation of interval indicators above and below by trigonometric polynomials and the geometric-series bound on every nonconstant Fourier mode. Taking $x\asymp X/\log X$ with a sufficiently small prefactor gives $q$ to the power of this count distinct sums up to $X$. For the upper bound, cover cutoffs by geometric bins of ratio $1+\epsilon$ so that $C(1+\epsilon)<p$. Enlarge each bin to a window of ratio $C(1+\epsilon)$, count all digit subsets, and sum over $O_\epsilon(\log X)$ bins. Let $\epsilon\downarrow0$. This works for both strict and closed ratios.
+
+\subsection{A coupling at a moving endpoint}
+Fix an octave $(q^{K-1},q^K]$. For every $1\le j\le\lfloor K\log_p q\rfloor$ there is exactly one event $a=q^ip^j$ in its interior, with $i=K-\lceil j\log_q p\rceil$. When crossing $a$, exactly one low coin changes: $w_i=a$ becomes $pa$. For a fixed residue $r$ modulo $q^K$, the old and new truncated canonical minima agree below $i$. At $i$ the old digit $d$ and new digit $e$ satisfy $d\equiv pe\pmod q$. Their difference increases by $(pe-d)a\ge0$. Conditional on the lower digits, $e$ is uniform, and this increase is positive with probability at least $1/q$ (take $e=q-1$).
+
+For the closed interval $[a,pa]$, only valuation $i$ has two coins. If both endpoints are used, prescribe their digits $d,e\ge1$. Compare to the old canonical representation of the same residue; its digit at $i$ is $c=(d+pe)\bmod q$. The increase at $i$ is now $(d+pe-c)a\ge0$. Upper bounds will sum over the at most $(q-1)^2$ endpoint pairs. In either construction, higher old digits remain uniform and independent after conditioning on lower digits and the fixed digit at $i$.
+
+For $t>i$, let $D_t$ be the difference of the prefixes before valuation $t$. It is divisible by $q^t$ and is nonnegative: for the cutoff change use monotonicity of truncated minima; for the closed-endpoint encoding use that the old truncated minimum is no larger than any competing prefix. The same higher weight $w_t$ is available to both. The new digit is obtained from the old digit by a cyclic shift $s\in\{0,\ldots,q-1\}$ fixed by the current difference. If $s=0$ there is no change. Otherwise the difference increments by $s w_t$ or $(s-q)w_t$ with probabilities $(q-s)/q$ and $s/q$. Thus $Z=D/a$ is a nonnegative martingale absorbed at zero, started at a bounded constant, with increments of magnitude at most $pq$. At an active (nonzero shift) step its conditional variance is $s(q-s)(w_t/a)^2\ge q-1$ and is $O_{p,q}(1)$.
+
+While $0<Z<H$, there are at most $O(1+\log H)$ consecutive inactive steps. To see this, $D_t/w_t$ is an integer: prior terms all have $p$-exponents at least $j_t$, and $q^t\mid D_t$. At an inactive step $D$ is unchanged and $w_{t+1}/w_t=q p^{j_{t+1}-j_t}$, so the $q$-adic divisibility exponent of this positive integer decreases by one. It starts at most $\log_q H$.
+
+\begin{lemma}[Survival at the critical ratio]\label{lem:survival}
+With $L$ higher valuations remaining, the probability that the two encodings do not coalesce is $O_{p,q}(\sqrt{\log(L+2)/(L+1)})$. For any positive allowed starting increase it is also $\gg_{p,q}((L+1)\log(L+2))^{-1/2}$.
+\end{lemma}
+\begin{proof}
+Stop at zero, at first hitting level $H$, or at horizon $L$. The stopped mean is $Z_0$. Its second moment is at most $(H+pq)Z_0$; the expected number of active steps before stopping is at most that bound divided by $q-1$, by the martingale second-moment identity. The probability of hitting level $H$ is at most $Z_0/H$. Surviving without hitting it requires at least $L/(1+\lfloor\log_q H\rfloor)-1$ active steps. Markov's inequality with $H\asymp\sqrt{(L+2)/\log(L+2)}$ proves the upper bound, enlarging constants for bounded $L$. The same upper bound applies to each prefix. The unstopped second moment is at most $Z_0^2$ plus a constant times the sum of the prefix survival probabilities, hence $O_{p,q}(\sqrt{(L+1)\log(L+2)})$. Its first moment is $Z_0>0$ and any positive initial increase is at least $1$ after normalization. Cauchy--Schwarz proves the lower bound.
+\end{proof}
+
+\subsection{Counting across an octave}
+For each residue modulo $q^K$, the strict-window low minima are nondecreasing as the cutoff runs over the octave. There is one starting value and at most one new value at each strictly positive jump. Terms of valuation at least $K$ are pure powers of $q$, since $q^Kp\ge px$, and add at most a bounded number (depending on $p,q$) of possible multiples of $q^K$. At a closed endpoint, if both endpoints are used, the low sum either coalesces with an old strict minimum, or is counted by the upper survival bound for the prescribed endpoint digits. Pure powers at an octave boundary can be bounded separately by $O_{p,q}(q^K)$ subsets: each of the first $K$ valuations has at most one coin, and there are only $O_{p,q}(1)$ further coins and possibilities. Thus all ratios at most $p$ with least term in this octave give at most
+\[
+ O_{p,q}\!\left(q^K\left[1+\sum_{j\le K\log_p q}
+ \sqrt{\frac{\log(j+2)}{j+1}}\right]\right)
+ = O_{p,q}(q^K\sqrt{K\log(K+2)})
+\]
+different sums. Here the number of higher low valuations at event $j$ is $\lceil j\log_q p\rceil-1$.
+
+Conversely, in each residue every strict jump supplies a new canonical value, and distinct residues give distinct integers. By the initial probability at least $1/q$ and the lower survival estimate, the octave supplies $\gg_{p,q}q^K\sqrt{K/\log(K+2)}$ distinct strict sums, all at most $p(q-1)q^K K$. Taking $q^K\asymp_{p,q}X/\log X$ from below proves the lower bound.
+
+For the upper bound split least terms at $Y=\kappa X/\log X$, for a sufficiently large fixed $\kappa$ (e.g.\ $10\log q$). Summing the octave estimate for cutoffs at most $Y$ gives the required bound. If all terms are at least $Y$, then $m_Y(n\bmod s_0)\le X$. For uniform residue this minimum is a sum of independent uniform $q$-ary digits times weights in $[Y,pY)$, with mean at least $(q-1)Y\lceil\log_q Y\rceil/2$. Hoeffding's inequality gives probability $\exp(-c_{p,q}\log Y)$ of being at most $X$. Each residue occurs at most $2X/s_0$ times up to $X$ for sufficiently large $X$. This contribution is negligible.
+
+\section{Supercritical windows have linear-size carry support}
+Fix $C>p$, and use only rows $0,\ldots,J$ in $[x,Cx)$. The integer $b_j$ from \eqref{eq:row} is larger than one precisely when $r_j L_j=p L_{j-1}<Cx$. There is an integer $M=M(p,q,C)$ such that every block of $M$ successive rows contains one of these extra-capacity rows (in a block contained in $1,\ldots,J$). Indeed $L_{j-1}/x$ is $q$ to the power of a fractional phase of an irrational rotation, and a fixed open interval near phase zero satisfies the inequality. Finitely many inverse translates of that interval cover the circle, by density and compactness.
+
+Use a uniformly random residue modulo $s_0$, so the $c_j$ are independent uniform. Consider two adjacent input carries $u<v$ in row $j$. Their intervals in \eqref{eq:row} are ordered, have equal length, and give an output gap exactly when
+\[
+ g'=F_j(v)-F_j(u)-(b_j-1)\ge2.
+\]
+Every output gap is produced by one such pair. Define a hole to be a gap of distance at least two, and follow each hole through its unique possible descendant. A hole can also be born from an input pair of distance one. Measure the input gap in units $pL_j/x$ and the output gap in units $pL_{j-1}/x$. Uniformity of $c_j$ gives
+\[
+ \E[F_j(v)-F_j(u)\mid u,v]=p(v-u)/r_j,
+\]
+and the error from this mean has absolute value less than one. Thus along a hole's ancestry its raw physical length satisfies
+\begin{equation}\label{eq:drift}
+ G'=G-(b_j-1)\,pL_{j-1}/x+\xi_j,\qquad
+ \E[\xi_j\mid\text{earlier rows}]=0,\quad |\xi_j|\le pq.
+\end{equation}
+A birth has length at most $2pq$. If it dies we stop tracking it and set all subsequent noise to zero. On survival for $m$ rows its total deterministic subtraction is at least $p\lfloor m/M\rfloor$. Azuma's inequality, applied to the bounded stopped noise, therefore gives for a fixed birth
+\[
+ \mathbb P(G_{\mathrm{end}}\ge z,\ \text{survival}\mid\text{birth data})
+ \le \exp\!\left(-\frac{(z+pm/M-2pq-p)_+^2}{2p^2q^2m}\right)
+ \quad(m\ge1).
+\]
+Integrating in $z\ge0$ gives conditional expected final length, with zero assigned to dead holes, at most
+\begin{equation}\label{eq:decay}
+ O_{p,q}\big((1+\sqrt m)\exp(-c_{p,q}m/M^2)\big).
+\end{equation}
+For $m\ge(4q+2)M$ one uses $(z+pm/(2M))^2\ge z^2+p^2m^2/(4M^2)$; for smaller $m$ the usual integrated bound $O_{p,q}(1+\sqrt m)$ suffices. A birth at the final row is bounded directly.
+
+Let $N$ be the number of attained final carries just below row $1$. A row has no more births than input carry count. Deterministically the input count $h$ rows before the end is at most $(qh+1)N$. Indeed, follow only the minimal maps $F_j$; every output of this composition is attained. For two inputs, their physical distance under a minimal map changes by at most $pq$ (the rounding error), without the interval subtraction term. If they finally coincide, their input separation is at most $hpq$, and the input unit is at least $p$. This bounds each fiber of the monotone composition by $qh+1$. The initial singleton above the top row requires no bound on its unit.
+
+Multiplying \eqref{eq:decay} by the expected number of births in each row and using this deterministic count comparison gives
+\[
+ \E[\text{sum of lengths of final holes}]
+ \ll_{p,q}\E N\sum_{m\ge0}(m+2)^{3/2}e^{-c_{p,q}m/M^2}
+ \ll_{p,q} M^5\E N .
+\]
+Ordinary gaps of distance one have total physical length at most $pq N$.
+
+It remains to evaluate the expected span. The minimum carry is zero (use $d_j=c_j$). Let $T=\sum_{j=1}^J B_j L_j$. Complementing all the digits shows that the maximal sum in residue $r$ from rows $1,\ldots,J$ is $T-m_x(T-r)$, where residues may be read modulo $s_0$. Since $\E m_x(r)=\tfrac12\sum_{j=1}^J(r_j-1)L_j$, the expected physical span below row $1$ is exactly
+\[
+ \frac{T-\sum_{j=1}^J(r_j-1)L_j}{x}
+ =\sum_{j=1}^J(b_j-1)\frac{pL_{j-1}}{x}\ \ge\ p\lfloor J/M\rfloor .
+\]
+Consequently $\E N\gg_{p,q}J/M^6$ for sufficiently large $x$. Taking $d_0=0$ gives $N$ distinct sums in that residue and sums from different residues are disjoint. There are $s_0\ge x$ residues and all sums are $O_{p,q,C}(x\log x)$. Take $x$ to be a sufficiently small fixed multiple of $X/\log X$. This proves positive lower density, and completes Theorem~\ref{thm:transition}.
+
+\section{Universal construction preserving the greatest least term}
+For $C=P$ and $j<J$ we have $B_j\ge P-1\ge p-1$: the term $(P/q)L_j$ lies strictly below $Px$. In this case the intervals in \eqref{eq:row} from successive integers $u$ overlap or are adjacent. For a direct equivalent proof, any $t$ between $0$ and $B_j+pU$ can be written $d+pu$ with $0\le u\le U$, $0\le d\le B_j$, by taking $u=\min(U,\lfloor t/p\rfloor)$. The top row requires only the singleton input. At row zero the same digit argument applies. Consequently the attained sums in a fixed residue form a full arithmetic interval from $m_x(r)$ to the maximum.
+
+Write $m_x(n)$ for $m_x(n\bmod s_0)$. As $x$ grows, these minima are monotone: the semigroup shrinks and the moduli are nested. An integer is representable with cutoff $x$ if and only if $m_x(n)\le n$, since the remaining multiple of $s_0$ may be expanded in base $q$. Let $a=M_{p,q}(n)$, the greatest integer cutoff with $m_a(n)\le n$. Then $m_{a+1}(n)>n$. Choose a small $\epsilon>0$ with $p(a+\epsilon)<Pa$; the cutoff $a+\epsilon$ is equivalent to $a+1$ and its least representative is also in $[a,Pa)$. It has the right old residue and exceeds $n$. If the row index $J$ increases when crossing $a$, then $a=p^J$ and just one additional row $J+1$ is needed for this witness. It has singleton input; the previous top row now has $L_J=a$ and capacity $P-1$, so the same arithmetic-interval proof goes through. There is no need to include any unused higher rows. Interpolating gives $n$ within the required window; it uses $a$ by maximality.
+
+For sharpness let $a=p^j$ with $j\ge1$, and $s$ the least power of $q$ at least $a$. The old least representative of $a\bmod s$ is $a$; immediately after $a$ it is larger. The modulus $s$ does not change and both least representatives are multiples of $p$, so the increase is at least $ps$. Put $n=a+(P/q)s$; since $P/q<p$, its greatest least term is $a$. In any representation using terms at least $a$, the coefficient of row zero is congruent to $P/q$ modulo $p$, so it is at least $P/q$ and requires a term at least $(P/q)s$. Irrational rotation allows $s/a\to q$ along a subsequence, proving sharpness of $P$ under this constraint.
+
+\section{An infinite tight family at \(59049/16384\)}
+Use the notation of Theorem~\ref{thm:alex}; put $A=19683=b_*/3$. Note $2^t A<x_t\le 2^t b_*$ for $t\ge1$. The seed representation
+\[
+ 353515=16384+26244+34992+36864+39366+41472+46656+52488+59049
+\]
+is Alexeev's~\cite{discussion}; doubling and adding the odd $x_t$ gives the stated upper ratio for the sequence. An independent seed with least term $A$ is
+\[
+ 353515=19683+20736+24576+41472+52488+55296+65536+73728.
+\]
+Doubling and adjoining $x_t$ gives a representation with least term $2^t A$.
+
+In fact the greatest least term is $2^t A$. If it were larger, take the canonical least representative above cutoff $2^t A$; its terms are in $(2^t A,2^t b_*]$ by the bound $3x$ for a cutoff just above $2^t A$. Its sum is at most $n_t$ and congruent to it modulo $2^t 32768$. At each of $t$ descents parity forces the unique odd term $x_s$ in $(2^s A,2^s b_*]$. Subtract it and divide all remaining terms by two. This would give a subset of $(A,b_*]$ of sum at most $n_0$ congruent to $n_0$ modulo $32768$, which the finite certificate excludes.
+
+Suppose instead $n_t$ has strict ratio less than $C_*=b_*/a_*$. Write its endpoints as $2^t\alpha,2^t\beta$, so $\alpha\le A$ and $\beta<C_*\alpha$. At descent $s$, strip all odd terms of sum $\sigma_s$ and divide the rest by two. The remaining endpoints lie in $[2^s\alpha,2^s\beta]$ before stripping. If the residual sums differ from the sequence by $D_s$, then $D_t=0$ and
+\[
+ D_{s-1}=(D_s+x_s-\sigma_s)/2 .
+\]
+When $\beta\le b_*$, induction gives $D_s\ge0$. Indeed, any odd term is at most $x_s$, and $\sigma_s>x_s$ is possible only for the pair $x_s/3,x_s$ (at most two odd powers fit). In this case $2^s\alpha>x_s/C_*>x_s/9$. All previously stripped odd powers, and the earlier baseline terms, are multiples of $x_s/3$. Thus $D_s$ is divisible by $x_s/3$ despite the divisions by two. It is odd because the current residual is even while $n_s$ is odd. So $D_s\ge x_s/3$, proving the induction. If $\beta\le A$, the final total of all available denominations is at most $268102<n_0$, an impossibility.
+
+If $\beta>A$, then $\alpha>A/C_*=a_*/3$, so all removed odd terms at $s\ge1$ exceed $2a_*/3>3^8$ and are multiples of $A$. The same is true of baseline terms. Hence $D_0\equiv0\pmod A$. For $A<\beta\le b_*$ the final residual is at least $n_0$, in its residue modulo $A$, and uses terms at most $b_*$ and ratio $<C_*$. For $\beta>b_*$ the terms lie in $[16385,70938]$, using $\alpha>a_*$ and $\beta<C_*A$; the final sum is still in the same residue, without needing a sign condition. Both cases are excluded by the finite seed.
+
+For transparency the certificate enumerates every smooth lower endpoint $a$ in the indicated range, takes the list $W$ of eligible smooth denominations with $w a_*<b_* a$, and computes all subset sums by
+\[
+ B\leftarrow B\mathbin{\mathrm{OR}}(B\ll w),\qquad B_{\mathrm{initial}}=1 .
+\]
+The forbidden targets are $n_0\bmod A$ plus nonnegative multiples of $A$, with lower limit $n_0$ for the first case and zero for the second. The cutoff check uses $W=(A,b_*]$ and residue $n_0\bmod 32768$, with upper limit $n_0$. There are $93+22$ windows and a separate cutoff list. The supplied Python code independently compares bitsets and explicit sum sets; the supplied Lean file kernel-checks the finite exclusions and their sublist-sum soundness. Neither file is needed for the analytic density transition or uniform upper bound. The infinite descent is proved above, not claimed as end-to-end Lean.
+
+\begin{thebibliography}{9}
+\bibitem{erdos}
+P. Erd\H{o}s, \emph{Some of my favourite problems in various branches of combinatorics}, Le Matematiche 47 (1992), 231--240.
+\bibitem{erle}
+P. Erd\H{o}s and M. Lewin, \emph{$d$-complete sequences of integers}, Math.\ Comp.\ 64 (1996), 837--840.
+\bibitem{vde}
+W. van Doorn and A. R. F. Everts, \emph{Smooth sums with small spacings}, \href{https://arxiv.org/abs/2511.04585}{arXiv:2511.04585}, 2025.
+\bibitem{bloom}
+T. F. Bloom, \emph{Erd\H{o}s Problem \#845}, \url{https://www.erdosproblems.com/845}.
+\bibitem{discussion}
+B. Alexeev, S. Cambie, and W. van Doorn, comments on \emph{Erd\H{o}s Problem \#845}, \url{https://www.erdosproblems.com/forum/thread/845}; in particular Alexeev's comments of 7 November 2025 and 8 January 2026 with the proposed recurrence and finite record.
+\bibitem{formal}
+Google DeepMind, \emph{Formal Conjectures: Erd\H{o}s Problem 845}, \href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/845.lean}{problem file and previous Lean proof links}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,21 @@
+{
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "title": "Level-set height bounds for symmetric matrices",
+  "creators": [
+    {
+      "name": "Wang, Ximing"
+    }
+  ],
+  "description": "A quantitative level-set theorem for real symmetric matrices with controlled row-sum norm. Credits Terry Tao's 2014 MathOverflow level-set suggestion.",
+  "access_right": "open",
+  "license": "MIT",
+  "version": "1.0.0",
+  "keywords": [
+    "symmetric matrices",
+    "spectral radius",
+    "eigenvectors",
+    "level sets",
+    "Lean"
+  ]
+}

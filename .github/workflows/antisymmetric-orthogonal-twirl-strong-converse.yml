@@ -1,0 +1,50 @@
+name: Orthogonal twirl exponential strong converse
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/antisymmetric-ququart-exact-cost/orthogonal-twirl-strong-converse/**'
+      - '.github/workflows/antisymmetric-orthogonal-twirl-strong-converse.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify the source and replay exact supporting checks
+        working-directory: papers/antisymmetric-ququart-exact-cost/orthogonal-twirl-strong-converse
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS
+          python verify_orthogonal_converse.py | diff -u exact-replay.log -
+          mkdir release
+          cp orthogonal-twirl-strong-converse.pdf release/
+          zip -q release/antisymmetric-ququart-exact-cost-v1.10.0-source.zip SHA256SUMS README.md PRIORITY.md CITATION.cff orthogonal-twirl-strong-converse.tex orthogonal-twirl-strong-converse.pdf verify_orthogonal_converse.py exact-replay.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: antisymmetric-orthogonal-twirl-strong-converse
+          if-no-files-found: error
+          path: papers/antisymmetric-ququart-exact-cost/orthogonal-twirl-strong-converse/release/*
+  release:
+    if: github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: antisymmetric-orthogonal-twirl-strong-converse
+      - name: Publish source and paper
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=antisymmetric-ququart-exact-cost-v1.10.0
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 0; fi
+          gh release create "$tag" orthogonal-twirl-strong-converse.pdf "$tag-source.zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Exponential strong converse for orthogonal twirls and all two-qubit states v1.10.0" --notes "Proves equality of exponential and ordinary LOCC cost thresholds for Werner, isotropic and Weyl Bell-diagonal states in all dimensions and arbitrary two-qubit states. Includes parallel and sequential channel consequences. No new Lean coverage."

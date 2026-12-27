@@ -1,0 +1,11 @@
+exhaustive ((1, 1, 1), (1, 1, 1)) 9 alpha=IR 3 largest non-independent 3 irredundant 94
+exhaustive ((1, 1, 1), (1, 1, 1, 1)) 12 alpha=IR 4 largest non-independent 4 irredundant 284
+exhaustive ((1, 1, 1, 1), (1, 1, 1, 1)) 16 alpha=IR 4 largest non-independent 4 irredundant 777
+exhaustive ((2, 1, 1), (1, 1, 1)) 12 alpha=IR 6 largest non-independent 4 irredundant 330
+exhaustive ((2, 1, 1), (2, 1, 1)) 16 alpha=IR 8 largest non-independent 6 irredundant 1322
+exhaustive ((3, 1, 1), (1, 1, 1)) 15 alpha=IR 9 largest non-independent 5 irredundant 1096
+exhaustive ((2, 1), (3, 1)) 12 alpha=IR 9 largest non-independent 8 irredundant 1105
+exhaustive ((2, 1), (2, 1, 1)) 12 alpha=IR 8 largest non-independent 6 irredundant 562
+exhaustive ((1, 1), (1, 1), (1, 1, 1)) 12 alpha=IR 6 largest non-independent 5 irredundant 576
+random verified social and mixed: 1600 1019
+Boolean verification: 240 weighted independence cases; 6396 profile thresholds

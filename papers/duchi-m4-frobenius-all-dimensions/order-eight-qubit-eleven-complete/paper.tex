@@ -1,0 +1,134 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={Ximing Wang}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\tr}{\operatorname{tr}}
+\title{A Directed Degree-Imbalance Penalty Closes Eighth-Order Sampling for Eleven-Vector Qubit Tight Frames}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We close the remaining small-covariance eleven-vector qubit case of the eighth-order squared-Frobenius sampling inequality, completing that frame length. A separately affine penalty for directed degree imbalance yields a strict bound on the mean eight-path sum over induced eight-vertex submatrices. The proof combines an exact finite degree-profile certificate with a direct symmetric estimate for larger row-sum deviations. The same argument also proves the high-covariance regime for twelve-vector qubit frames. It does not resolve arbitrary positive-semidefinite tuples or the unsquared conjecture.
+\end{abstract}
+\section{A separately affine imbalance objective}
+For a zero-diagonal eight-by-eight matrix $C$ in the unit cube let $d_i=\sum_j C_{ij}$ and $c_i=\sum_j C_{ji}$. Define
+\[
+ I(C)=\sum_j\sum_{i\ne k}C_{ij}C_{kj},\qquad
+ D(C)=\sum_j d_jc_j,
+\]
+and write
+\[
+ J'(C)=S(C)+24R(C)+2T(C)+2(I(C)-2D(C)).
+\]
+Here $S$ is the oriented Hamiltonian path sum, $R=\sum_{i<j}C_{ij}C_{ji}$ and $T=\tr(C^3)$. All four terms are separately affine in each row: for $D$, the loop-free condition ensures the two factors have distinct row indices. For a binary matrix with row degrees $d$ the extra term is precisely $2(\sum_i(c_i-d_i)^2-\sum_i d_i^2-\sum_i d_i)$.
+
+For prescribed integer row degrees, the maximum $V'(d)$ is reached at binary rows. The previous six-row enumeration~\cite{ten} extends directly. For six fixed rows, denote by $c_j^0$ their contributions to indegree. The imbalance objective has constant term
+\[
+ 2\left(\sum_j c_j^0(c_j^0-1)-2\sum_j d_jc_j^0\right).
+\]
+Selecting an edge $6\to j$ adds $4(c_j^0-d_j)$, and after row 6 has been fixed, selecting $7\to j$ adds $4(c_j^0+C_{6j}-d_j)$. Add these signed quantities to the path, reciprocal and triangle coefficients in the earlier algorithm. The sorted last-row coefficient list must use a negative sentinel, not zero. Independent direct subset-DP, triple-loop triangle and degree-imbalance computations check all final-row completions on three random exact prefixes per degree profile: 1,601,565 comparisons pass.
+\section{A certified upper table}
+To bound unenumerated degree profiles, introduce
+\[
+ W(C)=J'(C)+56\sum_i d_i,\qquad L(C)=J'(C)+28\sum_i d_i.
+\]
+$W$ is componentwise nondecreasing on the entire loop-free cube: the negative derivative of $4D$ is at most $4(d_j+c_i)\le56$ for the edge $i\to j$, while $S,R,T,I$ have nonnegative derivatives. Consequently the integer maximum of $W$ is monotone in each degree.
+Furthermore
+\[
+ L=J+2I+K_d,\qquad K_d(C)=4\sum_{i\ne j}C_{ij}(7-d_j),
+\]
+where $J=S+24R+2T$. This is a nonnegative sum of monomials using at most one factor, possibly a complement, from each row.
+
+Given a binary matrix with degree list $d$ and an enumerated degree list $f$, randomly delete or add edges within each row to obtain degrees $f_i$. Put
+\[
+ p_i=\min(1,f_i/d_i),\quad q_i=\frac{(f_i-d_i)_+}{7-d_i},\quad P=\prod_i p_i,\quad P_2=\text{product of the two smallest }p_i.
+\]
+Then $\mathbb E C'_{ij}=q_i+(p_i-q_i)C_{ij}$. Since $K_f$ is linear in the resulting entries with fixed degrees, its expectation is exact. All monomials of $J+2I$ survive with probability at least $P$, while those in $R,I$ survive with probability at least $P_2$ (added edges can only help). For total degree $N=\sum_i d_i$, $R\ge\max(0,N-28)$ and $I\ge8a(a-1)+2ab$, where $N=8a+b$, $0\le b<8$, by balancing the integer indegrees. Thus
+\[
+\begin{split}
+L(C)\le{}&\frac{V'(f)+28\sum_i f_i-(P_2-P)(24\max(0,N-28)+2[8a(a-1)+2ab])}{P}\\
+&+ K_d(C)-\mathbb E K_f(C')/P .
+\end{split}
+\]
+The last line is an affine function of the target entries: in row $i$ choose the $d_i$ largest admissible coefficients
+$4((7-d_j)-(p_i-q_i)(7-f_j)/P)$, and include the constant $-4\sum_{i\ne j}q_i(7-f_j)/P$. This gives an explicit rational upper bound on $W=L+28N$. A second valid upper bound follows by scaling all nonnegative monomials of $L$: besides $p_i$, require a zero entry to survive when adding edges, with probability $(7-f_i)/(7-d_i)$ if $f_i>d_i$, and one otherwise. Multiply the source maximum of $L$ by the reciprocal product of those row-wise lower factors and add $28N$. Take the minimum of both bounds, over all enumerated profiles, and round upward. Finally use the descending monotone hull across degrees for the maximum of $W$. All bounds and the hull are computed exactly. The corrected negative-sentinel enumeration supplies 57 exact degree profiles (169,782,534 canonical prefixes and 71,757,440,420 partial paths); the upper table has 495 profiles. The maximizing masks, counts, direct DP replay and monotonicity checks are provided.
+\section{The row-sum estimate}
+\begin{theorem}\label{e}
+Suppose $C$ is symmetric, of the form $C_{ij}=(1+g_i\cdot g_j)/2$ for $i\ne j$, where $g_i\in S^2$. Assume row sums are $3+e_i$, $|e_i|\le s/2$, $\sum e_i=s^2/2$, and $\|\sum_i g_i\|=s\in[0,4]$. Then
+\[
+ J'(C)\le283+10s^2+\tfrac{13}{2}s^4.
+\]
+\end{theorem}
+\begin{proof}
+For $s\le2$, all row sums lie in $[2,4]$. Independently round to adjacent degrees; the expectation of $V'$ bounds $J'$. The symmetric equal-interior extremizer argument of the ten-vector proof applies separately to positive and negative deviations. The verifier constructs exact bivariate polynomials and checks 813 domains by Bernstein conversion, requiring 837 boxes with minimum coefficient $11/560$.
+
+For $2\le s\le7/3$, use the five-degree table of $W$. Enumerate the five endpoint counts and four equal-interior counts, as in the covariance supplement. The expectation of the monotone upper table of $W$ is bounded by the polynomial
+\[
+ 1627+38s^2+\tfrac{13}{2}s^4,
+\]
+via exact outward dyadic constraints on the group probabilities and the row-sum equality. Integer products use signed 128-bit arithmetic on mesh $Q=8192$; all boxes are covered by bisection, and any failure is an error exit. The 12,870 compositions give 929,488 boxes, including 428,629 certified and 42,550 infeasible, with maximum depth 27. This includes the rounded-up upper endpoint of $7/3$. Subtracting $56\sum d_i=56(24+s^2/2)$ in expectation gives the desired estimate.
+
+For $s\ge7/3$, let $x=s^2$. The earlier covariance supplement~\cite{partial} proves $J\le472+20x+(107/20)x^2$ for $s\le3$. Here the same exact 495-profile table and dyadic checker extended to $s\le4$ pass all 12,870 compositions, with 3,824,200 boxes, 1,738,358 certified and 180,177 infeasible. This extension uses only degrees one through five, since $s/2\le2$. For symmetric $C$, $I-2D=-\sum d_i^2-2R$. Cauchy--Schwarz gives $\sum d_i^2\ge72+3x+x^2/32$. Also
+\[
+ R=4+x/4+\tfrac18\tr\left(\sum_i g_i g_i^\top\right)^2\ge20/3+x/4 ,
+\]
+by the rank-three trace bound for the eight remaining unit vectors. Hence $J'\le 904/3+13x+(423/80)x^2$. The difference from the required quadratic is $-55/3-3x+(97/80)x^2$, positive at $x=49/9$ and increasing thereafter. This completes the full interval.
+\end{proof}
+\section{Eleven-vector closure}
+\begin{theorem}
+Every complex unit-norm tight frame of eleven qubit vectors satisfies the eighth-order squared-Frobenius sampling inequality strictly.
+\end{theorem}
+\begin{proof}
+Let $g_1,\ldots,g_{11}\in S^2$ be its Bloch vectors, $M=\sum_i g_i g_i^\top$, and $F=\tr M^2\ge121/3$. The Bloch sum is zero. Omit a uniformly chosen triple with sum $h$ and put $s=\|h\|$. On the remaining eight vertices $e_i=-g_i\cdot h/2$ and their sum is $s^2/2$. These satisfy Theorem~\ref{e}. The exact induced averages, derived by unordered pair, adjacent-pair and triangle counting in the preceding covariance supplement, are
+\[
+ \mathbb E s^2=12/5,\qquad \mathbb E s^4=367/45+(14/165)(F-121/3),
+\]
+\[
+ \mathbb E R=56(77+F)/880,\qquad
+ \mathbb E T\ge\frac{336}{990}\left((9/2)^3-7+\frac{F^2/11-6F+108}{8}\right).
+\]
+In addition, conditioning on a remaining vertex $i$, a uniformly selected omitted triple comes from ten indices other than $i$. For $z_j=g_i\cdot g_j$ their sum is $-1$ and sum of squares is $g_i^\top Mg_i-1$. Sampling three without replacement thus gives
+\[
+ \mathbb E\Big(\sum_{j\text{ omitted}}z_j\Big)^2
+ =\frac7{30}(g_i^\top Mg_i-1)+\frac1{15}.
+\]
+Averaging over surviving vertices and dividing by four proves
+$\mathbb E\sum_i e_i^2=(7(F-11)+22)/165$, and hence
+$\mathbb E\sum d_i^2=72+36/5+(7(F-11)+22)/165$.
+Since $S=J'-20R-2T+2\sum d_i^2$ for the symmetric induced matrices, the resulting upper bound on the mean $S$ is a quadratic in $F$. Its derivative is at most $-371/495$ for $F\ge121/3$, and its value at $F=121/3$ is exactly $84659/270<315$. An independent check of the moment formulas on 3,960 exact rational-Gram induced submatrices also passes. Every ordered distinct eight-letter word occurs in exactly one induced eight-vertex subset. Multiplying by $\binom{11}{8}$ proves the strict bound below $(11)_8/2^7$, as required.
+\end{proof}
+\section{A twelve-vector covariance criterion}
+\begin{theorem}
+For a twelve-vector complex qubit unit-norm tight frame the same inequality is strict if $F=\tr M^2\ge95$.
+\end{theorem}
+\begin{proof}
+Omit four vertices. With $h$ their sum and $x=\|h\|^2\le16$, the remaining rows still satisfy the hypotheses of Theorem~\ref{e}. The exact averages are
+\[
+ \mathbb E x=32/11,\quad \mathbb E x^2=384/55+56F/495,\quad
+ \mathbb E\sum e_i^2=(7F-48)/165.
+\]
+For the second moment, put $y=\sum_{i<j\text{ omitted}} g_i\cdot g_j$, so $x=4+2y$. The mean of any pairwise dot product is $-1/11$, its square has mean $(F-12)/132$, and adjacent pair products have mean $(24-F)/1320$. The disjoint pair mean follows from expanding the square of the sum of all unordered pairwise dot products, which is $36$, subtracting the edge squares and twice the adjacent-pair sums, and dividing by twice the number of disjoint pairs. In the omitted four-set there are six edges, twelve unordered adjacent pairs and three unordered disjoint pairs of edges; this gives the displayed second moment. Conditioning on a surviving vertex and sampling four of the other eleven labels proves the last formula by the same finite-population calculation as above. The direct exact audit checks 3,960 rational-Gram induced subsets.
+
+Also $\mathbb E R=7(96+F)/132$ and
+\[
+ \mathbb E T\ge\frac{336}{1320}\left(125-8+\frac{F^2/12-6F+120}{8}\right).
+\]
+These follow from the full reciprocal count and covariance spectrum exactly as in the eleven-vector argument. Using $S=J'-20R-2T+2\sum d_i^2$, $\mathbb E\sum d_i^2=72+3\mathbb E x+\mathbb E\sum e_i^2$, gives
+\[
+ \mathbb E S\le \frac{19213}{55}+\frac{14}{99}F-\frac7{1320}F^2 .
+\]
+This decreases on $F\ge48$ and at $F=95$ equals $1247011/3960<315$. Multiply by $\binom{12}{8}$ for the strict sampling comparison. The case $F<95$ is not settled by this criterion.
+\end{proof}
+
+\paragraph{Scope.}
+The tight-frame order-eight case now covers qubit lengths 8--11 and at least 17, qutrit lengths 8,9 and at least 13, and dimensions at least four. Remaining qubit lengths 12--16 (at length 12, only $F<95$), and qutrit lengths 10--12. The sampling formulation of Recht--R\'e (2012), Duchi's norm-inside-expectation conjecture and Georgiev et al., arXiv:2511.02864v3 are credited. No claim for arbitrary PSD higher orders, unsquared norm-inside-expectation, global first priority, Lean, or external acceptance.
+\begin{thebibliography}{9}
+\bibitem{ten} X. Wang, A directed triangle penalty closes eighth-order sampling for ten-vector qubit tight frames, 2026. \href{https://github.com/vexpaer/justsomepaper/tree/2ed55279b3aa50097fccff448883c0cf36b04165/papers/duchi-m4-frobenius-all-dimensions/order-eight-qubit-ten}{Pinned proof and code}.
+\bibitem{partial} X. Wang, An eight-row degree-envelope and a covariance criterion for eleven-vector qubit sampling, 2026. \href{https://github.com/vexpaer/justsomepaper/tree/704ff1f47318cece235e3978ff19fa76b90bbfcb/papers/duchi-m4-frobenius-all-dimensions/order-eight-qubit-eleven-covariance}{Pinned proof and code}.
+\bibitem{rr} B. Recht and C. R\'e, Toward a noncommutative arithmetic-geometric mean inequality, COLT 2012. \href{https://proceedings.mlr.press/v23/recht12.html}{Proceedings}.
+\bibitem{ggtw} B. Georgiev, J. G\'omez-Serrano, T. Tao and A. Z. Wagner, Mathematical exploration and discovery at scale, arXiv:2511.02864v3.
+\end{thebibliography}
+\end{document}

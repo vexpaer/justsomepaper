@@ -1,0 +1,52 @@
+name: Werner-Holevo small-dimensional purity bounds
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/werner-holevo-three-copy-all-dimensions/mixed-small-purity/**'
+      - '.github/workflows/werner-holevo-mixed-small-purity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay primal and dual purity witnesses and exact 15-site gap
+        working-directory: papers/werner-holevo-three-copy-all-dimensions/mixed-small-purity
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS
+          python3 verify_small.py
+          python3 verify_gap.py
+          mkdir release
+          cp werner-purity-small.pdf release/
+          zip -q release/werner-holevo-three-copy-all-dimensions-v1.38.0-source.zip SHA256SUMS README.md PRIORITY.md werner-purity-small.pdf werner-purity-small.tex verify_small.py verify_gap.py small-replay.log certified-gap-replay.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wh-mixed-small-purity
+          if-no-files-found: error
+          path: papers/werner-holevo-three-copy-all-dimensions/mixed-small-purity/release/*
+  release:
+    if: github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: wh-mixed-small-purity
+      - name: Publish verified supplement
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=werner-holevo-three-copy-all-dimensions-v1.38.0
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 0; fi
+          gh release create "$tag" werner-purity-small.pdf "$tag-source.zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Werner-Holevo tensor norms v1.38.0: small-dimensional purity and sharp 15-site gap" --notes "Sharper finite-dimensional entanglement-cost lower bounds at d=4,5,6, exact full PPT-relaxation exponential bases at d=4,5, and a strict new 15-nonqubit-site gap certificate. Includes the unchanged numerical conclusion and corrected qutrit column convention for v1.36.0. No new Lean claims."
+

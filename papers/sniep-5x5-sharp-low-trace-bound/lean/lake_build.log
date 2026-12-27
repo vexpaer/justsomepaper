@@ -1,0 +1,112 @@
+=== Lean version ===
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+=== lake clean && lake build ===
+✔ [2/8] Built Sniep5SharpBound.RatBasic (2.7s)
+✔ [3/8] Built Sniep5SharpBound.ExtremalFamily (4.9s)
+✔ [4/8] Built Sniep5SharpBound.SupportReduction (36s)
+✔ [5/8] Built Sniep5SharpBound.PentagramConvexity (4.1s)
+✔ [6/8] Built Sniep5SharpBound.EndToEndBridges (16s)
+✔ [7/8] Built Sniep5SharpBound (274ms)
+Build completed successfully (8 jobs).
+
+=== lake env lean Audit.lean ===
+'Sniep5SharpBound.ExtremalFamily.QpolyHom_eq_scale' depends on axioms: [propext, Quot.sound]
+'Sniep5SharpBound.ExtremalFamily.Qpoly_at_S' depends on axioms: [propext, Quot.sound]
+'Sniep5SharpBound.ExtremalFamily.Qpoly_at_S_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sniep5SharpBound.ExtremalFamily.Qpoly_at_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sniep5SharpBound.ExtremalFamily.Qpoly_at_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sniep5SharpBound.ExtremalFamily.Qpoly_strictMono_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sniep5SharpBound.ExtremalFamily.Qpoly_root_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sniep5SharpBound.ExtremalFamily.Qpoly_le_zero_iff_le_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sniep5SharpBound.ExtremalFamily.Qpoly_eq_golden_shift' depends on axioms: [propext, Quot.sound]
+'Sniep5SharpBound.ExtremalFamily.prop_extremal_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sniep5SharpBound.ExtremalFamily.Qpoly_discriminant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sniep5SharpBound.ExtremalFamily.Qpoly_strict_improvement_jks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Sniep5SharpBound.ExtremalFamily.A_star_symm' depends on axioms: [propext]
+'Sniep5SharpBound.ExtremalFamily.A_star_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sniep5SharpBound.ExtremalFamily.A_star_tr' depends on axioms: [propext]
+'Sniep5SharpBound.ExtremalFamily.A_star_charpoly_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sniep5SharpBound.ExtremalFamily.A_star_charpoly_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sniep5SharpBound.ExtremalFamily.A_star_spectrum_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sniep5SharpBound.ExtremalFamily.A_star_eigenvalue_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sniep5SharpBound.SupportReduction.block3_second_eig_le_trace' depends on axioms: [propext, Quot.sound]
+'Sniep5SharpBound.SupportReduction.lemma_irred_block_4_1' depends on axioms: [propext, Quot.sound]
+'Sniep5SharpBound.SupportReduction.lemma_irred_block_3_2' depends on axioms: [propext, Quot.sound]
+'Sniep5SharpBound.SupportReduction.lemma_irred_lambda4_strict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Sniep5SharpBound.SupportReduction.lemma_kkt_licq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sniep5SharpBound.SupportReduction.lemma_kkt_alpha_zero_beta_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Sniep5SharpBound.SupportReduction.graph5_exhaustive_classification' depends on axioms: [propext, Quot.sound]
+'Sniep5SharpBound.SupportReduction.graph5_complement_duality' depends on axioms: [propext, Quot.sound]
+'Sniep5SharpBound.SupportReduction.graph5_exact_census' does not depend on any axioms
+'Sniep5SharpBound.SupportReduction.lemma_leaf_interlacing_bound' depends on axioms: [propext, Quot.sound]
+'Sniep5SharpBound.SupportReduction.det4_P5_submatrix_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sniep5SharpBound.SupportReduction.det3_C5_submatrix_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sniep5SharpBound.PentagramConvexity.gtFun_zero' does not depend on any axioms
+'Sniep5SharpBound.PentagramConvexity.gtFun_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sniep5SharpBound.PentagramConvexity.lemma_pentagram_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sniep5SharpBound.PentagramConvexity.lemma_pentagram_cos_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sniep5SharpBound.PentagramConvexity.lemma_pentagram_det_recursion' depends on axioms: [propext, Quot.sound]
+'Sniep5SharpBound.PentagramConvexity.lemma_pentagram_sign_lock' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Sniep5SharpBound.PentagramConvexity.hDeriv1_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sniep5SharpBound.PentagramConvexity.hDeriv2_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sniep5SharpBound.PentagramConvexity.lemma_convex_h_ratio_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Sniep5SharpBound.PentagramConvexity.lemma_convex_schur_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sniep5SharpBound.PentagramConvexity.lemma_convex_hessian_pd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sniep5SharpBound.PentagramConvexity.lemma_simplex_vertex_max' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Sniep5SharpBound.PentagramConvexity.lemma_trig_algebraic_factorization' depends on axioms: [propext, Quot.sound]
+'Sniep5SharpBound.PentagramConvexity.lemma_cos_ineq_iff_Qpoly_le_zero' depends on axioms: [propext, Quot.sound]
+'Sniep5SharpBound.PentagramConvexity.theorem_main_sniep5_closure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Sniep5SharpBound.EndToEndBridges.A_eps_trace_and_shift' depends on axioms: [propext, Quot.sound]
+'Sniep5SharpBound.EndToEndBridges.lemma_S0_spector_limit_closure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Sniep5SharpBound.EndToEndBridges.lemma_kkt_licq_full_5x5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sniep5SharpBound.EndToEndBridges.lemma_kkt_M_eigenaction_and_commute' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Sniep5SharpBound.EndToEndBridges.lemma_kkt_alpha_zero_comp2_impossible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Sniep5SharpBound.EndToEndBridges.lemma_kkt_alpha_zero_comp3_impossible' depends on axioms: [propext]
+'Sniep5SharpBound.EndToEndBridges.lemma_kkt_M_irreducible_of_alpha_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Sniep5SharpBound.EndToEndBridges.lemma_bipartite_weyl_bound' depends on axioms: [propext, Quot.sound]
+'Sniep5SharpBound.EndToEndBridges.graph5_proper_connected_subgraph_of_C5_is_P5' depends on axioms: [propext, Quot.sound]
+'Sniep5SharpBound.EndToEndBridges.lemma_P5_kernel_dim_le_1' depends on axioms: [propext, Quot.sound]
+'Sniep5SharpBound.EndToEndBridges.lemma_P5_contradicts_two_orth_nullvecs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Sniep5SharpBound.EndToEndBridges.lemma_C5_kernel_zero_of_04' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sniep5SharpBound.EndToEndBridges.lemma_C5_contradicts_three_orth_nullvecs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Sniep5SharpBound.EndToEndBridges.lemma_C5_forces_mu2_mu3_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Sniep5SharpBound.EndToEndBridges.lemma_pentagram_from_kkt_eigenvectors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Sniep5SharpBound.EndToEndBridges.lemma_pentagram_winding_angle_sum_2pi' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Sniep5SharpBound.EndToEndBridges.gtFun_strictMono_t' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sniep5SharpBound.EndToEndBridges.gtFun_strictAnti_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sniep5SharpBound.EndToEndBridges.theorem_equality_rigidity_diagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

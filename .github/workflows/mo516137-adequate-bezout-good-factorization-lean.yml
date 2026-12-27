@@ -1,0 +1,58 @@
+name: MO 516137 Lean and release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/mo516137-adequate-bezout-good-factorization/**'
+      - '.github/workflows/mo516137-adequate-bezout-good-factorization-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit
+        working-directory: papers/mo516137-adequate-bezout-good-factorization
+        run: |
+          unzip -q MO516137_Lean_Source.zip -d lean-build
+          cd lean-build
+          lake build
+          if grep -RE '^[[:space:]]*(sorry|admit|axiom)[[:space:]]' MO516137; then exit 1; fi
+          printf 'import MO516137.Main\n#print axioms MO516137.MO516137_complete_resolution\n' > Audit.lean
+          lake env lean Audit.lean | tee audit.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          rows = re.findall(r"depends on axioms: \[(.*?)\]", Path("audit.log").read_text())
+          assert len(rows) == 1, rows
+          assert set(filter(None, map(str.strip, rows[0].split(",")))) <= {"propext", "Classical.choice", "Quot.sound"}, rows
+          PY
+  release:
+    needs: verify
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish package
+        working-directory: papers/mo516137-adequate-bezout-good-factorization
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=mo516137-adequate-bezout-good-factorization-v1.0.0
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" paper.pdf paper.tex MO516137_Lean_Source.zip verify_mo516137.py --target "$GITHUB_SHA" --title "MO 516137 v1.0.0 (provisional)" --notes-file README.md --prerelease --latest=false
+          fi

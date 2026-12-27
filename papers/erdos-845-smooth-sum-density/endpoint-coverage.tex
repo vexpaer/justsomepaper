@@ -1,0 +1,239 @@
+\documentclass[10pt]{article}
+\usepackage[top=.74in,bottom=.72in,left=.82in,right=.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A quantitative coverage bound at the near-four endpoint of Erd\H{o}s Problem 845}
+\author{Ximing Wang (with AI assistance)}
+\date{9 December 2026}
+\begin{document}
+\maketitle
+For distinct summands $2^i3^j$, $i,j\ge0$, write $\rho(n)$ for the
+least attainable ratio of largest to smallest term. Put
+$D=2^{21}/3^{12}=3.94616147418\ldots$.
+The original question of Erd\H{o}s has been answered by
+van Doorn--Everts with strict ratio $6$ \cite{vd}.
+The companion work proves that, for $3<C<D$, the natural density of
+$\{n:\rho(n)\le C\}$ does not exist, and that any eventual universal
+or density-one spread must be at least $D$ \cite{near,class}.
+Here we constrain the size of the remaining deficit \emph{at} $D$,
+without proving that it is zero or that the natural density exists.
+
+\begin{theorem}
+At the closed ratio $D$, the fraction of missed integers has upper
+natural density at most $3\cdot10^{-174}$. The lower natural density
+of integers with \emph{exact} least spread $D$ is greater than
+$2^{131}/(63\cdot3^{447})$.
+\end{theorem}
+
+\section{Counting the unprotected inverse-limit residues}
+Use normalized target $t=n/V_k$, where $V_k=k2^k/\log 3$.
+In the scaled annulus $[x,Dx]$ let $L_j=3^j s_j$ be the least
+available weight in row $j$, with $s_j$ a power of two.
+Put $r_j=s_{j-1}/s_j$ and $s_{-1}=s_0$.
+The row digit ranges from $0$ to $Q_j-1$, where $Q_j=4$ if
+$2L_j\le Dx$ and $Q_j=2$ otherwise. The endpoint inequality
+is not strict: a collision may make an exact phase feasible
+even when its surrounding phases fail. For each fixed
+compatible residue modulo $3^j$, the sums through row
+$j-1$ are a consecutive arithmetic progression from
+$\ell$ to $u$ of length $N$ and step $3^j s_{j-1}$.
+This follows inductively from $Q_j\ge r_j$,
+which bridges neighboring sums before selecting the next residue
+\cite{profile}. In new units $3^j s_j$ the row image has width
+$r_j(N-1)+Q_j$. If its first residue offset is $z\in\{0,1,2\}$,
+the next population is
+\[
+ N'=\max\left(0,1+\left\lfloor
+ \frac{r_j(N-1)+Q_j-1-z}{3}\right\rfloor\right).
+\]
+The offset in the upper orientation is measured from the maximum
+instead of the minimum. Both use the same width. In particular the
+least possible nonzero-or-zero population is
+$\lfloor(r_jN+Q_j-r_j)/3\rfloor$.
+
+For $D\ge32/9$, a population of at least four immediately after a
+radix-two row survives all extensions of the residue
+\cite[Section~1]{atoms}. We use this lock directly and propagate
+sufficient lock thresholds backwards through twelve further rows
+of known layouts at the end of the search. At a row where the
+next minimum required population is $m$, any population of at least
+$1+\lceil(3m-Q)/r\rceil$ guarantees it after that next row.
+This backwards test can only justify discarding a fully protected
+residue cylinder.
+
+\paragraph{Exact joint enumeration.}
+For a target band $[a,b]$, choose rational phases from
+$[b/(D-2),a]$. Every one of these phases can serve every interior
+target of the band. Take the endpoints of this interval,
+all walls $w$ and $w/D$ for scaled weights $w$ in the first
+$h+12$ rows, and a midpoint between any consecutive walls.
+Retain one copy of each complete finite layout. The walls and
+midpoints are only a convenient source of a finite bank;
+the covering bound would also be valid for any smaller bank.
+In particular no discretization error is assumed to be zero.
+
+Propagate the phases jointly for each compatible prefix, branching
+on the three next digits. The states store a list of active phases,
+the population of each, and the difference of each lower carry
+from the smallest lower carry, in units
+$3^j\min s_{j-1}$. The phase bank is fixed; translate the three
+new residue choices so that they are measured relative to this
+same common origin in the new units. The shift is legitimate:
+multiplication by a dyadic power is invertible modulo $3$.
+Two identical relative states have identical multisets of
+three child states, even if their actual residue strings differ.
+Consequently combine such states, \emph{adding} the
+integer multiplicities. A branch protected by any one phase
+contributes zero to the upper bound for missed residues.
+A branch with no surviving phase is counted at its full
+lift multiplicity. Every other undischarged branch at depth $h$
+contributes its exact prefix multiplicity.
+If the total so obtained is $M$, at most $M/3^h$ of Haar
+residues lack a guaranteed surviving phase.
+Reversing all carries and taking the greatest upper carry as the
+origin gives a second arithmetic replay.
+
+\paragraph{Numerical certificate.}
+The quick replay uses $h=133$ and the twenty bands
+\[
+ \left[1+\frac{i}{20}-\frac1{1000},       1+\frac{i+1}{20}+\frac1{1000}\right],
+ \qquad 0\le i<20.
+\]
+The replays in \texttt{verify\_endpoint\_count.py} give
+$M\le31\,391\,744$ in every band, and no completely dead
+prefixes among the fixed phase banks through depth $133$.
+The last statement does not imply that no longer prefix can
+be completely dead; the first assertion bounds both longer
+failures and any other undischarged lifts.
+Because $31\,391\,744\cdot10^{55}<3^{133}$,
+this already gives a uniform deficit bound of $10^{-55}$.
+For the stronger bound use $h=500$ with band boundaries
+$1,9/8,5/4,3/2,7/4,2$, each band again enlarged by $1/1000$
+on each side. The five exact counts in
+\texttt{endpoint-deep-expected.txt} give
+$M<8\cdot10^{64}$ in each band and no dead prefixes
+in the selected phase banks through height $500$. Thus no closed modular obstruction
+exists at depth at most $500$ anywhere on the target scale.
+Because $(8\cdot10^{64})10^{174}<3\cdot3^{500}$,
+the limiting scale-profile theorem \cite{profile} and dyadic
+periodicity give the first assertion of the theorem.
+\texttt{verify\_endpoint\_count.py --deep} replays the five
+higher-depth counts. This is a bound on an asymptotic fraction,
+not an integer-by-integer verification or a claim of density one.
+In fact
+\[
+ D(D-2)=\frac{2^{22}(2^{20}-3^{12})}{3^{24}},
+ \qquad 2^{20}-3^{12}=517135,
+\]
+and the odd factor $517135>1$ is coprime to $3$.
+The nonresonance theorem in \texttt{phase-jumps.tex} implies that
+if the natural density at $D$ exists, it equals one.
+An arbitrarily small strictly positive missed fraction would
+therefore settle nonexistence at this endpoint, not simply lower a
+known density.
+
+\paragraph{Why no finite lock-only certificate can prove full coverage.}
+This limitation is structural, not simply a matter of depth.
+Consider a bank of phases in $[L,U]$ with $U/L<2$, and in
+$\mathbb Z_3$ choose the residue
+$R=\sum_{j\ge0}L_j(U)$. The series converges because every
+term in row $j$ has ternary valuation $j$.
+For every $x\in[L,U]$, the ratio $L_j(U)/L_j(x)$ is $1$ or $2$:
+the least dyadic multiple in a row grows by at most one doubling
+as the lower cutoff changes by a factor less than two.
+In the strict ratio-four window $[x,4x)$ the prescribed sum
+therefore has row offset $1$ or $2$. Every row has $Q=4$ and,
+starting from a single carry, either offset leaves population
+one. For $C<4$, each window $[x,Cx]$ is a subset of $[x,4x)$,
+so its population never exceeds one for this residue, and
+none of these phases can lock. Nonetheless at $x=U$, for example,
+this residue survives for every $C\ge2$, since
+$U\le L_j(U)<2U$. This is a surviving residue,
+not a counterexample to coverage. In fact the set of such exceptional prefixes is exponentially
+large. Let $J_h$ be the indices $j<h$ with
+\[
+ 1\le L_j(U)/U<\min(2L/U,C/2).
+\]
+Here $L_j(x)=L_j(U)$ throughout the bank, and at such a row
+either $L_j(U)$ or $2L_j(U)$ can be chosen. At every other
+row choose $L_j(U)$. The resulting $2^{|J_h|}$ prefixes are
+distinct modulo $3^h$: the first differing term has strictly
+smaller ternary valuation than every later difference.
+Each new prefix still has population one in every strict
+ratio-four phase, and survives at $x=U$ in the closed
+ratio-$C$ window. Irrational rotation gives
+$|J_h|=h\log_2\min(2L/U,C/2)+o(h)$ for $2<C<4$.
+Thus there are exponentially many genuinely surviving
+prefixes that a lock-only scheme must leave unresolved.
+A proof of full coverage must handle them without demanding
+a finite lock at every residue.
+
+\clearpage\section{A wider band of exact-spread witnesses}
+Use $R_6\bmod3^{447}$ from \cite{near}. At the same ratio
+$D$ the strict interval replay in \texttt{verify\_endpoint\_atom.py}
+rules out every phase in
+\[
+ \left[\frac{0.54736}{D-2},\ 0.55608\right]
+\]
+for this residue, with the physical coin interval $[x,Dx)$.
+It checks $1324$ weights and $903$ wall or open-cell samples,
+using explicit subset sums and a separate carry propagation.
+At the single closed phase $x=3^{26}/2^{43}$ every lift of
+$R_6\bmod3^{35}$ survives: the checked population is four
+after a radix-two row at height $35$.
+Its target band contains
+$[a',b']=[0.547361,0.556079]$ strictly in the interior.
+This inner band lies strictly inside the displayed strict-exclusion
+target band.
+
+We can count much more than the individual residue $R_6$.
+Keep its first $275$ ternary digits, and branch over every
+remaining digit through height $447$, jointly propagating
+the \emph{strict} phase layouts from the entire displayed
+competitor interval. Here all walls and all intervening cells
+must be represented, because an all-dead branch asserts
+\emph{absence} at every phase. For the first $275$ rows the
+normalized branch digits are computed from the specified
+residue by absolute carries; the rest are enumerated as above.
+To count dead prefixes only, one can also discard a branch if some active phase
+has population too high to die in the remaining
+rows even under successive lower roundings. Starting with cap
+zero at height $447$, the inverse of the minimum-rounding step
+is $k\mapsto\max(0,\lfloor(3k+2-Q+r)/r
+floor)$.
+Any phase above its cap prevents an all-dead branch by that
+height. Both orientations give exactly $2^{131}$ fully dead prefixes
+(\texttt{count\_endpoint\_atom.py}).
+There is no claim about additional failure after height $447$.
+Every one of those prefixes agrees with $R_6$ modulo $3^{35}$,
+so all have the same closed lock.
+Endpoint localization and counting the disjoint residue classes,
+then summing the preceding dyadic bands as in \cite{near},
+give lower density at least $2^{131}(b'-a')/(a'3^{447})$.
+Since $(b'-a')/a'>1/63$, the stated lower bound follows.
+It refers to exact spread, and implies positive deficits at
+each fixed $C<D$; it gives no lower bound for the closed
+deficit at $D$.
+The closed-endpoint count does give a useful comparison on
+this same band: $[2a',2b']\subset(1,9/8)$, so dyadic periodicity
+and the first entry of the deep replay give a closed missed
+fraction below $5\cdot10^{-189}$ there. The $2^{131}$
+strictly excluded cylinders give a strict missed fraction
+above $10^{-174}$ there. Both are bounds on the limiting
+scale profiles, not on every finite sample.
+
+\begin{thebibliography}{9}
+\bibitem{vd} W. van Doorn and A. R. F. Everts,
+\emph{Smooth sums with small spacings}, arXiv:2511.04585.
+\bibitem{profile} X. Wang (with AI assistance),
+\emph{The distribution of short smooth sums}, \texttt{populations.tex}.
+\bibitem{atoms} X. Wang (with AI assistance),
+\emph{Atoms in the optimal-spread law for smooth sums}, \texttt{atoms.tex}.
+\bibitem{near} X. Wang (with AI assistance),
+\emph{Positive-density obstructions near spread four}, \texttt{near-four-obstruction.tex}.
+\bibitem{class} X. Wang (with AI assistance),
+\emph{Natural-density nonexistence throughout the intermediate range},
+\texttt{density-classification.tex}.
+\end{thebibliography}
+\end{document}

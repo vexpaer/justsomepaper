@@ -1,0 +1,118 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Natural-density nonexistence throughout the intermediate range in Erd\H{o}s Problem 845}
+\author{Ximing Wang (with AI assistance)}
+\date{9 December 2026}
+\begin{document}
+\maketitle
+
+For $C>0$ let $R_C(X)$ count integers up to $X$ representable
+as a sum of distinct weights $2^i3^j$ with nonnegative integer
+exponents and with the ratio of largest to smallest weight
+at most $C$. Van Doorn--Everts proved coverage for strict
+ratio $6$, disproving Erd\H{o}s's original all-ratios
+density-zero question \cite{erdos,vd}.
+Here we classify \emph{existence} of natural density in the
+interval extending from the zero-density region to the
+strongest presently proved lower bound on the two coverage thresholds.
+
+\begin{theorem}
+For every $3<C<2^{21}/3^{12}$ the limit $R_C(X)/X$
+does not exist. There are no exceptional ratios in this interval.
+For $C\le3$, the limit is zero by the earlier threshold theorem.
+The boundary $C=2^{21}/3^{12}$ is not decided here.
+\end{theorem}
+
+\begin{proof}
+The global pair of oriented certificates \cite{one}
+left only $C_*=1+\sqrt{275/32}$ in the stated open interval.
+It satisfies $C_*(C_*-2)=243/32=2^{-5}3^5$.
+We prove that its scale profile has an upward jump
+at $t_*=2/C_*$.
+
+Put $A=3.9315098$ and $B=3.9315099$,
+viewing the decimals as exact rationals.
+The certificate checks
+$A(A-2)<243/32<B(B-2)$, so $A<C_*<B$.
+Use the residue $R\bmod3^{438}$ in
+\texttt{verify\_no\_density.py}; it is specified in full
+as a decimal integer and not obtained from a numerical
+simulation. The following two statements hold:
+\begin{enumerate}
+\item At ratio $A$, phase $x=2/A$ has $121$ compatible
+partial sums after the first $438$ ternary rows.
+\item At ratio $B$, no phase
+\[
+ x\in\left[\frac{2}{B(B-2)},\frac2B\right)
+\]
+has a compatible sum through the first $438$ rows
+when both coin-window endpoints are included.
+(The upper endpoint of the \emph{phase interval} is omitted.)
+\end{enumerate}
+The replay examines $1664$ phase tests for the second
+statement, consisting of all included walls and one
+midpoint for every open cell. At each phase it propagates
+explicit subset sums, keeping only the prescribed residue
+modulo $3^{j+1}$ after row $j$. Denominators are powers of
+two and are cleared by multiplication by a unit modulo $3$.
+It finds zero surviving competing phases and reproduces
+the winning population.
+
+For $t<t_*$ sufficiently close to $t_*$, any eligible
+phase $x\in[t/(C_*-2),t]$ has normalized value
+$y=C_*x/2$ in $[1/(B-2),1)$, since $C_*<B$.
+The phase $x'=2y/B$ lies in the tested competing range,
+and
+\[
+ [x,C_*x]=[2y/C_*,2y]\subseteq[2y/B,2y]=[x',Bx'].
+\]
+Thus no lift of the residue can cover targets just below
+$t_*$. At the phase $x=2/C_*$, on the other hand,
+the winning window $[2/C_*,2]$ contains the verified
+window $[2/A,2]$. A positive conditional Haar measure
+of lifts of the prefix survives forever in this
+fixed phase: successive upper roundings and positive
+drift can bring the population to arbitrarily large
+normalized length, where the late-death bound is less
+than one \cite{profiles}. Those lifts cover a target
+interval immediately to the right of $t_*$.
+
+The possible ends of individual covered intervals
+lie in $(C_*-2)\{2^i3^j:i\in\mathbb Z,\ j\ge0\}$;
+this is the pure-jump profile theorem \cite{jumps}.
+For an end to coincide with $t_*$, its required weight
+would be $2/[C_*(C_*-2)]=64/243$, whose ternary exponent
+is negative. There is therefore no cancelling negative
+jump at $t_*$. The averaged profile has a strictly
+positive jump and cannot be constant almost everywhere.
+Its integrated scaling limit consequently precludes
+natural density \cite{profiles}. This eliminates the
+last ratio left by \cite{one}.
+\end{proof}
+
+\paragraph{Verification.}
+Run \texttt{python3 verify\_no\_density.py} together with
+the preceding certificate replays. The tests are exact,
+but the new analytic results are not formalized in Lean.
+The result concerns convergence of a density, not the
+minimum spread sufficient for almost-everywhere or
+eventual universal coverage.
+
+\begin{thebibliography}{9}
+\bibitem{erdos} T. F. Bloom, \emph{Erd\H{o}s Problem 845},
+\url{https://www.erdosproblems.com/845}.
+\bibitem{vd} W. van Doorn and A. R. F. Everts,
+\emph{Smooth sums with small spacings}, arXiv:2511.04585.
+\bibitem{profiles} X. Wang (with AI assistance),
+\emph{The distribution of short smooth sums}, \texttt{populations.tex}.
+\bibitem{jumps} X. Wang (with AI assistance),
+\emph{Log-periodic jumps and nonexistence of natural density},
+\texttt{phase-jumps.tex}.
+\bibitem{one} X. Wang (with AI assistance),
+\emph{A single possible natural-density resonance},
+\texttt{last-resonance.tex}.
+\end{thebibliography}
+\end{document}

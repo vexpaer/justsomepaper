@@ -1,0 +1,7 @@
+[Suite 1 PASS] Exact |M(H)| <= |E(H)| and pairwise-closure equivalence verified across 1000 induced-H7-free graphs (d=2..6, max |M|/|E|=0.7500).
+[Suite 2 PASS] 32 high-d end-to-end packings at exact p=q=3d+3 (d in {3,4,5,6,7,8,10,12}, unit & blow-ups, tau in {2,3}): 80 dijoins verified, 0 total swaps, 0 upward creations, 0 stalls.
+[Suite 3 PASS] 20 adversarial top-level forced-bad chain instances at exact p=q=3d+3 (d in {6,8,10,12}, tau in {2,3,4}): 20 repairs, max swaps/(tau*|M(H)|)=0.0357 <= 1.0, 0 upward creations, 0 stalls.
+[Suite 4 PASS] Exact harmonic charging inequality 2*H_m/(m+1) <= 1 verified for all 1 <= m <= 1000 (equality iff m in {1,2}).
+[Suite 5 PASS] 4 explicit multi-level chain cascade instances at exact p=q=3d+3 (d in {4,6,8,10}, tau=2): 8 total swaps, 24 real downward-blocker cascades resolved monotonically, 0 upward creations, 0 stalls.
+
+ALL 5 SUITES PASSED in 1.11s (0 errors, 0 stalls, 0 upward creations).

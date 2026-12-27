@@ -1,0 +1,206 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage[pdfauthor={Ximing Wang},pdftitle={The exact two-core Werner PPT atlas},colorlinks,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title{The exact two-core Werner PPT atlas\\
+\large Arbitrary dimensions and every maximally entangled rank}
+\author{Ximing Wang}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We compute the optimum overlap of a PPT state with the product of
+two antisymmetric Werner projectors and a maximally entangled projector,
+for all ordered local dimensions $a\ge b\ge3$ and every ancillary rank
+$m\ge1$. The formula is piecewise rational on three transition scales
+$a/b$, $a$, and $ab$, with three explicit exceptional dimension
+profiles. It gives an exact PPT relative-entropy formula for every
+antisymmetric product with two nonqubit sites and any number of singlets.
+For every common ancillary rank $m\ge2$, two qutrits uniquely minimize
+the nontrivial PPT-to-separable overlap ratio among all one- and two-core
+profiles.
+\end{abstract}
+
+\section{Complete exact atlas}
+Write $H(a,b;m)$ for the PPT overlap of
+$P_-(a)\otimes P_-(b)\otimes \Phi_m$ with the cut grouping
+all first parties on one side. The projector $\Phi_m$ is rank one with
+equal Schmidt coefficients; $m=1$ means that the ancillary factor is
+absent. Define $w=(a-1)(b-1)$, $D=ab$, $Q=(1+2/a)(1+2/b)$,
+$C_v=(a-2)(b-2)$, and
+\[
+ \begin{split}
+ L_1 &= (b-1)[a(b+2)m/b+a-2],\\
+ L_2 &= m[a(b-1)(b+2)/b+2]+a(b-2)(b+1)/b-2(b-1),\\
+ L_3(C)&=mQw+C(1-m/D).
+ \end{split}
+\]
+\begin{theorem}
+For all $a\ge b\ge3$ and $m\ge1$ integers, $H(a,b;m)=w/L$, with
+\[
+ L=\begin{cases}
+ mQw & m\ge D,\\
+ L_1 & 1\le m\le a/b,\\
+ L_3(C_v)& a/b\le m\le D,\quad C_v<4,\\
+ L_2 & a/b\le m\le a,\quad C_v\ge4,\\
+ L_3(4)&a\le m\le D,\quad C_v\ge4.
+ \end{cases}
+\]
+The formulas agree on their common boundaries. The exception $C_v<4$
+means exactly $(a,b)=(3,3),(4,3),(5,3)$.
+\end{theorem}
+
+\begin{proof}
+The arbitrary-core Bell-threshold theorem~\cite{threshold} gives the
+saturated phase $m\ge D$. In the eight-sector moment LP let the columns
+be ordered by isotropic block $V,U$ and then by the sign pattern
+$--,-+,+-,++$. The four Werner moment rows are the empty subset,
+first site, second site and both sites. Put
+\[
+ N=\begin{pmatrix}
+ 1&1&1&1\\
+ 1-a&1-a&1+a&1+a\\
+ 1-b&1+b&1-b&1+b\\
+ (1-a)(1-b)&(1-a)(1+b)&(1+a)(1-b)&(1+a)(1+b)
+ \end{pmatrix},
+ \quad M=\begin{pmatrix}(m+1)N&N\\(1-m)N&N\end{pmatrix}.
+\]
+Let the weight vector $W$ in each block be
+$(w,(a-1)(b+1),(a+1)(b-1),(a+1)(b+1))$.
+Normalize $q_0=1$ and minimize $W^Tq$ under $q\ge0,Mq\ge0$.
+If $m=1$, one can embed any physical competitor using $U=0$.
+Conversely each optimum constructed below has $U_{--}=0$; averaging
+the two moment blocks gives $N(U+V)\ge0$, which realizes the same
+objective unassisted. For $m>1$ the LP is an exact twirl.
+
+For $L_1$ and $L_2$, respectively, choose the primal positive-column
+and dual positive-row index sets (zero-based)
+\[
+ (C,I)=(\{2,3,6,7\},\{1,2,4,7\}),\qquad
+       (\{3,6,7\},\{1,2,4\}).
+\]
+Weights may vanish at endpoints. Set
+$q_C=-M_{I,C}^{-1}M_{I,0}$,
+$\lambda_I=M_{I,C}^{-T}W_C$, and all unspecified coefficients to zero.
+The nonzero entries for the first certificate are
+\[
+ \begin{aligned}
+ q_C&=\frac{(a-bm,\ a(b-1),\ a(m^2-1),\ a(b-1)(m^2-1))}{bm(a+1)},\\
+ \lambda_I&=\frac{(b^2-1,\ a+1,\ (a+1)(b^2-1),\ 1)}{2b}.
+ \end{aligned}
+\]
+The nonzero entries of $Mq$ occur in rows $0,3,5,6$; they are
+$2a(m+1)/(a+1)$, $2a(b-1)(m+1)$, $2a(m-1)$ and
+$2a(b-1)(m-1)/(a+1)$.
+The nonzero entries of $W-M^T\lambda$ off column $0$ occur in
+columns $1,4,5$: they are
+$(b+1)[a(b-2)(m+1)-2b]/b$, $(a-2)(b-1)$, and $(a-2)(b+1)$.
+These are nonnegative when $1\le m\le a/b$ since $a(b-2)\ge b$.
+Column $0$ gives $L_1$, and complementary equalities prove optimality.
+
+For the second certificate put $A=a/b$ and $Z=(a-2)(b-2)-4$.
+The entries at $C$ and $I$ are
+\[
+ \begin{split}
+ q_C &=\left(\frac{a-m}{m(a+1)},\
+        \frac{(a-b)(m+1)}{b(a+1)},\
+        \frac{(m+1)\{m[a(b-1)+b]-ab\}}{bm(a+1)}\right),\\
+ \lambda_I &=\left(\frac{(b-2)(b+1)}{2b},\
+         \frac{a+1}{b},\ \frac{(a+1)(b+1)}2\right).
+ \end{split}
+\]
+Here the last brace in $q_C$ at $m=A$ is $a(b-1)(A-1)\ge0$.
+The nonzero $Mq$ entries in rows $0,3,5,6,7$ are respectively
+\[
+ \frac{2a(m+1)}{a+1},\quad 2a(b-1)(m+1),\quad 2a(m-1),\quad
+ \frac{2\{m[a(b-1)+2b]-a(b+1)\}}{a+1},\quad 4(bm-a).
+\]
+The brace again takes the nonnegative value $a(b-1)(A-1)$ at $m=A$.
+The nonzero off-target residuals in columns $1,2,4,5$ are
+\[
+ \frac{(b+1)[a(b-2)(m+1)-2b]}b,\quad 2m(a+1),\quad
+ \frac{a(b-2)(b+1)}b-2(b-1),\quad \frac{(b+1) Z}b .
+\]
+The third is at least $b(b-3)$ by $a\ge b$. Hence the dual, primal and
+slacks are nonnegative for $A\le m\le a$ and $Z\ge0$. Their exact
+objective is $L_2$.
+
+For $C_v\ge4$ use the $C_t=4$ witness from the threshold theorem when
+$a\le m\le D$: an all-minus $V$ and the single correction at the full
+subset. All its masses are nonnegative exactly when $D/m-1\le b-1$.
+The lower bound of that theorem makes it optimal, including the cost
+tie. For $C_v<4$ one has $b=3$ and $3\le a\le5$. The all-plus $V$
+correction is feasible throughout $A\le m\le D$: here
+$D/m-1\le8=b^2-1$,
+the smaller odd-moment bound is $2(a+1)\ge8$, and the
+all-plus constraint is $(D/m-1)^2\le8(a^2-1)$, also automatic.
+Its exact objective is $L_3(C_v)$. The common boundaries admit both
+witnesses, which proves agreement.
+\end{proof}
+
+\section{Sharp ratio at every ancillary rank}
+The separable support for this target is $(b-1)/(2bm)$.
+For completeness, the two-antisymmetric-factor range is contained in
+the symmetric subspace for the double swap. Maximizing a product
+overlap in this range can be achieved by two identical vectors by
+Takagi factorization of the symmetric coefficient matrix. For identical
+unit tester vectors the antisymmetric two-site product expectation is
+$(1-\Tr \sigma^2)/2$, where $\sigma$ is one reduced state of the
+tester. Its rank is at most $b$, and a flat rank-$b$ tester makes the
+purity $1/b$; hence the unassisted optimum is $(b-1)/(2b)$
+(see also~\cite{two}). Bell contraction contributes exactly $1/m$
+as in~\cite{threshold}. One nonqubit dimension $d$ instead
+gives separable overlap $1/(2m)$, and PPT overlap
+$(d-1)/(dm+d-2)$ for $m\le d$, and $d/[m(d+2)]$ for $m\ge d$~\cite{bell}.
+For any fixed core $mH_m$ is nondecreasing: the equivalent
+constraints on the rescaled target block $Z=mT$ and auxiliary block
+$S$ are $S\ge Z/m$, $S^\Gamma\ge\pm Z^\Gamma$ and $\Tr S=1$.
+They relax as $m$ increases. The same criterion at $m=1$ follows
+by taking $S=Z$, or replacing a feasible $S\ge Z$ by the PPT state $S$
+and using that the overlap is positive. This monotonicity is also
+immediate from the atlas branches.
+
+\begin{theorem}
+Fix an integer $m\ge2$ and allow one or two nonqubit antisymmetric
+factors. The minimum PPT-to-separable overlap ratio is
+$12m/(11m+1)$ for $2\le m\le9$ and $27/25$ for $m\ge9$.
+The unique minimizing dimension multiset is $\{3,3\}$.
+\end{theorem}
+\begin{proof}
+If $b\ge4$, replacing $a$ by $b$ decreases the PPT optimum (both
+spaces locally embed, preserving PPT) and leaves the separable value
+unchanged. In equal dimension $d=b\ge4$, for $2\le m\le4$ the
+resulting ratio is
+$2m(d-1)/(dm+d+m-3)$, increasing in $d$ for $m>1$.
+At $d=4$, for $m=2,3$ this is strictly greater than the two-qutrit
+ratio. For every $m\ge4$ it is at least its $m=4$ value, which is
+$8/7>27/25$.
+If $b=3$ and $a\ge4$, monotonicity in $a$ reduces comparison to
+$(4,3)$. In the range $2\le m\le9$ its PPT value
+$36/(89m+12)$ exceeds $4/(11m+1)$ for $(3,3)$ since $40m>12$.
+Above nine the latter ratio is constant, whereas the former is
+nondecreasing and strictly larger already at nine.
+For one nonqubit dimension the normalized ratio at $m=2$ is at
+least $8/7$ (minimize the single-site expression at $d=3$), so
+the same is true for all $m\ge2$. This is again strictly above
+the two-qutrit ratio. The value at $(3,3)$ is given by the atlas.
+\end{proof}
+When $m=2^k$ this includes exactly two nonqubit sites and $k$ qubit
+singlets. The unrestricted three-nonqubit overlap is not asserted.
+The twirled relative-entropy difference is $\log_2$ of the ratio.
+The analytic identities above and independent rational evaluations in the
+accompanying verifier do not require optimization software.
+
+\begin{thebibliography}{9}
+\bibitem{threshold} X. Wang,
+\href{https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.33.0}{Exact Bell thresholds for heterogeneous Werner products}, v1.33.0 (2026).
+\bibitem{two} X. Wang,
+\href{https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.19.0}{Unequal-dimension three-factor norms}, v1.19.0 (2026); the two-site sublemma.
+\bibitem{bell} X. Wang,
+\href{https://github.com/vexpaer/justsomepaper/releases/tag/ppt-bell-assistance-v1.1.0}{PPT relative entropy with Bell assistance}, v1.1.0 (2026).
+\bibitem{rains} E. M. Rains,
+\href{https://arxiv.org/abs/quant-ph/0008047}{A semidefinite program for distillable entanglement}, IEEE Trans. Inform. Theory 47 (2001).
+\end{thebibliography}
+\end{document}

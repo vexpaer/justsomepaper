@@ -1,0 +1,77 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang}}
+\title{Rank-ten third, fourth, and fifth ternary-layer obstructions for odd distinct coverings}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 27, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For hypothetical finite distinct odd coverings with period $Q$ and exactly ten distinct prime factors, we give additional constraints at ternary heights three, four and five, uniformly for every finite quinary height. At height three, $17,19\mid Q$, and at least one of $11^2,13^2$ divides $Q$. At height four, $v_7=1$ forces $19,23\mid Q$, while $v_{11}=1$ forces $19\mid Q$. At height five, absence of 17 forces $7^2 11^2\mid Q$. The previously established uniform-quinary convex comparison with explicit rational certificates yields these restrictions. The unrestricted conjecture remains open.
+\end{abstract}
+\begin{theorem}
+Let $Q$ be the lcm of pairwise distinct odd moduli greater than one of a finite covering of the integers. Suppose $\omega(Q)=10$. Then
+\begin{align*}
+v_3(Q)=3&\implies 17\cdot19\mid Q,\quad (11^2\mid Q\ \text{or}\ 13^2\mid Q),\\
+v_3(Q)=4,\ v_7(Q)=1&\implies 19\cdot23\mid Q,\\
+v_3(Q)=4,\ v_{11}(Q)=1&\implies19\mid Q,\\
+v_3(Q)=5,\ 17\nmid Q&\implies 7^2\cdot11^2\mid Q.
+\end{align*}
+\end{theorem}
+\section{Support reduction and proof}
+Previous results~\cite{forced,uniform,rankten} establish $v_5(Q)\ge2$ and $3,5,7,11,13\mid Q$ at rank ten. At $v_3=4$ absence of 17 forces $7^3\cdot11^2\cdot13^2\mid Q$; hence if $v_7=1$ or $v_{11}=1$ then 17 occurs. Let $P$ denote the first eight primes from 7, or the first eight after omitting 17, 19, or 23, denoted respectively $P_{\neg17},P_{\neg19},P_{\neg23}$. Actual sorted supports coordinatewise dominate the reference supports; each bounded exponent is on a confirmed mandatory prime, not an arbitrarily substituted coordinate. Thus use $P_{\neg19}$ at height three only after the absence-of-17 exclusion; at height four with $v_7=1$ or $v_{11}=1$ use $P_{\neg19}$ since 17 occurs. The $P_{\neg23}$ mask with $v_7=1$ follows after forcing 19.
+\par
+We apply the exact dominated convex comparison from~\cite{rankten}, at $h=v_3$ with surviving branches obtained from $(2\cdot3^{h-2},3^{h-1})$ by assigning each deletion of size $3^{h-3},\ldots,1$ to either branch. With sizes $(l_0,l_1)$ set $m_0=l_0/(l_0+l_1)$ or $m_0=15l_0/(15l_0+11l_1)$, $m_1=1-m_0$, and $u_{b,d}=\min(m_b,m_b3^{h-d}/l_b)$. The quinary dominating thresholds are $r_b5^{-e}$ with $r_0=4/3$ and $r_1=4/3$ or $20/11$. The two-coordinate loss and later stage formula are
+\[
+ L_{35}=\mathbf1_{\mathrm{unshifted}}(4/15)m_0+
+ \max_b(r_bu_{b,1}/20)+\sum_{d=2}^h\max_b(r_bu_{b,d}/4),
+\]
+\[
+ L_i=\max_A \mathbf E\max_D\sum_b\int_0^{m_b}
+ (1-c_i+c_i\sigma_i Z_b(v))_+\,dv,
+\]
+where $\sigma_i=\sum_{e=1}^{a_i}p_i^{-e}$, $U_b=(1+T_{5,b})u$, $u=\prod_{j<i}(1+T_j)$ for earlier nonternary, nonquinary primes, and $U_*=\min(U_0,U_1)$;
+\[
+ Z_b(v)=U_b+\sum_{d=1}^h[U_b-U_*+\mathbf1_{A_d=b}+(U_*-1)\mathbf1_{D_d=b}]\mathbf1_{v\le u_{b,d}}.
+\]
+Both bit masks range over $\{0,1\}^h$. The thresholds for $T_j$ are $c_jp_j^{-e}$, with truncation at the specified exponent. Unrestricted exponents may be enlarged to infinity by stochastic domination; the stage integrand is increasing in $\sigma_i$ and the threshold variables. The affine tail and common quinary uniform coupling are the same as in~\cite{rankten}. Use
+\[
+ (c_i)=(3/2,53/32,3/2,7/4,15/8,35/16,37/16,5/2).
+\]
+The computation uses exact masses and moments of product counts above $64$, where every hinge is affine. It retains five quinary levels and adds the rigorous omitted contribution
+\[
+ c_i\sigma_i(h+1)\prod_{j<i}(1+c_j\sigma_j)
+ \left(\frac{m_0}{3\cdot5^5}+\frac{m_1r_1}{4\cdot5^5}\right).
+\]
+Thus no finite quinary height is assumed. An actual cover would require $L_{35}+\sum_iL_i\ge1$.
+\par
+The exact independent BigInt replay extends the pinned joint comparison verifier to the ten masks below. Every upper bound is rounded upward to $10^{-9}$; each branch is separately checked.
+\begin{center}
+\begin{tabular}{clllr}
+\toprule
+Test & $h$ & Support & finite caps & Upper bound\\\midrule
+24a &3&$P$&$7:1$&0.944537521\\
+24b &3&$P_{\neg17}$&none&0.931817568\\
+24c &3&$P_{\neg19}$&none&0.963393785\\
+24d &3&$P$&$11:1,13:1$&0.996473027\\
+24e &4&$P_{\neg17}$&$7:2$&0.985965681\\
+24f &4&$P_{\neg19}$&$7:1$&0.907859099\\
+24g &4&$P_{\neg23}$&$7:1$&0.950633030\\
+24h &4&$P_{\neg19}$&$11:1$&0.990450790\\
+24i &5&$P_{\neg17}$&$7:1$&0.902448614\\
+24j &5&$P_{\neg17}$&$11:1$&0.984885108\\\bottomrule
+\end{tabular}
+\end{center}
+Tests 24a and 24e are redundant controls: the former is already implied at rank at most ten and $h=3$ by~\cite{forced}; the latter follows from~\cite{rankten}. The remaining eight masks prove the theorem, with the reference support substitutions justified above. This gives 68 new exact comparisons and 12 redundant positive controls, rather than ten new results.
+\section{Scope and priority}
+The prior proof and caps are reused. Earlier rank-ten height-three masks at the pinned repository concern particular joint values of $v_5,v_7$; here no such caps appear and the new conditions on 17 and 19 are unconditional within the layer. Earlier rank-nine conclusions cannot be transferred to rank ten. Schroeder's rank-nine theorem and Fang's reported global $Q>10^{15}$ lower bound are credited. The result does not improve that global floor or resolve Erd\H{o}s Problem 7. Targeted literature checking did not reveal equivalent conditional restrictions, but is not an exhaustive priority guarantee. Gemini2 Round 18 provided candidate masks; independent replay and overlap checking retained eight. AI assistance used in research and verification; no Lean claim.
+\begin{thebibliography}{9}
+\bibitem{forced} X. Wang, Forced Small Primes and Joint Valuation Constraints, commit 45970ab9.
+\bibitem{uniform} X. Wang, Uniform Quinary Height Divisibility, commit 7c74a1e6.
+\bibitem{rankten} X. Wang, Rank-ten fourth-layer masks, commit 1a857cf03615ba51de327516deb69ae39f2122ee.
+\bibitem{schroeder} M. Schroeder, Nine prime divisors in odd distinct coverings, \url{https://doi.org/10.5281/zenodo.22759614}.
+\bibitem{fang} C. Fang, The least common multiple of an odd distinct covering exceeds $10^{15}$, \url{https://hexagonmath.org/pdf/2612.01077v1}.
+\end{thebibliography}
+\end{document}
+

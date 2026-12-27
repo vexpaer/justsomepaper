@@ -1,0 +1,106 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={An optimal single-rung-colour decomposition of tree prisms}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{remark}{Remark}
+\title{An optimal single-rung-colour decomposition of tree prisms}
+\author{Ximing Wang}
+\date{December 22, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every finite nonempty forest $T$ of maximum degree $d$, we give a direct
+optimal linear-forest decomposition of the prism $K_2\square T$, with all
+rungs in one colour class. In particular the earlier manuscript's interval for
+odd $d\ge 3$ collapses to $(d+1)/2$. This is an independent constructive
+refinement, not a first claim to the numerical linear arboricity theorem.
+\end{abstract}
+
+\begin{theorem}
+Let $T$ be a finite forest with at least one vertex, and let $d=\Delta(T)$.
+Then
+\[
+\operatorname{la}(K_2\square T)=
+\begin{cases}
+2,&d=1,\\
+\lceil(d+1)/2\rceil,&d\neq 1.
+\end{cases}
+\]
+In every case the edge partition can be chosen with all the vertical edges
+in a single linear forest.
+\end{theorem}
+
+\begin{proof}
+The prism has maximum degree $d+1$, and each linear forest contributes
+degree at most two. When $d=1$, an edge of $T$ gives a square in the prism,
+so one linear forest is impossible. If $d=0$, the prism is a matching.
+For positive even $d=2k$, properly edge-colour $T$ in $2k$ colours,
+pair the colour classes in both horizontal layers, and take all vertical
+edges as a separate forest. A union of two matchings in a forest is
+a linear forest; each paired class consists of two disjoint copies.
+For $d=1$, the two horizontal copies and the vertical matching are
+two linear forests, so the exceptional value is attained.
+
+It remains to consider $d=2k+1$ with $k\ge 1$. Properly edge-colour
+$T$ with $d$ colours, whose matchings we denote $M_0,\ldots,M_{2k}$.
+Such a colouring is obtained by rooting each tree and assigning different
+available colours to its child edges, excluding its incoming colour.
+Select $M_0,M_1,M_2$. In layer zero, colour the edges of
+$M_0\cup M_2$ red and $M_1$ blue; in layer one, colour $M_0\cup M_1$
+red and $M_2$ blue. Put every rung in blue.
+The remaining $2k-2$ matchings are paired as
+$(M_3,M_4),\ldots,(M_{2k-1},M_{2k})$, each pair giving one forest
+in the disjoint horizontal layers.
+\newpage
+Red and all paired classes are acyclic of maximum degree two.
+In blue, each vertex has precisely one vertical edge and at most one
+horizontal edge, so its degree is at most two. Contract every vertical
+edge of the blue graph. The resulting graph is exactly the subforest
+$M_1\cup M_2$ of $T$: each projected edge occurs only once, since one
+of these matchings occurs in layer zero and the other in layer one.
+Contraction introduces no loops or parallel edges. A blue cycle would
+project to a nonempty closed trail with no repeated edges (the vertical-only
+subgraph is a matching), impossible in a forest. Thus blue is a linear forest.
+The $2+(k-1)=k+1$ classes partition the edges. The lower bound
+gives equality.
+\end{proof}
+
+\begin{remark}[Constructive complexity]
+The colouring above can be constructed by a rooted traversal with lists of
+available colours. There is no optimisation search: each colour at a vertex
+is chosen at most once, and only one colour is excluded by its parent edge.
+The total number of edge assignments is linear in the size of the prism
+(and the assignment can be implemented using consecutive integers, skipping
+the parent colour).
+\end{remark}
+
+\section*{Scope and reproducibility}
+The numerical formula is already a consequence of Wu's exact result for
+series-parallel graphs of maximum degree at least three; a tree prism has
+treewidth at most two. For each parent $u$ and child $v$, attach the
+two bags $\{u_0,u_1,v_0\}$ and $\{u_1,v_0,v_1\}$ successively to
+a bag containing the parent rung; begin with the root rung as a bag. The previously documented Liu--Metsidik result also treats
+the Cartesian tree--path product. The contribution here is the explicit
+uniform colour construction, with a single class carrying every rung.
+The script \texttt{verify\_prism.py} independently checks edge coverage,
+degree, absence of cycles and the optimal count on all labelled trees of
+order at most eight and 3,000 reproducible random larger trees (283,393
+instances). The new odd-degree assertion, including the common rung colour,
+is also verified in Lean 4.36.0 by
+\texttt{problem42a\_two\_single\_rung\_color}; the even and exceptional cases
+above are mathematical, not claimed as newly formalized here.
+
+\begin{thebibliography}{9}
+\bibitem{Wu} J. Wu, The linear arboricity of series-parallel graphs,
+\emph{Graphs Combin.} 16 (2000), 367--372.
+\href{https://doi.org/10.1007/s373-000-8299-9}{DOI}.
+\bibitem{Liu} Z. Liu and M. Metsidik, Linear arboricity of lexicographic
+products of trees and paths, \emph{Advances in Applied Mathematics} 11
+(2022), 8171--8182. \href{https://doi.org/10.12677/aam.2022.1111865}{DOI}.
+\bibitem{Tanaka} Y. Tanaka, Towards the linear arboricity conjecture:
+graph products, \emph{JCMCC} 130 (2026), 79--87.
+\href{https://doi.org/10.61091/jcmcc130-05}{DOI}.
+\end{thebibliography}
+\end{document}

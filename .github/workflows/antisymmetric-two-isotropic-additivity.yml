@@ -1,0 +1,50 @@
+name: Two-site isotropic formation
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/antisymmetric-ququart-exact-cost/two-isotropic-additivity/**'
+      - '.github/workflows/antisymmetric-two-isotropic-additivity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify the source and replay exact supporting checks
+        working-directory: papers/antisymmetric-ququart-exact-cost/two-isotropic-additivity
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS
+          python verify_two_isotropic.py | diff -u exact-replay.log -
+          mkdir release
+          cp two-isotropic-additivity.pdf release/
+          zip -q release/antisymmetric-ququart-exact-cost-v1.7.0-source.zip SHA256SUMS README.md PRIORITY.md CITATION.cff two-isotropic-additivity.tex two-isotropic-additivity.pdf verify_two_isotropic.py exact-replay.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: antisymmetric-two-isotropic-additivity
+          if-no-files-found: error
+          path: papers/antisymmetric-ququart-exact-cost/two-isotropic-additivity/release/*
+  release:
+    if: github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: antisymmetric-two-isotropic-additivity
+      - name: Publish source and paper
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=antisymmetric-ququart-exact-cost-v1.7.0
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 0; fi
+          gh release create "$tag" two-isotropic-additivity.pdf "$tag-source.zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Entanglement of formation is additive for any pair of isotropic states v1.7.0" --notes "Proves additivity for any pair of isotropic states, even with different dimensions and fidelities; gives a correlated-state marginal converse and exact sharp two-factor tracial depolarizing log-Sobolev tensorization. No new Lean coverage or all-copy assertion."

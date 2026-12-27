@@ -1,0 +1,489 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\EE}{\mathbb E}
+\title{Exact projective-simulation visibility of diffuse Gaussian measurements}
+\author{Ximing Wang\\\small With AI assistance}
+\date{December 8, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We compute the asymptotic depolarizing visibility of a diffuse Gaussian
+rank-one quantum measurement completed by orthogonal flag projectors.
+When the flag-to-core dimension ratio tends to \(\gamma\), the answer
+is a scalar clipping formula in the quarter-circle law, the same for
+lumped and individually labeled flags. It interpolates between
+\(64/(9\pi^2)\) without flags and \(1/4\) with many flag dimensions.
+The upper bound uses a rank-constrained singular-value distance;
+the lower bound constructs native projective measurements, tracking
+the distinguished flag label even in directions used for dilation.
+The formula concerns this random family, not a minimax assertion over
+all measurements at fixed finite aspect ratio.
+\end{abstract}
+\section{Statement}
+Let \(C=\mathbb C^m\), \(F=\mathbb C^{f}\), and \(D=m+f\).
+Write \(u_1,\ldots,u_n\) for independent uniform unit vectors of \(C\),
+where \(n=m^{10}\), and put \(\beta=m/n\),
+\(S=\beta\sum_i u_i u_i^*\), and \(E_i=\beta S^{-1/2}u_i u_i^*S^{-1/2}\).
+The core effects are \(E_i\oplus0\); add orthogonal projector effects
+summing to \(I_F\). For an effect \(M_j\) at visibility \(v\), the noisy
+effect is \(M_j(v)=vM_j+(1-v)\tr(M_j)I_D/D\).
+The critical visibility \(v^*\) is the largest \(v\) for which these
+effects are a convex combination of projective measurements on
+\(C\oplus F\), with classical outcome relabeling and no initialized ancilla.
+Relabeling can be made deterministic in each component by refining the
+classical mixture.
+
+Let \(Y\) have density \(\sqrt{4-y^2}/\pi\) on \(0\le y\le2\); then
+\(\EE Y^2=1\) and \(J=\EE Y=8/(3\pi)\). Define
+\[
+ d_a(y)=\min(ay,1),\qquad B(a)=\EE[Yd_a(Y)],\qquad U(a)=\EE[d_a(Y)^2].
+\]
+\begin{theorem}\label{t:main}
+If \(f/m\to\gamma\in[0,\infty]\), then \(v^*\to V(\gamma)\) in
+probability, uniformly over the choices of orthogonal flag splitting.
+Here \(V(0)=J^2\), \(V(\infty)=1/4\), and for \(0<\gamma<\infty\),
+\[
+ V(\gamma)=B(a)^2,\qquad
+ (1+\gamma)U(a)=1+\gamma B(a)^2,\qquad a>\tfrac12 .
+ \tag{1}\label{e:root}
+\]
+The solution \(a\) is unique. In particular,
+\[
+ V(\gamma)=\frac14+
+ \left(\frac{315\pi}{4096}\right)^{2/7}\gamma^{-2/7}
+ +o(\gamma^{-2/7})\qquad(\gamma\to\infty).
+ \tag{2}\label{e:asym}
+\]
+\end{theorem}
+We use the native-simulation convention of \cite{OGWA,CB,KO}.
+He \cite{He} used a mean projector-rank constraint for flagged
+finite-core witnesses. The highly flagged minimax limit was established
+in the companion manuscript \cite{quarter}. Montanaro \cite{Mont}
+encountered \(64/(9\pi^2)\) in random pure-state discrimination; our
+no-flag endpoint recovers this spectral constant in a different,
+exact noisy-measurement simulation problem.
+
+\section{Upper bound: singular-value distance and a rank perspective}
+In a projective component, compress the signal effects to \(L_i\) on
+\(C\), so \(\sum_i L_i\preceq I_C\). Let \(k\) count the nonzero signal
+projectors before compression; let \(T_i\) be the ray of \(E_i\), and put
+\[
+ b_i=\tr(T_iL_i),\qquad b=\sum_i b_i,\quad
+ t=\sum_i\tr((I_C-T_i)L_i),\quad X=\sum_i b_iT_i.
+\]
+Thus \(0\le b_i\le1\), \(0\le b\le\min(m,k)\). With the horizontal
+concatenations \(A=[L_i^{1/2}]\), \(B=[T_iL_i^{1/2}]\), we have
+\(\|A\|\le1,\ BB^*=X,\ \tr(A B^*)=b\). For \(q\ge0\), singular-value
+clipping computes the squared Frobenius distance from \(qB\) to the
+operator norm unit ball, so
+\[
+ t+(q-1)^2b=\|A-qB\|_{\rm F}^{\,2}\ge
+ \tr H(q^2X),\qquad H(x)=(\sqrt x-1)_+^2 .
+ \tag{3}\label{e:frob}
+\]
+Indeed the von Neumann trace inequality reduces the minimum to
+minimization over individual singular values in \([0,1]\).
+For the noisy target the mean total native signal-projector rank
+is \(m\), since traces are preserved. With respect to the projective
+mixture this gives
+\[
+ \EE k/m\le1,\qquad
+ \EE b/m=v+(1-v)/D,\qquad \EE t/m=(m-1)(1-v)/D .
+ \tag{4}\label{e:budget}
+\]
+
+Let \(\mu_c\) be the limiting eigenvalue law of \(m^{-1}GG^*\) for an
+\(m\times k\) standard complex Gaussian matrix, \(k/m\to c>0\).
+Its nonzero density is
+\(\sqrt{(\lambda_+-x)(x-\lambda_-)}/(2\pi x)\), with
+\(\lambda_\pm=(1\pm\sqrt c)^2\); the atom at zero does not contribute.
+Put \(F_c(s)=\int H(sx/c)\,d\mu_c(x)\). We will use
+\[
+ F_c(s)\ \ge\ \frac{1+c}{2}\,F_1\!\left(\frac{2s}{1+c}\right).
+ \tag{5}\label{e:perspec}
+\]
+To prove this, set \(r=2\sqrt c/(1+c)\), \(h=2s/(1+c)\) and
+\(x=(1+c)(1+rz)\). Then \(2 F_c(s)/(1+c)\) is the integral over
+\(-1<z<1\) of
+\[
+ \left(\sqrt{2h}-\frac{1}{\sqrt{\ell_r(z)}}\right)_+^2
+ \frac{\sqrt{1-z^2}}{\pi},\qquad
+ \ell_r(z)=\frac{1+rz}{r^2}.
+\]
+The integrand is nondecreasing in \(\ell_r\) and
+\(\ell_r(z)\ge\ell_1(z)\), since
+\(\partial_r\ell_r=-(2+rz)/r^3<0\). This proves \eqref{e:perspec}.
+
+\begin{lemma}\label{l:uniform}
+For each fixed \(q\ge0\), with probability tending to one, all the
+components above satisfy
+\[
+ m^{-1}\tr H(q^2X)\ \ge\
+ \frac{1+c}{2} F_1\!\left(\frac{2q^2s}{1+c}\right)-o(1),
+ \qquad c=k/m,\quad s=b/m .
+ \tag{6}\label{e:uniform}
+\]
+The error is uniform in the component and independent of \(f\).
+\end{lemma}
+\begin{proof}
+For \(q=0\) the assertion is immediate. For fixed \(q>0\), the
+right-hand function is zero outside a fixed compact subinterval
+of \(0<c<\infty\): use \(s\le\min(c,1)\) and \(F_1(w)=0\) for
+\(w\le1/4\).
+
+Write \(z_i\) for independent circular Gaussian columns of covariance
+\(I_C/m\), with \(u_i=z_i/\|z_i\|\). On an event tending to probability one,
+\(\|S-I\|=o(1)\) and \(\max_i|\|z_i\|^2-1|=o(1)\). This follows by a
+sphere net and scalar concentration for \(S\), and the scalar
+chi-square tail and a union bound for the norms. Reversing whitening
+gives \(S^{1/2} X S^{1/2}=\sum_i b_i z_i z_i^*/(\|z_i\|^2 s_i)\),
+where \(s_i=\|S^{-1/2}u_i\|^2=1+o(1)\) uniformly. Its eigenvalues
+are at most \(\|S\|\) times the respective eigenvalues of \(X\).
+It suffices to control the Gaussian spectral statistic uniformly over
+supports of size \(k=O(m)\) on the compact range and weights bounded by
+a fixed constant, of sum \(q^2b+o(m)\) after absorbing \(\|S\|\).
+
+For fixed weights \(w_i\), the normalized statistic
+\(\phi=m^{-1}\tr H(\sum_i w_i z_i z_i^*)\) has expectation no smaller
+than the one for equal weights of the same sum. Indeed trace of a
+convex scalar function on Hermitian matrices is convex, and the
+columns are exchangeable. The Marchenko--Pastur law \cite{MP} gives
+\(\EE\phi\ge F_c(\sum w_i/m)-o(1)\) uniformly in the compact
+range and bounded weight sums. One may use bounded continuous
+lower truncations of \(H\), then compactness and the compact support
+of the limiting laws. The square root of \(\phi\) is normalized
+distance of the weighted-column matrix to the contraction ball;
+it is \(O(1/m)\)-Lipschitz in the standard Gaussian entries.
+Gaussian Poincar\'e and concentration imply any fixed additive
+downward error in \(\phi\) has probability \(\exp(-\Omega(m^2))\)
+(or less), since \(\EE\phi\le \sum w_i/m=O(1)\).
+Round weights down on a sufficiently fine fixed grid, using monotonicity
+of the ordered eigenvalues and continuity of \(F_c\). The union bound
+over supports and grid weights is over \(\exp(O(m\log m))\) cases
+because \(n=m^{10}\). Allowing a sequence of errors tending to zero
+sufficiently slowly gives the simultaneous inequality and
+\eqref{e:perspec} gives \eqref{e:uniform}.
+\end{proof}
+
+Apply Jensen to the perspective of convex \(F_1\) in \eqref{e:uniform}.
+The mean of \((1+c)/2\) is at most \(1\). For \(x\ge0\),
+\(pF_1(x/p)\ge F_1(x)\) when \(0<p\le1\), since \(F_1(0)=0\).
+Consequently, for every subsequential limit \(v\) of simulable visibilities,
+\[
+ \frac{1-v}{1+\gamma}\ \ge\
+ \mathcal L(v):=\sup_{q\ge0}\{F_1(q^2v)-(q-1)^2v\}.
+ \tag{7}\label{e:lowercost}
+\]
+An infinite \(\gamma\) means zero on the left. Formally one may
+first impose the inequalities for a fixed finite set of rational
+\(q\)'s, then use a growing finite set and continuity; this gives
+the claimed upper bound in probability for the random frames.
+Merging flags shows that the upper bound holds for every splitting.
+
+For \(v>0\), let \(a=q\sqrt v\). Since \(Y^2\) has law \(\mu_1\), the
+quantity maximized in \eqref{e:lowercost} is
+\[
+ 2a(\sqrt v-J)+1-v-\EE(1-aY)_+^2.
+\]
+Its derivative in \(a\) is \(2(\sqrt v-B(a))\). For \(v>J^2\) its
+supremum is infinite; for \(v=J^2\) it is \(1-v\).
+Otherwise it is attained at \(B(a)=\sqrt v\), and equals \(U(a)-v\).
+It vanishes on \(0\le v\le1/4\) and is strictly increasing on
+\((1/4,J^2)\): there \(B'(a)=\EE[Y^2\boldsymbol{1}_{aY<1}]>0\) and
+\((U-B^2)'=2(a-B)B'>0\).
+These facts give the unique bound \(v\le V(\gamma)\) in \eqref{e:root},
+including both endpoint conventions.
+
+\section{Matching native projective simulation}
+We give the construction for separately labeled flag axes. Other
+splittings follow by merging. Initially fix \(0<\gamma<\infty\)
+and let \(a_\gamma\) be the limiting optimizer from \eqref{e:root}.
+Choose a uniformly random subset of \(m\) signal labels, and let
+\(Z\) be its square matrix of unit ray columns. Given a singular
+value decomposition \(Z=U\operatorname{diag}(y_j)V^*\), take
+\[
+ A=U\operatorname{diag}(d_j)V^*,\quad
+ d_j=d_a(y_j)\text{ for the }\min(f,m)\text{ smallest }y_j,\qquad
+ d_j=1\text{ otherwise}.
+ \tag{8}\label{e:clip}
+\]
+Each deficient mode \(d_j<1\) uses a distinct flag axis \(e_j\).
+Stack the rows \(\sqrt{1-d_j^2}\,(V^*)_{j,:}\) in those flag
+coordinates beneath \(A\); the columns become orthonormal. Assign
+one signal label to each column projector. The complement consists
+of unused flag axes and one vector
+\(\sqrt{1-d_j^2}\,U_{:,j}-d_je_j\) for each deficient mode.
+Assign each complement projector to its own physical flag label.
+Thus the used axis still has distinguished flag weight \(d_j^2\).
+Randomize permutations and independent signs of the flag axes,
+permuting the flag labels with the axes. This removes cross blocks,
+makes each signal flag block scalar, and gives each flag label its
+own flag-axis projector at a common coefficient \(x\).
+The implementation uses only the existing dimensions.
+
+For independent uniform unit columns, define the expected
+core mass and ray mass per selected label by
+\[
+ s_m(a)=m^{-1}\EE\|A\|_{\rm F}^2,\qquad
+ b_m(a)=m^{-1}\EE\sum_{j=1}^m |\langle Z_{:,j},A_{:,j}\rangle|^2 .
+\]
+They are continuous in \(a\): the singular ordering is fixed for
+each matrix and the clipped values are continuous. Conditional on the
+selected label's own ray \(T=u_i u_i^*\), unitary invariance under
+its stabilizer gives the expected core block
+\(b_m(a)T+(s_m(a)-b_m(a))(I_C-T)/(m-1)\).
+The coefficients do not depend on the ray.
+
+To justify the limits, the quarter-circle law follows from \cite{MP}.
+Write \(p(a)=\Pr(aY<1)\). The decreasing density on \([0,1/a]\)
+implies the conditional second moment is at most \(1/(3a^2)\)
+(by comparison with the uniform distribution on that interval).
+For \(a=a_\gamma>1/2\) this gives
+\[
+ p(a)\le\tfrac32(1-U(a))
+ =\tfrac32\gamma\bigl(U(a)-B(a)^2\bigr)
+ \le\tfrac32(1-J^2)\gamma<\gamma.
+\]
+The penultimate step follows from the monotonicity of \(U-B^2\)
+and its limiting value \(1-J^2\). This is strict in a neighborhood
+of \(a_\gamma\), so truncation to at most \(f\) deficient modes
+is asymptotically inactive at every fixed \(a\) in the neighborhood.
+
+In that neighborhood \(s_m(a)\to U(a)\) and \(b_m(a)\to B(a)^2\).
+For the ray masses, first use unnormalized independent Gaussian
+columns. The matrix \(Z^* A\) has eigenvalues \(y_j d_a(y_j)\) and,
+conditional on singular values, a Haar eigenbasis.
+The mean square of the deviations of its diagonal entries from
+the normalized trace is \(O(1/m)\) in expectation: a Haar unit
+vector's squared coordinates have second moments
+\((1+\boldsymbol{1}_{i=j})/[m(m+1)]\), and the expected normalized
+sum of squared eigenvalues is at most \(1\).
+Now normalize the Gaussian columns, making a perturbation of
+expected squared Frobenius norm \(O(1)\). Unrestricted clipping
+\(A\) is the Frobenius projection of \(a Z\) onto the contraction
+ball and is nonexpansive in \(aZ\). Thus the average squared
+difference of the ray inner products tends to zero, by the
+triangle inequality, this nonexpansiveness, and column norms
+of the normalized matrix equal to one.
+The normalized traces tend to the corresponding integrals;
+bounded second moments give uniform integrability for the Gaussian
+diagonal-square averages, or one can use the Gaussian norm moments.
+Finally the truncated and unrestricted constructions agree with
+probability tending to one, and normalized trace and ray scores of
+the normalized matrix are bounded by one.
+
+The limiting function
+\((1+\gamma)U(a)-\gamma B(a)^2-1\) is strictly increasing near
+its zero, by the derivative formulas above. The intermediate value
+theorem and shrinking brackets therefore give parameters \(a_m\to
+a_\gamma\) with
+\[
+ (D-1)(s_m-b_m)=(m-1)(1-b_m).
+ \tag{9}\label{e:finitebalance}
+\]
+For parameters moving within a shrinking bracket the same limits
+hold. In fact in \eqref{e:clip} the singular order is independent
+of \(a\), and \(d_j(a)\) are Lipschitz in \(a\) with constants
+\(y_j\); the averaged Frobenius bound gives uniform continuity
+of the expected masses on that bracket.
+Write \(v_m=(D b_m-1)/(D-1)\). Then \(v_m\to V(\gamma)\).
+For a selected label its core expectation is
+\(v_m T+(1-v_m)I_C/D\) by \eqref{e:finitebalance}.
+The empirical selection probability is \(\beta=m/n\).
+The expected core trace per selected label is \(s_m\), so the
+ideal coefficient of a flag's own axis before final relabeling is
+\[
+ x_m=1-\frac{m(1-s_m)}{f}=1-\frac{m(1-v_m)}{D}>v_m.
+\]
+Keep flag labels intact with probability \(v_m/x_m\) and otherwise
+draw a uniform flag label, not affecting signal outcomes.
+
+We detail why the finite random sample and whitening do not obstruct
+the exact simulation. Let \(Y_i^C\) be the \emph{actual} core block of
+the mixture for signal label \(i\), before final flag relabeling.
+For fixed \(u_i\), each normalized quadratic form of \(Y_i^C/\beta\)
+is the average over all \((m-1)\)-subsets of the other rays and lies in
+\([0,1]\). Replacing one other ray changes it by at most
+\((m-1)/(n-1)\). The bounded differences inequality \cite{McD},
+a constant-mesh sphere net and a union bound over \(n\) labels give
+simultaneously
+\[
+ \big\|Y_i^C/\beta-[v_m u_i u_i^*+(1-v_m)I_C/D]\big\|
+ =O(m^{-3})
+ \quad\text{with probability tending to one}.
+\]
+For instance the scalar exception probability at scale \(m^{-3}\)
+is \(\exp(-\Omega(m^2))\).
+A separate use of Hoeffding and a sphere net gives
+\(\|S-I\|=O(m^{-3})\) with the same type of probability.
+Each actual signal effect has trace \(\beta\), so its scalar flag
+block, by subtracting its core trace, differs from the desired
+scalar block by \(O_\gamma(\beta m^{-3})\) in norm.
+Each core flag block is the common share of the signal complement.
+The flag-axis coefficients are determined by the mean sum of
+core traces; the actual \(x\) differs from \(x_m\) by
+\(O_\gamma(m^{-3})\). The prescribed fixed relabeling probability
+therefore gives flag effects within \(O_\gamma(m^{-3})\) of the
+target. These estimates use \(f/m\to\gamma>0\). Including whitening,
+if \(Y_j\) denotes each full constructed effect, then
+\[
+ \|Y_j-M_j(v_m)\|=O_\gamma(m^{-3})\,\tr(M_j)
+ \tag{10}\label{e:repair}
+\]
+for every signal and individual flag.
+
+Set \(\epsilon=m^{-1/4}\). The exact target \(M((1-\epsilon)v_m)\)
+is \((1-\epsilon)Y+\epsilon R\) where
+\(R_j=M_j(0)+(1-\epsilon)(M_j(v_m)-Y_j)/\epsilon\).
+Apply the inverse of depolarization at visibility \(1/D\) to these
+effects. It fixes \(M_j(0)\), has operator-to-operator norm at most
+\(2D\), and preserves normalization. By \eqref{e:repair} the
+perturbation is \(o(\tr(M_j)/D)\), so the inverse effects are
+positive and form a POVM. Every POVM at \(1/D\) has a native
+simulation: refine into rank-one \(\alpha_i P_i\), choose \(i\) with
+probability \(\alpha_i/D\), measure \((P_i,I-P_i)\), and on the
+second result draw a label with the same distribution.
+This exactly simulates \(R\) and proves the claimed lower limit.
+
+When \(f=0\), use the full unitary polar factor of each selected
+ray matrix. Now \(s_m=1\), \(b_m\to J^2\), and
+\eqref{e:finitebalance} is automatic. The same concentration and
+repair on the core give a visibility \(v_C\to J^2\).
+To cover \(f/m\to0\) with nonzero \(f\), extend any such core
+simulation by a native direct sum. On the core use the core
+simulation with probability \(w=v/v_C\) and otherwise distribute
+flag labels proportional to their ranks. On the flag block the
+target effects are all diagonal and can be implemented by classical
+relabeling. The exact matching condition
+\(w(1-v_C)/m=(1-v)/D\) gives
+\(v=v_C/[1+(f/m)(1-v_C)]\).
+For \(f/m\to\infty\), the universal companion lower bound
+\(f/(4f+3m)\) for \(f\ge6m\) applies to every flag splitting.
+This proves Theorem~\ref{t:main} apart from \eqref{e:asym}.
+
+\section{Endpoint expansions and finite ambient dimension}
+At the small-aspect end, as \(a\to\infty\) the density of \(Y\)
+is \(2/\pi+O(y^2)\) on \([0,1/a]\). Hence
+\[
+ 1-U(a)=\frac{4}{3\pi a}+O(a^{-3}),\qquad
+ J-B(a)=\frac{1}{3\pi a^2}+O(a^{-4}).
+\]
+Substitution into \eqref{e:root}, and \(J=8/(3\pi)\), give
+\(V(\gamma)=J^2-(1-J^2)^2\gamma^2+O(\gamma^3)\) as \(\gamma\downarrow0\).
+
+
+As \(u\downarrow0\), the square Marchenko--Pastur density at \(x=4-y\)
+is \(\sqrt y/(4\pi)(1+O(y))\). The support of
+\(H((1/4+u)x)\) in this interval has length \(16u+O(u^2)\).
+Substitution and the beta integral \(\int_0^1 z^{1/2}(1-z)^2dz=16/105\)
+give
+\[
+ F_1(1/4+u)=\frac{1024}{105\pi}\,u^{7/2}(1+O(u)).
+\]
+The optimizer's \(a-\sqrt v\) is \(O(u^{5/2})\): near \(a=1/2\),
+\(a-B(a)=\EE[Y(aY-1)_+]=O((a-1/2)^{5/2})\) and \(B'(1/2)=1\).
+The concave-in-\(a\) objective has a uniformly bounded second
+derivative, so its gain over \(a=\sqrt v\) is \(O(u^5)\).
+Consequently \(\mathcal L(1/4+u)\sim1024u^{7/2}/(105\pi)\).
+Comparing with \((1-v)/(1+\gamma)\sim3/(4\gamma)\) proves
+\eqref{e:asym}.
+
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+\(\gamma\) & \(0\) & \(1\) & \(4\) & \(9\) & \(99\) & \(\infty\)\\
+\(V(\gamma)\) & \(0.72051\) & \(0.69782\) & \(0.63908\) & \(0.58883\)
+ & \(0.44046\) & \(0.25000\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Values for positive finite ratios are numerical evaluations of \eqref{e:root}.
+
+\paragraph{A dimension bound.}
+The same family satisfies, with probability tending to one as
+\(m\to\infty\), an upper bound
+\[
+ v^*\le \frac14+O\!\left((\log m/m+m/D)^{2/7}\right)
+\]
+for all \(f\ge0\), with an absolute constant.
+Here are details of the quantitative upper edge argument.
+Take \(c\in[1/7,7]\), let \(e\ge L(\log m/m)^{2/7}\) be small and
+\(h=\lfloor a_0 m e^{3/2}\rfloor\) with a small fixed \(a_0>0\).
+The Marchenko--Pastur upper-edge mass of a window of width \(e\)
+is uniformly comparable to \(e^{3/2}\). Regular soft-edge rigidity
+\cite[Theorem 3.14(iii)]{KY} gives the expected mean of the top
+\(h\) eigenvalues for a unit-weight Gaussian matrix at least
+\(\lambda_+(c)-O(e)\). In its usual \(1/k\) normalization
+the positive upper edge is \((1+\sqrt{m/k})^2\) and separated
+uniformly from the lower edge and the population pole for this
+compact range of aspect ratios; rescaling by \(k/m\) gives our
+normalization. With probability \(1-m^{-A}\) for any fixed \(A\),
+upper-edge eigenvalues differ from their classical locations
+by \(O(m^{-2/3+\xi})\) for any fixed \(\xi>0\); take \(\xi<1/6\).
+The expected lower estimate follows from the same event and
+nonnegativity, with no control on rare upper tails required.
+For weighted columns, convexity of the top-\(h\) sum and averaging
+weight permutations give the corresponding expectation inequality.
+The square root of the top-\(h\) mean is \(O((mh)^{-1/2})\)-Lipschitz
+in the Gaussian entries; its second moment is bounded by the expected
+squared operator norm of the weighted matrix, uniformly bounded
+by the Gaussian operator norm estimate on this compact aspect range.
+Thus Poincar\'e and concentration give
+additive error \(O(e)\) at a tail \(\exp(-\Omega(e^2mh))\).
+Use grid mesh \(e\), \(n=m^{10}\), and the union bound
+\(\exp(O(m\log m))\). Large \(L\) makes the bound simultaneous.
+One can take all dyadic \(e\) from the stated minimum to a small
+constant; their number is \(O(\log m)\).
+The whitening and norm errors are \(o(e)\).
+If \(B=[T_iL_i^{1/2}]\) as before, the square root of the top-\(h\)
+eigenvalue sum of \(X=BB^*\) is at most \(\sqrt h+\sqrt t\), by
+the variational formula for that singular-value norm and
+\(\|A-B\|_{\rm F}=\sqrt t\). Combining with the weighted lower
+bound gives
+\[
+ b/m\le g(c)+O\!\left(e+\sqrt{t/(me^{3/2})}+t/(me^{3/2})\right),
+ \quad g(c)=c/(1+\sqrt c)^2 .
+\]
+On the compact range \(g(c)\le(1+c)/8\) by concavity and tangency
+at \(1\); outside it the same affine bound holds for \(\min(c,1)\).
+Average and use \eqref{e:budget}. Taking \(e\) comparable to
+\((\log m/m+m/D)^{2/7}\) proves the result, with the trivial bound
+\(v^*\le1\) when this is not small. In particular the unrestricted
+worst visibility in dimension \(D\) is at most
+\(1/4+O((\log D/D)^{1/7})\), by \(m\asymp\sqrt{D\log D}\).
+No sharp dimension-dependent rate is asserted.
+
+\begin{thebibliography}{10}
+\bibitem{OGWA} M. Oszmaniec, L. Guerini, P. Wittek and A. Ac\'in,
+Simulating positive-operator-valued measures with projective measurements,
+\href{https://arxiv.org/abs/1609.06139}{arXiv:1609.06139}.
+\bibitem{CB} G. Cobucci et al., Maximally non-projective measurements
+are not always symmetric informationally complete,
+\href{https://arxiv.org/abs/2508.03652}{arXiv:2508.03652}.
+\bibitem{KO} M. Kotowski and M. Oszmaniec, Pretty-good simulation
+of all quantum measurements by projective measurements,
+\href{https://arxiv.org/abs/2501.09339}{arXiv:2501.09339}.
+\bibitem{He} Z. He, All-dimensional upper bounds for projective
+simulability, \href{https://doi.org/10.5281/zenodo.24666544}
+{doi:10.5281/zenodo.24666544}, 2026.
+\bibitem{quarter} X. Wang, The sharp quarter threshold for highly
+flagged quantum measurements, companion manuscript.
+\bibitem{Mont} A. Montanaro, On the distinguishability of random
+quantum states, \href{https://arxiv.org/abs/quant-ph/0607011}
+{arXiv:quant-ph/0607011}.
+\bibitem{MP} V. A. Mar\v{c}enko and L. A. Pastur, Distribution of
+eigenvalues for some sets of random matrices,
+\href{https://doi.org/10.1070/SM1967v001n04ABEH001994}
+{Math. USSR-Sbornik 1 (1967), 457--483}.
+\bibitem{McD} C. McDiarmid, On the method of bounded differences,
+\href{https://doi.org/10.1017/CBO9781107359949.008}
+{Surveys in Combinatorics}, 1989.
+\bibitem{KY} A. Knowles and J. Yin, Anisotropic local laws for
+random matrices, \href{https://arxiv.org/abs/1410.3516}{arXiv:1410.3516}.
+\end{thebibliography}
+\end{document}

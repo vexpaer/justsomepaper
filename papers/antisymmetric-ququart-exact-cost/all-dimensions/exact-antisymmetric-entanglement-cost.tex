@@ -1,0 +1,290 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=0.8in]{geometry}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\DeclareMathOperator{\Tr}{Tr}
+\title{The antisymmetric Werner state costs one ebit in every dimension}
+\author{Ximing Wang}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve the antisymmetric-endpoint entanglement-cost question
+of Christandl, Schuch and Winter: the normalized bipartite
+antisymmetric projector has asymptotic LOCC entanglement cost
+exactly one ebit in every local dimension $d\ge2$.
+For any product of $n$ antisymmetric subspaces, including different
+local dimensions, the physical maximum reduced purity is exactly
+$2^{-n}$ and the formation and LOCC costs of the corresponding
+projector product are both $n$ ebits. The proof combines signed
+four-dimensional transport, a rank-six symmetric swap bound,
+and an averaged exterior-square trace-norm inequality. It does not
+use numerical optimization or induction with a fixed finite
+copy limit.
+\end{abstract}
+
+\section{Statement and signed transport}
+
+Let $V_d=\wedge^2\mathbb C^d$ and let $\Lambda_d$ denote
+one-particle reduction of the antisymmetric embedding.
+Every $\Lambda_d$ is self-complementary: swapping its original
+particles negates the isometry, so the two marginal channels
+coincide upon identifying the output spaces. Products preserve
+this property. Write $\nu_2(\Omega)$ for the maximum output
+Hilbert--Schmidt norm on density matrices.
+
+\begin{theorem}\label{thm:main}
+For every $d\ge2$ and self-complementary finite-dimensional
+quantum channel $\Omega$,
+\[
+ \nu_2(\Lambda_d\otimes\Omega)^2=\tfrac12\nu_2(\Omega)^2 .
+\]
+For $2\le d\le17$ the same identity holds with arbitrary
+finite-dimensional companions. For all finite dimension lists
+$d_i\ge2$ the maximum reduced purity on the unit vectors in
+$\bigotimes_i V_{d_i}$ is $2^{-n}$, where $n$ is the list length.
+\end{theorem}
+
+Fix a pure input $\psi$ on $V_d\otimes B$, $N=\nu_2(\Omega)^2$,
+and write $F$ for its output squared norm under
+$\Lambda_d\otimes\Omega$. In the Christandl--Schuch--Winter
+two-copy representation \cite{CSW}, the exterior-fourth,
+remaining symmetric, and antisymmetric sectors of
+$V_d^{\otimes2}$ are $P_0,P_1,P_2$, and one-site reduced
+purity is measured by $T_d=-P_0+\tfrac12P_1$.
+Put $T_\Omega=(\Omega^*)^{\otimes2}(F_C)$, where $F_C$ swaps
+the two companion outputs, and use the abbreviations
+\[
+ p_i=\langle\psi^{\otimes2},(P_i\otimes I)\psi^{\otimes2}\rangle,
+ \qquad
+ s_0=\langle\psi^{\otimes2},(P_0\otimes T_\Omega)\psi^{\otimes2}\rangle .
+\]
+Set $R=10(d-2)(d-3)/(d(d+1))$ and $R_2=5(d-3)/(d+1)$.
+For $d\ge6$, the signed four-dimensional transport of
+\cite{Five} gives
+\begin{equation}\label{eq:transport}
+ RF\le\tfrac R2N-\tfrac{R+5}{2}Np_0-\tfrac{R-R_2}{2}Np_2
+                         -(R-\tfrac52)s_0 .
+\end{equation}
+Here is its reduction. Project the original particle space
+onto a Haar four-plane $U$, hence the local input onto
+$V_U=\wedge^2 U$. Put $\alpha_0=1/\binom d4$,
+$\alpha_1=R\alpha_0$, $\alpha_2=R_2\alpha_0$,
+the ratios of sector dimensions after projection.
+The mean projected output purity is
+$\alpha_1F+(\alpha_1-\alpha_0)s_0$.
+Its defect from $N\sum_i\alpha_i p_i/2$ is at least
+$3N\alpha_0p_0-3\alpha_0s_0/2$ by the signed
+four-dimensional inequality. Substituting gives
+\eqref{eq:transport}. The ratios follow from the sector
+dimensions $\binom d4$, $\binom{m+1}{2}-\binom d4$, and
+$\binom m2$, where $m=\binom d2$; their projected
+dimensions are $1,20,15$.
+
+\section{Swap form on a symmetric tensor}
+
+\begin{lemma}[Rank-sensitive swap bound]\label{lem:rank}
+For a symmetric companion-input tensor $z$ of Schmidt rank at
+most six, let $\|z\|_\pi$ be the sum of its Schmidt coefficients.
+Then
+\[
+ \langle z,T_\Omega z\rangle \ge
+              -\kappa N(\|z\|_\pi^2-\|z\|^2).
+\]
+Here $\kappa=2/5$ if $\Omega$ is self-complementary and
+$\kappa=8/15$ for an arbitrary $\Omega$.
+\end{lemma}
+\begin{proof}
+Normalize $z=\sum_i\sigma_i u_i\otimes u_i$ by a Takagi
+decomposition, with the $r$ vectors orthonormal and
+$\sigma_i\ge0$, $\sum_i\sigma_i^2=1$.
+For $\rho_i=\Omega(|u_i\rangle\langle u_i|)$ let
+$b_i=\Tr(\rho_i^2)/N$ and
+$M_{ij}=\Tr(\Omega(|u_j\rangle\langle u_i|)^2)$.
+Put $w_{ij}=\|\Omega(|u_j\rangle\langle u_i|)\|_2^2$.
+A Stinespring contraction identifies $w_{ij}$ with the
+overlap of the complementary outputs. By Cauchy--Schwarz
+and equality of pure-input spectra for a channel and its
+complement, $|M_{ij}|\le w_{ij}\le N\sqrt{b_i b_j}$.
+When $\Omega$ is self-complementary, $w_{ij}=\Tr(\rho_i\rho_j)$.
+
+For two distinct indices test the input vectors
+$\sqrt a\,u_i\pm i\sqrt b\,u_j$. The average output purity has
+cross term $2ab[\Tr(\rho_i\rho_j)+w_{ij}-\Re M_{ij}]$, and is at
+most $N(a+b)^2$. Minimizing the diagonal deficits over $a/b$
+gives the bound
+\[
+ \Tr(\rho_i\rho_j)+w_{ij}-\Re M_{ij}
+                    \le N\bigl(1+\sqrt{(1-b_i)(1-b_j)}\bigr).
+\]
+If $\Re M_{ij}<0$, the left side is at least $k|\Re M_{ij}|$,
+where $k=3$ in the self-complementary case and $k=2$ otherwise.
+For nonnegative $\Re M_{ij}$ the resulting lower bound holds
+automatically.
+
+Let $A=\sum_i\sigma_i^2 b_i$, $S=\sum_i\sigma_i$,
+$Q=\sum_i\sigma_i\sqrt{b_i}$ and $U=\sum_i\sigma_i\sqrt{1-b_i}$.
+The weighted pair bounds, including the diagonal, give
+$2A-Q^2$ and $(1-1/k)A+(2-S^2-U^2)/k$ as lower bounds
+on the swap form divided by $N$. The triangle inequality
+gives $Q^2+U^2\le S^2$; hence the weighted average with
+weights $1/(k+1),k/(k+1)$ is at least
+$A-2(S^2-1)/(k+1)$. The first bound also implies
+$-(r-2)A$ by $Q^2\le rA$. For $r\ge2$, taking the greater
+of the last two bounds gives
+$-2(r-2)(S^2-1)/[(k+1)(r-1)]$ by intersection. For $r=1$
+it is a nonnegative pure-output purity. Apply $r\le6$ and
+rescale to obtain the lemma.
+\end{proof}
+
+In any original particle basis the unit exterior-fourth
+vectors $w_J$ indexed by four-element sets form an orthonormal
+basis of $P_0$. Each $w_J$, as a symmetric tensor on two copies
+of $V_d$, is supported on the six dimensions of $V_J$ in each
+factor. Its six nonzero Schmidt coefficients are all $1/\sqrt6$,
+one for each ordered complementary pair. Contract $w_J$ against
+$\psi^{\otimes2}$ to obtain the symmetric companion tensor
+$z_J$. Its rank is at most six by congruence, and
+\[
+ p_0=\sum_J\|z_J\|^2,\qquad
+ s_0=\sum_J\langle z_J,T_\Omega z_J\rangle.
+\]
+Lemma~\ref{lem:rank} thus yields
+\begin{equation}\label{eq:direct}
+ -s_0\le \kappa N\left(\sum_J\|z_J\|_\pi^2-p_0\right)
+                   \le 5\kappa Np_0 .
+\end{equation}
+
+\section{Averaging the excess projective norm}
+For positive semidefinite $A,B$ of the same trace and
+purity the following superfidelity bound \cite{Super} holds:
+\begin{equation}\label{eq:squared}
+ \|\sqrt A\sqrt B\|_1^2
+ \le \Tr(AB)+(\Tr A)^2-\Tr A^2
+\end{equation}
+Here is a short exterior-square proof. With $X=\sqrt A\sqrt B$,
+the left side is $\|X\|_2^2+2\|\wedge^2 X\|_1$.
+Apply Schatten H\"older to
+$(\wedge^2\sqrt A)(\wedge^2\sqrt B)$; the two squared
+Hilbert--Schmidt norms are both
+$[(\Tr A)^2-\Tr A^2]/2$. The first term is $\Tr AB$.
+
+Apply \eqref{eq:squared} to the six local directions in $V_J$.
+Let $L_J$ be the input coefficient map of $\psi$ restricted
+to these directions and $G_J=L_J^*L_J$ its Gram matrix.
+The coefficient matrix of $z_J$ is
+$L_J U_J L_J^{\mathsf T}/\sqrt6$ with $U_J$ a symmetric
+unitary (complex conjugation of the exterior coefficient
+matrix is absorbed in $U_J$).
+In a polar decomposition of $L_J$, the outside partial
+isometries preserve the two relevant norms on their supports.
+Set $B_J=U_J\overline{G_J}U_J^*$. This has the same
+trace and purity as $G_J$.
+Then $6\|z_J\|_\pi^2=\|\sqrt{G_J}\sqrt{B_J}\|_1^2$,
+and $6\|z_J\|^2=\Tr(G_J B_J)$. Hence
+\begin{equation}\label{eq:excess}
+ \|z_J\|_\pi^2-\|z_J\|^2
+ \le \frac16\left[(\Tr G_J)^2-\Tr G_J^2\right].
+\end{equation}
+
+Let $A_U$ be the local input projection onto $V_U$.
+The Gram compression used in \eqref{eq:excess} has the trace
+and purity of $A_U\rho_A A_U$, with $\rho_A$ the site
+marginal of $\psi$; a possible transpose changes neither.
+Thus the bracket in \eqref{eq:excess} equals
+\[
+ 2\Tr\left[\rho_A^{\otimes2} A_U^{\otimes2}P_2\right],
+\]
+by the local copy swap identity and commutation of the swaps
+with $A_U^{\otimes2}$.
+Rotate the entire exterior-fourth basis by a Haar original
+particle unitary. The left side of \eqref{eq:direct} is unchanged,
+and the sum of Frobenius squares is still $p_0$.
+For each $J$, the rotated $V_J$ is distributed as $V_U$ above,
+and the average of $A_U^{\otimes2}P_2$ is $\alpha_2 P_2$.
+Indeed the antisymmetric sector is irreducible and the rank
+of its projected part is $\binom62=15$. Sum over the
+$\binom d4$ values of $J$, apply \eqref{eq:direct}, and obtain
+the second, independent cap
+\begin{equation}\label{eq:p2cap}
+ -s_0\le(\kappa R_2/3)Np_2 .
+\end{equation}
+
+\section{All dimensions and mixed products}
+For self-complementary $\Omega$, (\ref{eq:direct}) and
+(\ref{eq:p2cap}) give
+$-s_0/N\le\min(2p_0,2R_2p_2/15)\le\min(2p_0,2p_2/3)$.
+If $p_0>0$, write $x=p_2/p_0$. In \eqref{eq:transport}
+it is enough that
+\begin{equation}\label{eq:linear}
+ (R-\tfrac52)\min(2,2x/3)
+       \le \tfrac{R+5}2+\tfrac{R-R_2}2 x.
+\end{equation}
+For $0\le x\le3$ compare the two linear functions at the
+endpoints. The right-hand side exceeds the left at $x=0$,
+and at $x=3$ their difference is $3(5-R_2)/2>0$.
+For $x\ge3$ the left is constant and the right increasing.
+If $p_0=0$ then $s_0=0$, and \eqref{eq:transport} applies
+directly. This proves $F\le N/2$ for every $d\ge6$.
+The lower bound is a simple wedge times a maximizing companion
+input. Convexity allows maximization on pure inputs.
+
+For arbitrary companions replace the minimum in \eqref{eq:linear} by
+$\min(8/3,8R_2x/45)$. The single breakpoint is $x=15/R_2$.
+Checking the two linear pieces proves the theorem whenever
+\[
+ R_2((2R-5)\,8/3-R-5)\le 15(R-R_2).
+\]
+Substituting the rational expressions confirms this for
+every $6\le d\le17$, as replayed by the included short script.
+The dimensions below six follow from \cite{Four,Five,Yura}
+and the singlet. In dimension three the reduction is unitarily
+equivalent to the Werner--Holevo channel with
+Gram $(\Tr(X)I+X)/4$, which also gives strong $2$-norm
+multiplicativity by the original signed Gram theorem \cite{Four}.
+
+To conclude, iterate the self-complementary identity for
+any dimension list. For a pure state in the resulting support,
+the von Neumann entropy of the reduction is at least the
+R\'enyi--2 entropy $n$. The simple-wedge product ensemble
+attains $n$, so formation is exactly additive on these
+projectors. The same statements apply to every repetition
+of a fixed mixed-dimensional product. Regularization
+\cite{HHT} therefore gives exactly $n$ ebits for its
+asymptotic LOCC entanglement cost.
+
+For $d\ge6$, the strict gap in \eqref{eq:linear} when $p_0>0$, and
+$R>R_2$ in \eqref{eq:transport}, imply that any achieving
+pure input with a self-complementary companion has
+$p_0=p_2=0$. The vanishing $p_2$ forces a product across
+the local input and companion, and $p_0=0$ forces that
+local two-form to be a simple wedge (its exterior square
+vanishes). This proof concerns the normalized antisymmetric
+endpoint, not arbitrary Werner mixing parameters or the
+rate of LOCC distillation. No new Lean verification is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{CSW} M. Christandl, N. Schuch and A. Winter,
+\emph{Entanglement of the Antisymmetric State},
+Commun. Math. Phys. 311 (2012), 397--422,
+\href{https://arxiv.org/abs/0910.4151}{arXiv:0910.4151}.
+\bibitem{Four} X. Wang, \emph{Exact entanglement cost of the four-dimensional antisymmetric state},
+December 2026, \href{https://github.com/vexpaer/justsomepaper/releases/tag/antisymmetric-ququart-exact-cost-v1.0.0}{v1.0.0}.
+\bibitem{Five} X. Wang, \emph{The antisymmetric state in dimension five also costs exactly one ebit},
+December 2026, \href{https://github.com/vexpaer/justsomepaper/releases/tag/antisymmetric-ququart-exact-cost-v1.1.0}{v1.1.0}.
+\bibitem{Yura} F. Yura, \emph{Entanglement cost of three-level antisymmetric states},
+J. Phys. A 36 (2003), L237--L242,
+\href{https://arxiv.org/abs/quant-ph/0302163}{arXiv:quant-ph/0302163}.
+\bibitem{Super} J. A. Miszczak, Z. Pucha\l a, P. Horodecki,
+A. Uhlmann and K. \.{Z}yczkowski, \emph{Sub- and super-fidelity as bounds for quantum fidelity},
+\href{https://arxiv.org/abs/0805.2037}{arXiv:0805.2037}.
+\bibitem{HHT} P. Hayden, M. Horodecki and B. Terhal,
+\emph{The asymptotic entanglement cost of preparing a quantum state},
+J. Phys. A 34 (2001), 6891--6898,
+\href{https://arxiv.org/abs/quant-ph/0008134}{arXiv:quant-ph/0008134}.
+\end{thebibliography}
+\end{document}

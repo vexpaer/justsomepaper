@@ -1,0 +1,4 @@
+CHECK 1 (t=1 impossibility): PASS (720/720 permutations rejected)
+CHECK 2 (t=2..500 (a,1)-VAE edge & weight bijections, a=7t+2): PASS (499/499 instances)
+CHECK 3 (t=2..500 E-SVMT duality, k=17t+2): PASS (499/499 instances)
+ALL_PASS

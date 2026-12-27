@@ -1,0 +1,165 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,hyperref}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={One-Sided Schmidt-Basis Optimality for Stabilizer Renyi Entropy via Binary Cube Polarization},hidelinks}
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\title{One-Sided Schmidt-Basis Optimality for Stabilizer R\'enyi Entropy via Binary Cube Polarization}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 24, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For arbitrary positive Schmidt coefficients and arbitrary qubit-register sizes, we prove computational-basis optimality of the order-two stabilizer R\'enyi entropy whenever at least one party's positive Schmidt vectors are drawn from a common Clifford image of the computational basis, up to phases and an arbitrary assignment of labels. The other party's unitary is completely unrestricted. This covers a strict subset of the local-unitary orbit in Open Quantum Problems E27, not the full conjecture. The proof establishes a marginal-amplitude bound using Gowers--Cauchy--Schwarz, and a finite binary polarization argument maximizing every nonnegative Gowers cube sum over rearrangements.
+\end{abstract}
+
+\section{Definitions and statement}
+Write $G_n=\F_2^n$ with its standard binary-integer ordering $0,\ldots,2^n-1$. For a function $f:G_n\to\C$ and an integer $k\geq1$ let
+\[
+C_k(f)=\sum_{x,h_1,\ldots,h_k\in G_n}
+ \prod_{\omega\in\F_2^k}\mathcal C^{|\omega|}f\left(x+\sum_{j=1}^k\omega_jh_j\right),
+\]
+where $\mathcal C$ denotes complex conjugation. Thus $C_k=|G_n|^{k+1}\|f\|_{U^k,\mathrm{av}}^{2^k}$ when the conventional Gowers norm uses averaging. For nonnegative real functions all terms are nonnegative; degenerate cubes with repeated vertices are included.
+
+For a qubit-register coefficient vector $f$ define the homogeneous stabilizer purity
+\[
+ \mathcal P(f)=2^{-n}\sum_{P\in\{I,X,Y,Z\}^{\otimes n}}
+                   |\langle f,Pf\rangle|^4.
+\]
+For a unit vector $f$, $S_2(f)=-\log_2\mathcal P(f)$; the identity Pauli gives $\mathcal P(f)>0$.
+
+\begin{theorem}[One-sided Schmidt-basis optimality]\label{main}
+Let $n_A,n_B\geq1$, $1\leq r\leq2^{\min(n_A,n_B)}$, and
+$\mu_0\geq\cdots\geq\mu_{r-1}>0$ with $\sum_i\mu_i^2=1$. Put
+\[
+|\Psi_{\rm CB}\rangle=\sum_{i=0}^{r-1}\mu_i |i\rangle_A|i\rangle_B.
+\]
+Suppose $|\Phi\rangle=\sum_i\mu_i|u_i\rangle_A|v_i\rangle_B$ is any Schmidt decomposition in which at least one of the two orthonormal systems, say $(u_i)$, has the form
+$u_i=\eta_i C|s_i\rangle$, where $C$ is a single Clifford on $A$, $|\eta_i|=1$, and the $s_i$ are distinct computational labels. The other orthonormal system $(v_i)$ is arbitrary. Then
+\[
+ \mathcal P(\Phi)\leq\mathcal P(\Psi_{\rm CB}),\qquad
+ S_2(\Phi)\geq S_2(\Psi_{\rm CB}).
+\]
+The CB state itself is in the stated class and attains equality, so this is an exact restricted-orbit minimum. The assertion is also valid after interchanging the registers.
+\end{theorem}
+
+This includes arbitrary independent local basis permutations and phases, and more strongly arbitrary unitary mixing on one party. It does not follow when both Schmidt bases can be independently arbitrary, and no such claim is made.
+
+\section{Weyl--cube identity and marginal bound}
+\begin{lemma}\label{pauli}
+For every complex amplitude vector $f$ (not necessarily normalized),
+\[
+ \mathcal P(f)=C_3(f)\leq C_3(|f|),\qquad
+ \mathcal P(f)\leq \|f\|_2^8.
+\]
+\end{lemma}
+\begin{proof}
+Index unsigned Hermitian Pauli strings by $a,b\in G_n$, taking
+$P_{a,b}=i^{\sum_j a_jb_j}X^aZ^b$; the sum in the exponent is ordinary integer sum. Put
+$h_a(x)=\overline{f(x+a)}f(x)$ and use the unnormalized Walsh transform
+$\widehat h(b)=\sum_x(-1)^{b\cdot x}h(x)$.
+Directly $\langle f,P_{a,b}f\rangle=i^{\sum_j a_jb_j}\widehat h_a(b)$.
+Character orthogonality yields
+\[
+ 2^{-n}\sum_b|\widehat h_a(b)|^4
+ =\sum_{x,u,v}h_a(x)\overline{h_a(x+u)}
+                 \overline{h_a(x+v)}h_a(x+u+v).
+\]
+Summing over $a$ and inserting $h_a$ gives exactly $C_3(f)$, including every repeated-vertex configuration. Thus $C_3(f)$ is nonnegative real; triangle inequality gives the absolute-amplitude bound. Finally the Pauli strings form an orthogonal matrix basis with Hilbert--Schmidt squared norm $2^n$, whence
+$\sum_P|\langle f,Pf\rangle|^2=2^n\|f\|_2^4$ by applying Parseval to $ff^\dagger$. Each expectation has modulus at most $\|f\|_2^2$ by unitarity. Combining the two inequalities proves the last bound.
+\end{proof}
+
+\begin{theorem}[Marginal-amplitude domination]\label{marginal}
+For any, possibly unnormalized, bipartite coefficient matrix $F:G_{n_A}\times G_{n_B}\to\C$, set
+\[
+ g_A(x)=\Big(\sum_y|F(x,y)|^2\Big)^{1/2},\qquad
+ g_B(y)=\Big(\sum_x|F(x,y)|^2\Big)^{1/2}.
+\]
+Then
+\[
+ \mathcal P(F)\leq \min\{C_3(g_A),C_3(g_B)\}.
+\]
+\end{theorem}
+\begin{proof}
+Apply Lemma \ref{pauli} to the coefficient vector on the direct product of the two binary groups. Its positive cube sum is
+\[
+ C_3(|F|)=\sum_{x,a,b,c\in G_{n_A}}
+       \sum_{y,d,e,j\in G_{n_B}}
+       \prod_{\omega\in\F_2^3}
+          |F(x+\omega_1a+\omega_2b+\omega_3c,\,
+               y+\omega_1d+\omega_2e+\omega_3j)|.
+\]
+For any fixed outer cube let $f_\omega$ be the nonnegative row function of its $\omega$-th vertex. The standard Gowers--Cauchy--Schwarz inequality for eight functions on a finite abelian group bounds the inner sum by
+$\prod_{\omega}C_3(f_\omega)^{1/8}$. Indeed the averaged version has a factor $|G_{n_B}|^{-4}$ on the left and $|G_{n_B}|^{-4/8}$ on each of the eight factors, which cancel. By Lemma \ref{pauli}, $C_3(f_\omega)^{1/8}\leq\|f_\omega\|_2=g_A(x_\omega)$. The argument remains valid when some rows coincide or vanish. Substitution yields $C_3(|F|)\leq C_3(g_A)$. Reverse the roles for the other bound.
+\end{proof}
+
+\section{A general binary rearrangement inequality}
+For a nonnegative function $f:G_n\to[0,\infty)$ let $f^\downarrow$ be its values sorted in nonincreasing order on the binary-integer labels, including zeros.
+\begin{theorem}[Binary cube polarization]\label{sort}
+For every $k\geq1$ and every $n\geq0$, $C_k(f)\leq C_k(f^\downarrow)$.
+\end{theorem}
+\begin{proof}
+For $e\ne0$ let $j$ be the greatest index of a nonzero bit of $e$ (indices start at the least significant bit). Then the linear hyperplane $H=\{h:h_j=0\}$ satisfies $G_n=H\oplus\F_2 e$; the smaller integer in each pair $h,h+e$ is $h$. Write
+\[
+ f(h+se)=A_h+(-1)^s B_h,\quad
+ A_h=(f(h)+f(h+e))/2\geq0,\quad
+ B_h=(f(h)-f(h+e))/2.
+\]
+Polarize all pairs in direction $e$ by placing the greater value at $h$, the smaller at $h+e$; this is the replacement $B_h\mapsto|B_h|$.
+
+Fix the projections $x_0,h_{1,0},\ldots,h_{k,0}\in H$ of the cube parameters and put $v_\omega=x_0+\sum_j\omega_jh_{j,0}$. All cubes with these projections have fiber bits
+$s_\omega=t_0+\sum_j\omega_jt_j$, with $t_0,\ldots,t_k\in\F_2$ arbitrary. Expand the total over this fiber:
+\[
+ \sum_t\prod_\omega(A_{v_\omega}+(-1)^{s_\omega(t)}B_{v_\omega}).
+\]
+A term selecting $B$ at a subset $J\subseteq\F_2^k$ survives precisely when
+$|J|=0$ and $\sum_{\omega\in J}\omega=0$ modulo two; otherwise its character sum over $t$ vanishes. In the surviving case the coefficient from summation is $2^{k+1}$ times a product of nonnegative $A$'s. Even if projected vertices repeat this expansion remains valid because the positions are indexed by $\omega$ rather than by distinct vertices. Replacing every $B$ by $|B|$ weakly increases every surviving summand. Thus polarization never decreases $C_k(f)$.
+
+If some labels $x<y$ satisfy $f(x)<f(y)$, choose $e=x+y$ in the binary group. With its highest-bit hyperplane, this polarization swaps that strict inversion and perhaps others, and never swaps a pair that was already weakly descending. The potential $\sum_z \mathrm{index}(z)f(z)$ strictly decreases: every swapped unordered pair contributes a decrease of $(\mathrm{index}(y')-\mathrm{index}(x'))(f(y')-f(x'))>0$ for its lower and upper labels $x'<y'$. All values are merely permuted, so the potential belongs to a finite set. Repeating terminates only at a nonincreasing sequence. The resulting inequality proves the theorem. When $n=0$ no polarization is needed.
+\end{proof}
+
+\section{Proof of Theorem \ref{main}}
+Conjugating by a local Clifford preserves $\mathcal P$ because it permutes Pauli strings up to signs. Remove $C$ on party $A$. The resulting coefficient vector has rows at labels $s_i$ equal to $\eta_i\mu_i v_i$, all other rows zero. Each $v_i$ is a unit vector, so the row norms are a rearrangement $g_A$ of the padded nonnegative vector $\mu$. No coordinate assumption on $v_i$ is made. Theorems \ref{marginal} and \ref{sort} give
+\[
+ \mathcal P(\Phi)\leq C_3(g_A)\leq C_3(g_A^\downarrow).
+\]
+The last quantity equals $\mathcal P(\Psi_{\rm CB})$, not merely an upper or lower bound. To see this, let $m=\min(n_A,n_B)$ and let $\iota_A,\iota_B:G_m\hookrightarrow G_{n_A},G_{n_B}$ put the $m$ low-order bits into their corresponding registers, with higher bits zero. The support of $\Psi_{\rm CB}$ is the diagonal embedding under $(\iota_A,\iota_B)$ of the support of the padded $\mu$ on $G_m$. Every nonzero term in its cube sum is supported there at all eight positions; in particular the base vertex and its three one-step neighbors lie in the image of this linear embedding. The three differences therefore also lie in its image, giving a bijection of these supported ordered cubes with those for $\mu$ on $G_m$. Their products agree. The identical argument with $\iota_A$ shows $C_3(g_A^\downarrow)=C_3(\mu\text{ padded on }G_m)$. Lemma \ref{pauli} proves the equality since the CB amplitudes are nonnegative. This handles differing register sizes and repeated or degenerate cubes. Both purities are positive; applying the decreasing function $-\log_2$ completes the proof.
+
+\section{Necessary equality cases}
+
+\begin{corollary}[Strict rearrangement up to affine maps]\label{strict}
+If $f:G_n\to[0,\infty)$ has pairwise distinct values and $k\geq2$, then
+$C_k(f)=C_k(f^\downarrow)$ if and only if $f$ is an affine rearrangement of $f^\downarrow$.
+\end{corollary}
+\begin{proof}
+For $n=0$ the result is immediate. Otherwise follow the polarization sorting sequence in Theorem \ref{sort}. Since the values remain distinct, every $A_h>0$ and $B_h\ne0$ at every polarization; thus the product coefficients in its surviving expansion never vanish. If the endpoint values of $C_k$ agree, every step is an equality. Fix a step and let $\sigma(h)=\mathrm{sign}(B_h)$. Choose $J$ to consist of the four indices of a coordinate two-face of $\F_2^k$ (the other coordinates zero). It survives the character sum. Its projected points can be any parallelogram $h,h+u,h+v,h+u+v$ in $H$, including degeneracies. All remaining positions contribute positive $A$ factors. If the product of the four $\sigma$ values were negative, replacing all $B$ by absolute values would strictly increase that surviving summand, with no decreases elsewhere, a contradiction. Hence
+\[
+ \sigma(h)\sigma(h+u)\sigma(h+v)\sigma(h+u+v)=1.
+\]
+At $h=0$ this implies $\sigma(u+v)\sigma(0)=
+(\sigma(u)\sigma(0))(\sigma(v)\sigma(0))$. Thus $\sigma(h)=(-1)^{\ell(h)}$ for an affine $\F_2$-valued function $\ell$ on $H$. The polarization is exactly the affine permutation $h+se\mapsto h+(s+\ell(h))e$, which is its own inverse. The whole equality sort is a composition of affine permutations, proving necessity. Sufficiency holds because an invertible affine map permutes the ordered cube parameters bijectively.
+\end{proof}
+
+The marginal bound also gives necessary equality conditions on the other Schmidt basis. We state this separately to avoid an unsupported classification of all optimizers.
+
+\begin{corollary}
+Suppose the hypothesis of Theorem \ref{main} holds with party $A$ the computational/Clifford party and equality occurs. Then every occupied normalized Schmidt vector $v_i$ on party $B$ is a stabilizer state up to scalar phase. If all padded Schmidt amplitudes on $A$ are pairwise distinct (in particular this allows at most one zero), the amplitude assignment on $A$, after removing the common Clifford, is an affine rearrangement of the descending assignment.
+\end{corollary}
+\begin{proof}
+First remove the Clifford on party $A$. Instead of applying the positive-amplitude version of Gowers--Cauchy--Schwarz to $C_3(|F|)$, apply its complex version directly to each inner cube of $C_3(F)$, using the alternating conjugations on all eight positions. For each fixed ordered outer cube its contribution has modulus at most $\prod_\omega C_3(F_{x_\omega})^{1/8}$, which is at most $\prod_\omega g_A(x_\omega)$ by Lemma \ref{pauli}. All inequalities sum to the bound $C_3(g_A)$. Equality at the endpoint requires equality in the real-part inequality for every outer cube, since there are finitely many terms and each deficit is nonnegative. In particular on the constant outer cube at an occupied row $x$, the inner sum is $C_3(F_x)$. Thus $C_3(F_x)=\|F_x\|_2^8$, and its normalized row $v$ has $\mathcal P(v)=1$.
+
+For such a unit vector Pauli Parseval gives $\sum_P|\langle v,Pv\rangle|^2=2^{n_B}$, while $\mathcal P(v)=1$ says its fourth-power sum is the same. Each modulus lies in $[0,1]$, forcing every term to be zero or one. Exactly $2^{n_B}$ distinct unsigned Pauli strings therefore have nonzero expectation; each fixes the line of $v$, and any anticommuting pair is excluded since it cannot have a common nonzero eigenvector. Modulo signs these strings form an abelian subgroup, and adjoining the eigenvalue signs gives a group of $2^{n_B}$ stabilizers fixing $v$. Its common fixed-space dimension is one, since the averaging projector has trace $2^{n_B}/2^{n_B}=1$ (only the identity contributes). This is precisely a stabilizer state. The last assertion follows from Corollary \ref{strict}, since equality in Theorem \ref{main} forces equality of $C_3(g_A)$ with its descending version.
+\end{proof}
+
+
+\section{Prior art and scope}
+The Weyl/Gowers identity is not new; see the explicit account in \emph{Additive Combinatorics and Quantum Information Theory}, \href{https://arxiv.org/abs/2612.18993}{arXiv:2612.18993}, Section 3.1, and the standard Gowers--Cauchy--Schwarz inequality (e.g., \href{https://people.maths.ox.ac.uk/greenbj/papers/addcomb2009-5.pdf}{B.~Green's notes on higher-order Fourier analysis}). The CB cube formula and descending assignment observation already appear in Cao et al., \href{https://arxiv.org/abs/2403.07056}{arXiv:2403.07056v4}, Appendix D.1, Equation (130) and following text; Liu--Cui, \href{https://arxiv.org/abs/2607.10714}{arXiv:2607.10714v2}, Equation (10), repeats the ordering observation, and \href{https://arxiv.org/abs/2609.01993}{arXiv:2609.01993v2}, Appendix G.2, explicitly counts cubes. We provide a direct all-orders polarization proof but do not claim first discovery of descending order for the CB formula. The new scoped contribution is the marginal-amplitude bound and the rigorous exact optimum with one computational/Clifford Schmidt basis and the other unrestricted, for arbitrary rank and unequal registers.
+
+Closest E27 results include Sierant's \href{https://arxiv.org/abs/2609.13106}{arXiv:2609.13106v2}, Theorems 1--3, which treat arbitrary local unitaries for low ranks and special spectra; and Franchini--Giampaolo, \href{https://arxiv.org/abs/2608.02745}{arXiv:2608.02745v1}, which treats $1\times N$ bipartitions. Those overlap at their established cases and are not ours. Later listed rank-seven/eight progress is acknowledged at \href{https://openquantumproblems.com/p/E27}{Open Quantum Problems E27}. Targeted searches of the explicit preprints and the E27 catalogue did not identify the all-rank one-sided Schmidt-basis statement or the marginal-amplitude bound. This is provisional priority, not a claim of exhaustive global novelty. The unrestricted E27 remains open. In particular, the row norms for a general left unitary need not be a permutation of the Schmidt amplitudes, so our argument cannot simply remove its one-sided assumption. No proof of the unrestricted LTS P-0006, external review, or Lean verification is claimed. AI assistance was used in proof exploration and drafting.
+\end{document}
+

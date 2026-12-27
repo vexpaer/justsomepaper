@@ -1,0 +1,52 @@
+name: Werner-Holevo full two-copy PPT purity barrier
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/werner-holevo-three-copy-all-dimensions/mixed-purity-barrier/**'
+      - '.github/workflows/werner-holevo-mixed-purity-barrier.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay witness and exact fourteen-factor gap
+        working-directory: papers/werner-holevo-three-copy-all-dimensions/mixed-purity-barrier
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS
+          python3 verify_barrier.py
+          python3 verify_gap.py
+          mkdir release
+          cp werner-ppt-barrier.pdf release/
+          zip -q release/werner-holevo-three-copy-all-dimensions-v1.37.0-source.zip SHA256SUMS README.md PRIORITY.md werner-ppt-barrier.pdf werner-ppt-barrier.tex verify_barrier.py verify_gap.py barrier-replay.log gap-replay.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wh-mixed-purity-barrier
+          if-no-files-found: error
+          path: papers/werner-holevo-three-copy-all-dimensions/mixed-purity-barrier/release/*
+  release:
+    if: github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: wh-mixed-purity-barrier
+      - name: Publish verified supplement
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=werner-holevo-three-copy-all-dimensions-v1.37.0
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 0; fi
+          gh release create "$tag" werner-ppt-barrier.pdf "$tag-source.zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Werner-Holevo tensor norms v1.37.0: two-copy PPT purity barrier" --notes "The full two-copy PPT purity relaxation has optimal dimension-uniform exponential base 3/4, even with swap parity and all finite-dimensional constraints retained. Also proves the sharp PPT/SEP floor through fourteen heterogeneous nonqubit factors. Exact rational replay, no new Lean claim."
+

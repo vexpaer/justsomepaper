@@ -1,0 +1,438 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=green!45!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Gm}{\mathbb{G}_m}
+\newcommand{\Ga}{\mathbb{G}_a}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\GSp}{\operatorname{GSp}}
+\newcommand{\MT}{\operatorname{MT}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Isom}{\operatorname{Isom}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Alb}{\operatorname{Alb}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\Betti}{\mathrm{B}}
+\newcommand{\tors}{\mathrm{tors}}
+\newcommand{\tor}{\mathrm{tor}}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ord}{\operatorname{ord}}
+
+\title{The Split Semi-Abelian and Abelian Schanuel Conjectures\\
+for Algebraic Abelian Varieties via Arithmetic Monodromy}
+\author{Ximing Wang}
+\date{December 13, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove the Split Semi-Abelian Schanuel Conjecture and the Abelian Schanuel Conjecture (Bertolin 2002; Andr\'e 2004; Bertolin--Philippon--Saha--Saha 2020/2022; Bertolin--Waldschmidt 2025/2026) for every split semi-abelian variety $\Gm^r \times A$ defined over $\Qbar$, within the arithmetic tensor geometry and monodromy framework of OpenAI's December 2026 preprint \emph{Monodromy and algebraic relations among periods}. Let $A_0/\Qbar$ be an abelian variety of dimension $g_0 \ge 1$ with Mumford--Tate group $\MT(A_0)$, and let $B/\Qbar$ be any abelian variety whose simple isogeny factors occur in $A_0$ (for instance $B = A_0^s$). For any $z_1,\dots,z_r \in \C$ that are $\Q$-linearly independent modulo $2\pi i\Q$ and any $p \in \Lie(B)(\C)$ whose image $P = \exp_B(p) \in B(\C)$ generates a Zariski-dense subgroup of $B$, we prove that the $\dim \MT(A_0) + r + 2\dim B$ corresponding K\"ahler differentials in $\Omega^1_{\C/\Qbar}$ are $\C$-linearly independent. Consequently,
+\[
+  \trdeg_{\Qbar}\Qbar\bigl(\Pi_{A_0},\; z_1,\dots,z_r,\; e^{z_1},\dots,e^{z_r},\; p,\; \zeta_B(p),\; P\bigr)
+  \;\ge\; \dim \MT(A_0) + r + 2\dim B,
+\]
+and $\trdeg_{\Qbar}\Qbar\bigl(z_1,\dots,z_r,\; e^{z_1},\dots,e^{z_r},\; p,\; \zeta_B(p),\; P\bigr) \ge r + 2\dim B$.
+
+As immediate consequences, we obtain the full Split Semi-Elliptic Schanuel Conjecture for $\Gm^r \times E^s$ (Bertolin--Waldschmidt 2025/2026), the algebraic independence of $e^\alpha, \wp(\beta), \zeta(\beta)$ for nonzero algebraic $\alpha$ and algebraic $\beta \notin \Omega$, and the algebraic independence of $\pi, e, \Gamma(1/4)$ over $\Qbar$. For all abelian varieties of dimension $\le 3$, all CM abelian varieties, and all products of elliptic curves, the proof relies solely on OpenAI's \emph{Monodromy} preprint together with classical theorems of Deligne, Serre, Faltings, Bogomolov, and Lang--N\'eron; for general abelian varieties of dimension $\ge 4$, it additionally uses the Mumford--Tate conjecture (established in OpenAI's companion December 2026 preprint).
+
+Five new geometric and arithmetic mechanisms overcome the obstructions beyond both the exponential case $\Gm^r$ and the single elliptic-curve case $E^s$: (i) a fixed-base induction on $r + \dim B$ holding $G_{\mathrm{red}} = \MT(A_0)$ invariant under abelian quotients; (ii) realization of $H^1(B, \{O, P\};\Q)$ via a smooth irreducible ample divisor complement $U_B = B\setminus D$ using the Lefschetz hyperplane theorem and Gysin sequence ($H^1(B) \xrightarrow{\sim} H^1(U_B)$); (iii) a stratified toric-versus-abelian obstruction on a smooth projective model $\widetilde{G}$ separating Rosenlicht simple-pole residues (purely toric, since abelian first- and second-kind differentials have zero residue) from closed-loop Albanese integration (purely abelian once toric coordinates are algebraic); (iv) a semi-abelian Kummer image theorem over function fields via Bogomolov homotheties ($a_0^2 \ne a_0$ splitting toric and abelian weights), Faltings's isogeny theorem, Sah's lemma, and Lang--N\'eron; and (v) Tannakian sub-MHS stability of the nonlinear vanishing ideal $I_d$ of $H \subset \MT(A_0)\ltimes(\Ga^r \times H_1(B))$ coupled with Hilbert-polynomial lower bounds $q \ge c_0 d^h$ on nonlinear algebraic families.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Background and main results}
+Schanuel's conjecture for the exponential function predicts that for $\Q$-linearly independent $z_1,\dots,z_r \in \C$, $\trdeg_\Q \Q(z_1,\dots,z_r, e^{z_1},\dots,e^{z_r}) \ge r$. Bertolin~\cite{Bertolin2002} and Andr\'e~\cite{Andre2004} showed that Schanuel's conjecture is equivalent to the Grothendieck--Andr\'e generalized period conjecture applied to $1$-motives without abelian part, and formulated the general \emph{Abelian} and \emph{Semi-Abelian Schanuel Conjectures} for $1$-motives $[u : \Z \to G]$ associated to abelian and semi-abelian varieties $G$. These conjectures were further developed in the abelian and semi-abelian settings by Bertolin--Philippon--Saha--Saha~\cite{BPSS2020,BPSS2022} and in the split semi-elliptic setting $G = \Gm^r \times E^s$ by Bertolin--Waldschmidt~\cite{BertolinWaldschmidt2025} and Bertolin~\cite{Bertolin2025,Bertolin2026}.
+
+On December 11, 2026, OpenAI released the arithmetic tensor geometry series, including \emph{Monodromy and algebraic relations among periods}~\cite{Est}, \emph{Schanuel's conjecture}~\cite{OpenAISchanuel} (for $\Gm^r$), and \emph{The Mumford--Tate conjecture for abelian varieties}~\cite{OpenAIMT}. In our companion work~\cite{WangElliptic2026}, we resolved the Elliptic Schanuel Conjecture for every elliptic curve $E/\Qbar$ (where the ambient reductive group $\GL_2$ or $T_{\mathrm{CM}}$ is an open subset of an affine linear space). Passing to mixed toric-abelian groups $\Gm^r \times E^s$ or higher-dimensional abelian varieties $A/\Qbar$ introduces nonlinear reductive groups (beginning with the Weil-pairing quadric $a - \det(A) = 0$ for $\Gm^r \times E^s$ and the symplectic quadrics $A^{\mathsf{T}} J A = a J$ of $\GSp_{2g}$ for $g \ge 2$), cross-factor quotient shrinkage of Mumford--Tate groups under naive induction, and higher-dimensional second-kind period divergence along ample divisors.
+
+The purpose of this paper is to resolve all of these obstructions simultaneously and prove the full Split Semi-Abelian and Abelian Schanuel Conjectures for every split semi-abelian variety $\Gm^r \times A$ defined over $\Qbar$.
+
+\medskip
+\noindent\textbf{Explicit framework dependencies.} All main results of this paper are proved \emph{modulo} the core arithmetic-monodromy theorems of OpenAI's December 11, 2026 preprint~\cite{Est}—specifically \cite[Lemmas~4.1 and~4.2, Theorem~5.5, Theorem~6.1, Proposition~7.1, and Corollary~7.2]{Est}—together with classical theorems of Deligne~\cite{DeligneII,Deligne1982}, Serre~\cite{Serre1972,Serre1981}, Bogomolov~\cite{Bogomolov1980}, Faltings~\cite{Faltings1983}, and Lang--N\'eron~\cite{LangNeron}. In addition, the reductive Galois image requires the Mumford--Tate conjecture for the base abelian variety $A_0/\Qbar$:
+\begin{itemize}
+  \item For all products of elliptic curves, all CM abelian varieties of arbitrary dimension, all abelian surfaces ($g_0 = 2$) and threefolds ($g_0 = 3$), and all simple abelian varieties of prime dimension, the Mumford--Tate conjecture is a \emph{classical unconditional theorem} (Serre, Pohlmann, Deligne, Tankeev, Ribet, Chi, Moonen--Zarhin, Pink~\cite{Serre1972,Deligne1982,Tankeev1982,MoonenZarhin1995,Pink1998}); thus for all such $A_0$, our theorems depend \emph{only} on~\cite{Est}.
+  \item For arbitrary abelian varieties $A_0/\Qbar$ of dimension $g_0 \ge 4$, the Mumford--Tate conjecture is supplied by OpenAI's companion December 11, 2026 preprint~\cite{OpenAIMT}.
+\end{itemize}
+We treat~\cite{Est} and~\cite{OpenAIMT} as explicit external preprint dependencies whose independent formal verification is currently underway.
+
+\medskip
+Let $A_0/\Qbar$ be an abelian variety of dimension $g_0 \ge 1$ with Betti homology $H_1(A_0;\Z) \cong \Z^{2g_0}$, algebraic de Rham cohomology $H^1_{\dR}(A_0;\Qbar)$ of dimension $2g_0$, period matrix $\Pi_{A_0} \in \GL_{2g_0}(\C)$ (whose entries are the first-kind and second-kind periods of $A_0$), and Mumford--Tate group $G_{\mathrm{red}} := \MT(A_0) \subset \GL(H^1(A_0;\Q))$. By Deligne's theorem on absolute Hodge cycles~\cite[Theorem~2.11]{Deligne1982}, $\Pi_{A_0}$ lies in the $\C$-points of a $\Qbar$-torsor $P_{\MT} \subset \Isom(H^1_{\Betti}(A_0), H^1_{\dR}(A_0))$ under $\MT(A_0)$; in particular, the Maurer--Cartan form $\Pi_{A_0}^{-1} d\Pi_{A_0}$ defines $\dim \MT(A_0)$ K\"ahler differentials in $\Lie \MT(A_0) \otimes_\Q \Omega^1_{\C/\Qbar}$ (whose $\C$-span has dimension at most $\trdeg_{\Qbar}\Qbar(\Pi_{A_0}) \le \dim\MT(A_0)$).
+
+Let $B/\Qbar$ be an abelian variety of dimension $g_B \ge 0$ whose simple isogeny factors are all isogenous to simple factors of $A_0$ (for example $B = A_0^s$ for any $s \ge 0$). Choose a smooth irreducible ample divisor $D \subset B$ defined over $\Qbar$ not containing $O$ (when $g_B = 1$, take $D = \{Q_1\}$ for a nonzero $2$-torsion point $Q_1 \in B[2](\Qbar)\setminus\{O\}$; when $g_B \ge 2$, take a general hyperplane section over $\Qbar$ avoiding $O$). Then $U_B := B\setminus D$ is smooth affine and $H^1(B;\Q) \xrightarrow{\sim} H^1(U_B;\Q)$ (Lemma~\ref{lem:ample-complement}). Fix a basis $(\alpha_1,\dots,\alpha_{g_B}, \beta_1,\dots,\beta_{g_B})$ of $H^1_{\dR}(B;\Qbar)$ represented by regular algebraic closed $1$-forms on $U_B$, where $\alpha_1,\dots,\alpha_{g_B} \in H^0(B, \Omega^1_B)$ are first-kind differentials. For any $p \in \Lie(B)(\C)$ with $P = \exp_B(p) \in U_B(\C)$, define the abelian quasi-logarithm vector $\zeta_B(p) := \int_\delta \beta \in \C^{g_B}$ along the path $\delta$ in $U_B$ from $O$ to $P$ representing $p = \int_\delta \alpha$, and define the $2g_B$ K\"ahler differentials in $\Omega^1_{\C/\Qbar}$:
+\[
+  w_B(p) := d\begin{pmatrix} p \\ \zeta_B(p) \end{pmatrix} - \begin{pmatrix} \alpha(P) \\ \beta(P) \end{pmatrix} \;\in\; \bigl(\Omega^1_{\C/\Qbar}\bigr)^{2g_B},
+\]
+where $\alpha(P), \beta(P)$ denote the pullbacks of the $\Qbar$-algebraic $1$-forms $\alpha, \beta$ to $\Spec \C$ via $P : \Spec \C \to U_B$. Similarly, for $z \in \C$ with $y = e^z \in \C^\times$, put $w_{\tor}(z) := dz - dy/y \in \Omega^1_{\C/\Qbar}$.
+
+\begin{theorem}[Differential Split Semi-Abelian Schanuel Theorem]\label{thm:diff-semi-abelian}
+Let $A_0/\Qbar$ be an abelian variety of dimension $g_0 \ge 1$ satisfying the Mumford--Tate conjecture, let $r \ge 0$, and let $B/\Qbar$ be an abelian variety whose simple isogeny factors occur in $A_0$. Suppose $z_1,\dots,z_r \in \C$ are $\Q$-linearly independent modulo $2\pi i\Q$, and $p \in \Lie(B)(\C)$ satisfies $\overline{\Z\exp_B(p)}^{\mathrm{Zar}} = B$ with $P = \exp_B(p) \in U_B(\C)$. Then the $\dim\MT(A_0) + r + 2\dim B$ K\"ahler differentials
+\[
+  \Pi_{A_0}^{-1} d\Pi_{A_0} \;\text{ (a basis of }\Lie\MT(A_0)\text{)},\qquad
+  w_{\tor}(z_1),\dots,w_{\tor}(z_r),\qquad
+  w_B(p)
+\]
+are $\C$-linearly independent in $\Omega^1_{\C/\Qbar}$.
+\end{theorem}
+
+Since all entries of $\Pi_{A_0}^{-1} d\Pi_{A_0}$, $w_{\tor}(z_i)$, and $w_B(p)$ lie in the $\C$-span of $dK$ for $K = \Qbar(\Pi_{A_0}, z_1,\dots,z_r, e^{z_1},\dots,e^{z_r}, p, \zeta_B(p), P)$, and since $\trdeg_{\Qbar}\Qbar(\Pi_{A_0}) \le \dim\MT(A_0)$ by Deligne's theorem~\cite{Deligne1982}, Theorem~\ref{thm:diff-semi-abelian} immediately yields:
+
+\begin{corollary}[Split Semi-Abelian and Abelian Schanuel Conjectures]\label{cor:semi-abelian}
+Under the hypotheses of Theorem~\ref{thm:diff-semi-abelian},
+\[
+  \trdeg_{\Qbar}\Qbar\bigl(\Pi_{A_0},\; z_1,\dots,z_r,\; e^{z_1},\dots,e^{z_r},\; p,\; \zeta_B(p),\; P\bigr)
+  \;\ge\; \dim\MT(A_0) + r + 2\dim B,
+\]
+and consequently
+\[
+  \trdeg_{\Qbar}\Qbar\bigl(z_1,\dots,z_r,\; e^{z_1},\dots,e^{z_r},\; p,\; \zeta_B(p),\; P\bigr)
+  \;\ge\; r + 2\dim B.
+\]
+In particular, taking $B = A_0^s$ ($s \ge 0$) with $P_1,\dots,P_s \in A_0(\C)$ generating a Zariski-dense subgroup of $A_0^s$ proves both the Split Semi-Abelian Schanuel Conjecture for $\Gm^r \times A_0^s$ and (for $r=0$) the Abelian Schanuel Conjecture for $A_0^s$.
+\end{corollary}
+
+Specializing to $A_0 = E/\Qbar$ (an elliptic curve, where the Mumford--Tate conjecture is Serre's classical theorem~\cite{Serre1972}) and $B = E^s$ resolves the Split Semi-Elliptic Schanuel Conjecture~\cite[Conjecture~2.5]{BertolinWaldschmidt2025} and several long-standing transcendence conjectures:
+
+\begin{corollary}[Split Semi-Elliptic Schanuel Conjecture and Classical Consequences]\label{cor:semi-elliptic}
+Let $E/\Qbar$ be an elliptic curve with period lattice $\Omega = \Z\omega_1 + \Z\omega_2$, quasi-periods $\eta_1,\eta_2$, endomorphism field $k = \End(E)\otimes_\Z\Q$, and $r_{\mathrm{red}}(E) = \dim\MT(E) \in \{2, 4\}$. Let $z_1,\dots,z_r \in \C$ be $\Q$-linearly independent modulo $2\pi i\Q$, and let $p_1,\dots,p_s \in \C\setminus\Omega$ be $k$-linearly independent modulo $\Omega$. Then (modulo~\cite{Est} alone):
+\[
+  \trdeg_{\Qbar}\Qbar\bigl(\omega_1,\omega_2,\eta_1,\eta_2, z_1,\dots,z_r, e^{z_1},\dots,e^{z_r}, p_1,\dots,p_s, \wp(p_1),\dots,\wp(p_s), \zeta(p_1),\dots,\zeta(p_s)\bigr)
+  \;\ge\; r_{\mathrm{red}}(E) + r + 2s.
+\]
+In particular:
+\begin{enumerate}
+  \item For every nonzero $\alpha \in \Qbar$ and every $\beta \in \Qbar\setminus\Omega$, the three numbers $e^\alpha, \wp(\beta), \zeta(\beta)$ are algebraically independent over $\Qbar$.
+  \item Taking $E : y^2 = 4x^3 - 4x$ (CM by $\Z[i]$, $r_{\mathrm{red}}(E) = 2$, $\omega_1 = \Gamma(1/4)^2/(2\sqrt{2\pi})$, $\omega_1\eta_1 = \pi$) and $r = 1$, $z_1 = 1$, $s = 0$ yields $\trdeg_{\Qbar}\Qbar(\omega_1, \eta_1, e) \ge 3$, hence $\pi$, $e$, and $\Gamma(1/4)$ are algebraically independent over $\Qbar$.
+\end{enumerate}
+\end{corollary}
+
+\section{Ample divisor complements, fixed-base induction, and the stratified obstruction}\label{sec:stratified}
+
+\subsection{Smooth affine complements with preserved $H^1$}
+\begin{lemma}[Ample complement isomorphism]\label{lem:ample-complement}
+Let $B/\Qbar$ be an abelian variety of dimension $g_B \ge 1$, and let $P \in B(\C)\setminus\{O\}$. There exists a smooth geometrically irreducible ample divisor $D \subset B$ defined over $\Qbar$ such that $O \notin D$ and $P \notin D$. Setting $U_B := B\setminus D$, the variety $U_B$ is smooth affine, the restriction map $H^1(B;\Q) \xrightarrow{\sim} H^1(U_B;\Q)$ is an isomorphism of pure Hodge structures, and every class in $H^1_{\dR}(B;\Qbar)$ is represented by a regular algebraic closed $1$-form on $U_B$ having zero residue along $D$.
+\end{lemma}
+\begin{proof}
+If $g_B = 1$, choose a nonzero $2$-torsion point $Q_1 \in B[2](\Qbar)\setminus\{O, P\}$ (possible since $|B[2]\setminus\{O\}| = 3$); then $D = \{Q_1\}$ is ample and $H^1(B;\Q) \xrightarrow{\sim} H^1(B\setminus\{Q_1\};\Q)$ because a single puncture on a compact Riemann surface adds no $H^1$-classes.
+
+If $g_B \ge 2$, fix a very ample embedding $B \hookrightarrow \mathbb{P}^N$ over $\Qbar$. In the dual projective space $(\mathbb{P}^N)^\vee$, the hyperplanes passing through $O$ or $P$ form a union of two proper hyperplanes, while by Bertini's theorem a Zariski-open subset of $(\mathbb{P}^N)^\vee$ cuts out smooth geometrically irreducible divisors on $B$. Since $(\mathbb{P}^N)^\vee(\Qbar)$ is Zariski dense, there exists a $\Qbar$-hyperplane $H$ avoiding $O$ and $P$ such that $D = B\cap H$ is smooth, geometrically irreducible, and ample. Then $U_B = B\setminus D$ is smooth affine. By the Gysin sequence for $(B, D)$,
+\[
+  0 \longrightarrow H^1(B;\Q) \longrightarrow H^1(U_B;\Q) \longrightarrow H^0(D;\Q)(-1) \xrightarrow{\;\gamma_D\;} H^2(B;\Q),
+\]
+where $\gamma_D(1) = [D] \in H^2(B;\Q)$ is nonzero because $D$ is ample and $D$ is irreducible ($H^0(D;\Q) = \Q$). Hence $\gamma_D$ is injective and $H^1(B;\Q) \xrightarrow{\sim} H^1(U_B;\Q)$. By Grothendieck's algebraic de Rham theorem on the smooth affine variety $U_B$, every class in $H^1_{\dR}(B;\Qbar) \cong H^1_{\dR}(U_B;\Qbar)$ is represented by a regular algebraic closed $1$-form on $U_B$; its residue along $D$ lies in $\ker(\gamma_D) = 0$.
+\end{proof}
+
+\subsection{Ambient group $M$ and comparison map $\Phi$}
+Fix $A_0/\Qbar$ of dimension $g_0 \ge 1$ and $G_{\mathrm{red}} := \MT(A_0) \subset \GL(H^1(A_0;\Q))$. Fix a polarization on $A_0$; the associated Weil pairing $\bigwedge^2 H_1(A_0;\Q) \to \Q(1)$ induces the surjective similitude character $\chi : \MT(A_0) \to \Gm$, with $\chi(\Pi_{A_0}) = 2\pi i$ (up to a nonzero rational scalar, which we normalize to $1$). For any abelian variety $B/\Qbar$ whose simple isogeny factors occur in $A_0$, there is a canonical $\Q$-homomorphism $\rho_B : \MT(A_0) \to \GL(H_1(B;\Q))$, together with the induced de Rham comparison matrix $T_B$ as a regular algebraic function of $T \in P_{\MT}$. Define the connected rational algebraic group
+\[
+  M := \MT(A_0) \ltimes \bigl(\Ga^r \times H_1(B)\bigr),
+\]
+with multiplication $(A, u, b)(A', u', b') = \bigl(AA',\; u + \chi(A) u',\; b + \rho_B(A) b'\bigr)$. Note that $\dim M = \dim\MT(A_0) + r + 2\dim B$.
+
+Suppose Theorem~\ref{thm:diff-semi-abelian} fails for the fixed base $A_0/\Qbar$. Choose a counterexample $(r, B, z, p)$ minimizing $r + \dim B \ge 0$ (keeping $A_0$ and hence $G_{\mathrm{red}} = \MT(A_0)$ \emph{fixed}!). Proposition~\ref{prop:constant-semi} (Section~\ref{sec:kummer-semi}) excludes the case where every $y_i = e^{z_i} \in \Qbar^\times$ and $P = \exp_B(p) \in B(\Qbar)$ (including $r = \dim B = 0$). Thus $r + \dim B \ge 1$, and either:
+\begin{itemize}
+  \item \textbf{Case I (transcendental toric coordinate):} at least one $y_i \notin \Qbar^\times$; reorder so that $y_1 \notin \Qbar^\times$, and set our distinguished transcendental coordinate to be $\xi := y_1$.
+  \item \textbf{Case II (all toric coordinates algebraic, transcendental abelian point):} every $y_i \in \Qbar^\times$ ($1 \le i \le r$) and $P \notin B(\Qbar)$; choose an algebraic coordinate function $\xi \in \Qbar[U_B]$ such that $\xi(P) \notin \Qbar$.
+\end{itemize}
+Let $W$ be a smooth affine open in the $\Qbar$-locus of $x = (\Pi_{A_0}, z, y, w_B, P)$ inside $P_{\MT} \times \mathbb{A}^r \times \Gm^r \times \mathbb{A}^{2g_B} \times U_B$, with coordinates $(T, z, y, w_B, P)$ where $w_B = \binom{p}{\zeta_B(p)}$ at $x$. Note that in Case II, $y_1,\dots,y_r \in \Qbar^\times$ are \emph{constants} on $W$, so $dy_i \equiv 0$ on $W$. Near $x$, choose local branches of $\log y$ and paths $\delta$ in $U_B$ from $O$ to $P$ with $\ell_B = \int_\delta \binom{\alpha}{\beta}$ agreeing with $w_B$ at $x$. Define the comparison map $\Phi : (W, x) \to (M_\C, 1)$ and its left logarithmic differential $\omega = \Phi^{-1}d\Phi$:
+\[
+  \Phi = \Bigl(\Pi_{A_0}^{-1} T,\; (2\pi i)^{-1}(z - \log y),\; \Pi_B^{-1}(w_B - \ell_B)\Bigr),
+\]
+\[
+  \omega = \Phi^{-1} d\Phi = \Bigl(T^{-1}dT,\; \chi(T)^{-1}\bigl(dz - dy/y\bigr),\; T_B^{-1}(dw_B - d\ell_B)\Bigr) \in \Lie M_\C.
+\]
+Since $\Pi_{A_0}$, $\Pi_B$, and $2\pi i = \chi(\Pi_{A_0})$ cancel identically in $\omega$, the $1$-form $\omega$ is algebraic over $\Qbar$. Shrinking $W$ over $\Qbar$, the tangent images $A_p := \omega_p(T_p W) \subset \Lie M_\C$ have constant dimension, so $\Phi$ has constant rank locally, and $A_x \subsetneq \Lie M_\C$ is proper.
+
+\begin{lemma}[Exclusion of pure toric and pure abelian translation subspaces]\label{lem:no-trans-semi}
+Under minimality of $r + \dim B$ (with $A_0$ fixed):
+\begin{enumerate}
+  \item For every nonzero $m \in \Z^r\setminus\{0\}$, the $1$-dimensional subspace $\{0\} \times \C m \times \{0\} \subset \Lie M_\C$ is not contained in $A_x$.
+  \item For every nonzero abelian subvariety $B_{\ab} \subset B$ (defined over $\Qbar$), the $2\dim B_{\ab}$-dimensional subspace $\{0\} \times \{0\} \times H_1(B_{\ab};\C) \subset \Lie M_\C$ is not contained in $A_x$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) Choose an $(r-1)\times r$ integer matrix $L$ of rank $r-1$ annihilating $m$ (empty if $r=1$). The entries of $Lz$ are $\Q$-linearly independent modulo $2\pi i\Q$. Quotienting $\Lie M_\C$ by $\{0\}\times \C m \times \{0\}$ gives the Lie algebra for $(r-1, B, Lz, p)$ with the same fixed base $A_0$. By minimality of $(r-1) + \dim B < r + \dim B$, the image of $A_x$ has full dimension $\dim\MT(A_0) + (r-1) + 2\dim B$; hence $\{0\}\times \C m\times \{0\} \not\subset A_x$.
+
+(2) Let $B' := B / B_{\ab}$ ($\dim B' = \dim B - \dim B_{\ab} < \dim B$) with quotient map $q : B \to B'$ and $P' = q(P) \in B'(\C)$. Every simple isogeny factor of $B'$ is a simple isogeny factor of $B$, hence of $A_0$, so the base $A_0$ and reductive group $\MT(A_0)$ are \emph{unchanged}, and $\overline{\Z P'}^{\mathrm{Zar}} = B'$ by surjectivity of $q$. Under the quotient $\Lie M_\C \twoheadrightarrow \Lie\MT(A_0)_\C \oplus \C^r \oplus H_1(B';\C)$ whose kernel is $\{0\}\times \{0\}\times H_1(B_{\ab};\C)$, the image of $A_x$ is the differential-rank space of $(r, B', z, q_* p)$, which has full dimension $\dim\MT(A_0) + r + 2\dim B'$ by minimality of $r + \dim B' < r + \dim B$. Since $A_x \subsetneq \Lie M_\C$, it cannot contain the entire kernel $\{0\}\times\{0\}\times H_1(B_{\ab};\C)$.
+\end{proof}
+
+\subsection{Deduction of Theorem~\ref{thm:diff-semi-abelian} from the subgroup inclusion}
+Sections~\ref{sec:kummer-semi}--\ref{sec:finish-semi} establish:
+
+\begin{proposition}[A subgroup in the local image]\label{prop:germ-semi}
+Under the assumptions of Section~\ref{sec:stratified}, there exist an algebraic subgroup $H \subset M_\C$ whose germ at $1$ lies in $\Phi(W, x)$ and a tangent vector $v \in T_x W$ such that $\omega_x(v) \in \Lie H$ and $d\xi(v) \ne 0$.
+\end{proposition}
+
+\begin{proof}[Deduction of Theorem~\ref{thm:diff-semi-abelian} from Propositions~\ref{prop:constant-semi} and~\ref{prop:germ-semi}]
+As in Section~\ref{sec:stratified} (and~\cite[\S2]{OpenAISchanuel}), let $B_{\mathrm{loc}} = \Phi^{-1}(H)$ near $x$ and let $G \subset W_\C \times H$ be the complex Zariski closure of the graph of $\Phi|_{B_{\mathrm{loc}}}$, with second coordinate $u = (A, u_{\tor}, u_{\ab}) \in H$. Then $G$ is irreducible, every nonempty analytic open piece of the graph is Zariski dense in $G$, and $d\xi(v) \ne 0$ ensures that $\xi$ is nonconstant on $G$.
+
+On $G$, $T = \Pi_{A_0} A$, so near the graph $\Phi u^{-1} = (I, F_{\tor}, F_{\ab})$ is a pure translation with
+\[
+  dF_{\tor} = (2\pi i)^{-1}(dz - dy/y) - du_{\tor}, \qquad
+  dF_{\ab} = \Pi_B^{-1}(dw_B - d\ell_B) - du_{\ab}.
+\]
+By~\cite[Lemma~3.10]{BCFN}, the image of $(dF_{\tor}, dF_{\ab})$ on the dense Zariski-open maximal-rank locus is a fixed subspace $D \subset \C^r \oplus H_1(B;\C)$. Let $\widetilde{G}$ be a smooth projective model of $G$ (Hironaka's resolution of singularities), so the rational map $\pi : \widetilde{G} \to B$ extends to a morphism and $y_1,\dots,y_r$ are rational functions on $\widetilde{G}$. Let $Z \subset \widetilde{G}$ be the union of the polar/zero divisors of $y_i$, the polar divisors of $z_i, u_{\tor,i}, w_B, u_{\ab}$, the pullback $\pi^{-1}(D)$, and the indeterminacy locus of $\widetilde{G}\dashrightarrow G$, and set $U := \widetilde{G}\setminus Z$.
+
+\smallskip
+\noindent\emph{Stratified obstruction.}
+\begin{itemize}
+  \item \textbf{In Case I ($\xi = y_1$ nonconstant on $\widetilde{G}$):} Choose an irreducible divisor $E \subset \widetilde{G}$ along which $y_1$ has a zero or pole ($\ord_E(y_1) \ne 0$). Taking the Poincar\'e residue of $(-dF_{\tor}, -dF_{\ab})$ along $E$: the exact rational differentials $dz, du_{\tor}, dw_B, du_{\ab}$ have residue zero along $E$, and by Lemma~\ref{lem:ample-complement} the abelian differentials $\pi^*\alpha, \pi^*\beta$ have \emph{zero residue} along every divisor on $\widetilde{G}$. Hence
+  \[
+    2\pi i\,\Res_E(-dF_{\tor},\; -dF_{\ab}) = \bigl((\ord_E(y_1),\dots,\ord_E(y_r)),\; 0\bigr) \;\in\; D \cap \bigl(\Z^r \times \{0\}\bigr),
+  \]
+  giving a nonzero pure toric vector $(m, 0) \in D$ with $m_1 = \ord_E(y_1) \ne 0$.
+  \item \textbf{In Case II ($y_1,\dots,y_r \in \Qbar^\times$ constant on $\widetilde{G}$, $\xi \in \Qbar[U_B]$ nonconstant on $\widetilde{G}$):} Since $dy_i \equiv 0$, $dF_{\tor} = (2\pi i)^{-1} dz - du_{\tor}$ is \emph{exact} on $U$, so $\int_\gamma(-dF_{\tor}) = 0$ for every closed loop $\gamma \in H_1(U;\Z)$. Meanwhile, $dw_B$ and $du_{\ab}$ are exact on $U$, and $\alpha, \beta$ have zero residue along $D$ (Lemma~\ref{lem:ample-complement}), so $\int_{\pi_*\gamma}\binom{\alpha}{\beta} = \Pi_B\cdot\pi_*[\gamma]$. Hence
+  \[
+    \int_\gamma(-dF_{\tor},\; -dF_{\ab}) = \bigl(0,\; \pi_*[\gamma]\bigr) \;\in\; D \cap \bigl(\{0\} \times H_1(B;\Z)\bigr).
+  \]
+  Since $H_1(U;\Z) \twoheadrightarrow H_1(\widetilde{G};\Z)$ and $\pi : \widetilde{G} \to B$ is nonconstant (as $\xi\circ\pi$ is nonconstant), the image of $\Alb(\widetilde{G}) \to B$ is a nonzero abelian subvariety $B_{\ab} \subset B$ (defined over $\Qbar$, as every abelian subvariety of $B/\Qbar$ is defined over $\Qbar$), and $\pi_*(H_1(\widetilde{G};\Z))$ has finite index in $H_1(B_{\ab};\Z)$. Thus $\{0\} \times H_1(B_{\ab};\C) \subset D$.
+\end{itemize}
+
+\smallskip
+\noindent\emph{Transport back to $A_x$.}
+Differentiating $\Phi u^{-1}$ at a maximal-rank graph point $(p, u)$ ($u = (A, u_{\tor}, u_{\ab})$) gives $(0, dF_{\tor}, dF_{\ab}) = \Ad(u)(\omega - u^{-1}du)$ on $T_{(p,u)}G$, where $\Ad(u)(0, X_{\tor}, X_{\ab}) = (0, \chi(A) X_{\tor}, \rho_B(A) X_{\ab})$. Since $u^{-1}du \in \Lie H \subset A_p$, every $(v_{\tor}, v_{\ab}) \in D$ satisfies $(0, \chi(A)^{-1} v_{\tor}, \rho_B(A)^{-1} v_{\ab}) \in A_p$. Choosing maximal-rank graph points $(p_k, u_k) \to (x, 1)$ and using constancy of $\dim A_p$ near $x$ yields $(0, v_{\tor}, v_{\ab}) \in A_x$ for every $(v_{\tor}, v_{\ab}) \in D$. In Case I this gives $\{0\}\times \C m \times \{0\} \subset A_x$; in Case II this gives $\{0\}\times \{0\} \times H_1(B_{\ab};\C) \subset A_x$. Both contradict Lemma~\ref{lem:no-trans-semi}.
+\end{proof}
+
+\section{Semi-abelian Kummer image over function fields and algebraic endpoints}\label{sec:kummer-semi}
+
+Fix a number field $E_0 \subset \C$ over which $A_0$, $B$, $D \subset B$, all simple factors and endomorphisms of $A_0$ and $B$, and the polarization are defined. By Serre's connectedness theorem~\cite{Serre1981}, enlarging $E_0$ to a fixed finite extension $E_0^{\mathrm{conn}}$ ensures that for every finite extension $E'/E_0^{\mathrm{conn}}$, the Zariski closure of $\rho_2(\Gal(\overline{E'}/E'))$ in $\GL(H_1(A_0;\Q_2))$ is \emph{connected}, hence equals $\MT(A_0)_{\Q_2}$ under the Mumford--Tate conjecture for $A_0$. We replace $E_0$ by $E_0^{\mathrm{conn}}$ henceforth.
+
+Let $Z/E_0$ be a smooth geometrically integral variety (allowing $Z = \Spec E_0$) with regular morphisms $y_1,\dots,y_r : Z \to \Gm$ and $P : Z \to U_B = B\setminus D$, and put $K = E_0(Z)$.
+
+\subsection{Compatible presentation and ambient polynomial spaces $A_d$}
+On $Z$, we have the compatibly presented smooth affine relative cohomology systems:
+\begin{itemize}
+  \item $H^1(A_0;\Q)$ (pure weight $1$),
+  \item $H^1(\Gm, \{1, y_i\};\Q)$ (extension of $\Q(-1)$ by $\Q(0)$, weights $0, 2$),
+  \item $H^1(U_B, \{O, P\};\Q)$ (extension of $H^1(B;\Q)$ by $\Q(0)$ via Lemma~\ref{lem:ample-complement}, weights $0, 1$).
+\end{itemize}
+Let $B_{\tor}^\vee$ be the quotient of $\bigoplus_{i=1}^r H^1(\Gm, \{1, y_i\};\Q)$ identifying all $\Q(0)$ subobjects (or $\Q(-1)\oplus\Q(0)$ if $r=0$), and let $B_{\ab}^\vee = H^1(U_B, \{O, P\};\Q)$ (or $\Q(0)$ if $g_B = 0$). Form
+\[
+  A_1 := \Bigl(H^1(A_0)^{\oplus 2g_0} \;\oplus\; B_{\tor}^\vee \;\oplus\; B_{\ab}^\vee\Bigr) \Big/ \{\text{diagonal }\Q(0)\text{ identifications}\},
+  \qquad A_d := \Sym^d A_1 \quad (d \ge 1).
+\]
+Homogenizing with $1 \in \Q(0)$ identifies $A_d$ with rational polynomials of total degree $\le d$ on the ambient affine space $\End(H_1(A_0)) \times \Ga \times \Ga^r \times H_1(B)$ containing $M$ (with coordinates $(A, a, u, b)$ where $a = \chi(A)$ on $M$), equipped with left translation $\rho(g)f(v) = f(g^{-1}v)$ and evaluation $e_0(f) = f(1)$. By~\cite[\S8.1]{Est}, $A_d$, its dual, and its Tate twists are compatibly presented systems with weights in $[0, 2d]$ and nonnegative Hodge indices in $[0, d]$; every $g \in M(\Z_2)$ acts by $\Z_2$-integral substitutions (up to a fixed finite level from the fixed isogeny between $B$ and $A_0$-factors).
+
+\subsection{The semi-abelian Kummer image theorem}
+Let $\Gamma \subset M(\Z_2)$ be the image of $\Gal(\overline{K}/K)$ on $H_1(A_0;\Z_2) \oplus \bigoplus_i H_1(\Gm, \{1, y_i\};\Z_2) \oplus H_1(B, \{O, P\};\Z_2)$.
+
+\begin{lemma}[Semi-abelian Kummer image over function fields]\label{lem:density-semi}
+Define the toric and abelian relation lattices
+\[
+  L_{\tor} := \Bigl\{m \in \Z^r : \prod_{i=1}^r y_i^{m_i} \in \mu_\infty(K)\Bigr\}, \qquad
+  L_{\ab} := \Bigl\{\lambda \in \Hom(B, A_0) : \lambda(P) \in A_0(K)_{\tors}\Bigr\},
+\]
+with constant marked-path ratios $r_m := (2\pi i)^{-1}\sum_{i=1}^r m_i \log y_i \in \Q$ ($m \in L_{\tor}$) and $r_\lambda := \Pi_{A_0}^{-1}\lambda_{\dR}(\ell_B) \in H_1(A_0;\Q)$ ($\lambda \in L_{\ab}$). Then the Zariski closure of $\Gamma$ over $\Q_2$ is the base change of the connected rational algebraic subgroup
+\[
+  H := \Bigl\{(A, u, b) \in M : m\cdot u = (\chi(A) - 1) r_m\; (\forall m \in L_{\tor}),\;\;
+  \lambda_*(b) = (A - I) r_\lambda\; (\forall \lambda \in L_{\ab})\Bigr\}.
+\]
+This description persists under dominant finite covers and finite extensions of constants.
+\end{lemma}
+\begin{proof}
+The inclusion $\Gamma \subset H(\Q_2)$ follows directly by applying $g \in \Gal(\overline{K}/K)$ to $2^j$-th roots of $\prod y_i^{m_i}$ and $2^j$-division points of $\lambda(P)$, clearing the finite torsion order $D \ge 1$.
+
+For the reverse inclusion, since $Z/E_0$ is geometrically integral, $\Gal(\overline{K}/K) \twoheadrightarrow \Gal(\overline{E_0}/E_0)$. By connectedness over $E_0 = E_0^{\mathrm{conn}}$ and the Mumford--Tate conjecture for $A_0$, the Zariski closure of $A(\Gamma)$ is all of $\MT(A_0)_{\Q_2}$. By Bogomolov's theorem~\cite{Bogomolov1980}, $A(\Gamma)$ contains an open subgroup of the homotheties $\Z_2^\times \cdot I_{2g_0}$; choose $g_0 \in \Gal(\overline{K}/K)$ with $A(g_0) = a_0 I_{2g_0}$, $a_0 \in \Z_2^\times\setminus\{\pm 1\}$. Then $g_0$ acts on the toric unipotent space $\Q_2^r$ by $\chi(g_0) = a_0^2 \ne 1$ and on the abelian unipotent space $V_2(B) = T_2(B)\otimes_{\Z_2}\Q_2$ by $a_0 \ne 1$. Since $a_0^2 \ne a_0$, the $\MT(A_0)(\Q_2)$-invariant subspace $U_2 := \langle (u(g), b(g)) : g \in \ker A\rangle_{\Q_2} \subset \Q_2^r \oplus V_2(B)$ splits canonically as a direct sum
+\[
+  U_2 = U_{2,\tor} \oplus U_{2,\ab}, \qquad U_{2,\tor} \subset \Q_2^r,\quad U_{2,\ab} \subset V_2(B).
+\]
+\begin{enumerate}
+  \item \emph{Toric factor $U_{2,\tor}$:} Any $v \in \Q_2^r$ killing $U_{2,\tor}$ gives a $1$-cocycle $g \mapsto v\cdot u(g)$ factoring through $A(\Gamma)$. By Sah's lemma with $g_0$ ($\chi(g_0) = a_0^2 \ne 1$), $v\cdot u(g) = (\chi(g) - 1) c_0$ for $c_0 = (a_0^2 - 1)^{-1} v\cdot u(g_0) \in \Q_2$. Clearing a power of $2$, assume $v \in \Z_2^r$ and $c_0 \in \Z_2$, and pick $v_j \in \Z^r$ with $v_j \equiv v \pmod{2^j}$. Then $\prod y_i^{v_{j,i}} \in (K^\times)^{2^j}$ for every $j \ge 1$. Since $\operatorname{Div}(\overline{Z})$ is free abelian and $E_0^\times / \mu(E_0)$ is free abelian (by Dirichlet's unit theorem and unique factorization of ideals), the subgroup $\langle y_1,\dots,y_r\rangle / (\langle y_1,\dots,y_r\rangle \cap \mu(E_0))$ embeds into a finitely generated free abelian group (supported on the finite set of divisors and places of $y_1,\dots,y_r$). Hence $v \in L_{\tor}\otimes_\Z\Z_2$.
+  \item \emph{Abelian factor $U_{2,\ab}$:} Since every simple isogeny factor of $B$ occurs in $A_0$, Faltings's isogeny theorem~\cite{Faltings1983} over the number field $E_0$ gives $\Hom_{\Gal(\overline{E_0}/E_0)}(V_2(B), V_2(A_0)) = \Hom(B, A_0)\otimes_\Z\Q_2$. Thus the annihilator of $U_{2,\ab}$ is generated by elements $w \in \Hom(B, A_0)\otimes_\Z\Q_2$. By Sah's lemma with $g_0$ ($A(g_0) = a_0 I$, $a_0 \ne 1$), $w(b(g)) = (A(g) - I) c_1$ for $c_1 \in V_2(A_0)$. Clearing a power of $2$ and approximating $w \equiv w_j \pmod{2^j}$ with $w_j \in \Hom(B, A_0)$ shows $w_j(P) \in 2^j A_0(K)$ for every $j \ge 1$. By the Lang--N\'eron theorem~\cite{LangNeron}, $A_0(K)/A_0(K)_{\tors}$ is a finitely generated free abelian group, so $w \in L_{\ab}\otimes_\Z\Z_2$.
+\end{enumerate}
+Combining both factors shows $\overline{\Gamma}^{\mathrm{Zar}} = H$. Note that $H \cong \MT(A_0) \times \ker(L_{\tor}) \times \ker(L_{\ab})$ is connected, and persistence under finite covers and constant extensions follows from connectedness of $H$ and injectivity of $K^\times \hookrightarrow (K')^\times$ and $A_0(K) \hookrightarrow A_0(K')$.
+\end{proof}
+
+\begin{proposition}[Algebraic endpoints]\label{prop:constant-semi}
+Under the hypotheses of Theorem~\ref{thm:diff-semi-abelian}, if every $y_i = e^{z_i} \in \Qbar^\times$ and $P = \exp_B(p) \in B(\Qbar)$ (including $r = \dim B = 0$), then
+\[
+  \trdeg_{\Qbar}\Qbar(\Pi_{A_0}, z_1,\dots,z_r, p, \zeta_B(p)) = \dim\MT(A_0) + r + 2\dim B.
+\]
+\end{proposition}
+\begin{proof}
+Apply Lemma~\ref{lem:density-semi} at $Z = \Spec E_0$ (after enlarging $E_0$ to contain all $y_i$ and $P$). The independence hypotheses give $L_{\tor} = \{0\}$ and $L_{\ab} = \{0\}$, so $\overline{\Gamma}^{\mathrm{Zar}} = M$. Let $I_{M, d} := \{f \in A_d : f|_M = 0\}$ and $Q_d := A_d / I_{M, d}$. Since $M$ is a subgroup containing $\MT(A_0)$ and $I_{M, d}$ is $\rho(M)$-invariant, $I_{M, d}$ is a sub-MHS of $A_d$ (Tannakian criterion~\cite[\S2.3]{Andre2004}) and $e_0$ factors through $Q_d$. By Zariski density of $\Gamma$ in $M$, the translates $e_0\rho(g)$ ($g \in \Gamma$) span $Q_d^\vee\otimes\Q_2$ after every finite extension of $E_0$. By~\cite[Corollary~7.2 (Fixed line test)]{Est} applied to $Q_d$, no nonzero $\Qbar$-polynomial of degree $\le d$ on the $M$-torsor $P_M$ vanishes at $c = (\Pi_{A_0}, z, w_B)$. Since this holds for all $d \ge 1$, $\trdeg_{\Qbar}\Qbar(\Pi_{A_0}, z, w_B) = \dim P_M = \dim M$.
+\end{proof}
+
+\section{Fine sheets, Tannakian sub-MHS stability, and proof of Theorem~\ref{thm:diff-semi-abelian}}\label{sec:finish-semi}
+
+Returning to the minimal counterexample with distinguished transcendental coordinate $\xi$, include $\xi$ among the coordinates of a closed affine embedding of $W$. Applying~\cite[\S4.1--4.2, Lemmas~4.1 and~4.2, Theorem~6.1]{Est} to $W$ and $A_d^\vee$ (with $e_0$), we obtain at a sequence of scales $k \to \infty$ a smooth geometrically integral cover $Z/E_k$ ($[E_k:\Q] \le k^{o(1)}$) with fine sheets $S$ approaching $x$ such that $\xi|_S$ is a submersion, $\sup_{p\in S}\|p - x\| = o(e^{-Ck})$ for every fixed $C > 0$, and the gap~\cite[Lemma~4.1]{Est} holds on $S$.
+
+Let $H = \overline{\Gamma}^{\mathrm{Zar}} \subset M$ be the connected subgroup from Lemma~\ref{lem:density-semi} on $Z$, of dimension $h = \dim\MT(A_0) + (r - \rank L_{\tor}) + 2\dim K_{\ab}$ where $K_{\ab} = (\bigcap_{\lambda \in L_{\ab}}\ker\lambda)^\circ \subset B$. Put $I_d = \{f \in A_d : f|_H = 0\}$ and $Q_d = A_d / I_d$, with $q := \dim Q_d$.
+
+\begin{lemma}[Branch inclusion, Tannakian sub-MHS stability, and Hilbert lower bound]\label{lem:sheet-mhs-semi}
+For all sufficiently large $k$:
+\begin{enumerate}
+  \item $\Phi(S) \subset H_\C$, and hence $\Phi_p(S, p) \subseteq (H_\C, 1)$ for every $p \in S$;
+  \item $I_d \subset A_d$ is a $\Gamma$-stable sub-mixed Hodge structure throughout $S$;
+  \item There is a constant $c_0 > 0$ depending only on $A_0, r, B$ (independent of $d$ and $H$) such that $q = \dim Q_d \ge c_0 d^h$ for all $d \ge 1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) By~\cite[Theorem~6.1]{Est} applied to $A_1^\vee$, $I_1 = I_{1,\mathrm{red}} \oplus I_{1,\tor} \oplus I_{1,\ab}$ has a rational basis of subpower height. Projecting onto the $u$- and $b$-coordinates yields subpower rational bases of $L_{\tor}\otimes\Q$ and $L_{\ab}\otimes\Q$ together with $r_m \in \Q$ and $r_\lambda \in H_1(A_0;\Q)$ of subpower height. On $S$, the linear forms $m\cdot z - \chi(T) r_m$ and $\lambda_{\dR}(w_B) - T r_\lambda$ have subpower coefficient height and modulus $o(e^{-Ck})$ for every fixed $C > 0$, so by~\cite[Lemma~4.1]{Est} they vanish identically on $S$. Together with $T(w) \in P_{\MT}(\C)$ (which holds on all of $W$), this gives $\Phi(S) \subset H_\C$.
+
+(2) Fix any $p \in S$, and let $M_1(p)$ be the $1$-motive $[u : \Z \to \Gm^r \times B]$ at $p$ with associated graded-polarizable $\Q$-MHS $A_1(p)$. Its Mumford--Tate group $\MT(M_1(p))$ projects into $\MT(A_0)$ (with $a = \chi(A)$). On $S$, $m\cdot\log y(p) = 2\pi i r_m$ implies that $E_m^{\tor}(a, u) := m\cdot u - (a - 1)r_m$ satisfies $\rho(c(p)) E_m^{\tor} = (2\pi i)^{-1}(m\cdot u - a r_m)$, spanning a pure weight-$2$ sub-MHS $\Q(-1) \subset A_1(p)$; similarly $\lambda_{\dR}(\ell_B(p)) = \Pi_{A_0} r_\lambda$ implies that $E_\lambda^{\ab}(A, b) := \lambda_*(b) - (A - I) r_\lambda$ satisfies $\rho(c(p)) E_\lambda^{\ab} = \Pi_{A_0}^{-1}(\lambda_{\dR}(b) - A r_\lambda)$, spanning a pure weight-$1$ sub-MHS $H^1(A_0) \subset A_1(p)$. Since $\MT(M_1(p))$ preserves every sub-MHS of $A_1(p)$, evaluating at $1$ forces $\MT(M_1(p)) \subseteq H$. Because $H$ is a subgroup, $I_d = \{f \in A_d : f|_H = 0\}$ is $\rho(H)$-invariant, hence $\MT(M_1(p))$-invariant. By the Tannakian characterization of sub-MHS in the category of graded-polarizable $\Q$-MHS~\cite[\S2.3]{Andre2004}, $I_d$ is a sub-MHS of $A_d$ at every $p \in S$.
+
+(3) Since $H \cong \MT(A_0) \times \mathbb{A}^{h - \dim\MT(A_0)}$ as a subvariety of the ambient affine space, its projective closure $\overline{H}$ has dimension $h$ and degree $\deg(\overline{H}) = \deg(\overline{\MT(A_0)}) \ge 1$ (independent of $L_{\tor}, L_{\ab}$). By the Hilbert--Samuel theorem, $\dim Q_d = \frac{\deg(\overline{\MT(A_0)})}{h!} d^h + O(d^{h-1})$, and since $h \le \dim M$ takes only finitely many values, $q \ge c_0 d^h$ holds for a uniform constant $c_0 > 0$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:germ-semi} and Theorem~\ref{thm:diff-semi-abelian}]
+For $p \in W(\C)$, the normalized comparison map
+\[
+  \Phi_p(w) = \Phi(p)^{-1}\Phi(w)
+  = \Bigl(T(p)^{-1}T(w),\; \chi(T(p))^{-1}\bigl(z(w) - z(p) - \log(y(w)/y(p))\bigr),\; T_B(p)^{-1}\bigl(w_B(w) - w_B(p) - (\ell_B(w) - \ell_B(p))\bigr)\Bigr)
+\]
+has Taylor coefficients in \'etale coordinates on $W$ that are regular over $\Qbar$ in $p$ (as $\alpha, \beta$ are regular algebraic $1$-forms on $U_B$ and $y_i \ne 0$). The subgroups $H \subset M_\C$ from Lemma~\ref{lem:density-semi} lie in finitely many algebraic families of smooth irreducible $h$-dimensional subvarieties through $1 \in M_\C$ (parametrized by $L_{\tor}, r_{\tor}$ and the discrete set of abelian subvarieties $K_{\ab} \subset B$ together with $r_{\ab}$). Repeating~\cite[Lemmas~5.1 and~5.2]{OpenAISchanuel} on these algebraic families yields:
+\begin{enumerate}
+  \item A uniform contact bound $\dim_\C \mathcal{O}/(J_H + J_{Y_p} + \mathfrak{m}^j) \le C_1 j^{h-1}$ whenever $(H, 1) \not\subseteq Y_p = \Phi_p(W, p)$, plus Chevalley constructibility over $\Qbar$ of the locus of $p \in W$ admitting $(H, v)$ with $(H, 1) \subseteq Y_p$, $\omega_p(v) \in \Lie H$, $d\xi(v) \ne 0$;
+  \item The transverse jet filtration $F^j(p)$ on $U = A_d \oplus A_d^{\mathcal{T}}$ whose induced filtration $(F'_p)^j$ on $Q_{d,\C} = B_1/B_0$ ($B_0 = I_d \oplus I_d^{\mathcal{T}} \subset B_1 = A_d \oplus I_d^{\mathcal{T}}$) satisfies $(F'_p)^j = \ker\bigl(Q_{d,\C} \to \mathcal{O}/(J_H + J_{Y_p} + \mathfrak{m}^j)\bigr)$ and $(F'_p)^1 = \ker e_0$.
+\end{enumerate}
+
+By Lemma~\ref{lem:sheet-mhs-semi}(2) and~\cite[Theorem~6.1]{Est}, $B_0 \subset B_1 \subset U$ are $\Gamma$-stable rational sub-MHS of subpower height throughout $S$, with absolute weights bounded by $2d$ and Hodge indices in $[0, d]$. Using Deligne's canonical bigrading $U_\C = \bigoplus_{p,q} I^{p,q}$~\cite[Lemmas~1.2.8, 1.2.11, Theorem~2.3.5]{DeligneII}, which strictly respects $B_0 \subset B_1 \subset U$ and varies continuously to a direct sum at $x$, rescaling each weight-$m$ summand ($0 \le m \le 2d$) by $2^{d_m} \asymp k^{-m/2}$ produces a tempered dormant frame in moving coordinates~\cite[\S5.2a]{Est} adapted simultaneously to the Hodge flag $G$ and $B_0 \subset B_1 \subset U$. Applying~\cite[Proposition~7.1]{Est} with $a_* = 2d$ gives a constant $\eta_0 = \eta_0(\beta_+) > 0$ independent of $d, n$ such that eventually on $S$,
+\[
+  \frac{h(F'_p)}{q} := \frac{1}{q}\sum_{j=1}^n \dim(F'_p)^j \;\le\; \frac{3 - \eta_0}{\eta_0}\, d.
+\]
+Choose an integer $L > (3 - \eta_0)/\eta_0$ and set $n = Ld$. If $(H, 1) \not\subseteq Y_p$, then Lemma~\ref{lem:sheet-mhs-semi}(3) and the uniform contact bound yield
+\[
+  \frac{h(F'_p)}{q} \;\ge\; n - \frac{C_1 \sum_{j=1}^n j^{h-1}}{c_0 d^h}
+  \;\ge\; Ld - \frac{C_1 (L+1)^h}{h c_0},
+\]
+contradicting the mean order bound for $d$ sufficiently large. Thus $(H, 1) \subseteq Y_p$ on $S$. Since $\xi|_S$ is a submersion, there exists $v \in T_p S$ with $d\xi(v) \ne 0$ and $\omega_p(v) \in \Lie H$. By Chevalley constructibility, this property transfers from $p \in S$ (converging to $x$) to $x$ itself, proving Proposition~\ref{prop:germ-semi}. Section~\ref{sec:stratified} then completes the proof of Theorem~\ref{thm:diff-semi-abelian} and Corollaries~\ref{cor:semi-abelian} and~\ref{cor:semi-elliptic}.
+\end{proof}
+
+\begin{remark}[Scope and remaining open frontiers]\label{rem:scope-semi}
+The present paper resolves the Split Semi-Abelian and Abelian Schanuel Conjectures for all split semi-abelian varieties $\Gm^r \times A$ over $\Qbar$. Two major frontiers remain open: (1) the \emph{non-split} semi-abelian Schanuel conjecture~\cite{Bertolin2025} for nontrivial extensions $0 \to \Gm^r \to G \to A \to 0$ (involving Weierstrass $\sigma$-functions and Serre's third-kind differentials, where $H^1(G, \{O, P\})$ has a nontrivial $3$-step weight filtration $W_0 \subset W_1 \subset W_2$ and non-zero third-kind residues); and (2) varying families of abelian varieties over $\C$ with transcendental moduli for $s \ge 1$.
+\end{remark}
+
+\begin{thebibliography}{99}
+
+\bibitem{Andre2004}
+Y.~Andr\'e, \emph{Une introduction aux motifs (motifs purs, motifs mixtes, p\'eriodes)},
+Panoramas et Synth\`eses \textbf{17}, Soc. Math. France, 2004.
+
+\bibitem{Bertolin2002}
+C.~Bertolin, \emph{P\'eriodes de $1$-motifs et transcendance},
+J. Number Theory \textbf{97} (2002), 204--221.
+
+\bibitem{Bertolin2025}
+C.~Bertolin, \emph{A conjecture in Schanuel style for $1$-motives},
+\texttt{arXiv:2509.08700v3} (2025/2026).
+
+\bibitem{Bertolin2026}
+C.~Bertolin, \emph{Algebraic independence of the exponential and Weierstrass $\wp$-functions},
+\texttt{arXiv:2609.15294v1} (2026).
+
+\bibitem{BPSS2020}
+C.~Bertolin, P.~Philippon, B.~Saha, and E.~Saha,
+\emph{An abelian analogue of Schanuel's conjecture and applications},
+Ramanujan J. \textbf{55} (2021), 1043--1069.
+
+\bibitem{BPSS2022}
+C.~Bertolin, P.~Philippon, B.~Saha, and E.~Saha,
+\emph{Semi-abelian analogues of Schanuel Conjecture and applications},
+J. Algebra \textbf{596} (2022), 250--288.
+
+\bibitem{BertolinWaldschmidt2025}
+C.~Bertolin and M.~Waldschmidt,
+\emph{Variations on Schanuel's Conjecture for elliptic and quasi-elliptic functions I: the split case},
+Hardy--Ramanujan J. \textbf{48} (2025/2026), \texttt{arXiv:2504.14048}.
+
+\bibitem{BCFN}
+D.~Bl\'azquez-Sanz, G.~Casale, J.~Freitag, and J.~Nagloo,
+\emph{A differential approach to Ax--Schanuel, I},
+Ann. of Math. (2), to appear, \texttt{arXiv:2102.03384v5}.
+
+\bibitem{Bogomolov1980}
+F.~A.~Bogomolov, \emph{Sur l'alg\'ebricit\'e des repr\'esentations $\ell$-adiques},
+C. R. Acad. Sci. Paris S\'er. A--B \textbf{290} (1980), A701--A703.
+
+\bibitem{DeligneII}
+P.~Deligne, \emph{Th\'eorie de Hodge II},
+Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{40} (1971), 5--57.
+
+\bibitem{Deligne1982}
+P.~Deligne, \emph{Hodge cycles on abelian varieties} (notes by J.~S.~Milne),
+in \emph{Hodge Cycles, Motives, and Shimura Varieties},
+Lecture Notes in Math. \textbf{900}, Springer, 1982, pp.~9--100.
+
+\bibitem{Faltings1983}
+G.~Faltings, \emph{Endlichkeitss\"atze f\"ur abelsche Variet\"aten \"uber Zahlk\"orpern},
+Invent. Math. \textbf{73} (1983), 349--366.
+
+\bibitem{LangNeron}
+S.~Lang and A.~N\'eron, \emph{Rational points of abelian varieties over function fields},
+Amer. J. Math. \textbf{81} (1959), 95--118.
+
+\bibitem{MoonenZarhin1995}
+B.~J.~J.~Moonen and Yu.~G.~Zarhin, \emph{Hodge classes and Tate classes on simple abelian fourfolds},
+Duke Math. J. \textbf{77} (1995), 553--581.
+
+\bibitem{Est}
+OpenAI, \emph{Monodromy and algebraic relations among periods},
+OpenAI Math Release preprint, December 11, 2026,
+\url{https://github.com/openai/math/tree/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026}.
+
+\bibitem{OpenAISchanuel}
+OpenAI, \emph{Schanuel's conjecture},
+OpenAI Math Release preprint, December 11, 2026,
+\url{https://github.com/openai/math/tree/main/preprints/Schanuels-conjecture-December-11-2026}.
+
+\bibitem{OpenAIMT}
+OpenAI, \emph{The Mumford--Tate conjecture for abelian varieties},
+OpenAI Math Release preprint, December 11, 2026,
+\url{https://github.com/openai/math/tree/main/preprints/The-Mumford-Tate-conjecture-for-abelian-varieties-December-11-2026}.
+
+\bibitem{Pink1998}
+R.~Pink, \emph{$\ell$-adic algebraic monodromy groups, cocharacters, and the Mumford--Tate conjecture},
+J. Reine Angew. Math. \textbf{495} (1998), 187--237.
+
+\bibitem{Serre1972}
+J.-P.~Serre, \emph{Propri\'et\'es galoisiennes des points d'ordre fini des courbes elliptiques},
+Invent. Math. \textbf{15} (1972), 259--331.
+
+\bibitem{Serre1981}
+J.-P.~Serre, \emph{Lettre \`a Ken Ribet du 1/1/1981}, in \emph{\OE uvres}, Vol.~IV, Springer.
+
+\bibitem{Tankeev1982}
+S.~G.~Tankeev, \emph{Cycles on simple abelian varieties of prime dimension},
+Izv. Akad. Nauk SSSR Ser. Mat. \textbf{46} (1982), 155--170.
+
+\bibitem{WangElliptic2026}
+X.~Wang, \emph{The Elliptic Schanuel Conjecture for Algebraic Elliptic Curves and Period Transcendence via Arithmetic Monodromy},
+manuscript, \texttt{vexpaer/justsomepaper}, December 13, 2026.
+
+\end{thebibliography}
+\end{document}

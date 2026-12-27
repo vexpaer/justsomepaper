@@ -1,0 +1,273 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hyphens]{url}
+\usepackage[
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Stabilizer-Defect Sublattice Parity Obstruction, Complete Klein-Four Exclusion for Odd-Square Dimensions, and Unconditional Sylow-2 Cyclicity at d = 63},
+  pdfauthor={Ximing Wang}
+]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\ord}{\operatorname{ord}}
+
+\title{\textbf{Stabilizer-Defect Sublattice Parity Obstruction, Complete $V_4$-Exclusion for $d = q^2(q^2 - 2)$, and Unconditional Sylow-$2$ Cyclicity at $d = 63$}}
+\author{Ximing Wang\\\small South China University of Technology}
+\date{December 24, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $q \ge 3$ be any odd integer divisible by at least one prime $p \equiv 3 \pmod 4$, and set $B = q^2 - 2$, $m = q^2 - 1$, and $d = q^2 B = m^2 - 1$ (beginning with $d = 63, 2303, 6399, 14399, \dots$). Previous work~\cite{justsomepaper-r251} excluded the negative-parity sector $V_B^+ \otimes V_{q^2}^-$ and all negative-parity $V_4$-invariant Weyl--Heisenberg (WH) SIC-POVM fiducials, leaving the positive-parity sector $V_B^+ \otimes V_{q^2}^+$ open.
+
+We close the positive-parity sector $V_B^+ \otimes V_{q^2}^+$ completely via a \emph{stabilizer-defect sublattice parity obstruction}. For any WH SIC fiducial $|\psi\rangle \in V_B^+ \otimes V_{q^2}^+$, maximal entanglement on $V_B^+$ ($\dim V_B^+ = m/2$) forces $\rho_{q^2} = \frac{2}{m}(P_{q^2}^+ - |w\rangle\langle w|)$ for a unique rank-$1$ defect $|w\rangle \in V_{q^2}^+$. Real-overlap parity forces $\langle w | D_{q^2}(v) | w \rangle \in \{0, 1\}$ for all $v \neq 0$, whence $L = \{v \in (\Z/q^2\Z)^2 : D_{q^2}(v)|w\rangle = |w\rangle\}$ is a Lagrangian subgroup of order $q^2$. By Cauchy's theorem, $L$ contains an element $v_0$ of exact order $p$, and its sublattice projector $P_{v_0} = \frac{1}{p}\sum_{k=0}^{p-1} D_{q^2}(k v_0)$ fixes $|w\rangle$, yielding an orthogonal projector $Q = P_{v_0}(P_{q^2}^+ - |w\rangle\langle w|)$ of exact rank $r = \frac{q^2/p + 1}{2} - 1 = \frac{q^2/p - 1}{2}$. Contracting $|\psi\rangle\langle\psi|$ against $I_B \otimes P_{v_0}$ produces a rank-$r$ orthogonal projector $R$ on $V_B^+$ whose antipodal trace sums satisfy simultaneously $\sum_{\{u,-u\}} s(u) = -\frac{q^2 - 3}{2} \cdot \frac{p-1}{2} \equiv 1 \pmod 2$ and $\equiv N_{\mathrm{pairs}}\cdot \frac{p-1}{2} \equiv 0 \pmod 2$, an exact parity contradiction.
+
+Consequently, \emph{no} $V_4$-invariant WH SIC fiducial exists in dimension $d = q^2(q^2 - 2)$ in either parity sector $V_d^+$ or $V_d^-$. Whenever $q = p^k$ ($p \equiv 3 \pmod 4$) and $B = q^2 - 2$ are both prime powers (e.g., $d = 63, 2303, 6399, 129599, \dots$), every abelian $2$-subgroup stabilizing a WH SIC fiducial is forced to be cyclic. Combining this with Sylow-$2$ abelianity at $d = 63$~\cite{justsomepaper-r251} proves unconditionally that every $2$-subgroup $H \le \SL(2,\Z/63\Z)$ stabilizing a WH SIC fiducial at $d = 63$ is \emph{cyclic} ($H \in \{\{1\}, C_2, C_4, C_8\}$), unconditionally excluding all $V_4$ and $C_4 \times C_2$ subgroups.
+
+\smallskip
+\noindent\textbf{Formalization status:} Unformalized (Lean~4 formalization pending). All algebraic, cyclotomic, and exhaustive subgroup verifications are independently certified by an exact, zero-float Python script (\texttt{verify\_round252.py}).
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+A Weyl--Heisenberg (WH) SIC-POVM fiducial vector in odd dimension $d \ge 3$ is a unit vector $|\psi\rangle \in \C^d$ whose overlaps with the WH displacement operators $D_d(p, q) = \zeta_d^{2^{-1}pq} X_d^p Z_d^q$ ($\zeta_d = e^{2\pi i/d}$, $X_d|x\rangle = |x+1 \bmod d\rangle$, $Z_d|x\rangle = \zeta_d^x|x\rangle$) satisfy
+\begin{equation}\label{eq:sic}
+|\langle \psi | D_d(u) | \psi \rangle|^2 = \frac{1}{d + 1}
+\qquad \text{for all } u \in (\Z/d\Z)^2 \setminus \{0\}.
+\end{equation}
+The parity operator $P_d|x\rangle = |-x \bmod d\rangle$ lifts $-I_d \in \SL(2,\Z/d\Z)$, splits $\C^d = V_d^+ \oplus V_d^-$ into eigenspaces of dimensions $\frac{d+1}{2}$ and $\frac{d-1}{2}$, satisfies $\Tr(P_d D_d(u)) = 1$ for every $u \in (\Z/d\Z)^2$, and admits the Hilbert--Schmidt expansion
+\begin{equation}\label{eq:parity-hs}
+P_d = \frac{1}{d} \sum_{u \in (\Z/d\Z)^2} D_d(u).
+\end{equation}
+When $d = q^2 B$ with $q \ge 3$ odd and $B = q^2 - 2$, we have $\gcd(B, q^2) = \gcd(-2, q^2) = 1$, so the Chinese Remainder Theorem yields canonical factorizations $\C^d \cong \C^B \otimes \C^{q^2}$, $\mathcal{H}_d \cong \mathcal{H}_B \otimes \mathcal{H}_{q^2}$, and $\SL(2,\Z/d\Z) \cong \SL(2,\Z/B\Z) \times \SL(2,\Z/q^2\Z)$, with Klein four-group $V_4 := \{\pm I_B\} \times \{\pm I_{q^2}\}$.
+
+For the projective Clifford stabilizer, the label map is injective: a nontrivial displacement has overlap of modulus strictly less than one. If a subgroup contains the total parity label $-I$, conjugate by a displacement to center its lift, possible since multiplication by two is invertible in odd dimension. Every other lift in that subgroup commutes projectively with centered total parity, so its displacement coordinate $t$ obeys $t=-t$ and hence vanishes. Thus the joint-parity argument applies also to affine lifts of $V_4$. The CRT displacement labels may be rescaled by invertible local constants, without affecting the overlap conditions or parity identities.
+ 
+In~\cite{justsomepaper-r251} (building on~\cite{justsomepaper-e82,justsomepaper-e86,justsomepaper-r246,justsomepaper-r247-r248}), it was proved that whenever $q$ has a prime factor $p \equiv 3 \pmod 4$, no WH SIC fiducial lies in $V_B^+ \otimes V_{q^2}^-$, and consequently no $V_4$-invariant fiducial lies in $V_d^-$; at $d = 63 = 7 \cdot 9$, this yielded unconditional Sylow-$2$ abelianity and the order ceiling $|H| \le 8$. However, the positive-parity $V_4$-sector $V_B^+ \otimes V_{q^2}^+$ remained open for all $q$, leaving both $V_4$ and $C_4 \times C_2$ unexcluded at $d = 63$.
+
+In this paper we completely resolve the positive-parity sector $V_B^+ \otimes V_{q^2}^+$ via a new \emph{stabilizer-defect sublattice parity obstruction}, establishing complete $V_4$-exclusion across the entire infinite family and unconditional Sylow-$2$ cyclicity at $d = 63$.
+
+\begin{theorem}[Positive-Parity Stabilizer-Defect Exclusion and Complete $V_4$-Exclusion]\label{thm:complete-v4}
+Let $q \ge 3$ be any odd integer divisible by at least one prime $p \equiv 3 \pmod 4$, and set $B = q^2 - 2$, $m = q^2 - 1$, and $d = q^2 B = m^2 - 1$. Then:
+\begin{enumerate}
+\item No WH SIC-POVM fiducial vector in dimension $d$ lies in the positive-parity tensor sector $V_B^+ \otimes V_{q^2}^+$.
+\item Combined with the negative-parity exclusion of~\cite{justsomepaper-r251}, \emph{no} $V_4$-invariant WH SIC-POVM fiducial vector exists in dimension $d$ (in either $V_d^+$ or $V_d^-$).
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Infinite-Family Abelian $2$-Subgroup Cyclicity]\label{cor:pp-cyclic}
+Suppose $q = p^k$ ($k \ge 1$) for a prime $p \equiv 3 \pmod 4$, and suppose $B = q^2 - 2$ is also a prime power (e.g., $(q, B, d) = (3, 7, 63)$, $(7, 47, 2303)$, $(9, 79, 6399)$, $(19, 359, 129599)$, $(27, 727, 529983)$, \dots). Then every abelian $2$-subgroup $H \le \SL(2,\Z/d\Z)$ stabilizing a WH SIC-POVM fiducial vector in dimension $d = q^2(q^2 - 2)$ is cyclic.
+\end{corollary}
+
+\begin{theorem}[Sylow-$2$ Cyclicity at $d = 63$]\label{thm:d63-cyclic}
+Every $2$-subgroup $H \le \SL(2,\Z/63\Z)$ stabilizing a WH SIC fiducial vector in dimension $d = 63 = 7 \cdot 9$ is cyclic of order dividing $8$, namely $H \in \{\{1\}, C_2, C_4, C_8\}$. In particular, all $V_4$ and $C_4 \times C_2$ subgroups of $\SL(2,\Z/63\Z)$ are unconditionally excluded.
+\end{theorem}
+
+\section{The Stabilizer-Defect Sublattice Parity Obstruction}
+
+We first record the elementary stabilizer-subgroup lemma for the rank-$1$ defect $|w\rangle \in V_{q^2}^+$ and the trace-based rank formula for order-$p$ sublattice projectors.
+
+\begin{lemma}[Lagrangian Stabilizer Defect]\label{lem:lagrangian}
+Let $n \ge 3$ be odd, and let $|w\rangle \in \C^n$ be a unit vector such that $\langle w | D_n(v) | w \rangle \in \{0, 1\}$ for every $v \in (\Z/n\Z)^2 \setminus \{0\}$. Then
+\[
+L := \bigl\{ v \in (\Z/n\Z)^2 : D_n(v)|w\rangle = |w\rangle \bigr\}
+\]
+is a subgroup of $(\Z/n\Z)^2$ of order $n$.
+\end{lemma}
+
+\begin{proof}
+Because $\{D_n(v)\}_{v \in (\Z/n\Z)^2}$ is an orthogonal basis of $\operatorname{End}(\C^n)$ with $\Tr(D_n(u)^\dagger D_n(v)) = n\,\delta_{u,v}$, Parseval's identity for the rank-$1$ projector $|w\rangle\langle w|$ gives
+\[
+1 = \Tr\bigl((|w\rangle\langle w|)^2\bigr) = \frac{1}{n} \sum_{v \in (\Z/n\Z)^2} |\langle w | D_n(v) | w \rangle|^2
+\implies
+\sum_{v \in (\Z/n\Z)^2} |\langle w | D_n(v) | w \rangle|^2 = n.
+\]
+Since $D_n(v)$ is unitary and $\|w\| = 1$, Cauchy--Schwarz yields $\langle w | D_n(v) | w \rangle = 1 \iff D_n(v)|w\rangle = |w\rangle$. As $\langle w | D_n(0) | w \rangle = 1$ and $\langle w | D_n(v) | w \rangle \in \{0, 1\}$ for all $v \neq 0$, we obtain $|L| = n$.
+
+Clearly $0 \in L$, and $v \in L \implies -v \in L$ since $D_n(-v) = D_n(v)^\dagger$. If $v_1, v_2 \in L$, then
+\[
+D_n(v_1) D_n(v_2) |w\rangle = |w\rangle = D_n(v_2) D_n(v_1) |w\rangle.
+\]
+Using the Weyl commutation relation $D_n(v_1) D_n(v_2) = \zeta_n^{\langle v_1, v_2 \rangle} D_n(v_2) D_n(v_1)$ and $|w\rangle \neq 0$, we deduce $\zeta_n^{\langle v_1, v_2 \rangle} = 1$, i.e., $\langle v_1, v_2 \rangle \equiv 0 \pmod n$. Consequently, \[D_n(v_1 + v_2) = \zeta_n^{-2^{-1}\langle v_1, v_2 \rangle} D_n(v_1) D_n(v_2) = D_n(v_1) D_n(v_2),\] so $D_n(v_1 + v_2)|w\rangle = |w\rangle$ and $v_1 + v_2 \in L$. Thus $L$ is a subgroup of $(\Z/n\Z)^2$ of order $n$.
+\end{proof}
+
+\begin{lemma}[Order-$p$ Sublattice Projector Rank Identity]\label{lem:sublattice-rank}
+Let $n \ge 3$ be odd, let $p \mid n$ be an odd prime, and let $v_0 \in (\Z/n\Z)^2$ be any element of exact additive order $p$. Define
+\[
+P_{v_0} := \frac{1}{p} \sum_{k=0}^{p-1} D_n(k v_0).
+\]
+Then $P_{v_0}$ is an orthogonal projector on $\C^n$ commuting with $P_n$, and $P_{v_0} P_n^+$ is an orthogonal projector on $V_n^+$ of exact rank $\frac{n/p + 1}{2}$.
+\end{lemma}
+
+\begin{proof}
+Since $\langle v_0, k v_0 \rangle = 0$ and $n$ is odd, we have $D_n(v_0)^k = D_n(k v_0)$ for all $k \ge 0$, and $D_n(v_0)^p = D_n(p v_0) = D_n(0) = I_n$. Thus $P_{v_0}$ is the orthogonal projector onto $\ker(D_n(v_0) - I_n)$. Because $P_n D_n(k v_0) P_n = D_n(-k v_0) = D_n((p-k)v_0)$, $P_{v_0}$ commutes with $P_n$, so $P_{v_0} P_n^+ = P_{v_0}\frac{I_n + P_n}{2}$ is an orthogonal projector.
+
+Because $v_0$ has exact order $p$, we have $k v_0 \neq 0$ for $1 \le k \le p - 1$, so $\Tr(D_n(k v_0)) = 0$ for $k \neq 0$ and $\Tr(P_{v_0}) = \frac{1}{p}\Tr(I_n) = \frac{n}{p}$. Meanwhile, $\Tr(D_n(k v_0) P_n) = 1$ for every $k \in \{0, \dots, p-1\}$, giving $\Tr(P_{v_0} P_n) = \frac{1}{p}\cdot p = 1$. Therefore,
+\[
+\rank(P_{v_0} P_n^+) = \Tr(P_{v_0} P_n^+) = \frac{\Tr(P_{v_0}) + \Tr(P_{v_0} P_n)}{2} = \frac{n/p + 1}{2}. \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:complete-v4}]
+Suppose for contradiction that $|\psi\rangle \in V_B^+ \otimes V_{q^2}^+$ is a WH SIC fiducial vector at $d = q^2 B$, where $q \ge 3$ is odd, $p \mid q$ is a prime with $p \equiv 3 \pmod 4$, $B = q^2 - 2$, and $m = q^2 - 1$. Set $t_p := \frac{p-1}{2}$ (which is odd).
+
+\medskip
+\noindent\textbf{Step 1: Reduced states and the rank-$1$ stabilizer defect.}
+By~\eqref{eq:sic}, the reduced density matrices $\rho_B = \Tr_{q^2}|\psi\rangle\langle\psi|$ and $\rho_{q^2} = \Tr_B|\psi\rangle\langle\psi|$ satisfy
+\[
+\Tr(\rho_B^2) = \frac{1}{B}\left(1 + \frac{B^2 - 1}{m^2}\right) = \frac{2}{m},
+\qquad
+\Tr(\rho_{q^2}^2) = \frac{1}{q^2}\left(1 + \frac{q^4 - 1}{m^2}\right) = \frac{2}{m}.
+\]
+Since $\dim V_B^+ = \frac{B+1}{2} = \frac{m}{2}$, Cauchy--Schwarz forces $\rho_B = \frac{2}{m} P_B^+$. By Schmidt decomposition, $\rho_{q^2}$ has the exact same nonzero spectrum as $\rho_B$ ($\frac{2}{m}$ with multiplicity $\frac{m}{2}$). Since $|\psi\rangle \in V_B^+ \otimes V_{q^2}^+$ and $\dim V_{q^2}^+ = \frac{q^2 + 1}{2} = \frac{m}{2} + 1$, there exists a unit vector, unique up to phase, $|w\rangle \in V_{q^2}^+$ such that
+\begin{equation}\label{eq:rho-q2}
+\rho_{q^2} = \frac{2}{m}\bigl(P_{q^2}^+ - |w\rangle\langle w|\bigr).
+\end{equation}
+Because $(P_B \otimes P_{q^2})|\psi\rangle = +|\psi\rangle$, every displacement overlap $\langle\psi| D_B(u) \otimes D_{q^2}(v) |\psi\rangle$ is real, hence lies in $\{\pm \frac{1}{m}\}$ for $(u, v) \neq (0, 0)$. For every $v \in (\Z/q^2\Z)^2 \setminus \{0\}$, substituting~\eqref{eq:rho-q2} and $\Tr(P_{q^2}^+ D_{q^2}(v)) = \frac{1}{2}\Tr(P_{q^2} D_{q^2}(v)) = \frac{1}{2}$ yields
+\[
+\pm \frac{1}{m} = \langle\psi| I_B \otimes D_{q^2}(v) |\psi\rangle = \Tr(\rho_{q^2} D_{q^2}(v)) = \frac{2}{m}\left(\frac{1}{2} - \langle w | D_{q^2}(v) | w \rangle\right),
+\]
+and therefore $\langle w | D_{q^2}(v) | w \rangle \in \{0, 1\}$ for every $v \in (\Z/q^2\Z)^2 \setminus \{0\}$. By Lemma~\ref{lem:lagrangian}, $L = \{v \in (\Z/q^2\Z)^2 : D_{q^2}(v)|w\rangle = |w\rangle\}$ is a subgroup of $(\Z/q^2\Z)^2$ of order $q^2$.
+
+\medskip
+\noindent\textbf{Step 2: Order-$p$ sublattice contraction and induced projector $R$.}
+Since $p \mid q$, we have $p^2 \mid q^2 = |L|$. By Cauchy's theorem, $L$ contains an element $v_0$ of exact additive order $p$. Let $P_{v_0} = \frac{1}{p}\sum_{k=0}^{p-1} D_{q^2}(k v_0)$ be the orthogonal projector of Lemma~\ref{lem:sublattice-rank}. Because $v_0 \in L$, we have $D_{q^2}(v_0)|w\rangle = |w\rangle$, hence $P_{v_0}|w\rangle = |w\rangle$. Since $|w\rangle \in V_{q^2}^+$, the rank-$1$ projector $|w\rangle\langle w|$ lies inside the image of $P_{v_0} P_{q^2}^+$. By Lemma~\ref{lem:sublattice-rank},
+\[
+Q := P_{v_0}\bigl(P_{q^2}^+ - |w\rangle\langle w|\bigr)
+\]
+is an orthogonal projector on $\operatorname{supp}(\rho_{q^2})$ of exact rank
+\begin{equation}\label{eq:r-rank}
+r := \rank(Q) = \frac{q^2/p + 1}{2} - 1 = \frac{q^2/p - 1}{2}.
+\end{equation}
+Since $|\psi\rangle$ is maximally entangled between $V_B^+$ and $\operatorname{supp}(\rho_{q^2})$ with Schmidt coefficient $\sqrt{2/m}$, the partial contraction
+\begin{equation}\label{eq:R-def}
+R := \frac{m}{2} \Tr_{q^2}\!\bigl((I_B \otimes P_{v_0})|\psi\rangle\langle\psi|\bigr)
+= \frac{m}{2} \Tr_{q^2}\!\bigl((I_B \otimes Q)|\psi\rangle\langle\psi|\bigr)
+\end{equation}
+is an orthogonal projector on $V_B^+$ of exact rank $r$ (satisfying $R P_B = P_B R = R$ and $\Tr(R P_B) = r$).
+
+\medskip
+\noindent\textbf{Step 3: Exact displacement traces and parity contradiction.}
+Because $(P_B \otimes I_{q^2})|\psi\rangle = +|\psi\rangle$ and $(I_B \otimes P_{q^2})|\psi\rangle = +|\psi\rangle$, conjugating $D_B(u) \otimes D_{q^2}(k v_0)$ by $I_B \otimes P_{q^2}$ and by $P_B \otimes I_{q^2}$ shows that for every $u \in (\Z/B\Z)^2 \setminus \{0\}$ and $k \in \{1, \dots, t_p\}$,
+\begin{align*}
+\langle\psi| D_B(u) \otimes D_{q^2}((p-k)v_0) |\psi\rangle &= \langle\psi| D_B(u) \otimes D_{q^2}(k v_0) |\psi\rangle =: \frac{\sigma_k(u)}{m}, \\
+\sigma_k(-u) &= \sigma_k(u) \in \{+1, -1\}.
+\end{align*}
+For $k = 0$, $\langle\psi| D_B(u) \otimes I_{q^2} |\psi\rangle = \Tr(\rho_B D_B(u)) = \frac{2}{m}\Tr(P_B^+ D_B(u)) = \frac{1}{m}$. Substituting $P_{v_0} = \frac{1}{p}\sum_{k=0}^{p-1} D_{q^2}(k v_0)$ into~\eqref{eq:R-def} gives
+\begin{equation}\label{eq:R-trace}
+\Tr(R D_B(u)) = \frac{m}{2p}\left(\frac{1}{m} + \frac{2}{m}\sum_{k=1}^{t_p} \sigma_k(u)\right) = \frac{1 + 2 s(u)}{2p},
+\end{equation}
+where $s(u) := \sum_{k=1}^{t_p} \sigma_k(u)$ satisfies $s(-u) = s(u)$ and $s(u) \equiv t_p \equiv 1 \pmod 2$.
+
+Evaluating $\Tr(R P_B) = r$ via~\eqref{eq:parity-hs} and~\eqref{eq:R-trace} yields
+\[
+r = \frac{1}{B}\left(r + \sum_{u \neq 0} \frac{1 + 2 s(u)}{2p}\right)
+\iff
+p(B - 1)r = \frac{B^2 - 1}{2} + 2 \sum_{\{u, -u\}} s(u),
+\]
+where the sum runs over the $N_{\mathrm{pairs}} = \frac{B^2 - 1}{2}$ antipodal pairs $\{u, -u\} \subset (\Z/B\Z)^2 \setminus \{0\}$. Using $p r = \frac{q^2 - p}{2}$ from~\eqref{eq:r-rank} and $\frac{B + 1}{2} = \frac{q^2 - 1}{2}$, the $q^2$ terms cancel identically:
+\begin{align}
+2 \sum_{\{u, -u\}} s(u) &= (B - 1)\left(p r - \frac{B + 1}{2}\right)
+= (q^2 - 3)\left(\frac{q^2 - p}{2} - \frac{q^2 - 1}{2}\right)
+= -(q^2 - 3) t_p, \nonumber \\
+\sum_{\{u, -u\}} s(u) &= -\frac{q^2 - 3}{2}\, t_p. \label{eq:parity-id}
+\end{align}
+Because $q$ is odd, $q^2 \equiv 1 \pmod 8$, so $\frac{q^2 - 3}{2} \equiv 3 \pmod 4$ is odd, and $t_p = \frac{p-1}{2}$ is odd since $p \equiv 3 \pmod 4$. Hence the right-hand side of~\eqref{eq:parity-id} is \emph{odd}. On the other hand, $8 \mid (q^2 - 1) = B + 1$ implies $N_{\mathrm{pairs}} = \frac{(q^2 - 3)(q^2 - 1)}{2} \equiv 0 \pmod 4$, so the left-hand side of~\eqref{eq:parity-id} is $\sum_{\{u,-u\}} s(u) \equiv N_{\mathrm{pairs}} \cdot t_p \equiv 0 \pmod 2$, a contradiction. This proves part~1.
+
+For part~2, any $V_4$-invariant fiducial $|\psi\rangle$ must lie in one of the four joint-parity sectors $V_B^{\pm} \otimes V_{q^2}^{\pm}$. Since $\dim V_B^- = \frac{B-1}{2} = \frac{m}{2} - 1 < \frac{m}{2} \le \rank(\rho_B)$, both sectors $V_B^- \otimes V_{q^2}^+$ and $V_B^- \otimes V_{q^2}^-$ are excluded by rank. The sector $V_B^+ \otimes V_{q^2}^-$ is excluded by~\cite{justsomepaper-r251} (where one may choose any order-$p$ label $v_0$ and use $Q = P_{v_0}P_{q^2}^-$ of rank $r=\frac{q^2/p-1}{2}$), and $V_B^+ \otimes V_{q^2}^+$ is excluded by part~1.
+\end{proof}
+
+\section{Prime-Power Cyclicity and Unconditional Sylow-\texorpdfstring{$2$}{2} Cyclicity at \texorpdfstring{$d = 63$}{d = 63}}
+
+\begin{proof}[Proof of Corollary~\ref{cor:pp-cyclic}]
+When $q = p^k$ ($p \equiv 3 \pmod 4$) and $B = q^2 - 2 = \ell^j$ are both odd prime powers, the Sylow-$2$ subgroups of $\SL(2,\Z/B\Z)$ and $\SL(2,\Z/q^2\Z)$ are generalized quaternion groups $Q_{2^a}$ and $Q_{2^b}$ (each possessing a unique involution, $-I_B$ and $-I_{q^2}$, respectively). Hence the Sylow-$2$ subgroup $Q_{2^a} \times Q_{2^b}$ of $\SL(2,\Z/d\Z)$ has exactly three involutions: $(-I_B, I_{q^2})$, $(I_B, -I_{q^2})$, and $(-I_B, -I_{q^2})$, which together with $(I_B, I_{q^2})$ form the unique Klein four-group $V_4 = \{\pm I_B\} \times \{\pm I_{q^2}\}$.
+
+Let $H \le \SL(2,\Z/d\Z)$ be any abelian $2$-subgroup stabilizing a WH SIC fiducial at dimension $d$. Up to conjugacy, $H \le Q_{2^a} \times Q_{2^b}$. If $H$ were non-cyclic, then as a finite abelian $2$-group it would contain at least two distinct involutions, and hence also their product---meaning $V_4 \le H$. This contradicts Theorem~\ref{thm:complete-v4}(2). Therefore $H$ has at most one involution and is cyclic.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:d63-cyclic}]
+By~\cite{justsomepaper-r251}, every $2$-subgroup $H \le \SL(2,\Z/63\Z)$ stabilizing a WH SIC fiducial at $d = 63 = 7 \cdot 9$ is abelian of order at most $8$. Applying Corollary~\ref{cor:pp-cyclic} to $q = 3$ ($p = 3 \equiv 3 \pmod 4$) and $B = 7$ (prime) forces $H$ to be cyclic, hence $H \in \{\{1\}, C_2, C_4, C_8\}$.
+\end{proof}
+
+Table~\ref{tab:sylow2-abel} summarizes the complete classification of all $104$ abelian subgroups of the Sylow-$2$ subgroup $Q_{16} \times Q_8 \le \SL(2,\Z/63\Z)$ (order $128$), complementing the elimination of all $115$ non-abelian $2$-generated subgroups in~\cite{justsomepaper-r251}.
+
+\begin{table}[h]
+\centering
+\caption{Exhaustive classification of all $104$ abelian subgroups of the Sylow-$2$ subgroup $Q_{16} \times Q_8 \le \SL(2,\Z/63\Z)$ (order $128$).}
+\label{tab:sylow2-abel}
+\small
+\begin{tabular}{@{}lcl@{}}
+\toprule
+Abelian Subgroup Class & Count & Status / Obstruction Mechanism \\
+\midrule
+Contains $(a, I_9)$ with $\ord(a) \in \{4, 8\}$ & $34$ & Excluded: $\rank(\rho_7) \ge 4 > 2$~\cite{justsomepaper-r251} \\
+Contains $(I_7, b)$ with $\ord(b) = 4$ (remaining) & $6$ & Excluded: $\rank(\rho_9) \ge 4 > 3$~\cite{justsomepaper-r251} \\
+Contains $V_4 = \{\pm I_7\} \times \{\pm I_9\}$ (remaining) & $16$ & Excluded: Theorem~\ref{thm:complete-v4} ($V_4$, $C_4 \times C_2$) \\
+Surviving strictly cyclic subgroups & $48$ & $\{1\}$ (1), $C_2$ (3), $C_4$ (38), $C_8$ (6) \\
+\midrule
+Total abelian subgroups of $Q_{16} \times Q_8$ & $104$ & All non-cyclic excluded $\implies H$ cyclic \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Exact Computational Certification and Open Boundary}
+
+All finite-group, cyclotomic, and divisibility assertions are independently certified by the standalone Python script \texttt{verify\_round252.py}, which uses exclusively exact integer and rational arithmetic (\texttt{int} and \texttt{fractions.Fraction}) with a self-AST audit confirming zero floating-point or complex literals/calls and zero numeric-approximation imports. Specifically:
+\begin{enumerate}
+\item Over exact $\Q(\zeta_9)$ arithmetic, all $8$ order-$3$ sublattice projectors $P_{v_0}$ and all $13$ Lagrangian stabilizer defects $|w_L\rangle\langle w_L|$ in $(\Z/9\Z)^2$ are explicitly constructed and verified to satisfy $\Tr(P_{v_0}) = 3$, $\Tr(P_{v_0} P_9) = 1$, $\rank(P_{v_0} P_9^+) = 2$, $P_{v_0}|w_L\rangle = |w_L\rangle$, and $\rank(P_{v_0}(P_9^+ - |w_L\rangle\langle w_L|)) = 1$.
+\item Complete $V_4$-exclusion is certified across all $765$ odd integers $q \le 2001$ possessing a prime factor $p \equiv 3 \pmod 4$ ($1084$ independent $(q, p)$ certificates), together with all $16$ prime-power cyclicity instances for $q < 200$ (beginning with $d = 63, 2303, 6399, 129599, 529983$).
+\item All $104$ abelian subgroups of $Q_{16} \times Q_8 \le \SL(2,\Z/63\Z)$ are exhaustively enumerated and partitioned as in Table~\ref{tab:sylow2-abel}, confirming that all $48$ surviving subgroups are strictly cyclic of order dividing $8$.
+\end{enumerate}
+Three consecutive executions produce byte-identical stdout with SHA-256 digest
+\begin{center}
+\texttt{e6ec79ffb52ea941ed345d19eeea0f6959740c395e51f607c97f4fbecaf922c2}.
+\end{center}
+
+\paragraph{Open boundary.}
+At $d = 63$, Theorem~\ref{thm:d63-cyclic} eliminates every non-abelian $2$-subgroup as well as $V_4$ and $C_4 \times C_2$, leaving only the $6$ cyclic order-$8$ subgroups $C_8 \le Q_{16} \times Q_8$ (with generator $(a, b)$ of orders $(8, 4)$ and unique involution $(-I_7, I_9)$) between the current bound and the order-$4$ ceiling $\{1\}, C_2, C_4$. Note that for $d = 63$, $C_8$ does not contain $(-I_7, -I_9)$, so cross-factor overlaps $\langle\psi| D_7(u) \otimes D_9(v) |\psi\rangle$ need not be real, making $C_8$ at $d = 63$ a distinct remaining obstruction.
+
+\section*{Acknowledgments}
+This manuscript and its accompanying exact verification script were developed with AI assistance. All mathematical arguments and exact arithmetic checks have been verified end-to-end by \texttt{verify\_round252.py}.
+
+{\raggedright
+\begin{thebibliography}{9}
+\bibitem{justsomepaper-e82}
+X.~Wang, \emph{Klein-Four Rigidity for Composite Weyl--Heisenberg SIC-POVMs}, \url{https://github.com/vexpaer/justsomepaper/tree/dd6b4c53ace101dac5f34b87def2bd820050d820/papers/wh29-order15-fusion-frames/klein-four-rigidity}.
+
+\bibitem{justsomepaper-e86}
+X.~Wang, \emph{Cyclotomic Parity Purity for Weyl--Heisenberg SIC-POVMs}, \url{https://github.com/vexpaer/justsomepaper/tree/feb2a1c1c50cdc9c6e42ca4dbaa8d4a2f0b074a1/papers/wh29-order15-fusion-frames/cyclotomic-parity-purity}.
+
+\bibitem{justsomepaper-r246}
+X.~Wang, \emph{Quaternion Exclusion and Sylow-$2$ Abelianity at $d = 35$}, \url{https://github.com/vexpaer/justsomepaper/tree/400f98c55cb8a5cfa3b338b94981a1509bca4a81/papers/wh29-order15-fusion-frames/quaternion-exclusion-d35}.
+
+\bibitem{justsomepaper-r247-r248}
+X.~Wang, \emph{Full-Parity Quaternion Exclusions at $d = 99$ and $d = 195$}, \url{https://github.com/vexpaer/justsomepaper/commit/953fa14bda775c25eba2b5b6bde51dfc943e9488}.
+
+\bibitem{justsomepaper-r251}
+X.~Wang, \emph{Odd-Square Sublattice Parity Obstruction and Sylow-$2$ Abelianity at $d = 63$}, \url{https://github.com/vexpaer/justsomepaper/commit/4198de3d0fea958a72828d7cb2e7b2df55d684d1}.
+\end{thebibliography}
+}
+
+\end{document}

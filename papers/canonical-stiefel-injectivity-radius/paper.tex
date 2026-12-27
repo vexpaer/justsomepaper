@@ -1,0 +1,366 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{hyperref}
+\usepackage[margin=1in]{geometry}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\St}{St}
+\DeclareMathOperator{\inj}{inj}
+\DeclareMathOperator{\conj}{conj}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\op}{op}
+
+\title{Exact Injectivity Radius and Conjugate-Point Rigidity of the Canonical Stiefel Manifold}
+\author{Ximing Wang}
+\date{December 11, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve the conjecture of Absil--Mataigne (\textit{SIAM J.\ Matrix Anal.\ Appl.}, 2025, Conjecture~8.4 at $\beta = 1/2$; AIM Open Problem~666) determining the exact global injectivity radius of the compact real Stiefel manifold $\St(n,p) = \{U \in \mathbb{R}^{n\times p} : U^\top U = I_p\}$ equipped with its canonical Riemannian metric $g_U^{\mathrm{can}}(\xi,\zeta) = \tr(\xi^\top(I_n - \tfrac{1}{2}UU^\top)\zeta)$. For every $n \ge 4$ and every $2 \le p \le n-2$, we prove that
+\[
+\conj(\St(n,p), g^{\mathrm{can}}) \;=\; \inj(\St(n,p), g^{\mathrm{can}}) \;=\; \sqrt{2}\,\tau \;\approx\; 0.913261891591\,\pi,
+\]
+where $\tau \in (\pi/2, \pi)$ is the smallest positive root of $\frac{\sin t}{t} + \cos t = 0$ (equivalently $\tan \tau = -\tau$). Moreover, we obtain a complete rigidity classification of all minimal conjugate directions: a unit tangent vector $\Delta = \binom{A}{B} \in T_{I_{n\times p}}\St(n,p)$ attains its first conjugate point at distance $\sqrt{2}\,\tau$ if and only if $A = 0$ and $B$ has singular values $(1/\sqrt{2}, 1/\sqrt{2}, 0, \dots, 0)$, in which case the conjugate point has multiplicity~$1$.
+
+Our proof exploits the normal homogeneous submersion structure $\St(n,p) = O(n)/O(n-p)$ to transform the non-symmetric Duhamel differential of the Riemannian exponential map via block inversion (Schur-complement duality) into a purely self-adjoint operator $P_{\mathfrak{h}} \frac{H}{2}\cot(\frac{tH}{2}) P_{\mathfrak{h}}$ on the isotropy subalgebra $\mathfrak{h} = \mathfrak{so}(n-p)$, where the skew-symmetric remainder vanishes identically because $[\mathfrak{h},\mathfrak{h}] \subseteq \mathfrak{h} \perp \mathfrak{m}$. Strict concavity of $s \mapsto \sqrt{s}\cot(\sqrt{s})$ on $[0,\pi^2)$ then reduces the entire conjugate-radius problem to two elementary Lie-algebraic bounds. The same five-line mechanism yields a universal conjugate-radius lower bound for every compact normal homogeneous space $G/H$ and establishes the exact conjugate radius $\conj(\St_{\mathbb{C}}(n,p), g^{\mathrm{can}}) = \tau$ (with multiplicity-$1$ rigidity) for every complex Stiefel manifold $\St_{\mathbb{C}}(n,p) = U(n)/U(n-p)$ ($n \ge 2$, $1 \le p \le n-1$).
+\end{abstract}
+
+\section{Introduction}
+
+The compact real Stiefel manifold
+\[
+\St(n,p) \;=\; \{U \in \mathbb{R}^{n\times p} : U^\top U = I_p\}
+\]
+is one of the foundational matrix manifolds in Riemannian geometry, numerical linear algebra, manifold optimization, and statistics~\cite{EAS98,AMS08}. Under the canonical Riemannian metric introduced by Edelman, Arias, and Smith~\cite{EAS98},
+\begin{equation}\label{eq:can-metric}
+g_U^{\mathrm{can}}(\xi, \zeta) \;=\; \tr\!\left(\xi^\top \left(I_n - \tfrac{1}{2}UU^\top\right)\zeta\right),
+\qquad \xi, \zeta \in T_U\St(n,p),
+\end{equation}
+the global injectivity radius $\inj(\St(n,p), g^{\mathrm{can}})$ governs the maximal ball on which geodesic normal coordinates and the Riemannian logarithm are well-defined and on which canonical-metric geodesics are uniquely length-minimizing.
+
+In the degenerate cases $p \in \{1, n-1, n\}$, the injectivity radius under~\eqref{eq:can-metric} is classically known to equal $\pi$ (in particular, $\St(n,1) = \mathbb{S}^{n-1}$ is the unit sphere). For the genuinely non-symmetric range $n \ge 4$ and $2 \le p \le n-2$, determining $\inj(\St(n,p), g^{\mathrm{can}})$ has been a prominent open problem:
+\begin{itemize}
+\item Rentmeesters~\cite{Ren13} proved the curvature-based lower bound $\inj(\St(n,p), g^{\mathrm{can}}) \ge \sqrt{4/5}\,\pi \approx 0.894427\,\pi$, later shown to use the sharp sectional curvature upper bound $K_{\max} = 5/4$ by Zimmermann and Stoye~\cite{ZS25curv}.
+\item Absil and Mataigne~\cite{AM25} and Stoye and Zimmermann~\cite{SZ24} constructed explicit conjugate points at distance $\sqrt{2}\,\tau \approx 0.913261891591\,\pi$, where $\tau \in (\pi/2,\pi)$ is the smallest positive root of $\frac{\sin t}{t} + \cos t = 0$, proving the upper bound $\inj(\St(n,p), g^{\mathrm{can}}) \le \sqrt{2}\,\tau$ and conjecturing equality (\cite[Conjecture~8.4]{AM25} at $\beta = 1/2$; AIM Open Problem~666).
+\item While Zimmermann and Stoye~\cite{ZS25eucl} determined the injectivity radius $\pi$ under the Euclidean metric ($\beta = 1$), and Stoye, Mataigne, Absil, and Zimmermann~\cite{SMAZ26} proved that the shortest nontrivial geodesic loop on $(\St(n,p), g^{\mathrm{can}})$ has length $\ell_{\min} = 2\pi$ (settling $\inj$ for $\beta \in (0, 1/3] \cup [2/3, \infty)$), the canonical metric $\beta = 1/2$ lay squarely inside the unresolved gap $\beta \in (1/3, 2/3)$ where conjugate points strictly precede half-loops ($\sqrt{2}\,\tau < \pi$).
+\end{itemize}
+
+\subsection{Main results}
+
+Let $\tau \in (\pi/2, \pi)$ denote the unique root in $(0,\pi)$ of
+\begin{equation}\label{eq:tau-def}
+\frac{\sin \tau}{\tau} + \cos \tau \;=\; 0 \qquad \Longleftrightarrow \qquad \tan \tau \;=\; -\tau
+\end{equation}
+($\tau \approx 2.028757838110434$, $\sqrt{2}\,\tau \approx 2.869096849426496 \approx 0.913261891591\,\pi$).
+
+\begin{theorem}[Exact injectivity radius and conjugate-point rigidity of canonical $\St(n,p)$]\label{thm:main-real}
+Let $n \ge 4$ and $2 \le p \le n-2$, and endow $\St(n,p)$ with the canonical Riemannian metric~\eqref{eq:can-metric}. Then:
+\begin{enumerate}
+\item[(a)] The global conjugate radius and global injectivity radius satisfy
+\[
+\conj(\St(n,p), g^{\mathrm{can}}) \;=\; \inj(\St(n,p), g^{\mathrm{can}}) \;=\; \sqrt{2}\,\tau.
+\]
+\item[(b)] A unit tangent vector $\Delta = \binom{A}{B} \in T_{I_{n\times p}}\St(n,p)$ (where $A^\top = -A \in \mathbb{R}^{p\times p}$, $B \in \mathbb{R}^{(n-p)\times p}$, and $\tfrac{1}{2}\|A\|_F^2 + \|B\|_F^2 = 1$) has a conjugate point along the geodesic $\gamma(t) = \exp_{I_{n\times p}}^{\mathrm{can}}(t\Delta)$ at $t = \sqrt{2}\,\tau$ if and only if
+\[
+A = 0 \qquad \text{and} \qquad \sigma(B) = \left(\tfrac{1}{\sqrt{2}},\, \tfrac{1}{\sqrt{2}},\, 0,\, \dots,\, 0\right),
+\]
+where $\sigma(B)$ denotes the vector of singular values of $B$. For every such geodesic, the conjugate point at $t = \sqrt{2}\,\tau$ has multiplicity exactly~$1$.
+\end{enumerate}
+\end{theorem}
+
+The underlying proof is completely general and yields a universal conjugate-radius bound for every compact normal homogeneous space.
+
+\begin{theorem}[Universal conjugate-radius bound for compact normal homogeneous spaces]\label{thm:general-nh}
+Let $G$ be a compact Lie group equipped with a bi-invariant inner product $\langle \cdot, \cdot \rangle$ on its Lie algebra $\mathfrak{g}$, let $H \subset G$ be a closed subgroup with Lie algebra $\mathfrak{h}$, and let $\mathfrak{m} = \mathfrak{h}^\perp$ so that $M = G/H$ carries the induced normal homogeneous metric $g$. Define
+\begin{equation}\label{eq:omega-lambda}
+\Omega_{\max} := \sup_{\substack{X \in \mathfrak{m} \\ \|X\| = 1}} \|\ad_X\|_{\op}, \qquad
+\Lambda_{\max} := \sup_{\substack{X \in \mathfrak{m}, \, Z \in \mathfrak{h} \\ \|X\| = \|Z\| = 1}} \|[X, Z]\|^2,
+\end{equation}
+where $\|\ad_X\|_{\op}$ is the operator norm of $\ad_X : \mathfrak{g} \to \mathfrak{g}$. If $\dim \mathfrak{h} = 0$, then $\conj(G/H, g) \ge 2\pi / \Omega_{\max}$. If $\dim \mathfrak{h} \ge 1$ and $\Lambda_{\max} > 0$, set $\rho := \Lambda_{\max} / \Omega_{\max}^2 \in (0, 1]$ and let $\tau(\rho) \in [\pi/2, \pi)$ be the unique root in $(0,\pi)$ of
+\begin{equation}\label{eq:tau-rho}
+(1 - \rho) + \rho\, u \cot u \;=\; 0.
+\end{equation}
+Then
+\begin{equation}\label{eq:nh-conj-bound}
+\conj(G/H, g) \;\ge\; \frac{2}{\Omega_{\max}}\,\tau(\rho).
+\end{equation}
+Furthermore, if $\dim\mathfrak{h} \ge 1$ and $\Lambda_{\max} > 0$, a unit geodesic $\gamma_X(t) = \pi(\exp(tX))$ ($X \in \mathfrak{m}$, $\|X\|=1$) has a conjugate point at $t_* = \frac{2}{\Omega_{\max}}\tau(\rho)$ if and only if there exists a unit vector $Z \in \mathfrak{h}$ such that $\|[X, Z]\|^2 = \Lambda_{\max}$ and the spectral measure of $(-i\ad_X)^2$ at $Z$ is supported strictly on $\{0, \Omega_{\max}^2\}$ with weights $(1-\rho, \rho)$.
+\end{theorem}
+
+Applying Theorem~\ref{thm:general-nh} to the complex Stiefel manifold $\St_{\mathbb{C}}(n,p) = U(n)/U(n-p)$ yields an immediate sharp companion result.
+
+\begin{theorem}[Exact conjugate radius of the canonical complex Stiefel manifold]\label{thm:complex}
+Let $n \ge 2$ and $1 \le p \le n-1$, and endow $\St_{\mathbb{C}}(n,p) = \{U \in \mathbb{C}^{n\times p} : U^* U = I_p\}$ with the canonical Riemannian metric
+\[
+g_U^{\mathrm{can}}(\xi, \zeta) \;=\; \operatorname{Re}\tr\!\left(\xi^* \left(I_n - \tfrac{1}{2}UU^*\right)\zeta\right),
+\qquad \xi, \zeta \in T_U\St_{\mathbb{C}}(n,p).
+\]
+Then $\conj(\St_{\mathbb{C}}(n,p), g^{\mathrm{can}}) = \tau \approx 2.028757838110434$. A unit tangent vector $\Delta = \binom{A}{B} \in T_{I_{n\times p}}\St_{\mathbb{C}}(n,p)$ attains a conjugate point at distance $\tau$ if and only if $A = 0$ and $\rank(B) = 1$ with $\|B\|_F = 1$, and every such conjugate point has multiplicity~$1$.
+\end{theorem}
+
+\section{Normal Homogeneous Submersion and Self-Adjoint Isotropy Reduction}
+
+We prove Theorem~\ref{thm:general-nh} first. Let $G$ be a compact Lie group with $\Ad(G)$-invariant inner product $\langle \cdot, \cdot \rangle$ on $\mathfrak{g}$, let $H \subset G$ be a closed subgroup with Lie algebra $\mathfrak{h}$, and let $\mathfrak{g} = \mathfrak{m} \oplus \mathfrak{h}$ be the orthogonal decomposition. Let $\pi : G \to G/H$ be the canonical projection, which is a Riemannian submersion when $G$ carries the bi-invariant metric induced by $\langle \cdot, \cdot \rangle$ and $G/H$ carries the normal homogeneous metric $g$.
+
+Since $G$ has a bi-invariant metric, the horizontal geodesics in $G$ starting at the identity $e \in G$ are precisely the one-parameter subgroups $t \mapsto \exp(tX)$ with $X \in \mathfrak{m}$. By O'Neill's submersion theory~\cite{CE75}, every geodesic of $(G/H, g)$ starting at $o = \pi(e)$ has the form $\gamma_X(t) = \pi(\exp(tX))$ for $X \in \mathfrak{m}$, and the Riemannian exponential map at $o$ is given by $\exp_o(X) = \pi(\exp(X))$ under the isometric identification $d\pi_e|_{\mathfrak{m}} : \mathfrak{m} \xrightarrow{\sim} T_o(G/H)$.
+
+\begin{lemma}[Duhamel characterization of conjugate points]\label{lem:duhamel}
+Fix $X \in \mathfrak{m}$ and $t > 0$. Define the linear operator $L_t : \mathfrak{g} \to \mathfrak{g}$ by
+\begin{equation}\label{eq:Lt-def}
+L_t \;=\; \frac{I - e^{-t\ad_X}}{\ad_X} \;=\; \int_0^t e^{-u\ad_X}\,du.
+\end{equation}
+Then $t$ is a conjugate instant along $\gamma_X$ (i.e., $d(\exp_o)_{tX}$ is singular) if and only if the compressed operator $F_t(X) := P_{\mathfrak{m}} L_t|_{\mathfrak{m}} : \mathfrak{m} \to \mathfrak{m}$ has a nontrivial kernel, where $P_{\mathfrak{m}}$ denotes orthogonal projection onto $\mathfrak{m}$. Moreover, the conjugate multiplicity equals $\dim \ker F_t(X)$.
+\end{lemma}
+
+\begin{proof}
+For any $Y \in \mathfrak{m}$, the classical Duhamel formula for the differential of the Lie-group exponential map gives
+\[
+\left.\frac{d}{ds}\right|_{s=0} \exp(t(X + sY)) \;=\; (dL_{\exp(tX)})_e \!\left(\int_0^t e^{-u\ad_X}(tY)\,du\right)
+\;=\; t\,(dL_{\exp(tX)})_e \big(L_t(Y)\big).
+\]
+By left $G$-equivariance of $\pi$, we have $d\pi_{\exp(tX)} \circ (dL_{\exp(tX)})_e = (d\tau_{\exp(tX)})_o \circ d\pi_e$, where $\tau_g : G/H \to G/H$ is left translation by $g$ (a diffeomorphism). Hence
+\[
+d(\exp_o)_{tX}(tY) \;=\; t\,(d\tau_{\exp(tX)})_o \big(d\pi_e(L_t(Y))\big).
+\]
+Since $(d\tau_{\exp(tX)})_o$ is an isomorphism and $\ker(d\pi_e) = \mathfrak{h} = \ker(P_{\mathfrak{m}})$, it follows that $d(\exp_o)_{tX}(tY) = 0$ if and only if $P_{\mathfrak{m}} L_t(Y) = 0$.
+\end{proof}
+
+Because $\langle \cdot, \cdot \rangle$ is $\Ad(G)$-invariant, $\ad_X$ is skew-symmetric on $(\mathfrak{g}, \langle \cdot, \cdot \rangle)$. Passing to the complexification $\mathfrak{g}_{\mathbb{C}}$ with the induced Hermitian inner product, the operator
+\[
+H \;:=\; -i\,\ad_X
+\]
+is Hermitian, with real eigenvalues $w \in [-\Omega_{\max}\|X\|, \Omega_{\max}\|X\|]$ occurring in opposite pairs $\pm w$.
+
+\begin{lemma}[Self-adjoint isotropy reduction]\label{lem:isotropy-reduction}
+Let $X \in \mathfrak{m}$ with $\|X\| = 1$, and let $0 < t < 2\pi / \Omega_{\max}$. Then $L_t$ is invertible on $\mathfrak{g}$, and on the isotropy subalgebra $\mathfrak{h}$ we have the exact identity
+\begin{equation}\label{eq:cot-identity}
+P_{\mathfrak{h}} L_t^{-1} P_{\mathfrak{h}} \;=\; P_{\mathfrak{h}} \left(\frac{H}{2}\cot\!\left(\frac{tH}{2}\right)\right) P_{\mathfrak{h}},
+\end{equation}
+where $\frac{w}{2}\cot(\frac{tw}{2}) := \frac{1}{t}$ at $w = 0$. In particular, $P_{\mathfrak{h}} L_t^{-1}|_{\mathfrak{h}} : \mathfrak{h} \to \mathfrak{h}$ is real symmetric, and
+\begin{equation}\label{eq:kernel-iso}
+\dim \ker F_t(X) \;=\; \dim \ker\!\left(P_{\mathfrak{h}} \left(\frac{H}{2}\cot\!\left(\frac{tH}{2}\right)\right)\Big|_{\mathfrak{h}}\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For every eigenvalue $w$ of $H = -i\ad_X$, we have $|tw| \le t\Omega_{\max} < 2\pi$, so the spectral symbol
+\[
+\ell_t(w) \;=\; \frac{1 - e^{-itw}}{iw} \;=\; t\,\frac{\sin(tw/2)}{tw/2}\,e^{-itw/2}
+\]
+is nonzero (with $\ell_t(0) = t > 0$). Thus $L_t$ is invertible on $\mathfrak{g}$, with inverse symbol
+\[
+\ell_t(w)^{-1} \;=\; \frac{iw}{1 - e^{-itw}} \;=\; \frac{iw\,e^{itw/2}}{2i\sin(tw/2)} \;=\; \frac{w}{2}\cot\!\left(\frac{tw}{2}\right) + \frac{iw}{2}.
+\]
+Since $iH = \ad_X$, this yields the operator identity on $\mathfrak{g}$:
+\[
+L_t^{-1} \;=\; \frac{H}{2}\cot\!\left(\frac{tH}{2}\right) + \frac{1}{2}\ad_X.
+\]
+Now, for any $Z_1, Z_2 \in \mathfrak{h}$, $\Ad(G)$-invariance of $\langle\cdot,\cdot\rangle$ gives
+\[
+\langle Z_1, \ad_X(Z_2) \rangle \;=\; \langle Z_1, [X, Z_2] \rangle \;=\; \langle [Z_2, Z_1], X \rangle \;=\; 0,
+\]
+because $\mathfrak{h}$ is a Lie subalgebra ($[Z_2, Z_1] \in \mathfrak{h}$) and $X \in \mathfrak{m} = \mathfrak{h}^\perp$. Hence $P_{\mathfrak{h}} \ad_X P_{\mathfrak{h}} = 0$, proving~\eqref{eq:cot-identity}.
+
+Finally, write $L_t$ and $L_t^{-1}$ in block form relative to $\mathfrak{g} = \mathfrak{m} \oplus \mathfrak{h}$:
+\[
+L_t = \begin{pmatrix} A & B \\ C & D \end{pmatrix}, \qquad L_t^{-1} = \begin{pmatrix} \tilde{A} & \tilde{B} \\ \tilde{C} & \tilde{D} \end{pmatrix}.
+\]
+A vector $Y \in \mathfrak{m}$ satisfies $F_t(X)(Y) = AY = 0$ if and only if $L_t\binom{Y}{0} = \binom{0}{Z}$ for some $Z \in \mathfrak{h}$, which (since $L_t$ is invertible) is equivalent to $\binom{Y}{0} = L_t^{-1}\binom{0}{Z} = \binom{\tilde{B}Z}{\tilde{D}Z}$, i.e., $\tilde{D}Z = 0$ and $Y = \tilde{B}Z$. Thus $Y \mapsto CY$ and $Z \mapsto \tilde{B}Z$ are mutually inverse linear isomorphisms between $\ker F_t(X) = \ker A$ and $\ker(P_{\mathfrak{h}} L_t^{-1}|_{\mathfrak{h}}) = \ker \tilde{D}$, proving~\eqref{eq:kernel-iso}.
+\end{proof}
+
+\begin{lemma}[Strict concavity of $\sqrt{s}\cot\sqrt{s}$]\label{lem:concavity}
+Define $g(s) := \sqrt{s}\cot(\sqrt{s})$ for $s \in (0, \pi^2)$ and $g(0) := 1$. Then $g$ is smooth, strictly decreasing, and strictly concave on $[0, \pi^2)$.
+\end{lemma}
+
+\begin{proof}
+By the classical Mittag-Leffler partial fraction expansion of the cotangent function,
+\[
+g(s) \;=\; 1 - 2\sum_{k=1}^{\infty} \frac{s}{k^2\pi^2 - s} \;=\; 1 - 2\sum_{k=1}^{\infty}\left(\frac{k^2\pi^2}{k^2\pi^2 - s} - 1\right), \qquad s \in [0, \pi^2),
+\]
+converging uniformly on compact subsets of $[0, \pi^2)$ together with all termwise derivatives. Differentiating twice yields, for all $s \in [0, \pi^2)$,
+\[
+g'(s) \;=\; -2\sum_{k=1}^{\infty} \frac{k^2\pi^2}{(k^2\pi^2 - s)^2} \;<\; 0, \qquad
+g''(s) \;=\; -4\sum_{k=1}^{\infty} \frac{k^2\pi^2}{(k^2\pi^2 - s)^3} \;<\; 0. \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:general-nh}]
+Let $X \in \mathfrak{m}$ with $\|X\| = 1$. If $\dim\mathfrak{h} = 0$, then Lemma~\ref{lem:isotropy-reduction} implies $\ker F_t(X) = \{0\}$ for all $0 < t < 2\pi/\Omega_{\max}$, so $\conj(G/H, g) \ge 2\pi/\Omega_{\max}$.
+
+Assume now $\dim\mathfrak{h} \ge 1$ and $\Lambda_{\max} > 0$, so $\rho = \Lambda_{\max}/\Omega_{\max}^2 \in (0, 1]$. Since $u \mapsto u\cot u$ decreases strictly from $1$ to $-\infty$ on $[0,\pi)$ and vanishes at $\pi/2$, equation~\eqref{eq:tau-rho} has a unique root $\tau(\rho) \in [\pi/2, \pi)$, and $t_* := \frac{2}{\Omega_{\max}}\tau(\rho) < \frac{2\pi}{\Omega_{\max}}$.
+
+Fix any $t \in (0, t_*]$ and any unit vector $Z \in \mathfrak{h}$ ($\|Z\| = 1$). Let $\nu_{X,Z}$ be the spectral probability measure of the positive semidefinite operator $H^2 = -\ad_X^2$ at $Z$, so that
+\[
+\supp(\nu_{X,Z}) \subseteq [0, \Omega_{\max}^2], \qquad
+\int_0^{\Omega_{\max}^2} x\, d\nu_{X,Z}(x) \;=\; \langle Z, H^2 Z \rangle \;=\; \|[X, Z]\|^2 \;\le\; \Lambda_{\max}.
+\]
+Setting $s = \frac{t^2}{4} x \in [0, \frac{t^2}{4}\Omega_{\max}^2] \subseteq [0, \tau(\rho)^2] \subset [0, \pi^2)$, Lemma~\ref{lem:concavity} ensures that $x \mapsto g(\frac{t^2}{4}x)$ is strictly decreasing and strictly concave on $[0, \Omega_{\max}^2]$. By concavity on $[0, \Omega_{\max}^2]$,
+\begin{equation}\label{eq:secant}
+g\!\left(\frac{t^2}{4}x\right) \;\ge\; g(0) + \frac{g\!\left(\frac{t^2}{4}\Omega_{\max}^2\right) - g(0)}{\Omega_{\max}^2}\,x
+\;=\; 1 + \frac{g\!\left(\frac{t^2}{4}\Omega_{\max}^2\right) - 1}{\Omega_{\max}^2}\,x, \qquad \forall\, x \in [0, \Omega_{\max}^2],
+\end{equation}
+with equality if and only if $x \in \{0, \Omega_{\max}^2\}$. Integrating~\eqref{eq:secant} against $\nu_{X,Z}$ and using $g(\frac{t^2}{4}\Omega_{\max}^2) - 1 < 0$ together with $\|[X,Z]\|^2 \le \Lambda_{\max} = \rho\,\Omega_{\max}^2$, we obtain
+\begin{align}
+\left\langle Z,\, \frac{tH}{2}\cot\!\left(\frac{tH}{2}\right) Z \right\rangle
+&\;=\; \int_0^{\Omega_{\max}^2} g\!\left(\frac{t^2}{4}x\right) d\nu_{X,Z}(x) \nonumber\\
+&\;\ge\; 1 + \frac{g\!\left(\frac{t^2}{4}\Omega_{\max}^2\right) - 1}{\Omega_{\max}^2}\,\|[X,Z]\|^2 \label{eq:jensen-step}\\
+&\;\ge\; 1 + \rho\left(g\!\left(\frac{t^2}{4}\Omega_{\max}^2\right) - 1\right)
+\;=\; (1 - \rho) + \rho\,\frac{t\Omega_{\max}}{2}\cot\!\left(\frac{t\Omega_{\max}}{2}\right). \label{eq:rho-step}
+\end{align}
+For $0 < t < t_*$, we have $0 < \frac{t\Omega_{\max}}{2} < \tau(\rho)$, so the right-hand side of~\eqref{eq:rho-step} is strictly positive. Hence $P_{\mathfrak{h}} \frac{H}{2}\cot(\frac{tH}{2})|_{\mathfrak{h}}$ is strictly positive definite, and Lemma~\ref{lem:isotropy-reduction} gives $\ker F_t(X) = \{0\}$. Therefore $\conj(G/H, g) \ge t_*$.
+
+At $t = t_*$, the right-hand side of~\eqref{eq:rho-step} vanishes, so $P_{\mathfrak{h}} \frac{H}{2}\cot(\frac{t_* H}{2})|_{\mathfrak{h}} \succeq 0$. A unit vector $Z \in \mathfrak{h}$ lies in its kernel if and only if both~\eqref{eq:jensen-step} and~\eqref{eq:rho-step} hold with equality: since $g(\tau(\rho)^2) - 1 < 0$ and~\eqref{eq:secant} is strict on $(0, \Omega_{\max}^2)$, this holds if and only if $\|[X,Z]\|^2 = \Lambda_{\max}$ and $\supp(\nu_{X,Z}) \subseteq \{0, \Omega_{\max}^2\}$. Since $\int x\,d\nu_{X,Z}(x) = \Lambda_{\max} = \rho\,\Omega_{\max}^2$, the weights on $\{0, \Omega_{\max}^2\}$ must be $(1-\rho, \rho)$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main-real}: Real Stiefel Manifolds}
+
+Set $G = O(n)$ with bi-invariant inner product $\langle U, V \rangle = \frac{1}{2}\tr(U^\top V)$ on $\mathfrak{g} = \mathfrak{so}(n)$, and $H = \{\diag(I_p, Q) : Q \in O(n-p)\} \cong O(n-p)$. Then
+\[
+\mathfrak{h} = \left\{\begin{pmatrix} 0 & 0 \\ 0 & C \end{pmatrix} : C \in \mathfrak{so}(n-p)\right\}, \qquad
+\mathfrak{m} = \left\{\begin{pmatrix} A & -B^\top \\ B & 0 \end{pmatrix} : A \in \mathfrak{so}(p),\, B \in \mathbb{R}^{(n-p)\times p}\right\}.
+\]
+Under $d\pi_I(X) = X I_{n\times p} = \binom{A}{B} =: \Delta$, we have
+\[
+\langle X, X \rangle \;=\; \frac{1}{2}\tr(X^\top X) \;=\; \frac{1}{2}\|A\|_F^2 + \|B\|_F^2 \;=\; g_{I_{n\times p}}^{\mathrm{can}}(\Delta, \Delta),
+\]
+so $(\St(n,p), g^{\mathrm{can}})$ is precisely the normal homogeneous space $O(n)/O(n-p)$ with this bi-invariant metric.
+
+\begin{lemma}[Exact constants $\Omega_{\max}$ and $\Lambda_{\max}$ for real $\St(n,p)$]\label{lem:real-constants}
+Let $n \ge 4$ and $2 \le p \le n-2$. For $\mathfrak{so}(n) = \mathfrak{m} \oplus \mathfrak{h}$ under $\langle U, V \rangle = \frac{1}{2}\tr(U^\top V)$, we have:
+\begin{enumerate}
+\item[(i)] $\Omega_{\max} = \sqrt{2}$. Moreover, for a unit $X \in \mathfrak{m}$, $\|\ad_X\|_{\op} = \sqrt{2}$ if and only if $X$ has nonzero eigenvalues $\pm i/\sqrt{2}, \pm i/\sqrt{2}$ (each with multiplicity~$1$, all other eigenvalues~$0$).
+\item[(ii)] $\Lambda_{\max} = 1$. Moreover, for unit $X = \begin{pmatrix}A & -B^\top \\ B & 0\end{pmatrix} \in \mathfrak{m}$ and unit $Z = \begin{pmatrix}0 & 0 \\ 0 & C\end{pmatrix} \in \mathfrak{h}$, $\|[X,Z]\|^2 = 1$ if and only if $A = 0$, $C$ has nonzero singular values $(1, 1, 0, \dots, 0)$ (a unit rotation on a $2$-plane $W \subset \mathbb{R}^{n-p}$), and $\im(B) \subseteq W$ with $\|B\|_F = 1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Any $X \in \mathfrak{so}(n)$ is orthogonally similar to a block-diagonal matrix with $2\times 2$ blocks $\theta_j J$ ($j=1,\dots,m$, where $m = \lfloor n/2 \rfloor$, $\theta_1 \ge \dots \ge \theta_m \ge 0$, and $J = \begin{pmatrix}0 & -1 \\ 1 & 0\end{pmatrix}$) plus a $1\times 1$ zero block when $n$ is odd. The normalization $\|X\|^2 = \frac{1}{2}\|X\|_F^2 = 1$ gives
+\[
+\sum_{j=1}^m \theta_j^2 \;=\; 1.
+\]
+In this block basis, $\ad_X$ acts trivially on each $2\times 2$ diagonal block (since $\mathfrak{so}(2)$ is abelian), has eigenvalues $\pm i\theta_j$ on the $2\times 1$ blocks (when $n$ is odd), and has eigenvalues $\pm i(\theta_j + \theta_\ell)$ and $\pm i(\theta_j - \theta_\ell)$ on each off-diagonal $2\times 2$ block with $1 \le j < \ell \le m$. Hence
+\[
+\|\ad_X\|_{\op} \;=\; \theta_1 + \theta_2 \;\le\; \sqrt{2(\theta_1^2 + \theta_2^2)} \;\le\; \sqrt{2\sum_{j=1}^m \theta_j^2} \;=\; \sqrt{2},
+\]
+with equality if and only if $\theta_1 = \theta_2 = 1/\sqrt{2}$ and $\theta_3 = \dots = \theta_m = 0$. Since $2 \le p \le n-2$, choosing $A = 0$ and $B$ with singular values $(1/\sqrt{2}, 1/\sqrt{2}, 0, \dots, 0)$ attains $\Omega_{\max} = \sqrt{2}$.
+
+(ii) Direct block multiplication gives
+\[
+[X, Z] \;=\; \begin{pmatrix} A & -B^\top \\ B & 0 \end{pmatrix}\begin{pmatrix} 0 & 0 \\ 0 & C \end{pmatrix} - \begin{pmatrix} 0 & 0 \\ 0 & C \end{pmatrix}\begin{pmatrix} A & -B^\top \\ B & 0 \end{pmatrix}
+\;=\; \begin{pmatrix} 0 & -B^\top C \\ -CB & 0 \end{pmatrix}.
+\]
+Therefore
+\[
+\|[X, Z]\|^2 \;=\; \frac{1}{2}\|[X,Z]\|_F^2 \;=\; \|CB\|_F^2 \;\le\; \|C\|_{\op}^2 \|B\|_F^2.
+\]
+Since $C \in \mathfrak{so}(n-p)$ satisfies $\frac{1}{2}\|C\|_F^2 = \|Z\|^2 = 1$, its singular values come in equal pairs $(\sigma_1, \sigma_1, \sigma_2, \sigma_2, \dots)$ with $\sum_k \sigma_k^2 = 1$; thus $\|C\|_{\op} = \sigma_1 \le 1$, with equality iff $\sigma_1 = 1$ and $\sigma_k = 0$ for all $k \ge 2$ (so $C$ is a unit rotation on a $2$-plane $W \subset \mathbb{R}^{n-p}$). Meanwhile $\|B\|_F^2 = 1 - \frac{1}{2}\|A\|_F^2 \le 1$, with equality iff $A = 0$. Combining these yields $\|[X,Z]\|^2 \le 1$, with equality iff $A = 0$, $\|B\|_F = 1$, $C$ is a rank-$2$ unit rotation on a $2$-plane $W$, and every column of $B$ lies in $W$ (since $\|C v\|_2 = \|v\|_2$ iff $v \in W$).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-real}]
+By Lemma~\ref{lem:real-constants}, $\Omega_{\max} = \sqrt{2}$ and $\Lambda_{\max} = 1$, so $\rho = \Lambda_{\max}/\Omega_{\max}^2 = 1/2$. Equation~\eqref{eq:tau-rho} becomes $\frac{1}{2} + \frac{1}{2}u\cot u = 0$, whose unique root in $(0,\pi)$ is $\tau$ from~\eqref{eq:tau-def}. Theorem~\ref{thm:general-nh} immediately gives
+\[
+\conj(\St(n,p), g^{\mathrm{can}}) \;\ge\; \frac{2}{\sqrt{2}}\,\tau \;=\; \sqrt{2}\,\tau.
+\]
+Conversely, take $X_0 = \begin{pmatrix}0 & -B_0^\top \\ B_0 & 0\end{pmatrix} \in \mathfrak{m}$ with $B_0 = \frac{1}{\sqrt{2}}(e_1 e_1^\top + e_2 e_2^\top) \in \mathbb{R}^{(n-p)\times p}$ and $Z_0 = \begin{pmatrix}0 & 0 \\ 0 & C_0\end{pmatrix} \in \mathfrak{h}$ with $C_0 = e_2 e_1^\top - e_1 e_2^\top \in \mathfrak{so}(n-p)$ (valid since $p \ge 2$ and $n-p \ge 2$). Direct calculation shows $\|[X_0, Z_0]\|^2 = 1$, and in the $4$-dimensional subspace spanned by the first two coordinates of $\mathbb{R}^p$ and $\mathbb{R}^{n-p}$, $X_0$ acts as two commuting blocks $\frac{1}{\sqrt{2}}J$, so $H^2 = -\ad_{X_0}^2$ has eigenvalues $0$ and $2$ on the $4$-dimensional off-diagonal block containing $Z_0$; specifically, writing $Z_0 = Z_0^{(0)} + Z_0^{(2)}$ with $Z_0^{(0)} = \frac{1}{2}(E_{p+1,p+2} + E_{1,2})$ and $Z_0^{(2)} = \frac{1}{2}(E_{p+1,p+2} - E_{1,2})$ gives $H^2 Z_0^{(0)} = 0$ and $H^2 Z_0^{(2)} = 2 Z_0^{(2)}$ with $\|Z_0^{(0)}\|^2 = \|Z_0^{(2)}\|^2 = \frac{1}{2}$. Thus $\langle Z_0, \frac{\sqrt{2}\tau H}{2}\cot(\frac{\sqrt{2}\tau H}{2}) Z_0 \rangle = \frac{1}{2}(1 + \tau\cot\tau) = 0$, confirming $\conj(\St(n,p), g^{\mathrm{can}}) = \sqrt{2}\,\tau$ (recovering~\cite{AM25,SZ24}).
+
+By Klingenberg's theorem~\cite{CE75}, $\inj(M) = \min\{\conj(M), \frac{1}{2}\ell_{\min}(M)\}$ for every compact Riemannian manifold $M$. By Stoye, Mataigne, Absil, and Zimmermann~\cite[Theorem~3.4]{SMAZ26}, the shortest nontrivial geodesic loop on $(\St(n,p), g^{\mathrm{can}})$ has length $\ell_{\min} = 2\pi$. Since $\sqrt{2}\,\tau \approx 0.91326\,\pi < \pi = \frac{1}{2}\ell_{\min}$, we conclude
+\[
+\inj(\St(n,p), g^{\mathrm{can}}) \;=\; \min\{\sqrt{2}\,\tau,\, \pi\} \;=\; \sqrt{2}\,\tau,
+\]
+proving part~(a).
+
+For part~(b), by Theorem~\ref{thm:general-nh}, a unit $X = \begin{pmatrix}A & -B^\top \\ B & 0\end{pmatrix} \in \mathfrak{m}$ has a conjugate point at $t_* = \sqrt{2}\,\tau$ if and only if there exists a unit $Z = \begin{pmatrix}0 & 0 \\ 0 & C\end{pmatrix} \in \mathfrak{h}$ such that $\|[X,Z]\|^2 = 1$ and $\supp(\nu_{X,Z}) = \{0, 2\}$ with weights $(1/2, 1/2)$. By Lemma~\ref{lem:real-constants}(ii), $\|[X,Z]\|^2 = 1$ forces $A = 0$, $C$ to be a rank-$2$ unit rotation on a $2$-plane $W \subset \mathbb{R}^{n-p}$, and $\im(B) \subseteq W$. Moreover, $2 \in \supp(\nu_{X,Z})$ forces $\|\ad_X\|_{\op} = \sqrt{2}$, so Lemma~\ref{lem:real-constants}(i) forces $X$ to have nonzero eigenvalues $\pm i/\sqrt{2}, \pm i/\sqrt{2}$. Because $A = 0$, the nonzero eigenvalues of $X = \begin{pmatrix}0 & -B^\top \\ B & 0\end{pmatrix}$ are $\pm i\sigma_k(B)$; hence $B$ must have singular values $(1/\sqrt{2}, 1/\sqrt{2}, 0, \dots, 0)$. Conversely, any such $X$ is conjugate under $O(p) \times O(n-p)$ to $X_0$, so it attains a conjugate point at $\sqrt{2}\,\tau$. Finally, for any such $X$, the $2$-plane $W = \im(B) \subset \mathbb{R}^{n-p}$ is uniquely determined by $B$, and the space of skew-symmetric matrices on $W$ is $1$-dimensional ($\mathfrak{so}(2)$), so $Z$ is unique up to sign. By~\eqref{eq:kernel-iso}, the conjugate multiplicity is exactly~$1$.
+\end{proof}
+
+\begin{remark}[Boundary cases $p = 1$ and $p \in \{n-1, n\}$]
+Theorem~\ref{thm:general-nh} recovers the boundary cases directly. When $p = n-1$ or $p = n$, $\dim\mathfrak{h} = 0$, giving $\conj(\St(n,p), g^{\mathrm{can}}) \ge 2\pi/\sqrt{2} = \sqrt{2}\,\pi > \pi$, so $\inj = \frac{1}{2}\ell_{\min} = \pi$. When $p = 1$ ($\St(n,1) = \mathbb{S}^{n-1}$), every $X \in \mathfrak{m}$ has $A = 0$ and $\rank(B) = 1$, so $X$ has only one nonzero eigenvalue pair $\pm i$; thus $\Omega_{\max} = 1$, $\Lambda_{\max} = 1$, $\rho = 1$, $\tau(1) = \pi/2$, and~\eqref{eq:nh-conj-bound} gives $\conj(\mathbb{S}^{n-1}) \ge 2 \cdot (\pi/2) = \pi$ sharply.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:complex}: Complex Stiefel Manifolds}
+
+For $\St_{\mathbb{C}}(n,p) = U(n)/U(n-p)$ ($n \ge 2$, $1 \le p \le n-1$), endow $\mathfrak{u}(n)$ with the $\Ad(U(n))$-invariant real inner product $\langle U, V \rangle = \frac{1}{2}\operatorname{Re}\tr(U^* V)$. Then $\mathfrak{h} = \{\diag(0, C) : C \in \mathfrak{u}(n-p)\}$ and $\mathfrak{m} = \{\begin{pmatrix}A & -B^* \\ B & 0\end{pmatrix} : A \in \mathfrak{u}(p),\, B \in \mathbb{C}^{(n-p)\times p}\}$, and $\langle X, X \rangle = \frac{1}{2}\|A\|_F^2 + \|B\|_F^2 = g_{I_{n\times p}}^{\mathrm{can}}(\Delta, \Delta)$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:complex}]
+For any $X \in \mathfrak{u}(n)$ with $\|X\|^2 = \frac{1}{2}\|X\|_F^2 = 1$, the eigenvalues of $X$ are $i\theta_1, \dots, i\theta_n$ with $\sum_{j=1}^n \theta_j^2 = 2$. The eigenvalues of $-i\ad_X$ on $\mathfrak{u}(n)_{\mathbb{C}}$ are $\theta_j - \theta_k$ ($1 \le j, k \le n$), so
+\[
+\|\ad_X\|_{\op} \;=\; \max_{j,k}|\theta_j - \theta_k| \;\le\; \sqrt{2(\theta_j^2 + \theta_k^2)} \;\le\; \sqrt{2 \cdot 2} \;=\; 2,
+\]
+with equality iff the nonzero eigenvalues of $X$ are $+i, -i$ (each of multiplicity~$1$). For unit $Z = \diag(0, C) \in \mathfrak{h}$, we have $\|C\|_F^2 = 2$, so $\|C\|_{\op} \le \sqrt{2}$ (with equality iff $C = i\sqrt{2}\,w w^*$ for a unit vector $w \in \mathbb{C}^{n-p}$). Hence
+\[
+\|[X,Z]\|^2 \;=\; \|CB\|_F^2 \;\le\; \|C\|_{\op}^2 \|B\|_F^2 \;\le\; 2 \cdot 1 \;=\; 2.
+\]
+Thus $\Omega_{\max} = 2$, $\Lambda_{\max} = 2$, and $\rho = \Lambda_{\max}/\Omega_{\max}^2 = 1/2$, so $\tau(\rho) = \tau$ and Theorem~\ref{thm:general-nh} gives
+\[
+\conj(\St_{\mathbb{C}}(n,p), g^{\mathrm{can}}) \;\ge\; \frac{2}{2}\,\tau \;=\; \tau.
+\]
+Sharpness and rigidity follow identically: equality at $t = \tau$ forces $A = 0$, $\|B\|_F = 1$, $C = \pm i\sqrt{2}\,w w^*$, and $\im(B) \subseteq \mathbb{C}w$ (hence $\rank(B) = 1$, which automatically gives $X$ nonzero eigenvalues $\pm i$). Conversely, taking $A = 0$, $B = e_1 e_1^*$, and $C = i\sqrt{2}\,e_1 e_1^*$ decomposes $Z = \frac{1}{2}(Z + \diag(i\sqrt{2}e_1 e_1^*, 0)) + \frac{1}{2}(Z - \diag(i\sqrt{2}e_1 e_1^*, 0))$ into equal-norm eigenvectors of $H^2$ with eigenvalues $0$ and $4$, yielding $\langle Z, \frac{\tau H}{2}\cot(\frac{\tau H}{2}) Z \rangle = \frac{1}{2}(1 + \tau\cot\tau) = 0$. Uniqueness of the line $\mathbb{C}w = \im(B)$ forces $C$ to be unique up to real scalar multiple, so the conjugate multiplicity is~$1$.
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{AMS08}
+P.-A.~Absil, R.~Mahony, and R.~Sepulchre,
+\textit{Optimization Algorithms on Matrix Manifolds},
+Princeton University Press, 2008.
+
+\bibitem{AM25}
+P.-A.~Absil and S.~Mataigne,
+\textit{The ultimate upper bound on the injectivity radius of the Stiefel manifold},
+SIAM J.\ Matrix Anal.\ Appl.\ \textbf{46}(2) (2025), 1145--1167; arXiv:2403.02079v3.
+
+\bibitem{CE75}
+J.~Cheeger and D.~G.~Ebin,
+\textit{Comparison Theorems in Riemannian Geometry},
+North-Holland, 1975.
+
+\bibitem{EAS98}
+A.~Edelman, T.~A.~Arias, and S.~T.~Smith,
+\textit{The geometry of algorithms with orthogonality constraints},
+SIAM J.\ Matrix Anal.\ Appl.\ \textbf{20}(2) (1998), 303--353.
+
+\bibitem{Ren13}
+Q.~Rentmeesters,
+\textit{Algorithms for data fitting on some common homogeneous spaces},
+Ph.D.\ thesis, Universit\'e catholique de Louvain, 2013.
+
+\bibitem{SZ24}
+J.~Stoye and R.~Zimmermann,
+\textit{On the injectivity radius of the Stiefel manifold: numerical investigations and an explicit construction of a cut point at short distance},
+arXiv:2403.03782v2 (2024).
+
+\bibitem{SMAZ26}
+J.~Stoye, S.~Mataigne, P.-A.~Absil, and R.~Zimmermann,
+\textit{Shortest geodesic loops, sectional curvature, and injectivity radius of the Stiefel manifold},
+BIT Numerical Mathematics \textbf{66} (2026), article~42; arXiv:2511.01563v2.
+
+\bibitem{ZS25eucl}
+R.~Zimmermann and J.~Stoye,
+\textit{The injectivity radius of the compact Stiefel manifold under the Euclidean metric},
+SIAM J.\ Matrix Anal.\ Appl.\ \textbf{46}(1) (2025), 298--309; arXiv:2405.02268.
+
+\bibitem{ZS25curv}
+R.~Zimmermann and J.~Stoye,
+\textit{High curvature means low rank: on the sectional curvature of Grassmann and Stiefel manifolds and the underlying matrix trace inequalities},
+SIAM J.\ Matrix Anal.\ Appl.\ \textbf{46}(1) (2025), 748--779; arXiv:2403.01879v3.
+
+\end{thebibliography}
+
+\end{document}

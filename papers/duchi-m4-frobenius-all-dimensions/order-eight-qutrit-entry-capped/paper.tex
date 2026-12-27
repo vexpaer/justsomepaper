@@ -1,0 +1,84 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.83in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,pdfauthor={Ximing Wang},pdftitle={Entry-Capped Eighth-Order Qutrit Sampling}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\tr}{\operatorname{tr}}
+\title{Entry-Capped Colored Graph Bounds for Eighth-Order Qutrit Sampling}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove strict eighth-order squared-Frobenius sampling inequalities in two explicit spectral regimes for each of the three previously unresolved qutrit tight-frame lengths 10, 11 and 12. A positive-semidefinite complementary Gram matrix bounds the individual overlap entries; rescaling the colored quotient graphs by this entry cap before signed Bernstein grouping gives substantial gains. We retain the unsolved intermediate and high-variance regimes.
+\end{abstract}
+\section{Statement and entry cap}
+Let $u_1,\ldots,u_n\in\mathbb C^3$ be unit vectors with $\sum_i u_i u_i^*=(n/3)I$. Put $A_i=u_i u_i^*-I/3$, viewed in the eight-dimensional real Hilbert space of traceless Hermitian matrices, with $\|A_i\|^2=2/3$. Let $S=\sum_i |A_i\rangle\langle A_i|$, $G_{ij}=\langle A_i,A_j\rangle$, $c=n/12$, $h=\lambda_{\max}(S)$, and $V=\tr(S-cI)^2$. Use $C=G+J/3-I$ for the loop-free fidelity matrix, $d=n/3-1$ for its constant row sum, and $S_8=\sum_{i_1,\ldots,i_8\,\mathrm{distinct}}\prod_{j=1}^7C_{i_j i_{j+1}}$.
+\begin{theorem}
+In each of the two indicated ranges independently, $S_8<(n)_8/3^7$:
+\[
+\begin{array}{c|c|c}
+n & V\le & h\le\\\hline
+ 10&5/54&23/25\\
+ 11&1369/6750&53/50\\
+ 12&289/750&131/100
+\end{array}
+\]
+These ranges do not exhaust the three frame lengths.
+\end{theorem}
+Since $G\mathbf1=0$, $G\preceq h(I-J/n)$. For any upper bound $H\ge h$, the matrix $H(I-J/n)-G$ is positive semidefinite with constant diagonal $H(1-1/n)-2/3$. Positivity of its two-by-two principal minors gives, for $i\ne j$,
+\[
+0\le C_{ij}\le p:=\min\{1,H(1-2/n)-1/3\}.
+\]
+This bound is particularly effective near isotropy, where at $H=n/12$ it gives $(n-6)/12$.
+The qutrit covariance restriction established in the earlier length-thirteen proof is $\|S-cI\|^2\le(27/40)V$. Thus we can use a centered spectral radius $\delta$ whenever $V\le40\delta^2/27$; the constants in the theorem correspond to $\delta=1/4,37/100,51/100$.
+\section{Exact colored quotient identities}
+For any rational center $m$ and $\Delta=S-mI$, set $(E_j)_{ik}=\langle A_i,\Delta^j A_k\rangle$, $q=n/9-m/3$, $\beta=m-1$, and $\alpha=m-2$. The identities are
+\[
+ C^2=qJ+\beta I+\alpha C+E_1,\quad
+ CE_j=\beta E_j+E_{j+1},\quad
+ E_jE_k=mE_{j+k}+E_{j+k+1}.
+\]
+The colored kernels have zero row sums, and $C$ has row sum $d$. On the set-partition lattice of eight positions, 877 partitions have no adjacent equality. Multiply every partition's quotient graph sum by the M\"obius coefficient $\prod_B(-1)^{|B|-1}(|B|-1)!$. Summing isolated and degree-one vertices and using the three identities on loop-free degree-two vertices gives the exact colored normal forms. This is the same combinatorial reduction as our qubit supplement, with the changed qutrit multiplication constants.
+\paragraph{Spectral bounds.}
+Let $\|\Delta\|\le\delta$, $L=\max(0,m-\delta)$, $H\le m+\delta$ an admissible additional upper cap, and $F=\tr S^2$. The eight covariance eigenvalues lie in $[L,H]$ and sum to $2n/3$. Their decreasing greedy fill of eight entries, $\lambda^*$, majorizes every feasible spectrum; hence use
+\[
+ F_- = \max\{n^2/18,8L^2\},\qquad
+ F_+=\min\{(2n/3)H,\,8m^2+2m(2n/3-8m)+8\delta^2,
+ \sum_j(\lambda_j^*)^2\}.
+\]
+Put $r=\min(dp,q+\beta+2\delta/3)$. Then $(C^2)_{ii}\le r$ and $\sum_{ik}C_{ik}^2\le\min(nr,n(q+\beta)+F_+-(2n/3)m)$. The spectrum of $C$ is $d$, eight values $\lambda_j-1$, and $n-9$ copies of $-1$ (zeros among the covariance eigenvalues are allowed). Thus
+\[
+ T_3\le d^3-(n-9)+2n-8+
+ \min\{\max[(H-3)F_+,(H-3)F_-],\,\sum (\lambda_j^*)^3-3F_-\},
+\]
+and $T_4\le d^4+n-9+\sum(\lambda_j^*-1)^4$ bound its third and fourth traces. When $m=c$, additionally bound $T_3$ using $8(c-1)^3+\max(0,3(c-1)+\delta)8\delta^2$ for the sum of the eight shifted cubes.
+\paragraph{Entry-scaled signed polynomials.}
+For ordinary two-vertex cores factor $C_{ij}^2$ from the polynomial and bound the remainder on $[0,p]$ by its Bernstein upper coefficient, then multiply by the upper sum of squares. For the star polynomial $g\sum_i A_i'^2-b\sum_i A_i' B_i'$ with $A_i'=\sum_j C_{ij}^3$, $B_i'=\sum_j C_{ij}^4$, one has $B_i'\ge (A_i')^2/r$ and $0\le A_i'/r\le p$. Its upper bound is $nr^2\max_{0\le x\le p}(gx^2-bx^3)$; in these tests $b>0$. Symmetrize the triangle terms, factor the product of the three edge variables, and multiply the Bernstein upper coefficient by $T_3$. For each remaining four-vertex graph, apply the normalized forest rule below.
+\section{Normalized forest rule and signed refinements}
+Normalize the ordinary kernels by $p$ and each colored kernel by $(2/3)\delta^j$, interpreting the zero-radius case by the vanishing colored factors. Absolute entries of these normalized matrices are at most one. Ordinary row bounds are $d/p$ for a single edge and $r/p^2$ for multiple edges. The normalized colored squared row sum is at most $3H/2$, since $S\preceq HI$. Cauchy--Schwarz bounds a single colored row sum by $(n+3H/2)/2$ and a product of two by $3H/2$. For a mixed edge use the smallest applicable bound. Retain a minimum-cost spanning forest, summing branches toward roots with factor $n$ per root. Alternatively retain an ordinary triangle or four-cycle and attach a forest, with root factor $T_3/p^3$ or $T_4/p^4$. All omitted normalized factors are at most one.
+Canonically align the colored kernels and unweighted ordinary supports; average over the vertex permutations giving the same canonical support. Factor the minimum ordinary powers in each signed polynomial. Substitute $C_{ik}=p x_{ik}$ into the residual polynomial, and bound it on the unit cube by its rational tensor-product Bernstein coefficients. Restore all removed scales when applying the forest bound. This preserves cancellation before taking absolute values. When the colored product is known nonnegative, only the positive upper coefficient is needed.
+\paragraph{Additional trace bounds.}
+The trace of a single $E_j$ equals $\tr(S\Delta^j)$; for $j=1$ it belongs to $[F_- - 2nm/3,F_+-2nm/3]$. Even powers have trace in $[0,(2n/3)\delta^j]$; odd powers have the corresponding signed interval. Two disconnected color-one loops give the square of the first trace interval. Parallel colored edges have absolute product sum at most $F_+\delta^{j+k}$. For a colored loop times one ordinary edge polynomial, the factored row power of exponent $s\ge2$ lies between $(\max(0,q+\beta-2\delta/3))^{s-1}/d^{s-2}$ and $rp^{s-2}$ by Jensen and the entry cap; for $s=1$ it is exactly $d$. Combine these with the residual Bernstein interval. For odd colors use the midpoint against the trace interval and the half-width against $(2n/3)\delta^j$.
+For a single off-diagonal colored kernel times $P(C_{ik})$, expand $P((1/3)+G_{ik})$. The constant term sums to zero and the artificial diagonal subtracts $P(1)\tr E_j$. For positive powers $k$, the matrix $\sum_{i,l}G_{il}^k |A_i\rangle\langle A_l|$ is positive semidefinite by the Schur product theorem. Its trace is at most $(2/3)^{k-1}F_+$; use the signed interval of this bound times $\delta^j$, or its nonnegative interval for even $j$. For $j=k=1$ use
+$\tr S^3-mF$, bounded via $F^2/(2n/3)\le\tr S^3\le HF$. In the centered case this quantity is $2cV+\tr\Delta^3$, between $(2c-\delta)V$ and $(2c+\delta)V$.
+\section{Rational certificates}
+\begin{proof}[Proof of the theorem]
+All six tests use the upper sum of the ordinary and colored cores just proved. For covariance use the centered radius specified in Section 1; for the separate $h$ tests use centers and radii in the following table. The minimum covariance eigenvalue is at least $\max(0,2n/3-7H)$, so the indicated spectral caps imply the stated radii. The exact verifier reconstructs the quotient coefficients and the groups, checks their recomposition exactly, and calculates the rational bounds; only the integer ceilings are printed here.
+\[
+\begin{array}{c|r|c|c|r|c}
+ n&\text{covariance ceiling}&m&\delta&
+ \text{spectral ceiling}&(n)_8/3^7\\\hline
+10&797&43/75&26/75&824&22400/27\\
+11&3019&53/100&53/100&2965&246400/81\\
+12&9033&131/200&131/200&9116&246400/27
+\end{array}
+\]
+Every ceiling is strictly below the target. The verifier uses only rational arithmetic, enumerating the 877 partitions and their exact quotient reductions. A separate exact audit compares the expansion with direct eight-path subset dynamic programming on rational qutrit tight frames, including the four mutually unbiased bases in dimension three (937,365 mapped assignments and 11,362 matrix-product identities). This checks the multiplication identities and the actual path counts independently. The result concerns squared Frobenius comparisons only; no arbitrary PSD theorem at order eight, unsquared-norm extension, Lean proof, or global priority claim is made.
+\end{proof}
+\begin{thebibliography}{9}
+\bibitem{short} X. Wang, \emph{Eighth-Order Qutrit Tight-Frame Sampling at Length Thirteen}, 2026. \href{https://github.com/vexpaer/justsomepaper/tree/bcd67a456f987fb7e74ed3a0219da24e0be3e2bf/papers/duchi-m4-frobenius-all-dimensions/order-eight-qutrit-thirteen}{Pinned source}.
+\bibitem{qubit} X. Wang, \emph{Signed Colored-Graph and Bipolar Bounds for Eighth-Order Qubit Sampling}, 2026. \href{https://github.com/vexpaer/justsomepaper/tree/af3dac455a3c99f310a358f5b62dda3e466d9f9a/papers/duchi-m4-frobenius-all-dimensions/order-eight-qubit-signed-bipolar}{Pinned source}.
+\end{thebibliography}
+\end{document}

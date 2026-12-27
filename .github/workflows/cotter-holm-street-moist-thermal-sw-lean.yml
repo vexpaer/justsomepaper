@@ -1,0 +1,29 @@
+name: Moist thermal shallow water Lean
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/cotter-holm-street-moist-thermal-sw/**'
+      - '.github/workflows/cotter-holm-street-moist-thermal-sw-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean and replay supplied proof
+        working-directory: papers/cotter-holm-street-moist-thermal-sw
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake build
+      - name: Publish scoped prerelease
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view 'cotter-holm-street-moist-thermal-sw-v1.0.0' >/dev/null 2>&1; then
+            gh release create 'cotter-holm-street-moist-thermal-sw-v1.0.0' --target "$GITHUB_SHA" --prerelease --title 'Moist thermal rotating shallow water v1.0.0' --notes 'Provisional scoped result; read PRIORITY.md for mathematical and formalization limitations. CI replays Lean.' 'papers/cotter-holm-street-moist-thermal-sw/round43_moist_thermal_sw.pdf' 'papers/cotter-holm-street-moist-thermal-sw/Round43_Moist_Thermal_SW_Lean.zip' 'papers/cotter-holm-street-moist-thermal-sw/verify_moist_thermal_sw.py' 'papers/cotter-holm-street-moist-thermal-sw/PRIORITY.md'
+          fi

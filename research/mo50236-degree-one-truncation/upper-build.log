@@ -1,0 +1,19 @@
+ℹ [4/9] Replayed MO50236Lean.DegreeOneGeneral
+info: MO50236Lean/DegreeOneGeneral.lean:521:0: 'MO50236.DegreeOneGeneral.degOneKp' depends on axioms: [propext, Quot.sound]
+info: MO50236Lean/DegreeOneGeneral.lean:522:0: 'MO50236.DegreeOneGeneral.degOneKp_least' depends on axioms: [propext, Quot.sound]
+info: MO50236Lean/DegreeOneGeneral.lean:523:0: 'MO50236.DegreeOneGeneral.degOneKp_mono' depends on axioms: [propext, Quot.sound]
+info: MO50236Lean/DegreeOneGeneral.lean:524:0: 'MO50236.DegreeOneGeneral.degOneKp_acyclic' depends on axioms: [propext, Quot.sound]
+info: MO50236Lean/DegreeOneGeneral.lean:525:0: 'MO50236.DegreeOneGeneral.degOne_strictlyBounded_quotient' depends on axioms: [propext, Quot.sound]
+info: MO50236Lean/DegreeOneGeneral.lean:526:0: 'MO50236.DegreeOneGeneral.degOne_quotient_cohomology' depends on axioms: [propext, Quot.sound]
+ℹ [6/9] Replayed MO50236Lean.QuotientDG
+info: MO50236Lean/QuotientDG.lean:82:0: 'MO50236.quotientDG' depends on axioms: [propext, Quot.sound]
+info: MO50236Lean/QuotientDG.lean:83:0: 'MO50236.quotientDG_smul' depends on axioms: [propext, Quot.sound]
+info: MO50236Lean/QuotientDG.lean:84:0: 'MO50236.boundedDG_degreeOne' depends on axioms: [propext, Quot.sound]
+ℹ [8/9] Built MO50236Lean.UpperDegreeOne (515ms)
+info: MO50236Lean/UpperDegreeOne.lean:287:0: 'MO50236.DegreeOneGeneral.upperDegreeOne' depends on axioms: [propext, Quot.sound]
+info: MO50236Lean/UpperDegreeOne.lean:288:0: 'MO50236.DegreeOneGeneral.upperDegreeOne_bounded' depends on axioms: [propext, Quot.sound]
+info: MO50236Lean/UpperDegreeOne.lean:289:0: 'MO50236.DegreeOneGeneral.upperDegreeOne_greatest' depends on axioms: [propext, Quot.sound]
+info: MO50236Lean/UpperDegreeOne.lean:290:0: 'MO50236.DegreeOneGeneral.upperDegreeOne_mono' depends on axioms: [propext, Quot.sound]
+info: MO50236Lean/UpperDegreeOne.lean:291:0: 'MO50236.DegreeOneGeneral.upperDegreeOne_cohomology' depends on axioms: [propext, Quot.sound]
+info: MO50236Lean/UpperDegreeOne.lean:292:0: 'MO50236.DegreeOneGeneral.boundedDG_from_bounded_cohomology' depends on axioms: [propext, Quot.sound]
+Build completed successfully (9 jobs).

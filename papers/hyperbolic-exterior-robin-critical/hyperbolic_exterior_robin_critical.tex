@@ -1,0 +1,461 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\geometry{margin=2.5cm}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\SSph}{\mathbb{S}}
+\newcommand{\ext}{\mathrm{ext}}
+\newcommand{\ess}{\mathrm{ess}}
+\newcommand{\Rout}{R_{\mathrm{out}}}
+\newcommand{\dom}{\mathrm{dom}\,}
+\newcommand{\supp}{\mathrm{supp}\,}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\arsinh}{\operatorname{arsinh}}
+\newcommand{\Haus}{\mathcal{H}}
+
+\title[Critical Robin Couplings in Hyperbolic Exterior Domains]{Sharp Universal Circumradius Bounds and Positive Critical Couplings for the Exterior Robin Laplacian in Hyperbolic Space}
+
+\author{vexpaer}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+We completely resolve the conjecture of Celentano, Krej\v{c}i\v{r}\'{\i}k, and Lotoreichik (\emph{arXiv:2601.10280}, 2026, Section~1.3 and Remark~3.11) on the existence of positive critical Robin couplings $\alpha_\star(\Omega^\ext) > 0$ for exterior domains in the hyperbolic plane $\HH^2$, and establish the sharp universal upper bound in every dimension $d \ge 2$.
+For any bounded Lipschitz domain $\Omega \subset \HH^d$ ($d \ge 2$) with connected exterior $\Omega^\ext = \HH^d \setminus \overline{\Omega}$, the essential spectrum of the exterior Robin Laplacian $-\Delta_\alpha^{\Omega^\ext}$ is $[\frac{(d-1)^2}{4}, \infty)$, and its critical coupling $\alpha_\star(\Omega^\ext) := \sup\{\alpha \in \RR : \lambda_1^\alpha(\Omega^\ext) < \frac{(d-1)^2}{4}\}$ satisfies the strict universal circumradius inequality
+\[
+\alpha_\star(\Omega^\ext) < w_d(\Rout(\Omega)) < \frac{d-1}{2}\tanh\!\left(\frac{\Rout(\Omega)}{2}\right) < \frac{d-1}{2},
+\]
+where $\Rout(\Omega)$ is the hyperbolic circumradius of $\Omega$ and $w_d(r) := -\varphi_0'(r)/\varphi_0(r)$ is the logarithmic derivative of the radial bottom-of-spectrum eigenfunction $\varphi_0(r) = {}_2F_1(\frac{d-1}{2}, \frac{d-1}{2}; \frac{d}{2}; -\sinh^2\frac{r}{2})$ (explicitly, $w_2(r) = \frac{K(\tanh^2(r/2)) - E(\tanh^2(r/2))}{2\tanh(r/2)\,K(\tanh^2(r/2))}$ in $\HH^2$ and $w_3(r) = \coth r - \frac{1}{r}$ in $\HH^3$).
+The proof combines the Picone identity for $\varphi_0$ with a weighted transience trace inequality on $\Omega^\ext$.
+Conversely, for every $R_0 > 0$ and every $\alpha < w_d(R_0)$, an elementary $C^\infty$-smooth simply-connected C-shaped Helmholtz resonator $\Omega \subset \overline{B_{R_0}}$ satisfies $\lambda_1^\alpha(\Omega^\ext) < \frac{(d-1)^2}{4}$, proving that both the fixed-circumradius supremum $\sup_{\Rout(\Omega)\le R_0}\alpha_\star(\Omega^\ext) = w_d(R_0)$ and the global supremum $\sup_{\Omega}\alpha_\star(\Omega^\ext) = \frac{d-1}{2}$ are sharp (and never attained).
+As further consequences, for every $\alpha < \frac{d-1}{2}$ and $N \in \NN$ there exist smooth simply-connected domains with at least $N$ discrete eigenvalues below $\frac{(d-1)^2}{4}$, and the same Picone identity yields a sharp geodesic-ball rigidity theorem for the interior Robin problem at energy $\frac{(d-1)^2}{4}$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+Let $\HH^d$ ($d \ge 2$) denote the $d$-dimensional hyperbolic space of constant sectional curvature $-1$, equipped with its Riemannian measure $\mu$ and $(d-1)$-dimensional Hausdorff boundary measure $\sigma = \Haus^{d-1}$.
+Given a bounded open Lipschitz set $\Omega \subset \HH^d$ with connected exterior $\Omega^\ext := \HH^d \setminus \overline{\Omega}$ and a real Robin parameter $\alpha \in \RR$, the exterior Robin Laplacian $-\Delta_\alpha^{\Omega^\ext}$ is the unique self-adjoint operator in $L^2(\Omega^\ext, d\mu)$ associated with the closed, densely defined, lower-semibounded quadratic form
+\begin{equation}\label{eq:form}
+Q_\alpha^{\Omega^\ext}[u] := \int_{\Omega^\ext} |\nabla u|^2 \, d\mu + \alpha \int_{\partial\Omega} |u|^2 \, d\sigma,
+\qquad \dom Q_\alpha^{\Omega^\ext} := W^{1,2}(\Omega^\ext).
+\end{equation}
+Formally, $-\Delta_\alpha^{\Omega^\ext}$ acts as $-\Delta_{\HH^d}$ subject to the boundary condition $\partial_{\nu_\ext} u + \alpha u = 0$ on $\partial\Omega$, where $\nu_\ext = -n$ is the unit normal pointing outward from $\Omega^\ext$ (i.e., inward into $\Omega$).
+
+Unlike the Euclidean exterior problem, where the essential spectrum is $[0, \infty)$ and discrete eigenvalues appear for every $\alpha < 0$ in dimension $d=2$ \cite{KL18,KL20}, the exponential volume growth of $\HH^d$ shifts the bottom of the essential spectrum strictly above zero to McKean's threshold $\Lambda_d := \frac{(d-1)^2}{4}$:
+\[
+\sigma_\ess(-\Delta_\alpha^{\Omega^\ext}) = \left[\frac{(d-1)^2}{4}, \infty\right)
+\qquad \text{for all } \alpha \in \RR.
+\]
+Setting $\lambda_1^\alpha(\Omega^\ext) := \inf \sigma(-\Delta_\alpha^{\Omega^\ext})$, the function $\alpha \mapsto \lambda_1^\alpha(\Omega^\ext)$ is non-decreasing with $\lim_{\alpha \to -\infty} \lambda_1^\alpha(\Omega^\ext) = -\infty$.
+Celentano, Krej\v{c}i\v{r}\'{\i}k, and Lotoreichik \cite{CKL26} introduced the \emph{critical Robin coupling constant}
+\begin{equation}\label{eq:alpha-star}
+\alpha_\star(\Omega^\ext) := \sup\left\{\alpha \in \RR : \lambda_1^\alpha(\Omega^\ext) < \frac{(d-1)^2}{4}\right\},
+\end{equation}
+so that $-\Delta_\alpha^{\Omega^\ext}$ possesses discrete eigenvalues below $\frac{(d-1)^2}{4}$ if and only if $\alpha < \alpha_\star(\Omega^\ext)$.
+
+In \cite[Theorem~B and Theorem~3.10]{CKL26}, the authors proved for $d=2$ that every bounded geodesically convex $C^2$-smooth domain $\Omega \subset \HH^2$ satisfies $\alpha_\star(\Omega^\ext) \le 0$ (with strict inequality $\alpha_\star(\Omega^\ext) < 0$ when $\Omega$ is strictly convex), and for geodesic disks $B_R \subset \HH^2$ they proved $\alpha_\star(B_R^\ext) \le \frac{1}{2}(e^{-R} - \coth R) < -\frac{1}{2}$.
+In contrast, they explicitly conjectured (\cite[Section~1.3 and Remark~3.11]{CKL26}) that for suitable \emph{non-convex} simply-connected bounded domains $\Omega \subset \HH^2$ one can have $\alpha_\star(\Omega^\ext) > 0$, sketching an unproved thin-channel perturbation of a geodesic annulus via generalized norm resolvent convergence.
+
+This paper completely resolves the conjecture of Celentano--Krej\v{c}i\v{r}\'{\i}k--Lotoreichik in all dimensions $d \ge 2$ and determines the exact geometric ceiling on $\alpha_\star(\Omega^\ext)$.
+Because $\HH^d$ is a complete simply-connected Hadamard manifold, every bounded non-empty set $\Omega \subset \HH^d$ admits a unique \emph{circumcenter} $p_0 \in \HH^d$ and \emph{circumradius}
+\[
+\Rout(\Omega) := \inf\left\{R > 0 : \exists p \in \HH^d \text{ with } \Omega \subset B_R(p)\right\} \in (0, \infty),
+\]
+satisfying $\overline{\Omega} \subset \overline{B_{\Rout(\Omega)}(p_0)}$.
+
+Let $\varphi_0 = \varphi_0^{(d)} : [0, \infty) \to (0, 1]$ be the unique $C^\infty$ radial solution of the critical Helmholtz equation on $\HH^d$,
+\begin{equation}\label{eq:phi0-ode}
+\varphi_0''(r) + (d-1)\coth(r)\,\varphi_0'(r) + \frac{(d-1)^2}{4}\,\varphi_0(r) = 0,
+\qquad \varphi_0(0) = 1, \quad \varphi_0'(0) = 0,
+\end{equation}
+and define its logarithmic derivative
+\begin{equation}\label{eq:wd-def}
+w_d(r) := -\frac{\varphi_0'(r)}{\varphi_0(r)}, \qquad r \ge 0.
+\end{equation}
+Equivalently, $w_d(R)$ is the exact critical Robin coupling of the \emph{interior} geodesic ball $B_R \subset \HH^d$ at energy $\frac{(d-1)^2}{4}$, i.e., $\lambda_1^{w_d(R)}(B_R) = \frac{(d-1)^2}{4}$.
+
+\begin{theorem}[Properties and closed forms of $w_d$]\label{thm:wd}
+For every integer $d \ge 2$:
+\begin{enumerate}
+\item $\varphi_0^{(d)}(r) = {}_2F_1\!\left(\frac{d-1}{2}, \frac{d-1}{2}; \frac{d}{2}; -\sinh^2\frac{r}{2}\right)$ is strictly positive and strictly decreasing on $[0, \infty)$.
+\item The function $w_d : [0, \infty) \to [0, \frac{d-1}{2})$ is $C^\infty$-smooth, strictly increasing ($w_d'(r) > 0$ for all $r > 0$), and satisfies the sharp two-sided structural bounds
+\begin{equation}\label{eq:wd-bounds}
+0 < w_d(r) < \frac{d-1}{2}\tanh\!\left(\frac{r}{2}\right) < \frac{d-1}{2} \qquad \text{for all } r > 0,
+\end{equation}
+with asymptotics
+\[
+w_d(r) = \frac{(d-1)^2}{4d}\,r - \frac{(d-1)^3(d+3)}{48 d^2(d+2)}\,r^3 + O(r^5) \quad (r \to 0^+),
+\qquad
+w_d(r) = \frac{d-1}{2} - \frac{1}{r} + O(r^{-2}) \quad (r \to \infty).
+\]
+\item In dimension $d=2$, with $k(r) := \tanh(r/2)$ and complete elliptic integrals $K, E$,
+\[
+\varphi_0^{(2)}(r) = P_{-1/2}(\cosh r) = \frac{2}{\pi}\sech\!\left(\frac{r}{2}\right) K(k(r)^2),
+\qquad
+w_2(r) = \frac{K(k(r)^2) - E(k(r)^2)}{2 k(r)\,K(k(r)^2)}.
+\]
+In every odd dimension $d = 2m+1$ ($m \ge 1$), $\varphi_0^{(2m+1)}$ and $w_{2m+1}$ are elementary functions generated by the dimension-raising recurrence $\varphi_0^{(d+2)}(r) = -\frac{4d}{(d-1)^2\sinh r}\,(\varphi_0^{(d)})'(r)$ from $\varphi_0^{(3)}(r) = \frac{r}{\sinh r}$. In particular,
+\[
+w_3(r) = \coth r - \frac{1}{r},
+\qquad
+\varphi_0^{(5)}(r) = \frac{3(r\cosh r - \sinh r)}{\sinh^3 r},
+\qquad
+w_5(r) = 3\coth r - \frac{r\sinh r}{r\cosh r - \sinh r}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Sharp universal circumradius upper bound]\label{thm:upper}
+Let $d \ge 2$ and let $\Omega \subset \HH^d$ be any bounded open Lipschitz set with connected exterior $\Omega^\ext$. Then
+\begin{equation}\label{eq:universal-bound}
+\alpha_\star(\Omega^\ext) < w_d(\Rout(\Omega)) < \frac{d-1}{2}\tanh\!\left(\frac{\Rout(\Omega)}{2}\right) < \frac{d-1}{2}.
+\end{equation}
+In particular, $\lambda_1^\alpha(\Omega^\ext) = \frac{(d-1)^2}{4}$ (no discrete spectrum below the essential spectrum) for every $\alpha \ge w_d(\Rout(\Omega))$, and in fact for all $\alpha \ge w_d(\Rout(\Omega)) - \delta(\Omega)$ for a strictly positive constant $\delta(\Omega) > 0$.
+\end{theorem}
+
+\begin{theorem}[Resolution of the Celentano--Krej\v{c}i\v{r}\'{\i}k--Lotoreichik conjecture and exact sharpness]\label{thm:sharpness}
+Let $d \ge 2$.
+\begin{enumerate}
+\item For every $R_0 > 0$ and every $\alpha < w_d(R_0)$, there exists a bounded $C^\infty$-smooth simply-connected domain $\Omega \subset \HH^d$ with $\Rout(\Omega) = R_0$ and connected exterior $\Omega^\ext$ such that $\lambda_1^\alpha(\Omega^\ext) < \frac{(d-1)^2}{4}$, and hence $\alpha_\star(\Omega^\ext) > \alpha$.
+\item Consequently, for every $R_0 > 0$,
+\begin{equation}\label{eq:exact-sup}
+\sup_{\substack{\Omega \subset \HH^d \text{ smooth,}\\\text{simply-connected, } \Rout(\Omega) \le R_0}} \alpha_\star(\Omega^\ext) = w_d(R_0),
+\qquad
+\sup_{\substack{\Omega \subset \HH^d \text{ smooth,}\\\text{simply-connected}}} \alpha_\star(\Omega^\ext) = \frac{d-1}{2},
+\end{equation}
+and neither supremum is attained by any bounded Lipschitz domain $\Omega \subset \HH^d$.
+\item \textup{(Arbitrary discrete multiplicity.)} For every $\alpha < \frac{d-1}{2}$ and every integer $N \ge 1$, there exists a bounded $C^\infty$-smooth simply-connected domain $\Omega \subset \HH^d$ such that $-\Delta_\alpha^{\Omega^\ext}$ has at least $N$ discrete eigenvalues (counted with multiplicity) strictly below $\frac{(d-1)^2}{4}$.
+\end{enumerate}
+\end{theorem}
+
+Finally, the exact same Picone identity on bounded domains yields a sharp interior counterpart with geodesic-ball rigidity.
+
+\begin{theorem}[Interior circumradius threshold and geodesic-ball rigidity]\label{thm:interior}
+Let $d \ge 2$ and let $D \subset \HH^d$ be any bounded connected Lipschitz domain with circumradius $\Rout(D)$. Then the first interior Robin eigenvalue $\lambda_1^\alpha(D)$ satisfies
+\[
+\lambda_1^\alpha(D) \ge \frac{(d-1)^2}{4} \qquad \text{for all } \alpha \ge w_d(\Rout(D)),
+\]
+with equality $\lambda_1^{w_d(\Rout(D))}(D) = \frac{(d-1)^2}{4}$ if and only if $D$ is a geodesic ball of radius $\Rout(D)$.
+\end{theorem}
+
+\begin{remark}
+In $d=2$, Theorem~\ref{thm:sharpness}(i) confirms the conjecture of \cite[Section~1.3 and Remark~3.11]{CKL26} for every $\alpha \in (0, \frac{1}{2})$ via an explicit, completely elementary trial function $u = \varphi_0 \chi$ on a smoothly rounded C-shaped geodesic shell, without requiring generalized norm resolvent convergence.
+Theorem~\ref{thm:upper} simultaneously reveals a sharp universal ceiling $\alpha_\star(\Omega^\ext) < \frac{1}{2}$ (and $\alpha_\star(\Omega^\ext) < \frac{d-1}{2}$ in $\HH^d$) that holds for \emph{all} bounded Lipschitz domains regardless of non-convexity, topology, or boundary complexity.
+\end{remark}
+
+\section{Essential Spectrum in \texorpdfstring{$\HH^d$}{H\^{}d} and Analysis of \texorpdfstring{$w_d(r)$}{w\_d(r)}}
+
+For completeness in all dimensions $d \ge 2$, we first record that $\sigma_\ess(-\Delta_\alpha^{\Omega^\ext}) = [\frac{(d-1)^2}{4}, \infty)$ for any bounded Lipschitz $\Omega \subset \HH^d$ with connected exterior $\Omega^\ext$ and any $\alpha \in \RR$.
+
+\begin{proposition}\label{prop:ess}
+Let $d \ge 2$, $\Omega \subset \HH^d$ be a bounded Lipschitz domain with connected exterior $\Omega^\ext$, and $\alpha \in \RR$. Then $\sigma_\ess(-\Delta_\alpha^{\Omega^\ext}) = [\frac{(d-1)^2}{4}, \infty)$.
+\end{proposition}
+
+\begin{proof}
+The inclusion $[\frac{(d-1)^2}{4}, \infty) \subseteq \sigma_\ess(-\Delta_\alpha^{\Omega^\ext})$ follows from the standard radial Weyl sequence $f_{a,b}(r) = e^{-sr}\psi_{a,b}(r)$ with $s = \frac{d-1}{2} + i\sqrt{\lambda - \frac{(d-1)^2}{4}}$ supported in $B_{a-1}^\ext \subset \Omega^\ext$ (identical to \cite[Proposition~3.4]{CKL26} with $\sinh r$ replaced by $\sinh^{d-1} r$).
+For the reverse inclusion, choose $R > \Rout(\Omega)$ and impose an auxiliary Neumann condition on $\partial B_R(p_0)$. By Neumann bracketing, $-\Delta_\alpha^{\Omega^\ext} \ge H_1 \oplus H_2$ on $L^2(\Omega^\ext \cap B_R) \oplus L^2(B_R^\ext)$, where $H_1$ has purely discrete spectrum (compact Sobolev embedding on the bounded Lipschitz domain $\Omega^\ext \cap B_R$).
+For any $u \in C_c^1(\overline{B_R^\ext})$, applying the Picone identity (Lemma~\ref{lem:picone} below) on $B_R^\ext$ with the horospheric eigenfunction $\phi(x) = y^{(d-1)/2}$ (or the radial eigenfunction $\Phi(x) = \varphi_0(d(x, p_0))$ whose outward normal derivative on $\partial B_R^\ext$ is $-\varphi_0'(R) = w_d(R)\varphi_0(R) > 0$) gives
+\[
+\int_{B_R^\ext} |\nabla u|^2 \, d\mu \ge \frac{(d-1)^2}{4}\int_{B_R^\ext} |u|^2 \, d\mu + w_d(R)\int_{\partial B_R} |u|^2 \, d\sigma \ge \frac{(d-1)^2}{4}\int_{B_R^\ext} |u|^2 \, d\mu.
+\]
+Hence $\inf \sigma_\ess(-\Delta_\alpha^{\Omega^\ext}) \ge \inf \sigma(H_2) \ge \frac{(d-1)^2}{4}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:wd}]
+\textbf{(i)} Setting $z = -\sinh^2(r/2)$ transforms \eqref{eq:phi0-ode} into the Gauss hypergeometric equation
+\[
+z(1-z)\frac{d^2\varphi_0}{dz^2} + \left(\frac{d}{2} - d z\right)\frac{d\varphi_0}{dz} - \frac{(d-1)^2}{4}\varphi_0 = 0.
+\]
+The unique solution regular at $z=0$ with $\varphi_0(0)=1$ is $\varphi_0^{(d)}(r) = {}_2F_1(\frac{d-1}{2}, \frac{d-1}{2}; \frac{d}{2}; -\sinh^2\frac{r}{2})$.
+To verify positivity and monotonicity directly from \eqref{eq:phi0-ode}, consider the Riccati equation satisfied by $w_d(r) = -\varphi_0'(r)/\varphi_0(r)$ on its maximal interval $[0, r_{\max})$:
+\begin{equation}\label{eq:riccati}
+w_d'(r) = w_d(r)^2 - (d-1)\coth(r)\,w_d(r) + \frac{(d-1)^2}{4}, \qquad w_d(0) = 0.
+\end{equation}
+From the Frobenius expansion of \eqref{eq:phi0-ode} at $r=0$, $w_d(r) = \frac{(d-1)^2}{4d}\,r + O(r^3) > 0$ for small $r > 0$.
+At the lower boundary $w = 0$, the right-hand side of \eqref{eq:riccati} is $\frac{(d-1)^2}{4} > 0$.
+At the upper boundary $w = \frac{d-1}{2}$, the right-hand side of \eqref{eq:riccati} is
+\[
+\frac{(d-1)^2}{4} - \frac{(d-1)^2}{2}\coth r + \frac{(d-1)^2}{4} = \frac{(d-1)^2}{2}(1 - \coth r) < 0 \qquad \forall r > 0.
+\]
+Therefore $w_d(r)$ is trapped strictly inside $(0, \frac{d-1}{2})$ for all $r > 0$; in particular $r_{\max} = \infty$, so $\varphi_0(r) = \exp(-\int_0^r w_d(s)\,ds) > 0$ and $\varphi_0'(r) = -w_d(r)\varphi_0(r) < 0$ for all $r > 0$.
+
+\textbf{(ii)} We prove $w_d'(r) > 0$ for all $r > 0$. Since $w_d'(0) = \frac{(d-1)^2}{4d} > 0$, suppose for contradiction that $w_d'$ has a first positive zero $r_0 > 0$. Differentiating \eqref{eq:riccati} at $r = r_0$ (where $w_d'(r_0) = 0$) gives
+\[
+w_d''(r_0) = \bigl(2w_d(r_0) - (d-1)\coth r_0\bigr)w_d'(r_0) + \frac{d-1}{\sinh^2 r_0}\,w_d(r_0) = \frac{d-1}{\sinh^2 r_0}\,w_d(r_0) > 0,
+\]
+contradicting that $w_d'$ decreases to $0$ at $r_0$ (which requires $w_d''(r_0) \le 0$). Thus $w_d'(r) > 0$ for all $r > 0$.
+
+Because $w_d'(r) > 0$, \eqref{eq:riccati} yields $w_d(r)^2 - (d-1)\coth(r)\,w_d(r) + \frac{(d-1)^2}{4} > 0$.
+The two roots of $x^2 - (d-1)\coth(r)\,x + \frac{(d-1)^2}{4} = 0$ are
+\[
+x_\pm(r) = \frac{d-1}{2}\left(\coth r \pm \frac{1}{\sinh r}\right),
+\]
+satisfying $x_-(r) = \frac{d-1}{2}\tanh(r/2) < \frac{d-1}{2} < x_+(r)$. Since $w_d(r) < \frac{d-1}{2} < x_+(r)$ for all $r > 0$, we must have $w_d(r) < x_-(r) = \frac{d-1}{2}\tanh(r/2)$ for all $r > 0$, proving \eqref{eq:wd-bounds}.
+
+Since $w_d$ is strictly increasing and bounded above by $\frac{d-1}{2}$, $L := \lim_{r \to \infty} w_d(r) \in (0, \frac{d-1}{2}]$ exists, and \eqref{eq:riccati} gives $\lim_{r \to \infty} w_d'(r) = (L - \frac{d-1}{2})^2$, which forces $L = \frac{d-1}{2}$.
+Setting $\eta(r) := \frac{d-1}{2} - w_d(r) > 0$, \eqref{eq:riccati} becomes $\eta'(r) = -\eta(r)^2 + (d-1)(\coth r - 1)(\frac{d-1}{2} - \eta(r)) = -\eta(r)^2 + O(e^{-2r})$.
+Integrating $(1/\eta)' = 1 - O(e^{-2r}/\eta^2)$ yields $1/\eta(r) = r + O(1)$, hence $w_d(r) = \frac{d-1}{2} - \frac{1}{r} + O(r^{-2})$ as $r \to \infty$.
+The small-$r$ expansion follows by substituting $w_d(r) = a_1 r + a_3 r^3 + O(r^5)$ and $\coth r = \frac{1}{r} + \frac{r}{3} - \frac{r^3}{45} + O(r^5)$ into \eqref{eq:riccati}, giving $a_1 = \frac{(d-1)^2}{4d}$ and $a_3 = -\frac{(d-1)^3(d+3)}{48 d^2(d+2)}$.
+
+\textbf{(iii)} For $d=2$, $\varphi_0^{(2)}(r) = {}_2F_1(\frac{1}{2}, \frac{1}{2}; 1; -\sinh^2\frac{r}{2}) = P_{-1/2}(\cosh r)$. By Pfaff's transformation ${}_2F_1(a, b; c; z) = (1-z)^{-a}{}_2F_1(a, c-b; c; \frac{z}{z-1})$ with $1 - (-\sinh^2\frac{r}{2}) = \cosh^2\frac{r}{2}$,
+\[
+\varphi_0^{(2)}(r) = \sech\!\left(\frac{r}{2}\right) {}_2F_1\!\left(\frac{1}{2}, \frac{1}{2}; 1; \tanh^2\frac{r}{2}\right) = \frac{2}{\pi}\sech\!\left(\frac{r}{2}\right) K(k^2),
+\qquad k = \tanh\frac{r}{2}.
+\]
+Using $\frac{dk}{dr} = \frac{1-k^2}{2}$ and $\frac{dK(k^2)}{dk} = \frac{E(k^2) - (1-k^2)K(k^2)}{k(1-k^2)}$, we compute
+\[
+\frac{d}{dr}\bigl[\sech(r/2) K(k^2)\bigr]
+= \sech(r/2)\left[-\frac{k}{2}K(k^2) + \frac{E(k^2) - (1-k^2)K(k^2)}{2k}\right]
+= \sech(r/2)\,\frac{E(k^2) - K(k^2)}{2k},
+\]
+whence $w_2(r) = \frac{K(k^2) - E(k^2)}{2k K(k^2)}$.
+
+For the dimension-raising operator, let $u$ solve $u'' + (d-1)\coth(r)u' + \frac{(d-1)^2}{4}u = 0$ and set $v(r) := u'(r)/\sinh r$. Direct differentiation using the ODE for $u''$ and $u'''$ verifies identically that
+\[
+v''(r) + (d+1)\coth(r)\,v'(r) + \frac{(d+1)^2}{4}\,v(r) = 0.
+\]
+Since $u'(r) = -\frac{(d-1)^2}{4d} r + O(r^3)$, normalizing $v(0) = 1$ yields $\varphi_0^{(d+2)}(r) = -\frac{4d}{(d-1)^2\sinh r}\,(\varphi_0^{(d)})'(r)$.
+For $d=3$, $\varphi_0^{(3)}(r) = \frac{r}{\sinh r}$ directly satisfies \eqref{eq:phi0-ode}, giving $w_3(r) = \coth r - \frac{1}{r}$; one application of the raising operator gives $\varphi_0^{(5)}(r) = \frac{3(r\cosh r - \sinh r)}{\sinh^3 r}$ and $w_5(r) = 3\coth r - \frac{r\sinh r}{r\cosh r - \sinh r}$.
+\end{proof}
+
+\section{Picone Identity, Transience Trace Inequality, and Proof of Theorems~\ref{thm:upper} and \ref{thm:interior}}
+
+\begin{lemma}[Picone identity]\label{lem:picone}
+Let $U \subset \HH^d$ be an open Lipschitz set (bounded or unbounded) with outward unit normal $\nu_U$, let $p_0 \in \HH^d$, and set $\Phi(x) := \varphi_0^{(d)}(d_{\HH^d}(x, p_0))$. Then for every $u \in C_c^\infty(\HH^d)$ and every $\alpha \in \RR$, setting $v := u/\Phi$,
+\begin{equation}\label{eq:picone}
+\int_U |\nabla u|^2 \, d\mu + \alpha \int_{\partial U} |u|^2 \, d\sigma - \frac{(d-1)^2}{4}\int_U |u|^2 \, d\mu
+= \int_U \Phi^2 |\nabla v|^2 \, d\mu + \int_{\partial U} \left(\alpha + \frac{\langle \nabla\Phi, \nu_U \rangle}{\Phi}\right) |u|^2 \, d\sigma.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $\Phi \in C^\infty(\HH^d)$ is strictly positive and satisfies $\Delta_{\HH^d}\Phi = -\frac{(d-1)^2}{4}\Phi$, the pointwise identity
+\[
+\Phi^2 \left|\nabla\!\left(\frac{u}{\Phi}\right)\right|^2 + \mathrm{div}\!\left(\frac{|u|^2}{\Phi}\nabla\Phi\right)
+= |\nabla u|^2 + \frac{|u|^2}{\Phi}\Delta_{\HH^d}\Phi
+= |\nabla u|^2 - \frac{(d-1)^2}{4}|u|^2
+\]
+holds everywhere on $\HH^d$ (verified by expanding both sides for real and imaginary parts of $u$). Integrating over $U$ and applying the divergence theorem on the bounded Lipschitz set $U \cap \supp u$ yields \eqref{eq:picone}.
+\end{proof}
+
+\begin{lemma}[Transience of the critical weight $\Phi^2\sinh^{d-1}r$]\label{lem:transience}
+For every $d \ge 2$ and every $R_0 > 0$,
+\[
+I_d(R_0) := \int_{R_0}^\infty \frac{dr}{\varphi_0^{(d)}(r)^2 \sinh^{d-1} r} < \infty.
+\]
+\end{lemma}
+
+\begin{proof}
+Set $y(r) := \varphi_0^{(d)}(r)\sinh^{(d-1)/2}(r)$. Substituting $\varphi_0 = y \sinh^{-(d-1)/2}$ into \eqref{eq:phi0-ode} removes the first-derivative term and yields
+\begin{equation}\label{eq:y-ode}
+y''(r) = \frac{(d-1)(d-3)}{4\sinh^2 r}\,y(r), \qquad r > 0.
+\end{equation}
+We treat three cases:
+\begin{itemize}
+\item $d = 3$: $y(r) = r$, so $I_3(R_0) = \int_{R_0}^\infty r^{-2}\,dr = \frac{1}{R_0} < \infty$.
+\item $d \ge 4$: $(d-1)(d-3) > 0$ and $y(r) > 0$, so $y''(r) > 0$ on $(0, \infty)$ with $\lim_{r \to 0^+} y(r) = 0$. By strict convexity, $y(r) \ge \frac{y(R_0)}{R_0}\,r$ for all $r \ge R_0$, whence
+\[
+I_d(R_0) \le \frac{R_0^2}{y(R_0)^2}\int_{R_0}^\infty \frac{dr}{r^2} = \frac{R_0}{\varphi_0^{(d)}(R_0)^2 \sinh^{d-1} R_0} < \infty.
+\]
+\item $d = 2$: From Theorem~\ref{thm:wd}(iii), with $k = \tanh(r/2)$ and $t = \cos\theta \in [0, 1]$,
+\[
+\begin{aligned}
+K(k^2) &= \int_0^{\pi/2} \frac{d\theta}{\sqrt{\sech^2(r/2) + k^2\cos^2\theta}}
+\ge \int_0^1 \frac{dt}{\sqrt{1-t^2}\sqrt{\sech^2(r/2) + t^2}} \\
+&\ge \int_0^1 \frac{dt}{\sqrt{\sech^2(r/2) + t^2}}
+= \arsinh\!\left(\cosh\frac{r}{2}\right) > \frac{r}{2}.
+\end{aligned}
+\]
+Hence $\varphi_0^{(2)}(r) > \frac{r}{\pi\cosh(r/2)}$, so $\varphi_0^{(2)}(r)^2 \sinh r > \frac{2r^2}{\pi^2}\tanh(r/2) \ge \frac{2\tanh(R_0/2)}{\pi^2}\,r^2$ for all $r \ge R_0$, giving
+\[
+I_2(R_0) \le \frac{\pi^2}{2 R_0 \tanh(R_0/2)} < \infty. \qedhere
+\]
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:upper}]
+Let $p_0 \in \HH^d$ be the circumcenter and $R_0 := \Rout(\Omega) > 0$ the circumradius of $\Omega$, so that $\partial\Omega \subset \overline{B_{R_0}(p_0)}$.
+Set $\Phi(x) := \varphi_0^{(d)}(d_{\HH^d}(x, p_0))$.
+Since $\Omega$ is a bounded Lipschitz domain, $C_c^\infty(\HH^d)|_{\Omega^\ext}$ is dense in $W^{1,2}(\Omega^\ext)$ (by standard radial cutoff and local Lipschitz extension across $\partial\Omega$).
+Let $u \in C_c^\infty(\HH^d)$ and $v := u/\Phi$.
+
+First, at $\sigma$-a.e.\ point $x \in \partial\Omega$, since $d(x, p_0) \le R_0$ and $w_d$ is strictly increasing (Theorem~\ref{thm:wd}(ii)),
+\begin{equation}\label{eq:normal-bound}
+\left|\frac{\langle \nabla\Phi(x), \nu_\ext(x) \rangle}{\Phi(x)}\right|
+\le \frac{|\nabla\Phi(x)|}{\Phi(x)} = w_d(d(x, p_0)) \le w_d(R_0).
+\end{equation}
+Second, we prove the weighted transience trace inequality
+\begin{equation}\label{eq:trace-ineq}
+\int_{\partial\Omega} |u|^2 \, d\sigma \le C(\Omega)\int_{\Omega^\ext} \Phi^2 |\nabla v|^2 \, d\mu
+\end{equation}
+for a finite constant $C(\Omega) > 0$ independent of $u$.
+Set $R_1 := R_0 + 1$, so $\overline{\Omega} \subset B_{R_1}(p_0)$.
+For any $\omega \in \SSph^{d-1}$, writing $v(R_1, \omega) = -\int_{R_1}^\infty \partial_r v(r, \omega)\,dr$ and applying Cauchy--Schwarz with Lemma~\ref{lem:transience},
+\[
+|v(R_1, \omega)|^2 \le I_d(R_1)\int_{R_1}^\infty |\partial_r v(r, \omega)|^2 \varphi_0(r)^2 \sinh^{d-1}(r)\,dr.
+\]
+Multiplying by $\sinh^{d-1}(R_1)$ and integrating over $\omega \in \SSph^{d-1}$ gives
+\begin{equation}\label{eq:outer-trace}
+\int_{\partial B_{R_1}} |v|^2 \, d\sigma \le I_d(R_1)\sinh^{d-1}(R_1)\int_{B_{R_1}^\ext} \Phi^2 |\nabla v|^2 \, d\mu.
+\end{equation}
+Now consider the bounded Lipschitz open set $U_0 := B_{R_1}(p_0) \setminus \overline{\Omega} \subset \Omega^\ext$. Since $\Omega^\ext$ is connected, every connected component of $U_0$ has $\partial B_{R_1}(p_0)$ in its boundary (indeed, $U_0$ itself is connected because $\partial B_{R_1}(p_0)$ is connected).
+By the standard trace and Poincar\'e--Friedrichs inequality on the bounded connected Lipschitz domain $U_0$ (controlling $\|v\|_{W^{1,2}(U_0)}^2$ by $\|\nabla v\|_{L^2(U_0)}^2 + \|v\|_{L^2(\partial B_{R_1})}^2$), there exists $C_1(\Omega) > 0$ such that
+\[
+\int_{\partial\Omega} |v|^2 \, d\sigma \le C_1(\Omega)\left(\int_{U_0} |\nabla v|^2 \, d\mu + \int_{\partial B_{R_1}} |v|^2 \, d\sigma\right).
+\]
+On $U_0$, $\varphi_0(R_1) \le \Phi(x) \le 1$. Combining the last display with \eqref{eq:outer-trace} and $|u|^2 = \Phi^2 |v|^2 \le |v|^2$ on $\partial\Omega$ gives \eqref{eq:trace-ineq} with $C(\Omega) := C_1(\Omega)\max\{\varphi_0(R_1)^{-2}, I_d(R_1)\sinh^{d-1}(R_1)\} < \infty$.
+
+Finally, set $\delta(\Omega) := C(\Omega)^{-1} > 0$. Substituting \eqref{eq:normal-bound} and \eqref{eq:trace-ineq} into Lemma~\ref{lem:picone} with $U = \Omega^\ext$, we obtain for every $\alpha \ge w_d(R_0) - \delta(\Omega)$:
+\[
+Q_\alpha^{\Omega^\ext}[u] - \frac{(d-1)^2}{4}\|u\|_{L^2(\Omega^\ext)}^2
+\ge \int_{\partial\Omega} \bigl(\alpha - w_d(R_0) + \delta(\Omega)\bigr)|u|^2 \, d\sigma \ge 0.
+\]
+By density of $C_c^\infty(\HH^d)|_{\Omega^\ext}$ in $W^{1,2}(\Omega^\ext)$, $\lambda_1^\alpha(\Omega^\ext) = \frac{(d-1)^2}{4}$ for all $\alpha \ge w_d(R_0) - \delta(\Omega)$. Hence
+\[
+\alpha_\star(\Omega^\ext) \le w_d(R_0) - \delta(\Omega) < w_d(\Rout(\Omega)) < \frac{d-1}{2}\tanh\!\left(\frac{\Rout(\Omega)}{2}\right) < \frac{d-1}{2}. \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:interior}]
+Let $p_0$ and $R_0 = \Rout(D)$ be the circumcenter and circumradius of $D$, and set $\Phi(x) = \varphi_0^{(d)}(d(x, p_0))$.
+For any $u \in W^{1,2}(D)$, approximating by $C^\infty(\HH^d)|_D$ and applying Lemma~\ref{lem:picone} on $U = D$ together with $\frac{\langle \nabla\Phi, \nu_D \rangle}{\Phi} \ge -w_d(R_0)$ on $\partial D$ yields
+\[
+Q_\alpha^D[u] - \frac{(d-1)^2}{4}\|u\|_{L^2(D)}^2
+= \int_D \Phi^2 \left|\nabla\!\left(\frac{u}{\Phi}\right)\right|^2 d\mu + \int_{\partial D} \left(\alpha + \frac{\langle \nabla\Phi, \nu_D \rangle}{\Phi}\right)|u|^2 \, d\sigma \ge 0
+\]
+for all $\alpha \ge w_d(R_0)$, proving $\lambda_1^\alpha(D) \ge \frac{(d-1)^2}{4}$.
+
+If $\lambda_1^{w_d(R_0)}(D) = \frac{(d-1)^2}{4}$, let $u \in W^{1,2}(D) \setminus \{0\}$ be the positive first Robin eigenfunction of $D$. Both non-negative terms on the right-hand side must vanish: first, $\nabla(u/\Phi) = 0$ a.e.\ on the connected domain $D$, so $u = c\Phi$ for some constant $c \ne 0$; second, since $|u| = |c|\Phi > 0$ everywhere on $\partial D$, we must have $w_d(R_0) + \frac{\langle \nabla\Phi, \nu_D \rangle}{\Phi} = 0$ for $\sigma$-a.e.\ $x \in \partial D$.
+Since $|\nabla\Phi(x)|/\Phi(x) = w_d(d(x, p_0)) \le w_d(R_0)$ with strict monotonicity of $w_d$, this forces $d(x, p_0) = R_0$ for $\sigma$-a.e.\ $x \in \partial D$. Because $\partial D$ is closed and $D \subset \overline{B_{R_0}(p_0)}$ is a bounded connected Lipschitz domain, $\partial D \subset \partial B_{R_0}(p_0)$, which implies $D = B_{R_0}(p_0)$. Conversely, $u = \Phi|_{B_{R_0}(p_0)}$ satisfies $-\Delta u = \frac{(d-1)^2}{4}u$ and $\partial_r u + w_d(R_0)u = 0$ on $\partial B_{R_0}(p_0)$, giving equality.
+\end{proof}
+
+\section{C-Shaped Hyperbolic Resonators and Proof of Theorem~\ref{thm:sharpness}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharpness}]
+\textbf{(i)} Fix $R_0 > 0$ and $\alpha < w_d(R_0)$. By continuity and strict monotonicity of $w_d$ (Theorem~\ref{thm:wd}(ii)), choose $r \in (0, R_0)$ such that
+\[
+\alpha < w_d(r) < w_d(R_0).
+\]
+Fix an origin $0 \in \HH^d$ and a unit direction $e_1 \in \SSph^{d-1}$, and write geodesic polar coordinates $(s, \omega) \in [0, \infty) \times \SSph^{d-1}$.
+For small $\varepsilon \in (0, \pi/4)$, let $\delta := \sqrt{\varepsilon} < \frac{1}{2}(R_0 - r)$ and $\rho := \varepsilon^2 \ll \delta$.
+Start from the closed geodesic spherical shell $A_{r, R_0} := \overline{B_{R_0}(0)} \setminus B_r(0)$, and remove the open geodesic channel
+\[
+\mathcal{C}_\varepsilon := \left\{(s, \omega) \in (r, R_0) \times \SSph^{d-1} : d_{\SSph^{d-1}}(\omega, e_1) < \varepsilon\right\}.
+\]
+Smooth the corners along the inner rim $\{s = r, d_{\SSph^{d-1}}(\omega, e_1) = \varepsilon\}$ and outer rim $\{s = R_0, d_{\SSph^{d-1}}(\omega, e_1) = \varepsilon\}$ by removing an additional smooth fillet of radius $\rho = \varepsilon^2$ contained inside $A_{r, R_0} \cap \{d_{\SSph^{d-1}}(\omega, e_1) < \varepsilon + \rho\}$.
+Denote the resulting open channel by $\widetilde{\mathcal{C}}_\varepsilon \supset \mathcal{C}_\varepsilon$ and the resulting domain by $\Omega_\varepsilon := \mathrm{int}(A_{r, R_0} \setminus \widetilde{\mathcal{C}}_\varepsilon)$.
+Then for all sufficiently small $\varepsilon > 0$:
+\begin{enumerate}
+\item $\Omega_\varepsilon$ is a bounded $C^\infty$-smooth simply-connected domain (diffeomorphic to a thickened $(d-1)$-dimensional spherical cap, hence to a $d$-ball) with $\Rout(\Omega_\varepsilon) = R_0$ and connected exterior $\Omega_\varepsilon^\ext = B_r(0) \cup \widetilde{\mathcal{C}}_\varepsilon \cup B_{R_0}(0)^\ext$;
+\item the inner ball $B_r(0) \subset \Omega_\varepsilon^\ext$ is untouched, and the inner boundary cap $S_{\mathrm{in},\varepsilon} := \partial\Omega_\varepsilon \cap \partial B_r(0)$ satisfies $\Haus^{d-1}(\partial B_r(0) \setminus S_{\mathrm{in},\varepsilon}) = O(\varepsilon^{d-1})$;
+\item the transition zone $T_\varepsilon := \widetilde{\mathcal{C}}_\varepsilon \cap \{r < s < r + \delta\}$ has volume $\mu(T_\varepsilon) \le C_1 \delta \varepsilon^{d-1}$, and the lateral boundary $S_{\mathrm{neck},\varepsilon} := \partial\Omega_\varepsilon \cap \{r < s < r + \delta\}$ has area $\Haus^{d-1}(S_{\mathrm{neck},\varepsilon}) \le C_2 (\delta \varepsilon^{d-2} + \rho \varepsilon^{d-2}) \le 2C_2 \delta \varepsilon^{d-2}$ (with $C_1, C_2 > 0$ depending only on $d, r, R_0$).
+\end{enumerate}
+
+Define the compactly supported Lipschitz trial function $u_\varepsilon \in W^{1,2}(\Omega_\varepsilon^\ext)$ by
+\[
+u_\varepsilon(s, \omega) := \begin{cases}
+\varphi_0(s), & s \le r, \\
+\varphi_0(r)\left(1 - \dfrac{s - r}{\delta}\right), & (s, \omega) \in T_\varepsilon, \\
+0, & \text{otherwise in } \Omega_\varepsilon^\ext.
+\end{cases}
+\]
+We evaluate $Q_\alpha^{\Omega_\varepsilon^\ext}[u_\varepsilon] - \frac{(d-1)^2}{4}\|u_\varepsilon\|_{L^2(\Omega_\varepsilon^\ext)}^2$ in two pieces:
+
+\emph{Contribution of $B_r(0)$ and $S_{\mathrm{in},\varepsilon}$.}
+By Lemma~\ref{lem:picone} on $B_r(0)$ with $u = \varphi_0$ (so $v \equiv 1$ and $\nabla v \equiv 0$) and $\langle \nabla\Phi, \nu_{B_r} \rangle/\Phi = -w_d(r)$,
+\[
+\int_{B_r(0)} |\nabla\varphi_0|^2 \, d\mu - \frac{(d-1)^2}{4}\int_{B_r(0)} \varphi_0^2 \, d\mu = -w_d(r)\,\varphi_0(r)^2\,\Haus^{d-1}(\partial B_r(0)).
+\]
+Adding the boundary integral over $S_{\mathrm{in},\varepsilon} \subset \partial B_r(0)$ gives
+\[
+-w_d(r)\,\varphi_0(r)^2\,\Haus^{d-1}(\partial B_r(0)) + \alpha\,\varphi_0(r)^2\,\Haus^{d-1}(S_{\mathrm{in},\varepsilon})
+= (\alpha - w_d(r))\,\varphi_0(r)^2\,\Haus^{d-1}(\partial B_r(0)) + O(\varepsilon^{d-1}).
+\]
+
+\emph{Contribution of $T_\varepsilon$ and $S_{\mathrm{neck},\varepsilon}$.}
+On $T_\varepsilon$, $|\nabla u_\varepsilon| = \varphi_0(r)/\delta$ and $0 \le u_\varepsilon \le \varphi_0(r)$, so
+\[
+\int_{T_\varepsilon} |\nabla u_\varepsilon|^2 \, d\mu \le \frac{\varphi_0(r)^2}{\delta^2}\,\mu(T_\varepsilon) \le C_1 \varphi_0(r)^2\,\frac{\varepsilon^{d-1}}{\delta} = C_1 \varphi_0(r)^2\,\varepsilon^{d - 3/2},
+\]
+and
+\[
+\alpha \int_{S_{\mathrm{neck},\varepsilon}} |u_\varepsilon|^2 \, d\sigma \le |\alpha|\,\varphi_0(r)^2\,\Haus^{d-1}(S_{\mathrm{neck},\varepsilon}) \le 2C_2 |\alpha|\,\varphi_0(r)^2\,\varepsilon^{d - 3/2}.
+\]
+Dropping the non-positive term $-\frac{(d-1)^2}{4}\int_{T_\varepsilon} |u_\varepsilon|^2 \, d\mu \le 0$ and combining both pieces yields
+\[
+Q_\alpha^{\Omega_\varepsilon^\ext}[u_\varepsilon] - \frac{(d-1)^2}{4}\|u_\varepsilon\|_{L^2(\Omega_\varepsilon^\ext)}^2
+\le (\alpha - w_d(r))\,\varphi_0(r)^2\,\Haus^{d-1}(\partial B_r(0)) + C_3 \varepsilon^{d - 3/2}.
+\]
+Since $\alpha - w_d(r) < 0$ and $d - \frac{3}{2} \ge \frac{1}{2} > 0$ for every $d \ge 2$, the right-hand side is strictly negative for all sufficiently small $\varepsilon > 0$.
+By the variational characterization of $\lambda_1^\alpha(\Omega_\varepsilon^\ext)$ and Proposition~\ref{prop:ess}, $\lambda_1^\alpha(\Omega_\varepsilon^\ext) < \frac{(d-1)^2}{4}$, whence $\alpha_\star(\Omega_\varepsilon^\ext) > \alpha$.
+
+\textbf{(ii)} The exact suprema \eqref{eq:exact-sup} follow immediately from Theorem~\ref{thm:upper}, part~(i), and $\lim_{R_0 \to \infty} w_d(R_0) = \frac{d-1}{2}$ (Theorem~\ref{thm:wd}(ii)). Non-attainability follows from the strict inequality $\alpha_\star(\Omega^\ext) < w_d(\Rout(\Omega)) < \frac{d-1}{2}$ in Theorem~\ref{thm:upper}.
+
+\textbf{(iii)} Fix $\alpha < \frac{d-1}{2}$ and $N \ge 1$. Choose $r > 0$ with $\alpha < w_d(r)$ and $R_0 = r + 1$. Place $N$ pairwise disjoint closed balls $\overline{B_{R_0}(p_1)}, \dots, \overline{B_{R_0}(p_N)} \subset \HH^d$ at mutual distance at least $1$, construct $N$ congruent C-shaped shells $\Omega_\varepsilon^{(1)}, \dots, \Omega_\varepsilon^{(N)}$ centered at $p_1, \dots, p_N$ with channel openings facing away from the connecting geodesics, and join $\Omega_\varepsilon^{(j)}$ to $\Omega_\varepsilon^{(j+1)}$ ($j=1,\dots,N-1$) by $N-1$ thin smooth solid bridges disjoint from $\bigcup_{j=1}^N (B_r(p_j) \cup T_\varepsilon^{(j)})$.
+The union $\Omega$ is a single bounded $C^\infty$-smooth simply-connected domain with connected exterior $\Omega^\ext$.
+The $N$ shifted trial functions $u_\varepsilon^{(1)}, \dots, u_\varepsilon^{(N)} \in W^{1,2}(\Omega^\ext)$ have pairwise disjoint supports and each satisfies $Q_\alpha^{\Omega^\ext}[u_\varepsilon^{(j)}] < \frac{(d-1)^2}{4}\|u_\varepsilon^{(j)}\|_{L^2(\Omega^\ext)}^2$ for $\varepsilon > 0$ sufficiently small.
+Hence they span an $N$-dimensional subspace on which $Q_\alpha^{\Omega^\ext}[u] < \frac{(d-1)^2}{4}\|u\|_{L^2}^2$, so by the min-max principle $-\Delta_\alpha^{\Omega^\ext}$ has at least $N$ discrete eigenvalues below $\frac{(d-1)^2}{4}$.
+\end{proof}
+
+\section{Quantitative Values and Independent Verification}
+
+All closed-form identities, dimension-raising recurrences, Riccati expansions, and C-resonator Rayleigh quotient upper bounds were independently verified to $50$-digit precision using \texttt{SymPy} and \texttt{mpmath} (script \texttt{verify\_hyperbolic\_robin.py}, ODE and elliptic-integral residuals $< 10^{-49}$). Table~\ref{tab:wd} records representative values of the sharp circumradius threshold $w_d(R)$ alongside the elementary upper bound $\frac{d-1}{2}\tanh(R/2)$.
+
+\begin{table}[ht]
+\centering
+\caption{Exact values of the sharp circumradius threshold $w_d(R)$ vs.\ the elementary bound $\frac{d-1}{2}\tanh(R/2)$ for $d = 2, 3, 4, 5$.}
+\label{tab:wd}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$R$ & $w_2(R)$ & $\frac{1}{2}\tanh(R/2)$ & $w_3(R)$ & $\tanh(R/2)$ & $w_4(R)$ & $w_5(R)$ \\
+\midrule
+$0.5$ & $0.06170310$ & $0.122459$ & $0.16395341$ & $0.244919$ & $0.27624637$ & $0.39256668$ \\
+$1.0$ & $0.11899587$ & $0.231059$ & $0.31303529$ & $0.462117$ & $0.52515735$ & $0.74457781$ \\
+$2.0$ & $0.21084717$ & $0.380797$ & $0.53731472$ & $0.761594$ & $0.88893653$ & $1.25083751$ \\
+$5.0$ & $0.34343354$ & $0.493307$ & $0.80009080$ & $0.986614$ & $1.27223873$ & $1.75041428$ \\
+$10.0$ & $0.41217512$ & $0.499955$ & $0.90000000$ & $0.999909$ & $1.39346169$ & $1.88888891$ \\
+$20.0$ & $0.45324108$ & $0.500000$ & $0.95000000$ & $1.000000$ & $1.44841717$ & $1.94736842$ \\
+\midrule
+$\infty$ & $0.50000000$ & $0.500000$ & $1.00000000$ & $1.000000$ & $1.50000000$ & $2.00000000$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As a concrete numerical illustration in $\HH^2$, for $R_0 = 5.0$, $r = 4.8$ (where $w_2(4.8) \approx 0.338380$), and strictly positive coupling $\alpha = 0.30 > 0$, the trial function $u_\varepsilon$ of Theorem~\ref{thm:sharpness} with $\varepsilon = 10^{-4}$ ($\delta = 10^{-2}$) certifies $\lambda_1^{0.30}(\Omega_\varepsilon^\ext) \le 0.23240656 < \frac{1}{4}$.
+
+\begin{thebibliography}{9}
+\bibitem{CKL26}
+A.~Celentano, D.~Krej\v{c}i\v{r}\'{\i}k, and V.~Lotoreichik,
+\emph{Optimisation of the lowest Robin eigenvalue in exterior domains of the hyperbolic plane},
+arXiv:2601.10280 [math.AP] (2026).
+
+\bibitem{KL18}
+D.~Krej\v{c}i\v{r}\'{\i}k and V.~Lotoreichik,
+\emph{Optimisation of the lowest Robin eigenvalue in the exterior of a compact set},
+J.\ Convex Anal.\ \textbf{25} (2018), 319--337.
+
+\bibitem{KL20}
+D.~Krej\v{c}i\v{r}\'{\i}k and V.~Lotoreichik,
+\emph{Optimisation of the lowest Robin eigenvalue in the exterior of a compact set, II: non-convex domains and higher dimensions},
+Potential Anal.\ \textbf{52} (2020), 601--614.
+\end{thebibliography}
+
+\end{document}

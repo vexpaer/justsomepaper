@@ -1,0 +1,29 @@
+name: Round 86 Montaldi-Tokieda scoped Lean
+on:
+  push:
+    paths:
+      - 'papers/montaldi-tokieda-complete-classification/**'
+      - '.github/workflows/montaldi-tokieda-complete-classification-lean.yml'
+  pull_request:
+    paths:
+      - 'papers/montaldi-tokieda-complete-classification/**'
+      - '.github/workflows/montaldi-tokieda-complete-classification-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean via elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and test supplied certificates
+        working-directory: papers/montaldi-tokieda-complete-classification
+        run: |
+          tar -xzf round86_mt_complete_lean.tar.gz
+          lean --version
+          lake build
+          python3 verify_mt_complete.py

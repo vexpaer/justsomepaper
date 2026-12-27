@@ -159,6 +159,124 @@
 
   window.JUSTSOMEPAPER_REFRESH_REVEAL = bindReveals;
 
+  // ~1s Fullscreen Classical Oil Painting Opening Curtain -> Pure Specimen Homepage
+  (function initIntroCurtain() {
+    var curtain = document.getElementById("intro-curtain");
+    var imgEl = document.getElementById("intro-img");
+    var capEl = document.getElementById("intro-caption");
+    if (!curtain) return;
+
+    if (document.documentElement.classList.contains("skip-intro") || motionQuery.matches || !hasGSAP) {
+      curtain.style.display = "none";
+      return;
+    }
+
+    var PLATES = [
+      {
+        label: "The Astronomer — Johannes Vermeer, 1668",
+        pos: "50% 34%",
+        src: "./plates/astronomer.jpg"
+      },
+      {
+        label: "The Geographer — Johannes Vermeer, 1668–1669",
+        pos: "50% 32%",
+        src: "./plates/geographer.jpg"
+      },
+      {
+        label: "The School of Athens — Raphael, 1509–1511",
+        pos: "50% 54%",
+        src: "./plates/school-of-athens.jpg"
+      },
+      {
+        label: "A Philosopher Lecturing on the Orrery — Joseph Wright of Derby, c. 1766",
+        pos: "50% 42%",
+        src: "./plates/orrery.jpg"
+      },
+      {
+        label: "Philosopher in Meditation — Rembrandt, 1632",
+        pos: "48% 48%",
+        src: "./plates/philosopher.jpg"
+      },
+      {
+        label: "Wanderer above the Sea of Fog — Caspar David Friedrich, c. 1818",
+        pos: "50% 28%",
+        src: "./plates/wanderer.jpg"
+      }
+    ];
+
+    var pick = PLATES[Math.floor(Math.random() * PLATES.length)];
+    if (capEl) capEl.textContent = pick.label;
+
+    var gsap = window.gsap;
+    var wordEl = curtain.querySelector(".intro-word");
+    var ruleEl = curtain.querySelector(".intro-rule");
+    var done = false;
+    var started = false;
+    var tl = null;
+
+    function finish() {
+      if (done) return;
+      done = true;
+      curtain.style.display = "none";
+      if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+    }
+
+    gsap.set(imgEl, { opacity: 0, scale: 1.07 });
+    gsap.set(wordEl, { autoAlpha: 0, y: 18 });
+    gsap.set(ruleEl, { scaleX: 0 });
+    gsap.set(capEl, { autoAlpha: 0, y: 10 });
+
+    function startReveal() {
+      if (started || done) return;
+      started = true;
+      tl = gsap.timeline({ onComplete: finish });
+      tl.to(imgEl, { opacity: 0.8, scale: 1, duration: 1.4, ease: "power2.out" }, 0)
+        .to(wordEl, { autoAlpha: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.1)
+        .to(ruleEl, { scaleX: 1, duration: 0.45, ease: "power3.out" }, 0.24)
+        .to(capEl, { autoAlpha: 1, y: 0, duration: 0.42, ease: "power3.out" }, 0.34)
+        .to(curtain, { yPercent: -100, duration: 0.65, ease: "power4.inOut" }, 1.5);
+    }
+
+    var imgReady = new Promise(function (resolve) {
+      if (!imgEl) { resolve(); return; }
+      var settled = false;
+      function ok() {
+        if (settled) return;
+        settled = true;
+        if (typeof imgEl.decode === "function") {
+          imgEl.decode().then(resolve, resolve);
+        } else {
+          resolve();
+        }
+      }
+      imgEl.addEventListener("load", ok, { once: true });
+      imgEl.addEventListener("error", ok, { once: true });
+      imgEl.style.objectPosition = pick.pos;
+      imgEl.src = pick.src;
+      if (imgEl.complete && imgEl.naturalWidth > 0) ok();
+    });
+
+    var fontsReady = (document.fonts && document.fonts.ready)
+      ? Promise.race([
+          document.fonts.ready,
+          new Promise(function (r) { window.setTimeout(r, 1000); })
+        ])
+      : Promise.resolve();
+
+    var safetyTimer = window.setTimeout(startReveal, 2500);
+    Promise.all([imgReady, fontsReady]).then(function () {
+      window.clearTimeout(safetyTimer);
+      startReveal();
+    });
+
+    curtain.addEventListener("click", function () {
+      window.clearTimeout(safetyTimer);
+      started = true;
+      if (tl) tl.kill();
+      gsap.to(curtain, { yPercent: -100, duration: 0.4, ease: "power3.inOut", onComplete: finish });
+    });
+  })();
+
   // Day / Night theme toggle synced via localStorage
   (function initThemeToggle() {
     var btn = document.getElementById("theme-toggle");

@@ -1,0 +1,8 @@
+# Scope and priority
+
+Provisional mathematical priority after a bounded search on 2026-12-10; no new Lean result or external verification.
+
+- [Terhal–Vollbrecht](https://arxiv.org/abs/quant-ph/0005062) and [Vollbrecht–Werner](https://arxiv.org/abs/quant-ph/0010095) establish one-copy formation. They determine the upper coefficients; the joint fixed-copy lower bounds here require analyzing the entire set of saturating laboratory product vectors and Jensen for the multicopy convex roof.
+- [Verstraete–Dehaene–De Moor](https://doi.org/10.1103/PhysRevA.64.010101) treat local filtering of an already two-qubit state, including the determinant scaling and normal form. The new theorem optimizes both the initial high-dimensional subspace choices and all weighted branch outcomes, under global instrument completeness. Matched projection as an available operation is not claimed new.
+- [Fang](https://arxiv.org/abs/2610.00187), [Fang–Fawzi–Fawzi](https://arxiv.org/abs/2502.15659), and the [isotropic](https://qiqc-op.com/problem/op_27b7826ed57e893a/) and [Werner](https://qiqc-op.com/problem/op_0c23167deb384894/) records give qubit formulas, bounds in higher dimensions, and the unresolved exact costs. The new isotropic bound has a logarithmic enhancement at the separability boundary. It supplies the exact order, not the exact coefficient in higher dimension.
+- Searched for optimal one-copy local filtering/qubit outputs/expected concurrence or formation from isotropic or Werner states, and separable-threshold leading behavior of their regularized cost and fixed-copy formation. No overlapping full optimization or threshold theorem found in checked sources. The search is not exhaustive.

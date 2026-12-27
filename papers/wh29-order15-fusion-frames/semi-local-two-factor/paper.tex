@@ -1,0 +1,141 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,hyperref}
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rk}{\operatorname{rank}}
+\title{Semi-Local Two-Factor Purity Obstructions for Cyclic Weyl--Heisenberg SIC Stabilizers}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 24, 2026}
+\hypersetup{pdfauthor={Ximing Wang},hidelinks}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend the rank-one odd-order stabilizer restrictions of the preceding odd-order supplement using semi-local two-factor symmetries. A majorization bound for the multiplicities of odd prime-order Clifford operators combines with exact prime-to-characteristic multiplicity pinning to give explicit two-factor convolution upper bounds. A marginal-purity obstruction then establishes an injective projection away from two prime-power factors, implying an odd-prime subgroup rank bound of $\omega(d)-2$ under the stated hypotheses. In particular the unitary projective stabilizer's odd-order subgroups are cyclic for every $d=2p^e r^f$ with distinct primes $p,r\ge5$ and arbitrary positive exponents, and for $d=2^a3^e p^b$ with prime $p\ge5$ whenever $(2^{a+1}-1)p^b\ge 3^e 2^a(2^a+1)$. Combining these tests with the earlier pure-local exclusions certifies 200 of 275 dimensions $d\le1000$ with exactly three distinct prime factors; all 75 unresolved by these tests concern the prime three. For four distinct prime factors and $d\le2000$, 80 of 81 dimensions pass the rank-two test at the prime three. These are sufficient restrictions, not an existence theorem or a classification of all stabilizers. No Lean proof is claimed.
+\end{abstract}
+\section{Setup and earlier facts}
+A unit vector $\psi\in\mathbb C^d$ generates a cyclic Weyl--Heisenberg (WH) SIC if its nonidentity WH overlaps have squared modulus $1/(d+1)$. Let $G_\psi$ be the image of its projective unitary Clifford line stabilizer in the action on WH labels $(\mathbb Z/d)^2$. This action is faithful on the projective stabilizer: the kernel consists of projective displacements, and no nonidentity displacement fixes the line since all nontrivial overlap moduli are less than one. We therefore work with a subgroup of $\SL(2,\mathbb Z/d)$, rather than introducing the auxiliary even-dimensional $2d$ modulus. CRT identifies this group with the product of the label-action groups on the distinct prime-power factors $a_i=p_i^{e_i}$, $1\le i\le s=\omega(d)$; the WH representation itself factors up to coordinate rescaling and phases \cite{appleby,zte,previous,scalar}.
+
+For any coprime split $d=AB$, write $\rho_A=\Tr_B|\psi\rangle\langle\psi|$. The exact identity
+\[
+ \Tr(\rho_A^2)=\frac{A+B}{d+1}
+\]
+follows from WH orthogonality \cite{zte}. If $V_A\otimes I_B$ stabilizes the line, $\rho_A$ is supported on a single eigenspace of $V_A$. Consequently such a lift cannot exist whenever
+\begin{equation}\label{eq:purity}
+\frac{d+1}{A+B}>m_{\max}(V_A).
+\end{equation}
+
+We use the following results from the preceding odd-order supplement \cite{previous}, stated here with their precise scope. Every odd-order subgroup of $G_\psi$ is abelian. A pure-local element has label action supported only on one prime-power factor $A=p^e$. For an odd prime $q$, a pure-local order-$q$ element with $q\ne p$ is excluded if $A\le d/A$. If $q=p\ge5$ it is excluded for all exponents in composite dimensions; if $p=q=3$ and $e=1$, it is also excluded in composite dimensions. The principal congruence layer contains no pure-local symmetry of order $p$ for any odd prime $p$ and $e\ge2$. In particular for $p=q=3$, $e\ge2$, a remaining pure-local order-three element would reduce nontrivially modulo three, have trace $-1$ modulo $3^e$ and fixed-label kernel of size three, yielding the multiplicity upper bound $3^{e-1}+1$. These earlier assertions are not new here.
+
+For an arbitrary label action supported on a coprime subsystem, a unitary lift factors as $V_A\otimes D_b$ up to scalar phase. Indeed choose local Clifford lifts, then apply the label-kernel characterization. Fixed WH operators on the complementary factor have nonzero expectation, so conjugation by $D_b$ must fix every one of them with phase one. Nondegeneracy of the WH character pairing forces $b=0$. If the action has prime order $q$, the global lift's $q$th power is projectively a stabilizing displacement, hence scalar. Each local unitary factor can therefore be independently rephased to satisfy $V_i^q=I$. For a local odd modulus the displacement label of a stabilizing affine lift with symplectic part $g$ lies in $\operatorname{im}(g-I)$: every fixed Weyl label forces its commutator character with the displacement to vanish. The image is the annihilator of $\ker(g-I)$ by the symplectic pairing and equality of their cardinalities. Local conjugation by a displacement centers that lift without changing its eigenspace multiplicities. This reasoning uses the global nonzero overlaps even when the individual local factor is not itself a symmetry.
+
+\section{Two-factor spectral bounds}
+\begin{lemma}[Transvection majorization]
+Let $q$ be odd prime and $e\ge1$. Let a local factor of a stabilizing unitary have odd prime-power dimension $q^e$ and nontrivial order-$q$ symplectic action $g$, and normalize it to $V^q=I$. Put $k=q^{e-1}$. Its sorted multiplicity vector over $q$th roots is majorized by
+\[
+ t=(\underbrace{2k,\ldots,2k}_{(q-1)/2},k,
+       \underbrace{0,\ldots,0}_{(q-1)/2}).
+\]
+\end{lemma}
+\begin{proof}
+In the centered odd-modulus lift, conjugation permutes symmetric WH operators exactly by $g$. Thus $|\Tr(V^j)|^2=|\ker(g^j-I)|=|\ker(g-I)|$ for $1\le j<q$. Even without centering one always has the corresponding upper bound by the fixed-label count. Since $g\ne I$, the fixed-label kernel has size at most $q^{2e-1}$. If its size is $q^{2e-1}$, $g-I$ has image of order $q$. For $e\ge2$, $g=I+q^{e-1}C$ with $\rk C=1$ and $\Tr C=0$ over $\mathbb F_q$. For $e=1$ the order condition says $g$ is nonidentity unipotent, so $C=g-I$ again has rank one and trace zero. In either case $C$ is nonzero nilpotent. Over $\mathbb F_q$, conjugation by a determinant-one matrix brings it to a shear with a nonzero parameter (no choice of its square class is needed), and the conjugator lifts to the full ring by surjectivity of the elementary generators. The local symplectic action then has a shear form with off-diagonal entry $c q^{e-1}$, or is Fourier conjugate to this form. Its centered unitary is a quadratic phase $\omega_q^{c' x^2}$ for $x$ modulo $q^e$, $c'\ne0$, up to an overall root-of-unity factor. The quadratic residue multiplicities are precisely $t$, up to permutation. If the fixed kernel instead has size at most $q^{2e-2}$, Fourier inversion gives each multiplicity at most
+\[
+ \frac{qk+(q-1)k}{q}<2k .
+\]
+The sum is $qk$. The bound on each entry gives majorization for partial sums of length at most $(q-1)/2$; for larger partial sums use the total $qk$.
+\end{proof}
+
+For a nontrivial order-$q$ action at prime-power dimension $a=p^e$ with $p\ne q$, reduction modulo $p$ is injective on the generated cyclic subgroup, since the reduction kernel is a $p$-group. The reduction is semisimple and has no eigenvalue one (determinant one and nontriviality). Every nonidentity power has one fixed WH label; the adjoint trace is therefore one even for an affine lift. Hence $|\Tr V^j|=1$ for $1\le j<q$, normalized as above. Also $q\mid p^2-1$, so $a=hq\pm1$. Parseval gives $\sum m_j^2=(a^2+q-1)/q$. This is the minimum integer sum of squares for $q$ entries summing to $a$ (by moving one unit from any two entries differing by at least two). Thus the sorted vector is $(h+1,h,\ldots,h)$ for the plus sign and $(h,\ldots,h,h-1)$ for the minus sign. This is the prime-to-characteristic pinning already used in the higher-rank discrepancy supplement \cite{discrepancy}.
+
+For a positive integer $a\equiv\pm1\bmod q$ define
+\[
+ m(a,q)=
+ \begin{cases}
+ (a+q-1)/q & a\equiv1\bmod q,\\
+ (a+1)/q & a\equiv-1\bmod q .
+ \end{cases}
+\]
+It bounds the largest eigenspace in the preceding prime-to-characteristic case.
+\begin{lemma}[Two-factor convolution bound]\label{lem:conv}
+For two distinct prime-power factors $a,b$ both with nontrivial order-$q$ action, the largest eigenspace of the local tensor product is at most
+\[
+ M(a,b,q)=
+ \begin{cases}
+ m(ab,q), & q\nmid ab,\\
+ q^{e-1}(a+1),&b=q^e,\ q\nmid a
+ \end{cases}
+\]
+with the second case symmetric in $a,b$.
+\end{lemma}
+\begin{proof}
+The products of eigenvalues have multiplicities equal to the cyclic convolution of the two vectors. Each entry is bounded by the dot product of the decreasingly sorted vectors, by rearrangement. For two non-characteristic factors the balanced multiplicities above give exactly $(ab+q-1)/q$ when their residue signs agree and $(ab+1)/q$ otherwise. If $b=q^e$, its multiplicities are majorized by $t$. Pairing with the decreasing balanced vector on $a=hq\pm1$ is maximized by $t$. In the plus case the dot product is $hqk+2k=k(a+1)$; in the minus case it is $hqk-0=k(a+1)$.
+\end{proof}
+
+\section{Projection rank and infinite families}
+Call a factor $a_i=p_i^{e_i}$ active at $q$ if $q$ divides the local group order. Equivalently $q=p_i$ or $q\mid p_i^2-1$. An inactive factor has trivial projection of any $q$-subgroup.
+\begin{theorem}[Semi-local rank test]\label{thm:test}
+Let $s=\omega(d)\ge3$, and let $Q\le G_\psi$ be an odd-prime $q$-subgroup. Choose two distinct factors $a_u,a_v$ such that all pure-local order-$q$ elements supported on either factor are excluded (automatically for inactive factors). If both chosen factors are active, require further that
+\[
+ \frac{d+1}{a_ua_v+d/(a_ua_v)}>M(a_u,a_v,q).
+\]
+Suppose every remaining active factor has cyclic Sylow $q$-subgroups, which holds if its characteristic is different from $q$ or if it is $q$ itself. Then projection to the remaining factors is injective on $Q$; in particular $Q$ has rank at most $s-2$. More precisely the rank is at most the number of remaining active factors.
+\end{theorem}
+\begin{proof}
+A nontrivial kernel would contain an element of order $q$ by Cauchy's theorem. It has either exactly one active coordinate, which is excluded by assumption, or both coordinates nontrivial, which is excluded by Lemma~\ref{lem:conv} and the strict purity obstruction~\eqref{eq:purity}. The injection proves the rank bound: in the remaining factors of characteristic different from $q$ the reduction kernel is a group of characteristic-power order, and odd-prime Sylows in $\SL(2,\mathbb F_p)$ are cyclic (they lie in cyclic split or nonsplit tori). In characteristic $q$ at exponent one, a Sylow $q$-subgroup has order $q$.
+\end{proof}
+The same proof omitting one factor needs only its pure-local exclusion. We may also omit any inactive factors at no cost.
+
+\begin{theorem}[Infinite three-factor families]
+Every odd-order subgroup of the unitary projective stabilizer of any cyclic WH SIC is cyclic in either family:
+\begin{enumerate}
+\item $d=2p^e r^f$ with distinct primes $p,r\ge5$, $e,f\ge1$;
+\item $d=2^a3^e p^b$ with prime $p\ge5$, $a,e,b\ge1$, and
+\begin{equation}\label{eq:threshold}
+(2^{a+1}-1)p^b\ge 3^e\,2^a(2^a+1).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+By \cite{previous}, odd-order groups are abelian, so it suffices to prove cyclicity of every odd-prime subgroup.
+
+For family (1), put $A=\min(p^e,r^f)$ and $B=\max(p^e,r^f)$, so $B\ge A+2$. At $q\ge5$ the qubit factor is inactive. If one active factor has characteristic $q$, omit that factor using the earlier pure-local exclusion, leaving at most one active prime-to-characteristic factor. Otherwise the smaller active factor is excluded by the purity bound (or the earlier smaller-factor lemma), again leaving at most one active factor. If only one factor is active, the same argument either excludes it in characteristic $q$ or embeds in a cyclic prime-to-characteristic Sylow. At $q=3$ use the pair $2,A$. Both are smaller than their complements, hence pure-local elements are excluded. Here $M(2,A,3)\le(2A+2)/3$ and
+\[
+3(2AB+1)-(2A+2)(2A+B)
+=(4A-2)B-4A^2-4A+3\ge 2A-1>0.
+\]
+Theorem~\ref{thm:test} leaves only $B$, whose Sylow three-subgroup is cyclic.
+
+For family (2), put $x=2^a$, $z=3^e$, $y=p^b$. For $q\ge5$ only the $p^b$ factor can be active; pure-local characteristic-$q$ elements are excluded if $q=p$, and otherwise the Sylow is cyclic. At $q=3$, choose $x,z$. The mixed bound is $(z/3)(x+1)$. The strict purity test is equivalent to
+\[
+ (2x-1)y>zx(x+1)-3/z,
+\]
+which, since the left and the first right term are integers and $0<3/z\le1$, is exactly~\eqref{eq:threshold}. This implies $y>zx/2$, so $xy>z$ and $zy>x$. The pure-local semisimple smaller-factor result excludes order three on $x$; on $z$ the earlier result excludes it for $e=1$, and for $e\ge2$ the principal layer is excluded and the remaining local action has multiplicity at most $z/3+1<z/2$ since $z\ge9$ and $z<xy$. Thus both smaller-factor pure-local exclusions hold. Theorem~\ref{thm:test} gives cyclicity upon projecting to $p^b$. This includes every $6p^b$ with $p^b\ge7$, and the case $d=150$ is covered using the earlier characteristic pure-local argument.
+\end{proof}
+
+\section{Exact sufficient finite tests}
+We enumerate the factorization of each positive integer up to the stated endpoint. For every odd prime dividing at least one local group order, we apply the following finite set of sufficient tests. At an inactive factor nothing is required. For a prime-to-characteristic active factor $a$, a pure-local exclusion follows if $d+1>m(a,q)(a+d/a)$. For a characteristic factor $a=q^e$ use the earlier exclusions for $q\ge5$ and for $q=3,e=1$; when $q=3,e\ge2$, use $d+1>(a/3+1)(a+d/a)$ for the possible nonprincipal action. These exact inequalities are evaluated over integers. Try omitting one or two active factors as in the theorem, leaving only cyclic active factors. If just one factor is active, the subgroup is cyclic: in characteristic $q$ the earlier exclusions force triviality for $q\ge5$ or injection into $\SL(2,\mathbb F_3)$ for three; otherwise its Sylow is cyclic. We may use the earlier rank bound for an exceptional characteristic-three pure-local kernel, at most one plus the number of other active factors. Take the smallest certified upper rank. This does not claim necessity or decide the dimensions failing the tests.
+\begin{corollary}[Certified finite ranges]
+Of the 275 integers $d\le1000$ with exactly three distinct prime factors, 200 pass the cyclicity test for all odd primes. The remaining 75 fail certification only at $q=3$. Of the 81 integers $d\le2000$ with exactly four distinct prime factors, 80 pass the rank-at-most-two test at $q=3$; the sole uncertified dimension is 1890. In neither range do uncertified dimensions constitute counterexamples.
+\end{corollary}
+\begin{proof}
+The companion \texttt{verify\_independent.js} implements the above integer classification. It also compares the weaker raw purity-only tests (190 of 275 and 80 of 81), and checks the convolution bounds by exact integer multiplicity arrays. The classification is a finite certificate for the stated ranges, while the preceding analytical theorems are unbounded.
+\end{proof}
+
+\paragraph{Scope, priority, and AI assistance.}
+The known WH purity identity, affine label-kernel argument, exact local semisimple multiplicity pinning, and odd-order abelianity are credited to the existing literature and earlier supplements. Appleby--Flammia--Kopp\,\cite{afk} discuss the broader conjectural stabilizer symmetry and dimension towers. The prime-dimensional symmetry classification of Zhu\,\cite{zhu} is prior. Targeted checks of these sources and the earlier supplements found no equivalent two-factor convolution theorem or the infinite three-factor families above; priority remains provisional. This paper's contribution is the two-factor majorization/convolution sufficiency proof and its stronger rank bounds and explicit three-factor families. It neither eliminates even-order symmetries nor claims existence or full stabilizer cyclicity for arbitrary SICs, nor does it cover noncyclic multi-qudit Weyl representations. No Lean formalization or external review is claimed. AI assistance: Gemini1 R237 was independently audited and extended; the original finite ranges used weaker local tests and the original even-dimensional modulus/lift assumptions were corrected.
+
+\begin{thebibliography}{9}
+\bibitem{appleby} D. M. Appleby, SIC-POVMs and the extended Clifford group, J. Math. Phys. 46 (2005), 052107. \href{https://arxiv.org/abs/quant-ph/0412001}{arXiv:quant-ph/0412001}.
+\bibitem{zte} H. Zhu, Y. S. Teo, and B.-G. Englert, Structure of two-qubit symmetric informationally complete POVMs, Phys. Rev. A 82 (2010), 042127. \href{https://arxiv.org/abs/1008.1138}{arXiv:1008.1138}.
+\bibitem{previous} X. Wang, Odd-order stabilizers of cyclic WH SICs, preceding supplement, December 2026. \href{https://github.com/vexpaer/justsomepaper/tree/main/papers/wh29-order15-fusion-frames/odd-order-stabilizers}{Proof and verification}.
+\bibitem{scalar} X. Wang, Scalar involutions and affine rank-split obstructions, preceding supplement, December 2026. \href{https://github.com/vexpaer/justsomepaper/tree/main/papers/wh29-order15-fusion-frames/scalar-involutions}{Proof and verification}.
+\bibitem{afk} D. M. Appleby, S. T. Flammia, and G. S. Kopp, \href{https://arxiv.org/abs/2501.03970}{arXiv:2501.03970}, Section 3.3.2 (broader stabilizer conjecture and dimension towers).
+\bibitem{zhu} H. Zhu, SIC POVMs and Clifford groups in prime dimensions, \href{https://arxiv.org/abs/1003.3591}{arXiv:1003.3591}.
+\bibitem{discrepancy} X. Wang, Higher-rank WH eigenspace discrepancy and odd-order rigidity, preceding supplement, December 2026.
+\end{thebibliography}
+\end{document}
+

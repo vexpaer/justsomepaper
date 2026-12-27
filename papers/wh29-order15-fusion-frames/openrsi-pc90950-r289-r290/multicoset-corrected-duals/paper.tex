@@ -1,0 +1,100 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title{Multi-coset quadratic Weyl duals and extended odd Clifford stabilizer bounds}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 26, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+In the previously established prime-order reduction range for an odd WH SIC dimension \(d=AQ\), we construct multi-coset quadratic Weyl-symbol duals. Exact Fourier/grid certificates prove odd cyclic toral stabilizer conclusions for \(A\ge10^8\), \(A/Q\le2.845\), and for \(A\ge10^{12}\), \(A/Q\le2.950\) when \(p_{\min}(A)\ge11\). Nine finite dimensions satisfy the full dual test. This is a conditional-on-existence, restricted stabilizer result, not existence of SICs or a general cyclicity theorem. AI-assisted research (Gemini1 R289 and Dot independent correction and proof); not formalized in Lean.
+\end{abstract}
+\section{Scope and local reduction}
+Throughout \(Q=q^e\) is the full power of the largest prime of \(d=AQ\), \(\gcd(A,Q)=1\), \(p_{\min}(A)\ge5\), and
+\[
+ Q<A<4Q-5,\qquad 3A\le10Q.
+\]
+We use the prime-order reduction established in the preceding three-cycle paper~\cite{prior}: for any odd-order projective unitary Clifford stabilizer subgroup, its kernel on the largest-prime factor reduced modulo \(q\) is a 3-group, and any element of order three in this kernel acts actively on every prime-power factor of \(A\). Its action on \(Q\) is trivial: the congruence kernel is a \(q\)-group and \(q\ge7\). Center the local action using invertibility of \(F-I\) at all these primes. After a scalar normalization the local unitary \(U\) has \(U^3=I\), and the local reduced density matrix \(\rho_A\) is supported on one eigenspace \(E_k\) of \(U\), because the global stabilizer acts trivially on the complementary factor. We do not assume this for arbitrary global order-three eigenvectors. The WH displacement coefficients of \(\rho_A\) have modulus \((AQ+1)^{-1/2}\) apart from the identity. If all three eigenspaces are excluded by the dual test below, the kernel is trivial; the preceding reduction and odd subgroups of \(\mathrm{SL}_2(\mathbb F_q)\) give cyclic order dividing \((q-1)/2\) or \((q+1)/2\).
+
+\section{Duals with consistent Weyl conventions}
+Use \(\langle (x,y),(a,b)\rangle=ya-xb\), \(D_xD_y=\omega^{\langle x,y\rangle/2}D_{x+y}\), \(S=(F-F^2)/3\), \(L(w)=\langle w,Sw\rangle/4\), \(\omega=e^{2\pi i/A}\), \(\chi=(-3/A)\), and
+\[
+ W_t=A^{-1}\sum_w\omega^{t L(w)}D_w.
+\]
+The corrected square-completion calculation in~\cite{prior} gives \(W_tW_v=\chi W_{(tv-3)/(t+v)}\) when \(t+v\) is a unit, \(W_t^\dagger=W_{-t}\), \(U=\chi W_1\), and \(UW_t=W_{T(t)}\), \(T(t)=(t-3)/(t+1)\). All these symbols commute with \(U\) along a defined cycle (the product formula is symmetric). The quadratic form has nondegenerate discriminant \(-3\). We use \(L\), not twice \(L\).
+
+For the principal eigenspace, put \(X=\Re U+\chi\{\beta_0(W_0-\Re W_3)+\sum_j[\beta_{2j-1}\Re(W_{u_j}-W_{v_j})+\beta_{2j}\Re(W_{u_j}-W_{w_j})]\}\), where \(u_j,v_j,w_j\) are the members of a \(T\)-orbit in the order listed below (order in each principal cycle is immaterial provided the weights use that order). Since \(UW_0=W_{-3}, U^2W_0=W_3\), all correction terms vanish on \(E_0\).
+
+For \(k=1\), write \(\zeta=e^{2\pi i/3}\); in this paragraph order each orbit by \(v=T(u), w=T^2(u)\). Set \(Z_1=W_u-\zeta^2W_v,\ Z_2=W_u-\zeta W_w\). Both vanish on \(E_1\) and commute with \(U\); therefore their Hermitian real and imaginary parts do too. Take
+\[
+ X_1=\Re(\zeta^{-1}U)+\chi\left[g_0(W_0+W_3+W_{-3})+
+ \sum_j(g_{4j-3}\Re Z_1+g_{4j-2}\Im Z_1+g_{4j-1}\Re Z_2+g_{4j}\Im Z_2)\right].
+\]
+For \(k=2\), conjugate scalar phases and reverse the imaginary-part coefficients. This gives \(f_2(x)=f_1(-x)\).
+In each case \(X\) is Hermitian and restricts to identity on its target eigenspace, and its Weyl symbol is \(c(w)=\chi f(2\pi D^{-1}L(w)/A)/A\). For principal duals use \(D=6\) (two orbits) or \(420\) (all thirteen). For nonprincipal use \(D=6\). The orbit lists in the order used for the principal coefficients are
+\begin{gather*}
+(-5,-1/3,2),\ (-7,-1/2,5/3),\ (-4,-1/5,7/3),\\
+(-11,-2/3,7/5),\ (-13,-5/7,4/3),\
+(-11/3,-1/7,5/2),\ (-9,-3/5,3/2),\\
+(-17/3,-2/5,13/7),\ (-6,-3/7,9/5),\
+(-13/3,-1/4,11/5),\\
+(-15,-3/4,9/7),\ (-19/5,-1/6,17/7),\
+(-23/7,-1/15,11/4).
+\end{gather*}
+Direct rational substitution checks the three-cycles and that every denominator and every \(u+1\) denominator/numerator is a unit under the corresponding prime exclusions. Coefficients are \(\beta^{(6)}=(-311,-106,254,37,-21)/1000\),
+\[
+\begin{aligned}
+1000\beta^{(420)}={}&(-324,-325,350,80,-168,28,-133,122,-50,-13,\\
+ &\quad 102,-18,50,-41,16,25,-7,-22,-10,-2,20,19,7,18,-9,-14,8),
+\end{aligned}
+\]
+and \(1000g=(160,70,-149,2,74,6,75,6,4)\). The exact trigonometric polynomials are encoded in the reproducible coefficient list accompanying the manuscript. Here \(f(0)=1\) for principal, and \(f_1(0)=-0.025635861\ldots\), with rigorous \(|f_1(0)|<1\) directly from its rational and \(\sqrt3\) coefficients.
+
+\section{Necessary inequality and certified uniform bound}
+Write \(N_A(r)=\#\{w:D^{-1}L(w)=r\}\) and \(B_A=A^{-2}\sum_r N_A(r)|f(2\pi r/A)|\). Since \(N_A\) is invariant under multiplication by units (the nondegenerate binary norm form is surjective on units), \(D\) does not change the histogram. The SIC moduli and target identity imply
+\[
+ 1-\frac1A\le|\Tr(X\rho_A)-c(0)|
+ \le (AQ+1)^{-1/2}\sum_{w\ne0}|c(w)|
+ <\sqrt{A/Q}\, B_A.
+\]
+Thus \(A/Q\le (1-1/A)^2/B_A^2\) is impossible for this eigenspace.
+
+Let \(I=(2\pi)^{-1}\int_0^{2\pi}|f(x)|dx\). If \(f=\sum_m(a_m\cos mx+b_m\sin mx)\), let
+\(C_2\ge 3(\frac12\sum_{m>0}m^4(a_m^2+b_m^2))^{1/2}\).
+For \(n\ne0\), integration by parts in the distributional sense gives
+\(|\widehat{|f|}(n)|\le C_2/n^2\): the variation of \((|f|)'\) is at most the integral of \(|f''|\) plus twice the sum of \(|f'|\) at zeros, bounded by twice that integral by Rolle's theorem on the intervals between consecutive zeros. Cauchy--Schwarz and Parseval give the displayed conservative constant. Zero or tangent roots do not worsen the estimate.
+
+The quadratic Weyl histogram Fourier transform equals \(A\gcd(n,A)\chi(A/\gcd(n,A))\), up to unit coefficient changes which do not alter its absolute value; see~\cite{prior}. Therefore by absolute convergence and \(\gcd(n,A)=\sum_{b\mid(n,A)}\varphi(b)\),
+\[
+ |B_A-I|\le \frac{2C_2}{A}\sum_{n\ge1}\frac{\gcd(n,A)}{n^2}
+ \le \frac{10 C_2}{3}\frac{\sigma_1(A)}{A^2}.
+\]
+For the circular equispaced \(M\)-grid, the same Fourier bound gives
+\[
+ I\le M^{-1}\sum_{r=0}^{M-1}|f(2\pi r/M)|+\frac{10C_2}{3M^2}.
+\]
+This independent error control replaces the incoming numerical integration method. Exact integer fixed-point trigonometric enclosures (scale \(10^{26}\), Machin rational bounds for \(\pi\), alternating-series remainders in both directions, complex rotation recurrence with conservative global Euclidean error) yield:
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+dual&grid size&$C_2$&strict upper bound on $I$\\\midrule
+nonprincipal $D=6$&32768&432&0.569296886\\
+principal $D=6$&32768&376&0.592616343\\
+principal $D=420$&524288&7261919&0.582130461\\\bottomrule
+\end{tabular}
+\end{center}
+The verifier records exact integer endpoint values before the displayed decimal rounding. For all primes \(p\ge5\), \((p/(p-1))^7<p\), and for \(p\ge11\), \((p/(p-1))^{25}<p\), by checking the least prime and monotonicity. Hence \(\sigma_1(A)/A<A^{1/7}\) or \(A^{1/25}\), respectively. Substituting the lower cutoff for \(A\) and integer lower roots for \(A^{6/7}\) or \(A^{24/25}\), the strict rational comparisons give the following.
+\begin{theorem}
+Under the reduction hypotheses, nonprincipal local eigenspaces are excluded whenever \(A\ge2\cdot10^6\) and \(A/Q\le3.024\), or \(A\ge10^7\) and \(A/Q\le3.069\). Both principal and nonprincipal are excluded for \(A\ge10^8\), \(A/Q\le2.845\), and for \(p_{\min}(A)\ge11,\ A\ge10^{12},\ A/Q\le2.950\). In the latter two ranges every odd-order projective unitary Clifford stabilizer subgroup is cyclic of the toral order described above.
+\end{theorem}
+All cutoffs are sufficient, not optimal.
+
+\section{Finite examples and limitations}
+Direct independent enumeration of the binary norm residues \(x^2+3y^2\bmod A\) and exact interval trigonometric sums verifies all three local eigenspace exclusions in each of \(d=26675,\allowbreak 96473,\allowbreak 94333,\allowbreak 14839,\allowbreak 65113,\allowbreak 56573,\allowbreak 34771,\allowbreak 95749,\allowbreak 95387\), with \(A,Q\) in the machine-readable certificate. For \(26675\) the preceding R287 principal test already passes; for the other eight its principal test fails. This is a comparison against the pinned prior manuscript, not an exhaustive novelty or existence claim. No formalization claimed.
+\begin{thebibliography}{9}
+\bibitem{prior} X. Wang, \emph{A three-cycle of quadratic Weyl symbols extends odd WH SIC Clifford stabilizer bounds}, Dec. 26, 2026, \url{https://github.com/vexpaer/justsomepaper/tree/8eb9b768faea4784f3ccdd97afda96e94dc6bb17/papers/wh29-order15-fusion-frames/cayley-weyl-three-cycle-duals}.
+\bibitem{zauner} G. Zauner, \emph{Quantendesigns}, University of Vienna, 1999.
+\bibitem{appleby} D. M. Appleby, SIC-POVMs and the extended Clifford group, J. Math. Phys. 46 (2005), 052107.
+\end{thebibliography}
+\end{document}

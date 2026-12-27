@@ -1,0 +1,20 @@
+Pinned DeepMind e67fd72ee1f47cc0f1056536be90f642ba124d55; Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+All ten dependency Git revisions matched manifest; 9117 cache files decompressed.
+Original source archive:
+f507f55dd59c71fd02fab083a81d29b7fb17a87284308d479e6dce6f9d60411f  base.zip
+Unmodified upstream target:
+b36c0982cd604c84f248f9d3f3271ff75f461a16f3e10a6cfb85fa89744bc467  fc/FormalConjectures/Wikipedia/LinearArboricityConjecture.lean
+fc/build.log:Build completed successfully (18837 jobs).
+r48_tanaka_linear_arboricity/build.log:Build completed successfully (11 jobs).
+Commands: lean -DwarningAsError=true -o FCPrismLow.olean FCPrismLow.lean; lean -DwarningAsError=true FCBridge.lean (exact pinned Lake LEAN_PATH plus native package build and supplement). Both exit 0.
+Bridge source SHA256:
+0f6d29b1f55d1e0c2ef06ff20acaa084f6688ceea799d2bb6d3306d518754de6  FCBridge.lean
+Final audit:
+'PrismBridge.cycle_list_to_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrismBridge.acyclic_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrismBridge.degree_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrismBridge.maxDegree_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrismBridge.decomp_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrismBridge.prism_decomp_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'fc_prism_exact_all' depends on axioms: [propext, Classical.choice, Quot.sound]

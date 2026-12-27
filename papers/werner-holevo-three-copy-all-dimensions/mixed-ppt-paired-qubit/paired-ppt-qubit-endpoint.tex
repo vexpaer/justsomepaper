@@ -1,0 +1,94 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage[pdfauthor={Ximing Wang},pdftitle={The qubit endpoint of the paired five-factor PPT atlas},colorlinks,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\pp}[1]{[#1]_+}
+\title{The qubit endpoint of the paired five-factor PPT atlas}
+\author{Ximing Wang}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The product of the last two antisymmetric qubit projectors is a rank-one maximally entangled projector in dimension four. Using its isotropic twirl, we compute the PPT overlap on $(D,b,b,2,2)$, for every $D\ge b\ge2$, by four rational chambers and 202 finite certificates. The result complements the paired PPT atlas for $d\ge3$ and gives an exact value for the entire ordered family $(D,b,b,d,d)$, $D\ge b\ge d\ge2$. This does not compute the separable optimum.
+\end{abstract}
+
+\begin{theorem}\label{thm:q}
+Write $x=1/b$ and $z=1/D$. Let
+\[
+ (r_1,r_2,r_3)=\left(\frac{x^2}{4},\frac{x}{4},\frac{x(5x+2)}{8x+5}\right),
+ \qquad
+ (a_1,a_2,a_3)=\big(16x^2,16x(x+1)(1-2x),4x^2(8x+5)\big).
+\]
+For every $b\ge6$ or $D\ge4b^2$, the exact PPT overlap on $(D,b,b,2,2)$ is
+\[
+ h=\frac{(1-z)(1-x)^2}
+        {(1-x)^2(16x^2+16x+5-2z)+\sum_{j=1}^{3}a_j\pp{z-r_j}},
+ \qquad \pp{v}=\max(v,0).
+\]
+For $2\le b\le5$ and $b\le D<4b^2$ it is the exact ratio specified by the attached finite basis table and evaluator. In particular $h(2,2,2,2,2)=1/32$. Together with the atlas~\cite{atlas}, this computes the PPT overlap for every integer $D\ge b\ge d\ge2$. The PPT relative entropy of the corresponding normalized antisymmetric product is $-\log_2 h$.
+\end{theorem}
+
+\section{Isotropic reduction}
+A two-qubit singlet is maximally entangled. The product of two is locally unitarily equivalent to $\Phi_4$, the normalized maximally entangled projector for two four-dimensional systems. Isotropic twirling on these grouped sites leaves $\Phi_4$ invariant and preserves PPT since the averaging unitaries act separately on the two grouped parties. The two isotropic sectors are $\Phi_4$ and $(I-\Phi_4)/15$. Their partial transposes have eigenvalues $\pm1/4$ and $(1\mp1/4)/15$ on the two swap sectors. Using the separate Werner twirls on the first three sites, let $V_T,U_T$ denote their respective core moments, after the positive weight scaling in the heterogeneous Werner LP~\cite{atlas}. The constraints on these moments are precisely
+\[
+ U_T+5V_T\ge0,\qquad U_T-3V_T\ge0
+ \quad (T\subseteq\{1,2,3\}).
+\]
+The first and second inequalities come from the positive and negative swap sectors of the auxiliary four-dimensional system, respectively.
+
+In the core sites write $s\in\{0,1\}$ for the first plus-indicator and $i\in\{0,1,2\}$ for the number of plus signs in the equal-dimensional pair. Average over the two sites in that pair. The 12 columns are indexed lexicographically by $(u,s,i)$, with $u=0$ the $V$ sector and $u=1$ the $U$ sector. Rows are $(o,h,j)$ with $o$ selecting the first or second moment inequality, $h$ the split-site inclusion flag and $j$ the number of pair sites selected. Put
+\[
+ L(x,i,j)=\frac{\sum_k\binom{i}{k}\binom{2-i}{j-k}(1+x)^k(x-1)^{j-k}}
+                {\binom{2}{j}},\quad
+ c_{0,0}=5,\quad c_{1,0}=-3,\quad c_{0,1}=c_{1,1}=1.
+\]
+The matrix entry is
+$M_{(o,h,j),(u,s,i)}=c_{o,u}(z+2s-1)^h L(x,i,j)$,
+with objective weights
+$w_{u,s,i}=(1+(2s-1)z)(1-x)^{2-i}(1+x)^i$.
+By fixing the positive target mass before normalization, the overlap becomes $w_0/\min\{w^Tq:q_0=1,\ q\ge0,\ Mq\ge0\}$, as in the atlas. The normalized target is invariant under these twirls, and any twirled comparison state is proportional to it inside the target sector. Thus its relative entropy equals minus the logarithm of the target-sector probability, and data processing justifies the restriction to twirled states.
+
+\section{Matching certificates}
+Use the following zero-based basis sets and set $q_C=-M_{I,C}^{-1}M_{I,0}$,
+$q_0=1$, with all other $q$ entries zero. For the dual use
+$\lambda_I=M_{I,C}^{-T}w_C$ with the other entries zero.
+\begin{center}
+\begin{tabular}{lll}
+\hline
+$z$ interval & $C$ & $I$\\\hline
+$[0,r_1]$ & $3,4,5,9,10,11$ & $1,3,5,6,8,10$\\
+$[r_1,r_2]$ & $4,5,9,10,11$ & $1,3,6,8,10$\\
+$[r_2,r_3]$ & $5,9,10,11$ & $1,3,6,8$\\
+$[r_3,x]$ & $5,10,11$ & $1,3,6$\\\hline
+\end{tabular}
+\end{center}
+Verify $q_C\ge0$, $Mq\ge0$, $\lambda\ge0$, and $(w-M^T\lambda)_j\ge0$
+for $j\ne0$. The latter quantity at $0$ bounds the objective below, and
+the constructed primal attains it. Direct rational evaluation gives the
+denominator in Theorem~\ref{thm:q}; differences between successive
+formulas are exactly $a_j(z-r_j)$.
+
+The attached symbolic proof checks the inverse identities and all signs.
+After multiplying by $1+z$ where necessary, signs are affine in $z$ up
+to a positive denominator, so they are certified at both interval
+endpoints. At those endpoints the test is univariate in $x$. Substitute
+$x=t/2$ in the first chamber and $x=t/6$ in the other three, clear
+positive denominators, and check nonnegative Bernstein coefficients on
+$[0,1]$. This also orders all endpoints on their domains. The finite
+search range that remains has $\sum_{b=2}^{5}(4b^2-b)=202$ elements.
+The supplied lists of basis indices reconstruct rational primal and
+dual witnesses for each, and independent exact code tests matching
+objectives and all constraints. It also lifts the primal from the
+12-sector system to the original 32 sectors: the auxiliary sector
+$(I-\Phi_4)/15$ is proportional to identity on the other three qubit
+Werner sign pairs, with their dimension weights. The original
+unnormalized Werner moments and normalization are recomputed directly.
+No floating-point step is used in either verification.
+
+\begin{thebibliography}{9}
+\bibitem{atlas} X. Wang, The complete paired five-factor PPT atlas,
+\href{https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.30.0}{GitHub release v1.30.0} (2026).
+\bibitem{aud} K. Audenaert et al., Asymptotic relative entropy of entanglement, \emph{Phys. Rev. Lett.} 87 (2001), 217902, \href{https://doi.org/10.1103/PhysRevLett.87.217902}{doi:10.1103/PhysRevLett.87.217902}.
+\end{thebibliography}
+\end{document}

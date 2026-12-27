@@ -1,0 +1,355 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\End}{End}
+
+\title{\textbf{Breaking the Coprime Barrier: Unconditional Unipotent and \texorpdfstring{$p$}{p}-Sylow Kernel Collapse for Weyl--Heisenberg SIC Stabilizers in Odd Composite Dimensions}}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 25, 2026}
+
+\begin{document}
+\renewcommand{\labelitemi}{$\bullet$}\renewcommand{\labelitemii}{$\circ$}
+\maketitle
+
+\begin{abstract}
+Existing structural classifications of Weyl--Heisenberg (WH) symmetric informationally complete positive operator-valued measure (SIC-POVM) Clifford stabilizers in odd composite dimensions $d$ have relied on the coprime hypothesis $\gcd(|H|,d)=1$, both to trivialize affine lift cohomology $H^1(H,(\mathbb{Z}/d\mathbb{Z})^2)=0$ and to enforce unit metaplectic trace $|\Tr(V_F)|=1$. In this paper, we remove the coprime hypothesis and establish unconditional $p$-Sylow and unipotent kernel collapse theorems for arbitrary unitary Clifford stabilizers $\widetilde{H} \le \mathrm{C}(d)/\mathrm{U}(1)$ with symplectic projection $H \le \SL(2,\mathbb{Z}/d\mathbb{Z})$. First, for any factorization $d = DE$ ($\gcd(D,E)=1$) and any prime $p \mid D$, we show that every affine Clifford element of projective order $p$ projecting into $\ker(\pi_E)$ automatically has vanishing displacement on $\mathbb{C}^E$, requiring no cohomology vanishing on $\mathbb{C}^D$. Second, we prove a universal quadratic-phase and cycle eigenspace ceiling $M \le 2$ for every unipotent order-$p$ Clifford operator on $\mathbb{C}^p$ ($p \ge 3$ prime), which unconditionally excludes $p$-elements from $\ker(\pi_{d/p})\cap H$ for every unitary prime factor $p \parallel d$ of every odd composite dimension $d > 15$---even when $p > \sqrt{d}$. Third, for higher prime powers $D = p^e$ ($e \ge 2$), we prove a Congruence-Kernel Order-$p$ Rigidity Lemma showing that for every $p \ge 5$, every order-$p$ element of $\SL(2,\mathbb{Z}/p^e\mathbb{Z})$ lies in the top congruence kernel $K_{e-1}(p^e)$, yielding the unified ceiling $M \le 2p^{e-1} = \frac{2}{p}D$ (and a three-way ceiling $\{D/3+1,\, \frac{5}{9}D,\, \frac{2}{3}D\}$ for $p=3, e\ge 2$) via a master discrete Parseval bound and exact nilpotent diagonalization. Consequently, for every odd semiprime $d = pq > 15$ ($p < q$), the kernel $K_q = \ker(\pi_q)\cap H$ is automatically coprime to $d$ with no prior assumption on $|H|$, collapsing unconditionally to $K_q = \{I_d\}$ for all non-twin-prime $d=pq>15$ (embedding the \emph{full} unitary stabilizer $H \hookrightarrow \SL(2,\mathbb{F}_q)$) and to $K_q \le C_2$ for all twin-prime $d = p(p+2) \ge 35$ (including $d=35$). Analogous unconditional non-coprime collapse holds for higher prime powers $d = p^e q^f$ ($p \ge 5$, $p^e < q^f$, $q \nmid (p^2-1)$). All bounds and censuses across $d \le 5000$ are verified by exact integer arithmetic with zero floating-point operations. \emph{Formalization status: Unformalized.}
+\end{abstract}
+
+\section{Introduction}
+
+The unitary Clifford symmetry group of a Weyl--Heisenberg (WH) SIC-POVM fiducial vector $|\psi\rangle \in \mathbb{C}^d$---defined by the equiangularity condition
+\begin{equation}\label{eq:sic}
+|\langle\psi| D_{\mathbf{u}}^{(d)} |\psi\rangle|^2 = \frac{1}{d+1} \qquad \text{for all } \mathbf{u} \in (\mathbb{Z}/d\mathbb{Z})^2 \setminus \{\mathbf{0}\}
+\end{equation}
+---is a central object in the study of Zauner's conjecture~\cite{Zauner1999,Appleby2005,ScottGrassl2010}. For odd composite dimensions $d = DE$ with $\gcd(D,E)=1$, the Chinese Remainder Theorem (CRT) splits $\mathbb{C}^d \cong \mathbb{C}^D \otimes \mathbb{C}^E$ and $\SL(2,\mathbb{Z}/d\mathbb{Z}) \cong \SL(2,\mathbb{Z}/D\mathbb{Z}) \times \SL(2,\mathbb{Z}/E\mathbb{Z})$. When the symplectic stabilizer $H \le \SL(2,\mathbb{Z}/d\mathbb{Z})$ satisfies $\gcd(|H|,d)=1$, two technical simplifications occur simultaneously: first, $H^1(H,(\mathbb{Z}/d\mathbb{Z})^2)=0$ centers every affine Clifford stabilizer element $D_{\mathbf{b}}^{(d)} V_F^{(d)}$ to a pure metaplectic unitary $V_F^{(d)}$; second, every non-trivial element of prime order $\ell \nmid d$ has $\det(F - I_2)$ invertible modulo the active factor, giving $|\Tr(V_F)| = 1$.
+
+When $\gcd(|H|,d) > 1$---a regime that includes Zauner's canonical order-$3$ symmetry whenever $3 \mid d$, as well as all unipotent and congruence-kernel $p$-Sylow elements for primes $p \mid d$---both mechanisms break down simultaneously: affine lifts need not be globally centerable, and $\det(F - I_2)$ vanishes modulo $p$, allowing $|\Tr(U)|$ to grow with $p$.
+
+In this paper, we overcome both obstructions for CRT kernel elements and prove unconditional $p$-Sylow and unipotent kernel collapse theorems for arbitrary (non-coprime) unitary Clifford stabilizers $\widetilde{H} \le \mathrm{C}(d)/\mathrm{U}(1)$. Our main results are:
+\begin{enumerate}
+\item \textbf{Automatic $E$-Factor Displacement Vanishing (Lemma~\ref{lem:auto-vanish}):} For any odd factorization $d = DE$ ($\gcd(D,E)=1$) and any prime $p \mid D$, an affine Clifford element $U = D_{\mathbf{b}}^{(d)} V_F^{(d)}$ of projective order $p$ with $F \in \ker(\pi_E)$ automatically satisfies $\mathbf{b}_E \equiv \mathbf{0} \pmod E$, so $U \propto U_D \otimes I_E$ without requiring $H^1 = 0$ on $\mathbb{C}^D$.
+\item \textbf{Constant Unipotent Ceiling $M \le 2$ and Universal Prime-Factor Exclusion (Theorem~\ref{thm:prime-unipotent}):} Every order-$p$ affine Clifford operator $U = D_{\mathbf{b}}^{(p)} V_F^{(p)}$ on $\mathbb{C}^p$ ($p \ge 3$ prime, $F \neq I_2$) has maximum eigenspace dimension at most $2$, independent of $p$. Consequently, for every odd composite $d > 15$ and every unitary prime factor $p \parallel d$ (including $p > \sqrt{d}$), $p \nmid |\ker(\pi_{d/p})\cap H|$ unconditionally.
+\item \textbf{Prime-Power Rigidity and Ceiling $M \le 2p^{e-1}$ (Theorem~\ref{thm:pp-rigidity}):} For every prime $p \ge 5$ and $e \ge 2$, every order-$p$ element of $\SL(2,\mathbb{Z}/p^e\mathbb{Z})$ lies in the top congruence kernel $K_{e-1}(p^e)$, forcing $\max_\lambda \dim E_\lambda(U) \le 2p^{e-1} = \frac{2}{p}D$ and excluding $p$-elements from $\ker(\pi_E)\cap H$ whenever $(p-2)E \ge 2p^e$ (in particular for every $E > \sqrt{d}$). For $p=3$ and $e \ge 2$, we obtain an exact three-way ceiling $\{D/3+1,\, \frac{5}{9}D,\, \frac{2}{3}D\}$, excluding all $3$-elements from $\ker(\pi_E)\cap H$ whenever $E > 2 \cdot 3^e$.
+\item \textbf{Unconditional Non-Coprime Kernel Collapse (Theorem~\ref{thm:semiprime-collapse} and Corollary~\ref{cor:two-pp-collapse}):} For every odd semiprime $d = pq > 15$ ($3 \le p < q$), the kernel $K_q = \ker(\pi_q)\cap H$ is automatically coprime to $d$ with no prior assumption on $|H|$. Hence $K_q = \{I_d\}$ for all non-twin-prime $d = pq > 15$ (embedding the \emph{full} unitary stabilizer $H \hookrightarrow \SL(2,\mathbb{F}_q)$) and $K_q \le \langle P_{p,q}\rangle \cong C_2$ for all twin-prime $d = p(p+2) \ge 35$ (including $d=35$). The same mechanism yields unconditional non-coprime collapse for higher prime powers $d = p^e q^f$ ($p \ge 5$, $p^e < q^f$, $q \nmid (p^2-1)$) and $d = 3^e q^f$ ($e \ge 2$, $q^f > 2\cdot 3^e$).
+\end{enumerate}
+
+\section{Preliminaries: CRT Factorization, Automatic Displacement Vanishing, and Master Parseval Ceiling}
+
+Let $d \ge 3$ be odd, $\omega_d = e^{2\pi i/d}$, $\tau_d = \omega_d^{(d+1)/2}$, and $D_{(u_1,u_2)}^{(d)} = \tau_d^{u_1 u_2} X^{u_1} Z^{u_2}$ on $\mathbb{C}^d$. Every element of the projective Clifford group $\mathrm{C}(d)/\mathrm{U}(1) \cong \SL(2,\mathbb{Z}/d\mathbb{Z}) \ltimes (\mathbb{Z}/d\mathbb{Z})^2$ has a representative $U = D_{\mathbf{b}}^{(d)} V_F^{(d)}$ with $F \in \SL(2,\mathbb{Z}/d\mathbb{Z})$ and $\mathbf{b} \in (\mathbb{Z}/d\mathbb{Z})^2$, where $V_F^{(d)} D_{\mathbf{u}}^{(d)} (V_F^{(d)})^\dagger = D_{F\mathbf{u}}^{(d)}$~\cite{Appleby2005}.
+
+\begin{lemma}[Faithful Symplectic Projection and Affine Centering]\label{lem:proj-center}
+Let $|\psi\rangle \in \mathbb{C}^d$ be a WH SIC fiducial vector and $\widetilde{H} \le \mathrm{C}(d)/\mathrm{U}(1)$ its full unitary Clifford stabilizer, with symplectic projection $H \le \SL(2,\mathbb{Z}/d\mathbb{Z})$.
+\begin{enumerate}
+\item The projection $\widetilde{H} \to H$ is a group isomorphism, regardless of $\gcd(|H|,d)$.
+\item If $K \le H$ is any subgroup satisfying $\gcd(|K|,d)=1$, then $H^1(K,(\mathbb{Z}/d\mathbb{Z})^2)=0$: setting $\mathbf{c}_0 = -|K|^{-1}\sum_{G\in K}\mathbf{b}_G \pmod d$, the displaced fiducial $|\psi'\rangle = D_{\mathbf{c}_0}^{(d)}|\psi\rangle$ is stabilized up to phase by the pure metaplectic operators $\{V_F^{(d)} : F \in K\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(1), any element in $\ker(\widetilde{H} \to H)$ is represented by a displacement $D_{\mathbf{u}}^{(d)}$; if $D_{\mathbf{u}}^{(d)}|\psi\rangle = \lambda|\psi\rangle$, then $|\langle\psi|D_{\mathbf{u}}^{(d)}|\psi\rangle|^2 = 1$, contradicting~\eqref{eq:sic} unless $\mathbf{u}=\mathbf{0}$. For~(2), writing $\widetilde{K} = \{(F,\mathbf{b}_F) : F \in K\}$, the $1$-cocycle identity $\mathbf{b}_{FG} = \mathbf{b}_F + F\mathbf{b}_G$ and invertibility of $|K|$ modulo $d$ yield $(F - I_2)\mathbf{c}_0 = \mathbf{b}_F$, so conjugating by $(I_2,\mathbf{c}_0)$ eliminates every $\mathbf{b}_F$.
+\end{proof}
+
+\begin{lemma}[CRT Phase Scaling and Purity]\label{lem:crt-purity}
+Let $d = DE$ be odd with $\gcd(D,E)=1$, and choose $e_D, e_E \in \mathbb{Z}$ with $e_D E \equiv 1 \pmod D$ and $e_E D \equiv 1 \pmod E$. Under the CRT isomorphism $\Phi : |x \bmod d\rangle \mapsto |x \bmod D\rangle \otimes |x \bmod E\rangle$:
+\begin{enumerate}
+\item $\Phi D_{(u_1,u_2)}^{(d)} \Phi^\dagger = D_{(u_1,\, e_D u_2)}^{(D)} \otimes D_{(u_1,\, e_E u_2)}^{(E)}$, and with $S_D = \mathrm{diag}(1,e_D)$, $S_E = \mathrm{diag}(1,e_E)$, the CRT isomorphism $F \mapsto (F_D,F_E) = (S_D(F\bmod D)S_D^{-1},\, S_E(F\bmod E)S_E^{-1})$ satisfies $\Phi V_F^{(d)}\Phi^\dagger = \eta(F)\, V_{F_D}^{(D)} \otimes V_{F_E}^{(E)}$ for a scalar $\eta(F) \in \mathrm{U}(1)$.
+\item For any WH SIC fiducial $|\psi\rangle \in \mathbb{C}^d \cong \mathbb{C}^D \otimes \mathbb{C}^E$, the reduced state $\rho_D = \Tr_E(|\psi\rangle\langle\psi|)$ has purity $\Tr(\rho_D^2) = (D+E)/(d+1)$. Consequently, any subspace $W \subseteq \mathbb{C}^D$ containing $\supp(\rho_D)$ satisfies
+\begin{equation}\label{eq:purity-floor}
+\dim W \ge \frac{d+1}{D+E}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(1) follows from $e_D E + e_E D \equiv 1 \pmod d$ (so $\omega_d^a = \omega_D^{a e_D}\omega_E^{a e_E}$ and $\tau_d^a = \tau_D^{a e_D}\tau_E^{a e_E}$) and Schur's lemma on the irreducible WH representation. For~(2), expanding $\rho_D$ in the orthogonal basis $\{D_{\mathbf{v}}^{(D)}\}$ and applying~\eqref{eq:sic} to the $D^2-1$ non-zero displacements $D_{\mathbf{v}}^{(D)} \otimes I_E$ gives $\Tr(\rho_D^2) = \frac{1}{D}\bigl(1 + \frac{D^2-1}{d+1}\bigr) = \frac{D+E}{d+1}$, and Cauchy--Schwarz gives $\Tr(\rho_D^2) \ge (\dim W)^{-1}$.
+\end{proof}
+
+\begin{lemma}[Automatic Displacement Vanishing]\label{lem:auto-vanish}
+For any odd $d = DE$ with $\gcd(D,E)=1$, and let $p$ be a prime dividing $D$. Suppose $U = D_{\mathbf{b}}^{(d)} V_F^{(d)}$ has projective order $p$ (i.e., $U^p = \alpha I_d$ for some $\alpha \in \mathrm{U}(1)$) and $F \in \ker(\pi_E)$. Then under Lemma~\ref{lem:crt-purity}(1), the $E$-factor displacement vanishes identically ($\mathbf{b}_E \equiv \mathbf{0} \pmod E$), so
+\[
+\Phi U \Phi^\dagger = \eta\, \bigl(D_{\mathbf{b}_D}^{(D)} V_{F_D}^{(D)}\bigr) \otimes I_E \qquad (\eta \in \mathrm{U}(1)).
+\]
+\end{lemma}
+
+\begin{proof}
+Since $F \in \ker(\pi_E)$, we have $F_E = I_2^{(E)}$ and $V_{F_E}^{(E)} = I_E$. By Lemma~\ref{lem:crt-purity}(1), $\Phi U \Phi^\dagger = \eta'\, (D_{\mathbf{b}_D}^{(D)} V_{F_D}^{(D)}) \otimes D_{\mathbf{b}_E}^{(E)}$ for a scalar $\eta' \in \mathrm{U}(1)$, where $\mathbf{b}_E = (b_1,\, e_E b_2) \bmod E$. Raising to the $p$-th power gives $(D_{\mathbf{b}_E}^{(E)})^p \propto I_E$, which holds if and only if $p\mathbf{b}_E \equiv \mathbf{0} \pmod E$. Because $p \mid D$ and $\gcd(D,E)=1$, we have $\gcd(p,E)=1$, forcing $\mathbf{b}_E \equiv \mathbf{0} \pmod E$ and hence $D_{\mathbf{b}_E}^{(E)} = I_E$.
+\end{proof}
+
+\begin{lemma}[Affine Metaplectic Trace Formula and Master Parseval Ceiling]\label{lem:master-parseval}
+Let $D \ge 3$ be odd, $F \in \SL(2,\mathbb{Z}/D\mathbb{Z})$, $\mathbf{b} \in (\mathbb{Z}/D\mathbb{Z})^2$, and $U = D_{\mathbf{b}}^{(D)} V_F^{(D)}$.
+\begin{enumerate}
+\item Letting $\langle \mathbf{x},\mathbf{y}\rangle = x_2 y_1 - x_1 y_2 \pmod D$ be the symplectic form on $(\mathbb{Z}/D\mathbb{Z})^2$,
+\begin{equation}\label{eq:affine-trace}
+|\Tr(U)|^2 = \sum_{\mathbf{u}\in\ker(F - I_2)} \omega_D^{\langle \mathbf{b},\mathbf{u}\rangle} \le |\ker(F - I_2)|.
+\end{equation}
+\item If $U$ has projective order a prime $p$ (so $U$ may be rescaled by a scalar to satisfy $U^p = I_D$) and $|\ker(F^k - I_2)| \le K$ for all $1 \le k \le p - 1$, then every eigenspace of $U$ has dimension at most
+\begin{equation}\label{eq:master-parseval}
+M = \max_{\lambda} \dim E_\lambda(U) \le \left\lfloor \frac{D + (p - 1)\sqrt{K}}{p} \right\rfloor.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(1), the displacement completeness relation $\sum_{\mathbf{u}} (D_{\mathbf{u}}^{(D)})_{ab} (D_{\mathbf{u}}^{(D)\dagger})_{kj} = D\delta_{aj}\delta_{bk}$ gives
+\[
+D|\Tr(U)|^2 = \sum_{\mathbf{u}\in(\mathbb{Z}/D\mathbb{Z})^2} \Tr\!\left(D_{\mathbf{b}}^{(D)} V_F^{(D)} D_{\mathbf{u}}^{(D)} (V_F^{(D)})^\dagger (D_{\mathbf{b}}^{(D)})^\dagger (D_{\mathbf{u}}^{(D)})^\dagger\right).
+\]
+Since $V_F^{(D)} D_{\mathbf{u}}^{(D)} (V_F^{(D)})^\dagger = D_{F\mathbf{u}}^{(D)}$ and $D_{\mathbf{b}}^{(D)} D_{F\mathbf{u}}^{(D)} (D_{\mathbf{b}}^{(D)})^\dagger = \omega_D^{\langle \mathbf{b},F\mathbf{u}\rangle} D_{F\mathbf{u}}^{(D)}$, the trace vanishes unless $(F - I_2)\mathbf{u} = \mathbf{0}$, in which case $F\mathbf{u}=\mathbf{u}$ and $\Tr(D_{\mathbf{u}}^{(D)}(D_{\mathbf{u}}^{(D)})^\dagger) = D$. Dividing by $D$ yields~\eqref{eq:affine-trace}, and the triangle inequality gives $|\Tr(U)|^2 \le |\ker(F-I_2)|$.
+
+For~(2), let $m_0,\dots,m_{p-1}$ be the eigenvalue multiplicities of the rescaled operator $U$ ($U^p = I_D$). By discrete Parseval and~\eqref{eq:affine-trace},
+\[
+\sum_{j=0}^{p-1} m_j^2 = \frac{1}{p}\sum_{k=0}^{p-1} |\Tr(U^k)|^2 \le \frac{D^2 + (p - 1)K}{p}.
+\]
+Setting $M = \max_j m_j$ and applying Cauchy--Schwarz to the remaining $p - 1$ multiplicities (which sum to $D - M$) gives
+\[
+M^2 + \frac{(D - M)^2}{p - 1} \le \frac{D^2 + (p - 1)K}{p} \iff (pM - D)^2 \le (p - 1)^2 K,
+\]
+whence $pM - D \le (p - 1)\sqrt{K}$, establishing~\eqref{eq:master-parseval}.
+\end{proof}
+
+\section{Unipotent Prime Ceiling \texorpdfstring{$M \le 2$}{M <= 2} and Universal Prime-Factor Exclusion}
+
+When $D = p$ is an odd prime, exact diagonalization of unipotent operators strengthens~\eqref{eq:master-parseval} dramatically from $O(\sqrt{p})$ down to an absolute constant $2$, completely independent of $p$.
+
+\begin{theorem}[Unipotent Prime Eigenspace Ceiling and Universal Prime-Factor Exclusion]\label{thm:prime-unipotent}
+Let $p \ge 3$ be an odd prime.
+\begin{enumerate}
+\item For every non-trivial unipotent $F \in \SL(2,\mathbb{F}_p)$ (order $p$) and every $\mathbf{b} \in \mathbb{F}_p^2$, the affine Clifford operator $U = D_{\mathbf{b}}^{(p)} V_F^{(p)}$ on $\mathbb{C}^p$ satisfies
+\begin{equation}\label{eq:unip-2}
+\max_{\lambda} \dim E_\lambda(U) \le 2.
+\end{equation}
+\item For every odd composite dimension $d > 15$ and every unitary prime factor $p \parallel d$ (i.e., $p \mid d$ and $p^2 \nmid d$, whether $p < \sqrt{d}$ or $p > \sqrt{d}$), no element of the full unitary Clifford stabilizer $\widetilde{H}$ of a WH SIC fiducial $|\psi\rangle \in \mathbb{C}^d$ can project to an order-$p$ element of $\ker(\pi_{d/p})\cap H$. Equivalently,
+\[
+\gcd\!\left(|\ker(\pi_{d/p}) \cap H|,\; p\right) = 1.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), every element of order $p$ in $\SL(2,\mathbb{F}_p)$ is conjugate in $\SL(2,\mathbb{F}_p)$ to a lower-triangular shear $T_c = \bigl(\begin{smallmatrix} 1 & 0 \\ c & 1 \end{smallmatrix}\bigr)$ for some $c \in \mathbb{F}_p^\times$. Conjugating $U$ by the corresponding metaplectic unitary preserves the spectrum and transforms $U$ (up to a global scalar phase) into $U' = D_{(b_1,b_2)}^{(p)} V_{T_c}^{(p)}$. Define the diagonal unitary $W|x\rangle = \omega_p^{\alpha x^2}|x\rangle$ with $\alpha \equiv c(p+1)/2 \pmod p$ (so $2\alpha \equiv c \pmod p$). Then $W Z W^\dagger = Z = D_{(0,1)}^{(p)}$ and
+\[
+W X W^\dagger |x\rangle = \omega_p^{\alpha((x+1)^2 - x^2)} |x+1\rangle = \omega_p^{\alpha} X Z^{2\alpha} |x\rangle = \tau_p^c X Z^c |x\rangle = D_{(1,c)}^{(p)} |x\rangle.
+\]
+By Schur's lemma, $V_{T_c}^{(p)}$ agrees with $W$ up to a scalar phase. Now consider two cases:
+\begin{itemize}
+\item If $b_1 \equiv 0 \pmod p$, then $U'|x\rangle \propto \omega_p^{\alpha x^2 + b_2 x}|x\rangle$ is diagonal in the computational basis. Because $\alpha \not\equiv 0 \pmod p$, for any $r \in \mathbb{F}_p$ the quadratic congruence $\alpha x^2 + b_2 x \equiv r \pmod p$ over the field $\mathbb{F}_p$ has at most $2$ solutions, so $\max_\lambda \dim E_\lambda(U') \le 2$.
+\item If $b_1 \not\equiv 0 \pmod p$, then $U'|x\rangle = \gamma_x |x + b_1\rangle$ ($|\gamma_x|=1$) acts as a single $p$-cycle on the orthonormal basis $\{|x\rangle : x \in \mathbb{Z}/p\mathbb{Z}\}$. Thus $(U')^p = (\prod_{x=0}^{p-1}\gamma_x) I_p$ while the vectors $|0\rangle, U'|0\rangle, \dots, (U')^{p-1}|0\rangle$ are mutually orthogonal, so $U'$ has $p$ distinct eigenvalues each of multiplicity $1$.
+\end{itemize}
+In both cases $\max_\lambda \dim E_\lambda(U) \le 2$, proving~(1).
+
+For~(2), let $E = d/p \ge 3$ (odd, $\gcd(p,E)=1$). Suppose $p \mid |\ker(\pi_E)\cap H|$. By Lemma~\ref{lem:proj-center}(1) and Cauchy's theorem, $\widetilde{H}$ contains an element of order $p$ represented by $U = D_{\mathbf{b}}^{(d)} V_F^{(d)}$ with $F \in \ker(\pi_E)\cap H$ of order $p$. By Lemma~\ref{lem:auto-vanish}, $\Phi U \Phi^\dagger = \eta\, U_p \otimes I_E$ with $U_p = D_{\mathbf{b}_p}^{(p)} V_{F_p}^{(p)}$ and $F_p \in \SL(2,\mathbb{F}_p)$ of order $p$. Hence $\supp(\rho_p)$ lies inside an eigenspace of $U_p$. Combining Lemma~\ref{lem:crt-purity}(2) with~(1) yields
+\[
+2 \ge \frac{d+1}{p+E} = \frac{pE+1}{p+E} \iff 2p + 2E \ge pE + 1 \iff (p - 2)(E - 2) \le 3.
+\]
+Since $p, E \ge 3$ are odd and coprime, $(p-2)(E-2) \le 3$ holds only for $\{p,E\} = \{3,5\}$, i.e., $d = 15$. For every $d > 15$ this is a contradiction, proving $p \nmid |\ker(\pi_E)\cap H|$.
+\end{proof}
+
+\section{Congruence-Kernel Order-\texorpdfstring{$p$}{p} Rigidity and Higher Prime Powers \texorpdfstring{$p^e$}{p**e}}
+
+For higher prime powers $D = p^e$ ($e \ge 2$), the structure of order-$p$ elements in $\SL(2,\mathbb{Z}/p^e\mathbb{Z})$ exhibits a sharp dichotomy between $p \ge 5$ and $p = 3$.
+
+\begin{lemma}[Congruence-Kernel Order-$p$ Rigidity]\label{lem:cong-rigidity}
+Let $p \ge 3$ be an odd prime, $e \ge 2$, and let $F \in \SL(2,\mathbb{Z}/p^e\mathbb{Z})$ have order $p$. Define the top congruence kernel
+\[
+K_{e-1}(p^e) = \{I_2 + p^{e-1} A \bmod p^e : A \in \mathfrak{sl}_2(\mathbb{F}_p)\}.
+\]
+\begin{enumerate}
+\item If $F \equiv I_2 \pmod p$, then $F \in K_{e-1}(p^e) \setminus \{I_2\}$ (valid for all odd primes $p \ge 3$).
+\item If $p \ge 5$, then \emph{every} order-$p$ element $F \in \SL(2,\mathbb{Z}/p^e\mathbb{Z})$ satisfies $F \in K_{e-1}(p^e) \setminus \{I_2\}$.
+\item If $p = 3$ and $F \not\equiv I_2 \pmod 3$, then $\Tr(F) \equiv -1 \pmod{3^e}$ and $|\ker(F^k - I_2)| = 3$ on $(\mathbb{Z}/3^e\mathbb{Z})^2$ for $k \in \{1,2\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(1), suppose $F = I_2 + p^s A \pmod{p^{s+1}}$ with $1 \le s \le e - 2$ and $A \not\equiv 0 \pmod p$. Expanding $F^p = (I_2 + p^s A)^p$ via the binomial theorem, every term $\binom{p}{k} p^{ks} A^k$ with $2 \le k \le p - 1$ is divisible by $p^{1 + 2s} \ge p^{s+2}$ (as $s \ge 1$), and the $k=p$ term is divisible by $p^{ps} \ge p^{3s} \ge p^{s+2}$ (as $p \ge 3$). Thus $F^p \equiv I_2 + p^{s+1} A \not\equiv I_2 \pmod{p^{s+2}}$, contradicting $F^p = I_2$. Hence $s = e - 1$, so $F \in K_{e-1}(p^e)$.
+
+For~(2) and~(3), suppose $F \not\equiv I_2 \pmod p$. Reducing modulo $p$, $\bar{F} = F \bmod p \in \SL(2,\mathbb{F}_p)$ has order $p$, so $\bar{F}$ is nonidentity unipotent and $\Tr(F) \equiv 2 \pmod p$. Write $t = \Tr(F) = 2 + p u \pmod{p^2}$ and $X = F - I_2$. By Cayley--Hamilton ($F^2 - tF + I_2 = 0$),
+\[
+X^2 = (t - 2)(X + I_2) = p u (X + I_2).
+\]
+In particular $p \mid X^2$. Expanding $F^p = (I_2 + X)^p = I_2 + \sum_{k=1}^p \binom{p}{k} X^k \pmod{p^2}$:
+\begin{itemize}
+\item For $2 \le k \le p - 1$, $p \mid \binom{p}{k}$ and $p \mid X^2$ imply $\binom{p}{k} X^k \equiv 0 \pmod{p^2}$.
+\item If $p \ge 5$, then $X^p = (X^2)^{(p-1)/2} X$ is divisible by $p^{(p-1)/2} \ge p^2$, so $F^p \equiv I_2 + pX \not\equiv I_2 \pmod{p^2}$ (since $X \not\equiv 0 \pmod p$), contradiction! This proves~(2).
+\item If $p = 3$, then $F^3 = I_2$ and $F^2 - tF + I_2 = 0$ imply $(t^2 - 1)F - t I_2 = F^3 = I_2$, i.e., $(t + 1)\bigl((t - 1)F - I_2\bigr) = 0 \pmod{3^e}$. Since $F \not\equiv I_2 \pmod 3$, $(t - 1)F - I_2 \equiv F - I_2 \not\equiv 0 \pmod 3$, so at least one of its matrix entries has $3$-adic valuation $0$; hence $3^e \mid (t + 1)$, i.e., $\Tr(F) \equiv -1 \pmod{3^e}$. Then $\det(F - I_2) = 2 - \Tr(F) \equiv 3 \pmod{3^e}$ while $F - I_2 \not\equiv 0 \pmod 3$, so the Smith normal form of $F - I_2$ over $\mathbb{Z}/3^e\mathbb{Z}$ is $\mathrm{diag}(1,3)$, giving $|\ker(F - I_2)| = 3$ (and likewise for $F^2 = F^{-1}$). This proves~(3).
+\end{itemize}
+\end{proof}
+
+\begin{theorem}[Prime-Power $p$-Sylow Eigenspace Ceilings and Kernel Exclusion]\label{thm:pp-rigidity}
+Let $d = D E$ be odd with $D = p^e$ ($p \ge 3$ prime, $e \ge 1$) and $\gcd(p,E)=1$. Let $U = D_{\mathbf{b}}^{(D)} V_F^{(D)}$ have projective order $p$ with $F \in \SL(2,\mathbb{Z}/D\mathbb{Z})$ of order $p$.
+\begin{enumerate}
+\item \textbf{Case $p \ge 5$, $e \ge 1$:} Always $\max_\lambda \dim E_\lambda(U) \le 2p^{e-1} = \frac{2}{p}D$. Consequently, if
+\begin{equation}\label{eq:p5-excl}
+(p - 2) D E + p > 2 D^2 \qquad \left(\text{in particular, whenever } E \ge \frac{2}{p-2} D,\text{ hence every } E > \sqrt{d}\right),
+\end{equation}
+then $p \nmid |\ker(\pi_E)\cap H|$ unconditionally for the full unitary Clifford stabilizer $H$.
+\item \textbf{Case $p = 3$, $e \ge 2$:} Every order-$3$ element $F \in \SL(2,\mathbb{Z}/3^e\mathbb{Z})$ satisfies one of three exact ceilings:
+\begin{itemize}
+\item Non-congruence ($\Tr(F) \equiv -1 \pmod{3^e}$): $\max_\lambda \dim E_\lambda(U) \le D/3 + 1$, unconditionally excluded from $\ker(\pi_E)\cap H$ for all $E > D$;
+\item Non-singular congruence ($F = I_2 + 3^{e-1}A$, $\det A \not\equiv 0 \pmod 3$): $\max_\lambda \dim E_\lambda(U) \le \frac{5}{9}D$, unconditionally excluded for all $4E > 5D$;
+\item Nilpotent congruence ($F = I_2 + 3^{e-1}A$, $\det A \equiv 0 \pmod 3$): $\max_\lambda \dim E_\lambda(U) \le \frac{2}{3}D$, unconditionally excluded for all $E > 2D$.
+\end{itemize}
+In particular, whenever $E > 2 \cdot 3^e$, $3 \nmid |\ker(\pi_E)\cap H|$ unconditionally.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For $e = 1$ ($p \ge 5$), $\max_\lambda \dim E_\lambda(U) \le 2 = 2p^0$ by Theorem~\ref{thm:prime-unipotent}(1). Now assume $e \ge 2$ and consider $F = I_2 + p^{e-1} A \in K_{e-1}(p^e)\setminus\{I_2\}$ (which covers all order-$p$ elements for $p \ge 5$ by Lemma~\ref{lem:cong-rigidity}(2), and all congruence elements for $p = 3$ by Lemma~\ref{lem:cong-rigidity}(1)):
+\begin{itemize}
+\item \emph{Subcase A: $\det A \not\equiv 0 \pmod p$ (non-singular).} For every $1 \le k \le p-1$, $F^k - I_2 = k p^{e-1} A$ has kernel $(p\mathbb{Z}/p^e\mathbb{Z})^2$ of size $K = p^{2e-2} = (D/p)^2$. By Lemma~\ref{lem:master-parseval}(2),
+\[
+\max_\lambda \dim E_\lambda(U) \le \frac{D + (p-1)(D/p)}{p} = \frac{2p - 1}{p^2} D.
+\]
+For $p \ge 5$, $\frac{2p-1}{p^2} D < \frac{2}{p} D$; for $p = 3$, $\frac{2p-1}{p^2} D = \frac{5}{9} D$.
+\item \emph{Subcase B: $\det A \equiv 0 \pmod p$ (nilpotent, rank $1$).} Since $\SL(2,\mathbb{Z}/p^e\mathbb{Z}) \to \SL(2,\mathbb{F}_p)$ is surjective, conjugating by a metaplectic unitary puts $F = \bigl(\begin{smallmatrix} 1 & 0 \\ c p^{e-1} & 1 \end{smallmatrix}\bigr)$ ($c \in \mathbb{F}_p^\times$) and $U' = D_{(b_1,b_2)}^{(D)} V_F^{(D)}$. As in Theorem~\ref{thm:prime-unipotent}(1), $V_F^{(D)}|x\rangle \propto \omega_{p^e}^{\alpha p^{e-1} x^2}|x\rangle = \omega_p^{\alpha x^2}|x\rangle$ with $2\alpha \equiv c \pmod p$. In $\mathrm{C}(D)/\mathrm{U}(1)$, $(F,\mathbf{b})^p = (I_2,\, \sum_{j=0}^{p-1} F^j \mathbf{b}) = (I_2,\, p\mathbf{b} + \frac{p(p-1)}{2}p^{e-1} A\mathbf{b}) = (I_2,\, p\mathbf{b})$ because $p \mid \frac{p(p-1)}{2}$. Thus $U'^p \propto I_D$ forces $p\mathbf{b} \equiv \mathbf{0} \pmod{p^e}$, so $b_1 = \beta_1 p^{e-1}$ and $b_2 = \beta_2 p^{e-1}$.
+If $\beta_1 \equiv 0 \pmod p$, then $U'|x\rangle \propto \omega_p^{\alpha x^2 + \beta_2 x}|x\rangle$ depends only on $x \bmod p$, and $\alpha x^2 + \beta_2 x \equiv r \pmod p$ has at most $2$ solutions modulo $p$, hence at most $2p^{e-1} = \frac{2}{p}D$ solutions in $\mathbb{Z}/p^e\mathbb{Z}$.
+If $\beta_1 \not\equiv 0 \pmod p$, then $U'$ permutes each coset $x_0 + p^{e-1}\mathbb{Z}/p^e\mathbb{Z}$ as a single $p$-cycle; each of the $p^{e-1}$ disjoint $p$-cycles has $p$ distinct eigenvalues, giving multiplicity at most $p^{e-1} < 2p^{e-1}$.
+\end{itemize}
+Finally, for $p = 3$ and $F \not\equiv I_2 \pmod 3$, Lemma~\ref{lem:cong-rigidity}(3) gives $K = 3$, and Lemma~\ref{lem:master-parseval}(2) yields $\max_\lambda \dim E_\lambda(U) \le \lfloor (D + 2\sqrt{3})/3\rfloor = D/3 + 1$ (since $3 \mid D$ and $3 < 2\sqrt{3} < 4$).
+
+Combining these ceilings with Lemma~\ref{lem:auto-vanish} and Lemma~\ref{lem:crt-purity}(2) ($\max_\lambda \dim E_\lambda(U) \ge (DE+1)/(D+E)$):
+\begin{itemize}
+\item For $p \ge 5$: $\frac{2}{p}D < \frac{DE+1}{D+E} \iff 2D^2 < (p-2)DE + p$, giving~\eqref{eq:p5-excl}.
+\item For $p = 3, e \ge 2$ ($D \ge 9$): $(D/3+1)(D+E) < DE+1 \iff D(D+3) < (2D-3)E$, which holds for all $E > D$ since $(2D-3)D - D(D+3) = D(D-6) > 0$; $\frac{5}{9}D(D+E) < DE+1 \iff 5D^2 < 4DE+9$, holding for all $4E > 5D$; and $\frac{2}{3}D(D+E) < DE+1 \iff 2D^2 < DE+3$, holding for all $E > 2D$.
+\end{itemize}
+\end{proof}
+
+\section{Unconditional Non-Coprime Kernel Collapse for Semiprimes and Prime Powers}
+
+We now show that Theorems~\ref{thm:prime-unipotent} and~\ref{thm:pp-rigidity} force the CRT kernel $K_B = \ker(\pi_B)\cap H$ to be \emph{automatically coprime to $d$}, thereby unlocking the full coprime collapse machinery with zero coprime assumption on the global stabilizer $H$.
+
+\begin{theorem}[Unconditional Non-Coprime Kernel Collapse for Odd Semiprimes]\label{thm:semiprime-collapse}
+Let $d = pq > 15$ be any odd semiprime ($3 \le p < q$ primes), and let $H \le \SL(2,\mathbb{Z}/d\mathbb{Z})$ be the symplectic projection of the \emph{full} unitary Clifford stabilizer of a WH SIC fiducial $|\psi\rangle \in \mathbb{C}^d$ (with no coprime assumption on $|H|$). Set $K_q = \ker(\pi_q)\cap H$. Then:
+\begin{enumerate}
+\item $\gcd(|K_q|, d) = 1$ automatically.
+\item If $q \neq p + 2$ (non-twin-prime), then $K_q = \{I_d\}$ unconditionally; hence $\pi_q : H \hookrightarrow \SL(2,\mathbb{F}_q)$ is injective and $|H| \mid q(q^2 - 1)$.
+\item If $q = p + 2$ (twin-prime, $p \ge 5$, $d \ge 35$), then $K_q \le \langle P_{p,q}\rangle \cong C_2$ unconditionally, where $P_{p,q} = (-I_2^{(p)}, I_2^{(q)})$, and $|H| \mid 2q(q^2 - 1)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $K_q$ embeds into $\SL(2,\mathbb{F}_p)$, its order divides $|\SL(2,\mathbb{F}_p)| = p(p^2-1)$. By Theorem~\ref{thm:prime-unipotent}(2), $p \nmid |K_q|$, so $|K_q| \mid (p^2 - 1) = (p-1)(p+1)$. Because $p < q$ are odd primes, $q \ge p + 2 > p + 1$, whence $q \nmid (p^2-1)$ and therefore $q \nmid |K_q|$. Thus $\gcd(|K_q|, pq) = 1$, proving~(1).
+
+By Lemma~\ref{lem:proj-center}(2), we may replace $|\psi\rangle$ by a displaced fiducial $|\psi'\rangle$ stabilized up to phase by $\{V_F^{(d)} : F \in K_q\}$. Every element $F \in K_q$ now acts as $V_{F_p}^{(p)} \otimes I_q$ with $\gcd(|K_q|, p) = 1$:
+\begin{itemize}
+\item If $F \in K_q$ has odd prime order $\ell \ge 3$, then $\ell \nmid p$, so $F_p^k$ has no eigenvalue $1$ in $\mathbb{F}_p$ ($1 \le k \le \ell - 1$), giving $|\ker(F_p^k - I_2)| = 1$. By Lemma~\ref{lem:master-parseval}(2) (with $K=1$) and Lemma~\ref{lem:crt-purity}(2), $(p+\ell-1)/\ell \ge (pq+1)/(p+q)$, which cross-multiplies to $(p-1)\bigl(p+\ell-(\ell-1)q\bigr) \ge 0$, i.e., $p + \ell \ge (\ell-1)q$. Since $\ell \ge 3$ and $q \ge p+2$, we have $(\ell-1)q - (p+\ell) \ge (\ell-1)(p+2) - p - \ell = (\ell-2)(p+1) > 0$, a contradiction. Thus $K_q$ is a $2$-group in $\SL(2,\mathbb{F}_p)$.
+\item The unique involution of $\SL(2,\mathbb{F}_p)$ is $-I_2^{(p)}$, whose $+1$-eigenspace on $\mathbb{C}^p$ has dimension $(p+1)/2$. By Lemma~\ref{lem:crt-purity}(2), $(p+1)/2 \ge (pq+1)/(p+q) \iff (p-1)(p+2-q) \ge 0 \iff p + 2 \ge q$. If $q \neq p + 2$ (so $q \ge p+4$), no involution exists in $K_q$, forcing $K_q = \{I_d\}$ and proving~(2).
+\item If $q = p + 2$ ($p \ge 5$), suppose $F \in K_q$ has order $4$. Then $F_p^2 = -I_2^{(p)}$, so $\Tr(F_p) = 0$ and $\det(F_p - I_2) = 2 \in \mathbb{F}_p^\times$, giving $|\Tr(V_{F_p}^{(p)})| = 1$ (Lemma~\ref{lem:master-parseval}(1)) and $\Tr((V_{F_p}^{(p)})^2) = \Tr(V_{-I_2}^{(p)}) = 1$. Writing the eigenvalue multiplicities of $V_{F_p}^{(p)}$ (normalized to $(V_{F_p}^{(p)})^2 = V_{-I_2}^{(p)}$) as $m_1, m_{-1}, m_i, m_{-i}$, we get $m_1+m_{-1}=(p+1)/2$, $m_i+m_{-i}=(p-1)/2$, and $|(m_1-m_{-1}) + i(m_i-m_{-i})|=1$, forcing $\max\{m_1,m_{-1},m_i,m_{-i}\} = \lfloor(p+3)/4\rfloor$. Lemma~\ref{lem:crt-purity}(2) would require $\lfloor(p+3)/4\rfloor (2p+2) \ge (p+1)^2$, whence $(p+3)/2 \ge p+1$, i.e., $p \le 1$, a contradiction. Thus $K_q$ is a $2$-group with no element of order $4$ and at most one involution $P_{p,q}$, forcing $K_q \le \langle P_{p,q}\rangle \cong C_2$ and proving~(3).
+\end{itemize}
+\end{proof}
+
+\begin{corollary}[Unconditional Non-Coprime Collapse for Higher Two-Prime-Power Dimensions]\label{cor:two-pp-collapse}
+Let $d = AB$ with $A = p^e < B = q^f$ ($p,q$ distinct odd primes, $e,f \ge 1$, $d > 15$) and suppose $q \nmid (p^2 - 1)$ and at least one of the following holds: (i) $e = 1$; (ii) $p \ge 5$; or (iii) $p = 3, e \ge 2, B > 2A$. Then for the \emph{full} unitary Clifford stabilizer $H \le \SL(2,\mathbb{Z}/d\mathbb{Z})$, $K_B = \ker(\pi_B)\cap H$ satisfies $\gcd(|K_B|,d)=1$ automatically, and:
+\begin{enumerate}
+\item If $B \neq A + 2$ (non-square-discriminant), then $K_B = \{I_d\}$ unconditionally, so $H \hookrightarrow \SL(2,\mathbb{Z}/B\mathbb{Z})$ and $|H| \mid q^{3f-2}(q^2-1)$.
+\item If $B = A + 2$ (square-discriminant), then $K_B \le \langle P_{A,B}\rangle \cong C_2$ unconditionally and $|H| \mid 2q^{3f-2}(q^2-1)$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Since $K_B \hookrightarrow \SL(2,\mathbb{Z}/p^e\mathbb{Z})$ has order dividing $p^{3e-2}(p^2-1)$, Theorem~\ref{thm:prime-unipotent}(2) (in case~(i)) and Theorem~\ref{thm:pp-rigidity} (in cases~(ii) and~(iii), noting $B > A$ implies $(p-2)B \ge 2A$ for all $p \ge 5$) yield $p \nmid |K_B|$. Hence $|K_B| \mid (p^2-1)$. Since $q \nmid (p^2-1)$, we obtain $\gcd(|K_B|,pq)=1$ automatically. Center $K_B$ via Lemma~\ref{lem:proj-center}(2). An odd prime order $\ell$ element in the $A$-factor has nonidentity reduction of order $\ell$ modulo $p$, since the congruence kernel is a $p$-group. Its nonidentity powers have $F^k-I$ invertible modulo $A$, so the same Parseval bound gives $(A+\ell-1)/\ell\ge(AB+1)/(A+B)$, equivalently $A+\ell\ge(\ell-1)B$, impossible for $B\ge A+2$. In an odd prime-power local ring the only nonidentity involution of $\SL_2$ is $-I$: the idempotents $(I\pm F)/2$ split the free module into free summands, and determinant one forces the negative summand to have even rank. Its parity eigenspace bound forces $B\le A+2$. When $B=A+2$, an order-four element would square to $-I$, force trace zero (by Cayley--Hamilton), and have $F-I$ invertible. The trace/parity calculation of the preceding theorem gives multiplicity at most $\lfloor(A+3)/4\rfloor<(A+1)/2=(AB+1)/(A+B)$. Thus the remaining $2$-group has at most one involution and no order-four element; it is trivial or the asserted partial-parity subgroup.
+\end{proof}
+
+\begin{corollary}[Full odd non-twin semiprime stabilizer]
+If $d=pq>15$ is an odd semiprime with $p<q$ and $q\ne p+2$, the full projective unitary Clifford stabilizer is cyclic of odd order dividing one of $q-1$ or $q+1$.
+\end{corollary}
+\begin{proof}
+If $pq+1=m^2$, the coprime odd factors $m-1,m+1$ of $pq$ must be $p,q$, contrary to $q\ne p+2$. Thus the nonsquare-discriminant involution obstruction in the preceding R234 supplement gives odd order, and the R233 abelianity theorem gives abelianity. By Theorem~\ref{thm:semiprime-collapse}, the whole group embeds in $\SL(2,\mathbb F_q)$. If it is nontrivial, any nonidentity element of odd order is either semisimple with distinct eigenvalues (centralizer a cyclic split or nonsplit torus of order $q-1$ or $q+1$), or nontrivial unipotent (centralizer $\{\pm I\}$ times the additive group of $\mathbb F_q$). The entire abelian group lies in that centralizer. The latter case is excluded: any order-$q$ element projects trivially to $\SL(2,\mathbb F_p)$ since $q>p+1$; Theorem~\ref{thm:prime-unipotent}(2) rules out such a pure-local element. Thus only the two cyclic torus cases remain. This proves the claim. The result uses, rather than reproves, the earlier R233 and R234 theorems.
+\end{proof}
+
+\section{Exact Integer Computational Verification}
+
+The script \texttt{verify\_round267.py} runs five exact integer verification checks using only arbitrary-precision Python integers (zero floating-point operations, zero complex arithmetic, and zero external libraries, confirmed by an AST self-audit):
+\begin{enumerate}
+\item \textbf{Prime Unipotent Ceiling \& Unitary Prime-Factor Exclusion:} Directly computes exact quadratic-phase histograms ($\max = 2$) and $p$-cycle orbits ($\max = 1$) across all $p \in \{3,5,7,11,13\}$, $c \in \mathbb{F}_p^\times$, and $(b_1,b_2) \in \mathbb{F}_p^2$; verifies $(p-2)(E-2) > 3$ for all $3{,}671$ unitary prime-factor pairs ($d \in [21,5000]$, including $1{,}376$ pairs with $p > \sqrt{d}$) with $0$ exceptions, confirming $d = 15$ as the unique boundary.
+\item \textbf{Congruence-Kernel Order-$p$ Rigidity in $\SL(2,\mathbb{Z}/p^2\mathbb{Z})$:} Directly enumerates all elements of $\SL(2,\mathbb{Z}/p^2\mathbb{Z})$ for $p \in \{3,5,7\}$, confirming $p^3 - 1$ congruence order-$p$ elements ($26, 124, 342$) with $|\ker(F-I_2)| \in \{p^2, p^3\}$, zero non-congruence order-$p$ elements for $p \in \{5,7\}$, and exactly $72$ non-congruence order-$3$ elements (trace $8 \equiv -1 \pmod 9$, $|\ker|=3$) for $p = 3$; verifies nilpotent quadratic-phase max multiplicity $2p^{e-1}$ for $(p,e) \in \{(3,2),(3,3),(5,2),(7,2)\}$.
+\item \textbf{Prime-Power Threshold Audit ($d \le 5000$):} Confirms $3{,}233$ prime-power pairs ($p \ge 5$) and all $p = 3$ ($e \ge 2$) trichotomy thresholds with $0$ exceptions.
+\item \textbf{Non-Coprime Collapse Census:} Audits all $586$ odd semiprimes $d = pq \in [21,3000]$ ($581$ non-twin with $K_q = \{I_d\}$; $5$ twin with $K_q \le C_2$, including $d = 35$) and $245$ higher two-prime-power dimensions $d = p^e q^f \le 5000$ ($243$ non-square-discriminant with $K_B = \{I_d\}$; $2$ square-discriminant with $K_B \le C_2$). Tables~\ref{tab:semi} and~\ref{tab:higher} summarize representative collapse factors relative to full $|\SL(2,\mathbb{Z}/d\mathbb{Z})|$.
+\item \textbf{AST Self-Audit:} Parses \texttt{verify\_round267.py} and confirms zero forbidden imports and zero floating-point/complex literals or calls.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Representative odd semiprimes $d = pq > 15$: unconditional \emph{non-coprime} stabilizer order bound $|H| \mid q(q^2-1)$ (non-twin) or $2q(q^2-1)$ (twin) versus full $|\SL(2,\mathbb{Z}/d\mathbb{Z})|$.}
+\label{tab:semi}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$d = p\cdot q$ & Type & Kernel $K_q$ & Unc.\ $|H| \mid$ & Full $|\SL(2,\mathbb{Z}/d\mathbb{Z})|$ & Collapse Factor \\
+\midrule
+$21 = 3\cdot 7$   & non-twin & $\{I_{21}\}$ & $336$    & $8{,}064$          & $\ge 24\times$ \\
+$35 = 5\cdot 7$   & twin     & $\le C_2$    & $672$    & $40{,}320$         & $\ge 60\times$ \\
+$55 = 5\cdot 11$  & non-twin & $\{I_{55}\}$ & $1{,}320$  & $158{,}400$        & $\ge 120\times$ \\
+$77 = 7\cdot 11$  & non-twin & $\{I_{77}\}$ & $1{,}320$  & $443{,}520$        & $\ge 336\times$ \\
+$143 = 11\cdot 13$ & twin    & $\le C_2$    & $4{,}368$  & $2{,}882{,}880$    & $\ge 660\times$ \\
+$221 = 13\cdot 17$ & non-twin & $\{I_{221}\}$ & $4{,}896$ & $10{,}692{,}864$   & $\ge 2{,}184\times$ \\
+$323 = 17\cdot 19$ & twin    & $\le C_2$    & $13{,}680$ & $33{,}488{,}640$   & $\ge 2{,}448\times$ \\
+$899 = 29\cdot 31$ & twin    & $\le C_2$    & $59{,}520$ & $724{,}953{,}600$  & $\ge 12{,}180\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Representative higher two-prime-power dimensions $d = p^e q^f$ ($p^e < q^f$, $q \nmid (p^2-1)$): unconditional \emph{non-coprime} kernel collapse versus full $|\SL(2,\mathbb{Z}/d\mathbb{Z})|$.}
+\label{tab:higher}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$d = p^e \cdot q^f$ & Type & Kernel $K_B$ & Unc.\ $|H| \mid$ & Full $|\SL(2,\mathbb{Z}/d\mathbb{Z})|$ & Collapse Factor \\
+\midrule
+$75 = 3 \cdot 5^2$     & non-sq & $\{I_{75}\}$   & $15{,}000$  & $360{,}000$          & $\ge 24\times$ \\
+$175 = 7 \cdot 5^2$    & non-sq & $\{I_{175}\}$  & $15{,}000$  & $5{,}040{,}000$      & $\ge 336\times$ \\
+$325 = 13 \cdot 5^2$   & non-sq & $\{I_{325}\}$  & $15{,}000$  & $32{,}760{,}000$     & $\ge 2{,}184\times$ \\
+$425 = 17 \cdot 5^2$   & non-sq & $\{I_{425}\}$  & $15{,}000$  & $73{,}440{,}000$     & $\ge 4{,}896\times$ \\
+$575 = 23 \cdot 5^2$   & sq     & $\le C_2$      & $30{,}000$  & $182{,}160{,}000$    & $\ge 6{,}072\times$ \\
+$1{,}225 = 5^2\cdot 7^2$ & non-sq & $\{I_{1225}\}$ & $115{,}248$ & $1{,}728{,}720{,}000$ & $\ge 15{,}000\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Scope and Prior Work}
+This supplement builds on the preceding R233 odd-order and R234 scalar-involution results and the R238 local order-four exclusion in the same project. It does not assert existence, the general Zauner conjecture, or unrestricted stabilizer cyclicity in arbitrary dimensions. The aligned-SIC constructions of Appleby, Flammia, McConnell and Yard (arXiv:1707.09911) and the prime-dimensional Clifford study of Zhu (arXiv:1003.3591) are separate settings.
+
+\section{Acknowledgments and Formalization Status}
+
+AI assistance was used in mathematical development, proof review, typesetting, and exact integer verification. The computational checks verify finite arithmetic tests, not the general theorems. \textbf{Formalization status: Unformalized} (no Lean~4 formalization is claimed or included in this submission).
+
+{\raggedright
+\begin{thebibliography}{9}
+
+\bibitem{Appleby2005}
+D.~M. Appleby, ``Symmetric informationally complete-positive operator valued measures and the extended Clifford group,'' \emph{J. Math. Phys.} \textbf{46} (2005), 052107.
+
+\bibitem{ScottGrassl2010}
+A.~J. Scott and M.~Grassl, ``Symmetric informationally complete positive-operator-valued measures: A new computer study,'' \emph{J. Math. Phys.} \textbf{51} (2010), 042203.
+
+\bibitem{Zauner1999}
+G.~Zauner, \emph{Quantendesigns: Grundz\"uge einer nichtkommutativen Designtheorie}, Ph.D. thesis, Universit\"at Wien, 1999; English translation in \emph{Int. J. Quantum Inf.} \textbf{9} (2011), 445--507.
+
+\end{thebibliography}
+}
+
+\end{document}
+

@@ -1,0 +1,3 @@
+PASS: independent original-swap sectors; exact matrix entries per dimension: [1296, 10000, 50625, 194481]
+PASS: rational sector ratios, all-dimension symbolic sign identities, and arbitrary-companion endpoints at d=6,...,17
+PASS: signed pair interpolation and the rank-six constants

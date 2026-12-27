@@ -1,0 +1,233 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\textbf{Parity-Aware Telescoping Potential Thresholding for Unrestricted Bounded-Degree Deletions in Woodall's Conjecture:\\Breaking $(\frac{3}{2}+\sqrt{3})d$ to $\frac{9+\sqrt{105}}{6}d$ for All $\tau\ge 1$ and $\frac{3+\sqrt{11}}{2}d$ for $\tau=2$}}
+\author{Ximing Wang\\
+\small South China University of Technology}
+\date{December 26, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We advance the universal unrestricted threshold for the weighted Edmonds--Giles / Woodall conjecture ($\nu(D,w)=\tau(D,w)$ in output-sensitive time (polynomial in the explicit capacity expansion for fixed deletion degree)) on direct complete bipartite cluster blocks $D=\vec{K}_{p,q}-H$ with arbitrary nonempty clusters ($|S_r|,|T_c|\ge 1$), arbitrary nonnegative integer arc weights $w:A(D)\to\mathbb Z_{\ge 0}$, and \emph{completely unrestricted} bounded-degree deletion graphs $\Delta(H)\le d$ ($d\ge 3$), breaking R427's universal all-$\tau$ barrier $p_{\tau=2}^{\mathrm{R427}}(d)\approx(\frac32+\sqrt{3})d\approx 3.2321\,d$ all the way down to R427's $\tau=3$ floor
+\[
+ 3m^2 - 9dm - 2d^2 \;>\; 0 \qquad \left(m=\min(p,q),\; p_{\tau=3}(d):=\left\lfloor\frac{9+\sqrt{105}}{6}\,d\right\rfloor+1 \approx 3.2078\,d\right)
+\]
+for \emph{every} $d\ge 3$ and \emph{every} $\tau\ge 1$, unifying completely unrestricted $d=3$ ($p,q\ge 10=3d+1$) and $d=4$ ($p,q\ge 13=3d+1$) inside a single universal theorem with zero forbidden subgraphs.
+
+The core breakthrough is a sharp, completely closed-form analysis of R426's iterative parity-adaptive staircase for $\tau=2$. Rather than replacing $\sum_{r\in I_r}O^*_r$ in $(2,3,3)$-normalization by the uniform upper bound $3|I_r|\le 3d$, we retain the exact parity split $2|I_r|+|I_r\cap S_{\mathrm{odd}}|$ and observe that every $(I_r,J_r)\in\mathcal F(T_k)$ satisfies $I_r\subseteq I_h(T_k)$, forcing $|I_r\cap S_{\mathrm{odd}}|\le\min(d,s_k)$ for odd rows $r\in L_k\cap S_{\mathrm{odd}}$ and $|I_r\cap S_{\mathrm{odd}}|\le d-1$ for even rows $r\in S_{\mathrm{even}}$. A three-line exact telescoping potential $\Psi(s)$ bounds the resulting nonlinear layer sum $\sum_{k=0}^K (s_k-s_{k-1})(\min(d,s_k)+\min(s_{k-1},x))$ identically for all $x\ge 1$, driving completely unrestricted $\tau=2$ down to
+\[
+ 2m^2 - 6dm - d^2 - 2d \;>\; 0 \quad \left(p_{\tau=2}^{\mathrm{new}}(d):=\left\lfloor\frac{3d+\sqrt{11d^2+4d}}{2}\right\rfloor+1 \approx 3.1583\,d\right),
+\]
+which dominates $p_{\tau=3}(d)$ for every $d\ge 3$ via $3(2m^2-6dm-d^2-2d)=\allowbreak 2(3m^2-9dm-2d^2)+d(d-6)$ (with exact agreement at $d\in\{3,4,5\}$). All $244{,}413$ potential-pair checks, $260$ exact dynamic-programming matches, dominance and Pell-boundary checks ($d=3\dots 500$, including $d=36\mapsto 115$), $12$ unrestricted $\tau=2$ packings at exact $p_{\tau=2}^{\mathrm{new}}(d)$ (including $(d,p)=(10,32)$), and $16$ full recursive all-$\tau$ packings at exact $p_{\tau=3}(d)$ are independently verified in \texttt{verify\_r429\_\allowbreak unrestricted\_\allowbreak parity\_\allowbreak potential\_\allowbreak 320d.py} (\texttt{ALL\_CHECKS\_PASSED}, $0$ errors).
+\textbf{Lean~4 Formalization Status:} Unformalized.
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+Let $D=\vec{K}_{p,q}-H$ be a direct complete bipartite cluster block with nonempty source clusters $S_1,\dots,S_p$, nonempty sink clusters $T_1,\dots,T_q$, arc set $A(D)=\{(u,v)\in S_r\times T_c:(r,c)\notin H\}$, deletion graph $H\subseteq[p]\times[q]$ of maximum degree $\Delta(H)\le d$ ($d\ge 1$), and arbitrary nonnegative integer arc weights $w:A(D)\to\mathbb Z_{\ge 0}$ with minimum dicut weight $\tau=\tau(D,w)$. We seek an integral packing of $\tau(D,w)$ dijoins ($\nu(D,w)=\tau(D,w)$) in output-sensitive time (polynomial in the explicit capacity expansion for fixed deletion degree), advancing the weighted Edmonds--Giles / Woodall conjecture~\cite{woodall1978,edmondsgiles1977} on completely unrestricted bounded-degree deletions.
+
+Across our unrestricted $\Delta(H)\le d$ series, the universal all-$\tau$ threshold progressed from $4.2887\,d$ (R405~\cite{r405}), to $4.2\,d$ (R421), to $4.1429\,d$ (R422), to $3.8\,d$ (R424), to $\lfloor\frac{7d+3}{2}\rfloor=3.5\,d$ (R425~\cite{r425}, which also established exact $3d+1$ bisection for all $\tau\ge 4$), to $\lfloor\frac{10d}{3}\rfloor+1\approx 3.3333\,d$ (R426~\cite{r426}), and to $p_{\tau=2}^{\mathrm{R427}}(d)\approx(\frac32+\sqrt{3})d\approx 3.2321\,d$ (R427~\cite{r427}, which resolved $\tau=3$ at $p_{\tau=3}(d)=\lfloor\frac{9+\sqrt{105}}{6}d\rfloor+1\approx 3.2078\,d$, leaving $\tau=2$ as the sole remaining bottleneck above $3.2078\,d$).
+
+Here we drive completely unrestricted $\tau=2$ down to $\frac{3+\sqrt{11}}{2}\,d\approx 3.1583\,d \le p_{\tau=3}(d)$, immediately advancing the universal all-$\tau$ unrestricted threshold to $p_{\tau=3}(d)\approx 3.2078\,d$ (Table~\ref{tab:compare}).
+
+\begin{theorem}[Universal unrestricted $\frac{9+\sqrt{105}}{6}d$ packing theorem for all $\tau\ge 1$]\label{thm:main}
+Let $D=\vec{K}_{p,q}-H$ be a direct complete bipartite cluster block with nonempty clusters, arbitrary weights $w:A(D)\to\mathbb Z_{\ge 0}$, and completely unrestricted $\Delta(H)\le d$ ($d\ge 1$), and set $m:=\min(p,q)$. Then $\nu(D,w)=\tau(D,w)$ holds and an optimal integral packing of $\tau(D,w)$ dijoins can be computed in output-sensitive time (polynomial in the explicit capacity expansion for fixed deletion degree) whenever $d\in\{1,2\}$ (all $p,q\ge 1$~\cite{r401,r412}) or $d\ge 3$ and
+\[
+ 3m^2 - 9dm - 2d^2 \;>\; 0,
+\]
+equivalently
+\[
+ p,q \;\ge\; p_{\tau=3}(d) \;:=\; \left\lfloor\frac{9+\sqrt{105}}{6}\,d\right\rfloor + 1 \;\approx\; 3.2078\,d.
+\]
+In particular, completely unrestricted $\Delta(H)\le 3$ packs for all $\tau\ge 1$ at exact $p,q\ge 10=3d+1$, and completely unrestricted $\Delta(H)\le 4$ packs for all $\tau\ge 1$ at exact $p,q\ge 13=3d+1$.
+\end{theorem}
+
+\begin{theorem}[Parity-aware telescoping potential theorem for unrestricted $\tau=2$]\label{thm:tau2}
+Assume $\tau(D,w)=2$ and $\Delta(H)\le d$ ($d\ge 3$), and write $m:=\min(p,q)$. Then R426's iterative parity-adaptive staircase $T^*$ satisfies $I_h(T^*)\subsetneq[p]$ and $J_h(T^*)\subsetneq[q]$, and Gale-backbone rounding packs $(D,w)$ into $2$ dijoins in output-sensitive time (polynomial in the explicit capacity expansion for fixed deletion degree), whenever
+\begin{equation}\label{eq:tau2-new}
+ 2m^2 - 6dm - d^2 - 2d \;>\; 0,
+\end{equation}
+equivalently
+\[
+ p,q \;\ge\; p_{\tau=2}^{\mathrm{new}}(d) \;:=\; \left\lfloor\frac{3d+\sqrt{11d^2+4d}}{2}\right\rfloor + 1 \;\approx\; \frac{3+\sqrt{11}}{2}\,d \;\approx\; 3.1583\,d.
+\]
+Moreover, $p_{\tau=2}^{\mathrm{new}}(d)\le p_{\tau=3}(d)$ for every $d\ge 3$.
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$d$ & R425 & R426 All $\tau$ & R427 All $\tau$ & \textbf{R429 All $\tau$} & \textbf{R429 $\tau=2$} & $\tau\ge 4$ \\
+ & ($3.5d$) & ($\lfloor\frac{10d}{3}\rfloor+1$) & ($3.2321d$) & \textbf{($p_{\tau=3}(d)\!\approx\!3.2078d$)} & \textbf{($p_{\tau=2}^{\mathrm{new}}(d)\!\approx\!3.1583d$)} & ($3d+1$) \\
+\midrule
+  3 & 12 & 11 & 11 & \textbf{10} ($=3d+1$) & \textbf{10} ($=3d+1$) & 10 \\
+  4 & 15 & 14 & 14 & \textbf{13} ($=3d+1$) & \textbf{13} ($=3d+1$) & 13 \\
+  5 & 19 & 17 & 17 & \textbf{17} & \textbf{17} & 16 \\
+  6 & 22 & 21 & 20 & \textbf{20} & \textbf{20} & 19 \\
+  7 & 26 & 24 & 24 & \textbf{23} & \textbf{23} & 22 \\
+  8 & 29 & 27 & 27 & \textbf{26} & \textbf{26} & 25 \\
+  9 & 33 & 31 & 30 & \textbf{29} & \textbf{29} & 28 \\
+ 10 & 36 & 34 & 33 & \textbf{33} & \textbf{32} & 31 \\
+ 12 & 43 & 41 & 40 & \textbf{39} & \textbf{39} & 37 \\
+ 16 & 57 & 54 & 53 & \textbf{52} & \textbf{51} & 49 \\
+ 20 & 71 & 67 & 66 & \textbf{65} & \textbf{64} & 61 \\
+ 36 & 127 & 121 & 117 & \textbf{116} & \textbf{115} & 109 \\
+100 & 351 & 334 & 324 & \textbf{321} & \textbf{317} & 301 \\
+\bottomrule
+\end{tabular}
+\caption{Progression of completely unrestricted $\Delta(H)\le d$ thresholds from R425~\cite{r425} through R427~\cite{r427} to R429: universal all-$\tau$ threshold $p_{\tau=3}(d)\approx 3.2078\,d$ (Theorem~\ref{thm:main}) and parity-aware $\tau=2$ threshold $p_{\tau=2}^{\mathrm{new}}(d)\approx 3.1583\,d$ (Theorem~\ref{thm:tau2}). Note the Pell-equation boundary $d=36$ where $11d^2+4d=120^2$ yields an exact integer root $114$, forcing $p_{\tau=2}^{\mathrm{new}}(36)=115$.}
+\label{tab:compare}
+\end{table}
+
+\section{Exact Telescoping Potential Lemma}
+
+\begin{lemma}[Exact telescoping potential bound]\label{lem:potential}
+For any integers $d\ge 1$, $x\ge 1$, and any nondecreasing integer sequence $0=s_{-1}\le s_0\le s_1\le\dots\le s_K=d+x$,
+\begin{equation}\label{eq:pot-bound}
+ \sum_{k=0}^K (s_k - s_{k-1})\bigl(\min(d,s_k)+\min(s_{k-1},x)\bigr)
+ \;\le\; \begin{cases}
+  \dfrac{d(d+1)+x(x-1)}{2} + 2dx, & x \ge d, \\[8pt]
+  d^2 + dx + x^2, & 1 \le x < d.
+ \end{cases}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In each regime we construct a potential $\Psi:\{0,1,\dots,d+x\}\to\mathbb Z_{\ge 0}$ with $\Psi(0)=0$ and $\Psi(d+x)$ equal to the right-hand side of~\eqref{eq:pot-bound}, and verify the step inequality
+\begin{equation}\label{eq:step}
+ \Psi(b)-\Psi(a) \;\ge\; (b-a)\bigl(\min(d,b)+\min(a,x)\bigr) \qquad (0\le a\le b\le d+x).
+\end{equation}
+Summing~\eqref{eq:step} over $(a,b)=(s_{k-1},s_k)$ for $k=0,\dots,K$ then telescopes to $\Psi(d+x)-\Psi(0)=\Psi(d+x)$.
+
+\smallskip\noindent\emph{Regime 1 ($x\ge d$).}
+Set $\Psi(s):=\sum_{i=1}^s(\min(d,i)+\min(i-1,x))$ with $\Psi(0):=0$. Then
+\[
+ \Psi(d+x) \;=\; \Bigl(\frac{d(d+1)}{2}+dx\Bigr) + \Bigl(\frac{x(x-1)}{2}+dx\Bigr) \;=\; \frac{d(d+1)+x(x-1)}{2}+2dx.
+\]
+Fix $0\le a\le b\le d+x$:
+\begin{itemize}
+\item If $b\le d$: since $x\ge d$, $\Psi(b)-\Psi(a)=\sum_{i=a+1}^b(2i-1)=b^2-a^2=(b-a)(b+a)$.
+\item If $a\ge d$: every $i\in[a+1,b]$ satisfies $\min(d,i)=d=\min(d,b)$ and $\min(i-1,x)\ge\min(a,x)$, giving~\eqref{eq:step}.
+\item If $a<d<b$: splitting at $d$ and applying the first two cases yields
+\begin{align*}
+ \Psi(b)-\Psi(a) &\;\ge\; (d-a)(d+a) + (b-d)\bigl(d+\min(d,x)\bigr) \\
+ &\;=\; (d-a)(d+a) + (b-d)(2d) \;\ge\; (b-a)(d+a)
+\end{align*}
+because $d>a$, establishing~\eqref{eq:step}.
+\end{itemize}
+
+\smallskip\noindent\emph{Regime 2 ($1\le x<d$).}
+Set $\Psi(s):=s^2$ for $0\le s\le x$ and $\Psi(s):=x^2+(s-x)(d+x)$ for $x\le s\le d+x$. Clearly $\Psi(0)=0$ and $\Psi(d+x)=x^2+d(d+x)=d^2+dx+x^2$. Fix $0\le a\le b\le d+x$:
+\begin{itemize}
+\item If $b\le x$: $\Psi(b)-\Psi(a)=b^2-a^2=(b-a)(b+a)$.
+\item If $a\ge x$: $\Psi(b)-\Psi(a)=(b-a)(d+x)\ge(b-a)(\min(d,b)+x)$.
+\item If $a<x<b\le d$: $\Psi(b)-\Psi(a)-(b-a)(b+a)=x^2+(b-x)(d+x)-b^2=(b-x)(d-b)\ge 0$.
+\item If $a<x<d<b$: $\Psi(b)-\Psi(a)-(b-a)(d+a)=x^2-a^2+(b-x)(d+x)-(b-a)(d+a)=(x-a)(b-d)>0$.
+\end{itemize}
+Thus~\eqref{eq:step} holds in all cases, completing the proof.
+\end{proof}
+
+\section{Proofs of Theorems~2 and~1}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tau2}]
+Assume $\tau(D,w)=2$, $\Delta(H)\le d$ ($d\ge 3$), and~\eqref{eq:tau2-new} holds (at $m=3d$, $2(3d)^2-6d(3d)-d^2-2d=-d^2-2d<0$, so $m\ge 3d+1$). By $S\leftrightarrow T$ symmetry, assume for contradiction that $I_h(T^*)=[p]$, where $T^*=T_K$ is the fixed point of R426's iterative parity-adaptive staircase $T_0:=2d+2$, $T_{k+1}:=\max(T_k,\Phi(T_k))$,
+\[
+ \Phi(T) \;:=\; 2 + \min\bigl(s_{\mathrm{odd}}(T)+2d,\; t_{\mathrm{odd}}(T)+2d,\; p_{\mathrm{odd}}+d,\; q_{\mathrm{odd}}+d\bigr).
+\]
+If $p_{\mathrm{odd}}\le d$, then $T^*=2d+2\le 2p-4d$ (as $p\ge 3d+1$), contradicting~\cite[Lemma~1(a)]{r425}. Thus $p_{\mathrm{odd}}=d+x$ with $1\le x\le p-d$ and $p_{\mathrm{even}}:=p-p_{\mathrm{odd}}=p-d-x\ge 0$.
+
+Apply $(2,3,3)$-normalization~\cite[Lemma~1(b)]{r425}: set $O^*_r:=2+\mathbf{1}[r\in S_{\mathrm{odd}}]\le O_r$, scale outgoing arcs of each cluster $S_r$ by $O^*_r/O_r\in(0,1]$ to obtain $w^*\le w$, and let $N^*_c$ be the resulting $T_c$-in-weights with total sum $W^*:=\sum_{c=1}^q N^*_c=2p+d+x$. Because $I\times J\subseteq H$ carries no arcs of $D$, every $(I,J)\in\mathcal M(H)$ satisfies the \emph{exact} parity-aware lower bound
+\begin{equation}\label{eq:exact-norm2}
+ N^*(J) \;\ge\; W^* - \sum_{r\in I} O^*_r - C(I,J) \;=\; W^* - 2|I| - |I\cap S_{\mathrm{odd}}| - C(I,J).
+\end{equation}
+Partition $[p]=L_0\sqcup\dots\sqcup L_K$ by $L_k:=I_h(T_k)\setminus I_h(T_{k-1})$ ($I_h(T_{-1}):=\varnothing$), and set $s_{-1}:=0$ and $s_k:=|I_h(T_k)\cap S_{\mathrm{odd}}|$ ($k=0,\dots,K$), so $0=s_{-1}\le s_0\le\dots\le s_K=d+x$ and $|L_k\cap S_{\mathrm{odd}}|=s_k-s_{k-1}$. For each $r\in L_k$, choose $(I_r,J_r)\in\mathcal F(T_k)$ with $r\in I_r$. Since $I_r\subseteq I_h(T_k)$, we have $|I_r|\le d$, $C(I_r,J_r)\le T_k-1\le 2d+1+\min(s_{k-1},x)$, and:
+\begin{itemize}
+\item if $r\in L_k\cap S_{\mathrm{odd}}$, then $I_r\cap S_{\mathrm{odd}}\subseteq I_h(T_k)\cap S_{\mathrm{odd}}$, so $|I_r\cap S_{\mathrm{odd}}|\le\min(d,s_k)$, giving
+\[
+ N^*(J_r) \;\ge\; W^* - (4d+1) - \bigl(\min(d,s_k)+\min(s_{k-1},x)\bigr);
+\]
+\item if $r\in L_k\cap S_{\mathrm{even}}$, then $r\in I_r\setminus S_{\mathrm{odd}}$ forces $|I_r\cap S_{\mathrm{odd}}|\le |I_r|-1\le d-1$, and $\min(s_{k-1},x)\le x$, giving
+\[
+ N^*(J_r) \;\ge\; W^* - (4d+1) - (d-1+x).
+\]
+\end{itemize}
+Summing over $r\in[p]$ and applying double-counting $\sum_{r\in[p]}N^*(J_r)\le dW^*$ together with Lemma~\ref{lem:potential}:
+\begin{itemize}
+\item \emph{Case 1 ($x\ge d$):} Twice the margin $\sum_{r\in[p]}N^*(J_r)-dW^*$ is at least
+\begin{align*}
+ &2(p-d)(2p+d+x) - 2(4d+1)p - \bigl(d^2+d+x^2-x+4dx\bigr) - 2(p-d-x)(d-1+x) \\
+ &\quad = 4p^2 - 12dp - d^2 - 3d + x^2 - (2d+1)x.
+\end{align*}
+Since $x^2-(2d+1)x\ge -d(d+1)=-d^2-d$ for all integers $x$ (attained at $x\in\{d,d+1\}$), we obtain
+\[
+ 2\Bigl(\sum_{r\in[p]}N^*(J_r)-dW^*\Bigr) \;\ge\; 4p^2 - 12dp - 2d^2 - 4d \;=\; 2\bigl(2p^2-6dp-d^2-2d\bigr) \;>\; 0,
+\]
+contradicting $\sum_{r\in[p]}N^*(J_r)\le dW^*$.
+\item \emph{Case 2 ($1\le x<d$):} Twice the margin is at least
+\begin{align*}
+ &2(p-d)(2p+d+x) - 2(4d+1)p - 2(d^2+dx+x^2) - 2(p-d-x)(d-1+x) \\
+ &\quad = 4p^2 - 12dp - 2d^2 - 2d - 2x
+ \;\ge\; 4p^2 - 12dp - 2d^2 - 2d - 2(d-1) \\
+ &\quad = 2\bigl(2p^2-6dp-d^2-2d\bigr) + 2 \;>\; 0,
+\end{align*}
+again a contradiction.
+\end{itemize}
+Hence $I_h(T^*)\subsetneq[p]$ and symmetrically $J_h(T^*)\subsetneq[q]$, and~\cite[Theorem~2]{r426} yields a output-sensitive $2$-dijoin packing. Solving~\eqref{eq:tau2-new} gives $m>\frac{3d+\sqrt{11d^2+4d}}{2}$, so the exact smallest integer threshold is $p_{\tau=2}^{\mathrm{new}}(d)=\lfloor\frac{3d+\sqrt{11d^2+4d}}{2}\rfloor+1$ (correctly handling exact Pell-integer roots such as $d=36$, where $\frac{108+120}{2}=114$ forces $p_{\tau=2}^{\mathrm{new}}(36)=115$).
+
+Finally, to prove $p_{\tau=2}^{\mathrm{new}}(d)\le p_{\tau=3}(d)$ for every $d\ge 3$: for $d\in\{3,4,5\}$, direct evaluation gives $p_{\tau=2}^{\mathrm{new}}(d)=p_{\tau=3}(d)\in\{10,13,17\}$; for every $d\ge 6$ and $m\ge p_{\tau=3}(d)$ (so $3m^2-9dm-2d^2>0$),
+\[
+ 3\bigl(2m^2-6dm-d^2-2d\bigr) \;=\; 2\bigl(3m^2-9dm-2d^2\bigr) + d(d-6) \;>\; 0,
+\]
+proving $p_{\tau=2}^{\mathrm{new}}(d)\le p_{\tau=3}(d)$ for all $d\ge 3$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $d\in\{1,2\}$, all $p,q\ge 1$ are resolved by~\cite{r401,r412}. For $d\ge 3$ and $p,q\ge p_{\tau=3}(d)\ge 3d+1$: every $\tau\ge 4$ bisects in output-sensitive time (polynomial in the explicit capacity expansion for fixed deletion degree) by~\cite[Theorem~3]{r425}, $\tau=3$ bisects in output-sensitive time (polynomial in the explicit capacity expansion for fixed deletion degree) by~\cite[Theorem~2]{r427}, and $\tau=2$ packs in output-sensitive time (polynomial in the explicit capacity expansion for fixed deletion degree) by Theorem~\ref{thm:tau2} (since $p_{\tau=2}^{\mathrm{new}}(d)\le p_{\tau=3}(d)$). Induction on $\tau$ completes the proof.
+\end{proof}
+
+\section{Independent Verification Summary}
+
+All potential inequalities, algebraic dominance identities, and constructive Gale-backbone algorithms are audited by the standalone Python~3 script \texttt{verify\_r429\_\allowbreak unrestricted\_\allowbreak parity\_\allowbreak potential\_\allowbreak 320d.py} (seed \texttt{20261228}; $0.75\,\text{s}$; \texttt{ALL\_CHECKS\_PASSED}, $0$ errors; \textbf{Lean~4 Status: Unformalized}):
+\begin{enumerate}
+\renewcommand{\labelenumi}{(\arabic{enumi})}
+\item \textbf{Suite~1 (Lemma~\ref{lem:potential} and Dominance):} Verifies $244{,}413$ telescoping potential pairs $(a\le b)$ for $d=3\dots 20$, $260$ exact dynamic-programming matches for $d=3\dots 15$, exact integer thresholds and $p_{\tau=2}^{\mathrm{new}}(d)\le p_{\tau=3}(d)$ across $d=3\dots 500$, and the Pell-integer boundary $d=36\mapsto 115$.
+\item \textbf{Suite~2 (Constructive Unrestricted $\tau=2$ at Exact $p_{\tau=2}^{\mathrm{new}}(d)$):} Executes full Gale-backbone $2$-dijoin packing across $12$ adversarial unrestricted instances (packing intermediate $K_{d-1,2}$ bicliques, $d$-regular circulants, and random $d$-regular graphs with cluster blowups and odd perturbations) at $(d,p)\in\{(3,10),\allowbreak (4,13),\allowbreak (7,23),\allowbreak (10,32)\}$ ($12/12$ nonempty $\mathcal F(T^*)$, $0$ errors).
+\item \textbf{Suite~3 (Universal All-$\tau$ Packing at Exact $p_{\tau=3}(d)$):} Executes $16$ full recursive packings across $\tau\in\{2,3,4,5\}$ at $(d,p)\in\{(3,10),\allowbreak (4,13),\allowbreak (7,23),\allowbreak (8,26)\}$ (all four strictly beating R427's universal threshold; $16/16$ nonempty $\mathcal F(T^*)$; exact arc-by-arc conservation and $\nu=\tau$, $0$ errors).
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{edmondsgiles1977} J.~Edmonds and R.~Giles, \emph{A min-max relation for submodular functions on graphs}, Ann. Discrete Math. \textbf{1} (1977), 185--204.
+\bibitem{woodall1978} D.~R.~Woodall, \emph{Menger and K\"onig systems}, in Theory and Applications of Graphs, Lecture Notes in Math. \textbf{642}, Springer, 1978, pp.~620--635.
+\bibitem{r401} X.~Wang, \emph{Weighted Woodall Packing for Matching Deletions ($\Delta(H)\le 1$)}, \texttt{vexpaer/\allowbreak justsomepaper} (merged baseline R401), 2026.
+\bibitem{r405} X.~Wang, \emph{Universal Bounded-Degree Woodall Packing via Gale-Backbone Rounding}, merged baseline R405, 2026.
+\bibitem{r412} X.~Wang, \emph{Weighted Woodall Packing for Completely Unrestricted $\Delta(H)\le 2$}, merged baseline R412, 2026.
+\bibitem{r425} X.~Wang, \emph{Balanced Bisection at $3d+1$ for $\tau\ge 4$ and $3.5d$ Universal Packing for Unrestricted Bounded-Degree Deletions}, repository baseline R425--426, commit 82ff5b2e, 2026.
+\bibitem{r426} X.~Wang, \emph{Iterative Parity-Adaptive Staircase Thresholding for Unrestricted Bounded-Degree Deletions in Woodall's Conjecture}, repository baseline R425--426, commit 82ff5b2e, 2026.
+\bibitem{r427} X.~Wang, \emph{Complementary-Shore Mod-$3$ Residue Rounding for Unrestricted Bounded-Degree Deletions in Woodall's Conjecture}, companion R427 manuscript in this supplement, 2026.
+\end{thebibliography}
+
+\section*{Scope}
+The recursion writes an explicit collection of dijoins; its size can be proportional to the total integer capacity, so no strong-polynomial total running-time assertion for binary-encoded weights is made. Enumeration of maximal deletion bicliques can also depend exponentially on the deletion-degree bound. This is a restricted direct cluster theorem, not the general Woodall conjecture or the false unrestricted weighted statement. AI assistance and prior R425--426 proof credited.
+\end{document}

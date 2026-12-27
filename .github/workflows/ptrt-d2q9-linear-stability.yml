@@ -1,0 +1,103 @@
+name: Round 58 — D2Q9 P-TRT linear stability
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/ptrt-d2q9-linear-stability/**'
+      - '.github/workflows/ptrt-d2q9-linear-stability.yml'
+      - 'README.md'
+      - 'PRIORITY.md'
+  pull_request:
+    paths:
+      - 'papers/ptrt-d2q9-linear-stability/**'
+      - '.github/workflows/ptrt-d2q9-linear-stability.yml'
+      - 'README.md'
+      - 'PRIORITY.md'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Python dependencies
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --upgrade pip && python -m pip install -r papers/ptrt-d2q9-linear-stability/requirements.txt
+      - name: Install Lean toolchain
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check Lean source hygiene
+        working-directory: papers/ptrt-d2q9-linear-stability/lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          if grep -RInE '^[[:space:]]*(sorry|admit|axiom)([[:space:]]|$)' --include='*.lean' .; then
+            echo "Found an unfinished proof or custom axiom."
+            exit 1
+          fi
+      - name: Build Lean project
+        working-directory: papers/ptrt-d2q9-linear-stability/lean
+        run: |
+          lake clean
+          lake build
+          lake env lean PTRTStability.lean
+      - name: Run rational and numerical Python verification
+        run: python papers/ptrt-d2q9-linear-stability/verify_ptrt_stability.py
+      - name: Run exact symbolic Schur-Cohn verification
+        run: python papers/ptrt-d2q9-linear-stability/verify_schur_cohn_symbolic.py
+      - name: Install TeX Live
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y texlive-latex-base texlive-latex-recommended latexmk
+      - name: Compile manuscript
+        working-directory: papers/ptrt-d2q9-linear-stability
+        run: |
+          mkdir -p "$RUNNER_TEMP/ptrt-tex"
+          latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir="$RUNNER_TEMP/ptrt-tex" paper.tex
+          test -s "$RUNNER_TEMP/ptrt-tex/paper.pdf"
+      - name: Package release assets
+        run: |
+          set -euo pipefail
+          mkdir -p release-assets
+          cp "$RUNNER_TEMP/ptrt-tex/paper.pdf" release-assets/ptrt-d2q9-linear-stability.pdf
+          zip -qr release-assets/ptrt-d2q9-linear-stability-source.zip papers/ptrt-d2q9-linear-stability
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ptrt-d2q9-linear-stability-release-assets
+          path: release-assets/*
+  release:
+    if: github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: ptrt-d2q9-linear-stability-release-assets
+          path: release-assets
+      - name: Publish verified release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=ptrt-d2q9-linear-stability-v1.0.0
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" \
+              release-assets/ptrt-d2q9-linear-stability.pdf \
+              release-assets/ptrt-d2q9-linear-stability-source.zip \
+              papers/ptrt-d2q9-linear-stability/paper.tex \
+              papers/ptrt-d2q9-linear-stability/verify_ptrt_stability.py \
+              papers/ptrt-d2q9-linear-stability/verify_schur_cohn_symbolic.py \
+              --target "$GITHUB_SHA" --latest=false \
+              --title "D2Q9 P-TRT linear stability — Round 58 — v1.0.0" \
+              --notes-file papers/ptrt-d2q9-linear-stability/README.md
+          else
+            echo "Release $tag already exists; skipping."
+          fi

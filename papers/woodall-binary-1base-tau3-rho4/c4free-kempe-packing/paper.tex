@@ -1,0 +1,231 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Constructive Weighted Woodall Packing at $p, q \ge 2d + 2$ for $C_4$-Free $\Delta(H) \le d$ Bipartite Deletion Digraphs}
+\author{Ximing Wang\\
+\small South China University of Technology}
+\date{December 26, 2026}
+
+\hypersetup{pdfauthor={Ximing Wang}}
+\renewcommand{\labelitemi}{$\bullet$}
+\renewcommand{\labelitemii}{$\circ$}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that for every integer $d \ge 1$, every $p, q \ge 2d + 2$, every $C_4$-free bipartite deletion graph $H \subseteq K_{p,q}$ of maximum degree $\Delta(H) \le d$, every nonempty cluster blow-up $D$ of the direct orientation $\vec{K}_{p,q} - H$, and every nonnegative integer arc weight $w : A(D) \to \mathbb{Z}_{\ge 0}$, the maximum number $\nu(D, w)$ of $w$-weighted arc-disjoint dijoins equals the minimum $w$-weight $\tau(D, w)$ of a directed cut. An explicit packing of $\tau(D, w)$ dijoins is constructed in time polynomial in $|V(D)| + w(A(D))$ by K\"onig's edge-coloring theorem followed by at most $(p+q)\tau(D,w)$ two-color repair phases, each using finitely many alternating-path flips, without linear-programming rounding or circulation halving. The key new ingredient is a one-way Kempe trapping analysis for pairwise disjoint singleton-side stars, which eliminates the $3d + 1$ union-size bottleneck and lowers the symmetric $C_4$-free threshold to $2d + 2$ for every $d \ge 1$---improving the earlier $3d+1$ draft threshold by $d-1$ for $d\ge2$ (with equality for $d=1$), and improving the public $\lfloor 9d/2\rfloor+1$ symmetric threshold on the $C_4$-free class. Formalization status: unformalized in Lean~4.
+\end{abstract}
+
+\section{Introduction}
+
+Let $D = (V, A)$ be a weakly connected digraph. A \emph{directed cut} (\emph{dicut}) is an arc set $\delta^+(U)$ with $\emptyset \neq U \subsetneq V$ and $\delta^-(U) = \emptyset$; a \emph{dijoin} is an arc subset $J \subseteq A$ hitting every dicut. For nonnegative integer arc weights $w : A \to \mathbb{Z}_{\ge 0}$, let $\tau(D, w)$ be the minimum weight of a dicut and $\nu(D, w)$ the maximum number of dijoins (with multiplicity) using each arc $e \in A$ at most $w(e)$ times. Woodall's conjecture~\cite{Woodall1978} asserts $\nu(D, \mathbf{1}) = \tau(D, \mathbf{1})$, whereas the weighted Edmonds--Giles conjecture~\cite{EdmondsGiles1977} fails on Schrijver's $9 \times 9$ bipartite digraph~\cite{Schrijver1980}, which has deletion maximum degree $\Delta(H) = 7$.
+
+In the direct $S \to T$ complete bipartite cluster model, let $S = \bigsqcup_{i=1}^p S_i$ and $T = \bigsqcup_{j=1}^q T_j$ be partitions into nonempty vertex clusters, and let $H \subseteq \{1, \dots, p\} \times \{1, \dots, q\}$ be a bipartite deletion graph with $\Delta(H) \le d$. The digraph $D$ has vertex set $S \cup T$ and arc set
+\[
+A(D) := \bigl\{(u, v) \in S_i \times T_j : (i, j) \notin H\bigr\}.
+\]
+Previous symmetric thresholds establishing $\nu(D, w) = \tau(D, w)$ for all nonempty blow-ups and all $w \ge 0$ progressed from binary-halving circulation bounds at $p, q \ge \lfloor 9d/2 \rfloor + 1$ and $p, q \ge \lfloor (4 + \frac{\sqrt{3}}{6})d \rfloor + 2 \approx 4.289\,d$ (unrestricted $\Delta(H) \le d$), to $p, q \ge \lfloor \frac{3 + \sqrt{17}}{2}\,d \rfloor + 1 \approx 3.562\,d$ ($C_4$-free circulation), and recently to $p, q \ge 3d + 1$ ($C_4$-free Kempe repair). In the $3d + 1$ Kempe proof, the sole bottleneck requiring $p, q > 3d$ was the crude union bound $|A_0 \cup A_1 \cup A_2| \le 3d$ when three maximal stars $(A_0, B_0), (A_1, B_1), (A_2, B_2)$ have pairwise disjoint $T$-sets $B_0, B_1, B_2$.
+
+In this paper, we remove that $3d$ union bottleneck completely: whenever $|A_0|, |A_1|, |A_2| \ge 2$ in a $C_4$-free graph $H$, the $T$-sets $B_0, B_1, B_2$ must be pairwise distinct singletons, and a one-way trapping invariant along the disjoint Kempe paths $P_{v_1}, P_{v_2} \subseteq G_2$ forces either $|T \setminus T_{B_0 \cup B_1 \cup B_2}| \le 2$ (when $A_1 \cap A_2 = \emptyset$) or $|A_0 \setminus (A_1 \cup A_2)| \le 2$ (when $A_1 \cap A_2 \neq \emptyset$). This drops the $C_4$-free threshold all the way down to $p, q \ge 2d + 2$, matching the sufficient integer floor used in Claim~1 (not a claim of optimality of the packing threshold).
+
+\begin{theorem}[Constructive $C_4$-Free $\Delta(H) \le d$ Packing at $p, q \ge 2d + 2$]\label{thm:c4free2d2}
+Let $d \ge 1$ and $p, q \ge 2d + 2$. Let $H \subseteq \{1, \dots, p\} \times \{1, \dots, q\}$ be any $C_4$-free bipartite graph with $\Delta(H) \le d$, let $D$ be any nonempty cluster blow-up of $\vec{K}_{p,q} - H$, and let $w : A(D) \to \mathbb{Z}_{\ge 0}$ be any nonnegative integer arc weight. Then
+\[
+\nu(D, w) = \tau(D, w),
+\]
+and an explicit $w$-weighted packing of $\tau(D, w)$ dijoins can be constructed in time polynomial in $|V(D)| + w(A(D))$.
+\end{theorem}
+
+\section{Exact Dicut Characterization and the \texorpdfstring{$\tau = 2$}{tau = 2} Repair Lemma}
+
+Let $\mathcal{M}(H)$ denote the family of maximal bicliques $(A, B)$ of $H$ with $\emptyset \neq A \subseteq \{1,\dots,p\}$, $\emptyset \neq B \subseteq \{1,\dots,q\}$, and $A \times B \subseteq H$. For $(A, B) \in \mathcal{M}(H)$, define
+\[
+S_A := \bigsqcup_{i \in A} S_i, \qquad T_B := \bigsqcup_{j \in B} T_j, \qquad E_{A,B} := E(S \setminus S_A,\, T \setminus T_B).
+\]
+
+\begin{lemma}[Exact Dicut-Inclusion]\label{lem:dicuts}
+An arc subset $J \subseteq A(D)$ is a dijoin of $D$ if and only if: (1) $\deg_J^+(u) \ge 1$ for every $u \in S$; (2) $\deg_J^-(v) \ge 1$ for every $v \in T$; and (3) $J \cap E_{A,B} \neq \emptyset$ for every $(A, B) \in \mathcal{M}(H)$.
+\end{lemma}
+
+\begin{proof}
+Necessity holds since $\{u\}$ ($u \in S$), $V \setminus \{v\}$ ($v \in T$), and $U_{A,B} := (S \setminus S_A) \cup T_B$ ($(A, B) \in \mathcal{M}(H)$) are dicut shores with dicuts $\delta^+(u)$, $\delta^-(v)$, and $E_{A,B}$. For sufficiency, let $U \subsetneq V$ be any nonempty dicut shore ($\delta^-(U) = \emptyset$). If $U \subseteq S$ or $S \subseteq U$, then $\delta^+(U)$ contains $\delta^+(u)$ or $\delta^-(v)$. Otherwise $A' := \{i : S_i \setminus U \neq \emptyset\}$ and $B' := \{j : T_j \cap U \neq \emptyset\}$ are nonempty and satisfy $A' \times B' \subseteq H$; choosing $(A, B) \in \mathcal{M}(H)$ containing $(A', B')$ yields $E_{A,B} \subseteq \delta^+(U)$.
+\end{proof}
+
+Because $H$ is $C_4$-free and $\Delta(H) \le d$, every $(A, B) \in \mathcal{M}(H)$ is a star (either $|A| = 1, |B| \le d$ or $|A| \le d, |B| = 1$), so $|\mathcal{M}(H)| \le p + q$. Moreover, any two maximal bicliques $(A_r, B_r), (A_s, B_s) \in \mathcal{M}(H)$ satisfy
+\begin{equation}\label{eq:degd-int}
+B_r \cap B_s \neq \emptyset \implies |A_r \cup A_s| \le d, \qquad A_r \cap A_s \neq \emptyset \implies |B_r \cup B_s| \le d,
+\end{equation}
+because any $j \in B_r \cap B_s$ satisfies $A_r \cup A_s \subseteq N_H(j)$ and $|N_H(j)| \le d$.
+
+\begin{lemma}[$\tau = 2$ Subset-Covering Coloring for $C_4$-Free $\Delta(H) \le d$, $p, q \ge 2d + 2$]\label{lem:tau2}
+Let $G = (S \cup T, E)$ be a bipartite multigraph with nonempty cluster partitions $S = \bigsqcup_{i=1}^p S_i$, $T = \bigsqcup_{j=1}^q T_j$ where $p, q \ge 2d + 2$, and $C_4$-free forbidden cluster pairs $H \subseteq \{1,\dots,p\} \times \{1,\dots,q\}$ with $\Delta(H) \le d$ ($E(S_i, T_j) = \emptyset$ for $(i, j) \in H$). Let $R \subseteq \mathcal{M}(H)$. Assume $\deg_G(v) \ge 2$ for every $v \in S \cup T$ and $|E_{A,B}| \ge 2$ for every $(A, B) \in R$. Then $E$ admits a $2$-edge-coloring $c : E \to \{\mathrm{Red}, \mathrm{Blue}\}$ such that:
+\begin{enumerate}
+\item[(V)] every vertex $v \in S \cup T$ is incident to at least one Red edge and at least one Blue edge; and
+\item[(C)] for every $(A, B) \in R$, $E_{A,B}$ contains at least one Red edge and at least one Blue edge.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+A $2$-coloring satisfying~(V) exists by splitting each vertex $v \in S \cup T$ of degree $d(v) \ge 2$ into one copy of degree $2$ and $d(v) - 2$ degree-$1$ leaves and applying K\"onig's edge-coloring theorem. For any $2$-coloring $c$ satisfying~(V), set
+\[
+\mathrm{bad}(c) := \bigl\{\bigl((A, B), \alpha\bigr) \in R \times \{\mathrm{Red}, \mathrm{Blue}\} : c^{-1}(\alpha) \cap E_{A,B} = \emptyset\bigr\}.
+\]
+Choose $c$ satisfying~(V) to minimize $|\mathrm{bad}(c)|$, and suppose $|\mathrm{bad}(c)| \ge 1$. Without loss of generality, Red is bad for $(A_0, B_0) \in R$. Thus $E_{A_0, B_0}$ is entirely Blue ($|E_{A_0, B_0}| \ge 2$), and every Red edge lies in the vertex-disjoint union $G_1 \sqcup G_2$, where
+\[
+G_1 := E(S \setminus S_{A_0},\, T_{B_0}), \qquad G_2 := E(S_{A_0},\, T \setminus T_{B_0}).
+\]
+
+\medskip\noindent\textbf{Disjoint Alternating-Path Repair $F(e)$.}
+For any $e = (u, v) \in E_{A_0, B_0}$, define alternating paths $P_u \subseteq G_1$ and $P_v \subseteq G_2$: if $\deg_{\mathrm{Blue}}(u) \ge 2$, set $P_u := \emptyset$; if $\deg_{\mathrm{Blue}}(u) = 1$, start at $s_1 = u$, follow a Red edge $(s_k, t_k) \in G_1$ (stopping if $\deg_{\mathrm{Red}}(t_k) \ge 2$), then a Blue edge $(s_{k+1}, t_k) \in G_1$ (stopping if $\deg_{\mathrm{Blue}}(s_{k+1}) \ge 2$). Symmetrically define $P_v \subseteq G_2$. Because every internal vertex has degree $1$ in the entered color and $E(S_{A_0}, T_{B_0}) = \emptyset$, $P_u$ and $P_v$ are simple, vertex-disjoint, and terminate at vertices of degree $\ge 2$ in the removed color. Set $F(e) := \{e\} \cup P_u \cup P_v$, and let $c'(e)$ be obtained from $c$ by flipping all edge colors in $F(e)$. Then $c'(e)$ satisfies~(V), $(A_0, B_0)$ is neither Red-bad nor Blue-bad in $c'(e)$, and for any two distinct $e_1, e_2 \in E_{A_0, B_0}$ (including parallel copies), $F(e_1) \cap F(e_2) = \emptyset$ by backward induction on shared edges.
+
+For each $e \in E_{A_0, B_0}$, let $\mathcal{N}_{\mathrm{Red}}(e)$ (resp.\ $\mathcal{N}_{\mathrm{Blue}}(e)$) denote the set of bicliques in $R$ that are Red-bad (resp.\ Blue-bad) in $c'(e)$ but not in $c$.
+
+\medskip\noindent\textbf{Claim~1 (No Newly Red-Bad Bicliques).}
+\emph{For every $e = (u, v) \in E_{A_0, B_0}$, $\mathcal{N}_{\mathrm{Red}}(e) = \emptyset$.}
+
+\emph{Proof of Claim~1.}
+Suppose $(A', B') \in \mathcal{N}_{\mathrm{Red}}(e)$. Every $c'(e)$-Red edge lies in $G_1 \cup G_2 \cup \{e\}$. If $B_0 \cap B' = \emptyset$, then every $x \in S \setminus (S_{A_0} \cup S_{A'})$ with $x \neq u$ has all its $c'(e)$-Red edges in $G_1 \subseteq E_{A', B'}$, contradicting~(V). Thus $S \setminus (S_{A_0} \cup S_{A'}) \subseteq \{u\}$. However, $|A_0 \cup A'| \le 2d$ while $p \ge 2d + 2$, so at least $2$ nonempty clusters lie outside $A_0 \cup A'$, contradiction. Hence $B_0 \cap B' \neq \emptyset$, and symmetrically $A_0 \cap A' \neq \emptyset$.
+
+Because $H$ is $C_4$-free, $(A_0, B_0)$ and $(A', B')$ share a unique edge $(i_0, j_0) \in H$ and form an adjacent star pair; up to swapping $S \leftrightarrow T$,
+\[
+(A_0, B_0) = (\{i_0\}, B_0) \quad (j_0 \in B_0), \qquad (A', B') = (A', \{j_0\}) \quad (i_0 \in A').
+\]
+Since $e = (u, v) \in E_{A_0, B_0}$ becomes Red in $c'(e)$ and must touch $S_{A'} \cup T_{B'}$, while $u \notin S_{i_0}$ and $v \notin T_{j_0}$, we have $u \in S_{A' \setminus \{i_0\}}$. Since $(A', B')$ is not Red-bad in $c$, some $c$-Red edge $r \in E_{A', B'}$ lies in $F(e)$. As $e$ is $c$-Blue and every edge of $P_v \subseteq G_2 = E(S_{i_0}, T \setminus T_{B_0})$ touches $S_{i_0} \subseteq S_{A'}$, we have $r \in P_u$, so $P_u \neq \emptyset$. By induction along $P_u = (s_1, t_1, s_2, t_2, \dots)$, every $s_k \in S_{A' \setminus \{i_0\}}$: $s_1 = u \in S_{A' \setminus \{i_0\}}$; given $s_k \in S_{A' \setminus \{i_0\}}$, $(s_k, j_0) \in H$ forces $t_k \in T_{B_0 \setminus \{j_0\}} \subseteq T \setminus T_{B'}$; then the next $c$-Blue edge $(s_{k+1}, t_k)$ becomes Red in $c'(e)$ with $t_k \notin T_{B'}$, forcing $s_{k+1} \in S_{A'} \setminus S_{i_0} = S_{A' \setminus \{i_0\}}$. Hence $P_u \cap E_{A', B'} = \emptyset$, contradiction. \hfill$\triangle$
+
+\medskip
+By Claim~1 and the minimality of $|\mathrm{bad}(c)|$, for every $e \in E_{A_0, B_0}$ there exists $(A(e), B(e)) \in \mathcal{N}_{\mathrm{Blue}}(e)$. As $E_{A_0, B_0} \setminus \{e\} \neq \emptyset$ stays Blue in $c'(e)$ and the sets $F(e)$ are pairwise edge-disjoint, the bicliques $(A(e), B(e))$ for $e \in E_{A_0, B_0}$ are pairwise distinct and distinct from $(A_0, B_0)$.
+
+\medskip\noindent\textbf{Claim~2 (Forced Pairwise Overlap at $p, q \ge 2d + 2$).}
+\emph{For any two distinct $e_1 = (u_1, v_1)$ and $e_2 = (u_2, v_2)$ in $E_{A_0, B_0}$, setting $(A_k, B_k) := (A(e_k), B(e_k))$ ($k = 1, 2$), we have}
+\begin{align}
+& B_1 \cap B_2 \neq \emptyset \quad \text{or} \quad (B_0 \cap B_1 \neq \emptyset \text{ and } B_0 \cap B_2 \neq \emptyset), \tag{$\star_S$}\label{eq:starS}\\
+& A_1 \cap A_2 \neq \emptyset \quad \text{or} \quad (A_0 \cap A_1 \neq \emptyset \text{ and } A_0 \cap A_2 \neq \emptyset). \tag{$\star_T$}\label{eq:starT}
+\end{align}
+
+\emph{Proof of Claim~2.}
+By symmetry we prove~\eqref{eq:starS}. Suppose~\eqref{eq:starS} fails: $B_1 \cap B_2 = \emptyset$, and without loss of generality $B_0 \cap B_1 = \emptyset$. Let $U := A_0 \cup A_1 \cup A_2$.
+
+First, no vertex $x \in S \setminus (S_U \cup \{u_1, u_2\})$ can exist: by~(V) for $c'(e_1)$, $x$ has a $c'(e_1)$-Blue edge $h = (x, y_1)$ with $y_1 \in T_{B_1}$; since $B_0 \cap B_1 = \emptyset$, $x \notin S_{A_0}$, and $x \notin \{u_1, u_2\}$, we have $h \notin G_1 \cup G_2 \cup \{e_1, e_2\}$, so $h \notin F(e_1) \cup F(e_2)$, hence $h$ stays Blue in $c'(e_2)$, forcing $y_1 \in T_{B_2}$ and contradicting $B_1 \cap B_2 = \emptyset$.
+
+Second, if $u_1 \in S \setminus S_U$, then by~(V) for $c'(e_1)$, $u_1$ has a $c'(e_1)$-Blue edge $h = (u_1, y_1)$ with $y_1 \in T_{B_1}$. Since $B_0 \cap B_1 = \emptyset$, $u_1 \notin S_{A_0}$, and $e_1$ is Red in $c'(e_1)$, we have $h \notin G_1 \cup G_2 \cup \{e_1\}$, so $h \notin F(e_1)$ and $h$ is $c$-Blue. Since $B_1 \cap B_2 = \emptyset$ and $u_1 \notin S_{A_2}$, $h$ cannot stay Blue in $c'(e_2)$, so $h \in F(e_2)$; as $h \notin G_1 \cup G_2$, this forces $h = e_2$, hence $u_1 = u_2$, $v_2 = y_1 \in T_{B_1}$, and $\deg_{\mathrm{Blue}}(u_1) \ge 2$ (so $P_{u_1} = P_{u_2} = \emptyset$). Consequently, $S \setminus S_U \subseteq \{u_1\}$, so $|U| \le p - 2$ is immediately impossible!
+
+\emph{Subcase~2a: $B_0 \cap B_2 \neq \emptyset$.}
+By~\eqref{eq:degd-int}, $|A_0 \cup A_2| \le d$, so $|U| \le |A_0 \cup A_2| + |A_1| \le 2d \le p - 2$, contradiction.
+
+\emph{Subcase~2b: $B_0 \cap B_2 = \emptyset$ and $S \setminus S_U \neq \emptyset$.}
+Then $B_0, B_1, B_2$ are pairwise disjoint, and $S \setminus S_U = \{u_1\} = \{u_2\}$ with $v_2 \in T_{B_1}$, $P_{u_1} = P_{u_2} = \emptyset$, and $|U| = p - 1 \ge 2d + 1$. Since $e_1 = (u_1, v_1)$ stays Blue in $c'(e_2)$ with $u_1 \notin S_{A_2}$, we also have $v_1 \in T_{B_2}$. Picking any $t' \in T_{B_0}$ and a $c$-Blue edge $a = (s', t') \in G_1$, $a \notin F(e_1) \cup F(e_2)$ stays Blue in both $c'(e_1)$ and $c'(e_2)$, forcing $s' \in S_{A_1} \cap S_{A_2}$, so $A_1 \cap A_2 \neq \emptyset$. If $|A_0| = 1$, then $|U| \le |A_1 \cup A_2| + 1 \le (2d - 1) + 1 = 2d < p - 1$, contradiction; if $\min(|A_1|, |A_2|) = 1$, then $|A_1 \cup A_2| \le d$ and $|U| \le 2d < p - 1$, contradiction. Thus $|A_0|, |A_1|, |A_2| \ge 2$, so by $C_4$-freeness $B_0 = \{j_0\}$, $B_1 = \{j_1\}$, $B_2 = \{j_2\}$ are pairwise distinct singletons and $A_1 \cap A_2 = \{i^*\}$.
+
+Now trace $P_{v_1} \subseteq G_2 = E(S_{A_0}, T \setminus T_{j_0})$ starting at $v_1 \in T_{j_2}$. If $P_{v_1} \neq \emptyset$, its first $c$-Red edge $(s_1, v_1)$ becomes Blue in $c'(e_1)$ with $v_1 \notin T_{j_1}$, forcing $s_1 \in S_{A_1}$; since $(i^*, j_2) \in H$ while $(s_1, v_1) \in E(D)$, $s_1 \notin S_{i^*}$, so $s_1 \in S_{A_1 \setminus A_2}$. Then the next $c$-Blue edge $(s_1, t_2) \in P_{v_1}$ stays Blue in $c'(e_2)$ with $s_1 \notin S_{A_2}$, forcing $t_2 \in T_{j_2}$. By induction, every $S$-vertex of $P_{v_1}$ lies in $S_{A_1 \setminus A_2}$; symmetrically, since $v_2 \in T_{j_1}$, every $S$-vertex of $P_{v_2}$ lies in $S_{A_2 \setminus A_1}$. Hence no vertex $u \in S_{A_0 \setminus (A_1 \cup A_2)}$ is visited by $P_{v_1} \cup P_{v_2}$, yet any $c$-Blue edge $(u, y) \in G_2$ would stay Blue in both $c'(e_1)$ and $c'(e_2)$, forcing $y \in T_{j_1} \cap T_{j_2} = \emptyset$. Therefore $A_0 \subseteq A_1 \cup A_2$, so $|U| = |A_1 \cup A_2| \le 2d - 1 < p - 1$, contradiction.
+
+\emph{Subcase~2c: $B_0 \cap B_2 = \emptyset$ and $S \setminus S_U = \emptyset$.}
+Here $B_0, B_1, B_2$ are pairwise disjoint and $|U| = p \ge 2d + 2$. Since $|A_0|, |A_1|, |A_2| \le d$, every $|A_k|$ ($k = 0, 1, 2$) must be at least $2$ (else $|U| \le 2d + 1$). By $C_4$-freeness, $B_0 = \{j_0\}$, $B_1 = \{j_1\}$, $B_2 = \{j_2\}$ are pairwise distinct singletons, and $d \ge 2$, so $p, q \ge 6$. We split on whether $A_1 \cap A_2 = \emptyset$:
+\begin{itemize}
+\item If $A_1 \cap A_2 = \emptyset$, then every vertex $y \in T \setminus (T_{\{j_0, j_1, j_2\}} \cup \{v_1, v_2\})$ has all its $c$-Blue edges in $P_{v_1} \cup P_{v_2}$ (any $c$-Blue edge $(x, y) \notin F(e_1) \cup F(e_2)$ would stay Blue in both $c'(e_1)$ and $c'(e_2)$, forcing $x \in S_{A_1} \cap S_{A_2} = \emptyset$). Along $P_{v_1} \subseteq G_2$, let $t^*$ be the first $T$-vertex outside $T_{j_1}$ (if any). If $P_{v_1}$ continues past $t^*$ via a $c$-Red edge $(s', t^*)$, then $(s', t^*)$ becomes Blue in $c'(e_1)$ with $t^* \notin T_{j_1}$, forcing $s' \in S_{A_1}$; since $A_1 \cap A_2 = \emptyset$, the next $c$-Blue edge $(s', t'')$ (staying Blue in $c'(e_2)$) forces $t'' \in T_{j_2}$, and by induction every $T$-vertex of $P_{v_1}$ strictly after $t^*$ lies in $T_{j_2}$. Thus $|(V(P_{v_1}) \cup \{v_1\}) \cap (T \setminus T_{\{j_0, j_1, j_2\}})| \le 1$ (if $v_1 \notin T_{\{j_0, j_1, j_2\}}$, then $t^* = v_1$ whenever $P_{v_1} \neq \emptyset$; if $v_1 \in T_{j_2}$, every $T$-vertex of $P_{v_1}$ lies in $T_{j_2}$; if $v_1 \in T_{j_1}$, at most $t^*$ lies outside $T_{\{j_0, j_1, j_2\}}$). Symmetrically, $|(V(P_{v_2}) \cup \{v_2\}) \cap (T \setminus T_{\{j_0, j_1, j_2\}})| \le 1$. Hence $|T \setminus T_{\{j_0, j_1, j_2\}}| \le 2$, contradicting $q - 3 \ge 3$.
+\item If $A_1 \cap A_2 \neq \emptyset$, then by $C_4$-freeness $A_1 \cap A_2 = \{i^*\}$ for a unique $i^*$, so $|A_1 \cup A_2| \le 2d - 1$. Every vertex $u \in S_{A_0 \setminus (A_1 \cup A_2)}$ must be visited by $P_{v_1} \cup P_{v_2}$ (otherwise a $c$-Blue edge $(u, y) \in G_2$ stays Blue in both $c'(e_1)$ and $c'(e_2)$, forcing $y \in T_{j_1} \cap T_{j_2} = \emptyset$). Along $P_{v_1} \subseteq G_2$, let $u^*$ be the first $S$-vertex in $S_{A_0 \setminus (A_1 \cup A_2)}$ (if any). If $P_{v_1}$ does not stop at $u^*$, its next $c$-Blue edge $(u^*, y)$ stays Blue in $c'(e_2)$ with $u^* \notin S_{A_2}$, forcing $y \in T_{j_2}$. If $P_{v_1}$ continues via a $c$-Red edge $(u', y)$, then $(u', y)$ becomes Blue in $c'(e_1)$ with $y \notin T_{j_1}$, forcing $u' \in S_{A_1}$; since $(i^*, j_2) \in H$ while $(u', y) \in E(D)$, $u' \notin S_{i^*}$, so $u' \in S_{A_1 \setminus A_2}$. The next $c$-Blue edge $(u', y')$ again forces $y' \in T_{j_2}$, and by induction every $S$-vertex of $P_{v_1}$ strictly after $u^*$ lies in $S_{A_1 \setminus A_2}$. Hence $P_{v_1}$ visits at most one vertex of $S_{A_0 \setminus (A_1 \cup A_2)}$, and symmetrically so does $P_{v_2}$. Therefore $|A_0 \setminus (A_1 \cup A_2)| \le |S_{A_0 \setminus (A_1 \cup A_2)}| \le 2$, yielding
+\[
+|U| = |A_1 \cup A_2| + |A_0 \setminus (A_1 \cup A_2)| \le (2d - 1) + 2 = 2d + 1 < 2d + 2 \le p,
+\]
+contradicting $|U| = p$. \hfill$\triangle$
+\end{itemize}
+
+\medskip\noindent\textbf{Elimination of \eqref{eq:starS} and \eqref{eq:starT}.}
+Let $e_1 = (u_1, v_1), e_2 = (u_2, v_2) \in E_{A_0, B_0}$ be any two distinct edges with $(A_k, B_k) = (A(e_k), B(e_k))$. There are three exhaustive cases.
+
+\medskip\noindent\emph{Case~I: $A_1 \cap A_2 \neq \emptyset$ and $B_1 \cap B_2 \neq \emptyset$.}
+Since $H$ is $C_4$-free, $(A_1, B_1)$ and $(A_2, B_2)$ share a unique edge $(i^*, j^*) \in H$; up to swapping $e_1 \leftrightarrow e_2$ and $S \leftrightarrow T$,
+\[
+(A_1, B_1) = (\{i^*\}, B_1) \quad (j^* \in B_1), \qquad (A_2, B_2) = (A_2, \{j^*\}) \quad (i^* \in A_2).
+\]
+Set $A_2' := A_2 \setminus \{i^*\} \neq \emptyset$ and $B_1' := B_1 \setminus \{j^*\} \neq \emptyset$. Notice that $C_4$-freeness forbids any $H$-edge between $A_2'$ and $B_1'$.
+
+\begin{itemize}
+\item \emph{Subcase~Ia: $i^* \in A_0$ (or symmetrically $j^* \in B_0$).} Since $H$ is $C_4$-free and $(A_0, B_0) \notin \{(A_1, B_1), (A_2, B_2)\}$, $(A_0, B_0) = (A_0, \{j_1\})$ for some $j_1 \in B_1'$, with $A_0 \cap A_2 = \{i^*\}$. Because $e_2 = (u_2, v_2) \in E_{A_0, B_0}$ stays Blue in $c'(e_1)$ with $u_2 \notin S_{A_0} \ni i^*$ and $v_2 \notin T_{j_1}$, we have $v_2 \in T_{B_1 \setminus \{j_1\}}$.
+
+First observe that no vertex $y \in T_{B_1 \setminus \{j^*, j_1\}}$ with $\deg_{\mathrm{Blue}}(y) \ge 2$ can be incident to a $c$-Blue edge $h = (s', y) \notin F(e_2)$: any such $h$ stays Blue in $c'(e_2)$ with $y \notin T_{j^*}$, forcing $s' \in S_{A_2}$; since $(i^*, y) \in H$, in fact $s' \in S_{A_2'}$, so $h \in E_{A_0, B_0}$ (as $A_0 \cap A_2 = \{i^*\}$ and $y \notin T_{j_1}$). Clearly $h \neq e_2$ (since $h \notin F(e_2)$), and $h \neq e_1$ (if $h = e_1$, then $v_1 = y$ has $\deg_{\mathrm{Blue}}(v_1) \ge 2$, so $P_{v_1} = \emptyset$, while $e_1 = (s', y) \notin E_{A_1, B_1}$ and every edge of $P_{u_1} \subseteq G_1$ touches $T_{j_1} \subseteq T_{B_1}$, giving $F(e_1) \cap E_{A_1, B_1} = \emptyset$). Hence $h = e_3 \in E_{A_0, B_0} \setminus \{e_1, e_2\}$ with $(A_3, B_3) := (A(e_3), B(e_3))$. Applying~\eqref{eq:starS} to $(e_2, e_3)$ with $B_0 \cap B_2 = \{j_1\} \cap \{j^*\} = \emptyset$ forces $B_2 \cap B_3 \neq \emptyset$, so $j^* \in B_3$, whence $(A_3, B_3) = (\{i_3\}, B_3)$ for some $i_3 \in A_2'$. Then $(e_1, e_3)$ violates~\eqref{eq:starT} because $A_1 = \{i^*\}$, $A_3 = \{i_3\}$, and $A_0 \cap A_2 = \{i^*\}$ imply $A_1 \cap A_3 = \emptyset$ and $A_0 \cap A_3 = \emptyset$.
+
+If $v_2 \in T_{j_2}$ for some $j_2 \in B_1 \setminus \{j^*, j_1\}$, then $P_{v_2} = \emptyset$ (else its first $c$-Red edge $(s_1, v_2) \in G_2$ has $s_1 \in S_{A_0 \setminus \{i^*\}}$ since $(i^*, j_2) \in H$, and becomes Blue in $c'(e_2)$ inside $E_{A_2, B_2}$ as $A_0 \cap A_2 = \{i^*\}$ and $j_2 \neq j^*$). Thus $\deg_{\mathrm{Blue}}(v_2) \ge 2$, yielding a $c$-Blue edge $h = (s', v_2) \neq e_2$ outside $F(e_2)$, contradicting the observation above. Hence $v_2 \in T_{j^*}$, so $e_2 \notin E_{A_2, B_2}$ and $P_{u_2} = \emptyset$ (else its first $c$-Red edge $(u_2, t_1) \in G_1$ with $t_1 \in T_{j_1} \neq T_{j^*}$ becomes Blue in $c'(e_2)$, forcing $u_2 \in S_{A_2'}$, impossible as $(u_2, j^*) \in H$ while $v_2 \in T_{j^*}$). Along $P_{v_2} \subseteq G_2$, let $t_k$ be the first $T$-vertex outside $T_{j^*}$ (if none exists, $F(e_2) \cap E_{A_2, B_2} = \emptyset$, contradiction). Since $t_{k-1} \in T_{j^*}$ and $(i^*, j^*) \in H$, we have $s_{k-1} \in S_{A_0 \setminus \{i^*\}}$, and the $c$-Blue edge $(s_{k-1}, t_k)$ stays Blue in $c'(e_1)$ with $s_{k-1} \notin S_{i^*}$ and $t_k \notin T_{j_1}$, forcing $t_k \in T_{j_2}$ for some $j_2 \in B_1 \setminus \{j^*, j_1\}$. Then $P_{v_2}$ must terminate at $t_k$ (else $(s_k, t_k) \in G_2$ becomes Blue in $c'(e_2)$ inside $E_{A_2, B_2}$), so $\deg_{\mathrm{Blue}}(t_k) \ge 2$, yielding a $c$-Blue edge $h = (s', t_k) \notin F(e_2)$ and again contradicting the observation above.
+
+\item \emph{Subcase~Ib: $i^* \notin A_0$, $j^* \notin B_0$, and $A_0 \cap A_2' \neq \emptyset$ (or symmetrically $B_0 \cap B_1' \neq \emptyset$).} By $C_4$-freeness, $|A_0 \cap A_2'| = 1$, say $A_0 \cap A_2' = \{i_2\}$, and $B_0 \cap B_1 = \emptyset$ (any $j_1 \in B_0 \cap B_1$ would give the $C_4$ $\{i^*, i_2\} \times \{j^*, j_1\} \subseteq H$). First observe that no vertex $w_0 \in S_{A_2' \setminus \{i_2\}}$ with $\deg_{\mathrm{Blue}}(w_0) \ge 2$ can have a $c$-Blue edge $h = (w_0, y) \notin F(e_1)$ with $y \in T_{B_1'}$: any such $h$ lies in $E_{A_0, B_0}$ (as $B_0 \cap B_1 = \emptyset$) and $h \neq e_1$ (as $h \notin F(e_1)$). If $h = e_2$, then $u_2 = w_0 \in S_{A_2'}$ (so $e_2 \notin E_{A_2, B_2}$), $P_{u_2} = \emptyset$ (since $\deg_{\mathrm{Blue}}(w_0) \ge 2$), and by induction along $P_{v_2} \subseteq G_2$ every $s_k \in S_{i_2}$ and $t_k \in T_{B_1'}$ (since $(s_k, t_k)$ becomes Blue in $c'(e_2)$ with $t_k \notin T_{j^*}$, forcing $s_k \in S_{A_0} \cap S_{A_2} = S_{i_2}$, and $(s_k, t_{k+1})$ stays Blue in $c'(e_1)$ with $s_k \notin S_{i^*}$, forcing $t_{k+1} \in T_{B_1'}$ as $(i_2, j^*) \in H$), giving $F(e_2) \cap E_{A_2, B_2} = \emptyset$, contradiction. If $h = e_3 \in E_{A_0, B_0} \setminus \{e_1, e_2\}$, then since $A_0 \cap A_1 = \emptyset$ and $B_0 \cap B_1 = \emptyset$, Claim~2 on $(e_1, e_3)$ forces $A_1 \cap A_3 \neq \emptyset$ and $B_1 \cap B_3 \neq \emptyset$, so $(A_3, B_3) = (A_3, \{j_3\})$ with $j_3 \in B_1'$; then $(e_2, e_3)$ violates~\eqref{eq:starS} since $B_2 = \{j^*\}$, $B_3 = \{j_3\}$, and $B_0 \cap B_2 = \emptyset$.
+
+Now consider $e_1 = (u_1, v_1) \in E_{A_0, B_0}$, which stays Blue in $c'(e_2)$:
+(1) If $u_1 \in S_{A_2' \setminus \{i_2\}}$, then $P_{u_1} = \emptyset$ (else $(u_1, t_1)$ becomes Blue in $c'(e_1)$ inside $E_{A_1, B_1}$ as $B_0 \cap B_1 = \emptyset$), so $\deg_{\mathrm{Blue}}(u_1) \ge 2$, giving another $c$-Blue edge $h = (u_1, y) \notin F(e_1)$ staying Blue in $c'(e_1)$, forcing $y \in T_{B_1'}$ (as $(u_1, j^*) \in H$), contradicting the observation above.
+(2) If $u_1 \in S_{i^*}$, then $e_1 \notin E_{A_1, B_1}$ and $P_{v_1} = \emptyset$ (since $v_1 \notin T_{B_1}$ as $u_1 \in S_{i^*}$, so $(s_1, v_1)$ would become Blue in $c'(e_1)$ inside $E_{A_1, B_1}$). Along $P_{u_1} \subseteq G_1$, let $s_k$ be the first $S$-vertex outside $S_{i^*}$ (if none exists, $F(e_1) \cap E_{A_1, B_1} = \emptyset$, contradiction). Since $(s_k, t_{k-1})$ stays Blue in $c'(e_2)$ with $t_{k-1} \in T_{B_0} \not\ni j^*$, we get $s_k \in S_{A_2' \setminus \{i_2\}}$. Then $P_{u_1}$ must stop at $s_k$ (else $(s_k, t_k)$ becomes Blue in $c'(e_1)$ inside $E_{A_1, B_1}$), so $\deg_{\mathrm{Blue}}(s_k) \ge 2$, giving a $c$-Blue edge $h = (s_k, y) \notin F(e_1)$ with $y \in T_{B_1'}$, contradicting the observation above.
+(3) If $v_1 \in T_{j^*}$, then $e_1 \notin E_{A_1, B_1}$, $u_1 \notin S_{i^*}$, and $P_{u_1} = \emptyset$ (as $B_0 \cap B_1 = \emptyset$). By induction along $P_{v_1} \subseteq G_2$, every $t_k \in T_{j^*}$ and $s_k \in S_{A_0 \setminus \{i_2\}}$ (since $(i_2, j^*) \in H$ and $(s_k, t_{k+1})$ stays Blue in $c'(e_2)$ with $s_k \notin S_{A_2}$), so $F(e_1) \cap E_{A_1, B_1} = \emptyset$, contradiction.
+
+\item \emph{Subcase~Ic: $A_0 \cap A_2 = \emptyset$ and $B_0 \cap B_1 = \emptyset$.} Eliminated below after Cases~II and~III.
+\end{itemize}
+
+\medskip\noindent\emph{Case~II: $B_1 \cap B_2 = \emptyset$, $B_0 \cap B_1 \neq \emptyset$, $B_0 \cap B_2 \neq \emptyset$, and $A_1 \cap A_2 \neq \emptyset$ (or the $S \leftrightarrow T$ symmetric case).}
+Then $|B_0| \ge 2$, so by $C_4$-freeness $(A_0, B_0) = (\{i_0\}, B_0)$ is a $K_{1, r}$ star, and $(A_1, B_1) = (A_1, \{j_0\})$, $(A_2, B_2) = (A_2, \{j_1\})$ with $j_0, j_1 \in B_0$ distinct, $i_0 \in A_1 \cap A_2$, and $(A_1 \setminus \{i_0\}) \cap (A_2 \setminus \{i_0\}) = \emptyset$. Since $e_1$ stays Blue in $c'(e_2)$ with $u_1 \notin S_{i_0}$ and $v_1 \notin T_{B_0} \ni j_1$, we get $u_1 \in S_{A_2 \setminus \{i_0\}}$; symmetrically $u_2 \in S_{A_1 \setminus \{i_0\}}$. By induction along $P_{u_1} \subseteq G_1$, every $S$-vertex $s_k$ lies in $S_{A_2 \setminus \{i_0\}}$ (as $(s_k, j_1) \in H$ forces $t_k \in T_{B_0 \setminus \{j_1\}}$, and $(s_{k+1}, t_k)$ stays Blue in $c'(e_2)$); symmetrically every $S$-vertex of $P_{u_2}$ lies in $S_{A_1 \setminus \{i_0\}}$. Since $p \ge 2d + 2 > 2d - 1 \ge |A_1 \cup A_2|$, pick $x \in S \setminus S_{A_1 \cup A_2}$ and a $c$-Blue edge $h = (x, y)$. Then $h \notin F(e_1) \cup F(e_2)$, so $h$ stays Blue in both $c'(e_1)$ and $c'(e_2)$, forcing $y \in T_{B_1} \cap T_{B_2} = \emptyset$, contradiction.
+
+\medskip\noindent\emph{Case~III: $A_1 \cap A_2 = \emptyset$, $B_1 \cap B_2 = \emptyset$, and $A_0, B_0$ both meet $A_1, A_2$ and $B_1, B_2$, respectively.}
+This forces $|A_0| \ge 2$ and $|B_0| \ge 2$, impossible in a $C_4$-free graph $H$.
+
+\medskip\noindent\emph{Elimination of Subcase~Ic.}
+Since Subcases~Ia, Ib and Cases~II, III are impossible for every pair of distinct edges in $E_{A_0, B_0}$, every pair falls into Subcase~Ic. Hence $|E_{A_0, B_0}| = 2$ (a third edge $e_3$ would force $(A(e_3), B(e_3))$ to be a star adjacent to both $K_{1, r} = (A_1, B_1)$ and $K_{s, 1} = (A_2, B_2)$, impossible). Pick $i_2 \in A_2'$, $u \in S_{i_2}$, and a $c'(e_1)$-Blue edge $h = (u, w)$. Since $u \notin S_{i^*}$ and $(i_2, j^*) \in H$, $w \in T_{B_1'}$. Because $A_0 \cap A_2 = \emptyset$, $B_0 \cap B_1 = \emptyset$, and $e_1$ is Red in $c'(e_1)$, $h \notin F(e_1)$, so $h$ is $c$-Blue and $h \in E_{A_0, B_0} \setminus \{e_1\} = \{e_2\}$. Thus $u_2 = u \in S_{A_2'}$ and $v_2 = w \in T_{B_1'}$, so $e_2 \notin E_{A_2, B_2}$. Every $c$-Blue edge $(s, t) \in P_{u_2} \subseteq G_1$ stays Blue in $c'(e_1)$ with $t \in T_{B_0}$ ($B_0 \cap B_1 = \emptyset$), forcing $s \in S_{i^*} \subseteq S_{A_2}$, so $P_{u_2} \cap E_{A_2, B_2} = \emptyset$. Finally $P_{v_2} = \emptyset$ (else $(s_1, v_2)$ becomes Blue in $c'(e_2)$ inside $E_{A_2, B_2}$ as $A_0 \cap A_2 = \emptyset$ and $v_2 \in T_{B_1'}$). Hence $F(e_2) \cap E_{A_2, B_2} = \emptyset$, contradiction.
+\end{proof}
+
+\section{Proof of \texorpdfstring{Theorem~\ref{thm:c4free2d2}}{Theorem 1} and Computational Verification}
+
+\begin{proof}[Proof of Theorem~\ref{thm:c4free2d2}]
+If $\tau := \tau(D, w) \le 1$, the result is immediate. For $\tau \ge 2$, form the arc-expanded bipartite multigraph $G = (S \cup T, E)$ of size $|E| = w(A(D))$ and construct a vertex-covering $\tau$-edge-coloring $c : E \to \{1, \dots, \tau\}$ via vertex splitting and K\"onig's theorem. Define
+\[
+\Phi(c) := \bigl|\bigl\{((A, B), k) \in \mathcal{M}(H) \times \{1, \dots, \tau\} : c^{-1}(k) \cap E_{A,B} \neq \emptyset\bigr\}\bigr| \le |\mathcal{M}(H)|\,\tau \le (p + q)\,\tau.
+\]
+Whenever $\Phi(c) < |\mathcal{M}(H)|\,\tau$, choose $((A_0, B_0), k)$ with $c^{-1}(k) \cap E_{A_0, B_0} = \emptyset$ and $\ell \neq k$ with $|c^{-1}(\ell) \cap E_{A_0, B_0}| \ge 2$. Let $G_{k,\ell}$ be the $\{k, \ell\}$-subgraph of $G$ and $R := \{(A_0, B_0)\} \cup \{(A, B) \in \mathcal{M}(H) : c^{-1}(k) \cap E_{A,B} \neq \emptyset \text{ and } c^{-1}(\ell) \cap E_{A,B} \neq \emptyset\}$. Applying Lemma~\ref{lem:tau2} to $(G_{k,\ell},R)$ covers every set in $R$ with both colors while preserving all vertex colors. Every other biclique previously hit by at least one of $k,\ell$ still contains an edge of their two-color subgraph, hence contributes at least one color. All other colors are unchanged, so $\Phi$ strictly increases. In the constructive proof of the lemma, trying every repair of the chosen bad cut finds one decreasing $|\mathrm{bad}(c)|$, by the same contradiction argument; at most $|R|$ individual flips suffice per phase. After at most $(p + q)\,\tau$ repairs, every color class is a dijoin by Lemma~\ref{lem:dicuts}, in total time polynomial in $|V(D)| + w(A(D))$.
+\end{proof}
+
+All constructive algorithms and structural claims were verified at the exact boundary $p = q = 2d + 2$ by a pure Python standard-library script (\texttt{verify\_r408\_c4free\_2d2\_kempe.py}, seed \texttt{20261226}, \texttt{ALL\_CHECKS\_PASSED}); see Table~\ref{tab:verify}.
+
+\begin{table}[ht]
+\centering
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Verification Suite & Scope & Outcome \\
+\midrule
+Suite 1: Thm.~\ref{thm:c4free2d2} end-to-end & $80$ cases ($d \in [2, 6]$, $p = q = 2d + 2$, blow-ups) & $80/80$ PASS ($0$ Clm.~1 viol.) \\
+Suite 2: Tight $|E_{A_0,B_0}| = 2$ & $1{,}250$ bad $2$-colorings ($d \in [2, 6]$, $p = q = 2d + 2$) & $1{,}250/1{,}250$ PASS ($1{,}267$ flips) \\
+Suite 3: Multi-color $\Phi(c)$ & $96$ forced-bad blow-ups ($d \in [2, 5]$, $\tau \in [3, 5]$) & $96/96$ PASS ($100$ repairs) \\
+Suite 4: Threshold domination & $2d+2 < 3d+1 < \lfloor\frac{3+\sqrt{17}}{2}d\rfloor+1 < \lfloor(4+\frac{\sqrt{3}}{6})d\rfloor+2$ & $499/499$ PASS ($d \in [2, 500]$) \\
+\bottomrule
+\end{tabular}
+\caption{Independent verification audit (\texttt{ALL\_CHECKS\_PASSED}, zero external dependencies).}
+\label{tab:verify}
+\end{table}
+
+\paragraph{Independent audit.} A separate standard-library JavaScript verifier uses arbitrary small nonempty cluster blow-ups, generates red-bad required cuts with multiplicities, and constructs every permitted two-color path repair independently. It checks vertex color preservation, pairwise edge-disjointness within each candidate family, no newly red-bad cut, and existence of a strictly improving flip. The audit verifies 5,991 $C_4$-free cases at the exact $2d+2$ threshold (degrees $2$ through $7$) and 3,986 unrestricted degree-two cases at $p=q=7$, with 30,318 candidate flips, all passing. These finite tests complement, not replace, the proofs. The edge-expanded running time is polynomial in the expanded size, not asserted polynomial in binary weight length. No general Woodall conjecture or global optimality claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{AbdiCornuejolsZlatin2024}
+A.~Abdi, G.~Cornu\'ejols, and M.~Zlatin,
+\emph{On packing dijoins in digraphs and weighted digraphs},
+SIAM J.\ Discrete Math.\ \textbf{38} (2024), 2178--2199.
+
+\bibitem{EdmondsGiles1977}
+J.~Edmonds and R.~Giles,
+\emph{A min-max relation for submodular functions on graphs},
+Ann.\ Discrete Math.\ \textbf{1} (1977), 185--204.
+
+\bibitem{Schrijver1980}
+A.~Schrijver,
+\emph{A counterexample to a conjecture of Edmonds and Giles},
+Discrete Math.\ \textbf{32} (1980), 213--214.
+
+\bibitem{Woodall1978}
+D.~R.~Woodall,
+\emph{Menger and K\"onig systems},
+in \emph{Theory and Applications of Graphs}, Lecture Notes in Math.\ \textbf{642}, Springer (1978), 620--635.
+\end{thebibliography}
+
+\end{document}

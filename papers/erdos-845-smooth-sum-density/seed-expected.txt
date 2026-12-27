@@ -1,0 +1,3 @@
+case 1 59049 windows 93 reachable-sum checks 3631519
+case 16385 70938 windows 22 reachable-sum checks 1507130
+all finite claims passed 115 5138649 ceiling bound 268102

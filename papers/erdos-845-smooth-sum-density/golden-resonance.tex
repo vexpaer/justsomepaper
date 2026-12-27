@@ -1,0 +1,303 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Z}{\mathbb Z}
+\title{A resonant obstruction to natural density in Erd\H{o}s Problem 845}
+\author{Ximing Wang (with AI assistance)}
+\date{9 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For sums of distinct $3$-smooth numbers of spread at most $C$, the
+scale profile has a downward jump greater than $1/250$ at the
+coincident-knot ratio $C=1+\sqrt5$. Natural density fails on
+$(3,1+\sqrt5]$ and on a right neighborhood of its endpoint.
+For $3<C<2^{21}/3^{12}$ it fails at all rational ratios; the
+possible exceptions form a finite set of irrational quadratic numbers. The proof at the
+coincident knot uses a finite exact computation with a uniform
+tail bound. The two optimal coverage thresholds are unchanged.
+\end{abstract}
+
+Let $\rho(n)$ be the smallest spread of a representation of $n$
+as a sum of distinct $2^i3^j$, $i,j\ge0$. Write
+$R_C(X)=\#\{n\le X:\rho(n)\le C\}$. The original question and
+van Doorn--Everts' strict-$6$ disproof of the density-zero conjecture
+are recorded in \cite{erdos,vd}. The companion results
+\cite{profile,jumps,atoms,near} give the scale limit, endpoint
+orientation, possible atoms of the limiting spread distribution, and
+a positive-density obstruction at every $C<D=2^{21}/3^{12}$.
+They also show nonexistence of natural density for every $3<C<1+\sqrt5$.
+
+With $V_k=k2^k/\log 3$, write $F_C(z)=\lim_{k\to\infty}R_C(zV_k)/V_k$
+for the integral of the profile $\theta_C(t)$. For a Haar ternary
+residue $r$, phase $x>0$ survives if, at every height $h$, the
+weights $2^i3^j\in[x,Cx]$, $i\in\Z$, $0\le j<h$, have a subset
+sum congruent to $r$ modulo $3^h$. Then $\theta_C(t)$ is the
+probability that some surviving $x$ lies in $[t/(C-2),t]$.
+Statements about jumps refer to one-sided limits, not the value
+assigned at the knot. The profile limit in \cite{profile} implies
+that natural density exists exactly when $F_C(z)$ is linear in $z$.
+
+\begin{theorem}\label{th:golden}
+For $C_0=1+\sqrt5$, the downward jump of $\theta_{C_0}$ at
+$t_0=2/C_0=(C_0-2)/2$ is strictly larger than $1/250$.
+\end{theorem}
+
+\begin{proof}
+Put $L=1/2$, $R=t_0$. Let $U$ be the event that some fixed phase
+in $(L,R)$ survives, and let $S_L,S_R$ denote survival at the
+respective closed endpoints. For $x\in(L,R)$ the zeroth row
+contains only coin $1$. At $L$ the extra coin is $1/2$, and at
+$R$ it is $2$. No higher row has a coin equal to either endpoint
+of either window: the irrational endpoints cannot be weights,
+and the rational endpoints $1/2,2$ have ternary exponent zero.
+
+The left and right limits at $t_0$ are
+$\Pr(U\cup S_L)$ and $\Pr(U\cup S_R)$. To see this, use the
+almost sure finite determination uniformly for phases near
+$[L,R]$, proved by exponential late-death control in \cite{jumps}.
+Any fixed interior surviving phase is eligible on both sides
+when $t$ is close enough to $t_0$; the closed endpoint $L$ is
+eligible from the left, and $R$ from the right. Conversely,
+cluster points of feasible phases lie in $[L,R]$. Through the
+uniform finite height, approaching either endpoint from inside
+omits its extra zeroth-row coin, and all other rows are locally
+constant. A surviving finite test of this inside type is
+therefore realized at some interior phase. From the other side
+of an endpoint no more coins are present than at that closed
+endpoint. These facts give the stated one-sided limits by
+bounded convergence.
+
+Condition on the first ternary digit. For digit $1$ there is no
+contribution: the endpoint sums in that digit coincide with their
+inside limits. For digit $2$, no interior phase survives.
+Let $p_L,p_R$ be the conditional survival probabilities of the
+two closed endpoint tests. For digit $0$, the left contribution
+to the difference is nonnegative, and the right extra coverage
+is bounded by the probability $B$ that the closed test at $R$
+survives and all five selected interior tests fail. The latter
+are the two inside limits and the three equally spaced points
+between $L$ and $R$. The inside-limit tests omit the extra
+zeroth-row coin and have the unchanged higher rows.
+Consequently the downward jump is at least
+$(p_L-p_R-B)/3$.
+
+Here is the exact calculation, including a tail majorant.
+In row $j\ge1$ write $L_j=3^js_j$ for the smallest weight,
+$s_j$ a power of two, and $r_j=s_{j-1}/s_j\in\{2,4\}$.
+There are one or two weights; their subset sums run from
+$0$ to $(Q_j-1)L_j$, with $Q_j=2$ or $4$.
+Given previous population $n>0$, the admissible count is
+either $\lfloor W/3\rfloor$ or $\lceil W/3\rceil$, where
+$W=r_j(n-1)+Q_j$. Conditional on all previous digits, these
+cases have their usual remainder probabilities: writing
+$W=3w+b$, their populations are $w,w+1$ with probabilities
+$(3-b)/3,b/3$. This depends only on population, not its offset.
+For digit $2$ both endpoints start with one state, and the
+smaller initial unit at $L$ does not matter because $n-1=0$.
+For digit $0$, the closed right starts with two states
+(the sums $0,3$); the five competitors start with one
+(the sum $0$). Their starting minima coincide and their
+step units are all $1$ before multiplying by the ternary modulus.
+
+After row $j-1$, use normalized length $Z=N3^j s_{j-1}/x$.
+While alive the conditional expected increase at row $j$ is
+$(Q_j-r_j)L_j/x$, which is nonnegative, and the increment
+has conditional range of width at most $pL_j/x<6$ (here $p=3$) \cite{profile}.
+When $L_j/x$ is in $[3/2,C_0/2]$, the increase in expectation
+is at least $3$ (then $Q_j=4$, $r_j=2$).
+The rotation by $\log_2 3$ hits this interval at least twice
+in every $24$ successive steps: the largest cyclic ratio
+from a normalized rotation point to the point two places
+ahead is $2187/2048<C_0/3$. This finite rational comparison
+is included in the verifier. Thus over $m$ live steps the
+predictable increase is at least $m/4-6$. From an initial
+population $n$ the normalized length is at least $3n$.
+The conditional Hoeffding bound with parameter $1/20$
+makes $\exp(-M_m/20-(9/2)m/20^2)$ a supermartingale for the
+centered, stopped increments $M_m$. At a death time $m$
+its exponent is at least $(3n-6)/20$, since
+$(1/20)(1/4)>(9/2)/20^2$. The maximal inequality therefore
+bounds the probability of eventual death by
+\[
+ \min(1,e^{-(3n-6)/20})
+ \ \le\ 2^{-\max(0,\lfloor(3n-6)/20\rfloor)} .
+\]
+This is uniform in the starting row and each fixed phase.
+
+For each of the six tests compute a backward upper bound on
+death, through $900$ rows, using this tail at the horizon
+or when population reaches $200$. Keep the bound on the
+grid of denominator $2^{40}$ and round upward at each
+averaging step. Thus $1$ minus the left death bound is a
+lower bound for $p_L$. Exact survival of the right test
+through $220$ rows is an upper bound for $p_R$, rounded
+upward on the same grid before subtracting.
+
+For the digit-$0$ joint upper bound, retain the exact
+state of each surviving test through the common ternary
+digits. After $j$ rows the six interval minima are congruent
+modulo $3^{j+1}$. Record their differences from the smallest
+minimum in units of $3^{j+1}$ times the smallest current
+dyadic unit (normalized before the next row). Multiplying
+by the ratio of successive reference units and rounding each
+interval with the common digit gives exact child states.
+A state's mass is recorded with the exact denominator
+$3^j$ after $j$ further digits. Drop a state if the right
+test dies, or coalesces exactly with the inside-right test:
+their subsequent row configurations coincide. If the
+right test is alive but no competitor is, charge the full
+mass. For each discarded live state from cutoff, pruning or
+at horizon $80$, charge its mass times the least of the
+surviving competitors' backward death bounds. This is an
+upper bound regardless of which states are pruned. At most
+$44000$ states are retained per level. No unverified
+integration, simulation, or floating-point inequality enters
+the resulting bounds.
+
+The certificate gives $B<69/1000$ and $p_L-p_R>81/1000$,
+by exact integer comparison. The two numerator values on
+the common denominator
+\[
+ 162517526629032594911616322214684076451054145765376
+\]
+are respectively
+$10981015431358977272936108302832286358196321228813$
+for the upper bound and
+$13283788021660217393413791805532964871877260396356$
+for the lower bound. This gives $(p_L-p_R-B)/3>1/250$.
+\end{proof}
+
+\begin{theorem}\label{th:structure}
+In $(3,D)$ every rational $C$ fails natural density.
+The only possible exceptions are irrational quadratics with
+$C(C-2)\in 2^{\mathbb Z}3^{\mathbb Z}$.
+\end{theorem}
+
+\begin{proof}
+The endpoint sets are $\W/C$ and $(C-2)\W$ with
+$\W=\{2^i3^j:i\in\Z,j\ge0\}$. By \cite{jumps,near},
+if $C(C-2)$ is not a $2,3$-unit, the profile cannot be constant
+for $3<C<D$: constancy off resonance would imply density one.
+If $C$ is rational and $C(C-2)$ a $2,3$-unit, then for every
+prime greater than $3$ its valuations in $C$ and $C-2$ are
+either equal and negative, or both nonnegative. The zero
+valuation of the product forces both to be zero. Thus
+$C$ and $C-2$ are both $2,3$-units. Write $C/2=A/E$ in
+lowest terms; then $A,E,A-E$ are pairwise coprime and
+supported on $\{2,3\}$, so one is $1$. But $1<C/2<2$ rules
+out $A=1$ and $E=1$, and $3/2<C/2<2$ rules out $A-E=1$.
+Thus every resonance in $(3,4)$ is an irrational quadratic,
+and is not an atom of the spread law \cite{atoms}.
+This proves the rational assertion and the quadratic restriction.
+\end{proof}
+
+\begin{theorem}\label{th:finite}
+Only finitely many spread ratios in $(3,D)$ can have natural
+density. In particular the possible exceptional irrational
+quadratics in Theorem~\ref{th:structure} do not accumulate even
+at the endpoints of that interval. Natural density fails on an open
+neighborhood of $C_0$.
+\end{theorem}
+
+\begin{proof}
+Ratios at or below $C_0$ in the stated interval have already
+been excluded. For $C_0\le C<D$ there is a single $\delta>0$
+such that
+\[
+ \int_0^1(1-\theta_C(t))\,dt\ \ge\ \delta.
+\]
+Indeed, every ratio $C<D$ excludes all exact-$D$ optima, whose
+lower natural density is positive by \cite{near}. Take
+$0<\delta<1$ no larger than this lower density. Removing
+$[0,\delta/4)$ from the integral loses at most $\delta/4$.
+Thus for each~$C$, on a set of residues of Haar measure
+at least $3\delta/4$, the uncovered part of $[\delta/4,1]$
+has positive measure, by Fubini and the length bound $1$.
+
+For almost every residue its covered set at $C_0$ has positive
+measure somewhere in $(0,\infty)$. This is the phase-$1$ and
+ternary-shell ergodicity argument of \cite{jumps}; it does not
+require nonresonance. By compact exhaustion there is one
+compact target interval $I$ containing $[\delta/4,1]$ in its
+interior such that fewer than $\delta/4$ of residues have no
+positive covered measure on $I$ at $C_0$. The same bound holds
+uniformly for larger ratios, by monotonicity. Consequently for
+each $C_0\le C<D$ at least $\delta/2$ of residues have both
+covered and uncovered positive measure on $I$.
+
+Use a compact phase range containing every eligible phase
+for $(t,C)\in I\times[C_0,D]$ in its interior. By the uniform
+finite-determination argument above, the common residue
+height $H(r)$ has an exponential tail over this whole
+range: through any height $h$ the configurations of $O(h)$
+weights are cut out by $x=w$ and $Cx=w$, giving polynomially
+many configurations including boundary cases. The uniform
+exponential fixed-phase late-death bound from \cite{profile}
+and the union bound apply over all these configurations.
+Choose $H_0$ such that $\Pr(H>H_0)<\delta/4$.
+Then at least $\delta/4$ of residues have a genuine component
+endpoint in the interior of $I$ decided by height $H_0$.
+Indeed, there the covered set is a finite union of intervals
+and has both covered and uncovered positive measure.
+Let $N_0\ge1$ be the number of weights of ternary exponent
+less than $H_0$ in the fixed compact annulus of relevant
+weights. Each of those genuine jumps belongs to one of
+at most $2N_0$ oriented knots, so one knot and orientation
+has mass at least $\delta/(8N_0)$, at each fixed $C$.
+
+Choose $H_1\ge H_0$ with $\Pr(H>H_1)<\delta/(8N_0)$.
+For the average profile to be constant, the chosen oriented
+jump must be cancelled by the opposite orientation at the
+same knot. A contribution from a single residue is at most
+one in absolute value, so the cancelling mass cannot all
+come from residues with $H>H_1$. Thus there must be an
+opposite knot arising from a weight of exponent less than
+$H_1$ in the fixed annulus. This forces
+$C(C-2)=u/l$ for weights $u,l$ from that finite list.
+Each quotient gives at most one admissible $C$. The
+height choices and annulus are uniform in $C$, so this gives
+a finite candidate set, rather than just a countable one.
+The argument does not assert that any such candidate has
+natural density or determine its cardinality.
+The finite candidate set cannot have $C_0$ as an accumulation
+point, and $C_0$ itself was excluded in Theorem~\ref{th:golden}.
+Together with \cite{near}, this gives the asserted neighborhood.
+\end{proof}
+
+\paragraph{Reproduction.}
+From the source directory, compile and run
+\begin{verbatim}
+g++ -O3 -std=c++17 phi_joint_bound.cpp -o phi_joint_bound
+python3 phi_proof_input.py 80 900 44000 | ./phi_joint_bound
+\end{verbatim}
+The input generator uses exact arithmetic in $\mathbb Q(\sqrt5)$
+and dyadic-probability rounding; it shares its row generator
+with \texttt{phi\_exact\_layout.py}. The joint program uses checked
+fixed-width integer arithmetic. Floating-point ranking is only
+a choice of truncation; every discarded state's contribution
+is charged by the exact upper rule. The analytic arguments and
+this certificate have not been formalized in Lean.
+
+\begin{thebibliography}{9}
+\bibitem{erdos} T. F. Bloom, \emph{Erd\H{o}s Problem 845},
+\url{https://www.erdosproblems.com/845}.
+\bibitem{vd} W. van Doorn and A. R. F. Everts,
+\emph{Smooth sums with small spacings}, arXiv:2511.04585.
+\bibitem{profile} X. Wang (with AI assistance),
+\emph{The distribution of short smooth sums: a radix population
+process and an almost-everywhere obstruction}, \texttt{populations.tex}.
+\bibitem{jumps} X. Wang (with AI assistance),
+\emph{Log-periodic jumps and nonexistence of natural density for
+short smooth sums}, \texttt{phase-jumps.tex}.
+\bibitem{atoms} X. Wang (with AI assistance),
+\emph{Atoms in the optimal-spread law for smooth sums}, \texttt{atoms.tex}.
+\bibitem{near} X. Wang (with AI assistance),
+\emph{Positive-density obstructions near spread four in Erd\H{o}s Problem 845},
+\texttt{near-four-obstruction.tex}.
+\end{thebibliography}
+\end{document}

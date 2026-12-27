@@ -1,0 +1,3 @@
+# Scope and priority
+
+The ten-vector qubit eighth-order squared-Frobenius result uses a new directed triangle penalty, mixed degree envelope and exact induced-subset argument. Prior sampling formulation and tight-frame examples of [Recht–Ré (2012)](https://proceedings.mlr.press/v23/recht12.html), Duchi’s norm-inside-expectation formulation, [Georgiev et al.](https://arxiv.org/abs/2511.02864) and the preceding nine-vector reciprocity penalty are credited. Targeted search did not locate the same explicit ten-vector bound, but global priority is not certified. The general PSD higher-order and original unsquared-norm conjecture remain unresolved. Lean pending; no external acceptance.

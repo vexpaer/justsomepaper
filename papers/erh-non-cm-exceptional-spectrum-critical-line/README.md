@@ -1,11 +1,10 @@
 # Exceptional-Spectrum Level Averaging, Unconditional Mollifier Length $\frac{25}{107}$, Distinct Critical-Line Zeros, and Improved Selberg Zero-Density on $\mathrm{GL}_2$ and Non-CM Number Fields
 
-**Author:** Ximing Wang.
-
 **Author:** Ximing Wang  
 **Date:** December 2, 2026  
 **Paper:** [`paper.pdf`](paper.pdf) (source: [`paper.tex`](paper.tex), bibliography: [`references.bib`](references.bib))  
 **Verification:** [`verification.py`](verification.py) (standalone Python 3 standard-library 150-digit certification suite)  
+**Lean 4 Formalization:** [`lean/`](lean/) (standalone Lean 4.33.1, zero Mathlib, 2,480 lines, 155 theorems/lemmas, 0 `sorry`, 32 `#print axioms` checks in [`lean/Audit.lean`](lean/Audit.lean))  
 **Audit & Novelty:** [`proof_audit.md`](proof_audit.md), [`novelty_check.md`](novelty_check.md)
 
 ---
@@ -45,7 +44,20 @@ Full ERH for an individual non-CM number field remains open.
 
 ---
 
-## Reproducing All Numerical & Algebraic Certifications
+## Reproducing All Certifications
+
+### 1. Lean 4.33.1 Formal Verification (Algebraic, Spectral-Exponent, Chebyshev, Sylvester, Gabriel & Non-CM Core)
+
+Standalone Lean 4.33.1 (zero Mathlib, zero external dependencies):
+
+```bash
+cd lean
+lake clean && lake build
+```
+
+See [`lean/README.md`](lean/README.md) for the module breakdown and explicit scope boundary separating machine-verified Lean 4 proofs from classical analytic / 150-digit transcendental inputs.
+
+### 2. Python 150-Digit Transcendental & Variational Certification
 
 No external Python packages are required (standard library only; runs in `< 1s`):
 

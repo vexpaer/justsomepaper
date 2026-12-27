@@ -1,0 +1,2 @@
+Labeled complement cut reduction against direct shores: 10172 PASS
+Complete direct-shore exact CSP: {'templates': 132, 'packings': 194, 'dijoins': 421} nodes 2909 PASS

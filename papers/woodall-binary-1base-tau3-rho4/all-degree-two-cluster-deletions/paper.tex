@@ -1,0 +1,239 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Unconditional Weighted Dijoin Packing for Degree-Two Bipartite Cluster Deletions}
+\author{Ximing Wang\\\small South China University of Technology}
+\date{December 26, 2026}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={Unconditional Weighted Dijoin Packing for Degree-Two Bipartite Cluster Deletions}}
+
+\renewcommand{\labelitemi}{$\bullet$}
+\renewcommand{\labelitemii}{$\circ$}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $D = (S \cup T, A)$ be a direct source-to-sink complete bipartite cluster-deletion digraph obtained by taking arbitrary nonempty vertex clusters $S_1,\dots,S_p$ and $T_1,\dots,T_q$ and including every arc from $S_i$ to $T_j$ except when $(i,j)$ lies in a bipartite deletion graph $H \subseteq K_{p,q}$. We prove that whenever $\Delta(H) \le 2$, the weighted Edmonds--Giles packing equality $\nu(D,w) = \tau(D,w)$ holds unconditionally for all $p,q \ge 1$, all nonempty cluster sizes, and all nonnegative integer individual-arc weights $w : A \to \mathbb{Z}_{\ge 0}$. This closes all $65$ previously unresolved reduced small-side templates ($8$ at $\min(p,q)=3$ and $57$ at $\min(p,q)=4$) and removes the side-size threshold $p,q \ge 5$ from earlier degree-two Kempe-repair results. The proof establishes a universal two-color Kempe-repair theorem over the inclusion-minimal reduced mixed-cut family $\mathcal{M}_{\min}(H)$: we first prove that no Red-blocking cut can survive at any stall (ruling out all Red--Red and Red--Blue pairs for arbitrary base-cut size $m \ge 2$), and then prove that no all-Blue-blocked stall can occur over $\mathcal{M}_{\min}(H)$, isolating the exact role of inclusion-minimality at $q = 3$ (and its transpose $p = 3$). The algorithm runs in time polynomial in the input graph and expanded edge-copy multigraph sizes and $|\mathcal{M}_{\min}(H)|$. General unweighted Woodall's conjecture and higher deletion degrees $\Delta(H) \ge 3$ at small side sizes remain open; Lean formalization is not claimed.
+\end{abstract}
+
+\section{Introduction and Cut Characterization}
+Let $S = \bigsqcup_{i=1}^p S_i$ and $T = \bigsqcup_{j=1}^q T_j$ be partitions into arbitrary nonempty source and target clusters ($p,q \ge 1$). Given a bipartite deletion graph $H \subseteq [p] \times [q]$, define the direct bipartite cluster-deletion digraph $D = (S \cup T, A)$ with arc set
+\[
+A = \bigcup_{(i,j) \in P} (S_i \times T_j), \qquad P = ([p] \times [q]) \setminus H.
+\]
+For a physical vertex $x \in S_i$ (or $y \in T_j$), write $\mathrm{cl}(x) = i$ (respectively $\mathrm{cl}(y) = j$) for its cluster index. For $A' \subseteq [p]$ and $B' \subseteq [q]$, write $S_{A'} = \bigcup_{i \in A'} S_i$ and $T_{B'} = \bigcup_{j \in B'} T_j$.
+
+A \emph{directed cut} (dicut) of $D$ is $\delta^+(U)$ for a proper nonempty shore $U \subsetneq S \cup T$ having no incoming arcs ($\delta^-(U) = \varnothing$). A \emph{dijoin} is an arc set meeting every directed cut. Given nonnegative integer capacities $w : A \to \mathbb{Z}_{\ge 0}$, let $\tau(D,w)$ denote the minimum weight of a directed cut and $\nu(D,w)$ the maximum number of dijoins packing into $w$ (equivalently, arc-disjoint dijoins in the edge-copy multigraph $G(D,w)$ obtained by replacing each arc $e$ with $w(e)$ parallel copies).
+
+Prior results on this family established $\nu(D,w) = \tau(D,w)$ for arbitrary $H$ with $\min(p,q) \le 2$, for $\Delta(H) \le 2$ with $p,q \ge 5$, and for $67$ of the $132$ reduced $\Delta(H) \le 2$ templates with $\min(p,q) \in \{3,4\}$ via disjoint maximal bicliques, private/common-target circulations, and a signed total-unimodularity criterion, leaving $65$ reduced templates unresolved ($8$ at $p=3$ and $57$ at $p=4$). Here we resolve the entire degree-two class unconditionally.
+
+\begin{theorem}\label{thm:main}
+Let $p,q \ge 1$ and let $H \subseteq [p] \times [q]$ be any bipartite deletion graph with maximum degree $\Delta(H) \le 2$. For all nonempty vertex clusters $S_1,\dots,S_p$ and $T_1,\dots,T_q$ and all nonnegative integer arc weights $w : A \to \mathbb{Z}_{\ge 0}$, we have $\nu(D,w) = \tau(D,w)$. Moreover, $\tau(D,w)$ arc-disjoint dijoins can be constructed in time polynomial in the input graph size, $\sum_{e \in A} w(e)$, and $|\mathcal{M}_{\min}(H)|$.
+\end{theorem}
+
+\paragraph{Reduced minimal-cut family.}
+For any maximal nonempty biclique $C = (A_C, B_C)$ of $H$ (meaning $A_C \neq \varnothing$, $B_C \neq \varnothing$, $A_C \times B_C \subseteq H$, and both $A_C, B_C$ are inclusion-maximal with this property), let
+\[
+P_C = \{(i,j) \in P : i \notin A_C,\ j \notin B_C\}, \qquad
+E_C = E(S \setminus S_{A_C},\, T \setminus T_{B_C}).
+\]
+Every $E_C$ is the directed cut of the shore $(S \setminus S_{A_C}) \cup T_{B_C}$, and every vertex star $\delta^+(u)$ ($u \in S$) or $\delta^-(v)$ ($v \in T$) is a directed cut. Conversely, every directed cut $\delta^+(U)$ either contains a vertex star (when $U \subseteq S$ or $S \subseteq U$) or has nonempty $S \setminus U$ and $T \cap U$ whose occupied cluster sets form a deletion biclique extending to a maximal biclique $C$ with $E_C \subseteq \delta^+(U)$.
+
+If some cluster star $\{(i,j) \in P\}$ (for fixed $i$ or $j$) or some $P_C$ is empty, then $D$ has an empty directed cut and $\nu(D,w) = \tau(D,w) = 0$ trivially. Otherwise, let $\mathcal{M}(H)$ be the set of all maximal nonempty bicliques of $H$, and define the \emph{reduced minimal-cut family} $\mathcal{M}_{\min}(H) \subseteq \mathcal{M}(H)$ by retaining one representative $C$ for each distinct inclusion-minimal set $P_C$ that contains no full cluster star. For every nonempty blow-up and every weighting, an arc set hits all directed cuts of $D$ if and only if it hits every physical vertex star and every $E_C$ for $C \in \mathcal{M}_{\min}(H)$.
+
+Because $\Delta(H) \le 2$, every maximal biclique $C = (A_C, B_C) \in \mathcal{M}(H)$ satisfies $(|A_C|, |B_C|) \in \{(1,1),(2,1),(1,2),(2,2)\}$. If $(|A_C|,|B_C|) \in \{(1,1),(2,2)\}$, then $C$ is a connected component of $H$ ($K_2$ or $C_4$) and is vertex-disjoint on both sides from every other $C' \in \mathcal{M}(H)$.
+
+\section{Elementary Kempe Flips and Foundational Properties}
+To prove Theorem~\ref{thm:main}, we establish the following universal two-coloring lemma over $\mathcal{M}_{\min}(H)$.
+
+\begin{lemma}[Universal $\Delta(H) \le 2$ Two-Color Lemma]\label{lem:twocolor}
+Let $H \subseteq [p]\times[q]$ satisfy $\Delta(H) \le 2$ with no empty cluster star and no empty $P_C$. Let $G = (S \cup T, E)$ be any bipartite multigraph supported on $P$ (for arbitrary nonempty clusters $S_i, T_j$) with minimum physical vertex degree at least $2$, and let $\mathcal{R} \subseteq \mathcal{M}_{\min}(H)$ be any subfamily such that $|E_C| \ge 2$ for every $C \in \mathcal{R}$. Then $E$ admits a Red/Blue $2$-coloring in which every physical vertex $x \in S \cup T$ and every cut $E_C$ ($C \in \mathcal{R}$) sees both colors.
+\end{lemma}
+
+\paragraph{Minimal-badness setup and elementary flips.}
+Split each physical vertex of degree $d \ge 2$ into one degree-$2$ copy and $\lceil (d-2)/2 \rceil$ copies of degree at most $2$, $2$-edge-color the split bipartite multigraph by K\"onig's theorem, and re-identify copies. This produces a \emph{vertex-balanced} Red/Blue coloring in which every physical vertex has Red degree at least $1$ and Blue degree at least $1$. Suppose there exists a vertex-balanced coloring $c$ with a monochromatic cut at which no elementary flip decreases the number of absent cut-color incidences $\{(C,\chi) \in \mathcal{R} \times \{\mathrm{Red},\mathrm{Blue}\} : E_C \text{ has no edge of color } \chi\}$.
+
+Suppose for contradiction that some cut $C_0 = (A_0, B_0) \in \mathcal{R}$ is monochromatic in $c$; by color symmetry, assume $C_0$ is \emph{Red-absent}. Let $E_{C_0} = \{e_1,\dots,e_m\}$ ($m \ge 2$), where each base edge $e_k = (u_k, v_k)$ is Blue in $c$ and has $u_k \in S \setminus S_{A_0}$, $v_k \in T \setminus T_{B_0}$. All original Red edges of $G$ lie in the two vertex-disjoint bipartite subgraphs
+\[
+G_1 = E(S \setminus S_{A_0},\, T_{B_0}), \qquad
+G_2 = E(S_{A_0},\, T \setminus T_{B_0}).
+\]
+For each $k \in \{1,\dots,m\}$, define the \emph{source Kempe path} $P_{u_k}$ in $G_1$ starting at $u_k$: if $\deg_{\mathrm{Blue}}(u_k) \ge 2$ in $c$, set $P_{u_k} = \varnothing$; otherwise follow a Red edge of $G_1$ from $u_k$, stop upon arriving at a vertex of $T_{B_0}$ with original Red degree at least $2$, else follow a Blue edge of $G_1$, stop upon arriving at a vertex of $S \setminus S_{A_0}$ with original Blue degree at least $2$, and repeat. Define the \emph{target Kempe path} $P_{v_k}$ in $G_2$ starting at $v_k$ symmetrically. Because every internal arrival has entered-color degree $1$, backwards uniqueness prevents any repeated vertex (a repeat would trace back to the start vertex, whose unique Blue edge $e_k$ lies outside $G_1 \cup G_2$). Thus $P_{u_k}$ and $P_{v_k}$ are simple alternating paths. Let $F_k = \{e_k\} \cup P_{u_k} \cup P_{v_k}$ and let $c_k$ be the coloring obtained by swapping Red and Blue on $F_k$.
+
+The following four properties hold for every $k \in \{1,\dots,m\}$:
+\begin{enumerate}
+\item \emph{Vertex balance and $C_0$-repair:} Every $c_k$ is vertex-balanced, and $C_0$ sees both colors in $c_k$ (since $m \ge 2$ and $F_k \cap E_{C_0} = \{e_k\}$).
+\item \emph{Pairwise edge-disjointness:} For $k \neq \ell$, $F_k \cap F_\ell = \varnothing$. Indeed, a shared path edge traces backwards uniquely to a shared start vertex; two distinct base edges incident to the same start make that start's Blue degree at least $2$ and its path empty.
+\item \emph{Blockers at a stall:} By the assumed lack of an improving flip, each $F_k$ must create at least one newly monochromatic cut $C_k = (A_k, B_k) \in \mathcal{R} \setminus \{C_0\}$ (originally bicolored in $c$, and either \emph{Red-absent} or \emph{Blue-absent} in $c_k$). By edge-disjointness of $F_1,\dots,F_m$, any two flips creating newly Red-absent cuts produce distinct cuts, and any two flips creating newly Blue-absent cuts produce distinct cuts.
+\item \emph{Base-edge avoidance and region survival (for Blue-blockers):} If $C_k$ is Blue-absent in $c_k$, then every other base edge $e_\ell$ ($\ell \neq k$) remains Blue in $c_k$, so $e_\ell \notin E_{C_k}$; since $(i_\ell,j_\ell) \notin H$ and $A_k \times B_k \subseteq H$, exactly one of $\mathrm{cl}(u_\ell) \in A_k$ or $\mathrm{cl}(v_\ell) \in B_k$ holds. Moreover, every $v \in T_{B_0}$ has a Blue edge $(x,v) \in G_1$ in $c_k$, so either $\mathrm{cl}(v) \in B_k$ or $\mathrm{cl}(x) \in A_k \setminus A_0$; symmetrically, every $u \in S_{A_0}$ has a Blue edge $(u,y) \in G_2$ in $c_k$, so either $\mathrm{cl}(u) \in A_k$ or $\mathrm{cl}(y) \in B_k \setminus B_0$.
+\end{enumerate}
+
+\begin{lemma}[Outside-Endpoint Base-Edge Pairing]\label{lem:B0}
+Suppose $C_k = (A_k, B_k) \in \mathcal{R} \setminus \{C_0\}$ is Blue-absent in $c_k$.
+\begin{enumerate}
+\item If $B_k \cap B_0 = \varnothing$ and $\mathrm{cl}(u_k) \notin A_k$, then $u_k$ is incident to at least one other base edge $e_\ell \in E_{C_0} \setminus \{e_k\}$ (i.e., $u_\ell = u_k$), and necessarily $\mathrm{cl}(v_\ell) \in B_k$.
+\item Symmetrically, if $A_k \cap A_0 = \varnothing$ and $\mathrm{cl}(v_k) \notin B_k$, then $v_k$ is incident to at least one other base edge $e_\ell \in E_{C_0} \setminus \{e_k\}$ (i.e., $v_\ell = v_k$), and necessarily $\mathrm{cl}(u_\ell) \in A_k$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For~(1), $u_k$ has a Blue edge $b$ in $c_k$ by vertex balance, and $b \neq e_k$ since $e_k$ turns Red in $c_k$. If $b \notin E_{C_0}$, then $b \in G_1 = E(S \setminus S_{A_0}, T_{B_0})$; since $\mathrm{cl}(u_k) \notin A_k$ and $B_0 \cap B_k = \varnothing$, this puts $b \in E_{C_k}$, contradicting that $C_k$ is Blue-absent in $c_k$. Hence $b = e_\ell$ for some $\ell \neq k$. Because $e_\ell \notin E_{C_k}$ and $\mathrm{cl}(u_\ell) = \mathrm{cl}(u_k) \notin A_k$, we get $\mathrm{cl}(v_\ell) \in B_k$. Part~(2) is symmetric.
+\end{proof}
+
+\section{Elimination of All Red-Blockers at a Stall}
+\begin{theorem}[No Red-Blocker at a Stall]\label{thm:no-red}
+At a vertex-balanced stalled coloring $c$ with Red-absent $C_0 \in \mathcal{R}$ and $m = |E_{C_0}| \ge 2$, no flip $F_k$ ($1 \le k \le m$) can create a newly Red-absent cut $C_k \in \mathcal{R} \setminus \{C_0\}$.
+\end{theorem}
+\begin{proof}
+Suppose for contradiction that $F_1$ creates a newly Red-absent cut $C_1 = (A_1, B_1) \in \mathcal{R} \setminus \{C_0\}$. We analyze the intersection of $C_0$ and $C_1$.
+
+\paragraph{Case R1: $A_0 \cap A_1 = \varnothing$ and $B_0 \cap B_1 = \varnothing$.}
+Any vertex $u \in (S \setminus S_{A_0 \cup A_1}) \setminus \{u_1\}$ retains a Red edge in $G_1$ after $F_1$, which lies in $E_{C_1}$; hence $S \setminus S_{A_0 \cup A_1} \subseteq \{u_1\}$.
+\begin{itemize}
+\item If $S \setminus S_{A_0 \cup A_1} = \{u_1\}$, then $e_1$ turning Red forces $v_1 \in T_{B_1}$. Every original Blue edge on $P_{v_1}$ turns Red from $S_{A_0}$ (disjoint from $S_{A_1}$), so every target on $P_{v_1}$ lies in $T_{B_1}$. Thus only $P_{u_1}$ can remove an original Red edge of $E_{C_1}$, so $P_{u_1} \neq \varnothing$ and $\deg_{\mathrm{Blue}}(u_1) = 1$. Any other base edge $e_2 = (u_2, v_2)$ therefore has $u_2 \in S_{A_1}$ and $v_2 \notin T_{B_0 \cup B_1}$ (since $A_1 \times B_1 \subseteq H$). An original Red edge of $v_2$ in $G_2$ starts in $S_{A_0}$ (disjoint from $S_{A_1}$), avoids $P_{v_1} \subseteq S_{A_0} \cup T_{B_1}$, and survives in $E_{C_1}$, contradiction.
+\item If $S \setminus S_{A_0 \cup A_1} = \varnothing$, then $E_{C_1} \cap G_1 = \varnothing$ and every base edge starts in $S_{A_1}$ and ends outside $T_{B_0 \cup B_1}$. Only $P_{v_1}$ can remove an original Red edge of $E_{C_1}$, so $P_{v_1} \neq \varnothing$ and $\deg_{\mathrm{Blue}}(v_1) = 1$. Every target on $P_{v_1}$ after $v_1$ lies in $T_{B_1}$ (since every original Blue edge turns Red from $S_{A_0}$). Another base edge $e_2 = (u_2, v_2)$ must have $v_2 \neq v_1$ and $v_2 \notin T_{B_0 \cup B_1}$; its original Red edge from $S_{A_0}$ survives $F_1$ in $E_{C_1}$, contradiction.
+\end{itemize}
+
+\paragraph{Case R2: $A_0 \cap A_1 \neq \varnothing$ and $B_0 \cap B_1 \neq \varnothing$.}
+Since $\Delta(H) \le 2$ and $C_0 \neq C_1$ are maximal bicliques sharing an edge $(i^*, j^*) \in H$, up to transpose we have $A_0 = \{i^*, i_0\}$, $B_0 = \{j^*\}$, $A_1 = \{i^*\}$, and $B_1 = \{j^*, j_1\}$. Because $B_0 \subseteq B_1$, we have $E_{C_1} \cap G_1 = \varnothing$, so $P_{v_1}$ must remove an original Red edge of $E_{C_1}$ in $G_2$. Since $u_1 \notin S_{A_0} \supseteq S_{A_1}$ and $e_1$ turns Red, $v_1 \in T_{j_1}$. Because $(i^*, j_1) \in H$, the first Red step of $P_{v_1}$ from $v_1 \in T_{j_1}$ goes to $S_{i_0}$; every Blue step from $S_{i_0}$ turns Red in $c_1$ and must land in $T_{j_1}$ to avoid $E_{C_1}$. By induction, every target visited by $P_{v_1}$ lies in $T_{j_1} \subseteq T_{B_1}$, so $P_{v_1}$ contains no edge of $E_{C_1}$, contradiction.
+
+\paragraph{Case R3: Exactly one side intersects.}
+Up to transpose, $|A_0 \cap A_1| = 1$ and $B_0 \cap B_1 = \varnothing$. Let $A_0 \cap A_1 = \{i^*\}$. Since $\deg_H(i^*) \le 2$ and $C_0, C_1$ are maximal with $B_0 \cap B_1 = \varnothing$, we must have $B_0 = \{j_0\}$, $B_1 = \{j_1\}$ ($j_0 \neq j_1$), $A_0 = \{i^*, i_0\}$, and $A_1 = \{i^*, i_1\}$ with $i_0, i_1, i^*$ pairwise distinct. Every vertex $u \in (S \setminus S_{A_0 \cup A_1}) \setminus \{u_1\}$ retains a Red edge in $G_1$ after $F_1$, which lies in $E_{C_1}$. Hence $S \setminus S_{A_0 \cup A_1} \subseteq \{u_1\}$. Pick any second base edge $e_2 = (u_2, v_2) \in E_{C_0} \setminus \{e_1\}$ and its blocker $C_2 = (A_2, B_2) \in \mathcal{R} \setminus \{C_0\}$.
+
+\emph{Subcase R3(a): $S \setminus S_{A_0 \cup A_1} = \{u_1\}$.} Let $i_3 = \mathrm{cl}(u_1) \notin A_0 \cup A_1$. Because $u_1 \notin S_{A_1}$ and $e_1$ turns Red, $v_1 \in T_{j_1}$. Moreover $P_{u_1} \neq \varnothing$ (else $u_1$'s Red edge in $G_1$ survives in $E_{C_1}$), so $\deg_{\mathrm{Blue}}(u_1) = 1$ (only $e_1$) and $\deg_{\mathrm{Red}}(u_1) = 1$ (if $u_1$ had a second Red edge in $G_1$, it would survive $F_1$ in $E_{C_1}$). Consequently, $u_2 \in S_{i_1}$ and $v_2 \notin T_{j_0} \cup T_{j_1}$ (since $(i_1, j_1) \in H$). By the same induction as Case~R2 (since $(i^*, j_1) \in H$), $P_{v_1}$ visits only targets in $T_{j_1}$. Hence every original Red edge in $G_2$ incident to $T \setminus (T_{j_0} \cup T_{j_1})$ survives $F_1$, and therefore must have source in $S_{i^*}$ (not $S_{i_0}$).
+\begin{itemize}
+\item \emph{If $C_2$ is Red-absent in $c_2$:} By R1 and R2, $C_2$ must also fall in Case~R3 with $B_2 \cap B_0 = \varnothing$ (any cut containing $j_0$ shares an edge with $C_0$, giving R2) and $|A_2 \cap A_0| = 1$. Since $u_1 \neq u_2$ and $S \setminus S_{A_0 \cup A_2} \subseteq \{u_2\}$, we must have $i_3 \in A_2$, so $A_2 = \{a, i_3\}$ with $a \in A_0$. Then $i_1 \notin A_0 \cup A_2$, placing $C_2$ in Subcase~R3(a) with $S_{i_1} = \{u_2\}$ and $\deg_{\mathrm{Blue}}(u_2) = 1$ (only $e_2$). Now $S \setminus S_{A_0} = \{u_1, u_2\}$ has zero Blue edges in $G_1$, leaving $T_{j_0}$ with zero Blue edges, contradiction.
+\item \emph{If $C_2$ is Blue-absent in $c_2$:} Since $e_1$ stays Blue in $c_2$, either $i_3 \in A_2$ or $j_1 \in B_2$. Since $u_1$ has no Blue edges in $G_1$ and its unique Red edge in $G_1$ lies on $P_{u_1}$ (disjoint from $P_{u_2}$), $u_1$ has no Blue edges in $G_1$ in $c_2$; thus every $v \in T_{j_0}$ has a Blue edge in $c_2$ from $S_{i_1}$, forcing either $i_1 \in A_2$ or $j_0 \in B_2$. We check the four combinations:
+  \begin{enumerate}
+  \item $j_0 \in B_2$ and $A_2 = \{i^*\}$: then $B_2 = N_H(i^*) = \{j_0, j_1\}$. Every edge of $E_{C_2}$ lies either in $E_{C_0}$ (zero original Red edges) or in $E(S_{i_0}, T \setminus (T_{j_0} \cup T_{j_1}))$ (zero original Red edges, as shown above). Thus $E_{C_2}$ had zero original Red edges, contradicting that $C_2$ was originally bicolored.
+  \item $j_0 \in B_2$ and $A_2 = \{i_0\}$: then $i_3 \notin A_2$, and $j_1 \notin B_2$ (else $\deg_H(j_1) \ge 3$ from $i^*, i_1, i_0$), contradicting $i_3 \in A_2$ or $j_1 \in B_2$.
+  \item $j_0 \notin B_2$, $i_1 \in A_2$, and $j_1 \in B_2$: since $(i_1, j_1) \in H$, either $C_2 = (\{i_1\}, \{j_1, j'\})$ or $C_2 = C_1 = (\{i^*, i_1\}, \{j_1\})$. In both cases $e_2 \notin E_{C_2}$ and every original Blue edge in $G_1$ starts in $S_{i_1} \subseteq S_{A_2}$, so $P_{v_2}$ must remove an original Blue edge of $E_{C_2}$ in $G_2$. Its first Red step $(x, v_2)$ has $x \in S_{i^*}$ (since $v_2 \notin T_{j_0} \cup T_{j_1}$). If $C_2 = (\{i_1\}, \{j_1, j'\})$, then $(i_1, j') \in H$ forces $v_2 \notin T_{j'}$, so $(x, v_2)$ turns Blue in $c_2$ inside $E_{C_2}$, contradiction. If $C_2 = C_1$, then from $S_{i^*}$ every Blue edge goes to $T \setminus (T_{j_0} \cup T_{j_1})$ (as $(i^*, j_0),(i^*, j_1) \in H$), whose Red edges in $G_2$ all return to $S_{i^*}$; hence $P_{v_2}$ never visits $S_{i_0}$ and removes zero edges of $E_{C_1}$, contradiction.
+  \item $j_0, j_1 \notin B_2$ and $i_1, i_3 \in A_2$: then $A_2 = \{i_1, i_3\}$ covers all of $S \setminus S_{A_0}$, so $E_{C_2} \subseteq G_2$ and $P_{v_2}$ must be nonempty. Since $u_2 \in S_{i_1} \subseteq S_{A_2}$, we have $v_2 \notin T_{B_2}$, so the first Red step $(x, v_2)$ of $P_{v_2}$ ($x \in S_{A_0}$, disjoint from $A_2$) turns Blue in $c_2$ inside $E_{C_2}$, contradiction.
+  \end{enumerate}
+\end{itemize}
+
+\emph{Subcase R3(b): $S \setminus S_{A_0 \cup A_1} = \varnothing$.} Here $S = S_{i^*} \cup S_{i_0} \cup S_{i_1}$, so every base edge has source in $S_{i_1}$ and target outside $T_{j_0} \cup T_{j_1}$, and $E_{C_1} = E(S_{i_0}, T \setminus (T_{j_0} \cup T_{j_1})) \subseteq G_2$. Hence $P_{v_1} \neq \varnothing$ ($\deg_{\mathrm{Blue}}(v_1) = 1$, so $v_2 \neq v_1$). Let $(x_1, v_1)$ be the first Red edge of $P_{v_1}$. If $P_{v_1}$ ever enters $v_2$ via a Blue edge in $G_2$, then together with $e_2$ we have $\deg_{\mathrm{Blue}}(v_2) \ge 2$, so $P_{v_1}$ terminates at $v_2$ without taking any Red step from $v_2$. Consequently, $P_{v_1}$ never traverses a Red edge incident to $v_2$, so every original Red edge of $v_2$ in $G_2$ survives $F_1$ and must have its source in $S_{i^*}$ (not $S_{i_0}$).
+\begin{itemize}
+\item \emph{If $C_2$ is Red-absent in $c_2$:} By R1, R2, and distinctness $C_2 \neq C_1$, the only possible Case~R3 cut is $C_2 = (\{i_0, i_1\}, \{j_2\})$ with $j_2 \notin \{j_0, j_1\}$. Since $(i_1, j_2) \in H$, both $v_1, v_2 \notin T_{j_2}$. Also $(i_0, j_2) \in H$ and $(i^*, j_1) \in H$, so $E_{C_1} = E(S_{i_0}, T_*)$ and $E_{C_2} = E(S_{i^*}, T_*)$, where $T_* = T \setminus (T_{j_0} \cup T_{j_1} \cup T_{j_2})$. Since $v_2$'s original Red edge goes to $S_{i^*}$, $P_{v_2}$ starts at $v_2$ with a Red edge to $S_{i^*}$, after which every Blue step turns Red in $c_2$ so lands in $T_{j_2}$, and every Red step from $T_{j_2}$ returns to $S_{i^*}$ (as $(i_0, j_2) \in H$). Thus $P_{v_2}$ never visits any other vertex of $T_*$, so every $v \in T_* \setminus \{v_2\}$ has all its original Red edges in $G_2$ going to $S_{i_0}$ (in particular $x_1 \in S_{i_0}$). By symmetry, $P_{v_1}$ is trapped in $S_{i_0} \cup T_{j_1}$ after $(x_1, v_1)$ and never visits any other vertex of $T_*$. Hence no third vertex $v_3 \in T_* \setminus \{v_1, v_2\}$ can exist (its original Red edge in $G_2$ would survive $F_1$ or $F_2$). Thus $T_* = \{v_1, v_2\}$; since $\deg_{\mathrm{Blue}}(v_1) = \deg_{\mathrm{Blue}}(v_2) = 1$ (only $e_1, e_2$ from $S_{i_1}$), $E_{C_1}$ has zero original Blue edges, contradiction.
+\item \emph{If $C_2$ is Blue-absent in $c_2$:} Because $e_1$ stays Blue in $c_2$ and $T_{j_0}$ has a Blue edge from $S_{i_1}$ in $c_2$, either $i_1 \in A_2$, or $j_0 \in B_2$ and $\mathrm{cl}(v_1) \in B_2$.
+  \begin{enumerate}
+  \item If $j_0 \in B_2$ and $i_1 \notin A_2$: then $A_2 = \{a\} \subseteq \{i^*, i_0\}$. If $a = i^*$, then $B_2 = \{j_0, j_1\}$, so $e_1 \in E_{C_2}$ stays Blue in $c_2$, contradiction. If $a = i_0$, then $B_2 = \{j_0, j'\}$ with $j' = \mathrm{cl}(v_1) \notin \{j_0, j_1\}$. Then $(i_0, j') \in H$, so $x_1 \in S_{i^*}$ and every Red edge in $G_2$ from $T_{j'}$ returns to $S_{i^*}$. Hence, for $P_{v_1}$ to reach $S_{i_0}$ and remove an original Red edge of $E_{C_1}$, it must take some Blue edge $(x'_1, v')$ with $x'_1 \in S_{i^*}$ and $v' \notin T_{j_0} \cup T_{j_1} \cup T_{j'}$; that Blue edge $(x'_1, v') \in E_{C_2}$ stays Blue in $c_2$ (since $P_{v_1} \cap P_{v_2} = \varnothing$), contradicting that $C_2$ is Blue-absent in $c_2$.
+  \item If $i_1 \in A_2$: then $E_{C_2} \subseteq G_2$, so $P_{v_2} \neq \varnothing$. Its first Red step $(x_2, v_2)$ has $x_2 \in S_{i^*}$ and $v_2 \notin T_{B_2}$ (since $u_2 \in S_{i_1} \subseteq S_{A_2}$). If $i^* \notin A_2$, then $(x_2, v_2)$ turns Blue in $c_2$ inside $E_{C_2}$, contradiction. If $i^* \in A_2$, then $C_2 = C_1 = (\{i^*, i_1\}, \{j_1\})$. Every original Blue edge of $P_{v_2}$ from $S_{i^*}$ goes to $T \setminus (T_{j_0} \cup T_{j_1} \cup \{v_1\})$ (since $\deg_{\mathrm{Blue}}(v_1) = 1$, only $e_1$ from $S_{i_1}$). If $P_{v_2}$ ever reached $S_{i_0}$ via a Red edge $(z, v')$ at some $v' \notin \{v_1\}$, then $(z, v') \in E_{C_1}$ would survive $F_1$ (since $P_{v_1}$ and $P_{v_2}$ are edge-disjoint), contradicting that $C_1$ is Red-absent in $c_1$. Hence $P_{v_2}$ never visits $S_{i_0}$ and removes zero Blue edges of $E_{C_1}$, contradiction. \qedhere
+  \end{enumerate}
+\end{itemize}
+\end{proof}
+
+\section{Elimination of All-Blue-Blocked Stalls over \texorpdfstring{$\mathcal{M}_{\min}(H)$}{M\_min(H)}}
+By Theorem~\ref{thm:no-red}, every base edge $e_k \in E_{C_0}$ ($1 \le k \le m$, $m \ge 2$) must have a distinct Blue-blocking cut $C_k = (A_k, B_k) \in \mathcal{R} \setminus \{C_0\}$ that becomes Blue-absent in $c_k$.
+
+\begin{lemma}[Side-Disjoint Blue-Blocker Exclusion]\label{lem:B1}
+For any two distinct $k, \ell \in \{1,\dots,m\}$:
+\begin{enumerate}
+\item It is impossible that $B_0 \cap (B_k \cup B_\ell) = \varnothing$ and $(A_k \cap A_\ell) \setminus A_0 = \varnothing$.
+\item Symmetrically, it is impossible that $A_0 \cap (A_k \cup A_\ell) = \varnothing$ and $(B_k \cap B_\ell) \setminus B_0 = \varnothing$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Suppose~(1) fails for $k=1, \ell=2$. Every original Blue edge $b = (x,v) \in G_1$ must lie on $P_{u_1} \cup P_{u_2}$; otherwise $b$ stays Blue in both $c_1$ and $c_2$, forcing $\mathrm{cl}(x) \in (A_1 \cap A_2) \setminus A_0 = \varnothing$. Whenever $P_{u_1}$ traverses a Red edge $(x_1, v)$ followed by a Blue edge $(x_2, v)$ in $G_1$, $(x_1, v)$ turns Blue in $c_1$ (forcing $\mathrm{cl}(x_1) \in A_1 \setminus A_0$) and $(x_2, v)$ stays Blue in $c_2$ (forcing $\mathrm{cl}(x_2) \in A_2 \setminus A_0$). A subsequent Red edge $(x_2, v')$ on $P_{u_1}$ would turn Blue in $c_1$, forcing $\mathrm{cl}(x_2) \in A_1 \setminus A_0$, contradiction. Hence each of $P_{u_1}, P_{u_2}$ contains at most one original Blue edge, passing through a vertex $v \in T_{B_0}$ with $\deg_{\mathrm{Red}}(v) = 1$. Since every $v \in T_{B_0}$ has $\deg_{\mathrm{Blue}}(v) \ge 1$, the total Red degree on $T_{B_0}$ is at most $2$, so $|S \setminus S_{A_0}| \le 2$. If $|S \setminus S_{A_0}| = 1$, no simple path in $G_1$ can take a Blue step, leaving $G_1$ with zero Blue edges. If $|S \setminus S_{A_0}| = 2$, both $P_{u_1}, P_{u_2}$ must take a Blue step, so their starts $u_1, u_2$ are distinct (filling $S \setminus S_{A_0}$) and satisfy $\deg_{\mathrm{Blue}}(u_1) = \deg_{\mathrm{Blue}}(u_2) = 1$; then $P_{u_1}$'s Blue step lands on $u_2$, giving $\deg_{\mathrm{Blue}}(u_2) \ge 2$ together with $e_2$, contradiction. Part~(2) is symmetric.
+\end{proof}
+
+\begin{lemma}[Disjoint-$C_0$ Case]\label{lem:case1}
+No all-Blue-blocked stall can occur if every blocker is disjoint from $C_0$ on both sides. In particular, this holds when $(|A_0|, |B_0|) \in \{(1,1), (2,2)\}$.
+\end{lemma}
+\begin{proof}
+Here $A_0 \cap A_k = B_0 \cap B_k = \varnothing$ for all $k \in \{1,\dots,m\}$. By Lemma~\ref{lem:B1}, every pair $C_k, C_\ell$ satisfies $A_k \cap A_\ell \neq \varnothing$ and $B_k \cap B_\ell \neq \varnothing$. Because $\Delta(H) \le 2$, any two maximal bicliques sharing an edge $(i^*, j^*) \in H$ are uniquely $C_1 = (\{i^*, i_1\}, \{j^*\})$ and $C_2 = (\{i^*\}, \{j^*, j_2\})$, and no third maximal biclique can intersect both on both sides; thus $m = 2$.
+
+Every original Blue edge $(x,v) \in G_1$ with $x \notin S_{A_1}$ lies in both $E_{C_1}$ and $E_{C_2}$ (since $A_2 \subsetneq A_1$), which is impossible by edge-disjointness of $P_{u_1}, P_{u_2}$; hence $P_{u_1}$ removes zero original Blue edges of $E_{C_1}$. Symmetrically, $P_{v_2}$ removes zero original Blue edges of $E_{C_2}$.
+\begin{itemize}
+\item \emph{If $e_1 \in E_{C_1}$:} Then $\mathrm{cl}(u_1) \notin A_1$ and $\mathrm{cl}(v_1) \neq j^*$. By Lemma~\ref{lem:B0}(1) on $C_1$, $u_1$ is incident to $e_2$ ($u_2 = u_1 \notin S_{A_1}$) and $v_2 \in T_{j^*}$. Since $e_1 \notin E_{C_2}$ and $u_1 \notin S_{i^*}$, we get $v_1 \in T_{j_2}$. Now $e_2 = (u_1, v_2)$ has $v_2 \in T_{j^*} \subseteq T_{B_2}$, so $e_2 \notin E_{C_2}$; also $\deg_{\mathrm{Blue}}(u_2) = \deg_{\mathrm{Blue}}(u_1) \ge 2$, so $P_{u_2} = \varnothing$. Since $P_{v_2}$ also removes zero Blue edges of $E_{C_2}$, $F_2$ removes zero Blue edges of $E_{C_2}$, contradiction.
+\item \emph{If $e_1 \notin E_{C_1}$:} Then $P_{v_1}$ must remove an original Blue edge $(u, y) \in E_{C_1}$ in $G_2$. Its first Red step $(u', v_1)$ turns Blue in $c_1$, forcing $v_1 \in T_{j^*}$. The Blue step $(u, y)$ ($y \notin T_{j^*}$) stays Blue in $c_2$, forcing $y \in T_{j_2}$. A subsequent Red step from $y \in T_{j_2}$ would turn Blue in $c_1$ inside $E_{C_1}$, so $P_{v_1}$ stops at $y$ with $\deg_{\mathrm{Blue}}(y) \ge 2$. Since any other Blue edge of $y$ in $G_2$ would stay Blue in $c_1$ inside $E_{C_1}$, $y$'s other Blue edge must be $e_2$, forcing $v_2 = y \in T_{j_2} \subseteq T_{B_2}$. Thus $e_2 \notin E_{C_2}$. By the exact symmetric argument on $C_2$, $P_{u_2}$ must start at $u_2 \in S_{i^*}$, contradicting $(i^*, j_2) \in H$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{lemma}[Star-$C_0$ Case]\label{lem:case2}
+An all-Blue-blocked stall cannot occur when $(|A_0|, |B_0|) = (2,1)$ (or symmetrically $(1,2)$).
+\end{lemma}
+\begin{proof}
+Write $C_0 = (\{i_1, i_2\}, \{j_0\})$. Because $\Delta(H) \le 2$ and $N_H(j_0) = \{i_1, i_2\}$, every cut $C_k \in \mathcal{R} \setminus \{C_0\}$ belongs to one of five disjoint types:
+\[
+L_1 = (\{i_1\}, \{j_0, j'_1\}), \quad
+L_2 = (\{i_2\}, \{j_0, j'_2\}), \quad
+M_1 = (\{i_1, i^*_1\}, \{j'_1\}), \quad
+M_2 = (\{i_2, i^*_2\}, \{j'_2\}),
+\]
+or $\mathcal{D}$ (cuts with $A_k \cap A_0 = B_k \cap B_0 = \varnothing$). Notice that $j'_1 \neq j'_2$ whenever $L_1$ and $L_2$ both exist (else $\deg_H(j'_1) \ge 2$ with $i_1, i_2$, forming a $C_4$ with $j_0$ and contradicting maximality of $C_0$).
+
+\paragraph{Step 1: $\{L_1, L_2\}$ cannot both occur.}
+Suppose $C_1 = L_1$ and $C_2 = L_2$. For every $\ell \neq 1$, $u_\ell \notin S_{A_0}$ and $e_\ell \notin E_{L_1}$ force $v_\ell \in T_{j'_1}$; for every $\ell \neq 2$, $e_\ell \notin E_{L_2}$ forces $v_\ell \in T_{j'_2}$. Since $j'_1 \neq j'_2$, this forces $m = 2$, $v_1 \in T_{j'_2}$, and $v_2 \in T_{j'_1}$. Starting $P_{v_1}$ at $v_1 \in T_{j'_2}$, its first Red step goes to $S_{i_1}$ (since $(i_2, j'_2) \in H$), and every Blue step from $S_{i_1}$ stays Blue in $c_2$, so must land in $T_{j'_2}$; by induction $P_{v_1} \subseteq S_{i_1} \cup T_{j'_2}$. Symmetrically $P_{v_2} \subseteq S_{i_2} \cup T_{j'_1}$. Consequently, any vertex $v \in T \setminus (T_{j_0} \cup T_{j'_1} \cup T_{j'_2})$ has an original Blue edge in $G_2$ (as $m=2$) that avoids $P_{v_1} \cup P_{v_2}$ and survives in $c_1$ (if from $S_{i_2}$) or $c_2$ (if from $S_{i_1}$), contradiction. Therefore $T = T_{j_0} \cup T_{j'_1} \cup T_{j'_2}$ ($q = 3$). But then every pair $(i, j) \in P_{L_1}$ has $j = j'_2$, which automatically forces $i \neq i_2$ (as $(i_2, j'_2) \in H$) and $i \neq i_1$, giving $P_{L_1} \subseteq P_{C_0}$. Since $e_2 \in E_{C_0} \setminus E_{L_1}$, the inclusion $P_{L_1} \subsetneq P_{C_0}$ is strict, contradicting $C_0 \in \mathcal{M}_{\min}(H)$.
+
+\paragraph{Step 2: $\{L_1, M_1\}$ cannot both occur.}
+Suppose $C_1 = L_1$ and $C_2 = M_1 = (\{i_1, i^*\}, \{j'_1\})$. As above, $e_2 \notin E_{L_1}$ forces $v_2 \in T_{j'_1} = T_{B_{M_1}}$, so $e_2 \notin E_{M_1}$. Inside $G_2$, $E_{L_1}$ and $E_{M_1}$ coincide on $E(S_{i_2}, T \setminus (T_{j_0} \cup T_{j'_1}))$, so by edge-disjointness of $P_{v_1}, P_{v_2}$, zero original Blue edges lie there and $P_{v_2}$ removes zero Blue edges of $E_{M_1}$. Hence $P_{u_2}$ must be nonempty in $G_1$; its first Red step $(u_2, v)$ turns Blue in $c_2$, forcing $u_2 \in S_{i^*}$, contradicting $(i^*, j'_1) \in H$.
+
+\paragraph{Step 3: Subcase 2A — all $C_1,\dots,C_m \in \{M_1, M_2\} \cup \mathcal{D}$.}
+If every blocker lies in $\mathcal{D}$, the preceding disjoint-blocker lemma applies directly, regardless of the shape of $C_0$. Hence at least one blocker is an $M$-type cut. Every $C_k$ has $j_0 \notin B_k$, so by Lemma~\ref{lem:B1}(1) all sets $A_k \setminus A_0$ pairwise intersect. By Lemma~\ref{lem:B1}(2), at most two cuts lie in $\mathcal{D}$ (if two lie in $\mathcal{D}$, they must share an edge $(i^*, j^*)$). Because $|A_k \setminus A_0| = 1$ for an $M$-type blocker, pairwise intersection with that singleton makes all blockers share a single cluster $i^* \in [p] \setminus A_0$. It must have two distinct neighbors: with one neighbor all maximal bicliques containing it coincide. With two neighbors, and an $M$-type blocker present, the singleton-source biclique at $i^*$ is maximal (otherwise the two neighbors have the same second source and every containing biclique is the unique $C_4$). Therefore all blockers form a subset of $\{X, Y_a, Y_b\}$ where $X = (\{i^*\}, \{j_a, j_b\}) \in \mathcal{D}$, $Y_a = (\{i^*, x_a\}, \{j_a\})$, and $Y_b = (\{i^*, x_b\}, \{j_b\})$ ($j_a \neq j_b$, neither $j_0$). Since at most two are in $\mathcal{D}$ and $Y_a, Y_b$ cannot both be in $\mathcal{D}$ (Lemma~\ref{lem:B1}(2)), up to symmetry there are three possibilities:
+\begin{itemize}
+\item \emph{Case 2A(i): $\{M_1, M_2\}$ or $\{M_1, M_2, X\}$, where $M_1 = (\{i^*, i_1\}, \{j_a\})$ and $M_2 = (\{i^*, i_2\}, \{j_b\})$.}
+  Here $A_k \setminus A_0 = \{i^*\}$ for all $k$, so every original Blue edge in $G_1$ starts in $S_{i^*}$ (else it lies in both $E_{M_1}$ and $E_{M_2}$, impossible). Thus $P_{u_k}$ removes zero Blue edges of $E_{C_k}$ for all $k$.
+  \begin{enumerate}
+  \item If $S = S_{A_0} \cup S_{i^*}$, then every $u_k \in S_{i^*}$, so $e_k \notin E_{C_k}$ and $v_k \notin T_{j_0} \cup T_{j_a} \cup T_{j_b}$. Thus $P_{v_1}$ (blocking $M_1$) must be nonempty; its first Red step turns Blue in $c_1$ (forcing source in $S_{i_1}$), its next Blue step stays Blue in $c_2$ (forcing target in $T_{j_b}$), and since $(i_2, j_b) \in H$, $P_{v_1}$ stays in $S_{i_1} \cup T_{j_b}$ and never visits $S_{i_2}$, removing zero Blue edges of $E_{M_1}$, contradiction.
+  \item Otherwise some vertex $u \in S \setminus (S_{A_0} \cup S_{i^*})$ exists. Since $u$ has zero Blue edges in $G_1$, $u$ is incident to at least one base edge $e_k$, and by Lemma~\ref{lem:B0}(1) to at least two base edges, say $e_1 = (u, v_1)$ and $e_2 = (u, v_2)$. Since $u \notin S_{i^*}$, base-edge avoidance gives $v_2 \in T_{B_1}$ and $v_1 \in T_{B_2}$. If $C_1 = M_1, C_2 = M_2$, then $v_1 \in T_{j_b}$ and $v_2 \in T_{j_a}$; by the exact trapping of Step~1, $P_{v_1} \subseteq S_{i_1} \cup T_{j_b}$ and $P_{v_2} \subseteq S_{i_2} \cup T_{j_a}$. If $m = 3$ with $C_3 = X$, then $e_3 \notin E_{M_1} \cup E_{M_2}$: if $v_3 \notin T_{j_a} \cup T_{j_b}$ then $u_3 \in S_{i^*}$, so $e_3 \notin E_X$ and $P_{v_3}$'s first Red step turns Blue in $c_3$ inside $E_X$, contradiction; if $v_3 \in T_{j_a} \cup T_{j_b}$ then $e_3 \notin E_X$, while $P_{v_3}$ starting in $T_{j_a}$ (say) is trapped in $S_{i_2} \cup T_{j_a}$ (using $M_1$) and removes zero edges of $E_X$, contradiction. Thus $m = 2$, forcing $T = T_{j_0} \cup T_{j_a} \cup T_{j_b}$ ($q = 3$) and $P_{M_1} \subsetneq P_{C_0}$ strictly, contradicting $C_0 \in \mathcal{M}_{\min}(H)$. If instead $C_2 = X$ (so $v_2 \in T_{j_a} \subseteq T_{B_X}$), then $e_2 \notin E_X$ and $P_{v_2}$ is trapped in $S_{i_2} \cup T_{j_a}$ (using $M_1$), removing zero Blue edges of $E_X$, contradiction.
+  \end{enumerate}
+\item \emph{Case 2A(ii): $\{M_1, X\}$ ($m = 2$).} Again every Blue edge in $G_1$ starts in $S_{i^*}$. If $u_1 \in S_{i^*}$, then $u_2$ cannot lie in $S_{i^*}$ (else $e_2 \notin E_X$ and $P_{v_2}$'s first Red step turns Blue in $c_2$ inside $E_X$, since $(i^*, j_a),(i^*, j_b) \in H$); hence $u_2 \notin S_{i^*}$, contradicting Lemma~\ref{lem:B0}(1) (which requires a second base edge at $u_2$). Thus $u_1, u_2 \notin S_{i^*}$, so Lemma~\ref{lem:B0}(1) forces $u_1 = u_2$ and $v_2 \in T_{j_a} \subseteq T_{B_X}$. Then $e_2 \notin E_X$, $P_{u_2} = \varnothing$, and $P_{v_2}$ starting in $T_{j_a}$ is trapped in $S_{i_2} \cup T_{j_a}$ (using $M_1$), removing zero Blue edges of $E_X$, contradiction.
+\item \emph{Case 2A(iii): $\{M_1, Y_b\}$ or $\{M_1, Y_b, X\}$, where $Y_b = (\{i^*, i_3\}, \{j_b\}) \in \mathcal{D}$ ($i_3 \notin A_0$).}
+  Let $C_1 = M_1$ and $C_2 = Y_b$. Every original Blue edge at $S_{i_2}$ lies on $P_{v_1} \cup P_{v_2}$ (else it stays Blue in $c_1, c_2$, contradicting $j_a \neq j_b$). Whenever $P_{v_2}$ takes a Blue edge $(u, y)$ at $u \in S_{i_2}$, its preceding Red step comes from $T_{j_b}$, $(u, y)$ stays Blue in $c_1$ so $y \in T_{j_a}$, and $P_{v_2}$ must stop at $y$ (a Red step from $y \in T_{j_a}$ turns Blue in $c_2$ inside $E_{Y_b}$). Whenever $P_{v_1}$ takes a Blue edge $(u, y)$ at $u \in S_{i_2}$, $y \in T_{j_b}$; if $P_{v_1}$ continues to $S_{i_1}$, all further targets lie in $T_{j_b}$, so $P_{v_1}$ never returns to $S_{i_2}$.
+  \begin{enumerate}
+  \item If $P_{v_2}$ uses a Blue edge $(u, y_2)$ at $u \in S_{i_2}$, then $P_{v_2}$ starts at $v_2 \in T_{j_b}$ and stops at $y_2 \in T_{j_a}$ with $\deg_{\mathrm{Blue}}(y_2) \ge 2$. Since $(i_1, j_a) \in H$ and $P_{v_1}$'s Blue edge at $S_{i_2}$ ends in $T_{j_b}$, $y_2$'s other Blue edge must be a base edge $e_r$ ($r \neq 2$, $v_r = y_2 \in T_{j_a}$). If $r = 3$ ($C_3 = X$), then $e_3 \notin E_X$, $P_{v_3} = \varnothing$ (as $\deg_{\mathrm{Blue}}(v_3) \ge 2$), and $P_{u_3}$ removes zero Blue edges of $E_X$ (since $A_{M_1} \setminus A_0 = A_X \setminus A_0 = \{i^*\}$), contradiction. Thus $r = 1$ ($v_1 = y_2 \in T_{j_a}$), so $e_1 \notin E_{M_1}$ and $P_{v_1} = \varnothing$. Hence $P_{u_1}$ must remove a Blue edge $(x, v) \in E_{M_1}$ in $G_1$; $(x, v)$ stays Blue in $c_2$ so $x \in S_{i_3}$, and $P_{u_1}$ stops at $x$ with $\deg_{\mathrm{Blue}}(x) \ge 2$. Since any other Blue edge of $x$ in $G_1$ stays Blue in $c_1$ inside $E_{M_1}$, $x$ must be the source of a base edge $e_s$ ($s \neq 1$). If $s = 2$, then $u_2 = x \in S_{i_3}$ and $v_2 \in T_{j_b}$, contradicting $(i_3, j_b) \in H$. If $s = 3$ ($C_3 = X$), then $u_3 = x \in S_{i_3}$ ($i_3 \notin A_{M_1}$), so base-edge avoidance $e_3 \notin E_{M_1}$ forces $v_3 \in T_{j_a} \subseteq T_{B_X}$; hence $e_3 \notin E_X$, $P_{u_3} = \varnothing$ (as $\deg_{\mathrm{Blue}}(u_3) = \deg_{\mathrm{Blue}}(x) \ge 2$), and $P_{v_3}$ starting in $T_{j_a}$ is trapped in $S_{i_2} \cup T_{j_a}$ (using $M_1$), removing zero Blue edges of $E_X$, contradiction.
+  \item If $P_{v_2}$ uses zero Blue edges at $S_{i_2}$, then $P_{v_1}$ covers $S_{i_2}$ with one Blue edge $(u^*, y_1)$ ($y_1 \in T_{j_b}$) and starts at $v_1 \in T_{j_a}$ ($\deg_{\mathrm{Blue}}(v_1) = 1$, since $(i_1, j_a) \in H$). By base-edge avoidance $e_2 \notin E_{M_1}$, either $u_2 \in S_{i^*}$ or $v_2 \in T_{j_a}$. In either case $v_2 \notin T_{j_b}$ (using $(i^*, j_b) \in H$ in the first case), so $P_{v_2} = \varnothing$ (else its first Red step turns Blue in $c_2$ inside $E_{Y_b}$). If $u_2 \in S_{i^*}$, then $e_2 \notin E_{Y_b}$ and $P_{u_2}$ removes zero Blue edges of $E_{Y_b}$ (since $A_{M_1} \setminus A_0 \subseteq A_{Y_b}$), contradiction. If $v_2 \in T_{j_a}$, then $\deg_{\mathrm{Blue}}(v_2) \ge 2$ (as $P_{v_2} = \varnothing$); since $(i_1, j_a) \in H$, the only Blue edge at $S_{i_2}$ goes to $T_{j_b}$, and $v_2 \neq v_1$ (as $\deg_{\mathrm{Blue}}(v_1) = 1$), $v_2$'s other Blue edge must be $e_3$ ($C_3 = X$), giving $v_3 = v_2 \in T_{j_a} \subseteq T_{B_X}$, $e_3 \notin E_X$, $P_{v_3} = \varnothing$, and $P_{u_3}$ removing zero Blue edges of $E_X$, contradiction.
+  \end{enumerate}
+\end{itemize}
+
+\paragraph{Step 4: Subcase 2B — $C_1 = L_1$ and $C_2,\dots,C_m \in \{M_2\} \cup \mathcal{D}$.}
+By Steps~1 and~2, neither $L_2$ nor $M_1$ occurs. Base-edge avoidance on $L_1$ forces $v_\ell \in T_{j'_1}$ for every $\ell \ge 2$, and $j'_1 \notin B_k$ for all $k \ge 2$ (since $N_H(j'_1) \ni i_1$ and $M_1$ is absent).
+\begin{itemize}
+\item \emph{Case 2B(i): $m = 2$ and $C_2 = M_2 = (\{i_2, i^*\}, \{j_2\})$.}
+  Starting $P_{v_2}$ at $v_2 \in T_{j'_1}$, its first Red step goes to $S_{i_2}$ (since $(i_1, j'_1) \in H$), and every Blue step from $S_{i_2}$ stays Blue in $c_1$ so lands in $T_{j'_1}$; hence $P_{v_2} \subseteq S_{i_2} \cup T_{j'_1}$, removing zero Blue edges of $E_{M_2}$. If $u_2 \notin S_{i^*}$, Lemma~\ref{lem:B0}(1) on $M_2$ forces $u_1 = u_2$ and $v_1 \in T_{j_2}$. If $u_2 \in S_{i^*}$, then $e_2 \notin E_{M_2}$, so $P_{u_2}$ must remove a Blue edge $(x, v) \in E_{M_2}$ in $G_1$ and stop at $x \notin S_{i^*}$ with $\deg_{\mathrm{Blue}}(x) \ge 2$; its other Blue edge must be $e_1$, so $u_1 = x \notin S_{i^*}$, and $e_1 \notin E_{M_2}$ again forces $v_1 \in T_{j_2}$. Thus $v_1 \in T_{j_2}$ in both cases. By the exact trapping of Step~1, $P_{v_1} \subseteq S_{i_1} \cup T_{j_2}$ (using $(i_2, j_2) \in H$ and $M_2$), forcing $T = T_{j_0} \cup T_{j'_1} \cup T_{j_2}$ ($q = 3$) and $P_{L_1} \subsetneq P_{C_0}$ strictly, contradicting $C_0 \in \mathcal{M}_{\min}(H)$.
+\item \emph{Case 2B(ii): $m = 2$ and $C_2 \in \mathcal{D}$.}
+  Since $v_2 \in T_{j'_1} \notin T_{B_2}$ and $A_2 \cap A_0 = \varnothing$, Lemma~\ref{lem:B0}(2) forces $v_1 = v_2 \in T_{j'_1}$ and $u_1 \in S_{A_2}$. In particular $\deg_{\mathrm{Blue}}(v_1) = \deg_{\mathrm{Blue}}(v_2) \ge 2$, so $P_{v_1} = P_{v_2} = \varnothing$. Then every vertex of $S_{i_2}$ has an original Blue edge in $G_2$ that stays Blue in both $c_1$ and $c_2$, forcing its target into $\{j'_1\} \cap B_2 = \varnothing$, contradiction.
+\item \emph{Case 2B(iii): $m \ge 3$.}
+  Here $C_2,\dots,C_m \in \{M_2\} \cup \mathcal{D}$ ($m - 1 \ge 2$) all have $j_0, j'_1 \notin B_k$ and pairwise intersect in $S \setminus A_0$ by Lemma~\ref{lem:B1}(1), so they all share a single $i^* \in S \setminus A_0$: if $M_2$ occurs this follows from its singleton outside set, and otherwise the disjoint-type cuts number at most two by Lemma~\ref{lem:B1}(2). For any $k \ge 2$ with $u_k \notin S_{A_k}$, Lemma~\ref{lem:B0}(1) forces $u_k = u_r$ and $v_r \in T_{B_k}$ for some $r \neq k$; since $v_\ell \in T_{j'_1} \notin T_{B_k}$ for all $\ell \ge 2$, we must have $r = 1$, i.e., $u_k = u_1$. Two distinct $k, k' \ge 2$ cannot both have $u_k = u_1 = u_{k'}$ (else $e_k \notin E_{C_{k'}}$ with $v_k \in T_{j'_1} \notin T_{B_{k'}}$ forces $u_k \in S_{A_{k'}}$, contradiction). Thus at least one $k \ge 2$ (say $k = 2$) has $u_2 \in S_{A_2}$, so $e_2 \notin E_{C_2}$. Because $P_{v_2}$ removes zero Blue edges of $E_{C_2}$ (either $P_{v_2} = \varnothing$ when $C_2 \in \mathcal{D}$, or $P_{v_2} \subseteq S_{i_2} \cup T_{j'_1}$ when $C_2 = M_2$), $P_{u_2}$ must remove a Blue edge $(x, v) \in E_{C_2}$ in $G_1$. For any $C_3$ ($3 \le m$), $(x, v)$ stays Blue in $c_3$, forcing $\mathrm{cl}(x) \in (A_3 \setminus A_2) \setminus A_0$, and $P_{u_2}$ stops at $x$ with $\deg_{\mathrm{Blue}}(x) \ge 2$, so $x$ is the source of some base edge $e_r$ ($r \neq 2$). Since $x \notin S_{A_2}$, $e_r \notin E_{C_2}$ forces $v_r \in T_{B_2}$, so $r = 1$ and $u_1 = x$. This requires $(A_3 \setminus A_2) \setminus A_0 \neq \varnothing$, which is possible only if $C_3 = (\{i^*, i_3\}, \{j_b\}) \in \mathcal{D}$ with $u_1 = x \in S_{i_3} \subseteq S_{A_3}$ and $A_2 \setminus A_0 = \{i^*\}$. Now $u_3 \notin S_{A_3}$ would force $u_3 = u_1 \in S_{A_3}$, impossible; hence $u_3 \in S_{A_3}$, so $e_3 \notin E_{C_3}$ and $P_{v_3} = \varnothing$. Thus $P_{u_3}$ must remove a Blue edge $(x', v') \in E_{C_3}$ in $G_1$, forcing $\mathrm{cl}(x') \in (A_2 \setminus A_3) \setminus A_0 = \varnothing$, contradiction. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:twocolor}]
+Combining Theorem~\ref{thm:no-red}, Lemma~\ref{lem:case1}, and Lemma~\ref{lem:case2} shows that no vertex-balanced $2$-coloring with no improving elementary flip can have any monochromatic cut $C_0 \in \mathcal{R}$. Thus the minimum number of absent cut-color incidences is zero, reached in at most $|\mathcal{R}|$ improving elementary flips.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main} and Exact Template Reconciliation}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The cases $\tau(D,w) \in \{0,1\}$ are immediate. For $\tau = \tau(D,w) \ge 2$, expand $w$ into the bipartite multigraph $G(D,w)$ with $\sum_e w(e)$ edge copies. Every physical vertex has degree at least $\tau$ and every $C \in \mathcal{M}_{\min}(H)$ satisfies $|E_C| \ge \tau$. Split each physical vertex into degree-$\tau$ copies (plus one remainder copy of degree at most $\tau$), $\tau$-edge-color by K\"onig's theorem, and re-identify copies so every physical vertex sees all $\tau$ colors.
+
+While some $C \in \mathcal{M}_{\min}(H)$ misses a color $c_{\mathrm{miss}} \in \{1,\dots,\tau\}$, pigeonhole yields a color $c_{\mathrm{surp}}$ appearing at least twice in $E_C$. Restrict to the two-color subgraph $G_{c_{\mathrm{miss}}, c_{\mathrm{surp}}}$ (which has minimum vertex degree at least $2$) and apply Lemma~\ref{lem:twocolor} to the subfamily $\mathcal{R} \subseteq \mathcal{M}_{\min}(H)$ of all cuts having at least $2$ edges in this subgraph (which includes $C$ and every cut previously seeing both $c_{\mathrm{miss}}$ and $c_{\mathrm{surp}}$). The repaired $2$-coloring strictly decreases the total number of missing $(C', \chi)$ incidences over $\mathcal{M}_{\min}(H) \times \{1,\dots,\tau\}$. Hence at most $|\mathcal{M}_{\min}(H)|\tau$ phases suffice, each performing at most $|\mathcal{M}_{\min}(H)|$ elementary flips, and each final color class hits every physical vertex star and every $E_C$ ($C \in \mathcal{M}_{\min}(H)$), hence is a dijoin.
+\end{proof}
+
+\paragraph{Reconciliation with the 132 small-side templates and computational audit.}
+In the small-side classification of reduced $\Delta(H) \le 2$ templates with $\min(p,q) \in \{3,4\}$ (up to merging isolated clusters, so $p \le q \le 2p+1$), $67$ of $132$ templates were previously certified ($6$ zero-cut, $52$ disjoint-biclique, $3$ private/common-target partition, and $6$ signed-TU), leaving $65$ unresolved templates ($3$ at $(3,4)$, $4$ at $(3,5)$, $1$ at $(3,6)$, $17$ at $(4,4)$, $21$ at $(4,5)$, $13$ at $(4,6)$, $5$ at $(4,7)$, and $1$ at $(4,8)$). Theorem~\ref{thm:main} closes all $65$ remaining templates unconditionally for arbitrary nonempty cluster blow-ups and nonnegative integer arc weights, unifying all $\Delta(H) \le 2$ cases without any side-size restriction.
+
+An accompanying pure-Python standard-library script, \texttt{verify\_r412\_delta2\_complete.py}, independently replays:
+\begin{enumerate}
+\item the exact $132$-template census ($6$ zero, $52$ disjoint, $3$ partition, $6$ TU, $65$ newly closed: $8$ at $p=3$ and $57$ at $p=4$);
+\item $780$ end-to-end weighted dijoin packings ($2{,}340$ individually verified dijoins against all physical vertex stars and all maximal bicliques in $\mathcal{M}(H)$) across all $65$ newly closed templates for $\tau \in \{2,3,4\}$ on both unit and multi-vertex cluster blow-ups, with $0$ stalls;
+\item $1{,}244$ adversarial forced-bad Kempe-repair instances ($1{,}272$ applied flips, $0$ stalls) across all $65$ newly closed templates; and
+\item the negative control on $C_6 + T_3$ ($p=3, q=4$, $512/512$ colorings failing over full $\mathcal{M}(H)$ while $\mathcal{M}_{\min}(H)$ excludes all three $K_{1,2}$ cuts), confirming the necessity of restricting to $\mathcal{M}_{\min}(H)$ in Lemma~\ref{lem:case2}.
+\end{enumerate}
+The analytical proof of Theorem~\ref{thm:main} is completely self-contained and does not rely on computational enumeration. General unweighted Woodall's conjecture and $\Delta(H) \ge 3$ at small side sizes remain open. No Lean formalization is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{acz} A. Abdi, G. Cornu\'ejols, and M. Zlatin, \emph{On packing dijoins in digraphs and weighted digraphs}, SIAM J. Discrete Math.\ (2023), DOI~\href{https://doi.org/10.1137/22M1506511}{10.1137/22M1506511}.
+\bibitem{eg} J. Edmonds and R. Giles, \emph{A min-max relation for submodular functions on graphs}, Ann.\ Discrete Math.\ 1 (1977), 185--204.
+\bibitem{sch} A. Schrijver, \emph{A counterexample to a conjecture of Edmonds and Giles}, Discrete Math.\ 32 (1980), 213--214.
+\bibitem{wood} D. R. Woodall, \emph{Menger and K\"onig systems}, in \emph{Theory and Applications of Graphs}, Lecture Notes in Math.\ 642, Springer, 1978, pp.~620--635.
+\end{thebibliography}
+\end{document}

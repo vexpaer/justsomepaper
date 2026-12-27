@@ -1,0 +1,16 @@
+Universal split r=5: q=5, s=2237/1000, a=2, exact block/global certificate PASS
+Universal split r=8: q=9, s=3, a=9/4, exact block/global certificate PASS
+Universal split r=11: q=13, s=361/100, a=31/10, exact block/global certificate PASS
+Universal split r=19: q=25, s=5, a=33/8, exact block/global certificate PASS
+Universal split r=20: q=25, s=5, a=23/5, exact block/global certificate PASS
+Ten local-norm orders PASS
+All 868 orders 21..888 verified by exact sieve; r>=889 interval inequality PASS
+r=2: 1 reduced squares, all exact certificates PASS
+r=3: 1 reduced squares, all exact certificates PASS
+r=4: 4 reduced squares, all exact certificates PASS
+All 153 finite witnesses exact PASS, manifest SHA256 a2b37710673d78268be524ef4fa7aa649b430df3541ac457ee735f9da2c556fe
+max chosen seed 1
+Independent 564 isotopy representatives exact PASS, manifest SHA256 eda6d3706ac099d5b8512e213e4c290b6005db95ebed784fe6c65d1f487602c1
+max isotopy seed 0
+Exact Bareiss regression: singular/indefinite rejected, PD accepted
+ALL CHECKS PASSED

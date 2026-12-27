@@ -1,0 +1,103 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.84in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={Ximing Wang}]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newcommand{\tr}{\operatorname{tr}}
+\title{Eighth-Order Qutrit Tight-Frame Sampling: Lengths Fourteen, Fifteen and Sixteen}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the eighth-order squared-Frobenius sampling comparison for every complex unit-norm tight frame in dimension three of lengths 14, 15 and 16. The new ingredient is a spectral variance and extremal-eigenvalue dependent bound for each local return probability, obtained by eliminating the mass of the fixed eigenvalue of the rank-nine projection Gram matrix. Together with variance-refined trace moment bounds this gives 21 exactly certified rational boxes. The previous results cover all lengths at least 17 and lengths 8--9. Lengths 10--13 remain in dimension three; no arbitrary positive-semidefinite or unsquared comparison is asserted.
+\end{abstract}
+
+\begin{theorem}
+Let $u_i\in\mathbb C^3$ be unit vectors with $\sum_i u_i u_i^*=(n/3)I$, and $B_{ij}=|\langle u_i,u_j\rangle|^2$. For $n\in\{14,15,16\}$,
+\[
+\sum_{i_1,\ldots,i_8\ \mathrm{distinct}}
+\prod_{j=1}^7 B_{i_j,i_{j+1}}\le (n)_8/3^7 .
+\]
+Equivalently, the eighth-order squared-Frobenius average of ordered rank-one projector products without replacement is at most its with-replacement counterpart.
+\end{theorem}
+
+Write $L=n/3-1$, $q=1/L$, $Q=(B-I)/L$ and $\mu_l=\tr(Q^l)/n$. The row-stochastic symmetric matrix $Q$ has zero diagonal and entries in $[0,q]$. The stationary $Q$-word has no adjacent repeats; it suffices to lower-bound its nonadjacent collision probability by $1-(n)_8/[n(n-3)^7]$ as in the earlier qutrit tail result \cite{tail}. We use its event-partition and rank-three collision estimates without changing their underlying proof.
+
+\section{Variance and extremal-eigenvalue boxes}
+The projection Gram matrix $B\succeq0$ has rank at most nine, so the spectrum of $Q$ consists of its constant-vector eigenvalue $1$, $n-9$ copies of $-q$, and eight numbers $r_1,\ldots,r_8\in[-q,1]$ (pad with $-q$ if necessary). Their mean is $a=(n-12)/(4(n-3))>0$. Set
+\[
+ F=\sum_{j=1}^8(r_j-a)^2,\qquad T=\sqrt{7F/8},\qquad R=\max_j r_j .
+\]
+Cauchy--Schwarz on the other seven deviations gives $|r_j-a|\le T$. The usual variance bound for a variable supported in $[-q,R]$, derived from $(r+q)(R-r)\ge0$, gives
+\[
+ T^2\le7(a+q)(R-a)\le7(a+q)(1-a)<4.
+\]
+Also $R-a\ge T/7$: if $M=R-a$, then every deviation lies in $[-7M,M]$ by the zero sum, so $F/8\le7M^2$ by the same variance bound. The certificate partitions the entire rectangle $[0,2]\times[a,1]$ for $(T,R)$ by dyadic bisection. On a box $[T_-,T_+]\times[R_-,R_+]$, narrow the second interval by the preceding inequalities and put $l_0=\max(-q,a-T_+)$ and $h_0=\min(1,a+T_+,R_+)$. Discard only boxes ruled out by these rational necessary conditions. All $r_j$ lie in $[l_0,h_0]$ and $F/8\ge T_-^2/7$.
+
+\section{Local return bounds from the fixed spectral mass}
+For a coordinate $i$, the constant vector has spectral mass $1/n$. Let $w_{ij}\ge0$ be its masses on the eight remaining eigenvalues, and put all other spectral mass on $-q$. The zero diagonal gives the exact identity
+\[
+ \sum_j w_{ij}(r_j+q)=C_0:=q(1-1/n)-1/n>0.
+\]
+Writing $d_l(i)=(Q^l)_{ii}$, we have
+\[
+ d_l(i)=\frac1n+\frac{n-1}{n}(-q)^l
+         +\sum_j w_{ij}(r_j+q)\,\phi_l(r_j),
+ \qquad \phi_l(x)=\sum_{k=0}^{l-1}x^{l-1-k}(-q)^k.
+\]
+This holds also at $r_j=-q$ since the associated product vanishes. Consequently an exact lower and upper bound for $\phi_l$ on $[l_0,h_0]$ gives corresponding local bounds after multiplying by $C_0$ and adding the displayed constant. For even $l$, $\phi_l$ is the secant slope of the convex power $x^l$ from $-q$ and is nondecreasing. For odd $l$ the integral
+$\phi_l(x)=l\int_0^1(-q+s(x+q))^{l-1}\,ds$
+is convex in $x$; its maximum is at an endpoint and a tangent at any rational point bounds it below. We take the tangent at the projection of $3q/5$ onto the interval. Combine with the old tangent return lower bound in \cite{tail} and with $0\le d_l(i)\le q$ to obtain rational bounds $A_l\le d_l(i)\le U_l$. For even $l$, $Q^l\succeq0$ implies $(Q^l)_{ij}\le U_l$ by Cauchy--Schwarz. For odd $l\ge3$, Cauchy--Schwarz on rows of $Q^{(l-1)/2}$ and $Q^{(l+1)/2}$ gives $(Q^l)_{ij}\le\sqrt{U_{l-1}U_{l+1}}$. Round this square root upward to a multiple of $10^{-9}$ by integer square root. Always cap by $q$, including $l=1$.
+
+\section{Variance-sensitive lower trace moments}
+For even $l$ use Jensen either on the $r_j$ themselves or on their squares; the latter gives $\frac18\sum r_j^l\ge(a^2+T_-^2/7)^{l/2}$. Separating the largest eigenvalue additionally gives
+\[
+ \sum r_j^l\ge R_-^l+7\left(\frac{8a-R_-}{7}\right)^l,
+\]
+since the right-hand expression as a function of $R_-$ is nondecreasing for $R_-\ge a$. A second lower bound is
+$R_-^l+7\max(0,(8a^2+8T_-^2/7-h_0^2)/7)^{l/2}$.
+
+For odd $l=3,5,7$, take $t=\max(a,(7/10)\max(0,-l_0))$, so the tangent at $t$ lies below $x^l$ on $[l_0,h_0]$ as in \cite{tail}. The second divided difference
+\[
+ J_l(x,t)=\frac{x^l-t^l-lt^{l-1}(x-t)}{(x-t)^2}
+ =\sum_{k=0}^{l-2}(k+1)t^k x^{l-2-k}
+\]
+with its continuous value at $t$ is nondecreasing in $x$ because it equals $\int_0^1(1-s)l(l-1)(t+s(x-t))^{l-2}\,ds$ and $l-2$ is odd. Hence $J_l(x,t)\ge J_l(l_0,t)=c_l\ge0$. Averaging the resulting quadratic minorant gives the tangent bound plus $c_l[(a-t)^2+T_-^2/7]$. Separating the largest eigenvalue strengthens it further: the expression $x^l-lt^{l-1}x$ for $x\ge0$ is minimized on $[R_-,h_0]$ at the projection of $t$ there, and the sum of squared deviations of the seven other values is at least
+\[
+ \max\left(0,8[(a-t)^2+T_-^2/7]-\max((R_--t)^2,(h_0-t)^2)\right).
+\]
+Take the maximum of these lower estimates; after adding the fixed eigenvalues and dividing by $n$, cap below by zero (nonnegative matrix powers). This yields rational $v_l\le\mu_l$.
+
+\section{Collision bounds and exact finite proof}
+Use the same 21 events, 180 compatible pairs, 579 affine pair options and 350 triple choices as \cite{tail}. For a diagonal return pair $n^{-1}d_l^\top Q^s d_g$, use either $U_g\mu_l$ or the stronger affine bound
+$U_g\mu_l+A_l\mu_g-A_l U_g$ (and the reversed version). For crossing loops with three gaps $a,b,c$, dropping the factor with gap $c$ using the entry cap above bounds the pair by that cap times $\mu_{a+b}$. The adjacent-power refined estimate $q[(1-2v_h)\mu_h+v_h^2]$ from \cite{tail} is retained. All are upper bounds regardless of the actual box. Rank-three graph lower estimates of \cite{tail} are retained, substituting the refined lower moments $v_l$.
+
+For each surviving box the file \texttt{short\_certs.json} lists nonnegative integer single, pair and triple weights. Exact bisection covers the domain, with rejected boxes certified empty by the variance inequalities. For every one of 877 admissible word equality partitions, explicitly check
+\[
+ \sum_{e\in I}u_e-\sum_{p\subseteq I}b_p+\sum_{t\subseteq I}c_t
+ \le D\,\mathbf1_{I\ne\varnothing},
+\]
+where $D$ is the maximum of 1 and the largest left-hand side. Taking expectation, apply the pair upper bounds and triple lower bounds, with nonnegative weights. The total affine expression in $\mu_l$ has nonnegative coefficients (checked exactly); thus substitute $v_l$. Divide by $D$. The resulting lower bound strictly exceeds the required collision probability:
+\[
+\begin{array}{c|r|r|r}
+n&\text{certified leaves}&\text{word inequalities}&\text{strict gap}>\\\hline
+14&13&11401&0.000441\\
+15&5&4385&0.005266\\
+16&3&2631&0.003616
+\end{array}
+\]
+The certificate is exact: \texttt{verify\_short.py} uses rational arithmetic and imports the previous verified graph enumeration and triple bounds; no linear programming solver is needed to verify. An independent rational-frame script tests 1737 pair inequalities (579 each on lengths 14,15,16), including nonzero separation in disjoint pairs, and the trace lower bounds. The finite frame audit is corroboration and not a substitute for the interval proof. This concludes the theorem.
+
+\paragraph{Scope and priority.}
+This advances only the complex rank-one unit-norm tight-frame, order-eight squared-Frobenius comparison. We credit the prior Duchi/Recht--Re and Lai--Lim sampling literature and the project's existing order-seven and qutrit-tail collision proofs, including their graph-homomorphism and overlap inequalities. The new ingredient is the fixed-eigenvalue mass elimination, variance/maximum conditional moment bounds and short-range rational certificates. No claim of full PSD, arbitrary order, unsquared norm, exclusive worldwide priority or Lean formalization is made.
+
+\begin{thebibliography}{9}
+\bibitem{tail} X. Wang, \emph{Eighth-Order Squared-Frobenius Sampling for Qutrit Tight Frames of Length at Least Seventeen}, 2026.
+\href{https://github.com/vexpaer/justsomepaper/tree/af9b28a609c29bdead1cefe6e194557af2dd529d/papers/duchi-m4-frobenius-all-dimensions/order-eight-qutrit-tail}{Pinned source and exact graph certificates}.
+\bibitem{RR} B. Recht and C. Re, Toward a noncommutative arithmetic-geometric mean inequality, 2012.
+\bibitem{LL} Z. Lai and L.-H. Lim, Recht-Re noncommutative arithmetic-geometric mean conjecture is false, 2020.
+\end{thebibliography}
+\end{document}

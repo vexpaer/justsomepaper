@@ -1,0 +1,126 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.93in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={Ximing Wang}]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newcommand{\tr}{\operatorname{tr}}
+\title{Eighth-Order Squared-Frobenius Sampling for Qutrit Tight Frames of Length at Least Seventeen}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We establish the eighth-order squared-Frobenius sampling comparison for every complex unit-norm tight frame in dimension three of length at least seventeen. The proof uses a new local spectral return bound valid for any unit-norm tight frame, refined upper inequalities for collision pairs, and lower inequalities for rank-three collision quotient graphs. In contrast to the earlier qubit interval approach, the finite certificates are purely rational, eliminating all spectral parameters by nonnegative coefficients of trace moments. Twelve integer word-partition certificates cover lengths 17--28; a shifted polynomial covers all lengths at least 29. The prior dimension-three results for lengths eight and nine remain valid, leaving lengths ten through sixteen. No higher-order arbitrary-PSD or non-squared claim is made.
+\end{abstract}
+
+Let $u_i\in\mathbb C^3$ be unit vectors with $\sum_i u_i u_i^*=(n/3)I$. Define $B_{ij}=|\langle u_i,u_j\rangle|^2$, $C=B-I$, and $L=n/3-1$. Then $C$ is symmetric nonnegative, with zero diagonal and all row sums $L$. Put $Q=C/L$, $q=1/L$, and $\mu_l=\tr(Q^l)/n$. The squared Frobenius norm of an ordered product of the rank-one projections is the product of the successive $B$ entries.
+
+\begin{theorem}
+For every $n\ge17$ and every such dimension-three frame,
+\[
+ S_8=\sum_{i_1,\ldots,i_8\ \mathrm{distinct}}\prod_{j=1}^7 C_{i_j i_{j+1}}
+ \le (n)_8/3^7.
+\]
+Thus the order-eight squared-Frobenius average without replacement is at most the average with replacement.
+\end{theorem}
+
+The stationary word under $Q$ gives the distribution conditional on avoiding adjacent equal indices, with probability multiplier $(1-3/n)^7$. The theorem is equivalent to proving that the probability of a nonadjacent collision in this word is at least $1-(n)_8/[n(n-3)^7]$. We extend the exact word-partition approach of \cite{seven,eight}, using global and local spectral bounds and rational linear inequalities.
+
+\section{Spectral return estimates and frame overlap}
+The matrix $B$ is the Gram matrix of the rank-one projections in the real Hilbert space of Hermitian $3\times3$ matrices, so it is positive semidefinite of rank at most nine. Its row-sum eigenvalue is $n/3$. The remaining spectrum of $Q$ is at least $-q$ and comprises $n-9$ eigenvalues $-q$ and eight eigenvalues (padding with $-q$ if needed) with mean
+\[
+ a=\frac{n-12}{4(n-3)}.
+\]
+Consequently
+\[
+ \mu_l\ge v_l=\max\left(0,\frac{1+8H_l(a)+(n-9)(-q)^l}{n}\right),
+\]
+where $H_l(x)=t^l+lt^{l-1}(x-t)$, with $t=a$ for even $l$ and $t=\max(a,7q/10)$ for odd $l$ in the range $l=3,5,7$. For an odd $l$, the tangent is below the power on the nonnegative axis by convexity. On $[-q,0]$ the difference is concave, so check endpoints; the condition at $-q$ is $lqt^{l-1}+(l-1)t^l\ge q^l$, satisfied at $t=7q/10$ for $l=3,5,7$ and preserved as $t$ increases. This proves the lower bound.
+
+We also use a pointwise return lower bound. For any coordinate vector $e_i$, the constant eigenvector contributes weight $1/n$ to its spectral measure for $Q$. The remaining measure has mass $(n-1)/n$ and mean $-1/(n-1)$, since $Q_{ii}=0$. The same tangent argument yields
+\[
+ d_l(i)=(Q^l)_{ii}\ge A_l=\max\left(0,\frac1n+\frac{n-1}{n}
+ \bigl[t^l+lt^{l-1}(-1/(n-1)-t)\bigr]\right),
+\]
+with $t=-1/(n-1)$ for even $l$, $t=q/2$ for $l=3$, and $t=7q/10$ for $l=5,7$. The cubic tangent at $q/2$ has equality at the negative endpoint. Define $A_1=0$. Every entry of $Q^l$ for $l\ge1$ is at most $q$; using the missing diagonal entry of $Q$ also gives the useful upper bound
+\[
+ d_l(i)\le q(1-d_{l-1}(i))\le b_l:=q(1-A_{l-1})\quad(l\ge2).
+\]
+
+A further pointwise estimate holds for all rank-one tight frames with dimension $d$ and $L=n/d-1$:
+\[
+ (Q^2)_{ij}\ge \eta Q_{ij},\qquad
+ \eta=\frac{(L-1)^2}{(n-2)L}.
+\]
+For $i\ne j$ the tight-frame equation gives
+$\sum_{k\ne i,j}\langle u_i,u_k\rangle\langle u_k,u_j\rangle=(L-1)\langle u_i,u_j\rangle$.
+Cauchy--Schwarz over the $n-2$ summands bounds the sum of squared absolute values from below by $(L-1)^2 B_{ij}/(n-2)$, and division by $L^2$ proves the assertion; the diagonal inequality is automatic. This overlap bound is geometric, not a sampled-frame hypothesis.
+
+\section{Improved pair upper estimates}
+For the 21 possible nonadjacent collision events on eight positions, 180 unordered pairs are compatible. Incompatible pairs force an adjacent repeat and have probability zero. The usual types \cite{seven,alternating} are diagonal return pairs
+$n^{-1}d_l^\top Q^s d_g$ with $s\ge0$ (including shared endpoint and nested intervals, where $s=0$), and crossing pairs
+$n^{-1}\sum_{ij}(Q^a)_{ij}(Q^b)_{ij}(Q^c)_{ij}$.
+Both have upper bounds $q\mu_l$ for one of the two return gaps, or $q\mu_{a+b}$ and its permutations, respectively.
+
+For a diagonal pair, the local return estimates yield the stronger affine upper bound
+\[
+ \frac1n d_l^\top Q^s d_g
+ \le b_g\mu_l+A_l\mu_g-A_l b_g .
+\]
+Indeed $d_l-A_l\mathbf 1\ge0$ and $Q^s d_g\le b_g\mathbf1$, and the stochastic matrix preserves constants and sums. Interchanging $l,g$ is permissible by symmetry.
+
+For a crossing pair, if one of the powers is $j\ge2$ and another is $j-1$, let the remaining exponent be $h$. Write $w=j-1+h$. Because $Q$ has zero diagonal and entries bounded by $q$, $(Q^j)_{ij}\le q(1-(Q^{j-1})_{ij})$. Jensen for the weights $(Q^h)_{ij}/n$ implies the stronger upper bound
+\[
+ q(\mu_w-\mu_w^2)\le q[(1-2v_w)\mu_w+v_w^2].
+\]
+The last inequality uses $(\mu_w-v_w)^2\ge0$. Every option is thus affine in the actual trace moments with exact rational coefficients. The certificate verifies the allowed option for each pair from its position gaps.
+
+\section{Triple lower estimates}
+A rank-three collision quotient contracts three independent equalities and yields a connected loop-free multigraph on five vertices with seven edges. Its probability is the normalized graph homomorphism sum
+\[
+ h_Q(H)=\frac1n\sum_{i:V(H)\to[n]}\prod_{ab\in E(H)}Q_{i(a),i(b)},
+\]
+where labels are unrestricted. Peel leaf edges of multiplicity $e$ using factor $(n-1)^{1-e}$, from convexity of row powers; put $L_0=\sum(e-1)$ over the peeled leaves. All the core lower bounds in this section are multiplied by $(n-1)^{-L_0}$. For the trivial core use 1.
+
+The cycle lower bound in \cite{eight} can be strengthened. In an underlying cycle of length $l$, edge multiplicities $m_i$, maximum $M$, and $F=lM-\sum m_i$, the earlier elementary estimate is $q^{-F}\mu_l^M/(n-1)^{(l-1)(M-1)}$. If $J$ is the set of repeated edges and $j=|J|\ge1$, keep the product of the single edges as the reference weight; their deletion-complement is a forest of $j$ paths (isolated vertices permitted), so the reference total divided by $n$ is $n^{j-1}$ by stochasticity. Replace all repeated exponents by $M$, using $Q_{ab}\le q$ and correcting by $q^{-\sum_{i\in J}(M-m_i)}$. Weighted Jensen now yields the alternative lower bound
+\[
+ \frac{q^{-\sum_{i\in J}(M-m_i)}\mu_l^M}{n^{(j-1)(M-1)}}.
+\]
+Use the larger bound; with no repetition the sum equals $\mu_l$.
+
+The diamond (two triangles sharing an edge) has normalized sum at least $\mu_3^2$ without doubling, $\mu_3^2/(n-1)$ with its common edge doubled, and $\mu_3^3$ with an outside edge doubled, by \cite{seven,eight}. The five-vertex cores formed by two triangles meeting at a center with one doubled edge, $K_{2,3}$ plus the hub edge, or a four-vertex path joined to a universal center each give lower $\mu_3^3$ by the earlier rooted triangle and weighted three-edge path proofs \cite{eight}. A doubled-edge $K_{2,3}$ gives $n^{-3}$.
+
+The remaining core has degree sequence $(2,2,2,3,3)$ and adjacent branch vertices, with three paths of lengths 1,2,3 and one doubled edge. Put $R=Q^2$. Its three path weights without doubling are $Q_{ij},R_{ij},(Q^3)_{ij}$. If the doubled edge lies on the length-two path, its conditional weight is at least $R_{ij}^2$ by Cauchy--Schwarz, using a stochastic row. Since $R_{ij}\ge\eta Q_{ij}$, the bound is $\eta^2\mu_4^3$ by weighted Jensen under the stochastic $Q^3$ kernel. If the first path edge is doubled, the weight is at least $Q_{ij}^2(\eta Q_{ij})(Q^3)_{ij}$, giving $\eta\mu_4^3$. If the doubled edge lies on the length-three path, its conditional weight is at least $((Q^3)_{ij})^2$ by Cauchy--Schwarz with the other two edges summing to 1 over internal labels. Then $\eta Q_{ij}^2((Q^3)_{ij})^2$, by Cauchy--Schwarz over at most $n(n-1)$ off-diagonal pairs, gives $\eta\mu_4^2/(n-1)$.
+
+These formulas include every one of the 350 selected rank-three quotient events in the certificate. All expressions are nondecreasing in the nonnegative trace moments appearing in them; replacing $\mu_l$ by $v_l$ gives valid lower bounds.
+
+\section{Exact word-partition proof for the finite range}
+Fix $17\le n\le28$. The file \texttt{certs.txt} lists the exact pairs and choices of affine upper option, the 350 triples, and a nonnegative integer row of weights $(u,v,w)$ of scale $K=10^7$ for each length. Multiple upper options for one event pair are allowed and have their own weight coefficients. For a set $I$ of collision-event indices arising from a word equality partition without adjacent equality, require
+\[
+ \sum_{e\in I}u_e-\sum_{p\subseteq I}v_p+
+ \sum_{t\subseteq I}w_t\le K\mathbf 1_{I\ne\varnothing}.
+\]
+Here the pair summation includes each listed option for the corresponding pair, and the last sum includes the selected triples. There are 877 admissible partitions, and the verifier checks all 10,524 integer inequalities outright. Taking expectations, the singles minus affine pair bounds leave an affine expression
+$\gamma_0+\sum_{l=2}^7\gamma_l\mu_l$,
+with coefficients obtained by exact rational accumulation. All six $\gamma_l$ are nonnegative, checked independently for each length. Consequently substituting the lower trace bounds $v_l$, and the lower triple graph bounds, rigorously bounds the collision union. At every length this rational value exceeds the target $1-(n)_8/[n(n-3)^7]$, with minimum certified gap greater than $3342/10^6$ at $n=17$. No numerical optimizer enters this verification. The arrays may be discovered via linear programming; their correctness rests solely on the pointwise partition and rational arithmetic checks.
+
+\section{The polynomial tail}
+For $n\ge29$ use the elementary pointwise inequality
+$\mathbf1_{Z>0}\ge(2Z-\binom Z2)/3$ for a nonnegative integer collision count $Z$. The chronological charging argument of \cite{alternating} assigns the 180 pair intersections to one collision of gap $l$ with multiplier at most $q$; its gap counts at length eight are $(75,52,32,16,5,0)$ for gaps 2 through 7. Thus the collision probability is at least $\sum_{l=2}^7[2(8-l)-q c_l]\mu_l/3$ with these counts $c_l$. All coefficients are nonnegative at $n\ge29$, and the global trace tangent bound with $t=a$ holds for those lengths. The difference between the target distinct probability and the resulting upper bound (including the adjacent-repeat factor) is exactly
+\[
+ \frac{9747n^6-465038n^5+6823184n^4-48434528n^3+
+ 187650560n^2-390721536n+352410624}{1024n^7}.
+\]
+The verifier independently checks the charge counts and that numerator and denominator have nonnegative coefficients after $n=29+x$. This proves the tail theorem.
+
+\section{Reproducibility and scope}
+Run \texttt{python3 verify.py} (SymPy is used only for exact symbolic tail coefficients) and \texttt{python3 audit.py} (integer NumPy arrays with proved no overflow). Independent direct graph-sum checks on three rational qutrit tight frames verify 1,737 pair-upper inequalities and 156 rank-three graph lower inequalities. The proof is the exact certificate, not the sampled-frame audit. Earlier dimension-three lengths eight and nine are already proved by the triple-partition bridge argument \cite{alternating}. Thus only dimension-three lengths ten through sixteen and dimension-two lengths eight through seventeen remain in the eighth-order tight-frame problem. There is no claim about higher-order general PSD tuples or the unsquared comparison. This work builds on the previous project supplements, and uses elementary spectral convexity, Cauchy--Schwarz, and Jensen, including standard weighted path methods; no global priority or Lean formalization is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{alternating} X. Wang, \emph{Alternating-Path and Collision Bounds for Seventh-Order Tight-Frame Sampling}, JustSomePaper, December 25, 2026.
+\bibitem{seven} X. Wang, \emph{Complete Seventh-Order Squared-Frobenius Sampling for Unit-Norm Tight Frames}, JustSomePaper, December 25, 2026.
+\bibitem{eight} X. Wang, \emph{Eighth-Order Squared-Frobenius Sampling for Qubit Tight Frames of Length at Least Eighteen}, JustSomePaper, December 25, 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,434 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.02in]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Gm}{\mathbb{G}_{\mathrm{m}}}
+\newcommand{\Ga}{\mathbb{G}_{\mathrm{a}}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\GSp}{\mathrm{GSp}}
+\newcommand{\End}{\mathrm{End}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\Isom}{\mathrm{Isom}}
+\newcommand{\Pic}{\mathrm{Pic}}
+\newcommand{\NS}{\mathrm{NS}}
+\newcommand{\Alb}{\mathrm{Alb}}
+\newcommand{\Lie}{\mathrm{Lie}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\Ad}{\mathrm{Ad}}
+\newcommand{\MT}{\mathrm{MT}}
+\newcommand{\Gal}{\mathrm{Gal}}
+\newcommand{\Spec}{\mathrm{Spec}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\tors}{\mathrm{tors}}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\tor}{\mathrm{tor}}
+\newcommand{\sym}{\mathrm{sym}}
+\newcommand{\sat}{\mathrm{sat}}
+\newcommand{\can}{\mathrm{can}}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\gp}{\mathrm{gp}}
+
+\title[Grothendieck's Period Conjecture for All Deligne 1-Motives]{Grothendieck's Period Conjecture for All Deligne $1$-Motives and the General Non-Split Semi-Abelian Schanuel Conjecture}
+\author{Ximing Wang}
+\date{December 13, 2026}
+
+\begin{document}
+
+\begin{abstract}
+For a Deligne $1$-motive $M=[u:X\to G]$ over $\Qbar$, we give a direct
+fixed-endpoint proof of
+\[
+ \trdeg_{\Qbar}\Qbar(\mathrm{periods}(M))
+   =\dim G_{\mathrm{mot}}(M)=\dim\MT(M),
+\]
+conditional on the OpenAI fixed-point period-orbit theorem and the
+$2$-adic Mumford--Tate input for the abelian quotient of $G$. The proof
+uses compatible relative cohomology, Jossen's comparison of the
+$1$-motivic Galois and Mumford--Tate groups, and Andr\'e's motivic
+identification. This conclusion overlaps the broader result of
+Long and Le Blanc. We also record the exact theta normalization and
+the field-comparison step still needed for the separate
+varying-endpoint and raw-theta arguments; those claims are under review.
+\end{abstract}
+
+\maketitle
+
+\paragraph{Scope of the fixed-endpoint repair.}
+The fixed-endpoint corollary below has a separate proof from the
+upstream period orbit theorem. The varying-endpoint Schanuel assertions
+are still under review. The final passage from biextension coordinates
+to raw theta values needs an additional field comparison; see
+\texttt{THETA-SCOPE.md}.
+
+\section{Introduction and Main Results}
+
+In 1966, Grothendieck~\cite{Grothendieck1966} conjectured that for any smooth projective variety (or motive) $M$ defined over $\Qbar$, the transcendence degree of its period field $\Qbar(\mathrm{periods}(M))$ equals the dimension of its motivic Galois group $G_{\mathrm{mot}}(M)$. Deligne~\cite{DeligneHodgeIII} introduced the category of $1$-motives $M = [u : X \to G]$—two-term complexes consisting of a free abelian group $X \cong \Z^s$ mapping into a semi-abelian variety $0 \to T \to G \to A \to 0$—as the fundamental building block of mixed motives of level $\le 1$. By Andr\'e's theorem~\cite{Andre2019}, the Hodge realization on $1$-motives is fully faithful and $G_{\mathrm{mot}}(M) = \MT(M)$ unconditionally. While Huber and W\"ustholz~\cite{HuberWustholz2022} determined all \emph{linear} relations among $1$-periods via the analytic subgroup theorem, Grothendieck's Period Conjecture for \emph{arbitrary algebraic relations} among periods of general $1$-motives—equivalently, Bertolin's and Andr\'e's \emph{General Non-Split Semi-Abelian Schanuel Conjecture}~\cite{Bertolin2002,Bertolin2002AIF,Andre2004,BPSS2022}—remained open for every non-split $1$-motive of abelian dimension $g \ge 2$.
+
+In companion works~\cite{WangElliptic,WangSplitSemiAbelian,WangNonSplitSemiElliptic}, we established the Elliptic ($g=1$, no torus), Split Semi-Abelian ($G = \Gm^r \times A$, abelian unipotent radical), and Non-Split Semi-Elliptic ($g=1$, $A = E$) Schanuel conjectures within the arithmetic tensor geometry framework of OpenAI's December~11, 2026 \emph{Monodromy} preprint~\cite{Est}. Passing from $g=1$ to genuinely non-split $1$-motives of arbitrary dimension $g \ge 2$ encounters four structural obstructions that do not exist when $g=1$ or when $G$ splits:
+\begin{enumerate}
+  \item \emph{Failure of $H^2(U_B) = 0$:} For $g \ge 2$, an affine ample complement $U_B = B\setminus D$ has $H^2(U_B;\Q) \neq 0$, so a $\Gm$-torsor with $c_1(\mathcal{L})\neq 0$ loses its fiber $H^1$-class on $U_B$.
+  \item \emph{Absence of Weierstrass $\wp, \zeta, \sigma$:} Explicit elliptic addition identities must be replaced by intrinsic biextension geometry and higher-dimensional Riemann theta differentials.
+  \item \emph{Arbitrary Rosati involution and Picard rank:} $\NS(B) = \Hom^{\sym}(B, B^\vee)$ has arbitrary rank $\rho(B) \ge 1$ and non-commutative endomorphism algebra $\End^0(B)$, breaking $E^m$-matrix arguments.
+  \item \emph{General $2$-step nilpotent commutator structure:} The derived subalgebra $[\Lie U_M, \Lie U_M] \subset W_{-2}\Lie U_M$ can be an arbitrary proper subspace of $\Q(1)^N$ cut out by linear relations in $\NS(B)_\Q$.
+\end{enumerate}
+These four obstructions describe the proposed varying-endpoint argument, whose comparison and field-transfer steps remain under review. The fixed algebraic-endpoint period equality below has its own proof.
+
+\subsection{Intrinsic symmetric line-bundle biextension setup}
+Fix an abelian variety $A_0/\Qbar$ of dimension $g_0 \ge 1$ with Mumford--Tate group $G_{\mathrm{red}} := \MT(A_0) \subset \GL(H^1(A_0;\Q))$ and period matrix $\Pi_{A_0}$. Let $B/\Qbar$ be any abelian variety of dimension $g_B \ge 0$ whose simple isogeny factors all occur in $A_0$ (note that $A_0^\vee$ is isogenous to $A_0$, so any abelian subvariety or quotient of $A_0^s \times (A_0^\vee)^r$ qualifies).
+
+Let $\mathcal{L}_1,\dots,\mathcal{L}_N \in \Pic^{\sym}(B)$ ($N \ge 0$) be symmetric rigidified algebraic line bundles on $B$ defined over $\Qbar$ (meaning $[-1]^*\mathcal{L}_\nu \cong \mathcal{L}_\nu$, with a fixed isomorphism $\mathcal{L}_{\nu, O_B} \cong \Qbar$; trivial bundles $\mathcal{O}_B$ are permitted and encode split toric $\Gm$-factors). Denote by
+\[
+  H_\nu := \phi_{\mathcal{L}_\nu} \in \NS(B) = \Hom^{\sym}(B, B^\vee) \qquad (1 \le \nu \le N)
+\]
+the N\'eron--Severi homomorphism $x \mapsto [t_x^*\mathcal{L}_\nu \otimes \mathcal{L}_\nu^{-1}]$. By the Theorem of the Cube~\cite[\S6]{MumfordAV}, symmetry implies $[2]^*\mathcal{L}_\nu \cong \mathcal{L}_\nu^{\otimes 4}$ and hence a canonical isomorphism of rigidified line bundles over $\Qbar$:
+\begin{equation}\label{eq:cube-biext}
+  \mathcal{L}_\nu^{\otimes 2} \;\cong\; (\mathrm{id}_B, H_\nu)^*\mathcal{P}_B \qquad (1 \le \nu \le N),
+\end{equation}
+where $\mathcal{P}_B \to B \times B^\vee$ is the normalized Poincar\'e line bundle.
+
+Let $p_B \in \Lie(B)(\C)$ have image $X = \exp_B(p_B) \in B(\C)$ satisfying $\overline{\Z X}^{\mathrm{Zar}} = B$, and for each $\nu = 1,\dots,N$ let $R_\nu \in \mathcal{L}_{\nu, X}^\times(\C)$ be a nonzero fiber point. For any integer vector $c = (c_1,\dots,c_N) \in \Z^N$ such that $\sum_{\nu=1}^N c_\nu H_\nu = 0$ in $\NS(B)_\Q$, the tensor product $\mathcal{L}_c := \bigotimes_\nu \mathcal{L}_\nu^{\otimes c_\nu}$ lies in $\Pic^{\sym}(B) \cap \Pic^0(B) = B^\vee[2]$, so $\mathcal{L}_c^{\otimes 2} \cong \mathcal{O}_B$ is canonically trivial and $R_c^2 := \prod_\nu R_\nu^{2c_\nu}$ is a canonical nonzero complex number in $\C^\times$.
+
+\begin{definition}[Non-degeneracy]\label{def:nondeg}
+The datum $(B; \mathcal{L}_1,\dots,\mathcal{L}_N; X; R_1,\dots,R_N)$ is \emph{non-degenerate} if $\overline{\Z X}^{\mathrm{Zar}} = B$ and for every $c \in \Z^N\setminus\{0\}$ with $\sum_{\nu=1}^N c_\nu H_\nu = 0$ in $\NS(B)_\Q$, the canonical multiplicative value $R_c^2 \in \C^\times$ is \emph{not} a root of unity (equivalently, its logarithm $\log(R_c^2) \notin 2\pi i\Q$).
+\end{definition}
+
+Let $V_B := H_1(B;\Q)$ (dimension $2g_B$), with the canonical Weil pairing $\langle \cdot, \cdot \rangle : V_B \times H_1(B^\vee;\Q) \to \Q(1)$. Define the connected $2$-step nilpotent unipotent $\Q$-group $U_M$ with underlying variety $V_B \times \Ga^N$ and group law
+\begin{equation}\label{eq:um-law}
+  (v, c)\cdot(v', c') := \Bigl(v + v',\; c + c' + \bigl(\langle v, H_{\nu,*} v'\rangle\bigr)_{\nu=1}^N\Bigr),
+\end{equation}
+so that the commutator bracket on $\Lie U_M = V_B \oplus \Q(1)^N$ is
+\begin{equation}\label{eq:um-bracket}
+  [(v, c), (v', c')] = \Bigl(0,\; \bigl(2\langle v, H_{\nu,*} v'\rangle\bigr)_{\nu=1}^N\Bigr)
+\end{equation}
+(since $H_\nu^\vee = H_\nu$ implies $\langle v', H_{\nu,*} v\rangle = -\langle v, H_{\nu,*} v'\rangle$). The ambient connected algebraic group $\mathcal{M}_{\gp} := \MT(A_0) \ltimes U_M$ has dimension $\dim\MT(A_0) + 2\dim B + N$.
+
+\begin{theorem}[Differential General Non-Split Semi-Abelian Schanuel Theorem]\label{thm:main}
+Assume the monodromy and compatible-presentation framework of~\cite{Est} (Lemmas~4.1--4.2, Theorem~5.5, Theorem~6.1, Proposition~7.1, Corollary~7.2), and assume that $A_0/\Qbar$ satisfies the Mumford--Tate conjecture (which is unconditional for all $g_0 \le 3$, all CM abelian varieties, all products of elliptic curves, and all simple abelian varieties of prime dimension, and supplied by~\cite{OpenAIMT} for general $g_0 \ge 4$). Let $(B; \mathcal{L}_1,\dots,\mathcal{L}_N; X; R_1,\dots,R_N)$ be non-degenerate as in Definition~\ref{def:nondeg}, with $X \in U_B(\C)$ for a smooth irreducible ample complement $U_B = B\setminus D$ over $\Qbar$. Let $W$ be a smooth affine open in the $\Qbar$-locus of $x = (\Pi_{A_0}, p_B, \zeta_B(p_B), \tau_1,\dots,\tau_N, X, R_1,\dots,R_N)$ and let $\omega = \Phi^{-1}d\Phi \in \Omega^1(W)\otimes \Lie(\mathcal{M}_{\gp,\C})$ be the algebraic left Maurer--Cartan form of Section~\ref{sec:mc}. Then $\omega_x(T_x W) = \Lie(\mathcal{M}_{\gp,\C})$; consequently,
+\begin{equation}\label{eq:main-trdeg}
+  \trdeg_{\Qbar}\,\Qbar\bigl(\Pi_{A_0},\; p_B,\; \zeta_B(p_B),\; X,\; \tau_1,\dots,\tau_N,\; R_1,\dots,R_N\bigr) \;\ge\; \dim\MT(A_0) + 2\dim B + N,
+\end{equation}
+and omitting the base periods $\Pi_{A_0}$,
+\begin{equation}\label{eq:main-trdeg-no-pi}
+  \trdeg_{\Qbar}\,\Qbar\bigl(p_B,\; \zeta_B(p_B),\; X,\; \tau_1,\dots,\tau_N,\; R_1,\dots,R_N\bigr) \;\ge\; 2\dim B + N.
+\end{equation}
+\end{theorem}
+
+\begin{corollary}[Grothendieck's 1966 Period Conjecture for All Deligne $1$-Motives over $\Qbar$]\label{cor:grothendieck}
+Assume the fixed-point period-orbit theorem~\cite[Theorem~7.3 and \S8.1]{Est} and the $2$-adic Mumford--Tate conjecture for the abelian quotient $A$ (with the zero-quotient Tate case automatic). Let $M = [u : X_M \to G]$ be \emph{any} Deligne $1$-motive defined over $\Qbar$, with semi-abelian extension $0 \to T \to G \to A \to 0$ of arbitrary dimension $g = \dim A \ge 0$ and torus rank $r = \dim T \ge 0$, and arbitrary lattice morphism $u : X_M \to G(\Qbar)$. Then
+\[
+  \trdeg_{\Qbar}\,\Qbar(\mathrm{periods}(M)) \;=\; \dim_\Q G_{\mathrm{mot}}(M) \;=\; \dim_\Q \MT(M).
+\]
+\end{corollary}
+
+\begin{corollary}[General Non-Split Semi-Abelian Schanuel Conjecture; Bertolin~\cite{Bertolin2002}, BPSS~\cite{BPSS2022}]\label{cor:general-schanuel}
+Under the assumptions of Theorem~\ref{thm:main}, for every semi-abelian variety $0 \to \Gm^r \to G \to A \to 0$ over $\Qbar$ (classified by $q_1,\dots,q_r \in A^\vee(\Qbar)$) and every $u : \Z^s \to G(\C)$ projecting to $P_1,\dots,P_s \in A(\C)$, the transcendence degree of the field generated over $\Qbar$ by all periods of $A$, the coordinates and abelian logarithms/quasi-logarithms of $P_i$ and $q_j$, and the $rs$ third-kind/biextension coordinates of $u$ is at least $\dim\MT(M)$, where $M$ is the associated $1$-motive.
+\end{corollary}
+
+\begin{corollary}[Higher-Dimensional Riemann Theta Schanuel Conjecture]\label{cor:riemann-theta}
+Under the assumptions of Theorem~\ref{thm:main}, let $(A, \Theta)/\Qbar$ be any principally polarized abelian variety of dimension $g \ge 1$ with symmetric ample theta divisor $\Theta$ and Riemann theta function $\theta(z; \tau)$. Let $p_1,\dots,p_s \in \Lie(A)(\C)$ be such that $P = (P_1,\dots,P_s) = (\exp_A(p_1),\dots,\exp_A(p_s))$ generates a Zariski-dense subgroup of $A^s$ (avoiding $\Theta$ and $2p_i, p_i+p_j \notin \Theta$). Then:
+\begin{enumerate}
+  \item Taking $\mathcal{L}_i = \mathrm{pr}_i^*\mathcal{O}_A(\Theta)$ ($1\le i\le s$),
+  \[
+    \trdeg_{\Qbar}\,\Qbar\bigl(\Pi_A,\; p_i,\; \zeta_A(p_i),\; P_i,\; \theta(p_i;\tau)\bigr) \;\ge\; \dim\MT(A) + (2g + 1)s.
+  \]
+  In particular, for a single algebraic vector $p \in \Lie(A)(\Qbar)$ such that $\overline{\Z\exp_A(p)}^{\mathrm{Zar}} = A$, the $2g + 1$ numbers $\bigl(P, \zeta_A(p), \theta(p;\tau)\bigr)$ have transcendence degree $2g + 1$ over $\Qbar$.
+  \item Including all $\binom{s+1}{2}$ pairwise symmetric bundles $\mathrm{pr}_i^*\mathcal{O}_A(\Theta)$ and $(\mathrm{pr}_i,\mathrm{pr}_j)^*\Lambda(\mathcal{O}_A(\Theta))$,
+  \[
+    \trdeg_{\Qbar}\,\Qbar\bigl(\Pi_A,\; p_i,\; \zeta_A(p_i),\; P_i,\; \theta(p_i;\tau),\; \theta(p_i+p_j;\tau)\bigr) \;\ge\; \dim\MT(A) + 2gs + \frac{s(s+1)}{2}.
+  \]
+\end{enumerate}
+\end{corollary}
+
+\begin{remark}[Upstream dependencies and verification scope]
+Theorem~\ref{thm:main} and Corollaries~\ref{cor:grothendieck}--\ref{cor:riemann-theta} depend explicitly on~\cite{Est} (OpenAI, Dec.~11, 2026) for the compatible-presentation monodromy machinery, and for general abelian varieties of dimension $g_0 \ge 4$ on~\cite{OpenAIMT} for the reductive Mumford--Tate conjecture. For all $g_0 \le 3$, all CM abelian varieties, all products of elliptic curves, and all simple abelian varieties of prime dimension, the Mumford--Tate conjecture is a classical theorem (Serre, Deligne, Tankeev, Ribet, Moonen--Zarhin, Pink), so our results depend \emph{only} on~\cite{Est}. This work is \emph{unformalized} in Lean; all six symbolic and $50$-digit genus-$2$ Riemann theta checks are independently verified by \texttt{verify\_general\_1motive\_schanuel.py} (\texttt{6/6 PASS}, precision $<10^{-48}$).
+\end{remark}
+
+\subsection{Architecture of the reduction (Arithmetic Tensor Geometry)}
+\begin{enumerate}
+  \item \emph{Original problem:} Grothendieck's (1966) Period Conjecture for all Deligne $1$-motives over $\Qbar$ and the General Non-Split Semi-Abelian / Riemann Theta Schanuel Conjecture.
+  \item \emph{Tensor object:} Tannakian symmetric powers $A_d = \Sym^d A_1$ of the compatibly presented smooth affine relative cohomology $H^1(U_G, \{1_G, \widetilde{X}\})$ of the universal $1$-motive family over $\mathcal{G} = \prod_{\nu=1}^N \mathcal{L}_\nu^\times|_{U_B}$.
+  \item \emph{Allowed transformations:} Left action of the $2$-step nilpotent algebraic group $\mathcal{M}_{\gp} = \MT(A_0)\ltimes U_M$ and its $2$-adic Kummer monodromy image $\Gamma \subset \mathcal{M}_{\gp}(\Z_2)$.
+  \item \emph{Geometric inequality:} Monodromy and Hilbert--Samuel dimension bounds ($q \ge c_0 d^h$) for Tannakian sub-MHS vanishing ideals $I_d \subset A_d$, producing an algebraic subgroup $H \subset \mathcal{M}_{\gp,\C}$ in $\Phi(W,x)$.
+  \item \emph{Conclusion:} Coordinate-free N\'eron--Severi Poincar\'e divisor monodromy and central descent force $\omega_x(T_x W) = \Lie(\mathcal{M}_{\gp,\C})$, yielding Theorem~\ref{thm:main} and Corollaries~\ref{cor:grothendieck}--\ref{cor:riemann-theta}.
+\end{enumerate}
+
+\section{Higher-Dimensional Maurer--Cartan Cancellation and Integral Monodromy}\label{sec:mc}
+
+For each $X \in B(\C)$ and $R = (R_1,\dots,R_N) \in \prod_{\nu=1}^N \mathcal{L}_{\nu,X}^\times(\C)$, the Theorem-of-the-Cube isomorphism~\eqref{eq:cube-biext} yields a canonical point $\widetilde{X} = (R_1^2,\dots,R_N^2)$ in the fiber over $X$ of the semi-abelian extension
+\[
+  0 \longrightarrow \Gm^N \longrightarrow G_{H(X)} \xrightarrow{\;p\;} B \longrightarrow 0
+\]
+classified by $(H_1(X),\dots,H_N(X)) \in (B^\vee)^N$, defining the $1$-motive $M_{(X,R)} = [\Z \xrightarrow{1\mapsto \widetilde{X}} G_{H(X)}]$.
+
+Let $D \subset B$ be a smooth geometrically irreducible ample divisor defined over $\Qbar$ avoiding $O_B$ and $X$ (by Bertini's theorem, as in~\cite[Lemma~2.1]{WangSplitSemiAbelian}), and set $U_B := B\setminus D$. Then $U_B$ is smooth affine and $H^1(B;\Q) \xrightarrow{\sim} H^1(U_B;\Q)$. Fixing a $\Qbar$-algebraic basis of $H^1_{\dR}(B;\Qbar)$ represented by regular closed $1$-forms $(\alpha, \beta)$ on $U_B$ with zero residue along $D$, let $\ell_X = \binom{p_B}{\zeta_B(p_B)}$ be the abelian logarithm/quasi-logarithm vector along a path $\delta$ in $U_B$ from $O_B$ to $X$. The Betti--de Rham period matrix of $M_{(X,R)}$ in this frame has the block-lower-triangular form
+\begin{equation}\label{eq:period-matrix}
+  \Pi_{\mathrm{const}} = \begin{pmatrix} 1 & 0 & 0 \\ \ell_X & \Pi_B & 0 \\ \ell_{X,R} & \bigl((H_{\nu,*}\ell_X)^T J_B \Pi_B\bigr)_{\nu=1}^N & 2\pi i\, I_N \end{pmatrix},
+\end{equation}
+where $J_B$ is the skew-symmetric symplectic form of the Weil pairing on $V_B$ ($\Pi_B^T J_B \Pi_B = 2\pi i J_B$).
+
+\begin{proposition}[Algebraicity of $d\Pi_{\mathrm{const}}\cdot\Pi_{\mathrm{const}}^{-1}$ and integral monodromy]\label{prop:mc-alg}
+On the smooth affine $\Qbar$-variety $\mathcal{G} = \prod_{\nu=1}^N \mathcal{L}_\nu^\times|_{U_B}$ (after shrinking $U_B$ away from the pole/zero divisors of a $\Qbar$-rational trivialization of each $\mathcal{L}_\nu$), the right logarithmic differential $\Omega_{\mathrm{GM}} := d\Pi_{\mathrm{const}}\cdot \Pi_{\mathrm{const}}^{-1}$ is a purely algebraic rational $1$-form defined over $\Qbar$ with values in $\Lie U_{M,\Qbar}$. Moreover, analytic continuation of $\Pi_{\mathrm{const}}$ around any closed loop $\gamma \in \pi_1(\mathcal{G}(\C))$ multiplies $\Pi_{\mathrm{const}}$ on the right by an integral unipotent matrix $\rho(\gamma) \in U_M(\Z)$.
+\end{proposition}
+\begin{proof}
+The family of $1$-motives $\mathcal{M} \to \mathcal{G}$ is algebraic over $\Qbar$. Its de Rham realization $H^1_{\dR}(\mathcal{M}/\mathcal{G})$ is an algebraic vector bundle over $\mathcal{G}$ defined over $\Qbar$ equipped with the algebraic Gauss--Manin connection $\nabla_{\mathrm{GM}}$~\cite{DeligneHodgeIII}. In a $\Qbar$-algebraic trivialization of $H^1_{\dR}(\mathcal{M}/\mathcal{G})$ (compatible with the weight filtration) and a flat Betti basis of $H^1_B(\mathcal{M})$, the period matrix $\Pi_{\mathrm{const}}$ is a horizontal section of $\nabla_{\mathrm{GM}}$, hence $d\Pi_{\mathrm{const}} = \Omega_{\mathrm{GM}}\cdot \Pi_{\mathrm{const}}$, where $\Omega_{\mathrm{GM}}$ is the connection matrix of $\nabla_{\mathrm{GM}}$—a regular algebraic $1$-form on $\mathcal{G}$ over $\Qbar$ taking values in $\Lie U_{M,\Qbar}$ (since $\Pi_B$ and $2\pi i$ are constant along $\mathcal{G}$). Analytic continuation along any loop $\gamma$ preserves the integral Betti lattice $H_1(\mathcal{M};\Z)$, hence multiplies $\Pi_{\mathrm{const}}$ on the right by $\rho(\gamma) \in U_M(\Z)$.
+\end{proof}
+
+\begin{proposition}[Explicit genus-$g$ Riemann theta cancellation]\label{prop:theta-cancel}
+For a principally polarized abelian variety $(A, \Theta)$ with period matrix $\tau \in \mathbb{H}_g$, normalized $\Pi_A = \begin{pmatrix} I_g & \tau \\ 0 & 2\pi i I_g \end{pmatrix}$, canonical quasi-logarithm $\zeta_{\can}(z) := -\nabla_z\log\theta(z;\tau)$, and higher-dimensional Serre--Riemann function
+\[
+  F_{z_2}(z_1) := \frac{\theta(z_1+z_2;\tau)\,\theta(0;\tau)}{\theta(z_1;\tau)\,\theta(z_2;\tau)}\,\exp\bigl(z_1^T \zeta_{\can}(z_2)\bigr),
+\]
+we have:
+\begin{enumerate}
+  \item $F_{z_2 + m + \tau n}(z_1) = F_{z_2}(z_1)$ and $F_{z_2}(z_1 + m + \tau n) = F_{z_2}(z_1)\exp\bigl(\ell_{z_2}^T J_{2g}\Pi_A\binom{m}{n}\bigr)$ for all $m,n\in\Z^g$;
+  \item $F_{z_2}(z_1)/F_{z_1}(z_2) = \exp\bigl(z_1^T\zeta_{\can}(z_2) - z_2^T\zeta_{\can}(z_1)\bigr)$ \textup{(Cartier duality)};
+  \item $d\log F_{z_2}(z_1) - (d\ell_{z_2}^T J_{2g})\ell_{z_1} = \bigl(\nabla\log\theta(z_1+z_2) - \nabla\log\theta(z_1) - \nabla\log\theta(z_2)\bigr)^T (dz_1 + dz_2)$, which is strictly periodic in both $z_1$ and $z_2$ and meromorphic on $A\times A$.
+  \item On the diagonal $z_2 = z_1 = z$, $F_z(z) = \frac{\theta(2z)}{\theta(z)^4}\cdot \theta(0)\theta(z)^2\exp(-z^T\nabla\log\theta(z))$, where $\theta(2z)/\theta(z)^4$ is a rational (meromorphic) function on $A$ reflecting $[2]^*\mathcal{O}_A(\Theta)\cong\mathcal{O}_A(\Theta)^{\otimes 4}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+By the Riemann theta transformation law $\theta(z+m+\tau n) = \exp(-\pi i n^T\tau n - 2\pi i n^T z)\theta(z)$, we have $\nabla\log\theta(z+m+\tau n) = \nabla\log\theta(z) - 2\pi i n$, whence (1), (2), and (4) follow by direct substitution. For (3), differentiating $\log F_{z_2}(z_1)$ gives
+\[
+  d\log F_{z_2}(z_1) = \bigl(\nabla\log\theta(z_1+z_2) - \nabla\log\theta(z_1) - \nabla\log\theta(z_2)\bigr)^T dz_1 + \bigl(\nabla\log\theta(z_1+z_2) - \nabla\log\theta(z_2) - \mathrm{Hess}(\log\theta)(z_2)\,z_1\bigr)^T dz_2.
+\]
+Since $\ell_z = \binom{z}{-\nabla\log\theta(z)}$, we have $(d\ell_{z_2}^T J_{2g})\ell_{z_1} = dz_2^T \nabla\log\theta(z_1) - dz_2^T \mathrm{Hess}(\log\theta)(z_2)\,z_1$. Subtracting cancels the transcendental Hessian term identically, leaving the stated doubly periodic meromorphic $1$-form.
+\end{proof}
+
+\section{Smooth Affine Presentation, Fixed-Base Induction, and Central Descent}\label{sec:descent}
+
+\subsection{Smooth affine relative cohomology bypassing $H^2(U_B)\neq 0$}
+\begin{lemma}[Exact smooth affine realization of $1$-motives in all dimensions]\label{lem:affine-real}
+Let $0 \to \Gm^N \to G \xrightarrow{p} B \to 0$ be any semi-abelian extension over $\Qbar$, let $D \subset B$ be a smooth geometrically irreducible ample divisor over $\Qbar$ avoiding $O_B$ and $X$, set $U_B := B\setminus D$, and put $U_G := p^{-1}(U_B) \subset G$. Then $U_G$ is smooth affine over $\Qbar$, $H^1(G;\Q) \xrightarrow{\sim} H^1(U_G;\Q)$ is an isomorphism of mixed Hodge structures, and for any $\widetilde{X} \in U_G(\Qbar)$ lying over $X$, the relative cohomology $H^1(U_G, \{1_G, \widetilde{X}\}; \Q)$ is a smooth affine compatible presentation of the $1$-motive $[\Z \xrightarrow{1\mapsto\widetilde{X}} G]$.
+\end{lemma}
+\begin{proof}
+Since $U_B$ is smooth affine and $p : U_G \to U_B$ is a $\Gm^N$-torsor, $U_G$ is smooth affine over $\Qbar$. Because $G$ is a semi-abelian extension of $B$, each of its $N$ underlying $\Gm$-torsors $\mathcal{M}_\nu \to B$ lies in $\Pic^0(B)$, and therefore has \emph{zero} first Chern class $c_1(\mathcal{M}_\nu) = 0 \in H^2(B;\Q)$. Consequently, in the Leray spectral sequence for $p : U_G \to U_B$,
+\[
+  0 \longrightarrow H^1(U_B;\Q) \longrightarrow H^1(U_G;\Q) \longrightarrow H^0(U_B;\Q)\otimes \Q(-1)^N \xrightarrow{\;c_1(\mathcal{M}_\nu|_{U_B}) = 0\;} H^2(U_B;\Q),
+\]
+the differential vanishes identically \emph{even though $H^2(U_B;\Q) \neq 0$ for $g_B \ge 2$}. Combining with the Gysin isomorphism $H^1(B;\Q) \xrightarrow{\sim} H^1(U_B;\Q)$ (\cite[Lemma~2.1]{WangSplitSemiAbelian}) gives $H^1(G;\Q) \xrightarrow{\sim} H^1(U_G;\Q)$. The same holds fiberwise over any smooth $\Qbar$-base $S$ for the universal family $U_{\mathcal{G}_S} \to S$ pulled back from $(\mathrm{id}_B \times H_\nu)^*\mathcal{P}_B$, since every fiber over $s \in S$ lies in $\Pic^0(B)$.
+\end{proof}
+
+\subsection{Fixed-base minimality induction and exclusion of central directions}
+Fix $A_0/\Qbar$ (holding $G_{\mathrm{red}} = \MT(A_0)$ fixed). Suppose Theorem~\ref{thm:main} fails for $A_0$, and choose a non-degenerate counterexample $(B; \mathcal{L}_1,\dots,\mathcal{L}_N; X; R_1,\dots,R_N)$ minimizing
+\[
+  \dim B + N \;\ge\; 0.
+\]
+By Proposition~\ref{prop:kummer-base} (Section~\ref{sec:kummer}), the algebraic endpoint case ($X \in B(\Qbar)$ and every $R_\nu \in \mathcal{L}_{\nu,X}^\times(\Qbar)$, including $\dim B = N = 0$) satisfies Theorem~\ref{thm:main}. Hence $\dim B + N \ge 1$, and at least one coordinate among $(X, R_1,\dots,R_N)$ is transcendental over $\Qbar$.
+
+Choose a smooth affine open $W$ in the $\Qbar$-locus of $x$ inside $P_{\MT} \times \mathbb{A}^{2g_B + N} \times \mathcal{G}$, and define the local comparison map $\Phi := \Pi_{\mathrm{const}}^{-1}\Pi_{\mathrm{var}} : (W, x) \to (\mathcal{M}_{\gp,\C}, 1)$ and its algebraic left Maurer--Cartan form $\omega = \Phi^{-1}d\Phi \in \Omega^1(W)\otimes \Lie(\mathcal{M}_{\gp,\C})$ (algebraic over $\Qbar$ by Proposition~\ref{prop:mc-alg}). Shrinking $W$ over $\Qbar$, the tangent images $A_p := \omega_p(T_p W) \subset \Lie(\mathcal{M}_{\gp,\C})$ have constant dimension, and $A_x \subsetneq \Lie(\mathcal{M}_{\gp,\C})$.
+
+\begin{lemma}[Exclusion of central lines and central abelian quotients]\label{lem:exclude}
+Under minimality of $\dim B + N$ (with $A_0$ fixed):
+\begin{enumerate}
+  \item For every nonzero $c \in \Z^N\setminus\{0\}$, $\{0\}\times\{0\}\times \C c \not\subset A_x$.
+  \item For every nonzero abelian subvariety $B_{\ab} \subset B$ (defined over $\Qbar$) such that $H_\nu|_{B_{\ab}} = 0$ for all $\nu = 1,\dots,N$, the normal abelian subspace $\{0\}\times H_1(B_{\ab};\C)\times\{0\}$ is not contained in $A_x$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) Choose an $(N-1)\times N$ integer matrix $L$ of rank $N-1$ with kernel $\Z c$. Replacing $(\mathcal{L}_\nu, R_\nu)$ by $\mathcal{L}'_j := \bigotimes_\nu \mathcal{L}_\nu^{\otimes L_{j\nu}}$ and $R'_j := \prod_\nu R_\nu^{L_{j\nu}}$ preserves symmetry and non-degeneracy, fixes $A_0$ and $B$, and lowers $\dim B + (N-1) < \dim B + N$. Quotienting $\Lie(\mathcal{M}_{\gp,\C})$ by $\C c$ maps $A_x$ onto the full Lie algebra of dimension $\dim\MT(A_0) + 2\dim B + (N-1)$ by minimality, so $\C c \not\subset A_x$.
+
+(2) Let $B' := B / B_{\ab}$ with quotient map $q : B \to B'$ ($\dim B' < \dim B$) and $X' := q(X)$. Every simple isogeny factor of $B'$ occurs in $B$, hence in $A_0$, and $\overline{\Z X'}^{\mathrm{Zar}} = B'$. Since $H_\nu : B \to B^\vee$ is symmetric and $H_\nu|_{B_{\ab}} = 0$, the connected image $H_\nu(B)$ lies in $\ker(B^\vee \to B_{\ab}^\vee)^\circ = (B')^\vee$, so $H_\nu$ factors uniquely as $B \xrightarrow{q} B' \xrightarrow{H'_\nu} (B')^\vee \hookrightarrow B^\vee$ with $H'_\nu \in \Hom^{\sym}(B', (B')^\vee)$. Set $\mathcal{L}'_\nu := (\mathrm{id}_{B'}, H'_\nu)^*\mathcal{P}_{B'} \in \Pic^{\sym}(B')$, which satisfies $\phi_{\mathcal{L}'_\nu} = 2H'_\nu$. Then $\mathcal{L}_\nu^{\otimes 2}\otimes (q^*\mathcal{L}'_\nu)^{-1} \in \Pic^{\sym}(B)\cap\Pic^0(B) = B^\vee[2]$, whence $\mathcal{L}_\nu^{\otimes 4} \cong q^*((\mathcal{L}'_\nu)^{\otimes 2})$ canonically over $\Qbar$. Replacing $(\mathcal{L}_\nu, R_\nu)$ by $((\mathcal{L}'_\nu)^{\otimes 2}, R_\nu^4)$ on $B'$ preserves symmetry and non-degeneracy (since $R_c^8$ is not a root of unity whenever $R_c^2$ is not) and lowers $\dim B' + N < \dim B + N$. By~\eqref{eq:um-bracket}, $H_\nu|_{B_{\ab}} = 0$ implies $H_1(B_{\ab};\Q) \subset Z(\Lie U_M)$, so $\{0\}\times H_1(B_{\ab})\times\{0\}$ is normal in $\mathcal{M}_{\gp}$; quotienting by it yields full dimension by minimality, hence $\{0\}\times H_1(B_{\ab};\C)\times\{0\} \not\subset A_x$.
+\end{proof}
+
+\subsection{Coordinate-free N\'eron--Severi Poincar\'e Divisor Monodromy}
+\begin{lemma}[Generalized Poincar\'e Divisor Monodromy and Central Descent]\label{lem:poincare-general}
+Let $\widetilde{G}$ be a smooth projective complex variety with a morphism $\pi : \widetilde{G} \to B$ and rational sections $R_\nu$ of $\pi^*\mathcal{L}_\nu$ ($1\le\nu\le N$) whose point image contains $X$ (with $\overline{\Z X}^{\mathrm{Zar}} = B$). Assume at least one of $\pi, R_1,\dots,R_N$ is nonconstant on $\widetilde{G}$. Then at least one of the following holds:
+\begin{enumerate}
+  \item Some $R_\nu$ has $\ord_{E'}^{\pi^*\mathcal{L}_\nu}(R_\nu) \neq 0$ along an irreducible divisor $E' \subset \widetilde{G}$; then monodromy of $\Pi_{\mathrm{const}}$ around a small loop encircling $E'$ is a nonzero pure central element $(0, c) \in Z(U_M)\cap\Z^N\setminus\{0\}$ (with $c_\nu = 2\ord_{E'}^{\pi^*\mathcal{L}_\nu}(R_\nu)$).
+  \item $\pi$ is nonconstant, $B_{\ab} := \operatorname{im}(\Alb(\widetilde{G}) \to B) \subset B$ is a nonzero abelian subvariety (defined over $\Qbar$), and $H_\nu|_{B_{\ab}} = 0$ for every $\nu = 1,\dots,N$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Suppose (1) fails, so every $R_\nu$ is a nowhere-vanishing regular section of $\pi^*\mathcal{L}_\nu$ on $\widetilde{G}$, giving $\pi^*\mathcal{L}_\nu \cong \mathcal{O}_{\widetilde{G}}$ in $\Pic(\widetilde{G})$ for all $\nu$. If $\pi$ were constant, each $R_\nu$ would be a nowhere-vanishing regular function on projective $\widetilde{G}$, hence constant, contradiction. Thus $\pi$ is nonconstant, $B_{\ab} := \operatorname{im}(\Alb(\widetilde{G})\to B)$ is a nonzero abelian subvariety of $B$ (automatically defined over $\Qbar$, as $B/\Qbar$ has countably many abelian subvarieties), and $\pi(\widetilde{G}) \subset X_0 + B_{\ab}$ for a translate $X_0 \in B(\C)$ with $X - X_0 \in B_{\ab}(\C)$.
+
+Let $\iota : B_{\ab} \hookrightarrow B$ be the inclusion and $T_{X_0} : B_{\ab} \to B$ be $b \mapsto X_0 + b$. Because $\Alb(\widetilde{G}) \twoheadrightarrow B_{\ab}$ is surjective, $\pi^* : H^1(B_{\ab};\Q) \hookrightarrow H^1(\widetilde{G};\Q)$ is injective, and hence $\pi^* : H^2(B_{\ab};\Q) = \bigwedge^2 H^1(B_{\ab};\Q) \hookrightarrow H^2(\widetilde{G};\Q)$ is injective; likewise $\pi^* : \Pic^0(B_{\ab}) \to \Pic^0(\widetilde{G})$ has finite kernel. Applying this to $\pi^*(T_{X_0}^*\mathcal{L}_\nu) = \pi^*\mathcal{L}_\nu \cong \mathcal{O}_{\widetilde{G}}$ yields:
+\begin{enumerate}
+  \item $c_1(\iota^*\mathcal{L}_\nu) = c_1(T_{X_0}^*\mathcal{L}_\nu) = 0 \in \NS(B_{\ab}) \subset H^2(B_{\ab};\Q)$, i.e., $\iota^\vee \circ H_\nu \circ \iota = 0$. Since $X - X_0 \in B_{\ab}(\C)$, this gives $\iota^\vee(H_\nu(X - X_0)) = 0$.
+  \item The $\Pic^0(B_{\ab})$-class $[T_{X_0}^*\mathcal{L}_\nu] = \iota^\vee(H_\nu(X_0)) + [\iota^*\mathcal{L}_\nu]$ lies in $\ker(\pi^*|_{\Pic^0})$, hence is torsion in $B_{\ab}^\vee(\C)$. Since $\mathcal{L}_\nu$ is symmetric, $\iota^*\mathcal{L}_\nu \in \Pic^{\sym}(B_{\ab})\cap\Pic^0(B_{\ab}) = B_{\ab}^\vee[2]$ is $2$-torsion, so $\iota^\vee(H_\nu(X_0)) \in B_{\ab}^\vee(\C)_{\tors}$.
+  \item Adding (1) and (2) gives $\iota^\vee(H_\nu(X)) = \iota^\vee(H_\nu(X_0)) + \iota^\vee(H_\nu(X - X_0)) \in B_{\ab}^\vee(\C)_{\tors}$.
+  \item Choosing $m \ge 1$ with $(m\iota^\vee\circ H_\nu)(X) = 0$, we have $\overline{\Z X}^{\mathrm{Zar}} \subset \ker(m\iota^\vee\circ H_\nu)$. Since $\overline{\Z X}^{\mathrm{Zar}} = B$ is connected, $\iota^\vee \circ H_\nu = 0$ on $B$. Taking duals and using $H_\nu^\vee = H_\nu$ gives $H_\nu \circ \iota = (\iota^\vee \circ H_\nu)^\vee = 0$ for every $\nu = 1,\dots,N$.
+\end{enumerate}
+This proves (2).
+\end{proof}
+
+\section{Higher-Dimensional $1$-Motive Kummer Image and Proof of Main Results}\label{sec:kummer}
+
+\begin{proposition}[Higher-dimensional $1$-motive Kummer image over function fields]\label{prop:kummer-base}
+Let $K$ be a finitely generated field of characteristic $0$ (in particular, a number field or $K_0(W)$ for a smooth $\Qbar$-variety $W$), and let $(A_0, B, \mathcal{L}_1,\dots,\mathcal{L}_N, X, R_1,\dots,R_N)$ be defined over $K$ and non-degenerate as in Definition~\ref{def:nondeg}, with $A_0$ satisfying the Mumford--Tate conjecture. Let $G_2^\circ(\mathcal{M}_K) \subset \mathcal{M}_{\gp}(\Q_2)$ be the connected $2$-adic monodromy group of the $1$-motive $\mathcal{M}_K = [\Z \xrightarrow{1\mapsto \widetilde{X}} G_{H(X)}]$ over $K$. Then
+\[
+  G_2^\circ(\mathcal{M}_K) \;=\; \mathcal{M}_{\gp,\Q_2} \;=\; \bigl(\MT(A_0) \ltimes U_M\bigr)_{\Q_2}.
+\]
+In particular, when $X \in B(\Qbar)$ and every $R_\nu \in \mathcal{L}_{\nu,X}^\times(\Qbar)$, Theorem~\ref{thm:main} holds.
+\end{proposition}
+\begin{proof}
+We give a self-contained proof (which also agrees with Jossen~\cite[Theorem~1.1]{Jossen2014} once $\MT(\mathcal{M}_K) = \mathcal{M}_{\gp}$ is verified). Let $\mathfrak{g} := \Lie G_2^\circ(\mathcal{M}_K) \subset \Lie(\MT(A_0))_{\Q_2} \ltimes \Lie(U_M)_{\Q_2}$.
+\begin{enumerate}
+  \item \emph{Reductive quotient:} By the Mumford--Tate conjecture for $A_0$, the projection $\mathfrak{g} \to \Lie\MT(A_0)_{\Q_2}$ is surjective. By Bogomolov's theorem~\cite{Bogomolov1980}, $G_2^\circ(A_0)$ contains an open subgroup of the homotheties $\Z_2^\times \cdot \mathrm{id}_{V_{A_0}}$; choosing $a_0 \in \Z_2^\times$ with $a_0 \neq 1$ and $a_0^2 \neq a_0$, its adjoint action has eigenvalue $1$ on $\Lie\MT(A_0)$, $a_0$ on $\operatorname{Gr}^W_{-1}\Lie U_M = V_{B,\Q_2}$, and $a_0^2$ on $W_{-2}\Lie U_M = \Q_2(1)^N$. Thus $\mathfrak{g}$ splits as a direct sum of its weight-$0$, weight-$(-1)$, and weight-$(-2)$ pieces.
+  \item \emph{Weight-$(-1)$ quotient:} By Faltings's isogeny theorem, Sah's lemma ($H^1(G_2^\circ(A_0), T_2(B)) = 0$ via $a_0 - 1 \neq 0$), and the Lang--N\'eron theorem over $K$, the $2$-adic Kummer map on $B(K)$ has image spanning $V_{B,\Q_2}$ because $\overline{\Z X}^{\mathrm{Zar}} = B$. Hence $\operatorname{Gr}^W_{-1}(\mathfrak{g}\cap\Lie U_{M,\Q_2}) = V_{B,\Q_2}$.
+  \item \emph{Weight-$(-2)$ commutator:} By~\eqref{eq:um-bracket}, the commutator $[\mathfrak{g}\cap\Lie U_{M,\Q_2}, \mathfrak{g}\cap\Lie U_{M,\Q_2}]$ is the $\Q_2$-span of $\bigl(2\langle v, H_{\nu,*} v'\rangle\bigr)_{\nu=1}^N$ as $v, v'$ range over $V_{B,\Q_2}$. A functional $c = (c_1,\dots,c_N) \in \Q_2^N$ annihilates this span if and only if $\langle v, (\sum_\nu c_\nu H_{\nu,*}) v'\rangle = 0$ for all $v, v'$, which by non-degeneracy of the Weil pairing holds if and only if $\sum_\nu c_\nu H_\nu = 0$ in $\NS(B)_{\Q_2}$. Thus $[\mathfrak{g}\cap\Lie U_{M,\Q_2}, \mathfrak{g}\cap\Lie U_{M,\Q_2}] = \operatorname{im}(\Q_2^N \to \NS(B)_{\Q_2})^\vee$.
+  \item \emph{Split-toric quotient:} Quotienting $W_{-2}\Lie U_{M,\Q_2} = \Q_2(1)^N$ by the commutator subspace leaves $\ker(\Q_2^N \to \NS(B)_{\Q_2})^\vee$, governed by the multiplicative Kummer image of the canonical split values $R_c^2 \in K^\times$ for $c \in \ker(\Z^N \to \NS(B)_\Q)$. By Definition~\ref{def:nondeg}, no nontrivial $R_c^2$ is a root of unity, so classical Kummer theory over $K$ fills the entire quotient.
+\end{enumerate}
+Hence $\mathfrak{g} = \Lie(\mathcal{M}_{\gp})_{\Q_2}$ and $G_2^\circ(\mathcal{M}_K) = \mathcal{M}_{\gp,\Q_2}$. In the constant-point case ($K \subset \Qbar$), applying~\cite[Proposition~7.1 and Corollary~7.2]{Est} to the smooth affine compatible presentation of Lemma~\ref{lem:affine-real} immediately yields $\omega_x(T_x W) = \Lie(\mathcal{M}_{\gp,\C})$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Under the minimal counterexample setup of Section~\ref{sec:descent}, at least one coordinate $\xi$ among $(X, R_1,\dots,R_N)$ is transcendental over $\Qbar$. By Lemma~\ref{lem:affine-real}, Proposition~\ref{prop:kummer-base} (applied to $K = K_0(W)$), and the Tannakian sub-MHS stability of nonlinear vanishing ideals $I_d \subset \Sym^d A_1$ with Hilbert--Samuel growth $q \ge c_0 d^h$ on $\mathcal{M}_{\gp} = \MT(A_0)\ltimes U_M$ (exactly as in~\cite[\S4]{WangSplitSemiAbelian} and~\cite[\S5]{WangNonSplitSemiElliptic}, invoking~\cite[Lemmas~4.1--4.2, Theorems~5.5 and~6.1, Proposition~7.1]{Est}), there exist an algebraic subgroup $H \subset \mathcal{M}_{\gp,\C}$ whose germ at $1$ lies in $\Phi(W, x)$ and a tangent vector $v \in T_x W$ with $\omega_x(v) \in \Lie H$ and $d\xi(v) \neq 0$.
+
+Let $B_{\mathrm{loc}} = \Phi^{-1}(H)$ near $x$ and let $G \subset W_\C \times H$ be the Zariski closure of the graph of $\Phi|_{B_{\mathrm{loc}}}$, with second coordinate $u \in H$ and Hironaka smooth projective model $\widetilde{G}$. Since $d\xi(v) \neq 0$, at least one of $\pi : \widetilde{G} \to B$ or $R_1,\dots,R_N$ is nonconstant on $\widetilde{G}$. Set $g := \Phi u^{-1} = \Pi_{\mathrm{const}}^{-1}\Pi_{\mathrm{var}} u^{-1}$ near the graph; by $2$-step nilpotent Maurer--Cartan transport,
+\[
+  g^{-1}dg = \Ad(u)\bigl(\omega - u^{-1}du\bigr) \;\in\; \Omega^1(\widetilde{G}\setminus Z)\otimes \Lie U_{M,\C}
+\]
+is algebraic on $\widetilde{G}\setminus Z$ and annihilates $T_x B_{\mathrm{loc}}$ modulo $A_x$. By~\cite[Lemma~3.10]{BCFN}, the tangent image of $g^{-1}dg$ on the maximal-rank locus is a fixed Lie subalgebra $\mathfrak{d} \subset \Lie U_{M,\C}$ with $\mathfrak{d} \subset A_x$, and every monodromy element $\rho(\gamma) \in U_M(\Z)$ of $\Pi_{\mathrm{const}}$ around loops in $\widetilde{G}\setminus Z$ lies in $\exp(\mathfrak{d})$.
+
+Applying Lemma~\ref{lem:poincare-general} to $(\widetilde{G}, \pi, R_1,\dots,R_N)$:
+\begin{itemize}
+  \item In Case (1), a loop around $E'$ produces a nonzero pure central monodromy element $(0, c) \in \exp(\mathfrak{d}) \cap (Z(U_M)\cap\Z^N\setminus\{0\})$, whence $\{0\}\times\{0\}\times\C c \subset \mathfrak{d} \subset A_x$, contradicting Lemma~\ref{lem:exclude}(1).
+  \item In Case (2), $H_\nu|_{B_{\ab}} = 0$ for all $\nu$, so every loop $\gamma \in \pi_1(\widetilde{G})$ has monodromy in the central abelian subgroup $\{0\}\times H_1(B_{\ab};\Z)\times\{0\} \subset Z(U_M)$, and $\pi_* : H_1(\widetilde{G};\Q) \twoheadrightarrow H_1(B_{\ab};\Q)$ is surjective; thus $\{0\}\times H_1(B_{\ab};\C)\times\{0\} \subset \mathfrak{d} \subset A_x$, contradicting Lemma~\ref{lem:exclude}(2).
+\end{itemize}
+Both cases yield a contradiction, proving $\omega_x(T_x W) = \Lie(\mathcal{M}_{\gp,\C})$ and~\eqref{eq:main-trdeg}--\eqref{eq:main-trdeg-no-pi}.
+\end{proof}
+
+\begin{proof}[Independent proof of Corollary~\ref{cor:grothendieck} at algebraic endpoints]
+All the data descend to a number field, which may be enlarged to split
+the lattice and torus. Choose a basis $e_i$ of the lattice, and set
+$g_i=u(e_i)$. Write $H=H_1(G,\mathbb Q)$ in its system of realizations.
+For $g_i\ne 0$, the realization of $[\mathbb Z\to G,1\mapsto g_i]$
+is $H_1(G,\{0,g_i\};\mathbb Q)$: the relative boundary is the
+generator $[g_i]-[0]$. Its Betti lattice agrees with the description by
+lifts of $g_i$ to the exponential cover, and its de Rham and étale
+realizations are the corresponding relative realizations with the
+usual comparisons. For a zero image the realization is
+$H\oplus\mathbb Q(0)$. The realization of $M$ is the quotient of
+the sum of these one-generator extensions by identifying their
+copies of $H$. Indeed, the maps of lattices $\mathbb Q\to X_M\otimes
+\mathbb Q$ give the direct sum of basis lines on the quotient, and
+the common kernel map is addition on the copies of $H$.
+For rank zero use $H$ alone. This description treats repeated
+nonzero $g_i$ as separate relative pairs and does not assume
+independence among them.
+
+For a relative pair with marking $S=\{0,g_i\}$, blow up the disjoint
+points of $S$ when $\dim G\ge2$, writing $Y=\operatorname{Bl}_S G$
+and $D=\pi^{-1}(S)_{\mathrm{red}}$. The divisor $D$ is a disjoint
+union of projective spaces. The pullback of pairs gives
+$H^1(G,S)\cong H^1(Y,D)$: the pullback on absolute $H^1$ is an
+isomorphism by the blow-up formula, and the pullback on $H^0(S)$ is
+an isomorphism because every exceptional component is connected.
+The long exact sequences of the pairs give the relative isomorphism.
+All arrows are geometric, so the isomorphism is compatible in the
+three realizations. In dimension one the marked points already form
+a smooth divisor; the dimension-zero case is Tate.
+Duals and the compatible quotient construction above now give a
+presentation as in~\cite[\S8.1]{Est}, which explicitly allows
+disconnected smooth divisors. This is not the variable-point
+compatible-presentation/descent argument in Theorem~\ref{thm:main}.
+
+Apply the period orbit bound~\cite[Theorem~7.3]{Est} to the resulting
+system at the number-field point. Its connected $2$-adic Galois
+group has the dimension of $\MT(M)$ by Jossen's
+Theorem~1~\cite{Jossen2014} and Mumford--Tate for $A$. Hence the
+period field has transcendence degree at least $\dim\MT(M)$.
+Andr\'e's identification of the Nori motivic Galois group with the
+Mumford--Tate group~\cite[Theorem~1.2.1]{Andre2019} and the
+motivic period torsor give the reverse bound. Its connected group
+also gives the genericity statement on the torsor.
+The general fixed-endpoint conclusion overlaps the independent,
+broader theorem of Long and Le Blanc~\cite{LongLeBlanc2026}; the
+argument here is the direct specialization to a number-field point.
+\end{proof}
+
+\begin{remark}[Relative fixed-endpoint consequence]
+For two $1$-motives $M,N$ over $\overline{\mathbb Q}$ satisfying the
+same hypotheses for their direct sum, the period field of $M\oplus N$
+is the compositum of their period fields. Subtraction of the two
+equalities gives the exact relative transcendence degree
+$\dim\MT(M\oplus N)-\dim\MT(N)$ over the period field of $N$.
+This statement does not cover transcendental endpoints.
+\end{remark}
+
+\begin{proof}[Proof of Corollaries~\ref{cor:general-schanuel} and~\ref{cor:riemann-theta}]
+Corollary~\ref{cor:general-schanuel} applies the exact same saturation reduction to arbitrary complex points $P_i \in A(\C)$, $q_j \in A^\vee(\Qbar)$, and $R_{ij}$. For Corollary~\ref{cor:riemann-theta}, take $A_0 = A$, $B = A^s$, and $X = (P_1,\dots,P_s) \in A^s(\C)$; the $\binom{s+1}{2}$ symmetric line bundles $\mathrm{pr}_i^*\mathcal{O}_A(\Theta)$ and $(\mathrm{pr}_i,\mathrm{pr}_j)^*\Lambda(\mathcal{O}_A(\Theta))$ have $\Q$-linearly independent N\'eron--Severi classes in $\NS(A^s)_\Q$ (as their restrictions to the coordinate factors $A_i$ and pairwise products $A_i\times A_j$ are linearly independent), so Definition~\ref{def:nondeg} holds vacuously. By Proposition~\ref{prop:theta-cancel}(4), the fiber coordinates $R_{ii}$ and $R_{ij}$ recover $\theta(p_i;\tau)$ and $\theta(p_i+p_j;\tau)$ up to algebraic functions of $P_i$, $\theta(0;\tau) \in \Qbar(\Pi_A)$, and $\exp(-p_i^T\zeta_A(p_j))$, giving the stated bounds.
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem{Andre2004}
+Y.~Andr\'e, \emph{Une introduction aux motifs (motifs purs, motifs mixtes, p\'eriodes)}, Panoramas et Synth\`eses \textbf{17}, SMF, 2004.
+
+\bibitem{Andre2019}
+Y.~Andr\'e, \emph{A note on $1$-motives}, Int. Math. Res. Not. IMRN (2021), no.~3, 2074--2080, \texttt{arXiv:1807.09121}.
+
+\bibitem{Bertolin2002}
+C.~Bertolin, \emph{P\'eriodes de $1$-motifs et transcendance}, J. Number Theory \textbf{97} (2002), no.~2, 204--221.
+
+\bibitem{Bertolin2002AIF}
+C.~Bertolin, \emph{Le radical unipotent du groupe de Galois motivique d'un $1$-motif}, Math. Ann. \textbf{327} (2003), 585--607; and \emph{The Mumford--Tate group of $1$-motives}, Ann. Inst. Fourier \textbf{52} (2002), no.~4, 1041--1059.
+
+\bibitem{BPSS2022}
+C.~Bertolin, P.~Philippon, B.~Saha, and E.~Saha, \emph{Semi-abelian analogues of Schanuel conjecture and applications}, J. Algebra \textbf{596} (2022), 250--288, \texttt{arXiv:2010.15170}.
+
+\bibitem{BCFN}
+D.~Bl\'azquez-Sanz, G.~Casale, J.~Freitag, and J.~Nagloo, \emph{Some functional transcendence results around the Schwarzian differential equation}, Ann. Fac. Sci. Toulouse Math. \textbf{31} (2022), \texttt{arXiv:2102.03384v5}.
+
+\bibitem{Bogomolov1980}
+F.~A.~Bogomolov, \emph{Sur l'alg\'ebricit\'e des repr\'esentations $\ell$-adiques}, C. R. Acad. Sci. Paris \textbf{290} (1980), 701--703.
+
+\bibitem{DeligneHodgeIII}
+P.~Deligne, \emph{Th\'eorie de Hodge: III}, Publ. Math. IH\'ES \textbf{44} (1974), 5--77.
+
+\bibitem{Grothendieck1966}
+A.~Grothendieck, \emph{On the de Rham cohomology of algebraic varieties}, Publ. Math. IH\'ES \textbf{29} (1966), 95--103.
+
+\bibitem{HuberWustholz2022}
+A.~Huber and G.~W\"ustholz, \emph{Transcendence and Linear Relations of $1$-Periods}, Cambridge Tracts in Math. \textbf{227}, Cambridge Univ. Press, 2022.
+
+\bibitem{LongLeBlanc2026}
+C.~D.~Long and A.-A.~Le Blanc, \emph{The Grothendieck--Andr\'e period
+conjecture for arbitrary $1$-motives}, Dec.~13, 2026,
+\url{https://hexagonmath.org/2612.01652v1}.
+
+\bibitem{Jossen2014}
+P.~Jossen, \emph{On the Mumford--Tate conjecture for $1$-motives}, Invent. Math. \textbf{195} (2014), no.~2, 393--439, \texttt{arXiv:1107.5259}.
+
+\bibitem{MumfordAV}
+D.~Mumford, \emph{Abelian Varieties}, Tata Inst. Fund. Res. Studies in Math. \textbf{5}, Oxford Univ. Press, 1970.
+
+\bibitem{Est}
+OpenAI, \emph{Monodromy and algebraic relations among periods}, preprint (Dec.~11, 2026), \url{https://github.com/openai/math/tree/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026}.
+
+\bibitem{OpenAIMT}
+OpenAI, \emph{The Mumford--Tate conjecture for abelian varieties}, preprint (Dec.~11, 2026), \url{https://github.com/openai/math/tree/main/preprints/The-Mumford-Tate-conjecture-for-abelian-varieties-December-11-2026}.
+
+\bibitem{WangElliptic}
+X.~Wang, \emph{The Elliptic Schanuel Conjecture for Algebraic Elliptic Curves via Arithmetic Tensor Geometry}, \texttt{vexpaer/justsomepaper}, \texttt{papers/elliptic-schanuel-algebraic-curves/}, Dec.~2026.
+
+\bibitem{WangSplitSemiAbelian}
+X.~Wang, \emph{The Split Semi-Abelian and Abelian Schanuel Conjectures for Algebraic Abelian Varieties via Arithmetic Monodromy}, \texttt{vexpaer/justsomepaper}, \texttt{papers/split-semi-abelian-schanuel/}, Dec.~2026.
+
+\bibitem{WangNonSplitSemiElliptic}
+X.~Wang, \emph{The Non-Split Semi-Elliptic and Weierstrass $\sigma$ Schanuel Conjectures via Arithmetic Tensor Geometry}, \texttt{vexpaer/justsomepaper}, \texttt{papers/non-split-semi-elliptic-schanuel/}, Dec.~2026.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,219 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\hypersetup{
+  pdftitle={Weil-Commutator Parity Forcing and 2-Adic Order Caps for Full-Parity 2-Subgroups of Square-Discriminant WH SIC Stabilizers},
+  pdfauthor={Ximing Wang}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+
+\title[Weil-Commutator Parity Forcing and 2-Adic Order Caps for WH SICs]{Weil-Commutator Parity Forcing and 2-Adic Order Caps for Full-Parity 2-Subgroups of Square-Discriminant WH SIC Stabilizers}
+\author{Ximing Wang}
+\address{South China University of Technology, Guangzhou, China}
+\date{December 24, 2026}
+
+\begin{document}
+
+\begin{abstract}
+We establish structural and $2$-adic order obstructions for $2$-subgroups containing full parity $-I_d$ inside the projective unitary symplectic stabilizer $G \le \SL(2,\Z/d\Z)$ of a rank-one cyclic Weyl--Heisenberg (WH) SIC-POVM in odd square-discriminant dimension $d = m^2 - 1$ ($m \ge 4$ even, canonical CRT bipartition $A = m-1$, $B = m+1$). First, via an elementary four-line determinant identity valid in every odd dimension $d \ge 3$, we prove that the phase-independent Weil commutator of any quaternion subgroup $Q_8 = \langle i, j \rangle \le \SL(2,\Z/d\Z)$ is $V_i V_j V_i^{-1} V_j^{-1} = (-1)^{(d-1)/2} P_d$. Because $d = m^2 - 1 \equiv 3 \pmod 4$, any rank-one WH SIC stabilized by such a $Q_8$ (or any generalized quaternion group $Q_{2^k}$ whose unique involution is $-I_d$) is unconditionally forced to have negative global parity $P_d |\psi\rangle = -|\psi\rangle$.
+
+Second, using simultaneous centering of any $2$-subgroup $S \le G$ whose unique involution is $-I_d$ and exact $S$-orbit counting of real rank-one Weyl overlaps on $(\Z/A\Z)^2\setminus\{0\}$ and $(\Z/B\Z)^2\setminus\{0\}$, we prove that the local parity-imbalance parameter $q = m\Tr(P_A \rho_A) \in (-m, m]$ is an integer satisfying $q \equiv -\epsilon m \pmod{2^{k+1}}$ ($|S| = 2^k$, $P_d|\psi\rangle = \epsilon |\psi\rangle$), together with exact $2$-adic divisibility: $2^k \mid m$ when $\epsilon = +1$, and $2^k \mid m(m-2)$ when $\epsilon = -1$. Whenever $G$ does not contain the canonical Klein-four subgroup (automatic for all $m \equiv 0 \pmod 4$ by \cite{k4}), this forces the strict inequality $|S| = 2^k < m$. Consequences include: (i) for every $m = 2^a$ ($a \ge 2$), $|S| \le m/2$, completely eliminating full-parity $C_4$ and $Q_8$ at $d = 15$ ($m=4$), full-parity $C_8$ and $Q_8$ at $d = 63$ ($m=8$), and full-parity $C_{16}, Q_{16}$ at $d = 255$ ($m=16$); (ii) at $d = 63 = 7\cdot 9$, every Sylow $2$-subgroup of $G$ is unconditionally cyclic (closing the generalized quaternion exception of \cite{k4}); (iii) for every $m \equiv 2 \pmod 4$, no order-$4$ element with $g^2 = -I_d$ can stabilize a positive-parity fiducial. Freeness on both local Weyl label sets also forces $2^k\mid m\gcd(m-2,4)$, hence $|S|\le8$ for $m\equiv2\pmod4$. In particular full-parity $Q_{16}$ is excluded at $d=99$, and $Q_8$ at $d=35$ forces full Klein-four maximal entanglement. Status: \emph{Unformalized} (independent exact integer and $100$-digit interval-arithmetic verification provided).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Context}
+
+Let $d = m^2 - 1$ ($m \ge 4$ even) be an odd square-discriminant dimension, with coprime odd CRT factors $A = m - 1$ and $B = m + 1$. A rank-one cyclic Weyl--Heisenberg (WH) SIC-POVM fiducial $|\psi\rangle \in \C^d$ satisfies
+\begin{equation}\label{eq:sic}
+  |\langle \psi | D_{\mathbf{p}} | \psi \rangle|^2 = \frac{1}{d+1} = \frac{1}{m^2}
+  \qquad \text{for all } \mathbf{p} \in (\Z/d\Z)^2 \setminus \{0\},
+\end{equation}
+and its reduced density matrices $\rho_A = \Tr_B(|\psi\rangle\langle\psi|)$ and $\rho_B = \Tr_A(|\psi\rangle\langle\psi|)$ have exact purity $\Tr(\rho_A^2) = \Tr(\rho_B^2) = (A+B)/(d+1) = 2/m$ \cite{appleby05,zhu10,zte10,k4}. Let $G \le \SL(2,\Z/d\Z)$ denote the projective unitary symplectic stabilizer image of $\C|\psi\rangle$.
+
+In \cite{k4}, three obstructions were established for $d = m^2 - 1$: (1) the canonical Klein-four subgroup $\{I, (-I_A, I_B), (I_A, -I_B), (-I_A, -I_B)\}$ cannot lie in $G$ when $m \equiv 0 \pmod 4$, and when $m \equiv 2 \pmod 4$ it forces local parity eigenvalues $(+1,-1)$ and exact maximal entanglement $\rho_A = \frac{2}{m}P_A^+$, $\rho_B = \frac{2}{m}P_B^-$; (2) no pure-local order-$4$ element can belong to $G$ on $A$ ($m \ge 4$) or on $B$ ($m \ge 6$); and (3) for twin primes $A = p$, $B = p+2$ with $p \equiv 3 \pmod 4$ ($m \ge 8$), every Sylow $2$-subgroup $S \le G$ is trivial, cyclic, or generalized quaternion $Q_{2^k}$, and if $S$ is generalized quaternion then its unique involution must be full parity $-I_d = (-I_A, -I_B)$.
+
+This left open the \emph{full-parity quaternion exception}: what real rank-one overlap obstructions constrain a generalized quaternion (or cyclic) $2$-subgroup $S \le G$ whose unique involution is full parity $-I_d$? In this paper we prove three sharp, completely elementary theorems resolving the global parity sign, the necessary $2$-adic order cap $|S| = 2^k$, and the complete elimination of the generalized quaternion exception at $d = 15$ and $d = 63$ (as well as every higher $Q_{2^k}$ beyond $2^{v_2(m)+1}$ or $m/2$ for $m = 2^a$).
+
+\section{Weil-Commutator Sign and Global Parity Forcing for \texorpdfstring{$Q_8$}{Q8}}
+
+Throughout, for any odd integer $d \ge 3$, let $D_{\mathbf{p}}$ ($\mathbf{p} \in (\Z/d\Z)^2$) be the standard symmetric WH displacement operators satisfying $D_{-\mathbf{p}} = D_{\mathbf{p}}^*$, and let $P_d$ be the standard parity operator $P_d |k\rangle = |-k\rangle$ ($k \in \Z/d\Z$), which satisfies $P_d^2 = I_d$, $P_d D_{\mathbf{p}} P_d^{-1} = D_{-\mathbf{p}}$, and the finite Fourier identity $d P_d = \sum_{\mathbf{p} \in (\Z/d\Z)^2} D_{\mathbf{p}}$.
+
+\begin{lemma}[Simultaneous Centering]\label{lem:center}
+Let $d \ge 3$ be odd and let $S \le G \le \SL(2,\Z/d\Z)$ be any subgroup whose center contains full parity $-I_d$. After a single Weyl displacement conjugation on $|\psi\rangle$, the ray $\C|\psi\rangle$ is stabilized by $P_d$ and, for every $g \in S$, by a centered unitary Clifford lift $V_g$ (with zero displacement shift) satisfying $V_g D_{\mathbf{p}} V_g^* = D_{g\mathbf{p}}$ for all $\mathbf{p} \in (\Z/d\Z)^2$.
+\end{lemma}
+
+\begin{proof}
+Any unitary lift of $-I_d$ has the form $D_{\mathbf{a}} P_d$ up to scalar phase. Since $d$ is odd, $2$ is invertible modulo $d$; conjugating by $D_{-\mathbf{a}/2}$ maps $D_{\mathbf{a}} P_d$ to $P_d$ (up to phase), so $P_d |\psi\rangle = \epsilon |\psi\rangle$ for some $\epsilon \in \{+1,-1\}$. Now let $g \in S$. Its stabilizing lift has the form $U_g = D_{\mathbf{u}} V_g$ up to phase, where $V_g$ is a centered unitary lift satisfying $V_g D_{\mathbf{p}} V_g^* = D_{g\mathbf{p}}$. Since $g$ commutes with $-I_d$ in $\SL(2,\Z/d\Z)$ and the projective stabilizer has no nontrivial displacement kernel \cite{k4}, $P_d U_g P_d^{-1} = \lambda U_g$ for a scalar $\lambda$. Meanwhile $P_d V_g P_d^{-1}$ has the same Weyl conjugation action as $V_g$, so $P_d V_g P_d^{-1} = \mu V_g$ for a scalar $\mu$. Hence $D_{-\mathbf{u}} = (\lambda/\mu) D_{\mathbf{u}}$, which gives $D_{2\mathbf{u}} = (\lambda/\mu) I_d$ and thus $2\mathbf{u} \equiv 0 \pmod d$. Since $d$ is odd, $\mathbf{u} = 0$.
+\end{proof}
+
+\begin{theorem}[Weil-Commutator Sign and Global Parity Forcing]\label{thm:comm}
+Let $d \ge 3$ be any odd integer, and let $Q_8 = \langle i, j \mid i^4 = j^4 = 1,\; i^2 = j^2 = -I_d,\; iji^{-1}j^{-1} = -I_d \rangle \le \SL(2,\Z/d\Z)$. For any centered unitary lifts $V_i, V_j$ of $i, j$, the phase-independent commutator satisfies
+\begin{equation}\label{eq:comm-sign}
+  V_i V_j V_i^{-1} V_j^{-1} = (-1)^{(d-1)/2} P_d.
+\end{equation}
+Consequently, if $Q_8 \le G$ stabilizes a rank-one cyclic WH SIC fiducial $|\psi\rangle \in \C^d$, then after centering per Lemma~\ref{lem:center},
+\[
+  P_d |\psi\rangle = (-1)^{(d-1)/2} |\psi\rangle.
+\]
+In particular, for every odd square-discriminant dimension $d = m^2 - 1$ ($m \ge 4$ even), $d \equiv 3 \pmod 4$, so every such $Q_8$-invariant (and every $Q_{2^k}$-invariant with full-parity involution) WH SIC fiducial necessarily has negative global parity $P_d |\psi\rangle = -|\psi\rangle$.
+\end{theorem}
+
+\begin{proof}
+Scaling $V_i$ or $V_j$ by scalars cancels in $V_i V_j V_i^{-1} V_j^{-1}$, so the commutator is canonically defined. Since $P_d |k\rangle = |-k\rangle$ fixes $|0\rangle$ and swaps the $(d-1)/2$ disjoint pairs $\{|k\rangle, |-k\rangle\}$ ($1 \le k \le (d-1)/2$), we have $P_d^2 = I_d$ and $\det(P_d) = (-1)^{(d-1)/2}$.
+
+For any centered unitary lift $V_g$ of $g \in \SL(2,\Z/d\Z)$, $V_g P_d V_g^{-1} = \mu P_d$ for a scalar $\mu$. Squaring yields $\mu^2 = 1$, while taking determinants yields $\mu^d = 1$. Because $d$ is odd, $\gcd(2, d) = 1$, forcing $\mu = 1$; thus $P_d$ commutes with every $V_g$.
+
+Next, since $i j i^{-1} j^{-1} = -I_d$, we have $V_i V_j V_i^{-1} V_j^{-1} = \eta P_d$ for some scalar $\eta \in U(1)$, i.e., $V_i V_j = \eta P_d V_j V_i$. Multiplying on the left by $V_i$ and using $V_i P_d = P_d V_i$ gives
+\[
+  V_i^2 V_j = \eta P_d (V_i V_j) V_i = \eta^2 P_d^2 V_j V_i^2 = \eta^2 V_j V_i^2.
+\]
+Since $i^2 = -I_d$, $V_i^2 = c_i P_d$ for a scalar $c_i$, which commutes with $V_j$. Hence $V_i^2 V_j = V_j V_i^2$, forcing $\eta^2 = 1$, i.e., $\eta \in \{+1,-1\}$. Finally, taking determinants of $V_i V_j V_i^{-1} V_j^{-1} = \eta P_d$ gives
+\[
+  1 = \det(\eta P_d) = \eta^d \det(P_d) = \eta \cdot (-1)^{(d-1)/2}
+\]
+since $d$ is odd, proving $\eta = (-1)^{(d-1)/2}$ and \eqref{eq:comm-sign}.
+
+If $Q_8 \le G$ stabilizes $\C|\psi\rangle$, Lemma~\ref{lem:center} gives $V_i|\psi\rangle = \alpha |\psi\rangle$ and $V_j|\psi\rangle = \beta |\psi\rangle$ ($\alpha,\beta \in U(1)$), so $V_i V_j V_i^{-1} V_j^{-1} |\psi\rangle = (\alpha\beta\alpha^{-1}\beta^{-1})|\psi\rangle = |\psi\rangle$. Applying \eqref{eq:comm-sign} forces $(-1)^{(d-1)/2} P_d |\psi\rangle = |\psi\rangle$, i.e., $P_d |\psi\rangle = (-1)^{(d-1)/2}|\psi\rangle$.
+\end{proof}
+
+\section{Sharp 2-Adic Order Caps for Full-Parity 2-Subgroups}
+
+We now derive exact $2$-adic order caps for any $2$-subgroup $S \le G$ whose unique involution is full parity $-I_d$. By the classical classification of finite $2$-groups with a unique involution, these are precisely the cyclic groups $C_{2^k}$ ($k \ge 1$) and generalized quaternion groups $Q_{2^k}$ ($k \ge 3$) containing $-I_d$.
+
+\begin{theorem}[Sharp 2-Adic Order Caps and Parity-Imbalance Rigidity]\label{thm:caps}
+Let $d = m^2 - 1 = AB$ with $m \ge 4$ even, $A = m-1$, $B = m+1$. Let $S \le G \le \SL(2,\Z/d\Z)$ be any $2$-subgroup of order $|S| = 2^k$ ($k \ge 1$) whose unique involution is full parity $-I_d$. Center $S$ per Lemma~\ref{lem:center} so that $P_d |\psi\rangle = \epsilon |\psi\rangle$ ($\epsilon \in \{+1,-1\}$), and set $q \coloneqq m \Tr(P_A \rho_A)$. Then $q$ is an integer in $(-m, m]$ satisfying:
+\begin{enumerate}
+  \item \textbf{(Positive global parity, $\epsilon = +1$)}
+  \[
+    2^k \mid m, \qquad 2^k < m, \qquad q \equiv -m \pmod{2^{k+1}}, \qquad q \in (-m, m).
+  \]
+  In particular, for every $m \equiv 2 \pmod 4$, $|S| \le 2$ (no order-$4$ element with $g^2 = -I_d$ can stabilize a positive-parity fiducial), and for every $m = 2^a$ ($a \ge 2$), $|S| \le m/2$.
+  \item \textbf{(Negative global parity, $\epsilon = -1$; forced for all $Q_{2^k}$ with full-parity involution)}
+  \[
+    2^k \mid m(m - 2), \qquad q \equiv m \pmod{2^{k+1}}.
+  \]
+  Moreover, whenever $G$ does not contain the canonical Klein-four subgroup (which holds unconditionally for all $m \equiv 0 \pmod 4$ by \cite{k4}), we have $q \in (-m, m)$ and therefore
+  \[
+    2^k < m.
+  \]
+  In particular:
+  \begin{enumerate}
+    \item If $m = 2^a$ ($a \ge 2$), then $|S| \le 2^{a-1} = m/2$ (for both $\epsilon = \pm 1$).
+    \item If $m \equiv 0 \pmod 4$ and $m$ is not a power of $2$, then $|S| \le 2^{v_2(m)+1}$ (for $\epsilon = -1$) and $|S| \le 2^{v_2(m)}$ (for $\epsilon = +1$).
+    \item If $m \equiv 2 \pmod 4$ and $\epsilon = -1$, then $|S| \le 8$; if in addition $|S| \ge m$, then $q = m$ is forced, so the entire canonical Klein-four subgroup lies in $G$ and $|\psi\rangle$ has exact maximal entanglement $\rho_A = \frac{2}{m}P_A^+$, $\rho_B = \frac{2}{m}P_B^-$.
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Because $-I_d = (-I_A, -I_B)$ is the unique involution of $S$, every nonidentity $g \in S$ has a power equal to $-I_d$. Since $-I_A$ fixes only $0 \in (\Z/A\Z)^2$ and $-I_B$ fixes only $0 \in (\Z/B\Z)^2$, $S$ acts freely on $(\Z/A\Z)^2 \setminus \{0\}$ and on $(\Z/B\Z)^2 \setminus \{0\}$; every $S$-orbit has exact size $2^k$. In particular, the two free actions imply the independent divisibility
+\[2^k\mid \gcd(A^2-1,B^2-1)=m\gcd(m-2,4).\]
+For $m\equiv2\pmod4$ this gives $2^k\mid4m$ and $|S|\le8$. This stronger bound uses the number of orbits, not only their signs.
+
+Because $P_d|\psi\rangle = \epsilon |\psi\rangle$ and $P_d D_{\mathbf{p}} P_d^{-1} = D_{\mathbf{p}}^*$, every nonzero overlap is real: $\langle \psi | D_{\mathbf{p}} | \psi \rangle = \varepsilon_{\mathbf{p}}/m$ with $\varepsilon_{\mathbf{p}} \in \{+1,-1\}$. By Lemma~\ref{lem:center}, every $g \in S$ acts by a centered lift $V_g$ with $V_g D_{\mathbf{p}} V_g^* = D_{g\mathbf{p}}$, so $\varepsilon_{\mathbf{p}}$ is constant on each $S$-orbit of size $2^k$. Let $k_A$ and $k_B$ denote the number of $+1$ orbits on $(\Z/A\Z)^2 \setminus \{0\}$ and $(\Z/B\Z)^2 \setminus \{0\}$, respectively. Then
+\[
+  \sum_{\mathbf{p}_A \ne 0} \varepsilon_{\mathbf{p}_A, 0} = 2^{k+1} k_A - (A^2 - 1),
+  \qquad
+  \sum_{\mathbf{p}_B \ne 0} \varepsilon_{0, \mathbf{p}_B} = 2^{k+1} k_B - (B^2 - 1).
+\]
+Using $A P_A = \sum_{\mathbf{p}_A} D_{\mathbf{p}_A}$ and $B P_B = \sum_{\mathbf{p}_B} D_{\mathbf{p}_B}$, together with $\Tr(P_B \rho_B) = \langle \psi | (I_A \otimes P_B) | \psi \rangle = \epsilon \langle \psi | (P_A \otimes I_B) | \psi \rangle = \epsilon \Tr(P_A \rho_A)$, we obtain
+\begin{align*}
+  A q &= m + 2^{k+1} k_A - (A^2 - 1) = 2^{k+1} k_A + 3m - m^2,\\
+  \epsilon B q &= m + 2^{k+1} k_B - (B^2 - 1) = 2^{k+1} k_B - m - m^2.
+\end{align*}
+Because $A q, B q \in \Z$ and $\gcd(A, B) = \gcd(m-1, m+1) = 1$ ($m$ even), $q$ is an integer in $[-m, m]$ satisfying the two congruences
+\begin{align}
+  (m - 1) q &\equiv 3m - m^2 \pmod{2^{k+1}}, \label{eq:cA}\\
+  \epsilon(m + 1) q &\equiv -m - m^2 \pmod{2^{k+1}}. \label{eq:cB}
+\end{align}
+
+Next, check the endpoints $q = \pm m$. Since $q = m(p_+ - p_-)$ with $p_\pm = \Tr(P_A^\pm \rho_A)$ and $p_+ + p_- = 1$, $q = -m$ forces $p_- = 1$, whence $\operatorname{rank}(\rho_A) \le \dim(A^-) = (m-2)/2 < m/2$, contradicting the marginal purity $\Tr(\rho_A^2) = 2/m$. Thus $q > -m$. Similarly, $q = m$ forces $p_+ = 1$, so $P_A |\psi\rangle = +|\psi\rangle$ and $P_B |\psi\rangle = \epsilon |\psi\rangle$, placing the canonical Klein-four subgroup inside $G$. By Theorem~1 of \cite{k4}, this is impossible whenever $\epsilon = +1$ (for all even $m$) or whenever $m \equiv 0 \pmod 4$ (for both $\epsilon = \pm 1$), and when $m \equiv 2 \pmod 4$, $\epsilon = -1$ it forces exact maximal entanglement $\rho_A = \frac{2}{m}P_A^+$, $\rho_B = \frac{2}{m}P_B^-$.
+
+\smallskip
+\noindent\emph{Case (1): $\epsilon = +1$.}
+Subtracting \eqref{eq:cA} from \eqref{eq:cB} yields $2q \equiv -4m \pmod{2^{k+1}}$, so $q \equiv -2m \pmod{2^k}$. Adding \eqref{eq:cA} and \eqref{eq:cB} yields $2mq \equiv 2m - 2m^2 \pmod{2^{k+1}}$, so $mq \equiv m - m^2 \pmod{2^k}$. Substituting $q \equiv -2m \pmod{2^k}$ gives $-2m^2 \equiv m - m^2 \pmod{2^k}$, i.e., $m(m+1) \equiv 0 \pmod{2^k}$. Since $m+1$ is odd, $2^k \mid m$. Hence $2^{k+1} \mid 2m$, so $(m-1)(-m) = -m^2 + m \equiv 3m - m^2 \pmod{2^{k+1}}$. Because $m-1$ is odd, \eqref{eq:cA} uniquely forces $q \equiv -m \pmod{2^{k+1}}$. Since $q \in (-m, m)$, an integer $q \equiv -m \pmod{2^{k+1}}$ lies in $(-m, m)$ if and only if $-m + 2^{k+1} < m$, i.e., $2^k < m$.
+
+\smallskip
+\noindent\emph{Case (2): $\epsilon = -1$.}
+Adding \eqref{eq:cA} and \eqref{eq:cB} yields $-2q \equiv 2m - 2m^2 \pmod{2^{k+1}}$, so $q \equiv m^2 - m \pmod{2^k}$. Subtracting \eqref{eq:cB} from \eqref{eq:cA} yields $2mq \equiv 4m \pmod{2^{k+1}}$, so $mq \equiv 2m \pmod{2^k}$. Substituting $q \equiv m^2 - m \pmod{2^k}$ gives $m(m^2 - m - 2) = m(m-2)(m+1) \equiv 0 \pmod{2^k}$. Since $m+1$ is odd, $2^k \mid m(m-2)$. Consequently $2^{k+1} \mid 2m(m-2) = (m^2 - m) - (3m - m^2)$, so $(m-1)m \equiv 3m - m^2 \pmod{2^{k+1}}$. Because $m-1$ is odd, \eqref{eq:cA} uniquely forces $q \equiv m \pmod{2^{k+1}}$. If $q \in (-m, m)$, then $m - 2^{k+1} > -m$ forces $2^k < m$. Subcases (a)--(c) follow directly from $v_2(m(m-2))$: when $m \equiv 0 \pmod 4$, $v_2(m-2) = 1$, so $v_2(m(m-2)) = v_2(m) + 1$, and when $m = 2^a$, $2^k < 2^a$ sharpens this to $2^k \le 2^{a-1} = m/2$; when $m \equiv 2 \pmod 4$, $v_2(m) = 1$, so $v_2(m(m-2)) = v_2(m-2) + 1$, and if $2^k \ge m$ then $q \equiv m \pmod{2^{k+1}}$ in $(-m, m]$ uniquely forces $q = m$.
+\end{proof}
+
+\section{Elimination of the Quaternion Exception at \texorpdfstring{$d = 15$}{d=15} and \texorpdfstring{$d = 63$}{d=63}}
+
+Note that the Sylow $2$-subgroup argument of Theorem~4 of \cite{k4} uses only that each factor $A, B$ has a unique symplectic involution in $\SL(2,\Z/A\Z)$ and $\SL(2,\Z/B\Z)$, which holds for every odd \emph{prime power} (by Lemma~1 of \cite{k4}), not only primes. Combining this with Theorems~\ref{thm:comm} and \ref{thm:caps} yields:
+
+\begin{theorem}[Prime-Power Sylow 2-Structure and Elimination at $d = 15, 63$]\label{thm:sylow}
+Let $d = m^2 - 1 = AB$ where $A = m-1$ and $B = m+1$ are odd prime powers with $m \equiv 0 \pmod 4$.
+\begin{enumerate}
+  \item For $m \ge 8$, every Sylow $2$-subgroup $S \le G$ is trivial, cyclic, or generalized quaternion. In the nonabelian case its sole involution is $-I_d$. For every subgroup with sole involution $-I_d$, its order satisfies $2^k\mid 2m$ and $2^k<m$.
+  \item At $d = 63 = 7\cdot 9$ ($m = 8$), no generalized quaternion subgroup can occur in $G$: \textbf{every Sylow $2$-subgroup of $G$ is unconditionally cyclic} (and of order at most $4$ if it contains $-I_{63}$).
+  \item At $d = 15 = 3\cdot 5$ ($m = 4$), no full-parity $2$-subgroup of order $\ge 4$ can occur in $G$; in particular, full-parity $C_4$ and $Q_8$ are unconditionally excluded.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (1), since $A, B$ are odd prime powers, each local $\SL(2,\Z/A\Z)$ and $\SL(2,\Z/B\Z)$ has a unique involution ($-I_A$ and $-I_B$), so the Klein-four exclusion leaves at most one involution in $S$, whence $S$ is trivial, cyclic or generalized quaternion. A nonabelian quaternion group has a pure-local order-four element when its unique involution is pure-local: the two generator images on the other prime-power factor have order at most two, hence lie in $\{I,-I\}$, so one of the three order-four elements of a $Q_8$ subgroup projects to identity. This contradicts the pure-local order-four exclusion for $m\ge8$. Therefore a nonabelian $S$ has full parity as its sole involution. For any $S$ whose sole involution is full parity, Theorem~\ref{thm:caps} gives $2^k\mid 2m$ and $2^k<m$. This cap is not asserted for cyclic subgroups whose involution is pure-local.
+
+For (2), at $m = 8$ ($A = 7$, $B = 9$), $2^k < 8$ gives $|S| \le 4 < 8$, excluding every $Q_{2^k}$ ($k \ge 3$). Hence every Sylow $2$-subgroup of $G$ is trivial or cyclic.
+
+For (3), at $m = 4$ ($A = 3$, $B = 5$), Theorem~\ref{thm:caps} gives $2^k < 4$, hence $|S| \le 2$ for every $2$-subgroup whose unique involution is $-I_{15}$.
+\end{proof}
+
+\begin{center}
+{\small\setlength{\tabcolsep}{4.5pt}%
+\begin{tabular}{@{}rrrrrrl@{}}
+\toprule
+$m$ & $d$ & $A \cdot B$ & $\max|S|$ ($-$) & $\max|S|$ ($+$) & $q$ at max & Consequence \\
+\midrule
+$4$ & $15$ & $3\cdot 5$ & $2$ & $2$ & $0$ & No full-parity $C_4, Q_8$ \\
+$6$ & $35$ & $5\cdot 7$ & $8$ & $2$ & $+6$ & $Q_8 \implies$ full Klein-four \\
+$8$ & $63$ & $7\cdot 9$ & $4$ & $4$ & $0$ & \textbf{Sylow-$2$ cyclic} (no $Q_8$) \\
+$10$ & $99$ & $9\cdot 11$ & $8$ & $2$ & $-6,10$ & No full-parity $Q_{16}$ \\
+$12$ & $143$ & $11\cdot 13$ & $8$ & $4$ & $-4$ & No $Q_{16}$; $Q_8 \implies p_- = 2/3$ \\
+$16$ & $255$ & $15\cdot 17$ & $8$ & $8$ & $0$ & No full-parity $C_{16}, Q_{16}$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\section{Verification and Scope}
+
+The original companion script \texttt{verify\_round241.py} checks the determinant sign and sign-congruence arithmetic with zero floating-point literals or native float/complex calls (enforced by a built-in AST audit):
+\begin{enumerate}
+  \item $100$-digit outward-rounded \texttt{mpmath.iv} verification of Theorem~\ref{thm:comm} on explicit metaplectic generators for all odd prime powers $q \in \{3, 5, 7, 9, 11, 13\}$, checking both parity centrality $P_q V_g = V_g P_q$ and the commutator sign $(-1)^{(q-1)/2} P_q$.
+  \item Exhaustive exact integer verification of Theorem~\ref{thm:caps} across all $127$ even integers $m \in [4, 256]$ for both $\epsilon = \pm 1$ and the no-Klein-four subcase, with $0$ mismatches.
+  \item Exact prime-power enumeration up to $m\le200$ checking the group arithmetic. An independent exact replay checks the additional free-action divisibility and the corrected $d=99$ exclusion; the original verifier predates this strengthening.
+\end{enumerate}
+
+\noindent\textbf{Scope and disclosure.} These results are stabilizer obstructions for rank-$1$ cyclic WH SICs in odd square-discriminant dimensions $d = m^2 - 1$. They do not exclude full-parity $Q_8$ at $d = 143$ ($m = 12$, where $q = -4$ survives the congruence) or prove general SIC existence or full Sylow-$2$ cyclicity for all $m \equiv 0 \pmod 4$. This manuscript is currently \emph{Unformalized} (no Lean~4 proof is claimed). AI assistance was used during exploration, verification, and drafting; the analytic arguments were reviewed independently by Dot; interval tests and exact arithmetic replays are distinguished from proofs.
+
+\begin{thebibliography}{9}
+\bibitem{appleby05}
+D.~M. Appleby, \emph{Symmetric informationally complete--positive operator valued measures and the extended Clifford group}, J. Math. Phys. \textbf{46} (2005), 052107, \href{https://arxiv.org/abs/quant-ph/0412001}{arXiv:quant-ph/0412001}.
+
+\bibitem{zhu10}
+H.~Zhu, \emph{SIC POVMs and Clifford groups in prime dimensions}, J. Phys. A \textbf{43} (2010), 305305, \href{https://arxiv.org/abs/1009.3025}{arXiv:1009.3025}.
+
+\bibitem{zte10}
+H.~Zhu, Y.~S. Teo, and B.-G. Englert, \emph{Structure of two-qubit symmetric informationally complete POVMs}, Phys. Rev. A \textbf{82} (2010), 042308, \href{https://arxiv.org/abs/1008.1138}{arXiv:1008.1138}.
+
+\bibitem{k4}
+X.~Wang, \emph{Klein-four parity rigidity and order-four stabilizer exclusions in square-discriminant WH SICs}, \href{https://github.com/vexpaer/justsomepaper/tree/dd6b4c53ace101dac5f34b87def2bd820050d820/papers/wh29-order15-fusion-frames/klein-four-rigidity}{pinned supplement}, December 2026.
+\end{thebibliography}
+
+\end{document}
+

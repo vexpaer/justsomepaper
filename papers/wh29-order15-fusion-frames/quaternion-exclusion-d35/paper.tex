@@ -1,0 +1,276 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ket}[1]{\lvert #1 \rangle}
+\newcommand{\bra}[1]{\langle #1 \rvert}
+\newcommand{\braket}[2]{\langle #1 \vert #2 \rangle}
+
+\title[Joint-Parity Rigidity and Sylow-2 Abelianity at $d=35$]{Joint-Parity Eigenspace Rigidity, Interval-Certified Exclusion of All $Q_8$ Subgroups, and Unconditional Sylow-$2$ Abelianity for WH SIC-POVMs at $d = 35$}
+
+\author{Ximing Wang}
+\address{South China University of Technology}
+\date{December 24, 2026}
+
+\hypersetup{pdfauthor={Ximing Wang}}
+\begin{document}
+
+\begin{abstract}
+Let $d = AB = m^2 - 1$ with $m\ge6$, $m \equiv 2 \pmod{4}$, $A = m - 1 \equiv 1 \pmod{4}$, and $B = m + 1 \equiv 3 \pmod{4}$ (so $d \in \{35, 99, 195, \dots\}$).
+We establish a general \emph{Joint-Parity Eigenspace Rigidity Theorem} for any full-parity quaternion subgroup $Q_8 \le \SL(2,\Z/d\Z)$ stabilizing a Weyl--Heisenberg (WH) SIC-POVM fiducial $\ket{\psi} \in V_A^+ \otimes V_B^-$: the local order-$4$ metaplectic lifts necessarily commute on both odd-dimensional parity spaces $V_A^+$ and $V_B^-$ (each of odd dimension $m/2$), and their four joint eigenspaces always have the exact unbalanced dimension signature $(k,k,k,k+1)$ when $m \equiv 2 \pmod{8}$ and $(k,k+1,k+1,k+1)$ when $m \equiv 6 \pmod{8}$.
+Combined with maximal entanglement across $\C^A \otimes \C^B$, square-block unitarity of the Schmidt matrix uniquely pins the stabilizer eigenvalue pair $(\lambda_1, \lambda_2) \in \{\pm 1\}^2$ for every $m \equiv 2 \pmod{4}$.
+
+At $d = 35 = 5 \cdot 7$ ($m = 6$, $k = 0$), the signature $(0,1,1,1)$ collapses the $3 \times 3$ unitary Schmidt matrix to a diagonal unitary matrix (three $1 \times 1$ blocks).
+Using exact group-theoretic classification on $\SL(2,\F_5) \times \SL(2,\F_7)$, we show that there are exactly two $\SL(2,\Z/35\Z)$-conjugacy classes of full-parity $Q_8$ subgroups and that every non-abelian $2$-subgroup avoiding pure-local order-$4$ elements contains one.
+Finally, 100-digit outward-rounded interval Gaussian elimination over $6 \times 6$ real overlap systems certifies that both classes violate the unit-circle modulus constraint across all $2 \times 64 = 128$ sign configurations with global lower bound $> 0.271914$ (maximum interval width $< 1.52 \times 10^{-95}$).
+Consequently, every $2$-subgroup of the unitary symplectic stabilizer of any WH SIC-POVM fiducial at $d = 35$ is unconditionally abelian, of order dividing $8$; the possible cyclic group $C_8$ is not excluded.
+\medskip
+
+\noindent\textbf{Formalization status:} Unformalized. All group-theoretic enumerations and 100-digit outward-rounded interval arithmetic certifications are verified by the standalone script \texttt{verify\_round246.py}. AI assistance was used in algebraic exploration, script generation, and manuscript preparation; the scope and proof were corrected by Dot, and the exact group computations and interval certificate were rerun.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Understanding the unitary symplectic stabilizer $S \le \SL(2,\Z/d\Z)$ of a Weyl--Heisenberg (WH) SIC-POVM fiducial $\ket{\psi} \in \C^d$ is central to the structural classification of SIC-POVMs in odd composite dimensions $d = AB = m^2 - 1$ ($m$ even, $\gcd(A,B) = 1$).
+In the preceding structural sequence \cite{E82,E85,E86,E87}, two foundational constraints were established for odd square-discriminant dimensions $d = AB = m^2 - 1$ with $A = m - 1 \equiv 1 \pmod{4}$ and $B = m + 1 \equiv 3 \pmod{4}$:
+\begin{enumerate}
+\item[(i)] \emph{Maximal entanglement and parity localization} (\cite[Theorem 1]{E82} and \cite{E87}): any fiducial stabilized by the Klein four-group $V_4 = \langle (-I_2, I_2), (I_2, -I_2) \rangle$  lies in $V_A^+ \otimes V_B^-$ (where $\dim V_A^+ = \dim V_B^- = m/2$) and is maximally entangled across $\C^A \otimes \C^B$, meaning its Schmidt matrix $M \in \C^{(m/2) \times (m/2)}$ satisfies $\sqrt{m/2}\, M \in U(m/2)$.
+\item[(ii)] \emph{No pure-local order-$4$ elements} (\cite[Theorem 2]{E82}): no element of the form $(g_A,I_2)$ or $(I_2,g_B)$ with $\ord(g_A) = 4$ or $\ord(g_B) = 4$ can belong to $S$.
+\end{enumerate}
+
+Despite these restrictions, the non-abelian quaternion group $Q_8$ embedded diagonally as a \emph{full-parity} subgroup of $\SL(2,\Z/A\Z) \times \SL(2,\Z/B\Z)$ (whose unique central involution is $(-I_2, -I_2)$) remained open at $d = 35, 99, 195, \dots$, obstructing an unconditional proof that Sylow-$2$ subgroups of $S$ are abelian.
+In this paper we resolve the general $Q_8$ representation structure on $V_A^+ \otimes V_B^-$ for all $m \equiv 2 \pmod{4}$ (Theorem~\ref{thm:rigidity}) and exclude nonabelian $2$-subgroups at $d = 35$ (Theorems~\ref{thm:sylow_red}, \ref{thm:q8_excl}, and Corollary~\ref{cor:abelian}).
+
+\section{Preliminaries and Metaplectic Conventions}
+
+For odd $n \ge 3$, let $\omega_n = e^{2\pi i/n}$ and $\tau_n = \omega_n^{(n+1)/2}$, so $\tau_n^2 = \omega_n$ and $\tau_n^n = 1$.
+On $\C^n$ with computational basis $\{\ket{k}\}_{k \in \Z/n\Z}$, the WH displacement operators and parity operator are
+\[
+D_n(a,b)\ket{k} = \tau_n^{ab}\omega_n^{bk}\ket{k+a}, \qquad P_n\ket{k} = \ket{-k}.
+\]
+They satisfy $D_n(u)^\dagger = D_n(-u) = P_n D_n(u) P_n$.
+For $g = \left(\begin{smallmatrix} \alpha & \beta \\ \gamma & \delta \end{smallmatrix}\right) \in \SL(2,\Z/n\Z)$, a metaplectic lift $U_g \in U(n)$ satisfies $U_g D_n(u) U_g^\dagger = D_n(gu)$ for all $u \in (\Z/n\Z)^2$, and is unique up to a global phase by irreducibility of the WH representation.
+For $d = AB$ with $\gcd(A,B) = 1$, the Chinese Remainder Theorem identifies $\C^d \cong \C^A \otimes \C^B$, $D_d \cong D_A \otimes D_B$, $P_d \cong P_A \otimes P_B$, and $\SL(2,\Z/d\Z) \cong \SL(2,\Z/A\Z) \times \SL(2,\Z/B\Z)$.
+A unit vector $\ket{\psi} \in \C^d$ is a WH SIC-POVM fiducial if and only if
+\begin{equation}\label{eq:sic}
+\bigl\lvert \bra{\psi} D_A(u) \otimes D_B(v) \ket{\psi} \bigr\rvert = \frac{1}{\sqrt{d+1}} = \frac{1}{m}
+\qquad \text{for all } (u,v) \neq (0,0).
+\end{equation}
+
+\section{Joint-Parity Eigenspace Rigidity for \texorpdfstring{$m \equiv 2 \pmod{4}$}{m = 2 (mod 4)}}
+
+\begin{theorem}[Joint-Parity Eigenspace Rigidity]\label{thm:rigidity}
+Let $d = AB = m^2 - 1$ with $m\ge6$, $m \equiv 2 \pmod{4}$, $A = m - 1 \equiv 1 \pmod{4}$, and $B = m + 1 \equiv 3 \pmod{4}$.
+Let $Q = \langle (g_1^{(A)}, g_1^{(B)}), (g_2^{(A)}, g_2^{(B)}) \rangle \le \SL(2,\Z/A\Z) \times \SL(2,\Z/B\Z)$ be a full-parity quaternion subgroup ($Q \cong Q_8$, unique central involution $(-I_2, -I_2)$).
+Normalize the local metaplectic lifts $U_1, U_2 \in U(A)$ and $W_1, W_2 \in U(B)$ so $U_j^2 = P_A$ and $W_j^2 = -P_B$ ($j=1,2$), giving $(U_j|_{V_A^+})^2 = I_{m/2}$ and $(W_j|_{V_B^-})^2 = I_{m/2}$. Then:
+\begin{enumerate}
+\item[\textnormal{(1)}] \textbf{Commutation on odd parity spaces:} $U_1|_{V_A^+}$ and $U_2|_{V_A^+}$ commute, and $W_1|_{V_B^-}$ and $W_2|_{V_B^-}$ commute.
+\item[\textnormal{(2)}] \textbf{Universal dimension signature:} On $V_A^+$ and on $V_B^-$, the four joint eigenspaces $V_{A,(s_1,s_2)}^+$ and $V_{B,(s_1,s_2)}^-$ for $(s_1,s_2) \in \{\pm 1\}^2$ have the exact unordered dimension multiset
+\[
+\begin{cases}
+(k,\, k,\, k,\, k+1) & \text{if } m \equiv 2 \pmod{8},\ \text{where } k = (m/2 - 1)/4, \\
+(k,\, k+1,\, k+1,\, k+1) & \text{if } m \equiv 6 \pmod{8},\ \text{where } k = (m/2 - 3)/4.
+\end{cases}
+\]
+\item[\textnormal{(3)}] \textbf{Unique eigenvalue pinning and block-diagonal collapse:} If $\ket{\psi} \in V_A^+ \otimes V_B^-$ is maximally entangled across $\C^A \otimes \C^B$ and satisfies $(U_j \otimes W_j)\ket{\psi} = \lambda_j \ket{\psi}$ ($\lambda_j \in \{\pm 1\}$, $j=1,2$), then $(\lambda_1, \lambda_2)$ is uniquely determined by matching the unique distinguished multiplicity on $V_A^+$ to that on $V_B^-$, and the Schmidt matrix of $\ket{\psi}$ is block-diagonal with unitary blocks of sizes given by the signature in~\textnormal{(2)}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Since $g_1^{(A)} g_2^{(A)} = (-I_2) g_2^{(A)} g_1^{(A)}$ in $\SL(2,\Z/A\Z)$, irreducibility of the WH representation on $\C^A$ implies $U_1 U_2 U_1^{-1} U_2^{-1} = \eta P_A$ for a scalar $\eta \in \C^\times$.
+Restricting to $V_A^+ = \ker(P_A - I_A)$ gives $U_1|_{V_A^+} U_2|_{V_A^+} = \eta\, U_2|_{V_A^+} U_1|_{V_A^+}$.
+Conjugating $U_2|_{V_A^+}$ twice by $(U_1|_{V_A^+})^2 = I_{m/2}$ yields $\eta^2 = 1$, while taking determinants on $V_A^+$ yields $\eta^{\dim V_A^+} = \eta^{m/2} = 1$.
+Because $m \equiv 2 \pmod{4}$, $m/2$ is odd, so $\eta = +1$.
+The identical argument on $V_B^-$ (where $P_B|_{V_B^-} = -I_{m/2}$ and $\dim V_B^- = (B-1)/2 = m/2$ is odd) forces $W_1|_{V_B^-} W_2|_{V_B^-} = W_2|_{V_B^-} W_1|_{V_B^-}$.
+
+(2) For any $g \in \{g_1^{(A)}, g_2^{(A)}, g_1^{(A)} g_2^{(A)}\}$ we have $g^2 = -I_2$ and $\Tr(g) = 0 \pmod{A}$, so $\det(g - I_2) = 2 - \Tr(g) \equiv 2 \pmod{A}$ is a unit modulo odd $A$.
+Hence $\ker(g - I_2) = \{0\}$ in $(\Z/A\Z)^2$, and the WH metaplectic character identity $|\Tr(U_g)|^2 = |\ker(g - I_2)| = 1$ gives $|\Tr(U_g)| = 1$.
+On the complementary even-dimensional parity space $V_A^-$ ($\dim V_A^- = (A-1)/2 = m/2 - 1$), $P_A|_{V_A^-} = -I$, so $U_1 U_2 = -U_2 U_1$ on $V_A^-$; thus each $U_g|_{V_A^-}$ is conjugate to its negative and satisfies $\Tr(U_g|_{V_A^-}) = 0$.
+Therefore $\epsilon_g := \Tr(U_g|_{V_A^+}) = \Tr(U_g) \in \{\pm 1\}$ (being both an integer trace of an involution and of unit modulus).
+By Fourier inversion on $V_4 = \{\pm 1\}^2$, the joint eigenspace dimensions on $V_A^+$ are
+\[
+d_{s_1, s_2} = \frac{1}{4}\bigl(m/2 + s_1 \epsilon_1 + s_2 \epsilon_2 + s_1 s_2 \epsilon_3\bigr).
+\]
+Set $\delta = \epsilon_1 \epsilon_2 \epsilon_3 \in \{\pm 1\}$.
+If $\delta = +1$, the four values of $s_1 \epsilon_1 + s_2 \epsilon_2 + s_1 s_2 \epsilon_3$ are $\{+3, -1, -1, -1\}$; integrality of $d_{s_1,s_2}$ forces $m/2 \equiv 1 \pmod{4}$ (i.e.\ $m \equiv 2 \pmod{8}$) and signature $(k,k,k,k+1)$ with $k = (m/2 - 1)/4$.
+If $\delta = -1$, the four values are $\{-3, +1, +1, +1\}$; integrality forces $m/2 \equiv 3 \pmod{4}$ (i.e.\ $m \equiv 6 \pmod{8}$) and signature $(k,k+1,k+1,k+1)$ with $k = (m/2 - 3)/4$.
+The identical argument applies to $V_B^-$.
+
+(3) Writing $\ket{\psi} \in V_A^+ \otimes V_B^-$ in joint eigenbases of $(U_1,U_2)$ on $V_A^+$ and $(W_1,W_2)$ on $V_B^-$, the eigenvalue condition $(U_j \otimes W_j)\ket{\psi} = \lambda_j \ket{\psi}$ restricts $\ket{\psi}$ to
+\[
+\bigoplus_{(s_1, s_2) \in \{\pm 1\}^2} V_{A,(s_1,s_2)}^+ \otimes V_{B,(\lambda_1 s_1, \lambda_2 s_2)}^-.
+\]
+Maximal entanglement requires the Schmidt matrix $M \in \C^{(m/2)\times (m/2)}$ to be nonsingular (unitary up to $\sqrt{m/2}$), so every block $V_{A,(s_1,s_2)}^+ \otimes V_{B,(\lambda_1 s_1, \lambda_2 s_2)}^-$ must be square: $\dim V_{A,(s_1,s_2)}^+ = \dim V_{B,(\lambda_1 s_1, \lambda_2 s_2)}^-$ for all $(s_1, s_2)$.
+Since both signatures have a unique distinguished multiplicity (either $k+1$ or $k$), the translation $(s_1, s_2) \mapsto (\lambda_1 s_1, \lambda_2 s_2)$ is uniquely determined, pinning $(\lambda_1, \lambda_2)$ and reducing $\sqrt{m/2}\,M$ to a block-diagonal unitary matrix.
+\end{proof}
+
+Table~\ref{tab:sigs} records the verified signatures for the first three dimensions $d = 35, 99, 195$ (independently checked in 100-digit interval arithmetic in Part~2 of \texttt{verify\_round246.py}).
+
+\begin{table}[ht]
+\centering
+\caption{Joint-parity eigenspace signatures for $d = AB = m^2 - 1$, $m \equiv 2 \pmod{4}$.}
+\label{tab:sigs}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$d$ & $m$ & $(A, B)$ & $m/2 \bmod 4$ & Joint-parity signature & Schmidt block group \\
+\midrule
+$35$  & $6$  & $(5, 7)$   & $3$ & $(0, 1, 1, 1)$ & $U(1)^3$ \\
+$99$  & $10$ & $(9, 11)$  & $1$ & $(1, 1, 1, 2)$ & $U(1)^3 \times U(2)$ \\
+$195$ & $14$ & $(13, 15)$ & $3$ & $(1, 2, 2, 2)$ & $U(1) \times U(2)^3$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Exact Sylow-\texorpdfstring{$2$}{2} Classification and Reduction at \texorpdfstring{$d = 35$}{d = 35}}
+
+\begin{theorem}[Sylow-$2$ Classification and Reduction at $d = 35$]\label{thm:sylow_red}
+In $\SL(2,\Z/35\Z) \cong \SL(2,\F_5) \times \SL(2,\F_7)$:
+\begin{enumerate}
+\item[\textnormal{(1)}] There are exactly two $\SL(2,\Z/35\Z)$-conjugacy classes of full-parity $Q_8$ subgroups, represented by $Q_{8,a} = \langle (g_1^{(5)}, g_1^{(7,a)}), (g_2^{(5)}, g_2^{(7,a)}) \rangle$ and $Q_{8,b} = \langle (g_1^{(5)}, g_1^{(7,b)}), (g_2^{(5)}, g_2^{(7,b)}) \rangle$, where
+\[
+g_1^{(5)} = \begin{pmatrix} 2 & 0 \\ 0 & 3 \end{pmatrix},\quad
+g_2^{(5)} = \begin{pmatrix} 0 & 1 \\ 4 & 0 \end{pmatrix},
+\]
+\[
+g_1^{(7,a)} = \begin{pmatrix} 2 & 3 \\ 3 & 5 \end{pmatrix},\quad
+g_2^{(7,a)} = \begin{pmatrix} 0 & 1 \\ 6 & 0 \end{pmatrix},\qquad
+g_1^{(7,b)} = \begin{pmatrix} 2 & 2 \\ 1 & 5 \end{pmatrix},\quad
+g_2^{(7,b)} = \begin{pmatrix} 0 & 3 \\ 2 & 0 \end{pmatrix}.
+\]
+\item[\textnormal{(2)}] Every non-abelian $2$-subgroup $P \le \SL(2,\Z/35\Z)$ avoiding pure-local order-$4$ elements contains a full-parity $Q_8$ subgroup.
+\item[\textnormal{(3)}] Every abelian $2$-subgroup $P \le \SL(2,\Z/35\Z)$ avoiding pure-local order-$4$ elements has order dividing $8$; it is cyclic or isomorphic to a subgroup of $C_4 \times C_2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+All claims are exact finite-group computations verified in Part~1 of \texttt{verify\_round246.py}:
+\begin{itemize}
+\item $|\SL(2,\F_5)| = 120 = 8 \cdot 15$ has a unique conjugacy class of $Q_8$ subgroups (its Sylow-$2$ subgroup $Q_8^{(5)}$), with normalizer of order $24$ inducing $A_4 \le S_4 = \Aut(Q_8)$ (order $12$).
+\item $|\SL(2,\F_7)| = 336 = 16 \cdot 21$ has Sylow-$2$ subgroup $Q_{16}$ and exactly two $\SL(2,\F_7)$-conjugacy classes of $Q_8$ subgroups ($Q_8^{(7,a)}$ and $Q_8^{(7,b)}$), each with normalizer of order $48$ (the binary octahedral group $2O$) inducing all of $\Aut(Q_8) = S_4$ (order $24$).
+\item A full-parity $Q_8 \le \SL(2,\F_5) \times \SL(2,\F_7)$ projects injectively onto both factors (since every nontrivial normal subgroup of $Q_8$ contains the unique central involution $(-I_2,-I_2)$), so it is the graph of an isomorphism $\phi : Q_8^{(5)} \xrightarrow{\sim} Q_8^{(7)}$.
+Its $\SL(2,\F_5) \times \SL(2,\F_7)$-conjugacy class is parameterized by the double coset space $A_4 \backslash S_4 / S_4$, which has size $1$.
+Hence there are exactly $1 \cdot 2 \cdot 1 = 2$ conjugacy classes: $Q_{8,a}$ and $Q_{8,b}$.
+\item Up to conjugacy, every $2$-subgroup $P \le \SL(2,\F_5) \times \SL(2,\F_7)$ lies in $Q_8 \times Q_{16}$ (order $128$).
+Exhaustive enumeration over all pairs $(e_1, e_2)$ in $Q_8 \times Q_{16}$ finds exactly $576$ non-abelian pairs whose generated subgroup $\langle e_1, e_2 \rangle$ avoids pure-local order-$4$ elements; all $576$ contain a full-parity $Q_8$ ($0$ exceptions).
+\item An abelian subgroup projects onto a cyclic subgroup of $Q_8$ of order at most $4$. Its kernel lies in $Q_{16}$ and has order at most $2$, since any subgroup of order at least $4$ contains an order-four element. This proves $|P|\leq 8$, but does not exclude $C_8$. Since the ambient product has exactly three nonidentity involutions, $C_2^3$ is impossible.
+\end{itemize}
+\end{proof}
+
+\section{Interval-Certified Exclusion of Both \texorpdfstring{$Q_8$}{Q8} Classes at \texorpdfstring{$d = 35$}{d = 35}}
+
+\begin{theorem}[Exclusion of All Full-Parity $Q_8$ Subgroups at $d = 35$]\label{thm:q8_excl}
+No full-parity $Q_8$ subgroup of $\SL(2,\Z/35\Z)$ stabilizes a WH SIC-POVM fiducial at $d = 35$.
+\end{theorem}
+
+\begin{proof}
+Let $\ket{\psi} \in \C^{35}$ be a WH SIC-POVM fiducial stabilized by a full-parity $Q_8 \le \SL(2,\Z/35\Z)$.
+By Theorem~\ref{thm:sylow_red}(1) and metaplectic covariance, we may assume the stabilizer is $Q_{8,a}$ or $Q_{8,b}$.
+First we justify precisely the parity sectors. A SIC ray has no nonidentity stabilizing displacement, because conjugating a nonzero Weyl overlap by such a displacement would change its phase. The projective Clifford label map is therefore injective on its ray stabilizer. Center the lift of $(-I,-I)$ by a displacement (two is invertible modulo $35$). Every lift of $Q_8$ then commutes projectively with this parity; comparing the displacement labels of the commutator shows its displacement is zero. All overlaps have real signs $s(u,v)/6$ and are invariant under the label action of $Q_8$.
+
+The signed trace identity $nP_n=\sum D_n$ yields $6\cdot35\,\epsilon=6+\sum_{(u,v)\ne0}s(u,v)$ for the global parity eigenvalue $\epsilon$. Every nonidentity element of $Q_8$ on each factor has $g-I$ invertible: either it is $-I$, or $g^2=-I$ and $(g-I)(g+I)=-2I$. Thus the action on the $1224$ nonzero labels is free with orbits of size $8$, so the signed sum is $8$ modulo $16$. The choice $\epsilon=+1$ would give $204$, which is $12$ modulo $16$. Therefore $\epsilon=-1$.
+
+To determine the smaller marginal, signed parity traces of the reductions satisfy $\Tr(P_5\rho_5)=\epsilon\Tr(P_7\rho_7)$ by Schmidt decomposition in the parity sectors. Multiplying by $6$ gives rational numbers with coprime denominators $5,7$, since both parity traces equal $(6+\sum s)/p$ after scaling by $6$. Consequently $5$ divides $6+\sum_{u\ne0}s(u,0)$. The three free orbits on the $24$ nonzero five-factor labels imply the sum belongs to $\{-24,-8,8,24\}$. Only $24$ satisfies this divisibility. Thus all smaller-factor overlaps have sign $+1$, so $\rho_5=(6I+\sum_{u\ne0}D_5(u))/30=(I+P_5)/6$. Its rank is $3$, with equal eigenvalues $1/3$, and global negative parity forces the complementary support inside the three-dimensional $V_7^-$. The fiducial is therefore maximally entangled on $V_5^+\otimes V_7^-$. This step uses the signed first-moment idea of \cite{E87}, not a claim that the general parity-only marginal projector equals the standard parity projector.
+By Theorem~\ref{thm:rigidity} at $m = 6$ ($k = 0$), both $V_5^+$ and $V_7^-$ have signature $(0,1,1,1)$, uniquely pinning $(\lambda_1, \lambda_2)$ to $(1,-1)$ for $Q_{8,a}$ and $(-1,1)$ for $Q_{8,b}$, and reducing $\ket{\psi}$ to
+\[
+\ket{\psi} = \frac{1}{\sqrt{3}}\bigl(\ket{a_0}\ket{b_0} + z_1 \ket{a_1}\ket{b_1} + z_2 \ket{a_2}\ket{b_2}\bigr),
+\qquad |z_1| = |z_2| = 1,
+\]
+where $\{\ket{a_r}\}_{r=0}^2$ and $\{\ket{b_r}\}_{r=0}^2$ are orthonormal joint eigenbases of $V_5^+$ and $V_7^-$.
+
+Because $P_5\ket{a_r} = +\ket{a_r}$ and $P_7\ket{b_r} = -\ket{b_r}$, both $3 \times 3$ matrices $A_5(u)_{rs} = \bra{a_r} D_5(u) \ket{a_s}$ and $B_7(v)_{rs} = \bra{b_r} D_7(v) \ket{b_s}$ are Hermitian for every $(u,v) \in \F_5^2 \times \F_7^2$.
+Setting $C(u,v)_{rs} = A_5(u)_{rs} B_7(v)_{rs}$ and $z_3 := \overline{z_1} z_2$ (so $|z_3| = 1$), the overlap $\bra{\psi} D_5(u) \otimes D_7(v) \ket{\psi}$ is real and equals
+\begin{equation}\label{eq:lin}
+t(u,v) + \frac{2}{3}\operatorname{Re}\bigl(C_{01} z_1 + C_{02} z_2 + C_{12} z_3\bigr) = \frac{\sigma(u,v)}{6},
+\qquad \sigma(u,v) \in \{\pm 1\},
+\end{equation}
+where $t(u,v) = \frac{1}{3}\sum_{r=0}^2 C(u,v)_{rr} \in \R$ and the right-hand side is $\pm 1/\sqrt{36} = \pm 1/6$ by~\eqref{eq:sic}.
+
+Setting $\mathbf{x} = (\operatorname{Re} z_1, \operatorname{Im} z_1, \operatorname{Re} z_2, \operatorname{Im} z_2, \operatorname{Re} z_3, \operatorname{Im} z_3)^\top \in \R^6$, any six nonzero phase-space points $\{(u_k, v_k)\}_{k=1}^6$ yield a $6 \times 6$ real linear system $M \mathbf{x} = \boldsymbol{\sigma}/6 - \mathbf{t}$ ($\boldsymbol{\sigma} \in \{\pm 1\}^6$).
+If $M$ is nonsingular, each of the $2^6 = 64$ sign vectors determines a unique $\mathbf{x}(\boldsymbol{\sigma}) = M^{-1}(\boldsymbol{\sigma}/6 - \mathbf{t})$, which can arise from a fiducial only if the unit-circle violation
+\[
+\Delta(\boldsymbol{\sigma}) := \max_{j \in \{1,2,3\}} \bigl\lvert x_{2j-1}^2 + x_{2j}^2 - 1 \bigr\rvert
+\]
+vanishes (even after relaxing the cubic relation $z_3 = \overline{z_1} z_2$).
+
+For completeness, for a matrix $g=(a,b;c,d)$ with invertible $b$ the metaplectic kernel has entries $n^{-1/2}\omega^{(a k^2-2jk+d j^2)/(2b)}$; for $b=0$ it sends $|k\rangle$ to $\omega^{ac k^2/2}|ak\rangle$. The first is a diagonal chirp times a Fourier matrix times a chirp and is unitary; the second is a phased permutation. Substitution on the two Weyl generators using $ad-bc=1$ proves exact covariance, hence the parity-square identity follows from irreducibility. These formulas apply to all four representatives used at $d=35$, so exact identities are not being inferred from small numerical errors. Normalizing by the exact square root of the scalar gives the desired involutions on their parity spaces.
+
+In Part~3 of \texttt{verify\_round246.py}, we construct the metaplectic lifts, rank-$1$ joint eigenprojectors, unit eigenvectors, matrices $M$, and solutions $\mathbf{x}(\boldsymbol{\sigma})$ exclusively in 100-digit outward-rounded interval arithmetic (\texttt{mpmath.iv}, \texttt{dps = 100}) using interval Gaussian elimination with partial pivoting, with outward-rounded interval enclosures; decimal display is not used to infer exact identities.
+For the two explicit six-point sets in Table~\ref{tab:cert}, every pivot is strictly bounded away from $0$ and every sign vector satisfies $\Delta(\boldsymbol{\sigma}) > 0.271914$ with maximum interval width $< 1.52 \times 10^{-95}$, ruling out both classes rigorously.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{100-digit interval certification of both $\SL(2,\Z/35\Z)$ full-parity $Q_8$ classes.}
+\label{tab:cert}
+\small\begin{tabular}{@{}lcccc@{}}
+\toprule
+Class & $(\lambda_1,\lambda_2)$ & Six $(u;v)$ overlap points & Lower bound & Max width \\
+\midrule
+$Q_{8,a}$ & $(1,-1)$ & \begin{tabular}{@{}c@{}}\footnotesize $(2,1;1,0),\,(2,2;3,1),\,(0,1;2,1),$\\[-2pt]\footnotesize $(2,2;1,1),\,(1,2;1,0),\,(1,1;3,1)$\end{tabular} & $0.271914395441$ & $1.52 \times 10^{-95}$ \\[6pt]
+$Q_{8,b}$ & $(-1,1)$ & \begin{tabular}{@{}c@{}}\footnotesize $(0,1;1,0),\,(2,2;0,1),\,(1,1;1,1),$\\[-2pt]\footnotesize $(1,2;3,1),\,(2,2;3,1),\,(0,1;1,2)$\end{tabular} & $0.545310025618$ & $3.49 \times 10^{-96}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{corollary}[Unconditional Sylow-$2$ Abelianity at $d = 35$]\label{cor:abelian}
+Let $S \le \SL(2,\Z/35\Z)$ be the unitary symplectic stabilizer of any WH SIC-POVM fiducial in dimension $d = 35$.
+Then every $2$-subgroup $P \le S$ is abelian, has order dividing $8$; it is cyclic or isomorphic to a subgroup of $C_4 \times C_2$.
+\end{corollary}
+
+\begin{proof}
+By \cite[Theorem 2]{E82}, $P$ contains no pure-local order-$4$ elements.
+If $P$ were non-abelian, Theorem~\ref{thm:sylow_red}(2) would force $P$ to contain a full-parity $Q_8$ subgroup, contradicting Theorem~\ref{thm:q8_excl}.
+Hence $P$ is abelian, and Theorem~\ref{thm:sylow_red}(3) bounds its order by $8$. A cyclic subgroup of order eight remains possible in the group-theoretic reduction.
+\end{proof}
+
+\begin{remark}[Outlook for $d = 99$ and $d = 195$]
+Theorem~\ref{thm:rigidity} applies verbatim at $d = 99$ ($m = 10$, signature $(1,1,1,2)$, Schmidt group $U(1)^3 \times U(2)$) and $d = 195$ ($m = 14$, signature $(1,2,2,2)$, Schmidt group $U(1) \times U(2)^3$), cutting the continuous parameter count of a putative $Q_8$-invariant fiducial with the stated parity supports and maximal entanglement from $\dim U(5) = 25$ to $7$ (at $d=99$) and from $\dim U(7) = 49$ to $13$ (at $d=195$) while pinning $(\lambda_1, \lambda_2)$ uniquely.
+\end{remark}
+
+\section*{Scope and prior work}
+The result concerns all hypothetical WH SIC fiducials at dimension 35, including those not listed in numerical catalogs. The general joint-parity eigenspace theorem is conditional on its explicit supports. The exact finite classification uses only the previously proved no-pure-local-identity order-four obstruction; a central minus identity on the other factor is not excluded by that theorem. The possibility of a cyclic order-eight subgroup is open here. The aligned-SIC entanglement result of Appleby et al. (arXiv:1707.09911) and the numerical/exact known dimension-35 examples in the Flammia SIC catalog are prior work; observed stabilizers are not exhaustive proofs. A targeted search did not locate this general all-fiducial quaternion exclusion; priority remains provisional. No SIC existence claim is made.
+
+\begin{thebibliography}{9}
+
+\bibitem{E82}
+X.~Wang, \emph{Klein-Four Rigidity and Pure-Local Order-4 Obstructions for Composite WH SIC-POVMs},
+\href{https://github.com/vexpaer/justsomepaper/tree/dd6b4c53ace101dac5f34b87def2bd820050d820/papers/wh29-order15-fusion-frames/klein-four-rigidity}{vexpaer/justsomepaper (E/82, commit \texttt{dd6b4c53})}, 2026.
+
+\bibitem{E85}
+X.~Wang, \emph{Full-Parity Order Caps for Composite WH SIC-POVMs},
+\href{https://github.com/vexpaer/justsomepaper/tree/c82908c3dfa37e9bcf2b92eb786f02551f11e827/papers/wh29-order15-fusion-frames/full-parity-order-caps}{vexpaer/justsomepaper (E/85, commit \texttt{c82908c3})}, 2026.
+
+\bibitem{E86}
+X.~Wang, \emph{Cyclotomic Parity Purity and $\mathrm{GL}_2$-Galois Invariance for WH SIC-POVMs},
+\href{https://github.com/vexpaer/justsomepaper/tree/feb2a1c1c50cdc9c6e42ca4dbaa8d4a2f0b074a1/papers/wh29-order15-fusion-frames/cyclotomic-parity-purity}{vexpaer/justsomepaper (E/86, commit \texttt{feb2a1c1})}, 2026.
+
+\bibitem{E87}
+X.~Wang, \emph{Universal $t$-Independence of Higher Cyclotomic Congruences and Parity-Only Cubic Rigidity at $d=35$ and $d=15$},
+\href{https://github.com/vexpaer/justsomepaper/tree/dfd6c4343f8bac8ce030b14814476da6c99d201d/papers/wh29-order15-fusion-frames/parity-only-cubic-rigidity}{vexpaer/justsomepaper (E/87, commit \texttt{dfd6c434})}, 2026.
+
+\end{thebibliography}
+
+\end{document}

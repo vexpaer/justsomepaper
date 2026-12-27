@@ -1,0 +1,5 @@
+field 64 strict interval 60 .. 64
+field 128 strict interval 110 .. 128
+affine bilinear identity checks 2396736
+exact intersection mask entry checks 4325492
+Walsh orthogonality and invertible bilinear maps PASS; strict q=2^r r>=6 controls PASS

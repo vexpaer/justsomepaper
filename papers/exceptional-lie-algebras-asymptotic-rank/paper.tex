@@ -1,0 +1,262 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{margin=1in}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\g}{\mathfrak{g}}
+\newcommand{\h}{\mathfrak{h}}
+\newcommand{\sltwo}{\mathfrak{sl}_2}
+\newcommand{\gltwo}{\mathfrak{gl}_2}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Rtilde}{\widetilde{R}}
+\newcommand{\Qtilde}{\widetilde{Q}}
+\newcommand{\diag}{\operatorname{diag}}
+
+
+\title{Certified asymptotic rank lower bounds for exceptional Cartan tensors}
+\author{Ximing Wang}
+\date{December 14, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove super-flattening asymptotic rank for the complex Cartan tensors of
+$\mathfrak g_2,\mathfrak f_4,\mathfrak e_8$, with certified lower bounds
+$15.14$, $52.2$, and $250.4$, respectively, against dimensions $14$, $52$, and
+$248$. One spectral point witnesses all three, including direct sums.
+A corrected tight-block proof separates two mechanisms: a fixed marginal
+face on which unwanted block types are absent, and a full-support entropy
+maximizer that controls collisions with every competing joint type. The same
+method certifies lower bounds $76.7$ and $132.3$ for $\mathfrak e_6$ and
+$\mathfrak e_7$; these do not establish separation there.
+\end{abstract}
+\section{Scope and spectral input}
+For a complex simple Lie algebra $\g$, let $T_{\g}(X,Y,Z)=\kappa([X,Y],Z)$.
+With a compact real form and an orthonormal basis for the negative Killing
+form, the normalized tensor has uniform one-party density matrices:
+invariance under the compact adjoint group and Schur's lemma give
+$\rho_i=I/\dim\g$. All flattening ranks are therefore $\dim\g$, and the
+asymptotic subrank is at most $\dim\g$. This gives strict asymptotic SLOCC
+irreversibility whenever the asymptotic rank lower bound is larger.
+This is a statement about Cartan tensors; tightness of their
+\emph{block labels} is not scalar-support tightness, and we do not claim a
+refutation of Strassen's scalar-tight asymptotic rank conjecture.
+
+Fix one spectral point $\phi_*$ over $\mathbb C$ with
+$\log_2\phi_*(\langle2,2,2\rangle)\ge 9/4$.
+Existence follows from the Euclidean spectral construction and the
+three-site rectangular statement of Zhou \cite{OpenAI379,Zhou}.
+Write $\gamma_1,\gamma_2,\gamma_3$ for the log values on the three
+two-dimensional wires; their sum is at least $9/4$.
+Under symmetric permutations of a block with one independent wire,
+the geometric-mean value is at least $2^{3/4}$, and for two wires
+it is at least $2^{3/2}$, by multiplicativity and equal orientation counts.
+
+\section{A controlled tight-block extraction}
+\begin{lemma}\label{lem:controlled}
+Suppose the nonzero block labels are triples in a finite tight support
+$\Phi$, so there are injective integer labels on each axis whose sum is
+zero on every edge. Let $P$ be a rational distribution on $\Phi$ that
+maximizes joint entropy among distributions with its three marginals $p_i$.
+Then any spectral point satisfies
+\[
+ \log_2\phi(T)\ \ge\ \min_i H_2(p_i)
+      +\sum_{e\in\Phi}P(e)\log_2\phi(T_e).
+\]
+The same conclusion holds if one fixes rational marginals, on their full
+feasible joint-type fiber all products of the prescribed block lower
+bounds have the same exponential rate, and on the right one uses that
+rate in place of the sum.
+\end{lemma}
+\begin{proof}
+Here is the three-axis fixed-type version of the tight laser argument
+\cite{CVZ,Speedups}. Restrict each axis of $T^{\otimes n}$ to its marginal
+type class. As $n$ runs through multiples of the denominators, there
+are $2^{nH_2(P)-o(n)}$ edges of the desired joint type. The full
+marginal-type hypergraph has maximum vertex degree at most
+\[
+ (n+1)^{|\Phi|} 2^{n(H_2(P)-\min_iH_2(p_i))}.
+\]
+Indeed, at a fixed vertex, each admissible joint type contributes at
+most its conditional multinomial count, bounded by
+$2^{n(H_2(P')-H_2(p_i))}$; and $H_2(P')\le H_2(P)$.
+Choose an odd prime modulus $M$ at least six times this degree bound
+and larger than twice the maximum coordinate label difference, within
+a constant factor of the larger requirement. Use shared independent
+uniform coefficients at the $n$ positions. Hash the first and second
+axes by their weighted label sums plus independent uniform offsets;
+hash the third by negative one half of its weighted sum plus half the
+sum of those offsets. Each edge thus hashes to a three-term
+arithmetic progression. Keep vertices with hashes in a progression-free
+subset of size $M^{1-o(1)}$. Desired edges survive with probability
+$|S|/M^2$. Two distinct edges sharing a vertex cannot share both
+remaining coordinates, by injectivity and tightness. Given survival of
+the first, simultaneous survival of a fixed incident edge requires
+a nonzero difference of a label word to pair to zero with the random
+coefficients, probability $1/M$: survival of the first imposes no
+constraint on the coefficients because of the two independent offsets.
+Deleting every vertex not incident to an isolated surviving edge leaves
+an induced matching, including in expectation at least half the
+desired survival count. Its direct-sum blocks of the desired type
+therefore number $2^{n\min H_2(p_i)-o(n)}$. Restricting further to
+those blocks and using spectral additivity proves the inequality.
+For the constant-rate fiber variant, apply the same argument with
+a largest rational joint type in the marginal type graph at each
+eligible $n$ (polynomial factors absorb its distance from the
+continuous maximum: alternatively run the argument with the largest
+finite type entropy for the degree bound). All kept blocks have the
+required rate.
+\end{proof}
+
+The earlier draft substituted an arbitrary balanced joint distribution
+into the lemma. Equal marginals do not prevent collisions with
+different joint types. In particular $(0,0,0)$ and $(0,1,1)$ blocks
+cannot just be dropped from the parabolic support. The two certificates
+below deliberately account for this.
+\section{Long-Root Parabolic $\Z^{r-1}$-Grading of Simple Lie Algebras}
+
+Let $\g$ be a complex simple Lie algebra of rank $r$, dimension $d$, root system $\Phi_{\g}$, simple roots $\Delta = \{\alpha_1,\dots,\alpha_r\}$, and dual Coxeter number $h^\vee$. Fix a \emph{long} simple root $\alpha = \alpha_{i_0} \in \Delta$, and let $J = \{1,\dots,r\} \setminus \{i_0\}$ ($|J| = r-1$). Every root $\beta = \sum_{i=1}^r c_i(\beta)\alpha_i \in \Phi_{\g}$ projects to a grade $\mathbf{m}(\beta) = (c_j(\beta))_{j\in J} \in \Z^{r-1}$. Setting
+\[
+\g_{\mathbf{0}} \;=\; \h \oplus \g_{\alpha} \oplus \g_{-\alpha},
+\qquad
+\g_{\mathbf{m}} \;=\; \bigoplus_{\substack{\beta \in \Phi_{\g} \\ \mathbf{m}(\beta) = \mathbf{m}}} \g_{\beta} \quad (\mathbf{m} \ne \mathbf{0}),
+\]
+gives a $\Z^{r-1}$-grading $\g = \bigoplus_{\mathbf{m} \in M} \g_{\mathbf{m}}$. Since $\kappa(\g_{\mathbf{m}}, \g_{\mathbf{m}'}) = 0$ unless $\mathbf{m}+\mathbf{m}' = \mathbf{0}$ and $[\g_{\mathbf{m}_1}, \g_{\mathbf{m}_2}] \subseteq \g_{\mathbf{m}_1+\mathbf{m}_2}$, the Killing--Cartan tensor $T_{\g}$ is supported on $\{(\mathbf{m}_1,\mathbf{m}_2,\mathbf{m}_3)\in M^3 : \mathbf{m}_1+\mathbf{m}_2+\mathbf{m}_3 = \mathbf{0}\}$.
+
+\begin{proposition}[Universal Structure of the Long-Root Grading]\label{prop:long-root}
+Let $\alpha \in \Delta$ be any long simple root of a complex simple Lie algebra $\g$, and let $\sltwo(\alpha) = \g_\alpha \oplus \C h_\alpha \oplus \g_{-\alpha} \subset \g_{\mathbf{0}}$. Then:
+\begin{enumerate}
+\item \textbf{Only singlets and doublets}: Every nonzero graded piece $\g_{\mathbf{m}}$ ($\mathbf{m} \ne \mathbf{0}$) is an irreducible $\sltwo(\alpha)$-module of dimension either $1$ (\emph{singlet}, corresponding to a root $\gamma \perp \alpha$) or $2$ (\emph{doublet}, corresponding to a length-$2$ $\alpha$-string $\{\beta, \beta+\alpha\}$). No grade of dimension $\ge 3$ occurs.
+\item \textbf{Exact counts}: The number of doublet grades is $N_2 = 2(h^\vee - 2)$ and the number of singlet grades is $N_1 = d - r - 4h^\vee + 6$.
+\item \textbf{$(0,2,2)$ doublet blocks}: For every doublet grade $\mathbf{m}$, the block $T_{\mathbf{0}, \mathbf{m}, -\mathbf{m}}$ restricts to $\langle 2,2,1\rangle$ (up to permutation of legs), so its $S_3$-averaged spectral value satisfies
+\[
+\bar{\phi}_*(\{\mathbf{0},\mathbf{m},-\mathbf{m}\}) \;\ge\; (2\cdot 2\cdot 1)^{\omega_{\phi_*}/3} \;=\; 2^{2\omega_{\phi_*}/3} \;\ge\; 2^{3/2}.
+\]
+\item \textbf{$(1,2,2)$ wire blocks}: Every nonzero block $T_{\mathbf{m}_1,\mathbf{m}_2,\mathbf{m}_3}$ with $(\dim\g_{\mathbf{m}_1}, \dim\g_{\mathbf{m}_2}, \dim\g_{\mathbf{m}_3}) = (1,2,2)$ is isomorphic to a rank-$2$ wire $\langle 1,2,1\rangle$ (up to permutation of legs), so
+\[
+\bar{\phi}_*(\{\mathbf{m}_1,\mathbf{m}_2,\mathbf{m}_3\}) \;\ge\; 2^{\omega_{\phi_*}/3} \;\ge\; 2^{3/4}.
+\]
+\item \textbf{$(1,1,1)$ scalar blocks and absence of $(2,2,2)$ blocks}: Every nonzero $(1,1,1)$ block has $\bar{\phi}_* = 1$, and there are \emph{zero} nonzero $(2,2,2)$ blocks.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Since $\alpha$ is a long root in a reduced root system, for every root $\beta \ne \pm\alpha$ the Cartan integer $\langle \beta, \alpha^\vee \rangle = 2(\beta,\alpha)/(\alpha,\alpha)$ lies in $\{-1, 0, 1\}$. Hence every $\alpha$-string of roots other than $\{-\alpha, 0, \alpha\}$ has length either $1$ (when $\beta \perp \alpha$) or $2$ (when $\langle \beta, \alpha^\vee \rangle = -1$, giving $\{\beta, \beta+\alpha\}$). Because all roots in $\g_{\mathbf{m}}$ share the same coefficients on $\Delta \setminus \{\alpha\}$, $\g_{\mathbf{m}}$ is a single $\alpha$-string, hence an irreducible $\sltwo(\alpha)$-module of dimension $1$ or $2$.
+
+(2) Under the Weyl group $W(\g)$, all long roots are conjugate; in particular $\alpha$ is conjugate to the highest root $\theta$. In the contact/Heisenberg $5$-grading $\g = \g_{-2}^{(\theta)} \oplus \g_{-1}^{(\theta)} \oplus \g_0^{(\theta)} \oplus \g_1^{(\theta)} \oplus \g_2^{(\theta)}$ defined by $\theta^\vee$, it is a classical identity (see e.g.\ \cite{BourbakiLie46}) that $\dim \g_1^{(\theta)} = 2(h^\vee - 2)$. The roots in $\g_1^{(\theta)}$ are precisely the roots $\beta$ with $\langle \beta, \theta^\vee \rangle = 1$, while $\g_{-1}^{(\theta)}$ consists of roots with $\langle \beta, \theta^\vee \rangle = -1$. Each doublet $\alpha$-string $\{\beta, \beta+\alpha\}$ contains exactly one root with $\langle \cdot, \alpha^\vee\rangle = -1$ and one with $+1$, so the total number of doublet grades is $N_2 = \dim \g_1^{(\theta)} = 2(h^\vee - 2)$ (half with $\mathbf{m} > 0$, half with $\mathbf{m} < 0$). Since $|\Phi_{\g}| = d - r = 2 + N_1 + 2N_2$, we obtain $N_1 = d - r - 2 - 4(h^\vee - 2) = d - r - 4h^\vee + 6$.
+
+(3) Let $\mathbf{m}$ be a doublet grade with roots $\{\beta, \beta+\alpha\}$. Because $\mathbf{m} \ne \mathbf{0}$, $\beta$ is not a scalar multiple of $\alpha$, so $\beta|_{\ker\alpha} \ne 0$. Choose $h_{\mathbf{m}} \in \ker(\alpha) \subset \h$ with $\beta(h_{\mathbf{m}}) = 1$; then $(\beta+\alpha)(h_{\mathbf{m}}) = 1$ as well. Hence $\gltwo(\alpha, \mathbf{m}) := \sltwo(\alpha) \oplus \C h_{\mathbf{m}} \subset \g_{\mathbf{0}}$ acts on $\g_{\mathbf{m}} \cong \C^2$ as the standard $2\times 2$ matrix-vector representation $\gltwo(\C) \otimes \C^2 \to \C^2$. Paired with $\g_{-\mathbf{m}} \cong (\g_{\mathbf{m}})^*$ via the non-degenerate Killing form $\kappa$, the restriction of $T_{\mathbf{0}, \mathbf{m}, -\mathbf{m}}$ to $\gltwo(\alpha, \mathbf{m}) \otimes \g_{\mathbf{m}} \otimes \g_{-\mathbf{m}}$ is isomorphic to $\langle 2,2,1\rangle$. Averaging over $S_3$ gives $\bar{\phi}_* \ge (2^{\gamma_1} 2^{\gamma_2} 1^{\gamma_3} \cdot \text{perms})^{1/6} = 2^{2(\gamma_1+\gamma_2+\gamma_3)/3} = 2^{2\omega_{\phi_*}/3} \ge 2^{3/2}$.
+
+(4) Let $(\mathbf{m}_1, \mathbf{m}_2, \mathbf{m}_3)$ be a nonzero $(1,2,2)$ block with $\dim\g_{\mathbf{m}_1} = 1$ (root $\gamma \perp \alpha$) and $\dim\g_{\mathbf{m}_2} = \dim\g_{\mathbf{m}_3} = 2$. Since $\gamma \perp \alpha$, $\g_\gamma$ commutes with $\sltwo(\alpha)$. If $\mathbf{m}_2 \ne \mathbf{m}_3$, then $\ad(e_\gamma): \g_{\mathbf{m}_2} \to \g_{-\mathbf{m}_3}$ is a nonzero $\sltwo(\alpha)$-module homomorphism between irreducible $2$-dimensional $\sltwo(\alpha)$-modules, hence an isomorphism by Schur's lemma, giving an exact rank-$2$ wire $\langle 1,2,1\rangle$. If $\mathbf{m}_2 = \mathbf{m}_3$ (so $\mathbf{m}_1 = -2\mathbf{m}_2$), then $[\cdot,\cdot]: \g_{\mathbf{m}_2} \times \g_{\mathbf{m}_2} \to \g_{-\mathbf{m}_1} \cong \C$ is a nonzero $\sltwo(\alpha)$-invariant alternating bilinear form on $\C^2$, which is unique up to scalar and non-degenerate, again giving an exact rank-$2$ wire $\langle 1,2,1\rangle$. Averaging over $S_3$ yields $\bar{\phi}_* \ge 2^{(\gamma_1+\gamma_2+\gamma_3)/3} = 2^{\omega_{\phi_*}/3} \ge 2^{3/4}$.
+
+(5) Any nonzero $1\times 1\times 1$ tensor is $\langle 1 \rangle$ with $\phi_*(\langle 1 \rangle) = 1$. Finally, if $(\mathbf{m}_1,\mathbf{m}_2,\mathbf{m}_3)$ were a $(2,2,2)$ block, then $T_{\mathbf{m}_1,\mathbf{m}_2,\mathbf{m}_3}$ would be an $\sltwo(\alpha)$-invariant trilinear form on $(\C^2)^{\otimes 3}$. Since $\C^2 \otimes \C^2 \cong \mathbf{1} \oplus \mathbf{3}$ contains no $\C^2$ summand, $\operatorname{Hom}_{\sltwo}((\C^2)^{\otimes 3}, \C) = 0$, so every $(2,2,2)$ block vanishes identically.
+\end{proof}
+
+
+\section{Certified distributions}
+Let $S$ and $D$ denote the sets of nonzero singlet and doublet grades.
+The full nonzero block types (zero grade denoted by $0$) are
+$000,011,022,111,122$. The zero-grade algebra has a nonzero
+$\mathfrak{sl}_2$ bracket (type $000$), each opposite singlet pair
+has a nonzero Cartan pairing (type $011$), and all other cases follow
+from grade conservation and $\mathfrak{sl}_2$ parity. For $111,122$,
+listing root triples $\beta+\gamma+\eta=0$ finds exactly the nonzero
+blocks, since root brackets between such nonopposite roots are
+nonzero. The verifier enumerates them in integer coordinates.
+
+\paragraph{$G_2$ and $F_4$: a maximal doublet face.}
+Every nonzero block uses at most two doublet labels. Choose symmetric
+marginals with total doublet mass $2/3$ in each leg. Every compatible
+joint type then consists solely of $022$ and $122$, with total weights
+$b$ and $1-b$ fixed by the zero marginal $b/3$. More is true:
+the total exponents on each wire are fixed by the three marginals.
+Indeed a $122$ wire joins exactly the two doublet axes, while a
+$022$ block has two wires from the zero axis to its two doublet
+axes. The wire count incident to a given axis is the count of
+doublet symbols plus twice the count of zero symbols on that axis.
+Equal marginals give equal incident counts, hence all three wire
+counts equal, and the rate in Lemma~\ref{lem:controlled} is
+$(3/2)b+(3/4)(1-b)$ in bits.
+
+For $G_2$ take $b=7/10$; for $F_4$ take $b=1/4$. Give each unordered
+$122$ orbit equal mass $(1-b)/m_{122}$, and for each $022$ pair
+give mass $2/|D|-(1-b)k_t/m_{122}$, where $k_t$ is the $122$
+incidence count with repetition at either of its opposite grades.
+Split an orbit uniformly over its distinct ordered triples.
+This gives uniform doublet marginals $2/(3|D|)$ and uniform singlet
+marginals $(1-b)/(3|S|)$: the singlet incidence is constant in these
+two algebras. The verifier checks exact incidence, normalization and
+positivity. Substitution gives $>15.14$ and $>52.2$, respectively.
+For $G_2$, varying $b$ over $(1/3,1)$ keeps the same certificate;
+the displayed entropy expression maximizes at
+$b=2^{5/4}/(1+2^{5/4})$ by the two-state Gibbs identity, giving
+$3\cdot2^{7/4}(1+2^{5/4})^{1/3}$.
+
+\paragraph{$E_6,E_7,E_8$: retain competing joint types.}
+Give each ordered edge $(i,j,k)$ probability proportional to
+$f_i f_j f_k$, with $(f_0,f_S,f_D)$ respectively
+$(100,87,226)$, $(100,137,246)$ and $(10,18,29)$.
+The distribution $P$ has full support. At fixed marginals
+$\sum P'\log P$ is constant (the logarithm is a sum of one-axis
+terms plus a constant), so nonnegativity of relative entropy gives
+$H(P')\le H(P)$ exactly. Equal marginals allow the symmetric
+geometric mean of the wire values. Use weights $1$ on the scalar
+or otherwise nonzero $000,011,111$ blocks, $2^{3/2}$ on $022$,
+and $2^{3/4}$ on $122$. Lemma~\ref{lem:controlled} now gives the
+certified strict bounds:
+\[
+\begin{array}{c|r|r|rr}
+ & \dim \g & \text{lower bound exceeded} & m_{111} & m_{122}\\
+\hline
+G_2 & 14 & 15.14 & 0 & 4\\
+F_4 & 52 & 52.2 & 20 & 54\\
+E_6 & 78 & 76.7 & 40 & 90\\
+E_7 & 133 & 132.3 & 160 & 240\\
+E_8 & 248 & 250.4 & 672 & 756
+\end{array}
+\]
+No floating-point optimizer is needed for these claims. The
+reproduction script uses integer roots and incidence, rational
+probability masses, and rigorous rational log bounds. For
+$1\le x\le2$, put $t=(x-1)/(x+1)$ and use $24$ terms of
+$\log x=2\sum_{j\ge0}t^{2j+1}/(2j+1)$, with remaining tail bounded
+above by $2t^{49}/(49(1-t^2))$; dyadic scaling covers all positive
+rational arguments. The strict comparisons are certified by interval
+subtraction before exponentiation.
+
+\paragraph{Direct sums and limits.}
+Additivity of the same $\phi_*$ certifies strict separation for any
+nonzero direct sum with summands from $G_2,F_4,E_8$.
+The earlier five-family assertion is not supported by this proof;
+$E_6$ and $E_7$ remain unsettled here. None of the lower bounds is
+asserted to be the exact rank, and there is no Lean verification.
+The spectral input and the hashing framework are prior work; our
+contribution is the Lie-specific block certificate. This manuscript
+was prepared with AI assistance.
+\begin{thebibliography}{9}
+\bibitem{OpenAI379} OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors}, November 24, 2026,
+\url{https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}.
+\bibitem{Zhou} X. Zhou, \emph{Asymptotic spectral geometry and the complexity of tensors}, arXiv:2611.38525v3.
+\bibitem{CVZ} M. Christandl, P. Vrana, and J. Zuiddam, \emph{Universal points in the asymptotic spectrum of tensors}, arXiv:1709.07851.
+\bibitem{Speedups} \emph{Asymptotic Rank Speedup Theorems, Revisited}, CCC 2026, Appendix C, Theorem 52 (fixed marginals), ECCC TR26-025.
+\bibitem{BourbakiLie46} N. Bourbaki, \emph{Lie Groups and Lie Algebras, Chapters 4--6}.
+\end{thebibliography}
+\end{document}

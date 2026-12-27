@@ -1,0 +1,77 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\title{A factor-three non-dominant interval for odd Clifford stabilizers of WH SIC fiducials}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 26, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We show that if an odd-order projective unitary Clifford stabilizer of a Weyl--Heisenberg SIC fiducial in dimension $d=AQ$ has $Q=q^e$ the entire largest-prime factor, $A=3^aB$, $a\ge1$, $B\ge5$, $3\nmid B$, and $Q<A\le3Q$, then it is cyclic. The proof uses a displacement-support bound and a fourth-degree cosine majorant. It does not use a previously claimed order-nine classification or multiplication of tensor eigenspace dimensions. No existence of SICs or general odd stabilizer classification is claimed. Lean formalization pending; AI-assisted research and verification.
+\end{abstract}
+
+\section*{Preliminaries}
+In odd dimension $C$, use the standard displacement basis $D_u$, $u\in(\Z/C\Z)^2$, satisfying $\Tr(D_u^*D_v)=C\delta_{uv}$. The projective unitary Clifford group is the affine symplectic group $\mathrm{SL}(2,\Z/C\Z)\ltimes(\Z/C\Z)^2$ (Appleby, 2005). The Chinese remainder decomposition gives tensor factors for coprime dimensions; the local displacement labels may be rescaled by units. For a WH SIC in dimension $d=C D$, its local reduced state $\rho_C$ has
+\[
+ |\Tr(D_u\rho_C)|^2=(d+1)^{-1}\quad(u\ne0),\qquad
+ \Tr(\rho_C^2)=\frac{C+D}{d+1}.
+\]
+Thus $\mathrm{rank}(\rho_C)\ge(d+1)/(C+D)$. Any stabilizer acting on $C$ alone has $\rho_C$ supported in one of its eigenspaces.
+
+For an affine Clifford element with lift $U=D_vU_F$, displacement conjugation shows its trace coefficient $\Tr(D_u U)$ vanishes outside the coset $-v+\im(F-I)$. Indeed, conjugating by displacements fixed by $F$ forces $u+v$ orthogonal to $\ker(F-I)$; the latter annihilator equals $\im(F-I)$ by symplecticity and cardinalities. Arbitrary displacement conjugations move transitively through this coset and preserve coefficient moduli. Orthogonality gives
+\[
+ |\Tr(D_u U)|=\sqrt{K}\quad(u+v\in\im(F-I)),\qquad K=|\ker(F-I)|.
+\]
+Consequently the sum of magnitudes is $C^2/\sqrt K$.
+
+For a prime-order element of order $r$ normalized to $U^r=I$, let $P$ be a supporting eigenspace projector of rank $M<C$. If its nonzero displacement coefficients have support of size at most $s$, Parseval and Cauchy--Schwarz give
+\[
+ C-M\le (d+1)^{-1/2}\sum_{u\ne0}|\Tr(D_uP)|,
+ \qquad (C-M)(d+1)\le sM.                 \tag{1}
+\]
+Indeed their squared norm is $CM-M^2$. In tensor products, character multiplicity distributions convolve: their normalized maximum is bounded by any one factor's normalized maximum, not their product.
+
+\begin{theorem}
+Let $d=AQ$ be odd with $Q=q^e$ the full power of its largest prime $q$, and $A=3^aB$ with $a\ge1$, $B\ge5$, $3\nmid B$. Assume $Q<A\le3Q$. For any odd-order subgroup $H$ of the projective unitary Clifford stabilizer of a WH SIC fiducial, the kernel of its projection to the $Q$ factor is trivial. Moreover $H$ is cyclic of order dividing one of $(q-1)/2,(q+1)/2$.
+\end{theorem}
+\begin{proof}
+Write $N=3^a$. Let $g$ have prime order $r\ge5$ in the projection kernel. Its $N$ action is trivial since the affine symplectic group on $N$ has only the prime factors 2 and 3. Let $C$ be the product of active prime powers in $B$, so $5\le C\le A/3$. If $r\mid C$, then $F-I$ in the corresponding $r$-power factor has kernel size at least $r$, because the matrix modulo $r$ is unipotent. If its affine translation is outside the image of $F-I$, every nonidentity power has zero local trace: for $1\le j<r$, $F^j-I=(F-I)(I+F+\cdots+F^{j-1})$, and the last matrix is invertible modulo $r$; the same factor multiplies the translation. Thus its eigenspaces are balanced and $M/C\le1/r\le1/5$. Taking $s\le C^2$ in (1) implies $A>36Q$. Otherwise the local action is displacement-conjugate to a centered one, and all powers have trace magnitude at most the local dimension divided by $\sqrt r$. Each local eigenspace fraction is at most $1/r+(r-1)/(r\sqrt r)<2/3$ for $r\ge5$. Also all nonidentity powers have support in a common image of relative density at most $1/r$ (and centering does not alter projector support size). Therefore $s\le C^2/5$, $M/C<2/3$, and (1) implies $A>45Q/2$.
+If $r\nmid C$, every active local symplectic action of order $r$ has $F-I$ invertible: reduction modulo the local prime is injective on this cyclic group, and a nonidentity unipotent in dimension two cannot have order prime to the characteristic. All nonidentity powers then have traces of modulus one. The active product $C$ is at least 7, since $5(5^2-1)$ has no prime factor $r\ge7$. Hence $M\le(C+r-1)/r\le(C+4)/5$, and $M/(C-M)\le11/24$. Equation (1) implies $A>216Q/11$. This excludes every $r\ge5$, so the kernel is a 3-group.
+
+Suppose the kernel contains an order-three element. If it is trivial on $N$, the active $C\mid B$ has $C\le Q$, complement $d/C\ge3Q$, hence rank greater than $3C/4$. As above, all nonidentity traces have modulus one, giving rank at most $(C+2)/3$, impossible. If trivial on $B$, the active dimension $N\le3Q/5$ has complement at least $5Q$, giving rank greater than $25N/28$. Its local trace magnitude at most $N/\sqrt3$ gives eigenspace fraction at most $(1+2/\sqrt3)/3<3/4$, impossible.
+
+Otherwise absorb inactive prime powers of $B$ into the complement and rename the active dimension $A=NB$, the complement $Q$; still $A\le3Q$, $B\ge5$. Normalize local lifts $U_N^3=U_B^3=I$. The $B$ action is centered by a displacement, with $F^2+F+I=0$ and $F-I$ invertible on each active factor. Its traces are of modulus one; choosing the cube-root normalization makes its trace real with sign $\epsilon=\pm1$. For all $u$,
+\[
+ \Tr(D_uU_B)=\epsilon e^{2\pi i L(u)/B},\quad
+ \Tr(D_uU_B^2)=\epsilon e^{-2\pi i L(u)/B},
+\]
+where, up to the sign convention for the alternating form, $L(u)=\tfrac12\langle(F-I)^{-1}u,F(F-I)^{-1}u\rangle$. This follows by conjugating $U_B$ by $D_w$ with $(F-I)w=u$. The quadratic Gauss sums for $m=2,4$ equal $\epsilon' B$ with $\epsilon'\in\{\pm1\}$. Indeed on each prime-power factor choose the cyclic basis $(x,Fx)$, where $x$ and $Fx$ are independent modulo the prime; the alternating quadratic form is a unit multiple of $s^2-st+t^2=(s-t/2)^2+3(t/2)^2$. The usual one-variable Gauss sum factors have modulus the square root of the prime power, by the prime Gauss sum and the recursion $g(c;p^j)=p g(c;p^{j-2})$. Only the magnitude $B$ is needed.
+
+On the $N$ factor let $K=|\ker(F_N-I)|\ge3$. The supports of $U_N,U_N^2$ are opposite cosets, either disjoint or equal. In the disjoint case $\Tr U_N=\Tr U_N^2=0$, so $M=A/3$. For the projector $P=(I+\zeta^{-k}U_N\otimes U_B+\zeta^k U_N^2\otimes U_B^2)/3$, $\zeta=e^{2\pi i/3}$, its displacement $\ell_1$ sum off zero is bounded by $2A^2/(3\sqrt3)$. Equation (1)'s first inequality implies $A^2\ge3(AQ+1)$, contrary to $A\le3Q$.
+
+In the equal-coset case the sum off zero at each supported $N$ label is bounded by $(2\sqrt K/3)$ times the sum over $B$ labels of $|\cos(2\pi L(u)/B+\phi)|$, for some phase $\phi$ depending on the $N$ label. The polynomial majorant
+\[
+ T(\theta)=\tfrac23+\tfrac7{18}\cos(2\theta)-\tfrac1{18}\cos(4\theta),\qquad
+ T(\theta)-t=\tfrac19(1-t)(2t-1)^2(t+2),\quad t=|\cos\theta|
+\]
+and the Gauss sums bound this latter sum uniformly by $\tfrac23B(B+2/3)$. There are $N^2/K$ supported labels, giving total $\ell_1$ bound $4NA(B+2/3)/(9\sqrt3)$. Direct character orthogonality, using the modulus-one $B$ traces, gives $M\le(A+2N/\sqrt3)/3<(A+5N/4)/3$. Hence
+\[
+ \sqrt{AQ+1}<\frac4{3\sqrt3}\frac{B+2/3}{2B-5/4}A.
+\]
+For $B\ge5$, $16(B+2/3)^2<9(2B-5/4)^2$ (equivalently $4(B+2/3)<3(2B-5/4)$). This again implies $A^2>3(AQ+1)$, impossible. The 3-kernel has no element of order three, so is trivial.
+
+Return to the original $Q=q^e$. Necessarily $q\ge7$. An order-$q$ element of $H$ would act trivially on $A$: for each smaller odd prime $p$ the local affine group has order $p^{5f-2}(p^2-1)$, not divisible by $q$. Its action on $Q$ would have eigenspace fraction at most $1/q+(q-1)/(q\sqrt q)<1/2$; but the local reduced state's rank is greater than $Q/2$ since $A>Q$. This contradiction excludes $q$. Now $H$ embeds into the $Q$ affine group, and hence into $\mathrm{SL}(2,\mathbb F_q)$ because the kernel of reduction is a $q$-group. By the classical classification of subgroups of $\mathrm{PSL}(2,\mathbb F_q)$, an odd-order subgroup of order prime to $q$ is cyclic in a split or nonsplit torus, of order dividing $(q-1)/2$ or $(q+1)/2$. The odd-order $H$ injects into the projective quotient, proving the claim.
+\end{proof}
+\section*{Further scoped consequence}
+For $A=NB$ as above, a centered order-three action nontrivial on $N$ and active on all of $B$ is excluded whenever the final strict rational inequality holds, even outside the interval; this does not exclude disjoint cosets or higher-order kernel elements there. The accompanying script checks only numerical and polynomial components, not SIC existence or all proof steps.
+
+\begin{thebibliography}{9}
+\bibitem{appleby} D. M. Appleby, Symmetric informationally complete--positive operator valued measures and the extended Clifford group, J. Math. Phys. 46 (2005), 052107.
+\bibitem{dickson} L. E. Dickson, Linear Groups with an Exposition of the Galois Field Theory, 1901.
+\end{thebibliography}
+\end{document}

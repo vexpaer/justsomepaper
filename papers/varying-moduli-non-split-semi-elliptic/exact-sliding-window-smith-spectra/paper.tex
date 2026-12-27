@@ -1,0 +1,171 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang},pdftitle={Exact Smith spectra of sliding-window signed products}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Exact Finite Smith Spectra of Sliding-Window Signed Products}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 26, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+The earlier sliding-window construction attains sharp asymptotic
+primary rank--scale profiles in fixed-depth Tate grids, but its Smith
+factors were only estimated by a high-divisibility summand. We prove
+an exact integral block diagonalization after the unit corner:
+the residual is equivalent to the direct sum of its diagonal
+blocks. The proof controls every inverse path by the number of
+windows it can meet; the parity of the extremal paths is essential.
+For scalar-square tensor axes the complete finite Smith spectrum is
+therefore an explicit convolution, with exact reflection symmetry,
+maximum exponent and its multiplicity. Concentration follows for
+all growing window counts rather than the earlier restricted
+regime. This also identifies an exact finite homocyclicity obstruction
+within the sliding-window architecture, not an obstruction to all
+signed matrices or a numerical Schanuel theorem.
+\end{abstract}
+\section{Setup and exact diagonalization}
+Fix $m,r\ge1$, $b=m+r$, and a prime power $s=p^a>1$.
+Let $X_0,\ldots,X_{m-1}$ be commuting integral square matrices of
+common order $N$ satisfying $X_i^2=sI_N$. Put $L=\prod_i X_i$.
+With $E_{i,j}$ denoting a block-index matrix unit, define
+\[
+ N_j=\sum_{i=j}^{j+r-1}E_{i,i+1},\qquad
+ M=\prod_{j=0}^{m-1}(I_b\otimes X_j+N_j\otimes I_N)
+\]
+in increasing order. We use the sliding-window corner lemma of
+\cite{window}: integer-polynomial elimination of the top $r$
+rows and last $r$ columns gives $I_{rN}\oplus K$; $K$ is lower
+triangular in $m$ blocks, and its inverse satisfies
+$(K^{-1})_{ij}=(M^{-1})_{i,r+j}$ for $0\le i,j<m$.
+The diagonal of $K$ is $(-1)^r L X_i^r$. The lemma is valid after
+substitution of commuting integral operators; it does not assume
+polynomial Smith multiplicativity.
+\begin{theorem}[Exact integral diagonalization]
+\label{thm:main}
+In the above setup the residual matrix $K$ is integrally
+equivalent to
+\[
+ D=\operatorname{diag}_{0\le i<m}((-1)^r L X_i^r).
+\]
+In particular, no asymptotic exceptional summand is needed.
+\end{theorem}
+\begin{proof}
+Each inverse factor is
+$\sum_{k=0}^r(-1)^k N_j^k\otimes X_j^{-1-k}$.
+Consider a nonzero term in $(K^{-1})_{ij}$, with $i\ge j$.
+Put $\delta=i-j$; the path advances $r-\delta$. If this is
+negative, the block is zero. For a path with at least one
+advance, all indices of nonzero advancing windows belong to
+$[i-\delta,i]$: the first advancing window starts at or before
+the initial index $i$, and the last must have right endpoint
+at least the final index $i+r-\delta$. Windows occur in
+decreasing order in the inverse product. Thus if $k_h$ is the
+number of advances in window $h$, then
+\[
+ \sum_h k_h=r-\delta,\qquad
+ \#\{h:k_h>0\}\le\delta+1.
+\]
+For a no-advance path the second inequality also holds.
+After removing the common $L^{-1}$, this term is a sign times
+$\prod_h X_h^{-k_h}$. Write it as
+$s^{-q}\prod_{h:k_h\text{ odd}}X_h$, where
+$q=\sum_h\lceil k_h/2\rceil$. The two bounds give
+$q\le\lfloor(r+1)/2\rfloor$.
+For even $r=2t$, multiplication on the left by $X_i^r=s^tI$
+makes the term integral.
+For odd $r=2t+1$, multiplication by $s^tX_i$ does so when
+$q\le t$. In the remaining case $q=t+1$, equality forces
+$\delta+1$ odd positive windows, i.e. precisely all the windows
+in $[i-\delta,i]$. In particular $k_i$ is odd. The numerator
+therefore contains $X_i$ and multiplication gives
+$X_i^2/s=I$. Hence every block of $D K^{-1}$ is integral.
+When $i=j$ there is exactly one path, with all $r$ advances
+in window $i$, so the diagonal of $D K^{-1}$ is $I_N$.
+It is lower triangular, hence invertible over the integers by
+the finite nilpotent geometric series. Thus $K=(D K^{-1})^{-1}D$
+is integrally equivalent to $D$, as asserted.
+\end{proof}
+
+\section{Closed finite spectrum}
+Take a signed scalar-square matrix $B$ of order $k$ with $B^2=sI$,
+and $C=\begin{pmatrix}0&B\\ B&0\end{pmatrix}$ of order $d_0=2k$.
+On separate tensor axes let $X_i$ act as $C$ on axis $i$
+and as identity on the others; $N=d_0^m$.
+This is the signed specialization of \cite{window}:
+distinct choices of axes with $C$ have disjoint entry supports
+because $C$ has zero diagonal. Let $F(z)=\sum_{j=0}^{a}c_jz^j$
+be the Smith-valuation counting polynomial of $C$, so
+$F(1)=d_0$. Its only prime is $p$, from $C^2=sI$.
+Also $c_j=c_{a-j}$, since $C=sC^{-1}$ and inversion reverses
+the Smith list. Theorem~\ref{thm:main} and tensoring integral
+Smith equivalences give:
+\begin{corollary}[Exact spectrum]
+The Smith-valuation counting polynomial of $M$ is
+\[
+ r d_0^m+
+ \begin{cases}
+ m z^{ra/2} F(z)^m,&r\text{ even},\\
+ m d_0 z^{(r+1)a/2}F(z)^{m-1},&r\text{ odd}.
+ \end{cases}
+\]
+The constant term counts units. All other factors are positive
+$p$-powers, and the nonunit spectrum is symmetric about $ba/2$.
+\end{corollary}
+Indeed $L X_i^r=s^{r/2}L$ in the even case, and in the odd case
+it is $s^{(r+1)/2}$ times the product of the other axes.
+If $c_a>0$, the maximal exponent is
+$E=a(m+\lfloor r/2\rfloor)$ and its multiplicity is respectively
+$m c_a^m$ and $m d_0 c_a^{m-1}$.
+For the projective-incidence input $c_a>0$ by the classical
+Smith formula \cite{csx}; hence every $m\ge2$ has a strict gap
+$E-ba/2>0$, and cannot be exactly homocyclic.
+This applies even to the high-rank limit $m/b>1/2$; it does
+not exclude other constructions. The case $m=1,r$ odd gives
+the known exact homocyclic even chain.
+
+For $B$ the symmetric projective hyperplane augmentation
+of $\mathrm{PG}(d-1,p)$, $a=d-2$, $k=(p^d-p)/(p-1)$.
+Writing $\mu_e=[z^{(p-1)(d-1-e)}](1+z+\cdots+z^{p-1})^d$,
+we have $c_e=2\mu_e$ for $0\le e\le a$ by \cite{csx}.
+The exact convolution uses only these short polynomials,
+even for enormous signed presentations.
+For example $p=2,d=8,m=3,r=1$ has 524,386,048 residual
+slots before grid packing: 131,096,512 units, 390,144 maximal
+factors $2^{18}$, and 78,443,328 central factors $2^{12}$.
+The intermediate counts follow from the stated polynomial.
+For fixed $p$, the classical digit-sum variance is $O_p(d)$
+after conditioning on nonextreme multiples of $p-1$
+(the conditioning probability is bounded below).
+The positive list is a constant shift plus $m$ or $m-1$
+independent copies of this law. The normalized variance divided
+by $(ba/2)^2$ is $O_p(1/(md))$ for $d\ge3$.
+Thus concentration holds whenever $md\to\infty$, without the
+earlier $m=o(\sqrt d)$ restriction; reaching the sharp entropy
+coefficient additionally uses $d\to\infty$ as in \cite{window}.
+The same reflection and exponent multiplicities hold on
+the normalized residual grid presentation after grounded-cycle
+replay, apart from extra units and number of copies.
+\section{Independent exact replay}
+For completeness an independent finite-spectrum calculation
+uses a different integral reduction. If $B=U D_B V^{-1}$ is an
+integer Smith equivalence with $D_B=\operatorname{diag}(p^{e_j})$,
+conjugation of $C$ by $\operatorname{diag}(U,V)$ gives, after
+interleaving basis pairs, the direct sum of
+$\begin{pmatrix}0&p^{e_j}\\p^{a-e_j}&0\end{pmatrix}$, since
+$B^2=sI$. Independent axes therefore decompose the product
+into blocks of size $b2^m$, computable by exact least-valuation
+elimination modulo $p^{E+1}$. The executable verifier compares
+these reductions to the closed convolution, separately enumerates
+inverse paths, and tests complete integer Smith forms and
+rational matrix inverses of small actual signed products.
+It also checks classical incidence inputs directly. The
+prior grounded-cycle replay remains unchanged; no new Lean
+formalization or numerical transcendence claim is made.
+AI assistance was used for proof development, verification
+and manuscript preparation.
+\begin{thebibliography}{9}
+\bibitem{window} X. Wang, \emph{Arbitrary primary ranks and prescribed Smith laws on fixed-depth Tate grids}, December 2026, \href{https://github.com/vexpaer/justsomepaper/tree/6afdf336aa8a722cc4d012c3a638f8caca04aeb3/papers/varying-moduli-non-split-semi-elliptic/arbitrary-primary-smith-laws}{repository paper}.
+\bibitem{csx} D. B. Chandler, P. Sin, Q. Xiang, \emph{The invariant factors of the incidence matrices of points and subspaces in PG$(n,q)$ and AG$(n,q)$}, Trans. Amer. Math. Soc. 358 (2006), 4935--4957, \href{https://arxiv.org/abs/math/0312506}{arXiv:math/0312506}.
+\end{thebibliography}
+\end{document}

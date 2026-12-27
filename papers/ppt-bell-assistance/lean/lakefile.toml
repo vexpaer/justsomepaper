@@ -1,0 +1,6 @@
+name = "ppt_bell"
+version = "0.1.0"
+defaultTargets = ["PPTBell"]
+
+[[lean_lib]]
+name = "PPTBell"

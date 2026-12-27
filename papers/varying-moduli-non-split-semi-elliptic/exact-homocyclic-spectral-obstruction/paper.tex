@@ -1,0 +1,61 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang}}
+\title{Spectral constraints on exact high-scale homocyclic Smith presentations}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 26, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Earlier signed-matrix Tate-grid constructions realize exact homocyclic primary profiles through scale one half with arbitrarily high rank. We prove a stronger obstruction for arbitrary unimodular-corner presentations: an exact high-rank scalar or well-conditioned Schur presentation cannot exceed scale one half, regardless of block geometry. At the sharp entropy boundary, a subpolynomially conditioned unit corner forces a precise two-band logarithmic singular-value law for the unimodular residual multiplier. This is a structural restriction on prospective constructions, not a general nonexistence theorem for high scales.
+\end{abstract}
+\section{Finite spectral restrictions}
+Let \(M=\begin{pmatrix}P&U\\V&W\end{pmatrix}\) be an integer signed square matrix of order \(n=h+r\), with \(P\) an \(h\)-square determinant-\(\pm1\) matrix, \(1\le h<r\). All entries of \(M\) belong to \(\{0,\pm1\}\). Its integral Schur complement is \(S=W-VP^{-1}U\). If it has exactly \(h\) unit Smith factors and \(r\) nonunit factors equal to the positive integer \(s\), then necessarily \(S=sB\), \(B\in\mathrm{GL}_r(\mathbb Z)\), by integral block elimination and Smith normal form. Conversely such an \(S\) suffices. Write \(\sigma_1\ge\cdots\ge\sigma_r\) for singular values, \(F=\|W\|_F\) and \(L=\|P^{-1}\|_{\mathrm{op}}\).
+\begin{theorem}\label{thm:first}
+One has
+\[
+ s^2\sum_{j>h}\sigma_j(B)^2\le F^2,\qquad
+ s\sum_{j\le h}\sigma_j(B)\le rhL+\sqrt r\,F.
+\]
+In particular if \(B\) is orthogonal then \(s^2(r-h)\le F^2\le r^2\). More generally for every \(a>0\),
+\[
+ \#\{j:\sigma_j(B)>a\}\le h+\frac{F^2}{s^2a^2}.
+\]
+An additional finite entropy estimate is
+\[
+ s^r\le
+ \left(\frac{rhL+\sqrt r F}{h}\right)^h
+ \left(\frac{F}{\sqrt{r-h}}\right)^{r-h}.
+\]
+\end{theorem}
+\begin{proof}
+The difference \(S-W=-VP^{-1}U\) has rank at most \(h\). The Eckart--Young--Mirsky low-rank approximation theorem gives \(\sum_{j>h}\sigma_j(S)^2\le\|W\|_F^2\). Since \(S=sB\), this is the first inequality; counting singular values above \(a\) gives the third. Triangle inequality for the nuclear norm, together with \(\|AB\|_*\le\|A\|_F\|B\|_F\) and \(\|W\|_*\le\sqrt r\,\|W\|_F\), gives
+\(\|S\|_*\le\|V\|_F L\|U\|_F+\sqrt r F\le rhL+\sqrt r F\).
+This bounds the sum of its largest \(h\) singular values, as required. Lastly \(s^r=|\det S|=\prod_j\sigma_j(S)\); arithmetic--geometric mean on the top \(h\) and quadratic mean on the lower \(r-h\) give the product bound.
+\end{proof}
+The first estimate does not depend on the entries or conditioning of \(P\), nor does it assume a star, scalar-square input or disjoint tensor axes. For \(r/n\to\rho>1/2\), with \(s=n^{\lambda+o(1)}\) and \(\lambda>1/2\), it forces all but \(o(n)\) of the bottom \(r-h\) singular values of \(B\) to lie below \(n^{-(\lambda-1/2)+\epsilon}\), every fixed \(\epsilon>0\). In particular a family with condition number \(n^{o(1)}\) cannot attain such a scale: \(|\det B|=1\) forces its smallest singular value at least the reciprocal condition number. This extends the old scalar-star obstruction to arbitrary unit-bank elimination and any well-conditioned unimodular residual.
+
+\section{Necessary spectral law at saturated entropy}
+\begin{theorem}
+Suppose \(r/n\to\rho\in(1/2,1)\), \(L=n^{o(1)}\), and
+\(\log s=(1/(2\rho)+o(1))\log n\).
+For each fixed \(\epsilon>0\), all but \(o(n)\) of the largest \(h\) singular values of \(B\) have logarithmic exponent within \(\epsilon\) of \(1-1/(2\rho)\), and all but \(o(n)\) of the remaining \(r-h\) values have exponent within \(\epsilon\) of \(1/2-1/(2\rho)\). In particular
+\(\mathrm{cond}(B)\ge n^{1/2-o(1)}\).
+\end{theorem}
+\begin{proof}
+For \(S\), the top nuclear budget of Theorem~\ref{thm:first} is \(n^{2+o(1)}\), and bottom squared budget is \(O(n^2)\). Consequently only \(o(n)\) top values can exceed \(n^{1+\epsilon}\), and only \(o(n)\) bottom values exceed \(n^{1/2+\epsilon}\). By arithmetic--geometric mean the two sums of logs are at most
+\(h\log n+o(n\log n)\) and \(\tfrac12(r-h)\log n+O(n)\).
+Their sum is precisely \(r\log s=(1/2+o(1))n\log n\); the two maxima sum to \(\tfrac12(h+r)\log n\) up to lower order. Thus neither group may lose a positive multiple of \(n\log n\). More explicitly, if \(k\) top singular values were \(\le n^{1-\epsilon}\) with \(k\ge\delta n\) along a subsequence, the remaining \(h-k\) would have product at most \((n^{2+o(1)}/(h-k))^{h-k}\). The bound
+\((h-k)\log(n/(h-k))=O(n)\), also valid when \(h-k=o(n)\) with the zero-term convention, implies a deficit at least \(k\epsilon\log n-o(n\log n)\), contradiction. The bottom group is identical using the squared budget, with \(1/2-\epsilon\) instead of \(1-\epsilon\). Hence all but \(o(n)\) of each band concentrate at the asserted exponents for \(S\). Subtract \(\log_n s=1/(2\rho)+o(1)\) for \(B\). Both bands have positive limiting fractions, so their exponent difference gives the condition-number bound.
+\end{proof}
+This is a necessary spectral mechanism for saturation, not a sufficient construction and not a restriction on matrices without such a corner. In particular one would need either strongly ill-conditioned residual Smith multipliers or a different realization architecture to achieve exact high-scale high-rank factors. The result does not restrict the already-proved \emph{asymptotic concentration} of nonidentical primary valuations. We do not infer the original numerical transcendence conjecture or Lean verification.
+
+\section{Exact finite controls and prior work}
+An independent integer verifier exhausts all \(3^8=6561\) signed \(3\)-by-\(3\) matrices with a prescribed unit top-left entry and checks \(36000\) further rectangular split presentations (\(1\le h\le3\), \(h<r\le6\)). There are \(6227\) cases with homocyclic Schur complement including \(s=1\), \(148\) with \(s>1\), and \(616\) orthogonal residual multipliers. Exact determinant/gcd and integer upper-bound checks all pass. These tests are controls only; the analytic inequalities prove the arbitrary-size result. The low-rank and singular-value inequalities are classical, and the novelty of this note is their application to the exact Tate-grid Smith construction bottleneck and saturation regime rather than new matrix-analysis inequality. AI assistance was used in proof and verification.
+\begin{thebibliography}{9}
+\bibitem{high} X. Wang, Exact high-rank homocyclic profiles by orthogonal lines, Dec. 26 2026, \url{https://github.com/vexpaer/justsomepaper/tree/9abc15a506efdbcc1c31dca335caff106bc8b988/papers/varying-moduli-non-split-semi-elliptic/exact-high-rank-homocyclic-lines}.
+\bibitem{ey} C. Eckart and G. Young, The approximation of one matrix by another of lower rank, Psychometrika 1 (1936), 211--218.
+\bibitem{mirsky} L. Mirsky, Symmetric gauge functions and unitarily invariant norms, Quart. J. Math. 11 (1960), 50--59.
+\end{thebibliography}
+\end{document}

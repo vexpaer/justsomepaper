@@ -1,0 +1,248 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\title{Mixed-Class Cubic Cancellation and Twenty Consecutive Powers\\
+\large A supplement to the Jordan observable-algebras manuscript}
+\author{Ximing Wang}
+\date{December 24, 2026}
+\hypersetup{pdfauthor={Ximing Wang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend the cross-class cubic estimate to mixed ordinary and Baer
+supports. This supplies the third-layer cubic reference estimate for
+the next worst-matching restricted projective-plane comparison.
+A joint fifth/nineteenth negative block and nested fifteenth-reference
+cancellation extend the leading comparison to twenty consecutive
+powers, with the preceding sharp coefficient unchanged.
+The result concerns only the restricted incidence Gram ansatz.
+\end{abstract}
+\paragraph{Scope and notation.}
+All notation and comparison quantifiers are those of the pinned companion
+manuscript~\cite{prior} and the nineteen-power supplement~\cite{nineteen}.
+For \(q=s^2\) a square prime power, \(n=q^2+q+1\), \(f\) an incidence
+matching, let \(N_{ij}=1\) when point \(i\) lies on \(f(j)\),
+\(U=(N-(q+1)J/n)/s\), \(P=I-J/n=U^\mathsf TU\), and \(U^0=P\).
+Use separate real Hilbert-valued taps \(x_j,y_j\) of unit coefficient
+norm with positive column normalizations. The target is
+\(M_*+O(s^{-1})\), \(M_*=\sqrt3/2\), and
+\(c_j=\sum_{k-l=j}\langle x_k,y_l\rangle\).
+The all-pass multipliers and three-tap polynomials \(X,Y\) are as in
+Corollary 5.78 of~\cite{prior}. Constants may depend on this fixed horizon.
+
+\section{Cubic reference counts for all support types}
+Write \(I(R,S)\) for incidences between a point set and a line set,
+each of size \(q+1\). Let \(D=q+s+1\). Reference point support \(R_0\)
+is either all points on an ordinary line \(L\), or the point set \(B_P\)
+of a Baer class \(B\). Reference line support \(S_0\) is likewise either
+the pencil with center \(c\), or the line set \(C_L\) of a Baer class.
+Put \(E=R\setminus R_0,\ F=S\setminus S_0,\ e=|E|,\ f_1=|F|\).
+
+\begin{lemma}[Mixed and ordinary cubic cancellation]
+In the ordinary--ordinary case assume \(c\notin L,\ c\notin R,\ L\notin S\).
+Then
+\[
+ q+1-e-f_1\le I(R,S)\le q+1+2e+f_1+f_1\sqrt e.
+\]
+In the ordinary--Baer case assume \(L\notin C_L,\ L\notin S\), and put
+\(a=|E\cap C_P|\). Then
+\[
+ D-2s-e-f_1\le I(R,S)\le D+2e+f_1+sa+f_1\sqrt e .
+\]
+In the Baer--ordinary case assume \(c\notin B_P,\ c\notin R\), and put
+\(b=|F\cap B_L|\). The same bound holds with \(b\) in place of \(a\).
+For disjoint Baer--Baer classes the preceding supplement gives the
+same inequality with \(a+b\). Consequently, in every case, \(e,f_1=O(s)\)
+and bounded relevant contamination counts imply
+\[
+ I(R,S)=q+O(s^{3/2}),\qquad
+ (U^3)_{ij}=O(s^{-3/2})
+\]
+when \(R,S\) are the corresponding row-preimage and column-image sets.
+\end{lemma}
+\begin{proof}
+In the ordinary--ordinary case incidence between the line and the
+exterior pencil is a bijection of size \(q+1\); remove at most
+\(e+f_1\) incidences. Since \(R\) excludes the pencil center and \(S\)
+excludes the line, each exceptional point or line meets the opposite
+original support at most once. In the ordinary--Baer case, every Baer
+line meets the exterior line once and hence the original incidence
+total is \(D\). The removed \(e\) points lose at most \(e+s\) edges:
+the exterior line contains just one Baer point, which is the sole
+point with \(s+1\), rather than one, incident Baer lines. The removed
+\(s+f_1\) lines lose at most \(s+f_1\) edges. Added points contribute at
+most \(e+sa\), added lines at most \(f_1\) because none is \(L\).
+The dual argument interchanges points and lines in the Baer--ordinary
+case, with upper contributions \(e\) and \(f_1+sb\).
+In each case the exceptional incidence count \(m=I(E,F)\) obeys
+\(m^2\le e(m+f_1(f_1-1))\), by Cauchy--Schwarz and the unique
+intersection of two lines. This yields \(m\le e+f_1\sqrt e\);
+the case \(e=0\) is immediate. The Baer--Baer assertion is Lemma 3
+of~\cite{nineteen}. Center using
+\((q+1)^3/n=q+2-1/n\) and divide by \(s^3\). These are incidence
+estimates, not empirical power estimates.
+\end{proof}
+\section{The fifteenth reference term}
+\begin{proposition}[Joint fifth/nineteenth negative block]
+The two new orientations of an eighth ordinary projection endpoint,
+negative at the observation, coexist with the fourteen signed blocks
+of~\cite{nineteen}, the low-cubic block and thirty-four oriented probes.
+They have the original fifth and the nineteenth negative penalties,
+and no other leading signed penalty.
+\end{proposition}
+\begin{proof}
+Extend the ordinary members of the column and row square chains
+through their eighth flags, including dummy branches. The two new
+negative blocks place the final column point on the designated
+negative observation line and the dual final row line in the
+designated negative observation pencil; the other branch is
+off both supports. All earlier observation flags of the new blocks
+obey the preceding fifth-only prescription.
+
+For the fifteen-step reference, the cross pairs of third layer flags
+\(k_3,p_3\) must additionally have negligible centered cubic entry.
+Their fourth packages are ordinary line-to-pencil projections,
+apart from the real fourth cubic, which uses distinct Baer classes
+for the two opposite row/column packages. In all cases, ordinary
+fourth column flags \(p_4\) and ordinary fourth row lines \(f(k_4)\)
+are chosen nonincident; each matched line \(f(p_4)\) avoids the
+pencil at the relevant \(k_3\), and \(k_4\) is off the domain
+line \(f(p_3)\). Choose ordinary lines and centers exterior to the
+other Baer classes as in the preceding construction.
+
+For the mixed pairs the last two reservations exclude the
+exceptional high-incidence point or line in Lemma 1.
+For two real fourth packages in distinct Baer classes \(B,C\),
+also forbid assignments from the domain line \(f(p_3)\) to \(B_L\),
+and assignments of \(C_P\) into the pencil at \(k_3\). Thus the
+cross contamination counts in Lemma 3 of~\cite{nineteen} are
+bounded, including named exceptions. These are finite families
+of extra sparse forbidden rectangles. An ordinary column package
+with a distinct domain line meets a prescribed test line in one
+point; a coinciding domain line has an exterior image pencil
+meeting a forbidden Baer line class in just one line. A real
+column package with a coinciding domain line uses its own disjoint
+Baer class, otherwise the domain lines meet once. A real row
+package has its domain in a Baer point class and the test line
+is exterior; again only one point is affected. The dual argument
+gives the row-side bounds. For the residual completion, a test
+line-to-Baer rectangle excludes at most \(O(s)\) incident edges
+at an individual point or line (indeed at most \(s+1\)); the
+Baer-point-to-pencil rectangle is dual. Consequently the previously
+proved fixed-horizon completion, with a fixed number of additional
+tests, still applies. Bounded flag exceptions and \(O(s)\) losses in
+real packages satisfy Lemma 1, so
+\((U^3)_{k_3p_3}=O(s^{-3/2})\) on all four cross pairs.
+
+Reserve \(e_3(p_5)=0,\ d_3(k_5)=0\) at the ordinary fifth endpoints,
+\(e_2(p_6)=0,\ d_2(k_6)=0\) at the ordinary sixth endpoints,
+and \(e(p_7)=0,\ d(k_7)=0\) at the ordinary seventh endpoints.
+For example the \(e_3\) exclusions mean that \(p_5\) avoids
+the third reference line and its own matched line avoids the
+pencil at \(k_2\); the row dual excludes the corresponding
+pencil and domain line. These are finite line/pencil exclusions
+compatible with the named negative observation, just as in the
+earlier blocks. The observation line has \(q+1\) points while each
+other distinct excluded line meets it once and an exterior
+Baer class meets it once, so its reserved terminal point still
+exists for all sufficiently large orders.
+
+The three nested concentrated-square expansions are
+\begin{align*}
+(U^{15})_{RS}&=(U^{11})_{k_1p_1}
++s^{-1}[(e^\mathsf T U^{12})_{p_1}+(U^{12}d)_{k_1}]
++q^{-1}e^\mathsf T U^{13}d,\\
+(U^{11})_{k_1p_1}&=(U^{7})_{k_2p_2}
++s^{-1}[(e_2^\mathsf T U^{8})_{p_2}+(U^{8}d_2)_{k_2}]
++q^{-1}e_2^\mathsf T U^{9}d_2,\\
+(U^{7})_{k_2p_2}&=(U^{3})_{k_3p_3}
++s^{-1}[(e_3^\mathsf T U^{4})_{p_3}+(U^{4}d_3)_{k_3}]
++q^{-1}e_3^\mathsf T U^{5}d_3 .
+\end{align*}
+The first inner column numerator uses \(Ue_{x_4}\) on the real
+fourth splice, \(U^\mathsf T e_{x_5}\) on the real fifth splice,
+and \(Pe_{p_5}\) otherwise. The central numerator uses
+\(Ue_{p_5},Ue_{x_5},U^\mathsf T e_{x_6}\) on the respective
+fourth, fifth and sixth real splices, and \(Pe_{p_6}\)
+otherwise. The outer numerator uses \(Ue_{p_6}\) on real fourth
+or fifth, \(Ue_{x_6}\) on real sixth, \(U^\mathsf T e_{x_7}\)
+on real seventh, and \(Pe_{p_7}\) otherwise. Each approximation
+has error \(O(s^{-1/2})\) on a real splice chain or \(O(s^{-1})\)
+on a wholly ordinary square chain. This follows by successive
+application of the ordinary-square and real-cubic norm
+approximations; where only two steps of a real cubic are used,
+apply the centered isometry \(U^\mathsf T\) to the three-step
+approximation. The row-dual expansions are identical.
+All these numerators are \(O(s^{-1/2})\) by the displayed zero
+reservations, zero-sum defects and uniform entry bound. The double
+defect terms are \(O(q^{-1})\) by contraction. Lemma 1 gives
+the innermost cubic, hence the reference is \(O(s^{-3/2})\).
+
+In the observation expansion at \(m=15\), the older real-splice
+types have \(U^{16}e_S=Ue_{p_7}\) or \(Ue_{x_7}\), up to the
+same \(O(s^{-1/2})\) error, by the previous supplement.
+In the wholly ordinary chains \(U^{16}e_S=Pe_{p_8}+O(s^{-1})\).
+Only the mode with the new negative eighth endpoint has the
+negative observation; the row dual supplies its other negative
+contribution. Earlier lags are unchanged in leading order.
+The two new odd-lag probes follow the fixed-lag cubic construction.
+For the low-cubic block, take sixteen companion transports
+in order \(0,15,1,14,\ldots,7,8\) and protect the finite family
+of seeded degrees two through nine. The fixed-horizon low-cubic
+repair of Proposition 5.102 in~\cite{prior} applies.
+\end{proof}
+\begin{corollary}
+Twenty consecutive powers have the same sharp restricted
+worst-matching leading forward coefficient \(2a_*b_*\) and
+leading angular coefficient \(0.4602774489200824\ldots\).
+The equality pairs are \(XH,YH\) with constant-norm
+Hilbert filter \(H\) of degree at most seventeen.
+\end{corollary}
+\begin{proof}
+The all-pass recurrence gives
+\[
+ g_{19}=\beta(-1+7\beta-14\beta^2-\beta^3
+                  +25\beta^4-9\beta^5-12\beta^6+3\beta^7+\beta^8)<0.
+\]
+The rational enclosure \(0.41189854682067<\beta<0.41189854682069\)
+certifies this by outward substitution. The full negative-tail budget
+of Lemma 5.108 in~\cite{prior} funds the new transfer
+\((-g_{19})/2\) from each fifth-only block to the corresponding
+fifth/nineteenth block. The residual \((-g_{19})c_{-19}\)
+is nonnegative by the new probes. The padded three-tap construction
+attains the same leading coefficient. At near equality with the
+previous \(\eta=\delta+s^{-1/4}\), the singular gap gives distance
+\(O(\sqrt\eta)\) to \(XH,YH\). The residual lag sequence
+\(-19,-18,17,-16,15,-14,13,-12,11,10,-9,8,-7,6,-5,4,3\)
+isolates the seventeen autocorrelations triangularly, starting
+with \(c^2S_{17}\), then \(c^2S_{16}\). The rest follows
+by the same Gram repair and Hilbert factorization, with eighteen
+coordinates. The normalized Gram stability \(O(\sqrt\eta)\)
+and coefficient stability \(O(\eta^{1/4})\) in an enlargement
+by at most eighteen dimensions remain as before.
+\end{proof}
+\paragraph{Verification boundary.}
+The finite matching diagnostics and low-cubic telescope check the
+identities underlying these proof steps; their finite asymptotic-scaled
+magnitudes are not a proof of the limiting coefficient. The mixed-class
+count checker tests the exact combinatorial bounds independently.
+The proof is for a fixed finite horizon and the restricted
+worst-matching incidence Gram ansatz; no unrestricted Gram,
+tensor rank, Lean, or general comparison theorem is claimed.
+\begin{thebibliography}{9}
+\bibitem{prior} Ximing Wang, \emph{Asymptotic Rank and Asymptotic SLOCC
+Irreversibility of Simple Euclidean Jordan Observable Algebras, the
+Exceptional Albert Algebra, and Bosonic Symmetric Quantum States},
+\href{https://github.com/vexpaer/justsomepaper/blob/fab068f2d5b3e9e3a2785c475b325dcdf2defd8a/papers/jordan-observable-algebras-albert-asymptotic-rank/paper.pdf}{pinned manuscript}, December 2026.
+\bibitem{nineteen} Ximing Wang, \emph{Nineteen Consecutive Powers in
+the Worst-Matching Projective-Plane Comparison},
+\href{https://github.com/vexpaer/justsomepaper/blob/b8d2e05f1e5745c17d4abc8721adaa8e933be9e1/papers/jordan-observable-algebras-albert-asymptotic-rank/projective-nineteen-power-supplement.pdf}{pinned supplement}.
+\bibitem{openai} OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors},
+November 24, 2026,
+\href{https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}{preprint}.
+\bibitem{cofman} J. Cofman, \emph{Baer subplanes in finite projective and affine planes}, Canadian Journal of Mathematics 24 (1972), 90--97, \href{https://doi.org/10.4153/CJM-1972-011-4}{DOI}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,7 @@
+# Scope and priority audit (2026-12-26)
+
+The relevant previous repository results are explicitly cited in paper.tex, with pinned commits b65dbbae, 519674a0, 69d2f8c, 0c4e6310, and ed482614 (the immediately preceding lower-half continuous construction). Those results provide the underlying entropy bound and signed-matrix grid replay, not the full arbitrary-rank product or arbitrary finite-mean marginal law region.
+
+The projective incidence Smith formula is prior work: D. B. Chandler, P. Sin and Q. Xiang, The invariant factors of the incidence matrices of points and subspaces in PG(n,q) and AG(n,q), arXiv:math/0312506. We use its hyperplane special case, not claim that formula as new. OpenAI's arithmetic tensor geometry two-leg formula is also an existing result, used only to translate the prescribed valuation laws into normalized local loss curves. The new contribution is the constructive signed sliding-window elimination, concentration and marginal-law classification within this fixed-depth model.
+
+Targeted literature queries for the Smith normal form of sliding-window products of bidiagonal matrices and their homogeneous Schur complements, and for Tate-grid signed Smith entropy/primary-rank/cyclotomic constructions, found no directly matching theorem. This is a bounded prior-art check, not a definitive claim of global priority; all associated fixed-field, general numerical Schanuel, and unrelated arithmetic tensor statements remain outside the result.

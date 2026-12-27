@@ -1,0 +1,397 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.76in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ketbra}[1]{|#1\rangle\!\langle #1|}
+\title{The exact heterogeneous additivity criterion for two-qubit relative entropy of entanglement}
+\author{Ximing Wang (with AI assistance)}
+\date{9 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For any finite product of two-qubit states of arbitrary ranks, the
+relative entropy of entanglement is additive exactly when at most
+one factor is outside the separable, Bell-diagonal, generalized
+Horodecki, and maximally correlated classes (allowing local
+unitaries). We prove necessity by strict total positivity of two
+modular covariance kernels and rigidity of the two-qubit PPT
+normal cone. The same simple classification does not extend to
+the Rains bound: we give a certified pure--mixed product for
+which SEP and PPT are both additive but Rains is strictly
+subadditive. We give block tests for the PPT and Rains products
+involving a maximally correlated factor.
+\end{abstract}
+
+\paragraph{Classes and scope.}
+Let \(\mathcal A\) be the union of separable states and the
+local-unitary orbits of the following three classes: Bell
+diagonal; diagonal in \(|00\rangle,|11\rangle,
+(|01\rangle\pm|10\rangle)/\sqrt2\) (generalized Horodecki);
+and supported on \(\operatorname{span}\{|00\rangle,|11\rangle\}\)
+(maximally correlated). All products are grouped by party. We
+write \(E_{\rm SEP},E_{\rm PPT},R\) for the single-shot Umegaki
+relative entropy distances to normalized SEP, normalized PPT,
+and \(\{T\succeq0:\|T^\Gamma\|_1\le1\}\), respectively.
+The two-qubit identical-copy companion \cite{allrank} shows that
+\(\mathcal A\) is exactly the repeated-copy additivity class for
+each of the three measures. We address distinct inputs here.
+General nonadditivity in larger local dimensions was already
+known, and this does not solve the general two-qubit forward
+closed-value problem \cite{zoo,formula}.
+
+\begin{theorem}\label{thm:mixed}
+For any finite list \(\rho_1,\dots,\rho_n\) of two-qubit states,
+\[
+ E_{\rm SEP}\Big(\bigotimes_i\rho_i\Big)=\sum_i E_{\rm SEP}(\rho_i)
+ \quad\Longleftrightarrow\quad
+ \#\{i:\rho_i\notin\mathcal A\}\le1.
+\]
+If two factors are outside \(\mathcal A\), the product is strictly
+subadditive for PPT and Rains as well. The SEP equivalence requires
+neither the inputs nor their closest separable states to be full rank.
+\end{theorem}
+
+\section{Two strictly totally positive kernels}
+Let \(t\) have density \(\beta(t)=\pi/(2+2\cosh\pi t)\), and
+write \(\varphi(a)=a/\sinh a\), with \(\varphi(0)=1\), for its
+Fourier transform. For \(a,b>0\) write
+\[
+ K_c(a,b)=\mathbb E[(\cos(at)-\varphi(a))(\cos(bt)-\varphi(b))],
+ \qquad K_s(a,b)=\mathbb E[\sin(at)\sin(bt)].
+\]
+Both kernels are strictly totally positive: every square
+submatrix with distinct increasing positive row and column
+frequencies has positive determinant. To see this put
+\(x=\tanh^2 a,\ y=\tanh^2 b\) and
+\[
+ H(x,y)=\int_0^1\frac{du}{(1-xu^2)(1-yu^2)},\qquad
+ J(x,y)=\int_0^1\frac{u^2\,du}{(1-xu^2)(1-yu^2)}.
+\]
+Direct use of the addition laws for \(\sinh\) gives
+\begin{align*}
+ \cosh(a)\cosh(b)K_c(a,b)&=H(x,y)-H(x,0)H(0,y),\\
+ \cosh(a)\cosh(b)K_s(a,b)&=\sqrt{xy}\,J(x,y).
+\end{align*}
+For example \(g(x)=\operatorname{arctanh}(\sqrt x)/\sqrt x
+=\int_0^1(1-xu^2)^{-1}du\); the corresponding uncentered
+cosine kernel, after scaling, is the divided difference of
+\(xg(x)\), while the scaled sine kernel divided by \(\sqrt{xy}\)
+is that of \(g\). The identities extend at \(x=y\).
+For \(0\le x<1\), \(0<u<1\), the Cauchy determinant makes
+\((1-xu^2)^{-1}\) strictly totally positive. The integral
+Cauchy--Binet identity on ordered \(u\)'s makes both \(H\) and
+\(J\) strictly totally positive (their weights are positive in
+the open interval). For the centered kernel, adjoin the initial
+row and column at zero; the centered determinant is the Schur
+complement determinant at \(H(0,0)=1\), hence positive too.
+Cosine--sine covariances vanish by symmetry.
+
+\section{Conditioning on one factor proves necessity}
+For each input \(\rho\) choose a closest separable \(\sigma\), let
+\(S=\operatorname{ran}\sigma\), and write
+\[
+ A_t=\sigma^{-(1+it)/2}\rho\sigma^{-(1-it)/2},\qquad
+ A=\int A_t\beta(t)\,dt .
+\]
+All these matrices are extended by zero off \(S\). The logarithmic
+derivative at the product reference is the average of tensor
+products with the \emph{same} \(t\) in each factor
+\cite{fg,brt}. The product reference is an optimizer precisely
+when its derivative pairs at most 1 with every feasible reference
+operator. At a singular reference use the supported derivative
+and test positive definite directions first, or approximate
+a violating direction by mixing with identity.
+
+If \(\rho\notin\mathcal A\), we use the following facts from
+\cite[Sections 1--2]{allrank}. Its chosen \(\sigma\) has rank
+three or four, \(\sigma^\Gamma\) has rank three, and
+\[
+ I-A=Z+\lambda W,qquad
+ Z\succeq0,\quad \operatorname{ran} Z\subseteq S^\perp,\qquad
+ W=(\ketbra w)^\Gamma,quad
+ \ker\sigma^\Gamma=\operatorname{span}\{w\}.
+\]
+The unit \(w\) is entangled, \(\lambda>0\), and
+\([\sigma,\rho]\ne0\). There exists a separable \(\tau\) with
+\(\Tr A\tau=1\) for which \(g(t)=\Tr A_t\tau\) is
+nonconstant. For rank four, \(\tau=(I-W)/3\) works. For
+rank three, \cite{allrank} uses a circle of face product rays,
+including the case of repeated adjacent logarithmic gaps.
+
+For two outside-class factors, let \(F_i\) be the nonempty
+finite set of positive frequencies of \(A_{i,t}\); explicitly
+these are half the absolute nonzero log-eigenvalue gaps with
+a nonzero cross-eigenspace block of \(\rho_i\). Choose the first
+factor to have \(|F_1|\le |F_2|\), and choose its witness
+\(\tau_1\) as above. The function \(g-1\) is a nonzero
+linear combination of the centered cosines and sines at \(F_1\).
+The strict total positivity in the first section means that no
+such combination is orthogonal to \emph{all} the centered
+cosines and sines at \(F_2\): each rectangular kernel matrix,
+restricted to the same number of distinct target frequencies,
+has full column rank.
+
+Condition the two-factor average on \(\tau_1\), obtaining
+\[
+ B=A_2+X,\qquad X=\int (g(t)-1)A_{2,t}\beta(t)\,dt .
+\]
+Then \(X\ne0\). Indeed, in an eigenbasis of \(\sigma_2\)
+the coefficient multiplying any nonzero entry at a given
+frequency is the integral against the corresponding complex
+exponential, and real and imaginary parts are the two
+covariances just considered. All equal-eigenvalue blocks of
+\(X\) are zero; in particular \(\Tr X=0\), and \(X\) is
+supported on \(S_2\). Also \(\Tr B\sigma_2=1\) because
+\(\Tr A_{2,t}\sigma_2=1\) for each \(t\).
+
+If there is no improving separable direction, then
+\(\Tr BT\le1\) for every trace-one two-qubit separable \(T\),
+by considering \(\tau_1\otimes T\). In two qubits SEP=PPT
+\cite{peres,hhh}; the PPT cone has a strictly feasible interior
+point, so duality and the saturated constraint at \(\sigma_2\)
+give \(I-B=Z'+\lambda' W_2\) with \(Z'\) supported on
+\(S_2^\perp\). Compress to \(S_2\) and take traces. The
+trace of \(W_2\) on \(S_2\) is strictly positive: its full
+trace is 1 and, in rank three, the subtracted expectation on
+the kernel vector is at most \(\lambda_{\max}(W_2)<1\),
+by the two nonzero Schmidt coefficients of \(w\).
+Thus \(\lambda'=\lambda\), forcing \(X=0\), a contradiction.
+This proves strict nonadditivity even for SEP. Since the
+one-copy values coincide and the classes of feasible references
+are nested, it proves strict failure also for PPT and Rains.
+Grouping the offending pair gives strictness for arbitrary
+longer products by subadditivity.
+
+\section{Sufficiency for SEP}
+Separable factors are harmless. Bell-diagonal and generalized
+Horodecki factors can choose commuting closest separable
+references by their dephasing symmetries. A commuting,
+non-maximally-correlated entangled factor has constant
+\(A_t=A\preceq C\) for a positive \(C\) with
+\(\|C^\Gamma\|_\infty\le1\) as in \cite{allrank}; so does
+a separable factor (take \(C=I\)). If all but at most one
+of these factors are commuting, their product derivative
+factors, and the one-copy Rains supporting bounds tensor.
+This proves additivity for that group, for all three measures.
+
+The remaining maximally correlated factors can be joined
+into one maximally correlated factor \(\mu\) in local
+dimension \(m\), and added to the group without changing
+SEP additivity, by the strong SEP result of
+Rubboli--Tomamichel \cite[Theorem 9]{rt}. For the Umegaki
+case a short proof uses their product-vector argument.
+Choose the diagonal reference with diagonal
+\(p_i=\mu_{ii}>0\) on \(|ii\rangle\), omitting zero
+entries. Its modular operator has diagonal 1 there. The
+positive product gradient \(G\) is supported on the
+maximally correlated sector of the first factor, and each
+diagonal first-factor block equals the one-copy gradient
+\(A\) of the other factor at a closest separable state.
+For a local product vector across the large bipartition,
+expand its two local vectors as
+\(\sum_i|i\rangle u_i,\sum_i|i\rangle v_i\).
+Then positivity of \(G\), Cauchy--Schwarz on its
+blocks, and the bound for \(A\) on partner product vectors
+give pairing at most
+\((\sum_i\|u_i\|\|v_i\|)^2\le1\).
+This proves the claimed strong SEP additivity of \(\mu\)
+against any partner and completes Theorem~\ref{thm:mixed}.
+
+\section{Exact PPT and Rains tests in the residual case}
+For clarity, the simple SEP class count is not a simultaneous
+PPT/Rains theorem. We give exact block tests when there is
+one outside-class factor and there are maximally correlated
+factors. Every other case is already decided by strict two-factor
+necessity or by the pointwise product bound
+\cite{allrank}. First group the maximally correlated factors
+into \(\mu\), and the remaining factors into a partner
+\(\rho\). The partner has the product of its one-copy
+references as a simultaneous SEP, PPT, and Rains optimizer
+\(\sigma\) by the commuting argument above. Its modular
+operator is constant in the passive factors times the
+modular operator of the one possible outside-class factor.
+
+For any partner \(\rho,\sigma\) with common PPT/Rains
+optimum \(\sigma\), use
+\[
+ a_{ij}=\frac{\mu_{ij}}{\sqrt{p_i p_j}},\quad
+ h_{ij}=\tfrac12\log(p_i/p_j),\quad
+ B(h)=\int e^{-ith}A_t\beta(t)\,dt.
+\]
+On \(\operatorname{span}\{|ii\rangle\}\) the product
+gradient has blocks \(G_{ij}=a_{ij}B(h_{ij})\); its other
+blocks vanish. In the eigenbasis of \(\sigma\), if
+\(d=(\log s_k-\log s_l)/2\), the \((k,l)\) entry of
+\(B(h)\) is \(A_{kl}\varphi(d+h)/\varphi(d)\) on
+the support of \(\sigma\). This is a finite expression;
+no numerical integration is required.
+
+\paragraph{Rains.}
+Equality holds if and only if there exists a positive block
+matrix \(Z=[Z_{ij}]\) on \(\mathbb C^m\otimes\ker\sigma\)
+such that
+\begin{equation}\label{eq:rains}
+ \|(G_{ij}+Z_{ij})^\Gamma\|_\infty\le1
+ \qquad\text{for each }i,j.
+\end{equation}
+To see this, the Rains polar criterion is a positive
+majorant \(C\succeq G\) with
+\(\|C^{\Gamma_{\rm all}}\|_\infty\le1\) by SDP
+duality \cite[Eq.~(28)]{brt}. Twirl by first-factor
+local phases \(U\otimes\bar U\), so the majorant splits
+into the maximally correlated block and singleton first
+sectors \(|ij\rangle\), \(i\ne j\). Their partner
+diagonal blocks can be set to zero: majorization is
+preserved, and the partial-transpose blocks on
+\(\operatorname{span}\{|ij\rangle,|ji\rangle\}\) just
+lose their two diagonal blocks. For a Hermitian two-block
+matrix, the off-diagonal part has norm no larger than the
+original (average with its sign-flipped negative). Each
+maximally correlated diagonal satisfies
+\(C_{ii}-A\succeq0\) and pairs to zero with \(\sigma\)
+since the pairings are both 1. By block positivity the
+difference \(C-G\) in this sector is supported on
+\(\mathbb C^m\otimes\ker\sigma\). After partial transpose,
+each off-diagonal block contributes singular values with
+both signs, giving \eqref{eq:rains}. For a full-rank
+partner optimizer this simply tests the individual norms
+with no auxiliary variables. For rank-three two-qubit
+\(\sigma\) the unknown blocks are scalar multiples
+of one rank-one projector.
+
+\paragraph{PPT.}
+Equality holds if and only if there is a positive
+\(Z=[Z_{ij}]\) on \(\mathbb C^m\otimes\ker\sigma\)
+for which each diagonal has a slack
+\[
+ I-A=Z_{ii}+Y_i^\Gamma,\quad Y_i\succeq0,\quad
+ \operatorname{ran}Y_i\subseteq\ker\sigma^\Gamma ,
+\]
+and for each \(i<j\) there are \(P_{ij},Q_{ij}\succeq0\)
+satisfying
+\begin{equation}\label{eq:ppt}
+ P_{ij}^\Gamma,Q_{ij}^\Gamma\preceq I,\qquad
+ \begin{pmatrix}P_{ij}&(G_{ij}+Z_{ij})^\Gamma\\
+  ((G_{ij}+Z_{ij})^\Gamma)^\dagger&Q_{ij}\end{pmatrix}\succeq0.
+\end{equation}
+This is the decomposition of \(I-G\) into a positive
+matrix plus a partially transposed positive matrix.
+Indeed twirling the first slack uses \(U\otimes\bar U\),
+and twirling the second uses \(U\otimes U\). The former
+gives the correlated block and the outside diagonal sectors;
+the latter gives correlated diagonal sectors and unordered
+pair sectors. Complementarity against the product reference
+forces the indicated kernel supports. The outside diagonal
+equations give the two upper partial-transpose bounds; the
+cross equation gives the block in \eqref{eq:ppt} with a
+minus sign, removable by conjugating the second sector by
+\(-I\). Conversely the listed blocks directly assemble the
+two positive slacks. The strict-feasibility condition for
+this dual is the identity in the PPT cone. These tests apply
+to the grouped partner above, as well as to a single
+two-qubit partner.
+
+\section{A pure-factor separation between PPT and Rains}
+Let the first input be the pure state
+\[
+ |\psi\rangle=\sqrt p|00\rangle+\sqrt{1-p}|11\rangle,
+ \qquad p/(1-p)=e^{3/5}.
+\]
+For the mixed input choose the full-rank PPT reference \(\sigma\)
+with middle entries \(1/16,1/16\), and with outer block
+\[
+ \begin{pmatrix}23/80&1/16\\1/16&47/80\end{pmatrix}.
+\]
+Its partial-transpose kernel is
+\(w=(|01\rangle-|10\rangle)/\sqrt2\).
+Put \(\lambda=39/20\),
+\(W=(\ketbra w)^\Gamma\), and
+\(\rho=\sigma-\lambda(D\log_\sigma)^{-1}(W)\).
+Then \(\Tr\rho=1\) because \(\Tr\sigma W=0\).
+The two positive outer eigenvalues of \(\sigma\) are
+\(3/5,11/40\), and the axis matrix in its outer block is
+\(13^{-1}\bigl(\begin{smallmatrix}-12&5\\5&12\end{smallmatrix}\bigr)\).
+The inverse logarithmic derivative on off-diagonal blocks
+uses the logarithmic mean; the enclosed calculation below
+shows that the mixed input is positive definite. Its
+gradient \(A=I-\lambda W\) supports \(\sigma\) for all
+three measures, because \(A\succeq0\) and
+\(\|A^\Gamma\|_\infty\le1\).
+The input is not maximally correlated and does not commute
+with \(\sigma\). It is entangled by optimality and
+\(\rho\ne\sigma\).
+
+For \(h=3/10\), write \(C=B(h)^\Gamma\).
+It has two outer diagonal entries less than \(99/100\)
+and a real middle block with equal diagonal
+\(d=(1-\lambda/2)\varphi(h)\) and off-diagonal entries
+\(u<v\). For either ordering of these entries, choose
+normalized middle vectors \((2,5)/\sqrt{29}\) and
+\((5,2)/\sqrt{29}\) in the orientation selecting 25 times
+the larger entry. Their matrix element of \(C\) is
+\[
+ \frac{20d+4u+25v}{29}>\frac{1003}{1000}.
+\]
+The pure factor has \(a_{01}=1\). Thus the Rains criterion
+\eqref{eq:rains} fails (there is no kernel slack), establishing
+strict subadditivity. Equivalently, start with partner
+diagonal blocks \(\sigma/2,\sigma/2\) on the first
+maximally correlated sector and insert a small off-diagonal
+block \(\epsilon (|r\rangle\langle l|)^\Gamma\) for the
+two displayed vectors. Full rank preserves positivity for
+small \(\epsilon\), and the partial-transpose trace norm
+is exactly \(1+2\epsilon\). Normalization leaves a
+gradient pairing exceeding 1.
+
+On the other hand, let \(K\) swap the two middle coordinates
+and fix the outer ones. Set \(P\) to diagonal
+\((99/100,1,1,99/100)\) with only the middle off-diagonal
+\(1/100\), and take \(Q=P\). Here \(KPK=P\),
+\(P^\Gamma\preceq I\), \(CK\) is symmetric, and
+both \(P\pm CK\) are positive. Therefore the single
+\eqref{eq:ppt} block condition holds (conjugate its
+second block by \(K\)), so
+\begin{align*}
+ E_{\rm SEP}(|\psi\rangle\!\langle\psi|\otimes\rho)
+ &= E_{\rm PPT}(|\psi\rangle\!\langle\psi|\otimes\rho)\\
+ &= R(|\psi\rangle\!\langle\psi|)+R(\rho)\\
+ &> R(|\psi\rangle\!\langle\psi|\otimes\rho).
+\end{align*}
+The exact interval certificate is in the companion Python script.
+The parameter \(q=\operatorname{arctanh}(13/35)\)
+uses the positive power series with geometric upper remainder;
+\(\sinh\) uses the positive Taylor tail bound.
+The mixed outer determinant is greater than \(1/1000\),
+the other two entries equal \(1/640\), and the middle
+two-by-two determinants of \(P\pm CK\) are verified
+positive. The strict Rains witness does not rely on an SDP
+solver or floating-point rounding.
+
+\small
+\begin{thebibliography}{99}
+\bibitem{allrank} X. Wang, \emph{Identical-copy additivity of two-qubit
+relative entropy of entanglement at every rank}, v1.1.0 (2026),
+\href{https://github.com/vexpaer/justsomepaper/releases/tag/two-qubit-ree-additivity-v1.1.0}{GitHub release}.
+\bibitem{zoo} QIQCOP, \emph{Additivity of the relative entropy of entanglement},
+\href{https://qiqc-op.com/problem/op_a381e2ccd80cec9c/}{open-problem record}.
+\bibitem{formula} IQOQI, \emph{Qubit formula for relative entropy of entanglement},
+\href{https://oqp.iqoqi.oeaw.ac.at/qubit-formula-for-relative-entropy-of-entanglement}{problem 8}.
+\bibitem{fg} S. Friedland and G. Gour, \emph{An explicit expression for the
+relative entropy of entanglement in all dimensions}, J. Math. Phys. 52,
+052201 (2011), \url{https://arxiv.org/abs/1007.4544}.
+\bibitem{brt} S. Beigi, R. Rubboli and M. Tomamichel, \emph{Additivity of
+quantum relative entropies as a single-copy criterion},
+\url{https://arxiv.org/abs/2507.05696}.
+\bibitem{rt} R. Rubboli and M. Tomamichel, \emph{New additivity properties
+of the relative entropy of entanglement and its generalizations},
+Commun. Math. Phys. 405, 162 (2024), \url{https://arxiv.org/abs/2211.12804}.
+\bibitem{peres} A. Peres, \emph{Separability criterion for density matrices},
+Phys. Rev. Lett. 77, 1413--1415 (1996).
+\bibitem{hhh} M. Horodecki, P. Horodecki and R. Horodecki,
+\emph{Separability of mixed states: necessary and sufficient conditions},
+Phys. Lett. A 223, 1--8 (1996).
+\end{thebibliography}
+\end{document}

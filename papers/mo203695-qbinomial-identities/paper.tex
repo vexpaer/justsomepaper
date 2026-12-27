@@ -1,0 +1,231 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\qbin}[2]{\begin{bmatrix}#1 \\ #2\end{bmatrix}_q}
+\newcommand{\qbinq}[3]{\begin{bmatrix}#1 \\ #2\end{bmatrix}_{#3}}
+\newcommand{\qpoch}[3]{(#1;\,#2)_{#3}}
+\title{\textbf{Resolution of Two $q$-Binomial Alternating-Sum Conjectures\\(MathOverflow 203695)}}
+\author{Ximing Wang}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We completely prove both $q$-binomial alternating-sum conjectures posed in MathOverflow~203695 (April 23, 2015), together with the known Cigler base identity and two companion identities derived here. For every commutative field $K$, every generic $q \in K$ (meaning $q \neq 0$ and $q^m \neq 1$ for all $m \ge 1$), and all integers $0 \le k \le n$, we establish:
+\begin{align*}
+\sum_{j=-k}^{k} (-1)^j q^{3\binom{j}{2}} \qbin{n}{k-j}\qbin{n}{k+j} &= \bigl(q^k + q^{n-k} - q^n\bigr)\qbin{n}{k}, \\
+\sum_{j=-k}^{k} (-1)^j q^{j(j-1)} \qbin{n}{k-j}\qbin{n}{k+j} &= \begin{cases}1,&k=0,\\[2pt]q^k\qbin{n}{k}\dfrac{\qpoch{-q^{n-k+1}}{q}{k-1}(1+q^{n-2k})}{\qpoch{-q}{q}{k}},&1\le k\le n.\end{cases}
+\end{align*}
+Conjecture~2 is proved via a polynomial generating-function telescoping recurrence over $K[t]$, avoiding analytic convergence assumptions. Conjecture~1 is proved by combining Cigler's base identity ($a(j) = j(3j-1)/2$, derived from the $q$-Pfaff--Saalsch\"utz identity and the terminating limiting ${}_6\phi_5$ summation) with a limiting $e \to 0$ Watson transformation on the difference sum, followed by $q$-Pochhammer telescoping. All five main identities are machine-checked end-to-end in pure \texttt{Init}-only Lean~4.36.0 (8~files, 5,388~lines, 224~declarations, 0~\texttt{sorry}, standard axioms only) and cross-checked by an independent Python~3 verifier.
+\end{abstract}
+\section{Introduction and Main Results}
+On April 23, 2015, MathOverflow question~203695 asked for proofs of two $q$-analogues of the classical binomial identity
+\[
+\sum_{j=-k}^{k} (-1)^j \binom{n}{k-j}\binom{n}{k+j} = \binom{n}{k}.
+\]
+Defining the weighted symmetric sum
+\[
+S(n,k;a) := \sum_{j=-k}^{k} (-1)^j q^{a(j)} \qbin{n}{k-j}\qbin{n}{k+j},
+\]
+the question proposed two quadratic exponents: $a(j) = 3\binom{j}{2} = \frac{3}{2}j(j-1)$ (Conjecture~1) and $a(j) = j(j-1) = 2\binom{j}{2}$ (Conjecture~2). Cigler's comments record the related base identity with $a(j)=\frac{1}{2}j(3j-1)$ and other $r$-variants. The particular $3\binom{j}{2}$ companion $r$-identity and its involution proof below are derived here; a closely related involution cancellation already appears in Prodinger~\cite{Prodinger2020}.
+Throughout this paper, let $K$ be any commutative field and let $q \in K$ be \emph{generic}, i.e., $q \neq 0$ and $q^m \neq 1$ for all $m \ge 1$. For $n \in \mathbb{N}$ and $k \in \mathbb{Z}$, the $q$-binomial coefficient $\qbin{n}{k}$ is defined by $\qbin{n}{k} = 0$ if $k < 0$ or $k > n$, $\qbin{0}{0} = 1$, and the $q$-Pascal recurrence $\qbin{n+1}{k} = q^k \qbin{n}{k} + \qbin{n}{k-1}$ for $0 \le k \le n+1$. Equivalently, for $0 \le k \le n$,
+\[
+\qbin{n}{k} = \frac{\qpoch{q}{q}{n}}{\qpoch{q}{q}{k}\qpoch{q}{q}{n-k}},
+\qquad
+\qpoch{a}{q}{m} := \prod_{i=0}^{m-1}(1 - a q^i).
+\]
+\begin{theorem}[Main Theorem --- MathOverflow 203695]\label{thm:main}
+Let $K$ be a commutative field, $q \in K$ be generic, and $0 \le k \le n$ be integers. Then:
+\begin{enumerate}
+\item \textbf{Conjecture 1} (\texttt{mo\_203695\_conjecture1}):
+\[
+\sum_{j=-k}^{k} (-1)^j q^{3\binom{j}{2}} \qbin{n}{k-j}\qbin{n}{k+j} = \bigl(q^k + q^{n-k} - q^n\bigr)\qbin{n}{k}.
+\]
+\item \textbf{Conjecture 2} (\texttt{mo\_203695\_conjecture2}):
+\[
+\sum_{j=-k}^{k} (-1)^j q^{j(j-1)} \qbin{n}{k-j}\qbin{n}{k+j} =
+\begin{cases}
+1,&k=0,\\[2pt]
+q^k\qbin{n}{k}\dfrac{\qpoch{-q^{n-k+1}}{q}{k-1}(1+q^{n-2k})}{\qpoch{-q}{q}{k}},&1\le k\le n.
+\end{cases}
+\]
+\item \textbf{Cigler's Base Identity} (\texttt{cigler\_base\_identity}):
+\[
+\sum_{j=-k}^{k} (-1)^j q^{\frac{j(3j-1)}{2}} \qbin{n}{k-j}\qbin{n}{k+j} = \qbin{n}{k}.
+\]
+\item \textbf{Companion Involution Cancellation} (\texttt{cigler\_involution\_zero}):
+\[
+\sum_{j=-k}^{k+1} (-1)^j q^{3\binom{j}{2}} \qbin{n}{k-j}\qbin{n}{k+j-1} = 0.
+\]
+\item \textbf{Companion $r$-Variant (derived here)} (\texttt{cigler\_r\_identity}):
+\[
+\sum_{j=-(k+1)}^{k+1} (-1)^j q^{3\binom{j}{2}} \qbin{n}{k-j}\qbin{n+1}{k+j} = q^k \qbin{n}{k}.
+\]
+\end{enumerate}
+\end{theorem}
+\section{Proof of Conjecture 2 via Generating Functions}
+Conjecture~2 admits a purely algebraic polynomial proof over $K[t]$ using the $q$-binomial theorem and Cauchy convolution. Define the linear-product coefficient sequences:
+\[
+P_+(q,n,m) := [t^m]\prod_{i=0}^{n-1}(1 + q^i t), \qquad
+P_-(q,n,m) := [t^m]\prod_{i=0}^{n-1}(1 - q^{i+1} t),
+\]
+and the combined product $B(q,n,m) := [t^m]\prod_{i=0}^{n-1}(1 + q^i t)(1 - q^{i+1} t)$.
+\begin{lemma}[$q$-Binomial Theorem and Convolution]\label{lem:conj2-conv}
+For all $n,m \in \mathbb{N}$:
+\begin{enumerate}
+\item $P_+(q,n,m) = q^{\binom{m}{2}} \qbin{n}{m}$ and $P_-(q,n,m) = (-1)^m q^{\binom{m+1}{2}} \qbin{n}{m}$.
+\item $B(q,n,m) = \sum_{r=0}^{m} P_+(q,n,r)\,P_-(q,n,m-r)$.
+\item At $m = 2k$, pairing $j = k - r$ gives
+\[
+B(q,n,2k) = (-1)^k q^{k^2} \sum_{j=-k}^{k} (-1)^j q^{j(j-1)} \qbin{n}{k-j}\qbin{n}{k+j}.
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Parts~(1) follow by induction on $n$ via the $q$-Pascal recurrence. Part~(2) follows by commuting the linear operators $f \mapsto (1 + c t)f$ and $f \mapsto (1 + d t)f$ on coefficient sequences. For~(3), substituting $r = k - j$ yields $\binom{k-j}{2} + \binom{k+j+1}{2} = k^2 + j(j-1)$, and terms outside $0 \le r \le 2k$ vanish because $\qbin{n}{k-j}\qbin{n}{k+j} = 0$ whenever $|j| > k$.
+\end{proof}
+Next, consider the even polynomial $S_{\mathrm{sq}}(q,n,m) := [t^m]\prod_{i=0}^{n-1}(1 - q^{2i}t^2)$, which satisfies $S_{\mathrm{sq}}(q,n,2k) = (-1)^k q^{k(k-1)} \qbinq{n}{k}{q^2}$ and $S_{\mathrm{sq}}(q,n,2k+1) = 0$.
+\begin{proposition}[Telescoping Step Difference]\label{prop:conj2-diff}
+For $k=0$, set $R_2(q,n,0):=1$, and for $1\le k\le n$ set
+\[
+R_2(q,n,k):=q^k\qbin{n}{k}\frac{\qpoch{-q^{n-k+1}}{q}{k-1}(1+q^{n-2k})}{\qpoch{-q}{q}{k}},
+\qquad G_2(q,n,k):=(-1)^kq^{k^2}R_2(q,n,k).
+\]
+For all $1 \le k \le n$, both $B(q,n,2k)$ and $G_2(q,n,k)$ satisfy the exact same step difference:
+\begin{align*}
+B(q,n,2k) - B(q,n,2k-2)
+&= (-1)^k q^{(k-1)(k-2)}\left(q^{2k-2}\qbinq{n}{k}{q^2} + q^n\qbinq{n}{k-1}{q^2}\right) \\
+&= G_2(q,n,k) - G_2(q,n,k-1).
+\end{align*}
+\end{proposition}
+\begin{proof}
+Multiplying $(1 - t^2)$ into the product defining $B(q,n)$ and tracking $(1 - q^2 t^2)$ versus $(1 + q^{n} t)$ by induction on $n$ reduces $B(q,n,2k) - B(q,n,2k-2)$ to a linear combination of $S_{\mathrm{sq}}(q,n,2k)$ and $S_{\mathrm{sq}}(q,n,2k-2)$. On the other hand, expanding $\qbin{n}{k} = \frac{\qpoch{q}{q}{n}}{\qpoch{q}{q}{k}\qpoch{q}{q}{n-k}}$ and using $\qpoch{-q}{q}{k} \neq 0$ (as $q$ is generic), $G_2(q,n,k) - G_2(q,n,k-1)$ simplifies to the identical expression in $\qbinq{n}{k}{q^2}$ and $\qbinq{n}{k-1}{q^2}$.
+\end{proof}
+Since $B(q,n,0) = 1 = G_2(q,n,0)$, induction on $k$ gives $B(q,n,2k) = G_2(q,n,k)$ for all $0 \le k \le n$. Canceling the nonzero factor $(-1)^k q^{k^2}$ proves Conjecture~2.
+\section{\texorpdfstring{$q$}{q}-Hypergeometric Machinery}
+To prove Cigler's base identity and Conjecture~1 over an arbitrary commutative field $K$ with generic $q$ (without assuming $K = \mathbb{C}$ or $|q| < 1$), we establish three terminating $q$-hypergeometric summation and transformation identities purely algebraically in \texttt{QHypergeometric.lean} and \texttt{QHypergeometricAdv.lean}.
+\begin{lemma}[$q$-Chu--Vandermonde]\label{lem:qcv}
+For all $n \in \mathbb{N}$ and $a, c \in K^\times$ with $\qpoch{c}{q}{n} \neq 0$,
+\[
+\sum_{r=0}^{n} \frac{\qpoch{q^{-n}}{q}{r}\,\qpoch{a}{q}{r}}{\qpoch{q}{q}{r}\,\qpoch{c}{q}{r}} \left(\frac{cq^n}{a}\right)^r
+= \frac{\qpoch{c/a}{q}{n}}{\qpoch{c}{q}{n}}.
+\]
+\end{lemma}
+\begin{theorem}[$q$-Pfaff--Saalsch\"utz]\label{thm:qps}
+For all $n \in \mathbb{N}$ and $a,b,c,d\in K^\times$ with $cd=abq^{1-n}$ and
+\[
+\qpoch{c}{q}{n}\qpoch{d}{q}{n}\qpoch{q^{1-n}/a}{q}{n}\qpoch{c/(ab)}{q}{n}\neq0,
+\]
+\[
+\sum_{r=0}^{n} \frac{\qpoch{q^{-n}}{q}{r}\,\qpoch{a}{q}{r}\,\qpoch{b}{q}{r}}{\qpoch{q}{q}{r}\,\qpoch{c}{q}{r}\,\qpoch{d}{q}{r}}\,q^r
+= \frac{\qpoch{c/a}{q}{n}\,\qpoch{c/b}{q}{n}}{\qpoch{c}{q}{n}\,\qpoch{c/(ab)}{q}{n}}.
+\]
+\end{theorem}
+Define the even-part Pochhammer factor $\mathrm{pochEven}(a,q,r) := (1 - a q^{2r})\prod_{i=1}^{r-1}(1 - a q^i)$ for $r \ge 1$, and $\mathrm{pochEven}(a,q,0) := 1$ (so that $\mathrm{pochEven}(a,q,r) = \frac{1 - a q^{2r}}{1 - a}\qpoch{a}{q}{r}$ whenever $a \neq 1$).
+\begin{theorem}[Terminating Limiting ${}_6\phi_5$ and $e \to 0$ Watson]\label{thm:6phi5-watson}
+Let $s, k \in \mathbb{N}$ and $a, d \in K^\times$ with $\qpoch{aq}{q}{2k} \neq 0$ and $\qpoch{aq/d}{q}{k} \neq 0$.
+\begin{enumerate}
+\item \textbf{Limiting ${}_6\phi_5$ (\texttt{limiting6phi5\_inf}):} If $\qpoch{aq}{q}{2s} \neq 0$, then
+\[
+\sum_{r=0}^{s} \frac{\mathrm{pochEven}(a,q,r)\,\qpoch{q^{-s}}{q}{r}}{\qpoch{q}{q}{r}\,\qpoch{aq^{s+1}}{q}{r}}\,(-1)^r a^r q^{\binom{r}{2} + sr} = \qpoch{aq}{q}{s}.
+\]
+\item \textbf{Limiting $e \to 0$ Watson (\texttt{limitingWatson\_e0}):}
+\begin{multline*}
+\sum_{r=0}^{k} \frac{\mathrm{pochEven}(a,q,r)\,\qpoch{d}{q}{r}\,\qpoch{q^{-k}}{q}{r}}{\qpoch{q}{q}{r}\,\qpoch{aq/d}{q}{r}\,\qpoch{aq^{k+1}}{q}{r}}\,(-1)^r q^{\binom{r}{2}}\left(\frac{aq^{k+1}}{d}\right)^r \\
+= \frac{\qpoch{aq}{q}{k}}{\qpoch{aq/d}{q}{k}\, d^k} \sum_{s=0}^{k} \frac{\qpoch{d}{q}{s}\,\qpoch{q^{-k}}{q}{s}}{\qpoch{q}{q}{s}}\,q^s.
+\end{multline*}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Part~(1) is proved by induction on $s$ via creative telescoping: the difference $T_6(s+1,r) - (1 - aq^{s+1})T_6(s,r)$ equals $G_6(s,r+1) - G_6(s,r)$ for an explicit rational certificate $G_6(s,r)$ vanishing at $r=s+1$. Part~(2) is proved by expanding $\qpoch{d}{q}{r}\left(\frac{aq^{k+1}}{d}\right)^r$ via a $q$-Pfaff--Saalsch\"utz inner sum over $s \le r$, interchanging the double summation, and evaluating the inner sum over $r \in [s, k]$ using Part~(1) with $a \mapsto a q^{2s}$.
+\end{proof}
+\begin{corollary}[$c \to 0$ Evaluation]\label{cor:watson-eval}
+When $q^{k+1}$ is substituted for $c \to 0$ in the $q$-Chu--Vandermonde identity, the right-hand sum in Theorem~\ref{thm:6phi5-watson}(2) collapses to
+\[
+\sum_{s=0}^{k} \frac{\qpoch{d}{q}{s}\,\qpoch{q^{-k}}{q}{s}}{\qpoch{q}{q}{s}}\,q^s = d^k,
+\]
+so the entire left-hand sum of Theorem~\ref{thm:6phi5-watson}(2) evaluates simply to $\frac{\qpoch{aq}{q}{k}}{\qpoch{aq/d}{q}{k}}$.
+\end{corollary}
+\begin{proof}
+Writing $\sum_{s=0}^k \frac{\qpoch{d}{q}{s}\qpoch{q^{-k}}{q}{s}}{\qpoch{q}{q}{s}} q^s$ as a polynomial in $d$, it agrees with $d^k$ at $d = q^{-m}$ for $0 \le m \le k$ by Lemma~\ref{lem:qcv}, hence identically as polynomials in $K[d]$ by degree comparison.
+\end{proof}
+\section{Proof of the Known Base Identity, Companion Identities, and Conjecture 1}
+\subsection{Cigler's Base Identity and the Derived Companion $r$-Variant}
+For $0 \le r \le k \le n$, pairing $j = \pm r$ in Cigler's base sum $C(n,k) := S(n,k;\frac{j(3j-1)}{2})$ combines $q^{r(3r-1)/2} + q^{r(3r+1)/2} = q^{r(3r-1)/2}(1 + q^r)$. Using the symmetric $q$-binomial product formula
+\[
+\qbin{n}{k-r}\qbin{n}{k+r} = \qbin{n}{k}^2 \frac{\qpoch{q^{-k}}{q}{r}\,\qpoch{q^{-(n-k)}}{q}{r}}{\qpoch{q^{k+1}}{q}{r}\,\qpoch{q^{n-k+1}}{q}{r}}\, q^{r(n+1-r)},
+\]
+we identify $C(n,k)$ with $\qbin{n}{k}^2$ times the limiting $e \to 0$ Watson sum (Corollary~\ref{cor:watson-eval}) at $a = 1$, $d = q^{-(n-k)}$, which evaluates to
+\[
+\qbin{n}{k}^2 \frac{\qpoch{q}{q}{k}}{\qpoch{q^{n-k+1}}{q}{k}} = \qbin{n}{k}^2 \frac{\qpoch{q}{q}{k}\qpoch{q}{q}{n-k}}{\qpoch{q}{q}{n}} = \qbin{n}{k}.
+\]
+(Notice that $\mathrm{pochEven}(1,q,r) = (1+q^r)\qpoch{q}{q}{r-1}$ cancels $\qpoch{q}{q}{r}$ up to $(1-q^r)$.) This proves Theorem~\ref{thm:main}(3).
+For Theorem~\ref{thm:main}(4), the involution $j \mapsto 1-j$ maps $\binom{j}{2} \mapsto \binom{1-j}{2} = \binom{j}{2}$, reverses the sign $(-1)^{1-j} = -(-1)^j$, and swaps $\qbin{n}{k-j}\qbin{n}{k+j-1} \leftrightarrow \qbin{n}{k+j-1}\qbin{n}{k-j}$, so the sum over $-k \le j \le k+1$ cancels pairwise to $0$. Applying the $q$-Pascal recurrence $\qbin{n+1}{k+j} = \qbin{n}{k+j-1} + q^{k+j}\qbin{n}{k+j}$ to $r(n,k;3\binom{j}{2})$ splits it into Cigler's involution sum ($0$) plus $q^k C(n,k)$ (using $3\binom{j}{2} + j = \frac{j(3j-1)}{2}$), yielding $q^k \qbin{n}{k}$ and proving Theorem~\ref{thm:main}(5).
+\subsection{Proof of Conjecture 1 via Difference Reduction}
+The boundary cases $k = 0$ and $k = n$ of Conjecture~1 follow directly from $q$-binomial vanishing. For $1 \le k < n$, let $k' := k - 1$. Subtracting Cigler's base sum $C(n,k)$ from the Conjecture~1 sum $S_1(n,k) := S(n,k;3\binom{j}{2})$ cancels the $j = 0$ term and pairs $j = \pm r$ ($1 \le r \le k$):
+\begin{align*}
+S_1(n,k) - C(n,k)
+&= \sum_{r=1}^{k} (-1)^r q^{3\binom{r}{2}} \qbin{n}{k-r}\qbin{n}{k+r} \bigl((1 + q^{3r}) - (q^r + q^{2r})\bigr) \\
+&= \sum_{r=1}^{k} (-1)^r q^{3\binom{r}{2}} \qbin{n}{k-r}\qbin{n}{k+r} (1 - q^r)(1 - q^{2r}).
+\end{align*}
+Reindexing $r = s + 1$ ($0 \le s \le k'$), using $(1 - q^{s+1})(1 - q^{2(s+1)}) = (1-q)(1-q^2)\frac{\mathrm{pochEven}(q^2,q,s)}{\qpoch{q}{q}{s}}$, and factoring out the $s=0$ prefactor
+\[
+P := -\frac{(1-q)(1-q^2)(1-q^k)(1-q^{n-k})}{(1-q^{k+1})(1-q^{n-k+1})}\qbin{n}{k}^2,
+\]
+the difference $S_1(n,k) - C(n,k)$ becomes $P$ times the Corollary~\ref{cor:watson-eval} sum with $k \mapsto k'$, $a = q^2$, and $d = q^{-(n-k-1)}$:
+\[
+S_1(n,k) - C(n,k) = P \cdot \frac{\qpoch{q^3}{q}{k'}}{\qpoch{q^{n-k+2}}{q}{k'}}.
+\]
+Using $(1-q)(1-q^2)\qpoch{q^3}{q}{k'} = \qpoch{q}{q}{k}(1-q^{k+1})$ and $(1-q^{n-k+1})\qpoch{q^{n-k+2}}{q}{k'} = \frac{\qpoch{q}{q}{n}}{\qpoch{q}{q}{n-k}}$, all Pochhammer factors telescope to give
+\[
+S_1(n,k) - \qbin{n}{k} = -(1 - q^k)(1 - q^{n-k})\qbin{n}{k}.
+\]
+Rearranging $1 - (1-q^k)(1-q^{n-k}) = q^k + q^{n-k} - q^n$ completes the proof of Conjecture~1.
+\section{Lean 4.36.0 Formalization and Python Verification}
+The entire proof is formalized in pure \texttt{Init}-only Lean~4.36.0 (no Mathlib) with \texttt{autoImplicit = false} and \texttt{warningAsError = true}.
+\begin{table}[ht]
+\centering
+\footnotesize
+\begin{tabular}{@{}llrl@{}}
+\toprule
+Module & Contents & Lines & Status \\
+\midrule
+\texttt{FieldBasic.lean} & Field, \texttt{zpow}, \texttt{isGenericQ}, sums & 471 & 0 errors, 0 sorry \\
+\texttt{QBinomial.lean} & $q$-Pochhammer, $q$-binomials, $q$-Pascal recurrence & 309 & 0 errors, 0 sorry \\
+\texttt{Conjecture2.lean} & Generating functions, Conjecture~2 & 1,061 & 0 errors, 0 sorry \\
+\texttt{QHypergeometric.lean} & $q$-Chu--Vandermonde, $q$-Pfaff--Saalsch\"utz & 677 & 0 errors, 0 sorry \\
+\texttt{QHypergeometricAdv.lean} & Limiting ${}_6\phi_5$ and Watson ($e \to 0$) & 1,434 & 0 errors, 0 sorry \\
+\texttt{Conjecture1.lean} & Cigler identities, Conjecture~1 & 1,387 & 0 errors, 0 sorry \\
+\texttt{Main.lean} & Combined theorem \texttt{mo\_203695\_main\_theorem} & 42 & 0 errors, 0 sorry \\
+\texttt{MO203695Lean.lean} & Root module & 7 & 0 errors, 0 sorry \\
+\midrule
+\textbf{Total} & \textbf{224 declarations; 18/18 \texttt{lake build} jobs} & \textbf{5,388} & \textbf{Core axioms only} \\
+\bottomrule
+\end{tabular}
+\caption{Lean~4.36.0 formalization structure and verification summary.}
+\end{table}
+Checking \texttt{\#print axioms} confirms that \texttt{mo\_203695\_main\_theorem} depends solely on the standard axioms \texttt{[propext, Classical.choice, Quot.sound]} (while \texttt{cigler\_involution\_zero} needs only \texttt{[propext, Quot.sound]}), and zero instances of \texttt{sorry} or \texttt{native\_decide} appear anywhere in the codebase. Additionally, the standalone script \texttt{verify\_mo203695.py} passes all 5 exact-arithmetic polynomial verification suites over $\mathbb{Q}(q)$ for $0 \le k \le n \le 14$.
+
+\begin{thebibliography}{9}
+\bibitem{MO203695}
+J. Cigler, "Some $q$-analogues of $\sum_{j=-k}^{k}(-1)^j\binom{n}{k-j}\binom{n}{k+j}=\binom{n}{k}$,"
+MathOverflow question 203695 (23 April 2015).
+\url{https://mathoverflow.net/questions/203695/some-q-analogues-of-sum-limits-j-kk-1-j-binomnk-j}
+
+\bibitem{Prodinger2020}
+H. Prodinger, "A new recursion for Bressoud's polynomials,"
+\emph{Open Journal of Discrete Applied Mathematics} 3 (2020), no. 2, 23--29.
+\url{https://doi.org/10.30538/psrp-odam2020.0034}
+\end{thebibliography}
+
+\end{document}

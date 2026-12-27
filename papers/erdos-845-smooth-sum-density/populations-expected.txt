@@ -1,0 +1,6 @@
+Exact interval/population audit: 224 windows, 25761 nonempty fibers, 26223 child transitions.
+Exact modulo-3^14 certificate: 37 strict cells/boundaries, 38 candidate coins.
+At the closed endpoint exactly two tested phases admit the residue: 3/8 and 27/64.
+Exact modulo-3^31 cap certificate: 97 cells/boundaries, 83 candidate coins, 732 live prefix sums.
+Exact optimum of 575996750590649236700: 31381059609/8589934592 (1557 cutoffs).
+Exact optimum of 105035213191700448659483446801189619301627743903: 16677181699666569/4503599627370496 (7825 cutoffs).

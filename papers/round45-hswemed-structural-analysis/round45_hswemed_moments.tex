@@ -1,0 +1,116 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Aed}{\widetilde{A}_{ED}}
+
+\title{\textbf{Structural Jordan Blocks, Global SPD Symmetrizability, Concentration-Moment Breakdown, and General-$N$ Energy Dissipation for Variable-Density HSWEMED}}
+\author{Ximing Wang\\[3pt]{\small Round 45 Technical Report --- Fluid Mechanics Open Problems Formalization Project}}
+\date{December 8, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve four open structural, spectral, extension, and energy-dissipation problems left open in Parvin, Samaey, and Koellermeier (\emph{arXiv:2505.22278v3}, revised Oct.~8, 2026) for the regularized Hyperbolic Shallow Water Eroding/Depositing Moment model (HSWEMED) with variable sediment--water density $\rho = \rho_w + c_m(\rho_s - \rho_w)$:
+(1) for every odd moment order $N = 2k+1 \ge 1$, the moment-coupling block $A_2$ has a nontrivial alternating null vector, forcing an unconditional $2\times 2$ Jordan block at $\lambda = u_m$ whenever $\rho_s \ne \rho_w$ and the non-degeneracy determinant $\frac{2}{3}\alpha_1 u_m + g h \delta_q \sigma_N \ne 0$, whereas $\beta = \delta_c = 0$ restores a second eigenvector $e_c$;
+(2) $A_2$ is globally symmetrized for all $N \ge 0$ and $\alpha_1 \in \R$ by the explicit SPD diagonal matrix $D_2 = \mathrm{diag}\!\left(\frac{(j+1)(j+2)}{2j+3}\right)_{j=0}^{N-1}$, and for all even $N = 2k$ with $\alpha_1 \ne 0$, $\ker(A_2) = \{0\}$;
+(3) extending the model with vertical concentration moments $\tilde{c}(t,x,\zeta) = c_m + \sum_{k=1}^M \gamma_k \phi_k(\zeta)$ yields a tridiagonal transport block $C_{\mathrm{conc}}$ SPD-symmetrized by Legendre $L^2$ weights $W_{\mathrm{conc}} = \mathrm{diag}(\frac{1}{2k+1})_{k=0}^M$, exhibits an unregularized $(N=1,M=1)$ small-shear hyperbolicity breakdown above $\delta_{\mathrm{crit}} \approx 0.5014537$ (rigorously $\Delta_{\mathrm{conc}}(\delta) < 0$ for all $\delta \in [\frac{3}{5}, 1]$), and regains $\ker(C_{\mathrm{conc}}) = \{0\}$ for all odd $M = 2p+1$ under pressure regularization; and
+(4) the mechanical energy $E_N \ge 0$ and combined Manning--Newtonian dissipation $D_{\mathrm{fric}} + D_{\mathrm{visc}} \le 0$ extend to all $N \ge 0$ via an exact Legendre $L^2$ sum-of-squares representation.
+All four theorems are formally verified in pure Lean~4.36.0 (without Mathlib, 0~\texttt{sorry}, 0~warnings, core axioms only) and cross-checked with an independent symbolic/numerical Python~3 suite.
+\end{abstract}
+
+\section{Introduction and Model Setup}
+In~\cite{PSK2026}, Parvin, Samaey, and Koellermeier derive the Hyperbolic Shallow Water Eroding/Depositing Moment (HSWEMED) system in state vector $W = (h, h u_m, h\alpha_1, \dots, h\alpha_N, h c_m, z_b)^T \in \R^{N+4}$, where $h$ is water depth, $u_m$ is depth-averaged velocity, $\alpha_1,\dots,\alpha_N$ are vertical Legendre velocity moments, $c_m$ is depth-averaged sediment concentration, and $z_b$ is the erodible bed elevation. With variable density $\rho = \rho_w + c_m(\rho_s - \rho_w)$ and density-contrast parameter $\beta = \frac{\rho_s - \rho_w}{2\rho}$, the regularized Eq.~(64) transport matrix $\Aed(W) \in \R^{(N+4)\times(N+4)}$ couples $(h, u_m, c_m, z_b)$ to the $N\times N$ tridiagonal moment block $A_2 = \mathrm{tridiag}(a_j, 0, c_j)$ with
+\begin{equation}
+a_j = \frac{j}{2j+1}\alpha_1 \quad (1 \le j < N), \qquad
+c_j = \frac{j+3}{2j+5}\alpha_1 \quad (0 \le j < N-1),
+\end{equation}
+using $0$-based indexing $j \in \{0,\dots,N-1\}$ corresponding to $\alpha_{j+1}$. Four structural questions were left open in~\cite[\S3.2, \S5, App.~C]{PSK2026}: (i) diagonalizability at $\lambda = u_m$ for odd $N$, (ii) global SPD symmetrizability of $A_2$, (iii) extension to vertical concentration moments $M \ge 1$, and (iv) energy dissipation for general $N \ge 0$.
+
+\section{Main Results}
+
+\subsection{Theorem 1: Universal Odd-\texorpdfstring{$N$}{N} \texorpdfstring{$2\times 2$}{2x2} Jordan Block and Density Dichotomy}
+\begin{theorem}[Odd-$N$ Non-Diagonalizability and Constant-Density Restoration]
+Let $N = 2k+1 \ge 1$ be odd and $\alpha_1 \ne 0$.
+\begin{enumerate}
+\item The alternating vector $v_{\mathrm{alt}} \in \R^N$ defined by $w_0 = 1$, $w_{2m+1} = 0$, $w_{2m+2} = -\frac{a_{m+1}}{c_{m+1}} w_{2m}$ satisfies $A_2 v_{\mathrm{alt}} = 0$, so $\lambda = u_m$ has algebraic multiplicity $\ge 2$ in $\Aed(W)$.
+\item Whenever $g h \ne 0$, $\beta \ne 0$ ($\rho_s \ne \rho_w$), and $\frac{2}{3}\alpha_1 u_m + g h \delta_q \sigma_N \ne 0$ (where $\sigma_N = \sum_{j=0}^{N-1} w_j$), every $v \in \ker(\Aed(W) - u_m I)$ with $v_h = 0$ satisfies $v = 0$. Consequently, $\dim\ker(\Aed(W) - u_m I) \le 1$ and $\Aed(W)$ possesses an unconditional $2\times 2$ Jordan block at $\lambda = u_m$.
+\item Conversely, when $\beta = 0$ ($\rho_s = \rho_w$) and $\delta_c = 0$, the pure concentration perturbation $e_c$ satisfies $\Aed(W) e_c = u_m e_c$ for all $u_m \in \R$, restoring a second independent eigenvector.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Theorem 2: Global SPD Symmetrizer for \texorpdfstring{$A_2$}{A2} and Even-\texorpdfstring{$N$}{N} Invertibility}
+\begin{theorem}[Global $D_2$-Symmetry and Even-$N$ Spectral Separation]
+Define the diagonal matrix $D_2 = \mathrm{diag}(d_{2,j})_{j=0}^{N-1}$ with $d_{2,j} = \frac{(j+1)(j+2)}{2j+3} > 0$.
+\begin{enumerate}
+\item For all $N \ge 0$, $\alpha_1 \in \R$, and $u, v \in \R^N$, $d_{2,j} c_j = d_{2,j+1} a_{j+1}$ holds identically, so $\langle u, A_2 v \rangle_{D_2} = \langle A_2 u, v \rangle_{D_2}$, i.e., $D_2 A_2 = (D_2 A_2)^T$. Eigenvectors of $A_2$ for distinct eigenvalues are $D_2$-orthogonal.
+\item For every even $N = 2k$ and $\alpha_1 \ne 0$, alternating forward-odd and backward-even elimination yields $\ker(A_2) = \{0\}$, so $0 \notin \sigma(A_2)$ and $\lambda = u_m$ has algebraic multiplicity $1$ in $\Aed(W)$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Theorem 3: Vertical Concentration-Moment Extension (\texorpdfstring{$M \ge 1$}{M >= 1})}
+Expanding $\tilde{c}(t,x,\zeta) = c_m + \sum_{k=1}^M \gamma_k \phi_k(\zeta)$ in Appendix~A.3 Eq.~(104) of~\cite{PSK2026} yields an $(M+1)\times(M+1)$ tridiagonal transport block $C_{\mathrm{conc}} = \mathrm{tridiag}(\frac{k}{2k-1}\alpha_1, 0, \frac{k+1}{2k+3}\alpha_1)$, exact cancellation $A_{1,1,0} + V_{1,0} = 0$, and normalized hydrostatic pressure couplings $C_{0,1} = -\frac{1}{6}$ and $C_{2,1} = +\frac{1}{6}$.
+
+\begin{theorem}[Concentration-Moment Symmetrization, Breakdown, and Restoration]
+\begin{enumerate}
+\item For all $M \ge 0$ and $\alpha_1 \in \R$, the Legendre $L^2$ weights $W_{\mathrm{conc}} = \mathrm{diag}(\frac{1}{2k+1})_{k=0}^M \succ 0$ satisfy $W_{\mathrm{conc}} C_{\mathrm{conc}} = (W_{\mathrm{conc}} C_{\mathrm{conc}})^T$.
+\item In the unregularized $(N=1, M=1)$ small-shear limit ($\alpha_1 \to 0$, $\mu = \lambda/\alpha_1$), the $(u_m,\alpha_1,c_m,\gamma_1)$ block has characteristic polynomial $\mu^3 - \frac{\delta}{6}\mu^2 - \frac{1}{3}(1-\frac{\delta}{2})\mu + \frac{\delta}{9} = 0$ with $\delta = \frac{c_m(\rho_s-\rho_w)}{\rho} \in [0, 1)$, whose exact discriminant is
+\begin{equation}
+\Delta_{\mathrm{conc}}(\delta) = \frac{11\delta^4 - 300\delta^3 - 420\delta^2 - 864\delta + 576}{3888}.
+\end{equation}
+One has $\Delta_{\mathrm{conc}}(0) = \frac{4}{27} > 0$ and $\Delta_{\mathrm{conc}}(\frac{1}{2}) = \frac{35}{62208} > 0$, whereas $\Delta_{\mathrm{conc}}(\delta) < 0$ for all $\delta \in [\frac{3}{5}, 1]$ (threshold $\delta_{\mathrm{crit}} \approx 0.5014537$), yielding complex conjugate eigenvalues and loss of hyperbolicity.
+\item Under pressure regularization ($C_{j,k} = 0$ for $k \ge 1$), for every odd $M = 2p+1$ and $\alpha_1 \ne 0$, $M+1 = 2(p+1)$ is even and $\ker(C_{\mathrm{conc}}) = \{0\}$, eliminating the $\lambda = u_m$ collision.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Theorem 4: General-\texorpdfstring{$N$}{N} Dissipative Energy Balance}
+\begin{theorem}[Mechanical Energy Non-Negativity and Dissipation for All $N \ge 0$]
+For any $N \ge 0$, define the total mechanical energy
+\begin{equation}
+E_N = \frac{1}{2} h u_m^2 + \frac{1}{2} h \sum_{j=0}^{N-1} \frac{\alpha_{j+1}^2}{2j+3} + \frac{1}{2} g h^2 + g h h_b,
+\end{equation}
+bottom velocity $u_b = u_m + \sum_{j=0}^{N-1}\alpha_{j+1}$, Manning friction dissipation $D_{\mathrm{fric}} = -\epsilon |u_b| u_b^2$, and exact Legendre $L^2$ Newtonian viscous dissipation $D_{\mathrm{visc}} = -\frac{\nu}{h}\sum_{m=0}^{N-1} \frac{c_m(\alpha)^2}{2m+1}$ with $c_m(\alpha) = 2(2m+1)\sum_{j=m}^{N-1} \mathbf{1}_{2\mid (j-m)} \alpha_{j+1}$. Then $E_N \ge 0$ for $h, g, h_b \ge 0$, and $D_{\mathrm{fric}} + D_{\mathrm{visc}} \le 0$ for all $\epsilon, \nu \ge 0$ and $h > 0$.
+\end{theorem}
+
+\section{Formal Verification and Computational Cross-Checks}
+The Lean~4.36.0 development (\texttt{HswemedMoments}, zero Mathlib, \texttt{-DwarningAsError=true}) comprises 8~files, 2,321~lines, and 167~theorems/lemmas, building cleanly in 18/18~jobs with 0~\texttt{sorry}, 0~\texttt{native\_decide}, and only core axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). Table~\ref{tab:modules} summarizes the module architecture. The standalone script \texttt{verify\_hswemed\_moments.py} passes 4/4 symbolic and numerical test suites (confirming $N=1,3,5,7$ Jordan blocks, $N=1,\dots,8$ $D_2$-symmetry and even-$N$ determinants, $M=0,\dots,6$ $W_{\mathrm{conc}}$-symmetry, $\delta_{\mathrm{crit}} = 0.5014537$, and $N=1,\dots,5$ exact viscous $L^2$ integrals).
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Module & Lines & Thms & Role \\
+\midrule
+\texttt{OrdField.lean} & 591 & 102 & Ordered-field algebra without Mathlib \\
+\texttt{System.lean} & 103 & 0 & Eq.~(64) $\Aed(W)$, $A_2$, $a_j$, $c_j$ \\
+\texttt{Theorem1JordanBlock.lean} & 364 & 9 & Odd-$N$ null vector, $\dim\ker \le 1$, $\beta=\delta_c=0$ \\
+\texttt{Theorem2Symmetrizer.lean} & 398 & 16 & \texttt{tridiag\_symm}, $D_2 A_2$ symmetry, even-$N$ $\ker=0$ \\
+\texttt{Theorem3ConcentrationMoments.lean} & 573 & 24 & $W_{\mathrm{conc}} C_{\mathrm{conc}}$, $\Delta_{\mathrm{conc}}(\delta)$, odd-$M$ $\ker=0$ \\
+\texttt{Theorem4EnergyBalance.lean} & 190 & 12 & All-$N$ $E_N \ge 0$, $D_{\mathrm{fric}}+D_{\mathrm{visc}} \le 0$ \\
+\texttt{MainTheorems.lean} + root & 102 & 4 & Top-level Theorems 1--4 \& axiom audit \\
+\bottomrule
+\end{tabular}
+\caption{Pure Lean~4.36.0 module inventory (2,321 lines, 167 theorems/lemmas, 0~\texttt{sorry}).}
+\label{tab:modules}
+\end{table}
+
+\begin{thebibliography}{1}
+\bibitem{PSK2026}
+A.~Parvin, G.~Samaey, and J.~Koellermeier,
+\emph{A Moment-Based Shallow Water Model for Coupled Bedload-Suspended Load Transport with Variable Density: Hyperbolicity and Numerical Validation},
+\href{https://arxiv.org/abs/2505.22278}{arXiv:2505.22278v3} (2026).
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,216 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{xcolor}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black,pdftitle={Unconditional Exclusion of All C8 and C4 x C2 Subgroups at d = 35},pdfauthor={Ximing Wang}]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\ord}{\operatorname{ord}}
+
+\title[Exclusion of $C_8$ and $C_4 \times C_2$ at $d = 35$]{Cubic Cyclotomic Irrationality, Linear Disjointness of $\Q(\zeta_5)$ and $\Q(\zeta_7)$, and the Order-$4$ Ceiling for $2$-Subgroups at $d = 35$}
+
+\author{Ximing Wang}
+\address{South China University of Technology}
+\date{December 24, 2026}
+
+\begin{document}
+
+\begin{abstract}
+We prove unconditionally that no Weyl--Heisenberg (WH) SIC-POVM fiducial vector in dimension $d = 35 = 5 \cdot 7 = 6^2 - 1$ can be stabilized (projectively) by any subgroup of $\SL(2,\Z/35\Z)$ isomorphic to $C_8$ or to $C_4 \times C_2$. Combined with the abelianity and order-$\le 8$ theorem of Wang (2026, E/87, R246), this establishes an order-$4$ ceiling: every $2$-subgroup $H \le \SL(2,\Z/35\Z)$ stabilizing a WH SIC-POVM fiducial in $\C^{35}$ has order at most $4$ (and is therefore isomorphic to $\{1\}$, $C_2$, $C_4$, or $V_4$), reducing the Sylow-$2$ upper bound from $|Q_8 \times Q_{16}| = 128$ to $4$. Both exclusions flow from a single exact $\Q(\zeta_7)$ invariant: the unique $(+i)$-eigenvector $|w_1\rangle \in V_7^-$ of the discrete Fourier transform $F_7|_{V_7^-}$ has displacement traces $\langle w_1 | D_7(u) | w_1 \rangle$ equal, for all $48$ nonzero $u \in \F_7^2 \setminus \{0\}$, to the three real cubic irrationals solving $64x^3 + 32x^2 - 4x - 1 = 0$ in $\Q(\zeta_7)^+ \setminus \Q$. For $C_8$, parity-trace integrality and exact $\Q(\zeta_5)$ idempotency pin the $5$-dimensional support to $\C|0\rangle \oplus V_5^-$ (up to $S_5$-conjugacy), on which $\Pi_5 Z_5^k \Pi_5$ is Hermitian and $\frac{1}{2}\Pi_5(Z_5 + Z_5^2)\Pi_5 = |0\rangle\langle 0| - \frac{1}{4}P_5^-$, forcing $\frac{5}{12}\langle w_1|D_7(u)|w_1\rangle + \frac{1}{24} \in \{-\frac{1}{6}, 0, \frac{1}{6}\} \subset \Q$ even without global parity $-I_{35}$. For $C_4 \times C_2$, the unique $(-1)$-eigenvector $|v_-\rangle \in V_5^+$ pairs with $|w_1\rangle$, forcing $\frac{1}{3}\langle w_1|D_7(u)|w_1\rangle \in \Q(\zeta_5) \cap \Q(\zeta_7) = \Q$. Every step uses purely exact arithmetic in $\Q(\zeta_5)$ and $\Q(\zeta_7)$ with zero floating-point operations and zero interval arithmetic. Status: Unformalized.
+\end{abstract}
+
+\maketitle
+
+\noindent\textbf{Verification and Formalization Status.}
+Unformalized (no Lean~4 proof is claimed). All group-theoretic counts on $\SL(2,\F_5)$ and $\SL(2,\F_7)$ and all algebraic identities in $\Q(\zeta_5)$ and $\Q(\zeta_7)$ are certified by the standalone, self-AST-audited pure-Python exact script \texttt{verify\_round249.py} using only Python \texttt{int} and \texttt{fractions.Fraction} (zero floating-point operations, zero interval arithmetic, and zero third-party libraries), passing $3/3$ byte-identical runs. AI assistance was used in exploring the proof reduction and drafting the manuscript and verification script; the proof and exact outputs were independently reviewed with AI assistance.
+
+\section{Introduction and Main Results}
+
+\paragraph{Affine-lift convention.}
+For an actual projective Clifford stabilizer there is no nontrivial pure displacement: a displacement eigenvector would have an overlap of modulus one. Thus the affine lift of a finite two-subgroup is unique and its local translations form a cocycle. Over odd cyclic modules, the order of a two-group is invertible. Averaging its affine orbit of the origin gives a common fixed point, so one displacement conjugation simultaneously centers the whole group. The individual tensor factors can then be identified by the CRT and the unit rescaling of the Weyl momentum coordinates. All local parity identities are in these centered coordinates; arbitrary initial displacement lifts are included.
+
+A Weyl--Heisenberg (WH) SIC-POVM fiducial vector $|\psi\rangle \in \C^d$ ($\|\psi\|=1$) satisfies
+\begin{equation}\label{eq:sic}
+|\langle \psi | D_d(u) | \psi \rangle|^2 = \frac{1}{d+1} \qquad \text{for all } u \in (\Z/d\Z)^2 \setminus \{0\}.
+\end{equation}
+In dimension $d = 35 = 5 \cdot 7 = 6^2 - 1$, where $\sqrt{d+1} = 6$, the symplectic Clifford quotient is $\SL(2,\Z/35\Z) \cong \SL(2,\F_5) \times \SL(2,\F_7)$, whose Sylow-$2$ subgroup is $Q_8 \times Q_{16}$ of order $128$. Earlier work excluded pure-local order-$4$ elements of the form $(I_5, h_7)$ and $(h_5, I_7)$ \cite{wangE82}, established full-parity order caps \cite{wangE85} and cyclotomic parity purity \cite{wangE86}, and proved that every $2$-subgroup $H \le \SL(2,\Z/35\Z)$ stabilizing a WH SIC-POVM fiducial is abelian of order at most $8$ \cite{wangR246}, explicitly leaving $C_8$ (and $C_4 \times C_2$) open.
+
+In this note we unconditionally exclude both remaining order-$8$ abelian $2$-subgroups, closing the Sylow-$2$ order classification at $d = 35$.
+
+\begin{theorem}[Unconditional Exclusion of All \texorpdfstring{$C_8$}{C8} Subgroups at \texorpdfstring{$d = 35$}{d = 35}]\label{thm:c8}
+No WH SIC-POVM fiducial vector $|\psi\rangle \in \C^{35}$ can be stabilized (projectively) by any cyclic subgroup $C_8 \le \SL(2,\Z/35\Z)$.
+\end{theorem}
+
+\begin{theorem}[Unconditional Exclusion of All \texorpdfstring{$C_4 \times C_2$}{C4 x C2} Subgroups at \texorpdfstring{$d = 35$}{d = 35}]\label{thm:c4c2}
+No WH SIC-POVM fiducial vector $|\psi\rangle \in \C^{35}$ can be stabilized (projectively) by any subgroup $C_4 \times C_2 \le \SL(2,\Z/35\Z)$.
+\end{theorem}
+
+\begin{corollary}[Order-\texorpdfstring{$4$}{4} Ceiling at \texorpdfstring{$d = 35$}{d = 35}]\label{cor:ord4}
+Every $2$-subgroup $H \le \SL(2,\Z/35\Z)$ stabilizing a WH SIC-POVM fiducial vector $|\psi\rangle \in \C^{35}$ has order at most $4$, and is therefore isomorphic to $\{1\}$, $C_2$, $C_4$, or $V_4$.
+\end{corollary}
+
+\begin{proof}[Proof of Corollary~\ref{cor:ord4}]
+By \cite{wangR246}, every $2$-subgroup $H \le \SL(2,\Z/35\Z)$ stabilizing a WH SIC fiducial is abelian of order at most $8$. Since $\SL(2,\F_5)$ and $\SL(2,\F_7)$ each possess a unique involution ($-I_5$ and $-I_7$, respectively), the Sylow-$2$ subgroup $Q_8 \times Q_{16}$ contains exactly three involutions and hence has $2$-rank $2$; in particular, $C_2^3$ does not embed in $Q_8 \times Q_{16}$. Therefore any abelian $2$-subgroup of order $8$ is isomorphic to $C_8$ or $C_4 \times C_2$, both of which are excluded by Theorems~\ref{thm:c8} and \ref{thm:c4c2}.
+\end{proof}
+
+\begin{remark}[Strict Scope Boundary]
+Corollary~\ref{cor:ord4} excludes all $2$-subgroups of order at least $8$ at $d = 35$. It does \emph{not} exclude $C_4$ or $V_4$ subgroups, nor single order-$4$ elements $(-I_5, h_7)$ without an accompanying order-$8$ or $V_4$ generator.
+\end{remark}
+
+\section{Universal Cubic Irrationality on \texorpdfstring{$V_7^-$}{V7-}}
+
+For any odd prime $p$, let $P_p$ be the parity operator on $\C^p$ ($P_p|k\rangle = |-k \bmod p\rangle$), $V_p^\pm = \ker(P_p \mp I_p)$, and $P_p^\pm = \frac{1}{2}(I_p \pm P_p)$. For $p = 7$, $\dim V_7^+ = 4$ and $\dim V_7^- = 3$.
+
+\begin{lemma}[Exact \texorpdfstring{$\Q(\zeta_7)$}{Q(zeta7)} Projector and Universal Cubic Irrationality]\label{lem:w1}
+Let $h_7 \in \SL(2,\F_7)$ be any element of order $4$, and let $U_{h_7}$ be its metaplectic lift normalized by $U_{h_7}^2 = P_7$. Then $U_{h_7}|_{V_7^-}$ has eigenvalues $\{+i,-i,-i\}$ (up to replacing $U_{h_7}$ by $-U_{h_7}$), and its unique simple eigenspace $\C|w_1\rangle \subset V_7^-$ has orthogonal projector $P_{w_1} = |w_1\rangle\langle w_1|$ satisfying:
+\begin{enumerate}
+\item For the canonical representative $S_7 = \bigl(\begin{smallmatrix} 0 & 1 \\ 6 & 0 \end{smallmatrix}\bigr)$ with lift $F_7$ ($(F_7)_{jk} = 7^{-1/2}\zeta_7^{-jk}$), the operator $iF_7$ has entries $\frac{\sqrt{-7}}{7}\zeta_7^{-jk} \in \Q(\zeta_7)$ (where $\sqrt{-7} = \sum_{x=1}^6 (\frac{x}{7})\zeta_7^x \in \Q(\zeta_7)$), satisfies $(iF_7)^2 = -P_7$ and $\Tr(iF_7|_{V_7^-}) = 1$, and
+\[
+P_{w_1} = \frac{1}{2}P_7^-(I_7 - iF_7) \in M_7(\Q(\zeta_7)).
+\]
+\item For every nonzero $u \in \F_7^2 \setminus \{0\}$, the trace $x(u) := \langle w_1 | D_7(u) | w_1 \rangle$ equals $\Tr(P_{w_1} D_7(u))$ and is a real cubic irrational in $\Q(\zeta_7)^+ \setminus \Q$, taking exactly three distinct values (each with multiplicity $16$) that are the three roots of the irreducible polynomial
+\begin{equation}\label{eq:minpoly}
+64x^3 + 32x^2 - 4x - 1 = 0.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Exact enumeration of $\SL(2,\F_7)$ ($|\SL(2,\F_7)| = 336$) confirms that all $42$ elements of order $4$ form a single conjugacy class represented by $S_7$. Since local Clifford conjugation permutes $\{D_7(u)\}_{u \neq 0}$ bijectively, it suffices to verify (1) and (2) for $S_7$. Since $\sqrt{-7} = \zeta_7 + \zeta_7^2 + \zeta_7^4 - \zeta_7^3 - \zeta_7^5 - \zeta_7^6 \in \Q(\zeta_7)$ satisfies $(\sqrt{-7})^2 = -7$, we obtain $i/\sqrt{7} = -1/\sqrt{-7} = \sqrt{-7}/7 \in \Q(\zeta_7)$, and hence $iF_7 \in M_7(\Q(\zeta_7))$. Direct exact verification in $\Q(\zeta_7)$ (certified by \texttt{verify\_round249.py}) establishes $(iF_7)^2 = -P_7$, $\Tr(iF_7 P_7^-) = 1$, $P_{w_1}^2 = P_{w_1} = P_{w_1}^\dagger$, $\Tr(P_{w_1}) = 1$, and that over all $48$ nonzero $u \in \F_7^2 \setminus \{0\}$, $x(u) = \Tr(P_{w_1} D_7(u))$ is real, takes $3$ distinct values each $16$ times, and satisfies $64x(u)^3 + 32x(u)^2 - 4x(u) - 1 = 0$. Setting $y = 4x + 1$ transforms \eqref{eq:minpoly} into $y^3 - y^2 - 2y + 1 = 0$, which has no rational roots (since $y = \pm 1$ yields $-1$ and $+1$); hence $x(u) \in \Q(\zeta_7)^+ \setminus \Q$ for every $u \neq 0$.
+\end{proof}
+
+\begin{lemma}[Reduced Marginal Purity and \texorpdfstring{$V_7^-$}{V7-} Pinning]\label{lem:rho7}
+Let $|\psi\rangle \in \C^{35} \cong \C^5 \otimes \C^7$ be any WH SIC fiducial with reduced density matrices $\rho_5 = \Tr_7(|\psi\rangle\langle\psi|)$ and $\rho_7 = \Tr_5(|\psi\rangle\langle\psi|)$. Then $\Tr(\rho_5^2) = \Tr(\rho_7^2) = \frac{1}{3}$, so $\operatorname{rank}(\rho_5) = \operatorname{rank}(\rho_7) \ge 3$. Moreover, if $|\psi\rangle$ is stabilized by an element $h = (h_5, h_7) \in \SL(2,\F_5) \times \SL(2,\F_7)$ such that $\ord(h_7) \in \{4,8\}$ and $(I_5, -I_7)$ also stabilizes $|\psi\rangle$, then $|\psi\rangle \in \C^5 \otimes V_7^-$, $\rho_7 = \frac{1}{3}P_7^-$, and $\rho_5 = \frac{1}{3}\Pi_5$ for a rank-$3$ orthogonal projector $\Pi_5$ on $\C^5$ commuting with $U_{h_5}$.
+\end{lemma}
+
+\begin{proof}
+By completeness of $\{D_7(u)\}_{u \in \F_7^2}$ and \eqref{eq:sic},
+\[
+\Tr(\rho_7^2) = \frac{1}{7}\sum_{u \in \F_7^2} |\langle\psi|I_5 \otimes D_7(u)|\psi\rangle|^2 = \frac{1}{7}\left(1 + \frac{48}{36}\right) = \frac{1}{3},
+\]
+and by the Schmidt decomposition $\Tr(\rho_5^2) = \Tr(\rho_7^2) = \frac{1}{3}$, whence $\operatorname{rank}(\rho_5) = \operatorname{rank}(\rho_7) \ge 3$. Now suppose $(I_5, -I_7)$ and $(h_5, h_7)$ stabilize $|\psi\rangle$ with $\ord(h_7) = r \in \{4,8\}$. Then $|\psi\rangle \in \C^5 \otimes V_7^{\epsilon_7}$ ($\epsilon_7 \in \{+,-\}$), and because $(I_5 \otimes P_7)(I_5 \otimes D_7(u))(I_5 \otimes P_7) = I_5 \otimes D_7(u)^\dagger$, every trace $\Tr(\rho_7 D_7(u)) = \frac{\sigma_7(u)}{6}$ ($\sigma_7(u) \in \{\pm 1\}$) is real and constant on each of the $48/r$ free $\langle h_7 \rangle$-orbits of size $r$ on $\F_7^2 \setminus \{0\}$. Using $P_7 = \frac{1}{7}\sum_{u \in \F_7^2} D_7(u)$, we obtain
+\[
+\epsilon_7 = \Tr(\rho_7 P_7) = \frac{1}{7}\left(1 + \frac{r}{6} S_7\right), \qquad S_7 := \sum_{j=1}^{48/r} \sigma_7^{(j)} \in 2\Z
+\]
+(since $48/r \in \{6,12\}$ is even). For $\epsilon_7 = +1$, we need $\frac{r}{6} S_7 = 6$, which gives $S_7 = \frac{9}{2} \notin \Z$ (for $r=8$) or $S_7 = 9 \notin 2\Z$ (for $r=4$), impossible in both cases. Thus $\epsilon_7 = -1$, giving $\operatorname{rank}(\rho_7) \le \dim V_7^- = 3$; together with $\Tr(\rho_7^2) = \frac{1}{3}$, this forces $\rho_7 = \frac{1}{3}P_7^-$, and hence $\rho_5 = \frac{1}{3}\Pi_5$ for a rank-$3$ orthogonal projector $\Pi_5$ commuting with $U_{h_5}$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:c8} (Exclusion of All \texorpdfstring{$C_8$}{C8} Subgroups)}
+
+\begin{proof}[Proof of Theorem~\ref{thm:c8}]
+Suppose a WH SIC fiducial $|\psi\rangle \in \C^{35}$ is stabilized by a cyclic subgroup $H = \langle g \rangle \cong C_8 \le \SL(2,\F_5) \times \SL(2,\F_7)$ with $g = (g_5, g_7)$. Since $|\SL(2,\F_5)| = 120 = 8 \cdot 15$ has Sylow-$2$ subgroup $Q_8$ (exponent $4$) and $|\SL(2,\F_7)| = 336 = 16 \cdot 21$ has Sylow-$2$ subgroup $Q_{16}$ (exponent $8$), we must have $\ord(g_7) = 8$ (so $g_7^4 = -I_7$) and $\ord(g_5) \in \{1,2,4\}$ (so $g_5^4 = I_5$). If $\ord(g_5) \in \{1,2\}$, then $g^2 = (I_5, g_7^2)$ is a pure-local order-$4$ element with $I_5$ on the first factor, which is unconditionally excluded by \cite[Theorem~2]{wangE82}. Hence $\ord(g_5) = 4$, $g^2 = (-I_5, g_7^2)$, and $g^4 = (I_5, -I_7)$.
+
+By Lemma~\ref{lem:rho7}, $|\psi\rangle \in \C^5 \otimes V_7^-$, $\rho_7 = \frac{1}{3}P_7^-$, and $\rho_5 = \frac{1}{3}\Pi_5$ for a rank-$3$ orthogonal projector $\Pi_5$ on $\C^5$ commuting with $U_{g_5}$ (and $P_5 = U_{g_5}^2$). Since $|\psi\rangle$ is stabilized by $g^2 = (-I_5, g_7^2)$, its Schmidt decomposition induces a unitary isomorphism $\overline{V_7^-} \xrightarrow{\sim} \im(\Pi_5)$ intertwining $U_{g_7^2}|_{V_7^-}$ and $P_5|_{\im(\Pi_5)}$ up to a global phase. By Lemma~\ref{lem:w1}, $U_{g_7^2}|_{V_7^-}$ has eigenvalue multiplicities $(1,2)$ (unique $+i$-eigenvector $|w_1\rangle$ and $2$-dimensional $-i$-eigenspace $W_2 \subset V_7^-$). Consequently, $P_5|_{\im(\Pi_5)}$ cannot be a scalar and must have eigenvalue multiplicities either $(2,1)$ or $(1,2)$ on $\im(\Pi_5)$, forcing $\Tr(\rho_5 P_5) \in \{+\frac{1}{3}, -\frac{1}{3}\}$.
+
+Because $g^2 = (-I_5, g_7^2)$ acts on $D_5(u_5) \otimes I_7$ as $P_5 D_5(u_5) P_5 \otimes I_7 = D_5(u_5)^\dagger \otimes I_7$, every displacement trace $\Tr(\rho_5 D_5(u_5)) = \frac{\sigma_5(u_5)}{6}$ ($\sigma_5(u_5) \in \{\pm 1\}$) is real and constant on each of the $6$ free $\langle g_5 \rangle$-orbits of size $4$ on $\F_5^2 \setminus \{0\}$. Expanding $P_5 = \frac{1}{5}\sum_{u_5 \in \F_5^2} D_5(u_5)$ gives
+\[
+\Tr(\rho_5 P_5) = \frac{1}{5}\left(1 + \frac{4}{6} S_5\right) = \frac{3 + 2S_5}{15}, \qquad S_5 := \sum_{j=1}^6 \sigma_5^{(j)} \in 2\Z.
+\]
+Setting $\frac{3 + 2S_5}{15} = +\frac{1}{3} = \frac{5}{15}$ yields $S_5 = 1 \notin 2\Z$ (impossible), whereas $-\frac{1}{3} = -\frac{5}{15}$ forces $S_5 = -4$ (five $-1$s and one $+1$ among the $6$ orbits).
+
+All $30$ order-$4$ elements of $\SL(2,\F_5)$ are conjugate to $g_5 = \mathrm{diag}(2,3)$, so we may fix $g_5 = \mathrm{diag}(2,3)$ and $g_7^2 = S_7$ by local Clifford conjugation. Testing all $6$ sign vectors with $S_5 = -4$ in exact $\Q(\zeta_5)$ arithmetic (\texttt{verify\_round249.py}) shows that $\Pi_5 = 3\rho_5$ satisfies $\Pi_5^2 = \Pi_5$ if and only if the unique $+1$ orbit is either $\{(0,k)\}_{k=1}^4$ or $\{(k,0)\}_{k=1}^4$. Since the Fourier transform $S_5 = \bigl(\begin{smallmatrix} 0 & 1 \\ 4 & 0 \end{smallmatrix}\bigr)$ normalizes $\langle g_5 \rangle$ and swaps these two orbits, we may fix the orbit $\{(0,k)\}$, which gives exactly
+\[
+\Pi_5 = |0\rangle\langle 0| + P_5^-.
+\]
+By Schmidt equivariance under $P_5 \otimes U_{g_7^2}$, the unique $(+1)$-eigenvector $|0\rangle \in \im(\Pi_5)$ of $P_5$ must pair with the unique $(+i)$-eigenvector $|w_1\rangle \in V_7^-$ of $U_{g_7^2}$, while $V_5^-$ pairs with $W_2 = |w_1\rangle^\perp \cap V_7^-$:
+\begin{equation}\label{eq:schmidt-c8}
+\Tr_5\!\bigl((|0\rangle\langle 0| \otimes I_7)|\psi\rangle\langle\psi|\bigr) = \frac{1}{3}|w_1\rangle\langle w_1|, \qquad
+\Tr_5\!\bigl((P_5^- \otimes I_7)|\psi\rangle\langle\psi|\bigr) = \frac{1}{3}(P_7^- - |w_1\rangle\langle w_1|).
+\end{equation}
+Now let $Z_5 = D_5(0,1)$ ($\mathrm{diag}(1,\zeta_5,\zeta_5^2,\zeta_5^3,\zeta_5^4)$). Direct exact verification in $\Q(\zeta_5)$ confirms that for $k \in \{1,2\}$:
+\begin{enumerate}
+\item $\Pi_5 Z_5^k \Pi_5$ is Hermitian (since $Z_5|0\rangle = |0\rangle$ and on the orthonormal basis $\frac{|1\rangle - |4\rangle}{\sqrt{2}}, \frac{|2\rangle - |3\rangle}{\sqrt{2}}$ of $V_5^-$, $Z_5$ is diagonal with real entries $\cos(2\pi/5), \cos(4\pi/5)$); and
+\item $\frac{1}{2}\Pi_5(Z_5 + Z_5^2)\Pi_5 = |0\rangle\langle 0| - \frac{1}{4}P_5^-$ (since $\cos(2\pi/5) + \cos(4\pi/5) = -\frac{1}{2}$).
+\end{enumerate}
+Since $P_7^- D_7(u) P_7^-$ is also Hermitian for every $u \in \F_7^2 \setminus \{0\}$, the compressed operators $(\Pi_5 \otimes P_7^-)(Z_5^k \otimes D_7(u))(\Pi_5 \otimes P_7^-)$ are Hermitian for $k \in \{1,2\}$. Hence $\langle\psi|Z_5 \otimes D_7(u)|\psi\rangle$ and $\langle\psi|Z_5^2 \otimes D_7(u)|\psi\rangle$ are both \emph{real}, and by the WH SIC condition \eqref{eq:sic} both lie in $\{+\frac{1}{6}, -\frac{1}{6}\}$. Averaging them and substituting \eqref{eq:schmidt-c8} together with $\Tr(P_7^- D_7(u)) = -\frac{1}{2}$ yields
+\begin{align*}
+\frac{1}{2}\Bigl(\langle\psi|Z_5 \otimes D_7(u)|\psi\rangle + \langle\psi|Z_5^2 \otimes D_7(u)|\psi\rangle\Bigr)
+&= \frac{1}{3}\langle w_1|D_7(u)|w_1\rangle - \frac{1}{12}\Bigl(-\frac{1}{2} - \langle w_1|D_7(u)|w_1\rangle\Bigr) \\
+&= \frac{5}{12}\langle w_1|D_7(u)|w_1\rangle + \frac{1}{24}.
+\end{align*}
+The left-hand side lies in $\{-\frac{1}{6}, 0, +\frac{1}{6}\} \subset \Q$, forcing $\langle w_1|D_7(u)|w_1\rangle \in \Q$, which contradicts Lemma~\ref{lem:w1} for every $u \in \F_7^2 \setminus \{0\}$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:c4c2} (Exclusion of All \texorpdfstring{$C_4 \times C_2$}{C4 x C2} Subgroups)}
+
+\begin{proof}[Proof of Theorem~\ref{thm:c4c2}]
+Suppose a WH SIC fiducial $|\psi\rangle \in \C^{35}$ is stabilized by a subgroup $H \cong C_4 \times C_2 \le \SL(2,\F_5) \times \SL(2,\F_7)$. Since $H$ contains three involutions and $Q_8 \times Q_{16}$ has only three involutions in total, $H$ must contain the full Klein-four subgroup $V_4 = \langle (-I_5, I_7), (I_5, -I_7) \rangle$ (and in particular global parity $-I_{35} = (-I_5,-I_7)$). Let $g = (g_5, g_7) \in H$ be an element of order $4$.
+\begin{itemize}
+\item If $\ord(g_5) \in \{1,2\}$ and $\ord(g_7) = 4$, then multiplying $g$ by $(-I_5, I_7) \in H$ if $\ord(g_5) = 2$ yields $(I_5, g_7) \in H$, excluded by \cite[Theorem~2]{wangE82}.
+\item If $\ord(g_5) = 4$ and $\ord(g_7) \in \{1,2\}$, then multiplying $g$ by $(I_5, -I_7) \in H$ if $\ord(g_7) = 2$ yields $(g_5, I_7) \in H$, excluded by \cite[Theorem~2]{wangE82}.
+\end{itemize}
+Hence $\ord(g_5) = \ord(g_7) = 4$. Since $V_4 \le H$ stabilizes $|\psi\rangle$, $|\psi\rangle$ lies in a single pure parity sector $V_5^{\epsilon_5} \otimes V_7^{\epsilon_7}$. By Lemma~\ref{lem:rho7}, $\operatorname{rank}(\rho_5) \ge 3 > 2 = \dim V_5^-$ forces $\epsilon_5 = +1$ ($\rho_5 = \frac{1}{3}P_5^+$), and $(I_5, -I_7) \in \langle g, V_4 \rangle$ with $\ord(g_7) = 4$ forces $\epsilon_7 = -1$ ($\rho_7 = \frac{1}{3}P_7^-$).
+
+By local Clifford conjugation we fix $g_5 = \mathrm{diag}(2,3)$ and $g_7 = S_7$. On $V_5^+$ ($\dim = 3$), the permutation lift $(U_{g_5})_{jk} = \delta_{j,\,2k \bmod 5}$ has eigenvalues $\{+1,+1,-1\}$ and unique $(-1)$-eigenvector $|v_-\rangle = \frac{1}{2}(|1\rangle + |4\rangle - |2\rangle - |3\rangle) \in \Q^5$; its rank-$1$ projector $P_{v_-} = \frac{1}{2}P_5^+(I_5 - U_{g_5})$ has rational entries. On $V_7^-$ ($\dim = 3$), $U_{g_7} = F_7$ has eigenvalues $\{+i,-i,-i\}$ with unique $(+i)$-eigenvector $|w_1\rangle$ (Lemma~\ref{lem:w1}). By Schmidt equivariance under $U_{g_5} \otimes U_{g_7}$, $|v_-\rangle$ must pair with $|w_1\rangle$, so
+\[
+\Tr_5\!\bigl((P_{v_-} \otimes I_7)|\psi\rangle\langle\psi|\bigr) = \frac{1}{3}|w_1\rangle\langle w_1|.
+\]
+Taking the trace against $D_7(u)$ for any $u \in \F_7^2 \setminus \{0\}$ and expanding $P_{v_-}$ in the Weyl--Heisenberg basis $\{D_5(u_5)\}_{u_5 \in \F_5^2}$ gives
+\begin{equation}\label{eq:disjoint}
+\frac{1}{3}\langle w_1|D_7(u)|w_1\rangle = \frac{1}{5}\sum_{u_5 \in \F_5^2} \Tr\!\bigl(P_{v_-} D_5(u_5)^\dagger\bigr)\,\langle\psi|D_5(u_5) \otimes D_7(u)|\psi\rangle.
+\end{equation}
+Because $-I_{35} \in V_4 \le H$, every WH trace $\langle\psi|D_5(u_5) \otimes D_7(u)|\psi\rangle$ is real and lies in $\{\pm\frac{1}{6}\} \subset \Q$. Since $P_{v_-} \in M_5(\Q)$ and $D_5(u_5)^\dagger \in M_5(\Q(\zeta_5))$, the entire right-hand side of \eqref{eq:disjoint} lies in $\Q(\zeta_5)$. By Lemma~\ref{lem:w1}, the left-hand side lies in $\Q(\zeta_7) \setminus \Q$. Since $\gcd(5,7) = 1$, the cyclotomic fields $\Q(\zeta_5)$ and $\Q(\zeta_7)$ are linearly disjoint over $\Q$, i.e.\ $\Q(\zeta_5) \cap \Q(\zeta_7) = \Q$, yielding an immediate contradiction.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Exact $\Q(\zeta_5)$ and $\Q(\zeta_7)$ certification summary (\texttt{verify\_round249.py}, $3/3$ byte-identical runs).}
+\label{tab:cert}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Quantity / Identity & Certified Exact Value \\
+\midrule
+$\SL(2,\F_5)$ structure & $|\SL(2,\F_5)| = 120$; unique ord-$2$; single ord-$4$ class ($30$); $0$ ord-$8$ \\
+$\SL(2,\F_7)$ structure & $|\SL(2,\F_7)| = 336$; unique ord-$2$; single ord-$4$ class ($42$); $84$ ord-$8$ \\
+Idempotent $\Pi_5 = 3\rho_5$ ($S_5 = -4$) & $2/6$ orbits idempotent: $(0,1)$ and $(1,0)$ ($S_5$-conjugate) \\
+$Z_5$-compression on $\Pi_5 = |0\rangle\langle 0| + P_5^-$ & $\Pi_5 Z_5^k \Pi_5$ Hermitian; $\frac{1}{2}\Pi_5(Z_5+Z_5^2)\Pi_5 = |0\rangle\langle 0| - \frac{1}{4}P_5^-$ \\
+$P_{w_1} = \frac{1}{2}P_7^-(I_7 - iF_7)$ in $\Q(\zeta_7)$ & $P_{w_1}^2 = P_{w_1} = P_{w_1}^\dagger$, $\Tr(P_{w_1}) = 1$ \\
+All $48$ traces $x(u) = \langle w_1|D_7(u)|w_1\rangle$ & $3$ real cubic irrationals ($\times 16$), $64x^3 + 32x^2 - 4x - 1 = 0$ \\
+Self-AST audit & $0$ forbidden imports, $0$ float/complex calls or literals \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+{\raggedright
+\begin{thebibliography}{9}
+
+\bibitem{wangE82}
+X.~Wang, \emph{Klein-Four Rigidity and Pure-Local Order-$4$ Exclusion for Weyl--Heisenberg SIC-POVMs} (E/82), pinned commit \texttt{dd6b4c53}, \url{https://github.com/vexpaer/justsomepaper/tree/dd6b4c53ace101dac5f34b87def2bd820050d820/papers/wh29-order15-fusion-frames/klein-four-rigidity}.
+
+\bibitem{wangE85}
+X.~Wang, \emph{Full-Parity Order Caps for Weyl--Heisenberg SIC-POVM Stabilizers} (E/85), pinned commit \texttt{c82908c3}, \url{https://github.com/vexpaer/justsomepaper/tree/c82908c3dfa37e9bcf2b92eb786f02551f11e827/papers/wh29-order15-fusion-frames/full-parity-order-caps}.
+
+\bibitem{wangE86}
+X.~Wang, \emph{Cyclotomic Parity Purity and $\mathrm{GL}_2$-Galois Invariance for Weyl--Heisenberg SIC-POVMs} (E/86), pinned commit \texttt{feb2a1c1}, \url{https://github.com/vexpaer/justsomepaper/tree/feb2a1c1c50cdc9c6e42ca4dbaa8d4a2f0b074a1/papers/wh29-order15-fusion-frames/cyclotomic-parity-purity}.
+
+\bibitem{wangR246}
+X.~Wang, \emph{Joint-Parity Eigenspace Rigidity and Quaternion Exclusion at $d = 35$} (E/87, R246), pinned commit \texttt{400f98c5}, \url{https://github.com/vexpaer/justsomepaper/tree/400f98c55cb8a5cfa3b338b94981a1509bca4a81/papers/wh29-order15-fusion-frames/quaternion-exclusion-d35}.
+
+\end{thebibliography}
+}
+
+
+\paragraph{Priority and scope.}
+We credit the established Weyl--Heisenberg Clifford representation, known SIC marginal purity and aligned-SIC parity/entanglement constructions (Appleby et al., arXiv:1707.09911), previous R241--R248 restrictions, and the stabilizer cyclicity discussion in Appleby, Flammia and Kopp, arXiv:2501.03970. The present exclusions are for the specified stabilizer subgroups and do not assert SIC existence or general stabilizer cyclicity. No independent global-priority certification or Lean formalization is claimed.
+\end{document}

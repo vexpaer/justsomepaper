@@ -1,0 +1,357 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Open Problem}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\GHZ}{\mathsf{GHZ}}
+\newcommand{\GT}{\mathsf{GT}}
+\newcommand{\CAT}{\mathrm{CAT}(0)}
+\newcommand{\MaxCut}{\mathrm{MaxCut}}
+\newcommand{\STS}{\mathrm{STS}}
+
+\title{\textbf{Exact Asymptotic GHZ Entanglement Cost and Non-Classical $\mathrm{CAT}(0)$\\
+Overhead of $3$-Uniform Hypergraph Quantum Networks,\\
+Steiner Triple Systems, and Complete Hypergraphs}}
+
+\author{vexpaer / justsomepaper Research Track}
+\date{December 13, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the asymptotic tensor rank exponent $\Gamma_{\F}(\mathcal{H}) := \log_n \widetilde{R}_{\F}(\GHZ_n(\mathcal{H}))$---equivalently, over $\mathbb{C}$, the asymptotic multipartite $\GHZ_N$ entanglement cost per copy under stochastic local operations and classical communication (SLOCC)---for fundamental families of $r$-uniform hypergraph quantum networks $\GHZ_n(\mathcal{H}) = \bigotimes_{e\in E(\mathcal{H})} \GHZ_n^{(e)}$ ($r \ge 3$) over an arbitrary base field $\F$. Whereas prior work using the Euclidean and $\CAT$ spectral geometry of the asymptotic spectrum of tensors (OpenAI Preprint~379, November~2026) resolved $2$-uniform EPR graph networks (cycles, complete graphs, prisms, tori, Möbius ladders, and the Petersen graph), for hypergraphs of uniformity $r \ge 3$ only the elementary sandwich $\MaxCut(\mathcal{H}) \le \Gamma_{\F}(\mathcal{H}) \le |E(\mathcal{H})|$ was previously known.
+
+Combining Strassen's asymptotic spectrum duality, OpenAI Preprint~379's Euclidean mean-width theorem and rectangular matrix-multiplication exponent $\Psi(a,b,c)$, and Vrana--Christandl's (2017) exact $\GHZ$-distillation reduction, we prove five main results valid over every field $\F$:
+(i) \emph{Euclidean mean-width blindness and universal shadow sandwich}: every Euclidean spectral point is bounded above by $\MaxCut(\mathcal{H})$ for all $r \ge 2$ (by Crofton's formula), while every $3$-uniform hypergraph satisfies $\MaxCut(\mathcal{H}) = \frac{1}{2}\MaxCut(\mathcal{H}^{\mathrm{sh}}) \le \Gamma_{\F}(\mathcal{H}) \le \frac{1}{2}\Gamma_{\F}(\mathcal{H}^{\mathrm{sh}})$, yielding exact $\Gamma_{\F}(\mathcal{H}) = \MaxCut(\mathcal{H})$ whenever $\Gamma_{\F}(\mathcal{H}^{\mathrm{sh}}) = \MaxCut(\mathcal{H}^{\mathrm{sh}})$---in particular for every even-order $2$-$(2m,3,\lambda)$ balanced incomplete block design (BIBD);
+(ii) \emph{exact asymptotic $\GHZ_v$ cost of every Steiner triple system $\STS(v)$ with $v \equiv 1,9 \pmod{12}$ and universal strict separation for all $\STS(v)$ ($v\ge 7$)}: for every $\STS(v)$ with $v \equiv 1,9 \pmod{12}$ (including $\mathrm{AG}(2,3)=\STS(9)$, both non-isomorphic $\STS(13)$ designs, and all infinitely many designs of these orders), $\Gamma_{\F}(\STS(v)) = \frac{v^2}{8} = \MaxCut(\STS(v)) + \frac{1}{8}$ \emph{exactly} via a universal $1$-factor link-bipartition contraction, while every $\STS(v)$ with $v \equiv 3,7 \pmod{12}$ (including the Fano plane $F_7 = \STS(7)$ and $\mathrm{PG}(3,2)=\STS(15)$) satisfies $\MaxCut + \frac{v-3}{8(v+1)} \le \Gamma_{\F}(\STS(v)) \le \MaxCut + \frac{1}{8}$;
+(iii) \emph{complete parity phase transition for $K_N^{(3)}$ and $K_{m,\dots,m}^{(3)}$}: $\Gamma_{\F}(K_{2m}^{(3)}) = m^2(m-1) = \MaxCut(K_{2m}^{(3)})$ exactly for all even $N=2m\ge 4$, while every odd $N=2m+1\ge 5$ obeys $\MaxCut + \frac{m-1}{16} \le \Gamma_{\F}(K_{2m+1}^{(3)}) \le \MaxCut + \frac{2m-1}{8}$ (with the same parity dichotomy and $\Theta(k m^3)$ non-classical overhead on complete $k$-partite $3$-uniform hypergraphs $K_{m,\dots,m}^{(3)}$);
+(iv) \emph{higher-uniformity non-classical separation for all $r\ge 3$}: the minimal non-$2$-colorable complete $r$-uniform hypergraph $K_{2r-1}^{(r)}$ strictly exceeds its Max-Cut over every field, $\Gamma_{\F}(K_{2r-1}^{(r)}) \ge \MaxCut(K_{2r-1}^{(r)}) + \frac{1}{4\binom{2r-2}{r}}$; and
+(v) \emph{exact asymptotic SLOCC irreversibility ratios}: combining our exact $\Gamma_{\F}$ formulas with Vrana--Christandl's min-cut distillation rate $\lambda(\mathcal{H})$ yields exact irreversibility ratios $\frac{v^2}{4(v-1)}$ for all $\STS(v)$ ($v\equiv 1,9\pmod{12}$) and $\frac{m^2}{2m-1}$ for all $K_{2m}^{(3)}$.
+
+All claims are strictly asymptotic (no finite-copy tensor rank or LOCC claims are made). All symbolic identities, concrete designs, and bounds are independently verified in exact rational arithmetic (\texttt{verify\_round23.py}, 5/5 suites PASS). \emph{Formalization status: Unformalized.}
+\end{abstract}
+
+\section{Introduction and Historical Context}
+
+In multipartite quantum information theory, a fundamental resource-theoretic task is converting between global $N$-party Greenberger--Horne--Zeilinger states $\GHZ_n^{(V)} = \sum_{i=1}^n |i\rangle^{\otimes N}$ and networks of smaller-subset shared GHZ states $\GHZ_n(\mathcal{H}) = \bigotimes_{e\in E(\mathcal{H})} \GHZ_n^{(e)}$ defined by an $r$-uniform hypergraph $\mathcal{H}=(V,E)$ on $N=|V|$ parties. In the \emph{distillation} direction ($\GHZ_n(\mathcal{H}) \to \GHZ_n^{(V)}$), Vrana and Christandl~(2017) \cite{VC2017} established a complete solution under asymptotic SLOCC: the optimal distillation rate (asymptotic subrank exponent $\log_n \widetilde{Q}_{\F}(\GHZ_n(\mathcal{H}))$) equals the global hypergraph min-cut $\lambda(\mathcal{H}) = \min_{\emptyset\neq S\subsetneq V} |E_{\mathcal{H}}(S,S^c)|$.
+
+The dual \emph{formation} direction ($\GHZ_n^{(V)} \to \GHZ_n(\mathcal{H})$)---equivalently, the asymptotic tensor rank exponent
+\[
+\Gamma_{\F}(\mathcal{H}) \;:=\; \log_n \widetilde{R}_{\F}\bigl(\GHZ_n(\mathcal{H})\bigr)
+\]
+over an arbitrary field $\F$---is dramatically harder. For $2$-uniform graphs ($r=2$, networks of bipartite EPR pairs), the breakthrough $\CAT$ and Euclidean spectral geometry of OpenAI Preprint~379 (November~24, 2026) \cite{OpenAI379} enabled exact evaluations for complete graphs $K_N$ \cite{Zhou2026}, odd cycles $C_m$ \cite{Anand2026,WCLG2026}, small graphs \cite{Tomar2026}, the Petersen graph \cite{Bronder2026}, and multi-ring/toroidal/prism/Möbius repeater networks. For $r$-uniform hypergraphs with $r \ge 3$, however, even the simplest non-$2$-colorable families---such as complete $3$-uniform hypergraphs $K_N^{(3)}$, the Fano plane $F_7$, and Steiner triple systems $\STS(v)$---remained open, with only the elementary bounds $\MaxCut(\mathcal{H}) \le \Gamma_{\F}(\mathcal{H}) \le |E(\mathcal{H})|$ recorded in the literature \cite{Zhou2026}.
+
+\subsection{Scope: Asymptotic vs.\ Finite-Copy Claims}
+Every evaluation of $\Gamma_{\F}(\mathcal{H})$ in this paper concerns the \emph{asymptotic} tensor rank $\widetilde{R}_{\F}(T) = \lim_{k\to\infty} R_{\F}(T^{\otimes k})^{1/k}$ (asymptotic SLOCC convertibility over $\F$). We make no claim about single-copy ($k=1$) or fixed-finite-copy tensor rank $R_{\F}(\GHZ_n(\mathcal{H}))$, nor about deterministic LOCC rates.
+
+\section{Preliminaries and the Five-Step Reduction Chain}
+
+Let $\mathcal{H}=(V,E)$ be an $r$-uniform hypergraph (possibly a multihypergraph) on $N=|V|$ vertices ($r \ge 2$). For any bipartition $(S, S^c)$ ($\emptyset \neq S \subsetneq V$), a hyperedge $e\in E$ is \emph{cut} by $S$ if $e\cap S\neq\emptyset$ and $e\cap S^c\neq\emptyset$. Define
+\[
+\lambda(\mathcal{H}) := \min_{\emptyset\neq S\subsetneq V} |E_{\mathcal{H}}(S,S^c)|,
+\qquad
+\MaxCut(\mathcal{H}) := \max_{\emptyset\neq S\subsetneq V} |E_{\mathcal{H}}(S,S^c)|.
+\]
+For a $3$-uniform hypergraph $\mathcal{H}=(V,E)$, its \emph{$2$-shadow multigraph} $\mathcal{H}^{\mathrm{sh}}$ on vertex set $V$ replaces each triple $e=\{u,v,w\}\in E$ by the three edges $\{u,v\},\{v,w\},\{w,u\}$ (with multiplicities summed).
+
+\begin{lemma}[Cut-Doubling Identity for $3$-Uniform Hypergraphs]\label{lem:cut-doubling}
+For every $3$-uniform hypergraph $\mathcal{H}=(V,E)$ and every bipartition $(S, S^c)$ of $V$,
+\[
+\bigl|E_{\mathcal{H}^{\mathrm{sh}}}(S, S^c)\bigr| \;=\; 2\,\bigl|E_{\mathcal{H}}(S, S^c)\bigr|.
+\]
+In particular, $\lambda(\mathcal{H}) = \frac{1}{2}\lambda(\mathcal{H}^{\mathrm{sh}})$ and $\MaxCut(\mathcal{H}) = \frac{1}{2}\MaxCut(\mathcal{H}^{\mathrm{sh}})$.
+\end{lemma}
+
+\begin{proof}
+A triple $e=\{u,v,w\}$ has either $0$ or $3$ vertices in $S$ (monochromatic: $0$ of its $3$ shadow edges cross $S$) or $1$ or $2$ vertices in $S$ (cut: exactly $2$ of its $3$ shadow edges cross $S$). Summing over $e\in E$ gives the identity.
+\end{proof}
+
+\subsection{The Five-Step Reduction Chain}
+
+\begin{theorem}[Five-Step Hypergraph Spectral-Geometry Hierarchy]\label{thm:hierarchy}
+Let $\mathcal{H}=(V,E)$ be a hypergraph on $N$ parties and $\F$ an arbitrary field. Let $\Delta(\mathcal{T}_N)$ denote the asymptotic spectrum of $N$-party tensors over $\F$, normalized by $c_\phi(V) := \log_n \phi(\GHZ_n^{(V)}) = 1$, with $c_\phi(e) := \log_n \phi(\GHZ_n^{(e)})$ and pairwise EPR distances $\delta_\phi(u,v) := \log_n \phi(\mathsf{EPR}_n^{(u,v)})$. Then:
+\begin{enumerate}
+\item \emph{(Euclidean Mean-Width Blindness, all $r\ge 2$):} For every Euclidean spectral point $\phi_x\in\Delta(\mathcal{T}_N)$ realized by points $x_1,\dots,x_N\in\R^D$ via Theorem~1.1 of OpenAI Preprint~379 \cite{OpenAI379} (where $c_{\phi_x}(e) = \operatorname{mw}_{\mathrm{norm}}(\operatorname{conv}\{x_v : v\in e\})$ normalized by $\operatorname{mw}_{\mathrm{norm}}(\operatorname{conv}\{x_v : v\in V\})=1$),
+\[
+\log_n \phi_x\bigl(\GHZ_n(\mathcal{H})\bigr) \;=\; \sum_{e\in E(\mathcal{H})} c_{\phi_x}(e) \;\le\; \MaxCut(\mathcal{H}).
+\]
+\item \emph{(Universal Shadow Sandwich, $r=3$):} For every $3$-uniform hypergraph $\mathcal{H}$ and every field $\F$,
+\begin{equation}\label{eq:shadow-sandwich}
+\MaxCut(\mathcal{H}) \;=\; \frac{1}{2}\MaxCut(\mathcal{H}^{\mathrm{sh}}) \;\le\; \Gamma_{\F}(\mathcal{H}) \;\le\; \frac{1}{2}\Gamma_{\F}(\mathcal{H}^{\mathrm{sh}}).
+\end{equation}
+\item \emph{(3-Block Rectangular Spectral Lower Bound, all $r\ge 2$):} For any $3$-partition $V = A \sqcup B \sqcup C$, let $z$ be the number of hyperedges meeting all three blocks, and let $e_{AB}, e_{AC}, e_{BC}$ be the numbers of hyperedges meeting exactly the indicated two blocks. Then
+\begin{equation}\label{eq:3block}
+\Gamma_{\F}(\mathcal{H}) \;\ge\; z + \Psi(e_{AB}, e_{AC}, e_{BC}),
+\end{equation}
+where for $r_1\ge r_2\ge r_3\ge 0$ sorting $(e_{AB}, e_{AC}, e_{BC})$,
+\[
+\Psi(a,b,c) \;=\; \begin{cases}
+r_1 + r_2 + \dfrac{[(r_1+r_2)r_3 - r_1 r_2]_+^2}{4\,r_1 r_2 r_3}, & r_3 > 0,\\[8pt]
+r_1 + r_2, & r_3 = 0.
+\end{cases}
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We verify each link of the five-step chain:
+\begin{itemize}
+\item \emph{Steps 1--2 (Hypergraph SLOCC cost $\leftrightarrow$ Strassen duality \cite{Strassen1988}):} $\Gamma_{\F}(\mathcal{H}) = \sup_{\phi\in\Delta(\mathcal{T}_N)} \sum_{e\in E(\mathcal{H})} c_\phi(e)$. Flattening ranks $\phi_S$ give $c_{\phi_S}(e) = \mathbf{1}_{e\text{ cut by }S}$, yielding $\Gamma_{\F}(\mathcal{H}) \ge \MaxCut(\mathcal{H})$.
+\item \emph{Step 3 (Euclidean mean-width blindness via Crofton's formula):} For $x_1,\dots,x_N\in\R^D$, the normalized mean width of any subset $e\subseteq V$ is
+\[
+\operatorname{mw}_{\mathrm{norm}}\bigl(\operatorname{conv}\{x_v : v\in e\}\bigr) \;=\; c_D \int_{S^{D-1}} \Bigl(\max_{v\in e}\langle x_v,\theta\rangle - \min_{v\in e}\langle x_v,\theta\rangle\Bigr)\,d\sigma(\theta).
+\]
+For every fixed unit direction $\theta\in S^{D-1}$, ordering the projections $t_{(1)} \le \cdots \le t_{(N)}$ writes the $1$-dimensional span $\max_{v\in e} t_v - \min_{v\in e} t_v = \sum_{j=1}^{N-1} (t_{(j+1)}-t_{(j)})\,\mathbf{1}_{e\text{ cut by }S_j}$, where $S_j = \{v : t_v \le t_{(j)}\}$. Summing over $e\in E$ gives $\sum_{e\in E} (\max_{v\in e} t_v - \min_{v\in e} t_v) \le \MaxCut(\mathcal{H}) \sum_{j=1}^{N-1}(t_{(j+1)}-t_{(j)}) = \MaxCut(\mathcal{H})(\max_{v\in V} t_v - \min_{v\in V} t_v)$. Integrating over $S^{D-1}$ proves $\sum_{e\in E} c_{\phi_x}(e) \le \MaxCut(\mathcal{H})$.
+\item \emph{Step 4 (Vrana--Christandl shadow upper bound \cite{VC2017}):} For every triple $e=\{u,v,w\}$, the $3$-party triangle graph tensor $\mathsf{GT}_n(K_3^{(e)}) = \langle n,n,n\rangle$ has asymptotic subrank $\widetilde{Q}_{\F}(\langle n,n,n\rangle) = n^2$ over every field $\F$ \cite{Strassen1988,VC2017}, i.e., $\mathsf{GT}_n(K_3^{(e)}) \ge_{\mathrm{asymp}} (\GHZ_n^{(e)})^{\otimes 2}$. Evaluating any $\phi\in\Delta(\mathcal{T}_N)$ gives $2 c_\phi(e) \le \delta_\phi(u,v) + \delta_\phi(v,w) + \delta_\phi(w,u)$. Summing over $e\in E(\mathcal{H})$ yields $\sum_{e\in E} c_\phi(e) \le \frac{1}{2}\sum_{\{u,v\}\in E(\mathcal{H}^{\mathrm{sh}})} \delta_\phi(u,v) \le \frac{1}{2}\Gamma_{\F}(\mathcal{H}^{\mathrm{sh}})$, and Lemma~\ref{lem:cut-doubling} gives the left equality in \eqref{eq:shadow-sandwich}.
+\item \emph{Step 5 (3-block contraction onto $\Psi(a,b,c)$ \cite{OpenAI379,Zhou2026}):} Grouping $V = A\sqcup B\sqcup C$ maps $\GHZ_n(\mathcal{H})$ to $\GHZ_n(A,B,C)^{\otimes z} \otimes \langle n^{e_{AB}}, n^{e_{AC}}, n^{e_{BC}}\rangle$ (discarding monochromatic hyperedges, which become scalar factors). Since grouping parties only decreases asymptotic rank, $\Gamma_{\F}(\mathcal{H}) \ge z + \Psi(e_{AB}, e_{AC}, e_{BC})$ by the exact rectangular matrix-multiplication exponent formula of OpenAI Preprint~379 / Zhou \cite[Lemma~4.17]{Zhou2026}. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{corollary}[Shadow-Collapse Theorem]\label{cor:shadow-collapse}
+If $\mathcal{H}$ is a $3$-uniform hypergraph whose $2$-shadow multigraph satisfies $\Gamma_{\F}(\mathcal{H}^{\mathrm{sh}}) = \MaxCut(\mathcal{H}^{\mathrm{sh}})$, then over every field $\F$,
+\[
+\Gamma_{\F}(\mathcal{H}) \;=\; \MaxCut(\mathcal{H}).
+\]
+In particular, for every even-order $2$-$(2m, 3, \lambda)$ BIBD $\mathcal{H}$ ($m\ge 2, \lambda\ge 1$),
+\[
+\Gamma_{\F}(\mathcal{H}) \;=\; \MaxCut(\mathcal{H}) \;=\; \frac{\lambda m^2}{2}.
+\]
+\end{corollary}
+
+\begin{proof}
+Immediate from \eqref{eq:shadow-sandwich}. For a $2$-$(2m,3,\lambda)$ BIBD, $\mathcal{H}^{\mathrm{sh}} = \lambda K_{2m}$, and by Zhou \cite{Zhou2026} $\Gamma_{\F}(K_{2m}) = \frac{(2m)^2}{4} = m^2 = \MaxCut(K_{2m})$.
+\end{proof}
+
+\section{Exact Asymptotic Cost of Steiner Triple Systems and $2$-$(v,3,\lambda)$ Designs}
+
+A \emph{Steiner triple system} $\STS(v)$ is a $2$-$(v,3,1)$ BIBD: a $3$-uniform hypergraph on $v$ vertices in which every pair of vertices lies in exactly one triple (which exists if and only if $v \equiv 1,3 \pmod{6}$, with $|E|=\frac{v(v-1)}{6}$ triples). Its $2$-shadow is the unweighted complete graph $K_v$.
+
+\begin{theorem}[Exact Asymptotic GHZ Cost of Steiner Triple Systems]\label{thm:sts}
+Let $\mathcal{H} = \STS(v)$ be any Steiner triple system of order $v \ge 7$, and let $\F$ be any field. Then $\MaxCut(\STS(v)) = \frac{v^2-1}{8}$, and:
+\begin{enumerate}
+\item \emph{(Exact Closed Form for $v \equiv 1,9 \pmod{12}$):} For every $v = 4k+1 \equiv 1,9 \pmod{12}$ ($k \ge 2$, i.e., $v = 9, 13, 21, 25, 33, \dots$) and every (not necessarily isomorphic) $\STS(v)$,
+\[
+\Gamma_{\F}\bigl(\STS(v)\bigr) \;=\; \frac{v^2}{8} \;=\; \MaxCut\bigl(\STS(v)\bigr) + \frac{1}{8}.
+\]
+\item \emph{(Universal Strict Super-MaxCut for $v \equiv 3,7 \pmod{12}$):} For every $v = 4k+3 \equiv 3,7 \pmod{12}$ ($k \ge 1$, i.e., $v = 7, 15, 19, 27, \dots$) and every $\STS(v)$,
+\[
+\MaxCut\bigl(\STS(v)\bigr) + \frac{v-3}{8(v+1)} \;\le\; \Gamma_{\F}\bigl(\STS(v)\bigr) \;\le\; \MaxCut\bigl(\STS(v)\bigr) + \frac{1}{8}.
+\]
+In particular, the Fano plane $F_7 = \STS(7)$ satisfies $\frac{97}{16} = 6.0625 \le \Gamma_{\F}(F_7) \le \frac{49}{8} = 6.125 < 7$, and $\mathrm{PG}(3,2)=\STS(15)$ satisfies $28 + \frac{3}{32} \le \Gamma_{\F}(\mathrm{PG}(3,2)) \le 28 + \frac{1}{8}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $(\STS(v))^{\mathrm{sh}} = K_v$, Lemma~\ref{lem:cut-doubling} gives $|E_{\mathcal{H}}(S,S^c)| = \frac{s(v-s)}{2}$ for every cut of size $s=|S|$, so $\MaxCut(\STS(v)) = \frac{(v-1)(v+1)}{8} = \frac{v^2-1}{8}$. By \eqref{eq:shadow-sandwich} and Zhou's exact complete-graph theorem $\Gamma_{\F}(K_v) = \frac{v^2}{4}$ \cite{Zhou2026}, we have the universal upper bound
+\[
+\Gamma_{\F}\bigl(\STS(v)\bigr) \;\le\; \frac{1}{2}\Gamma_{\F}(K_v) \;=\; \frac{v^2}{8} \;=\; \MaxCut\bigl(\STS(v)\bigr) + \frac{1}{8}.
+\]
+Fix any vertex $v_0\in V$. Because $\mathcal{H}$ is a Steiner triple system, the $(v-1)/2$ triples incident to $v_0$ partition $V\setminus\{v_0\}$ into $(v-1)/2$ pairwise disjoint pairs $P_1,\dots,P_{(v-1)/2}$ (a perfect matching).
+
+\emph{Case 1 ($v = 4k+1$):} The link matching has $2k$ pairs. Set $C = \{v_0\}$, $A = \bigcup_{i=1}^k P_i$ ($|A|=2k$), and $B = \bigcup_{i=k+1}^{2k} P_i$ ($|B|=2k$). Then:
+\begin{itemize}
+\item No triple containing $v_0$ meets both $A$ and $B$, so $z = 0$, $e_{AC} = k$, and $e_{BC} = k$.
+\item Every cross-pair $\{a,b\}\in A\times B$ lies in a unique triple of $\mathcal{H}$, which cannot contain $v_0$ (as $z=0$) and therefore contains exactly two cross-pairs from $A\times B$. Hence $e_{AB} = \frac{|A|\cdot|B|}{2} = 2k^2$.
+\end{itemize}
+Applying \eqref{eq:3block}, since $(2k^2+k)k - (2k^2)k = k^2 > 0$,
+\[
+\Gamma_{\F}\bigl(\STS(4k+1)\bigr) \;\ge\; \Psi(2k^2, k, k) \;=\; 2k^2 + k + \frac{k^4}{4(2k^2)k^2} \;=\; 2k^2 + k + \frac{1}{8} \;=\; \frac{(4k+1)^2}{8} \;=\; \frac{v^2}{8},
+\]
+matching the shadow upper bound identically.
+
+\emph{Case 2 ($v = 4k+3$):} The link matching has $2k+1$ pairs. Put $P_1,\dots,P_k$ into $A$, put $P_{k+1},\dots,P_{2k}$ into $B$, and split the last pair $P_{2k+1} = \{x,y\}$ by placing $x\in A$ and $y\in B$, with $C=\{v_0\}$. Then $|A|=|B|=2k+1$, $z=1$ (the single triple $\{x,y,v_0\}$), $e_{AC}=k$, and $e_{BC}=k$. Of the $(2k+1)^2$ pairs in $A\times B$, one is $\{x,y\}$ and the remaining $(2k+1)^2 - 1 = 4k^2+4k$ pairs lie two per triple in $A\cup B$, giving $e_{AB} = 2k^2+2k$. By \eqref{eq:3block},
+\[
+\Gamma_{\F}\bigl(\STS(4k+3)\bigr) \;\ge\; 1 + \Psi(2k^2+2k, k, k) \;=\; (2k^2+3k+1) + \frac{k}{8(k+1)} \;=\; \MaxCut + \frac{v-3}{8(v+1)}. \qedhere
+\]
+\end{proof}
+
+\begin{theorem}[General $2$-$(4k+1, 3, \lambda)$ BIBDs with Balanced Link Decomposition]\label{thm:bibd-general}
+Let $\mathcal{H}$ be a $2$-$(4k+1, 3, \lambda)$ BIBD ($k\ge 2, \lambda\ge 1$). If at some vertex $v_0\in V$, the $\lambda$-regular link multigraph $L_{v_0}$ on $V\setminus\{v_0\}$ (with edge multiplicity equal to the number of triples containing $\{v_0,u,w\}$) admits a balanced bipartition $V\setminus\{v_0\} = A\sqcup B$ ($|A|=|B|=2k$) with no edges of $L_{v_0}$ between $A$ and $B$, then over every field $\F$,
+\[
+\Gamma_{\F}(\mathcal{H}) \;=\; \frac{\lambda v^2}{8} \;=\; \MaxCut(\mathcal{H}) + \frac{\lambda}{8}.
+\]
+\end{theorem}
+
+\begin{proof}
+Setting $C=\{v_0\}$ gives $z=0$, $e_{AC}=e_{BC}=\lambda k$ (each of $A,B$ induces a $\lambda$-regular multigraph on $2k$ vertices, hence $\lambda k$ edges), and $e_{AB} = \frac{\lambda|A|\cdot|B|}{2} = 2\lambda k^2$. Thus $\Psi(2\lambda k^2, \lambda k, \lambda k) = 2\lambda k^2 + \lambda k + \frac{\lambda}{8} = \frac{\lambda(4k+1)^2}{8}$, matching the shadow upper bound $\frac{\lambda}{2}\Gamma_{\F}(K_v) = \frac{\lambda v^2}{8}$.
+\end{proof}
+
+\section{Complete Parity Phase Transition for $K_N^{(3)}$ and $K_{m,\dots,m}^{(3)}$}
+
+\begin{theorem}[Parity Phase Transition for Complete $3$-Uniform Hypergraphs]\label{thm:kn3}
+For every integer $N \ge 4$ and every field $\F$:
+\begin{enumerate}
+\item \emph{(Even $N = 2m \ge 4$):} $\Gamma_{\F}(K_{2m}^{(3)}) = \MaxCut(K_{2m}^{(3)}) = m^2(m-1)$ exactly.
+\item \emph{(Odd $N = 2m+1 \ge 5$):} $\Gamma_{\F}(K_{2m+1}^{(3)})$ strictly exceeds $\MaxCut(K_{2m+1}^{(3)}) = \frac{m(m+1)(2m-1)}{2}$:
+\[
+\MaxCut\bigl(K_{2m+1}^{(3)}\bigr) + \frac{m-1}{16} \;\le\; \Gamma_{\F}\bigl(K_{2m+1}^{(3)}\bigr) \;\le\; \MaxCut\bigl(K_{2m+1}^{(3)}\bigr) + \frac{2m-1}{8}.
+\]
+In particular, on the unique minimal non-$2$-colorable complete $3$-uniform hypergraph $K_5^{(3)}$,
+\[
+9 \;=\; \MaxCut\bigl(K_5^{(3)}\bigr) \;<\; \frac{145}{16} \;=\; 9.0625 \;\le\; \Gamma_{\F}\bigl(K_5^{(3)}\bigr) \;\le\; \frac{75}{8} \;=\; 9.375 \;<\; 10.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+$K_N^{(3)}$ is a $2$-$(N,3,N-2)$ BIBD. For even $N=2m$, Corollary~\ref{cor:shadow-collapse} gives $\Gamma_{\F}(K_{2m}^{(3)}) = \frac{(2m-2)m^2}{2} = m^2(m-1) = \MaxCut(K_{2m}^{(3)})$. For odd $N=2m+1$, the shadow upper bound \eqref{eq:shadow-sandwich} gives $\Gamma_{\F}(K_{2m+1}^{(3)}) \le \frac{(2m-1)(2m+1)^2}{8} = \MaxCut(K_{2m+1}^{(3)}) + \frac{2m-1}{8}$. For the lower bound, take the $3$-block partition $(A,B,C)$ of sizes $(m,m,1)$: then $z = m^2$, $e_{AC} = e_{BC} = \binom{m}{2} = \frac{m(m-1)}{2}$, and $e_{AB} = 2m\binom{m}{2} = m^2(m-1)$. Since $(e_{AB}+e_{AC})e_{AC} - e_{AB}e_{AC} = e_{AC}^2 > 0$ for $m\ge 2$, Theorem~\ref{thm:hierarchy} yields
+\[
+\Gamma_{\F}\bigl(K_{2m+1}^{(3)}\bigr) \;\ge\; m^2 + m^2(m-1) + \frac{m(m-1)}{2} + \frac{e_{AC}^2}{4 e_{AB}} \;=\; \frac{m(m+1)(2m-1)}{2} + \frac{m-1}{16}. \qedhere
+\]
+\end{proof}
+
+\begin{corollary}[Complete $k$-Partite $3$-Uniform Hypergraphs $K_{m,\dots,m}^{(3)}$]\label{cor:kpartite3}
+Let $K_{m,\dots,m}^{(3)}$ be the balanced complete $k$-partite $3$-uniform hypergraph ($k\ge 4$ parts of size $m\ge 1$, with all $\binom{k}{3}m^3$ triples choosing vertices from three distinct parts). Over every field $\F$:
+\begin{itemize}
+\item If $k = 2q \ge 4$ is even, then $\Gamma_{\F}(K_{m,\dots,m}^{(3)}) = \MaxCut(K_{m,\dots,m}^{(3)}) = q^2(q-1)m^3$ exactly.
+\item If $k = 2q+1 \ge 5$ is odd, then
+\[
+\MaxCut\bigl(K_{m,\dots,m}^{(3)}\bigr) + \frac{q-1}{16} m^3 \;\le\; \Gamma_{\F}\bigl(K_{m,\dots,m}^{(3)}\bigr) \;\le\; \MaxCut\bigl(K_{m,\dots,m}^{(3)}\bigr) + \frac{2q-1}{8} m^3.
+\]
+\end{itemize}
+\end{corollary}
+
+\begin{proof}
+The $2$-shadow of $K_{m,\dots,m}^{(3)}$ is $(k-2)m\cdot K_{m,\dots,m}$. For any blow-up graph $K_{m,\dots,m}$, $\MaxCut(K_{m,\dots,m}) = m^2\MaxCut(K_k)$ and $\Gamma_{\F}(K_{m,\dots,m}) = m^2\Gamma_{\F}(K_k) = \frac{k^2 m^2}{4}$ (by grouping vertices inside each part for the lower bound and summing over $m^2$ copies of $K_k$ for the upper bound). Applying \eqref{eq:shadow-sandwich} and the part-aligned $(q,q,1)$ $3$-block contraction yields both statements.
+\end{proof}
+
+\section{Higher-Uniformity Non-Classical Separation ($r \ge 3$)}
+
+\begin{theorem}[Minimal Non-$2$-Colorable Complete $r$-Uniform Hypergraphs $K_{2r-1}^{(r)}$]\label{thm:higher-r}
+For every uniformity $r \ge 3$ and every field $\F$, the minimal non-$2$-colorable complete $r$-uniform hypergraph $K_{2r-1}^{(r)}$ (with $\MaxCut(K_{2r-1}^{(r)}) = \binom{2r-1}{r} - 1$) satisfies
+\[
+\Gamma_{\F}\bigl(K_{2r-1}^{(r)}\bigr) \;\ge\; \MaxCut\bigl(K_{2r-1}^{(r)}\bigr) + \frac{1}{4\binom{2r-2}{r}} \;>\; \MaxCut\bigl(K_{2r-1}^{(r)}\bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+Partition the $2r-1$ vertices into $3$ blocks $(A,B,C)$ of sizes $(r-1, r-1, 1)$. Since $|A|=|B|=r-1 < r$ and $|C|=1 < r$, no $r$-edge is monochromatic. Exactly $e_{AC} = \binom{r-1}{r-1} = 1$ edge meets only $(A,C)$, $e_{BC} = 1$ edge meets only $(B,C)$, $e_{AB} = \binom{2r-2}{r}$ edges meet only $(A,B)$, and the remaining $z = \binom{2r-2}{r-1} - 2$ edges meet all three blocks. By \eqref{eq:3block},
+\[
+\Gamma_{\F}\bigl(K_{2r-1}^{(r)}\bigr) \;\ge\; z + \Psi(e_{AB}, 1, 1) \;=\; \Bigl(\binom{2r-2}{r-1} + \binom{2r-2}{r} - 1\Bigr) + \frac{1}{4 e_{AB}} \;=\; \MaxCut\bigl(K_{2r-1}^{(r)}\bigr) + \frac{1}{4\binom{2r-2}{r}}. \qedhere
+\]
+\end{proof}
+
+\section{Exact Asymptotic SLOCC Irreversibility of Hypergraph $\GHZ$ Networks}
+
+\begin{theorem}[Exact Asymptotic SLOCC Irreversibility]\label{thm:irreversibility}
+Let $\mathcal{I}_{\F}(\mathcal{H}) := \Gamma_{\F}(\mathcal{H}) / \log_n \widetilde{Q}_{\F}(\GHZ_n(\mathcal{H}))$ denote the asymptotic SLOCC irreversibility ratio (asymptotic $\GHZ_N$ formation cost divided by asymptotic $\GHZ_N$ distillation rate). Over every field $\F$:
+\begin{enumerate}
+\item For every Steiner triple system $\STS(v)$ with $v \equiv 1,9 \pmod{12}$ ($v \ge 9$),
+\[
+\lambda\bigl(\STS(v)\bigr) = \frac{v-1}{2}, \qquad \Gamma_{\F}\bigl(\STS(v)\bigr) = \frac{v^2}{8}, \qquad \mathcal{I}_{\F}\bigl(\STS(v)\bigr) = \frac{v^2}{4(v-1)}.
+\]
+\item For every even-order $2$-$(2m,3,\lambda)$ BIBD $\mathcal{H}$ ($m\ge 2$, including $K_{2m}^{(3)}$ with $\lambda = 2m-2$),
+\[
+\lambda(\mathcal{H}) = \frac{\lambda(2m-1)}{2}, \qquad \Gamma_{\F}(\mathcal{H}) = \frac{\lambda m^2}{2}, \qquad \mathcal{I}_{\F}(\mathcal{H}) = \frac{m^2}{2m-1}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Vrana--Christandl \cite{VC2017} (extended to arbitrary fields in \cite[Lemma~2.27]{Zhou2026}), $\log_n \widetilde{Q}_{\F}(\GHZ_n(\mathcal{H})) = \lambda(\mathcal{H})$. For any $2$-$(v,3,\lambda)$ BIBD, Lemma~\ref{lem:cut-doubling} gives $|E_{\mathcal{H}}(S,S^c)| = \frac{\lambda s(v-s)}{2}$ for $s=|S|\in\{1,\dots,v-1\}$, whose minimum is achieved at singleton cuts $s=1$, yielding $\lambda(\mathcal{H}) = \frac{\lambda(v-1)}{2}$. Combining with Theorem~\ref{thm:sts} and Corollary~\ref{cor:shadow-collapse} gives the exact ratios.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Summary of exact asymptotic $\GHZ_N$ cost $\Gamma_{\F}(\mathcal{H})$, global min-cut distillation rate $\lambda(\mathcal{H})$, and SLOCC irreversibility $\mathcal{I}_{\F}(\mathcal{H})$ verified in \texttt{verify\_round23.py}.}
+\label{tab:summary}
+\vspace{4pt}
+\begin{tabular}{lcccc}
+\toprule
+Hypergraph $\mathcal{H}$ & $\lambda(\mathcal{H})$ & $\MaxCut(\mathcal{H})$ & $\Gamma_{\F}(\mathcal{H})$ & $\mathcal{I}_{\F}(\mathcal{H})$ \\
+\midrule
+$K_{2m}^{(3)}$ ($m\ge 2$) & $(2m-1)(m-1)$ & $m^2(m-1)$ & $m^2(m-1)$ (exact) & $\frac{m^2}{2m-1}$ \\
+$K_{2m+1}^{(3)}$ ($m\ge 2$) & $m(2m-1)$ & $\frac{m(m+1)(2m-1)}{2}$ & $\bigl[\MaxCut+\frac{m-1}{16},\,\MaxCut+\frac{2m-1}{8}\bigr]$ & $\approx \frac{2m+1}{4}$ \\
+$2$-$(2m,3,\lambda)$ BIBD & $\frac{\lambda(2m-1)}{2}$ & $\frac{\lambda m^2}{2}$ & $\frac{\lambda m^2}{2}$ (exact) & $\frac{m^2}{2m-1}$ \\
+$\STS(v)$, $v\equiv 1,9\pmod{12}$ & $\frac{v-1}{2}$ & $\frac{v^2-1}{8}$ & $\frac{v^2}{8}$ (exact) & $\frac{v^2}{4(v-1)}$ \\
+$\STS(v)$, $v\equiv 3,7\pmod{12}$ & $\frac{v-1}{2}$ & $\frac{v^2-1}{8}$ & $\bigl[\MaxCut+\frac{v-3}{8(v+1)},\,\MaxCut+\frac{1}{8}\bigr]$ & $\approx \frac{v}{4}$ \\
+Fano plane $F_7 = \STS(7)$ & $3$ & $6$ & $\bigl[\frac{97}{16},\,\frac{49}{8}\bigr]$ & $\bigl[\frac{97}{48},\,\frac{49}{24}\bigr]$ \\
+$\mathrm{AG}(2,3) = \STS(9)$ & $4$ & $10$ & $\frac{81}{8}$ (exact) & $\frac{81}{32}$ \\
+$K_{2r-1}^{(r)}$ ($r\ge 3$) & $\binom{2r-2}{r-1}$ & $\binom{2r-1}{r}-1$ & $\ge \MaxCut + \frac{1}{4\binom{2r-2}{r}}$ & $> \frac{2r-1}{r}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Open Problems}
+
+\begin{problem}[Exact Cost of the Fano Plane $F_7$ and $K_5^{(3)}$]
+Determine the exact values of $\Gamma_{\F}(F_7) \in [\frac{97}{16}, \frac{49}{8}]$ and $\Gamma_{\F}(K_5^{(3)}) \in [\frac{145}{16}, \frac{75}{8}]$. In particular, does any genuinely $5$-party or $7$-party non-Euclidean $\CAT$ spectral point strictly exceed the optimal $3$-block contraction bounds $\frac{145}{16}$ and $\frac{97}{16}$, or can an improved hypergraph upper bound strictly beat the shadow ceiling $\frac{1}{2}\Gamma_{\F}(\mathcal{H}^{\mathrm{sh}})$?
+\end{problem}
+
+\begin{problem}[Even-Order Complete $r$-Uniform Hypergraphs for $r \ge 4$]
+For $r=3$, the $2$-shadow reduction is exact on $K_{2m}^{(3)}$ because $\frac{r}{4} = 1 - 2^{1-r}$ holds precisely at $r\in\{2,3\}$. For $r\ge 4$, does $\Gamma_{\F}(K_{2m}^{(r)}) = \MaxCut(K_{2m}^{(r)})$ still hold for all even $N=2m\ge 2r$?
+\end{problem}
+
+\begin{thebibliography}{99}
+
+\bibitem{OpenAI379}
+OpenAI Math Team,
+\emph{Euclidean geometry in the asymptotic spectrum of tensors},
+Preprint 379, November 24, 2026.
+\url{https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}
+
+\bibitem{Strassen1988}
+V.~Strassen,
+\emph{The asymptotic spectrum of tensors},
+J.\ Reine Angew.\ Math.\ \textbf{384} (1988), 102--152.
+
+\bibitem{VC2017}
+P.~Vrana and M.~Christandl,
+\emph{Entanglement distillation from Greenberger--Horne--Zeilinger shares},
+Commun.\ Math.\ Phys.\ \textbf{352} (2017), 621--627.
+\url{https://arxiv.org/abs/1603.03964}
+
+\bibitem{CVZ2023}
+M.~Christandl, P.~Vrana, and J.~Zuiddam,
+\emph{Universal points in the asymptotic spectrum of tensors},
+J.\ Amer.\ Math.\ Soc.\ \textbf{36} (2023), 31--79.
+
+\bibitem{Zhou2026}
+H.~Zhou,
+\emph{Asymptotic spectral geometry and the complexity of tensors},
+arXiv:2611.38525v3, December 7, 2026.
+\url{https://arxiv.org/html/2611.38525v3}
+
+\bibitem{Anand2026}
+E.~Anand,
+\emph{The asymptotic rank of the five-cycle tensor},
+arXiv:2611.36285v1, November 26, 2026.
+\url{https://arxiv.org/html/2611.36285v1}
+
+\bibitem{WCLG2026}
+Z.~Wang, Y.~Cao, B.~Li, and X.~Gao,
+\emph{Asymptotic rank of odd cycle graph tensors},
+arXiv:2611.37796, November 2026.
+
+\bibitem{Tomar2026}
+A.~Tomar,
+\emph{Euclidean prices for tensors and graphs},
+Hexagon 2612.00226v4, November 2026.
+
+\bibitem{Bronder2026}
+M.~Bronder,
+\emph{Asymptotic rank of the Petersen graph tensor},
+arXiv:2612.10117, December 2026.
+
+\end{thebibliography}
+
+\end{document}

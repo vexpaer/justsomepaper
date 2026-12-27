@@ -1,0 +1,125 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A Sixth-from-Top Reply in the Original Catch-Up Game}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the original Catch-Up game on $\{1,\ldots,N\}$, Player 1 opens with $1$.
+We prove that, for every $N\ge26$, Player 1 has a nonlosing continuation if
+Player 2 replies with $N-5$. This is an unconditional sixth-from-top
+lower-ray result, using an explicit finite symbolic certificate of 109
+states. It does not settle the unrestricted opening-one conjecture.
+\end{abstract}
+\section{Normalized game and obstruction}
+Write $(S,d)$ for the remaining positive integers and the deficit $d\ge0$
+of the player to act. A pick $x<d$ leaves that player to act with deficit
+$d-x$; a pick $x\ge d$ changes the player to act and leaves deficit $x-d$.
+At a tie either player's next pick immediately changes the player to act.
+When no picks remain, the larger score wins, or a tie is a draw.
+Call a state losing if the player to act cannot avoid defeat.
+
+The exact-deficit obstruction below is used in Cowgill's Catch-Up research
+\cite{cowgill}. We give a direct argument, without imposing uniqueness
+on the exact-deficit subset.
+
+\begin{lemma}
+Let $d>0$, and let $A\subseteq S$ be nonempty with $\sum A=d$. If $(S,d)$
+is losing, there is $w\in S\setminus A$ with $w>\max A$ such that
+$(S\setminus(A\cup\{w\}),w)$ is losing.
+\end{lemma}
+\begin{proof}
+The current player can consume all of $A$ in any order, because every
+proper partial sum is strictly below $d$. On the final pick the scores
+tie. Since the initial state was losing, the opponent has a winning
+move from the resulting tied state, i.e. an opening $w$ for which the
+stated residual state is losing. (An empty tied residual is a draw.)
+If $w<a:=\max A$, instead pick all of $A\setminus\{a\}$, then $w$, then
+$a$. The deficit before picking $w$ is $a$, so $w$ does not change the
+player to act. Picking $a$ overshoots by $w$, leaving exactly the same
+losing residual state but now with the opponent to act. This would
+give a win, contradiction. Equality is excluded by disjointness.
+\end{proof}
+
+\section{A finite uniform certificate}
+\begin{theorem}
+Let $N\ge26$. After the first player opens with $1$ and the second
+player replies with $N-5$, the first player can avoid losing.
+\end{theorem}
+\begin{proof}
+Represent a state by $(H,L,r)$, where $H$ is a set of nonnegative
+offsets and $L$ a set of small integers. The available set is
+\[
+S=\{2,\ldots,N\}\setminus(\{N-j:j\in H\}\cup L),
+\qquad d=N-r.
+\]
+The root is $(\{5\},\varnothing,6)$. The accompanying explicit
+certificate \texttt{certificate.json} stores 109 rows
+$(h,\ell,r,i,C)$, where $h,\ell$ encode $H,L$ by binary masks.
+Every row satisfies
+\[
+H\subseteq[0,13],\quad L\subseteq[2,12],\quad
+0\le r\le i\le13,\quad i\notin H,\quad
+C\subseteq[2,12]\setminus L,\quad\sum_{c\in C}c=i-r.
+\]
+Here $C$ is a list of distinct integers. Since $N\ge26$, every high
+integer $N-j$ with $j\le13$ exceeds every possible low integer.
+Thus $A=\{N-i\}\cup C$ is an available exact-deficit subset of $S$,
+with maximum $N-i$. The lemma implies that a losing row must have
+a losing child
+\[
+(H\cup\{i,j\},\ L\cup C,\ j),\qquad 0\le j<i,\ j\notin H.
+\]
+Every such child is in the certificate. A leaf has no such $j$;
+therefore it cannot be losing. Furthermore every edge increases
+$|H|$ by two. Reverse induction in this finite directed acyclic
+graph rules out loss for all rows, including the root.
+
+The complete finite verification consists of checking the displayed
+conditions for each row, checking all child memberships, and checking
+root reachability. The independent, deterministic checker
+\texttt{verify.py} performs these exact integer operations and returns
+109 reachable nodes, 118 directed edges and 38 leaves.
+No enumeration over unbounded values of $N$ is used in the inference.
+\end{proof}
+
+The certificate SHA-256 is
+\begin{center}\footnotesize\ttfamily
+3c725744d636b809d8ab8329a82b27fc8e2299a4e5ce50ee73215273133aad24
+\end{center}
+Additional integer instantiation checks are supplied only as regression
+tests. The bound $26$ is sufficient, not claimed optimal. The theorem
+covers every congruence class of $N$.
+\section{Relation to earlier work and limitations}
+The original paper and the ongoing Formal Conjectures entry describe
+the opening-one problem \cite{original,fc}. Cowgill's lower-ray work
+already treats the fourth- and fifth-from-top replies unconditionally,
+with explicit bounds $N\ge15$ and $N\ge23$, respectively
+\cite{cowgill,palomar}. The present certificate addresses the next
+reply, $N-5$, not the preceding $N-4$ theorem, and uses the
+previously established exact-sum obstruction rather than claiming a
+new general method. An earlier high-translation result for shifted
+sets does not imply a result for the original opening $1$.
+The theorem does not prove the general Catch-Up conjecture or
+cover arbitrary second replies. We do not assert exhaustive
+historical priority beyond the scoped comparison with these sources.
+\begin{thebibliography}{9}
+\bibitem{original} Original Catch-Up game paper, 2015; linked in
+the Formal Conjectures source below.
+\bibitem{fc} Google DeepMind, Formal Conjectures,
+\emph{CatchUpConjecture.lean}.\newline
+\url{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Paper/CatchUpConjecture.lean}.
+\bibitem{cowgill} B. Cowgill, Catch-Up research, especially
+\emph{Lower-ray endpoints} and \emph{Fifth endpoint}, and
+\emph{ExactSumResiduals.lean}.\newline
+\url{https://github.com/bocowgill-collaborations/catch-up-research}.
+\bibitem{palomar} Palomar Registry, entry
+PALOMAR-2026-12-04-000083-v1.\newline
+\url{https://data.palomar-registry.org/entries/PALOMAR-2026-12-04-000083-v1.json}.
+\end{thebibliography}
+\end{document}

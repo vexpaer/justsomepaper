@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this manuscript or verification code, please cite it as below."
+title: "Sharp Dimensional Dichotomy for Negative Robin Eigenvalues on Locally Deformed Half-Spaces"
+authors:
+  - family-names: "Wang"
+    given-names: "Ximing"
+date-released: 2026-12-12
+version: "1.0.0"
+repository-code: "https://github.com/vexpaer/justsomepaper/tree/main/papers/lotoreichik-robin-halfspace-dichotomy"
+abstract: "Complete resolution of AIM Open Problem 1.4 (V. Lotoreichik) establishing a sharp dimensional dichotomy for attractive Robin Laplacians on locally perturbed half-spaces: universal existence of discrete eigenvalues below -alpha^2 for arbitrary nontrivial locally perturbed Lipschitz half-spaces in d = 2, 3, and disproof with explicit Hardy-coercivity thresholds and critical coupling phase transitions in all d >= 4."

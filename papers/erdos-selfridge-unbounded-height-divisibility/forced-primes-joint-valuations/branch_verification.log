@@ -1,0 +1,6 @@
+tree 0, tag 0: L < 974069970/10^9; L35 < 218045113/10^9; direct finite integrals 41856; tail evaluations 4608
+tree 0, tag 1: L < 997035522/10^9; L35 < 203233083/10^9; direct finite integrals 69760; tail evaluations 7680
+tree 1, tag 0: L < 950752121/10^9; L35 < 233082707/10^9; direct finite integrals 41856; tail evaluations 4608
+tree 1, tag 1: L < 988346106/10^9; L35 < 270676692/10^9; direct finite integrals 41856; tail evaluations 4608
+ALL PASS 195328 direct finite-state integral checks; 21504 tail evaluations.
+

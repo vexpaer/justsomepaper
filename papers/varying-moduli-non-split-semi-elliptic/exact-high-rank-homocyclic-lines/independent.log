@@ -1,0 +1,7 @@
+L 4 m 2 matrix 48 unit 16 nonunit 32 scalar 2 entries 272 EXACT SCHUR PASS
+L 4 m 3 matrix 64 unit 16 nonunit 48 scalar 2 entries 592 EXACT SCHUR PASS
+L 4 m 4 matrix 80 unit 16 nonunit 64 scalar 2 entries 1040 EXACT SCHUR PASS
+L 4 m 5 matrix 96 unit 16 nonunit 80 scalar 2 entries 1616 EXACT SCHUR PASS
+L 8 m 3 matrix 256 unit 64 nonunit 192 scalar 3 entries 4672 EXACT SCHUR PASS
+L 8 m 5 matrix 384 unit 64 nonunit 320 scalar 3 entries 13504 EXACT SCHUR PASS
+L 8 m 9 matrix 640 unit 64 nonunit 576 scalar 3 entries 44992 EXACT SCHUR PASS

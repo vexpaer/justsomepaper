@@ -1,0 +1,200 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{colorlinks=true,pdfauthor={Ximing Wang}}
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Full Product-Span Restrictions and a Sharper Finite Spectral Lift for Mixed Traces}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 24, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct \(n\)-dimensional subspaces of symmetric and skew-symmetric
+matrices whose ordered pair products form a basis of the entire matrix
+algebra. The symmetric construction works for every \(n\ge2\), the
+skew-symmetric construction for every odd \(n\ge3\) and every even
+\(n\ge6\). The latter extends one exactly certified \(6\times6\) core by
+arbitrarily many pairs of coordinates; the exceptional size four is not
+asserted. These are actual rectangular restrictions, not merely
+flattening calculations. Separately, a different feasible asymmetric
+spectral point, and allowing singleton small parts in the same-side lift,
+improve the exact finite lower bounds for both mixed traces in dimensions
+\(22,\ldots,25\); at 22 we obtain \(486.564465>484\).
+This improves the earlier certified value \(484.024639\), but not the
+previous all-\(n\ge22\) threshold.
+\end{abstract}
+
+\section{An exact product-span restriction}
+Write \(E_{ij}\) for the matrix unit; coordinates are indexed from zero.
+For \(n\ge2\) let \(U_n(A,S,T)=\operatorname{tr}(AST)\) on arbitrary \(A\) and
+symmetric \(S,T\), and let \(V_n\) be its skew-symmetric counterpart.
+\begin{theorem}
+For every \(n\ge2\) there are symmetric subspaces \(L,R\subset\operatorname{Mat}_n(\mathbb C)\) of dimension \(n\) for which the product map
+\(L\otimes R\to\operatorname{Mat}_n(\mathbb C)\) is an isomorphism.
+The same holds with both subspaces skew-symmetric for odd \(n\ge3\) and
+even \(n\ge6\). Consequently the corresponding mixed trace restricts to
+the independent pair-label tensor with two \(n\)-labels shared with the arbitrary leg.
+At any third-order spectral point of prices \(P_{AS},P_{AT}\) its value
+is at least \(n^{P_{AS}+P_{AT}}\).
+\end{theorem}
+\begin{proof}
+Let \(\epsilon=+1\) or \(-1\), and put \(F_i=E_{i0}+\epsilon E_{0i}\) for
+\(1\le i<n\). Then
+\[
+F_iF_j=\epsilon(E_{ij}+\delta_{ij}E_{00}).
+\]
+These products span the graph of the trace of the lower square block.
+For \(\epsilon=+1\) adjoin the identity \(J\) on the lower \(n-1\) coordinates,
+zero on coordinate zero, to each list of stars. For \(\epsilon=-1\) and odd
+\(n\), adjoin instead the block-diagonal \(J\) consisting of
+\(\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)\) blocks on that
+lower square. In both cases \(J\) is invertible on the lower block,
+so \(JF_j,F_iJ\) span the two missing off-diagonal rectangles, while
+\(J^2\) has nonzero lower trace and zero \(00\) entry and therefore lies
+outside the graph. Counting gives \(n^2\) independent products.
+
+For the remaining even dimensions we give an exact integral six-dimensional
+core. Construct two lists \(S_1,\ldots,S_6\) and \(T_1,\ldots,T_6\) as follows.
+For each of the first five matrices of either list use the star \(F_i\)
+and add arbitrary lower skew entries; for the sixth use only lower skew entries.
+Our fixed entries are specified by the following completely deterministic rule:
+start \(q=1\); for each lower upper-triangle position \((u,v)\),
+\(1\le u<v\le5\), in lexicographic order, update
+\[
+q\leftarrow(1664525q+1013904223)\bmod 2^{32},
+\qquad M_{uv}=(q\bmod 7)-3,\qquad M_{vu}=-M_{uv}.
+\]
+Process all six \(S\) matrices followed by all six \(T\) matrices, without
+resetting \(q\). The accompanying integer elimination computes the rank
+of the \(36\) ordered products modulo \(1009\) as 36. The independent fraction-free elimination in \texttt{independent.py}, using row-major vectorization and lexicographic product order, gives the integer determinant
+\[ -19280770179173439103319534676337743141840\equiv844\pmod{1009}. \]
+Independence over \(\mathbb Q\) and hence \(\mathbb C\) follows.
+
+Now let \(n=6+2r\), \(r\ge1\). Extend every matrix by zeros in the \(2r\)
+extra coordinates except \(S_6,T_6\); on these extra coordinates give them
+respectively the invertible block-diagonal \(J_{\rm new}\) and
+\(tJ_{\rm new}\), with the displayed \(2\times2\) skew blocks. Append to
+each list the \(2r\) stars \(F_i\) indexed by the extra coordinates.
+
+The products of core stars (possibly with lower core perturbations) with
+extra stars in either order equal \(-E_{ij}\), and span the cross
+rectangles between the nonzero core coordinates and the extra coordinates.
+Products of an extra star and \(S_6\) or \(T_6\), in their respective orders,
+span the entire extra-to-anchor and anchor-to-extra rectangles for every
+\(t\ne0\), by invertibility. The extra-star pairs span the full extra square
+with its trace tied to the \(00\) entry. Among the \(36\) original-core
+products, all are unchanged except \(S_6T_6\), whose extra block is
+\(tJ_{\rm new}^2\). Eliminate that block by a linear combination of the
+extra-star pairs. This changes the core part of the last product by
+a scalar linear in \(t\) times \(E_{00}\), and leaves the other \(35\) core
+products unchanged. The determinant of their \(36\) core-coordinate
+vectors is therefore affine in \(t\). At \(t=0\) the determinant is
+the nonzero determinant of the certified core. Hence at least one of
+\(t=1,2\) has nonzero determinant. This choice proves independence:
+the cross rectangles, anchor rectangles, extra square and core
+products total
+\(10(2r)+2(2r)+(2r)^2+36=n^2\) independent vectors.
+This proves all even \(n\ge6\).
+
+Finally, independence of ordered products identifies the arbitrary leg,
+through the nondegenerate trace pairing, with coordinates indexed by
+the two lists. The restricted trilinear form is
+\(\sum_{i,j}A_{ij}s_i t_j\) in these new coordinates. This is exactly the
+tensor product of a pair label of dimension \(n\) on \(A,S\) and one
+on \(A,T\). No claim is made that \(V_4\) has such a full restriction.
+\end{proof}
+
+\section{A refined finite certificate}
+\begin{theorem}
+Over \(\mathbb C\), for \(a=22,23,24,25,26\) the minimum asymptotic
+rank of the two mixed traces is bounded below by, respectively,
+\(486.564465,535.438931,587.423716,641.852874,698.046299\).
+\end{theorem}
+\begin{proof}
+Zhou's third-order rectangular spectral region \cite{zhou} admits
+\(x=P_{AS}=P_{AT}=9/10,\ y=P_{ST}=9/25\):
+the Gram matrix is realized by
+\((1,0),(-4/5,3/5),(-4/5,-3/5)\), and \(2x+y=54/25\ge2\).
+Fix one such spectral point \(\phi\).
+Use the same definitions \(b_j,m_j\) as in the preceding asymmetric
+mixed-trace supplement \cite{previous}, with the product output only in
+the symmetric/skew legs. The base restrictions give \(b_2\ge2^x\),
+\(b_3\ge3\,2^{4/75}\), \(m_2\ge1\), \(m_3\ge3^{2x}\).
+For \(d+e=j\), the four graded product blocks and marginal-type lift give
+\[
+ b_j\ge 2^{\min(H(p+r,q+r),H(p,2r,q))}
+ b_d^p b_e^q (de)^{(x+y)r},\quad p+q+2r=1.
+\]
+All \(b\) splits actually used have \(d,e\ge2\).
+The same-side trace lift retains exactly four blocks of prices at least
+\(m_e,b_e d^x,b_e d^x,e^{2x}d^y\). For distributions
+\((p,w/2,w/2,z)\) with \(z=1-p-w\), the first marginal fixes both
+nonzero-grade masses and one last marginal fixes \(p\). Thus
+\[
+ m_{d+e}\ge 2^{\min(H(w/2,w/2,1-w),H(p+w/2,1-p-w/2))}
+  m_e^p (b_e d^x)^w (e^{2x}d^y)^z.
+\]
+Here \(d=1\) is allowed: the small diagonal spaces are deleted, even in
+the exterior case where the small skew space is zero. No factor \(b_1\)
+is used in this inequality. These formulas follow from the controlled
+tight support lift of Strassen \cite{strassen}, as established in
+\cite{previous}; in detail, marginal type classes admit induced
+matchings of cardinality exponential in their smallest entropy,
+and the specified masses are forced by the marginals. Additivity and
+multiplicativity then give the displayed products at one common
+spectral point, without permutation assumptions.
+
+The accompanying \texttt{verify.py} records rational distributions
+with denominator 80 and checks the corresponding recurrences at the
+fixed price exactly. Each comparison is raised to 8000; each entropy
+factor is the integer ratio \(8000^{8000}/\prod_i n_i^{n_i}\) where
+the \(n_i\) are integer marginal counts. All other exponents become
+integers. Values round down to the grid \(10^{-6}\), and floating
+estimates only propose integers: the exact integer comparisons certify
+them. The outputs are
+\[
+\begin{array}{c|rr}
+a & \text{new lower bound} &\text{previous certified bound}\\\hline
+22&486.564465&484.024639\\
+23&535.438931&533.796423\\
+24&587.423716&586.126513\\
+25&641.852874&641.031953\\
+26&698.046299&698.414886
+\end{array}
+\]
+The last row by itself gives a lower bound slightly below the previous
+one, so the best certified value at \(26\) remains \(698.414886\).
+The first four improve the preceding certificate. No general rank
+separation for \(a=21\) is proved, and the previous balanced limiting
+coefficient is unchanged.
+\end{proof}
+
+\section{Boundary and reproducibility}
+The product-span theorem is a distinct structural restriction, not a
+new claim about the largest flattening dimension, which was already
+known. The integral core and even-dimensional extension are independent
+of the finite-price certificate. An exact modular check is sufficient
+for independence over characteristic zero. The supplementary script also
+tests the extension at \(n=8,10,\ldots,18\); these finite tests are not
+the proof for all even \(n\), which is the affine determinant argument.
+A targeted search for pair-product bases of skew subspaces and
+mixed-trace tensor restrictions did not identify the same all-size
+construction. Priority is provisional. No Lean verification, exact
+asymptotic-rank equality or improvement of the general matrix
+multiplication exponent is claimed. AI assistance was used in proof
+exploration, drafting and exact certificate preparation.
+
+\begin{thebibliography}{9}
+\bibitem{zhou} H. Zhou, \emph{Asymptotic spectral geometry and the complexity of tensors},
+\href{https://arxiv.org/abs/2611.38525}{arXiv:2611.38525v3}, Theorem 1.6.
+\bibitem{strassen} V. Strassen, Degeneration and complexity of bilinear maps:
+some asymptotic spectra, J. Reine Angew. Math. 413 (1991), 127--180.
+\bibitem{previous} X. Wang, \emph{An Asymmetric Spectral Lift for Symmetric and Exterior Mixed Traces},
+\href{https://github.com/vexpaer/justsomepaper/tree/5f3bc5bca1c6c7fda493600f2033ac03d13942e7/papers/jordan-observable-algebras-albert-asymptotic-rank/asymmetric-mixed-trace}{December 24, 2026, pinned source}.
+\end{thebibliography}
+\end{document}
+

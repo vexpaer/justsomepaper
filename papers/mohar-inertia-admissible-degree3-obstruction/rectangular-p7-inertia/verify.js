@@ -1,0 +1,12 @@
+const N=128;
+function P(t){const x=Array.from({length:7},(_,i)=>(t>>i)&1),a=x[0]||x[1],b=x[2]||x[3],c=x[0]*x[1]*x[2]*x[3];return a*b-c+x[4]*x[5]*(1-a)+x[4]*x[6]*(1-b)-x[4]*x[5]*x[6]*(1-c)}
+const F=Array.from({length:N},(_,i)=>i).filter(s=>P(127^s)===1),coef=Array.from({length:N},(_,i)=>P(i));for(let j=0;j<7;j++)for(let m=0;m<N;m++)if(m&(1<<j))coef[m]-=coef[m^(1<<j)];const monos=coef.map((c,r)=>[c,r]).filter(([c])=>c);
+const fixedNeg=new Set([7,11,13,14,17,18,20,24,33,34,49,50,68,72,84,88,96,112]),vary=new Set([1,2,3,4,8,12,32,48,64,80]);
+let shiftChecks=0;
+function pop(x){let k=0;while(x){x&=x-1;k++}return k}
+for(let t=0;t<N;t++){let q=Array(N).fill(0);for(let [c,r] of monos)if((r&t)===t){let k=127^r;for(let b=k;;b=(b-1)&k){q[b]+=c*2**pop(k^b);if(b===0)break}}if(!vary.has(t)){if(fixedNeg.has(t)){if(!(q[0]<0&&q.every(v=>v<=0)))throw Error("negative certificate");}else{if(!(q[0]>0&&q.every(v=>v>=0)))throw Error("positive certificate");}shiftChecks++}}
+function exception(m){let [a,b,c,d,e,f,g]=m,X=e*f*(c+d)-c*d,Y=e*g*(a+b)-a*b;return {1:1+g*((b-1)*X-b*e*f),2:1+g*((a-1)*X-a*e*f),3:1-g*X,4:1+f*((d-1)*Y-d*e*g),8:1+f*((c-1)*Y-c*e*g),12:1-f*Y,32:1+c*d*(g*(a-1)*(b-1)-a*b),48:1+c*d*(g*(a-1)*(b-1)-a*b),64:1+a*b*(f*(c-1)*(d-1)-c*d),80:1+a*b*(f*(c-1)*(d-1)-c*d)}}
+// Both exception expressions and eigenvalue polynomials are multilinear; a direct cube evaluation proves identity.
+for(let r=0;r<N;r++){let m=Array.from({length:7},(_,i)=>(r>>i)&1),E=exception(m);for(let t of vary){let ev=0;for(let [c,R] of monos)if((R&t)===t){let z=c;for(let i=0;i<7;i++)if(!(R&(1<<i)))z*=m[i];ev+=z}if(ev!==E[t])throw Error("exception symbolic")}}
+function check(m){let V=exception(m),nminus=0;for(let t=0;t<N;t++){let e=0;for(let s of F){let term=1;for(let k=0;k<7;k++)if(s&(1<<k))term*=t&(1<<k)?-1:m[k]-1;e+=term}let sg=vary.has(t)?Math.sign(V[t]):fixedNeg.has(t)?-1:1;if(!e||Math.sign(e)!==sg)throw Error("spectrum");let mult=m.reduce((v,a,k)=>v*(t&(1<<k)?a-1:1),1);if(e<0)nminus+=mult}return nminus}
+let cases=0;function rec(a){if(a.length===7){check(a);cases++;return}for(let m=2;m<=4;m++)rec(a.concat(m))}rec([]);let z=17;for(let i=0;i<400;i++){let m=Array.from({length:7},()=>{z=(z*1664525+1013904223)>>>0;return 2+(z%75)});check(m);cases++}for(let m=2;m<=20;m++){let a=check(Array(7).fill(m));if(a!==(m===2?24:9*(m-1)**3+11*(m-1)**2))throw Error("isotropic")}console.log(JSON.stringify({cases,exactEigenvalueChecks:cases*128,diagonal:19,shiftChecks,exceptionSymbolic:1280,basisCount:F.length,monomials:monos.length}));

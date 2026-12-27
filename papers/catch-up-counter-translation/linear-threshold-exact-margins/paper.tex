@@ -1,0 +1,123 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Exact Large-Deficit and Parity-Mismatch Margins in Translated Catch-Up Intervals}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 2026}
+\hypersetup{pdfauthor={Ximing Wang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the Catch-Up scoring game on \(2m\) consecutive counters starting at \(a\), we prove that the optimal signed margin of a player trailing by \(r\) is exactly \(m-r\) whenever \(r\ge m+1\) and \(a\ge r+m-1\). The translation threshold is linear in the length and deficit, in contrast to the earlier quadratic sufficient threshold for complete game-tree stability. The proof combines an adjacent-pair response with a score--hole potential, and adapts a previously published cut-scan strategy to preserve the legal one-pick leading/trailing transitions in the original game. For parity-mismatched initial deficits $0\le r\le m$ and $a\ge2m$, we furthermore determine the absolute optimal margin to be one, and determine its sign on the boundary $r=m-1$. These results do not resolve the original tied-start conjecture.
+\end{abstract}
+\section{Notation and statement}
+The counters are distinct positive integers. The player whose turn it is takes a counter, must continue while strictly behind, and passes upon reaching or exceeding the opponent's score. If a catch-up is impossible, all remaining counters are awarded to the player who is behind; for purposes of analysis we may expand that forced award into consecutive picks. Let \(M(S,r)\) be the maximized final signed margin from the current player's perspective, with remaining counter set \(S\) and initial deficit \(r\ge0\). The game is zero-sum. For a tied initial state the designated first player takes one counter. The large-deficit theorem uses positive deficits; the second theorem includes the tied state.
+
+\begin{theorem}\label{main}
+For integers \(m\ge1\), \(r\ge m+1\), and \(a\ge r+m-1\), the actual physical game satisfies
+\[
+ M(\{a,a+1,\ldots,a+2m-1\},r)=m-r.
+\]
+\end{theorem}
+This concerns play with arbitrary opposing picks and legal turns, not merely a symbolic limiting game. The deficit-matched draw theorem of Martinez~\cite{cairn} concerns \(0\le r\le m\), \(r\equiv m\pmod2\), \(a\ge2m-1\); that earlier theorem already proves the parity-compatible tied-start result for all sufficiently large translations. The present theorem treats the distinct range \(r>m\). The potential and cut-scan method below are explicitly adapted from \cite{cairn}. The earlier translation-stability result of~\cite{translation} gives a different sufficient threshold, \(a\ge r+m(m-1)\), for a fixed entire game tree.
+
+\section{Upper bound: a legal physical pairing strategy}
+Call the initially trailing player \(A\), and the other player \(B\). Partition the counters into \(m\) adjacent pairs. Whenever \(A\) picks a member of a pair, \(B\) picks its mate. We show that this reply is always legal and that a complete pair is removed at each such round.
+
+At a round with \(q\ge1\) pairs left, the deficit \(d\) of \(A\) is at least \(q\) and at most \(r+m-q\). Initially these follow from \(r\ge m+1\). The upper bound implies \(d\le a\) by the hypothesis on \(a\). Thus any first pick of \(A\) catches up. The reply by \(B\) from the same pair catches up because the score difference after both picks is a deficit \(d'\) of \(A\) satisfying \(d-1\le d'\le d+1\). The same bounds hold with \(q-1\) in place of \(q\). At termination \(d_{\rm final}\ge r-m\). This proves the upper bound \(M\le m-r\).
+
+\section{Lower bound: signed potential and controlled catches}
+Write \(c=m-r\le-1\), and use \(D=\mathrm{score}(A)-\mathrm{score}(B)\) for the signed score difference. We will prove that \(A\) has a strategy ensuring \(D_{\rm final}\ge c\). Group picks into rounds of two, where the first picker may be either seat. At every nonterminal round reached by the strategy we prove that the first pick catches up: it suffices to show \(|D|\le\min R\), where \(R\) is the remaining set. Hence each round assigns exactly one counter to each player. If the scores tie between rounds, the normal turn rule determines the next picker; the argument accommodates either possibility.
+
+Let \(q=|R|/2\), and \(E\) be the sum of the gaps of the consecutive sorted pairs in \(R\). Let the unit cuts inside the range of \(R\) be colored green when an odd number of remaining counters lie weakly to their left, and red otherwise. Thus each gap between consecutive remaining counters is monochromatic, and \(E\) counts the green cuts. Let \(H\) count the number of absent integers in the red gaps (a red gap of length \(b\) contributes \(b-1\)). In particular
+\[
+ E+H=q+\#\{\text{absent integers strictly inside the range of }R\}.
+\]
+Initially \(E+H=m\). Deleting an extreme and another counter preserves \(E+H\le m\), as \(q\) decreases by one and there is at most one new interior hole. Also \(E\ge q\) and
+\begin{equation}\label{parity}
+ D\equiv E+c\pmod2.
+\end{equation}
+Indeed the parity of the final total signed score is \(m-r=c\pmod2\), and the remaining counter sum has parity \(E\).
+
+If \(A\) takes \(x\), \(B\) takes \(y\), and the interval of cuts between them contains \(g\) green and \(s\) red units before deletion, the changes to \(D-E\) and \(D+E\), respectively, are
+\begin{equation}\label{cut}
+ (2g,2s)\quad(x>y),\qquad
+ (-2s,-2g)\quad(x<y).
+\end{equation}
+This follows by deleting both counters, which flips exactly these cuts, and using \(D'=D+x-y\). In an upward or downward scan from a remaining counter toward the first counter that crosses at least \(t\ge1\) green units, or the extreme on failure, at most \(t\) red gaps are crossed. On success the scan ends with a green gap and crosses at most \(t\) green gaps, while on failure it crosses fewer than \(t\); the colors alternate. Consequently the red units crossed are at most \(t+H\).
+
+\subsection*{Phase I: \(D<E\)}
+For nonempty \(R\), define the weighted hole count
+\[
+ P=\sum_{\substack{a\le z<h\\z\notin R}}(h-z),\qquad h=\max R,
+\]
+and put \(P=0\) for empty \(R\). During this phase the invariants are \(E+H\le m\) and
+\begin{equation}\label{pot}
+ D\ge P-q+c.
+\end{equation}
+Initially \(P=0,q=m,D=-r=c-m\), so equality holds in \eqref{pot}. From the invariants \(-r=c-m\le D<E\le m\), and therefore the first pick catches up because \(a\ge r+m-1\ge\max(r,m)\).
+
+If \(A\) is first to pick, \(A\) takes the largest counter \(h\). If \(B\) is first and selects \(h\), \(A\) takes the second largest \(z\). Both are ordinary rounds. If \(B\) starts with \(y<h\), scan upward from \(y\) with \(t=\lceil(E-D)/2\rceil\). A successful scan gives \(A\)'s response \(x\); \eqref{cut} implies
+\[
+ D'\ge E',\qquad D'+E'\le D+E+2(t+H)\le 2m+1.
+\]
+For nonempty remainder \(E'\ge1\), so \(D'\le2m\le a\); proceed immediately to Phase III, which requires no hole invariant. A failed scan uses \(x=h\) as an ordinary response and gives \(D'<E'\) by \eqref{cut}.
+
+We verify \eqref{pot} for ordinary rounds. With \(A\) taking \(h\) and \(B\) taking \(y<h\), the potential can grow by at most \(h-y-1\) (only \(y\) can become a new hole, and the new maximum is at most \(h-1\)). The margin grows by \(h-y\), and \(q\) decreases by one. This preserves \eqref{pot}. Suppose instead \(B\) takes \(h\) first and \(A\) responds with the second largest \(z\). Set \(b=h-z-1\); then the margin decreases by \(b+1\). If a hole below \(z\) exists, its contribution to \(P\) decreases by at least \(b+2\), whether or not it drops outside the new range, proving \eqref{pot}. If there are no holes below \(z\), the remaining set before the round is a consecutive initial interval together with \(h\). Here \(P=b(b+1)/2\), \(P'=0\), \(E=q+b\). The required inequality is
+\[
+ D\ge c+b+2-q.
+\]
+For \(b\ge2\), \eqref{pot} gives \(D\ge c+b+1-q\), and \eqref{parity} strengthens this by one. For \(b=0\), \(c\le-1\) and \(q\ge1\) put the right side at most zero. For \(b=1\) the same is true except \(q=1,c=-1\); there it is one and \eqref{parity} makes \(D\) odd. Since \(B\) started the round, \(D\ge0\), so all cases follow.
+
+The hole-count bound holds in every ordinary round as one extreme is deleted. On leaving Phase I after an ordinary round, \(D'\ge E'\); if \(A\) began the round then \(D\le0\) and \(D'\le2m-1\). If \(B\) began and took \(h\), then \(D'\le D<E\le m\); if \(B\) began and chose \(y<h\) and the scan failed, we remain in Phase I. Thus any nonterminal ordinary exit has \(D'\le a\le\min R'\). If the game terminates during Phase I, \eqref{pot} gives \(D_{\rm final}\ge c\). Otherwise go to Phase II or III according to the new margin.
+
+\subsection*{Phase II: \(D\ge E\) and \(D+E>2m+1\)}
+The remaining set satisfies \(E+H\le m\) and \(D\le\min R\) on entry. As \(E\ge1\), \(B\) starts the round. When \(B\) picks the smallest remaining counter, \(A\) takes the second smallest. If their gap is \(b\), the new margin grows by \(b\) and \(E\) decreases by \(b\). The new minimum, when present, grows by more than \(b\), so \(D'\le\min R'\).
+
+Otherwise \(B\) takes a counter \(y\) above the minimum. Scan downward with \(t=\lceil(D+E-(2m+1))/2\rceil\), taking the stopping counter, or the minimum on failure. The red units \(s\) satisfy
+\[
+ 2s\le2(t+H)\le D+E-2m+2H\le D-E.
+\]
+By \eqref{cut}, \(D'\ge E'\), and the margin decreases, so \(D'\le\min R'\) when applicable. On a successful scan, \(D'+E'\le2m+1\) and Phase III starts. A failed scan removes an extreme and preserves \(E'+H'\le m\). Thus every Phase II round is legal and either terminates with \(D'\ge0\), enters Phase III, or continues.
+
+\subsection*{Phase III: \(D\ge E\) and \(D+E\le 2m+1\)}
+With nonempty \(R\), \(1\le E\le D\le2m\le a\). In the adjacent-pair decomposition of the present set, \(A\) answers each first pick by \(B\) with its mate. The first pick catches up, and the response catches up because each pair gap \(b\) is at most \(E\le D\). Each pair deletion gives \(E'=E-b\) and \(D'=D\pm b\). Both inequalities defining this phase persist, so the same strategy is legal until \(D_{\rm final}\ge0\).
+
+In all cases \(A\) secures final margin at least \(c=m-r\). Together with the upper bound this proves Theorem~\ref{main}. \(\square\)
+
+\section{Parity mismatch and the upper middle boundary}
+
+\begin{theorem}\label{middle}
+Let \(m\ge1\), \(a\ge2m\), \(0\le r\le m\), and \(m-r\) be odd. Then
+\[
+ \left|M(\{a,\ldots,a+2m-1\},r)\right|=1.
+\]
+For \(m\ge2\) and \(r=m-1\) the sign is negative: \(M=-1\). For \(m=1,r=0\) it is positive.
+\end{theorem}
+\begin{proof}
+Fix either seat \(A\), with initial signed margin \(D_0=r\) or \(-r\) as appropriate, and let \(c=-1\). Since \(r\le m-1\) by the parity assumption, \(D_0<E=m\). The entire lower-bound strategy of Section 3 applies with the target \(c=-1\): initially \(D_0\ge P-q+c=-m-1\), and the parity \eqref{parity} holds from the odd total signed score. The only negative bound needed for legal paired rounds is \(D\ge c-m=-m-1\), and \(a\ge2m\ge m+1\). All subsequent inequalities in the phase proof are unchanged. Each seat therefore guarantees final margin at least \(-1\), irrespective of the tie's first picker. The value is an integer of odd parity, necessarily either \(-1\) or \(+1\).
+
+To resolve the boundary sign, assume \(m\ge2\), \(r=m-1\). Have \(B\) keep the original adjacent pairs and reply with the mate of each first pick by \(A\), as long as there are at least three pairs and the deficit is \(d=q-1\). Picking an upper member reduces this deficit by one and removes a pair, preserving \(d=q-1\). If \(A\) ever chooses a lower member, the next deficit is \(q\) with \(q-1\) pairs left. The upper-bound pairing strategy in Section 2 now gives final margin at most \(-1\). Its first picks remain legal, since the deficit is always at most \(r+m-1=2m-2\) at a nonterminal paired start, and \(a\ge2m\). If \(A\) has always selected upper members, there are eventually two adjacent pairs and \(d=1\). If \(A\) chooses a lower member here, the same argument applies.
+
+Otherwise \(A\) chooses the upper counter \(x\) of one of the last two pairs; let \(y\) be the upper counter of the other pair. Have \(B\) choose \(y\) rather than \(x-1\). Put \(g=|x-y|\ge2\). If \(x>y\), \(B\) still trails by \(g-1\), takes \(x-1\) on the same turn, and leads by \(y\); the only counter left is \(y-1\), so \(B\) finishes ahead by one. If \(x<y\), \(A\) trails by \(g+1\le2m\) with the two lower counters \(x-1,y-1\) left. Either first pick catches up, and the other belongs to \(B\); since their gap is \(g\), \(A\)'s final margin is at most \(g-(g+1)=-1\). This strategy is legal in the original game and gives the upper bound \(-1\). The first part of the proof gives the matching lower bound. For the two-counter tied game, taking the larger counter wins by one directly.
+\end{proof}
+
+Consequently, together with the already established parity-compatible draws of \cite{cairn}, the absolute optimal margin of translated even intervals is determined for every deficit in the ranges above. The sign of the general middle regime \(0\le r<m-1\) with odd \(m-r\) is not asserted here.
+
+\section{A boundary obstruction and exact checks}
+The stated threshold cannot uniformly be lowered by one: for \(m=2,\ r\ge3,\ a=r\), \(A\) takes \(r+2\) first. If \(B\) chooses \(r+3\), \(A\) can take both remaining counters, finishing ahead by \(r\). If \(B\) instead chooses \(r\) or \(r+1\), \(A\) takes \(r+3\) next, and the terminal margin is \(4-r\). Thus \(M\ge4-r>2-r\) when \(a=r+m-2\) in this family.
+The supplied JavaScript verifier uses exact integer arithmetic. It explores the lower-bound strategy against every possible opponent pick, checks the score and hole invariants and counts every signed transition, and separately solves small concrete games by the one-pick minimax recurrence. It reproduces 240 parameter cases through \(m=8\) over three shifts per deficit, with 3,323,283 lower-strategy transitions, and independently checks the full physical minimax value in 144 cases through \(m=6\); the physical upper strategy is explored in 705,078 transitions. For Theorem~\ref{middle}, 120 fixed-seat strategy cases produce 1,492,122 transitions, with 36 independent direct minimax values (including 18 boundary-line instances). All tests pass. These are proof checks rather than the basis of the theorem.
+
+\section{Scope and priority}
+The original interval conjecture remains open at initial deficit zero and arbitrary \(a=1\). In particular no new parity-compatible tied-start conclusion is claimed: the earlier large-shift draw result \cite{cairn} covers it. The adjacent-pair response and large-deficit \emph{upper} bound are simple established pairing ideas; the result here is the complete large-deficit \emph{equality} at a linear sufficient physical translation, including the explicit preservation of turn legality. The signed hole argument and the green/red scanning device are adaptations of the earlier proof \cite{cairn}, not claimed as novel tools in their own right. A targeted prior-art check did not locate this exact large-deficit formula and threshold, but priority is provisional. No Lean formalization is claimed. AI-assisted research and independent mathematical checking were used.
+
+\begin{thebibliography}{9}
+\bibitem{isaksen} A. Isaksen, M. Ismail, S. J. Brams, A. Nealen, \emph{Catch-Up: A Game in Which the Lead Alternates}, Game \& Puzzle Design 1(2) (2015), 38--49.
+\bibitem{cairn} gabrielmartinezwp, \emph{Let \(m\ge1\) and \(a\ge2m-1\) be integers}, Cairn Commons claim C-154, December 12, 2026, \url{https://cairn-commons.com/claims/C-154}. Reproduced reviews December 14 and 16, 2026.
+\bibitem{translation} X. Wang, \emph{Exact Counter-Translation Stability in Catch-Up}, December 25, 2026, \url{https://github.com/vexpaer/justsomepaper/tree/ff763d57376deae50228f08006b3c9ea4b3b5e70/papers/catch-up-counter-translation}.
+\end{thebibliography}
+\end{document}
+

@@ -1,0 +1,3 @@
+n=36: 1292 singleton pivots + residual Smith [1, 1, 1, 2]
+PASS: 1392 actual common-multiplier lifted membership comparisons
+PASS: 188 exact Smith computations, 35768 actual CRT support comparisons, 1250 two-laminar row restrictions, 255406 signed set sums

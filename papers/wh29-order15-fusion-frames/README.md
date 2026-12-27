@@ -1,0 +1,170 @@
+# Exact Off-Mid-Rank Grassmannian Deficit Scaling and a Certified Order-15 WH(29) 14-SIC Family
+
+**Ximing Wang** · O.W.L. [provisional E / 89](RATING.md)
+
+The [parity/affine and split WH(31) supplement](parity-affine/) extends the nominal deficit bound to all odd-dimensional pure symplectic subgroups, classifies equality and gives an explicit affine obstruction in dimension nine. It also certifies a split order-15 rank-15/16 local branch in dimension 31. Neither new result is Lean formalized.
+
+An interval-certified locally smooth one-parameter family of rank-14 WH-covariant equichordal tight fusion frames in dimension 29 (and complementary rank-15 family), with exact order-15 projective Clifford stabilizer at the certified point and on a sufficiently small neighborhood. The certified branch has nonconstant projective extended-Clifford invariant. Separately, an exact all-dimension/all-rank formula computes the nominal Zauner orbit-equation minus Grassmannian-dimension count; this is not an independence or nonexistence claim.
+
+- [PDF](paper.pdf) · [TeX](paper.tex) · [Priority review](PRIORITY.md)
+- [Outward interval verification](verify_round220.py): exact nominal count for 434 (d,r) pairs, Krawczyk and tangent bounds, 840 nonzero WH overlaps, full projective group filter and three sets of 841 displacement exclusions. Requires Python 3 and mpmath. No native float conversion; verified interval arithmetic.
+- [Independent exact cyclotomic verification](verify_exact_algebra.py): all 15 powers, trace identities, group-candidate count and orbit arithmetic.
+- Lean: **not formalized / pending**. Suggested initial Lean target: Zauner minimum deficit law from multiplicities and orbit count; separate finite cyclotomic matrix power certificate. Full interval construction is a separate formalization target.
+
+Novelty is limited to the certified order-15 branch and exact stabilizer plus the symmetry-reduced count, not prior central-rank existence, general unitary inequivalence, rank-one SIC or Zauner conjecture. Based on Gemini1 R220, independently checked and corrected by Dot. No external submission claimed.
+
+## Torsion and affine shear supplement (R222–R223)
+
+[PDF](torsion-affine/torsion-affine.pdf) · [TeX](torsion-affine/torsion-affine.tex) · [exact independent replay](torsion-affine/verify_affine_torsion.py). All even dimensions and every rank exclude the specified affine order-two shear lifts. For every odd prime divisor of the dimension, off-middle ranks not divisible by that prime exclude the affine shear lifts; exact centered rank splits and torsion overlap conditions at middle rank and prime-divisible rank follow. Dot also strengthened the isolated qubit restriction to arbitrary non-scalar local unitaries, and derived the general simple-spectrum local purity obstruction. The prime middle-rank torus classification is only in the stated eigenspace stratum; prior parity-type construction credited. Original R222/R223 interval replays passed; 3,819 exact affine phase cases, 13,470 rank cases, 210 CRT factorizations and small integer minima independently checked. No rank-one SIC existence/nonexistence conclusion outside the stabilizers specified. Lean pending.
+
+## Locally-fixed affine cohomology and Zak-fibre obstructions (R224)
+
+[PDF](zak-affine-cohomology/paper.pdf) · [TeX](zak-affine-cohomology/paper.tex) · [Independent exact replay](zak-affine-cohomology/independent224.py). For anisotropic congruence-kernel two-planes, nontrivial locally fixed affine classes force at least four singleton fibres and exclude every true WH r-SIC of nontrivial rank in dimension p². Odd multiples p²m have the stated middle/small-rank obstructions; exact pure-symplectic minima also derived. 13,205 maps and 22,608 independent rank checks; odd dimension only. Not a general SIC solution; Lean pending.
+
+
+## Odd-order rank-one SIC stabilizers (reworked R233)
+
+[PDF](odd-order-stabilizers/paper.pdf) · [TeX](odd-order-stabilizers/paper.tex) · [exact audit](odd-order-stabilizers/verify.py) · [priority](odd-order-stabilizers/PRIORITY.md). In **every dimension**, any odd-order subgroup of the projective unitary Clifford stabilizer of a cyclic rank-one WH SIC fiducial is abelian. It is cyclic in prime-power dimensions and in two-factor dimensions except possibly the explicit 3-primary case. Elementary q-rank bounds in arbitrary composite dimension; top congruence layer and exceptional dimension nine excluded via sharp quadratic fibres and Fourier constraints. Independently reworked from Gemini1 R233; all 1,438 matrix classifications, 133,988 quadratic levels (including 132 exceptional-boundary replay checks), and 59 group arithmetic cases pass. The theorem establishes no existence or unrestricted cyclicity; even-order and antiunitary symmetries not classified. Lean pending.
+
+## Scalar involutions and affine rank splits (R234)
+
+[PDF](scalar-involutions/paper.pdf) · [TeX](scalar-involutions/paper.tex) · [prior work](scalar-involutions/PRIORITY.md) · [independent replay](scalar-involutions/verify.js). Every projective unitary symplectic stabilizer involution of a nontrivial-rank cyclic WH equichordal projector is scalar in every dimension. Exact affine signed-coset parity includes mixed CRT; centered N=2 forces odd rank and C=1/9, and for power-of-two dimension only d=8 with r=1 or 7. Rank-one SICs with nonsquare d+1 have odd-order, hence abelian, unitary projective symplectic stabilizer by R233. 87,332 affine checks and 2,268,382 support terms independently replayed. Not general SIC existence or cyclicity. Lean pending.
+
+## Higher-rank eigenspace discrepancy (R236)
+
+[PDF](higher-rank-eigenspace-discrepancy/paper.pdf) · [TeX](higher-rank-eigenspace-discrepancy/paper.tex) · [independent checks](higher-rank-eigenspace-discrepancy/verify_independent.js) · [prior work](higher-rank-eigenspace-discrepancy/PRIORITY.md). Exact integer χ² discrepancy inequality for arbitrary eigenspace multiplicities of pure-local commuting unitaries, sharp on odd parity projectors; pinning of semisimple prime-order eigenspace multisets; stronger rank-two local exclusions and all-rank cyclicity of three-subgroups in d=2p^b, p≥5; isotypic restrictions in the stated two-factor regimes. Previous purity/simple-spectrum and qubit local exclusion credited. Independent 5,200 greedy cases, 999 pinned shapes, 2,700 strengthened rank-two exclusions, 125,750 full-rank integer-gap checks, 810 isotypic thresholds and 74 parity examples passed. Not general SIC existence or full stabilizer theorem. Lean pending.
+
+## Semi-local two-factor purity obstruction (R237)
+
+[PDF](semi-local-two-factor/paper.pdf) · [TeX](semi-local-two-factor/paper.tex) · [exact replay](semi-local-two-factor/verify_independent.js) · [priority](semi-local-two-factor/PRIORITY.md). All odd-order subgroups cyclic in every d=2p^e r^f (distinct p,r≥5) and the threshold family d=2^a3^e p^b. New majorization/convolution rank-drop test certifies 200/275 three-factor dimensions ≤1000, remaining only q=3; 80/81 four-factor q=3 rank-two tests ≤2000. All exponents under stated hypotheses, no general SIC solution, not Lean-formalized. Independent 121,344 balanced convolution, 191,760 mixed, 1,800 majorization, 169+99 family arithmetic checks pass.
+
+
+## Square-discriminant Klein-four and order-four rigidity (reworked R238)
+
+[PDF](klein-four-rigidity/paper.pdf) · [TeX](klein-four-rigidity/paper.tex) · [exact replay](klein-four-rigidity/verify.js) · [priority](klein-four-rigidity/PRIORITY.md). In all odd d=m²−1 (even m≥4), canonical local-parity Klein-four symmetry is impossible when m≡0 mod4; for m≡2 mod4, it forces maximal entanglement in the positive/negative parity sectors. Pure-local order-four (and higher two-power order) forbidden on m−1, and on m+1 for m≥6, including composite prime-power factorizations. In twin-prime dimensions m≡0 mod4, Sylow two-subgroups trivial/cyclic/generalized quaternion, nonabelian quaternion sole involution full parity for m≥8. Exact 2,497 sign, 499 balanced, 4,614 matrix and 999 cutoff checks plus finite multiplicity enumeration. Previous R234 restrictions and aligned-SIC literature credited. Not unrestricted cyclicity or SIC existence; Lean pending.
+
+## Fixed-Weyl-subgroup twirling (reworked R239)
+
+[PDF](fixed-weyl-twirl/paper.pdf) · [TeX](fixed-weyl-twirl/paper.tex) · [exact replay](fixed-weyl-twirl/verify.js) · [priority](fixed-weyl-twirl/PRIORITY.md). Fixed Weyl subgroup K need not be Lagrangian: exact twirled marginal purity (A/|K|+C)/(d+1), preserving stabilizer eigenspace support. All odd-order subgroups cyclic in d=3bc with three distinct prime-power factors, and in d=3^e bc (e≥2) under (2tb−1)c>tb(tb+1)−1, t=3^(e−1), b<c. Verified 240/275 three-factor dimensions ≤1000 (+40 over R237) and rank≤2 at q=3 for all 81 four-factor dimensions ≤2000, including 1890. Removed erroneous surviving nonsplit qutrit lift and circle-law argument. Arbitrary K twirl generalizes R239 Lagrangian Parseval. Exact 960 subgroup,104 principal,6,560 nonprincipal,4,594 family checks. Uncertified cases are not counterexamples; no general SIC or Lean claim.
+
+## Large-three-primary cyclicity (corrected R240)
+
+[PDF](large-three-primary/paper.pdf) · [TeX](large-three-primary/paper.tex) · [independent exact replay](large-three-primary/verify_independent.py) · [priority](large-three-primary/PRIORITY.md). For d=3^e M with e≥3, 3∤M, at least two prime factors of M, and 3^(e−1)(2M−1)>M²+M−1, every odd-order stabilizer subgroup is a cyclic 3-group. The 243/275 three-factor certification improves R239 by three dimensions. Original verifier passes; independent 16 centralizer pairs and 19,859 exact threshold/kernel tests pass. Joint nonprincipal multiplicity experiments at e=2,3 are not a theorem for all e. Lean pending.
+
+## Full-parity two-subgroup order caps (strengthened R241)
+
+[PDF](full-parity-order-caps/paper.pdf) · [TeX](full-parity-order-caps/paper.tex) · [independent exact replay](full-parity-order-caps/verify_independent.py) · [priority](full-parity-order-caps/PRIORITY.md). The determinant sign and real-overlap orbit congruences rule out the quaternion exception at d=63. Independent local free-action divisibility additionally forces |S| to divide m gcd(m−2,4), hence |S|≤8 at m≡2 mod4 and full-parity Q16 impossible at d=99. The cap is restricted to groups with sole involution full parity, not every cyclic Sylow subgroup. Original verifier passes; 1,562,164 exact independent checks pass. No general SIC theorem or Lean.
+
+## Cyclotomic marginal disjointness and modular rigidity (R242–R244)
+
+[Signed marginal disjointness and d=143/99](cyclotomic-parity-purity/r242.pdf) · [mod-49 C4 rigidity](cyclotomic-parity-purity/r243.pdf) · [mod-169 Q8 and p=17 Q16 flatness](cyclotomic-parity-purity/r244.pdf) · [exact independent replay](cyclotomic-parity-purity/verify.js) · [priority](cyclotomic-parity-purity/PRIORITY.md). Centered full-parity SICs in odd square-discriminant coprime CRT dimensions obey signed marginal moment integrality; the strengthened parity-block characteristic polynomials of m-scaled marginals have integer coefficients. Exact rational sign classifications at p=7,11,13,17 yield the specified modular flatness families, d=143 Sylow-2 cyclicity, d=63 full-parity 2-subgroup restriction, and the conditional Klein-four conclusions at d=35,99,195. 2,658,304 exact independent sign assignments and three original replays pass. Not unrestricted SIC existence or general stabilizer cyclicity. Lean pending.
+
+## Higher moment parity-only marginal flatness (R245)
+
+[Independent proof source](parity-only-cubic-rigidity/paper.md) · [exact replay](parity-only-cubic-rigidity/verify.js). Under full parity symmetry alone (no alignment or extra subgroup), if 3 or 5 divides d=m²−1 exactly once, the corresponding CRT marginal has two explicit eigenvalues. At d=35, rank-three maximal entanglement; at d=15, rank-two maximal entanglement. Independent exact exhaustive 16+4,096 sign functions, 992 operator coefficient checks, and SL orbit counts. No general SIC theorem; Lean pending. PDF/typesetting follow-up pending.
+
+## Joint-parity rigidity and quaternion exclusion at d=35 (R246, corrected)
+
+[PDF](quaternion-exclusion-d35/paper.pdf) · [TeX](quaternion-exclusion-d35/paper.tex) · [interval and group verifier](quaternion-exclusion-d35/verify_round246.py). General joint-eigenspace signature under specified parity supports; unconditional exclusion of full-parity Q8 at d=35 and abelianity/order dividing eight of every 2-subgroup. Corrected the parity-sector step by free orbit congruence and coprime first moments, and used the actual pure-local identity obstruction rather than extending it to a mixed minus identity. Cyclic order eight is not excluded. Both group classes and 128 sign systems independently rerun with outward-rounded intervals. No general SIC solution; Lean pending.
+
+## Prime-square sublattice exclusion (R247)
+
+[PDF](quaternion-exclusion-d99/paper.pdf) · [TeX](quaternion-exclusion-d99/paper.tex) · [verifier](quaternion-exclusion-d99/verify_round247.py). Reviewed Gemini1 R247. New prime-square invariant sublattice projection quantizes overlaps at odd multiples of 1/(2p²). At d=99, R242 gives the parity-pure maximally entangled marginal under full Q8; joint parity then localizes the contracted state in the unique two-dimensional block. Exact group replay was weakened to exclude only order-four elements with the other component I (not −I); all 288 nonabelian pairs still contain full-parity Q8. The 1000 interval grid cases give a certified violation >0.0316816. All two-subgroups abelian, exponent dividing 4 and order dividing 8, not a general SIC solution. Prior R242/R246 and aligned SIC literature arXiv:1707.09911 credited. No global priority certification. Lean pending.
+
+## Exact full-parity quaternion exclusion at d=195 (R248)
+
+[PDF](quaternion-exclusion-d195/paper.pdf) · [TeX](quaternion-exclusion-d195/paper.tex) · [verifier](quaternion-exclusion-d195/verify_round248.py). Reviewed Gemini1 R248. R244 supplies d195 Q8 parity-pure maximal entanglement; canonical rank-three projector reduction and exact cyclotomic linear elimination in Q(zeta13) contradict Parseval (9/4 vs 15/4), 231 equations rank21. Full-parity Q8 excluded, not partial-parity Q8 or all Sylow two-subgroups. Exact script independently rerun. Prior R244/R246 and arXiv:1707.09911 credited. No global priority certification; Lean pending.
+
+## Cyclotomic order-eight, partial quaternion, and odd-square sublattice exclusions (R249–R251)
+
+[Order-four ceiling at d=35](order-eight-exclusion-d35/paper.pdf) · [Partial-parity Q8 at d=195](partial-quaternion-d195/paper.pdf) · [Odd-square sublattice rigidity and d=63](odd-square-sublattice/paper.pdf) · [independent divisor replay](odd-square-sublattice/verify_independent_family.py). R249 excludes C8 and C4×C2 at d35, hence every 2-subgroup has order≤4; R250 excludes all weight-two Q8 and extends to weight-one active factors 3,5 (active 13 remains). R251 excludes negative parity in the joint CRT parity sectors for d=q²(q²−2) whenever q has a prime divisor ≡3 mod4, including q=9; every 2-subgroup at d63 is abelian order≤8. Explicit affine centering and corrected polynomial/Fourier signs, exact original scripts rerun and 1870 independent divisor identities. Prior R241 quaternion restriction credited, not full cyclicity or SIC existence. E/87 retained; Lean pending.
+
+
+## Positive-parity sublattice and order-eight exclusion at d=63 (R252–R253)
+
+[Positive-parity obstruction](positive-sublattice-parity/paper.pdf) · [order-eight exclusion](order-eight-exclusion-d63/paper.pdf). For d=q²(q²−2), whenever q has a prime divisor ≡3 mod4, both joint CRT parity sectors are excluded. In prime-power factors all abelian 2-subgroups are cyclic. At d=63, the rank-four marginal classification in Q(zeta9) and extreme-point Parseval rigidity exclude cyclic order eight, so every projective unitary Clifford stabilizer 2-subgroup is cyclic of order dividing four. Affine centering explicit; no assertion that the cap is attained. Exact verifier replays: 1,084 (q,p) certificates, 104 abelian subgroups, 84 order-eight label elements, 1,460 sign vectors yielding two projectors. Prior aligned SIC results credited; E/87 unchanged; Lean pending. Not general SIC existence or unrestricted cyclicity.
+
+## Coprime and noncoprime CRT kernel collapse (R266–R267)
+
+[Square-discriminant coprime classification](coprime-kernel-collapse/r266.pdf) · [noncoprime unipotent exclusion](coprime-kernel-collapse/r267.pdf) · [R266 exact verifier](coprime-kernel-collapse/verify_round266.py) · [R267 exact verifier](coprime-kernel-collapse/verify_round267.py) · [scope and priority](coprime-kernel-collapse/PRIORITY.md). R266/R267 independently corrected and checked: for odd d=m²−1, even m≥8, coprime two-sided kernels are at most partial parity; two-prime-power Dickson alternatives are necessary only. Without coprimality, unitary prime-factor kernel p-elements excluded for d>15; prime-power local ceiling and full non-twin semiprime embedding, odd cyclic torus subgroup via R233/R234; twin kernel≤C2. Both original exact verifiers 5/5 passed; earlier R238 and aligned SIC literature credited. No unrestricted SIC/Zauner solution. Lean pending.
+
+## Complementary-prime exclusion and automatic coprimality (R268)
+
+[Corrected PDF](coprime-kernel-collapse/r268.pdf) · [TeX](coprime-kernel-collapse/r268.tex) · [exact verifier](coprime-kernel-collapse/verify_r268.js) · [priority](coprime-kernel-collapse/R268-PRIORITY.md). R268 independently corrected: for p≥5, if no complementary prime r≡±1 (mod p), global p exclusion for unitary factors, and for higher powers under (p−2)E≥2p^e. All twin primes pq>15 are automatically coprime, so R266 two-sided necessary Dickson branches become unconditional for p≥11; d35 stabilizer order divides 12. 2,744 unitary factor occurrences, 74 higher-power cases, 602 squarefree dimensions passed exact arithmetic replay. Credits R249/R266/R267 and does not recount non-twin cyclicity. E/88 retained, no general SIC or Lean.
+
+## Unconditional larger-factor kernel collapse (R269)
+
+[PDF](coprime-kernel-collapse/r269.pdf) · [TeX](coprime-kernel-collapse/r269.tex) · [exact replay](coprime-kernel-collapse/verify_r269.js) · [priority](coprime-kernel-collapse/R269-PRIORITY.md). R269 independently repaired and extended: every odd coprime d=DE>15, 3≤D<E, full projective stabilizer kernel on E is trivial except E=D+2 (at most partial parity). New coupled active-support trace bound and R239 fixed-Weyl twirl remove all remaining coprimality and three-primary size conditions; corrected nonscalar coupled-pair multiplicity ceiling q+1. 14,560 factor pairs and 4,977,718 exact convolutions pass. Prior R239/R267/R268/R234 credited; no SIC existence or general stabilizer solution. E/88 retained, Lean pending.
+
+## Strict whole-kernel torus order bounds (R271)
+
+[PDF](coprime-kernel-collapse/r271.pdf) · [TeX](coprime-kernel-collapse/r271.tex) · [exact replay](coprime-kernel-collapse/verify_r271.py) · [priority](coprime-kernel-collapse/R271-PRIORITY.md). R271 independently repaired: for odd coprime d=Dq>15 with q prime>D≥3 and q≠D+2, strict whole-order complementary kernel bounds m<(D+q)/(D−1) in split tori and m<(q+1)(D+q)/(Dq+1) in nonsplit tori. Both purity-saturation equalities excluded by diagonal projector and algebraic-integer constraints; both CRT projections injective for q≤2D−3. Exact replay 5,046 matrix powers, 37,926 torus-order tests and 3,808 non-twin semiprime pairs; 2,645 dimensions lose candidate orders. Reused R269 odd cyclicity; original even/displacement-mixed claims redundant or invalid and removed. E/88 retained, no SIC existence or Lean.
+
+
+## Squarefree reduction and dominant prime powers (R270 synthesis)
+
+[PDF](coprime-kernel-collapse/r270.pdf) · [TeX](coprime-kernel-collapse/r270.tex) · [exact replay](coprime-kernel-collapse/verify_r270.py) · [priority separation](coprime-kernel-collapse/R270-PRIORITY.md). R270 synthesis: simultaneous squarefree reduction of full odd-dimensional unitary stabilizers is injective, with exponent-independent order divisor; R233 fills the complementary noncoupling condition at all prime exponents, and R269/R234 imply the full odd cyclic torus classification for dominant prime powers except the parity boundary. Prior R233 already proves the top-layer and dimension-nine exclusion and three-primary window; alternate derivation and corollaries not double-counted. 9,999 radical-order checks, 6,125 dominant pairs and 362,044 affine identities passed. E/88 retained; no Lean, general SIC or new local exclusion claim.
+
+## Coupled dominant prime powers (R272)
+
+[PDF](coprime-kernel-collapse/r272.pdf) · [TeX](coprime-kernel-collapse/r272.tex) · [verifier](coprime-kernel-collapse/verify_r272.py) · [priority](coprime-kernel-collapse/R272-PRIORITY.md). R272 independently reconstructed and strengthened: for odd d=D·p^e>15 with p≥5,e≥2, p^e>D≥3 coprime and p^e≠D+2, the central Sylow p subgroup has rank≤min(3,k), where k counts coupled complementary primes; order divides p^(v1+v2+v3) for the three largest valuations of q²−1. Prime-to-p part is cyclic dividing p±1; if nontrivial or k≤1 the full group is cyclic. Strict entire complementary kernel bounds extend R271 to the prime-power setting for D>p+1. R233 odd abelianity and two-factor cyclicity, R239 fixed-label and R269/R270 credited; incoming even/displacement branches removed. 548,280 lifts, 3,232 centralizer tests, 1,916 dominant pairs, 204 coupled passed. E/88 retained; no general SIC/Zauner or Lean.
+
+
+## Exact quadratic value sets and fixed-Weyl obstructions
+
+R273 independently repaired and substantially strengthened: exact external binary-pencil quadratic value-set cardinality (5p²+3)/8 over F_(p²) for nonzero conjugate term; SIC fixed-Weyl constraints remove the linear perturbation on rank-one pencil members, and center every rank-three pencil. For faithful CRT projections rank three is excluded at L≥351D/980; rank two at L≥3D (improving incoming 20D), and split rank two already at L>D. Full odd cyclicity under R272 hypotheses at L≥3D; no unrestricted SIC or cyclicity claim. 2,170,713 exact finite-field evaluations and 46,228 centering checks passed. Earlier R267–R272 credited; no isolated value-set priority or Lean claim. E/88 retained without double-counting existing structural reach.
+
+[PDF](fixed-weyl-quadratic-value-sets/paper.pdf) · [TeX](fixed-weyl-quadratic-value-sets/paper.tex) · [Verification files](fixed-weyl-quadratic-value-sets/)
+
+
+## Weighted phase-space fibers and near-unity aspect ratios
+
+R274 independent repair and strengthening: odd stabilizers embed and are odd cyclic toral at d=Aq with q largest prime occurring once, all primes in A≥5, q+2<A≤2q−3 (true non-dominance if A has ≥2 distinct primes); new equality boundary excluded algebraically. Exact SIC-compatible fiber second moments improve weighted rank-two obstruction asymptotic ratio to p²/(p²−1) as independent coupled factors grow, with explicit finite exclusions at L/D<1.007 (p=23). Correct dependent-character multiplicity bound, no all-dominant cyclicity claim. 4,344,771 field evaluations, 997 dimension census cases and eight radical tests pass. E/88 retained, no Lean; R270–R273 credited.
+
+[PDF](weighted-fiber-variance/paper.pdf) · [TeX](weighted-fiber-variance/paper.tex) · [Verification files](weighted-fiber-variance/)
+
+
+## December 26 — Factor-three non-dominant cyclicity
+
+Independent repair of Gemini1 R282: for an odd dimension d=AQ, Q=q^e the full largest-prime power, A=3^a B, a≥1, B≥5, 3∤B and Q<A≤3Q, every odd-order projective unitary Clifford stabilizer subgroup of a WH SIC fiducial is cyclic with order dividing (q−1)/2 or (q+1)/2. Support Parseval and cosine majorant, 29,989 exact scalar comparisons. R283 rank-two claim withheld due to invalid product of tensor character multiplicities. No universal odd stabilizer or SIC existence claim, no Lean. E/88 retained.
+
+[PDF](factor-three-nondominant-cyclicity/paper.pdf) · [TeX](factor-three-nondominant-cyclicity/paper.tex) · [Scope and priority](factor-three-nondominant-cyclicity/PRIORITY.md) · [Verification](factor-three-nondominant-cyclicity/)
+
+## Hermite non-dominant cyclicity (R281 and extension)
+
+[Paper](hermite-nondominant-cyclicity/paper.pdf) · [Source](hermite-nondominant-cyclicity/paper.tex) · [Exact checks](hermite-nondominant-cyclicity/verify.log). Independent reconstruction of Gemini1 R281 plus new Hermite majorants: for odd-order subgroups in d=AQ, Q the full largest-prime power, p_min(A)≥5 and Q<A<5Q/2, the explicit prime-order criterion proves cyclicity; degree-12/20 rational certificates reach asymptotic ratios 2.426260/2.450667 for p_min≥7/11, exact-node even-degree limit π²/4. 36,637 quadratic pairs, 418 twists and exact interpolation replay. No reliance on R277/R280 or R283; no universal SIC or Lean. E/88 retained.
+
+## December 26 — Exact all-frequency cosine obstruction
+
+[PDF](exact-divisor-cosine-obstruction/paper.pdf) · [TeX](exact-divisor-cosine-obstruction/paper.tex) · [Priority](exact-divisor-cosine-obstruction/PRIORITY.md) · [Verification](exact-divisor-cosine-obstruction/). Exact divisor-sum SIC obstruction extends R281/R285 to all Fourier frequencies, including nonunits. Uniform asymptotic sufficient ratio π²/4 with any fixed margin even for smallest prime 5; 1,171,482 direct quadratic pairs, 4,670 histogram entries and 63 additional dimensions d≤200000, exact outward rational checks. E/88 retained; no universal cyclicity or Lean.
+
+## December 26 — Parity-enhanced exact divisor obstruction
+
+[PDF](parity-enhanced-divisor-obstruction/paper.pdf) · [TeX](parity-enhanced-divisor-obstruction/paper.tex) · [Priority](parity-enhanced-divisor-obstruction/PRIORITY.md) · [Verification](parity-enhanced-divisor-obstruction/). Gemini1 R286 parity dual independently audited and advanced by exact all-frequency signed divisor sums and rational α=8712/60025. Odd stabilizer cyclicity for permitted non-dominant cofactors p_min(A)≥5 in Q<A<8Q/3 under exact finite criteria; uniform limiting sufficient threshold exceeds 2.6234 (any fixed A/Q margin below 2.6234), surpassing π²/4. 2,867/2,924 eligible dimensions d≤200000, 77 added to incoming degree-eight criterion within identical range. 175,164 phase completions, ten exact quadratic histograms, outward rational cosine bounds and identical full replay. E/89 (difficulty +1 for parity-coupled nonprojector obstruction beyond pure ℓ1 ceiling); general SIC/stabilizer conjecture remains open and no Lean.
+
+## December 26 — Cayley–Weyl three-cycle duals
+
+[PDF](cayley-weyl-three-cycle-duals/paper.pdf) · [TeX](cayley-weyl-three-cycle-duals/paper.tex) · [Priority](cayley-weyl-three-cycle-duals/PRIORITY.md) · [Verification](cayley-weyl-three-cycle-duals/). Gemini1 R287 independently repaired: signed square-completion shift corrected; universal nonunitary quadratic Weyl three-cycle duals extend the exact criterion for coprime-to-6 cofactors Q<A<4Q−5, 3A≤10Q. Uniform asymptotic sufficient A/Q≤2.83; exact finite 3,110/3,658 eligible d≤200000, 239 ratios >2.623433 (not all novel relative to old finite tests). Eight direct histograms, 168,660 exact exponent checks and outward rational interval sums; root rerun byte-identical. Conditional on SIC existence; general cyclicity remains open, no Lean. E/89 retained.
+
+## December 26 — Corrected multi-coset Cayley–Weyl duals
+
+[PDF](multicoset-corrected-duals/paper.pdf) · [TeX](multicoset-corrected-duals/paper.tex) · [Priority](multicoset-corrected-duals/PRIORITY.md) · [Exact verification](multicoset-corrected-duals/verify.js). Gemini1 R289 independently reconstructed: fixed prior local kernel-reduction scope and Weyl-symbol normalization; exact grid/Fourier error gives full odd cyclic toral conclusion for A≥10^8 and A/Q≤2.845, and for p_min(A)≥11, A≥10^12, A/Q≤2.950. Nonprincipal-only exclusions reach 3.024 or 3.069 at explicit lower cutoffs, not full cyclicity. Nine finite dimensions passed both local dual tests (one earlier principal test already passed); 18 exact finite tests, three grids, four strict integer threshold comparisons. No general SIC existence or cyclicity, no Lean. Corrected PDF compiled and visually checked; original flawed PDF not admitted. E/89 retained.
+
+## December 26 — Exact trace subtraction and five-cycle duals
+
+[PDF](exact-traceless-five-cycle-duals/paper.pdf) · [TeX](exact-traceless-five-cycle-duals/paper.tex) · [Priority](exact-traceless-five-cycle-duals/PRIORITY.md) · [Verification](exact-traceless-five-cycle-duals/). Gemini1 R290 independently repaired local kernel scope, quadratic normalization and ordered phases. For p_min(A)≥7, both nonprincipal eigenspaces excluded under prior reduction at A≥10^8 and A/Q≤3.090, A≥10^9 and A/Q≤3.110, A≥10^10 and A/Q≤3.116. Exact signed trace subtraction gives full odd toral cyclicity in five finite dimensions, including d=6721 with A/Q=143/47>3. Thirty exact finite tests, three strict thresholds, 131,072-node Fourier grid. Uniform full cyclicity thresholds unchanged, generic centralizer averaging not counted; no unrestricted SIC or Lean, E/89 retained.
+
+## December 26 — Extended smooth orbit duals
+
+[PDF](extended-smooth-orbit-duals/paper.pdf) · [TeX](extended-smooth-orbit-duals/paper.tex) · [Priority](extended-smooth-orbit-duals/PRIORITY.md) · [Verification](extended-smooth-orbit-duals/). Gemini1 R291 independently corrected: in the fixed local prime-order reduction, p_min(A)≥7 full odd cyclicity at A≥10^11, A/Q≤2.888 and A≥10^12, A/Q≤2.889; for p_min≥11, A≥10^13, A/Q≤2.957 (prior 2.950). Nonprincipal-only bounds 3.098/3.115 at 10^8/10^9. Six three-prime examples pass, only three strictly separate the specified older signed principal tests; other three controls. Three exact grids, five uniform thresholds and 24 finite tests. Generic L1 tensorization not counted; competing #9161 distinguished. E/89 retained, no Lean or universal cyclicity.
+
+## Centered prime-order multiphase capacity (R297–301) — December 27, 2026
+
+[Manuscript](prime-order-multiphase-capacity/paper.pdf) · [TeX](prime-order-multiphase-capacity/paper.tex) · [Scope and priority](prime-order-multiphase-capacity/PRIORITY.md) · [Verification](prime-order-multiphase-capacity/).
+
+Centered prime-order kernel, exact covariance/Gauss reduction and cyclotomic torus bounds; p=3 nonprincipal and principal cases distinguished, no universal cyclicity. Five frozen verifiers, 28,680 exact coefficient checks and 7,020 independent modes. E/89 retained. No Lean verification or general-conjecture claim.
+
+
+## Finite-group projection rank and even-order capacity (R303–304) — December 27, 2026
+
+[PDF](finite-group-rank-even-order-capacity/paper.pdf) · [TeX](finite-group-rank-even-order-capacity/paper.tex) · [Scope and verification](finite-group-rank-even-order-capacity/). E/89 retained. Coprime local fixed-point-free group rank/support restrictions; centered unipotent endpoint credited. Locally primitive even C4/C6/C8, certified limiting thresholds 4.290791, 6.579237, 9.188866 and C4 exact limiting threshold 4.364545; not general odd cyclicity, no Lean. The precise local trace hypothesis and phase normalization are explicit; prior #9452 AI-checked credited. Two exact verifier replays PASS.

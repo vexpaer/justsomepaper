@@ -1,0 +1,12 @@
+=== ROUND 297 PURE-INTEGER VERIFICATION SUMMARY ===
+AST purity audit       : PASS (zero float/complex/forbidden imports)
+Script SHA-256         : ac17b70093b22466d5bbdabb750df6ce649eca0d4f3f2af4ded06585827137f3
+Dyadic tower algebra   : PASS (6 moduli A in {9..39}, 2 cyclotomic-ring Gauss-sign proofs)
+Eigenspace P0/P2 (N=36): a0=0.5896, min_SOS_margin=0.000175, S_odd=3.1172, s3|f(0)|<=2.6340
+  P0/P2 capacity bounds: asymp=8.629910 (>8.62), @1024=8.434039 (>8.43)
+  P0/P2 odd 3|A cutoffs: >7.2 at A>=129, >3pi^2/4 at A>=153, >8.0 at A>=309
+Eigenspace P1    (N=36): a0=0.5539, min_SOS_margin=0.000178, S_odd=1.6770, s3|f(0)|=0.0000
+  P1    capacity bounds: asymp=9.778191 (>9.77), @1024=9.678796 (>9.67)
+  P1    odd 3|A cutoffs: >7.2 at A>=33, >3pi^2/4 at A>=39, >8.0 at A>=51
+Degenerate branch r>=2 : A/Q >= 9 (B=1) and >= 14.7000 (B>=5) > 8.63
+OVERALL STATUS         : PASS

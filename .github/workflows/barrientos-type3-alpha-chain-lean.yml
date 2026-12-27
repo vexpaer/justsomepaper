@@ -1,0 +1,65 @@
+name: Type III alpha chain Lean and release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'formalizations/barrientos-type3-alpha-chain/**'
+      - '.github/workflows/barrientos-type3-alpha-chain-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and axiom audit
+        working-directory: formalizations/barrientos-type3-alpha-chain
+        run: |
+          set -euo pipefail
+          unzip -q type3_alpha_chain_lean.zip -d lean-build
+          cd lean-build
+          lake build
+          cat > Audit.lean <<'EOF'
+          import Type3AlphaChain
+          #print axioms Type3AlphaChain.round83_master_theorem
+          #print axioms Type3AlphaChain.type2_chains_are_alpha
+          #print axioms Type3AlphaChain.type1_chains_are_alpha
+          EOF
+          lake env lean Audit.lean | tee audit.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          rows = re.findall(r"depends on axioms: \[(.*?)\]", Path("audit.log").read_text())
+          assert len(rows) == 3, rows
+          assert all(set(filter(None, map(str.strip, row.split(",")))) <= {"propext", "Classical.choice", "Quot.sound"} for row in rows), rows
+          PY
+          cd ..
+          python3 verify_type3_alpha.py
+  release:
+    needs: verify
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish package
+        working-directory: formalizations/barrientos-type3-alpha-chain
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN || github.token }}
+        run: |
+          set -euo pipefail
+          tag=barrientos-type3-alpha-chain-v1.0.0
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" type3_alpha_chain_lean.zip verify_type3_alpha.py --target "$GITHUB_SHA" --title "Type III alpha chain Lean v1.0.0" --notes-file README.md --prerelease --latest=false
+          fi

@@ -1,0 +1,6 @@
+trace completion checks 175164 quadratic histograms 10 PASS
+alpha 8712/60025 beta 9/73 mean 0 0.6173982225817328 0.6173982225817328 asymptotic ratio ≥ 2.6234286088321306
+alpha 8712/60025 beta 9/73 mean 1 0.5994768930360913 0.5994768930360913 asymptotic ratio ≥ 2.782627702428305
+eligible 2924 exact 2867 old R286 2790 both 2790 new 77 old-only 0
+new smallest [(5875, 125, 47), (7049, 133, 53), (9145, 155, 59), (9821, 161, 61), (11323, 169, 67), (13651, 187, 73), (16511, 209, 79), (23959, 247, 97), (26159, 259, 101), (27295, 265, 103), (31283, 287, 109), (32657, 289, 113)] highest ratio (5875, 125, 47) old-only examples []
+ALL_CHECKS_PASSED

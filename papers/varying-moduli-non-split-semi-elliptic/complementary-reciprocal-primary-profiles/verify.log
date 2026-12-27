@@ -1,0 +1,13 @@
+symmetric scalar augmentation 9 exact designs PASS
+signed product 2 [3] size 12 Smith [(1, 6), (2, 6)]
+signed product 2 [3, 3] size 108 Smith [(1, 36), (2, 36), (4, 36)]
+signed product 2 [3, 3, 2] size 288 Smith [(1, 90), (2, 108), (4, 90)]
+signed product 2 [3, 2, 2, 2] size 240 Smith [(1, 120), (2, 120)]
+signed product 3 [2, 2] size 27 Smith [(1, 27)]
+signed product 3 [3, 2] size 108 Smith [(1, 54), (3, 54)]
+signed product 3 [3, 3] size 432 Smith [(1, 144), (3, 144), (9, 144)]
+signed entries 351369 local Smith 7 integer Smith 4 PASS
+physical grid 121 16129 2 [3, 3] copies 1 {'points': 23328, 'pivots': 23220, 'rows': 108}
+physical grid 289 85849 2 [3, 3, 2] copies 1 {'points': 165888, 'pivots': 165600, 'rows': 288}
+physical grid 121 16129 3 [3, 2] copies 1 {'points': 23328, 'pivots': 23220, 'rows': 108}
+actual CRT total {'points': 212544, 'pivots': 212040, 'rows': 504} PASS

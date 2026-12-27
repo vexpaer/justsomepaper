@@ -1,0 +1,118 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.75in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Uniform Large-Offset Exclusion up to a Linear Fraction of the Degree in the Borcea Mean-Deviation Argument}
+\author{Ximing Wang\thanks{AI-assisted mathematical audit. Lean not yet formalized.}}
+\date{December 24, 2026}
+\ifdefined\pdfmapfile
+\pdfmapfile{+cm.map}
+\pdfmapfile{+cmextra.map}
+\pdfmapfile{+symbols.map}
+\pdfmapfile{+latxfont.map}
+\fi
+\begin{document}
+\maketitle
+\begin{abstract}
+We establish the large-offset range $40\le r\le(n-1)/10^8$, where $r$ is the distance of the distinguished root from a geometric median in the December 8 asymptotic Borcea $p=1$ argument, normalized to unit mean deviation. The key is a dimension-free log-majorant with exponential tail: either the ratio of a critical point's median distance to its root distance has small mean, or its second moment is linear in $r$. A short-scale logarithmic derivative argument and the exact two-dimensional Gaussian Laplace certificate of the companion small-offset proof then suffice. This is a genuine uniform theorem, not an extrapolation of finite numerical replays. The intermediate range and the remaining macroscopic range are still unproved by this approach.
+\end{abstract}
+
+\section{Normalization}
+As in the companion repair \cite{repair}, suppose there is a normalized counterexample with $m=n-1$, simple distinguished root $a$, median $b$, $r=|a-b|$ and critical points $\zeta_j$ with $|a-\zeta_j|>1$. Rotate the displacement $c=a-b$ to the positive real axis. Write $w_j$ for the rotated $a-\zeta_j$, $d_j=|w_j-r|$, $u_j=r/w_j$, $v_j=|u_j-1|=d_j/|w_j|$, and let $\mathbb E$ denote the uniform mean on the $m$ critical points. By critical-point $L^1$ majorization:
+\[
+|w_j|>1,\quad \mathbb E d_j\le1,\quad \mathbb E v_j\le1.
+\]
+Put $\beta=\Re\mathbb E u_j$, $B=\mathbb E|u_j|^2$, $Z=\sum u_j$, $Q=\sqrt{mB}$, $\gamma=\sum u_j^2/Q^2$, and
+\[
+F(t)=\prod(1-tu_j),\qquad W(t)=-F'(t)/F(t)
+\]
+where the derivative quotient is used only before its possible poles. The normalization and the AM--GM estimate of \cite{repair} imply
+\begin{align}
+\beta&\ge0,\quad |Z|\le2m,\quad (r/(r+1))^2\le B\le r+2,\quad |\gamma|\le1,\label{basic}\\
+\left|\int_0^1 F(t)\,dt\right|&\le e^{1-r}/n.\label{E7}
+\end{align}
+In detail, $\Re u_j\ge1-v_j$ and $|u_j|\le1+v_j$. Jensen gives the lower bound for $B$. For the upper bound, for $R_w=|w_j|$ use
+$R_w^{-2}-r^{-2}\le (r+1)|w_j-r|/r^2$; multiply the averaged inequality by $r^2$. For \eqref{E7}, $P(a)=0$, $|P'(a)|\ge n$, and $|P(b)|/r\le((n-r)/m)^m\le e^{1-r}$. In what follows assume $40\le r\le m/10^8$.
+
+\section{Uniform large-offset tail and a second-moment dichotomy}
+\begin{lemma}[Exponential tail]
+Put $t_0=1/(100r)$. For every $t_0\le t\le1$,
+\[
+|F(t)|\le \exp(-.0015 mt).
+\]
+\end{lemma}
+\begin{proof}
+By the triangle inequality $|1-tu_j|\le1-t+tv_j$ for $0\le t\le1$. Let $g(t)=\mathbb E\log(1+t(v_j-1))$, initially on $[0,1)$; the boundary follows by continuity, even for zero factors. This function is concave with $g(0)=0$ and $\log|F(t)|\le mg(t)$. If $\mathbb E v_j\le.9$, Jensen gives $g(t)\le-.1t$.
+
+Otherwise $\mathbb E(d_j-v_j)<.1$. On $|w_j|>2$, $v_j<d_j/2$, so $\mathbb E(v_j\mathbf 1_{|w_j|>2})<.1$; in particular the mean of $v_j$ on the complementary event (with its original probability weight) exceeds $.7$. On $|w_j|\le2$, $v_j\ge r/2-1\ge.475r$. Hence $\mathbb E v_j^2>.3325r$ and $\mathbb E(v_j-1)^2>.3075r$. Since $v_j\le r+1$, at $t_0$ the argument $x=t_0(v_j-1)$ lies in $(-1,.01]$. The scalar bound $\log(1+x)\le x-x^2/(2(1.01)^2)$ follows by integrating the second derivative. Thus $g(t_0)<-.15r t_0^2$. Concavity yields $g(t)\le (t/t_0)g(t_0)<-.0015t$ for all $t\ge t_0$.
+\end{proof}
+\begin{lemma}[Linear second moment at small $\beta$]
+One has $\Re\gamma\ge1-4(r+1)\beta/B$. If $\beta\le .13$ then $B>.29r$.
+\end{lemma}
+\begin{proof}
+Put $h_j=u_j-1$ and $e_j=v_j+\Re h_j\ge0$. Then $\mathbb E e_j=\mathbb E v_j+\beta-1\le\beta$. Since $|h_j|=v_j\le r+1$,
+$(\Im u_j)^2=(v_j+\Re h_j)(v_j-\Re h_j)\le2(r+1)e_j$; substitute into $\Re\mathbb E u_j^2=B-2\mathbb E(\Im u_j)^2$. If $\beta\le.13$, $\mathbb E v_j\ge1-\beta$, $\mathbb E(d_j-v_j)\le\beta$, so $\mathbb E(v_j\mathbf 1_{|w_j|\le2})\ge1-2\beta\ge1-3\beta\ge.61$. On this event $|u_j|\ge r/2$ and $v_j\le(1+2/r)|u_j|\le1.05|u_j|$. Thus $B\ge (.61/2.1)r>.29r$.
+\end{proof}
+
+\section{Exclusion on the asserted range}
+\begin{theorem}
+There is no normalized counterexample with $40\le r\le m/10^8$.
+\end{theorem}
+\begin{proof}
+For $t\le t_0$ the product has no zero, since $|t u_j|\le rt\le.01$. Taylor expansion of the logarithm and differentiation give
+\begin{align}
+\log|F(t)|&\le -m\beta t+\frac{mBt^2}{2(1-rt)},\label{lin}\\
+\log F(t)&=-Zt-\frac12\gamma Q^2t^2+\mathcal R(t),&
+|\mathcal R(t)|&\le\frac{rQ^2t^3}{3(1-rt)},\label{quad}\\
+|Z-W(t)|&\le \frac{Q^2t}{1-rt},&
+|W'(t)|&\le\frac{Q^2}{(1-rt)^2}.\label{der}
+\end{align}
+Here the analytic branch of $\log F$ is chosen to be zero at zero. The tail lemma gives
+\begin{equation}
+\int_{t_0}^1|F(t)|dt\le\frac{e^{-1500}}{.0015m}.
+\label{tail}
+\end{equation}
+
+\paragraph{Case 1: $\beta\ge B/(8(r+1))$.}
+If $\beta>.13$ we immediately have $\beta>.035$; otherwise the preceding lemma gives $\beta\ge .29r/(8(r+1))>.035$. From $B\le1.05r$ and \eqref{lin}, $|F(t)|\le e^{-.029mt}$ on $[0,t_0]$. The one-step integration by parts identity
+\[
+1-F(t_0)-Z\int_0^{t_0}F=\int_0^{t_0}(W-Z)F
+\]
+has integrated error at most $B/(.99(.029)^2m)<.001$. Also $|F(t_0)|\le e^{-29000}$ and $|Z\int_{t_0}^1F|<.001$ by \eqref{tail} and $|Z|\le2m$. These bounds contradict \eqref{E7}, which gives $|Z\int_0^1F|\le2e^{-39}<.001$.
+
+\paragraph{Case 2: $\beta<B/(8(r+1))$.}
+Then $\beta<.13$, $B>.29r$, $\Re\gamma>.5$, and
+\[
+r/Q<.000186,\qquad Qt_0>53,\qquad Q/m<.000103 .
+\]
+All follow by squaring from the range assumptions. Equation \eqref{quad} yields $|F(t)|\le e^{-.246Q^2t^2}$ for $t\le t_0$. Set $z=Z/Q$. A second integration by parts using $E(t)=Z-W(t)$ gives
+\[
+\left|Z\int_0^{t_0}F-1\right|
+\le |F(t_0)|+\frac{|E(t_0)F(t_0)|}{|Z|}
++\frac1{|Z|}\int_0^{t_0} (|W'|+|E|^2)|F(t)|dt
+\]
+whenever $Z\ne0$. If $|z|\ge6$, the Gaussian moments and \eqref{der} bound the integrated numerator by $5.6Q$; the two boundary terms together are less than $.001$ since $Qt_0>53$. The tail in \eqref{tail} contributes less than $.001$ after multiplication by $|Z|\le2m$. This contradicts \eqref{E7} since $5.6/6+.003<1$.
+
+If $3\le |z|<6$, the second-moment lemma sharpens $1-\Re\gamma\le4(r+1)\Re z/Q<.005$. Thus the same Taylor argument gives $|F(t)|\le e^{-.49 Q^2t^2}$, reducing the integrated numerator to $<2.63Q$. Now $2.63/3+.003<1$ gives the contradiction.
+
+Finally let $|z|<3$, including $Z=0$. Then $\Re\gamma>.997$, $|\gamma-1|<.068$ because $|\gamma|\le1$. The same $e^{-.49 Q^2t^2}$ bound holds. Define $G_\gamma(z)=\int_0^\infty e^{-zu-\gamma u^2/2}du$ and $G_0(z)=G_1(z)$ (the real-Gaussian transform in \cite{small}). The comparison integral satisfies
+\[
+|G_\gamma(z)-G_0(z)|\le .034\int_0^\infty u^2e^{-.997u^2/2}\,du<.043 .
+\]
+By \eqref{quad}, on $0\le u\le6$ the rescaling remainder $|\mathcal R(u/Q)|$ is smaller than $.0135$. Thus the integrated difference there between $F(u/Q)$ and $e^{-zu-\gamma u^2/2}$ is less than $.0175$ using $|e^v-1|\le |v|/(1-|v|)$ for $|v|<1$. The Gaussian and short-scale product tails beyond six, and the scaled tail $Q\int_{t_0}^1|F|$, are each less than $10^{-6}$. Therefore $|Q\int F-G_\gamma|<.018$. The exact rational two-dimensional certificate in \cite{small} establishes $|G_0(z)|>.219$ for $\Re z\ge0$, $|z|\le3$. Consequently
+\[
+\left|Q\int_0^1F\right|>.219-.043-.018>.15,
+\]
+whereas \eqref{E7} gives $|Q\int F|<.000103e^{-39}<.001$. This finishes the theorem.
+\end{proof}
+
+\section{Verification and scope}
+Exact scalar margins are checked by \texttt{check\_large.py}. The Gaussian certificate is reused from \cite{small}. In particular, no finite sweep in $r$ or $m$ is extrapolated. The earlier proof attempt's numerical tests are retained as historical research artifacts. Together with the earlier outer-root and small-offset repairs, the ranges now independently proved by this route are $0\le r\le1/2000$, $40\le r\le m/10^8$, and $r>n/2$. For degree $n\ge10^{3500}$ the unproved intervals are $[1/2000,40]$ (except its certified endpoints) and $(m/10^8,n/2]$. The full original theorem and proof priority remain under audit. This study neither claims that Zhang's later all-degree proof \cite{zhang} has been independently refereed nor borrows a full-resolution claim from it.
+
+\begin{thebibliography}{9}
+\bibitem{repair} X. Wang, \emph{Analytic Repairs and Explicit Geometric-Median Bounds for Borcea's Mean-Deviation Approach}, December 24, 2026, \href{https://github.com/vexpaer/justsomepaper/blob/844ccf74c07457b6d2a401752e171c6cb8b839e6/papers/borcea-p1-asymptotic-mean-deviation/analytic-repair.pdf}{fixed PDF}.
+\bibitem{small} X. Wang, \emph{Complete Small-Offset Exclusion for the Asymptotic Borcea Mean-Deviation Argument}, December 24, 2026, \href{https://github.com/vexpaer/justsomepaper/blob/8fde16ee51a681c92371627433aaeda963dbd1fb/papers/borcea-p1-asymptotic-mean-deviation/small-offset.pdf}{fixed PDF}.
+\bibitem{zhang} T. Zhang, \emph{Borcea's variance conjecture for complex polynomials}, posted December 18, 2026, \url{https://hexagonmath.org/2612.04066v1}.
+\end{thebibliography}
+\end{document}

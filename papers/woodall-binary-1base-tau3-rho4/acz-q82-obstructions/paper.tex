@@ -1,0 +1,399 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={All-tau Obstructions and Necessary Conditions for Prescribed Base-Partition Realizability in Sink-Regular Bipartite Digraphs},
+  pdfauthor={Ximing Wang}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\dc}{dc}
+\DeclareMathOperator{\disc}{disc}
+
+\title{\textbf{All-$\tau$ Obstructions and Necessary Conditions for Prescribed Base-Partition Realizability in Sink-Regular Bipartite Digraphs}}
+\author{Ximing Wang}
+\date{December 24, 2026}
+
+\ifdefined\pdfmapfile\pdfmapfile{+cm.map}\pdfmapfile{+cmextra.map}\pdfmapfile{+symbols.map}\pdfmapfile{+latxfont.map}\pdfmapfile{+euler.map}\fi
+\begin{document}
+\renewcommand{\labelitemi}{$\bullet$}
+\maketitle
+
+\begin{abstract}
+Abdi, Cornu\'ejols, and Zlatin (2023) reduced Woodall's Conjecture (1976) on packing dijoins in digraphs to sink-regular $(\tau,\tau+1)$-bipartite digraphs $D=(V,A)$ with minimum dicut size $\tau \ge 3$, and posed Question~8.2: given a partition of the source set into $\tau$ disjoint bases $Q_1,\dots,Q_\tau$ of the rounded $1$-factor matroid $M_0(D,\mathbf{1})$, when do there exist disjoint rounded $1$-factors $J_i,J_j,J_k$ (or all $\tau$ disjoint rounded $1$-factors $J_1,\dots,J_\tau$) realizing $\dc(J_\ell)=Q_\ell$?
+
+We give obstructions to unconditional prescribed-base realizability in Question~8.2 for every integer $\tau \ge 3$ in a strong pairwise form, and establish structural necessary conditions separating $\tau=3$ from $\tau \ge 4$:
+\begin{enumerate}
+  \item For every $\tau \ge 3$, we construct an explicit simple, weakly connected, sink-regular $(\tau,\tau+1)$-bipartite digraph $D_\tau^{(0)}$ on $\tau(2\tau+1)$ vertices and $\tau^2(\tau+1)$ arcs (21 vertices and 36 arcs at $\tau=3$) that admits a packing of $\tau$ disjoint dijoins (hence $\tau(D_\tau^{(0)},\mathbf{1})=\tau$) together with a partition of the sources into $\tau$ disjoint bases $Q_0,\dots,Q_{\tau-1}$ of $M_0(D_\tau^{(0)},\mathbf{1})$ such that \emph{every} pair of rounded $1$-factors $(J_i,J_j)$ ($i \neq j$) realizing $(Q_i,Q_j)$ must intersect in at least $\tau-2 \ge 1$ arcs.
+  \item Strengthening the matroid from $M_0(D,\mathbf{1})$ to the dijoin-basis matroid $M_1(D,\mathbf{1})$ does not eliminate the obstruction: for every $\tau \ge 3$, we construct a simple, weakly connected, sink-regular $(\tau,\tau+1)$-bipartite digraph $D_\tau^{(1)}$ on $4\tau(2\tau+1)$ vertices and $4\tau^2(\tau+1)$ arcs (84 vertices and 144 arcs at $\tau=3$) admitting a $\tau$-dijoin packing and a partition of the sources into $\tau$ disjoint bases of $M_1(D_\tau^{(1)},\mathbf{1})$ for which \emph{every} pair $(J_i,J_j)$ ($i \neq j$) realizing $(Q_i,Q_j)$ must intersect.
+  \item We derive two families of necessary conditions for realizability: a \emph{single-cut excess inequality} and a global \emph{directed-metric inequality}. We prove an exact threshold between $\tau=3$ and $\tau \ge 4$: at $\tau=3$, the single-cut excess condition holds automatically for every $M_0$-basis partition (so our $\tau=3$ obstructions are purely global), whereas for every $\tau \ge 4$, even the single-cut condition fails on explicit two-block digraphs for $M_0(D,\mathbf{1})$, and explicit $M_1$ instances are independently checked for $4\le\tau\le30$.
+  \item At $\tau=3$, we give an exact reduction: given a first witness $J_1$ realizing $Q_1$, the remaining pair $(J_2,J_3)$ exists in $D \setminus J_1$ if and only if a canonical $3$-regular multigraph $H(D \setminus J_1)$ on $Q_2 \cup Q_3$ satisfies Hakimi's cut condition.
+\end{enumerate}
+\noindent\textbf{Formalization status:} Unformalized. The all-$\tau$ claims are symbolic proofs, corroborated by exact integer replays through $\tau=30$. Full realizability characterization and Woodall's general conjecture remain open. AI assistance from Gemini and dot was used in research, drafting and checking.
+\end{abstract}
+
+\section{Introduction and Problem Statement}
+
+Let $D=(V,A)$ be a weakly connected digraph. A \emph{dicut} is a nonempty arc set $\delta^+(U)$ with $\delta^-(U)=\emptyset$ for some $\emptyset \neq U \subsetneq V$, and a \emph{dijoin} is an arc set $J \subseteq A$ intersecting every dicut (equivalently, by the Lucchesi--Younger characterization, $D + J^{-1}$ is strongly connected, where $J^{-1}$ denotes the reversals of arcs in $J$). Woodall's Conjecture (1976)~\cite{woodall1976} asserts that the maximum number of pairwise disjoint dijoins in $D$ equals the minimum size $\tau(D,\mathbf{1})$ of a dicut.
+
+In their landmark study of Woodall's Conjecture via rounded $1$-factors and base-orderable matroids, Abdi, Cornu\'ejols, and Zlatin~\cite{acz2023} reduced the conjecture to \emph{sink-regular $(\tau,\tau+1)$-bipartite digraphs}: bipartite digraphs $D=(V,A)$ with bipartition $V = S \sqcup T$ and all arcs oriented from $S$ to $T$, such that every source $s \in S$ has out-degree $\tau+1$ (or more generally, in the sink-regular $(\tau,\tau+1)$-bipartite setting of~\cite[Section~8.2]{acz2023}, every source has out-degree $\tau+1$ and every sink has in-degree $\tau$, so $|S|(\tau+1)=|T|\tau$ and $|T|-|S|=|S|/\tau$), and $\tau(D,\mathbf{1})=\tau$.
+
+\begin{definition}[Rounded $1$-factors, $M_0(D,\mathbf{1})$, and $M_1(D,\mathbf{1})$~{\cite{acz2023}}]
+Let $D=(S \sqcup T, A)$ be a sink-regular $(\tau,\tau+1)$-bipartite digraph with $\tau(D,\mathbf{1})=\tau$.
+\begin{enumerate}
+  \item A \emph{rounded $1$-factor} is an arc set $J \subseteq A$ such that $|\delta^-_J(t)| = 1$ for every $t \in T$ and $|\delta^+_J(s)| \in \{1,2\}$ for every $s \in S$. Its \emph{double-cover set} is
+  \[
+    \dc(J) \coloneqq \{ s \in S : |\delta^+_J(s)| = 2 \},
+  \]
+  which necessarily satisfies $|\dc(J)| = |T| - |S|$.
+  \item The family $\{\dc(J) : J \text{ is a rounded } 1\text{-factor of } D\}$ is the set of bases of a gammoid (hence base-orderable matroid) on $S$, denoted $M_0(D,\mathbf{1})$~\cite[Theorem~4.8, Definition~5.1]{acz2023}.
+  \item The family $\{\dc(J) : J \text{ is a rounded } 1\text{-factor of } D \text{ and a dijoin}\}$ is the set of bases of a matroid $M_1(D,\mathbf{1})$ on $S$~\cite[Theorem~5.2]{acz2023} (a basis-exchange subfamily of $M_0(D,\mathbf{1})$).
+\end{enumerate}
+\end{definition}
+
+For any subset $R \subseteq V$, define its \emph{discrepancy}
+\[
+  \disc(R) \coloneqq |R \cap T| - |R \cap S|.
+\]
+For any rounded $1$-factor $J$ with $Q = \dc(J)$, summing $|\delta^+_J(s)| - |\delta^-_J(t)|$ over $R$ yields the exact flow-conservation identity
+\begin{equation}\label{eq:flow-conservation}
+  |J \cap \delta^+(R)| - |J \cap \delta^-(R)|
+  = |R \cap Q| - \disc(R)
+  \eqqcolon f_Q(R).
+\end{equation}
+In particular, $Q \in \mathcal{B}(M_0(D,\mathbf{1}))$ implies $-|\delta^-(R)| \le f_Q(R) \le |\delta^+(R)|$ for all $R \subseteq V$ (and by~\cite[Lemma~4.5]{acz2023}, this cut inequality for all $R \subseteq V$ together with $|Q|=|T|-|S|$ characterizes $\mathcal{B}(M_0(D,\mathbf{1}))$).
+
+Abdi, Cornu\'ejols, and Zlatin proved that $S$ can always be partitioned into $\tau$ disjoint bases of $M_0(D,\mathbf{1})$~\cite[Theorem~6.4]{acz2023}, and if a partition $S = Q_1 \sqcup \dots \sqcup Q_\tau$ into bases of $M_1(D,\mathbf{1})$ can be realized by pairwise disjoint rounded $1$-factors $J_1,\dots,J_\tau$ with $\dc(J_i)=Q_i$, then each $J_i$ is automatically a dijoin (or, when realizing $M_0$-bases, a $\tau$-packing of rounded $1$-factors is obtained). Motivated by this program, they posed the following open problem:
+
+\medskip
+\noindent\textbf{Question 8.2 (two-part preprint formulation of Abdi--Cornu\'ejols--Zlatin~\cite{acz2023}).}
+\emph{Let $\tau \ge 3$ be an integer, let $D=(V,A)$ be a sink-regular $(\tau,\tau+1)$-bipartite digraph, and let $Q_1,\dots,Q_\tau$ be disjoint bases of $M_0(D,\mathbf{1})$.
+\begin{enumerate}
+  \item[(1)] When are there disjoint rounded $1$-factors $J_i,J_j,J_k$ with $\dc(J_i)=Q_i$, $\dc(J_j)=Q_j$, and $\dc(J_k)=Q_k$, for distinct $i,j,k \in [\tau]$?
+  \item[(2)] When are there disjoint rounded $1$-factors $J_1,\dots,J_\tau$ with $\dc(J_i)=Q_i$ for all $i \in [\tau]$?
+\end{enumerate}}
+
+\medskip
+\noindent\textbf{Summary of results.}
+We address Question~8.2 from its obstruction and conditional characterization sides. Eriksson's December 6 preprints~\cite{eriksson1,eriksson2} already give prescribed joint-coloring infeasibility and related duality and lifting constructions in several parameter regimes. We do not claim the first counterexample to prescribed full realizability. The distinct scope here is an explicit pairwise obstruction for every $\tau\ge3$, even for $M_1$-basis partitions, alongside a genuine packing for the digraph itself, and the fixed-first-witness criterion. A complete characterization is not claimed.
+\begin{itemize}
+  \item \textbf{Theorem~\ref{thm:m0-all-tau}} refutes unconditional realizability for both~(1) and~(2) in the strongest possible pairwise form for every $\tau \ge 3$: even for \emph{two} distinct bases $(Q_i,Q_j)$, no disjoint pair $(J_i,J_j)$ exists, while $D_\tau^{(0)}$ itself satisfies Woodall's Conjecture with an explicit $\tau$-dijoin packing.
+  \item \textbf{Theorem~\ref{thm:m1-all-tau}} shows that strengthening the hypothesis from $M_0(D,\mathbf{1})$ to $M_1(D,\mathbf{1})$ still fails pairwise for every $\tau \ge 3$, again on digraphs admitting explicit $\tau$-dijoin packings.
+  \item \textbf{Theorem~\ref{thm:necessary-threshold}} establishes the single-cut excess inequality and the global directed-metric inequality as necessary conditions for realizability, and proves a sharp threshold between $\tau=3$ (where single-cut excess is automatically satisfied by every $M_0$-basis partition) and $\tau \ge 4$ (where single-cut excess can fail for $M_0$, with explicit finite $M_1$ obstructions also checked).
+  \item \textbf{Proposition~\ref{prop:tau3-hakimi}} gives an exact combinatorial characterization of the residual problem at $\tau=3$ via balanced orientations of a canonical $3$-regular multigraph $H(D \setminus J_1)$ on $Q_2 \cup Q_3$.
+\end{itemize}
+
+\section{All-\texorpdfstring{$\tau \ge 3$}{tau >= 3} Pairwise Obstructions for \texorpdfstring{$M_0(D,\mathbf{1})$}{M0(D,1)}}
+
+\begin{theorem}\label{thm:m0-all-tau}
+For every integer $\tau \ge 3$, there exists a simple, weakly connected, sink-regular $(\tau,\tau+1)$-bipartite digraph $D_\tau^{(0)} = (S \sqcup T, A)$ with $|V| = \tau(2\tau+1)$ and $|A| = \tau^2(\tau+1)$ such that:
+\begin{enumerate}
+  \item $D_\tau^{(0)}$ admits a partition of $A$ into $\tau$ pairwise disjoint dijoins $F_0,\dots,F_{\tau-1}$; in particular, $\tau(D_\tau^{(0)},\mathbf{1}) = \tau$ and $D_\tau^{(0)}$ satisfies Woodall's Conjecture.
+  \item There exists a partition $S = Q_0 \sqcup Q_1 \sqcup \dots \sqcup Q_{\tau-1}$ into $\tau$ disjoint bases of $M_0(D_\tau^{(0)},\mathbf{1})$ such that for \emph{every} pair of distinct indices $i \neq j$ in $\{0,\dots,\tau-1\}$ and \emph{every} choice of rounded $1$-factors $J_i, J_j$ with $\dc(J_i)=Q_i$ and $\dc(J_j)=Q_j$, we have
+  \[
+    |J_i \cap J_j| \ge \tau - 2 \ge 1.
+  \]
+\end{enumerate}
+In particular, unconditional positive statements in both parts~(1) and~(2) of the preprint's Question~8.2 fail for all $\tau \ge 3$, even when restricted to any pair of bases.
+\end{theorem}
+
+\begin{proof}
+\textbf{Construction of $D_\tau^{(0)}$.}
+Form $\tau$ vertex-disjoint blocks $B_0,\dots,B_{\tau-1}$ (indices taken modulo $\tau$). Each block $B_b$ consists of $\tau$ sources $s_{b,0},\dots,s_{b,\tau-1}$ and $\tau+1$ sinks $t_{b,0},\dots,t_{b,\tau}$, so $|S|=\tau^2$, $|T|=\tau(\tau+1)$, $|V|=\tau(2\tau+1)$, and $\disc(B_b)=1$. For each $b \in \mathbb{Z}_\tau$, include all intra-block arcs
+\[
+  (s_{b,u}, t_{b,v}) \quad \text{for } (u,v) \in (\{0,\dots,\tau-1\} \times \{0,\dots,\tau\}) \setminus \{(0,0)\},
+\]
+together with one cross-block arc $a_b \coloneqq (s_{b,0}, t_{b+1,0})$. Let $A_{\mathrm{cross}} = \{a_0,\dots,a_{\tau-1}\}$. Every source $s_{b,u}$ has out-degree $\tau+1$, every sink $t_{b,v}$ has in-degree $\tau$, there are no parallel arcs, and $D_\tau^{(0)}$ is weakly connected with $|A| = \tau^2(\tau+1)$.
+
+\medskip
+\noindent\textbf{Proof of (1): explicit $\tau$-dijoin packing.}
+Define $F_0,\dots,F_{\tau-1} \subseteq A$ as follows. For $k=0$, set
+\[
+  F_0 \coloneqq \bigcup_{b \in \mathbb{Z}_\tau} \Bigl( \{a_b, (s_{b,0}, t_{b,\tau})\} \cup \{(s_{b,j}, t_{b,j}) : 1 \le j \le \tau-1\} \Bigr).
+\]
+For each $k \in \{1,\dots,\tau-1\}$, set
+\[
+  F_k \coloneqq \bigcup_{b \in \mathbb{Z}_\tau} \Bigl( \{(s_{b,j}, t_{b,(j+k)\bmod \tau}) : 0 \le j \le \tau-1\} \cup \{(s_{b,k}, t_{b,\tau})\} \Bigr).
+\]
+Since $k \neq 0$ avoids $(s_{b,0}, t_{b,0})$, every $F_k$ is a well-defined subset of $A$ with $|F_k| = \tau(\tau+1)$, and $F_0,\dots,F_{\tau-1}$ are pairwise disjoint and partition $A$.
+
+We verify that $D_\tau^{(0)} + F_k^{-1}$ is strongly connected for each $k$.
+\begin{itemize}
+  \item For $k \in \{1,\dots,\tau-1\}$, within each block $B_b$ every source $s_{b,u}$ reaches $s_{b,k}$ via $s_{b,u} \to t_{b,\tau} \to s_{b,k}$ (using $(t_{b,\tau}, s_{b,k}) \in F_k^{-1}$). Since $k \neq 0$, $s_{b,k}$ has forward arcs to all sinks $t_{b,v}$ ($0 \le v \le \tau$), and every source $s_{b,u}$ is reached from $t_{b,(u+k)\bmod \tau}$ via $F_k^{-1}$. Thus each block $B_b$ is strongly connected in $D_\tau^{(0)} + F_k^{-1}$, and the forward cross-arcs $a_b$ link $B_0 \to B_1 \to \dots \to B_{\tau-1} \to B_0$ in a directed cycle.
+  \item For $k=0$, within each block $B_b$, every source $s_{b,u}$ reaches $s_{b,0}$ via $s_{b,u} \to t_{b,\tau} \to s_{b,0}$; from $s_{b,0}$ we reach $t_{b,j} \to s_{b,j}$ for all $1 \le j \le \tau-1$; and from $s_{b,1}$ we reach $t_{b,0}$, which has reverse cross-arc $(t_{b,0}, s_{b-1,0}) \in F_0^{-1}$. Hence $s_{b,0} \to t_{b,1} \to s_{b,1} \to t_{b,0} \to s_{b-1,0}$ links all $s_{b,0}$ in a single directed cycle, and every vertex in $B_b$ both reaches and is reached from this cycle.
+\end{itemize}
+Therefore $F_0,\dots,F_{\tau-1}$ are $\tau$ pairwise disjoint dijoins. Because every sink has in-degree $\tau$, $\tau(D_\tau^{(0)},\mathbf{1}) \le \tau$, while the existence of $\tau$ disjoint dijoins gives $\tau(D_\tau^{(0)},\mathbf{1}) \ge \tau$, so $\tau(D_\tau^{(0)},\mathbf{1})=\tau$.
+
+\medskip
+\noindent\textbf{Proof of (2): $M_0$-basis partition and pairwise collision.}
+Partition $S$ into $Q_0,\dots,Q_{\tau-1}$ by assigning, inside each block $B_b$,
+\[
+  s_{b,0}, s_{b,1} \in Q_b, \qquad s_{b,j} \in Q_{(b+j)\bmod \tau} \quad (2 \le j \le \tau-1).
+\]
+For each $i \in \mathbb{Z}_\tau$, we have $|B_i \cap Q_i| = 2$, $|B_{i-1} \cap Q_i| = 0$, and $|B_b \cap Q_i| = 1$ for all $b \notin \{i, i-1\}$. Thus $|Q_i| = \tau$ and $S = Q_0 \sqcup \dots \sqcup Q_{\tau-1}$.
+
+To see that $Q_i \in \mathcal{B}(M_0(D_\tau^{(0)},\mathbf{1}))$, define the explicit rounded $1$-factor $J_i \subseteq A$ block by block:
+\begin{itemize}
+  \item In $B_i$: take $a_i$, $(s_{i,0}, t_{i,\tau})$, $(s_{i,1}, t_{i,0})$, and $(s_{i,j}, t_{i,j})$ for $1 \le j \le \tau-1$.
+  \item In $B_{i-1}$: take $(s_{i-1,j}, t_{i-1,j+1})$ for $0 \le j \le \tau-1$ (note $t_{i-1,0}$ is covered by $a_{i-2}$).
+  \item In $B_b$ ($b \notin \{i, i-1\}$): let $u_b = (i-b)\bmod \tau \in \{2,\dots,\tau-1\}$ be the unique index with $s_{b,u_b} \in Q_i$; take $a_b$, $(s_{b,u_b}, t_{b,\tau})$, and $(s_{b,j}, t_{b,j})$ for $1 \le j \le \tau-1$.
+\end{itemize}
+Direct inspection shows every sink has in-degree $1$ in $J_i$ and $\dc(J_i)=Q_i$, proving $Q_i \in \mathcal{B}(M_0(D_\tau^{(0)},\mathbf{1}))$.
+
+Now let $J_i$ be \emph{any} rounded $1$-factor with $\dc(J_i)=Q_i$. Since $f_{Q_i}(B_i) = 2-1 = +1$, $f_{Q_i}(B_{i-1}) = 0-1 = -1$, and $f_{Q_i}(B_b) = 1-1 = 0$ for all $b \notin \{i,i-1\}$, applying~\eqref{eq:flow-conservation} to the prefix union $U_m = B_i \cup B_{i+1} \cup \dots \cup B_{i+m-1}$ ($1 \le m \le \tau-1$) gives
+\[
+  |J_i \cap \{a_{i+m-1}\}| - |J_i \cap \{a_{i-1}\}| = \sum_{r=0}^{m-1} f_{Q_i}(B_{i+r}) = +1.
+\]
+Since $|J_i \cap \{a_{i+m-1}\}| \le 1$ and $|J_i \cap \{a_{i-1}\}| \ge 0$, we are forced to have $a_{i+m-1} \in J_i$ for all $1 \le m \le \tau-1$ and $a_{i-1} \notin J_i$. Thus
+\[
+  J_i \cap A_{\mathrm{cross}} = A_{\mathrm{cross}} \setminus \{a_{i-1}\}.
+\]
+Consequently, for any distinct $i,j \in \mathbb{Z}_\tau$, every cross-arc $a_r$ with $r \notin \{i-1, j-1\}$ belongs to $J_i \cap J_j$, giving $|J_i \cap J_j| \ge \tau - 2 \ge 1$.
+\end{proof}
+
+\begin{remark}[Smallest case $\tau=3$]
+At $\tau=3$, $D_3^{(0)}$ has $21$ vertices and $36$ arcs. Exhaustive enumeration over all subsets of $S$ confirms that $D_3^{(0)}$ has exactly $10{,}716$ nontrivial dicuts and minimum dicut size $3$.
+\end{remark}
+
+\section{All-\texorpdfstring{$\tau \ge 3$}{tau >= 3} Pairwise Obstructions for \texorpdfstring{$M_1(D,\mathbf{1})$}{M1(D,1)}}
+
+A natural question is whether strengthening the hypothesis of Question~8.2 from $M_0(D,\mathbf{1})$ to the dijoin-basis matroid $M_1(D,\mathbf{1})$ removes the obstruction (in $D_\tau^{(0)}$, every block cut has capacity $C=1$, leaving no room for an independent dijoin-connectivity witness alongside the forced flow). The next theorem proves that replacing $M_0(D,\mathbf{1})$ by $M_1(D,\mathbf{1})$ still yields universal pairwise collisions for every $\tau \ge 3$.
+
+\begin{theorem}\label{thm:m1-all-tau}
+For every integer $\tau \ge 3$, there exists a simple, weakly connected, sink-regular $(\tau,\tau+1)$-bipartite digraph $D_\tau^{(1)} = (S \sqcup T, A)$ with $|V| = 4\tau(2\tau+1)$ and $|A| = 4\tau^2(\tau+1)$ such that:
+\begin{enumerate}
+  \item $D_\tau^{(1)}$ admits a partition of $A$ into $\tau$ pairwise disjoint dijoins $F_0,\dots,F_{\tau-1}$; in particular, $\tau(D_\tau^{(1)},\mathbf{1}) = \tau$ and $D_\tau^{(1)}$ satisfies Woodall's Conjecture.
+  \item There exists a partition $S = Q_0 \sqcup Q_1 \sqcup \dots \sqcup Q_{\tau-1}$ into $\tau$ disjoint bases of $M_1(D_\tau^{(1)},\mathbf{1})$ such that for \emph{every} pair of distinct indices $i \neq j$ in $\{0,\dots,\tau-1\}$ and \emph{every} pair of rounded $1$-factors $(J_i, J_j)$ realizing $(Q_i, Q_j)$, we have $J_i \cap J_j \neq \emptyset$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Construction of $D_\tau^{(1)}$.}
+Form $\tau$ vertex-disjoint blocks $B_0,\dots,B_{\tau-1}$ (indices modulo $\tau$). Each block $B_b$ contains:
+\begin{itemize}
+  \item $4\tau$ sources $s_{b,u}$ ($u \in \mathbb{Z}_{4\tau}$),
+  \item $4\tau$ ring sinks $t_{b,r}$ ($r \in \mathbb{Z}_{4\tau}$), and
+  \item $4$ extra sinks $z_{b,q}$ ($q \in \{0,1,2,3\}$).
+\end{itemize}
+Thus $|S|=4\tau^2$, $|T|=4\tau(\tau+1)$, $|V|=4\tau(2\tau+1)$, and $\disc(B_b)=4$.
+For each $b \in \mathbb{Z}_\tau$, define the arcs leaving sources in $B_b$ as follows:
+\begin{itemize}
+  \item \emph{Ring and cross arcs}: for every $r \in \mathbb{Z}_{4\tau}$ and every offset $k \in \{0,1,\dots,\tau-1\}$, include the arc $(s_{b,r+k}, t_{b,r})$, \emph{except} when $k=0$ and $r \in \{0, \tau, 2\tau, 3\tau\}$, in which case replace $(s_{b,r}, t_{b,r})$ by the cross-block arc
+  \[
+    c_{b,q} \coloneqq (s_{b,q\tau}, t_{b+1,q\tau}) \qquad (q \in \{0,1,2,3\}).
+  \]
+  Let $C_b \coloneqq \{c_{b,0}, c_{b,1}, c_{b,2}, c_{b,3}\}$ be the $4$ cross-block arcs from $B_b$ to $B_{b+1}$.
+  \item \emph{Extra sink arcs}: for each $q \in \{0,1,2,3\}$ and $j \in \{0,\dots,\tau-1\}$, include $(s_{b,q\tau+j}, z_{b,q})$.
+\end{itemize}
+Every source has out-degree $\tau+1$ ($\tau$ ring/cross arcs and $1$ extra sink arc), every sink has in-degree $\tau$, no parallel arcs occur, and $D_\tau^{(1)}$ is weakly connected with $|A| = 4\tau^2(\tau+1)$.
+
+\medskip
+\noindent\textbf{Proof of (1): explicit $\tau$-dijoin packing.}
+For each $k \in \{0,1,\dots,\tau-1\}$, let $M_k$ be the set of all offset-$k$ ring/cross arcs (using $c_{b,q}$ when $k=0$ and $r=q\tau$), and let $E_k \coloneqq \{(s_{b,q\tau+k}, z_{b,q}) : b \in \mathbb{Z}_\tau,\ q \in \{0,1,2,3\}\}$. Set $F_k \coloneqq M_k \cup E_k$. Clearly $F_0,\dots,F_{\tau-1}$ partition $A$ into $\tau$ rounded $1$-factors. We show that $D_\tau^{(1)} + F_k^{-1}$ is strongly connected:
+\begin{itemize}
+  \item For $k \in \{1,\dots,\tau-1\}$, every source $s_{b,u}$ has a forward arc to $t_{b,u-m}$ for every $m \in \{1,\dots,\tau-1\}$ (since only $m=0$ is ever rerouted), followed by the reverse arc $(t_{b,u-m}, s_{b,u-m+k}) \in F_k^{-1}$. Taking $m = k-1 \in \{1,\dots,\tau-1\}$ when $k \ge 2$ yields the directed step $s_{b,u} \to s_{b,u+1}$ for all $u \in \mathbb{Z}_{4\tau}$; taking $m = 2 \in \{1,\dots,\tau-1\}$ (valid since $\tau \ge 3$) when $k=1$ yields $s_{b,u} \to s_{b,u-1}$ for all $u \in \mathbb{Z}_{4\tau}$. Thus all $4\tau$ sources in $B_b$ lie on a single directed cycle, and every sink in $B_b$ receives forward arcs from $B_b$ and returns to $B_b$ via $F_k^{-1}$. The forward cross-arcs $C_b$ connect $B_0 \to B_1 \to \dots \to B_{\tau-1} \to B_0$, so $D_\tau^{(1)} + F_k^{-1}$ is strongly connected.
+  \item For $k=0$, every $u \in \mathbb{Z}_{4\tau}$ with $u \not\equiv 1 \pmod{\tau}$ has $s_{b,u} \to t_{b,u-1} \to s_{b,u-1}$ (via $(t_{b,u-1}, s_{b,u-1}) \in F_0^{-1}$), while for $u = q\tau+1$ we have $s_{b,q\tau+1} \to z_{b,q} \to s_{b,q\tau}$ (via $(z_{b,q}, s_{b,q\tau}) \in F_0^{-1}$). Hence all $4\tau$ sources in $B_b$ form a single directed cycle; every internal sink connects directly to it, and each cross-covered sink $t_{b,q\tau}$ is reached from $s_{b,q\tau+1} \in B_b$ and reverses via $c_{b-1,q}^{-1}$ to $s_{b-1,q\tau} \in B_{b-1}$, linking all blocks in both directions.
+\end{itemize}
+Thus $F_0,\dots,F_{\tau-1}$ is a $\tau$-dijoin packing and $\tau(D_\tau^{(1)},\mathbf{1})=\tau$.
+
+\medskip
+\noindent\textbf{Proof of (2): disjoint $M_1$-bases with explicit dijoin witnesses.}
+For each $i \in \mathbb{Z}_\tau$, define a rounded $1$-factor $J_i \subseteq A$ according to the cyclic offset $k \coloneqq (b-i) \bmod \tau \in \{0,1,\dots,\tau-1\}$ of each block $B_b$:
+\begin{itemize}
+  \item \emph{Start block $B_i$ ($k=0$)}: take all $4\tau$ arcs of $M_1$ in $B_i$, the $3$ cross-arcs $c_{i,0}, c_{i,1}, c_{i,2}$, and the $4$ extra arcs $(s_{i,q\tau+1}, z_{i,q})$ ($q=0,1,2$) and $(s_{i,3\tau}, z_{i,3})$.
+  \item \emph{End block $B_{i-1}$ ($k=\tau-1$)}: take all arcs of $M_1$ in $B_{i-1}$ except $(s_{i-1,q\tau+1}, t_{i-1,q\tau})$ for $q \in \{0,1,2\}$ (whose sinks are covered by $c_{i-2,q}$), together with $(s_{i-1,q\tau+1}, z_{i-1,q})$ for $q \in \{0,1,2,3\}$.
+  \item \emph{Intermediate block $B_b$ ($1 \le k \le \tau-2$)}: on quarters $q \in \{0,1,2\}$, take $M_0$ (using the $3$ cross-arcs $c_{b,0}, c_{b,1}, c_{b,2}$, while $t_{b,q\tau}$ is covered by $c_{b-1,q}$) and $(s_{b,q\tau+k+1}, z_{b,q})$; on quarter $3$ ($r = 3\tau+j$, $0 \le j \le \tau-1$), take the shifted ring matching
+  \[
+    (s_{b,3\tau+j+1}, t_{b,3\tau+j}) \quad (0 \le j \le k), \qquad
+    (s_{b,3\tau+j}, t_{b,3\tau+j}) \quad (k+1 \le j \le \tau-1),
+  \]
+  together with $(s_{b,3\tau}, z_{b,3})$.
+\end{itemize}
+Let $Q_i \coloneqq \dc(J_i)$. Direct counting of source out-degrees in each block $B_b$ gives:
+\begin{align*}
+  B_b \cap Q_i &= \{s_{b,q\tau}, s_{b,q\tau+1} : q \in \{0,1,2\}\} \cup \{s_{b,3\tau}\} && (k=0,\text{ size }7), \\
+  B_b \cap Q_i &= \{s_{b,3\tau+1}\} && (k=\tau-1,\text{ size }1), \\
+  B_b \cap Q_i &= \{s_{b,q\tau+k+1} : q \in \{0,1,2,3\}\} && (1 \le k \le \tau-2,\text{ size }4).
+\end{align*}
+Fixing any block $B_b$ and varying $i \in \mathbb{Z}_\tau$ causes $k=(b-i)\bmod \tau$ to range bijectively over $\{0,1,\dots,\tau-1\}$. For each quarter $q \in \{0,1,2\}$, $k=0$ covers $\{q\tau, q\tau+1\}$, $k=\tau-1$ covers $\emptyset$, and $1 \le k \le \tau-2$ covers $\{q\tau+2, \dots, q\tau+\tau-1\}$; for quarter $3$, $k=0$ covers $3\tau$, $k=\tau-1$ covers $3\tau+1$, and $1 \le k \le \tau-2$ covers $\{3\tau+2, \dots, 3\tau+\tau-1\}$. Therefore $Q_0,\dots,Q_{\tau-1}$ form an exact partition of $S$.
+
+We next prove that $D_\tau^{(1)} + J_i^{-1}$ is strongly connected (hence $J_i$ is a dijoin and $Q_i \in \mathcal{B}(M_1(D_\tau^{(1)},\mathbf{1}))$):
+\begin{itemize}
+  \item In $B_i$ ($k=0$), $J_i$ contains all of $M_1$, so by the $k=1$ argument in~(1) ($s_{i,u} \to t_{i,u-2} \to s_{i,u-1}$), all $4\tau$ sources and all sinks of $B_i$ form a single strong component.
+  \item In $B_{i-1}$ ($k=\tau-1$), every $u \notin \{2,\tau+2,2\tau+2\}$ has $s_{i-1,u} \to t_{i-1,u-2} \to s_{i-1,u-1}$, while for $u = q\tau+2$ ($q \in \{0,1,2\}$), since $\tau \ge 3$ we have $(s_{i-1,q\tau+2}, z_{i-1,q}) \in A$ and $(z_{i-1,q}, s_{i-1,q\tau+1}) \in J_i^{-1}$, again giving step $-1$. Thus all $4\tau$ sources of $B_{i-1}$ form a single strong component, joined by every internal sink.
+  \item In each intermediate block $B_b$ ($1 \le k \le \tau-2$), consider the $4\tau-3$ sources $S_b^* \coloneqq \{s_{b,u} : u \notin \{0,\tau,2\tau\}\}$. For $q \in \{0,1,2\}$ and $2 \le j \le \tau-1$, we have $s_{b,q\tau+j} \to t_{b,q\tau+j-1} \to s_{b,q\tau+j-1}$; at $j=1$, the offset-$2$ arc (valid since $\tau \ge 3$) gives $s_{b,q\tau+1} \to t_{b,q\tau-1} \to s_{b,q\tau-1}$ (for $q=0$, $t_{b,4\tau-1}$ reverses to $s_{b,4\tau-1}$ since $k \le \tau-2 < \tau-1$). In quarter $3$, step $-1$ holds for $k+2 \le j \le \tau-1$ via offset-$1$ into $M_0$, for $1 \le j \le k+1$ via offset-$2$ into the shifted matching ($s_{b,3\tau+j} \to t_{b,3\tau+j-2} \to s_{b,3\tau+j-1}$ for $j \ge 2$, and $s_{b,3\tau+1} \to z_{b,3} \to s_{b,3\tau}$), and $s_{b,3\tau} \to t_{b,3\tau-1} \to s_{b,3\tau-1}$ re-enters quarter $2$. Thus $S_b^*$ is strongly connected, and every internal sink in $B_b$ attaches to $S_b^*$.
+  \item For every $b \in \mathbb{Z}_\tau$, the forward cross-arc $c_{b,3} = (s_{b,3\tau}, t_{b+1,3\tau}) \in A$ goes from $S_b^*$ (note $3\tau \notin \{0,\tau,2\tau\}$) to $t_{b+1,3\tau}$, which reverses in $J_i^{-1}$ to $s_{b+1,3\tau+1} \in S_{b+1}^*$. Thus all $\tau$ sets $S_b^*$ merge into one strong component $\mathcal{C}$.
+  \item Finally, each remaining source $s_{b,q\tau}$ ($q \in \{0,1,2\}$, $1 \le (b-i)\bmod \tau \le \tau-2$) reaches $\mathcal{C}$ via $s_{b,q\tau} \to t_{b,q\tau-1} \to s_{b,q\tau-1} \in S_b^*$ and is reached from $\mathcal{C}$ via $s_{b+1,q\tau+1} \to t_{b+1,q\tau} \xrightarrow{c_{b,q}^{-1}} s_{b,q\tau}$; and each cross-covered sink $t_{b,q\tau}$ ($b \neq i$) is reached from $s_{b,q\tau+1} \in \mathcal{C}$ and reaches $\mathcal{C}$ via $c_{b-1,q}^{-1}$ to $s_{b-1,q\tau}$.
+\end{itemize}
+Hence $D_\tau^{(1)} + J_i^{-1}$ is strongly connected, proving $Q_i \in \mathcal{B}(M_1(D_\tau^{(1)},\mathbf{1}))$.
+
+\medskip
+\noindent\textbf{Pairwise collision.}
+For any $i \in \mathbb{Z}_\tau$, we have $f_{Q_i}(B_i) = 7-4 = +3$, $f_{Q_i}(B_{i-1}) = 1-4 = -3$, and $f_{Q_i}(B_b) = 4-4 = 0$ for $b \notin \{i,i-1\}$. Let $J_i$ be \emph{any} rounded $1$-factor with $\dc(J_i)=Q_i$. Applying~\eqref{eq:flow-conservation} to $U_m = B_i \cup \dots \cup B_{i+m-1}$ ($1 \le m \le \tau-1$) gives
+\[
+  |J_i \cap C_{i+m-1}| - |J_i \cap C_{i-1}| = \sum_{r=0}^{m-1} f_{Q_i}(B_{i+r}) = +3,
+\]
+so $|J_i \cap C_r| \ge 3$ for every $r \in \mathbb{Z}_\tau \setminus \{i-1\}$. For any distinct $i,j \in \mathbb{Z}_\tau$, there are $\tau - 2 \ge 1$ indices $r \in \mathbb{Z}_\tau \setminus \{i-1, j-1\}$, and on each such step $C_r$ we have
+\[
+  |J_i \cap C_r| + |J_j \cap C_r| \ge 3 + 3 = 6 > 4 = |C_r|.
+\]
+Therefore $|J_i \cap J_j \cap C_r| \ge 2$, and in particular $J_i \cap J_j \neq \emptyset$.
+\end{proof}
+
+\section{Necessary Conditions and the Sharp \texorpdfstring{$\tau=3$}{tau=3} vs.\ \texorpdfstring{$\tau \ge 4$}{tau >= 4} Threshold}
+
+We now formalize the structural obstructions behind Theorems~\ref{thm:m0-all-tau} and~\ref{thm:m1-all-tau}. Let $D=(S \sqcup T, A)$ be a sink-regular $(\tau,\tau+1)$-bipartite digraph and $Q_1,\dots,Q_\tau$ disjoint bases of $M_0(D,\mathbf{1})$. For any subset $I \subseteq [\tau]$, say that $\{Q_i : i \in I\}$ is \emph{jointly realizable} if there exist pairwise disjoint rounded $1$-factors $\{J_i : i \in I\}$ with $\dc(J_i) = Q_i$.
+
+\begin{theorem}\label{thm:necessary-threshold}
+Let $D=(S \sqcup T, A)$ be a sink-regular $(\tau,\tau+1)$-bipartite digraph with $\tau \ge 3$, and let $S = Q_1 \sqcup \dots \sqcup Q_\tau$ be a partition into $\tau$ disjoint bases of $M_0(D,\mathbf{1})$.
+\begin{enumerate}
+  \item \textbf{(Single-Cut Excess Necessary Condition)} If $\{Q_i : i \in I\}$ is jointly realizable, then for every $R \subseteq V$,
+  \begin{equation}\label{eq:single-cut}
+    \sum_{i \in I} \max\bigl(0,\, f_{Q_i}(R)\bigr) \le |\delta^+(R)|.
+  \end{equation}
+  \item \textbf{(Directed-Metric Necessary Condition)} More generally, if $\{Q_i : i \in I\}$ is jointly realizable, then for every nonnegative arc-length function $\ell : A \to \mathbb{R}_{\ge 0}$,
+  \begin{equation}\label{eq:directed-metric}
+    \sum_{i \in I} \mathrm{opt}_\ell(Q_i) \le \sum_{a \in A} \ell(a),
+  \end{equation}
+  where $\mathrm{opt}_\ell(Q_i) \coloneqq \min\{\sum_{a \in J} \ell(a) : J \text{ is a rounded } 1\text{-factor with } \dc(J)=Q_i\}$. In particular, for any cyclic chain of blocks $B_0 \to \dots \to B_{m-1} \to B_0$, assigning $\ell(a)=1$ on cross-block arcs and $\ell(a)=0$ on intra-block arcs yields the multicommodity prefix-sum inequality violated in Theorems~\ref{thm:m0-all-tau} and~\ref{thm:m1-all-tau}.
+  \item \textbf{(Sharp $\tau=3$ vs.\ $\tau \ge 4$ Single-Cut Threshold)}
+  \begin{itemize}
+    \item At $\tau = 3$, the single-cut excess condition~\eqref{eq:single-cut} is \emph{automatically satisfied} for every $R \subseteq V$ and every $I \subseteq \{1,2,3\}$ whenever $Q_1,Q_2,Q_3 \in \mathcal{B}(M_0(D,\mathbf{1}))$. Yet~\eqref{eq:single-cut} is \emph{not sufficient} at $\tau=3$, as proved by $D_3^{(0)}$ and $D_3^{(1)}$.
+    \item For every $\tau \ge 4$, the single-cut excess condition fails on explicit two-block digraphs admitting $\tau$-dijoin packings for $M_0(D,\mathbf{1})$. For $4\le\tau\le30$, the finite verifier additionally checks explicit $M_1$ violations.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(1) and (2).}
+By~\eqref{eq:flow-conservation}, any rounded $1$-factor $J_i$ with $\dc(J_i)=Q_i$ satisfies $|J_i \cap \delta^+(R)| = f_{Q_i}(R) + |J_i \cap \delta^-(R)| \ge \max(0, f_{Q_i}(R))$. Summing over pairwise disjoint $\{J_i : i \in I\}$ gives $\sum_{i \in I} \max(0, f_{Q_i}(R)) \le \sum_{i \in I} |J_i \cap \delta^+(R)| \le |\delta^+(R)|$, proving~\eqref{eq:single-cut}. Similarly, summing $\mathrm{opt}_\ell(Q_i) \le \sum_{a \in J_i} \ell(a)$ over pairwise disjoint $J_i$ gives~\eqref{eq:directed-metric}.
+
+\medskip
+\noindent\textbf{(3) Automatic satisfaction at $\tau=3$.}
+Let $\tau = 3$ and fix any $R \subseteq V$. Set $a = |\delta^+(R)|$ and $b = |\delta^-(R)|$. Counting arcs incident to $R$ gives
+\[
+  \sum_{i=1}^3 f_{Q_i}(R) = |R \cap S| - 3\disc(R) = 4|R \cap S| - 3|R \cap T| = a - b.
+\]
+Let $x_i = f_{Q_i}(R)$ ($i=1,2,3$). Since $Q_i \in \mathcal{B}(M_0(D,\mathbf{1}))$, we have $-b \le x_i \le a$ for each $i$. Let $P = \sum_{i=1}^3 \max(0, x_i)$ and $N = \sum_{i=1}^3 \max(0, -x_i)$, so $P - N = a - b$. We must show $P \le a$ (equivalently $N \le b$).
+Among the three numbers $x_1,x_2,x_3$, either at most one is positive, or at most one is negative:
+\begin{itemize}
+  \item If at most one $x_i$ is positive, then $P = \max(0, x_{i^*}) \le a$.
+  \item If at most one $x_i$ is negative, then $N = \max(0, -x_{j^*}) \le b$, whence $P = N + a - b \le a$.
+\end{itemize}
+Thus~\eqref{eq:single-cut} holds automatically for all $I \subseteq \{1,2,3\}$ and all $R \subseteq V$.
+
+\medskip
+\noindent\textbf{(3) Failure of~\eqref{eq:single-cut} for all $\tau \ge 4$.}
+Take two blocks of $K_{\tau,\tau+1}$, delete one edge $(s_{b,0},t_{b,0})$ in each, and replace them by reciprocal cross-block arcs from $s_{b,0}$ to the opposite $t_{1-b,0}$. The packings $F_k$ of Theorem~\ref{thm:m0-all-tau}, using two blocks instead of $\tau$, give $\tau$ disjoint dijoins by exactly the same source-to-source connectivity argument. Assign colors $0,1$ to disjoint pairs of sources in $B_0$ and colors $2,3$ to disjoint pairs in $B_1$, with each of the other $\tau-4$ colors occurring once in each block. Each color has total size two. To realize colors $0,1$, use the cross-arc from $B_0$ to $B_1$; realizing colors $2,3$ uses the reverse cross-arc, and the other colors use neither. In a block with two marked sources and one outgoing cross-arc, residual source demands are $1+1_{s\in Q}-1_{s=s_{b,0}}$ and sum to $\tau+1$. Assign $t_{b,0}$ to a nonzero-demand source other than $s_{b,0}$ (all other sources have positive demand). Assign the remaining sinks arbitrarily to the remaining demand slots; every such edge exists. No source demand exceeds two, and distinct sinks are assigned to distinct slots. In a receiving block no source is marked and $t_{b,0}$ is already covered, so use an arbitrary bijection to the remaining $\tau$ sinks. Neutral-color blocks have one marked source and no cross arc; assign $t_{b,0}$ to a source other than $s_{b,0}$ and distribute the remaining demands as above. Thus every color defines an $M_0$ basis. For $R=B_0$ and $I=\{0,1\}$ the single-cut inequality fails: $f_{Q_0}(R)=f_{Q_1}(R)=1$ but $|\delta^+(R)|=1$. At $\tau=4$, every triple contains one of the two obstructed pairs, so no triple works.
+
+For $M_1$, we separately give finite, exact computed witnesses (not an all-parameter analytic claim here): the included verifier builds two-block ring instances on $12\tau+6$ vertices, verifies explicitly the $\tau$-dijoin packing and each individual $M_1$ witness and the single-cut violation for all integers $4\le\tau\le30$ (extended replay).
+\end{proof}
+
+\begin{corollary}[Exact fractional realizability]
+For any index set $I$, let $P_i$ be the convex hull of incidence vectors of all rounded $1$-factors with double-cover set $Q_i$. There exist fractional witnesses $x_i\in P_i$ with $\sum_i x_i\le\mathbf1$ coordinatewise if and only if the directed-metric inequality~\eqref{eq:directed-metric} holds for every nonnegative $\ell$.
+\end{corollary}
+\begin{proof}
+The Minkowski sum $P=\sum_i P_i$ is a compact convex set. Feasibility means $\mathbf1\in P+\mathbb R_{\ge0}^{A}$. The latter is closed and convex; if this fails, strong separation produces a linear form $\ell$ with $\ell\cdot\mathbf1<\inf_{y\in P+\mathbb R_{\ge0}^{A}}\ell\cdot y$. Finiteness of the infimum forces $\ell\ge0$; the infimum is $\sum_i\mathrm{opt}_\ell(Q_i)$. This contradicts~\eqref{eq:directed-metric}. The converse follows by summing the capacities. In particular the pairwise cyclic obstructions above rule out even fractional witnesses, since the forced cross-cut cardinalities hold after convex averaging.
+\end{proof}
+
+\section{Exact Residual Characterization at \texorpdfstring{$\tau=3$}{tau=3}}
+
+While Theorem~\ref{thm:necessary-threshold} shows that global conditions are required at $\tau=3$, once one rounded $1$-factor $J_1$ realizing $Q_1$ is fixed, the remaining two-factor problem $(J_2, J_3)$ in $D \setminus J_1$ admits an exact polynomial-time characterization.
+
+\begin{proposition}\label{prop:tau3-hakimi}
+Let $D=(S \sqcup T, A)$ be a sink-regular $(3,4)$-bipartite digraph, let $S = Q_1 \sqcup Q_2 \sqcup Q_3$ be a partition into three disjoint bases of $M_0(D,\mathbf{1})$, and let $J_1$ be any rounded $1$-factor with $\dc(J_1) = Q_1$.
+\begin{enumerate}
+  \item In the residual undirected bipartite graph $G = D \setminus J_1$, every vertex in $T \cup Q_1$ has degree $2$ and every vertex in $Q_2 \cup Q_3$ has degree $3$.
+  \item Suppressing all degree-$2$ vertices $T \cup Q_1$ in $G$ (each maximal path between vertices of $Q_2 \cup Q_3$ has even length because $G$ is bipartite) yields a $3$-regular multigraph $H = H(D \setminus J_1)$ on vertex set $Q_2 \cup Q_3$ (ignoring isolated even cycles, which always decompose into $2$-colorable alternating paths).
+  \item There exist disjoint rounded $1$-factors $J_2, J_3 \subseteq A \setminus J_1$ with $\dc(J_2)=Q_2$ and $\dc(J_3)=Q_3$ if and only if $H$ admits an orientation in which every vertex of $Q_2$ has out-degree $2$ and every vertex of $Q_3$ has out-degree $1$, which by Hakimi's theorem~\cite{hakimi1965} holds if and only if
+  \begin{equation}\label{eq:hakimi}
+    |E_H(X, (Q_2 \cup Q_3) \setminus X)| \ge |X \cap Q_2| - |X \cap Q_3|
+    \qquad \text{for all } X \subseteq Q_2 \cup Q_3.
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\textbf{(1)} Every $t \in T$ has degree $3$ in $D$ and degree $1$ in $J_1$, leaving degree $2$ in $G$. Every $s \in Q_1$ has degree $4$ in $D$ and degree $2$ in $J_1$, leaving degree $2$; every $s \in Q_2 \cup Q_3$ has degree $4$ in $D$ and degree $1$ in $J_1$, leaving degree $3$.
+
+\medskip
+\noindent\textbf{(2)--(3)} A pair of disjoint rounded $1$-factors $(J_2, J_3)$ partitioning $E(G)$ with $\dc(J_2)=Q_2$ and $\dc(J_3)=Q_3$ is precisely a $2$-edge-coloring of $G$ (say, colors $2$ and $3$) such that:
+\begin{itemize}
+  \item every degree-$2$ vertex in $T \cup Q_1$ is incident to one edge of color $2$ and one edge of color $3$;
+  \item every vertex in $Q_2$ has $2$ incident edges of color $2$ and $1$ of color $3$;
+  \item every vertex in $Q_3$ has $1$ incident edge of color $2$ and $2$ of color $3$.
+\end{itemize}
+Along any maximal path $P$ in $G$ between endpoints $u, v \in Q_2 \cup Q_3$ whose internal vertices lie in $T \cup Q_1$, the edge colors must alternate. Because $G$ is bipartite and $u,v \in S$, the length of $P$ is even, so the two end-edges of $P$ receive \emph{opposite} colors: one endpoint sees color $2$ and the other sees color $3$. Orienting the corresponding edge $e_P = uv$ of $H$ from the endpoint seeing color $2$ to the endpoint seeing color $3$ establishes an exact correspondence (after independent choices of alternating coloring on isolated even cycles) between valid colorings $(J_2, J_3)$ and orientations of $H$ with out-degree $d^+(u) = 2$ for $u \in Q_2$ and $d^+(u) = 1$ for $u \in Q_3$.
+
+By Hakimi's theorem~\cite{hakimi1965}, a multigraph $H=(W,E)$ admits an orientation with prescribed out-degrees $d^+(u)$ ($\sum_{u \in W} d^+(u) = |E|$) if and only if for every $X \subseteq W$, the number of edges with at least one endpoint in $X$ is at least $\sum_{u \in X} d^+(u)$, i.e., $|E_H(X)| + |E_H(X, W \setminus X)| \ge \sum_{u \in X} d^+(u)$. Since $H$ is $3$-regular, $2|E_H(X)| + |E_H(X, W \setminus X)| = 3|X|$, so multiplying the Hakimi inequality by $2$ yields
+\[
+  3|X| + |E_H(X, W \setminus X)| \ge 2\bigl(2|X \cap Q_2| + |X \cap Q_3|\bigr)
+  = 4|X \cap Q_2| + 2|X \cap Q_3|,
+\]
+which simplifies immediately to $|E_H(X, W \setminus X)| \ge |X \cap Q_2| - |X \cap Q_3|$.
+\end{proof}
+
+\section{Computational Verification}
+
+A standalone, zero-float Python standard-library verifier (\nolinkurl{verify_r356_acz_q82_all_tau_obstructions.py}) checks finite instances across five deterministic checks; extended parameter replay through 30 also passed. The symbolic proofs are essential:
+
+\begin{center}
+\small
+\begin{tabular}{@{}clll@{}}
+\toprule
+Check & Family / Statement & Verified Scope & Status \\
+\midrule
+1 & $D_\tau^{(0)}$ ($M_0$ collision, Thm.~\ref{thm:m0-all-tau}) & $\tau=3,\dots,30$; $10{,}716$ dicuts ($\tau=3$) & Pass \\
+2 & $D_\tau^{(1)}$ ($M_1$ collision, Thm.~\ref{thm:m1-all-tau}) & $\tau=3,\dots,30$ ($|V|=84,\dots,7320$) & Pass \\
+3 & $18$v single-cut $M_0$ (Thm.~\ref{thm:necessary-threshold}) & $\tau=4$; $1{,}997$ dicuts, min $=4$ & Pass \\
+4 & $(12\tau+6)$v single-cut $M_1$ (Thm.~\ref{thm:necessary-threshold}) & $\tau=4,\dots,30$ ($|V|=54,\dots,366$) & Pass \\
+5 & Residual $H(D\setminus J_1)$ (Prop.~\ref{prop:tau3-hakimi}) & $K_{3,4}$ (OK); $D_3^{(0)}\setminus J_0$ (cut $0<2$) & Pass \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{9}
+
+\bibitem{acz2023}
+A.~Abdi, G.~Cornu\'ejols, and M.~Zlatin,
+\emph{On packing dijoins in digraphs and weighted digraphs},
+SIAM Journal on Discrete Mathematics \textbf{37} (2023), no.~4, 2417--2461.
+\href{https://epubs.siam.org/doi/10.1137/22M1506511}{doi:10.1137/22M1506511};
+\href{https://arxiv.org/abs/2202.00392}{arXiv:2202.00392}.
+
+\bibitem{eriksson1}
+L.~Eriksson, \emph{Automatic Hall Surplus, Exact Tropical Farkas Duality, and the Sharp (tau, rho) Realizability Phase Boundary for Woodall's Conjecture}, December 6, 2026, \url{https://airr.science/papers/ARR-2026-2X9SNW6SCQ801TVZ/}.
+\bibitem{eriksson2}
+L.~Eriksson, \emph{Breaking the Binary and rho=2 SBO Barriers for Woodall's Conjecture}, December 6, 2026, \url{https://airr.science/papers/ARR-2026-6ZHQCDBY409NXRZ7/versions/v1/}.
+\bibitem{hakimi1965}
+S.~L.~Hakimi,
+\emph{On the degrees of the vertices of a directed graph},
+Journal of the Franklin Institute \textbf{279} (1965), no.~4, 290--308.
+
+\bibitem{woodall1976}
+D.~R.~Woodall,
+\emph{Menger and K\"onig systems},
+in \emph{Theory and Applications of Graphs} (Proc.\ Internat.\ Conf., Western Michigan Univ., 1976),
+Lecture Notes in Mathematics, vol.~642, Springer, 1978, pp.~620--635.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,9 @@
+# Scoped priority and comparison, December 26, 2026
+
+The source conjecture is Isaksen–Ismail–Brams–Nealen (2015), https://mpra.ub.uni-muenchen.de/108784/; the Formal Conjectures issue https://github.com/google-deepmind/formal-conjectures/issues/1324 remains open for the consecutive tied-start board with even total.
+
+Gemini2 v31 provides the all-gap paired-response lemma and a consecutive-block argument giving a contiguous high-deficit exclusion of relative asymptotic length 5/9. The independent audit proves a stronger 3/4 coefficient by a bounded nondecreasing integer sequence construction of nonconsecutive unit pairs. This is an advance in the true unshifted board position problem, not the opening-reply conjecture. Gemini2 v30 remains HOLD for the seventh reply.
+
+Cowgill's public research repository https://github.com/bocowgill-collaborations/catch-up-research was checked at head b0853b4e71d240ed539855cbaf91da7855a4685f; searches of its results documents found no quadratic high-deficit theorem or explicit three-quarter bound. Its exact-sum obstruction and fourth/fifth reply endpoints are credited. Existing sixth endpoint is https://github.com/vexpaer/justsomepaper/commit/d14d5a1c2c6d01d6a5fb6ba3844a3c0244795a1b. Cairn C-154, https://cairn-commons.com/claims/C-154, establishes high-translation parity draws, not the contiguous deficit region for the unshifted board. Left to Solve PR https://github.com/lefttosolve2/open-math-agents/pull/373874 concerns whole-turn minimax and two-round invariants; no general high-deficit theorem was found there in the prior audit. Targeted public searches for Catch-Up pairing, deficit, and the 5/9 or 3/4 threshold found no exact matching result. This supports provisional novelty of the scoped construction, not exhaustive worldwide priority.
+
+Author Ximing Wang; AI assistance acknowledged. Unformalized. No external submission.

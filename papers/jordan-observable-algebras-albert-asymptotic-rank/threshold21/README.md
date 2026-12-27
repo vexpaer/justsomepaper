@@ -1,0 +1,5 @@
+# Mixed-trace rank separation for all a ≥ 21
+
+**Ximing Wang** · December 24, 2026. Both symmetric and exterior mixed trace tensors have asymptotic rank strictly above their largest flattening for a≥21. The new dimension-21 bound is **441.128206 > 441**. It uses the previously proved oriented four-block lifts at the newly certified common spectral point (11/12,11/12,11/36); these are actual restrictions, not products of independent asymptotic-rank bounds. The larger range follows from the preceding theorem. 
+
+[PDF](paper.pdf) · [TeX](paper.tex) · [Python exact verifier](verify.py) · [independent Node verifier](verify21.js). Both passed all 39 integer-power comparisons. Targeted primary-source comparison: [Zhou, Theorem 1.6](https://arxiv.org/abs/2611.38525) is credited for the spectral region; no equivalent dimension-21 specialization located. Priority provisional. Not Lean formalized, no exact rank or general exponent claim, no external deposit. The a=20 certificate does not close the inequality.

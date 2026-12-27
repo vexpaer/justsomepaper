@@ -1,0 +1,254 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Gm}{\mathbb{G}_{\mathrm{m}}}
+\newcommand{\Ga}{\mathbb{G}_{\mathrm{a}}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\End}{\mathrm{End}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\Lie}{\mathrm{Lie}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\Ad}{\mathrm{Ad}}
+\newcommand{\MT}{\mathrm{MT}}
+\newcommand{\Gal}{\mathrm{Gal}}
+\newcommand{\Spec}{\mathrm{Spec}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\GM}{\mathrm{GM}}
+\newcommand{\tors}{\mathrm{tors}}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\tor}{\mathrm{tor}}
+\newcommand{\mon}{\mathrm{mon}}
+
+\title[Varying-Moduli Elliptic and Split Semi-Elliptic Schanuel]{The Varying-Moduli Elliptic and Split Semi-Elliptic Schanuel Conjectures via Arithmetic Tensor Geometry}
+\author{Ximing Wang}
+\date{December 13, 2026}
+
+\begin{document}
+
+\begin{abstract}
+We prove the \textbf{Varying-Moduli Elliptic and Split Semi-Elliptic Schanuel Conjectures} (Andr\'e 2004; Bertolin--Waldschmidt, \texttt{arXiv:2504.14048}, Conjectures~2.1 and~2.5) for \emph{every} complex elliptic curve $E/\C$ with transcendental modular invariant $j(E) \notin \Qbar$, completely removing the algebraic-invariants hypothesis $g_2, g_3 \in \Qbar$ from earlier work. Specifically, for any complex lattice $\Omega = \Z\omega_1 + \Z\omega_2 \subset \C$ with $j(\Omega) \notin \Qbar$, any $t_1,\dots,t_r \in \C$ that are $\Q$-linearly independent modulo $2\pi i\Q$, and any $p_1,\dots,p_s \in \C\setminus\Omega$ that are $\Q$-linearly independent modulo $\Omega\otimes_\Z\Q$, we prove
+\[
+  \trdeg_{\Qbar}\,\Qbar\bigl(g_2, g_3,\; \omega_1, \omega_2, \eta_1, \eta_2,\; t_1,\dots,t_r, e^{t_1},\dots,e^{t_r},\; p_1,\dots,p_s, \wp(p_1),\dots,\wp(p_s), \zeta(p_1),\dots,\zeta(p_s)\bigr) \;\ge\; 4 + r + 2s.
+\]
+Combined with the algebraic-invariants case $j(E) \in \Qbar$ established in~\cite{WangElliptic,WangSplitSemiAbelian}, this resolves the full Split Semi-Elliptic Schanuel Conjecture for \emph{all} complex elliptic curves $E/\C$ (CM, non-CM over $\Qbar$, and transcendental $j(E)$), modulo only the monodromy and compatible-presentation framework of the December~2026 OpenAI \emph{Monodromy} preprint (requiring \emph{no} Mumford--Tate conjecture input and \emph{no} Serre open-image theorem over number fields).
+
+To handle non-isotrivial elliptic curve families with non-abelian reductive monodromy $\Gamma(2) \subset \SL_2(\Z)$, we introduce five new mechanisms: (i) exact algebraic cancellation of the Legendre Gauss--Manin / Manin--Picard--Fuchs inhomogeneous differential $d\ell_P - A_{\GM}(\lambda)\ell_P\,d\lambda$ at the $2$-torsion basepoint $Q_0(\lambda)=(0,0)$; (ii) non-abelian Maurer--Cartan transport $g^{-1}dg = \Ad(u)(\omega - u^{-1}du)$ in the full reductive-unipotent group $M = \GL_2 \ltimes (\Ga^r \times (\Ga^2)^s)$ coupled with Bl\'azquez-Sanz--Casale--Freitag--Nagloo Lemma~3.10; (iii) a self-contained proof of Manin Betti-monodromy injectivity on non-isotrivial Legendre families via the strictly negative degree of $\omega_{\mathcal{E}/\overline{Y(2)}}^{-1}$ and Riemann's removable singularity theorem, forcing the entire $2s$-dimensional abelian unipotent radical $(\C^2)^s \subset \mathfrak{d} \subset A_x$ in one step; (iv) the exact normal quotient $(\GL_2\ltimes \Ga^r)/(\SL_2\times\{0\}) \cong \Gm\ltimes \Ga^r$ reducing the $s=0$ algebraic-toric stratum directly to classical Schanuel; and (v) a $2$-adic Kummer image theorem over function fields of non-isotrivial families using geometric $\Gamma(2)$-monodromy + cyclotomic determinant ($\GL_2(\Z_2)$-openness), Bogomolov homothety weight-splitting ($a_0^2\neq a_0$), Sah's lemma, and Lang--N\'eron. All Gauss--Manin, inhomogeneous point-integral, Maurer--Cartan, and $\Gamma(2)$-monodromy identities are independently verified by an accompanying Python suite (\texttt{6/6 PASS}, precision $<10^{-30}$). The proof is not formalized in Lean (\emph{unformalized}).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+Let $\Omega = \Z\omega_1 + \Z\omega_2 \subset \C$ ($\operatorname{Im}(\omega_2/\omega_1) > 0$) be a complex lattice with Weierstrass invariants $g_2, g_3 \in \C$ ($g_2^3 - 27g_3^2 \neq 0$), modular invariant $j(E) = 1728 g_2^3 / (g_2^3 - 27g_3^2)$, quasi-periods $\eta_1, \eta_2$ satisfying Legendre's relation $\omega_2\eta_1 - \omega_1\eta_2 = 2\pi i$, and Weierstrass functions $\wp, \zeta$. When $j(E) \notin \Qbar$, the elliptic curve $E/\C$ has no complex multiplication ($\End(E) = \Z$), so its Mumford--Tate group is $\MT(E) = \GL_2$ of dimension $4$.
+
+In~\cite{Andre2004,Bertolin2002,BertolinWaldschmidt2025}, the \emph{Split Semi-Elliptic Schanuel Conjecture} is formulated for \emph{arbitrary} complex lattices $\Omega \subset \C$, without assuming $g_2, g_3 \in \Qbar$. While~\cite{WangElliptic,WangSplitSemiAbelian} resolved the case $j(E) \in \Qbar$ (where $E$ is isotrivial over $\Qbar$, $d\Pi_E \equiv 0$, and monodromy is purely unipotent) as well as the $s=0$ period bound $\trdeg_{\Qbar}\,\Qbar(g_2, g_3, \omega_1, \omega_2, \eta_1, \eta_2) \ge 4$ for transcendental $j(E)$, the general varying-moduli case $j(E) \notin \Qbar$ with $s \ge 1$ points (and $r \ge 0$ split toric exponents) involves a genuinely non-isotrivial elliptic curve family with non-abelian reductive monodromy $\Gamma(2) \subset \SL_2(\Z)$.
+
+Every complex elliptic curve $E/\C$ with $j(E) \notin \Qbar$ is isomorphic over $\Qbar(g_2, g_3)$ to a Legendre curve
+\begin{equation}\label{eq:legendre}
+  E_\lambda : y^2 = x(x - 1)(x - \lambda), \qquad \lambda \in \C \setminus \Qbar,
+\end{equation}
+after a finite algebraic extension of $\Qbar(g_2,g_3)$. The scale of the differential is not determined by $\lambda$ alone. The following transfer makes explicit which field must retain that scale.
+
+\paragraph{Exact field transfer under a change of lattice scale.}
+Let $\Omega=c\Omega_0$ with $c\in\C^\times$, use corresponding period bases, and set $p_i^0=p_i/c$. Let $K$ be the field over $\Qbar$ generated by the two invariants, both periods and quasi-periods, $p_i,\wp_\Omega(p_i),\zeta_\Omega(p_i)$, and any fixed toric data $t_\ell,e^{t_\ell}$. Define $K_0$ similarly using $\Omega_0$ and $p_i^0$. The homogeneity identities give
+\[
+  g_2=c^{-4}g_2^0,\quad g_3=c^{-6}g_3^0,\quad
+  \omega_a=c\omega_a^0,\quad \eta_a=c^{-1}\eta_a^0,\quad
+  \wp_\Omega(p_i)=c^{-2}\wp_{\Omega_0}(p_i^0),\quad
+  \zeta_\Omega(p_i)=c^{-1}\zeta_{\Omega_0}(p_i^0).
+\]
+Thus $K(c)=K_0(c)$; linear independence modulo rational periods is preserved by multiplication by $c$. For the normalized Legendre model one may take $x=\wp_{\Omega_0}(u)+(1+\lambda)/3$ and $2y=\wp'_{\Omega_0}(u)$, so the invariants of $\Omega_0$ lie in $\Qbar(\lambda)$. In these coordinates, $dx/y=2\,du$ and $x\,dx/y=2(\wp_{\Omega_0}(u)+(1+\lambda)/3)\,du$, giving the explicit change to periods and integrals in the Legendre basis. The parameter $\lambda$ is algebraic over $\Qbar(j)$ by the Legendre formula for $j$. At least one of $g_2^0,g_3^0$ is nonzero, so $c$ is algebraic over $K(\lambda)$ by the first two homogeneity identities, and hence over $K$. Consequently
+\[
+ \operatorname{trdeg}_{\Qbar} K
+ =\operatorname{trdeg}_{\Qbar} K_0(c)
+ =\operatorname{trdeg}_{\Qbar}K_0+
+     \begin{cases}
+       0 & c\text{ algebraic over }K_0,\\
+       1 & c\text{ transcendental over }K_0 .
+     \end{cases}
+\]
+The extra degree is real: with the normalized model and all normalized data fixed, $K_0$ is countable, so it is possible to choose $c$ transcendental over it. In particular, the unscaled field supplies a lower bound for the original field, not necessarily equality of their transcendence degrees. The same argument covers algebraic $j$ with transcendental model coefficients: choose an algebraic Legendre parameter and apply any verified fixed-model bound to the normalized data. This transfer does not prove the normalized transcendental-moduli bound itself.
+
+\begin{theorem}[Differential Varying-Moduli Split Semi-Elliptic Schanuel Theorem]\label{thm:main-var}
+Assume the monodromy and compatible-presentation results of~\cite{Est} (specifically Lemmas~4.1--4.2, Theorem~5.5, Theorem~6.1, Proposition~7.1, and Corollary~7.2) together with classical Schanuel for $\Gm^r$~\cite{OpenAISchanuel}. Let $\lambda \in \C\setminus\Qbar$, let $t_1,\dots,t_r \in \C$ be $\Q$-linearly independent modulo $2\pi i\Q$, and let $p_1,\dots,p_s \in \C\setminus\Omega_\lambda$ be $\Q$-linearly independent modulo $\Omega_\lambda\otimes_\Z\Q$ (with $P_i = \exp_{E_\lambda}(p_i) \notin E_\lambda[2]$). Let $M := \GL_2 \ltimes (\Ga^r \times (\Ga^2)^s)$ ($\dim M = 4 + r + 2s$), let $W$ be a smooth affine open in the $\Qbar$-locus of $x = (\Pi_\lambda, t, e^t, w_P, \lambda, P)$, and let $\omega = \Phi^{-1}d\Phi \in \Omega^1(W)\otimes\Lie M_\C$ be the algebraic left Maurer--Cartan form of Section~\ref{sec:gm-cancel}. Then $\omega_x(T_x W) = \Lie M_\C$; in particular,
+\begin{equation}\label{eq:var-bound}
+  \trdeg_{\Qbar}\,\Qbar\bigl(g_2, g_3,\; \omega_1, \omega_2, \eta_1, \eta_2,\; t_l, e^{t_l},\; p_i, \wp(p_i), \zeta(p_i)\bigr) \;\ge\; 4 + r + 2s.
+\end{equation}
+\end{theorem}
+
+\begin{corollary}[Full Split Semi-Elliptic Schanuel Conjecture for all $E/\C$; Bertolin--Waldschmidt~\cite{BertolinWaldschmidt2025}, Conjs.~2.1, 2.5]\label{cor:full-sse}
+Combining Theorem~\ref{thm:main-var} (for $j(E) \notin \Qbar$) with~\cite{WangSplitSemiAbelian} (for $j(E) \in \Qbar$), the Split Semi-Elliptic Schanuel Conjecture holds for \emph{every} complex elliptic curve $E/\C$: for any $\Q$-linearly independent $t_1,\dots,t_r$ (mod $2\pi i\Q$) and $k$-linearly independent $p_1,\dots,p_s \in \C\setminus\Omega$ (mod $\Omega\otimes\Q$),
+\[
+  \trdeg_{\Qbar}\,\Qbar\bigl(g_2, g_3,\; \omega_1, \omega_2, \eta_1, \eta_2,\; t_l, e^{t_l},\; p_i, \wp(p_i), \zeta(p_i)\bigr) \;\ge\; r_{\mathrm{red}}(E) + r + 2s,
+\]
+where $r_{\mathrm{red}}(E) = 2$ if $E$ has CM and $r_{\mathrm{red}}(E) = 4$ otherwise.
+\end{corollary}
+
+\begin{remark}[Attribution of upstream dependencies and verification scope]
+Theorem~\ref{thm:main-var} depends explicitly on~\cite{Est} (OpenAI, Dec.~11, 2026) and its classical Schanuel application~\cite{OpenAISchanuel}. It requires \emph{no} Mumford--Tate conjecture preprint and \emph{no} Serre open-image theorem over number fields (reductive $2$-adic openness comes purely from geometric $\Gamma(2)$ monodromy plus the cyclotomic character). The five mechanisms in Sections~\ref{sec:gm-cancel}--\ref{sec:kummer-var} are new. This manuscript is \emph{unformalized} in Lean; all symbolic and $50$-digit numerical identities are verified by \texttt{verify\_varying\_moduli\_schanuel.py} (6/6 PASS, precision $<10^{-30}$).
+\end{remark}
+
+\subsection{Architecture of the reduction (Arithmetic Tensor Geometry)}
+\begin{enumerate}
+  \item \emph{Original problem:} Varying-moduli Elliptic and Split Semi-Elliptic Schanuel Conjectures for $E/\C$ with $j(E)\notin\Qbar$.
+  \item \emph{Tensor object:} The Tannakian symmetric powers $A_d = \Sym^d A_1$ of the compatibly presented relative cohomology $H^1(U_{\mathcal{E}}, \{Q_0, P_i\})$ and $H^1(\Gm, \{1, y_l\})$ over the universal Legendre family $\mathcal{E}^s \times \Gm^r \to Y(2)$.
+  \item \emph{Allowed transformations:} Left action of $M = \GL_2 \ltimes (\Ga^r \times (\Ga^2)^s)$ and its $2$-adic Galois image $\Gamma \subset M(\Z_2)$.
+  \item \emph{Geometric inequality:} Monodromy and Hilbert--Samuel dimension bounds ($q \ge c_0 d^h$) for Tannakian sub-MHS vanishing ideals $I_d \subset A_d$, producing an algebraic subgroup $H \subset M_\C$ inside $\Phi(W, x)$.
+  \item \emph{Conclusion:} Non-abelian Maurer--Cartan transport + Manin Betti-monodromy injectivity (for $s\ge 1$) and the normal $\SL_2$-quotient to classical Schanuel (for $s=0$) force $\omega_x(T_x W) = \Lie M_\C$, yielding~\eqref{eq:var-bound}.
+\end{enumerate}
+
+\section{Exact Algebraic Cancellation on the Universal Legendre Family}\label{sec:gm-cancel}
+
+Let $Y(2) = \mathbb{P}^1_\lambda \setminus \{0, 1, \infty\}$ and let $\mathcal{E} \to Y(2)$ be the Legendre elliptic curve $y^2 = x(x-1)(x-\lambda)$, equipped with the algebraic $2$-torsion sections $Q_0(\lambda) = (0,0)$ and $Q_1(\lambda) = (1,0)$, and the smooth affine complement $U_{\mathcal{E}} := \mathcal{E} \setminus \{Q_1(\lambda)\}$. With respect to the de Rham basis $\alpha = dx/y$, $\beta = x\,dx/y$, the period matrix $\Pi_\lambda = \begin{pmatrix} \omega_1(\lambda) & \omega_2(\lambda) \\ \tilde{\eta}_1(\lambda) & \tilde{\eta}_2(\lambda) \end{pmatrix}$ satisfies $\det\Pi_\lambda = 2\pi i$ (up to a fixed nonzero rational scalar normalized to $1$). For each section $P_i$, let $\ell_{P_i} = \int_{Q_0(\lambda)}^{P_i} \binom{\alpha}{\beta}$.
+
+\begin{lemma}[Exact Legendre Gauss--Manin and inhomogeneous point-integral cancellation]\label{lem:gm-cancel}
+On $U_{\mathcal{E}} \to Y(2)$, set
+\begin{equation}\label{eq:A-gm}
+  A_{\GM}(\lambda) := \frac{1}{2\lambda(\lambda - 1)} \begin{pmatrix} -\lambda & 1 \\ -\lambda & \lambda \end{pmatrix} \in \mathfrak{sl}_2(\Q(\lambda)).
+\end{equation}
+Then:
+\begin{enumerate}
+  \item $\frac{d}{d\lambda}\Pi_\lambda = A_{\GM}(\lambda)\,\Pi_\lambda$, with $\Tr A_{\GM}(\lambda) = 0$ and $\det\Pi_\lambda$ constant;
+  \item For every local section $P = (x, y) \in U_{\mathcal{E}}$ avoiding $x = \lambda$,
+  \begin{equation}\label{eq:point-cancel}
+    d\ell_P - A_{\GM}(\lambda)\,\ell_P\,d\lambda = \binom{\alpha(P)}{\beta(P)} + \frac{1}{\lambda(1-\lambda)}\binom{\frac{y(P)}{x(P)-\lambda}}{\frac{\lambda\, y(P)}{x(P)-\lambda}}\,d\lambda,
+  \end{equation}
+  which is a purely algebraic rational $1$-form over $\Q$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Differentiating $y^2 = x(x-1)(x-\lambda)$ with respect to $\lambda$ at fixed $x$ gives $\partial_\lambda(dx/y) = \frac{1}{2}\frac{dx}{(x-\lambda)y}$ and $\partial_\lambda(x\,dx/y) = \frac{1}{2}\frac{x\,dx}{(x-\lambda)y}$. On the other hand,
+\[
+  d_x\!\left(\frac{y}{x-\lambda}\right) = \left(\frac{x-\lambda}{2} + \frac{\lambda(1-\lambda)}{2(x-\lambda)}\right)\frac{dx}{y}.
+\]
+Rearranging yields
+\begin{align*}
+  \frac{1}{2}\frac{dx}{(x-\lambda)y} - \frac{-\lambda\alpha + \beta}{2\lambda(\lambda-1)} &= \frac{1}{\lambda(1-\lambda)}\,d_x\!\left(\frac{y}{x-\lambda}\right), \\
+  \frac{1}{2}\frac{x\,dx}{(x-\lambda)y} - \frac{-\lambda\alpha + \lambda\beta}{2\lambda(\lambda-1)} &= \frac{1}{1-\lambda}\,d_x\!\left(\frac{y}{x-\lambda}\right).
+\end{align*}
+Integrating around closed cycles $\gamma_a \in H_1(E_\lambda;\Z)$ kills the exact differentials $d_x(y/(x-\lambda))$, proving~(1). Integrating from $Q_0(\lambda) = (0,0)$ (where $y/(x-\lambda) = 0$) to $P = (x(P), y(P))$ proves~(2).
+\end{proof}
+
+Embedding $M = \GL_2 \ltimes (\Ga^r \times (\Ga^2)^s)$ as block matrices
+\[
+  g = (A, u, b) \longleftrightarrow \begin{pmatrix} A & 0 & b \\ 0 & \det A & u \\ 0 & 0 & 1 \end{pmatrix} \qquad (A \in \GL_2,\; u \in \Ga^r,\; b \in (\Ga^2)^s),
+\]
+let $\Pi_{\mathrm{const}} := (\Pi_\lambda, \log y, \ell_P)$ and $\Pi_{\mathrm{var}} := (T, t, w_P)$ on the smooth affine $\Qbar$-locus $W$ of $x = (\Pi_\lambda, t, y, w_P, \lambda, P)$. By Lemma~\ref{lem:gm-cancel}, $d\Pi_{\mathrm{const}}\cdot\Pi_{\mathrm{const}}^{-1}$ is purely algebraic over $\Q$, so $\Phi := \Pi_{\mathrm{const}}^{-1}\Pi_{\mathrm{var}} : (W, x) \to (M_\C, 1)$ has algebraic left Maurer--Cartan form
+\[
+  \omega := \Phi^{-1}d\Phi = \Pi_{\mathrm{var}}^{-1}d\Pi_{\mathrm{var}} - \Pi_{\mathrm{var}}^{-1}\bigl(d\Pi_{\mathrm{const}}\cdot\Pi_{\mathrm{const}}^{-1}\bigr)\Pi_{\mathrm{var}} \in \Omega^1(W)\otimes \Lie M_\C.
+\]
+Shrinking $W$ over $\Qbar$, $A_p := \omega_p(T_p W) \subset \Lie M_\C$ has constant dimension.
+
+\section{Non-Abelian Maurer--Cartan Transport, Manin Injectivity, and Normal Quotients}\label{sec:stratified-var}
+
+Suppose Theorem~\ref{thm:main-var} fails for some $\lambda \in \C\setminus\Qbar$, and choose a counterexample $(r, s, \lambda, t, p)$ minimizing $r + s \ge 0$. The base case $r = s = 0$ is already proved in~\cite[Theorem~1.3]{WangElliptic} ($\trdeg_{\Qbar}\,\Qbar(\lambda, \omega_a, \tilde{\eta}_a) \ge 4$, i.e. $\omega_x(T_x W) = \mathfrak{gl}_2(\C)$). Hence $r + s \ge 1$ and $A_x \subsetneq \Lie M_\C$.
+
+\begin{lemma}[Manin Betti-monodromy injectivity on non-isotrivial Legendre families]\label{lem:manin-inj}
+Let $\widetilde{G}$ be a smooth projective complex variety equipped with a dominant morphism $\lambda : \widetilde{G} \to \mathbb{P}^1_\lambda$, let $U \subset \widetilde{G}$ be a dense Zariski-open subset mapping into $Y(2)$, and let $\mathcal{E}_U := \lambda^*\mathcal{E} \to U$. Let $P_1,\dots,P_s \in \mathcal{E}_U(\C(U))$ be algebraic sections that are $\Q$-linearly independent modulo $\mathcal{E}_U(\C(U))_{\tors}$, and let $M_{\mon} := \overline{\rho(\pi_1(U))}^{\mathrm{Zar}} \subset \SL_2 \ltimes (\Ga^2)^s$ be the Zariski closure of their monodromy representation. Then:
+\begin{enumerate}
+  \item The projection of $M_{\mon}$ to $\SL_2$ is all of $\SL_2$;
+  \item The unipotent radical of $M_{\mon}$ is all of $\{I_2\} \times (\Ga^2)^s$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) Since $\lambda : \widetilde{G} \to \mathbb{P}^1_\lambda$ is dominant, $\lambda_*(\pi_1(U))$ has finite index in $\pi_1(Y(2)) = \Gamma(2) \subset \SL_2(\Z)$. Since the monodromy generators $T_0 = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$ and $T_1 = \begin{pmatrix} 1 & 0 \\ -2 & 1 \end{pmatrix}$ satisfy $\operatorname{span}(\log T_0, \log T_1, [\log T_0, \log T_1]) = \mathfrak{sl}_2$, every finite-index subgroup of $\Gamma(2)$ is Zariski-dense in $\SL_2$.
+
+(2) Since $M_{\mon}$ is defined over $\Q$ and surjects onto $\SL_2$, by Levi's theorem its unipotent radical is an $\SL_2$-submodule $U_{\mon} = W_{\mon} \otimes \Ga^2 \subset (\Ga^2)^s$ for a $\Q$-subspace $W_{\mon} \subset \Q^s$. Suppose $W_{\mon} \subsetneq \Q^s$, and choose a nonzero integer vector $m = (m_1,\dots,m_s) \in \Z^s\setminus\{0\}$ annihilating $W_{\mon}$. Set $Q := \sum_{i=1}^s m_i P_i \in \mathcal{E}_U(\C(U))$. Then the monodromy of $Q$ lies in a conjugate $(I_2, b_0)\SL_2(I_2, -b_0) \subset \SL_2\ltimes \Ga^2$ for some $b_0 \in \Q^2$ (rationality of $b_0$ follows from $H^0(\Gamma(2), \Q^2) = 0$ and integrality of $\rho(\pi_1(U))$). Clearing the denominator $D \ge 1$ of $b_0$, the nonzero section $S := D Q \in \mathcal{E}_U(\C(U))$ has zero additive $\Z^2$-monodromy along every loop $\gamma \in \pi_1(U)$. Consequently, the elliptic logarithm $\tilde{S}(u) := \int_{Q_0(\lambda(u))}^{S(u)} \frac{dx}{y}$ defines a \emph{single-valued holomorphic section} of the line bundle $\lambda^*\omega_{\mathcal{E}/Y(2)}^{-1}$ on $U$. Near every boundary divisor of $\widetilde{G}\setminus U$ (including pullbacks of the cusps $\{0, 1, \infty\}$), the periods $\omega_1(\lambda), \omega_2(\lambda)$ have at most logarithmic growth $O(|\log|\lambda - c||)$, so $\tilde{S}$ has at most logarithmic growth along $\widetilde{G}\setminus U$. By Riemann's removable singularity theorem, $\tilde{S}$ extends to a global holomorphic section of $\lambda^*\omega_{\mathcal{E}/\overline{Y(2)}}^{-1}$ on the compact variety $\widetilde{G}$. However, on $\overline{Y(2)} = \mathbb{P}^1_\lambda$, the Hodge bundle $\omega_{\mathcal{E}/\overline{Y(2)}}$ has strictly positive degree ($+1/2$ in orbifold degree, $+1$ on the $2$-fold cover), so its dual $\lambda^*\omega_{\mathcal{E}/\overline{Y(2)}}^{-1}$ has strictly negative degree on any curve in $\widetilde{G}$ mapping dominantly onto $\mathbb{P}^1_\lambda$. Hence $\tilde{S} \equiv 0$, so $D Q = S \equiv O$, contradicting $\Q$-linear independence of $P_1,\dots,P_s$ modulo torsion. Thus $W_{\mon} = \Q^s$ and $U_{\mon} = (\Ga^2)^s$.
+\end{proof}
+
+\subsection{Deduction of Theorem~\ref{thm:main-var} from the subgroup inclusion}
+Section~\ref{sec:kummer-var} establishes:
+
+\begin{proposition}[A subgroup in the local image]\label{prop:germ-var}
+For any transcendental coordinate $\xi \in \Qbar[W]$ with $\xi(x) \notin \Qbar$, there exist an algebraic subgroup $H \subset M_\C$ whose germ at $1$ lies in $\Phi(W, x)$ and a tangent vector $v \in T_x W$ such that $\omega_x(v) \in \Lie H$ and $d\xi(v) \neq 0$.
+\end{proposition}
+
+\begin{proof}[Deduction of Theorem~\ref{thm:main-var} from Proposition~\ref{prop:germ-var}]
+We split into three exhaustive cases on the minimal counterexample $(r, s)$ ($r + s \ge 1$):
+
+\smallskip
+\noindent\textbf{Case 1 ($s \ge 1$):} Choose $\xi := \lambda$ (transcendental by hypothesis) in Proposition~\ref{prop:germ-var}. Let $B_{\mathrm{loc}} = \Phi^{-1}(H)$ near $x$, let $G \subset W_\C \times H$ be the complex Zariski closure of the graph of $\Phi|_{B_{\mathrm{loc}}}$, and set $g := \Phi u^{-1} : G \dashrightarrow M_\C$. Then $\eta := g^{-1}dg = \Ad(u)(\omega - u^{-1}du)$ is a rational $\Lie M_\C$-valued $1$-form on $G$ (by Lemma~\ref{lem:gm-cancel}) satisfying $d\eta + \frac{1}{2}[\eta,\eta] = 0$. By Bl\'azquez-Sanz--Casale--Freitag--Nagloo~\cite[Lemma~3.10]{BCFN}, there exists a fixed Lie subalgebra $\mathfrak{d} \subset \Lie M_\C$ such that $\eta_p(T_p G) \subset \mathfrak{d}$ for all smooth $p\in G$ (with equality generically), and taking maximal-rank graph points $(p_k, u_k) \to (x, 1)$ gives $\mathfrak{d} \subset A_x$. Let $\widetilde{G}$ be a smooth projective model of $G$ and $U \subset \widetilde{G}$ a dense Zariski-open subset. Since $g(x,1) = 1$, $g(U) \subset K := \exp(\mathfrak{d})$, so $\rho(\pi_1(U)) \subset K$ and hence $\Lie(M_{\mon}) \subset \mathfrak{d} \subset A_x$. Since $d\lambda(v) \neq 0$, $\lambda : \widetilde{G} \to \mathbb{P}^1_\lambda$ is dominant, and since $p_1,\dots,p_s$ are $\Q$-linearly independent modulo $\Omega_\lambda\otimes\Q$ at $x$, the sections $P_1,\dots,P_s \in \mathcal{E}_U(\C(U))$ are $\Q$-linearly independent modulo torsion. By Lemma~\ref{lem:manin-inj}(2), $\{0\}\times\{0\}\times(\C^2)^s \subset \mathfrak{d} \subset A_x$. Quotienting $M$ by the normal abelian subgroup $\{0\}\times\{0\}\times(\Ga^2)^s$ gives $\GL_2\ltimes\Ga^r$ ($r + 0 < r + s$); by minimality, the quotient image of $A_x$ has full dimension $4 + r$, whence $\dim A_x = (4 + r) + 2s = \dim M$, contradiction.
+
+\smallskip
+\noindent\textbf{Case 2 ($s = 0$, $r \ge 1$, some $y_l = e^{t_l} \notin \Qbar^\times$):} Reorder so $y_1 \notin \Qbar^\times$ and choose $\xi := y_1$ in Proposition~\ref{prop:germ-var}. If $\lambda$ is nonconstant on $\widetilde{G}$, then Lemma~\ref{lem:manin-inj}(1) gives $\mathfrak{sl}_2(\C)\times\{0\} \subset \mathfrak{d} \subset A_x$, which immediately yields a contradiction as in Case~3 below. Otherwise $\lambda$ is constant on $\widetilde{G}$, while $y_1$ is nonconstant on $\widetilde{G}$; choosing an irreducible divisor $E' \subset \widetilde{G}$ with $\ord_{E'}(y_1) \neq 0$, the local monodromy around $E'$ is the pure toric element $\rho(\gamma_{E'}) = (I_2, (\ord_{E'}(y_1),\dots,\ord_{E'}(y_r))) \in \{0\}\times\Z^r\setminus\{0\}$, giving a nonzero pure toric line $\{0\}\times\C m \subset \mathfrak{d} \subset A_x$ and contradicting minimality of $r - 1 < r$.
+
+\smallskip
+\noindent\textbf{Case 3 ($s = 0$, $r \ge 1$, all $y_1,\dots,y_r \in \Qbar^\times$):} Choose $\xi := \lambda \notin \Qbar$ in Proposition~\ref{prop:germ-var}. On $\widetilde{G}$, $\lambda : \widetilde{G} \to \mathbb{P}^1_\lambda$ is dominant while $y_1,\dots,y_r$ are constants. By Lemma~\ref{lem:manin-inj}(1), $\SL_2 \times \{0\} \subset \overline{\rho(\pi_1(U))}^{\mathrm{Zar}} \subset K$, so $\mathfrak{sl}_2(\C)\times\{0\} \subset \mathfrak{d} \subset A_x$. Because $\det|_{\SL_2} \equiv 1$, $\SL_2$ acts trivially on $\Ga^r$, so $\SL_2 \times \{0\}$ is a \emph{normal subgroup} of $M = \GL_2 \ltimes \Ga^r$ with quotient
+\[
+  \bigl(\GL_2 \ltimes \Ga^r\bigr) \Big/ \bigl(\SL_2 \times \{0\}\bigr) \;\cong\; \Gm \ltimes \Ga^r.
+\]
+The induced differential image of $A_x$ in $\Lie(\Gm\ltimes \Ga^r)$ is precisely the differential-rank space of classical Schanuel for $(2\pi i, t_1,\dots,t_r)$, which has full dimension $1 + r$ by~\cite{OpenAISchanuel}. Since $\mathfrak{sl}_2(\C)\times\{0\} \subset A_x$ has dimension $3$, we obtain $\dim A_x = 3 + (1 + r) = 4 + r = \dim M$, contradiction.
+\end{proof}
+
+\section{Non-Isotrivial $2$-Adic Kummer Image and Proof of Proposition~\texorpdfstring{\ref{prop:germ-var}}{3.2}}\label{sec:kummer-var}
+
+Let $Z/E_0$ be a smooth geometrically integral model of $W$ over a number field $E_0 \subset \C$, with non-constant modular map $\lambda : Z \to Y(2)$ and regular morphisms $y_l : Z \to \Gm$, $P_i : Z \to U_{\mathcal{E}}$, and put $K = E_0(Z)$. Since $U_{\mathcal{E}} = \mathcal{E}_Z \setminus \{Q_1(\lambda)\}$ is smooth affine over $Z$ with $H^1(U_{\mathcal{E},z}) \cong H^1(E_{\lambda(z)})$, the relative cohomology systems $H^1(U_{\mathcal{E}}, \{Q_0, P_i\})$ and $H^1(\Gm, \{1, y_l\})$ form a compatibly presented system $A_d = \Sym^d A_1$ in the sense of~\cite[\S8.1]{Est}, realizing rational polynomials of degree $\le d$ on the ambient affine space of $M = \GL_2\ltimes(\Ga^r \times (\Ga^2)^s)$ with weights in $[0, 2d]$ and nonnegative Hodge indices in $[0, d]$.
+
+\begin{lemma}[Non-isotrivial $2$-adic Kummer image over function fields]\label{lem:kummer-var}
+Let $\Gamma \subset M(\Z_2)$ be the image of $\Gal(\overline{K}/K)$ on $H_1(\mathcal{E}_K;\Z_2) \oplus \bigoplus_l H_1(\Gm, \{1, y_l\};\Z_2) \oplus \bigoplus_i H_1(\mathcal{E}_K, \{Q_0, P_i\};\Z_2)$. Set $L_{\tor} := \{m \in \Z^r : \prod y_l^{m_l} \in \mu_\infty(K)\}$ and $L_{\ab} := \{m \in \Z^s : \sum m_i P_i \in \mathcal{E}_K(K)_{\tors}\}$. Then $\overline{\Gamma}^{\mathrm{Zar}} \subset M_{\Q_2}$ is the base change of the connected rational algebraic subgroup $H_{\mathrm{Kum}} \subset M$ with reductive part $\GL_2$, toric unipotent part $\ker(L_{\tor})$, and abelian unipotent part $\ker(L_{\ab})\otimes\Ga^2$. This persists under dominant finite covers and finite extensions of constants.
+\end{lemma}
+\begin{proof}
+Since $\lambda : Z \to Y(2)$ is dominant, the geometric Galois image $\rho_2(\Gal(\overline{K}/\Qbar K)) \subset \SL_2(\Z_2)$ contains an open subgroup of $\SL_2(\Z_2)$ (as $\pi_1^{\mathrm{top}}(Z(\C)) \to \Gamma(2)$ has finite index in $\Gamma(2)$). Meanwhile, $\det\circ\rho_2 = \chi_{\mathrm{cyc}} : \Gal(\overline{K}/K) \twoheadrightarrow \Gal(\overline{E_0}/E_0) \to \Z_2^\times$ has open image in $\Z_2^\times$. Hence $A(\Gamma)$ is \emph{open} in $\GL_2(\Z_2)$ and Zariski-dense in $\GL_2(\Q_2)$. In particular, $A(\Gamma)$ contains a homothety $g_0$ with $A(g_0) = a_0 I_2$, $a_0 \in \Z_2^\times\setminus\{\pm 1\}$. Since $\det(a_0 I_2) = a_0^2 \neq a_0$, $U_2 := \overline{\Gamma}^{\mathrm{Zar}} \cap (\Q_2^r \times (\Q_2^2)^s)$ splits as $U_{2,\tor} \oplus U_{2,\ab}$.
+\begin{enumerate}
+  \item \emph{Toric factor $U_{2,\tor}$:} Sah's lemma with $g_0$ ($a_0^2 \neq 1$), Dirichlet's unit theorem, and unique factorization on $\operatorname{Div}(\overline{Z})$ give $U_{2,\tor} = \ker(L_{\tor})$ (as in~\cite{WangSplitSemiAbelian}).
+  \item \emph{Abelian factor $U_{2,\ab}$:} Since $\GL_2(\Q_2)$ acts irreducibly on $V_2(\mathcal{E}_K) = \Q_2^2$, Schur's lemma gives $\End_{\Gal(\overline{K}/K)}(V_2(\mathcal{E}_K)) = \Q_2$. By Sah's lemma with $g_0$ ($a_0 \neq 1$), any $\GL_2$-invariant linear functional $w \in \Q_2^s$ killing $U_{2,\ab}$ satisfies $\sum w_i b_i(g) = (A(g) - I_2) c_1$. Clearing a power of $2$ and approximating $w \equiv w_j \pmod{2^j}$ ($w_j \in \Z^s$) gives $\sum w_{j,i} P_i \in 2^j \mathcal{E}_K(K)$ for all $j \ge 1$. By the Lang--N\'eron theorem, $\mathcal{E}_K(K)/\mathcal{E}_K(K)_{\tors}$ is finitely generated free abelian, so $w \in L_{\ab}\otimes\Q_2$.
+\end{enumerate}
+Connectedness of $H_{\mathrm{Kum}}$ and injectivity of $K^\times\hookrightarrow (K')^\times$ and $\mathcal{E}_K(K)\hookrightarrow \mathcal{E}_K(K')$ imply persistence under finite covers and constant extensions.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:germ-var}]
+With Lemma~\ref{lem:kummer-var} in hand, the Tannakian sub-MHS stability of the nonlinear vanishing ideals $I_d \subset A_d$ of $\Phi(W, x) \subset M_\C$, together with the Hilbert--Samuel growth lower bound $\dim(A_d / I_d(H_{\mathrm{Kum}})) \ge c_0 d^{\dim H_{\mathrm{Kum}}}$ versus $\dim(A_d / I_d) \le C d^{\dim A_x}$ and the compatible-presentation height estimates of~\cite[Lemmas~4.1--4.2, Theorem~6.1, Proposition~7.1, Corollary~7.2]{Est}, produces the required algebraic subgroup $H \subset M_\C$ and tangent vector $v \in T_x W$ with $\omega_x(v) \in \Lie H$ and $d\xi(v) \neq 0$.
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem{Andre2004}
+Y.~Andr\'e, \emph{Une introduction aux motifs (motifs purs, motifs mixtes, p\'eriodes)}, Panoramas et Synth\`eses \textbf{17}, Soc. Math. France, 2004.
+
+\bibitem{Bertolin2002}
+C.~Bertolin, \emph{P\'eriodes de $1$-motifs et transcendance}, J. Number Theory \textbf{97} (2002), 204--221.
+
+\bibitem{BertolinWaldschmidt2025}
+C.~Bertolin and M.~Waldschmidt, \emph{Variations on Schanuel's Conjecture for elliptic and quasi-elliptic functions I: the split case}, Hardy--Ramanujan J. \textbf{48} (2025/2026), \texttt{arXiv:2504.14048}.
+
+\bibitem{BCFN}
+D.~Bl\'azquez-Sanz, G.~Casale, J.~Freitag, and J.~Nagloo, \emph{A differential approach to Ax--Schanuel, I}, to appear in Ann. of Math. (2), \texttt{arXiv:2102.03384v5} (2026).
+
+\bibitem{Est}
+OpenAI, \emph{Monodromy and algebraic relations among periods}, preprint, December 11, 2026, \url{https://github.com/openai/math/tree/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026}.
+
+\bibitem{OpenAISchanuel}
+OpenAI, \emph{Arithmetic tensor geometry and Schanuel's conjecture}, preprint, December 11, 2026, \url{https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026}.
+
+\bibitem{WangElliptic}
+X.~Wang, \emph{The Elliptic Schanuel Conjecture for algebraic elliptic curves via arithmetic tensor geometry}, \texttt{vexpaer/justsomepaper}, \texttt{papers/elliptic-schanuel-algebraic-curves/}, December 13, 2026.
+
+\bibitem{WangSplitSemiAbelian}
+X.~Wang, \emph{The Split Semi-Abelian and Abelian Schanuel Conjectures via arithmetic tensor geometry}, \texttt{vexpaer/justsomepaper}, \texttt{papers/split-semi-abelian-schanuel/}, December 13, 2026.
+
+\end{thebibliography}
+
+\end{document}

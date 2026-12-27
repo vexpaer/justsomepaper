@@ -1,0 +1,141 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={Sharp even and explicit odd exterior-algebra signings of odd graphs}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Sharp Even and Explicit Odd Exterior-Algebra Signings of Odd Graphs}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 26, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give explicit strict two-sided Ramanujan-bound signings for every odd graph $K(2k+1,k)$ with $k\ge2$, regardless of whether the unsigned graph is Ramanujan. For even $k$ the exact minimum signed spectral norm is $\sqrt{2k+1}$, attained by a signed exterior multiplication and Hodge dual. Every attaining signing differs from this construction by vertex switching and a global sign. For odd $k$ the same lower bound is unattainable; a reflection of one exterior coordinate repairs the skew Hodge dual and gives a signing of exact norm $(\sqrt{2k-1}+\sqrt{2k+7})/2$. In particular the boundary Ramanujan graph $K(9,4)$ admits an optimal signing of norm $3$, and $K(7,3)$ has an explicit signing of norm $(\sqrt5+\sqrt{13})/2$. We also freeze and independently certify ten finite strongly regular graph signings from Gemini-assisted Round 15. This is a family theorem, not a solution of the unrestricted Bilu--Linial conjecture.
+\end{abstract}
+\section{Setting and optimal even-parameter signings}
+For a simple graph, a signing means a real symmetric adjacency matrix with entries $0$ where there is no edge and $\pm1$ where there is an edge. Its signed spectral radius is its operator norm. The Bilu--Linial bound for a $d$-regular graph is $2\sqrt{d-1}$~\cite{BL}. Define the odd graph $O_{k+1}=K(2k+1,k)$ on the $k$-subsets of $[2k+1]$, adjacent when disjoint; it has valency $d=k+1$. We use standard exterior powers of Euclidean spaces with ordered-coordinate wedge bases orthonormal. If $L_p\alpha=p\wedge\alpha$ then $L_p^*$ is contraction by $p$, and
+\[
+ L_p^*L_p+L_pL_p^*=\|p\|^2 I.
+\]
+Equivalently, after an orthogonal change of basis with first coordinate $p/\|p\|$, exterior multiplication vanishes on forms containing that coordinate and is $\|p\|$ times an isometry on the complementary forms. The Hodge star $*$ is the oriented complement isometry.
+
+\begin{theorem}\label{thm:main}
+Write $\mu_k$ for the minimum signed spectral norm of $O_{k+1}$. For every even $k\ge2$,
+\[
+ \mu_k=\sqrt{2k+1}.
+\]
+The minimizers are exactly the vertex switchings of the exterior signing below and of its negative. For odd $k\ge1$,
+\[
+ \sqrt{2k+1}<\mu_k\le\frac{\sqrt{2k-1}+\sqrt{2k+7}}2.
+\]
+The displayed upper bound is attained as the norm of the explicit one-reflection signing below; it is not asserted minimal for odd $k$.
+Every $k\ge2$ therefore has a strict signing bound $\mu_k<2\sqrt{k}$.
+\end{theorem}
+
+Distinct vertices $S,T$ of the odd graph have at most one common neighbor: such a neighbor must be a $k$-subset of the complement of $S\cup T$, of size at most $k$. For every signing $A$ with $N=\binom{2k+1}{k}$ rows, diagonal entries of $A^2$ equal $d$, and an off-diagonal entry is either zero or $\pm1$ according as a common neighbor does not or does exist. Thus
+\[
+ \operatorname{tr}(A^2)=Nd,\qquad
+ \operatorname{tr}(A^4)=N\big(d^2+d(d-1)\big)=Nd(2k+1).
+\]
+By the spectral theorem, $\|A\|^2\operatorname{tr}(A^2)\ge\operatorname{tr}(A^4)$.
+Equality is equivalent to all eigenvalues lying in $\{0,\pm\sqrt{2k+1}\}$, or
+\begin{equation}\label{eq:cubic}
+ A^3=(2k+1)A.
+\end{equation}
+
+On $\Lambda^k\mathbb R^{2k+1}$ let $p=(1,\ldots,1)$ and define the matrix $C$ by
+\[
+ C_{S,T}=\begin{cases}
+ \operatorname{sgn}(S,T,t), & S\cap T=\varnothing,\ [2k+1]\setminus(S\cup T)=\{t\},\\
+ 0, & \text{otherwise}.
+ \end{cases}
+\]
+Here $\operatorname{sgn}(S,T,t)$ is the sign of the permutation consisting of the increasing lists $S,T$ and the last element $t$. Up to an overall sign this is the matrix of $*L_p$ (or its transpose). It has norm $\sqrt{2k+1}$ by the preceding exterior decomposition. Exchanging $S,T$ multiplies the entry by $(-1)^{k^2}=(-1)^k$; hence for even $k$ it is a symmetric signing, proving optimality. For odd $k$ it is skew, not a valid real symmetric signing.
+
+\section{Explicit symmetric reflection for odd parameters}
+Split the vertices of $O_{k+1}$ by whether they contain point $2k+1$. Identify the first part with the $k$-subsets of $[2k]$, and the second with the $(k-1)$-subsets of $[2k]$. Inside the first part there is only the complement matching; inside the second there are no edges. With $p=(1,\ldots,1)\in\mathbb R^{2k}$ and $R$ the orthogonal reflection negating the first coordinate, put
+\[
+ D=*\Lambda^k R,\qquad B=*L_p :
+ \Lambda^{k-1}\mathbb R^{2k}\longrightarrow\Lambda^k\mathbb R^{2k},
+ \qquad A=\begin{pmatrix}D&B\\B^\top&0\end{pmatrix}.
+\]
+Every nonzero entry of $D$ is a matching sign, and every nonzero entry of $B$ is a sign on an actual disjointness edge: for a $(k-1)$-set $T$ and a disjoint $k$-set $S$ there is precisely one available point $x\in[2k]\setminus(S\cup T)$ in the wedge expansion. The Hodge dual on middle degree satisfies $*^2=(-1)^k I$, and for orthogonal $R$, $*\Lambda^k R=\det(R)\Lambda^k R*$. For odd $k$ this gives $D^2=I$; since $D$ is orthogonal, it is symmetric. Thus $A$ is a signing.
+
+Let $P$ be the orthogonal projection onto $I_0=\Lambda^k p^\perp$. The exterior decomposition gives $BB^\top=2kP$. Put $p'=Rp$. The image $D(I_0)$ is the space of $k$-forms containing the direction $p'$, i.e. $(p'/\|p'\|)\wedge\Lambda^{k-1}(p')^\perp$. If $f=p'/\|p'\|$, the projection of $f$ onto $p^\perp$ has length
+\[
+ t=\sqrt{1-(p\cdot p'/\|p\|^2)^2}=\frac{\sqrt{2k-1}}k.
+\]
+For unit $\beta\in\Lambda^{k-1}(p')^\perp$, projecting $f\wedge\beta$ onto $I_0$ produces $P_1f\wedge (\Lambda^{k-1}P_1)\beta$, where $P_1$ projects vectors onto $p^\perp$. Its norm is at most $t$. Equality holds by taking a unit simple wedge from $p^\perp\cap(p')^\perp$ (dimension $2k-2\ge k-1$), for which both projections preserve the wedge norm and each factor is orthogonal to $P_1f$. Hence $\|PDP\|=t$.
+
+For a nonzero eigenvalue $\lambda$ of $A$ with $|\lambda|>1$, the block equations give
+\[
+ (\lambda I-D)x=\frac{2k}{\lambda} Px,\qquad z=Px\ne0.
+\]
+Apply $P(\lambda I-D)^{-1}$ and use $D^2=I$ to get
+\begin{equation}\label{eq:schur}
+ (\lambda^3-(2k+1)\lambda)z=2kPDPz.
+\end{equation}
+Thus $|\lambda|\le r$, where $r>\sqrt{2k+1}$ is the unique positive root above $\sqrt{2k+1}$ of $r^3-(2k+1)r=2kt$. The cubic factors as
+\[
+ (r+\sqrt{2k-1})(r^2-\sqrt{2k-1}\,r-2)=0.
+\]
+This gives the claimed upper bound. It is also the exact norm of this particular signing: the symmetric compression $PDP$ has an eigenvalue $t$ or $-t$. Take the corresponding $z\in I_0$, choose $\lambda=r$ or $-r$, and set $x=(2k/\lambda)(\lambda I-D)^{-1}z$, $y=B^\top x/\lambda$. Equation~\eqref{eq:schur} ensures $Px=z$, so $(x,y)$ is a nonzero eigenvector of $A$.
+
+Finally the block norm estimate using $\|D\|=1$, $\|B\|=\sqrt{2k}$ implies
+\[
+ \|A\|\le\frac{1+\sqrt{1+8k}}2<2\sqrt{k}\quad(k>1),
+\]
+by the two-by-two quadratic form bound. The even-parameter norm also satisfies the strict inequality. The $k=1$ triangle has norm $2$ with the indicated signing.
+
+\section{The parity obstruction and equality classification}
+Consider the bipartite middle-level inclusion graph on the $k$-sets and $(k+1)$-sets of $[2k+1]$. Relabel right vertices by their complements to identify its adjacency bi-matrix with the odd graph adjacency; it is the bipartite double cover. A signing satisfying~\eqref{eq:cubic} induces signs on this inclusion graph. At every nonincident opposite pair on a six-cycle the number of length-three walks is exactly two: the left set $S$ and right set $T$ satisfy $|S\cap T|=k-1$, and the first step must adjoin one of the two elements of $T\setminus S$. The two products of signs must cancel by~\eqref{eq:cubic}. In particular every simple six-cycle has negative sign product.
+
+The canonical sign on an inclusion $S\subset T$ is the coefficient of $e_T$ in $L_p e_S$. In any simple six-cycle the three left sets are $X\cup\{a\},X\cup\{b\},X\cup\{c\}$ with $|X|=k-1$ and distinct $a,b,c\notin X$; this follows since they are pairwise adjacent in the Johnson graph, and the three right sets are distinct. Indeed the only other type of Johnson triangle consists of three subsets of one $(k+1)$-set, whose right vertex would repeat. Directly the product of the six wedge coefficients is $-1$: in a wedge basis ordered with $X$ first, the six signs reduce to the signs of inserting one element into the ordered pair of two distinct remaining elements, with one reversal per pair. Reordering coordinates or basis signs does not change a cycle product. Passing from inclusion signs to $C$ after complement relabeling changes at most row and column signs, so $C$ also has negative product on every six-cycle of the cover.
+
+\begin{lemma}
+Every cycle of the middle-level inclusion graph is generated modulo two by its six-cycles.
+\end{lemma}
+\begin{proof}
+Contract each two-step passage between distinct left vertices to an edge in the Johnson graph on $k$-sets, where $S,S'$ differing in one point have unique intermediate right vertex $S\cup S'$. Erase backtracks. Johnson cycles are generated by triangles, as can be seen directly by fixing a root $k$-set $R_0$ and using distance $|S\setminus R_0|$.
+For an edge within a positive distance level, the exchanged elements are either both outside $R_0$ or both inside. In the first case replace the exchanged outside element by any missing root element; in the second case replace any common outside element by the missing exchanged root element while retaining the other exchanged root element. In either case a common neighbor one level nearer the root gives a triangle and replaces the horizontal edge by two edges through that neighbor.
+
+At a local maximum $V$ of distance in a closed walk after eliminating edges at its maximal level, its two neighbors $U,W$ exchange outside points for missing root points. If they coincide, erase the excursion; if they are adjacent, remove it using a triangle. Otherwise the two exchanges are disjoint, say $(a,b)$ and $(c,d)$. The vertex $T=V-\{a,c\}+\{b,d\}$ is two levels lower, and $Z=V-\{a\}+\{d\}$ is one level lower. The four-cycle $U,V,W,T$ decomposes into four triangles with common vertex $Z$, since $Z$ is adjacent to each corner. Replace the peak by $U,T,W$. Repeating reduces maximal distance and then the walk length, proving generation by triangles. Lifting triangles of the common-superset type gives a retraced walk; lifting those with common $(k-1)$-subset gives a six-cycle. The claim follows.
+\end{proof}
+For an equality signing $A$, its ratio with $C$ on the cover is positive around every six-cycle, and by the lemma around every cycle. A sign assignment with all positive cycle products is obtained from vertex signs (choose them along a spanning tree and use fundamental cycles). Thus there are signs $r_S,c_T$ after complement relabeling such that $A_{S,T}=r_Sc_TC_{S,T}$ for every edge. By symmetry of $A$ and $C_{T,S}=(-1)^k C_{S,T}$, we obtain
+\[
+ r_Sc_S=(-1)^k r_Tc_T.
+\]
+The odd graph is connected (successive one-point exchanges in Johnson graph give two-step odd-graph paths), and is nonbipartite: the cyclic sets $\{i,i+2,\ldots,i+2k-2\}$ modulo $2k+1$ form an odd closed walk with consecutive sets disjoint. For odd $k$ the relation would be a bipartition, impossible; for even $k$ it forces $r_Sc_S$ constant, giving precisely $A=\pm\operatorname{diag}(r)C\operatorname{diag}(r)$. This proves Theorem~\ref{thm:main}.
+
+\section{Finite certificates and relation to the conjecture}
+The standard unsigned Kneser spectrum is $(-1)^j\binom{n-k-j}{k-j}$, $0\le j\le k$~\cite{odd}. In $O_{k+1}$ the largest absolute nontrivial eigenvalue is $k$, so the unsigned graph is Ramanujan exactly when $k\le4$. The theorem gives strict two-sided signings at $k=2,3,4$ and also at every larger (non-Ramanujan) odd graph. The $k=2$ Petersen case has prior signed-graph classification~\cite{petersen}; we do not count it as a separate first result. The new scope is the uniform family, parity characterization and explicit odd-parameter norm.
+
+For completeness, we reproduce ten finite strongly regular graph (SRG) signings from Gemini-assisted Round 15, freezing the edge signs in \texttt{signings.json} rather than depending upon a floating-point search. The standalone verifier regenerates all graphs, checks symmetry, degree, and the exact SRG equation $A_0^2=dI+\lambda A_0+\mu(J-I-A_0)$. The nontrivial eigenvalues then solve $x^2-(\lambda-\mu)x-(d-\mu)=0$, yielding the unsigned Ramanujan condition by an exact rational interval bound. Connectivity follows from $\mu>0$. For each rational $p/q$ in the table it verifies both $pI\pm qA_\sigma\succ0$ using integer fraction-free elimination and Sylvester's criterion, and checks $p^2<4(d-1)q^2$. The Golay-code construction of the Witt-derived graphs is deterministic and needs no external catalogue. We do not claim these ten graphs are all non-Cayley (the Clebsch and Shrikhande models are Cayley), or that finite certificates constitute a general theorem.
+\begin{center}
+\begin{tabular}{llrl}
+\toprule
+Graph & SRG parameters $(n,d,\lambda,\mu)$ & $p/q$ & exact check\\\midrule
+Clebsch & $(16,5,0,2)$ & $3$ & both signs\\
+Shrikhande & $(16,6,2,2)$ & $4$ & both signs\\
+$K(6,2)$ & $(15,6,1,3)$ & $4$ & both signs\\
+$K(7,2)$ & $(21,10,3,6)$ & $5$ & both signs\\
+$K(8,2)$ & $(28,15,6,10)$ & $7$ & both signs\\
+Schl\"afli & $(27,16,10,8)$ & $7$ & both signs\\
+Hoffman--Singleton & $(50,7,0,1)$ & $96/20$ & both signs\\
+Gewirtz & $(56,10,0,2)$ & $5$ & both signs\\
+$M_{22}$ & $(77,16,0,4)$ & $7$ & both signs\\
+Higman--Sims & $(100,22,0,6)$ & $9$ & both signs\\\bottomrule
+\end{tabular}
+\end{center}
+\paragraph{Reproducibility.}
+The independent verifier checks the signed cubic identities for $k=2,4,6$ (10, 126, 1716 vertices), the integer compression polynomial and matching identities for $k=1,3,5$, 13,461 lifted negative hexagons for $1\le k\le5$, and all ten frozen SRG signings with twenty exact PD checks. The universal theorem follows from the analytic argument, not from the finite experiments. The finite table is credited to Round 15; the uniform exterior-algebra theorem and parity obstruction were independently derived during mathematical audit. A targeted priority search found the Petersen classification and standard exterior-power theory; no equivalent uniform theorem for odd graphs was located. This supports preliminary scoped novelty only.
+No Lean verification is claimed. AI-assisted research.
+
+\begin{thebibliography}{9}\small
+\bibitem{BL} Y. Bilu and N. Linial, Lifts, discrepancy and nearly optimal spectral gap, Combinatorica 26 (2006), 495--519.
+\bibitem{odd} A. E. Brouwer, Odd graphs, \url{https://aeb.win.tue.nl/graphs/Odd.html}; see also the standard Kneser graph eigenvalue formula.
+\bibitem{petersen} T. Zaslavsky, Six signed Petersen graphs, and their automorphisms, Discrete Math. 312 (2012), 1558--1583. \url{https://doi.org/10.1016/j.disc.2011.12.010}.
+\bibitem{survey} F. Belardo et al., Open problems in the spectral theory of signed graphs, \url{https://arxiv.org/abs/1907.04349}, Section 3.5.
+\end{thebibliography}
+\end{document}

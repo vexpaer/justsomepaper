@@ -1,0 +1,5 @@
+# Scoped supplementary priority assessment (2026-12-25)
+
+The Recht–Ré/Duchi sampling conjectures and the Israel–Krahmer–Ward, Sra, Lai–Lim and Georgiev et al. literature are credited in the parent priority record. The unsquared norm-inside-expectation statement (Georgiev et al., arXiv:2511.02864v3) is not the theorem here.
+
+This supplement combines an elementary positive-semidefinite entry bound for a centered projector Gram matrix with the prior qubit signed quotient expansion and the qutrit covariance restriction proved in the length-thirteen supplement. The two-by-two minor argument and Bernstein conversion are standard; no new priority is claimed for those tools alone. Targeted searches for eighth-order Duchi squared Frobenius qutrit tight frames and covariance coherence bounds found no identical six explicit conditional ranges. This is scoped and provisional, not a complete literature search or a claim to have resolved n=10–12 without spectral restrictions. The exact certificate and independent audit accompany the source. Lean not supplied; no external acceptance or publication beyond the repository.

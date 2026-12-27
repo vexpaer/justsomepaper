@@ -1,0 +1,9 @@
+name = "ExceptionalSpectrum"
+version = "0.1.0"
+defaultTargets = ["ExceptionalSpectrum", "Audit"]
+
+[[lean_lib]]
+name = "ExceptionalSpectrum"
+
+[[lean_lib]]
+name = "Audit"

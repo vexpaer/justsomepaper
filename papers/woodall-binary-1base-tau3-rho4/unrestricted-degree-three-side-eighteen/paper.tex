@@ -1,0 +1,220 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\renewcommand{\labelitemi}{$\bullet$}
+\renewcommand{\labelitemii}{$\circ$}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Unrestricted Degree-Three Weighted Dijoin Packing at Side Size Eighteen via Lattice-Closed Kempe Repair and Third-Color Pivots}
+\author{Ximing Wang\\\small South China University of Technology}
+\date{December 26, 2026}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={Unrestricted Degree-Three Weighted Dijoin Packing at Side Size Eighteen via Lattice-Closed Kempe Repair and Third-Color Pivots}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $D = (S \cup T, A)$ be a direct source-to-sink complete bipartite cluster-deletion digraph formed by arbitrary nonempty vertex clusters $S_1,\dots,S_p$ and $T_1,\dots,T_q$ and an arbitrary bipartite deletion graph $H \subseteq [p] \times [q]$. We prove that whenever $\Delta(H) \le 3$ and $p, q \ge 18$---with \emph{no} forbidden induced subgraphs, permitting induced double squares $H_7$, six-edge common-edge chains, $K_{2,3}$, and $K_{3,3}$---the weighted Edmonds--Giles packing equality $\nu(D, w) = \tau(D, w)$ holds for all nonempty cluster blow-ups and all nonnegative integer individual-arc weights $w : A \to \mathbb{Z}_{\ge 0}$, and a packing of $\tau(D,w)$ dijoins can be constructed deterministically in time polynomial in $|V(D)| + \sum_{e \in A} w(e)$. This removes the induced-$H_7$-free restriction from the earlier $p,q \ge 17$ deterministic Kempe theorem and strictly improves the earlier unrestricted threshold $p, q \ge 23$ at $d = 3$. We first exhibit an explicit $\tau = 3$ $H_7$ plateau showing that restricting $\Psi_3$-minimizing swaps solely to maximum-$|A|$ defects genuinely stalls when the original Red-obstruction cut $M_1$ simultaneously becomes Blue-defective alongside $M_\vee$; we then resolve both the six-edge common-edge chain and all Red--Blue residual subsets $\{M_\vee, M_1, M_2\}$, closing the $\{M_\vee, M_1\}$ stall via a deterministic third-color pivot on $(M_\vee, \mathrm{Red})$. General unweighted Woodall's conjecture and $\Delta(H) \le 3$ with induced $H_7$ at $p, q \le 17$ remain open; no Lean formalization is claimed.
+\end{abstract}
+
+\section{Introduction and Main Result}
+Let $S = \bigsqcup_{i=1}^p S_i$ and $T = \bigsqcup_{j=1}^q T_j$ be partitions into arbitrary nonempty source and target clusters, and let $H \subseteq [p] \times [q]$ be a simple bipartite deletion graph. The direct bipartite cluster-deletion digraph $D = (S \cup T, A)$ has arc set
+\[
+A = \bigcup_{(i,j) \in ([p]\times[q]) \setminus H} (S_i \times T_j).
+\]
+A \emph{directed cut} (dicut) of $D$ is $\delta^+(U)$ for a proper nonempty shore $U \subsetneq S \cup T$ with $\delta^-(U) = \varnothing$; a \emph{dijoin} is an arc set meeting every dicut. For nonnegative integer capacities $w : A \to \mathbb{Z}_{\ge 0}$, let $\tau(D,w)$ be the minimum weight of a dicut and $\nu(D,w)$ the maximum number of dijoins packing into $w$. While Woodall's conjecture~\cite{wood} asks whether $\nu(D,\mathbf{1}) = \tau(D,\mathbf{1})$ for all unweighted digraphs, the weighted Edmonds--Giles conjecture~\cite{eg} fails in general~\cite{sch}; see also~\cite{acz}.
+
+Let $\mathcal{M}(H)$ be the concept lattice of all inclusion-maximal nonempty bicliques $(A, B)$ of $H$ ($A \neq \varnothing$, $B \neq \varnothing$, $A \times B \subseteq H$, with both $A, B$ maximal). Setting $S_A = \bigcup_{i \in A} S_i$, $T_B = \bigcup_{j \in B} T_j$, and $E_{A,B} = E(S \setminus S_A, T \setminus T_B)$, every dicut of $D$ either contains a physical vertex star $\delta^+(u)$ ($u \in S$) or $\delta^-(v)$ ($v \in T$), or contains $E_{A,B}$ for some $(A,B) \in \mathcal{M}(H)$. Indeed, write a no-incoming shore as $U=X\cup Y$ with $X\subseteq S$, $Y\subseteq T$. If $Y=\varnothing$ its cut contains a source star, and if $X=S$ it contains a sink star. Otherwise, all pairs from $(S\setminus X)\times Y$ are deleted; the source and target cluster indices represented there form a nonempty deleted rectangle. Extend it to a maximal deleted biclique $(A,B)$; then $S\setminus S_A\subseteq X$ and $T\setminus T_B\subseteq T\setminus Y$, proving $E_{A,B}\subseteq\delta^+(U)$. Conversely every star and every $E_{A,B}$ is a dicut. Thus these cuts suffice even for arbitrary nonnegative weights. Prior work on direct cluster-deletion blocks established $\nu(D,w) = \tau(D,w)$ for unrestricted $\Delta(H) \le d$ at symmetric threshold $4d + \lceil 2\sqrt{d(3d+1)} \rceil$ (which is $23$ at $d = 3$) and for $\Delta(H) \le 3$ without an induced $7$-edge double square $H_7 = \{(0,0),(0,1),(0,2),(1,0),(1,1),(2,0),(2,2)\}$ at $p, q \ge 17$~\cite{prior}. Here we eliminate the induced-$H_7$-free hypothesis completely at $p, q \ge 18$.
+
+\begin{theorem}\label{thm:main}
+Let $p, q \ge 18$ and let $H \subseteq [p] \times [q]$ be an arbitrary bipartite deletion graph with $\Delta(H) \le 3$. For all nonempty vertex clusters $S_1,\dots,S_p$ and $T_1,\dots,T_q$ and all nonnegative integer arc weights $w : A \to \mathbb{Z}_{\ge 0}$, we have $\nu(D,w) = \tau(D,w)$. Moreover, $\tau(D,w)$ dijoins, disjoint in the expanded multigraph (and respecting $w$ after forgetting copies), can be constructed deterministically in time polynomial in $|V(D)| + \sum_{e \in A} w(e)$.
+\end{theorem}
+
+\section{Lattice-Closed Potential \texorpdfstring{$\Psi_3$}{Psi3} and the \texorpdfstring{$\tau = 3$}{tau=3} \texorpdfstring{$H_7$}{H7} Plateau}
+The cases $\tau = \tau(D,w) \in \{0,1\}$ are immediate; assume $\tau \ge 2$ and form the expanded bipartite multigraph $G = (S \cup T, E)$ with $w(a)$ parallel copies of each arc $a \in A$. Every physical vertex has degree at least $\tau$, and every $(A,B) \in \mathcal{M}(H)$ has $|E_{A,B}| \ge \tau$. Splitting each physical vertex into degree-$\tau$ copies (plus at most one remainder copy), $\tau$-edge-coloring by K\"onig's theorem, and re-identifying copies gives a \emph{vertex-covering} $\tau$-coloring $c : E \to \{1,\dots,\tau\}$ in which every physical vertex sees all $\tau$ colors.
+
+Define the full lattice-closed defect set
+\[
+\mathrm{bad}(c) := \bigl\{((A,B), \alpha) \in \mathcal{M}(H) \times \{1,\dots,\tau\} : c^{-1}(\alpha) \cap E_{A,B} = \varnothing\bigr\},
+\]
+and set $S_1(c) := |\mathrm{bad}(c)|$, $S_2(c) := \sum_{((A,B),\alpha) \in \mathrm{bad}(c)} |A|$, $M_{\max}(c) := \max\{|A| : ((A,B),\alpha) \in \mathrm{bad}(c)\}$ ($0$ if empty), and
+\[
+S_3(c) := -\Bigl|\Bigl\{((A,B),\alpha) \in \mathrm{bad}(c) : |A| = M_{\max}(c) \text{ and } \exists \beta,\; |E_{A,B} \cap c^{-1}(\beta)| \ge 3\Bigr\}\Bigr|.
+\]
+Let $\Psi_3(c) := (S_1(c), S_2(c), S_3(c)) \in \mathbb{Z}^3$ under lexicographic order. Since $\Delta(H) \le 3$, every $(A,B) \in \mathcal{M}(H)$ is determined by $A \subseteq N_H(j)$ for any $j \in B$, so $|\mathcal{M}(H)| \le 7q$ and $\Psi_3$ takes $O((q\tau)^3)$ values.
+
+\paragraph{Minimal disjoint alternating-path swaps.}
+Given any defect $((A_0, B_0), \mathrm{Red}) \in \mathrm{bad}(c)$ and any surplus color $\mathrm{Blue} \neq \mathrm{Red}$ with $|E_{A_0,B_0} \cap c^{-1}(\mathrm{Blue})| \ge 2$, every $c$-Red edge lies in the vertex-disjoint union
+\[
+G_1 := E(S \setminus S_{A_0}, T_{B_0}), \qquad G_2 := E(S_{A_0}, T \setminus T_{B_0}).
+\]
+For each base edge $e = (u,v) \in E_{A_0, B_0} \cap c^{-1}(\mathrm{Blue})$, build the source alternating path $P_u \subseteq G_1$: if $\deg_{\mathrm{Blue}}(u) \ge 2$ set $P_u = \varnothing$; otherwise follow a $c$-Red edge from $u$ into $T_{B_0}$, stopping if the reached vertex has Red degree at least $2$, else follow its unique $c$-Blue edge in $G_1$, stopping if the reached vertex has Blue degree at least $2$, and repeat. Define $P_v \subseteq G_2$ symmetrically. Backwards uniqueness at internal vertices prevents repeated vertices: a backwards step uses the unique edge of the required color, and reaching another base edge would contradict its unique Blue incidence. Thus $F(e) := \{e\} \cup P_u \cup P_v$ is one simple alternating path (the two extensions lie in vertex-disjoint subgraphs) whose $\mathrm{Red} \leftrightarrow \mathrm{Blue}$ swap yields a vertex-covering coloring $c'(e)$ fixing $((A_0,B_0),\mathrm{Red})$ without making $(A_0,B_0)$ Blue-bad; moreover $F(e_1) \cap F(e_2) = \varnothing$ for distinct base edges $e_1, e_2$. To see the latter, an internal shared edge forces both backwards traces to reach the same base edge; different paths can share a terminal vertex, but not an edge. At every endpoint the color lost has multiplicity at least two, whereas internal vertices retain both colors. Denote by $\mathcal{N}_{\mathrm{Red}}(e)$ and $\mathcal{N}_{\mathrm{Blue}}(e)$ the bicliques newly Red-bad and newly Blue-bad in $c'(e)$, and by $\mathcal{F}(e) := \mathrm{bad}(c) \setminus \mathrm{bad}(c'(e)) \setminus \{((A_0,B_0),\mathrm{Red})\}$ the additional defects simultaneously repaired.
+
+\begin{proposition}[$\tau = 3$ Max-$|A|$ $\Psi_3$-Plateau on $H_7$]\label{prop:plateau}
+For every $p, q \ge 5$ and $H = H_7$ on $\{0,1,2\}\times\{0,1,2\}$ with singleton clusters and $\tau = 3$, there exists a vertex-covering $3$-coloring $c$ with $|E_M| \ge 3$ for all $M \in \mathcal{M}(H_7)$ and $\mathrm{bad}(c) = \{(M_0, \mathrm{Red}), (M_\vee, \mathrm{Red})\}$ (where $M_0 = (\{0,1\},\{0,1\})$, $M_1 = (\{0,2\},\{0,2\})$, $M_\vee = (\{0\},\{0,1,2\})$), such that every minimal swap on the unique maximum-$|A|$ defect $(M_0, \mathrm{Red})$ preserves $\Psi_3 = (2, 3, 0)$ (creating $M_1 \in \mathcal{N}_{\mathrm{Red}}(e_1)$ on one edge and $\{M_1, M_\vee\} = \mathcal{N}_{\mathrm{Blue}}(e_2)$ on the other), whereas pivoting to $(M_\vee, \mathrm{Red})$ with the third color strictly decreases $S_1(c)$.
+\end{proposition}
+\begin{proof}
+Define color classes $\mathrm{Red}, \mathrm{Blue}, \mathrm{Green}$ on $[p] \times [q]$ by
+\begin{align*}
+\mathrm{Red} &= \{(3,1), (2,1), (1,2)\} \cup \{(i,0) : 4 \le i < p\} \cup \{(0,j) : 3 \le j < q\}, \\
+\mathrm{Blue} &= \{(3,2), (4,3), (1,2), (2,1)\} \cup \{(i,0) : 4 \le i < p\} \cup \{(0,j) : 3 \le j < q\}, \\
+\mathrm{Green} &= \{(4,3), (1,3), (2,1), (3,0), (1,2)\} \cup \{(i,0) : 4 \le i < p\} \cup \{(0,j) : 3 \le j < q\}.
+\end{align*}
+Every edge avoids $H_7$, every vertex sees all three colors, and $|E_{M_0}| = |E_{M_\vee}| = 3$, $|E_{M_1}| = |E_{M_\wedge}| = 4$. Here $\mathrm{bad}(c) = \{(M_0, \mathrm{Red}),\allowbreak (M_\vee, \mathrm{Red})\}$ has $\Psi_3(c) = (2, 3, 0)$. For $(M_0, \mathrm{Red})$, $\mathrm{Blue}$ is the sole surplus color with $E_{M_0} \cap \mathrm{Blue} = \{e_1, e_2\} = \{(3,2), (4,3)\}$. Flipping $F(e_1) = \{(3,2), (3,1)\}$ yields $\mathrm{bad} = \{(M_1, \mathrm{Red}),\allowbreak (M_\vee, \mathrm{Red})\}$ with $\Psi_3 = (2,3,0)$; flipping $F(e_2) = \{(4,3)\}$ yields $\mathrm{bad} = \{(M_1, \mathrm{Blue}), (M_\vee, \mathrm{Blue})\}$ with $\Psi_3 = (2,3,0)$. Pivoting to $(M_\vee, \mathrm{Red})$ with surplus color $\mathrm{Green}$ ($E_{M_\vee} \cap \mathrm{Green} = \{(4,3), (1,3)\}$) and flipping $(1,3)$ removes $(M_\vee, \mathrm{Red})$ with no new defect, dropping $\Psi_3$ to $(1, 2, 0)$.
+\end{proof}
+
+Proposition~\ref{prop:plateau} explains why a proof must consider swaps on $(M_\vee, \mathrm{Red})$ as well as maximum-$|A|$ defects.
+
+\section{Proof of Theorem~\ref{thm:main}}
+Suppose for contradiction that a vertex-covering $\tau$-coloring $c$ with $S_1(c) \ge 1$ admits no minimal disjoint Kempe swap $c'(e)$ (on \emph{any} defect in $\mathrm{bad}(c)$ and \emph{any} surplus color) strictly decreasing $\Psi_3(c)$. Set $m := M_{\max}(c) \in \{1, 2, 3\}$.
+
+\begin{lemma}[Newly Red-Bad Bicliques]\label{lem:redbad}
+Let $((A_0, B_0), \mathrm{Red}) \in \mathrm{bad}(c)$ and $\mathrm{Blue} \neq \mathrm{Red}$ with $|E_{A_0,B_0} \cap c^{-1}(\mathrm{Blue})| \ge 2$, and let $e = (u,v) \in E_{A_0,B_0} \cap c^{-1}(\mathrm{Blue})$.
+\begin{enumerate}
+\item If $|A_0| = m$ and $(A_1, B_1) \in \mathcal{N}_{\mathrm{Red}}(e)$, then:
+  \begin{enumerate}
+  \item $A_0 \cap A_1 \neq \varnothing$ and $B_0 \cap B_1 \neq \varnothing$;
+  \item $u \notin S_{A_1}$, $v \in T_{B_1 \setminus B_0}$, and every $T$-vertex of $P_v$ lies in $T_{B_1}$ (so $P_v \cap E_{A_1,B_1} = \varnothing$);
+  \item $(A_\vee, B_\vee) := (A_0 \cap A_1, N_H(A_0 \cap A_1)) \in \mathcal{M}(H)$ is already Red-bad in $c$, with $B_0, B_1$ incomparable;
+  \item $m = |A_0| = |A_1| = |B_0| = |B_1| = 2$, $|A_0 \cap A_1| = |B_0 \cap B_1| = 1$, $A_\vee = A_0 \cap A_1$ (size $1$), $B_\vee = B_0 \cup B_1$ (size $3$), $H$ on $(A_0 \cup A_1)\times(B_0 \cup B_1)$ is an induced $H_7$, and every $c$-Red edge of $E_{A_1,B_1}$ lies in $P_u \subseteq G_1$ (hence $P_u \neq \varnothing$ and $\deg_{\mathrm{Blue}}(u) = 1$).
+  \end{enumerate}
+\item Without assuming $|A_0| = m$, if $|A_0| = 1$ and $B_0 = N_H(A_0)$, then $\mathcal{N}_{\mathrm{Red}}(e) = \varnothing$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For (1)(a), if $B_0 \cap B_1 = \varnothing$, then any $x \in S \setminus (S_{A_0 \cup A_1} \cup \{u\})$ (possible since $p - |A_0 \cup A_1| \ge 12$) has all its $c'(e)$-Red edges in $G_1 \subseteq E_{A_1, B_1}$, contradiction; symmetrically $A_0 \cap A_1 \neq \varnothing$.
+
+For (1)(b)--(c), $e$ turning Red forces either $u \in S_{A_1 \setminus A_0}$ (so $v \notin T_{B_1}$) or $v \in T_{B_1 \setminus B_0}$ (so $u \notin S_{A_1}$). If $u \in S_{A_1 \setminus A_0}$, induction along $P_u \subseteq G_1$ keeps every $S$-vertex in $S_{A_1}$ (using $S_{A_1}\times T_{B_1} \subseteq H$ and that Blue edges on $P_u$ turn Red outside $E_{A_1,B_1}$), so $P_u \cap E_{A_1,B_1} = \varnothing$. Then the lattice meet $(A_\wedge, B_\wedge) := (N_H(B_0 \cap B_1), B_0 \cap B_1) \in \mathcal{M}(H)$ has every $c$-Red edge of $E_{A_\wedge, B_\wedge}$ in $G_1 \cap E_{A_1,B_1} \subseteq P_u \cap E_{A_1,B_1} = \varnothing$, so $((A_\wedge, B_\wedge), \mathrm{Red}) \in \mathrm{bad}(c)$ with $|A_\wedge| \ge |A_0 \cup A_1| > m$, contradiction. Thus $v \in T_{B_1 \setminus B_0}$ and $u \notin S_{A_1}$; the symmetric induction keeps all $T$-vertices of $P_v$ in $T_{B_1}$ ($P_v \cap E_{A_1,B_1} = \varnothing$) and forces $((A_\vee, B_\vee), \mathrm{Red}) \in \mathrm{bad}(c)$. Since $v \in T_{B_1 \setminus B_0}$ we have $B_1 \not\subseteq B_0$; if $B_0 \subseteq B_1$ then $(A_\vee, B_\vee) = (A_1, B_1)$, contradicting $(A_1,B_1) \in \mathcal{N}_{\mathrm{Red}}(e)$.
+
+For (1)(d), pick $i^* \in A_0 \cap A_1$ and $j^* \in B_0 \cap B_1$. Incomparability of $B_0, B_1 \subseteq N_H(i^*)$ (size $\le 3$) with $B_0 \cap B_1 \neq \varnothing$ forces $|B_0| = |B_1| = 2$, $|B_0 \cap B_1| = 1$, and $B_\vee = B_0 \cup B_1$ of size $3$; symmetrically $|A_0| = |A_1| = 2$ and $|A_0 \cap A_1| = 1$. Maximality forbids the two cross edges, giving an induced $H_7$. Any $c$-Red edge of $E_{A_1, B_1} \cap G_2$ lies in $E_{A_\vee, B_\vee}$, impossible since $((A_\vee, B_\vee), \mathrm{Red}) \in \mathrm{bad}(c)$; hence every $c$-Red edge of $E_{A_1,B_1}$ lies in $P_u \subseteq G_1$.
+
+For (2), suppose $(A_1, B_1) \in \mathcal{N}_{\mathrm{Red}}(e)$ with $A_0 = \{i^*\}$ and $B_0 = N_H(i^*)$. By the proof of (1)(a) (which does not use $|A_0| = m$), $A_0 \cap A_1 \neq \varnothing$ and $B_0 \cap B_1 \neq \varnothing$, so $i^* \in A_1$ and $B_1 \subsetneq N_H(i^*) = B_0$. Hence $B_1 \setminus B_0 = \varnothing$, forcing $u \in S_{A_1 \setminus A_0}$ and $v \notin T_{B_1}$. As in (1)(b), $P_u \cap E_{A_1, B_1} = \varnothing$, and the lattice meet $(N_H(B_0 \cap B_1), B_0 \cap B_1) = (N_H(B_1), B_1) = (A_1, B_1)$ already has zero $c$-Red edges, contradicting $(A_1, B_1) \in \mathcal{N}_{\mathrm{Red}}(e)$.
+\end{proof}
+
+\begin{lemma}[No Red--Red Pair]\label{lem:redred}
+For $((A_0,B_0),\mathrm{Red}) \in \mathrm{bad}(c)$ with $|A_0| = m$, at most one edge $e \in E_{A_0,B_0} \cap c^{-1}(\mathrm{Blue})$ satisfies $\mathcal{N}_{\mathrm{Red}}(e) \neq \varnothing$.
+\end{lemma}
+\begin{proof}
+Suppose distinct $e_1, e_2$ admit $(A_k, B_k) \in \mathcal{N}_{\mathrm{Red}}(e_k)$ ($k=1,2$); by edge-disjointness of $F(e_1)$ and $F(e_2)$, $(A_1, B_1) \neq (A_2, B_2)$. By Lemma~\ref{lem:redbad}(1)(b), $P_{v_1} \cup P_{v_2}$ avoids $T \setminus T_{B_0 \cup B_1 \cup B_2}$; picking any $y \in T \setminus T_{B_0 \cup B_1 \cup B_2}$ (as $q > 7$) and a $c$-Red edge $(x,y) \in G_2$ yields $x \in S_{A_0 \cap A_1 \cap A_2}$, so $A_0 \cap A_1 \cap A_2 \neq \varnothing$. If $B_0 \cap B_1 \cap B_2 = \varnothing$, set $U := A_0 \cup A_1 \cup A_2$ ($|U| \le 7$). Along $P_{u_1} \subseteq G_1$, a $c$-Red edge leaving the first $S$-vertex $s_r \in S \setminus S_U$ stays Red in $c'(e_2)$, forcing $t_r \in T_{B_0 \cap B_2} \subseteq T \setminus T_{B_1}$; any next $c$-Blue edge $(s_{r+1}, t_r)$ turns Red in $c'(e_1)$, forcing $s_{r+1} \in S_{A_1}$, and by induction all subsequent $S$-vertices stay in $S_{A_1} \subseteq S_U$. Hence $P_{u_1} \cup P_{u_2}$ visits at most $2$ vertices of $S \setminus S_U$, contradicting $p - |U| \ge 11$ (every remaining vertex has a $c$-Red edge in $G_1$ forcing $B_0 \cap B_1 \cap B_2 \neq \varnothing$). Picking $i^* \in A_0 \cap A_1 \cap A_2$ and $j^* \in B_0 \cap B_1 \cap B_2$, inside $N_H(i^*)$ (size $\le 3$) there is only one $2$-element subset containing $j^*$ and incomparable with $B_0$, forcing $B_1 = B_2$ and $(A_1,B_1) = (A_2,B_2)$, contradiction.
+\end{proof}
+
+\begin{lemma}[Both-Sides Overlap for Newly Blue-Bad Bicliques]\label{lem:bb-overlap}
+For any $((A_0,B_0),\mathrm{Red}) \in \mathrm{bad}(c)$ and surplus color $\mathrm{Blue}$:
+\begin{enumerate}
+\item For distinct $e_1, e_2 \in E_{A_0,B_0} \cap c^{-1}(\mathrm{Blue})$ and $(A_k, B_k) \in \mathcal{N}_{\mathrm{Blue}}(e_k)$ ($k=1,2$), we have $A_1 \cap A_2 \neq \varnothing$ and $B_1 \cap B_2 \neq \varnothing$.
+\item For distinct $(A_1, B_1), (A'_1, B'_1) \in \mathcal{N}_{\mathrm{Blue}}(e)$, we have $A_1 \cap A'_1 \neq \varnothing$ and $B_1 \cap B'_1 \neq \varnothing$.
+\item Whenever $|E_{A_0,B_0} \cap c^{-1}(\mathrm{Blue})| = 2$, every $(A',B') \in \mathcal{N}_{\mathrm{Blue}}(e)$ satisfies $A_0 \cap A' \neq \varnothing$ and $B_0 \cap B' \neq \varnothing$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) If $B_1 \cap B_2 = \varnothing$, set $U := A_0 \cup A_1 \cup A_2$ ($|U| \le 9$). Along $\{u_1\} \cup V(P_{u_1})$, a $c$-Red edge leaving the first vertex $s_r \in S \setminus S_U$ turns Blue in $c'(e_1)$ (forcing $t_r \in T_{B_1} \subseteq T \setminus T_{B_2}$), and any ensuing $c$-Blue edge $(s_{r+1}, t_r)$ stays Blue in $c'(e_2)$ (forcing $s_{r+1} \in S_{A_2}$, trapping all subsequent $S$-vertices in $S_{A_2} \subseteq S_U$). Thus at most $2$ vertices of $S \setminus S_U$ lie in $(\{u_1\} \cup V(P_{u_1})) \cup (\{u_2\} \cup V(P_{u_2}))$. Any remaining $x \in S \setminus S_U$ ($p - |U| - 2 \ge 7$) has an untouched $c$-Blue edge forcing $B_1 \cap B_2 \neq \varnothing$, contradiction. Symmetrically $A_1 \cap A_2 \neq \varnothing$.
+
+(2) If $A_1 \cap A'_1 = \varnothing$, set $W := B_0 \cup B_1 \cup B'_1$ ($|W| \le 9$). No $c$-Red edge on $P_v \subseteq G_2$ can leave a vertex outside $T_W$ (it would turn Blue in $c'(e)$ inside $E_{A_1,B_1}$ or $E_{A'_1,B'_1}$), so $\{v\} \cup V(P_v)$ meets $T \setminus T_W$ in at most $1$ vertex; any other $y \in T \setminus T_W$ ($q - |W| - 1 \ge 8$) has an untouched $c$-Blue edge forcing $A_1 \cap A'_1 \neq \varnothing$, contradiction. Symmetrically $B_1 \cap B'_1 \neq \varnothing$.
+
+(3) Let $E_{A_0,B_0} \cap c^{-1}(\mathrm{Blue}) = \{e_1, e_2\}$ with $(A',B') \in \mathcal{N}_{\mathrm{Blue}}(e_2)$, and suppose $B_0 \cap B' = \varnothing$. Any $c$-Red edge $(s,t) \in P_{u_2} \subseteq G_1$ turns Blue in $c'(e_2)$ with $t \in T_{B_0} \subseteq T \setminus T_{B'}$, forcing $s \in S_{A'}$. Hence $P_{u_2}$ visits at most $1$ vertex of $S \setminus S_{A_0 \cup A'}$. Picking $x \in S \setminus (S_{A_0 \cup A'} \cup \{u_1, u_2\} \cup V(P_{u_2}))$ ($p - 6 - 2 \ge 10$) and a $c$-Blue edge $(x,y)$ forces $y \in T_{B'} \subseteq T \setminus T_{B_0}$, so $(x,y) \in \{e_1, e_2\}$, contradicting $x \notin \{u_1, u_2\}$. Symmetrically $A_0 \cap A' \neq \varnothing$.
+\end{proof}
+
+\begin{lemma}[Complete Blue--Blue Elimination]\label{lem:bb-elim}
+Let $((A_0,B_0),\mathrm{Red}) \in \mathrm{bad}(c)$ satisfy either \textup{(a)} $|A_0| = m$, or \textup{(b)} $A_0 = \{i^*\}$, $B_0 = N_H(i^*)$, and $m \le 2$. Let $\mathrm{Blue} \neq \mathrm{Red}$ have $|E_{A_0,B_0} \cap c^{-1}(\mathrm{Blue})| \ge 2$. Then there do not exist distinct $e_1, e_2 \in E_{A_0,B_0} \cap c^{-1}(\mathrm{Blue})$ with $\mathcal{N}_{\mathrm{Blue}}(e_1) \neq \varnothing$ and $\mathcal{N}_{\mathrm{Blue}}(e_2) \neq \varnothing$.
+\end{lemma}
+\begin{proof}
+Suppose $(A_k, B_k) \in \mathcal{N}_{\mathrm{Blue}}(e_k)$ ($k=1,2$); by edge-disjointness $(A_1,B_1) \neq (A_2,B_2)$, and by Lemma~\ref{lem:bb-overlap}(1) both $A_1 \cap A_2 \neq \varnothing$ and $B_1 \cap B_2 \neq \varnothing$.
+
+\paragraph{Case 1: $B_0 \cap B_1 \cap B_2 = \varnothing$ (or symmetrically $A_0 \cap A_1 \cap A_2 = \varnothing$).}
+Picking $j_1 \in B_1 \cap B_2$ gives $A_1 \cup A_2 \subseteq N_H(j_1)$ (size $\le 3$), so $U := A_0 \cup A_1 \cup A_2$ has $|U| \le 6$. By the same induction as Lemma~\ref{lem:bb-overlap}(1) (using $B_0 \cap B_1 \cap B_2 = \varnothing$), at most $2$ vertices of $S \setminus S_U$ lie in $(\{u_1\}\cup V(P_{u_1})) \cup (\{u_2\}\cup V(P_{u_2}))$. Each of the remaining $\ge p - |U| - 2 \ge 10$ clusters in $S \setminus S_U$ supplies an untouched $c$-Blue edge $e'_x = (x, y_x)$ with $y_x \in T_{(B_1 \cap B_2)\setminus B_0} \subseteq T \setminus T_{B_0}$, hence $e'_x \in E_{A_0,B_0} \cap c^{-1}(\mathrm{Blue}) \setminus \{e_1, e_2\}$. At most one of these $\ge 10$ edges has $\mathcal{N}_{\mathrm{Red}} \neq \varnothing$ (by Lemma~\ref{lem:redred} in case~(a), and zero by Lemma~\ref{lem:redbad}(2) in case~(b)). Since $B_1\ne B_2$ (maximality and distinct cuts) and each has size at most $3$, we have $|(B_1 \cap B_2)\setminus B_0| \le 2$;, the pigeonhole principle yields some $j^* \in (B_1 \cap B_2)\setminus B_0$ receiving at least $5$ edges $e'_{x_1},\dots,e'_{x_5}$ from distinct clusters in $S \setminus S_U$, each with $(A^{(r)}, B^{(r)}) \in \mathcal{N}_{\mathrm{Blue}}(e'_{x_r})$. For each $r$, the other $4 > 3 \ge |A^{(r)}|$ edges stay Blue in $c'(e'_{x_r})$, forcing $j^* \in B^{(r)}$. Thus $A^{(1)},\dots,A^{(5)}$ are $5$ distinct nonempty subsets of $N_H(j^*)$ (size $\le 3$), distinct from $A_1, A_2$ and meeting both $A_1, A_2$ by Lemma~\ref{lem:bb-overlap}(1). Yet for any two distinct intersecting nonempty subsets of a $3$-element set, at most $6$ nonempty subsets meet both (at most $4$ besides $A_1, A_2$), contradicting $5 > 4$.
+
+\paragraph{Case 2: $A_0 \cap A_1 \cap A_2 \neq \varnothing$ and $B_0 \cap B_1 \cap B_2 \neq \varnothing$.}
+Pick $i^* \in A_0 \cap A_1 \cap A_2$ and $j^* \in B_0 \cap B_1 \cap B_2$. Let $\mathcal{Q}(i^*, j^*)$ be the set of all maximal bicliques containing $(i^*, j^*)$; every member lies inside $N_H(j^*) \times N_H(i^*)$ (size $\le 3 \times 3$). Checking all $16$ subsets of the off-center $2 \times 2$ entries on $\{i_1, i_2\} \times \{j_1, j_2\}$ shows that $|\mathcal{Q}(i^*, j^*)| \ge 3$ occurs in exactly two configurations:
+\begin{itemize}
+\item \emph{Subcase 2(a): The $3$-member $6$-edge chain} $\mathcal{Q}(i^*,j^*) = \{J, K, L\}$, with $J = (\{i^*\}, \{j^*,j_1,j_2\})$, $K = (\{i^*,i_1\}, \{j^*,j_1\})$, $L = (\{i^*,i_1,i_2\}, \{j^*\})$, and $(i_1,j_2), (i_2,j_1), (i_2,j_2) \notin H$.
+  \begin{enumerate}
+  \item If $C_0 = L$ ($|A_0| = 3 = m$): then $\mathcal{N}_{\mathrm{Red}}(e_1) = \varnothing$ (Lemma~\ref{lem:redbad}(1)(d)) and $|A_1| < 3$, so $\Psi_3$-minimality requires a second $C' \in \mathcal{N}_{\mathrm{Blue}}(e_1) \setminus \{C_1\}$. Case~1 with $C_2$ gives $j^* \in B(C')$ (as $B_0 = \{j^*\}$), and overlap with $J$ (same or opposite swap) gives $i^* \in A(C')$, yielding a fourth member of $\mathcal{Q}(i^*,j^*)$, impossible.
+  \item If $C_0 = K$ ($|A_0| = 2 = m$): relabel so $C_1 = J$ and $C_2 = L$. Since $e_1$ stays Blue in $c'(e_2)$ with $v_1 \notin T_{j^*} = T_{B(L)}$, we get $u_1 \in S_{A(L) \setminus A(K)} = S_{i_2}$. Along $P_{u_1} \subseteq G_1$, $(i_2, j^*) \in H$ forces every $c$-Red step from $S_{i_2}$ to land in $T_{j_1} \notin T_{B(L)}$, and every ensuing $c$-Blue step stays Blue in $c'(e_2)$ so returns to $S_{i_2}$; by induction every $S$-vertex of $P_{u_1}$ lies in $S_{i_2}$ and every $T$-vertex lies in $T_{j_1}$. Now suppose $(A'_1, B'_1) \in \mathcal{N}_{\mathrm{Red}}(e_1)$. By Lemma~\ref{lem:redbad}(1)(d), $u_1 \notin S_{A'_1}$ and $P_{u_1} \cap E_{A'_1, B'_1} \neq \varnothing$. If $j_1 \in B'_1$, then $P_{u_1} \cap E_{A'_1, B'_1} = \varnothing$, impossible; if $j_1 \notin B'_1$, then $B_0 \cap B'_1 = \{j^*\}$, so $A'_1 \subseteq N_H(j^*) = \{i^*, i_1, i_2\}$ with $|A'_1| = 2$ and $A'_1 \neq A_0$ forces $i_2 \in A'_1$, contradicting $u_1 \in S_{i_2} \notin S_{A'_1}$. Thus $\mathcal{N}_{\mathrm{Red}}(e_1) = \varnothing$. Since $|A(J)| = 1 < 2 = |A_0|$, $\Psi_3$-minimality requires a second $C' \in \mathcal{N}_{\mathrm{Blue}}(e_1) \setminus \{J\}$; overlap with $J$ gives $i^* \in A(C')$ and Case~1 with $L$ gives $j^* \in B(C')$, yielding a fourth member of $\mathcal{Q}(i^*,j^*)$, impossible.
+  \item If $C_0 = J$ ($|A_0| = 1$): relabel so $C_1 = K$ and $C_2 = L$. Since $e_2$ stays Blue in $c'(e_1)$ with $v_2 \notin T_{B(J)} \supseteq T_{B(K)}$, we get $u_2 \in S_{A(K) \setminus A(J)} = S_{i_1} \subseteq S_{A(L)}$. Along $P_{u_2} \subseteq G_1$, $(i_1, j^*), (i_1, j_1) \in H$ force every $c$-Red step to $T_{j_2} \notin T_{B(K)}$, and every ensuing $c$-Blue step stays Blue in $c'(e_1)$ so returns to $S_{i_1}$. Thus $P_{u_2}$ avoids $E_L$, $e_2 \notin E_L$, and $P_{v_2} \subseteq G_2$ has sources in $S_{i^*} \subseteq S_{A(L)}$; hence $F(e_2) \cap E_L = \varnothing$, contradicting $L \in \mathcal{N}_{\mathrm{Blue}}(e_2)$.
+  \end{enumerate}
+
+\item \emph{Subcase 2(b): The $4$-member $H_7$ diamond} $\mathcal{Q}(i^*,j^*) = \{M_\wedge, M_a, M_b, M_\vee\}$, where $M_\wedge = (\{i^*,i_1,i_2\},\allowbreak \{j^*\})$, $M_a = (\{i^*,i_1\},\allowbreak \{j^*,j_1\})$, $M_b = (\{i^*,i_2\},\allowbreak \{j^*,j_2\})$, and $M_\vee = (\{i^*\},\allowbreak \{j^*,j_1,j_2\})$.
+  \begin{enumerate}
+  \item If $C_0 = M_\wedge$ ($|A_0| = 3 = m$): then $\mathcal{N}_{\mathrm{Red}}(e_1) = \varnothing$ and $|A_1| < 3$, so $\Psi_3$-minimality forces $C' \in \mathcal{N}_{\mathrm{Blue}}(e_1) \setminus \{C_1\}$, and Case~1 + overlap puts $C' \in \{M_a, M_b, M_\vee\} \setminus \{C_1, C_2\}$. If $C_2 = M_\vee$, then $\{C_1, C'\} = \{M_a, M_b\}$, and $e_2$ staying Blue in $c'(e_1)$ with $u_2 \notin S_{A(M_\wedge)}$ forces $v_2 \in T_{B(M_a) \cap B(M_b)} = T_{j^*}$, contradicting $e_2 \in E_{M_\wedge}$. If $C_2 = M_a$ and $\{C_1, C'\} = \{M_b, M_\vee\}$, then $e_1$ staying Blue in $c'(e_2)$ forces $v_1 \in T_{j_1} \subseteq T_{B(M_\vee)}$ ($e_1 \notin E_{M_\vee}$), $P_{u_1} \subseteq G_1$ touches $T_{j^*} \subseteq T_{B(M_\vee)}$, and along $P_{v_1} \subseteq G_2$, $(i^*,j_1),(i_1,j_1) \in H$ force $s_1 \in S_{i_2}$ and Blue steps staying Blue in $c'(e_2)$ return to $T_{j_1}$, giving $F(e_1) \cap E_{M_\vee} = \varnothing$, contradiction.
+  \item If $C_0 = M_a$ ($|A_0| = 2 = m$, symmetrically $M_b$):
+    \begin{itemize}
+    \item If $\{C_1, C_2\} = \{M_b, M_\wedge\}$ (say $C_1 = M_b, C_2 = M_\wedge$): $e_1$ staying Blue in $c'(e_2)$ forces $u_1 \in S_{i_2} \subseteq S_{A(M_b)}$ (so $v_1 \notin T_{j_2}$). As in Subcase~2(a)(2), $P_{u_1} \subseteq S_{i_2} \cup T_{j_1}$ avoids $E_{M_b}$. Along $P_{v_1} \subseteq G_2$, the first $c$-Red step $(s_1, v_1)$ turns Blue in $c'(e_1)$ with $v_1 \notin T_{B(M_b)}$, forcing $s_1 \in S_{i^*}$; from $S_{i^*}$ every Blue edge avoids $T_{\{j^*,j_1,j_2\}} \supseteq T_{B(M_b)}$, so every ensuing Red step returns to $S_{i^*} \subseteq S_{A(M_b)}$. Thus $F(e_1) \cap E_{M_b} = \varnothing$, contradiction. The case $\{M_b, M_\vee\}$ is the $S \leftrightarrow T$ dual.
+    \item If $\{C_1, C_2\} = \{M_\vee, M_\wedge\}$ (say $C_1 = M_\vee, C_2 = M_\wedge$): $e_1$ staying Blue in $c'(e_2)$ forces $u_1 \in S_{i_2}$, so the exact induction of Subcase~2(a)(2) traps $P_{u_1}$ in $S_{i_2} \cup T_{j_1}$ and proves $\mathcal{N}_{\mathrm{Red}}(e_1) = \varnothing$. Since $|A(M_\vee)| = 1 < 2 = |A_0|$, $\Psi_3$-minimality forces a second $C' \in \mathcal{N}_{\mathrm{Blue}}(e_1) \setminus \{M_\vee\}$; Case~1 with $M_\wedge$ and overlap with $M_\vee$ give $C' = M_b$, again yielding $F(e_1) \cap E_{M_b} = \varnothing$, contradiction.
+    \end{itemize}
+  \item If $C_0 = M_\vee$ ($|A_0| = 1$, covering both $m = 1$ and hypothesis~(b) with $m \le 2$):
+    \begin{itemize}
+    \item If $\{C_1, C_2\} = \{M_a, M_b\}$: $e_1$ staying Blue in $c'(e_2)$ forces $u_1 \in S_{i_2}$, and $(i_2, j^*),(i_2, j_2) \in H$ trap $P_{u_1}$ in $S_{i_2} \cup T_{j_1}$, while $P_{v_1} \subseteq G_2$ has sources in $S_{i^*}$; hence $F(e_1) \cap E_{M_\wedge} = \varnothing$, and symmetrically $F(e_2) \cap E_{M_\wedge} = \varnothing$. Since $E_{M_\wedge} \subseteq E_{M_a} \cup E_{M_b}$, every $c$-Blue edge of $E_{M_\wedge}$ lies in $F(e_1) \cup F(e_2)$, impossible; thus $(M_\wedge, \mathrm{Blue}) \in \mathrm{bad}(c)$, contradicting $|A(M_\wedge)| = 3 > m$.
+    \item If $\{C_1, C_2\} = \{M_a, M_\wedge\}$ (say $C_2 = M_\wedge$): $e_2$ staying Blue in $c'(e_1)$ forces $u_2 \in S_{i_1}$, and the same induction gives $F(e_2) \cap E_{M_\wedge} = \varnothing$, contradiction. \qedhere
+    \end{itemize}
+  \end{enumerate}
+\end{itemize}
+\end{proof}
+
+\begin{lemma}[Complete Red--Blue Residual Elimination]\label{lem:redblue}
+No vertex-covering $\tau$-coloring $c$ with $S_1(c) \ge 1$ can fail to admit a $\Psi_3$-decreasing minimal swap.
+\end{lemma}
+\begin{proof}
+First, if any $((A_0,B_0),\mathrm{Red}) \in \mathrm{bad}(c)$ with $|A_0| = m$ had a color $\mathrm{Blue}$ with $|E_{A_0,B_0} \cap c^{-1}(\mathrm{Blue})| \ge 3$, then by Lemma~\ref{lem:redred} at least two of those Blue edges would have $\mathcal{N}_{\mathrm{Red}} = \varnothing$ and hence $\mathcal{N}_{\mathrm{Blue}} \neq \varnothing$, contradicting Lemma~\ref{lem:bb-elim}. Thus $S_3(c) = 0$.
+
+Now fix $((A_0,B_0),\mathrm{Red}) \in \mathrm{bad}(c)$ with $|A_0| = m$ and $\mathrm{Blue} \neq \mathrm{Red}$ with $E_{A_0,B_0} \cap c^{-1}(\mathrm{Blue}) = \{e_1, e_2\}$. By Lemmas~\ref{lem:redred} and~\ref{lem:bb-elim}, up to swapping $e_1 \leftrightarrow e_2$, we have $(A_1, B_1) \in \mathcal{N}_{\mathrm{Red}}(e_1)$ ($\mathcal{N}_{\mathrm{Blue}}(e_1) = \varnothing$) and $\mathcal{N}_{\mathrm{Blue}}(e_2) \neq \varnothing$ ($\mathcal{N}_{\mathrm{Red}}(e_2) = \varnothing$). By Lemma~\ref{lem:redbad}(1)(d), $m = 2$, $M_0 := (A_0, B_0) = (\{i^*, i_0\}, \{j^*, j_0\})$, $M_1 := (A_1, B_1) = (\{i^*, i_1\}, \{j^*, j_1\})$, $M_\vee := (\{i^*\}, \{j^*, j_0, j_1\})$ is already Red-bad in $c$, $u_1 \notin S_{\{i^*, i_0, i_1\}}$, $v_1 \in T_{j_1}$, and every $c$-Red edge of $E_{M_1}$ lies in $P_{u_1} \subseteq G_1$.
+
+\paragraph{Step 1: Complete candidate set for $\mathcal{N}_{\mathrm{Blue}}(e_2)$.}
+Let $(A', B') \in \mathcal{N}_{\mathrm{Blue}}(e_2)$. By Lemma~\ref{lem:bb-overlap}(3), $A_0 \cap A' \neq \varnothing$ and $B_0 \cap B' \neq \varnothing$. Since $e_1$ stays Blue in $c'(e_2)$, either $u_1 \in S_{A'}$ or $j_1 \in B'$. Suppose $(A', B') \notin \{M_1, M_\vee\}$ (also $(A',B') \neq M_0$):
+\begin{itemize}
+\item If $i^* \in A'$ and $j^* \in B'$: then $(A', B') = (\{i^*, i_0, i_1\}, \{j^*\})$, impossible since $u_1 \notin S_{\{i^*,i_0,i_1\}}$ and $j_1 \notin \{j^*\}$.
+\item If $i^* \notin A'$ and $j^* \in B'$: then $i_0 \in A'$ and $u_1 \notin N_H(j^*) \supseteq A'$, forcing $j_1 \in B'$ and $(i_0, j_1) \in H$, impossible.
+\item If $j^* \notin B'$ and $j_1 \notin B'$: then $j_0 \in B'$ and $u_1 \in S_{A'}$, so $(u_1, j_0) \in H$. Along $P_{u_1} \subseteq G_1$, $(u_1, j_0) \in H$ forces $t_1 \in T_{j^*} \notin T_{B'}$, the next $c$-Blue edge $(s_2, t_1)$ stays Blue in $c'(e_2)$ forcing $s_2 \in S_{A'}$, and by induction every $T$-vertex of $P_{u_1}$ lies in $T_{j^*} \subseteq T_{B_1}$, contradicting $P_{u_1} \cap E_{M_1} \neq \varnothing$.
+\end{itemize}
+Thus $j^* \notin B'$, $j_1 \in B'$, and $B_0 \cap B' \neq \varnothing$ forces $j_0 \in B'$. Since $A_0 \cap A' \neq \varnothing$ and $(i_0, j_1) \notin H$, we get $i^* \in A'$ and $B' = \{j_0, j_1\}$. Maximality against $M_\vee$ and $\deg_H(j_0) \le 3$ uniquely force $A' = N_H(\{j_0, j_1\}) = \{i^*, i_2\}$ with $i_2 \notin \{i^*, i_0, i_1\}$. Calling this unique possible cut $M_2 := (\{i^*, i_2\}, \{j_0, j_1\})$, we have $\mathcal{N}_{\mathrm{Blue}}(e_2) \subseteq \{M_\vee, M_1, M_2\}$.
+
+\paragraph{Step 2: Simultaneous repair of $(M_\vee, \mathrm{Red})$.}
+We show $(M_\vee, \mathrm{Red}) \in \mathcal{F}(e_2)$ in all cases. If $v_2 \notin T_{j_1}$, then $e_2 \in E_{M_\vee}$ turns Red in $c'(e_2)$. Suppose $v_2 \in T_{j_1}$:
+\begin{itemize}
+\item If $M_\vee \in \mathcal{N}_{\mathrm{Blue}}(e_2)$, then $F(e_2)$ removes a $c$-Blue edge of $E_{M_\vee}$ and turns it Red.
+\item If $M_1 \in \mathcal{N}_{\mathrm{Blue}}(e_2)$, then $e_2 \notin E_{M_1}$. Any $c$-Blue edge $(s, t) \in P_{u_2} \cap E_{M_1}$ has $t \in T_{j_0}$, so its preceding $c$-Red edge $(s', t) \in P_{u_2}$ stays Red in $c'(e_1)$ (as $P_{u_1} \cap P_{u_2} = \varnothing$), forcing $s' \in S_{A_1 \setminus A_0} = S_{i_1}$. Using $(i_1, j^*) \in H$, backwards induction along $P_{u_2}$ forces $u_2 \in S_{i_1}$, contradicting $(i_1, j_1) \in H$. Hence $P_{u_2} \cap E_{M_1} = \varnothing$, so $P_{v_2} \subseteq G_2$ removes a $c$-Blue edge $f \in E_{M_1} \cap G_2 \subseteq E_{M_\vee}$, turning it Red in $c'(e_2)$.
+\item If $M_2 \in \mathcal{N}_{\mathrm{Blue}}(e_2)$, then $e_2 \notin E_{M_2}$, and along $P_{u_2} \subseteq G_1$ no $c$-Red edge $(s_k, t_k)$ can enter $T_{j^*}$ (else it turns Blue in $c'(e_2)$ forcing $s_k \in S_{A_2}$, contradicting $(s_1, j_1) \in H$ for $k=1$ or $(s_k, j_0) \in H$ for $k \ge 2$). Thus $P_{u_2} \cap E_{M_2} = \varnothing$, so $P_{v_2}$ removes a $c$-Blue edge $f \in E_{M_2} \cap G_2 \subseteq E_{M_\vee}$, turning it Red in $c'(e_2)$.
+\end{itemize}
+Hence $|\mathcal{F}(e_2)| \ge 1$, so $S_1(c'(e_2)) \ge S_1(c)$ requires $|\mathcal{N}_{\mathrm{Blue}}(e_2)| \ge 2$.
+
+\paragraph{Step 3: Elimination of all subsets of $\{M_\vee, M_1, M_2\}$ of size at least $2$.}
+\begin{enumerate}
+\item \emph{$\{M_1, M_2\} \not\subseteq \mathcal{N}_{\mathrm{Blue}}(e_2)$:} Set $U := \{i^*, i_0, i_1, i_2\}$. Since $B_1 \cap B_2 = \{j_1\}$ is disjoint from $B_0 = \{j^*, j_0\}$, no $c$-Red edge $(s, t) \in P_{u_2} \subseteq G_1$ can leave $s \notin S_U$ (it would turn Blue in $c'(e_2)$ inside $E_{M_1}$ or $E_{M_2}$). Thus $P_{u_2}$ visits at most $1$ vertex outside $S_U$. Pick $x \in S \setminus (S_U \cup \{u_1, u_2\} \cup V(P_{u_2}))$ ($p - 6 \ge 12$); its $c$-Blue edge $(x, y)$ stays Blue in $c'(e_2)$, forcing $y \in T_{B_1 \cap B_2} = T_{j_1} \notin T_{B_0}$, so $(x, y) \in \{e_1, e_2\}$, contradicting $x \notin \{u_1, u_2\}$.
+
+\item \emph{$\mathcal{N}_{\mathrm{Blue}}(e_2) \neq \{M_\vee, M_2\}$:} Otherwise $\mathcal{F}(e_2) = \{(M_\vee, \mathrm{Red})\}$, keeping $S_1(c'(e_2)) = S_1(c)$, $S_2(c'(e_2)) = S_2(c)$, and $M_{\max}(c'(e_2)) = 2$. Along $P_{u_1} \subseteq G_1$, any $c$-Blue edge $(s, t)$ with $s \notin S_{A_1 \cup A_2}$ stays Blue in $c'(e_2)$ (forcing $t \in T_{j_0} \notin T_{B_1}$) and turns Red in $c'(e_1)$ inside $E_{M_1}$, impossible; hence $P_{u_1}$ visits no vertex of $S \setminus (S_{\{i^*,i_0,i_1,i_2\}} \cup \{u_1\})$. For each cluster $x \in S \setminus (S_{\{i^*,i_0,i_1,i_2\}} \cup \{u_1\})$ ($p - 5 \ge 13$ clusters), pick a $c$-Red edge $r_x = (x, y_x) \in G_1$: it stays Red in $c'(e_1)$ (forcing $y_x \in T_{j^*} \notin T_{B_2}$) and avoids $P_{u_2}$ (else it turns Blue in $c'(e_2)$ inside $E_{M_2}$). Thus $|E_{M_2} \cap c'(e_2)^{-1}(\mathrm{Red})| \ge 13 \ge 3$, giving $S_3(c'(e_2)) \le -1 < 0 = S_3(c)$, contradiction.
+
+\item \emph{$\mathcal{N}_{\mathrm{Blue}}(e_2) \neq \{M_\vee, M_1\}$ (the third-color pivot):} Because $(M_\vee, \mathrm{Red}) \in \mathrm{bad}(c)$, every $c$-Red edge in $G_2$ incident to $T \setminus T_{B_\vee}$ has source in $S_{i^*}$, and every $c$-Blue edge from $S_{i^*}$ in $G_2$ lands in $T \setminus T_{B_\vee}$ (since $N_H(i^*) = B_\vee$). Hence $P_{v_2} \subseteq G_2$ traverses at most one $c$-Blue edge of $E_{M_\vee}$ (and only when $v_2 \in T_{j_1}$, in which case $e_2 \notin E_{M_\vee}$). Since $G_1 \cap E_{M_\vee} = \varnothing$, $F(e_2)$ removes at most one $c$-Blue edge of $E_{M_\vee}$. As $M_\vee \in \mathcal{N}_{\mathrm{Blue}}(e_2)$, we must have $|E_{M_\vee} \cap c^{-1}(\mathrm{Blue})| = 1$. Since $|E_{M_\vee}| \ge \tau$ and $|E_{M_\vee} \cap c^{-1}(\mathrm{Red})| = 0$, the remaining $\tau - 2$ colors contain at least $\tau - 1$ edges of $E_{M_\vee}$ (in particular $\tau \ge 3$), so pigeonhole yields a third color $\mathrm{Green} \notin \{\mathrm{Red}, \mathrm{Blue}\}$ with $|E_{M_\vee} \cap c^{-1}(\mathrm{Green})| \ge 2$. Now test the minimal disjoint $(\mathrm{Red}, \mathrm{Green})$ swaps $F_{\mathrm{Green}}(g)$ on $(M_\vee, \mathrm{Red})$ for all $g \in E_{M_\vee} \cap c^{-1}(\mathrm{Green})$. By Lemma~\ref{lem:redbad}(2), $\mathcal{N}_{\mathrm{Red}}(g) = \varnothing$ for every such $g$. Since no swap decreases $S_1(c)$, every such $g$ must have $\mathcal{N}_{\mathrm{Green}}(g) \neq \varnothing$, contradicting Lemma~\ref{lem:bb-elim}(b) (as $m = 2$). \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Start from a vertex-covering $\tau$-coloring obtained by vertex splitting and K\"onig's theorem, and repeatedly search all defects in $\mathrm{bad}(c)$ and their surplus colors for a minimal disjoint Kempe swap strictly decreasing $\Psi_3(c)$. By Lemma~\ref{lem:redblue}, every coloring with $S_1(c) \ge 1$ admits such a swap. Since $\Psi_3$ takes $O((q\tau)^3)$ values, termination occurs in polynomial time at $S_1(c) = 0$, yielding $\tau$ pairwise copy-disjoint color classes. Projecting to the original digraph and collapsing duplicate copies within a color gives dijoins that respect the capacity $w$.
+\end{proof}
+
+\section{Computational Verification and Open Boundaries}
+The accompanying pure-Python standard-library script \texttt{verify\_r413\_delta3\_unrestricted.py} (fixed seed \texttt{20261226}, \texttt{0.32s}) runs five verification suites with zero stalls:
+\begin{enumerate}
+\item exact $16$-table common-edge classification ($4$ three-member chains, $2$ $H_7$ diamonds, $10$ with at most $2$ cuts);
+\item the explicit $\tau = 3$ $H_7$ $\Psi_3$-plateau of Proposition~\ref{prop:plateau} (both $M_0$ swaps stalling at $(2,3,0)$, resolved in $2$ steps via $1$ $M_\vee$ third-color pivot);
+\item $60$ end-to-end unrestricted $\Delta(H) \le 3$ packings at $p = q = 18$ ($H_7$-rich, chain-rich, $K_{3,3}+H_7$, and random deletions; unit and blow-up clusters; $\tau \in \{2,3,4\}$), verifying $180$ dijoins;
+\item $180$ adversarial forced-bad instances at $p = q = 18$ ($\tau \in \{2,3,4\}$; $180$ repairs, $0$ stalls); and
+\item $4$ singleton and multi-vertex blow-up $\tau \in \{3,4\}$ $H_7$ $\Psi_3$-plateau instances, all resolved via $M_\vee$ third-color pivots.
+\end{enumerate}
+An additional independent shore-and-swap replay checks all deleted subrectangles, 155417 direct shores, 725 packings with 2177 color classes, 550 repairs and 1104 candidate swap invariants, across three deterministic seeds plus the plateau fixtures. These checks are supplementary; the proof of Theorem~\ref{thm:main} is analytical. General unweighted Woodall's conjecture, $\Delta(H) \le 3$ with induced $H_7$ at $p, q \le 17$, and $\Delta(H) \ge 4$ at small side sizes remain open. No Lean formalization is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{acz} A. Abdi, G. Cornu\'ejols, and M. Zlatin, \emph{On packing dijoins in digraphs and weighted digraphs}, SIAM J. Discrete Math.\ 38 (2024), 2178--2199, DOI~\href{https://doi.org/10.1137/22M1506511}{10.1137/22M1506511}.
+\bibitem{eg} J. Edmonds and R. Giles, \emph{A min-max relation for submodular functions on graphs}, Ann.\ Discrete Math.\ 1 (1977), 185--204.
+\bibitem{sch} A. Schrijver, \emph{A counterexample to a conjecture of Edmonds and Giles}, Discrete Math.\ 32 (1980), 213--214.
+\bibitem{prior} X. Wang, \emph{Degree-three weighted dijoin packing without an induced double square and a symmetry-free Schrijver obstruction}, preprint (\texttt{vexpaer/justsomepaper}, December 2026).
+\bibitem{wood} D. R. Woodall, \emph{Menger and K\"onig systems}, in \emph{Theory and Applications of Graphs}, Lecture Notes in Math.\ 642, Springer, 1978, pp.~620--635.
+\end{thebibliography}
+\end{document}

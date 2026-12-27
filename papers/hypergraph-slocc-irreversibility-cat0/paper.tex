@@ -1,0 +1,417 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage[margin=1in]{geometry}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Universal Asymptotic SLOCC Irreversibility of Multipartite Hypergraph Networks via Non-Euclidean CAT(0) Spectral Geometry},
+  pdfauthor={Ximing Wang}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\GHZ}{\mathrm{GHZ}}
+\newcommand{\EPR}{\mathrm{EPR}}
+\newcommand{\SLOCC}{\mathrm{SLOCC}}
+\newcommand{\Cut}{\mathrm{Cut}}
+\newcommand{\sh}{\mathrm{sh}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\rk}{\operatorname{R}}
+\newcommand{\ark}{\widetilde{\operatorname{R}}}
+\newcommand{\asub}{\widetilde{\operatorname{Q}}}
+
+\title{\textbf{Universal Asymptotic SLOCC Irreversibility of Multipartite Hypergraph Networks via Non-Euclidean $\mathrm{CAT}(0)$ Spectral Geometry}}
+\author{Ximing Wang}
+\date{December 13, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A foundational problem in multipartite quantum information theory, originating in the work of Linden--Popescu--Schumacher--Westmoreland (1999), Ac\'in--Vidal--Cirac (2003), Vrana--Christandl (2015, 2017), and Christandl--Vrana--Zuiddam (STOC 2018; JAMS 2023), is to determine the asymptotic stochastic local operations and classical communication (SLOCC) interconversion rates between multipartite entanglement networks and to identify when asymptotic conversion is strictly irreversible. For any nonempty weighted $3$-uniform hypergraph $H=([k],E,W)$ on $k\ge 3$ parties, we compare the tripartite $\GHZ$ network $\GHZ_H = \bigotimes_{e\in E} |\GHZ_3\rangle_e^{\otimes W(e)}$ with its bipartite shadow $\EPR$ network $\Phi_{H^{\sh}} = \bigotimes_{\{i,j\}} |\Phi^+\rangle_{ij}^{\otimes W^{\sh}_{ij}}$, where $W^{\sh}_{ij} = \frac{1}{2}\sum_{e\ni\{i,j\}} W(e)$.
+
+We prove four main results over $\C$ (and, for asymptotic tensor restriction, over every field $\F$):
+\begin{enumerate}
+  \item \emph{Universal Cut, Euclidean, and Laminar Blindness (Theorem~\ref{thm:blindness}):} Every bipartite entanglement cut, every singleton quantum functional (Christandl--Vrana--Zuiddam), every laminar quantum functional extension (Botero--Christandl--Fraser--Leigh--Nieuwboer, 2026), and every Euclidean mean-width spectral point from OpenAI's Euclidean tensor-geometry theorem (2026) assigns \emph{identical} logarithmic values to $\GHZ_H$ and $\Phi_{H^{\sh}}$. More generally, on any two hypergraph networks $H_1,H_2$, none of these monotone families can beat the minimum bipartite cut ratio $\min_A \Cut_{H_1}(A)/\Cut_{H_2}(A)$.
+  \item \emph{Universal Asymptotic SLOCC Irreversibility (Theorem~\ref{thm:universal-irrev}):} While forward conversion is unconditionally lossless, $R_{\SLOCC}(\Phi_{H^{\sh}} \to \GHZ_H) = 1$ for every $H$ (via Strassen's $\asub(\langle 2,2,2\rangle)=4$), reverse conversion is \emph{universally strictly irreversible} for every nonempty weighted $3$-uniform hypergraph $H$ on any $k\ge 3$ parties:
+  \[
+    \frac{8}{9} \;\le\; R_{\SLOCC}(\GHZ_H \to \Phi_{H^{\sh}})
+    \;\le\; \min_{V_1\sqcup V_2\sqcup V_3 = [k]} \left(1 - \frac{W_3}{6W_2 + 9W_3}\right)
+    \;\le\; \frac{26}{27} \;<\; 1,
+  \]
+  where $W_2,W_3$ denote the bichromatic and rainbow hyperedge weights under a $3$-partition of $[k]$. Thus every nonempty $3$-uniform hypergraph network suffers a strict asymptotic round-trip efficiency loss $\eta_{\SLOCC}(H,H^{\sh}) \le 26/27 < 1$. Whenever $H$ is $3$-partite (rainbow $3$-colorable), the bounds collapse to the exact rate $R_{\SLOCC}(\GHZ_H \to \Phi_{H^{\sh}}) = 8/9$; for the Fano plane $F_7$, we obtain $8/9 \le R_{\SLOCC}(\GHZ_{F_7} \to \Phi_{F_7^{\sh}}) \le 11/12$.
+  \item \emph{Exact Global Optimality over the $3$-Site Spectrahedron (Theorem~\ref{thm:spectrahedron-opt}):} For complete $3$-uniform networks $K_k^{(3)} \to K_k^{(2)}$ as $k\to\infty$, the constant $26/27$ (normalized rate $13/9$ vs.\ cut ceiling $3/2$) is the \emph{unique} global minimum over the entire third-order spectral edge-weight spectrahedron $\mathcal{P}_{3,\F}$ and all $3$-block probability vectors $p\in\Delta_2$, proved via an exact algebraic reduction to Gerretsen's, Schur's, and Euler's triangle inequalities.
+  \item \emph{Higher-Uniformity Separation (Theorem~\ref{thm:higher-r}):} For complete $r$-uniform networks $K_k^{(r)} \to K_k^{(2)}$, the non-Euclidean $\mathrm{CAT}(0)$ $3$-block obstruction strictly beats the universal cut/Euclidean/laminar ceiling for \emph{every} $r\ge 3$ asymptotically, $2\bigl(1 - \frac{2^r+2}{4\cdot 3^{r-1}}\bigr) < 2(1 - 2^{1-r})$, and for all finite $k\ge 3$ ($r=3$), $k\ge 5$ ($r=4$), and $k\ge 7$ ($r=5$), alongside the matching $\omega_{\F}=9/4$ protocol lower bound $\frac{2(r-1)}{r}\binom{k}{r}/\binom{k}{2}$. We also explicitly distinguish asymptotic SLOCC rates from finite-copy SLOCC convertibility.
+\end{enumerate}
+\end{abstract}
+
+\section{Introduction}
+
+Understanding asymptotic interconversion among multipartite pure entangled states under stochastic local operations and classical communication (SLOCC) is one of the central problems of quantum entanglement theory. In the bipartite setting, pure-state entanglement is asymptotically reversible under LOCC (and trivially under SLOCC), governed by a single parameter: the Schmidt rank or entanglement entropy. In contrast, for $k\ge 3$ parties, Linden, Popescu, Schumacher, and Westmoreland~\cite{LPSW99} and Ac\'in, Vidal, and Cirac~\cite{AVC03} established that multipartite entanglement exhibits genuine irreversibility even for pure states such as $|\GHZ_3\rangle$ and $|\EPR\rangle$ triangles.
+
+Through the duality between SLOCC transformations and Strassen's theory of asymptotic tensor restriction~\cite{Str88,VC15,VC17,CVZ23}, the asymptotic SLOCC conversion rate between two $k$-partite pure states $|\psi\rangle,|\varphi\rangle \in \bigotimes_{i=1}^k \C^{d_i}$ is completely determined by Strassen's asymptotic spectrum $\Phi_{k,\C}$:
+\begin{equation}\label{eq:strassen-rate}
+  R_{\SLOCC}(\psi \to \varphi)
+  \;:=\; \sup\left\{ \frac{m}{n} : |\psi\rangle^{\otimes n} \xrightarrow{\SLOCC} |\varphi\rangle^{\otimes m} \right\}
+  \;=\; \inf_{\phi \in \Phi_{k,\C}} \frac{\log_2 \phi(\psi)}{\log_2 \phi(\varphi)}.
+\end{equation}
+Here $\Phi_{k,\F}$ denotes the set of restriction-monotone semiring homomorphisms $\phi : \mathsf{Tens}_k(\F) \to \R_{\ge 0}$ normalized by $\phi(\GHZ_k(q)) = q$ for all $q\ge 1$. For over three decades, the only explicitly known families of universal spectral points in $\Phi_{k,\C}$ were bipartite flattening ranks (cuts), Christandl--Vrana--Zuiddam's singleton quantum functionals~\cite{CVZ23} (recently shown to coincide with Strassen's support functionals over $\C$ by Sakabe--Do\u{g}an--Walter~\cite{SDW26}), and the laminar quantum functional extensions of Botero--Christandl--Fraser--Leigh--Nieuwboer~\cite{BCFLN26}.
+
+The November 2026 breakthrough of OpenAI~\cite{OAI379} introduced a geometric framework for $\Phi_{k,\F}$ over every field $\F$: every spectral space embeds into a complete geodesic $\mathrm{CAT}(0)$ metric space with jointly convex logarithmic prices, every finite-dimensional Euclidean space admits a compatible spectral price system assigning normalized mean width $W(\conv\{x_i : i\in S\})$ to shared bits on $S\subseteq [k]$, and the matrix multiplication exponent is pinned down to $\omega_{\F} = 9/4$ over every field $\F$. Building on~\cite{OAI379}, Zhou~\cite{Zhou26} developed asymptotic spectral geometry over arbitrary fields, characterizing the exact third-order spectral edge-weight region $\mathcal{P}_{3,\F}$ as a compact spectrahedron and establishing shadow-graph comparisons for hypergraph tensor ranks.
+
+\subsection{The Blindness Phenomenon and Our Reduction Chain}
+
+A natural question at the intersection of quantum networking~\cite{VC17,BC24} and asymptotic spectral geometry is: \emph{when do non-Euclidean $\mathrm{CAT}(0)$ spectral points yield genuinely new asymptotic SLOCC obstructions for multipartite quantum networks that are invisible to every bipartite cut, every singleton or laminar quantum functional, and even every Euclidean mean-width placement?}
+
+We answer this question by studying the interconversion between a weighted $3$-uniform hypergraph $\GHZ$ network $\GHZ_H$ and its bipartite shadow $\EPR$ network $\Phi_{H^{\sh}}$. Our proof follows a transparent five-step reduction chain:
+\begin{enumerate}
+  \item \textbf{Original quantum problem:} Determine the asymptotic SLOCC interconversion rates $R_{\SLOCC}(\Phi_{H^{\sh}} \to \GHZ_H)$ and $R_{\SLOCC}(\GHZ_H \to \Phi_{H^{\sh}})$ (and more generally $R_{\SLOCC}(K_k^{(r)} \to K_k^{(s)})$) and decide whether asymptotic interconversion is reversible.
+  \item \textbf{Tensor objects:} Weighted $k$-order hypergraph tensors $\GHZ_H = \bigotimes_{e\in E} \GHZ_3(2^{\lfloor N W(e)\rfloor})_e$ and shadow graph tensors $\Phi_{H^{\sh}} = \bigotimes_{i<j} \EPR(2^{\lfloor N W^{\sh}_{ij}\rfloor})_{ij}$ over $\C$ (or arbitrary $\F$).
+  \item \textbf{Allowed transformations:} Asymptotic SLOCC (Strassen asymptotic restriction $\lesssim$ under local linear maps $\bigotimes_{i=1}^k A_i$ on tensor powers), characterized by~\eqref{eq:strassen-rate}.
+  \item \textbf{Concrete geometric inequalities:}
+  \begin{itemize}
+    \item \emph{Crofton / tree-cut integral identity:} For every cut, singleton/laminar quantum functional, and Euclidean placement $x_1,\dots,x_k\in\R^d$, the hyperedge price $h_\phi(S)$ is a nonnegative integral of bipartition cut indicators; for $3$-uniform $H$, $h_\phi(\{i,j,\ell\}) = \frac{1}{2}(d_{ij}+d_{j\ell}+d_{\ell i})$ forces $\log_2\phi(\GHZ_H) \equiv \log_2\phi(\Phi_{H^{\sh}})$.
+    \item \emph{Non-Euclidean $\mathrm{CAT}(0)$ $3$-block contraction:} Collapsing $[k] = V_1\sqcup V_2\sqcup V_3$ onto the $\omega_{\F}=9/4$ equilateral spectral triangle ($P_{12}=P_{23}=P_{31}=3/4$, $h(\{1,2,3\}) = 1 < 9/8$) strictly breaks the Euclidean perimeter identity on every rainbow hyperedge, yielding $\frac{\log_2\phi(\GHZ_H)}{\log_2\phi(\Phi_{H^{\sh}})} = 1 - \frac{W_3}{6W_2+9W_3}$. Averaging over uniform random $3$-colorings yields the universal ceiling $26/27$; optimizing over all $(p,P)\in\Delta_2\times\mathcal{P}_{3,\F}$ reduces via Cauchy--Schwarz to Gerretsen's, Schur's, and Euler's triangle inequalities.
+  \end{itemize}
+  \item \textbf{Original quantum conclusion:} Lossless forward conversion $R_{\SLOCC}(\Phi_{H^{\sh}}\to\GHZ_H)=1$, universal strict reverse irreversibility $8/9 \le R_{\SLOCC}(\GHZ_H \to \Phi_{H^{\sh}}) \le 26/27 < 1$ for every nonempty $H$, exact rate $8/9$ on all $3$-partite $3$-uniform hypergraphs, exact global optimality of $26/27$ over $\Delta_2\times\mathcal{P}_{3,\F}$, and strict separation from the cut/Euclidean/laminar ceiling for all $K_k^{(r)}\to K_k^{(2)}$ ($r\ge 3$).
+\end{enumerate}
+
+\section{Preliminaries: Hypergraph Networks and Asymptotic Spectral Geometry}
+
+\begin{definition}[Weighted Hypergraph $\GHZ$ and Shadow $\EPR$ Networks]
+Let $k\ge 3$ and let $H = ([k], E, W)$ be a nonempty weighted $r$-uniform hypergraph with $E \subseteq \binom{[k]}{r}$ and positive weights $W : E \to \R_{>0}$ of total weight $W(H) = \sum_{e\in E} W(e)$. For rational weights (and by continuity for real weights via asymptotic scaling~\cite[Lemma~2.31]{Zhou26}), the associated $k$-party \emph{hypergraph $\GHZ$ network} is the family of pure states $\GHZ_H^{(N)} = \bigotimes_{e\in E} |\GHZ_r\rangle_e^{\otimes \lfloor N W(e)\rfloor}$, where $|\GHZ_r\rangle_e = \frac{1}{\sqrt{2}}(|0\rangle^{\otimes r} + |1\rangle^{\otimes r})$ acts on the parties in $e$.
+
+When $r=3$, the \emph{shadow graph} $H^{\sh}$ on $[k]$ is the weighted graph with edge weights
+\[
+  W^{\sh}_{ij} \;=\; \frac{1}{2} \sum_{\ell \in [k]\setminus\{i,j\},\; \{i,j,\ell\}\in E} W(\{i,j,\ell\})
+  \qquad (1\le i < j \le k),
+\]
+and $\Phi_{H^{\sh}}^{(N)} = \bigotimes_{1\le i<j\le k} |\Phi^+\rangle_{ij}^{\otimes \lfloor N W^{\sh}_{ij}\rfloor}$ is its bipartite shadow $\EPR$ network. For a spectral point $\phi \in \Phi_{k,\F}$ and a nonempty subset $S\subseteq [k]$, write $h_\phi(S) := \log_2 \phi(\GHZ_S(2))$ for the logarithmic shared-bit price on $S$, and $P_{ij}^{(\phi)} := h_\phi(\{i,j\})$ for the pairwise edge weight. Then
+\[
+  \log_2 \phi(\GHZ_H) = \sum_{e\in E} W(e)\, h_\phi(e),
+  \qquad
+  \log_2 \phi(\Phi_{H^{\sh}}) = \sum_{1\le i<j\le k} W^{\sh}_{ij}\, P_{ij}^{(\phi)}.
+\]
+\end{definition}
+
+We rely on two established theorems of asymptotic spectral geometry:
+\begin{proposition}[Euclidean Realizations~\cite{OAI379} and Exact Third-Order Spectrahedron~\cite{Zhou26}]\label{prop:oai-zhou}
+Over every field $\F$:
+\begin{enumerate}
+  \item \emph{(OpenAI~\cite[Theorem~1.1]{OAI379})} Every finite placement $x_1,\dots,x_k \in \R^d$ with positive diameter determines a spectral point $\phi_x \in \Phi_{k,\F}$ whose shared-bit prices are normalized mean widths:
+  \[
+    h_{\phi_x}(S) \;=\; \frac{W(\conv\{x_i : i\in S\})}{W(\conv\{x_1,\dots,x_k\})},
+  \]
+  normalized so that a unit segment has $W=1$ and a triangle has $W(\conv\{x_i,x_j,x_\ell\}) = \frac{1}{2}(\|x_i-x_j\|_2 + \|x_j-x_\ell\|_2 + \|x_\ell-x_i\|_2)$.
+  \item \emph{(Zhou~\cite[Theorem~4.19]{Zhou26})} The third-order spectral edge-weight region $\mathcal{P}_{3,\F} = \{ P^{(\phi)} : \phi\in\Phi_{3,\F}\}$ is the compact spectrahedron
+  \[
+    \mathcal{P}_{3,\F} \;=\; \left\{ P\in\mathbb{S}^3 \;\middle|\; P_{ii}=0,\;\; J_3 - 2P \succeq 0,\;\; P_{12}+P_{23}+P_{13} \ge 2 \right\}.
+  \]
+  In particular, the equilateral configuration $P_{12}=P_{23}=P_{13}=3/4$ with $h(\{1,2,3\})=1$ is realized by an actual spectral point $\phi_\triangle \in \Phi_{3,\F}$ (witnessing $\omega_{\F} = 9/4$).
+  \item \emph{(Block Pullback)} Given any $3$-partition $[k] = V_1 \sqcup V_2 \sqcup V_3$ and any $\phi_0 \in \Phi_{3,\F}$ with edge matrix $P = (P_{ab})_{1\le a,b\le 3}$, placing all legs in $V_a$ at site $a$ defines a valid spectral point $\phi \in \Phi_{k,\F}$ such that for every nonempty $S\subseteq [k]$,
+  \[
+    h_\phi(S) \;=\; \begin{cases}
+      0 & \text{if } S \subseteq V_a \text{ for some } a,\\
+      P_{ab} & \text{if } S \text{ meets exactly two blocks } V_a,V_b,\\
+      1 & \text{if } S \text{ meets all three blocks } V_1,V_2,V_3.
+    \end{cases}
+  \]
+\end{enumerate}
+\end{proposition}
+
+\section{Universal Cut, Euclidean, and Laminar Blindness}
+
+For a bipartition $A \mid A^c$ ($\emptyset \subsetneq A \subsetneq [k]$) and a weighted hypergraph $H=([k],E,W)$, let $\Cut_H(A) := \sum_{e\in E : e\cap A\ne\emptyset,\; e\cap A^c\ne\emptyset} W(e)$. Denote by $\mathcal{C}_{\mathrm{cut}}$ the set of bipartite cut flattening ranks, $\mathcal{F}_{\mathrm{sing}}$ the singleton quantum functionals~\cite{CVZ23}, $\mathcal{F}_{\mathrm{lam}}$ the laminar quantum functional extensions~\cite{BCFLN26}, and $\Phi_{\mathrm{Eucl}}$ the Euclidean mean-width spectral points of Proposition~\ref{prop:oai-zhou}(1).
+
+\begin{theorem}[Universal Cut, Euclidean, and Laminar Blindness Barrier]\label{thm:blindness}
+Let $H_1,H_2$ be any two nonempty weighted hypergraphs on $[k]$ ($k\ge 3$).
+\begin{enumerate}
+  \item Every spectral point $\phi \in \mathcal{C}_{\mathrm{cut}} \cup \mathcal{F}_{\mathrm{sing}} \cup \mathcal{F}_{\mathrm{lam}} \cup \Phi_{\mathrm{Eucl}}$ satisfies
+  \begin{equation}\label{eq:cut-ceiling}
+    \frac{\log_2 \phi(\GHZ_{H_1})}{\log_2 \phi(\GHZ_{H_2})}
+    \;\ge\; \min_{\emptyset \subsetneq A \subsetneq [k]} \frac{\Cut_{H_1}(A)}{\Cut_{H_2}(A)}
+  \end{equation}
+  whenever the denominator is positive.
+  \item For every weighted $3$-uniform hypergraph $H$ and its shadow graph $H^{\sh}$, every bipartition $A\mid A^c$ satisfies $\Cut_H(A) = \Cut_{H^{\sh}}(A)$ identically. Consequently, every $\phi \in \mathcal{C}_{\mathrm{cut}} \cup \mathcal{F}_{\mathrm{sing}} \cup \mathcal{F}_{\mathrm{lam}} \cup \Phi_{\mathrm{Eucl}}$ gives
+  \[
+    \log_2 \phi(\GHZ_H) \;=\; \log_2 \phi(\Phi_{H^{\sh}}),
+  \]
+  and is completely blind to any asymptotic SLOCC irreversibility between $\GHZ_H$ and $\Phi_{H^{\sh}}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For part (1), we show that for every $\phi$ in the four families, there exists a finite nonnegative measure $\mu_\phi$ on the set $\mathcal{B}_k$ of nontrivial bipartitions $\{A,A^c\}$ of $[k]$ such that
+\begin{equation}\label{eq:cut-integral}
+  h_\phi(S) \;=\; \int_{\mathcal{B}_k} \mathbf{1}[S\text{ crosses } A\mid A^c]\, d\mu_\phi(A)
+  \qquad \text{for every nonempty } S\subseteq [k].
+\end{equation}
+For $\phi \in \mathcal{C}_{\mathrm{cut}}$, $\mu_\phi$ is a Dirac mass at a single bipartition. For $\phi = F_\theta \in \mathcal{F}_{\mathrm{sing}}$ with weights $\theta_1,\dots,\theta_k\ge 0$, $\log_2 F_\theta(\GHZ_S) = \sum_{i\in S} \theta_i$ for $|S|\ge 2$: for a single $\GHZ_S$, each party $i\in S$ has marginal entropy $1$ bit and parties outside $S$ have marginal entropy $0$, except when $|S|=1$ (where $h_\phi(\{i\})=0$); on all hyperedges with $|S|\ge 2$, $\mathbf{1}[i\in S] = \mathbf{1}[S\text{ crosses } \{i\}\mid [k]\setminus\{i\}]$, so $\mu_\phi = \sum_{i=1}^k \theta_i \delta_{\{i\}}$ satisfies~\eqref{eq:cut-integral} for all $|S|\ge 2$. For $\phi \in \mathcal{F}_{\mathrm{lam}}$ anchored by a laminar probability distribution $\theta$ on $\mathcal{B}_k$, every hypergraph tensor $\GHZ_H$ lies in the laminar-quantum-robust sub-semiring $\mathcal{T}^k_{\mathrm{lq}}$ of~\cite[Proposition~4.12]{BCFLN26} (since each $\GHZ_S$ is a product of unit tensors on $S$, on which upper and lower laminar quantum functionals coincide with $\sum_{\{A,A^c\}} \theta(A)\, \mathbf{1}[S\text{ crosses } A\mid A^c]$), giving~\eqref{eq:cut-integral} with $\mu_\phi = \theta$. Finally, for $\phi = \phi_x \in \Phi_{\mathrm{Eucl}}$ ($x_1,\dots,x_k\in\R^d$), Crofton's formula for the normalized mean width gives
+\[
+  W(\conv\{x_i : i\in S\})
+  \;=\; c_d \int_{S^{d-1}} \left(\max_{i\in S} \langle u,x_i\rangle - \min_{i\in S} \langle u,x_i\rangle\right) d\sigma(u)
+  \;=\; c_d \int_{S^{d-1}}\!\! \int_{-\infty}^{\infty} \mathbf{1}\bigl[S\text{ crosses } \{i : \langle u,x_i\rangle \le t\}\bigr]\, dt\, d\sigma(u),
+\]
+which is again of the form~\eqref{eq:cut-integral}. By linearity of integration, $\log_2\phi(\GHZ_{H_j}) = \int_{\mathcal{B}_k} \Cut_{H_j}(A)\, d\mu_\phi(A)$ for $j=1,2$. Since $\Cut_{H_1}(A) \ge c\, \Cut_{H_2}(A)$ for $c = \min_B \Cut_{H_1}(B)/\Cut_{H_2}(B)$, integrating against $\mu_\phi \ge 0$ yields~\eqref{eq:cut-ceiling}.
+
+For part (2), let $e = \{i,j,\ell\}$ be any $3$-element subset and $A\mid A^c$ any bipartition. If $e\subseteq A$ or $e\subseteq A^c$, then $0$ pairs of $e$ cross $A\mid A^c$, matching $\mathbf{1}[e\text{ crosses } A\mid A^c] = 0$. Otherwise, $A$ separates one vertex of $e$ from the other two, so exactly $2$ of the $3$ pairs in $e$ cross $A\mid A^c$, contributing $2\cdot \frac{1}{2} = 1 = \mathbf{1}[e\text{ crosses } A\mid A^c]$. Summing over $e\in E$ weighted by $W(e)$ yields $\Cut_H(A) = \Cut_{H^{\sh}}(A)$ for every $A$, and integrating against~\eqref{eq:cut-integral} gives $\log_2\phi(\GHZ_H) = \log_2\phi(\Phi_{H^{\sh}})$.
+\end{proof}
+
+\section{Universal Asymptotic SLOCC Irreversibility of $3$-Uniform Hypergraph Networks}
+
+We now show that non-Euclidean $\mathrm{CAT}(0)$ spectral geometry breaks Theorem~\ref{thm:blindness} for \emph{every} nonempty weighted $3$-uniform hypergraph $H$.
+
+\begin{theorem}[Universal Asymptotic SLOCC Irreversibility]\label{thm:universal-irrev}
+Let $H = ([k],E,W)$ be any nonempty weighted $3$-uniform hypergraph on $k\ge 3$ parties. Over $\C$ (and for asymptotic tensor restriction over every field $\F$):
+\begin{enumerate}
+  \item \emph{(Lossless forward conversion)} The asymptotic SLOCC conversion rate from the shadow $\EPR$ network to the $\GHZ$ hypergraph network is exactly
+  \begin{equation}\label{eq:forward-exact}
+    R_{\SLOCC}(\Phi_{H^{\sh}} \to \GHZ_H) \;=\; 1.
+  \end{equation}
+  \item \emph{(Universal strict reverse irreversibility)} For every $3$-partition $[k] = V_1\sqcup V_2\sqcup V_3$, let $W_0,W_2,W_3$ be the total weights of hyperedges meeting $1,2,3$ blocks respectively. Then
+  \begin{equation}\label{eq:reverse-universal}
+    \frac{8}{9} \;\le\; R_{\SLOCC}(\GHZ_H \to \Phi_{H^{\sh}})
+    \;\le\; \min_{\substack{V_1\sqcup V_2\sqcup V_3=[k] \\ W_2+W_3 > 0}} \left( 1 - \frac{W_3}{6W_2 + 9W_3} \right)
+    \;\le\; \frac{26}{27} \;<\; 1.
+  \end{equation}
+  In particular, the asymptotic round-trip efficiency $\eta_{\SLOCC}(H,H^{\sh}) := R_{\SLOCC}(\Phi_{H^{\sh}}\to\GHZ_H)\cdot R_{\SLOCC}(\GHZ_H\to\Phi_{H^{\sh}})$ satisfies $\frac{8}{9} \le \eta_{\SLOCC}(H,H^{\sh}) \le \frac{26}{27} < 1$ for every nonempty $H$.
+  \item \emph{(Exact sharpness on $3$-partite networks)} Whenever $H$ is $3$-partite (i.e., admits a $3$-coloring in which every hyperedge in $E$ is rainbow, so $W_0=W_2=0$, $W_3=W(H)$),
+  \begin{equation}\label{eq:tripartite-exact}
+    R_{\SLOCC}(\GHZ_H \to \Phi_{H^{\sh}}) \;=\; \frac{8}{9}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Part (1).} By Theorem~\ref{thm:blindness}(2), any bipartite cut $A\mid A^c$ with $\Cut_H(A)>0$ gives $R_{\SLOCC}(\Phi_{H^{\sh}}\to\GHZ_H) \le \Cut_{H^{\sh}}(A)/\Cut_H(A) = 1$. For the matching lower bound, recall Strassen's theorem~\cite[Theorem~6.6]{Str87} that the $2\times 2$ matrix multiplication tensor $\langle 2,2,2\rangle = \EPR_{K_3}$ has asymptotic subrank $\asub_{\F}(\EPR_{K_3}) = 4 = 2^2$ over every field $\F$, i.e., $R_{\SLOCC}(\EPR_{K_3} \to \GHZ_3) = 2$. Equivalently, half a copy of $\EPR_{K_3}$ asymptotically converts to one copy of $\GHZ_3$ on each triple $e\in E$. Since $\Phi_{H^{\sh}} = \bigotimes_{e\in E} (\EPR_{K_3,e})^{\otimes W(e)/2}$, applying this protocol independently to each hyperedge $e\in E$ achieves $R_{\SLOCC}(\Phi_{H^{\sh}}\to\GHZ_H) \ge 1$.
+
+\textbf{Part (2), lower bound.} By OpenAI~\cite{OAI379}, $\omega_{\F} = 9/4$ over every field $\F$, so $R_{\SLOCC}(\GHZ_3 \to \EPR_{K_3}) = 1/\omega_{\F} = 4/9$. Hence one copy of $|\GHZ_3\rangle_e$ asymptotically converts to $\frac{4}{9}$ copies of $\EPR_{K_3,e}$, which equals $\frac{8}{9}$ copies of the shadow $(\EPR_{K_3,e})^{\otimes 1/2}$. Applying this hyperedge-by-hyperedge across all $e\in E$ gives $R_{\SLOCC}(\GHZ_H \to \Phi_{H^{\sh}}) \ge 8/9$.
+
+\textbf{Part (2), upper bound.} Fix any $3$-partition $[k]=V_1\sqcup V_2\sqcup V_3$ with $W_2+W_3 > 0$, and let $\phi \in \Phi_{k,\F}$ be the block pullback of the equilateral spectral point $\phi_\triangle \in \Phi_{3,\F}$ ($P_{12}=P_{23}=P_{13}=3/4$, $h(\{1,2,3\})=1$) from Proposition~\ref{prop:oai-zhou}(2)--(3). For each hyperedge $e=\{i,j,\ell\}\in E$:
+\begin{itemize}
+  \item If $e$ is monochromatic ($e\subseteq V_a$), then $h_\phi(e) = 0$ and $\frac{1}{2}(P_{ij}+P_{j\ell}+P_{\ell i}) = 0$.
+  \item If $e$ is bichromatic (two vertices in $V_a$, one in $V_b$), then $h_\phi(e) = 3/4$ and $\frac{1}{2}(0 + 3/4 + 3/4) = 3/4$.
+  \item If $e$ is rainbow (one vertex in each of $V_1,V_2,V_3$), then $h_\phi(e) = 1$, while $\frac{1}{2}(3/4 + 3/4 + 3/4) = 9/8$.
+\end{itemize}
+Summing over $e\in E$ gives
+\[
+  \log_2 \phi(\GHZ_H) = \frac{3}{4} W_2 + W_3,
+  \qquad
+  \log_2 \phi(\Phi_{H^{\sh}}) = \frac{3}{4} W_2 + \frac{9}{8} W_3.
+\]
+By~\eqref{eq:strassen-rate},
+\[
+  R_{\SLOCC}(\GHZ_H \to \Phi_{H^{\sh}})
+  \;\le\; \frac{\frac{3}{4} W_2 + W_3}{\frac{3}{4} W_2 + \frac{9}{8} W_3}
+  \;=\; \frac{6W_2 + 8W_3}{6W_2 + 9W_3}
+  \;=\; 1 - \frac{W_3}{6W_2 + 9W_3}.
+\]
+To deduce the universal constant $26/27$, assign each vertex $v\in [k]$ independently and uniformly to $V_1,V_2,V_3$. For each $e\in E$, $\Pr[e\text{ monochromatic}] = 3/27 = 1/9$, $\Pr[e\text{ bichromatic}] = 18/27 = 2/3$, and $\Pr[e\text{ rainbow}] = 6/27 = 2/9$. By linearity of expectation,
+\[
+  \mathbb{E}[\log_2\phi(\GHZ_H)] = \left(\frac{3}{4}\cdot\frac{2}{3} + 1\cdot\frac{2}{9}\right) W(H) = \frac{13}{18} W(H),
+  \qquad
+  \mathbb{E}[\log_2\phi(\Phi_{H^{\sh}})] = \left(\frac{3}{4}\cdot\frac{2}{3} + \frac{9}{8}\cdot\frac{2}{9}\right) W(H) = \frac{3}{4} W(H).
+\]
+Consider the random variable $Z := \log_2\phi(\GHZ_H) - \frac{26}{27}\log_2\phi(\Phi_{H^{\sh}})$. Since $\frac{13/18}{3/4} = \frac{26}{27}$, we have $\mathbb{E}[Z] = 0$. Moreover, $Z = 0$ on the event $\{W_2+W_3=0\}$ (where both terms vanish), while $\Pr[W_2+W_3 > 0] \ge 8/9 > 0$ because $E\ne\emptyset$. If $Z > 0$ held on every outcome with $W_2+W_3>0$, we would have $\mathbb{E}[Z] > 0$, a contradiction. Hence there exists a $3$-partition with $W_2+W_3 > 0$ and $\log_2\phi(\GHZ_H) \le \frac{26}{27}\log_2\phi(\Phi_{H^{\sh}})$.
+
+\textbf{Part (3).} If $H$ is $3$-partite, choose a proper rainbow $3$-coloring ($W_2=0, W_3=W(H)>0$); then $1 - \frac{W_3}{6W_2+9W_3} = 1 - \frac{1}{9} = \frac{8}{9}$, matching the lower bound.
+\end{proof}
+
+\begin{remark}[Concrete Non-$3$-Partite Examples: Complete $K_k^{(3)}$ and the Fano Plane $F_7$]
+\begin{enumerate}
+  \item For the Fano plane $F_7$ ($7$ vertices, $7$ unit-weight triples, whose shadow is $F_7^{\sh} = \frac{1}{2} K_7$), coloring one Fano line by color $0$ and splitting the remaining $4$ vertices as two of color $1$ and two of color $2$ (e.g., $(0,0,1,0,1,2,2)$ on the cyclic lines $\{i,i+1,i+3\}\bmod 7$) yields $W_0=1$, $W_2=2$, and $W_3=4$, giving the sharp $3$-block bound
+  \[
+    \frac{8}{9} \;\le\; R_{\SLOCC}(\GHZ_{F_7} \to \Phi_{F_7^{\sh}}) \;\le\; 1 - \frac{4}{6\cdot 2 + 9\cdot 4} \;=\; \frac{11}{12} \;<\; \frac{26}{27}.
+  \]
+  \item For $K_k^{(3)}$ ($k\ge 3$), whose shadow is $\frac{k-2}{2} K_k^{(2)}$, the balanced $3$-partition $(n_1,n_2,n_3) = (\lfloor k/3\rfloor, \lfloor(k+1)/3\rfloor, \lfloor(k+2)/3\rfloor)$ gives
+  \[
+    \frac{4}{9}(k-2) \;\le\; R_{\SLOCC}(K_k^{(3)} \to K_k^{(2)}) \;\le\; \frac{k-2}{2} - \frac{n_1 n_2 n_3}{6(n_1 n_2 + n_2 n_3 + n_3 n_1)} \;<\; \frac{k-2}{2},
+  \]
+  which equals $\frac{4}{9}$ ($k=3$), $\frac{14}{15}$ ($k=4$), $\frac{17}{12}$ ($k=5$), $\frac{17}{9}$ ($k=6$), and $\frac{13}{27}k - 1 + O(k^{-1})$ as $k\to\infty$. Notice that $\lim_{k\to\infty} \frac{U_{\mathrm{CAT(0)}}(k,3)}{B_{\mathrm{cut}}(k,3)} = \frac{13/27}{1/2} = \frac{26}{27}$, showing that the universal constant $26/27$ in Theorem~\ref{thm:universal-irrev} is asymptotically tight for the $3$-block equilateral method.
+\end{enumerate}
+\end{remark}
+
+\section{Exact Global Optimality Over the Third-Order Spectrahedron $\mathcal{P}_{3,\F}$}
+
+Could an asymmetric $3$-block weighting $p=(p_1,p_2,p_3)\in\Delta_2$ paired with an asymmetric spectral point $P\in\mathcal{P}_{3,\F}$ improve upon the constant $26/27$ (normalized rate $13/9$) for $K_k^{(3)} \to K_k^{(2)}$? We prove that the answer is strictly no: the equilateral point is the unique global optimum over the entire product $\Delta_2 \times \mathcal{P}_{3,\F}$.
+
+\begin{theorem}[Global Optimality Over $\Delta_2 \times \mathcal{P}_{3,\F}$]\label{thm:spectrahedron-opt}
+For any $p=(p_1,p_2,p_3)\in\Delta_2$ with $p_1,p_2,p_3>0$ and any $P\in\mathcal{P}_{3,\F}$, define the continuous $3$-block ratio for $K_k^{(3)} \to K_k^{(2)}$ by
+\[
+  \mathcal{R}_3(p,P) \;:=\; \frac{3\sum_{a<b} p_a p_b (p_a+p_b) P_{ab} + 6p_1 p_2 p_3}{2\sum_{a<b} p_a p_b P_{ab}}.
+\]
+Then
+\begin{equation}\label{eq:global-opt}
+  \min_{p\in\Delta_2,\; P\in\mathcal{P}_{3,\F}} \mathcal{R}_3(p,P) \;=\; \frac{13}{9},
+\end{equation}
+attained uniquely at $p_1=p_2=p_3=1/3$ and $P_{12}=P_{23}=P_{13}=3/4$.
+\end{theorem}
+
+\begin{proof}
+Using $p_a + p_b = 1 - p_c$ for $\{a,b,c\}=\{1,2,3\}$, the numerator rewrites identically as
+\[
+  3\sum_{a<b} p_a p_b (1 - p_c) P_{ab} + 6 p_1 p_2 p_3
+  \;=\; 3\sum_{a<b} p_a p_b P_{ab} - 3 p_1 p_2 p_3 (P_{12} + P_{23} + P_{13} - 2).
+\]
+Dividing by $D(p,P) = 2\sum_{a<b} p_a p_b P_{ab}$ yields
+\begin{equation}\label{eq:R3-reduction}
+  \mathcal{R}_3(p,P) \;=\; \frac{3}{2} - \frac{3}{2}\,\Phi(p,P),
+  \qquad
+  \Phi(p,P) \;:=\; \frac{P_{12} + P_{23} + P_{13} - 2}{\frac{P_{12}}{p_3} + \frac{P_{23}}{p_1} + \frac{P_{13}}{p_2}}.
+\end{equation}
+Since $P_{12}+P_{23}+P_{13} \ge 2$ on $\mathcal{P}_{3,\F}$, minimizing $\mathcal{R}_3(p,P)$ is equivalent to maximizing $\Phi(p,P)$. For any fixed $P\in\mathcal{P}_{3,\F}$, the Cauchy--Schwarz inequality gives
+\[
+  \left(\frac{P_{12}}{p_3} + \frac{P_{23}}{p_1} + \frac{P_{13}}{p_2}\right)(p_3 + p_1 + p_2)
+  \;\ge\; \bigl(\sqrt{P_{12}} + \sqrt{P_{23}} + \sqrt{P_{13}}\bigr)^2,
+\]
+with equality if and only if $p_3 : p_1 : p_2 = \sqrt{P_{12}} : \sqrt{P_{23}} : \sqrt{P_{13}}$. Thus
+\[
+  \max_{p\in\Delta_2} \Phi(p,P) \;=\; \Psi(P) \;:=\; \frac{P_{12} + P_{23} + P_{13} - 2}{\bigl(\sqrt{P_{12}} + \sqrt{P_{23}} + \sqrt{P_{13}}\bigr)^2}.
+\]
+
+We next show that $\Psi(P)$ is strictly increasing in each entry $P_{ij}$ whenever $P_{12}+P_{23}+P_{13} > 2$. Write $t = \sqrt{P_{13}} \in (0,1]$, $d = \sqrt{P_{12}} + \sqrt{P_{23}} > 0$, and $c = P_{12} + P_{23} - 2$. Because $P_{12},P_{23} \le 1$, we have $c \le 0$. Differentiating $f(t) = (t^2 + c)/(t+d)^2$ yields
+\[
+  f'(t) \;=\; \frac{2(td - c)}{(t+d)^3} \;\ge\; \frac{2td}{(t+d)^3} \;>\; 0.
+\]
+Since $J_3 - 2P \succeq 0$ means $P_{ij} = \frac{1 - \langle u_i, u_j\rangle}{2} = \sin^2(\theta_{ij}/2)$ for unit vectors $u_1,u_2,u_3 \in S^2$ with geodesic angles $\theta_{ij}\in [0,\pi]$, if $u_1,u_2,u_3$ are not coplanar then $\theta_{12}+\theta_{23}+\theta_{13} < 2\pi$ and we can strictly increase $\theta_{13}$ (hence $P_{13}$) until $\theta_{12}+\theta_{23}+\theta_{13} = 2\pi$ while preserving $J_3 - 2P \succeq 0$. Consequently, the maximum of $\Psi(P)$ over $\mathcal{P}_{3,\F}$ is attained on the coplanar boundary $\alpha_1 + \alpha_2 + \alpha_3 = \pi$, where $\alpha_3 = \theta_{12}/2$, $\alpha_1 = \theta_{23}/2$, $\alpha_2 = \theta_{13}/2 \in (0,\pi/2)$ (an acute triangle, since $P_{12}+P_{23}+P_{13} > 2$).
+
+For any triangle with angles $\alpha_1,\alpha_2,\alpha_3$ ($\alpha_1+\alpha_2+\alpha_3=\pi$), semiperimeter $s$, inradius $r$, and circumradius $R$, we have the standard identities $\sin\alpha_1 + \sin\alpha_2 + \sin\alpha_3 = s/R$ and
+\[
+  \sin^2\alpha_1 + \sin^2\alpha_2 + \sin^2\alpha_3 - 2 \;=\; 2\cos\alpha_1\cos\alpha_2\cos\alpha_3 \;=\; \frac{s^2 - (2R+r)^2}{2R^2}.
+\]
+Therefore, on the coplanar boundary,
+\[
+  \Psi(P) \;=\; \frac{s^2 - (2R+r)^2}{2s^2} \;\le\; \frac{1}{27}
+  \quad\Longleftrightarrow\quad
+  25 s^2 \;\le\; 27(2R+r)^2.
+\]
+To prove $25 s^2 \le 27(2R+r)^2$ self-containedly, apply the Ravi substitution $a = v+w$, $b = w+u$, $c = u+v$ ($u,v,w>0$), so $s = u+v+w$, $r^2 = uvw/s$, $Rr = abc/(4s)$, and $R^2 = (abc)^2/(16 s u v w)$. Direct polynomial expansion yields the exact identity
+\[
+  4 s u v w\bigl(4R^2 + 4Rr + 3r^2 - s^2\bigr)
+  \;=\; (u-v)^2(v-w)^2(w-u)^2 + 4\bigl[x(x-y)(x-z) + y(y-z)(y-x) + z(z-x)(z-y)\bigr],
+\]
+where $(x,y,z) = (uv,vw,wu)$. The first term is a square and the second is nonnegative by Schur's inequality of degree $3$, proving Gerretsen's inequality $s^2 \le 4R^2 + 4Rr + 3r^2$. Combining this with Euler's inequality $R \ge 2r$ (since $abc - 8uvw = u(v-w)^2 + v(w-u)^2 + w(u-v)^2 \ge 0$), we obtain
+\[
+  27(2R+r)^2 - 25 s^2
+  \;\ge\; 27(4R^2 + 4Rr + r^2) - 25(4R^2 + 4Rr + 3r^2)
+  \;=\; 8(R - 2r)(R + 3r) \;\ge\; 0,
+\]
+with equality if and only if $R = 2r$, i.e., $u=v=w$, $\alpha_1=\alpha_2=\alpha_3=\pi/3$, $P_{12}=P_{23}=P_{13}=3/4$, and $p_1=p_2=p_3=1/3$. Substituting $\Psi(P)\le 1/27$ into~\eqref{eq:R3-reduction} gives $\mathcal{R}_3(p,P) \ge \frac{3}{2} - \frac{3}{54} = \frac{13}{9}$.
+\end{proof}
+
+\section{Higher-Uniformity Complete Networks $K_k^{(r)} \to K_k^{(s)}$ and Finite-Copy Distinction}
+
+We now extend the separation to arbitrary uniformity $r\ge 3$ for complete hypergraph $\GHZ$ networks $K_k^{(r)} \to K_k^{(2)}$ (and $K_k^{(r)} \to K_k^{(3)}$).
+
+\begin{theorem}[Complete $r$-Uniform $\GHZ$-to-$\EPR$ Interconversion]\label{thm:higher-r}
+Let $r\ge 3$ and $k\ge r$. Denote by $B_{\mathrm{cut}}(k,r) = \min_{1\le a \le \lfloor k/2\rfloor} \frac{\binom{k}{r} - \binom{a}{r} - \binom{k-a}{r}}{a(k-a)}$ the universal cut/Euclidean/laminar ceiling of Theorem~\ref{thm:blindness}, and let $U_{\mathrm{CAT(0)}}(k,r)$ be the balanced $3$-block equilateral spectral bound.
+\begin{enumerate}
+  \item \emph{(Two-sided bounds)} Over $\C$ (and for asymptotic restriction over every field $\F$),
+  \begin{equation}\label{eq:r-two-sided}
+    \frac{2(r-1)}{r}\cdot \frac{\binom{k}{r}}{\binom{k}{2}}
+    \;\le\; R_{\SLOCC}\bigl(K_k^{(r)} \to K_k^{(2)}\bigr)
+    \;\le\; U_{\mathrm{CAT(0)}}(k,r).
+  \end{equation}
+  \item \emph{(Asymptotic separation for every $r\ge 3$)} As $k\to\infty$, the normalized rates satisfy the strict hierarchy
+  \begin{equation}\label{eq:r-asymp}
+    \frac{2(r-1)}{r}
+    \;<\; \lim_{k\to\infty} \frac{U_{\mathrm{CAT(0)}}(k,r)}{\binom{k}{r}/\binom{k}{2}}
+    \;=\; 2\left(1 - \frac{2^r + 2}{4\cdot 3^{r-1}}\right)
+    \;<\; 2\left(1 - \frac{1}{2^{r-1}}\right)
+    \;=\; \lim_{k\to\infty} \frac{B_{\mathrm{cut}}(k,r)}{\binom{k}{r}/\binom{k}{2}}
+  \end{equation}
+  for \emph{every} integer $r\ge 3$. For finite $k$, strict separation $U_{\mathrm{CAT(0)}}(k,r) < B_{\mathrm{cut}}(k,r)$ holds for all $k\ge 3$ when $r=3$, all $k\ge 5$ when $r=4$, and all $k\ge 7$ when $r=5$.
+  \item \emph{(Higher-uniformity target $s=3$)} For $K_k^{(r)} \to K_k^{(3)}$, the balanced $3$-block equilateral bound strictly beats the cut/Euclidean/laminar ceiling $(1 - 2^{1-r})/(1 - 2^{-2})$ asymptotically for $r\in\{4,5,6\}$ (giving $15/13 < 7/6$, $145/117 < 5/4$, and $151/117 < 31/24$), while reversing at $r=7$ ($1393/1053 > 21/16$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For the lower bound in~\eqref{eq:r-two-sided}, recall that the asymptotic rank exponent of the complete graph tensor $K_r$ is $\Gamma_{\F}(K_r) = r^2/4$ for all $r\ge 3$ over every field $\F$~\cite[Corollary~5.19]{Zhou26} (and~\cite[Proposition~2]{Wang26}). Hence on every $r$-subset $S\in\binom{[k]}{r}$, $|\GHZ_r\rangle_S$ asymptotically converts via SLOCC into $4/r^2$ copies of $\EPR_{K_r}$ on $S$. Summing over all $\binom{k}{r}$ subsets $S$, each pair $\{i,j\}\in\binom{[k]}{2}$ receives $\frac{4}{r^2}\binom{k-2}{r-2} = \frac{2(r-1)}{r}\frac{\binom{k}{r}}{\binom{k}{2}}$ copies of $|\Phi^+\rangle_{ij}$.
+
+For~\eqref{eq:r-asymp}, under a uniform $3$-block partition $(1/3,1/3,1/3)$ at the equilateral point $P_{ab}=3/4$, $h(\{1,2,3\})=1$, a random $r$-subset is monochromatic with probability $3\cdot 3^{-r} = 3^{1-r}$, bichromatic with probability $3(2^r - 2)3^{-r}$, and rainbow with probability $1 - 3(2^r - 1)3^{-r}$. Hence
+\[
+  \mathbb{E}[h(S)] \;=\; 1 - 3^{1-r} - \frac{1}{4}\cdot 3^{1-r}(2^r - 2) \;=\; 1 - \frac{2^r + 2}{4\cdot 3^{r-1}},
+\]
+while $\mathbb{E}[P_e] = \frac{2}{3}\cdot\frac{3}{4} = \frac{1}{2}$, yielding the normalized ratio $2\bigl(1 - \frac{2^r+2}{4\cdot 3^{r-1}}\bigr)$. This is strictly smaller than the balanced cut ratio $2(1 - 2^{1-r})$ if and only if
+\[
+  \frac{2^r + 2}{4\cdot 3^{r-1}} > \frac{1}{2^{r-1}}
+  \quad\Longleftrightarrow\quad
+  4^r + 2^{r+1} > 8\cdot 3^{r-1}.
+\]
+At $r=3$, $4^3 + 2^4 = 80 > 72 = 8\cdot 3^2$; inductively, $4^{r+1} + 2^{r+2} = 4(4^r + 2^{r+1}) - 2^{r+2} > 32\cdot 3^{r-1} - 2^{r+2} > 24\cdot 3^{r-1} = 8\cdot 3^r$ since $8\cdot 3^{r-1} > 2^{r+2}$ for all $r\ge 2$. Similarly, $\frac{2^r+2}{4\cdot 3^{r-1}} < \frac{1}{r}$ for all $r\ge 3$ follows by induction (at $r=3$: $10/36 = 5/18 < 1/3$), giving the left strict inequality in~\eqref{eq:r-asymp}. The finite-$k$ thresholds for $r\in\{3,4,5\}$ and the $s=3$ values follow by direct exact rational evaluation (Table~\ref{tab:values}).
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Exact two-sided bounds for $R_{\SLOCC}(K_k^{(3)} \to K_k^{(2)})$ and shadow-normalized ratio $U_{\mathrm{CAT(0)}}/B_{\mathrm{cut}}$.}
+\label{tab:values}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$k$ & Lower bound $\frac{4}{9}(k-2)$ & $\mathrm{CAT}(0)$ upper $U_{\mathrm{CAT(0)}}(k,3)$ & Cut/Eucl.\ ceiling $\frac{k-2}{2}$ & $U_{\mathrm{CAT(0)}}/B_{\mathrm{cut}}$ & Decimal \\
+\midrule
+$3$ & $4/9$ & $4/9$ & $1/2$ & $8/9$ & $0.888889$ \\
+$4$ & $8/9$ & $14/15$ & $1$ & $14/15$ & $0.933333$ \\
+$5$ & $4/3$ & $17/12$ & $3/2$ & $17/18$ & $0.944444$ \\
+$6$ & $16/9$ & $17/9$ & $2$ & $17/18$ & $0.944444$ \\
+$7$ & $20/9$ & $19/8$ & $5/2$ & $19/20$ & $0.950000$ \\
+$8$ & $8/3$ & $20/7$ & $3$ & $20/21$ & $0.952381$ \\
+$9$ & $28/9$ & $10/3$ & $7/2$ & $20/21$ & $0.952381$ \\
+$\infty$ & $\frac{4}{9}k$ & $\frac{13}{27}k$ & $\frac{1}{2}k$ & $26/27$ & $0.962963$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Strict Separation Between Finite-Copy and Asymptotic SLOCC Claims]\label{rem:finite-vs-asymp}
+We emphasize that Theorem~\ref{thm:universal-irrev} and Theorem~\ref{thm:higher-r} govern \emph{asymptotic} SLOCC conversion rates $R_{\SLOCC}$ (as $n\to\infty$). Because every spectral point $\phi\in\Phi_{k,\C}$ is strictly multiplicative and restriction-monotone on finite copies, our upper bounds \emph{also} yield unconditional finite-copy no-go inequalities: for any integers $n,m\ge 1$, if $(\GHZ_H)^{\otimes n} \xrightarrow{\SLOCC} (\Phi_{H^{\sh}})^{\otimes m}$ holds in a single exact finite-copy SLOCC step, then necessarily $m/n \le 26/27$ for every nonempty $3$-uniform $H$ (and $m/n \le 8/9$ for every $3$-partite $H$). By contrast, our lower bounds ($R_{\SLOCC}(\Phi_{H^{\sh}}\to\GHZ_H) \ge 1$ and $R_{\SLOCC}(\GHZ_H\to\Phi_{H^{\sh}}) \ge 8/9$) are strictly \emph{asymptotic}: on a single copy of $K_3^{(3)}$, exact tensor rank satisfies $\rk(\EPR_{K_3}) = 7$ (Strassen's algorithm), so $1$ copy of $\GHZ_3(7)$ (not $\GHZ_3(2^{9/4})$) is needed to produce $\EPR_{K_3}$ in finite copies, and exact single-copy conversion from $\EPR_{K_3}$ to $\GHZ_3(4)$ is impossible (only $\GHZ_3(3)$ is achievable in one copy via border/subrank).
+\end{remark}
+
+\section{Independent Symbolic and High-Precision Verification}
+
+All algebraic identities, exact rational bounds, and inequalities in Theorems~\ref{thm:blindness}--\ref{thm:higher-r} have been independently verified by a standalone Python/SymPy/\texttt{mpmath} script (\texttt{verify\_slocc\_irreversibility.py}, $6/6$ suites passed):
+\begin{enumerate}
+  \item Exhaustive verification of $\Cut_H(A) = \Cut_{H^{\sh}}(A)$ over all triples and all cuts for $k\in\{3,\dots,7\}$, plus $150$ random Euclidean placements in $\R^2,\R^3,\R^5$ (max ratio error $0.00$).
+  \item Symbolic verification of $1 - W_3/(6W_2+9W_3)$, random $3$-coloring expectations $(13/18)/(3/4)=26/27$, and $200$ random weighted $3$-uniform hypergraphs attaining $\le 26/27$.
+  \item Exact symbolic verification in SymPy of~\eqref{eq:R3-reduction}, the trigonometric identity $\sum\sin^2\alpha_i - 2 = 2\prod\cos\alpha_i$, the Gerretsen--Schur--Euler polynomial identities, and a $50{,}000$-point random stress test over $\Delta_2\times\mathcal{P}_{3,\F}$ confirming $\min \mathcal{R}_3 \ge 13/9$.
+  \item Exact rational verification of $2(r-1)/r < 2(1-(2^r+2)/(4\cdot 3^{r-1})) < 2(1-2^{1-r})$ for $3\le r\le 100$ and finite-$k$ separation for $r\in\{3,4,5\}$ up to $k=59$.
+  \item Exhaustive $3$-coloring computation on the Fano plane $F_7$ (exact $3$-block optimum $11/12$) and exact rational values for $K_k^{(3)}$ ($3\le k\le 9$).
+  \item $60$-digit \texttt{mpmath} audit of all key constants ($8/9, 11/12, 26/27, 13/9$) with residuals $< 10^{-55}$.
+\end{enumerate}
+\noindent\textbf{Formalization status:} Unformalized (no Lean~4 formalization is included).
+
+\begin{thebibliography}{99}
+\bibitem{AVC03} A.~Ac\'in, G.~Vidal, and J.~I.~Cirac, \emph{On the structure of a reversible entanglement generating set for tripartite states}, Quantum Inf.\ Comput.\ \textbf{3} (2003), 55--63.
+\bibitem{BC24} T.~Bergamaschi, S.~X.~Cui, et~al., \emph{The resource theory of tensor networks}, Quantum \textbf{8} (2024), 1560.
+\bibitem{BCFLN26} A.~Botero, M.~Christandl, T.~C.~Fraser, I.~Leigh, and H.~Nieuwboer, \emph{On quantum functionals for higher-order tensors}, arXiv:2604.18283v2 (Sept.\ 2026).
+\bibitem{CVZ23} M.~Christandl, P.~Vrana, and J.~Zuiddam, \emph{Universal points in the asymptotic spectrum of tensors}, J.\ Amer.\ Math.\ Soc.\ \textbf{36} (2023), 31--79 (STOC 2018).
+\bibitem{LPSW99} N.~Linden, S.~Popescu, B.~Schumacher, and M.~Westmoreland, \emph{Reversibility of local transformations of multiparticle entanglement}, quant-ph/9912039 (1999).
+\bibitem{OAI379} OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors}, preprint, Nov.\ 24, 2026, \url{https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}.
+\bibitem{SDW26} K.~Sakabe, M.~L.~Do\u{g}an, and M.~Walter, \emph{Strassen's support functionals coincide with the quantum functionals}, arXiv:2601.21553v2 (FOCS 2026).
+\bibitem{Str87} V.~Strassen, \emph{Relative bilinear complexity and matrix multiplication}, J.\ Reine Angew.\ Math.\ \textbf{375/376} (1987), 406--443.
+\bibitem{Str88} V.~Strassen, \emph{The asymptotic spectrum of tensors}, J.\ Reine Angew.\ Math.\ \textbf{384} (1988), 102--152.
+\bibitem{VC15} P.~Vrana and M.~Christandl, \emph{Asymptotic entanglement transformation between W and GHZ states}, J.\ Math.\ Phys.\ \textbf{56} (2015), 022204, arXiv:1310.3244.
+\bibitem{VC17} P.~Vrana and M.~Christandl, \emph{Entanglement distillation from quantum state networks}, Comm.\ Math.\ Phys.\ \textbf{352} (2017), 621--627, arXiv:1505.01006.
+\bibitem{Wang26} Wang et~al., \emph{Three-block bounds for the asymptotic rank of weighted graph tensors}, arXiv:2611.37796v1 (Nov.\ 2026).
+\bibitem{Zhou26} H.~Zhou, \emph{Asymptotic spectral geometry and the complexity of tensors}, arXiv:2611.38525v3 (Dec.\ 8, 2026).
+\end{thebibliography}
+
+\end{document}

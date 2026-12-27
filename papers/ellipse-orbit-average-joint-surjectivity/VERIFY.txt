@@ -1,0 +1,41 @@
+sqrt3 lower PASS
+sqrt3 upper PASS
+sqrt6 lower PASS
+sqrt2 upper PASS
+q min PASS
+qmin^-5/2 PASS
+r bound PASS
+S remainder PASS
+c normalization PASS
+S sup PASS
+rho remainder PASS
+eta integration PASS
+eta sup PASS
+psi derivative PASS
+psi derivative error PASS
+u error PASS
+u derivative error PASS
+w derivative error PASS
+g error PASS
+g derivative error PASS
+root sign PASS
+root derivative PASS
+root shift PASS
+shifted derivative PASS
+Jordan PASS
+g sup PASS
+g derivative sup PASS
+H sup PASS
+Q remainder PASS
+Q squared remainder PASS
+C derivative min PASS
+W remainder PASS
+W contraction PASS
+T forward norm squared PASS
+T inverse norm squared PASS
+telescoping norm PASS
+joint norm PASS
+right inverse lower PASS
+three-rotation weight identity PASS
+38 exact rational inequalities + exact polynomial root-of-unity check PASS
+3280 exact substitution cross-checks PASS

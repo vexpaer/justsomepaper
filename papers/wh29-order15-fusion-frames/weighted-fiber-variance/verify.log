@@ -1,0 +1,11 @@
+census {'dominant_cofactor': 112, 'boundary': 19, 'genuinely_nondominant': 885}
+exact field evaluations 4344771
+exact ratio 5 10 2819 3319 9765625/9356261 bound PASS
+exact ratio 7 8 1427 3947 5764801/5632369 bound PASS
+exact ratio 11 6 1033 1693 1771561/1748869 bound PASS
+exact ratio 13 6 1559 3067 4826809/4781453 bound PASS
+exact ratio 17 5 1087 1291 1419857/1403317 bound PASS
+exact ratio 19 5 683 3571 2476099/2438993 bound PASS
+exact ratio 23 5 2207 2897 6436343/6393679 bound PASS
+exact ratio 41 3 163 409 68921/66667 bound PASS
+ALL PASS

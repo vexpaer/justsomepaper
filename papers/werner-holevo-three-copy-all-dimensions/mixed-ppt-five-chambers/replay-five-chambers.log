@@ -1,0 +1,15 @@
+Start chamber 1
+Exact sign audit: [9, 10, 11, 12, 13, 14, 15, 16, 17] 53 entries, two endpoints each
+Verified hinge formula for chamber 1
+Start chamber 2
+Exact sign audit: [10, 11, 12, 13, 14, 15, 16, 17] 51 entries, two endpoints each
+Verified hinge formula for chamber 2
+Start chamber 3
+Exact sign audit: [11, 12, 13, 14, 15, 16, 17] 49 entries, two endpoints each
+Verified hinge formula for chamber 3
+Start chamber 4
+Exact sign audit: [11, 13, 14, 15, 16, 17] 47 entries, two endpoints each
+Verified hinge formula for chamber 4
+Start chamber 5
+Exact sign audit: [13, 14, 15, 16, 17] 45 entries, two endpoints each
+Verified hinge formula for chamber 5

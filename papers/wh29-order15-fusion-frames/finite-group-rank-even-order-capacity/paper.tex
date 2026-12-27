@@ -1,0 +1,157 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Cl}{\mathrm{Cl}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\im}{\operatorname{im}}
+
+\title{\textbf{Universal Projection-Rank--Support Capacity Laws for Arbitrary Finite Clifford Stabilizer Groups of Weyl--Heisenberg SIC-POVMs: Non-Abelian Obstructions, Forced $Q=1$, and One-Line Unipotent Non-Existence}}
+
+\author{Ximing Wang\thanks{South China University of Technology. Status: \textbf{Unformalized} (no Lean~4 formalization is claimed; verified by a standalone pure-integer, AST-audited Python certificate). AI-assisted research and drafting disclosure: large language models assisted in symbolic exploration, finite-group verification synthesis, and manuscript preparation; all mathematical proofs and exact rational inequalities were independently checked.}}
+
+\date{December 26, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove a universal projection-rank--support capacity inequality for Weyl--Heisenberg (WH) covariant SIC-POVMs in odd dimension $d = AQ$ whose reduced fiducial state $\rho_A = \Tr_{\C^Q}(|\psi\rangle\langle\psi|)$ is supported on $\im(P) \subset \C^A$ for a projection $P$ of rank $D = \Tr(P) \in \{1,\dots,A-1\}$ and nonzero WH support size $S = |\{w \neq 0 : \Tr(P D_w^\dagger) \neq 0\}|$:
+\[
+  AQ + 1 \le \frac{S \cdot D}{A - D}, \qquad
+  \frac{A}{Q} > \frac{A}{Q + 1/A} \ge \frac{A^2(A - D)}{S \cdot D}.
+\]
+This two-line Parseval--Cauchy--Schwarz identity unifies and strictly generalizes prior cyclic odd-order bounds to \emph{arbitrary finite unitary Clifford stabilizer groups} $G \subset \Cl(AQ)$ (Abelian or non-Abelian, odd or even order) whose kernel reduction acts faithfully on $\C^A$ via $g \mapsto F_g \in \SL(2,\Z_A)$ and trivially on $\C^Q$. Using the exact metaplectic trace bound $|\Tr(U_g)| \le \sqrt{|\ker(I-F_g)|}$ and the kernel-trace budget $\Sigma(G,A) = \sum_{g\in G\setminus\{1\}}\sqrt{|\ker(I-F_g)|}$, the fixed-point projection $P = |G|^{-1}\sum_{g\in G}\overline{\chi(g)} U_g$ has integer rank $D \le \lfloor (A + \Sigma(G,A))/|G|\rfloor$. In particular: (1)~for every non-singular finite stabilizer group ($\det(I-F_g) \in \Z_A^\times$ for all $g \neq 1$, including locally full-order cyclic actions of order coprime to $A$, and suitable realizations of non-Abelian $\SL(2,3)$, $2D_{2k}$, $2O$, and $2I$), $A/Q > (|G|-1)A^2/((A+1)(A+|G|-1))$, beating the single-operator ceiling $\pi^2/4$ with \emph{zero cutoff and zero exceptions} for every $|G| \ge 5$ (including $(|G|,A)=(6,7)$ via $245/96 > \pi^2/4$); (2)~whenever $D = 1$ (in particular, for every non-singular group with $A \le |G|$, such as fixed-point-free realizations of $\SL(2,3)$ on the indicated coprime moduli), $Q = 1$ is \emph{forced unconditionally}; and (3)~for centered unipotent prime-order-$p$ stabilizers at $A = p$ ($S \le p-1$, $D \le 2$), the inequality reduces in one line to $Q \le 1/(p-2)$, proving universal non-existence for all primes $p \ge 5$ and all odd $Q \ge 1$ while remaining tight ($Q \le 1$) at the $d = 3$ Hesse SIC.
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+In odd dimension $d = AQ$ with $\gcd(A,Q)=1$, let $|\psi\rangle \in \C^d$ be a Weyl--Heisenberg (WH) covariant SIC-POVM fiducial stabilized by a finite unitary Clifford subgroup $G \subset \Cl(AQ)$ of order $|G| \ge 2$. Because $G$ fixes the pure state $|\psi\rangle\langle\psi|$, there is a one-dimensional character $\chi : G \to U(1)$ with $U_g |\psi\rangle = \chi(g)|\psi\rangle$ for all $g \in G$, so $g \mapsto \overline{\chi(g)} U_g$ is a linear representation of $G$ fixing $|\psi\rangle$. Under the kernel reduction in which $G$ acts faithfully on $\C^A$ (with symplectic projection $g \mapsto F_g \in \SL(2,\Z_A)$) and trivially on $\C^Q$, the reduced state $\rho_A = \Tr_{\C^Q}(|\psi\rangle\langle\psi|)$ is supported on the fixed-point subspace $\im(P)$ of the orthogonal projection
+\[
+  P := \frac{1}{|G|} \sum_{g \in G} \overline{\chi(g)} U_g
+\]
+while satisfying $|\Tr(\rho_A D_w)| = (AQ+1)^{-1/2}$ for every nonzero $w \in \Z_A^2$.
+
+Single-operator cosine projections yield asymptotic bounds $A/Q \gtrsim \pi^2/4$ (non-singular) and $p\pi^2/4$ ($p \mid A$; cf.\ external $p = 3$ formulations in OpenRSI PC-90950 issues~\#9161 (needs changes) and~\#9452 (AI-checked, December 27, not expert-verified)). In Round~302, we established closed-form finite-$A$ bounds for cyclic odd orders $n \ge 3$ using cyclotomic-unit second-moment rigidity. Here we show that the underlying obstruction is in fact a \emph{two-line Parseval--Cauchy--Schwarz identity} on the projection $P$ itself, requiring neither commutativity of $G$ nor oddness of $|G|$, and strictly improving every prior second-moment bound via the integer-floor rank $D = \Tr(P)$.
+
+\begin{theorem}[Universal Projection-Rank--Support Capacity Inequality]\label{thm:proj}
+Let $d = AQ$ be odd with $\gcd(A,Q)=1$ and let $|\psi\rangle \in \C^d$ be a WH SIC-POVM fiducial whose reduced state $\rho_A = \Tr_{\C^Q}(|\psi\rangle\langle\psi|)$ is supported on $\im(P) \subset \C^A$ for an orthogonal projection $P$ of rank $D = \Tr(P) \in \{1,\dots,A-1\}$ and nonzero WH support size $S := |\{w \in \Z_A^2 \setminus \{0\} : \Tr(P D_w^\dagger) \neq 0\}|$. Then
+\[
+  AQ + 1 \le \frac{S \cdot D}{A - D}, \qquad
+  \frac{A}{Q} > \frac{A}{Q + 1/A} \ge \frac{A^2(A - D)}{S \cdot D}.
+\]
+In particular:
+\begin{enumerate}
+\item If $D = 1$, then $AQ + 1 \le A + 1$, forcing $Q = 1$ unconditionally.
+\item If $P$ is supported on a subgroup $\mathcal{L} \subseteq \Z_A^2$ of index $I = A^2/|\mathcal{L}|$, then $S \le A^2/I - 1$, giving $\frac{A}{Q + 1/A} \ge \frac{I \cdot A^2 (A - D)}{(A^2 - I) D}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Universal Finite Clifford Stabilizer Group Capacity Law]\label{thm:group}
+Let $G \subset \Cl(AQ)$ be \emph{any} finite unitary Clifford stabilizer group of order $|G| \ge 2$ (Abelian or non-Abelian, odd or even order) whose kernel reduction acts faithfully on $\C^A$ via $g \mapsto F_g \in \SL(2,\Z_A)$ and trivially on $\C^Q$. Define the kernel-trace budget
+\[
+  \Sigma(G, A) := \sum_{g \in G \setminus \{1\}} \sqrt{|\ker(I - F_g)|},
+\]
+where $\ker(I - F_g) \subseteq \Z_A^2$. Then the fixed-point projection $P = |G|^{-1}\sum_{g\in G}\overline{\chi(g)} U_g$ has rank $D = \Tr(P) \le \lfloor (A + \Sigma(G,A))/|G| \rfloor$, and whenever $\Sigma(G,A) < (|G|-1)A$,
+\[
+  \frac{A}{Q} > \frac{A}{Q + 1/A} \ge \frac{A^2\bigl((|G|-1)A - \Sigma(G,A)\bigr)}{(A^2 - 1)\bigl(A + \Sigma(G,A)\bigr)}.
+\]
+In particular, if $G$ is \emph{non-singular} modulo $A$ (i.e., $\det(I - F_g) \in \Z_A^\times$ for all $g \in G \setminus \{1\}$):
+\begin{enumerate}
+\item $\Sigma(G,A) = |G| - 1$, $D \le \lfloor (A + |G| - 1)/|G| \rfloor$, and
+\[
+  \frac{A}{Q} > \frac{A}{Q + 1/A} \ge \frac{(|G| - 1)\,A^2}{(A + 1)(A + |G| - 1)}.
+\]
+\item For every non-singular group with $|G| \ge 5$ and every admissible odd $A > 1$ (zero cutoff and zero exceptions, including $(|G|,A) = (6,7)$), $A/Q > 245/96 \approx 2.552083 > \pi^2/4$.
+\item Whenever $A \le |G|$, we have $D = 1$, forcing $Q = 1$ unconditionally.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[One-Line Unipotent Non-Existence and Parseval Equivalence]\label{cor:unip}
+\leavevmode
+\begin{enumerate}
+\item \textbf{Unipotent prime-order-$p$ non-existence:} For any odd prime $p \ge 3$ and any centered unipotent order-$p$ stabilizer at $A = p$ ($F \in \SL(2,\Z_p)$ of order $p$, acting trivially on $\C^Q$), $P_s$ has WH support size $S \le p - 1$ and exact rank $D \le 2$. Theorem~\ref{thm:proj} immediately gives $pQ + 1 \le 2(p-1)/(p-2)$, hence $Q \le 1/(p-2)$: tight ($Q \le 1$) at the $d = 3$ Hesse SIC, and impossible ($Q \le 1/3 < 1$) for every odd prime $p \ge 5$ and every odd $Q \ge 1$.
+\item \textbf{Exact Parseval--second-moment equivalence:} For any cyclic order-$n$ non-singular stabilizer ($n \ge 2$, odd or even), the operator $H_s = \frac{n}{n-1} P_s - \frac{1}{n-1} I = A^{-1}\sum_w X(w) D_w$ satisfies $\mathbb{E}[|X|^2] = \frac{n(n-2)}{(n-1)^2}\frac{D}{A} + \frac{1}{(n-1)^2}$, which equals the Round~302 second-moment bound $\frac{A+n-2}{(n-1)A}$ \emph{identically} when $D = (A+n-1)/n$, while Theorem~\ref{thm:proj} with $D \le \lfloor (A+n-1)/n\rfloor$ is strictly sharper whenever $n \nmid (A-1)$.
+\end{enumerate}
+\end{corollary}
+
+\section{Proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:proj}]
+Write $P = A^{-1}\sum_{w \in \Z_A^2} c_w D_w$ in the WH basis ($\Tr(D_w^\dagger D_{w'}) = A\delta_{w,w'}$), so $c_w = \Tr(P D_w^\dagger)$ and $c_0 = D$. By Parseval's identity,
+\[
+  \sum_{w \in \Z_A^2} |c_w|^2 = A\Tr(P^2) = AD \implies \sum_{w \neq 0} |c_w|^2 = D(A - D).
+\]
+Since $\rho_A$ is supported on $\im(P)$, we have $1 = \Tr(\rho_A P) = D/A + A^{-1}\sum_{w\neq 0} c_w \Tr(\rho_A D_w)$. Applying $|\Tr(\rho_A D_w)| = (AQ+1)^{-1/2}$ ($w \neq 0$) and Cauchy--Schwarz over the $S$ nonzero coefficients $c_w$ ($w \neq 0$) gives
+\[
+  \left(1 - \frac{D}{A}\right)^2
+  \le \frac{1}{A^2(AQ+1)}\left(\sum_{w \neq 0} |c_w|\right)^2
+  \le \frac{S \cdot D(A - D)}{A^2(AQ+1)}.
+\]
+Since $D < A$, cancelling $(A-D)/A^2 > 0$ yields $AQ + 1 \le S \cdot D/(A-D)$, and dividing $A^2$ by $AQ + 1$ yields $\frac{A}{Q} > \frac{A}{Q+1/A} \ge \frac{A^2(A-D)}{S \cdot D}$. If $D = 1$, $S \le A^2 - 1$ gives $AQ + 1 \le (A^2-1)/(A-1) = A + 1$, so $Q \le 1$. If $P$ is supported on $\mathcal{L}$ of index $I$, then $S \le |\mathcal{L}| - 1 = A^2/I - 1$, giving (2).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:group}]
+For any $g \in G$, $U_g D_w U_g^\dagger = \phi_g(w) D_{F_g w}$ with $|\phi_g(w)| = 1$. Expanding the swap operator in the WH basis yields
+\[
+  |\Tr(U_g)|^2
+  = \frac{1}{A}\sum_{w \in \Z_A^2} \Tr(D_w^\dagger U_g D_w U_g^\dagger)
+  = \sum_{w \in \ker(I - F_g)} \phi_g(w)
+  \le |\ker(I - F_g)|,
+\]
+so $|\Tr(U_g)| \le \sqrt{|\ker(I - F_g)|}$. Since $P = |G|^{-1}\sum_{g\in G}\overline{\chi(g)} U_g$ is an orthogonal projection, its rank is an integer satisfying
+\[
+  D = \Tr(P) = \frac{A + \sum_{g \in G \setminus \{1\}} \overline{\chi(g)}\Tr(U_g)}{|G|} \le \left\lfloor \frac{A + \Sigma(G,A)}{|G|} \right\rfloor.
+\]
+Substituting $D \le (A + \Sigma(G,A))/|G|$ and $S \le A^2 - 1$ into Theorem~\ref{thm:proj} gives the general bound. When $G$ is non-singular modulo $A$, $\ker(I-F_g) = \{0\}$ for all $g \neq 1$, so $\Sigma(G,A) = |G| - 1$, $A - D \ge (|G|-1)(A-1)/|G|$, and cancelling $(A-1)$ against $A^2 - 1 = (A-1)(A+1)$ gives (1). The right-hand side of (1) is strictly increasing in both $|G| \ge 2$ and $A \ge 2$: for $|G| = 5$ ($G \cong C_5$, minimal admissible $A = 11$) it is at least $4\cdot 121/(12\cdot 15) = 121/45 \approx 2.688888 > \pi^2/4$; for every $|G| \ge 6$ and odd $A \ge 7$ it is at least $5\cdot 49/(8\cdot 12) = 245/96 \approx 2.552083 > \pi^2/4$ (for $A=3,5$ the rank-one case below yields $Q=1$, which gives $A/Q\ge3$). Finally, $A \le |G|$ gives $A + |G| - 1 < 2|G|$, hence $D \le 1$ (and $D \ge 1$ since $\rho_A$ is supported on $\im(P)$), forcing $Q = 1$ by Theorem~\ref{thm:proj}(1).
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:unip}]
+(1) Under the centered lift, up to symplectic conjugation and a nonzero coefficient in the quadratic phase, a centered unipotent order-$p$ element $F \in \SL(2,\Z_p)$ has $F = \bigl(\begin{smallmatrix}1 & 0 \\ 1 & 1\end{smallmatrix}\bigr)$, $U|j\rangle = \omega^{c j^2/2}|j\rangle,\quad c\in\mathbb F_p^\times$, and $P_s$ is supported on $\mathcal{L} = \{(0,b) : b \in \Z_p\}$ ($S \le p - 1$). Because $j^2 \equiv c \pmod{p}$ has at most $2$ solutions in $\Z_p$ for every residue $c$, every eigenspace $P_s$ has rank $D \le 2$ (WH conjugation $D_a U D_a^\dagger$ preserves both $\operatorname{rank}(P_s)$ and $|\Tr(P_s D_w^\dagger)|$). Theorem~\ref{thm:proj} gives $pQ + 1 \le 2(p-1)/(p-2) \iff Q \le 1/(p-2)$.
+(2) Since $P_s^2 = P_s$, $H_s^2 = \frac{n(n-2)}{(n-1)^2} P_s + \frac{1}{(n-1)^2} I$, so Parseval gives $\mathbb{E}[|X|^2] = A^{-1}\Tr(H_s^2) = \frac{n(n-2)}{(n-1)^2}\frac{D}{A} + \frac{1}{(n-1)^2}$. Substituting $D = (A+n-1)/n$ simplifies algebraically to $\frac{A+n-2}{(n-1)A}$.
+\end{proof}
+
+\section{Pure-Integer Verification and Concrete Group Bounds}
+
+The standalone pure-integer verifier \texttt{verify\_round303.py} (AST-audited with zero floating-point proof arithmetic or external numerical libraries, passing $3/3$ byte-identical runs; SHA-256 \texttt{\small e848\allowbreak d207\allowbreak e3c4\allowbreak 5ab3\allowbreak 15f5\allowbreak a84a\allowbreak b3c1\allowbreak ae56\allowbreak e4e5\allowbreak bdbd\allowbreak cf75\allowbreak fb30\allowbreak 6ddc\allowbreak 2b89\allowbreak a5ca\allowbreak d76a}) verifies: (i)~the Parseval--second-moment identity symbolically; (ii)~explicit non-Abelian $\SL(2,3)$ ($|G| = 24$) subgroups inside $\SL(2,\Z_A)$ for $A \in \{5,7,11,13,25,35,143\}$ (all $23$ non-identity elements verified non-singular modulo $A$) and cyclic odd/even groups $C_n$ ($n \in \{4,6,8,9,10,12,15\}$); (iii)~the zero-cutoff rational inequalities $121/45 > 247/100 > \pi^2/4$ and $245/96 > 247/100 > \pi^2/4$; and (iv)~exact quadratic-residue eigenspace ranks $D \le 2$ and $Q \le 1/(p-2)$ for $p \in \{3,5,7,11,13,17,19,23\}$. Table~\ref{tab:groups} summarizes concrete non-singular group obstructions.
+
+\begin{table}[ht]
+\centering
+\caption{Certified non-singular finite Clifford stabilizer group obstructions from Theorem~\ref{thm:group} (Abelian and non-Abelian, odd and even order; single-operator ceiling $\pi^2/4 \approx 2.467401$).}\label{tab:groups}
+\setlength{\tabcolsep}{4pt}\footnotesize\begin{tabular}{@{}lccccc@{}}
+\toprule
+Group $G$ & $|G|$ & Forced $Q = 1$ regime & Sample finite-$A$ bound & $A = 1024$ (formal) & Asymptotic \\
+\midrule
+$C_6$ & $6$ & odd $A \le 6$ & $A=7$: $>2.552083$ & $>4.970850$ & $\ge 5$ \\
+$C_{12},\, 2D_6$ & $12$ & odd $A \le 12$ & $A=13$: $>5.532738$ & $>10.872474$ & $\ge 11$ \\
+$\SL(2,3)$ (non-Abelian) & $24$ & $A \in \{5,7,11,13,17,19,23\}$ & $A=35$: $>16.513480$ & $>22.472800$ & $\ge 23$ \\
+$2O$ (binary octahedral) & $48$ & admissible odd $A \le 48$ & $A=49$: $>24.009803$ & $>44.893600$ & $\ge 47$ \\
+$2I$ (binary icosahedral) & $120$ & admissible odd $A \le 120$ & $A=121$: $>60.004132$ & $>106.506663$ & $\ge 119$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Scope clarification and priority}
+Here the local tensor decomposition and fixed-point-free condition are hypotheses, not consequences of global group order. Global coprime order alone need not give full order on each CRT component. The reduced state has flat WH magnitudes by the coprime tensor decomposition. A projective stabilizer is rephased by its fiducial eigenvalues before averaging; equivalently, the local representation used here is linear after the common scalar normalization. The trace identity is the standard character of conjugation on the matrix algebra, and Parseval and Cauchy--Schwarz are classical; no priority is asserted for them. The contribution is their specific combined rank/support restrictions under the stated local SIC hypotheses. For the unipotent statement, a general affine displacement along the moving coordinate is not covered by this centered proof. The prior unipotent endpoint is not claimed new. PC-90950 concerns odd-order cyclicity and is not solved here. For bibliographic background see Appleby, \emph{SIC-POVMs and the extended Clifford group} (2005), \url{https://arxiv.org/abs/quant-ph/0412001}, and the preceding centered prime-order manuscript in this repository.
+\end{document}

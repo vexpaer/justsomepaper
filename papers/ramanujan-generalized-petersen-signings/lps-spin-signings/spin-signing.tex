@@ -1,0 +1,251 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\PSL}{\mathrm{PSL}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title{Explicit two-sided Ramanujan signings of LPS graphs via\ a scalar-normalized double cover}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 25, 2026}
+\pdfinfo{/Author (Ximing Wang) /Title (Explicit two-sided Ramanujan signings of LPS graphs via a scalar-normalized double cover)}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the non-bipartite Lubotzky--Phillips--Sarnak graph at distinct odd primes
+$p\equiv1\pmod 4$, $(p/q)=1$, and $q>2\sqrt p$, we exhibit an explicit signing
+whose two-sided norm is at most $2\sqrt p$. The lift is a Cayley graph on
+$\SL_2(\F_q)$, obtained by choosing the quaternion generators with real part
+$1\pmod4$ before determinant normalization. A trace argument proves the sharp
+bound: the difference of the two scalar-residue quaternion counts is a
+weight-two cusp form because of a discriminant-form automorphism that
+interchanges the residue cosets. This gives a genuine two-fold lift of
+the original projective graph for every such pair of primes, rather than a
+higher-degree lift or a claim about arbitrary Ramanujan graphs.
+\end{abstract}
+
+\section{Construction and statement}
+Use Hamilton's integral quaternions, with norm $N(a,b,c,d)=a^2+b^2+c^2+d^2$.
+The set
+\[
+\mathcal S_p=\{(a,b,c,d)\in\Z^4:N=p,\quad a\equiv1\pmod4,\quad b,c,d\equiv0\pmod2\}
+\]
+has size $p+1$ by the classical four-square count and sign selection
+\cite[Lemma 3.1 and Corollary 3.2]{lps}. It is closed under conjugation.
+For $u,v\in\F_q$ with $u^2+v^2=-1$, the usual quaternion splitting is
+\[
+M(a,b,c,d)=\begin{pmatrix}
+a+bu+cv&d+bv-cu\\
+-d+bv-cu&a-bu-cv
+\end{pmatrix}.
+\]
+The two matrices of the quaternion units anticommute, square to $-I$,
+and their product is the matrix for the third unit.
+In particular the map is an algebra isomorphism and $\det M(\alpha)=N(\alpha)$.
+Such $u,v$ exist for odd $q$, since the two sets of squares and of
+$-1$ minus squares each have $(q+1)/2$ elements.
+Fix $r\in\F_q$ with $r^2=p$ and let
+$\widetilde S=\{r^{-1}M(\alpha):\alpha\in\mathcal S_p\}\subset\SL_2(\F_q)$.
+Conjugation yields matrix inversion. Projection to $\PSL_2(\F_q)$
+is injective on $\widetilde S$: if two projected matrices coincide,
+the determinant condition gives equality up to sign, and
+$q>2\sqrt p$ makes the coordinate reductions injective up to that sign.
+Only one representative of each sign pair has $a\equiv1\pmod4$.
+No projected generator is the identity, since norm $p$ is not a square
+and the imaginary coordinates are smaller than $q$ in absolute value.
+The resulting projective Cayley graph is the usual LPS graph $X^{p,q}$,
+independently of sign selection. The classical theorem states that it is
+connected and Ramanujan under these assumptions \cite[Theorem 4.2.2]{dsv}.
+
+Let $R$ be a section of $\SL_2(\F_q)\to\PSL_2(\F_q)$.
+For vertices $x,y$ represented by $\hat x,\hat y\in R$, set
+$A_\sigma(x,y)=\epsilon$ if $\hat x s=\epsilon\hat y$ for
+$s\in\widetilde S$, and $0$ for nonadjacent vertices.
+There is at most one such $s$, and the signing is symmetric.
+
+\begin{theorem}
+For all primes as above, the signed matrix satisfies
+\[
+\|A_\sigma\|\le 2\sqrt p.
+\]
+Thus the Cayley graph on $\SL_2(\F_q)$ with generators $\widetilde S$
+is a connected non-bipartite Ramanujan two-fold cover of $X^{p,q}$,
+with $q(q^2-1)$ vertices. Changing the section switches signs at
+vertices; changing the square root $r$ negates $A_\sigma$.
+For fixed $p$, the subclass $q>p^2$, $(p/q)=1$, is an infinite
+family whose base graphs are not nontrivial Cartesian products.
+\end{theorem}
+
+\section{Theta cancellation at every cusp}
+We first prove the precise modular-form input. Let $c\in(\Z/q\Z)^\times$.
+Define
+\[
+C_{\pm,c}=\{(a,b_1,b_2,b_3)\in\Z^4:
+a\equiv1\pmod4,\ a\equiv\pm c\pmod q,
+\ b_j\equiv0\pmod{2q}\},
+\]
+and write $D_c(n)$ for the difference between the norm-$n$ counts of
+$C_{+,c}$ and $C_{-,c}$.
+
+\begin{lemma}
+For each $c$, the series $F_c(z)=\sum_{n\geq0}D_c(n)e^{2\pi inz}$
+is a holomorphic cusp form of weight two and level $\Gamma_1(64q^2)$.
+In particular, for a fixed prime $p\ne 2,q$,
+\[
+|D_c(p^k)|\le C_{p,q}(k+1)p^{k/2}\quad (k\ge0)
+\]
+with the constant uniform over the finite set of $c$.
+\end{lemma}
+\begin{proof}
+Put $M=4q$ and $L=M\Z^4$ with bilinear form twice the standard
+dot product; its quadratic form is $N$. Its discriminant module is
+$D=L^\vee/L$ with $L^\vee=\frac1{2M}\Z^4$ and level $4M^2=64q^2$.
+Both sets $C_{\pm,c}$ are finite unions of cosets $e+L$, where
+$e\in\Z^4/L\subset D$. The full vector of theta series
+$\Theta=(\theta_e)_{e\in D}$ is modular of weight two under the
+Weil representation (or its dual, according to convention), whose
+kernel contains the principal congruence group of this level
+\cite{scheithauer,stromberg}.
+The two sums in $F_c$ thus are holomorphic weight-two forms on
+$\Gamma(64q^2)$. Since their exponents are integers they are also
+invariant under translation by one. This generates $\Gamma_1(64q^2)$
+together with $\Gamma(64q^2)$.
+
+Choose an integer $t$ with $t\equiv1\pmod{64}$ and
+$t\equiv-1\pmod{q^2}$. Multiplication by $t$ on the first
+coordinate alone is an automorphism $J$ of $D$ preserving its quadratic
+form, because $t^2\equiv1\pmod{4M^2}$. It fixes the zero class and
+interchanges the classes indexing $C_{+,c}$ and $C_{-,c}$.
+A discriminant-form automorphism commutes with the Weil representation:
+for the translation generator this follows from preservation of the
+quadratic form, and for inversion from preservation of the associated
+bilinear form in the finite Fourier transform.
+The constant vector of $\Theta$ at infinity is the coordinate vector
+of the zero class, since the norm is positive definite. At any cusp,
+after slashing by a matrix in $\SL_2(\Z)$ sending infinity to that cusp,
+the constant vector is a Weil transform of this same vector, hence
+$J$-invariant. The linear functional subtracting the $C_{-,c}$ sum
+from the $C_{+,c}$ sum is anti-invariant under $J$, so it kills the
+constant vector at every cusp. This proves cuspidality.
+
+The coefficient bound follows from the classical newform decomposition
+of weight-two cusp forms on $\Gamma_1(64q^2)$ and the Ramanujan--Petersson
+theorem \cite{deligne}. At the prime $p$ not dividing the level, a
+normalized eigenform's $p^k$ coefficient is a sum of $k+1$ products
+of two Satake roots of absolute value $\sqrt p$. Oldforms dilated by
+integers greater than one dividing the level contribute zero to
+coefficients at $p^k$. Taking a fixed finite linear combination
+proves the assertion.
+\end{proof}
+
+\section{Nonbacktracking trace identity and sharp spectrum}
+Let $B_0(x)=1$, $B_1(x)=x$, $B_2(x)=x^2-(p+1)$ and
+$B_k(x)=xB_{k-1}(x)-pB_{k-2}(x)$ for $k\ge3$.
+On a signed $(p+1)$-regular graph the entries of $B_k(A_\sigma)$
+sum signed nonbacktracking walks of length $k$: the subtraction
+removes the immediate inverses, whose signs multiply to one.
+In the Cayley graph a walk from a vertex is equivalently a generator word.
+
+A reduced word of length $k$ in $\mathcal S_p$ gives a primitive
+quaternion of norm $p^k$, where primitive means not divisible by $p$;
+all primitive quaternions of norm $p^k$ with $a\equiv1\pmod4$
+and even imaginary parts arise uniquely in this way.
+Indeed the classical reduced-word factorization gives a primitive
+quaternion modulo its unit; parity fixes the unit to $\pm1$ and
+our sign choice fixes which one. Multiplication preserves this choice,
+since products of two even imaginary coordinates are $0\pmod4$.
+
+The lift of such a word is $r^{-k}M(\alpha)$ for the product quaternion
+$\alpha$. The projection is a closed walk precisely when this is $\pm I$.
+The sign of the closed walk is then $\pm1$, independent of its starting
+vertex. Equivalently $\alpha\equiv\pm r^k\pmod q$.
+If $p$ divides all four coordinates, dividing by $p$ changes the norm
+from $p^k$ to $p^{k-2}$ and the scalar residue from $r^k$ to $r^{k-2}$;
+it preserves the $1\pmod4$ condition and evenness.
+Thus with $n=|X^{p,q}|$ and $m\ge1$ the exact trace is
+\[
+\frac1n\Tr B_{2m}(A_\sigma)=
+ D_{p^m}(p^{2m})-D_{p^{m-1}}(p^{2m-2}).
+\]
+The lemma implies $|\Tr B_{2m}(A_\sigma)|=O_{p,q}((m+1)p^m)$.
+
+For the Chebyshev polynomials of the second kind $U_k$,
+\[
+ B_k(x)=p^{k/2}\left[U_k\left(\frac{x}{2\sqrt p}\right)
+       -p^{-1}U_{k-2}\left(\frac{x}{2\sqrt p}\right)\right]\quad(k\ge2).
+\]
+For real $|x|\le2\sqrt p$ its absolute value is at most
+$p^{k/2}(k+1+p^{-1}(k-1))$. For $|x|>2\sqrt p$, put
+$|x|/(2\sqrt p)=\cosh\eta$ with $\eta>0$.
+When $k$ is even the expression in square brackets equals
+$[\sinh((k+1)\eta)-p^{-1}\sinh((k-1)\eta)]/\sinh\eta$,
+which is positive and grows exponentially in $k$.
+Hence one outlying eigenvalue forces $\Tr B_{2m}(A_\sigma)/p^m$
+to grow exponentially: every other outlier contributes positively,
+and all remaining eigenvalues contribute only $O(m+1)$.
+That contradicts the trace estimate and proves the norm bound.
+
+\section{Cover and scope}
+The even and odd subspaces for the central involution $g\mapsto -g$
+of the lift correspond respectively to the base adjacency and
+$A_\sigma$; use section restriction scaled by $\sqrt2$ for the unitary
+identification. Hence its full spectrum is their disjoint multiset
+union \cite{bilu}. The base's only eigenvalue of absolute value
+$p+1$ is its simple top eigenvalue. The odd subspace has no such
+eigenvalue by the theorem. The lift is therefore connected,
+non-bipartite and Ramanujan.
+
+For $q>p^2$ no nontrivial reduced projectively closed word of length
+at most four is possible: its imaginary coordinates are divisible
+by $q$ and of absolute value at most $p^2<q$, hence all zero.
+The resulting scalar quaternion of even length is divisible by $p$,
+contradicting primitivity, and odd length cannot yield a scalar.
+A connected nontrivial Cartesian product has a four-cycle.
+Dirichlet's theorem gives infinitely many eligible $q$ (e.g.
+$q\equiv1\pmod{4p}$) for every fixed eligible $p$.
+
+This is an explicit signing result for the classical non-bipartite
+LPS family only. The original LPS method uses quaternion counts and
+theta forms for a projective quotient. The central sign-sensitive
+difference above is the additional ingredient. The independent
+integer verifier checks the signed trace counts by two routes and
+the finite cusp exponent histograms; it is not a verification of
+Deligne's theorem. This proof replaces an unsupported assertion
+about the congruence level of the signed quotient in an earlier draft.
+We make no claim that a simple group alone prevents a Cartesian
+product, and do not assert that all other lift choices fail.
+The two-sided signing problem restricted to Ramanujan base graphs remains open (see Song, Problem 4 \cite{song}); general unrestricted statements are not claimed.
+Recent strongly explicit arithmetic two-lift towers
+\cite{kpv} use a different Hilbert modular construction.
+
+\paragraph{AI disclosure.} The construction was proposed by Google
+Gemini (serving model label unobserved); the proof was independently
+reconstructed and the integer checks written with OpenAI assistance.
+No Lean formalization is claimed. Priority is provisional, not an
+assertion of exhaustive global novelty.
+
+\begin{thebibliography}{9}
+\bibitem{lps} A. Lubotzky, R. Phillips, P. Sarnak,
+Ramanujan graphs, \emph{Combinatorica} 8 (1988), 261--277.
+\bibitem{dsv} G. Davidoff, P. Sarnak, A. Valette,
+\emph{Elementary number theory, group theory, and Ramanujan graphs},
+Cambridge University Press, 2003.
+\bibitem{scheithauer} N. R. Scheithauer,
+The Weil representation of $\SL_2(\Z)$ and some applications,
+\emph{Int. Math. Res. Not.} 2009, 1488--1545.
+\bibitem{stromberg} F. Str\"omberg, Weil representations associated
+with finite quadratic modules, \emph{Math. Z.} 275 (2013), 509--527.
+\bibitem{deligne} P. Deligne, La conjecture de Weil. I,
+\emph{Publ. Math. IHES} 43 (1974), 273--307.
+\bibitem{bilu} Y. Bilu, N. Linial,
+Lifts, discrepancy and nearly optimal spectral gap,
+\emph{Combinatorica} 26 (2006), 495--519.
+\bibitem{song} Song, Hexagon 2612.01064v1 (2026), Section 8, Problem 4.
+\bibitem{kpv} O. Kharlampovich, I. Pak, A. Vdovina,
+Strongly explicit Ramanujan 2-lift towers via Hilbert modular forms,
+arXiv:2610.39485 (2026).
+\end{thebibliography}
+\end{document}

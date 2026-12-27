@@ -1,0 +1,111 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,pdfauthor={Ximing Wang},pdftitle={Signed Colored-Graph and Bipolar Bounds for Eighth-Order Qubit Sampling}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\tr}{\operatorname{tr}}
+\title{Signed Colored-Graph and Bipolar Bounds for Eighth-Order Qubit Sampling}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend the strict eighth-order squared-Frobenius sampling inequality for qubit unit-norm tight frames of lengths twelve through sixteen. Signed polynomial grouping of colored quotient graphs strengthens the low-covariance intervals and gives larger maximum-eigenvalue intervals. A separate high-eigenvalue criterion uses opposite-sign blocks and matchings in the eight-position path. All bounds are explicit, rationally certified, and still leave intermediate spectra unresolved.
+\end{abstract}
+\section{Statement and normalization}
+For a complex qubit unit-norm tight frame, write $g_i\in S^2$ for its Bloch vectors, so $\sum_i g_i=0$. Let $M=\sum_i g_i g_i^\top$, $F=\tr M^2$, and $h=\lambda_{\max}(M)$. Define the loop-free fidelity matrix $C_{ij}=(1+g_i\cdot g_j)/2$ for $i\ne j$, $C_{ii}=0$. For $m=8$, let $S_8$ denote the sum of products of seven edges over all ordered distinct eight-label paths. Since the full fidelity matrix (including diagonal ones) has row sum $n/2$, the with-replacement squared-Frobenius average is $2^{-7}$. The desired strict inequality is $S_8<(n)_8/128$.
+\begin{theorem}
+The inequality is strict in each indicated range independently:
+\[
+\begin{array}{c|c|c|c}
+n & F\le & h\le & h\ge\\\hline
+12 & 2643/50 & \text{--} & \text{--}\\
+13 & 41369/600 &27/4&2289/200\\
+14 & 268/3&35/4&7628/625\\
+15 & 225/2&52/5&332/25\\
+16 & 418/3&239/20&70729/5000
+\end{array}
+\]
+Here the twelve-vector high-covariance range previously proved is independent and unchanged. The table does not settle the intervening spectra.
+\end{theorem}
+\section{Exact colored expansion and signed grouping}
+Use a rational center $c>0$ and a cap $\|M-cI\|\le\delta$. Put $d=n/2-1$, $q=(n-c)/4$, $\beta=c/2-1$, $\alpha=c/2-2$, $r=q+\beta+\delta/4$, $\Delta=M-cI$, and $(E_p)_{ij}=g_i^\top\Delta^p g_j/4$. The previous quotient reduction gives
+\[
+ C^2=qJ+\beta I+\alpha C+E_1,\qquad CE_p=\beta E_p+E_{p+1}/2,\qquad
+ E_pE_t=(c/4)E_{p+t}+E_{p+t+1}/4.
+\]
+The row sums of $C,E_p$ are $d,0$, respectively, and $(C^2)_{ii}\le r$. Invert the set-partition lattice on eight positions; among the partitions, 877 have no adjacent equality. Sum isolated vertices, degree-one vertices, and loop-free degree-two vertices using these identities. The exact enumeration (\texttt{adaptive\_center.py}) gives 106 nonzero normal forms, including 19 ordinary-only forms.
+
+For each positive-color normal form canonically align its colored multigraph and its unweighted ordinary edge support. Average over all relabelings that give the canonical form; each such relabeling preserves the homomorphism sum. There are 62 resulting groups. Each is a product of colored kernels times a signed polynomial $P$ in ordinary edge variables. Factor from $P$ the minimum power of each variable. For the remaining polynomial, convert from power to tensor-product Bernstein coefficients: a power coefficient $w_I$ contributes $w_I\prod_j\binom{k_j}{I_j}/\binom{d_j}{I_j}$ to coefficient $k$ at degrees $d_j$ (zero if any $k_j<I_j$). The maximum and minimum coefficients bound the polynomial on $[0,1]^s$. These exact coefficient intervals account for signs before taking absolute values.
+
+\paragraph{Spectral bounds.}
+Let $\ell=\max(0,c-\delta)$ and $u=\min(n,c+\delta)$. If the spectral shell also specifies $h\ge L$, replace $L$ by $\max(L,n/3)$; otherwise set $L=n/3$. Then $F\ge F_-=L^2+(n-L)^2/2$. The decreasing triple $\lambda^*$ obtained by greedily filling three entries in $[\ell,u]$ to sum $n$ majorizes each feasible eigenvalue triple. Hence $F\le F_+=\sum (\lambda_i^*)^2$. For a covariance-cap test only, $c=n/3$ and $F\le n^2/3+3\delta^2/2$ implies the centered operator cap by tracelessness; intersect this extra bound with $F_+$. No such extra assumption is used in a spectral-shell test.
+
+The eigenvalues of $C$ are $d$, the three $\lambda_i(M)/2-1$, and $n-4$ copies of $-1$. With $T_j=\tr C^j$, we use
+\[
+\begin{split}
+ T_3&\le d^3-(n-4)+3n/2-3\\
+ &\quad+\min\big\{\max[(u/8-3/4)F_+,(u/8-3/4)F_-],
+ \tfrac18\sum(\lambda_i^*)^3-3F_-/4\big\},\\
+ T_4&\le d^4+n-4+\sum_i(\lambda_i^*/2-1)^4.
+\end{split}
+\]
+The quartic function used here is convex. Both odd and even trace estimates follow directly from these spectral identities.
+
+\paragraph{Ordinary-only forms.}
+Let $H_k=\sum C_{ij}^k$. Factor $z^3$ out of the combined two-vertex polynomial and bound the remaining polynomial by its Bernstein maximum $c_3<0$. By weighted Cauchy--Schwarz,
+$H_3\ge (n(n/4-1)+F_-/4)^2/(nd)$.
+For the two three-vertex star terms $g\sum A_i^2-b\sum A_i B_i$ with $A_i=\sum_j C_{ij}^3$, $B_i=\sum_j C_{ij}^4$, $B_i\ge A_i^2/r$, the bound is $nr^2\max_{0\le a\le1}(ga^2-ba^3)$; the maximum is at $a=\min(1,2g/(3b))$. Symmetrize the six triangle terms and factor the product of its three edge variables; the Bernstein upper coefficient (nonnegative in our tests) times $T_3$ retains their cancellation. The five four-vertex terms, with coefficients $1,11,5,3,11$, are bounded by $n(15r^2d+5r^3)+11\min(nrd^2,T_4)$, using ordinary spanning trees or the four-cycle. Add the constant empty-core term.
+
+\paragraph{General colored groups.}
+Normalize each colored kernel in absolute value by $\delta^p/4$. Its entries are at most one, its row sum is at most $\sqrt{nu}\le(n+u)/2$ by Cauchy--Schwarz, and the row sum of the product of two such (possibly different) normalized kernels is at most $u$: indeed the sum of squared entries in a row of a single normalized kernel is at most $u$ by $M\preceq uI$. For an ordinary edge factor of multiplicity one use row sum $d$, for higher multiplicity use $r$. A tree edge carrying both kinds may use the smaller corresponding row bound. For each factored graph choose a spanning forest, sum branches toward their roots, and contribute $n$ at every root. If an ordinary triangle or four-cycle exists, additionally try retaining that cycle and attaching a forest, paying the corresponding $T_3$ or $T_4$ bound instead of a root factor. All omitted normalized factors are at most one. Multiply the smallest of these bounds by the Bernstein absolute maximum and the removed color scales. If the colored product is certainly nonnegative (even loops or two identical edges), use the nonnegative part of the upper Bernstein coefficient instead.
+
+\paragraph{Sharper trace and two-vertex bounds.}
+These refinements are used in addition to the general graph bound, taking the smaller upper endpoint. A single colored loop has sum $\tr E_p=\tr(M\Delta^p)/4$. For $p=1$ the interval is $[(F_--cn)/4,(F_+-cn)/4]$. For positive even $p$ use nonnegativity and upper $n\delta^p/4$. For odd $p>1$ use the negative of the smaller of $n\delta^p/4$ and $k c^{p+1}p^p/[4(p+1)^{p+1}]$, where $k=2$ when $c\le n/3$ and $k=3$ otherwise. This bounds the magnitude of the negative contribution of at most $k$ eigenvalues below $c$. The upper remains $n\delta^p/4$. Two disconnected color-one loops give the square of their trace interval.
+
+For a two-vertex single colored loop times an ordinary polynomial, let $s$ be its factored minimum power. The ordinary row sum of $C^s$ lies in $[d,d]$ for $s=1$, and otherwise between $(q+\beta+(\ell-c)/4)^{s-1}/d^{s-2}$ and $r$, by weighted Jensen. Multiply by the Bernstein interval accounting for its sign; denote the resulting interval by $[l,v]$. For even $p$ multiply its upper endpoint by the appropriate trace endpoint. For odd $p$ use its midpoint against the signed trace interval plus half-width times $n\delta^p/4$.
+
+For a two-vertex off-diagonal $E_p$ times $P(C_{ij})$, expand $P((1+t)/2)$ with $t=g_i\cdot g_j$; its constant term vanishes by the zero row sums of $E_p$. Subtract $P(1)\tr E_p$ for the artificial diagonal. The higher terms involve
+\[
+ Z_j=\sum_{i,k}(g_i\cdot g_k)^j\,g_i^\top\Delta^p g_k/4.
+\]
+For $j\ge1$ the matrix $\sum_{i,k}(g_i\cdot g_k)^j g_i g_k^\top$ is positive semidefinite by the Schur product theorem, with trace bounded by $F_+$. Thus $|Z_j|\le \delta^p F_+/4$, and $Z_j\ge0$ for even $p$. For $p=j=1$, $Z_1=(\tr M^3-cF)/4$, so use $\tr M^3\ge F^2/n$, $\tr M^3\le uF$, and the monotonicity of $F^2/n-cF$ on $F\ge F_-$ when $c\le2n/3$. For the centered case, $Z_1\le (2c+\delta)(F_+-n^2/3)/4$ by the trace-free expansion. Finally, for two parallel colored edges, Cauchy--Schwarz gives an absolute sum bound $F_+\delta^{p+t}/16$; if the colors coincide the product is nonnegative.
+
+\section{A separate high-eigenvalue criterion}
+Let $z_i$ be the projections onto a principal axis of $M$. Split the indices by the sign of $z_i$ into two groups of sizes $a,b=n-a$, assigning zeros arbitrarily. Put $Z=\sum_{z_i>0}z_i=-\sum_{z_i<0}z_i$. For numbers in $[0,1]$ of sum $Z$, the maximum sum of squares is $\lfloor Z\rfloor+(Z-\lfloor Z\rfloor)^2$ by convexity. Hence
+\[
+ h\le 2\lfloor Z\rfloor+2(Z-\lfloor Z\rfloor)^2,
+ \qquad Z\le\min(a,b).
+\]
+The right-hand side is strictly increasing in $Z$. For a chosen rational $Z_0$, the corresponding lower bound on $h$ forces $Z\ge Z_0$. Since $\sum_i g_i=0$, the total cross-block fidelity is
+\[
+ W=\sum_{i\in A,j\in B}C_{ij}
+   =\tfrac12(ab-\|\sum_{i\in A}g_i\|^2)
+   \le (ab-Z_0^2)/2=:W_0.
+\]
+For each binary sign pattern of eight positions, let its counts be $A_0,B_0$. Find a maximum matching of the cross-sign edges in its path, of size $k$ (greedy on the path). Retain any $t\le k$ matching edges and discard all other factors, which are in $[0,1]$. The labeled injection sum on those edges is at most
+\[
+ \min\{(a)_t(W_0/a)^t,(b)_t(W_0/b)^t\},
+\]
+by summing over distinct row labels (or distinct column labels), dropping the other distinctness, and applying Maclaurin's elementary symmetric mean inequality to the row (or column) cross sums. Fill the unused labels in at most $(a-t)_{A_0-t}(b-t)_{B_0-t}$ ways. Minimize over $t=0,\ldots,k$ and sum all 256 patterns. This is an upper bound for every feasible $a,b$; no independence between actual cross weights is assumed.
+
+\section{Exact certificates}
+\begin{proof}[Proof of Theorem 1]
+For the five covariance cases use $\delta=9/5,29/10,4,5,6$, respectively, with $c=n/3$ and the explicitly stated covariance cap. For the low maximum-eigenvalue cases use $c=\delta=h_+/2$ on each successive shell $(h_-,h_+]$, including the endpoints in the tests, starting with an upper cap alone. The following table gives the largest integer ceiling of the bounds in the respective tests (all intermediate exact fractions are in \texttt{certificate.txt}).
+\[
+\begin{array}{c|r|r|r|r}\toprule
+ n &\text{covariance}&\text{spectral shells}&\text{high spectrum}&(n)_8/128\\\midrule
+12 &153984 &-- &--&155925\\
+13 &395771 &404426 &401631&405405\\
+14 &932245 &940180 &934459&945945\\
+15 &2002254 &2026429 &2006590&2027025\\
+16 &4048207 &4042840 &4009295&4054050\\
+\end{array}
+\]
+For the high spectrum tests use $Z_0=117/20,158/25,34/5,727/100$ for lengths thirteen through sixteen. The exact replay enumerates all admissible sign counts and sign patterns and proves the bounds strictly. For the low eigenvalue shells use the breakpoints in \texttt{verify.py}; their union is contiguous and ends at $27/4,35/4,52/5,239/20$. The proof consists of the preceding identities and inequalities together with the exact finite rational calculations of \texttt{verify.py}. Independent \texttt{audit\_new.py} replays nine rational tight frames against the colored expansion using direct subset dynamic programming, 2,959,817 mapped assignments and 14,688 matrix-product checks, and four high-spectral direct dynamic programs. Coefficients of every grouped polynomial are mapped back to the original normal form and compared exactly; no numerical fitting is used.
+\end{proof}
+
+\paragraph{Scope.}
+The original parent problem is credited to Recht--R\'e and Duchi; see Georgiev et al., arXiv:2511.02864v3. This is an extension of the pinned \href{https://github.com/vexpaer/justsomepaper/tree/5b4fc9ec7c4d425b6bd043680bd6d61bd97c8742/papers/duchi-m4-frobenius-all-dimensions/order-eight-qubit-sixteen-adaptive-center}{prior adaptive-center result}. Intermediate covariance and spectral ranges still remain, as do the remaining qutrit lengths and unrestricted higher-order PSD or unsquared statements. No Lean formalization, external acceptance, or global priority claim.
+\end{document}

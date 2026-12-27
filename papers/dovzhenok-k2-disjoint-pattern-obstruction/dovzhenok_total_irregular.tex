@@ -1,0 +1,282 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+
+
+\title{\textbf{A General Obstruction for Totally Colored $(F, \varphi)$-Irregular Graphs}\\[2pt]\large The $K_2 \sqcup H$ pattern family}
+\author{Ximing Wang}
+\date{December 9, 2026}
+
+
+\begin{document}
+\maketitle
+
+
+\begin{abstract}
+We prove a parameterized obstruction for totally colored pattern-irregularity.
+Let $F=K_2\sqcup H$, where the two vertices and the edge of the $K_2$ component
+all have a fixed color $c_1$, and every vertex of $H$ has color different from
+$c_1$. For every palette $\mathcal C$, every such total coloring $\varphi$, and
+every finite totally $\mathcal C$-colored host $(G,\chi)$ with $|V(G)|\ge 2$,
+two vertices have equal $(F,\varphi)$-degree. The proof factors this degree on
+the $c_1$-vertex class as an ordinary degree in a monochromatic simple graph
+multiplied by a common number of $H$-copies, then applies the elementary repeated-degree
+lemma for finite simple graphs.
+
+The specialization $H=K_2$ gives a two-color counterexample to Problem 1(2) of
+Dovzhenok's \emph{Totally colored $(F,\varphi)$-irregular graphs}
+(\texttt{arXiv:2612.05704v1}). The exact universal refutation and a Lean formalization
+of its $2K_2$ witness were already publicly merged in TrureTuring PR~\#39693
+on December 4, 2026. Our contribution is the arbitrary-$H$ obstruction and its
+Init-only Lean formalization; we do not claim first priority for the original
+Problem 1(2) refutation.
+
+For a finite palette, the theorem leaves only hosts of order $0$ or $1$, hence
+finitely many color-isomorphism types. For the strict two-color palette there are
+at most three such types when the empty graph is admitted. With an infinite palette,
+singleton hosts of different colors can themselves form infinitely many colored
+isomorphism types, so the palette-independent theorem is stated only as the
+order-at-least-two obstruction. The undirected theorem is formalized in pure
+Lean~4.36.0 (\texttt{Init}-only, $1{,}658$ lines, $0$ \texttt{sorry}, $0$
+\texttt{native\_decide}; core axioms only) and cross-checked by a Python~3 verifier.
+\end{abstract}
+
+
+\section{Problem Statement and Literature Position}
+
+
+Let $G = (V(G), E(G))$ be a finite simple undirected graph and $\mathcal{C}$ be a color
+palette. Following Dovzhenok~\cite{dovzhenok2026}, a \emph{total $\mathcal{C}$-coloring}
+of $G$ is a map $\chi : V(G) \cup E(G) \to \mathcal{C}$ (not necessarily proper).
+Given a totally $\mathcal{C}$-colored graph $(F, \varphi)$, two totally $\mathcal{C}$-colored
+graphs $(S, \chi|_S)$ and $(F, \varphi)$ are \emph{color-isomorphic} if there is a graph
+isomorphism $\sigma : V(F) \to V(S)$ such that $\chi(\sigma(x)) = \varphi(x)$ for all
+$x \in V(F)$ and $\chi(\sigma(x)\sigma(y)) = \varphi(xy)$ for all $xy \in E(F)$.
+For a vertex $v \in V(G)$, the \emph{$(F, \varphi)$-degree} of $v$ in $(G, \chi)$,
+denoted $\deg_{F, \varphi}(v; G, \chi)$ (or simply $\deg_{F, \varphi}(v)$), is the number
+of subgraphs $S \subseteq G$ containing $v$ that are color-isomorphic to $(F, \varphi)$.
+The totally $\mathcal{C}$-colored graph $(G, \chi)$ is \emph{$(F, \varphi)$-irregular} if
+all vertices of $G$ have pairwise distinct $(F, \varphi)$-degrees.
+
+
+In~\cite[p.~8]{dovzhenok2026}, Dovzhenok poses:
+\begin{quote}
+\textbf{Problem 1(2).} \emph{Does every totally $\mathcal{C}$-colored finite undirected
+graph $(F, \varphi)$ of order $|V(F)| \ge 3$, where $F$ is a disconnected undirected graph
+with $|E(F)| \ge 2$, admit infinitely many pairwise non-isomorphic $(F, \varphi)$-irregular
+totally $\mathcal{C}$-colored graphs?}
+\end{quote}
+This question arises both when $\mathcal{C}$ is an arbitrary palette containing
+$\operatorname{im}(\varphi)$ and under the strict palette constraint
+$\mathcal{C} = \operatorname{im}(\varphi)$.
+
+
+\subsection*{Prior Result and Scope of the Present Contribution}
+The exact refutation of the universal sufficient condition in Problem 1(2) is prior
+art. TrureTuring issue~\#39677 was opened on December 4, 2026, and its associated
+PR~\#39693 was merged the same day at commit
+\texttt{ba57508c87b29b6ed8a99060d9460182f9edfead}. That work formalizes the literal
+negation of the universal claim in Lean, using $F=2K_2$ with red vertices on one
+component, blue vertices on the other, and both edges red. Its proof uses the same
+core factorization on the red class and the same repeated-degree obstruction.
+Accordingly, neither the first disproof of Problem 1(2) nor the first Lean proof of
+that $2K_2$ counterexample is claimed here.
+
+The result established below strengthens that witness to every finite $H$ and every
+coloring of $K_2\sqcup H$ satisfying the stated vertex-color separation condition;
+the edge colors on $H$ are unrestricted. The TrureTuring PR's published formal
+statement treats the fixed $2K_2$ witness, not this arbitrary-$H$ theorem. Targeted
+literature and public-repository searches found no prior statement or formalization
+of the parameterized theorem. This priority assessment is provisional rather than
+an assertion of exhaustive global search. The original uncolored theory of
+$F$-irregular graphs is related background, but it does not establish this
+vertex/edge-colored obstruction.
+
+
+\section{Parameterized Obstruction and Corollaries}
+
+
+\begin{lemma}[Graph-Degree Pigeonhole Principle]\label{lem:pigeonhole}
+Every finite simple undirected graph $G_1$ on $m \ge 2$ vertices has two distinct vertices
+$u \ne v$ with $\deg_{G_1}(u) = \deg_{G_1}(v)$.
+\end{lemma}
+\begin{proof}
+Every vertex degree in $G_1$ lies in $\{0, 1, \dots, m-1\}$. If all $m$ degrees were
+distinct, then by the pigeonhole principle both $0$ and $m-1$ would occur as degrees.
+However, a vertex of degree $m-1$ is adjacent to all other $m-1$ vertices, making degree
+$0$ impossible.
+\end{proof}
+
+
+\begin{theorem}[Universal Obstruction for $K_2 \sqcup H$]\label{thm:general}
+Let $H$ be any finite simple undirected graph on $m$ vertices, let $F = K_2 \sqcup H$
+on $V(F) = \{0, 1\} \sqcup V(H)$, and let $\varphi$ be any total $\mathcal{C}$-coloring
+of $F$ such that:
+\begin{enumerate}
+\item $\varphi(0) = \varphi(1) = \varphi(01) = c_1$ for some color $c_1 \in \mathcal{C}$, and
+\item $\varphi(w) \ne c_1$ for all $w \in V(H)$.
+\end{enumerate}
+Then for \emph{any} palette $\mathcal{C}$, \emph{no} totally $\mathcal{C}$-colored finite
+simple graph $(G, \chi)$ of order $n \ge 2$ is $(F, \varphi)$-irregular.
+\end{theorem}
+
+
+\begin{proof}
+Let $(G, \chi)$ be a totally $\mathcal{C}$-colored simple graph on $n \ge 2$ vertices, and
+define
+\[
+V_1 = \{ v \in V(G) : \chi(v) = c_1 \}.
+\]
+\textbf{Case 1: $|V_1| \le 1$.} Any subgraph $S \subseteq G$ color-isomorphic to $(F, \varphi)$
+must contain two distinct vertices (the images of $0$ and $1$) both colored $c_1$, which
+contradicts $|V_1| \le 1$. Hence $\deg_{F, \varphi}(w) = 0$ for every $w \in V(G)$. Since
+$n \ge 2$, any two distinct vertices of $G$ have equal $(F, \varphi)$-degree $0$.
+
+
+\medskip
+\noindent\textbf{Case 2: $|V_1| \ge 2$.} Let $G_1$ be the simple graph on vertex set $V_1$
+whose edges are those pairs $uv \in E(G)$ with $u, v \in V_1$ and $\chi(uv) = c_1$. Let
+$N_H$ be the number of subgraphs $S_H \subseteq G$ that are color-isomorphic to
+$(H, \varphi|_H)$ and satisfy $V(S_H) \cap V_1 = \varnothing$.
+
+
+We claim that for every $v \in V_1$,
+\begin{equation}\label{eq:factor}
+\deg_{F, \varphi}(v) = \deg_{G_1}(v) \cdot N_H.
+\end{equation}
+Indeed, fix $v \in V_1$. Let $S \subseteq G$ be a subgraph containing $v$ that is
+color-isomorphic to $(K_2 \sqcup H, \varphi)$ via an isomorphism $\sigma : V(F) \to V(S)$.
+Since $\varphi(0) = \varphi(1) = c_1$ and $\varphi(w) \ne c_1$ for all $w \in V(H)$,
+$\sigma$ must map $\{0, 1\}$ onto $V(S) \cap V_1$ and $V(H)$ onto $V(S) \setminus V_1$.
+Because $v \in V(S) \cap V_1$, there is a unique vertex $u \in (V(S) \cap V_1) \setminus \{v\}$,
+namely the image of the other vertex of $K_2$, and necessarily $uv \in E(G_1)$ (so
+$u \in N_{G_1}(v)$). Moreover, removing $\{v, u\}$ and the edge $uv$ from $S$ leaves
+$S_H := S|_{V(S) \setminus V_1}$, which is a subgraph of $G$ color-isomorphic to
+$(H, \varphi|_H)$ with $V(S_H) \cap V_1 = \varnothing$.
+
+
+Conversely, for any $u \in N_{G_1}(v)$ and any subgraph $S_H \subseteq G$ color-isomorphic
+to $(H, \varphi|_H)$ with $V(S_H) \cap V_1 = \varnothing$, we have $v, u \notin V(S_H)$, so
+\[
+S = (\{v, u\} \cup V(S_H),\ \{uv\} \cup E(S_H))
+\]
+is a subgraph of $G$ containing $v$ that is color-isomorphic to $(F, \varphi)$ (via the
+combined isomorphism sending $0 \mapsto v$, $1 \mapsto u$, and $V(H)$ to $V(S_H)$).
+The maps $S \mapsto (u, S_H)$ and $(u, S_H) \mapsto S$ are mutual inverses, establishing
+the bijection and hence~\eqref{eq:factor}.
+
+
+Since $|V_1| \ge 2$, Lemma~\ref{lem:pigeonhole} applied to $G_1$ produces two distinct
+vertices $v, v' \in V_1$ with $\deg_{G_1}(v) = \deg_{G_1}(v')$. Multiplying by $N_H$
+in~\eqref{eq:factor} gives $\deg_{F, \varphi}(v) = \deg_{F, \varphi}(v')$, so $(G, \chi)$
+is not $(F, \varphi)$-irregular.
+\end{proof}
+
+
+\begin{corollary}[A strict-palette counterexample to Problem 1(2)]\label{cor:cex}
+Let $F_{\mathrm{cex}} = K_2 \sqcup K_2$ (order $4$, with two edges and two components)
+with $\varphi_{\mathrm{cex}}$ assigning color $0$ to both vertices and the edge of the
+first $K_2$, and color $1\ne0$ to both vertices and the edge of the second $K_2$.
+Then:
+\begin{enumerate}
+\item For every palette $\mathcal C\supseteq\{0,1\}$, no totally $\mathcal C$-colored
+host of order $n\ge2$ is $(F_{\mathrm{cex}},\varphi_{\mathrm{cex}})$-irregular.
+\item Under the strict palette $\mathcal C=\operatorname{im}(\varphi_{\mathrm{cex}})=\{0,1\}$,
+every irregular host has order $n\le1$. Thus there are at most three color-isomorphism
+types if the empty graph is admitted: the empty graph and the two one-vertex colorings
+of $K_1$. If hosts are required to be nonempty, there are exactly two.
+\end{enumerate}
+The strict two-color instance refutes the universal sufficient condition in Problem 1(2).
+For an infinite palette, the order-at-least-two obstruction remains valid, but the
+one-vertex colorings need not form a finite set of color-isomorphism types.
+The earlier TrureTuring witness uses the same vertex-color split but colors both
+edges $0$; it is another special case of Theorem~\ref{thm:general}.
+\end{corollary}
+
+
+\begin{remark}[Oriented-Graph Analog]
+The identical argument applies to oriented graphs with $\vec{F} = \vec{K}_2 \sqcup \vec{H}$
+whenever $\varphi$ is constant $c_1$ on $\vec{K}_2$ and avoids $c_1$ on $V(\vec{H})$,
+since the $\vec{K}_2$-degree in $(\vec{G}_1, c_1)$ is the total (in-plus-out) degree in
+the underlying simple undirected graph of monochromatic $c_1$-arcs, to which
+Lemma~\ref{lem:pigeonhole} applies verbatim.
+\end{remark}
+
+
+\section{Lean 4.36.0 Formalization of the Parameterized Theorem}
+
+
+We formalized the full undirected parameterized obstruction theorem in pure \textbf{Lean~4.36.0} using only the core
+\texttt{Init} library (zero Mathlib dependencies), compiled cleanly with \texttt{lake build}
+($14/14$ jobs, $0$ \texttt{sorry}, $0$ \texttt{native\_decide}, $0$ warnings). The
+project totals $1{,}658$ lines across six files:
+\begin{center}
+\small
+\begin{tabular}{@{}p{5.0cm}>{\raggedright\arraybackslash}p{8.0cm}r@{}}
+\toprule
+Module & Contents & Lines \\
+\midrule
+\texttt{Pigeonhole.lean} & \texttt{SimpleGraphV}, \texttt{deg}, Lemma~\ref{lem:pigeonhole} (\texttt{exists\_eq\_deg\_of\_two\_le}) & 245 \\
+\texttt{ListCount.lean} & \texttt{Nodup} list-counting bijection \& product lemmas & 187 \\
+\texttt{SubgraphColor.lean} & \texttt{Subgraph G}, \texttt{allSubgraphs}, \texttt{TotalColoring}, \texttt{fDegree}, \texttt{IsFIrregular} & 285 \\
+\texttt{DisjointK2.lean} & \eqref{eq:factor} (\texttt{fDegree\_eq\_g1Deg\_mul\_countH}) \& Theorem~\ref{thm:general} (\texttt{k2\_disjoint\_H\_no\_irregular\_ge2}) & 847 \\
+\texttt{MainTheorem.lean} & Corollary~\ref{cor:cex} (\texttt{k2\_disjoint\_k2\_no\_irregular\_ge2}, \texttt{k2\_disjoint\_k2\_strict\_only\_order\_le\_1}), $K_1$ witness & 89 \\
+\texttt{DovzhenokTotalIrregular.lean} & Root module aggregator & 5 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Every main theorem depends exclusively on the standard Lean core axioms
+\texttt{[propext, \allowbreak Classical.choice, \allowbreak Quot.sound]}. All undirected-graph definitions and
+theorems (Lemma~\ref{lem:pigeonhole}, Theorem~\ref{thm:general}, the order bound in
+Corollary~\ref{cor:cex}, and the $K_1$ vacuous irregularity witness) are formalized.
+The oriented-graph analogue (Remark~3) remains informal. The $2K_2$ specialization
+is formalized here as a corollary, while its role as a refutation of Problem 1(2)
+was already established in the prior TrureTuring Lean development.
+
+
+\section{Computational Verification and AI Tools Disclosure}
+
+
+The standalone Python~3 script \texttt{verify\_dovzhenok\_irregular.py} (which outputs
+\texttt{certificate\_dovzhenok\_\allowbreak irregular.json}) independently verifies:
+\begin{enumerate}
+\item Exhaustive enumeration of all $12$ ($n=2$), $216$ ($n=3$), and $11{,}664$ ($n=4$)
+totally $2$-colored simple graphs for $(K_2 \sqcup K_2, \varphi_{\mathrm{cex}})$: $0$ irregular
+graphs found (in fact, $\max |\operatorname{im}(\deg_{F,\varphi})| = 1$ for $n \le 4$).
+\item Exact agreement with~\eqref{eq:factor} and non-irregularity across $100$ random
+totally $3$-colored graphs ($n \in \{5,6,7\}$) each for $K_2 \sqcup P_3$ and $K_2 \sqcup K_3$.
+\item A positive control: $K_5$ with a $2$-coloring achieves $(P_3, \varphi)$-degrees
+$[2, 1, 5, 4, 3]$, confirming that the verifier detects genuine irregularity for connected $F$.
+\end{enumerate}
+
+
+\paragraph{AI Tools Disclosure.}
+Gemini assisted with mathematical exploration, drafting, Lean~4.36.0 formalization,
+Python verification, and manuscript preparation. The Lean source reports a successful
+\texttt{lake build}; the project CI replays the build and theorem-axiom audits.
+The Python verifier is run independently for the finite checks described above.
+
+
+\begin{thebibliography}{9}
+\bibitem{dovzhenok2026}
+Tatiana Dovzhenok,
+\emph{Totally colored $(F, \varphi)$-irregular graphs},
+\texttt{arXiv:2612.05704v1} [math.CO], December 3, 2026,
+\url{https://arxiv.org/abs/2612.05704}.
+\bibitem{trureturing2026}
+ElonSG, ``Tier 1 prospective refutation --- Dovzhenok arXiv:2612.05704v1 Problem 1(2), totally colored $2K_2$,''
+\texttt{the-omega-institute/trureturing}, Issue \#39677 and merged PR \#39693, December 4, 2026,
+\url{https://github.com/the-omega-institute/trureturing/pull/39693}.
+\end{thebibliography}
+
+
+\end{document}

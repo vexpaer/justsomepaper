@@ -1,0 +1,103 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.76in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang},pdftitle={Sharp multiscale Smith profiles in fixed-depth Tate grids}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Sharp Multiscale Primary Smith Profiles and\\High-Rank Homocyclic Groups in Fixed-Depth Tate Grids}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 26, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We characterize the realizable finite primary Smith profiles at positive half-integer logarithmic scales in the two-prime fixed-depth Tate-grid incidence model. The sole asymptotic constraint is the total-order entropy budget. In particular, a prescribed prime admits homocyclic groups of generator rank asymptotic to $P^2/(2m)$ and logarithmic elementary-divisor size asymptotic to $m\log R$, where $R=\min(P,Q/P)$. These achieve the unrestricted sharp leading entropy. We obtain the profiles by alternating a projective incidence augmentation map with the augmentation of its transpose in a unit-linked block chain, then packing the resulting signed matrices through actual grounded cycles. Unlike the earlier concentration theorem, the even-length construction makes every nonunit factor exactly equal. The result concerns integral incidence matrices, not numerical transcendence.
+\end{abstract}
+\section{The profile theorem}
+Let $P=p^2<Q=q^2$ for two distinct grid primes and $R=\min(P,Q/P)$. As in \cite{replay,entropy}, the rows are $A\times B$, where $A=(\mathbb Z/P)^2$ has $P$ blocks of $P$ leaves and $B=(\mathbb Z/Q)^2$ has $Q$ blocks of $Q$ leaves. Select any subset of the singleton columns, left and right strips, and boxes $D\times F$ at depth one. We study the finite cokernel of a nonsingular square selection, and write an elementary divisor at prime $\ell$ as $\ell^a$, $a\ge1$. All logarithms are natural. The earlier uniform upper bound \cite{entropy} on the order of any such group (also for rectangular torsion) is
+\[
+ \log |G|\le \tfrac12 P^2\log R+O(P^2).
+\]
+
+\begin{theorem}[Exact feasible discrete limiting profiles]\label{profile}
+Fix finitely many pairs $(\ell,t)$, where $\ell$ is prime and $t\ge1$ is an integer. Let $\beta_{\ell,t}\ge0$. Along every sequence with $R\to\infty$, there exist square grid selections with, for each pair, $(\beta_{\ell,t}+o(1))P^2$ primary elementary divisors at prime $\ell$ whose logarithms are $(t/2+o(1))\log R$, and with no other primary factors except $o(P^2)$ factors, if
+\[
+                \sum_{\ell,t} t\beta_{\ell,t}\le1.
+\]
+All factors for an even $t$ in the indicated construction are exactly equal within that constituent group. If equality holds in the budget, then $\log |G|=(1/2+o(1))P^2\log R$. Conversely, existence of the specified counts in disjoint vanishing-relative-width windows for each prime forces the displayed budget, even if other elementary divisors are permitted.
+\end{theorem}
+The profiles use elementary divisors, not invariant factors combining distinct primes. The minimum number of generators of a finite abelian group is the maximum of its primary generator ranks; it is not the sum across primes. Necessity is immediate from the previous total-order upper bound and nonnegative logarithms, but sufficiency, including exact homocyclicity at even scales, is the new construction.
+
+\begin{theorem}[Uniform homocyclic branch]\label{hom}
+Put $U=\min(P,\lfloor Q/(P-1)\rfloor)$ and $H=\max(2,\lceil\log U\rceil)$. Let $t=2m\ge2$ be even and $\ell$ any prime. If $U/(tH)\ge \ell^2+\ell$, choose the largest $d\ge3$ with
+\[
+ k_d=\frac{\ell^d-\ell}{\ell-1}\le\frac{U}{tH}.
+\]
+There is an exact square selection with finite group
+\[
+ (\mathbb{Z}/\ell^{m(d-2)}\mathbb Z)^h,
+ \qquad h=(P-1)k_d\left\lfloor\frac P{t k_d}\right\rfloor .
+\]
+In particular $h=(P^2/t)(1-O(1/H+1/P))$ and
+\[
+ \log(\ell^{m(d-2)})\ge
+ \frac t2\bigl(\log R-\log t-\log H-O(\log\ell)\bigr)
+\]
+with absolute constants. Whenever $R\to\infty$ and $\log(t\ell)=o(\log R)$, this gives sharp leading entropy with exactly equal nonunit factors, even for growing $t$ or varying torsion prime. At the rank scale $h=(1+o(1))P^2/t$, the logarithmic factor size $(1+o(1))(t/2)\log R$ cannot be improved in leading order by the unrestricted upper bound.
+\end{theorem}
+\section{Dual augmentation and an integral block chain}
+Let $A_d$ be the incidence matrix between projective hyperplanes and points in $\mathbb F_\ell^d$, of size $v_d=k_d+1$, with row and column sums $w=(\ell^{d-1}-1)/(\ell-1)$. Let $B_d,C_d$ denote the respective restrictions of $A_d,A_d^T$ to the augmentation lattices (coordinate sum zero), each using the integral basis $e_i-e_{v_d}$ for the appropriate source and target. Both matrices have entries in $\{0,\pm1\}$: for instance $B_d[i,j]=A_d[i,j]-A_d[i,v_d]$. Importantly $C_d$ is the augmentation of the transpose, not in general $B_d^T$ in these nonorthonormal bases.
+
+Counting intersections gives $A_d A_d^T=A_d^T A_d=\ell^{d-2} I+\lambda J$, where $\lambda=(\ell^{d-2}-1)/(\ell-1)$ and $J$ is all ones. The augmentation spaces kill $J$, so
+\[
+                 C_dB_d=B_dC_d=\ell^{d-2}I_{k_d}.
+\]
+For $t\ge1$, let $D_j=B_d$ for odd $j$ and $D_j=C_d$ for even $j$. Form the $t k_d$ square integer matrix
+\[
+ (M_{d,t})_{ij}=\begin{cases}
+ D_i & i=j,\\
+ I_{k_d} & j=i+1,\\
+ 0 & \text{otherwise}.
+ \end{cases}
+\]
+All unspecified blocks are zero. Every entry remains $0,\pm1$.
+\begin{lemma}\label{chain}
+The Smith factors of $M_{d,t}$ consist of $(t-1)k_d$ units and the Smith factors of $D_t\cdots D_1$. Consequently if $t=2m$ the remaining $k_d$ factors are all $\ell^{m(d-2)}$. If $t=2m+1$ they are
+\[
+ \ell^{m(d-2)+d-1-s}\quad\text{with multiplicity}\quad
+ [z^{(\ell-1)s}](1+z+\cdots+z^{\ell-1})^d,
+ \qquad 1\le s\le d-1.
+\]
+\end{lemma}
+\begin{proof}
+Use the rows of $M_{d,t}$ as relations in the transposed presentation. They read $D_j x_j+x_{j+1}=0$ for $j<t$ and $D_t x_t=0$. Each unit block eliminates $x_{j+1}$ integrally, leaving the relation $(-1)^{t-1}D_t\cdots D_1 x_1=0$. This is unimodular elimination (hence valid for the original Smith spectrum too). The dual augmentation identities give a scalar matrix for even $t$, a scalar multiple of $B_d$ for odd $t$. The latter's exact Smith factors are those already derived by augmentation in \cite{primary} from Chandler--Sin--Xiang \cite{csx}. Multiplication by a positive integer scales every Smith factor by that integer. The scalar determinant and prior pure-primary determinant of $B_d$ exclude all other primes.
+\end{proof}
+The order of this block group is exactly $\ell^{t(d-2)k_d/2}$. The case $t=1$ is the earlier projective design; using its dual and unit-linked blocks yields new uniform and multiscale spectra. The block elimination itself is elementary linear algebra.
+
+\section{Realizing and packing the blocks}
+The grounded-cycle realization of \cite{replay,primary} works for any square signed matrix of size $n\ge2$. Use $n$ different left blocks and one omitted reference leaf per block. For a fixed active-leaf copy and a row, choose $n$ distinct right leaves in a common right block. Retain two points in left block $i$ at consecutive cyclic right positions $i,i+1$, choosing active then reference, reference then active, or reference twice according as the signed matrix entry is $+1,-1,0$. Select the corresponding boxes and right strips except one grounded strip. Subtract the two relations per box and sum along the cycle. Exactly $2n-1$ local unit pivots leave the prescribed signed row (up to sign); this is integral and preserves the Smith torsion.
+
+Place disjoint groups of left blocks of possibly different sizes $n\le U$. Use row position and active-leaf copy to index right blocks: at most $(P-1)\max n\le Q$. In each such right block different groups use disjoint leaf sets, with total at most $P\le Q$. All unused points receive singleton columns. Thus the full residual matrix is the direct sum of $P-1$ copies of every chosen group matrix, and the selection is square because each grounded cycle has one more retained point than local unit variables. The row counts equal the active left-strip counts. Since the matrices $M_{d,t}$ are nonsingular this realizes their finite groups without further factors.
+
+For Theorem~\ref{hom}, repeat the group of size $tk_d$ exactly $\lfloor P/(tk_d)\rfloor$ times. Its rank and exponent are the stated integers by Lemma~\ref{chain}. Since $tk_d\le U/H\le P/H$, the relative packing loss is at most $1/H$; the $P-1$ copies rather than $P$ cost a relative $1/P$. The recurrence $k_{d+1}=\ell k_d+\ell\le(\ell+1)k_d$ and maximality imply $k_d>U/[tH(\ell+1)]$. Also $U\ge R-1$, and $(d-2)\log\ell\ge \log k_d-2\log\ell$. Thus the lower bound for the logarithm of the common factor follows. The unrestricted upper bound gives the matching leading order in the specified growing regime.
+
+For Theorem~\ref{profile}, put $\alpha_{\ell,t}=t\beta_{\ell,t}$, and choose the largest $d_\ell$ with $k_{d_\ell}\le U/(t_{\max} H)$, where $t_{\max}$ is the greatest prescribed $t$. For each pair allocate
+\[
+ g_{\ell,t}=\left\lfloor
+  \frac{\alpha_{\ell,t}P}{t k_{d_\ell}}\right\rfloor
+\]
+groups of size $t k_{d_\ell}$. All groups fit because $\sum\alpha\le1$, each has size at most $U/H$, and for the fixed finite list the rounding loss is $o(P)$. Further $d_\ell=\log_\ell R-O_\ell(\log\log R)$. There are $(P-1)g_{\ell,t}k_{d_\ell}=(\beta_{\ell,t}+o(1))P^2$ remaining factors from each pair, possibly including some units for $t=1$. The even case is exact. In the odd case, the coefficient distribution from Lemma~\ref{chain} concentrates at $s=d_\ell/2+o(d_\ell)$ by the digit-sum Chebyshev estimate in \cite{primary}; it has only $o(k_{d_\ell})$ exceptions and units. Thus the logarithms cluster at $(t/2)\log R$ with relative error tending to zero. Finite union and exact block orders establish the sufficient profile and entropy assertion. For necessity, take disjoint shrinking windows around distinct $t/2$ for each $\ell$; their total logarithmic contribution is $(\frac12\sum t\beta+o(1))P^2\log R$, so the upper bound forces $\sum t\beta\le1$.
+\section{Exact examples and verification}
+At $P=49,Q=1681$ two active groups of sizes 24, with four active-leaf copies, produce precisely
+\[
+ (\mathbb Z/4\mathbb Z)^{24}\oplus(\mathbb Z/3\mathbb Z)^{48}.
+\]
+At $P=121,Q=6889$ the groups $(\ell,d,t)=(3,4,2),(2,3,6)$ with two copies yield $(\mathbb Z/9)^{78}\oplus(\mathbb Z/8)^{12}$. At $P=169,Q=22801$ the verified groups $(7,3,2),(3,3,4)$ with two copies give $(\mathbb Z/7)^{112}\oplus(\mathbb Z/9)^{24}$. These are exact primary direct sums; other selected factors are units. The verifier independently reverses the hyperplane enumeration, constructs both augmentation maps, tests both product identities and exact local and integer Smith forms, and carries out actual CRT incidence and sparse integral pivot checks for seven grid selections. All 63,050 chain-matrix entries, 20 direct integer Smith forms, 22 local Smith forms, 149,112 retained-point checks, 147,558 unit pivots and 1,554 residual rows and 34 exact allocation-bound tests pass.
+
+The sharp total-order bound, point--hyperplane Smith distribution and elementary unit elimination are credited inputs. The distinct conclusion is the exact half-integer profile feasibility theorem and entropy-sharp high-rank homocyclic branch. There is no claim regarding other real-valued scales, exact arbitrary-group realization at these ranks, the archived false numerical inequality, general Schanuel, Lean verification or exhaustive global priority. AI assistance was used for proof development, computation and manuscript preparation.
+\begin{thebibliography}{9}
+\bibitem{csx} D. B. Chandler, P. Sin and Q. Xiang, \emph{The invariant factors of the incidence matrices of points and subspaces in PG(n,q) and AG(n,q)}, Trans. Amer. Math. Soc. 358 (2006), 4935--4957, \href{https://arxiv.org/abs/math/0312506}{arXiv:math/0312506}.
+\bibitem{replay} X. Wang, \emph{Cycle replay and sharp saturated entropy for two-prime fixed-depth Tate grids}, fixed repository commit \href{https://github.com/vexpaer/justsomepaper/commit/519674a06c6f712eb9dfe841769c24ec00a1de75}{519674a0}, December 2026.
+\bibitem{entropy} X. Wang, \emph{Sharp uniform Smith entropy via cycle-space projection}, fixed repository commit \href{https://github.com/vexpaer/justsomepaper/commit/b65dbbae58220e4b801fa36ea702778569d27bfd}{b65dbbae}, December 2026.
+\bibitem{primary} X. Wang, \emph{Prime-primary sharp Smith entropy via projective hyperplane designs in fixed-depth Tate grids}, fixed repository commit \href{https://github.com/vexpaer/justsomepaper/commit/c6177b0a74d85208d28c3cdb10d7adb7517deb1a}{c6177b0a}, December 2026.
+\end{thebibliography}
+\end{document}

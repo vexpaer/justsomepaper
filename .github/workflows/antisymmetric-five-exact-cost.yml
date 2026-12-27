@@ -1,0 +1,51 @@
+name: Exact five-dimensional antisymmetric entanglement cost
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/antisymmetric-ququart-exact-cost/five-dimensional/**'
+      - '.github/workflows/antisymmetric-five-exact-cost.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay exact sector, signed pairing and finite-power coefficients
+        working-directory: papers/antisymmetric-ququart-exact-cost/five-dimensional
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS
+          python -m pip install sympy==1.14.0
+          python verify_five_lift.py | diff -u exact-replay.log -
+          mkdir release
+          cp antisymmetric-ququint-exact-cost.pdf release/
+          zip -q release/antisymmetric-ququart-exact-cost-v1.1.0-source.zip SHA256SUMS README.md PRIORITY.md CITATION.cff antisymmetric-ququint-exact-cost.tex antisymmetric-ququint-exact-cost.pdf verify_five_lift.py exact-replay.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: antisymmetric-ququint-exact-cost
+          if-no-files-found: error
+          path: papers/antisymmetric-ququart-exact-cost/five-dimensional/release/*
+  release:
+    if: github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: antisymmetric-ququint-exact-cost
+      - name: Publish verified first release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=antisymmetric-ququart-exact-cost-v1.1.0
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 0; fi
+          gh release create "$tag" antisymmetric-ququint-exact-cost.pdf "$tag-source.zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Exact antisymmetric entanglement cost in dimensions four and five v1.1.0" --notes "Proves one-ebit LOCC entanglement cost and sharp all-copy physical purity in local dimension five, extending the exact dimension-four result. Gives sharp finite powers through four, three, two and two copies in dimensions six, seven, eight and nine. Higher asymptotic costs are not settled. Exact replay, no Lean coverage."

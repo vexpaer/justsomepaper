@@ -1,0 +1,51 @@
+name: Werner-Holevo finite-dimensional tensor purity
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/werner-holevo-three-copy-all-dimensions/mixed-purity-bound/**'
+      - '.github/workflows/werner-holevo-mixed-purity-bound.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay finite-dimensional dual certificate
+        working-directory: papers/werner-holevo-three-copy-all-dimensions/mixed-purity-bound
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS
+          python3 verify.py
+          mkdir release
+          cp werner-purity.pdf release/
+          zip -q release/werner-holevo-three-copy-all-dimensions-v1.36.0-source.zip SHA256SUMS README.md PRIORITY.md werner-purity.pdf werner-purity.tex verify.py replay.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wh-mixed-purity-bound
+          if-no-files-found: error
+          path: papers/werner-holevo-three-copy-all-dimensions/mixed-purity-bound/release/*
+  release:
+    if: github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: wh-mixed-purity-bound
+      - name: Publish verified supplement
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=werner-holevo-three-copy-all-dimensions-v1.36.0
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 0; fi
+          gh release create "$tag" werner-purity.pdf "$tag-source.zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Werner-Holevo tensor norms v1.36.0: finite-dimensional purity bounds" --notes "Dimension-sensitive purity and entanglement-cost lower bounds for heterogeneous antisymmetric tensors, an exact two-sided witness barrier, and strict PPT/SEP separation at unbounded lengths in two regimes. Exact rational replay, no new Lean claim."
+

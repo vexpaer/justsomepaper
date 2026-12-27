@@ -1,0 +1,371 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\SDP}{\mathrm{SDP}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\rank}{\mathrm{rank}}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\im}{\mathrm{im}}
+\newcommand{\STS}{\mathrm{STS}}
+\newcommand{\GHZ}{\mathsf{GHZ}}
+
+\title{Strict Separation of Negative-Type Ptolemaic Geometry from the SDP Ceiling on the Johnson Graph $J(7,3)$}
+\author{Ximing Wang}
+\date{December 14, 2026}
+
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In the Euclidean geometry program for the asymptotic spectrum of tensors (OpenAI Preprint 379; Zhou, \texttt{arXiv:2611.38525v3}; Tomar, \texttt{hexagon:2612.00226v4}), the asymptotic multipartite $\GHZ$-entanglement cost and asymptotic rank of the multipartite tensor $T_G$ associated with a graph $G$ are governed by the asymptotic graph parameter $\tau(G) = \Gamma_{\F}(G)$, sandwiched between tree/metric lower bounds and the semidefinite relaxation $\SDP(G)$. For Johnson graphs $J(v,3)$ with $v \equiv 1,3 \pmod{6}$ and $v \ge 9$, Lu--Teirlinck large sets of Steiner triple systems give, via Tomar's spectral mass and grouping inputs, $\tau(J(v,3)) = \SDP(J(v,3)) = \binom{v}{2}(v-2)^2/4$. The unique sporadic exception $v = 7$ was posed explicitly as an open problem by Tomar (\texttt{hexagon:2612.00226v4}, Section~10.2, p.~52): is $\tau(J(7,3)) = \frac{525}{4} = \SDP(J(7,3)) = \kappa_m(J(7,3))$?
+
+We resolve this problem for the entire class of negative-type Ptolemaic pseudometrics. First, we prove the \emph{Ptolemaic Danzer--Gr\"unbaum Theorem} (Theorem~\ref{thm:pdg}): the maximum number of distinct points whose squared Euclidean distance is a Ptolemaic metric is $3$ in $\R^2$, $4$ on $S^2 \subset \R^3$, $4$ in $\R^3$, and $5$ on $S^3 \subset \R^4$, all sharp via regular simplices. Second, we prove two exact Schur-product identities over $\Q$ on the $70$-dimensional affine slice $\{M \in \mathrm{Sym}^2(V_{14a}) : \diag(M) = \frac{1}{2}\mathbf{1}\}$ of the $J(7,3)$ Bose--Mesner algebra, forcing any extremal negative-type Ptolemaic pseudometric to satisfy $P_{V_6} M^{\circ 2} = P_{V_{14b}} M^{\circ 2} = 0$, which collapses its embedding dimension from $14$ to $r \le 4$ on $S^{r-1}(1/\sqrt{2})$. Combining this rank collapse with Theorem~\ref{thm:pdg}, Cayley's 1850 non-existence of three pairwise-disjoint $\STS(7)$s, and exhaustive verification over all $30$ Fano planes establishes the unconditional strict separation
+\[
+\kappa_{\mathrm{neg}\cap P}(J(7,3)) < \frac{525}{4} = \SDP(J(7,3)) = \kappa_m(J(7,3)).
+\]
+In particular, no Euclidean ($\ell_2$) or tree embedding attains $\frac{525}{4}$, and under Zhou's Spectral SPN Conjecture (\texttt{arXiv:2611.38525v3}, Problem~8.1) together with the $\mathrm{CAT}(0)$ wire-price theorem (Preprint~379), $\Gamma_{\F}(J(7,3)) < \frac{525}{4}$ over every field $\F$. All algebraic identities and combinatorial obstructions are verified in exact integer/rational arithmetic (\texttt{verify\_round26.py}). \emph{Formalization status: Unformalized.}
+\end{abstract}
+
+\section{Introduction and the Five-Step Reduction Chain}
+
+A central theme of the recent ``Euclidean geometry in the asymptotic spectrum of tensors'' program---initiated by OpenAI Preprint~379 (November~24, 2026) and developed by Zhou~\cite{Zhou26} and Tomar~\cite{Tomar26}---is that every point $\phi$ in Strassen's asymptotic spectrum of tensors induces a $\mathrm{CAT}(0)$ (in particular, Ptolemaic) pseudometric $d^{(\phi)}$ on any finite vertex set $V$, linking asymptotic tensor rank and asymptotic multipartite $\GHZ$-entanglement conversion rates to metric geometry and semidefinite programming.
+
+For a finite simple graph $G = (V, E)$, let $T_G$ be the $|V|$-party tensor with one bipartite wire $\mathsf{EPR}_e$ per edge, with all incident wire factors grouped at each vertex. Its asymptotic rank exponent is denoted by $\Gamma_{\F}(G)$ in Zhou~\cite{Zhou26} and by $\tau(G)$ in Tomar~\cite{Tomar26}. Grouping into three blocks gives a different, three-party tensor and is used only for the lower bound. In the normalization of Tomar~\cite{Tomar26}, the quadratic capacity of a pseudometric $d : V \times V \to \R_{\ge 0}$ is
+\[
+C(d) \;:=\; 2 \max_{\mu \in \Delta(V)} \sum_{x, y \in V} \mu(x)\mu(y)\,d(x, y),
+\]
+where $\Delta(V)$ is the probability simplex on $V$. Let $\mathcal{M}_{\mathrm{met}}$, $\mathcal{M}_{\mathrm{neg}}$, $\mathcal{M}_{\mathrm{CAT(0)}}$, and $\mathcal{M}_{\mathrm{neg}\cap P}$ denote, respectively, the cones of pseudometrics, negative-type pseudometrics ($u^T D u \le 0$ for all $u \in \mathbf{1}^\perp$), $\mathrm{CAT}(0)$ pseudometrics, and negative-type Ptolemaic pseudometrics on $V$. The associated graph parameters are
+\[
+\kappa_{\mathcal{C}}(G) \;:=\; \sup\Bigl\{\sum_{\{x,y\}\in E} d(x,y) : d \in \mathcal{C},\; C(d) \le 1\Bigr\},
+\]
+Write $\kappa_m(G) := \kappa_{\mathcal{M}_{\mathrm{met}}}(G)$ and use $\SDP$ in Tomar's sense (Theorem~8.18 of~\cite{Tomar26}); Section~10.2 there proves $\SDP(J(7,3))=\kappa_m(J(7,3))=525/4$. Every $\mathrm{CAT}(0)$ pseudometric is Ptolemaic~\cite{FoertschLytchakSchroeder07}, and every point in the asymptotic spectrum yields a $\mathrm{CAT}(0)$ wire-price pseudometric (Preprint~379;~\cite{Zhou26,Tomar26}), while Zhou's \emph{Spectral SPN Conjecture} (\cite{Zhou26}, Problem~8.1; not Tomar's hypothesis~(H14), which is the quadratic mass inequality) asks whether every spectral wire-price pseudometric is also of negative type, i.e., lies in $\mathcal{M}_{\mathrm{neg}\cap P}$.
+
+\paragraph{The $J(7,3)$ Open Problem.}
+For the Johnson graph $J(v, 3)$ (vertices $\binom{[v]}{3}$, adjacent when $|A \cap B| = 2$), the edges on the $3$-element subsets partition naturally into $\binom{v}{2}$ edge-disjoint cliques $Q_{ij} = \{A \in \binom{[v]}{3} : \{i,j\} \subset A\} \cong K_{v-2}$. Tomar~\cite[Section~8.6(d), p.~38]{Tomar26} showed that for all $v \equiv 1,3 \pmod{6}$ with $v \ge 9$, the existence of a large set $\mathrm{LS}(v)$ of $v-2$ pairwise-disjoint Steiner triple systems $\STS(v)$ (Lu--Teirlinck~\cite{Lu83,Teirlinck91}) yields a $(v-2)$-coloring in which every clique $Q_{ij}$ is rainbow. Using Tomar's (H13) and (H14) gives
+\[
+\tau(J(v,3)) \;=\; \SDP(J(v,3)) \;=\; \binom{v}{2}\frac{(v-2)^2}{4}.
+\]
+For $v = 7$, Cayley~\cite{Cayley1850} proved in 1850 that no large set $\mathrm{LS}(7)$ exists (at most $2$ of the $30$ Fano planes on $[7]$ are pairwise disjoint). Tomar~\cite[Section~10.2, p.~52]{Tomar26} explicitly asked whether $\tau(J(7,3))$ nevertheless attains the SDP and metric ceiling $525/4$.
+Tomar noted that the $S_7$-invariant negative-type metric $\bar{D} = \frac{5}{8}A_1 + \frac{5}{12}A_2 + \frac{5}{8}A_3$ achieves $C(\bar{D}) = 1$ and $\sum_{E(J(7,3))} \bar{D} = \frac{525}{4}$, while $3$-colorings cannot attain $\frac{525}{4}$ because no $3$-coloring assigns all $21$ cliques the ordered profile $(2,2,1)$. However, arbitrary high-dimensional negative-type Ptolemaic (including squared Euclidean and Hilbert-sphere cases when their distances are Ptolemaic metrics) embeddings remained open.
+
+\paragraph{Explicit Five-Step Reduction Chain.}
+To keep the link between quantum information, tensor geometry, and our theorems completely transparent, we record the full reduction chain:
+\begin{enumerate}
+\item \textbf{Original Problem (Quantum Information / Asymptotic Spectrum):} Does the asymptotic $\GHZ$-entanglement / Strassen asymptotic-rank parameter $\tau(J(7,3)) = \Gamma_{\F}(J(7,3))$ of the Johnson graph $J(7,3)$ attain the SDP and metric upper bound $\frac{525}{4}$, or is it strictly smaller?
+\item \textbf{Tensor Object:} The $35$-party graph tensor / quantum entanglement network $T_{J(7,3)}$ with $210$ edges (equivalently, $21$ edge-disjoint $K_5$ pair-cliques $Q_{ij}$).
+\item \textbf{Allowed Transformations:} Asymptotic SLOCC / tensor restriction ($\le$) and asymptotic degeneration ($\trianglelefteq$) on $T_{J(7,3)}^{\otimes n}$ as $n \to \infty$, evaluated by spectral points $\phi \in \Delta(\mathrm{Ten}_{\F})$ via their wire-price pseudometrics $d^{(\phi)}$ (normalized to capacity $C(d^{(\phi)}) \le 1$).
+\item \textbf{Concrete Geometric Inequality:} Every negative-type Ptolemaic pseudometric $d$ on $V(J(7,3))$ with $C(d) \le 1$ satisfies both exact Schur-product identities
+\begin{align*}
+Q_{11}(D) &= -7\,\Tr(P_{V_6} M^{\circ 2}) - 12\,\Tr(P_{V_{14b}} M^{\circ 2}) \ge 0, \\
+Q_{13}(D) &= -14\,\Tr(P_{V_6} M^{\circ 2}) - 9\,\Tr(P_{V_{14b}} M^{\circ 2}) \ge 0
+\end{align*}
+when $\sum_E d = \frac{525}{4}$, forcing rank collapse $r \le 4$ on $S^{r-1}(1/\sqrt{2})$, where the Ptolemaic Danzer--Gr\"unbaum bound ($m \le r+1 \le 5$) reduces $d$ to an affine-independent finite coloring contradicting Cayley's theorem and the ordered-$(2,2,1)$ obstruction.
+\item \textbf{Conclusion for the Original Problem:} Unconditionally, $\kappa_{\mathrm{neg}\cap P}(J(7,3)) < \frac{525}{4} = \SDP(J(7,3)) = \kappa_m(J(7,3))$. Conditionally on Zhou's Spectral SPN Conjecture (\cite{Zhou26}, Problem~8.1), $\Gamma_{\F}(J(7,3)) < \frac{525}{4}$ over every field $\F$, isolating $v = 7$ as the unique sporadic gap among all $v \equiv 1,3 \pmod{6}$, $v \ge 7$.
+\end{enumerate}
+
+\paragraph{Asymptotic vs.\ Finite-Copy Scope and Verification.}
+All conclusions for $\Gamma_{\F}(J(7,3))$ and $\tau(J(7,3))$ are strictly \emph{asymptotic} ($n \to \infty$ tensor powers); no finite-copy rank or single-copy SLOCC claim is made. Theorems~\ref{thm:pdg} and~\ref{thm:j73} are completely unconditional; Corollary~\ref{cor:spn} explicitly records its dependence on Zhou's Spectral SPN Conjecture. The accompanying script \texttt{verify\_round26.py} executes seven self-contained verification suites in exact integer and \texttt{Fraction} arithmetic over $\Q$ with zero floating-point approximation. No Lean~4 formalization has been written (\emph{Unformalized}).
+
+\section{The Ptolemaic Danzer--Gr\"unbaum Theorem}
+
+Danzer and Gr\"unbaum~\cite{DanzerGrunbaum62} proved in 1962 that a set of points in $\R^d$ whose pairwise angles are all at most $90^\circ$ (equivalently, whose squared Euclidean distance $D(x,y) = \|x-y\|_2^2$ satisfies the triangle inequality) has cardinality at most $2^d$, with equality uniquely for the vertices of a $d$-dimensional rectangular box. Imposing the \emph{Ptolemaic inequality} on the squared Euclidean distance
+\begin{equation}\label{eq:sq-ptolemy}
+D(x_1, x_2)\,D(x_3, x_4) \;\le\; D(x_1, x_3)\,D(x_2, x_4) + D(x_1, x_4)\,D(x_2, x_3)
+\end{equation}
+eliminates all rectangular boxes and collapses the maximum cardinality all the way down to the simplex bound $d+1$ in dimensions $d = 2, 3$ (and $r+1$ on $S^{r-1}$ for $r \le 4$).
+
+\begin{theorem}[Ptolemaic Danzer--Gr\"unbaum Theorem]\label{thm:pdg}
+Let $X$ be a finite set of distinct points in a Euclidean space or sphere whose squared Euclidean distance $D(x,y) = \|x-y\|_2^2$ is a Ptolemaic metric (i.e., satisfies both the triangle inequality and~\eqref{eq:sq-ptolemy} for every $4$-tuple). Then:
+\begin{enumerate}
+\item[(a)] If $X \subset \R^2$, then $|X| \le 3$.
+\item[(b)] If $X \subset \R^3$, then $|X| \le 4$.
+\item[(c)] For every $r \ge 2$, if $X \subset S^{r-1}(R) \subset \R^r$ is a sphere of radius $R > 0$, then $|X| \le m(\R^{r-1}) + 1$, where $m(\R^d)$ is the maximum cardinality in $\R^d$. In particular, $|X| \le 4$ on $S^2 \subset \R^3$ and $|X| \le 5$ on $S^3 \subset \R^4$.
+\end{enumerate}
+The stated numerical bounds in dimensions at most three and on $S^2,S^3$ are sharp, attained by regular simplices. The spherical relation in (c) is an equality in all dimensions, as shown below.
+\end{theorem}
+
+\begin{proof}
+\textbf{Part (a) ($\R^2$).}
+The triangle inequality for $D(x,y) = \|x-y\|_2^2$ is equivalent to $\angle xyz \le 90^\circ$ for every distinct triple $x,y,z \in X$. By Danzer--Gr\"unbaum~\cite{DanzerGrunbaum62}, $|X| \le 4$, and $|X| = 4$ occurs only when $X$ forms the vertices of a rectangle with side lengths $a, b > 0$ and diagonal $\sqrt{a^2+b^2}$. For a rectangle,~\eqref{eq:sq-ptolemy} on the diagonals requires $(a^2+b^2)^2 \le a^4 + b^4$, contradicting $2a^2 b^2 > 0$. Hence $|X| \le 3$.
+
+\medskip
+\noindent\textbf{Part (c) (Spherical inversion $S^{r-1} \to \R^{r-1}$).}
+Suppose $X = \{x_1, \dots, x_m\} \subset S^{r-1}(R)$ with $m \ge 2$. Apply spherical inversion $\iota$ centered at $x_1$ with radius $1$, mapping $S^{r-1}(R) \setminus \{x_1\}$ bijectively onto an affine hyperplane $H \cong \R^{r-1}$. Setting $y_i = \iota(x_i)$ for $i = 2, \dots, m$, the standard inversion distance identity gives
+\[
+\|y_i - y_j\|_2^2 \;=\; \frac{\|x_i - x_j\|_2^2}{\|x_i - x_1\|_2^2\,\|x_j - x_1\|_2^2}
+\;=\; \frac{D(x_i, x_j)}{D(x_1, x_i)\,D(x_1, x_j)}.
+\]
+For any distinct $i, j, k \ge 2$, the triangle inequality $\|y_i - y_k\|_2^2 \le \|y_i - y_j\|_2^2 + \|y_j - y_k\|_2^2$ is equivalent, upon clearing the positive denominator $D(x_1,x_i)D(x_1,x_j)D(x_1,x_k)$, to
+\[
+D(x_i, x_k)\,D(x_1, x_j) \;\le\; D(x_i, x_j)\,D(x_1, x_k) + D(x_j, x_k)\,D(x_1, x_i),
+\]
+which holds by~\eqref{eq:sq-ptolemy} on $\{x_1, x_i, x_j, x_k\}$. Likewise, for any four distinct indices $i, j, k, \ell \ge 2$, the three products $\|y_i - y_j\|_2^2 \|y_k - y_\ell\|_2^2$ and its pairings share the common positive factor $\prod_{h\in\{i,j,k,\ell\}} D(x_1,x_h)^{-1}$ times the corresponding products for $x_i, x_j, x_k, x_\ell$, so~\eqref{eq:sq-ptolemy} transfers verbatim to $\{y_2, \dots, y_m\} \subset \R^{r-1}$. Hence $m - 1 \le m(\R^{r-1})$.
+
+\medskip
+\noindent\textbf{Part (b) ($\R^3$).}
+Suppose for contradiction that $X \subset \R^3$ has $|X| = 5$ distinct points. By Part~(a), no four points of $X$ are coplanar. By Radon's theorem in $\R^3$, $X$ admits a partition into two nonempty subsets whose convex hulls intersect, yielding two cases:
+
+\emph{Case A ($4 + 1$ partition).} One point $p \in X$ lies in the convex hull of the other four: $p = \sum_{i=1}^4 \lambda_i a_i$ with $\lambda_i \ge 0$, $\sum \lambda_i = 1$, and $a_i \ne p$. Since $D$ satisfies the triangle inequality, every angle at $p$ is at most $90^\circ$, i.e., $\langle a_i - p, a_j - p \rangle \ge 0$ for all $i, j$. Summing over $i, j$ with weights $\lambda_i \lambda_j$ gives
+\[
+0 \;=\; \Bigl\|\sum_{i=1}^4 \lambda_i (a_i - p)\Bigr\|_2^2 \;=\; \sum_{i,j=1}^4 \lambda_i \lambda_j \langle a_i - p, a_j - p \rangle \;\ge\; \sum_{i=1}^4 \lambda_i^2 \|a_i - p\|_2^2 \;>\; 0,
+\]
+a contradiction.
+
+\emph{Case B ($3 + 2$ partition).} Translate so that the intersection point is the origin $0 \in \R^3$:
+\[
+\sum_{i=1}^3 \lambda_i a_i \;=\; \mu_1 b_1 + \mu_2 b_2 \;=\; 0,
+\qquad \lambda_i > 0,\;\mu_j > 0,\; \sum_{i=1}^3 \lambda_i = \mu_1 + \mu_2 = 1.
+\]
+(Strict positivity $\lambda_i, \mu_j > 0$ holds because no $4$ points are coplanar and no $3$ are collinear.) Let $D_{ij} := \|a_i - b_j\|_2^2$ and define
+\[
+S_A \;:=\; \sum_{i=1}^3 \lambda_i \|a_i\|_2^2 \;=\; \sum_{1 \le i < k \le 3} \lambda_i \lambda_k \|a_i - a_k\|_2^2,
+\qquad
+S_B \;:=\; \mu_1 \|b_1\|_2^2 + \mu_2 \|b_2\|_2^2 \;=\; \mu_1 \mu_2 \|b_1 - b_2\|_2^2.
+\]
+For each $j \in \{1, 2\}$, define $C_j := \sum_{i=1}^3 \lambda_i D_{ij} = S_A + \|b_j\|_2^2$. Since $\mu_1 b_1 + \mu_2 b_2 = 0$, we have $\mu_1 \|b_1\| = \mu_2 \|b_2\|$, whence $S_B = \|b_1\|\|b_2\|$, $\mu_1\|b_1\|_2^2 = \mu_2 S_B$, and $\mu_2\|b_2\|_2^2 = \mu_1 S_B$. Consequently,
+\begin{align*}
+\mu_1 \mu_2 C_1 C_2 &\;=\; \mu_1 \mu_2 (S_A + \|b_1\|_2^2)(S_A + \|b_2\|_2^2) \\
+&\;=\; \mu_1 \mu_2 S_A^2 + (\mu_1^2 + \mu_2^2) S_A S_B + \mu_1 \mu_2 S_B^2
+\;=\; S_A S_B + \mu_1 \mu_2 (S_A - S_B)^2,
+\end{align*}
+where we used $\mu_1^2 + \mu_2^2 = 1 - 2\mu_1\mu_2$. Now form the weighted sum of~\eqref{eq:sq-ptolemy} over the three quadruples $\{a_i, a_k, b_1, b_2\}$ ($1 \le i < k \le 3$) with weights $\lambda_i \lambda_k \mu_1 \mu_2$:
+\[
+\mathrm{LHS} \;:=\; \sum_{1 \le i < k \le 3} \lambda_i \lambda_k \mu_1 \mu_2 \|a_i - a_k\|_2^2 \|b_1 - b_2\|_2^2 \;=\; S_A S_B,
+\]
+\[
+\mathrm{RHS} \;:=\; \sum_{1 \le i < k \le 3} \lambda_i \lambda_k \mu_1 \mu_2 \bigl(D_{i1} D_{k2} + D_{i2} D_{k1}\bigr)
+\;=\; \mu_1 \mu_2 C_1 C_2 - \mu_1 \mu_2 \sum_{i=1}^3 \lambda_i^2 D_{i1} D_{i2}.
+\]
+Subtracting yields the exact weighted Ptolemy deficit
+\begin{equation}\label{eq:weighted-ptolemy}
+\mathrm{LHS} - \mathrm{RHS} \;=\; \mu_1 \mu_2 \biggl(\sum_{i=1}^3 \lambda_i^2 D_{i1} D_{i2} - (S_A - S_B)^2\biggr).
+\end{equation}
+By~\eqref{eq:sq-ptolemy}, we must have $\mathrm{LHS} - \mathrm{RHS} \le 0$. We now show the right-hand side of~\eqref{eq:weighted-ptolemy} is strictly positive.
+
+Let $u := b_1 / \|b_1\|$, so $b_1 = \|b_1\| u$ and $b_2 = -\|b_2\| u$, and decompose $a_i = t_i u + a_i^\perp$ with $a_i^\perp \perp u$ and $y_i := \|a_i^\perp\|_2$. Set $u_i := \|b_1\| - t_i$, $v_i := \|b_2\| + t_i$, and $R := \frac{1}{2}\|b_1 - b_2\| = \frac{1}{2}(u_i + v_i)$.
+\begin{itemize}
+\item From $\angle a_i b_1 b_2 \le 90^\circ$ and $\angle a_i b_2 b_1 \le 90^\circ$, we have $u_i \ge 0$ and $v_i \ge 0$, so $0 \le \sqrt{u_i v_i} \le \frac{1}{2}(u_i + v_i) = R$ by AM--GM.
+\item Define $w_i := \lambda_i y_i$ and $c_i := \lambda_i \sqrt{u_i v_i} \ge 0$. From $\angle b_1 a_i b_2 \le 90^\circ$, we have $\langle a_i - b_1, a_i - b_2 \rangle = y_i^2 - u_i v_i \ge 0$, so $w_i \ge c_i$ and $z_i := \lambda_i(y_i^2 - u_i v_i) = (w_i^2 - c_i^2)/\lambda_i \ge 0$. Moreover, $y_i > 0$ for all $i$ (if $y_i = 0$, then $u_i v_i = 0$ forces $a_i \in \{b_1, b_2\}$, contradicting distinctness). Using $\sum \lambda_i t_i = 0$, we compute
+\[
+\sum_{i=1}^3 z_i \;=\; \sum_{i=1}^3 \lambda_i \bigl(y_i^2 + t_i^2 - \|b_1\|\|b_2\| + (\|b_2\| - \|b_1\|)t_i\bigr) \;=\; S_A - S_B \;\ge\; 0.
+\]
+\item For each $i \ne k$, the acute-angle conditions $\angle a_i b_1 a_k \le 90^\circ$ and $\angle a_i b_2 a_k \le 90^\circ$ read $\langle a_i^\perp, a_k^\perp \rangle + u_i u_k \ge 0$ and $\langle a_i^\perp, a_k^\perp \rangle + v_i v_k \ge 0$. Hence
+\[
+\langle \lambda_i a_i^\perp, \lambda_k a_k^\perp \rangle \;\ge\; -\lambda_i \lambda_k \min(u_i u_k, v_i v_k) \;\ge\; -\lambda_i \lambda_k \sqrt{u_i u_k v_i v_k} \;=\; -c_i c_k.
+\]
+Since $\lambda_1 a_1^\perp + \lambda_2 a_2^\perp + \lambda_3 a_3^\perp = 0$, expanding $w_3^2 = \|\lambda_1 a_1^\perp + \lambda_2 a_2^\perp\|_2^2$ gives $w_3^2 \ge w_1^2 + w_2^2 - 2c_1 c_2$, and similarly $w_2^2 \ge w_1^2 + w_3^2 - 2c_1 c_3$. Adding these two inequalities yields $w_1^2 \le c_1(c_2 + c_3)$, and cyclically $w_i^2 \le c_i(c_j + c_k)$. Note that $w_i > 0$ forces $c_i > 0$, and $c_i^2 \le w_i^2 \le c_i(c_j + c_k)$ gives $c_j + c_k - c_i \ge 0$.
+\item Consequently, for each $i$ (with $\{j, k\} = \{1,2,3\} \setminus \{i\}$),
+\[
+z_i \;=\; \frac{w_i^2 - c_i^2}{\lambda_i} \;\le\; \frac{c_i(c_j + c_k - c_i)}{\lambda_i} \;=\; \sqrt{u_i v_i}\,(c_j + c_k - c_i) \;\le\; R\,(c_j + c_k - c_i).
+\]
+Summing over $i = 1, 2, 3$ yields $0 \le S_A - S_B = \sum_{i=1}^3 z_i \le R(c_1 + c_2 + c_3)$, and Cauchy--Schwarz gives
+\[
+(S_A - S_B)^2 \;\le\; 3 R^2 (c_1^2 + c_2^2 + c_3^2) \;\le\; 3 R^2 (w_1^2 + w_2^2 + w_3^2).
+\]
+\item Finally, $D_{i1} D_{i2} = (y_i^2 + u_i^2)(y_i^2 + v_i^2) = (y_i^2 - u_i v_i)^2 + y_i^2 (u_i + v_i)^2 = (y_i^2 - u_i v_i)^2 + 4 R^2 y_i^2 \ge 4 R^2 y_i^2$. Substituting into~\eqref{eq:weighted-ptolemy} gives
+\[
+\sum_{i=1}^3 \lambda_i^2 D_{i1} D_{i2} - (S_A - S_B)^2
+\;\ge\; (4 - 3) R^2 (w_1^2 + w_2^2 + w_3^2) \;=\; R^2 (w_1^2 + w_2^2 + w_3^2) \;>\; 0,
+\]
+contradicting $\mathrm{LHS} - \mathrm{RHS} \le 0$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proposition}[Higher-dimensional constructions and exact inversion]\label{prop:high}
+Let $m(\R^d)$ be the supremal cardinality for squared Euclidean Ptolemaic metrics, and define $m(S^d)$ analogously for squared chord distances. Then $m(S^d)=1+m(\R^d)$. For every $d\ge4$, $m(\R^d)\ge d+2$; hence already $m(S^4)\ge7$. Moreover
+\[
+ m(S^{d-1})\ \ge\ \left\lfloor \exp(d/144)\right\rfloor .
+\]
+\end{proposition}
+\begin{proof}
+The upper inequality for the spherical relation is Theorem~\ref{thm:pdg}(c).
+For the reverse, translate any finite admissible set $X\subset\R^d$ so $0\in X$ and use the inverse stereographic map
+\[
+ u_t(x)=\frac{(2t x,t^2\|x\|^2-1)}{1+t^2\|x\|^2}, \qquad u_t(\infty)=(0,\dots,0,1).
+\]
+Write $D_{xy}=\|x-y\|^2$ and $a_x=1+t^2D_{x0}$. The new squared distances are $4t^2D_{xy}/(a_xa_y)$ and $4/a_x$ to $\infty$. For four finite points, Ptolemy has the same factor on every product; with $\infty$, it becomes a triangle inequality on $X$. For a finite triple, clearing denominators in the triangle inequality gives $D_{xy}a_z\le D_{xz}a_y+D_{yz}a_x$: the constant terms are the original triangle inequality and the $t^2$ terms are Ptolemy with $0$ (also valid when an index repeats). For a triple with $\infty$, the inequalities with a north-pole edge on the left become $D_{y0}\le D_{xy}+D_{x0}$ and its transpose. The remaining inequality $t^2D_{xy}\le a_x+a_y$ holds for all pairs if $t>0$ is sufficiently small. This gives exactly one extra point.
+
+For the $d+2$ construction, use $d$ regular-simplex vertices of squared radius $d-1$ in one hyperplane and two unit antipodes on its orthogonal line. Within the first block all squared distances are $2d$, within the pair the squared distance is $4$, and between blocks it is $d$. The triangle inequalities reduce to $2d\le2d$ and $4\le2d$. For a quadruple with two points in each block the three products are $8d,d^2,d^2$, and the only nontrivial inequality is $8d\le2d^2$, valid for $d\ge4$. All other four-point patterns have three equal products. The simplex bound thus fails in dimension four, where Theorem~\ref{thm:j73}'s rank restriction is essential to this particular proof strategy.
+
+Finally take $N=\lfloor e^{d/144}\rfloor$ independent uniform vertices of $\{-1,1\}^d$. For each pair the Hamming distance lies in $[5d/12,7d/12]$ except with probability at most $2e^{-d/72}$ by Hoeffding's inequality, so the probability of any bad pair is at most $N(N-1)e^{-d/72}<1$. There is therefore a set of $N$ distinct vertices in that band. The ratio of any two nonzero squared distances is at most $7/5<\sqrt 2$, which implies all triangle and Ptolemy inequalities: in the latter the largest product is less than twice the smallest possible product. The points lie on a sphere; rescaling to radius one preserves every inequality.
+\end{proof}
+
+\section{Exact Schur-Product Identities and Strict Separation on \texorpdfstring{$J(7,3)$}{J(7,3)}}
+
+Let $V = \binom{[7]}{3}$ ($|V| = 35$) be the vertex set of $J(7,3)$, and let $A_1, A_2, A_3$ be the adjacency matrices for intersection sizes $|A \cap B| = 2, 1, 0$, respectively ($|E| = 210$ edges in $A_1$). The Bose--Mesner algebra of the Johnson scheme $J(7,3)$ decomposes $\R^{35}$ orthogonally into four $S_7$-irreducible eigenspaces
+\[
+\R^{35} \;=\; V_1 \oplus V_6 \oplus V_{14b} \oplus V_{14a},
+\]
+with exact orthogonal projectors $P_1 = \frac{1}{35}J$ and
+\begin{align*}
+P_{V_6} &\;=\; \frac{6}{35}\Bigl(I + \frac{5}{12}A_1 - \frac{1}{6}A_2 - \frac{3}{4}A_3\Bigr), \\
+P_{V_{14b}} &\;=\; \frac{14}{35}\Bigl(I - \frac{1}{6}A_2 + \frac{1}{2}A_3\Bigr), \\
+P_{V_{14a}} &\;=\; \frac{14}{35}\Bigl(I - \frac{1}{4}A_1 + \frac{1}{6}A_2 - \frac{1}{4}A_3\Bigr).
+\end{align*}
+The eigenvalues of $(A_1, A_2, A_3)$ on $(V_1, V_6, V_{14b}, V_{14a})$ are $(12, 18, 4)$, $(5, -3, -3)$, $(0, -3, 2)$, and $(-3, 3, -1)$, respectively. Moreover, for each of the $21$ pair-cliques $Q_{ij} = \{A \in V : \{i,j\} \subset A\} \cong K_5$, its indicator vector $\mathbf{1}_{Q_{ij}}$ is a degree-$2$ function on the Johnson scheme and therefore satisfies $P_{V_{14a}}\mathbf{1}_{Q_{ij}} = 0$ (verified in exact arithmetic in Suite~1 of \texttt{verify\_round26.py}).
+
+For any symmetric matrix $D \in \R^{35 \times 35}$, define the two $S_7$-invariant Ptolemy sums
+\begin{align*}
+Q_{11}(D) &\;:=\; \sum_{(a,b;c,e) \in \mathcal{Q}_{11}} \bigl(D_{ac} D_{be} + D_{ae} D_{bc} - D_{ab} D_{ce}\bigr), \\
+Q_{13}(D) &\;:=\; \sum_{(a,b;c,e) \in \mathcal{Q}_{13}} \bigl(D_{ac} D_{be} + D_{ae} D_{bc} - D_{ab} D_{ce}\bigr),
+\end{align*}
+where $\mathcal{Q}_{11}$ is the set of $1260$ unordered pairs of edges $\{\{a,b\}, \{c,e\}\} \subset \binom{E(A_1)}{2}$ with all four cross-pairs in $A_2$ (type $(1,1;2,2;2,2)$), and $\mathcal{Q}_{13}$ is the set of $1260$ pairs $(\{a,b\}, \{c,e\}) \in E(A_1) \times E(A_3)$ with all four cross-pairs in $A_2$ (type $(1,3;2,2;2,2)$).
+
+\begin{lemma}[Exact Schur-Product Identities]\label{lem:schur}
+Let $M \in \mathrm{Sym}^2(V_{14a}) \subset \R^{35 \times 35}$ be any symmetric matrix satisfying $\im(M) \subseteq V_{14a}$ and $\diag(M) = \frac{1}{2}\mathbf{1}$, and set $D := \frac{1}{2}J - M$. Let $M^{\circ 2} := (M_{xy}^2)$ denote the Hadamard (Schur) square of $M$. Then
+\begin{align}
+Q_{11}(D) &\;=\; -7\,\Tr(P_{V_6} M^{\circ 2}) - 12\,\Tr(P_{V_{14b}} M^{\circ 2}), \label{eq:q11}\\
+Q_{13}(D) &\;=\; -14\,\Tr(P_{V_6} M^{\circ 2}) - 9\,\Tr(P_{V_{14b}} M^{\circ 2}). \label{eq:q13}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Because $\dim V_{14a} = 14$, the space $\mathrm{Sym}^2(V_{14a})$ has dimension $\binom{15}{2} = 105$. Imposing the $35$ linear equations $\diag(M) = \frac{1}{2}\mathbf{1}$ cuts out a $70$-dimensional affine subspace $\mathcal{A} = M_0 + \mathcal{K}$ over $\Q$, where $M_0 = \frac{5}{4}P_{V_{14a}}$ and $\mathcal{K} = \{X \in \mathrm{Sym}^2(V_{14a}) : \diag(X) = 0\}$ has $\dim \mathcal{K} = 70$. On $\mathcal{A}$, both sides of~\eqref{eq:q11} and~\eqref{eq:q13} are degree-$2$ polynomials in $X \in \mathcal{K}$:
+\begin{enumerate}
+\item At $M = M_0$, $D_0 = \frac{1}{2}J - \frac{5}{4}P_{V_{14a}} = \frac{5}{8}A_1 + \frac{5}{12}A_2 + \frac{5}{8}A_3$, and both sides of~\eqref{eq:q11} and~\eqref{eq:q13} evaluate to $-\frac{875}{16}$.
+\item The linear terms in $X \in \mathcal{K}$ vanish identically on both sides, because $D_0, M_0, P_{V_6}, P_{V_{14b}}$ are $S_7$-invariant and every $X \in \mathcal{K}$ has zero sum over each orbital $A_1, A_2, A_3$ (since $\mathbf{1} \perp V_{14a}$ and $\diag(X) = 0$ force $\Tr(A_k X) = \lambda_k(V_{14a})\,\Tr(X) = 0$).
+\item The associated symmetric bilinear forms on $\mathcal{K} \times \mathcal{K}$ agree identically on all $\binom{71}{2} = 2485$ pairs of an exact integer basis $\{X_1, \dots, X_{70}\}$ of $\mathcal{K}$ (verified in exact integer arithmetic with zero rounding in Suite~3 of \texttt{verify\_round26.py}).
+\end{enumerate}
+Hence~\eqref{eq:q11} and~\eqref{eq:q13} hold identically on $\mathcal{A}$.
+\end{proof}
+
+\begin{theorem}[Strict Separation on $J(7,3)$]\label{thm:j73}
+Every negative-type Ptolemaic pseudometric $d$ on $V(J(7,3))$ with $C(d) \le 1$ satisfies $\sum_{\{x,y\}\in E(J(7,3))} d(x,y) < \frac{525}{4}$. Consequently,
+\[
+\kappa_{\mathrm{neg}\cap P}(J(7,3)) \;<\; \frac{525}{4} \;=\; \SDP(J(7,3)) \;=\; \kappa_m(J(7,3)).
+\]
+In particular, no Euclidean ($\ell_2$) or tree embedding attains $\frac{525}{4}$.
+\end{theorem}
+
+\begin{proof}
+Note first that the feasible set $\mathcal{F} = \{d \in \mathcal{M}_{\mathrm{neg}\cap P} : C(d) \le 1\}$ is compact in $\R^{35\times 35}$: it is closed by definition, and testing $C(d) \le 1$ on $\mu = \frac{1}{2}(\delta_x + \delta_y)$ yields $0 \le d(x,y) \le 1$ for all $x,y$. Hence the supremum $\kappa_{\mathrm{neg}\cap P}(J(7,3))$ is attained, and it suffices to prove that no $d \in \mathcal{F}$ achieves $\sum_E d = \frac{525}{4}$.
+
+Suppose for contradiction that $D = (d(x,y)) \in \mathcal{F}$ satisfies $\sum_{E} D = \frac{525}{4}$.
+
+\medskip
+\noindent\textbf{Step 1 (Spectral reduction to $V_{14a}$).}
+Let $\bar{D} := \frac{1}{|S_7|}\sum_{\sigma \in S_7} \sigma \cdot D$ be the $S_7$-symmetrization of $D$. Then $\bar{D}$ is $S_7$-invariant, of negative type, has $C(\bar{D}) \le 1$ (by convexity of $\max_\mu 2\mu^T D \mu$), and satisfies $\sum_E \bar{D} = \frac{525}{4}$. Write $\bar{D} = \alpha_1 P_1 - \alpha_6 P_{V_6} - \alpha_{14b} P_{V_{14b}} - \alpha_{14a} P_{V_{14a}}$ with $\alpha_6, \alpha_{14b}, \alpha_{14a} \ge 0$. Zero diagonal gives $14\alpha_{14a} = \alpha_1 - 6\alpha_6 - 14\alpha_{14b}$, and testing $C(\bar{D}) \le 1$ on the uniform distribution $\mu = \frac{1}{35}\mathbf{1}$ gives $\frac{2}{35}\alpha_1 \le 1$, i.e., $\alpha_1 \le \frac{35}{2}$. Using the eigenvalues $(12, 5, 0, -3)$ of $A_1$,
+\[
+\frac{525}{4} \;=\; \sum_{E} \bar{D} \;=\; \frac{1}{2}\bigl(12\alpha_1 - 30\alpha_6 + 42\alpha_{14a}\bigr)
+\;=\; \frac{1}{2}\bigl(15\alpha_1 - 48\alpha_6 - 42\alpha_{14b}\bigr)
+\;\le\; \frac{15}{2}\alpha_1 \;\le\; \frac{525}{4}.
+\]
+Equality forces $\alpha_1 = \frac{35}{2}$, $\alpha_6 = \alpha_{14b} = 0$, and $\alpha_{14a} = \frac{5}{4}$, so $\bar{D} = \frac{1}{2}J - \frac{5}{4}P_{V_{14a}}$.
+
+For any $u \in V_6 \oplus V_{14b} \subset \mathbf{1}^\perp$, we have $\frac{1}{|S_7|}\sum_\sigma (\sigma u)^T D (\sigma u) = u^T \bar{D} u = 0$. Since $D|_{\mathbf{1}^\perp} \preceq 0$, every term vanishes, so $(P_{\mathbf{1}^\perp} D P_{\mathbf{1}^\perp}) u = 0$. Thus $P_{\mathbf{1}^\perp} D P_{\mathbf{1}^\perp} = -M$ for some $M \succeq 0$ with $\im(M) \subseteq V_{14a}$. Writing $D = c J + \mathbf{1} b^T + b \mathbf{1}^T - M$ with $b \in \mathbf{1}^\perp$, the uniform distribution gives $c = \frac{\mathbf{1}^T D \mathbf{1}}{35^2} = \frac{\mathbf{1}^T \bar{D} \mathbf{1}}{35^2} = \frac{1}{2}$. For any $u \in \mathbf{1}^\perp$ and small $|\varepsilon|$, $\mu(\varepsilon) = \frac{1}{35}\mathbf{1} + \varepsilon u \in \Delta(V)$ satisfies
+\[
+\frac{1}{2} \;\ge\; \mu(\varepsilon)^T D \mu(\varepsilon) \;=\; \frac{1}{2} + 2\varepsilon (u^T b) - \varepsilon^2 (u^T M u),
+\]
+forcing $u^T b = 0$ for all $u \in \mathbf{1}^\perp$, hence $b = 0$. Therefore $D = \frac{1}{2}J - M$ with $M \succeq 0$, $\im(M) \subseteq V_{14a}$, and $\diag(M) = \frac{1}{2}\mathbf{1}$.
+
+\medskip
+\noindent\textbf{Step 2 (Exact Schur-product vanishing and rank collapse $r \le 4$).}
+Because $D$ is Ptolemaic, every term in $Q_{11}(D)$ and $Q_{13}(D)$ is nonnegative, so $Q_{11}(D) \ge 0$ and $Q_{13}(D) \ge 0$. By the Schur Product Theorem, $M \succeq 0$ implies $M^{\circ 2} \succeq 0$, so $\Tr(P_{V_6} M^{\circ 2}) \ge 0$ and $\Tr(P_{V_{14b}} M^{\circ 2}) \ge 0$. By Lemma~\ref{lem:schur},
+\[
+\Tr(P_{V_6} M^{\circ 2}) \;=\; \Tr(P_{V_{14b}} M^{\circ 2}) \;=\; 0,
+\]
+whence $M^{\circ 2} u = 0$ for all $u \in V_6 \oplus V_{14b}$.
+
+Factor $M_{xy} = \langle v_x, v_y \rangle$ with $v_x \in \R^r$ ($r = \rank(M)$) and $\|v_x\|_2^2 = M_{xx} = \frac{1}{2}$, so $v_x \in S^{r-1}(1/\sqrt{2})$ and $D_{xy} = \frac{1}{2}\|v_x - v_y\|_2^2$. For every pair-clique $Q$, $P_{V_{14a}}\mathbf{1}_Q = 0$ gives both $\sum_{x \in Q} v_x = 0$ and $\mathbf{1}_Q - \mathbf{1}_{Q'} \in V_6 \oplus V_{14b}$ for any two cliques $Q, Q'$. Defining $T_Q := \sum_{x \in Q} v_x v_x^T \in \mathrm{Sym}^2(\R^r)$, we have
+\[
+\|T_Q - T_{Q'}\|_F^2 \;=\; (\mathbf{1}_Q - \mathbf{1}_{Q'})^T M^{\circ 2} (\mathbf{1}_Q - \mathbf{1}_{Q'}) \;=\; 0,
+\]
+so $T_Q = T$ is constant across all $21$ cliques $Q$. Since $T = \sum_{x \in Q} v_x v_x^T$ is a sum of $5$ rank-$1$ matrices whose vectors satisfy $\sum_{x \in Q} v_x = 0$, we have $\rank(T) \le 4$. Summing over all $21$ cliques (each triple $x \in \binom{[7]}{3}$ contains $3$ pairs) yields
+\[
+21\,T \;=\; \sum_{Q} T_Q \;=\; 3 \sum_{x \in V} v_x v_x^T \;=\; 3 S,
+\qquad\text{so}\qquad r = \rank(M) = \rank(S) = \rank(T) \le 4.
+\]
+
+\medskip
+\noindent\textbf{Step 3 (Ptolemaic Danzer--Gr\"unbaum rigidity and combinatorial obstruction).}
+Let $\{p_1, \dots, p_m\} \subset S^{r-1}(1/\sqrt{2})$ be the set of distinct vectors among $\{v_x : x \in V\}$. Since $2 D_{xy} = \|v_x - v_y\|_2^2$ is a Ptolemaic metric on $\{p_1, \dots, p_m\}$ and $r \le 4$, Theorem~\ref{thm:pdg}(c) gives $m \le r + 1 \le 5$. Moreover, $\{p_1, \dots, p_m\}$ must be affinely independent: otherwise they would lie in an affine subspace of dimension $k \le m - 2$, contradicting Theorem~\ref{thm:pdg}(a) for $m = 4$, Theorem~\ref{thm:pdg}(b) for $m = 5$, and $|S^{r-1} \cap \R^1| \le 2$ for $m = 3$. Clearly $m \ge 2$ since $D \ne 0$.
+
+For each clique $Q$, let $n_a(Q) := |\{x \in Q : v_x = p_a\}|$. Then $\sum_{a=1}^m \frac{n_a(Q)}{5} p_a = \frac{1}{5}\sum_{x \in Q} v_x = 0$. By affine independence of $\{p_1, \dots, p_m\}$, the origin has unique barycentric coordinates in $\{p_1, \dots, p_m\}$, so the \emph{ordered} profile $(n_1, \dots, n_m) = (n_1(Q), \dots, n_m(Q))$ is independent of $Q$. Summing over all $21$ cliques gives $3 |\{x : v_x = p_a\}| = 21 n_a$, so $n_a \ge 1$ for every $a \in \{1, \dots, m\}$, with $\sum_{a=1}^m n_a = 5$. Furthermore, since all $p_a$ have equal norm $1/\sqrt{2}$, the relation $n_a p_a = -\sum_{b \ne a} n_b p_b$ implies $n_a \le \sum_{b \ne a} n_b = 5 - n_a$, hence $n_a \le 2$ for every $a$.
+
+Only three ordered profiles $(n_1, \dots, n_m)$ satisfy $m \le 5$, $1 \le n_a \le 2$, and $\sum n_a = 5$:
+\begin{itemize}
+\item $m = 3$, ordered profile $(2, 2, 1)$: the color class of $p_3$ hits every pair-clique once and is therefore one of the $30$ Steiner triple systems $\STS(7)$, while the remaining $28$ triples must be $2$-colored so that every pair-clique has counts $(2, 2)$. Exhaustive backtracking across all $30$ $\STS(7)$s proves no such $2$-coloring exists (Suite~4(b) of \texttt{verify\_round26.py}; $8472$ total MRV nodes).
+\item $m = 4$, ordered profile $(2, 1, 1, 1)$: the three classes of size $1$ per clique form $3$ pairwise-disjoint $\STS(7)$s, impossible by Cayley's theorem~\cite{Cayley1850} (re-verified exhaustively in Suite~4(a)).
+\item $m = 5$, ordered profile $(1, 1, 1, 1, 1)$: the five classes form a large set $\mathrm{LS}(7)$ of $5$ pairwise-disjoint $\STS(7)$s, again impossible by Cayley~\cite{Cayley1850}.
+\end{itemize}
+Every case yields a contradiction, completing the proof.
+\end{proof}
+
+\begin{corollary}[Conditional Resolution of Tomar's $J(7,3)$ Problem]\label{cor:spn}
+Assume Zhou's Spectral SPN Conjecture (\cite[Problem~8.1]{Zhou26}: every spectral wire-price pseudometric is of negative type). Using the three-party grouping theorem and the spectral mass and Ptolemy bounds, over every field $\F$ we have
+\[
+\frac{648}{5} \;\le\; L_3(J(7,3)) \;\le\; \Gamma_{\F}(J(7,3)) \;=\; \tau(J(7,3)) \;<\; \frac{525}{4} \;=\; \SDP(J(7,3)) \;=\; \kappa_m(J(7,3)).
+\]
+\end{corollary}
+
+\begin{proof}
+The upper bound uses the Ptolemy property of spectral wire prices from Preprint~379 and Tomar's quadratic mass bound (his (H14), from Zhou), together with negative type from the additional SPN hypothesis. The lower bound uses Tomar's Proposition~8.2 and its (H13) rectangular matrix multiplication input. For its geometric certificate use the three-class coloring in Suite~6 of \texttt{verify\_round26.py}, giving exact interclass edge counts $(90,36,36)$. Use star arms $(12,12,3)/25$, giving distances $(24,15,15)/25$ and objective $(90\cdot24+72\cdot15)/25=648/5$. The mass objective $4\sum_i a_i p_i(1-p_i)$ is strictly concave, and its maximizing mass is $(5/12,5/12,1/6)$ by the constant-gradient condition; the maximum is one. This star pseudometric is itself Ptolemaic and of negative type by the weighted cut decomposition. In particular the same explicit $648/5$ lower bound on $\kappa_{\mathrm{neg}\cap P}$ is unconditional, and the earlier $2055/16$ witness is retained in the verifier.
+\end{proof}
+
+\begin{remark}[Sharp contrast with $v \ge 9$ and remaining $\mathrm{CAT}(0)$ question]
+Theorem~\ref{thm:j73} isolates $v = 7$ as the unique sporadic exception among all $v \equiv 1,3 \pmod{6}$, $v \ge 7$, within negative-type Ptolemaic geometry, paralleling Cayley's sporadic non-existence of $\mathrm{LS}(7)$ versus Lu--Teirlinck's existence of $\mathrm{LS}(v)$ for all $v \ge 9$. Since non-negative-type $\mathrm{CAT}(0)$ configurations exist on $7$ points (e.g., $T_3 \times T_4$,~\cite[Remark~8.19]{Tomar26}), determining whether $\kappa_{\mathrm{CAT(0)}}(J(7,3)) < \frac{525}{4}$ unconditionally (without negative type) remains an attractive next target.
+\end{remark}
+
+\section{Exact Computational Verification Summary}
+
+Table~\ref{tab:verify} summarizes the seven exact verification suites in \texttt{verify\_round26.py}, all executed in exact integer and \texttt{Fraction} arithmetic over $\Q$ (no floating-point tolerances).
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}clp{8.0cm}c@{}}
+\hline
+Suite & Component & Exact Property Verified & Status \\
+\hline
+1 & Johnson scheme $J(7,3)$ & Idempotence, traces $(1,6,14,14)$, orthogonality, eigenvalues of $A_1,A_2,A_3$, and $P_{V_{14a}}\mathbf{1}_Q = 0$ for all $21$ $K_5$ cliques. & PASS \\
+2 & Tomar extremal metric $\bar{D}$ & $\bar{D} = \frac{1}{2}J - \frac{5}{4}P_{V_{14a}}$, $C(\bar{D})=1$, $\sum_E \bar{D} = \frac{525}{4}$, explicit Ptolemy violations on $\mathcal{Q}_{11}, \mathcal{Q}_{13}$. & PASS \\
+3 & Lemma~\ref{lem:schur} over $\Q$ & Exact integer basis of $70$-dim $\mathcal{K}$; all $\binom{71}{2} = 2485$ bilinear-form entries match identically for $Q_{11}$ and $Q_{13}$. & PASS \\
+4 & Combinatorial obstructions & (a) All $30$ $\STS(7)$s enumerated, $0$ pairwise-disjoint triples (Cayley 1850); (b) $0$ ordered-$(2,2,1)$ $3$-colorings across all $30$ $\STS(7)$s ($8472$ MRV nodes). & PASS \\
+5 & Theorem~\ref{thm:pdg} identities & Exact rational checks of $\mu_1\mu_2 C_1 C_2 = S_A S_B + \mu_1\mu_2(S_A-S_B)^2$, weighted Ptolemy deficit~\eqref{eq:weighted-ptolemy}, and $D_{i1}D_{i2} = \langle a_i-b_1,a_i-b_2\rangle^2 + 4R^2 y_i^2$. & PASS \\
+6 & Explicit lower bounds & a cut of size $126$ and $L_3(J(7,3)) \ge \frac{648}{5} = 129.6$ via explicit $3$-coloring and KKT-verified capacity-$1$ star metric. & PASS \\
+7 & Higher dimension & Exact rational squared distances for the four-dimensional six-point example and its inverse stereographic lift to seven points on $S^4$; larger block examples also replayed. & PASS \\
+\hline
+\end{tabular}
+\caption{Exact integer/rational verification suites in \texttt{verify\_round26.py}.}
+\label{tab:verify}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{Cayley1850}
+A.~Cayley, \emph{On the triadic arrangements of seven and fifteen things}, London, Edinburgh, and Dublin Philos.\ Mag.\ J.\ Sci.\ \textbf{37} (1850), 50--53.
+
+\bibitem{DanzerGrunbaum62}
+L.~Danzer and B.~Gr\"unbaum, \emph{\"Uber zwei Probleme bez\"uglich konvexer K\"orper von P.~Erd\H{o}s und von V.~L.~Klee}, Math.\ Z.\ \textbf{79} (1962), 95--99.
+
+\bibitem{FoertschLytchakSchroeder07}
+T.~Foertsch, A.~Lytchak, and V.~Schroeder, \emph{Nonpositive curvature and the Ptolemy inequality}, Int.\ Math.\ Res.\ Not.\ IMRN (2007), rnm100.
+
+\bibitem{Lu83}
+J.~X.~Lu, \emph{On large sets of disjoint Steiner triple systems, I--III}, J.\ Combin.\ Theory Ser.\ A \textbf{34} (1983), 140--182.
+
+\bibitem{Teirlinck91}
+L.~Teirlinck, \emph{A completion of Lu's determination of the spectrum for large sets of disjoint Steiner triple systems}, J.\ Combin.\ Theory Ser.\ A \textbf{57} (1991), 302--305.
+
+\bibitem{Tomar26}
+T.~S.~Tomar, \emph{Euclidean Prices for Tensors and Graphs}, \texttt{hexagon:2612.00226v4}, December~11, 2026.
+
+\bibitem{Zhou26}
+H.~Zhou, \emph{Asymptotic Spectral Geometry and the Complexity of Tensors}, \texttt{arXiv:2611.38525v3}, December~7, 2026.
+\end{thebibliography}
+
+\end{document}

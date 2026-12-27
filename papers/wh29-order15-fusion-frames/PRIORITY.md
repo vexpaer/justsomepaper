@@ -1,0 +1,34 @@
+# Priority and scope — 2026-12-24
+
+Mathematics: **provisional scoped original contribution**. Independently verified the dimension-29 rank-14 order-15 local family, exact projective extended-Clifford stabilizer, nonconstant invariant, complementary rank-15 family, and the all-dimension nominal Zauner deficit formula. Prior central-rank existence, ordinary parity-derived ECTFFs and the general phase condition are not claimed new.
+
+Primary comparisons:
+- Appleby–Bengtsson–Flammia–Goyeneche [arXiv:1903.06721](https://arxiv.org/abs/1903.06721), Lemma 6, Theorem 7 and equations 43–45: established rank (d±1)/2 WH tight fusion frames and earlier continuous constructions; restricted-defect computations through dimension 16, not the explicit order-15 dimension-29 certificate examined here.
+- Appleby–Flammia–Kopp [arXiv:2609.39192](https://arxiv.org/abs/2609.39192): twisted convolution and ghost r-SICs for admissible ranks r<(d−1)/2, conditional passage to Hermitian configurations; distinct from our central-rank case. [arXiv:2501.03970](https://arxiv.org/abs/2501.03970) is the Stark approach to rank-one SICs.
+- Fickus–Mayo–Watson [arXiv:2103.03192](https://arxiv.org/abs/2103.03192): Naimark-spatial novelty, not claimed by us. Gurevich–Hadani's [Weil representation character analysis](https://web.ma.utexas.edu/users/hadani/selfReducibility.pdf) supplies torus character background; exact power identities also directly checked in the cyclotomic ring.
+
+Targeted public search for rank-14 dimension-29 order-15 WH fusion frames, higher-rank Clifford stabilizers and Zauner all-rank equation counts did not identify an equivalent explicit theorem. Not an exhaustive priority certification; no claim about global unitary equivalence or parameter novelty of the frame itself. The provisional contribution is the explicit certified symmetry/stabilizer branch, not a rank-one SIC solution. Corrected matrix powers and citation titles; strict numerical margins are conservative and explicitly asserted. No Lean or external review claim.
+
+## December 24 follow-up
+
+The [parity/affine supplement](parity-affine/) extends the earlier cyclic count to an order-independent linear bound for pure symplectic subgroups and characterizes equality. The affine fixed-point criterion and dimension-nine nonlocal affine example delimit the nominal bound. The separate WH(31) split-permutation branch is interval certified; central-rank existence is not new (ABFG 2019). Targeted bibliographic comparison against ABFG 2019 and the earlier torus/ghost literature did not locate the exact linear count, affine example or split order-15 certificate. This is provisional scoped priority, not a claim about the rank-one Zauner conjecture, actual nonexistence or general unitary equivalence. The manuscript avoids treating arbitrary projective abelian representations as one-dimensional. Both the frozen R221 interval verifier and new exact audit were replayed.
+
+## R224 follow-up
+The [Zak-affine theorem](zak-affine-cohomology/) distinguishes exact obstruction for true projectors from earlier nominal deficit/abstract affine multiplicities. ABFG 2019 and AFK 2026 concern central-rank examples and ghost r-SIC constructions. Neither establishes this restricted congruence-kernel obstruction. The earlier torsion and parity-affine notes remain cited. Targeted searches did not identify equivalent all-rank non-split anisotropic exclusion; provisional, not exhaustive.
+
+## R240/R241 follow-ups
+See [large-three-primary](large-three-primary/PRIORITY.md) and [full-parity order caps](full-parity-order-caps/PRIORITY.md): scoped new stabilizer obstructions, corrected prior-art and assumptions. No general SIC or Lean claim.
+
+
+R252–R253: see [positive parity](positive-sublattice-parity/PRIORITY.md) and [d63 cyclic ceiling](order-eight-exclusion-d63/PRIORITY.md) for the new scoped exclusion proofs. E/87 retained; Lean pending.
+
+
+## December 26 — Factor-three non-dominant cyclicity
+
+Independent repair of Gemini1 R282: for an odd dimension d=AQ, Q=q^e the full largest-prime power, A=3^a B, a≥1, B≥5, 3∤B and Q<A≤3Q, every odd-order projective unitary Clifford stabilizer subgroup of a WH SIC fiducial is cyclic with order dividing (q−1)/2 or (q+1)/2. Support Parseval and cosine majorant, 29,989 exact scalar comparisons. R283 rank-two claim withheld due to invalid product of tensor character multiplicities. No universal odd stabilizer or SIC existence claim, no Lean. E/88 retained.
+
+[PDF](factor-three-nondominant-cyclicity/paper.pdf) · [TeX](factor-three-nondominant-cyclicity/paper.tex) · [Scope and priority](factor-three-nondominant-cyclicity/PRIORITY.md) · [Verification](factor-three-nondominant-cyclicity/)
+
+## Centered prime-order multiphase capacity (R297–301) — December 27, 2026
+
+See [scope and references](prime-order-multiphase-capacity/PRIORITY.md) and [manuscript](prime-order-multiphase-capacity/paper.pdf). Centered prime-order kernel, exact covariance/Gauss reduction and cyclotomic torus bounds; p=3 nonprincipal and principal cases distinguished, no universal cyclicity. Five frozen verifiers, 28,680 exact coefficient checks and 7,020 independent modes. E/89 retained. Priority remains provisional, scoped to the explicitly proved results.

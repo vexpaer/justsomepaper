@@ -1,0 +1,7 @@
+# Priority and scope
+
+- [Kondra et al., arXiv:2607.27195v1](https://arxiv.org/abs/2607.27195v1), Abstract and Appendix A equations (54)–(55), proves an exponential strong-converse separation under completely PPT-preserving operations for a family of antisymmetric states and explicitly notes no analogous LOCC separation known. We use their trace-distance threshold definitions. The present LOCC proof is not inferred from the PPT separation.
+- [Christandl–Schuch–Winter, arXiv:0910.4151v5](https://arxiv.org/abs/0910.4151v5), Proposition 20 and the subsequent discussion, gives the separable support representation of regularized relative entropy and dimension-uniform lower bounds. The present result squeezes its large-dimension limit to one half bit using the new physical purity theorem.
+- [All-dimensional exact antisymmetric cost, v1.2.0](https://github.com/vexpaer/justsomepaper/releases/tag/antisymmetric-ququart-exact-cost-v1.2.0) supplies the exact physical purity input, not a PPT relaxation. The Schmidt-rank overlap bound is then a direct finite-block inequality; the distillation-side bound uses the standard logarithmic-negativity test, not a new monotone.
+
+Targeted searches for a later matching LOCC exponential separation and for the antisymmetric large-dimension relative entropy limit did not identify earlier matching results. Priority remains provisional. The result does not evaluate the exact finite-dimensional distillation threshold, and does not identify LOCC with PPT or non-entangling channels. No Lean coverage.

@@ -1,0 +1,11 @@
+Exact symbolic Schur templates {'polynomial_templates': 45, 'residual_monomials': 1981}
+walsh 3 2 size 48 exact positive primary list {1: 16, 2: 16}
+walsh 5 3 size 320 exact positive primary list {1: 24, 2: 72, 3: 72, 4: 24}
+projective 3 2 size 432 exact positive primary list {1: 144, 2: 144}
+projective 4 1 size 96 exact positive primary list {2: 24}
+projective 5 1 size 140 exact positive primary list {4: 8, 5: 12, 6: 8}
+Signedness and Schur/Smith checks {'polynomial_templates': 45, 'residual_monomials': 1981, 'signed_positions': 70640272, 'signed_nonzeros': 868142, 'matrix_templates': 7, 'local_smith': 5, 'integer_smith': 1}
+Mean-preserving finite law and heterogeneous direct-sum allocation PASS
+Full CRT (rank 2/3) {'points': 4608, 'pivots': 4560, 'rows': 48}
+Selected CRT (rank 3/5) {'points': 6400, 'pivots': 6390, 'rows': 10}
+ALL CHECKS PASSED

@@ -1,0 +1,114 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.82in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={Ximing Wang}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\tr}{\operatorname{tr}}
+\setlength{\emergencystretch}{3em}
+\title{Eighth-Order Qubit Tight-Frame Sampling at Length Seventeen:\\ Anisotropic Harmonic Cubics and Affine Spectral Certificates}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove the eighth-order squared-Frobenius sampling comparison at length seventeen for every complex qubit unit-norm tight frame. A weighted Bessel inequality exploits all three covariance eigenvalues of the symmetric trace-free third Bloch tensor, allowing anisotropic upper bounds on crossing-collision intersections. Higher collision intersections and row-cubic optimization, together with dependency-preserving rational affine arithmetic, yield a certificate of 138 nonempty spectral boxes and 121,026 integer word-partition inequalities. Combined with the earlier results, all qubit lengths at least seventeen now satisfy the comparison. The arbitrary-PSD and unsquared problems are not asserted.
+\end{abstract}
+
+\begin{theorem}
+Let $u_1,\ldots,u_{17}\in\mathbb C^2$ be unit vectors with $\sum_i u_i u_i^*=17I/2$. Put $B_{ij}=|\langle u_i,u_j\rangle|^2$. Then
+\[
+\sum_{i_1,\ldots,i_8\ \mathrm{distinct}}\prod_{j=1}^{7} B_{i_j i_{j+1}}
+\le \frac{(17)_8}{2^7},
+\]
+where $(n)_8=n(n-1)\cdots(n-7)$.
+\end{theorem}
+
+\section{Spectral setting and a weighted cubic restriction}
+Write $u_iu_i^*=(I+g_i\cdot\sigma)/2$ using the Pauli matrices. Thus $g_i\in\mathbb R^3$, $\|g_i\|=1$ and $\sum_i g_i=0$. For $n=17$, put
+\[
+ Q=\frac{B-I}{n/2-1}=\frac{J+GG^\top-2I}{n-2},\qquad q=\frac{2}{n-2},\qquad\mu_l=\frac{\tr Q^l}{n},
+\]
+where the rows of $G$ are $g_i$. This symmetric stochastic matrix has zero diagonal and entries bounded by $q$. Diagonalize $G^\top G=M$ with ordered eigenvalues $\lambda_1\ge\lambda_2\ge\lambda_3\ge0$, $\sum\lambda_i=n$. The eigenvalues of $Q$ are $1$, $r_i=(\lambda_i-2)/(n-2)$ and $-q$ repeated $n-4$ times, padding with $r_i=-q$ for zero $\lambda_i$. Write $x=\lambda_1/n$, $y=\lambda_2/n$, $z=1-x-y$. The collision probability of a length-eight stationary word must exceed $1-(n)_8/[n(n-2)^7]$. Multiplying the complementary bound by $n[(n-2)/2]^7$ gives the theorem.
+
+Define the symmetric third tensor $T_{ijk}=\sum_a g_{a,i}g_{a,j}g_{a,k}$. For fixed $i$, $\sum_j T_{ijj}=0$ by the unit lengths and zero mean. For fixed $j,k$, apply Bessel's inequality to the vector with entries $g_{a,j}g_{a,k}-M_{jk}/n$ in $\mathbb R^n$, against the orthonormal columns $g_{a,i}/\sqrt{\lambda_i}$ for positive $\lambda_i$. Summing the resulting inequalities over $k$ gives
+\[
+ \sum_{i,k:\lambda_i>0}\frac{T_{ijk}^2}{\lambda_i}
+ \le \sum_{a,k}(g_{a,j}g_{a,k}-M_{jk}/n)^2
+ =\lambda_j-\lambda_j^2/n.
+\]
+Every tensor coefficient containing a zero eigenvalue index vanishes. For nonnegative weights $w_j$, this gives a budget
+\[
+ \sum_{i,j,k}w_j\alpha_i T_{ijk}^2\le
+ B_w:=\sum_j w_j(\lambda_j-\lambda_j^2/n),
+ \qquad 0\le\alpha_i\le1/\lambda_i\quad(\lambda_i>0).
+\]
+This is stronger than using the total cubic Frobenius bound alone.
+
+To bound $\sum_{ijk}h_j k_k T_{ijk}^2$, use symmetry. The budget coefficients for $T_{iii}$, $T_{ijj}$ ($i\ne j$), and $T_{123}$ are respectively
+\[
+ C_i=w_i\alpha_i,\quad C_{ij}=w_j\alpha_i+w_i\alpha_j+w_j\alpha_j,
+ \quad C_*=\sum_{i\ne j} w_j\alpha_i.
+\]
+The objective coefficients are $W_i=h_i k_i$, $W_{ij}=h_j k_j+h_i k_j+h_j k_i$,
+and $W_*=\sum_{i\ne j}h_i k_j$. Set $d_i=\beta C_i-W_i$. For the two indices $j,k$ different from $i$, use $T_{iii}=-T_{ijj}-T_{ikk}$. The certificate for a nonnegative $\beta$ is
+\[
+ \beta C_*\ge W_*,\quad
+ L_i=d_i+\beta C_{ij}-W_{ij}\ge0,\quad
+ R_i=d_i+\beta C_{ik}-W_{ik}\ge0,\quad L_iR_i\ge d_i^2.
+\]
+These three two-by-two PSD conditions and the all-distinct condition imply the objective is at most $\beta B_w$. On a spectral box use $\alpha_i=1/\max(10^{-6},\lambda_i^+)$, upper objective coefficients and an upper budget (the concave quadratic is maximized on each allowed eigenvalue interval). Rational bisection checks the PSD conditions; it is not an optimization oracle. For $h=k=(1,1,1)$ the coefficients are $1,3,6$; the same PSD conditions can certify a lower cost per squared tensor norm, giving an upper bound on $\|T\|_F^2$. Retain also the previous $F-F^2/n^2$ bound with $F=\sum_i\lambda_i^2$ from \cite{qubit}.
+
+\section{Collision pair bounds}
+For $l\ge2$ put
+\[
+ H_l(t)=\sum_{a=0}^{l-1}(t-2)^{l-1-a}(-2)^a,
+ \quad c_l=(1-(-q)^l)/n.
+\]
+Then $Q^l=c_lJ+(-q)^lI+GH_l(M)G^\top/(n-2)^l$. In particular the spectral return moments and the exact local divided-difference formulas of \cite{qutrit} apply with the qubit $r_i$. The pointwise bounds on $Q^2$ are
+\[
+ (Q^2)_{ii}\le\frac{n+\lambda_1-4}{(n-2)^2},\qquad
+ \frac{n-4-\|M-4I\|}{(n-2)^2}\le (Q^2)_{ij}\le
+ \frac{n-4+\|M-4I\|}{(n-2)^2}\ (i\ne j).
+\]
+Intersect the lower bound with zero. Higher powers have entry cap $1/n+\rho^{l-2}(\max_i(Q^2)_{ii}-1/n)$, $\rho=\max(q,r_1)$, by the spectral norm and Cauchy--Schwarz on the nonconstant subspace. For two diagonal returns separated by $s$, use the two marginal caps and
+$\mu_l\mu_g+\rho^s\sqrt{\operatorname{Var}(d_l)\operatorname{Var}(d_g)}$
+with $d_l(i)=(Q^l)_{ii}$ and its spectral second-moment ceiling. Include the polynomial coupling upper option for equal return lengths or two even lengths from \cite{qutrit}.
+
+For crossing events the intersection is $n^{-1}\sum_{ij}(Q^a)_{ij}(Q^b)_{ij}(Q^c)_{ij}$ for the three intervening gaps. If any gap is one, diagonal terms vanish. In the all-one case the numerator after scaling is $n^2+3F+\|T\|_F^2-8n$. If two gaps are one and the third is $l$, set $A_l=(n-2)^l c_l$, $h_i=H_l(\lambda_i)$. Expansion of $(1+g_i\cdot g_j)^2(A_l+g_i^\top H_l(M)g_j)$ and subtraction of diagonal terms gives the upper numerator
+\[
+ A_l(n^2+F-4n)+2\sum_i\lambda_i^2h_i+
+ \sum_{ijk}h_kT_{ijk}^2-4\sum_i\lambda_i h_i
+\]
+divided by $n(n-2)^{l+2}$. Bound the weighted cubic using Section 1. For one gap one and the other gaps $l,m\ge2$, write $h_i=H_l(\lambda_i)$, $k_i=H_m(\lambda_i)$, $A=A_l$, $B=A_m$. The upper numerator before subtracting diagonal terms is
+\[
+ ABn^2+A\sum_i\lambda_i^2k_i+B\sum_i\lambda_i^2h_i+
+ \sum_i\lambda_i^2h_i k_i+\sum_{ijk}h_jk_kT_{ijk}^2.
+\]
+Subtract $2n$ times a lower bound on the mean of $(A+g_i^\top H_l(M)g_i)(B+g_i^\top H_m(M)g_i)$: use its two means' product minus the product of standard deviations using the spectral second-moment ceilings. For identical $l=m$ use Jensen's squared mean. The denominator is $n(n-2)^{1+l+m}$. All expressions follow by summing over the zero-mean Bloch points; the third tensor is precisely the cubic contribution. Other pair upper options use entry caps, diagonal local spectral bounds, and the exact capped row-cubic formula from \cite{qutrit}; weighted Young allows $xyz\le(w_1x^3+w_2y^3+w_3z^3)/3$ when $w_1w_2w_3=1$. When gap one occurs, omit the diagonal of each cube, using $n^{-1}\sum_i d_l(i)^3\ge\mu_l^3$. This supplies 1,934 pair options in the verifier.
+
+\section{Additional quotient-graph intersections}
+A collision subset identifies positions in the eight-letter word; its quotient is a multigraph with edge multiplicities $m_e$ and total multiplicity seven. Its stationary mass is the normalized homomorphism sum
+\[
+ \frac1n\sum_{f:V\to[n]}\prod_{e=uv} Q_{f(u)f(v)}^{m_e}.
+\]
+Distinct quotient vertices need not receive distinct labels. Peeling a leaf of multiplicity $r\ge1$ contributes between $L_2^{r-1}$ and $\min(q^{r-1},q^{r-2}U_2)$ for $r\ge2$ (and one for $r=1$), where $L_2,U_2$ are uniform lower and upper bounds on $(Q^2)_{ii}$. The lower follows by Jensen under the row probability weights, and the upper by the entry cap. In a tree, retain the largest multiplicity edge until the final averaging step, replacing its lower factor by $\mu_2^{r-1}$ or upper by $q^{r-2}\mu_2$.
+
+For a cycle core with $v$ vertices, all edges multiplicity one have mass $\mu_v$. If $R$ is the largest edge multiplicity and $s$ is the sum of deficits $R-m_e$, raise each factor to $R$ at cost $q^{-s}$ and apply Jensen over at most $n(n-1)^{v-1}$ nonzero assignments. The lower factor is $\mu_v^R q^{-s}/(n-1)^{(v-1)(R-1)}$. Alternatively use only the single-multiplicity edges as the reference measure and raise the remaining ones. For $j_0$ repeated edges there are $j_0$ path components; the reference mass is at most $n^{j_0-1}$, giving the second factor $\mu_v^R q^{-[s-(v-j_0)(R-1)]}/n^{(j_0-1)(R-1)}$. For the four-vertex diamond, the simple core mass is $n^{-1}\sum_{ij}Q_{ij}((Q^2)_{ij})^2\ge\mu_3^2$. The same two Jensen arguments apply, with at most $n^{v-1}$ assignments, or $n^{c-1}$ reference mass for $c$ single-edge components. For upper bounds on any cyclic core retain a chosen simple cycle of length $l$ plus trees connecting all other vertices; bound all surplus factors by $q$. The upper factor is $q^{\sum m_e-v}\mu_l$. These are added to the 350 previous rank-three intersection bounds \cite{qubit,qutrit}; the latter include the pointwise off-diagonal $Q^2$ lower bound displayed above. Unclassified lower cores may be assigned zero, since their mass is nonnegative.
+
+\section{Exact dependency-preserving spectral proof}
+On each dyadic rectangle the independent variables $x,y$ have affine representations, and $z=1-x-y$ is represented with the same two independent noises. Approximate a rational expression by $a+bX+cY+R$, $|X|,|Y|\le1$, $|R|\le d$. The four coefficients are rounded at a fixed dyadic scale with the sum of all rounding errors added to $d$. Multiplication of two such forms keeps the first-order terms, enclosing the remainder by $|a_1|d_2+|a_2|d_1+r_1r_2$ where $r_i=|b_i|+|c_i|+d_i$. Powers use the exact binomial remainder. Reciprocal around $a>0$ uses radius remainder $d/a^2+r^2/(a^2(a-r))$ when $a-r>0$. For a positive square root linearize around a rational $s>0$ using
+$\sqrt t=s+(t-s^2)/(2s)-(\sqrt t-s)^2/(2s)$,
+with outward rational square-root interval endpoints. For overlapping min/max branches use the interval hull; when taking the minimum of several valid upper estimates, any selected estimate is itself a valid upper function. Thus actual trace moments and many pair and triple bounds remain correlated to first order, rather than being substituted independently by their scalar extrema.
+
+Enumerate the 877 equality partitions without adjacent repeats. For each box choose nonnegative integer weights on singles, upper pair intersections, lower triples and higher signed intersections. For every word partition the signed weight sum must be at most $D$ times the indicator of at least one collision; $D$ is the maximum of one and all signed sums. Taking expectations, substituting the bounds above, and summing their affine forms gives a rigorous lower bound $(a-|b|-|c|-d)/D$ for the collision probability. The integer row weights were discovered by a numerical LP but the independent replay needs no LP solver. The certificate covers the entire ordered simplex with 164 dyadic leaves (26 infeasible, 138 nonempty). Each nonempty leaf clears the required probability with exact positive gap exceeding $50349/10^9$. All 121,026 word inequalities pass. The dyadic arithmetic itself is also tested by 64,274 exact rational controls. An independent integer quotient-graph contraction on fourteen rational-dot Bloch frames checks all 3,718 signed event estimates per frame (52,052 comparisons). These finite controls are supplementary to the full-domain certificate.
+
+\paragraph{Scope.}
+Together with \cite{qubit,qutrit}, this proves the eighth-order squared-Frobenius comparison for all dimension-two unit-norm tight frames of length at least seventeen, all dimension-three lengths 8,9 and at least 13, and all dimensions at least four. The remaining tight-frame lengths are qubit 8--16 and qutrit 10--12. The general arbitrary-PSD higher-order and unsquared comparisons remain open. No Lean formalization or external acceptance is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{qubit} X. Wang, \emph{Eighth-order qubit tight-frame sampling at $n\ge18$}, 2026. \href{https://github.com/vexpaer/justsomepaper/tree/bcd67a456f987fb7e74ed3a0219da24e0be3e2bf/papers/duchi-m4-frobenius-all-dimensions/order-eight-qubit-tail}{Pinned proof}.
+\bibitem{qutrit} X. Wang, \emph{Eighth-order qutrit tight-frame sampling at length thirteen}, 2026. \href{https://github.com/vexpaer/justsomepaper/tree/bcd67a456f987fb7e74ed3a0219da24e0be3e2bf/papers/duchi-m4-frobenius-all-dimensions/order-eight-qutrit-thirteen}{Pinned proof and exact row bounds}.
+\end{thebibliography}
+\end{document}

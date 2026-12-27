@@ -1,0 +1,120 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang},pdftitle={An exponential strong converse for every isotropic entanglement dilution problem}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\LL}{\mathcal L}
+\emergencystretch=1.5em
+\title{An Exponential Strong Converse for Every Isotropic Entanglement Dilution Problem}
+\author{Ximing Wang}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove an exponential strong converse at the true LOCC entanglement cost for every finite-dimensional isotropic state. At any strictly smaller Bell-pair rate, trace distance from the independent target approaches one exponentially. The qudit cost need not be evaluated for this equality of thresholds. Our earlier pure-block mean-fidelity variational principle turns every supporting line of the true cost into a defective log-Sobolev inequality, uniform in the number of copies. A direct hypercontractive integration and a Schmidt-number test then yield the converse. The result gives the exact exponential strong-converse threshold for two-qubit Bell-diagonal states and for parallel and sequential simulation of depolarizing channels in every dimension.
+\end{abstract}
+
+\section{Statement}
+Let \(\rho_{d,F}=F\Phi_d+(1-F)(I-\Phi_d)/(d^2-1)\) for \(d\ge2\), where \(\Phi_d\) projects onto the normalized maximally entangled vector. Let \(f(F)=E_C(\rho_{d,F})\) in bits. We define trace distance as half the trace norm.
+\begin{theorem}\label{main}
+For every \(R<f(F)\), every sequence of output states \(\tau_N\) obtained by LOCC from at most \(NR+O(1)\) ebits satisfies
+\[
+ \frac12\|\rho_{d,F}^{\otimes N}-\tau_N\|_1\ge1-e^{-\gamma N}
+\]
+for some \(\gamma>0\) and all sufficiently large \(N\). This holds more generally if \(\tau_N\) has Schmidt number at most \(2^{NR+O(1)}\). Thus the exponential strong-converse threshold equals the ordinary asymptotic cost. No closed form for \(f(F)\) in dimension \(d\ge3\) is asserted.
+\end{theorem}
+The inequality is vacuous for nonnegative rates in the separable region. At \(F=1\) the rank bound follows from the maximally entangled overlap bound \(\langle\Phi_d^{\otimes N},\tau_N\rangle\le 2^{NR+O(1)}/d^N\). The rest of the proof treats \(1/d<F<1\).
+
+\section{From true cost to a uniform defective inequality}
+The mean-sector principle for the isotropic twirl \cite{Mean} states that \(f(F)\) is the infimum, over pure blocks of any finite length \(n\), of the entropy per site at prescribed \emph{mean} one-site Bell fidelity \(F\). In particular, \(f\) is convex on the interior of the parameter interval, being the lower convex boundary of the pure-block means and costs. Convexity also follows operationally from local random dilution and typical allocations. The one-copy state is separable exactly for \(F\le1/d\) \cite{TV}; a positive lower bound outside this range follows, for example, by one-copy qubit extraction followed by the exact qubit cost \cite{Extract,Fang}.
+
+Choose a supporting line of \(f\) at the target \(F\) and write it in nats as
+\[
+  f(F')\ln2\ge A-K(1-F'),\qquad
+  f(F)\ln2=A-K(1-F).
+\]
+Since \(F\) is interior and its cost is positive while the cost is zero at \(1/d\), a finite supporting slope \(K>0\) exists. The support also lies below endpoint values: at \(F'=1\) this follows either from convexity or the continuous one-copy upper bound; at zero it follows from the zero-cost interval. In particular \(B=\ln d-A\ge0\).
+
+Under vectorization, the local Bell projection is the Hilbert--Schmidt orthogonal conditional expectation \(\EE_i\) that traces out factor \(i\) and reinserts normalized identity. Let \(\LL=\sum_{i=1}^n(I-\EE_i)\) and \(\tau=\Tr/d^n\). Scaling the mean-sector inequality to unnormalized matrices gives, for all \(X\ge0\),
+\begin{equation}\label{dlsi}
+  \operatorname{Ent}_\tau(X^2)\le K\tau(X\LL X)+n B\tau(X^2),
+  \qquad
+  \operatorname{Ent}_\tau(Y)=\tau(Y\ln Y)-\tau(Y)\ln\tau(Y).
+\end{equation}
+Indeed, for \(M=X/\|X\|_{2,\Tr}\), the entropy of the represented pure state in nats is \(n\ln d-\operatorname{Ent}_\tau(X^2)/\tau(X^2)\), and its total Bell defect is \(\tau(X\LL X)/\tau(X^2)\). Importantly, this uses the support of the \emph{actual regularized function}, not an estimate based on one-copy formation.
+
+\section{Integration with a defect}
+Let \(q(t)=1+e^{4t/K}\). We claim that for every matrix \(X\),
+\begin{equation}\label{hcb}
+ \|e^{-t\LL}X\|_{q(t),\tau}
+ \le e^{nB(1/2-1/q(t))}\|X\|_{2,\tau}.
+\end{equation}
+For clarity we prove this directly. Each \(\EE_i\) is averaging over unitary conjugations on site \(i\), hence for \(q\ge2\) and \(Y>0\),
+\[
+ \tau(Y^{q-1}\LL Y)\ge
+ \frac{4(q-1)}{q^2}\tau(Y^{q/2}\LL Y^{q/2}).
+\]
+In an eigenbasis for \(Y\), express both quadratic forms against the same symmetrized squared moduli of the conjugating unitary entries (or pair the conjugations with their inverses). The scalar comparison
+\((x-y)(x^{q-1}-y^{q-1})\ge[4(q-1)/q^2](x^{q/2}-y^{q/2})^2\)
+is Cauchy--Schwarz applied to the integral of \(s^{q/2-1}\) between \(x\) and \(y\). Sum over sites. Differentiating \(\ln\|Y\|_{q(t),\tau}\) for \(Y=e^{-t\LL}X>0\) gives
+\[
+ \frac{q'}{q^2}\frac{\operatorname{Ent}_\tau(Y^q)}{\tau Y^q}
+ -\frac{\tau(Y^{q-1}\LL Y)}{\tau Y^q}.
+\]
+Apply \eqref{dlsi} to \(Y^{q/2}\). Since \(Kq'=4(q-1)\), the energy cancels, leaving at most \(n B q'/q^2\). Integrating from \(q(0)=2\) proves \eqref{hcb} for positive matrices, including singular inputs by continuity. For arbitrary \(X\), use the positive two-by-two block matrix with diagonals \(|X^*|,|X|\) and off-diagonal \(X\). The depolarizing semigroup is completely positive. After applying it to the blocks, contraction factorization of the off-diagonal and Schatten H\"older bound its \(q\)-norm by the geometric mean of the \(q\)-norms of the positive diagonals. Their initial 2-norms agree with that of \(X\). This proves the claim.
+
+Converting \eqref{hcb} to unnormalized Schatten norms on the matrix space and using \(B-\ln d=-A\) yields
+\begin{equation}\label{un}
+ \|e^{-t\LL}\|_{2\to q(t),\Tr}\le \exp[-n A(1/2-1/q(t))].
+\end{equation}
+This is the step that retains the exact affine intercept despite the defect.
+
+\section{Schmidt-number test and exponent}
+Set \(s(t)=1-2/q(t)=\tanh(2t/K)\). Under vectorization, \(\LL\) is the physical observable \(Q=\sum_{i=1}^N(I-\Phi_{d,i})\). If a pure trial vector has Schmidt rank at most \(k\), its coefficient matrix has Schatten \(q'\)-norm at most \(k^{1/2-1/q}\) for conjugate exponent \(q'\), by the norm inequality on its at most \(k\) singular values. Duality in \eqref{un} bounds the expectation of \(e^{-2tQ}\) by \(\exp[s(t)(\ln k-N A)]\). The same holds for mixtures with Schmidt number at most \(k\).
+
+Write \(\epsilon=1-F\), choose \(y>\epsilon\), and accept the trial if \(Q\le Ny\). The target fails with probability at most \(e^{-N D(y\|\epsilon)}\), where \(D\) is binary relative entropy in nats, since its site defect tests are independent Bernoulli variables. The trial passes with probability at most
+\begin{equation}\label{test}
+ \exp\{N[2t y-s(t)(A-R\ln2)]+O(1)\}.
+\end{equation}
+Choose \(y\in(\epsilon,1)\) sufficiently close to \(\epsilon\) so that \(K y<A-R\ln2\), possible by the supporting-line equality and the assumed rate. Then \(s(t)=2t/K+O(t^3)\) makes the trial exponent strictly negative for fixed sufficiently small \(t>0\). The difference in probabilities bounds trace distance and proves Theorem~\ref{main}, absorbing constant prefactors into \(\gamma\). It also gives exponentially small fidelity by applying fidelity monotonicity to that binary test. Ordinary formation achievability above \(f(F)\) supplies the other side of the threshold.
+
+For an explicit exponent lower bound, use any such \(y\) and maximize the negative of the exponent in \eqref{test} over \(t\). With \(U=A-R\ln2\), \(V=Ky\in(0,U)\), the value is
+\[
+ U\sqrt{1-V/U}-V\operatorname{arcosh}\sqrt{U/V}.
+\]
+The smaller of this and \(D(y\|\epsilon)\) is a lower bound on the decay exponent of one minus trace distance. This is a bound, not a claim that the exponent is optimal. For fixed interior fidelity it also gives a moderate-deviation bound: when the rate is below the threshold by a gap tending to zero, the exponent is bounded below by a positive fidelity-dependent constant times the squared gap. Thus the error tends to one whenever the gap times the square root of the copy number tends to infinity.
+
+\section{Consequences and scope}
+\begin{corollary}
+For two-qubit Bell-diagonal states with largest Bell probability \(F>1/2\), the exponential strong-converse cost is the Wootters value \(W(2F-1)\). More generally isotropic twirling gives a lower bound \(f(F_{\max})\) on the exponential strong-converse cost of any bipartite state with matching dimensions, where \(F_{\max}\) is its maximum maximally entangled overlap.
+\end{corollary}
+\begin{proof}
+A local basis change followed by the isotropic twirl has exactly the indicated output fidelity on the target and cannot increase trace distance. For Bell-diagonal states Wootters formation is attained and equals the isotropic cost at that fidelity \cite{Fang}, so the lower bound is exact.
+\end{proof}
+
+\begin{corollary}
+The parallel and adaptive sequential LOCC simulation of every depolarizing channel have an exponential strong converse at the entanglement cost of its isotropic Choi state.
+\end{corollary}
+\begin{proof}
+Local maximally entangled inputs give the independent Choi state when tested against ideal channels, for both simulation modes. Simulation error is at least the error of this one allowed test. Conversely, the channel is exactly simulated from its Choi state and LOCC via teleportation covariance \cite{Wilde,Fang}; approximating independent resource copies gives uniform simulation error tending to zero even for adaptive tests, by trace distance contraction. This yields equality with the ordinary threshold.
+\end{proof}
+
+\paragraph{Prior work and limits.}
+The standard cost problem and higher-dimensional bounds are in \cite{HHT,FFF,Fang,QI}; strong-converse entanglement irreversibility in other settings is addressed in \cite{SC}. We use the exact mean-sector reduction \cite{Mean} to replace entropy estimates by supporting lines of the true asymptotic operational cost, and then keep the defect in the hypercontractive proof. The argument uses completely positive conditional expectations associated with the isotropic Bell projectors. It does not give the same threshold equality for higher-dimensional Werner states by swapping the projectors, nor does it evaluate the unknown exact qudit isotropic cost.
+
+\begin{thebibliography}{10}
+\bibitem{Mean} X. Wang, Coherent type correction for the entanglement cost of Werner and isotropic states, \href{https://github.com/vexpaer/justsomepaper/releases/tag/antisymmetric-ququart-exact-cost-v1.6.0}{v1.6.0}.
+\bibitem{Extract} X. Wang, Optimal one-copy qubit extraction and formation at the isotropic and Werner separability thresholds, \href{https://github.com/vexpaer/justsomepaper/releases/tag/antisymmetric-ququart-exact-cost-v1.8.0}{v1.8.0}.
+\bibitem{TV} B. M. Terhal and K. G. H. Vollbrecht, Entanglement of formation for isotropic states, \href{https://arxiv.org/abs/quant-ph/0005062}{arXiv:quant-ph/0005062}.
+\bibitem{HHT} P. M. Hayden, M. Horodecki, and B. M. Terhal, The asymptotic entanglement cost of preparing a quantum state, \href{https://arxiv.org/abs/quant-ph/0008134}{arXiv:quant-ph/0008134}.
+\bibitem{FFF} K. Fang, H. Fawzi, and O. Fawzi, Efficient approximation of regularized relative entropies and applications, \href{https://arxiv.org/abs/2502.15659}{arXiv:2502.15659}.
+\bibitem{Fang} K. Fang, Entanglement cost of quantum depolarization, \href{https://arxiv.org/abs/2610.00187}{arXiv:2610.00187}.
+\bibitem{Wilde} M. M. Wilde, Entanglement cost and quantum channel simulation, \href{https://arxiv.org/abs/1807.11939}{arXiv:1807.11939}.
+\bibitem{SC} T. V. Kondra, R. Brinster, H. Kampermann, D. Bru\ss, and N. Wyderka, Very strong irreversibility of quantum entanglement, \href{https://arxiv.org/abs/2607.27195}{arXiv:2607.27195}.
+\bibitem{QI} QIQCOP Zoo, \href{https://qiqc-op.com/problem/op_27b7826ed57e893a/}{LOCC entanglement cost of isotropic states}.
+\end{thebibliography}
+\end{document}

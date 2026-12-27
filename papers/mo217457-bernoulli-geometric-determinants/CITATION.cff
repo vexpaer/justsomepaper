@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as follows."
+title: "Exact Bernoulli Laws for Three-Seasonal Determinant Recurrences: A Scoped Refinement of MathOverflow 217457"
+authors:
+  - family-names: Wang
+    given-names: Ximing
+version: "1.0.0"
+date-released: "2026-12-10"
+url: "https://github.com/vexpaer/justsomepaper/tree/main/papers/mo217457-bernoulli-geometric-determinants"

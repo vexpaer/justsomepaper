@@ -1,0 +1,46 @@
+sqrt3-lower PASS 187489/62500 < 3
+sqrt3-upper PASS 3 < 3003289/1000000
+sqrt2/3 lower PASS 10404/15625 < 2/3
+sqrt2 upper PASS 2 < 80089/40000
+sqrt(1-k²) lower PASS 999998000001/1000000000000 < 999999/1000000
+b6 upper PASS 749999500000/3999996000001 < 47/250
+r6 PASS 265781297/187500000 < 71/50
+q6 deviation PASS 100213/150000 < 669/1000
+q6 lower PASS 999/1000 < 999331/1000000
+Taylor power bound PASS 1000000000000000/995009990004999 < 63001/62500
+Taylor error PASS 1757013433/2000000000 < 22/25
+normalization error PASS 11000000/12499989 < 881/1000
+q inverse square root PASS 1000/999 < 1002001/1000000
+density error PASS 1761881/1000000 < 177/100
+eta error PASS 1947/700 < 1391/500
+eta bound PASS 254173/1500000 < 17/100
+eta derivative bound PASS 100531/300000 < 42/125
+psi derivative PASS 62500/62479 < 1001/1000
+psi derivative error PASS 21000/62479 < 337/1000
+u error PASS 2129/375 < 142/25
+u derivative error PASS 39951/10000 < 4
+u bound PASS 12713/37500 < 17/50
+u derivative bound PASS 503/750 < 671/1000
+w derivative error PASS 1342000/999329 < 168/125
+g error PASS 886/75 < 591/50
+g derivative error PASS 459773/46875 < 981/100
+g sup norm PASS 12755903/21650000 < 59/100
+g derivative norm PASS 50424773/43300000 < 233/200
+endpoint sign PASS 591/50000 < 51/125
+attractor monotone PASS 981/100000 < 102/125
+attractor shift PASS 985/68 < 1449/100
+anchored derivative error PASS 1873773/43300 < 44
+anchored sin division PASS 484/7 < 70
+H bound PASS 53031/43300 < 123/100
+Q approximation PASS 140348242721/2000000000 < 351/5
+Q-square approximation PASS 665119403832289/4687225000000 < 143
+C derivative lower PASS 499/500 < 199767/200000
+weighted multiplier cross term PASS 1165/866 < 2
+weighted contraction PASS 2718/2495 < 2000/1733
+T transfer upper norm PASS 1000000/999329 < 1002001/1000000
+T inverse transfer upper norm PASS 1000671/1000000 < 1002001/1000000
+B0 PASS 4004001/1000000 < 801/200
+inverse upper PASS 6297/250 < 26
+test pair PASS 335500/999329 < 42/125
+inverse lower PASS 2 < 125/42
+TOTAL 45 exact rational comparisons PASS

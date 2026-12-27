@@ -1,0 +1,262 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=0.79in]{geometry}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\Tr}{Tr}
+\title{Exact entanglement cost of the four-dimensional antisymmetric state}
+\author{Ximing Wang}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The normalized projector onto $\wedge^2\mathbb C^4$ has LOCC
+entanglement cost exactly one ebit. More strongly, each vector in
+the support of its $n$th tensor power has one-party reduced purity
+at most $2^{-n}$, with equality attained by products of simple wedges.
+We prove a strong maximum-output $2$-norm theorem for channels
+whose Hilbert--Schmidt Gram operator contains a negative transpose.
+In the antisymmetric case this Gram operator is transparent in a
+Hodge-real basis. The theorem also proves strong $2$-norm
+multiplicativity for polarized Werner--Holevo channels and
+all-copy maximum-output operator norm multiplicativity in the
+high-polarization range $x\ge1/d$.
+\end{abstract}
+
+\section{A signed Gram theorem}
+We use $\nu_p(\Phi)=\max_\rho\|\Phi(\rho)\|_p$ for a
+finite-dimensional quantum channel, with Schatten norms and density
+inputs. The maximum may be taken on pure states. A channel and any
+Stinespring complement have the same $\nu_p$: on a pure input the
+nonzero output spectra agree. Likewise
+$\nu_p(\operatorname{id}\otimes\Phi)=\nu_p(\Phi)$ for $p\ge1$,
+since on a pure input the spectrum equals that of the complementary
+channel on a possibly mixed reduced input.
+
+\begin{theorem}\label{thm:gram}
+Let $\Lambda$ be a channel on an input space of dimension $D\ge2$
+with Hilbert--Schmidt Gram operator, in some orthonormal input basis,
+\begin{equation}
+ \Lambda^*\Lambda(X)=
+  \alpha\Tr(X)I+\beta(X-X^{\mathsf T})+\gamma X,
+ \qquad \alpha\ge\beta\ge0,\quad \gamma\ge0.             \tag{1}
+\end{equation}
+Then for every finite-dimensional channel $\Omega$,
+\[
+ \nu_2(\Lambda\otimes\Omega)^2
+ = (\alpha+\beta+\gamma)\nu_2(\Omega)^2 .
+\]
+In particular $\nu_2(\Lambda)^2=\alpha+\beta+\gamma$.
+\end{theorem}
+
+\begin{proof}
+Use a pure input on $A\otimes B$ and a Stinespring isometry for
+$\Omega:B\to C$ with environment $E$. Write the resulting vector
+as $\sum_i e_i\otimes A_i$, where $A_i$ is a $C$-by-$E$
+coefficient matrix. Its pre-isometry slices on $B$ have the same
+Gram matrix $G$ (up to transposition convention); use
+$G_{ij}=\Tr(A_i^*A_j)$. This is positive semidefinite with trace
+one. A real orthogonal change of input basis keeps (1) unchanged.
+Choose it so that $\Re G$ is diagonal, with entries
+$\lambda_1\ge\cdots\ge\lambda_D\ge0$.
+Let
+\[
+ N=\nu_2(\Omega)^2,\quad p_C=\Tr\rho_C^2,\quad p_E=\Tr\rho_E^2,
+ \quad c=\sum_{i,j}\Tr[(A_i^*A_j)^2],\quad
+ q_i=\Tr[(A_i A_i^*)^2]/N .
+\]
+Here $c$ is real, and $p_C,p_E\le N$ by the channel and complement
+norms. Directly summing the blocks $A_iA_j^*$ of $\rho_{AC}$, the
+three terms in (1) give, respectively,
+$\alpha p_C$, $\beta(p_E-c)$, and $\gamma p_E$ for the squared
+norm after $\Lambda$ and $\Omega$.
+
+We prove
+\begin{equation} p_C+p_E-c\le2N.                         \tag{2}\end{equation}
+Define, for $i\ne j$,
+\[
+ Q_{ij}=\Tr(A_iA_i^*A_jA_j^*)+\Tr(A_i^*A_i A_j^*A_j)
+                -\Re\Tr[(A_i^*A_j)^2].
+\]
+If $x_i,x_j$ denote the pre-isometry input slices, apply the norm
+bound for $\Omega$ to the two subnormalized vectors
+$\sqrt{s}\,x_i\pm i\sqrt{t}\,x_j$, with $s,t>0$.
+The average output squared norm is
+$N(s^2q_i+t^2q_j)+2st Q_{ij}$; this follows by expanding
+the cross blocks $\pm i\sqrt{st}(A_jA_i^*-A_iA_j^*)$.
+The mean squared input trace is
+$(s\lambda_i+t\lambda_j)^2+4st(\Im G_{ij})^2$.
+Thus, with $D_i=\lambda_i^2-q_i\ge0$,
+\[
+ \frac{Q_{ij}}N\le \lambda_i\lambda_j+2(\Im G_{ij})^2
+                     +\sqrt{D_iD_j}.
+\]
+Here the last term is obtained by minimizing
+$(sD_i/t+tD_j/s)/2$, including the limiting cases of zero deficit.
+Summing the diagonal and off-diagonal terms gives
+\begin{equation}
+ \frac{p_C+p_E-c}{N}
+ \le 1+4\sum_{i<j}(\Im G_{ij})^2
+      +\left(\sum_i\sqrt{D_i}\right)^2-2\sum_i D_i .
+                                                               \tag{3}
+\end{equation}
+
+We bound the imaginary contribution by pairing adjacent
+$\lambda_i$ in decreasing order. Write
+$G=\operatorname{diag}(\lambda)+i\operatorname{diag}(\sqrt\lambda)
+ K\operatorname{diag}(\sqrt\lambda)$, where $K$ is real
+skew-symmetric. Zero rows may be discarded. Positive
+semidefiniteness and the paired spectrum of $iK$ give
+$\|K\|_\infty\le1$, now using operator norm. For the
+first $k$ rows and $l$ columns of $K$, the sum of squared
+entries is at most $\min(k,l)$. If $k=l$ is odd it is at most
+$k-1$, since an odd principal skew block is singular and
+has norm at most one. The direct sum of adjacent $2\times2$
+skew blocks $\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$,
+and a final zero row if needed, attains each of these rectangular
+upper bounds. These rectangular sums bound the weighted sum:
+write $\lambda_i=\sum_{k\ge i}(\lambda_k-\lambda_{k+1})$ with
+$\lambda_{D+1}=0$, and expand $\sum_{ij}\lambda_i\lambda_j K_{ij}^2$
+as a nonnegative combination of the rectangles. Consequently
+\begin{equation}
+ 4\sum_{i<j}(\Im G_{ij})^2\le
+       4\sum_{r}\lambda_{2r-1}\lambda_{2r}
+       \le\sum_r m_r^2,                                  \tag{4}
+\end{equation}
+where $m_r$ is the sum in group $r$, including any final singleton.
+This argument also covers zero entries by leaving their $K$ rows zero.
+
+In each group of size at most two, put $u_r=\sum_{i\in r}\sqrt{D_i}$.
+Then $u_r^2\le2\sum_{i\in r} D_i$ and $u_r\le m_r$.
+It follows from (3) and (4) that the right-hand side of (3) is at
+most
+\[
+ 1+\sum_r m_r^2+2\sum_{r<s}u_ru_s
+ \le1+\left(\sum_r m_r\right)^2=2.
+\]
+This proves (2). The desired norm is at most
+$\beta(2N)+(\alpha-\beta)N+\gamma N$.
+A pure input for $\Lambda$ proportional to $e_1+i e_2$ has
+squared output norm $\alpha+\beta+\gamma$, as its transpose
+overlap vanishes. Its product with an optimal companion achieves
+the bound.
+\end{proof}
+
+\section{The antisymmetric state}
+Let $\Lambda_4$ be one-particle reduction on $\wedge^2\mathbb C^4$.
+In the Hodge-real basis
+\[
+ 2^{-1/2}(e_{12}+e_{34},\ i(e_{12}-e_{34}), e_{13}-e_{24},\ i(e_{13}+e_{24}), e_{14}+e_{23},\ i(e_{14}-e_{23})),
+\]
+the coefficient matrices $B_i$ of these normalized wedges
+give $\Lambda_4(E_{ij})=B_i B_j^*$. Their elementary Gram identity is
+\begin{equation}
+ \Tr\bigl[(B_iB_j^*)^*(B_kB_l^*)\bigr]
+ =\tfrac14(\delta_{ij}\delta_{kl}+\delta_{ik}\delta_{jl}
+                       -\delta_{il}\delta_{jk}).           \tag{5}
+\end{equation}
+For instance it follows by multiplying the six sparse
+antisymmetric coefficient matrices: if $E_{ij}$ denotes a
+matrix unit in dimension four, $e_{ij}$ is represented by
+$(E_{ij}-E_{ji})/\sqrt2$. Equivalently, $V_i=2B_i$ obey
+$V_iV_j^*+V_jV_i^*=V_i^*V_j+V_j^*V_i=2\delta_{ij} I$ by direct multiplication.
+The block matrices with off-diagonal blocks $V_i,V_i^*$ are
+Clifford generators. A four-letter product with two or four
+distinct indices remaining after cancellations has zero trace
+in each diagonal block: conjugate by the product of one remaining
+generator and one outside, a block-diagonal conjugation that
+negates the word. The paired words give the three signs in (5).
+The exact replay checks all $1296$ entries separately.
+Equation (5) is the Gram of (1) with
+$\alpha=\beta=1/4$ and $\gamma=0$.
+
+\begin{corollary}
+For every $n\ge1$, the maximum one-particle-group purity on the
+unit vectors in $(\wedge^2\mathbb C^4)^{\otimes n}$ is $2^{-n}$.
+For the normalized antisymmetric projector $\alpha_4$,
+$E_F(\alpha_4^{\otimes n})=n$ and $E_C(\alpha_4)=1$ ebit.
+\end{corollary}
+\begin{proof}
+Iterate Theorem~\ref{thm:gram} for $\Lambda_4$, whose single-copy
+squared norm is $1/2$. Every pure-state ensemble of
+$\alpha_4^{\otimes n}$ is supported in the same tensor subspace.
+The entropy of every pure-state reduction is at least its
+R\'enyi-2 entropy, hence at least $n$. Conversely,
+$\alpha_4$ is the uniform mixture of the six standard simple
+wedges; their products have entropy exactly $n$. This gives the
+entanglement of formation, and regularization gives the exact
+LOCC cost \cite{HHT,CSW}.
+\end{proof}
+
+\section{Polarized Werner--Holevo channels}
+Write $\Phi_{x,d}(X)=a\Tr(X)I+xX-aX^{\mathsf T}$,
+$a=(1-x)/(d-1)$, and $0\le x\le1$. Squaring its self-adjoint
+superoperator gives (1) with
+\[
+ \alpha=2a-da^2,\qquad \beta=2ax,\qquad \gamma=(x-a)^2 .
+\]
+Indeed $\alpha-\beta=(d-2)a^2\ge0$. Theorem~\ref{thm:gram}
+therefore proves that the output $2$-norm is multiplicative with
+an arbitrary companion, for the entire polarized range.
+In particular this covers unequal parameters and dimensions,
+and extends the two-identical-copy $2$-norm result
+of \cite{Michalakis}. It does not follow from this argument
+that the same behavior holds for all intermediate $p$.
+
+At the high-polarization boundary put
+$\Xi_d=\Phi_{1/d,d}=(\Tr(X)I+X-X^{\mathsf T})/d$.
+Choose Hermitian pairwise anticommuting matrices
+$U_1,\dots,U_d$ squaring to identity in dimension
+$m=2^{\lfloor d/2\rfloor}$, available from Pauli tensor
+products. They are Hilbert--Schmidt orthogonal.
+Send $e_i$ isometrically to the vector with coefficient
+matrix $m^{-1/2}U_i$, and let $\Gamma_d$ denote its first
+reduction channel. Using the anticommutation relations and
+cyclicity of trace, its Gram is
+\[
+ \Gamma_d^*\Gamma_d(X)=\tfrac1m(\Tr(X)I+X-X^{\mathsf T}).
+\]
+For the identity, a trace with an odd multiplicity
+among the four indices of the product vanishes:
+after cancelling repeats a word with two or four distinct
+generators changes sign under conjugation by one of its
+generators. The traces of the paired words give the
+three Kronecker contractions, with minus sign for the
+alternating word. Thus $\Xi_d=(m/d)\Gamma_d^*\Gamma_d$.
+For a tensor of such boundary channels, the Hilbert--Schmidt
+pairing between any two density matrices is bounded by the
+geometric mean of the respective self-pairings, since the
+superoperator is positive semidefinite. Therefore its maximum
+output operator norm equals its largest self-pairing,
+which by Theorem~\ref{thm:gram} is the product of the values $2/d$.
+
+For $x\ge1/d$, $\Phi_{x,d}$ is a convex combination of
+$\Xi_d$ and the identity. Expand a tensor product of these
+mixtures, use the preceding exact boundary norm and the
+identity companion rule, and apply the triangle inequality.
+This proves exact multiplicativity of the output operator norm
+for arbitrary products with $x_i\ge1/d_i$. The upper bound is
+attained on a product of isotropic vectors, which maximize
+both identity and boundary channels in the same output
+direction. The single-site value is $x+(1-x)/(d-1)$.
+
+The exact LOCC cost proof here concerns the four-dimensional
+antisymmetric endpoint, not the higher-dimensional endpoint or
+general Werner states. No additional Lean verification is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{CSW} M. Christandl, N. Schuch and A. Winter,
+\emph{Entanglement of the Antisymmetric State},
+Commun. Math. Phys. 311 (2012), 397--422.
+\href{https://arxiv.org/abs/0910.4151}{arXiv:0910.4151}.
+\bibitem{HHT} P. Hayden, M. Horodecki and B. Terhal,
+\emph{The asymptotic entanglement cost of preparing a quantum state},
+J. Phys. A 34 (2001), 6891--6898.
+\href{https://arxiv.org/abs/quant-ph/0008134}{arXiv:quant-ph/0008134}.
+\bibitem{Michalakis} S. Michalakis,
+\emph{Multiplicativity of the maximal output 2-norm for
+depolarized Werner--Holevo channels}, J. Math. Phys. 48 (2007), 122102.
+\end{thebibliography}
+\end{document}

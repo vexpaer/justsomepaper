@@ -1,0 +1,401 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\setlength{\emergencystretch}{3em}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Weighted Woodall Packing in Multi-Stage Non-Singleton Layered Hybrid Theta-Chains via Paired-Root Pure Hoffman Circulation},
+  pdfauthor={Ximing Wang}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ThetaChain}{\Theta_{\mathrm{chain}}}
+\newcommand{\Nchain}{\mathcal{N}_{\mathrm{chain}}}
+\newcommand{\Mfwd}{M^{\mathrm{fwd}}}
+\newcommand{\Mmix}{M^{\mathrm{mix}}}
+\newcommand{\Sfwd}{S^{\mathrm{fwd}}}
+\newcommand{\Smix}{S^{\mathrm{mix}}}
+
+\title{Weighted Woodall Packing in Multi-Stage Non-Singleton Layered Hybrid $\Theta$-Chains via Paired-Root Pure Hoffman Circulation}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 24, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Woodall's conjecture (1976) asserts that in every finite directed graph, the maximum number of pairwise arc-disjoint dijoins equals the minimum size $\tau(D)$ of a directed cut (dicut); its integer-weighted refinement asks whether every arc-weight vector $w \in \Z_{\ge 0}^{A(D)}$ admits $\tau(D, w)$ dijoins covering each arc $e$ at most $w(e)$ times. Recent split-root pure Hoffman circulation constructions resolved weighted Woodall packing for single-stage both-ends-non-singleton hybrid $\Theta$-digraphs connecting one source layer $X_0$ to one sink layer $X_1$. Breaking past the two-terminal barrier introduces a qualitatively new global obstruction: chaining $p \ge 2$ stages across intermediate non-singleton separator layers $X_1, \dots, X_{p-1}$ creates $\sum_{j=1}^{p-1} (2^{|X_j|} - 2)$ canonical cross-layer mixed separator dicuts
+\[
+  C(j, A) = \bigcup_{b \in X_j \setminus A} \delta_j^-(b) \;\cup\; \bigcup_{a \in A} \delta_{j+1}^+(a) \qquad (\emptyset \neq A \subsetneq X_j)
+\]
+The minimum over all subsets (including the two extreme subsets),\[\Mmix_j = \sum_{v \in X_j} \min(d_j^-(v), d_{j+1}^+(v)),\] can lie strictly below every single-stage forward bottleneck $\Mfwd_j$.
+
+We prove the weighted Woodall (Edmonds--Giles) packing property unconditionally for the full class of \emph{multi-stage non-singleton layered hybrid $\Theta$-chains} $\ThetaChain(X_0, X_1, \dots, X_p)$ ($p \ge 1$, $|X_j| \ge 1$ arbitrary), where each stage $j$ links $X_{j-1}$ to $X_j$ via $E_j = X_{j-1} \times X_j$ or at least one Type~D multi-hop directed fan-spine together with arbitrary parallel alternating branches of Type~A ($3$-hop complete-bipartite with arbitrary $|T_{j,i,1}|, |S_{j,i,1}| \ge 1$), Type~B (odd-hop sink-expanded), and Type~C (odd-hop source-expanded). Unlike pure layered complete-bipartite digraphs, which are source-sink connected and covered by Schrijver's 1982 theorem, $\ThetaChain$ with alternating branches need not be source-sink-connected. Our proof constructs a single paired-root pure Hoffman circulation network $\Nchain$ with stage root pairs $(K_j^L, K_j^R)$, stage forward return arcs $(K_j^R, K_j^L)$ bounded by $[1, \Mfwd_j - q]$, intermediate mixed-separator return arcs $(K_{j+1}^L, K_j^R)$ bounded by $[1, \Mmix_j - q]$, and per-vertex separator alignment arcs on every $v \in X_j$. Because $\Nchain$ is a pure circulation network, its incidence matrix is totally unimodular; the uniform scaled point $f^* = \tau^{-1} W$ is feasible, so Hoffman's Circulation Theorem yields an integral $(1, \tau - 1)$-split in strongly polynomial time that preserves all local, forward, and exponentially many cross-layer mixed separator dicuts simultaneously, closing peeling induction unconditionally while retaining all zero-weight structural arcs. Independent pure-Python verification confirms 431 full weighted $\tau$-packings ($p \in \{2,3,4,5\}$, 965 dijoins, 180 exhaustive $2^{|V|}$ brute-force checks, and 48 instances with strict $\Mmix < \min_j \Mfwd_j$) with zero failures. \emph{Formalization status: Unformalized in Lean~4.}
+\end{abstract}
+
+\section{Introduction}
+
+Let $D = (V, A)$ be a finite directed graph (digraph) equipped with non-negative integer arc weights $w \in \Z_{\ge 0}^{A}$. A nonempty proper subset $U \subsetneq V$ defines a \emph{directed cut} (\emph{dicut}) $\delta^+(U) = \{(u,v) \in A : u \in U,\, v \notin U\}$ if $\delta^-(U) = \emptyset$. The \emph{minimum dicut weight} is
+\[
+  \tau(D, w) := \min\bigl\{ w(\delta^+(U)) : \emptyset \neq U \subsetneq V,\; \delta^-(U) = \emptyset \bigr\},
+\]
+with $\tau(D, w) = \infty$ if $D$ has no dicut. For $k=0$ the empty packing uses no capacity. For $k\ge1$, a \emph{weighted $k$-packing of dijoins} for $(D, w)$ may be represented as a decomposition $w = \sum_{r=1}^{k} w^{(r)}$ with $w^{(r)} \in \Z_{\ge 0}^{A}$ and $\tau(D, w^{(r)}) \ge 1$ for every $r \in \{1, \dots, k\}$. Throughout this paper, all structural arcs of $D$ are retained even when their weight drops to $0$, so every layer $w^{(r)}$ is evaluated on the exact same underlying digraph $D$.
+
+Woodall's conjecture~\cite{Woodall1976} asserts that every unweighted digraph $D$ admits a $\tau(D)$-packing of dijoins. Although the general integer-weighted extension was refuted by Schrijver~\cite{Schrijver1980} on an 8-vertex digraph, positive weighted theorems hold on rich structural classes, including source-sink connected digraphs~\cite{Schrijver1982}, series-parallel digraphs~\cite{LeeWakabayashi2001}, and recent single-stage both-ends-non-singleton hybrid $\Theta$-digraphs connecting a single source layer $X_0$ to a single sink layer $X_1$, alongside recent unweighted breakthroughs for $\tau = 3$ in planar digraphs~\cite{Meszaros2025}.
+
+\paragraph{The multi-stage non-singleton separator obstruction.}
+In every single-stage $\Theta$-digraph between $X_0$ and $X_1$, every global dicut is either a single-stage forward cut (bounded below by $\Mfwd_1$) or a branch-internal local cut. Chaining $p \ge 2$ stages across intermediate non-singleton separator layers $X_1, \dots, X_{p-1}$ ($|X_j| \ge 2$) creates a qualitatively new global coupling: at every intermediate layer $X_j$ ($1 \le j \le p-1$) and every nonempty proper subset $A \subsetneq X_j$, taking $U$ to contain all vertices upstream of $X_j$ together with $A$ produces a \emph{cross-layer mixed separator dicut}
+\[
+  C(j, A) = \bigcup_{b \in X_j \setminus A} \delta_j^-(b) \;\cup\; \bigcup_{a \in A} \delta_{j+1}^+(a).
+\]
+There are $2^{|X_j|} - 2$ genuinely mixed dicuts at separator $X_j$, with minimum weight over all subsets, including extreme subsets,
+\[
+  \Mmix_j := \sum_{v \in X_j} \min\bigl(d_j^-(v),\, d_{j+1}^+(v)\bigr).
+\]
+As Witness~M1 in Proposition~\ref{prop:witnesses} demonstrates explicitly on a 10-vertex, 18-arc 2-stage chain, $\Mmix_1 = 4$ can be strictly smaller than every single-stage forward cut $\Mfwd_1 = \Mfwd_2 = 8$. Furthermore, whereas pure layered complete-bipartite digraphs $X_0 \to X_1 \to \dots \to X_p$ without alternating branches are source-sink connected (and hence covered by~\cite{Schrijver1982}), adjoining parallel hybrid alternating branches (Types~A, B, and~C) between consecutive layers can destroy source-sink connectivity while coupling every intermediate separator vertex $v \in X_j$ to both incoming stage-$j$ branches and outgoing stage-$(j+1)$ branches.
+
+\paragraph{Main result.}
+We resolve weighted Woodall packing unconditionally for the full class of multi-stage chains $\ThetaChain(X_0, \dots, X_p)$ ($p \ge 1$, $|X_j| \ge 1$ arbitrary) via a single \emph{paired-root pure Hoffman circulation} $\Nchain$. Rather than adding exponentially many linear inequalities for the cuts $C(j, A)$ (which would break total unimodularity), we assign paired stage roots $(K_j^L, K_j^R)$ to each stage $j$, connect $(K_j^R, K_j^L)$ for stage-$j$ forward cuts, connect $(K_{j+1}^L, K_j^R)$ for separator-$j$ mixed cuts, and attach one directed alignment arc on each intermediate vertex $v \in X_j$ oriented by the sign of $d_{j+1}^+(v) - d_j^-(v)$. Flow conservation across $(\Smix(j, A), V_{\mathcal{N}} \setminus \Smix(j, A))$ enforces all $2^{|X_j|}$ cross-layer mixed separator dicuts simultaneously inside a totally unimodular pure circulation network.
+
+\paragraph{Formalization status.}
+All proofs in this paper are complete human-verifiable mathematical arguments, supported by an independent pure-Python verification suite. \emph{This result is currently Unformalized in Lean~4}; no Lean~4 formalization or CI badge is claimed.
+
+\section{Multi-Stage Layered Hybrid \texorpdfstring{$\Theta$}{Theta}-Chains and Dicut Structure}
+
+\begin{definition}[Multi-stage non-singleton layered hybrid $\Theta$-chain $\ThetaChain$]
+\label{def:theta-chain}
+Let $p \ge 1$ and let $X_0, X_1, \dots, X_p$ be pairwise disjoint nonempty finite vertex sets (\emph{terminal and separator layers}) of arbitrary sizes $n_j = |X_j| \ge 1$ ($0 \le j \le p$). For each stage $j \in \{1, \dots, p\}$, we connect $X_{j-1}$ to $X_j$ by a stage-$j$ subdigraph $D_j$ whose internal vertices are pairwise disjoint across stages and disjoint from $\bigcup_{r=0}^{p} X_r$, consisting of:
+\begin{enumerate}
+  \item \textbf{Forward backbone}: either the complete bipartite arc set $E_j = X_{j-1} \times X_j$ (oriented from $X_{j-1}$ to $X_j$), or at least one \emph{Type~D directed fan-spine} (or both). Each Type~D spine of hop length $L \ge 1$ has internal vertices $u_1, \dots, u_L$, fan-in $X_{j-1} \times \{u_1\}$, directed path $(u_1, u_2), \dots, (u_{L-1}, u_L)$, and fan-out $\{u_L\} \times X_j$.
+  \item \textbf{Parallel hybrid alternating branches}: an arbitrary (possibly empty) finite collection of internally vertex-disjoint branches of the following three types between $X_{j-1}$ and $X_j$:
+  \begin{itemize}
+    \item \emph{Type~A ($3$-hop complete-bipartite branch)}: internal bipartition $(T_1, S_1)$ with arbitrary $|T_1| \ge 1$ and $|S_1| \ge 1$, forward fan-in $F_0 = X_{j-1} \times T_1$, backward complete bipartite block $B_1 = S_1 \times T_1$ (oriented from $S_1$ to $T_1$), and forward fan-out $F_1 = S_1 \times X_j$.
+    \item \emph{Type~B (odd-hop sink-expanded branch)}: an alternating chain of $r \ge 1$ sink layers $T_1, \dots, T_r$ and $r$ singleton source vertices $s_1, \dots, s_r$, where $|T_1| = 1$ ($T_1 = \{t_1\}$) and $|T_\ell| \ge 1$ is arbitrary for $2 \le \ell \le r$. Arcs are $F_0 = X_{j-1} \times \{t_1\}$, backward arc $(s_1, t_1)$, forward stars $F_{\ell-1} = \{s_{\ell-1}\} \times T_\ell$ and backward stars $B_\ell = \{s_\ell\} \times T_\ell$ ($2 \le \ell \le r$), and forward fan-out $F_r = \{s_r\} \times X_j$.
+    \item \emph{Type~C (odd-hop source-expanded branch)}: the reversal-dual of Type~B, with $r \ge 1$ singleton sink vertices $t_1, \dots, t_r$ and $r$ source layers $S_1, \dots, S_r$ where $|S_r| = 1$ ($S_r = \{s_r\}$) and $|S_\ell| \ge 1$ is arbitrary for $1 \le \ell \le r-1$. Arcs are $F_0 = X_{j-1} \times \{t_1\}$, backward stars $B_\ell = S_\ell \times \{t_\ell\}$ and forward stars $F_\ell = S_\ell \times \{t_{\ell+1}\}$ ($1 \le \ell \le r-1$), backward arc $B_r = \{(s_r, t_r)\}$, and forward fan-out $F_r = \{s_r\} \times X_j$.
+  \end{itemize}
+\end{enumerate}
+The resulting digraph $D = \ThetaChain(X_0, X_1, \dots, X_p) = \bigcup_{j=1}^{p} D_j$ carries integer arc weights $w \in \Z_{\ge 0}^{A(D)}$, with all zero-weight structural arcs retained.
+\end{definition}
+
+For each stage $j \in \{1, \dots, p\}$, write $d_j^+(u) := w(\delta_{D_j}^+(u))$ for $u \in X_{j-1}$ and $d_j^-(v) := w(\delta_{D_j}^-(v))$ for $v \in X_j$. Define the \emph{component forward bottlenecks} inside stage $j$:
+\begin{itemize}
+  \item $w(E_j)$ if $E_j$ is present (and $0$ otherwise);
+  \item for each Type~D spine $s$ in stage $j$: $m_{j,s} := \min\bigl(w_{\mathrm{in}},\, w_{\mathrm{out}},\, \min_{1 \le k \le L-1} w(u_k, u_{k+1})\bigr)$;
+  \item for each Type~A branch $i$ in stage $j$: $M_{j,i}^{A} := \min\bigl(w(F_0),\, w(F_1)\bigr)$;
+  \item for each Type~B or Type~C branch $i$ of hop parameter $r$ in stage $j$: $M_{j,i} := \min_{0 \le c \le r} w(F_c)$.
+\end{itemize}
+Set the \emph{stage-$j$ global forward bottleneck} and the \emph{separator-$j$ mixed bottleneck} to
+\begin{align*}
+  \Mfwd_j &:= w(E_j) + \sum_{\text{Type D } s} m_{j,s} + \sum_{\text{Type A } i} M_{j,i}^{A} + \sum_{\text{Type B/C } i} M_{j,i} \qquad (1 \le j \le p), \\
+  \Mmix_j &:= \sum_{v \in X_j} \min\bigl(d_j^-(v),\, d_{j+1}^+(v)\bigr) \qquad (1 \le j \le p-1).
+\end{align*}
+Also let $\tau_j^{\mathrm{loc}}$ be the minimum weight over the following canonical local dicuts confined to stage $j$ (the minimum of an empty family is $+\infty$):
+\begin{itemize}
+  \item outer terminal stars $d_1^+(u)$ ($u \in X_0$) for $j = 1$ and $d_p^-(v)$ ($v \in X_p$) for $j = p$;
+  \item Type~A internal stars $w(\delta_{D_j}^-(t))$ ($t \in T_1$) and $w(\delta_{D_j}^+(s))$ ($s \in S_1$);
+  \item Type~B and Type~C internal local dicuts $w(F_c) + w(B_d)$ for all $0 \le c \le r$, $1 \le d \le r$, and single-vertex stars $w(\delta_{D_j}^-(t))$ ($t \in T_\ell$, $\ell \ge 2$ in Type~B) and $w(\delta_{D_j}^+(s))$ ($s \in S_\ell$, $\ell \le r-1$ in Type~C).
+\end{itemize}
+
+\begin{theorem}[Exact dicut characterization for $\ThetaChain$]
+\label{thm:dicut-char}
+Let $D = \ThetaChain(X_0, X_1, \dots, X_p)$ with $w \in \Z_{\ge 0}^{A(D)}$. Every nonempty dicut has weight at least one of the following canonical cut weights, and every listed canonical cut is itself a dicut (including the extreme subsets for the mixed expression):
+\begin{enumerate}
+  \item \textbf{Local terminal or branch-internal dicuts} inside a single stage $j \in \{1, \dots, p\}$, whose minimum weight is $\tau_j^{\mathrm{loc}}$.
+  \item \textbf{Stage-$j$ global forward dicuts} ($1 \le j \le p$), where $X_0 \cup \dots \cup X_{j-1} \subseteq U$ and $U \cap (X_j \cup \dots \cup X_p) = \emptyset$; their minimum weight is attained at $\Mfwd_j$ (choosing the minimum forward cut independently in each backbone component and each parallel branch of stage $j$).
+  \item \textbf{Cross-layer mixed separator dicuts} ($1 \le j \le p-1$, $\emptyset \neq A \subsetneq X_j$), where $X_0 \cup \dots \cup X_{j-1} \subseteq U$, $U \cap X_j = A$, and $U \cap (X_{j+1} \cup \dots \cup X_p) = \emptyset$. The minimum weight of a dicut with $U \cap X_j = A$ is
+  \[
+    w\bigl(C(j, A)\bigr) = \sum_{b \in X_j \setminus A} d_j^-(b) + \sum_{a \in A} d_{j+1}^+(a),
+  \]
+  and minimizing over all $A \subseteq X_j$ yields $\min_{A \subseteq X_j} w(C(j, A)) = \Mmix_j$.
+\end{enumerate}
+Consequently,
+\[
+  \tau(D, w) = \min\Bigl(\min_{1 \le j \le p} \tau_j^{\mathrm{loc}},\;\; \min_{1 \le j \le p} \Mfwd_j,\;\; \min_{1 \le j \le p-1} \Mmix_j\Bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+Let $\delta^+(U)$ be any dicut of $D$ ($\emptyset \neq U \subsetneq V$, $\delta^-(U) = \emptyset$). Because every stage $j$ contains either $E_j = X_{j-1} \times X_j$ or a Type~D directed fan-spine, there is a directed path in $D_j$ from every $u \in X_{j-1}$ to every $v \in X_j$. Therefore, whenever $U \cap X_j \neq \emptyset$, every $u \in X_{j-1}$ must lie in $U$ (else a path from $u \notin U$ to $v \in U \cap X_j$ enters $U$, contradicting $\delta^-(U) = \emptyset$). By induction, $U \cap X_j \neq \emptyset$ forces $X_0 \cup \dots \cup X_{j-1} \subseteq U$, and symmetrically $X_j \not\subseteq U$ forces $U \cap (X_{j+1} \cup \dots \cup X_p) = \emptyset$.
+
+Hence there is at most one index $j^* \in \{0, 1, \dots, p\}$ with $\emptyset \neq U \cap X_{j^*} \subsetneq X_{j^*}$.
+\begin{itemize}
+  \item \emph{Case 1}: $U \cap X_r \in \{\emptyset, X_r\}$ for all $r$, and $U$ does not separate any $X_{j-1}$ from $X_j$ (either $U \cap \bigcup_r X_r = \emptyset$ or $\bigcup_r X_r \subseteq U$). Then $\delta^+(U)$ is a union of branch-internal dicuts inside stages, with weight at least $\min_j \tau_j^{\mathrm{loc}}$.
+  \item \emph{Case 2}: a full transition between layers $X_{j-1}$ and $X_j$. In each branch, all upstream terminals are in the ideal $U$ and all downstream terminals are outside. Type D crosses at least one full path or fan layer. In Type A, a partial sink or source layer forces a full local star to cross: a sink outside with some sink inside forces all sources inside, and a source inside with some source outside forces all sinks outside. If both layers are uniform, the possibilities are both outside (crossing $F_0$), both inside (crossing $F_1$), or sources inside and sinks outside (crossing $F_0+B_1+F_1$); sinks inside and sources outside is forbidden. Thus either a local star is crossed or the contribution is at least $M_{j,i}^A$. In Type B, a partial expanded sink layer forces both adjacent singleton sources inside, so a missing sink gives a full local star. The reversed argument applies to Type C. Otherwise regard each whole layer as a binary membership mark along the alternating chain. Every crossing is either an outgoing forward block or an outgoing backward block; incoming crossings are forbidden. The number of forward crossings minus backward crossings is one (telescoping membership along the chain). If a backward block crosses there is also a forward block, giving a local pair cut lower bound; otherwise a forward block alone gives the forward bottleneck. For equal terminal membership, a nontrivial internal cut either contains a local star or has both a forward and a backward crossing by the same telescope. A Type A branch with equal terminal memberships likewise crosses a full source or sink star whenever nontrivial. These observations also justify Case 1. If any local cut is crossed its weight is already at least the global local minimum; otherwise the sum of component forward bottlenecks is a lower bound. Choosing a single minimum forward block in each component gives the canonical stage cut.
+  \item \emph{Case 3}: some layer $X_{j^*}$ has a nonempty proper intersection $A$ with $U$. Every last predecessor of this layer belongs to $U$ since it is structurally adjacent to every vertex of $A$; every first successor lies outside $U$ since every vertex outside $A$ has an arc into it. This holds for complete layers, directed spines and all three alternating branch types, even for zero-weight arcs. Hence for an interior mixed layer the cut contains exactly the indicated terminal-star subcut $C(j^*,A)$, with any other crossing arcs nonnegative. It is attained by putting all internal vertices of stages up through $j^*$ inside and all later internal vertices outside. At the first or last layer the same reasoning forces a full outer terminal star. The two extreme subsets of a separator give valid (not necessarily minimum forward) cuts and may be included in the minimum formula. Each local star and each branch-local forward/backward pair is itself a dicut: choose a single source or complement of one sink, or choose the consecutive interval of internal sources between the two crossing blocks (for the opposite order use its complementary same-terminal membership shore). This proves both directions of the minimum formula.
+\end{itemize}
+This completes the proof.
+\end{proof}
+
+\section{Exact Star-Projection Invariance for Odd-Hop Branches}
+
+For each Type~B or Type~C branch $i$ in stage $j$ with hop parameter $r \ge 1$, let $W_c := w(F_c)$ ($0 \le c \le r$), $V_d := w(B_d)$ ($1 \le d \le r$), $M_i := \min_{0 \le c \le r} W_c$, and fix $c^* \in \arg\min_{0 \le c \le r} W_c$. Given $q = \tau - 1 \ge 1$, a valid $(1, q)$-split on branch $i$ assigns integer layer totals $x_c := w^{(1)}(F_c) \in [0, W_c]$ and $y_d := w^{(1)}(B_d) \in [0, V_d]$ satisfying the local dicut inequalities:
+\begin{align}
+  1 \le x_c + y_d &\le W_c + V_d - q \qquad (0 \le c \le r,\; 1 \le d \le r), \label{eq:bc-pair}\\
+  0 \le x_c - x_{c^*} &\le W_c - M_i \qquad (0 \le c \le r), \label{eq:bc-star}
+\end{align}
+together with the per-layer star-split bounds on each expanded internal layer $T_\ell$ ($\ell \ge 2$ in Type~B, of size $p_\ell = |T_\ell|$) or $S_\ell$ ($\ell \le r-1$ in Type~C, of size $q_\ell = |S_\ell|$):
+\begin{align}
+  L_{x,\ell} \le x_{\ell-1} \le U_{x,\ell}, \qquad L_{y,\ell} \le y_\ell \le U_{y,\ell}, \qquad p_\ell \le x_{\ell-1} + y_\ell \le W_{\ell-1} + V_\ell - q p_\ell, \label{eq:bc-layer}
+\end{align}
+where $L_{x,\ell} := \sum_{t \in T_\ell} \max(0, 1 - w(b_t))$, $U_{x,\ell} := \sum_{t \in T_\ell} \min(w(f_t), w(f_t)+w(b_t)-q)$, and symmetrically for $L_{y,\ell}, U_{y,\ell}$ (with $x_\ell$ in place of $x_{\ell-1}$ for Type~C).
+
+\begin{theorem}[Exact star-projection invariance for Types~B and~C]
+\label{thm:star-proj}
+Let $P_i \subseteq \R^{2r+1}$ be the difference-constraint polyhedron defined by~\eqref{eq:bc-pair}--\eqref{eq:bc-layer} after negating the $y$-variables ($z_d := -y_d$), and let $[L_c, U_c]$ ($c \in \{0, c^*, r\}$) be the exact all-pairs shortest-path (APSP) projection bounds of $x_c$ from $P_i$. Then the projection of $P_i$ onto the three boundary variables $(x_0, x_{c^*}, x_r)$ is \textbf{exact star-shaped} around $x_{c^*}$: a triple $(x_0, x_{c^*}, x_r) \in \Z^3$ extends to an integral point of $P_i$ (and hence to a valid integer arc-weight split $(w^{(1)}, w^{(q)})$ on all arcs of branch $i$) if and only if
+\begin{equation}
+\label{eq:star-proj}
+\begin{aligned}
+  x_0 \in [L_0, U_0], \qquad x_{c^*} \in [L_{c^*}, U_{c^*}], \qquad x_r \in [L_r, U_r], \\
+  0 \le x_0 - x_{c^*} \le W_0 - M_i, \qquad 0 \le x_r - x_{c^*} \le W_r - M_i.
+\end{aligned}
+\end{equation}
+Moreover, the uniform scaled point $x_c^* = W_c/\tau$, $y_d^* = V_d/\tau$ is feasible in $P_i$, so~\eqref{eq:star-proj} is always nonempty and $x_c^* \in [L_c, U_c]$.
+\end{theorem}
+
+\begin{proof}
+Under the substitution $z_d = -y_d$, every inequality in~\eqref{eq:bc-pair}--\eqref{eq:bc-layer} takes the difference-constraint form $u - v \le \alpha$ (or a box bound $u - 0 \le \alpha$, $0 - u \le \beta$) with integer right-hand sides. By Fourier--Motzkin elimination on a difference-constraint system, the exact projection onto $(x_0, x_{c^*}, x_r)$ is determined by the shortest-path distances $\mathrm{dist}(u, v)$ in the associated weighted directed graph $G_i$ on vertices $\{0, x_0, \dots, x_r, z_1, \dots, z_r\}$.
+
+Observe that in $G_i$, the uniform point $x_c^* = W_c/\tau$, $z_d^* = -V_d/\tau$ satisfies every inequality in~\eqref{eq:bc-pair}--\eqref{eq:bc-layer}:
+\begin{itemize}
+  \item $x_c^* + y_d^* = (W_c + V_d)/\tau \in [1, W_c + V_d - q]$ since $W_c + V_d \ge \tau$;
+  \item $x_c^* - x_{c^*}^* = (W_c - M_i)/\tau \in [0, W_c - M_i]$ since $W_c \ge M_i$;
+  \item on each expanded vertex $t \in T_\ell$, $w(f_t)/\tau \in [0, w(f_t)]$, $w(b_t)/\tau \in [0, w(b_t)]$, and $(w(f_t) + w(b_t))/\tau \in [1, w(f_t) + w(b_t) - q]$, which sums to~\eqref{eq:bc-layer}.
+\end{itemize}
+Hence $G_i$ has no negative cycles, and $\mathrm{dist}$ is well-defined and integral.
+
+For projection, exact pairwise distances need not be asserted separately: it suffices that every path constraint between retained variables is implied by the displayed boxes and anchor inequalities. If $c^*=0$ or $c^*=r$, identify the coincident variables. A path through the zero vertex is implied by the exact boxes. Otherwise at an endpoint $x_a$ ($a=0,r$, distinct from $c^*$), non-box arcs not involving the anchor are pair arcs: outgoing $x_a\to z_d$ of weight $-1$ and incoming $z_d\to x_a$ of weight $W_a+V_d-q$. This uses the singleton first sink and singleton last source in both branch types. Replace the first such outgoing arc by $x_a\to x_{c^*}\to z_d$ of weight at most $-1$; replace a final incoming arc by $z_d\to x_{c^*}\to x_b$ of weight at most $M_i+V_d-q+W_b-M_i$. If a path already uses the anchor, split at its first or last occurrence. In every case the retained endpoint-to-anchor and anchor-to-endpoint direct inequalities imply the path bound: any intermediate walk from the anchor to itself has nonnegative length because the uniform point is feasible. The same argument applies when a path starts or ends at the anchor. Coincident-variable self constraints are automatic. Thus every projection inequality is implied by the stated boxes and star links; necessity is immediate from the original constraints.
+
+Integer extension follows from shortest-path potentials for integer difference constraints with the retained variables fixed. For each expanded layer, the two prescribed totals must be split into nonnegative integer flows along its two incident families. This is a two-source transportation network with per-vertex total lower bound $1$ and upper bound $w(f_v)+w(b_v)-q$, and arc capacities $w(f_v),w(b_v)$. Its necessary and sufficient cut conditions are exactly the two coordinate intervals and the total-sum interval in~\eqref{eq:bc-layer}: enumerate whether each of the two source vertices is in the cut, summing the independent minimum contributions from each expanded vertex. Integral feasible flow follows by the integral circulation theorem. Fan endpoint totals may be lifted using the already fixed individual terminal arc flows. This proves the desired lift in strongly polynomial time, rather than an unjustified greedy allocation.
+\end{proof}
+
+\section{Paired-Root Pure Hoffman Circulation and Main Packing Theorem}
+
+We now construct the single paired-root pure Hoffman circulation network $\Nchain(D, w, \tau)$ and prove the main theorem.
+
+\begin{definition}[Paired-root pure Hoffman circulation $\Nchain$]
+\label{def:nchain}
+Let $D = \ThetaChain(X_0, X_1, \dots, X_p)$ with $w \in \Z_{\ge 0}^{A(D)}$ and $\tau := \tau(D, w) \ge 2$. Set $q := \tau - 1 \ge 1$. Construct a directed circulation network $\Nchain = (V_{\mathcal{N}}, A_{\mathcal{N}}, \ell, u)$ as follows:
+\begin{enumerate}
+  \item \textbf{Roots and layer vertices}: Create paired stage roots $K_j^L, K_j^R$ for every $j \in \{1, \dots, p\}$, and layer vertices $X_0, X_1, \dots, X_p$.
+  \item \textbf{Outer terminal star arcs}:
+  \begin{itemize}
+    \item For every $a \in X_0$: add $(K_1^L, a)$ with bounds $[1,\, d_1^+(a) - q]$.
+    \item For every $t \in X_p$: add $(t, K_p^R)$ with bounds $[1,\, d_p^-(t) - q]$.
+  \end{itemize}
+  \item \textbf{Stage forward return arcs}: For every $j \in \{1, \dots, p\}$, add $(K_j^R, K_j^L)$ with bounds $[1,\, \Mfwd_j - q]$.
+  \item \textbf{Intermediate separator return and alignment arcs}: For each $j \in \{1, \dots, p-1\}$:
+  \begin{itemize}
+    \item Add the mixed-separator return arc $(K_{j+1}^L, K_j^R)$ with bounds $[1,\, \Mmix_j - q]$.
+    \item For every separator vertex $v \in X_j$, let $a_v := d_j^-(v)$ and $b_v := d_{j+1}^+(v)$:
+      if $a_v \le b_v$, add $(K_{j+1}^L, v)$ with bounds $[0,\, b_v - a_v]$;
+      if $b_v < a_v$, add $(v, K_j^R)$ with bounds $[0,\, a_v - b_v]$.
+  \end{itemize}
+  \item \textbf{Per-stage gadgets between $X_{j-1}$ and $X_j$ ($1 \le j \le p$)}:
+  \begin{itemize}
+    \item \emph{Direct complete-bipartite block $E_j$}: if present, add $(a, t)$ with bounds $[0,\, w(a, t)]$ for all $(a, t) \in X_{j-1} \times X_j$.
+    \item \emph{Type~D spine $s$} (bottleneck $m_{j,s}$, fan-in sum $W_{\mathrm{in}}$, fan-out sum $W_{\mathrm{out}}$): create nodes $p_{\mathrm{in}}, p_{\mathrm{out}}$, fan-in arcs $(a, p_{\mathrm{in}})$ ($[0, w_{\mathrm{in}}(a)]$), excess drain $(p_{\mathrm{in}}, K_j^L)$ ($[0, W_{\mathrm{in}} - m_{j,s}]$), bottleneck arc $(p_{\mathrm{in}}, p_{\mathrm{out}})$ ($[0, m_{j,s}]$), excess supply $(K_j^R, p_{\mathrm{out}})$ ($[0, W_{\mathrm{out}} - m_{j,s}]$), and fan-out arcs $(p_{\mathrm{out}}, t)$ ($[0, w_{\mathrm{out}}(t)]$).
+    \item \emph{Type~A branch $i$} (internal bipartition $(T_1, S_1)$, $W_0 = w(F_0)$, $W_1 = w(F_1)$): create nodes $T_1, S_1, \tau_i, \sigma_i$, original arcs $F_0, B_1, F_1$ with $[0, w(e)]$, sink stars $(v, \tau_i)$ ($[1, d_T(v) - q]$ for $v \in T_1$), source stars $(\sigma_i, s)$ ($[1, d_S(s) - q]$ for $s \in S_1$), bypass $(\tau_i, \sigma_i)$ ($[0,\min(W_0,W_1)+w(B_1)]$), and one excess arc: $(K_j^R, \sigma_i)$ ($[0, W_1 - W_0]$) if $W_0 \le W_1$, or $(\tau_i, K_j^L)$ ($[0, W_0 - W_1]$) if $W_0 > W_1$.
+    \item \emph{Type~B or Type~C branch $i$} (with APSP star-projection intervals $[L_0, U_0]$, $[L_{c^*}, U_{c^*}]$, and $[L_r, U_r]$ from Theorem~\ref{thm:star-proj}): create four nodes $v_{\mathrm{in}}, v_{\mathrm{out}}, u_{\mathrm{in}}, u_{\mathrm{out}}$; add fan-in arcs $(a, v_{\mathrm{in}})$ with bounds $[0, w(F_0(a))]$, $(v_{\mathrm{in}}, v_{\mathrm{out}})$ with $[L_0, U_0]$, excess drain $(v_{\mathrm{out}}, K_j^L)$ with $[0, W_0 - M_i]$, bottleneck arc $(v_{\mathrm{out}}, u_{\mathrm{in}})$ with $[L_{c^*}, U_{c^*}]$, excess supply $(K_j^R, u_{\mathrm{in}})$ with $[0, W_r - M_i]$, $(u_{\mathrm{in}}, u_{\mathrm{out}})$ with $[L_r, U_r]$, and fan-out arcs $(u_{\mathrm{out}}, t)$ with $[0, w(F_r(t))]$.
+  \end{itemize}
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[Exact feasibility of the uniform scaled point $f^* = \tau^{-1} W$]
+\label{lem:feasibility}
+Define the unscaled reference flow $W \in \Z_{\ge 0}^{A_{\mathcal{N}}}$ by assigning to every structural arc its original weight $w(e)$, to every excess drain/supply and separator alignment arc its upper bound, to every Type~A bypass $(\tau_i, \sigma_i)$ the value $\min(W_0, W_1) + w(B_1)$, to every Type~B/C gadget arc $(v_{\mathrm{in}}, v_{\mathrm{out}}), (v_{\mathrm{out}}, u_{\mathrm{in}}), (u_{\mathrm{in}}, u_{\mathrm{out}})$ the values $W_0, M_i, W_r$, to every Type~D bottleneck $(p_{\mathrm{in}}, p_{\mathrm{out}})$ the value $m_{j,s}$, to every stage return arc $(K_j^R, K_j^L)$ the value $\Mfwd_j$, and to every mixed-separator return arc $(K_{j+1}^L, K_j^R)$ the value $\Mmix_j$. Then $W$ satisfies exact flow conservation at every vertex of $V_{\mathcal{N}}$, and the uniform scaled point $f^* := \tau^{-1} W$ is \textbf{feasible} in $\Nchain$.
+\end{lemma}
+
+\begin{proof}
+Flow conservation at every internal gadget vertex and every terminal/separator vertex $v \in X_r$ ($0 \le r \le p$) holds directly by construction:
+\begin{itemize}
+  \item At $v \in X_j$ ($1 \le j \le p-1$): if $a_v \le b_v$, inflow is $a_v + (b_v - a_v) = b_v = \text{outflow}$; if $b_v < a_v$, outflow is $b_v + (a_v - b_v) = a_v = \text{inflow}$.
+  \item At $\tau_i$ (Type~A): inflow is $W_0 + w(B_1)$; outflow is $\min(W_0, W_1) + w(B_1) + \max(0, W_0 - W_1) = W_0 + w(B_1)$. Symmetrically at $\sigma_i$: inflow is $\min(W_0, W_1) + w(B_1) + \max(0, W_1 - W_0) = W_1 + w(B_1) = \text{outflow}$.
+  \item At $v_{\mathrm{out}}, u_{\mathrm{in}}$ (Types~B/C) and $p_{\mathrm{in}}, p_{\mathrm{out}}$ (Type~D): $W_0 = M_i + (W_0 - M_i)$ and $M_i + (W_r - M_i) = W_r$.
+\end{itemize}
+Now check the paired stage roots $(K_j^L, K_j^R)$ for each $j \in \{1, \dots, p\}$. At $K_j^L$:
+\begin{align*}
+  W(\delta^-(K_j^L))
+  &= \Mfwd_j + \sum_{\text{D}} (W_{\mathrm{in}} - m_{j,s}) + \sum_{\text{A}} \max(0, W_0 - W_1) + \sum_{\text{B/C}} (W_0 - M_i) \\
+  &= w(E_j) + \sum_{\text{D}} W_{\mathrm{in}} + \sum_{\text{A}} W_0 + \sum_{\text{B/C}} W_0 = \sum_{u \in X_{j-1}} d_j^+(u).
+\end{align*}
+Meanwhile, the outflow of $K_j^L$ is $\sum_{u \in X_0} d_1^+(u)$ when $j = 1$, and when $j \ge 2$ it is
+\[
+  W(\delta^+(K_j^L)) = \Mmix_{j-1} + \sum_{u \in X_{j-1}} \max\bigl(0,\, d_j^+(u) - d_{j-1}^-(u)\bigr) = \sum_{u \in X_{j-1}} d_j^+(u),
+\]
+using $\min(a, b) + \max(0, b - a) = b$. Symmetrically, at $K_j^R$:
+\begin{align*}
+  W(\delta^+(K_j^R))
+  &= \Mfwd_j + \sum_{\text{D}} (W_{\mathrm{out}} - m_{j,s}) + \sum_{\text{A}} \max(0, W_1 - W_0) + \sum_{\text{B/C}} (W_r - M_i) = \sum_{v \in X_j} d_j^-(v),
+\end{align*}
+while $W(\delta^-(K_j^R)) = \sum_{v \in X_p} d_p^-(v)$ for $j = p$, and for $j \le p-1$:
+\[
+  W(\delta^-(K_j^R)) = \Mmix_j + \sum_{v \in X_j} \max\bigl(0,\, d_j^-(v) - d_{j+1}^+(v)\bigr) = \sum_{v \in X_j} d_j^-(v).
+\]
+Thus $W$ is an exact circulation on $\Nchain$.
+
+Finally, let $f^* := \tau^{-1} W$. By linearity, $f^*$ is a fractional circulation. On every arc with bounds $[0, W(a)]$, $0 \le W(a)/\tau \le W(a)$ is immediate. On every arc with bounds $[1, W(a) - q]$, we have $W(a) \ge \tau$ (by Theorem~\ref{thm:dicut-char}), whence $1 \le W(a)/\tau \le W(a) - (\tau - 1) = W(a) - q$. On every Type~B/C projection arc, $f^*$ lies in $[L_c, U_c]$ by Theorem~\ref{thm:star-proj}. Therefore $f^*$ is feasible in $\Nchain$.
+\end{proof}
+
+\begin{theorem}[Main Theorem: Weighted Woodall packing for $\ThetaChain$]
+\label{thm:main}
+Every multi-stage non-singleton layered hybrid $\Theta$-chain $D = \ThetaChain(X_0, X_1, \dots, X_p)$ ($p \ge 1$, $|X_0|, \dots, |X_p| \ge 1$) with integer arc weights $w \in \Z_{\ge 0}^{A(D)}$ admits a $\tau(D,w)$-packing of dijoins. Each peeling step is strongly polynomial, and explicit full output takes $\tau$ such steps (output-sensitive polynomial time).
+\end{theorem}
+
+\begin{proof}
+We induct on $\tau = \tau(D, w)$. The cases $\tau \in \{0, 1\}$ are immediate; assume $\tau \ge 2$ and set $q = \tau - 1 \ge 1$.
+
+By Lemma~\ref{lem:feasibility}, $\Nchain(D, w, \tau)$ admits the feasible fractional circulation $f^* = \tau^{-1} W$. Because $\Nchain$ is a pure directed circulation network with integer lower and upper bounds $\ell, u$, its node-arc incidence matrix is totally unimodular; Hoffman's Circulation Theorem~\cite{Hoffman1960} therefore guarantees an \emph{integral} circulation $f \in \Z_{\ge 0}^{A_{\mathcal{N}}}$ with $\ell \le f \le u$, computable in strongly polynomial time. Define the complementary integral circulation $g := W - f \in \Z_{\ge 0}^{A_{\mathcal{N}}}$.
+
+We extract $w^{(1)} \in \Z_{\ge 0}^{A(D)}$ from $f$ (and $w^{(q)} := w - w^{(1)}$ from $g$) as follows:
+\begin{itemize}
+  \item On $E_j$, Type~A branches, and Type~D fan-in/fan-out arcs: set $w^{(1)}(e) := f(e)$; on each Type~D internal path arc $(u_k, u_{k+1})$, set $w^{(1)}(u_k, u_{k+1}) := f(p_{\mathrm{in}}, p_{\mathrm{out}}) \in [0, m_{j,s}] \subseteq [0, w(u_k, u_{k+1})]$.
+  \item On each Type~B or Type~C branch $i$: set $x_0 := f(v_{\mathrm{in}}, v_{\mathrm{out}})$, $x_{c^*} := f(v_{\mathrm{out}}, u_{\mathrm{in}})$, and $x_r := f(u_{\mathrm{in}}, u_{\mathrm{out}})$. The integer triple $(x_0, x_{c^*}, x_r)$ satisfies~\eqref{eq:star-proj} by flow conservation at $v_{\mathrm{out}}$ and $u_{\mathrm{in}}$ ($x_0 - x_{c^*} = f(v_{\mathrm{out}}, K_j^L) \in [0, W_0 - M_i]$ and $x_r - x_{c^*} = f(K_j^R, u_{\mathrm{in}}) \in [0, W_r - M_i]$). By Theorem~\ref{thm:star-proj}, $(x_0, x_{c^*}, x_r)$ extends to a valid integer split $(w^{(1)}, w^{(q)})$ on all internal arcs of branch $i$ whose fan-in and fan-out arc weights match $f(a, v_{\mathrm{in}})$ and $f(u_{\mathrm{out}}, t)$.
+\end{itemize}
+We now verify $\tau(D, w^{(1)}) \ge 1$ and $\tau(D, w^{(q)}) \ge q$ across all three dicut families of Theorem~\ref{thm:dicut-char}:
+\begin{enumerate}
+  \item \textbf{Local dicuts}: Outer stars at $X_0$ and $X_p$ satisfy $f \ge 1$ and $g \ge q$ directly via $(K_1^L, a)$ and $(t, K_p^R)$. Type~A internal stars satisfy $f \ge 1$ and $g \ge q$ via $(v, \tau_i)$ and $(\sigma_i, s)$. Type~B and Type~C internal dicuts satisfy $w^{(1)} \ge 1$ and $w^{(q)} \ge q$ by Theorem~\ref{thm:star-proj}.
+  \item \textbf{Stage-$j$ global forward dicuts ($1 \le j \le p$)}: Define the stage-$j$ forward cut set $\Sfwd_j \subsetneq V_{\mathcal{N}}$ to consist of:
+  \[
+    \Sfwd_j := \bigcup_{r=1}^{j-1} V(\mathcal{N}_r) \;\cup\; X_{j-1} \;\cup\; \{K_j^L\} \;\cup\; \{p_{\mathrm{in}}\}_{\text{D}} \;\cup\; \bigcup_{\text{A}} (T_1 \cup \{\tau_i\}) \;\cup\; \{v_{\mathrm{in}}, v_{\mathrm{out}}\}_{\text{B/C}},
+  \]
+  where $V(\mathcal{N}_r)$ denotes all vertices and paired roots of stages $1, \dots, j-1$. Inspect all arcs of $\Nchain$ crossing $(\Sfwd_j, V_{\mathcal{N}} \setminus \Sfwd_j)$:
+  \begin{itemize}
+    \item Every excess drain $(p_{\mathrm{in}}, K_j^L)$, $(\tau_i, K_j^L)$, and $(v_{\mathrm{out}}, K_j^L)$ has both endpoints inside $\Sfwd_j$.
+    \item Every excess supply $(K_j^R, p_{\mathrm{out}})$, $(K_j^R, \sigma_i)$, and $(K_j^R, u_{\mathrm{in}})$ has both endpoints outside $\Sfwd_j$.
+    \item For $j \ge 2$, the separator alignment arcs and $(K_j^L, K_{j-1}^R)$ at $X_{j-1}$ all have both endpoints inside $\Sfwd_j$; for $j = 1$, $(K_1^L, a)$ has both endpoints inside $\Sfwd_1$.
+    \item The arcs leaving $\Sfwd_j$ are $E_j$, $(p_{\mathrm{in}}, p_{\mathrm{out}})$ (Type~D), $(\tau_i, \sigma_i)$ (Type~A), and $(v_{\mathrm{out}}, u_{\mathrm{in}})$ (Types~B/C).
+    \item The arcs entering $\Sfwd_j$ are $(K_j^R, K_j^L)$ and the backward blocks $B_1$ of Type~A branches.
+  \end{itemize}
+  By flow conservation across $\Sfwd_j$ applied to $f$:
+  \begin{equation}
+  \label{eq:fwd-cut-balance}
+    f(E_j) + \sum_{\text{D}} f(p_{\mathrm{in}}, p_{\mathrm{out}}) + \sum_{\text{A}} \bigl(f(\tau_i, \sigma_i) - f(B_1)\bigr) + \sum_{\text{B/C}} f(v_{\mathrm{out}}, u_{\mathrm{in}}) = f(K_j^R, K_j^L).
+  \end{equation}
+  For each Type~A branch $i$, flow conservation at $\tau_i$ and $\sigma_i$ gives $f(\tau_i, \sigma_i) - f(B_1) = f(F_0) - f(\tau_i, K_j^L) \le f(F_0)$ and $f(\tau_i, \sigma_i) - f(B_1) = f(F_1) - f(K_j^R, \sigma_i) \le f(F_1)$, whence $f(\tau_i, \sigma_i) - f(B_1) \le \min(f(F_0), f(F_1))$. Similarly, for Type~D spines $f(p_{\mathrm{in}}, p_{\mathrm{out}}) \le \min(f_{\mathrm{in}}, f_{\mathrm{out}}, f_{\mathrm{mid}})$, and for Types~B/C $f(v_{\mathrm{out}}, u_{\mathrm{in}}) = x_{c^*} \le \min_{0 \le c \le r} x_c$. Hence the stage-$j$ forward bottleneck of $w^{(1)}$ is at least the left-hand side of~\eqref{eq:fwd-cut-balance}, which equals $f(K_j^R, K_j^L) \ge 1$. Applying~\eqref{eq:fwd-cut-balance} identically to $g = W - f$ yields $\Mfwd_j(w^{(q)}) \ge g(K_j^R, K_j^L) \ge q$.
+  \item \textbf{Cross-layer mixed separator dicuts ($1 \le j \le p-1$, all $A \subseteq X_j$)}: Fix any intermediate separator $j \in \{1, \dots, p-1\}$ and any subset $A \subseteq X_j$. Define
+  \[
+    \Smix(j, A) := \bigcup_{r=1}^{j} V(\mathcal{N}_r) \setminus (X_j \setminus A).
+  \]
+  Inspect all arcs of $\Nchain$ crossing $(\Smix(j, A), V_{\mathcal{N}} \setminus \Smix(j, A))$:
+  \begin{itemize}
+    \item Every arc of $\mathcal{N}_1, \dots, \mathcal{N}_j$ not incident to $X_j \setminus A$ stays inside $\Smix(j, A)$; every arc of $\mathcal{N}_{j+1}, \dots, \mathcal{N}_p$ not incident to $A$ stays outside $\Smix(j, A)$.
+    \item The arcs leaving $\Smix(j, A)$ are precisely the stage-$j$ arcs entering $X_j \setminus A$ and the stage-$(j+1)$ arcs leaving $A$, whose total $f$-weight is $w^{(1)}(C(j, A))$.
+    \item The arcs entering $\Smix(j, A)$ are precisely $(K_{j+1}^L, K_j^R)$, the alignment arcs $(K_{j+1}^L, a)$ for $a \in A$ with $a_a \le b_a$, and the alignment arcs $(b, K_j^R)$ for $b \in X_j \setminus A$ with $b_b < a_b$.
+  \end{itemize}
+  By flow conservation across $\Smix(j, A)$ applied to $f$:
+  \begin{equation}
+  \label{eq:mix-cut-balance}
+    w^{(1)}\bigl(C(j, A)\bigr)
+    = f(K_{j+1}^L, K_j^R)
+      + \sum_{\substack{a \in A \\ a_a \le b_a}} f(K_{j+1}^L, a)
+      + \sum_{\substack{b \in X_j \setminus A \\ b_b < a_b}} f(b, K_j^R)
+    \ge f(K_{j+1}^L, K_j^R) \ge 1.
+  \end{equation}
+  Applying~\eqref{eq:mix-cut-balance} identically to $g = W - f$ gives $w^{(q)}(C(j, A)) \ge g(K_{j+1}^L, K_j^R) \ge q$, simultaneously for every subset $A \subseteq X_j$.
+\end{enumerate}
+Thus $\tau(D, w^{(1)}) \ge 1$ and $\tau(D, w^{(q)}) \ge q$. Repeating the peeling step $q = \tau - 1$ times yields a complete weighted $\tau(D,w)$-packing of dijoins in output-sensitive polynomial time. For binary-encoded weights the number of explicitly output dijoins may be exponential in input bit length.
+\end{proof}
+
+\section{Explicit Witnesses and Independent Verification}
+
+\begin{proposition}[Explicit multi-stage witnesses and computational audit]
+\label{prop:witnesses}
+\leavevmode
+\begin{enumerate}
+  \item \textbf{Witness M1 (strict mixed-separator bottleneck, $p = 2$, 10 vertices, 18 structural arcs)}: Let $X_0 = \{x_{0,0}, x_{0,1}\}$, $X_1 = \{x_{1,0}, x_{1,1}\}$, $X_2 = \{x_{2,0}, x_{2,1}\}$. Stage~1 consists of $E_1$ with weight matrix $\bigl(\begin{smallmatrix} 1 & 2 \\ 0 & 2 \end{smallmatrix}\bigr)$ plus one Type~B ($r = 1$) branch with $F_0 = (1, 2)$, $B_1 = 3$, $F_1 = (1, 2)$ (9 structural arcs). Stage~2 consists of $E_2$ with weight matrix $\bigl(\begin{smallmatrix} 2 & 2 \\ 1 & 0 \end{smallmatrix}\bigr)$ plus one Type~B ($r = 1$) branch with $F_0 = (2, 1)$, $B_1 = 3$, $F_1 = (1, 2)$ (9 structural arcs). On the intermediate separator $X_1$, the incoming and outgoing degree vectors are $(d_1^-(x_{1,0}), d_1^-(x_{1,1})) = (2, 6)$ and $(d_2^+(x_{1,0}), d_2^+(x_{1,1})) = (6, 2)$. Consequently,
+  \[
+    \tau(D, w) = \Mmix_1 = \min(2, 6) + \min(6, 2) = 4 < 8 = \Mfwd_1 = \Mfwd_2,
+  \]
+  strictly attained on the cross-layer mixed separator dicut $C(1, \{x_{1,1}\}) = \delta_1^-(x_{1,0}) \cup \delta_2^+(x_{1,1})$. The paired-root circulation $\Nchain$ produces an explicit $4$-packing of dijoins verified by exhaustive $2^{10}$-subset brute force.
+  \item \textbf{Witness M2 (full 4-type hybrid 3-stage chain, $p = 3$, 24 vertices, 43 structural arcs)}: With $|X_0| = |X_1| = |X_2| = |X_3| = 2$, Stage~1 combines $E_1$ with a Type~A ($2 \times 2$) branch (16 structural arcs, $\Mfwd_1 = 7$); Stage~2 combines a Type~D $2$-hop directed fan-spine with a Type~B ($r = 2$, $|T_1| = 1, |T_2| = 2$) branch (14 structural arcs, $\Mfwd_2 = 4$); Stage~3 combines $E_3$ with a Type~C ($r = 2$, $|S_1| = 2, |S_2| = 1$) branch (13 structural arcs, $\Mfwd_3 = 5$). Here $\Mmix_1 = \Mmix_2 = 5$ and $\tau(D, w) = 2$; $\Nchain$ produces a verified $2$-packing.
+  \item \textbf{Independent verification suite}: The standalone pure-Python script \texttt{verify\_\allowbreak r375\_\allowbreak multistage\_\allowbreak non\_\allowbreak singleton\_\allowbreak chain.py} (seed \texttt{20261224}) executes Theorem~\ref{thm:star-proj} and Theorem~\ref{thm:main} end-to-end across Witness~M1, Witness~M2, 180 random 2-stage chains ($|V| \le 14$) checked by exhaustive $2^{|V|}$ brute-force dicut enumeration, and 250 larger multi-stage chains ($p \in \{2, 3, 4, 5\}$) combining Types~A, B, C, and~D. Table~\ref{tab:audit} summarizes the results (all checks passed with 0 failures in 1.09\,s).
+\end{enumerate}
+\end{proposition}
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of independent pure-Python verification (\texttt{verify\_r375\_\allowbreak multistage\_\allowbreak non\_\allowbreak singleton\_\allowbreak chain.py}, seed \texttt{20261224}).}
+\label{tab:audit}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Verification category & Checked count & Failures \\
+\midrule
+Witness M1 ($p=2$, 10v / 18a, $\tau=4=\Mmix_1 < \Mfwd=8$, $2^{10}$ BF) & 1 & 0 \\
+Witness M2 ($p=3$, 24v / 43a, $\tau=2$, Types A+B+C+D) & 1 & 0 \\
+Theorem~\ref{thm:star-proj} Type~B star-projection invariance checks & 580 & 0 \\
+Theorem~\ref{thm:star-proj} Type~C star-projection invariance checks & 523 & 0 \\
+Total full weighted $\tau$-packings ($p \in \{2,3,4,5\}$) & 431 & 0 \\
+Instances with strict $\Mmix < \min_j \Mfwd_j$ & 48 & 0 \\
+Total verified dijoins ($416$ by exhaustive $2^{|V|}$ brute force) & 965 & 0 \\
+Exact $2^{|V|}$ brute-force $\tau(D, w)$ formula checks & 180 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Scope Boundaries and Open Frontiers}
+
+We record two precise scope boundaries:
+\begin{enumerate}
+  \item \textbf{Chain vs.\ non-chain non-singleton gluing}: Theorem~\ref{thm:main} establishes weighted Woodall packing unconditionally for arbitrary-length \emph{chains} of non-singleton complete-bipartite separators $X_0 \to X_1 \to \dots \to X_p$ with parallel hybrid alternating branches of Types~A, B, C, and~D. It makes no claim regarding unconditional general non-singleton tree-structured or cyclic gluing of arbitrary $\Theta$-blocks, nor does any failure of a pure-circulation method on a broader class constitute a counterexample to Woodall's conjecture.
+  \item \textbf{Lean~4 formalization status}: All results in this paper are proved mathematically and verified numerically in pure Python; they are currently \textbf{Unformalized} in Lean~4.
+\end{enumerate}
+
+\paragraph{Scope and disclosure.}
+The construction extends the single-stage hybrid construction (R374) to a chain by exact mixed separator accounting; the source-sink connected and series-parallel overlap is prior work, not claimed novel. Floros's proposed five-chordal theorem (Zenodo 21695426) is another overlapping class, but this chain family is not restricted to five-chordal graphs: a direct edge and the internally disjoint five-edge alternating branch with singleton layers induce a chordless six-cycle on the six selected vertices. No claim of arbitrary tree gluing, general Woodall, or globally exhaustive priority is made. Gemini assisted with discovery, drafting and code; dot independently checked the proof and integer verifier, including 6,177 randomized projection systems (70,048 pair distances) and 438 separate random cut-formula checks.
+
+\begin{thebibliography}{9}
+
+\bibitem{Hoffman1960}
+A.~J. Hoffman,
+\emph{Some recent applications of the theory of linear inequalities to extremal combinatorial analysis},
+in \emph{Combinatorial Analysis}, Proc.\ Sympos.\ Appl.\ Math., Vol.~10, Amer.\ Math.\ Soc., Providence, RI, 1960, pp.~113--127.
+
+\bibitem{LeeWakabayashi2001}
+O.~Lee and Y.~Wakabayashi,
+\emph{Note on a min-max conjecture of Woodall},
+J.\ Graph Theory \textbf{38} (2001), no.~1, 36--41, doi:10.1002/jgt.1022.
+
+\bibitem{Meszaros2025}
+A.~M\'{e}sz\'{a}ros,
+\emph{A note on Woodall's conjecture for planar digraphs with $\tau = 3$},
+arXiv preprint, 2025.
+
+\bibitem{Schrijver1980}
+A.~Schrijver,
+\emph{A counterexample to a conjecture of Edmonds and Giles},
+Discrete Math.\ \textbf{32} (1980), no.~2, 213--214.
+
+\bibitem{Schrijver1982}
+A.~Schrijver,
+\emph{Min-max relations for directed graphs},
+Ann.\ Discrete Math.\ \textbf{16} (1982), 261--280.
+
+\bibitem{Woodall1976}
+D.~R. Woodall,
+\emph{Menger and K\"{o}nig systems},
+in \emph{Theory and Applications of Graphs}, Lecture Notes in Math., Vol.~642, Springer, Berlin, 1978, pp.~620--635.
+
+\end{thebibliography}
+
+\end{document}

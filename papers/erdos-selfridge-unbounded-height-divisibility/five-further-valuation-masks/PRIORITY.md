@@ -1,0 +1,6 @@
+# Scope and priority
+The five joint masks are new relative to the earlier seven masks at commit 9ec12f1e35dafd9a956169a3b2c98a80c8f59923 and rank-nine valuation prerequisites in preceding work. The fourth-layer masks do not cap v13, unlike the earlier triples; the fifth-layer masks address v7 and v17 rather than the earlier v11 and v13; the sixth-layer new cap is v13 rather than v11. The logical increment is only these conditional divisibility results.
+
+Gemini2 R16 reported three closed masks and two near-misses; its verifier SHA256 c3168eff92cc94a25cc2989f1f60fcaaca7cd32d3e4c646549998a4101332da4 matches the incoming private checksum. Independent reconstruction by cumulative-state DP and exact omitted affine-tail evaluation checks the original three and repairs the remaining two with adjusted exact rational parameters. The reproducible verifier uses no floats in proof arithmetic. It is not a new distortion method.
+
+Credit Schroeder's rank-nine theorem DOI 10.5281/zenodo.22759614 and Fang's reported global Q>10^15 floor at https://hexagonmath.org/pdf/2612.01077v1. Targeted earlier literature searches found no equivalent scoped masks; no exhaustive priority guarantee. No unrestricted solution to Erdős Problem #7 (https://www.erdosproblems.com/7), no global lower-bound claim and no Lean verification.

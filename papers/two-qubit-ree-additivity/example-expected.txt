@@ -1,0 +1,1 @@
+Explicit two-copy improvement exceeds 3e-14 nats (exact rational inequalities).

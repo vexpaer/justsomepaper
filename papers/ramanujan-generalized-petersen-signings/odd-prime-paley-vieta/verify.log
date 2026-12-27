@@ -1,0 +1,19 @@
+original actual-prime bound 711/711; exact Nagura endpoint and derivative inequalities PASS
+improved all-N band 181..1028 848/848; additional lower N: [149, 150, 159, 160, 161, 162, 163, 164, 165, 166, 172, 173, 174, 175, 176, 177, 178]
+N=181 witness (191, 4)
+N=180 both analytic odd-prime bounds fail: 181 191
+integer Gram tables 7 star root identities 7013422 hyperbola counts 21526 PASS
+N=6 p=7 rational-bound=446/100, signed hash=fe805ce45154df39, exact-PD PASS
+N=9 p=11 rational-bound=893/100, signed hash=646be46a54ee8db7, exact-PD PASS
+N=10 p=11 rational-bound=10/1, signed hash=46f462cbc4f8fc4b, exact-PD PASS
+N=11 p=13 rational-bound=11/1, signed hash=75a89584b7eb641b, exact-PD PASS
+N=12 p=13 rational-bound=13/1, signed hash=4032b933a8f72b6d, exact-PD PASS
+N=16 p=17 rational-bound=18/1, signed hash=9e92cbe8e6dcaa5e, exact-PD PASS
+N=17 p=19 rational-bound=20/1, signed hash=024c7ee787b0e845, exact-PD PASS
+N=18 p=19 rational-bound=21/1, signed hash=1a18076d90e4100e, exact-PD PASS
+N=19 p=23 rational-bound=23/1, signed hash=f9c79e89b2d9c91e, exact-PD PASS
+N=20 p=23 rational-bound=24/1, signed hash=dd17ddaa7ebb2239, exact-PD PASS
+N=21 p=23 rational-bound=26/1, signed hash=0bc5fbe547897a6d, exact-PD PASS
+N=22 p=23 rational-bound=27/1, signed hash=5ce418bb0cfbbc5f, exact-PD PASS
+N=28 p=29 rational-bound=3599/100, signed hash=81f078637651b3c1, exact-PD PASS
+finite signings 13/13 exact integer-certified

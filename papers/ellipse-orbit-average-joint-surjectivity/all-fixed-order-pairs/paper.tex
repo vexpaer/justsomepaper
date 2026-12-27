@@ -1,0 +1,308 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang}}
+\title{Joint unweighted orbit averages of hexagonal and quadrilateral caustics, and all distinct fixed-order pairs near circular ellipses}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 26, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend a joint projection estimate for triangular and quadrilateral
+caustics on near-circular ellipses to the hexagonal--quadrilateral pair.
+For eccentricity parameter $0<\kappa\le10^{-3}$ an explicit joint
+$L^2$ right inverse has norm at most $26/\kappa$, and every bounded
+right inverse has norm at least $2/\kappa$. More generally for each
+fixed pair of distinct integers $q,r\ge3$, the simultaneous $(1/q,1/r)$ orbit averages are
+surjective for all sufficiently small positive $\kappa$ and their
+optimal right-inverse norm has order $\kappa^{-1}$.
+These are fixed-ellipse linear results; no nonlinear caustic-persistence
+or joint Sobolev tame inverse is asserted.
+\end{abstract}
+\section{Geometric setup}
+Write $A=1+\kappa$, $B=1-\kappa$, $h(\sigma)^2=1+\kappa\cos2\sigma$
+for the support function in the normal angle on $\mathbb T=\mathbb R/(2\pi\mathbb Z)$.
+For a confocal elliptic caustic of parameter $\lambda$, the reflection
+angle from the tangent satisfies $\sin^2 d=\lambda h^2/(AB)$ and its
+normalized invariant normal-angle density is proportional to
+\[
+\frac{1}{h(\sigma)\sqrt{1-\lambda h(\sigma)^2/(AB)}}.
+\]
+These classical identities are from Bialy~\cite{bialy}. The next impact
+angle is the unique near-circular solution of
+$\sigma'-d(\sigma')=\sigma+d(\sigma)$ (lifts understood); the direction
+of the chord is the starting tangent rotated by $d(\sigma)$ and the
+ending tangent rotated back by $d(\sigma')$. For parameters in a compact
+subinterval of $(0,1)$ and sufficiently small $\kappa$, $|d'|<1$,
+so this lift is analytic in angle and parameters.
+
+For the $1/4$ caustic $\lambda_4=AB/(A+B)$, one has
+$d(\sigma+\pi/2)=\pi/2-d(\sigma)$, hence its map in normal coordinates
+is $S(\sigma)=\sigma+\pi/2$. Let $\Theta_q$ be the normalized increasing
+integral of the invariant density for the $1/q$ caustic,
+$\Theta_q(0)=0$ and $\Theta_q(\sigma+2\pi)=\Theta_q(\sigma)+2\pi$.
+In this coordinate the $1/q$ map is $R(t)=t+2\pi/q$ and the
+quadrilateral map is $T=\Theta_q S\Theta_q^{-1}$. All these maps commute
+with half-turns, and $R^q=T^4=I$. The norm throughout is Lebesgue
+$L^2$ in this angle coordinate.
+
+For a smooth orientation-preserving circle map $F$, use pullback
+$U_Fv=v\circ F$ and its Lebesgue adjoint
+$\mathcal T_F f=(f\circ F^{-1})/(F'\circ F^{-1})$.
+The averages $P_q=q^{-1}\sum_{j=0}^{q-1}U_R^j$ and
+$P_4=4^{-1}\sum_{j=0}^3 U_T^j$ are bounded projections, with ranges
+$Z_q,Z_4$. Write $Y_q,Y_4$ for the ranges of the adjoint projections,
+equivalently $\mathcal T_R$- and $\mathcal T_T$-invariant functions.
+We never identify $Y_4$ with $Z_4$.
+
+\begin{theorem}
+For $q=6$ and $0<\kappa\le1/1000$ every $f_6\in Y_6$, $f_4\in Y_4$
+satisfies
+\[
+\|f_6-f_4\|_2\ge \frac{\kappa}{26}(\|f_6\|_2+\|f_4\|_2).
+\]
+The joint map $Lh=(P_6h,P_4h)$ onto $Z_6\times Z_4$ has a bounded linear
+right inverse of norm at most $26/\kappa$ in the product Hilbert norm,
+and every bounded right inverse has norm at least $2/\kappa$.
+\end{theorem}
+\section{Hexagonal caustic and explicit estimates}
+The exact hexagonal parameter is
+\[
+\lambda_6=\frac{AB}{(\sqrt A+\sqrt B)^2}.
+\]
+Indeed let $z=\sqrt A/(\sqrt A+\sqrt B)$ and choose the six vertices
+\[(\sqrt A,0),\quad(\sqrt A z,\sqrt{B(1-z^2)}),\quad(-\sqrt A z,\sqrt{B(1-z^2)})\]
+and their central negatives. The horizontal sides are tangent to the
+confocal ellipse with $\lambda=Bz^2$. At the vertex $(\sqrt A,0)$ the
+squared sine of the angle from the tangent of the edge to the next
+vertex is
+\[
+\frac{A(1-z)^2}{A(1-z)^2+B(1-z^2)}=z^2=\lambda/B.
+\]
+This is the Joachimsthal parameter of that edge, so it is tangent to
+the same confocal caustic. Symmetry gives all other tangent sides;
+the two distinct tangents at each boundary point obey the reflection
+law. The six vertices traverse one turn with distinct impacts; the
+invariant density conjugates their map to the rotation $1/6$.
+In particular the exact parameter is proved, not obtained by shooting.
+
+Put $k=\kappa$, $x=\cos2\sigma$ and
+$b=(1/4-\lambda_6)/k^2$. Direct algebra gives
+\[
+ b=\frac{1+2\sqrt{1-k^2}}{4(1+\sqrt{1-k^2})^2},
+ \qquad 3/16\le b<0.188.
+\]
+For instance the displayed function of $s=\sqrt{1-k^2}$ is decreasing
+for $s>0$ and $0.999999\le s\le1$. Define
+$q_6=\frac43(1+kx)(1-k^2-\lambda_6(1+kx))$.
+The normalized density is $\rho=cq_6^{-1/2}$ where
+$c=(\operatorname{mean}q_6^{-1/2})^{-1}$.
+Expansion gives
+\[
+ q_6=1+\tfrac23kx+k^2r,\quad
+ r=\tfrac43(b-1)-\tfrac13x^2+\tfrac43(2b-1)kx+\tfrac43bk^2x^2 .
+\]
+Thus $|r|<1.42$, $|q_6-1|<0.669k$, $q_6>0.999$.
+Taylor expansion and the bound $(0.999)^{-5/2}<1.004$ give
+\[
+ |q_6^{-1/2}-(1-kx/3)|<0.88k^2,
+ \qquad |\rho-(1-kx/3)|<1.77k^2 .
+\]
+For the normalization use the zero mean of $x$; then
+$|c-1|<0.881k^2$ and $q_6^{-1/2}<1.001$.
+
+Write $\Theta_6(t)=t+k\eta(t)$, $\eta_0=-\sin(2t)/6$.
+The difference is $\pi$-periodic and zero at zero, so
+$\|\eta-\eta_0\|_\infty<2.782k$ and
+$\|\eta'-\eta_0'\|_\infty<1.77k$. In particular
+$\|\eta\|_\infty<0.17$, $\|\eta'\|_\infty<0.336$.
+For $\psi=\Theta_6^{-1}$,
+$|\psi-t|<0.17k$, $\psi'<1.001$, $|\psi'-1|<0.337k$.
+Put $T(t)=t+\pi/2+ku(t)$; then
+$u(t)=\eta(\psi(t)+\pi/2)-\eta(\psi(t))$.
+Its leading term is $u_0(t)=\sin2t/3$. The composition estimates give
+\[
+ |u-u_0|<5.68k,\quad |u'-u_0'|<4k,\quad
+ \|u\|_\infty<0.34,\quad\|u'\|_\infty<0.671.
+\]
+Indeed the first error is at most $2(2.782+0.17/3)k$;
+the derivative error has coefficient at most
+$(3.54+4\cdot0.17/3)1.001+(2/3)0.337$.
+
+Set $w=T^{-1}RT$, $C=R^{-1}T^{-1}RT$, and $g=(C-I)/k$ in the
+near-identity lift. From $T(w)=RT$ we have
+$w=t+\pi/3+k(u(t)-u(w))$, $w'=(1+ku'(t))/(1+ku'(w))$.
+Therefore $|w-t-\pi/3|<0.68k$, $|w'-1|<1.344k$, and, since $g=u-u\circ w$,
+\[
+ g_0(t)=\tfrac1{\sqrt3}\sin(2t-\pi/6),\quad
+ |g-g_0|<11.82k,\quad |g'-g_0'|<9.81k .
+\]
+The coefficients are $11.36+(2/3)0.68$ and
+$8+(4/3)0.68+0.671\cdot1.344$, respectively.
+It follows that $\|g\|_\infty<0.59$, $\|g'\|_\infty<1.165$.
+With $a_0=7\pi/12$ the limiting derivative on
+$[a_0-\pi/8,a_0+\pi/8]$ is at most $-\sqrt{2/3}$; opposite endpoint
+signs and these errors give a unique attracting zero $a$ there.
+The mean value theorem gives $|a-a_0|<14.49k$. Periodicity gives
+the zero $a+\pi$.
+
+\section{Weighted contraction and right inverse}
+Set $x=t-a$, $\omega(t)=\sin^2(t-a)$,
+$G_0(x)=-\sin2x/\sqrt3$ and $H_0(x)=-2\cos^2x/\sqrt3$.
+The error $f(x)=g(a+x)-G_0(x)$ vanishes at zero and is $\pi$-periodic;
+$\|f'\|_\infty<(9.81+4\cdot14.49/\sqrt3)k<44k$.
+Consequently $|f/\sin x|<70k$ by the elementary sine lower bound
+on a half period. Put $H=\cos x\,g(a+x)/\sin x$ and
+$Q=\sin(x+kg(a+x))/\sin x$. Then
+$|H-H_0|<70k$, $|H|<1.23$, and by the angle-addition formula
+\[
+ Q=\cos(kg)+k\operatorname{sinc}(kg)H,qquad
+ |Q-1-kH_0|<70.2k^2,quad
+ |Q^2-1-2kH_0|<143k^2.
+\]
+These follow from $|1-\cos y|\le y^2/2$,
+$|1-\operatorname{sinc} y|\le y^2/6$ and $|g|<0.59$.
+Since $|C'-1-kG_0'|<44k^2$, $C'>0.998$,
+and $2H_0-G_0'=-2/\sqrt3$, the weighted norm multiplier satisfies
+\[
+ W=\frac{Q^2}{C'}
+ \le 1-\frac2{\sqrt3}k+
+ \frac{143+44+2}{0.998}k^2
+ <1-0.9k .
+\]
+The companion certificate checks the arithmetic inequalities using
+rational comparisons (no sampling). The change of variables $y=C(t)$
+shows $\|\mathcal T_C\|_{\omega\to\omega}\le\sqrt{1-0.9k}
+\le1-0.45k$, hence the weighted inverse of $I-\mathcal T_C$ has norm
+at most $20/(9k)$.
+
+The remaining argument uses the triangle--quadrilateral proof
+in~\cite{prior} and is recalled to make the range and norm precise.
+Let $D=\mathcal T_R$, $V=\mathcal T_T$, $r=f_6-f_4$. Composition and
+invariance give the exact telescoping identity
+\[
+ (I-D^{-1}V^{-1}DV)f_6=
+ [D^{-1}(I-V^{-1})+D^{-1}V^{-1}D(I-V)]r=B_0r .
+\]
+From $|T'-1|<0.671k$ both $\|V\|_2,\|V^{-1}\|_2<1.001$,
+so $\|B_0\|_{2\to2}<4.005$. The finite-orbit identity
+\[
+ \frac16\sum_{j=0}^5\sin^2(t+j\pi/3-a)=\tfrac12
+\]
+makes $\|f_6\|_\omega=\|f_6\|_2/\sqrt2$ on $Y_6$. Since $\omega\le1$,
+\[
+ \|f_6\|_2+\|f_4\|_2
+ \le (40\sqrt2\cdot4.005/9+k)\|r\|_2/k<26\|r\|_2/k.
+\]
+For $(g_6,g_4)\in Z_6\times Z_4$ the functional
+$f_6-f_4\mapsto\langle g_6,f_6\rangle-\langle g_4,f_4\rangle$
+is well-defined and bounded by $26\|(g_6,g_4)\|/k$.
+Extend to the closure and by zero on the orthogonal complement;
+the Riesz representative depends linearly on the data and satisfies
+$P_6h=g_6$, $P_4h=g_4$ by testing with $P_j^*v$. This is the asserted
+right inverse, onto the invariant spaces rather than all $L^2\times L^2$.
+For the lower bound, take $f_6=1$ and $f_4=P_4^*1=(1+V1)/2$ since
+$T^2$ is the half-turn. Thus
+$\|f_6-f_4\|_2<0.336k\|1\|_2$. Pairing any bounded right inverse
+at data $(1,0)$ against this difference yields
+$\|J\|\ge1/(0.336k)>2/k$.
+
+\section{All distinct pairs of fixed orders near the circle}
+\begin{theorem}
+For each pair of distinct integers $q,r\ge3$ there are positive constants
+$\epsilon_{q,r},c_{q,r},C_{q,r}$ such that for every $0<k<\epsilon_{q,r}$ the
+actual joint $1/q,1/r$ orbit average map on the ellipse is surjective onto
+$Z_q\times Z_r$, admits a bounded linear right inverse of norm at most
+$C_{q,r}/k$, and every bounded right inverse has norm at least $c_{q,r}/k$.
+The constants need not be uniform in the orders.
+\end{theorem}
+Near the circle use the analytic next-impact map and normalized
+invariant density described above. In these coordinates the lift is a
+translation since the map preserves the constant density. Its increment
+is analytic in $(k,\lambda)$, e.g., evaluate at angle zero; for $k=0$ the
+increment is $2\arcsin\sqrt\lambda$. Its derivative in $\lambda$ is
+nonzero at $\lambda_{q,0}=\sin^2(\pi/q)\in(0,1)$.
+The implicit function theorem therefore gives an analytic
+$\lambda_q(k)$ for the required increment $2\pi/q$.
+Swapping the axes sends $k$ to $-k$ and preserves the rotation number;
+local uniqueness implies $\lambda_q(k)=\lambda_q(-k)$.
+In particular $\lambda_q=\lambda_{q,0}+O_q(k^2)$.
+Expansion of the normalized density (with all fixed-order derivatives
+on the compact circle) yields
+\[
+ \Theta_q(t)=t+k\alpha_q\sin2t+O_q(k^2),\qquad
+ \alpha_q=-\frac{\cos(2\pi/q)}{4\cos^2(\pi/q)}
+         =\frac{1}{4\cos^2(\pi/q)}-\frac12.
+\]
+The same applies to $r$. In $q$-coordinates put $R(t)=t+2\pi/q$,
+$S_r(t)=t+2\pi/r$, $\Phi=\Theta_q\Theta_r^{-1}$, and
+$T=\Phi S_r\Phi^{-1}$. Define $P_r=r^{-1}\sum_{j=0}^{r-1}U_T^j$
+and use the analogous invariant ranges and adjoint invariant ranges
+$Z_r,Y_r$. The transition is
+$\Phi(t)=t+k(\alpha_q-\alpha_r)\sin2t+O_{q,r}(k^2)$.
+Write $T=t+2\pi/r+ku_0+O_{q,r}(k^2)$, where
+\[
+ u_0(t)=(\alpha_q-\alpha_r)\big(\sin(2t+4\pi/r)-\sin2t\big).
+\]
+The commutator $C=R^{-1}T^{-1}RT$ is $t+kg_0(t)+O_{q,r}(k^2)$
+with $g_0(t)=u_0(t)-u_0(t+2\pi/q)$. This sinusoid has amplitude
+\[
+ \beta_{q,r}=4|\alpha_q-\alpha_r|\sin(2\pi/r)\sin(2\pi/q)>0 .
+\]
+Strict positivity follows because each sine is positive and $q\mapsto
+\alpha_q$ is strictly decreasing for $q\ge3$. The special $r=4$
+recovers $2\tan(\pi/q)|\cos(2\pi/q)|$.
+The errors above hold in $C^1$ (indeed every fixed $C^m$).
+A simple attracting zero $a_0$ of $g_0$ persists at $a=a_0+O_{q,r}(k)$
+by the implicit function theorem; both $a$ and $a+\pi$ are actual
+fixed points because the maps commute with half-turns. In the coordinate
+$x=t-a$, $g(a+x)=-\beta_{q,r}\sin2x+O_{q,r}(k)$ in $C^1$ with the error
+exactly zero at $x\in\pi\mathbb Z$. Thus division by $\sin x$ leaves a
+uniform $O_{q,r}(k)$ error wherever the sine is nonzero.
+The angle-addition argument for the explicit hexagonal pair gives
+\[
+\begin{split}
+ Q&=1-2\beta_{q,r} k\cos^2x+O_{q,r}(k^2),\\
+ C'&=1-2\beta_{q,r} k\cos2x+O_{q,r}(k^2),\\
+ W&=1-2\beta_{q,r} k+O_{q,r}(k^2)
+\end{split}
+\]
+uniformly almost everywhere. Choosing $\epsilon_{q,r}$ small gives
+$W\le1-\beta_{q,r} k$ and weighted inverse norm at most
+$2/(\beta_{q,r} k)$. Also
+$q^{-1}\sum_{j=0}^{q-1}\sin^2(t+2\pi j/q-a)=1/2$ because $q\ge3$.
+The same telescoping, weighted-to-unweighted upgrade and Riesz argument
+gives the upper bound $C_{q,r}/k$. For the lower bound use $f_q=1$ and
+$f_r=P_r^*1$. Every derivative $(T^j)'=1+O_{q,r}(k)$ for the finitely
+many $0\le j<r$ so $\|f_r-1\|_2=O_{q,r}(k)\|1\|_2$.
+Pairing a right inverse at $(1,0)$ against $f_q-f_r$ gives
+$c_{q,r}/k$ as before. For equal orders the actual projections coincide
+and joint surjectivity onto the product is impossible.
+This proves the fixed-pair result for actual caustic maps, not merely
+their leading coupling coefficients.
+
+\paragraph{Scope and priority.}
+Known confocal geometry, invariant density and the weighted projection
+machinery from~\cite{prior} are reused. The new contributions are explicit
+hexagonal constants and the all-distinct-fixed-pair conclusion close to the
+circle. Targeted literature comparison found nonlinear rigidity work on
+other hypotheses~\cite{kkz}, not this fixed-ellipse joint operator estimate;
+no exhaustive priority guarantee. Gemini2 G2-04 proposed the hexagonal
+calculation and leading general coupling; independent verification proves
+the exact geometry and general small-parameter operator theorem.
+No tame Sobolev right inverse, nonlinear Birkhoff--Poritsky persistence,
+or Lean verification is asserted. AI assistance was used in discovery,
+proof reconstruction and checking.
+\begin{thebibliography}{9}
+\bibitem{bialy} M. Bialy, Mather $\beta$-Function for Ellipses and Rigidity,
+Entropy 24 (2022), 1600, DOI:10.3390/e24111600, Theorems 3--4.
+\bibitem{prior} X. Wang, Unweighted Joint Surjectivity of the Triangle and
+Quadrilateral Orbit Averages on Near-Circular Ellipses, justsomepaper,
+pinned main cb797e43aeff6b486ae7c6c09dc0c0efe523c1c5, 2026.
+\bibitem{kkz} V. Kaloshin, C. E. Koudjinan, K. Zhang,
+Birkhoff Conjecture for Nearly Centrally Symmetric Domains,
+Geom. Funct. Anal. (2024), DOI:10.1007/s00039-024-00695-6.
+\end{thebibliography}
+\end{document}

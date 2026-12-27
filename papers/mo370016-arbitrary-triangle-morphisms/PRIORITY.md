@@ -1,0 +1,11 @@
+# Priority assessment — MathOverflow 370016
+
+**Mathematical priority: 🟡 provisional first, scoped.** The checked MathOverflow page has no posted answer. Its 2020 comments raise the possibility that changing the otherwise arbitrary third morphism could change the cone, but do not provide a construction. The manuscript supplies strict chain-map counterexamples with injective f and g, including an infinite family over Z, and gives an exact quotient description of the ambiguity group Δ(u,u') together with an Ext¹ embedding. The canonical functorial-cone comparison itself is standard and is not claimed as new.
+
+**Lean priority: 🟡 provisional first, partial.** Targeted GitHub searches found the OMA files statements/mo-370016.lean and proofs/mo-370016.lean. That Lean target constructs the canonical chain map twoTermHom hcomm; it proves the functorial cone/cokernel result under injectivity and a separate counterexample after dropping injectivity. It does not encode the original MathOverflow question's arbitrary triangle-compatible morphism h. No equivalent public Lean formalization of the present injective-f,g, arbitrary-h counterexample was located in the targeted search.
+
+The present Lean package formalizes the explicit additive-group / nilpotent-operator invariants and selected chain-level perturbation lemmas. It does not formalize D(R), the full Δ(u,u') classification, or its Ext¹ embedding. The priority claim is therefore for a partial formalization of the explicit counterexample certificate, not for an end-to-end Lean proof of the manuscript.
+
+**Related prior art.** The Math.SE discussion [Cones of a morphism of distinguished triangles](https://math.stackexchange.com/questions/2513848/cones-of-a-morphism-of-distinguished-triangles/2515484) gives examples showing that naïvely completed rows of cones need not be distinguished triangles. It is conceptually related but does not give this two-term module counterexample with both f and g injective.
+
+These are provisional, scoped priority assessments, not a certification of global novelty. The search covered the exact MathOverflow question, related Math.SE discussion, OMA/Left to Solve, targeted GitHub code search, and exact-phrase literature queries.

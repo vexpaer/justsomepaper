@@ -1,0 +1,97 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={Sharp Two-Parameter Growth of Smith Torsion in Fixed-Depth Tate Grids},hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Sharp Two-Parameter Growth of Smith Torsion in Fixed-Depth Tate Grids}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the three-slope box model at level $n=p^2q^2$, the preceding packed construction gives logarithmic levels for prescribed finite abelian torsion, and proves a matching lower bound only for balanced primes. We remove the balance hypothesis and determine the order of growth of the maximum Smith torsion as a function of both prime factors. Writing $P=\min(p^2,q^2)$ and $Q=\max(p^2,q^2)$, its logarithm is
+$\Theta(P^2\min\{\log P,\log(2+Q/P)\})$ with absolute constants. Integer graph elimination gives the upper bound; packed grounded cycles realize many independent Sylvester--Hadamard presentations for the lower bound. These are integral incidence results, not numerical Schanuel or Tate--Shafarevich assertions.
+\end{abstract}
+
+\section{Model and upper bounds}
+Let $p<q$ be distinct primes, $P=p^2$, $Q=q^2$, and $n=PQ$; the other order is symmetric. By CRT, $X[n]=A\times B$ with $A=(\mathbb Z/P)^2$ and $B=(\mathbb Z/Q)^2$. The first factor has $P$ depth-one blocks $D$, each of $P$ leaves $x$; the second has $Q$ blocks $F$, each of $Q$ leaves $y$. Allow columns consisting of left strips $\{x\}\times B$, right strips $A\times\{y\}$, block products $D\times F$, and individual points (slopes $q^2,p^2,pq,1$). We may select any subset of these columns. Let $T$ be the order of the torsion subgroup of its integer cokernel. The nonzero Smith factors are unchanged by transposition. Each selected individual-point column admits a unit pivot; eliminate it with its row before the following arguments. Every remaining row has at most one entry of each non-singleton type.
+
+\begin{theorem}
+All selections (including rectangular and rank-deficient ones) satisfy
+\[
+T\le\min\left\{
+2^{P^2+n},\quad
+2^{P^2/2}\binom{n+P^2}{P^2},\quad
+(2P+2)^{P^2/2}
+\right\}.
+\]
+In particular, $\log T=O(n)$ independently of the prime ratio.
+\end{theorem}
+\begin{proof}
+First eliminate each right strip that has a nonzero retained entry, using one of its rows for a unit pivot. Their supports are disjoint. Every other row incident to this strip becomes the difference of two rows with one left and one product-box entry each. Each residual row therefore has at most four nonzero entries, all $\pm1$. Rows with no right strip already have at most two such entries. The number of residual columns is at most $P^2+PQ=P^2+n$. The torsion order is the gcd of the maximal nonzero minors of an integer matrix (and $1$ at rank zero); Hadamard gives the first bound.
+
+For a stronger bound write this residual matrix as $[C\mid E]$, where $C$ denotes left-strip columns, and $E$ the product-box columns. Each row of $C$ has at most two signed unit entries. Each row of $E$ has either no entry, one signed unit, or a difference of two box entries within the same $F$ (the pivot row used the same $y$). Thus $E$ is the oriented edge-by-vertex incidence matrix of a graph, with the ground-vertex column omitted. A row with one entry is interpreted as an edge incident to ground. Use each ungrounded component's column sum, identically zero, as one new zero column by a unimodular column operation internal to that component. Discard the resulting zero columns (irrelevant for torsion). The remaining $t$ columns of $E$ are independent by spanning-tree elimination, totally unimodular, and $t\le PQ=n$. Extend them to a column basis by $r\le P^2$ columns of $C$; choose a corresponding nonsingular square minor of size $t+r$. Expansion along the $t$ box columns gives at most $\binom{t+r}{r}$ terms, each with box determinant of absolute value at most one and left-strip determinant at most $2^{r/2}$. This bounds one maximal-rank minor of the transformed matrix, hence its torsion order, by the second expression. All operations before selecting the minor preserve the nonzero Smith factors; no assertion is made that every smaller minor preserves them.
+
+For the third bound use the transposed presentation on the original retained rows, before eliminating right strips. Give box generators negative sign, and write each row within a fixed $F$ as
+\[
+   X_x+Y_y-L_D=0,
+\]
+with absent generators interpreted as zero. Here the $X_x$ are common global variables, and the $Y_y,L_D$ are private to $F$. Regard the latter as vertices of a bipartite multigraph, with at most $P$ selected box vertices $L_D$; identify absent endpoints with one ground vertex of fixed potential zero. Missing both endpoints gives a loop at ground. Each row is an oriented edge from $L_D$ to $Y_y$ carrying the label $X_x$ or zero. Choose a spanning forest of this multigraph (root at ground when present). Tree-edge relations express other potentials in terms of a root potential and signed sums of $X$ variables, by integer unit elimination. Every non-tree edge therefore contributes exactly the signed sum of labels around its fundamental simple cycle. Each ungrounded root remains free and contributes no torsion.
+
+In a cycle not through ground, there are at most $P$ box vertices and the same number of right vertices. In a cycle through ground there can be at most $P+1$ right vertices, hence at most $2P+2$ edges; ground loops have just one label. At each selected box vertex both incident labels come from its own left block $D$ with opposite signs, so each $X$ coefficient from this block is $0$ or $\pm1$. Edges between ground and right vertices represent omitted box vertices; their left blocks cannot also occur as selected box vertices of this $F$. There are at most two such edges in a simple cycle, with opposite signs if both occur. Consequently coefficients of the entire cycle relation lie in $\{0,\pm1\}$, even if they use the same omitted left block or the same leaf (then the labels cancel). Each residual relation has squared norm at most $2P+2$. The graph transformations leave only the common $X$ variables and irrelevant free roots. There are at most $P^2$ such $X$ variables. Apply the maximal-minor torsion bound and Hadamard again.
+\end{proof}
+
+\section{Matching packed Hadamard construction}
+Let $M(P,Q)$ be the maximum torsion order among square full-rank selections of the permitted kinds. The upper bounds just proved also hold for arbitrary rectangular selections. We now construct high determinant selections for every pair of distinct primes.
+
+\begin{theorem}
+Uniformly for $P=p^2<Q=q^2$, with absolute positive constants independent of the primes,
+\[
+\log M(P,Q)\asymp
+ P^2\min\{\log P,\log(2+Q/P)\}.
+\]
+\end{theorem}
+\begin{proof}
+The upper bound follows from Theorem 1, using
+$\binom{n+P^2}{P^2}\le(e(1+Q/P))^{P^2}$.
+
+For the lower bound let $k$ be the larger of 2 and the largest power of two at most $\min(P,Q/P)$. Put $m=\min(P-1,\lfloor Q/k\rfloor)$ and $g=\lfloor P/k\rfloor$. Thus $mk\le Q$ and $gk+1\le P+1\le Q$. Choose $g$ groups of $k$ disjoint left blocks, and in each choose $m$ selected leaves and an omitted anchor. The corresponding common variables are $X_{G,i,j}$, $0\le G<g$, $0\le i<k$, $1\le j\le m$. Let $H_k$ be the Sylvester matrix,
+$(H_k)_{ri}=(-1)^{\langle r,i\rangle}$ where the inner product is between binary expansions modulo two.
+
+Assign one distinct right block $F$ to each pair $(j,r)$, $1\le j\le m$, $0\le r<k$. In that right block use a common omitted right leaf $y_0$, and distinct selected leaves $y_{G,i}$ for each group and index, possible since $gk+1\le Q$. Choose $gk$ product boxes, one for each chosen left block times this $F$. Within each group, take the following two retained rows for each $i$ (indices cyclic modulo $k$):
+\[
+\begin{cases}
+ X_{G,i,j}+Y_{G,i}-L_{G,i}=0,\
+ Y_{G,i+1}-L_{G,i}=0
+\end{cases}\quad\text{if }(H_k)_{ri}=+1,
+\]
+and place $X_{G,i,j}$ in the second instead of the first equation if $(H_k)_{ri}=-1$. These rows are genuine CRT points: for the unlabelled edge use the omitted left anchor, and for the labelled edge use leaf $j$ of that same left block. Add one retained row at the omitted left anchor of block $i=0$ and $y_0$, giving $-L_{G,0}=0$. The cycle graph is connected and this final row grounds it. The two equations at each box yield
+\[
+  (H_k)_{ri} X_{G,i,j}+Y_{G,i}-Y_{G,i+1}=0.
+\]
+Summing over $i$ gives the single residual relation $\sum_i(H_k)_{ri}X_{G,i,j}=0$. A spanning tree, or direct unit substitution along the cycle starting at the grounded box, eliminates all $2k$ local variables leaving exactly this one relation.
+
+No other selected column contributes to these rows: other groups have disjoint left blocks and selected right leaves, while other $(j,r)$ pairs use disjoint right blocks. Other left-strip variables occupy distinct leaves. All retained rows and all columns are distinct. The number of common variables is $gkm$, and each of $mk$ right blocks contributes $2gk$ local columns and $g(2k+1)$ rows. Thus the reduced matrix is square with
+$h=gkm(2k+1)$ non-singleton columns and retained rows. Select individual-point columns on every other row in $X[n]$ to recover a full-rank square selection; the unit pivots introduce no additional nonunit factors.
+
+The resulting presentation decomposes into $gm$ copies of $H_k$, one for each $(G,j)$. Since $H_kH_k^\top=kI_k$, the torsion order is exactly
+\[
+ |\det H_k|^{gm}=k^{kgm/2}.
+\]
+More precisely for $k=2^d$, the Smith factors are $2^a$ of multiplicity $gm\binom da$ for $1\le a\le d$, because $H_2$ is unimodularly equivalent to $\mathrm{diag}(1,2)$, and tensoring these integral equivalences gives the claimed diagonal (sorting it divisibly).
+
+Finally $gk\ge P/2$ and $m\ge (P-1)/2$: when $k=2$, use $Q>P$; when $k>2$, use $k\le Q/P$. Moreover $k\ge2$ and it is at least half of $\min(P,Q/P)$. Thus $\log k\gg\min(\log P,\log(2+Q/P))$ uniformly, using the constant lower bound $\log 2$ near balance. Taking logs establishes the lower estimate.
+\end{proof}
+
+\begin{corollary}
+Any prescribed finite abelian torsion group at fixed depth must satisfy
+$n\ge (\log|G|)/\log 4$, with no balance assumption. In addition, for fixed smaller prime $p$, arbitrarily increasing $q$ cannot realize groups of unbounded order in this model. The maximal order over $q>p$ is $\exp(\Theta(p^4\log p))$ as $p\to\infty$.
+\end{corollary}
+The first assertion follows from $P^2+n\le2n$, the second from Theorem 1. For the last assertion choose any prime $q$ with $Q\ge P^2$ (or larger); the lower construction has $k\asymp P$.
+
+\section{Relation to earlier results and verification}
+The earlier packed ambient-level result proves $O(\log|G|)$ for every prescribed $G$, using suitably chosen balanced primes. The present uniform lower bound proves optimality over all prime choices, not just balanced ones. The Hadamard construction establishes the maximum-order asymptotics and does not claim that an arbitrary group of that order fits fixed primes. The allowed slopes remain the same three plus singleton points. The integer graph and Hadamard tools are classical; compare A.~Schrijver, \emph{Theory of Linear and Integer Programming} (1986), \S19, H.~Bruhn and D.~Rautenbach, \emph{Maximal determinants of combinatorial matrices}, \href{https://arxiv.org/abs/1711.09935}{arXiv:1711.09935}, and A.~Newman, \emph{Small simplicial complexes with prescribed torsion in homology}, \href{https://arxiv.org/abs/1707.09271}{arXiv:1707.09271}. These concern general graph matrices, sparse determinant bounds, or different topological realization complexity. We make no certified global priority claim.
+
+The accompanying exact checker reconstructs actual CRT points, computes incidence by global congruence modulo $P,Q,pq$, and performs integer row elimination. It also compares the Smith factors of random actual rectangular selections with those of independent graph-forest cycle presentations, including absent and ungrounded endpoints. For ten prime pairs it checked 331,320 CRT labels, 162,080 direct membership comparisons and 6,360 reduced Hadamard rows. In 180 random rectangular selections, all Smith factors agreed (14,484 membership checks, 2,491 non-tree constraints). For example, $(p,q)=(3,11)$ gives order $2^{96}$ at $n=1089$, and $(7,31)$ gives $2^{4608}$ at $n=47089$. These checks do not replace the proofs. Lean has not been completed. AI assistance was used in mathematical research and verification.
+\end{document}

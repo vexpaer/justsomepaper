@@ -1,0 +1,89 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={Ximing Wang},pdftitle={Explicit Ramanujan signings for regular line graphs}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{Explicit Ramanujan signings for regular line graphs}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that every finite simple regular line graph of valency $d\ge2$ has an edge signing whose signed adjacency matrix has norm at most $2\sqrt{d-1}$. The construction does not assume that the unsigned graph is Ramanujan. The proof combines local conference matrices with elementary maximum-cut constructions for the low-degree exceptions. We also give a sufficient clique-decomposition condition for a broader class of graphs. The result concerns these graph classes only, and not the unrestricted Bilu--Linial signing problem.
+\end{abstract}
+
+\section{Local conference matrices}
+A signing of a simple graph assigns each edge $+1$ or $-1$; its symmetric signed adjacency matrix has zero diagonal. Write $\|\cdot\|$ for the Euclidean operator norm. The general two-sided bound conjectured by Bilu--Linial is known to fail for arbitrary regular graphs by the recent counterexamples of Xu and Beiruty (\cite{xu,beiruty}); the restricted Ramanujan-base question remains distinct. Here we prove a positive result for a specific broad class, without requiring the base to be Ramanujan.
+
+\begin{lemma}
+For every integer $r\ge4$ there is a symmetric signed adjacency matrix $S_r$ of $K_r$ with $\|S_r\|\le\sqrt{q}$, for a prime power $q\equiv1\pmod4$ satisfying $r-1\le q\le2r-3$. For $r=4,5,6$ take $q=5$, and for $r=7,8,9,10$ one may take $q=9$.
+\end{lemma}
+\begin{proof}
+The prime interval theorem of Cullinan--Hajir \cite{CH} guarantees a prime $q\equiv1\pmod4$ in $(x,2x]$ for every integer $x\ge7$. Put $x=r-2$ for $r\ge9$. The stated smaller choices cover the remainder. In $\mathbb F_q$, let $\chi$ be the quadratic character extended by $\chi(0)=0$. Index a matrix $C$ by $\mathbb F_q\cup\{\infty\}$, with $C_{xy}=\chi(x-y)$ for finite indices, $C_{\infty x}=C_{x\infty}=1$, and diagonal zero. It is symmetric since $\chi(-1)=1$. The finite row norms squared are $q$; the mixed row products are zero by $\sum_x\chi(x)=0$. For distinct finite rows, the inner product is $1+\sum_t\chi(x-t)\chi(y-t)=0$. Indeed, for $a\ne0$, the equation $z^2=t(t-a)$ has $q-1$ solutions: the invertible change of variables $(2t-a-2z)(2t-a+2z)=a^2$ parametrizes by a nonzero factor. Counting by $t$ gives correlation $-1$. Thus $C^2=qI$. Take any $r$-principal submatrix, whose norm is at most $\sqrt q$.
+\end{proof}
+
+\section{Regular line graphs}
+\begin{theorem}
+If $G=L(H)$ is finite, simple, and regular of valency $d\ge2$, where $H$ is simple, then $G$ has a signing of norm at most $2\sqrt{d-1}$.
+\end{theorem}
+\begin{proof}
+Discard isolated root vertices. Each root edge $uv$ satisfies $\deg u+\deg v=d+2$. In every connected root component the degrees alternate along paths; hence the root is regular or bipartite semiregular (degrees $a,b$ with $a+b=d+2$). Components can be signed separately.
+
+The adjacency edges of $L(H)$ are partitioned into cliques indexed by root vertices, since two distinct edges of a simple root share at most one endpoint. Assign signed clique matrices $S_v$ of order $\deg v$; for $x$ indexed by root edges, write $x_v$ for its incident coordinates. Then
+\[
+x^TAx=\sum_v x_v^TS_vx_v,\qquad \sum_v\|x_v\|^2=2\|x\|^2.
+\]
+For regular root degree $r\ge4$ apply the lemma at each vertex. This gives norm at most $2\sqrt{2r-3}=2\sqrt{d-1}$. For $r=2$, every row has two unit entries, yielding the bound $2$.
+
+\paragraph{Cubic roots.}
+Choose a locally maximal cut of $H$ by repeatedly flipping vertices with more same-side than opposite-side incident edges. Termination follows by the integer cut size. Same-side edges form a matching. Sign the triangles corresponding to positive-side roots all $+1$, and negative-side roots all $-1$. Write $A=P-Q$ with $P,Q$ sums of unsigned triangle adjacency matrices. Each triangle adjacency is bounded below by $-I$, so $A\preceq P+D_-$, where $D_-$ counts negative endpoints on a root edge. The latter is nonnegative and splits into blocks: negative-negative edges isolated with diagonal $2$; a single positive center forming a triangle with diagonal $1$ and Perron root $3$; or two positive centers joined by a same-side edge, forming two triangles sharing the central edge-coordinate. The last block has center diagonal $0$ and four outer diagonals $1$. Its quotient by center and outer vertices is
+\[
+\begin{pmatrix}0&4\\1&2\end{pmatrix},
+\]
+with positive eigenvector for eigenvalue $1+\sqrt5$. This positive eigenvector lifts to the full block, proving the spectral maximum. Reversing colors yields the same upper bound for $-A$. Therefore $\|A\|\le1+\sqrt5<2\sqrt3$.
+
+\paragraph{Bipartite semiregular roots.}
+Take $a\le b$. If $a=1$, the component is a star, and the line graph is $K_b$. For $b=3$ its norm is at most $2=2\sqrt{b-2}$; for $b\ge4$ the lemma provides $\sqrt{2b-3}\le2\sqrt{b-2}$. Assume $a,b\ge2$. If neither equals $3$, use local norm bounds $\sqrt{2a-3}$ and $\sqrt{2b-3}$ (the local order-two matrix has norm one). Each root edge contributes one coordinate to each side, giving by Cauchy--Schwarz
+\[
+\|A\|\le\sqrt{2a-3}+\sqrt{2b-3}\le2\sqrt{a+b-3}.
+\]
+The case $(3,3)$ was handled above. For $(3,b)$ with $b\ge5$, the local bound $2+\sqrt q$ is at most $2\sqrt b$: use $q=5$ for $b=5,6$, $q=9$ for $b=7$, then $q\le2b-3$ and $2b-8\sqrt b+7\ge0$ for $b\ge8$. For $(3,4)$ sign all three-stars positively and four-stars negatively. The disjoint block adjacency matrices on each side have spectra in $[-1,2]$ and $[-1,3]$ respectively, yielding the interval $[-4,3]$, which suffices.
+
+It remains to handle $(2,3)$. Suppress each degree-two root vertex to obtain a loopless cubic multigraph $K$ (parallel edges permitted). The line graph is triangles corresponding to the vertices of $K$, connected by a perfect matching corresponding to the edges of $K$. Choose a locally maximal cut on $K$, counting multiplicities. Same-side edges again form a matching. Sign triangle edges by the cut color and matching edges positively. Write $A=P-Q+M$, where $M$ is the matching. As above $A\preceq P+D_-+M$, now with $D_-$ the indicator of negative triangle vertices. Nonnegative blocks are: matched pairs of negative vertices with diagonal one, Perron root $2$; a singleton positive triangle with three attached negative leaves, quotient $\left(\begin{smallmatrix}2&1\\1&1\end{smallmatrix}\right)$; two positive triangles joined by a matching edge, with four attached negative leaves, quotient
+\[
+\begin{pmatrix}1&2&0\\1&1&1\\0&1&1\end{pmatrix}.
+\]
+The categories in the last quotient are central pair, outer triangle vertices, and leaves. Both quotients have positive eigenvectors, with eigenvalues $(3+\sqrt5)/2$ and $1+\sqrt3$ respectively. For $-A$, swap the colors and bound $Q+D_+-M$ by the nonnegative matrix $Q+D_++M$ in the quadratic form on absolute coordinate values. The same block analysis applies. Thus $\|A\|\le1+\sqrt3<2\sqrt2$, completing every case.
+\end{proof}
+
+\section{Distinction from incidence signings}
+The usual signed incidence construction produces $A=2I-W^TW$ for a vertex-edge incidence matrix $W$ with two unit signs per column \cite{Z}. Every triangle inside a root-star clique is then negative. For a star of size $r$, its signed matrix is switching-equivalent to $-A(K_r)$, so a principal submatrix already has eigenvalue $-(r-1)$. If the root is regular of degree $r\ge9$, this violates the target $2\sqrt{2r-3}$, since $(r-1)^2>4(2r-3)$. The obstruction is to this particular incidence family only, not to arbitrary signings. In particular $L(K_{10})$ has $45$ vertices and valency $16$; the order-ten conference matrix over $\mathbb F_9=\mathbb F_3[u]/(u^2-2)$ assigned independently to every root star provides norm at most $6<2\sqrt{15}$. This is an exact deterministic witness rather than a floating-point greedy example. The unsigned spectrum of $L(K_{10})$ is $16,6,-2$, by the standard unsigned incidence identity.
+
+\section{A clique-decomposition extension}
+\begin{corollary}
+Let $G$ be finite regular and admit an edge partition into complete graphs of order at least $21$, with each vertex belonging to at most three of these cliques. If $G$ has positive valency $d$, it has a signing of norm at most $2\sqrt{d-1}$.
+\end{corollary}
+\begin{proof}
+For every $r\ge21$ there is an admissible prime power $q\equiv1\bmod4$ with $q\ge r-1$ and $9q\le12r-16$. For $21\le r\le888$ this is verified by the finite integer trial division loop in the accompanying verifier, allowing $25$ as well as primes. For $r\ge889$, Theorem 1 and Table 1 of \cite{CH} give a prime in $(r-2,1.048(r-2)]$ of the requisite congruence, which satisfies the inequality. Choose conference signs independently for each clique $C$. At a vertex $v$ in $k\le3$ cliques, regularity implies $d=\sum_{C\ni v}(|C|-1)\ge20$. Hence
+\[
+\left(\sum_{C\ni v}\sqrt{q_C}\right)^2
+\le k\sum_{C\ni v}q_C\le\frac{4k}3d-\frac{4k^2}9\le4(d-1).
+\]
+The last inequality holds directly for $k=1,2,3$. The local quadratic-form decomposition bounds the absolute global quadratic form by the sum over vertices of the corresponding local norm weights times $x_v^2$. This proves the result.
+\end{proof}
+For example, the corollary applies to intersection graphs of linear $3$-uniform $r$-regular hypergraphs for $r\ge21$, where intersections are through unique hypergraph vertices.
+
+\section*{Verification and scope}
+The dependency-free \texttt{verify.js} checks all finite prime-power intervals used above, eight exact conference identities, representative low-degree block quotients by integer positive vectors, and 28 exact regular line-graph signings by integer fraction-free elimination of $4(d-1)I-A^2$. This supports the proof, which is not an exhaustive enumeration of roots. The local conference construction and incidence identity are classical; no novelty is claimed for either in isolation. The literature-priority status of the combined all-regular-line-graph result remains provisional. AI-assisted research included Gemini2 Round 8 and independent reconstruction and extension by Dot. No Lean or general Ramanujan-base conjecture claim.
+
+\begin{thebibliography}{9}
+\bibitem{CH} J. Cullinan and F. Hajir, \emph{Primes of prescribed congruence class in short intervals}, INTEGERS 12 (2012), \#A56. \url{https://math.colgate.edu/~integers/m56/m56.pdf}.
+\bibitem{Z} T. Zaslavsky, \emph{Matrices in the Theory of Signed Simple Graphs}, 2010. \url{https://people.math.binghamton.edu/zaslav/Tpapers/mts.pdf}.
+\bibitem{BL} Y. Bilu and N. Linial, \emph{Lifts, discrepancy and nearly optimal spectral gap}, Combinatorica 26 (2006), 495--519.
+\bibitem{xu} A 3-regular counterexample to the Bilu--Linial signing conjecture, arXiv:2609.15591 (2026).
+\bibitem{beiruty} J. Beiruty, Counterexamples to the Bilu--Linial signing conjecture in every degree $d\ge3$ and an improved upper bound, arXiv:2611.37383 (2026).
+\end{thebibliography}
+\end{document}
+

@@ -1,0 +1,6 @@
+name = "two_qubit_ree"
+version = "0.1.0"
+defaultTargets = ["TwoQubitREE"]
+
+[[lean_lib]]
+name = "TwoQubitREE"

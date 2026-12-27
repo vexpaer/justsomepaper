@@ -1,0 +1,3454 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\hsep}{h_{\mathrm{sep}}}
+\title{Exact Werner--Holevo Tensor-Power Norms\\ and Higher-Power Bounds}
+\author{Ximing Wang}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={Exact Werner--Holevo Tensor-Power Norms and Higher-Power Bounds}}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The antisymmetric Werner--Holevo channel was the first explicit
+counterexample to multiplicativity of the maximum output
+operator norm. We determine that norm for its first ten tensor
+powers in every local dimension. For \(d\ge2\) and \(1\le n\le10\),
+the value is
+\[
+ \nu_\infty(\Phi_d^{\otimes n})=
+ \frac{2^{\lfloor n/2\rfloor}}
+      {d^{\lfloor n/2\rfloor}(d-1)^{\lceil n/2\rceil}}.
+\]
+Bell-pair inputs, with a single unpaired factor when \(n\) is odd,
+attain the lower bound. For the upper bounds we use a bosonic
+two-extension, transpose tests reduced to permutation orbits, and
+exact rational Gram certificates. For the seventh, ninth, and tenth
+powers, rational positivity charts join the finite-dimensional
+certificates to a uniform tail. The verifiers check the coefficient
+identities and the required positivity without relying on numerical
+optimization. The twelfth power has the same exact paired formula in every local
+dimension. At eleven and fourteen copies we prove sharp
+dimension-free overlap bounds of \(1/64\) and \(1/128\), and
+exact paired formulas in all sufficiently large dimensions. The thirteenth power also has sharp dimension-free overlap \(1/128\) and an exact paired formula for sufficiently large dimensions. At fifteen copies the corresponding sharp limit is \(1/256\), certified using a complementary Alice partial-transpose lift. The odd-to-even transfer gives the same sharp overlap at sixteen and the paired formula for all sufficiently large dimensions. Stationary swap-sector certificates complete the large-dimension formulas through twenty copies. An analytic copying-tree argument gives the paired upper for every
+copy count and dimension in a common structured subspace, including the
+sharp rank-width-one graph-state bound. The ordinary two-replica shadow
+relaxation fails even at its exact large-dimension optimum. Copied-pair removal now gives sharp bounds and rigidity with only
+one tester constrained, and covers all finite-field rank-one
+layouts and a broader peelable class. Diagonal completion and conditional measurements give sharp bounds for further graph families, including every weighted bipartite graph against an arbitrary opponent. The unrestricted
+arbitrary-copy problem remains open. A separate support-flag argument excludes every absolutely maximally entangled tester in dimension at least three at every copy count at least three.
+\end{abstract}
+
+\section{Statement and lower bound}
+Let \(F\) denote swap, \(P_-=(I-F)/2\), and
+\[
+ \Phi_d(X)=\frac{\tr(X)I-X^{\mathsf T}}{d-1}.
+\]
+Take tensor powers regrouping the corresponding input parties.
+For an operator \(T\), let \(\hsep(T)\) be the supremum
+of \(\langle a b|T|a b\rangle\) over unit local vectors.
+
+\begin{theorem}\label{t:main}
+For every integer \(d\ge2\),
+\[
+ \hsep(P_-^{\otimes3})=\frac{d-1}{4d},\qquad
+ \nu_\infty(\Phi_d^{\otimes3})=\frac{2}{d(d-1)^2}.
+\]
+\end{theorem}
+
+The Choi matrix of \(\Phi_d\) is \(2P_-/(d-1)\), so
+product testing of the Choi matrix gives the equivalence, with
+a conjugation of the input vector. The displayed value
+also equals \(\nu_\infty(\Phi_d^{\otimes2})\nu_\infty(\Phi_d)\).
+To check the two-copy value directly, represent normalized local
+testers by matrices \(A,B\) with Frobenius norm one. The expectation
+of \(4P_-^{\otimes2}\) is
+\[
+ 1-\tr(AA^\dagger BB^\dagger)
+   -\tr(A^\dagger A B^\dagger B)+|\tr(A^\dagger B)|^2.
+\]
+In shared row-column bases diagonalizing \(A\), each negative
+overlap dominates
+\(\sum_i|A_{ii}B_{ii}|^2\ge|\tr(A^\dagger B)|^2/d\).
+This gives \(2-2/d\) as upper bound, attained by
+\(A=B=I/\sqrt d\). On the last copy select orthogonal
+unit vectors to get overlap \(1/2\). This proves the lower
+bound for three copies. For \(d=2\), \(P_-^{\otimes3}\) is
+the projector onto a maximally entangled vector of Schmidt rank eight, giving
+exactly \(1/8\). Below take \(d\ge3\).
+
+The one- and two-copy examples underlie Werner and Holevo's
+original counterexample to output-norm multiplicativity
+\cite{WH}. The higher-power behavior is a separate question. Exponential decay
+with copy count was established via the antisymmetric-state
+analysis of Christandl, Schuch, and Winter; see also
+Montanaro for the connection to weak multiplicativity.
+\cite{CSW,Montanaro}. A previous proof evaluates every power in the
+qutrit case by a different method \cite{qutrit}; the present
+work treats the stated finite powers beyond the qutrit case. It does not
+resolve the unrestricted arbitrary-copy problem.
+
+\section{Bosonic extension and the fourteen orbits}
+For any product test on the three copies of \(A,B\), extend it to
+\(\rho=|a\rangle\langle a|\otimes|b\rangle\langle b|^{\otimes2}\)
+on bundles \(A,B_1,B_2\). Then \(\rho\ge0\),
+\(\rho^{\Gamma_A}\ge0\), \(\rho^{\Gamma_{B_1}}\ge0\), and
+the two Bob bundles lie in their symmetric subspace.
+Twirling independently on the three site triples
+\((A_i,B_{1i},B_{2i})\) by \(U(d)^{\otimes3}\),
+and averaging copy permutations and complex conjugation,
+preserves all these properties and the objective
+\(\tr(\rho(P_-^{\otimes3}\otimes I_{B_2}))\).
+Related dimension-free permutation-algebra witnesses for
+multipartite Werner states are studied in \cite{HKMV}.
+Our optimization here groups the physical sites into two testers,
+not full separability of those multipartite states.
+The twirl is standard invariant theory; using a bosonic
+extension here is valid because the original product test
+has an explicitly duplicated pure Bob vector.
+We optimize only an upper bound on the set of such product tests.
+
+Order site positions \(A,B_1,B_2\) as \(0,1,2\).
+For a permutation \(\pi\in S_3\), write
+\[
+ U_\pi|j_0j_1j_2\rangle=|j_{\pi^{-1}(0)}j_{\pi^{-1}(1)}
+ j_{\pi^{-1}(2)}\rangle.
+\]
+Each site twirl leaves the
+span of the six \(U_\pi\), by Schur--Weyl duality.
+Those six matrices are linearly independent at \(d\ge3\):
+apply them to a basis tensor with three distinct labels.
+The twirled operator has real coefficients on the
+\(6^3\) tensor permutation matrices. Its coefficients are
+constant on the orbits generated by:
+\begin{itemize}
+\item permuting the three sites;
+\item inverting all three permutations (real Hermiticity);
+\item multiplying all three permutations on the left or the
+right by \(b=(12)\) (bosonic support on both sides).
+\end{itemize}
+In particular there are 14 orbits. Their enumeration can be
+computed by taking the lexicographic minimum after sorting
+the sites, for the eight choices of inversion and left-right
+multiplication. Let \(Q_O\) be the sum of the tensor
+permutations in orbit \(O\). Then
+\(\rho=\sum_O r_O Q_O\) with real \(r_O\).
+
+Let \(a=(01)\), and let \(c(\pi)\) denote the number of cycles
+including fixed points. At a permutation triple the trace
+term is \(\prod_i d^{c(\pi_i)}\); the objective trace term is
+\(\prod_i[(d^{c(\pi_i)}-d^{c(a\pi_i)})/2]\), with one factor of
+\(1/2\) per site. Consequently define the fourteen-component
+row \(F(d)\) by
+\[
+ F_O(d)=\frac{d-1}{4d}\tr Q_O
+       -\tr(Q_O(P_-^{\otimes3}\otimes I_{B_2})).
+ \tag{1}
+\]
+It suffices to show \(\sum_O r_O F_O(d)\ge0\).
+
+\section{Small positive tests}
+We use positive compressions of \(\rho,\rho^{\Gamma_A}\),
+and \(\rho^{\Gamma_{B_1}}\) to tensor products of test
+spaces of dimension one or two at every site.
+All are ordinary congruences, so do not require any
+claim about completeness of these tests.
+For clarity their construction is given explicitly.
+
+For the untransposed operator, tests \(0,1,2\) use the trivial,
+sign, and standard representations of \(S_3\), respectively.
+They occur in the permutation representation on a tensor
+with three distinct indices (a copy of the regular
+representation). For the standard representation one uses
+the usual permutation action on the zero-sum plane of
+\(\mathbb R^3\); in the unnormalized basis of columns of
+\[
+ E=\begin{pmatrix}2&0\\-1&1\\-1&-1\end{pmatrix}
+\]
+the test matrices are \(E^{\mathsf T}\Pi_\pi E\), where
+\(\Pi_\pi\) is the usual three-dimensional permutation matrix.
+Tests 0 and 1 are the scalars \(1\) and
+\((-1)^{3-c(\pi)}\).
+
+For the partial transpose on site position 0, tests 0 and 1
+use the vectors
+\[
+ |0\rangle\otimes
+ \bigl(|1,2\rangle\pm|2,1\rangle\bigr)/\sqrt2 .
+\]
+These vectors annihilate the partially transposed permutation
+terms moving position 0, because those terms factor through
+a maximally entangled contraction involving position 0.
+The other two terms are the identity (scalar one) and the
+swap of positions 1 and 2 (scalar \(+1\) or \(-1\)).
+For test 2, use the two embeddings
+\[
+ i_1(v)=d^{-1/2}\sum_j |j,j,v\rangle,\qquad
+ i_2(v)=d^{-1/2}\sum_j |j,v,j\rangle .
+\]
+They have inner product \(1/d\) on equal unit \(v\).
+Use the two columns
+\((i_1(v)\pm i_2(v))/(\sqrt d(1\pm1/d))\).
+Set \(y=2/(d-1)\), \(D=\operatorname{diag}(y/(1+y),y)\),
+\(u=(1,1)^{\mathsf T}\), \(v_0=(1,-1)^{\mathsf T}\).
+In lexicographic permutation order \(012,021,102,120,201,210\)
+the six matrices on those columns are
+\[
+ D,\quad
+ \operatorname{diag}(1,-1)D,\quad
+ uu^{\mathsf T},\quad uv_0^{\mathsf T},\quad
+ v_0u^{\mathsf T},\quad v_0v_0^{\mathsf T}.
+ \tag{2}
+\]
+For example the two transpositions involving position 0 become
+\(d i_1 i_1^\dagger\) and \(d i_2 i_2^\dagger\) before compression;
+the two cycles give the cross operators in the indicated order.
+The swap of positions 1 and 2 exchanges the embeddings,
+giving the diagonal sign in (2).
+Partial transpose on position 1 is obtained by relabeling
+every permutation as \(a\pi a\) before using the same tables.
+
+Write \(M_{\ell,O}(y)\) for the sum over \(O\) of products of
+these local matrices at a selected tensor test \(\ell\).
+A label consists of the transpose class and three test numbers.
+For every used label the matrix \(\sum_O r_O M_{\ell,O}(y)\)
+is positive semidefinite: it is a compression of a positive
+operator.
+
+\section{A rational certificate for every dimension}
+The file \texttt{certificate.json} contains 16 families of seven
+positive rational matrices \(H_{\ell,j}\) (\(0\le j\le6\)).
+The verifier specifies an additional small congruence matrix
+\(K_\ell(y)\) by explicit integer-affine rows, where the only
+nonconstant entry is a multiple of \(1+y\).
+No condition on \(K_\ell\) beyond being a real matrix is needed,
+because any such congruence preserves positivity.
+Define the Bernstein-weighted positive matrix
+\[
+ H_\ell(y)=\sum_{j=0}^6 \binom6j y^j(1-y)^{6-j} H_{\ell,j}.
+\]
+The attached rational identity, for every orbit and all \(y\),
+is
+\[
+ \frac{y^9(1+y)^3}{512}\,
+         F_O\!\left(\frac{2+y}{y}\right)
+ =
+ (1+y)^3\sum_\ell
+    \tr\!\left[H_\ell(y)\,K_\ell(y) M_{\ell,O}(y)
+                     K_\ell(y)^{\mathsf T}\right].
+ \tag{3}
+\]
+The assignment at \(y=0\) is the polynomial limit; the argument
+only divides by this left prefactor for \(y>0\).
+
+For completeness, the certificate checker requires only the following
+exact computations:
+\begin{enumerate}
+\item Exact elimination with positive pivots checks every constant
+\(H_{\ell,j}\) is positive definite.
+\item It constructs both sides of (3) at
+\(y=0,1/14,\dots,1\), enumerating the permutation orbits directly.
+After denominator clearing these are 210 rational identities.
+They verify the polynomial identity, not a numerical grid
+approximation: the left side has degree at most 12
+(the trace term's factor \(2+y\) cancels), and the right
+side has degree at most 14. Indeed multiplying each local
+factor by \(1+y\) makes its degree at most two, the two
+congruence factors add at most two, and the Bernstein factor
+adds at most six.
+\end{enumerate}
+The implementation uses Python rational arithmetic for pivots
+and scalar identities, and bounded exact integer matrix operations
+for the finite permutation data. It does not call an SDP solver.
+One can replace the bounded integer operations by arbitrary
+precision arithmetic without changing any check.
+
+For the actual dimension, \(0<y\le1\). The \(H_\ell(y)\) are
+positive, as are the compressed test matrices of \(\rho\).
+Multiply (3) by \(r_O\) and sum. Every term on the right
+is the trace of a product of positive matrices, hence nonnegative.
+The prefactor on the left is positive. This proves the desired
+upper bound (1) for all \(d\ge3\) and completes the theorem.
+
+\section{Fourth power: full bosonic symmetry}
+\begin{theorem}
+For every integer \(d\ge2\),
+\[
+ h_{\mathrm{sep}}(P_-^{\otimes4})=\frac{(d-1)^2}{4d^2},
+ \qquad
+ \nu_\infty(\Phi_d^{\otimes4})=\frac{4}{d^2(d-1)^2}.
+\]
+\end{theorem}
+\begin{proof}
+The two optimal pairs from the lower bound above give the claimed
+value (and at \(d=2\) the rank-sixteen maximally entangled vector
+also gives the upper bound). The range of \(P_-^{\otimes4}\) lies
+in the symmetric subspace for the global swap of the two parties.
+Write the square root of a product-test expectation as
+\(\max_{\|z\|=1,\;z\in\operatorname{ran}P_-^{\otimes4}}
+|\langle z|a\otimes b\rangle|\).
+For each such \(z\), its coefficient matrix is complex symmetric;
+a Takagi factorization shows the maximum over unit \(a,b\)
+is attained at \(a=b\). The overall maximum can therefore be
+restricted to identical local testers.
+
+Now the tripled extension has all three bundles identical,
+not merely the two Bob bundles. The site twirl, averaging of
+copy permutations and complex conjugation are as above.
+Support in the fully symmetric subspace means invariance
+under left or right multiplication by an arbitrary common
+\(S_3\) permutation at all four sites. Together with
+simultaneous inversion and arbitrary site permutation this gives
+ten orbits of quadruples. Positivity before transpose and
+after \(\Gamma_A\) suffices (the tests after either other
+partial transpose are equivalent by symmetry).
+Use the same single-site matrices as in (2) and the
+untransposed tests, now in fourfold tensor products.
+
+Define \(F_O^{(4)}(d)\) by replacing the objective in (1)
+by \(P_-^{\otimes4}\otimes I_{B_2}\) and the trace prefactor
+by \((d-1)^2/(4d^2)\).
+The first factor for \(d=(2+y)/y\) is \(1/(2+y)^2\).
+The file \texttt{certificate4.json} gives 24 families
+of nine positive rational Gram matrices, now Bernstein
+weighted at degree eight. With the associated test rows
+\(K_\ell^{(4)}(y)\), the verified identity is
+\[
+ \frac{y^{12}(1+y)^4}{4096}\,
+ F_O^{(4)}\!\left(\frac{2+y}{y}\right)
+ =
+ (1+y)^4 \sum_\ell
+ \tr\!\left[H_\ell^{(4)}(y) K_\ell^{(4)}(y)
+ M_{\ell,O}^{(4)}(y) K_\ell^{(4)}(y)^{\mathsf T}\right]. \tag{4}
+\]
+The test rows are specified by rational nullspaces of the
+three pairings of four indices. In detail, use tuples of
+local test-column indices, zero for dimension one and zero
+or one for dimension two. For each pairing of the four
+positions with equal test labels in each pair, make a row
+whose entries are zero unless the paired indices agree.
+In the regular case the nonzero entry is \(3^j\), where
+\(j\) counts pairs of test label 2 and common index zero;
+in the transposed case it is one. Take the standard
+rational free-variable basis of the nullspace of these
+rows. In the transposed case only, on each basis row
+multiply each nonzero component \(v\) by \(g^{m-e}\),
+where \(g=1+y\), \(e\) is the floor of half the number of
+index ones of its tuple, and \(m\) is the largest such \(e\)
+among the nonzero components of that row. These choices
+are explicit real congruences, not assumptions about
+the operators.
+
+The verifier \texttt{verify4.py} checks 216 rational
+positive-definiteness tests and the ten coefficient
+identities at \(0,1/20,\ldots,1\). These 21 rational nodes
+suffice: the left side of (4) is polynomial of degree
+at most 16 (the trace term's denominator \((2+y)^2\)
+cancels), while on the right the four cleared site matrices,
+two congruences, and the Bernstein weights give degree
+at most \(8+4+8=20\). As before summing (4) against the
+orbit coefficients makes the right side nonnegative
+for physical \(0<y\le1\).
+\end{proof}
+
+\section{Fifth power: a reduced polynomial certificate}
+\begin{theorem}
+For every integer \(d\ge2\),
+\[
+ h_{\mathrm{sep}}(P_-^{\otimes5})=\frac{(d-1)^2}{8d^2},
+ \qquad
+ \nu_\infty(\Phi_d^{\otimes5})=\frac{4}{d^2(d-1)^3}.
+\]
+\end{theorem}
+\begin{proof}
+For the lower bound use two maximally entangled pairs and
+a single site with orthogonal local testers. For \(d=2\) the
+antisymmetric projector has rank one, so its fifth tensor power
+projects onto a maximally entangled vector of Schmidt rank \(32\).
+Now assume \(d\ge3\) and set \(y=2/(d-1)\), \(g=1+y\).
+The extension uses one Alice and two identical Bob bundles as
+in the third-power proof. Each orbit of five permutation labels
+is formed by simultaneous site permutation, simultaneous inversion,
+and left and right multiplication by a common Bob swap (or the
+identity). These operations give 54 orbits. All three classes of
+positive tests used in the third-power proof are again available.
+
+To describe the compression, write \(M_\ell(y)\) for the unnormalized
+single-site tests in the earlier proof, and multiply each by
+\(g\) to clear its only possible denominator. Introduce six
+commuting indeterminates \(x_p\), one for each permutation \(p\),
+and form \(D_i(x,y)=\sum_p x_p gM_i(p,y)\) in a fixed transpose
+class. A sorted test tuple uses scalar tests \(0,1\) with
+multiplicities \(c_0,c_1\), and the order-two test with multiplicity
+\(k\). For every selected integer \(0\le r\le\lfloor k/2\rfloor\)
+put \(m=k-2r\). On \(k\) order-two spaces use \(r\) disjoint
+vectors \(e_0\otimes e_1-e_1\otimes e_0\), tensored with the
+unnormalized weight-\(j\) vector in \(m\) spaces,
+\(\sum_{|z|=j}e_{z_1}\otimes\cdots\otimes e_{z_m}\),
+\(0\le j\le m\). This defines ordinary congruences, requiring no
+completeness assumption about the tests. With \(D=D_2(x,y)\),
+a pair contributes \(2\det D\). The remaining weight block
+has \((i,j)\) entry
+\[
+ \sum_a \frac{m!}{a!(i-a)!(j-a)!(m-i-j+a)!}
+ D_{11}^{a}D_{10}^{i-a}D_{01}^{j-a}D_{00}^{m-i-j+a},
+\]
+where the sum is over \(\max(0,i+j-m)\le a\le\min(i,j)\).
+Multiply the block by \((2\det D)^rD_0^{c_0}D_1^{c_1}\).
+The coefficient of a monomial sums over all assignments of its
+multiset of permutations to the five sites. Assigning those
+coefficients to their respective orbits defines matrices
+\(C_{\ell,O}(y)\) (with the factors of \(g\) included).
+
+For each label \(\ell\) used, the certificate contains a real
+polynomial compression \(Z_\ell(g)\) and positive rational
+matrices \(H_{\ell,j}\), \(0\le j\le q\). Define
+\[
+ H_\ell(y)=\sum_{j=0}^q \binom qj y^j(1-y)^{q-j}H_{\ell,j}.
+\]
+Writing \(c_p=(g+1)^{c(p)}y^{3-c(p)}\) for the scaled
+permutation trace, let
+\[
+ T_O=\sum_{(p_i)\in O}\prod_{i=1}^5 c_{p_i},
+ \qquad
+ U_O=\sum_{(p_i)\in O}\prod_{i=1}^5(c_{p_i}-c_{ap_i}),
+ \quad a=(01).
+\]
+The bundled verifier checks the following rational polynomial
+identity for each orbit:
+\[
+ \begin{split}
+ &2^{20}(g+1)^2\sum_\ell
+ \operatorname{tr}\!\left(
+   H_\ell(y)Z_\ell(g)C_{\ell,O}(y)Z_\ell(g)^{\mathsf T}\right)\\
+ &\hspace{25mm}=g^5\bigl(16T_O-(g+1)^2U_O\bigr).
+ \end{split} \tag{5}
+\]
+It verifies the exact Schur-complement pivots of the rational
+Gram matrices, and verifies the identity at more distinct
+integer nodes than the maximum degree of either side. This
+proves the identity, not merely a set of dimension-specific
+inequalities. These integer nodes need not belong to the interval
+of positivity. The verifier uses only Python's standard library
+and does not run an optimizer.
+
+The right-hand side of (5) is a positive common multiple of the
+orbit's contribution to
+\(h\operatorname{Tr}(\rho)-\operatorname{Tr}[(P_-^{\otimes5}\otimes I)\rho]\)
+for \(h=1/[2(g+1)^2]\): division by \(y^{15}\) recovers the
+unscaled trace, and each factor \(P_-=(I-F)/2\) contributes
+a denominator of two. On summing the left by the orbit
+coefficients of the twirled state, every compressed test
+matrix is positive. The matrices \(H_\ell(y)\) are positive
+for \(0\le y\le1\), so all the traces are nonnegative.
+This proves the sharp upper bound and the result.
+\end{proof}
+
+\section{Sixth power: combining the two reductions}
+\begin{theorem}
+For every integer \(d\ge2\),
+\[
+ h_{\mathrm{sep}}(P_-^{\otimes6})=\frac{(d-1)^3}{8d^3},
+ \qquad
+ \nu_\infty(\Phi_d^{\otimes6})=\frac{8}{d^3(d-1)^3}.
+\]
+\end{theorem}
+\begin{proof}
+Three maximally entangled pairs attain the value. As before, \(d=2\)
+is immediate from the rank-one antisymmetric projector; its sixth
+power is a maximally entangled vector of Schmidt rank \(64\).
+For \(d\ge3\) the even parity argument by Takagi factorization
+in the fourth-power proof applies without change. Thus all three
+bundles in the extension may be identical. The action on the orbit
+labels uses common left and right multiplication by any element
+of \(S_3\), simultaneous inversion, and site permutations.
+It gives 26 orbits. Only the regular and \(\Gamma_A\) test
+classes are needed.
+
+Use the weight-vector compression and monomial enumeration in
+the fifth-power proof, now with six sites. The trace expressions
+\(T_O,U_O\) have six factors instead of five. In this case the
+verified identity is
+\[
+ \begin{split}
+ &2^{24}(g+1)^3\sum_\ell
+ \operatorname{tr}\!\left(
+   H_\ell(y)Z_\ell(g)C_{\ell,O}(y)Z_\ell(g)^{\mathsf T}\right)\\
+ &\hspace{22mm}=g^6\bigl(64T_O-(g+1)^3U_O\bigr).
+ \end{split} \tag{6}
+\]
+The Bernstein degree is twelve. As in (5), the verifier checks
+the positive rational matrices and the complete polynomial
+identities with exact arithmetic. After summing over orbits,
+the left-hand side is nonnegative, and the right-hand side is
+\(64(g+1)^3 y^{18}g^6\) times the difference between the target
+\(1/(g+1)^3\) times the trace and the six-copy product overlap.
+All factors are positive at every \(d\ge3\); this gives the bound.
+\end{proof}
+
+\section{Seventh power: the sharp dimension-free bound}
+\begin{theorem}
+For the seven-copy antisymmetric projector,
+\[
+ \sup_{d\ge2}h_{\mathrm{sep}}(P_{-;d}^{\otimes7})
+ =\lim_{d\to\infty}h_{\mathrm{sep}}(P_{-;d}^{\otimes7})
+ =\frac1{16}.
+\]
+Moreover, for every integer \(4\le d\le50\), its overlap is
+\((d-1)^3/(16d^3)\), and the corresponding channel norm
+is \(8/[d^3(d-1)^4]\). The limit statement implies
+\(\lim_{d\to\infty}(d-1)^7\nu_\infty(\Phi_d^{\otimes7})=8\).
+\end{theorem}
+\begin{proof}
+Three maximally entangled pairs and an orthogonal singleton
+give the lower bound \((d-1)^3/(16d^3)\), tending to \(1/16\).
+Use the two-Bob extension and the three transpose classes
+of the fifth-power proof, now with seven sites. There are 154
+orbits. The endpoint and the two original finite-parameter certificates
+are checked by \texttt{verify7fixed.py}; the additional values use the
+same identity, checked by \texttt{verify\_fixed\_extended.py}.
+Specifically, replacing
+\(T_O,U_O\) by the corresponding seven-factor expressions, the
+Gram-side identity at each of these parameters has right-hand side
+\[
+ g^7\bigl(64T_O-(g+1)^3U_O\bigr)
+\]
+and prefactor \(2^{28}(g+1)^3\) on the Gram trace sum. At each positive parameter of the supplied certificates the physical
+dimension is \(1+2/y\), and the positive trace sums give the desired bound.
+
+To justify the parameter-zero result, first normalize the
+permutation coordinates before taking any limit. For a twirled
+trace-one extension at dimension \(d\), write it as
+\(\sum_p r_p(d) U_p\) over all tuples of seven permutations,
+and put \(x_p(d)=d^{21}r_p(d)\). Pairing against \(U_q^\dagger\)
+gives \(G(d)x(d)=v(d)\) with \(|v_q(d)|\le1\) and
+\[
+ G(d)_{qp}=d^{-21}\operatorname{tr}(U_q^\dagger U_p)
+ \longrightarrow \delta_{qp}.
+\]
+The normalized coordinates thus stay bounded as \(d\) tends to
+infinity. A subsequence attaining the limsup has convergent
+coordinates after passing to a further subsequence. The normalized
+trace is still one at the limit, and the polynomially scaled positive
+test matrices, with coefficients \(x_p(d)\), stay positive in the
+limit. Apply the exact \(y=0\) identity to these limiting coordinates
+to obtain the upper bound \(1/16\). Embedding local dimensions
+makes the overlap nondecreasing in \(d\), which proves the
+dimension-free statement. No interpolation from the fixed
+parameters is asserted.
+\end{proof}
+
+\section{The seventh-power formula for all sufficiently large dimensions}
+\begin{theorem}
+For every integer \(d\ge 3{,}900\),
+\[
+ h_{\mathrm{sep}}(P_{-;d}^{\otimes7})=\frac{(d-1)^3}{16d^3},
+ \qquad
+ \nu_\infty(\Phi_d^{\otimes7})=\frac{8}{d^3(d-1)^4}.
+\]
+The explicit threshold is a sufficient one from a rational
+continuation bound; we do not assert that it is optimal.
+\end{theorem}
+\begin{proof}
+Write the seven-copy Gram equation in the form
+\(A(y)s=b(y)\), where \(s\) lists the independent entries of
+its rational Gram blocks, after parametrizing each as
+\(L_\ell Y_\ell L_\ell^{\mathsf T}\) in the stored invertible
+rational congruence basis. Every test congruence is kept fixed
+as a polynomial in \(g=1+y\). There are 154 orbit equations.
+The verifier \texttt{verify7tail.py} checks two facts: the augmented
+polynomial matrix \((A\mid b)\) has a common nonzero left-null
+vector near \(y=0\), and a specified 153-by-153 minor of
+\(A(0)\) is invertible. Consequently the independent rows of that
+minor, while invertible, suffice to satisfy all the orbit equations.
+
+Here is the null-vector construction. With permutations \(p,q\)
+on three bundles put
+\[
+ L_{pq}(y)=(y+2)^{c(p^{-1}q)-1}y^{3-c(p^{-1}q)},
+ \qquad V(y)=\operatorname{adj}L(y).
+\]
+This is the local permutation Gram matrix up to its scalar
+normalization, and \(V\) has degree at most ten. For each orbit
+representative \(o=(o_1,\dots,o_7)\), take the sum over the 105
+choices of three disjoint pairs \(M\) and singleton \(j\) of
+\[
+ \bigl(V_{o_j,\mathrm{id}}+V_{o_j,(12)}\bigr)
+       \prod_{(a,b)\in M} V_{o_a,o_b}.
+\]
+These entries give a polynomial vector \(w(y)\) of degree at most
+forty. They are constructed from the permutation coordinates of the
+paired lower-bound extension. Exact interpolation verifies
+\(w^{\mathsf T}A=0\) and \(w^{\mathsf T}b=0\) as polynomial
+identities, with \(w(0)\ne0\). The identity-orbit coordinate is nonzero throughout \([0,1]\).
+Indeed, with \(t=y+2\), the eigenvalues of the convolution
+matrix \(L\) on the trivial, sign, and standard components are
+\(t^2+3ty+2y^2\), \(t^2-3ty+2y^2\), and \(t^2-y^2\), all
+positive there. The adjugate is positive definite with constant
+diagonal, so \(V_{\mathrm{id},\mathrm{id}}>0\) and
+\(V_{\mathrm{id},\mathrm{id}}+V_{\mathrm{id},(12)}>0\).
+
+The point certificate gives strictly positive Gram blocks at
+\(y=0\), with solution vector \(s_0\). Freeze all nonpivot
+entries at their values in \(s_0\). Denote the indicated pivot
+matrix by \(J(y)\) and the residual of \(s_0\) on its rows
+by \(r(y)\). Both of the polynomials
+\[
+ E(y)=J(0)^{-1}\bigl(J(y)-J(0)\bigr),\qquad
+ v(y)=J(0)^{-1}r(y)
+\]
+vanish at zero. On \([0,2/(3900-1)]\) let \(M,b\) respectively
+bound \(|E(y)|,|v(y)|\) entrywise, using sums of the absolute
+values of the rational coefficients times powers of the endpoint.
+The supplied positive rational vector \(u\) satisfies
+\(Mu+b<u\) entrywise. In particular \(E(y)\) is a strict contraction
+in the \(u\)-weighted maximum norm. Its Neumann inverse gives the
+componentwise bound
+\[
+ \big|(I+E(y))^{-1}v(y)\big|\le (I-M)^{-1}b\le u .
+\]
+Grouping \(u\) in the relative symmetric Gram coordinates
+bounds the maximum absolute row sum of each Gram correction by
+a number strictly below the positive rational Gershgorin floor of
+the corresponding anchor. All corrected Grams therefore remain positive.
+The entire computed witness proves the stated upper bound for
+every integer dimension in the range, matching the paired lower bound.
+\end{proof}
+
+\section{Closing the seven-copy finite-dimension gap}
+\begin{theorem}
+For every integer \(d\ge2\),
+\[
+ \hsep(P_{-;d}^{\otimes7})=\frac{(d-1)^3}{16d^3},
+ \qquad
+ \nu_\infty(\Phi_d^{\otimes7})=\frac{8}{d^3(d-1)^4}.
+\]
+\end{theorem}
+\begin{proof}
+The dimensions 2 and 3 follow respectively from the singlet and
+the prior qutrit all-power formula. The fixed witnesses cover
+\(4\le d\le50\); the tail covers \(d\ge3900\).
+For the intervening dimensions the source provides twelve exact
+rational charts that tile the whole parameter interval
+\(2/3899\le y\le2/49\). In a chart, write \(y=c+t x\) with
+\(-1\le x\le1\). The baseline Gram blocks are the affine
+interpolants of two specified positive rational endpoint matrices.
+They are uniformly bounded below by a positive rational floor in
+the given relative congruence basis. In pivot coordinates the residual is a polynomial \(r(x)\) and
+the coefficient minor is \(J(x)\). An approximate inverse \(R\)
+is proposed and rationalized. The checker computes entrywise
+coefficient bounds \(M,b\) for \(|I-RJ(x)|\) and \(|Rr(x)|\)
+using \(|x|\le1\), all in exact arithmetic. Neither a numerical
+inverse nor a numerical test of positivity is a proof premise.
+It verifies \(Mu+b<u\) for the supplied positive rational vector
+\(u\), and bounds the corresponding Gram-error row sums below
+the floor. Thus the unique pivot correction is valid and preserves
+strict positivity throughout the chart by the same Neumann
+argument as for the tail. The same nonzero left-null polynomial
+supplies compatibility of all 154 equations, not only the pivot
+rows. The paired lower bound applies in every dimension.
+\end{proof}
+
+\section{Eighth power}
+\begin{theorem}
+For every integer \(d\ge2\),
+\[
+ h_{\mathrm{sep}}(P_-^{\otimes8})=\frac{(d-1)^4}{16d^4},
+ \qquad
+ \nu_\infty(\Phi_d^{\otimes8})=\frac{16}{d^4(d-1)^4}.
+\]
+\end{theorem}
+\begin{proof}
+Four maximally entangled pairs give the lower bound. For \(d=2\)
+the tensor projector has rank one, projecting onto a maximally
+entangled vector of Schmidt rank \(256\). For \(d\ge3\), the
+fully symmetric three-bundle extension and the same regular and
+\(\Gamma_A\) compressions as in the sixth-power proof give 57
+orbits. The certificate uses Bernstein degree sixteen. The trace
+and objective polynomials now have eight factors and satisfy
+\[
+ \begin{split}
+ &2^{32}(g+1)^4\sum_\ell
+ \operatorname{tr}\!\left(
+   H_\ell(y)Z_\ell(g)C_{\ell,O}(y)Z_\ell(g)^{\mathsf T}\right)\\
+ &\hspace{22mm}=g^8\bigl(256T_O-(g+1)^4U_O\bigr).
+ \end{split} \tag{7}
+\]
+The verification method is as in (5); zero pivots are accepted
+only when the remaining pivot row is identically zero. Thus the
+rational Gram matrices are proved positive semidefinite, including
+the singular ones. On taking the orbit sum, (7) bounds the overlap
+above by \(1/(g+1)^4\), attained by the four pairs.
+\end{proof}
+
+\section{The sharp nine-copy dimension-free bound}
+\begin{theorem}
+For the nine-copy antisymmetric projector,
+\[
+ \sup_{d\ge2}\hsep(P_{-;d}^{\otimes9})
+ =\lim_{d\to\infty}\hsep(P_{-;d}^{\otimes9})
+ =\frac1{32}.
+\]
+Equivalently,
+\(\lim_{d\to\infty}(d-1)^9\nu_\infty(\Phi_d^{\otimes9})=16\).
+\end{theorem}
+\begin{proof}
+Four Bell pairs and an orthogonal singleton attain
+\(((d-1)/(2d))^4/2\), tending to \(1/32\).
+Use the two-Bob bosonic extension and the three transpose classes
+as for the seventh power. At \(y=0\), the exact Gram identity
+has prefactor \(2^{36}(g+1)^4\) on the Gram trace sum and
+right-hand side \(g^9(256T_O-(g+1)^4U_O)\).
+The supplied checker independently verifies all 364 orbit
+identities and the positivity of 294 rational Gram blocks.
+Normalize the permutation coefficients by \(d^{27}\) and take
+a convergent subsequence as in the seven-copy argument.
+At the endpoint the certificate bounds the normalized overlap
+by \(1/[2(g+1)^4]=1/32\). Monotone local embedding proves
+the same upper bound at every finite dimension.
+\end{proof}
+
+\section{The sharp ten-copy dimension-free bound}
+\begin{theorem}
+For the ten-copy antisymmetric projector,
+\[
+ \sup_{d\ge2}\hsep(P_{-;d}^{\otimes10})
+ =\lim_{d\to\infty}\hsep(P_{-;d}^{\otimes10})
+ =\frac1{32}.
+\]
+Equivalently,
+\(\lim_{d\to\infty}(d-1)^{10}\nu_\infty(\Phi_d^{\otimes10})=32\).
+\end{theorem}
+\begin{proof}
+Five Bell pairs attain \(((d-1)/(2d))^5\), so the limit inferior
+is at least \(1/32\). For the upper bound use the even-copy Takagi
+argument and three identical bundles, as in the sixth- and
+eighth-copy results. With ten factors, the full bosonic orbit index
+has 113 classes. At \(y=0\) the supplied Gram matrices give
+\[
+  2^{40}(g+1)^5 \sum_\ell
+  \operatorname{tr}\bigl(H_\ell K_\ell C_{\ell,O}(y)K_\ell^{\mathsf T}\bigr)
+  =g^{10}\bigl(1024T_O-(g+1)^5U_O\bigr).
+\]
+Here the positive test compressions are regular and first-bundle
+partial transpose, and \(K_\ell\) is an integer compression matrix.
+The independent verifier enumerates all 113 equations and checks
+the 197 positive rational Gram blocks by exact Schur complements.
+To apply this endpoint identity, normalize the three-bundle
+permutation coordinates by \(d^{30}\), as in the seven-copy
+argument: the normalized trace Gram tends to the identity,
+so an optimizing subsequence has bounded coordinates and a
+convergent further subsequence. The normalized trace and the
+positive test conditions pass to the limit. The identity then
+gives the upper bound \(1/(g+1)^5=1/32\) there. Local isometric
+embedding makes the finite-dimensional overlap nondecreasing in
+\(d\), so this also bounds each finite-dimensional overlap.
+This coefficient identity at \(y=0\) alone does not prove that the
+paired lower bound is optimal at any other parameter.
+\end{proof}
+
+\section{The ten-copy formula in all sufficiently large dimensions}
+\begin{theorem}
+There is a finite integer \(D\) such that, for every integer \(d\ge D\),
+\[
+ \hsep(P_{-;d}^{\otimes10})=\frac{(d-1)^5}{32d^5},
+ \qquad
+ \nu_\infty(\Phi_d^{\otimes10})=\frac{32}{d^5(d-1)^5}.
+\]
+\end{theorem}
+\begin{proof}
+The lower bound is the five-pair construction. Parameterize the
+compressions as \(K_\ell(g)\), whose entries are integer multiples
+of specified nonnegative powers of \(g\); the compressions at
+\(g=1\) are the certified endpoint ones. Write the ten-copy
+certificate equations as \(A(y)x=b(y)\), with a common constant
+normalization absorbed in \(b\). The right-hand side is polynomial:
+each factor of the trace polynomial has a factor \(g+1\), so the
+division of \(T_O\) by \((g+1)^5\) is exact.
+Let \(t=y+2\) and take the degree-two common numerator of the
+inverse of the reduced permutation Gram matrix \(L(y)\):
+\[
+ V_{pq}=2(t-2y)+\operatorname{sgn}(p^{-1}q)(t+y)(t+2y)
+       +2\chi_{\mathrm{std}}(p^{-1}q)(t+2y)(t-2y).
+\]
+The character \(\chi_{\mathrm{std}}\) takes values \(2,0,-1\) on
+the identity, transpositions, and three-cycles. This formula follows
+from the three eigenvalues of \(L\) displayed above, after
+clearing their common denominator. For an orbit representative
+\((p_1,\ldots,p_{10})\), define
+\[
+ w_O(y)=\sum_M\prod_{\{i,j\}\in M} V_{p_i p_j}(y),
+\]
+summing over the 945 perfect matchings, with no singleton. It is
+constant on the fully bosonic orbit and has degree at most 10.
+The identity coordinate is nonzero at zero. Exact interpolation
+verifies \(w^TA=0\) and \(w^Tb=0\); the checker also verifies
+rank 112 at zero by modular elimination on the integer coefficient
+matrix. Hence a 112-square minor is nonsingular at zero and stays
+nonsingular in a neighborhood. Freeze all nonpivot Gram entries at
+their values in the endpoint certificate and solve the pivot rows
+continuously. The nonvanishing left null ensures that the remaining
+row holds, and the endpoint Gram matrices are strictly positive
+definite, so all corrected matrices stay positive in a possibly
+smaller neighborhood. This proves the exact upper bound for all
+sufficiently large \(d=1+2/y\). Section~\ref{sec:ten-all} makes the threshold explicit.
+\end{proof}
+
+\section{The nine-copy formula in all sufficiently large dimensions}
+\begin{theorem}
+There is a finite integer \(D'\) such that for every integer \(d\ge D'\),
+\[
+ \hsep(P_{-;d}^{\otimes9})=\frac{(d-1)^4}{32d^4},
+ \qquad
+ \nu_\infty(\Phi_d^{\otimes9})=\frac{16}{d^4(d-1)^5}.
+\]
+\end{theorem}
+\begin{proof}
+The lower bound is attained by four pairs and an orthogonal
+singleton. On the upper-bound side the certificate equations
+have 364 orbit rows and rank 363 at \(y=0\), checked by modular
+elimination on the integer anchor matrix. The common left null
+is the sum over all four-pair and one-singleton matchings of
+the product of the four paired \(V\)-entries and the singleton
+factor \(V_{p_k,e}+V_{p_k,b}\), with the notation of the
+ten-copy argument. There are 945 terms and degree at most
+10. The exact checker verifies the polynomial compatibility
+with both the compression columns and the right-hand side,
+and nonvanishing at zero. The endpoint Gram matrices are strict,
+so the same nonsingular-minor and continuity argument as in the
+ten-copy proof preserves both the equations and positivity for
+all sufficiently small positive \(y\). This continuation alone does not cover all finite dimensions;
+see Section~\ref{sec:ten-all}.
+\end{proof}
+
+\section{Closing the remaining ninth- and tenth-power gaps}\label{sec:ten-all}
+\begin{theorem}
+For every integer dimension \(d\ge2\) and every copy count
+\(1\le n\le10\),
+\[
+ \nu_\infty(\Phi_d^{\otimes n})
+ =\frac{2^{\lfloor n/2\rfloor}}
+ {d^{\lfloor n/2\rfloor}(d-1)^{\lceil n/2\rceil}}.
+\]
+\end{theorem}
+\begin{proof}
+The single-copy and two-copy formulas were given at the start,
+and the preceding sections complete the range from three through
+eight. For \(d=2\) the channels are unitary. For \(d=3\) use
+the prior qutrit all-power result. It remains to compare with the
+paired lower bounds for \(n=9,10\) at \(d\ge4\).
+
+The source provides checked rational Gram certificates at all
+integers \(4\le d\le139\) for nine copies and \(4\le d\le24\) for ten copies. The same Schur-complement
+test as above accepts precisely positive rational matrices, and
+the coefficient checker validates every orbit equation. The
+dyadic baseline matrices by themselves are not the certificate:
+the verifier certifies the exact rational pivot correction and its
+positivity. The common left null ensures all rows are satisfied.
+
+The degree-two inverse numerator \(V\) and strict endpoint Grams are
+the ones from the preceding two continuation proofs. For
+\(0\le y\le2/3\), the three eigenvalues of \(L(y)\) stated in the
+seven-copy analysis are positive, so \(V\) is positive definite
+with constant diagonal. Its diagonal and the sum of a diagonal and
+the indicated singleton off-diagonal entry are both positive.
+Thus the identity-orbit component of the left null is nonzero on
+this whole interval at both powers, and the pivot equations suffice. To make the initial
+tail explicit, relative congruences of the endpoint blocks, an
+invertible minor, and a positive rational vector \(u\) certify
+\(Mu+b<u\) over the interval \(0\le y\le 2/(D-1)\),
+with \(D=10{,}000\) for nine copies and \(D=1{,}000\) for
+ten copies. The upper bounds on absolute coefficient sums are
+recomputed exactly. The attached affine Gram charts cover \(140\le d\le10{,}000\)
+for nine copies and \(25\le d\le1000\) for ten copies.
+The checker orders their exact endpoints and verifies the interval
+union. Their exact row-sum bounds give a diagonal correction
+majorant in each relative Gram block. Subtracting that majorant
+from each endpoint and checking strict positivity by Schur
+complements proves positivity throughout the chart. All dimensions are thereby
+covered, with the paired testers attaining the claimed values.
+\end{proof}
+
+\section{A local proof of compatibility at arbitrary copy count}
+Let \(C^\ell(p)\) be a local test matrix of type \(\ell\in\{0,1,2\}\)
+in one of the regular, \(\Gamma_A\), or \(\Gamma_B\) classes. Include
+the local scale \(g=1+y\) in \(C^\ell\). Let \(V\) be the central
+inverse numerator above, and write \(V_{pq}=V_{p^{-1}q}\).
+A paired contribution has the local form
+\[
+ \sum_{p,q\in S_3}V_{pq} C^\ell(p)\otimes C^{\ell'}(q).
+\]
+It vanishes unless \(\ell=\ell'\). In the scalar types it is a
+positive scalar near zero. For type 2 in the regular class it is
+a scalar multiple of the projector on \((3,0,0,1)\). In the two
+transpose classes the corresponding vector is \((1,0,0,g)\).
+Conjugating the permutation labels leaves the paired calculation
+unchanged. The accompanying checker verifies these exact local
+polynomial identities.
+
+For even copy counts, in any surviving matching the number of
+pairs of each type is fixed by the counts of the local labels.
+It follows that summing matchings preserves the common
+relative scaling \(\operatorname{diag}(1,\sqrt g)\) at each type-2
+site in a transpose class, up to an overall positive scalar.
+In the regular class the scaling can be taken to be the identity.
+In an odd count, the single unpaired site is forced to have the
+unique local type with odd multiplicity, if there is one. The
+regular singleton contributes a fixed vector or zero, and
+\(\Gamma_A\) has only the nonzero scalar type-0 singleton. In the
+\(\Gamma_B\) class, a type-2 singleton has vector \((1,-g)\); scalar
+singletons only contribute a factor. Thus in this last type-2
+case a tensor term of total standard weight \(k\) is scaled by
+\(g^{\lceil k/2\rceil}\), rather than by \(g^{k/2}\) on
+even total weights.
+
+Under the Schur compression, the exterior factors contribute
+weight \(r\), and the symmetric basis index \(j\) contributes
+weight \(j\). The left-null Gram functional therefore has the
+same typewise kernel as the endpoint after a diagonal rescaling:
+in the pair-only type-2 blocks use \(g^{j/2}\) on the active
+parity \(j+r\equiv0\pmod2\); with a \(\Gamma_B\) type-2
+singleton use \(g^{\lceil(j+r)/2\rceil}\), ignoring common
+factors in either case. If no matching survives, the functional
+is zero on the entire block. A kernel row at the endpoint
+continues whenever its nonzero active entries, after combining
+their attached powers of \(g\) with these rescalings, have a
+common exponent. This gives an exact endpoint test for
+\(w(y)^\mathsf{T}A(y)=0\), with no global polynomial interpolation.
+
+For the right-hand side, the two-site identity is
+\[
+ t(f^\mathsf{T}V f)=4c^\mathsf{T}V c
+\]
+and the singleton identity is
+\[
+ f^\mathsf{T}V(e+B)=c^\mathsf{T}V(e+B),
+\]
+where \(c,f\) are the local trace and antisymmetric coefficients,
+and \(e,B\) here denote coordinate vectors. Summing over matchings
+and taking products of these equalities gives \(w^\mathsf{T}b=0\)
+at precisely the paired objective. The identity orbit coefficient is
+nonzero near zero because \(V\) has positive diagonal there,
+as is also its diagonal-plus-singleton entry. A full-rank minor
+on the remaining rows and strict positive endpoint Grams then
+give a finite-dimensional tail by the same continuity argument.
+This is a continuation criterion, not an assertion that a strict
+endpoint certificate exists at every power.
+\section{Orthogonal-plane averaging for the eleventh power}
+For odd copy counts, \(W_d^{\otimes n}\), written as a
+vector-valued bilinear map on the two input bundles, is alternating.
+The maximizing pair may therefore be taken to be orthogonal:
+the component of the second vector along the first gives zero.
+A common \(U(2)\) rotation on the span of the two orthogonal vectors
+changes the alternating output by the determinant of the rotation,
+so its norm is unchanged.
+
+Use the usual three bundles \(a,b,b\), and average their joint
+projector over those common rotations. On the tensor cube of the
+two-dimensional span, the fully symmetric isotypic representation
+and the standard mixed-symmetry representation of the common
+\(U(2)\) are inequivalent; there is no alternating cube.
+Schur averaging removes the off-diagonal blocks between these
+components. Thus the averaged state commutes with the global
+three-bundle symmetric projector. The local dimension twirl
+commutes with global bundle permutations and preserves the equality.
+In permutation coordinates it gives the homogeneous orbit equations
+\[
+ \sum_{s\in S_3}x_{\operatorname{orb}(sp)}=
+ \sum_{s\in S_3}x_{\operatorname{orb}(ps)} .
+\]
+Here multiplication by \(s\) is common across sites. In addition,
+the pairing of the twirled state with the common Alice--Bob
+swap vanishes because the maximizing input vectors are orthogonal.
+At the normalized zero endpoint, this sets the all-swap orbit
+coordinate to zero.
+
+At eleven copies, the exact positive Gram identity at \(y=0\)
+holds modulo these two sets of homogeneous equations. Its quotient
+is checked in exact arithmetic; testing on an allowed state
+therefore still proves the endpoint upper bound. The Bell-pair
+and singleton testers give the matching lower limit \(1/64\).
+Bounded normalized coordinates and monotone embedding justify the
+endpoint inference as in the earlier powers.
+
+For positive \(y\), replace the all-swap coordinate equation by its
+polynomial trace-pairing vector
+\(z_O(y)=\sum_{p\in O}\prod_i c_{A p_i}(y)\).
+The pairing witness annihilates it by the singleton identity
+\(f^{\mathsf T}V(e+B)=c^{\mathsf T}V(e+B)\).
+It also annihilates the commutation equations: the paired part of
+the benchmark input is common to the two vectors, so the logical
+rotation acts only on the singleton and disappears under its
+local unitary twirl. Thus the unrestricted equality multipliers
+can be included in the same affine minor continuation.
+The strict positivity of the endpoint Grams persists near zero.
+The resulting paired output norm for all sufficiently large \(d\)
+is \(32/[d^5(d-1)^6]\).
+
+\section{The twelfth-power endpoint and tail}
+For twelve copies the fully bosonic orbit index has 207 classes.
+The endpoint witness is positive definite and the independent
+checker verifies the exact identities at \(y=0\), giving the sharp
+dimension-free overlap \(1/64\), attained in the dimension limit by
+six Bell pairs. The local compatibility proof applies to its
+331 Gram blocks and the endpoint rank is 206. Consequently for
+all sufficiently large \(d\) the exact output operator norm is
+\(64/[d^6(d-1)^6]\).
+Neither result claims that all smaller finite dimensions are covered.
+\section{A uniform bound for bipartite-source network states}
+Let \(\rho\) be an \(n\)-party state prepared from independent
+bipartite sources and local quantum channels without communication
+or postselection, with output dimension \(d_i\) at vertex \(i\).
+Then
+\[
+  \operatorname{tr}\bigl(P_-^{\otimes n}(\rho\otimes\rho)\bigr)
+  \le \prod_{i=1}^n
+     \left(\frac{1-\operatorname{tr}(\rho_i^2)}{2}\right)^{1/2}
+  \le \prod_{i=1}^n\left(\frac{d_i-1}{2d_i}\right)^{1/2}.
+\]
+Indeed, duplicate each independent source and perform a local
+swap test on each pair of outputs, absorbing the local preparation
+channels into the test. This is again a network with independent
+bipartite sources. The quantum Finner inequality
+\cite[Theorem~2]{Renou} with weight \(1/2\) at every vertex bounds
+the joint antisymmetric outcome by the geometric product of
+its marginal probabilities. The swap identity gives the stated
+marginals. For even \(n\) and equal dimensions the bound is attained
+by disjoint maximally entangled pairs. This controls every copy count
+for the indicated preparation model only; it does not control a
+general pure tester, which need not have such a preparation.
+
+\section{Consequences for distributed concurrence}
+For a pure state \(\rho=|a\rangle\langle a|\) on an even number
+\(n\) of \(d\)-dimensional systems, let \(S_j\) be the squared
+Bloch-sector length of weight \(j\), in a product basis
+normalized locally by \(\operatorname{tr}(G_iG_j)=d\delta_{ij}\)
+and \(G_0=I\). Put \(S_0=1\). The swap identity and orthogonality
+of this basis give
+\[
+ 2^n\langle aa|P_-^{\otimes n}|aa\rangle
+ = \sum_{T\subseteq[n]}(-1)^{|T|}\operatorname{tr}(\rho_T^2)
+ =d^{-n}\sum_{j=0}^n(-1)^j(d-1)^{n-j}S_j.
+\]
+Indeed the sum of purities on \(t\)-site subsets is
+\(d^{-t}\sum_{j\le t}\binom{n-j}{t-j} S_j\).
+Using equality of complementary purities, the bounds at
+\(n=4\) and \(6\) give, respectively,
+\[
+ S_3\ge(d-1)(d-3)S_1,\qquad
+ (d-1)S_3+S_5\ge(d-1)^2(d^2-5)S_1
+ \quad(d\ge3).
+\]
+For \(n=8\), the displayed alternating sum of sector lengths is
+at most \(16d^4(d-1)^4\). These are bounds on distributed
+concurrence, not on the isolated highest sector \(S_n\).
+Bell-pair products attain the concurrence bounds; related
+correlation-sector results \cite{EltschkaSiewert} optimize a different objective.
+
+\section{Full dimensional coverage for the twelfth power}
+At twelve copies, the paired formula can be certified at every
+dimension, not only in the eventual tail. Set \(y=2/(d-1)\).
+Independent rational point certificates handle all integers
+\(4\le d\le28\). The remaining \(d\ge29\) have
+\(0<y\le1/14\). Forty-one relative Gram charts form a connected
+cover of
+\[
+ [0,9694369/134217728]\supseteq[0,1/14].
+\]
+In each chart the uncorrected Gram is affine between two strictly
+positive endpoint Grams. The checker interpolates the orbit
+pencil from integer evaluations at \(0,1,\dots,24\). These
+evaluations determine it exactly: in a regular block the degree
+is at most \(12\) plus the two attached kernel exponents, and
+in a transpose block a Schur entry with exterior rank \(r\)
+and indices \(i,j\) has degree at most
+\(12+r+\min(i,j)\) plus those exponents.
+The maximal degree of the supplied pencil is 24.
+The target polynomial is evaluated separately from its
+permutation trace formula.
+
+The rational comparison for the selected full-rank minor is a
+componentwise Neumann bound, valid uniformly throughout each
+chart. Its residual correction is bounded by a diagonal row-sum
+majorant in the relative Gram blocks, with strict positive
+definiteness checked at both ends. The local compatibility
+identities ensure that solving the minor solves the entire
+207-row system. Each independent point replay checks those
+same 207 equations and 331 positive rational blocks.
+The qubit rank-one calculation and the known qutrit formula
+cover \(d=2,3\). Hence
+\[
+ \nu_\infty(\Phi_d^{\otimes12})=\frac{64}{d^6(d-1)^6}
+ \qquad(d\ge2).
+\]
+
+\section{The fourteenth-power endpoint and tail}
+At fourteen copies, the even orbit index has 353 classes.
+A rational Gram certificate on the Bell-pair face uses 514
+strictly positive blocks. Its exact identity gives the sharp
+dimension-free overlap \(1/128\), attained in the limit by seven
+Bell pairs. The local compatibility theorem applies to the
+compressed kernel rows, and a nonzero minor modulo \(1000003\)
+certifies that the endpoint rank is 352. Hence the same affine
+minor extends to sufficiently small \(y>0\), giving
+\[
+ \nu_\infty(\Phi_d^{\otimes14})=\frac{128}{d^7(d-1)^7}
+ \quad\text{for all sufficiently large }d .
+\]
+The large-dimension argument itself does not cover every finite
+dimension at this power, or the unrestricted arbitrary-copy problem.
+
+\section{The local geometry of the paired strategies}
+The next result is local; in particular it does not extend the
+unrestricted global theorem to arbitrary copy counts.
+Put \(\beta=(d-1)/(2d)\), \(q=1/(d-1)\), and \(r=(1-q)/2\),
+and suppose \(d\ge3\).
+On a pair of sites, write \(e=\operatorname{vec}(I)/\sqrt d\)
+and \(R=P_-^{\otimes2}\), with the two tester bundles grouped.
+The partial matrix elements of \(R\) are
+\[
+ B=(I\otimes\langle e|)R(I\otimes|e\rangle)
+   =\tfrac14\bigl((1-2/d)I+ee^*\bigr),\qquad
+ C=\tfrac12 ee^{\mathsf T}-\tfrac1{2d}T,
+\]
+where \(x^{\mathsf T}Cy=\langle ee|R|xy\rangle\) and \(T\) transposes
+the matrix represented by a vector. These formulas follow by
+expanding the two swaps. Both matrices have eigenvalue \(\beta\)
+on \(e\). On its orthogonal complement, \(B/\beta=rI\) and
+\(C/\beta\) has eigenvalues \(+q\) on skew matrices and
+\(-q\) on symmetric traceless matrices.
+
+For even \(2m\), take \(u=e^{\otimes m}\) and use projective tester
+coordinates \((u+x)/\sqrt{1+\|x\|^2}\) and
+\((u+y)/\sqrt{1+\|y\|^2}\), where \(x,y\perp u\).
+Writing \(F=\beta^m\), \(B_m=B^{\otimes m}\), and
+\(C_m=C^{\otimes m}\), the quadratic term is
+\[
+ \langle x+y,B_m(x+y)\rangle+
+ 2\operatorname{Re}(x^{\mathsf T}C_my)
+ -F(\|x\|^2+\|y\|^2).
+\]
+After division by \(F\), its real eigenvalues in the sector
+with \(k\) excited pair factors are \((r^k-1)\pm(r^k\pm q^k)\).
+At \(k=1\), the kernel is the common real-skew or
+imaginary-symmetric-traceless tangent to the Bell unitary orbit,
+with \(x=y\). All other directions are negative, since
+\(2r+q=1\) and \(2r^k+q^k<1\) for \(k\ge2\).
+
+For odd \(2m+1\), take \((u\otimes e_0,u\otimes e_1)\) as
+the reference tester pair. Expand the two perturbations as
+\((X_j)_j\) and \((Y_j)_j\) in the singleton basis. The quadratic term is
+\[
+\begin{split}
+ &\frac12\sum_{j\ne1}\langle X_j,B_mX_j\rangle
+ +\frac12\sum_{j\ne0}\langle Y_j,B_mY_j\rangle+
+ \operatorname{Re}\langle X_0,B_mY_1\rangle\\
+ &\quad+\operatorname{Re}(X_0^{\mathsf T}C_mY_1-X_1^{\mathsf T}C_mY_0)
+ -\frac F2(\|X\|^2+\|Y\|^2).
+\end{split}
+\]
+The aligned block \((X_0,Y_1)\) has half the even eigenvalues
+and \(k\ge1\) in the coordinate gauges. The crossed block
+has eigenvalues \((-1\pm q^k)/2\) after division by \(F\).
+Its \(k=0\) kernel rotates the orthogonal singleton frame within
+its plane. All other singleton coordinates have eigenvalue
+\((r^k-1)/2\), with \(k=0\) corresponding to moving that plane.
+Thus the Hessian kernel in the full product-tester domain,
+in either parity, is exactly the local-unitary orbit tangent.
+This gives strict local maximality modulo the orbit.
+
+For an explicit neighborhood, select the orbit representative
+maximizing the product of its two absolute tester overlaps.
+The inhomogeneous projective displacement then lies normally
+to the orbit, by the first variation of the logarithm of those
+overlaps. Let \(t\) be its norm and let \(\gamma>0\) be the normal
+quadratic gap after division by \(F\). The norm of the linear
+projected displacement is at most \(\sqrt{2F}\,t\), and that of
+the quadratic one is at most \(t^2/2\). After subtracting the
+reference value times the exact projective normalization,
+the residual numerator is bounded above by
+\(-F\gamma t^2+\sqrt{2F}\,t^3+t^4/4\).
+It is at most \(-F\gamma t^2/2\) for
+\(0<t\le\gamma\sqrt F/8\).
+
+\section{A sharp structured all-copy bound at dimension four}
+Identify each four-dimensional site with two internal qubits.
+If \(Y\) is Pauli \(Y\) and \(J=Y\otimes Y\), the complex
+skew-symmetric matrices form the span of
+\(J(P\otimes I)\) and \(J(I\otimes P)\) for \(P\in\{X,Y,Z\}\).
+Indeed \(P^{\mathsf T}Y=-YP\), and these six orthogonal
+matrices have Hilbert--Schmidt norm two.
+Consequently the separable overlap at \(n\) copies is \(4^{-n}\)
+times the maximal squared Pauli coefficient sum over strings
+having exactly one nonidentity internal qubit at every site.
+This is an exact reformulation of the unrestricted quantity.
+
+\begin{theorem}
+In this Pauli representation, if one tester is a product of
+independent GHZ stabilizer states on any partition of the \(2n\)
+internal qubits, the other tester may be arbitrary: the Pauli
+sum is at most \(6^{\lfloor n/2\rfloor}2^{n\bmod2}\), and this is
+sharp. The same bound holds for two product testers on a common
+partition whose block vectors lie in
+\(\operatorname{span}\{|0^m\rangle,|1^m\rangle\}\).
+\end{theorem}
+
+\begin{proof}
+Make a multigraph whose vertices are the GHZ blocks and whose
+edges are the sites: orient each edge to its occupied internal
+qubit. A loop has two distinct orientation choices and contributes
+one to the selected degree in either case. A block of size \(m\)
+with target parity \(\sigma\) contributes the number of Pauli
+words on a given support of size \(k\),
+\[
+ f_{m,\sigma}(k)=\boldsymbol 1_{k\equiv\sigma\pmod2}
+             +2^{m-1}\boldsymbol 1_{k=m}.
+\]
+The first term counts the unique Z-only word, and the second
+counts the full-support X/Y words with the required parity.
+
+Expand the weighted orientation sum by the set \(H\) of vertices
+where the second term is used. Then \(H\) is independent and
+loop-free and all incident edges are forced inward. On a connected
+component \(C\) of the remaining multigraph the ordinary parity
+conditions have either no solution or \(2^{|E(C)|-|V(C)|+1}\)
+solutions, by binary incidence rank. They are consistent precisely
+when \(|E(C)|\equiv\sum_{v\in C}\sigma_v\pmod2\). Including the
+heavy factors, the contribution is therefore
+\(2^{n-|V|+c(G-H)}\) when consistent. Dropping the parity condition,
+the summed factor \(2^{c(G-H)}\) counts three-colorings:
+the independent set has color zero, and the components of its
+complement have signs \(+,-\). Given a parent color on a spanning
+tree, a child has exactly two choices. A component with \(E\ge2\)
+consequently contributes at most \(3\,2^{E-1}\).
+Single-edge components, including loops, have contribution
+at most two by inspection. Multiplying gives the stated bound,
+attained on double parallel links and an ordinary singleton edge
+if necessary.
+
+To permit different vectors in a common repetition-code block,
+write their amplitudes as \((\alpha,\beta)\) and \((\gamma,\delta)\).
+The squared coefficient sum on a support of size \(k\) equals
+\(u+(-1)^k v+2^m(1-u)\boldsymbol 1_{k=m}\), where
+\(u=|\alpha\gamma|^2+|\beta\delta|^2\) and
+\(v=2\operatorname{Re}(\overline\alpha\gamma\beta\overline\delta)\).
+The X/Y cross terms cancel in pairs. As \(|v|\le\min(u,1-u)\),
+multilinearity reduces to the four extreme signature choices:
+the two parity signatures, a split into unrestricted singletons,
+or a split into forced occupied singletons of weight two.
+
+Finally, fix a GHZ-block stabilizer tester. The operator obtained
+by summing its Pauli conjugates is diagonal in its stabilizer
+orbit basis, so the arbitrary tester may be chosen from that
+basis. The desired sum then counts a Pauli coset. A block coset
+with no computational flips changes only the ordinary parity.
+A nontrivial flip mask \(D\) or its complement is forced, with
+respective coefficient \(2^{|D|-1}\) or \(2^{m-|D|-1}\).
+This is a half-half mixture of two singleton splittings,
+each forcing precisely its mask with weight two per forced
+qubit. The preceding orientation bound applies to every term.
+\end{proof}
+
+\section{The thirteenth-power endpoint and tail}
+For thirteen copies, the odd plane-averaged three-bundle
+pencil has 1428 permutation orbits. Its orthogonality and
+commutation relations have rank 452, leaving 976 independent
+coordinates. On the Bell-pair face there are 776 strictly
+positive rational Gram blocks, satisfying every equation in this
+quotient. The exact rank of the quotient Gram pencil at the
+endpoint is 975; the checker verifies a full-rank minor modulo
+\(1000003\), and the benchmark functional gives the upper rank
+bound. The sharp dimension-free separable overlap is therefore
+\(1/128\), approached by six Bell pairs and an orthogonal last
+factor as \(d\to\infty\).
+
+The same continuation argument as at eleven copies applies:
+replace the endpoint all-swap equation by the full polynomial
+orthogonality equation, retaining the constant commutation
+relations. The local contraction identities give a nonzero common
+left-null vector throughout a neighborhood of the endpoint.
+The rational Gram kernel rows have the prescribed parity weights,
+so the rank and strict feasibility of the selected minor persist
+there. Thus
+\[
+ \nu_\infty(\Phi_d^{\otimes13})=
+ \frac{64}{d^6(d-1)^7}
+ \quad\text{for all sufficiently large }d .
+\]
+This conclusion does not yet determine every finite dimension
+at the thirteenth power.
+
+\section{A complementary partial-transpose lift for orthogonal planes}
+Let \(a,b\) be orthonormal on a common two-dimensional plane.
+For \(r\ge1\), define
+\[
+ \rho_r=\mathbb E_{U\in U(2)}
+  |Ua\rangle\!\langle Ua|\otimes
+  \bigl(|Ub\rangle\!\langle Ub|\bigr)^{\otimes r}.
+\]
+All operators below may first be computed on the plane.
+Let \(Q\) project onto the Bob-symmetric subspace, with the
+identity on the first factor, \(G\le Q\) be the fully symmetric
+projector, and \(M=Q-G\). Write \(J=iY\) on Alice's plane,
+and define \(D^\sharp=(J\otimes I)D^{\Gamma_A}(J^*\otimes I)\).
+Then
+\[
+ \rho_r^\sharp=\frac{G}{r+2},\qquad
+ \big((r+1)^2\rho_rG-\rho_r\big)^\sharp=M.
+\tag{*}
+\]
+In particular \(((r+1)^2\rho_r G-\rho_r)^{\Gamma_A}\succeq0\).
+The second positive operator is complementary to the first:
+it has support exactly the mixed component. In the original
+coordinates \((r+1)^2\rho_rG-\rho_r\) need not itself be positive.
+
+Indeed \(Q\) decomposes into the symmetric representation of
+dimension \(r+2\) and the inequivalent complementary representation
+of dimension \(r\). The squared symmetric component of
+\(a\otimes b^{\otimes r}\) is \(1/(r+1)\), by its explicit symmetrization.
+Thus
+\[
+ \rho_r=\frac{G}{(r+1)(r+2)}+\frac{M}{r+1}.
+\]
+On \(Q\) the full symmetrizer is
+\(G=(I+\sum_{j=1}^rF_{A,j})Q/(r+1)\).
+For qubits, \(F_{A,j}^\sharp=I-F_{A,j}\), since a partial transpose
+sends swap to twice the Bell projector and the spin flip sends
+that Bell vector to the singlet.
+The identity follows from
+\[
+ G^\sharp=\frac{r+2}{r+1}Q-G,
+ \qquad M^\sharp=G-\frac{Q}{r+1}.
+\]
+More generally, the Alice partial transpose of
+\(\alpha G+\beta M\) is positive precisely when
+\(\alpha+r\beta\ge0\) and
+\((r+2)\alpha-\beta\ge0\). These are its two eigenvalue
+conditions after the same spin flip. Thus the original ensemble
+and the complementary lift give the two extremal rays in this
+two-parameter Alice partial-transpose cone. This is a statement
+only about Alice's partial transpose, not about transposing a
+Bob bundle.
+Under an isometric embedding of the common logical plane into the
+physical input bundle, an Alice partial transpose conjugates only
+Alice's isometry. Thus the two positivity statements survive in
+arbitrary physical dimension, and after the local twirls.
+This deduction is valid even when the two logical vectors are
+entangled across the physical sites.
+
+For \(r=2\), the extra constraint can be imposed on the three-bundle
+moment pencil with no additional permutation labels.
+For a site tuple \(p\), the coefficient of its probe is routed
+with weight three to the orbit of \(sp\) for every common
+permutation \(s\in S_3\), and with weight minus two to its
+original orbit. This is the probe for the first partial transpose
+of \(2(9\rho_2 G-\rho_2)\), since the full symmetrizer is the
+average of the six permutations. This lift need not, by itself,
+give a sharp upper bound at an arbitrary copy count.
+
+\section{The fifteenth-power upper bound from the complementary lift}
+At fifteen copies, the odd orbit index has 2508 classes. The
+orthogonality and common-plane commutation constraints leave 1681
+coordinates. Together with the ordinary testers, the complementary
+Alice transpose from the preceding section supplies extra positive
+blocks in the certificate. In the resulting endpoint quotient the
+strictly positive Gram certificate and the exact rank 1680 prove
+the sharp asymptotic overlap \(1/256\).
+
+For the paired benchmark, common left relabeling in the lifted
+test preserves the pair contractions. The singleton contraction
+uses three times the sum of the six original singleton weights,
+minus twice the weight at its own label. In the lifted Alice
+classes the type-0 contribution is \(48(2-y)^2g\), the type-1
+contribution is zero, and the type-2 contribution is
+\(144(2-y)(2+3y)|0\rangle\!\langle0|\).
+The last vector has weight zero, so the same even-active-parity
+kernel scaling applies. These identities are polynomial and are
+checked in exact arithmetic. The benchmark annihilator and the
+full-rank minor therefore extend to a neighborhood of the endpoint,
+and strict feasibility persists. In particular,
+\[
+ \nu_\infty(\Phi_d^{\otimes15})=
+ \frac{128}{d^7(d-1)^8}
+ \quad\text{for all sufficiently large }d .
+\]
+We do not claim the formula for all finite dimensions or at
+arbitrary copy counts.
+
+\paragraph{An effective dimension threshold.}
+The structural continuation can be made quantitative without solving
+another semidefinite program. Use the unprojected coefficient system
+\(A(y)c=b(y)\), including the exact equality columns along with the
+Gram columns, and clear any scalar denominators nonzero on \([0,1]\).
+Keep the displayed block bases fixed and put their polynomial weights
+into \(A(y)\). Let \(c_0\) be an exact coefficient solution at \(y=0\),
+with positive definite Gram blocks. Choose an invertible
+codimension-one minor \(B_0=A(0)_{I,J}\) and set
+\[
+ M=\|B_0^{-1}\|_\infty,\qquad
+ S_A=\sum_{k\ge1}\|[y^k]A_{I,J}(y)\|_\infty,\qquad
+ S_R=\sum_{k\ge1}\|[y^k](b(y)-A(y)c_0)\|_\infty.
+\]
+Use the induced row-sum norm for matrices. Let \(s\) be the largest
+Gram-block size and choose any positive rational \(\lambda\) bounded
+above by the smallest Gram eigenvalue at the endpoint; e.g., take
+the reciprocal of the largest row-sum norm of an inverse Gram block.
+Then the same paired formula follows at every integer
+\(d\ge\lceil 1+2/\eta\rceil\), where
+\[
+ \eta=\min\left\{1,(2MS_A)^{-1},
+                  \frac{\lambda}{4sMS_R}\right\}.
+\]
+A zero denominator is interpreted as an omitted constraint.
+Indeed the inverse of \(A(y)_{I,J}\) has norm at most \(2M\) on
+\([0,\eta]\) by the Neumann series. Correct the coordinates in \(J\)
+using this inverse and the residual on \(I\). The benchmark left-null
+vector annihilates both \(A(y)\) and \(b(y)\); as the minor is
+invertible, its component on the omitted row is nonzero, so the
+omitted equation follows. Each Gram entry changes by at most
+\(2MyS_R\), and therefore each block changes in operator norm by at
+most \(2sMyS_R\le\lambda/2\). This gives a rational, generally
+conservative threshold for the tails certified here; it is not
+a claim of exactness in the untested intermediate dimensions.
+
+\paragraph{An obstruction to a symmetry-only odd-power induction.}
+Writing the projection onto an exterior square as \(P_-^{(k)}\),
+a tempting induction would bound the product overlap of an even
+symmetric projector tensored with \(P_-^{(k)}\) by half its previous
+overlap. Tensor symmetry alone does not suffice. Indeed, take the
+even projector \(Q=P_-^{(2)}\otimes P_-^{(k)}\); it is supported in the
+symmetric tester sector. For any projection \(T\), a rank-one
+auxiliary projector \(|z\rangle\!\langle z|\) with largest squared
+Schmidt coefficient \(\lambda\) obeys
+\[
+ \hsep(T\otimes |z\rangle\!\langle z|)=\lambda\hsep(T).
+\]
+To see this, expand the two testers in the Schmidt bases of \(z\).
+Their projected image is \(\sum_i\sqrt{\lambda_i}
+ T(a_i\otimes b_i)\), whose norm is at most
+\(\sqrt{\lambda\hsep(T)}\sum_i\|a_i\|\|b_i\|
+ \le\sqrt{\lambda\hsep(T)}\); equality follows by tensoring separate
+optimizers. Since \(P_-^{(2)}\) is rank one, the one- and two-copy
+formulas now give
+\[
+ \hsep(Q)=\frac14,\qquad
+ \hsep(Q\otimes P_-^{(k)})=\frac{k-1}{4k}>\frac18
+ \quad(k\ge3).
+\]
+
+In fact this example saturates the best general factor, even under
+the previous projector's tester symmetry. For an arbitrary
+projection \(T\), decompose the two testers by the last site as
+\((a_i)_{i=1}^k\) and \((b_i)_{i=1}^k\).
+Writing \(\alpha_i=\|a_i\|\), \(\beta_i=\|b_i\|\), the orthogonal
+exterior-square coordinates give the estimate
+\[
+ \begin{split}
+ \|(T\otimes P_-^{(k)})(a\otimes b)\|^2
+ &\le \frac{\hsep(T)}2\sum_{i<j}
+       (\alpha_i\beta_j+\alpha_j\beta_i)^2\\
+ &=\frac{\hsep(T)}2\left(
+       1+\Big(\sum_i\alpha_i\beta_i\Big)^2
+         -2\sum_i\alpha_i^2\beta_i^2\right)\\
+ &\le (1-1/k)\hsep(T).
+ \end{split}
+\]
+The last step uses Cauchy--Schwarz twice and \(k\ge2\).
+This is not a counterexample in equal local dimensions. The new
+copy is paired with the older large-dimensional copy instead of
+remaining a singleton, so an induction must exploit more than the
+symmetry of the previous tester sector.
+
+\paragraph{Additional finite dimensions.}
+For 11 copies, the paired formula \(32/[d^5(d-1)^6]\) is additionally checked at \(d=4, 5\).
+For 13 copies, the paired formula \(64/[d^6(d-1)^7]\) is additionally checked at \(d=4, 5, 6\).
+For 14 copies, the paired formula \(128/[d^7(d-1)^7]\) is additionally checked at \(d=4, 5\).
+\section{Optimizer rigidity from a full-rank three-bundle certificate}
+
+Write \(Q_n=P_-^{\otimes n}\), and suppose the Bell-pair upper
+bound at a given dimension has one of the strictly feasible
+three-bundle certificates above. Assume moreover that its Gram
+columns and its exact equality directions together have codimension
+one in the space of real permutation-orbit coordinates at that
+dimension. These hypotheses hold throughout any interval obtained
+by positive continuation of a full-rank minor.
+
+\begin{theorem}
+At \(d\ge3\) under these hypotheses, every even-copy optimizer is,
+up to phases, the same product of maximally entangled pairs on the
+two sides. Every odd-copy optimizer is, up to phases, the same
+product of maximally entangled pairs on all but a common singleton,
+where the two sides have orthogonal vectors. The matching and the
+internal bases may vary between optimizers.
+\end{theorem}
+
+\begin{proof}
+Let the moment vector be that of the twirled extension used by the
+certificate. Each trace of a positive Gram against a positive test
+vanishes at equality. Since each Gram is strictly positive, each
+tested compressed block is zero. The linear equations expressing
+these zeros, together with the exact equality directions, have a
+one-dimensional nullspace. The benchmark pairing gives a nonzero
+vector therein, and trace normalization identifies all the averaged
+moments of an optimizer with those of that pairing. In particular,
+site-summed second and third moments are read by two-cycles and
+three-cycles on the corresponding subsets.
+
+We use the following elementary moment inequality for a density
+matrix \(R\) of dimension \(D\ge3\):
+\[
+ \operatorname{tr}R^3\le (1+D^{-1})\operatorname{tr}R^2-D^{-1},
+\]
+with equality only for a pure state or \(I/D\). Indeed, with
+elementary symmetric functions \(e_j\) of its eigenvalues, this is
+\(3e_3\le(1-2/D)e_2\). If \(e_2>0\), Newton's inequality bounds
+\((e_3/\binom D3)/(e_2/\binom D2)\) by \(D e_2/\binom D2\), which
+is at most \(1/D\) by Cauchy--Schwarz, strictly unless the
+eigenvalues are uniform. The pure case follows directly.
+
+For an even-copy diagonal optimizer \(u,u\), the extension is
+\(|u\rangle\!\langle u|^{\otimes3}\). The one-site purity sum equals
+\(n/d\), so every one-site marginal is maximally mixed. At two
+sites the benchmark has \(n/2\) pure pair marginals and all other
+marginals \(I/d^2\), and saturates the sum of the moment inequalities
+with \(D=d^2\). Matching moment sums force saturation separately
+on every pair of the optimizer. The purity sum then counts exactly
+\(n/2\) pure pairs. Each pure pair factors off from the pure state;
+it is maximally entangled by the one-site marginals, and cannot
+share a site with another pure pair. Hence these pairs partition
+all sites.
+
+To remove the diagonal restriction in the even case, the bilinear
+map \(B(x,y)=Q_n(x\otimes y)\) is symmetric. Choose phases so
+\(\langle x,y\rangle\) is real, and put \(u=(x+y)/2\),
+\(v=(x-y)/2\). The two vectors are orthogonal and their squared
+norms sum to one. Equality in
+\[
+ \|B(x,y)\|=\|B(u,u)-B(v,v)\|
+ \le M\,(\|u\|^2+\|v\|^2)
+\]
+for the diagonal optimum norm \(M\) forces, if both are nonzero,
+two normalized diagonal optimizers whose projected vectors are
+proportional. But the projected vector of a paired optimizer is
+itself, after normalization, a paired product of maximally
+entangled states on the sitewise exterior-square spaces. On each
+edge this follows by vectorizing the minors of its internal unitary
+\(U\), namely \(\bigwedge^2 U\). The matching is uniquely determined
+by the pure two-site reductions of this projected vector. Within a
+fixed matching, exterior-square unitaries determine their original
+unitaries up to scalar for \(d\ge3\): if \(\bigwedge^2 W\) is scalar,
+all products of two eigenvalues of the unitary \(W\) agree, forcing
+all eigenvalues to agree. Thus the two diagonal optimizers would
+be proportional, contradicting their orthogonality. This classifies
+all even-copy optimizing tester pairs.
+
+For odd \(n\), an optimizing pair \(a,b\) is orthogonal because the
+bilinear map is alternating. It is legitimate to average over
+their common logical two-plane. On that plane use the preceding
+notation \(G,M\) at \(r=2\), and write \(\pi\) for the maximally
+mixed state on the two-plane. If \(\mathcal G\) is averaging under
+conjugation by the six common bundle permutations, then
+\[
+ 3\rho G=\mathbb E_c|c\rangle\!\langle c|^{\otimes3},\qquad
+ \pi^{\otimes3}=\tfrac34\bigl(\rho G+\mathcal G(\rho)\bigr).
+\]
+Here \(c\) is a uniformly random unit vector on the plane.
+The first identity follows from \(\rho G=G/12\). For the second,
+\(\mathcal G(\rho)=G/12+P_{\mathrm{mixed}}/6\) on the plane cube;
+this gives the identity on both summands. Both operations commute
+with the physical site twirls, so the rank argument recovers the
+averaged moments of these two derived ensembles.
+
+In the benchmark every \(c\) has one pure singleton marginal and
+\(n-1\) maximally mixed single-site marginals. Apply the moment
+inequality for \(D=d\) to every site and vector \(c\), and sum
+and integrate. Averaged equality forces each individual marginal
+to be pure or maximally mixed for every \(c\), by continuity and
+the full support of Haar measure. Its type cannot change with
+\(c\), as the projective line is connected. The purity sum counts
+one common pure site, call it \(s\). A two-dimensional linear
+space all of whose vectors are product across \(s\) versus its
+complement has a common factor on one side: otherwise the sum of
+two spanning simple tensors has Schmidt rank two. The common
+factor cannot lie at \(s\), since the one-site purity sum of
+\(\pi\) is \(1/2+(n-1)/d\) in the benchmark, whereas a common
+factor at \(s\) would give \(1+(n-1)/d\). Thus the pair shares a
+pure state on the complement of \(s\).
+
+Finally subtract the known contributions of all pairs involving
+\(s\) from the averaged two-site moments of
+\(\mathbb E_c|c\rangle\!\langle c|^{\otimes3}\).
+Each such marginal is pure at \(s\) times \(I/d\) on its partner,
+so its moments are \(1/d\) and \(1/d^2\). The remaining
+second and third moment sums saturate the same \(D=d^2\)
+inequality as in the even case. The common complement therefore
+factors into maximally entangled pairs. Orthogonality of the
+original testers now lies entirely at \(s\).
+\end{proof}
+
+\paragraph{Quadratic stability.}
+At any fixed \((n,d)\) satisfying the rank hypotheses, the local
+Hessian calculation of the paired strategies and this exact
+global classification together give a global error bound. Namely,
+on the product of projective spaces, let \(\mathcal M\) be the
+finite union of the paired maximizing orbits. For some
+\(c_{n,d}>0\) and any fixed product Fubini--Study metric,
+\[
+ h_{\rm sep}(Q_n)-\langle ab|Q_n|ab\rangle
+ \ge c_{n,d}\,\operatorname{dist}((a,b),\mathcal M)^2 .
+\]
+Near each multiplet this is the negative definite normal Hessian
+with its uniform local remainder bound. Outside the finitely many
+neighborhoods the objective deficit has positive minimum by
+compactness and the exact classification, and the distance is
+bounded. This gives a global quadratic exponent at each certified
+dimension, without asserting a uniform constant over all
+dimensions or copy counts. For the local term, when there is
+at least one paired factor, the normal quadratic gap after
+division by \(F=\beta^m\) can be read explicitly from the
+preceding Hessian spectra. At even powers it is \(1/2\) for
+\(d=3\) and \(2/(d-1)\) for \(d\ge4\); at odd powers it is
+half of that. For the even case the potentially smallest
+gaps are \(2q\), \(1-q\), and \(1-2r^2-q^2\); the last is only
+needed when there are two or more pairs. For the odd case
+the crossed and other singleton blocks contribute gaps at
+least \((1-q)/2\) and \((1-r)/2\), respectively, and do not
+lower the aligned-block gap.
+
+\paragraph{A strict obstruction to saturating the one-site factor.}
+Under the even-copy rigidity hypothesis, appending any site of
+dimension \(k\ge3\) gives a strictly smaller ratio than the
+universal factor \(1-1/k\) above. If equality held, equality in the
+two Cauchy--Schwarz steps would give
+\(\alpha_i=\beta_i=1/\sqrt{k}\) for every \(i\). Each cross pair
+\((a_i,b_j)\) with \(i\ne j\), after normalization, would have
+to attain the old maximum. Even rigidity says their projective
+directions coincide. The bipartite graph of indices with the
+diagonal removed is connected for \(k\ge3\), so all directions
+would be a single vector \(u\). Set \(a_i=e^{\mathrm i\theta_i}u/\sqrt{k}\)
+and \(b_i=e^{\mathrm i\phi_i}u/\sqrt{k}\).
+To attain the triangle bound at each pair would require
+\(e^{\mathrm i(\theta_i-\phi_i)}=-e^{\mathrm i(\theta_j-\phi_j)}\)
+for every \(i\ne j\), which is impossible for three indices.
+The optimum is attained on a compact domain, so the ratio is
+strictly less than \(1-1/k\). This does not sharpen the ratio
+all the way to one half.
+
+The rank hypotheses hold for the twelfth power at all integers $d\ge4$, and for the eleventh, thirteenth, and fourteenth powers throughout their respective large-dimension tails. They also hold throughout the fifteenth-power tail.
+
+\section{The odd-to-even transfer and the sixteenth power}
+The one-site bound above applied to the same local dimension
+\(d\) shows that
+\[
+  \hsep(P_-^{\otimes(n+1)})\le
+  (1-1/d)\hsep(P_-^{\otimes n}),\qquad
+  \nu_\infty(\Phi_d^{\otimes(n+1)})
+    \le \frac2d\nu_\infty(\Phi_d^{\otimes n}).
+\]
+The inequality is valid at every copy count. If an odd power
+\(n=2m+1\) has the paired value, the Bell-pair lower bound at
+\(n+1\) saturates the inequality. Thus proving the paired formula
+for all odd powers would prove it for all powers: the first
+failure, if any, must be at an odd power.
+
+\begin{theorem}
+The dimension-free overlap for sixteen copies has sharp supremum
+\(1/256\), attained in the limit of large dimension. For all
+sufficiently large \(d\),
+\[
+  \nu_\infty(\Phi_d^{\otimes16})=\frac{256}{d^8(d-1)^8}.
+\]
+At these dimensions the only optimizing tester pairs, up to
+phases, are the same product of eight maximally entangled pairs.
+\end{theorem}
+
+\begin{proof}
+The fifteenth-copy result gives
+\(\hsep(P_-^{\otimes15})=(1/2)((d-1)/(2d))^7\)
+in all sufficiently large dimensions and a universal bound
+\(1/256\). Multiplication by \(1-1/d\) proves the first two
+assertions above, by the matching Bell-pair lower bound.
+
+For the structural conclusion it is enough to prove an
+odd-to-even rigidity transfer at every certified \(d\ge3\).
+Suppose \(n=2m+1\) has both the paired value and the odd optimizer
+classification. Write the two optimizing testers at power
+\(n+1\) as \(a=\sum_i a_i\otimes e_i\), \(b=\sum_i b_i\otimes e_i\)
+at the appended site. Equality in the one-site bound forces
+\(\|a_i\|=\|b_i\|=1/\sqrt{d}\) for each \(i\), and every
+normalized cross pair \((a_i,b_j)\) for \(i\ne j\) must optimize
+the odd objective. A single member of such a pair determines
+its singleton (its unique pure one-site marginal), its
+matching, and its pure complementary paired factor. When
+\(n=1\) the complement is empty. The graph of the allowed cross
+pairs is connected for \(d\ge3\), so all \(a_i,b_j\) have the same
+singleton and the same complementary paired factor, with
+arbitrary phase absorbable into the singleton vectors.
+
+Consequently the old paired factors can be pulled out of
+both testers, leaving a two-copy maximizer at the singleton
+and the appended site. In the two-copy calculation, at
+\(d\ge3\) equality in
+\[
+  4\langle ab|P_-^{\otimes2}|ab\rangle
+  \le 1+(1-2/d)|\operatorname{tr}(A^\dagger B)|^2
+  \le 2-2/d
+\]
+first forces \(A,B\) to be proportional and then forces all squared
+singular values of \(A\) to equal \(1/d\). So these two sites
+form a common maximally entangled pair. This proves the
+classification and, by the same local Hessian argument, the
+global quadratic bound in each certified dimension. The
+argument does not assert that the fifteenth power is solved
+at every finite dimension, nor does it assert a seventeenth-power
+upper bound matching Bell pairing.
+\end{proof}
+
+\section{Exact squared distributed concurrence for forest graph states}
+A qudit graph state with nonzero edge weights on a
+forest provides an all-copy test family. For definiteness take
+a prime power \(d\), assign nonzero weights in \(\mathbb F_d\) to
+its edges, and use any nontrivial additive character in the
+usual computational-basis phase construction. Let
+\(p=1/d\). In the squared distributed-concurrence expansion
+\[
+  2^n\langle uu|P_-^{\otimes n}|uu\rangle
+   =\sum_{S\subseteq[n]}(-1)^{|S|}
+       \operatorname{tr}(\rho_S^2),
+\]
+the sum factors over the forest's connected components.
+Any component of odd order gives zero. For an even tree \(T\)
+the exact factor is
+\[
+  2(1-p)(1-2p)^{c(T)},
+\]
+where \(c(T)\) is the number of edges that split \(T\) into two
+even-order trees. Consequently among forest graph states on
+an even number of sites the Bell-pair upper bound holds
+for all copy counts; for \(d>2\) the only maximizing forests
+are disjoint unions of edges.
+
+\begin{proof}
+Across a bipartition, remove the phases internal to the two
+parts. The remaining amplitude matrix has entries proportional
+to \(\chi(x^{\mathsf T}W_S y)\), where \(W_S\) is the weighted
+cut adjacency matrix and \(\chi\) is the additive character.
+By character orthogonality its squared singular values
+are constant on a support of size \(d^{\operatorname{rank}W_S}\).
+The purity therefore equals \(p^{\operatorname{rank}W_S}\).
+For a forest, that rank equals the maximum matching number
+of the cut edges. A nonzero minor yields a matching of its
+size. Conversely a largest matching selects a nonzero minor,
+since two distinct perfect matchings on its selected rows and
+columns would produce an alternating cycle. Thus the nonzero
+edge weights cannot cancel in that determinant.
+
+For odd trees the cancellation pairs each subset with its
+complement. Root an even tree and denote the descendant subtree
+of a child \(v\) by \(T_v\). Every set \(F\) of cut edges is realized
+by exactly two vertex colorings. The parity of a chosen side
+is \(\sum_{uv\in F}|T_v|\) modulo two, independently of the
+root color. Put \(\varepsilon_v=(-1)^{|T_v|}\). The desired
+factor is therefore twice
+\(\sum_{F\subseteq E(T)}p^{\nu(F)}\prod_{uv\in F}\varepsilon_v\).
+
+For a rooted subtree define \(A_v,B_v\) as this signed matching
+sum separated according as the matching number does not
+decrease or decreases by one when edges incident to the root
+are forbidden. The difference is at most one. Given the
+child subgraphs, using a retained edge to a child with its
+own difference zero increases the maximum matching by one;
+no other such edge can increase it further. It follows that
+\[
+ A_v=\prod_{w\text{ child of }v}
+      \bigl(A_w+(1+\varepsilon_w)B_w\bigr),\quad
+ B_v=p\left(\prod_{w\text{ child of }v}
+      (1+\varepsilon_w)(A_w+B_w)-A_v\right).
+\]
+For an even subtree at least one child is odd, so
+\(B_v=-pA_v\). In computing \(A_v\), each odd child contributes
+\(A_w\), and each even child contributes \((1-2p)A_w\).
+Induction gives \(A_v=(1-2p)^{c_v}\) where \(c_v\) counts the
+edges with an even descendant subtree. At the even root
+these are exactly the even-splitting edges, proving the formula.
+
+Each even connected component contributes at most \(2(1-p)\).
+When \(d>2\), this exceeds one; for a fixed even total order
+the maximum is therefore attained by the largest possible
+number of even components, all edges. For \(d=2\), the same
+inequality remains valid but equality can occur for larger
+even components without an even-splitting edge.
+\end{proof}
+
+
+\paragraph{Cycles.}
+For an even cycle on \(2m\ge4\) vertices, let \(r\) be the
+rank of its cut adjacency matrix for the alternating
+bipartition. The exact squared concurrence is
+\[
+ 2(1-2p)^m+2(-1)^m\bigl(p^r-2p^m\bigr),
+ \qquad r\in\{m-1,m\}.
+\]
+All other cuts leave a forest and therefore have cut
+rank equal to matching number. On the alternating cut
+the cyclic bidiagonal equations with nonzero coefficients
+determine all coordinates from one of them, so the
+nullity is zero or one.
+
+To compute the signed sum, encode a vertex coloring by its
+cut-edge indicators \(z_i\) along the cycle, which have even
+total. Each such edge pattern comes from two vertex
+colorings. The sign is the product of \((-1)^{z_i}\)
+on alternating edges; this follows by reconstructing their
+colors starting at a fixed vertex, and the starting color
+does not change the sign. For a missing edge reset the
+previous run length to even. For a retained edge toggle
+the parity and multiply by \(p\) precisely when the run
+starts in the even state, counting its optimal matching.
+With a factor \(x\) for retaining the current edge, the
+transition matrix is
+\[
+ M(x)=\begin{pmatrix}1 & px\\1+x & 0\end{pmatrix}.
+\]
+Impose the even edge-count filter by summing the weights
+with a common multiplier \(1\) and \(-1\) on retained edges;
+the usual division by two is canceled by the two initial
+vertex colors. Each trace contributes
+\(\operatorname{tr}[(M(1)M(-1))^m]=(1-2p)^m\),
+as this matrix has rank at most one and trace \(1-2p\).
+The all-retained pattern was counted twice per trace and
+assigned the matching weight \(p^m\). Replace these two
+contributions by one of weight \(p^r\) to obtain the formula.
+
+A cycle of odd order has zero squared concurrence by
+complementation. An even cycle contributes no more than
+\(2[(1-2p)^m+p^{m-1}]\le2(1-p)\) for \(0<p\le1/2\),
+where the last inequality follows from
+\((1-2p)^2+p\le1-p\). Thus the same sharp paired
+upper bound holds on disjoint unions of trees and cycles,
+still with only pair components maximizing when \(d>2\).
+
+\paragraph{An optimality-only cubic test on odd planes.}
+Fix an odd-power maximizing two-plane, and let \(\pi_i\) denote
+the local marginal of its maximally mixed state. Both members
+of every orthonormal frame in the plane are optimizing, since
+the projected bilinear map is alternating. The simultaneous
+one-site filter applied to such a frame, using both signs of
+a small linear perturbation, identifies each post-projection
+tester marginal with the frame-average marginal \(\pi_i\).
+By antisymmetry, the occupation operator of any one-dimensional
+local subspace has norm at most one on the projected pair,
+and therefore \(\pi_i\preceq I/2\).
+
+Write \(R_i(c)\) for the one-site marginal of a uniformly
+random unit vector \(c\) on the plane. The following scalar
+is always nonnegative at an optimum:
+\[
+ \mathbb E_c\operatorname{tr}\left[
+   (I/2-\pi_i)(R_i(c)-\pi_i)^2\right].
+\]
+It is zero on the Bell benchmark in every dimension. At a
+paired site the marginal does not vary in the plane; at the
+singleton the variation is supported on the local plane,
+where \(\pi_i=I/2\).
+
+This is a linear three-bundle test, not a four-replica condition.
+With the notation of the complementary-lift section and
+\(r=2\), the ensemble with Alice in \(\pi\) and both Bobs in
+the same Haar-random \(c\) is \(Q/6=(\rho+3\rho G)/2\).
+Let \(D=Q/6-\pi^{\otimes3}\), where
+\(\pi^{\otimes3}=3(\rho G+\mathcal G\rho)/4\).
+Using \(\mathbb E_c R_i(c)=\pi_i\), the new nonnegative scalar
+is the trace against \(D\) of half the local Bob swap minus
+the local three-cycle. The cycle trace is real by the
+density-matrix moment identity. Thus the same permutation
+coordinates suffice; the sum across sites is an extra
+linear column of the odd moment system. The test is justified
+at optimizing testers and is not imposed on arbitrary planes.
+
+\paragraph{A local marginal constraint at even-power optima.}
+Let \(T=P_-^{\otimes n}\), choose an even-copy diagonal optimizer
+\(u,u\), and let \(\sigma_i\) be the normalized two-tester reduced
+state on the \(i\)-th site after projection by \(T\). For positive
+\(P\) on that site, the simultaneous filter \(P^{1/2}\otimes P^{1/2}\)
+commutes with \(T\). Applying it to the two testers and using
+optimality on renormalization gives
+\[
+ \operatorname{tr}[\sigma_i(P\otimes P)]
+ \le (\operatorname{tr}\rho_iP)^2,
+\]
+where \(\rho_i\) is the pre-projection marginal of \(u\).
+With \(P=I+tX\) and both signs of small \(t\), equality of the linear
+terms identifies \(\rho_i\) with the one-side marginals of
+\(\sigma_i\), which agree by its antisymmetric support. The local
+occupation operator for any unit vector has norm at most one on
+the antisymmetric two-tester subspace, so \(\rho_i\preceq I/2\).
+In particular, writing \(p_j=\operatorname{tr}\rho_i^j\),
+\[
+  p_3\le(1/2+2/d)p_2-1/(2d)-1/d^2
+\]
+follows by taking the trace of
+\((I/2-\rho_i)(\rho_i-I/d)^2\).
+The right-hand-side deficit vanishes at every site of the paired
+benchmark. This gives a scalar nonnegative test at an even
+optimizer, not an inequality assumed for arbitrary testers.
+For an off-diagonal maximizing pair the same argument identifies
+the projected marginals with the average of the two input
+marginals rather than identifying each input marginal separately.
+
+At sixteen copies this scalar cap gives a second, independent endpoint proof, using 573 coefficient identities, 756 strictly positive Gram blocks and one positive scalar coefficient. The base Gram pencil has rank 572. This computation is not needed for the odd-to-even transfer.
+
+The ordinary three-bundle pencil also has a directly replayable endpoint certificate with 573 identities and 756 strict rational Gram blocks. This is separate from the transfer argument and from the optimizer-cap witness.
+
+\paragraph{More exact finite-dimensional cases.}
+The paired formula is also checked at 11 copies for \(d=6, 7, 8, 9, 10\).
+The paired formula is also checked at 13 copies for \(d=7\).
+The paired formula is also checked at 14 copies for \(d=6, 7\).
+Every fifteenth-power exact point transfers to power sixteen in the same dimension.
+\paragraph{Swap-sector tests from optimizer stationarity.}
+Let \(a,b\) attain the odd-copy optimum \(f\), and let
+\(P=P_-^{\otimes n}\). The positive operator
+\(W_b=(I\otimes\langle b|)P(I\otimes|b\rangle)\)
+has \(W_b a=fa\): its largest eigenvalue cannot exceed \(f\).
+The corresponding assertion holds for \(W_a b\).
+On two bundles let \(E_k\) be the sum of products of local
+symmetric and antisymmetric projections with exactly \(k\)
+antisymmetric sites. For \(s=AC,BC\), contracting the factor
+not acted on by \(E_{s,k}\) thus gives the exact identity
+\[
+ \operatorname{Tr}\rho P_{AB} E_{s,k}
+   = f\operatorname{Tr}\rho E_{s,k},
+\]
+where \(\rho\) is the Haar-averaged clone extension of the
+optimizing plane. The identity holds before averaging, and
+\(f\) is constant under changes of its orthonormal frame.
+Consequently, testing for \(f\ge c\) allows the scalar linear
+inequalities \(\operatorname{Tr}\rho(P_{AB}-c)E_{s,k}\ge0\).
+They are saturated on the paired benchmark \(f=c\).
+
+For even \(k\), the operator \(E_k\) is supported on the
+symmetric sector of the global swap. The symmetric part of
+the twirled orthogonal frame-pair density operator is half
+the twirled repeated-vector density operator. Indeed, on a
+logical qubit plane the two symmetric parts are \(G_2/6\)
+and \(G_2/3\), respectively. Therefore
+\[
+ \operatorname{Tr}\rho P_{AB}
+        (E_{BC,k}-2E_{AC,k})=0\qquad(k\text{ even}).
+\]
+These equalities can be supplied by both signs as scalar
+columns. Odd repeated-vector sectors vanish.
+Finally \(\operatorname{Tr}\rho P_{AB}P_{AC}=f^2\), from
+\(W_b^2 a=f^2a\). If a prior bound gives \(f\le U\), the
+interval-capped test \((U+c)f-Uc-
+\operatorname{Tr}\rho P_{AB}P_{AC}\ge0\) is legitimate
+under the same assumption \(f\ge c\), and is tight at \(f=c\).
+For seventeen copies at large dimensions one can take
+\(U=(1-1/d)\hsep(P_-^{\otimes16})\).
+
+\section{The seventeenth and eighteenth powers}
+\begin{theorem}
+The sharp dimension-free separable overlaps at seventeen
+and eighteen copies are both \(1/512\). For all sufficiently
+large \(d\),
+\[
+ \nu_\infty(\Phi_d^{\otimes17})
+  =\frac{256}{d^8(d-1)^9},\qquad
+ \nu_\infty(\Phi_d^{\otimes18})
+  =\frac{512}{d^9(d-1)^9}.
+\]
+The maximizing tester pairs in these large dimensions have
+the paired form, with an orthogonal singleton at seventeen.
+\end{theorem}
+
+\begin{proof}
+At seventeen copies let \(c=\beta^8/2\), where
+\(\beta=(d-1)/(2d)\). For a maximizing pair, oddness forces
+the two testers to be orthogonal. Otherwise removing the
+component of one parallel to the other would strictly
+increase its positive overlap. Changes of orthonormal basis
+in their two-plane preserve the objective, since the
+projected bilinear map is alternating. Apply the
+orthogonal-plane averaging and retain the hypothesis
+\(f\ge c\), which holds at a maximum by the paired lower
+bound. For all sufficiently large \(d\), the established
+sixteenth-copy result and the one-site bound give
+\[
+ f\le U=2\beta^9.
+\]
+In addition to the ordinary and complementary Gram tests,
+apply the nonnegative optimizer variance, the swap-sector
+stationarity tests and their even-sector equalities, and the
+interval-capped second-moment test. The spectral-stationarity
+argument is applied to the maximizing pair, not to arbitrary
+test vectors. This is enough for an upper-bound proof.
+
+At \(y=0\), the deposited rational identity writes \(c-f\)
+as a sum of these quantities and the compressed positive
+Gram tests, modulo the exact orthogonality and plane
+commutation equations. The verifier recomputes the
+coefficients, verifies strict block positivity and positive
+scalar weights, and checks rank \(2742\) in the
+\(2743\)-dimensional exact equality quotient. Thus it is
+an upper-bound certificate, not a numerical estimate.
+Block positivity can be replayed by nearest dyadic rounding:
+rounding each entry of the scaled block to an integer costs at
+most half a unit, so the operator norm error is at most half
+the block size. Exact fraction-free elimination on the rounded
+block minus its size times the identity suffices.
+The paired benchmark annihilates each coefficient column
+at nearby \(y\): the compressed block test compatibility
+is local; the optimizer variance vanishes; and the
+stationarity tests are tight because the paired testers
+are stationary, even before global optimality is known.
+For the last statement, with one tester fixed, its
+compressed operator factors over the eight paired units
+and the singleton. In each unit the chosen tester is
+an eigenvector at the attained value by the one- or
+two-copy maximum. The exact equality quotient varies
+continuously, by choosing a nonzero pivot of the
+orthogonality row at \(y=0\). The verified full-rank minor
+therefore stays nonzero near zero, and solving on that
+minor preserves strict positivity and all identities.
+This proves the stated eventual formula.
+
+The product of Bell pairs and an orthogonal singleton
+has overlap \(c\), tending to \(1/512\). Embedding
+testers isometrically into larger local dimensions
+shows that this limit also bounds all smaller dimensions.
+At equality, every positive Gram test and each positive
+scalar test has zero value; the full-rank equations fix
+the normalized orbit moments to the paired benchmark.
+The previously proved moment rigidity gives the odd
+optimizer classification. The one-site inequality
+then transfers both the formula and rigidity to power
+eighteen. No claim is made about unbounded copy counts
+or an unrestricted regularized formula.
+\end{proof}
+
+\paragraph{Additional exact finite-dimensional witnesses.}
+For power 11, the archived finite witnesses also certify the paired formula at \(d=11, 12, 13, 14\).
+For power 13, the archived finite witnesses also certify the paired formula at \(d=8\).
+The odd-to-even transfer gives the fourteenth-power formula at the same newly certified thirteenth-power dimensions.
+
+\section{An all-copy bound for shared copying trees}
+Put \(\beta=(d-1)/(2d)\). A copying isometry is the map
+\(J|i\rangle=|i,i\rangle\) between orthonormal bases, allowing
+independent unitaries on its three legs. A copying-tree isometry
+\(V:\mathbb C^d\to(\mathbb C^d)^{\otimes n}\) consists of such maps
+on a rooted binary tree, with arbitrary unitary decorations on
+the edges. Set
+\[
+ R_V=(V\otimes V)^* P_-^{\otimes n}(V\otimes V),
+ \qquad S_{\pm}=(I\pm F)/2,
+\]
+where the physical sites are regrouped across the two replicas.
+
+\begin{theorem}
+For every copying-tree isometry in every \(d\ge2\),
+\[
+ \hsep(R_V)\le
+ \beta^{\lfloor n/2\rfloor}2^{-(n\bmod 2)}.
+\]
+For odd \(n\) one has the stronger operator bound
+\(R_V\preceq\beta^{(n-1)/2}S_-\). In particular the inequality
+holds for two possibly different inputs from the same encoded
+subspace. It does not require copies to be restricted in depth.
+\end{theorem}
+
+\begin{proof}
+The range of the product antisymmetrizer has global swap sign
+\((-1)^n\), so \(R_V\) is supported on that same swap sector.
+Edge unitaries preserve the operator and product-test bounds.
+The leaf odd invariant is \(R_V=S_-\).
+The recursion at a node with child pullbacks \(T,Q\) is the
+compression of \(T\otimes Q\) by \(J^{\otimes2}\), with replicas
+regrouped; on a basis vector this is \(|ij\rangle\mapsto
+|ij\rangle\otimes|ij\rangle\).
+
+If the first child is odd, \(T\preceq\kappa S_-\), and the second is
+even, write \(|ij^\pm\rangle=(|ij\rangle\pm|ji\rangle)/\sqrt2\) for
+\(i<j\). Applying \(S_-\) to the first child of
+\(J^{\otimes2}|ij^-\rangle\) gives
+\(|ij^-\rangle\otimes|ij^+\rangle/\sqrt2\).
+Orthogonality of the first factors makes the bounding compression
+diagonal on the wedge basis. Its diagonal is
+\[
+ \frac\kappa2\langle ij^+|Q|ij^+\rangle
+ =\kappa\langle ij|Q|ij\rangle\le \kappa\hsep(Q),
+\]
+because \(Q\) is supported on \(S_+\). This proves the mixed
+recursion; the reversed child order is the same.
+
+At an odd--odd node with caps \(\kappa_1,\kappa_2\), the
+compression instead is bounded above by
+\((\kappa_1\kappa_2/2)E\), where \(E\) projects on
+\(\operatorname{span}\{|ij^+\rangle:i<j\}\) in its copy basis.
+For unit \(x,y\), its overlap is
+\[
+ \tfrac12(1+|\langle x,y\rangle|^2)-\sum_i|x_i y_i|^2
+ \le \tfrac12+(\tfrac12-\tfrac1d)|\langle x,y\rangle|^2
+ \le 1-\tfrac1d,
+\]
+and uniform \(x=y\) gives equality.
+Here these particular product overlaps tensorize despite entangled
+testers across the child boundaries. Indeed, write \(E\) as the
+projection onto the range of its orthonormal \(ij^+\) embedding.
+Its product overlap is the square of the three-way injective norm
+of the embedding tensor, whose entries in these bases are
+nonnegative. For a nonnegative tensor \(A\) and any tensor \(B\),
+split each product tester for \(A\otimes B\) into its \(A\)-indexed
+slices. The absolute contraction at each index triple is at most
+\(\|B\|_{\rm inj}\) times the product of the three slice norms.
+Summing against the nonnegative coefficients of \(A\) bounds it by
+\(\|A\|_{\rm inj}\|B\|_{\rm inj}\); product testers give the reverse
+inequality. This is the nonnegative-tensor argument
+of Zhu, Chen and Hayashi \cite{ZhuChenHayashi}.
+
+For any even tree, follow even--even splits until the disjoint
+even roots whose children are both odd. They partition the leaf
+set. Each such block of size \(2r\) is bounded in positive
+semidefinite order by a scalar times a copy of \(E\), using the
+inductive odd caps. The scalar is \(\beta^{r-1}/2\). The isometry
+above the blocks supplies arbitrary boundary inputs, for which
+the preceding product bound applies, giving total
+\(\beta^{n/2}\). In the mixed recursion the even bound times the
+odd cap is \(\beta^{(n-1)/2}\). This closes the induction on tree
+size. Finally \(\hsep(S_-)=1/2\).
+\end{proof}
+
+\paragraph{A strict limitation in the odd case.}
+There is a second proof of the required product bound for \(E\) which
+also obtains a uniform gap when the two boundary inputs are orthogonal.
+Let \(D\) be projection on the coordinate diagonal and \(\Omega\) on
+the normalized Bell vector in that basis. Then
+\(E^{\Gamma_B}=(I+d\Omega)/2-D\); its absolute value is
+\((I+(d-2)\Omega)/2\).
+For \(j\) such projectors, evaluate the tensor product of these
+positive envelopes on \(x\otimes\bar y\). A term with Bell
+projectors on sites \(S\) is at most \(d^{-|S|}\), because
+it is \(d^{-|S|}\operatorname{Tr}(\rho_{x,S}\rho_{y,S})\).
+For \(x\perp y\) the term \(S=[j]\) vanishes exactly, so
+the orthogonal product overlap is at most
+\[
+ (1-1/d)^j-((d-2)/(2d))^j .
+\]
+At the mixed root of an odd tree, the two even boundary inputs
+\(|i\rangle,|j\rangle\) being tested are orthogonal, and the
+isometry carrying them into the even block boundaries preserves
+orthogonality. With \(n=2r+1\ge3\), its number of even blocks
+is at most \(r\). Applying this deficit at the root gives
+\[
+ \hsep(R_V)\le \tfrac12\beta^r
+  \left[1-\left(\frac{d-2}{2(d-1)}\right)^r\right].
+\]
+This is strictly below the unrestricted paired benchmark for
+\(d>2\); a single shared copying tree is not an adequate structural
+ansatz for the odd optimizer itself.
+
+\paragraph{Even forests and an unencoded remainder.}
+The same proof permits arbitrarily entangled boundary testers on
+a product of shared copying-tree codes of even sizes
+\(2m_1,\ldots,2m_b\), together with \(r\) completely unencoded sites.
+Split each even tree at its even--even nodes and bound every
+resulting block by a multiple of \(E\). The product overlap of
+each such embedding multiplies with that of any other positive
+operator's range embedding, by the nonnegative-tensor argument
+above (use its positive square root for a general operator).
+The total overlap is therefore bounded by
+\[
+ \beta^{m_1+\cdots+m_b}\,\hsep(P_-^{\otimes r}).
+\]
+In contrast to the single-tree odd constraint, the forest with
+a singleton includes the exact unrestricted paired lower tester.
+No bound on \(r\) is claimed beyond the independently certified
+cases and general bounds elsewhere in the article.
+
+\section{Graph states of cut rank width one}
+Let \(A\) be a symmetric zero-diagonal matrix over a finite field
+\(\mathbb F_q\). Its graph state assigns amplitude
+\(q^{-n/2}\chi(\sum_{i<j}A_{ij}x_ix_j)\) to a vertex labelling
+\(x\), for a nontrivial additive character \(\chi\).
+The cut rank width is measured over \(\mathbb F_q\), not over a
+different field.
+
+\begin{theorem}
+For every even \(n\) the largest equal-tester antisymmetric
+overlap among graph states having cut rank width at most one is
+\(\big((1-1/q)/2\big)^{n/2}\).
+The disjoint union of nonzero weighted edges attains this value.
+\end{theorem}
+
+\begin{proof}
+Components factor, and an odd component has zero equal-tester
+overlap. A layout restricts to each component without increasing
+the ranks of its cuts. Assume therefore the weighted graph is
+connected and subdivide an edge of a rank-one leaf layout to
+make a binary root. For each proper node \(X\) choose a nonzero
+column \(w_X\) spanning \(A[X,X^c]\).
+If its children are \(Y,Z\), restriction of the external columns
+gives \(w_X=(\alpha w_Y,\gamma w_Z)\). Also
+\(A[Y,Z]=c w_Yw_Z^{\mathsf T}\) since its column and row spaces
+lie in the respective cut spaces.
+At each non-root node use the normalized internal graph phase
+state on the affine fibre \(w_X^{\mathsf T} x=s\) as the image
+of charge \(s\). Fibres have equal size and are disjoint, so these
+are isometries; at leaves they are basis permutations.
+The node's charge isometry on the two child labels is
+\[
+ |s\rangle\longmapsto q^{-1/2}
+       \sum_{\alpha u+\gamma v=s}\chi(cuv)|u,v\rangle.
+\]
+When \(\alpha\gamma\ne0\), scale to \(U+W=s\).
+In odd characteristic the phase factor separates into local
+quadratic chirps by \(2UW=(U+W)^2-U^2-W^2\); the phase-free
+addition map is the copy isometry in Fourier bases.
+In characteristic two the rescaled phase is \((-1)^{B(U,W)}\)
+for a symmetric binary bilinear form \(B\).
+In a binary basis take, modulo four,
+\[
+ g(x)=\sum_i B_{ii}x_i+2\sum_{i<j}B_{ij}x_ix_j.
+\]
+Then \(g(U+W)-g(U)-g(W)=2B(U,W)\), so the same separation
+holds with fourth-root phases. If exactly one coefficient is zero,
+say \(\gamma=0\), connectivity forces \(c\ne0\), or \(Z\) would be
+isolated from \(Y\) and from \(X^c\). The two output factors
+then carry a basis and a Fourier basis with the same label
+\(s/\alpha\), giving another copying isometry. At the root use
+the artificial sum charge and the uniform root input. This
+represents the graph state by a copying tree and the previous
+theorem applies. A nonzero edge is a maximally entangled pair,
+so a disjoint union of edges attains the bound.
+\end{proof}
+
+\paragraph{Exact compact replay.}
+A cut of a rank-one layout can also be evaluated by keeping the
+rank of its internal cut matrix \(M\), membership of the row and
+column boundary vectors \(u,v\) in its column and row spaces,
+and, when both hold, the scalar \(v^{\mathsf T}M^{-}u\) (independent
+of the chosen solution). Carry flags for zero boundary vectors.
+By row and column reduction put \(M\) into an identity block
+and zero blocks. If a boundary vector lies outside its span,
+a residual coordinate can clear all its pivot coordinates.
+The remaining two pivot vectors require at most two identity
+coordinates, depending on their inner product.
+When combining children, all off-diagonal additions are
+rank-one products of their boundary vectors; the discarded
+identity blocks remain disjoint. Multiplying the local rank
+factors and the cut signs therefore gives a fixed-state
+evaluation at any fixed field size. The supplied check compares
+independently eliminated cuts with the compressed recurrence.
+
+\section{No tensor power has an entrywise-positive range embedding}
+Chitambar, George, Doolittle and Junge \cite{ChitambarCV} note
+the failure of componentwise nonnegativity for a single
+Werner--Holevo channel. The following argument applies to all
+nontrivial powers, allowing arbitrary grouped tester bases.
+\begin{theorem}
+For every \(d\ge3\) and \(n\ge2\), there are no product bases
+across the two tester bundles in which \(P_-^{\otimes n}\) is
+entrywise nonnegative. In particular there is no
+entrywise-nonnegative isometric range embedding in such bases.
+This does not assume paired optimality at the power in question.
+\end{theorem}
+
+\begin{proof}
+Let \(a,b\) be any maximizing pair. At least one is entangled
+across the physical sites: fully site-product pairs have overlap
+at most \(2^{-n}\), whereas the paired Bell lower bound is strictly
+larger for \(d\ge3,n\ge2\). For any site permutation of that pair,
+simultaneously apply arbitrary \(U_s\in U(d)\) at each site to
+both testers; all these pairs are still optimal.
+
+Write \(u_i,v_j\) for hypothetical nonnegative product bases
+and \(L_i(U),M_j(U)\) for the coordinates of the rotated
+\(a,b\), respectively. If the matrix entry between \((i,j)\)
+and \((k,l)\) is positive, replacing the coordinates by their
+moduli can only improve the overlap. Equality at the maximum
+forces equality term by term, so
+\[
+ L_i M_j\overline{L_k M_l} = L_k M_l\overline{L_i M_j}.
+\]
+The coordinate forms have multidegree \((1,\ldots,1)\) in the
+\(n\) independent matrix variables. Replace conjugation on
+unitaries by conjugating coefficients and transposing inverses.
+The displayed equality then holds in the polynomial ring
+localized at the determinants, since \(U(d)\) is Zariski dense
+in \(\mathrm{GL}_d(\mathbb C)\). Indeed, for Hermitian \(H\)
+analytically continue from \(U\exp(itH)\) to \(U\exp(zH)\),
+then use polar decomposition.
+
+This ring has unique factorization, with units nonzero
+constants times determinant monomials. Any irreducible factor
+of a coordinate form has degree zero or one in each matrix
+separately, because the form is multihomogeneous. The inverse
+operation negates its degree vector. No ordinary nonconstant
+factor is associate to an inverted factor: in a matrix where
+the ordinary degree is one, association would require
+\(1\equiv0\) or \(-1\pmod d\). It follows by unique
+factorization that \(L_iM_j\) and \(L_kM_l\) are proportional.
+
+Here is the structural implication of reallocating those
+factors. The supports of the irreducible factors of each
+coordinate form partition the sites. The coefficient tensor
+of \(L_i\), grouped with each matrix's input and output
+indices at its site, is proportional to \(\bar u_i\otimes a\).
+Thus a factor's site cut is a product cut for both \(u_i\)
+and \(a\), because their Schmidt ranks multiply after
+regrouping. The same holds for \(M_j\) with \(v_j,b\).
+Join factor occurrences of \(L_i\) to those of \(M_j\)
+when their site supports intersect. In the proportional
+product, \(L_k\) must choose exactly one occurrence at each
+site, so it selects one side or the other throughout each
+connected component of this bipartite graph. This describes
+a partial exchange of the factor vectors of \(u_i,v_j\)
+on some set \(S\) of sites; the associated coefficient
+tensors also show that both \(a,b\) factor across
+\(S|S^c\). Consequently the target basis ray is
+\(F_S(u_i\otimes v_j)\), up to phase.
+
+The common product partitions of \(u_i,v_j\) have a
+finest refinement. If a vector factors across two cuts,
+purity on the second cut in the product decomposition
+across the first forces factorization on their intersections;
+iteration gives the refinement. On each atom of this
+refinement where the factor rays differ, the fixed target
+forces membership or nonmembership in \(S\); atoms with
+equal factors do not matter. If two differing atoms forced
+opposite choices, choose a site of each and permute the
+maximizing pair so that an entangled atom of one of its
+testers contains those two sites. The permitted \(S\)
+would split that atom, contradicting the required product
+cut for the permuted optimizer. Thus the target ray is
+either the original basis ray or its full swap.
+
+Every nonzero matrix block now has size at most two. A
+nonzero singleton projection would contain a product vector.
+A two-vector block lies in a single global swap sector,
+of sign \((-1)^n\), so its nonzero range is the symmetric
+or antisymmetric combination of the two swapped orthogonal
+basis rays. Its overlap with a product basis vector is
+\(1/2\). But \(\hsep(P_-^{\otimes n})<1/2\): equality
+in the one-site upper bound \(P_-^{\otimes n}\preceq P_-^{(s)}\)
+for every \(s\) would force the corresponding marginals of
+the two testers to have orthogonal supports at every site.
+Each nonempty partial-swap expectation would then vanish
+and the overlap would be \(2^{-n}\), a contradiction.
+Finally a nonnegative isometric range embedding has an
+entrywise-nonnegative range projector. This proves the
+claim without a conjecture about the value of the norm.
+\end{proof}
+
+\paragraph{Even the absolute-value majorant is strictly loose.}
+The nonnegative-basis proof extends to show that in every
+local basis the entrywise absolute-value comparison has
+strictly larger product overlap, for \(d\ge3\) and every
+\(n\ge1\). Indeed, if the two overlaps agreed, for every
+maximizing rotated product vector \(z\) one would have equality
+in the termwise triangle inequality
+\[
+ \operatorname{Re}\sum_{s,t} H_{st}\bar z_s z_t
+ \le\sum_{s,t}|H_{st}|\,|z_s|\,|z_t|,
+ \qquad H=P_-^{\otimes n}.
+\]
+For a nonzero entry the resulting polynomial identity differs
+from that in the nonnegative-basis proof only by the
+constant phase of \(H_{st}\); unique factorization is unchanged.
+Thus the same singleton/two-vector contradiction applies for
+\(n\ge2\). For \(n=1\) the orthogonal maximizing vectors
+\(a,b\) have different rays. Swapping distinct irreducible
+linear factors in the identity would require a coefficient
+tensor \(\bar u_k\otimes a\) proportional to
+\(\bar v_j\otimes b\), impossible; all nonzero blocks would
+be diagonal, contradicting the product bound \(1/2\).
+The strictly positive gap also survives minimization over all
+local bases, by compactness and continuity. This does not give
+a uniform lower bound on the gap as the copy count grows.
+
+\section{Why two-replica weight and shadow positivity are insufficient}
+Let \(A(x,y)\) be the pure-state weight enumerator, normalized by
+\(A(1,0)=1\). The probability generating function \(G(z)\) for
+the number of antisymmetric sites in parallel swap measurements
+on two copies is
+\[
+ G(z)=(2d)^{-n}A(d+1+(d-1)z,1-z).
+\]
+This follows by expanding \(P_++zP_-\), followed by the
+subsystem-purity expansion of the weight enumerator.
+The usual conditions include \(A_j\ge0\),
+\(A(x,y)=d^{-n}A(x+(d^2-1)y,x-y)\), and nonnegative \(G_j\)
+supported in even degree; see Rains \cite{RainsShadow}.
+
+\begin{theorem}
+For every even \(n\) the above relaxation, even with nonnegative
+individual support weights and all marginal swap probabilities,
+accepts all-antisymmetric mass
+\[
+ t_n(d)=\frac{(d-1)^{n-1}}{(d-1)^{n-1}+(d+1)^{n-1}}.
+\]
+It tends to \(1/2\) for each fixed \(n\) as \(d\) grows.
+For all even \(n\) and \(d\ge n-1\), this is exactly the
+optimum of the stated enumerator relaxation. At \(n=4,d\ge4\)
+it is strictly larger than the true paired value.
+\end{theorem}
+\begin{proof}
+Set \(L_\pm=x+(d-1)y,\ x-(d+1)y\), respectively, and take
+\(A=(1-t_n)L_+^n+t_nL_-^n\).
+The MacWilliams substitution scales both forms by \(\pm d\),
+so this is a fixed point for even \(n\).
+Even-degree weights are manifestly nonnegative; for odd \(j\)
+nonnegativity requires
+\(t_n/(1-t_n)\le((d-1)/(d+1))^j\), true since \(j\le n-1\).
+The shadow transform gives \(G=(1-t_n)+t_nz^n\).
+Its bit distribution consists of all-positive or all-negative
+signs and so has nonnegative marginals on every subset.
+
+For optimality write \(r=(d+1)/(d-1)\) and invert the shadow
+transform:
+\[
+ A(x,y)=\sum_{k\ \mathrm{even}}G_k L_+^{n-k}L_-^k.
+\]
+The coefficient of \(xy^{n-1}\) in the term indexed by \(k\)
+is \(c_k=n(d-1)^{n-1}r^k[1-k(1+r^{-1})/n]\).
+For \(k=2j\), Bernoulli's inequality gives
+\(r^{-k}\ge1-j(1-r^{-2})\).
+When \(d+1\ge n\), one has
+\((1+r^{-1})/n\ge(1-r^{-2})/2\), and hence \(c_k\le c_0\).
+Also \(c_n=-n(d+1)^{n-1}\).
+It follows from \(A_{n-1}\ge0\) that
+\[
+ 0\le \sum_k c_kG_k \le c_0(1-G_n)+c_nG_n,
+ \qquad G_n\le t_n(d).
+\]
+At four copies the excess over the actual value is
+\[
+ t_4(d)-\beta^2
+ =\frac{(d-3)(d-1)^2(d+1)}{4d^2(d^2+3)}>0
+ \qquad(d\ge4).
+\]
+Tensoring this relaxed vector gives an exponential separation
+at each fixed \(d\ge4\) along multiples of four.
+No physical counterexample is implied: the relaxed purities
+are \((1-t_n)+t_n(-1)^{|S|}\).
+For any even \(n\ge4\), pure \(AB\) and \(AC\) marginals of a
+pure state would force the marginal at \(A\) to be pure as well,
+whereas the proposed one-site purity is strictly smaller.
+\end{proof}
+
+\paragraph{Three or more replicas.}
+For odd \(n\) with an optimizing orthogonal plane, the
+stationary vectors are common eigenvectors of \(W_a,W_b\):
+\(W_a a=0\) and \(W_b a=f a\), and with roles swapped.
+On a center bundle in state \(a\), insert any number of
+distinct leaf bundles with either label, each used exactly once
+by \(P_{A,j}\) or \(I-P_{A,j}\), on either side of a tester on
+the center and untouched spectators. Contracting the leaves
+replaces them by \(W_a,W_b\) or their complements, preserving
+order. Their action before and after the tester is therefore
+scalar, with eigenvalues \(0,f,1,1-f\).
+Averaging over the plane gives exact polynomial multiplier
+identities and tight positive rays for polynomials nonnegative
+on the certified optimizer interval. There is no requirement
+that \(W_a,W_b\) commute. Repeated leaves and cycles do not obey
+this proof. This supplies additional higher-replica conditions,
+not a proof that they close the general arbitrary-copy problem.
+
+\paragraph{An alternative reduction for arbitrary quadratic graph states.}
+In odd characteristic, change the two labels at each site to
+\(c=(x+y)/2,a=(x-y)/2\). The two-replica phase separates into
+two copies of twice the quadratic form, and a local swap flips
+only \(a_i\). Thus the graph-state overlap is the weight of
+\(|G_{2A}\rangle\) in the product of the reflection-odd
+coordinate spaces. Taking one representative of each nonzero
+orbit \(\{a_i,-a_i\}\), it equals
+\[
+ (2/q)^n\sum_a\left|2^{-n}\sum_{\sigma\in\{\pm1\}^n}
+       \left(\prod_i\sigma_i\right)
+       \chi\!\left(2\sum_{i<j}A_{ij}\sigma_i\sigma_j a_i a_j\right)
+       \right|^2 .
+\]
+Equivalently, expanding the edge factors as a constant plus a
+multiple of \(\sigma_i\sigma_j\) selects exactly the edge sets
+having odd degree at every vertex. This identity holds without
+a rank-width assumption; no unrestricted graph-state bound is
+deduced from it.
+
+\section{Removing a copied pair from one tester}
+For a fixed unit tester \(a\), write \(h_a(P)\) for the maximum
+of the product overlap over arbitrary second testers. The two
+sites being removed below need not be separable from the rest.
+
+\begin{theorem}
+Suppose in local bases on two sites
+\[
+ a=\sum_x\sqrt{p_x}|x,x\rangle a_x,
+ \qquad m=\max_{p_x>0}h_{a_x}(P_-^{\otimes(n-2)}),
+\]
+where the nonzero branches \(a_x\) are normalized. Then
+\[
+ h_a(P_-^{\otimes n})\le
+ h_{\sum_x\sqrt{p_x}|x,x\rangle}(P_-^{\otimes2})m\le \beta m.
+\]
+In particular for a tester admitting recursive copied-pair removal,
+allowing different residual local bases in the different branches,
+the paired formula is an upper bound with the other tester
+entirely unrestricted. For \(d\ge3\) equality in that recursive class
+requires the paired Bell form, with an orthogonal singleton
+for odd \(n\).
+\end{theorem}
+\begin{proof}
+Write \(b=\sum_{ij}|ij\rangle b_{ij}\), with no restriction on its
+slices, and put \(Q=P_-^{\otimes(n-2)}\).
+The exterior coordinates of the two removed sites are indexed by
+their unordered pairs. When \(i\ne j\), the intersection of the
+pairs \(\{x,i\},\{x,j\}\) determines the single contributing label
+\(x\). When \(i=j\), two contributions can share an exterior
+coordinate and their two exchange signs multiply to plus. Hence
+the overlap is exactly
+\[
+ \frac14\sum_{i\ne j}\sum_{x\notin\{i,j\}}p_x
+        \|Q(a_x\otimes b_{ij})\|^2
+ +\frac14\sum_{x<y}\|
+       \sqrt{p_x}Q(a_x\otimes b_{yy})
+       +\sqrt{p_y}Q(a_y\otimes b_{xx})\|^2 .
+\]
+Bound each residual projected norm by \(\sqrt m\) times the
+corresponding slice norm and use the triangle inequality in each
+two-term square. The result is \(m\) times the two-copy overlap
+on the flattened copied tester and the normalized vector
+\(\sum_{ij}\|b_{ij}\||ij\rangle\). This proves the bound and its
+inductive consequence.
+
+For equality, let \(p=(p_i)\). The flattened two-copy operator
+has off-diagonal-coordinate eigenvalues \((1-p_i-p_j)/4\),
+and diagonal block
+\[
+ \tfrac14(I-2\operatorname{diag}p+\sqrt p\sqrt p^{\mathsf T}).
+\]
+If the support of \(p\) has size at most two, its maximum is at
+most \(1/4\). Otherwise its largest eigenvalue is \((1+x)/4\),
+where \(x>0\) and \(\sum_i p_i/(x+2p_i)=1\).
+At \(x_0=1-2/d>0\), strict concavity in \(p_i\) gives a sum at
+most one, with equality only at uniform \(p\). Thus at the
+upper bound \(p\) is uniform, \(b\) has no off-diagonal slices,
+and all its diagonal slices have equal nonzero norm.
+
+Now induct on equality in the residual pairs: for every \(x\ne y\)
+both normalized residual testers attain the residual bound, and
+the corresponding projected vectors align with the same phase.
+For an even residual length the inductive paired forms therefore
+give equal rays on the bipartite graph of allowed \(x,y\) (the
+complete bipartite graph minus its diagonal, connected for
+\(d\ge3\)); all residual rays coincide. For an odd length the
+same graph gives common entangled Bell factors and singleton
+position, because those factors are the intrinsic finest
+product partition of every paired residual tester.
+On the remaining singleton, write \(A_x,B_x\) for the
+vector slices, with their phases. They obey \(A_x\perp B_y\)
+for \(x\ne y\), and \(A_x\wedge B_y\) aligns with
+\(A_y\wedge B_x\) with the same phase.
+If \(A_x,A_y\) are independent, the wedge-plane identities put
+\(B_x,B_y\) in their plane, and these are independent.
+A third \(A_z\) is orthogonal to that plane. Intersecting with
+the wedge planes for \(x,z\) and \(y,z\) makes each of
+\(B_x,B_y,B_z\) parallel to its corresponding \(A\). The three
+\(A\)'s then are orthogonal, and wedge alignment requires their
+relative \(B\)-phases to be pairwise negatives, impossible
+on a triangle. Thus all \(A\) rays coincide, the \(B\) rays
+also coincide, and the two are orthogonal. In both parity cases,
+the same-phase conditions leave a constant relative phase on
+the leading copy pair. This gives the claimed Bell factors
+and closes the induction.
+\end{proof}
+
+At an unrestricted optimizer, if one tester has squared mass
+\(1-\epsilon\) in some copied-pair support and \(m\) is the
+branch maximum in the normalized projection, the same proof
+gives the usable estimate
+\[
+ h_{\rm sep}(P_-^{\otimes n})
+ \le \frac{1+\sqrt\epsilon}{1-\sqrt\epsilon}\,\beta m
+ \qquad(0\le\epsilon<1).
+\]
+Indeed the residual component contributes at most
+\(\sqrt\epsilon\sqrt{h_{\rm sep}(P_-^{\otimes n})}\) to the
+projected norm; separate it by the triangle inequality.
+Identifying a sufficiently accurate copied pair for arbitrary
+optimizers is a separate unsolved structural step.
+
+\section{The spectrum for one graph-state tester and pendant deletion}
+Let \(a\) be a graph state over \(\mathbb F_d\) with weighted
+adjacency \(A\). For fixed \(a\), contraction of its tester
+bundle gives a positive operator
+\[
+ W_a=2^{-n}\sum_T(-1)^{|T|}(\rho_{a,T}\otimes I)
+    =\beta^n\sum_{g\in\mathcal S}
+          \left(-\frac1{d-1}\right)^{\mathrm{wt}(g)}g ,
+\]
+where \(\mathcal S\) is its phase-chosen stabilizer group.
+The second identity follows by summing supersets of each
+stabilizer support in the subsystem expansions. Thus the
+eigenbasis is the stabilizer character basis \(Z_\lambda a\).
+For \(s=-1/(d-1)\), let \(w(0,0)=1\) and \(w(x,y)=s\)
+otherwise. Up to sign convention for \(\lambda\), its eigenvalue is
+\[
+ f_G(\lambda)=\beta^n \sum_x\chi(\lambda\cdot x)
+                     \prod_i w(x_i,(Ax)_i)\ge0 .
+\]
+
+Suppose a pendant \(\ell\) is joined to \(v\) by weight
+\(k\ne0\). Let \(H=G-\{\ell,v\}\), \(H'=G-\ell\),
+\(g\) the row of \(v\) restricted to \(H\),
+\(p=\lambda_\ell\), and \(t\) the restriction of \(\lambda\) to
+\(H\). Then exactly
+\[
+ f_G(\lambda)=
+ \begin{cases}
+  \dfrac1{4d}\displaystyle\sum_{c\notin\{0,-p/k\}} f_H(t+cg),
+        &p\ne0,\\[4pt]
+  -\dfrac12 f_{H'}(\lambda|_{H'})
+      +\dfrac1{2d}\displaystyle\sum_{c\ne0} f_H(t+cg),&p=0 .
+ \end{cases}
+\]
+To see this, put \(x_v=y,x_\ell=u,L=g\cdot x|_H\).
+For \(y\ne0\) both removed weights are \(s\), and the
+sum over \(u\) is zero unless \(p=0\).
+For \(y=0\) the two weights multiply to
+\([s+(1-s)1_{u=0}][s+(1-s)1_{u=-L/k}]\).
+Sum the four terms against \(\chi(pu)\) and use
+\(1_{L=0}=d^{-1}\sum_c\chi(cL)\).
+For \(p=0\), subtract the full \(H'\) sum with multiplier
+\(ds\) before the normalization in \(\beta\): at \(y=0\)
+the remaining correction is
+\(2s(1-s)+2(1-s)^2 1_{L=0}\).
+Using \(\beta ds=-1/2\),
+\(\beta^2s(1-s)=-1/(4d)\), and
+\(\beta^2(1-s)^2=1/4\) gives the displayed recurrences.
+
+\begin{theorem}
+With one weighted rank-width-one graph tester and an arbitrary
+other tester, the sharp all-copy norm bound is
+\(\beta^{\lfloor n/2\rfloor}/2^{n\bmod2}\).
+It also holds for every graph which can recursively discard
+isolated sites or pendant pairs after weighted local
+complementations, including a corona with an arbitrary
+graph as its core. If \(d\ge3\), graphs in this class other than
+disjoint edges with at most one isolated site have a
+sharp uniform multiplicative deficit: their norms are
+at most \(d/[2(d-1)]\) times the paired bound.
+\end{theorem}
+
+\begin{proof}
+The recurrence gives \(\|W_G\|\le\beta\|W_H\|\). The same
+upper also follows from copied-pair removal: Fourier-transform
+the pendant coordinate, so its label copies the adjacent
+coordinate and the residual branch is the graph state of
+\(H\) modified by local phases. Graph components factor,
+and a singleton costs \(1/2\); two singleton costs obey
+\(1/4\le\beta\). This proves the upper by induction for the
+peelable class, and disjoint edges and at most one isolated
+site attain it.
+
+A connected rank-width-one graph has a cherry in a rank-one
+layout, so its two rows into the exterior are proportional.
+If one is zero it is a pendant. Otherwise write the
+proportionality factor as \(\lambda\ne0\). If their edge
+\(k\) is nonzero, weighted local complementation at its
+other endpoint with parameter \(-\lambda/k\) makes the first
+external row zero. If \(k=0\), first complement at a common
+nonzero neighbour with nonzero parameter to create the
+edge, preserving proportionality of the two external rows.
+Weighted complementation changes a cut matrix by elementary
+row or column additions, so cut ranks are preserved and
+deletion restricts the layout. These complementations are
+local unitaries: Fourier-transform the pivot label to its
+neighbourhood charge and use a local quadratic chirp,
+removing the single-site square terms; in characteristic
+two use the same binary quadratic refinement as above.
+
+For the deficit set \(r=(d-2)/(2(d-1))\), \(R=1-r\).
+A suboptimal component or suboptimal \(H\) inherits its
+deficit inductively. Two odd components cost a relative
+\(1/(4\beta)=R\). For a connected graph with at least
+three vertices, suppose \(H\) consists of edges and
+at most a singleton. A nonzero pendant character costs
+at most the factor \(r\le R\) by the first recurrence.
+For zero pendant character and \(g\) touching an edge,
+at most one \(c\ne0\) gives its optimum zero character;
+all others cost the edge ratio \(r\), since
+a Bell tester has eigenvalues \(\beta,(d-2)/(4d)\).
+So the average costs at most
+\([1+(d-2)r]/(d-1)\le R\).
+Otherwise connectivity forces \(g\) to touch the singleton.
+If an old edge character is nonzero, it incurs \(r\)
+for all terms. If all are zero, \(H'\) has the same edges
+plus an edge replacing the singleton; the negative half
+of its minimum eigenvalue removes at least \(r\) of the
+paired \(G\) bound. This gives \(R\) again.
+Two extra isolated sites (three in odd total size) attain
+the uniform ratio. Finally corona peeling leaves the
+arbitrary core as an induced subgraph, so this class is
+not limited to rank width one.
+\end{proof}
+
+\section{An arbitrary second tester for any weighted cycle}
+For a weighted cycle of length \(n\ge4\) and nonzero successive
+edge weights, use the same character spectrum. A transfer
+\(T_i\) between consecutive pairs of labels
+\((x_{i-1},x_i),(x_i,x_{i+1})\) has entry
+\[
+ \chi(\lambda_i x_i)
+ w(x_i,k_{i-1}x_{i-1}+k_i x_{i+1}).
+\]
+The eigenvalue is \(\beta^n\operatorname{Tr}\prod_iT_i\).
+For the scaled transfers \(S_i=2\beta T_i\), the block
+with center \(x_i\ne0\) is a scalar unit phase times
+the projection \(\Pi\) on the uniform coordinate. At center
+zero the block is \(P_i-\Pi\), where \(P_i\) permutes
+labels by the nonzero scale \(-k_{i-1}/k_i\).
+Thus each \(S_i\) is a partial isometry between a fixed
+projection
+\[
+ D=(I-\Pi)\otimes E+\Pi\otimes(I-E),\qquad E=|0\rangle\langle0|,
+\]
+and its swapped version \(FDF\), with the order depending
+only on the convention for transfer direction. Adjacent
+two-transfer products therefore have the singular values
+of \(D FDF\). Write \(e=|0\rangle\), \(u\) for the uniform
+vector, and \(c=\langle e,u\rangle=1/\sqrt d\).
+On the complement of \(\operatorname{span}(e,u)\) in
+one factor the nonzero singular value is \(c\),
+with total multiplicity \(2(d-2)\). On the two-dimensional
+span in both factors, use the two lines
+\(u^\perp\otimes e,u\otimes e^\perp\) and their swaps;
+their overlap matrix has diagonal \(1-c^2\) and
+off-diagonal \(c^2\). The two singular values there
+are \(1,1-2/d\).
+
+For \(m=\lfloor n/2\rfloor\ge2\), group successive
+transfers in pairs and apply Schatten Hölder to the trace,
+with operator norm at the last unpaired factor if present.
+Uniformly in the stabilizer character,
+\[
+ f_G(\lambda)\le 2^{-n}
+   \bigl[1+(1-2/d)^m+2(d-2)d^{-m/2}\bigr].
+\]
+The bracket is bounded by its value at \(m=2\),
+\((2-2/d)^2\), which is at most \((2-2/d)^m\).
+This gives the finite-dimensional paired upper for every
+weighted cycle with a single fixed graph-state tester;
+the other tester may be arbitrary, since the spectrum
+diagonalizes \(W_a\). The same bound extends by pendant-pair
+deletion to graphs whose residual components are cycles
+and isolated sites. It does not settle a general weighted
+graph.
+
+\paragraph{A tight four-replica marginal cap.}
+At an odd-copy maximizing orthogonal frame \(a,b\), write
+\(R_i(r)\) for the one-site density of \(r\in\{a,b\}\) acting
+at site \(i\) of the first tester. Since \(f I-W_b\succeq0\),
+the \(2n\)-by-\(2n\) matrix
+\[
+ D_{ir,js}=\langle a|R_i(r)(f I-W_b)R_j(s)|a\rangle
+\]
+is positive semidefinite. On the four-bundle state
+\(|a,b,r,s\rangle\), its entries are exact linear expectations
+of \(P_{AB}F^{(i)}_{AC}F^{(j)}_{AD}-
+F^{(i)}_{AC}P_{AB}F^{(j)}_{AD}\):
+contract each of the unused bundles once and use
+\(W_ba=fa\). At the paired benchmark every \(R_i(r)\) acts
+on \(a\) by a scalar, so the full matrix vanishes, including
+at finite dimensions. The averaging over site permutations
+reduces the flag matrices to the trivial and standard
+parts of the site representation. These tests touch no
+four-bundle permutations outside the two marked sites,
+where the unmarked operator is the AB antisymmetrizer.
+This is an available tight set of tests, not a certificate
+of the general optimum.
+
+\section{The nineteenth and twentieth powers}
+\begin{theorem}\label{th:nineteen-twenty}
+The sharp dimension-free separable overlaps at nineteen and twenty
+copies both equal $1/1024$. For every sufficiently large $d$,
+\[
+ \nu_\infty(\Phi_d^{\otimes19})=\frac{512}{d^9(d-1)^{10}},
+ \qquad
+ \nu_\infty(\Phi_d^{\otimes20})=\frac{1024}{d^{10}(d-1)^{10}}.
+\]
+At such dimensions the maximizing testers have the paired form,
+with orthogonal singleton factors for nineteen copies.
+\end{theorem}
+\begin{proof}
+Put $\beta=(d-1)/(2d)$ and $c=\beta^9/2$. As in the preceding
+odd-power argument, use the averaging on the two-plane of an
+orthogonal maximizing pair. The eighteenth-power result and the
+one-site bound give $c\le f\le 2\beta^{10}$ for all sufficiently
+large $d$. Thus the nonnegative optimizer-variance, stationary
+swap-sector and interval-capped second moment tests apply, together
+with the orthodox and complementary compressed Gram tests.
+
+At $y=0$ the deposited nineteen-copy certificate gives an exact positive
+combination of these tests for $c-f$, modulo the plane-average equations.
+The independent coefficient replay checks 6,578 orbit identities modulo
+2,297 exact equality directions, and rank 4,280 in the 4,281-dimensional
+quotient. This includes $2{,}875$ strictly positive Gram blocks and $33$ positive
+stationary scalar weights. For a compact encoding, take the dyadic coefficients in the
+archive, compute their exact full residual, and solve for the correction
+on the specified square minor after omitting one known nonzero
+benchmark row. The verifier checks that the modular rank is full, that
+all rows including the omitted one hold exactly after correction,
+and that every corrected Gram matrix remains strictly positive.
+Thus the numerical seed by itself is not part of the proof.
+
+The continuation argument is the same as at seventeen copies:
+the paired benchmark annihilates every column for nearby values of $y$,
+including the stationary columns since each paired and singleton factor
+is optimal and is an eigenvector of its contracted operator.
+A nonzero quotient minor persists continuously at $y=0$.
+Solving on that minor retains strict positivity near zero and
+therefore proves the eventual odd formula, with moment rigidity.
+The isometric embedding argument turns the limiting paired
+overlap $1/1024$ into the sharp universal overlap upper bound.
+The supremum is not attained at any finite dimension: embedding
+that dimension into a sufficiently large one would contradict
+the strictly smaller paired value in the latter dimension.
+The earlier one-site odd-to-even value and rigidity transfer gives
+the twentieth-copy result. This proof gives neither a finite
+cutoff usable at all dimensions nor a general all-copy formula.
+\end{proof}
+
+\section{A sharp diagonal-completion rank bound for graph testers}
+Let \(a_A\) be a weighted graph state over \(\mathbb F_d\),
+where \(d\) is a prime power, and write \(W_A\) for the
+positive operator obtained by fixing this tester on one side.
+The diagonal of the adjacency may be changed freely for the
+character-sum expression in the preceding section: when \(x_i=0\)
+its contribution to \((Ax)_i\) vanishes, and when \(x_i\ne0\)
+the site weight is independent of \((Ax)_i\).
+
+\begin{theorem}\label{th:diag-completion-rank}
+If a diagonal completion of the weighted adjacency has rank \(r\),
+then against an arbitrary opponent
+\[
+ \max_{\|b\|=1} H(a_A,b)=\|W_A\|
+       \le 2^{-n}\,[2(1-1/d)]^r .
+\]
+For \(d\ge3\) the estimate is sharp for every \(n\ge 2r\).
+Equality for a given rank-\(r\) completion holds precisely when the
+non-isolated graph is a disjoint union of \(r\) even complete
+graphs with rank-one factorable nonzero weights. In that case this
+completion is minimal. Thus graph testers admitting a diagonal
+completion of rank at most \(\lfloor n/2\rfloor\) cannot outperform
+pairing. In this class equality with pairing requires disjoint
+edges and at most one isolated site.
+\end{theorem}
+
+\begin{proof}
+Write \(A=UBU^T\), with \(U\) full column rank and \(B\) invertible
+symmetric. Given a column-space basis \(U\) and a left inverse \(V\),
+take \(B=VAV^T\); symmetry gives \(A=UBU^T\) and the rank gives
+invertibility, in any characteristic. In the graph-basis expression
+for the eigenvalue \(f_A(\lambda)\), introduce the charge
+\(q=U^Tx\) and its Fourier multiplier \(p\), both in \(\mathbb F_d^r\).
+For one site's charge \(z=(UBq)_i\) and Fourier argument
+\(c=\lambda_i+(Up)_i\), summing
+\(\chi(cx)w(x,z)\) over \(x\) gives \(d/(d-1)\) if \(z=0,c\ne0\),
+\(-d/(d-1)\) if \(z\ne0,c=0\), and zero otherwise.
+Here \(\chi\) is any nontrivial additive character; the additive
+pairing remains nondegenerate over extension fields. Thus
+\[
+2^n f_A(\lambda)=d^{-r}
+   \sum_{\substack{q,p:\ Z(q)=E_\lambda(p)}}
+     (-1)^{n-|Z(q)|}\chi(-p^Tq),
+\]
+where \(Z(q)=\{i:(UBq)_i=0\}\) and
+\(E_\lambda(p)=\{i:\lambda_i+(Up)_i\ne0\}\).
+Choose \(r\) independent rows of \(U\). Their \(r\) charge/argument
+pairs parametrize \((q,p)\) bijectively. Each pair has exactly
+one zero entry and allows only \(2(d-1)\) possibilities.
+The remaining rows can only eliminate possibilities. This proves
+the bound by triangle inequality, also when \(r=0\).
+
+For equality at \(d>2\), normalize the chosen rows of \(U\) to the
+identity and put \(\alpha=Bq,\ \gamma=p+\lambda_*\) in these
+coordinates, where \(\lambda_*\) is the vector of chosen labels.
+Every possible candidate on the chosen rows must survive the
+other rows. In particular, for \(\alpha=0\) and every
+\(\gamma_j\ne0\), an extra row \(c^T\) must satisfy
+\(c^T\gamma+\lambda_i-c^T\lambda_*\ne0\). Since a sum of two
+varying nonzero field elements attains the whole field for
+\(d>2\), a nonzero extra row is proportional to a chosen row
+and must have zero affine offset. For a zero row the label
+must be nonzero. The nonzero rows now partition into the
+\(r\) proportionality classes.
+
+All surviving summands must also have the same phase.
+For distinct \(i,j\), take \(\alpha\) supported on \(i\),
+and vary the nonzero \(\gamma_j\). The sign is unchanged,
+whereas the phase is
+\(\chi(-(\gamma-\lambda_*)^TB^{-1}\alpha)\).
+A nontrivial additive character cannot be constant on the
+nonzero elements of a field of size \(d>2\), since a common
+unit value \(z\) there would imply \(1+(d-1)z=0\).
+Therefore \((B^{-1})_{ji}=0\), so \(B\) is diagonal. Varying
+the nonzero \(\alpha_i\) then gives \(\lambda_{*,i}=0\).
+Every surviving character phase is now 1. The sign at
+\(\alpha=0\) is positive; switching on a single class forces
+that class to have even size. These conditions also suffice.
+They give the asserted non-isolated components, and no
+completion can have smaller rank since each nontrivial
+component contributes at least one rank. Isolated product
+sites may be tested by any orthogonal singleton. Taking
+\(r\) disjoint even complete graphs, with one isolated
+site if needed, shows sharpness for every \(n\ge2r\), and
+all isolated sites show the \(r=0\) case.
+\end{proof}
+
+The charge formula also admits bounds from the row matroid.
+For a fixed attainable zero mask \(Z\), with row ranks
+\(r_Z,r_{Z^c}\), its contribution to \(2^nf_A(\lambda)\)
+is at most \(d^{r-r_Z-r_{Z^c}}\). This counts the charge
+subspace and the affine set of multipliers separately and
+uses \(r_Z+r_{Z^c}\ge r\). For all nonzero \(q\) with
+\(r_{Z(q)^c}=r\) there is at most one multiplier per \(q\).
+Together with \(q=0\), these masks cost at most \(2-d^{-r}\),
+with only the exceptional masks \(r_{Z(q)^c}<r\) to add.
+For example, in rank two, three or more distinct nonzero
+row directions leave no exceptional masks. The deposited
+checker compares direct and reduced character sums exactly
+over prime and extension fields. Ordinary unsigned graph
+stabilizer weight counts appear in Miller \emph{et al.}\
+\cite{MillerSL}; the bound here uses the signed character
+for every graph-basis label and optimizes an arbitrary opponent.
+
+\section{Conditional tester overlap and a vertex-cover criterion}
+Write \(h(a)=\max_b H(a,b)\) for a unit tester \(a\).
+On a site in an orthonormal basis, write
+\(a=\sum_i |i\rangle a_i\), \(b=\sum_i |i\rangle b_i\), with
+unnormalized branches on the remaining sites. Set
+\(u_i=\|a_i\|\sqrt{h(a_i/\|a_i\|)}\) when \(a_i\ne0\), and
+\(u_i=0\) otherwise; set \(v_i=\|b_i\|\). Then
+\begin{equation}\label{eq:conditional-envelope}
+ H(a,b)\le \frac12\sum_{i\ne j}(u_i^2v_j^2+u_i u_jv_i v_j).
+\end{equation}
+Indeed the pair \((i,j)\) contributes the absolute square of the
+difference of the two residual projected vectors
+\(P_-^{\otimes(n-1)}(a_i\otimes b_j)\) and
+\(P_-^{\otimes(n-1)}(a_j\otimes b_i)\), with a factor \(1/2\)
+when summed over \(i<j\). Their norms are bounded using the
+individual one-tester norms of the branches. If only \(s\ge2\)
+of the \(u_i\) are nonzero, Cauchy--Schwarz gives
+\[
+ h(a)\le (1-1/s)\sum_i \|a_i\|^2 h(a_i/\|a_i\|).
+\]
+For \(s=1\) the factor is \(1/2\). A sharper spectral envelope,
+without replacing the branch weights by a uniform bound, is
+one half the largest eigenvalue of
+\(\|u\|^2 I-2\,\operatorname{diag}(u_i^2)+uu^T\).
+Its entries are nonnegative, so restricting the test vector
+\(v\) to be nonnegative does not change that eigenvalue.
+If \(u\) has full support and \(d\ge3\), saturation of the
+factor \(1-1/d\) requires uniform \(u/\|u\|\) and \(v\),
+and all the off-diagonal normalized branch pairs must
+saturate their own bounds.
+
+Consequently, if \(r\) local product-basis measurements,
+possibly adaptive and selecting different sites on different
+branches, always leave a product tester, then for equal
+local dimensions \(h(a)\le 2^{-n}[2(1-1/d)]^r\).
+This statement also holds for at most \(r\) such measurements:
+a short branch can be padded with product-site measurements
+or simply bounded by the same expression. For fixed mixed
+dimensions with a predetermined set \(S\) of measured sites,
+the factor \(2(1-1/d)\) is replaced by
+\(\prod_{i\in S}2(1-1/d_i)\). Arbitrary residual product
+vectors need not share local bases. More generally the
+branch-weighted bound iterates to an expectation of the
+leaf overlap times the product of factors along the adaptive
+branch. The disentangling measurement number is related to
+the usual persistency of entanglement~\cite{BriegelRaussendorf} and
+graph-state vertex deletion~\cite{HeinEisertBriegel};
+the overlap estimate is against an unconstrained second tester.
+
+Two useful consequences require no graph-state assumption.
+If \(a\) has one-site support rank at most two at each of \(k\)
+specified sites, each corresponding branching step costs at most
+\(1/2\), since subsequent support ranks can only decrease under
+conditioning. Hence \(h(a)\le2^{-k} h_{\rm sep}(P_-^{\otimes(n-k)})\)
+at equal dimensions, or the corresponding mixed-dimensional
+remaining-site bound. The estimate is sharp as a bound uniform
+over this class, by a product on those sites and an optimizing
+tester on the rest. If all sites have such support, the value is exactly \(2^{-n}\)
+for each such \(a\), for any local dimensions at least two.
+Indeed extend each support, if needed, to a two-dimensional
+plane. On the product of these planes the projected
+antisymmetric vector is the tensor product of two-dimensional
+singlets across the two testers, hence is maximally entangled
+across the tester split. Its largest squared overlap with
+a fixed unit tester and arbitrary opponent is \(2^{-n}\),
+attained by the conjugate tester with the local singlet
+spin flips. Thus no stabilizer structure is needed.
+
+In a graph-state tester, conditioning on any set \(S\) gives
+induced-graph branches on \(S^c\), all related by local diagonal
+unitaries. In particular the diagonal-completion criterion
+can be applied after deletion. For each \(S\), the resulting
+bound is \(2^{-n}[2(1-1/d)]^{|S|+r(S^c)}\), with
+\(r(S^c)\) the available completion rank there. One may minimize
+over all such deletions and locally equivalent graph representatives.
+
+\begin{theorem}\label{th:vertex-cover-rigidity}
+Suppose a weighted graph state over \(\mathbb F_d\) has a vertex
+cover \(S\) of size \(r\). Then against any opponent,
+\[
+ H(a,b)\le 2^{-n}[2(1-1/d)]^r.
+\]
+For \(d\ge3\) equality occurs exactly for disjoint stars
+centered on the vertices of \(S\), with a positive odd
+number of leaves at every center, plus isolated vertices
+outside \(S\). In particular, a graph tester with a vertex
+cover of size at most \(\lfloor n/2\rfloor\) cannot
+outperform pairing. This includes all weighted bipartite
+graphs, without a cut-rank restriction. Equality with
+pairing in this class requires a matching with at most
+one isolated site.
+\end{theorem}
+
+\begin{proof}
+The complement \(L\) of \(S\) is independent. On measuring
+\(S\) in the computational basis all remaining branches are
+product. For the equality analysis, Fourier-transform the
+sites in \(L\), so their product branch is
+\(|Fx\rangle_L\) for the edge matrix \(F\) from \(S\) to \(L\),
+and the pivot amplitude is \(d^{-r/2}\chi(Q(x))\). Here \(Q\)
+has the internal edge terms \(w_{jk}x_jx_k\) for \(j,k\in S\).
+Only a nontrivial additive character is needed, so this
+formula applies in characteristic two also.
+
+On the pivot sites, replace the matrix entries of the
+antisymmetric projection by their absolute values. This
+is \(R=(I+F_{\rm sw}-2\Pi_{\rm diag})/2\) on each pivot,
+where \(F_{\rm sw}\) is a swap and \(\Pi_{\rm diag}\) projects
+onto equal labels. \(R\) is positive semidefinite. For the
+residual terms apply the triangle inequality and
+Cauchy--Schwarz to the residual projection, bounded on each
+product branch by \(2^{-|L|}\). The resulting upper bound is
+\(2^{-|L|}\langle u\otimes v,R^{\otimes r}u\otimes v\rangle\)
+with \(u_x=d^{-r/2}\), \(v_y=\|b_y\|\).
+For one copy the expression is at most \(1-1/d\)
+and when \(d\ge3\) equality requires both nonnegative
+unit vectors to be uniform, by \eqref{eq:conditional-envelope}.
+At multiple copies, decompose along the first label and
+bound the remaining cross terms by Cauchy--Schwarz for
+\(R^{\otimes(r-1)}\), followed by its optimal product bound.
+This gives the product constant. At equality the first-label
+norms are uniform, and every normalized cross pair with
+distinct first labels must reach the remaining product
+bound (the corresponding diagonal matrix entry is positive).
+Induction forces \(v_y=d^{-r/2}\) on all pivot words.
+
+Now the diagonal contribution for any pair \(x,y\) differing
+in every coordinate must attain its residual bound. Thus every
+leaf marginal of \(b_y\) is orthogonal to \(|(Fx)_i\rangle\)
+for all such \(x\). If row \(i\) of \(F\) has at least two
+nonzero entries, those two coordinates range independently
+over punctured field sets. Their scaled sum ranges over the
+whole field for \(d>2\), so \(b_y=0\), impossible.
+A nonzero row therefore has exactly one pivot neighbor.
+For such a row the allowed support of \(b_y\) is the singleton
+label \((Fy)_i\); at a zero row the support lies in the
+orthogonal complement of \(|0\rangle\). Hence \(b_y\), after
+normalization, has the pendant labels \(Fy\) and a remaining
+unit vector \(v_y'\) supported on the isolated sites.
+
+Consider the matrix entry that swaps only pivot \(j\)
+between \(x\) and \(y\), still with \(x\) and \(y\) unequal
+in every coordinate. With new words \(x',y'\), equality
+requires that the product of the residual inner product
+\(\langle v_{y'}',v_y'\rangle\), the phase
+\(\chi(Q(x)-Q(x'))\), and the sign
+\((-1)^{1+\ell_j}\) be \(+1\), where \(\ell_j\) is the
+number of leaves attached to \(j\). The sign counts the
+pivot swap plus its pendant swaps; all the remaining
+factors have the fixed magnitudes already used.
+The inner product does not vary with any \(x_k\) for
+\(k\ne j\) at fixed \(y,x_j\). If an internal edge
+\(w_{jk}\ne0\) exists, varying \(x_k\ne y_k\) makes
+\(\chi((x_j-y_j)w_{jk}x_k)\) nonconstant, a contradiction.
+A nontrivial character cannot be constant on a punctured
+field of size \(d>2\), by summing over the field.
+Hence there are no internal edges. If \(\ell_j\) is even,
+including zero, the required inner products on distinct
+\(j\)-labels would all be \(-1\), impossible for three labels.
+Therefore each center has an odd positive number of leaves.
+Conversely each such component is locally a uniform even
+GHZ tester; its overlap \(2^{-(1+\ell_j)}2(1-1/d)\)
+is attained by the same GHZ tester, as follows directly
+by expanding swaps (proper nonempty cuts have purity \(1/d\)).
+The isolated sites cost \(1/2\) each. The \(r=0\) case is
+the product tester. Finally at \(r=\lfloor n/2\rfloor\)
+the available vertices permit only two-site stars and
+at most one singleton, and at smaller \(r\) the bound is
+strictly below pairing for \(d\ge3\).
+\end{proof}
+
+\paragraph{Typical weighted graphs, including qutrit and four-level testers.}
+Let the entries above the diagonal of \(A\) be independent
+uniform elements of \(\mathbb F_d\), with \(d\ge3\) a prime power,
+and let \(\theta=1-1/d\). Taking absolute values in the graph-basis
+spectrum, before maximizing over the opponent, shows
+\[
+ 2^n\|W_A\|\le \theta^n
+  \sum_{x\in\mathbb F_d^n}(d-1)^{-|\mathrm{supp}(x)\cup\mathrm{supp}(Ax)|}.
+\]
+For any fixed \(x\ne0\) of support size \(k\), the \(n-k\)
+coordinates of \(Ax\) outside the support are independent
+uniform field elements: they use disjoint sets of independent
+edges into the support, and each linear combination has a
+nonzero coefficient. Each contributes expected factor \(2/d\),
+whereas each of the \(k\) occupied coordinates contributes
+\((d-1)^{-1}\). There are \(\binom nk(d-1)^k\) such \(x\).
+Separate the zero vector, which contributes 1. Thus
+\[
+ 2^n\,\mathbb E\|W_A\|\le
+  \theta^n\left[1+(1+2/d)^n-(2/d)^n\right].
+\]
+This uses the same unsigned stabilizer support counts studied
+in \cite{MillerSL}, but gives a uniform operator bound for the
+antisymmetric overlap against an arbitrary opposing tester.
+Since \(\rho_d=\theta(1+2/d)/\sqrt{2\theta}\) satisfies
+\[
+ \rho_d^2=\frac12(1+3/d-4/d^3)\le 25/27<1,
+\]
+Markov's inequality bounds the probability of reaching
+the paired benchmark \(2^{-n}(2\theta)^{\lfloor n/2\rfloor}\)
+by \(2\sqrt{2}\,(5/\sqrt{27})^n\), uniformly in \(d\ge3\).
+In particular the potentially dangerous graph testers form
+an exponentially rare fraction in this ensemble, even at
+\(d=3,4\). This is not a bound on every graph.
+
+The exponential rate also holds for ordinary Erd\H{o}s--R\'enyi
+graphs interpreted over a fixed prime field \(\mathbb F_d\), for
+any fixed \(0<p<1\), and more generally if
+\(n\min(p,1-p)/\log n\to\infty\).
+For a nonzero additive character and any one nonzero support
+coefficient \(x_j\), the characteristic function of \(A_{ij}x_j\)
+has modulus at most
+\(\gamma=\max_{1\le t<d}|1-p+p\exp(2\pi i t/d)|<1\).
+For a support word of weight \(k\), a coordinate outside its
+support therefore has probability of zero at most
+\(d^{-1}+(1-1/d)\gamma^k\), by Fourier inversion. Its expected
+weight is at most \(2/d+(1-2/d)\gamma^k\).
+Take \(K=O_d(\log n/\min(p,1-p))=o(n)\) sufficiently large
+that \(\gamma^K\le n^{-2}\). The total contribution of weights
+\(k<K\) is at most \(\sum_{k<K}\binom nk=\exp(o(n))\)
+after cancelling \((d-1)^k\) with \((d-1)^{-k}\).
+For \(k\ge K\), the same binomial sum as in the uniform model
+is bounded by \((1+2/d)^n\exp(O_d(1/n))\). Normalizing by the
+paired benchmark shows an exponential upper rate at most
+\(\rho_d<1\) for the probability of attaining the paired value.
+No claim about the critical sparse regime is needed.
+
+\section{Support flags for maximally entangled testers}
+For unit tensors $a,b$ write
+$H(a,b)=\langle a,b|P_-^{\otimes n}|a,b\rangle$ and let
+$B_{n,d}=2^{-n}[2(1-1/d)]^{\lfloor n/2\rfloor}$ be the paired overlap.
+The swap expansion gives
+\begin{equation}\label{eq:profile-swap}
+ 2^n H(a,b)=\sum_{T\subseteq[n]}(-1)^{|T|}
+              \operatorname{tr}(\rho_{a,T}\rho_{b,T}).
+\end{equation}
+This implies a general one-tester criterion. Suppose $n\ge3$, $d\ge5$,
+and the largest eigenvalue on every proper nonempty even cut of $a$
+is at most $5^{-\min(|T|,n-|T|)}$. The right side of
+\eqref{eq:profile-swap} is at most
+$E_n=\sum_{k\ {
+m even}}\binom nk5^{-\min(k,n-k)}$, by dropping its
+negative terms. With $m=\lfloor n/2\rfloor$, $2^n B_{n,d}\ge(8/5)^m$.
+For odd $n=2m+1\ge5$, exactly one of each pair of complementary sizes
+is even, whence $E_n/(8/5)^m\le(6/5)(9/10)^m<1$.
+For even $n=2m$ the ratio is at most $2(9/10)^m<1$ at $m\ge7$;
+the exact ratios for $m=2,3,4,5,6$ are
+$7/8,25/32,85/128,1225/2048,4357/8192$.
+At $n=3$, $E_n=8/5$, so the comparison is still strict for $d>5$,
+or if one one-site marginal is positive definite and a dropped
+term is therefore positive. This criterion, not requiring a stabilizer
+tester, applies in particular to absolutely maximally entangled
+states at $d\ge5$.
+
+\begin{theorem}[Absolutely maximally entangled testers are strictly suboptimal]
+For every $d\ge3$ and $n\ge3$, if $a$ is absolutely maximally
+entangled, then $H(a,b)<B_{n,d}$ for every unit $b$.
+\end{theorem}
+\begin{proof}
+Write $m=\lfloor n/2\rfloor$. Let $P_T$ be the support projector of
+$\rho_{a,T}$ tensored with the identity on $T^c$. The AME property
+and equality of complementary Schmidt spectra give
+$\rho_{a,T}=d^{-\min(|T|,n-|T|)}\operatorname{supp}(\rho_{a,T})$.
+For $T\subseteq U$, positivity after tracing out $U\setminus T$
+gives $P_U\le P_T$. Consequently
+$x_k=\mathbb E_{|T|=k}\langle b|P_T|b\rangle$ decreases from
+$x_0=\cdots=x_m=1$ to $x_n\ge0$; set $x_{n+1}=0$.
+Put $c_k=(-1)^k\binom nk d^{-\min(k,n-k)}$ and
+$C_j=\sum_{k=0}^j c_k$. Summation by parts in
+\eqref{eq:profile-swap} gives
+\[
+ 2^nH(a,b)=\sum_{j=m}^n C_j(x_j-x_{j+1})
+             \le \max_{m\le j\le n} C_j.
+\]
+By Scott's necessary length bound, at any $d$ only even $n\le2(d^2-1)$
+or odd $n\le2d(d+1)-1$ need be checked~\cite{Scott,HuberSeven}.
+For completeness, nonnegativity of the Weyl weight on any fixed
+$(m+2)$-set requires
+$\sum_{k\le m+2}(-1)^{m+2-k}\binom{m+2}k d^k\operatorname{tr}\rho_k^2\ge0$,
+by inclusion-exclusion. It evaluates to
+$(d^2-1)(d^2-m-1)$ at $n=2m$ and
+$(d-1)(d^2+d-m-1)$ at $n=2m+1$; trivial short cases need no such set.
+For $d=4$ the finite prefix check over these lengths gives a largest
+normalized bound of $2/3$. Larger $d$ are covered by the profile
+criterion.
+
+For $d=3$, the prefix check leaves $n=14,15,16,17,19,21,23$.
+At $n=14,16,17,19,21,23$ respectively, the expectation of the tensor product of
+$j=12,16,16,16,20,20$ antisymmetric site projections and $n-j$ symmetric
+ones in $a\otimes a$ would be negative. Indeed the numerators, on
+multiplying by $2^n3^m$, are
+$-96$, $-6720$, $-380$, $-120$, $-4616$, and $-2224$. The formula is
+\[
+ \sum_{u,v}(-1)^u\binom ju\binom{n-j}v3^{m-\min(u+v,n-u-v)}.
+\]
+These are ordinary two-replica shadow obstructions~\cite{RainsShadow,HuberAME},
+not new claims about AME existence.
+
+It remains to handle a hypothetical $\mathrm{AME}(15,3)$.
+Here we use a stronger support-flag inequality, valid for all AME
+tensors. Put $F_U=P_{U^c}$ and $q_t=x_{n-t}$. For $t\le m$ put
+$r=\max(0,2t-m)$ and fix an $r$-set $R$. As $U$ ranges over the
+$t$-sets containing $R$, $F_U$ projects onto the span of local Weyl
+errors on $U$ applied to $a$. This characterization follows from
+the full Schmidt rank on $U$ and the dimension $d^{2t}$ of the support.
+Errors on any two of these sets are orthogonal unless they are the
+same Weyl label, because their combined support has size at most
+$2t-r\le m$ and that marginal of $a$ is maximally mixed.
+Thus the projections are diagonal in a common orthonormal error
+basis. An error supported on $R$ has average eigenvalue $1$;
+an error with one or more external sites has average eigenvalue
+at most $\theta=(t-r)/(n-r)$, the inclusion probability of a single
+external site. After also averaging over $R$ this proves
+\[
+ q_t\le \theta+(1-\theta)q_r.
+\]
+At $n=15,d=3$ the only largest normalized prefixes are
+$C_{10}/(2^nB_{n,d})=C_{12}/(2^nB_{n,d})=16767/16384$;
+all others are at most $4755/16384$. But $(t,r)=(5,3)$ gives
+$x_{10}-x_{11}=q_5-q_4\le1/6$, and $(t,r)=(3,0)$ gives
+$x_{12}-x_{13}=q_3-q_2\le1/5$. Therefore $H/B_{n,d}$ is at most
+$(11/30)(16767/16384)+(19/30)(4755/16384)=45797/81920<1$.
+The finite rational comparisons and explicit graph-basis regression
+checks are included with the source.
+\end{proof}
+
+The $d=2$ conclusion is different: $P_-^{\otimes n}$ is rank one
+and maximally entangled across the two full tester spaces, so every
+fixed $a$ attains the overlap $2^{-n}$ with a suitable $b$.
+At $n=2$, the maximally entangled input itself is a paired optimizer.
+The theorem for $d\ge3$ excludes only a class of testers, and makes
+no assumption about the solution of AME existence questions.
+
+\paragraph{A quantitative neighborhood of the qutrit endpoint.}
+The argument at $(n,d)=(15,3)$ is stable: if every $k\le7$ marginal
+satisfies $\|\rho_T-I/3^k\|_1\le\epsilon=5\cdot10^{-9}$, then
+$H(a,b)<(3/5) B_{15,3}$ for every unit $b$.
+Indeed these small marginals have full rank, and the complementary
+spectra give
+$\|\rho_T-d^{-\min(|T|,n-|T|)}\operatorname{supp}\rho_T\|_\infty
+\le\epsilon$ on all cuts. The signed swap sum can therefore change
+by at most $2^n\epsilon$ before its division by $2^n$, while the support
+projections remain nested.
+
+For each core $R$ of size $r$, form the matrix $X$ of distinct Weyl
+error vectors on any $t$-set containing $R$.
+The number of such vectors is at most
+$L=d^{2r}\sum_{j=0}^{t-r}\binom{n-r}{j}(d^2-1)^j$.
+Any two are supported in a joint set of size at most $m$,
+so the magnitude of each off-diagonal Gram entry is at most
+$\epsilon$, by trace-norm duality and the unitary Weyl basis.
+Hence the whole Gram matrix differs from the identity in norm
+by at most $\eta=(L-1)\epsilon$. For $\eta<1$, the projector
+onto the column span of any submatrix $X_U$ is bounded above by
+$(1-\eta)^{-1}X_U X_U^\dagger$. These are the same support
+projections as above by full rank of the small marginals.
+Averaging over $U$ containing $R$ and bounding $XX^\dagger$ and
+$X_R X_R^\dagger$ on their respective ranges gives
+\[
+ q_t\le\frac{1+\eta}{1-\eta}
+             [\theta+(1-\theta)q_r].
+\]
+Use this for $(t,r)=(5,3)$ and $(3,0)$, adding the two excesses
+$2\eta/(1-\eta)$ to the previous bound $11/30$ for
+$(x_{10}-x_{11})+(x_{12}-x_{13})$. The normalized swap error is
+at most $2^{15}\epsilon/(4/3)^7$. Substitution in the prefix
+estimate yields a bound below $3/5$ by the accompanying rational
+check. The same estimate still gives $H(a,b)< B_{15,3}$ at
+$\epsilon=7\cdot 10^{-8}$. This assertion concerns the overlap near an AME marginal
+profile, not whether tensors with that profile exist.
+
+\paragraph{All finite-field graph testers in a dimension range.}
+For a connected weighted graph on $k\ge3$ sites over a field of
+size $d$, every proper nontrivial cut has rank at least one. Its
+marginal norm is at most $1/d$ and its one-site state is $I/d$.
+In \eqref{eq:profile-swap}, retain all one-site negative terms
+and discard the others. With $b_k=2$ for even $k$ and $1$ for odd
+$k$, the resulting bound is
+\[
+ 2^kH\le b_k+(2^{k-1}-b_k-k)/d.
+\]
+By Bernoulli's inequality this lies strictly below $2^kB_{k,d}$
+as soon as
+\[
+ d>\frac{2^{k-1}-b_k-k+2^{\lfloor k/2\rfloor}\lfloor k/2\rfloor}
+          {2^{\lfloor k/2\rfloor}-b_k}.
+\]
+For a disconnected graph it suffices that the condition hold for
+all components of size at least three. The contracted positive
+operator of a fixed graph input factors across components, regardless
+of the possible entanglement of $b$. A lone vertex costs $1/2$ and a
+weighted single edge costs $(d-1)/(2d)$; for $d>2$ any two lone
+vertices are strictly worse than one such edge. This yields the exact
+paired equality graph shapes in that range, namely disjoint edges
+with at most the one parity singleton.
+\paragraph{Mixed local dimensions.}
+The even-cut profile proof also compares unequal local dimensions
+$d_i\ge5$ with their best paired strategy: the overlap on a pair
+of dimensions $p\le q$ achieves $(1-1/p)/2$ by Bell testers
+supported on $p$ levels, so the mixed paired benchmark is at least
+$B_{n,5}$. Any pure state maximally entangled across each bipartition,
+in the mixed-dimension sense of flatness on the smaller Hilbert
+space, meets the same profile hypothesis. At $n=3$ a smallest
+local dimension gives a positive definite one-site marginal.
+
+In fact, for sorted dimensions $d_1\le\cdots\le d_n$, adjacent
+pairing maximizes the paired benchmark, with $d_1$ left unpaired
+if $n$ is odd. For an even ordered list, its first $2j-1$ entries
+must meet at least $j$ pairs, so the $j$th smallest paired minimum
+is at most its $(2j-1)$th entry. Adjacent pairing saturates all
+these inequalities. In an odd list the $(2j-1)$th entry after
+any deletion is at most the original $2j$th entry; deleting the
+smallest saturates these bounds.
+
+A separate exact calculation handles arbitrary leaf dimensions
+$d_1,\ldots,d_L\ge2$ and a center of dimension $D\ge\prod_i d_i$.
+Fix $a$ maximally entangled between the entire leaf register and a
+subspace of the center. It is a product of Bell vectors $\Omega_i$
+between leaf $i$ and distinct factors of the occupied center.
+Set $q_i=1-1/d_i$, $G=\prod_i q_i$, and $n=L+1$. The contracted
+positive operator for the second tester is the scalar $2^{-n}G$
+outside the occupied center subspace, while inside it is
+\[
+ 2^{-n}\left[
+ G I-\bigotimes_i(d_i^{-1}I-|\Omega_i\rangle\langle\Omega_i|)
+ \right].
+\]
+Indeed the signed sum over subsets not containing the center gives
+$G I$. In the subsets containing the center, a retained leaf gives
+its Bell projection and an omitted leaf gives $I/d_i$ in its
+center factor, with identities elsewhere. Taking their alternating
+sum gives the second term.
+
+Each factor has eigenvalues $-q_i$ and $1/d_i$. To maximize the
+contracted operator, take an odd number of negative factors.
+Use all the Bell lines when $L$ is odd, and when $L$ is even omit
+one smallest-dimension leaf: each additional omission multiplies
+the product ratio by at most $1$. The exact maximum is therefore
+$2^{1-n}G$ for odd $L$, and
+$2^{-n}G/(1-1/\min_i d_i)$ for even $L$. For even $n\ge4$, the
+product of the paired $q_i$ factors is at least $G$ and
+$2^{-n/2}>2^{1-n}$. For odd $n\ge3$, leave a smallest leaf
+unpaired; the remaining paired factors have product at least
+$G/(1-1/\min_i d_i)$ and their prefactor $2^{-(n+1)/2}$ is larger
+than $2^{-n}$. Such unequal-dimensional, maximally entangled
+testers are thus strictly below a paired strategy at every $n\ge3$,
+with no assumption on the other tester.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+\bibitem{WH}
+R. F. Werner and A. S. Holevo, Counterexample to an
+additivity conjecture for output purity of quantum channels,
+\emph{J. Math. Phys.} \textbf{43}, 4353--4357 (2002).
+\href{https://arxiv.org/abs/quant-ph/0203003}{arXiv:quant-ph/0203003}.
+\bibitem{Montanaro}
+A. Montanaro, Weak multiplicativity for random quantum channels,
+\emph{Commun. Math. Phys.} \textbf{319}, 535--555 (2013).
+\href{https://arxiv.org/abs/1112.5271}{arXiv:1112.5271}.
+\bibitem{qutrit}
+X. Wang, Exact tensor powers of the qutrit determinant and
+the Werner--Holevo output operator norm (2026).
+\href{https://github.com/vexpaer/justsomepaper/tree/main/papers/qutrit-werner-holevo-all-tensor-powers}{Repository}.
+\bibitem{EltschkaSiewert}
+C. Eltschka and J. Siewert, Maximum \(N\)-body correlations do not in
+general imply genuine multipartite entanglement,
+\emph{Quantum} \textbf{4}, 229 (2020).
+\href{https://arxiv.org/abs/1908.04220}{arXiv:1908.04220}.
+\bibitem{Renou}
+M.-O. Renou, Y. Wang, S. Boreiri, S. Beigi, N. Gisin and N. Brunner,
+Limits on correlations in networks for quantum and no-signaling resources,
+\emph{Phys. Rev. Lett.} \textbf{123}, 070403 (2019).
+\href{https://arxiv.org/abs/1901.08287}{arXiv:1901.08287}.
+
+\bibitem{CSW}
+M. Christandl, N. Schuch and A. Winter, Entanglement of the
+antisymmetric state, \emph{Commun. Math. Phys.} \textbf{311},
+397--422 (2012). \href{https://arxiv.org/abs/0910.4151}{arXiv:0910.4151}.
+\bibitem{HKMV}
+F. Huber, I. Klep, V. Magron and J. Vol\v{c}i\'c, Dimension-free
+entanglement detection in multipartite Werner states,
+\emph{Commun. Math. Phys.} \textbf{396}, 1051--1070 (2022).
+\href{https://arxiv.org/abs/2108.08720}{arXiv:2108.08720}.
+\bibitem{ZhuChenHayashi}
+H. Zhu, L. Chen and M. Hayashi, Additivity and non-additivity of
+multipartite entanglement measures, New J. Phys. 12 (2010), 083002.
+\bibitem{ChitambarCV}
+E. Chitambar, I. George, B. Doolittle and M. Junge,
+The communication value of a quantum channel,
+arXiv:2109.11144.
+\bibitem{RainsShadow}
+E. M. Rains, Quantum shadow enumerators, IEEE Trans. Inf. Theory
+45 (1999), 2361--2366.
+\bibitem{Scott}
+A. J. Scott, Multipartite entanglement, quantum-error-correcting
+codes, and entangling power of quantum evolutions,
+\emph{Phys. Rev. A} \textbf{69}, 052330 (2004).
+\bibitem{HuberSeven}
+F. Huber, O. G\"uhne and J. Siewert,
+Absolutely maximally entangled states of seven qubits do not exist,
+\emph{Phys. Rev. Lett.} \textbf{118}, 200502 (2017).
+\bibitem{HuberAME}
+F. Huber, C. Eltschka, J. Siewert and O. G\"uhne,
+Bounds on absolutely maximally entangled states from shadow
+inequalities, and the quantum MacWilliams identity,
+\emph{J. Phys. A} \textbf{51}, 175301 (2018).
+\href{https://arxiv.org/abs/1708.06298}{arXiv:1708.06298}.
+\bibitem{MillerSL}
+D. Miller, D. Loss, I. Tavernelli, H. Kampermann, D. Bru{\ss},
+and N. Wyderka, Shor--Laflamme distributions of graph states and
+noise robustness of entanglement, J. Phys. A \textbf{56}, 335303
+(2023), \url{https://arxiv.org/abs/2207.07665}.
+\bibitem{BriegelRaussendorf}
+H.-J. Briegel and R. Raussendorf,
+Persistent entanglement in arrays of interacting particles,
+Phys. Rev. Lett. \textbf{86}, 910 (2001),
+\url{https://doi.org/10.1103/PhysRevLett.86.910}.
+\bibitem{HeinEisertBriegel}
+M. Hein, J. Eisert, and H.-J. Briegel,
+Multiparty entanglement in graph states,
+Phys. Rev. A \textbf{69}, 062311 (2004),
+\url{https://doi.org/10.1103/PhysRevA.69.062311}.
+\end{thebibliography}
+\endgroup
+\end{document}

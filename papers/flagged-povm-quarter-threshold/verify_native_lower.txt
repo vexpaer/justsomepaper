@@ -1,0 +1,5 @@
+2977 finite rational cost checks; maximum inverse bound (Fraction(67579951, 4510000), 17, 41)
+Exact infinite-d affine envelopes, rounding budget and asymptotic threshold verified.
+1000 exact pooled-failure label-calibration instances
+Analytic constant 0.065266784; universal 1/15; asymptotic lower 0.067343177
+200 complex POVM native dilation, repair and final-noise checks

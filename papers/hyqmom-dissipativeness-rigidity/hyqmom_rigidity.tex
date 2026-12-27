@@ -1,0 +1,394 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\He}{\operatorname{He}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\expect}[2]{\left\langle #1 \right\rangle_{\mathcal{N}(#2)}}
+
+\title{\textbf{Dissipativeness Rigidity and Universal High-Mach Linear Instability\\
+for the Generalized Hyperbolic Quadrature Method of Moments}}
+\author{Ximing Wang\\[3pt]{\small Formalized Mathematical Fluid Mechanics Research Report}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve the open dissipativeness problem for the generalized Hyperbolic Quadrature Method of Moments (generalized HyQMOM) for the one-dimensional BGK kinetic equation raised by Zhang, Chen, Huang, and Yong (\texttt{arXiv:2406.13931}, 2024). While generalized HyQMOM with parameter $\gamma > -2n$ is strictly hyperbolic for every $\gamma > -2n$ and admits positive quadrature weights for every $\gamma > -n$, Zhang et al.\ established Yong's structural stability condition (dissipativeness) only in the affine-invariant case $\gamma = 1$.
+
+We prove three main results. First, for \emph{any} one-dimensional BGK moment closure of order $N \ge 4$ with monic characteristic polynomial $F$ of degree $N+1$, two universal Gaussian--Stein identities for the Horner basis functions imply a \emph{universal Gaussian-orthogonality obstruction}: Yong's Condition~(III) block-diagonality at a Maxwellian $(U,\theta)$ forces $\langle F \rangle_{\mathcal{N}(U,\theta)} = 0$ and $\langle (X-U)F \rangle_{\mathcal{N}(U,\theta)} = \theta\langle F' \rangle_{\mathcal{N}(U,\theta)} = 0$, even if arbitrary signed symmetrizer weights with $\sum \omega_i \neq 0$ are permitted. Second, for generalized HyQMOM of every order $n \ge 2$ ($N = 2n \ge 4$), we prove the exact identities $\langle F_{\gamma,n} \rangle_{\mathcal{N}(U,\theta)} = -n!\,\theta^n U(\gamma - 1)$ and $\langle (X-U)F_{\gamma,n} \rangle_{\mathcal{N}(U,\theta)} = -n!\,\theta^{n+1}(\gamma - 1)$, showing that Yong's Condition~(III) holds at a Maxwellian $(U,\theta)$ \emph{if and only if $\gamma = 1$}---even at the rest Maxwellian $U = 0$ (sharp at $n = 2$, since $n = 1$ has vanishing source). Third, we derive an exact closed-form high-frequency dispersion growth rate $\mu(U+\sigma y) = \lim_{|\xi|\to\infty}\re z(\xi)$ at every root $y$ of $\He_n(y)=0$, proving that for every $n \ge 2$ and every $\gamma > -2n$ with $\gamma \neq 1$, the linearized PDE system $S_{\mathbf{M}} + i\xi A(\mathbf{M})$ exhibits genuine high-frequency exponential linear instability ($\mu > 0$) whenever the Mach-type ratio $|U|/\sqrt{\theta}$ exceeds an explicit finite threshold $M_0(n,\gamma) > 0$ (with exact threshold $|U|/\sqrt{\theta} > 2/|\gamma - 1|$ at $n = 2$). All theorems are formally verified end-to-end in pure Lean~4.36.0 (zero Mathlib, 3{,}865 lines, 261 theorems/lemmas, zero \texttt{sorry}, core axioms only) and cross-checked against independent symbolic and numerical eigenvalue computations.
+\end{abstract}
+
+\section{Introduction and Problem Statement}
+
+Moment closures for the one-dimensional Bhatnagar--Gross--Krook (BGK) kinetic equation
+\begin{equation}\label{eq:bgk}
+\partial_t f + v\,\partial_x f = \frac{1}{\tau}\bigl(f^{\mathrm{eq}} - f\bigr),
+\qquad
+f^{\mathrm{eq}}(v; \rho, U, \theta) = \frac{\rho}{\sqrt{2\pi\theta}}\exp\!\left(-\frac{(v - U)^2}{2\theta}\right),
+\end{equation}
+evolve the first $N+1$ velocity moments $\mathbf{M} = (M_0, M_1, \dots, M_N)^T$, $M_k = \int_\R v^k f(v)\,dv$, via the balance law
+\begin{equation}\label{eq:moment_sys}
+\partial_t \mathbf{M} + \partial_x \mathbf{F}(\mathbf{M}) = \mathbf{S}(\mathbf{M}),
+\qquad
+\mathbf{F}(\mathbf{M}) = (M_1, \dots, M_N, M_{N+1}(\mathbf{M}))^T,
+\end{equation}
+where $M_{N+1}(\mathbf{M})$ is the closure relation and $\mathbf{S}(\mathbf{M}) = \tau^{-1}(\mathbf{M}^{\mathrm{eq}}(\mathbf{M}) - \mathbf{M})$ relaxes the higher moments $M_3,\dots,M_N$ toward the local Maxwellian $\mathbf{M}^{\mathrm{eq}} = \rho\,\Delta(U,\theta)$, with $\Delta_k(U,\theta) = \expect{X^k}{U,\theta}$ denoting the raw moments of $\mathcal{N}(U,\theta)$ ($\rho = M_0 > 0$, $U = M_1/M_0$, $\theta = M_2/M_0 - U^2 > 0$). Without loss of generality we set $\tau = 1$.
+
+In the \emph{generalized Hyperbolic Quadrature Method of Moments} (generalized HyQMOM) introduced by Fox and Laurent~\cite{FoxLaurent2022} (see also~\cite{vanderSman2021,YuanFox2011}) and analyzed by Zhang, Chen, Huang, and Yong~\cite{ZCHY2024}, one takes an even highest moment order $N = 2n$ ($n \ge 1$) and defines the closure by setting the recurrence coefficient $a_n(\mathbf{M}) = \frac{\gamma}{n}\sum_{k=0}^{n-1} a_k(\mathbf{M})$ with free parameter $\gamma > -2n$ (standard HyQMOM corresponds to $\gamma = 1$). At any Maxwellian equilibrium $\mathbf{M} = \rho\Delta(U,\theta) \in \mathcal{E}$, the flux Jacobian $A(\mathbf{M}) = \partial\mathbf{F}/\partial\mathbf{M}$ is the companion matrix of the monic degree-$(2n+1)$ characteristic polynomial
+\begin{equation}\label{eq:hyqmom_F}
+F_{\gamma,n}(X; U, \theta) = Q_n(X; U, \theta)\,R_{n+1}(X; \gamma, U, \theta),
+\end{equation}
+where $Q_k(X; U, \theta) = \theta^{k/2}\He_k\!\bigl((X - U)/\sqrt{\theta}\bigr)$ is the monic shifted scaled probabilists' Hermite polynomial satisfying $Q_0 = 1$, $Q_1 = X - U$, $Q_{k+1} = (X - U)Q_k - k\theta Q_{k-1}$, and
+\begin{equation}\label{eq:hyqmom_R}
+R_{n+1}(X; \gamma, U, \theta) = (X - \gamma U)\,Q_n(X; U, \theta) - (2n + \gamma)\theta\,Q_{n-1}(X; U, \theta).
+\end{equation}
+
+In~\cite{ZCHY2024}, Zhang, Chen, Huang, and Yong proved two foundational properties for all $\gamma$:
+\begin{itemize}
+\item \textbf{Strict hyperbolicity} (Theorem~3.1 of~\cite{ZCHY2024}): $F_{\gamma,n}$ has $2n+1$ real, simple roots for every $\gamma > -2n$.
+\item \textbf{Positive quadrature weights} (Proposition~3.2 of~\cite{ZCHY2024}): the associated Gaussian-like quadrature weights are strictly positive for every $\gamma > -n$.
+\end{itemize}
+However, when establishing \emph{dissipativeness} in the sense of Yong's Structural Stability Condition~\cite{Yong1999,Yong2004} (Conditions~(I)--(III), which guarantee the existence of a symmetric positive definite symmetrizer $A_0(\mathbf{M})$ compatible with the relaxation source $S_{\mathbf{M}} = \partial\mathbf{S}/\partial\mathbf{M}$ and hence well-posedness of the diffusive/relaxation limit), Zhang et al.\ proved Theorem~3.3 of~\cite{ZCHY2024} \emph{only for $\gamma = 1$}, explicitly remarking that their argument relied on affine (Galilean) invariance, which holds if and only if $\gamma = 1$ (Proposition~3.5 of~\cite{ZCHY2024}). Whether generalized HyQMOM with $\gamma \neq 1$ satisfies Yong's structural stability condition---globally on $\mathcal{E}$ or even at the rest Maxwellian $U = 0$---and whether its failure induces genuine linear PDE instability remained open.
+
+\section{Main Results}
+
+Let $F(X) = \sum_{m=0}^{N+1} c_m X^m$ ($c_{N+1} = 1$) be any monic polynomial of degree $N+1$. For each $j \in \{0,\dots,N\}$, define the $j$-th \emph{Horner basis polynomial} (the $j$-th component of the left eigenvector of the companion matrix of $F$):
+\begin{equation}\label{eq:horner_fj}
+f_j(X) = \sum_{m=j+1}^{N+1} c_m X^{m-1-j}.
+\end{equation}
+At a Maxwellian $(U,\theta)$, let $\Delta_j(U,\theta) = \expect{X^j}{U,\theta}$, $\Delta^{(1)}_j = \partial_U \Delta_j = j\,\Delta_{j-1}$, and $\Delta^{(2)}_j = 2\,\partial_\theta \Delta_j = j(j-1)\Delta_{j-2}$, and define the three linear combinations
+\begin{equation}\label{eq:h012}
+h_0(X) = \sum_{j=0}^N \Delta_j f_j(X),
+\qquad
+h_1(X) = \sum_{j=0}^N \Delta^{(1)}_j f_j(X),
+\qquad
+h_2(X) = \sum_{j=0}^N \Delta^{(2)}_j f_j(X).
+\end{equation}
+
+\begin{theorem}[Universal Gaussian--Stein Identities]\label{thm:stein}
+For every $N \in \N$, every polynomial $F(X) = \sum_{m=0}^{N+1} c_m X^m$ of degree at most $N+1$, and all $U,\theta,X \in \R$:
+\begin{align}
+(X - U)\,h_0(X) - \theta\,h_1(X) &= F(X) - \expect{F}{U,\theta}, \label{eq:stein1}\\
+(X - U)\,h_1(X) - \theta\,h_2(X) - h_0(X) &= -\expect{F'}{U,\theta}. \label{eq:stein2}
+\end{align}
+Moreover, by Stein's lemma, $\expect{(X - U)F}{U,\theta} = \theta\,\expect{F'}{U,\theta}$.
+\end{theorem}
+
+For a strictly hyperbolic closure with companion matrix $A(\mathbf{M})$ whose simple eigenvalues are $\lambda_0,\dots,\lambda_N$, the left eigenvector matrix $L$ has entries $L_{ij} = f_j(\lambda_i)$, so every symmetric symmetrizer of $A(\mathbf{M})$ has the form $A_0 = L^T D L$ with $D = \diag(\omega_0,\dots,\omega_N)$. Choosing the canonical block-diagonalizer $P = \begin{psmallmatrix} I_3 & 0 \\ V & I_{N-2} \end{psmallmatrix}$ with $P^{-1} S_{\mathbf{M}} P = \diag(0_3, -I_{N-2})$, Yong's Condition~(III) requires $K = P^T A_0 P = (LP)^T D (LP)$ to be block-diagonal between $\{0,1,2\}$ and $\{3,\dots,N\}$. Since the first three columns of $LP$ are spanned by the evaluations of $h_0, h_1, h_2$ at $\lambda_i$ (via an invertible $3\times 3$ change of basis from $(\partial\mathbf{M}^{\mathrm{eq}}/\partial M_0, \partial\mathbf{M}^{\mathrm{eq}}/\partial M_1, \partial\mathbf{M}^{\mathrm{eq}}/\partial M_2)$ to $(\Delta, \partial_U \Delta, 2\partial_\theta \Delta)$), Condition~(III) is equivalent to the \emph{raw block-diagonality system}:
+\begin{equation}\label{eq:raw_block_diag}
+\sum_{i=0}^N \omega_i\,h_\beta(\lambda_i)\,f_j(\lambda_i) = 0
+\qquad \text{for all } \beta \in \{0,1,2\} \text{ and } j \in \{3,\dots,N\}.
+\end{equation}
+
+\begin{theorem}[Universal Gaussian-Orthogonality Obstruction]\label{thm:obstruction}
+Let $N \ge 4$, let $F$ be any monic polynomial of degree $N+1$ with roots $\lambda_0,\dots,\lambda_N$, and let $(U,\theta) \in \R^2$. If there exist weights $\omega_0,\dots,\omega_N \in \R$ (not required to be positive) with $\sum_{i=0}^N \omega_i \neq 0$ satisfying~\eqref{eq:raw_block_diag}, then necessarily
+\begin{equation}\label{eq:orthog_obstruction}
+\expect{F}{U,\theta} = 0,
+\qquad
+\expect{F'}{U,\theta} = 0,
+\qquad\text{and}\qquad
+\expect{(X-U)F}{U,\theta} = 0.
+\end{equation}
+In particular, this holds whenever a symmetric positive definite symmetrizer ($\omega_i > 0$ for all $i$) satisfies Yong's Condition~(III).
+\end{theorem}
+
+Applying Theorem~\ref{thm:obstruction} to the generalized HyQMOM polynomial~\eqref{eq:hyqmom_F} yields a complete rigidity theorem resolving the open problem of~\cite{ZCHY2024}.
+
+\begin{theorem}[Exact Dissipativeness Rigidity for Generalized HyQMOM]\label{thm:rigidity}
+For every $n \ge 1$, every $\gamma, U \in \R$, and every $\theta \in \R$, the generalized HyQMOM characteristic polynomial~\eqref{eq:hyqmom_F} satisfies the exact Gaussian expectation identities
+\begin{equation}\label{eq:hyqmom_expect}
+\expect{F_{\gamma,n}}{U,\theta} = -n!\,\theta^n U\,(\gamma - 1),
+\qquad
+\expect{(X-U)F_{\gamma,n}}{U,\theta} = -n!\,\theta^{n+1}(\gamma - 1).
+\end{equation}
+Consequently, for every moment order $n \ge 2$ ($N = 2n \ge 4$), every $\gamma > -2n$, and every Maxwellian equilibrium $(U,\theta)$ with $\theta > 0$:
+\begin{enumerate}
+\item Yong's Structural Stability Condition~(III) holds at $(U,\theta)$ \emph{if and only if $\gamma = 1$}---even if one restricts to the rest Maxwellian $U = 0$, and even if one relaxes positive definiteness to arbitrary signed symmetrizer weights with $\sum_{i=0}^{2n} \omega_i \neq 0$.
+\item The onset $n = 2$ is sharp: for $n = 1$ ($N = 2$), the BGK source vanishes identically ($\mathbf{S} \equiv \mathbf{0}$), so Condition~(III) is vacuous for every $\gamma > -2$.
+\end{enumerate}
+\end{theorem}
+
+Failure of Yong's Condition~(III) is not merely a technical obstruction to symmetrization: it manifests directly as genuine exponential linear instability of the linearized 1D BGK PDE system $\partial_t \mathbf{u} + A(\mathbf{M})\partial_x \mathbf{u} = S_{\mathbf{M}}\mathbf{u}$. Taking Fourier modes $e^{i\xi x + z(\xi)t}$ leads to the dispersion matrix $S_{\mathbf{M}} + i\xi A(\mathbf{M})$. Since $A(\mathbf{M})$ has simple real eigenvalues $\lambda_0,\dots,\lambda_{2n}$ with left/right eigenvectors $l_i^T, r_i$, standard first-order high-frequency perturbation theory gives $z_i(\xi) = i\xi \lambda_i + \mu(\lambda_i) + O(|\xi|^{-1})$ as $|\xi|\to\infty$, where the exact asymptotic growth rate is the Rayleigh quotient
+\begin{equation}\label{eq:rayleigh}
+\mu(\lambda) = \frac{l(\lambda)^T S_{\mathbf{M}} r(\lambda)}{l(\lambda)^T r(\lambda)}
+= -1 + \frac{h_0(\lambda) + (\lambda - U)h_1(\lambda) + \frac{1}{2}\bigl((\lambda - U)^2 - \theta\bigr)h_2(\lambda)}{F'(\lambda)}.
+\end{equation}
+
+\begin{theorem}[Exact High-Frequency Growth Rate and Universal High-Mach Instability]\label{thm:instability}
+Let $n \ge 1$, $\gamma > -2n$, $U \in \R$, $\theta > 0$, and $\sigma = \sqrt{\theta} > 0$.
+\begin{enumerate}
+\item \textbf{Exact $Q_n$-branch growth rate.} At every root $\lambda = U + \sigma y$ with $\He_n(y) = 0$ (so $\He_{n-1}(y) \neq 0$), one has $h_0(\lambda) = -(n+\gamma)(n-1)!\,\theta^n$ and $F'_{\gamma,n}(\lambda) = -n(2n+\gamma)\theta^n \He_{n-1}(y)^2$, yielding the exact closed form
+\begin{equation}\label{eq:mu_exact}
+\begin{split}
+\mu(U + \sigma y) &= -1 + \frac{(n-1)!}{2n(2n+\gamma)\He_{n-1}(y)^2}\Bigl[(n+\gamma)(y^4 + 3)\\
+&\qquad\qquad + n(\gamma - 1)(y^2 - 1) + n(\gamma - 1)y(y^2 + 1)\frac{U}{\sigma}\Bigr].
+\end{split}
+\end{equation}
+\item \textbf{Universal high-Mach linear instability.} For every $n \ge 2$ and every $\gamma > -2n$ with $\gamma \neq 1$, there exists an explicit finite threshold $M_0(n,\gamma) > 0$ (depending only on $n$ and $\gamma$) such that whenever $|U|/\sigma > M_0(n,\gamma)$, at least one of the two extremal roots $y \in \{+r_n, -r_n\}$ (where $r_n > 0$ is the largest root of $\He_n$) satisfies $\mu(U + \sigma y) > 0$. Hence $\max\re \operatorname{spec}\bigl(S_{\mathbf{M}} + i\xi A(\mathbf{M})\bigr) > 0$ for all sufficiently large $|\xi|$.
+\item \textbf{Exact $n = 2$ law.} For $n = 2$ ($y = \pm 1$),
+\begin{equation}\label{eq:mu_n2}
+\mu(U \pm \sigma) = \frac{-2 \pm (U/\sigma)(\gamma - 1)}{4 + \gamma},
+\end{equation}
+so the $Q_2$-branch becomes exponentially unstable precisely for $|U|/\sigma > 2/|\gamma - 1|$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Rest-state instability for $-2n < \gamma < -n$]
+While the $Q_n$-branch~\eqref{eq:mu_exact} is always damped at $U = 0$ when $\gamma$ is close to $1$, for the sub-range $-2n < \gamma < -n$ (where strict hyperbolicity still holds by~\cite{ZCHY2024}, Theorem~3.1, though quadrature weights lose positivity) the complementary $R_{n+1}$-branch already exhibits $\mu > 0$ at the rest Maxwellian $U = 0$ (verified numerically in Section~\ref{sec:numerics}).
+\end{remark}
+
+\section{Complete Proofs}
+
+\subsection{Proof of Theorem~\ref{thm:stein}}
+
+From~\eqref{eq:horner_fj}, the Horner basis satisfies the telescoping recurrence
+\begin{equation}\label{eq:horner_rec}
+X\,f_j(X) - f_{j-1}(X) = -c_j \;\;(1 \le j \le N),
+\quad
+X\,f_0(X) = F(X) - c_0,
+\quad
+f_N(X) = c_{N+1}.
+\end{equation}
+Moreover, the Gaussian raw moments $\Delta_j = \expect{X^j}{U,\theta}$ satisfy Stein's recurrence $\Delta_{j+1} = U\Delta_j + j\theta\Delta_{j-1}$ for all $j \ge 1$ (with $\Delta_0 = 1$, $\Delta_1 = U$). Substituting~\eqref{eq:horner_rec} into $(X-U)h_0(X)$ and re-indexing the sum yields
+\begin{align*}
+(X - U)h_0(X)
+&= \Delta_0(F(X) - c_0) + \sum_{j=1}^N \Delta_j\bigl(f_{j-1}(X) - c_j\bigr) - U\sum_{j=0}^N \Delta_j f_j(X)\\
+&= F(X) - \sum_{j=0}^N c_j \Delta_j + \sum_{j=0}^{N-1} (\Delta_{j+1} - U\Delta_j)f_j(X) - U\Delta_N f_N(X).
+\end{align*}
+Since $\Delta_{j+1} - U\Delta_j = j\theta\Delta_{j-1} = \theta\Delta^{(1)}_j$ for $0 \le j \le N-1$ (with the $j=0$ term vanishing) and $f_N(X) = c_{N+1}$, adding and subtracting $\theta\Delta^{(1)}_N c_{N+1} = N\theta\Delta_{N-1}c_{N+1}$ gives
+\[
+(X - U)h_0(X) - \theta h_1(X)
+= F(X) - \sum_{j=0}^N c_j\Delta_j - c_{N+1}(U\Delta_N + N\theta\Delta_{N-1})
+= F(X) - \expect{F}{U,\theta},
+\]
+proving~\eqref{eq:stein1}.
+
+For~\eqref{eq:stein2}, apply the same telescoping identity to $(X - U)h_1(X) = \sum_{j=1}^N j\Delta_{j-1}(X-U)f_j(X)$:
+\begin{align*}
+(X - U)h_1(X)
+&= \sum_{j=1}^N j\Delta_{j-1}\bigl(f_{j-1}(X) - c_j\bigr) - U\sum_{j=1}^N j\Delta_{j-1}f_j(X)\\
+&= -\sum_{j=1}^N j c_j \Delta_{j-1} + \Delta_0 f_0(X) + \sum_{j=1}^{N-1}\bigl((j+1)\Delta_j - jU\Delta_{j-1}\bigr)f_j(X) - N U \Delta_{N-1} c_{N+1}.
+\end{align*}
+Using $\Delta_j = U\Delta_{j-1} + (j-1)\theta\Delta_{j-2}$, the coefficient of $f_j(X)$ for $1 \le j \le N-1$ simplifies exactly to
+\[
+(j+1)\Delta_j - jU\Delta_{j-1} = \Delta_j + j(\Delta_j - U\Delta_{j-1}) = \Delta_j + j(j-1)\theta\Delta_{j-2} = \Delta_j + \theta\Delta^{(2)}_j.
+\]
+Hence, adding and subtracting $(\Delta_N + N(N-1)\theta\Delta_{N-2})c_{N+1}$ and noting that $\Delta_N + N(N-1)\theta\Delta_{N-2} + N U \Delta_{N-1} = \Delta_N + N\Delta_N = (N+1)\Delta_N$, we obtain
+\[
+(X - U)h_1(X) - \theta h_2(X) - h_0(X)
+= -\sum_{j=1}^N j c_j\Delta_{j-1} - (N+1)c_{N+1}\Delta_N
+= -\expect{F'}{U,\theta},
+\]
+completing the proof of Theorem~\ref{thm:stein}. \hfill$\square$
+
+\subsection{Proof of Theorem~\ref{thm:obstruction}}
+
+Because $N \ge 4$, the indices $j = N$ and $j = N-1$ both belong to $\{3,\dots,N\}$. Moreover, since $F$ is monic ($c_{N+1} = 1$), the last two Horner polynomials are explicitly
+\[
+f_N(X) = 1, \qquad f_{N-1}(X) = X + c_N.
+\]
+Setting $j = N$ in~\eqref{eq:raw_block_diag} gives $\sum_{i=0}^N \omega_i h_\beta(\lambda_i) = 0$ for $\beta \in \{0,1,2\}$. Setting $j = N-1$ gives $\sum_{i=0}^N \omega_i h_\beta(\lambda_i)(\lambda_i + c_N) = 0$, and subtracting $c_N$ times the $j = N$ equation yields $\sum_{i=0}^N \omega_i \lambda_i h_\beta(\lambda_i) = 0$, hence
+\begin{equation}\label{eq:vanish_sums}
+\sum_{i=0}^N \omega_i h_\beta(\lambda_i) = 0,
+\qquad
+\sum_{i=0}^N \omega_i (\lambda_i - U) h_\beta(\lambda_i) = 0
+\qquad (\beta = 0, 1, 2).
+\end{equation}
+Now evaluate the two universal Gaussian--Stein identities~\eqref{eq:stein1}--\eqref{eq:stein2} at each root $X = \lambda_i$ (so $F(\lambda_i) = 0$), multiply by $\omega_i$, and sum over $i = 0,\dots,N$:
+\begin{align*}
+0 &= \sum_{i=0}^N \omega_i\bigl[(\lambda_i - U)h_0(\lambda_i) - \theta h_1(\lambda_i)\bigr]
+   = -\expect{F}{U,\theta}\sum_{i=0}^N \omega_i,\\
+0 &= \sum_{i=0}^N \omega_i\bigl[(\lambda_i - U)h_1(\lambda_i) - \theta h_2(\lambda_i) - h_0(\lambda_i)\bigr]
+   = -\expect{F'}{U,\theta}\sum_{i=0}^N \omega_i.
+\end{align*}
+Since $\sum_{i=0}^N \omega_i \neq 0$, we immediately obtain $\expect{F}{U,\theta} = 0$, $\expect{F'}{U,\theta} = 0$, and $\expect{(X-U)F}{U,\theta} = \theta\expect{F'}{U,\theta} = 0$. \hfill$\square$
+
+\subsection{Proof of Theorem~\ref{thm:rigidity}}
+
+Rewrite $R_{n+1}$ from~\eqref{eq:hyqmom_R} in the orthogonal Hermite basis $\{Q_k\}$ using $(X - U)Q_n = Q_{n+1} + n\theta Q_{n-1}$:
+\begin{equation}\label{eq:R_hermite}
+R_{n+1}(X) = Q_{n+1}(X) - (n + \gamma)\theta\,Q_{n-1}(X) + (1 - \gamma)U\,Q_n(X).
+\end{equation}
+Because the shifted scaled Hermite polynomials satisfy the Gaussian orthogonality relations $\expect{Q_j Q_k}{U,\theta} = j!\,\theta^j\,\delta_{jk}$, multiplying~\eqref{eq:R_hermite} by $Q_n$ and taking expectations immediately gives
+\[
+\expect{F_{\gamma,n}}{U,\theta}
+= (1 - \gamma)U\,\expect{Q_n^2}{U,\theta}
+= -n!\,\theta^n U\,(\gamma - 1).
+\]
+Next, multiply~\eqref{eq:R_hermite} by $(X - U)Q_n = Q_{n+1} + n\theta Q_{n-1}$ and apply orthogonality:
+\begin{align*}
+\expect{(X-U)F_{\gamma,n}}{U,\theta}
+&= \expect{Q_{n+1}^2}{U,\theta} - n(n+\gamma)\theta^2\expect{Q_{n-1}^2}{U,\theta}\\
+&= (n+1)!\,\theta^{n+1} - n(n+\gamma)\theta^2 (n-1)!\,\theta^{n-1}\\
+&= n!\,\theta^{n+1}\bigl[(n+1) - (n+\gamma)\bigr]
+= -n!\,\theta^{n+1}(\gamma - 1).
+\end{align*}
+This establishes~\eqref{eq:hyqmom_expect}. Now let $n \ge 2$ ($N = 2n \ge 4$) and $\theta > 0$. If Yong's Condition~(III) holds at $(U,\theta)$ with weights $\sum \omega_i \neq 0$, then Theorem~\ref{thm:obstruction} forces $\expect{(X-U)F_{\gamma,n}}{U,\theta} = 0$, so $-n!\,\theta^{n+1}(\gamma - 1) = 0$. Since $n! > 0$ and $\theta^{n+1} > 0$, necessarily $\gamma = 1$ (notice that $U$ does not appear in $\expect{(X-U)F_{\gamma,n}}{U,\theta}$, so this holds identically even at the rest Maxwellian $U = 0$). Conversely, for $\gamma = 1$, Theorem~3.3 of~\cite{ZCHY2024} proves that Yong's Conditions~(I)--(III) hold globally on $\mathcal{E}$. Finally, for $n = 1$ ($N = 2$), all three moments $M_0, M_1, M_2$ are conserved, so $\mathbf{S} \equiv \mathbf{0}$ and Condition~(III) is vacuous. \hfill$\square$
+
+\subsection{Proof of Theorem~\ref{thm:instability}}
+
+Let $\lambda = U + \sigma y$ be a root of $Q_n(\lambda) = 0$, i.e., $\He_n(y) = 0$.
+
+\paragraph{Step 1: Exact evaluation of $h_0(\lambda)$.}
+By polynomial division, $Q_n(X) = (X - \lambda)P(X)$ for a monic polynomial $P(X)$ of degree $n-1$. Hence $F_{\gamma,n}(X) = (X - \lambda)P(X)R_{n+1}(X)$. On the other hand, by definition of the Horner basis, the polynomial $G_\lambda(X) = \sum_{j=0}^{2n} f_j(\lambda) X^j$ satisfies $(X - \lambda)G_\lambda(X) = F_{\gamma,n}(X) - F_{\gamma,n}(\lambda) = F_{\gamma,n}(X)$. Cancelling $X - \lambda$ yields $G_\lambda(X) = P(X)R_{n+1}(X)$, so taking the Gaussian expectation gives
+\[
+h_0(\lambda) = \sum_{j=0}^{2n} f_j(\lambda)\Delta_j = \expect{G_\lambda}{U,\theta} = \expect{P R_{n+1}}{U,\theta}.
+\]
+Substituting~\eqref{eq:R_hermite} and noting that $\deg P = n - 1$ with leading term $X^{n-1} = Q_{n-1}(X) + \text{lower degree}$, Gaussian orthogonality kills both $\expect{P Q_{n+1}}{U,\theta} = 0$ and $\expect{P Q_n}{U,\theta} = 0$, leaving
+\begin{equation}\label{eq:h0_exact}
+h_0(\lambda) = -(n + \gamma)\theta\,\expect{P Q_{n-1}}{U,\theta} = -(n+\gamma)\theta\,(n-1)!\,\theta^{n-1} = -(n+\gamma)(n-1)!\,\theta^n.
+\end{equation}
+
+\paragraph{Step 2: Exact evaluation of $F'_{\gamma,n}(\lambda)$.}
+Differentiating $F_{\gamma,n} = Q_n R_{n+1}$ at $\lambda$ (where $Q_n(\lambda) = 0$) and using $Q'_n = n Q_{n-1}$, $R_{n+1}(\lambda) = -(2n+\gamma)\theta Q_{n-1}(\lambda)$, and $Q_{n-1}(U + \sigma y) = \sigma^{n-1}\He_{n-1}(y)$ gives
+\begin{equation}\label{eq:Fprime_exact}
+F'_{\gamma,n}(\lambda)
+= Q'_n(\lambda) R_{n+1}(\lambda)
+= -n(2n+\gamma)\theta\,Q_{n-1}(\lambda)^2
+= -n(2n+\gamma)\theta^n\,\He_{n-1}(y)^2.
+\end{equation}
+Since $\He_n$ has simple roots (and $\He'_n = n\He_{n-1}$), $\He_{n-1}(y) \neq 0$, and $2n + \gamma > 0$ ensures $F'_{\gamma,n}(\lambda) \neq 0$.
+
+\paragraph{Step 3: Algebraic reduction of $\mu(U + \sigma y)$ via Theorem~\ref{thm:stein}.}
+Set $E_0 = n!\,\theta^n(\gamma - 1)$ and $M = U/\sigma$. Evaluating~\eqref{eq:stein1}--\eqref{eq:stein2} at $\lambda = U + \sigma y$ using $F_{\gamma,n}(\lambda) = 0$, \eqref{eq:hyqmom_expect}, and $\lambda - U = \sigma y$ yields
+\begin{align*}
+\theta h_1(\lambda) &= \sigma y\,h_0(\lambda) - E_0 U
+\implies (\lambda - U)h_1(\lambda) = y^2 h_0(\lambda) - E_0 y M,\\
+\theta h_2(\lambda) &= (\lambda - U)h_1(\lambda) - h_0(\lambda) - E_0
+= (y^2 - 1)h_0(\lambda) - E_0 y M - E_0.
+\end{align*}
+Since $(\lambda - U)^2 - \theta = \theta(y^2 - 1)$, substituting into the numerator of~\eqref{eq:rayleigh} cancels $\theta$ completely:
+\begin{align*}
+h_0 + (\lambda - U)h_1 + \tfrac{1}{2}\bigl((\lambda - U)^2 - \theta\bigr)h_2
+&= h_0 + (y^2 h_0 - E_0 y M) + \tfrac{1}{2}(y^2 - 1)\bigl((y^2 - 1)h_0 - E_0 y M - E_0\bigr)\\
+&= \tfrac{1}{2}\Bigl[(y^4 + 3)h_0 - E_0(y^2 - 1) - E_0 y(y^2 + 1)M\Bigr].
+\end{align*}
+Inserting $h_0(\lambda) = -(n+\gamma)(n-1)!\,\theta^n$ and $E_0 = n(n-1)!\,\theta^n(\gamma - 1)$ factors out $-\theta^n(n-1)!$, which cancels $-\theta^n$ against~\eqref{eq:Fprime_exact} and yields~\eqref{eq:mu_exact}.
+
+\paragraph{Step 4: Universal high-Mach instability and $n = 2$ specialization.}
+For every $n \ge 2$, $\He_n$ has a largest positive root $r_n > 0$ (proved inductively via Rolle's theorem and the interlacing recurrence $\He_{k+1}(y) = y\He_k(y) - k\He_{k-1}(y)$), with $\He_{n-1}(r_n) > 0$. By parity $\He_k(-y) = (-1)^k \He_k(y)$, $-r_n$ is also a root of $\He_n$ with $\He_{n-1}(-r_n)^2 = \He_{n-1}(r_n)^2 > 0$. Setting
+\[
+D = 2n(2n+\gamma)\He_{n-1}(r_n)^2 > 0,
+\qquad
+C_0 = (n-1)!\bigl[(n+\gamma)(r_n^4 + 3) + n(\gamma - 1)(r_n^2 - 1)\bigr],
+\]
+and $S = n!\,|\gamma - 1|\,r_n(r_n^2 + 1) > 0$ (since $\gamma \neq 1$ and $r_n > 0$), choosing $y \in \{+r_n, -r_n\}$ so that $(\gamma - 1)y U = |\gamma - 1|\,r_n |U|$ gives
+\[
+\mu(U + \sigma y) = -1 + \frac{C_0 + S\,|U|/\sigma}{D} > 0
+\qquad \text{whenever } \frac{|U|}{\sigma} > M_0(n,\gamma) := \frac{D + |C_0|}{S} > 0.
+\]
+Finally, for $n = 2$, $\He_2(y) = y^2 - 1$ has roots $y = \pm 1$ with $\He_1(\pm 1)^2 = 1$, so~\eqref{eq:mu_exact} reduces directly to
+\[
+\mu(U \pm \sigma) = -1 + \frac{4(2+\gamma) \pm 4(\gamma - 1)(U/\sigma)}{4(4+\gamma)} = \frac{-2 \pm (U/\sigma)(\gamma - 1)}{4 + \gamma},
+\]
+proving~\eqref{eq:mu_n2}. \hfill$\square$
+
+\section{Independent Numerical and Symbolic Verification}\label{sec:numerics}
+
+An independent Python~3 script (\texttt{verify\_hyqmom.py}) verifies Theorems~\ref{thm:stein}--\ref{thm:instability} directly from the raw $(2n+1)\times(2n+1)$ companion matrices $A(\mathbf{M})$ and BGK source Jacobians $S_{\mathbf{M}}$:
+\begin{enumerate}
+\item \textbf{Theorem~\ref{thm:stein}}: Random monic polynomials of degrees $5, 7, 9$ satisfy~\eqref{eq:stein1}--\eqref{eq:stein2} with maximum error $5.46 \times 10^{-12}$ and $7.28 \times 10^{-12}$.
+\item \textbf{Theorems~\ref{thm:obstruction}--\ref{thm:rigidity}}: SymPy confirms~\eqref{eq:hyqmom_expect} identically for $n = 1,\dots,6$. Singular value decomposition of the $3(2n-2)\times(2n+1)$ Condition~(III) matrix for $K = (LP)^T D (LP)$ confirms rank $2n$ (unique 1D kernel with strictly positive weights $\omega_i > 0$) at $\gamma = 1$, and full column rank $2n+1$ (zero kernel) for all $\gamma \in \{-0.5, 0, 0.5, 2.0\}$ at both $U = 0$ and $U = 1.3$ across $n = 2,3,4,5$.
+\item \textbf{Theorem~\ref{thm:instability}}: Across $n \in \{2,3,4,5,6\}$ and $\gamma \in \{-0.5, 0.5, 1.0, 2.5\}$ at $(U,\theta)=(1.7, 1.44)$, \eqref{eq:mu_exact} matches direct eigenvalues of $S_{\mathbf{M}} + i\xi A(\mathbf{M})$ at $\xi = 10^4$ to maximum absolute error $3.44 \times 10^{-8}$. Table~\ref{tab:thresholds} reports exact critical Mach thresholds $M_{\mathrm{crit}}(n,\gamma)$ on the $\pm r_n$ branch and rest-state instability growth rates for $-2n < \gamma < -n$.
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\caption{Exact $Q_n$-branch instability thresholds $M_{\mathrm{crit}}(n,\gamma) = \max(0, (D-C_0)/S)$ verified against full-matrix eigenvalues of $S_{\mathbf{M}} + i\xi A(\mathbf{M})$ ($\xi = 10^4$, $\theta = 1$), plus rest-state ($U = 0$) instability on the $R_{n+1}$-branch for $-2n < \gamma < -n$.}
+\label{tab:thresholds}
+\small
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+\multicolumn{4}{c}{$Q_n$-branch high-Mach instability ($\gamma > -n$)} & \multicolumn{2}{c}{Rest-state $U=0$ ($-2n < \gamma < -n$)} \\
+\cmidrule(r){1-4} \cmidrule(l){5-6}
+$(n,\gamma)$ & $r_n$ & $M_{\mathrm{crit}}$ & $\max\re z$ at $M_{\mathrm{crit}}+0.5$ & $(n,\gamma)$ & $\max\re z$ at $U=0$ \\
+\midrule
+$(2, 0.5)$ & $1.00000$ & $4.00000$ & $+0.29475$ & $(2, -3.0)$ & $+1.75000$ \\
+$(2, 2.0)$ & $1.00000$ & $2.00000$ & $+0.08333$ & $(2, -2.5)$ & $+0.93333$ \\
+$(3, 0.5)$ & $1.73205$ & $3.75278$ & $+0.06662$ & $(3, -4.5)$ & $+2.15566$ \\
+$(3, 2.0)$ & $1.73205$ & $1.44338$ & $+0.10825$ & $(4, -6.0)$ & $+1.02843$ \\
+$(4, 0.5)$ & $2.33441$ & $7.71558$ & $+0.16566$ & & \\
+$(4, 2.0)$ & $2.33441$ & $3.68595$ & $+0.06907$ & & \\
+$(5, 0.5)$ & $2.85697$ & $22.92784$ & $+3225.22028$ & & \\
+$(5, 2.0)$ & $2.85697$ & $12.29169$ & $+2.30550$ & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Pure Lean 4.36.0 Formalization}
+
+All main results (Theorems~\ref{thm:stein}--\ref{thm:instability} and all auxiliary lemmas on real complete ordered fields, polynomial algebra, shifted Hermite orthogonality, interlacing Hermite roots, and Horner quotients) have been formalized from scratch in \textbf{pure Lean~4.36.0} with \emph{zero external dependencies} (zero Mathlib). The project compiles cleanly via \texttt{lake build} (14/14 jobs, 0 errors, 0 warnings), contains zero \texttt{sorry}, \texttt{admit}, custom \texttt{axiom}, \texttt{native\_decide}, or \texttt{unsafe} declarations, and passes \texttt{\#print axioms} auditing with only Lean's standard core axioms (\texttt{[propext, Classical.choice, Quot.sound]} for Theorems~\ref{thm:obstruction}--\ref{thm:instability}, and constructive \texttt{[propext, Quot.sound]} for Theorem~\ref{thm:stein}).
+
+\begin{table}[ht]
+\centering
+\caption{Structure of the pure Lean~4.36.0 formalization (\texttt{lean\_hyqmom/}).}
+\label{tab:lean}
+\small
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Module & Lines & Thms & Contents \\
+\midrule
+\texttt{HyQMOM/RealField.lean}       &   978 & 141 & Complete ordered field, \texttt{rSqrt}, IVT, \texttt{finSum} \\
+\texttt{HyQMOM/PolyField.lean}       &   519 &  55 & Polynomial ring, derivative, Horner basis $f_j$ \\
+\texttt{HyQMOM/GaussianHermite.lean} &   791 &  31 & Gaussian moments, Stein lemma, $Q_n$, $\He_n$ root \\
+\texttt{HyQMOM/SteinIdentities.lean} &   449 &  11 & Theorems~\ref{thm:stein} \&~\ref{thm:obstruction} (Stein identities, obstruction) \\
+\texttt{HyQMOM/MainTheorems.lean}    & 1{,}123 &  23 & Theorems~\ref{thm:rigidity} \&~\ref{thm:instability} (rigidity, $\mu$, instability) \\
+\texttt{HyQMOM.lean}                 &     5 &   0 & Root umbrella module importing all five modules \\
+\midrule
+\textbf{Total}                       & \textbf{3{,}865} & \textbf{261} & \textbf{14/14 \texttt{lake build}, 0 \texttt{sorry}, core axioms only} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{ZCHY2024}
+R.~Zhang, Y.~Chen, Q.~Huang, and W.-A.~Yong,
+\emph{Dissipativeness of the hyperbolic quadrature method of moments for kinetic equations},
+preprint \href{https://arxiv.org/abs/2406.13931}{\texttt{arXiv:2406.13931}} (2024).
+
+\bibitem{FoxLaurent2022}
+R.~O.~Fox and F.~Laurent,
+\emph{Hyperbolic quadrature method of moments for the one-dimensional kinetic equation},
+SIAM J.\ Appl.\ Math.\ \textbf{82} (2022), 750--771 (\href{https://arxiv.org/abs/2103.10138}{\texttt{arXiv:2103.10138}}).
+
+\bibitem{vanderSman2021}
+R.~G.~M.~van der Sman,
+\emph{Hyperbolic quadrature method of moments for the one-dimensional Boltzmann--BGK equation},
+Phys.\ Rev.\ E \textbf{103} (2021), 053304.
+
+\bibitem{YuanFox2011}
+C.~Yuan and R.~O.~Fox,
+\emph{Conditional quadrature method of moments for kinetic equations},
+J.\ Comput.\ Phys.\ \textbf{230} (2011), 8216--8246.
+
+\bibitem{Yong1999}
+W.-A.~Yong,
+\emph{Singular perturbations of first-order hyperbolic systems with stiff source terms},
+J.\ Differential Equations \textbf{155} (1999), 89--132.
+
+\bibitem{Yong2004}
+W.-A.~Yong,
+\emph{Entropy and global existence for hyperbolic balance laws},
+Arch.\ Ration.\ Mech.\ Anal.\ \textbf{172} (2004), 247--266.
+\end{thebibliography}
+
+\end{document}

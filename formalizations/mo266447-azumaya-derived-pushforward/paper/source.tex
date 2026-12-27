@@ -1,0 +1,220 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\Coh}{\operatorname{Coh}}
+\newcommand{\QCoh}{\operatorname{QCoh}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\RHom}{\mathbb{R}\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\gldim}{\operatorname{gldim}}
+\newcommand{\trd}{\operatorname{trd}}
+\newcommand{\tr}{\operatorname{tr}}
+
+\title{Restriction of Scalars from an Azumaya Algebra:\\
+Preservation of Perfect, Compact, and Dualizable Objects\\
+{\large (Complete Resolution of MathOverflow 266447)}}
+\author{Formalized in Lean 4.36.0 (Pure \texttt{Init})}
+\date{December 11, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a complete resolution of MathOverflow 266447 across all algebraic, dualizability, and geometric questions.
+In the algebraic setting of an associative unital $R$-algebra $A$ over a commutative ring $R$, the derived restriction of scalars $\mathbb{R}\pi_* = \pi_* : \mathcal{D}(\Mod(A)) \to \mathcal{D}(\Mod(R))$ preserves perfection/compactness if and only if $\pi_* A \in \Perf(R)$, whereas reflection ($\pi_* M \in \Perf(R) \implies M \in \Perf(A)$) fails in general even for finite-dimensional Frobenius algebras such as $A = k[x]/(x^2)$. We prove that both preservation and reflection hold whenever $A$ is finitely generated projective and homologically smooth over $R$---in particular for every separable finitely generated projective $R$-algebra, hence every Azumaya $R$-algebra---via an explicit chain-level retract $\rho \circ \sigma = \id_M$ of $M$ inside $(\pi_* M) \otimes_R A$. For finite-dimensional $k$-algebras over a field $k$, the equivalence $M \in \Perf(A) \iff \pi_* M \in \Perf(k)$ holds if and only if $\gldim(A) < \infty$. We clarify the non-commutative Hom-tensor characterization of dualizability and prove its descent for Azumaya algebras both via compactness and directly via symmetric Frobenius duality ($\trd_{A/R}$) and local $R$-splitting. Finally, for an Azumaya variety $(X, \mathcal{A}_X)$ over a field $k$, we prove that $\mathcal{P} \in \Perf(X, \mathcal{A}_X) \iff {\pi_X}_* \mathcal{P} \in \Perf(X)$ and $\mathcal{D}(\QCoh(X, \mathcal{A}_X))^c = \Perf(X, \mathcal{A}_X)$, using finite \v{C}ech descent and the coproduct-preserving right adjoint ${\pi_X}^! = \mathcal{A}_X^\vee \otimes_{\mathcal{O}_X} -$. All core algebraic theorems and counterexamples are machine-verified in pure \texttt{Init}-only Lean~4.36.0 (1,740 lines, 142 declarations, 0~\texttt{sorry}).
+\end{abstract}
+
+\section{Introduction and Summary of Answers}
+
+Let $(X, \mathcal{A}_X)$ be an Azumaya variety over a field $k$ (so $X$ is a finite-type $k$-scheme and $\mathcal{A}_X$ is a sheaf of Azumaya $\mathcal{O}_X$-algebras), with structure morphism $\pi_X : (X, \mathcal{A}_X) \to (X, \mathcal{O}_X)$. More algebraically, let $R$ be a commutative ring and $A$ an associative unital $R$-algebra via a central homomorphism $\phi : R \to Z(A)$, with restriction-of-scalars functor $\pi_* : \Mod(A) \to \Mod(R)$ on right modules.
+
+Since $\pi_*$ (respectively ${\pi_X}_*$) is exact, it preserves quasi-isomorphisms and arbitrary direct sums, so its derived functor $\mathbb{R}\pi_* : \mathcal{D}(\Mod(A)) \to \mathcal{D}(\Mod(R))$ is simply termwise restriction of scalars $\pi_*$. Our main results answer every part of MathOverflow 266447:
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textbf{(\arabic{enumi})}}
+\item \textbf{Algebraic Preservation and Reflection (Question 2):}
+For any ring $B$, compact objects in $\mathcal{D}(\Mod(B))$ coincide with perfect complexes $\Perf(B)$.
+The forward implication $M \in \Perf(A) \implies \pi_* M \in \Perf(R)$ holds if and only if $\pi_* A \in \Perf(R)$ (Theorem~\ref{thm:forward}).
+The converse $\pi_* M \in \Perf(R) \implies M \in \Perf(A)$ fails for $A = k[x]/(x^2)$ at $M = k$, even though $\pi_* A \cong k^2 \in \Perf(k)$ (Example~\ref{ex:dual-numbers}).
+Both directions hold whenever $A$ is finitely generated projective and homologically smooth over $R$ ($A \in \Perf(A \otimes_R A^{\mathrm{op}})$), and in particular for every Azumaya $R$-algebra (Theorem~\ref{thm:azumaya-equiv}). Over a field $k$ with $\dim_k A < \infty$, the equivalence holds if and only if $\gldim(A) < \infty$ (Theorem~\ref{thm:fdim-gldim}).
+
+\item \textbf{Dualizability / Hom-Tensor Evaluation (Remark):}
+For non-commutative $B$, $\mathcal{D}(\Mod(B))$ is not monoidal under $\otimes_B^{\mathbb{L}}$; the intrinsic condition is that the canonical evaluation map
+\[
+N \otimes_B^{\mathbb{L}} \RHom_B(M, B) \xrightarrow{\;\sim\;} \RHom_B(M, N)
+\]
+be an isomorphism for all $N \in \mathcal{D}(\Mod(B))$, which characterizes $\Perf(B) = \mathcal{D}(\Mod(B))^c$ (Proposition~\ref{prop:hom-tensor}). For an Azumaya $R$-algebra $A$, this descends directly via the symmetric Frobenius isomorphism $A \cong \Hom_R(A, R)$ induced by the reduced trace $\trd_{A/R}$ and the $R$-module splitting of $R \to A$ (Theorem~\ref{thm:direct-dual}).
+
+\item \textbf{Geometric Preservation and Compactness (Question 1):}
+For an Azumaya variety $(X, \mathcal{A}_X)$, $\mathcal{P}$ is Zariski-locally perfect over $\mathcal{A}_X$ if and only if ${\pi_X}_* \mathcal{P}$ is perfect over $\mathcal{O}_X$ (Theorem~\ref{thm:geom-perf}). Passing to the cocomplete derived category $\mathcal{D}(\QCoh(X, \mathcal{A}_X))$ (whereas $\mathcal{D}^b(\Coh(X, \mathcal{A}_X))$ lacks infinite coproducts), compact objects coincide with perfect complexes, and $\mathcal{K}$ is compact in $\mathcal{D}(\QCoh(X, \mathcal{A}_X))$ if and only if ${\pi_X}_* \mathcal{K}$ is compact in $\mathcal{D}(\QCoh(X))$ (Theorem~\ref{thm:geom-compact}).
+\end{enumerate}
+
+\section{The Algebraic Setting (Question 2)}
+
+Recall that for any unital ring $B$, $\Perf(B)$ denotes the full triangulated subcategory of $\mathcal{D}(\Mod(B))$ consisting of complexes quasi-isomorphic to bounded complexes of finitely generated projective right $B$-modules. It is a classical theorem (Rickard, Neeman) that $\Perf(B) = \mathcal{D}(\Mod(B))^c$, the full subcategory of compact objects in $\mathcal{D}(\Mod(B))$, and in particular $\Perf(B)$ is thick (closed under shifts, cones, and direct summands).
+
+\begin{theorem}[Forward Direction]\label{thm:forward}
+Let $A$ be an $R$-algebra. Then $\pi_*(\Perf(A)) \subseteq \Perf(R)$ if and only if $\pi_* A \in \Perf(R)$.
+\end{theorem}
+
+\begin{proof}
+$(\implies)$ Since $A \in \Perf(A)$, we have $\pi_* A \in \Perf(R)$.
+$(\Longleftarrow)$ Suppose $\pi_* A \in \Perf(R)$. Because $\pi_*$ is an exact triangulated functor and $\Perf(R)$ is thick in $\mathcal{D}(\Mod(R))$, the preimage $\mathcal{T} = \{ M \in \mathcal{D}(\Mod(A)) : \pi_* M \in \Perf(R) \}$ is a thick triangulated subcategory of $\mathcal{D}(\Mod(A))$ containing $A$. Since $\Perf(A)$ is the smallest thick subcategory containing $A$, $\Perf(A) \subseteq \mathcal{T}$.
+\end{proof}
+
+\begin{example}[Failure of Reflection for $\pi_* A \in \Perf(R)$]\label{ex:dual-numbers}
+Let $k$ be a field and $A = k[x]/(x^2)$. Then $\pi_* A \cong k^2 \in \Perf(k)$. Take the simple $A$-module $M = A/(x) \cong k$ in degree $0$. Clearly $\pi_* M \cong k \in \Perf(k)$. However, $M \notin \Perf(A)$ for two independent reasons:
+\begin{enumerate}
+\renewcommand{\labelenumi}{(\alph{enumi})}
+\item \emph{Unbounded $\Ext$:} $M$ admits the $2$-periodic free resolution $\cdots \xrightarrow{x} A \xrightarrow{x} A \xrightarrow{x} A \to k \to 0$ (since $\ker(x) = xA = \operatorname{im}(x)$). Applying $\Hom_A(-, k)$ kills every differential $x$, so $\Ext^i_A(k, k) \cong k \neq 0$ for all $i \ge 0$, whereas any $P^\bullet \in \Perf(A)$ satisfies $\Ext^i_A(P^\bullet, k) = 0$ for $i \gg 0$.
+\item \emph{Euler-characteristic parity:} Since $A$ is local of dimension $2$ over $k$, every finitely generated projective $A$-module is free of rank $r$, hence has even $k$-dimension $2r$. Thus any bounded complex $P^\bullet$ of finitely generated projective $A$-modules has even Euler characteristic $\chi_k(P^\bullet) = \sum_i (-1)^i \dim_k P^i \in 2\mathbb{Z}$, whereas $\chi_k(H^\bullet(M)) = \dim_k k = 1 \notin 2\mathbb{Z}$.
+\end{enumerate}
+\end{example}
+
+We now identify the exact hypotheses guaranteeing both directions. Recall that an $R$-algebra $A$ is \emph{separable} over $R$ if the multiplication map $\mu : A \otimes_R A^{\mathrm{op}} \to A$ splits as an $(A,A)$-bimodule map, equivalently if there exists a separability idempotent $e = \sum_{i=1}^m a_i \otimes b_i \in A \otimes_R A^{\mathrm{op}}$ such that $\sum_{i=1}^m a_i b_i = 1_A$ and $x e = e x$ (i.e.\ $\sum_i (x a_i) \otimes b_i = \sum_i a_i \otimes (b_i x)$) for all $x \in A$.
+
+\begin{theorem}[Separable Retract Theorem]\label{thm:sep-retract}
+Let $A$ be a separable $R$-algebra with separability idempotent $e = \sum_{i=1}^m a_i \otimes b_i$. For any right $A$-module $M$, define
+\[
+\sigma_M : M \longrightarrow (\pi_* M) \otimes_R A, \quad m \longmapsto \sum_{i=1}^m (m a_i) \otimes b_i,
+\qquad
+\rho_M : (\pi_* M) \otimes_R A \longrightarrow M, \quad m \otimes u \longmapsto m u.
+\]
+Then $\sigma_M$ and $\rho_M$ are natural right $A$-module homomorphisms satisfying $\rho_M \circ \sigma_M = \id_M$. Consequently, for every cochain complex $M^\bullet$ in $\mathbf{Ch}(\Mod(A))$, $M^\bullet$ is an explicit direct summand (retract) of $(\pi_* M^\bullet) \otimes_R A$ in $\mathbf{Ch}(\Mod(A))$.
+\end{theorem}
+
+\begin{proof}
+Right $A$-linearity of $\rho_M$ is immediate from associativity of the $A$-action on $M$. For $\sigma_M$, given $m \in M$ and $x \in A$, the centrality relation $\sum_i (x a_i) \otimes b_i = \sum_i a_i \otimes (b_i x)$ in $A \otimes_R A$ pushes forward along $u \otimes v \mapsto (mu) \otimes v$ to give
+\[
+\sigma_M(mx) = \sum_{i=1}^m (m x a_i) \otimes b_i = \sum_{i=1}^m (m a_i) \otimes (b_i x) = \sigma_M(m) \cdot x.
+\]
+Naturality of $\sigma_M$ and $\rho_M$ with respect to any right $A$-linear map $f : M \to N$ is immediate from $f(m a_i) = f(m) a_i$, so $\sigma_{M^\bullet}$ and $\rho_{M^\bullet}$ are cochain maps. Finally,
+\[
+(\rho_M \circ \sigma_M)(m) = \sum_{i=1}^m (m a_i) b_i = m \left(\sum_{i=1}^m a_i b_i\right) = m \cdot 1_A = m. \qedhere
+\]
+\end{proof}
+
+\begin{theorem}[Sufficient Condition and Azumaya Equivalence]\label{thm:azumaya-equiv}
+Let $A$ be an $R$-algebra that is finitely generated projective as an $R$-module and homologically smooth over $R$ (i.e.\ $A \in \Perf(A \otimes_R A^{\mathrm{op}})$). Then for all $M \in \mathcal{D}(\Mod(A))$,
+\[
+M \in \Perf(A) \quad \Longleftrightarrow \quad \pi_* M \in \Perf(R).
+\]
+In particular, this holds whenever $A$ is separable and finitely generated projective over $R$, hence for every Azumaya $R$-algebra.
+\end{theorem}
+
+\begin{proof}
+$(\implies)$ Since $A$ is finitely generated projective over $R$, $\pi_* A \in \Perf(R)$, so Theorem~\ref{thm:forward} applies.
+$(\Longleftarrow)$ Suppose $\pi_* M \in \Perf(R)$, so $\pi_* M \simeq P^\bullet$ in $\mathcal{D}(\Mod(R))$ for a bounded complex $P^\bullet$ of finitely generated projective $R$-modules. Because $A$ is $R$-projective (hence $R$-flat), $- \otimes_R A$ preserves quasi-isomorphisms, giving $(\pi_* M) \otimes_R A \simeq P^\bullet \otimes_R A \in \Perf(A)$.
+
+In the separable case, Theorem~\ref{thm:sep-retract} exhibits $M$ as a direct summand of $(\pi_* M) \otimes_R A \simeq P^\bullet \otimes_R A$ in $\mathcal{D}(\Mod(A))$, and thickness of $\Perf(A)$ yields $M \in \Perf(A)$. More generally, when $A \in \Perf(A \otimes_R A^{\mathrm{op}})$, the thick subcategory $\mathcal{C} = \{ B \in \mathcal{D}(A \otimes_R A^{\mathrm{op}}) : M \otimes_A^{\mathbb{L}} B \in \Perf(A) \}$ contains $A \otimes_R A^{\mathrm{op}}$ (since $M \otimes_A^{\mathbb{L}} (A \otimes_R A^{\mathrm{op}}) \simeq (\pi_* M) \otimes_R A \in \Perf(A)$), hence contains $A$, giving $M \simeq M \otimes_A^{\mathbb{L}} A \in \Perf(A)$.
+
+Finally, every Azumaya $R$-algebra $A$ is finitely generated projective over $R$ and separable over $R$ (because $A \otimes_R A^{\mathrm{op}} \xrightarrow{\sim} \operatorname{End}_R(A)$ is an Azumaya algebra, hence $A$ is projective over $A \otimes_R A^{\mathrm{op}}$).
+\end{proof}
+
+\begin{theorem}[Finite-Dimensional Algebras Over a Field]\label{thm:fdim-gldim}
+Let $k$ be a field and $A$ a finite-dimensional $k$-algebra. Then $M \in \Perf(A) \iff \pi_* M \in \Perf(k)$ holds for all $M \in \mathcal{D}(\Mod(A))$ if and only if $\gldim(A) < \infty$.
+\end{theorem}
+
+\begin{proof}
+$(\implies)$ Every finite-dimensional $A$-module $N$ satisfies $\pi_* N \in \Perf(k)$, hence $N \in \Perf(A)$, so $\operatorname{pd}_A(N) < \infty$. In particular, every simple $A$-module has finite projective dimension, whence $\gldim(A) < \infty$.
+$(\Longleftarrow)$ If $\gldim(A) < \infty$ and $\pi_* M \in \Perf(k)$, then $M$ has bounded cohomology with $\dim_k H^i(M) < \infty$ for all $i$. Each $H^i(M)$ lies in $\Perf(A)$ (as $\operatorname{pd}_A H^i(M) \le \gldim(A) < \infty$), so $M \in \Perf(A)$ by induction on the amplitude of $H^\bullet(M)$.
+\end{proof}
+
+Note that the upper-triangular matrix algebra $T_2(k) = \bigl(\begin{smallmatrix} k & k \\ 0 & k \end{smallmatrix}\bigr)$ is \emph{not} separable over $k$, yet $\gldim(T_2(k)) = 1 < \infty$, so $M \in \Perf(T_2(k)) \iff \pi_* M \in \Perf(k)$ still holds.
+
+\section{Dualizability and Hom-Tensor Evaluation (Remark)}
+
+For a non-commutative ring $B$ and right $B$-modules $M, N \in \mathcal{D}(\Mod(B))$, $\RHom_B(M, B)$ is a complex of \emph{left} $B$-modules, so $N \otimes_B^{\mathbb{L}} \RHom_B(M, B)$ is defined in $\mathcal{D}(\Mod(\mathbb{Z}))$ (or $\mathcal{D}(\Mod(R))$).
+
+\begin{proposition}\label{prop:hom-tensor}
+An object $M \in \mathcal{D}(\Mod(B))$ satisfies the natural isomorphism
+\begin{equation}\label{eq:hom-tensor}
+N \otimes_B^{\mathbb{L}} \RHom_B(M, B) \xrightarrow{\;\sim\;} \RHom_B(M, N)
+\end{equation}
+for all $N \in \mathcal{D}(\Mod(B))$ if and only if $M \in \Perf(B) = \mathcal{D}(\Mod(B))^c$.
+\end{proposition}
+
+\begin{proof}
+$(\Leftarrow)$ Both sides of~\eqref{eq:hom-tensor} are exact in $M$, commute with shifts, and agree for $M = B$ ($N \otimes_B^{\mathbb{L}} B \simeq N \simeq \RHom_B(B, N)$), hence agree for all $M \in \Perf(B)$.
+$(\Rightarrow)$ Setting $N = \bigoplus_{i \in I} N_i$, the left-hand side commutes with arbitrary coproducts, so $\RHom_B(M, \bigoplus_i N_i) \simeq \bigoplus_i \RHom_B(M, N_i)$. Taking $H^0$ shows $M$ is compact, hence perfect.
+\end{proof}
+
+\begin{theorem}[Direct Proof via Symmetric Frobenius Duality]\label{thm:direct-dual}
+Let $A$ be an Azumaya $R$-algebra with $\operatorname{rk}(A) \ge 1$ everywhere on $\Spec(R)$.
+\begin{enumerate}
+\renewcommand{\labelenumi}{(\alph{enumi})}
+\item The reduced trace $\trd_{A/R} : A \to R$ induces an $(A,A)$-bimodule isomorphism $A \xrightarrow{\sim} \Hom_R(A, R)$, $a \mapsto (b \mapsto \trd_{A/R}(ab))$, hence a natural isomorphism $\RHom_A(M, A) \cong \RHom_R(\pi_* M, R)$.
+\item The unit map $R \to A$ splits as an $R$-module monomorphism (even when $\operatorname{rk}(A)$ is not invertible in $R$).
+\item Consequently, $M$ satisfies~\eqref{eq:hom-tensor} over $A$ if and only if $\pi_* M$ satisfies~\eqref{eq:hom-tensor} over $R$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Étale-locally $A \cong M_n(R)$, where $\trd_{A/R}$ is the matrix trace $\tr(AB) = \tr(BA)$ with explicit inverse $f \mapsto \sum_{i,j} f(E_{j,i}) E_{i,j}$; by étale descent, $a \mapsto \trd_{A/R}(a \cdot -)$ is an $(A,A)$-bimodule isomorphism globally. Since $A$ is $R$-projective, adjunction gives $\RHom_A(M, A) \cong \RHom_A(M, \RHom_R(A, R)) \cong \RHom_R(\pi_* M, R)$.
+(b) At every maximal ideal $\mathfrak{m} \subset R$, $1 \notin \mathfrak{m} A_{\mathfrak{m}}$ (since $A_{\mathfrak{m}}/\mathfrak{m}A_{\mathfrak{m}} \neq 0$), so $1$ extends to an $R_{\mathfrak{m}}$-basis of $A_{\mathfrak{m}}$ by Nakayama's lemma. Hence $A/R$ is finitely presented and locally free, therefore projective over $R$, splitting $0 \to R \to A \to A/R \to 0$.
+(c) By Proposition~\ref{prop:hom-tensor} and Theorem~\ref{thm:azumaya-equiv}, the equivalence holds immediately; alternatively, using (a) and Theorem~\ref{thm:sep-retract}, if $\pi_* M$ satisfies~\eqref{eq:hom-tensor} over $R$, then $(\pi_* M) \otimes_R A$ and its direct summand $M$ satisfy~\eqref{eq:hom-tensor} over $A$; conversely, testing~\eqref{eq:hom-tensor} at $N = L \otimes_R A$ and projecting via (b) recovers~\eqref{eq:hom-tensor} for $\pi_* M$ at $L$.
+\end{proof}
+
+Over $A = k[x]/(x^2)$,~\eqref{eq:hom-tensor} fails for $M = N = k$: $\RHom_A(k, A) \simeq k[0]$, so $k \otimes_A^{\mathbb{L}} \RHom_A(k, A) \simeq k \otimes_A^{\mathbb{L}} k$ has nonzero homology $\Tor_i^A(k,k) \cong k$ in all degrees $-i \le 0$, whereas $\RHom_A(k, k)$ has cohomology $\Ext^i_A(k,k) \cong k$ in all degrees $i \ge 0$.
+
+\section{The Geometric Setting (Question 1)}
+
+Let $(X, \mathcal{A}_X)$ be an Azumaya variety over a field $k$. Because ${\pi_X}_* : \QCoh(X, \mathcal{A}_X) \to \QCoh(X)$ is exact, $\mathbb{R}{\pi_X}_* = {\pi_X}_*$ termwise and commutes with restriction to any Zariski open $U \subseteq X$: $({\pi_X}_* \mathcal{P})|_U \cong {\pi_U}_*(\mathcal{P}|_U)$.
+
+\begin{theorem}[Preservation and Reflection of Geometric Perfection]\label{thm:geom-perf}
+An object $\mathcal{P} \in \mathcal{D}(\QCoh(X, \mathcal{A}_X))$ (or $\mathcal{D}^b(\Coh(X, \mathcal{A}_X))$) is perfect if and only if ${\pi_X}_* \mathcal{P} \in \mathcal{D}(\QCoh(X))$ is perfect.
+\end{theorem}
+
+\begin{proof}
+$(\implies)$ If $\mathcal{P}|_U$ is quasi-isomorphic on a Zariski open $U$ to a bounded complex $\mathcal{E}^\bullet$ of locally projective $\mathcal{A}_U$-modules of finite rank, then by Kuznetsov's Lemma~10.4 each ${\pi_U}_* \mathcal{E}^i$ is locally free of finite rank over $\mathcal{O}_U$. By exactness of ${\pi_U}_*$, $({\pi_X}_* \mathcal{P})|_U \simeq {\pi_U}_* \mathcal{E}^\bullet$ is perfect on $U$.
+$(\Longleftarrow)$ Conversely, suppose ${\pi_X}_* \mathcal{P} \in \Perf(X)$. For any affine Zariski open $U = \Spec R \subseteq X$, $A = \mathcal{A}_X(U)$ is an Azumaya $R$-algebra and ${\pi_U}_*(\mathcal{P}|_U) \in \Perf(R)$. By Theorem~\ref{thm:azumaya-equiv}, $\mathcal{P}|_U \in \Perf(A)$, so $\mathcal{P}|_U$ is quasi-isomorphic to a bounded complex of finitely generated projective $A$-modules (locally projective $\mathcal{A}_U$-modules of finite rank). Covering $X$ by affine opens shows $\mathcal{P} \in \Perf(X, \mathcal{A}_X)$.
+\end{proof}
+
+\begin{remark}[$\mathcal{D}^b(\Coh)$ versus $\mathcal{D}(\QCoh)$]
+Infinite coproducts do not exist in $\mathcal{D}^b(\Coh(X, \mathcal{A}_X))$, so compactness is properly formulated in the cocomplete unbounded derived category $\mathcal{D}(\QCoh(X, \mathcal{A}_X))$ (which contains $\mathcal{D}^b(\Coh(X, \mathcal{A}_X))$ as a full subcategory since $X$ is Noetherian).
+\end{remark}
+
+\begin{theorem}[Compactness = Perfection and Preservation of Compactness]\label{thm:geom-compact}
+For an Azumaya variety $(X, \mathcal{A}_X)$:
+\begin{enumerate}
+\renewcommand{\labelenumi}{(\alph{enumi})}
+\item $\mathcal{D}(\QCoh(X, \mathcal{A}_X))^c = \Perf(X, \mathcal{A}_X)$.
+\item An object $\mathcal{K} \in \mathcal{D}(\QCoh(X, \mathcal{A}_X))$ is compact if and only if ${\pi_X}_* \mathcal{K} \in \mathcal{D}(\QCoh(X))$ is compact.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+First, suppose $\mathcal{P} \in \Perf(X, \mathcal{A}_X)$. Since $X$ is quasi-compact and separated, $X$ has a finite affine open cover $\{U_r\}_{r=1}^m$ whose intersections $U_{r_0\dots r_p} = \Spec R_{r_0\dots r_p}$ are affine. For any family $\{\mathcal{F}_i\}_{i \in I}$, $\RHom_{\mathcal{A}_X}(\mathcal{P}, \bigoplus_i \mathcal{F}_i)$ is the finite homotopy limit of $\RHom_{\mathcal{A}_{U_{r_0\dots r_p}}}(\mathcal{P}|_{U_{r_0\dots r_p}}, \bigoplus_i \mathcal{F}_i|_{U_{r_0\dots r_p}})$ over the \v{C}ech nerve. On each affine intersection, $\mathcal{P}|_{U_{r_0\dots r_p}} \in \Perf(\mathcal{A}_X(U_{r_0\dots r_p}))$ is compact; since finite homotopy limits commute with arbitrary direct sums, $\mathcal{P}$ is compact in $\mathcal{D}(\QCoh(X, \mathcal{A}_X))$.
+
+Conversely, ${\pi_X}_*$ admits the right adjoint ${\pi_X}^! = \mathcal{H}om_{\mathcal{O}_X}(\mathcal{A}_X, -) \cong \mathcal{A}_X^\vee \otimes_{\mathcal{O}_X} -$. Because $\mathcal{A}_X$ is locally free of finite rank over $\mathcal{O}_X$, ${\pi_X}^!$ is exact and commutes with arbitrary direct sums. Therefore its left adjoint ${\pi_X}_*$ preserves compact objects: if $\mathcal{K} \in \mathcal{D}(\QCoh(X, \mathcal{A}_X))^c$, then ${\pi_X}_* \mathcal{K} \in \mathcal{D}(\QCoh(X))^c = \Perf(X)$ (by Bondal--van den Bergh / Neeman). By Theorem~\ref{thm:geom-perf}, $\mathcal{K} \in \Perf(X, \mathcal{A}_X)$. Thus $\mathcal{D}(\QCoh(X, \mathcal{A}_X))^c = \Perf(X, \mathcal{A}_X)$, and (b) follows immediately from (a) and Theorem~\ref{thm:geom-perf}.
+\end{proof}
+
+\section{Formalization and Independent Verification}
+
+The algebraic core of our resolution is formalized in pure \texttt{Init}-only Lean~4.36.0 (\texttt{MO266447Lean}, 5 modules, 1,740 lines, 142 declarations, \texttt{autoImplicit = false}, \texttt{warningAsError = true}, 0~\texttt{sorry}, 0~warnings, 0~\texttt{native\_decide}, depending only on \texttt{[propext, Classical.choice, Quot.sound]}):
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+\item \texttt{RingMod.lean}: commutative rings, unital $R$-algebras, right modules, $\pi_*$, cochain complexes, and retracts.
+\item \texttt{Separable.lean}: quotient construction of $M \otimes_R A$, separable $R$-algebras, and Theorem~\ref{thm:sep-retract} (\texttt{separable\_complex\_retract}).
+\item \texttt{MatrixAzumaya.lean}: $M_n(R)$ ($n \ge 1$) separability (\texttt{matSepAlg}), symmetric Frobenius trace duality (\texttt{frobPsi\_frobPhi}), and $R$-splitting (\texttt{proj00\_phi}) valid in all characteristics.
+\item \texttt{DualNumbers.lean}: $k[x]/(x^2)$ counterexample, $2$-periodic resolution, vanishing of $\Hom_A(x, k)$, and Euler-characteristic parity obstruction.
+\item \texttt{MO266447Lean.lean}: master theorem \texttt{mo\_266447\_summary}.
+\end{itemize}
+An independent Python~3 script \texttt{verify\_mo266447.py} passes 5/5 computational checks across $M_n(\mathbb{Z}/m\mathbb{Z})$ (including $\operatorname{char} \mid n$), $M_n(\mathbb{Q})$, $\mathbb{Q}[x]/(x^2)$, and $T_2(\mathbb{Q})$.
+
+\end{document}

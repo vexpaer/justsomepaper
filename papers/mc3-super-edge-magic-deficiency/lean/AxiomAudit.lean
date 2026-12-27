@@ -1,0 +1,12 @@
+import MC3SuperEdgeMagic
+
+#print axioms MC3SuperEdgeMagic.even_mC3_no_SEMT
+#print axioms MC3SuperEdgeMagic.muSInfinite_even_mC3
+#print axioms MC3SuperEdgeMagic.refutation_4r_C3
+#print axioms MC3SuperEdgeMagic.muSZero_odd_mC3
+#print axioms MC3SuperEdgeMagic.mC3_complete_characterization
+#print axioms MC3SuperEdgeMagic.mC3_muSZero_iff_odd
+#print axioms MC3SuperEdgeMagic.muSInfinite_mod4_eq_2
+#print axioms MC3SuperEdgeMagic.even_edges_not_muSZero
+#print axioms MC3SuperEdgeMagic.witness_4C4_K1_muSOne
+#print axioms MC3SuperEdgeMagic.witness_4C5_K1_muSOne

@@ -1,0 +1,358 @@
+"""Exact replay: displaced fifth defects, vanishing sixth-scale blocks, all H=6 sign probes."""
+from random import Random
+
+import numpy as np
+from scipy.sparse import csr_matrix
+from scipy.sparse.csgraph import maximum_bipartite_matching
+
+
+def fixture(s,H):
+    q=s*s
+    nr=next(a for a in range(2,s) if all(a!=x*x%s for x in range(s)))
+    add=[[(a%s+b%s)%s+s*((a//s+b//s)%s) for b in range(q)] for a in range(q)]
+    mul=[[(a%s*(b%s)+nr*(a//s)*(b//s))%s
+          +s*((a%s*(b//s)+(a//s)*(b%s))%s) for b in range(q)] for a in range(q)]
+    neg=[next(b for b in range(q) if add[a][b]==0) for a in range(q)]
+    inv=[0]+[row.index(1) for row in mul[1:]]
+    def norm(v):
+        a=inv[next(a for a in v if a)]
+        return tuple(mul[a][b] for b in v)
+    vv=[(1,a,b) for a in range(q) for b in range(q)]+[(0,1,b) for b in range(q)]+[(0,0,1)]
+    ix={v:i for i,v in enumerate(vv)}
+    n=len(vv)
+    def incident(v):
+        i=next(i for i in range(3) if v[i])
+        j,k=[j for j in range(3) if j!=i]
+        for u,w in [(1,t) for t in range(q)]+[(0,1)]:
+            t=[0]*3
+            t[j],t[k]=u,w
+            t[i]=neg[mul[inv[v[i]]][add[mul[v[j]][u]][mul[v[k]][w]]]]
+            yield ix[norm(t)]
+    A=[set(incident(v)) for v in vv]
+    baer={i for i,v in enumerate(vv) if max(v)<s}
+    rng=Random(101+s)
+    def dot(x,y):
+        return add[add[mul[x[0]][y[0]]][mul[x[1]][y[1]]]][mul[x[2]][y[2]]]
+    def cross(x,y):
+        return tuple(add[mul[x[(i+1)%3]][y[(i+2)%3]]]
+                        [neg[mul[x[(i+2)%3]][y[(i+1)%3]]]] for i in range(3))
+    def image(cols,v):
+        return ix[norm(tuple(dot(row,v) for row in zip(*cols)))]
+    # Disjoint Baer images, one for each oriented odd-lag probe.
+    odd_count=2*len(range(3,H+1,2))
+    planes=[(baer,baer)]
+    PP=set(baer); LL=set(baer)
+    while len(planes)<odd_count:
+        for _ in range(30000):
+            cols=[tuple(rng.randrange(q) for _ in range(3)) for _ in range(3)]
+            dual=[cross(cols[(i+1)%3],cols[(i+2)%3]) for i in range(3)]
+            if not dot(cols[0],dual[0]): continue
+            Ps={image(cols,vv[k]) for k in baer}
+            Ls={image(dual,vv[k]) for k in baer}
+            if not Ps&PP and not Ls&LL: break
+        else: raise AssertionError('no disjoint image found')
+        planes.append((Ps,Ls));PP|=Ps;LL|=Ls
+    f={}; used=set(); rules=[]; cubic=[]; probes=[]
+    join=lambda x,y: next(iter(A[x]&A[y]))
+    def reserve(x,l):
+        assert x not in f and l not in used and l in A[x]
+        assert x not in PP and l not in LL
+        f[x]=l; used.add(l); return x
+    def pick(S): return rng.choice(sorted(S))
+    # Two negative fifth flags, opposite observed orientations.
+    # Reserve ALL endpoints before any of their projection packages.
+    families=[]
+    for flip in (0,1):
+        if not flip:
+            B=pick(set(range(n))-LL-used)
+            j=pick(A[B]-PP-f.keys())
+            C=pick(A[j]-LL-used-{B})
+            i=pick(A[B]-PP-f.keys()-{j})
+            z=pick(A[C]-PP-f.keys()-{j}-
+                   {next(iter(A[C]&A[l])) for l in A[i]&(LL|used)})
+            AL=join(i,z)
+            w=pick(A[AL]-PP-f.keys()-{i,z}-
+                   {next(iter(A[AL]&A[l])) for l in A[j]&(LL|used)})
+            D=join(j,w)
+        else:
+            AL=pick(set(range(n))-LL-used)
+            i,j,z=rng.sample(sorted(A[AL]-PP-f.keys()),3)
+            B=pick(A[j]-LL-used-{AL})
+            C=pick(A[z]-LL-used-{AL,B})
+            p=next(iter(A[B]&A[C]))
+            L=join(i,p)
+            w=pick(A[L]-PP-f.keys()-{i,p}-
+                   {next(iter(A[L]&A[l])) for l in A[j]&(LL|used|{AL,B,C})})
+            D=join(j,w)
+        assert len({AL,B,C,D})==4 and not {AL,B,C,D}&(LL|used)
+        E=pick(set(range(n))-LL-used-A[i]-A[j]-A[z]-A[w])
+        zz=pick(A[E]-PP-f.keys()-A[AL]-A[B]-A[C]-A[D])
+        ww=pick(set(range(n))-PP-f.keys()-A[AL]-A[B]-A[C]-A[D]-A[E])
+        F=pick(A[ww]-LL-used-A[i]-A[j]-A[z]-A[w]-A[zz])
+        for x,l in [(i,AL),(j,B),(z,C),(w,D),(zz,E),(ww,F)]: reserve(x,l)
+        # Additional reserved defects: x on C but not the other row template;
+        # yline in the pencil at w but not the other column template.
+        x=pick(A[C]-PP-f.keys()-A[E]-A[D]-A[F]-A[AL]-A[B])
+        lx=pick(A[x]-LL-used-A[i]-A[j])
+        reserve(x,lx)
+        yl=pick(A[w]-LL-used-A[ww]-A[z]-A[zz])
+        y=pick(A[yl]-PP-f.keys()-A[AL]-A[B])
+        reserve(y,yl)
+        x2=pick(set(range(n))-PP-f.keys()-A[C]-A[E]-A[F]-A[D])
+        lx2=pick(A[x2]-LL-used-A[i]-A[j])
+        reserve(x2,lx2)
+        yl2=pick(set(range(n))-LL-used-A[w]-A[ww]-A[z]-A[zz])
+        y2=pick(A[yl2]-PP-f.keys()-A[AL]-A[B])
+        reserve(y2,yl2)
+        families.append((flip,i,j,z,w,zz,ww,AL,B,C,D,E,F,x,yl,x2,yl2))
+    def add(x,l):
+        if x in f or l in used:return
+        assert l in A[x]
+        f[x]=l;used.add(l)
+    for flip,i,j,z,w,zz,ww,AL,B,C,D,E,F,x,yl,x2,yl2 in families:
+        for x in sorted(A[C]):
+            if x!=z:add(x,join(i,x))
+        for x in sorted(A[B]):
+            if x!=j:add(x,join(w,x))
+        for x in sorted(A[E]):add(x,join(j,x))
+        for x in sorted(A[AL]):add(x,join(ww,x))
+    for flip,i,j,z,w,zz,ww,AL,B,C,D,E,F,x,yl,x2,yl2 in families:
+        for p in (i,j):
+            for l in sorted(A[p]-used):add(pick(A[l]-f.keys()),l)
+    for flip,i,j,z,w,zz,ww,AL,B,C,D,E,F,x,yl,x2,yl2 in families:
+        for L in (AL,B):
+            for x in sorted(A[L]-f.keys()):add(x,pick(A[x]-used))
+    tests=set();high_tests=set()
+    for flip,i,j,z,w,zz,ww,AL,B,C,D,E,F,x,yl,x2,yl2 in families:
+        high_tests.update(((x,D),(x2,F),(z,yl),(zz,yl2)))
+        tests.update((p,L) for p in (z,zz) for L in (D,F))
+        # Also audit cubic low tests, excluding the two intentional prior projections.
+        for p,L in [(i,C),(j,E)]:
+            u={a for a,l in f.items() if l in A[p]}^A[L]
+            tests.update((a,L) for a in u for L in (AL,B) if (a,L) not in ((w,B),(ww,AL)))
+        for p,L in [(i,C),(j,E)]:
+            u={x for x,l in f.items() if l in A[p]}^A[L]
+            tests.update((x,l) for x in u for l in [D,F])
+        for p,L in [(ww,AL),(w,B)]:
+            v={f[x] for x in A[L]}^A[p]
+            tests.update((x,l) for x in [z,zz] for l in v)
+    tests-=high_tests
+    for z,D in high_tests:
+        for x in sorted(A[D]):add(x,join(z,x))
+    test_points={p for p,l in tests}; test_lines={l for p,l in tests}
+    forbidden_map={}
+    for p,L in tests:
+        for x in A[L]-{p}:
+            for l in A[x]&A[p]-{L}: forbidden_map.setdefault(x,set()).add(l)
+    def forbidden(x,l):return l in forbidden_map.get(x,())
+    def fresh(predecessor=None,avoid=set()):
+        x=pick(set(range(n))-f.keys()-PP-test_points-avoid)
+        forbidden=set() if predecessor is None else A[predecessor]
+        return reserve(x,pick(A[x]-used-LL-test_lines-forbidden))
+    plane_id=0
+    for h in range(3,H+1):
+        for rev in (0,1):
+            a=fresh(); R=f[a]
+            S=pick(A[a]-used-LL-test_lines)
+            candidates=A[S]-PP-test_points-f.keys()-A[R]
+            # For the exceptional reverse cubic, its Baer line and
+            # the Baer point of R must not be incident.
+            if h==3 and rev:
+                BP,BL=planes[plane_id]
+                bR=next(iter(A[R]&BP))
+                candidates={b for b in candidates if next(iter(A[b]&BL)) not in A[bR]}
+            b=reserve(pick(candidates),S)
+            i,j=(b,a) if rev else (a,b)
+            if h%2==0:
+                chain=[i]
+                for _ in range(h//2-1):
+                    chain.append(fresh(chain[-1],A[f[j]]))
+                chain.append(j)
+                rules.extend(zip(chain,chain[1:]))
+            else:
+                m=(h-3)//2
+                BP,BL=planes[plane_id];plane_id+=1
+                if m==0:
+                    z=i
+                else:
+                    # Cubic splice is forward z -> j, while the
+                    # original observed orientation is chosen above.
+                    z=pick(A[f[j]]-PP-test_points-f.keys())
+                    reserve(z,pick(A[z]-LL-test_lines-used-A[i]))
+                    chain=[i]
+                    for _ in range(m-1):
+                        chain.append(fresh(chain[-1],A[f[z]]))
+                    chain.append(z)
+                    rules.extend(zip(chain,chain[1:]))
+                cubic.append((z,j,BP,BL))
+            chain=[j]
+            for _ in range(H//2):
+                chain.append(fresh(chain[-1]))
+            rules.extend(zip(chain,chain[1:]))
+            probes.append((a,b,h,rev))
+    assert len({x for x,y in rules}|{x for x,y,_,_ in cubic})==len(rules)+len(cubic)
+    assert len({y for x,y in rules}|{y for x,y,_,_ in cubic})==len(rules)+len(cubic)
+    packages=[]
+    for x,y,BP,BL in cubic:
+        by=next(iter(A[f[y]]&BP))
+        lx=next(iter(A[x]&BL))
+        assert lx not in A[by]
+        packages.extend((next(iter(A[l]&BP)),l) for l in A[x] if l not in BL)
+        packages.extend((a,next(iter(A[a]&BL))) for a in A[f[y]] if a!=by)
+    for x,y in rules:
+        assert f[y] not in A[x]
+        packages.extend((a,join(x,a)) for a in A[f[y]])
+    for x,l in packages:
+        if x not in f and l not in used and not forbidden(x,l):
+            assert l in A[x]
+            f[x]=l; used.add(l)
+    left=[x for x in range(n) if x not in f]
+    right=sorted(set(range(n))-used)
+    ri={x:i for i,x in enumerate(right)}
+    ptr=[0]; ind=[]
+    for x in left:
+        ind.extend(ri[l] for l in sorted(A[x]) if l in ri and not forbidden(x,l))
+        ptr.append(len(ind))
+    R=csr_matrix((np.ones(len(ind),dtype=np.int8),ind,ptr),shape=(len(left),len(right)))
+    m=maximum_bipartite_matching(R,perm_type='column')
+    assert min(m)>=0
+    for x,v in zip(left,m): f[x]=right[v]
+    assert len(f)==n and len(set(f.values()))==n and all(l in A[x] for x,l in f.items())
+    P={l:x for x,l in f.items()}
+    idx=[];pN=[0]
+    for x in range(n):
+        idx.extend(P[l] for l in sorted(A[x]));pN.append(len(idx))
+    N=csr_matrix((np.ones(len(idx),dtype=np.int64),idx,pN),shape=(n,n))
+    high_loss=max(q+1-sum(f[a] in A[x] for a in A[y]) for x,y in high_tests)
+    low_count=max(sum(f[a] in A[x] for a in A[y]) for x,y in tests)
+    assert 0<=high_loss<=2*(len(rules)+len(cubic)+len(probes)*(H+2)+30)
+    assert low_count<=2*(len(rules)+len(cubic)+len(probes)*(H+2)+30)
+    print(s,'high two-step loss',high_loss,'maximum forbidden test paths',low_count,flush=True)
+    assert (q+1)**H<2**63
+    # Exact rational squared norm of every row-concentration error.
+    from fractions import Fraction
+    losses=[q+1-sum(f[a] in A[x] for a in A[f[y]]) for x,y in rules]
+    assert all(0 <= lost <= 2*(len(rules)+len(cubic)+len(probes)*(H+2)) for lost in losses)
+    e2=max(Fraction(2*l,q) for l in losses)
+    c2=Fraction(0);cubic_defect=Fraction(0)
+    for z,j,_,_ in cubic:
+        v=np.zeros(n,dtype=np.int64);v[j]=1
+        v=N@v; v=N@v
+        # Directly count the two retained Baer subsets in the actual matching.
+        BP,BL=next((bp,bl) for x,y,bp,bl in cubic if (x,y)==(z,j))
+        first={P[l] for l in A[z]} & BP
+        second={f[a] for a in A[f[j]]} & BL
+        retained=sum(len(A[a]&second) for a in first)
+        uzj2=Fraction(n*int(v[z])-(q+1)**2,n*q)
+        c2=max(c2,uzj2**2)
+        v=N@v
+        assert int(v[z])>=retained
+        assert retained>=(q+s+1)*(s+1)-((q+s+1-len(first))+(q+s+1-len(second)))*(s+1)
+        uzj3=Fraction(n*int(v[z])-(q+1)**3,n*s**3)
+        defect=2*(Fraction(n-1,n)-uzj3)
+        assert defect>=0
+        cubic_defect=max(cubic_defect,defect)
+    # A row error is a sum of at most H individual projection,
+    # cubic, or entrywise errors. Cauchy-Schwarz gives this
+    # enlarged exact square bound on every isolated entry.
+    tol2=(H+2)**2*max(e2,c2,cubic_defect,Fraction(1,q))
+    min_spike=Fraction(1); max_other=Fraction(0)
+    for a,b,h,rev in probes:
+        assert f[b] in A[a]
+        V=np.zeros((n,2),dtype=np.int64); V[a,0]=V[b,1]=1
+        for ell in range(1,H+1):
+            V=N@V
+            entries=[Fraction(n*int(V[a,1])-(q+1)**ell,n*s**ell),
+                     Fraction(n*int(V[b,0])-(q+1)**ell,n*s**ell)]
+            for r,val in enumerate(entries):
+                desired=Fraction(n-1,n) if ell==h and r==rev else 0
+                assert (val-desired)**2<=tol2
+                if ell==h and r==rev: min_spike=min(min_spike,val)
+                else: max_other=max(max_other,abs(val))
+    print(s,H,'probes',len(probes),'max projection loss',max(losses),
+          'min spike',float(min_spike),'max other',float(max_other),
+          'exact max cubic row defect',cubic_defect,flush=True)
+
+    # Two absolute negative probes in THIS SAME matching.
+    for flip,i,j,z,w,zz,ww,AL,B,C,D,E,F,x,yl,x2,yl2 in families:
+        assert (f[j] in A[i]) == (not flip) and (f[i] in A[j]) == bool(flip)
+        # Check the signed substitutions and exact square identities as vectors.
+        us=[];vs=[]
+        for obsx,R in [(i,z),(j,zz)]:
+            u=np.zeros(n,dtype=np.int64)
+            for a in range(n):
+                u[a]=int(f[a] in A[obsx])-int(a in A[f[R]])
+            assert u.sum()==0
+            ei=np.zeros(n,dtype=np.int64);ei[obsx]=1
+            er=np.zeros(n,dtype=np.int64);er[R]=1
+            assert np.array_equal((N.T@(N.T@ei)),np.ones(n,dtype=np.int64)+q*er+N.T@u)
+            us.append(u)
+        for y,S in [(i,ww),(j,w)]:
+            v=np.zeros(n,dtype=np.int64)
+            for a in range(n):
+                v[a]=int(a in A[f[y]])-int(f[a] in A[S])
+            assert v.sum()==0
+            ey=np.zeros(n,dtype=np.int64);ey[y]=1
+            es=np.zeros(n,dtype=np.int64);es[S]=1
+            assert np.array_equal(N@(N@ey),np.ones(n,dtype=np.int64)+q*es+N@v)
+            vs.append(v)
+        assert [int(us[0][x]),int(us[1][x]),int(vs[0][P[yl]]),int(vs[1][P[yl]])]==[-1,0,0,-1]
+        assert all(u[x2]==0 for u in us) and all(v[P[yl2]]==0 for v in vs)
+        # Reference square tests are low; the high columns are pencil
+        # approximations and the high rows are line approximations.
+        for p,L in [(z,D),(z,F),(zz,D),(zz,F)]:
+            assert sum(f[a] in A[p] for a in A[L])<=len(tests)+30
+        assert [int(us[r][S]) for r in (0,1) for S in (ww,w)]==[0,0,0,1]
+        # Independently check the cubic raw incidence bound used in
+        # the new sixth estimate, not merely the final scaled entry.
+        rowrefs=(z,zz); colrefs=(ww,w)
+        for R,L in [(z,yl),(zz,yl2)]:
+            Rset={a for a in range(n) if f[a] in A[R]}
+            defect=len(Rset-A[L])
+            for v in vs:
+                for b in np.flatnonzero(v):
+                    image={f[a] for a in A[f[b]]}
+                    raw3=sum(len(A[a]&image) for a in Rset)
+                    assert raw3<=(2+defect)*(q+1)
+        for S,center in [(ww,x2),(w,x)]:
+            Sset={f[a] for a in A[f[S]]}
+            defect=len(Sset-A[center])
+            for u in us:
+                for a in np.flatnonzero(u):
+                    pre={b for b in range(n) if f[b] in A[a]}
+                    raw3=sum(len(A[b]&Sset) for b in pre)
+                    assert raw3<=(2+defect)*(q+1)
+        # Exact centered expansion at both m=1 and m=2.
+        dot=lambda x,y:sum(int(a)*int(b) for a,b in zip(x,y))
+        for rr,r in enumerate((i,j)):
+            for tt,t in enumerate((i,j)):
+                et=np.zeros(n,dtype=np.int64);et[t]=1
+                es=np.zeros(n,dtype=np.int64);es[colrefs[tt]]=1
+                for m in (1,2):
+                    value=et.copy()
+                    for _ in range(m+4):value=N@value
+                    rhs0=es.copy()
+                    for _ in range(m):rhs0=N@rhs0
+                    rhs1=N@rhs0
+                    v=vs[tt].copy()
+                    for _ in range(m+1):v=N@v
+                    lhs=n*int(value[r])-(q+1)**(m+4)
+                    rhs=q*q*(n*int(rhs0[rowrefs[rr]])-(q+1)**m)
+                    rhs+=n*q*(dot(us[rr],rhs1)+int(v[rowrefs[rr]]))
+                    rhs+=n*dot(us[rr],N@v)
+                    assert lhs==rhs
+        V=np.zeros((n,2),dtype=np.int64);V[i,0]=V[j,1]=1
+        for h in range(1,7):
+            V=N@V
+            raw=[[n*int(v)-(q+1)**h for v in row] for row in V[[i,j]]]
+            first=[[1,0],[1,1]] if flip else [[1,1],[0,1]]
+            fifth=[[0,-2],[0,0]]
+            lead={1:first,2:[[0,0],[0,0]],3:[[1,0],[0,1]],4:[[0,0],[0,0]],5:fifth,6:[[0,0],[0,0]]}[h]
+            vals=[[Fraction(raw[x][y],n*s**h) for y in (0,1)] for x in (0,1)]
+            for x in (0,1):
+                for y in (0,1):
+                    assert abs(vals[x][y]-Fraction(lead[x][y],s))<=Fraction(80,q)
+            if h in (5,6):print(s,flip,'absolute lag',h,[[float(s*v) for v in row] for row in vals],flush=True)
+
+if __name__=='__main__':
+    for s,H in [(7,6),(11,6),(13,6)]: fixture(s,H)

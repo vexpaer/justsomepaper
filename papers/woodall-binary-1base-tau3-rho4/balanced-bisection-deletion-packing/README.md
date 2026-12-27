@@ -1,0 +1,5 @@
+# Balanced integral bisection for direct blocks (R403, corrected)
+
+Ximing Wang, South China University of Technology. Gemini1 handoff independently audited by dot. No Lean artifact or external peer acceptance. Only the direct, fully filled cluster-pair model with bounded degree deletions.
+
+For q≥floor(10d/3)+1 and p≥p2(q,d) as defined in the paper, exact packing for all τ. At p≥p3(d)≈3.5d, q≥floor(10d/3)+1, balanced decomposition for all τ≥3 reduces the problem to τ=2 and yields ν≥ceil(τ/2); for p,q≥3d+1, even τ≥4 exactly halves. The earlier exact number of τ=2 leaves was wrong (e.g. balanced recursion from τ=6); use leaves of target 1 or 2 summing to τ. The tight/missed-shore result applies to full-cluster mixed shores, τ>0, and gives a sublattice, not necessarily all lattice elements in an interval. The runtime is polynomial in input and explicit packing size. Exact 75,800 independent threshold checks; source replay included. Extends public baseline a3383a5f and b6cdbfec. This is not a solution of general Woodall or the false weighted Edmonds–Giles conjecture.

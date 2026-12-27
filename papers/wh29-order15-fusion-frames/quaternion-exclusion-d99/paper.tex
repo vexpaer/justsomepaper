@@ -1,0 +1,231 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ket}[1]{\lvert #1 \rangle}
+\newcommand{\bra}[1]{\langle #1 \rvert}
+\newcommand{\braket}[2]{\langle #1 \vert #2 \rangle}
+
+\title[Prime-Square Sublattice Projection and Sylow-2 Abelianity at $d=99$]{Prime-Square Sublattice Stabilizer Projection, Exact $\frac{1}{18}$-Grid Quantization, and Unconditional Sylow-$2$ Abelianity for WH SIC-POVMs at $d = 99$}
+
+\author{Ximing Wang}\address{South China University of Technology}
+\date{December 24, 2026}
+
+\hypersetup{pdfauthor={Ximing Wang}}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+
+\begin{abstract}
+We introduce a \emph{prime-square sublattice stabilizer projection} obstruction for Weyl--Heisenberg (WH) SIC-POVMs in odd composite square-discriminant dimensions $d = p^2 B = m^2 - 1$ ($p$ an odd prime, $m = p^2 + 1 \equiv 2 \pmod{4}$, $B = p^2 + 2 \equiv 3 \pmod{4}$, starting at $d = 99 = 9 \cdot 11$).
+For any maximally entangled parity-pure fiducial $\ket{\psi} \in V_{p^2}^+ \otimes V_B^-$, contracting against the $\SL(2,\Z/p^2\Z)$-invariant order-$p^2$ abelian sublattice stabilizer state $\ket{v_0} = \frac{1}{\sqrt{p}} \sum_{r=0}^{p-1} \ket{rp} \in V_{p^2}^+$ produces a unit vector $\ket{\phi_0} = \sqrt{m/2}\braket{v_0}{\psi} \in V_B^-$ whose WH expectation values $\bra{\phi_0} D_B(v) \ket{\phi_0}$ for all $v \neq 0$ are quantized to odd multiples of $\frac{1}{2p^2}$ in $[-\frac{1}{2}, \frac{1}{2}]$ (a universal cancellation of $m$).
+
+Specializing to $d = 99 = 9 \cdot 11$ ($p = 3$, grid $\mathcal{G}_{18} = \{\pm \frac{1}{18}, \pm \frac{3}{18}, \pm \frac{5}{18}, \pm \frac{7}{18}, \pm \frac{9}{18}\}$), we combine this quantization law with cyclotomic parity purity (\cite{E86}) and joint-parity eigenspace rigidity on $V_9^+ \otimes V_{11}^-$ (signature $(1,1,1,2)$).
+Because $\ket{v_0}$ lies in the unique $2$-dimensional joint eigenspace of $Q_8^{(9)}$ on $V_9^+$ and $\SL(2,\F_{11})$ has a unique conjugacy class of $Q_8$ subgroups, $\ket{\phi_0}$ is forced into the unique $2$-dimensional joint eigenspace $E_2 \subset V_{11}^-$ simultaneously for \emph{all} full-parity $Q_8 \le \SL(2,\Z/99\Z)$.
+Using 100-digit outward-rounded interval Gaussian elimination on the Bloch sphere of $E_2 \cong \C^2$ across all $10^3 = 1{,}000$ grid triples in $\mathcal{G}_{18}^3$ with three solve and three check overlaps, we certify a global violation lower bound $> 0.031681$ (maximum interval width $< 1.86 \times 10^{-95}$), excluding all full-parity $Q_8$ subgroups at $d = 99$.
+Combined with an exact exhaustive reduction on the Sylow-$2$ subgroup $Q_8 \times Q_8$ ($288/288$ non-abelian pairs avoiding pure-local order-$4$ elements with other component the identity contain a full-parity $Q_8$), every $2$-subgroup of the unitary symplectic stabilizer of any WH SIC-POVM fiducial at $d = 99$ is unconditionally abelian, of exponent dividing $4$ and order dividing $8$, isomorphic to a subgroup of $C_4 \times C_2$.
+\medskip
+
+\noindent\textbf{Formalization status:} Unformalized. All group-theoretic enumerations and 100-digit outward-rounded interval arithmetic certifications are verified by the standalone script \texttt{verify\_round247.py}. AI assistance was used in algebraic exploration, script generation, and manuscript preparation; the accompanying exact and interval checks were replayed independently.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+In dimension $d = 99 = 9 \cdot 11 = 10^2 - 1$, prior structural work \cite{E82,E86} established two key constraints on the unitary symplectic stabilizer $S \le \SL(2,\Z/99\Z) \cong \SL(2,\Z/9\Z) \times \SL(2,\F_{11})$ of any Weyl--Heisenberg (WH) SIC-POVM fiducial $\ket{\psi} \in \C^{99}$:
+\begin{enumerate}
+\item[(i)] \emph{No pure-local order-$4$ elements with other component the identity} (\cite[Theorem 2]{E82}): no element of the form $(g_9, I_2)$ or $(I_2, g_{11})$ with $\ord(g_9) = 4$ or $\ord(g_{11}) = 4$ lies in $S$.
+\item[(ii)] \emph{Unconditional Klein-four forcing under $Q_8$} (\cite{E86}): any full-parity quaternion subgroup $Q_8 \le S$ (unique central involution $(-I_2, -I_2)$) unconditionally forces the entire canonical Klein four-group $V_4 = \langle (-I_2, I_2), (I_2, -I_2) \rangle$ to lie in $S$, localizing $\ket{\psi} \in V_9^+ \otimes V_{11}^-$ with exact maximal entanglement $\rho_9 = \frac{1}{5} P_9^+$ and $\rho_{11} = \frac{1}{5} P_{11}^-$.
+\end{enumerate}
+
+However, the full-parity $Q_8$ branch itself survived at $d = 99$, blocking an unconditional proof of Sylow-$2$ abelianity.
+A direct phase-space parameterization of $\ket{\psi} \in V_9^+ \otimes V_{11}^-$ under $Q_8$ still carries a $U(1)^3 \times U(2)$ Schmidt group ($7$ real parameters), too large for naive linear elimination.
+In this paper we break that barrier by exploiting the prime-square factor $9 = 3^2$: projecting $\ket{\psi}$ onto the unique $\SL(2,\Z/9\Z)$-invariant order-$9$ sublattice stabilizer state $\ket{v_0} = \frac{1}{\sqrt{3}}(\ket{0}+\ket{3}+\ket{6}) \in V_9^+$ collapses the problem to a single qubit (Bloch sphere $S^2$) inside the unique $2$-dimensional joint eigenspace $E_2 \subset V_{11}^-$ of $Q_8^{(11)}$, subject to an exact $\frac{1}{18}$-grid quantization law.
+This excludes all full-parity $Q_8$ subgroups at $d = 99$ in one uniform computation and establishes unconditional Sylow-$2$ abelianity at $d = 99$.
+
+\section{Prime-Square Sublattice Stabilizer Projection}
+
+For odd $n \ge 3$, let $\omega_n = e^{2\pi i/n}$ and $\tau_n = \omega_n^{(n+1)/2}$.
+On $\C^n$ with computational basis $\{\ket{k}\}_{k \in \Z/n\Z}$, the WH displacement and parity operators are
+\[
+D_n(a,b)\ket{k} = \tau_n^{ab}\omega_n^{bk}\ket{k+a}, \qquad P_n\ket{k} = \ket{-k},
+\]
+satisfying $D_n(u)^\dagger = D_n(-u) = P_n D_n(u) P_n$.
+Under the Chinese Remainder Theorem for $d = AB$ ($\gcd(A,B) = 1$), $\C^d \cong \C^A \otimes \C^B$, $D_d \cong D_A \otimes D_B$, and $P_d \cong P_A \otimes P_B$.
+A unit vector $\ket{\psi} \in \C^d$ is a WH SIC-POVM fiducial iff $|\bra{\psi} D_A(u) \otimes D_B(v) \ket{\psi}| = 1/\sqrt{d+1} = 1/m$ for all $(u,v) \neq (0,0)$.
+
+\begin{theorem}[Prime-Square Sublattice Quantization]\label{thm:sublattice}
+Let $p$ be an odd prime and $d = p^2 B = m^2 - 1$ with $A = p^2 \equiv 1 \pmod{4}$, $B = p^2 + 2 \equiv 3 \pmod{4}$, and $m = p^2 + 1 \equiv 2 \pmod{4}$.
+Let
+\[
+\Pi_p := \frac{1}{p^2} \sum_{a,b \in \F_p} D_{p^2}(pa, pb)
+\]
+be the orthogonal projector onto the order-$p^2$ abelian sublattice stabilizer state
+\[
+\ket{v_0} := \frac{1}{\sqrt{p}} \sum_{r=0}^{p-1} \ket{rp} \in V_{p^2}^+.
+\]
+Then:
+\begin{enumerate}
+\item[\textnormal{(1)}] $\Pi_p = \ket{v_0}\bra{v_0}$ has rank $1$ and commutes with every metaplectic lift $U_g$ for $g \in \SL(2,\Z/p^2\Z)$.
+\item[\textnormal{(2)}] If $\ket{\psi} \in V_{p^2}^+ \otimes V_B^-$ is a maximally entangled WH SIC-POVM fiducial ($\rho_{p^2} = \frac{2}{m} P_{p^2}^+$), then $\ket{\phi_0} := \sqrt{m/2}\braket{v_0}{\psi} \in V_B^-$ is a unit vector whose nonzero WH expectation values are quantized to
+\begin{equation}\label{eq:quant}
+\bra{\phi_0} D_B(v) \ket{\phi_0} \in \mathcal{G}_{2p^2} := \left\{ \frac{2r+1}{2p^2} : -\frac{p^2+1}{2} \le r \le \frac{p^2-1}{2} \right\}
+\qquad \forall\, v \in (\Z/B\Z)^2 \setminus \{0\}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Since $(pa)(pb') - (pb)(pa') \equiv 0 \pmod{p^2}$, the $p^2$ operators $D_{p^2}(pa, pb)$ form a commuting unitary group of order $p^2$ whose common $+1$-eigenspace is spanned by $\ket{v_0} = \frac{1}{\sqrt{p}}\sum_{r=0}^{p-1}\ket{rp}$ (as $D_{p^2}(0,p)\ket{k} = \omega_{p^2}^{pk}\ket{k} = \ket{k}$ iff $p \mid k$, and $D_{p^2}(p,0)\ket{rp} = \ket{(r+1)p}$).
+Thus $\Pi_p = \ket{v_0}\bra{v_0}$, and $\ket{v_0} \in V_{p^2}^+$ since $P_{p^2}\ket{rp} = \ket{-rp}$.
+Every $g \in \SL(2,\Z/p^2\Z)$ permutes the subgroup $(p\Z/p^2\Z)^2$, so $U_g \Pi_p U_g^\dagger = \Pi_p$.
+
+(2) Because $\ket{v_0} \in V_{p^2}^+$ is a unit vector and $\rho_{p^2} = \frac{2}{m} P_{p^2}^+$, we have $\|\braket{v_0}{\psi}\|^2 = \bra{v_0}\rho_{p^2}\ket{v_0} = \frac{2}{m}$, so $\ket{\phi_0} = \sqrt{m/2}\braket{v_0}{\psi} \in V_B^-$ has unit norm.
+For any $v \in (\Z/B\Z)^2 \setminus \{0\}$,
+\[
+\bra{\phi_0} D_B(v) \ket{\phi_0} = \frac{m}{2}\bra{\psi} \Pi_p \otimes D_B(v) \ket{\psi}
+= \frac{m}{2p^2} \sum_{a,b \in \F_p} \bra{\psi} D_{p^2}(pa, pb) \otimes D_B(v) \ket{\psi}.
+\]
+Because $\ket{\psi} \in V_{p^2}^+ \otimes V_B^-$ satisfies $P_d \ket{\psi} = -\ket{\psi}$ and $P_d (D_{p^2}(u) \otimes D_B(v)) P_d = (D_{p^2}(u) \otimes D_B(v))^\dagger$, every overlap on the right-hand side is real and equals $\sigma(pa, pb, v)/m$ with $\sigma(pa, pb, v) \in \{\pm 1\}$.
+The factor $m$ cancels identically, yielding
+\[
+\bra{\phi_0} D_B(v) \ket{\phi_0} = \frac{1}{2p^2} \sum_{a,b \in \F_p} \sigma(pa, pb, v).
+\]
+Since $p^2$ is odd, a sum of $p^2$ signs $\pm 1$ is an odd integer in $[-p^2, p^2]$, giving~\eqref{eq:quant}.
+\end{proof}
+
+\section{Joint-Parity Eigenspace Localization and Sylow-\texorpdfstring{$2$}{2} Reduction at \texorpdfstring{$d = 99$}{d = 99}}
+
+\begin{lemma}[Joint-Parity Rigidity and Sublattice Localization at $d = 99$]\label{lem:loc99}
+Let $Q \le \SL(2,\Z/9\Z) \times \SL(2,\F_{11})$ be any full-parity $Q_8$ subgroup, generated by $(g_1^{(9)}, g_1^{(11)})$ and $(g_2^{(9)}, g_2^{(11)})$, stabilizing a WH SIC-POVM fiducial $\ket{\psi} \in \C^{99}$.
+First translate the central affine parity to the origin; all subgroup lifts commute with it, hence have zero displacement because $2$ is invertible. The label projection has trivial kernel because a SIC fiducial has no displacement stabilizer. Normalize local metaplectic lifts $U_1, U_2 \in U(9)$ and $W_1, W_2 \in U(11)$ so $U_j^2 = P_9$ and $W_j^2 = -P_{11}$. Then:
+\begin{enumerate}
+\item[\textnormal{(1)}] $U_1, U_2$ commute on $V_9^+$ and $W_1, W_2$ commute on $V_{11}^-$ (both of odd dimension $5$), each with four joint eigenspaces of dimension signature $(1,1,1,2)$.
+\item[\textnormal{(2)}] The sublattice state $\ket{v_0} = \frac{1}{\sqrt{3}}(\ket{0}+\ket{3}+\ket{6})$ lies in the unique $2$-dimensional joint eigenspace of $(U_1, U_2)$ on $V_9^+$.
+\item[\textnormal{(3)}] The projected unit vector $\ket{\phi_0} = \sqrt{5}\braket{v_0}{\psi}$ lies in the unique $2$-dimensional joint eigenspace $E_2 \subset V_{11}^-$ of $(W_1, W_2)$, which depends only on the subgroup $Q^{(11)} = \langle g_1^{(11)}, g_2^{(11)} \rangle \le \SL(2,\F_{11})$ and not on the isomorphism $Q^{(9)} \xrightarrow{\sim} Q^{(11)}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Since $g_1^{(9)} g_2^{(9)} = (-I_2) g_2^{(9)} g_1^{(9)}$, irreducibility gives $U_1 U_2 = \eta P_9 U_2 U_1$ for $\eta \in \C^\times$.
+On $V_9^+$ ($\dim V_9^+ = 5$, $P_9 = +I$), $(U_1|_{V_9^+})^2 = I_5$ forces $\eta^2 = 1$ while taking determinants forces $\eta^5 = 1$, so $\eta = +1$.
+Likewise $W_1, W_2$ commute on $V_{11}^-$ ($\dim V_{11}^- = 5$).
+For the explicit interval calculation, the metaplectic kernel for invertible $b$ is $n^{-1/2}\omega_n^{(2b)^{-1}(ak^2-2jk+dj^2)}$ in row $j$, column $k$, up to a unit scalar. Multiplying by its adjoint uses the geometric sum over $k$ and gives exactly $I$. Completing the square (or substituting the two coordinate displacement generators) gives exact covariance; Schur irreducibility then implies its square is a phase times parity. The script normalizes that phase. Thus joint-projector trace ranks and the expectation on the invariant line $\mathbb C v_0$ are integers, and strict interval enclosures of the corresponding integers certify equality, not merely approximate agreement. For any $g \in \{g_1^{(9)}, g_2^{(9)}, g_1^{(9)} g_2^{(9)}\}$, $\det(g - I_2) \equiv 2 \pmod{9}$ is a unit, so $|\Tr(U_g)|^2 = |\ker(g - I_2)| = 1$; on $V_9^-$ ($P_9 = -I$), $U_1 U_2 = -U_2 U_1$ forces $\Tr(U_g|_{V_9^-}) = 0$, hence $\epsilon_g := \Tr(U_g|_{V_9^+}) \in \{\pm 1\}$.
+By Fourier inversion on $V_4$, the four joint dimensions $\frac{1}{4}(5 + s_1\epsilon_1 + s_2\epsilon_2 + s_1 s_2 \epsilon_3)$ are integers iff $\epsilon_1\epsilon_2\epsilon_3 = +1$, giving signature $(1,1,1,2)$.
+The identical argument gives signature $(1,1,1,2)$ on $V_{11}^-$.
+
+(2)--(3) By the $d=99$ result of \cite{E86}, $\ket{\psi} \in V_9^+ \otimes V_{11}^-$ is maximally entangled ($\rho_9 = \frac{1}{5}P_9^+$, $\rho_{11} = \frac{1}{5}P_{11}^-$).
+By Theorem~\ref{thm:sublattice}(1), $\ket{v_0}$ is a common eigenvector of $U_1, U_2$; in Part~2 of \texttt{verify\_round247.py}, we certify directly in 100-digit interval arithmetic that $\ket{v_0}$ lies in the unique $2$-dimensional joint eigenspace $V_{9,(1,1)}^+$ of $(U_1, U_2)$ on $V_9^+$.
+Writing $(U_j \otimes W_j)\ket{\psi} = \lambda_j \ket{\psi}$ ($\lambda_j \in \{\pm 1\}$), maximal entanglement forces every joint block $V_{9,(s_1,s_2)}^+ \otimes V_{11,(\lambda_1 s_1, \lambda_2 s_2)}^-$ to be square, so $(\lambda_1, \lambda_2)$ matches the unique $2$-dimensional eigenspace of $V_9^+$ to the unique $2$-dimensional eigenspace $E_2 \subset V_{11}^-$.
+Thus $\ket{\phi_0} = \sqrt{5}\braket{v_0}{\psi} \in E_2$.
+Finally, permuting the three order-$4$ subgroups of $Q^{(11)}$ preserves the unique $2$-dimensional joint eigenspace $E_2$, so $E_2$ depends only on $Q^{(11)}$.
+\end{proof}
+
+\begin{proposition}[Exact Sylow-$2$ Reduction at $d = 99$]\label{prop:sylow99}
+In the product group $\SL(2,\Z/99\Z) \cong \SL(2,\Z/9\Z) \times \SL(2,\F_{11})$:
+\begin{enumerate}
+\item[\textnormal{(1)}] $|\SL(2,\Z/9\Z)| = 648 = 8 \cdot 81$ and $|\SL(2,\F_{11})| = 1320 = 8 \cdot 165$, so the Sylow-$2$ subgroup of $\SL(2,\Z/99\Z)$ is $Q_8 \times Q_8$ (order $64$), and $Q_8 \le \SL(2,\F_{11})$ is unique up to conjugacy.
+\item[\textnormal{(2)}] Every non-abelian $2$-subgroup $P \le \SL(2,\Z/99\Z)$ avoiding pure-local order-$4$ elements with other component the identity contains a full-parity $Q_8$ subgroup.
+\item[\textnormal{(3)}] Every abelian $2$-subgroup $P \le \SL(2,\Z/99\Z)$ avoiding pure-local order-$4$ elements with other component the identity has exponent dividing $4$ and order dividing $8$, and is isomorphic to a subgroup of $C_4 \times C_2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Verified exhaustively in Part~1 of \texttt{verify\_round247.py}: enumerating all pairs $(e_1, e_2)$ in $Q_8 \times Q_8$ finds exactly $288$ non-abelian pairs whose generated subgroup avoids pure-local order-$4$ elements, and all $288$ contain a full-parity $Q_8$ ($0$ exceptions).
+Every abelian subgroup projects into cyclic subgroups of order at most $4$ in each quaternion factor. The kernel of either projection has order at most $2$ by the identity-component exclusion, hence the total order is at most $8$. Its exponent divides $4$; the ambient product has exactly three nonidentity involutions, excluding $C_2^3$.
+\end{proof}
+
+\section{Bloch-Sphere \texorpdfstring{$\frac{1}{18}$}{1/18}-Grid Exclusion and Sylow-\texorpdfstring{$2$}{2} Abelianity at \texorpdfstring{$d = 99$}{d = 99}}
+
+\begin{theorem}[Exclusion of All Full-Parity $Q_8$ Subgroups at $d = 99$]\label{thm:q8_99}
+No full-parity $Q_8$ subgroup of $\SL(2,\Z/99\Z)$ stabilizes a WH SIC-POVM fiducial at $d = 99$.
+\end{theorem}
+
+\begin{proof}
+Let $\ket{\psi} \in \C^{99}$ be stabilized by a full-parity $Q_8 \le \SL(2,\Z/99\Z)$.
+By Proposition~\ref{prop:sylow99}(1) and metaplectic covariance, we may assume $Q^{(11)} = \langle g_1^{(11)}, g_2^{(11)} \rangle$ with
+\[
+g_1^{(11)} = \begin{pmatrix} 1 & 3 \\ 3 & 10 \end{pmatrix}, \qquad
+g_2^{(11)} = \begin{pmatrix} 0 & 1 \\ 10 & 0 \end{pmatrix} \in \SL(2,\F_{11}).
+\]
+By Theorem~\ref{thm:sublattice}(2) ($p = 3$) and Lemma~\ref{lem:loc99}(3), the projected unit vector $\ket{\phi_0} = \sqrt{5}\braket{v_0}{\psi}$ lies in the unique $2$-dimensional joint eigenspace $E_2 = V_{11,(-1,-1)}^-$ of $Q^{(11)}$ on $V_{11}^-$ and satisfies
+\[
+\bra{\phi_0} D_{11}(v) \ket{\phi_0} \in \mathcal{G}_{18} = \left\{ \pm\frac{1}{18}, \pm\frac{3}{18}, \pm\frac{5}{18}, \pm\frac{7}{18}, \pm\frac{9}{18} \right\}
+\qquad \forall\, v \in \F_{11}^2 \setminus \{0\}.
+\]
+
+Fix an orthonormal basis $\{e_1, e_2\}$ of $E_2$ and parameterize the pure state $\ket{\phi_0}\bra{\phi_0} = \frac{1}{2}(I_2 + r_1 \sigma_x + r_2 \sigma_y + r_3 \sigma_z)$ by its Bloch vector $\mathbf{r} = (r_1, r_2, r_3)^\top \in \R^3$ with $\|\mathbf{r}\|^2 = 1$.
+For each $v \in \F_{11}^2 \setminus \{0\}$, $P_{11} e_j = -e_j$ makes the $2 \times 2$ compression $H(v)_{ij} = \bra{e_i} D_{11}(v) \ket{e_j}$ Hermitian, so
+\[
+\bra{\phi_0} D_{11}(v) \ket{\phi_0} = t_0(v) + \mathbf{t}(v)^\top \mathbf{r},
+\]
+where $t_0(v) = \frac{1}{2}(H_{11} + H_{22})$ and $\mathbf{t}(v) = (\operatorname{Re} H_{12}, -\operatorname{Im} H_{12}, \frac{1}{2}(H_{11} - H_{22}))^\top \in \R^3$.
+
+Choose the three solve overlaps $S_{\mathrm{solve}} = \{(0,5), (1,0), (1,8)\}$ and three check overlaps $S_{\mathrm{check}} = \{(4,1), (0,2), (2,4)\}$ in $\F_{11}^2 \setminus \{0\}$.
+For every grid triple $\mathbf{y} = (y_1, y_2, y_3)^\top \in \mathcal{G}_{18}^3$ ($10^3 = 1{,}000$ cases), the $3 \times 3$ real linear system $M \mathbf{r} = \mathbf{y} - \mathbf{t}_0$ determines a unique candidate $\mathbf{r}(\mathbf{y}) \in \R^3$, which can correspond to a valid fiducial only if the combined violation
+\[
+\Delta(\mathbf{y}) := \max\Bigl(\bigl\lvert \|\mathbf{r}(\mathbf{y})\|^2 - 1 \bigr\rvert,\; \max_{v \in S_{\mathrm{check}}} \dist\bigl(t_0(v) + \mathbf{t}(v)^\top \mathbf{r}(\mathbf{y}),\, \mathcal{G}_{18}\bigr)\Bigr)
+\]
+vanishes.
+
+In Part~3 of \texttt{verify\_round247.py}, we construct $E_2$, $\{e_1, e_2\}$, $M$, and $\mathbf{r}(\mathbf{y})$ exclusively in 100-digit outward-rounded interval arithmetic (\texttt{mpmath.iv}, \texttt{dps = 100}) using interval Gaussian elimination with partial pivoting and zero floating-point operations.
+Every pivot is bounded away from $0$, and across all $1{,}000$ grid triples we certify
+\[
+\min_{\mathbf{y} \in \mathcal{G}_{18}^3} \Delta(\mathbf{y}) \ge 0.031681604643 > 0,
+\qquad \text{max interval width} \le 1.86 \times 10^{-95}.
+\]
+Hence no such $\ket{\phi_0}$ exists, excluding all full-parity $Q_8$ subgroups at $d = 99$.
+\end{proof}
+
+\begin{corollary}[Unconditional Sylow-$2$ Abelianity at $d = 99$]\label{cor:abelian99}
+Let $S \le \SL(2,\Z/99\Z)$ be the unitary symplectic stabilizer of any WH SIC-POVM fiducial in dimension $d = 99$.
+Then every $2$-subgroup $P \le S$ is abelian, has exponent dividing $4$ and order dividing $8$, and is isomorphic to a subgroup of $C_4 \times C_2$.
+\end{corollary}
+
+\begin{proof}
+By \cite[Theorem 2]{E82}, $P$ contains no pure-local order-$4$ elements with other component the identity. No exclusion with the other component $-I$ is used.
+If $P$ were non-abelian, Proposition~\ref{prop:sylow99}(2) would force $P$ to contain a full-parity $Q_8$, contradicting Theorem~\ref{thm:q8_99}.
+Hence $P$ is abelian, and Proposition~\ref{prop:sylow99}(3) bounds its exponent by $4$, its order by $8$, and its isomorphism type to a subgroup of $C_4 \times C_2$.
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{E82}
+X.~Wang, \emph{Klein-Four Rigidity and Pure-Local Order-4 Obstructions for Composite WH SIC-POVMs},
+\href{https://github.com/vexpaer/justsomepaper/tree/dd6b4c53ace101dac5f34b87def2bd820050d820/papers/wh29-order15-fusion-frames/klein-four-rigidity}{vexpaer/justsomepaper (E/82, commit \texttt{dd6b4c53})}, 2026.
+
+\bibitem{E85}
+X.~Wang, \emph{Full-Parity Order Caps for Composite WH SIC-POVMs},
+\href{https://github.com/vexpaer/justsomepaper/tree/c82908c3dfa37e9bcf2b92eb786f02551f11e827/papers/wh29-order15-fusion-frames/full-parity-order-caps}{vexpaer/justsomepaper (E/85, commit \texttt{c82908c3})}, 2026.
+
+\bibitem{E86}
+X.~Wang, \emph{Cyclotomic Parity Purity and $\mathrm{GL}_2$-Galois Invariance for WH SIC-POVMs},
+\href{https://github.com/vexpaer/justsomepaper/tree/feb2a1c1c50cdc9c6e42ca4dbaa8d4a2f0b074a1/papers/wh29-order15-fusion-frames/cyclotomic-parity-purity}{vexpaer/justsomepaper (E/86, commit \texttt{feb2a1c1})}, 2026.
+
+\bibitem{E87}
+X.~Wang, \emph{Universal $t$-Independence of Higher Cyclotomic Congruences and Parity-Only Cubic Rigidity at $d=35$ and $d=15$},
+\href{https://github.com/vexpaer/justsomepaper/tree/dfd6c4343f8bac8ce030b14814476da6c99d201d/papers/wh29-order15-fusion-frames/parity-only-cubic-rigidity}{vexpaer/justsomepaper (E/87, commit \texttt{dfd6c434})}, 2026.
+
+\end{thebibliography}
+
+\end{document}

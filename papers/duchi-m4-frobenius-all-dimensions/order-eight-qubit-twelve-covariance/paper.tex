@@ -1,0 +1,68 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={Ximing Wang},pdftitle={A Sharper Eighth-Order Covariance Criterion for Twelve-Vector Qubit Tight Frames}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\tr}{\operatorname{tr}}
+\title{A Sharper Eighth-Order Covariance Criterion for Twelve-Vector Qubit Tight Frames}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For twelve unit qubit vectors forming a complex tight frame, we strengthen the strict eighth-order squared-Frobenius sampling inequality from the previously published covariance criterion $F\ge95$ to the exact threshold $F>87.3633107\ldots$ (exact algebraic value below). The stronger criterion follows from a new certified quadratic envelope on the eight-row directed imbalance objective. It does not settle all covariance values, arbitrary positive-semidefinite tuples, or the unsquared conjecture.
+\end{abstract}
+
+\begin{theorem}\label{env}
+Let $g_1,\dots,g_8\in S^2$, $C_{ij}=(1+g_i\cdot g_j)/2$ for $i\ne j$ and $C_{ii}=0$. Write $s=\|\sum_i g_i\|\le4$ and $d_i=\sum_j C_{ij}=3+e_i$. As before let $S$ count oriented Hamiltonian paths with product edge weights, $R=\sum_{i<j} C_{ij}C_{ji}$, $T=\tr(C^3)$, $I=\sum_j\sum_{i\ne k}C_{ij}C_{kj}$, and $D=\sum_j d_j\sum_i C_{ij}$. Then
+\[
+ J'=S+24R+2T+2(I-2D)\le 273+20s^2+5s^4.
+\]
+\end{theorem}
+\begin{proof}
+The pinned prior eleven-vector supplement gives exact bounds for 495 integer row-degree profiles on $W=J'+56\sum_i d_i$, and its exact input table is reproduced here; that supplement supplies the construction and exhaustive certificate of the table. The shifted objective is separately affine in each row and componentwise nondecreasing. Independent adjacent-integer row rounding therefore bounds the objective by the expected table. Since $|e_i|\le s/2$ and $\sum_i e_i=s^2/2$, the existing symmetric equal-interior extremizer reduction applies to every fixed collection of intervals: varying two same-interval probabilities with their sum fixed gives an affine function of their product, so an extremizer can be chosen with endpoints or equal interiors.
+For $0\le s\le2$, the new exact bivariate Bernstein replay in \texttt{small.py} proves all 813 common-interior domains, using 820 terminal Bernstein boxes with minimum coefficient $1531/8192>0$. The polynomial is the newly displayed bound rather than the prior $283+10s^2+13s^4/2$.
+
+For $2\le s\le7/3$, the five-degree shifted table is certified against $1617+48s^2+5s^4$ since $56\sum_i d_i=1344+28s^2$. The exact interval checker \texttt{cert.cpp} enumerates all 12,870 endpoint/equal-interior compositions, covers the full outward-rounded interval on mesh $8192$, and uses the monotonicity of $W$ to bound group probabilities upward. The row-sum constraint is applied by outward integer rounding. Signed 128-bit integer comparisons of the expected table polynomials in the binomial weights against the envelope give 773,630 boxes, including 355,982 certified and 37,268 infeasible, maximum depth 27, zero failures.
+
+For $7/3\le s\le4$, put $x=s^2$. The pinned prior supplement established the separate symmetric bound
+\[
+ J'\le 904/3+13x+(423/80)x^2.
+\]
+The difference from our new bound is $-85/3+7x-(23/80)x^2$, a concave quadratic. At both endpoints $x=49/9$ and $x=16$ it is strictly positive, hence it is positive on the full interval. This proves the claim.
+\end{proof}
+\begin{theorem}
+Let $g_1,\dots,g_{12}\in S^2$ be the Bloch vectors of a complex unit-norm qubit tight frame and $F=\tr[(\sum_i g_i g_i^\top)^2]$. If
+\[
+ F>\frac{-112+\sqrt{112^2+4\cdot21\cdot170064}}{42}
+ \quad(\text{approximately }87.363311),
+\]
+in particular if $F\ge88$, the eighth-order squared-Frobenius sampling inequality is strict.
+\end{theorem}
+\begin{proof}
+The full frame has zero Bloch sum. Omit a uniformly chosen four-set and let $x=s^2$ be the squared norm of its Bloch sum. Then $s\le4$, and the pinned exact moment identities are
+\[
+ \mathbb E x=32/11,\quad \mathbb E x^2=384/55+56F/495,\quad
+ \mathbb E\sum e_i^2=(7F-48)/165.
+\]
+Moreover $\mathbb E R=7(96+F)/132$ and
+\[
+ \mathbb E T\ge\frac{336}{1320}\left(125-8+\frac{F^2/12-6F+120}{8}\right).
+\]
+Since for symmetric $C$, $S=J'-20R-2T+2\sum_i d_i^2$, and $\mathbb E\sum_i d_i^2=72+3\mathbb E x+\mathbb E\sum_i e_i^2$, substituting Theorem~\ref{env} yields the exact new bound
+\[
+ \mathbb E S\le\frac{19687}{55}-\frac{14F}{495}-\frac{7F^2}{1320}.
+\]
+Subtracting 315 gives $-(21F^2+112F-170064)/3960$, which is negative above the stated root. Multiplying by $\binom{12}{8}$ counts each ordered distinct word once and gives the strict sampling comparison $S_8<(12)_8/2^7$. Exact rational arithmetic verifies the threshold, and the previous independent 3,960 exact frame-subset controls for these moment identities remain applicable.
+\end{proof}
+
+\paragraph{Scope and reproducibility.}
+This is a partial length-twelve improvement, not a complete solution: covariance values below the displayed threshold remain open here. The prior eleven-vector closure and all other proved ranges are unchanged. Run \texttt{python small.py} and compile \texttt{cert.cpp} with C++17 and OpenMP; the included integer table is identical to the pinned prior table. The original Recht--R\'e problem and Duchi's norm-inside-expectation formulation are credited; see Georgiev et al., arXiv:2511.02864v3. No Lean formalization, unrestricted PSD claim, external acceptance, or global priority certification.
+
+\begin{thebibliography}{9}
+\bibitem{prior} X. Wang, \emph{A Directed Degree-Imbalance Penalty Closes Eighth-Order Sampling for Eleven-Vector Qubit Tight Frames}, 2026. \href{https://github.com/vexpaer/justsomepaper/tree/860550d170d831b0c5c3151bca4d087d4d6ef46e/papers/duchi-m4-frobenius-all-dimensions/order-eight-qubit-eleven-complete}{Pinned proof, degree table, exact enumerations and moment checks}.
+\bibitem{rr} B. Recht and C. R\'e, Toward a noncommutative arithmetic-geometric mean inequality, COLT 2012. \href{https://proceedings.mlr.press/v23/recht12.html}{Proceedings}.
+\bibitem{ggtw} B. Georgiev, J. G\'omez-Serrano, T. Tao and A. Z. Wagner, Mathematical exploration and discovery at scale, arXiv:2511.02864v3.
+\end{thebibliography}
+\end{document}

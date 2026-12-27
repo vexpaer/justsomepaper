@@ -1,0 +1,259 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=.88in,vmargin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Ximing Wang}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\us}{\mathrm{s}}
+\title{Subcritical asymptotics in Erd\H{o}s's short smooth-sum problem}
+\author{Ximing Wang\\[-1mm]\small with AI assistance}
+\date{December 10, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the double-base smooth-sum problem, almost all representable integers at
+every fixed subcritical spread have a unique bounded-spread representation.
+For every subcritical spread that is a ratio of denominations, we give the exact
+first-order count, including a nonconstant log-scale coefficient and the
+logarithmic power. The closed count is asymptotically \(q\) times the strict
+count when the allowed multiplicity is \(q-1\). In particular, half of the
+integers representable at closed spread \(2\) in the original distinct
+\(3\)-smooth problem have least spread exactly \(2\).
+\end{abstract}
+
+\section{Setting and statement}
+Let \(p,q>1\) be coprime integers, and let
+\(\mathcal S=\{q^i p^j:i,j\ge0\}\).
+Digits on the denominations range from \(0\) to \(q-1\).
+Let \(R_{<C}(X)\) and \(R_{\le C}(X)\) count positive integers up to \(X\)
+with a representation whose largest selected denomination divided by the
+least is \(<C\) or \(\le C\), respectively. Representations are digit vectors
+with finitely many nonzero entries, not orderings. The distinct \(3\)-smooth
+case of Erd\H{o}s is \(p=3,q=2\) \cite{erdos,bloom}. Van Doorn and Everts
+answered the original bounded-spread existence question \cite{vd};
+the companion results \cite{prior} give the \(X^{\log_p C+o(1)}\)
+subcritical count and classify the density-zero transition at \(C=p\).
+Neither the almost-everywhere nor the eventual universal optimal
+spread is determined by the present theorem.
+
+Write \(a=\log q\), \(b=\log p\), \(c=\log C\), \(\alpha=c/b\) and
+\[
+ m_C=\frac{(q-1)(C-1)}{2ab},\qquad
+ Y=\frac{X}{m_C\log X}.
+\]
+Every logarithm without a base indicated is natural. For an integer \(e\)
+use the following signed sum convention:
+\[
+ \Sigma_e f(i)=
+ \begin{cases}
+ \sum_{i=-e}^{-1} f(i),&e>0,\\
+ 0,&e=0,\\
+ -\sum_{i=0}^{-e-1} f(i),&e<0.
+ \end{cases}
+\]
+For \(C=q^u p^v\) with \(u,v\in\mathbb Z\) define the bounded real function
+\[
+ B(y)=
+ \Sigma_u\left(\left\lceil\frac{y-ia}{b}\right\rceil+v\right)
+ +\Sigma_v\left(\left\lceil\frac{y-jb}{a}\right\rceil\right)
+ -\frac{c}{ab}y,\qquad
+ G(y)=\int_{-\infty}^0 e^{\alpha s}q^{B(y+s)}\,ds .
+ \tag{1}
+\]
+The second signed sum is over \(j\).
+
+\begin{theorem}
+For every fixed \(1<C<p\), the number of integers up to \(X\) with more than
+one bounded-spread representation is \(o(R_{\le C}(X))\); the analogous
+statement holds for the strict test. More strongly the number of
+bounded-spread digit vectors up to \(X\) is asymptotic to the corresponding
+number of integers.
+If \(C=q^u p^v\) is in this range, then
+\begin{equation*}
+ R_{<C}(X)=\frac{q-1}{q ab}\,Y^\alpha \log Y\,
+             (G(\log Y)+o(1)),\qquad
+ R_{\le C}(X)\sim q\,R_{<C}(X).
+ \tag{2}
+\end{equation*}
+The positive, bounded factor \(G(\log Y)\) does not converge; in particular
+\(R_{<C}(X)/(X^\alpha(\log X)^{1-\alpha})\) has no limit.
+For \(p=3,q=2,C=2\), put \(\theta=\{\log_3(2Y)\}\). The first formula becomes
+\begin{equation*}
+ R_{<2}(X)=\frac{\log Y}{\log2}(2Y)^{\log_3 2}
+                 \big((1+\theta)2^{-\theta}+o(1)\big).
+ \tag{3}
+\end{equation*}
+For lattice \(C\), among the integers with a unique bounded-spread
+representation, the number \(H\) of summands including multiplicity satisfies
+\[
+ \frac{H-\frac{q-1}{2}\,\frac{c}{ab}\log X}
+      {\sqrt{\frac{q^2-1}{12}\,\frac{c}{ab}\log X}}
+ \;\Longrightarrow\; \mathcal N(0,1)
+\]
+under uniform sampling from the counted integers, for either strict or closed
+test.
+\end{theorem}
+
+\section{Smooth points on a moving logarithmic scale}
+For every fixed \(L\), uniformly for \(-L\le s\le t\le L\), the number
+of smooth denominations with logarithms in \([y+s,y+t]\) is
+\[
+             \frac{y}{ab}(t-s)+o(y)\qquad(y\longrightarrow\infty).
+ \tag{4}
+\]
+Open or half-open endpoints obey the same formula. Indeed, for
+\(j\le y/b+O_L(1)\), count the integers \(i\ge0\) in an interval of length
+\((t-s)/a\) with shift \(-jb/a\). The \(i\ge0\) cutoff affects only
+\(O_L(1)\) rows. The expected count over shifts modulo one is the length.
+The irrationality of \(b/a\) follows from coprimality.
+For each fixed finite interval partition the orbit visits each cell with
+frequency its length, uniformly in its initial point, by the geometric-series
+bound on nonconstant Fourier modes and continuous approximation.
+Approximating all intervals by this partition establishes the uniform
+error in (4). Direct row counting also gives \(O_L(1+y)\) points in
+bounded-length logarithmic intervals.
+
+Fix a possible least term \(w\). Let \(K(w)\) be the number of available
+denominations in the indicated window starting at \(w\). By (4),
+\(K(w)=c\log w/(ab)+o(\log w)\); also the sum of window denominations divided
+by \(w\log w\) tends to \((C-1)/(ab)\), by step-function approximation of
+the continuous weight \(e^t\) on \(0\le t\le c\).
+Assuming the least term is selected, the uniform digit vector has a
+uniform digit in \(\{1,\ldots,q-1\}\) on \(w\), and independent uniform
+digits in \(\{0,\ldots,q-1\}\) on every other denomination. If \(V\)
+is the sum of this vector, then
+\[
+       \mathbb E V=(m_C+o(1))\,w\log w.
+\]
+Changing one digit changes \(V/w\) by at most \((q-1)C\).
+For each fixed \(\eta>0\), Hoeffding's inequality gives
+\[
+ \Pr\big(|V-m_Cw\log w|>\eta m_Cw\log w\big)\ll w^{-\delta_\eta},
+ \tag{5}
+\]
+for some \(\delta_\eta>0\) and sufficiently large \(w\); this applies also
+when a smooth upper endpoint is included.
+
+For any annulus of ratio strictly less than \(p\) there is at most one
+available term for each \(q\)-adic exponent \(i\), and its unit part
+\(p^j\) is coprime to \(q\). The sum map is injective on its digit vectors:
+reduce the first differing \(i\) modulo \(q^{i+1}\), since the difference of
+digits is a nonzero integer of absolute value \(<q\). This holds for
+composite \(q\) as well. If two vectors both satisfying the reverse of the
+inequality in (5) have the same positive sum with least terms \(w\le w'\)
+large, then \(w'\log w'/(w\log w)\le(1+\eta)/(1-\eta)\), hence
+\(w'/w\le(1+\eta)/(1-\eta)\). Choose \(\eta\) so that
+\(C(1+\eta)/(1-\eta)<p\). The two supports are in a common annulus of
+ratio \(<p\), so the digit vectors coincide.
+
+To see that discarding atypical vectors is harmless for any fixed
+\(1<C<p\), their number with \(V\le X\) has a power saving in
+the following quantitative sense. Given \(0<\tau<1\), the contribution
+of \(w\le X^\tau\) is \(O(X^{\tau\alpha+o(1)})\): there are \(O((\log X)^2)\)
+smooth least terms, and each supplies
+\((q-1)q^{K(w)-1}=w^{\alpha+o(1)}\) vectors. For \(X^\tau<w\le X\)
+use (5), giving \(O(X^{\alpha-\tau\delta_\eta+o(1)})\).
+One fixed least term of size \(\asymp X/\log X\) (take a power of \(q\)
+and a sufficiently small constant) already supplies
+\(X^{\alpha+o(1)}\) vectors all below \(X\), since \(K=O(\log X)\).
+It follows that the number of atypical vectors is \(O(X^{\alpha-\epsilon})\)
+for some \(\epsilon>0\) and is negligible compared with all vectors counted.
+Typical vectors are injective, proving asymptotic uniqueness and the
+assertion on the number of vectors. This argument uses no lattice assumption
+on \(C\) and does not require the exact size of the error term in (4).
+
+\section{Lattice widths and the main term}
+For \(C=q^u p^v\), count the half-open window at \(y=\log w\).
+Subtract from the count below \(y\) of the shifted quadrant
+\((i,j)\in[-u,\infty)\times[-v,\infty)\cap\mathbb Z^2\) the count below \(y\)
+of the unshifted quadrant. Compare the first coordinate boundaries with the second fixed at \(-v\),
+then compare the remaining second-coordinate boundary. The two thin strips give the two signed
+sums in (1), for all sufficiently large \(y\). Strict inequalities use
+ceilings, including at all ties. Thus
+\[
+               K(w)= (c/(ab))\log w+B(\log w).
+\]
+Boundedness of \(B\) follows by subtracting the linear part of each ceiling.
+For the closed window the endpoint \(Cw\) contributes one more denomination
+if \(w=q^ip^j\) satisfies \(i+u,j+v\ge0\). Those failing this test are
+confined to finitely many boundary rows or columns, with \(O_L(1)\)
+minimums per bounded-length logarithmic interval. The translated-strip
+formula also yields \(q^{K(w)}\asymp w^\alpha\) uniformly in all minima.
+
+Let \(A(Y)=\sum_{w\in\mathcal S,\ w\le Y}(q-1)q^{K(w)-1}\) for the strict
+test, the number of vectors allowing all possible sums with least term
+up to \(Y\). For \(-L\le s\le0\) the function
+\(e^{\alpha s}q^{B(\log Y+s)}\) is piecewise constant, with a number of jumps
+bounded in terms of \(L,p,q,u,v\) only. Apply (4) to its intervals and
+bound the tails \(s<-L\) by splitting into unit intervals and using the
+geometric decay \(e^{\alpha s}\). This proves
+\[
+ A(Y)=\frac{q-1}{qab}Y^\alpha\log Y
+                 \big(G(\log Y)+o(1)\big).
+\]
+For the closed count the same expression is multiplied by \(q\) up to
+\(o(Y^\alpha\log Y)\), because the boundary rows/columns have
+\(O_L(1)\) rather than order \(\log Y\) minima per interval.
+The function \(A\) changes by at most
+\(O(\gamma Y^\alpha\log Y)+o(Y^\alpha\log Y)\) upon moving its argument
+by a relative distance \(\gamma\) in a compact neighborhood of \(1\):
+use (4) on that short band and \(q^{K(w)}\asymp Y^\alpha\).
+All constants here can depend on the fixed \(C\).
+
+Since \(m_C Y\log Y\sim X\), for fixed small \(\gamma>0\), all typical
+vectors with minima \(\le(1-\gamma)Y\) have \(V\le X\), and none with
+minima \(\ge(1+\gamma)Y\) does, on choosing \(\eta\) smaller than
+\(\gamma/3\). The total contribution of minima \(w\le X^\tau\) and atypical
+vectors up to least term \(X\) is \(O(X^{\alpha-\epsilon})\) by the preceding
+argument (which bounded all atypical vectors in that range whether
+or not their sums were \(\le X\)).
+The above short-band estimate and then \(\gamma\downarrow0\) prove (2).
+
+The ceiling correction \(B\) is the sum of bounded periodic terms with
+periods \(a,b\), plus a constant. On intervals between successive ceiling
+jumps, \(q^{B(y)}\) is strictly decreasing with logarithmic slope
+\(-\alpha\). Consequently \(G'(y)=q^{B(y)}-\alpha G(y)\) almost everywhere
+shows that \(G\) cannot be constant. To see that its variation persists at
+unbounded arguments, choose \(T_k\to\infty\) that are multiples of \(a\)
+with distances to multiples of \(b\) tending to zero. Irrational rotation
+supplies such \(T_k\). Then for each \(y\), the integrands defining
+\(G(y+T_k)\) converge almost everywhere to those defining \(G(y)\);
+boundedness and the exponentially decaying weight give dominated
+convergence. Thus all values recur in the limit, while two are distinct.
+The continuous function \(X\mapsto\log Y\) is ultimately increasing and
+unbounded; restricting \(X\) to integers does not remove this variation,
+since \(G\) is Lipschitz. This proves the nonexistence assertion.
+
+For \(C=2,p=3,q=2\), \(K(w)=\lceil\log_3(2w)\rceil\).
+If \(\log_3(2Y)=k+\theta\), the final partial band contributes
+\(2^k\theta\log Y/\log2\) to the leading term. Earlier full bands
+have coefficients \(2^{k-h}\log Y/\log2\) for \(h\ge1\);
+sum the geometric series, with the zero-length band ignored if
+\(\theta=0\). This gives (3) and shows that asymptotically half the integers
+counted by the closed test have optimum exactly \(2\).
+
+Finally fix \(\gamma>0\), restrict to \(\gamma Y\le w\le (1-\gamma)Y\),
+and supply the independent digit law above in each window. The fraction
+discarded at the upper cutoff among vectors in these windows tends to zero by
+(5); discarded small minima and the remaining width-\(O(\gamma Y)\) band
+have relative size \(O(\gamma^\alpha+\gamma)+o(1)\), by (4) and the bounds
+on \(A(Y)\). For these minima, \(K(w)=(c/(ab))\log X+O_\gamma(\log\log X)\).
+The sum of the independent bounded digits, other than the least term's digit
+of \(O(1)\), has mean \((q-1)K(w)/2+O(1)\) and variance
+\((q^2-1)K(w)/12+O(1)\). The central limit theorem is uniform as \(K(w)\)
+tends to infinity, with a change of centering \(o(\sqrt{\log X})\)
+and relative change of scaling \(o(1)\) from the announced normalization.
+Mix the digit laws over the allowed minima with weights proportional to
+their counts, use typical injectivity and the negligible atypical count,
+then let \(\gamma\downarrow0\). This proves the assertion on \(H\).
+\begin{thebibliography}{9}
+\bibitem{erdos} P.~Erd\H{o}s, \emph{Some of my favourite problems in various branches of combinatorics}, Le Matematiche 47 (1992), 231--240.
+\bibitem{bloom} T.~F. Bloom, Erd\H{o}s Problem 845, \url{https://www.erdosproblems.com/845}.
+\bibitem{vd} W.~van Doorn and A.~R.~F.~Everts, \emph{Smooth sums with small spacings}, \href{https://arxiv.org/abs/2511.04585}{arXiv:2511.04585}.
+\bibitem{prior} X.~Wang, \emph{The exact density threshold for short smooth sums}, companion manuscript.
+\end{thebibliography}
+\noindent\textbf{Verification scope.} The asymptotic results are analytic, not
+Lean-formalized. The companion exact regression checks the sign conventions
+and common-window injectivity in finite examples.
+\end{document}

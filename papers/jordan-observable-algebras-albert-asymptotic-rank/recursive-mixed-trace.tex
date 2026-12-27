@@ -1,0 +1,128 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue,pdfauthor={Ximing Wang},pdftitle={A Recursive Spectral Lift for Symmetric and Exterior Mixed Traces}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\C}{\mathbb C}
+\newcommand{\tr}{\operatorname{tr}}
+\title{A Recursive Spectral Lift for Symmetric and Exterior Mixed Traces}
+\author{Ximing Wang}
+\date{December 24, 2026}
+\ifdefined\pdfmapfile
+\pdfmapfile{+cm.map}\pdfmapfile{+cmextra.map}\pdfmapfile{+symbols.map}\pdfmapfile{+latxfont.map}\pdfmapfile{+euler.map}
+\fi
+\begin{document}
+\renewcommand{\labelitemi}{$\bullet$}
+\maketitle
+\begin{abstract}
+Using the balanced tripod spectral point, a recursive two-part entropy lift for the symmetric and exterior product tensors improves the largest-flattening separation for the two mixed trace families from all matrix sizes $a\ge78$ to all $a\ge63$. At $a=63$ both asymptotic ranks are strictly greater than $3970$, versus largest flattening dimension $3969$. A bounded rational recurrence, followed by a uniform induction, supplies the finite threshold, and an explicit liminf inequality improves the asymptotic constant in the previous three-part bound. This strengthens the rank bounds of the December 22 Jordan-cubic manuscript; it does not determine the exact rank or the matrix multiplication exponent. No Lean formalization is claimed.
+\end{abstract}
+
+\section{Notation and the spectral lift}
+For $a\ge2$, let $U_a(A,S,T)=\tr(AST)$ where $A$ is arbitrary and $S,T$ are symmetric $a$-by-$a$ matrices. Define $V_a$ with both $S,T$ skew-symmetric. All spaces are over $\C$. Write $\phi_0$ for the balanced tripod spectral point in the Euclidean construction of \cite{zhou}: it is additive on direct sums, multiplicative on Kronecker products and monotone under restrictions, and a tensor sharing a label of dimension $l$ between any two legs has value $l^{3/4}$. In particular, $\phi_0\le\widetilde R$ and $\phi_0(\langle d,e,f\rangle)=(def)^{3/4}$. The maximal possible single-leg flattening dimension of either mixed trace is $a^2$.
+
+Put $B_j^\pm$ for the tensor of the bilinear map $\C^j\times\C^j\to\operatorname{Sym}^2\C^j$ or $\bigwedge^2\C^j$, respectively, and set
+\[
+b_j=\min_{\epsilon\in\{+,-\},\,\pi\in\mathfrak S_3}\phi_0(\pi B_j^\epsilon),\qquad
+C_j=b_j^2/j^3.
+\]
+The minus tensor at $j=1$ is zero and is not used. The minimum is over both signs and all leg permutations, so no symmetry of the spectral point on general tensors is required. The block arguments use the identical pair-tensor values and work after any permutation.
+
+We use the controlled-fiber tight block lift from the companion manuscript \cite{jordan}. For completeness, if a tensor has blocks $T_\xi$ with injective integer support labels summing to zero, and a distribution $P$ on the block support has marginals $P_i$, then
+\[
+\phi_0(T)\ge 2^{\min_i H(P_i)}
+\inf_{P':\,P'_i=P_i}\prod_\xi\phi_0(T_\xi)^{P'(\xi)}.
+\]
+Here $H$ is base-two entropy. For rational marginals, consider the tensor power restricted to the three marginal type classes. Its scalar support is tight (encode words in a sufficiently large base). A uniform joint type realizes the uniform marginals on those classes. Strassen's tight-support subrank theorem yields asymptotically at least the smallest class size worth of induced matching, which lifts to a direct sum of tensor blocks. Each has spectral value bounded below by the indicated worst product, raised to the word length. Additivity and multiplicativity give the estimate, and continuity gives the bounds for limiting distributions used below. This is a lower bound at one common spectral point, not a mixture of two different spectral points.
+
+\section{Recursive product bounds}
+
+\begin{lemma}\label{lem:product}
+For $j=d+e$, with $d,e\ge2$, set $q=23/100$. Then
+\[
+b_j\ge 2(b_d b_e)^{q/2}(de)^{3(1-q)/4},
+\qquad
+C_j\ge \tfrac12(C_d C_e)^{q/2}
+\left(\frac{4de}{j^2}\right)^{3/2}.
+\]
+The base values satisfy $b_2\ge2^{3/4}$ and $b_3\ge3\,2^{1/12}$.
+\end{lemma}
+
+\begin{proof}
+Choose the index partition $d+e$. The first two input grades are $0,1$ and the output grade is their negative sum. The four block values are bounded by $b_d,(de)^{3/4},(de)^{3/4},b_e$ in the order $(0,0),(0,1),(1,0),(1,1)$. Indeed a crossing product is the tensor of two independent pair labels, even for the exterior product; its sign is an invertible scalar. The two same-side blocks are the smaller products.
+
+Give the diagonal pairs mass $q/2$ each and the crossing pairs mass $(1-q)/2$ each. The two input marginals are uniform on two symbols, and the output marginal is $(q/2,1-q,q/2)$. The output entropy exceeds one: equivalently
+\[
+(2/q)^{23}(1/(1-q))^{77}>2^{100},
+\]
+an exact integer comparison. The output marginal fixes the two diagonal probabilities, and the input marginals fix the crossing probabilities, so the fiber really is a singleton. Apply the tight block lift. Squaring and dividing by $j^3$ gives the second inequality.
+
+At $j=2$, restriction to the one off-diagonal output coordinate gives a nonsingular rank-two pairing for either sign. At $j=3$, restrict the output to the three off-diagonal pairs and relabel each by its missing index. The six supported triples are the permutations of $(0,1,2)$, with signs immaterial for the following block calculation. Collapse $1,2$ into one grade in each leg, keeping $0$ distinct. The three nonzero blocks are precisely the three positions of the unique $0$, each an invertible rank-two pairing. Uniform weights give $2^{h(1/3)}2^{3/4}=3\,2^{1/12}$, where $h$ is binary entropy. The three block weights are uniquely fixed by the marginal zero positions.
+\end{proof}
+
+\begin{theorem}\label{thm:uniform}
+For every $j\ge21$,
+\[
+b_j\ge\frac{317}{500}j^{3/2}.
+\]
+Moreover,
+\[
+\liminf_{j\to\infty}\frac{b_j}{j^{3/2}}\ge 2^{-50/77}.
+\]
+\end{theorem}
+
+\begin{proof}
+For the finite base of an induction, use the normalized squared bounds $C_2\ge2^{3/2}/8$ and $C_3\ge2^{1/6}/3$. To avoid floating arithmetic, round downward to the grid $t/10^6$. If $S=10^6$ and $L_d,L_e$ are already certified grid numerators, the next numerator $L_j$ is the largest integer $t$ in $[0,S-1]$ satisfying
+\[
+(2t)^{200}j^{600}
+\le (L_dL_e)^{23}(4de)^{300}S^{154},
+\qquad d=\lfloor j/2\rfloor,\quad e=j-d .
+\]
+This is exactly Lemma~\ref{lem:product} raised to its positive integer power. The two initial numerators are $353553$ and $374154$, certified by $(8L_2)^2\le8S^2$ and $(3L_3)^6\le2S^6$. The grid values at $j=21,\ldots,41$ have minimum $403037$ (at $j=21$); the supplementary script computes each bound by binary search and verifies every inequality. In particular all these $C_j$ exceed $c=(317/500)^2=0.401956$.
+
+If $j\ge42$, both parts have size at least $21$, and $4de/j^2\ge1-1/42^2$. By induction,
+\[
+C_j\ge\tfrac12c^q(1-1/42^2)^{3/2}\ge c,
+\]
+the last assertion being the rational inequality $(2c)^{100}\le c^{23}(1-1/42^2)^{150}$. This closes the induction with no upper size restriction.
+
+For the asymptotic statement, let $r=\liminf b_j/j^{3/2}$, which is strictly positive by the first part. If $r=\infty$, the assertion is immediate. Otherwise apply Lemma~\ref{lem:product} to balanced parts; both indices tend to infinity. For any $0<\epsilon<r$, the two normalized lower values eventually exceed $r-\epsilon$. Taking a liminf gives $r\ge2^{-1/2}(r-\epsilon)^q$. Letting $\epsilon$ tend to zero proves $r\ge2^{-1/(2(1-q))}=2^{-50/77}$.
+\end{proof}
+
+\section{Mixed traces: a lower threshold and asymptotic constant}
+
+\begin{theorem}\label{thm:main}
+For every $a\ge63$,
+\[
+\min(\widetilde R(U_a),\widetilde R(V_a))\ge
+\min(\phi_0(U_a),\phi_0(V_a))>a^2.
+\]
+At $a=63$, the last minimum is strictly greater than $3970$. More generally,
+\[
+\liminf_{a\to\infty}
+\frac{\min(\phi_0(U_a),\phi_0(V_a))}{a^{9/4}}
+\ge\frac{1+2^{-100/77}}{3^{5/4}}.
+\]
+\end{theorem}
+\begin{proof}
+We spell out the companion three-part lift with the improved product bounds. Partition $a$ into three balanced sizes $d_1,d_2,d_3$. A contraction $A_{ki}S_{ij}T_{jk}$ has grades $(w_k-w_i,w_i+w_j,-w_j-w_k)$ where $w_i$ is the generic integer weight of its index part. A choice of weights outside finitely many forbidden hyperplanes makes all nonzero ordered differences, and all unordered sums including repetitions, injective. Remove the zero grade on the first leg. With indices now denoting part types, this enforces $i\ne k$. A triple of distinct parts is exactly rectangular matrix multiplication. A triple with $i=j$ or $j=k$ is a smaller product $B_i^\pm$ or $B_k^\pm$, tensored with a pair label on the other part. To see the latter, write $S$ or $T$ on its same-side symmetric or skew block and write its opposite factor and $A$ as independent rectangular coordinates. The repeated part is contracted through the corresponding symmetric or exterior product; the remaining index contributes a single pair label. The nonzero difference on the first leg fixes the ordered ends, hence neither other grade can combine competing opposite orientations.
+
+Put $D=d_1d_2d_3$, and let $c_0>0$ be any rational lower bound on all $C_{d_i}$. Distribute mass $1-2u$ uniformly over triples of three distinct parts and mass $u$ uniformly over each of the repetition types $i=j$ and $j=k$. Here $0\le u\le1/2$. The first marginal is uniform on six labels. Each other marginal has three cross labels of mass $(1-u)/3$ and three diagonals of mass $u/3$, and its entropy is $\log_2 3+h(u)$, no greater than $\log_2 6$. In any law with these marginals, each part occurs a fixed total number of times across the three indices, because each index appears in two of the three grade pairs and the grades identify the relevant pair. The mass in each repeated type is also fixed by the corresponding diagonal labels. Every block contributes a factor $(d_i d_j d_k)^{3/4}$ and every repetition contributes an extra factor at least $\sqrt{c_0}$. The worst product over the entire fiber is therefore at least $D^{3/4}c_0^u$. The tight block lift yields
+\[
+\min(\phi_0(U_a),\phi_0(V_a))\ge3D^{3/4}2^{h(u)}c_0^u .
+\]
+If $c_0\le1$, the maximizing $u=c_0/(1+c_0)$ is admissible, yielding $3(1+c_0)D^{3/4}$. It is sufficient to use any $c_0$ below the bounds in Theorem~\ref{thm:uniform}.
+
+For $a\ge63$, every $d_i\ge21$, so use $c_0=c=(317/500)^2$. At $a=63$, $D=21^3$, and the exact fourth-power test $[3(1+c)]^4 21^9>3970^4$ proves the result. For balanced parts, $D\ge (a/3)^3v(a)$, where $v(a)=1-3/a^2-2/a^3$. This follows from the three possible residues of $a$ modulo three (multiply the product by 27 to get $a^3$, $a^3-3a+2$, or $a^3-3a-2$). Thus the lower bound divided by $a^2$ is at least $(1+c)v(a)^{3/4}a^{1/4}/3^{5/4}$. It increases for $a\ge64$ and is greater than one at $64$ by the rational comparison $(1+c)^4v(64)^3\cdot64>3^5$. Finally apply the liminf bound on $C_{d_i}$ from Theorem~\ref{thm:uniform} with rational $c_0$ tending upward to $2^{-100/77}$, and use $D/(a/3)^3\to1$. This proves the asymptotic statement.
+\end{proof}
+
+\section{Scope and reproducibility}
+The earlier three-part outer lift used a nonrecursive inner product bound with normalized-square constant $1/3$ in the limit. The improved recursive inequality gives a strictly higher constant since $2^{-100/77}>1/3$. It reduces the proven threshold from $78$ to $63$; no lower threshold, optimal spectral point, exact rank, or improvement of $\omega(\C)$ is asserted. The only finite tests are rational lower-bound arithmetic in \texttt{verify\_recursive\_mixed.py}. Everything from $j\ge42$ and $a\ge64$ follows by uniform analytic induction and monotonicity, not finite extrapolation. AI assistance was used for proof exploration, drafting and independent arithmetic verification.
+
+\begin{thebibliography}{9}
+\bibitem{zhou} H.~Zhou, \emph{Asymptotic spectral geometry and the complexity of tensors}, \href{https://arxiv.org/abs/2611.38525}{arXiv:2611.38525}.
+\bibitem{strassen} V.~Strassen, \emph{Degeneration and complexity of bilinear maps: some asymptotic spectra}, J. Reine Angew. Math. \textbf{413} (1991), 127--180.
+\bibitem{jordan} X.~Wang, \emph{Asymptotic rank and SLOCC irreversibility of Jordan cubics}, companion manuscript, \href{https://github.com/vexpaer/justsomepaper/tree/b3589f9309b02d766cd0ad884aeb1bc5038f2faf/papers/jordan-observable-algebras-albert-asymptotic-rank}{pinned source and prior three-part bound}.
+\end{thebibliography}
+\end{document}

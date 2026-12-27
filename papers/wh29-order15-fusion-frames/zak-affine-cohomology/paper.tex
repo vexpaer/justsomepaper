@@ -1,0 +1,293 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\emergencystretch=2em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\WH}{\mathrm{WH}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\Gr}{\mathrm{Gr}}
+\newcommand{\rk}{\mathrm{rk}}
+
+\title{Locally-Fixed Affine Cohomology, Zak Fiber Splitting, and All-Rank Projection Obstructions for Weyl--Heisenberg $r$-SICs}
+\author{Ximing Wang}
+\date{December 23, 2026}
+
+\ifdefined\pdfmapfile\pdfmapfile{+cm.map}\pdfmapfile{+cmextra.map}\pdfmapfile{+symbols.map}\pdfmapfile{+euler.map}\pdfmapfile{+latxfont.map}\fi
+\begin{document}
+\renewcommand{\labelitemi}{$\bullet$}
+\maketitle
+
+\begin{abstract}
+For any odd dimension $d$, the nonvanishing of all Weyl--Heisenberg (WH) overlaps of a true $\WH(d)$ $r$-SIC projector $P \in \Gr(r, \C^d)$ forces every affine Clifford stabilizer $\widetilde{G} = \{(g, t_g) : g \in G\} \le \SL(2, \Z/d\Z) \ltimes (\Z/d\Z)^2$ to satisfy the local fixed-point condition $t_g \in \mathrm{im}(g - I)$, defining a locally-trivial first cohomology class $[t] \in H^1_{\mathrm{loc}}(G, (\Z/d\Z)^2)$.
+While non-split classes $[t] \neq 0$ can violate pure-symplectic parity-orbit bounds at the level of abstract Clifford representations (as witnessed by an anisotropic $(\Z/3\Z)^2$ affine subgroup in $d = 9$), we prove that the \emph{true WH $r$-SIC projection equations} unconditionally obstruct such non-split stabilizers.
+
+Specifically, for every odd prime $p \ge 3$ and $d = p^2 m$ ($m \ge 1$ odd), every locally-fixed affine lift of a subgroup $G$ of the congruence kernel $K_p := \ker(\SL(2, \Z/p^2 m\Z) \to \SL(2, \Z/pm\Z)) \cong \mathfrak{sl}_2(\F_p)$ lies inside the commutative $p$-torsion Zak algebra $\mathcal{A}_p = \mathrm{span}\{D_{pm\mathbf{u}} : \mathbf{u} \in \F_p^2\}$, hence has automatically commuting unitary lifts acting on the $p^2$ Zak blocks $\Pi_{x,y}$ by explicit quadratic polynomials $Q_{M; u, v}(x, y) \bmod p$.
+We classify $H^1_{\mathrm{loc}}(G, (\Z/p^2\Z)^2)$ across all $p^2 + p + 1$ two-planes $G \le K_p$ by their nilpotent line count $k \in \{0, 1, 2\}$ ($|H^1_{\mathrm{loc}}| = p^{2-k}$).
+For every anisotropic two-plane ($k = 0$, $H^1_{\mathrm{loc}} \cong \F_p^2$), we establish the exact Zak fiber identities $\sum_\lambda n_\lambda = p^2$, $\sum_\lambda n_\lambda^2 = 2p^2 - 1$, $n_\lambda \le 4$ (by B\'ezout's theorem), and $c_1 = 1 + 3 c_3 + 8 c_4$, and prove via an explicit closed-form conic witness that every nontrivial class $[t] \neq 0$ satisfies $c_3 + c_4 \ge 1$ and hence $c_1 \ge 4$.
+Coupling this forced size-$1$ fiber splitting with the Zak--Cauchy--Schwarz projection inequality $E_{\widetilde{G}}(r) \le (p^2 - 1) c_W(p^2 m, r)$ yields:
+(i) an unconditional \emph{all-rank} no-go ($1 \le r \le p^2 - 1$) for every nontrivial $[t] \neq 0$ in $d = p^2$ for all odd primes $p \ge 3$;
+(ii) an unconditional \emph{all-odd-$m$} mid-rank no-go ($r = (p^2 m \pm 1)/2$) via the odd-fiber criterion $\sum_{n_\lambda \text{ odd}} n_\lambda^{-1} \le 1$;
+(iii) an all-odd-$m$ small-rank no-go for $\min(r, d-r) \le \lfloor p^2/4 - 1/m \rfloor$; and
+(iv) for pure-symplectic anisotropic two-planes ($[t] = 0$), the exact squaring-map partition $(1, 2^{(p^2-1)/2})$ and discrete minimum $E_0(r) = \frac{s'(p^2 - 2s')}{2}$, ruling out all off-mid-rank $r$ with $p^2 \nmid r$ (including all $p \mid r$, $p^2 \nmid r$).
+All algebraic identities, cohomology counts, and bounds are independently verified in 100-digit outward-rounded interval arithmetic (\texttt{mpmath.iv}) and exact rational arithmetic.
+\end{abstract}
+
+\section{Introduction: From Locally-Fixed Cohomology to True Projection Equations}
+
+Let $d \ge 3$ be odd, $\omega_d := e^{2\pi i/d}$, and $\tau := \omega_d^{(d+1)/2}$.
+The Weyl--Heisenberg (WH) displacement operators $D_{a,b} |k\rangle = \tau^{ab} \omega_d^{bk} |k + a \bmod d\rangle$ form an orthogonal basis of $M_d(\C)$ with $\Tr(D_{\mathbf{p}}^\dagger D_{\mathbf{q}}) = d\,\delta_{\mathbf{p},\mathbf{q}}$.
+An orthogonal projector $P \in \Gr(r, \C^d)$ ($1 \le r \le d - 1$) is a $\WH(d)$ $r$-SIC~\cite{Zauner1999,ABFG2019,FMW2021,FGI2025,AFK2026} if and only if
+\begin{equation}\label{eq:wh-rsic}
+\bigl|\Tr(P D_{\mathbf{p}})\bigr|^2 = c_W(d, r) := \frac{r(d - r)}{d^2 - 1} = \frac{d^2 - \delta^2}{4(d^2 - 1)} \qquad \forall\, \mathbf{p} \in (\Z/d\Z)^2 \setminus \{(0, 0)\},
+\end{equation}
+where $\delta := |d - 2r|$.
+For odd $d$, the projective symplectic Clifford group splits canonically as $\SL(2, \Z/d\Z) \ltimes V$, where $V := (\Z/d\Z)^2$, and each element $(g, t)$ lifts to a unitary $W_{g,t} = D_t U_g$ acting on WH operators by $W_{g,t} D_{\mathbf{p}} W_{g,t}^\dagger = \omega_d^{\langle t, g\mathbf{p} \rangle} D_{g\mathbf{p}}$ with respect to the standard symplectic form $\langle (a,b), (c,e) \rangle = bc - ae$.
+
+Suppose a subgroup $\widetilde{G} = \{(g, t_g) : g \in G\} \le \SL(2, \Z/d\Z) \ltimes V$ stabilizes a \emph{true} $\WH(d)$ $r$-SIC projector $P$.
+The group law makes $g \mapsto t_g$ a $1$-cocycle $t \in Z^1(G, V)$, and global WH conjugation $P \mapsto D_{v_0} P D_{v_0}^\dagger$ shifts $t$ by a coboundary $t_g \mapsto t_g + (g - I)v_0$, so the obstruction to conjugating $\widetilde{G}$ to a purely symplectic subgroup is the cohomology class $[t] \in H^1(G, V)$.
+Because $\Tr(P D_{\mathbf{p}}) \neq 0$ for every $\mathbf{p} \in V$, invariance $W_{g, t_g} P W_{g, t_g}^\dagger = P$ implies $\langle t_g, \mathbf{p} \rangle \equiv 0 \pmod d$ for all $\mathbf{p} \in \ker(g - I)$, i.e., $t_g \in \ker(g - I)^\perp = \mathrm{im}(g - I)$.
+Thus every true WH $r$-SIC stabilizer defines a \emph{locally-fixed} (locally trivial) cohomology class:
+\[
+[t] \in H^1_{\mathrm{loc}}(G, V) := \ker\!\left(H^1(G, V) \longrightarrow \prod_{g \in G} H^1(\langle g \rangle, V)\right).
+\]
+
+When $d = p$ is prime, every abelian $G \le \SL(2, \F_p)$ has $H^1_{\mathrm{loc}}(G, \F_p^2) = 0$.
+In composite prime-square dimensions such as $d = 9$, however, non-split locally-fixed abelian subgroups exist: taking $g = I + 3\mathrm{diag}(1, -1)$ with $t_g = (0, 0)$ and $h = I + 3\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ with $t_h = (3, 0)$ yields commuting unitary lifts with eigenspace multiplicities $(3, 2, 1, 1, 1, 1)$, breaking pure-symplectic parity-orbit inequalities at the representation level~\cite{ParityAffine2026}.
+This leaves open the central question: \emph{can a true $\WH(d)$ $r$-SIC projector actually be stabilized by a non-split locally-fixed affine subgroup $[t] \neq 0 \in H^1_{\mathrm{loc}}(G, V)$?}
+
+In this paper, we resolve this question for the congruence kernel $K_p = \ker(\SL(2, \Z/p^2 m\Z) \to \SL(2, \Z/pm\Z))$ across all odd primes $p \ge 3$, proving that the true WH $r$-SIC projection equations~\eqref{eq:wh-rsic} interact with the quadratic Zak geometry of $K_p$ to rule out non-split anisotropic affine stabilizers completely in $d = p^2$ (for every rank $1 \le r \le p^2 - 1$), at mid-rank for all odd $m \ge 1$, and at small ranks for all odd $m \ge 1$.
+
+\section{Main Structural Theorems}
+
+Throughout this section, let $p \ge 3$ be an odd prime, $m \ge 1$, and $d = p^2 m$ with $m$ odd throughout. We do not invoke an even-dimensional Clifford splitting.
+Let $K_p := \ker(\SL(2, \Z/p^2 m\Z) \to \SL(2, \Z/pm\Z)) = \{I + pm M : M \in \mathfrak{sl}_2(\F_p)\} \cong (\Z/p\Z)^3$, and let $T_p := pm V \cong \F_p^2$ be the $p$-torsion subgroup of $V = (\Z/d\Z)^2$.
+
+\subsection{Congruence Kernel Zak Algebra and \texorpdfstring{$H^1_{\mathrm{loc}}$}{H1\_loc} Classification}
+
+\begin{theorem}[Zak Algebra Containment, Automatic Commutativity, and $H^1_{\mathrm{loc}}$ Classification]\label{thm:zak-cohom}
+Let $p \ge 3$ be an odd prime and $d = p^2 m$ ($m \ge 1$ odd).
+\begin{enumerate}
+    \item The $p$-torsion WH operators generate a $p^2$-dimensional commutative $C^*$-algebra $\mathcal{A}_p := \mathrm{span}\{D_{pm\mathbf{u}} : \mathbf{u} \in \F_p^2\}$ whose $p^2$ minimal spectral projections $\{\Pi_{x,y} : (x,y) \in \F_p^2\}$ (defined by $D_{pm,0} \Pi_{x,y} = \omega_p^x \Pi_{x,y}$ and $D_{0,pm} \Pi_{x,y} = \omega_p^y \Pi_{x,y}$) each have rank $m$.
+    \item For every $g = I + pm M \in K_p$ ($M = \begin{pmatrix} a & b \\ c & -a \end{pmatrix} \in \mathfrak{sl}_2(\F_p)$) and every local translation $t = pm(u, v) \in \mathrm{im}(g - I) \subseteq T_p$, the affine Weil unitary $W_{g, t} = D_t U_g$ lies in $\mathcal{A}_p$ and after a scalar phase normalization acts on $\Pi_{x, y}$ by the quadratic phase
+    \begin{equation}\label{eq:zak-quad}
+    W_{g, t} \,\Pi_{x, y} = \omega_p^{Q_{M; u, v}(x, y)} \,\Pi_{x, y}, \quad
+    Q_{M; u, v}(x, y) := 2^{-1}(c y^2 + 2a xy - b x^2) + u x + v y \pmod p.
+    \end{equation}
+    In particular, for any subgroup $G \le K_p$ and any locally-fixed cocycle $t \in Z^1_{\mathrm{loc}}(G, V)$, the unitary lifts $\{W_{g, t_g} : g \in G\}$ pairwise commute identically.
+    \item For every odd $m$ in $d=p^2m$, every $2$-plane $G \le K_p \cong \mathfrak{sl}_2(\F_p)$ falls into one of three $\SL(2, \F_p)$-orbits determined by the number $k \in \{0, 1, 2\}$ of nilpotent lines ($\det M = 0$) in $G$, with
+    \[
+    H^1_{\mathrm{loc}}\bigl(G, (\Z/p^2m\Z)^2\bigr) \cong \F_p^{2 - k}.
+    \]
+    Specifically: $k = 2$ (split, $\binom{p+1}{2}$ planes) has $H^1_{\mathrm{loc}} = 0$; $k = 1$ (tangent, $p + 1$ planes) has $H^1_{\mathrm{loc}} \cong \F_p$; and $k = 0$ (anisotropic, $\binom{p}{2}$ planes) has $H^1_{\mathrm{loc}} \cong \F_p^2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) For any $\mathbf{u}, \mathbf{w} \in \F_p^2$, $\langle pm\mathbf{u}, pm\mathbf{w} \rangle = p^2 m^2 \langle \mathbf{u}, \mathbf{w} \rangle \equiv 0 \pmod{p^2 m}$, so $D_{pm\mathbf{u}}$ and $D_{pm\mathbf{w}}$ commute, and $(D_{pm\mathbf{u}})^p = I_d$. Thus $\mathcal{A}_p \cong \C[\F_p^2]$ decomposes into $p^2$ orthogonal eigenspace projectors $\Pi_{x,y}$ of equal rank $d/p^2 = m$.
+
+(2) The symplectic orthogonal complement of $T_p = pmV$ in $V$ is $T_p^\perp = pV$. For any $g = I + pmM \in K_p$ and $\mathbf{q} \in pV$, $g\mathbf{q} = \mathbf{q} + pmM\mathbf{q} \equiv \mathbf{q} \pmod{p^2 m}$, so $U_g$ commutes with every $D_{\mathbf{q}}$ ($\mathbf{q} \in T_p^\perp$). By nondegeneracy of the WH basis, $U_g \in \mathcal{A}_p$. Since $t \in \mathrm{im}(g - I) \subseteq T_p$, we also have $D_t \in \mathcal{A}_p$, hence $W_{g,t} = D_t U_g \in \mathcal{A}_p$.
+Since $K_p$ is generated by the three one-parameter subgroups $H = \mathrm{diag}(1, -1)$ (acting by $|k\rangle \mapsto |(1+pm)k\rangle$), $E = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$ ($S_d^\dagger T_d^{-pm} S_d$), and $F = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}$ ($T_d^{pm}$), evaluating each generator on the Zak eigenbasis yields the phases $xy$, $-2^{-1} x^2$, and $+2^{-1} y^2 \pmod p$ respectively, while $D_{pm(u,v)} = D_{pm,0}^u D_{0,pm}^v$ multiplies $\Pi_{x,y}$ by $\omega_p^{ux + vy}$. The product of the three lifts implements the prescribed symplectic action and differs from any other lift by a scalar, so this normalization and linearity in $M$ give~\eqref{eq:zak-quad}, and commutativity of $\mathcal{A}_p$ forces $[W_{g, t_g}, W_{h, t_h}] = 0$.
+
+(3) For $G \le K_p$ in $d=p^2m$, every $g \in G$ acts trivially on $pmV$, so $Z^1_{\mathrm{loc}}(G, V)$ identifies with $\{t \in \mathrm{Hom}_{\F_p}(G, \F_p^2) : t(M) \in \mathrm{im}(M)\ \forall M \in G\}$, while $B^1(G, V) = \{M \mapsto M v_0 : v_0 \in \F_p^2\}$ has dimension $2$ (as $\bigcap_{M \in G} \ker M = 0$ for any $2$-plane $G$).
+For $k = 0$, every $M \in G \setminus \{0\}$ is invertible ($\mathrm{im}(M) = \F_p^2$), so $\dim Z^1_{\mathrm{loc}} = 4$ and $\dim H^1_{\mathrm{loc}} = 2$.
+For $k = 1$ (conjugate to $\mathrm{span}(H, F)$), the single nilpotent line $\F_p F$ constrains $t(F) \in \mathrm{im}(F)$ ($1$ linear condition on $\mathrm{Hom}(G, \F_p^2)$), so $\dim Z^1_{\mathrm{loc}} = 3$ and $\dim H^1_{\mathrm{loc}} = 1$.
+For $k = 2$ (conjugate to $\mathrm{span}(E, F)$), the two independent nilpotent lines impose $2$ independent linear conditions, giving $\dim Z^1_{\mathrm{loc}} = 2 = \dim B^1$ and $H^1_{\mathrm{loc}} = 0$.
+\end{proof}
+
+\subsection{Universal Zak Fiber Identity and Forced Size-1 Splitting}
+
+For clarity, the nilpotent lines form the nonsingular projective conic $\det M=0$ in $\mathbf{P}(\mathfrak{sl}_2)$. Its projective lines are secants, tangents or external lines, with counts $p(p+1)/2$, $p+1$, and $p(p-1)/2$, respectively. An external line is the trace-orthogonal complement of a nonsplit semisimple matrix; up to scale that matrix is conjugate to $\begin{pmatrix}0&1\\\nu&0\end{pmatrix}$ for any fixed nonsquare $\nu$. The determinant of a conjugator can be made one using the surjective norm on its centralizer $\F_{p^2}^{\times}$. Up to $\SL(2, \F_p)$ conjugacy, every anisotropic $2$-plane $G \le K_p$ ($k = 0$) is $G = \mathrm{span}(M_1, M_2)$ with $M_1 = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$ and $M_2 = \begin{pmatrix} 0 & 1 \\ -\nu & 0 \end{pmatrix}$, where $\nu \in \F_p^\times$ is a quadratic non-residue (so $\det(\alpha M_1 + \beta M_2) = -\alpha^2 + \nu\beta^2 \neq 0$ for $(\alpha, \beta) \neq (0, 0)$).
+Since $M_1$ is invertible, shifting any $t \in Z^1_{\mathrm{loc}}(G, V)$ by the coboundary $v_0 = -M_1^{-1} t(M_1)$ uniquely normalizes $t(M_1) = (0, 0)$ and $t(M_2) = (u, v) \in \F_p^2$, giving a canonical parameterization $H^1_{\mathrm{loc}}(G, V) \cong \F_p^2$.
+By Theorem~\ref{thm:zak-cohom}(2), the joint eigenspaces of $\widetilde{G}$ are the fibers of the quadratic map $\Phi_{u,v} : \F_p^2 \to \F_p^2$,
+\begin{equation}\label{eq:phi-uv}
+\Phi_{u,v}(x, y) := \bigl(q_1(x, y),\; q_2(x, y)\bigr) := \Bigl(xy,\; 2^{-1}(-\nu y^2 - x^2) + u x + v y\Bigr) \pmod p.
+\end{equation}
+Let $\{n_\lambda\}$ be the sizes of the non-empty fibers of $\Phi_{u,v}$, and let $c_j := \#\{\lambda : n_\lambda = j\}$.
+
+\begin{theorem}[Universal Zak Fiber Identity and Forced Size-$1$ Splitting]\label{thm:fiber-id}
+Let $p \ge 3$ be an odd prime, $m$ be odd, let $G \le K_p$ be any anisotropic $2$-plane, and let $(u, v) \in \F_p^2$ parameterize $[t] \in H^1_{\mathrm{loc}}(G, (\Z/p^2m\Z)^2)$. Then:
+\begin{enumerate}
+    \item Every fiber satisfies $n_\lambda \le 4$, and the fiber sizes obey the exact universal identities
+    \begin{equation}\label{eq:fiber-identities}
+    \sum_\lambda n_\lambda = p^2, \qquad \sum_\lambda n_\lambda^2 = 2p^2 - 1, \qquad c_1 = 1 + 3 c_3 + 8 c_4.
+    \end{equation}
+    \item For the trivial class $(u, v) = (0, 0)$, identifying $(x, y) \leftrightarrow z = x + y\sqrt{\nu} \in \F_{p^2}$ turns $\Phi_{0,0}$ into the squaring map $z \mapsto z^2$, yielding the exact partition $(1, 2^{(p^2-1)/2})$ ($c_1 = 1$, $c_3 = c_4 = 0$).
+    \item For every nontrivial class $(u, v) \neq (0, 0)$, there is at least one fiber of size $\ge 3$ ($c_3 + c_4 \ge 1$), and consequently
+    \begin{equation}\label{eq:c1-ge-4}
+    c_1 \ge 4.
+    \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) The homogeneous quadratic parts $xy$ and $-2^{-1}(x^2 + \nu y^2)$ share no linear factor over $\overline{\F_p}$ (since $x=0$ gives $-\nu y^2 \neq 0$ and $y=0$ gives $-x^2 \neq 0$). By B\'ezout's theorem, the affine conics $q_1(x,y) = c_1$ and $q_2(x,y) = c_2$ have no common component and intersect in at most $2 \cdot 2 = 4$ points, so $n_\lambda \le 4$.
+
+To evaluate $\sum_\lambda n_\lambda^2 = |\{(z_1, z_2) \in \F_p^4 : \Phi_{u,v}(z_1) = \Phi_{u,v}(z_2)\}|$, substitute $z_1 = w + \delta$, $z_2 = w - \delta$ (a bijection on $\F_p^4$ since $p$ is odd). The equation $\Phi_{u,v}(w+\delta) = \Phi_{u,v}(w-\delta)$ is linear in $w = (w_x, w_y)$:
+\[
+\begin{pmatrix} \delta_y & \delta_x \\ \delta_x & \nu \delta_y \end{pmatrix}
+\begin{pmatrix} w_x \\ w_y \end{pmatrix}
+= \begin{pmatrix} 0 \\ u \delta_x + v \delta_y \end{pmatrix}.
+\]
+Its determinant is $\nu \delta_y^2 - \delta_x^2$, which is non-zero for every $\delta \neq (0, 0)$ because $\nu$ is a non-square in $\F_p$.
+Thus $\delta = (0, 0)$ contributes $p^2$ solutions ($w \in \F_p^2$), while each of the $p^2 - 1$ non-zero $\delta$'s contributes a unique solution $w(\delta)$, giving $\sum_\lambda n_\lambda^2 = p^2 + (p^2 - 1) = 2p^2 - 1$.
+Subtracting $2\sum_\lambda n_\lambda = 2p^2$ gives $\sum_\lambda n_\lambda(n_\lambda - 2) = -1$; since $n_\lambda \in \{1, 2, 3, 4\}$, this reads $-c_1 + 3 c_3 + 8 c_4 = -1$, i.e., $c_1 = 1 + 3 c_3 + 8 c_4$.
+
+(2) For $(u, v) = (0, 0)$ and $z = x + y\sqrt{\nu} \in \F_{p^2}$, we have $z^2 = (x^2 + \nu y^2) + (2xy)\sqrt{\nu} = -2 q_2(x, y) + 2 q_1(x, y)\sqrt{\nu}$, so $\Phi_{0,0}$ has the exact fiber partition of $z \mapsto z^2$ on $\F_{p^2}$: $\{0\}$ of size $1$ and $(p^2 - 1)/2$ pairs $\{\pm z\}$ of size $2$.
+
+(3) Suppose $(u, v) \neq (0, 0)$.
+If $u \neq 0$ and $v \neq 0$, then $(0, 0)$, $(2u, 0)$, and $(0, 2\nu^{-1} v)$ are three pairwise distinct points in $\Phi_{u,v}^{-1}(0, 0)$, so $c_3 + c_4 \ge 1$.
+If $u \neq 0$ and $v = 0$, note that $1 - 4\nu \neq 0$ in $\F_p$ (otherwise $\nu = (2^{-1})^2$ would be a square). Set
+\[
+\delta_y := \frac{-2u}{1 - 4\nu} \neq 0, \qquad \delta_x := u + 2^{-1} \delta_y = \frac{-4\nu u}{1 - 4\nu},
+\]
+which satisfy $\delta_x^2 - u\delta_x = \nu\delta_y^2$.
+Then $z_1 := (2\delta_x, 0)$ and $z_2 := (0, -2\delta_y)$ satisfy $q_1(z_1) = q_1(z_2) = 0$ and $q_2(z_1) = -2\delta_x^2 + 2u\delta_x = -2\nu\delta_y^2 = q_2(z_2)$.
+If $2\delta_x \neq u$, then $z_3 := (2u - 2\delta_x, 0)$ also has $q_1(z_3) = 0$ and $q_2(z_3) = q_2(z_1)$, giving three distinct points $\{z_1, z_2, z_3\}$ in the same fiber; if $2\delta_x = u$, then $(u, 0)$, $(0, -2\delta_y)$, and $(0, 2\delta_y)$ are three distinct points in the same fiber.
+The case $u = 0, v \neq 0$ is symmetric: exchange $x,y$ and divide the second coordinate by $\nu$, which replaces $\nu$ by $\nu^{-1}$ and $(u,v)$ by $(v/\nu,u/\nu)$.
+Hence $c_3 + c_4 \ge 1$ for every $(u, v) \neq (0, 0)$, and~\eqref{eq:fiber-identities} yields $c_1 = 1 + 3 c_3 + 8 c_4 \ge 4$.
+\end{proof}
+
+\subsection{All-Rank Projection Obstructions for Non-Split and Pure-Symplectic Stabilizers}
+
+If a $\WH(p^2 m)$ $r$-SIC projector $P \in \Gr(r, \C^{p^2 m})$ commutes with a locally-fixed affine subgroup $\widetilde{G}$ of $K_p$, then $P$ block-diagonalizes across the joint eigenspaces $V_\lambda = \bigoplus_{(x,y) \in F_\lambda} \Pi_{x,y}$ with integer ranks $r_\lambda := \rk(P|_{V_\lambda}) \in \{0, \dots, m n_\lambda\}$ ($\sum_\lambda r_\lambda = r$).
+Applying Parseval's identity on $\mathcal{A}_p$ to the true WH $r$-SIC condition~\eqref{eq:wh-rsic}, followed by Cauchy--Schwarz inside each fiber $F_\lambda$ of size $n_\lambda$, yields the fundamental \emph{Zak--Cauchy--Schwarz projection inequality}:
+\begin{equation}\label{eq:zak-cs}
+r^2 + (p^2 - 1)\, c_W(p^2 m, r)
+= \sum_{\mathbf{u} \in \F_p^2} \bigl|\Tr(P D_{pm\mathbf{u}})\bigr|^2
+= p^2 \sum_{(x,y) \in \F_p^2} \bigl(\Tr(P \Pi_{x,y})\bigr)^2
+\ge p^2 \sum_\lambda \frac{r_\lambda^2}{n_\lambda}.
+\end{equation}
+Equivalently, defining the non-negative \emph{Zak--Parseval excess}
+\[
+E_{\widetilde{G}}(r) := \min_{\substack{\sum_\lambda r_\lambda = r \\ r_\lambda\in\Z,\ 0 \le r_\lambda \le m n_\lambda}} \left(p^2 \sum_\lambda \frac{r_\lambda^2}{n_\lambda} - r^2\right)
+= \min_{\substack{\sum_\lambda r_\lambda = r \\ r_\lambda\in\Z,\ 0 \le r_\lambda \le m n_\lambda}} \left(p^2 \sum_\lambda \frac{\bigl(r_\lambda - \frac{r}{p^2} n_\lambda\bigr)^2}{n_\lambda}\right),
+\]
+any $\widetilde{G}$-invariant $\WH(p^2 m)$ $r$-SIC must satisfy $E_{\widetilde{G}}(r) \le (p^2 - 1)\, c_W(p^2 m, r)$.
+
+\begin{theorem}[All-Prime, All-Rank No-Go for Non-Split Anisotropic Affine Stabilizers]\label{thm:nonsplit-nogo}
+Let $p \ge 3$ be an odd prime, let $G \le K_p$ be any anisotropic $2$-plane, and let $\widetilde{G} = \{(g, t_g) : g \in G\}$ be a locally-fixed affine lift with nontrivial cohomology class $[t] \neq 0 \in H^1_{\mathrm{loc}}(G, (\Z/p^2 m\Z)^2)$.
+\begin{enumerate}
+    \item \textbf{All-rank no-go in $d = p^2$ ($m = 1$):} For \emph{every} rank $1 \le r \le p^2 - 1$, no $\WH(p^2)$ $r$-SIC projector $P$ commutes with $\widetilde{G}$. In particular, the $d = 9$ non-split affine counterexample of~\cite{ParityAffine2026} admits no true $\WH(9)$ $r$-SIC at any rank $1 \le r \le 8$.
+    \item \textbf{All-odd-$m$ mid-rank no-go:} For every odd $m \ge 1$ ($d = p^2 m$), any $\widetilde{G}$-invariant mid-rank $\WH(d)$ $r$-SIC ($r = \frac{d \pm 1}{2}$) must satisfy $\sum_{n_\lambda \text{ odd}} n_\lambda^{-1} \le 1$. Since $[t] \neq 0$ forces $c_1 + \frac{c_3}{3} \ge 4 > 1$, no mid-rank $\WH(p^2 m)$ $r$-SIC commutes with $\widetilde{G}$ for any odd $m \ge 1$.
+    \item \textbf{All-odd-$m$ small-rank no-go:} For every odd $m \ge 1$ (and for any $[t] \in H^1_{\mathrm{loc}}$, trivial or nontrivial), no $\WH(p^2 m)$ $r$-SIC with $\min(r, p^2 m - r) \le \lfloor p^2/4 - 1/m \rfloor$ (in particular, no rank-$1$ Zauner SIC) commutes with $\widetilde{G}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) By complementary symmetry $P \mapsto I_{p^2} - P$, assume $1 \le r \le (p^2 - 1)/2$. The right-hand side of~\eqref{eq:zak-cs} minus $r^2$ is $(p^2 - 1) c_W(p^2, r) = \frac{r(p^2 - r)}{p^2 + 1}$.
+On the left-hand side, we combine two lower bounds from Theorem~\ref{thm:fiber-id}:
+\begin{itemize}
+    \item \emph{Small-rank bound (from $n_\lambda \le 4$ and $r_\lambda^2 \ge r_\lambda$):}
+    $E_{\widetilde{G}}(r) \ge \frac{p^2}{4} r - r^2$, which strictly exceeds $\frac{r(p^2 - r)}{p^2 + 1}$ whenever $r < \frac{p^2 - 3}{4}$.
+    \item \emph{Large-rank bound (from $c_1 \ge 4$ size-$1$ fibers and $r_\lambda \in \{0, 1\}$):}
+    Since $r \le p^2/2$, every size-$1$ fiber satisfies $(r_\lambda - r/p^2)^2 \ge (r/p^2)^2$, whence $E_{\widetilde{G}}(r) \ge p^2 \cdot c_1 \cdot (r/p^2)^2 \ge \frac{4 r^2}{p^2}$. This strictly exceeds $\frac{r(p^2 - r)}{p^2 + 1}$ whenever $r > \frac{p^4}{5p^2 + 4}$.
+\end{itemize}
+For $p = 3$, the first bound covers $r < 1.5$ ($r = 1$) and the second covers $r > \frac{81}{49} \approx 1.65$ ($r \in \{2, 3, 4\}$).
+For every prime $p \ge 5$, we have $\frac{p^4}{5p^2 + 4} < \frac{p^2}{5} < \frac{p^2 - 3}{4}$ (since $5(p^2 - 3) - 4p^2 = p^2 - 15 \ge 10 > 0$), so the two intervals overlap and cover every $1 \le r \le (p^2 - 1)/2$.
+
+(2) Let $m \ge 1$ be odd and $r = \frac{p^2 m \pm 1}{2}$. Set $\eta_\lambda := r_\lambda - \frac{m n_\lambda}{2}$, so $\sum_\lambda \eta_\lambda = \pm \frac{1}{2}$ and
+\[
+p^2 \sum_\lambda \frac{r_\lambda^2}{n_\lambda} - r^2 = p^2 \sum_\lambda \frac{\eta_\lambda^2}{n_\lambda} - \left(\sum_\lambda \eta_\lambda\right)^2 = p^2 \sum_\lambda \frac{\eta_\lambda^2}{n_\lambda} - \frac{1}{4}.
+\]
+Whenever $n_\lambda$ is odd, $\frac{m n_\lambda}{2} \in \Z + \frac{1}{2}$, so $|\eta_\lambda| \ge \frac{1}{2}$ and $\frac{\eta_\lambda^2}{n_\lambda} \ge \frac{1}{4 n_\lambda}$.
+Since $(p^2 - 1) c_W(p^2 m, \frac{p^2 m \pm 1}{2}) = \frac{p^2 - 1}{4} = \frac{p^2}{4} - \frac{1}{4}$, inequality~\eqref{eq:zak-cs} forces $\sum_{n_\lambda \text{ odd}} n_\lambda^{-1} \le 1$.
+For $[t] \neq 0$, Theorem~\ref{thm:fiber-id}(3) gives $\sum_{n_\lambda \text{ odd}} n_\lambda^{-1} = c_1 + \frac{c_3}{3} \ge 4 > 1$, a contradiction.
+
+(3) For any odd $m \ge 1$ and $1 \le r \le p^2 m - 1$, $(p^2 - 1) c_W(p^2 m, r) = \frac{(p^2 - 1) r (p^2 m - r)}{p^4 m^2 - 1} < \frac{r}{m}$ (as $p^2 m^2 + (p^2 - 1)mr > 1$).
+Meanwhile $n_\lambda \le 4$ gives $E_{\widetilde{G}}(r) \ge \frac{p^2}{4} r - r^2$, so~\eqref{eq:zak-cs} requires $\frac{p^2}{4} r - r^2 < \frac{r}{m}$, i.e., $r > \frac{p^2}{4} - \frac{1}{m}$ (and symmetrically $p^2 m - r > \frac{p^2}{4} - \frac{1}{m}$).
+\end{proof}
+
+Finally, for the \emph{pure-symplectic} class $[t] = 0$, Theorem~\ref{thm:fiber-id}(2) gives the exact fiber partition $(1, 2^{(p^2-1)/2})$, which yields an exact all-odd-$m$ obstruction closing the $p \mid r$, $p^2 \nmid r$ gap left by single rank-$1$ transvections.
+
+\begin{theorem}[Pure-Symplectic Anisotropic $2$-Plane Exact Discrete Minimum]\label{thm:pure-aniso}
+Let $p \ge 3$ be an odd prime, $d = p^2 m$ ($m \ge 1$ odd), and $G \le K_p$ be any pure-symplectic anisotropic $2$-plane ($[t] = 0$).
+Writing $s' := \min(r \bmod p^2,\; p^2 - (r \bmod p^2)) \in \{0, 1, \dots, (p^2 - 1)/2\}$, the exact Zak--Parseval excess is
+\[
+E_0(r) = \frac{s'(p^2 - 2s')}{2}.
+\]
+Consequently, for every off-mid-rank $r$ ($\delta = |d - 2r| \ge 2$) satisfying $p^2 \nmid r$ (including all ranks with $p \mid r$ and $p^2 \nmid r$), $E_0(r) \ge \frac{p^2 - 1}{4} > (p^2 - 1) c_W(p^2 m, r)$, so no $\WH(p^2 m)$ $r$-SIC projector commutes with $G$.
+\end{theorem}
+
+\begin{proof}
+Write $r = q p^2 + s$ ($0 \le s \le p^2 - 1$) and shift $d_0 := r_0 - q$, $d_a := r_a - 2q$ ($1 \le a \le (p^2 - 1)/2$).
+As in the $p$-torsion Parseval minimization, $p^2 r_0^2 + \frac{p^2}{2}\sum_a r_a^2 - r^2 = p^2 d_0^2 + \frac{p^2}{2}\sum_a d_a^2 - s^2$, which is invariant under $s \mapsto p^2 - s$ via $(d_0, d_a) \mapsto (1 - d_0, 2 - d_a)$.
+Using $x^2 \ge x$ on $\Z$ gives $p^2 d_0^2 + \frac{p^2}{2}\sum_a d_a^2 - (s')^2 \ge \frac{p^2}{2} s' - (s')^2 = \frac{s'(p^2 - 2s')}{2}$, attained at $d_0 = 0$ and $s'$ of the $d_a$ equal to $1$.
+For $p^2 \nmid r$ ($1 \le s' \le (p^2 - 1)/2$), concavity in $s'$ yields $E_0(r) \ge \frac{p^2 - 1}{4}$, whereas $\delta \ge 2$ implies $c_W(p^2 m, r) = \frac{1}{4} - \frac{\delta^2 - 1}{4(d^2 - 1)} < \frac{1}{4}$.
+\end{proof}
+
+\section{Summary Table and Interval-Arithmetic Verification}
+
+Table~\ref{tab:r224} summarizes the complete locally-fixed cohomology and projection-obstruction landscape for two-planes $G \le K_p$.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Locally-fixed cohomology and true WH $r$-SIC projection obstructions for $2$-planes $G \le K_p$ ($d = p^2 m$, odd $p \ge 3$).}
+\label{tab:r224}
+\begin{tabular}{@{}p{.16\textwidth}p{.13\textwidth}p{.13\textwidth}p{.20\textwidth}p{.28\textwidth}@{}}
+\toprule
+$2$-plane type & $H^1_{\mathrm{loc}}$ & Class $[t]$ & Zak fibers $\{n_\lambda\}$ & True WH $r$-SIC obstruction \\
+\midrule
+Split ($k = 2$) & $0$ & Trivial & Contains $2$ transvections & Off-mid-rank $p \nmid r$ no-go \\
+Tangent ($k = 1$) & $\F_p$ & Any & Contains $1$ transvection & Off-mid-rank $p \nmid r$ no-go \\
+Anisotropic ($k = 0$) & $\F_p^2$ & $[t] = 0$ & $(1, 2^{(p^2-1)/2})$ ($c_1 = 1$) & Off-mid-rank $p^2 \nmid r$ no-go (Thm.~\ref{thm:pure-aniso}) \\
+Anisotropic ($k = 0$) & $\F_p^2$ & $[t] \neq 0$ & $n_\lambda \le 4, c_1 \ge 4$ & \textbf{All ranks} ($d=p^2$); odd-$m$ mid-rank (Thm.~\ref{thm:nonsplit-nogo}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The companion verifier \texttt{verify\_round224.py} uses exclusively 100-digit outward-rounded interval arithmetic (\texttt{mpmath.iv}) and exact rational arithmetic (\texttt{fractions.Fraction}), with an AST self-audit confirming zero \texttt{float()} calls, zero float literals, and zero \texttt{numpy}, \texttt{scipy}, \texttt{math}, or \texttt{cmath} imports.
+Three independent parallel runs produced byte-identical output (SHA-256):
+\begin{center}
+\small\texttt{2b48c8fca347881e759cc54b48c6548a91a8cd391a71c8200acb85354b9247a3}
+\end{center}
+It independently certified:
+\begin{itemize}
+    \item \textbf{Theorem~\ref{thm:zak-cohom}}: Exact quadratic Zak phase~\eqref{eq:zak-quad} and commutativity $[W_g, W_h] = 0$ at $d \in \{9, 25\}$ (including the $d = 9$ non-split affine subgroup of~\cite{ParityAffine2026}) with max error $< 10^{-98}$, plus exhaustive $H^1_{\mathrm{loc}}$ classification across all $13$ two-planes at $p = 3$ and all $31$ two-planes at $p = 5$.
+    \item \textbf{Theorem~\ref{thm:fiber-id}}: Exact fiber identities~\eqref{eq:fiber-identities} and $c_1 \ge 4$ across all $204$ cohomology classes ($p \in \{3, 5, 7, 11\}$), plus the closed-form conic witness across $7$ odd primes $p \in \{3, 5, 7, 11, 13, 17, 19\}$.
+    \item \textbf{Theorems~\ref{thm:nonsplit-nogo} and~\ref{thm:pure-aniso}}: Exact two-bound all-rank overlap across $1{,}544$ $(p, r)$ pairs ($p \in \{3, \dots, 23\}$), exact integer DP confirming zero surviving ranks for all nontrivial $[t] \neq 0$ at $d \in \{9, 25, 49\}$ ($52$ signature-rank pairs), and exact pure-symplectic obstruction across $2{,}856$ off-mid-rank pairs ($p \in \{3, 5, 7\}$, $1 \le m \le 8$, including $432$ newly obstructed pairs with $p \mid r$, $p^2 \nmid r$).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Zauner1999}
+G.~Zauner, \emph{Quantendesigns: Grundz\"uge einer nichtkommutativen Designtheorie}, Ph.D.\ thesis, Universit\"at Wien, 1999, \url{https://www.gerhardzauner.at/documents/gz-quantumdesigns.pdf}.
+
+\bibitem{GrasslScott2017}
+M.~Grassl and A.~J.~Scott, \emph{Fibonacci--Lucas SIC-POVMs}, J.\ Math.\ Phys.\ \textbf{58} (2017), 122201, \url{https://arxiv.org/pdf/1707.02944}.
+
+\bibitem{ABFG2019}
+M.~Appleby, I.~Bengtsson, S.~Flammia, and D.~Goyeneche, \emph{Tight frames, Hadamard matrices and Zauner's conjecture}, J.\ Phys.\ A \textbf{52} (2019), 295301, \url{https://arxiv.org/abs/1903.06721}.
+
+\bibitem{FMW2021}
+M.~Fickus, B.~R.~Mayo, and C.~E.~Watson, \emph{Equichordal tight fusion frames}, 2021, \url{https://arxiv.org/pdf/2103.03192}.
+
+\bibitem{FGI2025}
+M.~Fickus, E.~Gomez-Leos, and J.~W.~Iverson, \emph{Equi-isoclinic and equichordal tight fusion frames}, 2025, \url{https://arxiv.org/pdf/2404.06417}.
+
+\bibitem{AFK2026}
+M.~Appleby, S.~T.~Flammia, and G.~S.~Kopp, \emph{The twisted convolution identity and ghost $r$-SICs from finite quantum dilogarithms}, 2026, \url{https://arxiv.org/pdf/2609.39192}.
+
+\bibitem{ParityAffine2026}
+X.~Wang, \emph{Parity-orbit bounds and locally-fixed affine stabilizers for Weyl--Heisenberg $r$-SICs}, companion note (\texttt{parity-affine.pdf}), 2026, \url{https://github.com/vexpaer/justsomepaper/blob/1bad4c4971848cf86f0e58d682cfa1eb5bc4c4a4/papers/wh29-order15-fusion-frames/parity-affine/parity-affine.pdf}.
+\end{thebibliography}
+
+\paragraph{AI disclosure, independent audit and scope.} Gemini assisted in mathematical exploration, manuscript drafting and original interval checks. Dot independently inspected and corrected the proof and ran its own exact checks. Lean formalization is pending. The independent integer/rational replay
+\texttt{independent224.py} covers 13,205 polynomial maps (all nonsquares and all translations for eight primes through 23), 12 nontrivial multiplicity signatures, and 22,608 rank inequalities at $m=1,3,5$. The source and original verifier were checked against the frozen bundle, and the latter's output was reproduced. This is an obstruction for the specified congruence-kernel stabilizer, not a solution of Zauner's conjecture or a classification of arbitrary affine stabilizers. The even-dimensional cases are not claimed.
+\end{document}

@@ -1,0 +1,2 @@
+PASS: 22 rational inequalities, 101 integer-order coefficient checks.
+This is an arithmetic replay of analytic estimates, not an operator truncation.

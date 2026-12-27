@@ -1,0 +1,123 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Complete Resolution of the Ponraj--Annathurai--Kala Conjecture\\
+on Remainder Cordiality of Complete Graphs}
+\author{Ximing Wang}
+\date{December 10, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In 2017, Ponraj, Annathurai, and Kala introduced remainder cordial labelings of graphs and conjectured that the complete graph $K_n$ is remainder cordial if and only if $n \le 3$ (listed as open in Gallian's \emph{Dynamic Survey of Graph Labeling}, 29th ed., Nov.\ 2026, \S3.7, p.~108). We give a complete, elementary proof of this conjecture. Because every bijection $f : V(K_n) \to \{1,\dots,n\}$ induces the same multiset of edge labels $\{b \bmod a : 1 \le a < b \le n\}$, the even--odd edge-label discrepancy $\eta_e(f) - \eta_o(f)$ is an invariant $\Delta(n) = \sum_{1 \le a < b \le n} (-1)^{b \bmod a}$. Evaluating each row sum $S(n,a) = \sum_{b=a+1}^{n} (-1)^{b \bmod a}$ in closed form yields $S(n,1) = n-1$, $S(n,a) = -(n \bmod 2)$ for even $a$, and $S(n,a) = \lfloor n/a \rfloor - 1 - ((n \bmod a) \bmod 2)$ for all odd $a \ge 1$ and $n \ge a$. Summing over $a$ gives $\Delta(n) \ge (n-1)/2 \ge 2$ for odd $n \ge 5$ and $\Delta(n) \ge n - 1 - \lfloor n/4 \rfloor \ge 2$ for even $n \ge 4$, ruling out remainder cordiality for every $n \ge 4$. All definitions and proofs are formalized end-to-end in pure \texttt{Init}-only Lean~4.36.0 (0~\texttt{sorry}, 0~warnings).
+\end{abstract}
+\section{Problem Statement and Literature Context}
+\begin{definition}[Ponraj--Annathurai--Kala, 2017]
+Let $G = (V, E)$ be a finite simple graph with $p = |V|$ vertices and $q = |E|$ edges, and let $f : V \to \{1, 2, \dots, p\}$ be a bijection. Assign to each edge $uv \in E$ the remainder label
+\[
+\ell_f(uv) := \max(f(u), f(v)) \bmod \min(f(u), f(v)).
+\]
+Let $\eta_e(f)$ and $\eta_o(f)$ denote the numbers of edges $e \in E$ with $\ell_f(e)$ even and odd, respectively. The labeling $f$ is \emph{remainder cordial} if $|\eta_e(f) - \eta_o(f)| \le 1$, and $G$ is \emph{remainder cordial} if it admits such a labeling.
+\end{definition}
+Ponraj, Annathurai, and Kala~\cite{PAK2017} proved that paths, cycles, stars, bistars, wheels, and several derived families are remainder cordial, and conjectured that the complete graph $K_n$ is remainder cordial if and only if $n \le 3$. Subsequent papers studied $3$-remainder and $4$-remainder cordiality (where vertex labels lie in $\{1,\dots,k\}$ with $k \le p$), but the original bijective conjecture for $K_n$ remained open in Gallian's \emph{Dynamic Survey of Graph Labeling}~\cite[p.~108, ref.~{[2858]}]{Gallian2026}.
+\section{Bijection Invariance and Exact Row-Sum Formula}
+\begin{lemma}[Bijection Invariance]
+\label{lem:invariance}
+For every integer $n \ge 1$ and every bijection $f : V(K_n) \to \{1,\dots,n\}$,
+\[
+\eta_e(f) - \eta_o(f) = \Delta(n) := \sum_{a=1}^{n-1} \sum_{b=a+1}^{n} (-1)^{b \bmod a}.
+\]
+\end{lemma}
+\begin{proof}
+Because $K_n$ is complete, every pair $\{u,v\}$ of distinct vertices is an edge. Since $f$ is a bijection onto $\{1,\dots,n\}$ and $\ell_f(uv)$ is symmetric in $f(u)$ and $f(v)$, the unordered pairs $\{f(u),f(v)\}$ over $uv \in E(K_n)$ correspond bijectively to the ordered pairs $(a,b)$ with $1 \le a < b \le n$, each receiving label $b \bmod a$.
+\end{proof}
+For $1 \le a \le n$, define the $a$-th row sum $S(n, a) := \sum_{b=a+1}^{n} (-1)^{b \bmod a}$ (with $S(n, n) = 0$), so that $\Delta(n) = \sum_{a=1}^{n} S(n, a)$.
+\begin{proposition}[Exact Row-Sum Evaluation]
+\label{prop:rowsums}
+For all integers $1 \le a \le n$:
+\begin{enumerate}
+\item $S(n, 1) = n - 1$.
+\item If $a$ is even, then $S(n, a) = -(n \bmod 2) \in \{0, -1\}$.
+\item If $a$ is odd, then $S(n, a) = \lfloor n/a \rfloor - 1 - ((n \bmod a) \bmod 2)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\textbf{(1)} For $a = 1$ and every $b \ge 2$, $b \bmod 1 = 0$ is even, so $(-1)^{b \bmod 1} = 1$, giving $S(n,1) = n-1$.
+\textbf{(2)} If $a$ is even, then $b \equiv b \bmod a \pmod 2$ for every $b$, so $(-1)^{b \bmod a} = (-1)^b$. At $n = a$, $S(a,a) = 0 = -(a \bmod 2)$. Passing from $k \ge a$ to $k+1$ adds $(-1)^{k+1}$, which alternates between $-1$ (when $k$ is even, $k+1$ odd) and $+1$ (when $k$ is odd, $k+1$ even), matching $-(n \bmod 2)$ by induction.
+\textbf{(3)} Suppose $a$ is odd. At $n = a$, $\lfloor a/a \rfloor = 1$ and $a \bmod a = 0$, so both sides equal $0$. Assume the formula holds for $k \ge a$, and write $k = qa + r$ with $q = \lfloor k/a \rfloor$ and $0 \le r < a$. Passing to $k+1$ adds $(-1)^{(k+1) \bmod a}$:
+\begin{itemize}
+\item If $r + 1 = a$, then $r = a - 1$ is even (since $a$ is odd), $(k+1) \bmod a = 0$ adds $+1$, and $\lfloor (k+1)/a \rfloor = q + 1$ with $((k+1) \bmod a) \bmod 2 = 0$, so both sides increase by $1$.
+\item If $r + 1 < a$, then $\lfloor (k+1)/a \rfloor = q$ and $(k+1) \bmod a = r + 1$. When $r$ is even, $r+1$ is odd, so both sides decrease by $1$; when $r$ is odd, $r+1$ is even, so both sides increase by $1$.
+\end{itemize}
+By induction, the unified formula holds for all $n \ge a$.
+\end{proof}
+\begin{corollary}
+\label{cor:rowbounds}
+Let $a \ge 1$ be odd and $a \le n$. If $2a \le n$, then $\lfloor n/a \rfloor \ge 2$ and hence $S(n, a) \ge 0$. If $n < 2a$, then $S(n, a) = -((n \bmod a) \bmod 2) \ge -1$; in particular, if $n$ is odd then $n - a$ is even and $S(n, a) = 0$.
+\end{corollary}
+\section{Resolution of the Conjecture}
+\begin{theorem}[Main Theorem]
+\label{thm:main}
+For every integer $n \ge 1$, the complete graph $K_n$ is remainder cordial if and only if $n \le 3$. Specifically, $\Delta(n) \ge 2$ for every $n \ge 4$.
+\end{theorem}
+\begin{proof}
+For $n \in \{1, 2, 3\}$, the identity bijection $f(v_i) = i$ yields $(\eta_e, \eta_o) = (0,0), (1,0), (2,1)$ respectively, so $|\eta_e - \eta_o| \in \{0, 1\}$ and $K_1, K_2, K_3$ are remainder cordial.
+Now suppose $n \ge 4$. By Lemma~\ref{lem:invariance}, it suffices to prove $\Delta(n) \ge 2$.
+\begin{itemize}
+\item \textbf{Case 1: $n$ is odd ($n \ge 5$).} By Proposition~\ref{prop:rowsums} and Corollary~\ref{cor:rowbounds}, $S(n,1) = n-1$, each of the $(n-1)/2$ even values $a \in \{2,4,\dots,n-1\}$ contributes $S(n,a) = -1$, every odd $a$ with $3 \le a \le n/2$ contributes $S(n,a) \ge 0$, and every odd $a$ with $n/2 < a \le n$ contributes $S(n,a) = 0$. Hence
+\[
+\Delta(n) \ge (n - 1) - \frac{n - 1}{2} = \frac{n - 1}{2} \ge 2.
+\]
+\item \textbf{Case 2: $n$ is even ($n \ge 4$).} By Proposition~\ref{prop:rowsums} and Corollary~\ref{cor:rowbounds}, $S(n,1) = n-1$, every even $a \in \{2,\dots,n\}$ contributes $S(n,a) = 0$, every odd $a$ with $3 \le a \le n/2$ contributes $S(n,a) \ge 0$, and every odd $a$ with $n/2 < a \le n$ contributes $S(n,a) \ge -1$. The number of odd integers $a$ satisfying $n/2 < a \le n$ is
+\[
+\left\lfloor \frac{n+1}{2} \right\rfloor - \left\lfloor \frac{n/2 + 1}{2} \right\rfloor = \frac{n}{2} - \left\lfloor \frac{n+2}{4} \right\rfloor = \left\lfloor \frac{n}{4} \right\rfloor.
+\]
+Therefore,
+\[
+\Delta(n) \ge (n - 1) - \left\lfloor \frac{n}{4} \right\rfloor \ge \left\lceil \frac{3n - 4}{4} \right\rceil \ge 2
+\]
+for all even $n \ge 4$ (with equality at $n = 4$, where $\Delta(4) = 2$).
+\end{itemize}
+In all cases with $n \ge 4$, $|\eta_e(f) - \eta_o(f)| = \Delta(n) \ge 2 > 1$ for every bijection $f$, so $K_n$ is not remainder cordial.
+\end{proof}
+\begin{table}[h]
+\centering
+\caption{Exact values of $\eta_e$, $\eta_o$, and $\Delta(n) = \eta_e - \eta_o$ for $1 \le n \le 10$.}
+\label{tab:small}
+\begin{tabular}{@{}rrrrrrrrrrr@{}}
+\toprule
+$n$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\
+\midrule
+$\eta_e$ & 0 & 1 & 2 & 4 & 6 & 10 & 12 & 17 & 21 & 27 \\
+$\eta_o$ & 0 & 0 & 1 & 2 & 4 & 5 & 9 & 11 & 15 & 18 \\
+$\Delta(n)$ & 0 & $+1$ & $+1$ & $+2$ & $+2$ & $+5$ & $+3$ & $+6$ & $+6$ & $+9$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+\section{Formal Verification in Lean~4.36.0}
+The entire proof is formalized end-to-end in pure \texttt{Init}-only Lean~4.36.0 (zero Mathlib, zero \texttt{sorry}, zero \texttt{native\_decide}, zero compiler warnings) across five modules (880 lines, 58 declarations):
+\begin{itemize}
+\item \texttt{RemainderCordial/Defs.lean}: remainder edge labels $\ell_f(uv)$, bijections onto $\{1,\dots,n\}$, edge parity counts $\eta_e, \eta_o$, and \texttt{IsRemainderCordialKn}.
+\item \texttt{RemainderCordial/BijectionInvariance.lean}: constructive proof of \texttt{edgeCount\_diff\_eq\_}\allowbreak\texttt{canonicalDelta} via double-sum symmetry and swap-based bijection reindexing.
+\item \texttt{RemainderCordial/RowSums.lean}: exact formulas \texttt{rowSum\_one}, \texttt{rowSum\_even}, \texttt{rowSum\_odd}, and the tail/non-negativity bounds.
+\item \texttt{RemainderCordial/Main.lean}: lower bounds \texttt{canonicalDelta\_ge\_two\_odd} and \texttt{canonicalDelta\_}\allowbreak\texttt{ge\_two\_even}, impossibility \texttt{not\_remainder\_cordial\_ge4}, witnesses for $n \in \{1,2,3\}$, and \texttt{kn\_remainder\_}\allowbreak\texttt{cordial\_iff}.
+\item \texttt{RemainderCordial.lean}: root module verifying that all main theorems depend only on core Lean axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+\end{itemize}
+Additionally, \texttt{verify\_remainder\_cordial\_kn.py} independently verifies exhaustive permutation invariance for $1 \le n \le 6$ (873 permutations), the exact row-sum formula on all $20{,}100$ pairs $1 \le a \le n \le 200$, and $\Delta(n) \ge 2$ for all $4 \le n \le 500$.
+\begin{thebibliography}{9}
+\bibitem{Gallian2026}
+J.~A.~Gallian, \emph{A Dynamic Survey of Graph Labeling}, 29th ed., Electron.\ J.\ Combin.\ (2026), \#DS6, 859~pp.
+\bibitem{PAK2017}
+R.~Ponraj, K.~Annathurai, and R.~Kala, Remainder cordial labeling of graphs, \emph{J.\ Algor.\ Comput.} \textbf{49} (2017), 17--30.
+\end{thebibliography}
+\end{document}

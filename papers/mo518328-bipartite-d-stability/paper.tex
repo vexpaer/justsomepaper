@@ -1,0 +1,193 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+
+
+\title{D-Stability, $P$-Matrices, and Diagonal Lyapunov Stability for a Structured Bipartite Sign Pattern}
+\author{Exact rational resolution of MathOverflow 518328}
+\date{December 2026}
+
+
+\begin{document}
+\maketitle
+
+
+\begin{abstract}
+We resolve the structural questions raised in MathOverflow~518328 concerning D-stability of $n\times n$ matrices $B$ satisfying $S B S \ge 0$ for a signature matrix $S = \operatorname{diag}(I_p, -I_q)$ and $B \in P$, together with the bipartite specialization
+$B = \begin{pmatrix} W_P & -R \\ -C & W_A \end{pmatrix}$ where $W_P, W_A$ are symmetric positive definite with off-diagonal entry $\rho \in [0,1)$ and $R, C \ge 0$.
+First, we refute the general signature-pattern conjecture (Q1) at $n=4$ with two exact rational $P$-matrices: an entrywise nonnegative $P$-matrix ($S = I_4$) that is not positive stable ($\Delta_3 < 0$), and a bipartite $S = \operatorname{diag}(1,1,-1,-1)$ $P$-matrix that is positive stable ($\Delta_3 > 0$) yet fails D-stability under $D = \operatorname{diag}(20000,1,8,1)$.
+Second, we establish positive regimes (Q3, Q4) via weighted Lyapunov diagonal stability (LDS): $H B + B^{\mathsf T} H \succ 0$ ($H \succ 0$ diagonal) universally implies D-stability, is strictly sharper than $B + B^{\mathsf T} \succ 0$, and recovers exact symmetrization $HB = (HB)^{\mathsf T}$ in the uniform-weight case.
+Third, for the $4\times 4$ bipartite pattern $Y = I_2$ (Q2, Q4), we prove an exact $38$-monomial Routh--Hurwitz identity showing $\Delta_3(DB) > 0$ for every $D \succ 0$ whenever $B \in P$ over any ordered field.
+Fourth, we prove that D-stability is strictly weaker than LDS even inside the $4\times 4$ MathOverflow~518328 class: an explicit rational $P$-matrix $B_{\mathrm{sep}}$ ($Y = P_4$, $\rho = 19/20$) has all $38$ monomials of $\Delta_3(D B_{\mathrm{sep}})$ strictly positive (hence is D-stable), yet fails LDS via an explicit rank-$2$ positive semidefinite dual certificate.
+The Lean~4.36.0 development formalizes substantial algebraic components, while the exact-rational Python/SymPy verifier checks the full four-part certificate. The universal-in-$D$ D-stability arguments and the Routh--Hurwitz spectral bridge are not end-to-end formalized in Lean.
+\end{abstract}
+
+
+\section{Introduction and Problem Formulation}
+Recall that a real $n\times n$ matrix $M$ is a \emph{$P$-matrix} ($M \in P$) if every principal minor of $M$ is strictly positive, \emph{positive stable} if every eigenvalue of $M$ has strictly positive real part, \emph{D-stable} if $DM$ is positive stable for every positive diagonal matrix $D = \operatorname{diag}(d_1,\dots,d_n) \succ 0$, and \emph{Lyapunov diagonally stable} (LDS) if there exists a positive diagonal matrix $H \succ 0$ such that $H M + M^{\mathsf T} H \succ 0$.
+
+
+MathOverflow~518328 asks four questions about the interplay between signature patterns, $P$-matrices, D-stability, and LDS:
+\begin{enumerate}
+  \item[\textbf{Q1.}] If $S = \operatorname{diag}(\pm 1)$ is a signature matrix such that $S M S \ge 0$ entrywise and $M \in P$, must $M$ be D-stable (or at least positive stable)?
+  \item[\textbf{Q2.}] What happens under the structured bipartite block form
+  \begin{equation}\label{eq:bipartite}
+    B = \begin{pmatrix} W_P & -R \\ -C & W_A \end{pmatrix}, \qquad W_P = (1-\rho)I_p + \rho \mathbf{1}\mathbf{1}^{\mathsf T}, \quad W_A = (1-\rho)I_q + \rho \mathbf{1}\mathbf{1}^{\mathsf T},
+  \end{equation}
+  with $\rho \in [0,1)$ and $R, C \ge 0$ entrywise (so $S B S \ge 0$ for $S = \operatorname{diag}(I_p, -I_q)$)?
+  \item[\textbf{Q3.}] What sharp sufficient conditions guarantee D-stability in~\eqref{eq:bipartite} beyond $B + B^{\mathsf T} \succ 0$?
+  \item[\textbf{Q4.}] Does D-stability coincide with LDS in~\eqref{eq:bipartite}, or is there a strict separation?
+\end{enumerate}
+
+
+\begin{table}[h]
+\centering
+\caption{Summary of resolutions for MathOverflow 518328.}
+\label{tab:summary}
+\begin{tabular}{@{}llp{0.42\textwidth}@{}}
+\toprule
+Question & Answer & Witness / Mechanism \\
+\midrule
+Q1 ($S M S \ge 0, M \in P \Rightarrow$ D-stable) & \textbf{No} ($n \ge 4$) & $M_{\mathrm{pos}}$ ($\Delta_3 < 0$), $M_{\mathrm{bip}}$ ($\Delta_3 > 0$, $\Delta_3(D_{\mathrm{bip}} M_{\mathrm{bip}}) < 0$) \\
+Q3 (Sharper than $B + B^{\mathsf T} \succ 0$) & \textbf{Weighted LDS} & $H B + B^{\mathsf T} H \succ 0$ ($B_2$ witness; exact $HB = (HB)^{\mathsf T}$) \\
+Q2/Q4 ($4\times 4$ $I_2$ bipartite pattern) & \textbf{Always D-stable} & Exact $38$-monomial positivity of $\Delta_3(D B_{I_2})$ \\
+Q4 (D-stable $\Leftrightarrow$ LDS in~\eqref{eq:bipartite}) & \textbf{No} ($n = 4$) & $B_{\mathrm{sep}}$ ($Y=P_4$, $\rho=\frac{19}{20}$): D-stable, rank-$2$ non-LDS dual \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{Refutation of Q1 at \texorpdfstring{$n = 4$}{n = 4}}
+For a $4\times 4$ matrix $A$ with characteristic polynomial $\det(xI - A) = x^4 + a_1 x^3 + a_2 x^2 + a_3 x + a_4$, where $a_k$ is the sum of all $k\times k$ principal minors, the Routh--Hurwitz criterion states that when $a_1, a_2, a_3, a_4 > 0$ (automatic for $P$-matrices), $A$ is positive stable if and only if
+\[
+  \Delta_3(A) := a_1 a_2 a_3 - a_3^2 - a_1^2 a_4 > 0.
+\]
+
+
+\begin{theorem}[Refutation of Q1]\label{thm:q1}
+Neither $M \ge 0$ nor $S M S \ge 0$ combined with $M \in P$ implies positive stability or D-stability at $n = 4$:
+\begin{enumerate}
+  \item[\textnormal{(a)}] For $S = I_4$, the entrywise nonnegative matrix
+  \[
+    M_{\mathrm{pos}} = \begin{pmatrix}
+      1 & 0 & 0 & 6/5 \\
+      7/5 & 1 & 5/4 & 1/2 \\
+      0 & 3/5 & 1 & 4/3 \\
+      4/5 & 3/2 & 0 & 1
+    \end{pmatrix}
+  \]
+  has all $15$ principal minors strictly positive ($\min \ge 1/25$), yet $\Delta_3(M_{\mathrm{pos}}) = -13617/500 = -27.234 < 0$, so $M_{\mathrm{pos}}$ is not positive stable.
+  \item[\textnormal{(b)}] For $S = \operatorname{diag}(1,1,-1,-1)$, the matrix
+  \[
+    M_{\mathrm{bip}} = \begin{pmatrix}
+      1 & 0 & -9/10 & -1/10 \\
+      0 & 1 & 0 & -1/2 \\
+      -1 & -3/2 & 1 & 0 \\
+      0 & 0 & 3/2 & 1
+    \end{pmatrix}
+  \]
+  satisfies $S M_{\mathrm{bip}} S \ge 0$, $M_{\mathrm{bip}} \in P$, and $\Delta_3(M_{\mathrm{bip}}) = 58903/1600 = 36.814375 > 0$ (positive stable), yet for $D_{\mathrm{bip}} = \operatorname{diag}(20000, 1, 8, 1)$ we have $\Delta_3(D_{\mathrm{bip}} M_{\mathrm{bip}}) = -2{,}886{,}332{,}361{,}399 < 0$, so $M_{\mathrm{bip}}$ is not D-stable.
+\end{enumerate}
+\end{theorem}
+
+
+\section{Weighted Diagonal Lyapunov Stability}
+\begin{theorem}[Lyapunov Diagonal Stability and Sharpness]\label{thm:lds}
+Let $F$ be any ordered field.
+\begin{enumerate}
+  \item[\textnormal{(a)}] If $B \in F^{n\times n}$ is LDS with witness $h \succ 0$, then for every $D = \operatorname{diag}(d) \succ 0$, $DB$ is LDS with witness $h_D = (h_i d_i^{-1})_{i=1}^n$. Consequently, $DB$ admits no nonzero eigenvector with real eigenvalue $\lambda \le 0$ (and over $\mathbb{R}$, no eigenvalue with $\operatorname{Re}(\lambda) \le 0$).
+  \item[\textnormal{(b)}] Weighted LDS is strictly sharper than $B + B^{\mathsf T} \succ 0$: for
+  \[
+    B_2 = \begin{pmatrix} 1 & -1/10 \\ -5 & 1 \end{pmatrix},
+  \]
+  we have $\det(B_2) = 1/2 > 0$, $B_2 + B_2^{\mathsf T}$ is indefinite ($\det(B_2 + B_2^{\mathsf T}) = -2201/100 < 0$), yet $H = \operatorname{diag}(10, 1/5)$ yields $H B_2 + B_2^{\mathsf T} H \succ 0$ with $v^{\mathsf T}(H B_2 + B_2^{\mathsf T} H)v = 10 v_0^2 + 10(v_0 - v_1/5)^2 > 0$ for all $v \neq 0$.
+  \item[\textnormal{(c)}] If $H B$ is symmetric and positive definite for some diagonal $H \succ 0$, then $B$ is LDS (and hence D-stable). In particular, if $W_P = c_P I_p$, $W_A = c_A I_q$ ($c_P, c_A > 0$) and $C = k R^{\mathsf T}$ ($k > 0$), choosing $H = \operatorname{diag}(k I_p, I_q)$ symmetrizes $HB$.
+\end{enumerate}
+\end{theorem}
+
+
+\section{The \texorpdfstring{$4 \times 4$}{4x4} Bipartite \texorpdfstring{$I_2$}{I2} Pattern}
+Consider the $4 \times 4$ specialization of~\eqref{eq:bipartite} with $p = q = 2$ and support $Y = I_2$ on the off-diagonal blocks:
+\[
+  B_{I_2}(\rho, a, b, c, d) = \begin{pmatrix}
+    1 & \rho & -a & 0 \\
+    \rho & 1 & 0 & -b \\
+    -c & 0 & 1 & \rho \\
+    0 & -d & \rho & 1
+  \end{pmatrix}.
+\]
+The $3\times 3$ principal minors are $x := 1 - \rho^2 - ac$ (twice) and $y := 1 - \rho^2 - bd$ (twice).
+
+
+\begin{theorem}[Universal $38$-Monomial Positivity for $B_{I_2}$]\label{thm:i2}
+Over any ordered field $F$, expand $\Delta_3(D B_{I_2})$ as a polynomial in $d_1, d_2, d_3, d_4$ with $u := 1 - \rho^2$, $r := \rho^2$, $x := u - ac$, and $y := u - bd$. The expansion consists of exactly $38$ monomials $d_1^{\alpha_1} d_2^{\alpha_2} d_3^{\alpha_3} d_4^{\alpha_4}$ whose representative coefficients are
+\begin{align*}
+  c_{3210} &= u x, & c_{3201} &= u y,\\
+  c_{3120} &= (x+r)x, & c_{1302} &= (y+r)y,\\
+  c_{3111} &= 2x + (2ac + ad + bc)r, & c_{1311} &= 2y + (2bd + ad + bc)r,\\
+  c_{2121} &= 4x + 2(ac+ad+bc+u)r, & c_{1212} &= 4y + 2(bd+ad+bc+u)r,\\
+  c_{2211} &= 2(ad+bc)r + 4ur + 2u(x+y) + xbd + yac,\\
+  c_{2112} &= 2(ad+bc)r + 4ur + u(x+y) + xbd + yac + x + y,
+\end{align*}
+with the remaining $28$ monomials obtained by symmetry or equal to $x$, $y$, $2x$, or $2y$.
+Consequently, whenever $0 \le \rho$, $1 - \rho^2 > 0$, $a,b,c,d \ge 0$, $x > 0$, and $y > 0$ (in particular, whenever $B_{I_2} \in P$), every coefficient is strictly positive, so $\Delta_3(D B_{I_2}) > 0$ for all $d_1,d_2,d_3,d_4 > 0$.
+\end{theorem}
+
+
+\section{Strict Separation: D-Stable \texorpdfstring{$\not\Rightarrow$}{does not imply} LDS in~\eqref{eq:bipartite}}
+Finally, we settle Q4 in the negative inside the $4\times 4$ MathOverflow~518328 class ($p=q=2$, $Y = P_4 = \begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix}$, $\rho = 19/20$).
+
+
+\begin{theorem}[D-Stable but Not LDS inside MO~518328]\label{thm:sep}
+Consider the matrix
+\[
+  B_{\mathrm{sep}} = \begin{pmatrix}
+    1 & 19/20 & 0 & -3/1000 \\
+    19/20 & 1 & -1/20 & -1/20 \\
+    0 & -3/2 & 1 & 19/20 \\
+    -9 & -9 & 19/20 & 1
+  \end{pmatrix}.
+\]
+\begin{enumerate}
+  \item[\textnormal{(a)}] $B_{\mathrm{sep}}$ belongs to the class~\eqref{eq:bipartite} with $\rho = 19/20$ and is a $P$-matrix (minimum of all $15$ principal minors is $249/200000 > 0$).
+  \item[\textnormal{(b)}] All $38$ monomials of $\Delta_3(D B_{\mathrm{sep}})$ in $d_1, d_2, d_3, d_4$ are strictly positive (minimum coefficient $351/160000 > 0$). Hence $\Delta_3(D B_{\mathrm{sep}}) > 0$ for every $D \succ 0$, so $B_{\mathrm{sep}}$ is D-stable.
+  \item[\textnormal{(c)}] $B_{\mathrm{sep}}$ is \emph{not} LDS. Indeed, for the rank-$2$ factor
+  \[
+    V_{\mathrm{rat}} = 10^{-5} \begin{pmatrix}
+      7786 & -8864 \\
+      -9623 & 8221 \\
+      21967 & 63373 \\
+      -53208 & -48691
+    \end{pmatrix}, \qquad X_{\mathrm{rat}} := V_{\mathrm{rat}} V_{\mathrm{rat}}^{\mathsf T} \succeq 0,
+  \]
+  every diagonal entry of $B_{\mathrm{sep}} X_{\mathrm{rat}}$ is strictly negative:
+  \[
+    \operatorname{diag}(B_{\mathrm{sep}} X_{\mathrm{rat}}) = \left(
+      -\frac{316376877}{2500000000000},\;
+      -\frac{25710283}{200000000000},\;
+      -\frac{150088101}{200000000000},\;
+      -\frac{26941421}{200000000000}
+    \right).
+  \]
+  For any $h_1,h_2,h_3,h_4 > 0$ with $H = \operatorname{diag}(h)$, trace duality yields
+  \[
+    v_0^{\mathsf T}(H B_{\mathrm{sep}} + B_{\mathrm{sep}}^{\mathsf T} H) v_0 + v_1^{\mathsf T}(H B_{\mathrm{sep}} + B_{\mathrm{sep}}^{\mathsf T} H) v_1
+    = 2 \sum_{i=1}^4 h_i (B_{\mathrm{sep}} X_{\mathrm{rat}})_{ii} < 0,
+  \]
+  contradicting $H B_{\mathrm{sep}} + B_{\mathrm{sep}}^{\mathsf T} H \succ 0$.
+\end{enumerate}
+\end{theorem}
+
+
+\section{Formal Verification}
+The supplied Lean~4.36.0 project contains $1{,}559$ lines across $7$ files, uses \texttt{Init}-only imports, and is reported by the supplied README to pass \texttt{lake build} ($16/16$) with no \texttt{sorry} or \texttt{native\_decide}. Inspection of the theorem statements shows that Lean formalizes: the integer principal-minor and Hurwitz-sign certificates for the two Q1 witnesses; the abstract weighted-LDS scaling lemmas and the $2\times2$ sharpness witness; a positivity lemma for the explicitly defined $38$-monomial expression for the $I_2$ pattern; and the P-matrix and rank-two dual non-LDS certificates for $B_{\mathrm{sep}}$. It does not formalize the quartic Routh--Hurwitz criterion linking the signs to spectral stability, the identity equating the $I_2$ expression with $\Delta_3(DB_{I_2})$, or the universal-in-$D$ positivity of $\Delta_3(DB_{\mathrm{sep}})$. Thus the headline D-stability conclusions are supported by the manuscript's algebraic argument and the exact-rational Python/SymPy verifier, but are not end-to-end Lean-verified. The independent script (\texttt{verify\_mo518328.py}) reports \texttt{ALL\_PASS}.
+
+\end{document}

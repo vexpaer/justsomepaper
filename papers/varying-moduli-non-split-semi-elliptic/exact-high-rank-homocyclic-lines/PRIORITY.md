@@ -1,0 +1,5 @@
+# Scope and priority
+
+The prior fixed-depth model, grounded-cycle replay and entropy bound are credited to fixed commits 519674a0 and b65dbbae; classical projective scalar-square and commuting tensor tools are credited to c6177b0a, 0c4e6310, and ed482614; previous arbitrary rank-scale and marginal laws in 6afdf336 used concentration, not exact finite homocyclicity above half. Elementary finite-field parallel classes, orthogonality, Schur complements, Hadamard and Smith tensoring are standard. The contribution is their shared-unit-corner application yielding exact high-rank single-prime profiles and the full-rank entropy endpoint. Targeted searches for signed integer matrix/high rank homocyclic block Schur/tensor Smith and projective incidence did not reveal the same theorem; not exhaustive. No numerical Schanuel claim, no Lean.
+
+Rating provisional local A/74 (19 difficulty,22 originality,8 importance,16 reach,4 history,5 method); underlying global numerical project remains Pending, and the rating is for this exact scope only.

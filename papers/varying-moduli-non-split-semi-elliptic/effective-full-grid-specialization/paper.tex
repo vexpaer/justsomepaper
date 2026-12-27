@@ -1,0 +1,148 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{An effective height cutoff for complete Tate-grid ranks and simultaneous numerical specialization}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 24, 2026}
+\hypersetup{pdfauthor={Ximing Wang}}
+\emergencystretch=3em
+\begin{document}
+\maketitle
+\begin{abstract}
+The earlier full Tate-grid functional rank theorem required a sufficiently high Legendre multisection, with a cutoff depending on the selected labels. We give an effective cutoff depending only on the torsion level and a bound for the moving indices, using the pole divisor of an elliptic derivative and weight-wise modular valence. The mixed-weight coefficients at Taylor degrees zero and one admit a terminating exact cyclotomic rank computation. A single computable real Legendre parameter, with computable Liouville $j$-invariant, preserves all algebraic relations of the countable field of these sections and raw factors at once, over an explicit countably generated comparison field. This is restricted to the specified moving grids at generic parameters; it neither treats a predetermined modulus nor repairs the archived general Schanuel inequality.
+\end{abstract}
+
+\section{Setup}
+We use the earlier finite full-grid theorem \cite{prior}, source label \texttt{thm:tate-full-grid}, and its exponential-character lemma. All zeta and sigma functions are for the full periods $1,\tau$. Set $Q=e^{2\pi i\tau}$, $v=Q^{1/n}$, $\xi=e^{2\pi i/n}$, $n\ge3$. For a positive integer $s$, let
+\[
+ \tau=iK(1-\lambda)/K(\lambda),\qquad
+ z_s=\frac{1}{2K(\lambda)}
+       \int_0^{\lambda^{2s}}\frac{dt}{\sqrt{(1-t^2)(1-\lambda t^2)}},
+ \quad 0<\lambda<\tfrac12,
+\]
+where $K(m)=\int_0^{\pi/2}(1-m\sin^2\theta)^{-1/2}\,d\theta$.
+The inverse Jacobi integral gives normalized Legendre coordinate $x(z_s)=\lambda^{-4s}$. At the cusp $z_s$ has order $ns$ in $v$ (on the ramified cover); $\lambda=16Q^{1/2}+O(Q)$.
+Take $p=h\tau/n+z_s$, $1\le h<n$, $r_{a,b,m}=(a\tau+b)/n+mz_s$ with $0\le a,b<n,\ |m|\le M$, $M\ge1$; omit the zero lift and $r=p$ for Serre factors. Write
+\[
+ B_r=\zeta(r)-\eta_1 r,\qquad
+ F_r(p)=\frac{\sigma(p-r)}{\sigma(p)\sigma(r)}e^{p\zeta(r)}.
+\]
+The earlier theorem computes the rank of any finite selected moving and stationary labels and raw sigma lifts by separating signed incidence, stationary Eisenstein, and raw rows $(a^2,ab,am)$. Its specialization step used a finite filtration but left the height cutoff unspecified. We make that step effective. The arithmetic inputs and the rank formula itself are credited to the earlier theorem, rather than claimed anew.
+
+\section{Finite Taylor cutoff}
+For the two-variable calculation write $u=2\pi i Z$ with $Z$ free. Use $E=\eta_1/(2\pi i)^2$ and write\[\widetilde B_{a,b,m}(u)=B_{(a\tau+b)/n+mZ}/(2\pi i).\] Let $V$ be the complex linear span of these moving and stationary functions, together with $1,E,Eu$; omit $(0,0,0)$. A pole at $u=0$ has order at most one. Taylor coefficients of degree $\ge-1$ are holomorphic or meromorphic germs in $v$ as specified below.
+Define
+\[\begin{gathered}
+ I_n=[\mathrm{SL}_2(\mathbb Z):\Gamma(n)]
+      =n^3\prod_{\ell\mid n,\ \ell\ {\rm prime}}(1-\ell^{-2}),\\
+ P(n,M)=\sum_{d\in\mathcal D_{n,M}} J_2(d),
+ \quad\mathcal D_{n,M}=\bigcup_{m=1}^{M}\{d:d\mid nm\}.
+\end{gathered}\]
+where $J_2(d)=d^2\prod_{\ell\mid d,\ \ell\ {\rm prime}}(1-\ell^{-2})$.
+The union of poles in the $Z$-torus is precisely the union of the $nm$-torsion grids, of this cardinality; in particular
+$P(n,M)\le n^2\sum_{m=1}^M m^2$. Removing labels cannot increase this bound.
+
+\begin{lemma}[Bounded Taylor depth]\label{lem:depth}
+A nonzero element of $V$ has its first nonzero Laurent coefficient at some degree $j$ with $-1\le j\le 2P(n,M)+1$.
+\end{lemma}
+\begin{proof}
+A possible pole gives $j=-1$. If the function is constant in $Z$ then $j=0$. Otherwise differentiate in $Z$ at a generic fixed $\tau$, where the first nonzero coefficient remains nonzero. The resulting function is elliptic: increments of $B_{t+mZ}$ under the two lattice periods are constant in $Z$, and the derivative of the raw linear term is constant. Its poles have order at most two at the indicated union, so a nonconstant derivative has at most $2P(n,M)$ zeros counting multiplicities. If the first Taylor coefficient of the original is of degree $j\ge1$, the derivative has zero order $j-1$, unless $j=1$ in which case no zero bound is needed. A nonzero constant derivative also has $j=1$. This proves the assertion over the field of germs by choosing a regular generic $\tau$. Multiplying the element by $u$ to remove a potential pole merely shifts its leading degree by one.
+\end{proof}
+
+\begin{lemma}[Weight-wise coefficient spaces]\label{lem:weights}
+The coefficient spaces for $j\ge2$ in $V$ are contained in holomorphic modular forms of weight $j+1$ for $\Gamma(n)$, up to fixed nonzero constant normalizations. Degree $-1$ consists of constants. Degree zero is contained in the span of completed torsion zeta forms (weight one), $1$ and $E$; degree one is contained in the span of torsion $\wp$ values (weight two) and $E$.
+\end{lemma}
+\begin{proof}
+At a nonzero torsion point $t=(a\tau+b)/n$, $B_t/(2\pi i)+a/n$ is the completed torsion zeta form $U_{a,b}$ of the earlier theorem. The first derivative in $u$ of $B_{t+mZ}/(2\pi i)$ is $-m(\wp(t)+\eta_1)/(2\pi i)^2$. For $j\ge2$ the coefficient equals $-m^j\wp^{(j-1)}(t)/(j!(2\pi i)^{j+1})$. The transformation rule for $\wp$ and its derivatives gives weight $j+1$ at a torsion parameter; $\Gamma(n)$ fixes the label. At every cusp the torsion label after a modular change is still nonzero. Its theta expansion is regular, including the nonzero horizontal labels. Thus these forms are holomorphic at every cusp. At the zero torsion point the Laurent expansion is $1/(mu)-mEu$ plus higher odd terms from holomorphic Eisenstein series of the appropriate weights. (For degree $j=1$ we retain $E$.) The extra terms $1,E,Eu$ are exactly accounted for by the low-degree spaces.
+\end{proof}
+
+Let $U$ be the set of all completed nonzero torsion zeta forms and $W$ the set of $-\wp(t)/(2\pi i)^2$ for all the same nonzero torsion labels. All have $v$-series over $\mathbb Q(\xi)$ after the indicated normalization. With $E=-E_2/12$ let
+\[
+ r_0=\operatorname{rank} U_{\le\lfloor I_n/12\rfloor},\qquad
+ r_1=\operatorname{rank} W_{\le\lfloor 2I_n/12\rfloor},
+\]
+where every column is its truncated coefficient vector, and ranks are over $\mathbb Q(\xi)$. These detect the complete weight-one and weight-two spans: the valence bound in the earlier theorem applies with any integral weight $k$ by taking the nonzero product over $\Gamma(n)$ cosets. The $n$ translations supply order in $Q$ equal to the original order in $v$; the others have nonnegative orders. Thus a nonzero holomorphic weight $k$ combination has order in $v$ at most $\lfloor kI_n/12\rfloor$.
+
+Define $K_0$ as the least $K$ for which $U_{\le K}$ together with $E_{\le K},1_{\le K}$ has rank $r_0+2$. Define $K_1$ as the least $K$ for which $W_{\le K}$ together with $E_{\le K}$ has rank $r_1+1$. These are computable by increasing $K$. To prove termination, the weight-two transformation of $\eta_1$ has a nonzero additive anomaly under $\gamma=\left(\begin{smallmatrix}1&0\\ n&1\end{smallmatrix}\right)$, so it is not a weight-two modular form. In the weight-one case, if $f+\alpha\eta_1+c=0$ for a weight-one form $f$, apply the same transformation with automorphy factor $n\tau+1$. As $\Im\tau\to\infty$, the nonzero limit of $\eta_1$ makes the quadratic term force $\alpha=0$, and weight one then forces $c=0$. Thus the stated mixed spaces truly have the required dimensions. Their full Fourier matrices have that rank, hence some finite truncation does also. This argument uses complex linear independence; Gaussian elimination over $\mathbb Q(\xi)$ gives the same rank because all coefficient vectors lie in this algebraic field.
+
+\begin{theorem}[Effective uniform height]\label{thm:height}
+Set
+\[
+ B(n,M)=\max\!\left\{K_0,K_1,\left\lfloor(2P(n,M)+2)I_n/12\right\rfloor\right\},
+ \qquad
+ s_0(n,M)=1+\left\lfloor B(n,M)/n\right\rfloor.
+\]
+For every integer $s\ge s_0(n,M)$, evaluation of $V$ along $Z=z_s$ is injective. In particular the earlier full Tate-grid rank formula holds simultaneously for every finite selection with $|m|\le M$, for any $1\le h<n$.
+\end{theorem}
+\begin{proof}
+Multiply by $u$ if necessary to make all germs holomorphic at $u=0$. For a nonzero element its leading $u$ coefficient (at degree $j$ before multiplication) is nonzero. Lemmas \ref{lem:depth} and \ref{lem:weights} and the coefficient-rank criteria give order in $v$ at most $B(n,M)$; the constant pole coefficient has order zero. Every higher Taylor coefficient is holomorphic in $v$, as follows from the theta formulas or modular cusp holomorphy in Lemma \ref{lem:weights}. After substitution $u=2\pi iz_s$, whose order is $ns>B(n,M)$, the leading term occurs strictly before every higher Taylor term, even in the ramified uniformizer. Normal convergence of the holomorphic germs makes the order comparison valid for the whole series. Thus no new linear relation, including a relation modulo constants, is introduced. Apply the two-variable residue, stationary and raw-character separation in the earlier theorem to obtain the asserted rank. This cutoff is sufficient, not claimed minimal.
+\end{proof}
+
+\section{One numerical parameter for all enumerated fields}
+Put $\mathcal K=\bigcup_{d\ge1}\mathcal M_{Q^{1/d}}(\tau)$, taking compatible cusp roots. Every finite extension of the denominator is algebraic over a given cusp field, so extending from the field in the earlier rank theorem to $\mathcal K$ does not alter any of its transcendence degrees: for a finite algebraically independent set, an algebraic extension of the ground field preserves independence. Every coefficient used in a hypothetical finite relation over the union is in one such finite ramified enlargement.
+
+Let $S(t)=e^{-\eta_1t^2/2}\sigma(t)$ be the normalized theta factor. Take a countable comparison field $\mathcal B\subset\mathcal K$ generated over $\overline{\mathbb Q}$ by $\lambda,\tau,\pi$, all $Q^{1/d}$, the elliptic period and quasi-period inputs (including $K(\lambda),K(1-\lambda),g_2,g_3$), and the following enumerated values as functions for every $n,h,s,a,b,m$ of the stated form with the excluded labels removed:
+\[
+ \begin{gathered}
+ z_s,\ p,\ r,\quad\wp(p),\wp'(p),\zeta(p),\quad
+ \wp(r),\wp'(r),\zeta(r),\\
+ S(p),\ S(r),\ S(p-r),\
+ e^{\eta_1(b/n+mz_s)^2/2},\quad
+ e^{z_s B_r}.
+ \end{gathered}
+\]
+When a lift is identically zero, omit its singular functions; take only nonidentically zero factors in denominators. These functions are meromorphic in suitable cusp roots with $\tau$ adjoined: the only possible cusp pole of $B_r$ at a zero torsion lift is $1/(mz_s)$, and $z_sB_r$ is holomorphic. The following factorizations from the prior character theorem explain the choice of the comparison field:
+\[
+\begin{split}
+ \sigma(r)&=S(r)e^{\eta_1(b/n+mz_s)^2/2}
+   \exp\!\left(\frac{\eta_1 a^2}{2n^2}\tau^2+
+                   \frac{\eta_1 a}{n}(b/n+mz_s)\tau\right),\\
+ F_r(p)&=\frac{S(p-r)}{S(p)S(r)}e^{z_sB_r}
+                          \exp((h/n)B_r\,\tau).
+\end{split}
+\]
+In particular rational dependencies of the characters modulo the rational Tate monodromy line yield monomial relations with coefficients already in $\mathcal B$ after clearing denominators: the extra monodromy factor is a rational power of $Q$, included by its roots. The rank lower bound descends from $\mathcal K$ to $\mathcal B$, while these relations give the matching upper bound. For every selected family covered by Theorem \ref{thm:height}, its exact trdeg over $\mathcal B$ is therefore the same previously computed rank.
+
+\begin{theorem}[Simultaneous computable specialization]
+Let $\mathcal F$ be generated by $\mathcal B$ and all the enumerated raw $\sigma$ and Serre functions. Outside a countable exceptional subset of $(0,1/2)$, evaluation defines an embedding of $\mathcal F$ into $\mathbb C$ fixing $\overline{\mathbb Q}$. Hence it preserves the entire algebraic-relation structure, including all individually certified full-grid ranks at heights $s\ge s_0(n,M)$. Every open subinterval contains such a computable parameter $\lambda_*$ that is Liouville, and $j(\lambda_*)$ is also computable and Liouville.
+\end{theorem}
+\begin{proof}
+The field is countable, generated by explicitly enumerable functions. Its generators are analytic on local complex neighborhoods of the open real interval away from discrete singular sets, with fixed real analytic branches of the periods and small logarithms. Some raw Serre factors may have essential singularities at torsion coincidences; meromorphy there is not needed. Every finite expression continues along the connected punctured neighborhood of the interval, avoiding its finitely many generator types and denominator zeros. Enumerate finite polynomial expressions in the generators over the algebraic numbers. For each nonidentically zero expression, exclude its zeros at regular points and its singular points, as well as singularities of the generators. This excludes only countably many real values. Evaluation then has no nonzero element in its kernel, all nonzero denominators survive, and the map is a field embedding. This proves all rank statements simultaneously without requiring a separate exceptional set for each grid.
+
+To make avoidance effective, the enumerated generators admit uniform computable interval approximations on compact subintervals avoiding their poles. The complete elliptic integrals use their convergent binomial expansions, the small integral uses the binomial convolution and $\lambda^{2s}$ upper limit, and the theta series and its derivatives have effective Gaussian tail bounds (or the absolutely convergent theta products at bounded imaginary arguments). Denominator checks use certified nonzero lower bounds. The formulas above preserve effective approximation and rational enumeration. This is the same effective-zero-avoidance mechanism used in the earlier numerical supplement \cite{num}; identically zero expressions do not need to be recognized.
+
+Starting in any rational closed interval inside the desired open interval, dovetail over expression indices, rational subintervals, and increasing approximation precision. Each nonzero expression eventually has a local nonvanishing certificate; process each certified index once, finding a smaller closed interval strictly inside the current interval on which the expression and all relevant denominators are nonzero. This search terminates by analyticity and effective evaluation. At stage $t$ after the finite batch, choose a reduced rational $a_t/q_t$ strictly interior with $q_t>q_{t-1}+1$, then shrink to a nonempty closed rational interval strictly to its right, diameter at most $2^{-t}$ and all points within $q_t^{-t}$ of the rational. Previous certificates persist. The nested intervals converge effectively to a single point avoiding every exceptional expression. In particular it avoids every nonzero rational polynomial in $\lambda$, and $0<|\lambda_*-a_t/q_t|<q_t^{-t}$.
+
+Since $j(\lambda)=256(1-\lambda+\lambda^2)^3/(\lambda^2(1-\lambda)^2)$ is a nonconstant rational function, $j(\lambda_*)$ is transcendental, and computable on the compact initial interval. Its derivative is bounded there. The reduced denominator of $j(a_t/q_t)$ is at most $q_t^6$ by the rational formula; these rationals tend to the transcendental $j(\lambda_*)$ and their reduced denominators go to infinity. Therefore for any integer $k$ and sufficiently large $t>6k$, the Lipschitz bound times $q_t^{-t}$ is smaller than the denominator to power $-k$. This proves the Liouville assertion for $j$ as well.
+\end{proof}
+
+\section{Exact checks and limits}
+The companion script computes $K_0,K_1$ by exact arithmetic in the cyclotomic number field and counts $P(n,M)$ with the Jordan totient; a direct union of the pole coordinate grids on their common denominator independently verifies the count for the tabulated ranges. For illustration (conservative sufficient heights):
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$n$ & $I_n$ & $K_0$ & $K_1$ & $s_0(n,1)$ & $s_0(n,2)$\\
+\midrule
+3&24&6&3&14&50\\
+4&48&8&8&35&131\\
+5&120&15&15&105&405\\
+6&144&18&18&149&581\\
+7&336&28&35&401&1577\\
+8&384&32&40&521&2057\\
+\bottomrule
+\end{tabular}
+\end{center}
+The verification computes rank over the algebraic coefficient field (not over a numerically approximated complex root of unity). It does not calculate a particular $\lambda_*$ or prove independence at a named modulus. All certified ranks refer to the stated enlarged comparison field. The theoretical input is the earlier full-grid functional theorem, weight-one torsion Eisenstein theory and the valence bound; the new content is the effective height algorithm from the elliptic derivative and mixed-weight coefficient spaces, and the simultaneous numerical specialization over the explicit countable field. Related generic Schanuel properties are studied by Waldschmidt \cite{wald}. The archived printed general field inequality remains false as stated. No Lean claim or global priority claim.
+
+\begin{thebibliography}{9}
+\bibitem{prior} X. Wang, The varying-moduli non-split semi-elliptic and Weierstrass sigma Schanuel problems, \href{https://github.com/vexpaer/justsomepaper/blob/76baf60b63677616568c4bbfac5808c6cef21984/papers/varying-moduli-non-split-semi-elliptic/paper.tex}{pinned repository manuscript}, full Tate-grid rank theorem.
+\bibitem{num} X. Wang, Numerical specialization of an infinite Serre family at computable Legendre parameters, \href{https://github.com/vexpaer/justsomepaper/tree/76baf60b63677616568c4bbfac5808c6cef21984/papers/varying-moduli-non-split-semi-elliptic/numerical-serre-specialization}{pinned supplement}.
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions, Sections 22.15, 23.6, 23.8, \url{https://dlmf.nist.gov/}.
+\bibitem{wald} M. Waldschmidt, Schanuel Property for Elliptic and Quasi-Elliptic Functions, \href{https://arxiv.org/abs/2504.14041}{arXiv:2504.14041}.
+\bibitem{baire} V. Brattka, M. Hendtlass, A. P. Kreuzer, On the Uniform Computational Content of the Baire Category Theorem, Notre Dame J. Formal Logic 59 (2018), arXiv:1510.01913.
+\end{thebibliography}
+\end{document}
+

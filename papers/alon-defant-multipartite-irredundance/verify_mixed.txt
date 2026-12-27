@@ -1,0 +1,4 @@
+125 profiles; 65 mixed; 14261 thresholds match exhaustive downsets
+42783 rounded-profile bounds against the exact optimum
+92 thresholds match direct exhaustive vertex-subset neighborhoods
+mixed folding counterexample: at threshold 49 of 81, optimum 19 versus naive lex 23

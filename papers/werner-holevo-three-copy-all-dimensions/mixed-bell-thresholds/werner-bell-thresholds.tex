@@ -1,0 +1,318 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage[pdfauthor={Ximing Wang},pdftitle={Bell thresholds for heterogeneous Werner products},colorlinks,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\PPT}{\mathrm{PPT}}
+\title{Exact Bell thresholds for heterogeneous Werner products\\
+\large and the sharp six-factor PPT--separable gap}
+\author{Ximing Wang}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For products of Werner states with arbitrary local dimensions and antisymmetric
+weights (dimensions at least three), we determine the least maximally
+entangled ancillary rank at which the PPT relative entropy, after
+subtracting the ancillary entropy, equals its regularized value.
+The threshold is a product of explicit one-site factors. For pure
+antisymmetric sectors we also compute the finite-rank branch immediately
+below saturation by matching a primal and a dual witness. As a separate
+consequence of the antisymmetric support formulas we give the sharp
+six-factor PPT-to-separable overlap ratio, $27/25$ except for the
+all-qubit profile, and classify equality. None of these statements
+requires the unrestricted finite-product separable optimum.
+\end{abstract}
+
+\section{Least ancillary rank for exact regularization}
+Write $P_s(d)=(I+sF_d)/2$ for the swap projections, $s\in\{-,+\}$,
+and $\omega_s=P_s/\Tr P_s$. Let
+$\rho=\bigotimes_i[p_i\omega_-(d_i)+(1-p_i)\omega_+(d_i)]$, where
+$d_i\ge3$ and $0\le p_i\le1$. The transpose $\Gamma$ is on all second
+parties. Denote by $E_{\PPT}$ the relative entropy minimized over
+normalized PPT states, $R$ its Rains counterpart (positive $X$ satisfying
+$\|X^\Gamma\|_1\le1$), and $\Phi_m$ the normalized rank-one maximally
+entangled projector of local dimension $m$. All logarithms are base two.
+
+For one site put $p_0=(d+2)/(2d)$ and define
+\[
+ (x,y)=\begin{cases}
+ (p,1-p)&p\le 1/2,\\
+ (1/2,1/2)&1/2<p\le p_0,\\
+ (dp/(d+2),d(1-p)/(d-2))&p>p_0,
+ \end{cases}\qquad
+ \ell(d,p)=\begin{cases}
+ 1&x\le y,\\
+ dx/[x+(d-1)y]&x>y .
+ \end{cases}
+\]
+\begin{theorem}\label{th:mixed}
+For every such finite product the regularized PPT relative entropy is
+\[
+ E_{\PPT}^{\infty}(\rho)=R(\rho)
+  =\sum_i \left[p_i\log(p_i/x_i)+(1-p_i)\log((1-p_i)/y_i)\right],
+\]
+with zero-weight summands interpreted by continuity. Moreover
+\[
+ E_{\PPT}(\rho\otimes\Phi_m)-\log m=R(\rho)
+       \quad\Longleftrightarrow\quad m\ge\prod_i\ell(d_i,p_i)
+\]
+for integers $m\ge1$. Below the threshold the inequality is strict.
+\end{theorem}
+
+\begin{proof}
+Each product of local Werner twirls preserves $\rho$ and the constraints,
+so it suffices to optimize sector masses. Write $X_i=x_i\omega_-+y_i\omega_+$.
+The single-site witness $W_i$ is respectively
+$I$, $I+(1-2p_i)F_i$, or $I-(2/d_i)F_i$, in the three regimes. Its
+eigenvalues are positive and agree with $\rho_i/X_i$ where the latter is
+defined. Since $F_i^\Gamma=d_i\Phi_{d_i}$, $\|W_i^\Gamma\|_\infty\le1$.
+The eigenvalues of $X_i^\Gamma$ on $\Phi_{d_i}$ and its complement are
+$(y_i-x_i)/d_i$ and $x_i/[d_i(d_i-1)]+y_i/[d_i(d_i+1)]$,
+respectively. This gives $\|X_i^\Gamma\|_1=1$ and $\Tr W_i X_i=1$.
+Thus $X=\bigotimes_i X_i$ and $W=\bigotimes_i W_i$ satisfy
+$\|X^\Gamma\|_1=\Tr WX=1$ and $\|W^\Gamma\|_\infty\le1$.
+For an arbitrary feasible twirled comparator $Z$, $\Tr WZ\le1$.
+The scalar logarithm tangent inequality on every occupied sector gives
+$D(\rho\|Z)-D(\rho\|X)\ge (1-\Tr WZ)/\ln 2$.
+On a missing sector the omitted summand in the lower bound is
+nonpositive, and is strictly negative if $Z$ puts any mass there.
+Strictness of the scalar tangent on the occupied sectors and positivity
+of the missing-sector witness prove that $X$ is the unique twirled
+optimizer, even when $\rho$ is singular.
+
+Set $B=|X^\Gamma|^\Gamma=\bigotimes_i |X_i^\Gamma|^\Gamma$.
+When $x_i\le y_i$ the local factor is $X_i$. Otherwise it is
+$X_i+2(x_i-y_i)F_i/d_i^2$; the antisymmetric eigenvalue remains
+positive, and on that sector the ratio of $X_i$ to this factor is
+$\ell(d_i,p_i)$. The ratio on the symmetric sector is at most one.
+This proves $B\ge0$ and $B\ge X/m$ exactly at the claimed threshold,
+also when some common zero sector is present. An ordinary PPT reference
+state for $k$ repeats is
+$(X^{\otimes k}+B^{\otimes k})/[1+(\Tr X)^k]$. It is PPT by
+$|X^\Gamma|^{\otimes k}=|(X^{\otimes k})^\Gamma|$ and has unit trace.
+It dominates $X^{\otimes k}/[1+(\Tr X)^k]$. Dividing the resulting
+relative-entropy upper bound by $k$ and applying the product Rains
+lower bound gives the regularized value.
+
+For $m\ge2$, twirl the ancillary factor independently and write the
+reference $\Phi_m\otimes T+(I-\Phi_m)\otimes Y/(m^2-1)$.
+The PPT constraints are $Y^\Gamma\ge(m-1)T^\Gamma$ and
+$Y^\Gamma\ge-(m+1)T^\Gamma$. With $Z=mT$ and $S=T+Y$, this becomes
+$S^\Gamma\ge\pm Z^\Gamma$, $S\ge Z/m$, $\Tr S=1$.
+In particular $Z$ is Rains-feasible. If the relative entropy reaches
+$R(\rho)+\log m$, uniqueness requires $Z=X$. Because
+$\|X^\Gamma\|_1=1$, trace equality with $S^\Gamma\ge\pm X^\Gamma$
+forces $S^\Gamma=|X^\Gamma|$: in an eigenbasis the diagonal
+entries must all attain their trace lower bounds, and the corresponding
+zero rows of the positive differences force all off-diagonal entries
+to vanish. Conversely $S=B$ is feasible whenever $B\ge X/m$.
+For $m=1$, equality means $X$ itself is PPT. This is equivalent to
+$B\ge X$ by the sector ratios computed above, and $X$ has trace less than one precisely
+if there is a strictly NPT single-site $X_i$ in the product.
+\end{proof}
+
+\section{Exact antisymmetric chamber below saturation}
+Let all $p_i=1$, set $D=\prod_i d_i$, $Q=\prod_i(1+2/d_i)$,
+$w_0=\prod_i(d_i-1)$, and write $H_m$ for the maximum PPT overlap
+with $\Phi_m\otimes\bigotimes_i P_-(d_i)$. Write
+\[
+ C_v=\prod_i(d_i-2),\qquad
+ C_t=2^n\begin{cases}
+ 1&n\ \text{even},\\
+ \min_i(d_i-1)&n\ \text{odd},
+ \end{cases}
+ \qquad C=\min(C_v,C_t).
+\]
+\begin{theorem}\label{th:chamber}
+For $m\ge D$, $H_m=1/(mQ)$; for integers $D/2\le m\le D$,
+\[
+ H_m=\frac{w_0}{mQw_0+(1-m/D)C}.
+\]
+For $1\le m<D/2$ the same expression is an upper bound.
+\end{theorem}
+
+\begin{proof}
+The saturated part follows from Theorem~\ref{th:mixed} by twirling.
+For the second part we use real nonnegative reweighted masses $V_s,U_s$
+in the $\Phi_m$ and complementary isotropic sectors, with the weight
+$w_s=\prod_i(d_i+s_i)$ converting each reweighted mass to probability.
+Index the all-minus sign by $0$. Normalize $V_0=1$ and minimize total
+mass $L=\sum_s w_s(U_s+V_s)$, so $H_m=w_0/L$.
+For a subset $T$ of sites apply the moment matrix
+$M_{Ts}=\prod_{i\in T}(1+s_i d_i)$. The moment inequalities are
+$(MU)_T+(m+1)(MV)_T\ge0$ and
+$(MU)_T-(m-1)(MV)_T\ge0$. These follow by partial transposition of the
+two normalized Werner sectors and the two normalized isotropic sectors.
+The selected inequality can be written
+$MU=(mJ-I)MV+t$ with $t\ge0$, $J_{TT}=(-1)^{|T|}$.
+For $m=1$ a feasible unassisted solution embeds as $U=0$ with
+$MV\ge0$. Conversely any feasible two-sector solution with $U_0=0$
+yields the same target ratio unassisted: $M(U+V)$ is the average
+of the two left-hand moment expressions, and the target mass of
+$U+V$ is one.
+
+Write $A=M^{-1}JM$, $b_T=(M^{-1})_{0T}$ and
+$c_T=\prod_{i\in T}1/d_i\prod_{i\notin T}(d_i-1/d_i)$, so
+$w=M^T c$. Factoring the one-site matrices gives
+\[
+ A_{0s}=\frac{\prod_{s_i=+}(d_i+1)}{D},\quad
+ b_T=\frac{(-1)^{|T|}\prod_{i\notin T}(d_i+1)}{2^nD},\quad
+ g_s=\prod_i(d_i-2/d_i-s_i) .
+\]
+Here $g=M^TJc$ and $g_0=Qw_0$. Thus
+\[
+ U_0=m/D-1+m\sum_{s\ne0} A_{0s}V_s+\sum_T b_Tt_T,\qquad
+ L=mg_0+m\sum_{s\ne0} g_s V_s+\sum_T c_Tt_T.
+\]
+For $s\ne0$, $g_s/A_{0s}$ has its unique minimum $C_v$ at all plus:
+an individual plus contributes $d_i-2$, whereas a minus contributes
+$(d_i-1)(d_i+2)$. Among $b_T>0$, $c_T/b_T$ has minimum $C_t$:
+it equals $2^n\prod_{i\notin T}(d_i-1)$ for even $T$.
+For negative $b_T$ the inequality $c_T\ge C b_T$ is automatic.
+Using $U_0\ge0$ gives $L\ge mg_0+(1-m/D)C$.
+
+For attainment set $\delta=D/m-1\in[0,1]$ and
+$U=(mA-I)V+M^{-1}t$. If $C=C_v$, use $t=0$, $V_0=1$, and
+$V_{\rm all+}=\delta/\prod_i(d_i+1)$, with no other masses.
+Odd moments of $V$ are nonpositive because
+$\delta\le\prod_{i\in T}(d_i-1)\prod_{i\notin T}(d_i+1)$, and even
+ones are positive. This ensures the unselected inequalities.
+Let $S$ denote the plus sites of a sector and $B_+=\prod_i(d_i+1)$.
+In units of $m/D$ its $U$ mass is
+\[
+ \prod_{i\in S}(d_i-1)+\frac{(-1)^{|S|}\delta}{\prod_{i\in S}(d_i+1)}
+  -\delta_{\emptyset,S}(1+\delta)
+  -\delta_{[n],S}\frac{(1+\delta)\delta}{B_+}.
+\]
+The empty sector is zero. For any nonempty sector the base term
+is at least $2$, the first possible negative contribution at most $1/4$,
+and the last at most $1/2$. If $C=C_t$, keep $V$ only at $0$ and put
+$t_T=(1-m/D)/b_T$ at an even minimizing subset $T$. The unselected
+moment inequalities then hold by the parity of $MV$, and $U_0=0$.
+For a nonempty $S$, the base mass is
+$(m/D)\prod_{i\in S}(d_i-1)$; the absolute correction is at most
+$1-m/D\le m/D$. These explicit masses all attain the bound.
+\end{proof}
+
+\paragraph{Exact range of this branch with a strict cost winner.}
+The cost bound can be strict only below the displayed interval, but
+the branch often extends much farther.
+When $C_v<C_t$, equality for $m<D$ forces $t=0$ and $V_s=0$ off
+the all-minus and all-plus sectors. The condition $U_0=0$ fixes the
+witness in the proof. Therefore the formula holds precisely when
+\[
+ \delta\le \min_{\substack{T\subseteq[n]\\ |T|\ {\rm odd}}}
+ \prod_{i\in T}(d_i-1)\prod_{i\notin T}(d_i+1),
+ \qquad
+ \delta(\delta+2(n\bmod 2))\le\prod_i(d_i^2-1),
+\]
+and, for $n\ge2$, $\delta\le\min_i(d_i^2-1)$.
+The first inequality checks the odd moments, the second checks the
+all-plus sector, and the third is the strongest nonempty proper
+odd-sector condition (its minimum is a singleton). All other
+proper sectors are then nonnegative. Conversely failure of any
+condition excludes equality by uniqueness of the only minimizing ray.
+
+When $C_t<C_v$ and $n$ is even, equality forces $V$ to be concentrated
+at all minus and $t$ supported only on the full subset. The witness
+then has sector mass in units $m/D$ equal to
+$\prod_{i\in S}(d_i-1)+(-1)^{|S|}\delta$; hence the formula holds
+exactly for $m\ge D/\min_i d_i$ below saturation, and is strictly
+above the true value for smaller $m$. For odd $n$ with a unique
+smallest dimension $d_j$, the same conclusion holds with
+$\min_{i\ne j}d_i$ in the denominator. Indeed the only cheapest
+subset is $[n]\setminus\{j\}$. A singleton outside $j$ is the
+tightest bound; for a sector containing $j$ a negative correction
+requires even size and has magnitude reduced by $(d_j-1)/(d_j+1)$,
+so those conditions are weaker. With ties among smallest
+dimensions, feasibility can be checked using the uniform mixture
+of minimizing subsets, by averaging over permutations of the
+tied sites. The main range $m\ge D/2$ does not require any cost
+or dimension distinctness.
+
+\section{Sharp six-factor separation}
+For an ordered profile write $h_{\rm S}$ and $h_{\rm P}$ for the
+separable and PPT overlaps with the corresponding antisymmetric product.
+\begin{theorem}
+Unless all six dimensions are two, $h_{\rm P}/h_{\rm S}\ge27/25$.
+Equality is attained exactly at $(3,3,2,2,2,2)$, where
+$h_{\rm P}=9/400$ and $h_{\rm S}=1/48$.
+More generally, the same sharp bound holds for every profile of length
+at least six that has at most six nonqubit factors. In this range
+equality holds exactly when the nonqubit dimensions are two qutrits.
+The ratio for an all-qubit profile is one.
+\end{theorem}
+
+\begin{proof}
+For positive $T$, appending $\Phi_m$ divides $h_{\rm S}(T)$ by $m$:
+contracting a product vector with the Bell vector gives
+$m^{-1/2}\sum_i a_i\otimes b_i$; apply $T^{1/2}$ and the triangle and
+Cauchy--Schwarz inequalities. A product choice of the ancillary slices
+gives the other direction. Appending one qubit singlet therefore
+divides $h_{\rm S}$ by two and multiplies $h_{\rm P}$ by at least
+one half (use a separate PPT comparator achieving one half).
+Consequently the ratio is nondecreasing under adding qubits.
+
+If the smallest of six sites is a qubit, remove it and use the
+explicit comparison bounds from the five-site theorem~\cite{five}.
+Every nonqubit five-site profile except $(3,3,2,2,2)$ has a lower
+bound at least $1458/1331>27/25$. At $(3,3,2,2,2,2)$ the four singlets
+form a maximally entangled rank-$16$ projector. Theorem~\ref{th:chamber}
+gives $h_{\rm P}=9/400$ and the two-qutrit separable overlap is $1/3$,
+so $h_{\rm S}=1/48$. All-qubit profiles give a single Bell projector.
+
+Otherwise write $a\ge b\ge c\ge d\ge e\ge f\ge3$.
+Set $\beta_j=(1-1/j)/2$. The arbitrary-profile parity comparator gives
+$h_{\rm P}\ge[1+\prod_i(1+2/d_i)]^{-1}$~\cite{lp}.
+For $3\le d\le6$, the exact fourth-site slices give
+$h_{\rm S}=\beta_b\beta_d\beta_f$~\cite{slices}.
+The product in the PPT bound is at most
+$(1+2/b)^2(1+2/d)^2(1+2/f)^2$. For fixed $K\ge1$ the derivative of
+$(1-x)[1+K(1+2x)^2]$ is $3K(1-4x^2)-1>0$ on $0\le x\le1/3$.
+Thus the lower bound for the ratio is minimized by setting the three
+reciprocals $1/b,1/d,1/f$ to $1/3$. It is $19683/16354>27/25$.
+If $d\ge7$, the odd-to-even transfer and the five-site universal bound
+give $h_{\rm S}\le(1-1/f)/8$~\cite{five,slices}, and the product in the PPT
+bound is at most $(9/7)^4(1+2/f)^2$. The same derivative gives
+$14406/10313>27/25$.
+
+For a longer profile with at most six nonqubit dimensions, remove
+qubits until six sites remain. Strictness persists if it held at six.
+The only remaining equality candidate is the two-qutrit core with
+at least four qubits. This stays in the $m\ge9$ branch of
+Theorem~\ref{th:chamber}; both overlaps scale exactly by one half
+per added qubit. This proves the stated characterization.
+\end{proof}
+
+The sharp six-factor difference of separable and PPT relative entropies
+on the normalized target sector is $\log(27/25)$ bits. This follows
+because after independent twirls each comparison state is scalar on
+the supported sector, so the minimum relative entropy is minus the
+logarithm of the corresponding optimum overlap. It is independent of
+whether the individual unrestricted optima admit formulas.
+
+\begin{thebibliography}{9}
+\bibitem{rains} E. M. Rains,
+\href{https://arxiv.org/abs/quant-ph/0008047}{A semidefinite program for
+distillable entanglement}, IEEE Trans. Inform. Theory 47 (2001).
+\bibitem{aud} K. Audenaert et al.,
+\href{https://doi.org/10.1103/PhysRevLett.87.217902}{Asymptotic Relative
+Entropy of Entanglement}, Phys. Rev. Lett. 87, 217902 (2001).
+\bibitem{rt} R. Rubboli and M. Tomamichel,
+\href{https://arxiv.org/abs/2211.12804}{New additivity properties of the
+relative entropy of entanglement and its generalizations} (2024).
+\bibitem{bell} X. Wang,
+\href{https://github.com/vexpaer/justsomepaper/releases/tag/ppt-bell-assistance-v1.1.0}{PPT relative entropy with Bell assistance}, v1.1.0 (2026).
+\bibitem{lp} X. Wang,
+\href{https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.23.0}{Heterogeneous PPT linear program
+and parity comparator}, v1.23.0 (2026).
+\bibitem{slices} X. Wang,
+\href{https://github.com/vexpaer/justsomepaper/tree/main/papers/werner-holevo-three-copy-all-dimensions}{Werner--Holevo tensor norms},
+fourth-site slices $3,4,5,6$ and odd-to-even transfer (2026).
+\bibitem{five} X. Wang,
+\href{https://github.com/vexpaer/justsomepaper/releases/tag/werner-holevo-three-copy-all-dimensions-v1.32.0}{The sharp uniform PPT-to-separable
+gap for five antisymmetric factors}, v1.32.0 (2026).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,117 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang}}
+\newtheorem{theorem}{Theorem}
+\title{Integral dijoin packing for dense bipartite blocks\\with arbitrary square-sunflower deletion multiplicity}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove exact weighted dijoin packing for a direct source--sink complete bipartite cluster block with deleted cluster pairs of maximum degree at most $d\ge2$, provided the deletion graph contains neither $K_{2,3}$ nor $K_{3,2}$, and the numbers of source and sink clusters are at least $12d+1$. Arbitrary nonempty clusters and nonnegative integer arc weights are allowed. The proof permits arbitrary multiplicity of 4-cycles around a deleted edge: three or more low squares collapse to a sunflower, and a single chain circulation certifies all of them. For two low squares a two-branch circulation suffices. This is a restricted result, not a proof of Woodall's conjecture or of any general weighted extension. Lean formalization is not yet available.
+\end{abstract}
+
+\begin{theorem}
+Let $H\subseteq[p]\times[q]$ have maximum degree at most $d\ge2$. Suppose $H$ contains neither $K_{2,3}$ nor $K_{3,2}$, and $p,q\ge12d+1$.
+Replace each cluster by a nonempty set of vertices, and include all direct source-to-sink arcs for cluster pairs outside $H$ and none for pairs in $H$. Give each arc a nonnegative integer weight. If $\tau$ is the minimum dicut weight then the digraph admits $\tau$ dijoins, each arc occurring at most its weight times. The packing can be constructed in output-sensitive polynomial time.
+\end{theorem}
+\begin{proof}
+Write $O_i$ and $N_j$ for the sums of outgoing and incoming weights of the two types of clusters, and $W$ for their common total. Every individual source or sink star has weight at least $\tau$; hence $O_i,N_j\ge\tau$. We may assume $\tau\ge2$, since the cases zero and one are immediate.
+
+For a nonempty deletion biclique $(I,J)$, the predecessor-closed shore consists of source clusters outside $I$ and sink clusters in $J$. Its dicut has weight
+\[
+ C(I,J)=W-O(I)-N(J),
+\qquad O(I)=\sum_{i\in I}O_i,\quad N(J)=\sum_{j\in J}N_j.
+\]
+There are no arcs from $I$ to $J$. It suffices to meet every individual vertex star and every maximal nonempty deletion biclique, both in the peel and in the residual. Indeed a shore containing some sinks and excluding some sources has those two sets supported on a deletion biclique of clusters; enlarge both cluster-index sets to a maximal biclique. The corresponding cluster dicut is contained in the original dicut. If there are no included sinks or no excluded sources then the cut contains an individual source or sink star. All weights in the peel and residual are nonnegative. In particular $\tau$ is the minimum of these star and maximal-biclique weights.
+
+Put $T=(3d+1)\tau$. Call a maximal nonempty biclique low if its cut weight is below $T$. If two bicliques have disjoint source-index sets, every arc entering a sink outside the union of their sink-index sets lies in at least one of their cuts. Thus their cut weights sum to at least $(q-2d)\tau$. Symmetrically, disjointness on either shore gives a bound of $(\min(p,q)-2d)\tau$. Consequently any two low cuts intersect in both index sets.
+
+For three bicliques with empty triple intersection on one shore, their cut weights sum to at least $(\min(p,q)-3d+2)\tau$. To prove this, suppose their source-index triple intersection is empty. Every arc entering a sink outside the union of the three sink-index sets is counted at least once. If the sink-index triple intersection is nonempty, that union has size at most $3d-2$. If it too is empty, either two source-index sets are disjoint, in which case the pair bound suffices, or all three pairs intersect, in which case their union has size at most $3d-3$. Apply the symmetric argument to the source-index union. This proves the stated bound. By the forbidden-subgraph hypothesis every maximal biclique with both sides of size at least two is a square. Two distinct low squares intersect in exactly one index on each side. If there are at least three, the triple bound shows that each third square shares both indices of the intersection of the first two: its failure to do so would give a cut sum at least $3T$. Thus all low squares have the form
+\[
+ U_r=(\{i_*,a_r\},\{j_*,b_r\}),\quad 1\le r\le m,
+\]
+where all $a_r$ are distinct, all $b_r$ are distinct, and $m\le d-1$. Indeed any repetition would create a forbidden biclique. Any low singleton-source star has source $i_*$ and any low singleton-sink star has sink $j_*$, by pairwise intersection.
+
+The case of at most two low squares has the same chain or single-diamond structure as the two-biclique-bounded proof: Order cuts by $(I,J)\preceq(I',J')$ when $I\subseteq I'$ and $J\supseteq J'$. A low singleton-source biclique is below every other low cut: its source belongs to every low source-index set and its maximal sink-index set contains all the corresponding sink-index sets. The reverse holds for singleton-sink bicliques. Duplicate cuts are counted once. Thus if there are at most two low squares, the low cuts form a chain, or a chain with a single incomparable pair $(I_1,J_1),(I_2,J_2)$.
+
+We construct a circulation whose fractional flow on each original arc is its weight divided by $\tau$. Every original arc has the integral lower and upper bounds given by the floor and ceiling of this fractional value. Introduce individual source and sink routers and cluster routers, with arcs directed so that each source cluster router supplies its individual sources and each sink vertex feeds its sink cluster router. On each such router arc impose the floor and ceiling bounds of the corresponding individual weight sum. Return flow enters the hub network from sink cluster routers and exits it into source cluster routers, also with floor and ceiling bounds on these cluster totals.
+
+For a chain of specified cuts, process it in increasing order. At the first hub accept the flow of all sinks outside the first $J$ and send flow to all sources in the first $I$. The link to the next hub has fractional weight $C(I,J)/\tau$. On going from $(I,J)$ to $(I',J')$, insert a hub that accepts exactly the new sink inputs $J\setminus J'$ and sends exactly the new source outputs $I'\setminus I$. Its following link has fractional flow $C(I',J')/\tau$ by the displayed identity. Impose floor and ceiling bounds on each link. Complete the return network by introducing the remaining sinks and supplying the remaining sources. With no low cuts, insert a single total-flow link with fractional flow $W/\tau$ before supplying all source clusters. This construction gives literal flow conservation and integer bounds bracketing the feasible fractional circulation.
+
+For an incomparable pair, put
+\[
+ I_0=I_1\cap I_2,\ J_0=J_1\cap J_2,\ 
+ I_h=I_1\cup I_2,\ J_h=J_1\cup J_2.
+\]
+Both $(I_0,J_h)$ and $(I_h,J_0)$ are valid nonempty bicliques, not necessarily maximal. Insert them before and after the pair and use the chain transitions just described to reach and leave these endpoints; this includes any low singleton cut, regardless of intersection cardinalities. Between them put two parallel branches. Write $A_1=I_1\setminus I_2$, $A_2=I_2\setminus I_1$, $B_1=J_1\setminus J_2$, $B_2=J_2\setminus J_1$, $\Delta_1=N(B_2)-O(A_1)$, and $\Delta_2=N(B_1)-O(A_2)$. The first branch receives $B_2$ sink flow and exits to $A_1$ source flow, the second receives $B_1$ and exits to $A_2$. With $L=C(I_0,J_h)$ set
+\[
+ F_1=\max(0,-\Delta_1),\quad F_2=L-F_1,\quad
+ G_1=F_1+\Delta_1,\quad G_2=F_2+\Delta_2.
+\]
+The input branch links carry $F_i/\tau$ and the output branch links $G_i/\tau$. They obey conservation by definition, and
+\[
+ F_2=\min(L,L+\Delta_1)\ge\tau,\qquad
+ G_2=\min(L+\Delta_2,L+\Delta_2+\Delta_1)\ge\tau.
+\]
+The four cuts have weights $F_1+F_2$, $G_1+F_2$, $F_1+G_2$, $G_1+G_2$. Again impose floor and ceiling link bounds, including on the incoming and outgoing links of the diamond. For each of the four cuts the weight in an integral circulation is the corresponding sum of the integral branch flows (by conservation). For integers $A\ge\tau$ and $B\ge0$ we have
+\[
+ \lceil A/\tau\rceil+\lceil B/\tau\rceil\le A+B-(\tau-1).
+\]
+Indeed $A-\lceil A/\tau\rceil\ge\tau-1$ and $B-\lceil B/\tau\rceil\ge0$. Thus each of the four cut weights in the peel lies between one and its original weight minus $\tau-1$. All other low cuts are checked on their chain links.
+
+
+For $m\ge3$, order the squares by increasing weight $C(U_r)$, and put $A_r=O_{a_r}$ and $B_r=N_{b_r}$.
+The two valid sunflower endpoints
+\[
+ L=(\{i_*\},\{j_*,b_1,\ldots,b_m\}),\qquad
+ H'=(\{i_*,a_1,\ldots,a_m\},\{j_*\})
+\]
+form a chain with $U_1$ between them. Insert also the full source and sink stars of $i_*,j_*$, dropping duplicates. Both full stars are comparable to the respective endpoints. The chain construction above now gives all of these specified five (or fewer) cuts floor/ceiling bounds, and all individual cluster totals have their own rounded router arcs. There is no need for a ten-hub diamond in this case. We prove that all $U_r$ with $r\ge2$ satisfy the peel inequalities automatically.
+
+Let $L_0=C(L)$, $H_0=C(H')$, $C_r=C(U_r)$, and denote rounding by $\lfloor x\rfloor_\tau=\lfloor x/\tau\rfloor$, $\lceil x\rceil_\tau=\lceil x/\tau\rceil$. Then all $A_s,B_s,L_0,H_0$ are integers at least $\tau$, and
+\[
+ C_r=L_0+\sum_{s\ne r}B_s-A_r
+     =H_0+\sum_{s\ne r}A_s-B_r .
+\]
+These identities hold also for the actual integral flow sums. Consequently $C_y(U_r)$ is at least both
+\[
+ l_1=\lfloor L_0\rfloor_\tau+\sum_{s\ne r}\lfloor B_s\rfloor_\tau-\lceil A_r\rceil_\tau,
+ \quad
+ l_2=\lfloor H_0\rfloor_\tau+\sum_{s\ne r}\lfloor A_s\rfloor_\tau-\lceil B_r\rceil_\tau.
+\]
+The upper bounds $h_1,h_2$ reverse floor and ceiling in these formulas. As $C_r\ge C_1$, $D=A_1+B_1-A_r-B_r\ge0$. In $l_1+l_2$, the $2m-2$ terms excluding indices $1,r$ and including endpoints each contribute at least one. The remaining difference
+\[
+ \lfloor A_1\rfloor_\tau+\lfloor B_1\rfloor_\tau-
+ \lceil A_r\rceil_\tau-\lceil B_r\rceil_\tau
+\]
+is at least $-3$: the floors are at least $\lfloor(A_1+B_1)/\tau\rfloor-1$, and the ceilings are at most $\lfloor A_r/\tau\rfloor+\lfloor B_r/\tau\rfloor+2$. Hence $l_1+l_2\ge2m-5\ge1$ and $\max(l_1,l_2)\ge1$.
+
+For the upper bound, $2C_r-h_1-h_2$ is the sum of $2m-2$ terms of the form $x-\lceil x\rceil_\tau$ at least $\tau-1$, plus
+\[
+ D-\lceil A_1\rceil_\tau-\lceil B_1\rceil_\tau
+ +\lfloor A_r\rfloor_\tau+\lfloor B_r\rfloor_\tau
+ \ge (1-1/\tau)D-4(\tau-1)/\tau.
+\]
+This gives $2C_r-h_1-h_2\ge(2m-2-4/\tau)(\tau-1)\ge2(\tau-1)$ and thus $\min(h_1,h_2)\le C_r-\tau+1$. This proves the required bounds on every remaining low square. The argument works for every $r\ge2$, not merely $r\ge3$.
+
+The integral circulation theorem now yields an integral flow within all bounds. Let $y$ be its restriction to original arcs. Each vertex star has peel weight between one and its original weight minus $\tau-1$ by its router bound. The same holds for every low cut. For high maximal bicliques, write $Y$ and $O_y,N_y,C_y$ for the analogous peel sums. All cluster totals are within strictly less than one of their fractional targets. If there is no low cut, $|Y-W/\tau|<1$, so $|C_y-C/\tau|<2d+1$ on every maximal biclique.
+
+Otherwise choose an actual low maximal cut $(I_*,J_*)$ as an anchor, using one of the two low incomparable cuts if present, or $U_1$ when $m\ge3$. The error on the anchor is strictly less than two (one or two rounded links). For any other maximal cut,
+\[
+ C_y(I,J)=C_y(I_*,J_*)+O_y(I_*)-O_y(I)+N_y(J_*)-N_y(J).
+\]
+The corresponding identity holds for $C$; therefore its rounding error is strictly less than $2+|I\triangle I_*|+|J\triangle J_*|$. If both intersections are nonempty, the degree bound implies $|I\cup I_*|,|J\cup J_*|\le d$, hence this error is strictly less than $2d$. If either intersection is empty, the general error bound is strictly less than $4d+2$, but the disjoint-side bound and the low anchor give
+\[
+ C(I,J)>(12d+1-2d-(3d+1))\tau=7d\tau.
+\]
+For a high cut in either case (or with no anchor), the applicable error bound $E$ satisfies $C/\tau-E\ge1$ and $(\tau-1)C/\tau-E\ge\tau-1$. Consequently $1\le C_y\le C-(\tau-1)$ by integrality. This corrects the use of a uniform insufficient rounding estimate: intersecting and disjoint cuts require separate analyses.
+
+We have proved $0\le y\le w$ and that its support meets every dicut, while every residual dicut has weight at least $\tau-1$. Repeat on the unchanged arc set until the residual minimum is zero (or take its positive support when it is one). This yields the claimed packing. 
+Every maximal nonempty biclique is a singleton-side star or a square. List all stars and, for each pair of source clusters, their common sink neighbors (there are at most two); two common neighbors give a square. Remove any duplicates or nonmaximal stars. Thus all relevant cuts, their weights, and $\tau$ can be computed in polynomial time even for variable $d$. The circulation has a constant number of hub stages and a polynomial number of routers and original arcs. Induction gives output-sensitive polynomial time.
+\end{proof}
+\paragraph{Scope.} This extends the previous dense direct-block result restricted to deleted edges belonging to at most two maximal non-star bicliques: the graph consisting of $m\ge3$ squares sharing a single edge, with extra isolated cluster indices, satisfies the new assumptions but not the previous multiplicity constraint. Hypercubes, products of paths and Cartesian products of even cycles of length at least six also have no $K_{2,3}$ or $K_{3,2}$ (use isolated deletion vertices to meet the density threshold). We do not claim a general condensed sub-DAG lifting, mixed-cut gluing or solution of the unweighted Woodall conjecture. We make no assertion about the general weighted extension. Lean is not yet available.
+
+\paragraph{Verification and provenance.} The direct-block two-biclique bounded theorem (R393) is an input for the local two-branch construction. The sunflower proof here removes that edge-multiplicity constraint under the stated forbidden-biclique condition, while retaining the linear cutoff. The classical integral circulation theorem is used as stated in Schrijver, \emph{Combinatorial Optimization: Polyhedra and Efficiency}, Springer, 2003. The modular-residue setting of \href{https://arxiv.org/abs/2202.00392}{arXiv:2202.00392} and chordal-graph results of \href{https://arxiv.org/abs/2501.10918}{arXiv:2501.10918} do not directly cover these dense direct blocks by their stated hypotheses. No exhaustive priority claim is made. The exact independent replay verifies 80 concentrated singleton-cluster instances and all 738 sunflower peeling steps; the separate router argument addresses arbitrary clusters. AI assistance was used in the research and independent checking.
+\end{document}

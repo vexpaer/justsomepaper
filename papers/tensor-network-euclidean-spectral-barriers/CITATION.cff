@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+title: "Spectral Conversion Bounds on Triangulated Tensor Networks"
+message: "If you use this work, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: Wang
+    given-names: Ximing
+date-released: 2026-12-13
+repository-code: "https://github.com/vexpaer/justsomepaper/tree/main/papers/tensor-network-euclidean-spectral-barriers"
+keywords:
+  - tensor networks
+  - resource theory of entanglement
+  - asymptotic spectrum of tensors
+  - Euclidean spectrahedron
+  - RVB spin liquid
+  - SLOCC irreversibility

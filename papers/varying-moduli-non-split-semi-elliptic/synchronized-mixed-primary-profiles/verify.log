@@ -1,0 +1,7 @@
+synchronized direct-sum prime 2 units 128 nonunits 160
+synchronized direct-sum prime 3 units 112 nonunits 176
+CRT Counter({'points': 6912, 'pivots': 6900, 'rows': 12})
+disjoint-leaf mixed groups CRT Counter({'points': 3456, 'pivots': 3444, 'rows': 12})
+equal scale exact support comparisons 57288
+unequal scale independent vertex comparisons 240
+synchronization integer checks 5969 ALL PASS

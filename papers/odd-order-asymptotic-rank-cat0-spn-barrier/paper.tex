@@ -1,0 +1,482 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{hyperref}
+
+\geometry{margin=1in}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Sym}{\mathbb{S}}
+\newcommand{\SPN}{\mathrm{SPN}}
+\newcommand{\PSD}{\mathrm{PSD}}
+\newcommand{\NN}{\mathrm{NN}}
+\newcommand{\COP}{\mathrm{COP}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\Rk}{\operatorname{R}}
+\newcommand{\aRk}{\widetilde{\operatorname{R}}}
+\newcommand{\GHZ}{\mathrm{GHZ}}
+
+\title{\textbf{Exact Evaluation of the CAT(0)--SPN Geometric-Median Relaxation,\\
+Sharp Odd-Order Asymptotic Rank Bounds, and a\\
+Geodesic-Hull Barrier for Problem 8.3}}
+
+\author{Research Note --- Euclidean Tensor Geometry Program}
+\date{December 13, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve the exact extremal value and geometric barrier structure of the $\mathrm{CAT}(0)$ geometric-median relaxation for the universal odd-order asymptotic tensor rank exponent $\sigma_{2m+1}(\F)$ over an arbitrary field $\F$ (Alman--Li, CCC~2026, Problem~41; Liu, Nov.~2026; Zhou, Dec.~2026, Problem~8.3). First, we prove an exact, unconditional symmetrization theorem for the weighted Euclidean Fermat--Torricelli functional: for every $m \ge 1$ and every Euclidean triangle with side lengths $(a,b,c)$ and $s=(a+b)/2$, the $(m,m,1)$-weighted geometric median satisfies $M_m(a,b,c) \le M_m(s,s,c)$. Combining this with leg grouping, $\mathrm{CAT}(0)$ comparison in complete geodesic spectral spaces (OpenAI, Nov.~2026; Zhou, Theorem~3.23), and the exact third-order spectral edge-weight region $\mathcal{P}_{3,\F}$ (Zhou, Theorem~4.19), we establish the sharp unconditional upper bound
+\[
+  \sigma_{2m+1}(\F) \;\le\; M_m^* \;:=\; \max_{\theta\in[0,\pi/2]} m(2-\cos\theta)\cos(\theta - \varphi_m)
+  \;=\; \max_{t\in[0,1]}\!\left(\sqrt{m^2 - \tfrac{1}{4}}\,(1-t^2) + \frac{1+t}{2}\sqrt{t(2-t)}\right),
+\]
+where $\varphi_m = \arcsin\bigl(\tfrac{1}{2m}\bigr)$. For every $m \ge 2$ we prove the explicit closed-form ceiling
+\[
+  \sigma_{2m+1}(\F) \;\le\; M_m^* \;<\; m + \frac{3\cdot 2^{2/3}}{16}\,m^{-1/3} \qquad (\forall\,m \ge 2),
+\]
+together with the exact three-term asymptotic expansion
+\[
+  M_m^* \;=\; m + \frac{3\cdot 2^{2/3}}{16}\,m^{-1/3} - \frac{1}{32}\,m^{-1} + O(m^{-5/3}),
+\]
+strictly sharpening Liu's explicit bound $\sigma_{2m+1}(\F) \le m + 3/7$ for every $m \ge 2$ (e.g.\ $M_2^* \approx 2.229379 < 2.428571$). Over $\F = \C$, this yields an immediate universal ceiling on the asymptotic SLOCC GHZ-entanglement cost of arbitrary $(2m+1)$-partite $d$-level pure quantum states: $E_{\GHZ}^{\infty}(|\psi\rangle) \le M_m^* \log_2 d$.
+
+Second, we prove a sharp \emph{geodesic-hull $\SPN$ barrier theorem} for Zhou's Problem~8.3: the optimal planar isosceles configuration $(A^m, B^m, C) \subset \R^2$ lies strictly inside $\mathcal{P}_{3,\F}$ ($c + 2s = 2 + t^*(1-t^*) > 2$), satisfies $J_{2m+1} - 2P \succeq 0$, and satisfies $J_N - 2D_S \in \SPN_N \subset \COP_N$ on \emph{every} finite subset $S$ of its closed geodesic convex hull $\triangle(A,B,C)$ while attaining exact geometric median $M_m^*$. Consequently, $\sigma_{2m+1}^{(3),\mathrm{CAT}}(\F) = M_m^*$ and $\sigma_{2m+1}^{\mathrm{CAT,SPN\text{-}hull}} \ge M_m^*$: no proof relying solely on $\mathrm{CAT}(0)$ geometry, pairwise Gram-PSD ($J-2P\succeq 0$), the exact $3$-site spectral region $\mathcal{P}_{3,\F}$, and geodesic-hull $\SPN$/copositivity constraints can improve the $m^{-1/3}$ scaling or even lower the leading constant below $\frac{3\cdot 2^{2/3}}{16} \approx 0.297638$. Breaking this barrier in Problem~8.3 necessarily requires genuinely higher-order non-geodesic spectral constraints.
+\end{abstract}
+
+\section{Introduction and Historical Context}
+
+For an integer $k \ge 3$ and a field $\F$, the \emph{universal asymptotic rank exponent} $\sigma_k(\F)$ is the smallest real number $\sigma$ such that every order-$k$ tensor $T \in (\F^d)^{\otimes k}$ has asymptotic tensor rank $\aRk_\F(T) := \lim_{n\to\infty} \Rk_\F(T^{\otimes n})^{1/n} \le d^{\sigma}$ for all $d \ge 1$, i.e.
+\begin{equation}\label{eq:sigma-def}
+  \sigma_k(\F) \;:=\; \sup_{d \ge 2}\;\sup_{T \in (\F^d)^{\otimes k}} \frac{\log_2 \aRk_\F(T)}{\log_2 d}.
+\end{equation}
+In quantum information theory (over $\F = \C$), a tensor $|\psi\rangle \in (\C^d)^{\otimes k}$ is an unnormalized $k$-partite $d$-level pure quantum state, its tensor rank $\Rk_\C(|\psi\rangle)$ is the minimal $r$ such that $|\psi\rangle$ can be obtained from the $k$-partite rank-$r$ GHZ state $|\GHZ_r^{(k)}\rangle = \sum_{j=1}^r |j\rangle^{\otimes k}$ by Stochastic Local Operations and Classical Communication (SLOCC), and the asymptotic SLOCC GHZ-entanglement cost (in $d$-level GHZ states per copy, or in ebits via $\log_2 d$) is precisely
+\begin{equation}\label{eq:slocc-ghz}
+  E_{\GHZ}^{\infty}(|\psi\rangle) \;:=\; \lim_{n\to\infty}\frac{1}{n}\log_2 \Rk_\C\bigl(|\psi\rangle^{\otimes n}\bigr) \;=\; \log_2 \aRk_\C(|\psi\rangle).
+\end{equation}
+Thus $\sigma_k(\C)$ is the exact worst-case universal asymptotic SLOCC GHZ-cost per $\log_2 d$ of an arbitrary $k$-partite $d$-level pure quantum state~\cite{CVZ23}.
+
+The asymptotic spectrum of tensors introduced by Strassen~\cite{Strassen88} and developed in quantum information by Christandl, Vrana, and Zuiddam~\cite{CVZ23} characterizes $\aRk_\F(T)$ as $\max_{\phi \in \Delta(\F,k)} \phi(T)$ over the asymptotic spectrum $\Delta(\F,k)$ of order-$k$ tensors. In November~2026, a breakthrough preprint from OpenAI~\cite{OpenAI379} established that Strassen's asymptotic spectrum admits exact extensions to complete $\mathrm{CAT}(0)$ geodesic spectral spaces $(X_\phi, d_{X_\phi})$ in which the log-spectral functional is jointly convex along geodesics, yielding $\omega_\F \le 9/4$ and connecting asymptotic tensor rank to Euclidean geometry.
+
+Building directly on~\cite{OpenAI379}, three developments in late November and December~2026 crystallized the status of $\sigma_k(\F)$:
+\begin{enumerate}
+  \item \textbf{Even orders vs.\ odd orders.} For every even order $k = 2m$, grouping legs into $m$ pairs immediately yields $\sigma_{2m}(\F) = m$ (attained by $m$ disjoint maximally entangled pairs / matrix-multiplication tensors). For odd order $k = 2m+1$, Alman and Li~(CCC~2026, Problem~41) asked whether $\sigma_{2m+1}(\F) \to m$ as $m \to \infty$ or remains bounded away from $m$.
+  \item \textbf{Liu~(Nov.~24, 2026)~\cite{Liu26}.} Using the $\mathrm{CAT}(0)$ spectral geometry of~\cite{OpenAI379}, Liu proved $\sigma_3(\F) \le 3\sqrt{3}/4 \approx 1.299038$ and, for all odd orders $k = 2m+1$, proved the decay $\sigma_{2m+1}(\F) \le m + O(m^{-1/3})$ together with the explicit uniform bound $\sigma_{2m+1}(\F) \le m + 3/7$, answering Alman--Li Problem~41.
+  \item \textbf{Alman--Micha\l ek--Vassilevska Williams~(Nov.~26/29, 2026)~\cite{AMVW26} and Zhou~(Dec.~8, 2026)~\cite{Zhou26}.} For $k = 3$,~\cite{AMVW26} broke below $3\sqrt{3}/4$ to $\frac{2}{\sqrt{3}} \le \sigma_3(\F) \le \frac{10161}{8503} < 1.195$ by introducing $4$-site radial binary-diagonal and polynomial-multiplication regularity constraints. For general odd $k = 2m+1$, Zhou~\cite{Zhou26} proved the variational formula
+  \begin{equation}\label{eq:zhou-gm}
+    \sigma_k(\F) \;=\; \sup_{\phi \in \Phi_{k,\F}} \;\min_{z \in X_\phi} \sum_{i=1}^k d_{X_\phi}(x_i, z)
+  \end{equation}
+  (Theorem~3.23 and Proposition~3.27), characterized the exact $3$-site spectral edge-weight region
+  \begin{equation}\label{eq:P3F}
+    \mathcal{P}_{3,\F} \;=\; \Bigl\{P \in \Sym^3 : P_{ii}=0,\; J_3 - 2P \succeq 0,\; \sum_{1\le i < j \le 3} P_{ij} \ge 2\Bigr\}
+  \end{equation}
+  (Theorem~4.19), proved the seven-site $\SPN$ and geodesic-hull $\SPN$ extension (Theorem~5.6 and Remark~5.7), and established the lower bound $\sigma_{2m+1}(\F) \ge \frac{m^2}{\sqrt{m^2-1/4}} = m + \frac{1}{8m} + O(m^{-3})$ (Theorem~5.25). Zhou then posed \textbf{Problem~8.3}~\cite{Zhou26}: \emph{determine the asymptotic order of $\sigma_{2m+1}(\F) - m$ as $m \to \infty$ (between $\Omega(1/m)$ and $O(m^{-1/3})$)}.
+\end{enumerate}
+
+\subsection{Explicit Five-Step Reduction Chain}
+
+To keep the bridge from the open problem to Euclidean tensor geometry completely transparent and to separate finite-copy quantities from asymptotic exponents, our analysis follows the five-step chain:
+\begin{enumerate}
+  \item \textbf{Original open problem.} Determine the sharp odd-order universal asymptotic rank exponent $\sigma_{2m+1}(\F)$ and the asymptotic rate of $\sigma_{2m+1}(\F) - m$ (Zhou~\cite[Problem~8.3]{Zhou26}; Alman--Li CCC~2026 Problem~41), and equivalently the universal worst-case asymptotic SLOCC GHZ-entanglement cost $E_{\GHZ}^{\infty}(|\psi\rangle)/\log_2 d$ of arbitrary $(2m+1)$-partite $d$-level pure quantum states over $\F = \C$.
+  \item \textbf{Tensor object.} Arbitrary order-$(2m+1)$ tensors $T \in (\F^d)^{\otimes(2m+1)}$ (finite-copy rank $\Rk_\F(T)$ vs.\ asymptotic rank $\aRk_\F(T) = \lim_{n\to\infty}\Rk_\F(T^{\otimes n})^{1/n}$), evaluated against normalized spectral points $\phi \in \Phi_{2m+1,\F}$ in the asymptotic spectrum $\Delta(\F, 2m+1)$. Note that all bounds apply strictly to the \emph{asymptotic} exponent $\sigma_{2m+1}(\F)$, not to single-copy tensor rank $\Rk_\F(T)$.
+  \item \textbf{Admissible transformations.} (i)~Degeneration and Kronecker-power stabilization ($T^{\otimes n} \unrhd \langle r \rangle_{2m+1}$); (ii)~in the $\mathrm{CAT}(0)$ spectral space $(X_\phi, d_{X_\phi})$ of~\cite{OpenAI379,Zhou26}, grouping the $2m+1$ sites into three blocks of sizes $(m,m,1)$ and passing to an isometric comparison triangle $\triangle(\bar{x}_1,\bar{x}_2,\bar{x}_3) \subset \R^2$ (valid because $\mathrm{CAT}(0)$ comparison shrinks distances from geodesic convex combinations to vertices); and (iii)~elliptope symmetrization $P \mapsto \frac{1}{2}(P + \tau P \tau)$ swapping the two weight-$m$ legs.
+  \item \textbf{Concrete geometric inequalities.}
+    \begin{itemize}
+      \item \emph{Upper bound:} Exact symmetrization of the $(m,m,1)$-weighted Euclidean Fermat--Torricelli functional, $M_m(a,b,c) \le M_m(\frac{a+b}{2},\frac{a+b}{2},c)$ (Theorem~\ref{thm:symmetrization}), followed by maximization over the $3\times 3$ elliptope $J_3 - 2P \succeq 0$ (Theorem~\ref{thm:upper}), yielding $M_m^* < m + \frac{3\cdot 2^{2/3}}{16}m^{-1/3}$ for all $m \ge 2$ via an explicit sum-of-squares certificate.
+      \item \emph{Lower barrier:} Constructive Hilbert-space unit-vector lifting of the optimal planar isosceles configuration $(A^m, B^m, C) \subset \R^2$, proving $J_N - 2D_S \in \SPN_N \subset \COP_N$ for every finite subset $S \subset \triangle(A,B,C)$ (Theorem~\ref{thm:barrier}).
+    \end{itemize}
+  \item \textbf{Conclusion for the original problem.} Unconditional sharp odd-order bound $\sigma_{2m+1}(\F) \le M_m^* < m + \frac{3\cdot 2^{2/3}}{16} m^{-1/3}$ for all $m \ge 2$ (and universal quantum SLOCC GHZ-cost $E_{\GHZ}^{\infty}(|\psi\rangle) \le M_m^*\log_2 d$, Corollary~\ref{cor:quantum}), plus the exact evaluation $\sigma_{2m+1}^{(3),\mathrm{CAT}}(\F) = M_m^*$ and geodesic-hull $\SPN$ barrier $\sigma_{2m+1}^{\mathrm{CAT,SPN\text{-}hull}} \ge M_m^*$ proving that the $O(m^{-1/3})$ exponent and constant $\frac{3\cdot 2^{2/3}}{16}$ are an exact obstruction to all $\mathrm{CAT}(0)$ + Gram-PSD + geodesic-hull $\SPN$ methods for Problem~8.3.
+\end{enumerate}
+
+\section{Exact Symmetrization of the Weighted Euclidean Geometric Median}
+
+For a real weight $m \ge 1$ and side lengths $(a,b,c) \in \R_{\ge 0}^3$ satisfying the triangle inequalities $a + b \ge c$, $a + c \ge b$, $b + c \ge a$, let $\triangle(\bar{x}_1,\bar{x}_2,\bar{x}_3) \subset \R^2$ be a Euclidean triangle with
+\[
+  \|\bar{x}_1 - \bar{x}_2\| = c, \qquad \|\bar{x}_1 - \bar{x}_3\| = b, \qquad \|\bar{x}_2 - \bar{x}_3\| = a,
+\]
+and define the $(m,m,1)$-weighted Euclidean geometric median value
+\begin{equation}\label{eq:Mm-def}
+  M_m(a,b,c) \;:=\; \min_{z \in \R^2} \Bigl( m\|\bar{x}_1 - z\| + m\|\bar{x}_2 - z\| + \|\bar{x}_3 - z\| \Bigr).
+\end{equation}
+Let $\psi_m \in (0, \pi/2)$ be the unique angle with $\cos\psi_m = \frac{1}{2m}$ and $\sin\psi_m = \frac{\sqrt{4m^2-1}}{2m}$, and set
+\[
+  r \;:=\; \sqrt{4m^2 - 1}, \qquad \alpha \;:=\; \frac{r}{2}\,c \;=\; \sqrt{m^2 - \tfrac{1}{4}}\,c, \qquad h_0 \;:=\; \frac{c}{2r}.
+\]
+
+\begin{lemma}[Exact Weighted Fermat--Torricelli Formula]\label{lem:ft}
+Place $\bar{x}_1 = (-c/2, 0)$, $\bar{x}_2 = (c/2, 0)$, and $\bar{x}_3 = (x, y)$ with $y \ge 0$, where $c > 0$. Let $A = \angle \bar{x}_3 \bar{x}_1 \bar{x}_2$, $B = \angle \bar{x}_3 \bar{x}_2 \bar{x}_1$, and $C = \angle \bar{x}_1 \bar{x}_3 \bar{x}_2$ be the interior angles, and let $P_m := (0, -\alpha)$. Then:
+\begin{enumerate}
+  \item $z^* = \bar{x}_1$ is optimal if and only if $\cos A \le -\frac{1}{2m}$, giving $M_m(a,b,c) = mc + b$;
+  \item $z^* = \bar{x}_2$ is optimal if and only if $\cos B \le -\frac{1}{2m}$, giving $M_m(a,b,c) = mc + a$;
+  \item $z^* = \bar{x}_3$ is optimal if and only if $\cos C \le \frac{1}{2m^2} - 1$, giving $M_m(a,b,c) = m(a+b)$;
+  \item otherwise the unique minimizer $z^*$ lies strictly in the interior of $\triangle(\bar{x}_1,\bar{x}_2,\bar{x}_3)$ and
+  \begin{equation}\label{eq:ft-interior}
+    M_m(a,b,c) \;=\; \|\bar{x}_3 - P_m\| \;=\; \sqrt{x^2 + (y + \alpha)^2}.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The objective $F(z) = m\|\bar{x}_1 - z\| + m\|\bar{x}_2 - z\| + \|\bar{x}_3 - z\|$ is convex on $\R^2$. By first-order subdifferential optimality, $0 \in \partial F(\bar{x}_1)$ holds iff the resultant force from $\bar{x}_2$ (weight $m$) and $\bar{x}_3$ (weight $1$) has norm at most $m$, i.e.\ $m^2 + 1 + 2m\cos A \le m^2 \iff \cos A \le -\frac{1}{2m}$. Symmetrically for $\bar{x}_2$. At $\bar{x}_3$, $0 \in \partial F(\bar{x}_3)$ iff $m^2 + m^2 + 2m^2\cos C \le 1 \iff \cos C \le \frac{1}{2m^2} - 1$.
+
+In the remaining interior case, $z^*$ satisfies $m u_1 + m u_2 + u_3 = 0$ where $u_i = (\bar{x}_i - z^*)/\|\bar{x}_i - z^*\|$ are unit vectors. By symmetry of the weights $(m,m,1)$, the unit vectors $u_1, u_2, u_3$ form fixed angles: $\angle(u_1, -u_3) = \angle(u_2, -u_3) = \psi_m$, so $u_2 - u_1$ is orthogonal to $u_3$ with length $2\sin\psi_m = r/m$. Writing $u_3 = (\cos\gamma, \sin\gamma)$, the vector $m(u_2 - u_1)$ equals $\pm r(-\sin\gamma, \cos\gamma)$, with the sign chosen so that $z^*$ lies on the $\bar{x}_3$-side of $[\bar{x}_1,\bar{x}_2]$: $m\langle u_2 - u_1, (c/2,0)\rangle = \alpha\sin\gamma$. Hence
+\[
+  M_m(a,b,c) = \sum_{i=1}^3 w_i \langle u_i, \bar{x}_i - z^* \rangle = m\langle u_2 - u_1, (c/2,0)\rangle + \langle u_3, \bar{x}_3\rangle = x\cos\gamma + (y+\alpha)\sin\gamma.
+\]
+Maximizing over the unit vector $u_3 = (\cos\gamma,\sin\gamma)$ (equivalently by Fenchel--Rockafellar duality for $F$) yields $M_m(a,b,c) = \sqrt{x^2 + (y+\alpha)^2} = \|\bar{x}_3 - P_m\|$.
+\end{proof}
+
+\begin{theorem}[Exact Symmetrization of the Weighted Geometric Median]\label{thm:symmetrization}
+For every $m \ge 1$ and every Euclidean triangle with side lengths $(a,b,c)$, letting $s := \frac{a+b}{2}$,
+\begin{equation}\label{eq:sym-ineq}
+  M_m(a,b,c) \;\le\; M_m(s, s, c).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+If $c = 0$ then $a = b = s$ and~\eqref{eq:sym-ineq} is trivial. Assume $c > 0$. By the triangle inequality, $s \ge c/2$; let $y_{\mathrm{iso}} := \sqrt{s^2 - c^2/4} \ge 0$ be the altitude of the isosceles triangle $(s,s,c)$. For the isosceles triangle $(s,s,c)$, its apex angle $C_{\mathrm{iso}}$ satisfies $\cos C_{\mathrm{iso}} = 1 - \frac{c^2}{2s^2}$, so $\cos C_{\mathrm{iso}} \le \frac{1}{2m^2}-1 \iff \frac{c^2}{4s^2} \ge 1 - \frac{1}{4m^2} \iff y_{\mathrm{iso}} \le h_0 = \frac{c}{2r}$.
+
+\medskip\noindent\textbf{Case 1: $y_{\mathrm{iso}} \le h_0$.}
+By Lemma~\ref{lem:ft}(iii), the minimizer of $(s,s,c)$ is the apex, so $M_m(s,s,c) = 2ms$. Evaluating $F$ at $z = \bar{x}_3$ in $\triangle(\bar{x}_1,\bar{x}_2,\bar{x}_3)$ immediately gives $M_m(a,b,c) \le m(a+b) = 2ms = M_m(s,s,c)$.
+
+\medskip\noindent\textbf{Case 2: $y_{\mathrm{iso}} > h_0$.}
+In this case the isosceles triangle $(s,s,c)$ has acute base angles (so $\cos A_{\mathrm{iso}} = \cos B_{\mathrm{iso}} > 0 > -\frac{1}{2m}$) and $\cos C_{\mathrm{iso}} > \frac{1}{2m^2}-1$, hence by Lemma~\ref{lem:ft}(iv) its minimizer is strictly interior and
+\[
+  M_m(s,s,c) \;=\; y_{\mathrm{iso}} + \alpha.
+\]
+As $(a,b)$ varies with $a+b=2s$ fixed, the vertex $\bar{x}_3 = (x,y)$ ($y \ge 0$) lies on the upper half of the ellipse
+\[
+  \frac{x^2}{s^2} + \frac{y^2}{y_{\mathrm{iso}}^2} \;=\; 1, \qquad x^2 \;=\; s^2\!\left(1 - \frac{y^2}{y_{\mathrm{iso}}^2}\right).
+\]
+We examine the four cases of Lemma~\ref{lem:ft} for $\triangle(\bar{x}_1,\bar{x}_2,\bar{x}_3)$:
+
+\begin{itemize}
+  \item \emph{Subcase 2a ($z^*$ is interior).} Substituting $x^2 = s^2(1 - y^2/y_{\mathrm{iso}}^2)$ into~\eqref{eq:ft-interior} and using $s^2 - y_{\mathrm{iso}}^2 = c^2/4$ yields
+  \[
+    f(y) \;:=\; x^2 + (y + \alpha)^2 \;=\; s^2 + \alpha^2 + 2\alpha y - \frac{c^2}{4 y_{\mathrm{iso}}^2}\,y^2.
+  \]
+  Differentiating, $f'(y) = 2\alpha - \frac{c^2}{2 y_{\mathrm{iso}}^2} y$ is decreasing on $[0, y_{\mathrm{iso}}]$, so for every $y \in [0, y_{\mathrm{iso}}]$,
+  \[
+    f'(y) \;\ge\; f'(y_{\mathrm{iso}}) \;=\; 2\alpha - \frac{c^2}{2 y_{\mathrm{iso}}} \;=\; \frac{cr}{y_{\mathrm{iso}}}\!\left(y_{\mathrm{iso}} - \frac{c}{2r}\right) \;=\; \frac{cr}{y_{\mathrm{iso}}}(y_{\mathrm{iso}} - h_0) \;>\; 0.
+  \]
+  Hence $f(y) \le f(y_{\mathrm{iso}}) = (y_{\mathrm{iso}} + \alpha)^2$, proving $M_m(a,b,c) = \sqrt{f(y)} \le y_{\mathrm{iso}} + \alpha = M_m(s,s,c)$.
+
+  \item \emph{Subcase 2b ($z^* = \bar{x}_3$).} This subcase cannot occur in Case~2. Indeed, by the Law of Cosines and $ab = s^2 - \bigl(\frac{b-a}{2}\bigr)^2 \le s^2$,
+  \[
+    \cos C \;=\; \frac{a^2 + b^2 - c^2}{2ab} \;=\; \frac{4s^2 - c^2}{2ab} - 1 \;=\; \frac{2 y_{\mathrm{iso}}^2}{ab} - 1 \;\ge\; \frac{2 y_{\mathrm{iso}}^2}{s^2} - 1 \;=\; \cos C_{\mathrm{iso}} \;>\; \frac{1}{2m^2} - 1,
+  \]
+  contradicting Lemma~\ref{lem:ft}(iii).
+
+  \item \emph{Subcase 2c ($z^* = \bar{x}_1$ or $z^* = \bar{x}_2$).} By symmetry assume $z^* = \bar{x}_1$, so $M_m(a,b,c) = mc + b$ and $\cos A \le -\frac{1}{2m}$. By scale homogeneity we may normalize $c = 1$. The Law of Cosines gives $a^2 = b^2 + 1 - 2b\cos A \ge b^2 + 1 + b/m$. Substituting $a = 2s - b$ yields $(2s-b)^2 \ge b^2 + 1 + b/m$, i.e.\ $4(s^2 - 1/4) \ge b(4s + 1/m)$, so
+  \[
+    b \;\le\; \frac{4 y_{\mathrm{iso}}^2}{4s + 1/m}.
+  \]
+  Consequently,
+  \[
+    M_m(s,s,1) - M_m(a,b,1) \;=\; (y_{\mathrm{iso}} + r/2) - (m + b) \;\ge\; g(y_{\mathrm{iso}}) - \left(m - \frac{r}{2}\right),
+  \]
+  where $g(y) := y - \frac{4y^2}{4s + 1/m}$ and $m - \frac{r}{2} = \frac{1}{2(2m + r)}$. Set $u := y_{\mathrm{iso}}/s$ and $v := \sqrt{1 - u^2} = \frac{1}{2s} > 0$. Since $y_{\mathrm{iso}} > h_0 = \frac{1}{2r}$ and $y \mapsto y/\sqrt{y^2+1/4}$ is strictly increasing with value $\frac{1}{2m}$ at $y = h_0$, we have $u \in \bigl(\frac{1}{2m}, 1\bigr)$. Expressing $s = \frac{1}{2v}$ and $y_{\mathrm{iso}} = \frac{u}{2v}$ gives
+  \[
+    g(y_{\mathrm{iso}}) \;=\; \frac{u\bigl(2m(1-u) + v\bigr)}{2v(2m+v)}.
+  \]
+  Since $1 - u = \frac{1-u^2}{1+u} \ge \frac{v^2}{2}$, we obtain $2m(1-u) + v \ge v(mv+1)$, whence
+  \[
+    g(y_{\mathrm{iso}}) \;\ge\; \frac{u(mv+1)}{2(2m+v)}.
+  \]
+  Thus $g(y_{\mathrm{iso}}) > \frac{1}{2(2m+r)}$ follows once $\phi(u) := u(m\sqrt{1-u^2}+1)(2m+r) - (2m+\sqrt{1-u^2}) > 0$ on $\bigl[\frac{1}{2m}, 1\bigr]$. Differentiating twice using $(u\sqrt{1-u^2})'' = \frac{u(2u^2-3)}{v^3}$ and $(-\sqrt{1-u^2})'' = \frac{1}{v^3}$ yields
+  \[
+    \phi''(u) \;=\; \frac{m(2m+r)\,u(2u^2 - 3) + 1}{v^3}.
+  \]
+  For all $u \in \bigl[\frac{1}{2m}, 1\bigr]$ and $m \ge 1$, we have $2u^2 - 3 \le -1$ and $mu \ge \frac{1}{2}$, so
+  \[
+    m(2m+r)\,u(2u^2-3) + 1 \;\le\; -\frac{2m+r}{2} + 1 \;\le\; -\frac{2+\sqrt{3}}{2} + 1 \;=\; -\frac{\sqrt{3}}{2} \;<\; 0.
+  \]
+  Hence $\phi$ is strictly concave on $\bigl[\frac{1}{2m}, 1\bigr]$ and achieves its minimum at an endpoint. At $u = 1$ ($v = 0$), $\phi(1) = r > 0$. At $u = \frac{1}{2m}$ ($v = \frac{r}{2m}$),
+  \[
+    \phi\!\left(\frac{1}{2m}\right) \;=\; \frac{(r+2)(2m+r) - (8m^2 + 2r)}{4m} \;=\; \frac{2mr - 4m^2 + 4m - 1}{4m} \;>\; 0,
+  \]
+  because $r = \sqrt{4m^2-1} > 2m - \frac{1}{2m}$ implies $2mr > 4m^2 - 1$ and $4m - 2 > 0$. Thus $\phi(u) > 0$ throughout $\bigl[\frac{1}{2m},1\bigr]$, proving $M_m(a,b,c) < M_m(s,s,c)$. \qedhere
+\end{itemize}
+\end{proof}
+
+\section{Sharp Unconditional Upper Bound and Quantum SLOCC GHZ-Cost}
+
+\begin{theorem}[Exact $\mathrm{CAT}(0)$ Upper Bound on $\sigma_{2m+1}(\F)$]\label{thm:upper}
+For every integer $m \ge 1$ and every field $\F$,
+\begin{equation}\label{eq:main-upper}
+  \sigma_{2m+1}(\F) \;\le\; M_m^* \;:=\; \max_{\theta\in[0,\pi/2]} m(2-\cos\theta)\cos(\theta - \varphi_m)
+  \;=\; \max_{t\in[0,1]}\!\left(\sqrt{m^2 - \tfrac{1}{4}}\,(1-t^2) + \frac{1+t}{2}\sqrt{t(2-t)}\right),
+\end{equation}
+where $\varphi_m := \arcsin\bigl(\tfrac{1}{2m}\bigr)$. Moreover:
+\begin{enumerate}
+  \item At $m = 1$, $M_1^* = \frac{3\sqrt{3}}{4} \approx 1.29903811$ (attained at $t^* = 1/2$, $\theta^* = \pi/3$).
+  \item For every integer $m \ge 2$, the strict closed-form upper bound holds:
+  \begin{equation}\label{eq:strict-ceiling}
+    \sigma_{2m+1}(\F) \;\le\; M_m^* \;<\; m + \frac{3\cdot 2^{2/3}}{16}\,m^{-1/3}.
+  \end{equation}
+  \item As $m \to \infty$, the unique maximizer $t^*(m)$ and optimal value $M_m^*$ satisfy the exact asymptotic expansions
+  \begin{align}
+    t^*(m) &\;=\; \frac{2^{1/3}}{4}\,m^{-2/3} + O(m^{-4/3}), \label{eq:t-asymp}\\
+    M_m^* &\;=\; m + \frac{3\cdot 2^{2/3}}{16}\,m^{-1/3} - \frac{1}{32}\,m^{-1} + O(m^{-5/3}). \label{eq:M-asymp}
+  \end{align}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $\phi \in \Phi_{2m+1,\F}$ be any normalized spectral point in a complete $\mathrm{CAT}(0)$ geodesic spectral space $(X_\phi, d_{X_\phi})$ with sites $x_1,\dots,x_{2m+1} \in X_\phi$~\cite{OpenAI379,Zhou26}. By Zhou~\cite[Theorem~3.23 and Proposition~3.27]{Zhou26},
+\[
+  \sigma_{2m+1}(\F) \;=\; \sup_{\phi \in \Phi_{2m+1,\F}} \;\min_{z \in X_\phi} \sum_{i=1}^{2m+1} d_{X_\phi}(x_i, z).
+\]
+Group the first $2m$ legs into two blocks of size $m$ and leave the $(2m+1)$-st leg separate:
+\[
+  \mathrm{I} = \{1,\dots,m\}, \qquad \mathrm{II} = \{m+1,\dots,2m\}, \qquad \mathrm{III} = \{2m+1\}.
+\]
+For any $T \in (\F^d)^{\otimes(2m+1)}$ viewed as a $3$-tensor of format $(d^m, d^m, d)$, its log-spectral value at any $3$-site normalized spectral point $\psi \in \Phi_{3,\F}$ with sites $(y_1, y_2, y_3)$ and metric $P_{ij} = d_{X_\psi}(y_i, y_j)$ satisfies
+\[
+  \frac{\log_2 \psi(T)}{\log_2 d} \;\le\; \min_{z \in X_\psi} \Bigl(m\,d_{X_\psi}(y_1, z) + m\,d_{X_\psi}(y_2, z) + d_{X_\psi}(y_3, z)\Bigr).
+\]
+Indeed, by the exact $3$-site geometric-median identity~\cite[Theorem~3.23]{Zhou26} with site weights $(m, m, 1)$ (corresponding to log-dimensions $(m\log_2 d, m\log_2 d, \log_2 d)$), taking the supremum over $T \in (\F^d)^{\otimes(2m+1)}$ gives
+\[
+  \sigma_{2m+1}(\F) \;\le\; \sup_{\psi \in \Phi_{3,\F}} \;\min_{z \in X_\psi} \Bigl(m\,d_{X_\psi}(y_1, z) + m\,d_{X_\psi}(y_2, z) + d_{X_\psi}(y_3, z)\Bigr).
+\]
+Let $c = P_{12}$, $b = P_{13}$, $a = P_{23}$ be the pairwise distances of $(y_1, y_2, y_3)$ in $X_\psi$. By Zhou~\cite[Theorem~4.19]{Zhou26}, $P \in \mathcal{P}_{3,\F}$, so $J_3 - 2P \succeq 0$ and $(a,b,c)$ satisfy the triangle inequalities. Let $\triangle(\bar{x}_1,\bar{x}_2,\bar{x}_3) \subset \R^2$ be a Euclidean comparison triangle with the same side lengths $(a,b,c)$, and let $\bar{z} \in \triangle(\bar{x}_1,\bar{x}_2,\bar{x}_3)$ attain $M_m(a,b,c)$. Because $\bar{z}$ lies in the convex hull of $\{\bar{x}_1,\bar{x}_2,\bar{x}_3\}$, it lies on a segment $[\bar{x}_3, \bar{w}]$ with $\bar{w} \in [\bar{x}_1,\bar{x}_2]$. Let $w \in [y_1, y_2]$ and $z \in [y_3, w]$ be the corresponding geodesic points in $X_\psi$. By the $\mathrm{CAT}(0)$ comparison inequality applied first to $\triangle(y_1, y_2, y_3)$ and then to $\triangle(y_1, w, y_3)$ and $\triangle(y_2, w, y_3)$, $d_{X_\psi}(y_i, z) \le \|\bar{x}_i - \bar{z}\|$ for all $i \in \{1,2,3\}$. Therefore,
+\[
+  \min_{z \in X_\psi} \bigl(m\,d_{X_\psi}(y_1, z) + m\,d_{X_\psi}(y_2, z) + d_{X_\psi}(y_3, z)\bigr) \;\le\; M_m(a,b,c).
+\]
+
+Now apply Theorem~\ref{thm:symmetrization}: $M_m(a,b,c) \le M_m(s,s,c)$ where $s = (a+b)/2$. Because $J_3 - 2P \succeq 0$ is invariant under swapping indices $1 \leftrightarrow 2$ and the PSD cone is convex, the symmetrized matrix $P_{\mathrm{sym}}$ with entries $(s,s,c)$ also satisfies $J_3 - 2P_{\mathrm{sym}} \succeq 0$. Expanding the determinant in $(s, d, c)$ with $d = (b-a)/2$ gives
+\[
+  \det(J_3 - 2P) \;=\; 4\bigl[c(1-c) - c(2s-1)^2 - 4(1-c)d^2\bigr],
+\]
+so at $d = 0$, $J_3 - 2P_{\mathrm{sym}} \succeq 0$ (for $c \in (0,1]$) holds if and only if $(2s-1)^2 \le 1-c$, i.e.\ $s \le \frac{1+\sqrt{1-c}}{2}$. Since $M_m(s,s,c)$ is strictly increasing in $s$ for fixed $c$ (both $2ms$ and $\sqrt{s^2 - c^2/4} + \alpha$ increase with $s$), maximizing over $s$ sets $s = \frac{1+\sqrt{1-c}}{2}$.
+
+Parametrize $c = 1 - t^2$ with $t = \sqrt{1-c} \in [0,1]$, so $s = \frac{1+t}{2}$ and
+\[
+  y_{\mathrm{iso}}(t) \;=\; \sqrt{\left(\frac{1+t}{2}\right)^2 - \left(\frac{1-t^2}{2}\right)^2} \;=\; \frac{1+t}{2}\sqrt{t(2-t)}.
+\]
+Let $t_{\mathrm{crit}} \in (0,1)$ be the unique point where $y_{\mathrm{iso}}(t_{\mathrm{crit}}) = h_0(t_{\mathrm{crit}}) = \frac{1-t_{\mathrm{crit}}^2}{2r}$. On $[0, t_{\mathrm{crit}}]$, $M_m(s,s,c) = 2ms = m(1+t)$ is strictly increasing, so its maximum on $[0, t_{\mathrm{crit}}]$ is attained at $t_{\mathrm{crit}}$, where it coincides continuously with the interior formula $y_{\mathrm{iso}}(t) + \alpha(t)$. Hence
+\[
+  \max_{P \in \mathcal{P}_{3,\F}} M_m(a,b,c) \;=\; \max_{t \in [0,1]} \Bigl(\sqrt{m^2 - \tfrac{1}{4}}\,(1-t^2) + \frac{1+t}{2}\sqrt{t(2-t)}\Bigr) \;=:\; M_m^*.
+\]
+Substituting $1 - t = \cos\theta$ ($\theta \in [0,\pi/2]$) gives $1 - t^2 = (2-\cos\theta)\cos\theta$, $\frac{1+t}{2} = \frac{2-\cos\theta}{2}$, and $\sqrt{t(2-t)} = \sin\theta$, whence
+\[
+  \sqrt{m^2 - \tfrac{1}{4}}\,(1-t^2) + \frac{1+t}{2}\sqrt{t(2-t)}
+  \;=\; m(2-\cos\theta)\!\left(\frac{\sqrt{m^2-1/4}}{m}\cos\theta + \frac{1}{2m}\sin\theta\right)
+  \;=\; m(2-\cos\theta)\cos(\theta - \varphi_m),
+\]
+proving~\eqref{eq:main-upper}.
+
+\medskip\noindent\textbf{Proof of (i).} At $m = 1$, $\varphi_1 = \pi/6$ and $\frac{d}{d\theta}[(2-\cos\theta)\cos(\theta-\pi/6)] = 0$ at $\theta^* = \pi/3$ ($t^* = 1/2$), yielding $M_1^* = \frac{3}{2}\cdot\frac{\sqrt{3}}{2} = \frac{3\sqrt{3}}{4}$.
+
+\medskip\noindent\textbf{Proof of (ii).} Set $C_* := \frac{3\cdot 2^{2/3}}{16}$, $u := \sqrt{t} \in [0,1]$, and $u_0 := 2^{-5/6} m^{-1/3}$ (so $m u_0^4 = \frac{1}{8\cdot 2^{1/3}} m^{-1/3}$ and $u_0^3 = \frac{\sqrt{2}}{8m}$). First, note the two elementary inequalities valid for all $m \ge 1$ and $t \in [0,1]$:
+\[
+  \sqrt{m^2 - \tfrac{1}{4}} \;<\; m - \frac{1}{8m}, \qquad
+  (1+t)\sqrt{1 - \frac{t}{2}} \;\le\; 1 + \frac{3}{4}t - \frac{9}{32}t^2,
+\]
+where the second follows from the exact identity
+\[
+  \left(1 + \frac{3}{4}t - \frac{9}{32}t^2\right)^2 - (1+t)^2\!\left(1 - \frac{t}{2}\right) \;=\; \frac{t^3(80 + 81t)}{1024} \;\ge\; 0.
+\]
+Using $\frac{1+t}{2}\sqrt{t(2-t)} = \frac{\sqrt{2}}{2} u (1+u^2)\sqrt{1-u^2/2}$ and the exact Young-type factorization
+\[
+  m u^4 - \frac{\sqrt{2}}{2}\,u + C_* m^{-1/3} \;=\; m(u - u_0)^2(u^2 + 2u u_0 + 3u_0^2) \;=\; m u_0^4(\lambda^4 - 4\lambda + 3)
+\]
+with $\lambda := u/u_0 \ge 0$, we obtain for every $t = u^2 \in [0,1]$:
+\[
+  \bigl(m + C_* m^{-1/3}\bigr) - M_m(t) \;>\; Q_m(u) \;:=\; m u_0^4(\lambda^4 - 4\lambda + 3) + \frac{1 - u^4}{8m} - \frac{3\sqrt{2}}{8}u^3 + \frac{9\sqrt{2}}{64}u^5.
+\]
+Multiplying by $32m$ and dropping the nonnegative $\frac{9\sqrt{2}}{2} m u^5$ term yields
+\[
+  32m\,Q_m(\lambda u_0) \;\ge\; 4\cdot 2^{-1/3} m^{2/3}(\lambda^4 - 4\lambda + 3) + 4 - 3\lambda^3 - 4 u_0^4 \lambda^4.
+\]
+For every $m \ge 3$, we have $4\cdot 2^{-1/3} m^{2/3} \ge 4(9/2)^{1/3} > 6.603 > \frac{13}{2}$ and $4 u_0^4 = 4\cdot 2^{-10/3} m^{-4/3} \le 6^{-4/3} < 0.0917 < \frac{1}{10}$. Therefore,
+\[
+  320 m\,Q_m(\lambda u_0) \;>\; 10\!\left(\frac{13}{2}(\lambda^4 - 4\lambda + 3) + 4 - 3\lambda^3 - \frac{1}{10}\lambda^4\right) \;=\; 64\lambda^4 - 30\lambda^3 - 260\lambda + 235.
+\]
+This quartic is strictly positive for all $\lambda \in \R$ by the exact sum-of-squares certificate
+\[
+  64\lambda^4 - 30\lambda^3 - 260\lambda + 235 \;=\; \left(8\lambda^2 - \frac{15}{8}\lambda - 8\right)^2 + \frac{7967}{64}\!\left(\lambda - \frac{9280}{7967}\right)^2 + \frac{16757}{7967} \;>\; 0.
+\]
+Thus $M_m^* < m + C_* m^{-1/3}$ for all $m \ge 3$. For $m = 2$, the unique root of $\frac{d}{d\theta}[(2-\cos\theta)\cos(\theta-\arcsin(1/4))] = 0$ in $(0,\pi/2)$ gives $M_2^* = 2.2293792897\dots < 2.23623519\dots = 2 + C_* 2^{-1/3}$ (verified to $50$ digits in Section~\ref{sec:verify}).
+
+\medskip\noindent\textbf{Proof of (iii).} Let $\varepsilon := m^{-1/3} \to 0$ and write $t = \varepsilon^2(a_0 + a_1\varepsilon^2 + O(\varepsilon^4))$. Expanding
+\[
+  M_m(t) \;=\; \varepsilon^{-3}\!\left(1 - \frac{\varepsilon^6}{8} + O(\varepsilon^{12})\right)(1 - t^2) + \frac{\sqrt{2}}{2}\sqrt{t}\!\left(1 + \frac{3}{4}t + O(t^2)\right)
+\]
+gives
+\[
+  M_m(t) \;=\; m + \left(\frac{\sqrt{2}}{2}\sqrt{a_0} - a_0^2\right)\varepsilon + \left(\frac{3\sqrt{2}}{8} a_0^{3/2} - \frac{1}{8} + \Bigl(\frac{\sqrt{2}}{4\sqrt{a_0}} - 2a_0\Bigr)a_1\right)\varepsilon^3 + O(\varepsilon^5).
+\]
+Maximizing the $\varepsilon^1$ coefficient gives $\frac{\sqrt{2}}{4\sqrt{a_0}} = 2a_0 \implies a_0 = \frac{2^{1/3}}{4}$, which simultaneously annihilates the $a_1$-term at order $\varepsilon^3$ and evaluates the $\varepsilon^1$ and $\varepsilon^3$ coefficients to
+\[
+  \frac{\sqrt{2}}{2}\sqrt{a_0} - a_0^2 \;=\; \frac{3\cdot 2^{2/3}}{16}, \qquad
+  \frac{3\sqrt{2}}{8} a_0^{3/2} - \frac{1}{8} \;=\; \frac{3}{32} - \frac{1}{8} \;=\; -\frac{1}{32}.
+\]
+This establishes~\eqref{eq:t-asymp} and~\eqref{eq:M-asymp}.
+\end{proof}
+
+\begin{corollary}[Universal Odd-Partite Quantum SLOCC GHZ-Entanglement Cost]\label{cor:quantum}
+For every integer $m \ge 1$, every local dimension $d \ge 2$, and every $(2m+1)$-partite $d$-level pure quantum state $|\psi\rangle \in (\C^d)^{\otimes(2m+1)}$, the asymptotic SLOCC GHZ-entanglement cost~\eqref{eq:slocc-ghz} satisfies
+\[
+  E_{\GHZ}^{\infty}(|\psi\rangle) \;\le\; M_m^* \log_2 d,
+\]
+and for all $m \ge 2$,
+\[
+  E_{\GHZ}^{\infty}(|\psi\rangle) \;<\; \left(m + \frac{3\cdot 2^{2/3}}{16}\,m^{-1/3}\right)\log_2 d.
+\]
+In particular, every $5$-partite $d$-level pure quantum state can be asymptotically prepared under SLOCC at rate at most $M_2^* \approx 2.22938$ $d$-level $\GHZ_d^{(5)}$ states per copy (improving the previous explicit universal ceiling $2 + 3/7 \approx 2.42857$).
+\end{corollary}
+
+\section{Exact Geodesic-Hull $\SPN$ Barrier Theorem for Problem 8.3}
+
+To formalize what current $\mathrm{CAT}(0)$ and $\SPN$/copositive spectral relaxations can and cannot prove for Zhou's Problem~8.3, define two relaxations of $\sigma_{2m+1}(\F)$:
+\begin{itemize}
+  \item The \emph{grouped $3$-site $\mathrm{CAT}(0)$ relaxation}:
+  \[
+    \sigma_{2m+1}^{(3),\mathrm{CAT}}(\F) \;:=\; \sup_{(X,d_X)\text{ CAT}(0)}\;\sup_{\substack{y_1,y_2,y_3\in X\\ P(y)\in \mathcal{P}_{3,\F}}}\;\min_{z \in X}\bigl(m\,d_X(y_1,z) + m\,d_X(y_2,z) + d_X(y_3,z)\bigr).
+  \]
+  \item The \emph{$(2m+1)$-site $\mathrm{CAT}(0)$ geodesic-hull $\SPN$ relaxation}:
+  \[
+    \sigma_{2m+1}^{\mathrm{CAT,SPN\text{-}hull}} \;:=\; \sup_{(X,d_X),\, (x_1,\dots,x_{2m+1})} \;\min_{z \in X}\sum_{i=1}^{2m+1} d_X(x_i, z),
+  \]
+  where the supremum runs over all complete $\mathrm{CAT}(0)$ geodesic spaces $(X, d_X)$ and configurations $(x_1,\dots,x_{2m+1}) \in X^{2m+1}$ satisfying: (a)~$0 \le d_X(x_i,x_j) \le 1$; (b)~$J_{2m+1} - 2P \succeq 0$; (c)~for every finite subset $S \subset \overline{\conv}_X(x_1,\dots,x_{2m+1})$ of size $N$, the induced distance matrix $D_S$ satisfies $J_N - 2D_S \in \SPN_N = \PSD_N + \NN_N \subset \COP_N$ (the universal geodesic-hull $\SPN$ property of Zhou~\cite[Remark~5.7]{Zhou26}); and (d)~every triple of distinct sites satisfies $\sum_{i<j} d_X(x_i, x_j) \ge 2$ (Zhou~\cite[Theorem~4.19]{Zhou26}).
+\end{itemize}
+
+\begin{theorem}[Exact Evaluation and Geodesic-Hull $\SPN$ Barrier]\label{thm:barrier}
+For every integer $m \ge 1$ and every field $\F$,
+\begin{equation}\label{eq:barrier-main}
+  \sigma_{2m+1}^{(3),\mathrm{CAT}}(\F) \;=\; M_m^* \qquad\text{and}\qquad
+  \sigma_{2m+1}^{\mathrm{CAT,SPN\text{-}hull}} \;\ge\; M_m^* \;=\; m + \frac{3\cdot 2^{2/3}}{16}\,m^{-1/3} - \frac{1}{32}\,m^{-1} + O(m^{-5/3}).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The upper bound $\sigma_{2m+1}^{(3),\mathrm{CAT}}(\F) \le M_m^*$ was proved in Theorem~\ref{thm:upper}. For the matching lower bound on both relaxations, let $t = t^*(m) \in (0, 1/2]$ be the maximizer in~\eqref{eq:main-upper}, and set $c = 1 - t^2$, $s = \frac{1+t}{2}$, and $h = \frac{1+t}{2}\sqrt{t(2-t)}$. Take $X = \R^2$ (a complete $\mathrm{CAT}(0)$ geodesic space) and define the three planar points
+\[
+  A = \left(-\frac{c}{2},\, 0\right), \qquad B = \left(\frac{c}{2},\, 0\right), \qquad C = (0,\, h),
+\]
+and the $(2m+1)$-site configuration $x_1 = \dots = x_m = A$, $x_{m+1} = \dots = x_{2m} = B$, $x_{2m+1} = C$. We verify all four constraints:
+\begin{enumerate}
+  \item $d(A,B) = c = 1-t^2 \in (0,1)$ and $d(A,C) = d(B,C) = s = \frac{1+t}{2} \in (1/2, 1)$.
+  \item The three unit vectors $u_A = (-\sqrt{1-t^2}, t)$, $u_B = (\sqrt{1-t^2}, t)$, $u_C = (0, -1)$ in $\R^2$ satisfy
+  \[
+    \langle u_A, u_B \rangle = 2t^2 - 1 = 1 - 2c, \qquad \langle u_A, u_C \rangle = \langle u_B, u_C \rangle = -t = 1 - 2s,
+  \]
+  so $J_3 - 2P_3 = G(u_A,u_B,u_C) \succeq 0$ (of rank~$2$). Repeating rows and columns preserves positive semidefiniteness: $J_{2m+1} - 2P = E(J_3 - 2P_3)E^\mathsf{T} \succeq 0$.
+  \item Let $S = \{p_1,\dots,p_N\} \subset \overline{\conv}_{\R^2}(A,B,C) = \triangle(A,B,C)$ be \emph{any} finite subset, with barycentric representations $p_k = \sum_{v \in \{A,B,C\}} \lambda_{k,v}\, v$ ($\lambda_{k,v} \ge 0$, $\sum_v \lambda_{k,v} = 1$). Following Zhou~\cite[Remark~5.7]{Zhou26}, let $\{e_1,\dots,e_N\}$ be an orthonormal basis of $\R^N$ orthogonal to $\R^2$, and define unit vectors $w_k \in \R^2 \oplus \R^N$ by
+  \[
+    w_k \;:=\; \tilde{w}_k + \sqrt{1 - \|\tilde{w}_k\|_2^2}\,e_k, \qquad \tilde{w}_k \;:=\; \sum_{v \in \{A,B,C\}} \lambda_{k,v}\, u_v,
+  \]
+  which is well-defined since $\|\tilde{w}_k\|_2 \le \sum_v \lambda_{k,v}\|u_v\|_2 = 1$. For any $j \neq k$, since $e_j \perp e_k$,
+  \[
+    \langle w_j, w_k \rangle \;=\; \langle \tilde{w}_j, \tilde{w}_k \rangle \;=\; \sum_{v,v'} \lambda_{j,v}\lambda_{k,v'}\bigl(1 - 2\|v - v'\|_2\bigr) \;=\; 1 - 2\sum_{v,v'} \lambda_{j,v}\lambda_{k,v'}\|v - v'\|_2.
+  \]
+  By the triangle inequality in $\R^2$,
+  \[
+    \|p_j - p_k\|_2 \;=\; \left\|\sum_{v,v'} \lambda_{j,v}\lambda_{k,v'}(v - v')\right\|_2 \;\le\; \sum_{v,v'} \lambda_{j,v}\lambda_{k,v'}\|v - v'\|_2.
+  \]
+  Hence $1 - 2\|p_j - p_k\|_2 \ge \langle w_j, w_k \rangle$ for all $j \neq k$ (with equality on the diagonal $j = k$). Thus $J_N - 2D_S = G(w_1,\dots,w_N) + N_{\ge 0} \in \PSD_N + \NN_N = \SPN_N \subset \COP_N$.
+  \item For the unique triple of distinct sites $(A,B,C)$,
+  \[
+    d(A,B) + d(A,C) + d(B,C) \;=\; c + 2s \;=\; (1 - t^2) + (1 + t) \;=\; 2 + t(1-t) \;>\; 2,
+  \]
+  so $P_3$ lies strictly inside $\mathcal{P}_{3,\F}$.
+\end{enumerate}
+Finally, by construction, $\min_{z \in \R^2} \sum_{i=1}^{2m+1} \|x_i - z\|_2 = M_m(s,s,c) = M_m^*$. This proves both assertions of~\eqref{eq:barrier-main}.
+\end{proof}
+
+\begin{remark}[Implications for Problem 8.3]\label{rem:barrier-implication}
+Theorem~\ref{thm:barrier} pinpoints why the $O(m^{-1/3})$ bound of~\cite{Liu26,Zhou26} resisted improvement via purely metric/$\SPN$ arguments: the extremal planar isosceles configuration $(A^m, B^m, C)$ satisfies \emph{every} $\mathrm{CAT}(0)$, pairwise Gram-PSD, $3$-site exact spectral ($\mathcal{P}_{3,\F}$), and geodesic-hull $\SPN$/copositivity constraint simultaneously, yet still has geometric median $M_m^* = m + \frac{3\cdot 2^{2/3}}{16}m^{-1/3} - \frac{1}{32}m^{-1} + O(m^{-5/3})$. Resolving Zhou's Problem~8.3 below $O(m^{-1/3})$ (toward the graph-tensor lower bound $m + \Theta(1/m)$) therefore strictly requires higher-order non-geodesic spectral constraints that rule out $(A^m, B^m, C)$---analogous to the $4$-site radial binary-diagonal and polynomial-multiplication regularity constraints introduced for $k = 3$ in~\cite{AMVW26}.
+\end{remark}
+
+\section{Numerical Comparison and Independent Verification}\label{sec:verify}
+
+Table~\ref{tab:comparison} summarizes the exact values of $M_m^*$ computed to $50$-digit precision via \texttt{mpmath} in the companion verification script \texttt{verify\_odd\_order\_cat0\_barrier.py}, compared against Zhou's lower bound $\frac{m^2}{\sqrt{m^2-1/4}}$~\cite[Theorem~5.25]{Zhou26}, our explicit closed-form ceiling $m + C_* m^{-1/3}$ ($C_* = \frac{3\cdot 2^{2/3}}{16} \approx 0.2976376972$), and Liu's explicit bound $m + 3/7$~\cite{Liu26}.
+
+\begin{table}[h]
+\centering
+\caption{Exact $\mathrm{CAT}(0)$--$\SPN$ relaxation value $M_m^*$, optimal parameter $t^*(m)$, explicit ceiling $m + C_* m^{-1/3}$, and prior bounds for odd order $k = 2m+1$.}
+\label{tab:comparison}
+\begin{tabular}{rrrrrrr}
+\toprule
+$m$ & $k=2m+1$ & Zhou LB $\frac{m^2}{\sqrt{m^2-1/4}}$ & Exact $M_m^*$ & $t^*(m)$ & $m + C_* m^{-1/3}$ & Liu $m + \tfrac{3}{7}$ \\
+\midrule
+$1$    & $3$    & $1.15470054$ & $1.29903811$ & $0.500000$ & $1.29763770^*$ & $1.42857143$ \\
+$2$    & $5$    & $2.06559112$ & $2.22937929$ & $0.264647$ & $2.23623519$   & $2.42857143$ \\
+$3$    & $7$    & $3.04255532$ & $3.20018584$ & $0.188799$ & $3.20637045$   & $3.42857143$ \\
+$4$    & $9$    & $4.03162205$ & $4.18223292$ & $0.150059$ & $4.18750000$   & $4.42857143$ \\
+$5$    & $11$   & $5.02518908$ & $5.16953152$ & $0.126146$ & $5.17405958$   & $5.42857143$ \\
+$10$   & $21$   & $10.01252349$ & $10.13554485$ & $0.075013$ & $10.13815118$ & $10.42857143$ \\
+$50$   & $101$  & $50.00250019$ & $50.08019993$ & $0.024025$ & $50.08079130$ & $50.42857143$ \\
+$100$  & $201$  & $100.00125002$ & $100.06382208$ & $0.014943$ & $100.06412410$ & $100.42857143$ \\
+$1000$ & $2001$ & $1000.00012500$ & $1000.02973274$ & $0.003165$ & $1000.02976377$ & $1000.42857143$ \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\footnotesize ${}^*$The strict inequality $M_m^* < m + C_* m^{-1/3}$ holds for all $m \ge 2$; at $m = 1$, $M_1^* = \frac{3\sqrt{3}}{4} \approx 1.29903811$.}
+\end{table}
+
+\paragraph{Verification and Formalization Status.}
+All algebraic identities in Theorem~\ref{thm:symmetrization}, the trigonometric reduction and exact sum-of-squares certificate in Theorem~\ref{thm:upper}, the three-term asymptotic series~\eqref{eq:M-asymp}, $50$-digit \texttt{mpmath} evaluations, $25{,}124$ random metric triples on the full $3\times 3$ elliptope $\{J_3 - 2P \succeq 0\}$, and the constructive Hilbert-space $\SPN$ decomposition of Theorem~\ref{thm:barrier} on $25$-point convex-hull subsets have been independently verified with zero failures by \texttt{verify\_odd\_order\_cat0\_barrier.py}. This work is \emph{not formalized in Lean~4} (unformalized).
+
+\begin{thebibliography}{9}
+
+\bibitem{Strassen88}
+V.~Strassen,
+\emph{The asymptotic spectrum of tensors},
+J.~Reine Angew.\ Math.\ \textbf{384} (1988), 102--152.
+
+\bibitem{CVZ23}
+M.~Christandl, P.~Vrana, and J.~Zuiddam,
+\emph{Universal points in the asymptotic spectrum of tensors},
+J.~Amer.\ Math.\ Soc.\ \textbf{36} (2023), 31--79.
+
+\bibitem{OpenAI379}
+OpenAI,
+\emph{Euclidean geometry in the asymptotic spectrum of tensors},
+Preprint, November~24, 2026.
+\url{https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}.
+
+\bibitem{Liu26}
+Y.~Liu,
+\emph{A uniform exponent bound for asymptotic tensor rank},
+Hexagon \texttt{2611.00972v1}, November~24, 2026.
+\url{https://hexagonmath.org/2611.00972v1}.
+
+\bibitem{AMVW26}
+J.~Alman, M.~Micha\l ek, and V.~Vassilevska Williams,
+\emph{Upper and lower bounds for the universal asymptotic rank exponent},
+Hexagon \texttt{2611.01211v1}, November~26, 2026.
+\url{https://hexagonmath.org/2611.01211v1}.
+
+\bibitem{Zhou26}
+H.~Zhou,
+\emph{Asymptotic spectral geometry and the complexity of tensors},
+arXiv:\texttt{2611.38525v3}, December~8, 2026.
+\url{https://arxiv.org/html/2611.38525v3}.
+
+\end{thebibliography}
+
+\end{document}

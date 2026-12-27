@@ -1,0 +1,204 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.86in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{pdfauthor={Ximing Wang},pdftitle={Sharp Two-Prime Torsion in Prime-Power Tate Box Grids},hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Sharp Two-Prime Torsion in Prime-Power Tate Box Grids}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For support-restricted unweighted moving Tate boxes at level
+\(n=p^a q^b\), the complete box incidence matrix is totally unimodular
+if and only if \(\min(a,b)=1\). A single prime is always totally
+unimodular. When both exponents are at least two, there is a
+four-by-four minor of determinant two. At \(n=36\) it gives a square
+selection of 1,296 columns with sole nonunit Smith invariant two.
+For any fixed distinct primes, increasing their exponents realizes
+every finite abelian group as the exact Smith torsion of an incomplete
+grid, using only points and an elementary staircase of nested boxes.
+This strengthens the squarefree three-prime construction but does not
+alter its sharp threshold or claim numerical algebraic independence.
+\end{abstract}
+
+\section{Prime-power boxes}
+Use the unweighted moving Tate indicator model of \cite{grid,boxes}.
+Let \(L=n\operatorname{lcm}(M)\), \(X=(\mathbb Z/L)^2\), and
+\(X[d]\) denote its subgroup killed by \(d\). A column of slope \(m\)
+is the indicator of a coset of \(X[m]\) contained in \(X[nm]\).
+Here all slopes divide \(n\) and every selected support is within
+\(Y=X[n]\). In particular the ambient rows outside \(Y\) are zero.
+For \(n=p^a q^b\) (distinct primes, positive exponents), write by CRT
+\[
+Y=A\times B,\quad
+A=(\mathbb Z/p^a)^2,\quad B=(\mathbb Z/q^b)^2.
+\]
+A box of slope \(p^i q^j\) is a product of cosets of the subgroups
+\(A[p^i]\) and \(B[q^j]\). Conversely every such product is a
+legitimate column, since its support is inside \(X[n]\subseteq X[nm]\).
+The cosets of these successive subgroups in each factor form a
+laminar family: two cosets are disjoint or one contains the other.
+
+\begin{theorem}[Sharp two-factor unimodularity threshold]\label{tu}
+The full support-restricted box matrix is totally unimodular (TU)
+for one prime, and for two primes if \(\min(a,b)=1\).
+If \(a,b\ge2\), it is not TU; some selection has exact nonzero
+Smith torsion \(\mathbb Z/2\). Thus all selections are saturated
+precisely in the stated one- and two-factor TU cases.
+\end{theorem}
+\begin{proof}
+We recall a useful elementary form of the two-laminar-family
+criterion. The incidence matrix of a union of two laminar set
+families on a finite set is TU. Indeed, take any subset \(U\) of rows
+and restrict the families to \(U\), deleting duplicates and empty
+sets. For each laminar family independently add the singleton leaves
+and a root \(U\). Pair points bottom-up: keep all the child pairings,
+pair the unmatched child points at the parent, and leave at most
+one unmatched point there. At the end the matching on \(U\) pairs
+the points of every set internally except possibly one. The union
+of the two matchings is bipartite, since every component is a path
+or an even cycle (coincident edges may be regarded as parallel).
+Give opposite signs to adjacent points. Within each set the
+internal pairs cancel so its signed sum is \(0\) or \(\pm1\).
+The Ghouila--Houri criterion \cite{gh} now proves TU.
+This also proves the one-family case.
+
+If \(b=1\), the only \(B\)-cosets are singletons and \(B\) itself.
+The boxes of the form \(C\times B\) are laminar, and those of the
+form \(C\times\{y\}\) are a second laminar family (different \(y\)
+give disjoint sets). Hence the full matrix is TU; the case \(a=1\)
+is symmetric. For one prime the boxes themselves are laminar.
+Every submatrix is TU, so for any selected columns a nonzero
+maximal-rank minor has absolute value one, and every nonunit
+Smith invariant is absent.
+
+For \(a,b\ge2\), the construction in Theorem~\ref{cyclic} with
+\(m=2\) uses only depth-two subgroups and gives a four-by-four
+minor of determinant \(-2\). Selecting singleton columns outside
+its four rows makes the entire quotient exactly \(\mathbb Z/2\).
+\end{proof}
+
+\section{A staircase of nested boxes}
+\begin{theorem}[Cyclic torsion at two fixed primes]\label{cyclic}
+For any distinct primes \(p,q\) and any integer \(m\ge2\), if
+\(a,b\ge m\), a support-restricted incomplete box grid at
+\(n=p^a q^b\) has square full-rank incidence on \(Y\) and cokernel
+\(\mathbb Z/m\mathbb Z\).
+\end{theorem}
+\begin{proof}
+Put \(k=m+1\), \(A_i=A[p^i]\), \(B_i=B[q^i]\) for
+\(0\le i\le m\). Select the \(k\) staircase boxes
+\[
+R_i=A_i\times B_{m-i}\quad(0\le i\le m)
+\]
+and the enclosing box \(R_*=A_m\times B_m\). Their respective
+slopes are \(p^i q^{m-i}\) and \(p^m q^m\).
+Choose \(x_0=0\) and \(x_i\in A_i\setminus A_{i-1}\)
+for \(i\ge1\); choose \(y_0=0\) and
+\(y_j\in B_j\setminus B_{j-1}\) for \(j\ge1\).
+Keep the \(k\) private points \(u_i=(x_i,y_{m-i})\) and the
+common point \(u_*=(0,0)\). Every private point lies in exactly
+its own staircase box and in the enclosing box: smaller first
+indices fail the first coordinate test and larger first indices
+fail the second. These points are distinct and none of the private
+points equals \(u_*\).
+
+Select every singleton column outside these \(k+1\) rows.
+After eliminating them, the remaining square matrix is
+\[
+M_k=\begin{pmatrix}
+I_k&\mathbf1\\
+\mathbf1^\top&1
+\end{pmatrix}.
+\]
+Integral unit row and column elimination gives
+\(\operatorname{diag}(I_k,1-k)\), so its sole nonunit Smith factor
+is \(m\). The eliminated singleton block adds only unit factors.
+All \(n^2\) retained columns have full rank on \(Y\).
+\end{proof}
+
+\begin{corollary}[Arbitrary torsion at two prescribed primes]
+For any fixed distinct primes \(p,q\) and any finite abelian group
+\(G\), there is a level involving only powers of those two primes
+and a support-restricted square selection whose cokernel on \(Y\)
+is \(G\).
+\end{corollary}
+\begin{proof}
+Write \(G=\bigoplus_{j=1}^s\mathbb Z/m_j\mathbb Z\),
+\(m_j\ge2\). Take \(h=\max_j m_j\) and exponents \(a=h+t,b=h\)
+with \(p^{2t}\ge s\). In \(A\) choose distinct cosets of
+\(A[p^h]\). Translate each staircase construction into one of
+these cosets (all its first-coordinate supports are contained
+there). The boxes of different gadgets are disjoint. Select the
+singletons outside all their private and common points. The
+remaining matrix is the direct sum of the corresponding \(M_{m_j+1}\)'s,
+hence has exactly the claimed cokernel. For \(G=0\), select all
+singletons. No extra primes are needed.
+\end{proof}
+
+\section{A smallest two-prime level and a common multiplier}
+In the two-factor prime-power subclass the smallest level allowing
+torsion is \(2^2 3^2=36\), by Theorem~\ref{tu}. Take the second
+coordinate in each CRT factor to be zero, and retain the following
+four rows (displaying just the first coordinate in each factor):
+\[
+(3,6),\quad(0,5),\quad(2,0),\quad(0,6).
+\]
+Use boxes of slopes \(4,9,6,36\): respectively all first
+coordinates and the fixed second-factor point \((6,0)\),
+the fixed first-factor point \((0,0)\) and all second
+coordinates, the even first-factor subgroup times the
+multiple-of-three second-factor subgroup, and the full box.
+Here the congruences are imposed on \emph{both} coordinates of
+each factor, so these are actual subgroup cosets. The retained
+matrix is
+\[
+\begin{pmatrix}
+1&0&0&1\\
+0&1&0&1\\
+0&0&1&1\\
+1&1&1&1
+\end{pmatrix}.
+\]
+The 1,292 other singleton columns give 1,296 total columns, with
+rank 1,296 over characteristic zero and odd characteristic, and
+1,295 in characteristic two. The sole nonunit invariant is 2.
+The argument is about the full unweighted incidence model, not
+arbitrary weighted analytic coefficients.
+
+The common-slope lift in \cite{boxes} applies unchanged:
+for any common positive multiplier \(t\), work on \(X[nt]/X[t]\).
+Every selected box is lifted to a coset of \(X[tm]\); the disjoint
+quotient-point indicator blocks span a saturated sublattice.
+All nonzero Smith invariants are unchanged. For instance the
+level-36 construction can use slopes \(2,8,18,12,72\), with
+no unit slope and no extra prime.
+
+\paragraph{Scope.}
+The classical TU criterion and the two-laminar-family argument
+are not novel. The contribution is their sharp application to
+prime-power Tate boxes and an explicit universal staircase
+realization with two prescribed primes. The squarefree
+three-prime and line-only four-prime thresholds in \cite{boxes,grid}
+are unchanged because the present staircase uses prime powers
+and point columns. No classification of arbitrary unrestricted
+supports or of all Smith groups at a fixed pair of exponents,
+no Lean proof, no general numerical Schanuel inequality, and no
+exclusive priority claim is made. The accompanying exact verifier checks 188
+Smith computations, 35,768 CRT support comparisons, 1,392 common-multiplier
+lift checks, and 255,406 signed sums over 1,250 row restrictions. AI assistance
+was used for mathematical exploration and verification.
+
+\begin{thebibliography}{9}
+\bibitem{gh} A. Ghouila-Houri, Caract\'erisation des matrices totalement
+unimodulaires, C. R. Acad. Sci. Paris 254 (1962), 1192--1194.
+\bibitem{grid} X. Wang, \emph{Integral Saturation and Arbitrary Smith
+Torsion in Moving Tate Incidence Grids}, December 24, 2026,
+\href{https://github.com/vexpaer/justsomepaper/tree/d2cef6bbb615a47f53e86efa6113e8f291d35c85/papers/varying-moduli-non-split-semi-elliptic/integral-tate-grid-torsion}{pinned source}.
+\bibitem{boxes} X. Wang, \emph{Three-Prime Smith Torsion in Incomplete
+Tate Box Grids}, December 25, 2026,
+\href{https://github.com/vexpaer/justsomepaper/tree/ec145e3062139f0099f008dac25e6efaa6a664e0/papers/varying-moduli-non-split-semi-elliptic/three-prime-box-torsion}{pinned source}.
+\end{thebibliography}
+\end{document}

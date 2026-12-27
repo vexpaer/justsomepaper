@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+title: "Asymptotic Quantum SLOCC Entanglement Routing Strictly Beats Bipartite Entanglement Swapping on Every Complete Bipartite Network: A CAT(0) and Ptolemy Spectral-Geometry Proof"
+message: "If you use this work, please cite it using the metadata below."
+type: article
+authors:
+  - name: "vexpaer / justsomepaper Research Track"
+date-released: "2026-12-13"
+repository-code: "https://github.com/vexpaer/justsomepaper"
+keywords:
+  - quantum information
+  - entanglement routing
+  - SLOCC
+  - asymptotic spectrum of tensors
+  - CAT(0) geometry
+  - Ptolemy inequality
+  - multicommodity flow

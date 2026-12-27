@@ -1,0 +1,10 @@
+{"m":1,"cases":9,"lower":{"calls":9,"branches":9,"scans":0,"phase2":0},"upper":{"calls":9,"branches":18}}
+{"m":2,"cases":15,"lower":{"calls":69,"branches":99,"scans":0,"phase2":0},"upper":{"calls":84,"branches":198}}
+{"m":3,"cases":21,"lower":{"calls":390,"branches":759,"scans":24,"phase2":0},"upper":{"calls":420,"branches":1206}}
+{"m":4,"cases":27,"lower":{"calls":1932,"branches":4917,"scans":378,"phase2":0},"upper":{"calls":1581,"branches":5526}}
+{"m":5,"cases":33,"lower":{"calls":8583,"branches":27951,"scans":2988,"phase2":54},"upper":{"calls":5079,"branches":21366}}
+{"m":6,"cases":39,"lower":{"calls":35547,"branches":144924,"scans":15840,"phase2":804},"upper":{"calls":14790,"branches":73782}}
+{"m":7,"cases":45,"lower":{"calls":142644,"branches":708975,"scans":64887,"phase2":5586},"upper":{"calls":40350,"branches":235062}}
+{"m":8,"cases":51,"lower":{"calls":562860,"branches":3323283,"scans":222726,"phase2":27768},"upper":{"calls":105171,"branches":705078}}
+{"n":240,"N":144,"total":{"calls":562860,"branches":3323283,"scans":222726,"phase2":27768},"upper":{"calls":105171,"branches":705078},"boundary":98,"status":"ALL PASS"}
+{"middle":120,"middleDirect":36,"midStats":{"calls":231759,"branches":1492122,"scans":22413,"phase2":4584},"boundaryLine":18,"status":"ALL PASS"}

@@ -1,0 +1,41 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Rank-Eleven Divisibility Masks in Odd Distinct Coverings}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 27, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We extend the exact joint ternary--quinary comparison for an odd distinct covering with period $Q$ to eleven prime divisors, conditional on $v_5(Q)\ge2$, and add four tenth-rank disjunctions. All finite quinary heights are treated uniformly. The general odd distinct covering conjecture remains open.
+\end{abstract}
+\begin{theorem}
+Write $v_p=v_p(Q)$. For $\omega(Q)=11$ and $v_5\ge2$, $v_3=3$ forces $13\mid Q$ and $49\mid Q$; it also forces $11^2\mid Q$ or $17\mid Q$. At $v_3=4$, $13\mid Q$, $49\mid Q$ or $17\mid Q$, and at least one of $49,121,169$ divides $Q$. For $\omega(Q)=10$, $v_3=3$ and $v_5\ge2$, if $23\nmid Q$ then $7^3\cdot11^2\cdot13^2\cdot17^2\mid Q$.
+\end{theorem}
+\begin{proof}
+Apply the previously established joint comparison for every finite quinary height (R13--R18, \cite{base}). We describe the input to that exact certificate so that no decision depends on a floating score. In each ternary branch with leaf partition $(l_0,l_1)$ and mass $(m_0,1-m_0)$, use $u_{b,0}=m_b$ and
+$u_{b,j}=\min(m_b,m_b3^{h-1-j}/l_b)$ for $1\le j<h$.
+The ternary comparison has $2^{h-2}$ possible partitions, and each choice of distinguished branch is tested at both endpoints of its affine quinary parameter. The finite quinary truncation uses a geometric first-moment enclosure, as in the earlier proof, so the bound is uniform in the actual finite exponent. The attached verifier evaluates precisely this joint comparison: it enumerates threshold intervals, computes exact rational conditional losses with integer arithmetic and includes all remaining geometric tail contributions; denominators are explicit. Applying the test with support compressed to the smallest allowed primes, subject to the indicated forbidden prime and exponent masks, gives the following maxima (rounded upward).
+\begin{center}\small
+\begin{tabular}{llll}
+rank/height&excluded mask&checks&upper bound\\\toprule
+11/3&$13\nmid Q$&4&.879305\\
+11/4&$13\nmid Q$&8&.951063\\
+11/3&$v_7=1$&4&.998719\\
+11/3&$v_{11}=1,17\nmid Q$&4&.923613\\
+11/4&$v_7=1,17\nmid Q$&8&.914273\\
+11/4&$v_7=v_{11}=v_{13}=1$&8&.992706\\
+10/3&$v_7=2,23\nmid Q$&4&.985742\\
+10/3&$v_{11}=1,23\nmid Q$&4&.958734\\
+10/3&$v_{13}=1,23\nmid Q$&4&.973542\\
+10/3&$v_{17}=1,23\nmid Q$&4&.986519\\
+\bottomrule
+\end{tabular}
+\end{center}
+Compression is valid because $3,5,7,11$ are already present under the stated premises (R3/P63); after the first two tests $13$ is present at both heights for rank eleven. In rank ten the prior R18 forces $49,17,19\mid Q$, and P63 forces $13$. Hence each capped exponent is imposed only on an actually present prime, and the forbidden support prime is omitted before compression. All upper bounds are strictly less than one, contradicting coverage in the corresponding mask. Exclusion of $v_7=1$ and the already known $7\mid Q$ gives $49\mid Q$; the rank-ten $v_7=2$ exclusion uses the prior $49\mid Q$. The extra redundant control $v_7=1,17\nmid Q$ at rank eleven height three is also replayed (four comparisons). Thus 56 exact branch comparisons were replayed, 52 in the written nonredundant masks.
+\end{proof}
+\paragraph{Scope and priority.} The numerical comparison mechanism and support compression are inherited from the cited fixed baseline, not a new general method. The new masks are conditions at fixed ranks and heights, not a global period lower bound. Schroeder (DOI \href{https://doi.org/10.5281/zenodo.22759614}{10.5281/zenodo.22759614}) and Fang (\url{https://hexagonmath.org/pdf/2612.01077v1}) are credited. No inference for $v_5=1$ at rank eleven, no full conjecture, no Lean. AI-assisted research; Gemini2 Round 19 exact proof data.
+\begin{thebibliography}{9}
+\bibitem{base} X. Wang, Rank-ten ternary layers and earlier joint masks, pinned repository commit \texttt{7c2d77b223bfe66de5c2fe13fe87bbf95192fa15}, December 2026. \url{https://github.com/vexpaer/justsomepaper/tree/7c2d77b223bfe66de5c2fe13fe87bbf95192fa15/papers/erdos-selfridge-unbounded-height-divisibility}.
+\end{thebibliography}
+\end{document}

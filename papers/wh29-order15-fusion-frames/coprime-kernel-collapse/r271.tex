@@ -1,0 +1,97 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={Ximing Wang},pdftitle={Strict whole-kernel torus bounds for odd composite Weyl--Heisenberg SIC stabilizers}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\Tr}{Tr}
+\title{Strict whole-kernel torus bounds for odd composite Weyl--Heisenberg SIC stabilizers}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For an odd-dimensional Weyl--Heisenberg SIC in dimension $d=Dq>15$, with $3\le D<q$ odd, $q$ prime and $q\ne D+2$, the existing larger-factor collapse result gives an odd cyclic full unitary Clifford stabilizer. We bound the \emph{entire} kernel of its complementary projection, not merely its prime-order elements. In split and nonsplit tori respectively its order $m>1$ satisfies
+\[
+ m<\frac{D+q}{D-1},\qquad
+ m<\frac{(q+1)(D+q)}{Dq+1}.
+\]
+We exclude both purity-saturation equalities, using the diagonal of a split-torus spectral projector and an algebraic-integer obstruction in the nonsplit case. In particular both CRT projections are injective if $q\le2D-3$. For odd semiprimes this gives an explicit whole-order divisibility sieve. These are necessary stabilizer restrictions, not SIC existence or Zauner-conjecture results. No Lean formalization is claimed.
+\end{abstract}
+
+\section{Inputs and the entire kernel}
+Let $\psi$ be a unit WH SIC fiducial, so that nonidentity displacements satisfy $|\langle\psi,D_v\psi\rangle|^2=1/(d+1)$. Its projective unitary Clifford stabilizer is identified with its symplectic image $H$, since no nontrivial displacement stabilizes a SIC ray. We use the CRT tensor identification (phase coordinates rescaled by invertible local residues) and R269 \cite{r269}: under the stated hypotheses $H$ embeds into $\mathrm{SL}(2,\mathbb F_q)$ and is cyclic of odd order dividing $q-1$ or $q+1$. In particular $q\nmid|H|$. These are prior inputs, not new group classifications. The $q$-factor marginal has
+\[
+ \Tr(\rho_q^2)=\frac{D+q}{Dq+1},
+\]
+by orthogonal Weyl expansion \cite{r267}. If an element has identity symplectic part on a CRT factor, the affine displacement there vanishes: conjugation of each supported Weyl changes it only by the displacement character, and its nonzero expectation forces all those characters to be trivial \cite{r239,r269}. Thus identity factors are genuinely scalar even when their characteristic divides the element order.
+
+\begin{theorem}[Strict full-kernel bound]
+Under the hypotheses of the abstract let $K=H\cap\ker\pi_D$, $m=|K|>1$, where $\pi_D$ is the symplectic projection to the $D$ factor. Then one of the following necessary alternatives applies:
+\[
+\begin{array}{ll}
+m\mid q-1 &\Longrightarrow\quad m< (D+q)/(D-1),\\[2pt]
+m\mid q+1 &\Longrightarrow\quad m< (q+1)(D+q)/(Dq+1).
+\end{array}
+\]
+Consequently $q>(m-1)D-m$ in either branch.
+\end{theorem}
+\begin{proof}
+The kernel is cyclic and a generator acts as $I_D\otimes U$ up to a scalar. On the prime $q$ factor it can be centered by displacement conjugation: its order is prime to $q$ and its symplectic matrix $F$ is a nontrivial semisimple torus element with no eigenvalue one. Normalize $U^m=I$. Every nonidentity power $F^j$, $1\le j<m$, is again semisimple with no fixed label except zero. The adjoint Weyl permutation therefore gives $|\Tr(U^j)|^2=1$. If $b_0,\ldots,b_{m-1}$ are the eigenvalue multiplicities of $U$, Parseval gives
+\[
+ \sum b_i=q,\qquad \sum b_i^2=(q^2+m-1)/m.
+\]
+Write $q=am+r$, where $r=1$ or $m-1$. Among $m$ nonnegative integers with sum $q$, the minimum square sum is $r(a+1)^2+(m-r)a^2$, attained exactly by the balanced multiset (move a unit from any entry at least two larger than another). This minimum equals the Parseval value for either remainder. The largest multiplicity is therefore
+\[
+ M=\begin{cases}(q-1)/m+1,&m\mid q-1,\\ (q+1)/m,&m\mid q+1.\end{cases}
+\]
+The marginal is supported in an occupied eigenspace of $U$; Cauchy--Schwarz implies $M(D+q)\ge Dq+1$. This yields the non-strict versions of the two asserted inequalities. Equality means that the occupied eigenspace has dimension $M$ and $\rho_q=P/M$, with $P$ the orthogonal projector onto the entire eigenspace.
+
+In the split case, conjugate the symplectic matrix in $\mathrm{SL}(2,\mathbb F_q)$ to $\operatorname{diag}(a,a^{-1})$, with $a$ of order $m$. The metaplectic representative may be chosen to act as the permutation $|x\rangle\mapsto|ax\rangle$. It has one fixed coordinate $0$ and $(q-1)/m$ cycles of length $m$. Its unique largest eigenspace consists of the vectors constant on each cycle (a different global phase only relabels eigenvalues). The projector has diagonal $(1,1/m,\ldots,1/m)$. For any nontrivial local phase displacement $Z^t$,
+\[
+ \Tr(PZ^t)=1+\frac1m\sum_{x\ne0}\omega_q^{tx}=\frac{m-1}{m}.
+\]
+The conjugations used here preserve SIC overlaps. Thus saturation would require $(m-1)^2(Dq+1)=m^2 M^2$. But the equality of the purity bound gives $q=(m-1)D-m$, $mM=(m-1)D-1$ and $Dq+1=(D-1)((m-1)D-1)$. The required equation reduces to $(m-1)^2(D-1)=(m-1)D-1$, whose left minus right equals $(m-2)q>0$. Hence equality is impossible.
+
+For the nonsplit case, saturation implies
+\[
+ m(Dq+1)=(q+1)(D+q).
+\]
+Modulo $q$ this forces $m=D$, because $m$ is an odd divisor of $q+1$ with $1<m<q$, and $D<q$. Substitution gives $q=D^2-D-1$, $M=D-1$, and $Dq+1=(D-1)^2(D+1)$.
+
+We rule this out by integrality of spectral-projector traces. For $v\ne0$, $m\Tr(PD_v)$ is an algebraic integer: write $P=m^{-1}\sum_{j=0}^{m-1}\lambda^{-j} U^j$, where $\lambda^m=1$. Each $D_vU^j$ has finite order. Indeed the Weyl multiplication phases are $q$-th roots of unity, and the centered covariance $U D_wU^*=D_{Fw}$ gives $(D_vU^j)^m$ a scalar $q$-th root for $j\ne0$ because $F^j-I$ is invertible and $\sum_{i=0}^{m-1}F^{ij}v=0$; $j=0$ is a displacement. Its eigenvalues are roots of unity, so its trace is an algebraic integer, as is the weighted sum. Complex conjugates and products of algebraic integers are algebraic integers. The SIC magnitude at saturation would then force the rational algebraic integer
+\[
+ |m\Tr(PD_v)|^2=\frac{m^2M^2}{Dq+1}=\frac{D^2}{D+1}
+\]
+to be an ordinary integer, contradiction. The two inequalities are consequently strict. Finally $(q+1)/(Dq+1)<1/(D-1)$ for $q>D$, so the nonsplit branch also implies $q>(m-1)D-m$.
+\end{proof}
+
+\begin{corollary}[Balanced range]
+If $q\le2D-3$ in the above setting, both CRT projections of $H$ are injective.
+\end{corollary}
+\begin{proof}
+R269 gives injectivity to $q$. Any nontrivial complementary kernel has odd order $m\ge3$, and $(m-1)D-m\ge2D-3$, contradicting the strict bound.
+\end{proof}
+
+\section{Semiprime whole-order sieve and coupled range}
+Now set $D=p<q$ prime. Write $n=|H|$ and $h=|\pi_p(H)|$. The cyclic group projection has odd order $h\mid n$. An element of odd order in $\mathrm{SL}(2,\mathbb F_p)$ is either semisimple (order dividing $p-1$ or $p+1$), identity, or unipotent (order $p$). This follows from its two eigenvalues of product one, with repeated eigenvalues possible only at $\pm1$ and odd order excluding $-1$. Thus the exact necessary sieve is
+\[
+ n\mid q\pm1,\quad n\text{ odd},\qquad
+ h\mid n,\quad h=p\ \text{or}\ h\mid p-1\ \text{or}\ h\mid p+1,
+\]
+together with Theorem 1 for $m=n/h>1$ in the matching $q$-torus. If $p\mid n$ and $q\le p^2-2p$, the theorem implies $p\nmid m$, hence $h=p$. In this regime an order-$p$ element is symplectically nontrivial in both factors; a nonzero displacement with identity symplectic part is excluded by the fixed-label argument. At $q=2p\pm1$ and $p\ge5$, $p\mid n$ already forces $n=p$ by the prior odd cyclic order bound, not by a new dicyclic classification. Likewise the even binary-polyhedral classes from the incoming draft are already absent by R269 and are not counted as new exclusions.
+
+The independent integer replay \texttt{verify\_r271.py} verifies $228$ cyclic torus generators and $5{,}046$ nonidentity matrix powers over primes through $251$. For $Dq\le20{,}000$ it checks $5{,}782$ admissible splits and $37{,}926$ torus-order tests, including $629$ balanced splits and $21$ split and $8$ nonsplit saturation candidates. For the $3{,}808$ non-twin semiprime pairs, the R269 order divisibility and elementary projection-order test allow $30{,}175$ dimension--order pairs and $47{,}916$ dimension--$(n,h)$ assignments. The odd-prime-only aspect-ratio test leaves $41{,}467$ assignments; the strict whole-kernel sieve leaves $24{,}767$ dimension--order pairs and $36{,}528$ assignments. Thus $2{,}645$ dimensions lose at least one order ($2{,}377$ have a lower maximum order); $280$ dimensions force both projections injective by the sieve. These are arithmetic candidate counts, not enumeration of actual SIC stabilizers. No existence or attainment is inferred.
+
+\paragraph{Scope and prior work.}
+Standard CRT covariance, finite-field symplectic tori and the earlier rank-one involution, fixed-label centering and larger-factor collapse theorems are inputs. The contribution is the composite kernel order bound, including strictness at both saturation boundaries, and its divisibility consequences. Prime-dimensional Clifford classifications and aligned SIC constructions \cite{zhu,aligned} have different hypotheses; targeted searches did not identify this strict all-order complementary-kernel bound. Novelty remains provisional. AI assistance was used in derivation, independent correction and exact arithmetic checking. Formalization status: unformalized.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{r269} X. Wang, R269, \emph{Unconditional larger-factor kernel collapse}, \href{https://github.com/vexpaer/justsomepaper/blob/519674a06c6f712eb9dfe841769c24ec00a1de75/papers/wh29-order15-fusion-frames/coprime-kernel-collapse/r269.tex}{(fixed source)}.
+\bibitem{r267} X. Wang, R267, \href{https://github.com/vexpaer/justsomepaper/blob/519674a06c6f712eb9dfe841769c24ec00a1de75/papers/wh29-order15-fusion-frames/coprime-kernel-collapse/r267.tex}{(fixed source)}.
+\bibitem{r239} X. Wang, R239, fixed Weyl-subgroup twirling, \href{https://github.com/vexpaer/justsomepaper/blob/519674a06c6f712eb9dfe841769c24ec00a1de75/papers/wh29-order15-fusion-frames/fixed-weyl-twirl/paper.tex}{(fixed source)}.
+\bibitem{zhu} H. Zhu, SIC POVMs and Clifford groups in prime dimensions, \emph{J. Phys. A} 43 (2010), 305305.
+\bibitem{aligned} I. Bengtsson and B. Srivastava, Dimension towers of SICs. II. Some constructions, \emph{J. Phys. A} 55 (2022), 215302, doi:10.1088/1751-8121/ac6402.
+\end{thebibliography}
+\end{document}

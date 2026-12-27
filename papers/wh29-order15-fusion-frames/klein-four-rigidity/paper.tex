@@ -1,0 +1,100 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.88in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,hyperref}
+\hypersetup{pdfauthor={Ximing Wang},hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title{Klein-Four Parity Rigidity and Order-Four Stabilizer Exclusions in Square-Discriminant WH SICs}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 24, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For odd dimensions \(d=m^2-1\), \(m\ge4\) even, the canonical CRT bipartition is \(m-1\) by \(m+1\). A rank-one Weyl--Heisenberg SIC cannot be stabilized by both local parities when \(m\equiv0\pmod4\); when \(m\equiv2\pmod4\), simultaneous local parity invariance forces the positive/negative parity sectors and exact maximal entanglement across them. Furthermore no pure-local symplectic element of order four can stabilize such a SIC on the smaller factor, or on the larger factor for \(m\ge6\), including composite factors. In twin-biprime dimensions with \(m\equiv0\pmod4\) every Sylow two-subgroup of the projective unitary symplectic stabilizer is trivial, cyclic, or generalized quaternion; if nonabelian and \(m\ge8\), its sole involution is full parity. These are restrictions on stabilizers, not a full SIC existence or cyclicity theorem.
+\end{abstract}
+
+\section{Setup}
+Let \(A=m-1\), \(B=m+1\), \(d=AB\), for \(m\ge4\) even. The factors are odd and coprime. CRT identifies the Weyl representation of dimension \(d\) with the tensor product of the standard odd-dimensional Weyl representations, with the usual invertible relabeling on the phase coordinates. Throughout, \(D_p\) are odd-dimensional symmetric Weyl representatives with \(D_{-p}=D_p^*\) and standard parity \(P_n|j\rangle=|-j\rangle\); one has \(nP_n=\sum_{p\in(\mathbb Z/n)^2}D_p\). This follows by taking matrix entries of the finite Fourier sum. In particular all statements about the stabilizer refer to its action on Weyl labels modulo \(d\), not a redundant metaplectic matrix representative modulo \(2d\). Let \(G\le SL(2,\mathbb Z/d)\) denote the projective unitary symplectic stabilizer image of a rank-one WH SIC fiducial \(\psi\), so that
+\[
+|\langle\psi,D_p\psi\rangle|^2=\frac1{m^2}\quad(p\ne0).
+\]
+No nonidentity displacement stabilizes the ray: choose a Weyl operator with a nontrivial commutation phase against that displacement and use nonzero overlap. Hence on the ray stabilizer the projective Clifford-to-label map is injective, and all relations among label images lift projectively. CRT allows tensor-product unitary lifts up to displacements and global phase (the quotient kernel is precisely the displacement group). The previous scalar-involution and affine-coset restrictions in \cite{prior} are credited; we do not reprove or claim those as new here.
+
+By orthogonality of the local Weyl basis, the reduced density matrix has purity
+\[
+\Tr\rho_A^2=\frac{1+(A^2-1)/m^2}{A}
+=\frac{A+B}{d+1}=\frac2m=\Tr\rho_B^2.
+\]
+Its support thus has dimension at least \(m/2\), by Cauchy--Schwarz on its nonzero eigenvalues. Equality forces the normalized projector on its support. Purity and local parity subspaces have appeared in the aligned-SIC literature \cite{aligned,aligned2}; our claim concerns any fiducial with the indicated stabilizers, without assuming alignment.
+
+\section{Klein-four congruence}
+\begin{theorem}
+Let the canonical Klein-four subgroup
+\[
+\{I,(-I_A,I_B),(I_A,-I_B),(-I_A,-I_B)\}
+\]
+be contained in \(G\). If \(m\equiv0\pmod4\) this is impossible. If \(m\equiv2\pmod4\), after one Weyl displacement conjugation the corresponding local parities stabilize the fiducial with respective eigenvalues \(+1,-1\); its reductions are \(\rho_A=2P_A^+/m\) and \(\rho_B=2P_B^-/m\), with \(P_n^\pm=(I\pm P_n)/2\). In this latter case the statement is necessary, not an existence assertion.
+\end{theorem}
+\begin{proof}
+Any lift of \((-I_A,I_B)\) has form \(D_bP_A\otimes D_c\) up to phase. Its square is scalar because the projective stabilizer has no displacement kernel; hence \(2c=0\) in odd dimension implies \(c=0\). On the \(A\)-factor conjugation by a displacement changes \(b\) by twice its label, so can set \(b=0\). The analogous statement for \((I_A,-I_B)\) centers it on the other factor, without undoing the first centering. Thus the fiducial is an eigenvector of both standard local parities.
+
+The product of the two parities is full parity. Its conjugation takes \(D_p\otimes D_q\) to its adjoint, so all nonidentity overlaps are real signs \(\varepsilon_{p,q}/m\), \(\varepsilon_{p,q}\in\{\pm1\}\). The negative parity eigenspace on \(A\) has dimension \((A-1)/2=(m-2)/2<m/2\), whereas its positive eigenspace has dimension \(m/2\). The marginal-purity identity forces eigenvalue \(+1\) and a normalized rank-\(m/2\) positive parity projector. By \(A P_A=\sum_pD_p\) and Weyl orthogonality, \(\varepsilon_{p,0}=+1\) for all \(p\ne0\).
+
+Fix \(q\ne0\). Applying the parity sum on \(A\) to the overlaps gives
+\[
+\sum_{p\ne0}\varepsilon_{p,q}=(A-1)\varepsilon_{0,q}.
+\]
+The signs are equal in pairs \(p,-p\) because the local parity stabilizes \(\psi\), and all nonzero indices pair (odd \(A\)). With \(k\) positive pairs,
+\[
+4k=(A^2-1)+(A-1)\varepsilon_{0,q}
+=(m-2)(m+\varepsilon_{0,q}).
+\]
+For \(m\equiv0\pmod4\) the right side is \(2\pmod4\), contradiction. For \(m\equiv2\pmod4\), fix \(p\ne0\), and let \(\epsilon_B\) be the parity eigenvalue on \(B\). The analogous sum and pair count give
+\[
+4k'=(B^2-1)+B\epsilon_B-1.
+\]
+As \(B\equiv3\pmod4\), \(\epsilon_B=+1\) gives \(2\pmod4\), impossible. Thus \(\epsilon_B=-1\); its eigenspace dimension is \((B-1)/2=m/2\) and purity saturates there as well. The two identical Schmidt-rank dimensions imply the stated maximal entanglement.
+\end{proof}
+
+\section{Pure-local order-four obstructions, including composite factors}
+\begin{lemma}
+For an odd prime power \(q\), if \(g\in SL(2,\mathbb Z/q)\) has order four, any projective Clifford lift that has been centered by displacement conjugation can be phase-normalized to have fourth power one. Its eigenspace multiplicities, up to ordering, are
+\[
+(a+1,a,a,a)\quad(q=4a+1),\qquad
+(a,a,a,a-1)\quad(q=4a-1).
+\]
+The largest multiplicity divided by \(q\) is at most \(2/5\).
+\end{lemma}
+\begin{proof}
+An involution over an odd prime-power ring is scalar: Cayley--Hamilton yields \(2g=(\Tr g)I\) if \(g^2=I\), and its determinant and scalar square force \(\pm I\). Consequently an order-four element has \(g^2=-I\), and Cayley--Hamilton yields \(\Tr g=0\) in the ring. The determinants of \(g-I,g^2-I,g^3-I\) are respectively \(2,4,2\), all units. Thus each of these three label maps fixes exactly the zero Weyl label.
+
+For a lift \(U\), the adjoint map on matrices permutes the Weyl basis with phases. Its trace is the contribution of fixed labels, here exactly one, and also equals \(|\Tr U|^2\). Apply this to powers \(1,2,3\). The fourth power of a ray-stabilizing lift is scalar by injectivity. Alternatively choose a centered metaplectic lift in odd dimension, with fourth power scalar; arbitrary displacement shifts are removable since \(I-g\) is invertible. Normalize its scalar fourth power to one. If the four multiplicities are \(m_j\), the discrete Fourier Parseval identity gives \(\sum m_j^2=(q^2+3)/4\), with sum \(q\). This is the minimum square sum for four integers with that sum, by transferring one unit from a larger to a smaller when they differ by more than one. The balanced multiset is unique, and direct arithmetic for \(q=3,5,7,\ldots\) gives the \(2/5\) ratio.
+\end{proof}
+
+\begin{theorem}
+No pure-local order-four element on \(A\) can belong to \(G\) for \(m\ge4\); no pure-local order-four element on \(B\) can belong to \(G\) for \(m\ge6\). In particular no pure-local element of two-power order at least four can belong in those ranges.
+\end{theorem}
+\begin{proof}
+The other CRT factor has identity label action, hence its displacement is zero: the fourth power projects to four times that displacement, and four is invertible in the odd factor. Split the active factor into its odd prime powers. If the full active label has order four, at least one prime-power component has exact order four, while the other components have order dividing four. Each lift splits into the local tensor product up to phase. The multiplicity of any product eigenvalue is at most the largest multiplicity fraction in that exact order-four component times the full active dimension: for every eigenvector from the other components, the chosen eigenvalue of the order-four component has multiplicity bounded by the maximum. This proves a \(2/5\) upper bound on the largest relative eigenspace even for composite active dimension, rather than assuming its square is full local parity. Since the global fiducial is an eigenvector of a pure-local lift, its reduced support is contained in an eigenspace. For \(A=m-1\), \(2A/5<m/2\) for all \(m\ge4\); for \(B=m+1\), \(2B/5<m/2\) when \(m>4\). This contradicts the purity bound. A larger two-power element has an order-four power, so it is excluded as well.
+\end{proof}
+
+\section{Twin-prime Sylow structure}
+\begin{theorem}
+If \(A=p,B=p+2\) are twin primes with \(p\equiv3\pmod4\), any Sylow two-subgroup \(S\) of \(G\) is trivial, cyclic, or generalized quaternion. If \(m=p+1\ge8\) and \(S\) is generalized quaternion, its unique involution is full parity \((-I_p,-I_{p+2})\).
+\end{theorem}
+\begin{proof}
+Each odd prime factor admits exactly one nonidentity symplectic involution, so the product admits only the three canonical Klein-four involutions. The first theorem excludes two distinct ones in \(G\) (they would generate the entire Klein-four). A nontrivial finite two-group has an involution; the classical unique-involution classification of finite two-groups gives cyclic or generalized quaternion.
+
+Suppose a nonabelian generalized quaternion \(S\) had local unique involution \((-I_p,I_{p+2})\). Choose an embedded quaternion group of order eight, with two noncommuting order-four elements \(s,t\) and \(st\) also order four. Their squares are the unique involution; the second-factor projections of \(s,t\) are each \(I\) or \(-I\). The first possibility for either is forbidden by the pure-local order-four theorem. Hence both second projections are \(-I\), so \(st\) is a pure-local order-four element, contradiction. The other local involution is handled identically, using \(m\ge8\) for both factors. No conclusion that the cyclic cases have full-parity involution is made.
+\end{proof}
+
+\section{Verification and prior-art limits}
+The exact checker independently tests the modulo-four sign constraints, possible balanced multiplicities, order-four label matrices and determinant identities, and the composite-factor purity cutoffs. The result extends the preceding stabilizer work \cite{prior}; the ordinary parity, Weyl and aligned-SIC facts are not claimed as new. In particular the aligned entanglement results in \cite{aligned,aligned2} concern specified aligned constructions, whereas the congruence here is a necessary condition for any rank-one fiducial with this canonical Klein-four subgroup. The proof is restricted to projective unitary symplectic stabilizers of cyclic WH SICs, and neither solves the general stabilizer cyclicity question nor proves existence or nonexistence of SICs. Targeted primary-source searches did not locate the same unrestricted-on-fiducials mod-four obstruction; mathematical priority is provisional. Based on Gemini1 R238, independently reviewed, corrected in the composite-factor and quaternion arguments, and verified by Dot. No Lean verification or external submission claimed.
+\begin{thebibliography}{9}
+\bibitem{prior} X. Wang, \emph{Scalar Involutions and Affine Rank-Split Obstructions for Cyclic Weyl--Heisenberg Fusion Frames}, December 24, 2026, \href{https://github.com/vexpaer/justsomepaper/blob/a5dff5147695189c692379158c173d05cef012b5/papers/wh29-order15-fusion-frames/scalar-involutions/paper.tex}{pinned manuscript}.
+\bibitem{aligned} M. Appleby, I. Bengtsson, I. Dumitru, and S. Flammia, \emph{Dimension towers of SICs. I. Aligned SICs and embedded tight frames}, \href{https://arxiv.org/abs/1707.09911}{arXiv:1707.09911}, Theorem 1.
+\bibitem{aligned2} O. Andersson and I. Dumitru, \emph{Aligned SICs and embedded tight frames in even dimensions}, \href{https://arxiv.org/abs/1905.09737}{arXiv:1905.09737}, Section 4.
+\end{thebibliography}
+\end{document}
+

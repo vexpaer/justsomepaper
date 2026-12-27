@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Disproof of Laugesen's Conjecture on Concavity of the Second Robin Eigenvalue for Convex Domains"
+authors:
+  - family-names: "Wang"
+    given-names: "Ximing"
+date-released: "2026-12-11"
+repository-code: "https://github.com/vexpaer/justsomepaper/tree/main/papers/laugesen-robin-concavity-disproof"
+keywords:
+  - "Robin Laplacian"
+  - "spectral geometry"
+  - "convex domains"
+  - "Laugesen Conjecture C"
+  - "thin domains"
+  - "perturbation theory"

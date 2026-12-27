@@ -1,0 +1,83 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang}}
+\title{Seven further rank-nine joint valuation obstructions for odd distinct coverings}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 26, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Using the established uniform-quinary dominated joint comparison and exact cumulative-state computation with affine tails, we exclude seven additional joint prime-valuation masks at ternary heights 4, 5 and 6 for hypothetical rank-nine odd distinct covering systems of arbitrary finite quinary height. No unconditional global period lower-bound improvement or full resolution is claimed. Gemini2 Round 15 + independent Dot verification; no Lean.
+\end{abstract}
+\begin{theorem}
+Suppose a finite family of distinct odd moduli exceeding one covers the integers by residue classes and let \(Q\) be their least common multiple. If \(\omega(Q)=9\) and \(v_5(Q)\ge2\), then:
+\begin{align*}
+v_3(Q)=4 \implies {}&
+ 7^3\mid Q\ \text{or }11^2\mid Q\ \text{or }13^2\mid Q,\\
+&7^3\mid Q\ \text{or }13^2\mid Q\ \text{or }23\mid Q,\\
+&11^2\mid Q\ \text{or }13^2\mid Q\ \text{or }17^2\mid Q,\\
+&13^2\mid Q\ \text{or }17^2\mid Q\ \text{or }23\mid Q;\\
+v_3(Q)=5 \implies {}&11^2\mid Q\ \text{or }19\mid Q,\\
+&13^2\mid Q\ \text{or }19\mid Q;\\
+v_3(Q)=6 \implies {}&11^2\mid Q\ \text{or }19\mid Q.
+\end{align*}
+Each line is a separate necessary condition in its indicated layer.
+\end{theorem}
+\section{Reduction to minimum supports and finite masks}
+We use the established rank-nine small-prime prerequisites: \(3,5,7,11,13\) divide \(Q\); at height 4, \(17,19\) also divide \(Q\), \(v_7\ge2\); at height 5, \(17\mid Q\); at height 6, \(49\cdot17\mid Q\). These follow from the pinned earlier results~\cite{prior,uniform,rankjoint}. For contradiction assume a listed disjunction fails. The constrained heights are then at most the ones in the following table, and the seven remaining ordered primes dominate the indicated minimum support coordinatewise. In particular all capped primes in the masks are mandatory and occupy their indicated coordinate; no minimal-prime substitution moves a height restriction to an unrelated prime.
+
+Use
+\(P_9=(7,11,13,17,19,23,29)\),
+\(P_{\neg23}=(7,11,13,17,19,29,31)\),
+and \(P_{\neg19}=(7,11,13,17,23,29,31)\).
+Unrestricted heights may be enlarged to infinity in the geometric domination. Larger actual primes decrease the stage coefficients \(\sigma_i=\sum_{e=1}^{a_i}p_i^{-e}\) and the stochastically dominating preceding counts \(\Pr(T_i\ge e)=c_i p_i^{-e}\), for fixed caps \(c_i\); the stage integrands are nonnegative and increasing in these inputs. Thus the minimum support is an upper bound. The cap vector is the already-validated
+\[
+(3/2,53/32,3/2,7/4,15/8,35/16,37/16).
+\]
+\begin{center}
+\begin{tabular}{llllr}\toprule
+test & height & support & finite caps (on exponents) & comparisons\\\midrule
+21a&4&\(P_9\)&\(7:2,\ 11:1,\ 13:1\)&8\\
+21b&4&\(P_{\neg23}\)&\(7:2,\ 13:1\)&8\\
+21c&4&\(P_9\)&\(11:1,\ 13:1,\ 17:1\)&8\\
+21d&4&\(P_{\neg23}\)&\(13:1,\ 17:1\)&8\\
+21e&5&\(P_{\neg19}\)&\(11:1\)&16\\
+21f&5&\(P_{\neg19}\)&\(13:1\)&16\\
+21g&6&\(P_{\neg19}\)&\(11:1\)&32\\\bottomrule
+\end{tabular}
+\end{center}
+\section{Exact joint comparison replay}
+For completeness, the pinned predecessor~\cite{prior} gives the general stage formula and its proof (based on pure cylinder relocation, nonnegative convex rearrangement, rank-nine support and two-branch ternary tree). It applies to each height here, including height 5 covered by the earlier uniform-quinary result~\cite{uniform}. Start branch sizes at \(2\cdot3^{h-2}\) and \(3^{h-1}\), then assign the removals \(3^{h-3},\ldots,1\) to either branch. The two established comparison measures use \(m_0=l_0/(l_0+l_1)\) and \(m_0=15l_0/(15l_0+11l_1)\), respectively, with depth masses \(\min(m_b,m_b3^{h-d}/l_b)\). The quinary counts are dominated by the geometric thresholds \(r_b 5^{-e}\), with \(r_b=4/3\) or the shifted \(20/11\) as in the prior proof. The geometric comparison remains valid for all finite \(v_5\ge2\), not just at height five.
+
+For each branch case we use the exact cumulative count dynamic program of~\cite{prior} retaining artificial nonternary product states \(u<64\); for omitted states \(u\ge64\), the checked condition \(64c_i\sigma_i\ge c_i-1\) makes every positive part affine. Their exact mass and first moment are computed by subtraction, retaining the outer mask maximum in the proper order. Truncating quinary thresholds at \(K_5=5\), the remaining quinary tail is bounded by
+\[
+c_i\sigma_i(1+h)\prod_{j<i}(1+c_j\sigma_j)
+\left(\frac{m_0}{3\cdot5^5}+\frac{m_1r_1}{4\cdot5^5}\right),
+\]
+where \(r_1=4/3\) or \(20/11\). This includes all omitted infinite-height contributions, and is not a finite quinary-height experiment. The independent verifier uses the exact affine-tail formula and cumulative-state maximization, distinct from the incoming truncated-mass calculation, with integer-only rational operations.
+
+\begin{center}
+\begin{tabular}{lrr}\toprule
+test&comparisons&upward-rounded maximum total loss\\\midrule
+21a&8&0.985860138\\
+21b&8&0.986169293\\
+21c&8&0.986475432\\
+21d&8&0.986913433\\
+21e&16&0.973970602\\
+21f&16&0.988310009\\
+21g&32&0.982732075\\\bottomrule
+\end{tabular}
+\end{center}
+All 96 exact comparisons are strictly below one, impossible if the residue classes cover every integer. The companion certificate retains every exact fraction; the printed bounds are rounded upward.
+
+\section{Priority}
+These are additional joint masks, not new convex comparison machinery. Earlier rank-nine divisibility results and the conditional fourth-, fifth-, sixth-layer results are retained. Earlier results on distinct covering systems, Schroeder's rank bound and the reported Fang global floor \(Q>10^{15}\) are credited; the contribution here is the explicitly scoped mask exclusion, with no unrestricted floor claim. The independent checker and incoming mathematical report agree that all seven masks pass, although numerical margins differ due to different tail truncations. No Lean claim.
+\begin{thebibliography}{9}
+\bibitem{prior} X. Wang, Further Rank-Nine Divisibility at Ternary Heights Four and Six, fixed commit \url{https://github.com/vexpaer/justsomepaper/commit/0ea03e2858d799dcaa38fe4aaa1e4a77f395769e}, 2026.
+\bibitem{uniform} X. Wang, Uniform Quinary Height Divisibility at Rank Nine, fixed commit 7c74a1e6, 2026.
+\bibitem{rankjoint} X. Wang, Joint Prime-Power Divisibility at the Fourth and Fifth Ternary Levels, fixed commit f7b9a6b, 2026.
+\bibitem{schroeder} M. Schroeder, Nine prime divisors in odd distinct coverings, \url{https://doi.org/10.5281/zenodo.22759614}, 2026.
+\bibitem{fang} C. Fang, The least common multiple of an odd distinct covering exceeds \(10^{15}\), \url{https://hexagonmath.org/pdf/2612.01077v1}, 2026.
+\end{thebibliography}
+\end{document}

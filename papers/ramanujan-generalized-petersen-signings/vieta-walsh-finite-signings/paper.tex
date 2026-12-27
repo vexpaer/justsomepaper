@@ -1,0 +1,59 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\title{Explicit Vieta--Walsh signings of small Kneser and generalized Johnson graphs}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 26, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give fixed algebraically specified edge signings for the 28 Kneser graphs $K(N,2)$, $5\leq N\leq32$, the graph $K(8,3)$, and five generalized Johnson graphs $J(N,3,1)$, $7\leq N\leq11$. Each has signed adjacency norm strictly below $2\sqrt{d-1}$, and each unsigned graph is Ramanujan. The proof uses explicit finite certificates, not an asymptotic theorem. The elementary full Walsh compression bound is supplied to distinguish the construction from the nontrivial edge-mask estimate.
+\end{abstract}
+\section{Construction}
+For the polynomial basis of $\mathbb F_{2^m}$, with $m=3,4,5$ and defining polynomials $X^3+X+1$, $X^4+X+1$, $X^5+X^2+1$, identify $[N]$ with binary labels $0,\ldots,N-1$. For a $k$-element subset $A$, set $w(A)=(e_1(A),\ldots,e_k(A))$ where the elementary symmetric coefficients belong to $\mathbb F_{2^m}$. A label determines the root set of the monic polynomial $\prod_{a\in A}(T+a)$, hence labels are injective. Concatenate the binary coefficient blocks, and let $R$ reverse the block order. For adjacency defined by $|A\cap B|=r$, use either $(-1)^{w(A)\cdot w(B)}$ or $(-1)^{w(A)\cdot Rw(B)}$. Both are symmetric since $R^t=R$. The full unmasked matrices (including diagonal) are principal submatrices of Walsh matrices with $HH^t=2^{km}I$, by orthogonality of binary characters; their norm is at most $2^{km/2}$. This standard fact alone does not bound the masked signed adjacency: entrywise deletion does not preserve the operator norm.
+\section{Finite exact results}
+The verifier fixes the choice of form and rational bound from Table 1, without optimizing the signs. The choices were originally selected by comparing the two forms computationally, so we do not claim a universally optimal rule. To verify unsigned Ramanujan status, let $f_T(A)=1_{T\subseteq A}$ for a $j$-subset $T$. The span $V_j$ of these functions contains $V_{j-1}$ ($\sum_{T\supset U,|T|=j} f_T=(k-j+1)f_U$), and $V_k$ is the full space. For $s=|T\cap A|$, unsigned adjacency sends $f_T$ to
+\[
+ F_j(s)=\binom{k-s}{r-s}\binom{N-k-j+s}{k-r-j+s}.
+\]
+Its finite-difference expansion in $\binom s\ell$ shows that modulo $V_{j-1}$ it is scalar
+$\lambda_j=\sum_{s=0}^j(-1)^{j-s}\binom js F_j(s)$, with $\lambda_0=d=\binom kr\binom{N-k}{k-r}$. Thus the list contains all eigenvalues, with $d$ of multiplicity one whenever all subsequent $|\lambda_j|<d$. The verifier checks these inequalities and $\lambda_j^2\leq4(d-1)$ exactly. In particular all graphs are connected, nonbipartite and unsigned Ramanujan.
+ 
+For each signed adjacency $S$, verify positive definiteness of $pI\pm qS$ for the listed $p/q$, using an integer matrix $L$ and positive integer scale $Q$. The verifier proposes $L$ by rounded numerical Cholesky and proves the exact symmetric residual $Q^2(pI\pm qS)-LL^t$ strictly diagonally dominant with positive diagonal. Integer product and residual row-sum overflow are guarded in advance; consequently all decisive tests are integral. Positive definiteness follows from the Gershgorin bound, giving $\|S\|<p/q<2\sqrt{d-1}$. In the original 20 graphs ($n\le165$), a second exact test evaluates all positive leading minors by fraction-free symmetric Bareiss elimination.
+\begin{table}[!ht]
+\centering
+\small
+\begin{tabular}{rrrr|rrrr}
+\toprule
+$N$ & $m$ & form & $p/q$ & $N$ &$m$ &form&$p/q$\\
+\midrule
+5&3&1&281/100&19&5&0&23\\
+6&3&1&446/100&20&5&0&24\\
+7&3&0&599/100&21&5&0&26\\
+8&3&1&7&22&5&0&27\\
+9&4&0&893/100&23&5&0&28\\
+10&4&1&10&24&5&0&30\\
+11&4&1&11&25&5&0&31\\
+12&4&1&13&26&5&0&33\\
+13&4&1&14&27&5&0&34\\
+14&4&1&16&28&5&1&35\\
+15&4&1&17&29&5&1&37\\
+16&4&1&18&30&5&0&38\\
+17&5&0&20&31&5&0&40\\
+18&5&0&21&32&5&1&41\\
+\bottomrule
+\end{tabular}
+\caption{$K(N,2)$, form 0 diagonal, 1 reversed. All listed bounds are strict.}
+\end{table}
+\par\noindent The remaining cases $(N,k,r,m,\text{form},p/q)$ are
+$(8,3,0,3,1,599/100)$, $(7,3,1,3,1,8)$, $(8,3,1,3,0,10)$,
+$(9,3,1,4,1,13)$, $(10,3,1,4,0,1573/100)$ and $(11,3,1,4,1,18)$.
+The 20 cases in the Gemini Round 17 report were independently reproduced, and the additional 14 consecutive cases $19\le N\le32$ were checked using the same forms. The Petersen case $K(5,2)$ is a known case (and our bound is nonoptimal). The unsigned graph $K(9,3)$ is not Ramanujan, because its eigenvalue $-10$ has absolute value above $2\sqrt{19}$; it is not counted.
+\section{Limits and reproduction}
+The previously established pair-label Walsh bound addresses an infinite high-density range of $K(N,2)$; these small finite certificates supplement that result. They neither prove the general Bilu--Linial conjecture nor establish an asymptotic result for $k\ge3$. Run \texttt{python3 verify.py} with NumPy; the exact integer tests certify the final inequalities. No Lean formalization. AI assistance: Google Gemini and independent OpenAI verification.
+\begin{thebibliography}{9}
+\bibitem{BL} Y. Bilu and N. Linial, Ramanujan signing of regular graphs, Combinatorics, Probability and Computing 13 (2004), 911--912.
+\bibitem{KS} M. Krebs and A. Shaheen, On the spectra of Johnson graphs, Electronic Journal of Linear Algebra 17 (2008), 154--167.
+\end{thebibliography}
+\end{document}

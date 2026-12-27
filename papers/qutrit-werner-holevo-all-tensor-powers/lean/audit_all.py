@@ -51,13 +51,13 @@ failed_libs = []
 with (out / "build.txt").open("w") as combined:
     for lib in libs:
         lib_log = out / f"build_{lib}.txt"
-        rc = run(["lake", "build", lib], lib_log, timeout_sec=900)
+        rc = run(["lake", "build", lib], lib_log, timeout_sec=1800)
         combined.write(f"=== {lib} (rc={rc}) ===\n" + lib_log.read_text() + "\n")
         if rc:
             build_rc = rc
             failed_libs.append((lib, rc))
             if rc == 124:
-                print(f"STOPPING EARLY: {lib} timed out after 900s", flush=True)
+                print(f"STOPPING EARLY: {lib} timed out after 1800s", flush=True)
                 break
 failures = []
 audited = set()

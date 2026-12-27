@@ -77,6 +77,7 @@ theorem haarAverage_fixed (ρ : G →* Matrix ι ι ℝ)
   rw [he]
   simp
 
+omit [MeasurableInv G] in
 theorem haarAverage_column_fixed (ρ : G →* Matrix ι ι ℝ)
     (hInt : ∀ i j, Integrable (fun g => ρ g i j) μ) (j : ι) :
     RepFixed ρ (fun i => haarAverage μ ρ i j) := by
@@ -140,6 +141,7 @@ theorem haarAverage_two_invariants [Measure.IsInvInvariant μ] (ρ : G →* Matr
   rw [hab,ha,hb]
   ring
 
+omit [MeasurableInv G] in
 /-- A representation without nonzero fixed vectors has zero first moment. -/
 theorem haarAverage_no_invariants (ρ : G →* Matrix ι ι ℝ)
     (hInt : ∀ i j, Integrable (fun g => ρ g i j) μ)
@@ -183,11 +185,10 @@ end HaarProjection
 section HaarLeftOnly
 
 variable {G : Type*} [Group G] [MeasurableSpace G] [MeasurableMul G]
-  [MeasurableInv G]
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 variable (μ : Measure G) [IsProbabilityMeasure μ] [Measure.IsMulLeftInvariant μ]
 
-omit [MeasurableMul G] [MeasurableInv G] [μ.IsMulLeftInvariant] in
+omit [MeasurableMul G] [μ.IsMulLeftInvariant] in
 /-- Orthogonality of a representation makes fixed vectors fixed under
 transpose, so a left-invariant average already has the required
 projection coefficients without assuming inversion invariance of μ. -/

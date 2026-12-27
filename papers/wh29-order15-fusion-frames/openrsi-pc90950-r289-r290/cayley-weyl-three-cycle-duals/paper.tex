@@ -1,0 +1,226 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang},pdftitle={Cayley dual witnesses for odd Clifford stabilizers}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Z}{\mathbb Z}
+\title{A three-cycle of quadratic Weyl symbols extends odd WH SIC Clifford stabilizer bounds}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 26, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+A universal three-cycle of quadratic Weyl symbols, including nonunitary
+operators, produces dual tests beyond the preceding parity-only construction.
+For odd dimension $d=AQ$, where $Q=q^e$ is the full power of the largest
+prime and $p_{\min}(A)\ge5$, we obtain a finite exact criterion whenever
+$Q<A<4Q-5$ and $A\le10Q/3$. The criterion holds uniformly for
+sufficiently large $A$ when $1<A/Q\le 2.83$.
+This concerns odd-order subgroups of projective unitary stabilizers,
+conditional on existence of the fiducial; no unrestricted cyclicity or
+SIC existence claim is made. AI-assisted research; Lean pending.
+\end{abstract}
+\section{Prime-order reduction}
+Let $d=AQ$ be odd, $Q=q^e$ the full power of the largest prime $q$,
+$p_{\min}(A)\ge5$, and $Q<A<4Q-5$, $A\le10Q/3$. A WH SIC fiducial satisfies
+$|\Tr(\rho D_u)|^2=1/(d+1)$ for each nonzero displacement label $u$,
+including the labels of a reduced CRT factor. Let $H$ be an odd-order
+subgroup of the projective unitary Clifford stabilizer and $K$
+its kernel on $Q$ reduced modulo $q$.
+We record the required range of the prime-order reduction explicitly.
+For an element supported on a factor $C$ of $d=CD$, its eigenspace
+projection of rank $M$ containing $\rho_C$ satisfies
+\[
+(C-M)(d+1)\le sM,
+\]
+where $s$ bounds the number of nonzero off-identity displacement
+coefficients. This follows from Cauchy--Schwarz and Parseval, as in
+\cite{hermite}. Since $\Tr\rho_C^2=(C+D)/(d+1)$, the rank also satisfies
+$M\ge(d+1)/(C+D)$.
+For a prime-order $r$ affine symplectic action, on each nontrivial
+prime-to-$r$ CRT factor no eigenvalue one occurs and the nonidentity
+power traces have modulus one. On a characteristic-$r$ factor the
+nonidentity powers share a translated image support;
+if it does not contain zero the power traces vanish. If it contains
+zero, the support size is at most $C_r^2/r$ and trace modulus at most
+$C_r/\sqrt r$ on that factor, by displacement conjugation and
+Parseval. To see the common support assertion, $F$ is unipotent
+modulo $r$, so $I+F+\cdots+F^{j-1}$ is invertible modulo $r$
+for $1\le j<r$; image and translated-image zero membership agree
+across these powers. For pure translations the trace is zero
+for each nonidentity power. Tensor character multiplicities
+convolve, not multiply coordinatewise.
+
+The largest prime $q\ge7$ (since $A>Q$ and smaller prime factors
+are at least five). An order-$q$ element acts trivially on all
+smaller prime-power factors by their group orders. On $Q$ its
+eigenspace fraction is at most $1/q+(q-1)/(q\sqrt q)<1/2$,
+contradicting $M>Q/2$ from the rank bound. Thus $q\nmid |H|$.
+If $K$ contains an element of prime order $r\ge5$, take $C\mid A$
+the product of the active factors. In characteristic $r$ the
+zero-trace case has $M/C\le1/r$ and $s\le C^2$; the centered
+case has $M/C\le1/r+(r-1)/(r\sqrt r)<3/5$ and $s\le C^2/r$.
+The displayed support inequality forces $C/D>4$ or $C/D>10/3$
+respectively, impossible. If $r\nmid C$, then $M\le(C+r-1)/r$ and
+$s\le C^2-1$, hence
+\[
+ (r-1)(AQ+1)\le(C+1)(C+r-1)\le(A+1)(A+r-1).
+\]
+Dividing the last bound by $r-1$, its right side is
+$(A+1)(1+A/(r-1))\le(A+1)(A+4)/4<AQ+1$
+by $A<4Q-5$. This is impossible. Hence $K$ is a 3-group.
+An order-three element in $K$ must be active on every prime-power
+factor of $A$: dropping an inactive factor gives $C\le A/5$,
+$D\ge5Q$, hence $C/D\le2/15$, which contradicts the rank bound
+and $M\le(C+2)/3$. When $K=1$, Dickson's classification gives
+an odd cyclic group of order dividing $(q\pm1)/2$.
+\section{Quadratic Weyl-symbol duals}
+We use the centered order-three lift and consistent Weyl pairing from
+\cite{parity}. Write $\chi=(-3/A)$, $\omega=e^{2\pi i/A}$,
+$S=(F-F^2)/3$, and $L(w)=\langle w,Sw\rangle/4$ with
+$S^2=-I/3$. The symplectic pairing is
+$\langle(x,y),(a,b)\rangle=ya-xb$; thus
+$D_xD_y=\omega^{\langle x,y\rangle/2}D_{x+y}$.
+We have $\Tr(D_wU)=\chi\omega^{L(w)}$, $U^3=I$ and
+$\Tr(D_w\Pi)=1$. The sign convention for $S$ and the displacement
+product is the one in the preceding parity trace proof.
+The normalized trace lift $U$ satisfies
+$W_1=\chi U$, $W_{-1}=\chi U^2$, $W_0=\Pi$ for
+\[
+ W_t=A^{-1}\sum_w\omega^{tL(w)}D_w,\qquad t\in\mathbb Z/A\mathbb Z.
+\]
+All $\Tr(D_wW_t)=\omega^{tL(w)}$, and $W_t^\dagger=W_{-t}$.
+No unitarity of the general $W_t$ is assumed.
+
+\begin{lemma}
+If $t+v$ is a unit modulo $A$, then
+$W_tW_v=\chi W_{(tv-3)/(t+v)}$.
+\end{lemma}
+\begin{proof}
+The coefficient of $D_w$ in the product is $A^{-2}$ times the sum
+over $b$ of $\omega^{tL(w-b)+vL(b)+\langle w,b\rangle/2}$.
+Put $B(x,y)=\langle x,Sy\rangle/4$, which is symmetric. Since
+$\det S=1/3$, we have
+$6B(Sw,b)=\langle w,b\rangle/2$.
+Consequently the linear term in $b$ equals $-2B((tI-3S)w,b)$.
+Complete the square with
+$b=b'+(t+v)^{-1}(tI-3S)w$.
+As $L((tI-3S)w)=(t^2+3)L(w)$, the exponent becomes
+$(t+v)L(b')+(tv-3)L(w)/(t+v)$.
+The remaining nondegenerate binary Gauss sum is $A\chi$.
+This applies even if either Weyl symbol is singular.
+\end{proof}
+Notice the minus sign in the square-completion shift; the incoming
+R287 draft used the wrong sign for this pairing, although its
+constant and product identity are unchanged.
+In particular $UW_5=W_{1/3}$, $UW_{1/3}=W_{-2}$,
+$UW_{-2}=W_5$, since the three successive shift denominators are
+$6,4/3,-1$, all units. With $P_k$ the $e^{2\pi i k/3}$ projector, set
+$C_t=W_t+W_{-t}$, $J_t=W_t-W_{-t}$, and
+\[
+\begin{aligned}
+Y_0&=P_0+\chi[-.31\Pi(I-P_0)+.08(C_5-C_{-2})
+                       -.03(C_5-C_{1/3})],\\
+Y_1&=P_1+\chi[.26\Pi P_0-.02/3(C_5+C_{1/3}+C_{-2})
+                   -.08i/3(J_5+J_{1/3}+J_{-2})].
+\end{aligned}
+\]
+All decimals here are exact rationals. Define $Y_2$ with the
+opposite imaginary sign and $P_2$ in place of $P_1$.
+These are Hermitian witnesses with $P_kY_kP_k=P_k$:
+sandwich the three-cycle by $P_k$ to multiply the terms by
+$1,\zeta^k,\zeta^{2k}$; their differences vanish for $k=0$
+and their sum vanishes for $k\ne0$. Parity commutes with $U$.
+Writing $\psi_w=2\pi(3^{-1}L(w))/A$, the normalized off-identity
+trace magnitudes are $|f_k(\psi_w)|$, with
+\[
+\begin{aligned}
+f_0(x)&=\cos3x-.31(1-\cos9x)+.15\cos15x-.24\cos6x+.09\cos x,\\
+f_1(x)&=\cos(3x-2\pi/3)+.13(1+2\cos9x)
+ -.02(\cos15x+\cos6x+\cos x)\\
+&\qquad +.08(\sin15x-\sin6x+\sin x),\quad f_2(x)=f_1(-x).
+\end{aligned}
+\]
+The factor is $3\chi/2$ multiplying $\Tr(D_wY_k)$ at $w\ne0$.
+Here the parity trace formula
+$\Tr(D_w\Pi U)=\omega^{-3L(w)}$ follows either from
+the preceding paper or the square-completion lemma with $t=0$,
+$v=1$. The trace normalization is
+$\tfrac32(A-\Tr Y_0)=A-\chi$ and
+$\tfrac32(A-\Tr Y_1)=A+.17\chi$, also for $Y_2$.
+The latter uses $\Tr(\Pi P_0)=1$ and $\Tr C_t=2$.
+
+\section{Finite divisor criterion and uniform bound}
+Let $N_A(r)$ count the quadratic residues with multiplicity of
+$3^{-1}L$; the finite formula for the histogram in \cite{parity}
+is $N_A(r)=\sum_{b\mid\gcd(A,r)}B_b$ with
+$B_b=A\chi(b)\prod_{p\mid A/b}(1-\chi(p)/p)$.
+It applies to any nondegenerate binary form of discriminant $-3$
+up to a unit square. Its Fourier transform at frequency $j$
+is $A\gcd(j,A)\chi(A/\gcd(j,A))$, obtained by counting lifts
+to the unit Gauss sum. In particular $N_A(r)=N_A(-r)$.
+Put $S_k=\sum_{b\mid A} B_b\sum_{r=0}^{A/b-1}
+|f_k(2\pi r/(A/b))|$.
+\begin{theorem}
+In the reduction range $Q<A<4Q-5$, $3A\le 10Q$, if
+\[
+(S_0-1)^2<(AQ+1)(A-\chi)^2,\qquad
+(S_1-.17)^2<(AQ+1)(A+.17\chi)^2,
+\]
+then every odd-order projective unitary Clifford stabilizer subgroup
+is cyclic of order dividing $(q-1)/2$ or $(q+1)/2$.
+For every sufficiently large $A$, uniformly in the allowed cofactor,
+the criterion holds if $1<A/Q\le2.83$.
+\end{theorem}
+\begin{proof}
+The SIC displacement moduli and the dual expectation $1$ force
+$\tfrac32(A-\Tr Y_k)\sqrt{AQ+1}\le
+\tfrac32\sum_{w\ne0}|\Tr(D_wY_k)|$.
+The zero-label terms removed from the full histogram are
+$|f_0(0)|=1$, $|f_1(0)|=.17$. The displayed strict bounds
+exclude every possible eigenspace, including $k=2$ by $N_A$ symmetry.
+Cauchy's theorem excludes a nontrivial 3-group kernel and the
+prime-order reduction completes the proof.
+
+The two absolute trigonometric polynomials are Lipschitz with
+constant at most 10. For $M$ equispaced samples their sum differs
+from $M I_k$, where $I_k$ is the circular average, by at most
+$5\pi$ (partition into centered arcs).
+As $\sum B_b A/b=A^2$ and
+$A^{-1}\sum|B_b|\le\prod_{p^e\parallel A}(1+1.2e)\le\sqrt A$,
+we obtain $S_k/A^2= I_k+O(A^{-1/2})$ uniformly.
+The independent integer interval checker samples $100000$
+equispaced angles, using rational bounds on $\pi$ and
+alternating cosine Taylor remainders. Adding $5\pi/100000$
+proves $I_0<.594328$, $I_1<.590265$, both with squared
+value times $2.83$ strictly less than one. Dividing the
+necessary inequalities by $A^2$ proves the claimed uniform
+window with strict margin. This conservative uniform proof
+does not depend on classifying trigonometric roots or the
+incoming manuscript's numerical Fourier constants.
+\end{proof}
+
+\section{Scope and replication}
+The independent verifier enumerates exactly the odd dimensions
+$d\le200000$ in the stated reduction range and with least cofactor
+prime at least five, with no claim of SIC existence. Of 3,658 eligible dimensions, 3,110 are certified, including 239 with ratio strictly above 2.623433. It uses
+Taylor interval endpoints in integer arithmetic, the signed
+divisor aggregation with outward signs, literal quadratic
+histograms, and the corrected square-completion identity,
+including composite moduli divisible by 7. We do not claim the
+entire centralizer optimization, a classification of rational
+smooth unit triples, or unrestricted odd cyclicity. The new
+dual threshold beyond the preceding parity-only bound is
+the substantive improvement; quadratic Weyl symbols and finite
+Gauss sums are established tools, not claimed inventions.
+\begin{thebibliography}{9}
+\bibitem{parity} X. Wang, Parity-enhanced exact divisor bounds beyond $\pi^2/4$ for odd WH SIC Clifford stabilizers, Dec. 26, 2026.
+\href{https://github.com/vexpaer/justsomepaper/commit/fa6c927e90b912780d1350dad44d5bf0feb6606e}{Fixed manuscript}.
+\bibitem{hermite} X. Wang, Hermite majorants for non-dominant odd Clifford stabilizers of WH SIC fiducials, Dec. 26, 2026.
+\href{https://github.com/vexpaer/justsomepaper/commit/a69bb31f99c8ee234e56a0bba06b758b6b11dc54}{Fixed manuscript}.
+\bibitem{appleby} D. M. Appleby, Symmetric informationally complete--positive operator valued measures and the extended Clifford group, J. Math. Phys. 46 (2005), 052107.
+\bibitem{bos} L. Bos and S. Waldron, SICs and the elements of order three in the Clifford group, J. Phys. A 52 (2019), 105301.
+\bibitem{weil} S. Gurevich and R. Hadani, The Weil representation and Cayley transform, \url{https://users.ox.ac.uk/~mert2060/webfiles/Weil2.pdf}.
+\end{thebibliography}
+\end{document}

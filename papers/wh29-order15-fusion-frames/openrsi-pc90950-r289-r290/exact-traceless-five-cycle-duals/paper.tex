@@ -1,0 +1,72 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang}}
+\newtheorem{theorem}{Theorem}
+\title{Exact trace subtraction and five-cycle quadratic Weyl duals beyond the nonprincipal threshold $3.11Q$}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 26, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Within the previously established prime-order reduction for odd Weyl--Heisenberg SIC stabilizers, when $p_{\min}(A)\ge7$ we improve the nonprincipal local exclusion to $A/Q\le3.110$ for $A\ge10^9$, and $A/Q\le3.116$ for $A\ge10^{10}$. Exact signed trace subtraction with the prior principal dual yields complete local exclusion, hence odd toral cyclicity, in five explicit finite dimensions, including $6721$ with $A/Q=143/47>3$. These are conditional-on-existence stabilizer statements, not a general SIC or universal cyclicity theorem. Gemini1 R290 and independent Dot reconstruction; no Lean proof.
+\end{abstract}
+\section{Local reduction and trace subtraction}
+Use the notation and prime-order kernel reduction of the preceding corrected multi-coset manuscript~\cite{prior}. Thus $d=AQ$, $Q=q^e$ is the full power of the largest prime, $\gcd(A,Q)=1$, $p_{\min}(A)\ge5$, $Q<A<4Q-5$, and $3A\le10Q$. A nontrivial kernel yields an order-three centered local unitary $U$ acting trivially on the complementary factor; the reduced density operator $\rho_A$ is supported on an eigenspace $E_k(U)$. This is not true for arbitrary global order-three eigenspace membership. With $\chi=(-3/A)$, write the Hermitian dual $X$ as $\sum_w c(w)D_w$, where $X|_{E_k}=I$ and $c(w)=\chi f(2\pi D^{-1}L(w)/A)/A$ in the previous manuscript's consistent Weyl convention. Set
+\[
+ B_A=A^{-2}\sum_w |f(2\pi D^{-1}L(w)/A)|,\quad
+ c(0)=\chi f(0)/A.
+\]
+For positive $1-c(0)$, the SIC moduli give the necessary inequality
+\[
+ 1-c(0)\le\frac{\sum_{w\ne0}|c(w)|}{\sqrt{AQ+1}}
+ <\sqrt{A/Q}\left(B_A-\frac{|f(0)|}{A^2}\right).
+\]
+Thus equality or a smaller ratio than the squared quotient of the left numerator by the corrected parenthesis is impossible. In particular $f(0)=1,\chi=-1$ replaces the previous conservative numerator $1-1/A$ by $1+1/A$ and removes the identity term exactly. If the denominator vanishes, the positive numerator is already impossible.
+\section{Five cycles, verified with consistent phases}
+Write $L(w)=\langle w,Sw\rangle/4$, $S=(F-F^2)/3$, and $W_t=A^{-1}\sum_w\omega^{tL(w)}D_w$. The previous square-completion identity gives $U=\chi W_1$, $UW_t=W_{T(t)}$, $T(t)=(t-3)/(t+1)$. For each of the five rational seed values $u=-5,-7,-9,-4,-11$, use the ordered orbit $v=T(u),w=T^2(u)$, explicitly
+\[
+\begin{gathered}
+ (-5,2,-1/3),\quad (-7,5/3,-1/2),\quad (-9,3/2,-3/5),\\
+ (-4,7/3,-1/5),\quad (-11,7/5,-2/3).
+\end{gathered}
+\]
+Every denominator and every $t+1$ is a unit when $p_{\min}(A)\ge7$. Set $\zeta=e^{2\pi i/3}$, $Z_1=W_u-\zeta^2W_v$, $Z_2=W_u-\zeta W_w$. These commute with $U$, and both vanish on $E_1$. Also $W_0+W_3+W_{-3}$ vanishes on $E_1$. Therefore the Hermitian operator consisting of $\Re(\zeta^{-1}U)$ plus $\chi$ times the correction with weights $g_0$ on this last sum and $g_{4j-3},\ldots,g_{4j}$ on $\Re Z_1,\Im Z_1,\Re Z_2,\Im Z_2$ respectively equals identity on $E_1$. Use $g$ equal to
+\[
+\begin{aligned}
+1000g={}&(175,126,-125,-65,105,-32,75,8,6,7,0,-20,-14,\\
+&-21,43,2,-12,-21,-8,11,1).
+\end{aligned}
+\]
+Conjugate phases and reverse imaginary coefficients for $E_2$, yielding the reflected scalar symbol. The exact coefficient table for $D=30$ is in the verifier; the cosine and sine terms include rational multiples of $\sqrt3$. The value $f(0)$ is in $(-.070,-.069)$, not a rounded equality.
+\section{Independent certificate}
+The previous Fourier bound gives $B_A\le I+(10/3) C_2\sigma_1(A)/A^2$, where $I$ is the circular mean of $|f|$ and $C_2=3(\tfrac12\sum m^4(a_m^2+b_m^2))^{1/2}$ is a sufficient Fourier variation bound. We independently use $M=131072$ equally spaced nodes with integer trigonometric enclosures, fixed-point scale $10^{26}$, and the rigorous alias error $10C_2/(3M^2)$; all constants as in the preceding construction. The exact upper endpoints certify
+\[
+ I<0.566324878,\qquad C_2\le11483.
+\]
+For each prime $p\ge7$, $(p/(p-1))^{12}<p$ (least prime check and monotonicity), so $\sigma_1(A)/A<A^{1/12}$. An integer lower bound on $A^{11/12}$ at the indicated cutoffs gives upper bounds on $B_A$ by $0.568101524$, $0.566540124$, $0.566350956$ respectively. Exact rational comparisons with even the conservative numerator $1-1/A$ yield:
+\begin{theorem}
+In the stated reduction range with $p_{\min}(A)\ge7$, both nonprincipal local eigenspaces are excluded if
+\[
+ \begin{array}{c|ccc}
+ A\ge &10^8&10^9&10^{10}\\\hline
+ A/Q\le &3.090&3.110&3.116.
+ \end{array}
+\]
+These exclusions alone do not establish full cyclicity.
+\end{theorem}
+The exact signed trace subtraction was also applied to the previous principal $D=420$ dual, and both the prior and new nonprincipal duals. For each of the ten specified dimension candidates, the verifier enumerates the binary norm histogram $x^2+3y^2\pmod A$ directly; invariance under unit scaling gives the correct quadratic-form histogram. All 30 tests are recorded (not all must pass). The five finite cases where both the principal and new nonprincipal tests pass are
+\[
+\begin{array}{rrr}
+d&A&Q\\\hline
+6721&143&47\\55759&407&137\\47879&377&127\\35207&323&109\\30199&299&101
+\end{array}
+\]
+All have least cofactor prime at least 11 and satisfy the original reduction hypotheses. None passes the prior conservative principal certificate with these same coefficients; the new exact test does. The odd stabilizer kernel is therefore trivial in these dimensions, and the preceding group-theoretic reduction gives cyclic toral order dividing $(q-1)/2$ or $(q+1)/2$. No exhaustive dimension census or global first-priority claim is needed. The other five listed finite tests exclude nonprincipal eigenspaces only with these duals.
+\section{Scope}
+Metaplectic centralizer averaging is a standard convex symmetrization, not counted as new here. The proof above keeps the local-kernel hypothesis, correct quadratic normalization and the ordered Möbius cycles; it does not infer supported reduced states from global covariance alone. The full uniform cyclicity thresholds from the previous paper are unchanged. No Lean formalization claimed.
+\begin{thebibliography}{9}
+\bibitem{prior} Ximing Wang, \emph{Multi-coset quadratic Weyl duals and extended odd Clifford stabilizer bounds}, Dec. 26, 2026, \url{https://github.com/vexpaer/justsomepaper/tree/d5df80314272cb93b28b770a06542f0de72245b3/papers/wh29-order15-fusion-frames/multicoset-corrected-duals}.
+\bibitem{zauner} G. Zauner, \emph{Quantendesigns}, University of Vienna, 1999.
+\bibitem{appleby} D. M. Appleby, SIC-POVMs and the extended Clifford group, J. Math. Phys. 46 (2005), 052107.
+\end{thebibliography}
+\end{document}

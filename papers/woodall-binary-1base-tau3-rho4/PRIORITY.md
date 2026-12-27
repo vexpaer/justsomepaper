@@ -43,3 +43,7 @@ December 26: [R400](mixed-orientation-matching-threshold/README.md), [R402](dire
 Gemini1 R406/R408 independently audited and repaired: direct nonempty source–sink cluster blowups of K_{p,q}−H with arbitrary nonnegative integer arc weights admit exact weighted dijoin packing ν=τ for unrestricted Δ(H)≤2, p,q≥7 (including C4), and separately arbitrary H with min(p,q)≤2. For C4-free H with Δ(H)≤d, all p,q≥2d+2 suffice. Exact Kempe repair with weighted multigraph expansion, corrected small-side no-new-red-bad argument and phase-count/output-sensitive complexity. Two incoming verifiers and independent 9,977 forced-bad multigraphs / 30,318 candidate flips pass. General Woodall open, threshold not globally optimal, no Lean. Provisional E/89 retained.
 
 [Unrestricted degree two PDF](delta-two-kempe-packing/paper.pdf) · [C4-free cutoff PDF](c4free-kempe-packing/paper.pdf) · [Priority and verification](c4free-kempe-packing/)
+
+## Residue-adaptive staircase rounding (R425–426) — December 27, 2026
+
+See [scope and references](residue-adaptive-staircase-rounding/PRIORITY.md) and [manuscript](residue-adaptive-staircase-rounding/paper.pdf). Arbitrary deletion degree d in direct bipartite clusters: p,q≥floor(10d/3)+1, τ≥4 threshold 3d+1, τ=2 exact quadratic cutoff; 519,213 arithmetic checks, output-sensitive construction. E/89 retained. Priority remains provisional, scoped to the explicitly proved results.

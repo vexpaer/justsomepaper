@@ -1,0 +1,16 @@
+[PASS] AST purity self-audit CLEAN (SHA-256: fb925020ec814477c539f296ec7f7139dbf8b502dfbd86b129702917912c3082)
+[PASS] Verified sqrt(7) < 2645752/1000000
+[PASS] Exact Order-7 Cayley squaring/cubing, 49 nmid A, index-7 lattice, and cyclotomic-ring Gauss proofs
+[PASS] D=2 (deg  4,   84 nonzero T^3 modes) SOS: diag_M=+799791068/10000000000, diag_P=+655596/10000000000 | I3=0.379037, S_nmid=1.923403, S_div=5.351058
+       7 nmid A: asymp>6.960412, @1024>6.878483, @91>6.108074, @13>3.068088
+       7 | A:    asymp>48.722890, @1024>47.162067, @91>34.422152
+[PASS] D=4 (deg  8,  488 nonzero T^3 modes) SOS: diag_M=+8242281596/160000000000, diag_P=+7310951/160000000000 | I3=0.352592, S_nmid=7.911754, S_div=21.596174
+       7 nmid A: asymp>8.043646, @1024>7.687348, @91>5.063080, @13>0.922269
+       7 | A:    asymp>56.305525, @1024>49.870593, @91>18.962409
+[PASS] D=8 (deg 16, 3280 nonzero T^3 modes) SOS: diag_M=+31005682983/1000000000000, diag_P=+14585175/1000000000000 | I3=0.340875, S_nmid=34.070961, S_div=92.884361
+       7 nmid A: asymp>8.606152, @1024>7.129601, @91>1.911825, @13>0.097137
+       7 | A:    asymp>60.243068, @1024>37.387204, @91>3.559444
+[PASS] Exact unconditional cutoffs (all 7 eigenspaces P_0..P_6):
+       7 nmid A: >3.06 (>pi^2/4) for ALL A>=13; >5.0 for A>=35; >7.0 for A>=327; >8.0 for A>=2717
+       7 | A:    >34.4 (>7*pi^2/4) for ALL A>=91; >40.0 for A>=165; >50.0 for A>=1047; >60.0 for A>=135971
+ALL ROUND 300 CHECKS PASSED.

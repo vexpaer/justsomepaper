@@ -157,3 +157,9 @@ Independent repair of Gemini1 R282: for an odd dimension d=AQ, Q=q^e the full la
 ## December 26 — Extended smooth orbit duals
 
 [PDF](extended-smooth-orbit-duals/paper.pdf) · [TeX](extended-smooth-orbit-duals/paper.tex) · [Priority](extended-smooth-orbit-duals/PRIORITY.md) · [Verification](extended-smooth-orbit-duals/). Gemini1 R291 independently corrected: in the fixed local prime-order reduction, p_min(A)≥7 full odd cyclicity at A≥10^11, A/Q≤2.888 and A≥10^12, A/Q≤2.889; for p_min≥11, A≥10^13, A/Q≤2.957 (prior 2.950). Nonprincipal-only bounds 3.098/3.115 at 10^8/10^9. Six three-prime examples pass, only three strictly separate the specified older signed principal tests; other three controls. Three exact grids, five uniform thresholds and 24 finite tests. Generic L1 tensorization not counted; competing #9161 distinguished. E/89 retained, no Lean or universal cyclicity.
+
+## Centered prime-order multiphase capacity (R297–301) — December 27, 2026
+
+[Manuscript](prime-order-multiphase-capacity/paper.pdf) · [TeX](prime-order-multiphase-capacity/paper.tex) · [Scope and priority](prime-order-multiphase-capacity/PRIORITY.md) · [Verification](prime-order-multiphase-capacity/).
+
+Centered prime-order kernel, exact covariance/Gauss reduction and cyclotomic torus bounds; p=3 nonprincipal and principal cases distinguished, no universal cyclicity. Five frozen verifiers, 28,680 exact coefficient checks and 7,020 independent modes. E/89 retained. No Lean verification or general-conjecture claim.

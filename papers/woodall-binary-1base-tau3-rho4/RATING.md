@@ -103,3 +103,7 @@ December 26 reassessment: Gemini1 R416 independently repaired the invalid global
 ## December 26 — Polynomial domino-free level repair
 
 [PDF](domino-free-polynomial-level-repair/paper.pdf) · [TeX](domino-free-polynomial-level-repair/paper.tex) · [Priority](domino-free-polynomial-level-repair/PRIORITY.md) · [Verification](domino-free-polynomial-level-repair/). Gemini1 R417 independently audited: at prior domino-free Δ(H)≤d, p,q≥3d+3, descending-level Kempe repair needs at most τ|M(H)|≤τ|E(H)|≤τd min(p,q) swaps. Harmonic edge charging, pairwise closure with radix dedup before expensive closure, O(d²|E(H)|) word-operation enumeration; algorithm polynomial in explicit arc-copy expansion, not binary weights. 65,536 graph checks, 48,160 domino-free, 189,933 biclique/candidate and 353,120 edge-charge checks; five incoming suites pass, including 24 downward blockers. No threshold improvement, general Woodall remains open, no Lean; E/89 retained.
+
+## Residue-adaptive staircase rounding (R425–426) — December 27, 2026
+
+Arbitrary deletion degree d in direct bipartite clusters: p,q≥floor(10d/3)+1, τ≥4 threshold 3d+1, τ=2 exact quadratic cutoff; 519,213 arithmetic checks, output-sensitive construction. E/89 retained. [Evidence](residue-adaptive-staircase-rounding/). No Lean; no O admission or general conjecture resolution.

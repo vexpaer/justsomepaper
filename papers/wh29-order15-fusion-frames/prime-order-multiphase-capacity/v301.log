@@ -1,0 +1,13 @@
+[PASS] AST purity self-audit CLEAN (SHA-256: 624e70bd0ec6a0765132448c739ee8e7bd3ddd5046e0383baa37615f3852af26)
+[PASS] Verified sqrt(10) < 3162278/1000000 and sqrt(11) < 3316625/1000000
+[PASS] Universal Psi_p(2)=p & p^2 nmid A (p in {5,7,11}), Order-11 Cayley power laws, and cyclotomic-ring Gauss proofs
+[PASS] p=11 D=1 (AM-GM,   50 nonzero T^5 modes): I5=0.316227, S_nmid=1.423025, S_div=4.719640
+       11 nmid A: asymp>9.999999, @1024>9.893334, @253>9.577377, @23>6.399999
+       11 | A:    asymp>109.999999, @1024>106.171151, @253>95.531382
+[PASS] p=11 D=3 (deg 6, 2470 nonzero T^5 modes) SOS: diag_M=+7877330760/160000000000, diag_P=+3206267/160000000000 | I5=0.279442, S_nmid=159.514777, S_div=538.056480
+       11 nmid A: asymp>12.806039, @1024>5.269097, @253>1.198225
+       11 | A:    asymp>140.866437, @1024>16.869552, @253>1.850487
+[PASS] Exact unconditional cutoffs for p=11 (all 11 eigenspaces P_0..P_10):
+       11 nmid A: >6.39 (>pi^2/4) for ALL A>=23; >10.0 for A>=4345; >12.0 for A>=17309
+       11 | A:    >95.5 (>11*pi^2/4) for ALL A>=253; >110.0 for A>=14657; >130.0 for A>=47099
+ALL ROUND 301 CHECKS PASSED.

@@ -28,3 +28,7 @@ R252–R253: see [positive parity](positive-sublattice-parity/PRIORITY.md) and [
 Independent repair of Gemini1 R282: for an odd dimension d=AQ, Q=q^e the full largest-prime power, A=3^a B, a≥1, B≥5, 3∤B and Q<A≤3Q, every odd-order projective unitary Clifford stabilizer subgroup of a WH SIC fiducial is cyclic with order dividing (q−1)/2 or (q+1)/2. Support Parseval and cosine majorant, 29,989 exact scalar comparisons. R283 rank-two claim withheld due to invalid product of tensor character multiplicities. No universal odd stabilizer or SIC existence claim, no Lean. E/88 retained.
 
 [PDF](factor-three-nondominant-cyclicity/paper.pdf) · [TeX](factor-three-nondominant-cyclicity/paper.tex) · [Scope and priority](factor-three-nondominant-cyclicity/PRIORITY.md) · [Verification](factor-three-nondominant-cyclicity/)
+
+## Centered prime-order multiphase capacity (R297–301) — December 27, 2026
+
+See [scope and references](prime-order-multiphase-capacity/PRIORITY.md) and [manuscript](prime-order-multiphase-capacity/paper.pdf). Centered prime-order kernel, exact covariance/Gauss reduction and cyclotomic torus bounds; p=3 nonprincipal and principal cases distinguished, no universal cyclicity. Five frozen verifiers, 28,680 exact coefficient checks and 7,020 independent modes. E/89 retained. Priority remains provisional, scoped to the explicitly proved results.

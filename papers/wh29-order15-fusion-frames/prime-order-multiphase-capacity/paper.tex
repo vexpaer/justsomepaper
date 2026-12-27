@@ -1,0 +1,346 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.73in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang},pdftitle={Prime-order multiphase SIC capacity obstructions}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\title{Prime-Order Multiphase Capacity Obstructions\\
+for Centered Weyl--Heisenberg SIC Kernel Elements}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 27, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We give a corrected, independently checked synthesis of R297--R301.
+For a centered prime-order metaplectic kernel element on a factor
+of an odd-dimensional Weyl--Heisenberg SIC, with cyclotomic trace,
+the quadratic phase ratios of its powers are a basis of the real
+prime-cyclotomic field. The resulting torus equidistribution
+gives capacity bounds linear in the prime order (quadratic when
+the prime divides the active modulus). Exact trigonometric
+majorants give finite bounds at orders 5, 7 and 11.
+For order three, a separate exact M\"obius identity and dyadic
+or $\{2,3\}$-smooth Fourier certificates give, in the centered
+index-three case, $A/Q>8$ for $A\ge309$, and beyond $3$ on
+nonprincipal eigenstates in the coprime case.
+We distinguish these local spectral obstructions from a general
+cyclicity theorem; the affine and other larger-kernel cases are
+not silently included in the quantitative certificates.
+\end{abstract}
+
+\section{Exact metaplectic coefficients}
+Let $d=AQ$ be odd, $\gcd(A,Q)=1$, and let $\rho$ be the reduced
+state of a WH SIC fiducial on the $A$ factor. We use
+\[
+ |\operatorname{tr}(\rho D_w)|=(AQ+1)^{-1/2}\quad(w\ne0),
+ \qquad D_xD_y=\omega^{\langle x,y\rangle/2}D_{x+y},
+ \qquad \omega=e^{2\pi i/A}.
+\]
+Here $\langle\cdot,\cdot\rangle$ is the standard alternating
+form on $V=\Z_A^2$; divisions by powers of two are modulo $A$.
+Suppose $U\otimes I_Q$ stabilizes the fiducial and
+$U D_v U^*=D_{Fv}$ exactly, for $F\in\mathrm{SL}_2(\Z_A)$
+of prime order $p$. Choose the phase so $U^p=I$.
+The support of $\rho$ is a single eigenspace with eigenvalue $z$.
+The centered covariance is a hypothesis, not an assertion about
+all affine Clifford elements. Conjugation by a displacement
+preserving the SIC may be made whenever the affine label lies in
+$\operatorname{im}(I-F)$.
+
+Let $L=\operatorname{im}(I-F)$, $K=|\ker(I-F)|$, and assume
+$I+F$ invertible. On $L$ define the quadratic form
+\[
+ \phi((I-F)v)=\tfrac14\langle v,(F-F^{-1})v\rangle
+             =\tfrac12\langle v,Fv\rangle.
+\]
+The expression is independent of the lift $v$ because adding a
+fixed vector does not change the pairing. The polar form on
+the quotient of $V$ by $\ker(I-F)$ has radical zero:
+$F-F^{-1}=(F-I)(I+F^{-1})$ and the second factor is invertible.
+Comparing the coefficients in $UD_v=D_{Fv}U$, first for $v$ fixed
+and then arbitrary, gives support $L$ and coefficient phase
+$\omega^{\phi(w)}$ relative to its value at $w=0$.
+Weyl orthogonality fixes its modulus to $|L|^{-1/2}$.
+Consequently, with
+\[
+ W_t=|L|^{-1/2}\sum_{w\in L}\omega^{t\phi(w)}D_w,
+ \qquad U=\chi W_1,\quad |\chi|=1,
+\tag{1}
+\]
+the exact quadratic Gauss sum satisfies
+\[
+ \left|\frac{1}{|L|}\sum_{w\in L}\omega^{u\phi(w)}\right|^2
+       =\frac{|\ker(u:L\to L)|}{|L|}.\tag{2}
+\]
+Indeed square the sum, translate one variable, and use character
+orthogonality for the nondegenerate polar form. This avoids an
+unjustified choice of CRT phase or coordinate diagonalization.
+
+\section{Cyclotomic basis and the all-prime capacity law}
+Put $r=(p-1)/2$, $\xi=e^{2\pi i/p}$, $\tau=\xi+\xi^{-1}$,
+and $\Psi_p$ the minimal polynomial of $\tau$. In this section
+assume $\Psi_p(\operatorname{tr}F)=0$ modulo $A$.
+If $p\mid A$, assume additionally that $F\not\equiv I\pmod p$;
+this is the active nontrivial ramified block. At every $q\ne p$
+dividing $A$, the trace condition implies $q\equiv\pm1\pmod p$.
+Indeed the roots are traces of primitive $p$th roots of unity
+and Frobenius must preserve the inverse pair.
+Moreover $\Psi_p(2)=p$, $\Psi_p(-2)=(-1)^r$, and
+$\Psi_p(x)\equiv(x-2)^r\pmod p$ by cyclotomic ramification.
+For $p\ge5$ the derivative at $2$ is divisible by $p$, so a root
+modulo $p^2$ is impossible. It follows that $p^2\nmid A$.
+In particular $I+F$ is invertible; when $p\nmid A$ we have $K=1$,
+and when $p\mid A$ we have $K=p$ (at $p=3$ this uses the rank-one
+reduction and determinant $3$ over $3^a$).
+For $p\ge5$ the latter group $L$ is the product
+$\Z_{A/p}^2\times\Z_p$; for $p=3$ and $3^a\parallel A$ it is
+$\Z_{A/3^a}^2\times\Z_{3^a}\times\Z_{3^{a-1}}$.
+
+For $1\le k\le r$ set
+\[
+ t_k=\frac{\cot(k\pi/p)}{\cot(\pi/p)}
+     =\frac{(\xi-1)(\xi^k+1)}{(\xi^k-1)(\xi+1)}
+     \in\Z[\tau]^\times .
+\]
+These are units since both $(\xi^k-1)/(\xi-1)$ and
+$\xi^k+1$ are cyclotomic units, and the quotient is real.
+Put $Q_k(F)=I+F+\cdots+F^{k-1}$. Its determinant is a unit by
+the same cyclotomic norm argument. The exact identity
+\[
+ (I+F^k)Q_k(F)^{-1}=t_k(I+F)
+\tag{3}
+\]
+holds in the formal quadratic algebra with relation $F^2-\tau F+I=0$,
+by checking it at $\xi$ and $\xi^{-1}$ in the characteristic-zero
+cyclotomic ring and reducing. In evaluating $t_k$ here and below
+use the homomorphism $\Z[\tau]\to\Z_A$ given by the actual trace.
+Since $I-F^k=(I-F)Q_k(F)$, equation (3) shows
+$\phi_{F^k}=t_k\phi_F$ on the same $L$ (use
+$\phi_F((I-F)v)=\langle(I-F)v,(I+F)v\rangle/4$).
+By (1), $U^k=\chi_k W_{t_k}$ with $|\chi_k|=1$.
+
+The cotangent values for $1\le k\le r$ are linearly independent
+over $\Q$ by Chowla's theorem, also a special case of Okada's
+theorem~\cite{cot}. Thus the ratios $t_k$ form a basis of
+$\Q(\tau)$; we explicitly credit this classical input, not a
+new cotangent-independence theorem. For each nonzero
+$\mathbf m\in\Z^r$, $u=\sum m_kt_k\bmod A$,
+the integer $N(\mathbf m)=N_{\Q(\tau)/\Q}(\sum m_kt_k)$
+is nonzero, and $\gcd(u,A)\mid |N(\mathbf m)|$ since the norm
+is the product with the other conjugate factors, an identity
+in $\Z[\tau]$. From (2), every fixed nonzero Fourier mode in the
+joint phase vector $(2\pi t_k\phi(w)/A)_k$ tends to zero uniformly
+as $A\to\infty$ along the admissible moduli. For example the
+upper bound $\sqrt p |N(\mathbf m)|/A$ works in both cases,
+including $p=3$ with higher ramified exponent.
+For $p\ge5$ we use a sharper finite estimator: write $N_*$ for
+the $\{q\equiv\pm1\pmod p\}$-part of $|N|$. The respective
+bounds are $N_*/A$ when $p\nmid A$, and
+$\sqrt p N_*/A$ ($p\nmid N$) or $pN_*/A$ ($p\mid N$) when
+$p\mid A$. These follow directly from the two displayed group
+structures of $L$ and $\gcd(u,A)\mid |N|$.
+
+\begin{theorem}[All-prime conditional capacity law]
+Under these centered active-block assumptions, for fixed $p$,
+uniformly in the eigenspace and phase offsets,
+\[
+ \liminf_{A\to\infty,\ p\nmid A} A/Q\ \ge I_r^{-2},\qquad
+ \liminf_{A\to\infty,\ p\mid A} A/Q\ \ge p I_r^{-2},
+ \quad
+ I_r=\int_{\T^r}\Big|r^{-1}\sum_{k=1}^r\cos\theta_k\Big|d\mu .
+\]
+Here $I_r^{-2}\ge2r$ and $I_r^{-2}=\pi r+O(1)$ as $r\to\infty$.
+\end{theorem}
+\begin{proof}
+The eigenspace identity
+$\operatorname{tr}(\rho r^{-1}\sum z^{-k}U^k)=1$ gives, after
+taking the Hermitian part, a real symbol $f$ equal to the average
+of $r$ cosines with phase shifts. Since $|f(0)|\le1$, (1) and the
+SIC condition give
+\[
+ 1\le \sqrt K/A+
+ \frac{A}{\sqrt{K(AQ+1)}}\,\operatorname{Avg}_L|f|.
+\]
+Thus $A/Q>K(1-\sqrt K/A)^2/(\operatorname{Avg}_L|f|)^2$.
+Every finite Fourier polynomial approximating the absolute mean
+uniformly has the same Haar integral after the shifts, and
+the nonzero modes tend uniformly to zero. This proves the limits.
+Cauchy--Schwarz gives $I_r^2\le1/(2r)$.
+
+For completeness, the $O(1)$ remainder follows without assuming an
+Edgeworth expansion at the nondifferentiable absolute value.
+Put $Z_r=\sqrt{2/r}\sum\cos\theta_k$. Its characteristic function is
+$J_0(t\sqrt{2/r})^r$ with
+$J_0(v)=\int e^{iv\cos\theta}d\theta/(2\pi)$.
+For sufficiently small fixed $v_0>0$ it is positive and
+$\log J_0(v)=-v^2/4+O(v^4)$, by Taylor expansion, and bounded
+above by $-c v^2$. Hence for $0\le t\le v_0\sqrt{r/2}$,
+the difference from $e^{-t^2/2}$ is bounded by
+$C e^{-c' t^2}t^4/r$ by the mean value theorem on the two exponents.
+For $t$ beyond this boundary, $\sup_{|v|\ge v_0}|J_0(v)|<1$:
+strict inequality for a nonconstant absolutely continuous variable,
+continuity, and the Riemann--Lebesgue lemma. The identity
+$E|Z|=(2/\pi)\int_0^\infty(1-E\cos(tZ))t^{-2}dt$
+now gives $E|Z_r|=\sqrt{2/\pi}+O(r^{-1})$ by integrating these bounds.
+Since $I_r=E|Z_r|/\sqrt{2r}$, the asserted expansion follows.
+\end{proof}
+
+\section{Finite certificates at orders 5, 7 and 11}
+The rational majorants in the R299--301 exact certificate files
+give the following conservative bounds under precisely the preceding
+hypotheses. The thresholds in the middle columns mean $A$ at least
+the displayed threshold, not that the generally inadmissible test
+value $1024$ is an actual dimension.
+\[
+\begin{array}{c|rrr|rrr}
+p &\multicolumn{3}{c|}{p\nmid A: A/Q>}
+  &\multicolumn{3}{c}{p\mid A: A/Q>}\\
+ &\text{at }1024&\text{large threshold}&\text{liminf}
+ &\text{at }1024&\text{large threshold}&\text{liminf}\\\hline
+5&5.93&6\ (3653)&6.027&29.02&30\ (8533)&30.135\\
+7&7.68&8\ (2717)&8.606&49.87&60\ (135971)&60.243\\
+11&9.89&12\ (17309)&12.806&106.17&130\ (47099)&140.866
+\end{array}
+\]
+These are phase-uniform, and each liminf number is rounded down.
+For $p=5$ use $|(cos x+\cos y)/2|
+=|\cos((x+y)/2)\cos((x-y)/2)|$ and a product of even one-variable
+majorants. For $p=7,11$ substitute the average cosine symbol
+into an even polynomial majorant of $|x|$ on $[-1,1]$.
+In either case the rational coefficients come from a polynomial
+$M(\theta)=c_0+\sum c_{2j}\cos(2j\theta)$; two exact Laurent
+square certificates show $M>0$ and $M^2>\cos^2\theta$.
+Their positive residual constant minus the sum of absolute other
+coefficients gives a strict majorant. Expand into the $r$-torus,
+weight every nonconstant mode by the norm estimator above, and use
+$\mathrm{Avg}|f|\le c+S/A$, where $c$ is the constant term.
+The independent verifier reconstructs the $t_k$ from (3) in the
+quadratic algebra, independently evaluates norms by polynomial
+resultants, and rebuilds the Fourier polynomial using rational
+Chebyshev coefficients; $7020$ nonzero mode occurrences
+are checked across all certificates (some repeat).
+For the simplest $p=11$ certificate use the inequality
+$|x|\le\lambda/2+x^2/(2\lambda)$.
+The finite threshold estimates are monotone for $A>\sqrt K$.
+
+\section{Order three: further dyadic and smooth-tower obstructions}
+Suppose $F^2+F+I=0$ and either $3\nmid A$, or $3\mid A$ with
+$F\not\equiv I\pmod3$ (then $K=3$). In these cases the centered
+quadratic-phase operators obey
+\[
+ W_1 W_t=\gamma(t) W_{(t-3)/(t+1)},\qquad
+ \gamma(t)=|L|^{-1/2}\sum_{w\in L}\omega^{(t+1)\phi(w)}
+ \quad (t+1\in\Z_A^\times).\tag{4}
+\]
+For clarity, the completion is on the actual lattice $L$:
+$\phi(w-y)+t\phi(y)+\langle w,y\rangle/2$
+equals $(t+1)\phi(y+c)+\frac{t-3}{t+1}\phi(w)$ where
+$c=2(t+1)^{-1}Fw$. This follows from the polar form and
+$F^2+F+I=0$; in particular the center stays in $L$.
+Equation (4) then follows by summing the Weyl product.
+For $3\nmid A$ the unit scaling ratio $\gamma(t)/\gamma(0)=1$
+by CRT binary quadratic Gauss sums. We have $\gamma(0)=\pm1$;
+$U=\gamma(0)W_1$ has cube identity and $UW_t=W_{(t-3)/(t+1)}$.
+For $3\mid A$, the local $3$-group has cyclic factors of lengths
+$a$ and $a-1$; a nondegenerate quadratic form diagonalizes into
+unit multiples of the corresponding standard forms. One way to
+see this is to pick a generator with maximal pairing order, subtract
+its orthogonal projection, and use nondegeneracy on the remaining
+cyclic group. The odd-prime Gauss scaling ratios multiply to
+$(\frac{t+1}{3})^{2a-1}=(\frac{t+1}{3})$.
+Thus $\gamma(0)$ is purely imaginary of modulus one and, replacing
+$F$ by its inverse if necessary, choose $\gamma(0)=-i$.
+For $U=iW_1$ we have $U^3=I$ by (4) with $t=1$, and
+$UW_t=\eta W_{(t-3)/(t+1)}$ with $\eta=(\frac{t+1}{3})$.
+The inverse replacement only permutes eigenstate labels.
+
+The exact zero-expectation symbols on a state of eigenvalue $z$
+are the real and imaginary parts of
+$W_{(t-3)/(t+1)}-\eta zW_t$. Their addition to a primary real
+symbol changes no expectation. For $3\mid A$ choose $t+1$ from
+the signed powers of 2; for $3\nmid A$ from the signed
+$\{2,3\}$-smooth numbers. These are all units without further
+odd-prime restrictions. The R297 certificate uses the pairs
+$(0,-3),(-2,5),(7,1/2),(-9,3/2)$, with signs $(+,-,-,+)$
+after rescaling frequencies by 2. Its primary symbol is
+$\Re(i\bar z e^{2i\theta})$. The R298 pairs are
+$(0,-3),(-3,3),(-2,5),(5,1/3),(-4,7/3)$, all sign $+$
+after rescaling by 3; the primary is $\Re(\bar z e^{3i\theta})$
+with expectation of absolute value one, and
+$\Im(\bar z W_1)$ is another annihilator.
+
+For either certificate $f$ is the primary plus an explicit
+rational linear combination of the annihilator symbols; $M$
+majorizes $|f|$ with rational Fourier coefficients $a_0,a_m,b_m$.
+Each $M\pm f$ is a Laurent squared modulus plus an absolutely
+dominated residual (at both rational endpoints bracketing
+$\sqrt3$), giving positivity. If $r_m\ge\sqrt{a_m^2+b_m^2}$,
+then (2) gives the finite estimate
+\[
+ A/Q>\left(\frac{1-\sqrt K|f(0)|/A}{a_0/\sqrt K+S/A}\right)^2,
+\]
+where $S=\sum r_m m_{\rm odd}$ for $K=3$ or
+$\sum r_m m_{\{2,3\}\text{-free}}$ for $K=1$.
+The independent exact Laurent calculation and amplitude checks
+give the following bounds on the stated centered branches.
+The eigenvalue labels in the table refer to $U$ with the phases
+fixed above, not a canonical absolute labeling of Clifford elements.
+\[
+\begin{array}{c|c|rr|l}
+ K&z&\text{at }A\ge1024&\text{liminf}&\text{finite thresholds}\\\hline
+3&\ne1&8.434&8.629&>7.2\ (129),\ >8\ (309)\\
+3&1&9.678&9.778&>7.2\ (33),\ >8\ (51)\\
+1&1&2.761&2.789&>\pi^2/4\ (85)\\
+1&\ne1&3.219&3.242&>3\ (95)
+\end{array}
+\]
+In particular the centered $K=3$ all-eigenspace result genuinely
+exceeds the single-operator $3\pi^2/4$ and $7.2$ barriers in the
+stated finite ranges, irrespective of other primes.
+For $K=1$ the nonprincipal result exceeds 3, not the principal
+one. The exact $S$ values are $3.11725,1.677,2.5316,2.05686$
+respectively; the independent check avoids rounding them down.
+
+For general order-three affine operators, including $K>3$
+and noncentered labels, the preceding certificate argument
+does not apply verbatim. The wider claims in the frozen
+source drafts are not included here. In particular the principal
+$K=1$ bound is below 3, no full cyclicity result follows solely
+from these spectral exclusions, and general SIC existence and
+the original PC-90950 remain open. The competitor's \#9161
+revision request credits the earlier R240 estimate; the separate
+unverified \#9452 claims a single-operator lower bound 7.2 in a
+broader range. We distinguish the present centered scope from
+both and do not claim review acceptance.
+
+\section*{Exact evidence and priority}
+The frozen R297--R301 certificate scripts are retained unchanged
+as evidence, with their output logs. Some source-draft captions
+use $A=1024$, although this is not admissible for the sectors;
+we interpret the bound monotonically for $A\ge1024$ only.
+The corrected mathematical hypotheses, Gauss bound, and conclusions
+in this manuscript govern admissible use of the certificates.
+The new independent scripts reconstruct Laurent squares and
+the quadratic phase completion (28,680 exact checks), and
+recompute cyclotomic norms using resultants and full Fourier
+polynomials. Classical cotangent independence and standard
+quadratic Gauss sums are credited. No Lean verification,
+exclusive global priority, or external submission is claimed.
+AI-assisted mathematical derivation and exact computation,
+with independent proof and certificate reconstruction.
+
+\begin{thebibliography}{9}\small
+\bibitem{cot} S. Gun, M. R. Murty and P. Rath,
+On a conjecture of Chowla and Milnor, \emph{Canad. J. Math.},
+\href{https://doi.org/10.4153/CJM-2011-034-2}{DOI};
+see also \href{https://arxiv.org/abs/2212.00366}{On linear independence of Dirichlet L values}.
+\bibitem{prior} X. Wang, previous WH SIC stabilizer supplements,
+\href{https://github.com/vexpaer/justsomepaper/tree/abacb41/papers/wh29-order15-fusion-frames/extended-smooth-orbit-duals}{fixed R291 source},
+and \href{https://github.com/vexpaer/justsomepaper/tree/3f96d495872cf063d47cf753365ba2924d4fb0cb/papers/wh29-order15-fusion-frames/large-three-primary}{R240}.
+\bibitem{rsi} OpenRSI PC-90950:
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/9161#issuecomment-8106318381}{revision request to \#9161},
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/9452}{\#9452 claim}.
+\end{thebibliography}
+\end{document}

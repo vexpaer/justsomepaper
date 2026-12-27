@@ -1,0 +1,11 @@
+=== ROUND 298 PURE-INTEGER VERIFICATION SUMMARY ===
+AST purity audit       : PASS (zero float/complex/forbidden imports)
+Script SHA-256         : 11a5ab8cac7f45dc741c9669042e93deddd04dce305b6005cc054236c2dc0e1a
+(2, 3)-smooth algebra   : PASS (8 moduli A in {5..35}, 2 cyclotomic-ring unit-invariance proofs)
+Eigenspace P0    (N=36): a0=0.5987, min_SOS_margin=0.000184, S_23'=2.5316, |f(0)|<=1.0000
+  P0    capacity bounds: asymp=2.789854 (>2.78), @1024=2.761553 (>2.76)
+  P0    odd 3nmidA cuts: >2.4 at A>=71, >pi^2/4 at A>=85
+Eigenspace P1/P2 (N=36): a0=0.5553, min_SOS_margin=0.000173, S_23'=2.0568, |f(0)|<=0.0045
+  P1/P2 capacity bounds: asymp=3.242982 (>3.24 > 3.0), @1024=3.219619 (>3.21 > 3.0)
+  P1/P2 odd 3nmidA cuts: >2.4 at A>=23, >pi^2/4 at A>=29, >3.0 at A>=95
+OVERALL STATUS         : PASS

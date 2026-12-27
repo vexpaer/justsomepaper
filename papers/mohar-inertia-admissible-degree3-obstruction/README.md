@@ -43,3 +43,9 @@ Incoming R5 held (q≤47 for s=6 weaker than q≤36; finite use of earlier asymp
 ## December 26 — Certified finite symmetry exclusions
 
 [PDF](certified-symmetry-exclusions/paper.pdf) · [TeX](certified-symmetry-exclusions/paper.tex) · [Priority](certified-symmetry-exclusions/PRIORITY.md) · [Verification](certified-symmetry-exclusions/). Gemini2 R8 scope repaired: floating MILP statuses and unintended zero-input pin replaced by exact integer Möbius systems. Twenty specified block-symmetry classes excluded, 19 unpinned: (8,3) four, (9,3) five, (10,4) seven, (12,5) four. Explicit cube-submask independent checker validates 1,489,197 branch nodes, 1,489,217 contradiction leaves and 16,891,125 implications. Nine other classes held. Primary EKPS reported exponent 8/3; this excludes restricted classes, not a new exponent or full graph-inertia theorem. A/70 retained; no Lean.
+
+## Three-block obstructions (R9) — December 27, 2026
+
+[Manuscript](three-block-obstructions/paper.pdf) · [TeX](three-block-obstructions/paper.tex) · [Scope and priority](three-block-obstructions/PRIORITY.md) · [Verification](three-block-obstructions/).
+
+Twenty-six exact UNSAT classes, 20 beyond R8; deleting variables at one extends ≤3 blocks to s=3,q≤8 and s=4,q≤10. 90,891 nodes and 999,976 implications; no exponent improvement. A/70 retained. No Lean verification or general-conjecture claim.

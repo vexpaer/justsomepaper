@@ -15,3 +15,7 @@ December 25–26: [Fourth ternary level and rank-ten joint valuation obstruction
 Independent Gemini2 R7/R8 reconstruction: for an odd distinct cover with ω(Q)≤9, v3(Q)=4 or 5 forces 49|Q; if v3=4 and v5=2, 11² and 13² also divide Q (2,029,052,025|Q). Twenty exact BigInt branch certificates, no bound on other heights. Excludes unsupported v17 support compression and stronger v7≥3 claims; Fang's stronger global Q lower bound credited. No general Erdős–Selfridge solution or Lean. Provisional A/67 (difficulty and originality each +1).
 
 [PDF](fourth-fifth-ternary-joint-valuations/paper.pdf) · [TeX](fourth-fifth-ternary-joint-valuations/paper.tex) · [Scope and priority](fourth-fifth-ternary-joint-valuations/PRIORITY.md) · [Verification](fourth-fifth-ternary-joint-valuations/)
+
+## Rank-ten ternary layers (R18) — December 27, 2026
+
+See [scope and references](rank-ten-ternary-layers/PRIORITY.md) and [manuscript](rank-ten-ternary-layers/paper.pdf). Eight new rank-ten exact masks (68 comparisons) and two redundant controls (12), all finite v5≥2; v3=3 forces 17·19 and 11² or 13², additional constraints at v3=4,5. A/74 retained. Priority remains provisional, scoped to the explicitly proved results.

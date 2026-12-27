@@ -1,0 +1,2 @@
+# Scope and priority
+Round 18 eight new masks independently compared with pinned rank-ten theorem 1a857cf0, two redundant controls retained and explicitly not claimed new. Earlier rank-nine work and Schroeder's rank-nine theorem (10.5281/zenodo.22759614), Fang's global Q>10^15 bound (2612.01077v1), prior uniform quinary height reduction credited. These conditioned restrictions do not establish a new global floor, complete solution, or Lean proof.

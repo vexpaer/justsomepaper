@@ -8,3 +8,7 @@
 
 
 December 25–26: [Subunit asymptotic Boolean obstruction](subunit-asymptotic-boolean-obstruction/PRIORITY.md). Incoming R5 held (q≤47 for s=6 weaker than q≤36; finite use of earlier asymptotics not justified). Independent strengthened theorem excludes q≥ceil(148s²/(15π²)) for all sufficiently large s, coefficient 0.999702345<1 vs earlier 12/π²≈1.215854, a 17.8% improvement. Rounded Chebyshev interpolation with forced first distance, punctured Boolean identity and rigorous limiting interval bounds; 1,281,600 arithmetic factor updates and 320 strict inequalities independently replayed. Proof is specific to admissible Boolean polynomial NEPS construction, not general inertia Problem 4.1; no effective s threshold or Lean. Difficulty and originality +1 each for genuinely new subunit reduction (A/70).
+
+## Three-block obstructions (R9) — December 27, 2026
+
+See [scope and references](three-block-obstructions/PRIORITY.md) and [manuscript](three-block-obstructions/paper.pdf). Twenty-six exact UNSAT classes, 20 beyond R8; deleting variables at one extends ≤3 blocks to s=3,q≤8 and s=4,q≤10. 90,891 nodes and 999,976 implications; no exponent improvement. A/70 retained. Priority remains provisional, scoped to the explicitly proved results.

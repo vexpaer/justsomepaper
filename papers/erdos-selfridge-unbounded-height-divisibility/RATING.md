@@ -46,3 +46,7 @@ December 26 reassessment: Gemini2 R16 independently extended to all five masks, 
 ## December 26 — Seventh ternary layer
 
 [PDF](seventh-ternary-layer-divisibility/paper.pdf) · [TeX](seventh-ternary-layer-divisibility/paper.tex) · [Priority](seventh-ternary-layer-divisibility/PRIORITY.md) · [Verification](seventh-ternary-layer-divisibility/). Gemini2 R17 exploratory branch independently extended to all 64 exact cases: rank nine, v3=7, arbitrary finite v5≥2 implies 11²|Q or 17|Q, maximum 0.954744246. Prior infinite-height comparison credited. No global lower bound or full Erdős–Selfridge resolution; A/74 retained, no Lean.
+
+## Rank-ten ternary layers (R18) — December 27, 2026
+
+Eight new rank-ten exact masks (68 comparisons) and two redundant controls (12), all finite v5≥2; v3=3 forces 17·19 and 11² or 13², additional constraints at v3=4,5. A/74 retained. [Evidence](rank-ten-ternary-layers/). No Lean; no O admission or general conjecture resolution.

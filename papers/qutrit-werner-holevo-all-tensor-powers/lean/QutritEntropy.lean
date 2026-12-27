@@ -267,7 +267,7 @@ lemma signCharSum_eq (r s : TwoQ) :
     · rw [if_pos hr, if_pos hs, hr, hs, sgnVal_mul_self, one_mul, sgnVal_mul_self, one_mul]
     · rw [if_pos hr, if_neg hs, hr, sgnVal_mul_self, one_mul, one_mul]
     · rw [if_neg hr, if_pos hs, hs, mul_assoc (sgnVal (ε r.1) * sgnVal (ε r.2)),
-        sgnVal_mul_self, mul_one, mul_one]
+        sgnVal_mul_self, mul_one]
     · rw [if_neg hr, if_neg hs, mul_assoc (sgnVal (ε r.1) * sgnVal (ε r.2))]
   simp_rw [h1]
   have hcard : ∀ (a b c d : Fin 3),
@@ -275,18 +275,103 @@ lemma signCharSum_eq (r s : TwoQ) :
         (if a = b then (1 : ℂ) else sgnVal (ε a) * sgnVal (ε b)) *
         (if c = d then (1 : ℂ) else sgnVal (ε c) * sgnVal (ε d))) =
       if (a = b ∧ c = d) ∨ (a = c ∧ b = d) ∨ (a = d ∧ b = c) then 8 else 0 := by
+    have hcard_sign : (Fintype.card SignVec : ℂ) = 8 := by
+      have : Fintype.card SignVec = 8 := by decide
+      exact_mod_cast this
+    have hsgn_not : ∀ x : Bool, sgnVal (!x) = -sgnVal x := fun x => by
+      cases x <;> simp [sgnVal]
+    have hflip : ∀ (k : Fin 3) (f : SignVec → ℂ),
+        (∀ ε, f (Function.update ε k (!ε k)) = -f ε) →
+        ∑ ε : SignVec, f ε = 0 := by
+      intro k f hf
+      let inv : SignVec ≃ SignVec :=
+        { toFun := fun ε => Function.update ε k (!ε k)
+          invFun := fun ε => Function.update ε k (!ε k)
+          left_inv := fun ε => by funext i; by_cases h : i = k <;> simp [Function.update, h]
+          right_inv := fun ε => by funext i; by_cases h : i = k <;> simp [Function.update, h] }
+      have hsum : ∑ ε : SignVec, f ε = -(∑ ε : SignVec, f ε) := by
+        calc ∑ ε : SignVec, f ε
+            = ∑ ε : SignVec, f (inv ε) := (Fintype.sum_equiv inv _ _ (fun _ => rfl)).symm
+          _ = ∑ ε : SignVec, -f ε := Finset.sum_congr rfl (fun ε _ => hf ε)
+          _ = -(∑ ε : SignVec, f ε) := Finset.sum_neg_distrib
+      linear_combination hsum / 2
     intro a b c d
-    let e : SignVec ≃ Bool × Bool × Bool :=
-      { toFun := fun f => (f 0, f 1, f 2)
-        invFun := fun t i => match i with | 0 => t.1 | 1 => t.2.1 | 2 => t.2.2
-        left_inv := fun f => by funext i; fin_cases i <;> rfl
-        right_inv := fun ⟨_, _, _⟩ => rfl }
-    rw [← Fintype.sum_equiv e.symm _ _ (fun _ => rfl)]
-    fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases d <;>
-      simp only [Fintype.sum_prod_type, Fintype.sum_bool, e, Equiv.symm_apply_apply,
-        sgnVal, Fin.isValue, true_and, and_true, false_and, and_false,
-        true_or, or_true, false_or, or_false, ite_true, ite_false] <;>
-      norm_num
+    by_cases hab : a = b
+    · by_cases hcd : c = d
+      · simp [hab, hcd, hcard_sign]
+      · have hcond : ¬((a = b ∧ c = d) ∨ (a = c ∧ b = d) ∨ (a = d ∧ b = c)) := by
+          intro h; rcases h with ⟨_, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩
+          · exact hcd h2
+          · exact hcd (h1.symm.trans (hab.trans h2))
+          · exact hcd (h2.symm.trans (hab.symm.trans h1))
+        rw [if_neg hcond]
+        apply hflip c
+        intro ε
+        have hdc : d ≠ c := fun h => hcd h.symm
+        simp [hab, hcd, hdc, Function.update, hsgn_not]
+    · by_cases hcd : c = d
+      · have hcond : ¬((a = b ∧ c = d) ∨ (a = c ∧ b = d) ∨ (a = d ∧ b = c)) := by
+          intro h; rcases h with ⟨h1, _⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩
+          · exact hab h1
+          · exact hab (h1.trans (hcd.trans h2.symm))
+          · exact hab (h1.trans (hcd.symm.trans h2.symm))
+        rw [if_neg hcond]
+        apply hflip a
+        intro ε
+        have hba : b ≠ a := fun h => hab h.symm
+        simp [hab, hcd, hba, Function.update, hsgn_not]
+      · by_cases h1 : a = c ∧ b = d
+        · rcases h1 with ⟨hac, hbd⟩
+          rw [if_pos (Or.inr (Or.inl ⟨hac, hbd⟩))]
+          have : ∀ ε : SignVec,
+              (if a = b then (1 : ℂ) else sgnVal (ε a) * sgnVal (ε b)) *
+              (if c = d then (1 : ℂ) else sgnVal (ε c) * sgnVal (ε d)) = 1 := by
+            intro ε
+            simp only [if_neg hab, if_neg hcd, ← hac, ← hbd]
+            calc sgnVal (ε a) * sgnVal (ε b) * (sgnVal (ε a) * sgnVal (ε b))
+                = (sgnVal (ε a) * sgnVal (ε a)) * (sgnVal (ε b) * sgnVal (ε b)) := by ring
+              _ = 1 * 1 := by rw [sgnVal_mul_self, sgnVal_mul_self]
+              _ = 1 := one_mul 1
+          simp_rw [this]
+          simp [hcard_sign]
+        · by_cases h2 : a = d ∧ b = c
+          · rcases h2 with ⟨had, hbc⟩
+            rw [if_pos (Or.inr (Or.inr ⟨had, hbc⟩))]
+            have : ∀ ε : SignVec,
+                (if a = b then (1 : ℂ) else sgnVal (ε a) * sgnVal (ε b)) *
+                (if c = d then (1 : ℂ) else sgnVal (ε c) * sgnVal (ε d)) = 1 := by
+              intro ε
+              simp only [if_neg hab, if_neg hcd, ← had, ← hbc]
+              calc sgnVal (ε a) * sgnVal (ε b) * (sgnVal (ε b) * sgnVal (ε a))
+                  = (sgnVal (ε a) * sgnVal (ε a)) * (sgnVal (ε b) * sgnVal (ε b)) := by ring
+                _ = 1 * 1 := by rw [sgnVal_mul_self, sgnVal_mul_self]
+                _ = 1 := one_mul 1
+            simp_rw [this]
+            simp [hcard_sign]
+          · have hcond : ¬((a = b ∧ c = d) ∨ (a = c ∧ b = d) ∨ (a = d ∧ b = c)) := by
+              rintro (⟨h, _⟩ | h | h)
+              · exact hab h
+              · exact h1 h
+              · exact h2 h
+            rw [if_neg hcond]
+            by_cases ha : a ≠ c ∧ a ≠ d
+            · apply hflip a
+              intro ε
+              have hba : b ≠ a := fun h => hab h.symm
+              have hca : c ≠ a := fun h => ha.1 h.symm
+              have hda : d ≠ a := fun h => ha.2 h.symm
+              simp [hab, hcd, hba, hca, hda, Function.update, hsgn_not]
+            · have hb : b ≠ c ∧ b ≠ d := by
+                push_neg at ha
+                by_cases hac : a = c
+                · refine ⟨fun hbc => hab (hac.trans hbc.symm), fun hbd => h1 ⟨hac, hbd⟩⟩
+                · have had : a = d := ha hac
+                  refine ⟨fun hbc => h2 ⟨had, hbc⟩, fun hbd => hab (had.trans hbd.symm)⟩
+              apply hflip b
+              intro ε
+              have hcb : c ≠ b := fun h => hb.1 h.symm
+              have hdb : d ≠ b := fun h => hb.2 h.symm
+              simp [hab, hcd, hcb, hdb, Function.update, hsgn_not]
   simpa [Prod.ext_iff] using hcard r.1 r.2 s.1 s.2
 
 /-- Exact integer identity on every complex 9×9 matrix `X`:
@@ -294,7 +379,8 @@ lemma signCharSum_eq (r s : TwoQ) :
 theorem twirlSum_mul_P2 (X : Matrix TwoQ TwoQ ℂ) :
     twirlSum X * P2 = (8 * Matrix.trace (P2 * X)) • P2 := by
   ext p q
-  simp only [Matrix.mul_apply, twirlSum, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul]
+  rw [Matrix.mul_apply]
+  simp only [twirlSum, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul]
   have hLHS :
       (∑ s : TwoQ, (∑ g : SignedPerm, (pairAction g * X * (pairAction g)ᴴ) p s) * P2 s q) =
       ∑ π : Equiv.Perm (Fin 3), ∑ s : TwoQ,
@@ -474,7 +560,7 @@ theorem twirl_mul_Pminus (X : Matrix TwoQ TwoQ ℂ) :
     twirl X * Pminus = (Matrix.trace (Pminus * X) / 3) • Pminus := by
   unfold twirl Pminus
   rw [Matrix.smul_mul, Matrix.mul_smul, twirlSum_mul_P2, Matrix.smul_mul,
-    Matrix.trace_smul, smul_smul, smul_smul]
+    Matrix.trace_smul, smul_smul, smul_smul, smul_smul]
   congr 1
   simp only [smul_eq_mul]
   ring
@@ -491,7 +577,6 @@ theorem scalar_jensen_rel_entropy {ι : Type*} [Fintype ι]
   let s : Finset ι := Finset.univ.filter (fun j => 0 < a j)
   have hs_sum : ∑ j ∈ s, a j = 1 := by
     rw [← ha_sum]
-    symm
     apply Finset.sum_subset (Finset.filter_subset _ _)
     intro j _ hj
     simp only [s, Finset.mem_filter, Finset.mem_univ, true_and, not_lt] at hj
@@ -581,7 +666,7 @@ theorem e9_regularized_limit :
         push_cast
         field_simp [hm0]
       rw [hval, sub_self, abs_zero]
-      exact div_nonneg hconst_pos.le hn_pos.le
+      exact div_nonneg hconst_pos.le (by positivity)
     · rw [e9_finite_copy_odd m]
       have hdiff : ((m : ℝ) * Real.logb 2 3 + 1) / ((2 * m + 1 : ℕ) : ℝ) - Real.logb 2 3 / 2 =
           (1 - Real.logb 2 3 / 2) / ((2 * m + 1 : ℕ) : ℝ) := by
@@ -591,8 +676,8 @@ theorem e9_regularized_limit :
         ring
       rw [hdiff, abs_of_nonneg (div_nonneg hconst_pos.le hn_pos.le)]
   have hzero : Tendsto (fun n : ℕ => (1 - Real.logb 2 3 / 2) / (n : ℝ)) atTop (nhds 0) := by
-    simpa [div_eq_mul_inv] using (tendsto_const_nhds.mul tendsto_inv_atTop_zero).comp
-      tendsto_natCast_atTop_atTop
+    simpa [div_eq_mul_inv] using ((tendsto_const_nhds (x := 1 - Real.logb 2 3 / 2)).mul
+      tendsto_inv_atTop_zero).comp tendsto_natCast_atTop_atTop
   refine tendsto_iff_norm_sub_tendsto_zero.mpr ?_
   refine squeeze_zero' (Eventually.of_forall fun _ => abs_nonneg _)
     (eventually_atTop.mpr ⟨1, fun n hn => by simpa [Real.norm_eq_abs] using hbound n hn⟩) hzero

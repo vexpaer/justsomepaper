@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang}}
+\title{A hierarchy of necessary right-inverse bounds for simultaneous caustic averages}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 27, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For any fixed $N\ge2$ distinct reciprocal rational rotation numbers $1/q_i$, $q_i\ge3$, the norm of every bounded right inverse of the simultaneous orbit-average map on a near-circular ellipse is bounded below by $c\kappa^{-(N-1)}$ as the ellipse tends to the circle. The proof uses exact harmonic cancellation and a polynomial Vandermonde determinant for invariant densities; it does not assume a bounded right inverse exists. For the triple $(3,4,6)$ we prove the explicit lower bound $4/(3\kappa^2)$ in the physical normal angle for $0<\kappa\le10^{-3}$. A separate elementary cohomological identity clarifies the correct reversing involution when both caustics are non-half-turns. Neither joint surjectivity for $N\ge3$ nor nonlinear persistence is asserted.
+\end{abstract}
+\section{Exact harmonic cancellation}
+Let the squared semiaxes be $1+\kappa,1-\kappa$, and $\sigma$ the normal angle. Write $x=\cos2\sigma$. As in Bialy \cite{bialy} and the preceding fixed-pair calculation \cite{prior}, the normalized invariant density of the $1/q$ caustic is
+\[
+ \rho_q=\frac{w_q}{\langle w_q\rangle},\qquad
+ w_q=[(1+\kappa x)(1-v_q(\kappa)\kappa x)]^{-1/2},
+ \quad v_q=\frac{\lambda_q}{1-\kappa^2-\lambda_q}.
+\]
+Here $\langle\cdot\rangle$ denotes normalized circle mean. The caustic parameter $\lambda_q$ is analytic near zero, is even by axis interchange, and has $\lambda_q(0)=\sin^2(\pi/q)$ (the fixed-pair paper proves this by the implicit function theorem applied to the invariant-angle increment). Thus $v_q(0)=\tan^2(\pi/q)=1+2u_q$, where
+$u_q=(2\cos^2(\pi/q))^{-1}-1$ is strictly decreasing. As the density is analytic in $\kappa$ with uniform Taylor expansions in $\sigma$, the coefficient of $\kappa^\ell$ is a polynomial in $x$ of degree at most $\ell$: both factors expand in powers of $\kappa x$, $v_q$ is analytic, and normalization is scalar. For the highest harmonic $\cos(2j\sigma)$ at order $j\ge1$, scalar normalization and the parameter change contribute only lower harmonics. Since the coefficient of $\cos(2j\sigma)$ in $x^j$ is $2^{1-j}$, its value is
+\[
+ c_j(u)=2^{1-j}[y^j](1+y)^{-1/2}(1-(1+2u)y)^{-1/2}.
+\]
+This polynomial has exact degree $j$, with leading coefficient
+$2^{1-2j}\binom{2j}{j}>0$. Set $c_0=1$.
+
+\begin{theorem}
+For any fixed distinct $q_1,\ldots,q_N\ge3$, write $P_i$ for the orbit-average projection in normal angle onto its invariant range $Z_i$. There are $\epsilon,c>0$ such that every bounded linear right inverse $J$ of $(P_1,\ldots,P_N):L^2\to\prod_i Z_i$ satisfies $\|J\|\ge c\kappa^{-(N-1)}$ for $0<\kappa<\epsilon$. In any one fixed invariant angle the same conclusion holds with possibly different constants.
+\end{theorem}
+\begin{proof}
+Let $a_{ji}(\kappa)$ denote the coefficient of $\cos(2j\sigma)$ in $\rho_{q_i}$, with $a_{0i}=1$. The scaled row $a_{ji}/\kappa^j$ extends analytically at zero with limit $c_j(u_{q_i})$. The $N$-square matrix of these limits for $0\le j<N$ is nonsingular by the polynomial Vandermonde formula (determinant equal, up to transposition, to the product of leading coefficients and all pairwise differences of the $u_{q_i}$). The same holds for the $(N-1)$-square submatrix of the first $N-1$ rows and columns $2,\ldots,N$. Thus with $\gamma_1=1$ there are unique bounded analytic coefficients $\gamma_i(\kappa)$ that cancel the first $N-1$ harmonics \emph{exactly}. Constant leading-order coefficients would not justify cancellation to order $N-1$ in general. Since Taylor polynomials through order $N-2$ belong to the span of these canceled harmonics, the norm of $f=\sum\gamma_i\rho_{q_i}$ is $O(\kappa^{N-1})$; its next scaled harmonic has a nonzero limit by the full Vandermonde determinant.
+
+Each invariant density satisfies $P_i^*\rho_{q_i}=\rho_{q_i}$ in Lebesgue normal angle. Pair $h=J(1,0,\ldots,0)$ against $f$. Since $\gamma_1=1$ and the density has mean one, $\langle h,f\rangle_{L^2}=\|1\|_2^2$. The Cauchy--Schwarz inequality gives the bound. The fixed invariant-angle conjugacy has uniformly bounded Jacobian and inverse Jacobian as $\kappa\to0$, so the norms on the common domain and product ranges are uniformly equivalent. No joint surjectivity is inferred.
+\end{proof}
+\section{An explicit triple estimate}
+For the actual orders $3,4,6$ the exact parameters in \cite{prior} and its triangle predecessor give
+\[
+ v_3=\frac{3}{2\sqrt{1+3\kappa^2}-1},\quad v_4=1,\quad
+ v_6=\frac1{1+2\sqrt{1-\kappa^2}}.
+\]
+In particular $0\le3-v_3\le9\kappa^2$ and $0\le v_6-1/3\le\kappa^2$ on the stated interval. We provide rational remainder bounds for normalized densities. Expand
+\[
+ (1+y)^{-1/2}(1-vy)^{-1/2}
+ =1+D_1(v)y+D_2(v)y^2+D_3(v)y^3+\cdots
+\]
+where $D_1=(v-1)/2,\ D_2=(3v^2-2v+3)/8,\ D_3=(5v^3-3v^2+3v-5)/16$. For $0\le v\le M$, $M\ge1$, every coefficient has absolute value at most $M^j$: use the convolution of the positive coefficients of $(1-y)^{-1/2}$ with themselves, whose sum at each degree is 1. Let $a=D_1(v_0)$, $b=D_2(v_0)$ for the respective $v_0=3,1,1/3$, and put $W=1+ a\kappa x+b\kappa^2 x^2$, $P=1+a\kappa x+b\kappa^2(x^2-1/2)$. At $v_3$, $|D_3|\le7$ (monotonicity on $[0,3]$); $|D_2'|\le2$ (on that interval). Thus
+\[
+ |w_3-W|/\kappa^3\le 4.5+18\kappa+7+81\kappa/(1-3\kappa)<11.61,\quad
+ |\langle w_3\rangle-1-b\kappa^2/2|\le91\kappa^4
+\]
+because odd powers of $x$ have zero mean. At $v_4=1$ the odd coefficients vanish, so the first remainder is bounded by $2\kappa^4$ and the mean error by the same. At $v_6<1$, $|D_2'|\le1/2$ and $|D_3|\le1$; hence the raw error is less than $1.503\kappa^3$ and mean error less than $2\kappa^4$.
+
+For clarity, normalization uses $w-\mu P=(w-W)-(b\kappa^2/2)(P-1)-(\mu-1-b\kappa^2/2)P$, with $\mu=\langle w\rangle$. The displayed constants imply $\mu>0.99999$ for each order. For order 3, $(a,b)=(1,3)$, giving $|\rho_3-P_3|\le14\kappa^3$; order 4 has $(a,b)=(0,1/2)$, giving $|\rho_4-P_4|\le0.01\kappa^3$; order 6 has $(a,b)=(-1/3,1/3)$, giving $|\rho_6-P_6|\le2\kappa^3$. Here the $P_j$ in this paragraph denote Taylor polynomials only. The constants can be checked directly by the preceding normalization identity with $\kappa\le1/1000$ and $|x|\le1$.
+
+The combination of these Taylor polynomials with coefficients $1,-4,3$ is precisely $\kappa^2\cos4\sigma$. Therefore
+\[
+ \frac{\|\rho_3-4\rho_4+3\rho_6\|_2}{\|1\|_2}
+ \le\kappa^2(1/\sqrt2+20.04\kappa)<\tfrac34\kappa^2
+\]
+on the entire interval. Pair against the right inverse at data $(1,0,0)$ as in the preceding theorem. This gives $\|J\|>4/(3\kappa^2)$ with no numerical sampling.
+
+\section{A corrected conditional cohomological identity}
+For two finite-order orientation-preserving circle diffeomorphisms $g_1,g_2$ with periods $Q_1,Q_2$, suppose $Ig_mI=g_m^{-1}$ for reflection $I$, and smooth positive weights $c_m$ satisfy $c_m\circ I=c_m$. Define weighted orbit sums $D_m\eta=\sum_{j=0}^{Q_m-1}(c_m\eta)\circ g_m^j$. With $w=c_1/c_2$, for any $f$ set $\eta=c_2^{-1}(f/w-(f/w)\circ g_2)$. Then $D_2\eta=0$ by telescoping. Put $\gamma=g_2 g_1$ and $\rho=(w\circ g_2^{-1})/w$. Direct substitution and cyclic reindexing give
+\[
+ D_1\eta=\sum_{i=0}^{Q_1-1}\bigl(f-(\rho f)\circ\gamma\bigr)\circ g_1^i.
+\]
+The involution $J=g_2I$ reverses $\gamma$ and $\rho\circ J=1/\rho$:
+these follow immediately from $Ig_mI=g_m^{-1}$ and $w\circ I=w$. If an odd conjugacy $\Psi_2$ identifies $g_2$ with $R_{2\mu_2}$, then $\Psi_2^{-1}J\Psi_2=R_{2\mu_2}I$, not $I$. In the shifted coordinate $\theta_2-\mu_2$ it is exactly reflection, independent of the perturbation. Thus the log cocycle is odd in that shifted coordinate (and stays odd under an odd further conjugacy). This is an algebraic conditional transfer of the half-turn strategy of \cite{competitor}; no conjugacy existence, twist nondegeneracy or Newton--KAM convergence theorem is supplied here. In particular the simultaneous formal compatibility and order-two rotation-sum resonance obstructions remain to be resolved.
+
+\paragraph{Scope and provenance.}
+The preceding two-order theorem supplies the known ellipse geometry and parameter regularity. Gemini2 G2-04 proposed the harmonic-Vandermonde hierarchy and the transfer; independent review repaired the exact cancellation and reflection coordinates and replaced the interval numerics for the triple by rational analytic bounds. Related classical invariant density results are credited; no exhaustive global priority guarantee. The competitor \cite{competitor} addresses half-turn plus $p/q$ and is platform-accepted, not an independently proved two-non-half-turn theorem. The results above are only necessary bounds for fixed ellipses and a conditional algebraic identity, not a positive Sobolev inverse, joint $N$-group surjectivity for $N\ge3$, or a solution of PC-6259. No Lean formalization. AI assistance in discovery, reconstruction and verification.
+\begin{thebibliography}{9}
+\bibitem{bialy} M. Bialy, Mather $\beta$-Function for Ellipses and Rigidity, Entropy 24 (2022), 1600, DOI:10.3390/e24111600.
+\bibitem{prior} X. Wang, Joint unweighted orbit averages of hexagonal and quadrilateral caustics, and all distinct fixed-order pairs near circular ellipses, \href{https://github.com/vexpaer/justsomepaper/tree/3665e11172d8b00ea9e4da6ab75eb1dec382b7d9/papers/ellipse-orbit-average-joint-surjectivity/all-fixed-order-pairs}{fixed version}, 2026.
+\bibitem{competitor} OpenRSI Physics Commons issue \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/8858}{\#8858}, linked proof at \href{https://github.com/sultan11th/physics-commons-research/blob/c15de4f3a5a07fdba2967a06216e2e5801c9c6b3/pc-7649/proof.md}{fixed version}.
+\end{thebibliography}
+\end{document}

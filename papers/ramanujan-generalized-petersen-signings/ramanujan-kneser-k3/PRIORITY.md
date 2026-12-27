@@ -1,0 +1,2 @@
+# Scope and priority
+R21 independent finite certificate for K(8,3) and classification of connected ordinary unsigned Ramanujan Kneser bases (k≥2), using standard Kneser spectrum and earlier odd-graph/K(N,2) signings. Symplectic weighing construction is PRIOR Berman 1977/1978 and Goldberger–Dula (2024), DOI 10.1007/s10801-024-01346-7 §6.1; not claimed as a new family. Scoped P/46, parent E/88 retained. No unrestricted Bilu–Linial claim, Lean or exhaustive priority.

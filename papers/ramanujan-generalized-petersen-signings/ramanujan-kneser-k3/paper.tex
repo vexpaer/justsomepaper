@@ -1,0 +1,72 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang}}
+\title{Strict signing of the remaining ordinary Ramanujan Kneser base}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 27, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Among connected ordinary unsigned Ramanujan Kneser graphs with
+$k\ge3$ and $N-2k\ge2$, only $K(8,3)$ qualifies. An explicit
+signing satisfies $\|S\|<5<6$ by exact positive definiteness.
+Together with the earlier odd-graph and $k=2$ signings this covers
+the connected ordinary unsigned Ramanujan Kneser bases for $k\ge2$.
+A classical symplectic weighing construction is recorded as an
+application, not a newly discovered weighing matrix.
+\end{abstract}
+\section{Classification}
+Set $c=N-2k\ge2$. The ordinary Kneser graph has degree
+$d=\binom{k+c}{k}$, and the largest absolute nontrivial eigenvalue
+is $a=\binom{k+c-1}{k-1}$ by its standard spectrum. The Ramanujan
+condition is $a^2\le4(d-1)$. For $f(k,c)=a^2/d$,
+\[
+ \frac{f(k,c+1)}{f(k,c)}=
+ \frac{(k+c)^2}{(c+1)(k+c+1)}>1,
+ \qquad f(k,2)=\frac{k^2(k+1)}{2(k+2)} .
+\]
+The second expression increases strictly in $k$;
+$f(4,2)=20/3>4$ and $f(3,3)=5>4$. Thus only $(k,c)=(3,2)$
+can qualify; there $d=10,a=6=2\sqrt{d-1}$.
+For $c=1$ the unsigned odd graph is Ramanujan only for $k\le4$,
+although the preceding Round 15 signed all odd graphs. Prior
+Round 20 signed all $K(N,2)$ for $N\ge5$. We make no claim for
+all unsigned non-Ramanujan bases.
+\section{Exact signing}
+Order vertices by lexicographic triples of $\{0,\ldots,7\}$ and
+the 280 unordered disjoint pairs lexicographically by vertex
+index. Use the sign bitstring in the standalone deterministic
+\texttt{verify.py}. Its row-major signed adjacency hash is
+\texttt{5ea3b14df2545ea9b10ff9b6e9d05a7e3}\allowbreak\texttt{6a71b57c5a9cc79e321bc6e00651bca}.
+Bareiss elimination gives 56 strictly positive leading principal
+minors of $25I-S^2$; the determinant is
+\[
+209745292502231926057962220151532874045237691170224997400576.
+\]
+Sylvester's criterion proves $25I-S^2\succ0$ and $\|S\|<5$.
+The exact replay also checks all 2352 finite classification controls.
+\section{Classical symplectic weighing application}
+For odd $q\equiv1\pmod4$ and a nondegenerate alternating form
+$\omega$ on $\mathbb F_q^{2m}$, use projective points and adjacency
+$\omega(u,v)\ne0$. The degree is $d=q^{2m-1}$, with common-neighbor
+number $\mu=q^{2m-2}(q-1)$ by independence of the two linear forms
+at distinct points. Hence $A^2=(d-\mu)I+\mu J$, so the unsigned
+base is Ramanujan. Taking one representative of each point, set
+$S_{uv}=\chi(\omega(u,v))$ with the quadratic character $\chi(0)=0$.
+It is symmetric as $\chi(-1)=1$. Off-diagonal entries of $S^2$
+are the sum over all nonzero vector representatives divided by
+$q-1$; independence gives zero by $\sum_a\chi(a)=0$.
+Diagonal entries are $d$. Thus $S^2=dI$ and $\|S\|=\sqrt d$,
+strictly Ramanujan for $d\ge5$.
+This is the classical projective-space weighing matrix construction
+of Berman (1977, 1978), also treated in Goldberger--Dula (2024),
+\href{https://doi.org/10.1007/s10801-024-01346-7}{DOI};
+the alternating duality amounts to a projective column permutation.
+It is not a novel weighing-matrix identity. The $q\equiv3\pmod4$
+and even-$q$ cases are not included.
+\section*{Scope}
+The new finite $K(8,3)$ certificate and ordinary-family closure are
+the scoped contribution. No general Bilu--Linial theorem or Lean
+proof is asserted. AI-assisted research with an independent integer
+verification.
+\end{document}

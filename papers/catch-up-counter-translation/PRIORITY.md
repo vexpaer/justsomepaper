@@ -19,3 +19,7 @@ December 25–26: [Exact physical odd-interval margins](odd-interval-exact-margi
 Independent Gemini2 v24/v25 reconstruction: symbolic infinite-translation Catch-Up value for arbitrary nonoverlapping adjacent unit pairs is bounded above by −1, 0, −1 at deficits r=m−1,m−2,m−3 with m≥2,2,4; m=3,r=0 at most 1. Exact boundary strategies and canonical gap correction, 150 boundary and 102 auxiliary exact minimax checks. Not equality at all spacings, finite physical a=1, or general middle sign; C-154 credited, no Lean. Provisional P/56 (difficulty and originality each +1).
 
 [PDF](adjacent-pair-residual-boundaries/paper.pdf) · [TeX](adjacent-pair-residual-boundaries/paper.tex) · [Scope and priority](adjacent-pair-residual-boundaries/PRIORITY.md) · [Verification](adjacent-pair-residual-boundaries/)
+
+## Four unit pairs with separated gaps (v35) — December 27, 2026
+
+See [scope and references](four-unit-pair-separated-gap/PRIORITY.md) and [manuscript](four-unit-pair-separated-gap/paper.pdf). Repaired exact draw proof for u1≥3,u2≥u1+2,u3≥2u2+1,u4≥u3+2, arbitrary unbounded gaps; opening u1+1 nonloss. 560 games plus 560 openings. A/71 retained. Priority remains provisional, scoped to the explicitly proved results.

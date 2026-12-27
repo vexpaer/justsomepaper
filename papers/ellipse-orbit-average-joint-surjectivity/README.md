@@ -27,3 +27,9 @@ For every fixed real s>1, simultaneous triangular and quadrilateral orbit-averag
 ## December 26 — All distinct fixed-order pairs
 
 [PDF](all-fixed-order-pairs/paper.pdf) · [TeX](all-fixed-order-pairs/paper.tex) · [Priority](all-fixed-order-pairs/PRIORITY.md) · [Verification](all-fixed-order-pairs/). Gemini2 G2-04 independently reconstructed and generalized: for every fixed distinct q,r≥3, actual near-circular ellipse joint (1/q,1/r) unweighted L² averages surject onto invariant product spaces for sufficiently small κ>0, with optimal right-inverse norm Θ_{q,r}(1/κ); explicit hexagon–quadrilateral pair 2/κ≤opt≤26/κ for κ≤.001. Exact confocal geometry, analytic IFT, nonzero anchored commutator and weighted-to-unweighted Riesz estimate; 45 rational inequalities verified. General pair L² only, not Sobolev tame inverse or nonlinear persistence. Provisional E/75 (19/18/12/15/6/5, reach +1 for all distinct fixed-order pairs; other axes unchanged); no Lean.
+
+## Simultaneous N-group right-inverse lower bound — December 27, 2026
+
+[Manuscript](simultaneous-ngroup-lower-bound/paper.pdf) · [TeX](simultaneous-ngroup-lower-bound/paper.tex) · [Scope and priority](simultaneous-ngroup-lower-bound/PRIORITY.md) · [Verification](simultaneous-ngroup-lower-bound/).
+
+Any fixed N≥2 distinct reciprocal caustics q_i≥3, necessary inverse norm Ω(κ^{−(N−1)}) if inverse exists; triple (3,4,6) >4/(3κ²), κ≤.001. Conditional, no N≥3 surjectivity. Local A/68, parent E/75 retained. No Lean verification or general-conjecture claim.

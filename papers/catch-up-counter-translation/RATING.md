@@ -48,3 +48,7 @@ December 26 reassessment: Gemini2 v33 independently extended: arbitrary separate
 ## December 26 — Four unit pairs endpoint criterion
 
 [PDF](four-unit-pair-endpoint-criterion/paper.pdf) · [TeX](four-unit-pair-endpoint-criterion/paper.tex) · [Priority](four-unit-pair-endpoint-criterion/PRIORITY.md) · [Verification](four-unit-pair-endpoint-criterion/). Gemini2 v34 independently strengthened: four disjoint unit pairs with lower endpoints u1<u2<u3<u4 and gaps≥2 have exact tied value zero and maximal opening nonloss whenever 3u1≥2u4+1 (incoming 4u1≥3u4). New region beyond previous common-translation cutoff; 6,249 independent whole-turn games, 4,565 beyond incoming and 3,609 outside old translation, four exact auxiliary obstruction values. General four/all-even pairs and seventh endpoint still open, no Lean. A/71 retained.
+
+## Four unit pairs with separated gaps (v35) — December 27, 2026
+
+Repaired exact draw proof for u1≥3,u2≥u1+2,u3≥2u2+1,u4≥u3+2, arbitrary unbounded gaps; opening u1+1 nonloss. 560 games plus 560 openings. A/71 retained. [Evidence](four-unit-pair-separated-gap/). No Lean; no O admission or general conjecture resolution.

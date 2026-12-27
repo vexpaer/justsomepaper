@@ -17,3 +17,7 @@ December 25–26: [Irregular ordinary line graphs and Krausz-three maximum degre
 Independent R11 reconstruction: every cyclic Latin-square graph of order r≥2 admits a signing of norm≤2√(3r−4), with unsigned Ramanujan range r≤16. Eight missing orders filled by exact integer PSD, K4 direct, plus three concrete cyclic Steiner block graphs; twelve exact witness matrices, repaired rational LDL and exact unsigned spectra, 1,458 length-four walk controls. Standard incidence Gram credited, mixed-clique moment corrected to odd incidence rather than all mixed walks. Not all Latin squares or general Bilu–Linial; no Lean. E/79 retained.
 
 [PDF](cyclic-latin-square-all-orders/paper.pdf) · [TeX](cyclic-latin-square-all-orders/paper.tex) · [Scope and priority](cyclic-latin-square-all-orders/PRIORITY.md) · [Verification](cyclic-latin-square-all-orders/)
+
+## Ramanujan Kneser k≥3 (R21) — December 27, 2026
+
+See [scope and references](ramanujan-kneser-k3/PRIORITY.md) and [manuscript](ramanujan-kneser-k3/paper.pdf). K(8,3) explicit norm<5<6, 56 exact positive Bareiss minors, 2352 classification controls. Combined previous families closes ordinary Ramanujan Kneser bases k≥2, not general Bilu–Linial. Local P/46; parent E/88 retained. Prior symplectic construction credited. Priority remains provisional, scoped to the explicitly proved results.

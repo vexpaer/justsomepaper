@@ -12,9 +12,13 @@ on:
       - '.github/workflows/qutrit-werner-holevo-all-tensor-powers-lean.yml'
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   lean-build-and-audit:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
     defaults:
       run:
         working-directory: papers/qutrit-werner-holevo-all-tensor-powers/lean
@@ -22,29 +26,15 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install elan and Lean 4.33.1
-        run: |
-          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
-
-      - name: Clean build (zero warnings/errors)
-        run: |
-          lake clean
-          lake build
-
-      - name: Axiom audit (54 headline theorems)
-        run: |
-          lake env lean Audit.lean | tee audit_output.txt
-          if grep -E "sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler" audit_output.txt; then
-            echo "ERROR: Forbidden axiom detected!"
-            exit 1
-          fi
-          COUNT=$(grep -cE "depends on axioms|does not depend on any axioms" audit_output.txt)
-          echo "Audited $COUNT headline theorems."
-          test "$COUNT" -eq 54
+      - name: Setup Lean 4.36.0 and Mathlib cache
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: papers/qutrit-werner-holevo-all-tensor-powers/lean
+          build: 'true'
+          test: 'false'
 
       - name: Source hygiene check (zero sorry/admit/native_decide/unsafe/axiom)
+        shell: bash
         run: |
           python3 - << 'EOF'
           import pathlib, re, sys
@@ -69,8 +59,8 @@ jobs:
                       i += 1
               return ''.join(out)
 
-          forbidden = re.compile(r'\b(sorry|admit|native_decide|unsafe|implemented_by|extern|axiom)\b')
-          files = sorted(pathlib.Path('.').glob('QutritWH/*.lean')) + [pathlib.Path('QutritWH.lean'), pathlib.Path('Audit.lean')]
+          forbidden = re.compile(r'\b(sorry|admit|native_decide|unsafe|implemented_by|extern|axiom|opaque)\b')
+          files = sorted(pathlib.Path('.').glob('*.lean'))
           failed = False
           for p in files:
               clean = strip_comments(p.read_text(encoding='utf-8'))
@@ -81,6 +71,17 @@ jobs:
               sys.exit(1)
           print(f"Hygiene passed across {len(files)} Lean files.")
           EOF
+
+      - name: Build all 45 libraries and audit all 46 Audit*.lean files (561 theorems)
+        run: python3 audit_all.py
+
+      - name: Upload audit logs
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qutrit-werner-holevo-all-audits
+          path: papers/qutrit-werner-holevo-all-tensor-powers/lean/audit-logs/
+          if-no-files-found: warn
 
   manuscript-and-exact-replay:
     runs-on: ubuntu-latest

@@ -17865,17 +17865,21 @@ theorem thm_small_normalized {m : ℕ} (nc : NormalizedCounterexample m)
           rw [← Real.exp_nat_mul]; norm_num
         rw [h1]
         exact lt_trans (pow_lt_pow_left₀ he1 (Real.exp_pos 1).le (by norm_num)) hpow23
-      have hlog_mono : Real.log ((10 : ℝ) ^ 3500) ≤ Real.log ((m + 1 : ℕ) : ℝ) :=
-        Real.log_le_log (pow_pos (by norm_num : (0 : ℝ) < 10) 3500) hm_ge
-      rw [Real.log_pow] at hlog_mono
-      push_cast at hlog_mono
+      have hlog_mono : (3500 : ℝ) * Real.log 10 ≤ Real.log ((m + 1 : ℕ) : ℝ) := by
+        have h := Real.log_le_log (by positivity : (0 : ℝ) < (10 : ℝ) ^ 3500) hm_ge
+        rw [Real.log_pow] at h
+        push_cast at h
+        exact h
       have hlog10 : (23 : ℝ) < 10 * Real.log 10 := by
         have h10 : ((10 : ℕ) : ℝ) * Real.log 10 = Real.log ((10 : ℝ) ^ 10) :=
           (Real.log_pow 10 10).symm
         push_cast at h10
-        rw [h10, Real.lt_log_iff_exp_lt (pow_pos (by norm_num : (0 : ℝ) < 10) 10)]
+        rw [h10, Real.lt_log_iff_exp_lt (by positivity : (0 : ℝ) < (10 : ℝ) ^ 10)]
         exact hexp23
-      linarith only [hlog_mono, hlog10]
+      calc (8050 : ℝ) = 350 * 23 := by norm_num
+        _ < 350 * (10 * Real.log 10) := by linarith only [hlog10]
+        _ = 3500 * Real.log 10 := by ring
+        _ ≤ Real.log ((m + 1 : ℕ) : ℝ) := hlog_mono
     have ht53 := small_offset_t53 nc hr_hi
     dsimp only at ht53
     have hR2_lt : (m : ℝ) * r ^ 2 < 6400 := by
@@ -18345,9 +18349,13 @@ theorem no_normalized_counterexample {m : ℕ}
       have heq : (10 : ℝ) ^ 3400 * (10 : ℝ) ^ 100 = (10 : ℝ) ^ 3500 :=
         (pow_add (10 : ℝ) 3400 100).symm.trans
           (congrArg ((10 : ℝ) ^ ·) (by omega : 3400 + 100 = 3500))
-      linarith only [hA1, hmul, heq]
+      calc (10 : ℝ) ^ 3400 + 1 ≤ (10 : ℝ) ^ 3400 + (10 : ℝ) ^ 3400 := add_le_add_left hA1 _
+        _ = (10 : ℝ) ^ 3400 * 2 := (mul_two _).symm
+        _ ≤ (10 : ℝ) ^ 3400 * (10 : ℝ) ^ 100 := hmul
+        _ = (10 : ℝ) ^ 3500 := heq
     have hcast : ((m + 1 : ℕ) : ℝ) = (m : ℝ) + 1 := by push_cast; ring
-    linarith only [hpow, hm_ge, hcast]
+    have h1 : (10 : ℝ) ^ 3400 + 1 ≤ (m : ℝ) + 1 := hpow.trans (hm_ge.trans_eq hcast)
+    exact le_of_add_le_add_right h1
   by_cases h1 : ‖nc.z 0 - nc.b‖ ≤ (1 / 2000 : ℝ)
   · exact thm_small_normalized nc hm_ge h1
   · push Not at h1

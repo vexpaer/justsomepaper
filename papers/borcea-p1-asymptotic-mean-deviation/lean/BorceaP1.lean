@@ -17868,7 +17868,8 @@ theorem thm_small_normalized {m : ℕ} (nc : NormalizedCounterexample m)
       have hlog_mono : (3500 : ℝ) * Real.log 10 ≤ Real.log ((m + 1 : ℕ) : ℝ) := by
         have h := Real.log_le_log (by positivity : (0 : ℝ) < (10 : ℝ) ^ 3500) hm_ge
         rw [Real.log_pow] at h
-        push_cast at h
+        have h3500 : ((3500 : ℕ) : ℝ) = (3500 : ℝ) := by norm_num
+        rw [h3500] at h
         exact h
       have hlog10 : (23 : ℝ) < 10 * Real.log 10 := by
         have h10 : ((10 : ℕ) : ℝ) * Real.log 10 = Real.log ((10 : ℝ) ^ 10) :=
@@ -18349,13 +18350,11 @@ theorem no_normalized_counterexample {m : ℕ}
       have heq : (10 : ℝ) ^ 3400 * (10 : ℝ) ^ 100 = (10 : ℝ) ^ 3500 :=
         (pow_add (10 : ℝ) 3400 100).symm.trans
           (congrArg ((10 : ℝ) ^ ·) (by omega : 3400 + 100 = 3500))
-      calc (10 : ℝ) ^ 3400 + 1 ≤ (10 : ℝ) ^ 3400 + (10 : ℝ) ^ 3400 := add_le_add_left hA1 _
-        _ = (10 : ℝ) ^ 3400 * 2 := (mul_two _).symm
-        _ ≤ (10 : ℝ) ^ 3400 * (10 : ℝ) ^ 100 := hmul
-        _ = (10 : ℝ) ^ 3500 := heq
+      have hstep : ∀ {A B : ℝ}, 1 ≤ A → A * 2 ≤ B → A + 1 ≤ B := fun h1 h2 => by linarith
+      exact hstep hA1 (hmul.trans_eq heq)
     have hcast : ((m + 1 : ℕ) : ℝ) = (m : ℝ) + 1 := by push_cast; ring
-    have h1 : (10 : ℝ) ^ 3400 + 1 ≤ (m : ℝ) + 1 := hpow.trans (hm_ge.trans_eq hcast)
-    exact le_of_add_le_add_right h1
+    have hstep2 : ∀ {A B C : ℝ}, A + 1 ≤ B → B ≤ C + 1 → A ≤ C := fun h1 h2 => by linarith
+    exact hstep2 hpow (hm_ge.trans_eq hcast)
   by_cases h1 : ‖nc.z 0 - nc.b‖ ≤ (1 / 2000 : ℝ)
   · exact thm_small_normalized nc hm_ge h1
   · push Not at h1

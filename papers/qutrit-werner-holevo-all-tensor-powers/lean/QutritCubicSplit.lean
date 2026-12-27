@@ -190,6 +190,7 @@ private theorem ePair_contract_last (r s u v : Coord) :
   have heps (a b c d : Fin 3) :
       (∑ k : Fin 3, eps a.val b.val k.val * eps c.val d.val k.val) =
         (if a=c ∧ b=d then 1 else 0) - (if b=c ∧ a=d then 1 else 0) := by
+    simp only [Fin.sum_univ_three]
     revert a b c d; decide
   rw [Fintype.sum_prod_type, ← heps, ← heps]
   unfold ePair

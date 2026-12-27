@@ -1,0 +1,143 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.78in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\diag}{\operatorname{diag}}
+\hypersetup{hidelinks,pdfauthor={Ximing Wang},pdftitle={Arbitrary-period sliding-window Smith forms}}
+\title{Arbitrary-Period Sliding-Window Smith Forms\\via Two-Jump Cyclic Minors}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 28, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+The full-period hypothesis in the previous two-axis window calculation is removed. On each relative-permutation orbit, every cross minor of the rational weighted geometric-sum coupling admits an exact bordered two-sparse determinant formula, including all signed cancellations. This yields all integer Smith invariants via finite determinantal-divisor minima. Each selected $j$-minor is evaluated in $O(j^2)$ arithmetic operations after forming geometric sums, independent of the number of revolutions. For an integral monomial cycle the uncoupled geometric sum moreover has a closed Smith form in terms of $\gcd(L,k)$ and its monodromy, including singular cases. At primes with uniform diagonal valuations and integral relative weights this gives a closed local two-block formula. This is a finite algebraic supplement, not a numerical transcendence theorem.
+\end{abstract}
+
+\section{Orbit reduction and the geometric sum}
+Retain the two-axis monomial reduction of the preceding window papers \cite{quartic,full}. Let $X,Z,B,Y$ be nonsingular integral monomial matrices with the commuting hypotheses there: $XZ=ZX$, $B,Y$ in the common centralizer, and $BY=YB$. Set
+\[
+ H=\begin{pmatrix}-X^{-1}&0\\B&-Z^{-1}\end{pmatrix},
+ \qquad A=XZ^{-1},\qquad k=r-2\ge1.
+\]
+After the previous unit-triangular reduction and row/column permutations, the nonunit residual of the width-$r$ window is a direct sum over the cycles of the permutation of $A$, of blocks
+\[
+ T=\begin{pmatrix}\diag(a_i)&0\\ C&\diag(b_i)\end{pmatrix},
+ \qquad C=D F_k(A),\qquad F_k(t)=\sum_{v=0}^{k-1} t^v.
+\tag{1}
+\]
+Here $D$ is a nonsingular diagonal matrix and $a_i,b_i$ are nonzero integers; $C$ is integral. On a cycle of length $L$, relabel so $Ae_i=w_i e_{i+1}$ (indices modulo $L$), with nonzero rational $w_i$. Write $c=\prod_i w_i$, $d=\gcd(k,L)$ and $h=k/d$. Let $g_h(z)=1+z+\cdots+z^{h-1}$.
+
+The characteristic polynomial of $A$ is $t^L-c$. Over $\Q$, if $c\ne1$,
+\[
+ \det F_k(A)=\frac{(1-c^h)^d}{1-c}.
+\tag{2}
+\]
+Indeed $A^k$ consists of $d$ cycles of length $L/d$ with monodromy $c^h$, and $(I-A)F_k(A)=I-A^k$. The rank follows from common roots of $t^L-c$ and $F_k(t)$ (all roots of $t^L-c$ are simple): it is $L-d+1$ when $c=1$, $L-d$ when $c=-1$ and $h$ is even, and $L$ otherwise. In the case $c=1,d=1$, the determinant is $k$: the nontrivial $L$th roots are permuted by the $k$th power, so their quotient products cancel. In all remaining singular cases it is zero. Formula (2) and the ranks already cover non-full periods; we next compute all minors.
+
+\section{Closed geometric Smith factors}
+\begin{theorem}[Geometric sum on an integral cycle]\label{unit}
+Let the weights $w_i$ be nonzero integers. The nonnegative Smith diagonal of $F_k(A)$ is, up to associates,
+\[
+ \underbrace{1,\ldots,1}_{L-d},
+ \quad g_h(c),\quad
+ \underbrace{c^h-1,\ldots,c^h-1}_{d-1}.
+\tag{3}
+\]
+Zeros are allowed, and signs are discarded. The analogous claim holds locally over $\Z_{(p)}$ when all $w_i$ belong to $\Z_{(p)}$.
+\end{theorem}
+\begin{proof}
+For a prime $p$ with $c$ nonunit in $R=\Z_{(p)}$, the reduction of $A$ modulo $p$ is nilpotent because $A^L=cI$. Its geometric sum is invertible over $R$, and all the displayed factors are units there.
+
+Otherwise all $w_i$ are units in $R$. Diagonal conjugation gives a companion cycle $S_c$ with all weights 1 except the wrap weight $c$. Multiplication by $F_k(t)$ on $R[t]/(t^L-c)$ presents its cokernel, a standard companion-ring description \cite{NW21,NW25}. Since $c$ is a unit, we can use Laurent polynomials. Choose integers $u,v$ satisfying $u L/d+v k/d=1$. The relation $F_k(t)=0$ implies $t^k=1$. In the Laurent ring,
+\[
+ (t^L-c,t^k-1)=(t^d-c^u,\ c^h-1).
+\]
+Indeed the first pair implies both displayed relations by B\'ezout, and the reverse follows by raising $t^d=c^u$ to $L/d$ and $h$ modulo $c^h-1$. Hence adjoining $F_k$ to either ideal gives the same module. Pass to $R'=R/(c^h-1)$, where the module has basis $1,t,\ldots,t^{d-1}$ before imposing
+\[
+ F_k(t)=F_d(t)\,g_h(c^u),\qquad t^d=c^u.
+\]
+In $R'$, the exponents $uj$ permute the residues modulo $h$ (for $h=1$ the sum is one), so $g_h(c^u)=g_h(c)$. For a cycle of order $d$ with wrap $z=c^u$, the matrix of $F_d$ has entries $1$ on and below the diagonal, $z$ above it. Subtract each preceding row from its successor in reverse order. The first row starts with 1, and every other row is zero except its diagonal $1-z$. Column elimination of the remaining first-row entries diagonalizes it to $1,1-z,\ldots,1-z$ over any ring. Thus multiplication by $g_h(z)F_d$ is equivalent over $R'$ to $g_h(c)$ and $d-1$ zeros, since $g_h(z)(1-z)=1-z^h=0$ there.
+Lifting the quotient as an $R$-module gives
+\[
+ R/(g_h(c))\ \oplus\ (R/(c^h-1))^{d-1}.
+\]
+The first relation indeed divides the second. The remaining $L-d$ factors are units. This includes $R'=R$ when $c^h=1$. All local Smith factors agree with (3), proving also the asserted global integer form.
+\end{proof}
+
+\begin{corollary}[Uniform endpoint valuations]
+In (1), fix a prime $p$, let $v_p$ be its valuation with $v_p(0)=+\infty$, and suppose all $w_i$ are $p$-integral and the entries of each of the three diagonals $a,b,D$ have a common valuation, respectively $\alpha,\beta,\gamma$. Let $e_i$ be the valuations of (3). The $2L$ local exponents of $T$ are the sorted union of the pairs
+\[
+ m_i=\min(\alpha,\beta,\gamma+e_i),\qquad
+ \alpha+\beta-m_i .
+\tag{4}
+\]
+\end{corollary}
+\begin{proof}
+Units on the diagonal blocks can be removed by row and column scaling; absorb the diagonal units of $D$ into the lower rows and compensate in the right columns. The remaining cross matrix is $p^\gamma F_k(A)$ with both endpoint blocks scalar. Use a Smith reduction $P F_k(A) Q$ on the lower rows and upper columns; compensate by $Q^{-1}$ on the upper rows and $P^{-1}$ on the right columns. The scalar endpoint blocks are unchanged. The result is a direct sum of two-by-two lower triangular blocks, whose minimum entry valuation and determinant valuation give (4). The proof over the local fraction field also covers an initially negative $\gamma$ when the coupling remains integral, although no such extension is needed here.
+\end{proof}
+
+\section{Arbitrary rational weights: exact two-jump minors}
+Uniformity of valuations is not automatic in the window model. We therefore give an exact formula for every selected minor, without local integrality of $A$. Write $k=qL+s$, $0\le s<L$, $G=g_q(c)$ with $g_0=0$. Define $u_0=1$ and $u_i=w_0\cdots w_{i-1}$ for $i>0$. Then $A=U S_c U^{-1}$ for $U=\diag(u_i)$, and
+\[
+ M_{ij}=(F_k(S_c))_{ij}=
+ c^{[i<j]}\left(G+c^q[(i-j)\bmod L<s]\right).
+\tag{5}
+\]
+The powers contributing to one entry are exactly the nonnegative integers congruent to $(i-j)\bmod L$ below $k$. For $s>0$ the column indexed by $j$ has at most two jumps as the row index increases from zero to $L-1$. At $i=j$ the jump is $1$ (if $j>0$), because $G+c^q-cG=1$. At $i=(j+s)\bmod L$ the jump is $-c^{q+[j+s\ge L]}$ when this index is positive. A jump at zero is already included in the initial entry. For $s=0$ there is only a jump $(1-c)G$ at $j>0$.
+
+\begin{theorem}[Bordered two-sparse minor formula]\label{minor}
+For sorted equal-size index sets $I,J$, $|I|=|J|=m>0$, let $N$ be formed from $M_{I,J}$ by retaining its first row and replacing every other row by its difference with the preceding original row. Then
+\[
+ \det C_{I,J}=\left(\prod_{i\in I}D_{ii}u_i\right)
+ \left(\prod_{j\in J}u_j^{-1}\right)
+ \sum_{t=1}^{m}(-1)^{1+t}N_{1t}\det N_{\widehat 1,\widehat t}.
+\tag{6}
+\]
+Each matrix $N_{\widehat 1,\widehat t}$ has at most two nonzero entries per column. Its determinant is a product of forced-entry weights and alternating-cycle binomials (with an overall permutation sign), or zero. Each selected cross minor (6) requires $O(m^2)$ arithmetic operations after computing $G,c^q$ and the $u_i$; arithmetic cost counts exact field operations, not bit length.
+\end{theorem}
+\begin{proof}
+Since $C=DUMU^{-1}$, factor the indicated row and column factors. The row differences have unit triangular change matrix. A difference row sums only jumps in the half-open interval between its two selected indices, so each column has at most two nonzero differences, including the possibility that the two jumps cancel in one interval. Laplace expansion gives (6).
+
+For any remaining square matrix build the bipartite support graph, with one vertex for each row and each column and an edge carrying its nonzero entry. Isolated vertices imply determinant zero. Repeatedly peel a row or column of degree one: any perfect matching is forced to use its unique neighbor, so record this entry and delete its two endpoints. If isolated vertices appear, again the determinant is zero. Upon termination, every residual vertex has degree at least two. Every column has degree at most two, and the residual graph has the same number of row and column vertices. Thus every row also has degree two, and every component is an even alternating cycle. For a component of $b$ rows let $P,Q$ be the products of its two alternating matchings. Their determinant terms differ in sign by $(-1)^{b-1}$, the sign of a $b$-cycle. Choose one base matching per component and the forced entries, compute its global permutation sign, and multiply the forced entries by $P+(-1)^{b-1}Q$ for each component. This retains genuine sign cancellation; it does not replace the valuation of a sum by a minimum.
+
+The peeling and cycle walk can be performed with adjacency lists and a leaf queue in linear arithmetic operations in $m$; compute the base permutation sign by counting its cycles, also linearly. The $m$ sparse determinants thus cost $O(m^2)$. Formula (5) and row differences can be formed directly in $O(m^2)$ field operations, or by locating each of the two jumps in the sorted selected rows. The geometric sums use scalar exponentiation; no loop over the $q$ periods is needed.
+\end{proof}
+
+\begin{corollary}[All local invariant factors, arbitrary period]
+For the block $T$ in (1), let $F^{I,J}_t$ be the sum of the $t$ smallest valuations in the multiset of all $a_j,b_i$, excluding $a_j$ for $j\in J$ and $b_i$ for $i\in I$, with impossible choices assigned $+\infty$. Then its $h$th local determinantal valuation is
+\[
+ \Delta_h=\min_{0\le m\le L}\min_{|I|=|J|=m}
+ \bigl(v_p(\det C_{I,J})+F^{I,J}_{h-m}\bigr).
+\tag{7}
+\]
+Use (6) for the nonempty cross minors and 1 for the empty minor; local exponents are $\Delta_h-\Delta_{h-1}$.
+\end{corollary}
+\begin{proof}
+As in the prior full-period formula, selected top rows and bottom columns force their diagonal entries. After expansion the remaining bottom rows and top columns form a cross minor of equal size $m$. Conversely each such minor and permitted additional diagonal positions produce a minor of $T$. Minimize over the additional positions by the sorted valuation list. The formula is exact for all partial and full periods. It does enumerate the selected subsets; no polynomial bound on the total computation of (7) is asserted. The previous cubic-time full-period method remains preferable in its narrower regime.
+\end{proof}
+
+\section{Verification and scope}
+The accompanying exact script verifies 3,024 integral geometric Smith forms, 22,896 cross minors (including 9,364 zero minors) on 90 signed rational weighted examples, 270 prime spectra, 200 uniform local block spectra, and 22 distinct actual partial-period window products (93,178 matrix entries, 44 independently replayed prime spectra and four ordinary full Smith reductions). It also compares local modular elimination of the original full window against the orbit calculation. For a concrete obstruction, let $C_j(z)$ be the $j$-cycle with unit weights except wrap weight $z$, and put $X=C_2(2)\otimes I_3$, $Z=I_2\otimes C_3(8)$. At $r=9$, the orbit length is $6$, while $k=7$. Define $U_0=\sum_{i=0}^{r-1}E_{i,i+1}$ and $U_1=\sum_{i=0}^{r-1}E_{i+1,i+2}$ in order $r+2$ (zero-based indices). The actual integer window
+\[
+ W=(I_{r+2}\otimes X+U_0\otimes I_6)
+   (I_{r+2}\otimes Z+U_1\otimes I_6)
+\]
+has order $66$. Ordinary integer Smith reduction gives the following multiplicities of $2$-adic exponents, distinct from the putative diagonal block spectrum with the $54$ known unit factors:
+\[
+\begin{array}{c|rrrrrrrr}
+e&0&5&7&8&9&10&12&13\\\hline
+W&54&4&1&1&1&3&1&1\\
+\text{diagonal}&54&4&0&2&2&2&1&1
+\end{array}
+\]
+Both determinant valuations equal 99. This additional full Smith check confirms a non-full and non-quartic period counterexample. The proofs do not depend on those experiments. The contribution above extends the preceding quartic and full-period formulas without a generic noncancellation or uniform-valuation hypothesis in (6)--(7). The companion-ring method and usual Smith determinantal divisors are established algebraic tools; the new weighted finite-window calculation is distinct. This does not repair the original false numerical field bound, prove an unrestricted Tate-grid assertion, or establish a general Schanuel conjecture.
+
+\begin{thebibliography}{9}
+\bibitem{quartic} X. Wang, \emph{Quartic cyclic matching Smith forms}, JustSomePaper, Dec. 27, 2026. \href{https://github.com/vexpaer/justsomepaper/tree/main/papers/varying-moduli-non-split-semi-elliptic/quartic-window-smith}{Repository}.
+\bibitem{full} X. Wang, \emph{Full-Period Sliding-Window Smith Forms via Complementary Cycle Minors}, JustSomePaper, Dec. 27, 2026. \href{https://github.com/vexpaer/justsomepaper/tree/main/papers/varying-moduli-non-split-semi-elliptic/full-period-window-smith}{Repository}.
+\bibitem{NW21} V. Noferini and G. Williams, Matrices in companion rings, Smith forms, and the homology of 3-dimensional Brieskorn manifolds, \emph{J. Algebra} 587 (2021), 1--19. \href{https://doi.org/10.1016/j.jalgebra.2021.07.018}{doi:10.1016/j.jalgebra.2021.07.018}.
+\bibitem{NW25} V. Noferini and G. Williams, Smith forms of matrices in Companion Rings, with group theoretic and topological applications, \emph{Linear Algebra Appl.} 708 (2025), 372--404. \href{https://arxiv.org/abs/2408.08662}{arXiv:2408.08662}.
+\end{thebibliography}
+\end{document}

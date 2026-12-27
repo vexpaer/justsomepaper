@@ -1,0 +1,27 @@
+integral geometric Smith cases 3024
+rational weighted cases 90 rank-deficient 14 cross minors 22896 zero minors 9364 prime spectra 270
+uniform local block Smith 200
+actual window 2 2 2 2 3 20
+actual window 2 2 2 2 5 28
+actual window 2 2 2 -2 3 20
+actual window 2 2 2 -2 5 28
+actual window 2 3 2 8 7 54
+actual window 2 3 2 8 9 66
+actual window 2 3 2 8 13 90
+actual window 2 3 4 8 7 54
+actual window 2 3 4 8 9 66
+actual window 2 3 4 8 13 90
+actual window 2 3 2 3 7 54
+actual window 2 3 2 3 9 66
+actual window 2 3 2 3 13 90
+actual window 3 3 -2 2 4 54
+actual window 3 3 -2 2 6 72
+actual window 3 3 -2 2 7 81
+actual window 3 3 2 2 4 54
+actual window 3 3 2 2 6 72
+actual window 3 3 2 2 7 81
+actual window 2 3 4 2 7 54
+actual window 2 3 4 2 9 66
+actual window 2 3 4 2 13 90
+actual partial-period windows 22 entries 93178 prime spectra 44 ordinary full Smith 4
+66-row width-nine full integer counterexample {0: 54, 5: 4, 7: 1, 8: 1, 9: 1, 10: 3, 12: 1, 13: 1} vs {0: 54, 5: 4, 8: 2, 9: 2, 10: 2, 12: 1, 13: 1}

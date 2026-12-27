@@ -186,3 +186,6 @@ December 26: [Mixed-scalar sliding-window forms](mixed-scalar-window-smith/PRIOR
 December 27: [Cubic monomial window Smith forms](cubic-window-smith/PRIORITY.md) credit the classical determinantal-divisor formula, the Noferini–Williams companion-ring theory, and the prior corner/parity results. The new scope is the monomial permutation gauge, exact interval criterion, safe multiplier residues, and one-pair correction at every prime; limited novelty search, no general numerical claim.
 
 December 27: [Full-period sliding-window Smith forms](full-period-window-smith/PRIORITY.md) credit prior all-power orbit decomposition, classical Jacobi complementary minors and Smith theory; distinct new full-period trichotomy, decorated cycle formula and width-eight obstruction. Targeted search, no exhaustive priority or numerical Schanuel claim.
+
+
+December 28: [Arbitrary-period sliding-window Smith forms](arbitrary-period-window-smith/PRIORITY.md) credits prior orbit reduction, classical companion-ring and weighted determinant theory. New weighted two-jump extraction for all periods, specialization of geometric Smith factors and an actual width-nine counterexample; no exhaustive priority or numerical repair.

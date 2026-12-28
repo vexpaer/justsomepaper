@@ -1,0 +1,1 @@
+SL2 matrices 148392 classified exact-order elements 1238 capacity floor checks 6160

@@ -1,0 +1,42 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\title{Prime-order symplectic Clifford capacities over odd composite rings}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 28, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+A complete odd-dimensional prime-order local classification gives an explicit Weyl Fourier-support capacity bound, including the noncanonical congruence-kernel and canonical trace-minus-one order-three components. The theorem unifies the pure and mixed local cases without assuming an unsupported even-dimensional phase convention. These are partial stabilizer constraints, not a solution of the full SIC conjecture.
+\end{abstract}
+For odd $A$, use exact symplectic covariance $U_FD_vU_F^*=D_{Fv}$ for Weyl operators $D_v$ and a symplectic Clifford $U_F$ with $F\in SL_2(\mathbb Z/A)$. If a rank-one projector $P$ is stabilized by $D_bU_F$ assume $|\operatorname{tr}(D_vP)|\le(AQ+1)^{-1/2}$ for nonzero $v$ and integer $Q\ge0$.
+\begin{lemma}
+Put $s=|\mathrm{im}(F-I)|>1$. Then $AQ\le s+2\sqrt s$. If the Weyl support of $D_bU_F$ omits the identity, the stronger bound $AQ\le s-1$ holds.
+\end{lemma}
+\begin{proof}
+The coefficients $\operatorname{tr}(D_w^*U_F)$ vanish unless $w\in\ker(F-I)^\perp$, since conjugation by fixed Weyl operators otherwise multiplies the trace by a nontrivial character. Exact covariance and Weyl multiplication show their magnitudes are translation invariant under $\mathrm{im}(F-I)=\ker(F-I)^\perp$ (inclusion by symplecticity and equality by finite group cardinalities). Hence on that support they have constant magnitude $A/\sqrt s$ by Hilbert--Schmidt orthogonality. A displacement translates the support without affecting magnitudes. The stabilized projector is an eigenline; expanding its expectation in the Weyl basis gives $1\le [1+(s-1)/\sqrt{AQ+1}]/\sqrt s$ when the identity occurs (if $s=1$, the pure scalar case gives no bound and must be excluded). For $s>1$, rearrangement gives $\sqrt{AQ+1}\le\sqrt s+1$. If the identity is omitted, the triangle inequality gives $1\le\sqrt{s}/\sqrt{AQ+1}$. The scalar case $F=I,b=0$ is excluded throughout below.
+\end{proof}
+\begin{theorem}
+Let $p$ be odd prime and $a\ge2$. Every element of exact order $p$ in $SL_2(\mathbb Z/p^a)$ is $I+p^{a-1}N$ with $N\ne0$ traceless modulo $p$, except when $p=3$, in which case there is also the disjoint set with trace $-1$ modulo $3^a$. The congruence family has $p^3-1$ elements, $p^2-1$ of rank one, with $s=p$ for rank one and $s=p^2$ for rank two. The trace-minus-one family for $p=3$ has $8\cdot3^{2(a-1)}$ elements and $s=3^{2a-1}$.
+\end{theorem}
+\begin{proof}
+For a matrix reducing to identity, write $F=I+p^kN$ with $N$ nonzero mod $p$. The binomial expansion gives $F^p\equiv I+p^{k+1}N\pmod{p^{k+2}}$ for odd $p$, hence $k=a-1$ is necessary and sufficient, and determinant imposes trace zero. The nilpotent nonzero traceless two-by-two matrices number $p^2-1$: their kernel line has $p+1$ choices, and each nonzero map from quotient to that line has $p-1$ choices. The image sizes follow from ranks.
+
+If $p\ge5$ and reduction has exact order $p$, it is a nontrivial unipotent, conjugate over $\mathbb F_p$ to $J=I+M$, $M^2=0$, $M\ne0$. Lift the conjugation invertibly modulo $p^2$ (no need determinant one); write $F=J+pE$. Modulo $p^2$,
+$F^p=J^p+p\sum_{j=0}^{p-1}J^jEJ^{p-1-j}$.
+The sum is zero modulo $p$ since its entries are degree at most two polynomials in $j$, with sums of $1,j,j^2$ zero modulo $p$. But $J^p=I+pM\ne I$, contradiction. Thus no extra lifts.
+
+For $p=3$, Cayley--Hamilton gives $F^3-I=(t+1)(F-I)F$ where $t=\operatorname{tr}(F)$. If reduction is not identity, a unit entry forces $t=-1$. Conversely that trace implies $F^3=I$; reduction cannot be identity because determinant then forces $t\equiv2\pmod9$. Such an $F$ has $\det(I-F)=3$ mod $3^a$ and a unit entry in $I-F$, so Smith form $(1,3)$ and claimed size. To count, write diagonal $x,-1-x$; require $yz=-x^2-x-1$. If $x\not\equiv1\pmod3$ the right side is a unit, yielding $4\cdot3^{2(a-1)}$ choices altogether. If $x\equiv1\pmod3$, right side has valuation one; either $y$ unit (unique $z$) or valuation one (three $z$ choices), giving the same count. The trace-minus-one canonical classes are classical, see Bos and Waldron, J. Phys. A 52 (2019) 105301.
+\end{proof}
+\begin{theorem}[Mixed odd ring capacity]
+Let $A=p^aB_0B_1$ be odd with pairwise coprime factors, $a\ge0$, and let $F$ have order $p$. Assign each prime-power factor $\ell^e$ with $\ell\ne p$ to $B_0$ if its local matrix is identity, else to $B_1$. Write $s_p$ for its image size on the $p$-primary factor (one if absent or identity). Then $s=s_pB_1^2$ and
+\[
+Q\le\left\lfloor\frac{s_p B_1+2\sqrt{s_p}}{p^a B_0}\right\rfloor .
+\]
+For $p\ge5$, a nontrivial principal kernel with $a\ge2$ and rank $r=1,2$ gives $Q\le\lfloor B_1/(p^{a-r}B_0)\rfloor$. The $p=3$ kernel rank-one bound is $\lfloor(B_1+1)/(3^{a-1}B_0)\rfloor$, rank-two bound is $\lfloor B_1/(3^{a-2}B_0)\rfloor$, and trace-minus-one case yields $\lfloor(3^{a-1}B_1+1)/B_0\rfloor$.
+\end{theorem}
+\begin{proof}
+For a local factor $\ell\ne p$, the reduction kernel is an $\ell$-group, by its congruence filtration. Thus a nontrivial local element of order $p$ reduces to exact order $p$, is semisimple and has no eigenvalue one (determinant one); $I-F$ is invertible and its image is full. CRT gives product of image sizes. When $a=1$ one likewise has $s_p=p$ for nontrivial order-$p$ unipotent; if the local element is identity $s_p=1$. Apply the lemma and divide by $A$. The stated floors follow because $2/\sqrt p<1$ for $p\ge5$, $2/p<1$ for rank two, and $1<2/\sqrt3<2$; division by any positive integer preserves the indicated floor after discarding a fractional part less than one.
+\end{proof}
+\paragraph{Scope.} The Weyl support argument is pure symplectic or displaced with exact covariance in odd dimension. The scalar exception is excluded (order $p$ matrix nonidentity). This does not assert every stabilizer has prime order, full cyclicity, or even-dimensional validity. G1 R322--326 suggested the congruence and mixed capacity laws; the independent audit fixes the local identity-reduction proof, unifies the CRT factors and allows all displacements in odd dimension. Earlier canonical conjugacy theory: L. Bos and S. Waldron, \emph{SICs and the elements of order three in the Clifford group}, DOI 10.1088/1751-8121/aafff3; previous repository prime-order-multiphase-capacity and ramified-fourier-order-six-capacity. The new scope is capacity for ramified kernel and arbitrary identity/active CRT partition, not the canonical trace classification alone. AI assistance Gemini and ChatGPT. Unformalized.
+\end{document}

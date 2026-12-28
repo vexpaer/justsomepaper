@@ -209,3 +209,12 @@ Arbitrary deletion degree d in direct bipartite clusters: p,q≥floor(10d/3)+1, 
 ## matching deleted tree exact packing — December 27, 2026
 
 [PDF](matching-deleted-tree-exact-packing/paper.pdf) · [TeX](matching-deleted-tree-exact-packing/paper.tex) · [Verification and scope](matching-deleted-tree-exact-packing/). Equal p≥4 bipartite-tree clusters with arbitrary matching deletion per block: exact min-dicut/pairwise disjoint dijoin count p−1 if a leaf block has deletions, p otherwise. Alternating defect palettes yield explicit polynomial packing, genuinely non-source-sink-connected classes with induced C6. 399 trees and 163,903 actual dicuts. Arbitrary unequal weights and general Woodall open; E/89 retained, no Lean.
+
+## December 28 — Exact cut sizes and capacitated dijoin lifting
+
+[PDF](cluster-capacitated-dijoin-lifting/paper.pdf) · [TeX](cluster-capacitated-dijoin-lifting/paper.tex) · [Verification](cluster-capacitated-dijoin-lifting/). Gemini1 R443, Gemini2 G2-05 R444, independently strengthened. For bipartite cluster networks with min cluster size ≥2d+1, exact τ=min(δ,τ(H,edge counts)); under the tightened de Werra threshold, any positive-capacity macro dijoin packing lifts, including multigraph tree packing and alternating-cycle bounds. Independent 131 graphs, 51,065 dicuts, 32 cycle checks, 117,092 threshold comparisons. General Woodall open. Parent E/89 unchanged; unformalized.
+
+## December 28 — Four-flacet lattice-modular obstruction
+
+[PDF](four-flacet-lattice-obstruction/paper.pdf) · [TeX](four-flacet-lattice-obstruction/paper.tex) · [Verification](four-flacet-lattice-obstruction/). Gemini2 G2-01 Woodall R1, independently corrected scope and extended GF(5) exclusion. Four circuit-hyperplanes on eight elements, balanced six-set gap −2; all-rank apex family; rational and GF(7) representations, no GF(5) representation by normalized finite exact certificate. No minimal-excluded-minor claim. Conditional on prior Woodall lattice-modular inclusion; parent E/89 unchanged, unformalized.
+

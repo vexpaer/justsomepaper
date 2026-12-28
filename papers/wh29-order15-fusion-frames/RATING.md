@@ -107,3 +107,8 @@ Centered prime-order kernel, exact covariance/Gauss reduction and cyclotomic tor
 ## December 27 — diagonal clifford kernel obstruction
 
 All non-scalar diagonal Cliffords (including affine quadratic phases, even and composite local factors) excluded on any local SIC-overlap eigenspace unless (A,Q)=(3,1), exact qutrit exception; monomial projective stabilizer injects into permutation quotient outside this exception. 282,326 nonconstant periodic phases, 7,095,290 fibres, 10,727 primitive local polynomial checks; prior order-two/unipotent and qutrit subcases credited. E/89 retained; no Lean. [Proof](diagonal-clifford-kernel-obstruction/paper.tex) · [Evidence](diagonal-clifford-kernel-obstruction/).
+
+## December 28 — Odd prime-order local and CRT capacity
+
+[PDF](odd-prime-order-crt-capacity/paper.pdf) · [TeX](odd-prime-order-crt-capacity/paper.tex) · [Verification](odd-prime-order-crt-capacity/). Gemini1 G1-01 R322–R326, independently corrected identity kernel proof and unified active/identity CRT decomposition for all odd dimensions and displaced exact-covariance Cliffords. 148,392 matrices, 1,238 order-p cases, 6,160 floor checks. Canonical order-3 classification credited to prior literature; no full SIC or cyclicity proof, no even-dimensional extension. Parent E/89 unchanged; unformalized.
+

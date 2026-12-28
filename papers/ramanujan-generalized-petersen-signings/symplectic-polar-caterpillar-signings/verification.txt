@@ -1,0 +1,2 @@
+Pattern scaling cases 72 term identities 9160 exact W0 square entries 25936
+Numeric one-variable character-sum diagnostics 2944

@@ -1,0 +1,44 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\emergencystretch=3em\sloppy
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Exact cut sizes and capacitated dijoin lifting in dense bipartite cluster networks}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 28, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We extend the collaborative R443--R444 equitable-coloring construction from trees to arbitrary connected bipartite cluster networks and prove an exact formula for their minimum dicut size. Local minimum-degree dijoin packings lift every capacity-respecting packing in the contracted bipartite graph, not merely edge-disjoint spanning trees. This provides scoped new sufficient cases of Woodall's conjecture; the general conjecture remains open. The proof is unformalized.
+\end{abstract}
+Let $H$ be a finite connected simple bipartite graph with at least one edge, oriented from its source part to its sink part. Replace vertex $w$ by a nonempty cluster $V_w$ of size $p_w$. For each edge $e=uv$ retain the complete bipartite graph between $V_u,V_v$ minus a simple deletion graph of maximum degree at most $d_e$. Orient the retained graph $G_e$ from source to sink; assume $s_e=\min(p_u,p_v)\ge 2d_e+1$. Write $D$ for the resulting digraph, $k_e=\delta(G_e)$ and $m_e=|E(G_e)|$. A dicut is an outgoing cut with nonempty boundary and no incoming arc. Each $G_e$ is connected: every two vertices on the same side have a common neighbor, since the opposite cluster has size greater than $2d_e$, and no vertex is isolated.
+\begin{theorem}[Exact cut minimum]
+$\tau(D)=\min\{\delta(D),\tau(H,m)\}$, where $\tau(H,m)$ denotes the minimum weighted dicut in the oriented macro graph with weights $m_e$.
+\end{theorem}
+\begin{proof}
+Both upper bounds come from singleton source or sink dicuts and unions of whole clusters. Let $U$ be a proper nonempty ideal of $D$. For a union of whole clusters its cut is exactly a macro dicut of weight $m$. Otherwise some cluster is partially selected. If this is a source cluster $X$, choose $x\in X_1=X\cap U$, where $X_2=X\setminus U$ is nonempty. On an incident edge let $Y_1=Y\cap U$, $Y_2=Y\setminus U$. If $Y_1$ is empty, the local cut contains every neighbor of $x$. Otherwise $X_2\times Y_1$ is missing, so $|X_2|,|Y_1|\le d_e$. Thus $|X_1|-1\ge d_e\ge |Y_1|$ and $|Y_2|\ge d_e+1$; each vertex of $X_1\setminus\{x\}$ has at least one retained neighbor in $Y_2$. Those edges compensate for every possible neighbor of $x$ in $Y_1$. Consequently the local cut size is at least $\deg_{G_e}(x)$ for every incident edge. Sum to get $|\delta^+(U)|\ge\deg_D(x)\ge\delta(D)$. A partially selected sink cluster is the dual argument, using the complementary filter and a vertex outside $U$. 
+\end{proof}
+\begin{lemma}[R444, independently checked]
+If $s_e\ge\max(2d_e+1,3d_e-2)$, every color class of an equitable $k_e$-edge-coloring of $G_e$ is a dijoin of $\vec G_e$.
+\end{lemma}
+\begin{proof}
+Such colorings exist by de Werra's bipartite equitable-edge-coloring theorem. Every color meets every vertex. A color missing an ideal cut with parts $X_1,X_2,Y_1,Y_2$ would require $X_2,Y_1$ nonempty, with $a=|X_2|,b=|Y_1|\le d_e$, and all $X_2\times Y_1$ absent. For $d_e=0$ this is impossible. By symmetry assume $|X|=s$, $|Y|=L\ge s$, and write $k=k_e\ge s-d_e$. Counting the color edges needed to cover $X_1$ and $Y_2$ gives
+\[
+s-a\le b\lceil(s-a)/k\rceil,\qquad
+L-b\le a\lceil(L-b)/k\rceil.
+\]
+The first ceiling is at most two. If $d_e=1$, $a=b=1$ and $s-a\le k$, contradiction. For $d_e=2$, $s\ge5$; $a=2$ forces a ceiling of one and contradiction, so $a=1,b=2$ and the second inequality is impossible since $L-b\ge3,k\ge3$. For $d=d_e\ge3$, $a=d$ forces ceiling one and contradiction. Thus $a\le d-1$, $s-a\ge2d-1$, forcing ceiling two and $b=d$. Put $L-b=qk+r$ with integers $q\ge0$, $1\le r\le k$; since $k,L-b\ge2d-2$, for $q=0$ the second inequality fails, and for $q\ge1$ we have $qk+r-a(q+1)\ge(q-1)(d-1)+1>0$. This proves the claim.
+\end{proof}
+\begin{theorem}[Capacitated lifting]
+Under the lemma's stronger size condition on every edge, any packing of $t$ pairwise disjoint dijoins of the macro multigraph with $k_e$ labeled copies of each arc lifts to $t$ disjoint dijoins of $D$. In particular $\nu(D)\ge\nu(H,k)$, and a sufficient condition for equality is $\nu(H,k)=\min(\delta(D),\tau(H,m))$.
+\end{theorem}
+\begin{proof}
+Assign each macro copy a distinct local equitable color; replace the copies in each macro dijoin by the corresponding local dijoins. Disjointness is immediate. If a global cut misses a lifted join, every selected macro edge has its local ideal either empty or full, by connectedness and the local dijoin property. A macro dijoin meets every singleton source and sink cut, so each cluster is incident to a selected edge. Hence every cluster is whole or empty in the global ideal. The resulting nontrivial macro dicut must be hit by the macro dijoin, a contradiction.
+\end{proof}
+Consequently edge-disjoint spanning trees in the capacitated multigraph give a constructive lower bound by Nash--Williams--Tutte, improving the R444 bound that uses disjoint base-graph trees. For an even cycle macro graph, each of the two alternating perfect matchings is a dijoin: its contraction produces a directed cycle. Therefore
+\[
+\nu(D)\ge \min_{e\;\mathrm{even}} k_e+\min_{e\;\mathrm{odd}} k_e.
+\]
+This is exact whenever it meets the cut formula. It can exceed the single-base-tree lower bound even without equal cluster sizes. The weighted macro problem is not asserted solved; only strictly positive capacities are used.
+\paragraph{Provenance and scope.} R443 (Gemini1) supplied the per-edge equitable construction for tree blowups; R444 (Gemini2, G2-05) supplied its tightened arithmetic threshold and network and tree arguments. The exact cut identity and capacitated lifting above are independent extensions validated in this audit. The source coloring theorem is D. de Werra, \emph{Equitable colorations of graphs}, RAIRO (1971). General background: A. Abdi, G. Cornu\'ejols and M. Zlatin, \emph{On packing dijoins in digraphs and weighted digraphs}, arXiv:2202.00392; closest specific repository baseline is the matching-deleted tree supplement at 7070acc3. Prior-art search did not locate the same combined scoped result, not proof of global priority. No Lean claim, no new general Woodall resolution. AI assistance by Gemini and ChatGPT.
+\end{document}

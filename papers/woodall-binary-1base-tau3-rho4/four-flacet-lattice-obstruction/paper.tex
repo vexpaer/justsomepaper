@@ -1,0 +1,48 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A four-flacet obstruction to lattice-modular Woodall matroids}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 28, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We give a six-set exact balanced uncrossing obstruction for a self-dual rank-four sparse paving matroid on eight elements, with only four circuit-hyperplanes. It is representable over the rationals and $\mathbb F_7$, but not $\mathbb F_5$. An apex extension supplies an all-rank obstruction family. We do not claim excluded-minor minimality, or a resolution of Woodall's conjecture.
+\end{abstract}
+We use the lattice-modular framework of the fixed earlier \emph{Forbidden Minor Certificates} manuscript (justsomepaper, forbidden-minors, main 7070acc3), conditionally on its Woodall inclusion theorem from Abdi--Cornu\'ejols--Zlatin, arXiv:2202.00392. A rank-$r$ matroid $M$ on $S$ belongs to this class if its base polytope is represented by lower bounds $x(U\cap S)\ge1+f(U)$, over a lattice of proper nonempty subsets of an ambient $V\supseteq S$, with affine-modular $f$. For each witness $W$, $f(W)\le r-r(S\setminus W)-1$. A non-box facet given by proper flat $H$ of a connected matroid forces a witness $U$ with $U\cap S=S\setminus H$ attaining equality; this follows by the uniqueness of a supporting facet normal modulo the all-ones vector. For a pointwise balanced weighted identity of indicator functions, the same identity holds after applying $f$.
+\begin{theorem}
+On $S=\{0,\ldots,7\}$ take the rank-four sparse paving matroid with precisely the circuit-hyperplanes
+\[
+H_0=0145,\quad H_1=0246,\quad H_2=0123,\quad H_3=0356.
+\]
+It is self-dual, four-connected and outside the lattice-modular class. More generally adjoin $r-4$ elements to all four circuit-hyperplanes to obtain a rank-$r$ obstruction for every $r\ge4$.
+\end{theorem}
+\begin{proof}
+Intersections of distinct hyperplanes have size $r-2$, so the complement of these four $r$-sets in the $r$-subsets is a valid sparse paving basis family. For $r=4$, reversal $i\mapsto7-i$ identifies the four complementary hyperplanes with the original four. For partitions with smaller side sizes two, three and four, the connectivity function is at least two, three and three respectively (a four-set and its complement cannot both be circuit-hyperplanes); hence four-connectivity. In all $r\ge4$ cases the matroid is connected: the sum of ranks of the two sides of any nontrivial partition is at least $r+1$ by the sparse paving rank function. each hyperplane is a rank-$(r-1)$ uniform circuit on restriction and contraction is a rank-one uniform matroid on four elements. Thus all four are non-box flacets.
+
+Take witnesses $U_i$ for them, all containing $7$ and avoiding $0$, with $f(U_i)=0$. Write $ab$ for $U_a\cap U_b$ and $+$ for union. Let
+\[
+W_1=U_0\cap U_1\cap U_2\cap U_3,\quad
+W_2=01+03+13,\quad W_3=01+12+23,
+\]
+\[
+W_4=02+03+23,\quad W_5=02+12+13,\quad W_6=\bigcup_i U_i.
+\]
+All are nonempty proper because of the two pinning elements. A direct truth-table identity on four bits gives
+$2\mathbf1_{W_1}+\sum_{j=2}^5\mathbf1_{W_j}+2\mathbf1_{W_6}=2\sum_i\mathbf1_{U_i}$.
+Both coefficient sums are eight. The complements on $S$ of $W_1,\ldots,W_6$ at rank four are respectively $0123456,0456,0126,0135,0234,0$. Their ranks are $4,4,4,4,4,1$. In the extended family append the new common apex elements to each of these complements; their ranks become $r,r,r,r,r,r-3$. By modularity the weighted sum of $f(W_j)$ equals zero but the rank bounds give at most $2(-1)+4(-1)+2(2)=-2$, contradiction.
+\end{proof}
+\begin{theorem}
+The eight-element matroid above is representable over $\mathbb Q$ and $\mathbb F_7$, but not over $\mathbb F_5$.
+\end{theorem}
+\begin{proof}
+In column order $(0,1,2,4,3,5,6,7)$ the rational matrix is
+\[ [I_4\mid(1,1,1,0)^T,(1,-1,0,1)^T,(-1,0,1,1)^T,(1,2,7,13)^T].\]
+For $\mathbb F_7$ replace the last three columns by
+\[(1,6,0,1)^T,\quad (3,0,1,1)^T,\quad (1,2,3,4)^T.\] Exact determinants of the seventy maximal minors of each give precisely the four listed zeros.
+
+Over $\mathbb F_5$, normalize the same basis to identity. Three circuit-hyperplanes force zero entries in columns 3,5,6; individual nonzero entries follow from all other maximal minors being bases. Row and column scales give column 3 as $(1,1,1,0)^T$, column 5 as $(c,d,0,1)^T$, column 6 as $(e,0,1,f)^T$, with $c,d,e,f$ nonzero. The last circuit forces $d=-1$. In the seven-element deletion, exhaustive exact tests of the $4^3$ choices $(c,e,f)$ give only $(1,3,1),(1,4,1),(2,4,1),(3,2,1)$. The deleted element 7 would be free and so must have all four coordinates nonzero; scale its first to one, leaving $4^3$ candidates per model. Exact maximal-minor tests give zero extensions. The accompanying short integer script gives the full bounded certificate.
+\end{proof}
+\paragraph{Limitations and provenance.}
+The lattice obstruction and four-hyperplane sparse paving pattern are from Gemini2 G2-01 Woodall R1, here independently checked and extended to exclude $\mathbb F_5$ representations. The finite characterization of the lattice class and minimality of this obstruction remain open. Prior excluded-minor lists and the general sparse-paving matroid theory are credited; no exhaustive priority or general Woodall solution is claimed. AI assistance Gemini and ChatGPT; unformalized.
+\end{document}

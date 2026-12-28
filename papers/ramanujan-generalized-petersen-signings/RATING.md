@@ -57,3 +57,8 @@ K(8,3) explicit norm<5<6, 56 exact positive Bareiss minors, 2352 classification 
 ## December 27 — lps finite strict sign conventions
 
 Four exact finite LPS strict signings (p,q)=(13,17),(17,13),(29,13),(53,17) with norm² <51,63,114,199, against 52,68,116,212; two exact Rayleigh counterexamples for positive-a0 convention. Existing nonstrict infinite LPS covers credited; purported R24 infinite central-character argument HOLD. E/88 retained, no Lean. [Proof](lps-finite-strict-sign-conventions/paper.tex) · [Evidence](lps-finite-strict-sign-conventions/).
+
+## December 28 — Uniform strict signings of symplectic polar graphs
+
+[PDF](symplectic-polar-caterpillar-signings/paper.pdf) · [TeX](symplectic-polar-caterpillar-signings/paper.tex) · [Verification](symplectic-polar-caterpillar-signings/). Gemini1 G1-02 Bilu R4, independently repaired zero-prefix, varying-representative, and per-pattern Fourier supremum gaps. For every m≥2 and sufficiently large odd prime power q an explicit signing has norm q^(m−1)+O_m(q^(m−3/2)), strictly below 2√(d−1). Exact 9,160 pattern term identities and 25,936 W0 square entries; 2,944 numerical diagnostics (not proof). No general Bilu–Linial resolution or base-graph Ramanujan assertion. Parent E/88 unchanged, unformalized.
+

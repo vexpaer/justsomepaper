@@ -1,0 +1,25 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Exact divisor peeling for dense bipartite cluster networks}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 28, 2026}
+\begin{document}\maketitle
+Let $D$ be the dense cluster network of the fixed R443--R444 note (main 80410b12). Its connected bipartite macro graph $H$ is oriented source-to-sink; capacities $k_e=\delta(G_e)>0$ are local minimum degrees. Assume $s_e\ge\max(2\Delta_e+1,3\Delta_e-2)$, with $s_e$ the smaller cluster size and $\Delta_e$ the maximum deletion degree. The preceding note proved exact $\tau(D)=\min(\delta(D),\tau(H,m))$, with $m_e=|E(G_e)|$, and that every capacity-respecting macro dijoin packing lifts.
+
+\begin{theorem}
+Let $a_e\in\{0,\ldots,k_e\}$ be a capacitated spanning connected subgraph of $H$ and let $g$ be any positive common divisor of all its weighted vertex degrees. Then $\nu(D)\ge g$. In particular if $\delta(D)=g$ then $\tau(D)=\nu(D)=g$. The regular macro theorem in R445 is the case $a=k$ and all vertex degrees equal $g$.
+\end{theorem}
+\begin{proof}
+Replace each edge by $a_e$ copies. By de Werra's equitable edge coloring, color the copies with $g$ colors so every vertex meets every color in exactly $\deg_a(v)/g$ incident edges. For every ideal $U$ in the original macro digraph, let $U^+$ and $U^-$ denote its source and sink vertices. All incoming edges vanish, so for each color $c$,
+\[
+|J_c\cap\delta^+(U)|=\sum_{v\in U^+}\deg_c(v)-\sum_{v\in U^-}\deg_c(v)
+=\frac{a(\delta^+(U))}{g}.
+\]
+The numerator is positive for every proper nonempty ideal by spanning connectivity, and the quotient is integral. Therefore every color is a dijoin. The earlier capacity-lifting theorem yields $g$ disjoint dijoins of $D$. Singleton source or sink cuts give $\tau(D)\le\delta(D)$, proving equality in the stated case.
+\end{proof}
+This admits nonregular capacities whenever all degrees are divisible by a common target, for example a connected bipartite graph of degrees 2 and 4 blown up uniformly with no deletion. The sufficient condition remains only a special case, not an arbitrary nonregular macro packing theorem. For regular capacity networks a perfect matching meets each dicut, as follows either from the same difference-of-degrees identity or the strict source--sink count imbalance; K\H{o}nig edge coloring produces the full packing (R445). No claim that perfect matchings in nonregular graphs are always dijoins. On the bipartite path with consecutive edges $u_0v_0,u_0v_1,u_1v_1,u_1v_2,u_2v_2$, the diagonal perfect matching misses the cut with ideal $\{u_0,v_0\}$.
+
+\paragraph{Scope and prior work.} Gemini2 G2-05 R445 supplied the regular-case corollary and examples. We obtain the divisor criterion allowing nonregular degree profiles and arbitrary connected subcapacities; the macro counting argument is a direct application of classical equitable edge coloring (de Werra, \emph{Equitable colorations of graphs}, RAIRO, 1971), not claimed as novel in isolation. The new scope is its use through the fixed dense-cluster lifting theorem. See Abdi--Cornu\'ejols--Zlatin arXiv:2202.00392 for earlier bipartite and divisibility results. No general Woodall resolution or Lean verification. AI assistance Gemini and ChatGPT.
+\end{document}

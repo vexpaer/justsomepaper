@@ -1,0 +1,3 @@
+# K4+ ambient criterion and minor-minimal four-flacet obstruction
+
+Ximing Wang · [PDF](paper.pdf) · [TeX](paper.tex) · [verification](verification.log). Gemini2 G2-01 R2 independently strengthened. The abstract lattice-modular class has an eleven-point sharp ambient-size criterion for K4 plus a free element; every feasible prescribed ambient mask profile has an explicit affine-modular presentation. The eight-element S8^(4) is excluded-minor minimal for this class, by explicit single-element minors and existing minor/dual closure. Not a characterization of actual Woodall M1 matroids. No Lean. Run `python3 verify.py` (assertions enabled). Parent rating E/89 retained; no claim of general Woodall solution.

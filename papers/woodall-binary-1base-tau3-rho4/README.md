@@ -218,3 +218,11 @@ Arbitrary deletion degree d in direct bipartite clusters: p,q≥floor(10d/3)+1, 
 
 [PDF](four-flacet-lattice-obstruction/paper.pdf) · [TeX](four-flacet-lattice-obstruction/paper.tex) · [Verification](four-flacet-lattice-obstruction/). Gemini2 G2-01 Woodall R1, independently corrected scope and extended GF(5) exclusion. Four circuit-hyperplanes on eight elements, balanced six-set gap −2; all-rank apex family; rational and GF(7) representations, no GF(5) representation by normalized finite exact certificate. No minimal-excluded-minor claim. Conditional on prior Woodall lattice-modular inclusion; parent E/89 unchanged, unformalized.
 
+
+## December 28 — Sharp K4+ ambient size and minor-minimal four-flacet obstruction
+
+[PDF](k4-ambient-minimal-obstruction/paper.pdf) · [TeX](k4-ambient-minimal-obstruction/paper.tex) · [Verification](k4-ambient-minimal-obstruction/). Gemini2 G2-01 R2 independently strengthened: top coverage and four private cells characterize arbitrary prescribed ambient witnesses, sharp size 11. S8^(4) is excluded-minor minimal for the abstract lattice-modular class, not necessarily actual M1. 16 ambient mask profiles, 2,137 inequalities, all 8 contractions and dual deletions. Parent E/89 unchanged; no Lean.
+
+## December 28 — Nonregular macro divisor peeling
+
+[PDF](macro-divisor-peeling/paper.pdf) · [TeX](macro-divisor-peeling/paper.tex) · [Verification](macro-divisor-peeling/). Gemini2 G2-05 R445 extended: connected spanning subcapacities with all degrees divisible by g yield g disjoint global dijoins via equitable edge coloring and the fixed cluster lift; exact when g=δ(D). 881 connected capacity profiles, 16,323 actual dicuts checked. Classical equitable coloring credited; general Woodall open, no Lean.

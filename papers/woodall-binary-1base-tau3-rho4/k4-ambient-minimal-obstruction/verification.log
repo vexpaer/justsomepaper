@@ -1,0 +1,4 @@
+ambient families 16 bounds 2137
+balanced cells checked
+8 contractions + dual deletions PASS
+rank certificate + apex contraction PASS

@@ -1,0 +1,46 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A sharp ambient-size criterion and an excluded minor for lattice-modular matroids}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 28, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For the lattice-modular class used in the Woodall 1-base matroid program, the free extension of the cycle matroid of $K_4$ has a presentation if and only if its four flacet witnesses cover the ambient set and each has a private element. The minimum ambient size is eleven. These conditions are sufficient for arbitrary prescribed ambient membership masks, not only one finite witness. We prove that the earlier four-circuit-hyperplane eight-element obstruction is minor-minimal for this abstract class. This does not settle its realizability as a Woodall 1-base matroid, nor Woodall's conjecture.
+\end{abstract}
+Recall the definition and minor/dual closure from the repository manuscript \emph{Forbidden Minor Certificates} (R349, fixed main 80410b12). A presentation of a rank-$r$ matroid $M$ on $S$ uses a finite $V\supseteq S$, a family of nonempty proper subsets closed under union and intersection whenever the result is nonempty and proper, and an affine-modular function $f$. Its base polytope is given by the box, $x(S)=r$, and $x(W\cap S)\ge1+f(W)$ for all family members $W$. Every such bound satisfies $f(W)\le r-r_M(S\setminus W)-1$. Non-box flacets of connected matroids force witnesses attaining equality. A weighted indicator identity with equal coefficient sums transfers to $f$.
+
+Let $M$ be the rank-three free extension of $M(K_4)$ on $S=\{0,\ldots,6\}$ with exactly four nonbasis triples
+\[
+L_0=034,\quad L_1=135,\quad L_2=012,\quad L_3=245.
+\]
+These lines are non-box flacets. Element 6 is free. Given $V\supseteq S$ and sets $U_i$ with $U_i\cap S=S\setminus L_i$, the following is an exact criterion.
+\begin{theorem}
+There is a presentation with the specified four tight witnesses if and only if $\bigcup_iU_i=V$ and $P_i=U_i\setminus\bigcup_{j\ne i}U_j$ is nonempty for every $i$. Thus the minimum ambient size is eleven; at equality the four extra elements have the four singleton Boolean masks, uniquely up to relabeling.
+\end{theorem}
+\begin{proof}
+The four tight values are $f(U_i)=0$. All lattice expressions below contain 6. If the union is proper, take the six-set identity from the preceding four-flacet note: twice the all-four intersection, the four three-of-four majority expressions on triples (each with coefficient one), and twice the union equal twice the sum of the four witnesses. More precisely each majority expression is the union of the three pairwise intersections of the designated triple. The identity holds at all sixteen Boolean masks. The complements on $S$ of the intersection and all four majority expressions have rank three (each majority complement is an independent triple), while the union complement is empty. All six expressions are proper under the hypothesis. Their weighted upper bound for the transferred identity is $2(-1)+4(-1)+2(2)=-2$, contradicting zero.
+
+If $P_0$ is empty and the union is $V$, no ambient point has mask zero or singleton zero. On the remaining fourteen masks, the four expressions
+\[
+\bigcap_i U_i,\quad (U_0\cap U_2)\cup(U_0\cap U_3)\cup(U_1\cap U_3),\quad
+U_2\cup(U_0\cap U_1),\quad U_1\cup U_3
+\]
+have indicator sum $\sum_i1_{U_i}$. Their complements on $S$ are respectively $012345,234,01,5$, hence ranks $3,3,2,1$. All are nonempty and proper (they contain 6 and miss the displayed elements). Their bounds sum to $-1-1+0+1=-1$, again a contradiction. Symmetry of the four triangles of $K_4$ handles every private cell.
+
+For sufficiency choose one $t_i\in P_i$ and generate the family by union/intersection of the witnesses, omitting $V$. Set
+\[
+f(W)=-2+\sum_i 1_{t_i\in W}+1_{6\in W}.
+\]
+Every generated member is a monotone Boolean expression with no constant terms, contains 6, and contains the whole of $U_i$ whenever it contains $t_i$: a monotone Boolean function true on a singleton mask is true on every mask containing that bit. Thus $f=-1+j$, where $j$ is the number of designated private elements present. If $j=0$, the lower inequality is trivial. If $j=1$, the expression contains one entire witness and its lower bound follows from that witness. If $j=2$, it contains the union of two witnesses, whose complement on $S$ is one element, so $x(W\cap S)\ge2$. If $j=3$, three lines have empty intersection, giving $x(W\cap S)=3$. If $j=4$, the expression is $V$, excluded. The four witness inequalities, box and total sum give exactly the real rank-three sparse-paving base polytope by its rank-inequality description; all other inequalities have just been proved redundant. Therefore the construction works for arbitrary additional ambient points, with no bound on their multiplicity. The four private cells are disjoint and none meets $S$ (the nonfree elements have two-bit masks, the free one all four). This proves the size and equality statements.
+\end{proof}
+
+\begin{theorem}
+The rank-four sparse paving matroid $N$ with nonbasis four-sets $0145,0246,0123,0356$ on $\{0,\ldots,7\}$ is an excluded minor for the abstract lattice-modular class.
+\end{theorem}
+\begin{proof}
+The preceding fixed four-flacet obstruction proves nonmembership. Contracting 0 gives $M$ up to relabeling, and contracting 7 gives the uniform $U_{3,7}$. Contracting any other element gives a rank-three sparse paving matroid on seven elements with two nonbasis triples $A,B$ meeting in one element. For this last case take the ground set as ambient, $U=S\setminus A$, $W=S\setminus B$, and the four-member intersection-union family. Choose $p\in U\setminus W$, $q\in W\setminus U$ and define $g(Z)=-1+1_{p\in Z}+1_{q\in Z}$. The two witnesses are tight, their intersection bound is zero and their union bound is two, valid by the box and total. This gives exactly the base polytope. The uniform matroid needs no family. Reversal $i\mapsto7-i$ is a duality isomorphism of $N$, so the corresponding deletions belong by dual closure. Minor closure then gives every proper minor, proving the claim. (This minimality is for the abstract class, not for the smaller class of actual Woodall matroids.)
+\end{proof}
+\paragraph{Independent audit and prior work.} Gemini2 G2-01 R2 provided the first two balanced-certificate arguments and the single-element minor witnesses. Here we strengthen the construction to sufficiency for every prescribed ambient mask profile and derive excluded-minor minimality using the already established minor/dual closure, with a direct proof for the two-line contractions. The accompanying pure integer verifier checks all sixteen distinct feasible ambient-support profiles (2137 generated bounds), balanced identities, all eight contractions and dual deletions. The underlying matroid framework is Abdi--Cornu\'ejols--Zlatin, arXiv:2202.00392, and the preceding R349 and four-flacet notes. This is a scoped abstract-lattice result, not an actual digraph realization or a new global excluded-minor characterization. No Lean verification. AI assistance Gemini and ChatGPT.
+\end{document}

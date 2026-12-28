@@ -1,0 +1,15 @@
+import IsotropicCost
+
+#print axioms IsotropicZeroErrorSchmidt.Mathlib.bellProj_hermitian
+#print axioms IsotropicZeroErrorSchmidt.Mathlib.bellProj_trace
+#print axioms IsotropicZeroErrorSchmidt.Mathlib.bellProj_mul_self
+#print axioms IsotropicZeroErrorSchmidt.Mathlib.isoState_hermitian
+#print axioms IsotropicZeroErrorSchmidt.Mathlib.isoState_trace
+#print axioms IsotropicZeroErrorSchmidt.Mathlib.bellProj_mul_isoState
+#print axioms IsotropicZeroErrorSchmidt.Mathlib.isoState_fidelity
+#print axioms IsotropicZeroErrorSchmidt.Mathlib.exactIsoCost_nonneg
+#print axioms IsotropicZeroErrorSchmidt.Mathlib.exactIsoCost_eq_zero_of_sep
+#print axioms IsotropicZeroErrorSchmidt.Mathlib.exactIsoCost_eq_coherenceCost
+#print axioms IsotropicZeroErrorSchmidt.Mathlib.tendsto_ceil_mul_div
+#print axioms IsotropicZeroErrorSchmidt.Mathlib.tendsto_exactIsoCost_reg
+#print axioms IsotropicZeroErrorSchmidt.Mathlib.logb_prod_max_eq_sum

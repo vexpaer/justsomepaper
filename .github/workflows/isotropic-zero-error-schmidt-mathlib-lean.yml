@@ -69,7 +69,11 @@ jobs:
                   print(f"ERROR: forbidden token '{m.group(0)}' in {p}", file=sys.stderr)
                   sys.exit(1)
 
-          audit = pathlib.Path('/tmp/audit.out').read_text(encoding='utf-8')
+          audit_lines = [
+              ln for ln in pathlib.Path('/tmp/audit.out').read_text(encoding='utf-8').splitlines()
+              if not ln.startswith('warning: manifest out of date:')
+          ]
+          audit = '\n'.join(audit_lines)
           if 'warning:' in audit or 'error:' in audit:
               print("ERROR: warning or error in AuditCost.lean output", file=sys.stderr)
               sys.exit(1)

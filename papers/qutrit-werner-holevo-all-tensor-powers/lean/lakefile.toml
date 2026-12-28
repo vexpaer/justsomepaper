@@ -140,3 +140,15 @@ name = "QutritGateIntegrals"
 
 [[lean_lib]]
 name = "QutritFull"
+
+[[lean_lib]]
+name = "QutritEntropy"
+
+[[lean_lib]]
+name = "QutritEntropyTensor"
+
+[[lean_lib]]
+name = "QutritEntropyEquiv"
+
+[[lean_lib]]
+name = "QutritEntropyMatrix"

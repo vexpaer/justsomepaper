@@ -1,0 +1,14 @@
+import QutritEntropyMatrix
+
+#print axioms QutritWernerHolevo.Entropy.MatrixBridge.pureState_hermitian
+#print axioms QutritWernerHolevo.Entropy.MatrixBridge.separable_hermitian
+#print axioms QutritWernerHolevo.Entropy.MatrixBridge.projWeights_nonneg
+#print axioms QutritWernerHolevo.Entropy.MatrixBridge.projWeights_sum
+#print axioms QutritWernerHolevo.Entropy.MatrixBridge.projWeights_overlap
+#print axioms QutritWernerHolevo.Entropy.MatrixBridge.matrixRelEntropy_ge_neg_logb
+#print axioms QutritWernerHolevo.Entropy.MatrixBridge.eigenvalue_eq_of_mul_P_n
+#print axioms QutritWernerHolevo.Entropy.MatrixBridge.matrixRelEntropy_twirled_eq
+#print axioms QutritWernerHolevo.Entropy.MatrixBridge.e9_matrixRelEntropy_isLeast
+#print axioms QutritWernerHolevo.Entropy.MatrixBridge.e9_matrixRelEntropy_even
+#print axioms QutritWernerHolevo.Entropy.MatrixBridge.e9_matrixRelEntropy_odd
+#print axioms QutritWernerHolevo.Entropy.MatrixBridge.e9_matrixRelEntropy_limit

@@ -1,0 +1,30 @@
+import QutritEntropyTensor
+
+#print axioms QutritWernerHolevo.Entropy.Tensor.card_signedPermN
+#print axioms QutritWernerHolevo.Entropy.Tensor.prodMat_conjTranspose
+#print axioms QutritWernerHolevo.Entropy.Tensor.prodMat_mul
+#print axioms QutritWernerHolevo.Entropy.Tensor.prodMat_trace
+#print axioms QutritWernerHolevo.Entropy.Tensor.prodMat_one
+#print axioms QutritWernerHolevo.Entropy.Tensor.P_n_hermitian
+#print axioms QutritWernerHolevo.Entropy.Tensor.P_n_idem
+#print axioms QutritWernerHolevo.Entropy.Tensor.P_n_trace
+#print axioms QutritWernerHolevo.Entropy.Tensor.pairAction_conjTranspose_mul
+#print axioms QutritWernerHolevo.Entropy.Tensor.pairAction_mul_conjTranspose
+#print axioms QutritWernerHolevo.Entropy.Tensor.localActionN_conjTranspose_mul
+#print axioms QutritWernerHolevo.Entropy.Tensor.localActionN_mul_conjTranspose
+#print axioms QutritWernerHolevo.Entropy.Tensor.twirlN_add
+#print axioms QutritWernerHolevo.Entropy.Tensor.twirlN_smul
+#print axioms QutritWernerHolevo.Entropy.Tensor.twirlN_sum
+#print axioms QutritWernerHolevo.Entropy.Tensor.twirlN_prodMat
+#print axioms QutritWernerHolevo.Entropy.Tensor.twirlN_mul_P_n_prodMat
+#print axioms QutritWernerHolevo.Entropy.Tensor.twirlN_mul_P_n
+#print axioms QutritWernerHolevo.Entropy.Tensor.twirlN_trace
+#print axioms QutritWernerHolevo.Entropy.Tensor.twirlN_overlap
+#print axioms QutritWernerHolevo.Entropy.Tensor.twirlN_hermitian
+#print axioms QutritWernerHolevo.Entropy.Tensor.twirlN_quad_nonneg
+#print axioms QutritWernerHolevo.Entropy.Tensor.localUnitA_conjTranspose_mul
+#print axioms QutritWernerHolevo.Entropy.Tensor.localUnitA_preserves_norm
+#print axioms QutritWernerHolevo.Entropy.Tensor.localActionN_mulVec_prodVec
+#print axioms QutritWernerHolevo.Entropy.Tensor.localActionN_conj_pureState
+#print axioms QutritWernerHolevo.Entropy.Tensor.localActionN_conj_pureProd
+#print axioms QutritWernerHolevo.Entropy.Tensor.twirlN_preserves_separable

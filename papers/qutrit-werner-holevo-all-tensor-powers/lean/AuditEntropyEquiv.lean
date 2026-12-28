@@ -1,0 +1,19 @@
+import QutritEntropyEquiv
+
+#print axioms QutritWernerHolevo.Entropy.Equiv.Pminus_eq_oneCopyKernel
+#print axioms QutritWernerHolevo.Entropy.Equiv.P_n_eq_tensorGramKernel
+#print axioms QutritWernerHolevo.Entropy.Equiv.prodOverlap_eq_gram
+#print axioms QutritWernerHolevo.Entropy.Equiv.isNormalizedVec_iff_vecSq
+#print axioms QutritWernerHolevo.Entropy.Equiv.prodOverlapValues_eq_scaled_gram
+#print axioms QutritWernerHolevo.Entropy.Equiv.prodOverlapValues_compact
+#print axioms QutritWernerHolevo.Entropy.Equiv.prodOverlapValues_nonempty
+#print axioms QutritWernerHolevo.Entropy.Equiv.maxProdOverlap_greatest
+#print axioms QutritWernerHolevo.Entropy.Equiv.maxProdOverlap_eq_whOperatorMax
+#print axioms QutritWernerHolevo.Entropy.Equiv.maxProdOverlap_pos
+#print axioms QutritWernerHolevo.Entropy.Equiv.trace_mul_pureState
+#print axioms QutritWernerHolevo.Entropy.Equiv.separable_overlap_le_max
+#print axioms QutritWernerHolevo.Entropy.Equiv.spectralRelEntropy_ge_neg_logb
+#print axioms QutritWernerHolevo.Entropy.Equiv.spectralRelEntropy_twirled_eq
+#print axioms QutritWernerHolevo.Entropy.Equiv.e9_sep_relEntropy_even
+#print axioms QutritWernerHolevo.Entropy.Equiv.e9_sep_relEntropy_odd
+#print axioms QutritWernerHolevo.Entropy.Equiv.e9_sep_relEntropy_limit

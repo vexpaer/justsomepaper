@@ -3,9 +3,8 @@
 This note records a simplification of the final relative-entropy step of the
 paper, not a new value for E9. The unrestricted determinant and channel
 operator-norm theorems are verified by Lean 4.36.0 in
-`QutritFull.lean` (main CI [52115102739](https://github.com/vexpaer/justsomepaper/actions/runs/52115102739)).
-The relative-entropy equivalence and limiting entropy values are mathematical
-statements; the following bridge is not yet formalized in Lean. The
+`QutritFull.lean` (main CI [52115102739](https://github.com/vexpaer/justsomepaper/actions/runs/52115102739)),
+and **all four parts of this finite twirl, tensorization, scalar Jensen, Choi equivalence, and matrix-level spectral theorem bridge are now unconditionally verified in Lean 4.36.0 + Mathlib** across `QutritEntropy.lean`, `QutritEntropyTensor.lean`, `QutritEntropyEquiv.lean`, and `QutritEntropyMatrix.lean` (PR #18, CI [52310811965](https://github.com/vexpaer/justsomepaper/actions/runs/52310811965): 49 libraries, 50 audit files, 635 unique audited theorems, `failures: []`, [artifact 18060950279](https://github.com/vexpaer/justsomepaper/actions/runs/52310811965/artifacts/18060950279)). The
 Werner-state twirling reduction and value interpretation are credited as in
 the paper (Vollbrecht–Werner, Zhu–Chen–Hayashi, Christandl–Schuch–Winter).
 
@@ -116,23 +115,13 @@ $$
 The difference tends to zero. The same scalar computation gives the
 regularized minimum output Rényi-infinity entropy.
 
-## 5. Remaining Lean declarations
+## 5. Formalized Lean declarations (completed in PR #18)
 
-A direct formalization can avoid importing a general quantum-relative-
-entropy data-processing theorem:
+All four steps are now verified in Lean 4.36.0 + Mathlib (74 new audited theorems beyond the 561 main-norm theorems; 635 total, strictly `[propext, Classical.choice, Quot.sound]`):
 
-1. Define signed permutation matrices and their finite conjugation
-   sum; prove (1) with the elementary matrix certificate.
-2. Tensorize (1) using grouped-coordinate reindexing, then prove
-   preservation of the convex hull of normalized pure product density
-   matrices under the finite local-unitary average.
-3. Define spectral relative entropy with its support convention; prove
-   (2) by finite weighted Jensen for the real logarithm, and exact
-   evaluation on the scalar support block.
-4. Use the existing `whOperatorMax` theorem, the Choi contraction and the
-   compact product-vector maximization; state the finite-copy entropy
-   equality and the scalar limit.
+1. `QutritEntropy.lean` (`AuditEntropy.lean`, 17 theorems): signed permutation matrices, finite conjugation sum, (1) with elementary matrix certificate, scalar Jensen, exact finite-copy values, and regularized limit.
+2. `QutritEntropyTensor.lean` (`AuditEntropyTensor.lean`, 28 theorems): tensorized (1) using grouped-coordinate reindexing and preservation of the convex hull of normalized pure product density matrices under the finite local-unitary average.
+3. `QutritEntropyEquiv.lean` (`AuditEntropyEquiv.lean`, 17 theorems): spectral relative entropy with its support convention, `whOperatorMax` / Choi contraction equivalence, compact product-vector maximization, finite-copy entropy equality, and scalar limit.
+4. `QutritEntropyMatrix.lean` (`AuditEntropyMatrix.lean`, 12 theorems): matrix-level `Matrix.IsHermitian.spectral_theorem` wrapper proving `e9_matrixRelEntropy_isLeast`, `e9_matrixRelEntropy_even`, `e9_matrixRelEntropy_odd`, and `e9_matrixRelEntropy_limit`.
 
-These declarations are distinct from the 561 already audited theorems.
-This note supplies a finite mathematical bridge and exact replay, not a
-Lean certificate of relative entropy or a new claim of priority.
+No general quantum-relative-entropy data-processing theorem is imported.

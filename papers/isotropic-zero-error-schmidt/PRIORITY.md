@@ -96,3 +96,8 @@
 ## 2026-12-28 supplement: four-copy rank-three near-Bell bracket
 
 - [Proof and replay](four-copy-rank-three-near-bell/README.md). Terhal–Horodecki, Yue–Chitambar and the parent v2.10.0 spin-flip and parity constructions remain credited. The new nonuniform-spectrum seed and odd-mask fractional matching certify the finite lower 0.65803603703, upper 3^(1/4)/2 (gap below 9.7×10⁻⁷), two asymmetric products and a robust local box. No exact four-copy cutoff or new asymptotic result, Lean claim, release, or Zenodo record. Checked recent ordinary-cost work arXiv:2610.00187 and 2612.26557 does not give this zero-error certificate; priority provisional.
+
+
+## 2026-12-28 supplement: rank-five bounds for four to six copies
+
+- [Proof and exact replay](rank-five-four-to-six/README.md) refine the parent's qualitative quantum advantage with three explicit nonuniform rank-five preparations at fidelities 0.7466605390, 0.6896791071 and 0.6538152260, plus independently certified unequal-product neighborhoods. The prior spin-flip/Pauli, factor-width and Bell constructions are credited. New scope is finite achievable points; no exact unrestricted cutoff, new Lean or archive claim. Targeted searches did not identify matching certificates; priority remains provisional.

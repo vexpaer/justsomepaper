@@ -1,0 +1,208 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newcommand{\SN}{\operatorname{SN}}
+\title{Certified rank-five Schmidt-number bounds for four, five and six isotropic qubit copies}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 28, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For $n=4,5,6$ equal isotropic qubit pairs we give explicit rank-five
+preparations at fidelities $0.746660539$, $0.6896791071$ and
+$0.653815226$, respectively. Each exceeds the previously established
+diagonal factor-width-five threshold, and the six-copy value is within
+$1.502\times10^{-5}$ of the unrestricted joint Bell upper bound.
+The certificates combine nonuniform five-word diagonal vectors with
+three-site spin-flip coefficient matrices. Finite coordinate-permutation
+orbits also certify neighborhoods of unequal products. Exact rational
+linear systems establish positivity; no numerical optimizer is needed
+for the equal-product proof. The unrestricted endpoint at these lengths
+remains undetermined.
+\end{abstract}
+
+\section{Statement and scope}
+Write $\rho(F)=F\Phi_2+(1-F)(I-\Phi_2)/3$ for the isotropic
+two-qubit state, where $\Phi_2$ is the normalized Bell projector.
+Define
+\[
+ F_{n,5}=\sup\{F\in[1/2,1]:\SN(\rho(F)^{\otimes n})\le5\}.
+\]
+The parent manuscript~\cite{wang} supplies the exact diagonal cutoff and
+the unrestricted joint-Bell saturation for $n\ge7$. Here the three
+missing lengths are quantitatively narrowed, not exactly classified.
+\begin{theorem}
+For $n=4,5,6$ one has the following rigorous brackets:
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$n$& lower bound $f_n$ & upper bound & width less than\\
+\midrule
+4&0.7466605390&$5^{1/4}/2$&0.001013852\\
+5&0.6896791071&$5^{1/5}/2$&0.000185724\\
+6&0.6538152260&$5^{1/6}/2$&0.000015018\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each row, every tuple $|F_i-f_n|\le10^{-(n+8)}$
+has Schmidt number exactly five, while its corresponding diagonal
+coherence product has factor width greater than five.
+\end{theorem}
+
+\section{Exact moments and allowed seeds}
+For a coefficient matrix $M$ with Frobenius norm one, vectorize it to
+obtain a bipartite pure state of Schmidt rank $\operatorname{rank}(M)$.
+Let $p_T$ be the sum of squared normalized Pauli coefficients of $M$
+whose support is exactly $T\subseteq[n]$. Independent isotropic twirls
+on the $n$ pairs remove all other data. The invertible Walsh transform
+\[
+ R_U=\sum_{T\subseteq[n]}(-1)^{|U\cap T|}p_T
+\]
+of the desired target equals $\prod_{i\in U}(2F_i-1)$.
+Write $R_j=\sum_{|U|=j}R_U$. After permutation averaging an
+equal-fidelity target is equivalent to
+$R_j=\binom nj(2F-1)^j$, $0\le j\le n$.
+
+There are two seed families. First, a diagonal coefficient
+matrix has five nonzero entries $a_i>0$ on distinct words $z_i$.
+Normalize by $D=\sum_i a_i^2$. The exact mask correlations are
+$R_0=1$ and
+\[
+ R_U=\frac{2}{D}\sum_{i<j:\,z_i\oplus z_j=U}a_i a_j
+ \quad (U\ne0).
+\]
+Second, use a three-site matrix $M_0$ with eigenvalues
+$a,1,1,c,c$ on orthonormal vectors
+\[
+ |000\rangle,\quad
+ \sqrt{(1+s)/2}|001\rangle+\sqrt{(1-s)/2}|101\rangle,
+ \quad
+ \sqrt{(1+s)/2}|010\rangle-\sqrt{(1-s)/2}|110\rangle,
+ \quad |011\rangle,\quad |100\rangle .
+\]
+Here $a,c>0$ and $0\le s\le1$. Its squared Frobenius norm is
+$D=a^2+2+2c^2$. Adding the antipodal diagonal pair contributes
+zero to the odd-weight Pauli traces. In unnormalized Pauli
+coordinates the layer sums are
+\[
+ A_0=(a+2+2c)^2,\quad A_1=(a+2s)^2+2a^2,\quad
+ A_3=(a-2s)^2,\quad A_2=8D-A_0-A_1-A_3.
+\]
+The last follows by Parseval. These identities are independently
+checked by exact Pauli enumeration in the companion script.
+The layer moments are
+\[
+ R_j=\frac1{8D}\sum_{l=0}^3 A_l
+ \sum_{h=0}^j(-1)^h\binom lh\binom{3-l}{j-h},\qquad j\le3.
+\]
+Tensor the coefficient matrix with $|0\rangle\langle0|$ on each
+extra site and normalize. The rank is unchanged, while nonempty
+Walsh masks touching an extra site vanish. Thus $R_j=0$ for $j>3$.
+
+\section{Rational positivity certificates}
+The file \texttt{certificates.json} gives $n+1$ seeds for each row,
+with all decimal strings interpreted as exact rationals.
+The corresponding moment columns form a rational square matrix
+$B$. Solve exactly
+\[
+ B w=(1,nr,\binom n2r^2,\ldots,r^n)^\mathsf{T},
+ \qquad r=2f_n-1.
+\]
+The companion \texttt{verify.py} computes determinants, rational
+inverses, and exact residuals; the table shows conservative lower
+bounds on the smallest weight.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$n$ & number of seeds & $\min_i w_i$ exceeds\\
+\midrule
+4&5&0.07047\\
+5&6&0.00772\\
+6&7&0.000238\\
+\bottomrule
+\end{tabular}
+\end{center}
+Row zero enforces $\sum_i w_i=1$; positivity implies a genuine
+convex mixture. Twirling and coordinate permutations are local
+operations with shared randomness and cannot increase Schmidt number.
+The target therefore has Schmidt number at most five. Local
+depolarization extends the lower endpoint downwards toward $F=1/2$.
+
+For a rank-$k$ normalized coefficient matrix, Cauchy--Schwarz
+on its singular values gives $|\operatorname{Tr} M|^2\le k$.
+Averaging this inequality proves $(2F)^n\le k$ for any
+equal-product preparation of Schmidt number $k$~\cite{th}.
+Exact arithmetic certifies $4<(2f_n)^n<5$ in all rows, hence
+Schmidt number exactly five. Rational upper enclosures
+$0.747674390611$, $0.689864830731$, $0.653830243006$
+respectively have $(2F)^n>5$ and certify the listed widths.
+
+For the diagonal comparison put
+$E=\sum_{U\ne0,\,|U|\text{ even}}R_U$ and
+$O=\sum_{|U|\text{ odd}}R_U$.
+The parent parity witness bounds factor width five by
+$O^2\le24(2-E)(E-1)$ in the regime $3/2<E<8/5$.
+For clarity, this upper boundary follows by maximizing with
+two even and three odd nonzero amplitudes of a normalized
+five-word seed: equal amplitudes within each parity class
+maximize the corresponding weighted quadratic expression.
+At a point with $E>3/2$ the tangent of the resulting concave
+boundary has coefficient in $(0,1)$ in the even-vs-odd
+linear witness. Indeed for even weight $v\in(0,1)$ the Perron
+eigenvalue on a support split $k,5-k$ is
+$\frac12(3v+\sqrt{25v^2+4(1-v^2)k(5-k)})$,
+maximized by the two-three split; the all-one-parity value $4v$
+is no larger. Smaller supports are principal compressions. The
+tangent at $p=2-E\in(2/5,1/2)$ therefore gives a valid witness.
+The exact replay checks the strict reverse inequality at each
+$f_n$. No unrestricted necessity follows from that witness.
+
+\section{Unequal-product neighborhoods}
+For each of the positive rational mixtures, expand each seed
+over its distinct coordinate-permutation orbit with equal
+weights. The total column count is $96,270,930$ respectively.
+Let $v_i$ be the $2^n$ exact individual mask moments and
+$w_i$ their positive orbit weights. Their weighted sum is the
+target at the equal point. A square submatrix $C$ with columns
+$w_i v_i$ is invertible. The script proposes a basis and a
+rounded approximate inverse $Q$ numerically, then verifies
+$\|I-QC\|_\infty<1/2$ using exact fractions. Thus
+$\|C^{-1}\|_\infty\le 2\|Q\|_\infty$. Certified conservative
+upper bounds are $6.22\cdot10^9,1.26\cdot10^{11},
+1.55\cdot10^{12}$, respectively (the proof replay may select
+another valid basis). If $|F_i-f_n|\le\epsilon$,
+telescoping products in $[0,1]$ bounds each moment change
+by $2n\epsilon$. Correct only the selected weights by
+multiplying each by $1+x_i$, where $x=C^{-1}\Delta R$.
+At $\epsilon=10^{-(n+8)}$ the exact test gives
+$\|x\|_\infty<1$, so all weights stay positive. Row zero
+keeps their sum one. The joint Bell witness still excludes
+rank four. The parity violation also persists: each positive
+moment is at least its value at the common minimum fidelity. At
+that minimum, the script checks strict violation in the valid
+tangent regime $3/2<E<8/5$. The tangent has positive coefficients,
+so the same witness excludes every larger coordinate tuple. This is an
+explicit local asymmetric construction.
+
+\section{Limitations}
+The proof certifies achievable points, not the exact unrestricted
+cutoffs at these three lengths. The spin-flip mechanism and
+Walsh/autocorrelation representation have antecedents in the
+parent work; the new contribution is nonuniform rank-five
+ensembles with exact positive rational certificates and
+asymmetric neighborhoods. No new claim about ordinary vanishing-error
+LOCC cost, no Lean verification, and no global novelty guarantee
+are made. The construction was identified by finite numerical
+search, which is not used to infer any equality or converse.
+
+\begin{thebibliography}{9}
+\bibitem{th} B. M. Terhal and P. Horodecki, Schmidt number for density
+matrices, Phys. Rev. A 61, 040301 (2000), arXiv:quant-ph/9911117.
+\bibitem{yc} Q. Yue and E. Chitambar, The zero-error entanglement
+cost is highly non-additive, arXiv:1808.10516.
+\bibitem{wang} X. Wang, Exact zero-error entanglement cost of
+isotropic states, v2.10.0 (2026), doi:10.5281/zenodo.25126037.
+\end{thebibliography}
+\end{document}

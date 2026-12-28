@@ -1,0 +1,3 @@
+# Rank-fifteen and higher ternary-layer divisibility
+
+Ximing Wang · [PDF](paper.pdf) · [TeX](paper.tex) · [independent exact replay](independent.log). Gemini2 G2-02 R22/R23, verified 68+104 original masks and independent 172 cumulative-count DP checks. Run `python3 independent.py`; optional original byte-exact scripts `r22.py` and `r23.py` use standard-library fractions, exact decisions (floating point only for display). Original logs record actual elapsed time. All finite heights in the stated regimes; no global period lower bound, general-conjecture resolution, or Lean verification. The inherited distortion theorem and prior art are cited in the manuscript.

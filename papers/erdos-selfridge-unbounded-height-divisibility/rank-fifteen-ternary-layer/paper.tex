@@ -1,0 +1,96 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Rank Fourteen and Fifteen Prime-Support Constraints for Odd Distinct Coverings}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 28, 2026}
+\hypersetup{pdfauthor={Ximing Wang}}
+\begin{document}\maketitle
+\begin{abstract}
+Using the inherited joint ternary--quinary distortion comparison, we establish necessary prime-support and valuation restrictions through rank fifteen, for all finite heights of the other primes. The exact certificates do not solve Erd\H{o}s--Selfridge or claim a global period lower bound.
+\end{abstract}
+\begin{theorem}
+Let $Q$ be the least common multiple of the pairwise distinct odd moduli greater than one of a finite covering of $\mathbb Z$, $r=\omega(Q)$ and $h=v_3(Q)$. Then:
+\begin{itemize}
+\item $r=15,h=3$: $11\mid Q$ and $(49\mid Q\text{ or }17\mid Q)$; if $v_5(Q)=1$, also $13\mid Q$.
+\item $r=14,h=3$: $11\mid Q$ and $13\mid Q$; if $v_5(Q)\ge2$, both $(49\mid Q\text{ or }17\mid Q)$ and $(49\mid Q\text{ or }19\mid Q)$.
+\item $r=14,h=4$: $11\mid Q$; if $v_5(Q)=1$, also $13\mid Q$ and $(49\mid Q\text{ or }17\mid Q)$.
+\item $r=13,h=5$: $11\mid Q$; if $v_5(Q)=1$, also $13\mid Q$ and $(49\mid Q\text{ or }17\mid Q)$.
+\item $r=12,h=5,v_5(Q)=1$: $13\mid Q$ and $49\mid Q$.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+We use the published project comparison \cite{joint,rank13}, not a new distortion inequality. The forced-prime premise \cite{small} is $7\mid Q$ for $\omega(Q)\le49$ and $11\mid Q$ for $\omega(Q)\le12$. The known $45\mid Q$ theorem forces $5\mid Q$.
+At ternary height $h$, put $L_h=(3^h+1)/2$. The two leaf sizes start at $(2\cdot3^{h-2},3^{h-1})$, and for each $k=0,\ldots,h-3$ subtract $3^{h-3-k}$ from either component. This gives two, four and eight partitions for $h=3,4,5$ respectively. For every partition $(l_0,l_1)$ take the two cases $(b_*,m_0)=(0,l_0/L_h)$ and $(1,15l_0/(15l_0+11l_1))$, with $m_1=1-m_0$. The branch thresholds are
+\[
+u_{b,0}=m_b,\qquad u_{b,d}=\min(m_b,m_b3^{h-1-d}/l_b)\ (1\le d<h),\qquad u_{b,h}=0.
+\]
+For $v_5=1$, the single quinary threshold is $4/15$ in the unshifted branch and $4/11$ in the shifted distinguished branch, all deeper thresholds zero. Uniformly for $v_5\ge2$, use thresholds $r_b5^{-e}$ for $r_b=4/3$ or $20/11$ respectively; the sums over all depths and over depths at least two are $r_b/4$ and $r_b/20$. These dominate every finite height by the earlier comparison. The unshifted base loss charges the distinguished mass $m_{b_*}4/15$ for the possible modulus $15$; the shifted case avoids that digit. Add to this base $\max_b(m_b s_{b,\rm tail})+\sum_{d=1}^{h-1}\max_b(u_{b,d}s_{b,\rm all})$, with the just specified depth sums $s_{b,\rm tail}$ and $s_{b,\rm all}$.
+
+For a support mask, use the smallest allowed primes of the stated rank by the monotonicity of \cite{joint}. The cap vector for the ordered primes from $7$ begins
+\[
+(3/2,53/32,3/2,7/4,15/8,35/16,37/16,5/2,21/8,11/4,23/8,3,25/8),
+\]
+truncated to the initial $r-2$ entries for rank $r$. The new caps are arbitrary permitted values $1\le c_i\le p_i$. Let $p,c,a$ be the current prime, cap and permitted height (possibly infinite); set $\sigma=\sum_{e=1}^a p^{-e}$ and loss $f(z)=(1-c+c\sigma z)_+$. The pre-stage products are $U_b=(1+T_{5,b})U$, where $U$ is the product of earlier non-quinary factors and $U_*=\min(U_0,U_1)$. The allocation bound is
+\[
+Z_b(v)=U_b+\sum_{d=0}^{h-1}\mathbf1_{v\le u_{b,d}}\Big[(U_b-U_*)+\mathbf1_{A_d=b}+(U_*-1)\mathbf1_{D_d=b}\Big].
+\]
+Maximize the integrated loss $\sum_b\int_0^{m_b}f(Z_b(v))\,dv$ over fixed $A\in\{0,1\}^h$ outside the expectation and adaptive $D\in\{0,1\}^h$ inside it.
+
+We independently compute this inner maximum in two ways. In the count-based dynamic program let $a_k$ be the number of zero bits of $A$ in its first $k$ positions and let $j$ be the corresponding count for $D$. On the interval of length $u_{b,k-1}-u_{b,k}$, the bound is
+\[
+Z_b=U_b+k(U_b-U_*)+a_{k,b}+(U_*-1)j_{k,b},
+\]
+where $(a_{k,0},a_{k,1})=(a_k,k-a_k)$ and $(j_{k,0},j_{k,1})=(j,k-j)$. With $w_k(j)=\sum_b (u_{b,k-1}-u_{b,k})f(Z_b)$, update
+\[
+F_k(j)=w_k(j)+\max(F_{k-1}(j),F_{k-1}(j-1)),
+\]
+starting with $F_0(0)=0$ and excluding impossible states. The second program enumerates all $D$. Each uses rational arithmetic and agrees exactly. 
+
+For completeness, higher quinary depths are bounded by their first moment $r_b/(4\cdot5^K)$ for truncation depth $K=5$ or 7; the non-quinary distribution retains depths $1$ to $K$ and moment states with the largest $u\,\Pr(U=u)$ (40 states at height-one quinary, 35 otherwise, except 100 for the near-threshold mask). The full first moment of $U$ is the product of $1+c\sigma$ over earlier primes. The difference from the retained first moment bounds discarded states using $Z_b\le(h+1)U_b$ and $f(z)\le c\sigma z$; omitted quinary moments are included through the same linear bound. In particular these are upper bounds, not finite-height approximations to coverage.
+
+The table reports a ceiling to nine decimal places of the maximal exact sum of the base and stage losses. In each row all partitions and both branches pass strictly below one, excluding coverage. Each mask uses the smallest rank-$r$ support omitting the indicated prime, which is componentwise no greater than any possible support with that absence. All heights other than the specified $v_3,v_5$ and any fixed $v_7=1$ are enlarged to infinity. Absence of 11 or 13 implies the respective forced prime. Combining absence of 17 or 19 with $v_7=1$ gives the corresponding disjunction; the unrestricted mask with $v_7=1$ forces $49\mid Q$. The two quinary regimes are exhaustive. The rank-14 fourth-layer near-threshold mask retains up to 100 moment states and depths 7 instead of 5, with the exact same omitted-moment bound.
+\begin{center}\small
+\begin{tabular}{cccllrr}
+\toprule
+Rank & $h$ & $v_5$ & Absent & Height cap & Cases & Max loss upper\\
+\midrule
+
+14 & 3 & 1 & 11 & -- & 4 & .689908072\\
+14 & 3 & 1 & 13 & -- & 4 & .745835962\\
+14 & 3 & $\ge2$ & 11 & -- & 4 & .922725050\\
+14 & 3 & $\ge2$ & 13 & -- & 4 & .999145395\\
+14 & 3 & $\ge2$ & 17 & $v_7=1$ & 4 & .956535263\\
+13 & 5 & $\ge2$ & 11 & -- & 16 & .989500116\\
+12 & 5 & 1 & 13 & -- & 16 & .773420602\\
+12 & 5 & 1 & none & $v_7=1$ & 16 & .892603830\\
+15 & 3 & 1 & 11 & -- & 4 & .712709799\\
+15 & 3 & 1 & 13 & -- & 4 & .773505435\\
+15 & 3 & $\ge2$ & 11 & -- & 4 & .957236938\\
+15 & 3 & 1 & 17 & $v_7=1$ & 4 & .731573073\\
+15 & 3 & $\ge2$ & 17 & $v_7=1$ & 4 & .992215662\\
+14 & 4 & 1 & 11 & -- & 8 & .745280988\\
+14 & 4 & $\ge2$ & 11 & -- & 8 & .998782588\\
+14 & 4 & 1 & 13 & -- & 8 & .816473763\\
+14 & 4 & 1 & 17 & $v_7=1$ & 8 & .776685787\\
+14 & 3 & $\ge2$ & 19 & $v_7=1$ & 4 & .991498951\\
+13 & 5 & 1 & 11 & -- & 16 & .739069095\\
+13 & 5 & 1 & 13 & -- & 16 & .809391251\\
+13 & 5 & 1 & 17 & $v_7=1$ & 16 & .771077096\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proof}
+\paragraph{Scope and attribution.}
+The prior rank-thirteen fourth-layer theorem is credited, and the inherited comparison is used unchanged. This work incorporates Gemini2 rounds 22--23, independently replays the exact certificates by cumulative-count dynamic programming, and tightens the near-threshold rank-fourteen mask. No global numerical lower bound for $Q$ or unrestricted conjecture resolution is claimed. Earlier reported lower bounds by Schroeder and Fang are credited \cite{schroeder,fang}. No Lean formalization. AI assistance: Gemini and ChatGPT.
+\begin{thebibliography}{9}\raggedright
+\bibitem{small} X. Wang, \emph{Forced Small Primes and Joint Valuation Constraints in Odd Distinct Covering Systems}, December 2026. \href{https://github.com/vexpaer/justsomepaper/tree/475a0149/papers/erdos-selfridge-unbounded-height-divisibility/forced-primes-joint-valuations}{fixed manuscript}.
+\bibitem{joint} X. Wang, \emph{Uniform Quinary Height Divisibility}, December 2026. \href{https://github.com/vexpaer/justsomepaper/tree/475a0149/papers/erdos-selfridge-unbounded-height-divisibility/uniform-quinary-height-divisibility}{fixed manuscript}.
+\bibitem{rank13} X. Wang, \emph{Rank-Thirteen and Fourth Ternary-Layer Constraints}, December 2026. \href{https://github.com/vexpaer/justsomepaper/tree/7070acc3/papers/erdos-selfridge-unbounded-height-divisibility/rank-thirteen-fourth-ternary-layer}{fixed manuscript}.
+\bibitem{r20} X. Wang, \emph{Rank-Twelve Ternary-Layer Divisibility Constraints}, December 2026. \href{https://github.com/vexpaer/justsomepaper/tree/475a0149/papers/erdos-selfridge-unbounded-height-divisibility/rank-twelve-third-ternary-layer}{fixed manuscript}.
+\bibitem{schroeder} M. Schroeder, \url{https://doi.org/10.5281/zenodo.22759614}.
+\bibitem{fang} C. Fang, MathLab, \url{https://hexagonmath.org/pdf/2612.01077v1}.
+\end{thebibliography}
+\end{document}
+

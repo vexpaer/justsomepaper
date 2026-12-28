@@ -85,3 +85,7 @@ Eight new rank-ten exact masks (68 comparisons) and two redundant controls (12),
 ## rank thirteen fourth ternary layer — December 27, 2026
 
 [PDF](rank-thirteen-fourth-ternary-layer/paper.pdf) · [TeX](rank-thirteen-fourth-ternary-layer/paper.tex) · [Verification and scope](rank-thirteen-fourth-ternary-layer/). Rank 13 v3=3 now forces 25,11,13 and 49 or17; rank12 v3=4 forces 13 and 49 or17 unconditionally, rank13 v3=4 forces 11, with additional v5=1 constraints. Dual exact DP/enumeration 88/88 and identical logs. No global lower-bound record or full conjecture; A/74 retained, no Lean.
+
+## December 28 — Rank fifteen, fourth and fifth ternary-layer constraints
+
+[PDF](rank-fifteen-ternary-layer/paper.pdf) · [TeX](rank-fifteen-ternary-layer/paper.tex) · [Exact verification](rank-fifteen-ternary-layer/). Gemini2 R22–23 independently replayed and strengthened: rank15 v3=3 forces 11 and (49 or17), arbitrary finite v5; v5=1 also 13. Rank14 v3=3 forces 11 and13, further 49 or17 and49 or19 when v5≥2; rank14 v3=4 forces11, plus rank13/12 fifth-layer restrictions. 21 masks, 172/172 original and 172/172 independent DP checks, improved near-threshold ceiling .998782588. No new global period record, general conjecture or Lean, parent A/74 retained.

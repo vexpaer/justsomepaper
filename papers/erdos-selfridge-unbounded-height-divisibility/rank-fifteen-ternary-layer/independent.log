@@ -1,0 +1,22 @@
+(14, 3, 'eq1', 11, None) 4 4 upper bound 689908072 /1e9
+(14, 3, 'eq1', 13, None) 4 4 upper bound 745835962 /1e9
+(14, 3, 'ge2', 11, None) 4 4 upper bound 922725050 /1e9
+(14, 3, 'ge2', 13, None) 4 4 upper bound 999145395 /1e9
+(14, 3, 'ge2', 17, 7) 4 4 upper bound 956535263 /1e9
+(13, 5, 'ge2', 11, None) 16 16 upper bound 989500116 /1e9
+(12, 5, 'eq1', 13, None) 16 16 upper bound 773420602 /1e9
+(12, 5, 'eq1', None, 7) 16 16 upper bound 892603830 /1e9
+(15, 3, 'eq1', 11, None) 4 4 upper bound 712709799 /1e9
+(15, 3, 'eq1', 13, None) 4 4 upper bound 773505435 /1e9
+(15, 3, 'ge2', 11, None) 4 4 upper bound 957236938 /1e9
+(15, 3, 'eq1', 17, 7) 4 4 upper bound 731573073 /1e9
+(15, 3, 'ge2', 17, 7) 4 4 upper bound 992215662 /1e9
+(14, 4, 'eq1', 11, None) 8 8 upper bound 745280988 /1e9
+(14, 4, 'ge2', 11, None) 8 8 upper bound 998782588 /1e9
+(14, 4, 'eq1', 13, None) 8 8 upper bound 816473763 /1e9
+(14, 4, 'eq1', 17, 7) 8 8 upper bound 776685787 /1e9
+(14, 3, 'ge2', 19, 7) 4 4 upper bound 991498951 /1e9
+(13, 5, 'eq1', 11, None) 16 16 upper bound 739069095 /1e9
+(13, 5, 'eq1', 13, None) 16 16 upper bound 809391251 /1e9
+(13, 5, 'eq1', 17, 7) 16 16 upper bound 771077096 /1e9
+ALL 172 EXACT CHECKS PASSED

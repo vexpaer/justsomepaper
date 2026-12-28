@@ -1,4 +1,5 @@
 import IsotropicCost
+import FourCopyNearBell
 
 #print axioms IsotropicZeroErrorSchmidt.Mathlib.bellProj_hermitian
 #print axioms IsotropicZeroErrorSchmidt.Mathlib.bellProj_trace
@@ -13,3 +14,17 @@ import IsotropicCost
 #print axioms IsotropicZeroErrorSchmidt.Mathlib.tendsto_ceil_mul_div
 #print axioms IsotropicZeroErrorSchmidt.Mathlib.tendsto_exactIsoCost_reg
 #print axioms IsotropicZeroErrorSchmidt.Mathlib.logb_prod_max_eq_sum
+
+#print axioms IsotropicZeroErrorSchmidt.FourCopyNearBell.seed_norm_eq_one
+#print axioms IsotropicZeroErrorSchmidt.FourCopyNearBell.sec_sum_eq_eight
+#print axioms IsotropicZeroErrorSchmidt.FourCopyNearBell.secA0_nonneg
+#print axioms IsotropicZeroErrorSchmidt.FourCopyNearBell.secA1_nonneg
+#print axioms IsotropicZeroErrorSchmidt.FourCopyNearBell.secA3_nonneg
+#print axioms IsotropicZeroErrorSchmidt.FourCopyNearBell.equal_upper_bell_bound
+#print axioms IsotropicZeroErrorSchmidt.FourCopyNearBell.equal_bracket_gap
+#print axioms IsotropicZeroErrorSchmidt.FourCopyNearBell.equal_lower_bell_range
+#print axioms IsotropicZeroErrorSchmidt.FourCopyNearBell.equal_residual_pos
+#print axioms IsotropicZeroErrorSchmidt.FourCopyNearBell.equal_residual_matching_bounds
+#print axioms IsotropicZeroErrorSchmidt.FourCopyNearBell.equal_type_weights_valid
+#print axioms IsotropicZeroErrorSchmidt.FourCopyNearBell.het1_bell_and_parity_obstruction
+#print axioms IsotropicZeroErrorSchmidt.FourCopyNearBell.het2_bell_and_parity_obstruction

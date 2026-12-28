@@ -33,7 +33,7 @@ theorem seed_norm_eq_one (u : ℚ) : seedA u ^ 2 + 2 * seedB u ^ 2 = 1 := by
   ring
 
 /-- Pauli sector sums `A₀, A₁, A₂, A₃` of the 3-site spin-flip seed. -/
-def secA0 (s u : ℚ) : ℚ := (seedA u + 2 * seedB u) ^ 2
+def secA0 (_s u : ℚ) : ℚ := (seedA u + 2 * seedB u) ^ 2
 def secA1 (s u : ℚ) : ℚ := (seedA u + 2 * seedB u * s) ^ 2 + 2 * seedA u ^ 2
 def secA3 (s u : ℚ) : ℚ := (seedA u - 2 * seedB u * s) ^ 2
 def secA2 (s u : ℚ) : ℚ := 8 - secA0 s u - secA1 s u - secA3 s u
@@ -129,7 +129,7 @@ theorem equal_type_weights_valid :
     unfold f2_eq f4_eq
     have hD1_eq : resD1 = resO - resD3 := by unfold resO; ring
     field_simp [hO.ne', hE.ne']
-    linarith
+    nlinarith
   refine ⟨hf4_pos, hf4_lt1, hp_pos, hp_lt1, ?_, ?_⟩
   · unfold f2_eq; ring
   · unfold p_eq; field_simp [hf2_pos.ne']; ring

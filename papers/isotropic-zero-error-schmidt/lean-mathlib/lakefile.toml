@@ -1,6 +1,6 @@
 name = "IsotropicMathlib"
 version = "0.1.0"
-defaultTargets = ["IsotropicCost", "FourCopyNearBell"]
+defaultTargets = ["IsotropicCost", "FourCopyNearBell", "RankFiveFourToSix"]
 
 [[require]]
 name = "mathlib"
@@ -12,3 +12,6 @@ name = "IsotropicCost"
 
 [[lean_lib]]
 name = "FourCopyNearBell"
+
+[[lean_lib]]
+name = "RankFiveFourToSix"

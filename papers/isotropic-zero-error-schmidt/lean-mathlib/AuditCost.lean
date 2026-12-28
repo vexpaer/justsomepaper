@@ -1,5 +1,6 @@
 import IsotropicCost
 import FourCopyNearBell
+import RankFiveFourToSix
 
 #print axioms IsotropicZeroErrorSchmidt.Mathlib.bellProj_hermitian
 #print axioms IsotropicZeroErrorSchmidt.Mathlib.bellProj_trace
@@ -28,3 +29,15 @@ import FourCopyNearBell
 #print axioms IsotropicZeroErrorSchmidt.FourCopyNearBell.equal_type_weights_valid
 #print axioms IsotropicZeroErrorSchmidt.FourCopyNearBell.het1_bell_and_parity_obstruction
 #print axioms IsotropicZeroErrorSchmidt.FourCopyNearBell.het2_bell_and_parity_obstruction
+
+#print axioms IsotropicZeroErrorSchmidt.RankFiveFourToSix.compact_sum_eq_eight_D
+#print axioms IsotropicZeroErrorSchmidt.RankFiveFourToSix.compact_layers_nonneg
+#print axioms IsotropicZeroErrorSchmidt.RankFiveFourToSix.n4_bell_bracket
+#print axioms IsotropicZeroErrorSchmidt.RankFiveFourToSix.n5_bell_bracket
+#print axioms IsotropicZeroErrorSchmidt.RankFiveFourToSix.n6_bell_bracket
+#print axioms IsotropicZeroErrorSchmidt.RankFiveFourToSix.n4_parity_obstruction
+#print axioms IsotropicZeroErrorSchmidt.RankFiveFourToSix.n5_parity_obstruction
+#print axioms IsotropicZeroErrorSchmidt.RankFiveFourToSix.n6_parity_obstruction
+#print axioms IsotropicZeroErrorSchmidt.RankFiveFourToSix.n4_weights_pos_and_lower_bound
+#print axioms IsotropicZeroErrorSchmidt.RankFiveFourToSix.n4_weights_sum_one
+#print axioms IsotropicZeroErrorSchmidt.RankFiveFourToSix.n4_moment_row4_exact

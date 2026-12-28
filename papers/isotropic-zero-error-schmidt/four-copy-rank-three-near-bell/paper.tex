@@ -1,0 +1,247 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Four Qubit Isotropic Copies at Schmidt Number Three:\\A Certified Near-Bell Threshold and Heterogeneous Preparations}
+\author{Ximing Wang\\South China University of Technology}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We strengthen the four-copy rank-three slice of the isotropic-state
+Schmidt-number problem. The unrestricted fidelity cutoff lies between
+$0.65803603703$ and $3^{1/4}/2$, a gap below $9.7\times10^{-7}$.
+The lower endpoint is realized by an exact rank-three ensemble, not
+by a floating-point optimization. A fractional matching on the odd
+binary masks provides a general constructive test for unequal
+fidelities. It yields two explicit asymmetric rank-three products
+outside the diagonal factor-width-three region and a certified open
+neighborhood of the equal endpoint. The exact unrestricted
+four-copy cutoff remains undetermined.
+\end{abstract}
+\section{Moment coordinates}
+Let $\rho(F)=F\Phi+(1-F)(I-\Phi)/3$ be a qubit isotropic state.
+For $n$ copies, a pure seed is represented by a $2^n\times2^n$
+coefficient matrix $X$, with $\operatorname{Tr}X^*X=1$.
+Its Schmidt rank is $\operatorname{rank}X$. Expand $X$ in the
+orthonormal Pauli-word basis. Independently twirling each pair
+preserves only whether its Pauli factor is identity.
+Let $p_{T}$ denote the probability of the exact traceless mask $T$ and
+write
+\[
+ R_U=\sum_{T\subseteq[n]}(-1)^{|T\cap U|}p_T.
+\]
+Walsh inversion is bijective, so matching all moments suffices after
+the pair twirls. The target moments are $R_U=\prod_{i\in U}(2F_i-1)$.
+For a permutation-averaged seed, moments on masks of size $j$ agree;
+the distance total is the sum of these moments over those masks.
+For diagonal $X$ with entries $x_z$ indexed by binary strings,
+$R_U=\sum_z x_z\overline{x_{z\oplus U}}$.
+The standard Bell-overlap bound \cite{TH} for rank at most three is
+$\prod_i 2F_i\le3$, because $|\operatorname{Tr}X|^2\le3$.
+This is necessary even for unrestricted seeds.
+\section{An odd-mask fractional matching}
+Let $\mathcal E$ be the nonempty even masks and $\mathcal O$ the odd
+masks. For any prospective residual moment vector $D$, put
+$e=\sum_{U\in\mathcal E}D_U$ and $o=\sum_{U\in\mathcal O}D_U$.
+\begin{lemma}
+Suppose $D_\varnothing=1$, $D_U\ge0$, $0<e<1$, $o>0$,
+and $o^2\le8e(1-e)$. If there exist nonnegative weights $w_{xy}$
+on unordered distinct pairs $x,y\in\mathcal O$ satisfying
+\[
+ \sum_{\{x,y\}:x\oplus y=z}w_{xy}=D_z/e\quad(z\in\mathcal E),
+ \qquad\frac12\sum_{y\ne x}w_{xy}=D_x/o\quad(x\in\mathcal O),
+ \tag{1}
+\]
+then the residual is realized using rank-three diagonal seeds.
+\end{lemma}
+\begin{proof}
+For each edge use a three-point support $\{0,x,y\}$, with center
+amplitude $\sqrt{1-e}$ and two amplitudes $\sqrt{e/2}$.
+The even difference $x\oplus y$ has moment $e$, and both odd
+differences have the same moment $\sqrt{2e(1-e)}$.
+Independently choose the sign of the center so that the mean sign
+is $o/\sqrt{8e(1-e)}\in[0,1]$. Then each odd moment is $o/2$.
+Equation (1) makes the weighted combination exactly $D$; summing
+the first set of constraints gives total probability one.
+Every seed has rank three. The pair twirl preserves that bound.
+\end{proof}
+For four factors, (1) is a system with 28 nonnegative weights and
+15 equations, of rank 14. This is not a necessary condition for
+unrestricted rank-three preparations.
+\section{The compact quantum seed}
+The parent manuscript \cite{parent} introduced the following
+three-site spin-flip seed. Let $e_0=|000\rangle$, $e_1=|001\rangle$,
+$e_2=|010\rangle$ and $f_j=(iY)^{\otimes3}\overline{e_j}$.
+For $0\le s\le1$ put $c=\sqrt{(1+s)/2}$, $h=\sqrt{(1-s)/2}$.
+Use the mutually orthogonal vectors
+$e_0$, $ce_1+hf_2$, $ce_2-hf_1$.
+Assign them eigenvalues
+\[
+ a=\frac{1-2u^2}{1+2u^2},\qquad b=\frac{2u}{1+2u^2},\qquad b,
+ \quad 0<u<1/\sqrt2.
+\]
+The resulting coefficient $X_3$ has rank three and
+$a^2+2b^2=1$. Its unnormalized squared Pauli sector sums are
+\[
+ A_0=(a+2b)^2,\quad A_1=(a+2bs)^2+2a^2,\quad
+ A_3=(a-2bs)^2,\quad A_2=8-A_0-A_1-A_3.
+\]
+Indeed the full odd sector of the spin-flip pair has only its
+longitudinal $ZZZ$ component; the three weight-one components
+are $a+2bs,a,a$. Orthogonality accounts for the remaining
+sector. The attached exact replay also independently computes
+all 64 Pauli words using rational diagonal and off-diagonal
+coefficients. The normalized probabilities are $A_l/8$.
+In terms of Krawtchouk polynomials
+$K_j(l)=[t^j](1+t)^{3-l}(1-t)^l$ set
+$V_j=\sum_l K_j(l)A_l/8$ for $1\le j\le3$.
+Append a pure computational coefficient on a fourth site, which
+has vanishing nonempty Walsh moments. Averaging over the four
+site permutations gives moment $V_j/\binom4j$ on every size-$j$
+mask; $V_4=0$. This use of a nonuniform spectrum is crucial
+near the four-copy rank-three boundary.
+\section{Equal-fidelity certificate}
+\begin{theorem}
+Let $F_*=\sup\{F\in[1/2,1]:\operatorname{SN}(\rho(F)^{\otimes4})\le3\}$.
+Then
+\[
+ 0.65803603703\le F_*\le3^{1/4}/2<0.658037006477 .
+\]
+At the lower endpoint the Schmidt number is exactly three.
+\end{theorem}
+\begin{proof}
+All displayed finite decimals in this proof denote exact rationals.
+Set
+\[
+ \begin{split}
+ F&=0.65803603703,\quad s=0.9067932133466302,\\
+ u&=0.3649308219131109,\quad w=0.9850097938101843 .
+ \end{split}
+\]
+Take the permutation-averaged compact seed with probability $w$.
+The residual moments are
+\[
+ D_U=\frac{(2F-1)^{|U|}-w V_{|U|}/\binom4{|U|}}{1-w}
+ \qquad(U\ne\varnothing).
+\]
+Write $D_j$ for their distance totals.
+Direct rational substitution, reproduced by \texttt{verify.py}, yields
+$D_j>0$, $0<e=D_2+D_4<1$, $o=D_1+D_3>0$,
+$o^2<8e(1-e)$ and
+\[
+ 2eD_1>oD_4,\qquad 2eD_3>oD_4.
+\]
+For clarity, the double-precision summaries of the exact values
+$D_1,D_2,D_3,D_4$ are approximately
+$(0.667103971,3.3011\cdot10^{-8},0.667103954,0.665789434)$;
+the inequalities are checked over rationals, not inferred from rounding.
+Put $f_4=D_4/e$, $f_2=1-f_4$ and
+$p=(D_3/o-f_4/2)/f_2$, so $0<p<1$.
+The four types of odd-mask pairs $(|x|,|y|,|x\oplus y|)$
+(up to exchanging $x,y$) and their total weights are
+\[
+ \begin{array}{c|c}
+ (1,1,2)&f_2(1-p)^2\\
+ (1,3,2)&2f_2p(1-p)\\
+ (3,3,2)&f_2p^2\\
+ (1,3,4)&f_4
+ \end{array}
+\]
+All types are realized in the four-dimensional binary cube and these
+are all its odd pairs. Within each type average over the
+coordinate permutations. The even marginals have the two specified
+totals, and the odd distance-three marginal is $f_2p+f_4/2=D_3/o$.
+Consequently equation (1) holds on each individual mask.
+Combining the residual with the compact seed proves achievability.
+The joint Bell bound implies Schmidt number greater than two at
+the displayed rational point and excludes $F>3^{1/4}/2$.
+Independent local depolarization gives every smaller fidelity
+in $[1/2,F]$. The final upper decimal follows by raising its doubled
+value to the fourth power. 
+\end{proof}
+\section{Heterogeneous tests and certified robustness}
+\begin{theorem}
+For each tuple $(.659,.657,.657,.657)$ and
+$(.660,.657,.657,.657)$ the isotropic product has Schmidt number
+three but its associated diagonal coherence matrix has factor width
+greater than three. The same constructive method certifies all
+tuples with $|F_i-0.65803603703|\le10^{-16}$.
+\end{theorem}
+\begin{proof}
+For the first two tuples use $s=.87$, $u=.355$,
+and $w=.30,.31$, respectively. In the residual formula replace
+$(2F-1)^{|U|}$ by $\prod_{i\in U}(2F_i-1)$.
+An explicit support for a solution of (1), with masks written as
+binary integers, is
+\[
+ \begin{gathered}
+ (1,2),(1,4),(1,7),(1,8),(1,13),(1,14),(2,4),\\
+ (2,7),(2,8),(4,8),(4,11),(4,13),(8,13),(11,14).
+ \end{gathered}
+\]
+Remove the last odd-marginal equation and invert the resulting
+rational $14\times14$ matrix on these columns. The inverse is
+nonsingular and every resulting weight is positive (minimum
+greater than $0.00084$ and $0.00128$, respectively).
+The missing equation follows from the two total masses.
+The attached replay verifies the residual inequalities and all
+15 equations exactly. The Bell bound gives the lower Schmidt
+number bound three. For diagonal factor width three, let
+$E_0,O_0$ be the target positive even and odd moment totals.
+A weighted adjacency with odd edge coefficient $v=O_0/(4E_0)$
+and even coefficient $1-2v^2$ has top eigenvalue at most one on
+every three-point support when $1/2<v<1/\sqrt2$:
+an all-even triangle is bounded by $2(1-2v^2)\le1$,
+and a split triangle has top eigenvalue one.
+The target violates the bound since
+$E_0+O_0^2/(8E_0)>1$. Both conditions are checked exactly.
+This is the parity obstruction used in the parent paper.
+ 
+At the equal lower endpoint the type mixture in the preceding
+proof gives a strictly positive weight on all 28 edges;
+the smallest exceeds $1.16\cdot10^{-9}$.
+For the open box use the same compact seed and probability.
+If $|\Delta F_i|\le\delta=10^{-16}$, each unnormalized target
+mask moment changes by at most $8\delta$, by a telescoping
+product bound with factors of modulus at most one.
+Thus $|\Delta D_U|\le h=8\delta/(1-w)$, $|\Delta e|\le7h$,
+$|\Delta o|\le8h$. These bounds preserve $0<e<1$, $o>0$,
+and $8e(1-e)-o^2>0$ (error at most $8\cdot7h+4\cdot8h$).
+The changes of normalized even and odd marginals are bounded
+by $2(8h)/e$ and $2(9h)/o$, respectively, using the original
+$e,o$. Delete the final odd row and choose the lexicographically
+first pivot columns of the matrix in (1), ordering masks and
+edges increasingly. The resulting $14\times14$ inverse has
+maximum absolute row sum 28, as verified in exact arithmetic.
+Repair those 14 coefficients linearly using this inverse.
+The maximum correction is below $3.6\cdot10^{-11}$, less than
+the smallest original weight. The final equation follows
+as before, and positivity ensures the residual and mixture
+remain valid. This proves the claimed box (not a complete
+heterogeneous cutoff).
+\end{proof}
+\section*{Scope and prior work}
+The Schmidt-number and Bell-overlap obstruction is due to
+Terhal and Horodecki \cite{TH}; the exact zero-error resource
+interpretation and coherence connection are treated by Yue and
+Chitambar \cite{YC}. The spin-flip mechanism and previous
+three-copy and longer-copy rank-three results are credited to
+the parent manuscript \cite{parent} and its cited literature.
+The new contribution is a rationally certified near-Bell
+four-copy unrestricted rank-three lower endpoint, the
+odd-mask transport test and its asymmetric/robust applications.
+It does not prove Bell saturation at length four, improve the
+regularized isotropic cost, or resolve all intermediate ranks.
+Searches of the original problem, relevant zero-error and recent
+isotropic literature did not identify these specific certificates;
+global priority is provisional. The arithmetic replay is not a
+Lean formalization. AI assistance was used in developing and checking
+the proof.
+\begin{thebibliography}{9}
+\bibitem{TH} B. M. Terhal and P. Horodecki, \emph{Schmidt number for density matrices}, Phys. Rev. A 61, 040301 (2000), \url{https://arxiv.org/abs/quant-ph/9911117}.
+\bibitem{YC} Q. Yue and E. Chitambar, \emph{The zero-error entanglement cost is highly non-additive}, J. Math. Phys. 60, 112204 (2019), \url{https://arxiv.org/abs/1808.10516}.
+\bibitem{parent} X. Wang, \emph{Exact zero-error entanglement cost of isotropic states}, v2.10.0 (2026), \url{https://doi.org/10.5281/zenodo.25126037}.
+\end{thebibliography}
+\end{document}

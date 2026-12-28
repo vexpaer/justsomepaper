@@ -38,3 +38,8 @@ The exact regularized zero-error isotropic LOCC and coherence-cost laws across a
 Independent conservative scope-and-evidence reassessment of repository claims; not a line-by-line mathematical proof audit, fresh Lean replay, exhaustive priority search, or external validation. For projects other than the two specifically identified priority corrections, existing priority evidence is retained and not independently certified.
 
 The original assessment and proof materials remain accessible in Git history. The grade evaluates the mathematical contribution described above and does not certify its correctness or priority.
+
+
+## 2026-12-28 reassessment after the four-copy supplement
+
+**O / 91 (provisional), unchanged.** Six dimensions remain 23 / 23 / 18 / 14 / 8 / 5. The [new proof and replay](four-copy-rank-three-near-bell/README.md) independently certifies a four-copy rank-three lower endpoint within 9.7×10⁻⁷ of the Bell upper bound, plus two unequal tuples and an odd-mask fractional matching construction. This is a substantive finite refinement but does not resolve the exact unrestricted cutoff; no separate O credit or inflation of difficulty, originality, reach, history, or method score. The parent exact regularized results still supply the provisional O gate. All previous validation/priority caveats hold; no new Lean or external submission.

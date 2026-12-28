@@ -1,0 +1,7 @@
+88 exact direct sector checks, 5632 Pauli words
+equal lower: 0.65803603703 gap < 0.00000097, smallest weight 1.1605606333125656e-09
+positive type weights [((1, 1, 2), 1.9383120949251044e-08), ((1, 3, 2), 2.323546623131295e-08), ((3, 3, 2), 6.963363799875394e-09), ((1, 3, 4), 0.999999950418049)]
+open box radius 1e-16 basis inverse infinity norm 28 repair bound 3.591066721520442e-11
+heterogeneous [0.659, 0.657, 0.657, 0.657] min positive weight 0.000842190625337985
+heterogeneous [0.66, 0.657, 0.657, 0.657] min positive weight 0.0012863031856598394
+PASS

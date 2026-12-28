@@ -91,3 +91,8 @@
 - The v1.2.0 rank-four theorem matches the Terhal–Horodecki global Bell lower bound with an explicit four-word plane ensemble at every copy length. The analogous coherence upper bound follows from the same construction.
 
 - The v1.3.0 supplement extends exact qubit coherence and actual isotropic Schmidt thresholds to powers of two with minimum exponent or codimension at most four. The linear-code Fourier identity is standard; the exact all-length positive code mixtures and dual threshold consequences are the new contributions. Search for these specific rank thresholds and the code weight-enumerator construction did not find matching prior results. No statement is made for all intermediate ranks or all powers.
+
+
+## 2026-12-28 supplement: four-copy rank-three near-Bell bracket
+
+- [Proof and replay](four-copy-rank-three-near-bell/README.md). Terhal–Horodecki, Yue–Chitambar and the parent v2.10.0 spin-flip and parity constructions remain credited. The new nonuniform-spectrum seed and odd-mask fractional matching certify the finite lower 0.65803603703, upper 3^(1/4)/2 (gap below 9.7×10⁻⁷), two asymmetric products and a robust local box. No exact four-copy cutoff or new asymptotic result, Lean claim, release, or Zenodo record. Checked recent ordinary-cost work arXiv:2610.00187 and 2612.26557 does not give this zero-error certificate; priority provisional.

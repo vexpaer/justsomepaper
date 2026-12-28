@@ -471,7 +471,8 @@ theorem twirlSum_mul_P2 (X : Matrix TwoQ TwoQ ℂ) :
         simp only [P2, swapMat, Matrix.sub_apply, Matrix.one_apply, Prod.ext_iff]
         by_cases h1 : p.1 = q.1 <;> by_cases h2 : p.2 = q.2 <;>
           by_cases h3 : p.1 = q.2 <;> by_cases h4 : p.2 = q.1 <;>
-          simp [h1, h2, h3, h4]
+          by_cases h5 : q.1 = q.2 <;>
+          simp [h1, h2, h3, h4, h5, eq_comm]
       rw [hP2_antisym]
       ring
   simp_rw [hinner, ← Finset.sum_mul]
@@ -485,7 +486,7 @@ theorem twirlSum_mul_P2 (X : Matrix TwoQ TwoQ ℂ) :
         simp only [P2, swapMat, Matrix.sub_apply, Matrix.one_apply, Prod.ext_iff, hp]
         by_cases h1 : p.2 = q.1 <;> by_cases h2 : p.2 = q.2 <;> simp [h1, h2]
       rw [hP2pq, mul_zero, mul_zero]
-    · congr 1
+    · apply congrArg (· * P2 p q)
       have htrace_eq : Matrix.trace (P2 * X) =
           ∑ r : TwoQ, (X r r - X (r.2, r.1) r) := by
         rw [Matrix.trace]
@@ -602,12 +603,12 @@ theorem scalar_jensen_rel_entropy {ι : Type*} [Fintype ι]
   have hsum_lam : ∑ j ∈ s, a j * lam j = ∑ j : ι, a j * lam j := by
     apply Finset.sum_subset (Finset.filter_subset _ _)
     intro j _ hj
-    simp only [s, Finset.mem_filter, Finset.mem_univ, true_and, not_lt] at hj
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, not_lt] at hj
     simp [le_antisymm hj (ha_nonneg j)]
   have hsum_log : ∑ j ∈ s, a j * Real.logb 2 (lam j) = ∑ j : ι, a j * Real.logb 2 (lam j) := by
     apply Finset.sum_subset (Finset.filter_subset _ _)
     intro j _ hj
-    simp only [s, Finset.mem_filter, Finset.mem_univ, true_and, not_lt] at hj
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, not_lt] at hj
     simp [le_antisymm hj (ha_nonneg j)]
   have hconc : ConcaveOn ℝ (Set.Ioi 0) (Real.logb 2) := by
     unfold Real.logb

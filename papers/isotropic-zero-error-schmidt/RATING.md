@@ -48,3 +48,7 @@ The original assessment and proof materials remain accessible in Git history. Th
 ## 2026-12-28 reassessment after rank-five finite bounds
 
 **O / 91 (provisional), unchanged.** Six dimensions remain 23 / 23 / 18 / 14 / 8 / 5. The [new supplement](rank-five-four-to-six/README.md) gives exact rational rank-five preparations for n=4,5,6 and full-dimensional local unequal-product neighborhoods. The six-copy gap to the Bell upper bound is below 1.502×10⁻⁵. This improves finite lower bounds without settling the unrestricted endpoints; it does not independently raise the O gate, difficulty, originality, importance, reach, history or method score. The parent regularized-law evidence and its existing validation/priority caveats remain in force. No new Lean or external submission.
+
+## 2026-12-29 reassessment after improved Gram-factor certificates
+
+**O / 91 (provisional), unchanged** (23 / 23 / 18 / 14 / 8 / 5). [New exact finite certificates](rank-five-gram-factor-improvement/README.md) raise the achievable four-, five- and six-copy rank-five fidelities to 0.7473, 0.6898 and 0.65382, with exact unequal-product neighborhoods. This substantially narrows finite gaps but neither determines the remaining cutoffs nor changes the parent breakthrough gate or component scores. Existing priority and validity caveats remain. No new Lean verification.

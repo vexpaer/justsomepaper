@@ -101,3 +101,7 @@
 ## 2026-12-28 supplement: rank-five bounds for four to six copies
 
 - [Proof and exact replay](rank-five-four-to-six/README.md) refine the parent's qualitative quantum advantage with three explicit nonuniform rank-five preparations at fidelities 0.7466605390, 0.6896791071 and 0.6538152260, plus independently certified unequal-product neighborhoods. The prior spin-flip/Pauli, factor-width and Bell constructions are credited. New scope is finite achievable points; no exact unrestricted cutoff, new Lean or archive claim. Targeted searches did not identify matching certificates; priority remains provisional.
+
+## 2026-12-29 supplement: improved rank-five Gram-factor certificates
+
+- [Proof / replay](rank-five-gram-factor-improvement/README.md) establishes higher finite lower bounds 0.7473, 0.6898, 0.65382 using integral Gram factors with exact partial-trace and independent Pauli-mask replay. The earlier finite certificates, Bell witnesses, spin-flip and factor-width methods are credited. The present scope is finite achievable points with unequal-product neighborhoods, not optimal cutoffs. A targeted literature check found the parent E9 summary and single-isotropic-state witness literature but no matching multi-copy preparations; priority remains provisional. No new Lean or external submission.

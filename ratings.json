@@ -2006,7 +2006,7 @@
         "history_attention": 8,
         "method_innovation": 5
       },
-      "basis": "The exact regularized zero-error isotropic LOCC and coherence-cost laws across all dimensions, together with structurally distinct finite-resource theorems, would close a major resource-theoretic endpoint. Credit only those exact results; unresolved rank slices and prior PPT results do not contribute to the gate. 2026-12-28: the four-copy rank-three near-Bell bracket and two asymmetric preparations are independently replayed exact finite improvements; these refine the finite slice but do not close it or raise the O score. Later on 2026-12-28, exact rank-five lower brackets for four to six copies, with certified unequal-product neighborhoods, improve finite preparations without determining the cutoffs or changing the O assessment.",
+      "basis": "The exact regularized zero-error isotropic LOCC and coherence-cost laws across all dimensions, together with structurally distinct finite-resource theorems, would close a major resource-theoretic endpoint. Credit only those exact results; unresolved rank slices and prior PPT results do not contribute to the gate. 2026-12-28: the four-copy rank-three near-Bell bracket and two asymmetric preparations are independently replayed exact finite improvements; these refine the finite slice but do not close it or raise the O score. Later on 2026-12-28, exact rank-five lower brackets for four to six copies, with certified unequal-product neighborhoods, improve finite preparations without determining the cutoffs or changing the O assessment. 2026-12-29: new exact Gram-factor certificates improve rank-five finite lower fidelities to 0.7473, 0.6898 and 0.65382, with full unequal-product neighborhoods; the O/91 assessment and six component scores remain unchanged.",
       "total": 91,
       "gate_checks": {
         "A": true,
@@ -2024,9 +2024,10 @@
         "https://arxiv.org/abs/1809.09592",
         "https://github.com/vexpaer/justsomepaper/releases/tag/isotropic-zero-error-schmidt-v2.10.0",
         "https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/isotropic-zero-error-schmidt",
-        "https://github.com/vexpaer/justsomepaper/blob/main/papers/isotropic-zero-error-schmidt/four-copy-rank-three-near-bell/paper.pdf"
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/isotropic-zero-error-schmidt/four-copy-rank-three-near-bell/paper.pdf",
+        "https://github.com/vexpaer/justsomepaper/blob/main/papers/isotropic-zero-error-schmidt/rank-five-gram-factor-improvement/README.md"
       ],
-      "assessment_date": "2026-12-28",
+      "assessment_date": "2026-12-29",
       "assessment_scope": "Independent conservative scope-and-evidence reassessment of repository claims; not a line-by-line mathematical proof audit, fresh Lean replay, exhaustive priority search, or external validation. For projects other than the two specifically identified priority corrections, existing priority evidence is retained and not independently certified. Previous scope: Mathematical proof with exact supporting arithmetic; mathematical priority provisional. Independent Lean formalization has its own scope through v2.6.0; the newest rank-six and factor-width-five theorems are not Lean-formalized. December 28 supplement proof and rational checks assessed in scope; no new Lean or global priority certification.",
       "review": {
         "type": "independent_scope_evidence_rerating",
@@ -2038,12 +2039,12 @@
         "independent_impact": "reach 14 / 15 reference; comparable-impact gate provisionally supported",
         "priority_status": "provisional; original priority record retained",
         "latest_supplement_assessment": {
-          "date": "2026-12-28",
+          "date": "2026-12-29",
           "prior_grade": "O",
           "prior_total": 91,
-          "decision": "Retain provisional O/91; six component scores unchanged. A narrow rigorous near-threshold improvement does not independently change the parent breakthrough significance or solve the remaining slice.",
-          "distinct_scope": "Four-copy lower 0.65803603703, upper 3^(1/4)/2, exact heterogeneous witnesses and odd-mask fractional matching.",
-          "verification": "88 exact sector checks, 5632 Pauli words, rational marginal solves and robust box inequalities; no Lean."
+          "decision": "Retain provisional O/91, all six dimensions unchanged; finite lower bounds refined, not unrestricted cutoff resolution.",
+          "distinct_scope": "Rank-five n=4,5,6 rational Gram-factor twirl certificates at 0.7473, 0.6898, 0.65382, unequal-product neighborhoods radius 1e-16.",
+          "verification": "Exact rank-five factors, partial traces and Pauli moments, rational convex weights, full-mask inverse residual bounds; no Lean."
         }
       }
     },

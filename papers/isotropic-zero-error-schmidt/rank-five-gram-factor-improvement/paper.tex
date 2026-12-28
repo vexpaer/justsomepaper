@@ -1,0 +1,59 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\SN}{\operatorname{SN}}
+\title{Improved rank-five Schmidt-number certificates for four to six isotropic qubit copies}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We narrow the unrestricted Schmidt-number-five cutoff for four, five and six equal isotropic qubit copies by exact rank-five Gram-factor certificates. The new achievable fidelities are $0.7473$, $0.6898$ and $0.65382$, leaving gaps less than $3.744\times10^{-4}$, $6.484\times10^{-5}$ and $1.025\times10^{-5}$ to the joint Bell bound. Each point extends to an explicit full-dimensional neighborhood. No exact cutoff or new Lean verification is claimed.
+\end{abstract}
+Let $\rho(F)=F\Phi_2+(1-F)(I-\Phi_2)/3$, where $\Phi_2$ is the normalized Bell projector. Define $F_{n,5}$ as the supremum of equal fidelities with $\SN(\rho(F)^{\otimes n})\le5$. The previous supplement established smaller finite lower bounds using diagonal and three-site spin-flip seeds. Here we certify new Gram factors without constraining their supports.
+\begin{theorem}
+For $n=4,5,6$ the following brackets hold:
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$n$&lower $f_n$&upper&width less than\\
+\midrule
+4&0.7473&$5^{1/4}/2$&0.000374391\\
+5&0.6898&$5^{1/5}/2$&0.000064832\\
+6&0.65382&$5^{1/6}/2$&0.0000102441\\
+\bottomrule
+\end{tabular}
+\end{center}
+For every tuple satisfying $|F_i-f_n|\le10^{-16}$, the product $\bigotimes_i\rho(F_i)$ has Schmidt number exactly five. The corresponding product of binary coherence matrices has factor width greater than five.
+\end{theorem}
+\begin{proof}
+Let $L=2^n$. The accompanying data give $n+1$ integral $L\times5$ matrices $X$ with rank five. For each set $P=XX^\mathsf T$, $D=\tr P^2$ and take the coefficient matrix $P/\sqrt D$. Its vectorized state has Schmidt rank five. Under independent isotropic twirls let $p_T$ be the squared normalized Pauli weight supported exactly on $T\subseteq[n]$. Then its Walsh-mask moments are
+\[
+ R_U=\sum_{T\subseteq[n]}(-1)^{|U\cap T|}p_T
+ =D^{-1}\sum_{S\subseteq U}(-1)^{|U\setminus S|}
+                \tr[(\tr_S P)^2].
+\]
+The identity follows sitewise from the superoperator $A\mapsto (\tr A)I-A$, which is $+1$ on the identity Pauli and $-1$ on all nonidentity Paulis. Products of local maps commute. Thus the expression is a rational number, evaluated from the integral factors using partial traces. An independent direct Pauli enumeration also evaluates every mask: the Pauli word indexed by bitstrings $x,z$ has squared coefficient numerator $(\sum_i(-1)^{i\cdot z}P_{i\oplus x,i})^2$ (the global imaginary phase drops out), with divisor $LD$.
+
+After averaging over site permutations, form the $(n+1)\times(n+1)$ matrix with rows $j$ given by the sum of $R_U$ over masks of size $j$. The verifier solves this rational system against $\binom nj(2f_n-1)^j$, with all weights strictly positive. The minimum weights exceed respectively $0.0076572$, $0.00007857$ and $0.0010722$. The independent twirl invariant probabilities are uniquely recovered from the Walsh moments. Hence the mixture gives the exact desired product, not merely an approximate state.
+
+For unequal products, retain the permutation orbits of the unaveraged mask columns and their strictly positive split weights. The verifier selects $L$ linearly independent columns (a modular nonzero determinant suffices), constructs a rational approximate inverse $V$ of their matrix $C$, and checks $\|I-VC\|_\infty<1/2$ in exact arithmetic. Thus $\|C^{-1}\|_\infty\le2\|V\|_\infty$. Every target coordinate $\prod_{i\in U}(2F_i-1)$ changes by at most $2n\,10^{-16}$; the computed inverse bounds times this change are strictly less than the smallest selected weight, as verified below. Keep the other weights fixed and solve using the selected columns. The zeroth moment fixes the weight sum one. This proves the full box.
+
+The joint Bell overlap is $\prod F_i$, whereas a rank-$k$ coefficient has squared normalized trace at most $k/L$ by Cauchy--Schwarz. Thus $\prod_i 2F_i>4$ excludes rank four; at equal $F$, rank five demands $(2F)^n\le5$. The earlier exact diagonal lower points already had width greater than five; all new box coordinates exceed the corresponding previous equal lower fidelity. Local dephasing maps each new binary coherence factor to the smaller one and does not increase factor width. This proves the last assertion.
+\end{proof}
+\section*{Reproducibility and scope}
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$n$&permutation columns&inverse bound&min selected weight above\\
+\midrule
+4&96&10701&$6.38\,10^{-4}$\\
+5&540&856346&$6.54\,10^{-7}$\\
+6&3840&7400248&$1.48\,10^{-6}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The integral factors were discovered by real-valued rank-constrained numerical column generation, then rounded. All admission tests are exact rational identities and inequalities, including the inverse residual bound; numerical inversion only proposes a rational preconditioner. The finite preparation is the contribution, not a proof of global cutoff optimality. Prior Bell, factor-width, spin-flip and isotropic twirl results are as cited in the parent manuscript. This supplement is unformalized. AI-assisted exploration and drafting were used.
+\end{document}

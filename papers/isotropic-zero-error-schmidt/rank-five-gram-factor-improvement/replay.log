@@ -1,0 +1,6 @@
+n 4 F 0.7473 min weight 0.00765727396576308 gap bound 0.000374390611
+full-mask cols 96 pivots 16 inverse bound 10700.49654318019 Neumann err 2.5894002901775144e-11 min pivot weight 0.0006381061638135899 radius 1e-16
+n 5 F 0.6898 min weight 7.857504934992572e-05 gap bound 6.4831716e-05
+full-mask cols 540 pivots 32 inverse bound 856345.2080843399 Neumann err 7.709141494833507e-10 min pivot weight 6.547920779160476e-07 radius 1e-16
+n 6 F 0.65382 min weight 0.0010722450964725104 gap bound 1.0244e-05
+full-mask cols 3840 pivots 64 inverse bound 7400247.278021906 Neumann err 8.043696874863981e-07 min pivot weight 1.4892293006562645e-06 radius 1e-16

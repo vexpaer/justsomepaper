@@ -27,6 +27,7 @@
 - **Four-copy near-Bell rank-three bracket (2026-12-28 supplement):** exact lower fidelity 0.65803603703 and upper 3^(1/4)/2, gap below 9.7×10⁻⁷. Two explicitly certified unequal products lie outside diagonal factor width three. [Proof and exact replay](four-copy-rank-three-near-bell/README.md); no exact unrestricted four-copy cutoff or new Lean verification.
 
 - **Rank-five finite brackets for four to six copies (2026-12-28 supplement):** exact lower fidelities 0.7466605390, 0.6896791071, 0.6538152260, with gaps below 0.001013852, 0.000185724, 0.000015018 to the joint Bell upper bounds, respectively. All three exceed their diagonal factor-width-five cutoffs and have certified unequal-product neighborhoods. [Proof and replay](rank-five-four-to-six/README.md); no exact unrestricted cutoff or new Lean verification.
+- **Improved rank-five Gram-factor certificates (2026-12-29 supplement):** exact lower fidelities 0.7473, 0.6898, 0.65382, gaps below 0.000374391, 0.000064832, 0.0000102441, and unequal-product boxes of radius 10^-16. [Proof and exact replay](rank-five-gram-factor-improvement/README.md). Unrestricted endpoints remain open; no new Lean verification.
 
 [Paper](isotropic-zero-error-schmidt.pdf) · [TeX](isotropic-zero-error-schmidt.tex) · [Priority and scope](PRIORITY.md) · [O.W.L. assessment](RATING.md)
 

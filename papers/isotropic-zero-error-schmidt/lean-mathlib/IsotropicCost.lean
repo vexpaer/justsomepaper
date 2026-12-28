@@ -35,8 +35,8 @@ noncomputable def isoState (d : ℕ) (F : ℝ) : Matrix (Fin d × Fin d) (Fin d 
 
 theorem bellProj_hermitian (d : ℕ) : (bellProj d).IsHermitian := by
   ext p q
-  simp only [conjTranspose_apply, bellProj, star_mul, star_star, Complex.star_def,
-    Complex.conj_ofReal]
+  simp only [conjTranspose_apply, bellProj, star_mul, Complex.star_def,
+    RingHomCompTriple.comp_apply, RingHom.id_apply, Complex.conj_ofReal]
   ring
 
 theorem bellProj_trace (d : ℕ) (hd : 0 < d) :
@@ -49,7 +49,7 @@ theorem bellProj_trace (d : ℕ) (hd : 0 < d) :
           star (if i = j then (1 : ℂ) else 0) =
       ∑ _i : Fin d, ((1 / (d : ℝ) : ℝ) : ℂ) := by
     refine Finset.sum_congr rfl fun i _ => ?_
-    simp [Finset.sum_ite_eq']
+    simp
   rw [hsum, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
   push_cast
   field_simp [hd_ne]
@@ -69,18 +69,17 @@ theorem bellProj_mul_self (d : ℕ) (hd : 0 < d) :
         (((1 / (d : ℝ) : ℝ) : ℂ) * (if p.1 = p.2 then 1 else 0)) *
         (((1 / (d : ℝ) : ℝ) : ℂ) * star (if q.1 = q.2 then 1 else 0)) := by
     refine Finset.sum_congr rfl fun i _ => ?_
-    simp [Finset.sum_ite_eq']
-    ring
+    simp
   rw [hinner, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
   push_cast
   field_simp [hd_ne]
 
 theorem isoState_hermitian (d : ℕ) (F : ℝ) : (isoState d F).IsHermitian := by
+  show (isoState d F)ᴴ = isoState d F
   unfold isoState
-  refine Matrix.IsHermitian.add ?_ ?_
-  · exact (bellProj_hermitian d).smul_real F
-  · exact (Matrix.isHermitian_one.sub (bellProj_hermitian d)).smul_real
-      ((1 - F) / ((d : ℝ) ^ 2 - 1))
+  rw [Matrix.conjTranspose_add, Matrix.conjTranspose_smul, Matrix.conjTranspose_smul,
+    Matrix.conjTranspose_sub, Matrix.conjTranspose_one, (bellProj_hermitian d).eq]
+  simp [Complex.star_def]
 
 theorem isoState_trace (d : ℕ) (hd : 2 ≤ d) (F : ℝ) :
     Matrix.trace (isoState d F) = 1 := by
@@ -88,7 +87,7 @@ theorem isoState_trace (d : ℕ) (hd : 2 ≤ d) (F : ℝ) :
   have hden : ((d : ℝ) ^ 2 - 1) ≠ 0 := by
     have : (2 : ℝ) ≤ (d : ℝ) := by exact_mod_cast hd
     nlinarith
-  have hdenC : ((((d : ℝ) ^ 2 - 1) : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hden
+  have hdenC : ((d : ℂ) ^ 2 - 1) ≠ 0 := by exact_mod_cast hden
   unfold isoState
   rw [Matrix.trace_add, Matrix.trace_smul, Matrix.trace_smul, Matrix.trace_sub,
     bellProj_trace d hd_pos, Matrix.trace_one, Fintype.card_prod, Fintype.card_fin]
@@ -156,7 +155,7 @@ theorem tendsto_ceil_mul_div (c : ℝ) (hc : 0 ≤ c) :
     have hlt : (Nat.ceil ((n : ℝ) * c) : ℝ) < (n : ℝ) * c + 1 :=
       Nat.ceil_lt_add_one (mul_nonneg (Nat.cast_nonneg n) hc)
     rw [div_le_iff₀ hn_pos]
-    have hmul : (c + 1 / (n : ℝ)) * (n : ℝ) = (n : ℝ) * c + 1 := by
+    have hmul : (c + (n : ℝ)⁻¹) * (n : ℝ) = (n : ℝ) * c + 1 := by
       field_simp [hn_pos.ne']
     linarith
 
@@ -178,7 +177,7 @@ theorem logb_prod_max_eq_sum {ι : Type*} (s : Finset ι) (d : ι → ℕ) (F : 
     Real.logb 2 (∏ i ∈ s, max 1 ((d i : ℝ) * F i)) =
       ∑ i ∈ s, exactIsoCost (d i) (F i) := by
   unfold exactIsoCost
-  refine Real.logb_prod ?_
+  refine Real.logb_prod (fun i => max 1 ((d i : ℝ) * F i)) ?_
   intro i _
   have hpos : (0 : ℝ) < max 1 ((d i : ℝ) * F i) := lt_of_lt_of_le (by norm_num) (le_max_left _ _)
   exact hpos.ne'

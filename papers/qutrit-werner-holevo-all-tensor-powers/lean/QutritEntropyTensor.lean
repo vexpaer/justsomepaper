@@ -36,7 +36,7 @@ def groupEquiv (n : ℕ) : CopyN n ≃ GroupedN n where
   right_inv _ := rfl
 
 theorem card_signedPermN (n : ℕ) : Fintype.card (SignedPermN n) = 48 ^ n := by
-  rw [SignedPermN, Fintype.card_fun, card_signedPerm, Fintype.card_fin]
+  rw [Fintype.card_fun, card_signedPerm, Fintype.card_fin]
 
 /-- Product matrix `(⊗ᵢ Mᵢ)` on `CopyN n`. -/
 def prodMat {n : ℕ} (M : Fin n → Matrix TwoQ TwoQ ℂ) :
@@ -78,7 +78,7 @@ theorem prodMat_one (n : ℕ) :
   simp only [prodMat, Matrix.one_apply]
   by_cases h : p = q
   · subst h; simp
-  · rw [if_neg h]
+  · rw [ite_eq_right (fun hp => (h hp).elim)]
     have hex : ∃ i : Fin n, p i ≠ q i := by
       by_contra hall
       push_neg at hall
@@ -328,7 +328,7 @@ theorem twirlN_hermitian (n : ℕ) (X : Matrix (CopyN n) (CopyN n) ℂ) (hX : X�
   have hinv : star (((48 : ℂ) ^ n)⁻¹) = ((48 : ℂ) ^ n)⁻¹ := by
     simp [map_inv₀, map_pow]
   rw [hinv]
-  congr 1
+  apply congrArg (((48 : ℂ) ^ n)⁻¹ • ·)
   apply Finset.sum_congr rfl
   intro g _
   rw [Matrix.conjTranspose_mul, Matrix.conjTranspose_mul,
@@ -468,13 +468,22 @@ theorem localActionN_conj_pureState {n : ℕ} (g : SignedPermN n) (v : CopyN n �
     dotProduct, star_sum, star_mul]
   trans (∑ r : CopyN n, localActionN g p r * v r) *
       (∑ s : CopyN n, star (v s) * star (localActionN g q s))
-  · rw [Finset.sum_mul, Finset.sum_comm]
-    apply Finset.sum_congr rfl
-    intro r _
-    rw [Finset.mul_sum, Finset.sum_mul]
-    apply Finset.sum_congr rfl
-    intro s _
-    ring
+  · calc
+      ∑ s : CopyN n, (∑ r : CopyN n, localActionN g p r * (v r * star (v s))) *
+          star (localActionN g q s)
+        = ∑ s : CopyN n, ∑ r : CopyN n,
+            (localActionN g p r * (v r * star (v s))) * star (localActionN g q s) := by
+              apply Finset.sum_congr rfl; intro s _; rw [Finset.sum_mul]
+      _ = ∑ r : CopyN n, ∑ s : CopyN n,
+            (localActionN g p r * (v r * star (v s))) * star (localActionN g q s) :=
+              Finset.sum_comm
+      _ = ∑ r : CopyN n, localActionN g p r * v r *
+            ∑ s : CopyN n, star (v s) * star (localActionN g q s) := by
+              apply Finset.sum_congr rfl; intro r _; rw [Finset.mul_sum]
+              apply Finset.sum_congr rfl; intro s _; ring
+      _ = (∑ r : CopyN n, localActionN g p r * v r) *
+            (∑ s : CopyN n, star (v s) * star (localActionN g q s)) := by
+              rw [← Finset.sum_mul]
   · apply congrArg ((∑ r : CopyN n, localActionN g p r * v r) * ·)
     apply Finset.sum_congr rfl
     intro s _

@@ -36,7 +36,7 @@ def groupEquiv (n : ℕ) : CopyN n ≃ GroupedN n where
   right_inv _ := rfl
 
 theorem card_signedPermN (n : ℕ) : Fintype.card (SignedPermN n) = 48 ^ n := by
-  simp [SignedPermN, Fintype.card_fun, card_signedPerm]
+  rw [SignedPermN, Fintype.card_fun, card_signedPerm, Fintype.card_fin]
 
 /-- Product matrix `(⊗ᵢ Mᵢ)` on `CopyN n`. -/
 def prodMat {n : ℕ} (M : Fin n → Matrix TwoQ TwoQ ℂ) :
@@ -112,8 +112,7 @@ theorem pairAction_conjTranspose_mul (g : SignedPerm) :
   rw [Matrix.mul_apply, Fintype.sum_prod_type]
   have hfac :
       (∑ a : Fin 3, ∑ b : Fin 3,
-        (pairAction g)ᴴ (a, b) (i, j) |> fun _ =>
-          (pairAction g)ᴴ (i, j) (a, b) * pairAction g (a, b) (k, l)) =
+        (pairAction g)ᴴ (i, j) (a, b) * pairAction g (a, b) (k, l)) =
       ((signedPermMat g)ᴴ * signedPermMat g) i k *
       ((signedPermMat g)ᴴ * signedPermMat g) j l := by
     simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, pairAction, star_mul]
@@ -185,7 +184,13 @@ theorem twirlN_add (n : ℕ) (X Y : Matrix (CopyN n) (CopyN n) ℂ) :
 theorem twirlN_smul (n : ℕ) (c : ℂ) (X : Matrix (CopyN n) (CopyN n) ℂ) :
     twirlN n (c • X) = c • twirlN n X := by
   unfold twirlN
-  simp only [Matrix.mul_smul, Matrix.smul_mul, ← Finset.smul_sum, smul_comm]
+  have h : (∑ g : SignedPermN n, localActionN g * (c • X) * (localActionN g)ᴴ) =
+      c • ∑ g : SignedPermN n, localActionN g * X * (localActionN g)ᴴ := by
+    rw [Finset.smul_sum]
+    apply Finset.sum_congr rfl
+    intro g _
+    rw [Matrix.mul_smul, Matrix.smul_mul]
+  rw [h, smul_comm]
 
 theorem twirlN_sum {n : ℕ} {ι : Type*} (s : Finset ι)
     (f : ι → Matrix (CopyN n) (CopyN n) ℂ) :
@@ -215,7 +220,7 @@ theorem twirlN_prodMat {n : ℕ} (M : Fin n → Matrix TwoQ TwoQ ℂ) :
     (fun i : Fin n => fun gi : SignedPerm =>
       (pairAction gi * M i * (pairAction gi)ᴴ) (p i) (q i))]
   have h48 : ((48 : ℂ) ^ n)⁻¹ = ∏ _i : Fin n, (48 : ℂ)⁻¹ := by
-    simp [Finset.prod_const, inv_pow]
+    simp [Finset.prod_const]
   rw [h48, ← Finset.prod_mul_distrib]
   apply Finset.prod_congr rfl
   intro i _
@@ -326,7 +331,8 @@ theorem twirlN_hermitian (n : ℕ) (X : Matrix (CopyN n) (CopyN n) ℂ) (hX : X�
   congr 1
   apply Finset.sum_congr rfl
   intro g _
-  simp [Matrix.conjTranspose_mul, Matrix.mul_assoc, hX]
+  rw [Matrix.conjTranspose_mul, Matrix.conjTranspose_mul,
+    Matrix.conjTranspose_conjTranspose, hX, Matrix.mul_assoc]
 
 theorem twirlN_quad_nonneg (n : ℕ) (X : Matrix (CopyN n) (CopyN n) ℂ)
     (hpsd : ∀ v : CopyN n → ℂ, 0 ≤ (star v ⬝ᵥ (X *ᵥ v)).re) :
@@ -344,8 +350,9 @@ theorem twirlN_quad_nonneg (n : ℕ) (X : Matrix (CopyN n) (CopyN n) ℂ)
   intro g _
   have hquad : star v ⬝ᵥ ((localActionN g * X * (localActionN g)ᴴ) *ᵥ v) =
       star ((localActionN g)ᴴ *ᵥ v) ⬝ᵥ (X *ᵥ ((localActionN g)ᴴ *ᵥ v)) := by
-    rw [Matrix.mulVec_mulVec, Matrix.mulVec_mulVec,
-      Matrix.dotProduct_mulVec, Matrix.star_mulVec, Matrix.conjTranspose_conjTranspose]
+    symm
+    rw [Matrix.star_mulVec, Matrix.conjTranspose_conjTranspose,
+      ← Matrix.dotProduct_mulVec, Matrix.mulVec_mulVec, Matrix.mulVec_mulVec]
   rw [hquad]
   exact hpsd ((localActionN g)ᴴ *ᵥ v)
 
@@ -424,11 +431,10 @@ theorem localUnitA_preserves_norm {n : ℕ} (g : SignedPermN n)
     apply Finset.sum_congr rfl
     intro p _
     simp only [Pi.star_apply, Complex.star_def, Complex.conj_mul']
-    norm_cast
   have hc : ((∑ p : PartyN n, ‖(localUnitA g *ᵥ a) p‖ ^ 2 : ℝ) : ℂ) =
       ((∑ p : PartyN n, ‖a p‖ ^ 2 : ℝ) : ℂ) := by
     rw [hnorm, hnorm, Matrix.star_mulVec, Matrix.dotProduct_mulVec,
-      Matrix.vecMul_vecMul, localUnitA_conjTranspose_mul, Matrix.one_vecMul]
+      Matrix.vecMul_vecMul, localUnitA_conjTranspose_mul, Matrix.vecMul_one]
   have hre : (∑ p : PartyN n, ‖(localUnitA g *ᵥ a) p‖ ^ 2) =
       ∑ p : PartyN n, ‖a p‖ ^ 2 := by
     exact_mod_cast hc
@@ -462,13 +468,12 @@ theorem localActionN_conj_pureState {n : ℕ} (g : SignedPermN n) (v : CopyN n �
     dotProduct, star_sum, star_mul]
   trans (∑ r : CopyN n, localActionN g p r * v r) *
       (∑ s : CopyN n, star (v s) * star (localActionN g q s))
-  · rw [Finset.sum_mul]
-    apply Finset.sum_congr rfl
-    intro s _
-    rw [Finset.sum_mul]
-    rw [Finset.mul_sum]
+  · rw [Finset.sum_mul, Finset.sum_comm]
     apply Finset.sum_congr rfl
     intro r _
+    rw [Finset.mul_sum, Finset.sum_mul]
+    apply Finset.sum_congr rfl
+    intro s _
     ring
   · apply congrArg ((∑ r : CopyN n, localActionN g p r * v r) * ·)
     apply Finset.sum_congr rfl
@@ -512,6 +517,7 @@ theorem twirlN_preserves_separable (n : ℕ) (ρ : Matrix (CopyN n) (CopyN n) �
     rcases hpure (e.symm idx).1 with ⟨a, b, ha, hb, hρ⟩
     refine ⟨localUnitA (e.symm idx).2 *ᵥ a, localUnitA (e.symm idx).2 *ᵥ b,
       localUnitA_preserves_norm _ _ ha, localUnitA_preserves_norm _ _ hb, ?_⟩
+    dsimp only
     rw [hρ, localActionN_conj_pureProd]
   · rw [twirlN_sum]
     rw [Fintype.sum_equiv e.symm _

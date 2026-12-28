@@ -523,7 +523,6 @@ theorem twirlSum_mul_P2 (X : Matrix TwoQ TwoQ ℂ) :
           intro r hr
           rcases r with ⟨r1, r2⟩
           simp only [Finset.mem_filter, Finset.mem_univ, true_and, not_not] at hr
-          dsimp only at hr
           subst hr
           simp [f]
         rw [hz, add_zero]

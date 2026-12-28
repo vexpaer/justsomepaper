@@ -86,8 +86,10 @@ theorem projWeights_nonneg (n : ℕ) {σ : Matrix (CopyN n) (CopyN n) ℂ}
   let M : Matrix (CopyN n) (CopyN n) ℂ := P_n n * U
   have hmat : Uᴴ * P_n n * U = Mᴴ * M := by
     dsimp only [M]
-    rw [Matrix.conjTranspose_mul, P_n_hermitian, Matrix.mul_assoc,
-      ← Matrix.mul_assoc (P_n n) (P_n n) U, P_n_idem]
+    rw [Matrix.conjTranspose_mul, P_n_hermitian]
+    calc Uᴴ * P_n n * U
+        = Uᴴ * (P_n n * P_n n) * U := by rw [P_n_idem]
+      _ = Uᴴ * P_n n * (P_n n * U) := by simp only [Matrix.mul_assoc]
   have hdiag : (Uᴴ * P_n n * U) j j = ∑ p : CopyN n, star (M p j) * M p j := by
     rw [hmat, Matrix.mul_apply]
     apply Finset.sum_congr rfl
@@ -97,7 +99,7 @@ theorem projWeights_nonneg (n : ℕ) {σ : Matrix (CopyN n) (CopyN n) ℂ}
   apply Finset.sum_nonneg
   intro p _
   have hre : (star (M p j) * M p j).re = ‖M p j‖ ^ 2 := by
-    rw [Complex.star_def, Complex.conj_mul', Complex.ofReal_re]
+    rw [Complex.star_def, Complex.conj_mul', ← Complex.ofReal_pow, Complex.ofReal_re]
   rw [hre]
   positivity
 
@@ -176,7 +178,7 @@ theorem matrixRelEntropy_ge_neg_logb (n : ℕ) (σ : Matrix (CopyN n) (CopyN n) 
   classical
   have hσ : σ.IsHermitian := separable_hermitian n σ hsep
   unfold matrixRelEntropy
-  rw [dif_pos hσ]
+  rw [dite_eq_left hσ]
   by_cases hsupp : HasSupport (projWeights n hσ) hσ.eigenvalues
   · have hj := spectralRelEntropy_ge_neg_logb (projWeights n hσ) hσ.eigenvalues
       ((3 : ℝ) ^ n) (by positivity) (projWeights_nonneg n hσ) (projWeights_sum n hσ)
@@ -223,10 +225,10 @@ theorem eigenvalue_eq_of_mul_P_n (n : ℕ) {τ : Matrix (CopyN n) (CopyN n) ℂ}
     have h1 : Uᴴ * (τ * P_n n) * U = Uᴴ * ((c : ℂ) • P_n n) * U := by
       rw [hblk]
     have hL : Uᴴ * (τ * P_n n) * U = D * (Uᴴ * P_n n * U) := by
-      conv_lhs => rw [spectral_decomp hτ]
-      change Uᴴ * (U * D * Uᴴ * P_n n) * U = D * (Uᴴ * P_n n * U)
-      simp only [Matrix.mul_assoc, ← Matrix.mul_assoc Uᴴ U]
-      rw [unitary_conjTranspose_mul hτ, Matrix.one_mul]
+      calc Uᴴ * (τ * P_n n) * U
+          = Uᴴ * ((U * D * Uᴴ) * P_n n) * U := by conv_lhs => rw [spectral_decomp hτ]
+        _ = (Uᴴ * U) * D * (Uᴴ * P_n n * U) := by simp only [Matrix.mul_assoc]
+        _ = D * (Uᴴ * P_n n * U) := by rw [unitary_conjTranspose_mul hτ, Matrix.one_mul]
     have hR : Uᴴ * ((c : ℂ) • P_n n) * U = (c : ℂ) • (Uᴴ * P_n n * U) := by
       rw [Matrix.mul_smul, Matrix.smul_mul]
     rw [← hL, ← hR, h1]
@@ -278,7 +280,7 @@ theorem matrixRelEntropy_twirled_eq (n : ℕ) (a b : PartyN n → ℂ)
     push_cast
     rfl
   unfold matrixRelEntropy
-  rw [dif_pos hτ]
+  rw [dite_eq_left hτ]
   exact spectralRelEntropy_twirled_eq (projWeights n hτ) hτ.eigenvalues
     ((3 : ℝ) ^ n) (maxProdOverlap n) (by positivity) (maxProdOverlap_pos n)
     (projWeights_nonneg n hτ) (projWeights_sum n hτ)

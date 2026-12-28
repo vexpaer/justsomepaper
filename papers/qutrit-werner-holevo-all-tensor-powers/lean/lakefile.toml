@@ -149,3 +149,6 @@ name = "QutritEntropyTensor"
 
 [[lean_lib]]
 name = "QutritEntropyEquiv"
+
+[[lean_lib]]
+name = "QutritEntropyMatrix"

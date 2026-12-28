@@ -143,3 +143,6 @@ name = "QutritFull"
 
 [[lean_lib]]
 name = "QutritEntropy"
+
+[[lean_lib]]
+name = "QutritEntropyTensor"

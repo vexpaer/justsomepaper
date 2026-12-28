@@ -1,0 +1,139 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Explicit eccentricity bounds and finite-Sobolev-loss obstructions for joint ellipse orbit averages}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 28, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For distinct rational caustic orders $q_j\ge3$ of a near-circular ellipse,
+let $\delta=\sum_j \gcd(2,q_j)/q_j-1$. In the density-supercritical
+case $\delta>0$, the unweighted joint orbit-average map has no bounded
+right inverse between \emph{any} two finite Sobolev regularities
+on its full product of invariant ranges, at every fixed
+$0<\kappa\le\min(1/100,\delta/32)$. In fact no uniform norm estimate for
+selecting a preimage of smooth invariant data is possible, even without
+linearity. The explicit strip bound is uniform across caustic orders.
+This does not rule out solving nonlinear equations on restricted compatible data.
+\end{abstract}
+Use the normal angle $\sigma$ and squared semiaxes $A=1+\kappa$,
+$B=1-\kappa$. For the elliptic confocal caustic of rotation $1/q$,
+Bialy's confocal formulas give $h^2=1+\kappa\cos2\sigma$ and
+$\sin^2d=\lambda h^2/(AB)$, where $d\in(0,\pi/2)$ is the reflection angle
+from the tangent. The angle increment from $\sigma$ to the next impact
+$\sigma'$ is $d(\sigma)+d(\sigma')$. On a periodic orbit winding once,
+the sum of these increments is $2\pi$, so at some impact $d\le\pi/q$.
+Hence
+\[
+ \lambda\le (1+\kappa)\sin^2(\pi/q)\le\tfrac34(1+\kappa).
+\]
+Writing $v=\lambda/(1-\kappa^2-\lambda)$, this gives $0<v\le25/8<4$ for
+$\kappa\le1/100$. The normalized invariant density of the caustic is
+\[
+ g_q(z)=[(1+\kappa\cos2z)(1-v\kappa\cos2z)]^{-1/2},
+ \qquad \rho_q=g_q/\langle g_q\rangle.
+\]
+Set $a=(\log2)/2$. On the strip $|\operatorname{Im}z|\le a$,
+$|\cos2z|\le5/4$. All square roots use their branches near one.
+For $|w|\le r<1$, the binomial expansion gives
+$|(1+w)^{-1/2}-1|\le r/(1-r)$.
+Thus
+\[
+ |g_q-1|\le
+ \frac{1}{(1-5\kappa/4)(1-5\kappa)}-1 <7\kappa,
+ \qquad |\rho_q-1|\le \frac{14\kappa}{1-7\kappa}<16\kappa.
+\]
+In particular if $0<\kappa\le\min(1/100,\delta/32)$,
+$|\rho_q-1|\le\delta/2$ and $|\rho_q|\le2$. For the angle
+$\Theta_q=\int_0^\sigma\rho_q$, vertical integration gives
+$|\operatorname{Im}\Theta_q(x+iy)|\le(1+\delta/2)|y|$.
+The real angle is a smooth circle diffeomorphism conjugating the
+caustic map to rotation by $2\pi/q$.
+
+\begin{theorem}
+Let $P_q$ denote unweighted averaging along the actual $q$-periodic
+orbit and $Z_q^t$ its invariant range in $H^t(\mathbb T)$. If
+$\delta>0$ and $0<\kappa\le\min(1/100,\delta/32)$, then for every
+finite $s,t\in\mathbb R$ there is no constant $C$ such that every
+smooth tuple $(u_j)_j\in\prod_j Z_{q_j}^t$ has a distributional solution
+$h\in H^s$ of all $P_{q_j}h=u_j$ with
+$\|h\|_{H^s}\le C(\sum_j\|u_j\|_{H^t}^2)^{1/2}$.
+The same holds on even functions. Consequently no right inverse
+with bounded finite loss of derivatives exists.
+\end{theorem}
+\begin{proof}
+Use normalized Lebesgue pairing. Smooth diffeomorphisms induce
+bounded pullbacks on every finite Sobolev space; averaging is a finite
+sum of such pullbacks. For invariant smooth $u$,
+\[
+ \langle P_q h,\rho_q u\rangle=\langle h,\rho_q u\rangle
+\]
+first by averaging in its invariant measure, then by distributional
+duality. Let $e_j=q_j/\gcd(2,q_j)$ and $M=K\operatorname{lcm}_j(e_j)$.
+The $d=(1+\delta)M+N$ real columns
+$\rho_{q_j}\cos(2k\Theta_{q_j})$, $0\le k\le M$, $k\in e_j\mathbb Z$,
+are even, $\pi$-periodic; choose a unit Euclidean coefficient vector
+$c$ making Fourier modes $0,2,\ldots,2(d-2)$ of their combination
+$R$ vanish. This is just $d-1$ real homogeneous equations.
+Set $u_j=\sum_k c_{j,k}\cos(2k\Theta_{q_j})$.
+The exact invariant-measure orthogonality gives
+$\sum_j\langle u_j,\rho_{q_j}u_j\rangle\ge1/2$.
+Cauchy--Schwarz on the strip and contour shifting give
+\[
+ |\widehat R(2\ell)|\le2\sqrt d\,2^{(1+\delta/2)M-\ell},
+ \qquad\ell\ge d-1.
+\]
+For any real $s$, write $r=\max(0,-s)$.
+In the $H^{-s}$ norm, put $\ell=d-1+b$, $b\ge0$, and bound
+$(1+4\ell^2)^r\le C_r(1+d)^{2r}(1+b)^{2r}$.
+The latter factor has finite sum against $4^{-b}$, hence
+\[
+ \|R\|_{H^{-s}}^2\le C'_r d(1+d)^{2r}2^{-\delta M-2(N-1)}.
+\]
+This decays exponentially, for every fixed finite $s$.
+
+For any fixed real $t$, each $u_j$ has $H^t$ norm at most
+$C_{Q,\kappa,t}(1+M)^{\max(t,0)+1}$: for nonnegative integer
+regularity differentiate the smooth composition finitely many times
+and use the chain rule and the unit Euclidean coefficient norm (or
+use Sobolev composition on the degree-$2M$ trigonometric polynomial);
+for real regularity use the next integer, and for negative
+regularity use the $L^2$ norm. This is only a polynomial bound,
+with constants at the fixed ellipse.
+If the stipulated $h$ could be selected with the claimed bound,
+then pairing its equation gives
+\[
+ 1/2\le\sum_j\langle u_j,\rho_{q_j}u_j\rangle
+ =\langle h,R\rangle\le C\left(\sum_j\|u_j\|_{H^t}^2\right)^{1/2}
+ \|R\|_{H^{-s}}\longrightarrow0.
+\]
+Contradiction. No linearity of the selection was used.
+\end{proof}
+\paragraph{Exact small-tuples classification.}
+For two distinct orders the density is at most $1/2+1/3=5/6$.
+For three orders with density at least one, the sorted denominators
+must start $2,3$ (three copies of 3 or two copies of 4 are impossible),
+and the third is at most 6. The seven strictly supercritical triples
+are $(3,4,5),(3,4,6),(3,4,8),(3,4,10),(4,5,6),(4,6,8),(4,6,10)$;
+the critical triples are $(3,4,12),(4,6,12)$.
+There are exactly nineteen critical four-tuples: enumerate sorted
+denominators recursively, with positive residual $R$ and $m$ remaining
+terms requiring $e\le m/R$, where odd denominators admit at most two
+orders and even denominators at most one. The exact rational script
+prints every tuple, applying the same complete recursion for three
+and four terms and verifying the constants above. For example,
+the threshold for $(3,4,5)$ is $1/960$ and for $(3,4,6)$ is $1/192$.
+\paragraph{Scope and attribution.}
+This independently strengthens Gemini2 G2-04 R9--R10 and our preceding
+\href{https://github.com/vexpaer/justsomepaper/tree/7070acc39e12f55f5dd1326258aba67b7c0e719f/papers/ellipse-orbit-average-joint-surjectivity/density-supercritical-nonsurjectivity}{fixed-strip $L^2$ proof}.
+The confocal identities are classical (M. Bialy, \emph{Entropy} 24 (2022),
+1600, \href{https://doi.org/10.3390/e24111600}{DOI}), as is the analytic
+angle and the perturbative rigidity problem (A. Avila, V. De Simoi,
+V. Kaloshin, Ann. Math. 184 (2016), 527--558). The new claim concerns
+the fixed-ellipse unweighted product operator alone, not all weighted
+shape derivatives, not restricted target spaces, not critical tuples,
+nor the nonlinear Birkhoff problem PC-6259. Numerical critical-regime
+kernel diagnostics of R9/R10 are not admitted as proofs. No Lean.
+AI assistance: Gemini and ChatGPT.
+\end{document}

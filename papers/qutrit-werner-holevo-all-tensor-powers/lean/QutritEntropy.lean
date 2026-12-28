@@ -521,8 +521,11 @@ theorem twirlSum_mul_P2 (X : Matrix TwoQ TwoQ ℂ) :
         have hz : (∑ r ∈ Finset.univ.filter (fun r : TwoQ => ¬r.1 ≠ r.2), f r) = 0 := by
           apply Finset.sum_eq_zero
           intro r hr
-          simp only [Finset.mem_filter, not_not] at hr
-          simp [f, hr.2]
+          rcases r with ⟨r1, r2⟩
+          simp only [Finset.mem_filter, Finset.mem_univ, true_and, not_not] at hr
+          dsimp only at hr
+          subst hr
+          simp [f]
         rw [hz, add_zero]
       rw [hsub]
       apply Finset.sum_bij (fun π _ => (π.symm p.1, π.symm p.2))
@@ -530,20 +533,21 @@ theorem twirlSum_mul_P2 (X : Matrix TwoQ TwoQ ℂ) :
         simp only [offDiag, Finset.mem_filter, Finset.mem_univ, true_and]
         exact fun h => hp (π.symm.injective h)
       · intro π₁ _ π₂ _ h
-        rw [Prod.ext_iff] at h
+        have hfst : π₁.symm p.1 = π₂.symm p.1 := congrArg Prod.fst h
+        have hsnd : π₁.symm p.2 = π₂.symm p.2 := congrArg Prod.snd h
         apply Equiv.ext
         intro x
         have h' : π₁.symm = π₂.symm := by
           apply Equiv.ext
           intro y
           by_cases hy1 : y = p.1
-          · rw [hy1, h.1]
+          · rw [hy1, hfst]
           · by_cases hy2 : y = p.2
-            · rw [hy2, h.2]
+            · rw [hy2, hsnd]
             · have h1 : π₁.symm y ≠ π₁.symm p.1 := fun e => hy1 (π₁.symm.injective e)
               have h2 : π₁.symm y ≠ π₁.symm p.2 := fun e => hy2 (π₁.symm.injective e)
-              have h3 : π₂.symm y ≠ π₁.symm p.1 := fun e => hy1 (π₂.symm.injective (e.trans h.1))
-              have h4 : π₂.symm y ≠ π₁.symm p.2 := fun e => hy2 (π₂.symm.injective (e.trans h.2))
+              have h3 : π₂.symm y ≠ π₁.symm p.1 := fun e => hy1 (π₂.symm.injective (e.trans hfst))
+              have h4 : π₂.symm y ≠ π₁.symm p.2 := fun e => hy2 (π₂.symm.injective (e.trans hsnd))
               have : ∀ (u v w z : Fin 3), u ≠ v → w ≠ u → w ≠ v → z ≠ u → z ≠ v → w = z := by decide
               exact this (π₁.symm p.1) (π₁.symm p.2) (π₁.symm y) (π₂.symm y)
                 (fun e => hp (π₁.symm.injective e)) h1 h2 h3 h4
@@ -554,7 +558,7 @@ theorem twirlSum_mul_P2 (X : Matrix TwoQ TwoQ ℂ) :
           have : ∀ (p1 p2 a b : Fin 3), p1 ≠ p2 → a ≠ b →
               ∃ σ : Equiv.Perm (Fin 3), σ p1 = a ∧ σ p2 = b := by
             intro p1 p2 a b hp' hab'
-            refine ⟨Equiv.swap p1 a * Equiv.swap (Equiv.swap p1 a p2) b, ?_, ?_⟩
+            refine ⟨Equiv.swap (Equiv.swap p1 a p2) b * Equiv.swap p1 a, ?_, ?_⟩
             · revert p1 p2 a b hp' hab'; decide
             · revert p1 p2 a b hp' hab'; decide
           obtain ⟨σ, hσ⟩ := this p.1 p.2 a b hp hab

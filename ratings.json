@@ -7294,10 +7294,11 @@
         "https://github.com/vexpaer/justsomepaper/blob/main/papers/qutrit-werner-holevo-all-tensor-powers/RATING.md",
         "https://arxiv.org/abs/1112.5271",
         "https://github.com/vexpaer/justsomepaper/tree/1d6c9c4e4d1b2d66fe50677e298eb3b0e14058ea/papers/qutrit-werner-holevo-all-tensor-powers",
-        "https://github.com/vexpaer/justsomepaper/actions/runs/52106686939"
+        "https://github.com/vexpaer/justsomepaper/actions/runs/52106686939",
+        "https://github.com/vexpaer/justsomepaper/actions/runs/52310811965"
       ],
-      "assessment_date": "2026-12-27",
-      "assessment_scope": "Unconditional end-to-end Lean 4.36.0 + Mathlib formalization verified in CI 52106686939 (45 libraries, 46 audit files, 561 unique audited theorems, 0 errors, 0 warnings, 0 sorry, strictly [propext, Classical.choice, Quot.sound]), proving actual_calibration_gate, qutrit_determinant_all_tensor_powers, and qutrit_werner_holevo_all_tensor_powers directly for the unrestricted complex determinant tensor and mixed-input qutrit Werner–Holevo channel (including Banach diagonalization, Bell monogamy, compact U(3) Haar integration, su(3) invariant classification, real SVD, Casimir third-moment bound, and determinant-twisted cubic residual orthogonality). Mathematical priority remains provisional; independent specialist review remains pending.",
+      "assessment_date": "2026-12-28",
+      "assessment_scope": "Unconditional full-paper end-to-end Lean 4.36.0 + Mathlib formalization verified in CI 52310811965 (49 libraries, 50 audit files, 635 unique audited theorems, 0 errors, 0 warnings, 0 sorry, strictly [propext, Classical.choice, Quot.sound], artifact 18060950279; prior main-norm CI 52106686939). Proves actual_calibration_gate, qutrit_determinant_all_tensor_powers, and qutrit_werner_holevo_all_tensor_powers directly for the unrestricted complex determinant tensor and mixed-input qutrit Werner–Holevo channel, plus the full E9 finite 48-element twirl, tensorized separable-cone invariance, Choi contraction equivalence, matrix-level IsLeast relative-entropy values (e9_matrixRelEntropy_isLeast, e9_matrixRelEntropy_even, e9_matrixRelEntropy_odd), and regularized limit (e9_matrixRelEntropy_limit). Mathematical priority remains provisional; independent specialist review remains pending.",
       "review": {
         "type": "independent_scope_evidence_rerating",
         "previous_grade": "O",

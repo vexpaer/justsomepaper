@@ -493,28 +493,27 @@ theorem twirlSum_mul_P2 (X : Matrix TwoQ TwoQ ℂ) :
         apply Finset.sum_congr rfl
         intro r _
         change (P2 * X) r r = X r r - X (r.2, r.1) r
-        rw [Matrix.mul_apply]
-        simp_rw [P2, Matrix.sub_apply, sub_mul, Finset.sum_sub_distrib]
-        congr 1
-        · rw [Finset.sum_eq_single r]
-          · simp [Matrix.one_apply]
-          · intro s _ hs; simp [Matrix.one_apply, hs.symm]
-          · intro h; exact absurd (Finset.mem_univ _) h
-        · rw [Finset.sum_eq_single (r.2, r.1)]
-          · simp [swapMat]
-          · intro ⟨s1, s2⟩ _ hs
-            have : ¬(r.1 = s2 ∧ r.2 = s1) := fun h =>
-              hs (Prod.ext h.2.symm h.1.symm)
-            simp [swapMat, this]
-          · intro h; exact absurd (Finset.mem_univ _) h
+        rw [P2, Matrix.sub_mul, Matrix.one_mul, Matrix.sub_apply]
+        apply congrArg (X r r - ·)
+        rw [Matrix.mul_apply, Finset.sum_eq_single (r.2, r.1)]
+        · simp [swapMat]
+        · intro ⟨s1, s2⟩ _ hs
+          have : ¬(r.1 = s2 ∧ r.2 = s1) := fun h =>
+            hs (Prod.ext h.2.symm h.1.symm)
+          simp [swapMat, this]
+        · intro h; exact absurd (Finset.mem_univ _) h
       rw [htrace_eq]
       let f : TwoQ → ℂ := fun r => X r r - X r (r.2, r.1)
       have hsum_sym :
           (∑ r : TwoQ, (X r r - X (r.2, r.1) r)) =
-          ∑ r : TwoQ, (X r r - X r (r.2, r.1)) := by
-        simp_rw [Finset.sum_sub_distrib]
-        congr 1
-        exact Fintype.sum_equiv (Equiv.prodComm (Fin 3) (Fin 3)) _ _ (fun _ => rfl)
+          ∑ r : TwoQ, f r := by
+        dsimp only [f]
+        rw [Finset.sum_sub_distrib, Finset.sum_sub_distrib]
+        apply congrArg ((∑ r : TwoQ, X r r) - ·)
+        exact Fintype.sum_equiv (Equiv.prodComm (Fin 3) (Fin 3))
+          (fun r : TwoQ => X (r.2, r.1) r)
+          (fun r : TwoQ => X r (r.2, r.1))
+          (fun _ => rfl)
       rw [hsum_sym]
       let offDiag : Finset TwoQ := Finset.univ.filter (fun r : TwoQ => r.1 ≠ r.2)
       have hsub : (∑ r : TwoQ, f r) = ∑ r ∈ offDiag, f r := by

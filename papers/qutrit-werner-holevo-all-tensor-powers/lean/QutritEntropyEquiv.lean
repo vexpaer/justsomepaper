@@ -50,28 +50,35 @@ theorem prodOverlap_eq_gram (n : ℕ) (a b : PartyN n → ℂ) :
       (star (qProduct n a b) ⬝ᵥ (tensorGramKernel n *ᵥ qProduct n a b)).re / (2 : ℝ) ^ n := by
   have hc : star (prodVec a b) ⬝ᵥ (P_n n *ᵥ prodVec a b) =
       ((2 : ℂ) ^ n)⁻¹ * (star (qProduct n a b) ⬝ᵥ (tensorGramKernel n *ᵥ qProduct n a b)) := by
-    simp only [dotProduct, Matrix.mulVec, Pi.star_apply, Finset.mul_sum]
-    rw [Fintype.sum_equiv (groupEquiv n) _
-      (fun u : QWord n × QWord n =>
-        star (qProduct n a b u) *
-          ∑ v : QWord n × QWord n,
-            ((2 : ℂ) ^ n)⁻¹ * tensorGramKernel n u v * qProduct n a b v)]
-    · rw [Finset.mul_sum]
-      apply Finset.sum_congr rfl
-      intro u _
-      rw [Finset.mul_sum, Finset.mul_sum]
-      apply Finset.sum_congr rfl
-      intro v _
-      ring
-    · intro p
-      dsimp only [prodVec, qProduct]
-      apply congrArg (star (a (groupEquiv n p).1 * b (groupEquiv n p).2) * ·)
-      rw [Fintype.sum_equiv (groupEquiv n) _
-        (fun v : QWord n × QWord n =>
-          ((2 : ℂ) ^ n)⁻¹ * tensorGramKernel n (groupEquiv n p) v *
-            (a v.1 * b v.2))]
-      intro q
-      rw [P_n_eq_tensorGramKernel]
+    dsimp only [dotProduct, Matrix.mulVec, Pi.star_apply]
+    calc
+      ∑ p : CopyN n, star (prodVec a b p) * ∑ q : CopyN n, P_n n p q * prodVec a b q
+          = ∑ p : CopyN n, ∑ q : CopyN n,
+              ((2 : ℂ) ^ n)⁻¹ * (star (qProduct n a b (groupEquiv n p)) *
+                (tensorGramKernel n (groupEquiv n p) (groupEquiv n q) *
+                  qProduct n a b (groupEquiv n q))) := by
+            apply Finset.sum_congr rfl
+            intro p _
+            rw [Finset.mul_sum]
+            apply Finset.sum_congr rfl
+            intro q _
+            rw [P_n_eq_tensorGramKernel]
+            change star (qProduct n a b (groupEquiv n p)) *
+                (((2 : ℂ) ^ n)⁻¹ * tensorGramKernel n (groupEquiv n p) (groupEquiv n q) *
+                  qProduct n a b (groupEquiv n q)) = _
+            ring
+      _ = ∑ u : QWord n × QWord n, ∑ v : QWord n × QWord n,
+              ((2 : ℂ) ^ n)⁻¹ * (star (qProduct n a b u) *
+                (tensorGramKernel n u v * qProduct n a b v)) := by
+            refine Fintype.sum_equiv (groupEquiv n) _ _ fun p => ?_
+            exact Fintype.sum_equiv (groupEquiv n) _ _ fun _ => rfl
+      _ = ((2 : ℂ) ^ n)⁻¹ * ∑ u : QWord n × QWord n,
+              star (qProduct n a b u) * ∑ v : QWord n × QWord n,
+                tensorGramKernel n u v * qProduct n a b v := by
+            rw [Finset.mul_sum]
+            apply Finset.sum_congr rfl
+            intro u _
+            rw [Finset.mul_sum, Finset.mul_sum]
   rw [hc]
   have hinv : (((2 : ℂ) ^ n)⁻¹ : ℂ) = (((2 : ℝ) ^ n)⁻¹ : ℝ) := by
     push_cast; rfl
@@ -80,8 +87,7 @@ theorem prodOverlap_eq_gram (n : ℕ) (a b : PartyN n → ℂ) :
 
 theorem isNormalizedVec_iff_vecSq {α : Type*} [Fintype α] (v : α → ℂ) :
     IsNormalizedVec v ↔ vecSq v = 1 := by
-  unfold IsNormalizedVec vecSq
-  rfl
+  simp only [IsNormalizedVec, vecSq, Complex.normSq_eq_norm_sq]
 
 /-! ### 2. Compact product-vector maximization and Choi equality `w_* = whOperatorMax` -/
 
@@ -146,11 +152,10 @@ theorem trace_mul_pureState {α : Type*} [Fintype α]
     Matrix.trace (M * pureState v) = star v ⬝ᵥ (M *ᵥ v) := by
   simp only [Matrix.trace, Matrix.diag, Matrix.mul_apply, pureState,
     dotProduct, Matrix.mulVec, Pi.star_apply, Finset.mul_sum]
-  rw [Finset.sum_comm]
-  apply Finset.sum_congr rfl
-  intro q _
   apply Finset.sum_congr rfl
   intro p _
+  apply Finset.sum_congr rfl
+  intro q _
   ring
 
 /-- Linearity bound: every separable density matrix across `A^n : B^n` has
@@ -225,7 +230,16 @@ theorem spectralRelEntropy_twirled_eq {ι : Type*} [Fintype ι]
     exact div_pos hw hr
   rw [if_pos hsupp]
   congr 1
-  exact scalar_rel_entropy_exact a lam r w hr hw ha_nonneg ha_sum hblock
+  have hsum_eq : ∑ j : ι, a j * Real.logb 2 (lam j) =
+      ∑ j : ι, a j * Real.logb 2 (w / r) := by
+    apply Finset.sum_congr rfl
+    intro j _
+    by_cases hj : 0 < a j
+    · rw [hblock j hj]
+    · have haz : a j = 0 := le_antisymm (not_lt.mp hj) (ha_nonneg j)
+      simp [haz]
+  rw [hsum_eq]
+  exact scalar_rel_entropy_exact a r w hr hw ha_sum
 
 /-! ### 4. Exact finite-copy values and regularized limit for `maxProdOverlap` -/
 

@@ -83,15 +83,15 @@ def resO : ℚ := resD1 + resD3
 
 theorem equal_residual_pos :
     0 < resD1 ∧ 0 < resD2 ∧ 0 < resD3 ∧ 0 < resD4 := by
-  unfold resD1 resD2 resD3 resD4 seedV1 seedV2 seedV3
-    secA0 secA1 secA2 secA3 seedA seedB F_eq s_eq u_eq w_eq
+  simp only [resD1, resD2, resD3, resD4, seedV1, seedV2, seedV3,
+    secA0, secA1, secA2, secA3, seedA, seedB, F_eq, s_eq, u_eq, w_eq]
   refine ⟨by norm_num, by norm_num, by norm_num, by norm_num⟩
 
 theorem equal_residual_matching_bounds :
     0 < resE ∧ resE < 1 ∧ 0 < resO ∧ resO ^ 2 < 8 * resE * (1 - resE) ∧
     resO * resD4 < 2 * resE * resD1 ∧ resO * resD4 < 2 * resE * resD3 := by
-  unfold resE resO resD1 resD2 resD3 resD4 seedV1 seedV2 seedV3
-    secA0 secA1 secA2 secA3 seedA seedB F_eq s_eq u_eq w_eq
+  simp only [resE, resO, resD1, resD2, resD3, resD4, seedV1, seedV2, seedV3,
+    secA0, secA1, secA2, secA3, seedA, seedB, F_eq, s_eq, u_eq, w_eq]
   refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num⟩
 
 /-- Type-mixture weights `f₄, f₂, p` for the 4 odd-mask pair types. -/
@@ -103,9 +103,36 @@ theorem equal_type_weights_valid :
     0 < f4_eq ∧ f4_eq < 1 ∧ 0 < p_eq ∧ p_eq < 1 ∧
     f2_eq * (1 - p_eq) ^ 2 + 2 * f2_eq * p_eq * (1 - p_eq) + f2_eq * p_eq ^ 2 + f4_eq = 1 ∧
     f2_eq * p_eq + f4_eq / 2 = resD3 / resO := by
-  unfold f4_eq f2_eq p_eq resE resO resD1 resD2 resD3 resD4 seedV1 seedV2 seedV3
-    secA0 secA1 secA2 secA3 seedA seedB F_eq s_eq u_eq w_eq
-  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num⟩
+  have hE : 0 < resE := equal_residual_matching_bounds.1
+  have hO : 0 < resO := equal_residual_matching_bounds.2.2.1
+  have hD1 : 0 < resD1 := equal_residual_pos.1
+  have hD2 : 0 < resD2 := equal_residual_pos.2.1
+  have hD3 : 0 < resD3 := equal_residual_pos.2.2.1
+  have hD4 : 0 < resD4 := equal_residual_pos.2.2.2
+  have h_eD1 : resO * resD4 < 2 * resE * resD1 := equal_residual_matching_bounds.2.2.2.2.1
+  have h_eD3 : resO * resD4 < 2 * resE * resD3 := equal_residual_matching_bounds.2.2.2.2.2
+  have hf4_pos : 0 < f4_eq := div_pos hD4 hE
+  have hf4_lt1 : f4_eq < 1 := by
+    unfold f4_eq resE
+    rw [div_lt_one (by linarith)]
+    linarith
+  have hf2_pos : 0 < f2_eq := by unfold f2_eq; linarith
+  have hp_pos : 0 < p_eq := by
+    unfold p_eq f4_eq
+    apply div_pos _ hf2_pos
+    rw [sub_pos]
+    field_simp [hO.ne', hE.ne']
+    linarith
+  have hp_lt1 : p_eq < 1 := by
+    unfold p_eq
+    rw [div_lt_one hf2_pos]
+    unfold f2_eq f4_eq
+    have hD1_eq : resD1 = resO - resD3 := by unfold resO; ring
+    field_simp [hO.ne', hE.ne']
+    linarith
+  refine ⟨hf4_pos, hf4_lt1, hp_pos, hp_lt1, ?_, ?_⟩
+  · unfold f2_eq; ring
+  · unfold p_eq; field_simp [hf2_pos.ne']; ring
 
 /-- Even and odd target moment totals `E₀, O₀` for a four-copy product `(F₁, F₂, F₃, F₄)`. -/
 def targetE0 (F1 F2 F3 F4 : ℚ) : ℚ :=

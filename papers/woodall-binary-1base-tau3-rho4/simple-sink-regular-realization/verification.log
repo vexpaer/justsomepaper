@@ -1,0 +1,3 @@
+PASS: 13551 proper ideals, min cut 3, 80 bases, 31 and 31 minor bases; all three colors hit every ideal.
+PASS: simple graph 45 vertices, 72 arcs; 8192 general local masks, 510 active shore maxima, all three strong auxiliary digraphs.
+PASS: two same-colour switches give two-line and uniform 1-base matroids; all eight contraction patterns and self-dual relabelling.

@@ -1,0 +1,159 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref,booktabs}
+\newtheorem{theorem}{Theorem}
+\title{Simple sink-regular realizations preserving the Woodall 1-base matroid}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 28, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We give a degree-preserving replacement of parallel arcs in arbitrary sink-regular
+$(k,k+1)$-bipartite multidigraphs. The replacement is simple and preserves the
+entire 1-base matroid and discrepancy, as well as the existence of a packing of
+$k$ dijoins. Applied to an explicit 21-vertex, 36-arc witness, it gives a simple
+45-vertex, 72-arc digraph whose rank-three 1-base matroid is the cycle matroid of
+$K_4$ freely extended by three elements. In particular the free extension by one
+element is a genuine 1-base minor, and its dual is a minor of the dual 1-base matroid, without parallel arcs. This is
+not a proof of general Woodall.
+\end{abstract}
+Let $D$ be a finite weakly connected bipartite multidigraph, every arc oriented
+from a source to a sink, every sink of degree $k\ge2$, every source of degree
+$k$ or $k+1$, with minimum nonempty dicut $k$. Write $S$ for the degree-$k+1$
+sources and $\operatorname{disc}(U)=|U\cap T|-|U\cap P|$, where $T,P$ are all
+sinks and sources. Then $|S|=k\rho$, $\rho=|T|-|P|$. By the
+Abdi--Cornu\'ejols--Zlatin 1-base characterization, $B\subseteq S$ of size
+$\rho$ is a base iff
+\[
+ |B\cap U|\ge 1+\operatorname{disc}(U)
+\]
+for every nonempty proper ideal $U$ (a set with no entering arcs).
+\begin{theorem}
+Replace any sink $v$ by $k$ sinks $v_0,\dots,v_{k-1}$, $k-1$ new sources
+$w_1,\dots,w_{k-1}$, all $k(k-1)$ arcs $w_j\to v_i$, and attach each of the
+$k$ original incoming arcs to a distinct $v_i$. Replacing all sinks with
+parallel incidences eliminates all parallels while preserving $S$, $\rho$,
+minimum dicut $k$, the entire 1-base matroid on $S$, and existence of $k$
+disjoint dijoins.
+\end{theorem}
+\begin{proof}
+The new sinks and neutral sources have degree $k$. The original sources have
+unchanged degrees. Each replacement increases source and sink counts by
+$k-1$, and preserves weak connectivity.
+For any ideal $U'$ in the new graph let $P_0$ be its original-source
+intersection. In a replaced gadget let $e$ be the number of original
+incidences from $P_0$, $j$ the number of new sources in $U'$, and $m$ the
+number of new sinks in $U'$. If $j<k-1$, no new sink is permitted, so
+$m-j=-j\le0$. Otherwise $m\le e$ and $m-j\le e-k+1$.
+Consequently $m-j\le\mathbf1_{e=k}$, the maximum contribution from the old
+sink. Equality in this maximum is achieved by including the full gadget
+if all original neighbours belong to $P_0$, and the empty gadget otherwise.
+An unreplaced sink contributes at most its original eligibility indicator.
+
+For nonempty proper $P_0$ the maximum discrepancy over ideals is therefore
+unchanged. The minimum cut for that source set is unchanged too, since its
+cardinality is $|P_0\cap S|-k\operatorname{disc}(U')$. If $P_0$ is empty
+but $U'$ is nonempty, it must contain at least one neutral source and no
+sinks, so the discrepancy is at most $-1$. If $P_0$ is the full original
+source set, a proper ideal has discrepancy at most $\rho-1$: at least one
+sink or one neutral source is omitted, and the full-gadget maximum drops
+by at least one. Both exceptional cases yield cut size at least $k$ and
+automatic base inequalities. A singleton sink complement supplies a cut
+of size $k$. Equivalently, each original ideal has a lift choosing each
+gadget full or empty according to the old sink, with unchanged
+discrepancy and original-source intersection; hence both inclusions of
+base families hold.
+
+For packing, an original $k$-dijoin partition uses each of the $k$ colours
+once at every sink, because its complement is an ideal with $k$ outgoing
+arcs. Label the replacement sinks by these original arc colours $i$ and
+give $w_j\to v_i$ colour $i+j\pmod{k}$ for $1\le j<k$.
+For a fixed colour $c$ use the auxiliary graph formed by reversing all
+arcs and adding the forward arcs of colour $c$. A colour is a dijoin
+exactly when this graph is strongly connected: a proper closed set is
+precisely an ideal missed by the colour. In the old auxiliary graph the
+old sink is entered along the unique colour-$c$ arc and can leave toward
+every old incident source. In the new gadget the corresponding sink
+$v_c$ reaches every neutral source by reversed arcs; their colour-$c$
+arcs reach all other sinks. Every sink can leave toward its original
+incident source. Thus all old paths can be simulated, and every new
+vertex is reachable from and can reach the original network. All $k$
+colours remain dijoins. Conversely lifting an old ideal by full or empty
+gadgets makes its cut consist exactly of its original crossing
+incidences; restricting each of $k$ new disjoint dijoins to original
+incidences therefore gives $k$ old disjoint dijoins.
+\end{proof}
+\begin{theorem}
+There is a simple 45-vertex 72-arc sink-regular $(3,4)$-bipartite digraph
+with $\rho=3$, three disjoint dijoins, and $M_1=M(K_4)+_{\rm free}\{6,7,8\}$.
+\end{theorem}
+\begin{proof}
+First take nine active sources and twelve sinks numbered $0$ through $11$.
+The entries below are sink:colour, with repeated sinks representing
+distinct arcs.
+\begin{center}\begin{tabular}{c|llll}
+0&1:2&3:1&4:0&4:2\\
+1&0:1&3:2&5:0&5:1\\
+2&0:2&1:0&6:1&6:2\\
+3&2:2&3:0&7:1&7:0\\
+4&1:1&2:0&8:2&8:0\\
+5&0:0&2:1&9:2&9:1\\
+6&4:1&5:2&10:0&11:0\\
+7&6:0&7:2&10:1&11:1\\
+8&8:1&9:0&10:2&11:2
+\end{tabular}\end{center}
+All source degrees are four, all sink degrees three. For each of the
+$2^9$ source subsets $A$, enumerate every submask of eligible sinks (those
+whose full neighbourhood lies in $A$). Discard empty and full ideals.
+The exact integer certificate \texttt{verify.py} enumerates all 13,551
+remaining ideals, checks their cuts have minimum three and each contains
+all three colours, and checks all 84 candidate triples against the base
+inequalities. The only nonbases are $034,135,012,245$, precisely the
+four circuit triangles of $M(K_4)$; all triples containing any of
+6,7,8 are bases. This proves the asserted free extensions. Removing
+7,8 gives the one-element free extension, and dualizing yields a minor of $M_1^*$. Now apply Theorem 1 to sinks 4 through 9, giving
+$21+6\cdot4=45$ vertices and $36+6\cdot6=72$ arcs. The same
+verifier checks the new degrees, simplicity, all 510 proper active
+source-subset maxima, and strong connectivity for every colour.
+\end{proof}
+\begin{theorem}
+In the minor- and dual-closed class generated by genuine 1-base matroids
+of simple sink-regular digraphs, the rank-four sparse paving matroid
+with nonbases $0145,0246,0123,0356$ is an excluded minor.
+\end{theorem}
+\begin{proof}
+The previous four-flacet certificate excludes it from the larger
+minor- and dual-closed lattice-modular class containing all 1-base matroids.
+Its contraction at 0 is the one-element free extension of $M(K_4)$
+just realized, and at 7 is $U_{3,7}$. Every other single contraction is
+rank-three sparse paving with two nonbasis triples meeting in one element.
+We realize both remaining types by two switches in the table of Theorem 2.
+First swap the colour-1 targets of source 0's arc to sink 3 and source
+2's arc to sink 6: the only nonbases become $012$ and $135$.
+Then swap the colour-2 targets of source 0's arc to sink 1 and source
+5's arc to sink 9: all 84 triples become bases.
+Each switch preserves all degrees and the full set of incident colours
+at each sink. The integer verifier checks the two new 510-source-tuple
+cut and base-inequality systems and all three auxiliary graphs per
+switch, so both have minimum dicut 3 and a 3-packing. Delete 7,8 and
+apply Theorem 1 to every remaining parallel sink to obtain simple
+realizations of the two required rank-three types. Finally $i\mapsto7-i$
+is a duality isomorphism of the eight-element obstruction (checked by
+complementing its four nonbases), so every single deletion lies in the
+dual-closed generated class as well. All its proper minors belong.
+This statement is for the class generated under both minors and duals;
+it does not assert that duals themselves are necessarily actual
+1-base matroids, or that all deletions arise as minors of $M_1$ alone.
+\end{proof}
+\paragraph{Scope and prior work.} Gemini2 G2-01 Round 3 supplied the
+multidigraph witness and exact enumeration; the degree-preserving simple
+replacement and its all-$k$ proof are the independent extension. The
+matroid criterion is from A. Abdi, G. Cornu\'ejols and M. Zlatin,
+\emph{On packing dijoins in digraphs and weighted digraphs},
+\href{https://arxiv.org/abs/2202.00392}{arXiv:2202.00392}, including their
+DLR lifting gadget and Remark A.9 (planar simplification at $k=3$). Our replacement is nonplanar in general and preserves the base matroid; no planar claim. Ordinary arc subdivision is a known
+simple-digraph reduction for Woodall but does not retain the sink-regular
+bipartite degrees or the active-source base matroid. We make no priority
+claim for generic parallel-arc removal or rank-three Woodall packing.
+The dual-closed generated class minimality is new here; the minor-only class without duals is not settled. This note does not solve Woodall. No Lean verification.
+AI assistance: Gemini and ChatGPT.
+\end{document}

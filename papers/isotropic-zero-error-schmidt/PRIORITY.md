@@ -105,3 +105,8 @@
 ## 2026-12-29 supplement: improved rank-five Gram-factor certificates
 
 - [Proof / replay](rank-five-gram-factor-improvement/README.md) establishes higher finite lower bounds 0.7473, 0.6898, 0.65382 using integral Gram factors with exact partial-trace and independent Pauli-mask replay. The earlier finite certificates, Bell witnesses, spin-flip and factor-width methods are credited. The present scope is finite achievable points with unequal-product neighborhoods, not optimal cutoffs. A targeted literature check found the parent E9 summary and single-isotropic-state witness literature but no matching multi-copy preparations; priority remains provisional. No new Lean or external submission.
+
+
+## 2026-12-29 supplement: exact five- and six-copy rank-five endpoints
+
+- [Proof and exact replay](rank-five-exact-five-six/README.md) close the two finite Bell-saturation questions, improving the parent guaranteed range from n≥7 to n≥5. The earlier exact Bell bound, rank-three/five/seven all-length construction, Pauli/twirl methods and previous Gram-factor brackets are credited. The new integer frames yield actual orthogonal rank-five projectors with positive algebraic mixtures at the exact endpoints and an exact local unequal-product criterion. Targeted literature searches for five/six-copy isotropic rank-five Bell saturation found general Schmidt witnesses and the parent E9 summary, but no matching preparation; priority remains provisional and the four-copy case remains open. No new Lean, release or external submission.

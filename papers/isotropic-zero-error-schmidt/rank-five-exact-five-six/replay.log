@@ -1,0 +1,4 @@
+n 5 F interval 0.6898648307306074 0.6898648307306074 minimum weight> 0.0022743404945444728
+full-mask cols 510 pivots 31 inverse bound 455728.30326304573 Neumann err 1.4965020534462755e-09 min pivot weight lower 1.8952837454537274e-05 surface radius 1e-14
+n 6 F interval 0.6538302430059153 0.6538302430059153 minimum weight> 0.0005714414010142348
+full-mask cols 3660 pivots 63 inverse bound 267357.7997824562 Neumann err 6.544940605794445e-10 min pivot weight lower 7.936686125197706e-07 surface radius 1e-14

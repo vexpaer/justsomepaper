@@ -1,0 +1,64 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\SN}{\operatorname{SN}}
+\title{Exact rank-five Bell thresholds for five and six isotropic qubit copies}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The global Bell-overlap upper bound on the Schmidt-number-five fidelity is attained for five and six equal isotropic qubit copies, with exact values $5^{1/5}/2$ and $5^{1/6}/2$. Explicit rank-five orthogonal projectors and strictly positive algebraic mixtures certify the endpoints. A rational inverse-residual certificate also establishes the exact unequal-fidelity criterion in a neighborhood of each endpoint. Together with the earlier $n\ge7$ construction, this closes the equal-fidelity rank-five endpoint for every $n\ge5$; four copies remain open.
+\end{abstract}
+Let $\rho(F)=F\Phi_2+(1-F)(I-\Phi_2)/3$, where $\Phi_2$ is the normalized Bell projector, and let $F_{n,5}$ be the supremum of $F\in[0,1]$ with $\SN(\rho(F)^{\otimes n})\le5$. The earlier all-length rank-five construction settled $n\ge7$; the recent Gram-factor supplement approached, but did not attain, the Bell bound at $n=4,5,6$.
+\begin{theorem}
+For $n=5,6$, write $f_n=5^{1/n}/2$. Then
+\[
+ F_{n,5}=f_n,\qquad \SN(\rho(f_n)^{\otimes n})=5.
+\]
+If $|F_i-f_n|\le10^{-16}$ for all $i$, then
+\[
+ \SN\!\left(\bigotimes_{i=1}^n\rho(F_i)\right)=5
+ \quad\Longleftrightarrow\quad \prod_{i=1}^n(2F_i)\le5.
+\]
+The corresponding binary-coherence product has factor width greater than five throughout this neighborhood.
+\end{theorem}
+\begin{proof}
+For $L=2^n$, the Bell overlap of a normalized vectorized coefficient matrix of rank at most $k$ is at most $k/L$, by $|\tr A|\le\sqrt{k}\|A\|_F$. Convexity gives the same bound for Schmidt number at most $k$. Hence $\prod_i(2F_i)\le5$ is necessary, and within the stated box the product is strictly greater than four. We build exact rank-five mixtures that attain equality.
+
+The accompanying integer data specify $n$ full-rank matrices $X\in\mathbb Z^{L\times5}$ for each $n$. Write $G=X^{\mathsf T}X$, $d=\det G>0$, and $P=X\operatorname{adj}(G)X^{\mathsf T}$. Then $P^2=dP$, $\tr P=5d$, and $D=\tr P^2=5d^2$. The coefficient $P/\sqrt{D}$ is a normalized rank-five state, with Bell probability exactly $5/L$. All these identities are verified directly.
+
+Under independent isotropic twirls, denote by $p_T$ the probability of Pauli support $T\subseteq[n]$. The Walsh masks
+\[
+ R_U=\sum_T (-1)^{|U\cap T|}p_T
+     =D^{-1}\sum_{S\subseteq U}(-1)^{|U\setminus S|}
+            \tr[(\tr_S P)^2]
+\]
+are rational. The identity follows sitewise because the map $A\mapsto(\tr A)I-A$ has eigenvalue $+1$ on the identity Pauli and $-1$ on nonidentity Paulis. The verifier independently enumerates the squared Pauli coefficients, using the integer amplitude $\sum_i(-1)^{i\cdot z}P_{i\oplus x,i}$ (global phase is immaterial), and checks every mask. In particular $R_\varnothing=1$ and $\sum_U R_U=Lp_\varnothing=5$.
+
+Put $r=5^{1/n}-1$. The target masks are $r^{|U|}$. Average each column over permutations of sites. Let $B$ be the $n\times n$ rational matrix whose $j$th row, $0\le j<n$, sums the masks of size $j$ for each column. The omitted full-mask coordinate is fixed by the relation $\sum_U R_U=5$. The verifier constructs $B^{-1}$ exactly. The weights are the $n$ polynomials
+\[
+ w_i(r)=\sum_{j=0}^{n-1}(B^{-1})_{ij}\binom nj r^j .
+\]
+Their sum is one, and by rational bisection of $(1+r)^n=5$ and termwise interval evaluation every weight is strictly positive. The minimum certified lower bounds exceed $0.0022743$ for $n=5$ and $0.0005714$ for $n=6$. These are algebraic, not rounded decimal, weights. The retained row equations and the relation $(1+r)^n=5$ enforce the omitted row. Permutation invariance then enforces every Walsh mask; the Walsh transform is invertible. Thus the twirled rank-five ensemble equals the isotropic product exactly, establishing the endpoint.
+
+For the surface $\prod_i(2F_i)=5$, retain the individual permutation columns with positive split weights and drop only the full-mask row. The verifier explicitly checks the orbit averages, selects $L-1$ independent retained columns modulo a prime, and checks a rational approximate inverse $V$ of the selected matrix $C$ with $\|I-VC\|_\infty<1/2$. Hence $\|C^{-1}\|_\infty\le2\|V\|_\infty$. The retained target coordinate $\prod_{i\in U}(2F_i-1)$ changes by at most $2n\varepsilon$ when $|F_i-f_n|\le\varepsilon=10^{-14}$. The exact bound $2\|V\|_\infty(2n\varepsilon)$ is less than the minimum split weight on the selected columns. Altering just these weights therefore gives an exact positive mixture throughout the surface box; the empty mask enforces normalization and the Bell relation fixes the dropped coordinate.
+
+Now suppose $|F_i-f_n|\le10^{-16}$ with product at most five. Increase the first coordinate to $F'_1=5/[2\prod_{i>1}(2F_i)]$, keeping all others fixed. Since all $2F_i>1$, the mean-value estimate $|F'_1-f_n|\le5(n-1)10^{-16}<\varepsilon$ holds. The raised tuple is on the certified surface, and local depolarization reduces $F'_1$ to $F_1$ without increasing Schmidt number (both exceed $1/4$). This proves the criterion. Finally all coordinates in the small box exceed the previously certified factor-width-five-separated lower points, so local dephasing to those points and monotonicity of factor width exclude width five for the binary-coherence products.
+\end{proof}
+
+\section*{Exact certificate summary}
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$n$ & orbit columns & selected & inverse bound below & min pivot weight above\\
+\midrule
+5 & 510 & 31 & 455729 & $1.8952\cdot10^{-5}$\\
+6 & 3660 & 63 & 267358 & $7.9366\cdot10^{-7}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The coefficients were discovered by real rank-five projector column generation, then rationalized as integer frames. Matrix inversion in floating point only proposes the rational preconditioner; the residual and positivity tests are exact. Replay \texttt{verifyendpoint.py} with the included \texttt{endpoint56.json}. The original Bell witness is due to the Schmidt-number framework of Terhal--Horodecki; the local Pauli/twirl and earlier odd-rank constructions are credited in the parent manuscript. This supplement settles only the stated endpoints and local criterion, not the unrestricted four-copy cutoff. No new Lean or external peer review is claimed. AI-assisted exploration and drafting were used.
+\end{document}

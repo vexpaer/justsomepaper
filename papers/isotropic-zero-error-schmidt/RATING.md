@@ -52,3 +52,8 @@ The original assessment and proof materials remain accessible in Git history. Th
 ## 2026-12-29 reassessment after improved Gram-factor certificates
 
 **O / 91 (provisional), unchanged** (23 / 23 / 18 / 14 / 8 / 5). [New exact finite certificates](rank-five-gram-factor-improvement/README.md) raise the achievable four-, five- and six-copy rank-five fidelities to 0.7473, 0.6898 and 0.65382, with exact unequal-product neighborhoods. This substantially narrows finite gaps but neither determines the remaining cutoffs nor changes the parent breakthrough gate or component scores. Existing priority and validity caveats remain. No new Lean verification.
+
+
+## 2026-12-29 reassessment after exact five- and six-copy rank-five thresholds
+
+**O / 91 (provisional), unchanged** (23 / 23 / 18 / 14 / 8 / 5). [The new theorem](rank-five-exact-five-six/README.md) determines two previously unresolved unrestricted finite cutoffs and extends the exact rank-five range to n≥5; verified algebraic mixtures and a local unequal-product criterion are substantive improvements. The advance is within the established finite-resource program, not a separate regularized-law breakthrough. No component score or parent O gate is raised; prior mathematical-priority and external-validation caveats remain. The four-copy cutoff is still open; no new Lean verification.

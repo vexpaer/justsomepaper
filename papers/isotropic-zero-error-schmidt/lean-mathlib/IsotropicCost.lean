@@ -79,7 +79,7 @@ theorem isoState_hermitian (d : ℕ) (F : ℝ) : (isoState d F).IsHermitian := b
   unfold isoState
   rw [Matrix.conjTranspose_add, Matrix.conjTranspose_smul, Matrix.conjTranspose_smul,
     Matrix.conjTranspose_sub, Matrix.conjTranspose_one, (bellProj_hermitian d).eq]
-  simp [Complex.star_def]
+  simp
 
 theorem isoState_trace (d : ℕ) (hd : 2 ≤ d) (F : ℝ) :
     Matrix.trace (isoState d F) = 1 := by
@@ -177,7 +177,7 @@ theorem logb_prod_max_eq_sum {ι : Type*} (s : Finset ι) (d : ι → ℕ) (F : 
     Real.logb 2 (∏ i ∈ s, max 1 ((d i : ℝ) * F i)) =
       ∑ i ∈ s, exactIsoCost (d i) (F i) := by
   unfold exactIsoCost
-  refine Real.logb_prod (fun i => max 1 ((d i : ℝ) * F i)) ?_
+  refine Real.logb_prod s (fun i => max 1 ((d i : ℝ) * F i)) ?_
   intro i _
   have hpos : (0 : ℝ) < max 1 ((d i : ℝ) * F i) := lt_of_lt_of_le (by norm_num) (le_max_left _ _)
   exact hpos.ne'

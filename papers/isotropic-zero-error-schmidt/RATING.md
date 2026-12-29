@@ -111,3 +111,7 @@ The parent O/91 (provisional) remains unchanged: its original exact regularized 
 ## 2026-12-30 reassessment after all single-classical-site exclusion
 
 **O/91 (provisional), unchanged** (23/23/18/14/8/5). [Analytic new supplement](even-spin-flip-single-classical-exclusion/AUDIT.md) gives exact fixed-list cross-sector geometry and simultaneous equal-rank support, then excludes every ensemble supported on projectors classical on even one site, with quantitative coherence conditions. This is a substantive structural improvement, not a separate O admission or solution of the unrestricted endpoint. Original exact regularized-law evidence supplies the existing provisional gate, no score inflation, new Lean or external review.
+
+## 2026-12-30 reassessment after joint overlap regions and stronger witnesses
+
+**O/91 (provisional), unchanged** (23/23/18/14/8/5). [New supplement](joint-spin-flip-overlap-regions/AUDIT.md) establishes the exact pointwise overlap regions for all ranks, and strengthens the necessary nonclassical weight/coherence at the four-copy rank-five Bell target by explicit integer witnesses. This is substantive structural progress, not the unrestricted endpoint or a separate O admission. Original exact regularized-law evidence remains the basis of the gate; no new Lean or external review.

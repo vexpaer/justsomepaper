@@ -152,3 +152,7 @@ The [supplement](odd-sector-projector-geometry/) derives the exact fixed-flat-sp
 ## 2026-12-30 — Exact cross-sector intervals and single-site exclusion
 
 [Supplement](even-spin-flip-single-classical-exclusion/PRIORITY.md) proves exact individual even/odd cross-moment regions at fixed principal-angle lists, simultaneous equal-rank maxima, and the full single-classical-site ensemble obstruction. General Pauli sector geometry, trace rearrangement, real/quaternionic canonical forms and prior parent work are credited. Targeted literature searches found no equivalent precise result; priority provisional. No unrestricted endpoint claim, new Lean or external submission.
+
+## 2026-12-30 — Joint overlap regions and stronger integer witnesses
+
+[Supplement](joint-spin-flip-overlap-regions/PRIORITY.md) gives pointwise joint all-rank overlap geometry and fixed-second-list spectral support, building on the prior spin-flip theory and classical rank numerical-range/Ky Fan principles. Curved support yields two sharper classical-site exclusion witnesses. Targeted searches found related classical tools but no equivalent explicit polygon and Bell application; priority provisional. No unrestricted endpoint or new Lean claim.

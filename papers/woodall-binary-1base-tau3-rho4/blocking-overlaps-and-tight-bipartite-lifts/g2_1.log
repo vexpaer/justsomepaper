@@ -1,0 +1,18 @@
+=== Part 1: Deterministic Sweep — Arbitrary-Distance Uncompletable Locked Colorings (k >= 3) ===
+  Graphs tested (wc=True, k>=3, |F_min|>=2, 1<=|A_free|<=3): 289
+  Uncompletable locked colorings (on k-packable D): {'U1_zero_free': 16, 'U2_nonzero_free_cap_deficit': 4, 'U3_nonzero_free_indiv_ok': 0}
+
+=== Part 2: Explicit Type-U2 Witness (Nonzero-Free, ALL 125 Free Assignments Fail) ===
+  n=6, k=5, |A|=13, |F_min|=2, |F_>k|=5, |A_min|=10, |A_free|=3
+  EVERY non-min dicut has >=1 free arc: True
+  Exhaustive check over ALL 5^3 = 125 free-arc assignments under locked_bad:
+    min_phi Delta = 1 (0 assignments achieve Delta=0!)
+    Delta distribution: {1: 1, 2: 10, 3: 33, 4: 45, 5: 36}
+  Rescuing mincut-preserving 4-arc cyclic swap on A_min: [(8, 3, 1), (10, 4, 2), (11, 1, 3), (12, 2, 4)]
+    Resulting coloring global_good: F_min-valid=True, Delta=0 (globally valid k=5 dijoin packing!)
+  Type-U2 certificate cut: Z=0b1111, |d+(Z)|=6, locked_missing=[1, 2] (|2| > |free=[9]|=1)
+
+=== Part 3: Simple-Digraph Lift (Subdividing Parallel Copies) ===
+  Lifted simple digraph: n'=8, |A'|=15, simple=True, wc=True, tau=5, global_good valid=True (PASS)
+
+OVERALL: ALL_PASS

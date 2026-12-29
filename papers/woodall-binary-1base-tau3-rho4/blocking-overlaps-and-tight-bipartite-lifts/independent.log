@@ -1,0 +1,6 @@
+H3 d 5 macro cut count 82 s 24 micro arcs 3648 all colors global dijoins
+H4 d 6 macro cut count 174 s 35 micro arcs 8960 all colors global dijoins
+H4sym d 6 macro cut count 166 s 35 micro arcs 10010 all colors global dijoins
+empty d 8 macro cut count 87 s 18 micro arcs 1872 all colors global dijoins
+U2 histogram {1: 1, 2: 10, 3: 33, 4: 45, 5: 36} simple cuts 14
+Independent exact checks: 4394

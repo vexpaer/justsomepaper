@@ -1,0 +1,16 @@
+================================================================================
+Woodall W-1976 Round 12 (G2-01, model: unknown)
+Twin-Exclusion Bounds & Unconditional Triangle-Case W != empty for K_4^ext
+================================================================================
+[PASS] Theorem 4 (Exact phi(A) over all 128 subsets of S_0 & universal twin bound):
+       phi(A) = -1 (|A|<=2 or non-T_i 3-set), 0 (A in {T_i}), |A|-4 (|A|>=4)
+       C-free twin bounds: mu(T_3) <= 3; mu(N) <= k-1 for N <= U_i cap U_j (k=2..20)
+[PASS] Theorem 5 (Exact pairwise pinning & unconditional triangle-case W != empty):
+       g(U_i cap U_j) = -1 exact on all 6 pairs (even with twin sinks)
+       Triangle case (all k>=3, no twin-free assumption): g(W) <= -1 (k=3) and <= -4 (k>=4)
+       Forces |W|+|W cap C| >= 1 (k=3) and >= 4+|T(W)| >= 4 (all k>=4); R11 Cor 4 W=empty retired
+[PASS] H_14 cross-check (all 16,382 nonempty proper subsets: 0 violations; all 6 pairs g=-1)
+[PASS] Negative controls: mu(T_3)=4 gives g=+1>0 (k=3); mu(N)=k gives g=0>-1 (k=2..20)
+================================================================================
+ALL CHECKS PASSED (ZERO FLOATING-POINT, PURE STDLIB) in 0.040s
+================================================================================

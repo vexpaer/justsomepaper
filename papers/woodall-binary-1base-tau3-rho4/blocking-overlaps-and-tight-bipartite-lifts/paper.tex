@@ -1,0 +1,75 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.78in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\title{Blocking-Set Overlaps, Locked-Color Obstructions, and Tight Bipartite Lifts for Woodall Packing}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 29, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We sharpen the necessary structure of a specified seven-element $1$-base matroid minor: every one of six blocking-set pairs must contain a sink neighborhood and every triple has a non-ground-set overlap, with no twin-free hypothesis. We exhibit a valid locked minimum-cut coloring that is impossible to complete by any free-arc assignment, although a minimum-cut-preserving exchange gives a full packing. We also prove a sufficient non-core template certificate with correct residual degrees and a connectivity criterion making a zero-slack matching blow-up a genuine simple \emph{bipartite} dijoin packing, not merely a packing on macro cuts. These are scoped advances; general Woodall remains open.
+\end{abstract}
+\section{Strict-base ceiling and all six active overlaps}
+In a sink-regular bipartite digraph with the ACZ $1$-base matroid, write $S$ for sources, $T(X)$ for sinks whose entire neighborhood belongs to $X\subseteq S$. Assume that the minor after contraction of $C$ and deletion of $R$ is represented rank-preservingly by full bases $B\cup C$ with $C$ independent, for every base $B$ of the specified rank-four matroid on $S_0=\{0,\dots,6\}$; this explicit condition is needed, not arbitrary rank-lowering deletion. Its four nonbases are
+\[
+0145,\quad0246,\quad0123,\quad0356
+\]
+and its 31 other four-sets are bases. Define $g(X)=|T(X)|-|X|-|X\cap C|$. For nonempty proper source sets the ACZ base inequality on the ideal $X\cup T(X)$ gives $g(X)\le\phi(X\cap S_0)$, where
+\[
+\phi(A)=\min_{B\text{ base}}|B\cap A|-1
+=\begin{cases}
+-1&|A|\le2\text{ or } |A|=3,\ A\notin\{T_0,T_1,T_2,T_3\},\\
+0&A\in\{T_0,T_1,T_2,T_3\},\\
+|A|-4&|A|\ge4.
+\end{cases}
+\]
+Here $T_i$ is the complement of the $i$th nonbase in $S_0$. For each $|A|\le2$ its complement contains a base; when $|A|=3$ its complement is a four-set, and when it is a nonbase exchanging one element yields a base. For $|A|\ge4$ a base containing its complement exists, since every set of at most three elements extends to a base. This proves the formula. In particular a \emph{proper} neighborhood $N\subsetneq S$ can have twin multiplicity at most $|N|+|N\cap C|+\phi(N\cap S_0)$.
+
+Assume the canonical blocking sets $U_i$ exist, with $U_i\cap S_0=T_i$ and $g(U_i)=0$. The $T_i$ have pairwise singleton intersections, empty triple intersections, pairwise unions of size five, and triple or quadruple unions of size six. Since $T(A)\cap T(B)=T(A\cap B)$, $g$ is supermodular. Thus $g(U_i\cap U_j)\ge -1$ from $g(U_i\cup U_j)\le1$, whereas the ceiling on the singleton intersection gives $g(U_i\cap U_j)\le-1$.
+
+\begin{theorem}
+All six pairs have $g(U_i\cap U_j)=-1$ and $T(U_i\cap U_j)\ne\emptyset$. For every triple, $W=U_i\cap U_j\cap U_k$ satisfies $g(W)\le-1$, hence $W$ is nonempty and disjoint from $S_0$. In particular if all sink indegrees are at least $k_0$, all six pair intersections have size at least $k_0$. This does not require twin-free neighborhoods.
+\end{theorem}
+\begin{proof}
+For any three sets let $V=U_i\cup U_j\cup U_k$. Inclusion-exclusion for source cardinalities and the sink sets gives
+\[
+g(V)=3+g(W)+E,
+\quad E=|T(V)\setminus(T(U_i)\cup T(U_j)\cup T(U_k))|\ge0.
+\]
+The ceiling on the six-element ground intersection gives $g(V)\le2$. Hence $g(W)\le-1-E$. If a pair intersection had no contained sink, its equality $g=-1$ would force it to consist of its unique ground element, since $-|X|-|X\cap C|=-1$. But every triple containing that pair is nonempty and disjoint from the ground set. This contradiction proves activity of all six pairs. In particular an active-pair pattern that is only a triangle, as considered in earlier rounds, cannot occur at all under these precise hypotheses. 
+\end{proof}
+The argument replaces the earlier twin-free binomial bound and the conditional triangle analysis. It does not prove impossibility of every realization; both strict rank preservation and the canonical blockers matter.
+
+\section{Permanent obstruction with fixed minimum colors}
+Use the ordered arc list
+\[
+(01,02,03,04,04,12,13,15,25,34,35,45,45)
+\]
+on six vertices. For colors $0,\dots,4$ the locked coloring on the union of minimum dicuts is
+\[
+(0,1,2,3,4,*,*,0,3,*,4,1,2).
+\]
+The exact direct enumeration gives $\tau=5$, two minimum dicuts and five nonminimum dicuts, each of the latter containing a free arc (one lying in no minimum dicut). The dicut with source set $\{0,1,2,3\}$ has only free arc 9, but lacks colors 1 and 2 among its locked arcs. Thus no assignment of the three free arcs can complete the packing: even at arbitrary Hamming distance one free arc cannot contribute two different colors. The $5^3$ exact assignments give missing-color sum frequencies $\{1:1,2:10,3:33,4:45,5:36\}$.
+
+However changing four locked arcs by the cyclic exchange of their colors, then filling free colors, gives the full coloring
+\[
+(0,1,2,3,4,0,0,0,1,0,2,3,4).
+\]
+Every dicut contains all five colors. To make a simple digraph, subdivide one copy of each parallel bundle $04,45$, retaining the color on both new arcs. In any ideal of the subdivision, if both old endpoints are included then so is the midpoint, and if both are excluded then so is the midpoint. When an old arc crosses the ideal exactly one subdivision arc crosses, with the same color. Thus each old dicut has the same size and color incidences on every lift, and no other nontrivial dicut is created by splitting only a midpoint. The simple witness has eight vertices, 15 arcs, and $\tau=\nu=5$. The locked obstruction is a limitation of a fixed-color strategy, not a counterexample to Woodall.
+
+\section{Correct template capacity and actual bipartite micro cuts}
+In a weakly connected bipartite digraph oriented from one side to the other with positive integer arc-copy capacities, let $d$ be its weighted minimum vertex degree. Reserve $d$ disjoint template sets of arc copies, one per color, each hitting every inclusion-minimal nonstar dicut. For a vertex $w$, the correct residual degree is its degree minus the \emph{total number of reserved incidences} (not merely the number of templates incident to $w$). Require either residual degree at least $d$, or an original reserved incidence in every color. Split the residual vertices into clones each of degree $d$ except possibly one smaller clone. Proper $d$-edge-coloring of the split bipartite graph by K\H{o}nig's theorem gives an equitable coloring after recombination. Every vertex receives every missing color, and each nonstar minimal dicut is already hit. This proves the certificate, refining the schedule statement; it does not assert that every graph admits such templates.
+
+The four explicit tested missing-rectangle examples, with integer schedules as in the attached replay, attain $d$ disjoint macro dijoins. The empty-core 5-by-5 instance requires templates of size greater than two: all size-two non-core transversals hit left vertex 4 on a bundle of total available size-two capacity six, whereas $d=8$. The mixed six size-two plus two larger templates pass the \emph{actual} residual degree test. We now show that the matching blow-up used in the examples hits every micro dicut, without the addition of any internal directed cycles.
+
+\begin{theorem}[True simple bipartite lift]
+Let a weakly connected, loopless directed multigraph with multiplicities $k_{uv}$ have disjoint dijoins $J_1,\ldots,J_d$. Let $s=\max k_{uv}$. Replace each vertex by $s$ vertices and each bundle by its $k_{uv}$ distinct cyclic-shift perfect matchings, shifts $0,\ldots,k_{uv}-1$; each macro arc copy retains its color. Suppose each $J_c$ contains a copy from some bundle of multiplicity at least two. Then every lifted $J_c$ is a dijoin of the actual simple digraph (not just its aligned macro cuts). When the macro graph has a directed bipartition (all arcs from one side to the other) and $d$ equals its minimum vertex degree, the simple bipartite lift satisfies $\tau=\nu=d$. The uniform cluster size $s$ is minimal for this perfect-matching representation.
+\end{theorem}
+\begin{proof}
+In a weakly connected graph an arc set $J$ hits every dicut iff adding reverse arcs of $J$ makes the graph strongly connected: in the absence of strong connectivity a proper source SCC gives an unhit original dicut, and a previously unhit dicut has no new entering arc. Fix a macro color. Its augmented macro graph is therefore strong. Every augmented macro arc lifts to a bijective matching in the correct direction. Let a chosen bundle of multiplicity at least two contain a color-$c$ copy of shift $t$. Some other shift $t'\in[0,k_{uv}-1]$ differs by one. From any micro vertex of its source cluster follow the forward matching of shift $t'$ then the reverse of the chosen color-$c$ copy; the closed macro walk changes the index by $t'-t=\pm1$. Iterating gives every index in that source cluster. From any other micro vertex a lifted macro path reaches some index in that cluster; from the cluster, a lifted macro path to any target is a bijection of indices. Thus the entire augmented micro graph is strong, proving the global dijoin claim. The lift is simple since distinct shifts give distinct endpoints and is bipartite when the macro graph is. Each micro vertex has the original weighted degree, so a star at a minimum-degree vertex yields $\tau\le d$ in the oriented bipartite case. Disjoint lifted dijoins give $d\le\nu\le\tau$. Finally a simple bundle between clusters of size $s$ has at most $s$ arc-disjoint perfect matchings, proving minimality.
+\end{proof}
+Every tested color in each of the four examples hits a bundle of multiplicity at least two. Exact augmented-graph forward/reverse reachability checks on their actual micro vertices independently confirm the theorem. In the two previously exhibited no-core/ceiling witnesses the tight lifts have respectively $s=24$, 240 vertices, 3648 arcs, $d=5$, and $s=18$, 180 vertices, 1872 arcs, $d=8$. The earlier directed-cycle lifts were different; these retain the bipartition and require no internal arcs.
+
+\paragraph{Audit and attribution.}
+Gemini2 G2-01 R12, G2-03 R12 and G2-05 R455, independently corrected and strengthened by Dot. The original three scripts are preserved and replayed. The independent exact verifier checks 4,394 assertions including all proper macro dicuts and true strong-connectivity tests of all four micro lifts; finite checks do not replace the proofs. The ACZ $1$-base framework, proper bipartite edge coloring and elementary SCC characterization are standard, not claimed as new. General Woodall, unrestricted matroid realizability, and general template existence remain open. No Lean verification.
+\end{document}

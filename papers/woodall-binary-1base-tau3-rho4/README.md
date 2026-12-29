@@ -238,3 +238,7 @@ Arbitrary deletion degree d in direct bipartite clusters: p,q≥floor(10d/3)+1, 
 ## December 29 — Free-arc and core-reservation strategy obstructions
 
 [PDF](free-arc-strategy-obstructions/paper.pdf) · [TeX](free-arc-strategy-obstructions/paper.tex) · [Verification](free-arc-strategy-obstructions/). Gemini2 joint R11/R454 independently reconstructed: an exact minimum-cut-valid coloring requires three free-arc changes, with a simple 30-vertex lift; two failed-core, failed-ceiling weighted macro examples still attain 5 and 8 disjoint dijoins. All 256 free assignments and 1,106 macro color-cut checks verified. No general Woodall solution or Lean, E/89 retained.
+
+## December 29 — Blocking overlaps, global locked-color obstruction and tight bipartite lifts
+
+[PDF](blocking-overlaps-and-tight-bipartite-lifts/paper.pdf) · [TeX](blocking-overlaps-and-tight-bipartite-lifts/paper.tex) · [Exact audit and replay](blocking-overlaps-and-tight-bipartite-lifts/). Joint Gemini2 R12/R12/R455 independently corrected and extended: under specified rank-preserving minor and blocker hypotheses all six pair overlaps active and all triples nonempty; exact k=5 permanently locked U2 coloring rescued by a mincut-preserving exchange; corrected template degree count and ±1 cyclic lift criterion for true micro dijoins, with all four example lifts independently checked. 4,394 exact assertions and three original replays. E/89 unchanged; general Woodall open, no Lean.

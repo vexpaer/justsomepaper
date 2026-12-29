@@ -1,0 +1,25 @@
+==========================================================================
+W-1976 Woodall's Conjecture — Round 455 Exact Verification (G2-05/neon5)
+Seed: 20270125
+==========================================================================
+  - H_3 (Delta=3)     : nonstar_min=4, size1=0, size2=8
+  - H_4 (Delta=4)     : nonstar_min=4, size1=0, size2=12
+  - H_4_sym (Delta=4) : nonstar_min=5, size1=0, size2=24
+  - F_EMPTY_CORE      : nonstar_min=6, size1=0, size2=4
+[Suite 1] Exact catalog of minimal non-core transversals (size 1,2): time=0.001s -> PASS
+  - H_3 (Delta=3)     : 10/10 PASS (all ceil fail, C1=C2=C3=F, non-core template)
+  - H_4 (Delta=4)     : 10/10 PASS (all ceil fail, C1=C2=C3=F, non-core template)
+  - H_4_sym (Delta=4) : 10/10 PASS (all ceil fail, C1=C2=C3=F, non-core template)
+  - F_EMPTY_CORE      : 10/10 PASS (all ceil fail, C1=C2=C3=F, non-core template)
+[Suite 2] Theorem 1 (non-core template-transversal packing): 40/40 PASS, time=0.032s -> PASS
+  - Pure size-2 blocked on F_EMPTY_CORE: size1=0, all_hit_u4=True, cap_u4_in_s2=6 (< d=8)
+  - Mixed 6x(size-2)+2x(size-3+star) schedule: all_ns_hit=True, result=ok
+[Suite 3] Sharp size-2 template boundary (F_EMPTY_CORE): time=0.000s -> PASS
+  - H_3 (Delta=3) : d=5, tight s=k_max=24, s-1_imposs=True, total_arcs=3648 (exp=3648), collisions=0, all_d_valid=True
+  - F_EMPTY_CORE  : d=8, tight s=k_max=18, s-1_imposs=True, total_arcs=1872 (exp=1872), collisions=0, all_d_valid=True
+[Suite 4] Strictly constrained micro lift (tight s = k_max): time=0.006s -> PASS
+  - H_3 tight lift: s=24, micro_verts=240, total_arcs=3648, min_micro_color_deg=1 (>=1), collisions=0, ok=True
+[Suite 5] Full micro-vertex degree & zero-collision audit: time=0.002s -> PASS
+==========================================================================
+OVERALL: 5/5 SUITES PASS | total_time=0.040s
+==========================================================================

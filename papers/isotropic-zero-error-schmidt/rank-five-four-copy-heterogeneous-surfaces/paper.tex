@@ -1,0 +1,81 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\SN}{\operatorname{SN}}
+\newcommand{\tr}{\operatorname{tr}}
+\title{Independent Heterogeneous Rank-Five Preparation Surfaces for Four Isotropic Qubit Copies}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend near-extremal rank-five preparation for four isotropic qubit copies from tiny unequal-fidelity neighborhoods to continuous product surfaces with three independently varying fidelities. In particular the equal-fidelity achievable value exceeds the preceding $0.74736312$ bound. The exact Bell endpoint $5^{1/4}/2$ remains open. The construction uses integral Gram factors, permutation orbits, and exact rational tensor Bernstein certificates.
+\end{abstract}
+
+Let $\rho(F)=F\Phi_2+(1-F)(I-\Phi_2)/3$ and $F_{4,5}$ denote the supremum of equal fidelity with Schmidt number at most five for four copies. The earlier supplements in \cite{wang} prove $F_{4,5}\ge0.74736312$, and the joint Bell witness gives $F_{4,5}\le5^{1/4}/2$. We improve the lower bound and give independently varying preparations near it.
+
+\begin{theorem}
+For any row $(f,\delta)$ in the table below, choose $F_1,F_2,F_3\in[f-\delta,f+\delta]$ independently. Define
+\[
+F_4^*=\frac{(2f)^4}{2(2F_1)(2F_2)(2F_3)}.
+\]
+For $\frac14\le F_4\le F_4^*$ the state $\bigotimes_{i=1}^4\rho(F_i)$ has Schmidt number at most five, and has Schmidt number exactly five whenever $\prod_i(2F_i)>4$. In particular every stated product surface $F_4=F_4^*$ has Schmidt number exactly five.
+\[
+\begin{array}{c|c}
+ f&\delta\\\hline
+0.74735&0.0028\\
+0.74736&0.0015\\
+0.7473632&0.0005
+\end{array}
+\]
+Consequently $F_{4,5}\ge0.7473632$.
+\end{theorem}
+
+\begin{proof}
+For each integral $16\times5$ factor $X$ in the certificate file, set $P=XX^\mathsf T$ and $D=\tr P^2$. The normalized vectorization $P/\sqrt D$ has Schmidt rank five since $X$ has rank five. Independent sitewise isotropic twirls produce Walsh-mask moments
+\[
+ R_S(P)=\frac1D\sum_{U\subseteq S}(-1)^{|S\setminus U|}
+ \tr[(\tr_U P)^2].
+\]
+The target product has moments $b_S=\prod_{i\in S}(2F_i-1)$; equality of all sixteen Walsh moments is equivalent to equality of the twirled states. The moment identity follows by expanding the local reflection $A\mapsto(\tr A)I-A$ in the Pauli basis. Equivalently write $R_S=\sum_T(-1)^{|S\cap T|}m_T/(16D)$, where $m_T$ is the sum of squared Pauli amplitudes for exact support $T$.
+
+Set $x_i=2F_i-1$ for $i\le3$, $C=(2f)^4$, and $H(x)=\prod_{i=1}^3(1+x_i)$. At $F_4=F_4^*$ we have $2F_4-1=C/H-1$. Thus the polynomial numerator of $b_S$ is
+\[
+ H b_S=
+ \begin{cases}
+ \displaystyle\prod_{i=1}^3 x_i^{s_i}(1+x_i),&4\notin S,\\
+ \displaystyle C\prod_{i=1}^3x_i^{s_i}-\prod_{i=1}^3x_i^{s_i}(1+x_i),&4\in S,
+ \end{cases}
+\]
+where $s_i=\mathbf1_{i\in S}$. This has degree at most two in each variable.
+
+Write $l=2(f-\delta)-1$, $h=2(f+\delta)-1$. For each variable, the degree-two Bernstein coefficients of $1+x,x,x(1+x)$ on $[l,h]$ are, respectively,
+\[
+ L=(1+l,1+(l+h)/2,1+h),\quad Z=(l,(l+h)/2,h),
+\]
+\[
+ K=(l(1+l),(l(1+h)+h(1+l))/2,h(1+h)).
+\]
+For multi-index $a\in\{0,1,2\}^3$, let $h_a=\prod_{i=1}^3 L_{a_i}>0$. The polynomial vector $Hb$ has normalized Bernstein coefficient $b^{(a)}$: its $S$ coordinate is
+\[
+ h_a^{-1}\begin{cases}
+ W_{S,a},&4\notin S,\\
+ C\prod_{i:s_i=1} Z_{a_i}-W_{S,a},&4\in S,
+ \end{cases}
+ \qquad W_{S,a}=\prod_{i=1}^3(K_{a_i}\text{ if }s_i=1,\ L_{a_i}\text{ otherwise}).
+\]
+All twenty-seven coefficients are covered by ten nondecreasing multi-index representatives under permutations of the first three sites.
+
+For every table row and representative, the accompanying \texttt{cert.json} specifies sixteen Gram factor/permutation columns $M$. Exact rational elimination yields strictly positive weights $w=M^{-1}b^{(a)}$, with sum one (empty-mask moment), and checks $Mw=b^{(a)}$ exactly. \texttt{replay.py} computes Pauli moments and partial traces independently, verifies full factor rank and verifies these coefficients and their permutation identities. Each such coefficient therefore represents a valid convex combination of Schmidt-rank-five preparations. The full target $b(x)$ is a convex combination of them with weights $h_a B_a(x)/H(x)\ge0$, where $B_a$ is the tensor Bernstein basis; these weights sum to one since $H=\sum_a h_a B_a$. Thus this construction certifies the entire continuum.
+
+All stated boundary $F_4^*$ lie in $[1/4,1]$ by direct rational endpoint inequalities. Local depolarization on the fourth copy lowers its fidelity from $F_4^*$ to any $F_4\in[1/4,F_4^*]$ without increasing Schmidt number. Finally the overlap with the joint maximally entangled vector is $\prod_iF_i$ and cannot exceed $4/16$ at Schmidt number four by trace Cauchy--Schwarz. Hence the strict product condition gives Schmidt number exactly five.
+\end{proof}
+
+\paragraph{Scope and audit.} All factor matrices and weights are exact rational or integral; the numerical column-generation procedure is only a proposal mechanism. The three-dimensional independent regions certify lower preparation surfaces, not optimal heterogeneous thresholds. No claim of an exact four-copy endpoint or new Lean verification is made. AI-assisted exploration and drafting were used.
+
+\begin{thebibliography}{9}
+\bibitem{wang} X. Wang, Isotropic zero-error Schmidt number, prior rank-five heterogeneous supplements,
+\url{https://github.com/vexpaer/justsomepaper/tree/main/papers/isotropic-zero-error-schmidt}.
+\end{thebibliography}
+\end{document}

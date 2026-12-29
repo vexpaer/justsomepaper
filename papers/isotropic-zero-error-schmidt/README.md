@@ -45,3 +45,7 @@ The newest factor-width proof combines analytic bounds with exact rational finit
 ## December 29 — Full independent-parameter rank-five Bell boxes
 
 [PDF](rank-five-full-heterogeneous-boxes/paper.pdf) · [TeX](rank-five-full-heterogeneous-boxes/paper.tex) · [Exact verification](rank-five-full-heterogeneous-boxes/). For n=5,6, all n−1 nondistinguished fidelities independently range in [0.684,0.696], [0.651,0.6568] respectively; exact rank-five threshold F≤5/(2ⁿ product of rest), F≥1/4. Entire boxes I_n^n yield SN=5 iff Bell product≤5; symmetric cubes radii .0058/.0028 (>162×/>285× prior). 36 rational tensor-Bernstein representatives certify 324 coefficients, no new frames or Lean. Four-copy endpoint still open. O/91 unchanged.
+
+## December 29 — Four-copy independent heterogeneous preparation surfaces
+
+[Paper and exact certificates](rank-five-four-copy-heterogeneous-surfaces/). Three nondistinguished fidelities independently vary about .74735/.74736/.7473632 by .0028/.0015/.0005, with fourth fidelity at most (2f)^4/(2∏ other 2Fi). Schmidt number exactly five above Bell product 4. Equal lower .7473632; Bell endpoint still open. No new Lean.

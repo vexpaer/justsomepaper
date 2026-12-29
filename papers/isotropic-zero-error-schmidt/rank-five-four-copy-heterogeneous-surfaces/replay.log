@@ -1,0 +1,5 @@
+Full-column-rank factors and exact Pauli/partial-trace agreement: 79
+f 14947/20000 radius 7/2500 product cap 4.991328322527048 10 reps cover 27, min exact positive weight 0.0001222814669100632
+f 4671/6250 radius 3/2000 product cap 4.991595475989493 10 reps cover 27, min exact positive weight 4.446560080427059e-06
+f 233551/312500 radius 1/2000 product cap 4.9916809673623925 10 reps cover 27, min exact positive weight 0.0008370983185746686
+All exact certificates verified.

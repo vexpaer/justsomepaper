@@ -122,3 +122,7 @@ The explicit one-outlier intervals and enlarged cubes in [the Bernstein certific
 
 ## December 29 tensor-Bernstein full boxes
 The [new supplement](rank-five-full-heterogeneous-boxes/AUDIT.md) extends the preceding one-outlier curves to four/five independently varying nondistinguished fidelities through the same ranges. Prior Bell witness, eleven integral frames and one-variable Bernstein method credited. Targeted search found no equivalent full independent-parameter box, priority provisional. No four-copy endpoint claim, Lean, or external review.
+
+## 2026-12-29 four-copy independent heterogeneous lower surfaces
+
+The new rational Bernstein preparations extend previously certified near-equal four-copy achievability to independent three-coordinate ranges. No exact Bell endpoint or optimality claim. Targeted search of four-copy rank-five preparations and zero-error entanglement found no corresponding external result; priority remains provisional.

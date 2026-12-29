@@ -71,3 +71,7 @@ The original assessment and proof materials remain accessible in Git history. Th
 ## 2026-12-29 reassessment after full tensor-Bernstein boxes
 
 **O / 91 (provisional), unchanged** (23 / 23 / 18 / 14 / 8 / 5). Independent full boxes enlarge symmetric radius by >162× and >285× and quantify rigorous heterogeneous achievability across the whole product-five surface. Substantially strengthens the established finite-resource program and reach, not an additional O-level problem. Four-copy equal endpoint still open; no new Lean or external review. [Audit](rank-five-full-heterogeneous-boxes/AUDIT.md).
+
+## 2026-12-29 reassessment after four-copy heterogeneous preparations
+
+**O/91 (provisional), unchanged** (23/23/18/14/8/5). Three independently varying coordinates with product-capped fourth and sharper equal rank-five lower bound .7473632. This extends the finite-resource theorem, not a separate O breakthrough or optimal four-copy resolution. [Audit](rank-five-four-copy-heterogeneous-surfaces/AUDIT.md). No new Lean or external review.

@@ -114,25 +114,32 @@ theorem krausMap_unital_preserves_one {m : ℕ} {n : Type*} [Fintype n] [Decidab
     (K : Fin m → Matrix n n ℂ) (hU : ∑ a : Fin m, K a * (K a)ᴴ = 1) :
     krausMap K 1 = 1 := by
   unfold krausMap
-  simp [Matrix.mul_one, hU]
+  simp [hU]
 
 theorem trace_mul_pureState {n : Type*} [Fintype n] [DecidableEq n]
     (M : Matrix n n ℂ) (x : n → ℂ) :
     Matrix.trace (M * pureState x) = star x ⬝ᵥ M.mulVec x := by
   simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Matrix.mulVec,
     dotProduct, pureState, Pi.star_apply, Finset.mul_sum]
-  rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun i _ => by ring
+  refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
 
 theorem probSimplex_isCompact (m : ℕ) : IsCompact (probSimplex m) := by
   have hbox : IsCompact (Set.pi Set.univ fun _ : Fin m => Set.Icc (0 : ℝ) 1) :=
     isCompact_univ_pi fun _ => isCompact_Icc
   have hclosed : IsClosed (probSimplex m) := by
     have h1 : IsClosed {p : Fin m → ℝ | ∀ j : Fin m, 0 ≤ p j} := by
-      simpa only [Set.setOf_forall] using
+      simpa only [Set.ofPred_forall] using
         isClosed_iInter fun j : Fin m => isClosed_le continuous_const (continuous_apply j)
+    have hcont_sum : ∀ s : Finset (Fin m),
+        Continuous (fun p : Fin m → ℝ => ∑ j ∈ s, p j) := by
+      intro s
+      induction s using Finset.cons_induction with
+      | empty => simpa using continuous_const
+      | cons a s _ ih =>
+        simp only [Finset.sum_cons]
+        exact (continuous_apply a).add ih
     have h2 : IsClosed {p : Fin m → ℝ | ∑ j : Fin m, p j = 1} :=
-      isClosed_eq (continuous_finset_sum Finset.univ fun j _ => continuous_apply j) continuous_const
+      isClosed_eq (hcont_sum Finset.univ) continuous_const
     exact h1.inter h2
   refine hbox.of_isClosed_subset hclosed ?_
   intro p hp j _
@@ -149,8 +156,16 @@ theorem probSimplex_linear_exists_max (m : ℕ) (hm : 0 < m) (v : Fin m → ℝ)
     refine ⟨fun j => if j = ⟨0, hm⟩ then 1 else 0, ?_, ?_⟩
     · intro j; by_cases h : j = ⟨0, hm⟩ <;> simp [h]
     · simp
+  have hcont_sum : ∀ s : Finset (Fin m),
+      Continuous (fun p : Fin m → ℝ => ∑ j ∈ s, p j * v j) := by
+    intro s
+    induction s using Finset.cons_induction with
+    | empty => simpa using continuous_const
+    | cons a s _ ih =>
+      simp only [Finset.sum_cons]
+      exact ((continuous_apply a).mul continuous_const).add ih
   have hcont : Continuous (fun p : Fin m → ℝ => ∑ j : Fin m, p j * v j) :=
-    continuous_finset_sum Finset.univ fun j _ => (continuous_apply j).mul continuous_const
+    hcont_sum Finset.univ
   obtain ⟨p, hp_mem, hp_max⟩ :=
     (probSimplex_isCompact m).exists_isMaxOn hne hcont.continuousOn
   exact ⟨p, hp_mem, fun q hq => hp_max hq⟩

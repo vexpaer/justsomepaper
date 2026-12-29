@@ -86,3 +86,7 @@ The parent O/91 (provisional) remains unchanged: its original exact regularized 
 ## 2026-12-29 reassessment after nested Bell witness and exact heterogeneous exclusion
 
 **O/91 (provisional), unchanged** (23/23/18/14/8/5). [New analytical supplement](nested-bell-fidelity-witnesses/) computes a sharp two-observable support function at every Schmidt rank and arbitrary two-block dimensions, including rigidity and strict product obstruction; a full four-copy fidelity region has exact SN six where the joint Bell bound alone is five. This is a substantive upper-bound and finite-resource reach improvement, not a second independent highest-tier breakthrough. Equal four-copy rank-five endpoint remains open; previous priority and independent-review caveats remain, no new Lean. No score credit for the external rank-three endpoint solution.
+
+## 2026-12-29 reassessment after complete two-factor Bell saturation
+
+**O/91 (provisional), unchanged** (23/23/18/14/8/5). [All-dimension/all-rank result](two-factor-bell-saturation/) characterizes the exact integer Bell-saturation slices for any pair of isotropic factors by a constructive finite Ferrers test, and gives a closed qubit–qudit criterion; it materially extends the finite-resource reach without an additional separate highest-tier breakthrough or inflated component scores. Equal four-copy endpoint remains open, no new Lean or external peer review. Prior priority qualifications retained.

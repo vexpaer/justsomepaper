@@ -58,3 +58,7 @@ Y. Sultan Abylkairov subsequently reported a strict four-copy rank-three Bell-en
 ## December 29 — Sharp nested Bell witnesses and an exact heterogeneous rank-six region
 
 [Paper and exact checks](nested-bell-fidelity-witnesses/). For arbitrary block dimensions and every Schmidt rank, the nonnegative first-Bell/joint-Bell support function is an explicit 2×2 eigenvalue; sharp curved high-fidelity boundary and equality relation for the other marginal exclude attainment by block products. Four-copy products with F1∈[.98,.993] and F2,F3,F4 independently in [.67,.68] have exactly Schmidt number six despite 16·product(Fi)<5, by the new analytic 75F1+56·product(Fi)≤90 rank-five witness and the prior three-copy rank-three construction. 44,608 exact supporting checks. This does not close the equal four-copy rank-five cutoff. O/91 unchanged; no new Lean.
+
+## December 29 — Complete two-factor Bell-saturation criterion
+
+[Paper and exact tests](two-factor-bell-saturation/). For any pair of dimensions and any integer Schmidt rank k on the joint Bell slice ad·qp=k, saturation is equivalent to domination by a convex mixture of k-cell Ferrers marginals. Ky Fan support reduction plus cyclic balancing gives necessity and actual preparation sufficiency. Qubit–qudit criterion simplifies to an explicit trapezoid (for odd k≤d: q≤k/(k+1); for even k≤d: q≤1 on q≥1/2). In four qubit copies at joint 5/16, F1>5/6 is therefore impossible at rank five; grouped sufficiency is not independent-three-qubit sufficiency. 820,860 exact checks; O/91 unchanged, no new Lean.

@@ -1,0 +1,113 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\DeclareMathOperator{\SN}{SN}
+\DeclareMathOperator{\Tr}{Tr}
+\title{Complete Bell-Saturation Criterion for Two-Factor Isotropic Products}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 29, 2026}
+\hypersetup{pdfauthor={Ximing Wang}}
+\begin{document}\maketitle
+\begin{abstract}
+For the product of two arbitrary-dimensional isotropic states, we give a complete necessary and sufficient finite convex-hull test for attaining an integer Schmidt number at the joint Bell-fidelity lower bound. A dual Ky Fan argument reduces every nonnegative marginal-purity support function at Bell saturation to binary Ferrers diagrams. A balancing construction then supplies the missing converse on the product slice. For qubit--qudit products the test simplifies to a closed trapezoid criterion. In particular, for odd rank $k\le d$, the joint Bell endpoint is attainable precisely when the qubit fidelity lies in $[1/2,k/(k+1)]$, while for even $k\le d$ the whole interval $[1/2,1]$ is attainable.
+\end{abstract}
+
+For isotropic states on local dimensions $a,d$, write $\rho_a(q)$ and $\rho_d(p)$ with normalized Bell fidelities $q,p$. The Schmidt cut is regrouped as Alice versus Bob. Their joint Bell fidelity is $qp$ and the joint Bell lower bound on Schmidt number is $ad\,qp$.
+We address the integer saturation slice $ad\,qp=k$, $1\le k\le ad$.
+
+\begin{theorem}[All dimensions: positive support reduction]
+Suppose a state on two blocks has Schmidt number at most $k$ and joint Bell fidelity exactly $k/(ad)$. Write $q,p$ for its Bell marginals. For every $u,v\ge0$,
+\[
+ uq+vp\le \max_{\substack{d\ge r_1\ge\cdots\ge r_a\ge0\\r_i\in\mathbb Z,\ \sum_i r_i=k}}
+ \left(\frac{u}{ak}\sum_{j=1}^d c_j^2+
+       \frac{v}{dk}\sum_{i=1}^a r_i^2\right),\qquad
+ c_j=\#\{i:r_i\ge j\}.
+\]
+The right side is the exact support function, attained by a normalized diagonal rank-$k$ projection on the indicated Ferrers diagram.
+\end{theorem}
+\begin{proof}
+Equality in the joint Bell trace bound forces every pure vector of a rank-at-most-$k$ decomposition to be a phase times $P/\sqrt k$, with $P$ a rank-$k$ orthogonal projector. Indeed the trace of a matrix is at most its nuclear norm, and at most $\sqrt k$ times its Frobenius norm; equality forces all nonzero singular values equal and common-phase positivity. Linearity therefore reduces the support function to projectors, where
+$q=\|\Tr_aP\|_F^2/(ak)$ and $p=\|\Tr_dP\|_F^2/(dk)$.
+For $U=u/(ak),V=v/(dk)$, Hilbert--Schmidt duality gives
+\[
+ \sqrt{U\|\Tr_aP\|_F^2+V\|\Tr_dP\|_F^2}
+ =\max_{Y=Y^*,\,Z=Z^*,\,\|Y\|_F^2+\|Z\|_F^2=1}
+ \Tr P\big(\sqrt U I_a\otimes Y+\sqrt V Z\otimes I_d\big).
+\]
+Taking the maximum also over projectors, the right side is a Ky Fan sum of the $k$ largest eigenvalues of the Hermitian Kronecker sum. Its two terms commute and are simultaneously diagonal in a product eigenbasis. For a maximizing choice of $Y,Z$ there is therefore a coordinate projection $P$ attaining the same maximum. The corresponding original squared objective attains the maximum too, by the same dual identity. This holds even in case of eigenvalue ties. Hence some binary diagram $S$ of $k$ cells maximizes the original objective. For that diagram the two purities are determined by the squared row and column counts. Sort the row lengths. Left-align the occupied cells of each row to form the Ferrers diagram. For every $m$, the sum of the $m$ largest old column counts is at most $\sum_i\min(m,r_i)$, which equals the sum of the $m$ largest new counts. The new column counts thus majorize the old ones with equal total. Convexity of the square gives the asserted improvement without changing the row sum of squares. Each Ferrers diagram itself is a rank-$k$ projector, proving equality of the support functions.
+\end{proof}
+
+
+\begin{theorem}[Complete product test for every pair of dimensions]
+For $q,p\in[0,1]$ with $qp=k/(ad)$, let $\mathcal F_{a,d,k}$ be the finite set of marginal pairs on the right of Theorem 1, i.e. the pairs
+\[
+ (q_r,p_r)=\left(\frac{\sum_j c_j^2}{ak},\frac{\sum_i r_i^2}{dk}\right)
+\]
+for all Ferrers diagrams of size $k$. Then
+\[
+ \SN(\rho_a(q)\otimes\rho_d(p))=k
+ \quad\Longleftrightarrow\quad
+ (q,p)\in\operatorname{conv}(\mathcal F_{a,d,k})-\mathbb R_+^2.
+\]
+Equivalently, a finite linear program in the Ferrers weights, asking that their averaged marginals dominate the two requested fidelities, is feasible. No unrestricted pure-state or high-dimensional semidefinite search is needed.
+\end{theorem}
+\begin{proof}
+Let $H$ be the convex hull of the pairs of \emph{all} binary diagrams of size $k$. Its positive support function equals that of the Ferrers hull by Theorem 1. Therefore $H-\mathbb R_+^2$ equals the Ferrers hull minus the nonnegative orthant: these sets are closed convex, and a separating functional for a point outside either must have nonnegative coefficients since the sets are unbounded below in both coordinates. The positive support theorem proves necessity.
+
+We show sufficiency on the product slice. The smallest possible diagram marginals $q_{\min},p_{\min}$ are given by balanced column and row counts, respectively. Given any column counts $c_j\le a$, they can be preserved while balancing rows: assign column $j$ to the next $c_j$ consecutive row positions in a cyclic ordering of the $a$ rows, retaining the cursor after each assignment. The cells in one column are distinct, and every row receives either $\lfloor k/a\rfloor$ or $\lceil k/a\rceil$ cells. By the square convexity bound this attains $p_{\min}$. Likewise one can keep all row counts while balancing columns. Thus for every $(q',p')\in H$, the points $(q',p_{\min})$ and $(q_{\min},p')$ are in $H$: apply the construction separately to every diagram in a convex decomposition. By convexity any point dominated by $(q',p')$ and at least $(q_{\min},p_{\min})$ coordinatewise is in $H$, lowering one coordinate at a time.
+
+The product condition guarantees that lower rectangle constraint automatically whenever the target is dominated by a point of $H$. Indeed write $k=dm+s$, $0\le s<d$. The largest row-purity sum is $R_{\max}=md^2+s^2$ (fill whole rows first), while the smallest column-purity sum is $C_{\min}=dm^2+(2m+1)s$. Since $p\le R_{\max}/(dk)$ and $qp=k/(ad)$, one has
+\[
+ q\ge\frac{k^2}{aR_{\max}}\ge\frac{C_{\min}}{ak}=q_{\min},
+ \quad
+ k^3-C_{\min}R_{\max}=ms(d-s)((m-1)d+2s)\ge0.
+\]
+For $m=0$ the expression is zero, and otherwise every factor is nonnegative. Interchange $a,d$ to obtain $p\ge p_{\min}$. Hence any product point dominated by the Ferrers hull lies in $H$ itself.
+
+Choose the resulting convex combination of binary projectors, normalized by $\sqrt k$ in coefficient space. It realizes the exact marginals and joint Bell mass $k/(ad)$ without increasing rank. Independent isotropic twirls on the two blocks give a state constant on the four Bell/complement sectors, with probabilities $qp,q(1-p),(1-q)p,(1-q)(1-p)$. This is exactly the product in the theorem, and its Bell lower bound is $k$. The proof uses the product condition, and does not identify the full projection-marginal region for arbitrary nonproduct states.
+\end{proof}
+
+\begin{theorem}[Qubit--qudit saturation at every rank]
+For $1\le k\le 2d$ and $q,p\in[0,1]$ satisfying $qp=k/(2d)$, define
+\[
+ t_- =\max(0,k-d),\quad t_+=\lfloor k/2\rfloor,\quad
+ q_\pm=\tfrac12+t_\pm/k,\quad
+ f(t)=\frac{(k-t)^2+t^2}{dk}.
+\]
+Let $L(q)$ be the line through $(q_-,f(t_-))$ and $(q_+,f(t_+))$ if $t_-<t_+$, and set $L(q_-)=f(t_-)$ otherwise. Then
+\[
+ \SN(\rho_2(q)\otimes\rho_d(p))=k
+ \quad\Longleftrightarrow\quad
+ q_-\le q\le q_+\text{ and } p\le L(q).
+\]
+If either inequality fails, the Schmidt number is strictly greater than $k$. In particular, if $k\le d$, saturation occurs for $1/2\le q\le1$ when $k$ is even, and for $1/2\le q\le k/(k+1)$ when $k$ is odd.
+\end{theorem}
+\begin{proof}
+Consider a binary diagram in two rows with $k$ cells. Let $t$ be the number of columns containing two occupied cells. Then $t_-\le t\le t_+$ and the column counts give $q_t=1/2+t/k$. If the two row counts are $h,k-h$, each at least $t$, the second marginal is $(h^2+(k-h)^2)/(dk)$. Its minimum is $p_{\min}=(\lfloor k/2\rfloor^2+\lceil k/2\rceil^2)/(dk)=f(t_+)$, attained with balanced row counts, and its maximum is $f(t)$, attained with row counts $t,k-t$. Both choices are feasible for every allowed $t$: put $t$ occupied cells in each row in the same columns, followed by disjoint single cells, using $k-t\le d$ columns. Thus taking the convex hull of the diagram moments includes the entire trapezoid
+\[
+ q_-\le q\le q_+,\qquad p_{\min}\le p\le L(q).
+\]
+This follows from the four corner diagrams, allowing coincidences. Conversely all diagram moments lie in that trapezoid because $f$ is convex in $t$. The positive support reduction just proved gives for arbitrary Schmidt-number-$k$ saturation states the upper bounds $q\le q_+$, $p\le f(t_-)$ and $p\le L(q)$ when the chord is defined (its slope is nonpositive). When the interval degenerates only the first two bounds are needed.
+
+For a product on $qp=k/(2d)$, the second marginal bound implies
+$q\ge k^2/[2((k-t_-)^2+t_-^2)]\ge q_-$. The last comparison is equality if $k\le d$; otherwise put $z=d/k\in[1/2,1)$ and multiply by the positive denominator, reducing it to $1-(4z^2-4z+2)(3/2-z)=2(2z-1)(z-1)^2\ge0$. Moreover $q\le q_+$ implies $p\ge k/(2dq_+)\ge p_{\min}$. For even $k$ the latter comparison is equality, and for odd $k$ clearing denominators gives $(k-1)^2\ge0$. Therefore on the product slice the stated inequalities are necessary and imply inclusion in the full trapezoid.
+
+For sufficiency, choose a convex combination of the four corner projector states having the specified $q,p$; they all have joint Bell fidelity $k/(2d)$. Twirl each block independently by its local $U\otimes\overline U$ isotropic twirl. This is a mixture of product unitaries across the Schmidt cut and so preserves the rank upper bound. The resulting state is constant on each of the four Bell/complement sectors. Its sector probabilities are $qp,q(1-p),(1-q)p,(1-q)(1-p)$, since the joint mass is $k/(2d)=qp$ and the two marginals are $q,p$. It is exactly the desired product. The joint Bell bound gives Schmidt number at least $k$.
+
+To obtain the final simplified formulas, if $k\le d$ then $t_-=0$. For $k>1$ even, $q_+=1$ and the chord inequality on $p=k/(2dq)$ becomes $(2q-1)(q-1)\le0$. For odd $k>1$, it becomes $(2q-1)((k+1)q-k)\le0$; its upper root $k/(k+1)$ is below $q_+$. For $k=1$ the interval is the single value $q=1/2$; the same stated interval holds. This proves the result.
+\end{proof}
+
+\paragraph{Four-qubit implication.}
+Take the first block qubit and group the last three qubits as dimension $d=8$. Any product of the original four qubit isotropic states with joint Bell fidelity $5/16$ and $F_1>5/6$ must have Schmidt number at least six, by locally twirling the grouped block, since a twirl cannot increase Schmidt number. This strengthens the earlier nested-witness marginal cutoff $9/10$ at Bell saturation. Achievability in this paper refers to a single dimension-eight isotropic state, not an independent three-qubit product; no equal-fidelity four-copy resolution is claimed.
+
+\paragraph{Scope.}
+The Bell fidelity bound and diagonal constructions belong to the parent project \cite{wang}. The all-positive support argument here acts on exact saturation projectors by the Hermitian Ky Fan principle. Related general-matrix partial-trace inequalities and applications are studied by Costa Rico--Wolf \cite{crw} and the rank-two Choi-lifting project \cite{rankr}; this result concerns the exact product slice, with a constructive converse across all intermediate ranks and arbitrary pairs of dimensions. AI assistance disclosed; no Lean formalization.
+\begin{thebibliography}{9}
+\bibitem{wang} X. Wang, Exact zero-error entanglement cost of isotropic states, \url{https://github.com/vexpaer/justsomepaper/tree/main/papers/isotropic-zero-error-schmidt}.
+\bibitem{crw} P. Costa Rico and M. M. Wolf, Partial trace relations beyond normal matrices, J. Math. Phys. 67 (2026), 082203; \url{https://arxiv.org/abs/2507.18278}.
+\bibitem{rankr} Rank-two Choi lifting, \url{https://github.com/elazarg/rank-r}.
+\end{thebibliography}
+\end{document}

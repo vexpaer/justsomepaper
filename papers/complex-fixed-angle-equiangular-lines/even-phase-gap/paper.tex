@@ -1,0 +1,146 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.76in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\title{The Sharp Large-Even-Cluster Phase Gap via Tournament Perron Extremality}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 30, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+At the upper fixed-angle transition, the normalized skew-circulation manifold yields a quartic coefficient controlling the maximum imaginary Gram energy. We prove that for even cluster size $n$ its excess over the odd-size benchmark has exact order $n^{-3}$, improving the earlier $n^{-4}$ lower bound. The sharp asymptotic constant is $\lim n^3\Delta_n=4\tanh(1)\approx3.04638$. The lower argument identifies the incidence-metric divergence cost with the Perron-root deficit of a tournament and applies Drury’s theorem resolving the Brualdi--Li conjecture. The upper construction is an exact divergence-corrected cyclic tournament with a Fourier-solvable limiting quadratic optimization. We do not claim the exact even-size maximum or its extremizer classification.
+\end{abstract}
+\section{Statement and normalization}
+Use the analytic circulation sphere from the earlier cluster geometry theorem: for a fixed cluster size $n\ge3$, near $t=2(n-1)$ let $\varepsilon=2(n-1)-t>0$, and write the normalized skew circulation as $B^T=-B$, $B\one=0$, $\|B\|_F^2=2n$. Its imaginary Gram energy is $2n(\varepsilon-c(B)\varepsilon^2+O_n(\varepsilon^3))$, uniformly in $B$, where
+\[
+ c(B)=\frac1{8n}\sum_{ij}B_{ij}^4-\frac1{8n^2}\sum_i\left(\sum_jB_{ij}^2-2\right)^2.
+\]
+Put $c_n=\min c(B)$ and $\Delta_n=c_n-1/[2(n-1)]$. Odd $n$ has $\Delta_n=0$ via regular tournaments. Our result concerns the remaining even-size maximum-energy coefficient.
+\begin{theorem}\label{main}
+For all even $n\ge4$,
+\[
+ \Delta_n\ge\frac{n+2}{4n(n-1)^3}.
+\]
+Moreover along even $n\to\infty$,
+\[
+ n^3\Delta_n=4\tanh(1)+O(n^{-1/2})\quad(n\to\infty,\ n\text{ even}).
+\tag{1}
+\]
+In particular, for fixed even $n$ and $\varepsilon\downarrow0$, the maximum imaginary Gram energy equals
+$2n\varepsilon-2n(1/[2(n-1)]+\Delta_n)\varepsilon^2+O_n(\varepsilon^3)$, with a parity deficit of coefficient $\Theta(n^{-2})$. This is an iterated statement about the second-order coefficient, not a joint uniform estimate in $n,\varepsilon$.
+\end{theorem}
+
+\section{Incidence metric and finite parity bound}
+Write $N=n(n-1)/2$ for the number of undirected edges, orient each edge $ij$ from $i<j$ to $j$, and let $D$ be the signed incidence matrix (outgoing positive), $A$ its unsigned incidence matrix. Let $S$ be the skew sign matrix of $B$, choosing either sign at zero with skew consistency. Write $s$ for the edge signs, $D_s=D\operatorname{diag}(s)$ and $d=S\one=D_s\one$. All $d_i$ are odd integers and $\sum d_i=0$.
+Put $a=\sqrt{2/(n-1)}$, $B_{ij}=a s_{ij}(1+e_{ij})$ with $e\ge-1$ as an unoriented edge vector. Set $f=2e+e^{\circ2}$, so $f_{ij}=(B_{ij}^2-a^2)/a^2$ and $\sum f=0$. Direct expansion using the fixed Frobenius norm gives
+\[
+ 8n(c(B)-1/[2(n-1)])=a^4 h(f),\qquad
+ h(f)=2\|f\|^2-\frac1n\|Af\|^2.
+\tag{2}
+\]
+Indeed the zero total of the squared-magnitude deviations cancels the linear term. Also $AA^T=(n-2)I+J_n$. On the edge mean-zero space $E_0=\one_N^\perp$, $\|Af\|^2\le(n-2)\|f\|^2$; hence $h(f)\ge(1+2/n)\|f\|^2$.
+For each row, $D_s e=-d$ and $|d_i|\ge1$, so $\sum_{j\ne i}e_{ij}^2\ge1/(n-1)$ by Cauchy--Schwarz. Since $|f_{ij}|\ge|e_{ij}|$ for $e_{ij}\ge-1$, summing and halving gives $\|f\|^2\ge n/[2(n-1)]$. Equation (2) gives the asserted finite bound.
+
+\section{Quadratic divergence optimization}
+Let $P_n=I-J_n/n$, $P_E=I-J_N/N$, $C=D_sP_E$, and use $M=2I-A^TA/n$ on $E_0$. Its inverse on this subspace is
+\[
+ M^{-1}=\tfrac12 I+\frac{A^TP_n A}{2(n+2)}.
+\]
+This follows from the eigenvalues $0,n-2$ of the compressed $A^TA$. Write $K=D_s A^T=\operatorname{diag}(d)+S$ (diagonal $d_i$, off-diagonal $S_{ij}$). Then the vertex matrix
+\[
+ G=C M^{-1} C^T
+ =\frac n2 P_n-\frac{dd^T}{2N}+\frac{K P_n K^T}{2(n+2)}
+\tag{3}
+\]
+is positive definite on $\one_n^\perp$ since $D_sD_s^T=nP_n$. For a prescribed mean-zero divergence $b$, the minimum of $h(y)$ over $y\in E_0$ with $Cy=b$ is $b^T G^{-1}b$ (inverse on $\one_n^\perp$), by the explicit minimizer $M^{-1}C^TG^{-1}b$. We will use this both for the exact correction construction and for a dual lower bound.
+
+\section{Cyclic tournament upper construction}
+Take the regular cyclic tournament on odd order $n+1$, orienting cyclic differences $1,\ldots,n/2$ positively. Delete vertex zero. Its $n\times n$ skew sign matrix $S$ has $d_i=\pm1$, half of each. The resulting tournament is the classical Brualdi--Li matrix up to a simultaneous permutation (in the two transitive groups, the cross block is triangular including the diagonal). Set
+\[
+ e=-M^{-1}C^TG^{-1}d.
+\]
+Then $e\in E_0$, $D_s e=-d$ and $h(e)=d^TG^{-1}d$. Equation (3) gives $\lambda=G^{-1}d$ of Euclidean norm $O(n^{-1/2})$. Furthermore $\|\lambda\|_\infty=O(n^{-1})$: the correction to $(n/2)P_n$ in (3) has entries $O(1)$ because $|d_i|=1$, so each row of that correction has Euclidean norm $O(\sqrt n)$. The equation $G\lambda=d$ then gives the claimed entry bound. The entries of $C^T\lambda$ are $O(1/n)$, since it subtracts its mean from signed pair differences. The formula for $M^{-1}$ now yields $\|e\|_\infty=O(1/n)$, while $\|e\|^2=O(1)$ from the positive lower bound on $h$ and (3).
+Hence for sufficiently large $n$ take $B_{ij}=a r S_{ij}(1+e_{ij})$, where $r^2=N/(N+\|e\|^2)$. It is exactly a circulation with the required Frobenius norm; signs remain unchanged. Its squared-deviation vector is $f=r^2(1+e)^{\circ2}-\one_N$. The entrywise estimate $f-2e=O(n^{-2})$ implies $\|f-2e\|=O(n^{-1})$, so
+\[
+ h(f)=4d^T G^{-1}d+O(n^{-1}).\tag{4}
+\]
+
+Let $G_0=2G/n+J_n/n$, which has eigenvalue one on constants. Since $K=S+\operatorname{diag}(d)$, $K\one=2d$ and $K^T\one=0$, formula (3) gives
+$\|G_0-(I+SS^T/n^2)\|=O(n^{-1})$. Both inverses are uniformly bounded, and
+$d^TG^{-1}d=(2/n)d^T(I+SS^T/n^2)^{-1}d+O(n^{-1})$.
+Embed $S$ in the full odd circulant sign matrix by zeroing the deleted row and column; restoring them changes the normalized matrix by $O(n^{-1/2})$ in operator norm. Replacing $n$ by $n+1$ in normalization is also negligible. Extend $d$ by zero at the removed vertex. Denote the resulting full sign matrix by $S_{n+1}$ and extended vector by $\widetilde d$. We evaluate the limit using the discrete Fourier convention with norm-one Fourier basis, so
+\[
+ \frac{d^T G^{-1}d}{2}=
+ \frac1{n+1}\widetilde d^T(I+S_{n+1}S_{n+1}^T/(n+1)^2)^{-1}\widetilde d+o(1).
+\]
+At each fixed Fourier index $j$, the normalized eigenvalue of $S_{n+1}$ tends to the Fourier coefficient of the square-wave sign function on the circle, of magnitude $2/(\pi |j|)$ for odd $j$ and zero for even $j$. The normalized Fourier coefficients of $\widetilde d$ have identical limiting magnitudes, because it is that same square wave up to sign/translation. These are elementary Riemann sums and integrals. The total squared coefficient mass tends to one by Parseval; the limiting square-wave coefficients also sum in squared magnitude to one. Thus the mass outside any sufficiently large fixed finite set of Fourier indices is uniformly small for all sufficiently large $n$. The resolvent multipliers are bounded by one, so the limit is
+\[
+ \sum_{j\in\mathbb Z,\,j\text{ odd}}\frac{4/(\pi^2j^2)}{1+4/(\pi^2j^2)}
+ =\tanh(1).
+\]
+For the last equality use the classical partial-fraction identity
+$\sum_{j\ge1,\,j\text{ odd}}(j^2+u^2)^{-1}=\pi\tanh(\pi u/2)/(4u)$ at $u=2/\pi$ (subtract the even terms from the coth series).
+It follows from (2),(4) and $n^3 a^4/(8n)\to1/2$ that $\limsup n^3\Delta_n\le4\tanh(1)$. This construction uses exact finite-dimensional divergence correction; Fourier analysis evaluates its asymptotic cost, not its feasibility.
+
+\section{Sharp lower constant via the Brualdi--Li theorem}
+Choose a minimizer for each even $n$. The upper construction yields $h(f)=O(1)$, hence $\|f\|^2,\|e\|^2=O(1)$ by (2) and $|f|\ge|e|$. The exact divergence equation is
+\[
+ Cf=D_s f=-2d+D_s e^{\circ2},\qquad
+ \|D_s e^{\circ2}\|\le\sqrt2\,\|e\|^2=O(1).
+\tag{5}
+\]
+Since $\|D_s\|=\sqrt n$, (5) gives $\|d\|^2=O(n)$. The divergence-cost formula and $\|G^{-1}\|=O(1/n)$ on $\one^\perp$ now imply
+\[
+ h(f)\ge (Cf)^T G^{-1}(Cf)=4d^T G^{-1}d+O(n^{-1/2}).
+\tag{6}
+\]
+In detail the cross term with the $O(1)$ error in (5) is $O(n^{-1/2})$ and its squared term is $O(n^{-1})$.
+
+We next relate the leading cost to a classical tournament extremum for any skew sign matrix $S$ with $\|d\|^2=O(n)$, not only the balanced cyclic one. The matrix $G_0=2G/n+J_n/n$ is uniformly positive definite by (3). Formula (3), with $\|\operatorname{diag}(d)\|\le\|d\|=O(\sqrt n)$, gives
+\[
+ \left\|G_0-\left(I+SS^T/n^2\right)\right\|=O(n^{-1/2}).
+\tag{7}
+\]
+Indeed $K-S=\operatorname{diag}(d)$, $\|S\|\le n$, and $K\one=2d$ so subtracting the constant-direction term in $KP_nK^T$ costs only $O(1)$ before scaling. The negative rank-one term $dd^T/(nN)$ is negligible. Both inverse norms are uniformly bounded, so with $d\perp\one$,
+\[
+ d^TG^{-1}d=\frac2n d^T(I+SS^T/n^2)^{-1}d+O(n^{-1/2}).
+\tag{8}
+\]
+
+Here the crucial link is to the Perron root. Let $T=(J-I+S)/2$ be the ordinary zero-diagonal tournament matrix and $R=\rho(J+S)=1+2\rho(T)$. The second equality holds because $J+S=I+2T$ and these nonnegative matrices share a Perron eigenvector, with other shifted eigenvalues bounded in modulus by $1+2\rho(T)$. Since $J+S$ has row sums $n+d_i$, its Perron value lies in $[n-O(\sqrt n),n+O(\sqrt n)]$. From a nonnegative Perron eigenvector with nonzero coordinate sum and invertibility of $RI-S$,
+\[
+ 1=\one^T(RI-S)^{-1}\one
+   = R\one^T(R^2I+SS^T)^{-1}\one .
+\]
+The last equality uses skew symmetry (the odd part has quadratic form zero) and the commuting resolvent. Multiplying by $R$ and using $R^2(R^2I+SS^T)^{-1}=I-SS^T(R^2I+SS^T)^{-1}$ yields the exact identity
+\[
+ n-R=d^T(R^2I+SS^T)^{-1}d.\tag{9}
+\]
+The right-hand side is nonnegative and at most $\|d\|^2/R^2=O(n^{-1})$. Thus $R=n-O(n^{-1})$. Replacing $R^2$ by $n^2$ in (9) gives
+\[
+ n(n-R)=\frac1n d^T(I+SS^T/n^2)^{-1}d+O(n^{-2}).
+\tag{10}
+\]
+For instance, after factoring out $n^2$ the normalized positive resolvent matrices differ by $O(n^{-2})$ and possess uniformly bounded inverses; $\|d\|^2/n=O(1)$ makes the error negligible. Combining (8),(10), the leading quadratic divergence cost is $2n(n-R)+o(1)$.
+
+We now invoke the solved Brualdi--Li conjecture, Drury (2012): among all ordinary tournament matrices of even order $n$, the classical Brualdi--Li tournament has maximal Perron root. The cyclic-deletion tournament of the preceding section is exactly this matrix up to permutation: write $U$ for the strictly upper triangular all-one block of size $n/2$. Listing first the group of outdegree $n/2-1$ and then the group of outdegree $n/2$ gives blocks $\left(\begin{smallmatrix}U&U^T\\U^T+I&U\end{smallmatrix}\right)$, the standard Brualdi--Li form (simultaneous reversal within each group exchanges upper/lower conventions). This extremal theorem is prior literature, used only for the Perron root of tournaments, not for phase energies.
+
+Let $R_{\rm BL}$ denote its shifted Perron value. For every $S$ as above, $R\le R_{\rm BL}$, hence $n(n-R)\ge n(n-R_{\rm BL})$. The Fourier computation in the upper construction, applied in (8)--(10) to that classical tournament ($d_i=\pm1$), recovers the known Kirkland limit
+\[
+ n(n-R_{\rm BL})\longrightarrow\tanh(1).
+\]
+For a quantitative error, use the classical Brualdi--Li characteristic polynomial as given by Hemasinha et al. (2003) and in Drury's companion exposition, written for $A_0=J+S_{\rm BL}$:
+\[
+ \det(I-\mu A_0)=(1-n\mu)\sum_{j\text{ even}}{n\choose j}\mu^j
+        +\mu^2\sum_{j\text{ odd}}{n\choose j}\mu^j.
+\]
+At $\mu=1/R_{\rm BL}$, the root equation is
+\[
+ n(n-R_{\rm BL})=\frac n{R_{\rm BL}}\tanh\left(n\operatorname{artanh}(1/R_{\rm BL})\right)
+ =\tanh(1)+O(n^{-2}),
+\]
+since $R_{\rm BL}=n-O(1/n)$ by (9). Thus (6),(8),(10) bound the minimizing $h(f)$ below by $8\tanh(1)-O(n^{-1/2})$. For the cyclic correction (4), (8) has the improved error $O(n^{-1})$ because $\|\operatorname{diag}(d)\|=1$ (as in its initial derivation), giving $h(f)\le8\tanh(1)+O(n^{-1})$. Equation (2) proves the asserted error term in (1). The comparison is asymptotic; it does not assert that at finite $n$ the nonlinear circulation minimizer has Brualdi--Li signs or that an exact finite-$n$ formula follows from Perron extremality.
+
+\paragraph{Scope and priority.}
+The exact even-$n$ value and its minimizers remain open. The cyclic correction attains the sharp limiting coefficient. The Perron extremal comparison uses Drury, \emph{Solution of the conjecture of Brualdi and Li}, Linear Algebra Appl. 436 (2012), 3392--3399, DOI 10.1016/j.laa.2011.11.031. Kirkland, A note on the sequence of Brualdi--Li matrices, Linear Algebra Appl. 248 (1996), 233--240, DOI 10.1016/0024-3795(95)00196-4, proved the Perron-deficit limit, also discussed in Chen (2013), DOI 10.1155/2013/985654. Hemasinha et al., Properties of the Brualdi--Li tournament matrix, Linear Algebra Appl. 361 (2003), 63--73, DOI 10.1016/S0024-3795(02)00265-3, computed its characteristic polynomial; see also Drury’s public exposition at https://www.math.mcgill.ca/drury/research/brualdili/. The classical cyclic tournament, Perron-deficit limit and its extremality are prior; the new contribution is the incidence divergence identification and transfer to nonlinear squared-phase deviations. This is a quantitative structural refinement of the previous all-angle result; it is not a second O-level admission or global realization theorem. Classical graph projections, tournament score majorization, Fourier analysis and the prior analytic local manifold are credited. Targeted literature searches found no equivalent large-even-cluster phase-gap theorem in examined sources; priority remains provisional. AI-assisted research and drafting, no Lean or external peer review.
+\end{document}

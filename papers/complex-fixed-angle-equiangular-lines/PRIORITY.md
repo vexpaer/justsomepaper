@@ -66,3 +66,6 @@ The [cluster geometry continuation](cluster-geometry/) classifies all three-poin
 
 ## v1.17.0 (2026-12-30)
 [Minimum phase energy](minimum-phase-energy/) solves the penalized fourth moment on the complete-graph circulation sphere for k≥5; k=5 computer-assisted exact rational interval localization. Transfers its equality cases to exact local phase minima, completing the minima together with prior k=3/4. Classical cycle-space projection, prior analytic manifold and Balla/JTYZZ background credited; targeted fresh search found no equivalent fan theorem. Priority provisional.
+
+## v1.18.0 (2026-12-30)
+[Sharp even-phase gap](even-phase-gap/) transfers the known Brualdi–Li tournament extremality (Drury 2012) and known Perron asymptotic (Kirkland 1996) to the new nonlinear squared-phase circulation coefficient, with exact feasible correction and rate. Classical tournament construction and spectral results credited; no matching phase theorem located in targeted fresh searches. Priority provisional.

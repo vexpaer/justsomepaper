@@ -56,3 +56,6 @@ The [new continuation](arbitrary-defect-cluster-realization/) proves global real
 
 ## v1.17.0: sharp minimum phase energy at every cluster size
 The [new continuation](minimum-phase-energy/) determines the exact minimum imaginary Gram energy and all equality cases for k≥5 near the upper transition: the projected single-edge fan. Combined with prior k=3/4 results, this completes the local minimum-energy classification. The k=5 localization uses an exact rational interval certificate (16,950 and 216,360 nodes in two independent replays); k≥6 is analytic. 24,464 new exact arithmetic checks, 6,767,145 cumulative across eighteen manuscripts, interval nodes counted separately. General even-size maximum and global realization of every complex shape remain open.
+
+## v1.18.0: sharp large-even-size maximum-phase deficit
+The [new continuation](even-phase-gap/) proves n³Δ_n=4 tanh(1)+O(n⁻¹/²) and stronger explicit finite parity lower bound for the second-order local phase-maximum coefficient. Exact weighted divergence cost is linked to the Perron-root deficit, using prior Drury Brualdi–Li theorem, Kirkland asymptotic and characteristic polynomial, with a feasible cyclic correction and independent Fourier computation. 31,311 exact checks, 6,798,456 cumulative across nineteen manuscripts. Exact even-size finite maxima and general complex global realization remain open.

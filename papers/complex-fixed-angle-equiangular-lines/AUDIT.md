@@ -71,3 +71,6 @@ See [sharp complex cap-three audit](complex-bounded-three/AUDIT.md). Eventual sh
 
 ## v1.17.0 sharp minimum phase energy
 [Audit](minimum-phase-energy/AUDIT.md): projected-edge fan quartic inequality, analytic for k≥6 and exact rational interval localization for k=5; two independent interval traversals (233,310 nodes total). Equivariant exact scalar inverse gives the equality cases. 24,464 arithmetic assertions, 6,767,145 cumulative, no Lean.
+
+## v1.18.0 sharp even-size phase gap
+[Audit](even-phase-gap/AUDIT.md): incidence-metric divergence cost, nonlinear deviation control, exact Perron secular identity, prior BL extremality, and cyclic correction with sharp constant. 31,311 exact assertions; 6,798,456 cumulative, no Lean.

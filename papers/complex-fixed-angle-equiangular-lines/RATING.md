@@ -73,3 +73,6 @@ O/90 provisionally retained (23/24/18/14/6/5), same project. [Arbitrary-defect r
 
 ## Reassessment after v1.17.0 (2026-12-30)
 O/90 provisionally retained (23/24/18/14/6/5), same project. [Minimum phase energy](minimum-phase-energy/) completes the local minimum-energy problem for every fixed cluster size near upper transition. Five-point case computer-assisted with two exact rational certificates. General even-size maximum, global realization of all complex shapes, and unrestricted exact integer cardinalities remain open. No separate O count, extra points, Lean or external review.
+
+## Reassessment after v1.18.0 (2026-12-30)
+O/90 provisionally retained (23/24/18/14/6/5), same project. [Sharp even-phase gap](even-phase-gap/) identifies the exact asymptotic coefficient 4 tanh(1) with quantitative error, increasing structural reach; no distinct O admission, points increase, Lean or external review. General finite even-size phase maximum and complex global realization remain open.

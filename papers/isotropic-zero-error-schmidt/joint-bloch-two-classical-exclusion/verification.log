@@ -1,0 +1,4 @@
+joint constraint rational checks: 79471
+seven reused orbit bounds, max: 21430873/1000
+new orbit exact bounds 538278/25 535068/25
+PASS 83919 exact assertions

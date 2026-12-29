@@ -143,3 +143,7 @@ The [supplement](odd-sector-projector-geometry/) derives the exact fixed-flat-sp
 ## 2026-12-29 — fixed-rank odd-sector geometry and sharp parity coherence
 
 [Supplement](fixed-rank-odd-sector-parity/PRIORITY.md) extends the preceding rank-three odd-n theorem to every rank and both parities n≥3, derives explicit four-qubit through-rank-five regions and a sharp parity-pinching necessary condition. Classical spin-inversion, trace rearrangement, principal-angle theory and concave box arguments credited; exact projected region and Bell-endpoint application are the scoped additions. Targeted literature search found no matching fixed-spectrum formulation; priority remains provisional. No claim of solving #13865 or claiming external PC-91289.
+
+## 2026-12-30 — Joint cross-projector Bloch constraint
+
+[Supplement](joint-bloch-two-classical-exclusion/PRIORITY.md) derives the rank-two/pure joint local-correlation inequality and completes the prior restricted signed witness for all nine two-classical-site block patterns. Pauli algebra, Schmidt geometry, parent Bell saturation reduction and signed witness credited. Targeted literature searches located related two-qubit correlation geometry but not this joint projector inequality or application. Priority provisional; no unrestricted endpoint, new Lean or external submission.

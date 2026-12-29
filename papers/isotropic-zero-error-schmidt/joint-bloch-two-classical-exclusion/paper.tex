@@ -1,0 +1,99 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.78in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A Rank-Two Joint Bloch Constraint and Exclusion of All Two-Classical-Site Rank-Five Bell Ensembles}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 30, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We prove a joint local-correlation constraint for Pauli traces of arbitrary two-qubit rank-two and rank-one (or rank-three) projectors. Inserting its rational affine consequences into the earlier signed sector witness closes the previously omitted all-nonzero classical-block rank pattern and improves the worst zero-block bound. Thus no four-copy rank-five Bell-saturating ensemble is supported on projectors classical on any two sites, even with component-dependent axes and sites. We obtain quantitative necessary coherence estimates. The unrestricted endpoint remains open.
+\end{abstract}
+\section{A joint constraint for two-qubit projectors}
+For two-qubit projectors $P,Q$, let $b_P=A_1(P)$ and $b_Q=A_1(Q)$, using squared Pauli traces of the unnormalized projectors. Let $x$ be the inner product of their six weight-one trace coefficients and $y$ that of their nine weight-two trace coefficients.
+\begin{theorem}\label{joint}
+If $P$ has rank two and $Q$ rank one or three, then
+\[
+ y^2\le (4-b_P)\left(2-\frac{b_Q}{2}-\frac{x^2}{4}\right).
+\]
+In particular, for all real $k,l$,
+\[
+ 2ky+k^2 b_P+2lx+\tfrac12 b_Q\le 2+4k^2+4l^2.\tag{1}
+\]
+\end{theorem}
+\begin{proof}
+It suffices to take rank one for $Q$, since complementing it negates both nonidentity trace vectors. Expand the traceless Hermitian involution
+\[
+ U=2P-I=a\cdot\sigma\otimes I+I\otimes b\cdot\sigma+
+ \sum_{ij} T_{ij}\sigma_i\otimes\sigma_j .
+\]
+The Pauli multiplication rule in $U^2=I$ gives
+\[
+ \|a\|^2+\|b\|^2+\|T\|_F^2=1,\quad Tb=0,\quad
+ T^Ta=0,\quad \operatorname{cof}T=ab^T.
+\]
+Here $\operatorname{cof}T$ is the matrix of signed minors, not its transpose. Also $\|a\|+\|b\|\le1$: the trace of $P$ against the sum of its two aligned local Pauli operators is at most the sum of the top two eigenvalues of that operator, namely two. In the normalization for $U$ the weight-one vectors of $P$ are $2a,2b$, its weight-two vector $2T$, so $b_P=4(\|a\|^2+\|b\|^2)$.
+
+For pure $Q$ its Schmidt decomposition gives local vectors $r u,r v$ for unit real $u,v$, $0\le r\le1$, and correlation matrix $S$ with
+\[
+ SS^T=(1-r^2)I+r^2uu^T,\qquad
+ S^TS=(1-r^2)I+r^2vv^T .
+\]
+Consequently $b_Q=2r^2$, $x=2r(a\cdot u+b\cdot v)$, $y=2\langle T,S\rangle$. If at least one of $a,b$ is nonzero, put $m$ equal to the largest of the absolute alignments $|\widehat a\cdot u|$, $|\widehat b\cdot v|$ over nonzero vectors. Then $|x|\le2rm$. On a side attaining $m$, the corresponding $T$-orthogonality above allows deletion of the aligned direction in $S$. For example if that side is $a$, the squared Frobenius norm of $(I-\widehat a\widehat a^T)S$ is $2-r^2-r^2m^2$. The same formula holds for the right projection when the side is $b$. Cauchy--Schwarz thus gives
+\[
+ y^2\le4\|T\|_F^2(2-r^2-r^2m^2)
+ \le (4-b_P)(2-b_Q/2-x^2/4).
+\]
+If both local vectors vanish, the cofactor identity makes $T$ rank at most one, and $\|T\|_F=1$. Since $\|S\|_{\rm op}=1$ we have $|y|\le2$, enough for the asserted inequality. For $b_P<4$, use $2ky-k^2(4-b_P)\le y^2/(4-b_P)$ and $2lx-4l^2\le x^2/4$ to obtain (1). At $b_P=4$, $T=0$, $y=0$, and $b_Q/2+x^2/4\le2$ by $r\le1$ and $|x|\le2r$. This proves (1) even at the singular boundary.
+\end{proof}
+
+\section{All two-classical-site rank patterns}
+Recall the parent Bell-saturation reduction: at the equal four-copy endpoint $f=5^{1/4}/2$, a rank-five decomposition must be an ensemble of rank-five orthogonal projectors with mean $A_j^*=80\binom4j f^{4-j}(1-f)^j$. Define
+\[
+ \Phi=479 A_1+342 A_2-14 A_3-808 A_4;
+ \qquad \Phi^*>21692.
+\]
+The last strict inequality is independently checked using the rational fidelity bracket in the companion verifier. The original signed witness in the earlier supplement excluded two-classical-site projectors only when at least one joint classical outcome was empty, with upper bound 21671.649. We now remove that restriction.
+
+\begin{theorem}\label{all}
+Every rank-five four-qubit projector block-diagonal in local bases on any two sites satisfies $\Phi\le21531.12<21532$. The classical axes and sites may depend on the projector.
+\end{theorem}
+\begin{proof}
+Write $P=\bigoplus_{i\in\{0,1,2,3\}}P_i$, $a_i=\operatorname{rank} P_i$, $\sum a_i=5$. Let $G_1,G_2$ be the Gram matrices of the block weight-one and weight-two Pauli trace vectors, respectively. For $c=(0,479,342,-14,-808)$ put
+\[
+ H_j(i,l)=\sum_{z=0}^3 c_{|z|+j}(-1)^{z\cdot(i\oplus l)}.
+\]
+Walsh expansion gives $\Phi=a^TH_0a+\langle H_1,G_1\rangle+\langle H_2,G_2\rangle$, with $G_s\succeq0$. Their diagonals satisfy $(G_1+G_2)_{ii}=h_i=4a_i-a_i^2$, $(G_1)_{ii}\le U_i$ with $U_i=0,2,4,2,0$ at ranks zero through four. Also $(G_1+G_2)_{il}\le4\min(a_i,a_l)-a_i a_l$ by the overlap identity; its lower bound is $4\max(0,a_i+a_l-4)-a_i a_l$. Rank-zero and full-rank rows of both Grams vanish.
+
+There are exactly nine orbits of rank patterns under site exchange and individual classical bit flips. Seven were already certified with upper bounds at most 21430.873 by the earlier eight-orbit certificate, retained and independently replayed here. We replace its worst case $(0,1,2,2)$ and handle the previously omitted $(2,1,1,1)$.
+
+For either new certificate choose equality multipliers $Y_i$, nonnegative one-body diagonal multipliers $Z_i$, optional nonnegative overlap upper multipliers $p_{ij}$, and nonnegative multipliers $m$ for (1), with indices $(i,j)$ identifying a rank-two and a pure block. Form the two matrices $M_s$ of the resulting linear functional on the Grams minus $H_s$. An off-diagonal scalar coefficient is split equally between the two symmetric entries. If $M_1,M_2\succ0$ on the active rows, positivity gives the certified bound
+\[
+ a^TH_0a+Y\cdot h+Z\cdot U+
+ \sum_{ij}p_{ij}(4\min(a_i,a_j)-a_i a_j)+
+ \sum_{(i,j,k,l,m)}m(2+4k^2+4l^2).
+\]
+The following integer/rational data give strict positive Schur pivots, independently verified in exact arithmetic. Indices start at zero.
+\begin{center}
+\begin{tabular}{c|c|c|c}
+$a$ & $Y$ & $Z$ & $(i,j,p)$\\\hline
+$(2,1,1,1)$ & $(-399,339,339,1558)$ & $(0,639,639,457)$ & $(0,1,26),(0,2,26),(1,2,40)$\\
+$(0,1,2,2)$ & $(0,-400,1559,151)$ & $(0,1409,0,0)$ & none
+\end{tabular}
+\end{center}
+For the first pattern use $(0,j,.9,.3,409)$ and $(0,j,.9,.4,582)$ for each $j=1,2$. For the second pattern use $(3,1,1.7,.4,219)$, $(3,1,1.8,.4,59)$, $(3,1,1.8,.5,237)$. All decimals mean exact rationals. The first gives $21531.12$, the second $21402.72$. The active rows for the second are $1,2,3$. In particular no reliance on a numerical optimizer or an unspecified feasible Gram relaxation is needed. Combining the nine orbits proves the claim.
+\end{proof}
+
+\section{Quantitative consequences}
+Since $\Phi\le23742$ on arbitrary rank-five four-qubit projectors (use $A_1\le36$ from the five-vertex cube centroid maximum and $\sum_{j>0}A_j=55$), any Bell-endpoint ensemble has strictly more than
+\[
+ \frac{21692-21532}{23742-21532}=\frac{16}{221}>7.23\%
+\]
+weight on projectors that are not classical on \emph{any} two local sites. In particular no such ensemble can be entirely supported on any two-classical-site projector class even under varying axes and sites.
+
+For a two-site product pinching $\mathcal E$, let $B=\mathcal E(P)$ and $\delta=\|P-B\|_F^2$. The shifted form $\Phi'(P)=\Phi(P)+808\sum_{j>0} A_j(P)$ has nonnegative coefficients with maximum 1287. The block-diagonal positive contraction $B$ has trace five and is a convex mixture of commuting rank-five projectors by the eigenvalue hypersimplex. The discarded Pauli coefficients are orthogonal to the retained ones, so Theorem~\ref{all} implies $\Phi(P)\le21532+16\cdot1287\delta$. For axes aligned with the local Bloch vectors, all discarded weight-one coefficients vanish and 1287 improves to 1150. Thus at the Bell endpoint, every component-dependent choice of two-site axes has mean coherence $\mathbb E\delta>160/20592$, or $>160/18400$ for aligned axes. The unrestricted ensemble could use projectors classical on at most one site or genuinely nonclassical ones, and no unrestricted impossibility is asserted.
+
+\paragraph{Audit and scope.}
+The exact verifier checks the joint inequality on rational canonical rank-two involutions and independently rotated rational Schmidt states, verifies the Pauli coefficient identities, all nine rank-pattern orbits, all rational Schur pivots, the endpoint bracket and the cube centroid bound. The proof is analytic and the finite SDP certificates are rational; numerical optimization is only used to find candidate multipliers. The Bloch and Schmidt identities (see, e.g., Morelli--Eltschka--Huber--Siewert, Phys. Rev. A 109, 012423 (2024), and Wyderka--Guehne, J. Phys. A 53, 345302 (2020)) and the earlier Walsh witness in the parent supplement \texttt{odd-sector-projector-geometry} are prior ingredients; new contributions are the joint constraint and all-two-site exclusion. The earlier distinct rank-three endpoint and the unrestricted rank-five question are not claimed solved here. AI-assisted research and drafting; no new Lean or external peer review.
+\end{document}

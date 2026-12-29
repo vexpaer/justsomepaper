@@ -1,0 +1,7 @@
+# Priority and scope
+
+December 29, 2026 UTC. The new assertion is the **joint cross-projector** two-qubit Bloch/correlation inequality and its application to complete the earlier two-classical-site witness. The parent [odd-sector geometry](../odd-sector-projector-geometry/) previously omitted the all-nonzero rank pattern and had a weaker worst zero-block bound. The parent Bell projector reduction and signed sector witness are reused, not claimed new. The copied prior-cq2dual.json is the existing rational certificate record from main 4a000c45bdfb21c4c7e9be59eb3bd2e47a1ff81f.
+
+Nearest background: Morelli, Eltschka, Huber and Siewert, *Correlation constraints and the Bloch geometry of two qubits*, Phys. Rev. A 109, 012423 (2024), https://doi.org/10.1103/PhysRevA.109.012423; Wyderka and Gühne, *Characterizing quantum states via sector lengths*, J. Phys. A 53, 345302 (2020), https://arxiv.org/abs/1905.06928. These concern general-state/marginal geometry; the Pauli multiplication, Schmidt identities and spectral rank bound are standard. Targeted searches for the joint rank-two/pure projector constraint and the four-copy rank-five Bell saturation witness found no matching formulation in examined sources. Priority provisional, not exhaustive.
+
+No resolution of GitHub issue #13865 unrestricted four-copy rank-five endpoint or of the distinct external PC-91289 rank-three problem; no new Lean, release, Zenodo, or external submission.

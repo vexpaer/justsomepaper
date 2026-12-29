@@ -74,3 +74,7 @@ Y. Sultan Abylkairov subsequently reported a strict four-copy rank-three Bell-en
 ## December 29 — All-rank odd-sector geometry and parity coherence
 
 [Paper and exact audit](fixed-rank-odd-sector-parity/). For n≥3 of either parity and every projector rank, the one-body range at fixed spin-flip sine list is exactly the interval from zero to a weighted antipodal-cube maximum. Closed sharp formulas for four qubits through rank five; both target odd moments are attainable, so odd-sector-only separation is impossible. Universal sharp odd-rank product-parity inequality A_n+2δ≥1 implies any four-copy Bell-endpoint ensemble must have >67.5708% weight outside projectors commuting with any full-weight product parity and mean coherence >0.337854 for every component-dependent choice. 14,262 exact assertions. Equal endpoint remains open, no new Lean, O/91 unchanged.
+
+## December 30 — Joint Bloch constraint and all two-classical-site exclusion
+
+[Paper and exact verification](joint-bloch-two-classical-exclusion/). For arbitrary rank-two and pure/complementary rank-three two-qubit projectors, the new analytic mixed-sector inequality is y²≤(4−b_P)(2−b_Q/2−x²/4). It closes the missing all-nonzero rank pattern and certifies the signed witness ≤21531.12 for every four-qubit rank-five projector classical on any two sites. At the Bell endpoint any ensemble needs >16/221 weight outside that class and mean two-site pinching coherence >160/20592 (aligned axes >160/18400). 83,919 exact assertions; unrestricted endpoint open, O/91 unchanged, no new Lean.

@@ -102,3 +102,7 @@ The parent O/91 (provisional) remains unchanged: its original exact regularized 
 ## 2026-12-29 reassessment after all-rank odd-sector geometry and parity coherence
 
 **O/91 (provisional), unchanged** (23/23/18/14/8/5). [Independent internal audit](fixed-rank-odd-sector-parity/AUDIT.md): the fixed-spectrum one-body range is exact for every rank and n≥3, with explicit four-qubit formulas and a sharp parity-coherence condition for odd rank. The odd-sector-only strategy cannot reject the rank-five Bell target; the unrestricted endpoint is still open. The parent O gate remains based on original exact regularized laws and independent finite-resource theorems, not this partial restriction or prior PPT/other results. No score inflation, new Lean or external review.
+
+## 2026-12-30 reassessment after all two-classical-site exclusion
+
+**O/91 (provisional), unchanged** (23/23/18/14/8/5). [New joint Bloch constraint and exact dual certificates](joint-bloch-two-classical-exclusion/AUDIT.md) remove the missing block-rank orbit and improve the prior worst restricted upper bound; every two-site classical projector is now strictly excluded as sole support of a Bell-endpoint ensemble. This is substantive partial progress, not a second O admission or unrestricted endpoint proof. Original exact regularized and finite-resource results alone support the provisional O gate; prior caveats retained, no new Lean or external review.

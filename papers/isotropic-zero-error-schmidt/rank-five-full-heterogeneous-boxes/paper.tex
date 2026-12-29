@@ -1,0 +1,184 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\DeclareMathOperator{\SN}{SN}
+\DeclareMathOperator{\tr}{tr}
+\title{Full Heterogeneous Bell Threshold Boxes at Schmidt Number Five}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 29, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+The previous one-outlier rank-five isotropic thresholds hold with
+\emph{all} nondistinguished fidelities independently varying through
+the same intervals. For five copies these intervals are
+$[0.684,0.696]$, and for six copies $[0.651,0.6568]$.
+An exact tensor-Bernstein certificate verifies the full product surface,
+using 36 representative rational convex combinations for all 324 tensor
+coefficients. The resulting full-coordinate symmetric threshold cubes
+have radii at least $0.0058$ and $0.0028$, over 162 and 285 times the
+previous radii respectively.
+\end{abstract}
+Write $\rho(F)=F\Phi_2+(1-F)(I-\Phi_2)/3$ and
+$q_n=5^{1/n}/2$. The Schmidt number is the smallest integer upper bound
+on the pure-state Schmidt ranks in a decomposition of a mixed state
+\cite{th}. For $n$ copies a rank-five preparation has overlap at most
+$5/2^n$ with the tensor-product Bell vector.
+\begin{theorem}
+Set $I_5=[171/250,87/125]$, $I_6=[651/1000,821/1250]$.
+For $n=5,6$, arbitrary independent $F_i\in I_n$ ($2\le i\le n$),
+and $F_1\in[1/4,1]$, one has
+\[
+ \SN\left(\bigotimes_{i=1}^n\rho(F_i)\right)\le5
+ \quad\Longleftrightarrow\quad
+ F_1\le\frac{5}{2^n\prod_{i=2}^n F_i}.
+\]
+The Schmidt number is exactly five whenever
+$4<2^n\prod_{i=1}^n F_i\le5$.
+In particular on the entire box $I_n^n$ it is exactly five
+if and only if $2^n\prod_i F_i\le5$.
+These boxes contain the symmetric cubes $|F_i-q_n|\le29/5000$
+for $n=5$ and $|F_i-q_n|\le7/2500$ for $n=6$.
+\end{theorem}
+\begin{proof}
+The new achievement is achievability on the entire Bell product-five
+surface with $n-1$ independent parameters. We reuse the eleven integral
+rank-five frames of the previous supplement \cite{old}.
+For an integral frame $X$ let
+$P=X\operatorname{adj}(X^TX)X^T$, $d=\det(X^TX)>0$.
+Thus $P^2=dP$, $\tr P=5d$, and vectorization of
+$P/\sqrt{\tr P^2}$ has Schmidt rank five and Bell fidelity $5/2^n$.
+The independent twirl of this vector has reflection moments
+\[
+ R_U(P)=\frac{\sum_{S\subseteq U}(-1)^{|U\setminus S|}
+                    \tr[(\tr_S P)^2]}{\tr(P^2)},\qquad U\subseteq[n].
+\]
+In fact on local operator space the map $A\mapsto(\tr A)I-A$
+is $+1$ on identity and $-1$ on traceless Pauli operators.
+The moments are the Walsh transform of the squared Pauli-support
+law of the normalized vectorized coefficient; the product target has
+moments $\prod_{i\in U}(2F_i-1)$.
+For these projectors $\sum_U R_U=5$,
+so only the full-mask coordinate may be omitted on the Bell surface.
+The empty-mask coordinate is one.
+The exact independent verifier computes the moment vectors both by
+partial traces and squared Pauli amplitudes, and checks equality,
+projector identities and positive determinants.
+Include all distinct site permutations separately for each frame,
+giving $M=510$ columns at $n=5$ and $M=3660$ at $n=6$,
+in dimensions $m=31$ and $63$ after omitting the full mask.
+
+\paragraph{Tensor coefficients.}
+Index the distinguished coordinate by $1$.
+For each independent variable $F_i$ ($i\ge2$), write
+$F_i=\ell+(h-\ell)t_i$, $0\le t_i\le1$,
+$x_i=2F_i-1$, where $[\ell,h]=I_n$.
+Set $H=\prod_{i=2}^n(1+x_i)>0$ and
+$F_1^*=5/(2H)$. Then $2F_1^*-1=5/H-1$ and the product Bell overlap
+is precisely $5/2^n$.
+For $U$ retained, let $s=\mathbf1_{1\in U}$ and
+$u_i=\mathbf1_{i\in U}$ for $i\ge2$.
+Multiply the target by $H$ to obtain the multivariate polynomial
+\[
+ p_U=\begin{cases}
+ \prod_{i=2}^n x_i^{u_i}(1+x_i),&s=0,\\
+ 5\prod_{i=2}^n x_i^{u_i}-\prod_{i=2}^n x_i^{u_i}(1+x_i),&s=1.
+ \end{cases}
+\]
+Each variable has degree at most two.
+For any polynomial $g(t)=\sum_{i=0}^2 a_it^i$ define its degree-two
+Bernstein coefficient $c_j(g)=\sum_{i=0}^j
+a_i\binom ji/\binom2i$, for $j=0,1,2$.
+The binomial theorem gives
+$g(t)=\sum_j c_j(g)B_{j,2}(t)$ with
+$B_{j,2}(t)=\binom2j t^j(1-t)^{2-j}$.
+Hence the tensor coefficient at $\mathbf j=(j_2,\ldots,j_n)$ is
+\[
+ C_{\mathbf j,U}=
+ \begin{cases}
+ \prod_i c_{j_i}(x_i^{u_i}(1+x_i)),&s=0,\\
+ 5\prod_i c_{j_i}(x_i^{u_i})-
+       \prod_i c_{j_i}(x_i^{u_i}(1+x_i)),&s=1.
+ \end{cases}
+\]
+Here each product ranges over $i=2,\ldots,n$.
+Its empty coordinate $C_{\mathbf j,\emptyset}
+=\prod_i c_{j_i}(1+x_i)$ is strictly positive because every factor
+is a value of $1+x_i$ at an endpoint or midpoint.
+Let $b_{\mathbf j}=C_{\mathbf j}/C_{\mathbf j,\emptyset}$.
+It suffices that all $b_{\mathbf j}$ lie in the convex hull of the
+retained frame columns: the actual normalized target is their convex
+mixture with weights
+\[
+ \frac{C_{\mathbf j,\emptyset}}{H(\mathbf t)}
+     \prod_i B_{j_i,2}(t_i).
+\]
+The weights sum to one by the empty coordinate identity.
+The entire set of columns is permutation-invariant, and the
+nondistinguished intervals are all identical. Therefore only
+nondecreasing tensor labels $j_2\le\cdots\le j_n$ need certificates:
+$\binom{n+1}{2}$ representatives suffice, covering all $3^{n-1}$
+labels by permutations of nondistinguished sites.
+
+\paragraph{Exact convex-hull certificates.}
+Write $A$ for the exact matrix of moment columns and $C$ for the
+square subset of columns selected in the preceding supplement.
+A rational matrix $V$ with $\|I-VC\|_\infty=e<1$ certifies invertibility.
+For a rational starting weight vector $w$ with positive common floor
+$f$ plus nonnegative extras, the necessary correction at the selected
+columns satisfies the stronger residual estimate
+\[
+ \|C^{-1}(b-Aw)\|_\infty
+ \le\frac{\|V(b-Aw)\|_\infty}{1-e}.
+\]
+Indeed $VC=I-E$ with $\|E\|\le e$, so $C^{-1}=(I-E)^{-1}V$.
+The correction leaves every weight positive when its bound is below $f$.
+The empty-mask row forces exact normalization to one.
+The supplied rational data verify this inequality strictly for all
+representatives, with the following conservative bounds (rounded down
+for minimum corrected weight, up for the inverse error):
+\[
+\begin{array}{c|r|r|r|r|c|c}
+n&m&M&\text{reps.}&\text{all labels}&e< & \min\text{ corrected weight}>\\\hline
+5&31&510&15&81&3.09\cdot10^{-9}&3.58\cdot10^{-6}\\
+6&63&3660&21&243&6.41\cdot10^{-9}&1.14\cdot10^{-7}
+\end{array}
+\]
+All acceptance tests use rational arithmetic; floating-point LP only
+proposes starting weights. The verifier independently expands the
+univariate polynomial identities and rebuilds each product coefficient.
+Thus every surface target has an exact rank-five preparation.
+Because $\sum_U R_U=5$ for every column, the omitted full row is
+forced correctly, and the invertible Walsh transform implies equality
+of the twirled state with the target product state.
+
+For the box endpoints one verifies explicitly
+$1/4<5/(2^n h^{n-1})\le F_1^*\le5/(2^n\ell^{n-1})<1$.
+Every smaller $F_1\ge1/4$ arises by a local qubit depolarizing channel
+on the first state, preserving the upper Schmidt-number bound.
+Every larger $F_1$ is excluded by the Bell witness.
+The same witness excludes rank four when the product exceeds four.
+Since $(2\ell)^n>4$, the exact-five statement throughout $I_n^n$
+follows. Finally the claimed symmetric cubes fit inside the boxes:
+raising the rational bounds to the $n$th power gives
+$(2(\ell+\epsilon_n))^n<5<(2(h-\epsilon_n))^n$.
+This proves all claims.
+\end{proof}
+\paragraph{Scope.}
+The theorem extends the previous one-outlier statement to independently
+varying four or five nondistinguished fidelities, and substantially
+enlarges the full-coordinate boxes. No equality assertion for the
+four-copy rank-five endpoint or for arbitrary ranks is made.
+The certificates do not assert an optimal box or a factor-width
+separation for its entire region. AI-assisted work; no Lean or external
+peer review claimed.
+\begin{thebibliography}{9}
+\bibitem{th} B. M. Terhal and P. Horodecki,
+Schmidt number for density matrices, Phys. Rev. A 61, 040301 (2000),
+\url{https://arxiv.org/abs/quant-ph/9911117}.
+\bibitem{old} X. Wang, Continuous Heterogeneous Rank-Five Isotropic Thresholds
+via Bernstein Certificates (2026),
+\href{https://github.com/vexpaer/justsomepaper/tree/16189ea321b09d5be0d6fe77be5993dd71b6302d/papers/isotropic-zero-error-schmidt/rank-five-continuous-heterogeneous}{fixed preceding manuscript and certificates}.
+\end{thebibliography}
+\end{document}

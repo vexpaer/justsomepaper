@@ -119,3 +119,6 @@
 
 ## 2026-12-29 continuous heterogeneous rank-five extension
 The explicit one-outlier intervals and enlarged cubes in [the Bernstein certificate](rank-five-continuous-heterogeneous/AUDIT.md) are new scope beyond the earlier rank-five local endpoint neighborhoods. The same integral frames, classical isotropic twirling and standard Bernstein identity are credited; targeted literature search found no equivalent explicit threshold intervals, not certified global priority. Four-copy equal endpoint remains open, no new Lean or external validation.
+
+## December 29 tensor-Bernstein full boxes
+The [new supplement](rank-five-full-heterogeneous-boxes/AUDIT.md) extends the preceding one-outlier curves to four/five independently varying nondistinguished fidelities through the same ranges. Prior Bell witness, eleven integral frames and one-variable Bernstein method credited. Targeted search found no equivalent full independent-parameter box, priority provisional. No four-copy endpoint claim, Lean, or external review.

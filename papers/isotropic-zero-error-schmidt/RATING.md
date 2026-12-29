@@ -67,3 +67,7 @@ The original assessment and proof materials remain accessible in Git history. Th
 ## 2026-12-29 reassessment after continuous heterogeneous extension
 
 **O / 91 (provisional), unchanged** (23 / 23 / 18 / 14 / 8 / 5). [Bernstein certificates](rank-five-continuous-heterogeneous/README.md) extend the equal endpoint to exact continuous one-outlier threshold curves and vastly larger full-dimensional product-five neighborhoods; the new reusable algebraic interpolation method verifies entire curves. These improve the established finite-resource program without changing the broader O eligibility or component scores. Four-copy endpoint remains open and no new Lean verification or external review is claimed.
+
+## 2026-12-29 reassessment after full tensor-Bernstein boxes
+
+**O / 91 (provisional), unchanged** (23 / 23 / 18 / 14 / 8 / 5). Independent full boxes enlarge symmetric radius by >162× and >285× and quantify rigorous heterogeneous achievability across the whole product-five surface. Substantially strengthens the established finite-resource program and reach, not an additional O-level problem. Four-copy equal endpoint still open; no new Lean or external review. [Audit](rank-five-full-heterogeneous-boxes/AUDIT.md).

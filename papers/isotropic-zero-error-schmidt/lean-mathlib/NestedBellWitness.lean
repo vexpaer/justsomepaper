@@ -68,12 +68,23 @@ private lemma allOnes_mul_allOnes (d : ℕ) :
   ext i j
   simp [Matrix.mul_apply]
 
+private lemma sqrt_lincomb_sq (l δ x y : ℝ) (hl : 0 ≤ l) (hδ : 0 ≤ δ) :
+    (Real.sqrt l * x + Real.sqrt δ * y) ^ 2 =
+      l * x ^ 2 + 2 * Real.sqrt (l * δ) * x * y + δ * y ^ 2 := by
+  calc
+    (Real.sqrt l * x + Real.sqrt δ * y) ^ 2
+      = (Real.sqrt l) ^ 2 * x ^ 2 + 2 * (Real.sqrt l * Real.sqrt δ) * x * y +
+          (Real.sqrt δ) ^ 2 * y ^ 2 := by ring
+    _ = l * x ^ 2 + 2 * Real.sqrt (l * δ) * x * y + δ * y ^ 2 := by
+          rw [Real.sq_sqrt hl, Real.sq_sqrt hδ, ← Real.sqrt_mul hl δ]
+
 /-- Generalized eigenvalue inverse identity: `G * (u I + (v/d) 1 1ᵀ) = I`. -/
 theorem nestedG_mul_inv (d : ℕ) (hd : 0 < d) (u v : ℝ) (hu : u ≠ 0) (huv : u + v ≠ 0) :
     nestedG d u v * nestedGInv d u v = 1 := by
   have hdR : (d : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hd.ne'
   unfold nestedG nestedGInv
   set J : Matrix (Fin d) (Fin d) ℝ := Matrix.of (fun _ _ => (1 : ℝ))
+  rw [Matrix.smul_mul]
   calc
     (1 / u) • ((1 - (v / ((d : ℝ) * (u + v))) • J) * (u • 1 + (v / (d : ℝ)) • J))
       = (1 / u) • (u • (1 : Matrix (Fin d) (Fin d) ℝ) + (v / (d : ℝ)) • J -
@@ -100,13 +111,7 @@ theorem nestedBlock_rayleigh_eq_moments (u v d l δ x y : ℝ)
         nestedBlockC u v d δ * y ^ 2 =
       u * (x ^ 2 + δ * y ^ 2) + v * ((Real.sqrt l * x + Real.sqrt δ * y) ^ 2 / d) := by
   unfold nestedBlockA nestedBlockB nestedBlockC
-  have hsq : (Real.sqrt l * x + Real.sqrt δ * y) ^ 2 =
-      l * x ^ 2 + 2 * Real.sqrt (l * δ) * x * y + δ * y ^ 2 := by
-    have h1 : (Real.sqrt l) ^ 2 = l := Real.sq_sqrt hl
-    have h2 : (Real.sqrt δ) ^ 2 = δ := Real.sq_sqrt hδ
-    have h3 : Real.sqrt l * Real.sqrt δ = Real.sqrt (l * δ) := (Real.sqrt_mul hl δ).symm
-    nlinarith
-  rw [hsq]
+  rw [sqrt_lincomb_sq l δ x y hl hδ]
   field_simp
   ring
 
@@ -209,14 +214,7 @@ theorem nested_diagonal_seed_moments (d l δ q : ℝ)
     rw [hbx, hby]
   have hP : (l * x ^ 2 + y ^ 2 + 2 * Real.sqrt (l * δ) * x * y) / d =
       nestedBoundary d l δ q + (1 - q) / d := by
-    rw [← hB]
-    have hsq : (Real.sqrt l * x + Real.sqrt δ * y) ^ 2 =
-        l * x ^ 2 + 2 * Real.sqrt (l * δ) * x * y + δ * y ^ 2 := by
-      have h1 : (Real.sqrt l) ^ 2 = l := Real.sq_sqrt hl
-      have h2 : (Real.sqrt δ) ^ 2 = δ := Real.sq_sqrt hδ0
-      have h3 : Real.sqrt l * Real.sqrt δ = Real.sqrt (l * δ) := (Real.sqrt_mul hl δ).symm
-      nlinarith
-    rw [hsq]
+    rw [← hB, sqrt_lincomb_sq l δ x y hl hδ0]
     have hdiff : (1 - δ) * y ^ 2 = 1 - q := by rw [hy2]; field_simp
     field_simp
     nlinarith
@@ -319,7 +317,11 @@ theorem nested_boundary_eigenvector_witness (d l δ q : ℝ)
     have hchar : (lam - A) * (lam - C) = B ^ 2 := by
       have h1 : (lam - A) * x = B * y := by linarith
       have h2 : (lam - C) * y = B * x := by linarith
-      have hmul : (lam - A) * (lam - C) * (x * y) = B ^ 2 * (x * y) := by nlinarith
+      have hmul : (lam - A) * (lam - C) * (x * y) = B ^ 2 * (x * y) := by
+        calc
+          (lam - A) * (lam - C) * (x * y) = ((lam - A) * x) * ((lam - C) * y) := by ring
+          _ = (B * y) * (B * x) := by rw [h1, h2]
+          _ = B ^ 2 * (x * y) := by ring
       exact mul_right_cancel₀ (mul_pos hx_pos hy_pos).ne' hmul
     have hpos_diff : 0 ≤ 2 * lam - (A + C) := by linarith
     have hsq_diff : (2 * lam - (A + C)) ^ 2 = (A - C) ^ 2 + 4 * B ^ 2 := by linarith
@@ -340,13 +342,10 @@ theorem nested_boundary_eigenvector_witness (d l δ q : ℝ)
       _ = lam * (x ^ 2 + y ^ 2) := by ring
       _ = lam := by rw [hunit, mul_one]
   have hmom := nestedBlock_rayleigh_eq_moments u d d l δ x y hl0.le hδ0.le hd.ne'
-  have hBmul : d * nestedBoundary d l δ q = (Real.sqrt l * x + Real.sqrt δ * y) ^ 2 := by
-    rw [← hB]; field_simp
-  rw [← hray, hmom, hmarg, hBmul]
-  field_simp
+  rw [← hray, hmom, hmarg, hB]
 
 /-- Exact endpoint value `B(q_0) = (l + δ) / d` (= `k / (a d)`). -/
-theorem nested_boundary_at_q0 (d l δ : ℝ) (hd : d ≠ 0) (hl : 0 < l) (hδ0 : 0 < δ) (hδ1 : δ < 1) :
+theorem nested_boundary_at_q0 (d l δ : ℝ) (hl : 0 < l) (hδ0 : 0 < δ) (hδ1 : δ < 1) :
     nestedBoundary d l δ (nestedQ0 l δ) = (l + δ) / d := by
   have hlδ : 0 < l + δ := by linarith
   have h1δ : 0 < 1 - δ := sub_pos.mpr hδ1
@@ -433,15 +432,9 @@ theorem nested_boundary_gt_q_div_d (d l δ q : ℝ)
   have hseed := nested_diagonal_seed_moments d l δ q hd.ne' hl0.le hδ0.le hδ1 hδq.le hq1.le
   rcases hseed with ⟨_, hmarg, hB, _⟩
   have hdb : d * nestedBoundary d l δ q = (Real.sqrt l * x + Real.sqrt δ * y) ^ 2 := by
-    rw [← hB]; field_simp
-  rw [hdb, ← hmarg]
-  have hsq : (Real.sqrt l * x + Real.sqrt δ * y) ^ 2 =
-      l * x ^ 2 + 2 * Real.sqrt (l * δ) * x * y + δ * y ^ 2 := by
-    have h1 : (Real.sqrt l) ^ 2 = l := Real.sq_sqrt hl0.le
-    have h2 : (Real.sqrt δ) ^ 2 = δ := Real.sq_sqrt hδ0.le
-    have h3 : Real.sqrt l * Real.sqrt δ = Real.sqrt (l * δ) := (Real.sqrt_mul hl0.le δ).symm
-    nlinarith
-  rw [hsq]
+    rw [← hB, mul_div_cancel₀ _ hd.ne']
+    rfl
+  rw [hdb, ← hmarg, sqrt_lincomb_sq l δ x y hl0.le hδ0.le]
   have hcross : 0 < 2 * Real.sqrt (l * δ) * x * y := by positivity
   nlinarith [sq_nonneg x]
 
@@ -479,6 +472,7 @@ theorem four_copy_het_block_eigenvalues :
   refine ⟨hA, hB, hC, ?_⟩
   unfold nestedLambdaMax
   rw [hA, hB, hC]
+  dsimp only
   have hsqrt : Real.sqrt ((89 - 41 : ℝ) ^ 2 + 4 * 7 ^ 2) = 50 := by
     have : ((89 - 41 : ℝ) ^ 2 + 4 * 7 ^ 2) = 50 ^ 2 := by norm_num
     rw [this, Real.sqrt_sq (by norm_num)]

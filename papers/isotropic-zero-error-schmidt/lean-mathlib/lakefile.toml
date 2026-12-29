@@ -1,6 +1,6 @@
 name = "IsotropicMathlib"
 version = "0.1.0"
-defaultTargets = ["IsotropicCost", "FourCopyNearBell", "RankFiveFourToSix", "BellOverlap", "Twirling", "KrausChannel", "ConvexCompact", "ImplicitDeriv", "ParityThreshold", "FinitePPT", "Penultimate", "BernsteinBox", "LOCCSchmidt", "TwoFactorBellSat", "NestedBellWitness", "PositiveBellGrid", "OddSectorProjector", "FixedRankOddSector", "JointBlochTwoClassical", "SingleClassicalExclusion"]
+defaultTargets = ["IsotropicCost", "FourCopyNearBell", "RankFiveFourToSix", "BellOverlap", "Twirling", "KrausChannel", "ConvexCompact", "ImplicitDeriv", "ParityThreshold", "FinitePPT", "Penultimate", "BernsteinBox", "LOCCSchmidt", "TwoFactorBellSat", "NestedBellWitness", "PositiveBellGrid", "OddSectorProjector", "FixedRankOddSector", "JointBlochTwoClassical", "SingleClassicalExclusion", "LOCCOperationalBridge"]
 
 [[require]]
 name = "mathlib"
@@ -66,3 +66,6 @@ name = "JointBlochTwoClassical"
 
 [[lean_lib]]
 name = "SingleClassicalExclusion"
+
+[[lean_lib]]
+name = "LOCCOperationalBridge"

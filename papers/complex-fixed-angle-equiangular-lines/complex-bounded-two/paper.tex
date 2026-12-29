@@ -1,0 +1,191 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\tr}{tr}
+\title{Exact Eventual Cardinality at the Complex Bounded-Length Transition}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For sufficiently large $r$, the exact maximum cardinality of a family of complex vectors in $\mathbb C^r$ whose squared norms are at most two, none equal to one, and whose distinct inner products have modulus one, is $3r-3$. Unlike the fixed-length theorem at cosine $1/2$, the norms here can vary and can approach one at arbitrarily fast rates. Weighted matrix projection and a bounded-exception spectral argument leave precisely one potentially extremely short-gap vector. A separate nonlinear estimate in the residual space rules out this last vector, by coupling centroid defects to the inter-trine fourth moments. This settles the first complex bounded-length transition at integer precision.
+\end{abstract}
+\begin{theorem}
+Let $M_{\mathbb C}(r,2)$ be the largest number of vectors $v_i\in\mathbb C^r$ with $\|v_i\|^2\le2$, $\|v_i\|^2\ne1$, and $|v_i^*v_j|=1$ for $i\ne j$. For all sufficiently large $r$,
+\[
+ M_{\mathbb C}(r,2)=3(r-1).
+\]
+The same maximum holds if every squared norm is required to exceed one.
+\end{theorem}
+The lower bound uses $u+\omega^k z_j$ for $1\le j\le r-1$, $0\le k<3$, where $u,z_1,\dots,z_{r-1}$ are orthonormal and $\omega$ is a primitive cube root of unity. These vectors have squared norm two. The bounded-length question is the complex analogue of the problem raised in \cite{BKS}; the equal-length case was solved in \cite{boundary}. We prove the upper bound by contradiction along an unbounded sequence of $r$ with cardinality $n>3d$, $d=r-1$. Every use of $O(\cdot)$ below has an absolute constant; limits and subsequences are along this hypothetical sequence.
+
+If there is a vector with squared norm $a<1$, all others have squared norm above one. Rephase them relative to its unit direction so their common projection is $1/\sqrt a$. Their residual complex Gram entries $b_{ij}$ have real parts $(1-a^{-2}-|b_{ij}|^2)/(2/a)<0$ for $i\ne j$. A positive semidefinite real Gram of strictly negative off-diagonal entries has nullity at most one: subtract it from a sufficiently large scalar identity and apply Perron--Frobenius to the resulting irreducible nonnegative matrix. Thus there are at most $2d+1$ others, and at most $2r$ vectors in total, a contradiction for large $r$. Henceforth every squared norm exceeds one.
+
+\section{Weighted projection and tightness of its trace estimate}
+Write $a_i=1+t_i$ with $0<t_i\le1$, $w_i=(a_i^2-1)^{-1}$, $W=\sum_i w_i$, and $S=\sum_i w_i t_i$. Notice
+\[
+ W\ge n/3,\qquad S=\sum_i\frac1{2+t_i}\ge n/3,\qquad S\le n/2.
+\]
+Let $\lambda$ be the largest eigenvalue of $A=\sum_i w_i v_i v_i^*$. Its trace and squared trace moment are $W+S$ and $W(W+1)$. If $u$ is a unit top eigenvector, rephase to $c_i=u^*v_i\ge0$ and set $f_i=c_i^2$, $z_i=v_i-c_iu$, $h_i=\|z_i\|^2=a_i-f_i$, $b_{ij}=z_i^*z_j$.
+The weighted version of Balla's projection bound \cite{Balla,Wang} is
+\[
+ a_i\ge\lambda-f_i(\lambda^2/(W+1)-1),\quad
+ \lambda^2\ge(W+1)\bigl(W+1-(W+S)/\lambda\bigr).
+\]
+Indeed the Hilbert--Schmidt Gram of the projectors $v_iv_i^*$ is $\operatorname{diag}(1/w_i)+J$ with inverse $\operatorname{diag}(w_i)-ww^T/(W+1)$. Projecting $yv_i^*$, where $y=\sum_j\sqrt{w_j}x_j v_j$ and $x$ is a unit top eigenvector of the weighted vector Gram, gives the first inequality; the weighted square sum is $\lambda^2(1+|x_i|^2/w_i)$ and the rank-one subtraction $\lambda^4|x_i|^2/[w_i(W+1)]$. Use $\|y\|^2=\lambda$, $f_i=\lambda|x_i|^2/w_i$ and sum with weights $w_i$ for the second inequality. Since $\lambda\ge W(W+1)/(W+S)\ge(W+1)/2$, the second bound and the squared trace imply $\lambda=W+O(1)$.
+
+Write $\ell=\lambda-W$, $P=\lambda^2/(W+1)-1=W+O(1)$ and $L=\lambda(W+1-\lambda)/(W+1)=1-\ell+O(W^{-1})$. Then
+\[
+ f_i-1\ge (L-t_i)/P,\qquad \sum_i w_i(f_i-1)=\ell .
+\]
+The residual covariance has trace $R=S-\ell$, squared trace $Q=W(W+1)-\lambda^2$, and rank at most $d$. Thus
+\[
+ R^2\le d Q,\qquad Q\le (W+1)R/\lambda.
+\]
+The second inequality is exactly the summed projection bound. Since $R>0$ for large $n$, we get $S\le d+O(1)$ (as $d/W\le1$), hence
+\[
+ S-n/3=O(1),\quad \sum_i(1-t_i)=O(1).
+\]
+Here $1/(2+t_i)-1/3=(1-t_i)/(3(2+t_i))$. Also $Q=S+O(1)$: the upper bound was just shown, and $(S-\ell)^2/d\ge S-O(1)$ by $d<S$ and $S\asymp d$. Expanding $Q$ gives
+\[
+ \ell=(1-S/W)/2+O(W^{-1}).
+\]
+In particular set $e_i=f_i-1$ and $\eta_i=e_i-(L-t_i)/P$. Then
+\[
+ \eta_i\ge0,\quad \sum_i w_i\eta_i=O(W^{-1}),\quad
+ \max_i\eta_i=O(W^{-1}),\quad \max_i |e_i|=O(W^{-1}).
+\]
+The sum follows by substituting the formula for $\ell$ in $\ell-(WL-S)/P$; the individual bounds use $w_i\ge1/3$. These estimates are uniform even for $t_i\to0$.
+
+\section{Normalized real Gram and trine concentration}
+The weighted real Gram $H_0$ of $\sqrt{w_i}c_i z_i$ is positive semidefinite of rank at most $2d$. Expanding $|c_i c_j+b_{ij}|=1$ gives
+\[
+ H_0=D-N+\tfrac12(UU^T-U_f U_f^T),\quad
+ D_i=\tfrac12(1-w_i h_i^2),\quad N_{ij}=\tfrac12\sqrt{w_iw_j}|b_{ij}|^2\ (i\ne j),\ N_{ii}=0,
+\]
+where $U_i=\sqrt{w_i}$, $(U_f)_i=\sqrt{w_i} f_i$. The identity on the diagonal follows from $w_i(a_i^2-1)=1$. Uniformly $w_ih_i^2=t_i/(t_i+2)+O(W^{-1})$, using $w_i t_i\le1/2$, $w_i\le W$, and $|e_i|=O(W^{-1})$. Hence $D_i=1/(2+t_i)+O(W^{-1})>0$ and $w_i h_i^2/D_i=t_i+O(W^{-1})$.
+Define
+\[
+ \begin{gathered} C=D^{-1/2}ND^{-1/2},\quad p_i=\sqrt{w_i/D_i},\quad q_i=\sqrt{w_iD_i},\\
+ H=D^{-1/2}H_0D^{-1/2}=I-C+F,\quad F=\tfrac12(pp^T-(pf)(pf)^T).\end{gathered}
+\]
+where $pf$ is the entrywise product. $F$ has rank at most two and at most one negative eigenvalue. Cauchy--Schwarz gives $C_{ij}\le\tfrac12\sqrt{(t_i+O(W^{-1}))(t_j+O(W^{-1}))}$ and in particular $C_{ij}\le a=1/2+O(W^{-1})$ with a uniform upper error. The exact row identity
+\[
+ \sum_jw_j|b_{ij}|^2=W+1-\lambda f_i
+\]
+follows from the weighted vector Gram and removing the top eigencomponent. It gives
+\[
+ (Cq)_i/q_i=\frac{W+1-\lambda f_i-w_i h_i^2}{1-w_i h_i^2}
+ \le t_i(1+t_i)/2+O(W^{-1}) .
+\]
+For this bound evaluate the decreasing numerator and increasing denominator at the lower projection bound $f_{*,i}=(\lambda-a_i)/P$; indeed $\lambda f_{*,i}=W+2-a_i+O(W^{-1})$, and $w_i(a_i-f_{*,i})=O(1)$, $w_i(a_i-f_{*,i})^2=t_i/(2+t_i)+O(W^{-1})$. These follow by the same $w_i t_i\le1/2$, $w_i\le W$ bounds. Thus the nonnegative symmetric $C$ has operator norm at most $1+O(W^{-1})$ by the positive-vector Perron bound.
+
+Because $\rank H\le2d$, $\operatorname{mult}_C(1)\ge n-2d-2\ge n/3-2$. With $m_1$ this multiplicity, the positive eigenvalue sum is at least $m_1$ and equals the sum of magnitudes of negative eigenvalues (trace zero). Cauchy--Schwarz on at most $n-m_1$ negative eigenvalues gives
+\[
+ \tr C^2\ge m_1+m_1^2/(n-m_1)\ge n/2-O(1).
+\]
+Use $\sum_{ij} C_{ij}\le n\|C\|=n+O(1)$, $\sum C_{ij}^2\le a\sum C_{ij}$ and $W\ge n/3$ to conclude
+\[
+ \sum_{ij}C_{ij}(a-C_{ij})=O(1),\quad
+ \sum_{ij} C_{ij}=n+O(1),\quad
+ \|C\mathbf1-\mathbf1\|^2=O(1).
+\]
+The last inequality uses $\|C\mathbf1\|^2\le n+O(1)$.
+
+Make an edge when $C_{ij}>0.49$ and call it strong when $C_{ij}>0.499$. If a vertex has two strong neighbors, all three form a triangle of edges greater than $0.49$. To check the constants, the entry cap forces each endpoint's $t$ to be at least $0.996-o(1)$ and the squared inner products of the normalized residuals to exceed $0.998-o(1)$, since $C_{ij}=(1+o(1))|b_{ij}|^2/(2\sqrt{t_it_j})$ on such endpoints. For unit vectors with squared overlaps at least $q_0$ with a common unit vector, their mutual overlap modulus is at least $2q_0-1$ by Cauchy--Schwarz on the orthogonal residuals. This gives the third $C$ entry at least $0.5(0.996-o(1))(0.996-o(1))^2>0.49$. A triangle cannot have any further edge greater than $0.49$: testing the putative four-vertex compression on $(1,1,1,1/2)$ gives Rayleigh quotient at least $3.43/3.25>1$, contrary to the operator bound.
+
+Let $T$ be the union of triangle components, with $m$ triangles, and $B$ the remaining $b=n-3m$ vertices. Every vertex in $B$ has at most one strong edge. Except for $O(1)$ vertices (by the row-defect squared bound), every row sum exceeds $0.9$. Such a row in $B$ has nonstrong mass at least $0.9-a$, and each nonstrong entry contributes to the cap defect at least its mass times $a-0.499$, where the upper cap can be chosen $a\ge1/2$. Thus $b=O(1)$.
+
+\section{A rank argument reducing to one small gap}
+Pass to a subsequence fixing $b$ and labeling the exceptional vertices so that the principal matrices $C_{BB}$ converge to $Q_B$ and all their $t_i$ converge. Let $b_0$ be the number with limit zero. Such a row has maximum entry $o(1)$ by the cap, hence row mass $O(1)$ by the bounded cap defect and squared row norm $o(1)$. It is isolated in $Q_B$ and its full row has Euclidean norm $o(1)$. The limit $Q_B$ is a nonnegative symmetric contraction with zero diagonal and entries at most $1/2$. Every connected component having largest eigenvalue one has at least three vertices and a simple Perron eigenvalue. A three-vertex component with eigenvalue one must have all three entries $1/2$ (strict Perron comparison with the complete triangle). Such a triangle would already be in $T$, a contradiction. Therefore every component requiring a deletion has at least four vertices. Delete one vertex per such component, a total $k\le\lfloor(b-b_0)/4\rfloor$, and one vertex from each triangle in $T$. Write $I$ for the surviving index set.
+
+The compression $(I-C)_{II}$ is uniformly positive definite on this subsequence. Otherwise, since $C$ is nonnegative, select nonnegative unit Perron vectors of $C_{II}$ along a further subsequence with Rayleigh quotients tending to one. Extend them by zero and call them $x$. From $\|C\|\le1+o(1)$ we have $\|(C-I)x\|^2\le (1+o(1))^2+1-2x^TCx=o(1)$. In each deleted triangle coordinate, $(Cx)_j\ge0.49$ times the sum of surviving coordinates of that triangle. Thus $\|x_T\|\to0$. But then on surviving exceptional indices the limit yields an eigenvector of eigenvalue one of the compression of $Q_B$, contrary to Perron simplicity and the deletion. This proves uniform coercivity. (For $b=0$ the norm argument directly contradicts $\|x\|=1$.)
+
+Since $F$ has at most one negative eigenvalue, $H_{II}\succeq0$ has rank at least $|I|-1$. With $|I|=n-m-k\ge 2n/3$, this rules out $n\ge3d+2$. We are left with $n=3d+1$, so $b=3j+1$, $m=d-j$. If $b_0=0$, all $t_i$ are bounded below (the triangle vertices have $t_i\ge0.96-o(1)$). From $\sum(1-t_i)=O(1)$ we have $W-S=O(1)$, $\ell=O(W^{-1})$. In the formula for $e_i$, this implies $\sum w_i|e_i|=O(W^{-1})$, $\max |e_i|=O(W^{-1})$. Consequently $\|p e\|=O(W^{-1})$ and $\|F\|=O(W^{-1/2})=o(1)$, so even $H_{II}$ is positive definite, a contradiction. If $b_0\ge1$ and $j\ge1$ then $k\le\lfloor3j/4\rfloor\le j-1$, so $|I|\ge2d+2$, also impossible. Hence $b=b_0=1$: a single exceptional small-gap index $0$, and all other $3d$ vectors in $d$ triangles.
+
+We can in addition assume that every triangle's entries approach $1/2$ uniformly. Otherwise on a further subsequence move a violating triangle into $B$. Its limiting matrix has norm strictly below one because it has an entry bounded away from $1/2$ (all its entries are at least $0.49$), and the original tiny row has limit zero. Delete only from the remaining $d-1$ triangles. The same coercivity argument now works with $k=0$, giving $|I|=2d+2$, impossible. Thus all $t_i$ on $T$ tend to one uniformly, and from $Cq\le(1+O(W^{-1}))q$ and the two intratriangle entries tending to $1/2$, all cross-triangle row masses of $C$ tend to zero uniformly ($q_i$ on $T$ are bounded above and below and their ratios within a triangle approach one).
+
+\section{The finite-weight case}
+Pass to another subsequence with $w_0/W\to\beta\in[0,1]$. On $T$ the weights are uniformly bounded and $W_T=\sum_{i\in T}w_i=S+O(1)$, since $\sum(1-t_i)=O(1)$ and $w_0t_0\le1/2$. Hence $S/W\to1-\beta$, $\ell\to\beta/2$. Use the exact formula for $e_i$ and the $\eta_i$ bound to obtain the following operator-norm approximation:
+\[
+ F=-\frac{1}{2W}\big[(p(L-t))p^T+p(p(L-t))^T\big]+o(1).
+\]
+Indeed $\|p\|=O(\sqrt W)$, $\|p\eta\|=O(W^{-1})$, $P=W+O(1)$, and the quadratic term $(pe)(pe)^T$ has norm $O(W^{-1})$. On $T$, $\|p_T(1-t_T)\|=O(1)$; also $p_0/\sqrt W\to\sqrt{2\beta}$ as $D_0\to1/2$. If $v=p_T/\sqrt W$, then, with errors tending to zero in operator norm,
+\[
+ F_{TT}=\tfrac\beta2 vv^T+o(1),\quad F_{0T}=-\tfrac{1-\beta}{2}\sqrt{2\beta}\,v^T+o(1),\quad
+ H_{00}=(1-\beta)^2+o(1).
+\]
+Here $C_{0T}$ has norm $o(1)$ by the tiny-row estimate. If $\beta<1$, choose the same two surviving coordinates per triangle. The Schur complement of the single index $0$ in that compression of $H$ equals $(I-C)_{I\setminus\{0\},I\setminus\{0\}}+o(1)$, since the rank-one correction cancels $\beta vv^T/2$ exactly to leading order. The uniform gap already established proves positive definiteness on $2d+1$ coordinates, a contradiction.
+
+\section{The singular-weight case: a nonlinear centroid estimate}
+Only $\beta=1$ remains. Then $W/n\to\infty$ because $W_T\asymp n$ and $W_T/W\to0$. Also $\tau=t_0\asymp W^{-1}$, so $n\tau\to0$. Align the other vectors relative to the unit direction of $v_0$ instead of $u$; their projections all have squared magnitude $g=1/(1+\tau)<1$. Put $\delta=1-g>0$, so $d\delta\to0$. In this section write $z_{ik}$ for the new residual vectors, with $1\le i\le d$ and $k=0,1,2$ labeling the triangles.
+The new unit direction differs from $u$ in norm by $O(\sqrt\tau)$, since $f_0=1+O(W^{-1})$ after our initial rephasing. Because the other projections on $u$ approach one uniformly, the new rephasings differ from one by $O(\sqrt\tau)$. Thus the residual vectors and overlaps change by $O(\sqrt\tau)$ uniformly. Since the old cross-triangle row sums of $|b|^2$ tend uniformly to zero (the normalizing weights on $T$ are bounded below and above), and $n\tau=o(1)$, the new cross-triangle squared-overlap row sums still tend uniformly to zero. Within each triangle the norms squared approach one, the overlap moduli approach one and their real parts approach $-1/2$. In particular $S_i=\sum_k z_{ik}$ satisfies $\|S_i\|^2=o(1)$ uniformly. Every pair across distinct original vectors satisfies the exact identity
+\[
+ \Re(z_{ik}^*z_{jl})=\frac{1-g^2-|z_{ik}^*z_{jl}|^2}{2g}.
+\]
+There is an analogous identity for distinct elements of the same triangle.
+
+The real Gram of two selected vectors in each triangle has diagonal blocks tending uniformly to $\left(\begin{smallmatrix}1&-1/2\\-1/2&1\end{smallmatrix}\right)$. Its intertriangle real absolute row sums are $o(1)$ by the overlap identity, $d\delta=o(1)$, and the squared-overlap row bound. Hence by the row-sum operator estimate the real Gram has smallest eigenvalue at least $1/3$ for large $d$. These $2d$ vectors form a real basis of the residual space. For any $x$ in that space
+\[
+ \|x\|^2\le 3\sum_{i=1}^d\sum_{k=0}^1 (\Re z_{ik}^*x)^2.
+\]
+Similarly the full real Gram has uniformly bounded operator norm (its real absolute row sums are bounded), and applying its frame bound to $x$ and $\mathrm i x$ yields
+\[
+ \sum_{i,k}|z_{ik}^* x|^2\le C_0\|x\|^2
+\]
+with absolute $C_0$.
+
+Write $h_{ik}=\|z_{ik}\|^2\le2-g=1+\delta$ and $D_i=\sum_{k,l}(h_{ik}h_{il}-|z_{ik}^*z_{il}|^2)\ge0$. This is the trace-square defect of the positive triangle covariance. Expanding the overlap identity within a triangle gives
+\[
+ D_i=2\sum_{k<l}h_{ik}h_{il}-6(1-g^2)-2g\sum_k h_{ik}+2g\|S_i\|^2 .
+\]
+All $h_{ik}=1+o(1)$ uniformly, and the derivative of the first three terms with respect to any $h_{ik}$ is at least one for large $d$. Evaluating at $h_{ik}=2-g$ gives exactly $18\delta^2$. Therefore
+\[
+ D_i+\sum_k(2-g-h_{ik})\le18\delta^2+2g\|S_i\|^2. \tag{1}
+\]
+For each same-triangle basis vector,
+\[
+ \Re z_{ik}^*S_i=h_{ik}+(1-g^2)/g-\sum_{l\ne k}|z_{ik}^*z_{il}|^2/(2g).
+\]
+Replacing the norms by $2-g$ and the squared overlaps by $(2-g)^2$ makes this value $-3\delta^2/g$. By (1), the total change is $O(\delta^2+\|S_i\|^2)$; each squared-overlap deficiency relative to $h_{ik}h_{il}$ is nonnegative and bounded by $D_i$. Thus the squared real projection above is $O(\delta^4)+o(1)\|S_i\|^2$ uniformly.
+
+Define total centroid mass $Y=\sum_i\|S_i\|^2$ and ordered cross mass
+\[
+ X=\sum_{i\ne j}\sum_{k,l}|z_{ik}^*z_{jl}|^2 .
+\]
+For $j\ne i$, $\Re z_{jk}^*S_i=3(1-g^2)/(2g)-\sum_l|z_{jk}^*z_{il}|^2/(2g)$. The mass of the latter sum is uniformly $o(1)$, hence its square is $o(1)$ times that mass. Applying the real basis inequality to each $S_i$ and summing, including the same-triangle estimate, gives
+\[
+ Y\le O(d^2\delta^2)+o(1)X+o(1)Y. \tag{2}
+\]
+
+We also bound $X$ by real cross overlaps and the $D_i$. For each triangle $j$, take the complex line generated by $z_{j0}$. Each of its three vectors' projection errors onto that line has squared norm at most $D_j/(2h_{j0})$. The projections of $z_{j0},z_{j1}$ are uniformly real-linearly independent within the line since their norms approach one and their real overlap approaches $-1/2$ with modulus approaching one. Thus for each $l$ there are bounded real coefficients $a,b$ with
+\[
+ \mathrm i z_{jl}=a z_{j0}+b z_{j1}+e_{jl},\qquad \|e_{jl}\|^2=O(D_j).
+\]
+To obtain them, express the orthogonal projection of $\mathrm i z_{jl}$ on that line in the two projected basis vectors; all projection errors obey the stated bound. Hence the square of the imaginary part of any cross overlap is at most a fixed multiple of the two corresponding real overlap squares plus $|\Re z_{ik}^*e_{jl}|^2$. The real overlap identity bounds each real square by $O(\delta^2)+o(1)|z_{ik}^*z_{jl}|^2$, uniformly across triangles. The full frame upper bound permits summing the error squares over all $i,k$, giving $O(D_j)$ for each $j,l$. Summation and (1) therefore give
+\[
+ X\le O(d^2\delta^2)+o(1)X+O\Big(\sum_j D_j\Big)
+ \le O(d^2\delta^2)+o(1)X+O(Y). \tag{3}
+\]
+Combining (2) and (3), absorbing the $o(1)$ factors, yields $X+Y=O(d^2\delta^2)$.
+
+Finally sum the exact overlap equation across all ordered pairs of distinct triangles. It gives
+\[
+ 9d(d-1)(1-g^2)
+ =X+2g\Big(\Big\|\sum_i S_i\Big\|^2-Y\Big)
+ \le X+2gdY=O(d^3\delta^2).
+\]
+The left side is at least $9d(d-1)\delta$. Division by the strictly positive $d^2\delta$ forces $1=O(d\delta)$, impossible as $d\delta\to0$. This rules out the singular-weight case as well. Consequently no unbounded sequence of dimensions can violate the bound $3d$. The lower construction establishes the theorem.
+
+\paragraph{Scope.} This is the exact eventual maximum at fixed squared-norm cap two; it does not settle exact maxima for larger complex norm caps, the unbounded-length problem, or smaller fixed Hermitian cosines. No explicit optimized threshold or complete extremizer classification is claimed. AI-assisted exploration and verification were used; this is not a Lean or external peer-review claim.
+
+\begin{thebibliography}{9}
+\bibitem{Balla} I. Balla, Equiangular lines via matrix projection, Adv. Math. 482 (2025), 110620, \href{https://arxiv.org/abs/2110.15842}{arXiv:2110.15842}.
+\bibitem{BKS} I. Balla, F. Ku\v{c}er\'ak, X. Shu, Graph Laplacians and equioverlapping vectors, 2025, \href{https://igorballa.com/Talks/laplacians_equioverlapping.pdf}{slides}, p. 13.
+\bibitem{Wang} X. Wang, The asymptotic number of complex equiangular lines at every fixed Hermitian angle, 2026, \href{https://github.com/vexpaer/justsomepaper/releases/tag/complex-fixed-angle-equiangular-lines-v1.0.0}{v1.0.0}.
+\bibitem{boundary} X. Wang, Exact eventual cardinality at Hermitian cosine one half, 2026, \href{https://github.com/vexpaer/justsomepaper/releases/tag/complex-fixed-angle-equiangular-lines-v1.2.0}{v1.2.0}.
+\end{thebibliography}
+\end{document}

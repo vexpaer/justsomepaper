@@ -30,3 +30,7 @@ O/90 retained, provisional, same project. Exact eventual integer result now incl
 
 ## Reassessment after v1.3.0 (2026-12-29)
 O/90 retained, provisional, same project. The sharp real bounded-length coefficient is now exact to the integer, for arbitrary unequal lengths and no norm gap, with full eventual extremizer characterization. The original public bounded-length question is answered more strongly; the spectral input is prior and no new O count or automatic score increase is warranted. Smaller exact complex cosines and Zauner remain open. [Audit](real-bounded-exact/AUDIT.md).
+
+
+## Reassessment after v1.4.0 (2026-12-29)
+O/90 retained, provisional, same project. Exact 3r−3 at the first complex bounded-length transition K=2 now holds without a norm gap. The singular-weight centroid argument resolves the additional obstruction not present for equal lengths. No new O count or score inflation. Larger-cap complex integer precision and smaller fixed cosines remain unresolved. [Audit](complex-bounded-two/AUDIT.md).

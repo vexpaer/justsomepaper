@@ -26,3 +26,7 @@ The exact eventual cardinality at cosine 1/2 is now 3r−3 in full generality, w
 
 ## 2026-12-29, v1.3.0 real bounded-length continuation
 For every fixed K>1, the exact eventual real bounded-length nonunit maximum is r+1 for K<3, 2r−2 for K≥3, with equality families classified. This strengthens the Balla–Kučerák–Shu bounded-length question; not the unrelated unrestricted length problem. Weighted spectral nonconcentration by FHSZ is credited. Targeted prior-art review (including Balla–Bucić's equal-length theorem) found no equivalent bounded unequal-length theorem; priority remains provisional. [Audit](real-bounded-exact/AUDIT.md).
+
+
+## 2026-12-29, v1.4.0 complex bounded-length transition
+At fixed squared-norm cap K=2 the complex nonunit problem has eventual exact maximum 3r−3, even with arbitrary unequal lengths and tiny positive gaps. It is the complex analogue of the bounded-length direction in the 2025 Balla–Kučerák–Shu slides, not the general unbounded-length or lower-cosine problem. New targeted searches did not identify an equivalent result; provisional priority. [Audit](complex-bounded-two/AUDIT.md).

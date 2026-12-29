@@ -106,20 +106,15 @@ theorem hasSchmidtRankLe_mono {nA nB : Type*} {k₁ k₂ : ℕ} (hk : k₁ ≤ k
   refine ⟨U', V', ?_⟩
   ext i l
   symm
-  simp only [Matrix.mul_apply, U', V']
-  rw [Fin.sum_univ_add]
-  have h1 : ∑ j : Fin k₁,
-      (if hj : (Fin.castAdd r j).1 < k₁ then U i ⟨(Fin.castAdd r j).1, hj⟩ else 0) *
-      (if hj : (Fin.castAdd r j).1 < k₁ then V ⟨(Fin.castAdd r j).1, hj⟩ l else 0) =
+  rw [Matrix.mul_apply, Matrix.mul_apply, Fin.sum_univ_add]
+  have h1 : ∑ j : Fin k₁, U' i (Fin.castAdd r j) * V' (Fin.castAdd r j) l =
       ∑ j : Fin k₁, U i j * V j l := by
     refine Finset.sum_congr rfl fun j _ => ?_
-    simp [j.isLt]
-  have h2 : ∑ j : Fin r,
-      (if hj : (Fin.natAdd k₁ j).1 < k₁ then U i ⟨(Fin.natAdd k₁ j).1, hj⟩ else 0) *
-      (if hj : (Fin.natAdd k₁ j).1 < k₁ then V ⟨(Fin.natAdd k₁ j).1, hj⟩ l else 0) = 0 := by
+    simp [U', V', j.isLt]
+  have h2 : ∑ j : Fin r, U' i (Fin.natAdd k₁ j) * V' (Fin.natAdd k₁ j) l = 0 := by
     refine Finset.sum_eq_zero fun j _ => ?_
     have hnot : ¬ (Fin.natAdd k₁ j).1 < k₁ := by simp
-    simp [hnot]
+    simp [U', V', hnot]
   rw [h1, h2, add_zero]
 
 theorem hasSchmidtRankLe_local_op {nA nB : Type*} [Fintype nA] [Fintype nB]

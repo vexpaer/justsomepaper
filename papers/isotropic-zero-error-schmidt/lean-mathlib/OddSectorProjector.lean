@@ -623,7 +623,7 @@ private lemma bitBias_eq_two_mul_card_sub_five (S : Finset (Fin 4 → Bool)) (hS
         have hxf : x i = false := (Finset.mem_filter.mp hx).2
         simp [hxf]
       rw [Finset.sum_congr rfl this, Finset.sum_const]
-      simp [nsmul_eq_mul]
+      simp
     have h2 : (∑ x ∈ S.filter (fun x => ¬ (x i = false)), if x i then (-1 : ℤ) else 1) =
         - ((S.filter (fun x => ¬ (x i = false))).card : ℤ) := by
       have : ∀ x ∈ S.filter (fun x => ¬ (x i = false)), (if x i then (-1 : ℤ) else 1) = -1 := by
@@ -633,7 +633,7 @@ private lemma bitBias_eq_two_mul_card_sub_five (S : Finset (Fin 4 → Bool)) (hS
           cases h : x i <;> simp_all
         simp [hxt]
       rw [Finset.sum_congr rfl this, Finset.sum_const]
-      simp [nsmul_eq_mul]
+      simp
     rw [h1, h2]
     ring
   rw [hsum]

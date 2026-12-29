@@ -35,3 +35,6 @@ See [complex bounded-length transition](complex-bounded-two/AUDIT.md). Exact 3râ
 
 ## v1.5.0 separate internal proof audit
 See [sharp complex cap-three audit](complex-bounded-three/AUDIT.md). Eventual sharp upper and exact on infinitely many dimensions; no integer precision claim elsewhere. Complementary PSD identity, finite-exception trace budget, rank and tiny-gap arguments, exact Paley construction. 87,644 supporting checks.
+
+## v1.6.0 independent extension
+[Audit](near-cap-transition/AUDIT.md) isolates the paired-deficit identity and tiny weighted resultant. The limiting coefficient two is sharp against any bounded additive loss; exact fixed-angle cardinality remains open. 227,422 arithmetic checks and six symbolic identities. Test counts are supporting, not theorem proofs.

@@ -1,0 +1,2 @@
+227,422 exact rational/integer supporting checks and 6 symbolic identities PASS
+Analytic proof is primary; tests do not establish asymptotic quantifiers.

@@ -37,3 +37,6 @@ O/90 retained, provisional, same project. Exact 3r−3 at the first complex boun
 
 ## Reassessment after v1.5.0 (2026-12-29)
 O/90 retained, provisional, same project. The complex squared-norm cap three has a sharp eventual upper bound 4r−3, exact on infinitely many conference dimensions, and rigidity for exact-bound extremal sequences. Fixed cosine 1/3 now has stronger finite upper 4r−6, not its exact maximum. These extend the weighted proof framework without counting classical Paley matrices as novel. No new O count or score increase, no Lean. [Audit](complex-bounded-three/AUDIT.md).
+
+## Reassessment after v1.6.0 (2026-12-29)
+O/90 retained, provisional, same project. The inverse-dimension cap transition is now sharp against any bounded additive loss, and the Hadamard fixed-angle construction has one-line improvement and extension maximality. The general exact fixed cosine 1/3 remains open; not a separate O result. [Audit](near-cap-transition/AUDIT.md).

@@ -33,3 +33,6 @@ At fixed squared-norm cap K=2 the complex nonunit problem has eventual exact max
 
 ## 2026-12-29, v1.5.0 complex cap three
 Eventual upper 4r−3 for arbitrary nonunit squared norms ≤3; equality infinitely often via classical skew conference matrices and a new small-gap anchor construction. Extremal rigidity and near-cap threshold; equal norm 3 upper 4r−6. No exact all-dimension assertion. Paley conference construction explicitly credited, targeted priority search of Balla/BKS and conference literature found no equivalent cap-three upper/embedding; provisional. [Audit](complex-bounded-three/AUDIT.md).
+
+## v1.6.0 (2026-12-29)
+Targeted searches of Balla’s complex fixed-angle question, the Balla–Kučerák–Shu bounded-length question, Jedwab–Wiebe Hadamard constructions, and fixed-angle literature found no matching moving-cap bounded-loss theorem or the specific extra-line extension. Classical Hadamard/conference structures are explicitly prior; v1.0 and v1.5 are reused. Priority remains provisional, not exhaustive.

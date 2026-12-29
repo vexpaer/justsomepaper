@@ -1,6 +1,6 @@
 # The Asymptotic Number of Complex Equiangular Lines at Every Fixed Hermitian Angle
 
-**Ximing Wang · South China University of Technology · v1.5.0 · 2026-12-29**
+**Ximing Wang · South China University of Technology · v1.6.0 · 2026-12-29**
 
 For every fixed 0<α<1, let Nα^C(r) denote the largest set of complex lines with common Hermitian angle arccos(α). Put t=1/α−1. The manuscript proves
 ```
@@ -20,3 +20,6 @@ Run `python3 verify.py` for 143,863 exact rational/integer supporting checks in 
 
 ## v1.5.0: complex cap three
 The [new manuscript](complex-bounded-three/) proves the eventual upper 4r−3, attained in all sufficiently large skew-conference-admitting dimensions (infinitely many Paley orders). Exact all-dimension cardinality remains open. At equal squared norm 3, eventual upper 4r−6. Every exact-cap upper-bound extremal sequence has one small-gap vector and approximate skew-conference rigidity; cap 3−(2+ε)/(r−1) cannot attain the bound eventually. 87,644 new exact supporting checks, 4,693,526 total across six manuscripts.
+
+## v1.6.0: sharp moving cap and fixed cosine 1/3
+The [continuation](near-cap-transition/) proves divergence of the additive cardinality gap to 4(r−1) at every cap 3−(2+ε)/(r−1), ε>0, while cap 3−2/(r−1) attains 4r−3 in sufficiently large conference dimensions. The fixed-cosine lower bound improves to 4r−7 on Hadamard dimensions; this leaves a one-line gap to 4r−6 there. No all-dimension exact maximum or quantitative divergence rate is claimed. 227,422 new supporting checks, 4,920,948 total across seven manuscripts.

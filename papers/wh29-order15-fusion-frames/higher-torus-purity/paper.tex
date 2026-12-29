@@ -1,0 +1,63 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\tr}{tr}
+\title{Joint-eigenspace purity certificates for higher prime-power torus stabilizers of cyclic SICs}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For cyclic Weyl--Heisenberg SIC fiducials in odd two-prime composite dimension, we derive a rational exclusion certificate for a mixed Clifford symmetry whose first component is a nonidentity top congruence element of order $p$ while its other component has order $p^s$, $s\ge2$. The multiplicities on the second factor follow from the modulus-one trace identity alone, without a Weil-character sign assumption. A joint-rank inequality and a convex combination of two exact purity bounds exclude all such pair types in dimensions 153 and 14357, among other explicit cases. This is a scoped obstruction, not a classification of all SIC stabilizers.
+\end{abstract}
+
+Let $P=p^a$, $B=\ell^b$, $A=PB$ with distinct odd primes $p,\ell$, $a\ge2,b\ge1$. Consider a cyclic WH SIC fiducial, so $|\langle\psi,D_x\psi\rangle|^2=(A+1)^{-1}$ for every nonzero Weyl label. The projective Clifford stabilizer embeds in the symplectic group: its kernel consists of projective displacements, and no nonidentity displacement fixes the fiducial. In odd dimension use symmetric Weyl phases. For an affine implementer $D_tU_g$, nonzero overlaps at labels fixed by $g$ force $t\in\ker(g-I)^\perp=\operatorname{im}(g-I)$. Conjugation by a displacement thus removes the affine term for this individual element. These facts and the congruence-layer analysis were established in our earlier \href{https://github.com/vexpaer/justsomepaper/tree/16189ea321b09d5be0d6fe77be5993dd71b6302d/papers/wh29-order15-fusion-frames/odd-order-stabilizers}{odd-order stabilizer manuscript}, which is credited here rather than counted again as novelty.
+
+\begin{theorem}
+Suppose a stabilizing element has CRT symplectic components $K=I+p^{a-1}M$ with $0\ne M\in\mathfrak{sl}_2(\mathbb F_p)$ and $H\in\mathrm{SL}_2(\mathbb Z/\ell^b)$ of order $N=p^s$, $s\ge2$. Normalize the implementing unitaries to orders dividing $p,N$ respectively.
+Let $r_k$ denote the sizes of the quadratic phase fibres of $K$ on $\mathbb F_p^2$, including zero-sized fibres. Up to permutation they are
+\[
+\begin{cases}
+(p,\underbrace{2p,\dots,2p}_{(p-1)/2},\underbrace{0,\dots,0}_{(p-1)/2}),&\text{rank one},\\
+(2p-1,p-1,\ldots,p-1),&\text{split rank two},\\
+(1,p+1,\ldots,p+1),&\text{nonsplit rank two}.
+\end{cases}
+\]
+Write $B=Nm+\epsilon$, $\epsilon\in\{1,-1\}$ (necessarily one of these residues occurs). On the $N$ spectral labels of $H$, multiplicities are $m$ except for one label with multiplicity $m+\epsilon$.
+For a given joint eigenphase, the blocks of the reduced state on $\mathbb C^P$ have ranks bounded by
+\[
+d_k=\min(p^{a-2}r_k,m_k),
+\]
+where $(m_k)$ are the multiplicities on the $p$ matching distinct labels of $H$ (all $m$, or a single spike $m+\epsilon$). Write $J=\{k:d_k>0\}$, $Q=(P+B)/(A+1)$ and $R=(A+p^2)/(p^2(A+1))$. Necessarily
+\[
+ Q\sum_k d_k\ge1,\qquad R\sum_{k\in J}r_k\ge1,
+\]
+and for every rational $0<t<1$,
+\[
+\boxed{\quad
+\left(\sum_{k\in J}\frac1{t/d_k+(1-t)/r_k}\right)^{-1}
+\le tQ+(1-t)R.\quad}
+\]
+Violation excludes the particular type and eigenphase assignment.
+\end{theorem}
+
+\begin{proof}
+The congruence filtration modulo $\ell$ is an $\ell$-group; the reduction of $H$ has order $N$, is semisimple and lies in a split or nonsplit torus, so $N\mid(\ell-1)$ or $N\mid(\ell+1)$. Every nontrivial power has $H^j-I$ invertible. Conjugation by $U_H^j$ has trace $|\tr U_H^j|^2$ on the matrix algebra. It permutes the Weyl operator basis with precisely one fixed label, the identity. Therefore $|\tr U_H^j|=1$ for $1\le j<N$. Fourier Parseval on its $N$ eigenvalue multiplicities $n_w$ yields
+\[
+ \sum_w n_w=B,\qquad \sum_w n_w^2=(B^2+N-1)/N .
+\]
+This is the minimum possible sum of squares for integer counts of total $B=Nm\pm1$; by the elementary smoothing move $(x,y)\mapsto(x-1,y+1)$ if $x-y\ge2$, equality forces the asserted multiplicities, up to the exceptional label. No identification of that label is needed.
+
+The abelian top-layer Weyl subgroup $T=p^{a-1}(\mathbb Z/P)^2$ has $p^2$ character cells of multiplicity $p^{a-2}$. As in the previous top-layer lemma, $U_K$ is in the commuting algebra spanned by $D_T$, and the finite differences of its phase function are affine linear, arising from $Kv-v=p^{a-1}Mv$. In coordinates the translation of a character by $D_v$ is the nondegenerate symplectic pairing with $v$; the slope of its phase difference is evaluation at $Mv$. Thus its symmetric Hessian is obtained from $M$ by the invertible alternating pairing (up to a nonzero scalar and transposition), has rank equal to that of $M$, and has determinant differing from $\det M$ by a square. The discriminant has the square class of $-\det M$. The constant corresponds to a global phase; no linear term occurs in the undisplaced symmetric Weyl representative (parity sends each character to its negative and commutes with a symplectic implementer up to scalar, which is necessarily trivial here by the odd order). A shift of the global phase or a conjugating displacement only relabels the cells. The rank-one fibre counts follow from the square map, the split counts from $xy$, and nonsplit counts from the finite-field norm. Since a joint eigenvector has matched eigenspaces on the second factor and different matched labels are orthogonal, its reduced matrix is block diagonal with rank bounds $d_k$.
+
+Let $W_k$ be the trace in block $k$. Weyl orthogonality on the full local matrix algebra gives $\tr\rho^2=Q$. On the commuting subgroup $T$ Fourier Parseval gives exact cell-probability squared sum $R$. Cauchy--Schwarz within each block and each fibre yields $\sum_{J}W_k^2/d_k\le Q$ and $\sum_{J}W_k^2/r_k\le R$, with $W_k\ge0$, $\sum_J W_k=1$. Taking a convex combination and applying weighted Cauchy--Schwarz proves the boxed inequality. Taking the endpoint choices gives the other two bounds.
+\end{proof}
+
+\section*{Exact cases and scope}
+For $(p,a,\ell,b,s)=(3,2,17,1,2)$, $N=9$, $m=2$, $\epsilon=-1$. The sole type surviving the naive rank condition is split with no spike, $r=(5,2,2)$, $d=(2,2,2)$. At $t=1/5$ the boxed inequality is violated, with left-minus-right gap $1/5610$. For $(7,2,293,1,2)$ the sole surviving split no-spike pattern has $r=(13,6,\ldots,6)$, $d=(6,6,\ldots,6)$; $t=3/100$ excludes it with gap $9763/601360900$. The exact verifier enumerates the three types and all single-spike positions or no spike (some patterns equivalent under permutations); all 12 and 24 respectively are excluded. The sample uses $p=3,5,7,11,13$, the first three odd primes $\ell$ with $p^2\mid \ell^2-1$, $b=1,a=2,3,s=v_p(\ell^2-1)$. There are 792 listed patterns, 756 excluded by rank, two by the mixed certificate, and 34 retained, including dimension 171. These counts differ from counting repeated eigenphases; the verifier prints the distinct assignments used here. A grid search is used only to locate rational certificates: each positive exclusion is an exact comparison, not a floating-point bound. No full stabilizer cyclicity, higher-dimensional existence or formalization claim is made.
+
+\paragraph{Attribution.} This supplement reconstructs Gemini1 R346--R348, replacing the sign-sensitive character calculation by integer multiplicity smoothing and the single-block inequality by the simultaneous weighted certificate. The pure-top-layer and joint reduction injection are direct consequences of our earlier odd-order manuscript and are not new claims. See Bos and Waldron, \emph{SICs and the elements of order three in the Clifford group}, J. Phys. A 52 (2019), 105301, DOI \href{https://doi.org/10.1088/1751-8121/aafff3}{10.1088/1751-8121/aafff3}; Appleby, \emph{SIC-POVMs and the extended Clifford group}, J. Math. Phys. 46 (2005). AI-assisted research; not peer reviewed or Lean verified.
+\end{document}

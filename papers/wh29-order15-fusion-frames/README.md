@@ -182,3 +182,7 @@ Centered prime-order kernel, exact covariance/Gauss reduction and cyclotomic tor
 
 [PDF](odd-prime-order-crt-capacity/paper.pdf) · [TeX](odd-prime-order-crt-capacity/paper.tex) · [Verification](odd-prime-order-crt-capacity/). Gemini1 G1-01 R322–R326, independently corrected identity kernel proof and unified active/identity CRT decomposition for all odd dimensions and displaced exact-covariance Cliffords. 148,392 matrices, 1,238 order-p cases, 6,160 floor checks. Canonical order-3 classification credited to prior literature; no full SIC or cyclicity proof, no even-dimensional extension. Parent E/89 unchanged; unformalized.
 
+
+## Higher prime-power torus purity (R346–348)
+
+[PDF](higher-torus-purity/paper.pdf) · [TeX](higher-torus-purity/paper.tex) · [Audit and exact replay](higher-torus-purity/). Joint Schmidt-rank and simultaneous block/cell purity obstructions; exact all-type exclusions at A=153 and A=14357, no full cyclicity claim. Unformalized.

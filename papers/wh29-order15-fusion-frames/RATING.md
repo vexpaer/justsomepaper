@@ -112,3 +112,7 @@ All non-scalar diagonal Cliffords (including affine quadratic phases, even and c
 
 [PDF](odd-prime-order-crt-capacity/paper.pdf) · [TeX](odd-prime-order-crt-capacity/paper.tex) · [Verification](odd-prime-order-crt-capacity/). Gemini1 G1-01 R322–R326, independently corrected identity kernel proof and unified active/identity CRT decomposition for all odd dimensions and displaced exact-covariance Cliffords. 148,392 matrices, 1,238 order-p cases, 6,160 floor checks. Canonical order-3 classification credited to prior literature; no full SIC or cyclicity proof, no even-dimensional extension. Parent E/89 unchanged; unformalized.
 
+
+## December 29 — Higher prime-power torus purity
+
+[Proof](higher-torus-purity/paper.pdf) and [exact replay](higher-torus-purity/): 792 labelled spectral assignments, 756 rank exclusions, 2 combined purity exclusions and 34 retained. All scoped A=153 and A=14357 patterns excluded, A=171 remains open. Gemini1 contribution R346–348, independently audited. Parent E/89 remains unchanged; no Lean or global cyclicity claim.

@@ -32,3 +32,7 @@ Independent repair of Gemini1 R282: for an odd dimension d=AQ, Q=q^e the full la
 ## Centered prime-order multiphase capacity (R297–301) — December 27, 2026
 
 See [scope and references](prime-order-multiphase-capacity/PRIORITY.md) and [manuscript](prime-order-multiphase-capacity/paper.pdf). Centered prime-order kernel, exact covariance/Gauss reduction and cyclotomic torus bounds; p=3 nonprincipal and principal cases distinguished, no universal cyclicity. Five frozen verifiers, 28,680 exact coefficient checks and 7,020 independent modes. E/89 retained. Priority remains provisional, scoped to the explicitly proved results.
+
+## Higher prime-power torus purity — December 29, 2026
+
+[Audit](higher-torus-purity/AUDIT.md): Gemini1 R346–348 independently reconstructed, higher-order regular torus multiplicities via exact trace-modulus and integer smoothing; combined two-purity rational certificates. The joint reduction injection follows from earlier odd-order-stabilizers and is not new. No equivalent found in targeted literature or repo search; provisional scoped novelty only.

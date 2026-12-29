@@ -79,13 +79,13 @@ jobs:
               sys.exit(1)
           allowed = {'propext', 'Classical.choice', 'Quot.sound'}
           count = 0
-          for m in re.finditer(r"'([^']+)' (does not depend on any axioms|depends on axioms: \[([^\]]*)\])", audit):
+          for m in re.finditer(r"'([^']+)' (does not depend on any axioms|depends on axioms: \[([^\]]*)\\])", audit):
               count += 1
               if m.group(3) is not None:
                   bad = {a.strip() for a in m.group(3).split(',') if a.strip()} - allowed
                   if bad:
                       print(f"ERROR: non-standard axioms {bad} in {m.group(1)}", file=sys.stderr)
                       sys.exit(1)
-          assert count >= 45, f"Expected >= 45 audited theorems, got {count}"
+          assert count >= 54, f"Expected >= 54 audited theorems, got {count}"
           print(f"OK: {count} audited theorems, 0 banned tokens, 0 warnings, standard axioms only.")
           EOF

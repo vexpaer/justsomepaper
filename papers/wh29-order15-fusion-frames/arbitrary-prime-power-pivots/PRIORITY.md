@@ -1,0 +1,9 @@
+# Priority and audit
+
+The source R233 odd-abelianity and pure-local exclusions (1563cc27a198d0d1374f8896bda58231c3d121a4), R239 fixed-label twirl (347fe98b3621b2019abcb1309ab85ae22f46ee4a) and R289 local multicoset duals (04c8655dd3ebb28838d5a4033d5e2acd3b602d0c) are existing Wang results.
+
+Yue Ma's [PC-90950 submission #13390](https://github.com/OpenRSI-Foundation/physics-commons/issues/13390), posted 2026-12-29 06:19 UTC, [pinned source](https://github.com/yuema137/physics-commons-tasks/tree/3bb270c73582a06c966169f1041302126678be0d/results/pc-090950-sic-inactive), gives the complementary-character kernel before the twirl and arbitrary-pivot ratio 2.4 (or 7.2 if 3|D). His paper credits Wang R233, R239, R272–R274 and submissions #10114/#10133. It is pending review, not accepted at the time of this supplement. The p-Sylow part here explicitly uses Ma's idea. No priority is claimed on his window. In the stated p_min(D)≥5 or ≥11 windows this supplement independently proves the remaining arbitrary-pivot kernel reduction and transfers the previously certified R289 dual bounds, extending to 2.845 or 2.950. No claim in the small-prime or even regimes of Ma's result.
+
+The full prior R289 Fourier/local dual certificate was rerun unmodified at its pinned public commit, all four threshold and 18 finite checks passed; replay output available as prior-r289-replay.json. The new analytic reduction needs only monotone convex comparisons, order-three local centering, and R233/R239; no new numerical threshold fitting. Exact rational verifier checks 9,514 grouped assertions including 90 dimension pairs beyond 2.4 where the old largest-prime criterion fails. Nonvacuity proof by irrational log density is analytic; no existence of SICs implied.
+
+No final unrestricted cyclicity, toral order, external acceptance, or Lean claim. Existing parent E/89 unchanged, with the original scoped results and priority caveats retained.

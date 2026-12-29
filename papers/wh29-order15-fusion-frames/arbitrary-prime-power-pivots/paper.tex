@@ -1,0 +1,76 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\title{Arbitrary prime-power pivots in odd Clifford stabilizer bounds}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 29, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We remove the largest-prime restriction from two previously certified cyclicity windows for odd-dimensional WH SIC stabilizers. If a full prime-power factor $L=p^e$, $p\ge5$, has coprime complement $D$ with prime factors at least five, then all odd-order stabilizer subgroups are cyclic for $D\ge10^8$ and $D/L\le2.845$, or for $D\ge10^{12}$ and $D/L\le2.950$ when the primes of $D$ are at least eleven. The pivot need not be the largest prime or prime power. The proof combines our earlier local multicoset quadratic dual certificates with a complementary-character-kernel argument published by Yue Ma on December 29. No unrestricted cyclicity claim or toral order assertion is made.
+\end{abstract}
+\section{Statement and previous results}
+Consider a rank-one cyclic Weyl--Heisenberg SIC fiducial in dimension $d=LD$, with $L=p^e$, $p\ge5$ prime, $e\ge1$, $(p,D)=1$, and $p_{\min}(D)\ge5$. A stabilizer below means a projective unitary Clifford stabilizer of the fiducial. The label representation is faithful: a fixed Weyl label has its displacement fixed exactly, because its expectation is nonzero, and fixing all label operators implies scalar action. We use the earlier odd abelianity theorem R233, its pure-local order-$p$ exclusions on $p^e$ for $p\ge5$, and the fixed-label twirl estimate R239. These are previous results and are not claimed anew.
+
+\begin{theorem}
+Suppose one of the following:
+\[
+\begin{array}{ll}
+D\ge10^8, & D/L\le 569/200,\\
+D\ge10^{12},\quad p_{\min}(D)\ge11, & D/L\le59/20 .
+\end{array}
+\]
+Then every odd-order stabilizer subgroup is cyclic. The prime $p$ may be smaller than some prime divisor of $D$, and $L$ need not be the largest prime power.
+\end{theorem}
+
+Ma's independently posted partial result, Physics Commons issue \#13390, December 29, gives arbitrary-pivot windows $4\le D\le L$, or $D\ge1024$ with $D/L\le12c/5$ where $c=3$ for $3\mid D$ and $1$ otherwise. It uses a complementary-character kernel to eliminate large elementary abelian $p$-subgroups. Here $c=1$; our new range improves its arbitrary-pivot upper ratio $2.4$ to the prior strongest certified local ratios $2.845$ and $2.950$. We explicitly credit Ma's published method for the $p$-subgroup step. We do not claim the range $D/L\le2.4$ anew, nor cover small complementary primes as in Ma's result.
+
+\section{Injectivity on the pivot factor}
+For a prime-order stabilizer element of order $\ell$, write $F$ for its label action, $K=|\ker(F-I)|$, $R=d^2/K$ and $x=\sqrt R$. Normalize its lift $U$ so the fixed fiducial has eigenvalue one and $U^\ell=I$; the multiplicity $m$ of that eigenspace satisfies the fixed-label twirl estimates
+\[
+1+1/d\le(m/d)(1+R/d),\qquad m/d\le\frac{1+(\ell-1)/\sqrt R}{\ell}.
+\tag{1}
+\]
+Indeed the average of the fiducial projector over the $K$ fixed Weyl labels has rank at most $m$ and purity $(1+d/K)/(d+1)$, from the SIC pairwise overlaps. Each nonidentity power of $U$ has absolute trace $\sqrt K$, since its conjugation trace in the Weyl basis is $K$ (fixed labels have phase one). Averaging powers yields the latter inequality.
+
+Let $H$ be an odd-order stabilizer subgroup. If the kernel of its projection to the full $L$ label factor is nontrivial, take a prime-order element in it. Its nonidentity action is on $D$ only, so $R$ divides $D^2$ and is bigger than one. Hence $2\le x\le D$. If $\ell\ge5$, (1) implies
+\[
+5(1+1/d)\le (1+4/x)(1+x^2/d).
+\]
+The right-hand side is convex for $x>0$. At $x=2$ it is $3(1+4/d)<5$, and at $x=D$ it is $(1+4/D)(1+D/L)<5$ throughout both stated windows. Thus no such element exists.
+
+For $\ell=3$, every nontrivial local component on a prime-power factor of $D$ has order three, injects under reduction modulo its prime, and has $F-I$ invertible (the determinant-one semisimple eigenvalues have no eigenvalue one). If any factor is inactive, its dimension is at least five, whence $x\le D/5$. The analogous convex inequality
+\[
+3(1+1/d)\le(1+2/x)(1+x^2/d)
+\]
+fails at both endpoints $2,D/5$: the respective expressions are $2(1+4/d)$ and $(1+10/D)(1+D/(25L))$, both strictly less than three. The only remaining case is order three active on every factor of $D$.
+
+For that case the earlier R289 dual proof applies without a largest-prime assumption. In detail, the order-three local action has $F-I$ invertible, so the affine phase can be centered by a displacement. Since the global element is trivial on $L$, the local reduced density matrix on $D$ is supported on one eigenvalue of the normalized local lift. Its nonidentity Weyl expectations have modulus $(DL+1)^{-1/2}$. These are precisely the local hypotheses in R289 after its separate global reduction. R289 constructs a Hermitian Weyl-symbol dual equal to the identity on each of the three eigenspaces, and bounds its coefficient histogram $B_D$ by exact trigonometric certificates. The necessary inequality for any such eigenspace is
+\[
+1-1/D <\sqrt{D/L}\, B_D.
+\]
+The pinned R289 certificates strictly contradict this inequality for all three eigenspaces in the two windows of the theorem. Their local formulas and histogram bound depend only on $D$, its least prime, and the ratio $D/L$, not on which prime divides $L$. In particular the original global-largest-prime hypothesis was used to obtain the active order-three kernel reduction, which has just been proved here for an arbitrary pivot. The original cutoff comparisons are unchanged. Thus $H$ injects into the full $L$ label group.
+
+\section{The pivot Sylow and non-pivot Sylows}
+By R233 $H$ is abelian. Every prime-to-$p$ Sylow injects into $\mathrm{SL}_2(\mathbb F_p)$, since the congruence kernel is a $p$-group. A nontrivial such Sylow centralizes one of its prime-order elements, which has distinct eigenlines; it therefore lies in a cyclic torus. Thus every prime-to-$p$ Sylow is cyclic.
+
+For the $p$-Sylow, use Ma's complementary-character idea, given here directly to specify its assumptions. If the $p$-Sylow is noncyclic, it contains $E=C_p^2$. Projection to the complementary label factors is injective on $E$: otherwise a nontrivial order-$p$ element supported only on $L$ contradicts R233 (prime case, top layer, and the no-lift lemma for $p\ge5$). On a complementary factor $q^f$ the image of $E$ is cyclic, since the reduction kernel is a $q$-group and its semisimple image has distinct eigenlines. A nontrivial image forces $p\mid q\pm1$ and therefore $q\ge2p-1$. At least two distinct prime-power factors must be active for $E$, and the largest active factor is strictly bigger than $2p$ (there cannot be two distinct odd primes in $[2p-1,2p]$).
+
+Choose a nonzero element of $E$ killing the character on that largest active factor. Let $B$ be the product of the other factors on which this element acts nontrivially, and $C=D/B$. Then $B\ge2p-1$, $C>2p$. On $L$ an order-$p$ local action has image size at most $p^2$ for $F-I$ (identity or a prime-level unipotent, or a top congruence-layer element when $e\ge2$, by the R233 congruence lemmas). The inactive factors contribute no image, while active complementary factors contribute their squared dimensions. Hence
+\[
+ B^2\le R\le p^2B^2,\qquad
+ m/d\le\frac{1+(p-1)/B}{p}<\frac{3}{2p}.
+\]
+Using (1),
+\[
+\frac{2p}{3}-1 <\frac{R}{d}\le\frac{p^2 D}{LC^2},
+\qquad
+\frac DL>4(2p/3-1)\ge 28/3.
+\]
+This contradicts either $D/L\le2.845$ or $D/L\le2.950$. So the $p$-Sylow is cyclic as well. The product of cyclic Sylows of a finite abelian group is cyclic. This proves the theorem. 
+
+The additional arbitrary-pivot window is nonvacuous. For example choose $L=7^e$, $D=13^a29^a$; the logarithm $\log_7(377)$ is irrational, so density modulo one gives infinitely many $(a,e)$ with $2.4<D/L<2.845$. The largest prime is 29, but the ratio of its cofactor to $29^a$ equals $13^a L/29^a$, which grows without bound along such pairs. Thus neither the old largest-prime window nor Ma's $2.4$ arbitrary-pivot window yields this conclusion. Both complementary primes satisfy the stronger least-prime condition as well. This example is a dimension-family assertion, not an existence statement for SICs.
+
+\paragraph{References and scope.}
+Wang R233 odd order stabilizer theorem (pinned 1563cc27a198), R239 fixed-label twirl (347fe98b3621), and R289 local quadratic duals (04c8655dd3eb), all in the public JustSomePaper repository. Ma, \emph{Killing a complementary character before the fixed-label twirl}, Physics Commons \#13390, posted December 29, 2026, pinned materials 3bb270c73582 (full immutable references in PRIORITY.md); review pending. This is an independently derived combination that strengthens the arbitrary-pivot window; Ma's technique is credited and priority for his result is unaffected. No general cyclicity, SIC existence, toral order, Lean or external review is claimed.
+\end{document}

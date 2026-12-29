@@ -1,0 +1,2 @@
+Arbitrary-pivot exact checks: 9514
+Nonvacuity pairs (a,e) in 1<=a<1000: 90 first: [(10, 30), (11, 33), (30, 91), (31, 94), (51, 155)]

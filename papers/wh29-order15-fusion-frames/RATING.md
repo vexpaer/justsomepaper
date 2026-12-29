@@ -116,3 +116,7 @@ All non-scalar diagonal Cliffords (including affine quadratic phases, even and c
 ## December 29 — Higher prime-power torus purity
 
 [Proof](higher-torus-purity/paper.pdf) and [exact replay](higher-torus-purity/): 792 labelled spectral assignments, 756 rank exclusions, 2 combined purity exclusions and 34 retained. All scoped A=153 and A=14357 patterns excluded, A=171 remains open. Gemini1 contribution R346–348, independently audited. Parent E/89 remains unchanged; no Lean or global cyclicity claim.
+
+## December 29 — Arbitrary prime-power pivot extension
+
+[Evidenced refinement](arbitrary-prime-power-pivots/PRIORITY.md). The established E/89 parent rating is retained; two scoped local dual windows extend to arbitrary pivots using Ma's credited prior character-kernel method and independent injectivity reduction. This is a mathematical advance but not unrestricted cyclicity or a new independent O admission. No Lean or external validation.

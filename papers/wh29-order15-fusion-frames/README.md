@@ -190,3 +190,7 @@ Centered prime-order kernel, exact covariance/Gauss reduction and cyclotomic tor
 ## Split-factor valuation staircase (corrected R364)
 
 [PDF](split-factor-valuation-staircase/paper.pdf) · [TeX](split-factor-valuation-staircase/paper.tex) · [Independent verifier and scope](split-factor-valuation-staircase/). Gemini1 R364, independently corrected and strengthened: free-factor-only denominator bound, sign-consistent normalized lift, extra Gauss factor in the Mellin error, all-mode staircase under one sufficient threshold. 853,856 exact modular checks; local E/88, parent E/89 unchanged. Conditional, not full cyclicity or SIC existence. Unformalized.
+
+## Arbitrary prime-power pivot cyclicity windows
+
+[PDF](arbitrary-prime-power-pivots/paper.pdf) · [TeX](arbitrary-prime-power-pivots/paper.tex) · [audit and verification](arbitrary-prime-power-pivots/). The R289 local duals extend to an arbitrary full p^e pivot, p≥5, with complementary least prime ≥5 and D≥10^8, D/L≤2.845, or least prime ≥11 and D≥10^12, D/L≤2.950. Ma's Dec29 complementary-character argument (#13390) credited; his 2.4 arbitrary-pivot window is improved only in these stricter complementary-prime/cutoff ranges. 9,514 exact rational checks, 90 concrete dimension pairs, prior Fourier certificate replay passed. Parent E/89 unchanged, no unrestricted cyclicity or Lean.

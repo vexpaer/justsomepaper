@@ -16,7 +16,8 @@ permissions:
   contents: read
 
 jobs:
-  lean-mathlib-build-and-audit:\n    runs-on: ubuntu-24.04
+  lean-mathlib-build-and-audit:
+    runs-on: ubuntu-24.04
     timeout-minutes: 120
     defaults:
       run:

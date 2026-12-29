@@ -11,6 +11,7 @@ import FinitePPT
 import Penultimate
 import BernsteinBox
 import LOCCSchmidt
+import TwoFactorBellSat
 
 #print axioms IsotropicZeroErrorSchmidt.Mathlib.bellProj_hermitian
 #print axioms IsotropicZeroErrorSchmidt.Mathlib.bellProj_trace
@@ -185,3 +186,18 @@ import LOCCSchmidt
 #print axioms IsotropicZeroErrorSchmidt.LOCCSchmidt.isSchmidtNumberLe_mono
 #print axioms IsotropicZeroErrorSchmidt.LOCCSchmidt.isSchmidtNumberLe_convex
 #print axioms IsotropicZeroErrorSchmidt.LOCCSchmidt.isSchmidtNumberLe_sep_kraus
+
+#print axioms IsotropicZeroErrorSchmidt.TwoFactorBellSat.binaryDiagram_row_sum_eq_col_sum
+#print axioms IsotropicZeroErrorSchmidt.TwoFactorBellSat.binaryDiagram_col_sum_le_ferrers_prefix
+#print axioms IsotropicZeroErrorSchmidt.TwoFactorBellSat.ferrers_prefix_col_sum_eq
+#print axioms IsotropicZeroErrorSchmidt.TwoFactorBellSat.product_slice_k_cube_sub_Cmin_Rmax
+#print axioms IsotropicZeroErrorSchmidt.TwoFactorBellSat.product_slice_Cmin_mul_Rmax_le_k_cube
+#print axioms IsotropicZeroErrorSchmidt.TwoFactorBellSat.product_slice_auto_q_lower_bound
+#print axioms IsotropicZeroErrorSchmidt.TwoFactorBellSat.qubitQudit_f_row_bounds
+#print axioms IsotropicZeroErrorSchmidt.TwoFactorBellSat.qubitQudit_f_convex
+#print axioms IsotropicZeroErrorSchmidt.TwoFactorBellSat.qubitQudit_lower_q_identity
+#print axioms IsotropicZeroErrorSchmidt.TwoFactorBellSat.qubitQudit_lower_q_bound
+#print axioms IsotropicZeroErrorSchmidt.TwoFactorBellSat.qubitQudit_lower_p_bound
+#print axioms IsotropicZeroErrorSchmidt.TwoFactorBellSat.qubitQudit_chord_even_iff
+#print axioms IsotropicZeroErrorSchmidt.TwoFactorBellSat.qubitQudit_chord_odd_iff
+#print axioms IsotropicZeroErrorSchmidt.TwoFactorBellSat.four_qubit_rank5_saturation_cutoff

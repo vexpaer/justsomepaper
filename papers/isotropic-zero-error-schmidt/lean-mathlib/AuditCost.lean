@@ -1,6 +1,7 @@
 import IsotropicCost
 import FourCopyNearBell
 import RankFiveFourToSix
+import BellOverlap
 
 #print axioms IsotropicZeroErrorSchmidt.Mathlib.bellProj_hermitian
 #print axioms IsotropicZeroErrorSchmidt.Mathlib.bellProj_trace
@@ -74,3 +75,12 @@ import RankFiveFourToSix
 #print axioms IsotropicZeroErrorSchmidt.RankFiveFourToSix.n6_moment_row4_exact
 #print axioms IsotropicZeroErrorSchmidt.RankFiveFourToSix.n6_moment_row5_exact
 #print axioms IsotropicZeroErrorSchmidt.RankFiveFourToSix.n6_moment_row6_exact
+
+#print axioms IsotropicZeroErrorSchmidt.BellOverlap.bellProj_quad_eq
+#print axioms IsotropicZeroErrorSchmidt.BellOverlap.bellProj_quad_nonneg
+#print axioms IsotropicZeroErrorSchmidt.BellOverlap.compl_bellProj_quad_nonneg
+#print axioms IsotropicZeroErrorSchmidt.BellOverlap.isoState_quad_nonneg
+#print axioms IsotropicZeroErrorSchmidt.BellOverlap.bell_overlap_eq_trace_norm_sq
+#print axioms IsotropicZeroErrorSchmidt.BellOverlap.trace_mul_norm_sq_le_card_mul_frobenius
+#print axioms IsotropicZeroErrorSchmidt.BellOverlap.bell_overlap_le_rank_div_dim
+#print axioms IsotropicZeroErrorSchmidt.BellOverlap.bell_overlap_ensemble_le_rank_div_dim

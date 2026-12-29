@@ -325,31 +325,36 @@ theorem phase4_quad_sum {d : ℕ} (i j i' j' : Fin d) :
       rcases mul_eq_zero.mp hsub with h1 | h2
       · exfalso; exact hne (sub_eq_zero.mp h1).symm
       · exact h2
+    have hI1 : Complex.I ≠ 1 := by
+      intro h; have := congr_arg Complex.im h; simp at this
+    have hmI1 : -Complex.I ≠ 1 := by
+      intro h; have := congr_arg Complex.im h; simp at this
+    have hm1 : (-1 : ℂ) ≠ 1 := by norm_num
     by_cases hij : i = j
     · subst hij
       have hne' : i' ≠ j' := fun h => hmatch (Or.inl ⟨rfl, h⟩)
       apply hkill i'
       by_cases hii' : i = i'
       · subst hii'
-        simp [hne'.symm, Complex.I_sq]
-      · simp [hii', hne']
+        simp [hne'.symm, hmI1]
+      · simp [hii', hne'.symm, hmI1]
     · by_cases hii' : i = i'
       · subst hii'
         have hne' : j ≠ j' := fun h => hmatch (Or.inr ⟨rfl, h⟩)
         apply hkill j
         by_cases hji : j = i
         · exact absurd hji.symm hij
-        · simp [hij, hne'.symm]
+        · simp [hij, hne'.symm, hmI1]
       · apply hkill i
         by_cases hij' : i = j'
         · subst hij'
           have h1 : j ≠ i := Ne.symm hij
           have h2 : i' ≠ i := Ne.symm hii'
-          simp [h1, h2, Complex.I_sq]
+          simp [h1, h2, hm1]
         · have h1 : j ≠ i := Ne.symm hij
           have h2 : i' ≠ i := Ne.symm hii'
           have h3 : j' ≠ i := Ne.symm hij'
-          simp [h1, h2, h3]
+          simp [h1, h2, h3, hI1]
 
 /-- Primitive `d`-th root of unity `exp(2πi / d)`. -/
 noncomputable def omega (d : ℕ) : ℂ :=
@@ -367,7 +372,7 @@ private lemma star_omega_pow (d n : ℕ) :
     star (omega d ^ n) = Complex.exp (-((2 * Real.pi * (n : ℝ) / (d : ℝ) : ℝ) * Complex.I)) := by
   rw [omega_pow_eq, Complex.star_def, ← Complex.exp_conj]
   congr 1
-  simp [Complex.conj_ofReal]
+  simp [Complex.conj_ofReal, map_ofNat]
 
 private lemma star_omega_mul_omega (d n : ℕ) :
     star (omega d ^ n) * omega d ^ n = 1 := by
@@ -487,8 +492,9 @@ theorem dftSeed_properties {d k : ℕ} (hk : 0 < k) (hk_le : k ≤ d) :
         (dftIsoA d k)ᴴ r₁ a * dftIsoA d k a r₂ =
         ((1 / (d : ℝ) : ℝ) : ℂ) * (star (omega d ^ (r₁.1 * a.1)) * omega d ^ (r₂.1 * a.1)) := by
       intro a
-      simp only [Matrix.conjTranspose_apply, dftIsoA, star_mul, Complex.star_def,
-        Complex.conj_ofReal]
+      rw [Matrix.conjTranspose_apply]
+      dsimp only [dftIsoA]
+      rw [star_mul, Complex.star_def, Complex.conj_ofReal, ← Complex.star_def]
       calc
         star (omega d ^ (r₁.1 * a.1)) * ((1 / Real.sqrt (d : ℝ) : ℝ) : ℂ) *
             (((1 / Real.sqrt (d : ℝ) : ℝ) : ℂ) * omega d ^ (r₂.1 * a.1))
@@ -507,22 +513,21 @@ theorem dftSeed_properties {d k : ℕ} (hk : 0 < k) (hk_le : k ≤ d) :
         (dftIsoB d k)ᴴ r₁ b * dftIsoB d k b r₂ =
         ((1 / (d : ℝ) : ℝ) : ℂ) * (star (omega d ^ (r₂.1 * b.1)) * omega d ^ (r₁.1 * b.1)) := by
       intro b
-      simp only [Matrix.conjTranspose_apply, dftIsoB, star_mul, star_star, Complex.star_def,
-        Complex.conj_ofReal]
+      rw [Matrix.conjTranspose_apply]
+      dsimp only [dftIsoB]
+      rw [star_mul, star_star, Complex.star_def, Complex.conj_ofReal]
       calc
         omega d ^ (r₁.1 * b.1) * ((1 / Real.sqrt (d : ℝ) : ℝ) : ℂ) *
-            (((1 / Real.sqrt (d : ℝ) : ℝ) : ℂ) * (starRingEnd ℂ) (omega d ^ (r₂.1 * b.1)))
+            (((1 / Real.sqrt (d : ℝ) : ℝ) : ℂ) * star (omega d ^ (r₂.1 * b.1)))
             = (((1 / Real.sqrt (d : ℝ) : ℝ) : ℂ) * ((1 / Real.sqrt (d : ℝ) : ℝ) : ℂ)) *
-              (star (omega d ^ (r₂.1 * b.1)) * omega d ^ (r₁.1 * b.1)) := by
-              rw [Complex.star_def]; ring
+              (star (omega d ^ (r₂.1 * b.1)) * omega d ^ (r₁.1 * b.1)) := by ring
         _ = _ := by rw [hsqrt_sq]
     simp_rw [hterm]
     rw [← Finset.mul_sum, dft_orthogonality hk_le r₂ r₁]
-    split_ifs with h1 h2
-    · push_cast; field_simp [hd_ne]
-    · exact absurd h1.symm h2
-    · exact absurd h2.symm h1
-    · simp
+    by_cases h12 : r₁ = r₂
+    · subst h12; simp only [↓reduceIte]; push_cast; field_simp [hd_ne]
+    · have h21 : r₂ ≠ r₁ := Ne.symm h12
+      simp [h12, h21]
   have hrank : HasSchmidtRankLe k (dftSeed d k) :=
     ⟨dftIsoA d k * Matrix.diagonal (fun _ : Fin k => ((Real.sqrt (1 / (k : ℝ)) : ℝ) : ℂ)),
       (dftIsoB d k)ᵀ, rfl⟩
@@ -554,10 +559,13 @@ theorem dftSeed_properties {d k : ℕ} (hk : 0 < k) (hk_le : k ≤ d) :
     congr 1
     rw [Real.sqrt_div zero_le_one, Real.sqrt_one]
     have hksq : Real.sqrt (k : ℝ) ≠ 0 := (Real.sqrt_pos.mpr hkR_pos).ne'
-    have hk_sq : (k : ℝ) = Real.sqrt (k : ℝ) * Real.sqrt (k : ℝ) :=
-      (Real.mul_self_sqrt hkR_pos.le).symm
-    conv_lhs => rw [hk_sq]
-    field_simp [hksq]
+    have hmul : (k : ℝ) * (1 / Real.sqrt (k : ℝ)) = Real.sqrt (k : ℝ) := by
+      field_simp [hksq]
+      exact (Real.mul_self_sqrt hkR_pos.le).symm
+    calc
+      (k : ℝ) * (1 / Real.sqrt (k : ℝ) / (d : ℝ))
+          = ((k : ℝ) * (1 / Real.sqrt (k : ℝ))) / (d : ℝ) := by ring
+      _ = Real.sqrt (k : ℝ) / (d : ℝ) := by rw [hmul]
   have hfrob : ∑ a : Fin d, ∑ b : Fin d, ‖dftSeed d k a b‖ ^ 2 = 1 := by
     have htr : Matrix.trace ((dftSeed d k)ᴴ * dftSeed d k) = 1 := by
       unfold dftSeed
@@ -627,7 +635,7 @@ theorem oneWayLOCC_convex {dA dB k : ℕ}
         | Sum.inl i => (((Real.sqrt (1 - t) : ℝ) : ℂ) • M₁ i)ᴴ *
             (((Real.sqrt (1 - t) : ℝ) : ℂ) • M₁ i)
         | Sum.inr j => (((Real.sqrt t : ℝ) : ℂ) • M₂ j)ᴴ *
-            (((Real.sqrt t : ℝ) : ℂ) • M₂ j)) (fun _ => by dsimp only [M])]
+            (((Real.sqrt t : ℝ) : ℂ) • M₂ j)) (fun idx => by dsimp only [M]; cases e idx <;> rfl)]
     rw [Fintype.sum_sum_type]
     have hA1 : ∀ i : Fin m₁,
         (((Real.sqrt (1 - t) : ℝ) : ℂ) • M₁ i)ᴴ * (((Real.sqrt (1 - t) : ℝ) : ℂ) • M₁ i) =
@@ -660,7 +668,7 @@ theorem oneWayLOCC_convex {dA dB k : ℕ}
             bellProj k * (rectKronOp (((Real.sqrt (1 - t) : ℝ) : ℂ) • M₁ i) (W₁ i))ᴴ
         | Sum.inr j => rectKronOp (((Real.sqrt t : ℝ) : ℂ) • M₂ j) (W₂ j) *
             bellProj k * (rectKronOp (((Real.sqrt t : ℝ) : ℂ) • M₂ j) (W₂ j))ᴴ)
-        (fun _ => by dsimp only [M, W])]
+        (fun idx => by dsimp only [M, W]; cases e idx <;> rfl)]
     rw [Fintype.sum_sum_type]
     have hsmul_kron : ∀ (c : ℂ) (A : Matrix (Fin dA) (Fin k) ℂ) (B : Matrix (Fin dB) (Fin k) ℂ),
         rectKronOp (c • A) B = c • rectKronOp A B := fun c A B => by
@@ -809,6 +817,51 @@ private lemma pairUnitary_isometry {d : ℕ} (hd : 2 ≤ d) (ζ : ℂ)
             simp [Matrix.conjTranspose_apply, pairUnitary, hr10, hr11, hx]
           · intro hx; exact absurd (Finset.mem_univ r₁) hx
 
+/-- Helper: 4-phase average of the anti-correlated pair product state. -/
+private lemma pairUnitary_phase4_sum {d : ℕ} (hd_pos : 0 < d) (a b a' b' : Fin d) :
+    (∑ c : Fin 4,
+      (pairUnitary d (phase4 c) a ⟨0, hd_pos⟩ *
+        pairUnitary d (-star (phase4 c)) b ⟨0, hd_pos⟩) *
+      star (pairUnitary d (phase4 c) a' ⟨0, hd_pos⟩ *
+        pairUnitary d (-star (phase4 c)) b' ⟨0, hd_pos⟩)) =
+    if a.1 = 0 ∧ b.1 = 0 ∧ a'.1 = 0 ∧ b'.1 = 0 then 1
+    else if a.1 = 1 ∧ b.1 = 1 ∧ a'.1 = 1 ∧ b'.1 = 1 then 1
+    else if a.1 = 0 ∧ b.1 = 0 ∧ a'.1 = 1 ∧ b'.1 = 1 then -1
+    else if a.1 = 1 ∧ b.1 = 1 ∧ a'.1 = 0 ∧ b'.1 = 0 then -1
+    else if a.1 = 0 ∧ b.1 = 1 ∧ a'.1 = 0 ∧ b'.1 = 1 then 1
+    else if a.1 = 1 ∧ b.1 = 0 ∧ a'.1 = 1 ∧ b'.1 = 0 then 1
+    else 0 := by
+  have hsq : (((Real.sqrt 2 : ℝ) : ℂ)⁻¹) ^ 4 = (1 / 4 : ℂ) := by
+    have h2 : (((Real.sqrt 2 : ℝ) : ℂ)⁻¹) ^ 2 = (1 / 2 : ℂ) := by
+      rw [inv_pow, ← Complex.ofReal_pow, Real.sq_sqrt (by positivity)]
+      norm_num
+    calc
+      (((Real.sqrt 2 : ℝ) : ℂ)⁻¹) ^ 4 = ((((Real.sqrt 2 : ℝ) : ℂ)⁻¹) ^ 2) ^ 2 := by ring
+      _ = (1 / 2 : ℂ) ^ 2 := by rw [h2]
+      _ = (1 / 4 : ℂ) := by norm_num
+  have hI4 : Complex.I ^ 4 = 1 := by
+    calc
+      Complex.I ^ 4 = (Complex.I ^ 2) ^ 2 := by ring
+      _ = 1 := by rw [Complex.I_sq]; ring
+  by_cases ha0 : a.1 = 0 <;> by_cases ha1 : a.1 = 1 <;>
+    by_cases hb0 : b.1 = 0 <;> by_cases hb1 : b.1 = 1 <;>
+    by_cases ha'0 : a'.1 = 0 <;> by_cases ha'1 : a'.1 = 1 <;>
+    by_cases hb'0 : b'.1 = 0 <;> by_cases hb'1 : b'.1 = 1 <;>
+    (try omega) <;>
+    simp only [ha0, ha1, hb0, hb1, ha'0, ha'1, hb'0, hb'1, pairUnitary,
+      ↓reduceIte, and_true, and_false, true_and, false_and, mul_zero, zero_mul,
+      star_zero, Finset.sum_const_zero]
+  all_goals
+    rw [Fin.sum_univ_four]
+    simp only [phase4, Fin.val_zero, Fin.val_one, Fin.val_two,
+      pow_zero, pow_succ, star_mul, star_one,
+      Complex.star_def, Complex.conj_ofReal, Complex.conj_I]
+    try ring_nf
+    try rw [hI4]
+    try rw [Complex.I_sq]
+    try rw [hsq]
+    ring
+
 /-- 7. Constructive 1-way LOCC preparation of `isoState d 0` from `bellProj k`
 for all `2 ≤ d` and `1 ≤ k ≤ d`. -/
 theorem oneWayLOCC_prepares_isoState_zero {d k : ℕ} (hd : 2 ≤ d) (hk : 0 < k) (hk_le : k ≤ d) :
@@ -823,8 +876,13 @@ theorem oneWayLOCC_prepares_isoState_zero {d k : ℕ} (hd : 2 ≤ d) (hk : 0 < k
     have h1 : Fintype.card idxOff + d = d * d := by
       have hdisj : Fintype.card idxOff + Fintype.card {p : Fin d × Fin d // p.1 = p.2} =
           Fintype.card (Fin d × Fin d) := by
-        simpa using Fintype.card_subtype_compl (fun p : Fin d × Fin d => p.1 = p.2)
+        have hcomp := Fintype.card_subtype_compl (fun p : Fin d × Fin d => p.1 = p.2)
+        have hle := Fintype.card_subtype_le (fun p : Fin d × Fin d => p.1 = p.2)
+        change Fintype.card {p : Fin d × Fin d // ¬ p.1 = p.2} +
+            Fintype.card {p : Fin d × Fin d // p.1 = p.2} = Fintype.card (Fin d × Fin d)
+        omega
       have hdiag : Fintype.card {p : Fin d × Fin d // p.1 = p.2} = d := by
+        rw [← Fintype.card_fin d]
         refine Fintype.card_congr ⟨fun x => x.1.1, fun i => ⟨(i, i), rfl⟩, ?_, ?_⟩
         · intro ⟨⟨a, b⟩, h⟩; dsimp only at h ⊢; subst h; rfl
         · intro i; rfl
@@ -839,20 +897,20 @@ theorem oneWayLOCC_prepares_isoState_zero {d k : ℕ} (hd : 2 ≤ d) (hk : 0 < k
   let σOff : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=
     fun p q => if p = q ∧ p.1 ≠ p.2 then ((1 / ((d : ℝ) * ((d : ℝ) - 1)) : ℝ) : ℂ) else 0
   have hσOff : IsOneWayLOCCPreparable k σOff := by
-    let UA : Fin mOff → Matrix (Fin d) (Fin k) ℂ := fun j a r =>
-      if a.1 = ((eOff j).1.1.1 + r.1) % d then 1 else 0
-    let UB : Fin mOff → Matrix (Fin d) (Fin k) ℂ := fun j b r =>
-      if b.1 = ((eOff j).1.2.1 + r.1) % d then 1 else 0
+    let shiftMat : Fin d → Matrix (Fin d) (Fin k) ℂ := fun x a r =>
+      if a.1 = (x.1 + r.1) % d then 1 else 0
+    let UA : Fin mOff → Matrix (Fin d) (Fin k) ℂ := fun j => shiftMat (eOff j).1.1
+    let UB : Fin mOff → Matrix (Fin d) (Fin k) ℂ := fun j => shiftMat (eOff j).1.2
     let lam : Fin mOff → Fin k → ℝ := fun _ r => if r.1 = 0 then 1 else 0
-    have hIsoShift : ∀ x : Fin d,
-        (fun (a : Fin d) (r : Fin k) => if a.1 = (x.1 + r.1) % d then (1 : ℂ) else 0)ᴴ *
-        (fun (a : Fin d) (r : Fin k) => if a.1 = (x.1 + r.1) % d then (1 : ℂ) else 0) = 1 := by
+    have hIsoShift : ∀ x : Fin d, (shiftMat x)ᴴ * shiftMat x = 1 := by
       intro x
       ext r₁ r₂
       rw [Matrix.mul_apply, Matrix.one_apply]
       let a0 : Fin d := ⟨(x.1 + r₁.1) % d, Nat.mod_lt _ hd_pos⟩
       rw [Finset.sum_eq_single a0]
-      · simp only [Matrix.conjTranspose_apply, a0, ↓reduceIte, star_one, one_mul]
+      · rw [Matrix.conjTranspose_apply]
+        dsimp only [shiftMat, a0]
+        simp only [↓reduceIte, star_one, one_mul]
         by_cases h12 : r₁ = r₂
         · subst h12; simp
         · simp only [h12, ↓reduceIte]
@@ -875,7 +933,9 @@ theorem oneWayLOCC_prepares_isoState_zero {d k : ℕ} (hd : 2 ≤ d) (hk : 0 < k
           simp [hne]
       · intro a _ ha
         have ha' : a.1 ≠ (x.1 + r₁.1) % d := fun h => ha (Fin.ext h)
-        simp [Matrix.conjTranspose_apply, ha']
+        rw [Matrix.conjTranspose_apply]
+        dsimp only [shiftMat]
+        simp [ha']
       · intro ha; exact absurd (Finset.mem_univ a0) ha
     have hmix := oneWayLOCC_prepares_schmidt_mixed hk
       (fun _ : Fin mOff => (1 / (mOff : ℝ)))
@@ -906,7 +966,7 @@ theorem oneWayLOCC_prepares_isoState_zero {d k : ℕ} (hd : 2 ≤ d) (hk : 0 < k
       let r0 : Fin k := ⟨0, hk⟩
       rw [Finset.sum_eq_single r0]
       · rw [Matrix.mul_diagonal, Matrix.transpose_apply]
-        simp only [UA, UB, lam, r0, ↓reduceIte, Real.sqrt_one, Complex.ofReal_one, mul_one,
+        simp only [UA, UB, shiftMat, lam, r0, ↓reduceIte, Real.sqrt_one, Complex.ofReal_one, mul_one,
           add_zero, Nat.mod_eq_of_lt (eOff j).1.1.2, Nat.mod_eq_of_lt (eOff j).1.2.2]
         by_cases ha : a = (eOff j).1.1
         · subst ha
@@ -931,7 +991,8 @@ theorem oneWayLOCC_prepares_isoState_zero {d k : ℕ} (hd : 2 ≤ d) (hk : 0 < k
       rw [hmOff_eq, Nat.cast_mul, Nat.cast_sub (by omega), Nat.cast_one]
     by_cases hpq : p = q ∧ p.1 ≠ p.2
     · rcases hpq with ⟨rfl, hpne⟩
-      rw [if_pos ⟨rfl, hpne⟩]
+      have hcond : p = p ∧ p.1 ≠ p.2 := ⟨rfl, hpne⟩
+      simp only [hcond, ↓reduceIte]
       let s0 : idxOff := ⟨p, hpne⟩
       rw [Finset.sum_eq_single s0]
       · simp [s0, hmOffR]
@@ -964,29 +1025,28 @@ theorem oneWayLOCC_prepares_isoState_zero {d k : ℕ} (hd : 2 ≤ d) (hk : 0 < k
       else 0
   have hρPair : IsOneWayLOCCPreparable k ρPair := by
     let incl : Fin k → Fin d := fun r => ⟨r.1, lt_of_lt_of_le r.2 hk_le⟩
-    let UA : Fin mPair → Matrix (Fin d) (Fin k) ℂ := fun j a r =>
-      pairUnitary d (phase4 (ePair j).2) ((ePair j).1.symm a) (incl r)
-    let UB : Fin mPair → Matrix (Fin d) (Fin k) ℂ := fun j b r =>
-      pairUnitary d (-star (phase4 (ePair j).2)) ((ePair j).1.symm b) (incl r)
+    let permPairMat : Equiv.Perm (Fin d) → ℂ → Matrix (Fin d) (Fin k) ℂ := fun π ζ a r =>
+      pairUnitary d ζ (π.symm a) (incl r)
+    let UA : Fin mPair → Matrix (Fin d) (Fin k) ℂ := fun j =>
+      permPairMat (ePair j).1 (phase4 (ePair j).2)
+    let UB : Fin mPair → Matrix (Fin d) (Fin k) ℂ := fun j =>
+      permPairMat (ePair j).1 (-star (phase4 (ePair j).2))
     let lam : Fin mPair → Fin k → ℝ := fun _ r => if r.1 = 0 then 1 else 0
     have hIsoPerm : ∀ (π : Equiv.Perm (Fin d)) (ζ : ℂ), star ζ * ζ = 1 →
-        (fun (a : Fin d) (r : Fin k) => pairUnitary d ζ (π.symm a) (incl r))ᴴ *
-        (fun (a : Fin d) (r : Fin k) => pairUnitary d ζ (π.symm a) (incl r)) = 1 := by
+        (permPairMat π ζ)ᴴ * permPairMat π ζ = 1 := by
       intro π ζ hζ
       have hU := pairUnitary_isometry hd ζ hζ
       ext r₁ r₂
       rw [Matrix.mul_apply, Matrix.one_apply]
       have hsum :
-          ∑ a : Fin d,
-            (fun (a : Fin d) (r : Fin k) => pairUnitary d ζ (π.symm a) (incl r))ᴴ r₁ a *
-              pairUnitary d ζ (π.symm a) (incl r₂) =
+          ∑ a : Fin d, (permPairMat π ζ)ᴴ r₁ a * permPairMat π ζ a r₂ =
           ((pairUnitary d ζ)ᴴ * pairUnitary d ζ) (incl r₁) (incl r₂) := by
         rw [Matrix.mul_apply]
         exact Fintype.sum_equiv π.symm _ _ fun _ => rfl
       rw [hsum, hU, Matrix.one_apply]
       have hinj : incl r₁ = incl r₂ ↔ r₁ = r₂ := by
         constructor
-        · intro h; exact Fin.ext (congr_arg Fin.val h)
+        · intro h; exact Fin.ext (congr_arg (Fin.val : Fin d → ℕ) h)
         · intro h; rw [h]
       simp [hinj]
     have hmix := oneWayLOCC_prepares_schmidt_mixed hk
@@ -1022,7 +1082,7 @@ theorem oneWayLOCC_prepares_isoState_zero {d k : ℕ} (hd : 2 ≤ d) (hk : 0 < k
       let r0 : Fin k := ⟨0, hk⟩
       rw [Finset.sum_eq_single r0]
       · rw [Matrix.mul_diagonal, Matrix.transpose_apply]
-        simp [UA, UB, lam, r0, incl]
+        simp [UA, UB, permPairMat, lam, r0, incl]
       · intro r _ hr
         have hr' : r.1 ≠ 0 := fun h => hr (Fin.ext h)
         rw [Matrix.mul_diagonal]
@@ -1037,50 +1097,7 @@ theorem oneWayLOCC_prepares_isoState_zero {d k : ℕ} (hd : 2 ≤ d) (hk : 0 < k
               pairUnitary d (-star (phase4 s.2)) (s.1.symm q.2) ⟨0, hd_pos⟩)))
         (fun _ => rfl)]
     rw [Fintype.sum_prod_type]
-    have h4sum : ∀ a b a' b' : Fin d,
-        (∑ c : Fin 4,
-          (pairUnitary d (phase4 c) a ⟨0, hd_pos⟩ *
-            pairUnitary d (-star (phase4 c)) b ⟨0, hd_pos⟩) *
-          star (pairUnitary d (phase4 c) a' ⟨0, hd_pos⟩ *
-            pairUnitary d (-star (phase4 c)) b' ⟨0, hd_pos⟩)) =
-        if a.1 = 0 ∧ b.1 = 0 ∧ a'.1 = 0 ∧ b'.1 = 0 then 1
-        else if a.1 = 1 ∧ b.1 = 1 ∧ a'.1 = 1 ∧ b'.1 = 1 then 1
-        else if a.1 = 0 ∧ b.1 = 0 ∧ a'.1 = 1 ∧ b'.1 = 1 then -1
-        else if a.1 = 1 ∧ b.1 = 1 ∧ a'.1 = 0 ∧ b'.1 = 0 then -1
-        else if a.1 = 0 ∧ b.1 = 1 ∧ a'.1 = 0 ∧ b'.1 = 1 then 1
-        else if a.1 = 1 ∧ b.1 = 0 ∧ a'.1 = 1 ∧ b'.1 = 0 then 1
-        else 0 := by
-      intro a b a' b'
-      have hsq : (((Real.sqrt 2 : ℝ) : ℂ)⁻¹) ^ 4 = (1 / 4 : ℂ) := by
-        have h2 : (((Real.sqrt 2 : ℝ) : ℂ)⁻¹) ^ 2 = (1 / 2 : ℂ) := by
-          rw [inv_pow, ← Complex.ofReal_pow, Real.sq_sqrt (by positivity)]
-          norm_num
-        calc
-          (((Real.sqrt 2 : ℝ) : ℂ)⁻¹) ^ 4 = ((((Real.sqrt 2 : ℝ) : ℂ)⁻¹) ^ 2) ^ 2 := by ring
-          _ = (1 / 2 : ℂ) ^ 2 := by rw [h2]
-          _ = (1 / 4 : ℂ) := by norm_num
-      have hI4 : Complex.I ^ 4 = 1 := by
-        calc
-          Complex.I ^ 4 = (Complex.I ^ 2) ^ 2 := by ring
-          _ = 1 := by rw [Complex.I_sq]; ring
-      by_cases ha0 : a.1 = 0 <;> by_cases ha1 : a.1 = 1 <;>
-        by_cases hb0 : b.1 = 0 <;> by_cases hb1 : b.1 = 1 <;>
-        by_cases ha'0 : a'.1 = 0 <;> by_cases ha'1 : a'.1 = 1 <;>
-        by_cases hb'0 : b'.1 = 0 <;> by_cases hb'1 : b'.1 = 1 <;>
-        (try omega) <;>
-        simp only [ha0, ha1, hb0, hb1, ha'0, ha'1, hb'0, hb'1, pairUnitary,
-          ↓reduceIte, and_true, and_false, true_and, false_and, mul_zero, zero_mul,
-          star_zero, Finset.sum_const_zero]
-      all_goals
-        rw [Fin.sum_univ_four]
-        simp only [phase4, Fin.val_zero, Fin.val_one, Fin.val_two,
-          pow_zero, pow_succ, star_mul, star_one,
-          Complex.star_def, Complex.conj_ofReal, Complex.conj_I]
-        ring_nf
-        try rw [hI4]
-        try rw [Complex.I_sq]
-        try rw [hsq]
-        ring
+    have h4sum := pairUnitary_phase4_sum hd_pos
     have hmPair_card : (mPair : ℝ) = (Fintype.card (Equiv.Perm (Fin d)) : ℝ) * 4 := by
       dsimp only [mPair, idxPair]
       rw [Fintype.card_prod, Fintype.card_fin, Nat.cast_mul]
@@ -1110,8 +1127,9 @@ theorem oneWayLOCC_prepares_isoState_zero {d k : ℕ} (hd : 2 ≤ d) (hk : 0 < k
     dsimp only [ρPair]
     by_cases hp12 : p.1 = p.2
     · by_cases hq12 : q.1 = q.2
-      · by_cases hpq1 : p.1 = q.1
-        · rw [if_pos ⟨hp12, hq12⟩, if_pos hpq1]
+      · have hdiag : p.1 = p.2 ∧ q.1 = q.2 := ⟨hp12, hq12⟩
+        by_cases hpq1 : p.1 = q.1
+        · simp only [hdiag, hpq1, ↓reduceIte]
           have hsimp : ∀ π : Equiv.Perm (Fin d),
               (if (π.symm q.1).1 = 0 ∧ (π.symm q.1).1 = 0 ∧ (π.symm q.1).1 = 0 ∧ (π.symm q.1).1 = 0 then (1 : ℂ)
                else if (π.symm q.1).1 = 1 ∧ (π.symm q.1).1 = 1 ∧ (π.symm q.1).1 = 1 ∧ (π.symm q.1).1 = 1 then 1
@@ -1131,7 +1149,7 @@ theorem oneWayLOCC_prepares_isoState_zero {d k : ℕ} (hd : 2 ≤ d) (hk : 0 < k
           push_cast
           have hd_ne : (d : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hd_pos.ne'
           field_simp [hd_ne]; ring
-        · rw [if_pos ⟨hp12, hq12⟩, if_neg hpq1]
+        · simp only [hdiag, hpq1, ↓reduceIte]
           have hsimp : ∀ π : Equiv.Perm (Fin d),
               (if (π.symm p.1).1 = 0 ∧ (π.symm p.1).1 = 0 ∧ (π.symm q.1).1 = 0 ∧ (π.symm q.1).1 = 0 then (1 : ℂ)
                else if (π.symm p.1).1 = 1 ∧ (π.symm p.1).1 = 1 ∧ (π.symm q.1).1 = 1 ∧ (π.symm q.1).1 = 1 then 1
@@ -1178,7 +1196,9 @@ theorem oneWayLOCC_prepares_isoState_zero {d k : ℕ} (hd : 2 ≤ d) (hk : 0 < k
             exact_mod_cast hR
           push_cast
           field_simp [hd_ne]; ring
-      · rw [if_neg (fun h => hq12 h.2), if_neg (fun h => hq12 (h.1 ▸ hp12))]
+      · have hnd : ¬(p.1 = p.2 ∧ q.1 = q.2) := fun h => hq12 h.2
+        have hno : ¬(p = q ∧ p.1 ≠ p.2) := fun h => h.2 hp12
+        simp only [hnd, hno, ↓reduceIte]
         have hzero : ∀ π : Equiv.Perm (Fin d),
             (if (π.symm p.1).1 = 0 ∧ (π.symm p.2).1 = 0 ∧ (π.symm q.1).1 = 0 ∧ (π.symm q.2).1 = 0 then (1 : ℂ)
              else if (π.symm p.1).1 = 1 ∧ (π.symm p.2).1 = 1 ∧ (π.symm q.1).1 = 1 ∧ (π.symm q.2).1 = 1 then 1
@@ -1198,7 +1218,9 @@ theorem oneWayLOCC_prepares_isoState_zero {d k : ℕ} (hd : 2 ≤ d) (hk : 0 < k
         simp
     · by_cases hpq : p = q
       · subst hpq
-        rw [if_neg (fun h => hp12 h.1), if_pos ⟨rfl, hp12⟩]
+        have hnd : ¬(p.1 = p.2 ∧ p.1 = p.2) := fun h => hp12 h.1
+        have ho : p = p ∧ p.1 ≠ p.2 := ⟨rfl, hp12⟩
+        simp only [hnd, ho, ↓reduceIte]
         have hsimp : ∀ π : Equiv.Perm (Fin d),
             (if (π.symm p.1).1 = 0 ∧ (π.symm p.2).1 = 0 ∧ (π.symm p.1).1 = 0 ∧ (π.symm p.2).1 = 0 then (1 : ℂ)
              else if (π.symm p.1).1 = 1 ∧ (π.symm p.2).1 = 1 ∧ (π.symm p.1).1 = 1 ∧ (π.symm p.2).1 = 1 then 1
@@ -1244,7 +1266,9 @@ theorem oneWayLOCC_prepares_isoState_zero {d k : ℕ} (hd : 2 ≤ d) (hk : 0 < k
           exact_mod_cast hR
         push_cast
         field_simp [hd_ne]; ring
-      · rw [if_neg (fun h => hp12 h.1), if_neg (fun h => hpq h.1)]
+      · have hnd : ¬(p.1 = p.2 ∧ q.1 = q.2) := fun h => hp12 h.1
+        have hno : ¬(p = q ∧ p.1 ≠ p.2) := fun h => hpq h.1
+        simp only [hnd, hno, ↓reduceIte]
         have hzero : ∀ π : Equiv.Perm (Fin d),
             (if (π.symm p.1).1 = 0 ∧ (π.symm p.2).1 = 0 ∧ (π.symm q.1).1 = 0 ∧ (π.symm q.2).1 = 0 then (1 : ℂ)
              else if (π.symm p.1).1 = 1 ∧ (π.symm p.2).1 = 1 ∧ (π.symm q.1).1 = 1 ∧ (π.symm q.2).1 = 1 then 1
@@ -1292,29 +1316,32 @@ theorem oneWayLOCC_prepares_isoState_zero {d k : ℕ} (hd : 2 ≤ d) (hk : 0 < k
     dsimp only [ρPair, σOff]
     by_cases hp12 : p.1 = p.2
     · by_cases hq12 : q.1 = q.2
-      · by_cases hpq : p = q
+      · have hdiag : p.1 = p.2 ∧ q.1 = q.2 := ⟨hp12, hq12⟩
+        by_cases hpq : p = q
         · subst hpq
-          rw [if_pos ⟨hp12, hp12⟩, if_pos rfl, if_neg (fun h => h.2 hp12),
-            if_pos rfl, if_pos hp12]
-          simp only [star_one]
+          have hno : ¬(p = p ∧ p.1 ≠ p.2) := fun h => h.2 hp12
+          simp only [hdiag, hno, hp12, ↓reduceIte, star_one]
           push_cast; field_simp [hd_ne, hdp1, hd2m1]; ring
         · have hpq1 : p.1 ≠ q.1 := fun h =>
             hpq (Prod.ext h (hp12.symm.trans (h.trans hq12)))
-          rw [if_pos ⟨hp12, hq12⟩, if_neg hpq1, if_neg (fun h => hpq h.1),
-            if_neg hpq, if_pos hp12, if_pos hq12]
-          simp only [star_one]
+          have hno : ¬(p = q ∧ p.1 ≠ p.2) := fun h => hpq h.1
+          simp only [hdiag, hpq1, hno, hpq, ↓reduceIte]
+          simp only [hp12, hq12, ↓reduceIte, star_one]
           push_cast; field_simp [hd_ne, hdp1, hdm1, hd2m1]; ring
       · have hpq : p ≠ q := fun h => hq12 (h ▸ hp12)
-        rw [if_neg (fun h => hq12 h.2), if_neg (fun h => hpq h.1), if_neg (fun h => hpq h.1),
-          if_neg hpq, if_pos hp12, if_neg hq12]
-        simp
+        have hnd : ¬(p.1 = p.2 ∧ q.1 = q.2) := fun h => hq12 h.2
+        have hno : ¬(p = q ∧ p.1 ≠ p.2) := fun h => hpq h.1
+        simp only [hnd, hno, hpq, ↓reduceIte]
+        simp [hp12, hq12]
     · by_cases hpq : p = q
       · subst hpq
-        rw [if_neg (fun h => hp12 h.1), if_pos ⟨rfl, hp12⟩, if_pos ⟨rfl, hp12⟩,
-          if_pos rfl, if_neg hp12]
+        have hnd : ¬(p.1 = p.2 ∧ p.1 = p.2) := fun h => hp12 h.1
+        have ho : p = p ∧ p.1 ≠ p.2 := ⟨rfl, hp12⟩
+        simp only [hnd, ho, hp12, ↓reduceIte]
         push_cast; field_simp [hd_ne, hdp1, hdm1, hd2m1]; ring
-      · rw [if_neg (fun h => hp12 h.1), if_neg (fun h => hpq h.1), if_neg (fun h => hpq h.1),
-          if_neg hpq, if_neg hp12]
+      · have hnd : ¬(p.1 = p.2 ∧ q.1 = q.2) := fun h => hp12 h.1
+        have hno : ¬(p = q ∧ p.1 ≠ p.2) := fun h => hpq h.1
+        simp only [hnd, hno, hpq, hp12, ↓reduceIte]
         simp
   rwa [heq] at hconv
 
@@ -1428,14 +1455,14 @@ theorem oneWayLOCC_prepares_rhoSub {d k : ℕ} (hd : 2 ≤ d) (hk : 0 < k) (hk_l
     simp only [Complex.star_def, Complex.conj_ofReal, ← Complex.ofReal_mul,
       Real.mul_self_sqrt (div_nonneg zero_le_one hkR_pos.le)]
   by_cases hdiag : p.1 = p.2 ∧ q.1 = q.2
-  · rcases hdiag with ⟨hp12, hq12⟩
-    simp only [hp12, hq12, and_self, ↓reduceIte, true_and]
-    by_cases hpq1 : p.1 = q.1
-    · simp only [hpq1, ↓reduceIte]
+  · by_cases hpq1 : p.1 = q.1
+    · simp only [hdiag, hpq1, ↓reduceIte]
       have hterm : ∀ π : Equiv.Perm (Fin d),
-          (if (π.symm q.1).1 < k then ((Real.sqrt (1 / (k : ℝ)) : ℝ) : ℂ) else 0) *
-            star (if (π.symm q.1).1 < k then ((Real.sqrt (1 / (k : ℝ)) : ℝ) : ℂ) else 0) =
+          (if p.1 = p.2 ∧ (π.symm p.1).1 < k then ((Real.sqrt (1 / (k : ℝ)) : ℝ) : ℂ) else 0) *
+            star (if q.1 = q.2 ∧ (π.symm q.1).1 < k then ((Real.sqrt (1 / (k : ℝ)) : ℝ) : ℂ) else 0) =
           if (π.symm q.1).1 < k then ((1 / (k : ℝ) : ℝ) : ℂ) else 0 := fun π => by
+        rw [← hpq1]
+        simp only [hdiag.1, hdiag.2, true_and]
         split_ifs
         · exact hsq
         · simp
@@ -1449,11 +1476,12 @@ theorem oneWayLOCC_prepares_rhoSub {d k : ℕ} (hd : 2 ≤ d) (hk : 0 < k) (hk_l
         have hk_ne : (k : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hk.ne'
         push_cast; field_simp [hk_ne]
       rw [hsumk, mul_one]
-    · simp only [hpq1, ↓reduceIte]
+    · simp only [hdiag, hpq1, ↓reduceIte]
       have hterm : ∀ π : Equiv.Perm (Fin d),
-          (if (π.symm p.1).1 < k then ((Real.sqrt (1 / (k : ℝ)) : ℝ) : ℂ) else 0) *
-            star (if (π.symm q.1).1 < k then ((Real.sqrt (1 / (k : ℝ)) : ℝ) : ℂ) else 0) =
+          (if p.1 = p.2 ∧ (π.symm p.1).1 < k then ((Real.sqrt (1 / (k : ℝ)) : ℝ) : ℂ) else 0) *
+            star (if q.1 = q.2 ∧ (π.symm q.1).1 < k then ((Real.sqrt (1 / (k : ℝ)) : ℝ) : ℂ) else 0) =
           if (π.symm p.1).1 < k ∧ (π.symm q.1).1 < k then ((1 / (k : ℝ) : ℝ) : ℂ) else 0 := fun π => by
+        simp only [hdiag.1, hdiag.2, true_and]
         by_cases hp : (π.symm p.1).1 < k <;> by_cases hq : (π.symm q.1).1 < k <;> simp [hp, hq, hsq]
       simp_rw [hterm]
       rw [perm_avg_pair hd
@@ -1651,7 +1679,12 @@ theorem oneWayLOCC_prepares_rhoDFT {d k : ℕ} (hd : 2 ≤ d) (hk : 0 < k) (hk_l
     Nat.cast_ne_zero.mpr Fintype.card_pos.ne'
   dsimp only [rhoDFT]
   by_cases hdiag : p.1 = p.2 ∧ q.1 = q.2
-  · simp only [hdiag, true_or, ↓reduceIte]
+  · have h4 : (if (p.1 = p.2 ∧ q.1 = q.2) ∨ (p.1 = q.1 ∧ p.2 = q.2) then (4 : ℂ) ^ d else 0) =
+        (4 : ℂ) ^ d := by simp [hdiag]
+    have hrhs : (if p.1 = p.2 ∧ q.1 = q.2 then (((k : ℝ) / ((d : ℝ) ^ 2) : ℝ) : ℂ)
+        else if p = q ∧ p.1 ≠ p.2 then ((((d : ℝ) - (k : ℝ)) / ((d : ℝ) ^ 2 * ((d : ℝ) - 1)) : ℝ) : ℂ)
+        else 0) = (((k : ℝ) / ((d : ℝ) ^ 2) : ℝ) : ℂ) := by simp [hdiag]
+    rw [h4, hrhs]
     have hcoeff : ∀ π : Equiv.Perm (Fin d),
         ((1 / (m : ℝ) : ℝ) : ℂ) *
           (dftSeed d k (π.symm p.1) (π.symm p.2) *
@@ -1673,11 +1706,15 @@ theorem oneWayLOCC_prepares_rhoDFT {d k : ℕ} (hd : 2 ≤ d) (hk : 0 < k) (hk_l
     simp_rw [hcoeff]
     rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
     push_cast; field_simp [hcard_ne]
-  · simp only [hdiag, false_or, ↓reduceIte]
-    by_cases hpq : p = q ∧ p.1 ≠ p.2
+  · by_cases hpq : p = q ∧ p.1 ≠ p.2
     · rcases hpq with ⟨rfl, hpne⟩
-      have hcond : p.1 = p.1 ∧ p.2 = p.2 := ⟨rfl, rfl⟩
-      simp only [hcond, hpne, and_self, ↓reduceIte, not_false_eq_true]
+      have h4 : (if (p.1 = p.2 ∧ p.1 = p.2) ∨ (p.1 = p.1 ∧ p.2 = p.2) then (4 : ℂ) ^ d else 0) =
+          (4 : ℂ) ^ d := by simp
+      have hrhs : (if p.1 = p.2 ∧ p.1 = p.2 then (((k : ℝ) / ((d : ℝ) ^ 2) : ℝ) : ℂ)
+          else if p = p ∧ p.1 ≠ p.2 then ((((d : ℝ) - (k : ℝ)) / ((d : ℝ) ^ 2 * ((d : ℝ) - 1)) : ℝ) : ℂ)
+          else 0) = ((((d : ℝ) - (k : ℝ)) / ((d : ℝ) ^ 2 * ((d : ℝ) - 1)) : ℝ) : ℂ) := by
+        simp [hpne]
+      rw [h4, hrhs]
       have hpull :
           ∑ π : Equiv.Perm (Fin d),
             ((1 / (m : ℝ) : ℝ) : ℂ) *
@@ -1713,9 +1750,7 @@ theorem oneWayLOCC_prepares_rhoDFT {d k : ℕ} (hd : 2 ≤ d) (hk : 0 < k) (hk_l
           refine Finset.sum_congr rfl fun b _ => ?_
           by_cases hab : a = b <;> simp [hab]
         have htot : ∑ a : Fin d, ∑ b : Fin d, ((‖dftSeed d k a b‖ ^ 2 : ℝ) : ℂ) = 1 := by
-          rw [← Complex.ofReal_sum]
-          simp_rw [← Complex.ofReal_sum]
-          rw [hseed.2.2.2.2, Complex.ofReal_one]
+          exact_mod_cast hseed.2.2.2.2
         have hdiag_sum :
             ∑ a : Fin d, ∑ b : Fin d,
               (if a = b then ((‖dftSeed d k a b‖ ^ 2 : ℝ) : ℂ) else 0) =
@@ -1733,7 +1768,7 @@ theorem oneWayLOCC_prepares_rhoDFT {d k : ℕ} (hd : 2 ≤ d) (hk : 0 < k) (hk_l
           have hd_ne : (d : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hd_pos.ne'
           push_cast; field_simp [hd_ne]
         rw [htot, hdiag_sum] at hsplit
-        push_cast
+        rw [Complex.ofReal_sub, Complex.ofReal_one]
         linear_combination hsplit
       rw [hoff_sum]
       have hd_ne : (d : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hd_pos.ne'
@@ -1749,7 +1784,13 @@ theorem oneWayLOCC_prepares_rhoDFT {d k : ℕ} (hd : 2 ≤ d) (hk : 0 < k) (hk_l
         by_cases hp12 : p.1 = p.2
         · exact hdiag ⟨hp12, hp12⟩
         · exact hpq ⟨rfl, hp12⟩
-      simp [hpq, hcond]
+      have h4 : (if (p.1 = p.2 ∧ q.1 = q.2) ∨ (p.1 = q.1 ∧ p.2 = q.2) then (4 : ℂ) ^ d else 0) =
+          0 := by simp [hdiag, hcond]
+      have hrhs : (if p.1 = p.2 ∧ q.1 = q.2 then (((k : ℝ) / ((d : ℝ) ^ 2) : ℝ) : ℂ)
+          else if p = q ∧ p.1 ≠ p.2 then ((((d : ℝ) - (k : ℝ)) / ((d : ℝ) ^ 2 * ((d : ℝ) - 1)) : ℝ) : ℂ)
+          else 0) = 0 := by simp [hdiag, hpq]
+      rw [h4, hrhs]
+      simp
 
 /-- 10. Exact convex decomposition of grid isotropic states `isoState d (k / d)`
 into `rhoDFT d k` and `rhoSub d k` for all `2 ≤ d` and `1 ≤ k ≤ d`. -/
@@ -1775,28 +1816,30 @@ theorem isoState_grid_eq_convex {d k : ℕ} (hd : 2 ≤ d) :
   dsimp only [rhoDFT, rhoSub]
   by_cases hp12 : p.1 = p.2
   · by_cases hq12 : q.1 = q.2
-    · by_cases hpq : p = q
+    · have hdiag : p.1 = p.2 ∧ q.1 = q.2 := ⟨hp12, hq12⟩
+      by_cases hpq : p = q
       · subst hpq
-        rw [if_pos ⟨hp12, hp12⟩, if_pos ⟨hp12, hp12⟩, if_pos rfl, if_pos rfl, if_pos hp12]
-        simp only [star_one]
+        simp only [hdiag, hp12, ↓reduceIte, star_one]
         push_cast; field_simp [hd_ne, hdp1, hd2m1]; ring
       · have hpq1 : p.1 ≠ q.1 := fun h =>
           hpq (Prod.ext h (hp12.symm.trans (h.trans hq12)))
-        rw [if_pos ⟨hp12, hq12⟩, if_pos ⟨hp12, hq12⟩, if_neg hpq1, if_neg hpq,
-          if_pos hp12, if_pos hq12]
-        simp only [star_one]
+        simp only [hdiag, hpq1, hpq, ↓reduceIte]
+        simp only [hp12, hq12, ↓reduceIte, star_one]
         push_cast; field_simp [hd_ne, hdp1, hdm1, hd2m1]; ring
     · have hpq : p ≠ q := fun h => hq12 (h ▸ hp12)
-      rw [if_neg (fun h => hq12 h.2), if_neg (fun h => hpq h.1), if_neg (fun h => hq12 h.2),
-        if_neg hpq, if_pos hp12, if_neg hq12]
-      simp
+      have hnd : ¬(p.1 = p.2 ∧ q.1 = q.2) := fun h => hq12 h.2
+      have hno : ¬(p = q ∧ p.1 ≠ p.2) := fun h => hpq h.1
+      simp only [hnd, hno, hpq, ↓reduceIte]
+      simp [hp12, hq12]
   · by_cases hpq : p = q
     · subst hpq
-      rw [if_neg (fun h => hp12 h.1), if_pos ⟨rfl, hp12⟩, if_neg (fun h => hp12 h.1),
-        if_pos rfl, if_neg hp12]
+      have hnd : ¬(p.1 = p.2 ∧ p.1 = p.2) := fun h => hp12 h.1
+      have ho : p = p ∧ p.1 ≠ p.2 := ⟨rfl, hp12⟩
+      simp only [hnd, ho, hp12, ↓reduceIte]
       push_cast; field_simp [hd_ne, hdp1, hdm1, hd2m1]; ring
-    · rw [if_neg (fun h => hp12 h.1), if_neg (fun h => hpq h.1), if_neg (fun h => hp12 h.1),
-        if_neg hpq, if_neg hp12]
+    · have hnd : ¬(p.1 = p.2 ∧ q.1 = q.2) := fun h => hp12 h.1
+      have hno : ¬(p = q ∧ p.1 ≠ p.2) := fun h => hpq h.1
+      simp only [hnd, hno, hpq, hp12, ↓reduceIte]
       simp
 
 /-- 11. Constructive 1-way LOCC preparation of grid isotropic states `isoState d (k / d)`

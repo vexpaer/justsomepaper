@@ -147,3 +147,8 @@ The [supplement](odd-sector-projector-geometry/) derives the exact fixed-flat-sp
 ## 2026-12-30 — Joint cross-projector Bloch constraint
 
 [Supplement](joint-bloch-two-classical-exclusion/PRIORITY.md) derives the rank-two/pure joint local-correlation inequality and completes the prior restricted signed witness for all nine two-classical-site block patterns. Pauli algebra, Schmidt geometry, parent Bell saturation reduction and signed witness credited. Targeted literature searches located related two-qubit correlation geometry but not this joint projector inequality or application. Priority provisional; no unrestricted endpoint, new Lean or external submission.
+
+
+## 2026-12-30 — Exact cross-sector intervals and single-site exclusion
+
+[Supplement](even-spin-flip-single-classical-exclusion/PRIORITY.md) proves exact individual even/odd cross-moment regions at fixed principal-angle lists, simultaneous equal-rank maxima, and the full single-classical-site ensemble obstruction. General Pauli sector geometry, trace rearrangement, real/quaternionic canonical forms and prior parent work are credited. Targeted literature searches found no equivalent precise result; priority provisional. No unrestricted endpoint claim, new Lean or external submission.

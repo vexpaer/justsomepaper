@@ -1,0 +1,134 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.74in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Exact Even--Odd Spin-Flip Cross-Sector Supports and the Single-Classical-Site Rank-Five Bell Obstruction}
+\author{Ximing Wang\\South China University of Technology}
+\date{December 30, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For fixed feasible spin-flip principal-angle spectra of arbitrary qubit projectors, we determine the exact intervals of the nonidentity even-sector and odd-sector Pauli cross inner products. At equal ranks their upper endpoints are simultaneously attained by matching the principal cosines, and therefore a whole half-plane of signed cross-sector support functions is explicit. We apply the three-qubit even-sector bound to exclude every four-copy rank-five Bell-saturating ensemble supported entirely on projectors classical on even one local site, with component-dependent site and axis. A new integer signed witness and rational estimates give necessary coherence and ensemble-weight bounds. The unrestricted four-copy endpoint remains open.
+\end{abstract}
+
+\section{Exact cross-sector geometry}
+Let $D=2^n$, $P,Q$ be orthogonal projectors of ranks $r,s$, and write $\widetilde P=TPT^{-1}$ for the spin flip $T=(i\sigma_y)^{\otimes n}K$, where $K$ is complex conjugation. Put
+\[
+ Y_P=P+\widetilde P,\quad X_P=P-\widetilde P,\quad
+ A_j(P)=\sum_{\mathrm{wt}(W)=j}\operatorname{Tr}(PW)^2,
+ \quad x_j=\sum_{\mathrm{wt}(W)=j}\operatorname{Tr}(PW)\operatorname{Tr}(QW).
+\]
+Hermitian Pauli strings include the identity but no phase labels. Spin flip fixes the even strings and negates the odd ones. In this unnormalized convention $\sum_{j>0} A_j=Dr-r^2$, and
+\[
+ E:=\sum_{j>0,\,j\ {\rm even}}x_j=\frac D4\operatorname{Tr}(Y_PY_Q)-rs,
+ \qquad O:=\sum_{j\ {\rm odd}}x_j=\frac D4\operatorname{Tr}(X_PX_Q).\tag{1}
+\]
+Complementing a projector changes $Y_P$ to $2I-Y_P$ and $X_P$ to $-X_P$.
+
+\begin{theorem}\label{intervals}
+Fix any feasible spin-flip principal-angle lists for the two ranks. Let $\alpha_i,\beta_i$ be the descending eigenvalue lists of $Y_P,Y_Q$, including zeros. Let $\lambda_i,\mu_i$ be the nonnegative halves of the symmetric eigenvalue lists of $X_P,X_Q$, in descending order and padded with zeros to $D/2$. The exact ranges, separately, are
+\[
+ E\in\left[\frac D4\sum_i\alpha_i\beta_{D+1-i}-rs,\ 
+                 \frac D4\sum_i\alpha_i\beta_i-rs\right],
+ \quad
+ O\in\left[-\frac D2\sum_i\lambda_i\mu_i,\ \frac D2\sum_i\lambda_i\mu_i\right].
+\]
+The ranges are attainable even with $P$ fixed. These are separate intervals, not a claim that their Cartesian product is attained.
+\end{theorem}
+\begin{proof}
+The identities (1) are Pauli Parseval identities. The Hermitian rearrangement inequality bounds the trace of a product between the oppositely and identically ordered spectral products. For $Y$, spin-flip invariance means that a real orthonormal eigenbasis is available in the $T$-real structure when $T^2=I$, and a basis of Kramers pairs is available when $T^2=-I$. Accordingly every alignment and reversal of the eigenvalue list is accomplished by a unitary commuting with $T$. In the real case, signs of eigenvectors allow each alignment to have determinant one. In the quaternionic case, all eigenvalues are doubled, so even the reversed alignment respects the pairs. These groups $SO(D)$ and $Sp(D/2)$ are connected. Conjugation of $Q$ along such a path preserves its rank and spin-flip list, and continuity gives the whole interval.
+
+For $X$, the eigenvalues occur in opposite pairs because $TXT^{-1}=-X$. In the quaternionic case choose orthonormal positive eigenvectors and their $T$-partners; choose further $T$-pairs on the zero eigenspace. These bases implement both rearrangement endpoints, and connectivity again fills the range. In the real case $X$ is purely imaginary Hermitian in a $T$-real basis, equivalently $i$ times a real skew matrix. Its real orthogonal two-plane normal form permits aligning and reversing all signed eigenvalue pairs. Reversal of the signs on every nonzero plane acts by one reflection on each plane. If there is a zero plane, a reflection there can adjust the determinant; if there is no zero space, the number of planes is $D/2$, even for the even qubit counts $n\ge2$ considered in this real case. The sign reversal can therefore always have determinant one. Both extremizers are in the same connected component of the real orthogonal group, so a path between them fills the interval even when the alignment itself has negative determinant. This proves the assertion for all qubit counts.
+\end{proof}
+
+\begin{theorem}\label{sim}
+At equal projector ranks $r=s\le D/2$, write $\rho_i,\tau_i$ for the descending spin-flip principal cosines ($i=1,\ldots,r$), $a_i=\sqrt{1-\rho_i^2}$ and $b_i=\sqrt{1-\tau_i^2}$. Both maxima of Theorem~\ref{intervals} occur simultaneously:
+\[
+ E_{\max}=\frac D2\left(r+\sum_i\rho_i\tau_i\right)-r^2,
+ \qquad O_{\max}=\frac D2\sum_i a_i b_i .
+\]
+Consequently for $c\ge0$ and any real $d$, the exact support of $cE+dO$ is $cE_{\max}+|d|O_{\max}$. For odd $n$, every $O\in[-O_{\max},O_{\max}]$ is attainable on the face $E=E_{\max}$. Equal ranks above $D/2$ reduce to the complementary ranks.
+\end{theorem}
+\begin{proof}
+The two-projection identities are
+\[
+ (Y-I)X=-X(Y-I),\qquad X^2=Y(2I-Y).
+\]
+For a principal cosine $0<\rho<1$, $Y$ has eigenvalues $1\pm\rho$, and $X/\sqrt{1-\rho^2}$ bijects the corresponding eigenspaces and anticommutes with $T$. In the real structure, choose a real orthonormal basis of the upper eigenspace, then multiply its images under that normalized $X$ by $i$ to obtain a real basis of the lower space. In the quaternionic structure choose $T$-paired bases in the upper space, then their images and $T$-partners in the lower one. This fixes a common signed normal form of $X$ in these matched spaces.
+
+For $\rho=1$ the difference vanishes and the zero eigenspace of $Y$ has enough spare basis vectors to pair with the eigenvalue two, since $2r\le D$. For $\rho=0$, $Y=I$ on the principal block and $X$ has eigenvalues $\pm1$. In the real structure, from a positive eigenvector $u$ and its partner $Tu$ take $(u+Tu)/\sqrt2$ and $i(u-Tu)/\sqrt2$ as real basis vectors; this gives the same two-plane form as above, up to a fixed sign choice. In the quaternionic structure the spin-flip compression in the range of a projector is a complex skew matrix. Its nonzero singular values have even multiplicity: its associated antilinear map squares to minus its positive singular-square matrix, and on any positive singular-square eigenspace the normalized map is antiunitary of square $-1$. Thus every nonzero principal cosine occurs in pairs. Group zero cosines in pairs also, leaving one unpaired zero only if $r$ is odd. For two positive unit eigenvectors $u,v$ of $X$ in the zero-cosine sector, choose the first quaternionic pair from $e=(u+Tv)/\sqrt2$ and $Te$; the second from $Xe$ and $TXe$. This pairs the entire four-dimensional block with exactly the same signed form. The possible unpaired zero cosine has the ordinary $T$-paired $\pm1$ eigenbasis, in both projectors.
+
+Match the descending principal cosine lists in these common canonical bases; in the quaternionic case the paired multiplicities respected by the ordering permit the matching, including any unpaired zero. The $Y$ upper eigenvalues are matched in descending order and its lower eigenvalues in increasing order of principal cosine; the spare zeros match at the end. Each principal block contributes $2(1+\rho_i\tau_i)$ to the trace of $Y_PY_Q$. The same canonical basis aligns the $X$ signs with contribution $2a_i b_i$; the sines are in reverse cosine order, so this is also the rearrangement maximum. Replacing $Q$ by $\widetilde Q$ changes the sign of $O$ but not $E$ or its prescribed spectrum. This gives the claimed support. When $n$ is odd the stabilizer of $Y_Q$ within the group commuting with $T$ is a product of connected compact symplectic groups on its eigenspaces. It can reverse $X_Q$ by negating one of each nonzero-cosine pair of eigenspaces, and rotating positive/negative $T$-paired vectors on the zero-cosine sector. It therefore connects the two extremes while fixing $Y_Q$, proving the face assertion by continuity. Complementing both projectors preserves the nonidentity cross inner products.
+\end{proof}
+
+\section{Three-qubit even-sector constraints}
+For three qubits put $o_P=A_1(P)+A_3(P)$ and similarly for $Q$. Here $E=x_2$. For a rank-one $P$ and rank-four $Q$ the $Y_P$ spectrum is two ones and six zeros. The rank-four spin-flip compression has two paired principal cosines $\rho_1,\rho_2$, so $Y_Q$ has $1\pm\rho_i$ each twice and $o_Q=16-8(\rho_1^2+\rho_2^2)$. Theorem~\ref{intervals} gives
+\[
+ |x_2|\le4\max(\rho_1,\rho_2)\le4\sqrt{(16-o_Q)/8}.\tag{2}
+\]
+For rank-two $P$ and rank-three $Q$, put
+\[
+ v=\sqrt{1-o_P/8},\qquad u=\sqrt{(12-o_Q)/8}.
+\]
+Their $Y$ spectra are respectively $(1+v,1+v,1-v,1-v,0,0,0,0)$ and $(1+u,1+u,1,1,1-u,1-u,0,0)$. Thus the exact interval for fixed lists is
+\[
+ -2-4(v+u-vu)\le x_2\le 2+4u(1+v).\tag{3}
+\]
+These follow immediately by sorting the two lists in (1). Spin-flip compression singular values are paired on three qubits, as explained in the proof of Theorem~\ref{sim}.
+
+We also use the parent's three-qubit rank-three odd-sector bound: writing $t=\sqrt{1-u^2}$, $o_Q=4+8t^2$ and $A_1(Q)\le(1+2t)^2+2$. A short independent verification of the upper bound is as follows. The eigenvalues of $X_Q$ are $\pm1,\pm t,\pm t,0,0$. Align all three local Bloch vectors along $Z$ with nonnegative lengths $a_1\ge a_2\ge a_3$ and put $Z_a=\sum a_i Z_i$. Pauli Parseval and trace rearrangement against the three largest and opposite smallest eigenvalues of $Z_a$ give $A_1\le(1+2t)a_1+a_2+a_3\le\sqrt{(1+2t)^2+2}\sqrt{A_1}$. Thus if $c_Q=A_3(Q)$, 
+\[
+ c_Q\ge(2t-1)^2\ge 1-2u^2,\tag{4}
+\]
+using $\sqrt{1-u^2}\le1-u^2/2$. The rank-five complementary projector has identical positive-weight sector lengths. For rank one the analogous $o=4$ and $A_1\le3$ give $A_3\ge1$.
+
+\section{Every single-classical-site projector is excluded}
+At the equal four-copy isotropic Bell endpoint $f=5^{1/4}/2$, a decomposition of Schmidt rank at most five must consist of vectorized rank-five orthogonal projectors, after normalization and a phase. Indeed equality in the trace/Schmidt-rank Hilbert--Schmidt inequality forces the five singular values equal and left and right singular vectors aligned. In the normalized vectorization of a rank-five projector, the Bell-basis probabilities are $|\operatorname{Tr}(PW)|^2/(16\cdot5)$. The isotropic product state's grouped Bell probabilities are $\binom4j f^{4-j}(1-f)^j$. Consequently the required mean sector lengths of the projectors are
+\[
+ A_j^*=80\binom4j f^{4-j}(1-f)^j .
+\]
+Define the new integer signed witness
+\[
+ \Psi=20 A_1-24 A_3-107 A_4.
+\]
+The target mean strictly exceeds 548, verified by the rational bounds $.74767439<f<.74767440$ and interval arithmetic.
+
+\begin{theorem}\label{exclude}
+Every rank-five four-qubit projector classical on at least one local site has $\Psi<546$. The choice of site and classical axis may depend on the projector. Thus no Bell-endpoint ensemble can be supported solely on this union of projector classes.
+\end{theorem}
+\begin{proof}
+Write the block diagonal projector in its classical basis as $P\oplus Q$, with three-qubit ranks $r+s=5$, $r\le s$. For a block $R$ let $h_R=8\operatorname{rank}R-(\operatorname{rank}R)^2$, $o_R=A_1(R)+A_3(R)$ and $c_R=A_3(R)$. The cross moments $x_j$ satisfy $\sum_{j=1}^3x_j\le M=8\min(r,s)-rs$, by the overlap trace bound, and $x_3\le\sqrt{c_Pc_Q}$. Direct Walsh expansion on the classical bit gives
+\begin{align*}
+ \Psi&=20(r-s)^2-24(h_P+h_Q)+44(o_P+o_Q)-151(c_P+c_Q)\\
+ &\hspace{9mm}+40x_1+48x_2+166x_3\\
+ &\le20(r-s)^2-24(h_P+h_Q)+40M+44(o_P+o_Q)\\
+ &\hspace{9mm}-151(c_P+c_Q)+8x_2+126\sqrt{c_Pc_Q}.\tag{5}
+\end{align*}
+Let $K_0=151-126^2/(4\cdot151)=18832/151$. Completing a square shows that the last negative quadratic penalty is at most $-K_0 c_P$ or $-K_0c_Q$.
+
+For $(r,s)=(0,5)$, use the rank-three complement, $o_Q=4+8t^2$, $c_Q\ge(2t-1)^2$. Equation (5) gives $165+604t-252t^2\le517$ for $0\le t\le1$.
+
+For $(r,s)=(1,4)$ use $o_P=4,c_P\ge1$ and $w=\sqrt{(16-o_Q)/8}$. From (2) and (5) we obtain
+\[
+ \Psi\le668-K_0-352w^2+32w\le668-K_0+8/11<546.
+\]
+For $(r,s)=(2,3)$ use (3), (4) and $o_P=8-8v^2$, $o_Q=12-8u^2$ in (5):
+\[
+ \Psi\le668-K_0-352v^2-(352-2K_0)u^2+32u+32uv.
+\]
+Maximizing first in $v$ gives $32uv-352v^2\le(8/11)u^2$. Hence
+\[
+ \Psi\le668-K_0+\frac{256}{352-2K_0-8/11}
+ =\frac{1742677172}{3192895}<546 .
+\]
+The denominator before this simplification is $169160/1661>0$. These three rank patterns exhaust the cases. The witness is invariant under local unitaries and qubit permutations; hence the bound holds with arbitrary component-dependent axes and sites.
+\end{proof}
+
+\paragraph{Necessary ensemble weight and coherence.}
+For any rank-five four-qubit projector $A_1\le36$. To see this, diagonalize and maximize the convex squared local biases over the trace-five diagonal hypersimplex. At a vertex corresponding to five different four-cube points, if no coordinate is constant every squared bias is at most nine; if one is constant there cannot be another constant coordinate. The remaining biases are the negatives of the three-point complement biases within a three-cube; at most one can have magnitude three, so their squared sum is at most eleven. This gives $36$ in either case. Consequently $\Psi\le20A_1\le720$ universally. Theorem~\ref{exclude} forces weight strictly greater than $(548-546)/(720-546)=1/87$ outside the single-classical-site union.
+
+For a one-site local pinching $\mathcal E$, set $B=\mathcal E(P)$ and $\delta=\|P-B\|_F^2$. Shifting the witness by $107\sum_{j>0}A_j$ gives a convex positive quadratic form with largest coefficient 127. The block-diagonal positive contraction $B$ of trace five is a convex combination of classical rank-five projectors by the spectral hypersimplex. Orthogonality of retained and discarded Pauli coefficients thus gives $\Psi(P)\le546+16\cdot127\delta$. If the axis is aligned with that site's one-body vector, all discarded weight-one coefficients vanish, improving 127 to 107. At the Bell endpoint, for every choice of site and axis on each component, the mean coherence exceeds $1/1016$, or $1/856$ for aligned axes. The full unrestricted problem is not settled.
+
+\paragraph{Audit and scope.}
+General Pauli sector-length methods (Wyderka--G\"uhne, arXiv:1905.06928), spectral rearrangement, and the preceding parent spin-flip and Bell projector reductions are credited. The new exact cross-sector intervals, simultaneous equal-rank support, and single-site exclusion are proved analytically; the companion exact rational/Gaussian-integer checks test identities, block bounds, endpoints and canonical alignments independently. These are not a separate O-level breakthrough or an unrestricted endpoint proof. Priority is provisional; no new Lean or external peer review. AI-assisted research and drafting.
+\end{document}

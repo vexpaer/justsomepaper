@@ -106,3 +106,8 @@ The parent O/91 (provisional) remains unchanged: its original exact regularized 
 ## 2026-12-30 reassessment after all two-classical-site exclusion
 
 **O/91 (provisional), unchanged** (23/23/18/14/8/5). [New joint Bloch constraint and exact dual certificates](joint-bloch-two-classical-exclusion/AUDIT.md) remove the missing block-rank orbit and improve the prior worst restricted upper bound; every two-site classical projector is now strictly excluded as sole support of a Bell-endpoint ensemble. This is substantive partial progress, not a second O admission or unrestricted endpoint proof. Original exact regularized and finite-resource results alone support the provisional O gate; prior caveats retained, no new Lean or external review.
+
+
+## 2026-12-30 reassessment after all single-classical-site exclusion
+
+**O/91 (provisional), unchanged** (23/23/18/14/8/5). [Analytic new supplement](even-spin-flip-single-classical-exclusion/AUDIT.md) gives exact fixed-list cross-sector geometry and simultaneous equal-rank support, then excludes every ensemble supported on projectors classical on even one site, with quantitative coherence conditions. This is a substantive structural improvement, not a separate O admission or solution of the unrestricted endpoint. Original exact regularized-law evidence supplies the existing provisional gate, no score inflation, new Lean or external review.

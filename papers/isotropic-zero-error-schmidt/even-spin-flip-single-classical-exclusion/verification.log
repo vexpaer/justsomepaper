@@ -1,0 +1,4 @@
+PASS: 374,954 exact rational/Gaussian-integer assertions/entries, 450 random projector pairs
+rational upper bounds: 517 903604/1661 1742677172/3192895
+Bell target certified lower: 548.0138597259613 coherence thresholds 1/1016 1/856
+PASS: 29,700 additional exact canonical simultaneous-alignment checks; total 404,654

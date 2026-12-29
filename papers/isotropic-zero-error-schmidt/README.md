@@ -78,3 +78,8 @@ Y. Sultan Abylkairov subsequently reported a strict four-copy rank-three Bell-en
 ## December 30 — Joint Bloch constraint and all two-classical-site exclusion
 
 [Paper and exact verification](joint-bloch-two-classical-exclusion/). For arbitrary rank-two and pure/complementary rank-three two-qubit projectors, the new analytic mixed-sector inequality is y²≤(4−b_P)(2−b_Q/2−x²/4). It closes the missing all-nonzero rank pattern and certifies the signed witness ≤21531.12 for every four-qubit rank-five projector classical on any two sites. At the Bell endpoint any ensemble needs >16/221 weight outside that class and mean two-site pinching coherence >160/20592 (aligned axes >160/18400). 83,919 exact assertions; unrestricted endpoint open, O/91 unchanged, no new Lean.
+
+
+## December 30 — Exact spin-flip cross-sector supports and all single-classical-site exclusion
+
+[Paper and exact verification](even-spin-flip-single-classical-exclusion/). All-rank, all-qubit-count exact separate even/odd cross-sector intervals at fixed spin-flip lists; for equal ranks their maxima are simultaneous, with sharp signed support for nonnegative even weight and arbitrary odd weight. At four-copy rank-five Bell saturation the integer witness 20A1−24A3−107A4 has target >548 while every projector classical on any one site has value <546. Any putative endpoint ensemble needs >1/87 weight outside the single-classical-site class, and mean one-site pinching coherence >1/1016 (aligned axes >1/856). 404,654 exact assertions/entries; unrestricted endpoint open, O/91 unchanged, no new Lean.

@@ -70,7 +70,7 @@ theorem two_projection_identities {n : Type*} [Fintype n] [DecidableEq n]
   have hAnti : (YP - 1) * XP = -XP * (YP - 1) := by
     have h1 : (P + Pt - 1) * (P - Pt) = P * P - P * Pt + Pt * P - Pt * Pt - P + Pt := by
       noncomm_ring
-    have h2 : -(P - Pt) * (P + Pt - 1) = -P * P - P * Pt + P + Pt * P + Pt * Pt - Pt := by
+    have h2 : -(P - Pt) * (P + Pt - 1) = -(P * P) - P * Pt + P + Pt * P + Pt * Pt - Pt := by
       noncomm_ring
     dsimp [YP, XP]
     rw [h1, h2, hP, hPt]
@@ -82,18 +82,21 @@ theorem two_projection_identities {n : Type*} [Fintype n] [DecidableEq n]
     dsimp [YP, XP]
     rw [h1, h2, hP, hPt]
     noncomm_ring
+  have h11 : (1 : Matrix n n ℂ) + 1 = 2 := one_add_one_eq_two
   have hYP' : YP' = 2 - YP := by
     dsimp [YP', YP]
-    noncomm_ring
+    rw [← h11]
+    abel
   have hXP' : XP' = -XP := by
     dsimp [XP', XP]
-    noncomm_ring
+    abel
   have hYQ' : YQ' = 2 - YQ := by
     dsimp [YQ', YQ]
-    noncomm_ring
+    rw [← h11]
+    abel
   have hXQ' : XQ' = -XQ := by
     dsimp [XQ', XQ]
-    noncomm_ring
+    abel
   have hEven :
       ((Fintype.card n : ℂ) / 4) * Matrix.trace (YP' * YQ') -
           ((Fintype.card n : ℂ) - r) * ((Fintype.card n : ℂ) - s) =
@@ -102,18 +105,19 @@ theorem two_projection_identities {n : Type*} [Fintype n] [DecidableEq n]
     have hexp : (2 - YP) * (2 - YQ) = (4 : ℂ) • (1 : Matrix n n ℂ) - (2 : ℂ) • YP -
         (2 : ℂ) • YQ + YP * YQ := by
       have h2m : (2 : Matrix n n ℂ) = (2 : ℂ) • (1 : Matrix n n ℂ) := by
-        ext i j; simp [Matrix.ofNat_apply]
+        ext i j; simp [Matrix.ofNat_apply, Matrix.one_apply]
       have h4m : (4 : Matrix n n ℂ) = (4 : ℂ) • (1 : Matrix n n ℂ) := by
-        ext i j; simp [Matrix.ofNat_apply]
+        ext i j; simp [Matrix.ofNat_apply, Matrix.one_apply]
+      have h22 : (2 : Matrix n n ℂ) * 2 = 4 := by norm_num
       calc
-        (2 - YP) * (2 - YQ) = 4 - 2 * YP - 2 * YQ + YP * YQ := by noncomm_ring
+        (2 - YP) * (2 - YQ) = 4 - 2 * YP - 2 * YQ + YP * YQ := by
+              rw [sub_mul, mul_sub, mul_sub, h22]; abel
         _ = (4 : ℂ) • (1 : Matrix n n ℂ) - (2 : ℂ) • YP - (2 : ℂ) • YQ + YP * YQ := by
-              rw [h4m, h2m]; simp [Matrix.smul_mul]
+              rw [h4m, h2m]; simp
     rw [hexp, Matrix.trace_add, Matrix.trace_sub, Matrix.trace_sub,
       Matrix.trace_smul, Matrix.trace_smul, Matrix.trace_smul, Matrix.trace_one]
     dsimp [YP, YQ]
     rw [hTrP, hTrQ]
-    simp only [smul_eq_mul]
     ring
   have hOdd : Matrix.trace (XP' * XQ') = Matrix.trace (XP * XQ) := by
     rw [hXP', hXQ', neg_mul_neg]
@@ -157,12 +161,13 @@ theorem canonical_principal_block_projector (ρ τ : ℝ)
       -((2 * (Real.sqrt (1 - ρ ^ 2) * Real.sqrt (1 - τ ^ 2)) : ℝ) : ℂ) := by
   have h1mρ : 0 ≤ 1 - ρ ^ 2 := by nlinarith
   have ha2 : (Real.sqrt (1 - ρ ^ 2)) ^ 2 = 1 - ρ ^ 2 := Real.sq_sqrt h1mρ
-  have ha2C : ((Real.sqrt (1 - ρ ^ 2) : ℝ) : ℂ) ^ 2 = ((1 - ρ ^ 2 : ℝ) : ℂ) := by
+  have ha2C : ((Real.sqrt (1 - ρ ^ 2) : ℝ) : ℂ) ^ 2 = 1 - ((ρ : ℂ) ^ 2) := by
     exact_mod_cast ha2
   have hPherm : (canonP ρ)ᴴ = canonP ρ := by
     ext i j
-    fin_cases i <;> fin_cases j <;>
-      simp [canonP, canonY, canonX, Matrix.conjTranspose_apply]
+    rw [Matrix.conjTranspose_apply]
+    simp only [canonP, Matrix.smul_apply, Matrix.add_apply, smul_eq_mul]
+    fin_cases i <;> fin_cases j <;> simp [canonY, canonX]
   have hPidem : canonP ρ * canonP ρ = canonP ρ := by
     ext i j
     rw [Matrix.mul_apply, Fin.sum_univ_two]
@@ -182,8 +187,9 @@ theorem canonical_principal_block_projector (ρ τ : ℝ)
     ring
   have hPtherm : (canonPt ρ)ᴴ = canonPt ρ := by
     ext i j
-    fin_cases i <;> fin_cases j <;>
-      simp [canonPt, canonY, canonX, Matrix.conjTranspose_apply]
+    rw [Matrix.conjTranspose_apply]
+    simp only [canonPt, Matrix.smul_apply, Matrix.sub_apply, smul_eq_mul]
+    fin_cases i <;> fin_cases j <;> simp [canonY, canonX]
   have hPtidem : canonPt ρ * canonPt ρ = canonPt ρ := by
     ext i j
     rw [Matrix.mul_apply, Fin.sum_univ_two]
@@ -309,23 +315,25 @@ private lemma doubly_stochastic_rearrangement_upper :
           have h1 : (aL + ∑ k : Fin m, ind i k * dα k) * W i j *
               (bL + ∑ l : Fin m, ind j l * dβ l) =
               aL * bL * W i j +
-              bL * (∑ k : Fin m, ind i k * dα k * W i j) +
-              aL * (∑ l : Fin m, ind j l * dβ l * W i j) +
-              (∑ k : Fin m, ind i k * dα k * W i j) * (∑ l : Fin m, ind j l * dβ l) := by
-            simp only [add_mul, mul_add, Finset.sum_mul, Finset.mul_sum]
-            ring_nf
+              bL * ((∑ k : Fin m, ind i k * dα k) * W i j) +
+              aL * ((∑ l : Fin m, ind j l * dβ l) * W i j) +
+              ((∑ k : Fin m, ind i k * dα k) * W i j) * (∑ l : Fin m, ind j l * dβ l) := by
+            ring
           rw [h1]
           congr 1
-          rw [Finset.sum_mul]
-          refine Finset.sum_congr rfl (fun k _ => ?_)
-          rw [Finset.mul_sum]
-          refine Finset.sum_congr rfl (fun l _ => by ring)
+          · congr 1
+            · congr 1
+              rw [Finset.sum_mul]
+            · rw [Finset.sum_mul]
+          · rw [Finset.sum_mul, Finset.sum_mul]
+            refine Finset.sum_congr rfl (fun k _ => ?_)
+            rw [Finset.mul_sum]
+            refine Finset.sum_congr rfl (fun l _ => by ring)
         rw [hstep1]
         simp only [Finset.sum_add_distrib, ← Finset.mul_sum]
-        have hT1 : (∑ i : Fin (m + 1), ∑ j : Fin (m + 1), aL * bL * W i j) =
-            aL * bL * (m + 1 : ℝ) := by
-          simp_rw [← Finset.mul_sum, hRow, mul_one, Finset.sum_const, Finset.card_univ,
-            Fintype.card_fin, nsmul_eq_mul]
+        have hT1 : (∑ i : Fin (m + 1), ∑ j : Fin (m + 1), W i j) = (m + 1 : ℝ) := by
+          simp only [hRow, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
+            mul_one]
           push_cast; ring
         have hT2 : (∑ i : Fin (m + 1), ∑ j : Fin (m + 1), ∑ k : Fin m, ind i k * dα k * W i j) =
             ∑ k : Fin m, dα k * (∑ i : Fin (m + 1), ind i k) := by
@@ -410,7 +418,7 @@ private lemma doubly_stochastic_rearrangement_upper :
           refine Finset.sum_congr rfl (fun l _ => by ring)
         rw [hstep1]
         simp only [Finset.sum_add_distrib, ← Finset.mul_sum]
-        have hR1 : (∑ _i : Fin (m + 1), aL * bL) = aL * bL * (m + 1 : ℝ) := by
+        have hR1 : aL * (∑ _i : Fin (m + 1), bL) = aL * bL * (m + 1 : ℝ) := by
           simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
           push_cast; ring
         have hR2 : (∑ i : Fin (m + 1), ∑ k : Fin m, ind i k * dα k) =
@@ -585,8 +593,7 @@ private lemma symmSpec_rev_inner_eq {h : ℕ} (lam mu : Fin h → ℝ) :
       -(2 * ∑ j : Fin h, lam j * mu j) := by
   have hrev : ∀ i : Fin (2 * h), symmSpec mu (Fin.rev i) = -symmSpec mu i := by
     intro i
-    dsimp [symmSpec]
-    simp only [Fin.rev]
+    dsimp only [symmSpec, Fin.rev]
     split_ifs with h1 h2 h2
     · omega
     · have hidx : (⟨2 * h - 1 - i.val, by omega⟩ : Fin h) = ⟨2 * h - (i.val + 1), h1⟩ := by
@@ -1283,7 +1290,8 @@ theorem single_classical_universal_and_weight_bound :
       have hSF : S ⊆ F := fun s hs => Finset.mem_filter.mpr ⟨Finset.mem_univ _, ha0 s hs⟩
       let T : Finset (Fin 16) := F \ S
       have hTcard : T.card = 3 := by
-        have := Finset.card_sdiff_of_subset hSF
+        dsimp only [T]
+        rw [Finset.card_sdiff_of_subset hSF]
         omega
       have hsplit_card : ∀ k : Fin 4, k ≠ k₀ →
           (S.filter (fun s => cubeBit k s = 0)).card +

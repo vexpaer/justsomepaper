@@ -84,24 +84,12 @@ theorem nestedG_mul_inv (d : ℕ) (hd : 0 < d) (u v : ℝ) (hu : u ≠ 0) (huv :
   have hdR : (d : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hd.ne'
   unfold nestedG nestedGInv
   set J : Matrix (Fin d) (Fin d) ℝ := Matrix.of (fun _ _ => (1 : ℝ))
-  rw [Matrix.smul_mul]
-  calc
-    (1 / u) • ((1 - (v / ((d : ℝ) * (u + v))) • J) * (u • 1 + (v / (d : ℝ)) • J))
-      = (1 / u) • (u • (1 : Matrix (Fin d) (Fin d) ℝ) + (v / (d : ℝ)) • J -
-          ((v / ((d : ℝ) * (u + v))) * u) • J -
-          ((v / ((d : ℝ) * (u + v))) * (v / (d : ℝ))) • (J * J)) := by
-            simp only [Matrix.sub_mul, Matrix.mul_add, Matrix.one_mul, Matrix.mul_one,
-              Matrix.smul_mul, Matrix.mul_smul, smul_smul, sub_sub]
-    _ = (1 / u) • (u • (1 : Matrix (Fin d) (Fin d) ℝ) + (v / (d : ℝ)) • J -
-          ((v / ((d : ℝ) * (u + v))) * u) • J -
-          ((v / ((d : ℝ) * (u + v))) * (v / (d : ℝ)) * (d : ℝ)) • J) := by
-            rw [allOnes_mul_allOnes, smul_smul]
-            ring_nf
-    _ = 1 := by
-            ext i j
-            simp only [Matrix.smul_apply, Matrix.sub_apply, Matrix.add_apply, Matrix.one_apply,
-              Matrix.of_apply, smul_eq_mul, J]
-            split_ifs <;> field_simp <;> ring
+  have hJJ : J * J = (d : ℝ) • J := allOnes_mul_allOnes d
+  ext i j
+  simp only [Matrix.smul_mul, Matrix.mul_add, Matrix.sub_mul, Matrix.one_mul, Matrix.mul_one,
+    Matrix.mul_smul, hJJ, Matrix.smul_apply, Matrix.add_apply, Matrix.sub_apply,
+    Matrix.one_apply, Matrix.of_apply, smul_eq_mul, J]
+  split_ifs <;> field_simp <;> ring
 
 /-- Moment identity for the `2 × 2` support block: on `x² + y² = 1`, its Rayleigh quotient
 equals `u (x² + δ y²) + v (√l x + √δ y)² / d`. -/
@@ -433,7 +421,6 @@ theorem nested_boundary_gt_q_div_d (d l δ q : ℝ)
   rcases hseed with ⟨_, hmarg, hB, _⟩
   have hdb : d * nestedBoundary d l δ q = (Real.sqrt l * x + Real.sqrt δ * y) ^ 2 := by
     rw [← hB, mul_div_cancel₀ _ hd.ne']
-    rfl
   rw [hdb, ← hmarg, sqrt_lincomb_sq l δ x y hl0.le hδ0.le]
   have hcross : 0 < 2 * Real.sqrt (l * δ) * x * y := by positivity
   nlinarith [sq_nonneg x]

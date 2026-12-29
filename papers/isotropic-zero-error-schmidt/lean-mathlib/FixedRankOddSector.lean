@@ -306,10 +306,11 @@ theorem fourCube_parity_dot {v w : Fin 4 → ℝ}
       rcases he 2 with h2 | h2 <;> rcases he 3 with h3 | h3
     all_goals
       simp only [h0, h1, h2, h3] at hnot_all_one hnot_all_neg hp1 ⊢
-      try norm_num at hnot_all_one
-      try norm_num at hnot_all_neg
-      try norm_num at hp1
-      try norm_num
+      first
+      | (norm_num at hnot_all_one; done)
+      | (norm_num at hnot_all_neg; done)
+      | (norm_num at hp1; done)
+      | norm_num
   · intro hopp
     have hpm1 : e 0 * e 1 * e 2 * e 3 = -1 := by
       rw [← hprod, hopp]; linarith [hpw]
@@ -318,8 +319,9 @@ theorem fourCube_parity_dot {v w : Fin 4 → ℝ}
       rcases he 2 with h2 | h2 <;> rcases he 3 with h3 | h3
     all_goals
       rw [h0, h1, h2, h3] at hpm1 ⊢
-      try norm_num at hpm1
-      try norm_num
+      first
+      | (norm_num at hpm1; done)
+      | norm_num
 
 private lemma normSq4_weighted_sum {r : ℕ} (s : Fin r → ℝ) (v : Fin r → Fin 4 → ℝ) :
     normSq4 (fun j => ∑ i : Fin r, s i * v i j) =
@@ -410,7 +412,7 @@ theorem fourQubit_rank2_upper_and_attained :
         rcases parity4_eq_one_or_neg_one hv2 with h2 | h2
       · rw [hd.1 (by rw [h1, h2])]; norm_num
       · rcases hd.2 (by rw [h1, h2]; norm_num) with h | h <;> linarith
-      · rcases hd.2 (by rw [h1, h2]; norm_num) with h | h <;> linarith
+      · rcases hd.2 (by rw [h1, h2]) with h | h <;> linarith
       · rw [hd.1 (by rw [h1, h2])]; norm_num
     have hexp : normSq4 (fun j => s1 * v1 j + s2 * v2 j) =
         4 * (s1 ^ 2 + s2 ^ 2) + 2 * s1 * s2 * dot4 v1 v2 := by
@@ -433,9 +435,11 @@ theorem fourQubit_rank2_upper_and_attained :
     · intro h
       have := congrFun h 3
       simp [v1, v2] at this
+      linarith
     · intro h
       have := congrFun h 0
       simp [v1, v2] at this
+      linarith
     · linarith
     · unfold normSq4
       simp [Fin.sum_univ_four, v1, v2]
@@ -706,11 +710,11 @@ private lemma fourCube_same_parity_card_le_four {r : ℕ} (S : Finset (Fin r))
     have hm1 : v i 0 * v i 1 = v k 0 * v k 1 := by
       rcases hv i hi 0 with hi0 | hi0 <;> rcases hv i hi 1 with hi1 | hi1 <;>
         rcases hv k hk 0 with hk0 | hk0 <;> rcases hv k hk 1 with hk1 | hk1 <;>
-        (simp [hi0, hi1, hk0, hk1] at h1 ⊢; try norm_num at h1)
+        simp [hi0, hi1, hk0, hk1] at h1 ⊢
     have hm2 : v i 0 * v i 2 = v k 0 * v k 2 := by
       rcases hv i hi 0 with hi0 | hi0 <;> rcases hv i hi 2 with hi2 | hi2 <;>
         rcases hv k hk 0 with hk0 | hk0 <;> rcases hv k hk 2 with hk2 | hk2 <;>
-        (simp [hi0, hi2, hk0, hk2] at h2 ⊢; try norm_num at h2)
+        simp [hi0, hi2, hk0, hk2] at h2 ⊢
     have hp : parity4 (v i) = parity4 (v k) := by rw [hpar i hi, hpar k hk]
     have hm3 : v i 0 * v i 3 = v k 0 * v k 3 := by
       have hi02 : (v i 0) ^ 2 = 1 := fourCubeSign_sq (hv i hi) 0

@@ -710,11 +710,11 @@ private lemma fourCube_same_parity_card_le_four {r : ℕ} (S : Finset (Fin r))
     have hm1 : v i 0 * v i 1 = v k 0 * v k 1 := by
       rcases hv i hi 0 with hi0 | hi0 <;> rcases hv i hi 1 with hi1 | hi1 <;>
         rcases hv k hk 0 with hk0 | hk0 <;> rcases hv k hk 1 with hk1 | hk1 <;>
-        simp [hi0, hi1, hk0, hk1] at h1 ⊢
+        simp [hi0, hi1, hk0, hk1] at h1 ⊢ <;> linarith
     have hm2 : v i 0 * v i 2 = v k 0 * v k 2 := by
       rcases hv i hi 0 with hi0 | hi0 <;> rcases hv i hi 2 with hi2 | hi2 <;>
         rcases hv k hk 0 with hk0 | hk0 <;> rcases hv k hk 2 with hk2 | hk2 <;>
-        simp [hi0, hi2, hk0, hk2] at h2 ⊢
+        simp [hi0, hi2, hk0, hk2] at h2 ⊢ <;> linarith
     have hp : parity4 (v i) = parity4 (v k) := by rw [hpar i hi, hpar k hk]
     have hm3 : v i 0 * v i 3 = v k 0 * v k 3 := by
       have hi02 : (v i 0) ^ 2 = 1 := fourCubeSign_sq (hv i hi) 0

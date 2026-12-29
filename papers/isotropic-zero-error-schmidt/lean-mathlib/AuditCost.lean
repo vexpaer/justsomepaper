@@ -8,6 +8,7 @@ import ConvexCompact
 import ImplicitDeriv
 import ParityThreshold
 import FinitePPT
+import Penultimate
 
 #print axioms IsotropicZeroErrorSchmidt.Mathlib.bellProj_hermitian
 #print axioms IsotropicZeroErrorSchmidt.Mathlib.bellProj_trace
@@ -147,3 +148,15 @@ import FinitePPT
 #print axioms IsotropicZeroErrorSchmidt.FinitePPT.isotropic_ppt_sector_sep
 #print axioms IsotropicZeroErrorSchmidt.FinitePPT.isotropic_ppt_sector_mid
 #print axioms IsotropicZeroErrorSchmidt.FinitePPT.isotropic_ppt_sector_high
+
+#print axioms IsotropicZeroErrorSchmidt.Penultimate.sqrt_radical_pos_iff
+#print axioms IsotropicZeroErrorSchmidt.Penultimate.sqrt_radical_nonneg_iff
+#print axioms IsotropicZeroErrorSchmidt.Penultimate.sqrt_radical_neg_iff
+#print axioms IsotropicZeroErrorSchmidt.Penultimate.parityOdd_nonneg
+#print axioms IsotropicZeroErrorSchmidt.Penultimate.parityEven_nonneg
+#print axioms IsotropicZeroErrorSchmidt.Penultimate.parityOdd_strictMonoOn
+#print axioms IsotropicZeroErrorSchmidt.Penultimate.shadow_color_boundary_factor
+#print axioms IsotropicZeroErrorSchmidt.Penultimate.shadow_color_feas_iff
+#print axioms IsotropicZeroErrorSchmidt.Penultimate.twoEqual_w_sq_sub_u_sq
+#print axioms IsotropicZeroErrorSchmidt.Penultimate.twoEqual_y_rationalized
+#print axioms IsotropicZeroErrorSchmidt.Penultimate.twoEqual_p_mem_Ioo

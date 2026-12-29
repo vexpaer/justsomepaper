@@ -96,7 +96,7 @@ private lemma card_fin_lt {d n : ℕ} (hn : n ≤ d) :
       (fun (j : Fin d) (hj : j ∈ Finset.univ.filter fun j : Fin d => j.1 < n) =>
         (⟨j.1, (Finset.mem_filter.mp hj).2⟩ : Fin n))
       (fun _ _ => Finset.mem_univ _)
-      (fun j₁ _ j₂ _ h => by ext; exact congrArg Fin.val h)
+      (fun j₁ _ j₂ _ h => by ext; exact Fin.mk.inj h)
       (fun b _ => ⟨⟨b.1, lt_of_lt_of_le b.2 hn⟩,
         Finset.mem_filter.mpr ⟨Finset.mem_univ _, b.2⟩, rfl⟩)
   · simp

@@ -864,10 +864,10 @@ private lemma pairUnitary_phase4_sum {d : ℕ} (hd_pos : 0 < d) (a b a' b' : Fin
       (((Real.sqrt 2 : ℝ) : ℂ)⁻¹) ^ 4 = ((((Real.sqrt 2 : ℝ) : ℂ)⁻¹) ^ 2) ^ 2 := by ring
       _ = (1 / 2 : ℂ) ^ 2 := by rw [h2]
       _ = (1 / 4 : ℂ) := by norm_num
-  have hI4 : Complex.I ^ 4 = 1 := by
-    calc
-      Complex.I ^ 4 = (Complex.I ^ 2) ^ 2 := by ring
-      _ = 1 := by rw [Complex.I_sq]; ring
+  have hI2 : Complex.I ^ 2 = -1 := Complex.I_sq
+  have hI3 : Complex.I ^ 3 = -Complex.I := by
+    calc Complex.I ^ 3 = Complex.I ^ 2 * Complex.I := by ring
+      _ = -Complex.I := by rw [Complex.I_sq]; ring
   have hval3 : ((3 : Fin 4) : ℕ) = 3 := rfl
   by_cases ha0 : a.1 = 0 <;> by_cases ha1 : a.1 = 1 <;>
     by_cases hb0 : b.1 = 0 <;> by_cases hb1 : b.1 = 1 <;>
@@ -876,18 +876,12 @@ private lemma pairUnitary_phase4_sum {d : ℕ} (hd_pos : 0 < d) (a b a' b' : Fin
     (try omega) <;>
     simp only [ha0, ha1, hb0, hb1, ha'0, ha'1, hb'0, hb'1, pairUnitary,
       Nat.one_ne_zero, Nat.zero_ne_one,
-      ↓reduceIte, and_true, and_false, true_and, false_and, mul_zero, zero_mul,
+      ↓reduceIte, and_true, and_false, mul_zero, zero_mul,
       star_zero, Finset.sum_const_zero]
   all_goals
     rw [Fin.sum_univ_four]
-    simp only [phase4, Fin.val_zero, Fin.val_one, Fin.val_two, hval3,
-      pow_zero, pow_succ, star_mul, star_one,
-      Complex.star_def, Complex.conj_ofReal, Complex.conj_I]
-    try ring_nf
-    try rw [hI4]
-    try rw [Complex.I_sq]
-    try rw [hsq]
-    ring
+    simp [phase4, hval3, Complex.star_def, hI2, hI3]
+    ring_nf <;> (try rw [hI2]) <;> (try rw [hsq]) <;> ring
 
 /-- 7. Constructive 1-way LOCC preparation of `isoState d 0` from `bellProj k`
 for all `2 ≤ d` and `1 ≤ k ≤ d`. -/
@@ -1307,7 +1301,7 @@ theorem oneWayLOCC_prepares_isoState_zero {d k : ℕ} (hd : 2 ≤ d) (hk : 0 < k
             by_cases hb0 : (π.symm p.2).1 = 0 <;> by_cases hb1 : (π.symm p.2).1 = 1 <;>
             by_cases hc0 : (π.symm q.1).1 = 0 <;> by_cases hc1 : (π.symm q.1).1 = 1 <;>
             by_cases hd0 : (π.symm q.2).1 = 0 <;> by_cases hd1 : (π.symm q.2).1 = 1 <;>
-            (try omega) <;> (try exact absurd ⟨by omega, by omega⟩ hne_pair) <;>
+            (try omega) <;>
             simp [ha0, ha1, hb0, hb1, hc0, hc1, hd0, hd1]
         simp_rw [hzero]
         simp
@@ -1539,11 +1533,21 @@ theorem oneWayLOCC_prepares_rhoSub {d k : ℕ} (hd : 2 ≤ d) (hk : 0 < k) (hk_l
                 · simp [ha]
                 · intro b _ hb; simp [hb.symm]
                 · intro h; exact absurd (Finset.mem_univ a) h
-              rw [← hdiag_term, ← Finset.sum_add_distrib]
-              refine Finset.sum_congr rfl fun b _ => ?_
-              by_cases hab : a = b
-              · rw [ite_false_of (not_not.mpr hab), ite_true_of hab, zero_add]
-              · rw [ite_true_of hab, ite_false_of hab, add_zero]
+              calc
+                ∑ b : Fin d, (if a ≠ b then if b.1 < k then ((1 / (k : ℝ) : ℝ) : ℂ) else 0 else 0) +
+                    ((1 / (k : ℝ) : ℝ) : ℂ)
+                    = ∑ b : Fin d, (if a ≠ b then if b.1 < k then ((1 / (k : ℝ) : ℝ) : ℂ) else 0 else 0) +
+                      ∑ b : Fin d, (if a = b then if b.1 < k then ((1 / (k : ℝ) : ℝ) : ℂ) else 0 else 0) := by
+                        rw [hdiag_term]
+                _ = ∑ b : Fin d,
+                      ((if a ≠ b then if b.1 < k then ((1 / (k : ℝ) : ℝ) : ℂ) else 0 else 0) +
+                       (if a = b then if b.1 < k then ((1 / (k : ℝ) : ℝ) : ℂ) else 0 else 0)) :=
+                      Finset.sum_add_distrib.symm
+                _ = ∑ b : Fin d, (if b.1 < k then ((1 / (k : ℝ) : ℝ) : ℂ) else 0) := by
+                      refine Finset.sum_congr rfl fun b _ => ?_
+                      by_cases hab : a = b
+                      · rw [ite_false_of (not_not.mpr hab), ite_true_of hab, zero_add]
+                      · rw [ite_true_of hab, ite_false_of hab, add_zero]
             rw [hsum_all] at hsplit
             linear_combination hsplit
           · simp only [ha, false_and, ↓reduceIte, ite_self, Finset.sum_const_zero]
